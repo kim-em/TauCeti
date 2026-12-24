@@ -10,41 +10,48 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature.Equations
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.Connection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # O'Neill's mixed sectional-curvature formula for a Riemannian submersion
 
-Building on O'Neill's curvature equation `{2}` in `Submersion/Curvature/Equations.lean`, this file
-proves the mixed horizontal-vertical case of O'Neill's sectional-curvature corollaries (Corollaries
-1 and 2 of Theorem 2), requiring `[T2Space M]` only, not `[T2Space N]`. For horizontal `u` and
-vertical `v`,
-`K(u, v) = (⟪(∇_u T) v v, u⟫ + ‖A_u v‖² - ‖T_v u‖²) / (‖u‖² ‖v‖²)`, which simplifies to
-`‖A_u v‖² / (‖u‖² ‖v‖²) ≥ 0` when `T` vanishes near `x` (totally geodesic fibres).
+Building on O'Neill's curvature equation $`\{2\}` in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature.Equations`, this file proves the
+mixed horizontal-vertical case of O'Neill's sectional-curvature corollaries (Corollaries 1 and 2 of
+Theorem 2), requiring {name}`T2Space` on $`M` only, not {name}`T2Space` on $`N`. For horizontal $`u`
+and vertical $`v`,
+$`K(u, v) = \left(\langle (\nabla_u T)(v, v), u\rangle + \|A_u v\|^2 - \|T_v u\|^2\right) / \left(\|u\|^2 \|v\|^2\right)`,
+which simplifies to $`\|A_u v\|^2 / \left(\|u\|^2 \|v\|^2\right) \ge 0` when $`T` vanishes near $`x`
+(totally geodesic fibres).
 
-The horizontal case `K^N(df u, df v) = K(u, v) + 3 ‖A_u v‖² / det Gram(u, v)`, with its
-orthonormal, horizontal-lift, and Lie-bracket forms, monotonicity, and equality characterization,
-is `TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv` and its companions in
-`Submersion/Curvature.lean`.
+The horizontal case $`K^N(df(u), df(v)) = K(u, v) + 3 \|A_u v\|^2 / \det \operatorname{Gram}(u, v)`,
+with its orthonormal, horizontal-lift, and Lie-bracket forms, monotonicity, and equality
+characterization, is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature")}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv`
+and its companions in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature`.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_self`: the mixed
-  sectional-curvature numerator.
-* `TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical` and
-  `TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical_of_norm_eq_one`:
+* {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_self`: the
+  mixed sectional-curvature numerator.
+* {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical` and
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical_of_norm_eq_one`:
   O'Neill's mixed sectional-curvature formula.
-* `inner_curvatureTensor_horizontal_vertical_self_of_eventually_oneillT_eq_zero`: the mixed
-  numerator `‖A_u v‖²` for totally geodesic fibres.
-* `IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical_of_eventually_oneillT_eq_zero`
-  and `TauCeti.IsRiemannianSubmersion.sectionalCurvature_nonneg_of_eventually_oneillT_eq_zero`:
+* {forward (full := TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_self_of_eventually_oneillT_eq_zero)}`inner_curvatureTensor_horizontal_vertical_self_of_eventually_oneillT_eq_zero`:
+  the mixed numerator $`\|A_u v\|^2` for totally geodesic fibres.
+* {forward (full := TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical_of_eventually_oneillT_eq_zero)}`IsRiemannianSubmersion.sectionalCurvature_horizontal_vertical_of_eventually_oneillT_eq_zero`
+  and
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_nonneg_of_eventually_oneillT_eq_zero`:
   mixed sectional curvature and its non-negativity for totally geodesic fibres.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, Corollaries 1–2.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §D (9.29).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §D (9.29).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 7.47.
 -/
 
@@ -83,8 +90,10 @@ section MixedSectional
 
 variable [T2Space M] {x : M}
 
-/-- **Mixed sectional-curvature numerator.** For a horizontal vector `u` and a vertical vector `v`,
-`⟪R(u, v) v, u⟫ = ⟪(∇_u T) v v, u⟫ + ‖A_u v‖² - ‖T_v u‖²`. -/
+/-- *Mixed sectional-curvature numerator.* For a horizontal vector {lean}`u` and a vertical vector
+{lean}`v`,
+$`\langle R(u, v) v, u\rangle = \langle (\nabla_u T)(v, v), u\rangle + \|A_u v\|^2 - \|T_v u\|^2`.
+-/
 theorem inner_curvatureTensor_horizontal_vertical_self
     {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).ker) :
@@ -99,9 +108,9 @@ theorem inner_curvatureTensor_horizontal_vertical_self
   rw [h.inner_curvatureTensor_horizontal_vertical_vertical_horizontal hu hv hv hu, hDA0, sub_zero,
     real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
 
-/-- **O'Neill's mixed sectional-curvature formula (Corollary 1, vertical-horizontal planes).**
-For a horizontal vector `u` and a vertical vector `v`,
-`K(u, v) = (⟪(∇_u T) v v, u⟫ + ‖A_u v‖² - ‖T_v u‖²) / (‖u‖² ‖v‖²)`.
+/-- *O'Neill's mixed sectional-curvature formula (Corollary 1, vertical-horizontal planes).* For a
+horizontal vector {lean}`u` and a vertical vector {lean}`v`,
+$`K(u, v) = \left(\langle (\nabla_u T)(v, v), u\rangle + \|A_u v\|^2 - \|T_v u\|^2\right) / \left(\|u\|^2 \|v\|^2\right)`.
 Both sides vanish if either vector is zero, so no nonvanishing assumption is needed. -/
 theorem sectionalCurvature_horizontal_vertical
     {u v : TangentSpace I x}
@@ -118,8 +127,8 @@ theorem sectionalCurvature_horizontal_vertical
     Matrix.real_det_gram_fin_two, horth, sq (0 : ℝ), mul_zero, sub_zero,
     real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
 
-/-- On unit horizontal `u` and unit vertical `v`, mixed sectional curvature is
-`⟪(∇_u T) v v, u⟫ + ‖A_u v‖² - ‖T_v u‖²`. -/
+/-- On unit horizontal {lean}`u` and unit vertical {lean}`v`, mixed sectional curvature is
+$`\langle (\nabla_u T)(v, v), u\rangle + \|A_u v\|^2 - \|T_v u\|^2`. -/
 theorem sectionalCurvature_horizontal_vertical_of_norm_eq_one
     {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).ker)
@@ -132,8 +141,9 @@ theorem sectionalCurvature_horizontal_vertical_of_norm_eq_one
         ‖h.oneillA x u v‖ ^ 2 - ‖h.oneillT x v u‖ ^ 2 := by
   rw [h.sectionalCurvature_horizontal_vertical hu hv, hu₁, hv₁, one_pow, mul_one, div_one]
 
-/-- **Mixed curvature numerator for totally geodesic fibres.** When `T` vanishes near `x`, for a
-horizontal vector `u` and a vertical vector `v`, `⟪R(u, v) v, u⟫ = ‖A_u v‖²`. -/
+/-- *Mixed curvature numerator for totally geodesic fibres.* When $`T` vanishes near {lean}`x`, for
+a horizontal vector {lean}`u` and a vertical vector {lean}`v`,
+$`\langle R(u, v) v, u\rangle = \|A_u v\|^2`. -/
 theorem inner_curvatureTensor_horizontal_vertical_self_of_eventually_oneillT_eq_zero
     (hT : ∀ᶠ y in 𝓝 x, h.oneillT y = 0) {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).ker) :
@@ -154,9 +164,9 @@ theorem inner_curvatureTensor_horizontal_vertical_self_of_eventually_oneillT_eq_
   rw [h.inner_curvatureTensor_horizontal_vertical_self hu hv, hDTx, hTx]
   simp
 
-/-- **O'Neill's Corollary 2 (totally geodesic fibres, formula).** When `T` vanishes near `x`, a
-mixed plane spanned by horizontal `u` and vertical `v` has sectional curvature
-`‖A_u v‖² / (‖u‖² ‖v‖²)`. -/
+/-- *O'Neill's Corollary 2 (totally geodesic fibres, formula).* When $`T` vanishes near {lean}`x`, a
+mixed plane spanned by horizontal {lean}`u` and vertical {lean}`v` has sectional curvature
+$`\|A_u v\|^2 / \left(\|u\|^2 \|v\|^2\right)`. -/
 theorem sectionalCurvature_horizontal_vertical_of_eventually_oneillT_eq_zero
     (hT : ∀ᶠ y in 𝓝 x, h.oneillT y = 0) {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).ker) :
@@ -167,8 +177,9 @@ theorem sectionalCurvature_horizontal_vertical_of_eventually_oneillT_eq_zero
     ← h.inner_curvatureTensor_horizontal_vertical_self hu hv,
     h.inner_curvatureTensor_horizontal_vertical_self_of_eventually_oneillT_eq_zero hT hu hv]
 
-/-- **O'Neill's Corollary 2 (totally geodesic fibres, non-negativity).** When `T` vanishes near
-`x`, every mixed horizontal-vertical plane at `x` has non-negative sectional curvature. -/
+/-- *O'Neill's Corollary 2 (totally geodesic fibres, non-negativity).* When $`T` vanishes near
+{lean}`x`, every mixed horizontal-vertical plane at {lean}`x` has non-negative sectional curvature.
+-/
 theorem sectionalCurvature_nonneg_of_eventually_oneillT_eq_zero
     (hT : ∀ᶠ y in 𝓝 x, h.oneillT y = 0) {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).ker) :

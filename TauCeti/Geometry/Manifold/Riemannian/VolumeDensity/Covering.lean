@@ -10,66 +10,73 @@ public import TauCeti.MeasureTheory.Function.Lp.QuotientCovering
 public import TauCeti.RepresentationTheory.Continuous.LpKoopman
 public import TauCeti.Topology.Covering.Quotient
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume under finite quotient coverings
 
-Let a finite group `G` act on a Riemannian manifold `M`, and let `q : M → N` be a quotient
-covering map for this action (`IsQuotientCoveringMap q G`): the fibres of `q` are the `G`-orbits
-and every point has a neighbourhood disjoint from its nontrivial translates. This is the situation
-of the orbit projection `M → M / G` of a free action of a finite group, for instance by
-isometries of a closed manifold. If `q` is a local isometry onto a Riemannian metric on `N`, then
-it pushes the Riemannian volume of `M` forward to `|G|` times the Riemannian volume of `N`:
+Let a finite group $`G` act on a Riemannian manifold $`M`, and let $`q : M \to N` be a quotient
+covering map for this action ({name}`IsQuotientCoveringMap` of $`q` and $`G`): the fibres of $`q`
+are the $`G`-orbits and every point has a neighbourhood disjoint from its nontrivial translates.
+This is the situation of the orbit projection $`M \to M / G` of a free action of a finite group, for
+instance by isometries of a closed manifold. If $`q` is a local isometry onto a Riemannian metric on
+$`N`, then it pushes the Riemannian volume of $`M` forward to $`|G|` times the Riemannian volume of
+$`N`:
 
-`q_* vol_M = |G| • vol_N`.
+$`q_* \operatorname{vol}_M = |G| \cdot \operatorname{vol}_N`.
 
-So `vol_M (q⁻¹ B) = |G| vol_N B` for measurable `B`, and pulling back along `q` multiplies
-integrals by the covering degree `|G|`: `∫ f ∘ q = |G| ∫ f`, and `Lᵖ` norms by `|G| ^ (1/p)`. In
-particular `|G| ^ (-1/2) q^*` is an isometry from `L²(N)` to `L²(M)`. The translations by `G`
-preserve the volume of `M`, and the range of this isometry is exactly the subspace of
-`G`-invariant elements of `L²(M)`, so it is a unitary map onto that subspace. These are the
-normalizations used to transplant eigenfunctions of the Laplacian between the quotients of one
-manifold by almost-conjugate subgroups.
+So $`\operatorname{vol}_M (q^{-1} B) = |G| \operatorname{vol}_N B` for measurable $`B`, and pulling
+back along $`q` multiplies integrals by the covering degree $`|G|`: $`\int f \circ q = |G| \int f`,
+and $`L^p` norms by $`|G|^{1/p}`. In particular $`|G|^{-1/2} q^*` is an isometry from $`L^2(N)` to
+$`L^2(M)`. The translations by $`G` preserve the volume of $`M`, and the range of this isometry is
+exactly the subspace of $`G`-invariant elements of $`L^2(M)`, so it is a unitary map onto that
+subspace. These are the normalizations used to transplant eigenfunctions of the Laplacian between
+the quotients of one manifold by almost-conjugate subgroups.
 
-The proof is local on `N`. Near any point, `q⁻¹ D` of a small set `D` is the disjoint union of
-the `|G|` translates of one sheet, and on each sheet `q` is an injective local isometry, hence
-preserves volume (`TauCeti.riemannianVolume_image_of_inner_mfderiv`). Only the tangent
-maps of `q` are required to preserve the inner products; no separate hypothesis that `G` acts by
-isometries, or that `q` is differentiable, is needed.
+The proof is local on $`N`. Near any point, $`q^{-1} D` of a small set $`D` is the disjoint union of
+the $`|G|` translates of one sheet, and on each sheet $`q` is an injective local isometry, hence
+preserves volume ({name}`TauCeti.riemannianVolume_image_of_inner_mfderiv`). Only the tangent
+maps of $`q` are required to preserve the inner products; no separate hypothesis that $`G` acts by
+isometries, or that $`q` is differentiable, is needed.
 
-The deck group `G` preserves the volume of `M`, by the same comparison on sheets. An invariant
-element of `Lᵖ(M)` descends to a strongly measurable function on `N`
-(`IsQuotientCoveringMap.exists_stronglyMeasurable_ae_eq_comp_iff`), which lies in `Lᵖ(N)` because
-pullback along `q` multiplies `Lᵖ` norms by `|G| ^ (1/p)`.
+The deck group $`G` preserves the volume of $`M`, by the same comparison on sheets. An invariant
+element of $`L^p(M)` descends to a strongly measurable function on $`N`
+({name}`IsQuotientCoveringMap.exists_stronglyMeasurable_ae_eq_comp_iff`), which lies in $`L^p(N)`
+because pullback along $`q` multiplies $`L^p` norms by $`|G|^{1/p}`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.map_riemannianVolume`: `q_* vol_M = |G| • vol_N`.
-* `IsQuotientCoveringMap.riemannianVolume_preimage`: `vol_M (q⁻¹ B) = |G| vol_N B`.
-* `IsQuotientCoveringMap.lintegral_comp_riemannianVolume`,
-  `IsQuotientCoveringMap.integral_comp_riemannianVolume`: `∫ f ∘ q = |G| ∫ f`.
-* `IsQuotientCoveringMap.eLpNorm_comp_riemannianVolume`: `‖f ∘ q‖_p = |G| ^ (1/p) ‖f‖_p`.
-* `IsQuotientCoveringMap.measurePreserving_smul_riemannianVolume`,
-  `IsQuotientCoveringMap.smulInvariantMeasure_riemannianVolume`: the translations by `G` preserve
-  the Riemannian volume of `M`.
-* `IsQuotientCoveringMap.normalizedPullbackLp`: the normalized pullback `|G| ^ (-1/p) q^*` as a
-  linear isometry `Lᵖ(N) →ₗᵢ[𝕜] Lᵖ(M)`, with `IsQuotientCoveringMap.coeFn_normalizedPullbackLp`;
-  it sends a constant `c` to `|G| ^ (-1/p) • c`
-  (`IsQuotientCoveringMap.normalizedPullbackLp_const`).
-* `IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`: its range is the subspace of
-  `G`-invariant elements of `Lᵖ(M)`, and
-  `IsQuotientCoveringMap.compMeasurePreserving_normalizedPullbackLp` restates the invariance of its
-  values as an identity in `Lᵖ(M)`; `IsQuotientCoveringMap.range_normalizedPullbackLp_eq_invariants`
-  identifies the range with the fixed vectors of the pullback representation `TauCeti.lpKoopman`
-  of `G`.
-* `IsQuotientCoveringMap.compLp_normalizedPullbackLp`: it commutes with pointwise real-linear maps,
-  such as the real and imaginary parts of complex functions.
+* {forward}`IsQuotientCoveringMap.map_riemannianVolume`:
+  $`q_* \operatorname{vol}_M = |G| \cdot \operatorname{vol}_N`.
+* {forward}`IsQuotientCoveringMap.riemannianVolume_preimage`:
+  $`\operatorname{vol}_M (q^{-1} B) = |G| \operatorname{vol}_N B`.
+* {forward}`IsQuotientCoveringMap.lintegral_comp_riemannianVolume`,
+  {forward}`IsQuotientCoveringMap.integral_comp_riemannianVolume`: $`\int f \circ q = |G| \int f`.
+* {forward}`IsQuotientCoveringMap.eLpNorm_comp_riemannianVolume`:
+  $`\|f \circ q\|_p = |G|^{1/p} \|f\|_p`.
+* {forward}`IsQuotientCoveringMap.measurePreserving_smul_riemannianVolume`,
+  {forward}`IsQuotientCoveringMap.smulInvariantMeasure_riemannianVolume`: the translations by $`G`
+  preserve the Riemannian volume of $`M`.
+* {forward}`IsQuotientCoveringMap.normalizedPullbackLp`: the normalized pullback $`|G|^{-1/p} q^*`
+  as a linear isometry from $`L^p(N)` to $`L^p(M)`, with
+  {forward}`IsQuotientCoveringMap.coeFn_normalizedPullbackLp`; it sends a constant $`c` to
+  $`|G|^{-1/p} \cdot c` ({forward}`IsQuotientCoveringMap.normalizedPullbackLp_const`).
+* {forward}`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`: its range is the subspace of
+  $`G`-invariant elements of $`L^p(M)`, and
+  {forward}`IsQuotientCoveringMap.compMeasurePreserving_normalizedPullbackLp` restates the
+  invariance of its values as an identity in $`L^p(M)`;
+  {forward}`IsQuotientCoveringMap.range_normalizedPullbackLp_eq_invariants` identifies the range
+  with the fixed vectors of the pullback representation {name}`TauCeti.lpKoopman` of $`G`.
+* {forward}`IsQuotientCoveringMap.compLp_normalizedPullbackLp`: it commutes with pointwise
+  real-linear maps, such as the real and imaginary parts of complex functions.
 
 ## References
 
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II, Lemma 16, p. 159.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II, Lemma 16, p. 159.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (Riemannian coverings and the Riemannian density).
 -/
 
@@ -100,9 +107,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
   [IsContinuousRiemannianBundle F (fun y : N ↦ TangentSpace I' y)]
 
-/-- If `q` is injective on a measurable set `V` and `D ⊆ q '' V` is measurable, then `q⁻¹ D` is
-the disjoint union of the `|G|` translates of `V ∩ q⁻¹ D`, each of which `q` maps isometrically
-onto `D`. -/
+/-- If {lean}`q` is injective on a measurable set {lean}`V` and $`D \subseteq q '' V` is measurable,
+then $`q^{-1} D` is the disjoint union of the $`|G|` translates of $`V \cap q^{-1} D`, each of which
+{lean}`q` maps isometrically onto {lean}`D`. -/
 private theorem riemannianVolume_preimage_of_subset_image (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -143,10 +150,10 @@ private theorem riemannianVolume_preimage_of_subset_image (hq : IsQuotientCoveri
   rw [hunion, measure_iUnion hdisj hsmul, tsum_congr hpiece, ENNReal.tsum_const,
     ENat.card_eq_coe_natCard, ENat.toENNReal_coe]
 
-/-- **Riemannian volume under a finite quotient covering.** If `q : M → N` is a quotient covering
-map for an action of a finite group `G` preserving tangent inner products between manifolds of equal
-dimension, then it pushes the Riemannian volume
-of `M` forward to `|G|` times the Riemannian volume of `N`. -/
+/-- *Riemannian volume under a finite quotient covering.* If $`q : M \to N` is a quotient covering
+map for an action of a finite group {lean}`G` preserving tangent inner products between manifolds of
+equal dimension, then it pushes the Riemannian volume of {lean}`M` forward to $`|G|` times the
+Riemannian volume of {lean}`N`. -/
 theorem map_riemannianVolume (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -170,7 +177,7 @@ theorem map_riemannianVolume (hq : IsQuotientCoveringMap q G)
     ((hinj x).mono interior_subset) hDU inter_subset_right
 
 /-- The preimage of a measurable set under a finite quotient covering map preserving tangent
-inner products between manifolds of equal dimension has `|G|` times its Riemannian volume. -/
+inner products between manifolds of equal dimension has $`|G|` times its Riemannian volume. -/
 theorem riemannianVolume_preimage (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -187,7 +194,7 @@ variable {I' : ModelWithCorners ℝ E H'} [IsManifold I' 1 N]
   [IsContinuousRiemannianBundle E (fun y : N ↦ TangentSpace I' y)]
 
 /-- Pulling a nonnegative function back along a finite quotient covering map which is a local
-isometry multiplies its integral by `|G|`. -/
+isometry multiplies its integral by $`|G|`. -/
 theorem lintegral_comp_riemannianVolume (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -198,7 +205,7 @@ theorem lintegral_comp_riemannianVolume (hq : IsQuotientCoveringMap q G)
     lintegral_smul_measure, smul_eq_mul]
 
 /-- Pulling a function back along a finite quotient covering map which is a local isometry
-multiplies its Bochner integral by `|G|`. -/
+multiplies its Bochner integral by $`|G|`. -/
 theorem integral_comp_riemannianVolume (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -210,8 +217,8 @@ theorem integral_comp_riemannianVolume (hq : IsQuotientCoveringMap q G)
     integral_smul_measure, ENNReal.toReal_natCast, Nat.cast_smul_eq_nsmul]
 
 /-- Pulling a function back along a finite quotient covering map which is a local isometry
-multiplies its `Lᵖ` seminorm by `|G| ^ (1/p)`. For `p = 2` this says that `|G| ^ (-1/2) q^*` is
-an isometry from `L²(N)` to `L²(M)`. -/
+multiplies its $`L^p` seminorm by $`|G|^{1/p}`. For $`p = 2` this says that $`|G|^{-1/2} q^*` is
+an isometry from $`L^2(N)` to $`L^2(M)`. -/
 theorem eLpNorm_comp_riemannianVolume (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -224,7 +231,7 @@ theorem eLpNorm_comp_riemannianVolume (hq : IsQuotientCoveringMap q G)
     eLpNorm_smul_measure_of_ne_zero (Nat.cast_ne_zero.2 Nat.card_pos.ne'), smul_eq_mul]
 
 omit [Finite G] in
-/-- **Deck transformations preserve volume.** The translations by `G` of a quotient covering map
+/-- *Deck transformations preserve volume.* The translations by {lean}`G` of a quotient covering map
 which is a local isometry preserve the Riemannian volume. -/
 theorem measurePreserving_smul_riemannianVolume (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
@@ -263,18 +270,19 @@ theorem smulInvariantMeasure_riemannianVolume (hq : IsQuotientCoveringMap q G)
   ⟨fun g _ hA ↦ (hq.measurePreserving_smul_riemannianVolume hinner g).measure_preimage
     hA.nullMeasurableSet⟩
 
-/-! ### The normalized pullback on `Lᵖ` -/
+/-! ### The normalized pullback on $`L^p` -/
 
 section Lp
 
 variable (𝕜 : Type*) [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace 𝕜 F] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The **normalized pullback** `|G| ^ (-1/p) q^*` along a finite quotient covering map which is a
-local isometry, as a linear isometry from `Lᵖ(N)` to `Lᵖ(M)`
-(`IsQuotientCoveringMap.coeFn_normalizedPullbackLp`). It is the normalized precomposition
-`MeasureTheory.Lp.normalizedCompOfMapEqSmul` for `q_* vol_M = |G| • vol_N`. For `p = 2` it is the
-normalized pullback used to transplant eigenfunctions of the Laplacian between quotients. -/
+/-- The *normalized pullback* $`|G|^{-1/p} q^*` along a finite quotient covering map which is a
+local isometry, as a linear isometry from $`L^p(N)` to $`L^p(M)`
+({forward}`IsQuotientCoveringMap.coeFn_normalizedPullbackLp`). It is the normalized precomposition
+{name}`MeasureTheory.Lp.normalizedCompOfMapEqSmul` for
+$`q_* \operatorname{vol}_M = |G| \cdot \operatorname{vol}_N`. For $`p = 2` it is the normalized
+pullback used to transplant eigenfunctions of the Laplacian between quotients. -/
 def normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ) :
@@ -284,7 +292,8 @@ def normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
 
 variable {𝕜 p}
 
-/-- The normalized pullback of `g ∈ Lᵖ(N)` is almost everywhere `|G| ^ (-1/p) • g ∘ q`. -/
+/-- The normalized pullback of $`g \in L^p(N)` is almost everywhere $`|G|^{-1/p} \cdot g \circ q`.
+-/
 theorem coeFn_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -295,8 +304,8 @@ theorem coeFn_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     hq.continuous.aemeasurable (Nat.cast_ne_zero.2 Nat.card_pos.ne') (ENNReal.natCast_ne_top _)
     (hq.map_riemannianVolume hinner rfl) g
 
-/-- **The normalized pullback of a constant.** The normalized pullback `|G| ^ (-1/p) q^*` sends the
-constant function `c` on `N` to the constant `|G| ^ (-1/p) • c` on `M`. -/
+/-- *The normalized pullback of a constant.* The normalized pullback $`|G|^{-1/p} q^*` sends the
+constant function {lean}`c` on {lean}`N` to the constant $`|G|^{-1/p} \cdot c` on {lean}`M`. -/
 theorem normalizedPullbackLp_const (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -316,10 +325,10 @@ theorem normalizedPullbackLp_const (hq : IsQuotientCoveringMap q G)
     Lp.coeFn_const (p := p) (μ := riemannianVolume I M) c] with x h₁ h₂ h₃
   rw [h₁, h₂, Pi.smul_apply, h₃, Function.const_apply]
 
-/-- **The normalized pullback is onto the invariants.** An element of `Lᵖ(M)` lies in the range of
-the normalized pullback `|G| ^ (-1/p) q^*` from `Lᵖ(N)` exactly when it is invariant under the
-translations by `G`. Since the normalized pullback is a linear isometry, for `p = 2` it is a unitary
-map from `L²(N)` onto the `G`-invariant subspace of `L²(M)`. -/
+/-- *The normalized pullback is onto the invariants.* An element of $`L^p(M)` lies in the range of
+the normalized pullback $`|G|^{-1/p} q^*` from $`L^p(N)` exactly when it is invariant under the
+translations by {lean}`G`. Since the normalized pullback is a linear isometry, for $`p = 2` it is a
+unitary map from $`L^2(N)` onto the {lean}`G`-invariant subspace of $`L^2(M)`. -/
 theorem mem_range_normalizedPullbackLp_iff (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ)
@@ -330,9 +339,9 @@ theorem mem_range_normalizedPullbackLp_iff (hq : IsQuotientCoveringMap q G)
   exact hq.mem_range_normalizedCompOfMapEqSmul_iff
     (fun g ↦ (hq.measurePreserving_smul_riemannianVolume hinner g).quasiMeasurePreserving) _ _ _ f
 
-/-- **The normalized pullback is onto the fixed vectors.** The range of the normalized pullback
-`|G| ^ (-1/p) q^*` from `Lᵖ(N)` is the subspace of `Lᵖ(M)` fixed by the pullback representation
-`(g · f)(x) = f (g⁻¹ • x)` of the deck group `G` (`TauCeti.lpKoopman`). -/
+/-- *The normalized pullback is onto the fixed vectors.* The range of the normalized pullback
+$`|G|^{-1/p} q^*` from $`L^p(N)` is the subspace of $`L^p(M)` fixed by the pullback representation
+$`(g \cdot f)(x) = f (g^{-1} \cdot x)` of the deck group {lean}`G` ({name}`TauCeti.lpKoopman`). -/
 theorem range_normalizedPullbackLp_eq_invariants (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
       ⟪mfderiv I I' q x v, mfderiv I I' q x w⟫_ℝ = ⟪v, w⟫_ℝ) :
@@ -344,8 +353,8 @@ theorem range_normalizedPullbackLp_eq_invariants (hq : IsQuotientCoveringMap q G
     ← hq.mem_range_normalizedPullbackLp_iff (𝕜 := 𝕜) hinner, Set.mem_range]
   simp only [LinearIsometry.coe_toLinearMap]
 
-/-- **Deck invariance in `Lᵖ`.** The normalized pullback of `f ∈ Lᵖ(N)` is invariant under
-composition with the translation by every `g : G`. -/
+/-- *Deck invariance in $`L^p`.* The normalized pullback of $`f \in L^p(N)` is invariant under
+composition with the translation by every $`g : G`. -/
 @[simp]
 theorem compMeasurePreserving_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     (hinner : ∀ x (v w : TangentSpace I x),
@@ -357,10 +366,11 @@ theorem compMeasurePreserving_normalizedPullbackLp (hq : IsQuotientCoveringMap q
   Lp.ext ((Lp.coeFn_compMeasurePreserving _ _).trans
     ((hq.mem_range_normalizedPullbackLp_iff hinner _).1 ⟨f, rfl⟩ g))
 
-/-- **The normalized pullback commutes with pointwise real-linear maps.** For a continuous
-real-linear map `L : F → F'`, applying `L` pointwise to the normalized pullback of `g ∈ Lᵖ(N)` gives
-the normalized pullback of `L ∘ g`. For instance the normalized pullback commutes with taking real
-and imaginary parts of complex functions, and with regarding real functions as complex ones. -/
+/-- *The normalized pullback commutes with pointwise real-linear maps.* For a continuous real-linear
+map $`L : F \to F'`, applying {lean}`L` pointwise to the normalized pullback of $`g \in L^p(N)`
+gives the normalized pullback of $`L \circ g`. For instance the normalized pullback commutes with
+taking real and imaginary parts of complex functions, and with regarding real functions as complex
+ones. -/
 theorem compLp_normalizedPullbackLp {𝕜' : Type*} [NormedField 𝕜'] [NormedAlgebra ℝ 𝕜']
     {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜' F'] [NormedSpace ℝ F]
     [IsScalarTower ℝ 𝕜 F] [NormedSpace ℝ F'] [IsScalarTower ℝ 𝕜' F'] (L : F →L[ℝ] F')

@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Geodesic
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Integrable.EnergyMomentumMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy–momentum map of the geodesic flow of a surface of revolution
 
-The geodesic flow of the surface of revolution `(u, v) ↦ (f(v) cos u, f(v) sin u, g(v))` has two
-conserved quantities: the energy `E = ½ (f(v)² w₁² + (f'(v)² + g'(v)²) w₂²)` of a velocity `w` at
-the point `(u, v)`, and Clairaut's angular momentum `L = f(v)² w₁`. Their momentum map
-`(E, L)` is `TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap`, the energy–momentum map
-`TauCeti.energyMomentumMap` of the two, and it is constant along every geodesic
-(`TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap_eq_of_isGeodesicCurveOn`).
+The geodesic flow of the surface of revolution $`(u, v) \mapsto (f(v) \cos u, f(v) \sin u, g(v))`
+has two conserved quantities: the energy
+$`E = \frac{1}{2} (f(v)^2 w_1^2 + (f'(v)^2 + g'(v)^2) w_2^2)` of a velocity $`w` at the point
+$`(u, v)`, and Clairaut's angular momentum $`L = f(v)^2 w_1`. Their momentum map $`(E, L)` is
+{forward}`TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap`, the energy–momentum map
+{name}`TauCeti.energyMomentumMap` of the two, and it is constant along every geodesic
+({forward}`TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap_eq_of_isGeodesicCurveOn`).
 
-Its level sets reduce the geodesic equations to an equation for the meridional coordinate `v`
-alone. On the level set `{E = E₀, L = a}` the meridional velocity satisfies
-`f(v)² (f'(v)² + g'(v)²) w₂² = 2 E₀ f(v)² − a²`
-(`TauCeti.SurfaceOfRevolution.sq_mul_profileSpeedSq_mul_sq_eq_of_geodesicEnergyMomentumMap_eq`).
-The second-order meridional equation of a geodesic of momentum `a` needs only the momentum, so it
+Its level sets reduce the geodesic equations to an equation for the meridional coordinate $`v`
+alone. On the level set $`\{E = E_0, L = a\}` the meridional velocity satisfies
+$`f(v)^2 (f'(v)^2 + g'(v)^2) w_2^2 = 2 E_0 f(v)^2 - a^2`
+({forward}`TauCeti.SurfaceOfRevolution.sq_mul_profileSpeedSq_mul_sq_eq_of_geodesicEnergyMomentumMap_eq`).
+The second-order meridional equation of a geodesic of momentum $`a` needs only the momentum, so it
 sits with the geodesic equations
-(`TauCeti.SurfaceOfRevolution.derivWithin_derivWithin_snd_eq_of_isGeodesicCurveOn`).
+({name}`TauCeti.SurfaceOfRevolution.derivWithin_derivWithin_snd_eq_of_isGeodesicCurveOn`).
 
 ## Main declarations
 
-* `TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap`: the energy–momentum map `(E, L)` of the
-  geodesic flow, on points and velocities in the revolution coordinates.
-* `TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap_eq_of_isGeodesicCurveOn`: it is constant
-  along every geodesic on a connected parameter set.
+* {forward}`TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap`: the energy–momentum map
+  $`(E, L)` of the geodesic flow, on points and velocities in the revolution coordinates.
+* {forward}`TauCeti.SurfaceOfRevolution.geodesicEnergyMomentumMap_eq_of_isGeodesicCurveOn`: it is
+  constant along every geodesic on a connected parameter set.
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_,
   [electronic edition](https://academicweb.nd.edu/~lnicolae/Lectures.pdf),
   Example 5.1.16 and Theorem 5.1.17, pp. 211–212 (Clairaut's relation).
 -/
@@ -52,15 +56,15 @@ open TauCeti.Manifold
 local notation "P" => ℝ × ℝ
 local notation "IP" => 𝓘(ℝ, P)
 
-/-- The **energy–momentum map of the geodesic flow** of a surface of revolution, at a point `x.1`
-and a velocity `x.2` in the revolution coordinates `(u, v)`: the energy, half the squared length
-`f(v)² w₁² + (f'(v)² + g'(v)²) w₂²` of the velocity `w` in the first fundamental form `metric f g`,
-and Clairaut's angular momentum `f(v)² w₁`. -/
+/-- The *energy–momentum map of the geodesic flow* of a surface of revolution, at a point $`x_1` and
+a velocity $`x_2` in the revolution coordinates $`(u, v)`: the energy, half the squared length
+$`f(v)^2 w_1^2 + (f'(v)^2 + g'(v)^2) w_2^2` of the velocity $`w` in the first fundamental form
+{lean}`metric f g`, and Clairaut's angular momentum $`f(v)^2 w_1`. -/
 def geodesicEnergyMomentumMap (f g : ℝ → ℝ) : P × P → Fin 2 → ℝ :=
   energyMomentumMap (fun x ↦ metric f g x.1 x.2 x.2 / 2) (fun x ↦ angularMomentum f x.1.2 x.2.1)
 
-/-- The energy–momentum map of the geodesic flow is `TauCeti.energyMomentumMap` of the energy and
-Clairaut's angular momentum. -/
+/-- The energy–momentum map of the geodesic flow is {name}`TauCeti.energyMomentumMap` of the energy
+and Clairaut's angular momentum. -/
 theorem geodesicEnergyMomentumMap_def (f g : ℝ → ℝ) :
     geodesicEnergyMomentumMap f g =
       energyMomentumMap (fun x ↦ metric f g x.1 x.2 x.2 / 2)
@@ -81,8 +85,8 @@ theorem geodesicEnergyMomentumMap_one (f g : ℝ → ℝ) (x : P × P) :
     geodesicEnergyMomentumMap f g x 1 = angularMomentum f x.1.2 x.2.1 :=
   energyMomentumMap_one _ _ x
 
-/-- The energy–momentum map of the geodesic flow at the point `p = (u, v)` and the velocity `w` is
-`(½ (f(v)² w₁² + (f'(v)² + g'(v)²) w₂²), f(v)² w₁)`. -/
+/-- The energy–momentum map of the geodesic flow at the point $`p = (u, v)` and the velocity
+{lean}`w` is $`\left(\frac{1}{2} (f(v)^2 w_1^2 + (f'(v)^2 + g'(v)^2) w_2^2), f(v)^2 w_1\right)`. -/
 theorem geodesicEnergyMomentumMap_apply (f g : ℝ → ℝ) (p w : P) :
     geodesicEnergyMomentumMap f g (p, w) =
       ![(f p.2 ^ 2 * w.1 ^ 2 + profileSpeedSq f g p.2 * w.2 ^ 2) / 2, f p.2 ^ 2 * w.1] := by
@@ -91,9 +95,9 @@ theorem geodesicEnergyMomentumMap_apply (f g : ℝ → ℝ) (p w : P) :
     and_true]
   ring
 
-/-- **The meridional first integral.** On the level set `{E = E₀, L = a}` of the energy–momentum
-map of the geodesic flow, the meridional velocity `w₂` at the profile parameter `v` satisfies
-`f(v)² (f'(v)² + g'(v)²) w₂² = 2 E₀ f(v)² − a²`. -/
+/-- *The meridional first integral.* On the level set $`\{E = E_0, L = a\}` of the energy–momentum
+map of the geodesic flow, the meridional velocity $`w_2` at the profile parameter $`v` satisfies
+$`f(v)^2 (f'(v)^2 + g'(v)^2) w_2^2 = 2 E_0 f(v)^2 - a^2`. -/
 theorem sq_mul_profileSpeedSq_mul_sq_eq_of_geodesicEnergyMomentumMap_eq {f g : ℝ → ℝ}
     {x : P × P} {E a : ℝ} (hx : geodesicEnergyMomentumMap f g x = ![E, a]) :
     f x.1.2 ^ 2 * profileSpeedSq f g x.1.2 * x.2.2 ^ 2 = 2 * E * f x.1.2 ^ 2 - a ^ 2 := by
@@ -117,7 +121,7 @@ variable {f g : ℝ → ℝ} {U : Opens P}
 
 include hmetric hf hg
 
-/-- **Conservation of energy and momentum.** The energy–momentum map of the geodesic flow of a
+/-- *Conservation of energy and momentum.* The energy–momentum map of the geodesic flow of a
 surface of revolution is constant along every geodesic on a connected parameter set: the position
 and coordinate velocity of the geodesic have the same energy and the same Clairaut angular
 momentum at any two parameters. -/

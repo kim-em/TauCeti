@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Basic
 import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition and smooth ambient isotopy
@@ -16,9 +19,10 @@ the target transports the isotopy by conjugation.
 
 ## Main results
 
-* `TauCeti.SmoothAmbientIsotopic.precomp_iff_of_surjective`: cancel a common surjective
+* {forward}`TauCeti.SmoothAmbientIsotopic.precomp_iff_of_surjective`: cancel a common surjective
   precomposition.
-* `TauCeti.SmoothAmbientIsotopic.postcomp`: transport an ambient isotopy under a diffeomorphism.
+* {forward}`TauCeti.SmoothAmbientIsotopic.postcomp`: transport an ambient isotopy under a
+  diffeomorphism.
 -/
 
 public section

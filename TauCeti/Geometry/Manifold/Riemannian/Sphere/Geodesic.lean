@@ -13,27 +13,35 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Immersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Great-circle geodesics of the round sphere
 
-For orthogonal unit vectors `p, q`, the curve `cos(t) p + sin(t) q` is a unit-speed
-geodesic for the native round metric. Its ambient acceleration is minus its position,
-so the Gauss formula makes its intrinsic acceleration zero. Uniqueness identifies these
-curves with the Riemannian exponential map, without a completeness assumption or a change
-from the sphere's native manifold structure. In dimension two every point of the unit circle
-lies on the great circle through any orthonormal pair (`exists_mem_Ioc_sphereGreatCircle_eq`).
+For orthogonal unit vectors $`p, q`, the curve $`\cos(t) p + \sin(t) q` is a unit-speed geodesic for
+the native round metric. Its ambient acceleration is minus its position, so the Gauss formula makes
+its intrinsic acceleration zero. Uniqueness identifies these curves with the Riemannian exponential
+map, without a completeness assumption or a change from the sphere's native manifold structure. In
+dimension two every point of the unit circle lies on the great circle through any orthonormal pair
+({forward (full := TauCeti.exists_mem_Ioc_sphereGreatCircle_eq)}`exists_mem_Ioc_sphereGreatCircle_eq`).
 
-Consequently every maximal geodesic is defined on all of `ℝ` (`geodesicInterval_sphere`), the
-exponential domain is the whole tangent space (`expDomain_sphere`), and for every tangent vector
-`v`, `coe_riemannianExp_sphere` gives `exp_p(v) = cos(‖v‖) p + (sin(‖v‖) / ‖v‖) dι_p(v)`,
-yielding `inner_coe_riemannianExp_sphere` and antipodal evaluation at norm `π`
-(`riemannianExp_sphere_eq_neg_of_norm_eq_pi`). The antipodal shift by `π` is recorded as
-`Function.Antiperiodic`, whose standard API also gives period `2π`.
+Consequently every maximal geodesic is defined on all of $`\mathbb{R}`
+({forward (full := TauCeti.geodesicInterval_sphere)}`geodesicInterval_sphere`), the exponential
+domain is the whole tangent space ({forward (full := TauCeti.expDomain_sphere)}`expDomain_sphere`),
+and for every tangent vector $`v`,
+{forward (full := TauCeti.coe_riemannianExp_sphere)}`coe_riemannianExp_sphere` gives
+$`\exp_p(v) = \cos(\|v\|) p + \frac{\sin(\|v\|)}{\|v\|} d\iota_p(v)`, yielding
+{forward (full := TauCeti.inner_coe_riemannianExp_sphere)}`inner_coe_riemannianExp_sphere` and
+antipodal evaluation at norm $`\pi`
+({forward (full := TauCeti.riemannianExp_sphere_eq_neg_of_norm_eq_pi)}`riemannianExp_sphere_eq_neg_of_norm_eq_pi`).
+The antipodal shift by $`\pi` is recorded as {name}`Function.Antiperiodic`, whose standard API also
+gives period $`2\pi`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 5,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 5,
   geodesics of the round sphere.
 -/
 
@@ -69,7 +77,7 @@ def sphereGreatCircle (p q : sphere (0 : E) 1) (hpq : inner ℝ (p : E) (q : E) 
   ext
   simp
 
-/-- At angle `π / 2` a great circle reaches its second defining unit vector. -/
+/-- At angle $`\pi / 2` a great circle reaches its second defining unit vector. -/
 @[simp] theorem sphereGreatCircle_pi_div_two (p q : sphere (0 : E) 1)
     (hpq : inner ℝ (p : E) (q : E) = 0) :
     sphereGreatCircle p q hpq (Real.pi / 2) = q := by
@@ -84,7 +92,7 @@ theorem inner_sphereGreatCircle_left (p q : sphere (0 : E) 1)
   simp [inner_add_right, real_inner_smul_right, hpq]
 
 /-- On a two-dimensional inner product space, every point of the unit circle lies on the great
-circle through orthogonal unit vectors `p` and `q`, at an angle in `(-π, π]`. -/
+circle through orthogonal unit vectors {lean}`p` and {lean}`q`, at an angle in $`(-\pi, \pi]`. -/
 theorem exists_mem_Ioc_sphereGreatCircle_eq (hE : finrank ℝ E = 2)
     (p q : sphere (0 : E) 1) (hpq : inner ℝ (p : E) (q : E) = 0) (x : sphere (0 : E) 1) :
     ∃ θ ∈ Ioc (-Real.pi) Real.pi, sphereGreatCircle p q hpq θ = x := by
@@ -235,7 +243,7 @@ private theorem exists_sphereGreatCircle_isGeodesicCurveOnFrom {p : sphere (0 : 
   rwa [smul_inv_smul₀ ha v] at hgeo
 
 /-- The round-sphere exponential in ambient coordinates. At the zero tangent vector the
-totalized coefficient `sin ‖v‖ / ‖v‖` is zero, and the formula still gives the base point.
+totalized coefficient $`\sin \|v\| / \|v\|` is zero, and the formula still gives the base point.
 This includes the zero-dimensional sphere. -/
 @[simp] theorem coe_riemannianExp_sphere (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
     (riemannianExp (𝓡 n) (sphere (0 : E) 1) p v : E) =
@@ -250,7 +258,7 @@ This includes the zero-dimensional sphere. -/
   simpa only [riemannianExp_def, coe_sphereGreatCircle, mul_one, hq, smul_smul,
     div_eq_mul_inv] using h
 
-/-- A great circle reaches the antipodal point after an additional angle `π`. -/
+/-- A great circle reaches the antipodal point after an additional angle $`\pi`. -/
 theorem antiperiodic_sphereGreatCircle (p q : sphere (0 : E) 1)
     (hpq : inner ℝ (p : E) (q : E) = 0) :
     Function.Antiperiodic (sphereGreatCircle p q hpq) Real.pi := by
@@ -258,7 +266,7 @@ theorem antiperiodic_sphereGreatCircle (p q : sphere (0 : E) 1)
   ext
   simp [Real.cos_add_pi, Real.sin_add_pi, neg_smul, neg_add_rev, add_comm]
 
-/-- Every maximal geodesic of the round unit sphere is defined on all of `ℝ`. -/
+/-- Every maximal geodesic of the round unit sphere is defined on all of $`\mathbb{R}`. -/
 @[simp] theorem geodesicInterval_sphere (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
     geodesicInterval (𝓡 n) (sphere (0 : E) 1) p v = univ := by
   by_cases hv : v = 0
@@ -267,14 +275,14 @@ theorem antiperiodic_sphereGreatCircle (p q : sphere (0 : E) 1)
   exact eq_univ_of_univ_subset (hgeo.subset_geodesicInterval_of_isPreconnected isPreconnected_univ)
 
 /-- The exponential map of the round unit sphere is defined on the whole tangent space at every
-point. Stated without requiring callers to synthesize `FiniteDimensional ℝ E` or
-`CompactSpace (sphere (0 : E) 1)` from `[Fact (finrank ℝ E = n + 1)]`. -/
+point. Stated without requiring callers to synthesize {lean}`FiniteDimensional ℝ E` or
+{lean}`CompactSpace (sphere (0 : E) 1)` from {lean}`[Fact (finrank ℝ E = n + 1)]`. -/
 @[simp] theorem expDomain_sphere (p : sphere (0 : E) 1) :
     expDomain (𝓡 n) (sphere (0 : E) 1) p = univ := by
   ext v; simp [mem_expDomain_iff, geodesicInterval_sphere (n := n)]
 
-/-- Every radial curve `t ↦ exp_p (t • v)` on the round unit sphere is a global geodesic on
-`univ`. -/
+/-- Every radial curve $`t \mapsto \exp_p (t \cdot v)` on the round unit sphere is a global geodesic
+on {name}`univ`. -/
 theorem isGeodesicCurveOn_riemannianExp_smul_sphere_univ (p : sphere (0 : E) 1)
     (v : TangentSpace (𝓡 n) p) :
     IsGeodesicCurveOn (𝓡 n)
@@ -283,8 +291,8 @@ theorem isGeodesicCurveOn_riemannianExp_smul_sphere_univ (p : sphere (0 : E) 1)
     isGeodesicCurveOnFrom_riemannianExp_smul (I := 𝓡 n) (M := sphere (0 : E) 1)
       p v).isGeodesicCurveOn
 
-/-- Along any radial geodesic `t ↦ exp_p (t • v)` on `Sⁿ`, the Riemannian length on `[0, 1]` is
-`‖v‖ₑ` (for every `v`, including `‖v‖ ≥ π`). -/
+/-- Along any radial geodesic $`t \mapsto \exp_p (t \cdot v)` on $`S^n`, the Riemannian length on
+$`[0, 1]` is {lean}`‖v‖ₑ` (for every {lean}`v`, including $`\|v\| \ge \pi`). -/
 @[simp] theorem pathELength_riemannianExp_smul_sphere_zero_one (p : sphere (0 : E) 1)
     (v : TangentSpace (𝓡 n) p) :
     pathELength (𝓡 n) (fun t : ℝ ↦ riemannianExp (𝓡 n) (sphere (0 : E) 1) p (t • v)) 0 1 =
@@ -292,7 +300,7 @@ theorem isGeodesicCurveOn_riemannianExp_smul_sphere_univ (p : sphere (0 : E) 1)
   rw [pathELength_riemannianExp_smul_of_mem_geodesicInterval (by simp) (by simp), sub_zero,
     ENNReal.ofReal_one, mul_one]
 
-/-- The ambient inner product of `p` with `exp_p v` on the unit sphere is `cos ‖v‖`. -/
+/-- The ambient inner product of {lean}`p` with $`\exp_p v` on the unit sphere is $`\cos \|v\|`. -/
 theorem inner_coe_riemannianExp_sphere (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :
     ⟪(p : E), (riemannianExp (𝓡 n) (sphere (0 : E) 1) p v : E)⟫_ℝ = Real.cos ‖v‖ := by
   rw [coe_riemannianExp_sphere, inner_add_right, real_inner_smul_right, real_inner_smul_right,
@@ -300,7 +308,7 @@ theorem inner_coe_riemannianExp_sphere (p : sphere (0 : E) 1) (v : TangentSpace 
     inner_coe_mvfderiv_subtypeVal_sphere]
   simp
 
-/-- Every tangent vector of norm `π` at `p : Sⁿ` exponentiates to the antipodal point `-p`. -/
+/-- Every tangent vector of norm $`\pi` at $`p : S^n` exponentiates to the antipodal point $`-p`. -/
 theorem riemannianExp_sphere_eq_neg_of_norm_eq_pi {p : sphere (0 : E) 1}
     {v : TangentSpace (𝓡 n) p} (hv : ‖v‖ = Real.pi) :
     riemannianExp (𝓡 n) (sphere (0 : E) 1) p v = -p := by

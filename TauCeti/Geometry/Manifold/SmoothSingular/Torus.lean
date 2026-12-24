@@ -13,53 +13,60 @@ import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 import TauCeti.MeasureTheory.Integral.FullSimplex
 import TauCeti.MeasureTheory.Integral.Rectangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period of a closed two-form on the class of a torus is its integral
 
-For positive periods `p` and `q`, the class of the parameter torus
-`[T] = [ℝ / pℤ] × [ℝ / qℤ] ∈ H₂(ℝ / pℤ × ℝ / qℤ; ℤ)` (`TauCeti.addCircleProdFundamentalClass`)
-is the cross product of the circuit classes of the two circles. This file proves that pairing a
-closed two-form `φ` with it computes the integral of `φ` over the torus, oriented as the product of
-the positive orientations of the two circles:
+For positive periods $`p` and $`q`, the class of the parameter torus
+$`[T] = [\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}] \in H_2(\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}; \mathbb{Z})`
+({name}`TauCeti.addCircleProdFundamentalClass`) is the cross product of the circuit classes of the
+two circles. This file proves that pairing a closed two-form $`\varphi` with it computes the
+integral of $`\varphi` over the torus, oriented as the product of the positive orientations of the
+two circles:
 
-`⟨[φ], [T]⟩ = ∫_T φ`
+$`\langle[\varphi], [T]\rangle = \int_T \varphi`
 
-(`TauCeti.closedFormHomologyPeriod_addCircleProdFundamentalClass`). This is the comparison of the
-integration of top forms with the de Rham pairing against fundamental classes, for the
+({forward}`TauCeti.closedFormHomologyPeriod_addCircleProdFundamentalClass`). This is the comparison
+of the integration of top forms with the de Rham pairing against fundamental classes, for the
 two-dimensional torus. Combined with naturality of the periods, it computes the periods of closed
-two-forms on the class of every smooth parametrized torus, such as the torus `(ℝ / ℤ) × γ` over a
-closed orbit `γ` of a suspension flow, as integrals over the parameter torus.
+two-forms on the class of every smooth parametrized torus, such as the torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` over a closed orbit $`\gamma` of a suspension flow, as
+integrals over the parameter torus.
 
-The proof represents `[T]` by an explicit smooth cycle. The cross product of the classes of the
-circuits `s ↦ [s p]` and `t ↦ [t q]` is the class of their shuffle product
-(`TauCeti.addCircleProdFundamentalClass_eq_homologyπ`), the difference of the two singular
-`2`-simplices `y ↦ ([(y₀ + y₁) p], [y₁ q])` and `y ↦ ([y₁ p], [(y₀ + y₁) q])` of the torus, read on
-the full-dimensional simplex `Δ² ⊆ ℝ²`. Both are smooth: they are the quotient map
-`ℝ × ℝ → ℝ / pℤ × ℝ / qℤ` composed with linear maps of determinants `p q` and `-p q`. So the period
-of `φ` is the difference of the integrals of `φ` over the two simplices. On `Δ²` an alternating
-form of degree two is its value on the standard basis times the determinant, so this difference is
-`p q` times the sum of the integrals of `f(s, t) = φ_([s p], [t q])((1, 0), (0, 1))` over the two
-halves of the unit square, which is the integral of `f` over the square. Rescaling the square to
-the fundamental rectangle `[0, p] × [0, q]` gives the integral of `φ` over the torus
-(`AddCircle.integralTopForm_prod_eq_setIntegral`).
+The proof represents $`[T]` by an explicit smooth cycle. The cross product of the classes of the
+circuits $`s \mapsto [s p]` and $`t \mapsto [t q]` is the class of their shuffle product
+({name}`TauCeti.addCircleProdFundamentalClass_eq_homologyπ`), the difference of the two singular
+$`2`-simplices $`y \mapsto ([(y_0 + y_1) p], [y_1 q])` and $`y \mapsto ([y_1 p], [(y_0 + y_1) q])`
+of the torus, read on the full-dimensional simplex $`\Delta^2 \subseteq \mathbb{R}^2`. Both are
+smooth: they are the quotient map
+$`\mathbb{R} \times \mathbb{R} \to \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+composed with linear maps of determinants $`p q` and $`-p q`. So the period of $`\varphi` is the
+difference of the integrals of $`\varphi` over the two simplices. On $`\Delta^2` an alternating form
+of degree two is its value on the standard basis times the determinant, so this difference is $`p q`
+times the sum of the integrals of $`f(s, t) = \varphi_{[s p], [t q]}((1, 0), (0, 1))` over the two
+halves of the unit square, which is the integral of $`f` over the square. Rescaling the square to
+the fundamental rectangle $`[0, p] \times [0, q]` gives the integral of $`\varphi` over the torus
+({name}`AddCircle.integralTopForm_prod_eq_setIntegral`).
 
 ## Main results
 
-* `TauCeti.closedFormHomologyPeriod_addCircleProdFundamentalClass`: the period of a closed
+* {forward}`TauCeti.closedFormHomologyPeriod_addCircleProdFundamentalClass`: the period of a closed
   two-form on the class of the torus is its integral over the torus.
-* `TauCeti.closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass`: the
+* {forward}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass`: the
   period of a closed two-form on the image of the class of the torus under a smooth map is the
   integral of its pullback over the torus.
-* `AddCircle.wedgeTimeForm`: the closed area form `ds_p ∧ dt_q` of the torus, with period `p q` on
-  the class of the torus
-  (`AddCircle.closedFormHomologyPeriod_wedgeTimeForm_addCircleProdFundamentalClass`).
+* {forward}`AddCircle.wedgeTimeForm`: the closed area form $`ds_p \land dt_q` of the torus, with
+  period $`p q` on the class of the torus
+  ({forward}`AddCircle.closedFormHomologyPeriod_wedgeTimeForm_addCircleProdFundamentalClass`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18 (integration over smooth
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18 (integration over smooth
   singular chains and the de Rham homomorphism).
-* A. Hatcher, *Algebraic Topology*, Section 3.B (the cross product, computed on cycles by the
+* A. Hatcher, _Algebraic Topology_, Section 3.B (the cross product, computed on cycles by the
   shuffle product).
 -/
 
@@ -78,14 +85,14 @@ section Simplex
 
 variable (p q : ℝ)
 
-/-- The linear map `y ↦ ((y₀ + y₁) p, y₁ q)`, which parametrizes the first simplex of the torus
-cycle in the real coordinates of the two circles. -/
+/-- The linear map $`y \mapsto ((y_0 + y_1) p, y_1 q)`, which parametrizes the first simplex of the
+torus cycle in the real coordinates of the two circles. -/
 private def lowerMap : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ :=
   (p • (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2) + EuclideanSpace.proj 1)).prod
     (q • EuclideanSpace.proj 1)
 
-/-- The linear map `y ↦ (y₁ p, (y₀ + y₁) q)`, which parametrizes the second simplex of the torus
-cycle in the real coordinates of the two circles. -/
+/-- The linear map $`y \mapsto (y_1 p, (y_0 + y_1) q)`, which parametrizes the second simplex of the
+torus cycle in the real coordinates of the two circles. -/
 private def upperMap : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ :=
   (p • EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).prod
     (q • (EuclideanSpace.proj 0 + EuclideanSpace.proj 1))
@@ -98,8 +105,8 @@ private theorem upperMap_apply (y : EuclideanSpace ℝ (Fin 2)) :
     upperMap p q y = (p * y 1, q * (y 0 + y 1)) :=
   (rfl)
 
-/-- The degeneracy `s₁ c_p` of the circuit simplex of `ℝ / pℤ`, read on `Δ²`, is
-`y ↦ [(y₀ + y₁) p]`. -/
+/-- The degeneracy $`s_1 c_p` of the circuit simplex of $`\mathbb{R} / p\mathbb{Z}`, read on
+$`\Delta^2`, is $`y \mapsto [(y_0 + y_1) p]`. -/
 private theorem toSSetObjEquiv_σ_one_circuitSimplex (y : fullSimplex 2) :
     (TopCat.of (AddCircle p)).toSSetObjEquiv _
         ((TopCat.toSSet.obj _).σ 1 (AddCircle.circuitSimplex p)) (fullSimplexEquivStdSimplex 2 y) =
@@ -109,7 +116,8 @@ private theorem toSSetObjEquiv_σ_one_circuitSimplex (y : fullSimplex 2) :
   exact congrArg (fun t : ℝ ↦ ((p * t : ℝ) : AddCircle p))
     (homeomorphI_map_predAbove_one_fullSimplexEquivStdSimplex_coe y)
 
-/-- The degeneracy `s₀ c_p` of the circuit simplex of `ℝ / pℤ`, read on `Δ²`, is `y ↦ [y₁ p]`. -/
+/-- The degeneracy $`s_0 c_p` of the circuit simplex of $`\mathbb{R} / p\mathbb{Z}`, read on
+$`\Delta^2`, is $`y \mapsto [y_1 p]`. -/
 private theorem toSSetObjEquiv_σ_zero_circuitSimplex (y : fullSimplex 2) :
     (TopCat.of (AddCircle p)).toSSetObjEquiv _
         ((TopCat.toSSet.obj _).σ 0 (AddCircle.circuitSimplex p)) (fullSimplexEquivStdSimplex 2 y) =
@@ -119,8 +127,8 @@ private theorem toSSetObjEquiv_σ_zero_circuitSimplex (y : fullSimplex 2) :
   exact congrArg (fun t : ℝ ↦ ((p * t : ℝ) : AddCircle p))
     (homeomorphI_map_predAbove_zero_fullSimplexEquivStdSimplex_coe y)
 
-/-- The first simplex `(s₁ c_p, s₀ c_q)` of the shuffle product of the circuit simplices, read on
-`Δ²`, is `y ↦ ([(y₀ + y₁) p], [y₁ q])`. -/
+/-- The first simplex $`(s_1 c_p, s_0 c_q)` of the shuffle product of the circuit simplices, read on
+$`\Delta^2`, is $`y \mapsto ([(y_0 + y_1) p], [y_1 q])`. -/
 private theorem toSSetObjEquiv_lower (y : fullSimplex 2) :
     (TopCat.of (AddCircle p × AddCircle q)).toSSetObjEquiv _
         ((Functor.LaxMonoidal.μ TopCat.toSSet (TopCat.of (AddCircle p))
@@ -135,8 +143,8 @@ private theorem toSSetObjEquiv_lower (y : fullSimplex 2) :
     (fullSimplexEquivStdSimplex 2 y)).trans
     (Prod.ext (toSSetObjEquiv_σ_one_circuitSimplex p y) (toSSetObjEquiv_σ_zero_circuitSimplex q y))
 
-/-- The second simplex `(s₀ c_p, s₁ c_q)` of the shuffle product of the circuit simplices, read on
-`Δ²`, is `y ↦ ([y₁ p], [(y₀ + y₁) q])`. -/
+/-- The second simplex $`(s_0 c_p, s_1 c_q)` of the shuffle product of the circuit simplices, read
+on $`\Delta^2`, is $`y \mapsto ([y_1 p], [(y_0 + y_1) q])`. -/
 private theorem toSSetObjEquiv_upper (y : fullSimplex 2) :
     (TopCat.of (AddCircle p × AddCircle q)).toSSetObjEquiv _
         ((Functor.LaxMonoidal.μ TopCat.toSSet (TopCat.of (AddCircle p))
@@ -159,14 +167,15 @@ section Integral
 
 variable {p q : ℝ} [Fact (0 < p)] [Fact (0 < q)]
 
-/-- The value `φ_([s], [t])((1, 0), (0, 1))` of a two-form of the torus on the standard frame at
-the image of `(s, t)`: the integrand of `AddCircle.integralTopForm_prod_eq_setIntegral`. -/
+/-- The value $`\varphi_{[s], [t]}((1, 0), (0, 1))` of a two-form of the torus on the standard frame
+at the image of $`(s, t)`: the integrand of {name}`AddCircle.integralTopForm_prod_eq_setIntegral`.
+-/
 private abbrev torusIntegrand (φ : RoughForm (𝓘(ℝ).prod 𝓘(ℝ)) (AddCircle p × AddCircle q) ℝ 2)
     (z : ℝ × ℝ) : ℝ :=
   φ ((z.1 : AddCircle p), (z.2 : AddCircle q)) ![((1 : ℝ), (0 : ℝ)), (0, 1)]
 
-/-- The smooth singular simplex of the torus which, read on `Δ²`, is the quotient map composed with
-a linear map `A`. -/
+/-- The smooth singular simplex of the torus which, read on $`\Delta^2`, is the quotient map
+composed with a linear map {lean}`A`. -/
 private def torusSimplex (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ)
     (τ : (TopCat.toSSet.obj (TopCat.of (AddCircle p × AddCircle q))) _⦋2⦌)
     (hτ : ∀ y : fullSimplex 2, (TopCat.of (AddCircle p × AddCircle q)).toSSetObjEquiv _ τ
@@ -183,8 +192,8 @@ variable {A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ}
     (fullSimplexEquivStdSimplex 2 y) =
       Prod.map ((↑) : ℝ → AddCircle p) ((↑) : ℝ → AddCircle q) (A y)}
 
-/-- The integral of a two-form over a torus simplex with linear part `A` is the integral over `Δ²`
-of the determinant of `A` times the torus integrand at `A y`. -/
+/-- The integral of a two-form over a torus simplex with linear part {lean}`A` is the integral over
+$`\Delta^2` of the determinant of {lean}`A` times the torus integrand at $`A(y)`. -/
 private theorem integral_torusSimplex
     (φ : RoughForm (𝓘(ℝ).prod 𝓘(ℝ)) (AddCircle p × AddCircle q) ℝ 2) :
     (torusSimplex A τ hτ).integral φ = ∫ y in fullSimplex 2,
@@ -229,11 +238,11 @@ section Cycle
 
 variable (p q : ℝ) [Fact (0 < p)] [Fact (0 < q)]
 
-/-- The smooth simplex `y ↦ ([(y₀ + y₁) p], [y₁ q])` of the torus. -/
+/-- The smooth simplex $`y \mapsto ([(y_0 + y_1) p], [y_1 q])` of the torus. -/
 private abbrev lowerSimplex : SmoothSimplex (𝓘(ℝ).prod 𝓘(ℝ)) (AddCircle p × AddCircle q) 2 :=
   torusSimplex (lowerMap p q) _ (toSSetObjEquiv_lower p q)
 
-/-- The smooth simplex `y ↦ ([y₁ p], [(y₀ + y₁) q])` of the torus. -/
+/-- The smooth simplex $`y \mapsto ([y_1 p], [(y_0 + y_1) q])` of the torus. -/
 private abbrev upperSimplex : SmoothSimplex (𝓘(ℝ).prod 𝓘(ℝ)) (AddCircle p × AddCircle q) 2 :=
   torusSimplex (upperMap p q) _ (toSSetObjEquiv_upper p q)
 
@@ -292,10 +301,12 @@ end Cycle
 
 variable (p q : ℝ) [Fact (0 < p)] [Fact (0 < q)]
 
-/-- **The period of a closed two-form on the class of a torus is its integral.** For positive
-periods `p` and `q` and a closed two-form `φ` on the torus `ℝ / pℤ × ℝ / qℤ`, the period of `φ` on
-the class `[ℝ / pℤ] × [ℝ / qℤ]` of the torus is the integral of `φ` over the torus, oriented as
-the product of the positive orientations of the two circles. -/
+/-- *The period of a closed two-form on the class of a torus is its integral.* For positive periods
+{lean}`p` and {lean}`q` and a closed two-form {lean}`φ` on the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, the period of {lean}`φ` on the class
+$`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]` of the torus is the integral of
+{lean}`φ` over the torus, oriented as the product of the positive orientations of the two circles.
+-/
 theorem closedFormHomologyPeriod_addCircleProdFundamentalClass
     (φ : closedForms (𝓘(ℝ).prod 𝓘(ℝ)) (AddCircle p × AddCircle q) 2) :
     closedFormHomologyPeriod φ (addCircleProdFundamentalClass p q) =
@@ -349,10 +360,11 @@ theorem closedFormHomologyPeriod_addCircleProdFundamentalClass
             (Module.Basis.finTwoProd ℝ)) 0 0, zero_add, zero_add]
 
 variable {p q} in
-/-- **The period of a closed two-form on the image of the torus class is an integral.** For a
-smooth map `f` from the torus `ℝ / pℤ × ℝ / qℤ` to a manifold `N` and a closed two-form `φ` on `N`,
-the period of `φ` on the image `f_*[T]` of the class of the torus is the integral of `f^* φ` over
-the torus, oriented as the product of the positive orientations of the two circles. -/
+/-- *The period of a closed two-form on the image of the torus class is an integral.* For a smooth
+map {lean}`f` from the torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` to a
+manifold {lean}`N` and a closed two-form {lean}`φ` on {lean}`N`, the period of {lean}`φ` on the
+image $`f_*[T]` of the class of the torus is the integral of $`f^* \varphi` over the torus, oriented
+as the product of the positive orientations of the two circles. -/
 theorem closedFormHomologyPeriod_singularHomologyMap_addCircleProdFundamentalClass
     {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N]
@@ -375,8 +387,9 @@ open TauCeti
 
 variable (p q : ℝ) [Fact (0 < p)] [Fact (0 < q)]
 
-/-- The area form `ds_p ∧ dt_q` on the torus `ℝ / pℤ × ℝ / qℤ`, the wedge of the time forms of the
-two circles pulled back to the product, as a closed form. -/
+/-- The area form $`ds_p \land dt_q` on the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, the wedge of the time forms of the two
+circles pulled back to the product, as a closed form. -/
 def wedgeTimeForm : closedForms (𝓘(ℝ).prod 𝓘(ℝ)) (AddCircle p × AddCircle q) 2 :=
   ⟨SmoothForm.wedge (SmoothForm.mpullback Prod.fst contMDiff_fst (timeForm p))
       (SmoothForm.mpullback Prod.snd contMDiff_snd (timeForm q)),
@@ -390,8 +403,9 @@ theorem coe_wedgeTimeForm :
       (SmoothForm.mpullback Prod.snd contMDiff_snd (timeForm q)) :=
   (rfl)
 
-/-- **The area form has period `p q` on the class of the torus.** The period of `ds_p ∧ dt_q` on
-the class `[ℝ / pℤ] × [ℝ / qℤ]` of the torus is its integral `p q` over the torus. -/
+/-- *The area form has period $`p q` on the class of the torus.* The period of $`ds_p \land dt_q` on
+the class $`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]` of the torus is its
+integral $`p q` over the torus. -/
 @[simp]
 theorem closedFormHomologyPeriod_wedgeTimeForm_addCircleProdFundamentalClass :
     closedFormHomologyPeriod (wedgeTimeForm p q) (addCircleProdFundamentalClass p q) = p * q := by

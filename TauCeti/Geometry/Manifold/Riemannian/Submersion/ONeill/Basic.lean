@@ -11,37 +11,45 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # O'Neill's fundamental tensors
 
-For a Riemannian submersion, the fundamental tensors measure the parts of the
-Levi-Civita derivative that exchange the horizontal and vertical distributions.
-`oneillA` takes the horizontal part of its first argument, while `oneillT` takes
-its vertical part. Both are continuous bilinear maps on each tangent space,
-not differential operators on freely chosen extensions of tangent vectors.
+For a Riemannian submersion, the fundamental tensors measure the parts of the Levi-Civita derivative
+that exchange the horizontal and vertical distributions.
+{forward (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA` takes the horizontal part of its
+first argument, while {forward (full := TauCeti.IsRiemannianSubmersion.oneillT)}`oneillT` takes its
+vertical part. Both are continuous bilinear maps on each tangent space, not differential operators
+on freely chosen extensions of tangent vectors.
 
-The construction uses the induced endomorphism connection to differentiate the
-native horizontal orthogonal projection. Conversely, the endomorphism-connection
-derivatives of the horizontal and vertical orthogonal projections are recovered
-from `oneillA + oneillT` by `hom_starProjection_orthogonal_ker_apply` and
-`hom_starProjection_ker_apply`. The evaluation theorems identify the tensors with
-O'Neill's formulas on differentiable vector fields. For a fixed first argument, both tensors are
-skew-adjoint, by metric compatibility of the Levi-Civita connection. Both tensors are smooth
-sections of the native iterated Hom bundle, so smooth vector fields give smooth
-evaluations, and both are bounded in the Riemannian fibre norm near each point
-and on every compact subset of the source (`eventually_norm_oneillA_le`,
-`exists_norm_oneillA_le_of_isCompact`, `eventually_norm_oneillT_le`,
-`exists_norm_oneillT_le_of_isCompact`).
+The construction uses the induced endomorphism connection to differentiate the native horizontal
+orthogonal projection. Conversely, the endomorphism-connection derivatives of the horizontal and
+vertical orthogonal projections are recovered from {forward}`TauCeti.IsRiemannianSubmersion.oneillA`
++ {forward}`TauCeti.IsRiemannianSubmersion.oneillT` by
+{forward (full := TauCeti.IsRiemannianSubmersion.hom_starProjection_orthogonal_ker_apply)}`hom_starProjection_orthogonal_ker_apply`
+and
+{forward (full := TauCeti.IsRiemannianSubmersion.hom_starProjection_ker_apply)}`hom_starProjection_ker_apply`.
+The evaluation theorems identify the tensors with O'Neill's formulas on differentiable vector
+fields. For a fixed first argument, both tensors are skew-adjoint, by metric compatibility of the
+Levi-Civita connection. Both tensors are smooth sections of the native iterated Hom bundle, so
+smooth vector fields give smooth evaluations, and both are bounded in the Riemannian fibre norm near
+each point and on every compact subset of the source
+({forward (full := TauCeti.IsRiemannianSubmersion.eventually_norm_oneillA_le)}`eventually_norm_oneillA_le`,
+{forward (full := TauCeti.IsRiemannianSubmersion.exists_norm_oneillA_le_of_isCompact)}`exists_norm_oneillA_le_of_isCompact`,
+{forward (full := TauCeti.IsRiemannianSubmersion.eventually_norm_oneillT_le)}`eventually_norm_oneillT_le`,
+{forward (full := TauCeti.IsRiemannianSubmersion.exists_norm_oneillT_le_of_isCompact)}`exists_norm_oneillT_le_of_isCompact`).
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13
   (1966), 459–469, §1.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 2.
 
-The construction uses `CovariantDerivative.hom_apply` and the native smooth
-orthogonal projections from `Submersion.Smoothness`.
+The construction uses {name}`CovariantDerivative.hom_apply` and the native smooth
+orthogonal projections from {module}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Smoothness`.
 -/
 
 public section
@@ -75,14 +83,14 @@ private def exchangeTensor (x : M) :
         (fun y ↦ (mfderiv I J f y).kerᗮ.starProjection) x)
 
 /-- O'Neill's horizontal fundamental tensor, as a continuous bilinear map.
-Its defining field formula is `oneillA_apply`. -/
+Its defining field formula is {forward}`oneillA_apply`. -/
 def oneillA (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   (exchangeTensor (I := I) (J := J) (f := f) x).comp
     ((h.horizontalLift x).toContinuousLinearMap ∘L mfderiv I J f x)
 
 /-- O'Neill's vertical fundamental tensor, as a continuous bilinear map.
-Its defining field formula is `oneillT_apply`. -/
+Its defining field formula is {forward}`oneillT_apply`. -/
 def oneillT (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   (exchangeTensor (I := I) (J := J) (f := f) x).comp
@@ -130,7 +138,7 @@ private theorem exchangeTensor_apply {Y : Π x : M, TangentSpace I x} {x : M}
   abel
 
 /-- The horizontal fundamental tensor has O'Neill's field formula
-`A_X Y = v ∇_(hX)(hY) + h ∇_(hX)(vY)`. Only differentiability of `Y` at
+$`A_X Y = v\,\nabla_{hX}(hY) + h\,\nabla_{hX}(vY)`. Only differentiability of {lean}`Y` at
 this point is needed; the direction is a tangent vector, not an extended field. -/
 theorem oneillA_apply {Y : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
@@ -148,7 +156,7 @@ theorem oneillA_apply {Y : Π x : M, TangentSpace I x} {x : M}
     h.exchangeTensor_apply hY ((mfderiv I J f x).kerᗮ.starProjection v)
 
 /-- The vertical fundamental tensor has O'Neill's field formula
-`T_X Y = h ∇_(vX)(vY) + v ∇_(vX)(hY)`. -/
+$`T_X Y = h\,\nabla_{vX}(vY) + v\,\nabla_{vX}(hY)`. -/
 theorem oneillT_apply {Y : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (v : TangentSpace I x) :
     h.oneillT x v (Y x) =
@@ -419,7 +427,7 @@ private theorem oneillA_add_oneillT (x : M) (u : TangentSpace I x) :
 omit [IsManifold J ∞ N]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] in
 /-- The endomorphism-connection derivative of the horizontal orthogonal projection is expressed
-in terms of O'Neill's tensors by `(∇_u P) w = Q (A_u w + T_u w) - P (A_u w + T_u w)`. -/
+in terms of O'Neill's tensors by $`(\nabla_u P) w = Q(A_u w + T_u w) - P(A_u w + T_u w)`. -/
 theorem hom_starProjection_orthogonal_ker_apply (x : M) (u w : TangentSpace I x) :
     (CovariantDerivative.leviCivitaConnection I M).hom
         (CovariantDerivative.leviCivitaConnection I M)
@@ -452,7 +460,7 @@ theorem hom_starProjection_orthogonal_ker_apply (x : M) (u w : TangentSpace I x)
   rw [map_sub, map_sub, hQQ, hQP, hPQ, hPP, sub_zero, zero_sub, sub_neg_eq_add, hsum]
 
 /-- The endomorphism-connection derivative of the vertical orthogonal projection is expressed
-in terms of O'Neill's tensors by `(∇_u Q) w = P (A_u w + T_u w) - Q (A_u w + T_u w)`. -/
+in terms of O'Neill's tensors by $`(\nabla_u Q) w = P(A_u w + T_u w) - Q(A_u w + T_u w)`. -/
 theorem hom_starProjection_ker_apply (x : M) (u w : TangentSpace I x) :
     (CovariantDerivative.leviCivitaConnection I M).hom
         (CovariantDerivative.leviCivitaConnection I M)
@@ -481,19 +489,19 @@ end Projections
 omit [IsManifold J ∞ N]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
-/-- The first argument of `A` depends only on its horizontal component. -/
+/-- The first argument of $`A` depends only on its horizontal component. -/
 @[simp] theorem oneillA_starProjection_orthogonal_ker (x : M) (v : TangentSpace I x) :
     h.oneillA x ((mfderiv I J f x).kerᗮ.starProjection v) = h.oneillA x v := by
   simp only [oneillA, h.horizontalLift_comp_mfderiv, ContinuousLinearMap.comp_apply]
   rw [Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)]
 
-/-- The first argument of `T` depends only on its vertical component. -/
+/-- The first argument of $`T` depends only on its vertical component. -/
 @[simp] theorem oneillT_starProjection_ker (x : M) (v : TangentSpace I x) :
     h.oneillT x ((mfderiv I J f x).ker.starProjection v) = h.oneillT x v := by
   simp only [oneillT, h.id_sub_horizontalLift_comp_mfderiv, ContinuousLinearMap.comp_apply]
   rw [Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)]
 
-/-- `A` vanishes on vertical first arguments. -/
+/-- $`A` vanishes on vertical first arguments. -/
 @[simp] theorem oneillA_starProjection_ker (x : M) (v : TangentSpace I x) :
     h.oneillA x ((mfderiv I J f x).ker.starProjection v) = 0 := by
   simp only [oneillA, h.horizontalLift_comp_mfderiv, ContinuousLinearMap.comp_apply,
@@ -501,7 +509,7 @@ omit [IsManifold J ∞ N]
   rw [Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)]
   simp
 
-/-- `T` vanishes on horizontal first arguments. -/
+/-- $`T` vanishes on horizontal first arguments. -/
 @[simp] theorem oneillT_starProjection_orthogonal_ker (x : M) (v : TangentSpace I x) :
     h.oneillT x ((mfderiv I J f x).kerᗮ.starProjection v) = 0 := by
   simp only [oneillT, h.id_sub_horizontalLift_comp_mfderiv, ContinuousLinearMap.comp_apply,
@@ -509,7 +517,8 @@ omit [IsManifold J ∞ N]
   rw [Submodule.starProjection_eq_self_iff.mpr (Submodule.starProjection_apply_mem _ _)]
   simp
 
-/-- When the vertical kernel at `x` is trivial, O'Neill's vertical tensor vanishes at `x`. -/
+/-- When the vertical kernel at {lean}`x` is trivial, O'Neill's vertical tensor vanishes at
+{lean}`x`. -/
 theorem oneillT_eq_zero_of_ker_eq_bot {x : M} (hker : (mfderiv I J f x).ker = ⊥) :
     h.oneillT x = 0 := by
   ext u v

@@ -10,49 +10,59 @@ import TauCeti.Geometry.Manifold.Distribution.Kernel
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Connection
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levi-Civita decomposition and covariant derivatives of O'Neill's tensors
 
-Let `f : M → N` be a Riemannian submersion with horizontal lift `horizontalLift` and fundamental
-tensors `A` (`oneillA`) and `T` (`oneillT`). Writing `∇` for the Levi-Civita connection of `M`,
-`∇^N` for that of `N`, and `∇A`, `∇T` for the covariant derivatives of `A` and `T` under the
-induced Hom-bundle connection `∇.hom (∇.hom ∇)`, this file establishes O'Neill's connection
-decomposition (Lemma 1) together with the evaluation and symmetry formulas for `∇A` and `∇T`.
+Let $`f : M \to N` be a Riemannian submersion with horizontal lift
+{name (full := TauCeti.IsRiemannianSubmersion.horizontalLift)}`horizontalLift` and fundamental
+tensors $`A` ({name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA`) and $`T`
+({name (full := TauCeti.IsRiemannianSubmersion.oneillT)}`oneillT`). Writing $`\nabla` for the
+Levi-Civita connection of $`M`, $`\nabla^N` for that of $`N`, and $`\nabla A`, $`\nabla T` for the
+covariant derivatives of $`A` and $`T` under the induced Hom-bundle connection
+$`\nabla.\operatorname{hom}(\nabla.\operatorname{hom}(\nabla))`, this file establishes O'Neill's
+connection decomposition (Lemma 1) together with the evaluation and symmetry formulas for
+$`\nabla A` and $`\nabla T`.
 
-First, for fields horizontal or vertical near `x`, `∇` decomposes into its tangential projection and
-a single application of `A` or `T`. When `X = L B` is the basic horizontal lift of a `C¹` vector
-field `B` on `N`, the derivative of `X` along a horizontal vector `u` is
-`L (∇^N_(df u) B) + A_u X`. This complements O'Neill's Lemma 2 and the full derivative formula
-`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift_apply` in
-`Submersion/Integrability.lean`.
+First, for fields horizontal or vertical near $`x`, $`\nabla` decomposes into its tangential
+projection and a single application of $`A` or $`T`. When $`X = L(B)` is the basic horizontal lift
+of a $`C^1` vector field $`B` on $`N`, the derivative of $`X` along a horizontal vector $`u` is
+$`L(\nabla^N_{df(u)} B) + A_u X`. This complements O'Neill's Lemma 2 and the full derivative formula
+{name}`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift_apply` in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability`.
 
-Second, differentiating the pointwise skew-adjointness of `A` and `T` shows that `∇A` and `∇T`
-remain skew-adjoint in their last two arguments, and differentiating `A_X X = 0` along local basic
-horizontal lifts shows that `⟪(∇_a A) u v, w⟫` is alternating in horizontal `u, v` when `w` is
-vertical. `[T2Space N]` is never assumed, and `[T2Space M]` enters only in the Hom-bundle
-derivatives `∇A` and `∇T` via `contMDiff_oneillA` and `contMDiff_oneillT`.
+Second, differentiating the pointwise skew-adjointness of $`A` and $`T` shows that $`\nabla A` and
+$`\nabla T` remain skew-adjoint in their last two arguments, and differentiating $`A_X X = 0` along
+local basic horizontal lifts shows that $`\langle (\nabla_a A)(u, v), w \rangle` is alternating in
+horizontal $`u, v` when $`w` is vertical. A {name}`T2Space` instance on $`N` is never assumed, and
+one on $`M` enters only in the Hom-bundle derivatives $`\nabla A` and $`\nabla T` via
+{name (full := TauCeti.IsRiemannianSubmersion.contMDiff_oneillA)}`contMDiff_oneillA` and
+{name (full := TauCeti.IsRiemannianSubmersion.contMDiff_oneillT)}`contMDiff_oneillT`.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.leviCivitaConnection_of_eventually_mem_ker_of_mem_ker` and its
-  three horizontal/vertical companions: O'Neill's Lemma 1 decomposing `∇` via `A` and `T`.
-* `TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift_of_mem_orthogonal_ker`:
+* {forward}`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_of_eventually_mem_ker_of_mem_ker`
+  and its three horizontal/vertical companions: O'Neill's Lemma 1 decomposing $`\nabla` via $`A` and
+  $`T`.
+* {forward}`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift_of_mem_orthogonal_ker`:
   the Levi-Civita derivative of a basic horizontal lift along a horizontal vector (building on
-  `TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift`).
-* `TauCeti.IsRiemannianSubmersion.hom_oneillA_apply`,
-  `TauCeti.IsRiemannianSubmersion.hom_oneillT_apply`,
-  `TauCeti.IsRiemannianSubmersion.inner_hom_oneillA`,
-  `TauCeti.IsRiemannianSubmersion.inner_hom_oneillT`, and
-  `TauCeti.IsRiemannianSubmersion.inner_hom_oneillA_antisymm`: Leibniz evaluation and symmetries
-  of `∇A` and `∇T`.
+  {name}`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift`).
+* {forward}`TauCeti.IsRiemannianSubmersion.hom_oneillA_apply`,
+  {forward}`TauCeti.IsRiemannianSubmersion.hom_oneillT_apply`,
+  {forward}`TauCeti.IsRiemannianSubmersion.inner_hom_oneillA`,
+  {forward}`TauCeti.IsRiemannianSubmersion.inner_hom_oneillT`, and
+  {forward}`TauCeti.IsRiemannianSubmersion.inner_hom_oneillA_antisymm`: Leibniz evaluation and
+  symmetries of $`\nabla A` and $`\nabla T`.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, Lemmas 1–3.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §D (9.24–9.27).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §D (9.24–9.27).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7.
 -/
 
@@ -94,9 +104,9 @@ include h
 
 /-! ### Levi-Civita decomposition and basic horizontal lifts -/
 
-/-- **O'Neill's Lemma 1 (horizontal field, horizontal direction).** On a field `Y` horizontal near
-`x`, the Levi-Civita derivative along a horizontal vector splits into its horizontal projection and
-`A_u (Y x)`. -/
+/-- *O'Neill's Lemma 1 (horizontal field, horizontal direction).* On a field {lean}`Y` horizontal
+near {lean}`x`, the Levi-Civita derivative along a horizontal vector splits into its horizontal
+projection and $`A_u(Y(x))`. -/
 theorem leviCivitaConnection_of_eventually_mem_orthogonal_ker_of_mem_orthogonal_ker
     {Y : Π y : M, TangentSpace I y} (hY : MDiffAt (T% Y) x)
     (hYh : ∀ᶠ y in 𝓝 x, Y y ∈ (mfderiv I J f y).kerᗮ)
@@ -108,9 +118,9 @@ theorem leviCivitaConnection_of_eventually_mem_orthogonal_ker_of_mem_orthogonal_
     Submodule.starProjection_eq_self_iff.mpr hu, add_comm,
     Submodule.starProjection_add_starProjection_orthogonal]
 
-/-- **O'Neill's Lemma 1 (horizontal field, vertical direction).** On a field `Y` horizontal near
-`x`, the Levi-Civita derivative along a vertical vector splits into its horizontal projection and
-`T_u (Y x)`. -/
+/-- *O'Neill's Lemma 1 (horizontal field, vertical direction).* On a field {lean}`Y` horizontal near
+{lean}`x`, the Levi-Civita derivative along a vertical vector splits into its horizontal projection
+and $`T_u(Y(x))`. -/
 theorem leviCivitaConnection_of_eventually_mem_orthogonal_ker_of_mem_ker
     {Y : Π y : M, TangentSpace I y} (hY : MDiffAt (T% Y) x)
     (hYh : ∀ᶠ y in 𝓝 x, Y y ∈ (mfderiv I J f y).kerᗮ)
@@ -122,9 +132,9 @@ theorem leviCivitaConnection_of_eventually_mem_orthogonal_ker_of_mem_ker
     Submodule.starProjection_eq_self_iff.mpr hu, add_comm,
     Submodule.starProjection_add_starProjection_orthogonal]
 
-/-- **O'Neill's Lemma 1 (vertical field, horizontal direction).** On a field `V` vertical near `x`,
-the Levi-Civita derivative along a horizontal vector splits into `A_u (V x)` and its vertical
-projection. -/
+/-- *O'Neill's Lemma 1 (vertical field, horizontal direction).* On a field {lean}`V` vertical near
+{lean}`x`, the Levi-Civita derivative along a horizontal vector splits into $`A_u(V(x))` and its
+vertical projection. -/
 theorem leviCivitaConnection_of_eventually_mem_ker_of_mem_orthogonal_ker
     {V : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x)
     (hVv : ∀ᶠ y in 𝓝 x, V y ∈ (mfderiv I J f y).ker)
@@ -136,9 +146,9 @@ theorem leviCivitaConnection_of_eventually_mem_ker_of_mem_orthogonal_ker
     Submodule.starProjection_eq_self_iff.mpr hu, add_comm,
     Submodule.starProjection_add_starProjection_orthogonal]
 
-/-- **O'Neill's Lemma 1 (vertical field, vertical direction).** On a field `V` vertical near `x`,
-the Levi-Civita derivative along a vertical vector splits into `T_u (V x)` and its vertical
-projection. -/
+/-- *O'Neill's Lemma 1 (vertical field, vertical direction).* On a field {lean}`V` vertical near
+{lean}`x`, the Levi-Civita derivative along a vertical vector splits into $`T_u(V(x))` and its
+vertical projection. -/
 theorem leviCivitaConnection_of_eventually_mem_ker_of_mem_ker
     {V : Π y : M, TangentSpace I y} (hV : MDiffAt (T% V) x)
     (hVv : ∀ᶠ y in 𝓝 x, V y ∈ (mfderiv I J f y).ker)
@@ -150,8 +160,9 @@ theorem leviCivitaConnection_of_eventually_mem_ker_of_mem_ker
     Submodule.starProjection_eq_self_iff.mpr hu, add_comm,
     Submodule.starProjection_add_starProjection_orthogonal]
 
-/-- The Levi-Civita derivative of a basic horizontal lift `X : y ↦ h.horizontalLift y (B (f y))`
-along a horizontal vector `u` is the horizontal lift of `∇^N_(df u) B` plus `A_u (X x)`. -/
+/-- The Levi-Civita derivative of a basic horizontal lift $`X` given by
+{lean}`fun y ↦ h.horizontalLift y (B (f y))` along a horizontal vector {lean}`u` is the horizontal
+lift of $`\nabla^N_{df(u)} B` plus $`A_u(X(x))`. -/
 theorem leviCivitaConnection_horizontalLift_of_mem_orthogonal_ker
     {B : Π z : N, TangentSpace J z} (hB : CMDiffAt 1 (T% B) (f x))
     {u : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ) :
@@ -161,11 +172,11 @@ theorem leviCivitaConnection_horizontalLift_of_mem_orthogonal_ker
   conv_lhs => rw [← h.horizontalLift_mfderiv_of_mem x hu]
   rw [h.leviCivitaConnection_horizontalLift hB, h.horizontalLift_mfderiv_of_mem x hu]
 
-/-! ### Covariant derivatives of `A` and `T` -/
+/-! ### Covariant derivatives of $`A` and $`T` -/
 
 variable [T2Space M]
 
-/-- Leibniz evaluation of the covariant derivative `∇A` on differentiable vector fields. -/
+/-- Leibniz evaluation of the covariant derivative $`\nabla A` on differentiable vector fields. -/
 theorem hom_oneillA_apply {Y Z : Π y : M, TangentSpace I y}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) (w : TangentSpace I x) :
     ((leviCivitaConnection I M).hom ((leviCivitaConnection I M).hom (leviCivitaConnection I M)))
@@ -176,7 +187,7 @@ theorem hom_oneillA_apply {Y Z : Π y : M, TangentSpace I y}
   CovariantDerivative.hom_hom_apply _ _ _ (h.contMDiff_oneillA.mdifferentiableAt (by simp))
     hY hZ w
 
-/-- Leibniz evaluation of the covariant derivative `∇T` on differentiable vector fields. -/
+/-- Leibniz evaluation of the covariant derivative $`\nabla T` on differentiable vector fields. -/
 theorem hom_oneillT_apply {Y Z : Π y : M, TangentSpace I y}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) (w : TangentSpace I x) :
     ((leviCivitaConnection I M).hom ((leviCivitaConnection I M).hom (leviCivitaConnection I M)))
@@ -187,7 +198,7 @@ theorem hom_oneillT_apply {Y Z : Π y : M, TangentSpace I y}
   CovariantDerivative.hom_hom_apply _ _ _ (h.contMDiff_oneillT.mdifferentiableAt (by simp))
     hY hZ w
 
-/-- The covariant derivative `∇A` remains skew-adjoint in its last two arguments. -/
+/-- The covariant derivative $`\nabla A` remains skew-adjoint in its last two arguments. -/
 theorem inner_hom_oneillA (w u a b : TangentSpace I x) :
     ⟪((leviCivitaConnection I M).hom ((leviCivitaConnection I M).hom (leviCivitaConnection I M)))
         h.oneillA x w u a, b⟫_ℝ =
@@ -196,7 +207,7 @@ theorem inner_hom_oneillA (w u a b : TangentSpace I x) :
   (isMetricCompatible_leviCivitaConnection I (M := M)).inner_hom_hom_eq_neg
     (h.contMDiff_oneillA.mdifferentiableAt (by simp)) (.of_forall h.inner_oneillA) w u a b
 
-/-- The covariant derivative `∇T` remains skew-adjoint in its last two arguments. -/
+/-- The covariant derivative $`\nabla T` remains skew-adjoint in its last two arguments. -/
 theorem inner_hom_oneillT (w u a b : TangentSpace I x) :
     ⟪((leviCivitaConnection I M).hom ((leviCivitaConnection I M).hom (leviCivitaConnection I M)))
         h.oneillT x w u a, b⟫_ℝ =
@@ -205,8 +216,8 @@ theorem inner_hom_oneillT (w u a b : TangentSpace I x) :
   (isMetricCompatible_leviCivitaConnection I (M := M)).inner_hom_hom_eq_neg
     (h.contMDiff_oneillT.mdifferentiableAt (by simp)) (.of_forall h.inner_oneillT) w u a b
 
-/-- Differentiating `A_X X = 0` along any tangent vector `a` shows that `(∇_a A) u u` has no
-vertical component when `u` is horizontal. -/
+/-- Differentiating $`A_X X = 0` along any tangent vector {lean}`a` shows that $`(\nabla_a A)(u, u)`
+has no vertical component when {lean}`u` is horizontal. -/
 theorem inner_hom_oneillA_self (a : TangentSpace I x)
     {u w : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ)
     (hw : w ∈ (mfderiv I J f x).ker) :
@@ -250,8 +261,8 @@ theorem inner_hom_oneillA_self (a : TangentSpace I x)
   simp only [sub_eq_add_neg, neg_add_rev, neg_neg, inner_add_left, inner_neg_left, horth]
   linarith
 
-/-- Paired with a vertical vector `w`, `(∇_a A) u v` is alternating in horizontal arguments
-`u, v`. -/
+/-- Paired with a vertical vector {lean}`w`, $`(\nabla_a A)(u, v)` is alternating in horizontal
+arguments $`u, v`. -/
 theorem inner_hom_oneillA_antisymm (a : TangentSpace I x)
     {u v w : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ)
     (hv : v ∈ (mfderiv I J f x).kerᗮ) (hw : w ∈ (mfderiv I J f x).ker) :

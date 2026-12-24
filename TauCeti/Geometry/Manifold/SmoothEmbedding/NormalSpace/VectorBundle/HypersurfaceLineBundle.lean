@@ -9,31 +9,38 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.HypersurfaceLineBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The line bundle of a hypersurface restricts to its normal bundle
 
-Let `L : TauCeti.LocalEquations I S` be local equations of a hypersurface `S` of `M`, and
-`𝒪(S) = L.core` the line bundle of the hypersurface, with its canonical section
-`L.canonicalSection` (`TauCeti.Geometry.Manifold.VectorBundle.HypersurfaceLineBundle`).
+Let $`L`, a term of {name}`TauCeti.LocalEquations` for $`I` and $`S`, be local equations of a
+hypersurface $`S` of $`M`, and $`\mathcal{O}(S)`, that is {name}`TauCeti.LocalEquations.core` of
+$`L`, the line bundle of the hypersurface, with its canonical section
+{name}`TauCeti.LocalEquations.canonicalSection` of $`L`
+({module}`TauCeti.Geometry.Manifold.VectorBundle.HypersurfaceLineBundle`).
 
-When `S` is the image of an embedding `i : Z → M`, the local equations restrict to local defining
-functions of `i` (`TauCeti.LocalEquations.definingFunctions`), and the transitions of the
-transition-cocycle model of the normal bundle of `i` are the restrictions to `Z` of the transitions
-of `𝒪(S)` (`TauCeti.LocalEquations.coordChange_definingFunctions`). Hence the normal bundle of `Z`
-is the restriction of `𝒪(S)` to `Z`: the intrinsic normal bundle `i* TM / TZ` is `C^m`
-diffeomorphic over the identity of `Z` to the pullback of `𝒪(S)` along `i`
-(`TauCeti.LocalEquations.normalBundleDiffeomorph`), a normal vector at `z` going to its image under
-the differential of a local equation, that is, under the differential of the canonical section
-along `S` (`TauCeti.LocalEquations.localTriv_normalBundleDiffeomorph_normalClass`). For a closed
-complex hypersurface of a complex manifold, with `m = n = ∞`, this is a biholomorphism.
+When $`S` is the image of an embedding $`i : Z \to M`, the local equations restrict to local
+defining functions of $`i` ({forward}`TauCeti.LocalEquations.definingFunctions`), and the
+transitions of the transition-cocycle model of the normal bundle of $`i` are the restrictions to
+$`Z` of the transitions of $`\mathcal{O}(S)`
+({forward}`TauCeti.LocalEquations.coordChange_definingFunctions`). Hence the normal bundle of $`Z`
+is the restriction of $`\mathcal{O}(S)` to $`Z`: the intrinsic normal bundle $`i^* TM / TZ` is
+$`C^m` diffeomorphic over the identity of $`Z` to the pullback of $`\mathcal{O}(S)` along $`i`
+({forward}`TauCeti.LocalEquations.normalBundleDiffeomorph`), a normal vector at $`z` going to its
+image under the differential of a local equation, that is, under the differential of the canonical
+section along $`S`
+({forward}`TauCeti.LocalEquations.localTriv_normalBundleDiffeomorph_normalClass`). For a closed
+complex hypersurface of a complex manifold, with $`m = n = \infty`, this is a biholomorphism.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, version of 21 June 2012,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, version of 21 June 2012,
   Chapter VII, proof of Proposition (12.4) (the restriction of the line bundle of a smooth
   hypersurface to it is the normal bundle).
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1,
   Section 1 (the adjunction formula).
 -/
 
@@ -55,9 +62,9 @@ variable {EZ HZ Z : Type*} [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ] [Topolo
   {IZ : ModelWithCorners 𝕜 EZ HZ} [TopologicalSpace Z] [ChartedSpace HZ Z] {n : ℕ∞ω}
   {i : SmoothEmbedding IZ I n Z M} (L : LocalEquations I (range i))
 
-/-- **Local equations restrict to defining functions.** Local equations of the image of an
-embedding `i` give local defining functions of `i`: at `x : Z`, the local equation chosen at
-`i x`, on the preimage of its base set. -/
+/-- *Local equations restrict to defining functions.* Local equations of the image of an embedding
+{lean}`i` give local defining functions of {lean}`i`: at $`x : Z`, the local equation chosen at
+$`i(x)`, on the preimage of its base set. -/
 def definingFunctions : i.DefiningFunctions 𝕜 where
   baseSet x := i ⁻¹' L.baseSet (i x)
   isOpen_baseSet x := (L.isOpen_baseSet (i x)).preimage (map_continuous i)
@@ -79,9 +86,10 @@ theorem definingFunctions_apply (x : Z) : L.definingFunctions x = L (i x) := (rf
 variable [CompleteSpace E] [I.Boundaryless] [IsManifold I ω M] [FiniteDimensional 𝕜 E]
   (hn : n ≠ 0) (hdim : finrank 𝕜 EZ + finrank 𝕜 𝕜 = finrank 𝕜 E)
 
-/-- **The normal cocycle is the restriction of the cocycle of `𝒪(S)`.** The transitions of the
-transition-cocycle model of the normal bundle of `i`, built from the restricted local equations,
-are the transitions of the line bundle of the hypersurface `range i` at the image points. -/
+/-- *The normal cocycle is the restriction of the cocycle of $`\mathcal{O}(S)`.* The transitions of
+the transition-cocycle model of the normal bundle of {lean}`i`, built from the restricted local
+equations, are the transitions of the line bundle of the hypersurface {lean}`range i` at the image
+points. -/
 theorem coordChange_definingFunctions {x₀ x₁ y : Z} (h₀ : i y ∈ L.baseSet (i x₀))
     (h₁ : i y ∈ L.baseSet (i x₁)) :
     L.definingFunctions.coordChange hn hdim x₀ x₁ y = L.core.coordChange (i x₀) (i x₁) (i y) := by
@@ -96,9 +104,9 @@ theorem coordChange_definingFunctions {x₀ x₁ y : Z} (h₀ : i y ∈ L.baseSe
   rw [mfderiv_apply_eq_fromTangentSpace_symm_mvfderiv_apply,
     NormedSpace.fromTangentSpace_symm_apply, hc, core_coordChange_apply]
 
-/-- In the chart of the line bundle of `range i` at `i x₀`, the image under the differential of
-the local equation at `i x` of a normal vector at `x` is read as its image under the differential
-of the local equation at `i x₀`. -/
+/-- In the chart of the line bundle of {lean}`range i` at {lean}`i x₀`, the image under the
+differential of the local equation at {lean}`i x` of a normal vector at {lean}`x` is read as its
+image under the differential of the local equation at {lean}`i x₀`. -/
 theorem localTriv_normalEquiv {x₀ x : Z} (hx : x ∈ L.definingFunctions.baseSet x₀)
     (ν : i.isImmersion.NormalSpace x hn) :
     (L.core.localTriv (i x₀) ⟨i x, L.definingFunctions.normalEquiv hn hdim x
@@ -111,12 +119,13 @@ theorem localTriv_normalEquiv {x₀ x : Z} (hx : x ∈ L.definingFunctions.baseS
 variable [FiniteDimensional 𝕜 EZ] [IsManifold IZ 1 Z] {m : ℕ∞ω} [IsManifold IZ (m + 1) Z]
   (hm : m + 1 ≤ n)
 
-/-- **The normal bundle of a hypersurface is the restriction of its line bundle.** For an
-embedding `i` whose image `S` has local equations `L`, and `m + 1 ≤ n`, the intrinsic normal
-bundle `i* TM / TZ` is `C^m`-diffeomorphic over the identity of `Z` to the pullback along `i` of
-the line bundle `𝒪(S)` of the hypersurface. A normal vector at `x` goes to its image under the
-differential of the local equation chosen at `i x`. For a closed complex hypersurface of a complex
-manifold, with `m = n = ∞`, this is a biholomorphism of holomorphic line bundles. -/
+/-- *The normal bundle of a hypersurface is the restriction of its line bundle.* For an embedding
+{lean}`i` whose image $`S` has local equations {lean}`L`, and $`m + 1 \le n`, the intrinsic normal
+bundle $`i^* TM / TZ` is $`C^m`-diffeomorphic over the identity of {lean}`Z` to the pullback along
+{lean}`i` of the line bundle $`\mathcal{O}(S)` of the hypersurface. A normal vector at $`x` goes to
+its image under the differential of the local equation chosen at $`i(x)`. For a closed complex
+hypersurface of a complex manifold, with $`m = n = \infty`, this is a biholomorphism of holomorphic
+line bundles. -/
 def normalBundleDiffeomorph :
     letI := i.normalSpaceFiberBundle hn (P := 𝕜) (Nat.eq_sub_of_add_eq' hdim)
     TotalSpace 𝕜 (fun x ↦ i.isImmersion.NormalSpace x hn) ≃ₘ^m⟮IZ.prod 𝓘(𝕜), IZ.prod 𝓘(𝕜)⟯
@@ -151,8 +160,8 @@ def normalBundleDiffeomorph :
           (mem_preimage.1 hp)]
       exact L.localTriv_normalEquiv hn hdim hp p.snd
 
-/-- The diffeomorphism sends a normal vector at `x` to its image under the differential of the
-local equation chosen at `i x`. -/
+/-- The diffeomorphism sends a normal vector at $`x` to its image under the differential of the
+local equation chosen at $`i(x)`. -/
 @[simp]
 theorem normalBundleDiffeomorph_apply
     (p : TotalSpace 𝕜 (fun x ↦ i.isImmersion.NormalSpace x hn)) :
@@ -164,8 +173,8 @@ theorem normalBundleDiffeomorph_apply
   letI := i.normalSpaceVectorBundle hn (P := 𝕜) (Nat.eq_sub_of_add_eq' hdim)
   TauCeti.bundleDiffeomorph_apply _ _ p
 
-/-- The inverse diffeomorphism sends a vector over `x` of the pullback of the line bundle to the
-normal vector whose image under the differential of the local equation chosen at `i x` it is. -/
+/-- The inverse diffeomorphism sends a vector over $`x` of the pullback of the line bundle to the
+normal vector whose image under the differential of the local equation chosen at $`i(x)` it is. -/
 @[simp]
 theorem normalBundleDiffeomorph_symm_apply
     (q : TotalSpace 𝕜 ((i : Z → M) *ᵖ L.core.Fiber)) :
@@ -177,10 +186,10 @@ theorem normalBundleDiffeomorph_symm_apply
   letI := i.normalSpaceVectorBundle hn (P := 𝕜) (Nat.eq_sub_of_add_eq' hdim)
   TauCeti.bundleDiffeomorph_symm_apply _ _ q
 
-/-- **The differential of the canonical section identifies the normal bundle.** In the chart of
-the line bundle `𝒪(S)` at any point `a`, the diffeomorphism sends the normal class of an ambient
-tangent vector `v` at `i x` to the differential at `i x` of the canonical section, read in that
-chart, applied to `v`. -/
+/-- *The differential of the canonical section identifies the normal bundle.* In the chart of the
+line bundle $`\mathcal{O}(S)` at any point {lean}`a`, the diffeomorphism sends the normal class of
+an ambient tangent vector {lean}`v` at {lean}`i x` to the differential at {lean}`i x` of the
+canonical section, read in that chart, applied to {lean}`v`. -/
 theorem localTriv_normalBundleDiffeomorph_normalClass {a : M} {x : Z} (hx : i x ∈ L.baseSet a)
     (v : TangentSpace I (i x)) :
     letI := i.normalSpaceFiberBundle hn (P := 𝕜) (Nat.eq_sub_of_add_eq' hdim)

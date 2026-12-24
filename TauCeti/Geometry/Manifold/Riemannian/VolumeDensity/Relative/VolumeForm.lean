@@ -8,22 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Gram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative volume density and oriented volume forms
 
-Let `g` and `g'` be Riemannian metrics on an oriented manifold `M`. The relative volume density
-`J = J(g, g')` (`Bundle.ContMDiffRiemannianMetric.relativeVolumeDensity`) is the ratio of the
-positive oriented volume forms: `vol_{g'} = J vol_g` pointwise, for every orientation of `M`
-(`Bundle.ContMDiffRiemannianMetric.riemannianVolumeForm_eq_relativeVolumeDensity_smul`, evaluated
-in `Bundle.ContMDiffRiemannianMetric.riemannianVolumeForm_apply_eq_relativeVolumeDensity_mul`).
-In particular `J` does not depend on the orientation, and reversing it negates both forms.
+Let $`g` and $`g'` be Riemannian metrics on an oriented manifold $`M`. The relative volume density
+$`J = J(g, g')` ({name}`Bundle.ContMDiffRiemannianMetric.relativeVolumeDensity`) is the ratio of the
+positive oriented volume forms: $`\operatorname{vol}_{g'} = J \operatorname{vol}_g` pointwise, for
+every orientation of $`M`
+({forward}`Bundle.ContMDiffRiemannianMetric.riemannianVolumeForm_eq_relativeVolumeDensity_smul`,
+evaluated in
+{forward}`Bundle.ContMDiffRiemannianMetric.riemannianVolumeForm_apply_eq_relativeVolumeDensity_mul`).
+In particular $`J` does not depend on the orientation, and reversing it negates both forms.
 
-The proof evaluates both volume forms on one basis `b` of `T_x M`: on it they are `± √(det G)`
-for the Gram matrices `G` of `b` for `g` and `g'`, with the same sign, positive exactly when `b`
-is positively oriented (`TauCeti.riemannianVolumeForm_apply_basis`), while
-`J = √(det G' / det G)` (`Module.Basis.relativeVolumeDensity_eq_sqrt_div`). A top-degree
-alternating form is determined by its value on a basis.
+The proof evaluates both volume forms on one basis $`b` of $`T_x M`: on it they are
+$`\pm \sqrt{\det G}` for the Gram matrices $`G` of $`b` for $`g` and $`g'`, with the same sign,
+positive exactly when $`b` is positively oriented
+({name}`TauCeti.riemannianVolumeForm_apply_basis`), while $`J = \sqrt{\det G' / \det G}`
+({name}`Module.Basis.relativeVolumeDensity_eq_sqrt_div`). A top-degree alternating form is
+determined by its value on a basis.
 -/
 
 public section
@@ -40,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {n n' : ℕ∞ω} {m : ℕ}
 
-/-- **The relative density is the ratio of the oriented volume forms**: for every orientation of
-`M`, `vol_{g'} = J(g, g') vol_g` at every point. -/
+/-- *The relative density is the ratio of the oriented volume forms*: for every orientation of
+{lean}`M`, $`\operatorname{vol}_{g'} = J(g, g') \operatorname{vol}_g` at every point. -/
 theorem riemannianVolumeForm_apply_eq_relativeVolumeDensity_mul
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (g' : ContMDiffRiemannianMetric I n' E (fun x : M ↦ TangentSpace I x))
@@ -71,8 +77,8 @@ theorem riemannianVolumeForm_apply_eq_relativeVolumeDensity_mul
     b.relativeVolumeDensity_eq_sqrt_div, Real.sqrt_div' _ hpos.le]
   split_ifs <;> field_simp
 
-/-- **The relative density is the ratio of the oriented volume forms**, as forms: for every
-orientation of `M`, `vol_{g'} = J(g, g') • vol_g`. -/
+/-- *The relative density is the ratio of the oriented volume forms*, as forms: for every
+orientation of {lean}`M`, $`\operatorname{vol}_{g'} = J(g, g') \cdot \operatorname{vol}_g`. -/
 theorem riemannianVolumeForm_eq_relativeVolumeDensity_smul
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (g' : ContMDiffRiemannianMetric I n' E (fun x : M ↦ TangentSpace I x))

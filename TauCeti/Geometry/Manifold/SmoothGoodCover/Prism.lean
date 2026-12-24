@@ -8,46 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.SmoothGoodCover.Basic
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Topology.LocallyFinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth good covers of products and of prisms `M × [a, b]`
+# Smooth good covers of products and of prisms $`M \times [a, b]`
 
 The product of two smooth good covers is a smooth good cover of the product manifold
-(`TauCeti.SmoothGoodCover.prod`): its members are the products `U × V` of members, a finite
-intersection of products is the product of the finite intersections of the factors
-(`TauCeti.SmoothGoodCover.coe_inf_openSet_prod`), and the contractions of the two factors run
-simultaneously.
+({forward}`TauCeti.SmoothGoodCover.prod`): its members are the products $`U \times V` of members, a
+finite intersection of products is the product of the finite intersections of the factors
+({forward}`TauCeti.SmoothGoodCover.coe_inf_openSet_prod`), and the contractions of the two factors
+run simultaneously.
 
-A locally finite cover of a segment `[a, b]` by relatively open order-connected sets, that is, by
-relatively open intervals possibly containing an endpoint, is a smooth good cover of `[a, b]` with
-its boundary model `𝓡∂ 1` (`TauCeti.SmoothGoodCover.ofOrdConnected`). Finite intersections of
-intervals are intervals, and each nonempty one is contracted to a chosen point `c` by the affine
-homotopy `(t, x) ↦ c + τ(t) (x - c)` reparametrized by `τ = Real.smoothTransition`, which stays
-inside the interval.
+A locally finite cover of a segment $`[a, b]` by relatively open order-connected sets, that is, by
+relatively open intervals possibly containing an endpoint, is a smooth good cover of $`[a, b]` with
+its boundary model $`\mathcal{R}\partial 1` ({forward}`TauCeti.SmoothGoodCover.ofOrdConnected`).
+Finite intersections of intervals are intervals, and each nonempty one is contracted to a chosen
+point $`c` by the affine homotopy $`(t, x) \mapsto c + \tau(t) (x - c)` reparametrized by
+{forward_lean}`τ = Real.smoothTransition`, which stays inside the interval.
 
-Together, for a smooth good cover `C` of a manifold `M` and an interval cover
-`J = SmoothGoodCover.ofOrdConnected ...` of `[0, 1]`, the product `C.prod J` is a smooth good cover
-of the prism `M × [0, 1]` with its model `I.prod (𝓡∂ 1)`. Its
-nonempty finite intersections are products `U × J` of a nonempty finite intersection `U` of `C`
-with an interval `J`, which may contain an endpoint of `[0, 1]`. They are smoothly contractible
-in this boundary model, but need not be diffeomorphic to a model space. Such covers carry the
-local exactness of forms on a prism used to compare Čech–de Rham data on `M × [0, 1]` (see
-`TauCeti.SmoothGoodCover.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`).
+Together, for a smooth good cover $`C` of a manifold $`M` and an interval cover $`J` given by
+{name}`TauCeti.SmoothGoodCover.ofOrdConnected` of $`[0, 1]`, the product
+{forward}`TauCeti.SmoothGoodCover.prod` of $`C` and $`J` is a smooth good cover of the prism
+$`M \times [0, 1]` with its model the product {name}`ModelWithCorners.prod` of $`I` and
+{name}`modelWithCornersEuclideanHalfSpace` in dimension $`1` (written 𝓡∂ 1). Its nonempty finite
+intersections are products $`U \times J` of a nonempty finite intersection $`U` of $`C` with an
+interval $`J`, which may contain an endpoint of $`[0, 1]`. They are smoothly contractible in this
+boundary model, but need not be diffeomorphic to a model space. Such covers carry the local
+exactness of forms on a prism used to compare Čech–de Rham data on $`M \times [0, 1]` (see
+{name (scope := "TauCeti.Geometry.Manifold.SmoothGoodCover.HomotopyOperator")}`TauCeti.SmoothGoodCover.mextDeriv_homotopyOperator_add_homotopyOperator_mextDeriv`).
 
 The requirement that the members of an interval cover be intervals is what makes it good: with
-`J₁ = [0, 2/3)` and `J₂' = (1/3, 1/2) ∪ (1/2, 1]` the intersection `J₁ ∩ J₂'` is disconnected.
+$`J_1 = [0, 2/3)` and $`J_2' = (1/3, 1/2) \cup (1/2, 1]` the intersection $`J_1 \cap J_2'` is
+disconnected.
 
 ## Main definitions and results
 
-* `TauCeti.SmoothGoodCover.prod`: the product of two smooth good covers.
-* `TauCeti.SmoothGoodCover.coe_inf_openSet_prod`: a finite intersection of members of a product
-  cover is the product of the finite intersections of the factors.
-* `TauCeti.SmoothGoodCover.ofOrdConnected`: the smooth good cover of `[a, b]` given by a locally
-  finite cover by relatively open order-connected sets.
+* {forward}`TauCeti.SmoothGoodCover.prod`: the product of two smooth good covers.
+* {forward}`TauCeti.SmoothGoodCover.coe_inf_openSet_prod`: a finite intersection of members of a
+  product cover is the product of the finite intersections of the factors.
+* {forward}`TauCeti.SmoothGoodCover.ofOrdConnected`: the smooth good cover of $`[a, b]` given by a
+  locally finite cover by relatively open order-connected sets.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Springer GTM 82 (1982), §5.
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Springer GTM 82 (1982), §5.
 -/
 
 public section
@@ -74,7 +80,8 @@ variable {E H E' H' : Type*}
   {N : Type v} [TopologicalSpace N] [ChartedSpace H' N]
   (C : SmoothGoodCover I (M := M)) (D : SmoothGoodCover I' (M := N))
 
-/-- The product family of open sets `(i, j) ↦ C.openSet i ×ˢ D.openSet j`. -/
+/-- The product family of open sets
+{lean}`fun ((i, j) : C.Index × D.Index) => (C.openSet i : Set M) ×ˢ (D.openSet j : Set N)`. -/
 private def prodOpenSet (p : C.Index × D.Index) : Opens (M × N) :=
   ⟨(C.openSet p.1 : Set M) ×ˢ (D.openSet p.2 : Set N), (C.openSet p.1).isOpen.prod
     (D.openSet p.2).isOpen⟩
@@ -122,16 +129,16 @@ private theorem contMDiff_infSnd {s : Finset (C.Index × D.Index)} :
   (ContMDiff.subtypeVal_comp_iff _ infSnd).1 (contMDiff_snd.comp contMDiff_subtypeVal)
 
 open Classical in
-/-- The finite intersection of `C` over the first projection of a nonempty finite intersection of
-products is nonempty. -/
+/-- The finite intersection of {lean}`C` over the first projection of a nonempty finite intersection
+of products is nonempty. -/
 private theorem nonempty_inf_fst {s : Finset (C.Index × D.Index)}
     (hW : ((s.inf (prodOpenSet C D) : Opens (M × N)) : Set (M × N)).Nonempty) :
     (((s.image Prod.fst).inf C.openSet : Opens M) : Set M).Nonempty :=
   ⟨_, ((mem_inf_prodOpenSet C D).1 hW.some_mem).1⟩
 
 open Classical in
-/-- The finite intersection of `D` over the second projection of a nonempty finite intersection of
-products is nonempty. -/
+/-- The finite intersection of {lean}`D` over the second projection of a nonempty finite
+intersection of products is nonempty. -/
 private theorem nonempty_inf_snd {s : Finset (C.Index × D.Index)}
     (hW : ((s.inf (prodOpenSet C D) : Opens (M × N)) : Set (M × N)).Nonempty) :
     (((s.image Prod.snd).inf D.openSet : Opens N) : Set N).Nonempty :=
@@ -140,11 +147,13 @@ private theorem nonempty_inf_snd {s : Finset (C.Index × D.Index)}
 variable (C D)
 
 open Classical in
-/-- The **product of two smooth good covers**: the members of the product cover of `M × N` are the
-products `C.openSet i ×ˢ D.openSet j`, indexed by `C.Index × D.Index`
-(`SmoothGoodCover.prodIndexEquiv`). A nonempty finite intersection of members is the product of
-nonempty finite intersections of `C` and of `D` (`SmoothGoodCover.coe_inf_openSet_prod`); its
-center is the pair of centers, and it contracts by running the two contractions simultaneously. -/
+/-- The *product of two smooth good covers*: the members of the product cover of $`M \times N` are
+the products
+{lean}`fun (i : C.Index) (j : D.Index) => (C.openSet i : Set M) ×ˢ (D.openSet j : Set N)`, indexed
+by {lean}`C.Index × D.Index` ({forward}`SmoothGoodCover.prodIndexEquiv`). A nonempty finite
+intersection of members is the product of nonempty finite intersections of {lean}`C` and of
+{lean}`D` ({forward}`SmoothGoodCover.coe_inf_openSet_prod`); its center is the pair of centers, and
+it contracts by running the two contractions simultaneously. -/
 def prod : SmoothGoodCover (I.prod I') (M := M × N) where
   Index := C.Index × D.Index
   openSet := prodOpenSet C D
@@ -174,7 +183,8 @@ def prod : SmoothGoodCover (I.prod I') (M := M × N) where
     · exact congrArg Subtype.val (C.fixes_center _ _ _ t)
     · exact congrArg Subtype.val (D.fixes_center _ _ _ t)
 
-/-- Identification of the index type of `SmoothGoodCover.prod` with `C.Index × D.Index`. -/
+/-- Identification of the index type of {name}`SmoothGoodCover.prod` with {lean}`C.Index × D.Index`.
+-/
 def prodIndexEquiv : (C.prod D).Index ≃ C.Index × D.Index :=
   Equiv.refl _
 
@@ -258,16 +268,16 @@ section Interval
 variable {a b : ℝ} [Fact (a < b)]
 
 omit [Fact (a < b)] in
-/-- The affine contraction `c + τ(t) (x - c)` of a segment to `c`, reparametrized in time by
-`τ = Real.smoothTransition`, stays in the segment. -/
+/-- The affine contraction $`c + \tau(t) (x - c)` of a segment to {lean}`c`, reparametrized in time
+by {forward_lean}`τ = Real.smoothTransition`, stays in the segment. -/
 private theorem add_smoothTransition_mul_sub_mem_Icc (c x : Icc a b) (t : ℝ) :
     (c : ℝ) + Real.smoothTransition t * (x - c) ∈ Icc a b := by
   simpa only [smul_eq_mul] using (convex_Icc a b).add_smul_sub_mem c.property x.property
     ⟨Real.smoothTransition.nonneg t, Real.smoothTransition.le_one t⟩
 
 omit [Fact (a < b)] in
-/-- The affine contraction of a segment to `c` stays inside every order-connected set containing
-`c` and the moving point. -/
+/-- The affine contraction of a segment to {lean}`c` stays inside every order-connected set
+containing {lean}`c` and the moving point. -/
 private theorem add_smoothTransition_mul_sub_mem {S : Set (Icc a b)} (hS : S.OrdConnected)
     {c x : Icc a b} (hc : c ∈ S) (hx : x ∈ S) (t : ℝ) :
     (⟨_, add_smoothTransition_mul_sub_mem_Icc c x t⟩ : Icc a b) ∈ S := by
@@ -285,11 +295,12 @@ private theorem contMDiff_add_smoothTransition_mul_sub (c : Icc a b) :
       ((contMDiff_subtypeVal_Icc.comp contMDiff_snd).sub contMDiff_const))
   exact contMDiff_iff_comp_subtypeVal_Icc.2 ⟨(hval.continuous.subtype_mk _), hval⟩
 
-/-- The **interval cover** of a segment: a locally finite cover of `[a, b]` by relatively open
+/-- The *interval cover* of a segment: a locally finite cover of $`[a, b]` by relatively open
 order-connected sets, that is, by relatively open intervals possibly containing an endpoint, is a
-smooth good cover of `[a, b]` with its boundary model `𝓡∂ 1`. A nonempty finite intersection `W`
-of its members is again an interval; its center is a chosen point `c` of `W`, and it contracts by
-the affine homotopy `(t, x) ↦ c + τ(t) (x - c)` with `τ = Real.smoothTransition`. -/
+smooth good cover of $`[a, b]` with its boundary model $`\mathcal{R}\partial 1`. A nonempty finite
+intersection $`W` of its members is again an interval; its center is a chosen point $`c` of $`W`,
+and it contracts by the affine homotopy $`(t, x) \mapsto c + \tau(t) (x - c)` with
+{forward_lean}`τ = Real.smoothTransition`. -/
 def ofOrdConnected {ι : Type} (J : ι → Opens (Icc a b)) (covers : ∀ x, ∃ i, x ∈ J i)
     (locallyFinite : LocallyFinite fun i ↦ (J i : Set (Icc a b)))
     (ordConnected : ∀ i, (J i : Set (Icc a b)).OrdConnected) :
@@ -317,7 +328,7 @@ variable {ι : Type} (J : ι → Opens (Icc a b)) (covers : ∀ x, ∃ i, x ∈ 
   (locallyFinite : LocallyFinite fun i ↦ (J i : Set (Icc a b)))
   (ordConnected : ∀ i, (J i : Set (Icc a b)).OrdConnected)
 
-/-- Identification of the index type of `SmoothGoodCover.ofOrdConnected` with `ι`. -/
+/-- Identification of the index type of {name}`SmoothGoodCover.ofOrdConnected` with {lean}`ι`. -/
 def ofOrdConnectedIndexEquiv : (ofOrdConnected J covers locallyFinite ordConnected).Index ≃ ι :=
   Equiv.refl _
 
@@ -329,7 +340,7 @@ theorem openSet_ofOrdConnected (i : (ofOrdConnected J covers locallyFinite ordCo
   (rfl)
 
 /-- The center of a nonempty finite intersection of an interval cover is the chosen point
-`hW.some`. -/
+{lean}`hW.some`. -/
 @[simp]
 theorem coe_center_ofOrdConnected
     (s : Finset (ofOrdConnected J covers locallyFinite ordConnected).Index) (hs : s.Nonempty)
@@ -338,9 +349,9 @@ theorem coe_center_ofOrdConnected
     ((ofOrdConnected J covers locallyFinite ordConnected).center s hs hW : Icc a b) = hW.some :=
   (rfl)
 
-/-- The contraction of a nonempty finite intersection of an interval cover is the affine
-contraction `(t, x) ↦ c + τ(t) (x - c)` to its center `c = hW.some`, reparametrized by
-`τ = Real.smoothTransition`. -/
+/-- The contraction of a nonempty finite intersection of an interval cover is the affine contraction
+$`(t, x) \mapsto c + \tau(t) (x - c)` to its center $`c`, which is {lean}`hW.some`, reparametrized
+by {forward_lean}`τ = Real.smoothTransition`. -/
 @[simp]
 theorem coe_contract_ofOrdConnected
     (s : Finset (ofOrdConnected J covers locallyFinite ordConnected).Index) (hs : s.Nonempty)

@@ -11,21 +11,23 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Ext
 
 import TauCeti.LinearAlgebra.Prod
 
+set_option doc.verso true
+
 /-!
 # The isotropy group of Sol
 
 The full group of Riemannian isometries fixing the identity of Sol consists of its
 eight dihedral symmetries. Height rigidity determines the pullback of the vertical
 unit field. Naturality of the Levi-Civita connection then determines the horizontal
-axes: the endomorphism `v ↦ ∇ᵥ ∂z` has eigenvalues `1`, `-1`, and `0`.
+axes: the endomorphism $`v \mapsto \nabla_v \partial_z` has eigenvalues $`1`, $`-1`, and $`0`.
 Isometries preserving height preserve its eigenspaces, while height reversal
 interchanges the two horizontal eigenspaces.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4, pp. 470–471 (Sol and its isometry group).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition,
   Propositions 5.13 and 5.22 (naturality and first-order determination of isometries).
 -/
 

@@ -8,19 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.RadialContraction
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.Orientation.RadialContraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial contraction of bundled smooth embeddings
 
 A radial contraction with nonnegative parameter can precompose a smooth embedding from a
 finite-dimensional real normed space or postcompose an embedding into that space. The bundled
-operations preserve every regularity at most `∞`; coercion and application lemmas describe their
-underlying functions.
+operations preserve every regularity at most $`\infty`; coercion and application lemmas describe
+their underlying functions.
 
-Since a radial contraction preserves every orientation of `E` at its centre
-(`TauCeti.isOrientationPreservingAt_radialContraction_self`), precomposing an embedding with a
+Since a radial contraction preserves every orientation of $`E` at its centre
+({name}`TauCeti.isOrientationPreservingAt_radialContraction_self`), precomposing an embedding with a
 radial contraction about the origin keeps it orientation-preserving at the origin
-(`TauCeti.SmoothEmbedding.isOrientationPreservingAt_compRadialContraction`).
+({forward}`TauCeti.SmoothEmbedding.isOrientationPreservingAt_compRadialContraction`).
 -/
 
 public section
@@ -40,8 +43,8 @@ variable {F H N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topological
   {E₀ H₀ M : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [TopologicalSpace H₀]
   {I : ModelWithCorners ℝ E₀ H₀} [TopologicalSpace M] [ChartedSpace H₀ M]
 
-/-- A smooth embedding of `E` precomposed with the radial contraction about `0` with parameter
-`κ ≥ 0`, preserving any regularity `n ≤ ∞`. -/
+/-- A smooth embedding of {lean}`E` precomposed with the radial contraction about $`0` with
+parameter $`\kappa \ge 0`, preserving any regularity $`n \le \infty`. -/
 def compRadialContraction (f : SmoothEmbedding 𝓘(ℝ, E) J n E N) (hn : n ≤ ∞)
     {κ : ℝ}
     (hκ : 0 ≤ κ) :
@@ -67,8 +70,8 @@ theorem range_compRadialContraction_subset (f : SmoothEmbedding 𝓘(ℝ, E) J n
   rw [coe_compRadialContraction]
   exact range_comp_subset_range _ _
 
-/-- A smooth embedding into `E` followed by the radial contraction about `c` with parameter
-`κ ≥ 0`, preserving any regularity `n ≤ ∞`. -/
+/-- A smooth embedding into {lean}`E` followed by the radial contraction about {lean}`c` with
+parameter $`\kappa \ge 0`, preserving any regularity $`n \le \infty`. -/
 def transRadialContraction (f : SmoothEmbedding I 𝓘(ℝ, E) n M E)
     (c : E) (hn : n ≤ ∞)
     {κ : ℝ}
@@ -97,7 +100,7 @@ section Orientation
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
   {ι : Type*} [Fintype ι]
 
-/-- Precomposing an embedding of `E` with a radial contraction about the origin keeps it
+/-- Precomposing an embedding of {lean}`E` with a radial contraction about the origin keeps it
 orientation-preserving at the origin. -/
 theorem isOrientationPreservingAt_compRadialContraction
     (f : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) n E X) (hn : n ≤ ∞) {κ : ℝ} (hκ : 0 ≤ κ)

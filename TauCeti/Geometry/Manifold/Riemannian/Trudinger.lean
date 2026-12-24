@@ -9,51 +9,56 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import TauCeti.Analysis.Sobolev.Trudinger
 public import TauCeti.Geometry.Manifold.Riemannian.ChartCutoff
 import TauCeti.MeasureTheory.Integral.Lebesgue.BiUnion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trudinger's inequality on a closed Riemannian manifold
 
-Let `M` be a compact manifold without boundary, of dimension `n ≥ 2`, with a continuous
-Riemannian metric and its Riemannian volume `dV`. **Trudinger's inequality** says that a function
-of unit `W^{1,n}` norm is exponentially integrable: there are constants `β > 0` and `C` such that
+Let $`M` be a compact manifold without boundary, of dimension $`n \ge 2`, with a continuous
+Riemannian metric and its Riemannian volume $`dV`. *Trudinger's inequality* says that a function of
+unit $`W^{1,n}` norm is exponentially integrable: there are constants $`\beta > 0` and $`C` such
+that
 
-`∫_M exp (β |u| ^ (n / (n - 1))) dV ≤ C`
+$`\int_M \exp(\beta |u|^{n/(n-1)}) \, dV \le C`
 
-for every `C¹` function `u` with `‖∇u‖_{Lⁿ} + ‖u‖_{Lⁿ} ≤ 1`
-(`TauCeti.Manifold.exists_lintegral_exp_mul_abs_rpow_le`). On a closed surface, `n = 2`, this is
-the two-dimensional exponential estimate `∫_M exp (β u²) dV ≤ C` for `‖∇u‖_{L²} + ‖u‖_{L²} ≤ 1`
-(`TauCeti.Manifold.exists_lintegral_exp_mul_sq_le_of_finrank_eq_two`). It is what makes `e^(2u)`
-integrable, with a bound in terms of the `H¹` norm of `u`, in the variational treatment of the
-prescribed Gaussian curvature equation `Δ⁺u + K₀ = K e^(2u)` on a closed surface.
+for every $`C^1` function $`u` with $`\|\nabla u\|_{L^n} + \|u\|_{L^n} \le 1`
+({forward}`TauCeti.Manifold.exists_lintegral_exp_mul_abs_rpow_le`). On a closed surface, $`n = 2`,
+this is the two-dimensional exponential estimate $`\int_M \exp(\beta u^2) \, dV \le C` for
+$`\|\nabla u\|_{L^2} + \|u\|_{L^2} \le 1`
+({forward}`TauCeti.Manifold.exists_lintegral_exp_mul_sq_le_of_finrank_eq_two`). It is what makes
+$`e^{2u}` integrable, with a bound in terms of the $`H^1` norm of $`u`, in the variational treatment
+of the prescribed Gaussian curvature equation $`\Delta^+u + K_0 = K e^{2u}` on a closed surface.
 
 The proof localizes the flat inequality
-`TauCeti.setLIntegral_exp_norm_div_rpow_le_of_eLpNorm_fderiv_le`. Near each point `c`, in a
-coordinate ball around the chart image of `c`, the chart density is comparable to its value at `c`
+{name}`TauCeti.setLIntegral_exp_norm_div_rpow_le_of_eLpNorm_fderiv_le`. Near each point $`c`, in a
+coordinate ball around the chart image of $`c`, the chart density is comparable to its value at $`c`
 and the coordinate derivative of every function is bounded by a fixed multiple of the length of
 its gradient
-(`TauCeti.Manifold.eventually_norm_fderiv_comp_extChartAt_symm_le_mul_norm_mgradient`). A bump
-function equal to `1` on a smaller coordinate ball cuts `u` off to a compactly supported `C¹`
-function on the model space, whose derivative has `Lⁿ` norm bounded by a constant depending only
-on `c`, the metric and the bump; the flat inequality then bounds the integral of
-`exp (β |u| ^ (n / (n - 1)))` over the chart preimage of the smaller ball
-(`TauCeti.Manifold.exists_mem_nhds_setLIntegral_exp_mul_abs_rpow_le`). Finitely many such
-neighbourhoods cover `M`.
+({name}`TauCeti.Manifold.eventually_norm_fderiv_comp_extChartAt_symm_le_mul_norm_mgradient`). A bump
+function equal to $`1` on a smaller coordinate ball cuts $`u` off to a compactly supported $`C^1`
+function on the model space, whose derivative has $`L^n` norm bounded by a constant depending only
+on $`c`, the metric and the bump; the flat inequality then bounds the integral of
+$`\exp (\beta |u|^{n / (n - 1)})` over the chart preimage of the smaller ball
+({forward}`TauCeti.Manifold.exists_mem_nhds_setLIntegral_exp_mul_abs_rpow_le`). Finitely many such
+neighbourhoods cover $`M`.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_mem_nhds_setLIntegral_exp_mul_abs_rpow_le`: the local inequality,
-  near any point of a manifold without boundary.
-* `TauCeti.Manifold.exists_lintegral_exp_mul_abs_rpow_le`: Trudinger's inequality on a closed
-  Riemannian manifold of dimension at least two.
-* `TauCeti.Manifold.exists_lintegral_exp_mul_sq_le_of_finrank_eq_two`: its form on a closed
+* {forward}`TauCeti.Manifold.exists_mem_nhds_setLIntegral_exp_mul_abs_rpow_le`: the local
+  inequality, near any point of a manifold without boundary.
+* {forward}`TauCeti.Manifold.exists_lintegral_exp_mul_abs_rpow_le`: Trudinger's inequality on a
+  closed Riemannian manifold of dimension at least two.
+* {forward}`TauCeti.Manifold.exists_lintegral_exp_mul_sq_le_of_finrank_eq_two`: its form on a closed
   surface.
 
 ## References
 
-* N. S. Trudinger, *On imbeddings into Orlicz spaces and some applications*, J. Math. Mech. 17
+* N. S. Trudinger, _On imbeddings into Orlicz spaces and some applications_, J. Math. Mech. 17
   (1967), 473–483.
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Chapter 2.
-* J. L. Kazdan and F. W. Warner, *Curvature functions for compact 2-manifolds*, Ann. of Math. 99
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Chapter 2.
+* J. L. Kazdan and F. W. Warner, _Curvature functions for compact 2-manifolds_, Ann. of Math. 99
   (1974), 14–47.
 -/
 
@@ -79,10 +84,10 @@ attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
 /-! ### Trudinger's inequality -/
 
-/-- **Trudinger's inequality near a point.** Every point `c` of a manifold without boundary, of
-dimension `n ≥ 2`, with a continuous Riemannian metric, has a neighbourhood `V` with constants
-`β > 0` and `C` such that `∫_V exp (β |u| ^ (n / (n - 1))) dV ≤ C` for every `C¹` function `u`
-with `‖∇u‖_{Lⁿ} + ‖u‖_{Lⁿ} ≤ 1`. -/
+/-- *Trudinger's inequality near a point.* Every point {lean}`c` of a manifold without boundary, of
+dimension $`n \ge 2`, with a continuous Riemannian metric, has a neighbourhood $`V` with constants
+$`\beta > 0` and $`C` such that $`\int_V \exp(\beta |u|^{n/(n-1)}) \, dV \le C` for every $`C^1`
+function $`u` with $`\|\nabla u\|_{L^n} + \|u\|_{L^n} \le 1`. -/
 theorem exists_mem_nhds_setLIntegral_exp_mul_abs_rpow_le [LindelofSpace M] (hn : 2 ≤ finrank ℝ E)
     (c : M) :
     ∃ V ∈ 𝓝 c, ∃ β > 0, ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
@@ -161,10 +166,10 @@ theorem exists_mem_nhds_setLIntegral_exp_mul_abs_rpow_le [LindelofSpace M] (hn :
         exact lintegral_mono_set hb
     _ ≤ C := mul_le_mul_of_nonneg_left htr bot_le
 
-/-- **Trudinger's inequality on a closed Riemannian manifold.** On a compact manifold without
-boundary, of dimension `n ≥ 2`, with a continuous Riemannian metric, there are constants `β > 0`
-and `C` such that `∫_M exp (β |u| ^ (n / (n - 1))) dV ≤ C` for every `C¹` function `u` with
-`‖∇u‖_{Lⁿ} + ‖u‖_{Lⁿ} ≤ 1`. -/
+/-- *Trudinger's inequality on a closed Riemannian manifold.* On a compact manifold without
+boundary, of dimension $`n \ge 2`, with a continuous Riemannian metric, there are constants
+$`\beta > 0` and $`C` such that $`\int_M \exp(\beta |u|^{n/(n-1)}) \, dV \le C` for every $`C^1`
+function $`u` with $`\|\nabla u\|_{L^n} + \|u\|_{L^n} \le 1`. -/
 theorem exists_lintegral_exp_mul_abs_rpow_le [CompactSpace M] (hn : 2 ≤ finrank ℝ E) :
     ∃ β > 0, ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
       eLpNorm (fun x ↦ ‖mgradient I u x‖) (finrank ℝ E) (riemannianVolume I M) +
@@ -190,9 +195,9 @@ theorem exists_lintegral_exp_mul_abs_rpow_le [CompactSpace M] (hn : 2 ≤ finran
           (Finset.single_le_sum (f := fun c ↦ (β c)⁻¹) (fun c _ ↦ (inv_pos.2 (hβ c)).le) hc))
     _ = ((∑ c ∈ t, C c : ℝ≥0) : ℝ≥0∞) := (ENNReal.ofNNReal_finsetSum _ _).symm
 
-/-- **The two-dimensional exponential estimate.** On a closed surface with a continuous Riemannian
-metric, there are constants `β > 0` and `C` such that `∫_M exp (β u²) dV ≤ C` for every `C¹`
-function `u` with `‖∇u‖_{L²} + ‖u‖_{L²} ≤ 1`. -/
+/-- *The two-dimensional exponential estimate.* On a closed surface with a continuous Riemannian
+metric, there are constants $`\beta > 0` and $`C` such that $`\int_M \exp(\beta u^2) \, dV \le C`
+for every $`C^1` function $`u` with $`\|\nabla u\|_{L^2} + \|u\|_{L^2} \le 1`. -/
 theorem exists_lintegral_exp_mul_sq_le_of_finrank_eq_two [CompactSpace M]
     (hE : finrank ℝ E = 2) :
     ∃ β > 0, ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →

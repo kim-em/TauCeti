@@ -11,6 +11,9 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.SmoothSingular.Basic
 
 import TauCeti.Geometry.Manifold.SmoothSingular.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphism invariance of smooth singular chain comparisons
@@ -18,15 +21,15 @@ import TauCeti.Geometry.Manifold.SmoothSingular.Homotopy
 A smooth diffeomorphism exhibits each manifold as a smooth homotopy retract of the other, with the
 constant homotopy, so the quasi-isomorphism property of the smooth-to-singular chain map is
 invariant under smooth diffeomorphisms
-(`Diffeomorph.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff`). This is the special case
-of `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_homotopy` in which the
-homotopy is `Prod.snd`.
+({forward}`Diffeomorph.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff`). This is the
+special case of {name}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_homotopy` in
+which the homotopy is {name}`Prod.snd`.
 
 ## Main results
 
-* `Diffeomorph.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff`: a smooth diffeomorphism
-  preserves and reflects whether the inclusion of smooth singular chains into singular chains is a
-  quasi-isomorphism.
+* {forward}`Diffeomorph.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff`: a smooth
+  diffeomorphism preserves and reflects whether the inclusion of smooth singular chains into
+  singular chains is a quasi-isomorphism.
 -/
 
 public section

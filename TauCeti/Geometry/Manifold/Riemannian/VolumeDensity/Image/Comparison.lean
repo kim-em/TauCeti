@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Restriction
 import TauCeti.Geometry.Manifold.Immersion.Family
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 
+set_option doc.verso true
+
 /-!
 # Riemannian volume distortion under a local immersion
 
@@ -19,7 +21,7 @@ density bounds the volume loss and gain on measurable subsets.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

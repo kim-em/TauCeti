@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphism actions and smooth ambient isotopy
@@ -17,16 +20,16 @@ embedding, while reparametrising two smoothly ambient-isotopic embeddings by the
 diffeomorphism preserves the relation.
 
 Both statements are the specializations to bundled embeddings, and to a diffeomorphism, of
-`TauCeti.SmoothAmbientIsotopic.final_comp` and `TauCeti.SmoothAmbientIsotopic.precomp`, which hold
-for arbitrary bundled smooth maps; only the identification of the composite with the corresponding
-reindexing operation is done here.
+{name}`TauCeti.SmoothAmbientIsotopic.final_comp` and {name}`TauCeti.SmoothAmbientIsotopic.precomp`,
+which hold for arbitrary bundled smooth maps; only the identification of the composite with the
+corresponding reindexing operation is done here.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.smoothAmbientIsotopic_transDiffeomorph_final`: transport along the final
-  map of a diffeotopy is a smooth ambient isotopy.
-* `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.compDiffeomorph`: reparametrisation preserves
-  smooth ambient isotopy.
+* {forward}`TauCeti.SmoothEmbedding.smoothAmbientIsotopic_transDiffeomorph_final`: transport along
+  the final map of a diffeotopy is a smooth ambient isotopy.
+* {forward}`TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.compDiffeomorph`: reparametrisation
+  preserves smooth ambient isotopy.
 -/
 
 public section
@@ -48,11 +51,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} {f g : SmoothEmbedding I J n M N}
 
-/-- **Transport along a diffeotopy is an ambient isotopy.** An embedding and its transport by the
+/-- *Transport along a diffeotopy is an ambient isotopy.* An embedding and its transport by the
 time-one map of a diffeotopy of the ambient manifold are smoothly ambient isotopic: the diffeotopy
-itself is the witness. So the ambient `Diff`-action of `TauCeti.SmoothEmbedding.instMulActionDiff`
-preserves the equivalence class of an embedding whenever the acting diffeomorphism is diffeotopic
-to the identity — for knot presentations, that is exactly ambient isotopy of knots. -/
+itself is the witness. So the ambient {name}`Diff`-action of
+{name}`TauCeti.SmoothEmbedding.instMulActionDiff` preserves the equivalence class of an embedding
+whenever the acting diffeomorphism is diffeotopic to the identity — for knot presentations, that is
+exactly ambient isotopy of knots. -/
 theorem smoothAmbientIsotopic_transDiffeomorph_final [IsManifold J n N]
     (f : SmoothEmbedding I J n M N) (Φ : Diffeotopy J n N) :
     f.SmoothAmbientIsotopic (f.transDiffeomorph Φ.final) := by

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Stereographic.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Christoffel
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # Native round-sphere connection in stereographic coordinates
 

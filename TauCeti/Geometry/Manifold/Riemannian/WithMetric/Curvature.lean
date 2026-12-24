@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Curvature
 
+set_option doc.verso true
+
 /-!
 # Curvature norm of a metric copy
 

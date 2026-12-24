@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Diagonal
 public import TauCeti.Geometry.Manifold.Orientation.Prod
 public import TauCeti.Topology.VectorBundle.Orientation.Comap
 
+set_option doc.verso true
+
 /-!
 # Orienting the normal bundle of the diagonal
 
-The canonical quotient comparison transports a tangent orientation to the intrinsic normal
-bundle of the diagonal. With tangent directions first and normal directions second, the
-splitting `(a, q) ↦ (a, a + φ q)` agrees with the ordered product orientation. The construction
+The canonical quotient comparison transports a tangent orientation to the intrinsic normal bundle of
+the diagonal. With tangent directions first and normal directions second, the splitting
+$`(a, q) \mapsto (a, a + \varphi q)` agrees with the ordered product orientation. The construction
 includes dimension zero and retains both orientation signs.
 
 This is a linear and bundle orientation comparison. It does not identify the singular cross
@@ -23,7 +25,7 @@ orientation.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §11 (the diagonal normal orientation).
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §11 (the diagonal normal orientation).
 -/
 
 public noncomputable section

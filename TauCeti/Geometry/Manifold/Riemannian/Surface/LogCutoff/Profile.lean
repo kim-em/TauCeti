@@ -10,40 +10,45 @@ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic cutoff profile
 
-For `0 < 4ε ≤ δ`, put `Λ = log (δ / ε)` and `λ(r) = log (r / ε) / Λ`, and let `τ` be
-`Real.smoothTransition`. The logarithmic cutoff profile is
-`ψ(r) = λ(r) τ(log₂ (r / ε)) + (1 - λ(r)) (1 - τ(log₂ (δ / r)))` for `r > 0`, and `0` for
-`r ≤ 0`. It is smooth and nondecreasing, vanishes on `(-∞, ε]`, equals `1` on `[δ, ∞)` and
-equals the logarithmic interpolation `λ` on `[2ε, δ / 2]`. Its derivative is nonnegative
-everywhere and satisfies
-`ψ'(r) ≤ c₀ / (r Λ)` for `r > 0` (and `0 ≤ 0` at `r = 0` under Lean's totalized division
-`x / 0 = 0`), with `c₀ = 1 + sup τ'`. This bound makes its Dirichlet
-energy on a surface of order `1 / Λ`.
+For $`0 < 4\varepsilon \le \delta`, put $`\Lambda = \log (\delta / \varepsilon)` and
+$`\lambda(r) = \log (r / \varepsilon) / \Lambda`, and let $`\tau` be {name}`Real.smoothTransition`.
+The logarithmic cutoff profile is
+$`\psi(r) = \lambda(r) \tau(\log_2 (r / \varepsilon)) + (1 - \lambda(r)) (1 - \tau(\log_2 (\delta / r)))`
+for $`r > 0`, and $`0` for $`r \le 0`. It is smooth and nondecreasing, vanishes on
+$`(-\infty, \varepsilon]`, equals $`1` on $`[\delta, \infty)` and equals the logarithmic
+interpolation $`\lambda` on $`[2\varepsilon, \delta / 2]`. Its derivative is nonnegative everywhere
+and satisfies $`\psi'(r) \le c_0 / (r \Lambda)` for $`r > 0` (and $`0 \le 0` at $`r = 0` under
+Lean's totalized division $`x / 0 = 0`), with $`c_0 = 1 + \sup \tau'`. This bound makes its
+Dirichlet energy on a surface of order $`1 / \Lambda`.
 
 ## Main definitions
 
-* `TauCeti.logCutoffProfile ε δ`: the profile `ψ`.
-* `TauCeti.logCutoffConst`: the constant `c₀ = 1 + sup τ'`.
+* {forward_lean}`TauCeti.logCutoffProfile ε δ`: the profile $`\psi`.
+* {forward}`TauCeti.logCutoffConst`: the constant $`c_0 = 1 + \sup \tau'`.
 
 ## Main results
 
-* `TauCeti.contDiff_logCutoffProfile`: `ψ` is smooth.
-* `TauCeti.monotone_logCutoffProfile`: `ψ` is nondecreasing.
-* `TauCeti.deriv_logCutoffProfile_le`: `ψ'(r) ≤ c₀ / (r Λ)` for `r > 0` (and `0 ≤ 0` at `r = 0`
-  via Lean's `x / 0 = 0`).
-* `TauCeti.deriv_logCutoffProfile_of_mem_Icc`: `ψ'(r) = 1 / (r Λ)` on `[2ε, δ / 2]`.
+* {forward}`TauCeti.contDiff_logCutoffProfile`: $`\psi` is smooth.
+* {forward}`TauCeti.monotone_logCutoffProfile`: $`\psi` is nondecreasing.
+* {forward}`TauCeti.deriv_logCutoffProfile_le`: $`\psi'(r) \le c_0 / (r \Lambda)` for $`r > 0` (and
+  $`0 \le 0` at $`r = 0` via Lean's $`x / 0 = 0`).
+* {forward}`TauCeti.deriv_logCutoffProfile_of_mem_Icc`: $`\psi'(r) = 1 / (r \Lambda)` on
+  $`[2\varepsilon, \delta / 2]`.
 
 Adapted from Giada Franz’s formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory),
-`ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Profile.lean`.
+the file ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Profile.lean.
 
 ## References
 
-* O. Chodosh, *Introduction to minimal surfaces*, proof of Lemma 5.8, for the planar
+* O. Chodosh, _Introduction to minimal surfaces_, proof of Lemma 5.8, for the planar
   logarithmic interpolation.
 -/
 
@@ -54,9 +59,10 @@ open scoped Topology ContDiff
 
 namespace TauCeti
 
-/-- The logarithmic cutoff profile `ψ_ε`: for `0 < 4ε ≤ δ` it vanishes on `(-∞, ε]`, equals
-`log (r / ε) / log (δ / ε)` on `[2ε, δ / 2]` and equals `1` on `[δ, ∞)`, with smooth
-transitions built from `Real.smoothTransition` in between. -/
+/-- The logarithmic cutoff profile $`\psi_{\varepsilon}`: for $`0 < 4\varepsilon \le \delta` it
+vanishes on $`(-\infty, \varepsilon]`, equals {lean}`log (r / ε) / log (δ / ε)` on
+$`[2\varepsilon, \delta / 2]` and equals $`1` on $`[\delta, \infty)`, with smooth transitions built
+from {name}`Real.smoothTransition` in between. -/
 def logCutoffProfile (ε δ r : ℝ) : ℝ :=
   if r ≤ 0 then 0 else
     Real.log (r / ε) / Real.log (δ / ε) * smoothTransition (Real.logb 2 (r / ε)) +
@@ -70,8 +76,8 @@ theorem logCutoffProfile_def (ε δ r : ℝ) :
         (1 - Real.log (r / ε) / Real.log (δ / ε)) *
           (1 - smoothTransition (Real.logb 2 (δ / r))) := (rfl)
 
-/-- The constant `c₀ = 1 + sup τ'` of the derivative bound of the logarithmic cutoff profile,
-where `τ` is `Real.smoothTransition`. -/
+/-- The constant $`c_0 = 1 + \sup \tau'` of the derivative bound of the logarithmic cutoff profile,
+where $`\tau` is {name}`Real.smoothTransition`. -/
 def logCutoffConst : ℝ :=
   1 + ⨆ t, deriv smoothTransition t
 
@@ -87,7 +93,7 @@ theorem one_le_logCutoffConst : 1 ≤ logCutoffConst := by
 theorem logCutoffConst_pos : 0 < logCutoffConst :=
   zero_lt_one.trans_le one_le_logCutoffConst
 
-/-- The absolute value of the derivative of `Real.smoothTransition` is at most `c₀`. -/
+/-- The absolute value of the derivative of {name}`Real.smoothTransition` is at most $`c_0`. -/
 theorem abs_deriv_smoothTransition_le_logCutoffConst (t : ℝ) :
     |deriv smoothTransition t| ≤ logCutoffConst := by
   rw [abs_of_nonneg (smoothTransition.deriv_nonneg t), logCutoffConst_def]
@@ -97,7 +103,7 @@ variable {ε δ r : ℝ}
 
 section LogVariable
 
-/-- The profile in the logarithmic variable `u = log r`. -/
+/-- The profile in the logarithmic variable $`u = \log r`. -/
 private def logProfile (ε δ u : ℝ) : ℝ :=
   (u - log ε) / log (δ / ε) * smoothTransition ((u - log ε) / log 2) +
     (1 - (u - log ε) / log (δ / ε)) * (1 - smoothTransition ((log δ - u) / log 2))
@@ -236,8 +242,8 @@ end LogVariable
 theorem logCutoffProfile_of_nonpos (hr : r ≤ 0) : logCutoffProfile ε δ r = 0 := by
   rw [logCutoffProfile_def, ite_eq_left hr]
 
-/-- For `0 < r ≤ δ / 2`, the profile is `λ(r) τ(log₂ (r / ε))` (both sides are `0` when
-`log (δ / ε) = 0` under Lean's totalized division `x / 0 = 0`). -/
+/-- For $`0 < r \le \delta / 2`, the profile is $`\lambda(r) \tau(\log_2 (r / \varepsilon))` (both
+sides are $`0` when {lean}`log (δ / ε) = 0` under Lean's totalized division $`x / 0 = 0`). -/
 theorem logCutoffProfile_of_le_half (hr0 : 0 < r) (hr : r ≤ δ / 2) :
     logCutoffProfile ε δ r =
       Real.log (r / ε) / Real.log (δ / ε) * smoothTransition (Real.logb 2 (r / ε)) := by
@@ -245,8 +251,9 @@ theorem logCutoffProfile_of_le_half (hr0 : 0 < r) (hr : r ≤ δ / 2) :
     smoothTransition.one_of_one_le (one_le_logb_two hr0 (by linarith))]
   ring
 
-/-- For `2ε ≤ r` and `ε > 0`, the profile is `1 - (1 - λ(r)) τ(log₂ (δ / r))`, with `λ(r) = 0`
-when `log (δ / ε) = 0` under Lean's totalized division `x / 0 = 0`. -/
+/-- For $`2\varepsilon \le r` and $`\varepsilon > 0`, the profile is
+$`1 - (1 - \lambda(r)) \tau(\log_2 (\delta / r))`, with $`\lambda(r) = 0` when
+{lean}`log (δ / ε) = 0` under Lean's totalized division $`x / 0 = 0`. -/
 theorem logCutoffProfile_of_two_mul_le (hε : 0 < ε) (hr : 2 * ε ≤ r) :
     logCutoffProfile ε δ r =
       1 - (1 - Real.log (r / ε) / Real.log (δ / ε)) *
@@ -256,7 +263,8 @@ theorem logCutoffProfile_of_two_mul_le (hε : 0 < ε) (hr : 2 * ε ≤ r) :
     smoothTransition.one_of_one_le (one_le_logb_two hε hr)]
   ring
 
-/-- For `2ε ≤ δ`, the logarithmic cutoff profile vanishes on `(-∞, ε]`. -/
+/-- For $`2\varepsilon \le \delta`, the logarithmic cutoff profile vanishes on
+$`(-\infty, \varepsilon]`. -/
 @[simp]
 theorem logCutoffProfile_eq_zero_of_le (hεδ : 2 * ε ≤ δ) (hr : r ≤ ε) :
     logCutoffProfile ε δ r = 0 := by
@@ -267,7 +275,8 @@ theorem logCutoffProfile_eq_zero_of_le (hεδ : 2 * ε ≤ δ) (hr : r ≤ ε) :
     smoothTransition.zero_of_nonpos (Real.logb_nonpos one_lt_two (by positivity)
       ((div_le_one hε).2 hr)), mul_zero]
 
-/-- For `0 < 2ε ≤ δ`, the logarithmic cutoff profile equals `1` on `[δ, ∞)`. -/
+/-- For $`0 < 2\varepsilon \le \delta`, the logarithmic cutoff profile equals $`1` on
+$`[\delta, \infty)`. -/
 @[simp]
 theorem logCutoffProfile_eq_one_of_ge (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (hr : δ ≤ r) :
     logCutoffProfile ε δ r = 1 := by
@@ -277,7 +286,8 @@ theorem logCutoffProfile_eq_one_of_ge (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (hr
     smoothTransition.zero_of_nonpos (Real.logb_nonpos one_lt_two (by positivity)
       ((div_le_one hr0).2 hr)), mul_zero, sub_zero]
 
-/-- On `[2ε, δ / 2]` the logarithmic cutoff profile is the logarithmic interpolation. -/
+/-- On $`[2\varepsilon, \delta / 2]` the logarithmic cutoff profile is the logarithmic
+interpolation. -/
 theorem logCutoffProfile_of_mem_Icc (hε : 0 < ε) (hr : r ∈ Icc (2 * ε) (δ / 2)) :
     logCutoffProfile ε δ r = Real.log (r / ε) / Real.log (δ / ε) := by
   rw [logCutoffProfile_of_le_half (by linarith [hr.1]) hr.2,
@@ -337,7 +347,7 @@ private theorem deriv_logCutoffProfile_of_nonpos (hr : r ≤ 0) :
       exact one_ne_zero (tendsto_nhds_unique h1 h0)
     · rw [(logCutoffProfile_eventuallyEq_zero hδ le_rfl).deriv_eq, deriv_const]
 
-/-- For `δ ≠ 0`, the logarithmic cutoff profile is smooth. -/
+/-- For $`\delta \ne 0`, the logarithmic cutoff profile is smooth. -/
 theorem contDiff_logCutoffProfile (hδ : δ ≠ 0) : ContDiff ℝ ∞ (logCutoffProfile ε δ) := by
   rw [contDiff_iff_contDiffAt]
   intro r
@@ -369,9 +379,10 @@ theorem logCutoffProfile_nonneg (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (r : ℝ)
   · exact (logCutoffProfile_eq_zero_of_le hεδ le_rfl).symm.trans_le
       (monotone_logCutoffProfile hε hεδ hr)
 
-/-- For `2ε ≤ δ` and `r ≤ ε`, Lean's `deriv (logCutoffProfile ε δ) r` is `0`; at the degenerate
-triple `ε = δ = r = 0` the profile has a jump discontinuity from `0` to `1` and this is `deriv`'s
-default value. -/
+/-- For $`2\varepsilon \le \delta` and $`r \le \varepsilon`, Lean's
+{lean}`deriv (logCutoffProfile ε δ) r` is $`0`; at the degenerate triple
+$`\varepsilon = \delta = r = 0` the profile has a jump discontinuity from $`0` to $`1` and this is
+{name}`deriv`'s default value. -/
 @[simp]
 theorem deriv_logCutoffProfile_eq_zero_of_le (hεδ : 2 * ε ≤ δ) (hr : r ≤ ε) :
     deriv (logCutoffProfile ε δ) r = 0 := by
@@ -382,7 +393,7 @@ theorem deriv_logCutoffProfile_eq_zero_of_le (hεδ : 2 * ε ≤ δ) (hr : r ≤
     exact logCutoffProfile_nonneg hε hεδ s
   · exact deriv_logCutoffProfile_of_nonpos (hr.trans hε)
 
-/-- The logarithmic cutoff profile is at most `1`. -/
+/-- The logarithmic cutoff profile is at most $`1`. -/
 theorem logCutoffProfile_le_one (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (r : ℝ) :
     logCutoffProfile ε δ r ≤ 1 := by
   rcases le_total δ r with hr | hr
@@ -390,7 +401,7 @@ theorem logCutoffProfile_le_one (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (r : ℝ)
   · exact (monotone_logCutoffProfile hε hεδ hr).trans
       (logCutoffProfile_eq_one_of_ge hε hεδ le_rfl).le
 
-/-- The derivative of the logarithmic cutoff profile vanishes on `[δ, ∞)`. -/
+/-- The derivative of the logarithmic cutoff profile vanishes on $`[\delta, \infty)`. -/
 @[simp]
 theorem deriv_logCutoffProfile_eq_zero_of_ge (hε : 0 < ε) (hεδ : 2 * ε ≤ δ)
     (hr : δ ≤ r) : deriv (logCutoffProfile ε δ) r = 0 := by
@@ -401,9 +412,10 @@ theorem deriv_logCutoffProfile_eq_zero_of_ge (hε : 0 < ε) (hεδ : 2 * ε ≤ 
 
 /-! ### Derivative formulas and estimates -/
 
-/-- The derivative bound `ψ'(r) ≤ c₀ / (r log (δ / ε))` for `0 < 4ε ≤ δ` and `r > 0`. At `r = 0`,
-the derivative is `0` and the right-hand side is `0` by Lean's totalized division `x / 0 = 0`.
-See `deriv_logCutoffProfile_nonneg` for the lower bound. -/
+/-- The derivative bound $`\psi'(r) \le c_0 / (r \log (\delta / \varepsilon))` for
+$`0 < 4\varepsilon \le \delta` and $`r > 0`. At $`r = 0`, the derivative is $`0` and the right-hand
+side is $`0` by Lean's totalized division $`x / 0 = 0`. See {name}`deriv_logCutoffProfile_nonneg`
+for the lower bound. -/
 theorem deriv_logCutoffProfile_le (hε : 0 < ε) (h4 : 4 * ε ≤ δ) (hr : 0 ≤ r) :
     deriv (logCutoffProfile ε δ) r ≤ logCutoffConst / (r * Real.log (δ / ε)) := by
   rcases hr.eq_or_lt with rfl | hr0
@@ -427,10 +439,11 @@ private theorem deriv_logCutoffProfile_of_log_eq_zero_of_le_half
     rw [hd.deriv, smoothTransition.deriv_of_one_le hb, zero_mul, neg_zero]
   · exact deriv_logCutoffProfile_of_nonpos hr0
 
-/-- For `0 < r ≤ δ / 2`, the derivative is `(τ(a) + a τ'(a)) / (r log (δ / ε))` with
-`a = log₂ (r / ε)` when `log (δ / ε) ≠ 0`. When `log (δ / ε) = 0` (`ε = 0` or `|ε| = δ`), the
-derivative at `r` is `0`, matching the right-hand side under Lean's totalized division
-`x / 0 = 0`. -/
+/-- For $`0 < r \le \delta / 2`, the derivative is
+$`(\tau(a) + a \tau'(a)) / (r \log (\delta / \varepsilon))` with $`a = \log_2 (r / \varepsilon)`
+when {lean}`log (δ / ε) ≠ 0`. When {lean}`log (δ / ε) = 0` ($`\varepsilon = 0` or
+$`|\varepsilon| = \delta`), the derivative at {lean}`r` is $`0`, matching the right-hand side under
+Lean's totalized division $`x / 0 = 0`. -/
 theorem deriv_logCutoffProfile_of_le_half (hr0 : 0 < r) (hr : r ≤ δ / 2) :
     deriv (logCutoffProfile ε δ) r =
       (smoothTransition (Real.logb 2 (r / ε)) +
@@ -447,10 +460,10 @@ theorem deriv_logCutoffProfile_of_le_half (hr0 : 0 < r) (hr : r ≤ δ / 2) :
     field_simp
     ring
 
-/-- For `0 < ε` and `2ε ≤ r`, `deriv (logCutoffProfile ε δ) r` equals
-`(τ(b) + b τ'(b)) / (r log (δ / ε))` with `b = log₂ (δ / r)` when `log (δ / ε) ≠ 0`. When
-`log (δ / ε) = 0` (`δ = 0` or `|δ| = ε`), both sides are `0` under Lean's totalized division
-`x / 0 = 0`. -/
+/-- For $`0 < \varepsilon` and $`2\varepsilon \le r`, {lean}`deriv (logCutoffProfile ε δ) r` equals
+$`(\tau(b) + b \tau'(b)) / (r \log (\delta / \varepsilon))` with $`b = \log_2 (\delta / r)` when
+{lean}`log (δ / ε) ≠ 0`. When {lean}`log (δ / ε) = 0` ($`\delta = 0` or $`|\delta| = \varepsilon`),
+both sides are $`0` under Lean's totalized division $`x / 0 = 0`. -/
 theorem deriv_logCutoffProfile_of_two_mul_le (hε : 0 < ε) (hr : 2 * ε ≤ r) :
     deriv (logCutoffProfile ε δ) r =
       (smoothTransition (Real.logb 2 (δ / r)) +
@@ -470,16 +483,16 @@ theorem deriv_logCutoffProfile_of_two_mul_le (hε : 0 < ε) (hr : 2 * ε ≤ r) 
     field_simp
     ring
 
-/-- On `[2ε, δ / 2]` the derivative of the logarithmic cutoff profile is
-`1 / (r log (δ / ε))`. -/
+/-- On $`[2\varepsilon, \delta / 2]` the derivative of the logarithmic cutoff profile is
+$`1 / (r \log (\delta / \varepsilon))`. -/
 theorem deriv_logCutoffProfile_of_mem_Icc (hε : 0 < ε) (hr : r ∈ Icc (2 * ε) (δ / 2)) :
     deriv (logCutoffProfile ε δ) r = 1 / (r * Real.log (δ / ε)) := by
   have ha := one_le_logb_two hε hr.1
   rw [deriv_logCutoffProfile_of_le_half (by linarith [hr.1]) hr.2,
     smoothTransition.one_of_one_le ha, smoothTransition.deriv_of_one_le ha, mul_zero, add_zero]
 
-/-- For `0 < 2ε ≤ δ` and `0 < r ≤ δ`, the defect `1 - ψ(r)` is at most
-`log (2δ / r) / log (δ / ε)`. -/
+/-- For $`0 < 2\varepsilon \le \delta` and $`0 < r \le \delta`, the defect $`1 - \psi(r)` is at most
+$`\log (2\delta / r) / \log (\delta / \varepsilon)`. -/
 theorem one_sub_logCutoffProfile_le (hε : 0 < ε) (hεδ : 2 * ε ≤ δ)
     (hr : 0 < r) (hrδ : r ≤ δ) :
     1 - logCutoffProfile ε δ r ≤ Real.log (2 * δ / r) / Real.log (δ / ε) := by

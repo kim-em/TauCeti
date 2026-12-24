@@ -13,70 +13,80 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.Homotopy
 
 import TauCeti.Geometry.Manifold.ContMDiff.Contraction
 import TauCeti.Geometry.Manifold.SmoothSingular.ChainMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and singular chains of smoothly contractible manifolds
 
-Let `M` be a manifold whose identity is joined to a constant map `x ↦ c` by a smooth map
-`F : ℝ × M → M`, with `F (0, x) = x` and `F (1, x) = c`. The inclusion of smooth singular chains
-into singular chains, with coefficients in any object `R` of a preadditive category with coproducts
-(`Preadditive C`, `HasCoproducts.{u} C`), is a chain homotopy equivalence
-(`TauCeti.smoothSingularChainHomotopyEquivOfContMDiff`). Assuming in addition a coefficient category
-with homology (`CategoryWithHomology C`), it is a quasi-isomorphism
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_contMDiff`), and homotopy
+Let $`M` be a manifold whose identity is joined to a constant map $`x \mapsto c` by a smooth map
+$`F : \mathbb{R} \times M \to M`, with $`F(0, x) = x` and $`F(1, x) = c`. The inclusion of smooth
+singular chains into singular chains, with coefficients in any object $`R` of a preadditive category
+with coproducts ({name}`CategoryTheory.Preadditive` on $`C`,
+{name}`CategoryTheory.Limits.HasCoproducts` at universe $`u` on $`C`), is a chain homotopy
+equivalence ({name}`TauCeti.smoothSingularChainHomotopyEquivOfContMDiff`). Assuming in addition a
+coefficient category with homology ({name}`CategoryTheory.CategoryWithHomology` on $`C`), it is a
+quasi-isomorphism
+({name}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_contMDiff`), and homotopy
 invariance alone shows that the smooth singular homology of such a manifold vanishes in positive
-degrees (`TauCeti.isZero_homology_smoothSingularSubcomplex_of_contMDiff`).
+degrees ({forward}`TauCeti.isZero_homology_smoothSingularSubcomplex_of_contMDiff`).
 
 The same holds for the empty manifold, where both complexes vanish, giving a quasi-isomorphism
-whenever `CategoryWithHomology C` holds
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_isEmpty`). For an open set `U` of
-the model space `H` of a model with corners `I` whose image `I '' U` is star-convex about `c`:
-when `U` is nonempty, `TauCeti.exists_contMDiff_contraction_of_starConvex` (in
-`TauCeti.Geometry.Manifold.ContMDiff.Contraction`) provides a smooth contraction to `I.symm c`, so
-`TauCeti.smoothSingularChainHomotopyEquivOfContMDiff` yields the chain homotopy equivalence; when
-`U` is empty, `U` is a subsingleton and
-`TauCeti.smoothSingularChainHomotopyEquivOfSubsingleton` applies instead. Combining the two
-cases gives `TauCeti.smoothSingularChainHomotopyEquivOfStarConvex` (requiring only `Preadditive C`
-and `HasCoproducts.{u} C`), and—under `[CategoryWithHomology C]`—the quasi-isomorphism
-`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_starConvex` and the vanishing of
-positive-degree smooth singular homology
-(`TauCeti.isZero_homology_smoothSingularSubcomplex_of_starConvex`). The model may have boundary
-and corners: the contraction stays in `range I` because `I '' U` does. A star-convex open subset of
-a normed space `V` is the case `I = 𝓘(ℝ, V)`.
+whenever {name}`CategoryTheory.CategoryWithHomology` on $`C` holds
+({forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_isEmpty`). For an open set
+$`U` of the model space $`H` of a model with corners $`I` whose image $`I '' U` is star-convex about
+$`c`: when $`U` is nonempty, {name}`TauCeti.exists_contMDiff_contraction_of_starConvex` (in
+{module}`TauCeti.Geometry.Manifold.ContMDiff.Contraction`) provides a smooth contraction to
+$`I^{-1}(c)`, so {name}`TauCeti.smoothSingularChainHomotopyEquivOfContMDiff` yields the chain
+homotopy equivalence; when $`U` is empty, $`U` is a subsingleton and
+{name}`TauCeti.smoothSingularChainHomotopyEquivOfSubsingleton` applies instead. Combining the two
+cases gives {forward}`TauCeti.smoothSingularChainHomotopyEquivOfStarConvex` (requiring only
+{name}`CategoryTheory.Preadditive` on $`C` and {name}`CategoryTheory.Limits.HasCoproducts` at
+universe $`u` on $`C`), and—under {name}`CategoryTheory.CategoryWithHomology` on $`C`—the
+quasi-isomorphism
+{forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_starConvex` and the
+vanishing of positive-degree smooth singular homology
+({forward}`TauCeti.isZero_homology_smoothSingularSubcomplex_of_starConvex`). The model may have
+boundary and corners: the contraction stays in {name}`Set.range` of $`I` because $`I '' U` does. A
+star-convex open subset of a normed space $`V` is the case $`I = \mathcal{I}(\mathbb{R}, V)`.
 
-These are the base cases of the Mayer–Vietoris induction (`TauCeti.mayerVietoris_induction`) that
-compares smooth with continuous singular homology on manifolds with corners: the empty open set,
-and the open sets of the model space with convex image, which form a basis closed under
-intersection. The step for countable disjoint unions is
-`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iSup`.
+These are the base cases of the Mayer–Vietoris induction
+({name (scope := "TauCeti.Topology.MayerVietoris")}`TauCeti.mayerVietoris_induction`) that compares
+smooth with continuous singular homology on manifolds with corners: the empty open set, and the open
+sets of the model space with convex image, which form a basis closed under intersection. The step
+for countable disjoint unions is
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Additivity")}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iSup`.
 
-On a nonempty star-convex open set `U` with `I.symm c ∈ U`,
-`TauCeti.smoothSingularChainHomotopyEquivOfStarConvex_inv` identifies the homotopy inverse with the
-chain map induced by collapsing `U` to `I.symm c`, yielding the `0`-simplex computation
-`TauCeti.ι_smoothSingularChainHomotopyEquivOfStarConvex_inv_f_zero`.
+On a nonempty star-convex open set $`U` with $`I^{-1}(c) \in U`,
+{forward}`TauCeti.smoothSingularChainHomotopyEquivOfStarConvex_inv` identifies the homotopy inverse
+with the chain map induced by collapsing $`U` to $`I^{-1}(c)`, yielding the $`0`-simplex computation
+{forward}`TauCeti.ι_smoothSingularChainHomotopyEquivOfStarConvex_inv_f_zero`.
 
 ## Main definitions and results
 
-* `TauCeti.smoothSingularChainHomotopyEquivOfStarConvex`: on an open set of the model space with
-  star-convex image, the inclusion of smooth singular chains into singular chains is a chain
+* {forward}`TauCeti.smoothSingularChainHomotopyEquivOfStarConvex`: on an open set of the model space
+  with star-convex image, the inclusion of smooth singular chains into singular chains is a chain
   homotopy equivalence (handling both nonempty and empty opens).
-* `TauCeti.smoothSingularChainHomotopyEquivOfStarConvex_inv`,
-  `TauCeti.ι_smoothSingularChainHomotopyEquivOfStarConvex_inv_f_zero`: on a nonempty star-convex
-  open set, the homotopy inverse is induced by the constant map to `I.symm c`, sending every
-  singular `0`-simplex to the smooth `0`-simplex at `I.symm c`.
-* `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_isEmpty`,
-  `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_starConvex`: under
-  `[CategoryWithHomology C]`, the inclusion is a quasi-isomorphism on the empty manifold and on an
-  open set of the model space with star-convex image.
-* `TauCeti.isZero_homology_smoothSingularSubcomplex_of_contMDiff`: under
-  `[CategoryWithHomology C]`, a smoothly contractible manifold has no smooth singular homology in
-  positive degrees.
-* `TauCeti.isZero_homology_smoothSingularSubcomplex_of_starConvex`: under
-  `[CategoryWithHomology C]`, neither has an open set of the model space with star-convex image.
+* {forward}`TauCeti.smoothSingularChainHomotopyEquivOfStarConvex_inv`,
+  {forward}`TauCeti.ι_smoothSingularChainHomotopyEquivOfStarConvex_inv_f_zero`: on a nonempty
+  star-convex open set, the homotopy inverse is induced by the constant map to $`I^{-1}(c)`, sending
+  every singular $`0`-simplex to the smooth $`0`-simplex at {name}`ModelWithCorners.symm` of $`I`
+  applied to $`c`.
+* {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_isEmpty`,
+  {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_starConvex`: under
+  {name}`CategoryTheory.CategoryWithHomology` on $`C`, the inclusion is a quasi-isomorphism on the
+  empty manifold and on an open set of the model space with star-convex image.
+* {forward}`TauCeti.isZero_homology_smoothSingularSubcomplex_of_contMDiff`: under
+  {name}`CategoryTheory.CategoryWithHomology` on $`C`, a smoothly contractible manifold has no
+  smooth singular homology in positive degrees.
+* {forward}`TauCeti.isZero_homology_smoothSingularSubcomplex_of_starConvex`: under
+  {name}`CategoryTheory.CategoryWithHomology` on $`C`, neither has an open set of the model space
+  with star-convex image.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, proof of Theorem 18.7 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, proof of Theorem 18.7 (the
   smooth singular homology of a convex set).
 -/
 
@@ -108,9 +118,10 @@ theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_isEmpty [Categor
 
 /-! ### Smoothly contractible manifolds and star-convex opens -/
 
-/-- **A smoothly contractible manifold has the smooth singular homology of a point.** If a smooth
-map `F : ℝ × M → M` joins the identity `F (0, ·) = id` to a constant map `F (1, ·) = c`, then the
-smooth singular homology of `M` vanishes in every positive degree. -/
+/-- *A smoothly contractible manifold has the smooth singular homology of a point.* If a smooth map
+$`F : \mathbb{R} \times M \to M` joins the identity $`F (0, \cdot) = id` to a constant map
+$`F (1, \cdot) = c`, then the smooth singular homology of {lean}`M` vanishes in every positive
+degree. -/
 theorem isZero_homology_smoothSingularSubcomplex_of_contMDiff [CategoryWithHomology C]
     {F : ℝ × M → M} (hF : ContMDiff (𝓘(ℝ).prod I) I ∞ F) (c : M) (h₀ : ∀ x, F (0, x) = x)
     (h₁ : ∀ x, F (1, x) = c) {n : ℕ} (hn : n ≠ 0) :
@@ -137,12 +148,13 @@ theorem isZero_homology_smoothSingularSubcomplex_of_contMDiff [CategoryWithHomol
   rw [IsZero.iff_id_eq_zero, hid, hpt.eq_of_src (SSet.homologyMap s R n) 0, comp_zero]
 
 open Classical in
-/-- **Smooth-chain homotopy equivalence on an open set with star-convex image in the model.**
-Let `U` be an open set of the model space `H` of a model with corners `I` whose image `I '' U` is
-star-convex about `c`. When `U` is nonempty, `U` contracts smoothly to `I.symm c`, so the inclusion
-of smooth singular chains of `U` into continuous singular chains of `U` is a chain homotopy
-equivalence via `TauCeti.smoothSingularChainHomotopyEquivOfContMDiff`; when `U` is empty, `U` is a
-subsingleton and `TauCeti.smoothSingularChainHomotopyEquivOfSubsingleton` gives the
+/-- *Smooth-chain homotopy equivalence on an open set with star-convex image in the model.* Let
+{lean}`U` be an open set of the model space {lean}`H` of a model with corners {lean}`I` whose image
+$`I '' U` is star-convex about {lean}`c`. When {lean}`U` is nonempty, {lean}`U` contracts smoothly
+to {lean}`I.symm c`, so the inclusion of smooth singular chains of {lean}`U` into continuous
+singular chains of {lean}`U` is a chain homotopy equivalence via
+{name}`TauCeti.smoothSingularChainHomotopyEquivOfContMDiff`; when {lean}`U` is empty, {lean}`U` is a
+subsingleton and {name}`TauCeti.smoothSingularChainHomotopyEquivOfSubsingleton` gives the
 equivalence. -/
 def smoothSingularChainHomotopyEquivOfStarConvex
     {H : Type u} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -162,8 +174,8 @@ def smoothSingularChainHomotopyEquivOfStarConvex
     have : Subsingleton U := ⟨fun x _ ↦ False.elim (hne ⟨x.val, x.property⟩)⟩
     smoothSingularChainHomotopyEquivOfSubsingleton R
 
-/-- The forward map of `smoothSingularChainHomotopyEquivOfStarConvex` is the inclusion of smooth
-singular chains into continuous singular chains on `U`. -/
+/-- The forward map of {name}`smoothSingularChainHomotopyEquivOfStarConvex` is the inclusion of
+smooth singular chains into continuous singular chains on {lean}`U`. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquivOfStarConvex_hom
     {H : Type u} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -173,9 +185,9 @@ theorem smoothSingularChainHomotopyEquivOfStarConvex_hom
   unfold smoothSingularChainHomotopyEquivOfStarConvex
   split_ifs <;> simp
 
-/-- On a nonempty open set `U` with star-convex image `I '' U` around `c`, the homotopy inverse of
-`smoothSingularChainHomotopyEquivOfStarConvex` is induced by collapsing `U` to the constant smooth
-`0`-simplex at `I.symm c`. -/
+/-- On a nonempty open set {lean}`U` with star-convex image $`I '' U` around {lean}`c`, the homotopy
+inverse of {name}`smoothSingularChainHomotopyEquivOfStarConvex` is induced by collapsing {lean}`U`
+to the constant smooth $`0`-simplex at {lean}`I.symm c`. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquivOfStarConvex_inv
     {H : Type u} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -189,9 +201,9 @@ theorem smoothSingularChainHomotopyEquivOfStarConvex_inv
   · simp
   · exact absurd ⟨I.symm c, hc⟩ hne
 
-/-- On a nonempty open set `U` with star-convex image `I '' U` around `c`, the inverse of
-`smoothSingularChainHomotopyEquivOfStarConvex` sends every singular `0`-simplex to the smooth
-`0`-simplex at `I.symm c`. -/
+/-- On a nonempty open set {lean}`U` with star-convex image $`I '' U` around {lean}`c`, the inverse
+of {name}`smoothSingularChainHomotopyEquivOfStarConvex` sends every singular $`0`-simplex to the
+smooth $`0`-simplex at {lean}`I.symm c`. -/
 @[reassoc]
 theorem ι_smoothSingularChainHomotopyEquivOfStarConvex_inv_f_zero
     {H : Type u} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -204,9 +216,10 @@ theorem ι_smoothSingularChainHomotopyEquivOfStarConvex_inv_f_zero
   rw [smoothSingularChainHomotopyEquivOfStarConvex_inv R hU hc, SSet.ι_chainComplexMap_f,
     constToSmoothSingularSubcomplex_app_zero]
 
-/-- **The smoothing theorem for an open set with star-convex image in the model.** Let `U` be an
-open set of the model space `H` of a model with corners `I` whose image `I '' U` is star-convex.
-Then the inclusion of smooth singular chains of `U` into singular chains is a quasi-isomorphism. -/
+/-- *The smoothing theorem for an open set with star-convex image in the model.* Let {lean}`U` be an
+open set of the model space {lean}`H` of a model with corners {lean}`I` whose image $`I '' U` is
+star-convex. Then the inclusion of smooth singular chains of {lean}`U` into singular chains is a
+quasi-isomorphism. -/
 theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_starConvex [CategoryWithHomology C]
     {H : Type u} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {U : TopologicalSpace.Opens H} {c : E} (hU : StarConvex ℝ c (I '' U)) :
@@ -214,13 +227,14 @@ theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_starConvex [Cate
   rw [← smoothSingularChainHomotopyEquivOfStarConvex_hom R hU]
   exact (smoothSingularChainHomotopyEquivOfStarConvex R hU).quasiIso_hom
 
-/-- **An open set with star-convex image in the model has vanishing positive-degree smooth
-singular homology.** Let `U` be an open set of the model space `H` of a model with corners `I` whose
-image `I '' U` is star-convex. When `U` is empty, it has no smooth simplices; when `U` is nonempty,
-the smooth contraction `(t, x) ↦ I.symm (c + (1 - ψ t) • (I x - c))` towards `c`, with `ψ` the
-smooth transition function from `0` to `1`, stays in `U`, so the smooth singular homology of `U`
-vanishes in every positive degree. For a star-convex open subset of a normed space `V`, take
-`I = 𝓘(ℝ, V)`. -/
+/-- *An open set with star-convex image in the model has vanishing positive-degree smooth singular
+homology.* Let {lean}`U` be an open set of the model space {lean}`H` of a model with corners
+{lean}`I` whose image $`I '' U` is star-convex. When {lean}`U` is empty, it has no smooth simplices;
+when {lean}`U` is nonempty, the smooth contraction
+$`(t, x) \mapsto I^{-1}(c + (1 - \psi(t)) \cdot (I(x) - c))` towards {lean}`c`, with $`\psi` the
+smooth transition function from $`0` to $`1`, stays in {lean}`U`, so the smooth singular homology of
+{lean}`U` vanishes in every positive degree. For a star-convex open subset of a normed space $`V`,
+take $`I = \mathcal{I}(\mathbb{R}, V)`. -/
 theorem isZero_homology_smoothSingularSubcomplex_of_starConvex [CategoryWithHomology C]
     {H : Type u} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {U : TopologicalSpace.Opens H} {c : E} (hU : StarConvex ℝ c (I '' U)) {n : ℕ} (hn : n ≠ 0) :

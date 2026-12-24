@@ -11,74 +11,86 @@ public import TauCeti.Geometry.Convex.FullSimplex
 public import TauCeti.Geometry.Manifold.ContMDiff.OnSubset
 
 import Mathlib.Topology.Category.TopCat.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth singular simplices
 
-A singular `k`-simplex `σ` of a manifold `M` is *smooth* when, read on the full-dimensional
-standard simplex `Δᵏ = {x ∈ ℝᵏ | 0 ≤ xᵢ, ∑ xᵢ ≤ 1}` through `fullSimplexEquivStdSimplex`, it is
-smooth in the sense of maps on arbitrary subsets (`TauCeti.ContMDiffOnSubset`): near every point
-of `Δᵏ`, including the points of its faces and corners, it agrees with a smooth map defined on a
-neighbourhood in `ℝᵏ`.
+A singular $`k`-simplex $`\sigma` of a manifold $`M` is _smooth_ when, read on the full-dimensional
+standard simplex $`\Delta^k = \{x \in \mathbb{R}^k \mid 0 \le x_i, \sum x_i \le 1\}` through
+{forward_lean (ns := TauCeti.SmoothSimplex)}`fullSimplexEquivStdSimplex`, it is smooth in the sense
+of maps on arbitrary subsets ({name}`TauCeti.ContMDiffOnSubset`): near every point of $`\Delta^k`,
+including the points of its faces and corners, it agrees with a smooth map defined on a
+neighbourhood in $`\mathbb{R}^k`.
 
-Every simplicial operator of the standard simplices is the restriction of a continuous affine map
-of the ambient Euclidean spaces (`TauCeti.simplexMapAmbient_coe`), so the
-smooth simplices are closed under faces and degeneracies and form a subcomplex
-`TauCeti.smoothSingularSubcomplex` of Mathlib's singular simplicial set `TopCat.toSSet.obj M`.
-Applying Mathlib's simplicial chain functor gives the complex of smooth singular chains
-`(smoothSingularSubcomplex I M : SSet).chainComplex R`, with boundary the alternating sum of the
-faces, and `SSet.chainComplexMap (smoothSingularSubcomplex I M).ι R` is its inclusion into singular
-chains. A smooth map of manifolds carries smooth simplices to smooth simplices
-(`TauCeti.smoothSingularSubcomplexMap`). Constant simplices are smooth, so a constant map from any
-topological space induces a map into the smooth singular subcomplex
-(`TauCeti.constToSmoothSingularSubcomplex`).
+Every simplicial operator of the standard simplices is the restriction of a continuous affine map of
+the ambient Euclidean spaces ({name}`TauCeti.simplexMapAmbient_coe`), so the smooth simplices are
+closed under faces and degeneracies and form a subcomplex
+{forward}`TauCeti.smoothSingularSubcomplex` of Mathlib's singular simplicial set
+{forward_lean}`TopCat.toSSet.obj M`. Applying Mathlib's simplicial chain functor
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic")}`SSet.chainComplex` to
+the subcomplex, with coefficients $`R`, gives the complex of smooth singular chains, with boundary
+the alternating sum of the faces, and
+{name (scope := "Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic")}`SSet.chainComplexMap`
+applied to the subcomplex inclusion {name}`SSet.Subcomplex.ι` and $`R` is its inclusion into
+singular chains. A smooth map of manifolds carries smooth simplices to smooth
+simplices ({forward}`TauCeti.smoothSingularSubcomplexMap`). Constant simplices are smooth, so a
+constant map from any topological space induces a map into the smooth singular subcomplex
+({forward}`TauCeti.constToSmoothSingularSubcomplex`).
 
-The `p`-simplices of the subcomplex form the type `TauCeti.SmoothSimplex I M p`. A smooth simplex
-is determined by the continuous map it induces on `Δᵖ` (`TauCeti.SmoothSimplex.toContinuousMap`),
-and every continuous map on `Δᵖ` that is smooth in the sense of maps on arbitrary subsets is one
-(`TauCeti.SmoothSimplex.mk`). Its extension to `ℝᵖ` by its value at the origin
-(`TauCeti.SmoothSimplex.extension`) is smooth within `Δᵖ`.
+The $`p`-simplices of the subcomplex form the type {forward}`TauCeti.SmoothSimplex` applied to $`I`,
+$`M` and $`p`. A smooth simplex is determined by the continuous map it induces on $`\Delta^p`
+({forward}`TauCeti.SmoothSimplex.toContinuousMap`), and every continuous map on $`\Delta^p` that is
+smooth in the sense of maps on arbitrary subsets is one ({forward}`TauCeti.SmoothSimplex.mk`). Its
+extension to $`\mathbb{R}^p` by its value at the origin ({forward}`TauCeti.SmoothSimplex.extension`)
+is smooth within $`\Delta^p`.
 
 These are the chains on which forms are integrated in the comparison of de Rham cohomology with
 singular cohomology. Only a charted space is required for the definitions.
 
 ## Main definitions and results
 
-* `TauCeti.smoothSingularSubcomplex`: the subcomplex of smooth singular simplices.
-* `TauCeti.isIso_smoothSingularSubcomplex_ι_of_subsingleton`: on a subsingleton charted space, the
-  inclusion of smooth singular simplices is an isomorphism.
-* `TauCeti.smoothSingularSubcomplex_le_preimage`: smooth maps preserve smooth simplices.
-* `TauCeti.smoothSingularSubcomplex_preimage_inclusion`: a simplex of an open subset is smooth
-  exactly when it is smooth in a larger open subset.
-* `TauCeti.range_smoothSingularSubcomplexMap_inclusion_ι`: the smooth simplices of an open subset
-  are the smooth simplices of a larger open subset lying in it.
-* `TauCeti.smoothSingularSubcomplex_hom_ext`: maps into the smooth singular subcomplex agree when
-  they give the same smooth simplices on `Δⁿ`.
-* `TauCeti.smoothSingularSubcomplexMap`: the induced map of smooth singular subcomplexes.
-* `TauCeti.coe_smoothSingularSubcomplexMap_app`: it acts on underlying singular simplices as the
-  map of singular simplicial sets.
-* `TauCeti.constToSmoothSingularSubcomplex`, `TauCeti.coe_constToSmoothSingularSubcomplex_app`,
-  `TauCeti.constToSmoothSingularSubcomplex_app_zero`: the map of a singular simplicial set to the
-  smooth singular subcomplex induced by a constant map, its action on underlying simplices, and its
-  value on `0`-simplices.
-* `TauCeti.SmoothSimplex`: the smooth singular `p`-simplices, the `p`-simplices of
-  `TauCeti.smoothSingularSubcomplex`.
-* `TauCeti.SmoothSimplex.toContinuousMap`, `TauCeti.SmoothSimplex.mk`: a smooth simplex as a
-  continuous map on `Δᵖ`, and back.
-* `TauCeti.SmoothSimplex.toContinuousMap_map_apply`,
-  `TauCeti.SmoothSimplex.toContinuousMap_δ_apply`,
-  `TauCeti.SmoothSimplex.toContinuousMap_σ_apply`: simplicial operators read on `Δᵖ`.
-* `TauCeti.SmoothSimplex.equiv₀`: smooth `0`-simplices identified with points of `M`.
-* `TauCeti.SmoothSimplex.ofContMDiffOn`, `TauCeti.SmoothSimplex.ofContMDiff`,
-  `TauCeti.SmoothSimplex.ofCurve`: smooth simplices from smooth maps on `ℝᵖ` and smooth curves.
-* `TauCeti.SmoothSimplex.const`: the constant smooth simplex at a point.
-* `TauCeti.SmoothSimplex.extension`: a smooth simplex extended to `ℝᵖ`, smooth within `Δᵖ`.
-* `TauCeti.SmoothSimplex.toContinuousMap_smoothSingularSubcomplexMap_app`: a smooth map acts on
-  smooth simplices by composition.
+* {forward}`TauCeti.smoothSingularSubcomplex`: the subcomplex of smooth singular simplices.
+* {forward}`TauCeti.isIso_smoothSingularSubcomplex_ι_of_subsingleton`: on a subsingleton charted
+  space, the inclusion of smooth singular simplices is an isomorphism.
+* {forward}`TauCeti.smoothSingularSubcomplex_le_preimage`: smooth maps preserve smooth simplices.
+* {forward}`TauCeti.smoothSingularSubcomplex_preimage_inclusion`: a simplex of an open subset is
+  smooth exactly when it is smooth in a larger open subset.
+* {forward}`TauCeti.range_smoothSingularSubcomplexMap_inclusion_ι`: the smooth simplices of an open
+  subset are the smooth simplices of a larger open subset lying in it.
+* {forward}`TauCeti.smoothSingularSubcomplex_hom_ext`: maps into the smooth singular subcomplex
+  agree when they give the same smooth simplices on $`\Delta^n`.
+* {forward}`TauCeti.smoothSingularSubcomplexMap`: the induced map of smooth singular subcomplexes.
+* {forward}`TauCeti.coe_smoothSingularSubcomplexMap_app`: it acts on underlying singular simplices
+  as the map of singular simplicial sets.
+* {forward}`TauCeti.constToSmoothSingularSubcomplex`,
+  {forward}`TauCeti.coe_constToSmoothSingularSubcomplex_app`,
+  {forward}`TauCeti.constToSmoothSingularSubcomplex_app_zero`: the map of a singular simplicial set
+  to the smooth singular subcomplex induced by a constant map, its action on underlying simplices,
+  and its value on $`0`-simplices.
+* {forward}`TauCeti.SmoothSimplex`: the smooth singular $`p`-simplices, the $`p`-simplices of
+  {forward}`TauCeti.smoothSingularSubcomplex`.
+* {forward}`TauCeti.SmoothSimplex.toContinuousMap`, {forward}`TauCeti.SmoothSimplex.mk`: a smooth
+  simplex as a continuous map on $`\Delta^p`, and back.
+* {forward}`TauCeti.SmoothSimplex.toContinuousMap_map_apply`,
+  {forward}`TauCeti.SmoothSimplex.toContinuousMap_δ_apply`,
+  {forward}`TauCeti.SmoothSimplex.toContinuousMap_σ_apply`: simplicial operators read on
+  $`\Delta^p`.
+* {forward}`TauCeti.SmoothSimplex.equiv₀`: smooth $`0`-simplices identified with points of $`M`.
+* {forward}`TauCeti.SmoothSimplex.ofContMDiffOn`, {forward}`TauCeti.SmoothSimplex.ofContMDiff`,
+  {forward}`TauCeti.SmoothSimplex.ofCurve`: smooth simplices from smooth maps on $`\mathbb{R}^p` and
+  smooth curves.
+* {forward}`TauCeti.SmoothSimplex.const`: the constant smooth simplex at a point.
+* {forward}`TauCeti.SmoothSimplex.extension`: a smooth simplex extended to $`\mathbb{R}^p`, smooth
+  within $`\Delta^p`.
+* {forward}`TauCeti.SmoothSimplex.toContinuousMap_smoothSingularSubcomplexMap_app`: a smooth map
+  acts on smooth simplices by composition.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, *Smooth Singular Homology*.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, _Smooth Singular Homology_.
 -/
 
 public section
@@ -95,7 +107,7 @@ namespace TauCeti
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   (I : ModelWithCorners ℝ E H) (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The smooth singular simplices of `M`: those singular simplices which, read on the
+/-- The smooth singular simplices of {lean}`M`: those singular simplices which, read on the
 full-dimensional standard simplex, are smooth in the sense of maps on arbitrary subsets. They form a
 subcomplex of the singular simplicial set, since every simplicial operator is the restriction of a
 smooth map of the ambient Euclidean spaces. -/
@@ -127,7 +139,7 @@ theorem mem_smoothSingularSubcomplex_iff {k : SimplexCategoryᵒᵖ}
   Iff.rfl
 
 /-- A singular simplex which, read on the full-dimensional standard simplex, is the restriction of
-a map that is smooth on a neighbourhood of the simplex in `ℝᵏ` is smooth. -/
+a map that is smooth on a neighbourhood of the simplex in $`\mathbb{R}^k` is smooth. -/
 theorem mem_smoothSingularSubcomplex_of_contMDiffOn {k : SimplexCategoryᵒᵖ}
     (σ : (TopCat.toSSet.obj (TopCat.of M)).obj k) {U : Set (EuclideanSpace ℝ (Fin k.unop.len))}
     {g : EuclideanSpace ℝ (Fin k.unop.len) → M}
@@ -139,7 +151,7 @@ theorem mem_smoothSingularSubcomplex_of_contMDiffOn {k : SimplexCategoryᵒᵖ}
   convert hg.contMDiffOnSubset hU using 1
   exact funext hσ
 
-/-- Every singular `0`-simplex of `M` is smooth, since `Δ⁰` is a point. -/
+/-- Every singular $`0`-simplex of {lean}`M` is smooth, since $`\Delta^0` is a point. -/
 @[simp]
 theorem smoothSingularSubcomplex_obj_zero :
     (smoothSingularSubcomplex I M).obj (op ⦋0⦌) = Set.univ := by
@@ -162,9 +174,9 @@ instance isIso_smoothSingularSubcomplex_ι_of_subsingleton [Subsingleton M] :
   convert contMDiffOnSubset_const I ∞ ((TopCat.of M).toSSetObjEquiv _ σ t) using 1
 
 variable (I M) in
-/-- The smooth singular `p`-simplices of `M`: the `p`-simplices of the subcomplex
-`TauCeti.smoothSingularSubcomplex I M` of the singular simplicial set. They generate the smooth
-singular chains. -/
+/-- The smooth singular {lean}`p`-simplices of {lean}`M`: the {lean}`p`-simplices of the subcomplex
+{lean}`TauCeti.smoothSingularSubcomplex I M` of the singular simplicial set. They generate the
+smooth singular chains. -/
 abbrev SmoothSimplex (p : ℕ) : Type u :=
   (smoothSingularSubcomplex I M : SSet.{u}) _⦋p⦌
 
@@ -172,23 +184,23 @@ namespace SmoothSimplex
 
 variable {p : ℕ}
 
-/-- A smooth singular simplex as a continuous map on the full-dimensional simplex `Δᵖ`. -/
+/-- A smooth singular simplex as a continuous map on the full-dimensional simplex $`\Delta^p`. -/
 def toContinuousMap (σ : SmoothSimplex I M p) : C(fullSimplex p, M) :=
   ((TopCat.of M).toSSetObjEquiv _ σ.val).comp
     ⟨fullSimplexEquivStdSimplex p, (fullSimplexEquivStdSimplex p).continuous⟩
 
-/-- A smooth singular simplex read on `Δᵖ` is the underlying singular simplex read through the
-identification of `Δᵖ` with the barycentric standard simplex. -/
+/-- A smooth singular simplex read on $`\Delta^p` is the underlying singular simplex read through
+the identification of $`\Delta^p` with the barycentric standard simplex. -/
 theorem toContinuousMap_apply (σ : SmoothSimplex I M p) (x : fullSimplex p) :
     σ.toContinuousMap x = (TopCat.of M).toSSetObjEquiv _ σ.val (fullSimplexEquivStdSimplex p x) :=
   (rfl)
 
-/-- A smooth singular simplex is smooth on `Δᵖ` in the sense of maps on arbitrary subsets. -/
+/-- A smooth singular simplex is smooth on $`\Delta^p` in the sense of maps on arbitrary subsets. -/
 theorem contMDiffOnSubset_toContinuousMap (σ : SmoothSimplex I M p) :
     ContMDiffOnSubset I ∞ σ.toContinuousMap :=
   (mem_smoothSingularSubcomplex_iff σ.val).mp σ.property
 
-/-- A smooth singular simplex is determined by the map it induces on `Δᵖ`. -/
+/-- A smooth singular simplex is determined by the map it induces on $`\Delta^p`. -/
 theorem toContinuousMap_injective :
     Function.Injective (toContinuousMap : SmoothSimplex I M p → C(fullSimplex p, M)) := by
   intro σ τ h
@@ -196,45 +208,46 @@ theorem toContinuousMap_injective :
   simpa only [toContinuousMap_apply, Homeomorph.apply_symm_apply] using
     DFunLike.congr_fun h ((fullSimplexEquivStdSimplex p).symm y)
 
-/-- Two smooth singular simplices agreeing on `Δᵖ` are equal. -/
+/-- Two smooth singular simplices agreeing on $`\Delta^p` are equal. -/
 @[ext]
 theorem ext {σ τ : SmoothSimplex I M p} (h : ∀ x, σ.toContinuousMap x = τ.toContinuousMap x) :
     σ = τ :=
   toContinuousMap_injective (ContinuousMap.ext h)
 
-/-- The smooth singular simplex given by a continuous map on `Δᵖ` that is smooth in the sense of
-maps on arbitrary subsets. -/
+/-- The smooth singular simplex given by a continuous map on $`\Delta^p` that is smooth in the sense
+of maps on arbitrary subsets. -/
 def mk (f : C(fullSimplex p, M)) (hf : ContMDiffOnSubset I ∞ f) : SmoothSimplex I M p :=
   ⟨((TopCat.of M).toSSetObjEquiv _).symm
       (f.comp (fullSimplexEquivStdSimplex p).symm.toContinuousMap),
     by simpa [mem_smoothSingularSubcomplex_iff, Function.comp_def] using hf⟩
 
-/-- The smooth simplex given by a map on `Δᵖ` induces that map. -/
+/-- The smooth simplex given by a map on $`\Delta^p` induces that map. -/
 @[simp]
 theorem toContinuousMap_mk (f : C(fullSimplex p, M)) (hf : ContMDiffOnSubset I ∞ f) :
     (mk f hf).toContinuousMap = f := by
   ext x
   simp [toContinuousMap_apply, mk]
 
-/-- The extension of a smooth singular simplex to `ℝᵖ` by its value at the origin off `Δᵖ`. Only
-its values on `Δᵖ` and its derivatives within `Δᵖ` carry information. -/
+/-- The extension of a smooth singular simplex to $`\mathbb{R}^p` by its value at the origin off
+$`\Delta^p`. Only its values on $`\Delta^p` and its derivatives within $`\Delta^p` carry
+information. -/
 def extension (σ : SmoothSimplex I M p) : EuclideanSpace ℝ (Fin p) → M :=
   Function.extend Subtype.val σ.toContinuousMap
     fun _ ↦ σ.toContinuousMap ⟨0, zero_mem_fullSimplex p⟩
 
-/-- The extension of a smooth simplex agrees with it on `Δᵖ`. -/
+/-- The extension of a smooth simplex agrees with it on $`\Delta^p`. -/
 @[simp]
 theorem extension_coe (σ : SmoothSimplex I M p) (x : fullSimplex p) :
     σ.extension x = σ.toContinuousMap x :=
   Subtype.val_injective.extend_apply _ _ x
 
-/-- The extension of a smooth simplex is smooth within `Δᵖ`. -/
+/-- The extension of a smooth simplex is smooth within $`\Delta^p`. -/
 theorem contMDiffOn_extension (σ : SmoothSimplex I M p) :
     ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I ∞ σ.extension (fullSimplex p) :=
   σ.contMDiffOnSubset_toContinuousMap.contMDiffOn σ.extension_coe
 
-/-- A simplicial operator on smooth simplices acts on `Δ^q` by precomposition with the ambient
-affine map `simplexMapAmbient`. -/
+/-- A simplicial operator on smooth simplices acts on $`\Delta^q` by precomposition with the ambient
+affine map {name}`simplexMapAmbient`. -/
 theorem toContinuousMap_map_apply {q : ℕ} (σ : SmoothSimplex I M p) (f : ⦋q⦌ ⟶ ⦋p⦌)
     (x : fullSimplex q) :
     toContinuousMap ((smoothSingularSubcomplex I M : SSet).map f.op σ) x =
@@ -251,8 +264,8 @@ theorem toContinuousMap_map_apply {q : ℕ} (σ : SmoothSimplex I M p) (f : ⦋q
 -- arguments via `Subfunctor.toFunctor_obj` before looking up a lemma, so `simp` lemmas involving
 -- simplicial operators, `equiv₀`, or `smoothSingularSubcomplexMap` normalize their left-hand sides
 -- with `dsimp% only [Subfunctor.toFunctor_obj]`.
-/-- The `i`-th face of a smooth simplex, read on `Δᵖ`, is the simplex composed with the `i`-th face
-inclusion `Δᵖ → Δᵖ⁺¹`. -/
+/-- The {lean}`i`-th face of a smooth simplex, read on $`\Delta^p`, is the simplex composed with the
+{lean}`i`-th face inclusion $`\Delta^p \to \Delta^{p+1}`. -/
 @[simp]
 theorem toContinuousMap_δ_apply (σ : SmoothSimplex I M (p + 1)) (i : Fin (p + 2))
     (x : fullSimplex p) :
@@ -262,8 +275,8 @@ theorem toContinuousMap_δ_apply (σ : SmoothSimplex I M (p + 1)) (i : Fin (p + 
   refine (σ.toContinuousMap_map_apply (SimplexCategory.δ i) x).trans ?_
   exact congrArg σ.toContinuousMap (Subtype.ext (simplexMapAmbient_succAbove_coe i x))
 
-/-- The `i`-th degeneracy of a smooth `p`-simplex, read on `Δᵖ⁺¹`, precomposes with the ambient
-projection `simplexMapAmbient i.predAbove`. -/
+/-- The {lean}`i`-th degeneracy of a smooth {lean}`p`-simplex, read on $`\Delta^{p+1}`, precomposes
+with the ambient projection {lean}`simplexMapAmbient i.predAbove`. -/
 theorem toContinuousMap_σ_apply (σ : SmoothSimplex I M p) (i : Fin (p + 1))
     (x : fullSimplex (p + 1)) :
     toContinuousMap ((smoothSingularSubcomplex I M : SSet).σ i σ) x =
@@ -271,24 +284,24 @@ theorem toContinuousMap_σ_apply (σ : SmoothSimplex I M p) (i : Fin (p + 1))
   σ.toContinuousMap_map_apply (SimplexCategory.σ i) x
 
 variable (I M) in
-/-- Smooth `0`-simplices of `M` correspond bijectively to points of `M`, restricting
-`TopCat.toSSetObj₀Equiv`. -/
+/-- Smooth $`0`-simplices of {lean}`M` correspond bijectively to points of {lean}`M`, restricting
+{name}`TopCat.toSSetObj₀Equiv`. -/
 def equiv₀ : SmoothSimplex I M 0 ≃ M where
   toFun σ := (TopCat.of M).toSSetObj₀Equiv σ.val
   invFun x₀ := ⟨(TopCat.of M).toSSetObj₀Equiv.symm x₀, by simp⟩
   left_inv σ := Subtype.ext ((TopCat.of M).toSSetObj₀Equiv.symm_apply_apply σ.val)
   right_inv x₀ := (TopCat.of M).toSSetObj₀Equiv.apply_symm_apply x₀
 
-/-- The underlying singular `0`-simplex of `(equiv₀ I M).symm x₀` is
-`TopCat.toSSetObj₀Equiv.symm x₀`. -/
+/-- The underlying singular $`0`-simplex of {lean}`(equiv₀ I M).symm x₀` is
+{forward_lean}`TopCat.toSSetObj₀Equiv.symm x₀`. -/
 @[simp]
 theorem coe_equiv₀_symm (x₀ : M) :
     (dsimp% only [Subfunctor.toFunctor_obj] (((equiv₀ I M).symm x₀).val)) =
       (TopCat.of M).toSSetObj₀Equiv.symm x₀ :=
   (rfl)
 
-/-- The point of `M` corresponding to a smooth `0`-simplex is its value at the unique point of
-`Δ⁰`. -/
+/-- The point of {lean}`M` corresponding to a smooth $`0`-simplex is its value at the unique point
+of $`\Delta^0`. -/
 @[simp]
 theorem equiv₀_apply (σ : SmoothSimplex I M 0) :
     (dsimp% only [Subfunctor.toFunctor_obj] (equiv₀ I M σ)) =
@@ -296,21 +309,21 @@ theorem equiv₀_apply (σ : SmoothSimplex I M 0) :
   rw [equiv₀, Equiv.coe_fn_mk, TopCat.toSSetObj₀Equiv_apply, toContinuousMap_apply,
     Subsingleton.elim (fullSimplexEquivStdSimplex 0 ⟨0, zero_mem_fullSimplex 0⟩) default]
 
-/-- Read on `Δ⁰`, the smooth `0`-simplex of `x₀` is the constant map to `x₀`. -/
+/-- Read on $`\Delta^0`, the smooth $`0`-simplex of {lean}`x₀` is the constant map to {lean}`x₀`. -/
 @[simp]
 theorem toContinuousMap_equiv₀_symm_apply (x₀ : M) (x : fullSimplex 0) :
     (dsimp% only [Subfunctor.toFunctor_obj] (((equiv₀ I M).symm x₀).toContinuousMap x)) = x₀ := by
   rw [Subsingleton.elim x ⟨0, zero_mem_fullSimplex 0⟩, ← equiv₀_apply, Equiv.apply_symm_apply]
 
-/-- A map `g : ℝᵖ → M` that is smooth on a neighbourhood of `Δᵖ` restricts to a smooth
-`p`-simplex. -/
+/-- A map $`g : \mathbb{R}^p \to M` that is smooth on a neighbourhood of $`\Delta^p` restricts to a
+smooth {lean}`p`-simplex. -/
 def ofContMDiffOn {U : Set (EuclideanSpace ℝ (Fin p))} {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I ∞ g U) (hU : U ∈ 𝓝ˢ (fullSimplex p)) :
     SmoothSimplex I M p :=
   mk ⟨(fullSimplex p).domRestrict g, (hg.continuousOn.mono (subset_of_mem_nhdsSet hU)).domRestrict⟩
     (hg.contMDiffOnSubset hU)
 
-/-- Read on `Δᵖ`, `ofContMDiffOn` evaluates the ambient map. -/
+/-- Read on $`\Delta^p`, {name}`ofContMDiffOn` evaluates the ambient map. -/
 @[simp]
 theorem toContinuousMap_ofContMDiffOn_apply {U : Set (EuclideanSpace ℝ (Fin p))}
     {g : EuclideanSpace ℝ (Fin p) → M}
@@ -319,38 +332,40 @@ theorem toContinuousMap_ofContMDiffOn_apply {U : Set (EuclideanSpace ℝ (Fin p)
     (ofContMDiffOn hg hU).toContinuousMap x = g x := by
   simp [ofContMDiffOn]
 
-/-- A smooth map `g : ℝᵖ → M` restricts to a smooth `p`-simplex. -/
+/-- A smooth map $`g : \mathbb{R}^p \to M` restricts to a smooth {lean}`p`-simplex. -/
 def ofContMDiff {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I ∞ g) : SmoothSimplex I M p :=
   ofContMDiffOn hg.contMDiffOn Filter.univ_mem
 
-/-- Read on `Δᵖ`, `ofContMDiff` evaluates the smooth map. -/
+/-- Read on $`\Delta^p`, {name}`ofContMDiff` evaluates the smooth map. -/
 @[simp]
 theorem toContinuousMap_ofContMDiff_apply {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I ∞ g) (x : fullSimplex p) :
     (ofContMDiff hg).toContinuousMap x = g x :=
   toContinuousMap_ofContMDiffOn_apply hg.contMDiffOn Filter.univ_mem x
 
-/-- The constant smooth `p`-simplex at a point `x₀`: the constant singular simplex at `x₀`. -/
+/-- The constant smooth {lean}`p`-simplex at a point {lean}`x₀`: the constant singular simplex at
+{lean}`x₀`. -/
 def const (x₀ : M) : SmoothSimplex I M p :=
   ⟨((TopCat.of M).toSSetObjEquiv _).symm (ContinuousMap.const _ x₀),
     mem_smoothSingularSubcomplex_of_contMDiffOn _ (g := fun _ ↦ x₀) contMDiffOn_const
       Filter.univ_mem fun _ ↦ by rw [Equiv.apply_symm_apply, ContinuousMap.const_apply]⟩
 
-/-- The underlying singular simplex of `const x₀` is the constant singular simplex at `x₀`. -/
+/-- The underlying singular simplex of {lean}`const (I := I) (p := p) x₀` is the constant singular
+simplex at {lean}`x₀`. -/
 theorem coe_const (x₀ : M) :
     (const (I := I) (p := p) x₀).val =
       ((TopCat.of M).toSSetObjEquiv (op ⦋p⦌)).symm (ContinuousMap.const _ x₀) :=
   (rfl)
 
-/-- Read on `Δᵖ`, the constant smooth simplex at `x₀` is constant. -/
+/-- Read on $`\Delta^p`, the constant smooth simplex at {lean}`x₀` is constant. -/
 @[simp]
 theorem toContinuousMap_const_apply (x₀ : M) (x : fullSimplex p) :
     (const (I := I) x₀).toContinuousMap x = x₀ := by
   rw [toContinuousMap_apply, coe_const, Equiv.apply_symm_apply, ContinuousMap.const_apply]
 
-/-- Reading `TauCeti.TopCat.simplex₁` of the restriction of `γ : ℝ → M` to `I` through
-`fullSimplexEquivStdSimplex 1` evaluates `γ` at the unique coordinate. -/
+/-- Reading {name}`TauCeti.TopCat.simplex₁` of the restriction of $`\gamma : \mathbb{R} \to M` to
+$`I` through {lean}`fullSimplexEquivStdSimplex 1` evaluates {lean}`γ` at the unique coordinate. -/
 private theorem toSSetObjEquiv_simplex₁_fullSimplexEquivStdSimplex_apply {γ : ℝ → M}
     (hγ : Continuous fun t : unitInterval ↦ γ t) (x : fullSimplex 1) :
     (TopCat.of M).toSSetObjEquiv _
@@ -361,8 +376,8 @@ private theorem toSSetObjEquiv_simplex₁_fullSimplexEquivStdSimplex_apply {γ :
   simpa [StdSimplex.homeomorphI_apply_coe] using
     congrArg γ (fullSimplexEquivStdSimplex_weights_succ x 0)
 
-/-- A smooth curve `γ : ℝ → M` defines a smooth `1`-simplex `x ↦ γ (x 0)`, lifting
-`TauCeti.TopCat.simplex₁`. -/
+/-- A smooth curve $`\gamma : \mathbb{R} \to M` defines a smooth $`1`-simplex
+$`x \mapsto \gamma (x 0)`, lifting {name}`TauCeti.TopCat.simplex₁`. -/
 def ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) : SmoothSimplex I M 1 :=
   ⟨TauCeti.TopCat.simplex₁ (X := TopCat.of M)
       ⟨fun t ↦ γ t, hγ.continuous.comp continuous_subtypeVal⟩,
@@ -371,14 +386,16 @@ def ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) : SmoothS
       Filter.univ_mem
       (toSSetObjEquiv_simplex₁_fullSimplexEquivStdSimplex_apply _)⟩
 
-/-- The underlying singular `1`-simplex of `SmoothSimplex.ofCurve` is `TauCeti.TopCat.simplex₁`. -/
+/-- The underlying singular $`1`-simplex of {name}`SmoothSimplex.ofCurve` is
+{name}`TauCeti.TopCat.simplex₁`. -/
 @[simp]
 theorem coe_ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
     (ofCurve hγ).val = TauCeti.TopCat.simplex₁ (X := TopCat.of M)
       ⟨fun t ↦ γ t, hγ.continuous.comp continuous_subtypeVal⟩ :=
   (rfl)
 
-/-- Read on `Δ¹`, the smooth `1`-simplex of `γ` evaluates `γ` at the unique coordinate. -/
+/-- Read on $`\Delta^1`, the smooth $`1`-simplex of {lean}`γ` evaluates {lean}`γ` at the unique
+coordinate. -/
 @[simp]
 theorem toContinuousMap_ofCurve_apply {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (x : fullSimplex 1) :
@@ -386,14 +403,14 @@ theorem toContinuousMap_ofCurve_apply {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ
   rw [toContinuousMap_apply, coe_ofCurve]
   exact toSSetObjEquiv_simplex₁_fullSimplexEquivStdSimplex_apply _ x
 
-/-- The `0`-th face of the smooth `1`-simplex of `γ` is the smooth vertex `γ 1`. -/
+/-- The $`0`-th face of the smooth $`1`-simplex of {lean}`γ` is the smooth vertex {lean}`γ 1`. -/
 @[simp]
 theorem δ_zero_ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
     (dsimp% only [Subfunctor.toFunctor_obj]
       ((smoothSingularSubcomplex I M : SSet).δ 0 (ofCurve hγ))) = (equiv₀ I M).symm (γ 1) :=
   Subtype.ext (TauCeti.TopCat.δ_zero_simplex₁ _)
 
-/-- The `1`-st face of the smooth `1`-simplex of `γ` is the smooth vertex `γ 0`. -/
+/-- The $`1`-st face of the smooth $`1`-simplex of {lean}`γ` is the smooth vertex {lean}`γ 0`. -/
 @[simp]
 theorem δ_one_ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :
     (dsimp% only [Subfunctor.toFunctor_obj]
@@ -403,7 +420,7 @@ theorem δ_one_ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ
 end SmoothSimplex
 
 /-- Two maps of simplicial sets into a smooth singular subcomplex are equal if they send every
-`n`-simplex to smooth simplices agreeing on `Δⁿ`. -/
+$`n`-simplex to smooth simplices agreeing on $`\Delta^n`. -/
 theorem smoothSingularSubcomplex_hom_ext {X : SSet.{u}}
     {a b : X ⟶ (smoothSingularSubcomplex I M : SSet.{u})}
     (h : ∀ (n : ℕ) (x : X _⦋n⦌) (y : fullSimplex n),
@@ -453,14 +470,14 @@ theorem coe_smoothSingularSubcomplexMap_app (hφ : ContMDiff I J ∞ φ) {k : Si
   (rfl)
 
 variable (I) in
-/-- The map from the singular simplicial set of a topological space `X` into the smooth singular
-subcomplex of `M` induced by the constant map `X → M` with value `c`. -/
+/-- The map from the singular simplicial set of a topological space {lean}`X` into the smooth
+singular subcomplex of {lean}`M` induced by the constant map $`X \to M` with value {lean}`c`. -/
 def constToSmoothSingularSubcomplex (X : TopCat.{u}) (c : M) :
     TopCat.toSSet.obj X ⟶ (smoothSingularSubcomplex I M : SSet) :=
   SSet.const ((SmoothSimplex.equiv₀ I M).symm c)
 
-/-- Composing `constToSmoothSingularSubcomplex` with the inclusion into all singular simplices of
-`M` recovers the singular map of the constant map to `c`. -/
+/-- Composing {name}`constToSmoothSingularSubcomplex` with the inclusion into all singular simplices
+of {lean}`M` recovers the singular map of the constant map to {lean}`c`. -/
 @[reassoc (attr := simp)]
 theorem constToSmoothSingularSubcomplex_ι (X : TopCat.{u}) (c : M) :
     constToSmoothSingularSubcomplex I X c ≫ (smoothSingularSubcomplex I M).ι =
@@ -472,7 +489,7 @@ theorem constToSmoothSingularSubcomplex_ι (X : TopCat.{u}) (c : M) :
   rw [constToSmoothSingularSubcomplex, SSet.const_comp, ← hc, TopCat.toSSet_map_const]
   exact congrArg SSet.const (SmoothSimplex.coe_equiv₀_symm (I := I) c)
 
-/-- `constToSmoothSingularSubcomplex` acts on underlying simplices as the singular map of the
+/-- {name}`constToSmoothSingularSubcomplex` acts on underlying simplices as the singular map of the
 constant continuous map. -/
 @[simp]
 theorem coe_constToSmoothSingularSubcomplex_app (X : TopCat.{u}) (c : M) {k : SimplexCategoryᵒᵖ}
@@ -483,8 +500,8 @@ theorem coe_constToSmoothSingularSubcomplex_app (X : TopCat.{u}) (c : M) {k : Si
   rw [← constToSmoothSingularSubcomplex_ι (I := I) X c]
   rfl
 
-/-- Collapsing `X` to the constant point `c` sends every singular `0`-simplex of `X` to the
-smooth `0`-simplex `(SmoothSimplex.equiv₀ I M).symm c`. -/
+/-- Collapsing {lean}`X` to the constant point {lean}`c` sends every singular $`0`-simplex of
+{lean}`X` to the smooth $`0`-simplex {lean}`(SmoothSimplex.equiv₀ I M).symm c`. -/
 @[simp]
 theorem constToSmoothSingularSubcomplex_app_zero (X : TopCat.{u}) (c : M)
     (σ : (TopCat.toSSet.obj X) _⦋0⦌) :
@@ -495,15 +512,16 @@ theorem constToSmoothSingularSubcomplex_app_zero (X : TopCat.{u}) (c : M)
     Subsingleton.elim (SimplexCategory.const ⦋0⦌ ⦋0⦌ 0) (𝟙 ⦋0⦌), op_id]
   simp
 
-/-- `constToSmoothSingularSubcomplex` absorbs precomposition with any singular map. -/
+/-- {name}`constToSmoothSingularSubcomplex` absorbs precomposition with any singular map. -/
 @[reassoc (attr := simp)]
 theorem map_comp_constToSmoothSingularSubcomplex {X Y : TopCat.{u}} (q : X ⟶ Y) (c : M) :
     TopCat.toSSet.map q ≫ constToSmoothSingularSubcomplex I Y c =
       constToSmoothSingularSubcomplex I X c :=
   SSet.comp_const _ _
 
-/-- Restricting `constToSmoothSingularSubcomplex` along `(smoothSingularSubcomplex I M).ι` gives
-`smoothSingularSubcomplexMap` of the constant map to `c`. -/
+/-- Restricting {name}`constToSmoothSingularSubcomplex` along
+{lean}`(smoothSingularSubcomplex I M).ι` gives {name}`smoothSingularSubcomplexMap` of the constant
+map to {lean}`c`. -/
 @[reassoc (attr := simp)]
 theorem ι_comp_constToSmoothSingularSubcomplex (c : N) :
     (smoothSingularSubcomplex I M).ι ≫
@@ -513,8 +531,8 @@ theorem ι_comp_constToSmoothSingularSubcomplex (c : N) :
     constToSmoothSingularSubcomplex_ι, smoothSingularSubcomplexMap_ι]
   exact congrArg ((smoothSingularSubcomplex I M).ι ≫ TopCat.toSSet.map ·) (by ext; simp)
 
-/-- Postcomposing `constToSmoothSingularSubcomplex` with a smooth map shifts the target point to
-`φ c`. -/
+/-- Postcomposing {name}`constToSmoothSingularSubcomplex` with a smooth map shifts the target point
+to {lean}`φ c`. -/
 @[reassoc (attr := simp)]
 theorem constToSmoothSingularSubcomplex_comp_map (X : TopCat.{u}) (c : M)
     (hφ : ContMDiff I J ∞ φ) :
@@ -531,14 +549,14 @@ theorem mono_smoothSingularSubcomplexMap_of_injective
     (TopCat.mono_iff_injective _).2 hinj
   exact mono_of_mono_fac (smoothSingularSubcomplexMap_ι hφ)
 
-/-- The inclusion of an open subset into `M` induces a monomorphism of smooth singular
+/-- The inclusion of an open subset into {lean}`M` induces a monomorphism of smooth singular
 subcomplexes. -/
 instance mono_smoothSingularSubcomplexMap_subtypeVal (U : TopologicalSpace.Opens M) :
     Mono (smoothSingularSubcomplexMap (Subtype.val : U → M) (contMDiff_subtypeVal (I := I))) :=
   mono_smoothSingularSubcomplexMap_of_injective (contMDiff_subtypeVal (I := I))
     Subtype.val_injective
 
-/-- The inclusion between open subsets `U ≤ V` induces a monomorphism of smooth singular
+/-- The inclusion between open subsets $`U \le V` induces a monomorphism of smooth singular
 subcomplexes. -/
 instance mono_smoothSingularSubcomplexMap_inclusion {U V : TopologicalSpace.Opens M} (h : U ≤ V) :
     Mono (smoothSingularSubcomplexMap (TopologicalSpace.Opens.inclusion h)
@@ -547,7 +565,7 @@ instance mono_smoothSingularSubcomplexMap_inclusion {U V : TopologicalSpace.Open
     (Set.inclusion_injective h)
 
 /-- The map of smooth singular subcomplexes induced by the inclusion of an open subset is the
-restriction of the singular simplicial set map of `ContinuousMap.subtypeVal`. -/
+restriction of the singular simplicial set map of {name}`ContinuousMap.subtypeVal`. -/
 @[reassoc]
 theorem smoothSingularSubcomplexMap_subtypeVal_ι (U : TopologicalSpace.Opens M) :
     smoothSingularSubcomplexMap (Subtype.val : U → M) (contMDiff_subtypeVal (I := I)) ≫
@@ -558,8 +576,8 @@ theorem smoothSingularSubcomplexMap_subtypeVal_ι (U : TopologicalSpace.Opens M)
   exact congrArg ((smoothSingularSubcomplex I U).ι ≫ TopCat.toSSet.map ·)
     (by ext; simp [ContinuousMap.subtypeVal])
 
-/-- The map of smooth singular subcomplexes induced by the inclusion `U ≤ V` of open subsets is the
-restriction of the singular simplicial set map of `ContinuousMap.inclusion`. -/
+/-- The map of smooth singular subcomplexes induced by the inclusion $`U \le V` of open subsets is
+the restriction of the singular simplicial set map of {name}`ContinuousMap.inclusion`. -/
 @[reassoc]
 theorem smoothSingularSubcomplexMap_inclusion_ι {U V : TopologicalSpace.Opens M} (h : U ≤ V) :
     smoothSingularSubcomplexMap (TopologicalSpace.Opens.inclusion h)
@@ -571,8 +589,8 @@ theorem smoothSingularSubcomplexMap_inclusion_ι {U V : TopologicalSpace.Opens M
   exact congrArg ((smoothSingularSubcomplex I U).ι ≫ TopCat.toSSet.map ·)
     (by ext; simp [ContinuousMap.inclusion, TopologicalSpace.Opens.inclusion])
 
-/-- A singular simplex of an open subset `U` of `M` is smooth in `U` if and only if its image in
-`M` is smooth. -/
+/-- A singular simplex of an open subset {lean}`U` of {lean}`M` is smooth in {lean}`U` if and only
+if its image in {lean}`M` is smooth. -/
 @[simp]
 theorem smoothSingularSubcomplex_preimage_subtypeVal (U : TopologicalSpace.Opens M) :
     (smoothSingularSubcomplex I M).preimage
@@ -585,9 +603,9 @@ theorem smoothSingularSubcomplex_preimage_subtypeVal (U : TopologicalSpace.Opens
   rw [mem_smoothSingularSubcomplex_iff, ← ContMDiffOnSubset.subtypeVal_comp_iff]
   exact hσ
 
-/-- Viewed inside the singular simplicial set of `M`, the range of the smooth singular subcomplex
-of an open subset `U` is the intersection of the smooth singular subcomplex of `M` with the range
-of the singular simplicial set of `U`. -/
+/-- Viewed inside the singular simplicial set of {lean}`M`, the range of the smooth singular
+subcomplex of an open subset {lean}`U` is the intersection of the smooth singular subcomplex of
+{lean}`M` with the range of the singular simplicial set of {lean}`U`. -/
 theorem range_smoothSingularSubcomplex_ι_comp_subtypeVal (U : TopologicalSpace.Opens M) :
     SSet.Subcomplex.range
       ((smoothSingularSubcomplex I U).ι ≫
@@ -608,8 +626,8 @@ theorem range_smoothSingularSubcomplex_ι_comp_subtypeVal (U : TopologicalSpace.
       exact hσ
     exact ⟨⟨τ, hτ⟩, rfl⟩
 
-/-- For open sets `U ≤ V` of `M`, a singular simplex of `U` is smooth exactly when its image in
-`V` is. -/
+/-- For open sets $`U \le V` of {lean}`M`, a singular simplex of {lean}`U` is smooth exactly when
+its image in {lean}`V` is. -/
 @[simp]
 theorem smoothSingularSubcomplex_preimage_inclusion {U V : TopologicalSpace.Opens M} (h : U ≤ V) :
     (smoothSingularSubcomplex I V).preimage
@@ -626,8 +644,8 @@ theorem smoothSingularSubcomplex_preimage_inclusion {U V : TopologicalSpace.Open
   ext x
   simp
 
-/-- For open sets `U ≤ V` of `M`, the smooth singular simplices of `U`, viewed in `V`, are exactly
-the smooth singular simplices of `V` whose image lies in `U`. -/
+/-- For open sets $`U \le V` of {lean}`M`, the smooth singular simplices of {lean}`U`, viewed in
+{lean}`V`, are exactly the smooth singular simplices of {lean}`V` whose image lies in {lean}`U`. -/
 theorem range_smoothSingularSubcomplexMap_inclusion_ι {U V : TopologicalSpace.Opens M}
     (h : U ≤ V) :
     SSet.Subcomplex.range (smoothSingularSubcomplexMap (TopologicalSpace.Opens.inclusion h)
@@ -647,7 +665,7 @@ theorem range_smoothSingularSubcomplexMap_inclusion_ι {U V : TopologicalSpace.O
       exact hσ
     exact ⟨⟨τ, hτ⟩, rfl⟩
 
-/-- The identity of `M` induces the identity of its smooth singular subcomplex. -/
+/-- The identity of {lean}`M` induces the identity of its smooth singular subcomplex. -/
 @[simp]
 theorem smoothSingularSubcomplexMap_id :
     smoothSingularSubcomplexMap (I := I) (J := I) (M := M) id contMDiff_id = 𝟙 _ := by
@@ -667,7 +685,7 @@ theorem smoothSingularSubcomplexMap_comp {E'' H'' : Type*} [NormedAddCommGroup E
   ext k σ
   rfl
 
-/-- The image of a smooth simplex under a smooth map, read on `Δᵖ`, is the composite. -/
+/-- The image of a smooth simplex under a smooth map, read on $`\Delta^p`, is the composite. -/
 theorem SmoothSimplex.toContinuousMap_smoothSingularSubcomplexMap_app {p : ℕ}
     (hφ : ContMDiff I J ∞ φ) (σ : SmoothSimplex I M p) :
     toContinuousMap ((smoothSingularSubcomplexMap φ hφ).app (op ⦋p⦌) σ) =
@@ -680,7 +698,7 @@ theorem SmoothSimplex.toContinuousMap_smoothSingularSubcomplexMap_app {p : ℕ}
   rw [toContinuousMap_apply, h, TopCat.toSSetObjEquiv_toSSet_map_app]
   simp [toContinuousMap_apply]
 
-/-- A smooth map carries the smooth `0`-simplex of `x₀` to that of `φ x₀`. -/
+/-- A smooth map carries the smooth $`0`-simplex of {lean}`x₀` to that of {lean}`φ x₀`. -/
 @[simp]
 theorem SmoothSimplex.smoothSingularSubcomplexMap_app_equiv₀_symm
     (hφ : ContMDiff I J ∞ φ) (x₀ : M) :
@@ -691,7 +709,8 @@ theorem SmoothSimplex.smoothSingularSubcomplexMap_app_equiv₀_symm
   rw [toContinuousMap_smoothSingularSubcomplexMap_app]
   simp
 
-/-- A smooth map acts on `ofContMDiff` by postcomposition. -/
+/-- A smooth map acts on {name (full := TauCeti.SmoothSimplex.ofContMDiff)}`ofContMDiff` by
+postcomposition. -/
 @[simp]
 theorem SmoothSimplex.smoothSingularSubcomplexMap_app_ofContMDiff {p : ℕ}
     (hφ : ContMDiff I J ∞ φ) {g : EuclideanSpace ℝ (Fin p) → M}
@@ -703,7 +722,8 @@ theorem SmoothSimplex.smoothSingularSubcomplexMap_app_ofContMDiff {p : ℕ}
   rw [toContinuousMap_smoothSingularSubcomplexMap_app]
   simp
 
-/-- A smooth map acts on `ofCurve` by postcomposition of the curve. -/
+/-- A smooth map acts on {name (full := TauCeti.SmoothSimplex.ofCurve)}`ofCurve` by postcomposition
+of the curve. -/
 @[simp]
 theorem SmoothSimplex.smoothSingularSubcomplexMap_app_ofCurve
     (hφ : ContMDiff I J ∞ φ) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) :

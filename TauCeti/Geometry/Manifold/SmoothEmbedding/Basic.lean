@@ -9,16 +9,19 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 import TauCeti.Data.Set.Image
 import TauCeti.Geometry.Manifold.Immersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundled smooth embeddings
 
-Mathlib provides the predicate `Manifold.IsSmoothEmbedding I J n f`, saying that a map between
-manifolds is a `C^n` immersion and a topological embedding, but it does not bundle maps satisfying
-that predicate. This file adds that small bundled type, in which geometric knot and link
-presentations are phrased: a smooth presentation is a smooth embedding of the circle into an
-ambient manifold, and it is handled as data rather than as a bare function plus detached
-hypotheses.
+Mathlib provides the predicate {name}`Manifold.IsSmoothEmbedding` applied to $`I`, $`J`, $`n` and
+$`f`, saying that a map between manifolds is a $`C^n` immersion and a topological embedding, but it
+does not bundle maps satisfying that predicate. This file adds that small bundled type, in which
+geometric knot and link presentations are phrased: a smooth presentation is a smooth embedding of
+the circle into an ambient manifold, and it is handled as data rather than as a bare function plus
+detached hypotheses.
 
 The file deliberately stays at the general manifold level. Smooth knot presentations, embeddings
 of the circle, are special cases of this type, while the same bundled smooth embeddings are also
@@ -26,49 +29,57 @@ the inputs of the tubular-neighbourhood and surgery constructions.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding I J n M N`: bundled `C^n` smooth embeddings `M → N`.
-* `TauCeti.SmoothEmbedding.toContinuousMap`: the underlying continuous map, implemented through
-  Mathlib's generic `ContinuousMapClass` coercion.
-* `TauCeti.SmoothEmbedding.ofIsSmoothEmbedding`: bundle a map satisfying Mathlib's
-  `Manifold.IsSmoothEmbedding` predicate.
-* `TauCeti.SmoothEmbedding.id`: the identity smooth embedding.
-* `TauCeti.SmoothEmbedding.ofOpens`: the inclusion of an open subset as a smooth embedding.
-* `TauCeti.SmoothEmbedding.prodMap`: the product of two bundled smooth embeddings.
-* `TauCeti.SmoothEmbedding.sumInl` / `sumInr`: the coproduct inclusions as smooth embeddings.
+* {forward}`TauCeti.SmoothEmbedding` with parameters $`I`, $`J`, $`n`, $`M`, $`N`: bundled $`C^n`
+  smooth embeddings $`M \to N`.
+* {forward}`TauCeti.SmoothEmbedding.toContinuousMap`: the underlying continuous map, implemented
+  through Mathlib's generic {name}`ContinuousMapClass` coercion.
+* {forward}`TauCeti.SmoothEmbedding.ofIsSmoothEmbedding`: bundle a map satisfying Mathlib's
+  {name}`Manifold.IsSmoothEmbedding` predicate.
+* {forward}`TauCeti.SmoothEmbedding.id`: the identity smooth embedding.
+* {forward}`TauCeti.SmoothEmbedding.ofOpens`: the inclusion of an open subset as a smooth embedding.
+* {forward}`TauCeti.SmoothEmbedding.prodMap`: the product of two bundled smooth embeddings.
+* {forward}`TauCeti.SmoothEmbedding.sumInl` /
+  {forward (full := TauCeti.SmoothEmbedding.sumInr)}`sumInr`: the coproduct inclusions as smooth
+  embeddings.
 
 ## Main results
 
-* `Manifold.IsSmoothEmbedding.contMDiffWithinAt_iff_comp`,
-  `Manifold.IsSmoothEmbedding.contMDiffAt_iff_comp`,
-  `Manifold.IsSmoothEmbedding.contMDiffOn_iff_comp`,
-  `Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: smoothness (within a set, at a point, on a set,
-  or globally) can be tested after composition with a smooth embedding, without a separate
+* {forward}`Manifold.IsSmoothEmbedding.contMDiffWithinAt_iff_comp`,
+  {forward}`Manifold.IsSmoothEmbedding.contMDiffAt_iff_comp`,
+  {forward}`Manifold.IsSmoothEmbedding.contMDiffOn_iff_comp`,
+  {forward}`Manifold.IsSmoothEmbedding.contMDiff_iff_comp`: smoothness (within a set, at a point, on
+  a set, or globally) can be tested after composition with a smooth embedding, without a separate
   continuity hypothesis.
-* `Manifold.IsSmoothEmbedding.mdifferentiable_iff_comp`: differentiability can be tested after
-  composition with a positive-order smooth embedding.
-* `Manifold.IsSmoothEmbedding.existsUnique_contMDiff_comp_eq` and
-  `Manifold.IsSmoothEmbedding.existsUnique_mdifferentiable_comp_eq`: smooth and differentiable
-  maps with image in an embedding factor uniquely through its source.
-* `Manifold.IsSmoothEmbedding.contMDiffAt_invFun_comp`: a smooth map into the image of a smooth
-  embedding lifts smoothly through it.
-* `TauCeti.isSmoothEmbedding_prodMkLeft_of_extChartAt_eq_zero`: the slice `x ↦ (x, c)` of a product
-  `M × M'` is a smooth embedding when the preferred chart of `M'` at `c` sends `c` to `0`.
-* `Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap`: an injective proper immersion is a
-  smooth embedding.
-* `Manifold.IsSmoothEmbedding.of_le`: lowering the regularity order preserves smooth embeddings.
-* `Topology.IsEmbedding.isSmoothEmbedding_of_writtenInExtChartAt_eqOn`: a complemented linear
-  normal form in preferred charts makes an embedding a smooth embedding, including corners.
-* `ContinuousLinearMap.HasLeftInverse.isSmoothEmbedding`,
-  `ContinuousLinearMap.isSmoothEmbedding_of_injective`: a continuous linear map with a continuous
-  linear left inverse, for instance an injective one into a finite-dimensional space over a
-  complete field, is a `C^n` embedding.
-* `Manifold.IsSmoothEmbedding.tangentMap_injective`,
-  `TauCeti.SmoothEmbedding.tangentMap_injective`: injectivity of `tangentMap` for positive-order
-  smooth embeddings.
+* {forward}`Manifold.IsSmoothEmbedding.mdifferentiable_iff_comp`: differentiability can be tested
+  after composition with a positive-order smooth embedding.
+* {forward}`Manifold.IsSmoothEmbedding.existsUnique_contMDiff_comp_eq` and
+  {forward}`Manifold.IsSmoothEmbedding.existsUnique_mdifferentiable_comp_eq`: smooth and
+  differentiable maps with image in an embedding factor uniquely through its source.
+* {forward}`Manifold.IsSmoothEmbedding.contMDiffAt_invFun_comp`: a smooth map into the image of a
+  smooth embedding lifts smoothly through it.
+* {forward}`TauCeti.isSmoothEmbedding_prodMkLeft_of_extChartAt_eq_zero`: the slice
+  $`x \mapsto (x, c)` of a product $`M \times M'` is a smooth embedding when the preferred chart of
+  $`M'` at $`c` sends $`c` to $`0`.
+* {forward}`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap`: an injective proper immersion is
+  a smooth embedding.
+* {forward}`Manifold.IsSmoothEmbedding.of_le`: lowering the regularity order preserves smooth
+  embeddings.
+* {forward}`Topology.IsEmbedding.isSmoothEmbedding_of_writtenInExtChartAt_eqOn`: a complemented
+  linear normal form in preferred charts makes an embedding a smooth embedding, including corners.
+* {forward}`ContinuousLinearMap.HasLeftInverse.isSmoothEmbedding`,
+  {forward}`ContinuousLinearMap.isSmoothEmbedding_of_injective`: a continuous linear map with a
+  continuous linear left inverse, for instance an injective one into a finite-dimensional space over
+  a complete field, is a $`C^n` embedding.
+* {forward}`Manifold.IsSmoothEmbedding.tangentMap_injective`,
+  {forward}`TauCeti.SmoothEmbedding.tangentMap_injective`: injectivity of {name}`tangentMap` for
+  positive-order smooth embeddings.
 
-The construction is a thin wrapper around Mathlib's
-`Manifold.IsSmoothEmbedding` API, especially `IsSmoothEmbedding.id`, `of_opens`, `prodMap`,
-`sumInl`, and `sumInr`.
+The construction is a thin wrapper around Mathlib's {name}`Manifold.IsSmoothEmbedding` API,
+especially {name (full := Manifold.IsSmoothEmbedding.id)}`IsSmoothEmbedding.id`,
+{name (full := Manifold.IsSmoothEmbedding.of_opens)}`of_opens`,
+{forward (full := TauCeti.SmoothEmbedding.prodMap)}`prodMap`,
+{forward (full := TauCeti.SmoothEmbedding.sumInl)}`sumInl`, and
+{forward (full := TauCeti.SmoothEmbedding.sumInr)}`sumInr`.
 -/
 
 public section
@@ -93,7 +104,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace Manifold.IsSmoothEmbedding
 
-/-- A map into a smoothly embedded manifold is `C^n` within a set at a point if and only if its
+/-- A map into a smoothly embedded manifold is $`C^n` within a set at a point if and only if its
 composite with the embedding is. No separate continuity assumption is needed. -/
 theorem contMDiffWithinAt_iff_comp {f : M → N} {φ : N → N'} {s : Set M} {x : M}
     (hφ : Manifold.IsSmoothEmbedding J J' n φ) :
@@ -101,7 +112,7 @@ theorem contMDiffWithinAt_iff_comp {f : M → N} {φ : N → N'} {s : Set M} {x 
   rw [ContMDiffWithinAt.iff_comp_isImmersionAt (hφ.isImmersion.isImmersionAt (f x))]
   exact ⟨And.right, fun h ↦ ⟨hφ.isEmbedding.continuousWithinAt_iff.2 h.continuousWithinAt, h⟩⟩
 
-/-- A map into a smoothly embedded manifold is `C^n` at a point if and only if its composite with
+/-- A map into a smoothly embedded manifold is $`C^n` at a point if and only if its composite with
 the embedding is. No separate continuity assumption is needed. -/
 theorem contMDiffAt_iff_comp {f : M → N} {φ : N → N'} {x : M}
     (hφ : Manifold.IsSmoothEmbedding J J' n φ) :
@@ -109,7 +120,7 @@ theorem contMDiffAt_iff_comp {f : M → N} {φ : N → N'} {x : M}
   rw [ContMDiffAt.iff_comp_isImmersionAt (hφ.isImmersion.isImmersionAt (f x))]
   exact ⟨And.right, fun h ↦ ⟨hφ.isEmbedding.continuousAt_iff.2 h.continuousAt, h⟩⟩
 
-/-- A map into a smoothly embedded manifold is `C^n` on a set if and only if its composite with
+/-- A map into a smoothly embedded manifold is $`C^n` on a set if and only if its composite with
 the embedding is. No separate continuity assumption is needed. -/
 theorem contMDiffOn_iff_comp {f : M → N} {φ : N → N'} {s : Set M}
     (hφ : Manifold.IsSmoothEmbedding J J' n φ) :
@@ -125,8 +136,9 @@ theorem contMDiff_iff_comp {f : M → N} {φ : N → N'}
   rw [ContMDiff.iff_comp_isImmersion hφ.isImmersion]
   exact ⟨And.right, fun h ↦ ⟨hφ.isEmbedding.continuous_iff.2 h.continuous, h⟩⟩
 
-/-- A map `f` into the image of a smooth embedding `φ` near `x`, `C^n` at `x`, lifts through `φ`:
-the lift `invFun φ ∘ f` is `C^n` at `x`. -/
+/-- A map {lean}`f` into the image of a smooth embedding {lean}`φ` near {lean}`x`, $`C^n` at
+{lean}`x`, lifts through {lean}`φ`: the lift {lean}`Function.invFun φ ∘ f` is $`C^n` at {lean}`x`.
+-/
 theorem contMDiffAt_invFun_comp [Nonempty N] {f : M → N'} {φ : N → N'} {x : M}
     (hφ : Manifold.IsSmoothEmbedding J J' n φ) (hf : ContMDiffAt I J' n f x)
     (hfφ : ∀ᶠ y in 𝓝 x, f y ∈ Set.range φ) :
@@ -166,7 +178,7 @@ theorem existsUnique_mdifferentiable_comp_eq {φ : N → N'} {h : M → N'}
   refine ⟨f, ⟨?_, hφf⟩, fun g hg ↦ huniq g hg.2⟩
   rwa [hφ.mdifferentiable_iff_comp hn, hφf]
 
-/-- A `C^n` smooth embedding (`n ≠ 0`) has injective `tangentMap`. -/
+/-- A $`C^n` smooth embedding ($`n \ne 0`) has injective {name}`tangentMap`. -/
 theorem tangentMap_injective {f : M → N}
     (hf : Manifold.IsSmoothEmbedding I J n f) (hn : n ≠ 0) :
     Function.Injective (tangentMap I J f) :=
@@ -176,10 +188,10 @@ end Manifold.IsSmoothEmbedding
 
 namespace TauCeti
 
-/-- A bundled `C^n` smooth embedding between manifolds.
+/-- A bundled $`C^n` smooth embedding between manifolds.
 
-This is a bundled `ContMDiffMap` whose underlying function satisfies Mathlib's
-`Manifold.IsSmoothEmbedding`: it is both a `C^n` immersion and a topological embedding. -/
+This is a bundled {name}`ContMDiffMap` whose underlying function satisfies Mathlib's
+{name}`Manifold.IsSmoothEmbedding`: it is both a $`C^n` immersion and a topological embedding. -/
 structure SmoothEmbedding (I : ModelWithCorners 𝕜 E H) (J : ModelWithCorners 𝕜 E' H')
     (n : ℕ∞ω) (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     (N : Type*) [TopologicalSpace N] [ChartedSpace H' N] where
@@ -204,7 +216,7 @@ instance instFunLike : FunLike (SmoothEmbedding I J n M N) M N where
 instance instContinuousMapClass : ContinuousMapClass (SmoothEmbedding I J n M N) M N where
   map_continuous f := f.toContMDiffMap.contMDiff.continuous
 
-/-- The bundled `C^n` map underlying a smooth embedding. -/
+/-- The bundled $`C^n` map underlying a smooth embedding. -/
 @[simp]
 theorem coe_toContMDiffMap (f : SmoothEmbedding I J n M N) :
     ⇑f.toContMDiffMap = f := rfl
@@ -232,7 +244,7 @@ theorem toContinuousMap_inj {f g : SmoothEmbedding I J n M N} :
     (toContinuousMap f : C(M, N)) = toContinuousMap g ↔ f = g :=
   toContinuousMap_injective.eq_iff
 
-/-- A bundled smooth embedding is a `C^n` map. -/
+/-- A bundled smooth embedding is a $`C^n` map. -/
 theorem contMDiff (f : SmoothEmbedding I J n M N) : ContMDiff I J n f :=
   f.toContMDiffMap.contMDiff
 
@@ -249,7 +261,7 @@ theorem isImmersion (f : SmoothEmbedding I J n M N) : Manifold.IsImmersion I J n
 theorem isEmbedding (f : SmoothEmbedding I J n M N) : IsEmbedding f :=
   f.isSmoothEmbedding.isEmbedding
 
-/-- A bundled `C^n` smooth embedding (`n ≠ 0`) has injective `tangentMap`. -/
+/-- A bundled $`C^n` smooth embedding ($`n \ne 0`) has injective {name}`tangentMap`. -/
 theorem tangentMap_injective (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) :
     Function.Injective (tangentMap I J (f : M → N)) :=
   f.isSmoothEmbedding.tangentMap_injective hn
@@ -386,8 +398,9 @@ theorem coe_sumInr {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H M₂]
 end SmoothEmbedding
 
 open Manifold in
-/-- **Slices of a product.** If the preferred chart of `M'` at `c` sends `c` to `0`, then the slice
-`x ↦ (x, c)` of the product `M × M'` is a smooth embedding: in product charts it is `u ↦ (u, 0)`. -/
+/-- *Slices of a product.* If the preferred chart of {lean}`M'` at {lean}`c` sends {lean}`c` to
+$`0`, then the slice $`x \mapsto (x, c)` of the product $`M \times M'` is a smooth embedding: in
+product charts it is $`u \mapsto (u, 0)`. -/
 theorem isSmoothEmbedding_prodMkLeft_of_extChartAt_eq_zero [IsManifold I n M] [IsManifold I' n M']
     {c : M'} (hc : extChartAt I' c c = 0) :
     IsSmoothEmbedding I (I.prod I') n (fun x : M ↦ (x, c)) := by
@@ -398,7 +411,7 @@ theorem isSmoothEmbedding_prodMkLeft_of_extChartAt_eq_zero [IsManifold I n M] [I
   rw [extChartAt_prod, PartialEquiv.prod_coe]
   simp only [hc, (extChartAt I x).right_inv hv]
 
-/-- **Proper injective immersions are smooth embeddings.** A proper map is closed, so an injective
+/-- *Proper injective immersions are smooth embeddings.* A proper map is closed, so an injective
 proper immersion is a closed topological embedding. -/
 theorem _root_.Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap {f : M → N}
     (hf : Manifold.IsImmersion I J n f) (hinj : Function.Injective f) (hp : IsProperMap f) :
@@ -423,13 +436,13 @@ theorem _root_.Topology.IsEmbedding.isSmoothEmbedding_of_writtenInExtChartAt_eqO
   exact Manifold.IsImmersionAtOfComplement.mk_of_continuousAt_of_extChartAt
     hf.continuous.continuousAt L (hL x)
 
-/-- A continuous linear map with a continuous linear left inverse is a `C^n` embedding. -/
+/-- A continuous linear map with a continuous linear left inverse is a $`C^n` embedding. -/
 theorem _root_.ContinuousLinearMap.HasLeftInverse.isSmoothEmbedding {f : E →L[𝕜] E'}
     (hf : f.HasLeftInverse) : Manifold.IsSmoothEmbedding 𝓘(𝕜, E) 𝓘(𝕜, E') n f :=
   ⟨hf.isImmersion, hf.leftInverse_leftInverse.isEmbedding hf.leftInverse.continuous f.continuous⟩
 
 /-- An injective continuous linear map into a finite-dimensional space over a complete field is a
-`C^n` embedding. -/
+$`C^n` embedding. -/
 theorem _root_.ContinuousLinearMap.isSmoothEmbedding_of_injective [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 E'] {f : E →L[𝕜] E'} (hf : Function.Injective f) :
     Manifold.IsSmoothEmbedding 𝓘(𝕜, E) 𝓘(𝕜, E') n f :=

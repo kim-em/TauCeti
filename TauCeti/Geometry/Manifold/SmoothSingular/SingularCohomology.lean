@@ -13,56 +13,64 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.Smoothing
 import Mathlib.Algebra.Category.Grp.Injective
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import TauCeti.Algebra.Module.Equiv.IntLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham homomorphism into singular cohomology
 
-Let `M` be a Hausdorff `σ`-compact smooth manifold modelled on a finite-dimensional real model
-with corners. Integration of closed forms over smooth singular simplices gives a map
-`TauCeti.deRhamCohomology.integration` from de Rham cohomology to the cohomology of the smooth
-singular cochains `Hom(C_*^∞(M; ℝ), ℝ)`. By the smoothing theorem, restriction of singular
-cochains to smooth simplices induces an isomorphism `TauCeti.smoothSingularCohomologyIso` from
-singular cohomology `Hᵏ(M; ℝ)` onto that smooth singular cohomology. Composing integration with its
-inverse gives the **de Rham homomorphism**
+Let $`M` be a Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional real
+model with corners. Integration of closed forms over smooth singular simplices gives a map
+{name}`TauCeti.deRhamCohomology.integration` from de Rham cohomology to the cohomology of the smooth
+singular cochains $`\operatorname{Hom}(C_*^\infty(M; \mathbb{R}), \mathbb{R})`. By the smoothing
+theorem, restriction of singular cochains to smooth simplices induces an isomorphism
+{name}`TauCeti.smoothSingularCohomologyIso` from singular cohomology $`H^k(M; \mathbb{R})` onto that
+smooth singular cohomology. Composing integration with its inverse gives the *de Rham homomorphism*
 
-`TauCeti.deRhamHom I M k : H^k_dR(M) →ₗ[ℝ] Hᵏ(M; ℝ)`
+{forward}`TauCeti.deRhamHom`$`\ I\ M\ k : H^k_{\mathrm{dR}}(M) \to H^k(M; \mathbb{R})`,
 
-into ordinary singular cohomology with real coefficients. It is characterized by its restriction
-to smooth simplices, which is integration (`TauCeti.homologyMap_cochainComplexMap_deRhamHom`), and
-it is natural under pullback along smooth maps (`TauCeti.deRhamHom_map`).
+a real-linear map into ordinary singular cohomology with real coefficients. It is characterized by
+its restriction to smooth simplices, which is integration
+({forward}`TauCeti.homologyMap_cochainComplexMap_deRhamHom`), and it is natural under pullback
+along smooth maps ({forward}`TauCeti.deRhamHom_map`).
 
-Its values pair with singular homology through the Kronecker map
-`TopCat.singularKronecker`: on the class of a smooth singular cycle `z`, the class `deRhamHom [φ]`
-of a closed form `φ` evaluates to the integral `∫_z φ`
-(`TauCeti.singularKronecker_deRhamHom_mk_apply`). Every class of `Hₖ(M; ℝ)` has such a
-representative (the smoothing theorem again), so this computes the pairing of a de Rham class with
-every real singular homology class. It is the comparison through which periods of closed forms on
-singular homology classes, such as cross products and fundamental classes, are computed.
+Its values pair with singular homology through the Kronecker map {name}`TopCat.singularKronecker`:
+on the class of a smooth singular cycle $`z`, the class $`\operatorname{deRhamHom}[\varphi]` of a
+closed form $`\varphi` evaluates to the integral $`\int_z \varphi`
+({forward}`TauCeti.singularKronecker_deRhamHom_mk_apply`). Every class of $`H_k(M; \mathbb{R})` has
+such a representative (the smoothing theorem again), so this computes the pairing of a de Rham class
+with every real singular homology class. It is the comparison through which periods of closed forms
+on singular homology classes, such as cross products and fundamental classes, are computed.
 
-With coefficients in the divisible, hence injective, group `ℝ/ℤ`, the smoothing isomorphism
-followed by the Kronecker pairing (`TauCeti.ChainComplex.kroneckerEquiv`) gives the universal
-coefficient equivalence `Hᵏ(M; ℝ/ℤ) ≃ Hom(H_k(M; ℤ), ℝ/ℤ)` with smooth singular homology
-(`TauCeti.singularCohomologyUnitAddCircleAddEquiv`).
+With coefficients in the divisible, hence injective, group $`\mathbb{R}/\mathbb{Z}`, the smoothing
+isomorphism followed by the Kronecker pairing ({name}`TauCeti.ChainComplex.kroneckerEquiv`) gives
+the universal coefficient equivalence
+$`H^k(M; \mathbb{R}/\mathbb{Z}) \simeq \operatorname{Hom}(H_k(M; \mathbb{Z}), \mathbb{R}/\mathbb{Z})`
+with smooth singular homology ({forward}`TauCeti.singularCohomologyUnitAddCircleAddEquiv`).
 
 ## Main definitions
 
-* `TauCeti.deRhamHom I M k`: the de Rham homomorphism `H^k_dR(M) →ₗ[ℝ] Hᵏ(M; ℝ)`.
-* `TauCeti.singularCohomologyUnitAddCircleAddEquiv I M k`: the universal coefficient equivalence
-  `Hᵏ(M; ℝ/ℤ) ≃+ Hom(H_k(M; ℤ), ℝ/ℤ)`.
+* {forward}`TauCeti.deRhamHom` applied to $`I`, $`M`, $`k`: the de Rham homomorphism a real-linear
+  map from $`H^k_{dR}(M)` to $`H^k(M; \mathbb{R})`.
+* {forward}`TauCeti.singularCohomologyUnitAddCircleAddEquiv` applied to $`I`, $`M`, $`k`: the
+  universal coefficient equivalence
+  $`H^k(M; \mathbb{R}/\mathbb{Z}) \simeq_{+} \operatorname{Hom}(H_k(M; \mathbb{Z}), \mathbb{R}/\mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.homologyMap_cochainComplexMap_deRhamHom`: restricted to smooth simplices, the de Rham
-  homomorphism is integration.
-* `TauCeti.deRhamHom_mk`: the image of the class of a closed form is the singular class
+* {forward}`TauCeti.homologyMap_cochainComplexMap_deRhamHom`: restricted to smooth simplices, the de
+  Rham homomorphism is integration.
+* {forward}`TauCeti.deRhamHom_mk`: the image of the class of a closed form is the singular class
   corresponding to its integration cocycle.
-* `TauCeti.deRhamHom_map`: naturality under smooth maps, `deRhamHom (f^* c) = f^* (deRhamHom c)`.
-* `TauCeti.singularKronecker_deRhamHom_mk_apply`: the class of a closed form evaluates on the class
-  of a smooth cycle to the integral of the form over the cycle.
+* {forward}`TauCeti.deRhamHom_map`: naturality under smooth maps,
+  $`\operatorname{deRhamHom}(f^* c) = f^*(\operatorname{deRhamHom}(c))`.
+* {forward}`TauCeti.singularKronecker_deRhamHom_mk_apply`: the class of a closed form evaluates on
+  the class of a smooth cycle to the integral of the form over the cycle.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 18 (Theorem 18.7 and Proposition 18.13).
 -/
 
@@ -81,10 +89,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type) [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M] (k : ℕ)
 
-/-- The **universal coefficient theorem for `ℝ/ℤ`-coefficients** on a smooth manifold:
-`Hᵏ(M; ℝ/ℤ) ≃ Hom(H_k(M; ℤ), ℝ/ℤ)`, with homology the smooth singular homology. It is the smoothing
-isomorphism from singular cohomology to the cohomology of the smooth singular cochains, followed by
-the Kronecker pairing, which is an equivalence because `ℝ/ℤ` is divisible, hence injective. -/
+/-- The *universal coefficient theorem for $`\mathbb{R}/\mathbb{Z}`-coefficients* on a smooth
+manifold:
+$`H^k(M; \mathbb{R}/\mathbb{Z}) \simeq \operatorname{Hom}(H_k(M; \mathbb{Z}), \mathbb{R}/\mathbb{Z})`,
+with homology the smooth singular homology. It is the smoothing isomorphism from singular cohomology
+to the cohomology of the smooth singular cochains, followed by the Kronecker pairing, which is an
+equivalence because $`\mathbb{R}/\mathbb{Z}` is divisible, hence injective. -/
 def singularCohomologyUnitAddCircleAddEquiv :
     (TopCat.of M).singularCohomology (ModuleCat.of ℤ ℤ) ℤ (ModuleCat.of ℤ UnitAddCircle) k ≃+
       (((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology k →+
@@ -121,10 +131,12 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type) [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 
-/-- **The de Rham homomorphism** `H^k_dR(M) →ₗ[ℝ] Hᵏ(M; ℝ)` of a Hausdorff `σ`-compact smooth
-manifold modelled on a finite-dimensional real model with corners: integration of closed forms over
-smooth singular simplices, followed by the inverse of the smoothing isomorphism
-`TauCeti.smoothSingularCohomologyIso` from singular cohomology to smooth singular cohomology. -/
+/-- *The de Rham homomorphism* a real-linear map from $`H^k_{dR}(M)` to $`H^k(M; \mathbb{R})` of a
+Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional real model with
+corners: integration of closed forms over smooth singular simplices, followed by the inverse of the
+smoothing isomorphism {name}`TauCeti.smoothSingularCohomologyIso` from singular cohomology to smooth
+singular cohomology.
+-/
 def deRhamHom (k : ℕ) : deRhamCohomology I M k →ₗ[ℝ]
     (TopCat.of M).singularCohomology (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ) k :=
   (smoothSingularCohomologyIso I M (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ) k).inv.hom ∘ₗ
@@ -137,7 +149,8 @@ theorem deRhamHom_apply (k : ℕ) (c : deRhamCohomology I M k) :
         (deRhamCohomology.integration I M k c) := (rfl)
 
 /-- Restricted to smooth singular simplices, the de Rham homomorphism is integration. This
-determines it, since this restriction is the isomorphism `TauCeti.smoothSingularCohomologyIso`. -/
+determines it, since this restriction is the isomorphism
+{name}`TauCeti.smoothSingularCohomologyIso`. -/
 @[simp]
 theorem homologyMap_cochainComplexMap_deRhamHom (k : ℕ) (c : deRhamCohomology I M k) :
     HomologicalComplex.homologyMap (SSet.cochainComplexMap (R := ModuleCat.of ℝ ℝ) (k := ℝ)
@@ -160,9 +173,9 @@ variable {E' H' : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDime
   [ChartedSpace H' N] [T2Space N] [SigmaCompactSpace N] [IsManifold J ∞ N]
 
 variable {I M} in
-/-- **Naturality of the de Rham homomorphism**: for a smooth map `f : M → N`, the de Rham
-homomorphism of `M` applied to the pullback `f^* c` of a de Rham class is the singular pullback of
-the de Rham homomorphism of `N` applied to `c`. -/
+/-- *Naturality of the de Rham homomorphism*: for a smooth map $`f : M \to N`, the de Rham
+homomorphism of {lean}`M` applied to the pullback $`f^* c` of a de Rham class is the singular
+pullback of the de Rham homomorphism of {lean}`N` applied to {lean}`c`. -/
 theorem deRhamHom_map {f : M → N} (hf : ContMDiff I J ∞ f) (k : ℕ)
     (c : deRhamCohomology J N k) :
     deRhamHom I M k (deRhamCohomology.map f hf k c) =
@@ -172,9 +185,9 @@ theorem deRhamHom_map {f : M → N} (hf : ContMDiff I J ∞ f) (k : ℕ)
     (smoothSingularCohomologyIso_inv_naturality (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ) hf k)
     (deRhamCohomology.integration J N k c)
 
-/-- **Periods of the de Rham homomorphism**: the singular class `deRhamHom [φ]` of a closed
-form `φ` evaluates, under the Kronecker map, on the singular homology class of a smooth singular
-cycle `z` to the integral `∫_z φ`. -/
+/-- *Periods of the de Rham homomorphism*: the singular class $`\operatorname{deRhamHom}[\varphi]`
+of a closed form {lean}`φ` evaluates, under the Kronecker map, on the singular homology class of a
+smooth singular cycle {lean}`z` to the integral $`\int_z \varphi`. -/
 theorem singularKronecker_deRhamHom_mk_apply (k : ℕ) (φ : closedForms I M k)
     (z : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℝ ℝ)).cycles k) :
     ((TopCat.of M).singularKronecker ℝ k (deRhamHom I M k (deRhamCohomology.mk I k φ))).hom

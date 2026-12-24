@@ -13,90 +13,101 @@ import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.CompLp
 import TauCeti.MeasureTheory.Function.Lp.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The domain of the Laplacian of a closed manifold is `H²`
+# The domain of the Laplacian of a closed manifold is $`H^2`
 
-Let `M` be a closed manifold modelled on `ℝⁿ`, `n ≠ 0`, with a smooth Riemannian metric and its
-Riemannian volume `dV`. The nonnegative Laplacian `Δ⁺ = -div grad` has two self-adjoint
-realizations on `L²(M)`:
+Let $`M` be a closed manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth Riemannian
+metric and its Riemannian volume $`dV`. The nonnegative Laplacian
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}` has two self-adjoint realizations on
+$`L^2(M)`:
 
-* the **form realization** `TauCeti.Manifold.SobolevH1.negLaplacian` on real `L²(M)`, the operator
-  of the Dirichlet form `D(u, v) = ∫ ⟪∇u, ∇v⟫ dV` on `H¹(M)`, whose domain is the maximal weak
-  domain `{u ∈ H¹(M) | v ↦ D(u, v) is L²-bounded}`;
-* the **`H²` realization** `TauCeti.chartSobolevRealization` of the complexified operator
-  `-Δ`, an elliptic classical pseudodifferential operator of order `2`, on complex `L²(M)`, whose
-  domain is the Sobolev space `H²(M)` of a chart partition (`TauCeti.chartSobolevSpace`).
+* the *form realization* {name}`TauCeti.Manifold.SobolevH1.negLaplacian` on real $`L^2(M)`, the
+  operator of the Dirichlet form $`D(u, v) = \int \langle \nabla u, \nabla v \rangle \, dV` on
+  $`H^1(M)`, whose domain is the maximal weak domain
+  $`\{u \in H^1(M) \mid v \mapsto D(u, v) \text{ is } L^2\text{-bounded}\}`;
+* the *$`H^2` realization* {name}`TauCeti.chartSobolevRealization` of the complexified operator
+  $`-\Delta`, an elliptic classical pseudodifferential operator of order $`2`, on complex $`L^2(M)`,
+  whose domain is the Sobolev space $`H^2(M)` of a chart partition
+  ({name}`TauCeti.chartSobolevSpace`).
 
-This file shows that they are the same operator: a pair `(f, g)` of real functions lies on the
+This file shows that they are the same operator: a pair $`(f, g)` of real functions lies on the
 graph of the form realization exactly when the pair of their complexifications lies on the graph of
-the `H²` realization
-(`TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization`). In
-particular the domain of `Δ⁺` is exactly the set of real functions lying in `H²(M)`
-(`TauCeti.Manifold.SobolevH1.mem_domain_negLaplacian_iff_exists_chartSobolevToLp_eq`). On complex
-functions, the `H²` realization is the complexification of the form realization: a pair `(u, w)` of
-complex functions lies on its graph exactly when the pairs of their real parts and of their
-imaginary parts lie on the graph of the form realization
-(`TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`),
-and a complex function lies in `H²(M)` exactly when its real and imaginary parts lie in the domain
+the $`H^2` realization
+({forward}`TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization`).
+In particular the domain of $`\Delta^+` is exactly the set of real functions lying in $`H^2(M)`
+({forward}`TauCeti.Manifold.SobolevH1.mem_domain_negLaplacian_iff_exists_chartSobolevToLp_eq`). On
+complex functions, the $`H^2` realization is the complexification of the form realization: a pair
+$`(u, w)` of complex functions lies on its graph exactly when the pairs of their real parts and of
+their imaginary parts lie on the graph of the form realization
+({forward}`TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`),
+and a complex function lies in $`H^2(M)` exactly when its real and imaginary parts lie in the domain
 of the form realization
-(`TauCeti.Manifold.SobolevH1.mem_domain_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`).
+({forward}`TauCeti.Manifold.SobolevH1.mem_domain_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`).
 Since composition with a Riemannian isometry commutes with taking real and imaginary parts
-(`ContinuousLinearMap.compLp_compMeasurePreserving`), the naturality of `Δ⁺` under isometries
-transfers to the `H²` realization
-(`TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_compMeasurePreserving_iff`,
-`TauCeti.Manifold.SobolevH1.compMeasurePreserving_mem_domain_chartSobolevRealization_iff`).
+({name}`ContinuousLinearMap.compLp_compMeasurePreserving`), the naturality of $`\Delta^+` under
+isometries transfers to the $`H^2` realization
+({forward}`TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_compMeasurePreserving_iff`,
+{forward}`TauCeti.Manifold.SobolevH1.compMeasurePreserving_mem_domain_chartSobolevRealization_iff`).
 
 ## The argument
 
 Both inclusions come from self-adjointness, together with elliptic regularity.
 
-* If `Δ⁺ f = g`, then `f` is a weak solution of `-Δ f = g`: since `Δ⁺` is symmetric and agrees with
-  `-Δ` on smooth functions, `⟪f, -Δ v⟫ = ⟪g, v⟫` for every smooth `v`. The same identity holds for
-  the complexifications against complex smooth test functions, by splitting them into real and
-  imaginary parts. Elliptic regularity for weak `L²` solutions
-  (`TauCeti.IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq`) puts `f` in
-  `H²(M)`, and since the `H²` realization is symmetric its value at `f` is `g`.
-* Conversely let a complex function `u` lie in `H²(M)`, with `w` the value of the `H²` realization
-  at `u`. For every `h` in the domain of `Δ⁺`, the first step and the symmetry of the `H²`
-  realization give `⟪Δ⁺ h, u⟫ = ⟪h, w⟫`, whose real and imaginary parts read
-  `⟪Δ⁺ h, Re u⟫ = ⟪h, Re w⟫` and `⟪Δ⁺ h, Im u⟫ = ⟪h, Im w⟫`. So `Re u` and `Im u` lie in the domain
-  of the adjoint of `Δ⁺`, with values `Re w` and `Im w`, and `Δ⁺` is self-adjoint.
+* If $`\Delta^+ f = g`, then $`f` is a weak solution of $`-\Delta f = g`: since $`\Delta^+` is
+  symmetric and agrees with $`-\Delta` on smooth functions,
+  $`\langle f, -\Delta v \rangle = \langle g, v \rangle` for every smooth $`v`. The same identity
+  holds for the complexifications against complex smooth test functions, by splitting them into real
+  and imaginary parts. Elliptic regularity for weak $`L^2` solutions
+  ({name}`TauCeti.IsClassicalElliptic.exists_chartSobolevToLp_eq_of_forall_inner_eq`) puts $`f` in
+  $`H^2(M)`, and since the $`H^2` realization is symmetric its value at $`f` is $`g`.
+* Conversely let a complex function $`u` lie in $`H^2(M)`, with $`w` the value of the $`H^2`
+  realization at $`u`. For every $`h` in the domain of $`\Delta^+`, the first step and the symmetry
+  of the $`H^2` realization give $`\langle \Delta^+ h, u \rangle = \langle h, w \rangle`, whose real
+  and imaginary parts read
+  $`\langle \Delta^+ h, \operatorname{Re} u \rangle = \langle h, \operatorname{Re} w \rangle` and
+  $`\langle \Delta^+ h, \operatorname{Im} u \rangle = \langle h, \operatorname{Im} w \rangle`. So
+  $`\operatorname{Re} u` and $`\operatorname{Im} u` lie in the domain of the adjoint of $`\Delta^+`,
+  with values $`\operatorname{Re} w` and $`\operatorname{Im} w`, and $`\Delta^+` is self-adjoint.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization`: the
-  form realization of `Δ⁺` is the `H²` realization of `-Δ`, on real functions.
-* `TauCeti.Manifold.SobolevH1.mem_domain_negLaplacian_iff_exists_chartSobolevToLp_eq`: the domain
-  of `Δ⁺` is `H²(M)`.
-* `TauCeti.Manifold.SobolevH1.ofRealCLM_compLp_negLaplacian`: on its domain, the complexification
-  of `Δ⁺ f` is the value of the `H²` realization at the complexification of `f`.
-* `TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`,
-  `TauCeti.Manifold.SobolevH1.mem_domain_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`: the
-  `H²` realization is the complexification of `Δ⁺`, with its domain.
-* `TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_compMeasurePreserving_iff`,
-  `TauCeti.Manifold.SobolevH1.compMeasurePreserving_mem_domain_chartSobolevRealization_iff`: a
-  Riemannian isometry `Φ : M → N` transports the `H²` realization on `N` to that on `M`, with its
-  domain.
+* {forward}`TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization`:
+  the form realization of $`\Delta^+` is the $`H^2` realization of $`-\Delta`, on real functions.
+* {forward}`TauCeti.Manifold.SobolevH1.mem_domain_negLaplacian_iff_exists_chartSobolevToLp_eq`: the
+  domain of $`\Delta^+` is $`H^2(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.ofRealCLM_compLp_negLaplacian`: on its domain, the
+  complexification of $`\Delta^+ f` is the value of the $`H^2` realization at the complexification
+  of $`f`.
+* {forward}`TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`,
+  {forward}`TauCeti.Manifold.SobolevH1.mem_domain_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp`:
+  the $`H^2` realization is the complexification of $`\Delta^+`, with its domain.
+* {forward}`TauCeti.Manifold.SobolevH1.mem_graph_chartSobolevRealization_compMeasurePreserving_iff`,
+  {forward}`TauCeti.Manifold.SobolevH1.compMeasurePreserving_mem_domain_chartSobolevRealization_iff`:
+  a Riemannian isometry $`\Phi : M \to N` transports the $`H^2` realization on $`N` to that on $`M`,
+  with its domain.
 
-Along the way, the complexification of `-Δ`, an elliptic classical pseudodifferential operator of
-order `2`
-(`TauCeti.complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators`,
-`TauCeti.isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami`), is shown to be
-formally self-adjoint for `dV`
-(`TauCeti.integral_inner_complexifyLinearMap_neg_smoothLaplaceBeltrami`), so that its `H²`
-realization is symmetric
-(`TauCeti.isFormalAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami`), and in fact
-self-adjoint (`TauCeti.isSelfAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami`). The same
-holds for the complexification of `1 - Δ`
-(`TauCeti.integral_inner_complexifyLinearMap_id_sub_smoothLaplaceBeltrami`,
-`TauCeti.isSelfAdjoint_chartSobolevRealization_id_sub_smoothLaplaceBeltrami`).
+Along the way, the complexification of $`-\Delta`, an elliptic classical pseudodifferential operator
+of order $`2`
+({name}`TauCeti.complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators`,
+{name}`TauCeti.isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami`), is shown to be
+formally self-adjoint for $`dV`
+({forward}`TauCeti.integral_inner_complexifyLinearMap_neg_smoothLaplaceBeltrami`), so that its
+$`H^2` realization is symmetric
+({forward}`TauCeti.isFormalAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami`), and in fact
+self-adjoint ({forward}`TauCeti.isSelfAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami`).
+The same holds for the complexification of $`1 - \Delta`
+({forward}`TauCeti.integral_inner_complexifyLinearMap_id_sub_smoothLaplaceBeltrami`,
+{forward}`TauCeti.isSelfAdjoint_chartSobolevRealization_id_sub_smoothLaplaceBeltrami`).
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
-  Chapter I, §8 (elliptic operators on a compact manifold as self-adjoint operators in `L²`).
-* T. Kato, *Perturbation Theory for Linear Operators*, Chapter VI, §2 (the operator of a closed
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
+  Chapter I, §8 (elliptic operators on a compact manifold as self-adjoint operators in $`L^2`).
+* T. Kato, _Perturbation Theory for Linear Operators_, Chapter VI, §2 (the operator of a closed
   form).
 -/
 
@@ -122,8 +133,8 @@ namespace Manifold.SobolevH1
 /-! ### Smooth functions -/
 
 omit [T2Space M] in
-/-- The complexification of the value in `L²` of a real smooth function `a` is the class of the
-complex smooth function `a`. -/
+/-- The complexification of the value in $`L^2` of a real smooth function {lean}`a` is the class of
+the complex smooth function {lean}`a`. -/
 theorem ofRealCLM_compLp_toLp_ofSmooth (a : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) :
     (RCLike.ofRealCLM (K := ℂ)).compLp (toLp (ofSmooth a)) =
       ContMDiffMap.toL2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) (ContMDiffMap.ofReal a) := by
@@ -142,8 +153,8 @@ theorem ofRealCLM_compLp_toLp_ofSmooth (a : C^∞⟮𝓘(ℝ, CoordinateSpace n)
   simp
 
 omit [T2Space M] in
-/-- The real part of the class in `L²(M)` of a complex smooth function `v` is the value of the
-real part of `v`. -/
+/-- The real part of the class in $`L^2(M)` of a complex smooth function {lean}`v` is the value of
+the real part of {lean}`v`. -/
 theorem reCLM_compLp_toL2 (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     (RCLike.reCLM (K := ℂ)).compLp
         (ContMDiffMap.toL2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) v) =
@@ -162,8 +173,8 @@ theorem reCLM_compLp_toL2 (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ
   simp
 
 omit [T2Space M] in
-/-- The class of a complex smooth function `u` is the complexification of the value of its real
-part plus `i` times the complexification of the value of its imaginary part. -/
+/-- The class of a complex smooth function {lean}`u` is the complexification of the value of its
+real part plus $`i` times the complexification of the value of its imaginary part. -/
 theorem toL2_eq_ofRealCLM_compLp_add
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ContMDiffMap.toL2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) u =
@@ -172,7 +183,8 @@ theorem toL2_eq_ofRealCLM_compLp_add
   conv_lhs => rw [← ContMDiffMap.ofReal_re_add_I_smul_im u]
   rw [map_add, map_smul, ofRealCLM_compLp_toLp_ofSmooth, ofRealCLM_compLp_toLp_ofSmooth]
 
-/-- The value of `-Δ a` in `L²`, for a real smooth `a`, is `Δ⁺` applied to the value of `a`. -/
+/-- The value of $`-\Delta a` in $`L^2`, for a real smooth {lean}`a`, is $`\Delta^+` applied to the
+value of {lean}`a`. -/
 theorem toLp_ofSmooth_neg_smoothLaplaceBeltrami
     (a : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) :
     toLp (ofSmooth ((-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) a)) =
@@ -180,8 +192,8 @@ theorem toLp_ofSmooth_neg_smoothLaplaceBeltrami
         ⟨toLp (ofSmooth a), toLp_ofSmooth_mem_domain_negLaplacian a⟩ := by
   rw [negLaplacian_toLp_ofSmooth, LinearMap.neg_apply, map_neg, map_neg]
 
-/-- **`-Δ` is symmetric on real smooth functions**, for the `L²` inner product of the Riemannian
-volume. -/
+/-- *$`-\Delta` is symmetric on real smooth functions*, for the $`L^2` inner product of the
+Riemannian volume. -/
 private theorem inner_toLp_ofSmooth_neg_smoothLaplaceBeltrami
     (a b : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) :
     ⟪toLp (ofSmooth ((-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) a)),
@@ -193,8 +205,8 @@ private theorem inner_toLp_ofSmooth_neg_smoothLaplaceBeltrami
     _ ⟨_, toLp_ofSmooth_mem_domain_negLaplacian (I := 𝓘(ℝ, CoordinateSpace n)) b⟩
 
 omit [T2Space M] in
-/-- The class of the complexification of a real operator `D` applied to a complex smooth function
-`u`, through the real and imaginary parts of `u`. -/
+/-- The class of the complexification of a real operator {lean}`D` applied to a complex smooth
+function {lean}`u`, through the real and imaginary parts of {lean}`u`. -/
 theorem toL2_complexifyLinearMap
     (D : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₗ[ℝ] C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -207,9 +219,9 @@ theorem toL2_complexifyLinearMap
     ofRealCLM_compLp_toLp_ofSmooth, ofRealCLM_compLp_toLp_ofSmooth]
 
 omit [T2Space M] in
-/-- **A real weak solution of `-Δ f = g` is a complex one.** If `⟪f, -Δ a⟫ = ⟪g, a⟫` for every real
-smooth `a`, then the complexifications satisfy the same identity against every complex smooth
-function. -/
+/-- *A real weak solution of $`-\Delta f = g` is a complex one.* If
+$`\langle f, -\Delta a \rangle = \langle g, a \rangle` for every real smooth $`a`, then the
+complexifications satisfy the same identity against every complex smooth function. -/
 private theorem inner_ofRealCLM_compLp_toL2_complexifyLinearMap
     {f g : Lp ℝ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)}
     (hfg : ∀ a, ⟪f, toLp (ofSmooth ((-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) a))⟫_ℝ =
@@ -228,7 +240,7 @@ end Manifold.SobolevH1
 /-! ### The complexified Laplace–Beltrami operator -/
 
 open Manifold.SobolevH1 in
-/-- **The complexification of `-Δ` is formally self-adjoint** for the Riemannian volume. -/
+/-- *The complexification of $`-\Delta` is formally self-adjoint* for the Riemannian volume. -/
 theorem integral_inner_complexifyLinearMap_neg_smoothLaplaceBeltrami
     (u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ∫ x, ⟪ContMDiffMap.complexifyLinearMap (-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M) u x,
@@ -242,7 +254,7 @@ theorem integral_inner_complexifyLinearMap_neg_smoothLaplaceBeltrami
   simp only [inner_add_left, inner_add_right, inner_smul_left, inner_smul_right,
     Lp.inner_ofRealCLM_compLp, inner_toLp_ofSmooth_neg_smoothLaplaceBeltrami]
 
-/-- **The complexification of `1 - Δ` is formally self-adjoint** for the Riemannian volume. -/
+/-- *The complexification of $`1 - \Delta` is formally self-adjoint* for the Riemannian volume. -/
 theorem integral_inner_complexifyLinearMap_id_sub_smoothLaplaceBeltrami
     (u v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ∫ x, ⟪ContMDiffMap.complexifyLinearMap
@@ -263,7 +275,7 @@ variable [NeZero n] {ι : Type*} [Fintype ι] {c : ι → OpenPartialHomeomorph 
   (hψ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ψ i) 1 x = 1)
 
 omit [NeZero n] in
-/-- The `H²` realization of the complexification of `-Δ` is formally self-adjoint. -/
+/-- The $`H^2` realization of the complexification of $`-\Delta` is formally self-adjoint. -/
 theorem isFormalAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami :
     (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
         (ContMDiffMap.complexifyLinearMap (-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M))
@@ -276,7 +288,7 @@ theorem isFormalAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami :
     complexifyLinearMap_neg_smoothLaplaceBeltrami_mem_classicalPseudodifferentialOperators
     integral_inner_complexifyLinearMap_neg_smoothLaplaceBeltrami
 
-/-- **The `H²` realization of the complexification of `-Δ` is self-adjoint.** -/
+/-- *The $`H^2` realization of the complexification of $`-\Delta` is self-adjoint.* -/
 theorem isSelfAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami :
     IsSelfAdjoint (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
       (ContMDiffMap.complexifyLinearMap (-smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M))
@@ -285,7 +297,7 @@ theorem isSelfAdjoint_chartSobolevRealization_neg_smoothLaplaceBeltrami :
     isClassicalElliptic_complexifyLinearMap_neg_smoothLaplaceBeltrami
     integral_inner_complexifyLinearMap_neg_smoothLaplaceBeltrami
 
-/-- **The `H²` realization of the complexification of `1 - Δ` is self-adjoint.** -/
+/-- *The $`H^2` realization of the complexification of $`1 - \Delta` is self-adjoint.* -/
 theorem isSelfAdjoint_chartSobolevRealization_id_sub_smoothLaplaceBeltrami :
     IsSelfAdjoint (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
       (ContMDiffMap.complexifyLinearMap
@@ -298,9 +310,9 @@ theorem isSelfAdjoint_chartSobolevRealization_id_sub_smoothLaplaceBeltrami :
 
 namespace Manifold.SobolevH1
 
-/-- **The form realization lies in the `H²` realization.** If `Δ⁺ f = g`, then the
-complexification of `f` lies in `H²(M)` and the `H²` realization of `-Δ` sends it to the
-complexification of `g`. -/
+/-- *The form realization lies in the $`H^2` realization.* If $`\Delta^+ f = g`, then the
+complexification of {lean}`f` lies in $`H^2(M)` and the $`H^2` realization of $`-\Delta` sends it to
+the complexification of {lean}`g`. -/
 private theorem mem_graph_chartSobolevRealization_of_mem_graph_negLaplacian
     {f g : Lp ℝ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)}
     (h : (f, g) ∈ (negLaplacian 𝓘(ℝ, CoordinateSpace n) M).graph) :
@@ -335,10 +347,10 @@ private theorem mem_graph_chartSobolevRealization_of_mem_graph_negLaplacian
   simp only [ContMDiffMap.toL2_apply] at hweak ⊢
   exact hsymm.trans (hweak u)
 
-/-- **The `H²` realization is the complexification of the form realization.** A pair `(u, w)` of
-complex `L²` functions lies on the graph of the `H²` realization of the complexification of `-Δ`
-exactly when the pairs of their real parts and of their imaginary parts lie on the graph of `Δ⁺`,
-the operator of the Dirichlet form. -/
+/-- *The $`H^2` realization is the complexification of the form realization.* A pair $`(u, w)` of
+complex $`L^2` functions lies on the graph of the $`H^2` realization of the complexification of
+$`-\Delta` exactly when the pairs of their real parts and of their imaginary parts lie on the graph
+of $`\Delta^+`, the operator of the Dirichlet form. -/
 theorem mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp
     {u w : Lp ℂ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     (u, w) ∈ (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
@@ -381,11 +393,11 @@ theorem mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp
     rwa [Prod.smul_mk, Prod.mk_add_mk, Lp.ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM,
       Lp.ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM] at h
 
-/-- **The form realization of the Laplacian is its `H²` realization.** On a closed manifold
-modelled on `ℝⁿ`, `n ≠ 0`, with a smooth Riemannian metric, a pair `(f, g)` of real `L²` functions
-lies on the graph of `Δ⁺`, the operator of the Dirichlet form, exactly when the pair of their
-complexifications lies on the graph of the realization of the complexified operator `-Δ` with
-domain the Sobolev space `H²(M)` of a chart partition. -/
+/-- *The form realization of the Laplacian is its $`H^2` realization.* On a closed manifold modelled
+on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth Riemannian metric, a pair $`(f, g)` of real $`L^2`
+functions lies on the graph of $`\Delta^+`, the operator of the Dirichlet form, exactly when the
+pair of their complexifications lies on the graph of the realization of the complexified operator
+$`-\Delta` with domain the Sobolev space $`H^2(M)` of a chart partition. -/
 theorem mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization
     {f g : Lp ℝ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     (f, g) ∈ (negLaplacian 𝓘(ℝ, CoordinateSpace n) M).graph ↔
@@ -396,10 +408,10 @@ theorem mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization
   refine ⟨mem_graph_chartSobolevRealization_of_mem_graph_negLaplacian hc ψ hψ, fun h ↦ ?_⟩
   simpa using ((mem_graph_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp hc ψ hψ).1 h).1
 
-/-- **The domain of the Laplacian is `H²`.** On a closed manifold modelled on `ℝⁿ`, `n ≠ 0`, with a
-smooth Riemannian metric, a real `L²` function lies in the domain of `Δ⁺`, the operator of the
-Dirichlet form, exactly when its complexification lies in the Sobolev space `H²(M)` of a chart
-partition. -/
+/-- *The domain of the Laplacian is $`H^2`.* On a closed manifold modelled on $`\mathbb{R}^n`,
+$`n \ne 0`, with a smooth Riemannian metric, a real $`L^2` function lies in the domain of
+$`\Delta^+`, the operator of the Dirichlet form, exactly when its complexification lies in the
+Sobolev space $`H^2(M)` of a chart partition. -/
 theorem mem_domain_negLaplacian_iff_exists_chartSobolevToLp_eq
     {f : Lp ℝ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     f ∈ (negLaplacian 𝓘(ℝ, CoordinateSpace n) M).domain ↔
@@ -418,9 +430,10 @@ theorem mem_domain_negLaplacian_iff_exists_chartSobolevToLp_eq
     ContinuousLinearMap.id_compLp] at h
   exact LinearPMap.mem_domain_of_mem_graph h
 
-/-- **A complex function lies in `H²` exactly when its real and imaginary parts do.** A complex `L²`
-function lies in the domain `H²(M)` of the `H²` realization of the complexification of `-Δ` exactly
-when its real and imaginary parts lie in the domain of `Δ⁺`, the operator of the Dirichlet form. -/
+/-- *A complex function lies in $`H^2` exactly when its real and imaginary parts do.* A complex
+$`L^2` function lies in the domain $`H^2(M)` of the $`H^2` realization of the complexification of
+$`-\Delta` exactly when its real and imaginary parts lie in the domain of $`\Delta^+`, the operator
+of the Dirichlet form. -/
 theorem mem_domain_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp
     {u : Lp ℂ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     u ∈ (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
@@ -444,9 +457,9 @@ theorem mem_domain_chartSobolevRealization_iff_reCLM_compLp_imCLM_compLp
   rw [← Lp.ofRealCLM_compLp_reCLM_add_I_smul_ofRealCLM_compLp_imCLM u]
   exact add_mem (hdom hre) (T.domain.smul_mem _ (hdom him))
 
-/-- **The Laplacian on its domain is the `H²` realization.** For `f` in the domain of `Δ⁺`, the
-complexification of `Δ⁺ f` is the value at the complexification of `f` of the realization of the
-complexified operator `-Δ` with domain `H²(M)`. -/
+/-- *The Laplacian on its domain is the $`H^2` realization.* For {lean}`f` in the domain of
+$`\Delta^+`, the complexification of $`\Delta^+ f` is the value at the complexification of {lean}`f`
+of the realization of the complexified operator $`-\Delta` with domain $`H^2(M)`. -/
 theorem ofRealCLM_compLp_negLaplacian (f : (negLaplacian 𝓘(ℝ, CoordinateSpace n) M).domain) :
     (RCLike.ofRealCLM (K := ℂ)).compLp (negLaplacian 𝓘(ℝ, CoordinateSpace n) M f) =
       chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
@@ -471,10 +484,10 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace (CoordinateSpace n) N] [
   (ψ' : ∀ i, 𝓓(⟨(c' i).target, (c' i).open_target⟩, ℝ))
   (hψ' : ∀ y, ∑ i, (c' i).cutoffPullback (hc' i) (ψ' i) 1 y = 1)
 
-/-- **Isometries transport the `H²` realization of the Laplacian.** For a Riemannian isometry
-`Φ : M → N` and complex `f, g ∈ L²(N)`, the pair `(f ∘ Φ, g ∘ Φ)` lies on the graph of the `H²`
-realization `Δ_M` of the complexified operator `-Δ` exactly when `(f, g)` lies on the graph of
-`Δ_N`. -/
+/-- *Isometries transport the $`H^2` realization of the Laplacian.* For a Riemannian isometry
+$`\Phi : M \to N` and complex $`f, g \in L^2(N)`, the pair $`(f \circ \Phi, g \circ \Phi)` lies on
+the graph of the $`H^2` realization $`\Delta_M` of the complexified operator $`-\Delta` exactly when
+$`(f, g)` lies on the graph of $`\Delta_N`. -/
 theorem mem_graph_chartSobolevRealization_compMeasurePreserving_iff
     (Φ : RiemannianIsometry 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, CoordinateSpace n) M N)
     {f g : Lp ℂ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) N)} :
@@ -490,9 +503,9 @@ theorem mem_graph_chartSobolevRealization_compMeasurePreserving_iff
     ContinuousLinearMap.compLp_compMeasurePreserving,
     mem_graph_negLaplacian_compMeasurePreserving_iff]
 
-/-- **Isometries preserve `H²`.** For a Riemannian isometry `Φ : M → N` and complex `f ∈ L²(N)`,
-`f ∘ Φ` lies in the domain `H²(M)` of the `H²` realization of the complexified operator `-Δ` on `M`
-exactly when `f` lies in `H²(N)`. -/
+/-- *Isometries preserve $`H^2`.* For a Riemannian isometry $`\Phi : M \to N` and complex
+$`f \in L^2(N)`, $`f \circ \Phi` lies in the domain $`H^2(M)` of the $`H^2` realization of the
+complexified operator $`-\Delta` on {lean}`M` exactly when {lean}`f` lies in $`H^2(N)`. -/
 theorem compMeasurePreserving_mem_domain_chartSobolevRealization_iff
     (Φ : RiemannianIsometry 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, CoordinateSpace n) M N)
     {f : Lp ℂ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) N)} :

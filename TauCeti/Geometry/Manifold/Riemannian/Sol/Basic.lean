@@ -11,44 +11,57 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Analysis.Normed.Group.Prod
 public import TauCeti.Geometry.Manifold.Riemannian.Coercive
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The model geometry Sol
 
-`Sol` is `ℝ³`, with coordinates `(x, y, z)`, carrying the Riemannian metric
-`e^{2z} dx² + e^{-2z} dy² + dz²`. It is one of Thurston's eight model geometries of
-three-manifolds, the geometry of torus bundles over the circle with Anosov monodromy.
+{forward (full := TauCeti.Sol)}`Sol` is $`\mathbb{R}^3`, with coordinates $`(x, y, z)`, carrying the
+Riemannian metric $`e^{2z} dx^2 + e^{-2z} dy^2 + dz^2`. It is one of Thurston's eight model
+geometries of three-manifolds, the geometry of torus bundles over the circle with Anosov monodromy.
 
-`Sol` is also the solvable Lie group `ℝ² ⋊ ℝ` in which `ℝ` acts on `ℝ²` by
-`t • (x, y) = (e^{-t} x, e^{t} y)`: the product is
-`(a, b, c) * (x, y, z) = (e^{-c} x + a, e^{c} y + b, c + z)`. The metric is left-invariant, so
-left multiplication by any element is a Riemannian isometry. This gives an injective group
-homomorphism from `Sol` into its isometry group, and already its image acts transitively, so
-`Sol` is a homogeneous Riemannian manifold.
+{forward (full := TauCeti.Sol)}`Sol` is also the solvable Lie group
+$`\mathbb{R}^2 \rtimes \mathbb{R}` in which $`\mathbb{R}` acts on $`\mathbb{R}^2` by
+$`t \cdot (x, y) = (e^{-t} x, e^t y)`: the product is
+$`(a, b, c) * (x, y, z) = (e^{-c} x + a, e^{c} y + b, c + z)`. The metric is left-invariant, so left
+multiplication by any element is a Riemannian isometry. This gives an injective group homomorphism
+from {forward (full := TauCeti.Sol)}`Sol` into its isometry group, and already its image acts
+transitively, so {forward (full := TauCeti.Sol)}`Sol` is a homogeneous Riemannian manifold.
 
 ## Main definitions
 
-* `TauCeti.Sol`: the model geometry Sol, with the coordinate equivalence `Sol.toProd` to `ℝ³`,
-  its smooth version `Sol.toProdDiffeomorph`, and the coordinates `Sol.x`, `Sol.y`, `Sol.z`.
-* `TauCeti.Sol.instGroup`: the group structure of `Sol`; multiplication and inversion are
-  analytic, so `Sol` is a real-analytic Lie group (`LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) ω Sol`) and a
-  topological group.
-* `TauCeti.Sol.riemannianMetric`: the analytic metric `e^{2z} dx² + e^{-2z} dy² + dz²`, which is
-  the `RiemannianBundle` instance of `Sol`.
-* `TauCeti.Sol.toIsom`: left multiplication, as a homomorphism from `Sol` to its isometry group.
+* {forward}`TauCeti.Sol`: the model geometry Sol, with the coordinate equivalence
+  {forward (full := TauCeti.Sol.toProd)}`Sol.toProd` to $`\mathbb{R}^3`, its smooth version
+  {forward (full := TauCeti.Sol.toProdDiffeomorph)}`Sol.toProdDiffeomorph`, and the coordinates
+  {forward (full := TauCeti.Sol.x)}`Sol.x`, {forward (full := TauCeti.Sol.y)}`Sol.y`,
+  {forward (full := TauCeti.Sol.z)}`Sol.z`.
+* {forward}`TauCeti.Sol.instGroup`: the group structure of {forward (full := TauCeti.Sol)}`Sol`;
+  multiplication and inversion are analytic, so {forward (full := TauCeti.Sol)}`Sol` is a
+  real-analytic Lie group
+  ({forward_lean (ns := TauCeti)}`LieGroup (modelWithCornersSelf ℝ (ℝ × ℝ × ℝ)) (⊤ : WithTop ℕ∞) Sol`)
+  and a topological group.
+* {forward}`TauCeti.Sol.riemannianMetric`: the analytic metric $`e^{2z} dx^2 + e^{-2z} dy^2 + dz^2`,
+  which is the {name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance of
+  {forward (full := TauCeti.Sol)}`Sol`.
+* {forward}`TauCeti.Sol.toIsom`: left multiplication, as a homomorphism from
+  {forward (full := TauCeti.Sol)}`Sol` to its isometry group.
 
 ## Main results
 
-* `TauCeti.Sol.inner_def`: the inner product of two tangent vectors at a point of height `z` is
-  `e^{2z} v₁ w₁ + e^{-2z} v₂ w₂ + v₃ w₃`.
-* `TauCeti.Sol.toIsom_injective`: distinct elements of `Sol` give distinct isometries.
-* `TauCeti.Sol.isPretransitive_isom`: the isometry group of `Sol` acts transitively on it.
+* {forward}`TauCeti.Sol.inner_def`: the inner product of two tangent vectors at a point of height
+  {forward (full := TauCeti.Sol.z)}`z` is $`e^{2z} v_1 w_1 + e^{-2z} v_2 w_2 + v_3 w_3`.
+* {forward}`TauCeti.Sol.toIsom_injective`: distinct elements of {forward (full := TauCeti.Sol)}`Sol`
+  give distinct isometries.
+* {forward}`TauCeti.Sol.isPretransitive_isom`: the isometry group of
+  {forward (full := TauCeti.Sol)}`Sol` acts transitively on it.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton (1997), §3.8
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton (1997), §3.8
   (the eight model geometries).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983) 401–487,
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983) 401–487,
   Section 4, pp. 470–472 (the geometry Sol and its metric).
 -/
 
@@ -61,14 +74,15 @@ noncomputable section
 
 namespace TauCeti
 
-/-- Thurston's model geometry Sol: the space `ℝ³`, with coordinates `(x, y, z)`, carrying the
-left-invariant Riemannian metric `e^{2z} dx² + e^{-2z} dy² + dz²` of the solvable Lie group
-`ℝ² ⋊ ℝ`. -/
+/-- Thurston's model geometry Sol: the space $`\mathbb{R}^3`, with coordinates $`(x, y, z)`,
+carrying the left-invariant Riemannian metric $`e^{2z} dx^2 + e^{-2z} dy^2 + dz^2` of the solvable
+Lie group $`\mathbb{R}^2 \rtimes \mathbb{R}`. -/
 def Sol : Type := ℝ × ℝ × ℝ
 
 namespace Sol
 
-/-- The coordinates `(x, y, z)` of a point of `Sol`, as an equivalence with `ℝ³`. -/
+/-- The coordinates $`(x, y, z)` of a point of {name}`Sol`, as an equivalence with $`\mathbb{R}^3`.
+-/
 def toProd : Sol ≃ ℝ × ℝ × ℝ := Equiv.refl _
 
 /- `Sol` is a type synonym for `ℝ × ℝ × ℝ`, so that it can carry its own group structure and
@@ -90,16 +104,16 @@ instance : LocallyCompactSpace Sol := inferInstanceAs (LocallyCompactSpace (ℝ 
 
 instance : SecondCountableTopology Sol := inferInstanceAs (SecondCountableTopology (ℝ × ℝ × ℝ))
 
-/-- The point of `Sol` with coordinates `(x, y, z)`. -/
+/-- The point of {name}`Sol` with coordinates $`(x, y, z)`. -/
 def mk (x y z : ℝ) : Sol := toProd.symm (x, y, z)
 
-/-- The first coordinate of a point of `Sol`. -/
+/-- The first coordinate of a point of {name}`Sol`. -/
 def x (p : Sol) : ℝ := (toProd p).1
 
-/-- The second coordinate of a point of `Sol`. -/
+/-- The second coordinate of a point of {name}`Sol`. -/
 def y (p : Sol) : ℝ := (toProd p).2.1
 
-/-- The third coordinate, or height, of a point of `Sol`. -/
+/-- The third coordinate, or height, of a point of {name}`Sol`. -/
 def z (p : Sol) : ℝ := (toProd p).2.2
 
 @[simp] theorem x_mk (a b c : ℝ) : (mk a b c).x = a := (rfl)
@@ -122,7 +136,7 @@ def z (p : Sol) : ℝ := (toProd p).2.2
 
 @[simp] theorem snd_snd_toProd (p : Sol) : (toProd p).2.2 = p.z := (rfl)
 
-/-- A point of `Sol` is determined by its coordinates. -/
+/-- A point of {name}`Sol` is determined by its coordinates. -/
 @[ext]
 theorem ext {p q : Sol} (hx : p.x = q.x) (hy : p.y = q.y) (hz : p.z = q.z) : p = q :=
   toProd.injective (Prod.ext hx (Prod.ext hy hz))
@@ -133,11 +147,11 @@ theorem mk_x_y_z (p : Sol) : mk p.x p.y p.z = p := (rfl)
 /- `Sol` carries the charts of `ℝ × ℝ × ℝ` and `toProd` is the identity map of the type synonym,
 so the global coordinates and their inverse are smooth to every order, analyticity included. -/
 
-/-- The global coordinates of `Sol` are `C^n` for every `n`, analyticity included. -/
+/-- The global coordinates of {name}`Sol` are $`C^n` for every {lean}`n`, analyticity included. -/
 theorem contMDiff_toProd {n : ℕ∞ω} : ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) n toProd :=
   contMDiff_id
 
-/-- The inverse of the global coordinates of `Sol` is `C^n` for every `n`, analyticity
+/-- The inverse of the global coordinates of {name}`Sol` is $`C^n` for every {lean}`n`, analyticity
 included. -/
 theorem contMDiff_toProd_symm {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) n toProd.symm :=
@@ -192,8 +206,8 @@ theorem tangentSpaceCastModel_mfderiv_of_eq_linear (Ψ : Sol → Sol)
 
 /-! ### The group structure -/
 
-/-- The product `(a, b, c) * (x, y, z) = (e^{-c} x + a, e^{c} y + b, c + z)` of the semidirect
-product `ℝ² ⋊ ℝ`. -/
+/-- The product $`(a, b, c) * (x, y, z) = (e^{-c} x + a, e^{c} y + b, c + z)` of the semidirect
+product $`\mathbb{R}^2 \rtimes \mathbb{R}`. -/
 instance : Mul Sol := ⟨fun p q ↦ mk (exp (-p.z) * q.x + p.x) (exp p.z * q.y + p.y) (p.z + q.z)⟩
 
 instance : One Sol := ⟨mk 0 0 0⟩
@@ -218,8 +232,8 @@ instance : Inv Sol := ⟨fun p ↦ mk (-(exp p.z * p.x)) (-(exp (-p.z) * p.y)) (
 
 @[simp] theorem z_inv (p : Sol) : p⁻¹.z = -p.z := (rfl)
 
-/-- `Sol` is a group: the semidirect product `ℝ² ⋊ ℝ` in which `t ∈ ℝ` acts on `ℝ²` by
-`(x, y) ↦ (e^{-t} x, e^{t} y)`. -/
+/-- {name}`Sol` is a group: the semidirect product $`\mathbb{R}^2 \rtimes \mathbb{R}` in which
+$`t \in \mathbb{R}` acts on $`\mathbb{R}^2` by $`(x, y) \mapsto (e^{-t} x, e^t y)`. -/
 instance instGroup : Group Sol where
   mul_assoc p q r := by
     ext <;> simp [exp_add] <;> ring
@@ -230,8 +244,8 @@ instance instGroup : Group Sol where
 
 /-! ### The Lie group structure -/
 
-/-- `Sol` is a real-analytic Lie group: in the global coordinates, multiplication and inversion
-are given by analytic formulas. -/
+/-- {name}`Sol` is a real-analytic Lie group: in the global coordinates, multiplication and
+inversion are given by analytic formulas. -/
 instance : LieGroup 𝓘(ℝ, ℝ × ℝ × ℝ) ω Sol where
   contMDiff_mul := by
     have hmul : (fun p : Sol × Sol ↦ p.1 * p.2) =
@@ -258,18 +272,18 @@ instance : IsTopologicalGroup Sol := topologicalGroup_of_lieGroup 𝓘(ℝ, ℝ 
 
 /-! ### The metric -/
 
-/-- The coordinate functional `x`. -/
+/-- The coordinate functional {name}`x`. -/
 private def xL : (ℝ × ℝ × ℝ) →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ (ℝ × ℝ)
 
-/-- The coordinate functional `y`. -/
+/-- The coordinate functional {name}`y`. -/
 private def yL : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
 
-/-- The coordinate functional `z`. -/
+/-- The coordinate functional {name}`z`. -/
 private def zL : (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   (ContinuousLinearMap.snd ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ))
 
-/-- The bilinear form `e^{2t} dx² + e^{-2t} dy² + dz²` on `ℝ³`. -/
+/-- The bilinear form $`e^{2t} dx^2 + e^{-2t} dy^2 + dz^2` on $`\mathbb{R}^3`. -/
 private def form (t : ℝ) : (ℝ × ℝ × ℝ) →L[ℝ] (ℝ × ℝ × ℝ) →L[ℝ] ℝ :=
   (exp (2 * t) • xL).smulRight xL + (exp (-2 * t) • yL).smulRight yL + zL.smulRight zL
 
@@ -299,17 +313,18 @@ private theorem isCoercive_form (t : ℝ) : IsCoercive (form t) := by
           mul_le_mul_of_nonneg_right h₂ (mul_self_nonneg v.2.1),
           mul_le_mul_of_nonneg_right h₃ (mul_self_nonneg v.2.2)]
 
-/-- The analytic Riemannian metric `e^{2z} dx² + e^{-2z} dy² + dz²` of `Sol`: the metric
-`coerciveRiemannianMetric` of `ℝ × ℝ × ℝ` for this field of bilinear forms, read on the type
-synonym `Sol`. -/
+/-- The analytic Riemannian metric $`e^{2z} dx^2 + e^{-2z} dy^2 + dz^2` of {name}`Sol`: the metric
+{name}`coerciveRiemannianMetric` of $`\mathbb{R} \times \mathbb{R} \times \mathbb{R}` for this field
+of bilinear forms, read on the type synonym {name}`Sol`. -/
 def riemannianMetric :
     ContMDiffRiemannianMetric 𝓘(ℝ, ℝ × ℝ × ℝ) ω (ℝ × ℝ × ℝ)
       (fun p : Sol ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   coerciveRiemannianMetric (fun r : ℝ × ℝ × ℝ ↦ form r.2.2) contDiff_form
     (fun r v w ↦ by rw [form_apply, form_apply]; ring) fun r ↦ isCoercive_form r.2.2
 
-/-- The metric of `Sol` at `p` is `e^{2z} v₁ w₁ + e^{-2z} v₂ w₂ + v₃ w₃`, where `z` is the height
-of `p` and the tangent vectors are read in the model space `ℝ³`. -/
+/-- The metric of {name}`Sol` at {lean}`p` is $`e^{2z} v_1 w_1 + e^{-2z} v_2 w_2 + v_3 w_3`, where
+{name}`z` is the height of {lean}`p` and the tangent vectors are read in the model space
+$`\mathbb{R}^3`. -/
 @[simp]
 theorem riemannianMetric_inner (p : Sol) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
     riemannianMetric.inner p v w =
@@ -321,22 +336,23 @@ theorem riemannianMetric_inner (p : Sol) (v w : TangentSpace 𝓘(ℝ, ℝ × �
           (tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) p w).2.2 :=
   (coerciveRiemannianMetric_inner _ _ _ _ (toProd p) v w).trans (form_apply _ _ _)
 
-/-- `Sol` carries the metric `e^{2z} dx² + e^{-2z} dy² + dz²`. -/
+/-- {name}`Sol` carries the metric $`e^{2z} dx^2 + e^{-2z} dy^2 + dz^2`. -/
 instance : RiemannianBundle (fun p : Sol ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   ⟨riemannianMetric.toRiemannianMetric⟩
 
-/-- The metric of `Sol` is analytic. -/
+/-- The metric of {name}`Sol` is analytic. -/
 instance : IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ × ℝ × ℝ) ω (ℝ × ℝ × ℝ)
     (fun p : Sol ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   Bundle.instIsContMDiffRiemannianBundle riemannianMetric
 
-/-- The metric of `Sol` is continuous, as the Riemannian volume construction requires. -/
+/-- The metric of {name}`Sol` is continuous, as the Riemannian volume construction requires. -/
 instance : IsContinuousRiemannianBundle (ℝ × ℝ × ℝ)
     (fun p : Sol ↦ TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
   Bundle.instIsContinuousRiemannianBundle riemannianMetric.toContinuousRiemannianMetric
 
-/-- The inner product of two tangent vectors `v`, `w` at a point `p` of `Sol` is
-`e^{2z} v₁ w₁ + e^{-2z} v₂ w₂ + v₃ w₃`, where `z` is the height of `p`. -/
+/-- The inner product of two tangent vectors {lean}`v`, {lean}`w` at a point {lean}`p` of
+{name}`Sol` is $`e^{2z} v_1 w_1 + e^{-2z} v_2 w_2 + v_3 w_3`, where {name}`z` is the height of
+{lean}`p`. -/
 @[simp]
 theorem inner_def (p : Sol) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :
     inner ℝ v w =
@@ -404,13 +420,13 @@ end Coordinates
 
 /-! ### Left multiplication is an isometry -/
 
-/-- The linear part `(v₁, v₂, v₃) ↦ (e^{-c} v₁, e^{c} v₂, v₃)` of left multiplication by a point
-`p` of height `c`. -/
+/-- The linear part $`(v_1, v_2, v_3) \mapsto (e^{-c} v_1, e^c v_2, v_3)` of left multiplication by
+a point {lean}`p` of height $`c`. -/
 private def linearPart (p : Sol) : (ℝ × ℝ × ℝ) →L[ℝ] ℝ × ℝ × ℝ :=
   (exp (-p.z) • xL).prod ((exp p.z • yL).prod zL)
 
-/-- In coordinates, left multiplication by `p` is the affine map with linear part
-`linearPart p` and translation part `p`. -/
+/-- In coordinates, left multiplication by {lean}`p` is the affine map with linear part
+{lean}`linearPart p` and translation part {lean}`p`. -/
 private theorem mul_left_eq (p : Sol) :
     (p * ·) = toProd.symm ∘ (fun r ↦ linearPart p r + toProd p) ∘ toProd := by
   funext q
@@ -424,8 +440,8 @@ private theorem hasMFDerivAt_mul_left (p q : Sol) :
   rw [mul_left_eq]
   exact ((linearPart p).hasFDerivAt.add_const (toProd p)).hasMFDerivAt
 
-/-- The differential of left multiplication by `p`, read in the model space, is
-`linearPart p`. -/
+/-- The differential of left multiplication by {lean}`p`, read in the model space, is
+{lean}`linearPart p`. -/
 private theorem tangentSpaceCastModel_mfderiv_mul_left (p q : Sol)
     (v : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q) :
     tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) (p * q)
@@ -434,7 +450,7 @@ private theorem tangentSpaceCastModel_mfderiv_mul_left (p q : Sol)
   congrArg (fun L : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q →L[ℝ] TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) (p * q) ↦
     tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) (p * q) (L v)) (hasMFDerivAt_mul_left p q).mfderiv
 
-/-- Left multiplication by `p` preserves the inner product of tangent vectors. -/
+/-- Left multiplication by {lean}`p` preserves the inner product of tangent vectors. -/
 private theorem inner_mfderiv_mul_left (p q : Sol) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) q) :
     inner ℝ (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (p * ·) q v)
         (mfderiv 𝓘(ℝ, ℝ × ℝ × ℝ) 𝓘(ℝ, ℝ × ℝ × ℝ) (p * ·) q w) =
@@ -456,7 +472,7 @@ private theorem inner_mfderiv_mul_left (p q : Sol) (v w : TangentSpace 𝓘(ℝ,
       (tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) q v).2.1 *
         (tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) q w).2.1 * h₂
 
-/-- Left multiplication by `p`, as an isometry of `Sol`. -/
+/-- Left multiplication by {lean}`p`, as an isometry of {name}`Sol`. -/
 private def mulLeft (p : Sol) : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol where
   toFun := (p * ·)
   invFun := (p⁻¹ * ·)
@@ -473,8 +489,8 @@ private def mulLeft (p : Sol) : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol where
 
 private theorem mulLeft_apply (p q : Sol) : mulLeft p q = p * q := (rfl)
 
-/-- Left multiplication, as a group homomorphism from `Sol` to its isometry group: the metric
-of `Sol` is left-invariant. -/
+/-- Left multiplication, as a group homomorphism from {name}`Sol` to its isometry group: the metric
+of {name}`Sol` is left-invariant. -/
 def toIsom : Sol →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol where
   toFun := mulLeft
   map_one' := RiemannianIsometry.ext fun q ↦ by
@@ -482,17 +498,17 @@ def toIsom : Sol →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol where
   map_mul' p p' := RiemannianIsometry.ext fun q ↦ by
     rw [RiemannianIsometry.mul_apply, mulLeft_apply, mulLeft_apply, mulLeft_apply, mul_assoc]
 
-/-- The isometry `toIsom p` is left multiplication by `p`. -/
+/-- The isometry {lean}`toIsom p` is left multiplication by {lean}`p`. -/
 @[simp]
 theorem toIsom_apply (p q : Sol) : toIsom p q = p * q := (rfl)
 
-/-- Distinct elements of `Sol` act by distinct isometries. -/
+/-- Distinct elements of {name}`Sol` act by distinct isometries. -/
 theorem toIsom_injective : Function.Injective toIsom := fun p p' h ↦ by
   simpa using DFunLike.congr_fun h 1
 
-/-- The isometry group of `Sol` acts transitively: `Sol` is a homogeneous Riemannian manifold.
-This is transferred along `toIsom` from the transitive action of `Sol` on itself by left
-multiplication. -/
+/-- The isometry group of {name}`Sol` acts transitively: {name}`Sol` is a homogeneous Riemannian
+manifold. This is transferred along {name}`toIsom` from the transitive action of {name}`Sol` on
+itself by left multiplication. -/
 instance isPretransitive_isom : MulAction.IsPretransitive (Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol) Sol :=
   .of_smul_eq toIsom fun {_ _} ↦ by rw [RiemannianIsometry.smul_def, toIsom_apply, smul_eq_mul]
 

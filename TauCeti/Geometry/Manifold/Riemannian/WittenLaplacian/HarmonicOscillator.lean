@@ -13,67 +13,73 @@ import TauCeti.Analysis.InnerProductSpace.Euclidean.Basis
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.InnerProductSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic-oscillator model of the Witten Laplacian of a Euclidean space
 
-Let `V` be a finite-dimensional real inner product space of dimension `n`, regarded as a
-manifold with its standard Riemannian metric and the constant orientation of an orientation `o`
-of `V`, and let `b = (eᵢ)` be an orthonormal basis of `V`, indexed by a finite linearly ordered
-type `ι`. A form `α` on `V` has the coordinate form
+Let $`V` be a finite-dimensional real inner product space of dimension $`n`, regarded as a
+manifold with its standard Riemannian metric and the constant orientation of an orientation $`o`
+of $`V`, and let $`b = (e_i)` be an orthonormal basis of $`V`, indexed by a finite linearly ordered
+type $`\iota`. A form $`\alpha` on $`V` has the coordinate form
 
-`φ(y) = b.alternatingFormCoeffs k (α (∑ᵢ yᵢ eᵢ))`
+$`\varphi(y) = \operatorname{alternatingFormCoeffs}_b(k, \alpha(\textstyle\sum_i y_i e_i))`
 
-on `ℝ^ι`, and a function `f` on `V` the coordinate function `f (∑ᵢ yᵢ eᵢ)`. This file reads the
-Witten Laplacian `Δ_t` of `V` (`TauCeti.wittenLaplacian`) and the `L²` pairing of forms on `V`
-in these coordinates:
+on $`\mathbb{R}^{\iota}`, and a function $`f` on $`V` the coordinate function $`f(\sum_i y_i e_i)`.
+This file reads the Witten Laplacian $`\Delta_t` of $`V` ({name}`TauCeti.wittenLaplacian`) and the
+$`L^2` pairing of forms on $`V` in these coordinates:
 
-* in every degree, the coordinate form of `Δ_t α` is the coordinate Witten Laplacian
-  `TauCeti.euclideanWittenLaplacian` of the coordinate form of `α`
-  (`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_model`);
-* the `L²` pairing `∫_V ⟨β, α⟩ vol` of a form `β` with a compactly supported form `α` is the
-  integral over `ℝ^ι` of the standard pairing of their coordinate forms
-  (`OrthonormalBasis.integralTopForm_alternatingFormInner_model_eq_integral`), since the linear
-  coordinates of an orthonormal basis carry the volume of `V` to Lebesgue measure;
-* hence the quadratic form `∫_V ⟨Δ_t α, α⟩ vol` is that of the coordinate Witten Laplacian
-  (`OrthonormalBasis.integralTopForm_inner_wittenLaplacian_model_eq_integral`).
+* in every degree, the coordinate form of $`\Delta_t \alpha` is the coordinate Witten Laplacian
+  {name}`TauCeti.euclideanWittenLaplacian` of the coordinate form of $`\alpha`
+  ({forward}`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_model`);
+* the $`L^2` pairing $`\int_V \langle\beta, \alpha\rangle \operatorname{vol}` of a form $`\beta`
+  with a compactly supported form $`\alpha` is the integral over $`\mathbb{R}^{\iota}` of the
+  standard pairing of their coordinate forms
+  ({forward}`OrthonormalBasis.integralTopForm_alternatingFormInner_model_eq_integral`), since the
+  linear coordinates of an orthonormal basis carry the volume of $`V` to Lebesgue measure;
+* hence the quadratic form $`\int_V \langle\Delta_t \alpha, \alpha\rangle \operatorname{vol}` is
+  that of the coordinate Witten Laplacian
+  ({forward}`OrthonormalBasis.integralTopForm_inner_wittenLaplacian_model_eq_integral`).
 
 Through these identities the harmonic-oscillator estimates of
-`TauCeti.Analysis.Calculus.WittenLaplacian.Gap` hold for the Witten Laplacian of `V`. Let `f` be,
-near every point where a compactly supported form `α` does not vanish, the quadratic model
-`f₀ + ∑ᵢ aᵢ ⟨eᵢ, x - p⟩² / 2` centred at `p`, with every `|aᵢ| ≥ c`, whose Morse index at `p` is
-the number of negative `aᵢ`. For `t ≥ 0`:
+{module}`TauCeti.Analysis.Calculus.WittenLaplacian.Gap` hold for the Witten Laplacian of $`V`. Let
+$`f` be, near every point where a compactly supported form $`\alpha` does not vanish, the quadratic
+model $`f_0 + \sum_i a_i \langle e_i, x - p\rangle^2 / 2` centred at $`p`, with every
+$`|a_i| \ge c`, whose Morse index at $`p` is the number of negative $`a_i`. For $`t \ge 0`:
 
-* if the degree of `α` is not the Morse index, then `2 t c ∫_V |α|² vol ≤ ∫_V ⟨Δ_t α, α⟩ vol`
-  (`OrthonormalBasis.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model`);
-* in every degree, the same bound holds when `α` is orthogonal to the Gaussian ground state of the
-  model in the degree of the Morse index (the variant `..._of_orthogonal` of the previous
+* if the degree of $`\alpha` is not the Morse index, then
+  $`2 t c \int_V |\alpha|^2 \operatorname{vol} \le \int_V \langle \Delta_t \alpha, \alpha\rangle \operatorname{vol}`
+  ({forward}`OrthonormalBasis.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model`);
+* in every degree, the same bound holds when $`\alpha` is orthogonal to the Gaussian ground state of
+  the model in the degree of the Morse index (the variant {name}`OrthonormalBasis` of the previous
   theorem).
 
-This is the local model of Witten's proof of the Morse inequalities near a critical point at
-which the metric is Euclidean. There the quadratic form of the Witten Laplacian of a Riemannian
-manifold is split along a partition of unity by the IMS formula
-(`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`), and a piece supported in an
-isometric chart has the quadratic form of its pullback
-(`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback`); on `V`
-the bounds above estimate it.
+This is the local model of Witten's proof of the Morse inequalities near a critical point at which
+the metric is Euclidean. There the quadratic form of the Witten Laplacian of a Riemannian manifold
+is split along a partition of unity by the IMS formula
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Localization")}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`),
+and a piece supported in an isometric chart has the quadratic form of its pullback
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Isometry")}`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback`);
+on $`V` the bounds above estimate it.
 
 ## Main results
 
-* `OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_model`: the Witten Laplacian
-  of `V` in coordinates, in every degree.
-* `OrthonormalBasis.integralTopForm_alternatingFormInner_model_eq_integral`,
-  `OrthonormalBasis.integralTopForm_inner_wittenLaplacian_model_eq_integral`: the `L²` pairing and
-  the quadratic form of the Witten Laplacian in coordinates.
-* `OrthonormalBasis.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model`
-  and its variant `..._of_orthogonal`: the harmonic-oscillator gap.
+* {forward}`OrthonormalBasis.euclideanWittenLaplacian_alternatingFormCoeffs_model`: the Witten
+  Laplacian of $`V` in coordinates, in every degree.
+* {forward}`OrthonormalBasis.integralTopForm_alternatingFormInner_model_eq_integral`,
+  {forward}`OrthonormalBasis.integralTopForm_inner_wittenLaplacian_model_eq_integral`: the $`L^2`
+  pairing and the quadratic form of the Witten Laplacian in coordinates.
+* {forward}`OrthonormalBasis.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model`
+  and its variant {name}`OrthonormalBasis`: the harmonic-oscillator gap.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11.
 -/
 
@@ -94,10 +100,11 @@ open TauCeti
 variable {ι : Type*} [Fintype ι] [LinearOrder ι] (b : OrthonormalBasis ι ℝ V)
   (o : _root_.Orientation ℝ V (Fin n))
 
-/-- **The Witten Laplacian of a Euclidean space in coordinates**, in every degree: the coordinate
-Witten Laplacian `TauCeti.euclideanWittenLaplacian` of the coordinate form of `α`, for the
-coordinate function of `f`, is the coordinate form of the Witten Laplacian `Δ_t α` of `V`, for the
-constant orientation `o` and the standard Riemannian metric. -/
+/-- *The Witten Laplacian of a Euclidean space in coordinates*, in every degree: the coordinate
+Witten Laplacian {name}`TauCeti.euclideanWittenLaplacian` of the coordinate form of {lean}`α`, for
+the coordinate function of {lean}`f`, is the coordinate form of the Witten Laplacian
+$`\Delta_t \alpha` of {lean}`V`, for the constant orientation {lean}`o` and the standard Riemannian
+metric. -/
 theorem euclideanWittenLaplacian_alternatingFormCoeffs_model
     (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ) (hkl : k + l = n) (α : SmoothForm 𝓘(ℝ, V) V ℝ k)
     (y : ι → ℝ) :
@@ -123,10 +130,11 @@ theorem euclideanWittenLaplacian_alternatingFormCoeffs_model
   · rw [wittenLaplacian_model_add_one_add_one_apply o f t hkl α]
     exact b.euclideanWittenLaplacian_alternatingFormCoeffs o (by omega) (by omega) f t α.val y
 
-/-- **The `L²` pairing of forms on a Euclidean space in coordinates.** For a smooth form `β` and a
-compactly supported smooth form `α` on `V`, the integral `∫_V ⟨β, α⟩ vol`, for the constant
-orientation `o` and the standard Riemannian metric, is the integral over `ℝ^ι` of the standard
-pairing of the coordinate forms of `β` and `α`. -/
+/-- *The $`L^2` pairing of forms on a Euclidean space in coordinates.* For a smooth form {lean}`β`
+and a compactly supported smooth form {lean}`α` on {lean}`V`, the integral
+$`\int_V \langle\beta, \alpha\rangle \operatorname{vol}`, for the constant orientation {lean}`o` and
+the standard Riemannian metric, is the integral over $`\mathbb{R}^{\iota}` of the standard pairing
+of the coordinate forms of {lean}`β` and {lean}`α`. -/
 theorem integralTopForm_alternatingFormInner_model_eq_integral
     {α β : SmoothForm 𝓘(ℝ, V) V ℝ k} (hα : α ∈ compactlySupportedForms 𝓘(ℝ, V) V k) :
     integralTopForm (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
@@ -157,10 +165,12 @@ theorem integralTopForm_alternatingFormInner_model_eq_integral
   simp only [g, alternatingFormInner_tangentSpace_model]
   exact (b.sum_alternatingFormCoeffs_mul _ _).symm
 
-/-- **The quadratic form of the Witten Laplacian of a Euclidean space in coordinates.** For a
-compactly supported smooth form `α` on `V`, the integral `∫_V ⟨Δ_t α, α⟩ vol`, for the constant
-orientation `o` and the standard Riemannian metric, is the integral over `ℝ^ι` of the standard
-pairing of the coordinate Witten Laplacian of the coordinate form `φ` of `α` with `φ`. -/
+/-- *The quadratic form of the Witten Laplacian of a Euclidean space in coordinates.* For a
+compactly supported smooth form {lean}`α` on {lean}`V`, the integral
+$`\int_V \langle\Delta_t \alpha, \alpha\rangle \operatorname{vol}`, for the constant orientation
+{lean}`o` and the standard Riemannian metric, is the integral over $`\mathbb{R}^{\iota}` of the
+standard pairing of the coordinate Witten Laplacian of the coordinate form $`\varphi` of {lean}`α`
+with $`\varphi`. -/
 theorem integralTopForm_inner_wittenLaplacian_model_eq_integral
     (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ) (hkl : k + l = n)
     {α : SmoothForm 𝓘(ℝ, V) V ℝ k} (hα : α ∈ compactlySupportedForms 𝓘(ℝ, V) V k) :
@@ -180,14 +190,14 @@ theorem integralTopForm_inner_wittenLaplacian_model_eq_integral
 
 /-! ### The harmonic-oscillator gap -/
 
-/-- The coordinate form of a smooth form on `V` is smooth. -/
+/-- The coordinate form of a smooth form on {lean}`V` is smooth. -/
 private theorem contDiff_alternatingFormCoeffs_comp (α : SmoothForm 𝓘(ℝ, V) V ℝ k) :
     ContDiff ℝ 2 fun z ↦ b.alternatingFormCoeffs k (α.val (b.toBasis.equivFunL.symm z)) :=
   (LinearMap.toContinuousLinearMap (b.alternatingFormCoeffs k)).contDiff.comp
     (((isSmoothForm_modelSpace_iff.1 α.isSmoothForm).of_le (by simp)).comp
       b.toBasis.equivFunL.symm.contDiff)
 
-/-- The coordinate form of a compactly supported form on `V` is compactly supported. -/
+/-- The coordinate form of a compactly supported form on {lean}`V` is compactly supported. -/
 private theorem hasCompactSupport_alternatingFormCoeffs_comp {α : SmoothForm 𝓘(ℝ, V) V ℝ k}
     (hα : α ∈ compactlySupportedForms 𝓘(ℝ, V) V k) :
     HasCompactSupport fun z ↦ b.alternatingFormCoeffs k (α.val (b.toBasis.equivFunL.symm z)) :=
@@ -195,9 +205,9 @@ private theorem hasCompactSupport_alternatingFormCoeffs_comp {α : SmoothForm �
     ((mem_compactlySupportedForms 𝓘(ℝ, V)).1 hα) (map_zero _)).comp_homeomorph
       b.toBasis.equivFunL.symm.toHomeomorph
 
-/-- If `f` is the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, x - p⟩² / 2` near every point where `α` does
-not vanish, then its coordinate function is the translated diagonal model near every point where
-the coordinate form of `α` does not vanish. -/
+/-- If {lean}`f` is the quadratic model $`f_0 + \sum_i a_i \langle e_i, x - p\rangle^2 / 2` near
+every point where {lean}`α` does not vanish, then its coordinate function is the translated diagonal
+model near every point where the coordinate form of {lean}`α` does not vanish. -/
 private theorem eventuallyEq_diagonalQuadratic_comp {f : V → ℝ} {α : SmoothForm 𝓘(ℝ, V) V ℝ k}
     {a : ι → ℝ} {p : V} {f₀ : ℝ}
     (hf : ∀ x, α.val x ≠ 0 →
@@ -211,12 +221,15 @@ private theorem eventuallyEq_diagonalQuadratic_comp {f : V → ℝ} {α : Smooth
   simp only [Function.comp_apply] at hz
   rw [hz, map_sub, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The harmonic-oscillator gap of the Witten Laplacian of a Euclidean space.** Let `α` be a
-compactly supported smooth `k`-form on `V` such that, near every point where `α` does not vanish,
-`f` is the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, x - p⟩² / 2` in the orthonormal basis `(eᵢ)`, with
-`c ≤ |aᵢ|` for every `i`. If `k` is not the Morse index `#{i | aᵢ < 0}` of the model and `t ≥ 0`,
-then `2 t c ∫_V |α|² vol ≤ ∫_V ⟨Δ_t α, α⟩ vol`, for the Witten Laplacian `Δ_t` of `V` with the
-constant orientation `o` and the standard Riemannian metric. -/
+/-- *The harmonic-oscillator gap of the Witten Laplacian of a Euclidean space.* Let {lean}`α` be a
+compactly supported smooth {lean}`k`-form on {lean}`V` such that, near every point where {lean}`α`
+does not vanish, {lean}`f` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, x - p\rangle^2 / 2` in the orthonormal basis $`(e_i)`, with
+$`c \le |a_i|` for every $`i`. If {lean}`k` is not the Morse index $`\#\{i \mid a_i < 0\}` of the
+model and $`t \ge 0`, then
+$`2 t c \int_V |\alpha|^2 \operatorname{vol} \le \int_V \langle \Delta_t \alpha, \alpha\rangle \operatorname{vol}`,
+for the Witten Laplacian $`\Delta_t` of {lean}`V` with the constant orientation {lean}`o` and the
+standard Riemannian metric. -/
 theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model
     {f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯} {a : ι → ℝ} {p : V}
     {f₀ t c : ℝ} (ht : 0 ≤ t) (hc : ∀ i, c ≤ |a i|) (hkl : k + l = n)
@@ -251,14 +264,17 @@ theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_mod
     ((pow_eq_zero_iff two_ne_zero).2 (b.alternatingFormCoeffs_apply_of_card_ne _ hk))).trans
       (Finset.sum_congr rfl fun s _ ↦ sq _)).symm
 
-/-- **The harmonic-oscillator gap above the ground state, for the Witten Laplacian of a Euclidean
-space.** Let `α` be a compactly supported smooth form on `V` such that, near every point where `α`
-does not vanish, `f` is the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, x - p⟩² / 2` in the orthonormal basis
-`(eᵢ)`, with `c ≤ |aᵢ|` for every `i`. If `t ≥ 0` and the coordinate form of `α` is orthogonal to
-the Gaussian ground state `Ψ_{0,s₀}` of the model (`TauCeti.diagonalQuadraticWittenEigenform`),
-centred at `p`, in the degree `s₀ = {i | aᵢ < 0}` of its Morse index, then
-`2 t c ∫_V |α|² vol ≤ ∫_V ⟨Δ_t α, α⟩ vol`, for the Witten Laplacian `Δ_t` of `V` with the
-constant orientation `o` and the standard Riemannian metric. -/
+/-- *The harmonic-oscillator gap above the ground state, for the Witten Laplacian of a Euclidean
+space.* Let {lean}`α` be a compactly supported smooth form on {lean}`V` such that, near every point
+where {lean}`α` does not vanish, {lean}`f` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, x - p\rangle^2 / 2` in the orthonormal basis $`(e_i)`, with
+$`c \le |a_i|` for every $`i`. If $`t \ge 0` and the coordinate form of {lean}`α` is orthogonal to
+the Gaussian ground state $`\Psi_{0,s_0}` of the model
+({name}`TauCeti.diagonalQuadraticWittenEigenform`), centred at {lean}`p`, in the degree
+{forward_lean}`s₀ = {i | aᵢ < 0}` of its Morse index, then
+$`2 t c \int_V |\alpha|^2 \operatorname{vol} \le \int_V \langle \Delta_t \alpha, \alpha\rangle \operatorname{vol}`,
+for the Witten Laplacian $`\Delta_t` of {lean}`V` with the constant orientation {lean}`o` and the
+standard Riemannian metric. -/
 theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model_of_orthogonal
     [MeasurableSpace V] [BorelSpace V] {f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯} {a : ι → ℝ} {p : V}
     {f₀ t c : ℝ} (ht : 0 ≤ t) (hc : ∀ i, c ≤ |a i|) (hkl : k + l = n)

@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
 public import TauCeti.Analysis.InnerProductSpace.PartialIsometry
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian submersions and horizontal lifts
@@ -20,13 +23,14 @@ orthogonal complement of its kernel. Surjectivity of the map itself is not requi
 space is the native kernel of the differential, and the horizontal space is its orthogonal
 complement, for the given Riemannian metric.
 
-The adjoint of the differential is the canonical isometric horizontal lift. Its composite with
-the differential is exactly the native orthogonal projection onto the horizontal space; the
-complementary projection is the vertical one. Thus the differential decreases norms, with
-equality exactly on horizontal vectors, and horizontal lifting and the differential on horizontal
-families preserve Gram matrices, linear independence, and orthonormality. Horizontal lifts of an
-orthonormal basis of the base tangent space, followed by an orthonormal basis of the vertical
-space, form an orthonormal basis of `T_x M` (`IsRiemannianSubmersion.horizontalVerticalBasis`).
+The adjoint of the differential is the canonical isometric horizontal lift. Its composite with the
+differential is exactly the native orthogonal projection onto the horizontal space; the
+complementary projection is the vertical one. Thus the differential decreases norms, with equality
+exactly on horizontal vectors, and horizontal lifting and the differential on horizontal families
+preserve Gram matrices, linear independence, and orthonormality. Horizontal lifts of an orthonormal
+basis of the base tangent space, followed by an orthonormal basis of the vertical space, form an
+orthonormal basis of $`T_x M`
+({forward (full := TauCeti.IsRiemannianSubmersion.horizontalVerticalBasis)}`IsRiemannianSubmersion.horizontalVerticalBasis`).
 The gradient of a pulled-back function is the horizontal lift of its gradient, so it has the same
 length. Product projections give submersions with arbitrary-dimensional fibres.
 
@@ -35,9 +39,9 @@ horizontal distribution or construct horizontal lifts of curves.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, §1.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (Riemannian submersions).
 -/
 
@@ -99,12 +103,14 @@ def horizontalLift (x : M) : TangentSpace J (f x) →ₗᵢ[ℝ] TangentSpace I 
 theorem horizontalLift_apply (x : M) (v : TangentSpace J (f x)) :
     h.horizontalLift x v = (mfderiv I J f x).adjoint v := (rfl)
 
-/-- The horizontal lift of a base vector `u` pairs with `w` as `u` pairs with `df_x w`. -/
+/-- The horizontal lift of a base vector {lean}`u` pairs with {lean}`w` as {lean}`u` pairs with
+$`df_x w`. -/
 theorem inner_horizontalLift_left (x : M) (u : TangentSpace J (f x)) (w : TangentSpace I x) :
     ⟪h.horizontalLift x u, w⟫_ℝ = ⟪u, mfderiv I J f x w⟫_ℝ := by
   rw [h.horizontalLift_apply, ContinuousLinearMap.adjoint_inner_left]
 
-/-- A tangent vector `w` pairs with the horizontal lift of `u` as `df_x w` pairs with `u`. -/
+/-- A tangent vector {lean}`w` pairs with the horizontal lift of {lean}`u` as $`df_x w` pairs with
+{lean}`u`. -/
 theorem inner_horizontalLift_right (x : M) (u : TangentSpace J (f x)) (w : TangentSpace I x) :
     ⟪w, h.horizontalLift x u⟫_ℝ = ⟪mfderiv I J f x w, u⟫_ℝ := by
   rw [h.horizontalLift_apply, ContinuousLinearMap.adjoint_inner_right]
@@ -197,7 +203,7 @@ theorem gram_horizontalLift (x : M) {ι : Type*} (u : ι → TangentSpace J (f x
   ext i j
   exact (h.horizontalLift x).inner_map_map (u i) (u j)
 
-/-- On a family of horizontal vectors, `mfderiv` preserves the Gram matrix. -/
+/-- On a family of horizontal vectors, {name}`mfderiv` preserves the Gram matrix. -/
 theorem gram_mfderiv_of_mem {x : M} {ι : Type*} {u : ι → TangentSpace I x}
     (hu : ∀ i, u i ∈ (mfderiv I J f x).kerᗮ) :
     Matrix.gram ℝ (fun i ↦ mfderiv I J f x (u i)) = Matrix.gram ℝ u := by
@@ -206,8 +212,8 @@ theorem gram_mfderiv_of_mem {x : M} {ι : Type*} {u : ι → TangentSpace I x}
   ext i
   exact h.horizontalLift_mfderiv_of_mem x (hu i)
 
-/-- A family of horizontal vectors at `x` is linearly independent if and only if its projection in
-`TangentSpace J (f x)` is linearly independent. -/
+/-- A family of horizontal vectors at {lean}`x` is linearly independent if and only if its
+projection in {lean}`TangentSpace J (f x)` is linearly independent. -/
 theorem linearIndependent_mfderiv_iff_of_mem {x : M} {ι : Type*} {u : ι → TangentSpace I x}
     (hu : ∀ i, u i ∈ (mfderiv I J f x).kerᗮ) :
     LinearIndependent ℝ (fun i ↦ mfderiv I J f x (u i)) ↔ LinearIndependent ℝ u := by
@@ -215,8 +221,8 @@ theorem linearIndependent_mfderiv_iff_of_mem {x : M} {ι : Type*} {u : ι → Ta
     ← Matrix.posDef_gram_iff_linearIndependent (𝕜 := ℝ),
     h.gram_mfderiv_of_mem hu]
 
-/-- A family of horizontal vectors at `x` is orthonormal if and only if its projection in
-`TangentSpace J (f x)` is orthonormal. -/
+/-- A family of horizontal vectors at {lean}`x` is orthonormal if and only if its projection in
+{lean}`TangentSpace J (f x)` is orthonormal. -/
 theorem orthonormal_mfderiv_iff_of_mem {x : M} {ι : Type*} {u : ι → TangentSpace I x}
     (hu : ∀ i, u i ∈ (mfderiv I J f x).kerᗮ) :
     Orthonormal ℝ (fun i ↦ mfderiv I J f x (u i)) ↔ Orthonormal ℝ u := by
@@ -231,8 +237,8 @@ section Basis
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- Horizontal lifts of an orthonormal basis of `T_(f x) N`, followed by an orthonormal basis of the
-vertical space `ker (df_x)`, form an orthonormal family. -/
+/-- Horizontal lifts of an orthonormal basis of $`T_{f x} N`, followed by an orthonormal basis of
+the vertical space $`\ker (df_x)`, form an orthonormal family. -/
 theorem orthonormal_sumElim_horizontalLift (x : M)
     (b : OrthonormalBasis ι ℝ (TangentSpace J (f x)))
     (c : OrthonormalBasis κ ℝ (mfderiv I J f x).ker) :
@@ -254,8 +260,8 @@ theorem orthonormal_sumElim_horizontalLift (x : M)
       orthonormal_iff_ite.mp c.orthonormal a a']
     simp
 
-/-- A tangent vector orthogonal to the horizontal lifts of an orthonormal basis of `T_(f x) N` and
-to an orthonormal basis of `ker (df_x)` is zero. -/
+/-- A tangent vector orthogonal to the horizontal lifts of an orthonormal basis of $`T_{f x} N` and
+to an orthonormal basis of $`\ker (df_x)` is zero. -/
 theorem eq_zero_of_forall_inner_horizontalLift_eq_zero (x : M)
     (b : OrthonormalBasis ι ℝ (TangentSpace J (f x)))
     (c : OrthonormalBasis κ ℝ (mfderiv I J f x).ker) {w : TangentSpace I x}
@@ -270,9 +276,9 @@ theorem eq_zero_of_forall_inner_horizontalLift_eq_zero (x : M)
     _ = ∑ a, ⟪c a, (⟨w, hdw⟩ : (mfderiv I J f x).ker)⟫_ℝ ^ 2 := (c.sum_sq_inner_right _).symm
     _ = 0 := Finset.sum_eq_zero fun a _ ↦ by rw [Submodule.coe_inner, hc a, sq, mul_zero]
 
-/-- The orthonormal basis of `T_x M` adapted to the splitting into horizontal and vertical spaces:
-horizontal lifts of an orthonormal basis `b` of `T_(f x) N`, followed by an orthonormal basis `c` of
-the vertical space `ker (df_x)`. -/
+/-- The orthonormal basis of $`T_x M` adapted to the splitting into horizontal and vertical spaces:
+horizontal lifts of an orthonormal basis {lean}`b` of $`T_{f x} N`, followed by an orthonormal basis
+{lean}`c` of the vertical space $`\ker (df_x)`. -/
 def horizontalVerticalBasis (x : M) (b : OrthonormalBasis ι ℝ (TangentSpace J (f x)))
     (c : OrthonormalBasis κ ℝ (mfderiv I J f x).ker) :
     OrthonormalBasis (ι ⊕ κ) ℝ (TangentSpace I x) :=
@@ -298,8 +304,8 @@ theorem horizontalVerticalBasis_inr (x : M) (b : OrthonormalBasis ι ℝ (Tangen
     h.horizontalVerticalBasis x b c (.inr a) = c a := by
   simp [horizontalVerticalBasis]
 
-/-- For a horizontal vector `w`, the squared coefficients of `w` on the horizontal lifts of an
-orthonormal basis of `T_(f x) N` add up to `‖w‖²`. -/
+/-- For a horizontal vector {lean}`w`, the squared coefficients of {lean}`w` on the horizontal lifts
+of an orthonormal basis of $`T_{f x} N` add up to $`\|w\|^2`. -/
 theorem sum_sq_inner_horizontalLift {x : M} (b : OrthonormalBasis ι ℝ (TangentSpace J (f x)))
     {w : TangentSpace I x} (hw : w ∈ (mfderiv I J f x).kerᗮ) :
     ∑ i, ⟪h.horizontalLift x (b i), w⟫_ℝ ^ 2 = ‖w‖ ^ 2 := by
@@ -383,8 +389,8 @@ end Submersion
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
 
-/-- For the first projection `Prod.fst : M × N → M` with the product Riemannian metric, the
-orthogonal projection onto `(ker df_p)ᗮ` keeps the first tangent component and zeroes the
+/-- For the first projection {lean}`Prod.fst : M × N → M` with the product Riemannian metric, the
+orthogonal projection onto $`(\ker df_p)^\perp` keeps the first tangent component and zeroes the
 second. -/
 theorem starProjection_orthogonal_ker_fst (p : M × N) (v : TangentSpace (I.prod J) p) :
     (mfderiv (I.prod J) I (@Prod.fst M N) p).kerᗮ.starProjection v =
@@ -411,8 +417,8 @@ theorem starProjection_orthogonal_ker_fst (p : M × N) (v : TangentSpace (I.prod
     ext <;> simp only [Prod.fst_add, Prod.snd_add, add_zero, zero_add]
   exact Submodule.eq_starProjection_of_mem_orthogonal' hu hw hv
 
-/-- For the first projection `Prod.fst : M × N → M` with the product Riemannian metric, the
-orthogonal projection onto `ker df_p` zeroes the first tangent component and keeps the second. -/
+/-- For the first projection {lean}`Prod.fst : M × N → M` with the product Riemannian metric, the
+orthogonal projection onto $`\ker df_p` zeroes the first tangent component and keeps the second. -/
 theorem starProjection_ker_fst (p : M × N) (v : TangentSpace (I.prod J) p) :
     (mfderiv (I.prod J) I (@Prod.fst M N) p).ker.starProjection v =
       (Manifold.tangentSpaceProdEquiv p).symm (0, (Manifold.tangentSpaceProdEquiv p v).2) := by

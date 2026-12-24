@@ -8,22 +8,24 @@ module
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+
 /-!
 # The Cartesian paraboloid graph
 
-The Cartesian graph `F(x₀,x₁)=(x₀,x₁,x₀²+x₁²)` covers the vertex where polar
-coordinates degenerate. This file works with
-`paraboloidGraph : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 3)`:
-it proves smoothness, closed embedding, and injectivity of the Fréchet derivative,
-with `EuclideanSpace.take` as the left-inverse coordinate projection.
-The pullback inner product is `⟪u,v⟫+4⟪x,u⟫⟪x,v⟫`, providing the Euclidean
-calculation for the induced Riemannian metric on the paraboloid surface.
+The Cartesian graph $`F(x_0,x_1)=(x_0,x_1,x_0^2+x_1^2)` covers the vertex where polar coordinates
+degenerate. This file works with
+$`\operatorname{paraboloidGraph} : \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(2)) \to \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(3))`:
+it proves smoothness, closed embedding, and injectivity of the Fréchet derivative, with
+{name}`EuclideanSpace.take` as the left-inverse coordinate projection. The pullback inner product is
+$`\langle u,v\rangle+4\langle x,u\rangle\langle x,v\rangle`, providing the Euclidean calculation for
+the induced Riemannian metric on the paraboloid surface.
 
 The formalization is by Yangyang Li, ported to Tau Ceti by Riccardo Brasca.
 
 ## References
 
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, Chapter 2,
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, Chapter 2,
   §§2-2, 2-4, 2-5 (regular surfaces, differentials, and the first fundamental form).
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti.Manifold
 local notation "V₂" => EuclideanSpace ℝ (Fin 2)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-/-- The global Cartesian graph of the paraboloid `z=x²+y²`. -/
+/-- The global Cartesian graph of the paraboloid $`z=x^2+y^2`. -/
 def paraboloidGraph (x : V₂) : E₃ :=
   LinearIsometry.piLpExtendByZero 2 ℝ ℝ (Fin.castLEEmb (by decide : 2 ≤ 3)) x +
     ‖x‖ ^ 2 • EuclideanSpace.basisFun (Fin 3) ℝ 2

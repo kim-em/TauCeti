@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Sheaf.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back smooth functions into an abelian Lie group
 
-Let `f : M → P` be a smooth map of manifolds and `A` an abelian Lie group. Composing with `f` sends
-a smooth function `g : U → A` on an open `U ⊆ P` to the smooth function `g ∘ f` on `f⁻¹(U)`, and
-this is a group homomorphism for the pointwise product. These homomorphisms form a morphism
-`ContMDiff.smoothSheafCommGroupHom` from Mathlib's sheaf of abelian groups
-`smoothSheafCommGroup IP I P A` to the pushforward along `f` of `smoothSheafCommGroup IM I M A`,
-and additively `ContMDiff.smoothSheafAddCommGroupHom` for `smoothSheafAddCommGroup`. This is the
-group-valued version of Mathlib's `ContMDiff.smoothSheafHom`, which pulls back the sheaf of types
-of smooth functions. It is the coefficient map of the pullback of Čech cohomology with
-coefficients in the sheaf of smooth functions to `A`.
+Let $`f : M \to P` be a smooth map of manifolds and $`A` an abelian Lie group. Composing with $`f`
+sends a smooth function $`g : U \to A` on an open $`U \subseteq P` to the smooth function
+$`g \circ f` on $`f^{-1}(U)`, and this is a group homomorphism for the pointwise product. These
+homomorphisms form a morphism {forward}`ContMDiff.smoothSheafCommGroupHom` from Mathlib's sheaf of
+abelian groups {name}`smoothSheafCommGroup` $`IP`, $`I`, $`P`, $`A` (for the model with corners
+$`IP` on $`P` and $`I` on $`A`) to the pushforward along $`f` of {name}`smoothSheafCommGroup`
+$`IM`, $`I`, $`M`, $`A`, and additively {forward}`ContMDiff.smoothSheafAddCommGroupHom` for
+{name}`smoothSheafAddCommGroup`. This is the group-valued version of Mathlib's
+{name}`ContMDiff.smoothSheafHom`, which pulls back the sheaf of types of smooth functions.
+It is the coefficient map of the pullback of Čech cohomology with coefficients in the sheaf of
+smooth functions to $`A`.
 
 ## Main definitions
 
-* `ContMDiff.smoothSheafCommGroupHom`, `ContMDiff.smoothSheafAddCommGroupHom`: composition with a
-  smooth map `f`, from the sheaf of smooth functions to `A` on the target to the pushforward along
-  `f` of the sheaf of smooth functions to `A` on the source.
+* {forward}`ContMDiff.smoothSheafCommGroupHom`, {forward}`ContMDiff.smoothSheafAddCommGroupHom`:
+  composition with a smooth map $`f`, from the sheaf of smooth functions to $`A` on the target to
+  the pushforward along $`f` of the sheaf of smooth functions to $`A` on the source.
 -/
 
 public noncomputable section
@@ -48,14 +53,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace ContMDiff
 
-/-- **Pulling back smooth functions to an abelian Lie group.** For a smooth map `f : M → P`, the
-morphism from the sheaf of smooth functions to `A` on `P` to the pushforward along `f` of the
-sheaf of smooth functions to `A` on `M`, sending a smooth function `g` on an open `U ⊆ P` to
-`g ∘ f` on `f⁻¹(U)`. -/
-@[to_additive /-- **Pulling back smooth functions to an additive abelian Lie group.** For
-a smooth map `f : M → P`, the morphism from the sheaf of smooth functions to `A` on `P` to the
-pushforward along `f` of the sheaf of smooth functions to `A` on `M`, sending a smooth function
-`g` on an open `U ⊆ P` to `g ∘ f` on `f⁻¹(U)`. -/]
+/-- *Pulling back smooth functions to an abelian Lie group.* For a smooth map $`f : M \to P`, the
+morphism from the sheaf of smooth functions to {lean}`A` on {lean}`P` to the pushforward along
+{lean}`f` of the sheaf of smooth functions to {lean}`A` on {lean}`M`, sending a smooth function $`g`
+on an open $`U \subseteq P` to $`g \circ f` on $`f^{-1}(U)`. -/
+@[to_additive /-- *Pulling back smooth functions to an additive abelian Lie group.* For a smooth map
+$`f : M \to P`, the morphism from the sheaf of smooth functions to {lean}`A` on {lean}`P` to the
+pushforward along {lean}`f` of the sheaf of smooth functions to {lean}`A` on {lean}`M`, sending a
+smooth function $`g` on an open $`U \subseteq P` to $`g \circ f` on $`f^{-1}(U)`. -/]
 def smoothSheafCommGroupHom (hf : ContMDiff IM IP ∞ f) :
     smoothSheafCommGroup IP I P A ⟶
       (TopCat.Sheaf.pushforward CommGrpCat.{u} (TopCat.ofHom ⟨f, hf.continuous⟩)).obj
@@ -69,11 +74,12 @@ def smoothSheafCommGroupHom (hf : ContMDiff IM IP ∞ f) :
 
 variable {IM IP I A}
 
-/-- The pullback of a smooth function `g` on an open `U ⊆ P` along `f` is `g ∘ f`, pointwise. Not
-a simp lemma: `simp` rewrites the type of its left-hand side first, so use it with `rw`. -/
-@[to_additive /-- The pullback of a smooth function `g` on an open `U ⊆ P` along `f` is `g ∘ f`,
-pointwise. Not a simp lemma: `simp` rewrites the type of its left-hand side first, so use it with
-`rw`. -/]
+/-- The pullback of a smooth function {lean}`g` on an open $`U \subseteq P` along {lean}`f` is
+$`g \circ f`, pointwise. Not a simp lemma: {tactic}`simp` rewrites the type of its left-hand side
+first, so use it with {tactic}`rw`. -/
+@[to_additive /-- The pullback of a smooth function {lean}`g` on an open $`U \subseteq P` along
+{lean}`f` is $`g \circ f`, pointwise. Not a simp lemma: {tactic}`simp` rewrites the type of its
+left-hand side first, so use it with {tactic}`rw`. -/]
 theorem smoothSheafCommGroupHom_hom_app_apply (hf : ContMDiff IM IP ∞ f) {U : Opens P}
     (g : C^∞⟮IP, U; I, A⟯) (x : f ⁻¹' (U : Set P)) :
     @DFunLike.coe (no_index C^∞⟮IM, (⟨f ⁻¹' U, U.isOpen.preimage hf.continuous⟩ : Opens M); I, A⟯)

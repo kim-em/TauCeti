@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # The smooth diagonal embedding
 
@@ -36,7 +38,7 @@ def diagonal : SmoothEmbedding I (I.prod I) ∞ M (M × M) where
   isSmoothEmbedding_toFun := _root_.ContMDiff.isSmoothEmbedding_graph
     (I := I) (J := I) (n := ∞) (f := _root_.id) contMDiff_id
 
-/-- The diagonal embedding sends `x` to `(x, x)`. -/
+/-- The diagonal embedding sends {lean}`x` to $`(x, x)`. -/
 @[simp]
 theorem diagonal_apply (x : M) : diagonal (I := I) x = (x, x) :=
   (rfl)

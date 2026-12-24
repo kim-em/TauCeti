@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.TangentialTrace
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family
 
+set_option doc.verso true
+
 /-!
 # Volume variation of a fixed immersion
 
@@ -17,7 +19,7 @@ space. For compact sources, integrating this trace gives the total volume deriva
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 18.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 18.11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

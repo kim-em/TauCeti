@@ -11,56 +11,68 @@ import Mathlib.Algebra.Category.Grp.Injective
 import TauCeti.Algebra.Homology.ModuleCat.Basic
 import TauCeti.Algebra.Module.Equiv.IntLinear
 import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.IntegralComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed forms with prescribed periods
 
-Let `M` be a Hausdorff `σ`-compact smooth manifold modelled on a finite-dimensional real model
-with corners. A closed `p`-form `φ` has periods `⟨[φ], c⟩` on the integral singular homology
-classes `c ∈ H_p(M; ℤ)` (`TauCeti.closedFormHomologyPeriod`). This file proves de Rham's theorem in
-the form of prescribed periods: **every homomorphism `H_p(M; ℤ) → ℝ` is the period map of a closed
-`p`-form** (`TauCeti.exists_closedFormHomologyPeriod_eq`), in every degree. In degree one this is
-`TauCeti.deRhamCohomology.homologyPeriod_surjective`, proved there through the universal cover.
+Let $`M` be a Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional real
+model with corners. A closed $`p`-form $`\varphi` has periods $`\langle[\varphi], c\rangle` on the
+integral singular homology classes $`c \in H_p(M; \mathbb{Z})`
+({name}`TauCeti.closedFormHomologyPeriod`). This file proves de Rham's theorem in the form of
+prescribed periods: *every homomorphism $`H_p(M; \mathbb{Z}) \to \mathbb{R}` is the period map of a
+closed $`p`-form* ({forward}`TauCeti.exists_closedFormHomologyPeriod_eq`), in every degree. In
+degree one this is
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.PrescribedPeriods")}`TauCeti.deRhamCohomology.homologyPeriod_surjective`,
+proved there through the universal cover.
 
-**The proof.** By the smoothing theorem it suffices to prescribe the periods on the integral
-smooth singular homology `H_p^∞(M; ℤ)` (`TauCeti.exists_smoothHomologyPeriodHom_eq`). Since `ℝ`
-is divisible, hence an injective abelian group, a homomorphism `f : H_p^∞(M; ℤ) → ℝ` extends from
-the cycles to an integral cochain `a` vanishing on boundaries. The real cochain `b` with the same
-values on smooth simplices is a cocycle of `Hom(C_*^∞(M; ℝ), ℝ)`
-(`TauCeti.exists_cocycle_iCycles_comp_eq`). By the de Rham theorem integration
-is onto the cohomology of these cochains (`TauCeti.deRhamCohomology.bijective_integration`), so
-the integration cochain of some closed form `φ` differs from `b` by a coboundary `d η`. Read back
-on integral chains, the integration cochain of `φ` is `a` plus the coboundary of the integral
-cochain with the values of `η`, which vanishes on cycles, so the periods of `φ` are `f`.
+*The proof.* By the smoothing theorem it suffices to prescribe the periods on the integral smooth
+singular homology $`H_p^{\infty}(M; \mathbb{Z})`
+({forward}`TauCeti.exists_smoothHomologyPeriodHom_eq`). Since $`\mathbb{R}` is divisible, hence an
+injective abelian group, a homomorphism $`f : H_p^{\infty}(M; \mathbb{Z}) \to \mathbb{R}` extends
+from the cycles to an integral cochain $`a` vanishing on boundaries. The real cochain $`b` with the
+same values on smooth simplices is a cocycle of
+$`\operatorname{Hom}(C_*^{\infty}(M; \mathbb{R}), \mathbb{R})`
+({name}`TauCeti.exists_cocycle_iCycles_comp_eq`). By the de Rham theorem integration is onto the
+cohomology of these cochains ({name}`TauCeti.deRhamCohomology.bijective_integration`), so the
+integration cochain of some closed form $`\varphi` differs from $`b` by a coboundary $`d \eta`. Read
+back on integral chains, the integration cochain of $`\varphi` is $`a` plus the coboundary of the
+integral cochain with the values of $`\eta`, which vanishes on cycles, so the periods of $`\varphi`
+are $`f`.
 
-**Spanning periods.** Consequently the period maps of closed `p`-forms span the real vector space
-of homomorphisms `H_p(M; ℤ) → ℝ` (`TauCeti.span_range_closedFormHomologyPeriod`). When `H_p(M; ℤ)`
-is finitely generated, as for a compact manifold, this is the hypothesis under which finitely many
-of these periods have injective real extension `ℝ ⊗ H_p(M; ℤ) → ℝⁿ`
-(`TauCeti.exists_finset_liftBaseChange_pi_injective`), and under which bounds on all periods leave
-only finitely many integral classes, torsion included (`TauCeti.finite_setOf_forall_abs_apply_le`).
+*Spanning periods.* Consequently the period maps of closed $`p`-forms span the real vector space of
+homomorphisms $`H_p(M; \mathbb{Z}) \to \mathbb{R}`
+({forward}`TauCeti.span_range_closedFormHomologyPeriod`). When $`H_p(M; \mathbb{Z})` is finitely
+generated, as for a compact manifold, this is the hypothesis under which finitely many of these
+periods have injective real extension $`\mathbb{R} \otimes H_p(M; \mathbb{Z}) \to \mathbb{R}^n`
+({name (scope := "TauCeti.Algebra.Module.ZLattice.LiftBaseChange")}`TauCeti.exists_finset_liftBaseChange_pi_injective`),
+and under which bounds on all periods leave only finitely many integral classes, torsion included
+({name (scope := "TauCeti.Algebra.Module.ZLattice.LiftBaseChange")}`TauCeti.finite_setOf_forall_abs_apply_le`).
 This is the comparison behind Gromov's finiteness of the classes of pseudoholomorphic curves of
 bounded area.
 
 ## Main results
 
-* `TauCeti.exists_smoothHomologyPeriodHom_eq`: every homomorphism `H_p^∞(M; ℤ) → ℝ` is the period
-  map of a closed form on integral smooth singular homology.
-* `TauCeti.exists_closedForm_integrationCochain_iCycles_eq`: a real cochain on integral smooth
-  singular chains vanishing on boundaries agrees on cycles with the integration cochain of a closed
-  form.
-* `TauCeti.mem_exactForms_of_integrationCochain_eq_d_comp`: a closed form whose integration
+* {forward}`TauCeti.exists_smoothHomologyPeriodHom_eq`: every homomorphism
+  $`H_p^{\infty}(M; \mathbb{Z}) \to \mathbb{R}` is the period map of a closed form on integral
+  smooth singular homology.
+* {forward}`TauCeti.exists_closedForm_integrationCochain_iCycles_eq`: a real cochain on integral
+  smooth singular chains vanishing on boundaries agrees on cycles with the integration cochain of a
+  closed form.
+* {forward}`TauCeti.mem_exactForms_of_integrationCochain_eq_d_comp`: a closed form whose integration
   cochain on integral smooth singular chains is a real coboundary is exact.
-* `TauCeti.exists_closedFormHomologyPeriod_eq`: every homomorphism `H_p(M; ℤ) → ℝ` is the period
-  map of a closed form.
-* `TauCeti.span_range_closedFormHomologyPeriod`: the period maps of closed forms span the real
-  homomorphisms `H_p(M; ℤ) → ℝ`.
+* {forward}`TauCeti.exists_closedFormHomologyPeriod_eq`: every homomorphism
+  $`H_p(M; \mathbb{Z}) \to \mathbb{R}` is the period map of a closed form.
+* {forward}`TauCeti.span_range_closedFormHomologyPeriod`: the period maps of closed forms span the
+  real homomorphisms $`H_p(M; \mathbb{Z}) \to \mathbb{R}`.
 
 ## References
 
-* G. de Rham, *Sur l'analysis situs des variétés à n dimensions*, J. Math. Pures Appl. 10
+* G. de Rham, _Sur l'analysis situs des variétés à n dimensions_, J. Math. Pures Appl. 10
   (1931), 115–200.
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 18.
 -/
 
@@ -76,8 +88,8 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M] {p : ℕ}
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-/-- If the integration cocycle of a closed form `φ` and a real cocycle `b` of the smooth singular
-cochains have the same class, they differ by a coboundary `d ≫ η`. -/
+/-- If the integration cocycle of a closed form {lean}`φ` and a real cocycle {lean}`b` of the smooth
+singular cochains have the same class, they differ by a coboundary $`d \gg \eta`. -/
 private theorem exists_integrationCochain_sub_eq_d_comp (φ : closedForms I M p)
     {b : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℝ ℝ)).X p ⟶
       ModuleCat.of ℝ ℝ}
@@ -108,9 +120,10 @@ private theorem exists_integrationCochain_sub_eq_d_comp (φ : closedForms I M p)
   rw [hη₀]
   exact this.symm
 
-/-- **Closed forms with prescribed periods on smooth singular homology.** Every homomorphism
-`g : H_p^∞(M; ℤ) → ℝ` from the integral smooth singular homology of `M` is the period map of a
-closed `p`-form `φ`: `∫_z φ = g [z]` for every integral smooth singular cycle `z`. -/
+/-- *Closed forms with prescribed periods on smooth singular homology.* Every homomorphism
+$`g : H_p^{\infty}(M; \mathbb{Z}) \to \mathbb{R}` from the integral smooth singular homology of
+{lean}`M` is the period map of a closed {lean}`p`-form $`\varphi`: $`\int_z \varphi = g [z]` for
+every integral smooth singular cycle $`z`. -/
 theorem exists_smoothHomologyPeriodHom_eq
     (g : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology p →+ ℝ) :
     ∃ φ : closedForms I M p,
@@ -148,9 +161,9 @@ theorem exists_smoothHomologyPeriodHom_eq
     eq_add_of_sub_eq hz]
   simpa [HomologicalComplex.moduleCat_d_iCycles_apply] using ConcreteCategory.congr_hom hbf z
 
-/-- **Closed forms with prescribed periods, on cochains.** A real cochain `g` on the integral smooth
-singular `p`-chains of `M` that vanishes on boundaries agrees on cycles with the integration cochain
-of a closed `p`-form. -/
+/-- *Closed forms with prescribed periods, on cochains.* A real cochain {lean}`g` on the integral
+smooth singular {lean}`p`-chains of {lean}`M` that vanishes on boundaries agrees on cycles with the
+integration cochain of a closed {lean}`p`-form. -/
 theorem exists_closedForm_integrationCochain_iCycles_eq
     (g : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).X p ⟶
       ModuleCat.of ℤ ℝ)
@@ -180,8 +193,9 @@ theorem exists_closedForm_integrationCochain_iCycles_eq
   rwa [smoothHomologyPeriodHom_homologyπ (φ.val.isSmoothForm.of_le (by simp))
     ((mem_closedForms I _).mp φ.property)] at h
 
-/-- **Exactness from integral chains.** A closed `(p + 1)`-form whose integration cochain on the
-integral smooth singular chains of `M` is the coboundary `T ∘ ∂` of a real cochain `T` is exact. -/
+/-- *Exactness from integral chains.* A closed $`(p + 1)`-form whose integration cochain on the
+integral smooth singular chains of {lean}`M` is the coboundary $`T \circ \partial` of a real cochain
+{lean}`T` is exact. -/
 theorem mem_exactForms_of_integrationCochain_eq_d_comp (φ : closedForms I M (p + 1))
     (T : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).X p ⟶
       ModuleCat.of ℤ ℝ)
@@ -209,9 +223,10 @@ theorem mem_exactForms_of_integrationCochain_eq_d_comp (φ : closedForms I M (p 
   refine ⟨Tℝ, HomologicalComplex.moduleCat_iCycles_injective _ _ ?_⟩
   rw [ChainComplex.linearYonedaObj_iCycles_toCycles_apply, iCycles_integrationCocycle, hℝ]
 
-/-- **De Rham's theorem on periods.** On a Hausdorff `σ`-compact smooth manifold `M` modelled on a
-finite-dimensional real model with corners, every homomorphism `g : H_p(M; ℤ) → ℝ` is the period
-map of a closed `p`-form `φ`: `⟨[φ], c⟩ = g c` for every integral singular homology class `c`. -/
+/-- *De Rham's theorem on periods.* On a Hausdorff $`\sigma`-compact smooth manifold {lean}`M`
+modelled on a finite-dimensional real model with corners, every homomorphism
+$`g : H_p(M; \mathbb{Z}) \to \mathbb{R}` is the period map of a closed {lean}`p`-form $`\varphi`:
+$`\langle[\varphi], c\rangle = g c` for every integral singular homology class $`c`. -/
 theorem exists_closedFormHomologyPeriod_eq
     (g : ((singularChains ℤ).obj (TopCat.of M)).homology p →+ ℝ) :
     ∃ φ : closedForms I M p, closedFormHomologyPeriod φ = g := by
@@ -222,8 +237,9 @@ theorem exists_closedFormHomologyPeriod_eq
   exact (DFunLike.congr_fun hφ _).trans
     (congrArg g ((smoothSingularHomologyIso I M (ModuleCat.of ℤ ℤ) p).inv_hom_id_apply c))
 
-/-- The periods of closed `p`-forms span the real homomorphisms `H_p(M; ℤ) → ℝ`; indeed every such
-homomorphism is a period map (`TauCeti.exists_closedFormHomologyPeriod_eq`). -/
+/-- The periods of closed {lean}`p`-forms span the real homomorphisms
+$`H_p(M; \mathbb{Z}) \to \mathbb{R}`; indeed every such homomorphism is a period map
+({name}`TauCeti.exists_closedFormHomologyPeriod_eq`). -/
 theorem span_range_closedFormHomologyPeriod :
     Submodule.span ℝ (Set.range fun φ : closedForms I M p ↦ closedFormHomologyPeriod φ) = ⊤ :=
   Submodule.eq_top_iff'.2 fun g ↦ Submodule.subset_span (exists_closedFormHomologyPeriod_eq g)

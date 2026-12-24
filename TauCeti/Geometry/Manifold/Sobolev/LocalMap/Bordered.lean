@@ -10,76 +10,88 @@ public import TauCeti.Geometry.Manifold.Sobolev.LocalMap
 import TauCeti.Analysis.Sobolev.Local.Examples
 import TauCeti.Analysis.Sobolev.Local.HalfPlane
 import TauCeti.Analysis.Sobolev.Local.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev maps from a Riemann surface with boundary into a manifold
 
-Let `X` be a Riemann surface with boundary, given as a charted space modelled on the closed upper
-half-plane `ClosedUpperHalfPlane` whose chart changes lie in `TauCeti.borderedHolomorphicGroupoid`,
-and let `M` be a smooth manifold modelled on `I : ModelWithCorners ℝ F H`. A map `u : X → M` lies
-in the local Sobolev class `W^{k,p}_loc(X, M)` up to the boundary
-(`TauCeti.MemWkpLocMapBordered I p k u`) when it is continuous and every coordinate expression
-`ψ.extend I ∘ u ∘ (φ.extend closedUpperHalfPlaneModel).symm` belongs to the planar local Sobolev
-class `TauCeti.MemWkpLoc p _ k` on the part of the extended target of `φ` where `u` maps into the
-source of `ψ`. Here `φ` runs over all bordered holomorphic charts of `X`, the charts of the
-maximal atlas of `TauCeti.borderedHolomorphicGroupoid`, and `ψ` over all charts of the maximal
-smooth atlas of `M`.
+Let $`X` be a Riemann surface with boundary, given as a charted space modelled on the closed upper
+half-plane {forward_lean (ns := TauCeti.MemWkpLocMapOn)}`ClosedUpperHalfPlane` whose chart changes
+lie in {name}`TauCeti.borderedHolomorphicGroupoid`, and let $`M` be a smooth manifold modelled on
+$`I`, a {name}`ModelWithCorners` over $`\mathbb{R}` with model vector space $`F` and model space
+$`H`. A map $`u : X \to M` lies in the local Sobolev class $`W^{k,p}_{\mathrm{loc}}(X, M)` up to the
+boundary ({forward}`TauCeti.MemWkpLocMapBordered` applied to $`I`, $`p`, $`k` and $`u`) when it is
+continuous and every coordinate expression
+$`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
+belongs to the planar local Sobolev class `TauCeti.MemWkpLoc p _ k` on the part of the extended
+target of $`\varphi` where $`u` maps into the source of $`\psi`. Here $`\varphi` runs over all
+bordered holomorphic charts of $`X`, the charts of the maximal atlas of
+{name}`TauCeti.borderedHolomorphicGroupoid`, and $`\psi` over all charts of the maximal smooth atlas
+of $`M`.
 
-The extended target of a chart of `X` lies in the closed upper half-plane `{z | 0 ≤ z.im}` of
-`ℂ`, and the domain of a coordinate expression is relatively open there: it has the form
-`Ω ∩ {z | 0 ≤ z.im}` for an open `Ω ⊆ ℂ`. The planar class `TauCeti.MemWkpLoc` on such a
-half-disc type set imposes its `Lᵖ` bounds on compact sets reaching the real axis, so the
-definition controls the map up to the boundary of `X`. This is the boundary-chart counterpart
-of `TauCeti.MemWkpLocMapOn`, which treats Riemann surfaces without boundary.
+The extended target of a chart of $`X` lies in the closed upper half-plane
+{lean}`{z : ℂ | 0 ≤ z.im}` of $`\mathbb{C}`, and the domain of a coordinate expression is relatively
+open there: it has the form {forward_lean (ns := TauCeti)}`Ω ∩ {z : ℂ | 0 ≤ z.im}` for an open
+$`\Omega \subseteq \mathbb{C}`. The planar class {name}`TauCeti.MemWkpLoc` on such a half-disc type
+set imposes its $`L^p` bounds on compact sets reaching the real axis, so the definition controls the
+map up to the boundary of $`X`. This is the boundary-chart counterpart of
+{name}`TauCeti.MemWkpLocMapOn`, which treats Riemann surfaces without boundary.
 
-The relative version `TauCeti.MemWkpLocMapOnBordered I p k u s` asks for continuity on `s` and
-tests the coordinate expressions over `s`; it is intended for open subsets `s` of `X`. Both are the
-classes `TauCeti.MemWkpLocMapOnGroupoid` and `TauCeti.MemWkpLocMapGroupoid` for the groupoid
-`TauCeti.borderedHolomorphicGroupoid` and the model `closedUpperHalfPlaneModel`, so they share
-their unfolding, restriction and monotonicity lemmas with the class for surfaces without boundary.
+The relative version {forward}`TauCeti.MemWkpLocMapOnBordered` applied to $`I`, $`p`, $`k`, $`u` and
+$`s` asks for continuity on $`s` and tests the coordinate expressions over $`s`; it is intended for
+open subsets $`s` of $`X`. Both are the classes {name}`TauCeti.MemWkpLocMapOnGroupoid` and
+{name}`TauCeti.MemWkpLocMapGroupoid` for the groupoid {name}`TauCeti.borderedHolomorphicGroupoid`
+and the model {forward_lean (ns := TauCeti.MemWkpLocMapOn)}`closedUpperHalfPlaneModel`, so they
+share their unfolding, restriction and monotonicity lemmas with the class for surfaces without
+boundary.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLocMapOnBordered`, `TauCeti.MemWkpLocMapBordered`: local Sobolev maps on a
-  subset and on the whole surface with boundary.
-* `ContMDiffOn.memWkpLocMapOnBordered`, `ContMDiff.memWkpLocMapBordered`: `C^n` maps belong to the
-  class of every order `k ≤ n`, for every exponent. In a chart the coordinate expression is `Cᵏ`
-  on a relatively open subset of the closed upper half-plane, hence in the planar class there
-  (`ContDiffOn.memWkpLoc_inter_setOf_im_nonneg`).
-* `TauCeti.MemWkpLocMapOn.memWkpLocMapOnBordered_image`: on an open subset of the interior
-  `TauCeti.borderedInterior X`, a local Sobolev map for the Riemann surface structure of the
-  interior is a local Sobolev map up to the boundary, with the same order and exponent. The
+* {forward}`TauCeti.MemWkpLocMapOnBordered`, {forward}`TauCeti.MemWkpLocMapBordered`: local Sobolev
+  maps on a subset and on the whole surface with boundary.
+* {forward}`ContMDiffOn.memWkpLocMapOnBordered`, {forward}`ContMDiff.memWkpLocMapBordered`: $`C^n`
+  maps belong to the class of every order $`k \le n`, for every exponent. In a chart the coordinate
+  expression is $`C^k` on a relatively open subset of the closed upper half-plane, hence in the
+  planar class there ({name}`ContDiffOn.memWkpLoc_inter_setOf_im_nonneg`).
+* {forward}`TauCeti.MemWkpLocMapOn.memWkpLocMapOnBordered_image`: on an open subset of the interior
+  {name}`TauCeti.borderedInterior` of $`X`, a local Sobolev map for the Riemann surface structure of
+  the interior is a local Sobolev map up to the boundary, with the same order and exponent. The
   coordinate expressions in a bordered holomorphic chart are those in its restriction to the
-  interior, read in `ℂ` through the open upper half-plane.
-  `TauCeti.MemWkpLocMap.memWkpLocMapOnBordered_borderedInterior` is the version for the whole
-  interior.
-* `TauCeti.extend_chartAt_target_inter_preimage_halfDisc`: in any chart of the closed upper
-  half-plane the closed upper half-disc reads as `ball 0 1 ∩ {z | 0 ≤ z.im}`.
-* `TauCeti.not_memWkpLocMapOnBordered_sqrt_im`: on the closed upper half-disc, `z ↦ √(Im z)` is
-  continuous but is not in the class of order `1` for any `p ≥ 2`, since the boundary chart
-  tests its derivative `(2 √(Im z))⁻¹` on compact sets reaching the real axis.
+  interior, read in $`\mathbb{C}` through the open upper half-plane.
+  {forward}`TauCeti.MemWkpLocMap.memWkpLocMapOnBordered_borderedInterior` is the version for the
+  whole interior.
+* {forward}`TauCeti.extend_chartAt_target_inter_preimage_halfDisc`: in any chart of the closed upper
+  half-plane the closed upper half-disc reads as {lean}`Metric.ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`.
+* {forward}`TauCeti.not_memWkpLocMapOnBordered_sqrt_im`: on the closed upper half-disc,
+  $`z \mapsto \sqrt{\operatorname{Im} z}` is continuous but is not in the class of order $`1` for
+  any $`p \ge 2`, since the boundary chart tests its derivative
+  $`(2 \sqrt{\operatorname{Im} z})^{-1}` on compact sets reaching the real axis.
 
 ## Implementation notes
 
-As for `TauCeti.MemWkpLocMapOn`, the charts tested are those of the maximal atlases and the
+As for {name}`TauCeti.MemWkpLocMapOn`, the charts tested are those of the maximal atlases and the
 definitions carry no manifold hypotheses; they are meant for
 `HasGroupoid X borderedHolomorphicGroupoid` and `IsManifold I ∞ M`. That it suffices to test one
-atlas of `X` near the boundary, and the converse of the comparison with the interior class, are
-proved for orders `k ≤ 1` in `TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas`:
-`TauCeti.memWkpLocMapOnBordered_iff_of_subset_maximalAtlas` changes variables along bordered
-holomorphic chart changes through their Schwarz reflection, and
-`TauCeti.MemWkpLocMapOnBordered.memWkpLocMapOn_preimage` restricts to the interior. Chart
-independence at orders `k ≥ 2`, for `2 < p < ∞`, is in
-`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas.Higher`. The restriction to the
-interior holds at every order for `1 ≤ p` and targets modelled on a finite-dimensional real
-normed space, when the part of `s` in the interior is open, in
-`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Interior`
-(`TauCeti.MemWkpLocMapOnBordered.memWkpLocMapOn_preimage_of_one_le`); at orders `k ≥ 2` it
-remains open for `p < 1`, for infinite-dimensional targets, and when that part is not open.
+atlas of $`X` near the boundary, and the converse of the comparison with the interior class, are
+proved for orders $`k \le 1` in
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas`:
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas")}`TauCeti.memWkpLocMapOnBordered_iff_of_subset_maximalAtlas`
+changes variables along bordered holomorphic chart changes through their Schwarz reflection, and
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas")}`TauCeti.MemWkpLocMapOnBordered.memWkpLocMapOn_preimage`
+restricts to the interior. Chart independence at orders $`k \ge 2`, for $`2 < p < \infty`, is in
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas.Higher`. The restriction
+to the interior holds at every order for $`1 \le p` and targets modelled on a finite-dimensional
+real normed space, when the part of $`s` in the interior is open, in
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Interior`
+({name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Interior")}`TauCeti.MemWkpLocMapOnBordered.memWkpLocMapOn_preimage_of_one_le`);
+at orders $`k \ge 2` it remains open for $`p < 1`, for infinite-dimensional targets, and when that
+part is not open.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 and Section 2.4.
 -/
 
@@ -101,31 +113,33 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
   {p : ENNReal} {k : ℕ} {u : X → M} {s : Set X}
 
 variable (I) in
-/-- A map `u : X → M` from a Riemann surface with boundary is in the local Sobolev class
-`W^{k,p}_loc` on `s ⊆ X` if it is continuous on `s` and, for every bordered holomorphic chart `φ`
-of `X` and every smooth chart `ψ` of `M`, the coordinate expression
-`ψ.extend I ∘ u ∘ (φ.extend closedUpperHalfPlaneModel).symm` is in the planar class
-`MemWkpLoc p _ k` on the part of the extended target of `φ` over `s` where `u` maps into the
-source of `ψ`. That part is relatively open in the closed upper half-plane, and the `Lᵖ` bounds
-reach the real axis. The definition is intended for open `s`. -/
+/-- A map $`u : X \to M` from a Riemann surface with boundary is in the local Sobolev class
+$`W^{k,p}_{\mathrm{loc}}` on $`s \subseteq X` if it is continuous on {lean}`s` and, for every
+bordered holomorphic chart $`\varphi` of {lean}`X` and every smooth chart $`\psi` of {lean}`M`, the
+coordinate expression
+$`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
+is in the planar class {lean}`MemWkpLoc (F := F) p (_ : Set ℂ) k` on the part of the extended target of $`\varphi` over
+{lean}`s` where {lean}`u` maps into the source of $`\psi`. That part is relatively open in the
+closed upper half-plane, and the $`L^p` bounds reach the real axis. The definition is intended for
+open {lean}`s`. -/
 abbrev MemWkpLocMapOnBordered (p : ENNReal) (k : ℕ) (u : X → M) (s : Set X) : Prop :=
   MemWkpLocMapOnGroupoid borderedHolomorphicGroupoid closedUpperHalfPlaneModel I p k u s
 
 variable (I) in
-/-- A map `u : X → M` from a Riemann surface with boundary is in the local Sobolev class
-`W^{k,p}_loc(X, M)` if it is continuous and, for every bordered holomorphic chart `φ` of `X` and
-every smooth chart `ψ` of `M`, the coordinate expression
-`ψ.extend I ∘ u ∘ (φ.extend closedUpperHalfPlaneModel).symm` is in the planar class
-`MemWkpLoc p _ k` on the part of the extended target of `φ` where `u` maps into the source of
-`ψ`, with `Lᵖ` bounds reaching the real axis. -/
+/-- A map $`u : X \to M` from a Riemann surface with boundary is in the local Sobolev class
+$`W^{k,p}_{\mathrm{loc}}(X, M)` if it is continuous and, for every bordered holomorphic chart
+$`\varphi` of {lean}`X` and every smooth chart $`\psi` of {lean}`M`, the coordinate expression
+$`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, \operatorname{closedUpperHalfPlaneModel})^{-1}`
+is in the planar class {lean}`MemWkpLoc (F := F) p (_ : Set ℂ) k` on the part of the extended target of $`\varphi` where
+{lean}`u` maps into the source of $`\psi`, with $`L^p` bounds reaching the real axis. -/
 abbrev MemWkpLocMapBordered (p : ENNReal) (k : ℕ) (u : X → M) : Prop :=
   MemWkpLocMapGroupoid borderedHolomorphicGroupoid closedUpperHalfPlaneModel I p k u
 
 /-! ### Smooth maps -/
 
-/-- A map that is `C^n` on an open set, for the smooth structure of the Riemann surface with
-boundary and a manifold `M` modelled on a real Banach space, is a local Sobolev map up to the
-boundary on that set, of every order `k ≤ n` and every exponent. -/
+/-- A map that is $`C^n` on an open set, for the smooth structure of the Riemann surface with
+boundary and a manifold {lean}`M` modelled on a real Banach space, is a local Sobolev map up to the
+boundary on that set, of every order $`k \le n` and every exponent. -/
 theorem _root_.ContMDiffOn.memWkpLocMapOnBordered [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiffOn closedUpperHalfPlaneModel I n u s) (hk : (k : ℕ∞ω) ≤ n) (hs : IsOpen s) :
     MemWkpLocMapOnBordered I p k u s := by
@@ -147,9 +161,9 @@ theorem _root_.ContMDiffOn.memWkpLocMapOnBordered [CompleteSpace F] {n : ℕ∞�
   rw [hV] at hcomp ⊢
   exact (contMDiffOn_iff_contDiffOn.mp hcomp).memWkpLoc_inter_setOf_im_nonneg hΩ
 
-/-- A `C^n` map, for the smooth structure of the Riemann surface with boundary and a manifold `M`
-modelled on a real Banach space, is a local Sobolev map up to the boundary of every order
-`k ≤ n` and every exponent. -/
+/-- A $`C^n` map, for the smooth structure of the Riemann surface with boundary and a manifold
+{lean}`M` modelled on a real Banach space, is a local Sobolev map up to the boundary of every order
+$`k \le n` and every exponent. -/
 theorem _root_.ContMDiff.memWkpLocMapBordered [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiff closedUpperHalfPlaneModel I n u) (hk : (k : ℕ∞ω) ≤ n) :
     MemWkpLocMapBordered I p k u :=
@@ -162,11 +176,11 @@ section Interior
 variable [IsManifold closedUpperHalfPlaneModel 1 X]
 
 open ClosedUpperHalfPlane in
-/-- On an open subset `s` of the interior of a Riemann surface with boundary, a local Sobolev
-map for the Riemann surface structure of the interior is a local Sobolev map up to the boundary
-on `s`, with the same order and exponent. The coordinate expression in a bordered holomorphic
-chart over `s` is its coordinate expression in the restriction of the chart to the interior, read
-in `ℂ` through the open upper half-plane. -/
+/-- On an open subset {lean}`s` of the interior of a Riemann surface with boundary, a local Sobolev
+map for the Riemann surface structure of the interior is a local Sobolev map up to the boundary on
+{lean}`s`, with the same order and exponent. The coordinate expression in a bordered holomorphic
+chart over {lean}`s` is its coordinate expression in the restriction of the chart to the interior,
+read in $`\mathbb{C}` through the open upper half-plane. -/
 theorem MemWkpLocMapOn.memWkpLocMapOnBordered_image [CompleteSpace F]
     {s : Set (borderedInterior X)} (hu : MemWkpLocMapOn I p k (u ∘ (↑)) s) (hs : IsOpen s) :
     MemWkpLocMapOnBordered I p k u ((↑) '' s) := by
@@ -230,8 +244,9 @@ end Interior
 
 /-! ### A square-root profile on the closed upper half-disc -/
 
-/-- In the chart of `ClosedUpperHalfPlane` at any point, extended to `ℂ`, the closed upper
-half-disc `{z | ‖z‖ < 1}` reads as `ball 0 1 ∩ {z | 0 ≤ z.im}`. -/
+/-- In the chart of {name}`ClosedUpperHalfPlane` at any point, extended to $`\mathbb{C}`, the closed
+upper half-disc {lean}`{z : ℂ | ‖z‖ < 1}` reads as
+{lean}`Metric.ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`. -/
 theorem extend_chartAt_target_inter_preimage_halfDisc (x : ClosedUpperHalfPlane) :
     ((chartAt ClosedUpperHalfPlane x).extend closedUpperHalfPlaneModel).target ∩
         ((chartAt ClosedUpperHalfPlane x).extend closedUpperHalfPlaneModel).symm ⁻¹'
@@ -251,11 +266,12 @@ theorem extend_chartAt_target_inter_preimage_halfDisc (x : ClosedUpperHalfPlane)
     rw [coe_closedUpperHalfPlaneModel_symm_of_im_nonneg hz]
     exact ⟨hz, hzn⟩
 
-/-- On the closed upper half-disc `{z | ‖z‖ < 1}` of `ClosedUpperHalfPlane`, the map
-`z ↦ √(Im z)` is continuous, but it is not a local Sobolev map up to the boundary of order `1`
-for any exponent `p ≥ 2`: in the identity chart its coordinate expression is `z ↦ √(Im z)` on
-`ball 0 1 ∩ {z | 0 ≤ z.im}`, whose derivative `(2 √(Im z))⁻¹` is not square integrable near the
-real axis (`TauCeti.memWkpLoc_sqrt_im_iff`). On the open half-disc it is smooth. -/
+/-- On the closed upper half-disc {lean}`{z : ℂ | ‖z‖ < 1}` of {name}`ClosedUpperHalfPlane`, the map
+$`z \mapsto \sqrt{\operatorname{Im} z}` is continuous, but it is not a local Sobolev map up to the
+boundary of order $`1` for any exponent $`p \ge 2`: in the identity chart its coordinate expression
+is $`z \mapsto \sqrt{\operatorname{Im} z}` on {lean}`Metric.ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`,
+whose derivative $`(2 \sqrt{\operatorname{Im} z})^{-1}` is not square integrable near the real axis
+({name}`TauCeti.memWkpLoc_sqrt_im_iff`). On the open half-disc it is smooth. -/
 theorem not_memWkpLocMapOnBordered_sqrt_im (hp : 2 ≤ p) :
     ¬ MemWkpLocMapOnBordered 𝓘(ℝ) p 1 (fun z : ClosedUpperHalfPlane ↦ √(z : ℂ).im)
       {z | ‖(z : ℂ)‖ < 1} := by

@@ -12,43 +12,52 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A manifold carrying a chosen Riemannian metric
 
 The Riemannian API (gradient, volume density, Levi-Civita connection, curvature) is driven by a
-`RiemannianBundle` instance on the tangent bundle. Comparing two metrics `g` and `g'` on the same
-manifold `M`, for instance a metric and a conformal rescaling of it, would require two
-incompatible instances on the same carrier. Instead, `TauCeti.WithMetric g` is a copy of `M`
-whose `RiemannianBundle` instance is `g`; different metrics give different copies, and each
-copy has exactly one metric instance.
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance on the tangent
+bundle. Comparing two metrics $`g` and $`g'` on the same manifold $`M`, for instance a metric and a
+conformal rescaling of it, would require two incompatible instances on the same carrier. Instead,
+{forward}`TauCeti.WithMetric` applied to $`g` is a copy of $`M` whose
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance is $`g`;
+different metrics give different copies, and each copy has exactly one metric instance.
 
-The copy carries the topology, charts and manifold structure of `M`, transported along the
-tautological equivalence `ofWithMetric : WithMetric g → M`, and the Borel `σ`-algebra of that
-topology. The map `ofWithMetric` is a diffeomorphism of every order, its differential is the
-identity of the model space, and the metric of the copy is the pullback of `g` along it. Two
-copies of `M` are related by the identity diffeomorphism
-`TauCeti.WithMetric.diffeomorphWithMetric`.
+The copy carries the topology, charts and manifold structure of $`M`, transported along the
+tautological equivalence {forward (full := TauCeti.WithMetric.ofWithMetric)}`ofWithMetric` from
+{forward (full := TauCeti.WithMetric)}`WithMetric` $`g` to $`M`, and the Borel $`\sigma`-algebra of
+that topology. The map {forward (full := TauCeti.WithMetric.ofWithMetric)}`ofWithMetric` is a
+diffeomorphism of every order, its differential is the identity of the model space, and the metric
+of the copy is the pullback of $`g` along it. Two copies of $`M` are related by the identity
+diffeomorphism {forward}`TauCeti.WithMetric.diffeomorphWithMetric`.
 
 ## Main definitions
 
-* `TauCeti.WithMetric g`: the manifold `M` with the Riemannian metric `g`, together with the
-  conversions `TauCeti.WithMetric.toWithMetric` and `TauCeti.WithMetric.ofWithMetric`.
-* `TauCeti.WithMetric.diffeomorph`: the diffeomorphism `WithMetric g ≃ M`.
-* `TauCeti.WithMetric.diffeomorphWithMetric`: the identity diffeomorphism between the copies of
-  `M` carrying two metrics.
-* `TauCeti.WithMetric.metric`: the metric of the copy, the pullback of `g` along `ofWithMetric`,
-  installed as its `RiemannianBundle` instance.
+* {forward}`TauCeti.WithMetric` applied to $`g`: the manifold $`M` with the Riemannian metric $`g`,
+  together with the conversions {forward}`TauCeti.WithMetric.toWithMetric` and
+  {forward}`TauCeti.WithMetric.ofWithMetric`.
+* {forward}`TauCeti.WithMetric.diffeomorph`: the diffeomorphism
+  $`\operatorname{WithMetric}(g) \simeq M`.
+* {forward}`TauCeti.WithMetric.diffeomorphWithMetric`: the identity diffeomorphism between the
+  copies of $`M` carrying two metrics.
+* {forward}`TauCeti.WithMetric.metric`: the metric of the copy, the pullback of $`g` along
+  {forward (full := TauCeti.WithMetric.ofWithMetric)}`ofWithMetric`, installed as its
+  {forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance.
 
 ## Main results
 
-* `TauCeti.WithMetric.mfderiv_ofWithMetric`: the differential of `ofWithMetric` is the identity.
-* `TauCeti.WithMetric.mfderiv_comp_ofWithMetric`: the chain rule for a function read on the copy,
-  without a differentiability hypothesis.
-* `TauCeti.WithMetric.inner_def`: the inner product of the copy is `g` evaluated on the
+* {forward}`TauCeti.WithMetric.mfderiv_ofWithMetric`: the differential of
+  {forward (full := TauCeti.WithMetric.ofWithMetric)}`ofWithMetric` is the identity.
+* {forward}`TauCeti.WithMetric.mfderiv_comp_ofWithMetric`: the chain rule for a function read on the
+  copy, without a differentiability hypothesis.
+* {forward}`TauCeti.WithMetric.inner_def`: the inner product of the copy is $`g` evaluated on the
   transported tangent vectors.
-* `TauCeti.WithMetric.mfderiv_ofWithMetric_chartLocalFrame`: the chart frames of the copy are
-  those of `M`.
+* {forward}`TauCeti.WithMetric.mfderiv_ofWithMetric_chartLocalFrame`: the chart frames of the copy
+  are those of $`M`.
 -/
 
 public section
@@ -64,14 +73,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The manifold `M` carrying the Riemannian metric `g`: a copy of `M` whose `RiemannianBundle`
-instance is `g`. Distinct metrics on `M` give distinct copies, so that two metrics can be compared
-without installing two metric instances on one carrier. -/
+/-- The manifold {lean}`M` carrying the Riemannian metric {lean}`g`: a copy of {lean}`M` whose
+{name}`RiemannianBundle` instance is {lean}`g`. Distinct metrics on {lean}`M` give distinct copies,
+so that two metrics can be compared without installing two metric instances on one carrier. -/
 @[ext]
 structure WithMetric (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) where
-  /-- The point of `M` regarded as a point of the copy carrying `g`. -/
+  /-- The point of {lean}`M` regarded as a point of the copy carrying {lean}`g`. -/
   toWithMetric (g) ::
-  /-- The underlying point of `M`. -/
+  /-- The underlying point of {lean}`M`. -/
   ofWithMetric : M
 
 namespace WithMetric
@@ -80,7 +89,7 @@ section Charts
 
 variable (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
 
-/-- The tautological equivalence between the copy of `M` carrying `g` and `M`. -/
+/-- The tautological equivalence between the copy of {lean}`M` carrying {lean}`g` and {lean}`M`. -/
 def equiv : WithMetric g ≃ M where
   toFun := ofWithMetric
   invFun := toWithMetric g
@@ -115,17 +124,18 @@ variable {g} in
 theorem ofWithMetric_inj {x y : WithMetric g} : x.ofWithMetric = y.ofWithMetric ↔ x = y :=
   ofWithMetric_injective.eq_iff
 
-/-- Two points of `M` give the same point of the copy only if they are equal. Not tagged
-`@[simp]`: `simp` already proves it with the constructor lemma
-`TauCeti.WithMetric.toWithMetric.injEq`. -/
+/-- Two points of {lean}`M` give the same point of the copy only if they are equal. Not tagged
+{attr}`@[simp]`: {tactic}`simp` already proves it with the constructor lemma
+{name}`TauCeti.WithMetric.toWithMetric.injEq`. -/
 theorem toWithMetric_inj {x y : M} : toWithMetric g x = toWithMetric g y ↔ x = y :=
   (toWithMetric_injective g).eq_iff
 
-/-- The copy of `M` carrying `g` has the topology of `M`. -/
+/-- The copy of {lean}`M` carrying {lean}`g` has the topology of {lean}`M`. -/
 instance : TopologicalSpace (WithMetric g) :=
   TopologicalSpace.induced ofWithMetric ‹_›
 
-/-- The tautological homeomorphism between the copy of `M` carrying `g` and `M`. -/
+/-- The tautological homeomorphism between the copy of {lean}`M` carrying {lean}`g` and {lean}`M`.
+-/
 def homeomorph : WithMetric g ≃ₜ M where
   toEquiv := equiv g
   continuous_toFun := continuous_induced_dom
@@ -140,13 +150,14 @@ theorem coe_homeomorph_symm : ⇑(homeomorph g).symm = toWithMetric g :=
   (rfl)
 
 variable {g} in
-/-- A compactly supported function remains compactly supported on the copy carrying `g`. -/
+/-- A compactly supported function remains compactly supported on the copy carrying {lean}`g`. -/
 theorem _root_.HasCompactSupport.comp_ofWithMetric {A : Type*} [Zero A] {f : M → A}
     (hf : HasCompactSupport f) :
     HasCompactSupport (f ∘ (ofWithMetric : WithMetric g → M)) := by
   simpa only [coe_homeomorph] using hf.comp_homeomorph (homeomorph g)
 
-/-- A set of `M` is compact if and only if its preimage in the copy carrying `g` is compact. -/
+/-- A set of {lean}`M` is compact if and only if its preimage in the copy carrying {lean}`g` is
+compact. -/
 @[simp]
 theorem isCompact_preimage_ofWithMetric {K : Set M} :
     IsCompact (ofWithMetric ⁻¹' K : Set (WithMetric g)) ↔ IsCompact K :=
@@ -190,7 +201,7 @@ instance [LindelofSpace M] : LindelofSpace (WithMetric g) :=
     simpa only [(homeomorph g).symm.surjective.range_eq] using
       isLindelof_range (homeomorph g).symm.continuous
 
-/-- The copy of `M` carrying `g` is measured on its Borel `σ`-algebra. -/
+/-- The copy of {lean}`M` carrying {lean}`g` is measured on its Borel $`\sigma`-algebra. -/
 instance : MeasurableSpace (WithMetric g) := borel _
 
 instance : BorelSpace (WithMetric g) := ⟨rfl⟩
@@ -205,8 +216,8 @@ theorem measurableEmbedding_toWithMetric [MeasurableSpace M] [BorelSpace M] :
     MeasurableEmbedding (toWithMetric g) :=
   (homeomorph g).symm.measurableEmbedding
 
-/-- The identity map from the copy of `M` carrying `g` to the copy carrying `g'` is a measurable
-embedding. -/
+/-- The identity map from the copy of {lean}`M` carrying {lean}`g` to the copy carrying {lean}`g'`
+is a measurable embedding. -/
 theorem measurableEmbedding_toWithMetric_ofWithMetric {n' : ℕ∞ω}
     (g' : ContMDiffRiemannianMetric I n' E (fun x : M ↦ TangentSpace I x)) :
     MeasurableEmbedding fun x : WithMetric g ↦ toWithMetric g' x.ofWithMetric := by
@@ -217,7 +228,8 @@ theorem measurableEmbedding_toWithMetric_ofWithMetric {n' : ℕ∞ω}
   rw [← hcoe]
   exact ((homeomorph g).trans (homeomorph g').symm).measurableEmbedding
 
-/-- The copy of `M` carrying `g` has the charts of `M`, precomposed with `ofWithMetric`. -/
+/-- The copy of {lean}`M` carrying {lean}`g` has the charts of {lean}`M`, precomposed with
+{name}`ofWithMetric`. -/
 instance : ChartedSpace H (WithMetric g) :=
   (homeomorph g).pullbackChartedSpace
 
@@ -225,7 +237,7 @@ theorem chartAt_eq (x : WithMetric g) :
     chartAt H x = (homeomorph g).transOpenPartialHomeomorph (chartAt H x.ofWithMetric) :=
   (rfl)
 
-/-- The chart transitions of the copy are those of `M`, so it is a manifold of the same
+/-- The chart transitions of the copy are those of {lean}`M`, so it is a manifold of the same
 smoothness. -/
 instance {k : ℕ∞ω} [IsManifold I k M] : IsManifold I k (WithMetric g) :=
   (homeomorph g).pullback_isManifold I k
@@ -245,13 +257,13 @@ theorem extChartAt_symm_apply (α : WithMetric g) (z : E) :
   (rfl)
 
 /-- The tangent trivializations of the copy read a tangent vector in the same coordinates as
-those of `M`. -/
+those of {lean}`M`. -/
 theorem trivializationAt_apply_snd (α x : WithMetric g) (v : TangentSpace I x) :
     (trivializationAt E (TangentSpace I) α ⟨x, v⟩).2 =
       (trivializationAt E (TangentSpace I) α.ofWithMetric ⟨x.ofWithMetric, v⟩).2 :=
   (rfl)
 
-/-- The tangent trivializations of the copy and of `M` have the same inverse on fibres. -/
+/-- The tangent trivializations of the copy and of {lean}`M` have the same inverse on fibres. -/
 theorem trivializationAt_linearEquivAt_symm_apply (α x : WithMetric g)
     (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (hx' : x.ofWithMetric ∈ (trivializationAt E (TangentSpace I) α.ofWithMetric).baseSet)
@@ -272,8 +284,8 @@ variable {g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
 section Diffeomorph
 
 variable (g) in
-/-- The tautological diffeomorphism, of every order, between the copy of `M` carrying `g` and
-`M`. -/
+/-- The tautological diffeomorphism, of every order, between the copy of {lean}`M` carrying
+{lean}`g` and {lean}`M`. -/
 def diffeomorph (k : ℕ∞ω) : WithMetric g ≃ₘ^k⟮I, I⟯ M :=
   (homeomorph g).pullbackDiffeomorph I k
 
@@ -295,76 +307,77 @@ theorem continuous_ofWithMetric : Continuous (ofWithMetric : WithMetric g → M)
 theorem continuous_toWithMetric : Continuous (toWithMetric g) :=
   (homeomorph g).symm.continuous
 
-/-- In charts, `ofWithMetric` is the identity near the base point. -/
+/-- In charts, {name}`ofWithMetric` is the identity near the base point. -/
 private theorem writtenInExtChartAt_ofWithMetric_eventuallyEq (x : WithMetric g) :
     writtenInExtChartAt I I x ofWithMetric =ᶠ[𝓝[range I] extChartAt I x x] id := by
   filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x.ofWithMetric] with z hz
   simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_symm_apply]
   exact (extChartAt I x.ofWithMetric).right_inv hz
 
-/-- In charts, `toWithMetric g` is the identity near the base point. -/
+/-- In charts, {lean}`toWithMetric g` is the identity near the base point. -/
 private theorem writtenInExtChartAt_toWithMetric_eventuallyEq (x : M) :
     writtenInExtChartAt I I x (toWithMetric g) =ᶠ[𝓝[range I] extChartAt I x x] id := by
   filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with z hz
   simp only [writtenInExtChartAt, Function.comp_apply, extChartAt_apply]
   exact (extChartAt I x).right_inv hz
 
-/-- `ofWithMetric` is a diffeomorphism, hence smooth of every order. -/
+/-- {name}`ofWithMetric` is a diffeomorphism, hence smooth of every order. -/
 theorem contMDiff_ofWithMetric {k : ℕ∞ω} :
     ContMDiff I I k (ofWithMetric : WithMetric g → M) :=
   coe_diffeomorph (g := g) k ▸ (diffeomorph g k).contMDiff
 
-/-- `toWithMetric g` is a diffeomorphism, hence smooth of every order. -/
+/-- {lean}`toWithMetric g` is a diffeomorphism, hence smooth of every order. -/
 theorem contMDiff_toWithMetric {k : ℕ∞ω} : ContMDiff I I k (toWithMetric g) :=
   coe_diffeomorph_symm (g := g) k ▸ (diffeomorph g k).symm.contMDiff
 
-/-- The differential of `ofWithMetric` is the identity of the model space. -/
+/-- The differential of {name}`ofWithMetric` is the identity of the model space. -/
 theorem hasMFDerivAt_ofWithMetric (x : WithMetric g) :
     HasMFDerivAt I I ofWithMetric x (ContinuousLinearMap.id ℝ (TangentSpace I x)) :=
   ⟨continuous_ofWithMetric.continuousAt, (hasFDerivWithinAt_id _ _).congr_of_eventuallyEq
     (writtenInExtChartAt_ofWithMetric_eventuallyEq x)
     ((writtenInExtChartAt_ofWithMetric_eventuallyEq x).eq_of_nhdsWithin (mem_range_self _))⟩
 
-/-- The differential of `toWithMetric g` is the identity of the model space. -/
+/-- The differential of {lean}`toWithMetric g` is the identity of the model space. -/
 theorem hasMFDerivAt_toWithMetric (x : M) :
     HasMFDerivAt I I (toWithMetric g) x (ContinuousLinearMap.id ℝ (TangentSpace I x)) :=
   ⟨continuous_toWithMetric.continuousAt, (hasFDerivWithinAt_id _ _).congr_of_eventuallyEq
     (writtenInExtChartAt_toWithMetric_eventuallyEq x)
     ((writtenInExtChartAt_toWithMetric_eventuallyEq x).eq_of_nhdsWithin (mem_range_self _))⟩
 
-/-! The tangent spaces `TangentSpace I x` of a point `x` of the copy and
-`TangentSpace I x.ofWithMetric` of the underlying point of `M` are both, by definition, the model
-space `E`. The following lemmas state that the differentials of `ofWithMetric` and `toWithMetric g`
-are the identity under this identification; later statements comparing tangent vectors of the copy
-with tangent vectors of `M` go through these lemmas rather than through the identification. -/
+/-! The tangent spaces {lean}`fun x : WithMetric g ↦ TangentSpace I x` at the points $`x` of the
+copy and {lean}`fun x : WithMetric g ↦ TangentSpace I x.ofWithMetric` at the underlying points of
+$`M` are both, by definition, the model space $`E`. The following lemmas state that the
+differentials of {forward}`ofWithMetric` and $`\operatorname{toWithMetric}(g)` are the identity
+under this identification; later statements comparing tangent vectors of the copy with tangent
+vectors of $`M` go through these lemmas rather than through the identification. -/
 
-/-- The differential of `ofWithMetric` is the identity of the model space. -/
+/-- The differential of {name}`ofWithMetric` is the identity of the model space. -/
 theorem mfderiv_ofWithMetric (x : WithMetric g) :
     mfderiv I I ofWithMetric x = ContinuousLinearMap.id ℝ (TangentSpace I x) :=
   (hasMFDerivAt_ofWithMetric x).mfderiv
 
-/-- The differential of `toWithMetric g` is the identity of the model space. -/
+/-- The differential of {lean}`toWithMetric g` is the identity of the model space. -/
 theorem mfderiv_toWithMetric (x : M) :
     mfderiv I I (toWithMetric g) x = ContinuousLinearMap.id ℝ (TangentSpace I x) :=
   (hasMFDerivAt_toWithMetric x).mfderiv
 
-/-- The differential of `ofWithMetric` maps a tangent vector to itself. -/
+/-- The differential of {name}`ofWithMetric` maps a tangent vector to itself. -/
 theorem mfderiv_ofWithMetric_apply (x : WithMetric g) (v : TangentSpace I x) :
     mfderiv I I ofWithMetric x v = v :=
   DFunLike.congr_fun (mfderiv_ofWithMetric x) v
 
-/-- The differential of `toWithMetric g` maps a tangent vector to itself. -/
+/-- The differential of {lean}`toWithMetric g` maps a tangent vector to itself. -/
 theorem mfderiv_toWithMetric_apply (x : M) (v : TangentSpace I x) :
     mfderiv I I (toWithMetric g) x v = v :=
   DFunLike.congr_fun (mfderiv_toWithMetric x) v
 
-/-- Transporting a tangent vector of `M` to the copy and back gives the vector itself. -/
+/-- Transporting a tangent vector of {lean}`M` to the copy and back gives the vector itself. -/
 @[simp]
 theorem mfderiv_ofWithMetric_mfderiv_toWithMetric (x : M) (v : TangentSpace I x) :
     mfderiv I I ofWithMetric (toWithMetric g x) (mfderiv I I (toWithMetric g) x v) = v := by
   rw [mfderiv_ofWithMetric_apply, mfderiv_toWithMetric_apply]
 
-/-- Transporting a tangent vector of the copy to `M` and back gives the vector itself. -/
+/-- Transporting a tangent vector of the copy to {lean}`M` and back gives the vector itself. -/
 @[simp]
 theorem mfderiv_toWithMetric_mfderiv_ofWithMetric (x : WithMetric g) (v : TangentSpace I x) :
     mfderiv I I (toWithMetric g) x.ofWithMetric (mfderiv I I ofWithMetric x v) = v := by
@@ -374,16 +387,16 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
 
-/-- A map out of `M` is differentiable at a point exactly when it is differentiable as a map out
-of the copy of `M`. -/
+/-- A map out of {lean}`M` is differentiable at a point exactly when it is differentiable as a map
+out of the copy of {lean}`M`. -/
 theorem mdifferentiableAt_comp_ofWithMetric_iff {u : M → M'} {x : WithMetric g} :
     MDifferentiableAt I I' (u ∘ ofWithMetric) x ↔ MDifferentiableAt I I' u x.ofWithMetric := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.comp x (hasMFDerivAt_ofWithMetric x).mdifferentiableAt⟩
   exact h.comp (g := u ∘ ofWithMetric) (f := toWithMetric g) x.ofWithMetric
     (hasMFDerivAt_toWithMetric x.ofWithMetric).mdifferentiableAt
 
-/-- The chain rule along `ofWithMetric`. Since `ofWithMetric` is a diffeomorphism, it holds
-without a differentiability hypothesis on `u`. -/
+/-- The chain rule along {name}`ofWithMetric`. Since {name}`ofWithMetric` is a diffeomorphism, it
+holds without a differentiability hypothesis on {lean}`u`. -/
 theorem mfderiv_comp_ofWithMetric (u : M → M') (x : WithMetric g) :
     mfderiv I I' (u ∘ ofWithMetric) x =
       (mfderiv I I' u x.ofWithMetric).comp (mfderiv I I ofWithMetric x) := by
@@ -409,7 +422,7 @@ theorem mfderiv_toWithMetric_comp_ofWithMetric_apply
   -- The tangent spaces over both metric copies are definitionally the model spaces.
   rfl
 
-/-- The differential of a vector-valued function pulls back along `ofWithMetric`, without
+/-- The differential of a vector-valued function pulls back along {name}`ofWithMetric`, without
 any differentiability hypothesis on the function. -/
 theorem mvfderiv_comp_ofWithMetric {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (u : M → F) (x : WithMetric g) :
@@ -419,7 +432,7 @@ theorem mvfderiv_comp_ofWithMetric {F : Type*} [NormedAddCommGroup F] [NormedSpa
   -- The remaining goal only differs by `(u ∘ ofWithMetric) x = u x.ofWithMetric`.
   rfl
 
-/-- The differential of a vector-valued function read on the copy of `M`. -/
+/-- The differential of a vector-valued function read on the copy of {lean}`M`. -/
 theorem mvfderiv_comp_ofWithMetric_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (u : M → F) (x : WithMetric g) (v : TangentSpace I x) :
     mvfderiv I (u ∘ ofWithMetric) x v =
@@ -431,7 +444,8 @@ end Derivatives
 section DiffeomorphWithMetric
 
 variable (g) in
-/-- The identity diffeomorphism from the copy of `M` carrying `g` to the copy carrying `g'`. -/
+/-- The identity diffeomorphism from the copy of {lean}`M` carrying {lean}`g` to the copy carrying
+{lean}`g'`. -/
 def diffeomorphWithMetric
     (g' : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (k : ℕ∞ω) :
     WithMetric g ≃ₘ^k⟮I, I⟯ WithMetric g' :=
@@ -457,8 +471,8 @@ theorem diffeomorphWithMetric_trans
       diffeomorphWithMetric g g'' k :=
   Diffeomorph.ext fun _ ↦ by simp
 
-/-- The differential of the identity diffeomorphism between two copies of `M` is the identity of
-the model space. -/
+/-- The differential of the identity diffeomorphism between two copies of {lean}`M` is the identity
+of the model space. -/
 theorem mfderiv_diffeomorphWithMetric
     (g' : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (k : ℕ∞ω)
     (x : WithMetric g) :
@@ -467,9 +481,9 @@ theorem mfderiv_diffeomorphWithMetric
     funext (diffeomorphWithMetric_apply g' k)]
   exact ((hasMFDerivAt_toWithMetric x.ofWithMetric).comp x (hasMFDerivAt_ofWithMetric x)).mfderiv
 
-/-- `ofWithMetric` sends the differential of `diffeomorphWithMetric` back to
-`mfderiv I I ofWithMetric`, transported along `(diffeomorphWithMetric g g' k x).ofWithMetric =
-x.ofWithMetric`. -/
+/-- {name}`ofWithMetric` sends the differential of {name}`diffeomorphWithMetric` back to
+{lean}`mfderiv I I (ofWithMetric : WithMetric g → M)`, transported along
+{lean}`(diffeomorphWithMetric g g' k x).ofWithMetric = x.ofWithMetric`. -/
 theorem mfderiv_ofWithMetric_diffeomorphWithMetric
     (g' : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (k : ℕ∞ω) (hk : k ≠ 0)
     (x : WithMetric g) (v : TangentSpace I x) :
@@ -485,9 +499,9 @@ theorem mfderiv_ofWithMetric_diffeomorphWithMetric
     ContinuousLinearMap.comp_apply, ← Φ.mfderivToContinuousLinearEquiv_apply hk x v] at h
   exact h.symm
 
-/-- Transporting a basepoint-dependent expression along `mfderiv_ofWithMetric_diffeomorphWithMetric`
-reduces evaluation at `(diffeomorphWithMetric g g' k x).ofWithMetric` to evaluation at
-`x.ofWithMetric`. -/
+/-- Transporting a basepoint-dependent expression along
+{name}`mfderiv_ofWithMetric_diffeomorphWithMetric` reduces evaluation at
+{lean}`(diffeomorphWithMetric g g' k x).ofWithMetric` to evaluation at {lean}`x.ofWithMetric`. -/
 theorem congr_mfderiv_ofWithMetric_diffeomorphWithMetric {α : Sort*}
     (g' : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (k : ℕ∞ω) (hk : k ≠ 0)
     (F : ∀ b : M, TangentSpace I b → α) (x : WithMetric g) (v : TangentSpace I x) :
@@ -505,41 +519,43 @@ section Metric
 variable [FiniteDimensional ℝ E]
 
 variable (g) in
-/-- The metric of the copy of `M` carrying `g`: the pullback of `g` along `ofWithMetric`. -/
+/-- The metric of the copy of {lean}`M` carrying {lean}`g`: the pullback of {lean}`g` along
+{name}`ofWithMetric`. -/
 def metric : ContMDiffRiemannianMetric I n E (fun x : WithMetric g ↦ TangentSpace I x) :=
   g.pullback ofWithMetric contMDiff_ofWithMetric fun x ↦ by
     rw [mfderiv_ofWithMetric]
     exact Function.injective_id
 
-/-- The copy of `M` carrying `g` has the metric `g`. -/
+/-- The copy of {lean}`M` carrying {lean}`g` has the metric {lean}`g`. -/
 instance : RiemannianBundle (fun x : WithMetric g ↦ TangentSpace I x) :=
   ⟨(metric g).toRiemannianMetric⟩
 
-/-- The metric of the copy of `M` carrying a `C^n` metric is `C^n`. -/
+/-- The metric of the copy of {lean}`M` carrying a $`C^n` metric is $`C^n`. -/
 instance : IsContMDiffRiemannianBundle I n E (fun x : WithMetric g ↦ TangentSpace I x) :=
   Bundle.instIsContMDiffRiemannianBundle (metric g)
 
-/-- The metric of the copy of `M` carrying `g` is continuous. -/
+/-- The metric of the copy of {lean}`M` carrying {lean}`g` is continuous. -/
 instance : IsContinuousRiemannianBundle E (fun x : WithMetric g ↦ TangentSpace I x) :=
   Bundle.instIsContinuousRiemannianBundle (metric g).toContinuousRiemannianMetric
 
-/-- The inner product of two tangent vectors of the copy of `M` carrying `g` is `g` evaluated on
-the corresponding tangent vectors of `M`. -/
+/-- The inner product of two tangent vectors of the copy of {lean}`M` carrying {lean}`g` is
+{lean}`g` evaluated on the corresponding tangent vectors of {lean}`M`. -/
 theorem inner_def (x : WithMetric g) (v w : TangentSpace I x) :
     inner ℝ v w =
       g.inner x.ofWithMetric (mfderiv I I ofWithMetric x v) (mfderiv I I ofWithMetric x w) :=
   ContMDiffRiemannianMetric.pullback_inner _ _ _ _ x v w
 
 variable (g) in
-/-- The tangent inner product at the copy of `x` in `WithMetric g` is `g.inner x`. -/
+/-- The tangent inner product at the copy of {lean}`x` in {lean}`WithMetric g` is {lean}`g.inner x`.
+-/
 @[simp]
 theorem inner_toWithMetric (x : M) (v w : TangentSpace I (toWithMetric g x)) :
     inner ℝ v w = g.inner x v w := by
   rw [inner_def, mfderiv_ofWithMetric_apply, mfderiv_ofWithMetric_apply, ofWithMetric_toWithMetric]
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-/-- A pointwise comparison with `g` bounds the differential of `ofWithMetric` by the same
-factor. Only the metric comparison for the given tangent vector is needed. -/
+/-- A pointwise comparison with {lean}`g` bounds the differential of {name}`ofWithMetric` by the
+same factor. Only the metric comparison for the given tangent vector is needed. -/
 theorem norm_mfderiv_ofWithMetric_le_mul {C : ℝ≥0} {x : WithMetric g}
     {v : TangentSpace I x}
     (hg : ‖mfderiv I I ofWithMetric x v‖ ^ 2 ≤ (C : ℝ) ^ 2 *
@@ -550,8 +566,8 @@ theorem norm_mfderiv_ofWithMetric_le_mul {C : ℝ≥0} {x : WithMetric g}
     two_ne_zero).1 hg
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] in
-/-- A pointwise upper bound on `g` by `C²` times the original squared tangent norm bounds the
-differential of `toWithMetric` by `C` times the original norm. -/
+/-- A pointwise upper bound on {lean}`g` by $`C^2` times the original squared tangent norm bounds
+the differential of {name}`toWithMetric` by {lean}`C` times the original norm. -/
 theorem norm_mfderiv_toWithMetric_le_mul {C : ℝ≥0} {x : M} {v : TangentSpace I x}
     (hg : g.inner x v v ≤ (C : ℝ) ^ 2 * ‖v‖ ^ 2) :
     ‖mfderiv I I (toWithMetric g) x v‖ ≤ C * ‖v‖ := by
@@ -560,7 +576,7 @@ theorem norm_mfderiv_toWithMetric_le_mul {C : ℝ≥0} {x : M} {v : TangentSpace
   rwa [← real_inner_self_eq_norm_sq, inner_def, mfderiv_ofWithMetric_mfderiv_toWithMetric,
     mul_pow]
 
-/-- The chart frames of the copy of `M` are those of `M`. -/
+/-- The chart frames of the copy of {lean}`M` are those of {lean}`M`. -/
 theorem mfderiv_ofWithMetric_chartLocalFrame (α x : WithMetric g)
     (i : Fin (Module.finrank ℝ E)) :
     mfderiv I I ofWithMetric x (Riemannian.Tensor.chartLocalFrame (I := I) α i x) =
@@ -581,8 +597,8 @@ theorem mfderiv_ofWithMetric_chartLocalFrame (α x : WithMetric g)
       map_zero]
 
 open Riemannian.Tensor in
-/-- The chart Gram matrix of the copy of `M` carrying `g` is the Gram matrix of `g` in the chart
-frame of `M`. -/
+/-- The chart Gram matrix of the copy of {lean}`M` carrying {lean}`g` is the Gram matrix of
+{lean}`g` in the chart frame of {lean}`M`. -/
 theorem _root_.Bundle.ContMDiffRiemannianMetric.chartGramMatrix_toWithMetric
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) (α x : M) :
     chartGramMatrix (I := I) (WithMetric.toWithMetric g α) (WithMetric.toWithMetric g x) =

@@ -11,52 +11,59 @@ import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Geometry.Manifold.Riemannian.ChartCutoff
 import TauCeti.MeasureTheory.Function.Lp.Precomposition
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of `H¹(M)` read in a chart
+# Elements of $`H^1(M)` read in a chart
 
-Let `M` be a compact manifold without boundary with a continuous Riemannian metric, and let
-`H¹(M)` (`TauCeti.Manifold.SobolevH1`) be the completion of the smooth functions on `M` for the
-`H¹` norm `(∫ u² dV + ∫ ‖∇u‖² dV)^(1/2)`. This file shows that an element of `H¹(M)`, read in a
-chart, is a Euclidean Sobolev function: near every point `p` there is an open set `Ω` of
-coordinates on which reading in the chart is a continuous linear map
+Let $`M` be a compact manifold without boundary with a continuous Riemannian metric, and let
+$`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`) be the completion of the smooth functions on $`M` for
+the $`H^1` norm $`\left(\int u^2 \, dV + \int \|\nabla u\|^2 \, dV\right)^{1/2}`. This file shows
+that an element of $`H^1(M)`, read in a chart, is a Euclidean Sobolev function: near every point
+$`p` there is an open set $`\Omega` of coordinates on which reading in the chart is a continuous
+linear map
 
-`H¹(M) → W^{1,2}(Ω)`
+$`H^1(M) \to W^{1,2}(\Omega)`
 
-(`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). The coordinates are those
-of the extended chart at `p`, composed with an arbitrary continuous linear equivalence `L` from the
-model space to a finite-dimensional inner product space `F` carrying a Haar measure, such as
-`EuclideanSpace ℝ (Fin n)` with Lebesgue measure. On a smooth function `u` the map is
-`u ↦ u ∘ φ⁻¹`, with `φ = L ∘ extChartAt I p`, together with its classical gradient, and on all of
-`H¹(M)` its value is the value of `w` in `L²(M)` read in the chart.
+({forward}`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). The coordinates
+are those of the extended chart at $`p`, composed with an arbitrary continuous linear equivalence
+$`L` from the model space to a finite-dimensional inner product space $`F` carrying a Haar measure,
+such as {forward_lean}`EuclideanSpace ℝ (Fin n)` with Lebesgue measure. On a smooth function $`u`
+the map is $`u \mapsto u \circ \varphi^{-1}`, with
+$`\varphi = L \circ \operatorname{extChartAt}(I, p)`, together with its classical gradient, and on
+all of $`H^1(M)` its value is the value of $`w` in $`L^2(M)` read in the chart.
 
-This is the bridge from `H¹(M)` to the Euclidean theory of weak solutions: read in a chart, a weak
-solution in `H¹(M)` of an elliptic equation such as the Poisson equation
-(`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`) is an element of `W^{1,2}(Ω)`, the
-space on which the interior regularity theory of divergence-form equations is stated.
+This is the bridge from $`H^1(M)` to the Euclidean theory of weak solutions: read in a chart, a weak
+solution in $`H^1(M)` of an elliptic equation such as the Poisson equation
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Poisson")}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`)
+is an element of $`W^{1,2}(\Omega)`, the space on which the interior regularity theory of
+divergence-form equations is stated.
 
 ## The argument
 
-Near `p` the coordinate derivative of every function is bounded by a fixed multiple of the length
+Near $`p` the coordinate derivative of every function is bounded by a fixed multiple of the length
 of its gradient, and the chart volume density is bounded below
-(`TauCeti.Manifold.exists_ball_norm_fderiv_le_and_chartVolumeDensity_mem_Ioo`). The second bound
-says that the inverse chart pushes Lebesgue measure on `Ω` forward to at most a constant multiple
-of the Riemannian volume, so precomposition with it is a bounded operator `L²(M) → L²(Ω)`
-(`MeasureTheory.Lp.compOfMapLeSmul`). The first bound controls the coordinate gradient of
-`u ∘ φ⁻¹` by the Riemannian gradient of `u`. Together they bound the `W^{1,2}(Ω)` norm of
-`u ∘ φ⁻¹` by the `H¹(M)` norm of `u`, so reading in the chart extends from the smooth functions to
-their completion. The value of the extension is identified with precomposition of the value in
-`L²(M)` by continuity, since both agree on the dense set of smooth functions.
+({name}`TauCeti.Manifold.exists_ball_norm_fderiv_le_and_chartVolumeDensity_mem_Ioo`). The second
+bound says that the inverse chart pushes Lebesgue measure on $`\Omega` forward to at most a constant
+multiple of the Riemannian volume, so precomposition with it is a bounded operator
+$`L^2(M) \to L^2(\Omega)` ({name}`MeasureTheory.Lp.compOfMapLeSmul`). The first bound controls the
+coordinate gradient of $`u \circ \varphi^{-1}` by the Riemannian gradient of $`u`. Together they
+bound the $`W^{1,2}(\Omega)` norm of $`u \circ \varphi^{-1}` by the $`H^1(M)` norm of $`u`, so
+reading in the chart extends from the smooth functions to their completion. The value of the
+extension is identified with precomposition of the value in $`L^2(M)` by continuity, since both
+agree on the dense set of smooth functions.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`: reading an element of
-  `H¹(M)` in a chart near a point is a continuous linear map into `W^{1,2}(Ω)`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`: reading an
+  element of $`H^1(M)` in a chart near a point is a continuous linear map into $`W^{1,2}(\Omega)`.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §2.2.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §2.2.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), §2.1.
 -/
 
@@ -74,8 +81,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The open set of points of `F` whose image under `L⁻¹` lies in the coordinate ball of radius
-`r` around the chart image of `p`. -/
+/-- The open set of points of {lean}`F` whose image under $`L^{-1}` lies in the coordinate ball of
+radius {lean}`r` around the chart image of {lean}`p`. -/
 private def coordBall (L : E ≃L[ℝ] F) (p : M) (r : ℝ) : Opens F :=
   ⟨L.symm ⁻¹' ball (extChartAt I p p) r, isOpen_ball.preimage L.symm.continuous⟩
 
@@ -84,9 +91,9 @@ private theorem mem_coordBall {L : E ≃L[ℝ] F} {p : M} {r : ℝ} {y : F} :
   Iff.rfl
 
 open Classical in
-/-- The inverse of the extended chart at `p` on the coordinate ball of radius `r` around `p`,
-extended by the constant `p` off the ball: a measurable function agreeing with
-`(extChartAt I p).symm` on the ball. -/
+/-- The inverse of the extended chart at {lean}`p` on the coordinate ball of radius {lean}`r` around
+{lean}`p`, extended by the constant {lean}`p` off the ball: a measurable function agreeing with
+{lean}`(extChartAt I p).symm` on the ball. -/
 private def ballChartInv (p : M) (r : ℝ) : E → M :=
   (ball (extChartAt I p p) r).piecewise (extChartAt I p).symm fun _ ↦ p
 
@@ -112,8 +119,8 @@ variable [FiniteDimensional ℝ E] [CompactSpace M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- On a coordinate ball where the chart density is at least `m > 0`, the inverse chart pushes the
-coordinate measure forward to at most `m⁻¹` times the Riemannian volume. -/
+/-- On a coordinate ball where the chart density is at least $`m > 0`, the inverse chart pushes the
+coordinate measure forward to at most $`m^{-1}` times the Riemannian volume. -/
 private theorem map_restrict_ballChartInv_le {p : M} {r m : ℝ}
     (hr : ball (extChartAt I p p) r ⊆ (extChartAt I p).target) (hm : 0 < m)
     (hρ : ∀ y ∈ ball (extChartAt I p p) r,
@@ -138,9 +145,10 @@ end CoordinateMeasure
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- On the preimage of a coordinate ball on which the chart derivative of every function is at
-most `C₁` times the length of its gradient, the coordinate gradient of
-`u ∘ (extChartAt I p).symm ∘ L⁻¹` is at most `‖L⁻¹‖ C₁` times the length of the gradient of `u`. -/
+/-- On the preimage of a coordinate ball on which the chart derivative of every function is at most
+{lean}`C₁` times the length of its gradient, the coordinate gradient of
+$`u \circ \operatorname{extChartAt}(I, p)^{-1} \circ L^{-1}` is at most $`\|L^{-1}\| C_1` times the
+length of the gradient of {lean}`u`. -/
 private theorem norm_gradient_comp_le {p : M} {r C₁ : ℝ} (L : E ≃L[ℝ] F)
     (hcmp : ∀ y ∈ ball (extChartAt I p p) r, ∀ f : M → ℝ,
       ‖fderiv ℝ (f ∘ (extChartAt I p).symm) y‖ ≤ C₁ * ‖mgradient I f ((extChartAt I p).symm y)‖)
@@ -163,9 +171,10 @@ variable [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
 
 variable [MeasureSpace F] [BorelSpace F] [(volume : Measure F).IsAddHaarMeasure]
 
-/-- An element `U` of `W^{1,2}(Ω)` whose value and weak gradient are those of a smooth function `u`
-read in the chart has norm at most `‖P‖ (1 + ‖L⁻¹‖ C₁)` times the `H¹` norm of `u`, where `P` is a
-bounded precomposition with the inverse chart and `C₁` bounds chart derivatives by gradients. -/
+/-- An element {lean}`U` of $`W^{1,2}(\Omega)` whose value and weak gradient are those of a smooth
+function {lean}`u` read in the chart has norm at most $`\|P\| (1 + \|L^{-1}\| C_1)` times the $`H^1`
+norm of {lean}`u`, where {lean}`P` is a bounded precomposition with the inverse chart and {lean}`C₁`
+bounds chart derivatives by gradients. -/
 private theorem norm_le_mul_norm_ofSmooth {p : M} {r C₁ : ℝ} (L : E ≃L[ℝ] F) {Ω : Opens F}
     (hΩ : ∀ y ∈ Ω, L.symm y ∈ ball (extChartAt I p p) r) (hC₁ : 0 ≤ C₁)
     (hcmp : ∀ y ∈ ball (extChartAt I p p) r, ∀ f : M → ℝ,
@@ -207,9 +216,9 @@ private theorem norm_le_mul_norm_ofSmooth {p : M} {r C₁ : ℝ} (L : E ≃L[ℝ
     _ = ‖P‖ * (1 + c) * ‖ofSmooth u‖ := by ring
 
 omit [FiniteDimensional ℝ F] in
-/-- On the preimage under `L⁻¹` of a coordinate ball inside the chart target, where the chart
-density is at least `m > 0`, precomposition with the inverse chart is a bounded operator
-`L²(M) → L²(Ω)`. -/
+/-- On the preimage under $`L^{-1}` of a coordinate ball inside the chart target, where the chart
+density is at least $`m > 0`, precomposition with the inverse chart is a bounded operator
+$`L^2(M) \to L^2(\Omega)`. -/
 private theorem exists_compL_extChartAt_symm {p : M} {r m : ℝ} (L : E ≃L[ℝ] F)
     (hr : ball (extChartAt I p p) r ⊆ (extChartAt I p).target) (hm : 0 < m)
     (hρ : ∀ y ∈ ball (extChartAt I p p) r,
@@ -251,8 +260,8 @@ variable [I.Boundaryless]
 omit [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- A smooth function read in the chart at `p` through `L` is an element of `W^{1,2}` on the
-preimage of a coordinate ball of half the radius of a ball inside the chart target. -/
+/-- A smooth function read in the chart at {lean}`p` through {lean}`L` is an element of $`W^{1,2}`
+on the preimage of a coordinate ball of half the radius of a ball inside the chart target. -/
 private theorem exists_w1p_comp_extChartAt_symm {p : M} {r : ℝ} (L : E ≃L[ℝ] F) (hr : 0 < r)
     (hrt : ball (extChartAt I p p) r ⊆ (extChartAt I p).target) (u : C^∞⟮I, M; ℝ⟯) :
     ∃ U : W1p volume (coordBall (I := I) L p (r / 2)) 2,
@@ -274,14 +283,15 @@ private theorem exists_w1p_comp_extChartAt_symm {p : M} {r : ℝ} (L : E ≃L[�
     rw [mem_preimage, L.symm_apply_apply]
     exact hrt (closedBall_subset_ball (by linarith) hz)
 
-/-- **Elements of `H¹(M)` in a chart.** Let `M` be a closed manifold with a continuous Riemannian
-metric, `p ∈ M`, and `L` a continuous linear equivalence from the model space to a
-finite-dimensional inner product space `F` with a Haar measure. There is an open neighbourhood
-`Ω` of the image of `p` under `φ = L ∘ extChartAt I p`, inside the image of the chart, and a
-continuous linear map `T : H¹(M) → W^{1,2}(Ω)` reading elements of `H¹(M)` in the chart: for a
-smooth function `u`, the value and weak gradient of `T u` are `u ∘ φ⁻¹` and its classical
-gradient, and for every `w ∈ H¹(M)` the value of `T w` is the value of `w` in `L²(M)` composed
-with `φ⁻¹`. -/
+/-- *Elements of $`H^1(M)` in a chart.* Let {lean}`M` be a closed manifold with a continuous
+Riemannian metric, $`p \in M`, and {lean}`L` a continuous linear equivalence from the model space to
+a finite-dimensional inner product space {lean}`F` with a Haar measure. There is an open
+neighbourhood $`\Omega` of the image of {lean}`p` under
+$`\varphi = L \circ \operatorname{extChartAt}(I, p)`, inside the image of the chart, and a
+continuous linear map $`T : H^1(M) \to W^{1,2}(\Omega)` reading elements of $`H^1(M)` in the chart:
+for a smooth function $`u`, the value and weak gradient of $`T(u)` are $`u \circ \varphi^{-1}` and
+its classical gradient, and for every $`w \in H^1(M)` the value of $`T(w)` is the value of $`w` in
+$`L^2(M)` composed with $`\varphi^{-1}`. -/
 theorem exists_continuousLinearMap_w1p_extChartAt (p : M) (L : E ≃L[ℝ] F) :
     ∃ Ω : Opens F, L (extChartAt I p p) ∈ Ω ∧ MapsTo L.symm Ω (extChartAt I p).target ∧
       ∃ T : SobolevH1 I M →L[ℝ] W1p volume Ω 2,

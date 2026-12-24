@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.WithMetric
 import TauCeti.LinearAlgebra.BilinearForm.DetRatio
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # The relative volume density of a warped product
 

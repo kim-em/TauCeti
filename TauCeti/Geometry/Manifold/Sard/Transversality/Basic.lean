@@ -11,72 +11,79 @@ import Mathlib.Topology.Category.TopCat.Limits.Pullbacks
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.LinearAlgebra.Submodule.FiberProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric transversality
 
-Let `M`, `S`, `N` and `Z` be manifolds without boundary, let `F : M × S → N` be a smooth family
-of maps `F (·, s) : M → N` parametrized by `S`, and let `g : Z → N` be a smooth map that is a
-topological embedding. If `F` is transverse to `g`, then for all parameters `s` outside a null set
-of `S` (`TauCeti.IsNullSet`), the slice `F (·, s)` is transverse to `g`; in particular such
-parameters are dense. This is the parametric transversality theorem, in the boundaryless case.
-Transversality of maps `f : X → N` and `g : Z → N` is written, as for the transverse fibre
-products of `TauCeti.transverseFiberProductChartedSpace`, as the equation
-`range (df) ⊔ range (dg) = ⊤` at every pair of points with `f x = g z`.
+Let $`M`, $`S`, $`N` and $`Z` be manifolds without boundary, let $`F : M \times S \to N` be a smooth
+family of maps $`F (\cdot, s) : M \to N` parametrized by $`S`, and let $`g : Z \to N` be a smooth
+map that is a topological embedding. If $`F` is transverse to $`g`, then for all parameters $`s`
+outside a null set of $`S` ({name}`TauCeti.IsNullSet`), the slice $`F (\cdot, s)` is transverse to
+$`g`; in particular such parameters are dense. This is the parametric transversality theorem, in the
+boundaryless case. Transversality of maps $`f : X \to N` and $`g : Z \to N` is written, as for the
+transverse fibre products of {name}`TauCeti.transverseFiberProductChartedSpace`, as the equation
+$`\operatorname{range}(df) \sqcup \operatorname{range}(dg) = \top` at every pair of points with
+$`f(x) = g(z)`.
 
-The bad parameters are critical values of the projection to `S` of the transverse fibre product
-`{((x, s), z) // F (x, s) = g z}`: at a point of the fibre product, the slice `F (·, s)` is
-transverse to `g` exactly when the point is a regular point of this projection
-(`TauCeti.isRegularPoint_snd_fst_transverseFiberProduct_iff`). Sard's theorem for the projection,
-whose source has dimension `dim M + dim S + dim Z - dim N`, then shows that the bad parameters are
-null. No relation between this dimension and `dim S` is needed, so the unequal-dimensional Sard
-theorem `ContMDiff.isNullSet_image_criticalPoints` is used, with regularity `k > dim M + dim Z -
-dim N`, `k ≥ 1`.
+The bad parameters are critical values of the projection to $`S` of the transverse fibre product
+$`\{((x, s), z) \mid F(x, s) = g(z)\}`: at a point of the fibre product, the slice $`F (\cdot, s)`
+is transverse to $`g` exactly when the point is a regular point of this projection
+({forward}`TauCeti.isRegularPoint_snd_fst_transverseFiberProduct_iff`). Sard's theorem for the
+projection, whose source has dimension $`\dim M + \dim S + \dim Z - \dim N`, then shows that the bad
+parameters are null. No relation between this dimension and $`\dim S` is needed, so the
+unequal-dimensional Sard theorem {name}`ContMDiff.isNullSet_image_criticalPoints` is used, with
+regularity $`k > \dim M + \dim Z - \dim N`, $`k \ge 1`.
 
-Since `g` is an embedding, the fibre product is a subspace of `M × S`. The source `M` is assumed
-Lindelöf, and no countability assumption is put on `S` or `Z`: nullity in `S` is local, and over
-a chart domain of `S` the fibre product is second countable. An injective immersion `g` does not
-suffice: for the discrete line `Z = ℝ_δ` with the identity map to `N = ℝ`, the point `M` and
-`F (x, s) = s`, the family `F` is a submersion, but no slice is transverse to `g`. Neither can the
-Lindelöf hypothesis on `M` be dropped: for the discrete line `M = ℝ_δ`, `S = N = ℝ`, the point `Z`
-mapping to `0` and `F (m, s) = s - m`, every parameter is bad.
+Since $`g` is an embedding, the fibre product is a subspace of $`M \times S`. The source $`M` is
+assumed Lindelöf, and no countability assumption is put on $`S` or $`Z`: nullity in $`S` is local,
+and over a chart domain of $`S` the fibre product is second countable. An injective immersion $`g`
+does not suffice: for the discrete line $`Z = \mathbb{R}_{\delta}` with the identity map to
+$`N = \mathbb{R}`, the point $`M` and $`F(x, s) = s`, the family $`F` is a submersion, but no slice
+is transverse to $`g`. Neither can the Lindelöf hypothesis on $`M` be dropped: for the discrete line
+$`M = \mathbb{R}_{\delta}`, $`S = N = \mathbb{R}`, the point $`Z` mapping to $`0` and
+$`F(m, s) = s - m`, every parameter is bad.
 
-All four manifolds `M`, `S`, `N` and `Z` are assumed boundaryless. Lee's version of the theorem
-also allows `M` to have boundary; that case, and sources modelled on the quadrant, are deduced from
-this one stratum by stratum in `TauCeti.Geometry.Manifold.Sard.Transversality.Strata`.
+All four manifolds $`M`, $`S`, $`N` and $`Z` are assumed boundaryless. Lee's version of the theorem
+also allows $`M` to have boundary; that case, and sources modelled on the quadrant, are deduced from
+this one stratum by stratum in
+{module -checked}`TauCeti.Geometry.Manifold.Sard.Transversality.Strata`.
 
 For maps between normed spaces, the corresponding statement is
-`TauCeti.addHaar_setOf_not_isRegularIncidenceParameter_eq_zero`.
+{name (scope := "TauCeti.Analysis.Calculus.Incidence.FiniteDimensional")}`TauCeti.addHaar_setOf_not_isRegularIncidenceParameter_eq_zero`.
 
-**Transversality to an arbitrary map.** When `M` and `Z` are second countable, the embedding
-hypothesis on `g` can be dropped
-(`ContMDiff.isNullSet_setOf_exists_not_transverse_of_secondCountableTopology`). The pair
-`(F (x, s), g z)` is a family of maps `M × Z → N × N`, transverse to the diagonal of `N × N`,
-which is an embedding, wherever `F` is transverse to `g`, and its slices are transverse to the
-diagonal exactly where the slices of `F` are transverse to `g`. Two consequences: when
-`dim M + dim Z < dim N`, generic slices miss `g` altogether
-(`ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt`), and in general the incidence set
-`{(x, z) | F (x, s) = g z}` of a generic slice is an embedded manifold of dimension
-`dim M + dim Z - dim N` (`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding`).
+*Transversality to an arbitrary map.* When $`M` and $`Z` are second countable, the embedding
+hypothesis on $`g` can be dropped
+({forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_of_secondCountableTopology`). The pair
+$`(F(x, s), g(z))` is a family of maps $`M \times Z \to N \times N`, transverse to the diagonal of
+$`N \times N`, which is an embedding, wherever $`F` is transverse to $`g`, and its slices are
+transverse to the diagonal exactly where the slices of $`F` are transverse to $`g`. Two
+consequences: when $`\dim M + \dim Z < \dim N`, generic slices miss $`g` altogether
+({forward}`ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt`), and in general the incidence set
+$`\{(x, z) \mid F(x, s) = g(z)\}` of a generic slice is an embedded manifold of dimension
+$`\dim M + \dim Z - \dim N`
+({forward}`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding`).
 
 ## Main results
 
-* `TauCeti.isRegularPoint_snd_fst_transverseFiberProduct_iff`: a point of the fibre product is a
-  regular point of its projection to `S` exactly when the slice through it is transverse.
-* `ContMDiff.isNullSet_setOf_exists_not_transverse`: the parameters whose slice is not transverse
-  to `g` form a null set.
-* `ContMDiff.dense_setOf_forall_transverse`: the parameters whose slice is transverse to `g` are
-  dense.
-* `ContMDiff.isNullSet_setOf_exists_not_transverse_of_secondCountableTopology`: the same null set
-  against any map `g`, for second countable `M` and `Z`.
-* `ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt`: generic slices miss a map whose
+* {forward}`TauCeti.isRegularPoint_snd_fst_transverseFiberProduct_iff`: a point of the fibre product
+  is a regular point of its projection to $`S` exactly when the slice through it is transverse.
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse`: the parameters whose slice is not
+  transverse to $`g` form a null set.
+* {forward}`ContMDiff.dense_setOf_forall_transverse`: the parameters whose slice is transverse to
+  $`g` are dense.
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_of_secondCountableTopology`: the same
+  null set against any map $`g`, for second countable $`M` and $`Z`.
+* {forward}`ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt`: generic slices miss a map whose
   dimension is too small.
-* `ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding`: generic incidence sets are
-  embedded manifolds of the expected dimension.
+* {forward}`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding`: generic incidence
+  sets are embedded manifolds of the expected dimension.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.35 (the parametric transversality theorem).
 -/
 
@@ -102,9 +109,9 @@ variable {EM HM M ES HS S EN HN N EZ HZ Z : Type*}
   {n : ℕ∞ω} [IsManifold IM n M] [IsManifold IS n S] [IsManifold IN n N] [IsManifold IZ n Z]
   {F : M × S → N} {g : Z → N}
 
-/-- **Slices of a transverse family.** Let `F : M × S → N` be transverse to `g : Z → N`. A point
-`((x, s), z)` of their transverse fibre product is a regular point of the projection to `S`
-exactly when the slice `F (·, s)` is transverse to `g` at `(x, z)`. -/
+/-- *Slices of a transverse family.* Let $`F : M \times S \to N` be transverse to $`g : Z \to N`. A
+point $`((x, s), z)` of their transverse fibre product is a regular point of the projection to
+{lean}`S` exactly when the slice $`F (\cdot, s)` is transverse to {lean}`g` at $`(x, z)`. -/
 theorem isRegularPoint_snd_fst_transverseFiberProduct_iff (hn : 1 ≤ n)
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g)
     (htrans : ∀ p : (M × S) × Z, F p.1 = g p.2 →
@@ -162,11 +169,11 @@ theorem isRegularPoint_snd_fst_transverseFiberProduct_iff (hn : 1 ≤ n)
   rw [← ContinuousLinearMap.coe_coe, ← LinearMap.range_eq_top]
   exact Eq.congr_left ((LinearMap.range_comp _ _).trans (congrArg _ hrange))
 
-/-- **The parametric transversality theorem.** Let `M`, `S`, `N` and `Z` be manifolds without
-boundary, and let `F : M × S → N` be a `C^n` family of maps, transverse to a `C^n` map
-`g : Z → N` that is a topological embedding, where `M` is Lindelöf and
-`n > dim M + dim Z - dim N`, `n ≥ 1`. Then the parameters `s` for which the slice `F (·, s)`
-is not transverse to `g` form a null set of `S`. -/
+/-- *The parametric transversality theorem.* Let {lean}`M`, {lean}`S`, {lean}`N` and {lean}`Z` be
+manifolds without boundary, and let $`F : M \times S \to N` be a $`C^n` family of maps, transverse
+to a $`C^n` map $`g : Z \to N` that is a topological embedding, where {lean}`M` is Lindelöf and
+$`n > \dim M + \dim Z - \dim N`, $`n \ge 1`. Then the parameters $`s` for which the slice
+$`F (\cdot, s)` is not transverse to {lean}`g` form a null set of {lean}`S`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse [LindelofSpace M]
     [MeasurableSpace ES] [BorelSpace ES]
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g) (hgi : IsEmbedding g)
@@ -225,10 +232,11 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse [LindelofSpace M]
   exact (isRegularPoint_snd_fst_transverseFiberProduct_iff hn hF hg htrans
     ⟨((x, s), z), hxz⟩).1 hreg'
 
-/-- **Generic slices are transverse.** Let `M`, `S`, `N` and `Z` be manifolds without boundary,
-and let `F : M × S → N` be a `C^n` family of maps, transverse to a `C^n` map `g : Z → N` that
-is a topological embedding, where `M` is Lindelöf and `n > dim M + dim Z - dim N`, `n ≥ 1`.
-Then the parameters `s` for which the slice `F (·, s)` is transverse to `g` are dense in `S`. -/
+/-- *Generic slices are transverse.* Let {lean}`M`, {lean}`S`, {lean}`N` and {lean}`Z` be manifolds
+without boundary, and let $`F : M \times S \to N` be a $`C^n` family of maps, transverse to a $`C^n`
+map $`g : Z \to N` that is a topological embedding, where {lean}`M` is Lindelöf and
+$`n > \dim M + \dim Z - \dim N`, $`n \ge 1`. Then the parameters $`s` for which the slice
+$`F (\cdot, s)` is transverse to {lean}`g` are dense in {lean}`S`. -/
 theorem _root_.ContMDiff.dense_setOf_forall_transverse [LindelofSpace M]
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g) (hgi : IsEmbedding g)
     (hk : ((finrank ℝ EM + finrank ℝ EZ - finrank ℝ EN + 1 : ℕ) : ℕ∞ω) ≤ n)
@@ -248,10 +256,11 @@ theorem _root_.ContMDiff.dense_setOf_forall_transverse [LindelofSpace M]
 omit [IM.Boundaryless] [IS.Boundaryless] [IZ.Boundaryless] [FiniteDimensional ℝ EM]
   [FiniteDimensional ℝ ES] [FiniteDimensional ℝ EZ] [IsManifold IM n M] [IsManifold IS n S]
   [IsManifold IN n N] [IsManifold IZ n Z] [IN.Boundaryless] [FiniteDimensional ℝ EN] in
-/-- If `F` is transverse to `g` at `((x, s), z)`, the family `(F (x, s), g z)` of maps
-`M × Z → N × N` is transverse to the diagonal at `((x, z), s)`: writing `a - b = dF w + dg u`,
-the vector `(a, b)` is `(dF w, dg u) + (c, c)` with `c = b - dg u`. The point `y` of the diagonal
-enters only through the identification of tangent spaces. -/
+/-- If {lean}`F` is transverse to {lean}`g` at $`((x, s), z)`, the family {lean}`(F (x, s), g z)` of
+maps $`M \times Z \to N \times N` is transverse to the diagonal at $`((x, z), s)`: writing
+$`a - b = \operatorname{dF}(w) + \operatorname{dg}(u)`, the vector $`(a, b)` is
+$`(\operatorname{dF}(w), \operatorname{dg}(u)) + (c, c)` with $`c = b - \operatorname{dg}(u)`. The
+point {lean}`y` of the diagonal enters only through the identification of tangent spaces. -/
 private theorem sup_range_mfderiv_prodMk_eq_top (hn0 : n ≠ 0)
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g) {x : M} {z : Z} {s : S}
     (y : N) (htrans : (mfderiv (IM.prod IS) IN F (x, s)).range ⊔
@@ -309,9 +318,10 @@ private theorem sup_range_mfderiv_prodMk_eq_top (hn0 : n ≠ 0)
 omit [IM.Boundaryless] [IS.Boundaryless] [IZ.Boundaryless] [FiniteDimensional ℝ EM]
   [FiniteDimensional ℝ ES] [FiniteDimensional ℝ EZ] [IsManifold IM n M] [IsManifold IS n S]
   [IsManifold IN n N] [IsManifold IZ n Z] [IN.Boundaryless] [FiniteDimensional ℝ EN] in
-/-- If the slice `(x, z) ↦ (F (x, s), g z)` is transverse to the diagonal of `N × N` at a point
-`(x, z)` with `F (x, s) = g z`, then the slice `F (·, s)` is transverse to `g` there: a vector `a`
-is `dF u₁ + dg (-u₂)` when `(a, 0) = (dF u₁, dg u₂) + (c, c)`. -/
+/-- If the slice $`(x, z) \mapsto (F (x, s), g z)` is transverse to the diagonal of $`N \times N` at
+a point $`(x, z)` with {lean}`F (x, s) = g z`, then the slice $`F (\cdot, s)` is transverse to
+{lean}`g` there: a vector $`a` is $`\operatorname{dF}(u_1) + dg(-u_2)` when
+$`(a, 0) = (\operatorname{dF}(u_1), dg(u_2)) + (c, c)`. -/
 private theorem sup_range_mfderiv_eq_top_of_sup_range_mfderiv_prodMk_eq_top (hn0 : n ≠ 0)
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g) {x : M} {z : Z} {s : S}
     (hsl : (mfderiv (IM.prod IZ) (IN.prod IN) (fun q : M × Z ↦ (F (q.1, s), g q.2)) (x, z)).range ⊔
@@ -347,13 +357,15 @@ private theorem sup_range_mfderiv_eq_top_of_sup_range_mfderiv_prodMk_eq_top (hn0
   congr 1
   exact (map_neg _ u.2).trans (congrArg Neg.neg (ContinuousLinearMap.comp_apply _ _ u.2))
 
-/-- **Parametric transversality to an arbitrary map.** Let `M`, `S`, `N` and `Z` be manifolds
-without boundary, with `M` and `Z` second countable, let `F : M × S → N` be a `C^n` family of
-maps and `g : Z → N` a `C^n` map, where `n > dim M + dim Z - dim N`, `n ≥ 1`. If `F` is
-transverse to `g`, then the parameters `s` for which the slice `F (·, s)` is not transverse to `g`
-form a null set of `S`.
+/-- *Parametric transversality to an arbitrary map.* Let {lean}`M`, {lean}`S`, {lean}`N` and
+{lean}`Z` be manifolds without boundary, with {lean}`M` and {lean}`Z` second countable, let
+$`F : M \times S \to N` be a $`C^n` family of maps and $`g : Z \to N` a $`C^n` map, where
+$`n > \dim M + \dim Z - \dim N`, $`n \ge 1`. If {lean}`F` is transverse to {lean}`g`, then the
+parameters $`s` for which the slice $`F (\cdot, s)` is not transverse to {lean}`g` form a null set
+of {lean}`S`.
 
-Here `g` need not be an embedding, unlike in `ContMDiff.isNullSet_setOf_exists_not_transverse`. -/
+Here {lean}`g` need not be an embedding, unlike in
+{name}`ContMDiff.isNullSet_setOf_exists_not_transverse`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_of_secondCountableTopology
     [SecondCountableTopology M] [SecondCountableTopology Z] [MeasurableSpace ES] [BorelSpace ES]
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g)
@@ -386,10 +398,10 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_of_secondCountabl
   dsimp only at hxz hsl ⊢
   exact sup_range_mfderiv_eq_top_of_sup_range_mfderiv_prodMk_eq_top hn0 hF hg hsl
 
-/-- **Generic slices miss a map of small dimension.** Let `F : M × S → N` be a `C^n` family of
-maps, `n ≥ 1`, and `g : Z → N` a `C^n` map, with `M` and `Z` second countable and
-`dim M + dim Z < dim N`. If `F` is transverse to `g`, then the parameters `s` for which the slice
-`F (·, s)` meets `g` form a null set of `S`. -/
+/-- *Generic slices miss a map of small dimension.* Let $`F : M \times S \to N` be a $`C^n` family
+of maps, $`n \ge 1`, and $`g : Z \to N` a $`C^n` map, with {lean}`M` and {lean}`Z` second countable
+and $`\dim M + \dim Z < \dim N`. If {lean}`F` is transverse to {lean}`g`, then the parameters $`s`
+for which the slice $`F (\cdot, s)` meets {lean}`g` form a null set of {lean}`S`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt
     [SecondCountableTopology M] [SecondCountableTopology Z] [MeasurableSpace ES] [BorelSpace ES]
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g) (hn : 1 ≤ n)
@@ -411,13 +423,14 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt
     _ ≤ finrank ℝ EM + finrank ℝ EZ :=
         add_le_add (LinearMap.finrank_range_le _) (LinearMap.finrank_range_le _)
 
-/-- **Generic incidence sets are manifolds of the expected dimension.** Let `F : M × S → N` be a
-`C^n` family of maps and `g : Z → N` a `C^n` map, with `M` and `Z` second countable and
-`n > dim M + dim Z - dim N`, `n ≥ 1`. If `F` is transverse to `g`, then for all parameters `s`
-outside a null set of `S` the incidence set `{(x, z) | F (x, s) = g z}` is a `C^n` manifold of
-dimension `dim M + dim Z - dim N`, embedded in `M × Z`: its atlas is the transverse fibre product
-atlas of the slice `F (·, s)` and `g`
-(`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding`). -/
+/-- *Generic incidence sets are manifolds of the expected dimension.* Let $`F : M \times S \to N` be
+a $`C^n` family of maps and $`g : Z \to N` a $`C^n` map, with {lean}`M` and {lean}`Z` second
+countable and $`n > \dim M + \dim Z - \dim N`, $`n \ge 1`. If {lean}`F` is transverse to {lean}`g`,
+then for all parameters $`s` outside a null set of {lean}`S` the incidence set
+$`\{(x, z) \mid F(x, s) = g(z)\}` is a $`C^n` manifold of dimension $`\dim M + \dim Z - \dim N`,
+embedded in $`M \times Z`: its atlas is the transverse fibre product atlas of the slice
+$`F (\cdot, s)` and {lean}`g`
+({name}`TauCeti.exists_isManifold_transverseFiberProduct_isSmoothEmbedding`). -/
 theorem _root_.ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding
     [SecondCountableTopology M] [SecondCountableTopology Z] [MeasurableSpace ES] [BorelSpace ES]
     (hF : ContMDiff (IM.prod IS) IN n F) (hg : ContMDiff IZ IN n g)

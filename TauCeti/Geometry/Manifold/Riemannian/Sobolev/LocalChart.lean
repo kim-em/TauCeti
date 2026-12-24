@@ -10,57 +10,62 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 import TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H¹(M)` is the space of functions that are `W^{1,2}` in charts
+# $`H^1(M)` is the space of functions that are $`W^{1,2}` in charts
 
-Let `M` be a closed smooth manifold with a continuous Riemannian metric, and let
-`H¹(M)` (`TauCeti.Manifold.SobolevH1`) be the completion of the smooth functions on `M` for the
-norm `(∫ u² dV + ∫ ‖∇u‖² dV)^(1/2)`. This file proves that the completion is the Sobolev space
-defined in charts: a function `f ∈ L²(M)` is the value of an element of `H¹(M)` exactly when,
-near every point `p`, its reading `f ∘ φ⁻¹` in the chart `φ = L ∘ extChartAt I p` agrees almost
-everywhere with an element of `W^{1,2}(Ω)` on an open set `Ω` of coordinates around `φ p`
-(`TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_forall_exists_w1p`).
+Let $`M` be a closed smooth manifold with a continuous Riemannian metric, and let $`H^1(M)`
+({name}`TauCeti.Manifold.SobolevH1`) be the completion of the smooth functions on $`M` for the norm
+$`\left(\int u^2 \, dV + \int \|\nabla u\|^2 \, dV\right)^{1/2}`. This file proves that the
+completion is the Sobolev space defined in charts: a function $`f \in L^2(M)` is the value of an
+element of $`H^1(M)` exactly when, near every point $`p`, its reading $`f \circ \varphi^{-1}` in the
+chart $`\varphi = L \circ \operatorname{extChartAt}(I, p)` agrees almost everywhere with an element
+of $`W^{1,2}(\Omega)` on an open set $`\Omega` of coordinates around $`\varphi p`
+({forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_forall_exists_w1p`).
 
-One direction is the chart reading `H¹(M) → W^{1,2}(Ω)`
-(`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). The converse
-(`TauCeti.Manifold.SobolevH1.exists_toLp_eq_of_forall_exists_w1p`) says that every function which
-is locally `W^{1,2}` in charts is approximated in the `H¹` norm by smooth functions on `M`.
+One direction is the chart reading $`H^1(M) \to W^{1,2}(\Omega)`
+({name}`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). The converse
+({forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_of_forall_exists_w1p`) says that every function
+which is locally $`W^{1,2}` in charts is approximated in the $`H^1` norm by smooth functions on
+$`M`.
 
 ## The argument
 
-The statement is local. Near a point `p`, the chart density is bounded and the Riemannian length
-of a gradient is at most a fixed multiple of the length of the coordinate gradient
-(`TauCeti.Manifold.exists_eventually_norm_mgradient_le_mul_norm_fderiv_comp_extChartAt_symm`).
-Hence a smooth function `Φ` on `M` supported in a fixed compact set `Q` of the chart
-neighbourhood, and equal to a test function `ϑ` in the chart, has `‖Φ‖_{H¹} ≤ A ‖ϑ‖_{W^{1,2}}`
-with `A` independent of `Φ`; this uses the comparison of integrals over a chart neighbourhood
-with integrals in coordinates
-(`TauCeti.exists_setLIntegral_inter_preimage_le_mul_setLIntegral_comp_extChartAt_symm`).
+The statement is local. Near a point $`p`, the chart density is bounded and the Riemannian length of
+a gradient is at most a fixed multiple of the length of the coordinate gradient
+({name}`TauCeti.Manifold.exists_eventually_norm_mgradient_le_mul_norm_fderiv_comp_extChartAt_symm`).
+Hence a smooth function $`\Phi` on $`M` supported in a fixed compact set $`Q` of the chart
+neighbourhood, and equal to a test function $`\vartheta` in the chart, has
+$`\|\Phi\|_{H^1} \le A \|\vartheta\|_{W^{1,2}}` with $`A` independent of $`\Phi`; this uses the
+comparison of integrals over a chart neighbourhood with integrals in coordinates
+({name}`TauCeti.exists_setLIntegral_inter_preimage_le_mul_setLIntegral_comp_extChartAt_symm`).
 
-Let `χ` be a smooth function supported near `p`. In the chart, `χ f` is the product of the chart
-reading of `f`, an element of `W^{1,2}(Ω)`, with a compactly supported smooth function, so it is
-an element `v` of `W^{1,2}` of the whole coordinate space with compact support
-(`TauCeti.W1p.exists_top_value_gradient_ae_eq_mul_sub_const`). Test functions are dense in it
-(`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`); after multiplying them by a fixed cutoff equal to
-`1` on the support of `v`, the approximants `ϑₙ` are supported in a fixed compact set. Transplanted
-to `M` they give smooth functions `Φₙ`
-(`TauCeti.Manifold.exists_contMDiff_comp_extChartAt_symm_comp_symm_eq`) which form a Cauchy
-sequence in `H¹(M)` by the estimate above, and whose values converge to `χ f` in `L²(M)`. So
-`χ f` is the value of the limit. A smooth partition of unity subordinate to such neighbourhoods
-writes `f` as a finite sum of functions `χ f`.
+Let $`\chi` be a smooth function supported near $`p`. In the chart, $`\chi f` is the product of the
+chart reading of $`f`, an element of $`W^{1,2}(\Omega)`, with a compactly supported smooth function,
+so it is an element $`v` of $`W^{1,2}` of the whole coordinate space with compact support
+({name}`TauCeti.W1p.exists_top_value_gradient_ae_eq_mul_sub_const`). Test functions are dense in it
+({name}`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`); after multiplying them by a fixed cutoff equal
+to $`1` on the support of $`v`, the approximants $`\vartheta_n` are supported in a fixed compact
+set. Transplanted to $`M` they give smooth functions $`\Phi_n`
+({name}`TauCeti.Manifold.exists_contMDiff_comp_extChartAt_symm_comp_symm_eq`) which form a Cauchy
+sequence in $`H^1(M)` by the estimate above, and whose values converge to $`\chi f` in $`L^2(M)`. So
+$`\chi f` is the value of the limit. A smooth partition of unity subordinate to such neighbourhoods
+writes $`f` as a finite sum of functions $`\chi f`.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_toLp_eq_of_forall_exists_w1p`: a function in `L²(M)` which is
-  `W^{1,2}` in a chart near every point is the value of an element of `H¹(M)`.
-* `TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_forall_exists_w1p`: the characterization of the
-  values of `H¹(M)` in `L²(M)` by charts.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_of_forall_exists_w1p`: a function in $`L^2(M)`
+  which is $`W^{1,2}` in a chart near every point is the value of an element of $`H^1(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_forall_exists_w1p`: the characterization
+  of the values of $`H^1(M)` in $`L^2(M)` by charts.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §2.2.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §2.2.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), §2.1.
 -/
 
@@ -78,8 +83,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-/-- If `L⁻¹` maps a set `B` of coordinates into the chart target at `p`, the chart image of a
-subset `S` of `B` lies in the chart neighbourhood of `B`. -/
+/-- If $`L^{-1}` maps a set {lean}`B` of coordinates into the chart target at {lean}`p`, the chart
+image of a subset {lean}`S` of {lean}`B` lies in the chart neighbourhood of {lean}`B`. -/
 private theorem image_symm_subset_source_inter_preimage {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (L : E ≃L[ℝ] F) (p : M) {S B : Set F} (hSB : S ⊆ B)
     (hBt : ∀ y ∈ B, L.symm y ∈ (extChartAt I p).target) :
@@ -97,8 +102,8 @@ variable [I.Boundaryless] [CompactSpace M] [T2Space M] [IsManifold I ∞ M] [Mea
   [MeasureSpace F] [BorelSpace F] [(volume : Measure F).IsAddHaarMeasure]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- An `L²` bound by a multiple of the `L²` norm of an element of an `Lp` space, read as a bound on
-real norms. -/
+/-- An $`L^2` bound by a multiple of the $`L^2` norm of an element of an {name}`Lp` space, read as a
+bound on real norms. -/
 private theorem toReal_eLpNorm_le_mul_norm {X α : Type*} [NormedAddCommGroup X]
     [MeasurableSpace α] {g : M → ℝ} {ν : Measure α} {h : Lp X 2 ν} {C : ℝ≥0∞} (hC : C ≠ ⊤)
     (hgh : eLpNorm g 2 (riemannianVolume I M) ≤ C * eLpNorm h 2 ν) :
@@ -110,8 +115,8 @@ omit [I.Boundaryless] [CompactSpace M] [T2Space M] [IsManifold I ∞ M] [Measura
   [BorelSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [BorelSpace F] [(volume : Measure F).IsAddHaarMeasure] in
-/-- The `L²` norm on a subset `V` of a function agreeing almost everywhere with the coercion of
-an element of `Lp` over the whole space is at most the norm of that element. -/
+/-- The $`L^2` norm on a subset {lean}`V` of a function agreeing almost everywhere with the coercion
+of an element of {name}`Lp` over the whole space is at most the norm of that element. -/
 private theorem eLpNorm_restrict_le_of_ae_eq {X : Type*} [NormedAddCommGroup X] {f g : F → X}
     (hfg : g =ᵐ[volume] f) (V : Set F) :
     eLpNorm f 2 (volume.restrict V) ≤ eLpNorm g 2 (volume.restrict ((⊤ : Opens F) : Set F)) :=
@@ -122,8 +127,8 @@ private theorem eLpNorm_restrict_le_of_ae_eq {X : Type*} [NormedAddCommGroup X] 
 
 omit [I.Boundaryless] [T2Space M] [FiniteDimensional ℝ F] [MeasureSpace F] [BorelSpace F]
   [(volume : Measure F).IsAddHaarMeasure] in
-/-- The `H¹` norm of a smooth function is at most `a + b` when the `L²` norms of the function and
-of the length of its gradient are at most `a` and `b`. -/
+/-- The $`H^1` norm of a smooth function is at most $`a + b` when the $`L^2` norms of the function
+and of the length of its gradient are at most {lean}`a` and {lean}`b`. -/
 private theorem norm_ofSmooth_le_add {Φ : C^∞⟮I, M; ℝ⟯} {a b : ℝ}
     (ha : ‖toLp (ofSmooth Φ)‖ ≤ a)
     (hb : ‖ContinuousMap.toLp 2 (riemannianVolume I M) ℝ ⟨fun x ↦ ‖mgradient I Φ x‖,
@@ -148,9 +153,10 @@ private theorem norm_ofSmooth_le_add {Φ : C^∞⟮I, M; ℝ⟯} {a b : ℝ}
 omit [I.Boundaryless] [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [MeasureSpace F] [BorelSpace F]
   [(volume : Measure F).IsAddHaarMeasure] in
-/-- If on the coordinate ball of radius `r` around `y₀ = L (φ p)` the length of a gradient is at
-most `C₂` times the length of the coordinate derivative, then the gradient of a function `Φ` on `M`
-agreeing in the chart with a differentiable `ϑ` on that ball is at most `C₂ ‖L‖ ‖∇ϑ‖` there. -/
+/-- If on the coordinate ball of radius {lean}`r` around $`y_0 = L(\varphi(p))` the length of a
+gradient is at most {lean}`C₂` times the length of the coordinate derivative, then the gradient of a
+function {lean}`Φ` on {lean}`M` agreeing in the chart with a differentiable {lean}`ϑ` on that ball
+is at most $`C_2 \|L\| \|\nabla\vartheta\|` there. -/
 private theorem norm_mgradient_le_of_forall_eq (L : E ≃L[ℝ] F) (p : M) {r C₂ : ℝ} (hC₂ : 0 ≤ C₂)
     (hgrad : ∀ y ∈ ball (L (extChartAt I p p)) r, ∀ f : M → ℝ,
       DifferentiableAt ℝ (f ∘ (extChartAt I p).symm) (L.symm y) →
@@ -177,10 +183,10 @@ private theorem norm_mgradient_le_of_forall_eq (L : E ≃L[ℝ] F) (p : M) {r C�
   exact ContinuousLinearMap.opNorm_comp_le _ _
 
 omit [I.Boundaryless] [T2Space M] in
-/-- If the `L²(M)` norm of the length of the gradient of a smooth `Φ` is at most `C` times the
-`L²(V)` norm of its reading through `ψ : F → M`, and that reading is at most `K ‖∇ϑ‖` on `V` for
-a test function `ϑ`, then the length of the gradient of `Φ` has `L²` norm at most
-`C K ‖ϑ‖_{W^{1,2}}`. -/
+/-- If the $`L^2(M)` norm of the length of the gradient of a smooth {lean}`Φ` is at most {lean}`C`
+times the $`L^2(V)` norm of its reading through $`\psi : F \to M`, and that reading is at most
+$`K \|\nabla\vartheta\|` on {lean}`V` for a test function {lean}`ϑ`, then the length of the gradient
+of {lean}`Φ` has $`L^2` norm at most $`C K \|\vartheta\|_{W^{1,2}}`. -/
 private theorem norm_toLp_norm_mgradient_le_of_ae_le {ψ : F → M} {V : Set F} {C : ℝ≥0∞}
     (hC : C ≠ ⊤) {K : ℝ} (hK : 0 ≤ K) {Φ : C^∞⟮I, M; ℝ⟯} {ϑ : 𝓓((⊤ : Opens F), ℝ)}
     (h1 : eLpNorm (fun x ↦ ‖mgradient I Φ x‖) 2 (riemannianVolume I M) ≤
@@ -211,12 +217,13 @@ private theorem norm_toLp_norm_mgradient_le_of_ae_le {ψ : F → M} {V : Set F} 
     _ ≤ C.toReal * K * ‖u‖ := by gcongr; exact W1p.norm_gradient_le _
 
 omit [I.Boundaryless] in
-/-- **The `H¹` norm of a function transplanted from a chart.** Let `r > R > 0` be such that on
-the coordinate ball of radius `r` around `y₀ = L (φ p)` the inverse chart is defined and the
-length of a gradient is at most `C₂` times the length of the coordinate derivative, and let `Kθ`
-be a compact subset of the ball of radius `R`. A smooth function `Φ` on `M` vanishing outside the
-chart image of `Kθ`, which in the chart agrees with a test function `ϑ`, has `H¹` norm at most a
-constant multiple, independent of `Φ` and `ϑ`, of the `W^{1,2}` norm of `ϑ`. -/
+/-- *The $`H^1` norm of a function transplanted from a chart.* Let $`r > R > 0` be such that on the
+coordinate ball of radius {lean}`r` around $`y_0 = L(\varphi(p))` the inverse chart is defined and
+the length of a gradient is at most {lean}`C₂` times the length of the coordinate derivative, and
+let {lean}`Kθ` be a compact subset of the ball of radius {lean}`R`. A smooth function $`\Phi` on
+{lean}`M` vanishing outside the chart image of {lean}`Kθ`, which in the chart agrees with a test
+function $`\vartheta`, has $`H^1` norm at most a constant multiple, independent of $`\Phi` and
+$`\vartheta`, of the $`W^{1,2}` norm of $`\vartheta`. -/
 private theorem exists_norm_ofSmooth_le (L : E ≃L[ℝ] F) (p : M) {r R C₂ : ℝ} (hC₂ : 0 ≤ C₂)
     (hrt : ∀ y ∈ ball (L (extChartAt I p p)) r, L.symm y ∈ (extChartAt I p).target)
     (hgrad : ∀ y ∈ ball (L (extChartAt I p p)) r, ∀ f : M → ℝ,
@@ -284,10 +291,10 @@ omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] [MeasurableSpace M] 
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [MeasureSpace F] [BorelSpace F]
   [(volume : Measure F).IsAddHaarMeasure] in
-/-- A smooth function `χ` on `M` supported in the chart image of the coordinate ball of radius
-`r / 4` around `y₀ = L (φ p)`, read in the chart, extends to a smooth function on `F` supported in
-the closed ball of radius `r / 2`, provided the inverse chart is defined on the ball of radius
-`r`. -/
+/-- A smooth function {lean}`χ` on {lean}`M` supported in the chart image of the coordinate ball of
+radius $`r / 4` around $`y_0 = L(\varphi(p))`, read in the chart, extends to a smooth function on
+{lean}`F` supported in the closed ball of radius $`r / 2`, provided the inverse chart is defined on
+the ball of radius {lean}`r`. -/
 private theorem exists_contDiff_eq_comp (L : E ≃L[ℝ] F) (p : M) {r : ℝ} (hr : 0 < r)
     (hrt : ∀ y ∈ ball (L (extChartAt I p p)) r, L.symm y ∈ (extChartAt I p).target)
     {χ : M → ℝ} (hχ : ContMDiff I 𝓘(ℝ) ∞ χ) (hχN : tsupport χ ⊆ (extChartAt I p).source ∩
@@ -325,9 +332,9 @@ private theorem exists_contDiff_eq_comp (L : E ≃L[ℝ] F) (p : M) {r : ℝ} (h
 
 omit [CompactSpace M] [T2Space M] [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℝ F]
   [MeasureSpace F] [BorelSpace F] [(volume : Measure F).IsAddHaarMeasure] in
-/-- Inside every neighbourhood `Ω` of `L (φ p)` there is a coordinate ball around `L (φ p)` on
-which the inverse chart is defined and the length of a gradient is at most a fixed multiple of
-the length of the coordinate derivative. -/
+/-- Inside every neighbourhood {lean}`Ω` of $`L(\varphi(p))` there is a coordinate ball around
+$`L(\varphi(p))` on which the inverse chart is defined and the length of a gradient is at most a
+fixed multiple of the length of the coordinate derivative. -/
 private theorem exists_ball_subset_and_norm_mgradient_le (L : E ≃L[ℝ] F) (p : M) {Ω : Set F}
     (hΩ : Ω ∈ 𝓝 (L (extChartAt I p p))) :
     ∃ C₂ : ℝ, 0 ≤ C₂ ∧ ∃ r > 0, ball (L (extChartAt I p p)) r ⊆ Ω ∧
@@ -355,11 +362,11 @@ private theorem exists_ball_subset_and_norm_mgradient_le (L : E ≃L[ℝ] F) (p 
   exact h hg
 
 omit [I.Boundaryless] [T2Space M] in
-/-- Let the `L²` norm of a function vanishing outside the chart neighbourhood `S_B` of a set `B`
-of coordinates be at most `C` times the `L²(B)` norm of its reading in the chart. If a smooth `Φ`
-and `g ∈ L²(M)` vanish outside `S_B`, and in the chart `Φ - g` agrees almost everywhere on `B`
-with `ϑ - v` for a test function `ϑ` and `v ∈ W^{1,2}`, then `‖Φ - g‖_{L²(M)}` is at most
-`C ‖ϑ - v‖_{W^{1,2}}`. -/
+/-- Let the $`L^2` norm of a function vanishing outside the chart neighbourhood $`S_B` of a set
+{lean}`B` of coordinates be at most {lean}`C` times the $`L^2(B)` norm of its reading in the chart.
+If a smooth {lean}`Φ` and $`g \in L^2(M)` vanish outside $`S_B`, and in the chart $`\Phi - g` agrees
+almost everywhere on {lean}`B` with $`\vartheta - v` for a test function {lean}`ϑ` and
+$`v \in W^{1,2}`, then $`\|\Phi - g\|_{L^2(M)}` is at most $`C \|\vartheta - v\|_{W^{1,2}}`. -/
 private theorem norm_toLp_ofSmooth_sub_le (L : E ≃L[ℝ] F) (p : M) {B : Set F} {C : ℝ≥0∞}
     (hC : C ≠ ⊤)
     (hE2 : ∀ g : M → ℝ, AEStronglyMeasurable g (riemannianVolume I M) →
@@ -393,12 +400,13 @@ private theorem norm_toLp_ofSmooth_sub_le (L : E ≃L[ℝ] F) (p : M) {B : Set F
   exact eLpNorm_restrict_le_of_ae_eq hu B
 
 omit [I.Boundaryless] in
-/-- **A limit of transplanted test functions lies in `H¹(M)`.** Let `r > 0` be such that on the
-coordinate ball of radius `r` around `y₀ = L (φ p)` the inverse chart is defined and the length of
-a gradient is at most `C₂` times the length of the coordinate derivative. Let test functions `ϑₙ`,
-supported in a fixed compact subset `S` of the ball `B` of radius `3r/4`, converge in `W^{1,2}` to
-`v`. If `g ∈ L²(M)` vanishes outside the chart image of `B` and reads `v` in the chart on `B`, then
-`g` is the value of an element of `H¹(M)`: the limit of the test functions transplanted to `M`. -/
+/-- *A limit of transplanted test functions lies in $`H^1(M)`.* Let $`r > 0` be such that on the
+coordinate ball of radius {lean}`r` around $`y_0 = L(\varphi(p))` the inverse chart is defined and
+the length of a gradient is at most {lean}`C₂` times the length of the coordinate derivative. Let
+test functions $`\vartheta_n`, supported in a fixed compact subset {lean}`S` of the ball $`B` of
+radius $`3r/4`, converge in $`W^{1,2}` to {lean}`v`. If $`g \in L^2(M)` vanishes outside the chart
+image of $`B` and reads {lean}`v` in the chart on $`B`, then {lean}`g` is the value of an element of
+$`H^1(M)`: the limit of the test functions transplanted to {lean}`M`. -/
 private theorem exists_toLp_ae_eq_of_tendsto_ofTestFunctionₗ (L : E ≃L[ℝ] F) (p : M)
     {r C₂ : ℝ} (hr : 0 < r) (hC₂ : 0 ≤ C₂)
     (hrt : ∀ y ∈ ball (L (extChartAt I p p)) r, L.symm y ∈ (extChartAt I p).target)
@@ -465,10 +473,11 @@ private theorem exists_toLp_ae_eq_of_tendsto_ofTestFunctionₗ (L : E ≃L[ℝ] 
   rw [tendsto_nhds_unique ((toLp.continuous.tendsto w).comp hw) hconv]
   exact hg.coeFn_toLp
 
-/-- **Localizations of a function which is `W^{1,2}` in a chart lie in `H¹(M)`.** If the reading
-of `f ∈ L²(M)` in the chart `L ∘ extChartAt I p` agrees on an open set `Ω` of coordinates around
-the image of `p` with an element of `W^{1,2}(Ω)`, then there is an open neighbourhood `N` of `p`
-such that `χ f` is the value of an element of `H¹(M)` for every smooth `χ` supported in `N`. -/
+/-- *Localizations of a function which is $`W^{1,2}` in a chart lie in $`H^1(M)`.* If the reading of
+$`f \in L^2(M)` in the chart {lean}`L ∘ extChartAt I p` agrees on an open set {lean}`Ω` of
+coordinates around the image of {lean}`p` with an element of $`W^{1,2}(\Omega)`, then there is an
+open neighbourhood $`N` of {lean}`p` such that $`\chi f` is the value of an element of $`H^1(M)` for
+every smooth $`\chi` supported in $`N`. -/
 private theorem exists_isOpen_forall_exists_toLp_ae_eq_mul (L : E ≃L[ℝ] F)
     (f : Lp ℝ 2 (riemannianVolume I M)) {p : M} {Ω : Opens F} (hpΩ : L (extChartAt I p p) ∈ Ω)
     (U : W1p volume Ω 2)
@@ -514,12 +523,12 @@ private theorem exists_isOpen_forall_exists_toLp_ae_eq_mul (L : E ≃L[ℝ] F)
     ae_restrict_of_ae hv] with y hy hUy hvy
   rw [hvy, hUy, hχF_eq y (ball_subset_ball (by linarith) hy)]
 
-/-- **Functions that are `W^{1,2}` in charts lie in `H¹(M)`.** Let `M` be a closed smooth manifold
-with a continuous Riemannian metric and `L` a continuous linear equivalence from the model space to
-a finite-dimensional inner product space `F` with a Haar measure. If near every point `p` the
-reading of `f ∈ L²(M)` in the chart `L ∘ extChartAt I p` agrees almost everywhere, on an open set
-`Ω` of coordinates around the image of `p`, with an element of `W^{1,2}(Ω)`, then `f` is the value
-of an element of `H¹(M)`. -/
+/-- *Functions that are $`W^{1,2}` in charts lie in $`H^1(M)`.* Let {lean}`M` be a closed smooth
+manifold with a continuous Riemannian metric and {lean}`L` a continuous linear equivalence from the
+model space to a finite-dimensional inner product space {lean}`F` with a Haar measure. If near every
+point $`p` the reading of $`f \in L^2(M)` in the chart $`L \circ \operatorname{extChartAt}(I, p)`
+agrees almost everywhere, on an open set $`\Omega` of coordinates around the image of $`p`, with an
+element of $`W^{1,2}(\Omega)`, then {lean}`f` is the value of an element of $`H^1(M)`. -/
 theorem exists_toLp_eq_of_forall_exists_w1p (L : E ≃L[ℝ] F) (f : Lp ℝ 2 (riemannianVolume I M))
     (hf : ∀ p : M, ∃ Ω : Opens F, L (extChartAt I p p) ∈ Ω ∧ ∃ U : W1p volume Ω 2,
       W1p.value U =ᵐ[volume.restrict (Ω : Set F)]
@@ -547,12 +556,13 @@ theorem exists_toLp_eq_of_forall_exists_w1p (L : E ≃L[ℝ] F) (f : Lp ℝ 2 (r
     (eventually_all_finset s).2 fun i _ ↦ hw i] with x hx hwx
   rw [hx, Finset.sum_congr rfl hwx, ← Finset.sum_mul, hsum, one_mul]
 
-/-- **`H¹(M)` is the space of functions that are `W^{1,2}` in charts.** Let `M` be a closed smooth
-manifold with a continuous Riemannian metric and `L` a continuous linear equivalence from the model
-space to a finite-dimensional inner product space `F` with a Haar measure. A function `f ∈ L²(M)`
-is the value of an element of the completion `H¹(M)` of the smooth functions exactly when, near
-every point `p`, its reading in the chart `L ∘ extChartAt I p` agrees almost everywhere, on an open
-set `Ω` of coordinates around the image of `p`, with an element of `W^{1,2}(Ω)`. -/
+/-- *$`H^1(M)` is the space of functions that are $`W^{1,2}` in charts.* Let {lean}`M` be a closed
+smooth manifold with a continuous Riemannian metric and {lean}`L` a continuous linear equivalence
+from the model space to a finite-dimensional inner product space {lean}`F` with a Haar measure. A
+function $`f \in L^2(M)` is the value of an element of the completion $`H^1(M)` of the smooth
+functions exactly when, near every point $`p`, its reading in the chart
+$`L \circ \operatorname{extChartAt}(I, p)` agrees almost everywhere, on an open set $`\Omega` of
+coordinates around the image of $`p`, with an element of $`W^{1,2}(\Omega)`. -/
 theorem exists_toLp_eq_iff_forall_exists_w1p (L : E ≃L[ℝ] F)
     (f : Lp ℝ 2 (riemannianVolume I M)) :
     (∃ w : SobolevH1 I M, toLp w = f) ↔ ∀ p : M, ∃ Ω : Opens F, L (extChartAt I p p) ∈ Ω ∧

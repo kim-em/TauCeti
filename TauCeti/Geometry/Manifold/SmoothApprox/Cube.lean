@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.Instances.Icc.CubeCollar
 import TauCeti.Geometry.Manifold.IsManifold.Pi
 
+set_option doc.verso true
+
 /-!
 # Regular representatives of cubical families
 
@@ -25,9 +27,10 @@ uses a smooth Euclidean embedding of the compact target.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* The loop-family formalizations in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* The loop-family formalizations in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

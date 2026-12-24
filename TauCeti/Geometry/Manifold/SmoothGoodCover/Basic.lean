@@ -14,66 +14,84 @@ import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.Compactness.Paracompact
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth good covers of smooth manifolds
 
-A *smooth good cover* (`TauCeti.SmoothGoodCover`) of a manifold `M` modelled on `I` is a locally
-finite indexed open cover `openSet : Index → Opens M` equipped, for every nonempty finite set `s`
-of indices whose open intersection `W = s.inf openSet` is nonempty, with a chosen center in `W` and
-a smooth homotopy `contract s hs hW : ℝ × W → W` equal to the constant map at the center at time
-`0`, equal to the identity at time `1`, and fixing the center at all times.
+A _smooth good cover_ ({forward}`TauCeti.SmoothGoodCover`) of a manifold $`M` modelled on $`I` is a
+locally finite indexed open cover {forward}`TauCeti.SmoothGoodCover.openSet`
+$`: \operatorname{Index} \to \operatorname{Opens}(M)` equipped, for every nonempty finite set $`s`
+of indices whose open intersection $`W = \inf_{i \in s} \operatorname{openSet}(i)` is nonempty, with
+a chosen center in $`W` and a smooth homotopy
+$`\operatorname{contract}(s, hs, hW) : \mathbb{R} \times W \to W` equal to the constant map at the
+center at time $`0`, equal to the identity at time $`1`, and fixing the center at all times.
 
-Parametrizing the contraction over all of `ℝ` makes each slice and time reparametrization globally
-smooth without boundary conditions, while `SmoothGoodCover.cylinderContract` restricts and swaps
-the factors to `W × [0, 1]` with model `I.prod (𝓡∂ 1)`, matching the cylinder domain of
-`TauCeti.homotopyOperator`. Every nonempty finite intersection is therefore contractible,
-path-connected, and connected (`SmoothGoodCover.contractibleSpace_inf`,
-`SmoothGoodCover.isPathConnected_inf`, `SmoothGoodCover.isConnected_inf`).
+Parametrizing the contraction over all of $`\mathbb{R}` makes each slice and time reparametrization
+globally smooth without boundary conditions, while
+{forward (full := TauCeti.SmoothGoodCover.cylinderContract)}`SmoothGoodCover.cylinderContract`
+restricts and swaps the factors to $`W \times [0, 1]` with the product of the model $`I` and the
+half-space model {lean}`modelWithCornersEuclideanHalfSpace 1`, matching the cylinder domain of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator")}`TauCeti.homotopyOperator`.
+Every nonempty finite intersection is therefore contractible, path-connected, and connected
+({forward (full := TauCeti.SmoothGoodCover.contractibleSpace_inf)}`SmoothGoodCover.contractibleSpace_inf`,
+{forward (full := TauCeti.SmoothGoodCover.isPathConnected_inf)}`SmoothGoodCover.isPathConnected_inf`,
+{forward (full := TauCeti.SmoothGoodCover.isConnected_inf)}`SmoothGoodCover.isConnected_inf`).
 
 To refine an arbitrary open cover of a finite-dimensional Hausdorff second-countable boundaryless
-smooth manifold by a smooth good cover (`TauCeti.exists_smoothGoodCover_refining`), we equip `M`
-with an auxiliary smooth Riemannian metric via `TauCeti.nonempty_contMDiffRiemannianMetric` and its
-extended metric `EMetricSpace.ofRiemannianMetric`, reducing to the Riemannian ball-refinement
-theorem `TauCeti.exists_smoothGoodCover_eball_refining`. By Whitehead's theorem in the form of
-`TauCeti.Manifold.exists_pos_isStronglyGeodesicallyConvex_eball`, small open Riemannian balls form
-a neighbourhood basis at each point consisting of strongly geodesically convex, uniformly normal
-open sets. Paracompactness refines the given open cover by a locally finite cover of such balls.
-Nonempty finite intersections inherit strong geodesic convexity and uniform normality, so radial
-geodesic contraction reparametrized by `Real.smoothTransition`
-(`TauCeti.Manifold.geodesicOpenContract`, packaged in `SmoothGoodCover.ofGeodesicallyConvex`)
+smooth manifold by a smooth good cover ({forward}`TauCeti.exists_smoothGoodCover_refining`), we
+equip $`M` with an auxiliary smooth Riemannian metric via
+{name}`TauCeti.nonempty_contMDiffRiemannianMetric` and its extended metric
+{name}`EMetricSpace.ofRiemannianMetric`, reducing to the Riemannian ball-refinement theorem
+{forward}`TauCeti.exists_smoothGoodCover_eball_refining`. By Whitehead's theorem in the form of
+{name}`TauCeti.Manifold.exists_pos_isStronglyGeodesicallyConvex_eball`, small open Riemannian balls
+form a neighbourhood basis at each point consisting of strongly geodesically convex, uniformly
+normal open sets. Paracompactness refines the given open cover by a locally finite cover of such
+balls. Nonempty finite intersections inherit strong geodesic convexity and uniform normality, so
+radial geodesic contraction reparametrized by {name}`Real.smoothTransition`
+({name}`TauCeti.Manifold.geodesicOpenContract`, packaged in
+{forward (full := TauCeti.SmoothGoodCover.ofGeodesicallyConvex)}`SmoothGoodCover.ofGeodesicallyConvex`)
 contracts each intersection smoothly inside itself to a chosen point. On a compact manifold, second
 countability is automatic and extracting a finite subcover gives
-`TauCeti.exists_finite_smoothGoodCover_eball_refining` and
-`TauCeti.exists_finite_smoothGoodCover_refining`.
+{forward}`TauCeti.exists_finite_smoothGoodCover_eball_refining` and
+{forward}`TauCeti.exists_finite_smoothGoodCover_refining`.
 
 ## Main definitions and results
 
-* `TauCeti.SmoothGoodCover`: locally finite open cover with smooth basepoint-fixing contractions on
-  all nonempty finite intersections, forming a `TopologicalSpace.IsOpenCover`
-  (`SmoothGoodCover.isOpenCover`).
-* `TauCeti.SmoothGoodCover.cylinderContract`: the cylinder-ordered contraction `W × [0, 1] → W`
-  smooth for `I.prod (𝓡∂ 1)`.
-* `TauCeti.SmoothGoodCover.contractibleSpace_inf`, `isPathConnected_inf`, `isConnected_inf`:
-  topological consequences on nonempty finite intersections.
-* `TauCeti.SmoothGoodCover.comap`, `SmoothGoodCover.exists_finite`, `SmoothGoodCover.ofIsEmpty`,
-  and `SmoothGoodCover.ofGeodesicallyConvex`: pullback along an index map, finite subcover
-  extraction on compact spaces, the empty cover, and assembly of a locally finite strongly
-  geodesically convex, uniformly normal cover into a smooth good cover.
-* `TauCeti.exists_smoothGoodCover_eball_refining` and
-  `TauCeti.exists_finite_smoothGoodCover_eball_refining`: smooth good refinement (and finite
-  refinement on a compact manifold) of any open cover on a finite-dimensional second-countable
-  boundaryless smooth Riemannian manifold by strongly geodesically convex, uniformly normal open
-  Riemannian balls `Metric.eball x (ENNReal.ofReal r)`.
-* `TauCeti.exists_smoothGoodCover_refining` and
-  `TauCeti.exists_finite_smoothGoodCover_refining`: metric-free smooth good refinement (and finite
-  refinement on a compact manifold) of any open cover on a finite-dimensional Hausdorff
+* {forward}`TauCeti.SmoothGoodCover`: locally finite open cover with smooth basepoint-fixing
+  contractions on all nonempty finite intersections, forming a {name}`TopologicalSpace.IsOpenCover`
+  ({forward (full := TauCeti.SmoothGoodCover.isOpenCover)}`SmoothGoodCover.isOpenCover`).
+* {forward}`TauCeti.SmoothGoodCover.cylinderContract`: the cylinder-ordered contraction
+  $`W \times [0, 1] \to W` smooth for the product {name}`ModelWithCorners.prod` of $`I` with the
+  half-space model {name}`modelWithCornersEuclideanHalfSpace` in dimension $`1`.
+* {forward}`TauCeti.SmoothGoodCover.contractibleSpace_inf`,
+  {forward (full := TauCeti.SmoothGoodCover.isPathConnected_inf)}`isPathConnected_inf`,
+  {forward (full := TauCeti.SmoothGoodCover.isConnected_inf)}`isConnected_inf`: topological
+  consequences on nonempty finite intersections.
+* {forward}`TauCeti.SmoothGoodCover.comap`,
+  {forward (full := TauCeti.SmoothGoodCover.exists_finite)}`SmoothGoodCover.exists_finite`,
+  {forward (full := TauCeti.SmoothGoodCover.ofIsEmpty)}`SmoothGoodCover.ofIsEmpty`, and
+  {forward (full := TauCeti.SmoothGoodCover.ofGeodesicallyConvex)}`SmoothGoodCover.ofGeodesicallyConvex`:
+  pullback along an index map, finite subcover extraction on compact spaces, the empty cover, and
+  assembly of a locally finite strongly geodesically convex, uniformly normal cover into a smooth
+  good cover.
+* {forward}`TauCeti.exists_smoothGoodCover_eball_refining` and
+  {forward}`TauCeti.exists_finite_smoothGoodCover_eball_refining`: smooth good refinement (and
+  finite refinement on a compact manifold) of any open cover on a finite-dimensional
+  second-countable boundaryless smooth Riemannian manifold by strongly geodesically convex,
+  uniformly normal open Riemannian balls {name}`Metric.eball` around $`x` of radius
+  {name}`ENNReal.ofReal` $`r`.
+* {forward}`TauCeti.exists_smoothGoodCover_refining` and
+  {forward}`TauCeti.exists_finite_smoothGoodCover_refining`: metric-free smooth good refinement (and
+  finite refinement on a compact manifold) of any open cover on a finite-dimensional Hausdorff
   second-countable boundaryless smooth manifold.
 
 ## References
 
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Springer GTM 82 (1982), §5.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Theorem 6.17.
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Springer GTM 82 (1982), §5.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Theorem 6.17.
 -/
 
 public section
@@ -93,10 +111,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A *smooth good cover* of a manifold `M` modelled on `I`: a locally finite open cover whose
-every nonempty finite intersection `W` carries a chosen center in `W` and a smooth homotopy
-`ℝ × W → W` from the constant map at the center (at time `0`) to the identity (at time `1`) fixing
-the center at all times. -/
+/-- A _smooth good cover_ of a manifold {lean}`M` modelled on {lean}`I`: a locally finite open cover
+whose every nonempty finite intersection $`W` carries a chosen center in $`W` and a smooth homotopy
+$`\mathbb{R} \times W \to W` from the constant map at the center (at time $`0`) to the identity (at
+time $`1`) fixing the center at all times. -/
 structure SmoothGoodCover where
   /-- The index type of the cover. -/
   Index : Type u
@@ -124,7 +142,7 @@ namespace SmoothGoodCover
 variable {I} (C : SmoothGoodCover I (M := M))
 
 /-- Two smooth good covers with equal index types, open-set families, and contractions are equal;
-each center is uniquely determined as the value of its contraction at time `0`. -/
+each center is uniquely determined as the value of its contraction at time $`0`. -/
 theorem ext {C₁ C₂ : SmoothGoodCover I (M := M)} (hIdx : C₁.Index = C₂.Index)
     (hOpen : HEq C₁.openSet C₂.openSet) (hContract : HEq C₁.contract C₂.contract) :
     C₁ = C₂ := by
@@ -138,46 +156,54 @@ theorem ext {C₁ C₂ : SmoothGoodCover I (M := M)} (hIdx : C₁.Index = C₂.I
   let x₀ : ↥(s.inf open₁) := ⟨hW.some, hW.some_mem⟩
   exact (z₁ s hs hW x₀).symm.trans (z₂ s hs hW x₀)
 
-/-- The supremum in `Opens M` of the members of a smooth good cover is `⊤`. -/
+/-- The supremum in {lean}`Opens M` of the members of a smooth good cover is {lean}`(⊤ : Opens M)`.
+-/
 @[simp]
 theorem iSup_openSet : (⨆ i, C.openSet i) = ⊤ := by
   ext x
   simp [C.covers x]
 
-/-- The open sets of a smooth good cover form a `TopologicalSpace.IsOpenCover`. -/
+/-- The open sets of a smooth good cover form a {name}`TopologicalSpace.IsOpenCover`. -/
 theorem isOpenCover : IsOpenCover C.openSet :=
   .mk C.iSup_openSet
 
-/-- The open sets of a smooth good cover cover `Set.univ`. -/
+/-- The open sets of a smooth good cover cover {name}`Set.univ`. -/
 @[simp]
 theorem iUnion_openSet : (⋃ i, (C.openSet i : Set M)) = univ :=
   C.isOpenCover.iSup_set_eq_univ
 
-/-- The underlying set of a finite intersection `s.inf C.openSet` is `⋂ i ∈ s, C.openSet i`. -/
+/-- The underlying set of a finite intersection {lean}`s.inf C.openSet` is
+{lean}`⋂ i ∈ s, (C.openSet i : Set M)`.
+-/
 theorem coe_inf_openSet (s : Finset C.Index) :
     ((s.inf C.openSet : Opens M) : Set M) = ⋂ i ∈ s, (C.openSet i : Set M) :=
   (Opens.coe_finset_inf C.openSet s).trans (Finset.inf_set_eq_iInter s _)
 
-/-- Membership in `s.inf C.openSet` is membership in `C.openSet i` for each `i ∈ s`. -/
+/-- Membership in {lean}`s.inf C.openSet` is membership in {lean}`C.openSet` $`i` for each
+$`i \in s`. -/
 theorem mem_inf_openSet {s : Finset C.Index} {x : M} :
     x ∈ (s.inf C.openSet : Opens M) ↔ ∀ i ∈ s, x ∈ C.openSet i := by
   rw [← SetLike.mem_coe, C.coe_inf_openSet, mem_iInter₂]
   rfl
 
-/-- Each fixed-time slice `x ↦ C.contract s hs hW (t, x)` is smooth on `s.inf C.openSet`. -/
+/-- Each fixed-time slice {lean}`fun x ↦ C.contract s hs hW (t, x)` is smooth on
+{lean}`s.inf C.openSet`. -/
 theorem contMDiff_contract_const_left (s : Finset C.Index) (hs : s.Nonempty)
     (hW : ((s.inf C.openSet : Opens M) : Set M).Nonempty) (t : ℝ) :
     ContMDiff I I ∞ (fun x ↦ C.contract s hs hW (t, x)) :=
   (C.smooth s hs hW).comp (contMDiff_const.prodMk contMDiff_id)
 
-/-- Each fixed-point trajectory `t ↦ C.contract s hs hW (t, x)` is smooth on `ℝ`. -/
+/-- Each fixed-point trajectory $`t \mapsto \operatorname{contract}(s, hs, hW, (t, x))` is smooth on
+$`\mathbb{R}`. -/
 theorem contMDiff_contract_const_right (s : Finset C.Index) (hs : s.Nonempty)
     (hW : ((s.inf C.openSet : Opens M) : Set M).Nonempty) (x : ↥(s.inf C.openSet)) :
     ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun t ↦ C.contract s hs hW (t, x)) :=
   (C.smooth s hs hW).comp (contMDiff_id.prodMk contMDiff_const)
 
-/-- Cylinder-ordered smooth contraction `W × [0, 1] → W` modelled on `I.prod (𝓡∂ 1)`, matching the
-domain factor order of `TauCeti.homotopyOperator`. -/
+/-- Cylinder-ordered smooth contraction $`W \times [0, 1] \to W` modelled on {lean}`I.prod (𝓡∂ 1)`,
+matching the domain factor order of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator")}`TauCeti.homotopyOperator`.
+-/
 def cylinderContract (s : Finset C.Index) (hs : s.Nonempty)
     (hW : ((s.inf C.openSet : Opens M) : Set M).Nonempty)
     (p : ↥(s.inf C.openSet) × Icc (0 : ℝ) 1) : ↥(s.inf C.openSet) :=
@@ -189,7 +215,8 @@ theorem cylinderContract_apply (s : Finset C.Index) (hs : s.Nonempty)
     C.cylinderContract s hs hW p = C.contract s hs hW (p.2.val, p.1) :=
   (rfl)
 
-/-- The cylinder-ordered contraction `W × [0, 1] → W` is smooth for `I.prod (𝓡∂ 1)`. -/
+/-- The cylinder-ordered contraction $`W \times [0, 1] \to W` is smooth for {lean}`I.prod (𝓡∂ 1)`.
+-/
 theorem contMDiff_cylinderContract (s : Finset C.Index) (hs : s.Nonempty)
     (hW : ((s.inf C.openSet : Opens M) : Set M).Nonempty) :
     ContMDiff (I.prod (𝓡∂ 1)) I ∞ (C.cylinderContract s hs hW) :=
@@ -233,7 +260,7 @@ theorem pathConnectedSpace_inf (s : Finset C.Index) (hs : s.Nonempty)
   have := C.contractibleSpace_inf s hs hW
   infer_instance
 
-/-- Every nonempty finite intersection of a smooth good cover is path-connected in `M`. -/
+/-- Every nonempty finite intersection of a smooth good cover is path-connected in {lean}`M`. -/
 theorem isPathConnected_inf (s : Finset C.Index) (hs : s.Nonempty)
     (hW : ((s.inf C.openSet : Opens M) : Set M).Nonempty) :
     IsPathConnected ((s.inf C.openSet : Opens M) : Set M) :=
@@ -246,7 +273,7 @@ theorem connectedSpace_inf (s : Finset C.Index) (hs : s.Nonempty)
   have := C.pathConnectedSpace_inf s hs hW
   infer_instance
 
-/-- Every nonempty finite intersection of a smooth good cover is connected in `M`. -/
+/-- Every nonempty finite intersection of a smooth good cover is connected in {lean}`M`. -/
 theorem isConnected_inf (s : Finset C.Index) (hs : s.Nonempty)
     (hW : ((s.inf C.openSet : Opens M) : Set M).Nonempty) :
     IsConnected ((s.inf C.openSet : Opens M) : Set M) :=
@@ -261,19 +288,19 @@ theorem contractibleSpace_openSet (i : C.Index) (hi : (C.openSet i : Set M).None
   have heq : ((s.inf C.openSet : Opens M) : Set M) = (C.openSet i : Set M) := by simp [s]
   exact (Homeomorph.setCongr heq).symm.contractibleSpace
 
-/-- Every nonempty member of a smooth good cover is path-connected in `M`. -/
+/-- Every nonempty member of a smooth good cover is path-connected in {lean}`M`. -/
 theorem isPathConnected_openSet (i : C.Index) (hi : (C.openSet i : Set M).Nonempty) :
     IsPathConnected (C.openSet i : Set M) := by
   have := C.contractibleSpace_openSet i hi
   exact isPathConnected_iff_pathConnectedSpace.2 inferInstance
 
-/-- Every nonempty member of a smooth good cover is connected in `M`. -/
+/-- Every nonempty member of a smooth good cover is connected in {lean}`M`. -/
 theorem isConnected_openSet (i : C.Index) (hi : (C.openSet i : Set M).Nonempty) :
     IsConnected (C.openSet i : Set M) :=
   (C.isPathConnected_openSet i hi).isConnected
 
 variable (I) in
-/-- On an empty manifold, the empty open family indexed by `PEmpty` is a smooth good cover. -/
+/-- On an empty manifold, the empty open family indexed by {name}`PEmpty` is a smooth good cover. -/
 def ofIsEmpty [IsEmpty M] : SmoothGoodCover I (M := M) where
   Index := PEmpty.{u + 1}
   openSet := PEmpty.elim
@@ -289,8 +316,8 @@ def ofIsEmpty [IsEmpty M] : SmoothGoodCover I (M := M) where
 instance instIsEmptyOfIsEmptyIndex [IsEmpty M] : IsEmpty (ofIsEmpty I (M := M)).Index :=
   inferInstanceAs (IsEmpty PEmpty.{u + 1})
 
-/-- Pull back a smooth good cover along a reindexing `f : α → C.Index` whose open sets still cover
-`M` and remain locally finite (for instance, the inclusion of a finite subcover). -/
+/-- Pull back a smooth good cover along a reindexing {lean}`f : α → C.Index` whose open sets still
+cover {lean}`M` and remain locally finite (for instance, the inclusion of a finite subcover). -/
 def comap {α : Type u} (f : α → C.Index) (hcov : ∀ x : M, ∃ a, x ∈ C.openSet (f a))
     (hlf : LocallyFinite fun a ↦ (C.openSet (f a) : Set M)) :
     SmoothGoodCover I (M := M) :=
@@ -321,7 +348,7 @@ def comap {α : Type u} (f : α → C.Index) (hcov : ∀ x : M, ∃ a, x ∈ C.o
     fixes_center := fun _ _ _ _ ↦ by
       ext; simp only [Subtype.coe_eta, SetLike.coe_eq_coe]; apply C.fixes_center }
 
-/-- Identification of the index type of `C.comap f hcov hlf` with `α`. -/
+/-- Identification of the index type of {lean}`C.comap f hcov hlf` with {lean}`α`. -/
 def comapIndexEquiv {α : Type u} (f : α → C.Index) (hcov : ∀ x : M, ∃ a, x ∈ C.openSet (f a))
     (hlf : LocallyFinite fun a ↦ (C.openSet (f a) : Set M)) :
     (C.comap f hcov hlf).Index ≃ α :=
@@ -340,7 +367,8 @@ theorem openSet_comap {α : Type u} (f : α → C.Index) (hcov : ∀ x : M, ∃ 
     (C.comap f hcov hlf).openSet i = C.openSet (f (C.comapIndexEquiv f hcov hlf i)) :=
   (rfl)
 
-/-- Finite intersections in `C.comap f hcov hlf` equal the intersections over `s.image` in `C`. -/
+/-- Finite intersections in {lean}`C.comap f hcov hlf` equal the intersections over the image
+{name}`Finset.image` of $`s` in {lean}`C`. -/
 theorem inf_openSet_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Index)
     (hcov : ∀ x : M, ∃ a, x ∈ C.openSet (f a))
     (hlf : LocallyFinite fun a ↦ (C.openSet (f a) : Set M))
@@ -349,7 +377,7 @@ theorem inf_openSet_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Inde
       (s.image (f ∘ C.comapIndexEquiv f hcov hlf)).inf C.openSet :=
   (Finset.inf_image s (f ∘ C.comapIndexEquiv f hcov hlf) C.openSet).symm
 
-/-- Coercion to `M` of the chosen center in `C.comap f hcov hlf`. -/
+/-- Coercion to {lean}`M` of the chosen center in {lean}`C.comap f hcov hlf`. -/
 @[simp]
 theorem coe_center_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Index)
     (hcov : ∀ x : M, ∃ a, x ∈ C.openSet (f a))
@@ -363,7 +391,7 @@ theorem coe_center_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Index
   rcases Subsingleton.elim ‹DecidableEq C.Index› (Classical.decEq C.Index) with rfl
   rfl
 
-/-- Coercion to `M` of the contraction in `C.comap f hcov hlf`. -/
+/-- Coercion to {lean}`M` of the contraction in {lean}`C.comap f hcov hlf`. -/
 @[simp]
 theorem coe_contract_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Index)
     (hcov : ∀ x : M, ∃ a, x ∈ C.openSet (f a))
@@ -379,7 +407,7 @@ theorem coe_contract_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Ind
   rcases Subsingleton.elim ‹DecidableEq C.Index› (Classical.decEq C.Index) with rfl
   rfl
 
-/-- Coercion to `M` of the cylinder contraction in `C.comap f hcov hlf`. -/
+/-- Coercion to {lean}`M` of the cylinder contraction in {lean}`C.comap f hcov hlf`. -/
 @[simp]
 theorem coe_cylinderContract_comap {α : Type u} [DecidableEq C.Index] (f : α → C.Index)
     (hcov : ∀ x : M, ∃ a, x ∈ C.openSet (f a))
@@ -429,7 +457,8 @@ variable
   [IsRiemannianManifold I M]
 
 /-- Any locally finite open cover of a Riemannian manifold by strongly geodesically convex and
-uniformly normal open sets assembles into a `SmoothGoodCover` via radial geodesic contractions. -/
+uniformly normal open sets assembles into a {name}`SmoothGoodCover` via radial geodesic
+contractions. -/
 def ofGeodesicallyConvex {α : Type u} (V : α → Opens M) (hcov : ∀ x : M, ∃ a, x ∈ V a)
     (hlf : LocallyFinite fun a ↦ (V a : Set M))
     (hconv : ∀ a, IsStronglyGeodesicallyConvex I (V a : Set M))
@@ -471,7 +500,8 @@ def ofGeodesicallyConvex {α : Type u} (V : α → Opens M) (hcov : ∀ x : M, �
 
 variable {I}
 
-/-- Identification of the index type of `SmoothGoodCover.ofGeodesicallyConvex` with `α`. -/
+/-- Identification of the index type of {name}`SmoothGoodCover.ofGeodesicallyConvex` with {lean}`α`.
+-/
 def ofGeodesicallyConvexIndexEquiv {α : Type u} (V : α → Opens M)
     (hcov : ∀ x : M, ∃ a, x ∈ V a) (hlf : LocallyFinite fun a ↦ (V a : Set M))
     (hconv : ∀ a, IsStronglyGeodesicallyConvex I (V a : Set M))
@@ -508,9 +538,9 @@ theorem coe_center_ofGeodesicallyConvex {α : Type u} (V : α → Opens M)
       ↥(s.inf (ofGeodesicallyConvex I V hcov hlf hconv hnorm).openSet)) : M) = hW.some :=
   (rfl)
 
-/-- Coercion to `M` of the contraction in `SmoothGoodCover.ofGeodesicallyConvex`: it agrees with
-`radialGeodesicHomotopy` reparametrized by `Real.smoothTransition` for any normal radius `r` at
-the chosen center `hW.some` covering the finite intersection. -/
+/-- Coercion to {lean}`M` of the contraction in {name}`SmoothGoodCover.ofGeodesicallyConvex`: it
+agrees with {name}`radialGeodesicHomotopy` reparametrized by {name}`Real.smoothTransition` for any
+normal radius {lean}`r` at the chosen center {lean}`hW.some` covering the finite intersection. -/
 theorem coe_contract_ofGeodesicallyConvex {α : Type u} (V : α → Opens M)
     (hcov : ∀ x : M, ∃ a, x ∈ V a) (hlf : LocallyFinite fun a ↦ (V a : Set M))
     (hconv : ∀ a, IsStronglyGeodesicallyConvex I (V a : Set M))
@@ -545,10 +575,10 @@ end SmoothGoodCover
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 
-/-- **Existence of smooth good covers by geodesically convex Riemannian balls.** Every open cover
+/-- *Existence of smooth good covers by geodesically convex Riemannian balls.* Every open cover
 of a finite-dimensional second-countable boundaryless smooth Riemannian manifold admits a
 refinement by a smooth good cover whose members are strongly geodesically convex, uniformly normal
-open Riemannian balls `Metric.eball x (ENNReal.ofReal r)` of positive radius. -/
+open Riemannian balls $`\operatorname{eball}(x, \operatorname{ofReal}(r))` of positive radius. -/
 theorem exists_smoothGoodCover_eball_refining
     {M : Type u} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [FiniteDimensional ℝ E] [SecondCountableTopology M] [I.Boundaryless]
@@ -593,7 +623,7 @@ theorem exists_smoothGoodCover_eball_refining
     fun a ↦ ⟨(hball (c a) (r a) (hra a)).1, (hball (c a) (r a) (hra a)).2,
       c a, r a, (hr a).1, rfl⟩⟩
 
-/-- **Existence of smooth good covers refining a given open cover.** Every open cover of a
+/-- *Existence of smooth good covers refining a given open cover.* Every open cover of a
 finite-dimensional Hausdorff second-countable boundaryless smooth manifold admits a refinement by a
 smooth good cover. -/
 theorem exists_smoothGoodCover_refining
@@ -614,10 +644,10 @@ theorem exists_smoothGoodCover_refining
   obtain ⟨C, href, -⟩ := exists_smoothGoodCover_eball_refining I U hU
   exact ⟨C, href⟩
 
-/-- **Existence of finite smooth good covers by geodesically convex Riemannian balls.** On a
+/-- *Existence of finite smooth good covers by geodesically convex Riemannian balls.* On a
 compact finite-dimensional boundaryless smooth Riemannian manifold, every open cover admits a
 finite smooth good refinement whose members are strongly geodesically convex, uniformly normal open
-Riemannian balls `Metric.eball x (ENNReal.ofReal r)` of positive radius. -/
+Riemannian balls $`\operatorname{eball}(x, \operatorname{ofReal}(r))` of positive radius. -/
 theorem exists_finite_smoothGoodCover_eball_refining
     {M : Type u} [EMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [FiniteDimensional ℝ E] [CompactSpace M] [I.Boundaryless]
@@ -642,7 +672,7 @@ theorem exists_finite_smoothGoodCover_eball_refining
     rw [ha]
     exact hball a
 
-/-- **Existence of finite smooth good covers refining a given open cover.** On a compact
+/-- *Existence of finite smooth good covers refining a given open cover.* On a compact
 finite-dimensional Hausdorff boundaryless smooth manifold, every open cover admits a finite smooth
 good refinement. -/
 theorem exists_finite_smoothGoodCover_refining

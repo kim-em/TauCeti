@@ -13,50 +13,59 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariabl
 public import TauCeti.Geometry.Manifold.VectorBundle.Density
 import TauCeti.Geometry.Manifold.Density.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian density
 
-A Riemannian metric on a manifold of dimension `m` determines, with no orientation, a rough
-density of degree `m`: at each point it is the volume density of the tangent space,
-`v ↦ √(det ⟪vᵢ, vⱼ⟫)`, which takes the value `1` on every orthonormal basis. This is the Riemannian
-density `ρ_g`, `TauCeti.riemannianDensity`. On an oriented manifold it is the density of the
-Riemannian volume form (`TauCeti.toDensity_riemannianVolumeForm`).
+A Riemannian metric on a manifold of dimension $`m` determines, with no orientation, a rough density
+of degree $`m`: at each point it is the volume density of the tangent space,
+$`v \mapsto \sqrt{\det \langle v_i, v_j \rangle}`, which takes the value $`1` on every orthonormal
+basis. This is the Riemannian density $`\rho_g`, {forward}`TauCeti.riemannianDensity`. On an
+oriented manifold it is the density of the Riemannian volume form
+({forward}`TauCeti.toDensity_riemannianVolumeForm`).
 
-In the chart at `α`, read in the reindexed standard model basis, the coefficient of `ρ_g` is the
-chart volume density `√(det g)` (`TauCeti.inChartAt_riemannianDensity`). For a `C^n` metric this
-coefficient is `C^n`, so `ρ_g` is a `C^n` section of the density line
-(`TauCeti.contMDiff_riemannianDensity`) that vanishes nowhere
-(`TauCeti.riemannianDensity_ne_zero`); for a smooth metric it is a smooth density section
-`TauCeti.riemannianDensitySection`. Consequently, for a continuous Riemannian metric and a
-continuous compactly supported function `f`, the density `f ρ_g` is integrable and its integral is
-the integral of `f` against the Riemannian volume measure
-(`TauCeti.integral_riemannianVolume_eq_integralDensity`): `∫ f d(vol_g) = ∫ f ρ_g`. This holds
-without an orientation and on manifolds with boundary.
+In the chart at $`\alpha`, read in the reindexed standard model basis, the coefficient of $`\rho_g`
+is the chart volume density $`\sqrt{\det g}` ({forward}`TauCeti.inChartAt_riemannianDensity`). For a
+$`C^n` metric this coefficient is $`C^n`, so $`\rho_g` is a $`C^n` section of the density line
+({forward}`TauCeti.contMDiff_riemannianDensity`) that vanishes nowhere
+({forward}`TauCeti.riemannianDensity_ne_zero`); for a smooth metric it is a smooth density section
+{forward}`TauCeti.riemannianDensitySection`. Consequently, for a continuous Riemannian metric and a
+continuous compactly supported function $`f`, the density $`f \rho_g` is integrable and its integral
+is the integral of $`f` against the Riemannian volume measure
+({forward}`TauCeti.integral_riemannianVolume_eq_integralDensity`):
+$`\int f \, d(\operatorname{vol}_g) = \int f \rho_g`. This holds without an orientation and on
+manifolds with boundary.
 
 ## Main definitions
 
-* `TauCeti.riemannianDensity I M m`: the Riemannian density of degree `m = dim M`.
-* `TauCeti.riemannianDensitySection I M`: for a smooth metric, the Riemannian density as a smooth
-  section of the density line.
+* {forward}`TauCeti.riemannianDensity` $`I`, $`M`, $`m`: the Riemannian density of degree
+  $`m = \dim M`.
+* {forward}`TauCeti.riemannianDensitySection` $`I`, $`M`: for a smooth metric, the Riemannian
+  density as a smooth section of the density line.
 
 ## Main results
 
-* `TauCeti.riemannianDensity_apply`, `TauCeti.riemannianDensity_apply_orthonormal`: the value
-  `√(det ⟪vᵢ, vⱼ⟫)`, which is `1` on orthonormal bases.
-* `TauCeti.toDensity_riemannianVolumeForm`: `ρ_g` is the density of the volume form of any
-  orientation.
-* `TauCeti.inChartAt_riemannianDensity`: in a chart, the coefficient of `ρ_g` is `√(det g)`.
-* `TauCeti.integral_riemannianVolume_eq_integralDensity`: `∫ f d(vol_g) = ∫ f ρ_g` for continuous
-  compactly supported `f`; for a smooth metric, with the smooth section `ρ_g`, this is
-  `TauCeti.integral_riemannianVolume_eq_integralDensity_riemannianDensitySection`.
-* `TauCeti.riemannianDensity_ne_zero`: `ρ_g` vanishes nowhere.
-* `TauCeti.contMDiff_riemannianDensity`: for a `C^n` metric, `ρ_g` is a `C^n` section of the
-  density line `TauCeti.DensityBundle I M`.
+* {forward}`TauCeti.riemannianDensity_apply`,
+  {forward}`TauCeti.riemannianDensity_apply_orthonormal`: the value
+  $`\sqrt{\det \langle v_i, v_j \rangle}`, which is $`1` on orthonormal bases.
+* {forward}`TauCeti.toDensity_riemannianVolumeForm`: $`\rho_g` is the density of the volume form of
+  any orientation.
+* {forward}`TauCeti.inChartAt_riemannianDensity`: in a chart, the coefficient of $`\rho_g` is
+  $`\sqrt{\det g}`.
+* {forward}`TauCeti.integral_riemannianVolume_eq_integralDensity`:
+  $`\int f \, d(\operatorname{vol}_g) = \int f \rho_g` for continuous compactly supported $`f`; for
+  a smooth metric, with the smooth section $`\rho_g`, this is
+  {forward}`TauCeti.integral_riemannianVolume_eq_integralDensity_riemannianDensitySection`.
+* {forward}`TauCeti.riemannianDensity_ne_zero`: $`\rho_g` vanishes nowhere.
+* {forward}`TauCeti.contMDiff_riemannianDensity`: for a $`C^n` metric, $`\rho_g` is a $`C^n` section
+  of the density line {name}`TauCeti.DensityBundle` of $`I` and $`M`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (densities and the Riemannian density).
 -/
 
@@ -75,13 +84,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {m : ℕ} [Fact (finrank ℝ E = m)]
 
 variable (I M m) in
-/-- The Riemannian density: at each point, the volume density `v ↦ √(det ⟪vᵢ, vⱼ⟫)` of the tangent
-space, which takes the value `1` on every orthonormal basis. -/
+/-- The Riemannian density: at each point, the volume density
+$`v \mapsto \sqrt{\det \langle v_i, v_j \rangle}` of the tangent space, which takes the value $`1`
+on every orthonormal basis. -/
 def riemannianDensity : RoughDensity I M m := fun x ↦
   haveI := fact_finrank_tangentSpace (𝕜 := ℝ) (I := I) (m := m) x
   volumeDensity (TangentSpace I x) m
 
-/-- The Riemannian density of `v` is the square root of the Gram determinant of `v`. -/
+/-- The Riemannian density of {lean}`v` is the square root of the Gram determinant of {lean}`v`. -/
 theorem riemannianDensity_apply (x : M) (v : Fin m → TangentSpace I x) :
     riemannianDensity I M m x v = √(Matrix.gram ℝ v).det :=
   have := fact_finrank_tangentSpace (𝕜 := ℝ) (I := I) (m := m) x
@@ -93,7 +103,7 @@ theorem riemannianDensity_apply_nonneg (x : M) (v : Fin m → TangentSpace I x) 
   have := fact_finrank_tangentSpace (𝕜 := ℝ) (I := I) (m := m) x
   volumeDensity_apply_nonneg v
 
-/-- The Riemannian density takes the value `1` on every orthonormal basis of a tangent space. -/
+/-- The Riemannian density takes the value $`1` on every orthonormal basis of a tangent space. -/
 @[simp]
 theorem riemannianDensity_apply_orthonormal (x : M)
     (b : OrthonormalBasis (Fin m) ℝ (TangentSpace I x)) :
@@ -101,7 +111,7 @@ theorem riemannianDensity_apply_orthonormal (x : M)
   have := fact_finrank_tangentSpace (𝕜 := ℝ) (I := I) (m := m) x
   volumeDensity_apply_orthonormal b
 
-/-- The Riemannian density vanishes nowhere: it takes the value `1` on orthonormal bases. -/
+/-- The Riemannian density vanishes nowhere: it takes the value $`1` on orthonormal bases. -/
 theorem riemannianDensity_ne_zero [FiniteDimensional ℝ E] (x : M) :
     riemannianDensity I M m x ≠ 0 := by
   have := fact_finrank_tangentSpace (𝕜 := ℝ) (I := I) (m := m) x
@@ -116,8 +126,8 @@ section Smooth
 -- The Riemannian density of degree `dim M` is a section of the density line `DensityBundle I M`.
 local instance : Fact (finrank ℝ E = finrank ℝ E) := ⟨rfl⟩
 
-/-- **The Riemannian density is smooth.** For a `C^n` metric, the Riemannian density is a `C^n`
-section of the density line `TauCeti.DensityBundle I M`. -/
+/-- *The Riemannian density is smooth.* For a $`C^n` metric, the Riemannian density is a $`C^n`
+section of the density line {lean}`TauCeti.DensityBundle I M`. -/
 theorem contMDiff_riemannianDensity {n : ℕ∞ω} [FiniteDimensional ℝ E] [IsManifold I 1 M]
     [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] :
@@ -144,8 +154,8 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- For a smooth metric, the Riemannian density `ρ_g` of degree `dim M`, as a smooth section of the
-density line `TauCeti.DensityBundle I M`. -/
+/-- For a smooth metric, the Riemannian density $`\rho_g` of degree $`\dim M`, as a smooth section
+of the density line {lean}`TauCeti.DensityBundle I M`. -/
 def riemannianDensitySection : Cₛ^∞⟮I; ℝ, DensityBundle I M⟯ :=
   have : IsManifold I ((∞ : ℕ∞ω) + 1) M := IsManifold.of_le (n := ∞) (by simp)
   ⟨fun x ↦ riemannianDensity I M (finrank ℝ E) x, contMDiff_riemannianDensity⟩
@@ -199,8 +209,8 @@ theorem toDensity_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m)) :
     ← AlternatingMap.toDensity_apply_basis, toDensity_volumeForm, volumeDensity_apply,
     riemannianDensity_apply]
 
-/-- **The Riemannian density in a chart.** In the chart at `α` and the reindexed standard model
-basis, the coefficient of the Riemannian density is the chart volume density `√(det g)`. -/
+/-- *The Riemannian density in a chart.* In the chart at {lean}`α` and the reindexed standard model
+basis, the coefficient of the Riemannian density is the chart volume density $`\sqrt{\det g}`. -/
 theorem inChartAt_riemannianDensity (σ : Fin (finrank ℝ E) ≃ Fin m) (α : M) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
     (riemannianDensity I M m).inChartAt ((finBasis ℝ E).reindex σ) α y =
@@ -223,8 +233,8 @@ section Integral
 
 variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- For a continuous metric, `f ρ_g` is an integrable density for every continuous compactly
-supported function `f`. -/
+/-- For a continuous metric, $`f \rho_g` is an integrable density for every continuous compactly
+supported function {lean}`f`. -/
 theorem integrableDensity_smul_riemannianDensity {f : M → ℝ} (hf : Continuous f)
     (hc : HasCompactSupport f) :
     IntegrableDensity (fun x ↦ f x • riemannianDensity I M m x) := by
@@ -240,10 +250,11 @@ theorem integrableDensity_smul_riemannianDensity {f : M → ℝ} (hf : Continuou
 
 variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
 
-/-- **Integration against the Riemannian measure is integration of the Riemannian density.** On a
+/-- *Integration against the Riemannian measure is integration of the Riemannian density.* On a
 manifold of any dimension, possibly with boundary and with no orientation, with a continuous
-Riemannian metric, the integral of a continuous compactly supported function `f` against the
-Riemannian volume measure is the integral of the density `f ρ_g`: `∫ f d(vol_g) = ∫ f ρ_g`. -/
+Riemannian metric, the integral of a continuous compactly supported function {lean}`f` against the
+Riemannian volume measure is the integral of the density $`f \rho_g`:
+$`\int f \, d(\operatorname{vol}_g) = \int f \rho_g`. -/
 theorem integral_riemannianVolume_eq_integralDensity {f : M → ℝ} (hf : Continuous f)
     (hc : HasCompactSupport f) :
     ∫ x, f x ∂riemannianVolume I M =
@@ -273,10 +284,10 @@ local instance instIsContinuousRiemannianBundleTangentSpaceVolumeDensity :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
 
-/-- **The Riemannian volume is the measure of the Riemannian density section.** For a smooth
-metric, the integral of a continuous compactly supported function `f` against the Riemannian volume
-measure is the integral of the density `f ρ_g`, for the smooth section `ρ_g` of the density line
-given by the Riemannian density (`TauCeti.riemannianDensitySection`). -/
+/-- *The Riemannian volume is the measure of the Riemannian density section.* For a smooth metric,
+the integral of a continuous compactly supported function {lean}`f` against the Riemannian volume
+measure is the integral of the density $`f \rho_g`, for the smooth section $`\rho_g` of the density
+line given by the Riemannian density ({name}`TauCeti.riemannianDensitySection`). -/
 theorem integral_riemannianVolume_eq_integralDensity_riemannianDensitySection {f : M → ℝ}
     (hf : Continuous f) (hc : HasCompactSupport f) :
     ∫ x, f x ∂riemannianVolume I M =

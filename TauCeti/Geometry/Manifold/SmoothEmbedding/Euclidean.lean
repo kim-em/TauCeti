@@ -10,28 +10,33 @@ public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import Mathlib.Geometry.Manifold.WhitneyEmbedding
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth embeddings into Euclidean space
 
 Every compact Hausdorff boundaryless manifold has a smooth embedding into some Euclidean space
-(`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`). This repackages Mathlib's
-Whitney embedding theorem `exists_embedding_euclidean_of_compact` as a bundled
-`TauCeti.SmoothEmbedding`, reading its injective differential as an immersion.
+({forward}`TauCeti.SmoothEmbedding.exists_nonempty_euclidean_of_compact`). This repackages Mathlib's
+Whitney embedding theorem {name}`exists_embedding_euclidean_of_compact` as a bundled
+{name}`TauCeti.SmoothEmbedding`, reading its injective differential as an immersion.
 
-A compact subset `K` of a Hausdorff manifold, which need not be compact or boundaryless, has a
-smooth map into some Euclidean space which is injective on `K` with injective differential at each
-point of `K` (`IsCompact.exists_contMDiff_injOn_injective_mfderiv_euclidean`). For a finite smooth
-bump covering `(ρ_i)` of `K`, with `φ_i` the extended chart at the centre of `ρ_i`, the map
-`x ↦ (ρ_i x • φ_i x, ρ_i x)_i` has these properties. If the manifold is boundaryless, `K` lies in
-the interior of a compact set `L`, and the map built for `L` embeds the interior of `L`: so `K` has
-an open neighbourhood with compact closure that embeds smoothly into some Euclidean space
-(`IsCompact.exists_opens_nonempty_smoothEmbedding_euclidean`), by the restriction of a smooth map
-on the whole manifold (`IsCompact.exists_opens_smoothEmbedding_euclidean_eq`). The map of a bump
-covering is Mathlib's `SmoothBumpCovering.embeddingPiTangent`; Mathlib does not export it, so it
-is repeated here as a private auxiliary. This reduces statements about maps with relatively compact
-image into an arbitrary boundaryless manifold, such as Whitney approximation, to the case of an
-embedded target.
+A compact subset $`K` of a Hausdorff manifold, which need not be compact or boundaryless, has a
+smooth map into some Euclidean space which is injective on $`K` with injective differential at each
+point of $`K` ({forward}`IsCompact.exists_contMDiff_injOn_injective_mfderiv_euclidean`). For a
+finite smooth bump covering $`(\rho_i)` of $`K`, with $`\varphi_i` the extended chart at the centre
+of $`\rho_i`, the map $`x \mapsto (\rho_i x \cdot \varphi_i x, \rho_i x)_i` has these properties. If
+the manifold is boundaryless, $`K` lies in the interior of a compact set $`L`, and the map built for
+$`L` embeds the interior of $`L`: so $`K` has an open neighbourhood with compact closure that embeds
+smoothly into some Euclidean space
+({forward}`IsCompact.exists_opens_nonempty_smoothEmbedding_euclidean`), by the restriction of a
+smooth map on the whole manifold ({forward}`IsCompact.exists_opens_smoothEmbedding_euclidean_eq`).
+The map of a bump covering is Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`SmoothBumpCovering.embeddingPiTangent`;
+Mathlib does not export it, so it is repeated here as a private auxiliary. This reduces statements
+about maps with relatively compact image into an arbitrary boundaryless manifold, such as Whitney
+approximation, to the case of an embedded target.
 -/
 
 public section
@@ -46,7 +51,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 namespace TauCeti.SmoothEmbedding
 
 /-- A compact Hausdorff boundaryless manifold has a smooth embedding into a Euclidean space.
-This is Mathlib's Whitney embedding theorem `exists_embedding_euclidean_of_compact`, with its
+This is Mathlib's Whitney embedding theorem {name}`exists_embedding_euclidean_of_compact`, with its
 injective differential read as an immersion. -/
 theorem exists_nonempty_euclidean_of_compact [I.Boundaryless] [CompactSpace M] [T2Space M] :
     ∃ n : ℕ, Nonempty (SmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M
@@ -55,16 +60,20 @@ theorem exists_nonempty_euclidean_of_compact [I.Boundaryless] [CompactSpace M] [
   exact ⟨n, ⟨.ofIsSmoothEmbedding e
     ⟨he.isImmersion_of_injective_mfderiv (by simp) hinj, hemb.isEmbedding⟩⟩⟩
 
-/-! The map `x ↦ (f i x • φ_i x, f i x)_i` of a finite smooth bump covering `f`, where `φ_i` is the
-extended chart at the centre of the `i`-th bump function, together with its injectivity and the
-injectivity of its differential on the covered set. These are Mathlib's
-`SmoothBumpCovering.embeddingPiTangent`, `SmoothBumpCovering.embeddingPiTangent_injOn` and
-`SmoothBumpCovering.embeddingPiTangent_injective_mfderiv`, which
-`Mathlib.Geometry.Manifold.WhitneyEmbedding` does not export; the proofs are Mathlib's. -/
+/-! The map $`x \mapsto (f i x \cdot \varphi_i x, f i x)_i` of a finite smooth bump covering $`f`,
+where $`\varphi_i` is the extended chart at the centre of the $`i`-th bump function, together with
+its injectivity and the injectivity of its differential on the covered set. These are Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`SmoothBumpCovering.embeddingPiTangent`,
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`SmoothBumpCovering.embeddingPiTangent_injOn`
+and
+{name (scope := "Mathlib.Geometry.Manifold.WhitneyEmbedding")}`SmoothBumpCovering.embeddingPiTangent_injective_mfderiv`,
+which {module}`Mathlib.Geometry.Manifold.WhitneyEmbedding` does not export; the proofs are
+Mathlib's. -/
 
 variable {ι : Type*} [Fintype ι] {s : Set M}
 
-/-- The Whitney map `x ↦ (f i x • φ_i x, f i x)_i` of a finite smooth bump covering. -/
+/-- The Whitney map $`x \mapsto (f i x \cdot \varphi_i x, f i x)_i` of a finite smooth bump
+covering. -/
 private noncomputable def whitneyMap (f : SmoothBumpCovering ι I M s) : M → (ι → E × ℝ) :=
   fun x i ↦ (f i x • extChartAt I (f.c i) x, f i x)
 
@@ -106,10 +115,10 @@ private theorem injective_mfderiv_whitneyMap [T2Space M] (f : SmoothBumpCovering
 end TauCeti.SmoothEmbedding
 
 open TauCeti.SmoothEmbedding in
-/-- **A Euclidean immersion injective on a compact set.** A compact subset `K` of a Hausdorff
+/-- *A Euclidean immersion injective on a compact set.* A compact subset {lean}`K` of a Hausdorff
 manifold modelled on a finite-dimensional space has a smooth map into some Euclidean space which is
-injective on `K` and has injective differential at every point of `K`. The manifold need not be
-compact, σ-compact or boundaryless. -/
+injective on {lean}`K` and has injective differential at every point of {lean}`K`. The manifold need
+not be compact, σ-compact or boundaryless. -/
 theorem IsCompact.exists_contMDiff_injOn_injective_mfderiv_euclidean [T2Space M] {K : Set M}
     (hK : IsCompact K) :
     ∃ (n : ℕ) (g : M → EuclideanSpace ℝ (Fin n)),
@@ -126,10 +135,10 @@ theorem IsCompact.exists_contMDiff_injOn_injective_mfderiv_euclidean [T2Space M]
     ((contMDiff_whitneyMap f).mdifferentiableAt (by simp)), eV.mfderiv_eq]
   exact eV.injective.comp (injective_mfderiv_whitneyMap f hx)
 
-/-- **A Euclidean embedding near a compact set, restricted from a smooth map.** A compact subset
-`K` of a Hausdorff boundaryless manifold modelled on a finite-dimensional space has an open
-neighbourhood `W` with compact closure which, as an open submanifold, has a smooth embedding into
-some Euclidean space. The embedding is the restriction to `W` of a smooth map `F` defined on the
+/-- *A Euclidean embedding near a compact set, restricted from a smooth map.* A compact subset
+{lean}`K` of a Hausdorff boundaryless manifold modelled on a finite-dimensional space has an open
+neighbourhood $`W` with compact closure which, as an open submanifold, has a smooth embedding into
+some Euclidean space. The embedding is the restriction to $`W` of a smooth map $`F` defined on the
 whole manifold. -/
 theorem IsCompact.exists_opens_smoothEmbedding_euclidean_eq [I.Boundaryless] [T2Space M]
     {K : Set M} (hK : IsCompact K) :
@@ -153,8 +162,8 @@ theorem IsCompact.exists_opens_smoothEmbedding_euclidean_eq [I.Boundaryless] [T2
   rwa [← TauCeti.Manifold.mfderiv_comp_subtype_val_apply,
     ← TauCeti.Manifold.mfderiv_comp_subtype_val_apply]
 
-/-- **A Euclidean embedding near a compact set.** A compact subset `K` of a Hausdorff
-boundaryless manifold modelled on a finite-dimensional space has an open neighbourhood `W` with
+/-- *A Euclidean embedding near a compact set.* A compact subset {lean}`K` of a Hausdorff
+boundaryless manifold modelled on a finite-dimensional space has an open neighbourhood $`W` with
 compact closure which, as an open submanifold, has a smooth embedding into some Euclidean
 space. -/
 theorem IsCompact.exists_opens_nonempty_smoothEmbedding_euclidean [I.Boundaryless] [T2Space M]

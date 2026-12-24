@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 
+set_option doc.verso true
+
 /-!
 # The standard metric copy of an inner product space
 

@@ -10,55 +10,61 @@ public import TauCeti.Geometry.Manifold.Boundary.Interior
 public import TauCeti.Geometry.Manifold.Corners.Stratum
 public import TauCeti.Geometry.Manifold.Sard.Transversality.Basic
 import TauCeti.Geometry.Manifold.ChartedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric transversality for sources with boundary or corners
 
-Let `F : M × S → N` be a smooth family of maps parametrized by a manifold `S`, and `g : Z → N` a
-smooth map that is a topological embedding, where `S`, `N` and `Z` are boundaryless. When the
-source `M` has boundary or corners, transversality is asked of `F` facewise: on each stratum `X`
-of `M`, a boundaryless manifold included in `M`, the restriction `(x, s) ↦ F (x, s)` of `F` to
-`X × S` is transverse to `g`. Then for all parameters `s` outside a null set of `S`
-(`TauCeti.IsNullSet`), the restriction of the slice `F (·, s)` to every stratum is transverse to
-`g`; in particular such parameters are dense. This is the parametric transversality theorem for
-sources with boundary or corners.
+Let $`F : M \times S \to N` be a smooth family of maps parametrized by a manifold $`S`, and
+$`g : Z \to N` a smooth map that is a topological embedding, where $`S`, $`N` and $`Z` are
+boundaryless. When the source $`M` has boundary or corners, transversality is asked of $`F`
+facewise: on each stratum $`X` of $`M`, a boundaryless manifold included in $`M`, the restriction
+$`(x, s) \mapsto F (x, s)` of $`F` to $`X \times S` is transverse to $`g`. Then for all parameters
+$`s` outside a null set of $`S` ({name}`TauCeti.IsNullSet`), the restriction of the slice
+$`F (\cdot, s)` to every stratum is transverse to $`g`; in particular such parameters are dense.
+This is the parametric transversality theorem for sources with boundary or corners.
 
 Two source classes are covered.
 
-* A manifold `M` modelled on the half-space `𝓡∂ (d + 1)` has two strata: its interior, with the
-  charts in `ℝᵈ⁺¹` of `ModelWithCorners.instChartedSpaceInterior`, and its boundary, with the
-  charts in `ℝᵈ` of `TauCeti.boundaryChartedSpace`.
-* A manifold `M` modelled on the quadrant `𝓡c d` has the depth strata
-  `(𝓡c d).depthStratum M k`, with the charts in `ℝᵈ⁻ᵏ` of `TauCeti.depthStratumChartedSpace`.
+* A manifold $`M` modelled on the half-space $`\mathcal{R}\partial (d + 1)` has two strata: its
+  interior, with the charts in $`\mathbb{R}^{d+1}` of
+  {name}`ModelWithCorners.instChartedSpaceInterior`, and its boundary, with the charts in
+  $`\mathbb{R}^d` of {name}`TauCeti.boundaryChartedSpace`.
+* A manifold $`M` modelled on the quadrant $`\mathcal{R}c(d)` has the depth strata
+  $`\operatorname{depthStratum}(\mathcal{R}c(d), M, k)` (see {name}`ModelWithCorners.depthStratum`),
+  with the charts in $`\mathbb{R}^{d-k}` of {name}`TauCeti.depthStratumChartedSpace`.
 
-Each stratum is a boundaryless manifold of class `C^n` whose inclusion into `M` is `C^n`, and it
-is second countable, hence Lindelöf, because `M` is: a Lindelöf manifold over a second-countable
+Each stratum is a boundaryless manifold of class $`C^n` whose inclusion into $`M` is $`C^n`, and it
+is second countable, hence Lindelöf, because $`M` is: a Lindelöf manifold over a second-countable
 model is second countable. So the boundaryless theorem
-`ContMDiff.isNullSet_setOf_exists_not_transverse` applies to the restriction of `F` to each
+{name}`ContMDiff.isNullSet_setOf_exists_not_transverse` applies to the restriction of $`F` to each
 stratum, and there are countably many strata. The regularity asked is that of the stratum of
-largest dimension, `n > dim M + dim Z - dim N`, `n ≥ 1`.
+largest dimension, $`n > \dim M + \dim Z - \dim N`, $`n \ge 1`.
 
 Transversality on the boundary is not a consequence of transversality on the interior, nor of
-transversality of the ambient slice at boundary points: for `M = [0, ∞)`, `S = N = ℝ`, `Z = {0}`
-and `F (t, s) = t - s`, every slice is a submersion on `M`, while the slice at `s = 0` restricted
-to the boundary point `0` hits `Z` with zero derivative. Here `F` restricted to the boundary,
-`s ↦ -s`, is transverse to `Z`, so only the null set `{0}` of parameters is excluded.
+transversality of the ambient slice at boundary points: for $`M = [0, \infty)`,
+$`S = N = \mathbb{R}`, $`Z = \{0\}` and $`F(t, s) = t - s`, every slice is a submersion on $`M`,
+while the slice at $`s = 0` restricted to the boundary point $`0` hits $`Z` with zero derivative.
+Here $`F` restricted to the boundary, $`s \mapsto -s`, is transverse to $`Z`, so only the null set
+$`\{0\}` of parameters is excluded.
 
 ## Main results
 
-* `ContMDiff.isNullSet_setOf_exists_not_transverse_halfSpace`: for a half-space source, the
-  parameters whose slice fails to be transverse to `g` on the interior or on the boundary form a
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_halfSpace`: for a half-space source, the
+  parameters whose slice fails to be transverse to $`g` on the interior or on the boundary form a
   null set.
-* `ContMDiff.dense_setOf_forall_transverse_halfSpace`: the parameters whose slice is transverse to
-  `g` on the interior and on the boundary are dense.
-* `ContMDiff.isNullSet_setOf_exists_not_transverse_quadrant`: for a quadrant source, the
-  parameters whose slice fails to be transverse to `g` on some depth stratum form a null set.
-* `ContMDiff.dense_setOf_forall_transverse_quadrant`: the parameters whose slice is transverse to
-  `g` on every depth stratum are dense.
+* {forward}`ContMDiff.dense_setOf_forall_transverse_halfSpace`: the parameters whose slice is
+  transverse to $`g` on the interior and on the boundary are dense.
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_quadrant`: for a quadrant source, the
+  parameters whose slice fails to be transverse to $`g` on some depth stratum form a null set.
+* {forward}`ContMDiff.dense_setOf_forall_transverse_quadrant`: the parameters whose slice is
+  transverse to $`g` on every depth stratum are dense.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.35 (the parametric transversality theorem, for sources with
   boundary).
 -/
@@ -86,13 +92,15 @@ section HalfSpace
 
 variable [ChartedSpace (EuclideanHalfSpace (d + 1)) M] [IsManifold (𝓡∂ (d + 1)) n M]
 
-/-- **The parametric transversality theorem for manifolds with boundary.** Let `M` be a Lindelöf
-manifold modelled on the half-space `𝓡∂ (d + 1)`, let `S`, `N` and `Z` be manifolds without
-boundary, and let `F : M × S → N` be a `C^n` family of maps and `g : Z → N` a `C^n` map that is a
-topological embedding, where `n > d + 1 + dim Z - dim N`, `n ≥ 1`. If the restrictions of `F` to
-`(interior M) × S` and to `(boundary M) × S` are transverse to `g`, then the parameters `s` for
-which the restriction of the slice `F (·, s)` to the interior or to the boundary of `M` is not
-transverse to `g` form a null set of `S`. -/
+/-- *The parametric transversality theorem for manifolds with boundary.* Let {lean}`M` be a Lindelöf
+manifold modelled on the half-space $`\mathcal{R}\partial (d + 1)`, let {lean}`S`, {lean}`N` and
+{lean}`Z` be manifolds without boundary, and let $`F : M \times S \to N` be a $`C^n` family of maps
+and $`g : Z \to N` a $`C^n` map that is a topological embedding, where
+$`n > d + 1 + \dim Z - \dim N`, $`n \ge 1`. If the restrictions of {lean}`F` to
+$`(\operatorname{interior}(M)) \times S` and to $`(\operatorname{boundary}(M)) \times S` are
+transverse to {lean}`g`, then the parameters $`s` for which the restriction of the slice
+$`F (\cdot, s)` to the interior or to the boundary of {lean}`M` is not transverse to {lean}`g` form
+a null set of {lean}`S`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_halfSpace [LindelofSpace M]
     [MeasurableSpace ES] [BorelSpace ES]
     (hF : ContMDiff ((𝓡∂ (d + 1)).prod IS) IN n F) (hg : ContMDiff IZ IN n g)
@@ -134,13 +142,15 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_halfSpace [Lindel
     gcongr
     omega
 
-/-- **Generic slices of a family on a manifold with boundary are transverse.** Let `M` be a
-Lindelöf manifold modelled on the half-space `𝓡∂ (d + 1)`, let `S`, `N` and `Z` be manifolds
-without boundary, and let `F : M × S → N` be a `C^n` family of maps and `g : Z → N` a `C^n` map
-that is a topological embedding, where `n > d + 1 + dim Z - dim N`, `n ≥ 1`. If the restrictions
-of `F` to `(interior M) × S` and to `(boundary M) × S` are transverse to `g`, then the parameters
-`s` for which the restrictions of the slice `F (·, s)` to the interior and to the boundary of `M`
-are both transverse to `g` are dense in `S`. -/
+/-- *Generic slices of a family on a manifold with boundary are transverse.* Let {lean}`M` be a
+Lindelöf manifold modelled on the half-space $`\mathcal{R}\partial (d + 1)`, let {lean}`S`,
+{lean}`N` and {lean}`Z` be manifolds without boundary, and let $`F : M \times S \to N` be a $`C^n`
+family of maps and $`g : Z \to N` a $`C^n` map that is a topological embedding, where
+$`n > d + 1 + \dim Z - \dim N`, $`n \ge 1`. If the restrictions of {lean}`F` to
+$`(\operatorname{interior}(M)) \times S` and to $`(\operatorname{boundary}(M)) \times S` are
+transverse to {lean}`g`, then the parameters $`s` for which the restrictions of the slice
+$`F (\cdot, s)` to the interior and to the boundary of {lean}`M` are both transverse to {lean}`g`
+are dense in {lean}`S`. -/
 theorem _root_.ContMDiff.dense_setOf_forall_transverse_halfSpace [LindelofSpace M]
     (hF : ContMDiff ((𝓡∂ (d + 1)).prod IS) IN n F) (hg : ContMDiff IZ IN n g)
     (hgi : IsEmbedding g) (hk : ((d + 1 + finrank ℝ EZ - finrank ℝ EN + 1 : ℕ) : ℕ∞ω) ≤ n)
@@ -176,13 +186,14 @@ section Quadrant
 
 variable [ChartedSpace (EuclideanQuadrant d) M] [IsManifold (𝓡c d) 1 M] [IsManifold (𝓡c d) n M]
 
-/-- **The parametric transversality theorem for manifolds with corners.** Let `M` be a Lindelöf
-manifold modelled on the quadrant `𝓡c d`, let `S`, `N` and `Z` be manifolds without boundary,
-and let `F : M × S → N` be a `C^n` family of maps and `g : Z → N` a `C^n` map that is a
-topological embedding, where `n > d + dim Z - dim N`, `n ≥ 1`. If for every `k` the restriction of
-`F` to `(𝓡c d).depthStratum M k × S` is transverse to `g`, then the parameters `s` for which the
-restriction of the slice `F (·, s)` to some depth stratum of `M` is not transverse to `g` form a
-null set of `S`. -/
+/-- *The parametric transversality theorem for manifolds with corners.* Let {lean}`M` be a Lindelöf
+manifold modelled on the quadrant {lean}`𝓡c d`, let {lean}`S`, {lean}`N` and {lean}`Z` be manifolds
+without boundary, and let $`F : M \times S \to N` be a $`C^n` family of maps and $`g : Z \to N` a
+$`C^n` map that is a topological embedding, where $`n > d + \dim Z - \dim N`, $`n \ge 1`. If for
+every $`k` the restriction of {lean}`F` to
+$`\operatorname{depthStratum}(\mathcal{R}c(d), M, k) \times S` is transverse to {lean}`g`, then the
+parameters $`s` for which the restriction of the slice $`F (\cdot, s)` to some depth stratum of
+{lean}`M` is not transverse to {lean}`g` form a null set of {lean}`S`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_quadrant [LindelofSpace M]
     [MeasurableSpace ES] [BorelSpace ES]
     (hF : ContMDiff ((𝓡c d).prod IS) IN n F) (hg : ContMDiff IZ IN n g)
@@ -209,13 +220,14 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_quadrant [Lindelo
   gcongr
   omega
 
-/-- **Generic slices of a family on a manifold with corners are transverse.** Let `M` be a
-Lindelöf manifold modelled on the quadrant `𝓡c d`, let `S`, `N` and `Z` be manifolds without
-boundary, and let `F : M × S → N` be a `C^n` family of maps and `g : Z → N` a `C^n` map that is a
-topological embedding, where `n > d + dim Z - dim N`, `n ≥ 1`. If for every `k` the restriction of
-`F` to `(𝓡c d).depthStratum M k × S` is transverse to `g`, then the parameters `s` for which the
-restriction of the slice `F (·, s)` to every depth stratum of `M` is transverse to `g` are dense in
-`S`. -/
+/-- *Generic slices of a family on a manifold with corners are transverse.* Let {lean}`M` be a
+Lindelöf manifold modelled on the quadrant {lean}`𝓡c d`, let {lean}`S`, {lean}`N` and {lean}`Z` be
+manifolds without boundary, and let $`F : M \times S \to N` be a $`C^n` family of maps and
+$`g : Z \to N` a $`C^n` map that is a topological embedding, where $`n > d + \dim Z - \dim N`,
+$`n \ge 1`. If for every $`k` the restriction of {lean}`F` to
+$`\operatorname{depthStratum}(\mathcal{R}c(d), M, k) \times S` is transverse to {lean}`g`, then the
+parameters $`s` for which the restriction of the slice $`F (\cdot, s)` to every depth stratum of
+{lean}`M` is transverse to {lean}`g` are dense in {lean}`S`. -/
 theorem _root_.ContMDiff.dense_setOf_forall_transverse_quadrant [LindelofSpace M]
     (hF : ContMDiff ((𝓡c d).prod IS) IN n F) (hg : ContMDiff IZ IN n g)
     (hgi : IsEmbedding g) (hk : ((d + finrank ℝ EZ - finrank ℝ EN + 1 : ℕ) : ℕ∞ω) ≤ n)

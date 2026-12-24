@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
 import Mathlib.Topology.Homotopy.Affine
 
+set_option doc.verso true
+
 /-!
 # Homotopies of nearby differentiable families
 
@@ -19,9 +21,10 @@ every parameter where the families agree.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* The loop-family formalizations in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* The loop-family formalizations in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

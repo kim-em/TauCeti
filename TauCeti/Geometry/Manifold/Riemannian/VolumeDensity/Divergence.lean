@@ -12,43 +12,50 @@ import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Coordinate.Frame
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence in a chart
 
-Let `ρ = √det (gᵢⱼ)` be the Riemannian volume density in the chart frame `e₁, …, eₙ` at `α`, and
-write `Xᵏ` for the coefficients of a vector field `X` in that frame. This file proves the classical
-coordinate formula for the Riemannian divergence
+Let $`\rho = \sqrt{d}et (g_{ij})` be the Riemannian volume density in the chart frame
+$`e_1, \ldots, e_n` at $`\alpha`, and write $`X^k` for the coefficients of a vector field $`X` in
+that frame. This file proves the classical coordinate formula for the Riemannian divergence
 
-`ρ div X = ∑ₖ ∂ₖ (ρ Xᵏ)`,
+$`\rho \operatorname{div} X = \sum_k \partial_k (\rho X^k)`,
 
-where `∂ₖ` is differentiation along `eₖ`. Thus `ρ div X` is a flat divergence in the chart, which
-is what lets the integral of a divergence against the Riemannian volume be computed by the flat
-divergence theorem in coordinates. No orientation is involved, and the formulas hold at every
-point of the chart domain, including boundary and corner points.
+where $`\partial_k` is differentiation along $`e_k`. Thus $`\rho \operatorname{div} X` is a flat
+divergence in the chart, which is what lets the integral of a divergence against the Riemannian
+volume be computed by the flat divergence theorem in coordinates. No orientation is involved, and
+the formulas hold at every point of the chart domain, including boundary and corner points.
 
-The formula rests on the derivative of the volume density. For any connection compatible with
-the metric, differentiating the Gram matrix gives `dG = Pᵀ G + G P`, where `P` is the matrix of the
-connection form in the chart frame, and Jacobi's formula `d (det G) = det G * trace (G⁻¹ dG)` turns
-this into `dρ = ρ trace P`; these general identities are
-`Riemannian.Tensor.mvfderiv_det_chartGramMatrix` and `TauCeti.mvfderiv_chartVolumeDensity`. For the
-Levi-Civita connection, torsion-freeness identifies `trace P (eⱼ)` with the contracted Christoffel
-symbol `∑ₖ Γᵏₖⱼ`, which appears when the trace of `∇X` is expanded in the frame.
+The formula rests on the derivative of the volume density. For any connection compatible with the
+metric, differentiating the Gram matrix gives $`dG = P^T G + G P`, where $`P` is the matrix of the
+connection form in the chart frame, and Jacobi's formula
+$`d(\det G) = \det G \cdot \operatorname{trace}(G^{-1} dG)` turns this into
+$`d\rho = \rho \operatorname{trace} P`; these general identities are
+{name}`Riemannian.Tensor.mvfderiv_det_chartGramMatrix` and
+{name}`TauCeti.mvfderiv_chartVolumeDensity`. For the Levi-Civita connection, torsion-freeness
+identifies {tactic}`trace P (eⱼ)` with the contracted Christoffel symbol $`\sum_k \Gamma^k_{kj}`,
+which appears when the trace of $`\nabla X` is expanded in the frame.
 
 ## Main results
 
-* `TauCeti.mvfderiv_chartVolumeDensity_chartLocalFrame`: `∂ⱼ log ρ = ∑ₖ Γᵏₖⱼ` for the
-  Levi-Civita connection.
-* `TauCeti.divergence_eq_sum_christoffelSymbol`: `div X = ∑ₖ (∂ₖ Xᵏ + ∑ⱼ Xʲ Γᵏₖⱼ)`.
-* `TauCeti.chartVolumeDensity_mul_divergence`: the coordinate formula `ρ div X = ∑ₖ ∂ₖ (ρ Xᵏ)`.
-* `TauCeti.stdChartVolumeDensity_mul_divergence`: the same formula in the standard Euclidean basis
-  chart frame.
-* `TauCeti.sum_fderivWithin_chartFlux_eq_chartVolumeDensity_mul_divergence`: the flux formula
-  on the chart target using derivatives within the model range.
+* {forward}`TauCeti.mvfderiv_chartVolumeDensity_chartLocalFrame`:
+  $`\partial_j \log \rho = \sum_k \Gamma^k_{kj}` for the Levi-Civita connection.
+* {forward}`TauCeti.divergence_eq_sum_christoffelSymbol`:
+  $`\operatorname{div} X = \sum_k \left(\partial_k X^k + \sum_j X^j \Gamma^k_{kj}\right)`.
+* {forward}`TauCeti.chartVolumeDensity_mul_divergence`: the coordinate formula
+  $`\rho \operatorname{div} X = \sum_k \partial_k (\rho X^k)`.
+* {forward}`TauCeti.stdChartVolumeDensity_mul_divergence`: the same formula in the standard
+  Euclidean basis chart frame.
+* {forward}`TauCeti.sum_fderivWithin_chartFlux_eq_chartVolumeDensity_mul_divergence`: the flux
+  formula on the chart target using derivatives within the model range.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the divergence and the Riemannian density) and Chapter 5 (the Levi-Civita
   connection and its Christoffel symbols in coordinates).
 -/
@@ -66,10 +73,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The divergence in a chart frame.** In the chart frame `e₁, …, eₙ` at `α`, the divergence of a
-vector field `X` with coefficients `Xᵏ` is `div X = ∑ₖ (∂ₖ Xᵏ + ∑ⱼ Xʲ Γᵏₖⱼ)` at every point of the
-chart domain where `X` is differentiable, where `∂ₖ` is the derivative along `eₖ` and `Γᵏᵢⱼ` are the
-Christoffel symbols of the Levi-Civita connection in that frame. -/
+/-- *The divergence in a chart frame.* In the chart frame $`e_1, \ldots, e_n` at {lean}`α`, the
+divergence of a vector field {lean}`X` with coefficients $`X^k` is
+$`\operatorname{div} X = \sum_k \left(\partial_k X^k + \sum_j X^j \Gamma^k_{kj}\right)` at every
+point of the chart domain where {lean}`X` is differentiable, where $`\partial_k` is the derivative
+along $`e_k` and $`\Gamma^k_{ij}` are the Christoffel symbols of the Levi-Civita connection in that
+frame. -/
 theorem divergence_eq_sum_christoffelSymbol (α : M) {y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) α).baseSet) {X : Π x : M, TangentSpace I x}
     (hX : MDiffAt (T% X) y) :
@@ -92,9 +101,10 @@ theorem divergence_eq_sum_christoffelSymbol (α : M) {y : M}
       hy hX k, map_sum]
   simp [localFrameCoeff_localFrame b hy, chartLocalFrame_def, e, b]
 
-/-- **The contracted Christoffel symbols.** In the chart frame `e₁, …, eₙ` at `α`, the derivative of
-the volume density `ρ` along `eⱼ` is `ρ ∑ₖ Γᵏₖⱼ`, where `Γᵏᵢⱼ` are the Christoffel symbols of the
-Levi-Civita connection in that frame; that is, `∂ⱼ log ρ = ∑ₖ Γᵏₖⱼ`. -/
+/-- *The contracted Christoffel symbols.* In the chart frame $`e_1, \ldots, e_n` at {lean}`α`, the
+derivative of the volume density $`\rho` along $`e_j` is $`\rho \sum_k \Gamma^k_{kj}`, where
+$`\Gamma^k_{ij}` are the Christoffel symbols of the Levi-Civita connection in that frame; that is,
+$`\partial_j \log \rho = \sum_k \Gamma^k_{kj}`. -/
 theorem mvfderiv_chartVolumeDensity_chartLocalFrame (α : M) {y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) α).baseSet) (j : Fin (Module.finrank ℝ E)) :
     mvfderiv I (chartVolumeDensity (I := I) α) y (chartLocalFrame (I := I) α j y) =
@@ -114,10 +124,11 @@ theorem mvfderiv_chartVolumeDensity_chartLocalFrame (α : M) {y : M}
   rw [christoffelSymbol_comm ht _ α (by simpa using hy) k j k, christoffelSymbol_apply,
     chartLocalFrame_def]
 
-/-- **The divergence in a chart.** Let `ρ` be the volume density in the chart frame `e₁, …, eₙ`
-at `α`, and let `Xᵏ` be the coefficients of the vector field `X` in that frame. At every point `y`
-of the chart domain where `X` is differentiable, `ρ div X = ∑ₖ ∂ₖ (ρ Xᵏ)`, where `∂ₖ` is the
-derivative along `eₖ`. -/
+/-- *The divergence in a chart.* Let $`\rho` be the volume density in the chart frame
+$`e_1, \ldots, e_n` at {lean}`α`, and let $`X^k` be the coefficients of the vector field {lean}`X`
+in that frame. At every point {lean}`y` of the chart domain where {lean}`X` is differentiable,
+$`\rho \operatorname{div} X = \sum_k \partial_k (\rho X^k)`, where $`\partial_k` is the derivative
+along $`e_k`. -/
 theorem chartVolumeDensity_mul_divergence (α : M) {y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) α).baseSet) {X : Π x : M, TangentSpace I x}
     (hX : MDiffAt (T% X) y) :
@@ -213,8 +224,9 @@ private theorem stdChartVolumeDensity_mul_localFrameCoeff_eventuallyEq_sum
   rw [e.localFrameCoeff_eq_coeff (I := I) hz, Module.Basis.repr_reindex_apply, smul_eq_mul]
   ring
 
-/-- Chart divergence formula `ρ_std div X = ∑ᵢ ∂ᵢ (ρ_std Xⁱ)` in the standard Euclidean basis
-frame. -/
+/-- Chart divergence formula
+$`\rho_{\mathrm{std}} \operatorname{div} X = \sum_i \partial_i (\rho_{\mathrm{std}} X^i)` in the
+standard Euclidean basis frame. -/
 theorem stdChartVolumeDensity_mul_divergence
     [IsContMDiffRiemannianBundle I 1 (EuclideanSpace ℝ (Fin m)) (fun x : M ↦ TangentSpace I x)]
     (α : M) {y : M}

@@ -10,33 +10,39 @@ public import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.InnerProductSpace.Gram.VolumeDensity
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume density in a chart
 
 The local Riemannian volume density is the positive square root of the determinant of
-the metric Gram matrix. Under a `C^n` metric on a `C^(n+1)` manifold, it is `C^n` on
+the metric Gram matrix. Under a $`C^n` metric on a $`C^{n+1}` manifold, it is $`C^n` on
 its chart and transforms by the absolute determinant of a change of frame. Thus it
 applies without an orientation, including
 on manifolds with boundary.
 
-The frame is `Riemannian.Tensor.chartLocalFrame`, based on `Module.finBasis ℝ E`.
-Accordingly the coordinate measure to be weighted by this density is the Haar measure
-normalized by that basis. No orthonormality of the model-space basis is assumed.
-`sqrt_det_gram_eq_abs_det_mul_chartVolumeDensity` identifies the Gram density of an arbitrary
-linear map into a tangent space with its coordinate determinant times chart density. This is
-the common algebraic step in the Riemannian Jacobian and isometry change-of-variables formulas.
+The frame is {name}`Riemannian.Tensor.chartLocalFrame`, based on the basis {name}`Module.finBasis`
+of the model space over ℝ. Accordingly the coordinate measure to be weighted by this density is
+the Haar measure normalized by that basis.
+No orthonormality of the model-space basis is assumed.
+{forward (full := TauCeti.sqrt_det_gram_eq_abs_det_mul_chartVolumeDensity)}`sqrt_det_gram_eq_abs_det_mul_chartVolumeDensity`
+identifies the Gram density of an arbitrary linear map into a tangent space with its coordinate
+determinant times chart density. This is the common algebraic step in the Riemannian Jacobian and
+isometry change-of-variables formulas.
 
 This file supplies the local density, its transition rule, and its derivative
-`dρ = ρ trace P` for a metric-compatible connection, where `P` is the matrix of the
-connection form in the chart frame; it does not assemble a measure on the manifold.
+$`d\rho = \rho \operatorname{trace} P` for a metric-compatible connection, where $`P` is the matrix
+of the connection form in the chart frame; it does not assemble a measure on the manifold.
 
-When the model space is `EuclideanSpace ℝ (Fin m)`, `TauCeti.stdChartVolumeDensity` gives the
-standard-basis density in the frame of `EuclideanSpace.basisFun`, used for coordinate integrals
-against Lebesgue measure, together with `TauCeti.stdChartVolumeDensity_eq_sqrt_det_gram` and
-`TauCeti.contMDiffOn_stdChartVolumeDensity`.
+When the model space is {forward_lean}`EuclideanSpace ℝ (Fin m)`,
+{forward}`TauCeti.stdChartVolumeDensity` gives the standard-basis density in the frame of
+{name}`EuclideanSpace.basisFun`, used for coordinate integrals against Lebesgue measure, together
+with {forward}`TauCeti.stdChartVolumeDensity_eq_sqrt_det_gram` and
+{forward}`TauCeti.contMDiffOn_stdChartVolumeDensity`.
 
-The convention follows J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed.,
+The convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed.,
 Springer GTM 176 (2018), Propositions 2.41 and 2.44.
 -/
 
@@ -54,8 +60,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The Riemannian volume density in the frame of the chart centred at `α`, relative to
-the model-space basis `Module.finBasis ℝ E`. -/
+/-- The Riemannian volume density in the frame of the chart centred at {lean}`α`, relative to
+the model-space basis {lean}`Module.finBasis ℝ E`. -/
 def chartVolumeDensity (α x : M) : ℝ :=
   Real.sqrt (chartGramMatrix (I := I) α x).det
 
@@ -65,7 +71,7 @@ theorem chartVolumeDensity_def (α x : M) :
   (rfl)
 
 /-- The chart density is the Gram density of the metric read in the chart
-(`Riemannian.Tensor.chartMetricForm`), in the basis `Module.finBasis ℝ E`. -/
+({name}`Riemannian.Tensor.chartMetricForm`), in the basis {lean}`Module.finBasis ℝ E`. -/
 theorem chartVolumeDensity_eq_sqrt_det (α x : M) :
     chartVolumeDensity (I := I) α x =
       √(LinearMap.BilinForm.toMatrix (Module.finBasis ℝ E) (chartMetricForm (I := I) α x)).det := by
@@ -99,7 +105,7 @@ private theorem chartVolumeDensity_eq_metricVolumeDensity (α : M) {x : M}
   simp only [chartGramMatrix_apply, chartLocalFrame_apply_of_mem_chart_source α
     (by simpa only [TangentBundle.trivializationAt_baseSet] using hx), Matrix.gram_apply]
 
-/-- A `C^n` metric has a `C^n` volume density in every chart of a `C^(n+1)` manifold. -/
+/-- A $`C^n` metric has a $`C^n` volume density in every chart of a $`C^{n+1}` manifold. -/
 theorem contMDiffOn_chartVolumeDensity {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] (α : M) :
     ContMDiffOn I 𝓘(ℝ) n (chartVolumeDensity (I := I) α)
@@ -109,7 +115,7 @@ theorem contMDiffOn_chartVolumeDensity {n : ℕ∞ω} [IsManifold I (n + 1) M]
     (f := fun y : M ↦ (chartGramMatrix (I := I) α y).det)
     (contMDiffOn_chartGramMatrix_det α x hx)
 
-/-- Changing from the frame at `β` to the frame at `α` multiplies the volume density by
+/-- Changing from the frame at {lean}`β` to the frame at {lean}`α` multiplies the volume density by
 the absolute determinant of the frame-coordinate matrix. The absolute value makes
 the rule valid for orientation-reversing transitions as well. -/
 theorem chartVolumeDensity_changeFrame (α β : M) {x : M}
@@ -124,7 +130,7 @@ theorem chartVolumeDensity_changeFrame (α β : M) {x : M}
   exact Module.Basis.metricVolumeDensity_change_basis _ _ (innerSL ℝ)
 
 /-- The Gram density of a linear map into a tangent space is the absolute determinant of its
-chart-coordinate map times chart volume density. The equivalence `C` matches the coordinate
+chart-coordinate map times chart volume density. The equivalence {lean}`C` matches the coordinate
 bases, so the formula also applies to independent model vector spaces. -/
 theorem sqrt_det_gram_eq_abs_det_mul_chartVolumeDensity
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -181,9 +187,10 @@ section Derivative
 
 variable [IsManifold I 2 M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The derivative of the volume density.** For a connection `∇` compatible with the metric,
-the derivative along `v` of the chart volume density `ρ = √det G` at `α` is `ρ` times the trace
-`∑ₖ (∇ᵥ eₖ)ᵏ` of the connection form in the chart frame; that is, `d log ρ` is this trace. -/
+/-- *The derivative of the volume density.* For a connection $`\nabla` compatible with the metric,
+the derivative along {lean}`v` of the chart volume density $`\rho = \sqrt{d}et G` at {lean}`α` is
+$`\rho` times the trace $`\sum_k (\nabla_v e_k)^k` of the connection form in the chart frame; that
+is, $`d \log \rho` is this trace. -/
 theorem mvfderiv_chartVolumeDensity
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
@@ -220,17 +227,17 @@ variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The Riemannian volume density in the chart frame induced by `EuclideanSpace.basisFun`. -/
+/-- The Riemannian volume density in the chart frame induced by {name}`EuclideanSpace.basisFun`. -/
 def stdChartVolumeDensity (α x : M) : ℝ :=
   EuclideanSpace.finBasisAddHaarFactor m * chartVolumeDensity (I := I) α x
 
-/-- Defining relation expressing `TauCeti.stdChartVolumeDensity` as a rescaling of
-`TauCeti.chartVolumeDensity`. -/
+/-- Defining relation expressing {name}`TauCeti.stdChartVolumeDensity` as a rescaling of
+{name}`TauCeti.chartVolumeDensity`. -/
 theorem stdChartVolumeDensity_def (α x : M) :
     stdChartVolumeDensity (I := I) α x =
       EuclideanSpace.finBasisAddHaarFactor m * chartVolumeDensity (I := I) α x := (rfl)
 
-/-- On the trivialization base set, `stdChartVolumeDensity` equals the square root of the Gram
+/-- On the trivialization base set, {name}`stdChartVolumeDensity` equals the square root of the Gram
 determinant of the standard Euclidean basis chart frame. -/
 theorem stdChartVolumeDensity_eq_sqrt_det_gram (α : M) {y : M}
     (hy : y ∈ (trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace I) α).baseSet) :
@@ -261,7 +268,7 @@ theorem stdChartVolumeDensity_eq_sqrt_det_gram (α : M) {y : M}
     EuclideanSpace.finBasisAddHaarFactor_def,
     inv_mul_cancel_left₀ (abs_ne_zero.2 (stdB.isUnit_det _).ne_zero)]
 
-/-- A `C^n` metric has a `C^n` standard-frame volume density on every chart source of a `C^(n+1)`
+/-- A $`C^n` metric has a $`C^n` standard-frame volume density on every chart source of a $`C^{n+1}`
 manifold. -/
 theorem contMDiffOn_stdChartVolumeDensity {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n (EuclideanSpace ℝ (Fin m))

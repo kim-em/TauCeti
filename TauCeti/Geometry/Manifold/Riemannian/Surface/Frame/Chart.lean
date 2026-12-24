@@ -16,6 +16,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Orientation.Preserving
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # Orthonormal frames aligned with a chart
 

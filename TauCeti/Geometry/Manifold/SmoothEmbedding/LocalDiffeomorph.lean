@@ -9,17 +9,22 @@ public import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing bundled smooth embeddings with local diffeomorphisms
 
-`TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph` shows that the predicate
-`Manifold.IsSmoothEmbedding` survives precomposition with a local diffeomorphism which is a
+{module}`TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph` shows that the predicate
+{name}`Manifold.IsSmoothEmbedding` survives precomposition with a local diffeomorphism which is a
 topological embedding, and postcomposition with a map which is a local diffeomorphism along a set
-containing the image and a topological embedding on that set. This file packages these as
-operations on the bundled type `TauCeti.SmoothEmbedding`, in the way
-`TauCeti.SmoothEmbedding.compDiffeomorph` and `TauCeti.SmoothEmbedding.transDiffeomorph` package
-composition with diffeomorphisms.
+containing the image and a topological embedding on that set. This file packages these as operations
+on the bundled type {name}`TauCeti.SmoothEmbedding`, in the way
+{name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph")}`TauCeti.SmoothEmbedding.compDiffeomorph`
+and
+{name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph")}`TauCeti.SmoothEmbedding.transDiffeomorph`
+package composition with diffeomorphisms.
 
 The basic example of the second operation is a chart: a smooth embedding whose image lies in the
 source of a chart of the maximal atlas, read in that chart, is a smooth embedding into the model
@@ -27,21 +32,23 @@ space.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.compLocalDiffeomorph`: precompose with a local diffeomorphism which is a
-  topological embedding.
-* `TauCeti.SmoothEmbedding.transLocalDiffeomorph`: postcompose with a map which is a local
+* {forward}`TauCeti.SmoothEmbedding.compLocalDiffeomorph`: precompose with a local diffeomorphism
+  which is a topological embedding.
+* {forward}`TauCeti.SmoothEmbedding.transLocalDiffeomorph`: postcompose with a map which is a local
   diffeomorphism along a set containing the image, and a topological embedding on that set.
-* `TauCeti.SmoothEmbedding.transChart`: read a smooth embedding in a chart of the maximal atlas
-  whose source contains its image.
-* `TauCeti.SmoothEmbedding.codRestrict`: a smooth embedding whose image lies in an open subset,
-  as a smooth embedding into that open submanifold.
-* `TauCeti.SmoothEmbedding.restrictOpens`: a smooth embedding restricted to an open subset of its
-  source, with the same differential (`TauCeti.SmoothEmbedding.mfderiv_restrictOpens_apply`).
+* {forward}`TauCeti.SmoothEmbedding.transChart`: read a smooth embedding in a chart of the maximal
+  atlas whose source contains its image.
+* {forward}`TauCeti.SmoothEmbedding.codRestrict`: a smooth embedding whose image lies in an open
+  subset, as a smooth embedding into that open submanifold.
+* {forward}`TauCeti.SmoothEmbedding.restrictOpens`: a smooth embedding restricted to an open subset
+  of its source, with the same differential
+  ({forward}`TauCeti.SmoothEmbedding.mfderiv_restrictOpens_apply`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.isLocalDiffeomorph`: a smooth embedding of a boundaryless manifold
-  into a manifold modelled on a space of the same finite dimension is a local diffeomorphism.
+* {forward}`TauCeti.SmoothEmbedding.isLocalDiffeomorph`: a smooth embedding of a boundaryless
+  manifold into a manifold modelled on a space of the same finite dimension is a local
+  diffeomorphism.
 -/
 
 public section
@@ -124,15 +131,15 @@ theorem transChart_apply [IsManifold J n G] (f : SmoothEmbedding I J n M N)
     (hf : range f ⊆ φ.source) (x : M) : f.transChart hφ hf x = φ (f x) := by
   rw [coe_transChart, Function.comp_apply]
 
-/-- A smooth embedding with image in an open subset `U` stays a smooth embedding into the open
-submanifold `U`. -/
+/-- A smooth embedding with image in an open subset {lean}`U` stays a smooth embedding into the open
+submanifold {lean}`U`. -/
 theorem _root_.Manifold.IsSmoothEmbedding.codRestrict [IsManifold J n N] {f : M → N}
     (hf : Manifold.IsSmoothEmbedding I J n f) (U : Opens N) (h : ∀ x, f x ∈ U) :
     Manifold.IsSmoothEmbedding I J n fun x ↦ (⟨f x, h x⟩ : U) :=
   ⟨hf.isImmersion.codRestrict U h, hf.isEmbedding.codRestrict U h⟩
 
-/-- A smooth embedding whose image lies in the open subset `U`, as a smooth embedding into the
-open submanifold `U`. -/
+/-- A smooth embedding whose image lies in the open subset {lean}`U`, as a smooth embedding into the
+open submanifold {lean}`U`. -/
 def codRestrict [IsManifold J n N] (f : SmoothEmbedding I J n M N) (U : Opens N)
     (h : ∀ x, f x ∈ U) : SmoothEmbedding I J n M U :=
   ofIsSmoothEmbedding (fun x ↦ ⟨f x, h x⟩) (f.isSmoothEmbedding.codRestrict U h)
@@ -154,15 +161,15 @@ theorem mfderiv_codRestrict_apply [IsManifold J n N] (f : SmoothEmbedding I J n 
     mfderiv I J (f.codRestrict U h) x v = mfderiv I J f x v := by
   rw [← Manifold.mfderiv_subtype_val_comp_apply, val_comp_codRestrict]
 
-/-- The points of the open subset `U` lying on the image of `f` form the image of the
-corestriction of `f` to `U`; the bundled form of `Set.range_codRestrict`. -/
+/-- The points of the open subset {lean}`U` lying on the image of {lean}`f` form the image of the
+corestriction of {lean}`f` to {lean}`U`; the bundled form of {name}`Set.range_codRestrict`. -/
 theorem preimage_val_range_eq_range_codRestrict [IsManifold J n N]
     (f : SmoothEmbedding I J n M N) (U : Opens N) (h : ∀ x, f x ∈ U) :
     Subtype.val ⁻¹' range f = range (f.codRestrict U h) := by
   rw [codRestrict, coe_ofIsSmoothEmbedding]
   exact (range_codRestrict h).symm
 
-/-- A smooth embedding restricted to an open subset `U` of its source. -/
+/-- A smooth embedding restricted to an open subset {lean}`U` of its source. -/
 def restrictOpens [IsManifold I n M] (f : SmoothEmbedding I J n M N) (U : Opens M) :
     SmoothEmbedding I J n U N :=
   ofIsSmoothEmbedding (f ∘ Subtype.val) (f.isSmoothEmbedding.comp_subtypeVal U)
@@ -177,17 +184,17 @@ theorem restrictOpens_apply [IsManifold I n M] (f : SmoothEmbedding I J n M N) (
     (x : U) : f.restrictOpens U x = f x := by
   rw [coe_restrictOpens, Function.comp_apply]
 
-/-- Restricting `f` to an open subset of its source does not change its differential. -/
+/-- Restricting {lean}`f` to an open subset of its source does not change its differential. -/
 theorem mfderiv_restrictOpens_apply [IsManifold I n M] (f : SmoothEmbedding I J n M N)
     (U : Opens M) (x : U) (v : TangentSpace I x) :
     mfderiv I J (f.restrictOpens U) x v = mfderiv I J f x v := by
   rw [coe_restrictOpens]
   exact Manifold.mfderiv_comp_subtype_val_apply v
 
-/-- A function `Φ` of a point `y` of `N` and a linear map into `T_y N` takes the same value at the
-point `f.restrictOpens U x` and differential of `f.restrictOpens U` as at `f x` and the
-differential of `f`. These points are equal only propositionally, so this transports between them
-in one step. -/
+/-- A function {lean}`Φ` of a point $`y` of {lean}`N` and a linear map into $`T_y N` takes the same
+value at the point {lean}`f.restrictOpens U x` and differential of {lean}`f.restrictOpens U` as at
+{lean}`f x` and the differential of {lean}`f`. These points are equal only propositionally, so this
+transports between them in one step. -/
 theorem apply_restrictOpens_mfderiv [IsManifold I n M] (f : SmoothEmbedding I J n M N)
     (U : Opens M) (x : U) {β : Sort*}
     (Φ : ∀ y : N, (TangentSpace I x →L[𝕜] TangentSpace J y) → β) :

@@ -13,44 +13,48 @@ import TauCeti.Geometry.Manifold.DeRham.HomotopyInvariance
 import TauCeti.Geometry.Manifold.DeRham.Map
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Order.SupClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # De Rham cohomology of finite unions of members of a smooth good cover
 
-Let `C` be a smooth good cover of a manifold `M` (`TauCeti.SmoothGoodCover`). Every nonempty finite
-intersection `W` of its members is smoothly contractible, so its de Rham cohomology vanishes in
-positive degrees (`TauCeti.SmoothGoodCover.subsingleton_deRhamCohomology_inf`), by homotopy
-invariance along the contraction of the cover, and is one-dimensional in degree zero, since `W` is
-connected. Hence it is finite-dimensional in every degree
-(`TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_inf`).
+Let $`C` be a smooth good cover of a manifold $`M` ({name}`TauCeti.SmoothGoodCover`). Every nonempty
+finite intersection $`W` of its members is smoothly contractible, so its de Rham cohomology vanishes
+in positive degrees ({forward}`TauCeti.SmoothGoodCover.subsingleton_deRhamCohomology_inf`), by
+homotopy invariance along the contraction of the cover, and is one-dimensional in degree zero, since
+$`W` is connected. Hence it is finite-dimensional in every degree
+({forward}`TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_inf`).
 
-The Mayer–Vietoris sequence carries finite-dimensionality from two open sets `U`, `V` and their
-intersection to `U ∪ V`: `H^0(U ∪ V)` embeds into `H^0(U) × H^0(V)`, and `H^(k+1)(U ∪ V)` sits
-between `H^k(U ∩ V)` and `H^(k+1)(U) × H^(k+1)(V)`. The intersection of a finite union of members
-with a further member is again a finite union of finite intersections, so on a Hausdorff
-`σ`-compact manifold every finite union of members of `C` has finite-dimensional de Rham
-cohomology in every degree
-(`TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_finsetSup`). This is the classical
-statement that a manifold with a finite good cover has finite-dimensional de Rham cohomology.
+The Mayer–Vietoris sequence carries finite-dimensionality from two open sets $`U`, $`V` and their
+intersection to $`U \cup V`: $`H^0(U \cup V)` embeds into $`H^0(U) \times H^0(V)`, and
+$`H^{k+1}(U \cup V)` sits between $`H^k(U \cap V)` and $`H^{k+1}(U) \times H^{k+1}(V)`. The
+intersection of a finite union of members with a further member is again a finite union of finite
+intersections, so on a Hausdorff $`\sigma`-compact manifold every finite union of members of $`C`
+has finite-dimensional de Rham cohomology in every degree
+({forward}`TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_finsetSup`). This is the
+classical statement that a manifold with a finite good cover has finite-dimensional de Rham
+cohomology.
 
-Every compact subset `K` of a Hausdorff boundaryless manifold, second countable or not, lies in
-such a finite union for a good cover of a second countable open neighbourhood of `K`. So `K` has a
+Every compact subset $`K` of a Hausdorff boundaryless manifold, second countable or not, lies in
+such a finite union for a good cover of a second countable open neighbourhood of $`K`. So $`K` has a
 second countable open neighbourhood whose de Rham cohomology is finite-dimensional in every degree
-(`TauCeti.exists_opens_finiteDimensional_deRhamCohomology`), although the cohomology of `M` itself
-need not be.
+({forward}`TauCeti.exists_opens_finiteDimensional_deRhamCohomology`), although the cohomology of
+$`M` itself need not be.
 
 ## Main results
 
-* `TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_inf`: the de Rham cohomology of a
-  nonempty finite intersection of members of a smooth good cover is finite-dimensional.
-* `TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_finsetSup`: so is the de Rham
+* {forward}`TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_inf`: the de Rham cohomology
+  of a nonempty finite intersection of members of a smooth good cover is finite-dimensional.
+* {forward}`TauCeti.SmoothGoodCover.finiteDimensional_deRhamCohomology_finsetSup`: so is the de Rham
   cohomology of a finite union of members.
-* `TauCeti.exists_opens_finiteDimensional_deRhamCohomology`: every compact set has a second
+* {forward}`TauCeti.exists_opens_finiteDimensional_deRhamCohomology`: every compact set has a second
   countable open neighbourhood with finite-dimensional de Rham cohomology.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, Springer, 1982,
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, Springer, 1982,
   §5 (Proposition 5.3.1: a manifold with a finite good cover has finite-dimensional cohomology).
 -/
 
@@ -74,7 +78,7 @@ namespace SmoothGoodCover
 variable (C : SmoothGoodCover I (M := M))
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Poincaré lemma on a smooth good cover.** On a nonempty finite intersection of members of
+/-- *The Poincaré lemma on a smooth good cover.* On a nonempty finite intersection of members of
 a smooth good cover, every closed form of positive degree is exact: the de Rham cohomology vanishes
 in positive degrees. -/
 theorem subsingleton_deRhamCohomology_inf (s : Finset C.Index) (hs : s.Nonempty)
@@ -107,9 +111,9 @@ theorem finiteDimensional_deRhamCohomology_inf (s : Finset C.Index) (hs : s.None
     have := C.subsingleton_deRhamCohomology_inf s hs hW k
     infer_instance
 
-/-- **A finite good cover has finite-dimensional de Rham cohomology.** On a Hausdorff `σ`-compact
-manifold, the de Rham cohomology of a finite union of members of a smooth good cover is
-finite-dimensional in every degree. -/
+/-- *A finite good cover has finite-dimensional de Rham cohomology.* On a Hausdorff
+$`\sigma`-compact manifold, the de Rham cohomology of a finite union of members of a smooth good
+cover is finite-dimensional in every degree. -/
 theorem finiteDimensional_deRhamCohomology_finsetSup [T2Space M] [SigmaCompactSpace M]
     (t : Finset C.Index) (k : ℕ) :
     FiniteDimensional ℝ (deRhamCohomology I ↥(t.sup C.openSet) k) := by
@@ -169,10 +173,10 @@ private theorem exists_opens_finiteDimensional_deRhamCohomology_of_secondCountab
   obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp (ht hx)
   exact Finset.le_sup (f := C.openSet) hi hxi
 
-/-- **Finite-dimensional neighbourhoods of compact sets.** Every compact subset `K` of a Hausdorff
-boundaryless manifold has a second countable open neighbourhood whose de Rham cohomology is
-finite-dimensional in every degree. The manifold need not be second countable: `K` lies in a
-second countable open set, a finite union of chart domains, and there in a finite union of members
+/-- *Finite-dimensional neighbourhoods of compact sets.* Every compact subset {lean}`K` of a
+Hausdorff boundaryless manifold has a second countable open neighbourhood whose de Rham cohomology
+is finite-dimensional in every degree. The manifold need not be second countable: {lean}`K` lies in
+a second countable open set, a finite union of chart domains, and there in a finite union of members
 of a smooth good cover. -/
 theorem exists_opens_finiteDimensional_deRhamCohomology [T2Space M] [I.Boundaryless] {K : Set M}
     (hK : IsCompact K) :

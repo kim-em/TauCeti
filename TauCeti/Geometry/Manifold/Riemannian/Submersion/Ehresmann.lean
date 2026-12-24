@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Basic
 public import TauCeti.Geometry.Manifold.Submersion.EhresmannConnection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ehresmann connection of a Riemannian submersion
 
-Let `f : M → N` be a Riemannian submersion, so a `C^∞` submersion. When `m ≤ ∞` (so `m + 1 ≤ ∞`,
-which excludes the analytic case `m = ω`), `M` is a `C^(m+1)` manifold and the metric of `M` is of
-class `C^m`, the orthogonal complements of the kernels of the derivative of `f` form an Ehresmann
-connection of `f` of class `C^m`
-(`Manifold.IsSubmersion.isEhresmannConnection_orthogonal_ker_mfderiv`). The horizontal lift
-of any Ehresmann connection with these horizontal spaces is the isometric horizontal lift
-`TauCeti.IsRiemannianSubmersion.horizontalLift`, the adjoint of the derivative
-(`TauCeti.IsRiemannianSubmersion.horizontalLift_eq_isEhresmannConnection_horizontalLift`).
+Let $`f : M \to N` be a Riemannian submersion, so a $`C^{\infty}` submersion. When $`m \le \infty`
+(so $`m + 1 \le \infty`, which excludes the analytic case $`m = \omega`), $`M` is a $`C^{m+1}`
+manifold and the metric of $`M` is of class $`C^m`, the orthogonal complements of the kernels of the
+derivative of $`f` form an Ehresmann connection of $`f` of class $`C^m`
+({name}`Manifold.IsSubmersion.isEhresmannConnection_orthogonal_ker_mfderiv`). The horizontal lift of
+any Ehresmann connection with these horizontal spaces is the isometric horizontal lift
+{name}`TauCeti.IsRiemannianSubmersion.horizontalLift`, the adjoint of the derivative
+({forward}`TauCeti.IsRiemannianSubmersion.horizontalLift_eq_isEhresmannConnection_horizontalLift`).
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- For a Riemannian submersion, the horizontal lift of an Ehresmann connection whose horizontal
 spaces are the orthogonal complements of the kernels of the derivative is the isometric horizontal
-lift `TauCeti.IsRiemannianSubmersion.horizontalLift`, the adjoint of the derivative. -/
+lift {name}`TauCeti.IsRiemannianSubmersion.horizontalLift`, the adjoint of the derivative. -/
 theorem horizontalLift_eq_isEhresmannConnection_horizontalLift (h : IsRiemannianSubmersion I J f)
     (hE : IsEhresmannConnection I J n f fun x ↦ (mfderiv I J f x).kerᗮ) (x : M)
     (w : TangentSpace J (f x)) :

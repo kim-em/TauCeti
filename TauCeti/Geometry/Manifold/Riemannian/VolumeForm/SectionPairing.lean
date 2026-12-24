@@ -8,15 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` pairing of sections of a metric vector bundle
+# The $`L^2` pairing of sections of a metric vector bundle
 
-For a real vector bundle with continuous metric `h` over a Riemannian manifold, `h.l2Pairing I ξ η`
-is the Bochner integral of `h.inner x (ξ x) (η x)` against `TauCeti.riemannianVolume`.
-It applies to integrable sections with noncompact support as well as compactly supported sections.
-The base carries its Borel measurable structure and is Lindelöf, as required by the canonical
-Riemannian volume measure; its Riemannian metric is continuous. Boundary models are allowed.
+For a real vector bundle with continuous metric $`h` over a Riemannian manifold,
+{forward}`Bundle.ContinuousRiemannianMetric.l2Pairing` of $`h` with respect to $`I`, applied to the
+sections $`ξ` and $`η` is the Bochner integral of $`h_x(\xi(x), \eta(x))` against
+{name}`TauCeti.riemannianVolume`. It applies to integrable sections with noncompact support as well
+as compactly supported sections. The base carries its Borel measurable structure and is Lindelöf, as
+required by the canonical Riemannian volume measure; its Riemannian metric is continuous. Boundary
+models are allowed.
 
 The pairing is symmetric and homogeneous. Additivity requires integrability of the two scalar
 integrands. The diagonal is nonnegative and vanishes exactly for almost-everywhere zero sections
@@ -24,32 +29,36 @@ when its integrand is integrable. For continuous sections this is equivalent to 
 because Riemannian volume has full support. Continuous sections with either factor compactly
 supported have integrable scalar pairing.
 
-On an oriented manifold, for continuous compactly supported scalar pairing, this equals the
-integral of `h(ξ, η) vol` through `TauCeti.integralTopForm`. The Riemannian measure is independent
-of the orientation, so `l2Pairing` needs no orientation parameter. On a surface with a compatible
-metric, the positive volume form is the area form `dA(u, v) = g(j u, v)` by
-`TauCeti.SmoothAlmostComplexStructure.riemannianVolumeForm_apply_eq_inner`. For a Hermitian
-bundle, `h` is the real part of the Hermitian product, giving the pairing
-`∫_Σ Re⟨ξ, η⟩ dA` used to define the formal adjoint in McDuff–Salamon Lemma C.1.9.
+On an oriented manifold, for continuous compactly supported scalar pairing, this equals the integral
+of $`h(\xi, \eta) \operatorname{vol}` through {name}`TauCeti.integralTopForm`. The Riemannian
+measure is independent of the orientation, so
+{forward (full := Bundle.ContinuousRiemannianMetric.l2Pairing)}`l2Pairing` needs no orientation
+parameter. On a surface with a compatible metric, the positive volume form is the area form
+$`\operatorname{dA}(u, v) = g(j(u), v)` by
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.AreaForm")}`TauCeti.SmoothAlmostComplexStructure.riemannianVolumeForm_apply_eq_inner`.
+For a Hermitian bundle, $`h` is the real part of the Hermitian product, giving the pairing
+$`\int_\Sigma \operatorname{Re}\langle \xi, \eta \rangle \, \operatorname{dA}` used to define the
+formal adjoint in McDuff–Salamon Lemma C.1.9.
 
 ## Main declarations
 
-* `Bundle.ContinuousRiemannianMetric.l2Pairing`: the measure integral of the scalar pairing.
-* `Bundle.ContinuousRiemannianMetric.l2Pairing_add_left` and the right-hand and subtraction
+* {forward}`Bundle.ContinuousRiemannianMetric.l2Pairing`: the measure integral of the scalar
+  pairing.
+* {forward}`Bundle.ContinuousRiemannianMetric.l2Pairing_add_left` and the right-hand and subtraction
   versions: bilinearity under integrability.
-* `Bundle.ContinuousRiemannianMetric.l2Pairing_self_eq_zero_iff_ae` and
-  `Bundle.ContinuousRiemannianMetric.l2Pairing_self_eq_zero_iff`: definiteness almost everywhere
-  and for continuous sections.
-* `Bundle.ContinuousRiemannianMetric.integrable_inner_of_isCompact_closure`: integrability for
-  continuous sections with either factor compactly supported.
-* `Bundle.ContinuousRiemannianMetric.l2Pairing_eq_integralTopForm`: agreement with the oriented
-  top-form integral on continuous compactly supported scalar pairings.
+* {forward}`Bundle.ContinuousRiemannianMetric.l2Pairing_self_eq_zero_iff_ae` and
+  {forward}`Bundle.ContinuousRiemannianMetric.l2Pairing_self_eq_zero_iff`: definiteness almost
+  everywhere and for continuous sections.
+* {forward}`Bundle.ContinuousRiemannianMetric.integrable_inner_of_isCompact_closure`: integrability
+  for continuous sections with either factor compactly supported.
+* {forward}`Bundle.ContinuousRiemannianMetric.l2Pairing_eq_integralTopForm`: agreement with the
+  oriented top-form integral on continuous compactly supported scalar pairings.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 2.44.
 -/
 
@@ -74,7 +83,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle ℝ F V]
 
 variable (I) in
-/-- The `L²` pairing of bundle sections, integrating their scalar inner product against the
+/-- The $`L^2` pairing of bundle sections, integrating their scalar inner product against the
 Riemannian volume measure. As for the Bochner integral, it is zero if the integrand is not
 integrable. There is no compact-support requirement. -/
 def l2Pairing (h : ContinuousRiemannianMetric F V) (ξ η : ∀ x, V x) : ℝ :=
@@ -82,12 +91,12 @@ def l2Pairing (h : ContinuousRiemannianMetric F V) (ξ η : ∀ x, V x) : ℝ :=
 
 variable (h : ContinuousRiemannianMetric F V)
 
-/-- The defining integral of the `L²` pairing. -/
+/-- The defining integral of the $`L^2` pairing. -/
 theorem l2Pairing_def (ξ η : ∀ x, V x) :
     h.l2Pairing I ξ η = ∫ x, h.inner x (ξ x) (η x) ∂riemannianVolume I M :=
   (rfl)
 
-/-- The `L²` pairing is symmetric. -/
+/-- The $`L^2` pairing is symmetric. -/
 theorem l2Pairing_comm (ξ η : ∀ x, V x) :
     h.l2Pairing I ξ η = h.l2Pairing I η ξ := by
   simp only [l2Pairing, h.symm]
@@ -191,7 +200,7 @@ theorem integrable_inner_of_isCompact_closure {ξ η : ∀ x, V x}
   (h.continuous_inner hξ hη).integrable_of_hasCompactSupport (h.hasCompactSupport_inner hc)
 
 /-- On continuous sections with compactly supported scalar pairing, the measure integral agrees
-with integration of the top form `h(ξ, η) vol` for any orientation. -/
+with integration of the top form $`h(\xi, \eta) \operatorname{vol}` for any orientation. -/
 theorem l2Pairing_eq_integralTopForm {m : ℕ} (o : Manifold.Orientation I M (Fin m))
     {ξ η : ∀ x, V x} (hξ : Continuous fun x ↦ TotalSpace.mk' F x (ξ x))
     (hη : Continuous fun x ↦ TotalSpace.mk' F x (η x))

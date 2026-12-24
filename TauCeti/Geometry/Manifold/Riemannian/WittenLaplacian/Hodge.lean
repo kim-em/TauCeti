@@ -11,78 +11,89 @@ import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
 import TauCeti.Geometry.Manifold.DeRham.Harmonic.HodgeTheorem
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
 import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge theorem for the Witten Laplacian
 
-Let `M` be a compact oriented Riemannian manifold without boundary, of dimension `m`, let `f` be a
-smooth function on `M` and `t` a real parameter. Witten's deformation
-`d_t = e^{-t f} d e^{t f}` of the exterior derivative (`TauCeti.wittenExtDerivₗ`), its formal
-adjoint `d_t^*` (`TauCeti.wittenCodifferential`) and the Witten Laplacian
-`Δ_t = d_t^* d_t + d_t d_t^*` (`TauCeti.wittenLaplacian`) play the roles of `d`, `d^*` and the
-Hodge Laplacian. This file proves the Hodge theorem for them: the **Witten-harmonic** `k`-forms,
-the smooth forms with `Δ_t α = 0` (`TauCeti.wittenHarmonicForms`), represent the de Rham
-cohomology, in every degree `k ≤ m` and for every `t`. A Witten-harmonic form `α` is `d_t`-closed,
-so `e^{t f} α` is closed, and `α ↦ [e^{t f} α]` is a linear isomorphism onto the de Rham
-cohomology (`TauCeti.wittenHarmonicFormsEquivDeRhamCohomology`). In particular the space of
-Witten-harmonic `k`-forms has dimension the `k`-th Betti number, whatever `f` and `t`
-(`TauCeti.finrank_wittenHarmonicForms`).
+Let $`M` be a compact oriented Riemannian manifold without boundary, of dimension $`m`, let $`f` be
+a smooth function on $`M` and $`t` a real parameter. Witten's deformation
+$`d_t = e^{-t f} d e^{t f}` of the exterior derivative ({name}`TauCeti.wittenExtDerivₗ`), its formal
+adjoint $`d_t^*` ({name}`TauCeti.wittenCodifferential`) and the Witten Laplacian
+$`\Delta_t = d_t^* d_t + d_t d_t^*` ({name}`TauCeti.wittenLaplacian`) play the roles of $`d`, $`d^*`
+and the Hodge Laplacian. This file proves the Hodge theorem for them: the *Witten-harmonic*
+$`k`-forms, the smooth forms with $`\Delta_t \alpha = 0` ({forward}`TauCeti.wittenHarmonicForms`),
+represent the de Rham cohomology, in every degree $`k \le m` and for every $`t`. A Witten-harmonic
+form $`\alpha` is $`d_t`-closed, so $`e^{t f} \alpha` is closed, and
+$`\alpha \mapsto [e^{t f} \alpha]` is a linear isomorphism onto the de Rham cohomology
+({forward}`TauCeti.wittenHarmonicFormsEquivDeRhamCohomology`). In particular the space of
+Witten-harmonic $`k`-forms has dimension the $`k`-th Betti number, whatever $`f` and $`t`
+({forward}`TauCeti.finrank_wittenHarmonicForms`).
 
 This is the half of Witten's analytic proof of the Morse inequalities that does not depend on
-`t`: the multiplicity of the eigenvalue `0` of `Δ_t` is the Betti number, and the low-lying
-spectrum of `Δ_t` is counted by the critical points of `f` as `t → ∞`.
+$`t`: the multiplicity of the eigenvalue $`0` of $`\Delta_t` is the Betti number, and the low-lying
+spectrum of $`\Delta_t` is counted by the critical points of $`f` as $`t \to \infty`.
 
 The proof follows the Hodge theorem for the Hodge Laplacian
-(`TauCeti.harmonicFormsEquivDeRhamCohomology`):
+({name}`TauCeti.harmonicFormsEquivDeRhamCohomology`):
 
-* **Injectivity.** A Witten-harmonic form `α` satisfies `d_t α = 0` and `d_t^* α = 0`
-  (`TauCeti.mem_wittenHarmonicForms_add_one_iff`). If `e^{t f} α` is exact then `α = d_t g`
-  (`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`), and
-  `∫_M |α|² vol = ∫_M ⟨g, d_t^* α⟩ vol = 0`, so `α = 0`.
-* **The Poisson equation.** For a smooth form `α` there are a Witten-harmonic form `h` and a
-  smooth form `β` with `Δ_t β = α - h`
-  (`TauCeti.exists_mem_wittenHarmonicForms_wittenLaplacian_eq_sub`). Indeed the self-adjoint
-  Witten Laplacian on `L²` forms has compact resolvent
-  (`TauCeti.L2Form.hasCompactResolvent_wittenLaplacian`), hence closed range, so the `L²` class of
-  `α` is the sum of an element of its kernel and an element of its range. The former is an
-  eigenform with eigenvalue `0`, hence a smooth Witten-harmonic form
-  (`TauCeti.L2Form.exists_toL2Form_eq_of_wittenLaplacian_eq_smul`), and the latter is `Δ_t` of an
-  element of the domain, which is smooth by elliptic regularity
-  (`TauCeti.L2Form.mem_range_toL2Form_iff_wittenLaplacian`).
-* **Surjectivity.** If `φ` is closed then `α = e^{-t f} φ` is `d_t`-closed, so in `Δ_t β = α - h`
-  the summand `d_t^* d_t β` is both `d_t`-closed and in the image of `d_t^*`, hence zero
-  (`TauCeti.expSMulEquiv_wittenLaplacian_mem_exactForms`). Thus `α - h = d_t (d_t^* β)`, and
-  `e^{t f} h` represents the class of `φ`.
+* *Injectivity.* A Witten-harmonic form $`\alpha` satisfies $`d_t \alpha = 0` and
+  $`d_t^* \alpha = 0` ({forward}`TauCeti.mem_wittenHarmonicForms_add_one_iff`). If $`e^{t f} \alpha`
+  is exact then $`\alpha = d_t g`
+  ({name}`TauCeti.exists_wittenExtDerivₗ_eq_iff_expSMulEquiv_mem_exactForms`), and
+  $`\int_M |\alpha|^2 \operatorname{vol} = \int_M \langle g, d_t^* \alpha \rangle \operatorname{vol} = 0`,
+  so $`\alpha = 0`.
+* *The Poisson equation.* For a smooth form $`\alpha` there are a Witten-harmonic form $`h` and a
+  smooth form $`\beta` with $`\Delta_t \beta = \alpha - h`
+  ({forward}`TauCeti.exists_mem_wittenHarmonicForms_wittenLaplacian_eq_sub`). Indeed the
+  self-adjoint Witten Laplacian on $`L^2` forms has compact resolvent
+  ({name}`TauCeti.L2Form.hasCompactResolvent_wittenLaplacian`), hence closed range, so the $`L^2`
+  class of $`\alpha` is the sum of an element of its kernel and an element of its range. The former
+  is an eigenform with eigenvalue $`0`, hence a smooth Witten-harmonic form
+  ({name}`TauCeti.L2Form.exists_toL2Form_eq_of_wittenLaplacian_eq_smul`), and the latter is
+  $`\Delta_t` of an element of the domain, which is smooth by elliptic regularity
+  ({name}`TauCeti.L2Form.mem_range_toL2Form_iff_wittenLaplacian`).
+* *Surjectivity.* If $`\varphi` is closed then $`\alpha = e^{-t f} \varphi` is $`d_t`-closed, so in
+  $`\Delta_t \beta = \alpha - h` the summand $`d_t^* d_t \beta` is both $`d_t`-closed and in the
+  image of $`d_t^*`, hence zero ({forward}`TauCeti.expSMulEquiv_wittenLaplacian_mem_exactForms`).
+  Thus $`\alpha - h = d_t(d_t^* \beta)`, and $`e^{t f} h` represents the class of $`\varphi`.
 
 ## Main definitions
 
-* `TauCeti.wittenHarmonicForms`: the Witten-harmonic `k`-forms, the kernel of `Δ_t`.
-* `TauCeti.wittenHarmonicForms.toDeRhamCohomology`: the map `α ↦ [e^{t f} α]` to de Rham
-  cohomology.
-* `TauCeti.wittenHarmonicFormsEquivDeRhamCohomology`: the Witten–Hodge isomorphism.
+* {forward}`TauCeti.wittenHarmonicForms`: the Witten-harmonic $`k`-forms, the kernel of $`\Delta_t`.
+* {forward}`TauCeti.wittenHarmonicForms.toDeRhamCohomology`: the map
+  $`\alpha \mapsto [e^{t f} \alpha]` to de Rham cohomology.
+* {forward}`TauCeti.wittenHarmonicFormsEquivDeRhamCohomology`: the Witten–Hodge isomorphism.
 
 ## Main results
 
-* `TauCeti.mem_wittenHarmonicForms_zero_iff`, `TauCeti.mem_wittenHarmonicForms_add_one_iff`: on a
-  closed manifold a form is Witten-harmonic exactly when it is annihilated by `d_t` and, in
-  positive degree, by `d_t^*`.
-* `TauCeti.wittenHarmonicForms_zero`: at `t = 0` the Witten-harmonic forms are the harmonic forms.
-* `TauCeti.exists_mem_wittenHarmonicForms_wittenLaplacian_eq_sub`: the Poisson equation for `Δ_t`.
-* `TauCeti.wittenHarmonicForms.toDeRhamCohomology_bijective`: the Hodge theorem for `Δ_t`.
-* `TauCeti.finrank_wittenHarmonicForms`, `TauCeti.finiteDimensional_wittenHarmonicForms`: the
-  Witten-harmonic `k`-forms have dimension the `k`-th Betti number.
-* `TauCeti.L2Form.ker_wittenLaplacian_eq_map_wittenHarmonicForms`: the kernel of the self-adjoint
-  Witten Laplacian on `L²` forms consists of the classes of the Witten-harmonic forms.
-* `TauCeti.L2Form.finrank_ker_wittenLaplacian`: so this kernel has dimension the `k`-th Betti
-  number.
+* {forward}`TauCeti.mem_wittenHarmonicForms_zero_iff`,
+  {forward}`TauCeti.mem_wittenHarmonicForms_add_one_iff`: on a closed manifold a form is
+  Witten-harmonic exactly when it is annihilated by $`d_t` and, in positive degree, by $`d_t^*`.
+* {forward}`TauCeti.wittenHarmonicForms_zero`: at $`t = 0` the Witten-harmonic forms are the
+  harmonic forms.
+* {forward}`TauCeti.exists_mem_wittenHarmonicForms_wittenLaplacian_eq_sub`: the Poisson equation for
+  $`\Delta_t`.
+* {forward}`TauCeti.wittenHarmonicForms.toDeRhamCohomology_bijective`: the Hodge theorem for
+  $`\Delta_t`.
+* {forward}`TauCeti.finrank_wittenHarmonicForms`,
+  {forward}`TauCeti.finiteDimensional_wittenHarmonicForms`: the Witten-harmonic $`k`-forms have
+  dimension the $`k`-th Betti number.
+* {forward}`TauCeti.L2Form.ker_wittenLaplacian_eq_map_wittenHarmonicForms`: the kernel of the
+  self-adjoint Witten Laplacian on $`L^2` forms consists of the classes of the Witten-harmonic
+  forms.
+* {forward}`TauCeti.L2Form.finrank_ker_wittenLaplacian`: so this kernel has dimension the $`k`-th
+  Betti number.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692,
-  Section 2 (the zero modes of `Δ_t` and the Betti numbers).
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692,
+  Section 2 (the zero modes of $`\Delta_t` and the Betti numbers).
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §§6.8–6.11 (the Hodge theorem).
 -/
 
@@ -106,10 +117,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ} (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ)
 
-/-- The **Witten-harmonic** `k`-forms on an oriented Riemannian manifold of dimension `m = k + l`:
-the kernel of the Witten Laplacian `Δ_t = d_t^* d_t + d_t d_t^*` of the smooth function `f` and
-the parameter `t`. On a closed manifold they represent the de Rham cohomology
-(`TauCeti.wittenHarmonicFormsEquivDeRhamCohomology`). -/
+/-- The *Witten-harmonic* {lean}`k`-forms on an oriented Riemannian manifold of dimension
+$`m = k + l`: the kernel of the Witten Laplacian $`\Delta_t = d_t^* d_t + d_t d_t^*` of the smooth
+function {lean}`f` and the parameter {lean}`t`. On a closed manifold they represent the de Rham
+cohomology ({forward}`TauCeti.wittenHarmonicFormsEquivDeRhamCohomology`). -/
 def wittenHarmonicForms (hkl : k + l = m) : Submodule ℝ (SmoothForm I M ℝ k) :=
   LinearMap.ker (wittenLaplacian o f t hkl)
 
@@ -126,7 +137,7 @@ theorem wittenHarmonicForms_neg_orientation (hkl : k + l = m) :
   ext α
   simp
 
-/-- At `t = 0` the Witten-harmonic forms are the harmonic forms. -/
+/-- At $`t = 0` the Witten-harmonic forms are the harmonic forms. -/
 @[simp]
 theorem wittenHarmonicForms_zero (hkl : k + l = m) :
     wittenHarmonicForms o f 0 hkl = harmonicForms o hkl := by
@@ -135,14 +146,14 @@ theorem wittenHarmonicForms_zero (hkl : k + l = m) :
 
 variable [BoundarylessManifold I M] [T2Space M] [CompactSpace M]
 
-/-- **Witten-harmonic functions** on a closed manifold are the functions annihilated by `d_t`. -/
+/-- *Witten-harmonic functions* on a closed manifold are the functions annihilated by $`d_t`. -/
 theorem mem_wittenHarmonicForms_zero_iff (hl : 0 + l = m) (g : SmoothForm I M ℝ 0) :
     g ∈ wittenHarmonicForms o f t hl ↔ wittenExtDerivₗ f t 0 g = 0 := by
   rw [mem_wittenHarmonicForms, wittenLaplacian_eq_zero_iff_wittenExtDerivₗ_eq_zero o f t hl
     (by simp [compactlySupportedForms_eq_top])]
 
-/-- **Witten-harmonic forms of positive degree** on a closed manifold are the forms annihilated by
-both `d_t` and `d_t^*`. -/
+/-- *Witten-harmonic forms of positive degree* on a closed manifold are the forms annihilated by
+both $`d_t` and $`d_t^*`. -/
 theorem mem_wittenHarmonicForms_add_one_iff (hkl : k + 1 + l = m)
     (α : SmoothForm I M ℝ (k + 1)) :
     α ∈ wittenHarmonicForms o f t hkl ↔
@@ -150,7 +161,7 @@ theorem mem_wittenHarmonicForms_add_one_iff (hkl : k + 1 + l = m)
   rw [mem_wittenHarmonicForms, wittenLaplacian_eq_zero_iff o f t hkl
     (by simp [compactlySupportedForms_eq_top])]
 
-/-- On a closed manifold, Witten-harmonic forms are annihilated by `d_t`. -/
+/-- On a closed manifold, Witten-harmonic forms are annihilated by $`d_t`. -/
 theorem wittenExtDerivₗ_eq_zero_of_mem_wittenHarmonicForms (hkl : k + l = m)
     {α : SmoothForm I M ℝ k} (hα : α ∈ wittenHarmonicForms o f t hkl) :
     wittenExtDerivₗ f t k α = 0 := by
@@ -158,14 +169,16 @@ theorem wittenExtDerivₗ_eq_zero_of_mem_wittenHarmonicForms (hkl : k + l = m)
   · exact (mem_wittenHarmonicForms_zero_iff o f t hkl α).1 hα
   · exact ((mem_wittenHarmonicForms_add_one_iff o f t hkl α).1 hα).1
 
-/-- On a closed manifold, Witten-harmonic forms of positive degree are annihilated by `d_t^*`. -/
+/-- On a closed manifold, Witten-harmonic forms of positive degree are annihilated by $`d_t^*`. -/
 theorem wittenCodifferential_eq_zero_of_mem_wittenHarmonicForms (hkl : k + 1 + l = m)
     {α : SmoothForm I M ℝ (k + 1)} (hα : α ∈ wittenHarmonicForms o f t hkl) :
     wittenCodifferential o f t hkl α = 0 :=
   ((mem_wittenHarmonicForms_add_one_iff o f t hkl α).1 hα).2
 
-/-- **A `d_t`-closed form in the image of `d_t^*` vanishes**: on a closed manifold, if
-`d_t (d_t^* β) = 0` then `d_t^* β = 0`, since `∫_M |d_t^* β|² vol = ∫_M ⟨d_t d_t^* β, β⟩ vol`. -/
+/-- *A $`d_t`-closed form in the image of $`d_t^*` vanishes*: on a closed manifold, if
+$`d_t(d_t^* \beta) = 0` then $`d_t^* \beta = 0`, since
+$`\int_M |d_t^* \beta|^2 \operatorname{vol} = \int_M \langle d_t d_t^* \beta, \beta \rangle \operatorname{vol}`.
+-/
 theorem wittenCodifferential_eq_zero_of_wittenExtDerivₗ_wittenCodifferential_eq_zero
     (hkl : k + 1 + l = m) {β : SmoothForm I M ℝ (k + 1)}
     (hβ : wittenExtDerivₗ f t k (wittenCodifferential o f t hkl β) = 0) :
@@ -177,8 +190,10 @@ theorem wittenCodifferential_eq_zero_of_wittenExtDerivₗ_wittenCodifferential_e
     (.inl (by simp [compactlySupportedForms_eq_top])), hβ]
   exact SmoothForm.integralTopForm_inner_zero_left o β
 
-/-- **A `d_t^*`-closed form in the image of `d_t` vanishes**: on a closed manifold, if
-`d_t^* (d_t g) = 0` then `d_t g = 0`, since `∫_M |d_t g|² vol = ∫_M ⟨g, d_t^* d_t g⟩ vol`. -/
+/-- *A $`d_t^*`-closed form in the image of $`d_t` vanishes*: on a closed manifold, if
+$`d_t^*(d_t g) = 0` then $`d_t g = 0`, since
+$`\int_M |d_t g|^2 \operatorname{vol} = \int_M \langle g, d_t^* d_t g \rangle \operatorname{vol}`.
+-/
 theorem wittenExtDerivₗ_eq_zero_of_wittenCodifferential_wittenExtDerivₗ_eq_zero
     (hkl : k + 1 + l = m) {g : SmoothForm I M ℝ k}
     (hg : wittenCodifferential o f t hkl (wittenExtDerivₗ f t k g) = 0) :
@@ -191,16 +206,17 @@ theorem wittenExtDerivₗ_eq_zero_of_wittenCodifferential_wittenExtDerivₗ_eq_z
   simp only [ZeroMemClass.coe_zero, Pi.zero_apply, map_zero, zero_smul]
   exact integralTopForm_zero o
 
-/-- On a closed manifold, `e^{t f}` times a Witten-harmonic form is closed. -/
+/-- On a closed manifold, $`e^{t f}` times a Witten-harmonic form is closed. -/
 theorem expSMulEquiv_mem_closedForms_of_mem_wittenHarmonicForms (hkl : k + l = m)
     {α : SmoothForm I M ℝ k} (hα : α ∈ wittenHarmonicForms o f t hkl) :
     expSMulEquiv k f t α ∈ closedForms I M k := by
   rw [mem_closedForms_iff_mextDerivₗ_eq_zero, ← expSMulEquiv_wittenExtDerivₗ,
     wittenExtDerivₗ_eq_zero_of_mem_wittenHarmonicForms o f t hkl hα, map_zero]
 
-/-- **A `d_t`-closed Witten Laplacian is `d_t`-exact**: on a closed manifold, if
-`d_t (Δ_t β) = 0` then the summand `d_t^* d_t β` of `Δ_t β` is `d_t`-closed and in the image of
-`d_t^*`, hence zero, so `Δ_t β = d_t (d_t^* β)` and `e^{t f} Δ_t β` is exact. -/
+/-- *A $`d_t`-closed Witten Laplacian is $`d_t`-exact*: on a closed manifold, if
+$`d_t(\Delta_t \beta) = 0` then the summand $`d_t^* d_t \beta` of $`\Delta_t \beta` is $`d_t`-closed
+and in the image of $`d_t^*`, hence zero, so $`\Delta_t \beta = d_t(d_t^* \beta)` and
+$`e^{t f} \Delta_t \beta` is exact. -/
 theorem expSMulEquiv_wittenLaplacian_mem_exactForms (hkl : k + l = m) {β : SmoothForm I M ℝ k}
     (hβ : wittenExtDerivₗ f t k (wittenLaplacian o f t hkl β) = 0) :
     expSMulEquiv k f t (wittenLaplacian o f t hkl β) ∈ exactForms I M k := by
@@ -229,14 +245,15 @@ theorem expSMulEquiv_wittenLaplacian_mem_exactForms (hkl : k + l = m) {β : Smoo
     zero_add]
   exact ⟨_, rfl⟩
 
-/-- The de Rham class of `e^{t f} α` for a Witten-harmonic form `α` on a closed manifold. It is
-a linear isomorphism (`TauCeti.wittenHarmonicForms.toDeRhamCohomology_bijective`). -/
+/-- The de Rham class of $`e^{t f} \alpha` for a Witten-harmonic form $`\alpha` on a closed
+manifold. It is a linear isomorphism
+({forward}`TauCeti.wittenHarmonicForms.toDeRhamCohomology_bijective`). -/
 def wittenHarmonicForms.toDeRhamCohomology (hkl : k + l = m) :
     wittenHarmonicForms o f t hkl →ₗ[ℝ] deRhamCohomology I M k :=
   deRhamCohomology.mk I k ∘ₗ (expSMulEquiv k f t).toLinearMap.restrict
     fun _ ↦ expSMulEquiv_mem_closedForms_of_mem_wittenHarmonicForms o f t hkl
 
-/-- A Witten-harmonic form `α` is sent to the de Rham class of `e^{t f} α`. -/
+/-- A Witten-harmonic form {lean}`α` is sent to the de Rham class of $`e^{t f} \alpha`. -/
 @[simp]
 theorem wittenHarmonicForms.toDeRhamCohomology_apply (hkl : k + l = m)
     (α : wittenHarmonicForms o f t hkl) :
@@ -245,8 +262,8 @@ theorem wittenHarmonicForms.toDeRhamCohomology_apply (hkl : k + l = m)
         expSMulEquiv_mem_closedForms_of_mem_wittenHarmonicForms o f t hkl α.property⟩ :=
   (rfl)
 
-/-- **Witten-harmonic representatives are unique**: on a closed manifold, a Witten-harmonic form
-`α` for which `e^{t f} α` is exact vanishes. -/
+/-- *Witten-harmonic representatives are unique*: on a closed manifold, a Witten-harmonic form
+$`\alpha` for which $`e^{t f} \alpha` is exact vanishes. -/
 theorem wittenHarmonicForms.toDeRhamCohomology_injective (hkl : k + l = m) :
     Function.Injective (wittenHarmonicForms.toDeRhamCohomology o f t hkl) := by
   refine (injective_iff_map_eq_zero _).2 fun α hα ↦ ?_
@@ -276,7 +293,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
   (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (t : ℝ)
 
-/-- The Riemannian volume and the `L²` metric need only a continuous metric. -/
+/-- The Riemannian volume and the $`L^2` metric need only a continuous metric. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceWittenHodge :
     IsContinuousRiemannianBundle (CoordinateSpace n)
       (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x) :=
@@ -286,8 +303,8 @@ local instance instIsContinuousRiemannianBundleTangentSpaceWittenHodge :
 
 open compactlySupportedForms in
 /-- On a compact oriented Riemannian manifold without boundary, the kernel of the self-adjoint
-Witten Laplacian on the space `L²Ωᵏ(M)` of square-integrable `k`-forms consists of the `L²` classes
-of the smooth Witten-harmonic `k`-forms. -/
+Witten Laplacian on the space $`L^2\Omega^k(M)` of square-integrable {lean}`k`-forms consists of the
+$`L^2` classes of the smooth Witten-harmonic {lean}`k`-forms. -/
 theorem L2Form.ker_wittenLaplacian_eq_map_wittenHarmonicForms [MeasurableSpace M] [BorelSpace M]
     [SecondCountableTopology M] (hkl : k + l = m) :
     (L2Form.wittenLaplacian o f t hkl).ker = (wittenHarmonicForms o f t hkl).map
@@ -307,9 +324,9 @@ theorem L2Form.ker_wittenLaplacian_eq_map_wittenHarmonicForms [MeasurableSpace M
     rw [LinearPMap.toFun_eq_coe, L2Form.wittenLaplacian_toL2Form, hα₀, map_zero]
 
 open compactlySupportedForms in
-/-- **The Poisson equation for the Witten Laplacian.** On a compact oriented Riemannian manifold
-without boundary, every smooth `k`-form `α` is the sum of a Witten-harmonic form `h` and of
-`Δ_t β` for a smooth form `β`. -/
+/-- *The Poisson equation for the Witten Laplacian.* On a compact oriented Riemannian manifold
+without boundary, every smooth {lean}`k`-form {lean}`α` is the sum of a Witten-harmonic form $`h`
+and of $`\Delta_t \beta` for a smooth form $`\beta`. -/
 theorem exists_mem_wittenHarmonicForms_wittenLaplacian_eq_sub (hkl : k + l = m)
     (α : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k) :
     ∃ h ∈ wittenHarmonicForms o f t hkl, ∃ β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ k,
@@ -337,10 +354,10 @@ theorem exists_mem_wittenHarmonicForms_wittenLaplacian_eq_sub (hkl : k + l = m)
     rw [← L2Form.wittenLaplacian_toL2Form o f t hkl β (hβ ▸ v.property), hβv, hv]
   exact ⟨h, hh, β, by simpa using congrArg Subtype.val (toL2Form_injective hΔβ)⟩
 
-/-- **The Hodge theorem for the Witten Laplacian.** On a compact oriented Riemannian manifold
-without boundary, of dimension `m`, for every smooth function `f`, every real `t` and every degree
-`k ≤ m`, each de Rham class is the class of `e^{t f} α` for exactly one Witten-harmonic `k`-form
-`α`. -/
+/-- *The Hodge theorem for the Witten Laplacian.* On a compact oriented Riemannian manifold without
+boundary, of dimension {lean}`m`, for every smooth function {lean}`f`, every real {lean}`t` and
+every degree $`k \le m`, each de Rham class is the class of $`e^{t f} \alpha` for exactly one
+Witten-harmonic {lean}`k`-form $`\alpha`. -/
 theorem wittenHarmonicForms.toDeRhamCohomology_bijective (hkl : k + l = m) :
     Function.Bijective (wittenHarmonicForms.toDeRhamCohomology o f t hkl) := by
   refine ⟨wittenHarmonicForms.toDeRhamCohomology_injective o f t hkl, fun c ↦ ?_⟩
@@ -363,14 +380,15 @@ theorem wittenHarmonicForms.toDeRhamCohomology_bijective (hkl : k + l = m) :
   refine expSMulEquiv_wittenLaplacian_mem_exactForms o f t hkl ?_
   rw [hβ, map_sub, hα, wittenExtDerivₗ_eq_zero_of_mem_wittenHarmonicForms o f t hkl hh, sub_zero]
 
-/-- **The Witten–Hodge isomorphism**: on a compact oriented Riemannian manifold without boundary,
-`α ↦ [e^{t f} α]` is a linear isomorphism from the Witten-harmonic forms onto the de Rham
-cohomology. -/
+/-- *The Witten–Hodge isomorphism*: on a compact oriented Riemannian manifold without boundary,
+$`\alpha \mapsto [e^{t f} \alpha]` is a linear isomorphism from the Witten-harmonic forms onto the
+de Rham cohomology. -/
 def wittenHarmonicFormsEquivDeRhamCohomology (hkl : k + l = m) :
     wittenHarmonicForms o f t hkl ≃ₗ[ℝ] deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M k :=
   LinearEquiv.ofBijective _ (wittenHarmonicForms.toDeRhamCohomology_bijective o f t hkl)
 
-/-- The Witten–Hodge isomorphism sends a Witten-harmonic form `α` to the class of `e^{t f} α`. -/
+/-- The Witten–Hodge isomorphism sends a Witten-harmonic form {lean}`α` to the class of
+$`e^{t f} \alpha`. -/
 @[simp]
 theorem wittenHarmonicFormsEquivDeRhamCohomology_apply (hkl : k + l = m)
     (α : wittenHarmonicForms o f t hkl) :
@@ -378,10 +396,10 @@ theorem wittenHarmonicFormsEquivDeRhamCohomology_apply (hkl : k + l = m)
       wittenHarmonicForms.toDeRhamCohomology o f t hkl α :=
   (rfl)
 
-/-- **The Witten-harmonic forms have dimension the Betti number**: on a compact oriented
-Riemannian manifold without boundary, the dimension of the space of Witten-harmonic `k`-forms is
-the dimension of the `k`-th de Rham cohomology, for every smooth function `f` and every real
-`t`. -/
+/-- *The Witten-harmonic forms have dimension the Betti number*: on a compact oriented Riemannian
+manifold without boundary, the dimension of the space of Witten-harmonic {lean}`k`-forms is the
+dimension of the {lean}`k`-th de Rham cohomology, for every smooth function {lean}`f` and every real
+{lean}`t`. -/
 theorem finrank_wittenHarmonicForms (hkl : k + l = m) :
     Module.finrank ℝ (wittenHarmonicForms o f t hkl) =
       Module.finrank ℝ (deRhamCohomology 𝓘(ℝ, CoordinateSpace n) M k) :=
@@ -395,11 +413,11 @@ theorem finiteDimensional_wittenHarmonicForms (hkl : k + l = m) :
   Module.Finite.equiv (wittenHarmonicFormsEquivDeRhamCohomology o f t hkl).symm
 
 open compactlySupportedForms in
-/-- **The `L²` Witten-harmonic forms have dimension the Betti number.** On a compact oriented
+/-- *The $`L^2` Witten-harmonic forms have dimension the Betti number.* On a compact oriented
 Riemannian manifold without boundary, the kernel of the self-adjoint Witten Laplacian on the space
-`L²Ωᵏ(M)` of square-integrable `k`-forms, the eigenspace of its eigenvalue `0`, has the dimension
-of the `k`-th de Rham cohomology, for every smooth function `f` and every real `t`: its elements
-are the classes of the smooth Witten-harmonic forms. -/
+$`L^2\Omega^k(M)` of square-integrable {lean}`k`-forms, the eigenspace of its eigenvalue $`0`, has
+the dimension of the {lean}`k`-th de Rham cohomology, for every smooth function {lean}`f` and every
+real {lean}`t`: its elements are the classes of the smooth Witten-harmonic forms. -/
 theorem L2Form.finrank_ker_wittenLaplacian [MeasurableSpace M] [BorelSpace M]
     [SecondCountableTopology M] (hkl : k + l = m) :
     Module.finrank ℝ (L2Form.wittenLaplacian o f t hkl).ker =

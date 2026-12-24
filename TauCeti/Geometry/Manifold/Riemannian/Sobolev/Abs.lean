@@ -15,56 +15,62 @@ import TauCeti.Analysis.SpecialFunctions.SmoothAbs
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.ChainRule
 import TauCeti.MeasureTheory.Integral.ContinuousMap
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Absolute values in the Sobolev space `H¹`
+# Absolute values in the Sobolev space $`H^1`
 
-Let `M` be a compact manifold with a continuous Riemannian metric and Sobolev space `H¹(M)`
-(`TauCeti.Manifold.SobolevH1`). This file shows that `H¹(M)` is closed under taking absolute
-values, without increasing the Dirichlet energy: for every `w ∈ H¹(M)` there is `w' ∈ H¹(M)`
-whose value in `L²(M)` is `|w|` and with
+Let $`M` be a compact manifold with a continuous Riemannian metric and Sobolev space $`H^1(M)`
+({name}`TauCeti.Manifold.SobolevH1`). This file shows that $`H^1(M)` is closed under taking absolute
+values, without increasing the Dirichlet energy: for every $`w \in H^1(M)` there is $`w' \in H^1(M)`
+whose value in $`L^2(M)` is $`|w|` and with
 
-`D(w', w') ≤ D(w, w)`
+$`D(w', w') \le D(w, w)`
 
-(`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`), where `D` is the Dirichlet
-form `TauCeti.Manifold.SobolevH1.dirichletForm`. When the value map `toLp` is injective
-(`TauCeti.Manifold.SobolevH1.toLp_injective`, for a closed manifold with a `C¹` metric), the element
-`w'` is unique.
+({forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`), where $`D` is the
+Dirichlet form {name}`TauCeti.Manifold.SobolevH1.dirichletForm`. When the value map
+{name (full := TauCeti.Manifold.SobolevH1.toLp)}`toLp` is injective
+({name}`TauCeti.Manifold.SobolevH1.toLp_injective`, for a closed manifold with a $`C^1` metric), the
+element $`w'` is unique.
 
-This is the truncation that turns a minimizing sequence of a variational problem on `H¹(M)` whose
-energy only depends on `|w|` outside the Dirichlet term, such as the Yamabe quotient, into a
+This is the truncation that turns a minimizing sequence of a variational problem on $`H^1(M)` whose
+energy only depends on $`|w|` outside the Dirichlet term, such as the Yamabe quotient, into a
 minimizing sequence of nonnegative functions.
 
 ## The argument
 
-Approximate `w` by smooth functions `uₖ` in `H¹(M)` and regularize them to the smooth functions
-`vₖ = TauCeti.smoothAbs ηₖ ∘ uₖ = √(uₖ² + ηₖ²) - ηₖ` with `ηₖ → 0`. The derivative of
-`TauCeti.smoothAbs ηₖ` has absolute value at most `1`, so by the chain rule the gradient of `vₖ`
-is no longer than that of `uₖ` and `D(vₖ, vₖ) ≤ D(uₖ, uₖ)`. Moreover `|vₖ - |uₖ|| ≤ ηₖ`
-pointwise, so `vₖ → |w|` in `L²(M)`.
+Approximate $`w` by smooth functions $`u_k` in $`H^1(M)` and regularize them to the smooth functions
+$`v_k = ` {forward_lean}`TauCeti.smoothAbs ηₖ` $`\circ u_k = \sqrt{u_k^2 + \eta_k^2} - \eta_k` with
+$`\eta_k \to 0`. The derivative of {forward_lean}`TauCeti.smoothAbs ηₖ` has absolute value at most
+$`1`, so by the chain rule the gradient of $`v_k` is no longer than that of $`u_k` and
+$`D(v_k, v_k) \le D(u_k, u_k)`. Moreover $`|v_k - |u_k|| \le \eta_k` pointwise, so $`v_k \to |w|` in
+$`L^2(M)`.
 
 The passage to the limit is a general closedness property of the Dirichlet energy
-(`TauCeti.Manifold.SobolevH1.exists_toLp_eq_and_dirichletForm_le_of_tendsto`): if the values of
-`vₖ ∈ H¹(M)` converge to `f` in `L²(M)` and `D(vₖ, vₖ) ≤ cₖ → c`, then `f` is the value of some
-`x ∈ H¹(M)` with `D(x, x) ≤ c`. Indeed `vₖ` is then bounded in the Hilbert space `H¹(M)`, so a
-subsequence converges weakly to some `x`. The value map is continuous and linear, so the value of
-`x` is the strong limit `f` of the values, and the Dirichlet energy, a nonnegative continuous
-quadratic form, is weakly lower semicontinuous.
+({forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_and_dirichletForm_le_of_tendsto`): if the
+values of $`v_k \in H^1(M)` converge to $`f` in $`L^2(M)` and $`D(v_k, v_k) \le c_k \to c`, then
+$`f` is the value of some $`x \in H^1(M)` with $`D(x, x) \le c`. Indeed $`v_k` is then bounded in
+the Hilbert space $`H^1(M)`, so a subsequence converges weakly to some $`x`. The value map is
+continuous and linear, so the value of $`x` is the strong limit $`f` of the values, and the
+Dirichlet energy, a nonnegative continuous quadratic form, is weakly lower semicontinuous.
 
-The finer statement `|∇|w|| = |∇w|` almost everywhere, which gives `D(w', w') = D(w, w)`, needs
-the pointwise weak gradient of an element of `H¹(M)` and is not proved here.
+The finer statement $`|\nabla|w|| = |\nabla w|` almost everywhere, which gives
+$`D(w', w') = D(w, w)`, needs the pointwise weak gradient of an element of $`H^1(M)` and is not
+proved here.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_toLp_eq_and_dirichletForm_le_of_tendsto`: an `L²` limit of
-  elements of `H¹(M)` with convergent bounds on their Dirichlet energies lies in `H¹(M)`, with
-  energy at most the limit bound.
-* `TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`: absolute values in
-  `H¹(M)` do not increase the Dirichlet energy.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_and_dirichletForm_le_of_tendsto`: an $`L^2`
+  limit of elements of $`H^1(M)` with convergent bounds on their Dirichlet energies lies in
+  $`H^1(M)`, with energy at most the limit bound.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_abs_and_dirichletForm_le`: absolute values in
+  $`H^1(M)` do not increase the Dirichlet energy.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Lemma 7.6.
 -/
 
@@ -83,7 +89,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace M] [BorelSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The smooth function `TauCeti.smoothAbs η ∘ u`, a regularization of `|u|` for `η ≠ 0`. -/
+/-- The smooth function {lean}`TauCeti.smoothAbs η ∘ u`, a regularization of $`|u|` for
+$`\eta \ne 0`. -/
 private def smoothAbsComp (u : C^∞⟮I, M; ℝ⟯) {η : ℝ} (hη : η ≠ 0) : C^∞⟮I, M; ℝ⟯ :=
   ⟨fun x ↦ TauCeti.smoothAbs η (u x), (TauCeti.contDiff_smoothAbs hη).comp_contMDiff u.contMDiff⟩
 
@@ -94,7 +101,7 @@ private theorem coe_smoothAbsComp (u : C^∞⟮I, M; ℝ⟯) {η : ℝ} (hη : �
     ⇑(smoothAbsComp u hη) = fun x ↦ TauCeti.smoothAbs η (u x) :=
   (rfl)
 
-/-- The regularization `TauCeti.smoothAbs η ∘ u` does not increase the Dirichlet energy. -/
+/-- The regularization {lean}`TauCeti.smoothAbs η ∘ u` does not increase the Dirichlet energy. -/
 private theorem dirichletForm_ofSmooth_smoothAbsComp_le (u : C^∞⟮I, M; ℝ⟯) {η : ℝ} (hη : η ≠ 0) :
     dirichletForm (ofSmooth (smoothAbsComp u hη)) (ofSmooth (smoothAbsComp u hη)) ≤
       dirichletForm (ofSmooth u) (ofSmooth u) := by
@@ -110,8 +117,8 @@ private theorem dirichletForm_ofSmooth_smoothAbsComp_le (u : C^∞⟮I, M; ℝ�
   exact pow_le_pow_left₀ (by positivity) (mul_le_of_le_one_left (norm_nonneg _)
     (Real.abs_div_sqrt_sq_add_le_one (sq_nonneg η) (u x))) 2
 
-/-- For `η > 0`, the value of `TauCeti.smoothAbs η ∘ u` is within `C η` of `|u|` in `L²(M)`, where
-`C` depends only on the volume of `M`. -/
+/-- For $`\eta > 0`, the value of {lean}`TauCeti.smoothAbs η ∘ u` is within $`C \eta` of $`|u|` in
+$`L^2(M)`, where $`C` depends only on the volume of {lean}`M`. -/
 private theorem norm_toLp_smoothAbsComp_sub_abs_le (u : C^∞⟮I, M; ℝ⟯) {η : ℝ} (hη : 0 < η) :
     ‖toLp (ofSmooth (smoothAbsComp u hη.ne')) - |toLp (ofSmooth u)|‖ ≤
       measureUnivNNReal (riemannianVolume I M) ^ (2 : ℝ≥0∞).toReal⁻¹ * η := by
@@ -122,9 +129,9 @@ private theorem norm_toLp_smoothAbsComp_sub_abs_le (u : C^∞⟮I, M; ℝ⟯) {�
   rw [hsub, Pi.sub_apply, habs, hv, hu, coe_smoothAbsComp, Real.norm_eq_abs]
   exact TauCeti.abs_smoothAbs_sub_abs_le hη.le (u x)
 
-/-- **Closedness of the Dirichlet energy under `L²` convergence.** If the values of `vₙ ∈ H¹(M)`
-converge to `f` in `L²(M)` while `D(vₙ, vₙ) ≤ cₙ` with `cₙ → c`, then `f` is the value of some
-`x ∈ H¹(M)` with `D(x, x) ≤ c`. -/
+/-- *Closedness of the Dirichlet energy under $`L^2` convergence.* If the values of
+$`v_n \in H^1(M)` converge to {lean}`f` in $`L^2(M)` while $`D(v_n, v_n) \le c_n` with $`c_n \to c`,
+then {lean}`f` is the value of some $`x \in H^1(M)` with $`D(x, x) \le c`. -/
 theorem exists_toLp_eq_and_dirichletForm_le_of_tendsto {v : ℕ → SobolevH1 I M}
     {f : Lp ℝ 2 (riemannianVolume I M)} {c : ℕ → ℝ} {c₀ : ℝ}
     (hv : Tendsto (fun n ↦ toLp (v n)) atTop (𝓝 f)) (hc : Tendsto c atTop (𝓝 c₀))
@@ -168,8 +175,8 @@ theorem exists_toLp_eq_and_dirichletForm_le_of_tendsto {v : ℕ → SobolevH1 I 
     rw [Function.comp_apply]
     linarith [hvc (φ n)]
 
-/-- **Absolute values in `H¹(M)`.** For every `w ∈ H¹(M)` there is `w' ∈ H¹(M)` whose value in
-`L²(M)` is `|w|` and whose Dirichlet energy is at most that of `w`. -/
+/-- *Absolute values in $`H^1(M)`.* For every $`w \in H^1(M)` there is $`w' \in H^1(M)` whose value
+in $`L^2(M)` is $`|w|` and whose Dirichlet energy is at most that of {lean}`w`. -/
 theorem exists_toLp_eq_abs_and_dirichletForm_le (w : SobolevH1 I M) :
     ∃ w' : SobolevH1 I M, toLp w' = |toLp w| ∧ dirichletForm w' w' ≤ dirichletForm w w := by
   -- Smooth approximations `u n → w`, regularized to `v n = smoothAbs (1 / (n + 1)) ∘ u n`.

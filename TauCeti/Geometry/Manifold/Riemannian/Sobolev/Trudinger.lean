@@ -10,26 +10,29 @@ import Mathlib.Analysis.Convex.Continuous
 import TauCeti.Geometry.Manifold.Riemannian.Trudinger
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability on the completed Sobolev space of a closed surface
 
-Trudinger's inequality extends from smooth functions to the Hilbert space `SobolevH1 I M`:
-there are `β > 0` and `C` such that `∫ exp (β w²) dV ≤ C` on its closed unit ball.
-Consequently, for every `w ∈ H¹(M)` and every real `t`, `exp (t w)` is integrable.
-These statements concern the `L²` value of `w`, so they are independent of its representative.
+Trudinger's inequality extends from smooth functions to the Hilbert space
+{name}`TauCeti.Manifold.SobolevH1` of $`I` and $`M`: there are $`\beta > 0` and $`C` such that
+$`\int \exp(\beta w^2)\, dV \le C` on its closed unit ball. Consequently, for every $`w \in H^1(M)`
+and every real $`t`, $`\exp(t(w))` is integrable. These statements concern the $`L^2` value of $`w`,
+so they are independent of its representative.
 
-This makes the exponential potential in the Liouville energy finite on `H¹(M)`, and supplies
-bounds on the nonlinear term on bounded sets. The integral of `exp (t w)` is convex and norm
-continuous on `H¹(M)`: Trudinger bounds it locally, and local boundedness of a convex
+This makes the exponential potential in the Liouville energy finite on $`H^1(M)`, and supplies
+bounds on the nonlinear term on bounded sets. The integral of $`\exp(t(w))` is convex and norm
+continuous on $`H^1(M)`: Trudinger bounds it locally, and local boundedness of a convex
 function implies continuity. The extension uses density of smooth functions
-and lower semicontinuity of integral functionals on `L²`. No regularity of weak solutions is
+and lower semicontinuity of integral functionals on $`L^2`. No regularity of weak solutions is
 assumed.
 
 ## References
 
-* N. S. Trudinger, *On imbeddings into Orlicz spaces and some applications*, J. Math. Mech. 17
+* N. S. Trudinger, _On imbeddings into Orlicz spaces and some applications_, J. Math. Mech. 17
   (1967), 473–483.
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Chapter 2.
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Chapter 2.
 -/
 
 public section
@@ -106,8 +109,9 @@ private theorem exists_lintegral_exp_normalized_sq_le (hE : Module.finrank ℝ E
   rw [mul_inv_rev]
   ring
 
-/-- **Trudinger's inequality on `H¹`.** On a closed surface with a continuous Riemannian metric,
-there are `β > 0` and `C` such that `∫ exp (β w²) dV ≤ C` on the closed unit ball of `H¹(M)`. -/
+/-- *Trudinger's inequality on $`H^1`.* On a closed surface with a continuous Riemannian metric,
+there are $`\beta > 0` and $`C` such that $`\int \exp(\beta w^2)\, dV \le C` on the closed unit ball
+of $`H^1(M)`. -/
 theorem exists_lintegral_exp_mul_sq_le (hE : Module.finrank ℝ E = 2) :
     ∃ β > 0, ∃ C : ℝ≥0, ∀ w : SobolevH1 I M, ‖w‖ ≤ 1 →
       ∫⁻ x, ENNReal.ofReal (Real.exp (β * toLp w x ^ 2)) ∂riemannianVolume I M ≤ C := by
@@ -122,8 +126,8 @@ theorem exists_lintegral_exp_mul_sq_le (hE : Module.finrank ℝ E = 2) :
     _ ≤ b * ((1 + ‖w‖)⁻¹ ^ 2 * toLp w x ^ 2) := by gcongr
     _ = _ := by ring
 
-/-- Exponential moments of `H¹` functions on a closed surface admit a bound depending only on
-`t` and the `H¹` norm. In particular the bound is uniform on bounded subsets of `H¹(M)`. -/
+/-- Exponential moments of $`H^1` functions on a closed surface admit a bound depending only on
+$`t` and the $`H^1` norm. In particular the bound is uniform on bounded subsets of $`H^1(M)`. -/
 theorem exists_lintegral_exp_mul_le (hE : Module.finrank ℝ E = 2) :
     ∃ A > 0, ∃ C : ℝ≥0, ∀ (w : SobolevH1 I M) (t : ℝ),
       ∫⁻ x, ENNReal.ofReal (Real.exp (t * toLp w x)) ∂riemannianVolume I M ≤
@@ -159,7 +163,7 @@ theorem exists_lintegral_exp_mul_le (hE : Module.finrank ℝ E = 2) :
       exact lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
     _ ≤ _ := by rw [mul_comm (C : ℝ≥0∞)]; gcongr; exact hC w
 
-/-- Every exponential `exp (t w)` of an `H¹` function on a closed surface is integrable. -/
+/-- Every exponential $`\exp(t(w))` of an $`H^1` function on a closed surface is integrable. -/
 theorem integrable_exp_mul (hE : Module.finrank ℝ E = 2) (w : SobolevH1 I M) (t : ℝ) :
     Integrable (fun x ↦ Real.exp (t * toLp w x)) (riemannianVolume I M) := by
   obtain ⟨A, -, C, hC⟩ := exists_lintegral_exp_mul_le (I := I) (M := M) hE
@@ -167,8 +171,8 @@ theorem integrable_exp_mul (hE : Module.finrank ℝ E = 2) (w : SobolevH1 I M) (
     (Filter.Eventually.of_forall fun x ↦ (Real.exp_pos _).le)).mp
   exact ne_top_of_le_ne_top (by finiteness) (hC w t)
 
-/-- The exponential of an `H¹` function on a closed surface belongs to every finite `Lᵖ` space.
-This applies in particular to the nonlinear term `exp (2w)` of the curvature equation. -/
+/-- The exponential of an $`H^1` function on a closed surface belongs to every finite $`L^p` space.
+This applies in particular to the nonlinear term $`\exp (2w)` of the curvature equation. -/
 theorem memLp_exp_mul (hE : Module.finrank ℝ E = 2) (w : SobolevH1 I M) (t : ℝ)
     {p : ℝ≥0∞} (hp : p ≠ ⊤) :
     MemLp (fun x ↦ Real.exp (t * toLp w x)) p (riemannianVolume I M) := by

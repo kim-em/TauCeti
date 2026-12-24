@@ -7,36 +7,45 @@ module
 
 public import Mathlib.AlgebraicTopology.SingularHomology.Basic
 public import TauCeti.Geometry.Manifold.SmoothSingular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Necessity of the homotopy hypothesis in smooth-chain transfer
 
-In `ContMDiff.smoothSingularChainHomotopyEquivOfRetract`, a smooth-to-singular chain homotopy
-equivalence on `N` transfers to `M` along smooth maps `j : N → M` and `r : M → N` together with
-a smooth homotopy `j ∘ r ~ id_M`. This file shows that without `j ∘ r ~ id_M` the
-transferred-inverse formula `r_* ≫ s ≫ j_*` can fail.
+In
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Transfer.Basic")}`ContMDiff.smoothSingularChainHomotopyEquivOfRetract`,
+a smooth-to-singular chain homotopy equivalence on $`N` transfers to $`M` along smooth maps
+$`j : N \to M` and $`r : M \to N` together with a smooth homotopy
+$`j \circ r \simeq \operatorname{id}_M`. This file shows that without
+$`j \circ r \simeq \operatorname{id}_M` the transferred-inverse formula $`r_* \gg s \gg j_*` can
+fail.
 
-For `N = PUnit`, `r : M → PUnit` constant, and `j = const c : PUnit → M`, for every chain map
-`s` on `PUnit` the candidate `TauCeti.pointTransferCandidate` (`r_* ≫ s ≫ j_*`) induces zero on
-positive-degree homology (`TauCeti.homologyMap_pointTransferCandidate_eq_zero`), so whenever `M` has
-non-zero positive-degree smooth (respectively continuous) singular homology, no `s` makes it a left
-(respectively right) chain homotopy inverse
-(`TauCeti.isEmpty_homotopy_pointTransferCandidate_hom_inv`,
-`TauCeti.isEmpty_homotopy_pointTransferCandidate_inv_hom`). Instantiation on `M = Circle` with
-integral singular chains (`ModuleCat.of ℤ ℤ`) using
-`TauCeti.homologyMap_smoothSingularSubcomplex_ι_circle_int_ne_zero` is given in
-`TauCeti.Geometry.Manifold.SmoothSingular.Transfer.Circle`
-(`TauCeti.isEmpty_homotopy_pointTransferCandidate_hom_inv_circle`,
-`TauCeti.isEmpty_homotopy_pointTransferCandidate_inv_hom_circle`).
+For {forward_lean}`N = PUnit`, $`r : M \to \operatorname{PUnit}` constant, and
+$`j = \operatorname{const}(c) : \operatorname{PUnit} \to M`, for every chain map $`s` on
+{name}`PUnit` the candidate {forward}`TauCeti.pointTransferCandidate` ($`r_* \gg s \gg j_*`) induces
+zero on positive-degree homology ({forward}`TauCeti.homologyMap_pointTransferCandidate_eq_zero`), so
+whenever $`M` has non-zero positive-degree smooth (respectively continuous) singular homology, no
+$`s` makes it a left (respectively right) chain homotopy inverse
+({forward}`TauCeti.isEmpty_homotopy_pointTransferCandidate_hom_inv`,
+{forward}`TauCeti.isEmpty_homotopy_pointTransferCandidate_inv_hom`). Instantiation on
+$`M = \operatorname{Circle}` with integral singular chains (coefficients
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Basic")}`ModuleCat.of` applied to $`\mathbb{Z}`
+over $`\mathbb{Z}`) using
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Circle")}`TauCeti.homologyMap_smoothSingularSubcomplex_ι_circle_int_ne_zero`
+is given in {module -checked}`TauCeti.Geometry.Manifold.SmoothSingular.Transfer.Circle`
+({name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Transfer.Circle")}`TauCeti.isEmpty_homotopy_pointTransferCandidate_hom_inv_circle`,
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Transfer.Circle")}`TauCeti.isEmpty_homotopy_pointTransferCandidate_inv_hom_circle`).
 
 ## Main definitions and results
 
-* `TauCeti.pointTransferCandidate`, `TauCeti.pointTransferCandidate_def`: the candidate
-  `r_* ≫ s ≫ j_*` factoring through `PUnit`, and its defining factorization.
-* `TauCeti.homologyMap_pointTransferCandidate_eq_zero`,
-  `TauCeti.isEmpty_homotopy_pointTransferCandidate_hom_inv`,
-  `TauCeti.isEmpty_homotopy_pointTransferCandidate_inv_hom`: general obstruction for manifolds with
-  nontrivial positive-degree homology.
+* {forward}`TauCeti.pointTransferCandidate`, {forward}`TauCeti.pointTransferCandidate_def`: the
+  candidate $`r_* \gg s \gg j_*` factoring through {name}`PUnit`, and its defining factorization.
+* {forward}`TauCeti.homologyMap_pointTransferCandidate_eq_zero`,
+  {forward}`TauCeti.isEmpty_homotopy_pointTransferCandidate_hom_inv`,
+  {forward}`TauCeti.isEmpty_homotopy_pointTransferCandidate_inv_hom`: general obstruction for
+  manifolds with nontrivial positive-degree homology.
 -/
 
 public section
@@ -54,9 +63,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{u} C]
 
-/-- The candidate chain map `r_* ≫ s ≫ j_*` from continuous singular chains of `M` to smooth
-singular chains of `M` associated to the constant map `r : M → PUnit`, a point inclusion
-`j = const c`, and an arbitrary chain map `s` on `PUnit`. -/
+/-- The candidate chain map $`r_* \gg s \gg j_*` from continuous singular chains of {lean}`M` to
+smooth singular chains of {lean}`M` associated to the constant map
+$`r : M \to \operatorname{PUnit}`, a point inclusion $`j = \operatorname{const}(c)`, and an
+arbitrary chain map {lean}`s` on {name}`PUnit`. -/
 def pointTransferCandidate (c : M) (R : C)
     (s : ((TopCat.toSSet.obj (TopCat.of PUnit.{u + 1})).chainComplex R) ⟶
       ((smoothSingularSubcomplex 𝓘(ℝ, PUnit.{u + 1}) PUnit.{u + 1} : SSet).chainComplex R)) :
@@ -67,8 +77,8 @@ def pointTransferCandidate (c : M) (R : C)
     s ≫ SSet.chainComplexMap (smoothSingularSubcomplexMap (fun _ : PUnit.{u + 1} ↦ c)
       contMDiff_const) R
 
-/-- `pointTransferCandidate` factors through the continuous and smooth singular chains of `PUnit`
-as `r_* ≫ s ≫ j_*`. -/
+/-- {name}`pointTransferCandidate` factors through the continuous and smooth singular chains of
+{name}`PUnit` as $`r_* \gg s \gg j_*`. -/
 theorem pointTransferCandidate_def (c : M) (R : C)
     (s : ((TopCat.toSSet.obj (TopCat.of PUnit.{u + 1})).chainComplex R) ⟶
       ((smoothSingularSubcomplex 𝓘(ℝ, PUnit.{u + 1}) PUnit.{u + 1} : SSet).chainComplex R)) :
@@ -79,8 +89,9 @@ theorem pointTransferCandidate_def (c : M) (R : C)
           contMDiff_const) R :=
   (rfl)
 
-/-- Because `PUnit` has vanishing positive-degree singular homology, `pointTransferCandidate`
-induces the zero map on homology in every positive degree `n ≠ 0`, for every choice of `s`. -/
+/-- Because {name}`PUnit` has vanishing positive-degree singular homology,
+{name}`pointTransferCandidate` induces the zero map on homology in every positive degree $`n \ne 0`,
+for every choice of {lean}`s`. -/
 theorem homologyMap_pointTransferCandidate_eq_zero [CategoryWithHomology C] (c : M) (R : C)
     (s : ((TopCat.toSSet.obj (TopCat.of PUnit.{u + 1})).chainComplex R) ⟶
       ((smoothSingularSubcomplex 𝓘(ℝ, PUnit.{u + 1}) PUnit.{u + 1} : SSet).chainComplex R))
@@ -96,9 +107,9 @@ theorem homologyMap_pointTransferCandidate_eq_zero [CategoryWithHomology C] (c :
     hpt.eq_of_tgt _ 0
   simp [pointTransferCandidate, HomologicalComplex.homologyMap_comp, hconst]
 
-/-- Whenever `M` has non-zero smooth singular homology in positive degree `n`, no chain map `s` on
-`PUnit` can make `pointTransferCandidate c R s` a left homotopy inverse of the smooth-chain
-inclusion on `M`. -/
+/-- Whenever {lean}`M` has non-zero smooth singular homology in positive degree {lean}`n`, no chain
+map {lean}`s` on {name}`PUnit` can make {lean}`pointTransferCandidate (I := I) c R s` a left
+homotopy inverse of the smooth-chain inclusion on {lean}`M`. -/
 theorem isEmpty_homotopy_pointTransferCandidate_hom_inv [CategoryWithHomology C] (c : M) (R : C)
     (s : ((TopCat.toSSet.obj (TopCat.of PUnit.{u + 1})).chainComplex R) ⟶
       ((smoothSingularSubcomplex 𝓘(ℝ, PUnit.{u + 1}) PUnit.{u + 1} : SSet).chainComplex R))
@@ -111,9 +122,9 @@ theorem isEmpty_homotopy_pointTransferCandidate_hom_inv [CategoryWithHomology C]
   simpa [HomologicalComplex.homologyMap_comp,
     homologyMap_pointTransferCandidate_eq_zero c R s hn] using (h.homologyMap_eq n).symm
 
-/-- Whenever `M` has non-zero continuous singular homology in positive degree `n`, no chain map `s`
-on `PUnit` can make `pointTransferCandidate c R s` a right homotopy inverse of the smooth-chain
-inclusion on `M`. -/
+/-- Whenever {lean}`M` has non-zero continuous singular homology in positive degree {lean}`n`, no
+chain map {lean}`s` on {name}`PUnit` can make {lean}`pointTransferCandidate (I := I) c R s` a right
+homotopy inverse of the smooth-chain inclusion on {lean}`M`. -/
 theorem isEmpty_homotopy_pointTransferCandidate_inv_hom [CategoryWithHomology C] (c : M) (R : C)
     (s : ((TopCat.toSSet.obj (TopCat.of PUnit.{u + 1})).chainComplex R) ⟶
       ((smoothSingularSubcomplex 𝓘(ℝ, PUnit.{u + 1}) PUnit.{u + 1} : SSet).chainComplex R))

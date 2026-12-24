@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Complement
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Topology
 import TauCeti.Topology.VectorBundle.QuotientRange
 
+set_option doc.verso true
+
 /-!
 # Local trivializations of intrinsic normal bundles
 
@@ -23,10 +25,11 @@ the quotient-range coordinate operator in tangent charts, and its inverse takes 
 the fixed complementary representative. The construction is the local topological input for the
 normal vector bundle and the tubular-neighbourhood theorem in a general ambient manifold.
 
-The construction follows J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the
+The construction follows J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the
 normal-bundle construction preceding Theorem 6.24. It uses the quotient-total-space coordinates in
-`SmoothEmbedding.normalQuotientMap` and the intrinsic fibre coordinates in
-`SmoothEmbedding.normalSpaceEquivOfComplement`.
+{name (full := TauCeti.SmoothEmbedding.normalQuotientMap)}`SmoothEmbedding.normalQuotientMap` and
+the intrinsic fibre coordinates in
+{name (full := TauCeti.SmoothEmbedding.normalSpaceEquivOfComplement)}`SmoothEmbedding.normalSpaceEquivOfComplement`.
 -/
 
 public section
@@ -298,11 +301,11 @@ private theorem normalSourceHomeomorphOfComplement_symm_apply
 /-- Local product coordinates on the intrinsic normal bundle from a fixed complement in tangent
 coordinates. The total space retains its quotient topology from ambient tangent representatives.
 
-The open set must lie in the source and ambient tangent-chart domains, and `B` must complement the
-coordinate differential throughout it. Joint continuity of the quotient coordinates of ambient
+The open set must lie in the source and ambient tangent-chart domains, and {lean}`B` must complement
+the coordinate differential throughout it. Joint continuity of the quotient coordinates of ambient
 representatives over the open set is the only regularity input needed for this topological
-trivialization. For a normed model fibre it follows from continuity of the operator-valued
-quotient coordinate, via `ContinuousOn.clm_apply`. -/
+trivialization. For a normed model fibre it follows from continuity of the operator-valued quotient
+coordinate, via {name}`ContinuousOn.clm_apply`. -/
 def normalSpaceTrivializationOfComplement (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (x₀ : M) (U : Set M) (hUopen : IsOpen U)
     (hU : U ⊆ (chartAt H x₀).source ∩ f ⁻¹' (chartAt G (f x₀)).source)

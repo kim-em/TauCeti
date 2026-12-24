@@ -8,34 +8,37 @@ module
 public import TauCeti.Geometry.Manifold.Measure
 public import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Analysis.Calculus.Sard.EqualDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's theorem for maps between manifolds of equal dimension
 
-Let `f : M → N` be a differentiable map between real manifolds modelled on finite-dimensional
-spaces of the same dimension, where `M` is Lindelöf (for instance σ-compact or second countable).
-The image of the set of non-regular points of `f` is a null set of `N`, read through charts
-against Haar measure on the model, and consequently the regular values of `f` are dense in `N`.
+Let $`f : M \to N` be a differentiable map between real manifolds modelled on finite-dimensional
+spaces of the same dimension, where $`M` is Lindelöf (for instance σ-compact or second countable).
+The image of the set of non-regular points of $`f` is a null set of $`N`, read through charts
+against Haar measure on the model, and consequently the regular values of $`f` are dense in $`N`.
 The manifolds may have boundary or corners.
 
-The proof reads `f` in pairs of extended charts and applies the flat equal-dimensional Sard lemma
-`TauCeti.addHaar_image_eq_zero_of_not_surjective_fderivWithin`, which only needs derivatives
-within the model range `range I`. Countably many charts cover `M` by the Lindelöf property
-(`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`). For models of different
-dimensions, see `TauCeti.Geometry.Manifold.Sard.Basic`.
-Only first derivatives enter: in equal dimensions no higher regularity is needed.
+The proof reads $`f` in pairs of extended charts and applies the flat equal-dimensional Sard lemma
+{name}`TauCeti.addHaar_image_eq_zero_of_not_surjective_fderivWithin`, which only needs derivatives
+within the model range {forward_lean (ns := TauCeti)}`Set.range I`. Countably many charts cover $`M`
+by the Lindelöf property ({name}`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`). For
+models of different dimensions, see {module -checked}`TauCeti.Geometry.Manifold.Sard.Basic`. Only
+first derivatives enter: in equal dimensions no higher regularity is needed.
 
 ## Main results
 
-* `TauCeti.isNullSet_image_of_not_isRegularPoint`: the image of any set of non-regular points at
-  which `f` is differentiable is null.
-* `TauCeti.isNullSet_image_criticalPoints`: the critical values of a differentiable map form a
-  null set.
-* `TauCeti.dense_isRegularValue`: the regular values of a differentiable map are dense.
+* {forward}`TauCeti.isNullSet_image_of_not_isRegularPoint`: the image of any set of non-regular
+  points at which $`f` is differentiable is null.
+* {forward}`TauCeti.isNullSet_image_criticalPoints`: the critical values of a differentiable map
+  form a null set.
+* {forward}`TauCeti.dense_isRegularValue`: the regular values of a differentiable map are dense.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.10.
 -/
 
@@ -54,10 +57,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
   {f : M → N} {s : Set M}
 
-/-- **Sard's theorem in equal dimensions**, for a set of non-regular points. Let `M` and `N` be
-real manifolds whose finite-dimensional models have the same dimension, with `M` Lindelöf. If `f`
-is differentiable at every point of `s` and no point of `s` is regular, then `f '' s` is null in
-`N`. -/
+/-- *Sard's theorem in equal dimensions*, for a set of non-regular points. Let {lean}`M` and
+{lean}`N` be real manifolds whose finite-dimensional models have the same dimension, with {lean}`M`
+Lindelöf. If {lean}`f` is differentiable at every point of {lean}`s` and no point of {lean}`s` is
+regular, then $`f '' s` is null in {lean}`N`. -/
 theorem isNullSet_image_of_not_isRegularPoint [LindelofSpace M] [MeasurableSpace E']
     [BorelSpace E'] (hdim : finrank ℝ E = finrank ℝ E')
     (hf : ∀ x ∈ s, MDifferentiableAt I J f x) (hs : ∀ x ∈ s, ¬ IsRegularPoint I J f x) :
@@ -77,7 +80,7 @@ theorem isNullSet_image_of_not_isRegularPoint [LindelofSpace M] [MeasurableSpace
     rw [← isRegularPoint_iff_surjective_fderivWithin (hf x hx.1.1) hx.1.2 hx.2]
     exact hs x hx.1.1
 
-/-- **Sard's theorem in equal dimensions.** The critical values of a differentiable map from a
+/-- *Sard's theorem in equal dimensions.* The critical values of a differentiable map from a
 Lindelöf manifold to a manifold whose finite-dimensional model has the same dimension form a
 null set. -/
 theorem isNullSet_image_criticalPoints [LindelofSpace M] [MeasurableSpace E'] [BorelSpace E']

@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.Hadamard
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Volume comparison under a change of metric
 
-A bound by `c` on the ratio of tangent norms gives a bound by `c ^ dim M`
+A bound by $`c` on the ratio of tangent norms gives a bound by $`c^{\dim M}`
 on relative volume density. Integrating the density compares volumes for the
 two metrics on a common measurable set.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -91,8 +93,9 @@ theorem riemannianVolume_preimage_ofWithMetric_le_mul_of_relativeVolumeDensity_l
     hpre, withDensity_apply _ hm', ← setLIntegral_const]
   exact setLIntegral_mono' hm' fun x hx ↦ h x.ofWithMetric hx
 
-/-- If the quadratic form of `g'` is pointwise bounded by `c ^ 2` times that of `g` on a
-measurable set, its `g'`-volume is at most `c ^ finrank ℝ E` times its `g`-volume. -/
+/-- If the quadratic form of {lean}`g'` is pointwise bounded by $`c^2` times that of {lean}`g` on a
+measurable set, its {lean}`g'`-volume is at most {lean}`c ^ Module.finrank ℝ E` times its
+{lean}`g`-volume. -/
 theorem riemannianVolume_preimage_ofWithMetric_le_pow_mul_of_inner_le
     {s : Set M} (hs : MeasurableSet s) {c : ℝ} (hc : 0 ≤ c)
     (h : ∀ x ∈ s, ∀ v : TangentSpace I x, g'.inner x v v ≤ c ^ 2 * g.inner x v v) :

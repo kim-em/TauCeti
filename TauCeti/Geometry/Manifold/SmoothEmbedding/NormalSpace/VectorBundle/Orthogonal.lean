@@ -7,34 +7,38 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Riemannian
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal normal bundle as a quotient bundle
 
-Let `f : M → N` be an immersion into a manifold whose tangent spaces carry a Riemannian metric.
-At `x : M` the orthogonal normal space `ν_f,x = (range df_x)ᗮ` (`TauCeti.orthogonalNormalSpace`)
-maps isomorphically and isometrically onto the quotient `T_{f x} N ⧸ range df_x` by `w ↦ [w]`
-(`TauCeti.orthogonalNormalSpaceEquivQuotient`, the inverse of Mathlib's
-`Submodule.quotientEquivOrthogonal`); for an embedding this quotient is its intrinsic normal space.
-The inverse sends `[v]` to the orthogonal projection of `v` onto `ν_f,x`, which is the normal
-representative of `[v]`. The fibres are indexed by the source point, so two sheets of an
+Let $`f : M \to N` be an immersion into a manifold whose tangent spaces carry a Riemannian metric.
+At $`x : M` the orthogonal normal space $`\nu_{f,x} = (\operatorname{range} df_x)^\perp`
+({name}`TauCeti.orthogonalNormalSpace`) maps isomorphically and isometrically onto the quotient
+$`T_{f(x)} N / \operatorname{range} df_x` by $`w \mapsto [w]`
+({name}`TauCeti.orthogonalNormalSpaceEquivQuotient`, the inverse of Mathlib's
+{name}`Submodule.quotientEquivOrthogonal`); for an embedding this quotient is its intrinsic normal
+space. The inverse sends $`[v]` to the orthogonal projection of $`v` onto $`\nu_f,x`, which is the
+normal representative of $`[v]`. The fibres are indexed by the source point, so two sheets of an
 immersion through one image point keep separate fibres.
 
-For a `C^n` embedding with `m + 1 ≤ n` and a `C^m` metric, these fibre isomorphisms assemble into
-a `C^m` diffeomorphism over the identity of `M` from the orthogonal normal bundle `ν_f`
-(`TauCeti.orthogonalNormalFiberBundle`) to the intrinsic normal bundle `f*TN / df(TM)` of the
-embedding (`TauCeti.SmoothEmbedding.normalSpaceFiberBundle`), fibrewise linear
-(`TauCeti.SmoothEmbedding.orthogonalNormalBundleDiffeomorph`). It is the inverse of the
-identification of the intrinsic normal bundle by the orthogonal projections onto `ν_f`
-(`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer`): these projections kill exactly the
-tangent ranges and are smooth on `f*TN`
-(`TauCeti.contMDiff_orthogonalProjectionOnto_orthogonalNormalSpace`).
+For a $`C^n` embedding with $`m + 1 \le n` and a $`C^m` metric, these fibre isomorphisms assemble
+into a $`C^m` diffeomorphism over the identity of $`M` from the orthogonal normal bundle $`\nu_f`
+({name}`TauCeti.orthogonalNormalFiberBundle`) to the intrinsic normal bundle $`f^*TN / df(TM)` of
+the embedding ({name}`TauCeti.SmoothEmbedding.normalSpaceFiberBundle`), fibrewise linear
+({forward}`TauCeti.SmoothEmbedding.orthogonalNormalBundleDiffeomorph`). It is the inverse of the
+identification of the intrinsic normal bundle by the orthogonal projections onto $`\nu_f`
+({name}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer`): these projections kill exactly the
+tangent ranges and are smooth on $`f^*TN`
+({name}`TauCeti.contMDiff_orthogonalProjectionOnto_orthogonalNormalSpace`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8, the normal bundle
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8, the normal bundle
   of an immersed submanifold.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public noncomputable section
@@ -62,7 +66,7 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
   [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
 
 omit [IsManifold J 1 N] in
-/-- The orthogonal projection onto the orthogonal normal space `ν_f,x` of an embedding kills
+/-- The orthogonal projection onto the orthogonal normal space $`\nu_f,x` of an embedding kills
 exactly the tangent range. -/
 private theorem orthogonalProjectionOnto_orthogonalNormalSpace_eq_zero_iff
     (f : SmoothEmbedding I J n M N) (x : M) (hn : n ≠ 0) (v : TangentSpace J (f x)) :
@@ -71,14 +75,14 @@ private theorem orthogonalProjectionOnto_orthogonalNormalSpace_eq_zero_iff
   rw [Submodule.orthogonalProjectionOnto_eq_zero_iff,
     ← orthogonal_tangentRange_eq_orthogonalNormalSpace f x hn, Submodule.orthogonal_orthogonal]
 
-/-- **The orthogonal normal bundle is the intrinsic normal bundle.** For a `C^n` embedding `f` with
-`m + 1 ≤ n` and a `C^m` ambient metric, the map `w ↦ [w]` from the orthogonal normal bundle `ν_f`
-to the intrinsic normal bundle `f*TN / df(TM)` is a `C^m` diffeomorphism of total spaces, over the
-identity of `M` and linear on fibres. Its inverse takes orthogonal representatives. The model
-fibres are `Fin r → ℝ` for `ν_f` and any `P` of dimension `r = dim N - dim M` for the intrinsic
-bundle. It is the inverse of the identification
-`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer` given by the orthogonal projections onto
-`ν_f`, whose kernels are the tangent ranges. -/
+/-- *The orthogonal normal bundle is the intrinsic normal bundle.* For a $`C^n` embedding {lean}`f`
+with $`m + 1 \le n` and a $`C^m` ambient metric, the map $`w \mapsto [w]` from the orthogonal normal
+bundle $`\nu_f` to the intrinsic normal bundle $`f^*TN / df(TM)` is a $`C^m` diffeomorphism of total
+spaces, over the identity of {lean}`M` and linear on fibres. Its inverse takes orthogonal
+representatives. The model fibres are {lean}`Fin r → ℝ` for $`\nu_f` and any {lean}`P` of dimension
+$`r = \dim N - \dim M` for the intrinsic bundle. It is the inverse of the identification
+{name}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer` given by the orthogonal projections
+onto $`\nu_f`, whose kernels are the tangent ranges. -/
 def orthogonalNormalBundleDiffeomorph {r : ℕ} (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (hm : m + 1 ≤ n) (hr : finrank ℝ V = finrank ℝ E + r)
     (hP : finrank ℝ P = r) :

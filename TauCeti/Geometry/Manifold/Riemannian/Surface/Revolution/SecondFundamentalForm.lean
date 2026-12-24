@@ -8,18 +8,20 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Basic
 public import TauCeti.Analysis.InnerProductSpace.SecondFundamentalForm
 
+set_option doc.verso true
+
 /-!
 # The second fundamental form of a surface of revolution
 
-For the profile `(f(v), g(v))`, the normal `(-g' cos u, -g' sin u, f')` has squared
-length `f'² + g'²`. Pairing the native second fundamental form with this normal gives
-the angular coefficient `f g'` and the meridional coefficient `f' g'' - g' f''`.
+For the profile $`(f(v), g(v))`, the normal $`(-g' \cos u, -g' \sin u, f')` has squared
+length $`f'^2 + g'^2`. Pairing the native second fundamental form with this normal gives
+the angular coefficient $`f g'` and the meridional coefficient $`f' g'' - g' f''`.
 The normal is deliberately not normalized, avoiding square roots in the coordinate formulas.
 All smoothness assumptions are local; the height derivative is allowed to vanish.
 
 ## References
 
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, Chapter 3.
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, Chapter 3.
 -/
 
 public noncomputable section
@@ -30,7 +32,7 @@ namespace TauCeti.SurfaceOfRevolution
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-/-- The profile normal `(-g' cos u, -g' sin u, f')`, whose length is the profile speed.
+/-- The profile normal $`(-g' \cos u, -g' \sin u, f')`, whose length is the profile speed.
 At differentiability points of nonzero radius, it is the cross product of the profile
 and angular directions, in that order, divided by the radius. -/
 def profileNormal (f g : ℝ → ℝ) (p : ℝ × ℝ) : E₃ :=

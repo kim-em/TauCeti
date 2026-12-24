@@ -14,45 +14,49 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Chart
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Slice
 import TauCeti.MeasureTheory.Integral.ShrinkingAffineImage
 import TauCeti.Topology.Circle.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forms with integer integrals over all smooth simplices
 
-A continuous real `p`-form `φ` with `p ≥ 1` on a boundaryless manifold whose integral over every
-smooth singular `p`-simplex is an integer vanishes
-(`TauCeti.RoughForm.eq_zero_of_forall_integral_eq_intCast`).
+A continuous real $`p`-form $`\varphi` with $`p \ge 1` on a boundaryless manifold whose integral
+over every smooth singular $`p`-simplex is an integer vanishes
+({forward}`TauCeti.RoughForm.eq_zero_of_forall_integral_eq_intCast`).
 
 Consequently two smooth forms of positive degree whose integrals over every smooth singular chain
-with integer coefficients agree modulo `ℤ` are equal
-(`TauCeti.SmoothForm.eq_of_forall_coe_integrationCochain_eq`). This is the uniqueness of the
-curvature of a differential character. The hypothesis `p ≥ 1` is needed, since in degree `0` the
-integral over a point is evaluation, and a nonzero constant integer function has integer integrals.
-The comparison modulo `ℤ` uses that a real number vanishes in `ℝ/ℤ` exactly when it is an integer
-(`UnitAddCircle.coe_eq_zero_iff`).
+with integer coefficients agree modulo $`\mathbb{Z}` are equal
+({forward}`TauCeti.SmoothForm.eq_of_forall_coe_integrationCochain_eq`). This is the uniqueness of
+the curvature of a differential character. The hypothesis $`p \ge 1` is needed, since in degree $`0`
+the integral over a point is evaluation, and a nonzero constant integer function has integer
+integrals. The comparison modulo $`\mathbb{Z}` uses that a real number vanishes in
+$`\mathbb{R}/\mathbb{Z}` exactly when it is an integer ({name}`UnitAddCircle.coe_eq_zero_iff`).
 
-The smooth forms with **integral periods**, whose integral over every smooth singular integral
-cycle is an integer, form the subgroup `TauCeti.integralPeriodForms`. On a boundaryless manifold
-such a form is closed (`TauCeti.mem_closedForms_of_mem_integralPeriodForms`): by Stokes' theorem the
-integral of its derivative over a smooth simplex is its integral over the boundary cycle, an
-integer, so the derivative vanishes. Integral periods are preserved by pullback along smooth maps
-(`TauCeti.mpullback_mem_integralPeriodForms`).
+The smooth forms with *integral periods*, whose integral over every smooth singular integral cycle
+is an integer, form the subgroup {forward}`TauCeti.integralPeriodForms`. On a boundaryless manifold
+such a form is closed ({forward}`TauCeti.mem_closedForms_of_mem_integralPeriodForms`): by Stokes'
+theorem the integral of its derivative over a smooth simplex is its integral over the boundary
+cycle, an integer, so the derivative vanishes. Integral periods are preserved by pullback along
+smooth maps ({forward}`TauCeti.mpullback_mem_integralPeriodForms`).
 
 ## Implementation notes
 
-The proof is local. Read `φ` in the extended chart at `x`, where it is the continuous coordinate
-expression `Φ = φ.inChartAt x` on the model space, and take the affine simplices
-`y ↦ c + t • L y` in that chart, centred at the chart image `c` of `x`, for a linear map
-`L : ℝᵖ → E` and a small real `t`. The integral of `φ` over such a simplex is `tᵖ` times
-the integral of `Φ (c + t • L y)` on the vectors `L eᵢ` over `Δᵖ`, and the latter tends to
-`vol Δᵖ · Φ c (L e)` as `t → 0` (`IsCompact.tendsto_setIntegral_add_smul`). An integer of
-absolute value less than `1` is `0`, so if `Φ c (L e)` were nonzero, then for small nonzero `t`
-the integral would be an integer that is neither `0` nor of absolute value at least `1`. Hence
-`Φ c` vanishes on every tuple of vectors, and `Φ c = φ x`
-(`TauCeti.RoughForm.inChartAt_extChartAt_self`).
+The proof is local. Read $`\varphi` in the extended chart at $`x`, where it is the continuous
+coordinate expression $`\Phi = \varphi.\operatorname{inChartAt}(x)` on the model space, and take the
+affine simplices $`y \mapsto c + t \cdot L y` in that chart, centred at the chart image $`c` of
+$`x`, for a linear map $`L : \mathbb{R}^p \to E` and a small real $`t`. The integral of $`\varphi`
+over such a simplex is $`t^p` times the integral of $`\Phi(c + t \cdot L y)` on the vectors $`L e_i`
+over $`\Delta^p`, and the latter tends to $`\operatorname{vol}(\Delta^p) \cdot \Phi c (L e)` as
+$`t \to 0` ({name}`IsCompact.tendsto_setIntegral_add_smul`). An integer of absolute value less than
+$`1` is $`0`, so if $`\Phi c (L e)` were nonzero, then for small nonzero $`t` the integral would be
+an integer that is neither $`0` nor of absolute value at least $`1`. Hence $`\Phi c` vanishes on
+every tuple of vectors, and $`\Phi c = \varphi x`
+({name}`TauCeti.RoughForm.inChartAt_extChartAt_self`).
 
 ## References
 
-* J. Cheeger and J. Simons, *Differential characters and geometric invariants*, Geometry and
+* J. Cheeger and J. Simons, _Differential characters and geometric invariants_, Geometry and
   Topology (College Park, 1983/84), Lecture Notes in Math. 1167, Springer, 1985, §1, where the
   curvature of a differential character is shown to be unique.
 -/
@@ -76,8 +80,9 @@ section Affine
 
 variable (x : M) (L : EuclideanSpace ℝ (Fin p) →L[ℝ] E) (t : ℝ)
 
-/-- The smooth simplex `y ↦ (extChartAt I x).symm (c + t • L y)`, for `c` the chart image of `x`,
-when the affine map sends `Δᵖ` into the interior of the chart target. -/
+/-- The smooth simplex $`y \mapsto (\operatorname{extChartAt}(I, x))^{-1}(c + t \cdot L y)`, for
+$`c` the chart image of {lean}`x`, when the affine map sends $`\Delta^p` into the interior of the
+chart target. -/
 private def affineChartSimplex
     (hΔ : ∀ y ∈ fullSimplex p, extChartAt I x x + t • L y ∈ interior (extChartAt I x).target) :
     SmoothSimplex I M p :=
@@ -87,8 +92,8 @@ private def affineChartSimplex
     ((isOpen_interior.preimage
       (continuous_const.add (continuous_const.smul L.continuous))).mem_nhdsSet.mpr hΔ)
 
-/-- The integral of a form over `affineChartSimplex` is `tᵖ` times the integral over `Δᵖ` of the
-form read in the chart, along the affine map, on the vectors `L eᵢ`. -/
+/-- The integral of a form over {name}`affineChartSimplex` is $`t^p` times the integral over
+$`\Delta^p` of the form read in the chart, along the affine map, on the vectors $`L e_i`. -/
 private theorem integral_affineChartSimplex (φ : RoughForm I M ℝ p)
     (hΔ : ∀ y ∈ fullSimplex p, extChartAt I x x + t • L y ∈ interior (extChartAt I x).target) :
     (affineChartSimplex x L t hΔ).integral φ =
@@ -111,9 +116,9 @@ private theorem integral_affineChartSimplex (φ : RoughForm I M ℝ p)
 
 end Affine
 
-/-- The key local step: the form read in the chart at an interior point `x` vanishes at the chart
-image of `x` on every tuple `L eᵢ`, if the integral of the form over every smooth simplex is an
-integer. -/
+/-- The key local step: the form read in the chart at an interior point {lean}`x` vanishes at the
+chart image of {lean}`x` on every tuple $`L e_i`, if the integral of the form over every smooth
+simplex is an integer. -/
 private theorem inChartAt_extChartAt_self_apply_eq_zero (hp : p ≠ 0) {φ : RoughForm I M ℝ p}
     (hφ : IsSmoothForm I 0 φ) (h : ∀ σ : SmoothSimplex I M p, ∃ n : ℤ, σ.integral φ = n) {x : M}
     (hx : I.IsInteriorPoint x) (L : EuclideanSpace ℝ (Fin p) →L[ℝ] E) :
@@ -153,9 +158,9 @@ private theorem inChartAt_extChartAt_self_apply_eq_zero (hp : p ≠ 0) {φ : Rou
   rw [hn0, Int.cast_zero] at hn
   exact mul_ne_zero (pow_ne_zero p ht0) hGt hn
 
-/-- **A continuous form with integer integrals over all smooth simplices vanishes.** On a
-boundaryless manifold, a continuous real `p`-form with `p ≠ 0` whose integral over every smooth
-singular `p`-simplex is an integer is zero. -/
+/-- *A continuous form with integer integrals over all smooth simplices vanishes.* On a boundaryless
+manifold, a continuous real {lean}`p`-form with $`p \ne 0` whose integral over every smooth singular
+{lean}`p`-simplex is an integer is zero. -/
 theorem eq_zero_of_forall_integral_eq_intCast [BoundarylessManifold I M] (hp : p ≠ 0)
     {φ : RoughForm I M ℝ p} (hφ : IsSmoothForm I 0 φ)
     (h : ∀ σ : SmoothSimplex I M p, ∃ n : ℤ, σ.integral φ = n) : φ = 0 := by
@@ -180,9 +185,9 @@ section Uniqueness
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M]
 
-/-- **Curvatures of differential characters are unique.** On a boundaryless manifold, two smooth
+/-- *Curvatures of differential characters are unique.* On a boundaryless manifold, two smooth
 forms of positive degree whose integrals over every smooth singular integral chain agree modulo
-`ℤ` are equal. -/
+$`\mathbb{Z}` are equal. -/
 theorem SmoothForm.eq_of_forall_coe_integrationCochain_eq {p : ℕ} (hp : p ≠ 0)
     {φ ψ : SmoothForm I M ℝ p}
     (h : ∀ c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).X p,
@@ -207,10 +212,11 @@ section IntegralPeriods
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
 variable (I M) in
-/-- The smooth real `k`-forms with **integral periods**: those whose integral over every smooth
-singular integral `k`-cycle is an integer. The curvatures of differential characters of degree `k`
-are exactly the forms with integral periods of degree `k + 1`
-(`TauCeti.differentialCharacters.range_curvature`). -/
+/-- The smooth real {lean}`k`-forms with *integral periods*: those whose integral over every smooth
+singular integral {lean}`k`-cycle is an integer. The curvatures of differential characters of degree
+{lean}`k` are exactly the forms with integral periods of degree $`k + 1`
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialCharacter.ExactSequence")}`TauCeti.differentialCharacters.range_curvature`).
+-/
 def integralPeriodForms (k : ℕ) : AddSubgroup (SmoothForm I M ℝ k) where
   carrier := {φ | ∀ z : ((smoothSingularSubcomplex I M : SSet).chainComplex
       (ModuleCat.of ℤ ℤ)).cycles k, ∃ n : ℤ, (integrationCochain φ.val).hom
@@ -238,9 +244,9 @@ theorem mem_integralPeriodForms_iff {k : ℕ} {φ : SmoothForm I M ℝ k} :
             n :=
   Iff.rfl
 
-/-- **Forms with integral periods are closed.** On a boundaryless manifold, by Stokes' theorem the
-integral of `dφ` over every smooth singular simplex is the integral of `φ` over its boundary
-cycle, an integer, so the continuous form `dφ` vanishes. -/
+/-- *Forms with integral periods are closed.* On a boundaryless manifold, by Stokes' theorem the
+integral of $`d\varphi` over every smooth singular simplex is the integral of {lean}`φ` over its
+boundary cycle, an integer, so the continuous form $`d\varphi` vanishes. -/
 theorem mem_closedForms_of_mem_integralPeriodForms [IsManifold I ∞ M] [BoundarylessManifold I M]
     {k : ℕ} {φ : SmoothForm I M ℝ k} (hφ : φ ∈ integralPeriodForms I M k) :
     φ ∈ closedForms I M k := by
@@ -257,9 +263,9 @@ theorem mem_closedForms_of_mem_integralPeriodForms [IsManifold I ∞ M] [Boundar
     integrationCochain_ιChainComplex, one_smul] at hn
   exact ⟨n, hn⟩
 
-/-- **Integral periods pull back.** The pullback of a form with integral periods along a smooth map
-`f` has integral periods: its integral over a cycle `z` is the integral of the form over the cycle
-`f_* z`. -/
+/-- *Integral periods pull back.* The pullback of a form with integral periods along a smooth map
+{lean}`f` has integral periods: its integral over a cycle {lean}`z` is the integral of the form over
+the cycle $`f_* z`. -/
 theorem mpullback_mem_integralPeriodForms {E' H' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {N : Type}
     [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N] {f : M → N}

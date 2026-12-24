@@ -21,100 +21,107 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Gram
 import TauCeti.MeasureTheory.Covering.DisjointCover
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables for the Riemannian volume
 
-Let `f : F → M` be a map from a finite-dimensional real vector space to a Riemannian manifold and
-let `b` be a basis of `F`. The Riemannian Jacobian `TauCeti.riemannianJacobian b f x` is the square
-root of the Gram determinant `det ⟪df_x (b i), df_x (b j)⟫` in the metric at `f x`. It is the
-density of the pulled back Riemannian volume with respect to `b.addHaar`, the Haar measure giving
-the parallelepiped spanned by `b` measure one. A change of basis multiplies the Jacobian and the
-Haar measure by inverse factors, so the weighted coordinate measure does not depend on `b`. For an
-orthonormal basis of an inner product space the Jacobian is Mathlib's `LinearMap.normDet` of the
-differential. The Jacobian is positive where the differential is injective, and for a `C^m`
-metric it is a `C^m` function on an open set where a `C^(m+1)` map has injective differentials.
+Let $`f : F \to M` be a map from a finite-dimensional real vector space to a Riemannian manifold and
+let $`b` be a basis of $`F`. The Riemannian Jacobian $`\operatorname{riemannianJacobian}(b, f, x)`
+is the square root of the Gram determinant $`\det \langle df_x(b(i)), df_x(b(j)) \rangle` in the
+metric at $`f(x)`. It is the density of the pulled back Riemannian volume with respect to
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.OfBasis")}`Module.Basis.addHaar` of $`b`, the
+Haar measure giving the parallelepiped spanned by $`b` measure one. A change of basis multiplies the
+Jacobian and the Haar measure by inverse factors, so the weighted coordinate measure does not depend
+on $`b`. For an orthonormal basis of an inner product space the Jacobian is Mathlib's
+{name}`LinearMap.normDet` of the differential. The Jacobian is positive where the differential is
+injective, and for a $`C^m` metric it is a $`C^m` function on an open set where a $`C^{m+1}` map has
+injective differentials.
 
-If `f` is injective and differentiable on a measurable set `s` whose image is measurable and lies
-in a preferred chart, then `∫⁻ y in f '' s, φ y ∂vol = ∫⁻ x in s, J_b f x * φ (f x) ∂b.addHaar`.
-The global formula holds for any measurable injective carrier, assuming differentiability at
-every point of the carrier, and for arbitrary nonnegative weights. It applies to measurable
-subdomains such as truncated strips even when the map is not injective on an open neighborhood.
-It also identifies the pushforward of the Jacobian-weighted coordinate measure.
+If $`f` is injective and differentiable on a measurable set $`s` whose image is measurable and lies
+in a preferred chart, then
+$`\int^-_{y \in f '' s} \varphi(y) \, \partial \mathrm{vol} = \int^-_{x \in s} J_b(f, x) \cdot \varphi(f(x)) \, \partial \operatorname{addHaar}(b)`.
+The global formula holds for any measurable injective carrier, assuming differentiability at every
+point of the carrier, and for arbitrary nonnegative weights. It applies to measurable subdomains
+such as truncated strips even when the map is not injective on an open neighborhood. It also
+identifies the pushforward of the Jacobian-weighted coordinate measure.
 
 For maps differentiable at every point of the carrier, the Bochner formula and its
 integrability equivalence allow weights in any real normed space. The integrand need not be
 measurable or integrable for the integral equality. Specializations cover partial diffeomorphisms
-and local diffeomorphisms injective on measurable carriers, at any regularity `n ≠ 0`.
+and local diffeomorphisms injective on measurable carriers, at any regularity $`n \ne 0`.
 
-The space `F` and the model space of `M` may differ, provided they have the same dimension. No
-orientation is used, and `M` may have boundary or corners.
+The space $`F` and the model space of $`M` may differ, provided they have the same dimension. No
+orientation is used, and $`M` may have boundary or corners.
 
 ## Main definitions
 
-* `TauCeti.riemannianJacobian`: the Riemannian Jacobian of a map from a vector space with a basis.
+* {forward}`TauCeti.riemannianJacobian`: the Riemannian Jacobian of a map from a vector space with a
+  basis.
 
 ## Main results
 
-* `TauCeti.det_gram_mfderiv_pos`, `TauCeti.riemannianJacobian_pos`: the Gram determinant and the
-  Jacobian are positive where the differential is injective.
-* `TauCeti.contDiffOn_riemannianJacobian`: the Jacobian of a `C^(m+1)` map with injective
-  differentials is `C^m` for a `C^m` metric.
-* `TauCeti.riemannianJacobian_unique`: for a basis consisting of a single vector, the Jacobian is
-  the norm of the image of that vector under the differential.
-* `TauCeti.riemannianJacobian_changeBasis`: a change of basis multiplies the Jacobian by the
-  absolute value of its determinant.
-* `Module.Basis.riemannianJacobian_postcomp_le`: for `f` differentiable at `x` and `g`
-  differentiable at `f x`, an outer differential of norm at most `C` bounds the Jacobian of
-  `g ∘ f` at `x` by `C ^ dim V` times the Jacobian of `f` at `x`.
-* `TauCeti.riemannianJacobian_eq_normDet`: for an orthonormal basis, the Jacobian is the norm
-  determinant of the differential.
-* `TauCeti.riemannianJacobian_eq_sqrt_pow_of_inner_mfderiv`: for an orthonormal basis, the
-  Jacobian of a map whose differential multiplies inner products by `c` is `√c ^ n`.
-* `TauCeti.setLIntegral_riemannianJacobian_changeBasis`: the Jacobian-weighted coordinate integral
-  does not depend on the basis.
-* `Module.Basis.setLIntegral_riemannianVolume_image_of_injOn`: nonnegative change of variables
-  on a measurable injective carrier, without measurability assumptions on the weight.
-* `Module.Basis.map_withDensity_riemannianJacobian_of_injOn` and
-  `Module.Basis.restrict_map_withDensity_riemannianJacobian_of_injOn`: the corresponding
+* {forward}`TauCeti.det_gram_mfderiv_pos`, {forward}`TauCeti.riemannianJacobian_pos`: the Gram
+  determinant and the Jacobian are positive where the differential is injective.
+* {forward}`TauCeti.contDiffOn_riemannianJacobian`: the Jacobian of a $`C^{m+1}` map with injective
+  differentials is $`C^m` for a $`C^m` metric.
+* {forward}`TauCeti.riemannianJacobian_unique`: for a basis consisting of a single vector, the
+  Jacobian is the norm of the image of that vector under the differential.
+* {forward}`TauCeti.riemannianJacobian_changeBasis`: a change of basis multiplies the Jacobian by
+  the absolute value of its determinant.
+* {forward}`Module.Basis.riemannianJacobian_postcomp_le`: for $`f` differentiable at $`x` and $`g`
+  differentiable at $`f(x)`, an outer differential of norm at most $`C` bounds the Jacobian of
+  $`g \circ f` at $`x` by $`C^{\dim V}` times the Jacobian of $`f` at $`x`.
+* {forward}`TauCeti.riemannianJacobian_eq_normDet`: for an orthonormal basis, the Jacobian is the
+  norm determinant of the differential.
+* {forward}`TauCeti.riemannianJacobian_eq_sqrt_pow_of_inner_mfderiv`: for an orthonormal basis, the
+  Jacobian of a map whose differential multiplies inner products by $`c` is $`\sqrt{c}^n`.
+* {forward}`TauCeti.setLIntegral_riemannianJacobian_changeBasis`: the Jacobian-weighted coordinate
+  integral does not depend on the basis.
+* {forward}`Module.Basis.setLIntegral_riemannianVolume_image_of_injOn`: nonnegative change of
+  variables on a measurable injective carrier, without measurability assumptions on the weight.
+* {forward}`Module.Basis.map_withDensity_riemannianJacobian_of_injOn` and
+  {forward}`Module.Basis.restrict_map_withDensity_riemannianJacobian_of_injOn`: the corresponding
   pushforward identities for the map and its subtype restriction.
-* `Module.Basis.measurable_restrict_riemannianJacobian` and
-  `Module.Basis.aemeasurable_riemannianJacobian`: measurability of the Jacobian restricted to a
-  carrier of pointwise continuity, and almost everywhere measurability for any source measure.
-* `Module.Basis.setIntegral_riemannianVolume_image_of_injOn` and
-  `Module.Basis.integrableOn_riemannianVolume_image_iff_of_injOn`: Bochner change of variables
-  and integrability on measurable injective carriers of pointwise differentiable maps.
-* `PartialDiffeomorph.map_withDensity_riemannianJacobian` and
-  `PartialDiffeomorph.setLIntegral_riemannianVolume_eq`: the measure and nonnegative integral
-  specializations to partial diffeomorphisms.
-* `PartialDiffeomorph.setIntegral_riemannianVolume_eq` and
-  `PartialDiffeomorph.integrableOn_riemannianVolume_iff`: Bochner integral and integrability
-  formulas for partial diffeomorphisms.
-* `IsLocalDiffeomorphOn.map_withDensity_riemannianJacobian`,
-  `IsLocalDiffeomorphOn.setLIntegral_riemannianVolume_image`,
-  `IsLocalDiffeomorphOn.setIntegral_riemannianVolume_image` and
-  `IsLocalDiffeomorphOn.integrableOn_riemannianVolume_image_iff`: the corresponding formulas
-  for local diffeomorphisms injective on measurable sets.
+* {forward}`Module.Basis.measurable_restrict_riemannianJacobian` and
+  {forward}`Module.Basis.aemeasurable_riemannianJacobian`: measurability of the Jacobian restricted
+  to a carrier of pointwise continuity, and almost everywhere measurability for any source measure.
+* {forward}`Module.Basis.setIntegral_riemannianVolume_image_of_injOn` and
+  {forward}`Module.Basis.integrableOn_riemannianVolume_image_iff_of_injOn`: Bochner change of
+  variables and integrability on measurable injective carriers of pointwise differentiable maps.
+* {forward}`PartialDiffeomorph.map_withDensity_riemannianJacobian` and
+  {forward}`PartialDiffeomorph.setLIntegral_riemannianVolume_eq`: the measure and nonnegative
+  integral specializations to partial diffeomorphisms.
+* {forward}`PartialDiffeomorph.setIntegral_riemannianVolume_eq` and
+  {forward}`PartialDiffeomorph.integrableOn_riemannianVolume_iff`: Bochner integral and
+  integrability formulas for partial diffeomorphisms.
+* {forward}`IsLocalDiffeomorphOn.map_withDensity_riemannianJacobian`,
+  {forward}`IsLocalDiffeomorphOn.setLIntegral_riemannianVolume_image`,
+  {forward}`IsLocalDiffeomorphOn.setIntegral_riemannianVolume_image` and
+  {forward}`IsLocalDiffeomorphOn.integrableOn_riemannianVolume_image_iff`: the corresponding
+  formulas for local diffeomorphisms injective on measurable sets.
 
 The measurable-carrier change of variables and the subtype-pushforward proofs for Bochner
 integration and integrability follow Sébastien Gouëzel's development in
-`Mathlib.MeasureTheory.Function.Jacobian`, following Fremlin, *Measure Theory*, Vol. 2.
+{module}`Mathlib.MeasureTheory.Function.Jacobian`, following Fremlin, _Measure Theory_, Vol. 2.
 The central Euclidean results used or followed are
-`MeasureTheory.aemeasurable_ofReal_abs_det_fderivWithin`,
-`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`,
-`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar`,
-`MeasureTheory.restrict_map_withDensity_abs_det_fderiv_eq_addHaar`,
-`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`, and
-`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
-Measurability in arbitrary dimensions uses `measurable_fderiv_apply_const` from
-`Mathlib.Analysis.Calculus.FDeriv.Measurable` by Sébastien Gouëzel and Yury Kudryashov.
+{name}`MeasureTheory.aemeasurable_ofReal_abs_det_fderivWithin`,
+{name}`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`,
+{name}`MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar`,
+{name}`MeasureTheory.restrict_map_withDensity_abs_det_fderiv_eq_addHaar`,
+{name}`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`, and
+{name}`MeasureTheory.integrableOn_image_iff_integrableOn_abs_det_fderiv_smul`.
+Measurability in arbitrary dimensions uses {name}`measurable_fderiv_apply_const` from
+{module}`Mathlib.Analysis.Calculus.FDeriv.Measurable` by Sébastien Gouëzel and Yury Kudryashov.
 
 ## References
 
-* D. H. Fremlin, *Measure Theory*, Vol. 2.
-* Sébastien Gouëzel, `Mathlib.MeasureTheory.Function.Jacobian`.
+* D. H. Fremlin, _Measure Theory_, Vol. 2.
+* Sébastien Gouëzel, {module}`Mathlib.MeasureTheory.Function.Jacobian`.
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2.
 -/
 
 open Bundle FiberBundle MeasureTheory Set Riemannian.Tensor
@@ -133,9 +140,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Jacobian
 
-/-- The **Riemannian Jacobian** of `f : F → M` at `x` with respect to a basis `b` of `F`: the
-square root of the Gram determinant of the vectors `mfderiv f x (b i)` in the Riemannian metric
-at `f x`. It is the density of the pulled back Riemannian volume with respect to `b.addHaar`. -/
+/-- The *Riemannian Jacobian* of $`f : F \to M` at {lean}`x` with respect to a basis {lean}`b` of
+{lean}`F`: the square root of the Gram determinant of the vectors
+$`\operatorname{mfderiv}(f, x, b(i))` in the Riemannian metric at {lean}`f x`. It is the density of
+the pulled back Riemannian volume with respect to
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.OfBasis")}`Module.Basis.addHaar` of $`b`. -/
 def riemannianJacobian (b : Module.Basis ι ℝ F) (f : F → M) (x : F) : ℝ :=
   Real.sqrt (Matrix.gram ℝ (fun i ↦ mfderiv 𝓘(ℝ, F) I f x (b i))).det
 
@@ -145,9 +154,9 @@ theorem riemannianJacobian_eq_sqrt_det_gram (b : Module.Basis ι ℝ F) (f : F �
       Real.sqrt (Matrix.gram ℝ (fun i ↦ mfderiv 𝓘(ℝ, F) I f x (b i))).det :=
   (rfl)
 
-/-- For an explicitly supplied target metric `g`, the Jacobian of a parametrization is the
-square root of the determinant of the matrix of `g`-pairings of the images of the basis vectors
-under the differential. -/
+/-- For an explicitly supplied target metric {lean}`g`, the Jacobian of a parametrization is the
+square root of the determinant of the matrix of {lean}`g`-pairings of the images of the basis
+vectors under the differential. -/
 theorem _root_.Bundle.ContMDiffRiemannianMetric.riemannianJacobian_eq_sqrt_det_inner
     {E F H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -188,7 +197,7 @@ theorem riemannianJacobian_eq_zero_of_not_mdifferentiableAt [Nonempty ι] (b : M
     riemannianJacobian (I := I) b f x = 0 :=
   riemannianJacobian_eq_zero_of_mfderiv_eq_zero b (mfderiv_zero_of_not_mdifferentiableAt hf)
 
-/-- The Gram determinant of the vectors `df_x (b i)` is positive where the differential is
+/-- The Gram determinant of the vectors $`df_x(b(i))` is positive where the differential is
 injective: these vectors are then linearly independent, so their Gram matrix is positive
 definite. -/
 theorem det_gram_mfderiv_pos (b : Module.Basis ι ℝ F) {f : F → M} {x : F}
@@ -247,8 +256,8 @@ theorem riemannianJacobian_changeBasis (b c : Module.Basis ι ℝ F) (f : F → 
     |b.det c| * Real.sqrt (Matrix.gram ℝ (fun i ↦ D (b i))).det
   rw [hgram, hgram, hdet, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq_eq_abs]
 
-/-- Precomposing with a continuous linear equivalence `A` transports the Riemannian Jacobian to
-the image of the basis under `A`. -/
+/-- Precomposing with a continuous linear equivalence {lean}`A` transports the Riemannian Jacobian
+to the image of the basis under {lean}`A`. -/
 theorem riemannianJacobian_comp_continuousLinearEquiv {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (A : G ≃L[ℝ] F) (b : Module.Basis ι ℝ G) {f : F → M} {x : G}
     (hf : MDifferentiableAt 𝓘(ℝ, F) I f (A x)) :
@@ -265,7 +274,7 @@ theorem riemannianJacobian_comp_continuousLinearEquiv {G : Type*} [NormedAddComm
     mfderiv 𝓘(ℝ, F) I f (A x) (A (b j))⟫_ℝ = _
   simp only [Module.Basis.map_apply, ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- The Riemannian Jacobian at `x` only depends on the germ of the map at `x`. -/
+/-- The Riemannian Jacobian at {lean}`x` only depends on the germ of the map at {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.riemannianJacobian_eq {f g : F → M} {x : F}
     (h : f =ᶠ[nhds x] g) (b : Module.Basis ι ℝ F) :
     riemannianJacobian (I := I) b f x = riemannianJacobian (I := I) b g x := by
@@ -287,12 +296,15 @@ theorem riemannianJacobian_eq_normDet {V : Type*} [NormedAddCommGroup V] [InnerP
   rw [h, riemannianJacobian_eq_sqrt_det_gram, OrthonormalBasis.coe_toBasis]
   rfl
 
-/-- If `f` is differentiable at `x` and `g` is differentiable at `f x` with differential norm at
-most `C`, the Jacobian of `g ∘ f` is at most `C ^ dim V` times the Jacobian of `f` at `x`, in any
-basis of the source.
+/-- If {lean}`f` is differentiable at {lean}`x` and {lean}`g` is differentiable at {lean}`f x` with
+differential norm at most {lean}`C`, the Jacobian of $`g \circ f` is at most $`C^{\dim V}` times the
+Jacobian of {lean}`f` at {lean}`x`, in any basis of the source.
 
 This is the arbitrary-dimensional version of
-[`m67_area_density_comp_le`](https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/Event/Area.lean#L71). -/
+[m67_area_density_comp_le][Area-71].
+
+[Area-71]: https://github.com/frenzymath/lean-eval-submissions/blob/4e26ba44d2a12aea8ab6b676307e8ef99c51298e/submissions/poincare_3d_smooth/Submission/PoincareLib/Geometry/RicciFlow/Extinction/Width/Transport/Event/Area.lean#L71
+-/
 theorem _root_.Module.Basis.riemannianJacobian_postcomp_le {V E' H' N : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
@@ -316,9 +328,10 @@ theorem _root_.Module.Basis.riemannianJacobian_postcomp_le {V E' H' N : Type*}
     mul_left_comm (C ^ Module.finrank ℝ V)]
   exact mul_le_mul_of_nonneg_left hu (abs_nonneg _)
 
-/-- **The Riemannian Jacobian of a conformal map.** If the differential of `f` at `x` multiplies
-the inner product of an inner product space by a factor `c`, then the Riemannian Jacobian of `f`
-at `x`, for an orthonormal basis, is `√c ^ n`, where `n` is the dimension. -/
+/-- *The Riemannian Jacobian of a conformal map.* If the differential of {lean}`f` at {lean}`x`
+multiplies the inner product of an inner product space by a factor {lean}`c`, then the Riemannian
+Jacobian of {lean}`f` at {lean}`x`, for an orthonormal basis, is $`\sqrt{c}^n`, where $`n` is the
+dimension. -/
 theorem riemannianJacobian_eq_sqrt_pow_of_inner_mfderiv {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (b : OrthonormalBasis ι ℝ V) {f : V → M} {x : V} {c : ℝ}
     (hf : ∀ a a' : V, ⟪mfderiv 𝓘(ℝ, V) I f x a, mfderiv 𝓘(ℝ, V) I f x a'⟫_ℝ = c * ⟪a, a'⟫_ℝ) :
@@ -374,7 +387,7 @@ section Continuity
 
 variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The Riemannian Jacobian of a `C¹` map is continuous on an open set. -/
+/-- The Riemannian Jacobian of a $`C^1` map is continuous on an open set. -/
 theorem continuousOn_riemannianJacobian (b : Module.Basis ι ℝ F)
     {f : F → M} {U : Set F} (hf : ContMDiffOn 𝓘(ℝ, F) I 1 f U) (hU : IsOpen U) :
     ContinuousOn (riemannianJacobian (I := I) b f) U := by
@@ -389,9 +402,9 @@ theorem continuousOn_riemannianJacobian (b : Module.Basis ι ℝ F)
 
 end Continuity
 
-/-- **Smoothness of the Riemannian Jacobian.** For a `C^m` metric, the Riemannian Jacobian of a
-`C^n` map `f`, with `m + 1 ≤ n`, is `C^m` on an open set where the differentials of `f` are
-injective. -/
+/-- *Smoothness of the Riemannian Jacobian.* For a $`C^m` metric, the Riemannian Jacobian of a
+$`C^n` map {lean}`f`, with $`m + 1 \le n`, is $`C^m` on an open set where the differentials of
+{lean}`f` are injective. -/
 theorem contDiffOn_riemannianJacobian {m n : ℕ∞ω}
     [IsContMDiffRiemannianBundle I m E (fun x : M ↦ TangentSpace I x)]
     (b : Module.Basis ι ℝ F) {f : F → M} {U : Set F} (hf : ContMDiffOn 𝓘(ℝ, F) I n f U)
@@ -409,9 +422,9 @@ theorem contDiffOn_riemannianJacobian {m n : ℕ∞ω}
 
 variable [FiniteDimensional ℝ E]
 
-/-- In the preferred chart at `α`, the Riemannian Jacobian of `f : E → M` in the basis
-`Module.finBasis ℝ E` is the absolute determinant of the coordinate derivative of `f` times the
-chart volume density at `f x`. -/
+/-- In the preferred chart at {lean}`α`, the Riemannian Jacobian of $`f : E \to M` in the basis
+{lean}`Module.finBasis ℝ E` is the absolute determinant of the coordinate derivative of {lean}`f`
+times the chart volume density at {lean}`f x`. -/
 theorem riemannianJacobian_finBasis_eq_abs_det_mul_chartVolumeDensity
     {f : E → M} {x : E} {α : M} (hx : f x ∈ (chartAt H α).source) :
     riemannianJacobian (I := I) (Module.finBasis ℝ E) f x =
@@ -489,10 +502,10 @@ private theorem setLIntegral_riemannianVolume_image_of_subset_chart_of_model
 
 variable [MeasurableSpace F] [BorelSpace F]
 
-/-- **Change of variables** for the Riemannian volume, for an injective differentiable map `f`
-whose image lies in a preferred chart: the integral of `φ` over `f '' s` is the integral over `s`
-of `φ ∘ f` weighted by the Riemannian Jacobian, against the Haar measure of the same basis. The
-weight `φ` need not be measurable. -/
+/-- *Change of variables* for the Riemannian volume, for an injective differentiable map {lean}`f`
+whose image lies in a preferred chart: the integral of {lean}`φ` over $`f '' s` is the integral over
+{lean}`s` of $`\varphi \circ f` weighted by the Riemannian Jacobian, against the Haar measure of the
+same basis. The weight {lean}`φ` need not be measurable. -/
 private theorem setLIntegral_riemannianVolume_image_of_subset_chart
     (b : Module.Basis ι ℝ F) (hdim : Module.finrank ℝ F = Module.finrank ℝ E)
     {f : F → M} {s : Set F} {α : M} (hs : MeasurableSet s)
@@ -823,8 +836,8 @@ theorem _root_.IsLocalDiffeomorphOn.integrableOn_riemannianVolume_image_iff
   exact b.integrableOn_riemannianVolume_image_iff_of_injOn hdim hs hinj
     (fun x hx ↦ (hg ⟨x, hx⟩).mdifferentiableAt hn) φ
 
-/-- A `C^n` partial diffeomorphism, with `n ≠ 0`, carries the Jacobian-weighted coordinate measure
-on its source to Riemannian volume restricted to its target. -/
+/-- A $`C^n` partial diffeomorphism, with $`n \ne 0`, carries the Jacobian-weighted coordinate
+measure on its source to Riemannian volume restricted to its target. -/
 theorem _root_.PartialDiffeomorph.map_withDensity_riemannianJacobian
     {n : ℕ∞ω} (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M n) (hn : n ≠ 0)
     (b : Module.Basis ι ℝ F) :
@@ -836,7 +849,7 @@ theorem _root_.PartialDiffeomorph.map_withDensity_riemannianJacobian
       (fun x ↦ Φ.isLocalDiffeomorphAt 𝓘(ℝ, F) I n x.property) hn Φ.open_source.measurableSet
       Φ.toPartialEquiv.injOn b
 
-/-- Change of variables over the target of a `C^n` partial diffeomorphism, with `n ≠ 0`, for
+/-- Change of variables over the target of a $`C^n` partial diffeomorphism, with $`n \ne 0`, for
 arbitrary nonnegative weights. -/
 theorem _root_.PartialDiffeomorph.setLIntegral_riemannianVolume_eq
     {n : ℕ∞ω} (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M n) (hn : n ≠ 0)
@@ -849,7 +862,7 @@ theorem _root_.PartialDiffeomorph.setLIntegral_riemannianVolume_eq
       (fun x ↦ Φ.isLocalDiffeomorphAt 𝓘(ℝ, F) I n x.property) hn Φ.open_source.measurableSet
       Φ.toPartialEquiv.injOn b φ
 
-/-- Bochner change of variables over the target of a `C^n` partial diffeomorphism, for `n ≠ 0`.
+/-- Bochner change of variables over the target of a $`C^n` partial diffeomorphism, for $`n \ne 0`.
 No measurability or integrability assumption on the integrand is needed. -/
 theorem _root_.PartialDiffeomorph.setIntegral_riemannianVolume_eq
     {n : ℕ∞ω} (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M n) (hn : n ≠ 0)
@@ -861,7 +874,7 @@ theorem _root_.PartialDiffeomorph.setIntegral_riemannianVolume_eq
       (fun x ↦ Φ.isLocalDiffeomorphAt 𝓘(ℝ, F) I n x.property) hn Φ.open_source.measurableSet
       Φ.toPartialEquiv.injOn b φ
 
-/-- Integrability on the target of a `C^n` partial diffeomorphism, for `n ≠ 0`, is equivalent
+/-- Integrability on the target of a $`C^n` partial diffeomorphism, for $`n \ne 0`, is equivalent
 to integrability of the Jacobian-weighted pullback on its source. -/
 theorem _root_.PartialDiffeomorph.integrableOn_riemannianVolume_iff
     {n : ℕ∞ω} (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M n) (hn : n ≠ 0)

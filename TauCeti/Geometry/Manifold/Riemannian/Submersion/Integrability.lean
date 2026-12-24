@@ -10,71 +10,79 @@ import TauCeti.Geometry.Manifold.Distribution.Kernel
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Connection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries of O'Neill's tensors and integrability of the horizontal distribution
 
-For a Riemannian submersion `f : M → N`, write `h` and `v` for the horizontal and vertical
-orthogonal projections. O'Neill's tensors `A` and `T` (`IsRiemannianSubmersion.oneillA` and
-`IsRiemannianSubmersion.oneillT`) satisfy the following identities.
+For a Riemannian submersion $`f : M \to N`, write $`h` and $`v` for the horizontal and vertical
+orthogonal projections. O'Neill's tensors $`A` and $`T`
+({name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`IsRiemannianSubmersion.oneillA` and
+{name (full := TauCeti.IsRiemannianSubmersion.oneillT)}`IsRiemannianSubmersion.oneillT`) satisfy the
+following identities.
 
 * On fields which are horizontal or vertical near the point, the tensors are single components of
-  the Levi-Civita derivative: `A_X Y = v ∇_X Y` and `T_U X = v ∇_U X` for a horizontal field `X`
-  or `Y`, and `A_X V = h ∇_X V` and `T_U V = h ∇_U V` for a vertical field `V`.
-* `A_X` and `T_U` exchange the horizontal and vertical spaces.
-* `A` is alternating on horizontal vectors: `A_X Y = -A_Y X`.
-* The vertical part of the bracket of two horizontal fields is `v [X, Y] = 2 A_X Y`. So `A`
+  the Levi-Civita derivative: $`A_X Y = v \nabla_X Y` and $`T_U X = v \nabla_U X` for a horizontal
+  field $`X` or $`Y`, and $`A_X V = h \nabla_X V` and $`T_U V = h \nabla_U V` for a vertical field
+  $`V`.
+* $`A_X` and $`T_U` exchange the horizontal and vertical spaces.
+* $`A` is alternating on horizontal vectors: $`A_X Y = -A_Y X`.
+* The vertical part of the bracket of two horizontal fields is $`v [X, Y] = 2 A_X Y`. So $`A`
   measures the failure of the horizontal distribution to be closed under brackets; by
-  skew-adjointness, `A` vanishes at `x` precisely when it vanishes on horizontal pairs there.
-* `T` is symmetric on vertical vectors: `T_U V = T_V U`. This expresses the integrability of the
-  vertical distribution, whose leaves are the fibres; on vertical vectors, `T` is the second
+  skew-adjointness, $`A` vanishes at $`x` precisely when it vanishes on horizontal pairs there.
+* $`T` is symmetric on vertical vectors: $`T_U V = T_V U`. This expresses the integrability of the
+  vertical distribution, whose leaves are the fibres; on vertical vectors, $`T` is the second
   fundamental form of the fibres.
 * On basic horizontal fields (horizontal lifts of fields on the base), the Lie bracket decomposes
-  into the lifted base bracket plus `2 A_X Y`, the Levi-Civita derivative along a horizontal lift
-  decomposes into the lifted base derivative plus `A_X Y`, and the horizontal part of the
-  Levi-Civita derivative along a vertical vector `U` is `A_Y U`.
+  into the lifted base bracket plus $`2 A_X Y`, the Levi-Civita derivative along a horizontal lift
+  decomposes into the lifted base derivative plus $`A_X Y`, and the horizontal part of the
+  Levi-Civita derivative along a vertical vector $`U` is $`A_Y U`.
 
 These are the algebraic and connection inputs to O'Neill's curvature equations. For instance, they
 are used to compare the sectional curvature of a horizontal plane with that of its image in the
 base.
 
 The alternating property and the vertical-direction basic-lift formula are proved with basic
-horizontal fields, whose bracket with a vertical field is vertical by naturality of the Lie
-bracket (`ContMDiffAt.mlieBracket_mem_ker_mfderiv_of_eventually_related`) and whose squared norm
-is constant along the fibres.
+horizontal fields, whose bracket with a vertical field is vertical by naturality of the Lie bracket
+({name}`ContMDiffAt.mlieBracket_mem_ker_mfderiv_of_eventually_related`) and whose squared norm is
+constant along the fibres.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.oneillA_apply_of_eventually_mem_orthogonal_ker`,
-  `TauCeti.IsRiemannianSubmersion.oneillA_apply_of_eventually_mem_ker`,
-  `TauCeti.IsRiemannianSubmersion.oneillT_apply_of_eventually_mem_orthogonal_ker`,
-  `TauCeti.IsRiemannianSubmersion.oneillT_apply_of_eventually_mem_ker`: the tensors on horizontal
-  and vertical fields.
-* `TauCeti.IsRiemannianSubmersion.oneillA_apply_mem_ker`,
-  `TauCeti.IsRiemannianSubmersion.oneillA_apply_mem_orthogonal_ker`,
-  `TauCeti.IsRiemannianSubmersion.oneillT_apply_mem_ker`,
-  `TauCeti.IsRiemannianSubmersion.oneillT_apply_mem_orthogonal_ker`: `A_X` and `T_U` exchange
-  the horizontal and vertical spaces.
-* `TauCeti.IsRiemannianSubmersion.oneillA_self`, `TauCeti.IsRiemannianSubmersion.oneillA_antisymm`:
-  `A` is alternating on horizontal vectors.
-* `TauCeti.IsRiemannianSubmersion.starProjection_ker_mlieBracket`: `v [X, Y] = 2 A_X Y` for
-  horizontal fields `X` and `Y`.
-* `TauCeti.IsRiemannianSubmersion.oneillA_eq_zero_iff`,
-  `TauCeti.IsRiemannianSubmersion.oneillA_eq_zero_iff_horizontalLift`, and
-  `TauCeti.IsRiemannianSubmersion.oneillT_eq_zero_iff`: `A` and `T` vanish at a point precisely
-  when they vanish on horizontal (respectively vertical) pairs there.
-* `TauCeti.IsRiemannianSubmersion.oneillT_comm`: `T` is symmetric on vertical vectors.
-* `TauCeti.IsRiemannianSubmersion.mlieBracket_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift`, and
-  `TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift_of_mem_ker`: the Lie bracket
-  and Levi-Civita derivative of basic horizontal lifts (`[X', Y'] = [X, Y]^~ + 2 A_X' Y'` and
-  `∇_X' Y' = (∇_X Y)^~ + A_X' Y'`).
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillA_apply_of_eventually_mem_orthogonal_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillA_apply_of_eventually_mem_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillT_apply_of_eventually_mem_orthogonal_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillT_apply_of_eventually_mem_ker`: the tensors on
+  horizontal and vertical fields.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillA_apply_mem_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillA_apply_mem_orthogonal_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillT_apply_mem_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillT_apply_mem_orthogonal_ker`: $`A_X` and $`T_U`
+  exchange the horizontal and vertical spaces.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillA_self`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillA_antisymm`: $`A` is alternating on horizontal
+  vectors.
+* {forward}`TauCeti.IsRiemannianSubmersion.starProjection_ker_mlieBracket`: $`v [X, Y] = 2 A_X Y`
+  for horizontal fields $`X` and $`Y`.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillA_eq_zero_iff`,
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillA_eq_zero_iff_horizontalLift`, and
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillT_eq_zero_iff`: $`A` and $`T` vanish at a point
+  precisely when they vanish on horizontal (respectively vertical) pairs there.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillT_comm`: $`T` is symmetric on vertical vectors.
+* {forward}`TauCeti.IsRiemannianSubmersion.mlieBracket_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift`, and
+  {forward}`TauCeti.IsRiemannianSubmersion.leviCivitaConnection_horizontalLift_of_mem_ker`: the Lie
+  bracket and Levi-Civita derivative of basic horizontal lifts
+  ($`[X', Y'] = \widetilde{[X, Y]} + 2 A_{X'} Y'` and
+  $`\nabla_{X'} Y' = \widetilde{(\nabla_X Y)} + A_{X'} Y'`).
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, Lemmas 1, 2, and 3.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §C.
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §C.
 -/
 
 public section
@@ -123,7 +131,7 @@ private theorem mdifferentiableAt_starProjection_ker_apply
   exact ((h.contMDiff_starProjection_ker (n := ∞) (by simp)).mdifferentiableAt
     (by simp)).clm_bundle_apply hY
 
-/-- Differentiating the horizontal part of a field which is horizontal near `x`. -/
+/-- Differentiating the horizontal part of a field which is horizontal near {lean}`x`. -/
 private theorem leviCivitaConnection_starProjection_orthogonal_ker_of_eventually_mem
     {Y : Π x : M, TangentSpace I x} (hY : MDiffAt (T% Y) x)
     (hYh : ∀ᶠ y in 𝓝 x, Y y ∈ (mfderiv I J f y).kerᗮ) :
@@ -134,7 +142,7 @@ private theorem leviCivitaConnection_starProjection_orthogonal_ker_of_eventually
     (h.mdifferentiableAt_starProjection_orthogonal_ker_apply hY) hY univ_mem
     (hYh.mono fun _ hy ↦ Submodule.starProjection_eq_self_iff.mpr hy)
 
-/-- Differentiating the vertical part of a field which is horizontal near `x`. -/
+/-- Differentiating the vertical part of a field which is horizontal near {lean}`x`. -/
 private theorem leviCivitaConnection_starProjection_ker_of_eventually_mem_orthogonal
     {Y : Π x : M, TangentSpace I x} (hY : MDiffAt (T% Y) x)
     (hYh : ∀ᶠ y in 𝓝 x, Y y ∈ (mfderiv I J f y).kerᗮ) :
@@ -146,7 +154,7 @@ private theorem leviCivitaConnection_starProjection_ker_of_eventually_mem_orthog
     (hYh.mono fun _ hy ↦ (Submodule.starProjection_apply_eq_zero_iff _).mpr hy)]
   exact congrFun (CovariantDerivative.zero _) x
 
-/-- Differentiating the vertical part of a field which is vertical near `x`. -/
+/-- Differentiating the vertical part of a field which is vertical near {lean}`x`. -/
 private theorem leviCivitaConnection_starProjection_ker_of_eventually_mem
     {V : Π x : M, TangentSpace I x} (hV : MDiffAt (T% V) x)
     (hVv : ∀ᶠ y in 𝓝 x, V y ∈ (mfderiv I J f y).ker) :
@@ -157,7 +165,7 @@ private theorem leviCivitaConnection_starProjection_ker_of_eventually_mem
     (h.mdifferentiableAt_starProjection_ker_apply hV) hV univ_mem
     (hVv.mono fun _ hy ↦ Submodule.starProjection_eq_self_iff.mpr hy)
 
-/-- Differentiating the horizontal part of a field which is vertical near `x`. -/
+/-- Differentiating the horizontal part of a field which is vertical near {lean}`x`. -/
 private theorem leviCivitaConnection_starProjection_orthogonal_ker_of_eventually_mem_ker
     {V : Π x : M, TangentSpace I x} (hV : MDiffAt (T% V) x)
     (hVv : ∀ᶠ y in 𝓝 x, V y ∈ (mfderiv I J f y).ker) :
@@ -170,8 +178,9 @@ private theorem leviCivitaConnection_starProjection_orthogonal_ker_of_eventually
       (by rwa [Submodule.orthogonal_orthogonal]))]
   exact congrFun (CovariantDerivative.zero _) x
 
-/-- On a field `Y` which is horizontal near `x`, O'Neill's horizontal tensor is the vertical part
-of the Levi-Civita derivative in the horizontal direction: `A_X Y = v ∇_(hX) Y`. -/
+/-- On a field {lean}`Y` which is horizontal near {lean}`x`, O'Neill's horizontal tensor is the
+vertical part of the Levi-Civita derivative in the horizontal direction: $`A_X Y = v \nabla_{hX} Y`.
+-/
 theorem oneillA_apply_of_eventually_mem_orthogonal_ker {Y : Π x : M, TangentSpace I x}
     (hY : MDiffAt (T% Y) x) (hYh : ∀ᶠ y in 𝓝 x, Y y ∈ (mfderiv I J f y).kerᗮ)
     (v : TangentSpace I x) :
@@ -183,8 +192,9 @@ theorem oneillA_apply_of_eventually_mem_orthogonal_ker {Y : Π x : M, TangentSpa
     hYh, h.leviCivitaConnection_starProjection_ker_of_eventually_mem_orthogonal hY hYh]
   simp
 
-/-- On a field `V` which is vertical near `x`, O'Neill's horizontal tensor is the horizontal part
-of the Levi-Civita derivative in the horizontal direction: `A_X V = h ∇_(hX) V`. -/
+/-- On a field {lean}`V` which is vertical near {lean}`x`, O'Neill's horizontal tensor is the
+horizontal part of the Levi-Civita derivative in the horizontal direction:
+$`A_X V = h \nabla_{hX} V`. -/
 theorem oneillA_apply_of_eventually_mem_ker {V : Π x : M, TangentSpace I x}
     (hV : MDiffAt (T% V) x) (hVv : ∀ᶠ y in 𝓝 x, V y ∈ (mfderiv I J f y).ker)
     (v : TangentSpace I x) :
@@ -196,8 +206,9 @@ theorem oneillA_apply_of_eventually_mem_ker {V : Π x : M, TangentSpace I x}
     h.leviCivitaConnection_starProjection_orthogonal_ker_of_eventually_mem_ker hV hVv]
   simp
 
-/-- On a field `Y` which is horizontal near `x`, O'Neill's vertical tensor is the vertical part of
-the Levi-Civita derivative in the vertical direction: `T_U Y = v ∇_(vU) Y`. -/
+/-- On a field {lean}`Y` which is horizontal near {lean}`x`, O'Neill's vertical tensor is the
+vertical part of the Levi-Civita derivative in the vertical direction: $`T_U Y = v \nabla_{vU} Y`.
+-/
 theorem oneillT_apply_of_eventually_mem_orthogonal_ker {Y : Π x : M, TangentSpace I x}
     (hY : MDiffAt (T% Y) x) (hYh : ∀ᶠ y in 𝓝 x, Y y ∈ (mfderiv I J f y).kerᗮ)
     (v : TangentSpace I x) :
@@ -209,9 +220,9 @@ theorem oneillT_apply_of_eventually_mem_orthogonal_ker {Y : Π x : M, TangentSpa
     hYh, h.leviCivitaConnection_starProjection_ker_of_eventually_mem_orthogonal hY hYh]
   simp
 
-/-- On a field `V` which is vertical near `x`, O'Neill's vertical tensor is the horizontal part of
-the Levi-Civita derivative in the vertical direction: `T_U V = h ∇_(vU) V`. On vertical vectors
-this is the second fundamental form of the fibre. -/
+/-- On a field {lean}`V` which is vertical near {lean}`x`, O'Neill's vertical tensor is the
+horizontal part of the Levi-Civita derivative in the vertical direction: $`T_U V = h \nabla_{vU} V`.
+On vertical vectors this is the second fundamental form of the fibre. -/
 theorem oneillT_apply_of_eventually_mem_ker {V : Π x : M, TangentSpace I x}
     (hV : MDiffAt (T% V) x) (hVv : ∀ᶠ y in 𝓝 x, V y ∈ (mfderiv I J f y).ker)
     (v : TangentSpace I x) :
@@ -224,7 +235,7 @@ theorem oneillT_apply_of_eventually_mem_ker {V : Π x : M, TangentSpace I x}
   simp
 
 /-- A horizontal vector extends to a field which is horizontal everywhere and differentiable at
-the base point: the horizontal part of `FiberBundle.extend`. -/
+the base point: the horizontal part of {name}`FiberBundle.extend`. -/
 private theorem exists_horizontal_extension {w : TangentSpace I x}
     (hw : w ∈ (mfderiv I J f x).kerᗮ) :
     ∃ Y : Π y : M, TangentSpace I y, MDiffAt (T% Y) x ∧ Y x = w ∧
@@ -236,7 +247,7 @@ private theorem exists_horizontal_extension {w : TangentSpace I x}
     fun _ ↦ Submodule.starProjection_apply_mem _ _⟩
 
 /-- A vertical vector extends to a field which is vertical everywhere and differentiable at the
-base point: the vertical part of `FiberBundle.extend`. -/
+base point: the vertical part of {name}`FiberBundle.extend`. -/
 private theorem exists_vertical_extension {w : TangentSpace I x}
     (hw : w ∈ (mfderiv I J f x).ker) :
     ∃ V : Π y : M, TangentSpace I y, MDiffAt (T% V) x ∧ V x = w ∧
@@ -246,7 +257,7 @@ private theorem exists_vertical_extension {w : TangentSpace I x}
     by simp [Submodule.starProjection_eq_self_iff.mpr hw],
     fun _ ↦ Submodule.starProjection_apply_mem _ _⟩
 
-/-- `A_X` maps horizontal vectors to vertical vectors. -/
+/-- $`A_X` maps horizontal vectors to vertical vectors. -/
 theorem oneillA_apply_mem_ker (u : TangentSpace I x) {v : TangentSpace I x}
     (hv : v ∈ (mfderiv I J f x).kerᗮ) :
     h.oneillA x u v ∈ (mfderiv I J f x).ker := by
@@ -254,7 +265,7 @@ theorem oneillA_apply_mem_ker (u : TangentSpace I x) {v : TangentSpace I x}
   rw [h.oneillA_apply_of_eventually_mem_orthogonal_ker hYd (.of_forall hYh)]
   exact Submodule.starProjection_apply_mem _ _
 
-/-- `A_X` maps vertical vectors to horizontal vectors. -/
+/-- $`A_X` maps vertical vectors to horizontal vectors. -/
 theorem oneillA_apply_mem_orthogonal_ker (u : TangentSpace I x) {v : TangentSpace I x}
     (hv : v ∈ (mfderiv I J f x).ker) :
     h.oneillA x u v ∈ (mfderiv I J f x).kerᗮ := by
@@ -262,7 +273,7 @@ theorem oneillA_apply_mem_orthogonal_ker (u : TangentSpace I x) {v : TangentSpac
   rw [h.oneillA_apply_of_eventually_mem_ker hVd (.of_forall hVv)]
   exact Submodule.starProjection_apply_mem _ _
 
-/-- `T_U` maps horizontal vectors to vertical vectors. -/
+/-- $`T_U` maps horizontal vectors to vertical vectors. -/
 theorem oneillT_apply_mem_ker (u : TangentSpace I x) {v : TangentSpace I x}
     (hv : v ∈ (mfderiv I J f x).kerᗮ) :
     h.oneillT x u v ∈ (mfderiv I J f x).ker := by
@@ -270,7 +281,7 @@ theorem oneillT_apply_mem_ker (u : TangentSpace I x) {v : TangentSpace I x}
   rw [h.oneillT_apply_of_eventually_mem_orthogonal_ker hYd (.of_forall hYh)]
   exact Submodule.starProjection_apply_mem _ _
 
-/-- `T_U` maps vertical vectors to horizontal vectors. -/
+/-- $`T_U` maps vertical vectors to horizontal vectors. -/
 theorem oneillT_apply_mem_orthogonal_ker (u : TangentSpace I x) {v : TangentSpace I x}
     (hv : v ∈ (mfderiv I J f x).ker) :
     h.oneillT x u v ∈ (mfderiv I J f x).kerᗮ := by
@@ -286,10 +297,10 @@ section Symmetry
 
 variable {x : M}
 
-/-- The Levi-Civita derivative of a basic horizontal field `X`, the horizontal lift of a field `B`
-on the base, along itself has no vertical part. The two inputs are that `[X, V]` is vertical for
-every vertical field `V`, and that `|X|²` is pulled back from the base, so it is constant along the
-fibres. -/
+/-- The Levi-Civita derivative of a basic horizontal field $`X`, the horizontal lift of a field
+{lean}`B` on the base, along itself has no vertical part. The two inputs are that $`[X, V]` is
+vertical for every vertical field $`V`, and that $`|X|^2` is pulled back from the base, so it is
+constant along the fibres. -/
 private theorem inner_leviCivitaConnection_horizontalLift_self {B : Π y : N, TangentSpace J y}
     (hB : CMDiffAt 1 (T% B) (f x)) {w : TangentSpace I x} (hw : w ∈ (mfderiv I J f x).ker) :
     ⟪CovariantDerivative.leviCivitaConnection I M (fun y ↦ h.horizontalLift y (B (f y))) x
@@ -332,7 +343,7 @@ private theorem inner_leviCivitaConnection_horizontalLift_self {B : Π y : N, Ta
   rw [← hXx]
   linarith
 
-/-- **O'Neill's tensor `A` vanishes on the diagonal of the horizontal space.** -/
+/-- *O'Neill's tensor $`A` vanishes on the diagonal of the horizontal space.* -/
 @[simp]
 theorem oneillA_self {u : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ) :
     h.oneillA x u u = 0 := by
@@ -353,7 +364,7 @@ theorem oneillA_self {u : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ
   rw [real_inner_comm]
   exact h.inner_leviCivitaConnection_horizontalLift_self hB hw
 
-/-- **O'Neill's tensor `A` is alternating on horizontal vectors.** -/
+/-- *O'Neill's tensor $`A` is alternating on horizontal vectors.* -/
 theorem oneillA_antisymm {u v : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ)
     (hv : v ∈ (mfderiv I J f x).kerᗮ) :
     h.oneillA x u v = -h.oneillA x v u := by
@@ -362,8 +373,8 @@ theorem oneillA_antisymm {u v : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).
     zero_add, add_zero] at huv
   exact eq_neg_of_add_eq_zero_right huv
 
-/-- **Integrability tensor.** For vector fields `X` and `Y` which are horizontal near `x`, the
-vertical part of their bracket is `v [X, Y] = 2 A_X Y`. -/
+/-- *Integrability tensor.* For vector fields {lean}`X` and {lean}`Y` which are horizontal near
+{lean}`x`, the vertical part of their bracket is $`v [X, Y] = 2 A_X Y`. -/
 theorem starProjection_ker_mlieBracket {X Y : Π x : M, TangentSpace I x}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
     (hXh : ∀ᶠ y in 𝓝 x, X y ∈ (mfderiv I J f y).kerᗮ)
@@ -379,7 +390,7 @@ theorem starProjection_ker_mlieBracket {X Y : Π x : M, TangentSpace I x}
   rw [← hT, map_sub, ← hXY, ← hYX,
     h.oneillA_antisymm hYh.self_of_nhds hXh.self_of_nhds, sub_neg_eq_add, two_smul]
 
-/-- **O'Neill's tensor `T` is symmetric on vertical vectors.** This expresses the integrability
+/-- *O'Neill's tensor $`T` is symmetric on vertical vectors.* This expresses the integrability
 of the vertical distribution. -/
 theorem oneillT_comm {u w : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).ker)
     (hw : w ∈ (mfderiv I J f x).ker) :
@@ -401,9 +412,9 @@ theorem oneillT_comm {u w : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).ker)
   rw [← hT, map_sub, sub_eq_zero, ← hUW, ← hWU, hUx, hWx] at hbr
   exact hbr
 
-/-- O'Neill's horizontal tensor `A` vanishes at `x` if and only if it vanishes on every pair of
-horizontal vectors at `x`. Skew-adjointness controls vertical second arguments from horizontal
-ones, and the first argument factors through its horizontal projection. -/
+/-- O'Neill's horizontal tensor $`A` vanishes at {lean}`x` if and only if it vanishes on every pair
+of horizontal vectors at {lean}`x`. Skew-adjointness controls vertical second arguments from
+horizontal ones, and the first argument factors through its horizontal projection. -/
 theorem oneillA_eq_zero_iff :
     h.oneillA x = 0 ↔
       ∀ u v : TangentSpace I x, u ∈ (mfderiv I J f x).kerᗮ →
@@ -423,8 +434,8 @@ theorem oneillA_eq_zero_iff :
   rw [h.inner_oneillA, h0 p (h.oneillA x p q) (Submodule.starProjection_apply_mem _ _) hpq,
     inner_zero_right, neg_zero]
 
-/-- O'Neill's horizontal tensor `A` vanishes at `x` if and only if it vanishes on every pair of
-horizontal lifts at `x`. -/
+/-- O'Neill's horizontal tensor $`A` vanishes at {lean}`x` if and only if it vanishes on every pair
+of horizontal lifts at {lean}`x`. -/
 theorem oneillA_eq_zero_iff_horizontalLift :
     h.oneillA x = 0 ↔
       ∀ u v : TangentSpace J (f x),
@@ -435,9 +446,9 @@ theorem oneillA_eq_zero_iff_horizontalLift :
   rw [← h.horizontalLift_mfderiv_of_mem x hu, ← h.horizontalLift_mfderiv_of_mem x hv]
   exact h0 _ _
 
-/-- O'Neill's vertical tensor `T` vanishes at `x` if and only if it vanishes on every pair of
-vertical vectors at `x`. Skew-adjointness controls horizontal second arguments from vertical ones,
-and the first argument factors through its vertical projection. -/
+/-- O'Neill's vertical tensor $`T` vanishes at {lean}`x` if and only if it vanishes on every pair of
+vertical vectors at {lean}`x`. Skew-adjointness controls horizontal second arguments from vertical
+ones, and the first argument factors through its vertical projection. -/
 theorem oneillT_eq_zero_iff :
     h.oneillT x = 0 ↔
       ∀ u v : TangentSpace I x, u ∈ (mfderiv I J f x).ker →
@@ -457,7 +468,8 @@ theorem oneillT_eq_zero_iff :
   rw [h.inner_oneillT, h0 p (h.oneillT x p q) (Submodule.starProjection_apply_mem _ _) hpq,
     inner_zero_right, neg_zero]
 
-/-- When the vertical kernel at `x` is trivial, O'Neill's horizontal tensor vanishes at `x`. -/
+/-- When the vertical kernel at {lean}`x` is trivial, O'Neill's horizontal tensor vanishes at
+{lean}`x`. -/
 theorem oneillA_eq_zero_of_ker_eq_bot (hker : (mfderiv I J f x).ker = ⊥) :
     h.oneillA x = 0 := by
   rw [h.oneillA_eq_zero_iff]
@@ -474,7 +486,7 @@ section BasicLift
 variable {x : M}
 
 /-- The Lie bracket of two basic horizontal lifts decomposes into the horizontal lift of the base
-bracket plus `2 A_X Y` vertically. -/
+bracket plus $`2 A_X Y` vertically. -/
 theorem mlieBracket_horizontalLift {X Y : Π y : N, TangentSpace J y}
     (hX : CMDiffAt 1 (T% X) (f x)) (hY : CMDiffAt 1 (T% Y) (f x)) :
     mlieBracket I (fun y ↦ h.horizontalLift y (X (f y)))
@@ -492,9 +504,9 @@ theorem mlieBracket_horizontalLift {X Y : Π y : N, TangentSpace J y}
       (.of_forall fun y ↦ h.horizontalLift_mem_orthogonal_ker y _)
       (.of_forall fun y ↦ h.horizontalLift_mem_orthogonal_ker y _)]
 
-/-- **O'Neill's connection equation on basic horizontal lifts.** Along a horizontally lifted
+/-- *O'Neill's connection equation on basic horizontal lifts.* Along a horizontally lifted
 vector, the Levi-Civita derivative of a basic horizontal lift decomposes into the lifted base
-Levi-Civita derivative plus O'Neill's `A` tensor vertically. -/
+Levi-Civita derivative plus O'Neill's $`A` tensor vertically. -/
 theorem leviCivitaConnection_horizontalLift {Y : Π y : N, TangentSpace J y}
     (hY : CMDiffAt 1 (T% Y) (f x)) (v : TangentSpace J (f x)) :
     CovariantDerivative.leviCivitaConnection I M
@@ -514,8 +526,8 @@ theorem leviCivitaConnection_horizontalLift {Y : Π y : N, TangentSpace J y}
       (CovariantDerivative.isLeviCivitaConnection_leviCivitaConnection J) hY v,
     ← hA]
 
-/-- **O'Neill's Lemma 3.** The horizontal part of the Levi-Civita derivative of a basic horizontal
-lift `Y` in a vertical direction `u` equals `A_Y u`. -/
+/-- *O'Neill's Lemma 3.* The horizontal part of the Levi-Civita derivative of a basic horizontal
+lift {lean}`Y` in a vertical direction {lean}`u` equals $`A_Y u`. -/
 theorem starProjection_orthogonal_ker_leviCivitaConnection_horizontalLift_of_mem_ker
     {Y : Π y : N, TangentSpace J y} (hY : CMDiffAt 1 (T% Y) (f x))
     {u : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).ker) :
@@ -541,8 +553,8 @@ theorem starProjection_orthogonal_ker_leviCivitaConnection_horizontalLift_of_mem
   rw [← hT, map_sub, sub_eq_zero] at hbr
   exact hbr.symm.trans hA.symm
 
-/-- Along a vertical vector `u`, the Levi-Civita derivative of a basic horizontal lift `Y`
-decomposes into `A_Y u` horizontally plus `T_u Y` vertically. -/
+/-- Along a vertical vector {lean}`u`, the Levi-Civita derivative of a basic horizontal lift
+{lean}`Y` decomposes into $`A_Y u` horizontally plus $`T_u Y` vertically. -/
 theorem leviCivitaConnection_horizontalLift_of_mem_ker
     {Y : Π y : N, TangentSpace J y} (hY : CMDiffAt 1 (T% Y) (f x))
     {u : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).ker) :
@@ -560,8 +572,9 @@ theorem leviCivitaConnection_horizontalLift_of_mem_ker
     add_comm,
     h.starProjection_orthogonal_ker_leviCivitaConnection_horizontalLift_of_mem_ker hY hu, ← hT]
 
-/-- The horizontal part of the Levi-Civita derivative of a basic horizontal lift `Y` along an
-arbitrary tangent vector `w` is the lifted base derivative along `df_x w` plus `A_Y (v w)`. -/
+/-- The horizontal part of the Levi-Civita derivative of a basic horizontal lift {lean}`Y` along an
+arbitrary tangent vector {lean}`w` is the lifted base derivative along $`df_x w` plus $`A_Y (v w)`.
+-/
 theorem starProjection_orthogonal_ker_leviCivitaConnection_horizontalLift
     {Y : Π y : N, TangentSpace J y} (hY : CMDiffAt 1 (T% Y) (f x))
     (w : TangentSpace I x) :
@@ -581,9 +594,9 @@ theorem starProjection_orthogonal_ker_leviCivitaConnection_horizontalLift
       (CovariantDerivative.isLeviCivitaConnection_leviCivitaConnection J) hY,
     add_comm]
 
-/-- Along an arbitrary tangent vector `w`, the Levi-Civita derivative of a basic horizontal lift
-`Y` decomposes into its lifted base derivative, horizontal-horizontal `A`, horizontal-vertical `A`,
-and vertical-horizontal `T` components. -/
+/-- Along an arbitrary tangent vector {lean}`w`, the Levi-Civita derivative of a basic horizontal
+lift {lean}`Y` decomposes into its lifted base derivative, horizontal-horizontal $`A`,
+horizontal-vertical $`A`, and vertical-horizontal $`T` components. -/
 theorem leviCivitaConnection_horizontalLift_apply
     {Y : Π y : N, TangentSpace J y} (hY : CMDiffAt 1 (T% Y) (f x))
     (w : TangentSpace I x) :

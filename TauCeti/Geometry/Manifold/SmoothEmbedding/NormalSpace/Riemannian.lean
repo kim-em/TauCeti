@@ -10,26 +10,30 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Topology.VectorBundle.Riemannian
 public import TauCeti.Geometry.Manifold.Riemannian.Immersion.Normal.Bundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal representatives of normal classes
 
 For a smooth embedding into a manifold whose tangent spaces carry a Riemannian metric, every
-intrinsic normal class has a unique representative orthogonal to the tangent space of the
-embedded submanifold. This identifies the intrinsic normal space with the orthogonal complement
-of the embedded tangent space, as the complement representatives
-(`TauCeti.SmoothEmbedding.complementRepresentative`) of the orthogonal complement. Together with the
-differential it splits the ambient tangent space orthogonally as `T_x M × (N_f)_x ≃ T_(f x) N`,
-`(v, ν) ↦ df_x v + r(ν)` (`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`).
+intrinsic normal class has a unique representative orthogonal to the tangent space of the embedded
+submanifold. This identifies the intrinsic normal space with the orthogonal complement of the
+embedded tangent space, as the complement representatives
+({name}`TauCeti.SmoothEmbedding.complementRepresentative`) of the orthogonal complement. Together
+with the differential it splits the ambient tangent space orthogonally as
+$`T_x M \times (N_f)_x \simeq T_{f x} N`, $`(v, \nu) \mapsto df_x v + r(\nu)`
+({forward}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`).
 
 The metric also induces a quotient norm on each normal space
-(`TauCeti.SmoothEmbedding.normalSpaceNormedAddCommGroup`), whose topology is the quotient topology.
-It is not an instance, since it depends on the metric; it serves to differentiate functions on a
-normal space.
+({forward}`TauCeti.SmoothEmbedding.normalSpaceNormedAddCommGroup`), whose topology is the quotient
+topology. It is not an instance, since it depends on the metric; it serves to differentiate
+functions on a normal space.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public section
@@ -154,16 +158,16 @@ theorem inner_normalRepresentative_mfderiv
     ((f.isImmersion.mem_tangentRange_iff x hn _).2 ⟨w, rfl⟩)
     (f.normalRepresentative_mem_orthogonal x hn v)
 
-/-- **The orthogonal splitting of the ambient tangent space along an embedding**: the isomorphism
-`T_x M × (N_f)_x ≃ T_(f x) N`, `(v, ν) ↦ df_x v + r(ν)`, where `r(ν)` is the representative of the
-normal class `ν` orthogonal to the tangent range `df_x(T_x M)`. -/
+/-- *The orthogonal splitting of the ambient tangent space along an embedding*: the isomorphism
+$`T_x M \times (N_f)_x \simeq T_{f x} N`, $`(v, \nu) \mapsto df_x v + r(\nu)`, where $`r(\nu)` is
+the representative of the normal class $`\nu` orthogonal to the tangent range $`df_x(T_x M)`. -/
 def tangentProdNormalEquiv (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (x : M) :
     (TangentSpace I x × f.isImmersion.NormalSpace x hn) ≃L[ℝ] TangentSpace J (f x) :=
   ((f.isImmersion.tangentSpaceEquivTangentRange x hn).prodCongr
     (f.normalSpaceOrthogonalComplementEquiv x hn)).trans
     (Submodule.prodEquivOfIsTopCompl _ _ (isTopCompl_tangentRange_orthogonal f x hn))
 
-/-- The orthogonal splitting takes `(v, ν)` to `df_x v + r(ν)`. -/
+/-- The orthogonal splitting takes $`(v, \nu)` to $`df_x v + r(\nu)`. -/
 @[simp]
 theorem tangentProdNormalEquiv_apply (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (x : M)
     (p : TangentSpace I x × f.isImmersion.NormalSpace x hn) :
@@ -181,7 +185,7 @@ theorem snd_tangentProdNormalEquiv_symm_apply (f : SmoothEmbedding I J n M N) (h
   simp
 
 /-- The differential of the tangent component of the inverse splitting of an ambient tangent
-vector `w` is `w` minus the orthogonal representative of its normal class. -/
+vector {lean}`w` is {lean}`w` minus the orthogonal representative of its normal class. -/
 @[simp]
 theorem mfderiv_fst_tangentProdNormalEquiv_symm_apply (f : SmoothEmbedding I J n M N)
     (hn : n ≠ 0) (x : M) (w : TangentSpace J (f x)) :
@@ -192,7 +196,7 @@ theorem mfderiv_fst_tangentProdNormalEquiv_symm_apply (f : SmoothEmbedding I J n
 
 omit [FiniteDimensional ℝ V] in
 /-- The orthogonal complement of the tangent range of an embedding is its normal space
-`TauCeti.orthogonalNormalSpace` as an immersion. -/
+{name}`TauCeti.orthogonalNormalSpace` as an immersion. -/
 theorem orthogonal_tangentRange_eq_orthogonalNormalSpace (f : SmoothEmbedding I J n M N) (x : M)
     (hn : n ≠ 0) : (f.isImmersion.tangentRange x hn)ᗮ = orthogonalNormalSpace I J f x := by
   rw [orthogonalNormalSpace_def]
@@ -214,7 +218,7 @@ theorem normalClass_ne_zero_of_orthogonal (f : SmoothEmbedding I J n M N) (x : M
   exact fun h ↦ hv (Submodule.disjoint_def.mp (Submodule.orthogonal_disjoint _) v h hmem)
 
 /-- The orthogonal representative of the normal class of an ambient vector is its orthogonal
-projection onto the normal space `TauCeti.orthogonalNormalSpace`. -/
+projection onto the normal space {name}`TauCeti.orthogonalNormalSpace`. -/
 theorem normalRepresentative_normalClass_eq_starProjection_orthogonalNormalSpace
     (f : SmoothEmbedding I J n M N) (x : M) (hn : n ≠ 0) (v : TangentSpace J (f x)) :
     f.normalRepresentative x hn (f.isImmersion.normalClass x hn v) =
@@ -223,16 +227,20 @@ theorem normalRepresentative_normalClass_eq_starProjection_orthogonalNormalSpace
 
 section QuotientComparison
 
-/-! The target `T_{f x} N ⧸ LinearMap.range (mfderiv I J f x).toLinearMap` of
-`TauCeti.orthogonalNormalSpaceEquivQuotient` is the normal space `f.isImmersion.NormalSpace x hn`
-of an embedding by definition: `NormalSpace` is the quotient by `tangentRange`, and `tangentRange`
-is the range of the differential, both exposed definitions. The statements below use this
-definitional equality to pass between the two types, and the proofs then rewrite `normalClass` to
-the quotient map by `Manifold.IsImmersion.normalClass_def`. -/
+/-! The target $`T_{f(x)} N \big/ \operatorname{range}(\operatorname{mfderiv}(I, J, f, x))` of
+{name}`TauCeti.orthogonalNormalSpaceEquivQuotient` is the normal space
+{name}`Manifold.IsImmersion.NormalSpace` at $`x` of the immersion underlying an embedding $`f`, by
+definition: {name}`NormalSpace` is the quotient by
+{name (full := Manifold.IsImmersion.tangentRange)}`tangentRange`, and
+{name (full := Manifold.IsImmersion.tangentRange)}`tangentRange` is the range of the differential,
+both exposed definitions. The statements below use this definitional equality to pass between the
+two types, and the proofs then rewrite
+{name (full := Manifold.IsImmersion.normalClass)}`normalClass` to the quotient map by
+{name}`Manifold.IsImmersion.normalClass_def`. -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The quotient comparison `TauCeti.orthogonalNormalSpaceEquivQuotient` takes a normal vector to
-its normal class. -/
+/-- The quotient comparison {name}`TauCeti.orthogonalNormalSpaceEquivQuotient` takes a normal vector
+to its normal class. -/
 theorem orthogonalNormalSpaceEquivQuotient_eq_normalClass (f : SmoothEmbedding I J n M N)
     (x : M) (hn : n ≠ 0)
     [(LinearMap.range (mfderiv I J (f : M → N) x).toLinearMap).HasOrthogonalProjection]
@@ -243,8 +251,8 @@ theorem orthogonalNormalSpaceEquivQuotient_eq_normalClass (f : SmoothEmbedding I
   -- `(f.isImmersion.tangentRange x hn).mkQ w` is `Submodule.Quotient.mk w` by definition.
   exact orthogonalNormalSpaceEquivQuotient_apply (I := I) (f : M → N) x w
 
-/-- The inverse quotient comparison `TauCeti.orthogonalNormalSpaceEquivQuotient` takes a normal
-class to its normal representative. -/
+/-- The inverse quotient comparison {name}`TauCeti.orthogonalNormalSpaceEquivQuotient` takes a
+normal class to its normal representative. -/
 @[simp]
 theorem coe_orthogonalNormalSpaceEquivQuotient_symm (f : SmoothEmbedding I J n M N)
     (x : M) (hn : n ≠ 0) (v : f.isImmersion.NormalSpace x hn) :
@@ -259,10 +267,10 @@ theorem coe_orthogonalNormalSpaceEquivQuotient_symm (f : SmoothEmbedding I J n M
 end QuotientComparison
 
 omit [FiniteDimensional ℝ V] in
-/-- The quotient norm on the normal space at `x`, induced by the Riemannian norm of the ambient
-tangent space. Its topology is by definition the quotient topology of the normal space, and its
-group structure that of the normal space. It is not an instance, since it depends on the
-metric. -/
+/-- The quotient norm on the normal space at {lean}`x`, induced by the Riemannian norm of the
+ambient tangent space. Its topology is by definition the quotient topology of the normal space, and
+its group structure that of the normal space. It is not an instance, since it depends on the metric.
+-/
 abbrev normalSpaceNormedAddCommGroup (f : SmoothEmbedding I J n M N) (x : M) (hn : n ≠ 0) :
     NormedAddCommGroup (f.isImmersion.NormalSpace x hn) :=
   haveI : IsClosed (f.isImmersion.tangentRange x hn : Set (TangentSpace J (f x))) :=
@@ -276,8 +284,8 @@ abbrev normalSpaceNormedAddCommGroup (f : SmoothEmbedding I J n M N) (x : M) (hn
     toUniformSpace := { Q.toUniformSpace with toTopologicalSpace := inferInstance } }
 
 omit [FiniteDimensional ℝ V] in
-/-- The normed space structure of the quotient norm `normalSpaceNormedAddCommGroup` on the normal
-space at `x`. -/
+/-- The normed space structure of the quotient norm {name}`normalSpaceNormedAddCommGroup` on the
+normal space at {lean}`x`. -/
 abbrev normalSpaceNormedSpace (f : SmoothEmbedding I J n M N) (x : M) (hn : n ≠ 0) :
     letI := f.normalSpaceNormedAddCommGroup x hn
     NormedSpace ℝ (f.isImmersion.NormalSpace x hn) :=

@@ -14,84 +14,92 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.ModelTransport.Interior
 import TauCeti.Topology.Homotopy.Homotopic.Rel
 import TauCeti.Topology.MetricSpace.ContinuousRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Whitney approximation for maps into manifolds
 
-A continuous map `f : N → M` between manifolds is homotopic to a smooth map. More precisely, if
-`f` is already `C^n` on a neighbourhood of a closed set `S`, then it is homotopic relative to `S`
-to a `C^n` map (`TauCeti.SmoothEmbedding.exists_contMDiff_homotopicRel`). This is the Whitney
-approximation theorem for maps into manifolds, J. M. Lee, *Introduction to Smooth Manifolds*,
-Theorem 6.26, here for a target `M` with a smooth embedding into a finite-dimensional real normed
-space `V`. Consequently homotopic `C^n` maps are joined by a `C^n` homotopy
-(`TauCeti.SmoothEmbedding.exists_contMDiff_homotopy`, Lee, Theorem 6.29), as needed to compare
-integrals of closed forms along homotopic maps.
+A continuous map $`f : N \to M` between manifolds is homotopic to a smooth map. More precisely, if
+$`f` is already $`C^n` on a neighbourhood of a closed set $`S`, then it is homotopic relative to
+$`S` to a $`C^n` map ({forward}`TauCeti.SmoothEmbedding.exists_contMDiff_homotopicRel`). This is the
+Whitney approximation theorem for maps into manifolds, J. M. Lee, _Introduction to Smooth
+Manifolds_, Theorem 6.26, here for a target $`M` with a smooth embedding into a finite-dimensional
+real normed space $`V`. Consequently homotopic $`C^n` maps are joined by a $`C^n` homotopy
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiff_homotopy`, Lee, Theorem 6.29), as needed to
+compare integrals of closed forms along homotopic maps.
 
-The homotopy can be kept close to `f`: for any neighbourhood `D` of the diagonal of `M`, it can be
-chosen so that `(F (t, x), f x) ∈ D` at every time `t` and every point `x`
-(`TauCeti.SmoothEmbedding.exists_contMDiff_homotopyRel`). Without such control the output is only
-determined up to homotopy: on the circle, the identity and the antipodal map are homotopic, but
-every homotopy between them moves some point a long way at some time. Constructions that cut a
+The homotopy can be kept close to $`f`: for any neighbourhood $`D` of the diagonal of $`M`, it can
+be chosen so that $`(F (t, x), f x) \in D` at every time $`t` and every point $`x`
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiff_homotopyRel`). Without such control the output
+is only determined up to homotopy: on the circle, the identity and the antipodal map are homotopic,
+but every homotopy between them moves some point a long way at some time. Constructions that cut a
 target into pieces, such as smoothing maps into a non-compact manifold through a compact
 neighbourhood of their image, need the homotopy to stay where the original map is.
 
-No embedding is needed among the hypotheses when the image of `f` has compact closure in a
-Hausdorff target `M` without boundary points, for instance when the source `N` is compact
-(`ContinuousMap.exists_contMDiff_homotopyRel_of_isCompact_closure_range`). Such an image lies in
-an open submanifold of `M` with a smooth embedding into a Euclidean space
-(`IsCompact.exists_opens_nonempty_smoothEmbedding_euclidean`), and the embedded case applies there.
-The model of `M` may have boundary, as long as `M` has no boundary points: charted in the model
-vector space (`TauCeti.BoundarylessModel.interiorDiffeomorph`), `M` has a boundaryless model.
-In particular this holds for every map into a compact manifold without boundary points
-(`ContinuousMap.exists_contMDiff_homotopyRel`). Continuous maps from a compact manifold, such as
-the singular manifolds representing homology classes, can therefore be replaced by homotopic
+No embedding is needed among the hypotheses when the image of $`f` has compact closure in a
+Hausdorff target $`M` without boundary points, for instance when the source $`N` is compact
+({forward}`ContinuousMap.exists_contMDiff_homotopyRel_of_isCompact_closure_range`). Such an image
+lies in an open submanifold of $`M` with a smooth embedding into a Euclidean space
+({name}`IsCompact.exists_opens_nonempty_smoothEmbedding_euclidean`), and the embedded case applies
+there. The model of $`M` may have boundary, as long as $`M` has no boundary points: charted in the
+model vector space ({name}`TauCeti.BoundarylessModel.interiorDiffeomorph`), $`M` has a boundaryless
+model. In particular this holds for every map into a compact manifold without boundary points
+({forward}`ContinuousMap.exists_contMDiff_homotopyRel`). Continuous maps from a compact manifold,
+such as the singular manifolds representing homology classes, can therefore be replaced by homotopic
 smooth ones in an arbitrary target without boundary points.
 
-The proof follows Lee. The intrinsic normal bundle of a smooth embedding `e` is diffeomorphic to
-an open neighbourhood `W` of its image
-(`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`), so projecting to the base
-gives a smooth retraction `r` of `W` onto the embedded manifold
-(`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction`). The pairs `(x, v)` with `v ∈ W` and
-`(r v, f x)` in the interior of `D` form an open set containing the graph of `e ∘ f`, so a
-positive continuous radius `ε` around that graph stays in it
-(`IsOpen.exists_continuous_pos_forall_dist_lt`). Mathlib's relative approximation theorem for
-vector-valued maps (`Continuous.exists_contMDiff_approx_and_eqOn`) gives a `C^n` map `G : N → V`
-equal to `e ∘ f` on `S` and `ε`-close to it, so that every segment from `e (f x)` to `G x` lies in
-that open set. Then `r ∘ G` is `C^n`, and `(t, x) ↦ r (e (f x) + t (G x - e (f x)))` is a homotopy
-from `f` to `r ∘ G` which is constant on `S` and stays in `D`.
+The proof follows Lee. The intrinsic normal bundle of a smooth embedding $`e` is diffeomorphic to an
+open neighbourhood $`W` of its image
+({name}`TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`), so projecting to the base
+gives a smooth retraction $`r` of $`W` onto the embedded manifold
+({name}`TauCeti.SmoothEmbedding.exists_contMDiffOn_retraction`). The pairs $`(x, v)` with $`v \in W`
+and $`(r(v), f(x))` in the interior of $`D` form an open set containing the graph of $`e \circ f`,
+so a positive continuous radius $`\varepsilon` around that graph stays in it
+({name}`IsOpen.exists_continuous_pos_forall_dist_lt`). Mathlib's relative approximation theorem for
+vector-valued maps ({name}`Continuous.exists_contMDiff_approx_and_eqOn`) gives a $`C^n` map
+$`G : N \to V` equal to $`e \circ f` on $`S` and $`\varepsilon`-close to it, so that every segment
+from $`e(f(x))` to $`G(x)` lies in that open set. Then $`r \circ G` is $`C^n`, and
+$`(t, x) \mapsto r(e(f(x)) + t (G(x) - e(f(x))))` is a homotopy from $`f` to $`r \circ G` which is
+constant on $`S` and stays in $`D`.
 
-The source `N` may have boundary or corners; it is Hausdorff and σ-compact, so that it has
-smooth partitions of unity. The target `M` has no boundary points: the embedded theorems in
-`TauCeti.SmoothEmbedding` assume that its model is boundaryless (`[J.Boundaryless]`), the
-theorems in `ContinuousMap` and `Path` only `[BoundarylessManifold J M]`.
+The source $`N` may have boundary or corners; it is Hausdorff and σ-compact, so that it has smooth
+partitions of unity. The target $`M` has no boundary points: the embedded theorems in
+{name}`TauCeti.SmoothEmbedding` assume that its model is boundaryless
+({name}`ModelWithCorners.Boundaryless` for $`J`), the theorems in {name}`ContinuousMap` and
+{name}`Path` only {name}`BoundarylessManifold` for $`J` and $`M`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_contMDiff_homotopyRel`: relative Whitney approximation into a
-  manifold with a boundaryless model and a smooth embedding into a finite-dimensional normed space,
-  by a homotopy that stays in a prescribed neighbourhood of the diagonal.
-* `TauCeti.SmoothEmbedding.exists_contMDiff_homotopicRel`: the same without control of the
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiff_homotopyRel`: relative Whitney approximation
+  into a manifold with a boundaryless model and a smooth embedding into a finite-dimensional normed
+  space, by a homotopy that stays in a prescribed neighbourhood of the diagonal.
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiff_homotopicRel`: the same without control of the
   homotopy.
-* `TauCeti.SmoothEmbedding.exists_contMDiff_homotopy`: homotopic `C^n` maps into such a manifold
-  are `C^n` homotopic.
-* `ContinuousMap.exists_contMDiff_homotopyRel_of_isCompact_closure_range`,
-  `ContinuousMap.exists_contMDiff_homotopicRel_of_isCompact_closure_range`,
-  `ContinuousMap.exists_contMDiff_homotopic_of_isCompact_closure_range`,
-  `ContinuousMap.Homotopy.exists_contMDiff_homotopy_of_isCompact_closure_range`: the same for maps
-  and homotopies whose image has compact closure in a Hausdorff target without boundary points,
-  whose model may have boundary.
-* `ContinuousMap.exists_contMDiff_homotopyRel`, `ContinuousMap.exists_contMDiff_homotopicRel`,
-  `ContinuousMap.exists_contMDiff_homotopic`, `ContinuousMap.Homotopic.exists_contMDiff_homotopy`:
-  the same for a compact Hausdorff target without boundary points.
-* `ContinuousMap.Homotopic.exists_contMDiff_homotopy_Icc`: homotopic `C^n` maps from a compact
-  manifold into a Hausdorff target without boundary points are joined by a `C^n` homotopy
-  parametrized by `[0, 1]`.
-* `Path.exists_homotopic_contMDiff_extend`: every path in a Hausdorff manifold without boundary
-  points is homotopic, relative to its endpoints, to a path whose extension to `ℝ` is `C^n`.
+* {forward}`TauCeti.SmoothEmbedding.exists_contMDiff_homotopy`: homotopic $`C^n` maps into such a
+  manifold are $`C^n` homotopic.
+* {forward}`ContinuousMap.exists_contMDiff_homotopyRel_of_isCompact_closure_range`,
+  {forward}`ContinuousMap.exists_contMDiff_homotopicRel_of_isCompact_closure_range`,
+  {forward}`ContinuousMap.exists_contMDiff_homotopic_of_isCompact_closure_range`,
+  {forward}`ContinuousMap.Homotopy.exists_contMDiff_homotopy_of_isCompact_closure_range`: the same
+  for maps and homotopies whose image has compact closure in a Hausdorff target without boundary
+  points, whose model may have boundary.
+* {forward}`ContinuousMap.exists_contMDiff_homotopyRel`,
+  {forward}`ContinuousMap.exists_contMDiff_homotopicRel`,
+  {forward}`ContinuousMap.exists_contMDiff_homotopic`,
+  {forward}`ContinuousMap.Homotopic.exists_contMDiff_homotopy`: the same for a compact Hausdorff
+  target without boundary points.
+* {forward}`ContinuousMap.Homotopic.exists_contMDiff_homotopy_Icc`: homotopic $`C^n` maps from a
+  compact manifold into a Hausdorff target without boundary points are joined by a $`C^n` homotopy
+  parametrized by $`[0, 1]`.
+* {forward}`Path.exists_homotopic_contMDiff_extend`: every path in a Hausdorff manifold without
+  boundary points is homotopic, relative to its endpoints, to a path whose extension to
+  $`\mathbb{R}` is $`C^n`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013,
   Theorems 6.21, 6.24, 6.26 and 6.29.
 -/
 
@@ -115,12 +123,12 @@ variable {E F V H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [SigmaCompactSpace N] [T2Space N]
   [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
 
-/-- **Relative Whitney approximation into an embedded manifold, near the original map.** Let `M` be
-a manifold with a boundaryless model and a smooth embedding `e` into a finite-dimensional real
-normed space, let `f : N → M` be continuous and `C^n` on a neighbourhood `U` of a closed set `S`,
-and let `D` be a neighbourhood of the diagonal of `M`. Then `f` is homotopic relative to `S` to a
-`C^n` map `g` by a homotopy `F` that stays `D`-close to `f`: `(F (t, x), f x) ∈ D` for every time
-`t` and every `x`. -/
+/-- *Relative Whitney approximation into an embedded manifold, near the original map.* Let {lean}`M`
+be a manifold with a boundaryless model and a smooth embedding {lean}`e` into a finite-dimensional
+real normed space, let $`f : N \to M` be continuous and $`C^n` on a neighbourhood {lean}`U` of a
+closed set {lean}`S`, and let {lean}`D` be a neighbourhood of the diagonal of {lean}`M`. Then
+{lean}`f` is homotopic relative to {lean}`S` to a $`C^n` map $`g` by a homotopy {lean}`F` that stays
+{lean}`D`-close to {lean}`f`: $`(F (t, x), f x) \in D` for every time $`t` and every $`x`. -/
 theorem exists_contMDiff_homotopyRel (e : SmoothEmbedding J 𝓘(ℝ, V) ∞ M V) (n : ℕ∞)
     (f : C(N, M)) {S U : Set N} (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S)
     (hfU : ContMDiffOn I J n f U) {D : Set (M × M)} (hD : D ∈ 𝓝ˢ (diagonal M)) :
@@ -157,10 +165,11 @@ theorem exists_contMDiff_homotopyRel (e : SmoothEmbedding J 𝓘(ℝ, V) ∞ M V
       prop' := fun t x hx ↦ by simp [φ, F, hGS hx, hre] },
     fun t x ↦ (hφD (t, x)).2⟩
 
-/-- **Relative Whitney approximation into an embedded manifold.** Let `M` be a manifold with a
-boundaryless model and a smooth embedding `e` into a finite-dimensional real normed space, and let
-`f : N → M` be continuous and `C^n` on a neighbourhood `U` of a closed set `S`. Then `f` is
-homotopic relative to `S` to a `C^n` map `g`; in particular `g = f` on `S`. -/
+/-- *Relative Whitney approximation into an embedded manifold.* Let {lean}`M` be a manifold with a
+boundaryless model and a smooth embedding {lean}`e` into a finite-dimensional real normed space, and
+let $`f : N \to M` be continuous and $`C^n` on a neighbourhood {lean}`U` of a closed set {lean}`S`.
+Then {lean}`f` is homotopic relative to {lean}`S` to a $`C^n` map $`g`; in particular $`g = f` on
+{lean}`S`. -/
 theorem exists_contMDiff_homotopicRel (e : SmoothEmbedding J 𝓘(ℝ, V) ∞ M V) (n : ℕ∞)
     (f : C(N, M)) {S U : Set N} (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S)
     (hfU : ContMDiffOn I J n f U) :
@@ -168,10 +177,10 @@ theorem exists_contMDiff_homotopicRel (e : SmoothEmbedding J 𝓘(ℝ, V) ∞ M 
   let ⟨g, hg, F, _⟩ := e.exists_contMDiff_homotopyRel n f hS hU hfU Filter.univ_mem
   ⟨g, hg, ⟨F⟩⟩
 
-/-- **Homotopic `C^n` maps into an embedded manifold are `C^n` homotopic.** Let `M` be a manifold
-with a boundaryless model and a smooth embedding `e` into a finite-dimensional real normed space.
-Two homotopic `C^n` maps `f₀ f₁ : N → M` are joined by a `C^n` map `K : N × ℝ → M` with
-`K (x, 0) = f₀ x` and `K (x, 1) = f₁ x`. -/
+/-- *Homotopic $`C^n` maps into an embedded manifold are $`C^n` homotopic.* Let {lean}`M` be a
+manifold with a boundaryless model and a smooth embedding {lean}`e` into a finite-dimensional real
+normed space. Two homotopic $`C^n` maps $`f_0 f_1 : N \to M` are joined by a $`C^n` map
+$`K : N \times \mathbb{R} \to M` with $`K (x, 0) = f_0 x` and $`K (x, 1) = f_1 x`. -/
 theorem exists_contMDiff_homotopy (e : SmoothEmbedding J 𝓘(ℝ, V) ∞ M V) (n : ℕ∞)
     {f₀ f₁ : C(N, M)} (hf₀ : ContMDiff I J n f₀) (hf₁ : ContMDiff I J n f₁)
     (h : f₀.Homotopic f₁) :
@@ -198,7 +207,7 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [SigmaCompactSpace N] [T2Space N]
   [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
 
-/-- The case of `exists_contMDiff_homotopyRel_of_isCompact_closure_range` for a globally
+/-- The case of {forward}`exists_contMDiff_homotopyRel_of_isCompact_closure_range` for a globally
 boundaryless model: the image lies in an open submanifold with a smooth embedding into a Euclidean
 space, where the embedded case applies. -/
 private theorem exists_contMDiff_homotopyRel_of_isCompact_closure_range_of_boundaryless
@@ -220,13 +229,13 @@ section Approximation
 
 variable [BoundarylessManifold J M]
 
-/-- **Relative Whitney approximation with relatively compact image, near the original map.** Let
-`f` be a continuous map from a σ-compact Hausdorff manifold, possibly with corners, into a
-Hausdorff manifold without boundary points, whose image has compact closure and which is `C^n` on
-a neighbourhood `U` of a closed set `S`, and let `D` be a neighbourhood of the diagonal of the
-target. Then `f` is homotopic relative to `S` to a `C^n` map by a homotopy `F` with
-`(F (t, x), f x) ∈ D` for every time `t` and every `x`. The model of the target may have
-boundary. -/
+/-- *Relative Whitney approximation with relatively compact image, near the original map.* Let
+{lean}`f` be a continuous map from a σ-compact Hausdorff manifold, possibly with corners, into a
+Hausdorff manifold without boundary points, whose image has compact closure and which is $`C^n` on a
+neighbourhood {lean}`U` of a closed set {lean}`S`, and let {lean}`D` be a neighbourhood of the
+diagonal of the target. Then {lean}`f` is homotopic relative to {lean}`S` to a $`C^n` map by a
+homotopy {lean}`F` with $`(F (t, x), f x) \in D` for every time $`t` and every $`x`. The model of
+the target may have boundary. -/
 theorem exists_contMDiff_homotopyRel_of_isCompact_closure_range (n : ℕ∞) (f : C(N, M))
     (hf : IsCompact (closure (range f))) {S U : Set N} (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S)
     (hfU : ContMDiffOn I J n f U) {D : Set (M × M)} (hD : D ∈ 𝓝ˢ (diagonal M)) :
@@ -249,10 +258,10 @@ theorem exists_contMDiff_homotopyRel_of_isCompact_closure_range (n : ℕ∞) (f 
     (F.compContinuousMap ψ).cast (ext fun x ↦ Φ.symm_apply_apply (f x)) rfl, fun t x ↦ ?_⟩
   simpa [φ, ψ] using hF t x
 
-/-- **Relative Whitney approximation with relatively compact image.** A continuous map `f` from a
-σ-compact Hausdorff manifold, possibly with corners, into a Hausdorff manifold without boundary
-points, whose image has compact closure and which is `C^n` on a neighbourhood `U` of a closed set
-`S`, is homotopic relative to `S` to a `C^n` map. -/
+/-- *Relative Whitney approximation with relatively compact image.* A continuous map {lean}`f` from
+a σ-compact Hausdorff manifold, possibly with corners, into a Hausdorff manifold without boundary
+points, whose image has compact closure and which is $`C^n` on a neighbourhood {lean}`U` of a closed
+set {lean}`S`, is homotopic relative to {lean}`S` to a $`C^n` map. -/
 theorem exists_contMDiff_homotopicRel_of_isCompact_closure_range (n : ℕ∞) (f : C(N, M))
     (hf : IsCompact (closure (range f))) {S U : Set N} (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S)
     (hfU : ContMDiffOn I J n f U) :
@@ -261,9 +270,9 @@ theorem exists_contMDiff_homotopicRel_of_isCompact_closure_range (n : ℕ∞) (f
     f.exists_contMDiff_homotopyRel_of_isCompact_closure_range n hf hS hU hfU Filter.univ_mem
   ⟨g, hg, ⟨F⟩⟩
 
-/-- **Whitney approximation with relatively compact image.** Every continuous map from a σ-compact
+/-- *Whitney approximation with relatively compact image.* Every continuous map from a σ-compact
 Hausdorff manifold, possibly with corners, into a Hausdorff manifold without boundary points, whose
-image has compact closure, is homotopic to a `C^n` map. This applies to every continuous map from a
+image has compact closure, is homotopic to a $`C^n` map. This applies to every continuous map from a
 compact manifold. -/
 theorem exists_contMDiff_homotopic_of_isCompact_closure_range (n : ℕ∞) (f : C(N, M))
     (hf : IsCompact (closure (range f))) :
@@ -272,12 +281,13 @@ theorem exists_contMDiff_homotopic_of_isCompact_closure_range (n : ℕ∞) (f : 
     isClosed_empty (U := ∅) (by simp) (contMDiffOn_empty (I' := J))
   exact ⟨g, hg, hfg.homotopic⟩
 
-/-- **Relative Whitney approximation into a compact manifold, near the original map.** Let `f` be
-a continuous map from a σ-compact Hausdorff manifold, possibly with corners, into a compact
-Hausdorff manifold without boundary points, `C^n` on a neighbourhood `U` of a closed set `S`, and
-let `D` be a neighbourhood of the diagonal of the target. Then `f` is homotopic relative to `S` to
-a `C^n` map by a homotopy `F` with `(F (t, x), f x) ∈ D` for every time `t` and every `x`. The
-model of the target may have boundary. -/
+/-- *Relative Whitney approximation into a compact manifold, near the original map.* Let {lean}`f`
+be a continuous map from a σ-compact Hausdorff manifold, possibly with corners, into a compact
+Hausdorff manifold without boundary points, $`C^n` on a neighbourhood {lean}`U` of a closed set
+{lean}`S`, and let {lean}`D` be a neighbourhood of the diagonal of the target. Then {lean}`f` is
+homotopic relative to {lean}`S` to a $`C^n` map by a homotopy {lean}`F` with
+$`(F (t, x), f x) \in D` for every time $`t` and every $`x`. The model of the target may have
+boundary. -/
 theorem exists_contMDiff_homotopyRel [CompactSpace M] (n : ℕ∞) (f : C(N, M)) {S U : Set N}
     (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S) (hfU : ContMDiffOn I J n f U) {D : Set (M × M)}
     (hD : D ∈ 𝓝ˢ (diagonal M)) :
@@ -285,28 +295,28 @@ theorem exists_contMDiff_homotopyRel [CompactSpace M] (n : ℕ∞) (f : C(N, M))
   f.exists_contMDiff_homotopyRel_of_isCompact_closure_range n isClosed_closure.isCompact hS hU
     hfU hD
 
-/-- **Relative Whitney approximation into a compact manifold.** A continuous map `f` from a
+/-- *Relative Whitney approximation into a compact manifold.* A continuous map {lean}`f` from a
 σ-compact Hausdorff manifold, possibly with corners, into a compact Hausdorff manifold without
-boundary points, which is `C^n` on a neighbourhood `U` of a closed set `S`, is homotopic relative to
-`S` to a `C^n` map. -/
+boundary points, which is $`C^n` on a neighbourhood {lean}`U` of a closed set {lean}`S`, is
+homotopic relative to {lean}`S` to a $`C^n` map. -/
 theorem exists_contMDiff_homotopicRel [CompactSpace M] (n : ℕ∞) (f : C(N, M)) {S U : Set N}
     (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S) (hfU : ContMDiffOn I J n f U) :
     ∃ g : C(N, M), ContMDiff I J n g ∧ f.HomotopicRel g S :=
   f.exists_contMDiff_homotopicRel_of_isCompact_closure_range n
     isClosed_closure.isCompact hS hU hfU
 
-/-- **Whitney approximation into a compact manifold.** Every continuous map from a σ-compact
+/-- *Whitney approximation into a compact manifold.* Every continuous map from a σ-compact
 Hausdorff manifold, possibly with corners, into a compact Hausdorff manifold without boundary
-points is homotopic to a `C^n` map. -/
+points is homotopic to a $`C^n` map. -/
 theorem exists_contMDiff_homotopic [CompactSpace M] (n : ℕ∞) (f : C(N, M)) :
     ∃ g : C(N, M), ContMDiff I J n g ∧ f.Homotopic g :=
   f.exists_contMDiff_homotopic_of_isCompact_closure_range n isClosed_closure.isCompact
 
-/-- **A `C^n` homotopy from a homotopy with relatively compact image.** If two `C^n` maps from a
+/-- *A $`C^n` homotopy from a homotopy with relatively compact image.* If two $`C^n` maps from a
 σ-compact Hausdorff manifold, possibly with corners, into a Hausdorff manifold without boundary
-points are joined by a homotopy whose image has compact closure, then they are joined by a `C^n` map
-`K : N × ℝ → M` with `K (x, 0) = f₀ x` and `K (x, 1) = f₁ x`. This applies to every homotopy
-between maps from a compact manifold. -/
+points are joined by a homotopy whose image has compact closure, then they are joined by a $`C^n`
+map $`K : N \times \mathbb{R} \to M` with $`K (x, 0) = f_0 x` and $`K (x, 1) = f_1 x`. This applies
+to every homotopy between maps from a compact manifold. -/
 theorem Homotopy.exists_contMDiff_homotopy_of_isCompact_closure_range {f₀ f₁ : C(N, M)}
     (H : f₀.Homotopy f₁) (hH : IsCompact (closure (range H))) (n : ℕ∞)
     (hf₀ : ContMDiff I J n f₀) (hf₁ : ContMDiff I J n f₁) :
@@ -319,10 +329,10 @@ theorem Homotopy.exists_contMDiff_homotopy_of_isCompact_closure_range {f₀ f₁
   exact ⟨K, hK, fun x ↦ (hK'.fst_eq_snd (by simp)).symm.trans (hH' x).1,
     fun x ↦ (hK'.fst_eq_snd (by simp)).symm.trans (hH' x).2⟩
 
-/-- **Homotopic `C^n` maps into a compact manifold are `C^n` homotopic.** Two homotopic `C^n` maps
+/-- *Homotopic $`C^n` maps into a compact manifold are $`C^n` homotopic.* Two homotopic $`C^n` maps
 from a σ-compact Hausdorff manifold, possibly with corners, into a compact Hausdorff manifold
-without boundary points are joined by a `C^n` map `K : N × ℝ → M` with `K (x, 0) = f₀ x` and
-`K (x, 1) = f₁ x`. -/
+without boundary points are joined by a $`C^n` map $`K : N \times \mathbb{R} \to M` with
+$`K (x, 0) = f_0 x` and $`K (x, 1) = f_1 x`. -/
 theorem Homotopic.exists_contMDiff_homotopy [CompactSpace M] {f₀ f₁ : C(N, M)}
     (h : f₀.Homotopic f₁) (n : ℕ∞) (hf₀ : ContMDiff I J n f₀) (hf₁ : ContMDiff I J n f₁) :
     ∃ K : N × ℝ → M, ContMDiff (I.prod 𝓘(ℝ, ℝ)) J n K ∧ (∀ x, K (x, 0) = f₀ x) ∧
@@ -330,10 +340,10 @@ theorem Homotopic.exists_contMDiff_homotopy [CompactSpace M] {f₀ f₁ : C(N, M
   let ⟨H⟩ := h
   H.exists_contMDiff_homotopy_of_isCompact_closure_range isClosed_closure.isCompact n hf₀ hf₁
 
-/-- **Homotopic `C^n` maps from a compact manifold are `C^n` homotopic.** Two homotopic `C^n` maps
+/-- *Homotopic $`C^n` maps from a compact manifold are $`C^n` homotopic.* Two homotopic $`C^n` maps
 from a compact Hausdorff manifold, possibly with corners, into a Hausdorff manifold without boundary
-points are joined by a `C^n` homotopy `F : N × [0, 1] → M` with `F (x, 0) = f₀ x` and
-`F (x, 1) = f₁ x`. -/
+points are joined by a $`C^n` homotopy $`F : N \times [0, 1] \to M` with $`F (x, 0) = f_0 x` and
+$`F (x, 1) = f_1 x`. -/
 theorem Homotopic.exists_contMDiff_homotopy_Icc [CompactSpace N] {f₀ f₁ : C(N, M)}
     (h : f₀.Homotopic f₁) (n : ℕ∞) (hf₀ : ContMDiff I J n f₀) (hf₁ : ContMDiff I J n f₁) :
     ∃ F : N × Icc (0 : ℝ) 1 → M, ContMDiff (I.prod (𝓡∂ 1)) J n F ∧ (∀ x, F (x, 0) = f₀ x) ∧
@@ -356,9 +366,9 @@ variable {F G M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [BoundarylessManifold J M]
   [T2Space M] {x y : M}
 
-/-- **Smooth representatives of path classes.** Every path in a Hausdorff manifold without boundary
-points is homotopic, relative to its endpoints, to a path whose extension to `ℝ`, constant before
-`0` and after `1`, is `C^n`. -/
+/-- *Smooth representatives of path classes.* Every path in a Hausdorff manifold without boundary
+points is homotopic, relative to its endpoints, to a path whose extension to $`\mathbb{R}`, constant
+before $`0` and after $`1`, is $`C^n`. -/
 theorem exists_homotopic_contMDiff_extend (n : ℕ∞) (γ : Path x y) :
     ∃ γ' : Path x y, γ.Homotopic γ' ∧ ContMDiff 𝓘(ℝ, ℝ) J n γ'.extend := by
   -- Run through `γ` on `[1/3, 2/3]`, so that the map is constant near `(-∞, 0] ∪ [1, ∞)`, and

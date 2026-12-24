@@ -22,74 +22,85 @@ import TauCeti.Geometry.Manifold.SmoothSingular.ChainMap
 import TauCeti.Geometry.Manifold.SmoothSingular.Homotopy
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Topology.MayerVietoris
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smoothing theorem for smooth singular chains
 
-Let `M` be a Hausdorff `σ`-compact smooth manifold modelled on a real model with corners
-`I : ModelWithCorners ℝ E H` over a finite-dimensional normed vector space `E`. This file proves
+Let $`M` be a Hausdorff $`\sigma`-compact smooth manifold modelled on a real model with corners
+$`I` (a {name}`ModelWithCorners` over $`\mathbb{R}` with model space $`H`) over a
+finite-dimensional normed vector space $`E`. This file proves
 Lee's smoothing theorem (Theorem 18.7): the inclusion of smooth singular chains into ordinary
 singular chains is a quasi-isomorphism for arbitrary coefficients in an abelian category in which
-countable coproducts are exact (`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι`),
-and a chain homotopy equivalence when the coefficient object `R` is projective
-(`TauCeti.smoothSingularChainHomotopyEquiv`), covering in particular coefficients in `ℝ`, in `ℤ`,
-or in any projective module over a ring.
+countable coproducts are exact
+({forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι`), and a chain homotopy
+equivalence when the coefficient object $`R` is projective
+({forward}`TauCeti.smoothSingularChainHomotopyEquiv`), covering in particular coefficients in
+$`\mathbb{R}`, in $`\mathbb{Z}`, or in any projective module over a ring.
 
-Because `M` may have boundary or corners, relative Whitney approximation simplex-by-simplex over
-the skeleta is unavailable: a continuous simplex into `[0, ∞)` whose coordinate faces are smooth
-need not be homotopic relative to its boundary to a smooth simplex. Instead, the proof proceeds by
-two stages of Mayer–Vietoris induction (`TauCeti.mayerVietoris_induction`):
+Because $`M` may have boundary or corners, relative Whitney approximation simplex-by-simplex over
+the skeleta is unavailable: a continuous simplex into $`[0, \infty)` whose coordinate faces are
+smooth need not be homotopic relative to its boundary to a smooth simplex. Instead, the proof
+proceeds by two stages of Mayer–Vietoris induction ({name}`TauCeti.mayerVietoris_induction`):
 
-1. **Smoothly contractible spaces.** Whenever `M` admits a smooth contraction `F : ℝ × M → M` from
-   the identity to a constant map, `TauCeti.Geometry.Manifold.SmoothSingular.Homotopy` gives an
-   explicit chain homotopy equivalence `TauCeti.smoothSingularChainHomotopyEquivOfContMDiff`
-   between smooth and continuous singular chains in all degrees simultaneously.
-2. **Extended chart domains.** For each `x : M`, the open subsets of `(extChartAt I x).source`
-   whose image under `extChartAt I x` is convex in `E` form an intersection-stable basis
-   (`ModelWithCorners.isBasis_convex_image_extChartAt`). Every nonempty member of this basis is
-   smoothly contractible via straight-line interpolation in chart coordinates reparametrized by
-   `Real.smoothTransition` (`TauCeti.exists_contMDiff_contraction_of_starConvex_image_extChartAt`).
-   Mayer–Vietoris induction on `(extChartAt I x).source`, combining the binary-union step from
-   `TauCeti.Geometry.Manifold.SmoothSingular.MayerVietoris` and the countable disjoint-union step
-   from `TauCeti.Geometry.Manifold.SmoothSingular.Additivity`, proves the quasi-isomorphism on all
-   open subsets of `(extChartAt I x).source`.
-3. **Global manifold.** The open subsets of `M` contained in some `(extChartAt I x).source` form a
-   second intersection-stable basis of `M`, and a second Mayer–Vietoris induction extends the
-   quasi-isomorphism to all open subsets of `M` and hence to `M` itself.
+1. *Smoothly contractible spaces.* Whenever $`M` admits a smooth contraction
+   $`F : \mathbb{R} \times M \to M` from the identity to a constant map,
+   {module}`TauCeti.Geometry.Manifold.SmoothSingular.Homotopy` gives an explicit chain homotopy
+   equivalence {name}`TauCeti.smoothSingularChainHomotopyEquivOfContMDiff` between smooth and
+   continuous singular chains in all degrees simultaneously.
+2. *Extended chart domains.* For each $`x : M`, the open subsets of
+   $`\operatorname{extChartAt}(I, x).\mathrm{source}` whose image under
+   $`\operatorname{extChartAt}(I, x)` is convex in $`E` form an intersection-stable basis
+   ({name}`ModelWithCorners.isBasis_convex_image_extChartAt`). Every nonempty member of this basis
+   is smoothly contractible via straight-line interpolation in chart coordinates reparametrized by
+   {name (scope := "Mathlib.Analysis.SpecialFunctions.SmoothTransition")}`Real.smoothTransition`
+   ({name}`TauCeti.exists_contMDiff_contraction_of_starConvex_image_extChartAt`). Mayer–Vietoris
+   induction on $`\operatorname{extChartAt}(I, x).\mathrm{source}`, combining the binary-union step
+   from {module}`TauCeti.Geometry.Manifold.SmoothSingular.MayerVietoris` and the countable
+   disjoint-union step from {module}`TauCeti.Geometry.Manifold.SmoothSingular.Additivity`, proves
+   the quasi-isomorphism on all open subsets of $`\operatorname{extChartAt}(I, x).\mathrm{source}`.
+3. *Global manifold.* The open subsets of $`M` contained in some
+   $`\operatorname{extChartAt}(I, x).\mathrm{source}` form a second intersection-stable basis of
+   $`M`, and a second Mayer–Vietoris induction extends the quasi-isomorphism to all open subsets of
+   $`M` and hence to $`M` itself.
 
-When `R` is projective in `C`, every term of both chain complexes is projective
-(`SSet.projective_chainComplex_X_of_projective`), so the quasi-isomorphism upgrades to a chosen
-chain homotopy equivalence `TauCeti.smoothSingularChainHomotopyEquiv` whose inverse is natural up
-to a chosen chain homotopy (`TauCeti.smoothSingularChainHomotopyEquivInvNaturality`). Applying
-`Hom(-, Y)` yields the dual cochain homotopy equivalence
-`TauCeti.smoothSingularCochainHomotopyEquiv` and the cohomology isomorphism
-`TauCeti.smoothSingularCohomologyIso`.
+When $`R` is projective in $`C`, every term of both chain complexes is projective
+({name}`SSet.projective_chainComplex_X_of_projective`), so the quasi-isomorphism upgrades to a
+chosen chain homotopy equivalence {forward}`TauCeti.smoothSingularChainHomotopyEquiv` whose inverse
+is natural up to a chosen chain homotopy
+({forward}`TauCeti.smoothSingularChainHomotopyEquivInvNaturality`). Applying
+$`\operatorname{Hom}(-, Y)` yields the dual cochain homotopy equivalence
+{forward}`TauCeti.smoothSingularCochainHomotopyEquiv` and the cohomology isomorphism
+{forward}`TauCeti.smoothSingularCohomologyIso`.
 
 ## Main definitions and results
 
-* `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_opens` and
-  `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι`: the smoothing quasi-isomorphism on
-  open subsets of `M` and on `M`.
-* `TauCeti.smoothSingularHomologyIso`: the induced natural isomorphism between smooth singular
-  homology and singular homology. It sends the class of the smooth `0`-simplex at a point to the
-  class of that point (`TauCeti.ιHomology₀_smoothSingularHomologyIso_hom`).
-* `TauCeti.smoothSingularChainHomotopyEquiv`,
-  `TauCeti.homologyMap_smoothSingularChainHomotopyEquiv_inv`, and
-  `TauCeti.smoothSingularChainHomotopyEquivInvNaturality`: the smoothing chain homotopy equivalence
-  for projective coefficients, compatibility of its inverse with `smoothSingularHomologyIso`, and
-  the chain homotopy witnessing naturality of its inverse.
-* `TauCeti.smoothSingularCochainHomotopyEquiv`,
-  `TauCeti.quasiIso_cochainComplexMap_smoothSingularSubcomplex_ι`,
-  `TauCeti.quasiIso_cochainComplexMap_smallSmoothSingularSubcomplex_ι`,
-  `TauCeti.smoothSingularCohomologyIso`, and
-  `TauCeti.homologyMap_smoothSingularCochainHomotopyEquiv_inv`: the induced cochain homotopy
-  equivalence, cochain quasi-isomorphisms (also onto the smooth singular simplices subordinate to
-  an open cover), cohomology isomorphism, and compatibility of the cochain inverse with
-  `smoothSingularCohomologyIso`.
+* {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_opens` and
+  {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι`: the smoothing
+  quasi-isomorphism on open subsets of $`M` and on $`M`.
+* {forward}`TauCeti.smoothSingularHomologyIso`: the induced natural isomorphism between smooth
+  singular homology and singular homology. It sends the class of the smooth $`0`-simplex at a point
+  to the class of that point ({forward}`TauCeti.ιHomology₀_smoothSingularHomologyIso_hom`).
+* {forward}`TauCeti.smoothSingularChainHomotopyEquiv`,
+  {forward}`TauCeti.homologyMap_smoothSingularChainHomotopyEquiv_inv`, and
+  {forward}`TauCeti.smoothSingularChainHomotopyEquivInvNaturality`: the smoothing chain homotopy
+  equivalence for projective coefficients, compatibility of its inverse with
+  {forward (full := TauCeti.smoothSingularHomologyIso)}`smoothSingularHomologyIso`, and the chain
+  homotopy witnessing naturality of its inverse.
+* {forward}`TauCeti.smoothSingularCochainHomotopyEquiv`,
+  {forward}`TauCeti.quasiIso_cochainComplexMap_smoothSingularSubcomplex_ι`,
+  {forward}`TauCeti.quasiIso_cochainComplexMap_smallSmoothSingularSubcomplex_ι`,
+  {forward}`TauCeti.smoothSingularCohomologyIso`, and
+  {forward}`TauCeti.homologyMap_smoothSingularCochainHomotopyEquiv_inv`: the induced cochain
+  homotopy equivalence, cochain quasi-isomorphisms (also onto the smooth singular simplices
+  subordinate to an open cover), cohomology isomorphism, and compatibility of the cochain inverse
+  with {forward (full := TauCeti.smoothSingularCohomologyIso)}`smoothSingularCohomologyIso`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, Theorem 18.7.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, Theorem 18.7.
 -/
 
 public section
@@ -209,9 +220,10 @@ private lemma quasiIso_of_subset_extChartAt_source [LocallyCompactSpace M]
     rw [Opens.mem_comap, ContinuousMap.subtypeVal_apply]
   exact (quasiIso_iff_of_opens_subset hU hUU' R).1 (hW U')
 
-/-- **The smoothing theorem on open subsets.** For any open subset `U` of a Hausdorff `σ`-compact
-smooth manifold `M` modelled on a finite-dimensional real model with corners `I`, the inclusion of
-smooth singular chains into singular chains with coefficients in `R` is a quasi-isomorphism. -/
+/-- *The smoothing theorem on open subsets.* For any open subset {lean}`U` of a Hausdorff
+$`\sigma`-compact smooth manifold {lean}`M` modelled on a finite-dimensional real model with corners
+{lean}`I`, the inclusion of smooth singular chains into singular chains with coefficients in
+{lean}`R` is a quasi-isomorphism. -/
 theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_opens (R : C) (U : Opens M) :
     QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I U).ι R) := by
   have : LocallyCompactSpace H := I.locallyCompactSpace
@@ -237,10 +249,10 @@ theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_opens (R : C) (U : 
     (fun s hs h ↦ quasiIso_iSup_nat R s hs h)
     U
 
-/-- **The smoothing theorem (quasi-isomorphism form, Lee Theorem 18.7).** On a Hausdorff
-`σ`-compact smooth manifold `M` modelled on a finite-dimensional real model with corners `I`, the
-inclusion of smooth singular chains into singular chains with coefficients in `R` is a
-quasi-isomorphism whenever countable coproducts are exact in `C`. -/
+/-- *The smoothing theorem (quasi-isomorphism form, Lee Theorem 18.7).* On a Hausdorff
+$`\sigma`-compact smooth manifold {lean}`M` modelled on a finite-dimensional real model with corners
+{lean}`I`, the inclusion of smooth singular chains into singular chains with coefficients in
+{lean}`R` is a quasi-isomorphism whenever countable coproducts are exact in {lean}`C`. -/
 instance quasiIso_chainComplexMap_smoothSingularSubcomplex_ι (R : C) :
     QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I M).ι R) := by
   let f : M → ↥(⊤ : Opens M) := fun x ↦ ⟨x, trivial⟩
@@ -269,15 +281,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {C : Type v} [Category.{w} C] [Abelian C] [HasCoproducts.{u} C]
   [HasExactColimitsOfShape (Discrete ℕ) C] (R : C)
 
-/-- **The smoothing isomorphism on homology.** The inclusion of smooth singular chains into singular
-chains induces an isomorphism `Hₙ^∞(M; R) ≅ Hₙ(M; R)` in every degree `n`. -/
+/-- *The smoothing isomorphism on homology.* The inclusion of smooth singular chains into singular
+chains induces an isomorphism $`H_n^\infty(M; R) \cong H_n(M; R)` in every degree {lean}`n`. -/
 def smoothSingularHomologyIso (n : ℕ) :
     (smoothSingularSubcomplex I M : SSet).homology R n ≅
       (TopCat.toSSet.obj (TopCat.of M)).homology R n :=
   asIso (SSet.homologyMap (smoothSingularSubcomplex I M).ι R n)
 
-/-- The forward map of `smoothSingularHomologyIso` is the map on homology induced by the inclusion
-of smooth singular simplices. -/
+/-- The forward map of {name}`smoothSingularHomologyIso` is the map on homology induced by the
+inclusion of smooth singular simplices. -/
 @[simp]
 theorem smoothSingularHomologyIso_hom (n : ℕ) :
     (smoothSingularHomologyIso I M R n).hom =
@@ -285,7 +297,7 @@ theorem smoothSingularHomologyIso_hom (n : ℕ) :
   rw [smoothSingularHomologyIso, asIso_hom]
 
 variable {I M J N} in
-/-- `smoothSingularHomologyIso` is natural with respect to smooth maps. -/
+/-- {name}`smoothSingularHomologyIso` is natural with respect to smooth maps. -/
 @[reassoc]
 theorem smoothSingularHomologyIso_hom_naturality {f : M → N}
     (hf : ContMDiff I J ∞ f) (n : ℕ) :
@@ -297,7 +309,7 @@ theorem smoothSingularHomologyIso_hom_naturality {f : M → N}
     ← SSet.homologyMap_comp, ← SSet.homologyMap_comp, smoothSingularSubcomplexMap_ι]
 
 variable {I M J N} in
-/-- The inverse of `smoothSingularHomologyIso` is natural with respect to smooth maps. -/
+/-- The inverse of {name}`smoothSingularHomologyIso` is natural with respect to smooth maps. -/
 @[reassoc]
 theorem smoothSingularHomologyIso_inv_naturality {f : M → N}
     (hf : ContMDiff I J ∞ f) (n : ℕ) :
@@ -308,8 +320,8 @@ theorem smoothSingularHomologyIso_inv_naturality {f : M → N}
   rw [Iso.inv_comp_eq, ← Category.assoc, Iso.eq_comp_inv,
     smoothSingularHomologyIso_hom_naturality R hf]
 
-/-- The smoothing isomorphism sends the class in `H₀^∞(M; R)` of the smooth `0`-simplex at `x` to
-the class in `H₀(M; R)` of the point `x`. -/
+/-- The smoothing isomorphism sends the class in $`H_0^\infty(M; R)` of the smooth $`0`-simplex at
+{lean}`x` to the class in $`H_0(M; R)` of the point {lean}`x`. -/
 @[reassoc]
 theorem ιHomology₀_smoothSingularHomologyIso_hom (x : M) :
     SSet.ιHomology₀ R ((SmoothSimplex.equiv₀ I M).symm x) ≫
@@ -322,25 +334,26 @@ section Projective
 
 variable [Projective R]
 
-/-- **The smoothing theorem (chain homotopy equivalence form, Lee Theorem 18.7).** When `R` is a
-projective object of `C` (for instance `R = ModuleCat.of ℝ ℝ` or `R = ModuleCat.of ℤ ℤ`), every
-degree of both the smooth and ordinary singular chain complexes is projective, so the inclusion of
-smooth singular chains into singular chains is a chain homotopy equivalence. -/
+/-- *The smoothing theorem (chain homotopy equivalence form, Lee Theorem 18.7).* When {lean}`R` is a
+projective object of {lean}`C` (for instance {forward_lean}`R = ModuleCat.of ℝ ℝ` or
+{forward_lean}`R = ModuleCat.of ℤ ℤ`), every degree of both the smooth and ordinary singular chain
+complexes is projective, so the inclusion of smooth singular chains into singular chains is a chain
+homotopy equivalence. -/
 def smoothSingularChainHomotopyEquiv :
     HomotopyEquiv ((smoothSingularSubcomplex I M : SSet).chainComplex R)
       ((TopCat.toSSet.obj (TopCat.of M)).chainComplex R) :=
   .ofQuasiIsoOfProjective (SSet.chainComplexMap (smoothSingularSubcomplex I M).ι R)
 
-/-- The forward map of `smoothSingularChainHomotopyEquiv` is the chain map induced by the inclusion
-of smooth singular simplices. -/
+/-- The forward map of {name}`smoothSingularChainHomotopyEquiv` is the chain map induced by the
+inclusion of smooth singular simplices. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquiv_hom :
     (smoothSingularChainHomotopyEquiv I M R).hom =
       SSet.chainComplexMap (smoothSingularSubcomplex I M).ι R := by
   rw [smoothSingularChainHomotopyEquiv, HomotopyEquiv.ofQuasiIsoOfProjective_hom]
 
-/-- The map induced on homology by the inverse of `smoothSingularChainHomotopyEquiv` is the inverse
-of `smoothSingularHomologyIso`. -/
+/-- The map induced on homology by the inverse of {name}`smoothSingularChainHomotopyEquiv` is the
+inverse of {name}`smoothSingularHomologyIso`. -/
 @[simp]
 theorem homologyMap_smoothSingularChainHomotopyEquiv_inv (n : ℕ) :
     HomologicalComplex.homologyMap (smoothSingularChainHomotopyEquiv I M R).inv n =
@@ -349,8 +362,8 @@ theorem homologyMap_smoothSingularChainHomotopyEquiv_inv (n : ℕ) :
     smoothSingularHomologyIso]
 
 variable {I M J N} in
-/-- The forward map of `smoothSingularChainHomotopyEquiv` commutes strictly with the chain maps
-induced by a smooth map `f : M → N`. -/
+/-- The forward map of {name}`smoothSingularChainHomotopyEquiv` commutes strictly with the chain
+maps induced by a smooth map $`f : M \to N`. -/
 @[reassoc]
 theorem smoothSingularChainHomotopyEquiv_hom_naturality {f : M → N}
     (hf : ContMDiff I J ∞ f) :
@@ -362,10 +375,10 @@ theorem smoothSingularChainHomotopyEquiv_hom_naturality {f : M → N}
     (chainComplexMap_smoothSingularSubcomplexMap_ι hf R).symm
 
 variable {I M J N} in
-/-- **Naturality up to chain homotopy of the smoothing inverse.** For any smooth map `f : M → N`,
-composing the smoothing homotopy inverse on `M` with the smooth pushforward along `f` is chain
-homotopic to pushing forward singular chains along `f` and then applying the smoothing homotopy
-inverse on `N`. -/
+/-- *Naturality up to chain homotopy of the smoothing inverse.* For any smooth map $`f : M \to N`,
+composing the smoothing homotopy inverse on {lean}`M` with the smooth pushforward along {lean}`f` is
+chain homotopic to pushing forward singular chains along {lean}`f` and then applying the smoothing
+homotopy inverse on {lean}`N`. -/
 def smoothSingularChainHomotopyEquivInvNaturality {f : M → N}
     (hf : ContMDiff I J ∞ f) :
     Homotopy
@@ -380,16 +393,17 @@ def smoothSingularChainHomotopyEquivInvNaturality {f : M → N}
 
 variable (k : Type*) [Ring k] [Linear k C] (Y : C)
 
-/-- **The dual smoothing cochain homotopy equivalence.** Applying `Hom(-, Y)` to
-`smoothSingularChainHomotopyEquiv` yields a cochain homotopy equivalence from the singular cochain
-complex of `M` to the smooth singular cochain complex `Hom(C_*^∞(M; R), Y)`. -/
+/-- *The dual smoothing cochain homotopy equivalence.* Applying $`\operatorname{Hom}(-, Y)` to
+{name}`smoothSingularChainHomotopyEquiv` yields a cochain homotopy equivalence from the singular
+cochain complex of {lean}`M` to the smooth singular cochain complex
+$`\operatorname{Hom}(C_*^\infty(M; R), Y)`. -/
 def smoothSingularCochainHomotopyEquiv :
     HomotopyEquiv ((TopCat.of M).singularCochainComplex R k Y)
       (((smoothSingularSubcomplex I M : SSet).chainComplex R).linearYonedaObj k Y) :=
   (smoothSingularChainHomotopyEquiv I M R).linearYonedaFunctorMap k Y
 
-/-- The forward map of `smoothSingularCochainHomotopyEquiv` is restriction of singular cochains to
-smooth singular chains. -/
+/-- The forward map of {name}`smoothSingularCochainHomotopyEquiv` is restriction of singular
+cochains to smooth singular chains. -/
 @[simp]
 theorem smoothSingularCochainHomotopyEquiv_hom :
     (smoothSingularCochainHomotopyEquiv I M R k Y).hom =
@@ -397,8 +411,8 @@ theorem smoothSingularCochainHomotopyEquiv_hom :
   rw [smoothSingularCochainHomotopyEquiv, HomotopyEquiv.linearYonedaFunctorMap_hom,
     smoothSingularChainHomotopyEquiv_hom]
 
-/-- The inverse map of `smoothSingularCochainHomotopyEquiv` is precomposition with the inverse of
-`smoothSingularChainHomotopyEquiv`. -/
+/-- The inverse map of {name}`smoothSingularCochainHomotopyEquiv` is precomposition with the inverse
+of {name}`smoothSingularChainHomotopyEquiv`. -/
 theorem smoothSingularCochainHomotopyEquiv_inv :
     (smoothSingularCochainHomotopyEquiv I M R k Y).inv =
       (ChainComplex.linearYonedaFunctor k Y).map
@@ -406,18 +420,19 @@ theorem smoothSingularCochainHomotopyEquiv_inv :
   rw [smoothSingularCochainHomotopyEquiv, HomotopyEquiv.linearYonedaFunctorMap_inv]
 
 /-- Restriction from singular cochains to smooth singular cochains is a quasi-isomorphism when the
-chain coefficient object `R` is projective. -/
+chain coefficient object {lean}`R` is projective. -/
 instance quasiIso_cochainComplexMap_smoothSingularSubcomplex_ι :
     QuasiIso (SSet.cochainComplexMap (R := R) (k := k) (M := Y)
       (smoothSingularSubcomplex I M).ι) := by
   rw [← smoothSingularCochainHomotopyEquiv_hom I M R k Y]
   exact (smoothSingularCochainHomotopyEquiv I M R k Y).quasiIso_hom
 
-/-- Restriction from singular cochains to the cochains of the smooth singular simplices
-subordinate to an open cover `U` of `M` is a quasi-isomorphism when the chain coefficient object
-`R` is projective. It is restriction to smooth singular chains, a quasi-isomorphism by the smoothing
-theorem, followed by restriction from smooth to small smooth singular chains, a cochain homotopy
-equivalence by the small-chain theorem (`TauCeti.subcomplexSmallChainHomotopyEquiv`). -/
+/-- Restriction from singular cochains to the cochains of the smooth singular simplices subordinate
+to an open cover {lean}`U` of {lean}`M` is a quasi-isomorphism when the chain coefficient object
+{lean}`R` is projective. It is restriction to smooth singular chains, a quasi-isomorphism by the
+smoothing theorem, followed by restriction from smooth to small smooth singular chains, a cochain
+homotopy equivalence by the small-chain theorem ({name}`TauCeti.subcomplexSmallChainHomotopyEquiv`).
+-/
 theorem quasiIso_cochainComplexMap_smallSmoothSingularSubcomplex_ι {ι : Type*} (U : ι → Set M)
     (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ) :
     QuasiIso (SSet.cochainComplexMap (R := R) (k := k) (M := Y)
@@ -434,9 +449,10 @@ theorem quasiIso_cochainComplexMap_smallSmoothSingularSubcomplex_ι {ι : Type*}
   exact quasiIso_comp _ _
 
 variable {I M J N} in
-/-- **Naturality up to cochain homotopy of the dual smoothing inverse.** For any smooth map
-`f : M → N`, pulling back smooth cochains along `f` and extending to singular cochains on `M` is
-cochain homotopic to extending on `N` first and then pulling back singular cochains along `f`. -/
+/-- *Naturality up to cochain homotopy of the dual smoothing inverse.* For any smooth map
+$`f : M \to N`, pulling back smooth cochains along {lean}`f` and extending to singular cochains on
+{lean}`M` is cochain homotopic to extending on {lean}`N` first and then pulling back singular
+cochains along {lean}`f`. -/
 def smoothSingularCochainHomotopyEquivInvNaturality {f : M → N}
     (hf : ContMDiff I J ∞ f) :
     Homotopy
@@ -458,17 +474,17 @@ def smoothSingularCochainHomotopyEquivInvNaturality {f : M → N}
         -- As above, the sides differ only in how the implicit cochain complexes are written.
         rfl)
 
-/-- **The smoothing isomorphism on cohomology.** Restriction to smooth singular chains induces an
-isomorphism in every degree `n` between the singular cohomology of `M` and the cohomology of the
-smooth singular cochain complex `Hom(C_*^∞(M; R), Y)`. -/
+/-- *The smoothing isomorphism on cohomology.* Restriction to smooth singular chains induces an
+isomorphism in every degree {lean}`n` between the singular cohomology of {lean}`M` and the
+cohomology of the smooth singular cochain complex $`\operatorname{Hom}(C_*^\infty(M; R), Y)`. -/
 def smoothSingularCohomologyIso (n : ℕ) :
     (TopCat.of M).singularCohomology R k Y n ≅
       (((smoothSingularSubcomplex I M : SSet).chainComplex R).linearYonedaObj k Y).homology n :=
   asIso (HomologicalComplex.homologyMap
     (SSet.cochainComplexMap (R := R) (k := k) (M := Y) (smoothSingularSubcomplex I M).ι) n)
 
-/-- The forward map of `smoothSingularCohomologyIso` is the map on cohomology induced by restriction
-to smooth singular chains. -/
+/-- The forward map of {name}`smoothSingularCohomologyIso` is the map on cohomology induced by
+restriction to smooth singular chains. -/
 @[simp]
 theorem smoothSingularCohomologyIso_hom (n : ℕ) :
     (smoothSingularCohomologyIso I M R k Y n).hom =
@@ -477,7 +493,7 @@ theorem smoothSingularCohomologyIso_hom (n : ℕ) :
   rw [smoothSingularCohomologyIso, asIso_hom]
 
 /-- Restricting the image of a smooth singular cohomology class under the inverse of
-`smoothSingularCohomologyIso` back to smooth singular chains recovers the class. -/
+{name}`smoothSingularCohomologyIso` back to smooth singular chains recovers the class. -/
 @[simp]
 theorem homologyMap_cochainComplexMap_smoothSingularCohomologyIso_inv_apply (n : ℕ)
     (x : (((smoothSingularSubcomplex I M : SSet).chainComplex R).linearYonedaObj k Y).homology n) :
@@ -486,8 +502,8 @@ theorem homologyMap_cochainComplexMap_smoothSingularCohomologyIso_inv_apply (n :
         ((smoothSingularCohomologyIso I M R k Y n).inv x) = x := by
   rw [← smoothSingularCohomologyIso_hom, Iso.inv_hom_id_apply]
 
-/-- The map induced on cohomology by the inverse of `smoothSingularCochainHomotopyEquiv` is the
-inverse of `smoothSingularCohomologyIso`. -/
+/-- The map induced on cohomology by the inverse of {name}`smoothSingularCochainHomotopyEquiv` is
+the inverse of {name}`smoothSingularCohomologyIso`. -/
 @[simp]
 theorem homologyMap_smoothSingularCochainHomotopyEquiv_inv (n : ℕ) :
     HomologicalComplex.homologyMap (smoothSingularCochainHomotopyEquiv I M R k Y).inv n =
@@ -496,7 +512,7 @@ theorem homologyMap_smoothSingularCochainHomotopyEquiv_inv (n : ℕ) :
     smoothSingularCohomologyIso, asIso_inv]
 
 variable {I M J N} in
-/-- `smoothSingularCohomologyIso` is contravariantly natural with respect to smooth maps. -/
+/-- {name}`smoothSingularCohomologyIso` is contravariantly natural with respect to smooth maps. -/
 @[reassoc]
 theorem smoothSingularCohomologyIso_hom_naturality {f : M → N}
     (hf : ContMDiff I J ∞ f) (n : ℕ) :
@@ -511,7 +527,7 @@ theorem smoothSingularCohomologyIso_hom_naturality {f : M → N}
     ← SSet.cochainComplexMap_comp, ← SSet.cochainComplexMap_comp, smoothSingularSubcomplexMap_ι]
 
 variable {I M J N} in
-/-- The inverse of `smoothSingularCohomologyIso` (from smooth singular cohomology to singular
+/-- The inverse of {name}`smoothSingularCohomologyIso` (from smooth singular cohomology to singular
 cohomology) is contravariantly natural with respect to smooth maps. -/
 @[reassoc]
 theorem smoothSingularCohomologyIso_inv_naturality {f : M → N}

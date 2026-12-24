@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 
 import TauCeti.Analysis.Normed.Operator.Coercive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local distance comparison with a constant metric
@@ -22,12 +25,13 @@ any number greater than one, and the neighborhood works for all pairs of points 
 
 ## Main results
 
-* `TauCeti.exists_open_riemannianEDist_coercive_comparison` constructs the neighborhood and
-  bounds both intrinsic distances using the native `WithMetric` and restriction constructions.
+* {forward}`TauCeti.exists_open_riemannianEDist_coercive_comparison` constructs the neighborhood and
+  bounds both intrinsic distances using the native {name}`TauCeti.WithMetric` and restriction
+  constructions.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, metric comparison arguments.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, metric comparison arguments.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

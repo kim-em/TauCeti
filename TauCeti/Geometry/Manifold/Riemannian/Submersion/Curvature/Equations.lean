@@ -13,49 +13,59 @@ import TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.Connection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Bianchi
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # O'Neill's curvature tensor equations for a Riemannian submersion
 
-Let `f : M → N` be a Riemannian submersion with horizontal and vertical orthogonal projections
-`h` and `v`, horizontal lift `horizontalLift`, and fundamental tensors `A` (`oneillA`) and `T`
-(`oneillT`). Writing `∇` for the Levi-Civita connection of `M`, `∇^N` for that of `N`, and
-`∇A`, `∇T` for the covariant derivatives of `A` and `T` under the induced Hom-bundle connection
-`∇.hom (∇.hom ∇)`, this file proves O'Neill's curvature equations `{1}`, `{2}`, and `{3}`, under
-Lee's sign convention `R(X, Y) Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X, Y] Z`:
+Let $`f : M \to N` be a Riemannian submersion with horizontal and vertical orthogonal projections
+$`h` and $`v`, horizontal lift
+{name (full := TauCeti.IsRiemannianSubmersion.horizontalLift)}`horizontalLift`, and fundamental
+tensors $`A` ({name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA`) and $`T`
+({name (full := TauCeti.IsRiemannianSubmersion.oneillT)}`oneillT`). Writing $`\nabla` for the
+Levi-Civita connection of $`M`, $`\nabla^N` for that of $`N`, and $`\nabla A`, $`\nabla T` for the
+covariant derivatives of $`A` and $`T` under the induced Hom-bundle connection
+$`\operatorname{hom}(\nabla, \operatorname{hom}(\nabla, \nabla))`, this file proves O'Neill's
+curvature equations $`\{1\}`, $`\{2\}`, and $`\{3\}`, under Lee's sign convention
+$`R(X, Y) Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z`:
 
-* `{1}` (three vertical, one horizontal): for vertical `u, v, w` and horizontal `z`,
-  `⟪R(u, v) w, z⟫ = ⟪(∇_u T) v w, z⟫ - ⟪(∇_v T) u w, z⟫`.
-* `{2}` (mixed horizontal-vertical): for horizontal `u, z` and vertical `v, w`,
-  `⟪R(u, v) w, z⟫ = ⟪(∇_u T) v w, z⟫ - ⟪(∇_v A) u w, z⟫ + ⟪A_u v, A_z w⟫ - ⟪T_v u, T_w z⟫`.
-* `{3}` (three horizontal, one vertical): for horizontal `u, v, z` and vertical `w`,
-  `⟪R(u, v) z, w⟫ = ⟪(∇_u A) v z, w⟫ - ⟪(∇_v A) u z, w⟫ - 2 ⟪T_(A_u v) z, w⟫`, together with
-  its single-derivative Bianchi form
-  `-⟪(∇_z A) u v, w⟫ - ⟪A_u v, T_w z⟫ + ⟪A_v z, T_w u⟫ + ⟪A_z u, T_w v⟫`.
+* $`\{1\}` (three vertical, one horizontal): for vertical $`u, v, w` and horizontal $`z`,
+  $`\langle R(u, v) w, z\rangle = \langle (\nabla_u T)(v, w), z\rangle - \langle (\nabla_v T)(u, w), z\rangle`.
+* $`\{2\}` (mixed horizontal-vertical): for horizontal $`u, z` and vertical $`v, w`,
+  $`\langle R(u, v) w, z\rangle = \langle (\nabla_u T)(v, w), z\rangle - \langle (\nabla_v A)(u, w), z\rangle + \langle A_u v, A_z w\rangle - \langle T_v u, T_w z\rangle`.
+* $`\{3\}` (three horizontal, one vertical): for horizontal $`u, v, z` and vertical $`w`,
+  $`\langle R(u, v) z, w\rangle = \langle (\nabla_u A)(v, z), w\rangle - \langle (\nabla_v A)(u, z), w\rangle - 2 \langle T_{A_u v} z, w\rangle`,
+  together with its single-derivative Bianchi form
+  $`-\langle (\nabla_z A)(u, v), w\rangle - \langle A_u v, T_w z\rangle + \langle A_v z, T_w u\rangle + \langle A_z u, T_w v\rangle`.
 
-The horizontal curvature equation `{4}` is
-`TauCeti.IsRiemannianSubmersion.starProjection_orthogonal_ker_curvatureTensor_of_mem` and
-`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_of_mem_orthogonal_ker` in
-`Submersion/Curvature.lean`. The purely vertical Gauss equation (`{0}`), which compares four
-vertical arguments with the intrinsic curvature of a fibre submanifold, requires endowing the
-fibres with a submanifold structure and is not treated here. Neither surjectivity of `f` nor
-completeness or connectedness is assumed, and equations `{1}`–`{3}` require `[T2Space M]` only.
+The horizontal curvature equation $`\{4\}` is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature")}`TauCeti.IsRiemannianSubmersion.starProjection_orthogonal_ker_curvatureTensor_of_mem`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature")}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_of_mem_orthogonal_ker`
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature`. The purely vertical
+Gauss equation ($`\{0\}`), which compares four vertical arguments with the intrinsic curvature of a
+fibre submanifold, requires endowing the fibres with a submanifold structure and is not treated
+here. Neither surjectivity of $`f` nor completeness or connectedness is assumed, and equations
+$`\{1\}`–$`\{3\}` require {name}`T2Space` on $`M` only.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_vertical_horizontal`: O'Neill's `{1}`.
-* `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_vertical_horizontal`:
-  O'Neill's `{2}`.
-* `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical` and
-  `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_eq_neg`:
-  O'Neill's `{3}` in commutator and single-derivative forms.
+* {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_vertical_horizontal`: O'Neill's
+  $`\{1\}`.
+* {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_vertical_horizontal`:
+  O'Neill's $`\{2\}`.
+* {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical` and
+  {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_horizontal_vertical_eq_neg`:
+  O'Neill's $`\{3\}` in commutator and single-derivative forms.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, Theorem 2.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §D (9.28).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §D (9.28).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Theorem 7.47.
 -/
 
@@ -94,7 +104,7 @@ private instance : IsManifold J (minSmoothness ℝ 2) N := by
 
 include h
 
-/-! ### Total-space curvature equations `{1}`, `{2}`, `{3}` -/
+/-! ### Total-space curvature equations $`\{1\}`, $`\{2\}`, $`\{3\}` -/
 
 section TotalCurvature
 
@@ -120,7 +130,8 @@ private theorem leviCivitaConnection_oneillT_eq {Y Z : Π y : M, TangentSpace I 
   rw [h.hom_oneillT_apply hY hZ w]
   abel
 
-/-- Evaluate the horizontal inner product of `∇_A (∇_B W)` for smooth vertical fields `A, B, W`. -/
+/-- Evaluate the horizontal inner product of $`\nabla_A (\nabla_B W)` for smooth vertical fields
+$`A, B, W`. -/
 private theorem inner_leviCivitaConnection_mem_ker_iterated
     {A B W : Π y : M, TangentSpace I y} {z : TangentSpace I x}
     (hB : CMDiff ∞ (T% B)) (hW : CMDiff ∞ (T% W))
@@ -165,8 +176,10 @@ private theorem inner_leviCivitaConnection_mem_ker_iterated
   simp only [map_add, inner_add_left, horth, horth₂]
   linarith
 
-/-- **O'Neill's curvature equation `{1}`.** For vertical vectors `u, v, w` and a horizontal vector
-`z`, `⟪R(u, v) w, z⟫ = ⟪(∇_u T) v w, z⟫ - ⟪(∇_v T) u w, z⟫`. -/
+/-- *O'Neill's curvature equation $`\{1\}`.* For vertical vectors $`u, v, w` and a horizontal vector
+{lean}`z`,
+$`\langle R(u, v) w, z\rangle = \langle (\nabla_u T)(v, w), z\rangle - \langle (\nabla_v T)(u, w), z\rangle`.
+-/
 theorem inner_curvatureTensor_vertical_horizontal
     {u v w z : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).ker) (hv : v ∈ (mfderiv I J f x).ker)
@@ -202,7 +215,8 @@ theorem inner_curvatureTensor_vertical_horizontal
     h.inner_leviCivitaConnection_mem_ker_iterated hU hW (hVv x) hUv hWv hz, hbr]
   linarith
 
-/-- Evaluate `⟪∇_u (∇_V W), z⟫` for smooth vertical fields `V, W` and horizontal `u, z`. -/
+/-- Evaluate $`\langle \nabla_u (\nabla_V W), z\rangle` for smooth vertical fields $`V, W` and
+horizontal $`u, z`. -/
 private theorem inner_leviCivitaConnection_mem_ker_of_mem_orthogonal_ker
     {V W : Π y : M, TangentSpace I y} {u v w z : TangentSpace I x}
     (hV : CMDiff ∞ (T% V)) (hW : CMDiff ∞ (T% W))
@@ -252,7 +266,9 @@ private theorem inner_leviCivitaConnection_mem_ker_of_mem_orthogonal_ker
   simp only [map_add, inner_add_left, horth, horth₂, hVx, h.inner_oneillA x u _ z]
   linarith
 
-/-- Evaluate `⟪∇_v (∇_X W), z⟫` for a local basic horizontal lift `X` and vertical field `W`. -/
+/-- Evaluate $`\langle \nabla_v (\nabla_X W), z\rangle` for a local basic horizontal lift $`X` and
+vertical field {lean}`W`.
+-/
 private theorem inner_leviCivitaConnection_horizontalLift_mem_ker
     {W₀ : Set N} {B : Π q : N, TangentSpace J q} {W : Π y : M, TangentSpace I y}
     {u v w z : TangentSpace I x}
@@ -328,9 +344,10 @@ private theorem inner_leviCivitaConnection_horizontalLift_mem_ker
     horth₂, hXx, h.inner_oneillA x u _ z]
   linarith
 
-/-- **O'Neill's curvature equation `{2}`.** For horizontal vectors `u, z` and vertical vectors
-`v, w`,
-`⟪R(u, v) w, z⟫ = ⟪(∇_u T) v w, z⟫ - ⟪(∇_v A) u w, z⟫ + ⟪A_u v, A_z w⟫ - ⟪T_v u, T_w z⟫`. -/
+/-- *O'Neill's curvature equation $`\{2\}`.* For horizontal vectors $`u, z` and vertical vectors
+$`v, w`,
+$`\langle R(u, v) w, z\rangle = \langle (\nabla_u T)(v, w), z\rangle - \langle (\nabla_v A)(u, w), z\rangle + \langle A_u v, A_z w\rangle - \langle T_v u, T_w z\rangle`.
+-/
 theorem inner_curvatureTensor_horizontal_vertical_vertical_horizontal
     {u v w z : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).ker)
@@ -394,8 +411,9 @@ theorem inner_curvatureTensor_horizontal_vertical_vertical_horizontal
     ht₃]
   linarith
 
-/-- Evaluate `⟪∇_(L BA x) (∇_(L BB) (L B₃)), w⟫` for three local base fields `BA, BB, B₃` on an
-open set `W₀` (with basic horizontal lifts `L BA`, `L BB`, `L B₃`) and a vertical vector `w`. -/
+/-- Evaluate $`\langle \nabla_{L BA (x)} (\nabla_{L BB} (L B_3)), w\rangle` for three local base
+fields {lean}`BA`, {lean}`BB`, {lean}`B₃` on an open set {lean}`W₀` (with basic horizontal lifts
+$`L BA`, $`L BB`, $`L B_3`) and a vertical vector {lean}`w`. -/
 private theorem inner_leviCivitaConnection_horizontalLift_iterated_mem_ker
     {W₀ : Set N} {BA BB B₃ : Π q : N, TangentSpace J q} {w : TangentSpace I x}
     (hW₀ : IsOpen W₀) (hfx₀ : f x ∈ W₀)
@@ -474,9 +492,10 @@ private theorem inner_leviCivitaConnection_horizontalLift_iterated_mem_ker
   simp only [NBZ, map_add, add_apply, inner_add_left, hAA0, inner_zero_left, horth, horth₂]
   linarith
 
-/-- **O'Neill's curvature equation `{3}` (commutator form).** For horizontal vectors `u, v, z` and
-a vertical vector `w`,
-`⟪R(u, v) z, w⟫ = ⟪(∇_u A) v z, w⟫ - ⟪(∇_v A) u z, w⟫ - 2 ⟪T_(A_u v) z, w⟫`. -/
+/-- *O'Neill's curvature equation $`\{3\}` (commutator form).* For horizontal vectors $`u, v, z` and
+a vertical vector {lean}`w`,
+$`\langle R(u, v) z, w\rangle = \langle (\nabla_u A)(v, z), w\rangle - \langle (\nabla_v A)(u, z), w\rangle - 2 \langle T_{A_u v} z, w\rangle`.
+-/
 theorem inner_curvatureTensor_horizontal_vertical
     {u v z w : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).kerᗮ)
@@ -547,9 +566,10 @@ theorem inner_curvatureTensor_horizontal_vertical
     hXx₁, hXx₂, htXY, htYX, hbr]
   linarith
 
-/-- **O'Neill's curvature equation `{3}` (single-derivative form).** Using the first Bianchi
-identity, `{3}` rewrites with a single derivative `(∇_z A) u v`:
-`⟪R(u, v) z, w⟫ = -⟪(∇_z A) u v, w⟫ - ⟪A_u v, T_w z⟫ + ⟪A_v z, T_w u⟫ + ⟪A_z u, T_w v⟫`. -/
+/-- *O'Neill's curvature equation $`\{3\}` (single-derivative form).* Using the first Bianchi
+identity, $`\{3\}` rewrites with a single derivative $`(\nabla_z A)(u, v)`:
+$`\langle R(u, v) z, w\rangle = -\langle (\nabla_z A)(u, v), w\rangle - \langle A_u v, T_w z\rangle + \langle A_v z, T_w u\rangle + \langle A_z u, T_w v\rangle`.
+-/
 theorem inner_curvatureTensor_horizontal_vertical_eq_neg
     {u v z w : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).kerᗮ)

@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Measure.Differentiable
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.MeasureTheory.Measure.BallRadius
 
+set_option doc.verso true
+
 /-!
 # The volume of geodesic spheres
 
@@ -24,7 +26,7 @@ continuity of open-ball volume at every positive radius.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

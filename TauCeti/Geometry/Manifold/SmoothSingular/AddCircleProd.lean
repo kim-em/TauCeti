@@ -8,32 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.CircleProduct
 public import TauCeti.Geometry.Manifold.SmoothSingular.SingularCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classes of closed forms on `S¹ × Y` without a circle component
+# The classes of closed forms on $`S^1 \times Y` without a circle component
 
-Let `Y` be a boundaryless smooth manifold and `X = AddCircle p × Y`, with the unit vector field
-`∂ₛ = (1, 0)` of the circle factor. A smooth closed form `α` on `X` with `ι_{∂ₛ} α = 0` is the
-pullback along the projection `pr₂ : X → Y` of a closed form on `Y`
-(`TauCeti.SmoothForm.exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero`). So its de Rham
-class is pulled back from `Y`
-(`TauCeti.deRhamCohomology.mk_mem_range_map_snd_of_interior_eq_zero`), and, by the naturality of
-the de Rham homomorphism (`TauCeti.deRhamHom_map`), so is its class in singular cohomology with
-real coefficients (`TauCeti.deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`).
-The projection is stated as `CartesianMonoidalCategory.snd` of
-`TopCat.of (AddCircle p) ⊗ TopCat.of Y`, the form used by the cohomology of products with a circle
-in `TauCeti.AlgebraicTopology.Cohomology.AddCircle`.
+Let $`Y` be a boundaryless smooth manifold and $`X = \operatorname{AddCircle}(p) \times Y`, with the
+unit vector field $`\partial_s = (1, 0)` of the circle factor. A smooth closed form $`\alpha` on
+$`X` with $`\iota_{\partial_s} \alpha = 0` is the pullback along the projection $`pr_2 : X \to Y` of
+a closed form on $`Y`
+({name}`TauCeti.SmoothForm.exists_isClosed_and_mpullback_snd_eq_iff_interior_eq_zero`). So its de
+Rham class is pulled back from $`Y`
+({forward}`TauCeti.deRhamCohomology.mk_mem_range_map_snd_of_interior_eq_zero`), and, by the
+naturality of the de Rham homomorphism ({name}`TauCeti.deRhamHom_map`), so is its class in singular
+cohomology with real coefficients
+({forward}`TauCeti.deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`). The
+projection is stated as {name}`CategoryTheory.CartesianMonoidalCategory.snd` of
+the monoidal product ({name}`CategoryTheory.MonoidalCategoryStruct.tensorObj`) of
+{forward_lean}`TopCat.of (AddCircle (p : ℝ))` and {name}`TopCat.of` $`Y`, the form used by the
+cohomology of products with a circle in
+{module -checked}`TauCeti.AlgebraicTopology.Cohomology.AddCircle`.
 
-For `k + 1 = 2` this is the cohomological form of the conclusion `ι_{∂ₛ} F = 0` of the energy
-argument for the unperturbed Seiberg–Witten equations on `S¹ × Y`: a curvature form satisfying it
-has a real class pulled back from `Y`.
+For $`k + 1 = 2` this is the cohomological form of the conclusion $`\iota_{\partial_s} F = 0` of the
+energy argument for the unperturbed Seiberg–Witten equations on $`S^1 \times Y`: a curvature form
+satisfying it has a real class pulled back from $`Y`.
 
 ## Main results
 
-* `TauCeti.deRhamCohomology.mk_mem_range_map_snd_of_interior_eq_zero`: the de Rham class of a
-  closed form with `ι_{∂ₛ} α = 0` is pulled back from `Y`.
-* `TauCeti.deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`: so is its class
-  in singular cohomology with real coefficients.
+* {forward}`TauCeti.deRhamCohomology.mk_mem_range_map_snd_of_interior_eq_zero`: the de Rham class of
+  a closed form with $`\iota_{\partial_s} \alpha = 0` is pulled back from $`Y`.
+* {forward}`TauCeti.deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`: so is its
+  class in singular cohomology with real coefficients.
 
 ## References
 
@@ -58,9 +65,10 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace Y] [ChartedSpace H Y]
   [IsManifold I ∞ Y]
 
-/-- **Closed forms without a circle component have pulled-back classes.** On `AddCircle p × Y`,
-the de Rham class of a smooth closed form `α` whose contraction with the unit field
-`∂ₛ = (1, 0)` of the circle factor vanishes is pulled back from `Y` along the projection. -/
+/-- *Closed forms without a circle component have pulled-back classes.* On {lean}`AddCircle p × Y`,
+the de Rham class of a smooth closed form {lean}`α` whose contraction with the unit field
+$`\partial_s = (1, 0)` of the circle factor vanishes is pulled back from {lean}`Y` along the
+projection. -/
 theorem mk_mem_range_map_snd_of_interior_eq_zero
     (α : closedForms (𝓘(ℝ).prod I) (AddCircle p × Y) (k + 1))
     (hι : RoughForm.interior (I := 𝓘(ℝ).prod I) (M := AddCircle p × Y) (F := ℝ)
@@ -81,10 +89,10 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {Y : Type} [TopologicalSpace Y] [ChartedSpace H Y] [T2Space Y] [SigmaCompactSpace Y]
   [IsManifold I ∞ Y]
 
-/-- **Closed forms without a circle component have pulled-back real classes.** On
-`AddCircle p × Y`, the singular class with real coefficients of a smooth closed form `α` whose
-contraction with the unit field `∂ₛ = (1, 0)` of the circle factor vanishes is pulled back from
-`Y` along the projection. -/
+/-- *Closed forms without a circle component have pulled-back real classes.* On
+{lean}`AddCircle p × Y`, the singular class with real coefficients of a smooth closed form {lean}`α`
+whose contraction with the unit field $`\partial_s = (1, 0)` of the circle factor vanishes is pulled
+back from {lean}`Y` along the projection. -/
 theorem deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero
     (α : closedForms (𝓘(ℝ).prod I) (AddCircle p × Y) (k + 1))
     (hι : RoughForm.interior (I := 𝓘(ℝ).prod I) (M := AddCircle p × Y) (F := ℝ)

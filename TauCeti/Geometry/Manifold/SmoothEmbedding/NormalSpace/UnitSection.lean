@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Quotient
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Intrinsic unit normal sections
 
 A smooth field of unit vectors along an embedding which are orthogonal to its image is the
 orthogonal representative of a smooth section of the intrinsic normal bundle, of unit length for
-the induced normal metric (`TauCeti.SmoothEmbedding.normalRiemannianMetric`).
+the induced normal metric ({name}`TauCeti.SmoothEmbedding.normalRiemannianMetric`).
 -/
 
 public section

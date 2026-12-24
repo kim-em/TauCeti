@@ -10,31 +10,39 @@ public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian volume of a metric-indexed copy
 
-The copy `TauCeti.WithMetric g` of a manifold `M` carries the metric `g` as its
-`RiemannianBundle` instance, and the tautological map `ofWithMetric : WithMetric g → M` is an
-isometry onto `M` with `g` installed as its fibre metric. By the isometry invariance of the
-Riemannian volume, this map carries the volume of the copy to the volume of `(M, g)`, so integrals
-against the volume of `WithMetric g` are integrals against the volume of `g` on `M` itself.
+The copy $`\operatorname{WithMetric}(g)` (the type {name}`TauCeti.WithMetric` applied to $`g`) of
+a manifold $`M` carries the metric $`g` as its
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance, and the
+tautological map {forward}`TauCeti.WithMetric.ofWithMetric` from $`\operatorname{WithMetric}(g)` to
+$`M` is an isometry onto $`M` with $`g` installed as its fibre metric. By the isometry invariance of
+the Riemannian volume, this map carries the volume of the copy to the volume of $`(M, g)`, so
+integrals against the volume of $`\operatorname{WithMetric}(g)` are integrals against the volume of
+$`g` on $`M` itself.
 
 This lets results proved for the installed metric of a manifold, such as the divergence theorem
 and Green's identities, be applied to the volumes of the copies, which are used to compare two
-metrics on `M` without installing both on the same carrier.
+metrics on $`M` without installing both on the same carrier.
 
-For an equal-dimensional `C¹` immersion, the volume of the image of a measurable set on which
+For an equal-dimensional $`C^1` immersion, the volume of the image of a measurable set on which
 the map is injective equals the volume of that set for the pullback metric.
 
 ## Main results
 
-* `TauCeti.WithMetric.measurePreserving_ofWithMetric`: `ofWithMetric` carries the volume of
-  `WithMetric g` to the volume of `M` with `g` installed.
-* `TauCeti.WithMetric.integral_comp_ofWithMetric`: `∫ φ ∘ ofWithMetric` against the volume of
-  `WithMetric g` is `∫ φ` against the volume of `g` on `M`.
-* `TauCeti.riemannianVolume_image_eq_pullback`: image volume under an equal-dimensional immersion
-  that is injective on the measurable set equals its pullback-metric volume.
+* {forward}`TauCeti.WithMetric.measurePreserving_ofWithMetric`:
+  {forward}`TauCeti.WithMetric.ofWithMetric` carries the volume of $`\operatorname{WithMetric}(g)`
+  to the volume of $`M` with $`g` installed.
+* {forward}`TauCeti.WithMetric.integral_comp_ofWithMetric`:
+  $`\int \varphi \circ \operatorname{ofWithMetric}` against the volume of
+  $`\operatorname{WithMetric}(g)` is $`\int \varphi` against the volume of $`g` on $`M`.
+* {forward}`TauCeti.riemannianVolume_image_eq_pullback`: image volume under an equal-dimensional
+  immersion that is injective on the measurable set equals its pullback-metric volume.
 
 ## References
 
@@ -57,9 +65,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
 
-/-- **The volume of a metric-indexed copy.** The tautological map `ofWithMetric` carries the
-Riemannian volume of `WithMetric g` to the Riemannian volume of `M` with `g` installed as its
-fibre metric. -/
+/-- *The volume of a metric-indexed copy.* The tautological map {name}`ofWithMetric` carries the
+Riemannian volume of {lean}`WithMetric g` to the Riemannian volume of {lean}`M` with {lean}`g`
+installed as its fibre metric. -/
 theorem measurePreserving_ofWithMetric :
     letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     letI : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
@@ -75,8 +83,10 @@ theorem measurePreserving_ofWithMetric :
     rw [coe_homeomorph]
     exact (inner_def x v w).symm
 
-/-- Integration against the volume of the metric-indexed copy `WithMetric g` is integration
-against the volume of `g` on `M`: `∫ φ ∘ ofWithMetric dV_{WithMetric g} = ∫ φ dV_g`. -/
+/-- Integration against the volume of the metric-indexed copy {lean}`WithMetric g` is integration
+against the volume of {lean}`g` on {lean}`M`:
+$`\int \varphi \circ \operatorname{ofWithMetric} \, dV_{\operatorname{WithMetric}(g)} = \int \varphi \, dV_g`.
+-/
 theorem integral_comp_ofWithMetric {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (φ : M → F) :
     ∫ x, φ x.ofWithMetric ∂riemannianVolume I (WithMetric g) =
@@ -108,7 +118,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContinuousRiemannianBundle F (fun y : N ↦ TangentSpace J y)]
 
-/-- The image of a measurable set under an equal-dimensional `C¹` immersion has the
+/-- The image of a measurable set under an equal-dimensional $`C^1` immersion has the
 volume of that set for the pullback metric, provided the map is injective on the set. -/
 theorem riemannianVolume_image_eq_pullback {f : M → N} {s : Set M}
     (hf : ContMDiff I J 1 f) (hi : ∀ x, Function.Injective (mfderiv I J f x))

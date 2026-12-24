@@ -16,53 +16,62 @@ import TauCeti.Geometry.Manifold.ContMDiff.Contraction
 import TauCeti.Geometry.Manifold.DeRham.DisjointUnion
 import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham theorem: the base cases and disjoint unions
 
-Let `M` be a Hausdorff `σ`-compact smooth manifold modelled on a finite-dimensional real model
-with corners. The de Rham theorem asserts that the de Rham homomorphism
-`TauCeti.deRhamHom I M k : H^k_dR(M) → Hᵏ(M; ℝ)` is bijective in every degree. This file proves
-the cases on which a Mayer–Vietoris induction over open sets starts, and the step of that
-induction for disjoint unions. The induction itself, and with it the de Rham theorem, is
-`TauCeti.bijective_deRhamHom` in `TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv`.
+Let $`M` be a Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional real
+model with corners. The de Rham theorem asserts that the de Rham homomorphism
+$`\operatorname{deRhamHom}(I, M, k) : H^k_{dR}(M) \to H^k(M; \mathbb{R})` is bijective in every
+degree. This file proves the cases on which a Mayer–Vietoris induction over open sets starts, and
+the step of that induction for disjoint unions. The induction itself, and with it the de Rham
+theorem, is
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv")}`TauCeti.bijective_deRhamHom`
+in {module -checked}`TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv`.
 
-* **Degree zero.** A degree-zero de Rham class is a locally constant function
-  (`TauCeti.deRhamCohomologyZeroEquiv`), and a degree-zero singular class is determined by its
-  values at points (`TauCeti.singularCohomologyZeroEval`). The de Rham homomorphism preserves these
-  values (`TauCeti.singularCohomologyZeroEval_deRhamHom`), because the integral of a function over
-  a `0`-simplex is its value at the vertex. Since a manifold is locally path-connected, the
-  functions constant on path components are the locally constant ones, so `deRhamHom I M 0` is
-  bijective on every manifold (`TauCeti.bijective_deRhamHom_zero`).
-* **The empty manifold.** Both sides vanish in every degree
-  (`TauCeti.bijective_deRhamHom_of_isEmpty`).
-* **Smoothly contractible manifolds.** If a smooth homotopy contracts `M` to a point, both sides
-  vanish in positive degrees (`TauCeti.subsingleton_deRhamCohomology_of_contraction` and
-  `TauCeti.isZero_singularCohomology_of_contractibleSpace`), so `deRhamHom I M k` is bijective in
-  every degree (`TauCeti.bijective_deRhamHom_of_contraction`). This applies to every nonempty
-  open subset of a chart domain whose image in the chart is star-convex
-  (`TauCeti.bijective_deRhamHom_of_starConvex_image_extChartAt`), boundary and corners included.
-* **Disjoint unions.** For pairwise disjoint open subsets `s i`, restriction identifies the de Rham
-  cohomology of `⋃ i, s i` with the product of those of the `s i`
-  (`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`), and likewise its singular
-  cohomology (`TauCeti.isLimitFanSingularCohomologyOpens`). The de Rham homomorphism commutes with
-  restriction (`TauCeti.deRhamHom_map`), so it is bijective on the union when it is on every `s i`
-  (`TauCeti.bijective_deRhamHom_iSup`).
+* *Degree zero.* A degree-zero de Rham class is a locally constant function
+  ({name}`TauCeti.deRhamCohomologyZeroEquiv`), and a degree-zero singular class is determined by its
+  values at points ({name}`TauCeti.singularCohomologyZeroEval`). The de Rham homomorphism preserves
+  these values ({forward}`TauCeti.singularCohomologyZeroEval_deRhamHom`), because the integral of a
+  function over a $`0`-simplex is its value at the vertex. Since a manifold is locally
+  path-connected, the functions constant on path components are the locally constant ones, so
+  $`\operatorname{deRhamHom}(I, M, 0)` is bijective on every manifold
+  ({forward}`TauCeti.bijective_deRhamHom_zero`).
+* *The empty manifold.* Both sides vanish in every degree
+  ({forward}`TauCeti.bijective_deRhamHom_of_isEmpty`).
+* *Smoothly contractible manifolds.* If a smooth homotopy contracts $`M` to a point, both sides
+  vanish in positive degrees ({name}`TauCeti.subsingleton_deRhamCohomology_of_contraction` and
+  {name}`TauCeti.isZero_singularCohomology_of_contractibleSpace`), so
+  $`\operatorname{deRhamHom}(I, M, k)` is bijective in every degree
+  ({forward}`TauCeti.bijective_deRhamHom_of_contraction`). This applies to every nonempty open
+  subset of a chart domain whose image in the chart is star-convex
+  ({forward}`TauCeti.bijective_deRhamHom_of_starConvex_image_extChartAt`), boundary and corners
+  included.
+* *Disjoint unions.* For pairwise disjoint open subsets $`s(i)`, restriction identifies the de Rham
+  cohomology of $`\bigcup i, s i` with the product of those of the $`s(i)`
+  ({name}`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`), and likewise its singular
+  cohomology ({name}`TauCeti.isLimitFanSingularCohomologyOpens`). The de Rham homomorphism commutes
+  with restriction ({name}`TauCeti.deRhamHom_map`), so it is bijective on the union when it is on
+  every $`s(i)` ({forward}`TauCeti.bijective_deRhamHom_iSup`).
 
 ## Main results
 
-* `TauCeti.singularCohomologyZeroEval_deRhamHom`: in degree zero, the de Rham homomorphism
+* {forward}`TauCeti.singularCohomologyZeroEval_deRhamHom`: in degree zero, the de Rham homomorphism
   preserves values at points.
-* `TauCeti.bijective_deRhamHom_zero`: the de Rham theorem in degree zero.
-* `TauCeti.bijective_deRhamHom_of_isEmpty`, `TauCeti.bijective_deRhamHom_of_contraction`,
-  `TauCeti.bijective_deRhamHom_of_starConvex_image_extChartAt`: the de Rham theorem on the empty
-  manifold, on smoothly contractible manifolds and on star-convex chart domains.
-* `TauCeti.bijective_deRhamHom_iSup`: the de Rham theorem passes to unions of pairwise disjoint
-  open sets.
+* {forward}`TauCeti.bijective_deRhamHom_zero`: the de Rham theorem in degree zero.
+* {forward}`TauCeti.bijective_deRhamHom_of_isEmpty`,
+  {forward}`TauCeti.bijective_deRhamHom_of_contraction`,
+  {forward}`TauCeti.bijective_deRhamHom_of_starConvex_image_extChartAt`: the de Rham theorem on the
+  empty manifold, on smoothly contractible manifolds and on star-convex chart domains.
+* {forward}`TauCeti.bijective_deRhamHom_iSup`: the de Rham theorem passes to unions of pairwise
+  disjoint open sets.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 18 (the proof of Theorem 18.14).
 -/
 
@@ -79,9 +88,9 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type) [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 
-/-- **The de Rham homomorphism preserves values in degree zero**: the singular class
-`deRhamHom c` of a degree-zero de Rham class `c` takes at each point `x` the value at `x` of the
-locally constant function representing `c`. -/
+/-- *The de Rham homomorphism preserves values in degree zero*: the singular class
+$`\operatorname{deRhamHom}(c)` of a degree-zero de Rham class {lean}`c` takes at each point
+{lean}`x` the value at {lean}`x` of the locally constant function representing {lean}`c`. -/
 @[simp]
 theorem singularCohomologyZeroEval_deRhamHom (c : deRhamCohomology I M 0) (x : M) :
     singularCohomologyZeroEval (X := TopCat.of M) x (deRhamHom I M 0 c) =
@@ -104,10 +113,10 @@ theorem singularCohomologyZeroEval_deRhamHom (c : deRhamCohomology I M 0) (x : M
   rw [RoughForm.eq_ofFunction φ.val.val, SmoothSimplex.integral_equiv₀_symm_ofFunction]
   simp
 
-/-- **The de Rham theorem in degree zero**: on every Hausdorff `σ`-compact smooth manifold
+/-- *The de Rham theorem in degree zero*: on every Hausdorff $`\sigma`-compact smooth manifold
 modelled on a finite-dimensional real model with corners, the de Rham homomorphism
-`H⁰_dR(M) → H⁰(M; ℝ)` is bijective. Both sides are the real functions on `M` that are constant on
-path components. -/
+$`H^0_{dR}(M) \to H^0(M; \mathbb{R})` is bijective. Both sides are the real functions on {lean}`M`
+that are constant on path components. -/
 theorem bijective_deRhamHom_zero : Function.Bijective (deRhamHom I M 0) := by
   refine ⟨(injective_iff_map_eq_zero _).2 fun c hc ↦ ?_, fun u ↦ ?_⟩
   · refine (deRhamCohomologyZeroEquiv I M).map_eq_zero_iff.1 (LocallyConstant.ext fun x ↦ ?_)
@@ -123,7 +132,7 @@ theorem bijective_deRhamHom_zero : Function.Bijective (deRhamHom I M 0) := by
     rw [singularCohomologyZeroEval_deRhamHom, LinearEquiv.apply_symm_apply,
       LocallyConstant.coe_mk]
 
-/-- **The de Rham theorem on the empty manifold**: both de Rham and singular cohomology of the
+/-- *The de Rham theorem on the empty manifold*: both de Rham and singular cohomology of the
 empty manifold vanish, so the de Rham homomorphism is bijective in every degree. -/
 theorem bijective_deRhamHom_of_isEmpty [IsEmpty M] (k : ℕ) :
     Function.Bijective (deRhamHom I M k) := by
@@ -132,10 +141,10 @@ theorem bijective_deRhamHom_of_isEmpty [IsEmpty M] (k : ℕ) :
     (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ) (TopCat.of M) k)
   exact Function.bijective_of_subsingleton' _
 
-/-- **The de Rham theorem on a smoothly contractible manifold**: if `F : M × [0, 1] → M` is a
-smooth homotopy from the identity of `M` to the constant map at `c`, then the de Rham
-homomorphism of `M` is bijective in every degree. In positive degrees both sides vanish; in
-degree zero this is `TauCeti.bijective_deRhamHom_zero`. -/
+/-- *The de Rham theorem on a smoothly contractible manifold*: if $`F : M \times [0, 1] \to M` is a
+smooth homotopy from the identity of {lean}`M` to the constant map at {lean}`c`, then the de Rham
+homomorphism of {lean}`M` is bijective in every degree. In positive degrees both sides vanish; in
+degree zero this is {name}`TauCeti.bijective_deRhamHom_zero`. -/
 theorem bijective_deRhamHom_of_contraction {F : M × Icc (0 : ℝ) 1 → M}
     (hF : ContMDiff (I.prod (𝓡∂ 1)) I ∞ F) {c : M} (hF₀ : ∀ x, F (x, 0) = x)
     (hF₁ : ∀ x, F (x, 1) = c) (k : ℕ) : Function.Bijective (deRhamHom I M k) := by
@@ -153,10 +162,10 @@ theorem bijective_deRhamHom_of_contraction {F : M × Icc (0 : ℝ) 1 → M}
   exact Function.bijective_of_subsingleton' _
 
 omit [SigmaCompactSpace M] in
-/-- **The de Rham theorem on star-convex chart domains**: if an open subset `U` of `M` lies in the
-domain of the extended chart at `x` and its image in the chart is star-convex about the image of a
-point `c ∈ U`, then the de Rham homomorphism of `U` is bijective in every degree. The manifold may
-have boundary or corners. -/
+/-- *The de Rham theorem on star-convex chart domains*: if an open subset {lean}`U` of {lean}`M`
+lies in the domain of the extended chart at {lean}`x` and its image in the chart is star-convex
+about the image of a point $`c \in U`, then the de Rham homomorphism of {lean}`U` is bijective in
+every degree. The manifold may have boundary or corners. -/
 theorem bijective_deRhamHom_of_starConvex_image_extChartAt {x : M} {U : TopologicalSpace.Opens M}
     [SigmaCompactSpace U] (hU : (U : Set M) ⊆ (extChartAt I x).source) (c : U)
     (hc : StarConvex ℝ (extChartAt I x c) (extChartAt I x '' (U : Set M))) (k : ℕ) :
@@ -169,12 +178,13 @@ theorem bijective_deRhamHom_of_starConvex_image_extChartAt {x : M} {U : Topologi
 
 omit [SigmaCompactSpace M] in
 open Function in
-/-- **The disjoint-union step of the de Rham theorem**: if the de Rham homomorphism is bijective in
-degree `k` on each of a family of pairwise disjoint open subsets `s i` of `M`, then it is bijective
-in degree `k` on their union. Both de Rham and singular cohomology of the union are the products
-of those of the `s i` (`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`,
-`TauCeti.isLimitFanSingularCohomologyOpens`), and the de Rham homomorphism commutes with the
-restrictions (`TauCeti.deRhamHom_map`). -/
+/-- *The disjoint-union step of the de Rham theorem*: if the de Rham homomorphism is bijective in
+degree {lean}`k` on each of a family of pairwise disjoint open subsets $`s(i)` of {lean}`M`, then it
+is bijective in degree {lean}`k` on their union. Both de Rham and singular cohomology of the union
+are the products of those of the $`s(i)`
+({name}`TauCeti.deRhamCohomology.bijective_pi_map_inclusion_iSup`,
+{name}`TauCeti.isLimitFanSingularCohomologyOpens`), and the de Rham homomorphism commutes with the
+restrictions ({name}`TauCeti.deRhamHom_map`). -/
 theorem bijective_deRhamHom_iSup {ι : Type} {s : ι → TopologicalSpace.Opens M}
     (hs : Pairwise (Disjoint on s)) [∀ i, SigmaCompactSpace (s i)]
     [SigmaCompactSpace (⨆ i, s i : TopologicalSpace.Opens M)] (k : ℕ)

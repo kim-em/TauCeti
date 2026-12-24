@@ -8,28 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import Mathlib.LinearAlgebra.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coordinates for Riemannian volume density
 
-The Riemannian volume density in a chart transforms by the absolute Jacobian determinant of a
-change of coordinates. This file identifies the frame-change matrix in
-`TauCeti.chartVolumeDensity_changeFrame` with the matrix of Mathlib's tangent coordinate change,
-then states the resulting coordinate formula and its coordinate-domain form.
+The Riemannian volume density in a chart transforms by the absolute Jacobian determinant of a change
+of coordinates. This file identifies the frame-change matrix in
+{name}`TauCeti.chartVolumeDensity_changeFrame` with the matrix of Mathlib's tangent coordinate
+change, then states the resulting coordinate formula and its coordinate-domain form.
 
 These formulas are the compatibility needed to assemble the chart densities into a measure on a
 manifold. They apply to manifolds with boundary and corners: derivatives are taken within the
 range of the model with corners, exactly as in Mathlib's tangent-bundle construction.
 
-The convention follows J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM
+The convention follows J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM
 176 (2018), Proposition 2.44.
 
 ## Main results
 
-* `TauCeti.chartVolumeDensity_changeChart`: the volume density transforms by the absolute
+* {forward}`TauCeti.chartVolumeDensity_changeChart`: the volume density transforms by the absolute
   determinant of the tangent coordinate change.
-* `TauCeti.chartVolumeDensity_symm_apply_changeChart_fderivWithin`: the coordinate-domain form
-  used by change-of-variables arguments.
+* {forward}`TauCeti.chartVolumeDensity_symm_apply_changeChart_fderivWithin`: the coordinate-domain
+  form used by change-of-variables arguments.
 -/
 
 public section
@@ -60,8 +63,9 @@ theorem chartVolumeDensity_changeChart (α β : M) {x : M}
   exact chartVolumeDensity_changeFrame α β hα hβ
 
 /-- The coordinate-domain form of the density transition law. At a point in the source of the
-extended change from the `α` chart to the `β` chart, the source density pulled back by the
-inverse `α` chart is the target density multiplied by the absolute Jacobian determinant. -/
+extended change from the {lean}`α` chart to the {lean}`β` chart, the source density pulled back by
+the inverse {lean}`α` chart is the target density multiplied by the absolute Jacobian determinant.
+-/
 theorem chartVolumeDensity_symm_apply_changeChart_fderivWithin (α β : M) {y : E}
     (hy : y ∈ ((extChartAt I α).symm ≫ extChartAt I β).source) :
     chartVolumeDensity (I := I) α ((extChartAt I α).symm y) =

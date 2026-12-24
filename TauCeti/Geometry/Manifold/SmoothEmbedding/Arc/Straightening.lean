@@ -13,60 +13,66 @@ public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Topology.Circle.Arc
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening a concordance near an arc
 
-Let `F : S¹ × ℝ → M × ℝ` be a smooth concordance (`TauCeti.SmoothEmbedding.Concordance`) from a
-circle embedding `f` to a circle embedding `g` in a boundaryless manifold `M` modelled on a
-finite-dimensional real normed space, and let `L : S¹ → M` be a smooth map with which `f` and `g`
-agree near a point `z₀`. If `F` agrees with the strip `L × id : (z, t) ↦ (L z, t)` to first order
-along the whole line `{z₀} × ℝ` (same values and same derivatives at every `(z₀, t)`), then `F` can
-be replaced by a concordance from `f` to `g` which coincides with `L × id` on a neighbourhood of
-that line, and with `F` off any prescribed neighbourhood of it
-(`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`).
+Let $`F : S^1 \times \mathbb{R} \to M \times \mathbb{R}` be a smooth concordance
+({name}`TauCeti.SmoothEmbedding.Concordance`) from a circle embedding $`f` to a circle embedding
+$`g` in a boundaryless manifold $`M` modelled on a finite-dimensional real normed space, and let
+$`L : S^1 \to M` be a smooth map with which $`f` and $`g` agree near a point $`z_0`. If $`F` agrees
+with the strip $`L \times id : (z, t) \mapsto (L z, t)` to first order along the whole line
+$`\{z_0\} \times \mathbb{R}` (same values and same derivatives at every $`(z_0, t)`), then $`F` can
+be replaced by a concordance from $`f` to $`g` which coincides with $`L \times id` on a
+neighbourhood of that line, and with $`F` off any prescribed neighbourhood of it
+({forward}`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`).
 
 This is the concordance analogue of straightening a circle embedding near a point
-(`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`), with the point
-replaced by a line of the annulus. For knots in a sphere it is how a concordance between knots in
-connected-sum position is made the standard strip near an arc, which is what the connected sum of
-concordances needs.
+({name (scope := "TauCeti.Geometry.Manifold.SmoothIsotopy.Straightening")}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`),
+with the point replaced by a line of the annulus. For knots in a sphere it is how a concordance
+between knots in connected-sum position is made the standard strip near an arc, which is what the
+connected sum of concordances needs.
 
-The new concordance is a splice in coordinates. Read `F` and `L × id` in the coordinates
-`(θ, t) ↦ (z₀ exp (θ i), t)` of the annulus and in the chart at `L z₀` times the identity of the
-time line, as two maps `k` and `l` of a strip `|θ| < r` into `E × ℝ`. They agree on the line
-`θ = 0`, have there the same injective derivative `A` (which does not depend on `t`), and agree
-outright near the two ends `t ≤ 0` and `t ≥ 1`, where `F` is `f × id` or `g × id`. With a smooth
-cutoff `χ` which is `1` on `[-1, 1]` and vanishes off `(-2, 2)`, the spliced map
-`k + χ (θ / δ) (l - k)` (`TauCeti.spliceAlong`) is `l` for `|θ| ≤ δ` and `k` for `|θ| ≥ 2δ`.
+The new concordance is a splice in coordinates. Read $`F` and $`L \times id` in the coordinates
+$`(\theta, t) \mapsto (z_0 \exp(\theta i), t)` of the annulus and in the chart at $`L z_0` times the
+identity of the time line, as two maps $`k` and $`l` of a strip $`|\theta| < r` into
+$`E \times \mathbb{R}`. They agree on the line $`\theta = 0`, have there the same injective
+derivative $`A` (which does not depend on $`t`), and agree outright near the two ends $`t \le 0` and
+$`t \ge 1`, where $`F` is $`f \times id` or $`g \times id`. With a smooth cutoff $`\chi` which is
+$`1` on $`[-1, 1]` and vanishes off $`(-2, 2)`, the spliced map
+$`k + \chi (\theta / \delta) (l - k)` ({name}`TauCeti.spliceAlong`) is $`l` for
+$`|\theta| \le \delta` and $`k` for $`|\theta| \ge 2\delta`.
 
-* Since `l - k` vanishes on the line, it is `o(θ)` uniformly in `t`, so the term coming from the
-  derivative of the cutoff is small, and on a fixed strip the derivative of every spliced map stays
-  close to `A`, uniformly in `δ`. A left inverse `P` of `A` then makes `P` of the spliced map
-  approximate the identity on the convex strip, so the spliced map is injective there, with
-  injective derivative (`Convex.injOn_and_injective_of_norm_hasFDerivWithin_sub_le`, via Mathlib's
-  `ApproximatesLinearOn.injOn`).
-* The image under `F` of the complement of the arc is closed, since `F` is a closed embedding, and
-  misses the compact segment `F ({z₀} × [0, 1])`; for small `δ` the modified stretch stays in a
-  uniform neighbourhood of that segment avoiding it.
-* The splice is a convex combination of `k` and `l`, so it keeps the open slab `0 < t < 1`, and it
-  is `k` near the two ends, so the collars are kept.
+* Since $`l - k` vanishes on the line, it is $`o(\theta)` uniformly in $`t`, so the term coming from
+  the derivative of the cutoff is small, and on a fixed strip the derivative of every spliced map
+  stays close to $`A`, uniformly in $`\delta`. A left inverse $`P` of $`A` then makes $`P` of the
+  spliced map approximate the identity on the convex strip, so the spliced map is injective there,
+  with injective derivative ({name}`Convex.injOn_and_injective_of_norm_hasFDerivWithin_sub_le`, via
+  Mathlib's {name}`ApproximatesLinearOn.injOn`).
+* The image under $`F` of the complement of the arc is closed, since $`F` is a closed embedding, and
+  misses the compact segment $`F(\{z_0\} \times [0, 1])`; for small $`\delta` the modified stretch
+  stays in a uniform neighbourhood of that segment avoiding it.
+* The splice is a convex combination of $`k` and $`l`, so it keeps the open slab $`0 < t < 1`, and
+  it is $`k` near the two ends, so the collars are kept.
 
 Read back through the chart, the spliced map is a smooth embedding which is a collared track from
-`f` to `g`, that is, a concordance.
+$`f` to $`g`, that is, a concordance.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`: a concordance
-  which agrees with `L × id` to first order along `{z₀} × ℝ` can be replaced by one which agrees
-  with `L × id` near `{z₀} × ℝ`, and with the original concordance off a given neighbourhood of
-  that line.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.exists_eventuallyEq_prodMap_of_mfderiv_eq`: a
+  concordance which agrees with $`L \times id` to first order along $`\{z_0\} \times \mathbb{R}` can
+  be replaced by one which agrees with $`L \times id` near $`\{z_0\} \times \mathbb{R}`, and with
+  the original concordance off a given neighbourhood of that line.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer (1976),
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer (1976),
   Chapter 8, for concordances and isotopies of embeddings.
-* J. F. P. Hudson, *Concordance, isotopy, and diffeotopy*, Ann. of Math. 91 (1970), 425–448.
+* J. F. P. Hudson, _Concordance, isotopy, and diffeotopy_, Ann. of Math. 91 (1970), 425–448.
 -/
 
 public section
@@ -78,7 +84,7 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-! ### Coordinates along the line `{z₀} × ℝ` of `S¹ × ℝ` -/
+/-! ### Coordinates along the line $`\{z_0\} \times \mathbb{R}` of $`S^1 \times \mathbb{R}` -/
 
 section Coordinates
 
@@ -86,13 +92,14 @@ open Complex (arg)
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- The angle of `z` seen from `z₀`, in `(-π, π]`. -/
+/-- The angle of {lean}`z` seen from {lean}`z₀`, in $`(-\pi, \pi]`. -/
 private def angle (z₀ z : Circle) : ℝ := arg (z₀⁻¹ * z : Circle)
 
-/-- Coordinates `(θ, t) ↦ (z₀ exp (θ i), t)` of `S¹ × ℝ` near `{z₀} × ℝ`. -/
+/-- Coordinates $`(\theta, t) \mapsto (z_0 \exp(\theta i), t)` of $`S^1 \times \mathbb{R}` near
+$`\{z_0\} \times \mathbb{R}`. -/
 private def toCyl (z₀ : Circle) (u : ℝ × ℝ) : Circle × ℝ := (z₀ * Circle.exp u.1, u.2)
 
-/-- The inverse coordinates `(z, t) ↦ (angle z₀ z, t)`. -/
+/-- The inverse coordinates {lean}`fun ((z, t) : Circle × ℝ) => (angle z₀ z, t)`. -/
 private def ofCyl (z₀ : Circle) (x : Circle × ℝ) : ℝ × ℝ := (angle z₀ x.1, x.2)
 
 private theorem ofCyl_fst (z₀ : Circle) (x : Circle × ℝ) :
@@ -172,8 +179,9 @@ attribute [local instance] finrank_real_complex_fact'
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- The map `F : S¹ × ℝ → M × ℝ` with its values over the arc `|angle z₀ z| < ρ` replaced by those
-of a map `h` of the strip, read through the chart `φ`. -/
+/-- The map $`F : S^1 \times \mathbb{R} \to M \times \mathbb{R}` with its values over the arc
+$`|\operatorname{angle}(z_0, z)| < \rho` replaced by those of a map {lean}`h` of the strip, read
+through the chart {lean}`φ`. -/
 private def spliceTrack (F : Circle × ℝ → M × ℝ) (φ : OpenPartialHomeomorph M E) (z₀ : Circle)
     (ρ : ℝ) (h : ℝ × ℝ → E × ℝ) (x : Circle × ℝ) : M × ℝ :=
   if |angle z₀ x.1| < ρ then Prod.map φ.symm id (h (ofCyl z₀ x)) else F x
@@ -187,7 +195,7 @@ private theorem spliceTrack_of_abs_lt {x : Circle × ℝ} (hx : |angle z₀ x.1|
   simp [spliceTrack, hx]
 
 omit [NormedSpace ℝ E] [ChartedSpace E M] in
-/-- Where `h` is `F` read in the chart, the spliced track is `F`. -/
+/-- Where {lean}`h` is {lean}`F` read in the chart, the spliced track is {lean}`F`. -/
 private theorem spliceTrack_of_eq (hFφ : ∀ u : ℝ × ℝ, |u.1| < ρ → (F (toCyl z₀ u)).1 ∈ φ.source)
     {x : Circle × ℝ} (hx : |angle z₀ x.1| < ρ →
       h (ofCyl z₀ x) = Prod.map φ id (F (toCyl z₀ (ofCyl z₀ x)))) :
@@ -200,9 +208,9 @@ private theorem spliceTrack_of_eq (hFφ : ∀ u : ℝ × ℝ, |u.1| < ρ → (F 
     ext <;> simp [φ.left_inv this]
   · rfl
 
-/-- **The spliced track is immersive over the arc.** Where it is read through the chart, the spliced
-track is `h` in the coordinates of the strip, so its derivative is injective wherever that of `h`
-is. -/
+/-- *The spliced track is immersive over the arc.* Where it is read through the chart, the spliced
+track is {lean}`h` in the coordinates of the strip, so its derivative is injective wherever that of
+{lean}`h` is. -/
 private theorem injective_mfderiv_spliceTrack (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
     (hρπ : ρ ≤ Real.pi) (hhφ : ∀ u : ℝ × ℝ, |u.1| < ρ → (h u).1 ∈ φ.target)
     (hC : ContDiffOn ℝ ∞ h {u | |u.1| < ρ})
@@ -242,11 +250,12 @@ private theorem injective_mfderiv_spliceTrack (hφ : φ ∈ IsManifold.maximalAt
 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-/-- **The spliced track is a smooth embedding and a collared track.** Let `F` be a smooth
-embedding which is a collared track from `f` to `g`, and let `h` be a smooth map of the strip
-`|u.1| < ρ` into the chart, injective with injective derivative there, which is `F` read in the
-chart where `a ≤ |u.1|` or near the two ends, and whose remaining values avoid the image under `F`
-of the complement of the arc. Then the spliced track is again such an embedding. -/
+/-- *The spliced track is a smooth embedding and a collared track.* Let {lean}`F` be a smooth
+embedding which is a collared track from {lean}`f` to {lean}`g`, and let {lean}`h` be a smooth map
+of the strip $`|u_1| < \rho` into the chart, injective with injective derivative there, which is
+{lean}`F` read in the chart where $`a \le |u_1|` or near the two ends, and whose remaining values
+avoid the image under {lean}`F` of the complement of the arc. Then the spliced track is again such
+an embedding. -/
 private theorem isSmoothEmbedding_spliceTrack {f g : Circle → M}
     (hF : IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)) ∞ F)
     (hFc : IsCollaredTrack f g F) (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -361,9 +370,10 @@ private theorem isSmoothEmbedding_spliceTrack {f g : Circle → M}
     (hGc.isClosedEmbedding hsmooth.continuous hGinj).isEmbedding⟩, hGc⟩
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M] in
-/-- **The derivatives along the line, read in coordinates.** If `F` and `L × id` agree to first
-order at the points `(z₀, t)`, then so do the maps `k` and `l` reading them in the coordinates of
-the strip and in the chart, and their common derivative is injective when `F` is an immersion. -/
+/-- *The derivatives along the line, read in coordinates.* If {lean}`F` and $`L \times id` agree to
+first order at the points $`(z_0, t)`, then so do the maps $`k` and $`l` reading them in the
+coordinates of the strip and in the chart, and their common derivative is injective when {lean}`F`
+is an immersion. -/
 private theorem exists_hasFDerivAt_prodMap_comp {F : Circle × ℝ → M × ℝ}
     (hF : IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ)) (𝓘(ℝ, E).prod 𝓘(ℝ)) ∞ F) {L : Circle → M}
     (hL : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ L) (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
@@ -436,10 +446,11 @@ attribute [local instance] finrank_real_complex_fact'
 
 variable {E : Type*} [TopologicalSpace E] {M : Type*} [TopologicalSpace M]
 
-/-- **A strip of coordinates along the line.** For a collared track `F` from `f` to `g` which is
-`L × id` along `{z₀} × ℝ`, where `f` and `g` agree with `L` near `z₀`, there is a strip
-`|u.1| < r` of coordinates on which `F` and `L × id` land in the chart `φ` at `L z₀` and agree near
-the two ends, and whose arc lies in a given neighbourhood `U` of `z₀`. -/
+/-- *A strip of coordinates along the line.* For a collared track {lean}`F` from {lean}`f` to
+{lean}`g` which is $`L \times id` along $`\{z_0\} \times \mathbb{R}`, where {lean}`f` and {lean}`g`
+agree with {lean}`L` near {lean}`z₀`, there is a strip $`|u_1| < r` of coordinates on which
+{lean}`F` and $`L \times id` land in the chart {lean}`φ` at {lean}`L z₀` and agree near the two
+ends, and whose arc lies in a given neighbourhood {lean}`U` of {lean}`z₀`. -/
 private theorem exists_pos_strip {f g L : Circle → M} {F : Circle × ℝ → M × ℝ}
     (hFc : IsCollaredTrack f g F) (hF : Continuous F) (hL : Continuous L) {z₀ : Circle}
     {φ : OpenPartialHomeomorph M E} (hLφ : L z₀ ∈ φ.source) (hf : f =ᶠ[𝓝 z₀] L)
@@ -553,12 +564,13 @@ private theorem exists_pos_dist_lt_avoiding_image {F : Circle × ℝ → M × �
 
 namespace SmoothEmbedding.Concordance
 
-/-- **Straightening a concordance near a line.** Let `F` be a smooth concordance from `f` to `g`
-between circle embeddings in a boundaryless manifold `M`, and `L` a smooth map of the circle into
-`M` with which `f` and `g` agree near `z₀`. If `F` agrees with `L × id` to first order at every
-point `(z₀, t)`, then there is a concordance `G` from `f` to `g` which is `L × id` on a
-neighbourhood of the line `{z₀} × ℝ`, and is `F` off `U × ℝ` for any given neighbourhood `U` of
-`z₀`. -/
+/-- *Straightening a concordance near a line.* Let {lean}`F` be a smooth concordance from {lean}`f`
+to {lean}`g` between circle embeddings in a boundaryless manifold {lean}`M`, and {lean}`L` a smooth
+map of the circle into {lean}`M` with which {lean}`f` and {lean}`g` agree near {lean}`z₀`. If
+{lean}`F` agrees with $`L \times id` to first order at every point $`(z_0, t)`, then there is a
+concordance $`G` from {lean}`f` to {lean}`g` which is $`L \times id` on a neighbourhood of the line
+$`\{z_0\} \times \mathbb{R}`, and is {lean}`F` off $`U \times \mathbb{R}` for any given
+neighbourhood {lean}`U` of {lean}`z₀`. -/
 theorem exists_eventuallyEq_prodMap_of_mfderiv_eq
     {f g : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) ∞ Circle M} (F : Concordance f g)
     {L : Circle → M} (hL : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ L) {z₀ : Circle}

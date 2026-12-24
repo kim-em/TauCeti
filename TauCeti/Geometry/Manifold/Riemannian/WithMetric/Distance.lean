@@ -15,33 +15,39 @@ import TauCeti.Geometry.Manifold.Riemannian.Distance.LocalComparison
 import TauCeti.Topology.Instances.ENNReal
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Distance
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distance comparison and completeness for Riemannian metrics
 
-If a Riemannian metric `g` uniformly dominates the given tangent norms on `M`, the
-identification `ofWithMetric : WithMetric g → M` is Lipschitz for Riemannian extended distance.
-When `M` is complete for that distance, the copy carrying `g` is complete as well. Symmetrically,
-if the given tangent norms dominate `g`, then `toWithMetric g` is Lipschitz, and if `g` is a
-constant multiple `C²` of the given squared norms, the Riemannian extended distance of the copy is
-exactly `C` times that of `M` (`TauCeti.WithMetric.riemannianEDist_toWithMetric_eq_mul`).
-Extended distances allow points in distinct connected components to be infinitely far apart.
-The Lipschitz comparisons allow a zero factor when the source is a pseudometric space.
-Under two-sided uniform tangent comparison with factors `C` and `D`, a minimizing segment
-of `g` stays within reference distance `C * D * t * dist x y` of its start at time `t ∈ [0, 1]`
-(`TauCeti.IsGeodesicSegment.dist_ofWithMetric_le`).
+If a Riemannian metric $`g` uniformly dominates the given tangent norms on $`M`, the identification
+{name (full := TauCeti.WithMetric.ofWithMetric)}`ofWithMetric`
+$`\colon \operatorname{WithMetric}(g) \to M` is Lipschitz for Riemannian extended distance. When
+$`M` is complete for that distance, the copy carrying $`g` is complete as well. Symmetrically, if
+the given tangent norms dominate $`g`, then $`\operatorname{toWithMetric}(g)` is Lipschitz, and if
+$`g` is a constant multiple $`C^2` of the given squared norms, the Riemannian extended distance of
+the copy is exactly $`C` times that of $`M`
+({forward}`TauCeti.WithMetric.riemannianEDist_toWithMetric_eq_mul`). Extended distances allow points
+in distinct connected components to be infinitely far apart. The Lipschitz comparisons allow a zero
+factor when the source is a pseudometric space. Under two-sided uniform tangent comparison with
+factors $`C` and $`D`, a minimizing segment of $`g` stays within reference distance
+$`C \cdot D \cdot t \cdot \operatorname{dist}(x, y)` of its start at time $`t \in [0, 1]`
+({forward}`TauCeti.IsGeodesicSegment.dist_ofWithMetric_le`).
 
-`riemannianEDist_toWithMetric_le_mul_toWithMetric` compares the intrinsic distances of two
-bundled metrics on the same manifold from a pointwise quadratic-form bound.
-`continuousOn_riemannianEDist_of_le_exp_mul` gives joint continuity in time and both
-endpoints under uniform exponential distance comparison.
+{forward (full := TauCeti.WithMetric.riemannianEDist_toWithMetric_le_mul_toWithMetric)}`riemannianEDist_toWithMetric_le_mul_toWithMetric`
+compares the intrinsic distances of two bundled metrics on the same manifold from a pointwise
+quadratic-form bound.
+{forward (full := TauCeti.WithMetric.continuousOn_riemannianEDist_of_le_exp_mul)}`continuousOn_riemannianEDist_of_le_exp_mul`
+gives joint continuity in time and both endpoints under uniform exponential distance comparison.
 
 The constant-rescaling law is adapted from the formalizations in
 [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
 [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 
-The carrier and tangent-norm comparison are provided by `TauCeti.WithMetric`.
-See M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 7, §3, Lemma 3.3.
+The carrier and tangent-norm comparison are provided by {name}`TauCeti.WithMetric`.
+See M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 7, §3, Lemma 3.3.
 -/
 
 public section
@@ -141,8 +147,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
 
-/-- If the given squared tangent norms are bounded by `C²` times `g`, forgetting the copy
-carrying `g` increases Riemannian extended distance by at most the factor `C`.
+/-- If the given squared tangent norms are bounded by $`C^2` times {lean}`g`, forgetting the copy
+carrying {lean}`g` increases Riemannian extended distance by at most the factor {lean}`C`.
 The factor may vanish when the source distance is finite. -/
 theorem riemannianEDist_ofWithMetric_le_mul {C : ℝ≥0}
     (hg : ∀ x (v : TangentSpace I x), ‖v‖ ^ 2 ≤ (C : ℝ) ^ 2 * g.inner x v v)
@@ -152,9 +158,9 @@ theorem riemannianEDist_ofWithMetric_le_mul {C : ℝ≥0}
     (fun z v ↦ norm_mfderiv_ofWithMetric_le_mul
       (hg z.ofWithMetric (mfderiv I I ofWithMetric z v))) h
 
-/-- If `g` is bounded by `C²` times the given squared tangent norms, passing to the copy carrying
-`g` increases Riemannian extended distance by at most the factor `C`.
-The factor may vanish when the source distance is finite. -/
+/-- If {lean}`g` is bounded by $`C^2` times the given squared tangent norms, passing to the copy
+carrying {lean}`g` increases Riemannian extended distance by at most the factor {lean}`C`. The
+factor may vanish when the source distance is finite. -/
 theorem riemannianEDist_toWithMetric_le_mul {C : ℝ≥0}
     (hg : ∀ x (v : TangentSpace I x), g.inner x v v ≤ (C : ℝ) ^ 2 * ‖v‖ ^ 2)
     {x y : M} (h : C ≠ 0 ∨ riemannianEDist I x y < ⊤) :
@@ -162,9 +168,10 @@ theorem riemannianEDist_toWithMetric_le_mul {C : ℝ≥0}
   Manifold.riemannianEDist_le_mul_of_ne_zero_or_lt_top contMDiff_toWithMetric
     (fun z v ↦ norm_mfderiv_toWithMetric_le_mul (hg z v)) h
 
-/-- If `g` is `C²` times the given squared tangent norms, for a positive constant `C`, then the
-Riemannian extended distance of the copy carrying `g` is `C` times that of `M`. For instance,
-rescaling a metric by a constant `c > 0` multiplies its Riemannian distance by `√c`. -/
+/-- If {lean}`g` is $`C^2` times the given squared tangent norms, for a positive constant {lean}`C`,
+then the Riemannian extended distance of the copy carrying {lean}`g` is {lean}`C` times that of
+{lean}`M`. For instance, rescaling a metric by a constant $`c > 0` multiplies its Riemannian
+distance by $`\sqrt{c}`. -/
 theorem riemannianEDist_toWithMetric_eq_mul {C : ℝ≥0} (hC0 : C ≠ 0)
     (hg : ∀ x (v : TangentSpace I x), g.inner x v v = (C : ℝ) ^ 2 * ‖v‖ ^ 2) (x y : M) :
     riemannianEDist I (toWithMetric g x) (toWithMetric g y) = C * riemannianEDist I x y := by
@@ -250,8 +257,9 @@ variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M] [IsManifold I 1 M
   [IsRiemannianManifold I M]
   {g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
 
-/-- If the given squared tangent norms are bounded by `C²` times `g` and the copy is equipped
-with its Riemannian distance, `ofWithMetric` is `C`-Lipschitz for positive `C`. -/
+/-- If the given squared tangent norms are bounded by $`C^2` times {lean}`g` and the copy is
+equipped with its Riemannian distance, {name}`ofWithMetric` is {lean}`C`-Lipschitz for positive
+{lean}`C`. -/
 theorem lipschitzWith_ofWithMetric [PseudoEMetricSpace (WithMetric g)]
     [IsRiemannianManifold I (WithMetric g)] {C : ℝ≥0} (hC0 : C ≠ 0)
     (hg : ∀ x (v : TangentSpace I x), ‖v‖ ^ 2 ≤ (C : ℝ) ^ 2 * g.inner x v v) :
@@ -278,7 +286,7 @@ variable {M : Type*} [PseudoEMetricSpace M] [ChartedSpace H M] [IsManifold I 1 M
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
   {g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
 
-/-- Forgetting the metric copy is `C`-Lipschitz under a squared tangent norm comparison.
+/-- Forgetting the metric copy is {lean}`C`-Lipschitz under a squared tangent norm comparison.
 The comparison factor may vanish because the source distance is finite. -/
 theorem lipschitzWith_ofWithMetric_of_pseudoMetricSpace [PseudoMetricSpace (WithMetric g)]
     [IsRiemannianManifold I (WithMetric g)] {C : ℝ≥0}
@@ -290,7 +298,7 @@ theorem lipschitzWith_ofWithMetric_of_pseudoMetricSpace [PseudoMetricSpace (With
   exact norm_mfderiv_ofWithMetric_le_mul
     (hg z.ofWithMetric (mfderiv I I ofWithMetric z v))
 
-/-- Passing to the metric copy is `C`-Lipschitz under a squared tangent norm comparison.
+/-- Passing to the metric copy is {lean}`C`-Lipschitz under a squared tangent norm comparison.
 The comparison factor may vanish because the source distance is finite. -/
 theorem lipschitzWith_toWithMetric_of_pseudoMetricSpace {M : Type*} [PseudoMetricSpace M]
     [ChartedSpace H M]
@@ -304,11 +312,11 @@ theorem lipschitzWith_toWithMetric_of_pseudoMetricSpace {M : Type*} [PseudoMetri
   intro z v
   exact norm_mfderiv_toWithMetric_le_mul (hg z v)
 
-/-- A two-sided uniform tangent-metric comparison confines any minimizing segment of `g`
-in the original metric. At time `t ∈ [0, 1]` its original distance from the start is at
-most `C * D * t` times the original distance between the endpoints.
+/-- A two-sided uniform tangent-metric comparison confines any minimizing segment of {lean}`g`
+in the original metric. At time $`t \in [0, 1]` its original distance from the start is at
+most $`C \cdot D \cdot t` times the original distance between the endpoints.
 This is the confinement step used in the proof of Morgan and Tian,
-*Ricci Flow and the Poincaré Conjecture*, Theorem 1.36. -/
+_Ricci Flow and the Poincaré Conjecture_, Theorem 1.36. -/
 theorem _root_.TauCeti.IsGeodesicSegment.dist_ofWithMetric_le
     {M : Type*} [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I 1 M]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsRiemannianManifold I M]
@@ -379,8 +387,8 @@ theorem toReal_riemannianEDist_toWithMetric_eq_dist
 
 end RealDistance
 
-/-- Multiplying a bundled metric by `c²`, for `c > 0`, multiplies its intrinsic extended
-distances by `c`, including infinite distances between components. -/
+/-- Multiplying a bundled metric by $`c^2`, for $`c > 0`, multiplies its intrinsic extended
+distances by {lean}`c`, including infinite distances between components. -/
 theorem riemannianEDist_rescale_const_sq
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))

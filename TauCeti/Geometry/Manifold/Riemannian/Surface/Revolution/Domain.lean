@@ -8,15 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Metric
 public import TauCeti.Geometry.Manifold.Riemannian.Induced
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced Riemannian metric on an open revolution parameter domain
 
-A `C^(n+1)` regular profile of nonzero radius determines a genuine `C^n` Riemannian metric
+A $`C^{n+1}` regular profile of nonzero radius determines a genuine $`C^n` Riemannian metric
 on each open coordinate domain where it is regular. No global regularity, injectivity of the
 parametrization or completeness is required. Conversely, a Riemannian metric given by the first
 fundamental form forces a nonzero radius and a regular profile
-(`TauCeti.SurfaceOfRevolution.radius_ne_zero_and_profileSpeedSq_pos`).
+({forward}`TauCeti.SurfaceOfRevolution.radius_ne_zero_and_profileSpeedSq_pos`).
 
 Ported from Yangyang Li's formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/tree/b442a9f3077a4be3823b712ec92b2335dd34e771/ForTauCeti/Geometry/Manifold/Riemannian/Surface/Revolution).
@@ -70,7 +73,7 @@ theorem injective_mvfderiv_parametrization_subtype {f g : ℝ → ℝ} {U : Open
     ((NormedSpace.fromTangentSpace p.val).injective
       (injective_fderiv_parametrization hf hg hr hs hwz))
 
-/-- The native `Cⁿ` Riemannian metric induced by a regular surface of revolution on an
+/-- The native $`C^n` Riemannian metric induced by a regular surface of revolution on an
 arbitrary open parameter domain. -/
 def riemannianMetric {n : ℕ∞ω} {f g : ℝ → ℝ} (U : Opens P)
     (hf : ∀ p : U, ContDiffAt ℝ (n + 1) f p.val.2)

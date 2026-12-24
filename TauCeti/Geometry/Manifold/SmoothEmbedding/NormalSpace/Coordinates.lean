@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Intrinsic normal spaces in tangent coordinates
 
-The intrinsic normal space of an embedding is the quotient of the ambient tangent space
-by the image of its differential. In tangent-bundle trivializations this becomes the
-quotient of the ambient model space by the range of `inTangentCoordinates` of the differential.
-The identification is a continuous linear equivalence and carries ambient tangent classes
-to their coordinate classes. Its forward and inverse maps are computed on representatives.
+The intrinsic normal space of an embedding is the quotient of the ambient tangent space by the image
+of its differential. In tangent-bundle trivializations this becomes the quotient of the ambient
+model space by the range of {name}`inTangentCoordinates` of the differential. The identification is
+a continuous linear equivalence and carries ambient tangent classes to their coordinate classes. Its
+forward and inverse maps are computed on representatives.
 
 The coordinate differential has a continuous left inverse on the chart overlap. Thus it
 is a split-injective operator family, to which local fixed-complement constructions can
 be applied when assembling normal-bundle trivializations. No metric, finite-dimensionality,
 or choice of a normal complement is needed for these identifications.
 
-The construction uses Mathlib's `ContinuousLinearMap.inCoordinates_eq` and the quotient
-transport `ContinuousLinearEquiv.quotientEquiv`.
-Reference: M. Hirsch, *Differential Topology*, Chapter 4, §5 (normal bundles).
+The construction uses Mathlib's {name}`ContinuousLinearMap.inCoordinates_eq` and the quotient
+transport {name}`ContinuousLinearEquiv.quotientEquiv`.
+Reference: M. Hirsch, _Differential Topology_, Chapter 4, §5 (normal bundles).
 -/
 
 public section

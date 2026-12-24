@@ -7,26 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Energy
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-dual energies against the Riemannian measure
 
-On an oriented Riemannian manifold of dimension `k + k`,
-`TauCeti.Geometry.Manifold.Riemannian.SelfDual.Energy` states its energy identities for integrals
-of top forms `∫_M f vol`. This file restates the Chern–Weil identity
-`∫ |α|² = 2 ∫ |α⁺|² - ∫_M α ∧ α` and its consequences for exact forms against the Riemannian
-volume measure, through `TauCeti.SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm`.
+On an oriented Riemannian manifold of dimension $`k + k`,
+{module}`TauCeti.Geometry.Manifold.Riemannian.SelfDual.Energy` states its energy identities for
+integrals of top forms $`\int_M f \operatorname{vol}`. This file restates the Chern–Weil identity
+$`\int |\alpha|^2 = 2 \int |\alpha^+|^2 - \int_M \alpha \land \alpha` and its consequences for exact
+forms against the Riemannian volume measure, through
+{name}`TauCeti.SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm`.
 
 ## Main results
 
-* `TauCeti.SmoothForm.integral_inner_self_eq_two_mul_sub`: **Chern–Weil against the Riemannian
-  measure**, `∫ |α|² = 2 ∫ |α⁺|² - ∫_M α ∧ α` for a compactly supported smooth `k`-form `α`. For
-  the curvature of a connection on a line bundle over a closed four-manifold, `∫_M α ∧ α` is a
-  characteristic number, so the self-dual energy controls the whole energy.
-* `TauCeti.SmoothForm.integral_inner_selfDualPart_eq_inner_antiSelfDualPart`,
-  `TauCeti.SmoothForm.integral_inner_self_eq_two_mul_selfDualPart_of_mem_exactForms`: on a
-  boundaryless manifold, a compactly supported exact form `β` has `∫ |β⁺|² = ∫ |β⁻|²`, hence
-  `∫ |β|² = 2 ∫ |β⁺|²`.
+* {forward}`TauCeti.SmoothForm.integral_inner_self_eq_two_mul_sub`: *Chern–Weil against the
+  Riemannian measure*, $`\int |\alpha|^2 = 2 \int |\alpha^+|^2 - \int_M \alpha \land \alpha` for a
+  compactly supported smooth $`k`-form $`\alpha`. For the curvature of a connection on a line bundle
+  over a closed four-manifold, $`\int_M \alpha \land \alpha` is a characteristic number, so the
+  self-dual energy controls the whole energy.
+* {forward}`TauCeti.SmoothForm.integral_inner_selfDualPart_eq_inner_antiSelfDualPart`,
+  {forward}`TauCeti.SmoothForm.integral_inner_self_eq_two_mul_selfDualPart_of_mem_exactForms`: on a
+  boundaryless manifold, a compactly supported exact form $`\beta` has
+  $`\int |\beta^+|^2 = \int |\beta^-|^2`, hence $`\int |\beta|^2 = 2 \int |\beta^+|^2`.
 -/
 
 public section
@@ -49,12 +54,12 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := 1) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **Chern–Weil against the Riemannian measure.** On an oriented Riemannian manifold of dimension
-`k + k`, a compactly supported smooth `k`-form `α` has
-`∫ |α|² = 2 ∫ |α⁺|² - ∫_M α ∧ α`, with the energies integrated against the Riemannian volume
-measure. This combines
-`TauCeti.SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm_eq_add` and
-`TauCeti.SmoothForm.integralTopForm_wedge_self`. -/
+/-- *Chern–Weil against the Riemannian measure.* On an oriented Riemannian manifold of dimension
+$`k + k`, a compactly supported smooth {lean}`k`-form {lean}`α` has
+$`\int |\alpha|^2 = 2 \int |\alpha^+|^2 - \int_M \alpha \land \alpha`, with the energies integrated
+against the Riemannian volume measure. This combines
+{name}`TauCeti.SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm_eq_add` and
+{name}`TauCeti.SmoothForm.integralTopForm_wedge_self`. -/
 theorem integral_inner_self_eq_two_mul_sub (o : Manifold.Orientation I M (Fin (k + k)))
     {α : SmoothForm I M ℝ k} (hα : α ∈ compactlySupportedForms I M k) :
     ∫ x, alternatingFormInner (TangentSpace I x) k (α.val x) (α.val x) ∂riemannianVolume I M =
@@ -76,11 +81,11 @@ section Exact
 
 variable [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The self-dual and anti-self-dual parts of an exact form have equal energy against the
-Riemannian measure**: on an oriented boundaryless Riemannian manifold of dimension `k + k`, a
-compactly supported exact `k`-form `β` satisfies `∫ |β⁺|² = ∫ |β⁻|²`. This is
-`TauCeti.SmoothForm.integralTopForm_inner_selfDualPart_eq_inner_antiSelfDualPart` against the
-Riemannian volume measure. -/
+/-- *The self-dual and anti-self-dual parts of an exact form have equal energy against the
+Riemannian measure*: on an oriented boundaryless Riemannian manifold of dimension $`k + k`, a
+compactly supported exact {lean}`k`-form {lean}`β` satisfies $`\int |\beta^+|^2 = \int |\beta^-|^2`.
+This is {name}`TauCeti.SmoothForm.integralTopForm_inner_selfDualPart_eq_inner_antiSelfDualPart`
+against the Riemannian volume measure. -/
 theorem integral_inner_selfDualPart_eq_inner_antiSelfDualPart
     (o : Manifold.Orientation I M (Fin (k + k))) {β : SmoothForm I M ℝ k}
     (hβ : β ∈ exactForms I M k) (hc : β ∈ compactlySupportedForms I M k) :
@@ -94,9 +99,10 @@ theorem integral_inner_selfDualPart_eq_inner_antiSelfDualPart
     integralTopForm_inner_self_smul_riemannianVolumeForm o
       (antiSelfDualPart_mem_compactlySupportedForms o hc)] at h
 
-/-- **The energy of an exact form is twice its self-dual energy**: on an oriented boundaryless
-Riemannian manifold of dimension `k + k`, a compactly supported exact `k`-form `β` satisfies
-`∫ |β|² = 2 ∫ |β⁺|²` against the Riemannian volume measure, since `∫_M β ∧ β = 0`. -/
+/-- *The energy of an exact form is twice its self-dual energy*: on an oriented boundaryless
+Riemannian manifold of dimension $`k + k`, a compactly supported exact {lean}`k`-form {lean}`β`
+satisfies $`\int |\beta|^2 = 2 \int |\beta^+|^2` against the Riemannian volume measure, since
+$`\int_M \beta \land \beta = 0`. -/
 theorem integral_inner_self_eq_two_mul_selfDualPart_of_mem_exactForms
     (o : Manifold.Orientation I M (Fin (k + k))) {β : SmoothForm I M ℝ k}
     (hβ : β ∈ exactForms I M k) (hc : β ∈ compactlySupportedForms I M k) :

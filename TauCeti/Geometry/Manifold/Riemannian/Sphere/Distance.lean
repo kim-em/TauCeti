@@ -18,44 +18,50 @@ import TauCeti.Geometry.Manifold.Riemannian.Sphere.Geodesic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Gradient
 import TauCeti.Geometry.Sphere.Connected
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian distance of the round sphere
 
-For the round metric on the unit sphere `Sⁿ` of a real inner product space `E`, the Riemannian
-distance between two points `x` and `y` is the angle `∠ x y = arccos ⟪x, y⟫` between them. In
-dimension `n = 0` the sphere is two points at infinite distance, so the formula holds there only
-for `y ≠ -x`.
+For the round metric on the unit sphere $`S^n` of a real inner product space $`E`, the Riemannian
+distance between two points $`x` and $`y` is the angle
+$`\angle x\, y = \operatorname{arccos} \langle x, y\rangle` between them. In dimension $`n = 0` the
+sphere is two points at infinite distance, so the formula holds there only for $`y \ne -x`.
 
-* **The angle is a lower bound.** For `0 < c < 1` the function `z ↦ arccos (c ⟪x, z⟫)` is smooth
-  on `Sⁿ`, and the length `√(1 - ⟪x, z⟫²)` of the round gradient of `z ↦ ⟪x, z⟫`
-  (`TauCeti.norm_mgradient_inner_coe_sphere_sq`) makes its differential have norm at most `1`.
-  So the difference of its values at `x` and `y`, which tends to `∠ x y` as `c → 1`, is at most
-  the distance (`TauCeti.Manifold.edist_le_mul_riemannianEDist`). The function `arccos ⟪x, ·⟫`
-  itself is not differentiable at `±x`, which is why the parameter `c` is needed.
-* **The angle is attained.** Unless `y = -x`, the great circle from `x` towards the tangential
-  part `y - ⟪x, y⟫ x` of `y` (`TauCeti.sphereGreatCircle`) has unit speed and reaches `y` at the
-  time `∠ x y`. For `y = -x` any great circle through `x` reaches `-x` at the time `π`; one exists
-  in positive dimension.
+* *The angle is a lower bound.* For $`0 < c < 1` the function
+  $`z \mapsto \operatorname{arccos}(c \langle x, z\rangle)` is smooth on $`S^n`, and the length
+  $`\sqrt{1 - \langle x, z\rangle^2}` of the round gradient of $`z \mapsto \langle x, z\rangle`
+  ({name}`TauCeti.norm_mgradient_inner_coe_sphere_sq`) makes its differential have norm at most
+  $`1`. So the difference of its values at $`x` and $`y`, which tends to $`\angle x\, y` as
+  $`c \to 1`, is at most the distance ({name}`TauCeti.Manifold.edist_le_mul_riemannianEDist`). The
+  function $`\operatorname{arccos} \langle x, \cdot\rangle` itself is not differentiable at
+  $`\pm x`, which is why the parameter $`c` is needed.
+* *The angle is attained.* Unless $`y = -x`, the great circle from $`x` towards the tangential part
+  $`y - \langle x, y\rangle x` of $`y` ({name}`TauCeti.sphereGreatCircle`) has unit speed and
+  reaches $`y` at the time $`\angle x\, y`. For $`y = -x` any great circle through $`x` reaches
+  $`-x` at the time $`\pi`; one exists in positive dimension.
 
 ## Main results
 
-* `TauCeti.ofReal_angle_le_riemannianEDist_sphere`: the angle is at most the round distance.
-* `TauCeti.riemannianEDist_sphere_of_ne_neg`: the round distance between non-antipodal points is
-  their angle.
-* `TauCeti.riemannianEDist_sphere`: in positive dimension, the round distance is the angle.
-* `TauCeti.riemannianEDist_self_neg_sphere`: in positive dimension, antipodal points are at distance
-  `π`.
-* `TauCeti.riemannianEDist_sphere_le_pi`: in positive dimension, the round distance is at most
-  `π`.
-* `TauCeti.Manifold.range_eq_connectedComponentIn_and_riemannianEDist_le`: a sphere image
+* {forward}`TauCeti.ofReal_angle_le_riemannianEDist_sphere`: the angle is at most the round
+  distance.
+* {forward}`TauCeti.riemannianEDist_sphere_of_ne_neg`: the round distance between non-antipodal
+  points is their angle.
+* {forward}`TauCeti.riemannianEDist_sphere`: in positive dimension, the round distance is the angle.
+* {forward}`TauCeti.riemannianEDist_self_neg_sphere`: in positive dimension, antipodal points are at
+  distance $`\pi`.
+* {forward}`TauCeti.riemannianEDist_sphere_le_pi`: in positive dimension, the round distance is at
+  most $`\pi`.
+* {forward}`TauCeti.Manifold.range_eq_connectedComponentIn_and_riemannianEDist_le`: a sphere image
   that is relatively open in a set is a connected component with controlled ambient distances.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 6
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 6
   (the distance of the round sphere).
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 46.1
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 46.1
   (transverse spherical sections).
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -73,15 +79,17 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- For points `x, z` of the unit sphere and `|c| < 1`, `|c ⟪x, z⟫| < 1`. -/
+/-- For points $`x, z` of the unit sphere and $`|c| < 1`, {lean}`|c * inner ℝ (x : E) (z : E)| < 1`.
+-/
 private theorem abs_mul_inner_coe_sphere_lt_one {c : ℝ} (hc : |c| < 1) (x z : sphere (0 : E) 1) :
     |c * inner ℝ (x : E) (z : E)| < 1 := by
   rw [abs_mul]
   exact (mul_le_of_le_one_right (abs_nonneg c) (abs_le.2 (real_inner_mem_Icc_of_norm_eq_one
     (norm_eq_of_mem_sphere x) (norm_eq_of_mem_sphere z)))).trans_lt hc
 
-/-- For `|c| < 1` the function `z ↦ arccos (c ⟪x, z⟫)` is `C¹` on the sphere: its argument stays in
-`[-|c|, |c|]`, away from the singular points `±1` of `arccos`. -/
+/-- For $`|c| < 1` the function $`z \mapsto \operatorname{arccos}(c \langle x, z\rangle)` is $`C^1`
+on the sphere: its argument stays in $`[-|c|, |c|]`, away from the singular points $`\pm1` of
+{name (full := Filter.Tendsto.arccos)}`arccos`. -/
 private theorem contMDiff_arccos_mul_inner_coe_sphere {c : ℝ} (hc : |c| < 1)
     (x : sphere (0 : E) 1) :
     ContMDiff (𝓡 n) 𝓘(ℝ) 1 ((fun r ↦ Real.arccos (c * r)) ∘
@@ -92,9 +100,10 @@ private theorem contMDiff_arccos_mul_inner_coe_sphere {c : ℝ} (hc : |c| < 1)
     (Real.contDiffAt_arccos hcz.1.ne' hcz.2.ne).comp _ (contDiffAt_id.const_smul c)
   exact hφ.contMDiffAt.comp z ((contMDiff_inner_coe_sphere (x : E)).of_le (by simp) z)
 
-/-- For `0 < c < 1` the differential of `z ↦ arccos (c ⟪x, z⟫)` on the sphere has norm at most `1`
-for the round metric: it is `-c / √(1 - (c s)²)` times the differential of `z ↦ ⟪x, z⟫`, whose
-round gradient has length `√(1 - s²)`, where `s = ⟪x, z⟫`. -/
+/-- For $`0 < c < 1` the differential of $`z \mapsto \operatorname{arccos}(c \langle x, z\rangle)`
+on the sphere has norm at most $`1` for the round metric: it is $`-c / \sqrt{1 - (c s)^2}` times the
+differential of $`z \mapsto \langle x, z\rangle`, whose round gradient has length $`\sqrt{1 - s^2}`,
+where $`s = \langle x, z\rangle`. -/
 private theorem norm_mvfderiv_arccos_mul_inner_coe_sphere_le {c : ℝ} (hc₀ : 0 < c) (hc₁ : c < 1)
     (x z : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) z) :
     ‖mvfderiv (𝓡 n) ((fun r ↦ Real.arccos (c * r)) ∘
@@ -131,9 +140,10 @@ private theorem norm_mvfderiv_arccos_mul_inner_coe_sphere_le {c : ℝ} (hc₀ : 
         rw [← mul_assoc]
         exact mul_le_of_le_one_left (norm_nonneg v) hfac
 
-/-- For `0 < c < 1` and points `x, y` of the sphere, `arccos (c ⟪x, y⟫) - arccos c` is at most the
-round distance from `x` to `y`: the function `z ↦ arccos (c ⟪x, z⟫)` takes the value `arccos c` at
-`x`, and its differential has norm at most `1`. -/
+/-- For $`0 < c < 1` and points $`x, y` of the sphere,
+{lean}`Real.arccos (c * inner ℝ (x : E) (y : E)) - Real.arccos c` is at most the round distance from
+{lean}`x` to {lean}`y`: the function $`z \mapsto \operatorname{arccos}(c \langle x, z\rangle)` takes
+the value $`\operatorname{arccos}(c)` at {lean}`x`, and its differential has norm at most $`1`. -/
 private theorem ofReal_arccos_mul_sub_arccos_le_riemannianEDist_sphere {c : ℝ} (hc₀ : 0 < c)
     (hc₁ : c < 1) (x y : sphere (0 : E) 1) :
     ENNReal.ofReal (Real.arccos (c * inner ℝ (x : E) (y : E)) - Real.arccos c) ≤
@@ -151,8 +161,9 @@ private theorem ofReal_arccos_mul_sub_arccos_le_riemannianEDist_sphere {c : ℝ}
   rw [abs_sub_comm] at h
   exact (ENNReal.ofReal_le_ofReal (le_abs_self _)).trans h
 
-/-- **The angle is at most the round distance.** For any two points `x, y` of the unit sphere, the
-angle `∠ x y = arccos ⟪x, y⟫` is at most their Riemannian distance for the round metric. -/
+/-- *The angle is at most the round distance.* For any two points $`x, y` of the unit sphere, the
+angle $`\angle x\, y = \operatorname{arccos} \langle x, y\rangle` is at most their Riemannian
+distance for the round metric. -/
 theorem ofReal_angle_le_riemannianEDist_sphere (x y : sphere (0 : E) 1) :
     ENNReal.ofReal (angle (x : E) (y : E)) ≤ Manifold.riemannianEDist (𝓡 n) x y := by
   set s := inner ℝ (x : E) (y : E)
@@ -171,8 +182,9 @@ theorem ofReal_angle_le_riemannianEDist_sphere (x y : sphere (0 : E) 1) :
   filter_upwards [Ioo_mem_nhdsLT one_pos] with c hc
   exact ofReal_arccos_mul_sub_arccos_le_riemannianEDist_sphere hc.1 hc.2 x y
 
-/-- If the great circle from `x` in the direction `q` reaches `y` at the time `θ ≥ 0`, the round
-distance from `x` to `y` is at most `θ`: great circles have unit speed. -/
+/-- If the great circle from {lean}`x` in the direction {lean}`q` reaches {lean}`y` at the time
+$`\theta \ge 0`, the round distance from {lean}`x` to {lean}`y` is at most {lean}`θ`: great circles
+have unit speed. -/
 private theorem riemannianEDist_sphere_le_of_sphereGreatCircle_eq {x y q : sphere (0 : E) 1}
     (hq : inner ℝ (x : E) (q : E) = 0) {θ : ℝ} (hθ : 0 ≤ θ)
     (hy : sphereGreatCircle x q hq θ = y) :
@@ -186,10 +198,11 @@ private theorem riemannianEDist_sphere_le_of_sphereGreatCircle_eq {x y q : spher
         rw [Manifold.pathELength_eq_of_norm_curveVelocity_eq_one fun t _ ↦
           norm_curveVelocity_sphereGreatCircle x q hq t, sub_zero]
 
-/-- **The round distance between non-antipodal points.** If `y ≠ -x`, the Riemannian distance
-between the points `x` and `y` of the unit sphere for the round metric is the angle
-`∠ x y = arccos ⟪x, y⟫`. This holds in every dimension; in dimension `0` the sphere has the two
-points `±x`, and `x` is at distance `0` from itself. -/
+/-- *The round distance between non-antipodal points.* If $`y \ne -x`, the Riemannian distance
+between the points {lean}`x` and {lean}`y` of the unit sphere for the round metric is the angle
+$`\angle x\, y = \operatorname{arccos} \langle x, y\rangle`. This holds in every dimension; in
+dimension $`0` the sphere has the two points $`\pm x`, and {lean}`x` is at distance $`0` from
+itself. -/
 theorem riemannianEDist_sphere_of_ne_neg {x y : sphere (0 : E) 1} (h : y ≠ -x) :
     Manifold.riemannianEDist (𝓡 n) x y = ENNReal.ofReal (angle (x : E) (y : E)) := by
   refine le_antisymm ?_ (ofReal_angle_le_riemannianEDist_sphere x y)
@@ -235,10 +248,10 @@ theorem riemannianEDist_sphere_of_ne_neg {x y : sphere (0 : E) 1} (h : y ≠ -x)
     (norm_eq_of_mem_sphere y), Real.cos_arccos hs1.1 hs1.2, hsin]
   simp [q, smul_smul, hwpos.ne', w]
 
-/-- **The round distance is the angle.** In positive dimension, the Riemannian distance between
-any two points `x` and `y` of the unit sphere for the round metric is the angle
-`∠ x y = arccos ⟪x, y⟫`. In dimension `0` the two points of the sphere are at infinite distance,
-while their angle is `π`. -/
+/-- *The round distance is the angle.* In positive dimension, the Riemannian distance between any
+two points {lean}`x` and {lean}`y` of the unit sphere for the round metric is the angle
+$`\angle x\, y = \operatorname{arccos} \langle x, y\rangle`. In dimension $`0` the two points of the
+sphere are at infinite distance, while their angle is $`\pi`. -/
 theorem riemannianEDist_sphere (hn : n ≠ 0) (x y : sphere (0 : E) 1) :
     Manifold.riemannianEDist (𝓡 n) x y = ENNReal.ofReal (angle (x : E) (y : E)) := by
   rcases ne_or_eq y (-x) with h | rfl
@@ -254,8 +267,8 @@ theorem riemannianEDist_sphere (hn : n ≠ 0) (x y : sphere (0 : E) 1) :
   ext
   simp
 
-/-- **Antipodal points are at distance `π`.** In positive dimension, the round distance from a
-point of the unit sphere to its antipode is `π`. -/
+/-- *Antipodal points are at distance $`\pi`.* In positive dimension, the round distance from a
+point of the unit sphere to its antipode is $`\pi`. -/
 @[simp]
 theorem riemannianEDist_self_neg_sphere (hn : n ≠ 0) (x : sphere (0 : E) 1) :
     Manifold.riemannianEDist (𝓡 n) x (-x) = ENNReal.ofReal Real.pi := by
@@ -263,7 +276,7 @@ theorem riemannianEDist_self_neg_sphere (hn : n ≠ 0) (x : sphere (0 : E) 1) :
     angle_self_neg_of_ne_zero (ne_zero_of_mem_unit_sphere x)]
 
 /-- In positive dimension, the round distance between any two points of the unit sphere is
-at most `π`. -/
+at most $`\pi`. -/
 theorem riemannianEDist_sphere_le_pi (hn : n ≠ 0) (x y : sphere (0 : E) 1) :
     Manifold.riemannianEDist (𝓡 n) x y ≤ ENNReal.ofReal Real.pi := by
   rw [riemannianEDist_sphere hn]

@@ -9,52 +9,59 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.StarImmersion
 
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.ContDiff
 import TauCeti.Geometry.Manifold.SmoothTriangulation.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small perturbations of embeddings of complexes
 
-A map `f : |K| → E` of the realization of a complex on a finite vertex type into a normed space
-which is `Cⁿ` on every closed simplex, `1 ≤ n`, is a star immersion (Munkres' immersion of a
+A map $`f : |K| \to E` of the realization of a complex on a finite vertex type into a normed space
+which is $`C^n` on every closed simplex, $`1 \le n`, is a star immersion (Munkres' immersion of a
 complex) exactly when it separates nearby points uniformly in barycentric coordinates
-(`TauCeti.isStarImmersion_iff_exists_pos_mul_norm_sub_le`, in `SmoothTriangulation.StarImmersion`).
+({name}`TauCeti.isStarImmersion_iff_exists_pos_mul_norm_sub_le`, in
+{module}`TauCeti.Geometry.Manifold.SmoothTriangulation.StarImmersion`).
 
 This characterization makes star immersions stable under perturbations that are small in the
-Lipschitz sense. If `f` is moreover injective, it is antilipschitz in barycentric coordinates,
-and by `AntilipschitzWith.add_sub_lipschitzWith` so is every map `g` for which `g - f` is
-Lipschitz with a small enough constant. Then `g` is again an injective star immersion as soon as
-it is `Cᵐ` on every closed simplex. This is Munkres' theorem that a `δ`-approximation of an
-embedding of a finite complex is again an embedding, with the first-order closeness of `g` to `f`
+Lipschitz sense. If $`f` is moreover injective, it is antilipschitz in barycentric coordinates,
+and by {name}`AntilipschitzWith.add_sub_lipschitzWith` so is every map $`g` for which $`g - f` is
+Lipschitz with a small enough constant. Then $`g` is again an injective star immersion as soon as
+it is $`C^m` on every closed simplex. This is Munkres' theorem that a $`\delta`-approximation of an
+embedding of a finite complex is again an embedding, with the first-order closeness of $`g` to $`f`
 measured by a Lipschitz constant across all simplices at once.
 
-The approximation may live on a subdivision: `g` may be defined on `|L|` and compared with
-`f ∘ φ` for an injective map `φ : |L| → |K|` which separates nearby points uniformly in
-barycentric coordinates. The bound on `δ` depends only on `f`, not on `φ`. For the canonical maps
-of the edgewise subdivisions of `K` this gives one `δ` for all of them
-(`TauCeti.IsStarImmersion.exists_pos_forall_isStarImmersion_and_injective_edgewiseSubdivision`).
-The secant maps of `f` on fine edgewise subdivisions are such approximations, and so are their
-interpolations with `f` by a cut-off function `φ` which is `Cᵐ` on every closed simplex:
-`AffineMap.lineMap (f (π x)) (s x) (φ (π x))`, with `s` the secant map and `π` the canonical map
-onto `|K|`. Such an interpolation is rectilinear on the simplices of the subdivision where
-`φ = 1` and agrees with `f` where `φ = 0`, and it is again an injective star immersion on every
-fine enough edgewise subdivision. This is how an embedding is made rectilinear near a compact set
-while it is kept fixed away from it, when local rectilinear triangulations are fitted together.
+The approximation may live on a subdivision: $`g` may be defined on $`|L|` and compared with
+$`f \circ \varphi` for an injective map $`\varphi : |L| \to |K|` which separates nearby points
+uniformly in barycentric coordinates. The bound on $`\delta` depends only on $`f`, not on
+$`\varphi`. For the canonical maps of the edgewise subdivisions of $`K` this gives one $`\delta` for
+all of them
+({forward}`TauCeti.IsStarImmersion.exists_pos_forall_isStarImmersion_and_injective_edgewiseSubdivision`).
+The secant maps of $`f` on fine edgewise subdivisions are such approximations, and so are their
+interpolations with $`f` by a cut-off function $`\varphi` which is $`C^m` on every closed simplex:
+$`\operatorname{lineMap}(f(\pi(x)), s(x), \varphi(\pi(x)))`, with $`s` the secant map and $`\pi` the
+canonical map onto $`|K|`. Such an interpolation is rectilinear on the simplices of the subdivision
+where $`\varphi = 1` and agrees with $`f` where $`\varphi = 0`, and it is again an injective star
+immersion on every fine enough edgewise subdivision. This is how an embedding is made rectilinear
+near a compact set while it is kept fixed away from it, when local rectilinear triangulations are
+fitted together.
 
 ## Main results
 
-* `TauCeti.IsStarImmersion.exists_pos_forall_isStarImmersion_and_injective`: maps whose
-  difference with an injective star immersion, read through a reference map `φ`, is Lipschitz with
-  a small constant are injective star immersions.
-* `TauCeti.IsStarImmersion.exists_pos_forall_isStarImmersion_and_injective_edgewiseSubdivision`:
+* {forward}`TauCeti.IsStarImmersion.exists_pos_forall_isStarImmersion_and_injective`: maps whose
+  difference with an injective star immersion, read through a reference map $`\varphi`, is Lipschitz
+  with a small constant are injective star immersions.
+* {forward}`TauCeti.IsStarImmersion.exists_pos_forall_isStarImmersion_and_injective_edgewiseSubdivision`:
   the same on all edgewise subdivisions, with a constant independent of the subdivision.
-* `TauCeti.IsStarImmersion.eventually_isStarImmersion_and_injective_lineMap_secantMap`:
+* {forward}`TauCeti.IsStarImmersion.eventually_isStarImmersion_and_injective_lineMap_secantMap`:
   the interpolation of an injective star immersion with its secant map by a cut-off function is
   an injective star immersion on all sufficiently fine edgewise subdivisions.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
-  Section 8 (`δ`-approximations of immersions and embeddings of complexes) and Theorems 10.5–10.6.
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
+  Section 8 ($`\delta`-approximations of immersions and embeddings of complexes) and Theorems
+  10.5–10.6.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -70,14 +77,14 @@ variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsStarImmersion
 
-/-- **Small perturbations of embeddings are embeddings** (Munkres' `δ`-approximations). Let `f` be
-an injective `Cⁿ` star immersion, `1 ≤ n`, of a complex `K` on a finite vertex type into a normed
-space. There is `δ > 0` with the following property. Let `φ : |L| → |K|` be an injective map from
-the realization of a complex on a finite vertex type which separates nearby points uniformly in
-barycentric coordinates, such as the canonical map of a subdivision, and let `g : |L| → E` be `Cᵐ`
-on every closed simplex of `L`, `1 ≤ m`. If `g - f ∘ φ` is `δ`-Lipschitz in the barycentric
-coordinates of `K`, then `g` is an injective `Cᵐ` star immersion. The constant `δ` depends only
-on `f`. -/
+/-- *Small perturbations of embeddings are embeddings* (Munkres' $`\delta`-approximations). Let
+{lean}`f` be an injective $`C^n` star immersion, $`1 \le n`, of a complex {lean}`K` on a finite
+vertex type into a normed space. There is $`\delta > 0` with the following property. Let
+$`\varphi : |L| \to |K|` be an injective map from the realization of a complex on a finite vertex
+type which separates nearby points uniformly in barycentric coordinates, such as the canonical map
+of a subdivision, and let $`g : |L| \to E` be $`C^m` on every closed simplex of $`L`, $`1 \le m`. If
+$`g - f \circ \varphi` is $`\delta`-Lipschitz in the barycentric coordinates of {lean}`K`, then $`g`
+is an injective $`C^m` star immersion. The constant $`\delta` depends only on {lean}`f`. -/
 theorem exists_pos_forall_isStarImmersion_and_injective (h : IsStarImmersion n f) (hn : 1 ≤ n)
     (hf : Injective f) :
     ∃ δ > 0, ∀ {κ : Type*} [Fintype κ] {L : AbstractSimplicialComplex κ}
@@ -119,12 +126,13 @@ theorem exists_pos_forall_isStarImmersion_and_injective (h : IsStarImmersion n f
     rw [hxy, sub_self, norm_zero, mul_zero] at h0
     exact Subtype.ext (DFunLike.coe_injective (sub_eq_zero.mp (norm_le_zero_iff.mp h0)))
 
-/-- **Small perturbations of embeddings on edgewise subdivisions.** Let `f` be an injective `Cⁿ`
-star immersion, `1 ≤ n`, of a complex `K` on a finite vertex type into a normed space. There is
-`δ > 0` such that on every edgewise subdivision of `K`, every map `g` which is `Cᵐ` on every closed
-simplex of the subdivision, `1 ≤ m`, and differs from `f` by a `δ`-Lipschitz map, read through
-the canonical map onto `|K|` in the barycentric coordinates of `K`, is an injective `Cᵐ` star
-immersion. The constant `δ` does not depend on the subdivision. -/
+/-- *Small perturbations of embeddings on edgewise subdivisions.* Let {lean}`f` be an injective
+$`C^n` star immersion, $`1 \le n`, of a complex {lean}`K` on a finite vertex type into a normed
+space. There is $`\delta > 0` such that on every edgewise subdivision of {lean}`K`, every map $`g`
+which is $`C^m` on every closed simplex of the subdivision, $`1 \le m`, and differs from {lean}`f`
+by a $`\delta`-Lipschitz map, read through the canonical map onto $`|K|` in the barycentric
+coordinates of {lean}`K`, is an injective $`C^m` star immersion. The constant $`\delta` does not
+depend on the subdivision. -/
 theorem exists_pos_forall_isStarImmersion_and_injective_edgewiseSubdivision [LinearOrder ι]
     (h : IsStarImmersion n f) (hn : 1 ≤ n) (hf : Injective f) :
     ∃ δ > 0, ∀ {k : ℕ} {g : Realization (K.edgewiseSubdivision k) → E} {m : WithTop ℕ∞},
@@ -162,13 +170,14 @@ theorem exists_pos_forall_isStarImmersion_and_injective_edgewiseSubdivision [Lin
     (hps.exists_pos_mul_norm_sub_le_norm_sub le_rfl) hm hg hlip
 
 omit [Fintype ι] in
-/-- **Making an embedding rectilinear where a cut-off is one.** Let `f` be an injective `Cⁿ` star
-immersion, `1 ≤ n`, of a complex `K` on a finite vertex type into a normed space, and let
-`φ : |K| → ℝ` be `Cᵐ` on every closed simplex, `1 ≤ m`. For all sufficiently large `k`, the
-interpolation `AffineMap.lineMap (f (π x)) (s x) (φ (π x))` on the `k`-th edgewise subdivision is
-an injective `C^(min n m)` star immersion, where `s` is the secant map of `f` on the subdivision
-and `π` is the canonical map onto `|K|`. It is linear on every closed simplex of the subdivision
-on which `φ = 1`, and agrees with `f ∘ π` where `φ = 0`. -/
+/-- *Making an embedding rectilinear where a cut-off is one.* Let {lean}`f` be an injective $`C^n`
+star immersion, $`1 \le n`, of a complex {lean}`K` on a finite vertex type into a normed space, and
+let $`\varphi : |K| \to \mathbb{R}` be $`C^m` on every closed simplex, $`1 \le m`. For all
+sufficiently large $`k`, the interpolation
+$`\operatorname{lineMap}(f(\pi(x)), s(x), \varphi(\pi(x)))` on the $`k`-th edgewise subdivision is
+an injective $`C^{\min n m}` star immersion, where $`s` is the secant map of {lean}`f` on the
+subdivision and $`\pi` is the canonical map onto $`|K|`. It is linear on every closed simplex of the
+subdivision on which $`\varphi = 1`, and agrees with $`f \circ \pi` where $`\varphi = 0`. -/
 theorem eventually_isStarImmersion_and_injective_lineMap_secantMap
     [Finite ι] [LinearOrder ι] {m : WithTop ℕ∞} {φ : Realization K → ℝ} (h : IsStarImmersion n f)
     (hn : 1 ≤ n) (hf : Injective f) (hm : 1 ≤ m)

@@ -10,26 +10,28 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.F
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Basic
 import TauCeti.Analysis.Convex.StdSimplex.Faces
 
+set_option doc.verso true
+
 /-!
 # First-order secant approximation on edgewise subdivisions
 
-For a map which is `C¹` within a closed simplex, the derivatives of its secants on fine
-edgewise subdivisions approximate its derivative uniformly. The comparison uses the original
-barycentric directions: its error is at most `ε` times the norm of the direction, independently
-of the number or shape of the subdivided simplex. The derivative is compared at every point of
-that simplex, including its boundary.
+For a map which is $`C^1` within a closed simplex, the derivatives of its secants on fine edgewise
+subdivisions approximate its derivative uniformly. The comparison uses the original barycentric
+directions: its error is at most $`\varepsilon` times the norm of the direction, independently of
+the number or shape of the subdivided simplex. The derivative is compared at every point of that
+simplex, including its boundary.
 
-Unlike the immersion criterion in `SmoothTriangulation.Edgewise`, this estimate controls the
-size of the derivative perturbation, and does not require the original map to be an immersion.
+Unlike the immersion criterion in the module SmoothTriangulation.Edgewise, this estimate controls
+the size of the derivative perturbation, and does not require the original map to be an immersion.
 It is the first-order control needed when fitting together triangulations by secant perturbations.
 The continuous derivative within the simplex is chosen once, before the approximation tolerance.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9 (secant approximation)
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9 (secant approximation)
   and Theorems 10.5–10.6 (uniqueness and existence of smooth triangulations).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
   580–582 (the uniformly fat subdivisions).
 -/
 
@@ -40,7 +42,7 @@ open TauCeti
 
 namespace ContDiffOn
 
-/-- On edgewise subdivisions of a fixed simplex, a `C¹` map has secant derivatives converging
+/-- On edgewise subdivisions of a fixed simplex, a $`C^1` map has secant derivatives converging
 uniformly to a single continuous choice of derivative within the simplex. The comparison holds
 on all geometric directions of each subdivided face, at every point in its convex hull. No
 injectivity assumption on the original derivative or finiteness of the ambient complex is needed.

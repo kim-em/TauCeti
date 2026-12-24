@@ -13,35 +13,39 @@ import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import TauCeti.Analysis.Convex.StdSimplex.Faces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations are locally bi-Lipschitz in charts
 
-A `Cⁿ` immersion `g` of a closed simplex into a manifold (`1 ≤ n`) is locally bi-Lipschitz in
-charts: every point `x` of the simplex has a neighbourhood `s` in the simplex, mapped by `g` into
-the source of the chart `φ = extChartAt I (g x)`, and constants `0 < c ≤ C` with
-`c |y - z| ≤ |φ (g y) - φ (g z)| ≤ C |y - z|` for all `y, z ∈ s`, where `|y - z|` is the distance
-of barycentric coordinate vectors in `σ → ℝ`
-(`TauCeti.IsSimplexImmersion.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`).
+A $`C^n` immersion $`g` of a closed simplex into a manifold ($`1 \le n`) is locally bi-Lipschitz in
+charts: every point $`x` of the simplex has a neighbourhood $`s` in the simplex, mapped by $`g` into
+the source of the chart $`\varphi = \operatorname{extChartAt}(I, g(x))`, and constants
+$`0 < c \le C` with $`c |y - z| \le |\varphi (g y) - \varphi (g z)| \le C |y - z|` for all
+$`y, z \in s`, where $`|y - z|` is the distance of barycentric coordinate vectors in
+$`\sigma \to \mathbb{R}`
+({forward}`TauCeti.IsSimplexImmersion.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`).
 Applied to the closed simplices of a smooth triangulation, this gives local bi-Lipschitz bounds in
 charts on every closed simplex
-(`TauCeti.IsSmoothTriangulation.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`).
+({forward}`TauCeti.IsSmoothTriangulation.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`).
 
-The chart representative `φ ∘ F` of `g` in barycentric coordinates is `C¹` within the simplex
-near `x`, with a family `A y` of derivatives within the simplex depending continuously on `y`. The
-derivative `A x` is injective on the directions of the simplex, the vectors with coordinate sum
-zero, since it agrees there with the injective derivative given by the immersion condition; so
-`c₀ |v| ≤ |A x v|` on these directions for some `c₀ > 0`. On a small convex neighbourhood of `x`
-in the simplex, `‖A y - A x‖ ≤ c₀ / 2`, and the mean value inequality against the fixed map `A x`
-gives the lower bound with `c = c₀ / 2`, while the mean value inequality for the bounded
-derivatives gives the upper bound.
+The chart representative $`\varphi \circ F` of $`g` in barycentric coordinates is $`C^1` within the
+simplex near $`x`, with a family $`A(y)` of derivatives within the simplex depending continuously on
+$`y`. The derivative $`A(x)` is injective on the directions of the simplex, the vectors with
+coordinate sum zero, since it agrees there with the injective derivative given by the immersion
+condition; so $`c_0 |v| \le |A x v|` on these directions for some $`c_0 > 0`. On a small convex
+neighbourhood of $`x` in the simplex, $`\|A y - A x\| \le c_0 / 2`, and the mean value inequality
+against the fixed map $`A(x)` gives the lower bound with $`c = c_0 / 2`, while the mean value
+inequality for the bounded derivatives gives the upper bound.
 
 ## Main results
 
-* `TauCeti.IsSimplexImmersion.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`: an
-  immersion of a simplex is locally bi-Lipschitz in charts.
-* `TauCeti.IsSmoothTriangulation.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`: a
-  smooth triangulation is locally bi-Lipschitz in charts on every closed simplex.
+* {forward}`TauCeti.IsSimplexImmersion.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`:
+  an immersion of a simplex is locally bi-Lipschitz in charts.
+* {forward}`TauCeti.IsSmoothTriangulation.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt`:
+  a smooth triangulation is locally bi-Lipschitz in charts on every closed simplex.
 -/
 
 public section
@@ -58,10 +62,10 @@ variable {ι : Type*}
 
 namespace IsSimplexImmersion
 
-/-- The chart representative `extChartAt I (F w) ∘ F` of the coordinate form `F` of an immersion
-of a simplex has, near a point `w` of the simplex, derivatives within a neighbourhood of `w` in
-the simplex which are continuous at `w`, the one at `w` being bounded below on the directions of
-the simplex. -/
+/-- The chart representative {lean}`extChartAt I (F w) ∘ F` of the coordinate form {lean}`F` of an
+immersion of a simplex has, near a point {lean}`w` of the simplex, derivatives within a
+neighbourhood of {lean}`w` in the simplex which are continuous at {lean}`w`, the one at {lean}`w`
+being bounded below on the directions of the simplex. -/
 private theorem exists_hasFDerivWithinAt_extChartAt_comp {σ : Finset ι} {F : (σ → ℝ) → M}
     (hF : ContMDiffOn 𝓘(ℝ, σ → ℝ) I n F (range fun t : Convexity.StdSimplex ℝ σ => ⇑t.weights))
     (hF' : ∀ t : Convexity.StdSimplex ℝ σ, ∃ F' : (σ → ℝ) →L[ℝ] E,
@@ -101,12 +105,13 @@ private theorem exists_hasFDerivWithinAt_extChartAt_comp {σ : Finset ι} {F : (
   refine (A w).exists_pos_mul_sum_abs_le_norm fun v hv hv0 => hinj v hv ?_
   exact (hF₀G.apply_eq_of_sum_eq_zero hAwS ⟨t₀, ht₀⟩ hv).trans hv0
 
-/-- **Immersions of simplices are locally bi-Lipschitz in charts.** Let `g` be a `Cⁿ` immersion of
-the closed simplex on `σ` into a manifold, `1 ≤ n`, and `x` a point of the simplex. There are a
-neighbourhood `s` of `x` in the simplex, mapped by `g` into the source of the chart
-`φ = extChartAt I (g x)`, and constants `0 < c ≤ C`, with
-`c |y - z| ≤ |φ (g y) - φ (g z)| ≤ C |y - z|` for all `y, z ∈ s`, distances of points of the simplex
-being those of their barycentric coordinate vectors in `σ → ℝ`. -/
+/-- *Immersions of simplices are locally bi-Lipschitz in charts.* Let {lean}`g` be a $`C^n`
+immersion of the closed simplex on {lean}`σ` into a manifold, $`1 \le n`, and {lean}`x` a point of
+the simplex. There are a neighbourhood $`s` of {lean}`x` in the simplex, mapped by {lean}`g` into
+the source of the chart $`\varphi = \operatorname{extChartAt}(I, g(x))`, and constants
+$`0 < c \le C`, with $`c |y - z| \le |\varphi (g y) - \varphi (g z)| \le C |y - z|` for all
+$`y, z \in s`, distances of points of the simplex being those of their barycentric coordinate
+vectors in $`\sigma \to \mathbb{R}`. -/
 theorem exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt {σ : Finset ι}
     {g : StandardSimplex σ → M} (h : IsSimplexImmersion I n g) (hn : 1 ≤ n)
     (x : StandardSimplex σ) :
@@ -168,12 +173,14 @@ theorem exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt {σ : Finset 
 
 end IsSimplexImmersion
 
-/-- **Smooth triangulations are locally bi-Lipschitz in charts.** Let `κ` be a `Cⁿ` triangulation
-of a manifold, `1 ≤ n`, `σ` a face, and `x` a point of the closed simplex of `σ`. There are a
-neighbourhood `s` of `x` in the simplex, mapped by `κ` into the source of the chart
-`φ = extChartAt I (κ x)`, and constants `0 < c ≤ C`, with
-`c |y - z| ≤ |φ (κ y) - φ (κ z)| ≤ C |y - z|` for all `y, z ∈ s`, distances of points of the simplex
-being those of their barycentric coordinate vectors in `σ → ℝ`. -/
+/-- *Smooth triangulations are locally bi-Lipschitz in charts.* Let {lean}`κ` be a $`C^n`
+triangulation of a manifold, $`1 \le n`, {lean}`σ` a face, and {lean}`x` a point of the closed
+simplex of {lean}`σ`. There are a neighbourhood $`s` of {lean}`x` in the simplex, mapped by
+{lean}`κ` into the source of the chart $`\varphi = \operatorname{extChartAt}(I, \kappa(x))`, and
+constants $`0 < c \le C`, with
+$`c |y - z| \le |\varphi (\kappa y) - \varphi (\kappa z)| \le C |y - z|` for all $`y, z \in s`,
+distances of points of the simplex being those of their barycentric coordinate vectors in
+$`\sigma \to \mathbb{R}`. -/
 theorem IsSmoothTriangulation.exists_mem_nhds_mul_norm_sub_le_norm_sub_le_mul_extChartAt
     {K : AbstractSimplicialComplex ι} {κ : Realization K ≃ₜ M}
     (h : IsSmoothTriangulation I n κ) (hn : 1 ≤ n) (σ : Face K) (x : StandardSimplex σ.val) :

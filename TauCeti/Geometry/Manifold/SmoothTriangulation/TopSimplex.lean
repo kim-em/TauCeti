@@ -10,39 +10,46 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top simplices of smooth triangulations
 
-Let `κ : |K| ≃ₜ M` be a `Cⁿ` triangulation (`1 ≤ n`) of a manifold modelled on a
-finite-dimensional real space `E`, and let `σ` be a top simplex, one with `dim E + 1` vertices.
-Its open simplex `σ°`, the points of `|K|` whose carrier is `σ`, has open image `κ(σ°)` in `M`.
-Read on the plane of `σ` through a point of `σ°`, `κ` is a `Cⁿ` local diffeomorphism there, and
-the barycentric coordinates of `κ⁻¹` are `Cⁿ` on `κ(σ°)`. As `κ` is `Cⁿ` in barycentric
-coordinates on the closed simplex by definition of a smooth triangulation, these two results
-say that `κ` restricts to a `Cⁿ` diffeomorphism of `σ°` onto `κ(σ°)`.
+Let $`\kappa : |K| \simeq_{t} M` be a $`C^n` triangulation ($`1 \le n`) of a manifold modelled on a
+finite-dimensional real space $`E`, and let $`\sigma` be a top simplex, one with $`\dim E + 1`
+vertices. Its open simplex $`\sigma^\circ`, the points of $`|K|` whose carrier is $`\sigma`, has
+open image $`\kappa(\sigma^\circ)` in $`M`. Read on the plane of $`\sigma` through a point of
+$`\sigma^\circ`, $`\kappa` is a $`C^n` local diffeomorphism there, and the barycentric coordinates
+of $`\kappa^{-1}` are $`C^n` on $`\kappa(\sigma^\circ)`. As $`\kappa` is $`C^n` in barycentric
+coordinates on the closed simplex by definition of a smooth triangulation, these two results say
+that $`\kappa` restricts to a $`C^n` diffeomorphism of $`\sigma^\circ` onto $`\kappa(\sigma^\circ)`.
 
-Openness is combinatorial: `σ` is maximal (`TauCeti.IsSmoothTriangulation.maximal_of_card_eq`),
-and the open simplex of a maximal face is open
-(`AbstractSimplicialComplex.isOpen_setOf_support_eq_of_maximal`). For the inverse, near a point
-`x₀ ∈ σ°` we parametrize the plane of `σ` by its direction space, the vectors of `σ → ℝ` with
-coordinate sum zero, which has dimension `|σ| - 1 = dim E`. The immersion condition makes the
-differential of the parametrized map injective there, so the inverse function theorem for
-manifolds (`TauCeti.isLocalDiffeomorphAt_of_injective_mfderiv`) gives a `Cⁿ` local inverse, and
-the injectivity of `κ` identifies it with `κ⁻¹`. No hypothesis on the boundary of `M` is needed:
-the inverse function theorem only asks for an interior point of the source, here a vector space.
+Openness is combinatorial: $`\sigma` is maximal
+({name}`TauCeti.IsSmoothTriangulation.maximal_of_card_eq`), and the open simplex of a maximal face
+is open ({name}`AbstractSimplicialComplex.isOpen_setOf_support_eq_of_maximal`). For the inverse,
+near a point $`x_0 \in \sigma^\circ` we parametrize the plane of $`\sigma` by its direction space,
+the vectors of $`\sigma \to \mathbb{R}` with coordinate sum zero, which has dimension
+$`|\sigma| - 1 = \dim E`. The immersion condition makes the differential of the parametrized map
+injective there, so the inverse function theorem for manifolds
+({name}`TauCeti.isLocalDiffeomorphAt_of_injective_mfderiv`) gives a $`C^n` local inverse, and the
+injectivity of $`\kappa` identifies it with $`\kappa^{-1}`. No hypothesis on the boundary of $`M` is
+needed: the inverse function theorem only asks for an interior point of the source, here a vector
+space.
 
 ## Main results
 
-* `TauCeti.IsSimplexImmersion.exists_isLocalDiffeomorphAt`: a `Cⁿ` immersion of a simplex with
-  `dim E + 1` vertices, read on the plane of the simplex through a point of its open simplex, is a
-  `Cⁿ` local diffeomorphism at that point.
-* `TauCeti.IsSmoothTriangulation.isOpen_image_setOf_support_eq`: the image `κ(σ°)` of the open
-  simplex of a top simplex is open.
-* `TauCeti.IsSmoothTriangulation.exists_isLocalDiffeomorphAt`: read on the plane of a top simplex
-  through a point of its open simplex, `κ` is a `Cⁿ` local diffeomorphism at that point.
-* `TauCeti.IsSmoothTriangulation.contMDiffOn_coordinates_symm`: the barycentric coordinates of
-  `κ⁻¹` on the vertices of a top simplex are `Cⁿ` on `κ(σ°)`.
+* {forward}`TauCeti.IsSimplexImmersion.exists_isLocalDiffeomorphAt`: a $`C^n` immersion of a simplex
+  with $`\dim E + 1` vertices, read on the plane of the simplex through a point of its open simplex,
+  is a $`C^n` local diffeomorphism at that point.
+* {forward}`TauCeti.IsSmoothTriangulation.isOpen_image_setOf_support_eq`: the image
+  $`\kappa(\sigma^\circ)` of the open simplex of a top simplex is open.
+* {forward}`TauCeti.IsSmoothTriangulation.exists_isLocalDiffeomorphAt`: read on the plane of a top
+  simplex through a point of its open simplex, $`\kappa` is a $`C^n` local diffeomorphism at that
+  point.
+* {forward}`TauCeti.IsSmoothTriangulation.contMDiffOn_coordinates_symm`: the barycentric coordinates
+  of $`\kappa^{-1}` on the vertices of a top simplex are $`C^n` on $`\kappa(\sigma^\circ)`.
 -/
 
 public section
@@ -58,7 +65,7 @@ variable {ι : Type*}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
   {K : AbstractSimplicialComplex ι} {κ : Realization K ≃ₜ M}
 
-/-- The points of the plane through `w₀` parallel to the simplex on `σ` with positive
+/-- The points of the plane through {lean}`w₀` parallel to the simplex on {lean}`σ` with positive
 coordinates form an open set of directions. -/
 private theorem isOpen_setOf_add_pos {σ : Finset ι} (w₀ : σ → ℝ) :
     IsOpen {v : singleParityCheckCode ℝ σ | ∀ a, 0 < (w₀ + v) a} := by
@@ -66,7 +73,8 @@ private theorem isOpen_setOf_add_pos {σ : Finset ι} (w₀ : σ → ℝ) :
   exact isOpen_iInter_of_finite fun a => isOpen_lt continuous_const
     ((continuous_apply a).comp (continuous_const.add continuous_subtypeVal))
 
-/-- A point of the plane of the simplex on `σ` with positive coordinates lies in the simplex. -/
+/-- A point of the plane of the simplex on {lean}`σ` with positive coordinates lies in the simplex.
+-/
 private theorem add_mem_range_weights {σ : Finset ι} {w₀ : σ → ℝ} (hw₀ : ∑ a, w₀ a = 1)
     {v : singleParityCheckCode ℝ σ} (hv : ∀ a, 0 < (w₀ + v) a) :
     w₀ + v ∈ range fun t : Convexity.StdSimplex ℝ σ => ⇑t.weights := by
@@ -75,7 +83,7 @@ private theorem add_mem_range_weights {σ : Finset ι} {w₀ : σ → ℝ} (hw�
   simp only [Pi.add_apply, Finset.sum_add_distrib, hw₀]
   simpa using (mem_singleParityCheckCode ℝ σ).mp v.property
 
-/-- Translating the directions of the simplex on `σ` by `w₀` is smooth. -/
+/-- Translating the directions of the simplex on {lean}`σ` by {lean}`w₀` is smooth. -/
 private theorem contMDiff_const_add_coe {σ : Finset ι} (w₀ : σ → ℝ) :
     ContMDiff 𝓘(ℝ, singleParityCheckCode ℝ σ) 𝓘(ℝ, σ → ℝ) n
       (fun v : singleParityCheckCode ℝ σ => w₀ + (v : σ → ℝ)) :=
@@ -83,12 +91,13 @@ private theorem contMDiff_const_add_coe {σ : Finset ι} (w₀ : σ → ℝ) :
 
 namespace IsSimplexImmersion
 
-/-- **A top-dimensional simplex immersion is a local diffeomorphism on its open simplex.** Let
-`g` be a `Cⁿ` immersion (`1 ≤ n`) of the closed simplex on `σ` into a manifold modelled on `E`,
-with `|σ| = dim E + 1`, and let `w₀` be a point of the open simplex (positive coordinates summing
-to one). Then `g` has a coordinate form `F` on the closed simplex such that `v ↦ F (w₀ + v)`, on
-the directions `v` of the plane of `σ` (the vectors of `σ → ℝ` with coordinate sum zero), is a
-`Cⁿ` local diffeomorphism at `0`. -/
+/-- *A top-dimensional simplex immersion is a local diffeomorphism on its open simplex.* Let
+{lean}`g` be a $`C^n` immersion ($`1 \le n`) of the closed simplex on {lean}`σ` into a manifold
+modelled on {lean}`E`, with $`|\sigma| = \dim E + 1`, and let {lean}`w₀` be a point of the open
+simplex (positive coordinates summing to one). Then {lean}`g` has a coordinate form $`F` on the
+closed simplex such that $`v \mapsto F (w_0 + v)`, on the directions $`v` of the plane of {lean}`σ`
+(the vectors of $`\sigma \to \mathbb{R}` with coordinate sum zero), is a $`C^n` local diffeomorphism
+at $`0`. -/
 theorem exists_isLocalDiffeomorphAt [IsManifold I n M] {σ : Finset ι}
     {g : StandardSimplex σ → M} (h : IsSimplexImmersion I n g) (hn : 1 ≤ n)
     (hcard : σ.card = finrank ℝ E + 1) {w₀ : σ → ℝ} (hpos : ∀ a, 0 < w₀ a)
@@ -133,15 +142,15 @@ end IsSimplexImmersion
 
 namespace IsSmoothTriangulation
 
-/-- In a smooth triangulation of a manifold modelled on a finite-dimensional space `E`, the image
-of the open simplex of a face with `dim E + 1` vertices is open. -/
+/-- In a smooth triangulation of a manifold modelled on a finite-dimensional space {lean}`E`, the
+image of the open simplex of a face with $`\dim E + 1` vertices is open. -/
 theorem isOpen_image_setOf_support_eq (h : IsSmoothTriangulation I n κ) {σ : Finset ι}
     (hσ : σ ∈ K) (hcard : σ.card = finrank ℝ E + 1) :
     IsOpen (κ '' {x : Realization K | x.val.support = σ}) :=
   κ.isOpenMap _ (K.isOpen_setOf_support_eq_of_maximal (h.maximal_of_card_eq hσ hcard))
 
-/-- The barycentric coordinates of a point of the open simplex on `σ` are positive on `σ` and
-sum to one there. -/
+/-- The barycentric coordinates of a point of the open simplex on {lean}`σ` are positive on
+{lean}`σ` and sum to one there. -/
 private theorem coordinates_pos_and_sum_eq_one {σ : Finset ι} {x₀ : Realization K}
     (hx₀ : x₀.val.support = σ) :
     (∀ a : σ, 0 < x₀.val a) ∧ ∑ a : σ, x₀.val a = 1 :=
@@ -149,12 +158,13 @@ private theorem coordinates_pos_and_sum_eq_one {σ : Finset ι} {x₀ : Realizat
     (Finset.sum_coe_sort σ (fun a => x₀.val a)).trans
       (Realization.sum_eq_one_of_support_subset K x₀ hx₀.le)⟩
 
-/-- **A smooth triangulation is a local diffeomorphism on each open top simplex.** In a `Cⁿ`
-triangulation `κ` (`1 ≤ n`) of a manifold modelled on a finite-dimensional space `E`, let `σ` be
-a face with `dim E + 1` vertices and `x₀` a point of its open simplex. Then `κ` has a coordinate
-form `F` on the closed simplex of `σ` such that `v ↦ F (x₀ + v)`, on the directions `v` of the
-plane of `σ` (the vectors of `σ → ℝ` with coordinate sum zero), is a `Cⁿ` local diffeomorphism at
-`0`, where `x₀` stands for its barycentric coordinates on `σ`. -/
+/-- *A smooth triangulation is a local diffeomorphism on each open top simplex.* In a $`C^n`
+triangulation {lean}`κ` ($`1 \le n`) of a manifold modelled on a finite-dimensional space {lean}`E`,
+let {lean}`σ` be a face with $`\dim E + 1` vertices and {lean}`x₀` a point of its open simplex. Then
+{lean}`κ` has a coordinate form $`F` on the closed simplex of {lean}`σ` such that
+$`v \mapsto F (x_0 + v)`, on the directions $`v` of the plane of {lean}`σ` (the vectors of
+$`\sigma \to \mathbb{R}` with coordinate sum zero), is a $`C^n` local diffeomorphism at $`0`, where
+{lean}`x₀` stands for its barycentric coordinates on {lean}`σ`. -/
 theorem exists_isLocalDiffeomorphAt [IsManifold I n M] (h : IsSmoothTriangulation I n κ)
     (hn : 1 ≤ n) {σ : Finset ι} (hσ : σ ∈ K) (hcard : σ.card = finrank ℝ E + 1)
     {x₀ : Realization K} (hx₀ : x₀.val.support = σ) :
@@ -165,8 +175,8 @@ theorem exists_isLocalDiffeomorphAt [IsManifold I n M] (h : IsSmoothTriangulatio
   obtain ⟨hpos, hw₀⟩ := coordinates_pos_and_sum_eq_one hx₀
   exact (isSmoothTriangulation_iff.mp h ⟨σ, hσ⟩).exists_isLocalDiffeomorphAt hn hcard hpos hw₀
 
-/-- The barycentric coordinates of `κ⁻¹` invert the coordinate form `F` of `κ` on a closed
-simplex. -/
+/-- The barycentric coordinates of $`\kappa^{-1}` invert the coordinate form {lean}`F` of {lean}`κ`
+on a closed simplex. -/
 private theorem coordinates_symm_apply_eq {σ : Finset ι} (hσ : σ ∈ K) {F : (σ → ℝ) → M}
     (hFg : ∀ x : StandardSimplex σ, F (fun a => x.val a) = κ (faceInclusion K ⟨σ, hσ⟩ x))
     {w : σ → ℝ} (hw : w ∈ range fun t : Convexity.StdSimplex ℝ σ => ⇑t.weights) :
@@ -176,10 +186,11 @@ private theorem coordinates_symm_apply_eq {σ : Finset ι} (hσ : σ ∈ K) {F :
   rw [hFg x, Homeomorph.symm_apply_apply]
   exact funext fun a => by rw [faceInclusion_val]
 
-/-- **The barycentric coordinates of `κ⁻¹` are `Cⁿ` on an open top simplex.** In a `Cⁿ`
-triangulation `κ` (`1 ≤ n`) of a manifold modelled on a finite-dimensional space `E`, let `σ` be
-a face with `dim E + 1` vertices. Then the barycentric coordinates of `κ⁻¹` on the vertices of `σ`
-are `Cⁿ` on the image of the open simplex of `σ`. -/
+/-- *The barycentric coordinates of $`\kappa^{-1}` are $`C^n` on an open top simplex.* In a $`C^n`
+triangulation {lean}`κ` ($`1 \le n`) of a manifold modelled on a finite-dimensional space {lean}`E`,
+let {lean}`σ` be a face with $`\dim E + 1` vertices. Then the barycentric coordinates of
+$`\kappa^{-1}` on the vertices of {lean}`σ` are $`C^n` on the image of the open simplex of
+{lean}`σ`. -/
 theorem contMDiffOn_coordinates_symm [IsManifold I n M] (h : IsSmoothTriangulation I n κ)
     (hn : 1 ≤ n) {σ : Finset ι} (hσ : σ ∈ K) (hcard : σ.card = finrank ℝ E + 1) :
     ContMDiffOn I 𝓘(ℝ, σ → ℝ) n (fun y : M => fun a : σ => (κ.symm y).val a)

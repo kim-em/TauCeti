@@ -7,20 +7,23 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.MinimalGenus
 public import TauCeti.Geometry.Manifold.SmoothSingular.FundamentalClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Area of a two-dimensional homology class
 
-The signed area of a class `A : secondHomology X` for a closed two-form `ω` is normalized so
-that `u_*[S]` has area `∫_S u*ω` for a smooth map from a closed oriented connected surface.
-This gives the area functional on the integral classes used to label spaces of curves, without
-requiring a surface representative as part of the data.
+The signed area of a class $`A : \operatorname{secondHomology}(X)` for a closed two-form $`\omega`
+is normalized so that $`u_*[S]` has area $`\int_S u\cdot\omega` for a smooth map from a closed
+oriented connected surface. This gives the area functional on the integral classes used to label
+spaces of curves, without requiring a surface representative as part of the data.
 
-There are two conventions to reconcile. The fundamental class uses `ULift ℤ` coefficients,
-whereas `closedFormHomologyPeriod` uses `ℤ`. And the period on the fundamental class is the
-*negative* of the oriented integral, by
-`TauCeti.closedFormHomologyPeriod_intFundamentalClass_eq_neg_integralTopForm`.
-`TauCeti.areaHom` incorporates both conversions and is natural under smooth maps.
+There are two conventions to reconcile. The fundamental class uses {lean}`ULift ℤ` coefficients,
+whereas {name}`TauCeti.closedFormHomologyPeriod` uses $`\mathbb{Z}`. And the period on the
+fundamental class is the _negative_ of the oriented integral, by
+{name}`TauCeti.closedFormHomologyPeriod_intFundamentalClass_eq_neg_integralTopForm`.
+{forward}`TauCeti.areaHom` incorporates both conversions and is natural under smooth maps.
 -/
 
 public section
@@ -37,16 +40,19 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {X : Type} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
   [SigmaCompactSpace X]
 
-/-- The **area homomorphism** of a closed two-form `σ` on `H₂(X; ℤ)`, read with integer
-coefficients: minus the period `⟨[σ], A⟩` of `σ`. The sign makes it the integral of `σ` over
-oriented surfaces, `areaHom σ (u_*[S]) = ∫_S u^* σ` (`TauCeti.areaHom_mapFundamentalClass`), since
-Tau Ceti's period of a closed form on a fundamental class is minus that integral. -/
+/-- The *area homomorphism* of a closed two-form {lean}`σ` on $`H_2(X; \mathbb{Z})`, read with
+integer coefficients: minus the period $`\langle[\sigma], A\rangle` of {lean}`σ`. The sign makes it
+the integral of {lean}`σ` over oriented surfaces,
+$`\operatorname{areaHom}(\sigma)(u_*[S]) = \int_S u^* \sigma`
+({forward}`TauCeti.areaHom_mapFundamentalClass`), since Tau Ceti's period of a closed form on a
+fundamental class is minus that integral. -/
 def areaHom (σ : closedForms I X 2) : secondHomology X →+ ℝ :=
   -- With coefficients `ℤ`, the homology of `TopCat.toSSet` is definitionally the homology
   -- of `singularChains ℤ`, the domain of the period.
   -((closedFormHomologyPeriod σ).comp (uliftIntHomologyIso (TopCat.of X) 2).hom.hom.toAddMonoidHom)
 
-/-- The area of a class is minus the period of `σ` on the class read with coefficients `ℤ`. -/
+/-- The area of a class is minus the period of {lean}`σ` on the class read with coefficients
+$`\mathbb{Z}`. -/
 theorem areaHom_apply (σ : closedForms I X 2) (A : secondHomology X) :
     areaHom σ A =
       -closedFormHomologyPeriod σ ((uliftIntHomologyIso (TopCat.of X) 2).hom.hom A) := by

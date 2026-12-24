@@ -8,23 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Sol.SemidirectProduct
 public import TauCeti.Geometry.Manifold.Riemannian.Sol.Stabilizer
 
+set_option doc.verso true
+
 /-!
 # The full isometry group of Sol
 
-The full Riemannian isometry group of Sol is `Sol ⋊ D₄`. Every isometry factors uniquely
-as a left translation followed by one of the eight dihedral automorphisms. The translation
-is its value at the identity; removing that translation recovers its dihedral part.
+The full Riemannian isometry group of Sol is $`\operatorname{Sol} \rtimes D_4`. Every isometry
+factors uniquely as a left translation followed by one of the eight dihedral automorphisms. The
+translation is its value at the identity; removing that translation recovers its dihedral part.
 
 This completes the faithful semidirect-product action from
-`TauCeti.Geometry.Manifold.Riemannian.Sol.SemidirectProduct` using the stabilizer
-classification from `TauCeti.Geometry.Manifold.Riemannian.Sol.Stabilizer`.
+{module}`TauCeti.Geometry.Manifold.Riemannian.Sol.SemidirectProduct` using the stabilizer
+classification from {module}`TauCeti.Geometry.Manifold.Riemannian.Sol.Stabilizer`.
 The result identifies the groups algebraically; no topology on the isometry group is used.
 The equivalence and its computation rules follow the corresponding API for Nil in
-`TauCeti.Geometry.Manifold.Riemannian.Nil.Stabilizer`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Nil.Stabilizer`.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4, pp. 470–471 (Sol and its isometry group).
 -/
 
@@ -45,8 +47,8 @@ theorem semidirectProductToIsom_surjective : Function.Surjective semidirectProdu
   rw [range_dihedralToIsom_eq_stabilizer]
   simpa only [MulAction.mem_stabilizer_iff, RiemannianIsometry.smul_def] using hΦ
 
-/-- The full Riemannian isometry group of Sol is `Sol ⋊ D₄`, with its canonical
-translation and dihedral actions. This is an isomorphism of groups. -/
+/-- The full Riemannian isometry group of Sol is $`\operatorname{Sol} \rtimes D_4`, with its
+canonical translation and dihedral actions. This is an isomorphism of groups. -/
 def semidirectProductIsomMulEquiv :
     Sol ⋊[dihedralMulAut] DihedralGroup 4 ≃* Isom J Sol :=
   MulEquiv.ofBijective semidirectProductToIsom

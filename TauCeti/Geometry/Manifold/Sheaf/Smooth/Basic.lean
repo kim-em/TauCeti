@@ -10,35 +10,42 @@ public import Mathlib.Geometry.Manifold.Algebra.Monoid
 public import Mathlib.Geometry.Manifold.Sheaf.Smooth
 public import Mathlib.Topology.Sheaves.LocalPredicate
 public import TauCeti.Geometry.Manifold.Sheaf.ContMDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of smooth vector-valued functions as a sheaf of modules
 
-Let `M` be a real manifold with model `I`, and let `V` be a normed space over a normed field `𝕜`
-which is a normed algebra over `ℝ`, compatibly with the real structure of `V`. The smooth
-functions `U → V` on the opens `U` of `M` form a sheaf of `𝕜`-modules,
-`TauCeti.smoothSheafModule I M 𝕜 V`. Mathlib's `smoothSheafCommRing` and
-`smoothSheafCommGroup` carry the same sections with ring and group structures; the module
-structure is what Čech cohomology with coefficients in modules needs. The scalars `𝕜` may be
-larger than `ℝ`: for `𝕜 = V = ℂ` on a Riemann surface, viewed as a real surface, this is the sheaf
-`ℰ` of smooth complex-valued functions, a sheaf of complex vector spaces containing the structure
-sheaf `𝒪` as the kernel of the Cauchy-Riemann operator.
+Let $`M` be a real manifold with model $`I`, and let $`V` be a normed space over a normed field
+$`\mathbb{k}` which is a normed algebra over $`\mathbb{R}`, compatibly with the real structure of
+$`V`. The smooth functions $`U \to V` on the opens $`U` of $`M` form a sheaf of
+$`\mathbb{k}`-modules, {forward}`TauCeti.smoothSheafModule` applied to I, M, 𝕜 and V. Mathlib's
+{name}`smoothSheafCommRing` and {name}`smoothSheafCommGroup` carry the same sections with ring and
+group structures; the module structure is what Čech cohomology with coefficients in modules needs.
+The scalars $`\mathbb{k}` may be larger than $`\mathbb{R}`: for $`\mathbb{k} = V = \mathbb{C}` on a
+Riemann surface, viewed as a real surface, this is the sheaf $`\mathcal{E}` of smooth complex-valued
+functions, a sheaf of complex vector spaces containing the structure sheaf $`\mathcal{O}` as the
+kernel of the Cauchy-Riemann operator.
 
 ## Main definitions
 
-* `TauCeti.smoothSections I 𝕜 V U`: the `𝕜`-submodule of smooth functions in `U → V`.
-* `TauCeti.smoothSheafModule I M 𝕜 V`: the sheaf of `𝕜`-modules of smooth `V`-valued functions.
-* `TauCeti.smoothSheafModule.sectionsEquiv`: its sections over `U` are `smoothSections I 𝕜 V U`.
-* `TauCeti.smoothSheafModule.forget₂Iso`: with its scalars forgotten, the sheaf of smooth
-  `V`-valued functions is Mathlib's sheaf of abelian groups `smoothSheafAddCommGroup`.
+* {forward}`TauCeti.smoothSections` applied to I, 𝕜, V and U: the $`\mathbb{k}`-submodule of smooth
+  functions in $`U \to V`.
+* {forward}`TauCeti.smoothSheafModule` applied to I, M, 𝕜 and V: the sheaf of $`\mathbb{k}`-modules
+  of smooth $`V`-valued functions.
+* {forward}`TauCeti.smoothSheafModule.sectionsEquiv`: its sections over $`U` are
+  {forward}`TauCeti.smoothSections` applied to I, 𝕜, V and U.
+* {forward}`TauCeti.smoothSheafModule.forget₂Iso`: with its scalars forgotten, the sheaf of smooth
+  $`V`-valued functions is Mathlib's sheaf of abelian groups {name}`smoothSheafAddCommGroup`.
 
 ## References
 
 * The sheaf is the module-valued smooth-function subsheaf defined by
-  `TauCeti.contMDiffLocalPredicate`. Its construction follows `smoothSheafCommRing` in
-  `Mathlib/Geometry/Manifold/Sheaf/Smooth.lean`, by Heather Macbeth and Adam Topaz.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §9 (the sheaf `ℰ` of smooth functions).
+  {name}`TauCeti.contMDiffLocalPredicate`. Its construction follows {name}`smoothSheafCommRing` in
+  {module}`Mathlib.Geometry.Manifold.Sheaf.Smooth`, by Heather Macbeth and Adam Topaz.
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §9 (the sheaf $`\mathcal{E}` of smooth functions).
 -/
 
 public noncomputable section
@@ -55,9 +62,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   (𝕜 : Type*) [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   (V : Type v) [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedSpace ℝ V] [IsScalarTower ℝ 𝕜 V]
 
-/-- The smooth functions `U → V` on an open set `U` of `M`, as a `𝕜`-submodule of all functions.
-Multiplication by a scalar of `𝕜` is a continuous real-linear map of `V`, so it preserves
-smoothness. -/
+/-- The smooth functions $`U \to V` on an open set {lean}`U` of {lean}`M`, as a {lean}`𝕜`-submodule
+of all functions. Multiplication by a scalar of {lean}`𝕜` is a continuous real-linear map of
+{lean}`V`, so it preserves smoothness. -/
 def smoothSections (U : Opens M) : Submodule 𝕜 (U → V) where
   carrier := {f | ContMDiff I 𝓘(ℝ, V) ∞ f}
   zero_mem' := contMDiff_const
@@ -67,7 +74,7 @@ def smoothSections (U : Opens M) : Submodule 𝕜 (U → V) where
 
 variable {I 𝕜 V}
 
-/-- A function belongs to `smoothSections I 𝕜 V U` exactly when it is smooth. -/
+/-- A function belongs to {lean}`smoothSections I 𝕜 V U` exactly when it is smooth. -/
 @[simp]
 theorem mem_smoothSections_iff {U : Opens M} {f : U → V} :
     f ∈ smoothSections I 𝕜 V U ↔ ContMDiff I 𝓘(ℝ, V) ∞ f :=
@@ -87,7 +94,7 @@ private def smoothRestrict {U W : Opens M} (i : W ⟶ U) :
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-/-- The presheaf of `𝕜`-modules of smooth `V`-valued functions. -/
+/-- The presheaf of {lean}`𝕜`-modules of smooth {lean}`V`-valued functions. -/
 private def smoothPresheafModule : TopCat.Presheaf (ModuleCat.{max u v} 𝕜) (TopCat.of M) where
   obj U := ModuleCat.of 𝕜 (smoothSections I 𝕜 V U.unop)
   map h := ModuleCat.ofHom (smoothRestrict I 𝕜 V h.unop)
@@ -99,9 +106,9 @@ private def smoothPresheafModule : TopCat.Presheaf (ModuleCat.{max u v} 𝕜) (T
     rfl
 
 variable (M) in
-/-- **The sheaf of smooth `V`-valued functions**, as a sheaf of `𝕜`-modules on `M`. Its sections
-over `U` are the smooth functions `U → V` (`smoothSheafModule.sectionsEquiv`), and its restriction
-maps restrict functions. -/
+/-- *The sheaf of smooth {lean}`V`-valued functions*, as a sheaf of {lean}`𝕜`-modules on {lean}`M`.
+Its sections over $`U` are the smooth functions $`U \to V`
+({forward}`smoothSheafModule.sectionsEquiv`), and its restriction maps restrict functions. -/
 def smoothSheafModule : TopCat.Sheaf (ModuleCat.{max u v} 𝕜) (TopCat.of M) where
   obj := smoothPresheafModule I 𝕜 V
   property := by
@@ -116,7 +123,8 @@ def smoothSheafModule : TopCat.Sheaf (ModuleCat.{max u v} 𝕜) (TopCat.of M) wh
 
 namespace smoothSheafModule
 
-/-- The sections of `smoothSheafModule I M 𝕜 V` over `U` are the smooth functions `U → V`. -/
+/-- The sections of {lean}`smoothSheafModule I M 𝕜 V` over {lean}`U` are the smooth functions
+$`U \to V`. -/
 def sectionsEquiv (U : Opens M) :
     (smoothSheafModule I M 𝕜 V).obj.obj (op U) ≃ₗ[𝕜] smoothSections I 𝕜 V U :=
   LinearEquiv.refl 𝕜 _
@@ -130,7 +138,7 @@ theorem sectionsEquiv_map {U W : Opens M} (h : W ⟶ U)
     (sectionsEquiv I 𝕜 V W ((smoothSheafModule I M 𝕜 V).obj.map h.op f)).val =
       (sectionsEquiv I 𝕜 V U f).val ∘ Opens.inclusion h.le := (rfl)
 
-/-- Two sections of `smoothSheafModule I M 𝕜 V` are equal when they are equal as functions. -/
+/-- Two sections of {lean}`smoothSheafModule I M 𝕜 V` are equal when they are equal as functions. -/
 theorem ext {U : Opens M} {f g : (smoothSheafModule I M 𝕜 V).obj.obj (op U)}
     (h : ∀ x, (sectionsEquiv I 𝕜 V U f).val x = (sectionsEquiv I 𝕜 V U g).val x) : f = g :=
   (sectionsEquiv I 𝕜 V U).injective (Subtype.ext (funext h))
@@ -145,10 +153,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   (I : ModelWithCorners ℝ E H) (M : Type u) [TopologicalSpace M] [ChartedSpace H M]
   (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The sheaf `smoothSheafModule I M ℝ V` of real vector spaces of smooth `V`-valued functions,
-with its scalar multiplication forgotten, is the presheaf underlying Mathlib's sheaf of abelian
-groups `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` of smooth `V`-valued functions: both have the smooth
-functions `U → V` as sections and restriction of functions as restriction maps. -/
+/-- The sheaf {lean}`smoothSheafModule I M ℝ V` of real vector spaces of smooth {lean}`V`-valued
+functions, with its scalar multiplication forgotten, is the presheaf underlying Mathlib's sheaf of
+abelian groups {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` of smooth {lean}`V`-valued functions:
+both have the smooth functions $`U \to V` as sections and restriction of functions as restriction
+maps. -/
 def forget₂Iso :
     (smoothSheafModule I M ℝ V).obj ⋙ forget₂ (ModuleCat.{u} ℝ) AddCommGrpCat.{u} ≅
       (smoothSheafAddCommGroup I 𝓘(ℝ, V) M V).obj :=
@@ -171,8 +180,8 @@ def forget₂Iso :
 
 variable {I M V}
 
-/-- The isomorphism `forget₂Iso` sends a section of `smoothSheafModule I M ℝ V` to the same
-smooth function. -/
+/-- The isomorphism {name}`forget₂Iso` sends a section of {lean}`smoothSheafModule I M ℝ V` to the
+same smooth function. -/
 @[simp]
 theorem forget₂Iso_hom_app_apply {U : Opens (TopCat.of M)}
     (f : (smoothSheafModule I M ℝ V).obj.obj (op U)) (x : U) :
@@ -181,11 +190,12 @@ theorem forget₂Iso_hom_app_apply {U : Opens (TopCat.of M)}
       (sectionsEquiv I ℝ V U f).val x :=
   (rfl)
 
-/-- The inverse of `forget₂Iso` sends a smooth function, as a section of
-`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V`, to the section of `smoothSheafModule I M ℝ V` given by the
-same function. It is meant for `rw`, not `simp`: `simp` rewrites the implicit codomain
-`(F ⋙ forget₂).obj (op U)` of the inverse component, so this left-hand side is not in simp normal
-form. -/
+/-- The inverse of {name}`forget₂Iso` sends a smooth function, as a section of
+{lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V`, to the section of {lean}`smoothSheafModule I M ℝ V`
+given by the same function. It is meant for {tactic}`rw`, not {tactic}`simp`: {tactic}`simp`
+rewrites the implicit codomain
+{lean}`((smoothSheafModule I M ℝ V).obj ⋙ forget₂ (ModuleCat.{u} ℝ) AddCommGrpCat.{u}).obj (op U)`
+of the inverse component, so this left-hand side is not in simp normal form. -/
 theorem forget₂Iso_inv_app_apply {U : Opens (TopCat.of M)} (g : C^∞⟮I, U; 𝓘(ℝ, V), V⟯) (x : U) :
     (sectionsEquiv I ℝ V U ((forget₂Iso I M V).inv.app (op U) g)).val x = g x :=
   congrFun (congrArg Subtype.val ((sectionsEquiv I ℝ V U).apply_symm_apply _)) x

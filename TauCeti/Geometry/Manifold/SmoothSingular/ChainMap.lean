@@ -8,21 +8,24 @@ module
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import TauCeti.Geometry.Manifold.SmoothSingular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of smooth singular chain maps and subsingleton comparison
 
-Passing `TauCeti.smoothSingularSubcomplexMap_ι` through `SSet.chainComplexFunctor` shows that
-pushing smooth singular chains forward along a smooth map and then including into continuous
+Passing {name}`TauCeti.smoothSingularSubcomplexMap_ι` through {name}`SSet.chainComplexFunctor` shows
+that pushing smooth singular chains forward along a smooth map and then including into continuous
 singular chains agrees with including first and then pushing forward
-(`TauCeti.chainComplexMap_smoothSingularSubcomplexMap_ι`).
+({forward}`TauCeti.chainComplexMap_smoothSingularSubcomplexMap_ι`).
 
 On a subsingleton manifold, the inclusion of smooth singular simplices is an isomorphism, so the
 induced map of chain complexes is an isomorphism, hence a chain homotopy equivalence
-(`TauCeti.smoothSingularChainHomotopyEquivOfSubsingleton`) for any preadditive coefficient
+({forward}`TauCeti.smoothSingularChainHomotopyEquivOfSubsingleton`) for any preadditive coefficient
 category with coproducts and a quasi-isomorphism
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_subsingleton`) when
-`[CategoryWithHomology C]` holds.
+({forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_subsingleton`) when
+an instance {name}`CategoryTheory.CategoryWithHomology` on $`C` holds.
 -/
 
 public section
@@ -42,9 +45,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {J₁ : ModelWithCorners ℝ E₁ H₁} {N₁ : Type u} [TopologicalSpace N₁] [ChartedSpace H₁ N₁]
   {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{u} C]
 
-/-- Pushing smooth singular chains forward along a smooth map `f : M → N₁` and then including
+/-- Pushing smooth singular chains forward along a smooth map $`f : M \to N_1` and then including
 them into continuous singular chains is the same as including first and then pushing forward
-along `f`. -/
+along {lean}`f`. -/
 @[reassoc]
 theorem chainComplexMap_smoothSingularSubcomplexMap_ι {f : M → N₁} (hf : ContMDiff I J₁ ∞ f)
     (R : C) :
@@ -62,7 +65,7 @@ instance quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_subsingleton [S
     QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I M).ι R) :=
   inferInstance
 
-/-- On a subsingleton manifold `M`, the inclusion of smooth singular chains into continuous
+/-- On a subsingleton manifold {lean}`M`, the inclusion of smooth singular chains into continuous
 singular chains is an isomorphism of chain complexes, hence a chain homotopy equivalence. -/
 def smoothSingularChainHomotopyEquivOfSubsingleton [Subsingleton M] (R : C) :
     HomotopyEquiv ((smoothSingularSubcomplex I M : SSet).chainComplex R)
@@ -70,16 +73,16 @@ def smoothSingularChainHomotopyEquivOfSubsingleton [Subsingleton M] (R : C) :
   HomotopyEquiv.ofIso (((SSet.chainComplexFunctor C).obj R).mapIso
     (asIso (smoothSingularSubcomplex I M).ι))
 
-/-- The forward map of `smoothSingularChainHomotopyEquivOfSubsingleton` is the inclusion of smooth
-singular chains into continuous singular chains on `M`. -/
+/-- The forward map of {name}`smoothSingularChainHomotopyEquivOfSubsingleton` is the inclusion of
+smooth singular chains into continuous singular chains on {lean}`M`. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquivOfSubsingleton_hom [Subsingleton M] (R : C) :
     (smoothSingularChainHomotopyEquivOfSubsingleton (I := I) (M := M) R).hom =
       SSet.chainComplexMap (smoothSingularSubcomplex I M).ι R := by
   simp [smoothSingularChainHomotopyEquivOfSubsingleton, HomotopyEquiv.ofIso]
 
-/-- The inverse map of `smoothSingularChainHomotopyEquivOfSubsingleton` is the chain map induced by
-`inv (smoothSingularSubcomplex I M).ι`. -/
+/-- The inverse map of {name}`smoothSingularChainHomotopyEquivOfSubsingleton` is the chain map
+induced by {lean}`inv (smoothSingularSubcomplex I M).ι`. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquivOfSubsingleton_inv [Subsingleton M] (R : C) :
     (smoothSingularChainHomotopyEquivOfSubsingleton (I := I) (M := M) R).inv =

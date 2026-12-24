@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.LogCutoff.Profile
 import TauCeti.Analysis.SpecialFunctions.Log.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithmic cutoff profile as `ε → 0`
+# The logarithmic cutoff profile as $`\varepsilon \to 0`
 
-For fixed `δ > 0`, `Real.tendsto_log_div_nhdsNE_zero` in
-`TauCeti.Analysis.SpecialFunctions.Log.Limits` gives the diverging logarithmic scale as `ε → 0⁺`.
-The logarithmic cutoff profile `ψ_ε(r)` tends to `1` at every radius `r > 0`. This pointwise
-limit supplies the convergence away from the puncture used in dominated convergence arguments.
-For `0 < 2ε ≤ δ` and `r > 0`,
-`0 ≤ 1 - ψ_ε(r) ≤ |log (2δ / r)| / log (δ / ε)`;
-the lower bound follows from `logCutoffProfile_le_one` in `Profile.lean`.
+For fixed $`\delta > 0`, {name}`Real.tendsto_log_div_nhdsNE_zero` in
+{module}`TauCeti.Analysis.SpecialFunctions.Log.Limits` gives the diverging logarithmic scale as
+$`\varepsilon \to 0^+`. The logarithmic cutoff profile $`\psi_{\varepsilon}(r)` tends to $`1` at
+every radius $`r > 0`. This pointwise limit supplies the convergence away from the puncture used in
+dominated convergence arguments. For $`0 < 2\varepsilon \le \delta` and $`r > 0`,
+$`0 \le 1 - \psi_{\varepsilon}(r) \le |\log (2\delta / r)| / \log (\delta / \varepsilon)`; the lower
+bound follows from {name (full := TauCeti.logCutoffProfile_le_one)}`logCutoffProfile_le_one` in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Surface.LogCutoff.Profile`.
 
 ## Main results
 
-* `TauCeti.eventually_pos_and_four_mul_le_nhdsGT_zero`: eventual radius separation.
-* `TauCeti.one_sub_logCutoffProfile_le_abs`: a bound on the defect for `0 < 2ε ≤ δ`.
-* `TauCeti.tendsto_logCutoffProfile_nhdsGT_zero`: pointwise convergence at positive radii.
+* {forward}`TauCeti.eventually_pos_and_four_mul_le_nhdsGT_zero`: eventual radius separation.
+* {forward}`TauCeti.one_sub_logCutoffProfile_le_abs`: a bound on the defect for
+  $`0 < 2\varepsilon \le \delta`.
+* {forward}`TauCeti.tendsto_logCutoffProfile_nhdsGT_zero`: pointwise convergence at positive radii.
 
 Adapted from Giada Franz’s formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory),
-`ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Tendsto.lean`.
+file ForTauCeti/Geometry/Manifold/Riemannian/Surface/LogCutoff/Tendsto.lean.
 -/
 
 public section
@@ -39,7 +44,8 @@ namespace TauCeti
 
 variable {δ : ℝ}
 
-/-- For fixed `δ > 0`, eventually as `ε → 0⁺` we have `0 < ε` and `4ε ≤ δ`. -/
+/-- For fixed $`\delta > 0`, eventually as $`\varepsilon \to 0^+` we have $`0 < \varepsilon` and
+$`4\varepsilon \le \delta`. -/
 theorem eventually_pos_and_four_mul_le_nhdsGT_zero (hδ : 0 < δ) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε ∧ 4 * ε ≤ δ := by
   filter_upwards [self_mem_nhdsWithin,
@@ -47,8 +53,8 @@ theorem eventually_pos_and_four_mul_le_nhdsGT_zero (hδ : 0 < δ) :
       (gt_mem_nhds (by linarith : (0 : ℝ) < δ / 4))] with ε hε hεδ
   exact ⟨mem_Ioi.1 hε, by linarith⟩
 
-/-- For `0 < 2ε ≤ δ` and `r > 0`, the defect `1 - ψ_ε(r)` is at most
-`|log (2δ / r)| / log (δ / ε)`. -/
+/-- For $`0 < 2\varepsilon \le \delta` and $`r > 0`, the defect $`1 - \psi_{\varepsilon}(r)` is at
+most $`|\log (2\delta / r)| / \log (\delta / \varepsilon)`. -/
 theorem one_sub_logCutoffProfile_le_abs {ε r : ℝ} (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (hr : 0 < r) :
     1 - logCutoffProfile ε δ r ≤ |Real.log (2 * δ / r)| / Real.log (δ / ε) := by
   have hΛ : 0 ≤ Real.log (δ / ε) :=
@@ -59,7 +65,8 @@ theorem one_sub_logCutoffProfile_le_abs {ε r : ℝ} (hε : 0 < ε) (hεδ : 2 *
   · rw [logCutoffProfile_eq_one_of_ge hε hεδ hrδ.le, sub_self]
     positivity
 
-/-- At every radius `r > 0`, the logarithmic cutoff profile tends to `1` as `ε → 0⁺`. -/
+/-- At every radius $`r > 0`, the logarithmic cutoff profile tends to $`1` as
+$`\varepsilon \to 0^+`. -/
 theorem tendsto_logCutoffProfile_nhdsGT_zero (hδ : 0 < δ) {r : ℝ} (hr : 0 < r) :
     Tendsto (fun ε ↦ logCutoffProfile ε δ r) (𝓝[>] 0) (𝓝 1) := by
   have hlim : Tendsto (fun ε ↦ |Real.log (2 * δ / r)| / Real.log (δ / ε)) (𝓝[>] 0) (𝓝 0) :=

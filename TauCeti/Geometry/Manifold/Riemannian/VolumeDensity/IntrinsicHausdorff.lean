@@ -17,6 +17,8 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariables
 import TauCeti.Topology.EMetricSpace.Lipschitz
 import Mathlib.MeasureTheory.Measure.Restrict
 
+set_option doc.verso true
+
 /-!
 # Intrinsic Hausdorff measure of a Riemannian manifold
 

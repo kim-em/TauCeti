@@ -9,59 +9,67 @@ public import TauCeti.CategoryTheory.Sites.ConstantSheaf
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.AddCircle
 public import TauCeti.Geometry.Manifold.Sheaf.Smooth.Exponential
 public import TauCeti.Topology.Sheaves.LocallyConstant.ConstantSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The constant and the smooth exponential sequences
 
-Let `M` be a smooth manifold and `p > 0`. Besides the smooth exponential sequence
-`0 → ℤ_M → C^∞(-, ℝ) → C^∞(-, ℝ/pℤ) → 0`
-(`TauCeti.smoothSheafAddCommGroup.exponentialShortComplex`), there is the sequence
-`0 → ℤ → ℝ → ℝ/pℤ → 0` of constant sheaves on `M`
-(`CategoryTheory.Sheaf.constantAddCircleShortComplex`), whose connecting maps in sheaf cohomology
-are the Bockstein maps `δ_const : Hⁿ(M; ℝ/pℤ) → Hⁿ⁺¹(M; ℤ)`. Including constant functions into
-smooth functions maps the second sequence to the first, with the identification of the constant
-sheaf `ℤ` with the sheaf `ℤ_M` of locally constant integer-valued functions on the left
-(`TauCeti.smoothSheafAddCommGroup.constantAddCircleToExponential`). By naturality of connecting
-maps, in every degree `n`
+Let $`M` be a smooth manifold and $`p > 0`. Besides the smooth exponential sequence
+$`0 \to \mathbb{Z}_M \to C^\infty(-, \mathbb{R}) \to C^\infty(-, \mathbb{R}/p\mathbb{Z}) \to 0`
+({name}`TauCeti.smoothSheafAddCommGroup.exponentialShortComplex`), there is the sequence
+$`0 \to \mathbb{Z} \to \mathbb{R} \to \mathbb{R}/p\mathbb{Z} \to 0` of constant sheaves on $`M`
+({name}`CategoryTheory.Sheaf.constantAddCircleShortComplex`), whose connecting maps in sheaf
+cohomology are the Bockstein maps
+$`\delta_{\mathrm{const}} : H^n(M; \mathbb{R}/p\mathbb{Z}) \to H^{n+1}(M; \mathbb{Z})`. Including
+constant functions into smooth functions maps the second sequence to the first, with the
+identification of the constant sheaf $`\mathbb{Z}` with the sheaf $`\mathbb{Z}_M` of locally
+constant integer-valued functions on the left
+({forward}`TauCeti.smoothSheafAddCommGroup.constantAddCircleToExponential`). By naturality of
+connecting maps, in every degree $`n`
 
-`δ_sm ∘ Hⁿ(j) = δ_const : Hⁿ(M; ℝ/pℤ) → Hⁿ⁺¹(M; ℤ_M)`
+$`\delta_{\mathrm{sm}} \circ H^n(j) = \delta_{\mathrm{const}} : H^n(M; \mathbb{R}/p\mathbb{Z}) \to H^{n+1}(M; \mathbb{Z}_M)`
 
-(`TauCeti.smoothSheafAddCommGroup.δ_exponentialShortComplex_map_ofConstantSheaf`), where `j` is
-the inclusion of the constant sheaf `ℝ/pℤ` into the smooth functions and `δ_sm` is the smooth
-exponential connecting map. The map `Hⁿ(j)` is not an isomorphism in general: on the sphere `S²`,
-`H¹(S²; ℝ/ℤ) = 0` while `H¹(S²; C^∞(-, ℝ/ℤ)) ≅ H²(S²; ℤ) = ℤ`.
+({forward}`TauCeti.smoothSheafAddCommGroup.δ_exponentialShortComplex_map_ofConstantSheaf`), where
+$`j` is the inclusion of the constant sheaf $`\mathbb{R}/p\mathbb{Z}` into the smooth functions and
+$`\delta_{\mathrm{sm}}` is the smooth exponential connecting map. The map $`H^n(j)` is not an
+isomorphism in general: on the sphere $`S^2`, $`H^1(S^2; \mathbb{R}/\mathbb{Z}) = 0` while
+$`H^1(S^2; C^\infty(-, \mathbb{R}/\mathbb{Z})) \cong H^2(S^2; \mathbb{Z}) = \mathbb{Z}`.
 
-On a Hausdorff, `σ`-compact finite-dimensional manifold, where `δ_sm` is an isomorphism in
-positive degrees, this computes `Hⁿ(j)` for `n ≥ 1` as `δ_sm⁻¹ ∘ δ_const`
-(`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_exponentialδAddEquiv_symm`). In
-particular a constant-coefficient class becomes zero in `Hⁿ(M; C^∞(-, ℝ/pℤ))` exactly when its
-Bockstein vanishes (`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff`), that is,
-exactly when it is the reduction modulo `pℤ` of a class in `Hⁿ(M; ℝ)`
-(`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff_exists`). In degree one, the
-classes of `H¹(M; ℝ/ℤ)` are those of flat circle bundles, and the classes of
-`H¹(M; C^∞(-, ℝ/ℤ))` are those of smooth circle bundles.
+On a Hausdorff, $`\sigma`-compact finite-dimensional manifold, where $`\delta_{\mathrm{sm}}` is an
+isomorphism in positive degrees, this computes $`H^n(j)` for $`n \ge 1` as
+$`\delta_{\mathrm{sm}}^{-1} \circ \delta_{\mathrm{const}}`
+({forward}`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_exponentialδAddEquiv_symm`). In
+particular a constant-coefficient class becomes zero in
+$`H^n(M; C^\infty(-, \mathbb{R}/p\mathbb{Z}))` exactly when its Bockstein vanishes
+({forward}`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff`), that is, exactly when
+it is the reduction modulo $`p\mathbb{Z}` of a class in $`H^n(M; \mathbb{R})`
+({forward}`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff_exists`). In degree one,
+the classes of $`H^1(M; \mathbb{R}/\mathbb{Z})` are those of flat circle bundles, and the classes of
+$`H^1(M; C^\infty(-, \mathbb{R}/\mathbb{Z}))` are those of smooth circle bundles.
 
 ## Main definitions
 
-* `TauCeti.smoothSheafAddCommGroup.ofConstantSheaf`: the inclusion of the constant sheaf with
-  value an abelian Lie group `A` into the sheaf of smooth `A`-valued functions.
-* `TauCeti.smoothSheafAddCommGroup.constantAddCircleToExponential`: the morphism from the constant
-  exponential sequence to the smooth one.
+* {forward}`TauCeti.smoothSheafAddCommGroup.ofConstantSheaf`: the inclusion of the constant sheaf
+  with value an abelian Lie group $`A` into the sheaf of smooth $`A`-valued functions.
+* {forward}`TauCeti.smoothSheafAddCommGroup.constantAddCircleToExponential`: the morphism from the
+  constant exponential sequence to the smooth one.
 
 ## Main results
 
-* `TauCeti.smoothSheafAddCommGroup.constantSheaf_map_comp_ofConstantSheaf`: the inclusion is
-  natural in the coefficient group.
-* `TauCeti.smoothSheafAddCommGroup.δ_exponentialShortComplex_map_ofConstantSheaf`:
-  `δ_sm ∘ Hⁿ(j) = δ_const`.
-* `TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_exponentialδAddEquiv_symm`,
-  `TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff` and
-  `TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff_exists`: `Hⁿ(j)` in positive
-  degrees, and its kernel.
+* {forward}`TauCeti.smoothSheafAddCommGroup.constantSheaf_map_comp_ofConstantSheaf`: the inclusion
+  is natural in the coefficient group.
+* {forward}`TauCeti.smoothSheafAddCommGroup.δ_exponentialShortComplex_map_ofConstantSheaf`:
+  $`\delta_{\mathrm{sm}} \circ H^n(j) = \delta_{\mathrm{const}}`.
+* {forward}`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_exponentialδAddEquiv_symm`,
+  {forward}`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff` and
+  {forward}`TauCeti.smoothSheafAddCommGroup.map_ofConstantSheaf_eq_zero_iff_exists`: $`H^n(j)` in
+  positive degrees, and its kernel.
 
 ## References
 
-* Liviu I. Nicolaescu, *Lectures on the Geometry of Manifolds*, third edition, World Scientific,
+* Liviu I. Nicolaescu, _Lectures on the Geometry of Manifolds_, third edition, World Scientific,
   2021, Theorem 7.5.28 (naturality of connecting maps) and Remark 8.2.2 (the smooth exponential
   sequence).
 -/
@@ -81,8 +89,8 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   (M : Type) [TopologicalSpace M] [ChartedSpace HM M]
   (A : Type) [AddCommGroup A] [TopologicalSpace A] [ChartedSpace H A] [LieAddGroup I ∞ A]
 
-/-- The map from the constant presheaf with value `A` to the sheaf of smooth `A`-valued functions
-on `M`, sending `a` to the constant function `a` on every open set. -/
+/-- The map from the constant presheaf with value {lean}`A` to the sheaf of smooth {lean}`A`-valued
+functions on {lean}`M`, sending $`a` to the constant function $`a` on every open set. -/
 def constToSmooth :
     (Functor.const (Opens (TopCat.of M))ᵒᵖ).obj (AddCommGrpCat.of A) ⟶
       (smoothSheafAddCommGroup IM I M A).obj where
@@ -95,23 +103,24 @@ def constToSmooth :
     rfl
 
 variable {IM I M A} in
-/-- The component of `constToSmooth` over `U` sends `a` to the constant function `a` on `U`. -/
+/-- The component of {name}`constToSmooth` over {lean}`U` sends {lean}`a` to the constant function
+{lean}`a` on {lean}`U`. -/
 @[simp]
 theorem constToSmooth_app_apply (U : (Opens (TopCat.of M))ᵒᵖ) (a : A) (x : U.unop) :
     @DFunLike.coe (no_index C^∞⟮IM, U.unop; I, A⟯) (no_index ↥U.unop) (fun _ ↦ A) _
         (no_index ((constToSmooth IM I M A).app U a)) x = a :=
   (rfl)
 
-/-- The inclusion of the constant sheaf with value `A` into the sheaf of smooth `A`-valued
-functions on `M`: the morphism from the sheafification of the constant presheaf induced by
-`constToSmooth`, so that it sends the class of `a : A` to the constant function `a`
-(`TauCeti.smoothSheafAddCommGroup.toSheafify_comp_ofConstantSheaf_hom`). -/
+/-- The inclusion of the constant sheaf with value {lean}`A` into the sheaf of smooth
+{lean}`A`-valued functions on {lean}`M`: the morphism from the sheafification of the constant
+presheaf induced by {name}`constToSmooth`, so that it sends the class of $`a : A` to the constant
+function $`a` ({forward}`TauCeti.smoothSheafAddCommGroup.toSheafify_comp_ofConstantSheaf_hom`). -/
 def ofConstantSheaf :
     (constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).obj
         (AddCommGrpCat.of A) ⟶ smoothSheafAddCommGroup IM I M A :=
   ⟨sheafifyLift _ (constToSmooth IM I M A) (smoothSheafAddCommGroup IM I M A).property⟩
 
-/-- The inclusion of the constant sheaf sends the class of `a` to the constant function `a`. -/
+/-- The inclusion of the constant sheaf sends the class of $`a` to the constant function $`a`. -/
 @[reassoc (attr := simp)]
 theorem toSheafify_comp_ofConstantSheaf_hom :
     toSheafify (Opens.grothendieckTopology (TopCat.of M))
@@ -119,8 +128,8 @@ theorem toSheafify_comp_ofConstantSheaf_hom :
       constToSmooth IM I M A :=
   toSheafify_sheafifyLift _ _ _
 
-/-- On global sections, the inclusion of the constant sheaf sends the image of `a` under the unit
-of the constant sheaf adjunction to the constant function `a` on `M`. -/
+/-- On global sections, the inclusion of the constant sheaf sends the image of {lean}`a` under the
+unit of the constant sheaf adjunction to the constant function {lean}`a` on {lean}`M`. -/
 theorem ofConstantSheaf_hom_app_constantSheafAdj_unit_app (a : A) :
     (ofConstantSheaf IM I M A).hom.app (op ⊤)
         ((constantSheafAdj (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}
@@ -134,8 +143,8 @@ variable {A} {A' : Type} [AddCommGroup A'] [TopologicalSpace A'] {H' : Type*}
   [TopologicalSpace H'] (I' : ModelWithCorners ℝ E H') [ChartedSpace H' A'] [LieAddGroup I' ∞ A']
 
 /-- The inclusion of constant sheaves into smooth function sheaves is natural in the coefficient
-group: for a smooth additive map `φ : A →+ A'`, applying `φ` to constants and then including
-agrees with including and then composing with `φ`. -/
+group: for a smooth additive map {lean}`φ : A →+ A'`, applying {lean}`φ` to constants and then
+including agrees with including and then composing with {lean}`φ`. -/
 theorem constantSheaf_map_comp_ofConstantSheaf (φ : A →+ A') (hφ : ContMDiff I I' ∞ φ) :
     (constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).map
         (AddCommGrpCat.ofHom φ) ≫ ofConstantSheaf IM I' M A' =
@@ -158,7 +167,7 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
 
 omit [Fact (0 < p)] in
 /-- On integers, the inclusion of constant into smooth functions is compatible with the maps
-`n ↦ n • p`. -/
+$`n \mapsto n \cdot p`. -/
 theorem constantSheafIsoLocallyConstant_hom_comp_ofLocallyConstant :
     (TopCat.constantSheafIsoLocallyConstant (TopCat.of M) ℤ).hom ≫ ofLocallyConstant IM M p =
       (constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).map
@@ -175,10 +184,12 @@ theorem constantSheafIsoLocallyConstant_hom_comp_ofLocallyConstant :
     ConcreteCategory.comp_apply, TopCat.constToLocallyConstant_app_apply]
   exact (ofLocallyConstant_app_apply _ x).trans (constToSmooth_app_apply U _ x).symm
 
-/-- **The inclusion of the constant exponential sequence into the smooth one.** The morphism of
-short complexes from the sequence `0 → ℤ → ℝ → ℝ/pℤ → 0` of constant sheaves on `M` to the smooth
-exponential sequence `0 → ℤ_M → C^∞(-, ℝ) → C^∞(-, ℝ/pℤ) → 0`, given by the identification of the
-constant sheaf `ℤ` with `ℤ_M` and by the inclusions of constant into smooth functions. -/
+/-- *The inclusion of the constant exponential sequence into the smooth one.* The morphism of short
+complexes from the sequence $`0 \to \mathbb{Z} \to \mathbb{R} \to \mathbb{R}/p\mathbb{Z} \to 0` of
+constant sheaves on {lean}`M` to the smooth exponential sequence
+$`0 \to \mathbb{Z}_M \to C^\infty(-, \mathbb{R}) \to C^\infty(-, \mathbb{R}/p\mathbb{Z}) \to 0`,
+given by the identification of the constant sheaf $`\mathbb{Z}` with $`\mathbb{Z}_M` and by the
+inclusions of constant into smooth functions. -/
 @[expose, simps]
 def constantAddCircleToExponential :
     Sheaf.constantAddCircleShortComplex (Opens.grothendieckTopology (TopCat.of M)) p ⟶
@@ -191,11 +202,11 @@ def constantAddCircleToExponential :
     simp only [exponentialShortComplex_g, coeAddCircle_eq_compLeft]
     exact (constantSheaf_map_comp_ofConstantSheaf IM 𝓘(ℝ) M 𝓘(ℝ) _ _).symm
 
-/-- **The connecting maps of the constant and smooth exponential sequences agree.** For every
-class `x` in `Hⁿ(M; ℝ/pℤ)` with constant coefficients, the smooth exponential connecting map
-applied to the image of `x` in `Hⁿ(M; C^∞(-, ℝ/pℤ))` is the constant-coefficient connecting map
-(the Bockstein map) applied to `x`, read in `Hⁿ⁺¹(M; ℤ_M)`:
-`δ_sm ∘ Hⁿ(j) = δ_const`. -/
+/-- *The connecting maps of the constant and smooth exponential sequences agree.* For every class
+{lean}`x` in $`H^n(M; \mathbb{R}/p\mathbb{Z})` with constant coefficients, the smooth exponential
+connecting map applied to the image of {lean}`x` in $`H^n(M; C^\infty(-, \mathbb{R}/p\mathbb{Z}))`
+is the constant-coefficient connecting map (the Bockstein map) applied to {lean}`x`, read in
+$`H^{n+1}(M; \mathbb{Z}_M)`: $`\delta_{\mathrm{sm}} \circ H^n(j) = \delta_{\mathrm{const}}`. -/
 theorem δ_exponentialShortComplex_map_ofConstantSheaf (n : ℕ)
     (x : Sheaf.H ((constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).obj
       (AddCommGrpCat.of (AddCircle p))) n) :
@@ -210,11 +221,12 @@ section Cohomology
 
 variable [FiniteDimensional ℝ EM] [IsManifold IM ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The comparison map in positive degrees through the Bockstein.** On a Hausdorff,
-`σ`-compact finite-dimensional manifold and for `n ≥ 1`, the map
-`Hⁿ(j) : Hⁿ(M; ℝ/pℤ) → Hⁿ(M; C^∞(-, ℝ/pℤ))` induced by the inclusion of constant into smooth
-functions is the constant-coefficient connecting map followed by the inverse of the smooth
-exponential connecting isomorphism `exponentialδAddEquiv`. -/
+/-- *The comparison map in positive degrees through the Bockstein.* On a Hausdorff,
+$`\sigma`-compact finite-dimensional manifold and for $`n \ge 1`, the map
+$`H^n(j) : H^n(M; \mathbb{R}/p\mathbb{Z}) \to H^n(M; C^\infty(-, \mathbb{R}/p\mathbb{Z}))` induced
+by the inclusion of constant into smooth functions is the constant-coefficient connecting map
+followed by the inverse of the smooth exponential connecting isomorphism
+{name}`exponentialδAddEquiv`. -/
 theorem map_ofConstantSheaf_eq_exponentialδAddEquiv_symm {n : ℕ} (hn : 0 < n)
     (x : Sheaf.H ((constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).obj
       (AddCommGrpCat.of (AddCircle p))) n) :
@@ -226,10 +238,11 @@ theorem map_ofConstantSheaf_eq_exponentialδAddEquiv_symm {n : ℕ} (hn : 0 < n)
   rw [AddEquiv.eq_symm_apply, exponentialδAddEquiv_apply,
     δ_exponentialShortComplex_map_ofConstantSheaf]
 
-/-- **The kernel of the comparison map is the kernel of the Bockstein.** On a Hausdorff,
-`σ`-compact finite-dimensional manifold and for `n ≥ 1`, a class of `Hⁿ(M; ℝ/pℤ)` with constant
-coefficients becomes zero in `Hⁿ(M; C^∞(-, ℝ/pℤ))` exactly when its constant-coefficient
-connecting image in `Hⁿ⁺¹(M; ℤ)` vanishes. -/
+/-- *The kernel of the comparison map is the kernel of the Bockstein.* On a Hausdorff,
+$`\sigma`-compact finite-dimensional manifold and for $`n \ge 1`, a class of
+$`H^n(M; \mathbb{R}/p\mathbb{Z})` with constant coefficients becomes zero in
+$`H^n(M; C^\infty(-, \mathbb{R}/p\mathbb{Z}))` exactly when its constant-coefficient connecting
+image in $`H^{n+1}(M; \mathbb{Z})` vanishes. -/
 theorem map_ofConstantSheaf_eq_zero_iff {n : ℕ} (hn : 0 < n)
     (x : Sheaf.H ((constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).obj
       (AddCommGrpCat.of (AddCircle p))) n) :
@@ -248,10 +261,11 @@ theorem map_ofConstantSheaf_eq_zero_iff {n : ℕ} (hn : 0 < n)
   · rw [key, h]
     exact (map_zero _).trans (map_zero _).symm
 
-/-- **The kernel of the comparison map consists of the real classes.** On a Hausdorff,
-`σ`-compact finite-dimensional manifold and for `n ≥ 1`, a class of `Hⁿ(M; ℝ/pℤ)` with constant
-coefficients becomes zero in `Hⁿ(M; C^∞(-, ℝ/pℤ))` exactly when it is the reduction modulo `pℤ`
-of a class of `Hⁿ(M; ℝ)` with constant coefficients. -/
+/-- *The kernel of the comparison map consists of the real classes.* On a Hausdorff,
+$`\sigma`-compact finite-dimensional manifold and for $`n \ge 1`, a class of
+$`H^n(M; \mathbb{R}/p\mathbb{Z})` with constant coefficients becomes zero in
+$`H^n(M; C^\infty(-, \mathbb{R}/p\mathbb{Z}))` exactly when it is the reduction modulo
+$`p\mathbb{Z}` of a class of $`H^n(M; \mathbb{R})` with constant coefficients. -/
 theorem map_ofConstantSheaf_eq_zero_iff_exists {n : ℕ} (hn : 0 < n)
     (x : Sheaf.H ((constantSheaf (Opens.grothendieckTopology (TopCat.of M)) AddCommGrpCat.{0}).obj
       (AddCommGrpCat.of (AddCircle p))) n) :

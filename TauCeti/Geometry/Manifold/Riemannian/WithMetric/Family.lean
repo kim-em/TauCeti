@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram.Family
 
+set_option doc.verso true
+
 /-!
 # Chart Gram matrices for families of metric-indexed manifolds
 
-The chart Gram matrix on `WithMetric g` is jointly continuous in the metric parameter and
-the spatial point wherever the metric tensor is jointly continuous in a fixed chart.
+The chart Gram matrix on $`\operatorname{WithMetric}(g)` is jointly continuous in the metric
+parameter and the spatial point wherever the metric tensor is jointly continuous in a fixed chart.
 -/
 
 public noncomputable section

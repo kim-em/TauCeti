@@ -19,17 +19,18 @@ set_option doc.verso true
 
 On an oriented Riemannian manifold $`M` of dimension $`k + k` with $`k` even, the fibrewise Hodge
 star {name}`TauCeti.formHodgeStarCLM` on middle-degree real $`k`-forms is a self-adjoint involution
-on every fibre `Λᵏ T*_x M`. Each fibre splits orthogonally into its $`+1`-eigenspace $`\Lambda^+_x`
-of self-dual covectors ({name}`TauCeti.selfDualSubspace`) and its $`-1`-eigenspace $`\Lambda^-_x` of
-anti-self-dual covectors ({name}`TauCeti.antiSelfDualSubspace`), cut out by the complementary
-projections `P⁺_x = (1 + ⋆) / 2` ({name}`TauCeti.selfDualProjCLM`, {name}`TauCeti.selfDualProj`) and
-`P⁻_x = (1 - ⋆) / 2` ({name}`TauCeti.antiSelfDualProjCLM`, {name}`TauCeti.antiSelfDualProj`), both
-of dimension `(k + k).choose k / 2` when $`0 < k` ($`3` when $`k = 2`); see
-{module}`TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic` for this fibrewise theory.
+on every fibre $`\Lambda^k T^*_x M`. Each fibre splits orthogonally into its $`+1`-eigenspace
+$`\Lambda^+_x` of self-dual covectors ({name}`TauCeti.selfDualSubspace`) and its $`-1`-eigenspace
+$`\Lambda^-_x` of anti-self-dual covectors ({name}`TauCeti.antiSelfDualSubspace`), cut out by the
+complementary projections $`P^+_x = (1 + \star) / 2` ({name}`TauCeti.selfDualProjCLM`,
+{name}`TauCeti.selfDualProj`) and $`P^-_x = (1 - \star) / 2` ({name}`TauCeti.antiSelfDualProjCLM`,
+{name}`TauCeti.antiSelfDualProj`), both of dimension $`\binom{k + k}{k} / 2` when $`0 < k` ($`3`
+when $`k = 2`); see {module}`TauCeti.Geometry.Manifold.Riemannian.SelfDual.Basic` for this fibrewise
+theory.
 
 For a $`C^n` Riemannian metric on a $`C^{n+1}` manifold (with corners), the fibrewise operators
-`P⁺ = (1 + ⋆) / 2` and `P⁻ = (1 - ⋆) / 2` are $`C^n` sections of the endomorphism bundle of
-$`\Lambda^k(T)\cdot M` in every middle degree ({forward}`TauCeti.contMDiff_selfDualProjCLM` and
+$`P^+ = (1 + \star) / 2` and $`P^- = (1 - \star) / 2` are $`C^n` sections of the endomorphism bundle
+of $`\Lambda^k(T)\cdot M` in every middle degree ({forward}`TauCeti.contMDiff_selfDualProjCLM` and
 {forward}`TauCeti.contMDiff_antiSelfDualProjCLM`). When $`k` is even, they are projections of
 constant rank across each trivialization of $`\Lambda^k(T)\cdot M`, so the operator-range frame
 criterion {name}`Bundle.Trivialization.exists_isSubbundleFrameOn_map_symmₗ` produces $`C^n` local
@@ -48,7 +49,8 @@ spinor bundles). Consequently:
   canonical inclusions that are $`C^n` smooth embeddings of total spaces;
 * $`P^+` and $`P^-` corestrict to $`C^n` bundle retractions $`\Lambda^k(T)\cdot M \to \Lambda^+` and
   $`\Lambda^k(T)\cdot M \to \Lambda^-`, assembling into a $`C^n` direct-sum diffeomorphism
-  `Λ⁺ ⊕ Λ⁻ ≃ₘ^n Λᵏ T*M` ({forward}`TauCeti.selfDualProdAntiSelfDualDiffeomorph`);
+  $`\Lambda^+ \oplus \Lambda^- \simeq_{m}^{n} \Lambda^k T^*M`
+  ({forward}`TauCeti.selfDualProdAntiSelfDualDiffeomorph`);
 * the pointwise Gram inner product {name}`TauCeti.alternatingFormInner` restricts via
   {name}`TauCeti.alternatingFormSubbundleRiemannianMetric` to $`C^n` Riemannian bundle metrics on
   $`\Lambda^+` and $`\Lambda^-` ({forward}`TauCeti.selfDualRiemannianMetric` and
@@ -65,11 +67,12 @@ The induced subspace topologies on the total spaces of $`\Lambda^+` and $`\Lambd
 globally as {forward}`TauCeti.instTopologicalSpaceTotalSpaceSelfDualSubspace` and
 {forward}`TauCeti.instTopologicalSpaceTotalSpaceAntiSelfDualSubspace`. Because the orientation $`o`
 and rank $`r` are explicit parameters rather than typeclasses, callers install the bundle structures
-locally from a frame witness `hsd : HasLocalContMDiffSubbundleFrames ...` via
-{tactic}`letI := hsd.fiberBundle`, {tactic}`letI := hsd.vectorBundle`, and
+locally from a frame witness hsd of type {name}`TauCeti.HasLocalContMDiffSubbundleFrames` (with its
+arguments) via {tactic}`letI := hsd.fiberBundle`, {tactic}`letI := hsd.vectorBundle`, and
 {tactic}`letI := hsd.contMDiffVectorBundle`. On a four-manifold the smooth structures are named, so
-that a file can install them with
-`attribute \[local instance\] selfDualFiberBundleTwo selfDualVectorBundleTwo selfDualContMDiffVectorBundleTwo`.
+that a file can install them with {lit}`attribute [local instance]` applied to
+{forward}`TauCeti.selfDualFiberBundleTwo`, {forward}`TauCeti.selfDualVectorBundleTwo` and
+{forward}`TauCeti.selfDualContMDiffVectorBundleTwo`.
 
 ## Main definitions
 
@@ -78,7 +81,8 @@ that a file can install them with
   spaces for even $`k`.
 * {forward}`TauCeti.selfDualProdAntiSelfDualDiffeomorph` and
   {forward}`TauCeti.selfDualProdAntiSelfDualDiffeomorphTwo`: the $`C^n` direct-sum bundle
-  diffeomorphism `Λ⁺ ⊕ Λ⁻ ≃ₘ^n Λᵏ T*M` and its rank-three four-manifold specialization.
+  diffeomorphism $`\Lambda^+ \oplus \Lambda^- \simeq_{m}^{n} \Lambda^k T^*M` and its rank-three
+  four-manifold specialization.
 * {forward}`TauCeti.selfDualRiemannianMetric`, {forward}`TauCeti.antiSelfDualRiemannianMetric`: the
   induced $`C^n` Riemannian bundle metrics on $`\Lambda^+` and $`\Lambda^-`.
 * {forward}`TauCeti.selfDualFiberBundleTwo`, {forward}`TauCeti.antiSelfDualFiberBundleTwo`: the
@@ -94,7 +98,7 @@ that a file can install them with
 ## Main results
 
 * {forward}`TauCeti.contMDiff_selfDualProjCLM`, {forward}`TauCeti.contMDiff_antiSelfDualProjCLM`:
-  $`C^n` regularity of the fibrewise `(1 ± ⋆) / 2` operators as $`\operatorname{Hom}`-bundle
+  $`C^n` regularity of the fibrewise $`(1 \pm \star) / 2` operators as $`\operatorname{Hom}`-bundle
   sections.
 * {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_selfDualSubspace_of_finrank`,
   {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_antiSelfDualSubspace_of_finrank`,
@@ -112,7 +116,7 @@ that a file can install them with
 * {forward}`TauCeti.contMDiff_section_selfDualSubspace_iff`,
   {forward}`TauCeti.contMDiff_section_antiSelfDualSubspace_iff`: a section of $`\Lambda\pm` is
   $`C^n` into the subbundle total space if and only if the underlying rough $`k`-form satisfies
-  `IsSmoothForm I n`.
+  {name}`TauCeti.IsSmoothForm` for $`I` and $`n`.
 
 ## References
 
@@ -158,7 +162,7 @@ instance instTopologicalSpaceTotalSpaceAntiSelfDualSubspace
 
 end SubbundleTopology
 
-/-! ### Smoothness of `(1 ± ⋆) / 2` and local subbundle frames -/
+/-! ### Smoothness of $`(1 \pm \star) / 2` and local subbundle frames -/
 
 section SubbundleFrames
 
@@ -166,9 +170,9 @@ variable {n : WithTop ℕ∞} [IsManifold I 1 M] [IsManifold I (n + 1) M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)] {k : ℕ}
 
-/-- *The fibrewise operator `P⁺ = (1 + ⋆) / 2` is a $`C^n` section of the endomorphism bundle* of
-$`\Lambda^k(T)\cdot M`, for a $`C^n` metric on a $`C^{n+1}` manifold (the self-dual projection when
-{lean}`k` is even). -/
+/-- *The fibrewise operator $`P^+ = (1 + \star) / 2` is a $`C^n` section of the endomorphism bundle*
+of $`\Lambda^k(T)\cdot M`, for a $`C^n` metric on a $`C^{n+1}` manifold (the self-dual projection
+when {lean}`k` is even). -/
 theorem contMDiff_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) :
     ContMDiff I (I.prod 𝓘(ℝ, (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' ((E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ)
@@ -185,9 +189,9 @@ theorem contMDiff_selfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) :
   exact (contMDiff_const (c := (2⁻¹ : ℝ))).smul_section
     (hid.add_section (contMDiff_formHodgeStarCLM o rfl))
 
-/-- *The fibrewise operator `P⁻ = (1 - ⋆) / 2` is a $`C^n` section of the endomorphism bundle* of
-$`\Lambda^k(T)\cdot M`, for a $`C^n` metric on a $`C^{n+1}` manifold (the anti-self-dual projection
-when {lean}`k` is even). -/
+/-- *The fibrewise operator $`P^- = (1 - \star) / 2` is a $`C^n` section of the endomorphism bundle*
+of $`\Lambda^k(T)\cdot M`, for a $`C^n` metric on a $`C^{n+1}` manifold (the anti-self-dual
+projection when {lean}`k` is even). -/
 theorem contMDiff_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k))) :
     ContMDiff I (I.prod 𝓘(ℝ, (E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' ((E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] E [⋀^Fin k]→L[ℝ] ℝ)
@@ -196,8 +200,8 @@ theorem contMDiff_antiSelfDualProjCLM (o : Manifold.Orientation I M (Fin (k + k)
         x (antiSelfDualProjCLM o x)) := by
   simpa only [selfDualProjCLM_neg_orientation] using contMDiff_selfDualProjCLM (n := n) (-o)
 
-/-- The fibrewise operator `P⁺ = (1 + ⋆) / 2` ({name}`selfDualProjCLM`) induces a $`C^n` map on the
-total space of real {lean}`k`-forms. -/
+/-- The fibrewise operator $`P^+ = (1 + \star) / 2` ({name}`selfDualProjCLM`) induces a $`C^n` map
+on the total space of real {lean}`k`-forms. -/
 theorem contMDiff_selfDualProj_totalSpace (o : Manifold.Orientation I M (Fin (k + k))) :
     ContMDiff (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) n
       (fun p : TotalSpace (E [⋀^Fin k]→L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) ↦
@@ -210,8 +214,8 @@ theorem contMDiff_selfDualProj_totalSpace (o : Manifold.Orientation I M (Fin (k 
     (E₂ := fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) (selfDualProjCLM o)).1
     (contMDiff_selfDualProjCLM o)
 
-/-- The fibrewise operator `P⁻ = (1 - ⋆) / 2` ({name}`antiSelfDualProjCLM`) induces a $`C^n` map on
-the total space of real {lean}`k`-forms. -/
+/-- The fibrewise operator $`P^- = (1 - \star) / 2` ({name}`antiSelfDualProjCLM`) induces a $`C^n`
+map on the total space of real {lean}`k`-forms. -/
 theorem contMDiff_antiSelfDualProj_totalSpace (o : Manifold.Orientation I M (Fin (k + k))) :
     ContMDiff (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ)) n
       (fun p : TotalSpace (E [⋀^Fin k]→L[ℝ] ℝ) (fun x : M ↦ TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) ↦
@@ -488,10 +492,10 @@ theorem contMDiff_antiSelfDualBundleProj (o : Manifold.Orientation I M (Fin (k +
 
 end SmoothSplitting
 
-/-- *Smooth direct-sum decomposition `Λ⁺ ⊕ Λ⁻ ≃ₘ^n Λᵏ T*M` of total spaces.* On an oriented
-$`C^{n+1}` manifold with a $`C^n` Riemannian metric, summing a self-dual and an anti-self-dual
-{lean}`k`-form defines a $`C^n` diffeomorphism from the direct-sum bundle `Λ⁺ ×ᵇ Λ⁻` onto
-$`\Lambda^k(T)\cdot M`, with inverse $`(P^+, P^-)`. -/
+/-- *Smooth direct-sum decomposition $`\Lambda^+ \oplus \Lambda^- \simeq_{m}^{n} \Lambda^k T^*M` of
+total spaces.* On an oriented $`C^{n+1}` manifold with a $`C^n` Riemannian metric, summing a
+self-dual and an anti-self-dual {lean}`k`-form defines a $`C^n` diffeomorphism from the direct-sum
+bundle $`\Lambda^+ \times^{b} \Lambda^-` onto $`\Lambda^k(T)\cdot M`, with inverse $`(P^+, P^-)`. -/
 def selfDualProdAntiSelfDualDiffeomorph (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     (o : Manifold.Orientation I M (Fin (k + k))) (hk : Even k) {r₁ r₂ : ℕ}
@@ -583,8 +587,8 @@ theorem selfDualProdAntiSelfDualDiffeomorph_symm_apply (n : WithTop ℕ∞) [IsM
       ⟨p.proj, (selfDualProj o hk p.proj p.snd, antiSelfDualProj o hk p.proj p.snd)⟩ :=
   (rfl)
 
-/-- *Four-manifold bundle splitting `Λ⁺ ⊕ Λ⁻ ≃ₘ^n Λ² T*M`*, with rank-three model fibres
-{lean}`Fin 3 → ℝ`. -/
+/-- *Four-manifold bundle splitting $`\Lambda^+ \oplus \Lambda^- \simeq_{m}^{n} \Lambda^2 T^*M`*,
+with rank-three model fibres {lean}`Fin 3 → ℝ`. -/
 def selfDualProdAntiSelfDualDiffeomorphTwo (n : WithTop ℕ∞) [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     (o : Manifold.Orientation I M (Fin (2 + 2))) :
@@ -706,8 +710,8 @@ section Sections
 variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {k : ℕ}
 
 /-- A section {lean}`s : ∀ x, selfDualSubspace o x` is $`C^n` into the subbundle total space of
-$`\Lambda^+` if and only if the underlying rough {lean}`k`-form `x ↦ (s x : Λᵏ T*_x M)` satisfies
-`IsSmoothForm I n`. -/
+$`\Lambda^+` if and only if the underlying rough {lean}`k`-form
+$`x \mapsto (s(x) : \Lambda^k T^*_x M)` satisfies {name}`TauCeti.IsSmoothForm` for $`I` and $`n`. -/
 theorem contMDiff_section_selfDualSubspace_iff {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
     (o : Manifold.Orientation I M (Fin (k + k))) {r : ℕ}
     (hsd : HasLocalContMDiffSubbundleFrames I n (E [⋀^Fin k]→L[ℝ] ℝ) (Fin r)
@@ -726,8 +730,8 @@ theorem contMDiff_section_selfDualSubspace_iff {n : WithTop ℕ∞} [IsManifold 
     fun hφ x ↦ hsd.contMDiffAt_totalSpace_mk le_rfl (hφ x) fun y ↦ (s y).property⟩
 
 /-- A section {lean}`s : ∀ x, antiSelfDualSubspace o x` is $`C^n` into the subbundle total space of
-$`\Lambda^-` if and only if the underlying rough {lean}`k`-form `x ↦ (s x : Λᵏ T*_x M)` satisfies
-`IsSmoothForm I n`. -/
+$`\Lambda^-` if and only if the underlying rough {lean}`k`-form
+$`x \mapsto (s(x) : \Lambda^k T^*_x M)` satisfies {name}`TauCeti.IsSmoothForm` for $`I` and $`n`. -/
 theorem contMDiff_section_antiSelfDualSubspace_iff {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
     (o : Manifold.Orientation I M (Fin (k + k))) {r : ℕ}
     (hasd : HasLocalContMDiffSubbundleFrames I n (E [⋀^Fin k]→L[ℝ] ℝ) (Fin r)
@@ -796,8 +800,8 @@ theorem selfDualContMDiffSectionEquiv_apply_coe (o : Manifold.Orientation I M (F
       (s x : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :=
   (rfl)
 
-/-- `selfDualContMDiffSectionEquiv.symm` evaluates at {lean}`x` to the value of the smooth self-dual
-form at {lean}`x`. -/
+/-- The inverse ({name}`LinearEquiv.symm`) of {name}`selfDualContMDiffSectionEquiv` evaluates at
+{lean}`x` to the value of the smooth self-dual form at {lean}`x`. -/
 @[simp]
 theorem selfDualContMDiffSectionEquiv_symm_apply_coe (o : Manifold.Orientation I M (Fin (k + k)))
     {r : ℕ}
@@ -860,8 +864,8 @@ theorem antiSelfDualContMDiffSectionEquiv_apply_coe (o : Manifold.Orientation I 
       (s x : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :=
   (rfl)
 
-/-- `antiSelfDualContMDiffSectionEquiv.symm` evaluates at {lean}`x` to the value of the smooth
-anti-self-dual form at {lean}`x`. -/
+/-- The inverse ({name}`LinearEquiv.symm`) of {name}`antiSelfDualContMDiffSectionEquiv` evaluates at
+{lean}`x` to the value of the smooth anti-self-dual form at {lean}`x`. -/
 @[simp]
 theorem antiSelfDualContMDiffSectionEquiv_symm_apply_coe
     (o : Manifold.Orientation I M (Fin (k + k))) {r : ℕ}
@@ -955,8 +959,8 @@ theorem selfDualContMDiffSectionEquivTwo_apply_coe (o : Manifold.Orientation I M
       (s x : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
   (rfl)
 
-/-- `selfDualContMDiffSectionEquivTwo.symm` evaluates at {lean}`x` to the value of the smooth
-self-dual two-form at {lean}`x`. -/
+/-- The inverse ({name}`LinearEquiv.symm`) of {name}`selfDualContMDiffSectionEquivTwo` evaluates at
+{lean}`x` to the value of the smooth self-dual two-form at {lean}`x`. -/
 @[simp]
 theorem selfDualContMDiffSectionEquivTwo_symm_apply_coe
     (o : Manifold.Orientation I M (Fin (2 + 2)))
@@ -994,8 +998,8 @@ theorem antiSelfDualContMDiffSectionEquivTwo_apply_coe
       (s x : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
   (rfl)
 
-/-- `antiSelfDualContMDiffSectionEquivTwo.symm` evaluates at {lean}`x` to the value of the smooth
-anti-self-dual two-form at {lean}`x`. -/
+/-- The inverse ({name}`LinearEquiv.symm`) of {name}`antiSelfDualContMDiffSectionEquivTwo` evaluates
+at {lean}`x` to the value of the smooth anti-self-dual two-form at {lean}`x`. -/
 @[simp]
 theorem antiSelfDualContMDiffSectionEquivTwo_symm_apply_coe
     (o : Manifold.Orientation I M (Fin (2 + 2)))

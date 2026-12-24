@@ -9,32 +9,38 @@ public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.NormSq
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # O'Neill tensors and horizontal curvature of Riemannian product projections
 
-For a Riemannian product `M × N`, the first projection `Prod.fst : M × N → M` is a Riemannian
-submersion (`TauCeti.isRiemannianSubmersion_fst`) whose horizontal and vertical distributions are
-both integrable and parallel along the Levi-Civita connection of the product metric. Consequently,
-both O'Neill tensors `oneillA` and `oneillT` vanish identically, and horizontal lifts preserve the
-`(0, 4)` Riemann curvature tensor and sectional curvature of `M`.
+For a Riemannian product $`M \times N`, the first projection
+{forward_lean (ns := TauCeti)}`(Prod.fst : M × N → M)` is a Riemannian submersion
+({name}`TauCeti.isRiemannianSubmersion_fst`) whose horizontal and vertical distributions are both
+integrable and parallel along the Levi-Civita connection of the product metric. Consequently, both
+O'Neill tensors {name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA` and
+{name (full := TauCeti.IsRiemannianSubmersion.oneillT)}`oneillT` vanish identically, and horizontal
+lifts preserve the $`(0, 4)` Riemann curvature tensor and sectional curvature of $`M`.
 
 ## Main results
 
-* `TauCeti.starProjection_orthogonal_ker_fst_prodVectorField` and
-  `TauCeti.starProjection_ker_fst_prodVectorField`: horizontal and vertical projections of a
-  product vector field `(Y₁, Y₂)` along `Prod.fst` isolate `(Y₁, 0)` and `(0, Y₂)`.
-* `TauCeti.oneillA_fst` and `TauCeti.oneillT_fst`: O'Neill's fundamental tensors vanish identically
-  for `Prod.fst : M × N → M`, and so does the squared norm `TauCeti.oneillANormSq_fst`.
-* `TauCeti.riemannCurvatureTensor_horizontalLift_fst` and
-  `TauCeti.sectionalCurvature_horizontalLift_fst`: horizontal lifts along `Prod.fst` preserve
-  Riemannian and sectional curvature regardless of the geometry of `N`.
+* {forward}`TauCeti.starProjection_orthogonal_ker_fst_prodVectorField` and
+  {forward}`TauCeti.starProjection_ker_fst_prodVectorField`: horizontal and vertical projections of
+  a product vector field $`(Y_1, Y_2)` along {name}`Prod.fst` isolate $`(Y_1, 0)` and $`(0, Y_2)`.
+* {forward}`TauCeti.oneillA_fst` and {forward}`TauCeti.oneillT_fst`: O'Neill's fundamental tensors
+  vanish identically for {forward_lean (ns := TauCeti)}`(Prod.fst : M × N → M)`, and so does the
+  squared norm {forward}`TauCeti.oneillANormSq_fst`.
+* {forward}`TauCeti.riemannCurvatureTensor_horizontalLift_fst` and
+  {forward}`TauCeti.sectionalCurvature_horizontalLift_fst`: horizontal lifts along {name}`Prod.fst`
+  preserve Riemannian and sectional curvature regardless of the geometry of $`N`.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966), 459–469.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §D.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7.
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966), 459–469.
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §D.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7.
 -/
 
 public section
@@ -58,8 +64,10 @@ variable
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
-/-- For the first projection `Prod.fst : M × N → M` with the product Riemannian metric, the
-orthogonal projection onto `(ker df_p)ᗮ` sends a product vector field `(Y₁, Y₂)` to `(Y₁, 0)`. -/
+/-- For the first projection {lean}`Prod.fst : M × N → M` with the product Riemannian metric, the
+orthogonal projection onto $`(\ker df_p)^\perp` sends a product vector field $`(Y_1, Y_2)` to
+$`(Y_1, 0)`.
+-/
 theorem starProjection_orthogonal_ker_fst_prodVectorField
     (Y₁ : Π x : M, TangentSpace I x) (Y₂ : Π y : N, TangentSpace J y) (p : M × N) :
     (mfderiv (I.prod J) I (@Prod.fst M N) p).kerᗮ.starProjection
@@ -71,8 +79,9 @@ theorem starProjection_orthogonal_ker_fst_prodVectorField
     Manifold.tangentSpaceProdEquiv_prodVectorField]
   rfl
 
-/-- For the first projection `Prod.fst : M × N → M` with the product Riemannian metric, the
-orthogonal projection onto `ker df_p` sends a product vector field `(Y₁, Y₂)` to `(0, Y₂)`. -/
+/-- For the first projection {lean}`Prod.fst : M × N → M` with the product Riemannian metric, the
+orthogonal projection onto $`\ker df_p` sends a product vector field $`(Y_1, Y_2)` to $`(0, Y_2)`.
+-/
 theorem starProjection_ker_fst_prodVectorField
     (Y₁ : Π x : M, TangentSpace I x) (Y₂ : Π y : N, TangentSpace J y) (p : M × N) :
     (mfderiv (I.prod J) I (@Prod.fst M N) p).ker.starProjection
@@ -92,7 +101,7 @@ variable
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
 
 /-- O'Neill's horizontal tensor vanishes identically for the Riemannian product projection
-`Prod.fst : M × N → M`. -/
+{lean}`Prod.fst : M × N → M`. -/
 @[simp]
 theorem oneillA_fst (p : M × N) :
     (isRiemannianSubmersion_fst (I := I) (J := J)).oneillA p = 0 := by
@@ -123,7 +132,7 @@ theorem oneillA_fst (p : M × N) :
   simp only [zero_apply, Prod.mk_zero_zero, map_zero]
 
 /-- O'Neill's vertical tensor vanishes identically for the Riemannian product projection
-`Prod.fst : M × N → M`. -/
+{lean}`Prod.fst : M × N → M`. -/
 @[simp]
 theorem oneillT_fst (p : M × N) :
     (isRiemannianSubmersion_fst (I := I) (J := J)).oneillT p = 0 := by
@@ -152,8 +161,8 @@ theorem oneillT_fst (p : M × N) :
     (CovariantDerivative.leviCivitaConnection I M).isCovariantDerivativeOnUniv.zero]
   simp only [zero_apply, Prod.mk_zero_zero, map_zero]
 
-/-- The squared norm `|A|²` of O'Neill's horizontal tensor vanishes for the Riemannian product
-projection `Prod.fst : M × N → M`. -/
+/-- The squared norm $`|A|^2` of O'Neill's horizontal tensor vanishes for the Riemannian product
+projection {lean}`Prod.fst : M × N → M`. -/
 @[simp]
 theorem oneillANormSq_fst (p : M × N) :
     (isRiemannianSubmersion_fst (I := I) (J := J)).oneillANormSq p = 0 := by
@@ -163,9 +172,9 @@ section Curvature
 
 variable [T2Space M] [T2Space N]
 
-/-- For the Riemannian product projection `Prod.fst : M × N → M`, O'Neill's horizontal curvature
-equation has vanishing `A`-correction, so horizontal lifts preserve the `(0, 4)` Riemann curvature
-tensor regardless of the geometry of `N`. -/
+/-- For the Riemannian product projection {lean}`Prod.fst : M × N → M`, O'Neill's horizontal
+curvature equation has vanishing $`A`-correction, so horizontal lifts preserve the $`(0, 4)` Riemann
+curvature tensor regardless of the geometry of {lean}`N`. -/
 theorem riemannCurvatureTensor_horizontalLift_fst (p : M × N)
     (u v w z : TangentSpace I p.1) :
     (leviCivitaConnection (I.prod J) (M × N)).riemannCurvatureTensor p
@@ -177,8 +186,8 @@ theorem riemannCurvatureTensor_horizontalLift_fst (p : M × N)
   ((isRiemannianSubmersion_fst (I := I) (J := J)).riemannCurvatureTensor_eq_of_oneillA_eq_zero
     (oneillA_fst p) u v w z).symm
 
-/-- For the Riemannian product projection `Prod.fst : M × N → M`, horizontal lifts preserve
-sectional curvature regardless of the geometry of `N`. -/
+/-- For the Riemannian product projection {lean}`Prod.fst : M × N → M`, horizontal lifts preserve
+sectional curvature regardless of the geometry of {lean}`N`. -/
 theorem sectionalCurvature_horizontalLift_fst (p : M × N)
     (u v : TangentSpace I p.1) :
     (leviCivitaConnection (I.prod J) (M × N)).sectionalCurvature

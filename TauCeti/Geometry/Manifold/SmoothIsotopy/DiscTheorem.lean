@@ -7,51 +7,54 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Euclidean
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc theorem in a manifold
 
-Let `M` be a boundaryless smooth manifold modelled on a finite-dimensional real normed space `E`.
-Two smooth embeddings `f g : E → M` with the same centre `f 0 = g 0`, whose derivatives at `0` have
-the same orientation, are smoothly isotopic through embeddings, relative to the centre
-(`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos`). The orientations are
-compared in the chart at the centre, by asking that the product of the two derivative
+Let $`M` be a boundaryless smooth manifold modelled on a finite-dimensional real normed space $`E`.
+Two smooth embeddings $`f g : E \to M` with the same centre $`f(0) = g(0)`, whose derivatives at
+$`0` have the same orientation, are smoothly isotopic through embeddings, relative to the centre
+({forward}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos`). The orientations
+are compared in the chart at the centre, by asking that the product of the two derivative
 determinants be positive.
 
-This is the disc theorem in the form of Hirsch, Chapter 4, Theorem 6.6, for open discs `E ≅ ℝⁿ`: the
-condition there, `Det (D(g⁻¹ ∘ f)(0)) > 0`, is the positivity of the product of determinants
-above.
+This is the disc theorem in the form of Hirsch, Chapter 4, Theorem 6.6, for open discs
+$`E \cong \mathbb{R}^n`: the condition there, $`\operatorname{Det}(D(g^{-1} \circ f)(0)) > 0`, is
+the positivity of the product of determinants above.
 
-The isotopy extension theorem (`TauCeti.SmoothIsotopy.exists_diffeotopy_final_apply_eq`) turns
+The isotopy extension theorem ({name}`TauCeti.SmoothIsotopy.exists_diffeotopy_final_apply_eq`) turns
 this into the ambient form of Palais's disc theorem, used to show that connected sums are well
-defined: on every compact subset of `E`, `g` is `f` followed by the final diffeomorphism of a
-compactly supported diffeotopy of `M`
-(`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`). On a connected
+defined: on every compact subset of $`E`, $`g` is $`f` followed by the final diffeomorphism of a
+compactly supported diffeotopy of $`M`
+({forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`). On a connected
 oriented manifold the centres can first be made to agree by a compactly supported diffeotopy
-(`TauCeti.exists_diffeotopy_final_apply_eq`), which gives the ambient disc theorem for embeddings
-with different centres
-(`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt`).
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Homogeneity")}`TauCeti.exists_diffeotopy_final_apply_eq`),
+which gives the ambient disc theorem for embeddings with different centres
+({name (scope := "TauCeti.Geometry.Manifold.SmoothIsotopy.Orientation")}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt`).
 
-The Euclidean case is `TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_mul_pos`. To reduce to
-it, both embeddings are first shrunk by precomposing with a radial contraction of `E` onto a small
-Euclidean ball about `0` (`TauCeti.SmoothEmbedding.compRadialContractionIsotopy`), so that they land
-in a Euclidean ball `B` inside the chart at the centre. Read in the chart
-(`TauCeti.SmoothEmbedding.transChart`), they are embeddings `E → E` with values in `B`, and the
-Euclidean disc theorem confined to `B` (`TauCeti.SmoothEmbedding.exists_smoothIsotopy_mapsTo_ball`)
-connects them. Since the motion stays in `B`, the inverse chart carries it back to `M`
-(`TauCeti.SmoothIsotopy.postcomp`).
+The Euclidean case is {name}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_mul_pos`. To reduce
+to it, both embeddings are first shrunk by precomposing with a radial contraction of $`E` onto a
+small Euclidean ball about $`0` ({name}`TauCeti.SmoothEmbedding.compRadialContractionIsotopy`), so
+that they land in a Euclidean ball $`B` inside the chart at the centre. Read in the chart
+({name}`TauCeti.SmoothEmbedding.transChart`), they are embeddings $`E \to E` with values in $`B`,
+and the Euclidean disc theorem confined to $`B`
+({name}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_mapsTo_ball`) connects them. Since the motion
+stays in $`B`, the inverse chart carries it back to $`M` ({name}`TauCeti.SmoothIsotopy.postcomp`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos`: the disc theorem in a
-  manifold, for embeddings with a common centre.
-* `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`: the ambient disc
-  theorem, for embeddings with a common centre, on compact subsets of `E`.
+* {forward}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos`: the disc theorem
+  in a manifold, for embeddings with a common centre.
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`: the ambient disc
+  theorem, for embeddings with a common centre, on compact subsets of $`E`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, §6, Theorem 6.6, p. 117.
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, §6, Theorem 6.6, p. 117.
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
 -/
 
 public section
@@ -66,10 +69,10 @@ namespace TauCeti.SmoothEmbedding
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- The disc theorem for embeddings that land in a Euclidean ball inside the chart at the centre:
-if `f` and `g` both have centre `p`, map into the preimage of a Euclidean ball about `chartAt E p p`
-that lies in the target of the chart, and their derivatives read in the chart have determinants of
-positive product, then they are smoothly isotopic relative to the centre. -/
+/-- The disc theorem for embeddings that land in a Euclidean ball inside the chart at the centre: if
+{lean}`f` and {lean}`g` both have centre {lean}`p`, map into the preimage of a Euclidean ball about
+{lean}`chartAt E p p` that lies in the target of the chart, and their derivatives read in the chart
+have determinants of positive product, then they are smoothly isotopic relative to the centre. -/
 private theorem exists_smoothIsotopy_of_mapsTo_chart {p : M} {r : ℝ}
     (hball : Euclidean.ball (chartAt E p p) r ⊆ (chartAt E p).target)
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M) (hf0 : f 0 = p) (hg0 : g 0 = p)
@@ -97,13 +100,13 @@ private theorem exists_smoothIsotopy_of_mapsTo_chart {p : M} {r : ℝ}
   have hL' : L' (t, 0) = φ.symm (L (t, 0)) := SmoothIsotopy.postcomp_apply ..
   rw [hL', hL0, φ.left_inv (mem_chart_source E p)]
 
-/-- **The disc theorem in a manifold.** Two smooth embeddings of `E` into a boundaryless manifold
-modelled on `E`, with the same centre `f 0 = g 0` and derivatives at `0` of the same orientation,
-are smoothly isotopic relative to that centre. The orientations are compared in the chart at the
-centre: the product of the derivative determinants there is positive. This condition does not
-depend on the chart, since a change of chart multiplies both determinants by the same nonzero
-number. For `M = E` it is the hypothesis of the Euclidean disc theorem
-`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_mul_pos`. -/
+/-- *The disc theorem in a manifold.* Two smooth embeddings of {lean}`E` into a boundaryless
+manifold modelled on {lean}`E`, with the same centre {lean}`f 0 = g 0` and derivatives at $`0` of
+the same orientation, are smoothly isotopic relative to that centre. The orientations are compared
+in the chart at the centre: the product of the derivative determinants there is positive. This
+condition does not depend on the chart, since a change of chart multiplies both determinants by the
+same nonzero number. For $`M = E` it is the hypothesis of the Euclidean disc theorem
+{name}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_mul_pos`. -/
 theorem exists_smoothIsotopy_of_det_chartAt_mul_pos
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M) (hcentre : f 0 = g 0)
     (hdet : 0 < (fderiv ℝ (chartAt E (f 0) ∘ f) 0).det *
@@ -151,11 +154,12 @@ theorem exists_smoothIsotopy_of_det_chartAt_mul_pos
   · rw [mem_singleton_iff, SmoothIsotopy.symm_apply, compRadialContractionIsotopy_apply,
       radialContraction_self, hcentre]
 
-/-- **The ambient disc theorem in a manifold.** Let `f` and `g` be smooth embeddings of `E` into a
-Hausdorff, σ-compact boundaryless manifold modelled on `E`, with the same centre `f 0 = g 0` and
-derivatives at `0` of the same orientation, compared in the chart at the centre. On every compact
-subset `A` of `E`, `g` is `f` followed by the final diffeomorphism of a smooth diffeotopy of `M`
-fixing every point outside a compact set. -/
+/-- *The ambient disc theorem in a manifold.* Let {lean}`f` and {lean}`g` be smooth embeddings of
+{lean}`E` into a Hausdorff, σ-compact boundaryless manifold modelled on {lean}`E`, with the same
+centre {lean}`f 0 = g 0` and derivatives at $`0` of the same orientation, compared in the chart at
+the centre. On every compact subset {lean}`A` of {lean}`E`, {lean}`g` is {lean}`f` followed by the
+final diffeomorphism of a smooth diffeotopy of {lean}`M` fixing every point outside a compact set.
+-/
 theorem exists_diffeotopy_eqOn_of_det_chartAt_mul_pos [T2Space M] [SigmaCompactSpace M]
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M) (hcentre : f 0 = g 0)
     (hdet : 0 < (fderiv ℝ (chartAt E (f 0) ∘ f) 0).det *

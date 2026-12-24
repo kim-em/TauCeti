@@ -19,40 +19,44 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Gluing
 import TauCeti.Geometry.Manifold.Sobolev.Map.ChartChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart independence, chain rules, and existence of the weak differential
 
-Chart independence, weak chain rules, diffeomorphism invariance, and existence of weak
-differentials for maps `u : X → M` from a Riemann surface (with or without boundary). A continuous
-map has a weak differential exactly when its preferred-chart readings have weak Fréchet
-derivatives; the existence results for `W^{1,p}_loc` maps are corollaries.
+Chart independence, weak chain rules, diffeomorphism invariance, and existence of weak differentials
+for maps $`u : X \to M` from a Riemann surface (with or without boundary). A continuous map has a
+weak differential exactly when its preferred-chart readings have weak Fréchet derivatives; the
+existence results for $`W^{1,p}_{\mathrm{loc}}` maps are corollaries.
 
 ## Main declarations
 
-* `TauCeti.hasWeakMFDerivOnGroupoid_iff_of_subset_maximalAtlas`,
-  `TauCeti.hasWeakMFDerivOnGroupoid_iff_atlas`, `TauCeti.hasWeakMFDerivOnGroupoid_iff_chartAt`:
-  chart independence for covering subfamilies, atlases, and preferred charts.
-* `TauCeti.HasWeakMFDerivOnGroupoid.contMDiffOn_comp`,
-  `Diffeomorph.hasWeakMFDerivOnGroupoid_diffeomorph_comp_iff`,
-  `Diffeomorph.hasWeakMFDerivOnGroupoid_comp_diffeomorph_iff`: chain rule and diffeomorphism
-  invariance.
-* `TauCeti.HasWeakMFDerivOnGroupoid.hasWeakFDerivOn_comp_sourceChart`: the weak chain rule for a
-  Euclidean-valued probe read in a single source chart.
-* `TauCeti.exists_hasWeakMFDerivOnGroupoid_iff_chartAt`: a map has a weak differential on an open
-  set iff it is continuous there and its preferred-chart readings have weak Fréchet derivatives,
-  including at sources with boundary.
-* `TauCeti.MemWkpLocMapOnGroupoid.exists_hasWeakMFDerivOnGroupoid`,
-  `TauCeti.memWkpLocMapOnGroupoid_one_iff_exists_hasWeakMFDerivOnGroupoid`,
-  `TauCeti.memWkpLocMapOn_one_iff_exists_hasWeakMFDerivOn`: existence and `W^{1,p}_loc`
-  characterizations.
-* `TauCeti.hasWeakMFDeriv_iff_hasWeakMFDerivMap`: on a Riemann surface without boundary, the weak
-  differential `TauCeti.HasWeakMFDeriv` is the weak differential `TauCeti.HasWeakMFDerivMap` of a
-  continuous map, for the surface seen as a real manifold.
+* {forward}`TauCeti.hasWeakMFDerivOnGroupoid_iff_of_subset_maximalAtlas`,
+  {forward}`TauCeti.hasWeakMFDerivOnGroupoid_iff_atlas`,
+  {forward}`TauCeti.hasWeakMFDerivOnGroupoid_iff_chartAt`: chart independence for covering
+  subfamilies, atlases, and preferred charts.
+* {forward}`TauCeti.HasWeakMFDerivOnGroupoid.contMDiffOn_comp`,
+  {forward}`Diffeomorph.hasWeakMFDerivOnGroupoid_diffeomorph_comp_iff`,
+  {forward}`Diffeomorph.hasWeakMFDerivOnGroupoid_comp_diffeomorph_iff`: chain rule and
+  diffeomorphism invariance.
+* {forward}`TauCeti.HasWeakMFDerivOnGroupoid.hasWeakFDerivOn_comp_sourceChart`: the weak chain rule
+  for a Euclidean-valued probe read in a single source chart.
+* {forward}`TauCeti.exists_hasWeakMFDerivOnGroupoid_iff_chartAt`: a map has a weak differential on
+  an open set iff it is continuous there and its preferred-chart readings have weak Fréchet
+  derivatives, including at sources with boundary.
+* {forward}`TauCeti.MemWkpLocMapOnGroupoid.exists_hasWeakMFDerivOnGroupoid`,
+  {forward}`TauCeti.memWkpLocMapOnGroupoid_one_iff_exists_hasWeakMFDerivOnGroupoid`,
+  {forward}`TauCeti.memWkpLocMapOn_one_iff_exists_hasWeakMFDerivOn`: existence and
+  $`W^{1,p}_{\mathrm{loc}}` characterizations.
+* {forward}`TauCeti.hasWeakMFDeriv_iff_hasWeakMFDerivMap`: on a Riemann surface without boundary,
+  the weak differential {name}`TauCeti.HasWeakMFDeriv` is the weak differential
+  {name}`TauCeti.HasWeakMFDerivMap` of a continuous map, for the surface seen as a real manifold.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., App. B.1, §3.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., App. B.1, §3.1.
 -/
 
 public section
@@ -109,7 +113,8 @@ private theorem hasWeakFDerivOn_change_source_chart [CompleteSpace F]
 
 /-! ### Chart independence and the weak chain rule at groupoid generality -/
 
-/-- **Chart independence** for covering subfamilies `A`, `B` when `M` is boundaryless. -/
+/-- *Chart independence* for covering subfamilies {lean}`A`, {lean}`B` when {lean}`M` is
+boundaryless. -/
 theorem hasWeakMFDerivOnGroupoid_iff_of_subset_maximalAtlas [I.Boundaryless] [CompleteSpace F]
     (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X) (hs : IsOpen s)
     {A : Set (OpenPartialHomeomorph X H')} (hA : A ⊆ G.maximalAtlas X)
@@ -145,7 +150,7 @@ theorem hasWeakMFDerivOnGroupoid_iff_of_subset_maximalAtlas [I.Boundaryless] [Co
   filter_upwards [ae_restrict_mem isOpen_interior.measurableSet] with w _
   exact chartTangentHom_congr (by rw [mfderiv_id, ContinuousLinearMap.id_comp])
 
-/-- Global chart independence of `HasWeakMFDerivGroupoid` for covering subfamilies. -/
+/-- Global chart independence of {name}`HasWeakMFDerivGroupoid` for covering subfamilies. -/
 theorem hasWeakMFDerivGroupoid_iff_of_subset_maximalAtlas [I.Boundaryless] [CompleteSpace F]
     (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X) {A : Set (OpenPartialHomeomorph X H')}
     (hA : A ⊆ G.maximalAtlas X) (hAs : ∀ x : X, ∃ φ ∈ A, x ∈ φ.source)
@@ -165,7 +170,8 @@ variable [HasGroupoid X G] [IsManifold I ∞ M] [I.Boundaryless]
   (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X)
 include hG
 
-/-- Chart independence at groupoid generality: testing `atlas H' X` and `atlas H M` suffices. -/
+/-- Chart independence at groupoid generality: testing {lean}`atlas H' X` and {lean}`atlas H M`
+suffices. -/
 theorem hasWeakMFDerivOnGroupoid_iff_atlas (hs : IsOpen s) :
     HasWeakMFDerivOnGroupoid G J I u du s ↔ ContinuousOn u s ∧ ∀ φ ∈ atlas H' X, ∀ ψ ∈ atlas H M,
       HasWeakFDerivOn volume
@@ -182,7 +188,8 @@ theorem hasWeakMFDerivOnGroupoid_iff_atlas (hs : IsOpen s) :
     (fun x _ ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩)).2
       ⟨hc, h⟩).hasWeakFDerivOn_chart hφ' hψ'
 
-/-- Global chart independence at groupoid generality via `atlas H' X` and `atlas H M`. -/
+/-- Global chart independence at groupoid generality via {lean}`atlas H' X` and {lean}`atlas H M`.
+-/
 theorem hasWeakMFDerivGroupoid_iff_atlas :
     HasWeakMFDerivGroupoid G J I u du ↔ Continuous u ∧ ∀ φ ∈ atlas H' X, ∀ ψ ∈ atlas H M,
       HasWeakFDerivOn volume
@@ -191,7 +198,8 @@ theorem hasWeakMFDerivGroupoid_iff_atlas :
   simpa only [← hasWeakMFDerivOnGroupoid_univ, continuousOn_univ, univ_inter] using
     hasWeakMFDerivOnGroupoid_iff_atlas (u := u) (du := du) hG isOpen_univ
 
-/-- Chart independence at groupoid generality: testing `chartAt H' x` and `chartAt H y` suffices. -/
+/-- Chart independence at groupoid generality: testing $`\operatorname{chartAt}(H', x)` and
+$`\operatorname{chartAt}(H, y)` suffices. -/
 theorem hasWeakMFDerivOnGroupoid_iff_chartAt (hs : IsOpen s) :
     HasWeakMFDerivOnGroupoid G J I u du s ↔ ContinuousOn u s ∧ ∀ x : X, ∀ y : M,
       HasWeakFDerivOn volume
@@ -210,7 +218,8 @@ theorem hasWeakMFDerivOnGroupoid_iff_chartAt (hs : IsOpen s) :
     (fun x _ ↦ ⟨_, mem_range_self (u x), mem_chart_source H (u x)⟩)).2
       ⟨hc, by rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩; exact h x y⟩).hasWeakFDerivOn_chart hφ' hψ'
 
-/-- Global chart independence at groupoid generality via `chartAt H' x` and `chartAt H y`. -/
+/-- Global chart independence at groupoid generality via $`\operatorname{chartAt}(H', x)` and
+$`\operatorname{chartAt}(H, y)`. -/
 theorem hasWeakMFDerivGroupoid_iff_chartAt :
     HasWeakMFDerivGroupoid G J I u du ↔ Continuous u ∧ ∀ x : X, ∀ y : M,
       HasWeakFDerivOn volume (Opens.interior ((extChartAt J x).target ∩
@@ -222,8 +231,8 @@ theorem hasWeakMFDerivGroupoid_iff_chartAt :
 
 end AtlasChartAt
 
-/-- **The weak chain rule**: postcomposing `u` with `C^n` (`1 ≤ n`) `f : M → N` for boundaryless
-smooth `M` (`X` and `N` may have corners). -/
+/-- *The weak chain rule*: postcomposing {lean}`u` with $`C^n` ($`1 \le n`) $`f : M \to N` for
+boundaryless smooth {lean}`M` ({lean}`X` and {lean}`N` may have corners). -/
 theorem HasWeakMFDerivOnGroupoid.contMDiffOn_comp [IsManifold I ∞ M] [I.Boundaryless]
     [CompleteSpace F'] {n : ℕ∞ω} {f : M → N} {t : Set M}
     (hu : HasWeakMFDerivOnGroupoid G J I u du s) (hf : ContMDiffOn I I' n f t) (hn : 1 ≤ n)
@@ -255,7 +264,7 @@ theorem HasWeakMFDerivOnGroupoid.contMDiffOn_comp [IsManifold I ∞ M] [I.Bounda
       fun w hw ↦ ⟨(interior_subset hw).2.2.1, hst (interior_subset hw).2.1,
         (interior_subset hw).2.2.2⟩⟩
 
-/-- Global weak chain rule for postcomposition with a `C^n` (`1 ≤ n`) map `f : M → N`. -/
+/-- Global weak chain rule for postcomposition with a $`C^n` ($`1 \le n`) map $`f : M \to N`. -/
 theorem _root_.ContMDiff.comp_hasWeakMFDerivGroupoid [IsManifold I ∞ M] [I.Boundaryless]
     [CompleteSpace F'] {n : ℕ∞ω} {f : M → N}
     (hf : ContMDiff I I' n f) (hu : HasWeakMFDerivGroupoid G J I u du) (hn : 1 ≤ n) :
@@ -263,7 +272,7 @@ theorem _root_.ContMDiff.comp_hasWeakMFDerivGroupoid [IsManifold I ∞ M] [I.Bou
   hasWeakMFDerivOnGroupoid_univ.1 ((hasWeakMFDerivOnGroupoid_univ.2 hu).contMDiffOn_comp
     hf.contMDiffOn hn isOpen_univ isOpen_univ (mapsTo_univ _ _))
 
-/-- Target-diffeomorphism equivalence for `HasWeakMFDerivOnGroupoid` (`1 ≤ n`). -/
+/-- Target-diffeomorphism equivalence for {name}`HasWeakMFDerivOnGroupoid` ($`1 \le n`). -/
 theorem _root_.Diffeomorph.hasWeakMFDerivOnGroupoid_diffeomorph_comp_iff
     [IsManifold I ∞ M] [I.Boundaryless] [CompleteSpace F]
     [IsManifold I' ∞ N] [I'.Boundaryless] [CompleteSpace F']
@@ -283,7 +292,7 @@ theorem _root_.Diffeomorph.hasWeakMFDerivOnGroupoid_diffeomorph_comp_iff
     rintro _ rfl; ext v; simp [mfderiv_id]
   exact hid ((e.symm : N → M) ∘ e) (funext e.symm_apply_apply)
 
-/-- Global target-diffeomorphism equivalence for `HasWeakMFDerivGroupoid`. -/
+/-- Global target-diffeomorphism equivalence for {name}`HasWeakMFDerivGroupoid`. -/
 theorem _root_.Diffeomorph.hasWeakMFDerivGroupoid_diffeomorph_comp_iff
     [IsManifold I ∞ M] [I.Boundaryless] [CompleteSpace F]
     [IsManifold I' ∞ N] [I'.Boundaryless] [CompleteSpace F']
@@ -298,7 +307,8 @@ section SourceDiffeomorph
 
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace H' Y] {G' : StructureGroupoid H'} {n : ℕ∞ω}
 
-/-- Precomposing `u : X → M` with `e : Y ≃ₘ^n⟮J, J⟯ X` (`1 ≤ n`) pulls `du` back along `e`. -/
+/-- Precomposing $`u : X \to M` with {lean}`e : Y ≃ₘ^n⟮J, J⟯ X` ($`1 \le n`) pulls {lean}`du` back
+along {lean}`e`. -/
 theorem _root_.Diffeomorph.hasWeakMFDerivOnGroupoid_comp_diffeomorph
     (hG' : G'.maximalAtlas Y ⊆ IsManifold.maximalAtlas J 1 Y) (e : Y ≃ₘ^n⟮J, J⟯ X) (hn : 1 ≤ n)
     (he : ∀ φ ∈ G'.maximalAtlas Y,
@@ -346,7 +356,7 @@ variable (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X)
     e.toHomeomorph.toOpenPartialHomeomorph.trans φ ∈ G'.maximalAtlas Y)
 include hG hG' hn he hesymm
 
-/-- Source-diffeomorphism equivalence for `HasWeakMFDerivOnGroupoid` (`1 ≤ n`). -/
+/-- Source-diffeomorphism equivalence for {name}`HasWeakMFDerivOnGroupoid` ($`1 \le n`). -/
 theorem _root_.Diffeomorph.hasWeakMFDerivOnGroupoid_comp_diffeomorph_iff :
     HasWeakMFDerivOnGroupoid G' J I (u ∘ e)
         (fun y ↦ (du (e y)).comp (mfderiv J J e y)) (e ⁻¹' s) ↔
@@ -363,7 +373,7 @@ theorem _root_.Diffeomorph.hasWeakMFDerivOnGroupoid_comp_diffeomorph_iff :
     rintro _ rfl; ext v; simp [mfderiv_id]
   exact hid ((e : Y → X) ∘ e.symm) (funext e.apply_symm_apply)
 
-/-- Global source-diffeomorphism equivalence for `HasWeakMFDerivGroupoid`. -/
+/-- Global source-diffeomorphism equivalence for {name}`HasWeakMFDerivGroupoid`. -/
 theorem _root_.Diffeomorph.hasWeakMFDerivGroupoid_comp_diffeomorph_iff :
     HasWeakMFDerivGroupoid G' J I (u ∘ e) (fun y ↦ (du (e y)).comp (mfderiv J J e y)) ↔
       HasWeakMFDerivGroupoid G J I u du := by
@@ -416,9 +426,9 @@ variable [IsManifold J 1 X] [HasGroupoid X G] [IsManifold I ∞ M] [I.Boundaryle
   (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X)
 include hG
 
-/-- A map has a weak differential for `G` on the open set `s` iff it is continuous on `s` and, at
-each `x ∈ s`, its preferred-chart reading has a weak Fréchet derivative on the interior of the
-chart overlap (the interior matters at boundary points). -/
+/-- A map has a weak differential for {lean}`G` on the open set {lean}`s` iff it is continuous on
+{lean}`s` and, at each $`x \in s`, its preferred-chart reading has a weak Fréchet derivative on the
+interior of the chart overlap (the interior matters at boundary points). -/
 theorem exists_hasWeakMFDerivOnGroupoid_iff_chartAt [CompleteSpace F] (hs : IsOpen s) :
     (∃ du, HasWeakMFDerivOnGroupoid G J I u du s) ↔ ContinuousOn u s ∧
       ∀ x ∈ s, ∃ D : ℂ → ℂ →L[ℝ] F, HasWeakFDerivOn volume
@@ -439,8 +449,8 @@ theorem exists_hasWeakMFDerivOnGroupoid_iff_chartAt [CompleteSpace F] (hs : IsOp
       exists_local_hasWeakMFDerivOnGroupoid hG hc hs x.val hD
   exact ⟨du, hUs ▸ hdu⟩
 
-/-- **Existence of a weak differential**: a `W^{1,p}_loc` map on an open set `s ⊆ X` has a weak
-differential for `G` on `s`. -/
+/-- *Existence of a weak differential*: a $`W^{1,p}_{\mathrm{loc}}` map on an open set
+$`s \subseteq X` has a weak differential for {lean}`G` on {lean}`s`. -/
 theorem MemWkpLocMapOnGroupoid.exists_hasWeakMFDerivOnGroupoid
     (hu : MemWkpLocMapOnGroupoid G J I p 1 u s) (hs : IsOpen s) :
     ∃ du, HasWeakMFDerivOnGroupoid G J I u du s := by
@@ -455,14 +465,14 @@ theorem MemWkpLocMapOnGroupoid.exists_hasWeakMFDerivOnGroupoid
     (IsManifold.chart_mem_maximalAtlas (u x))).exists_weakFDeriv
   exact ⟨D, hD⟩
 
-/-- Global existence of a weak differential for a structure groupoid `G`. -/
+/-- Global existence of a weak differential for a structure groupoid {lean}`G`. -/
 theorem MemWkpLocMapGroupoid.exists_hasWeakMFDerivGroupoid
     (hu : MemWkpLocMapGroupoid G J I p 1 u) :
     ∃ du, HasWeakMFDerivGroupoid G J I u du :=
   let ⟨du, hdu⟩ := (memWkpLocMapOnGroupoid_univ.2 hu).exists_hasWeakMFDerivOnGroupoid hG isOpen_univ
   ⟨du, hasWeakMFDerivOnGroupoid_univ.1 hdu⟩
 
-/-- **First-order Sobolev characterization at groupoid generality** on open `s ⊆ X`. -/
+/-- *First-order Sobolev characterization at groupoid generality* on open $`s \subseteq X`. -/
 theorem memWkpLocMapOnGroupoid_one_iff_exists_hasWeakMFDerivOnGroupoid (hs : IsOpen s) :
     MemWkpLocMapOnGroupoid G J I p 1 u s ↔ ∃ du, HasWeakMFDerivOnGroupoid G J I u du s ∧
       ∀ φ ∈ G.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
@@ -533,7 +543,7 @@ private theorem maximalAtlas_subset_real {Z : Type*} [TopologicalSpace Z] [Chart
     IsManifold.maximalAtlas 𝓘(ℂ) 1 Z ⊆ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) 1 Z :=
   IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero 1 one_ne_zero
 
-/-- **Chart independence** on a Riemann surface without boundary: covering subfamilies suffice. -/
+/-- *Chart independence* on a Riemann surface without boundary: covering subfamilies suffice. -/
 theorem hasWeakMFDerivOn_iff_of_subset_maximalAtlas [I.Boundaryless] [CompleteSpace F]
     (hs : IsOpen s) {A : Set (OpenPartialHomeomorph X ℂ)}
     (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hAs : ∀ x ∈ s, ∃ φ ∈ A, x ∈ φ.source)
@@ -563,7 +573,7 @@ section SurfaceAtlas
 
 variable [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] [I.Boundaryless]
 
-/-- Chart independence: testing the given atlases of `X` and `M` suffices. -/
+/-- Chart independence: testing the given atlases of {lean}`X` and {lean}`M` suffices. -/
 theorem hasWeakMFDerivOn_iff_atlas (hs : IsOpen s) :
     HasWeakMFDerivOn I u du s ↔ ContinuousOn u s ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
       HasWeakFDerivOn volume (Opens.interior (φ.target ∩ φ.symm ⁻¹' (s ∩ u ⁻¹' ψ.source)))
@@ -572,7 +582,7 @@ theorem hasWeakMFDerivOn_iff_atlas (hs : IsOpen s) :
   simp only [OpenPartialHomeomorph.extend_modelWithCornersSelf,
     OpenPartialHomeomorph.coe_toPartialEquiv_symm]
 
-/-- Global chart independence: testing the given atlases of `X` and `M` suffices. -/
+/-- Global chart independence: testing the given atlases of {lean}`X` and {lean}`M` suffices. -/
 theorem hasWeakMFDeriv_iff_atlas :
     HasWeakMFDeriv I u du ↔ Continuous u ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
       HasWeakFDerivOn volume (Opens.interior (φ.target ∩ φ.symm ⁻¹' (u ⁻¹' ψ.source)))
@@ -580,7 +590,8 @@ theorem hasWeakMFDeriv_iff_atlas :
   simpa only [← hasWeakMFDerivOnGroupoid_univ, continuousOn_univ, univ_inter] using
     hasWeakMFDerivOn_iff_atlas (I := I) (u := u) (du := du) isOpen_univ
 
-/-- Chart independence: testing `chartAt ℂ x` and `chartAt H y` suffices. -/
+/-- Chart independence: testing $`\operatorname{chartAt}(\mathbb{C}, x)` and
+$`\operatorname{chartAt}(H, y)` suffices. -/
 theorem hasWeakMFDerivOn_iff_chartAt (hs : IsOpen s) :
     HasWeakMFDerivOn I u du s ↔ ContinuousOn u s ∧ ∀ x : X, ∀ y : M, HasWeakFDerivOn volume
       (Opens.interior
@@ -591,7 +602,7 @@ theorem hasWeakMFDerivOn_iff_chartAt (hs : IsOpen s) :
   simp only [extChartAt, OpenPartialHomeomorph.extend_modelWithCornersSelf,
     OpenPartialHomeomorph.coe_toPartialEquiv_symm]
 
-/-- Global chart independence: testing the preferred charts of `X` and `M` suffices. -/
+/-- Global chart independence: testing the preferred charts of {lean}`X` and {lean}`M` suffices. -/
 theorem hasWeakMFDeriv_iff_chartAt :
     HasWeakMFDeriv I u du ↔ Continuous u ∧ ∀ x : X, ∀ y : M, HasWeakFDerivOn volume
       (Opens.interior ((chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' (u ⁻¹' (chartAt H y).source)))
@@ -602,7 +613,8 @@ theorem hasWeakMFDeriv_iff_chartAt :
 
 end SurfaceAtlas
 
-/-- Equivalence between `HasWeakMFDerivOn 𝓘(ℝ, F)` and `HasWeakFDerivOn volume Ω u` on `Ω ⊆ ℂ`. -/
+/-- Equivalence between {lean}`HasWeakMFDerivOn 𝓘(ℝ, F) u du Ω` and
+{lean}`HasWeakFDerivOn volume Ω u` on $`\Omega \subseteq \mathbb{C}`. -/
 theorem hasWeakMFDerivOn_model_iff {u : ℂ → F}
     {du : ∀ z : ℂ, TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, F) (u z)} {Ω : Opens ℂ} :
     HasWeakMFDerivOn 𝓘(ℝ, F) u du Ω ↔ ContinuousOn u Ω ∧ HasWeakFDerivOn volume Ω u fun z ↦
@@ -624,7 +636,8 @@ variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace ℂ Y] {n : ℕ∞ω} [I
   (e : Y ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) (hn : 1 ≤ n)
 include hn
 
-/-- Precomposing `u : X → M` with a biholomorphism `e : Y ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X` (`1 ≤ n`). -/
+/-- Precomposing $`u : X \to M` with a biholomorphism {lean}`e : Y ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X` ($`1 \le n`).
+-/
 theorem _root_.Diffeomorph.hasWeakMFDerivOn_comp_diffeomorph (hu : HasWeakMFDerivOn I u du s) :
     HasWeakMFDerivOn I (u ∘ e)
       (fun y ↦ (du (e y)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e y)) (e ⁻¹' s) := by
@@ -640,13 +653,13 @@ theorem _root_.Diffeomorph.hasWeakMFDerivOn_comp_diffeomorph (hu : HasWeakMFDeri
       exact e.symm.trans_mem_maximalAtlas hn hφ) hu
   rwa [Diffeomorph.coe_restrictScalars] at h
 
-/-- Global precomposition with a biholomorphism (`1 ≤ n`). -/
+/-- Global precomposition with a biholomorphism ($`1 \le n`). -/
 theorem _root_.Diffeomorph.hasWeakMFDeriv_comp_diffeomorph (hu : HasWeakMFDeriv I u du) :
     HasWeakMFDeriv I (u ∘ e) (fun y ↦ (du (e y)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e y)) :=
   hasWeakMFDerivOnGroupoid_univ.1 (by simpa only [preimage_univ] using
     e.hasWeakMFDerivOn_comp_diffeomorph hn (hasWeakMFDerivOnGroupoid_univ.2 hu))
 
-/-- Biholomorphism precomposition equivalence for `HasWeakMFDerivOn` (`1 ≤ n`). -/
+/-- Biholomorphism precomposition equivalence for {name}`HasWeakMFDerivOn` ($`1 \le n`). -/
 theorem _root_.Diffeomorph.hasWeakMFDerivOn_comp_diffeomorph_iff [IsManifold 𝓘(ℂ) 1 Y] :
     HasWeakMFDerivOn I (u ∘ e)
         (fun y ↦ (du (e y)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e y)) (e ⁻¹' s) ↔
@@ -667,7 +680,7 @@ theorem _root_.Diffeomorph.hasWeakMFDerivOn_comp_diffeomorph_iff [IsManifold �
       exact e.trans_mem_maximalAtlas hn hφ)
   rwa [Diffeomorph.coe_restrictScalars] at h
 
-/-- Global biholomorphism precomposition equivalence for `HasWeakMFDeriv` (`1 ≤ n`). -/
+/-- Global biholomorphism precomposition equivalence for {name}`HasWeakMFDeriv` ($`1 \le n`). -/
 theorem _root_.Diffeomorph.hasWeakMFDeriv_comp_diffeomorph_iff [IsManifold 𝓘(ℂ) 1 Y] :
     HasWeakMFDeriv I (u ∘ e) (fun y ↦ (du (e y)).comp (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) e y)) ↔
       HasWeakMFDeriv I u du := by
@@ -680,16 +693,16 @@ section SurfaceExistence
 
 variable [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] [I.Boundaryless]
 
-/-- **Existence of a weak differential** on open `s` of a Riemann surface without boundary. -/
+/-- *Existence of a weak differential* on open {lean}`s` of a Riemann surface without boundary. -/
 theorem MemWkpLocMapOn.exists_hasWeakMFDerivOn (hu : MemWkpLocMapOn I p 1 u s) (hs : IsOpen s) :
     ∃ du, HasWeakMFDerivOn I u du s :=
   letI : IsManifold 𝓘(ℝ, ℂ) 1 X := IsManifold.restrictScalars_of_ne_zero 1 one_ne_zero inferInstance
   MemWkpLocMapOnGroupoid.exists_hasWeakMFDerivOnGroupoid maximalAtlas_subset_real hu hs
 
-/-- On a Riemann surface without boundary, a map has a weak differential on the open set
-`s` iff it is continuous on `s` and, at each `x ∈ s`, its reading in the preferred charts
-`chartAt ℂ x` and `chartAt H (u x)` has a weak Fréchet derivative on the interior of the chart
-overlap. -/
+/-- On a Riemann surface without boundary, a map has a weak differential on the open set {lean}`s`
+iff it is continuous on {lean}`s` and, at each $`x \in s`, its reading in the preferred charts
+$`\operatorname{chartAt}(\mathbb{C}, x)` and $`\operatorname{chartAt}(H, u(x))` has a weak Fréchet
+derivative on the interior of the chart overlap. -/
 theorem exists_hasWeakMFDerivOn_iff_chartAt [CompleteSpace F] (hs : IsOpen s) :
     (∃ du, HasWeakMFDerivOn I u du s) ↔ ContinuousOn u s ∧
       ∀ x ∈ s, ∃ D : ℂ → ℂ →L[ℝ] F, HasWeakFDerivOn volume
@@ -701,14 +714,14 @@ theorem exists_hasWeakMFDerivOn_iff_chartAt [CompleteSpace F] (hs : IsOpen s) :
     OpenPartialHomeomorph.coe_toPartialEquiv_symm] using
     exists_hasWeakMFDerivOnGroupoid_iff_chartAt (I := I) (u := u) maximalAtlas_subset_real hs
 
-/-- **Global existence of a weak differential** on a Riemann surface without boundary. -/
+/-- *Global existence of a weak differential* on a Riemann surface without boundary. -/
 theorem MemWkpLocMap.exists_hasWeakMFDeriv (hu : MemWkpLocMap I p 1 u) :
     ∃ du, HasWeakMFDeriv I u du :=
   let ⟨du, hdu⟩ := MemWkpLocMapOn.exists_hasWeakMFDerivOn (memWkpLocMapOnGroupoid_univ.2 hu)
     isOpen_univ
   ⟨du, hasWeakMFDerivOnGroupoid_univ.1 hdu⟩
 
-/-- **First-order Sobolev characterization** via preferred charts on a Riemann surface. -/
+/-- *First-order Sobolev characterization* via preferred charts on a Riemann surface. -/
 theorem memWkpLocMapOn_one_iff_exists_hasWeakMFDerivOn (hs : IsOpen s) :
     MemWkpLocMapOn I p 1 u s ↔ ∃ du, HasWeakMFDerivOn I u du s ∧ ∀ x : X, ∀ y : M, MemLpLoc p
         ((chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' (s ∩ u ⁻¹' (chartAt H y).source))
@@ -752,7 +765,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {p : ENNReal} {u : X → M}
   {du : ∀ x : X, TangentSpace closedUpperHalfPlaneModel x →L[ℝ] TangentSpace I (u x)} {s : Set X}
 
-/-- Chart independence of `HasWeakMFDerivOnBordered` for covering subfamilies. -/
+/-- Chart independence of {name}`HasWeakMFDerivOnBordered` for covering subfamilies. -/
 theorem hasWeakMFDerivOnBordered_iff_of_subset_maximalAtlas [I.Boundaryless] [CompleteSpace F]
     (hs : IsOpen s) {A : Set (OpenPartialHomeomorph X ClosedUpperHalfPlane)}
     (hA : A ⊆ borderedHolomorphicGroupoid.maximalAtlas X) (hAs : ∀ x ∈ s, ∃ φ ∈ A, x ∈ φ.source)
@@ -778,7 +791,7 @@ variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace ClosedUpperHalfPlane Y] 
       borderedHolomorphicGroupoid.maximalAtlas Y)
 include hn he hesymm
 
-/-- Bordered-holomorphic diffeomorphism invariance for `HasWeakMFDerivOnBordered`. -/
+/-- Bordered-holomorphic diffeomorphism invariance for {name}`HasWeakMFDerivOnBordered`. -/
 theorem _root_.Diffeomorph.hasWeakMFDerivOnBordered_comp_diffeomorph_iff :
     HasWeakMFDerivOnBordered I (u ∘ e)
         (fun y ↦ (du (e y)).comp
@@ -788,7 +801,7 @@ theorem _root_.Diffeomorph.hasWeakMFDerivOnBordered_comp_diffeomorph_iff :
     (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp))
     (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp)) hn he hesymm
 
-/-- Global bordered-holomorphic diffeomorphism invariance for `HasWeakMFDerivBordered`. -/
+/-- Global bordered-holomorphic diffeomorphism invariance for {name}`HasWeakMFDerivBordered`. -/
 theorem _root_.Diffeomorph.hasWeakMFDerivBordered_comp_diffeomorph_iff :
     HasWeakMFDerivBordered I (u ∘ e) (fun y ↦ (du (e y)).comp
         (mfderiv closedUpperHalfPlaneModel closedUpperHalfPlaneModel e y)) ↔
@@ -803,7 +816,7 @@ section BorderedManifold
 
 variable [HasGroupoid X borderedHolomorphicGroupoid] [IsManifold I ∞ M] [I.Boundaryless]
 
-/-- Chart independence of `HasWeakMFDerivOnBordered` via `atlas`. -/
+/-- Chart independence of {name}`HasWeakMFDerivOnBordered` via {name}`atlas`. -/
 theorem hasWeakMFDerivOnBordered_iff_atlas (hs : IsOpen s) :
     HasWeakMFDerivOnBordered I u du s ↔ ContinuousOn u s ∧
       ∀ φ ∈ atlas ClosedUpperHalfPlane X, ∀ ψ ∈ atlas H M, HasWeakFDerivOn volume
@@ -814,7 +827,7 @@ theorem hasWeakMFDerivOnBordered_iff_atlas (hs : IsOpen s) :
   hasWeakMFDerivOnGroupoid_iff_atlas
     (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp)) hs
 
-/-- Chart independence of `HasWeakMFDerivOnBordered` via preferred charts. -/
+/-- Chart independence of {name}`HasWeakMFDerivOnBordered` via preferred charts. -/
 theorem hasWeakMFDerivOnBordered_iff_chartAt (hs : IsOpen s) :
     HasWeakMFDerivOnBordered I u du s ↔ ContinuousOn u s ∧ ∀ x : X, ∀ y : M, HasWeakFDerivOn volume
       (Opens.interior ((extChartAt closedUpperHalfPlaneModel x).target ∩
@@ -832,8 +845,8 @@ theorem MemWkpLocMapOnBordered.exists_hasWeakMFDerivOnBordered
   MemWkpLocMapOnGroupoid.exists_hasWeakMFDerivOnGroupoid
     (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp)) hu hs
 
-/-- On a bordered Riemann surface, a map has a weak differential on the open set `s` iff it is
-continuous on `s` and, at each `x ∈ s`, its reading in the preferred charts has a weak
+/-- On a bordered Riemann surface, a map has a weak differential on the open set {lean}`s` iff it is
+continuous on {lean}`s` and, at each $`x \in s`, its reading in the preferred charts has a weak
 Fréchet derivative on the interior of the chart overlap (the interior matters at boundary
 points). -/
 theorem exists_hasWeakMFDerivOnBordered_iff_chartAt [CompleteSpace F]
@@ -852,7 +865,7 @@ theorem MemWkpLocMapBordered.exists_hasWeakMFDerivBordered
   MemWkpLocMapGroupoid.exists_hasWeakMFDerivGroupoid
     (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp)) hu
 
-/-- First-order Sobolev characterization on open `s` of a bordered surface. -/
+/-- First-order Sobolev characterization on open {lean}`s` of a bordered surface. -/
 theorem memWkpLocMapOnBordered_one_iff_exists_hasWeakMFDerivOnBordered
     (hs : IsOpen s) : MemWkpLocMapOnBordered I p 1 u s ↔ ∃ du, HasWeakMFDerivOnBordered I u du s ∧
       ∀ φ ∈ borderedHolomorphicGroupoid.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
@@ -886,10 +899,10 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Complet
   [ChartedSpace ℂ X] [IsManifold 𝓘(ℂ) 1 X] {u : X → N}
   {du : (x : X) → TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] TangentSpace J (u x)}
 
-/-- On a Riemann surface `X` without boundary, `du` is a weak differential of `u : X → N` in the
-sense of `TauCeti.HasWeakMFDeriv`, tested on the holomorphic maximal atlas of `X`, exactly when `u`
-is continuous and `du` is a weak differential of `u` in the sense of `HasWeakMFDerivMap`, for `X`
-seen as a real manifold. -/
+/-- On a Riemann surface {lean}`X` without boundary, {lean}`du` is a weak differential of
+$`u : X \to N` in the sense of {name}`TauCeti.HasWeakMFDeriv`, tested on the holomorphic maximal
+atlas of {lean}`X`, exactly when {lean}`u` is continuous and {lean}`du` is a weak differential of
+{lean}`u` in the sense of {name}`HasWeakMFDerivMap`, for {lean}`X` seen as a real manifold. -/
 theorem hasWeakMFDeriv_iff_hasWeakMFDerivMap :
     HasWeakMFDeriv J u du ↔ Continuous u ∧ HasWeakMFDerivMap 𝓘(ℝ, ℂ) J u du := by
   have : IsManifold 𝓘(ℝ, ℂ) 1 X := IsManifold.restrictScalars_of_ne_zero 1 one_ne_zero ‹_›

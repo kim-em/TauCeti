@@ -8,43 +8,50 @@ module
 public import TauCeti.Geometry.Manifold.Instances.HalfLine
 public import TauCeti.Geometry.Manifold.SmoothSingular.Contractible
 public import TauCeti.Geometry.Manifold.SmoothSingular.Transfer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth-chain transfer on the closed half-line `[0, ∞)`
+# Smooth-chain transfer on the closed half-line $`[0, \infty)`
 
-This file applies `ContMDiff.smoothSingularChainHomotopyEquivOfRetract` to the inward domination of
-the closed half-line `EuclideanHalfSpace 1` (`[0, ∞)`) by the open half-line `(0, ∞)`
-(`TauCeti.openHalfLineInclusion` in `TauCeti.Geometry.Manifold.Instances.HalfLine`), along the
-inward translation `TauCeti.halfLineInwardTranslation : x ↦ x + 1` and the global smooth
-inward deformation `TauCeti.halfLineInwardDeformation : (t, x) ↦ x + (1 - t)²` from `j ∘ r` to
-`id`. This transfers the star-convex chain homotopy equivalence of `(0, ∞)` to `[0, ∞)`
-(`TauCeti.smoothSingularChainHomotopyEquivHalfLine`).
+This file applies {name}`ContMDiff.smoothSingularChainHomotopyEquivOfRetract` to the inward
+domination of the closed half-line {lean}`EuclideanHalfSpace 1` ($`[0, \infty)`) by the open
+half-line $`(0, \infty)` ({name}`TauCeti.openHalfLineInclusion` in
+{module}`TauCeti.Geometry.Manifold.Instances.HalfLine`), along the inward translation
+{forward}`TauCeti.halfLineInwardTranslation` ($`x \mapsto x + 1`) and the global smooth inward
+deformation {forward}`TauCeti.halfLineInwardDeformation` ($`(t, x) \mapsto x + (1 - t)^2`) from
+$`j \circ r` to {name}`id`. This transfers the star-convex chain homotopy equivalence of
+$`(0, \infty)` to $`[0, \infty)` ({forward}`TauCeti.smoothSingularChainHomotopyEquivHalfLine`).
 
-On `0`-simplices, the transferred homotopy inverse sends every singular `0`-simplex (and in
-particular the boundary vertex `[0]`) to the interior smooth `0`-simplex `[1]`
-(`TauCeti.EuclideanHalfSpace.normalRay 1`,
-`TauCeti.ι_smoothSingularChainHomotopyEquivHalfLine_inv_f_zero`), whose difference from `[0]` is
-the boundary of the smooth curve `t ↦ t²` (`TauCeti.halfLineBridge`,
-`TauCeti.ιChainComplex_halfLineBridge_d`).
+On $`0`-simplices, the transferred homotopy inverse sends every singular $`0`-simplex (and in
+particular the boundary vertex $`[0]`) to the interior smooth $`0`-simplex $`[1]`
+({lean}`TauCeti.EuclideanHalfSpace.normalRay 1`,
+{forward}`TauCeti.ι_smoothSingularChainHomotopyEquivHalfLine_inv_f_zero`), whose difference from
+$`[0]` is the boundary of the smooth curve $`t \mapsto t^2` ({forward}`TauCeti.halfLineBridge`,
+{forward}`TauCeti.ιChainComplex_halfLineBridge_d`).
 
 ## Main definitions and results
 
-* `TauCeti.halfLineInwardTranslation`,
-  `TauCeti.contMDiff_halfLineInwardTranslation`: the smooth inward translation
-  `x ↦ x + 1` from `EuclideanHalfSpace 1` into `(0, ∞)`.
-* `TauCeti.halfLineInwardDeformation`, `TauCeti.contMDiff_halfLineInwardDeformation`,
-  `TauCeti.halfLineInwardDeformation_zero`, `TauCeti.halfLineInwardDeformation_one`: the global
-  smooth inward deformation `(t, x) ↦ x + (1 - t)²` on `ℝ × [0, ∞)` from `j ∘ r` to `id`.
-* `TauCeti.starConvex_openHalfLine`: the open positive half-line `(0, ∞)` is star-convex about
-  `1`.
-* `TauCeti.smoothSingularChainHomotopyEquivHalfLine`,
-  `TauCeti.smoothSingularChainHomotopyEquivHalfLine_hom`,
-  `TauCeti.smoothSingularChainHomotopyEquivHalfLine_inv`: concrete inward-translation transfer
-  from `(0, ∞)` to `[0, ∞)` and its forward and inverse maps.
-* `TauCeti.ι_smoothSingularChainHomotopyEquivHalfLine_inv_f_zero`: the inverse sends every
-  singular `0`-simplex to `[1]`.
-* `TauCeti.halfLineBridge`, `TauCeti.ιChainComplex_halfLineBridge_d`: the smooth `1`-simplex
-  `t ↦ t²` bridging `[0]` to `[1]`.
+* {forward}`TauCeti.halfLineInwardTranslation`,
+  {forward}`TauCeti.contMDiff_halfLineInwardTranslation`: the smooth inward translation
+  $`x \mapsto x + 1` from {lean}`EuclideanHalfSpace 1` into $`(0, \infty)`.
+* {forward}`TauCeti.halfLineInwardDeformation`,
+  {forward}`TauCeti.contMDiff_halfLineInwardDeformation`,
+  {forward}`TauCeti.halfLineInwardDeformation_zero`,
+  {forward}`TauCeti.halfLineInwardDeformation_one`: the global smooth inward deformation
+  $`(t, x) \mapsto x + (1 - t)^2` on $`\mathbb{R} \times [0, \infty)` from $`j \circ r` to
+  {name}`id`.
+* {forward}`TauCeti.starConvex_openHalfLine`: the open positive half-line $`(0, \infty)` is
+  star-convex about $`1`.
+* {forward}`TauCeti.smoothSingularChainHomotopyEquivHalfLine`,
+  {forward}`TauCeti.smoothSingularChainHomotopyEquivHalfLine_hom`,
+  {forward}`TauCeti.smoothSingularChainHomotopyEquivHalfLine_inv`: concrete inward-translation
+  transfer from $`(0, \infty)` to $`[0, \infty)` and its forward and inverse maps.
+* {forward}`TauCeti.ι_smoothSingularChainHomotopyEquivHalfLine_inv_f_zero`: the inverse sends every
+  singular $`0`-simplex to $`[1]`.
+* {forward}`TauCeti.halfLineBridge`, {forward}`TauCeti.ιChainComplex_halfLineBridge_d`: the smooth
+  $`1`-simplex $`t \mapsto t^2` bridging $`[0]` to $`[1]`.
 -/
 
 public section
@@ -56,19 +63,20 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- Smooth inward translation `r(x) = x + 1` from the closed half-line `[0, ∞)` into its open
-interior `(0, ∞)`. -/
+/-- Smooth inward translation $`r(x) = x + 1` from the closed half-line $`[0, \infty)` into its open
+interior $`(0, \infty)`. -/
 def halfLineInwardTranslation (x : EuclideanHalfSpace 1) :
     (⟨Ioi 0, isOpen_Ioi⟩ : TopologicalSpace.Opens ℝ) :=
   ⟨x.val 0 + 1, Set.mem_Ioi.mpr (add_pos_of_nonneg_of_pos x.property zero_lt_one)⟩
 
-/-- The underlying real value of `halfLineInwardTranslation x` is `x.val 0 + 1`. -/
+/-- The underlying real value of {lean}`halfLineInwardTranslation x` is {lean}`x.val 0 + 1`. -/
 @[simp]
 theorem coe_halfLineInwardTranslation (x : EuclideanHalfSpace 1) :
     (halfLineInwardTranslation x : ℝ) = x.val 0 + 1 :=
   (rfl)
 
-/-- The inward translation `r(x) = x + 1` is smooth from `EuclideanHalfSpace 1` to `(0, ∞)`. -/
+/-- The inward translation $`r(x) = x + 1` is smooth from {lean}`EuclideanHalfSpace 1` to
+$`(0, \infty)`. -/
 theorem contMDiff_halfLineInwardTranslation :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ halfLineInwardTranslation := by
   rw [← ContMDiff.subtypeVal_comp_iff]
@@ -76,27 +84,29 @@ theorem contMDiff_halfLineInwardTranslation :
     EuclideanHalfSpace.contMDiff_val_zero).congr fun x ↦
       (coe_halfLineInwardTranslation x).symm
 
-/-- The inward deformation `Φ(t, x) = x + (1 - t)²` on `ℝ × [0, ∞)`: because `(1 - t)² ≥ 0` for all
-`t ∈ ℝ`, it stays in `[0, ∞)` globally in `t`, starts at `j(r(x)) = x + 1` at `t = 0`, and reaches
-`x` at `t = 1`. -/
+/-- The inward deformation $`\Phi(t, x) = x + (1 - t)^2` on $`\mathbb{R} \times [0, \infty)`:
+because $`(1 - t)^2 \ge 0` for all $`t \in \mathbb{R}`, it stays in $`[0, \infty)` globally in $`t`,
+starts at $`j(r(x)) = x + 1` at $`t = 0`, and reaches $`x` at $`t = 1`. -/
 def halfLineInwardDeformation (p : ℝ × EuclideanHalfSpace 1) : EuclideanHalfSpace 1 :=
   EuclideanHalfSpace.normalRay (p.2.val 0 + (1 - p.1) ^ 2)
 
-/-- The `0`-th coordinate of `halfLineInwardDeformation (t, x)` is `x + (1 - t)²`. -/
+/-- The $`0`-th coordinate of {forward_lean}`halfLineInwardDeformation (t, x)` is $`x + (1 - t)^2`.
+-/
 @[simp]
 theorem coe_halfLineInwardDeformation_apply (p : ℝ × EuclideanHalfSpace 1) :
     (halfLineInwardDeformation p).val 0 = p.2.val 0 + (1 - p.1) ^ 2 := by
   rw [halfLineInwardDeformation, EuclideanHalfSpace.normalRay_coe_apply,
     max_eq_left (add_nonneg p.2.property (sq_nonneg (1 - p.1)))]
 
-/-- The inward deformation `Φ(t, x) = x + (1 - t)²` preserves the open interior `(0, ∞)` at every
-time `t ∈ ℝ`. -/
+/-- The inward deformation $`\Phi(t, x) = x + (1 - t)^2` preserves the open interior $`(0, \infty)`
+at every time $`t \in \mathbb{R}`. -/
 theorem halfLineInwardDeformation_pos {t : ℝ} {x : EuclideanHalfSpace 1} (hx : 0 < x.val 0) :
     0 < (halfLineInwardDeformation (t, x)).val 0 := by
   rw [coe_halfLineInwardDeformation_apply]
   nlinarith [sq_nonneg (1 - t)]
 
-/-- The inward deformation `Φ(t, x) = x + (1 - t)²` is jointly smooth on `ℝ × [0, ∞)`. -/
+/-- The inward deformation $`\Phi(t, x) = x + (1 - t)^2` is jointly smooth on
+$`\mathbb{R} \times [0, \infty)`. -/
 theorem contMDiff_halfLineInwardDeformation :
     ContMDiff (𝓘(ℝ).prod (𝓡∂ 1)) (𝓡∂ 1) ∞ halfLineInwardDeformation := by
   have hx : ContMDiff (𝓘(ℝ).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞
@@ -106,7 +116,7 @@ theorem contMDiff_halfLineInwardDeformation :
   exact (hg.contMDiff.comp (contMDiff_fst.prodMk_space hx)).normalRay
     fun p ↦ add_nonneg p.2.property (sq_nonneg (1 - p.1))
 
-/-- At `t = 0`, `halfLineInwardDeformation` agrees with `j ∘ r`. -/
+/-- At $`t = 0`, {name}`halfLineInwardDeformation` agrees with $`j \circ r`. -/
 @[simp]
 theorem halfLineInwardDeformation_zero (x : EuclideanHalfSpace 1) :
     halfLineInwardDeformation (0, x) = openHalfLineInclusion (halfLineInwardTranslation x) := by
@@ -115,7 +125,7 @@ theorem halfLineInwardDeformation_zero (x : EuclideanHalfSpace 1) :
     coe_halfLineInwardTranslation]
   ring
 
-/-- At `t = 1`, `halfLineInwardDeformation` is the identity on `[0, ∞)`. -/
+/-- At $`t = 1`, {name}`halfLineInwardDeformation` is the identity on $`[0, \infty)`. -/
 @[simp]
 theorem halfLineInwardDeformation_one (x : EuclideanHalfSpace 1) :
     halfLineInwardDeformation (1, x) = x := by
@@ -123,16 +133,17 @@ theorem halfLineInwardDeformation_one (x : EuclideanHalfSpace 1) :
   rw [Subsingleton.elim i 0, coe_halfLineInwardDeformation_apply]
   ring
 
-/-- The open positive half-line `(0, ∞)` is star-convex about `1`. -/
+/-- The open positive half-line $`(0, \infty)` is star-convex about $`1`. -/
 theorem starConvex_openHalfLine :
     StarConvex ℝ (1 : ℝ)
       (𝓘(ℝ) '' ((⟨Ioi 0, isOpen_Ioi⟩ : TopologicalSpace.Opens ℝ) : Set ℝ)) := by
   simpa using (convex_Ioi (0 : ℝ)).starConvex (zero_lt_one : (1 : ℝ) ∈ Ioi 0)
 
-/-- **Smooth-chain homotopy equivalence on `[0, ∞)` transferred from `(0, ∞)`.** Combining the
-star-convex equivalence on `(0, ∞)` (centred at `1`) with
-`ContMDiff.smoothSingularChainHomotopyEquivOfRetract` along `r(x) = x + 1` and
-`Φ(t, x) = x + (1 - t)²` yields a chain homotopy equivalence on `EuclideanHalfSpace 1`. -/
+/-- *Smooth-chain homotopy equivalence on $`[0, \infty)` transferred from $`(0, \infty)`.* Combining
+the star-convex equivalence on $`(0, \infty)` (centred at $`1`) with
+{name}`ContMDiff.smoothSingularChainHomotopyEquivOfRetract` along $`r(x) = x + 1` and
+$`\Phi(t, x) = x + (1 - t)^2` yields a chain homotopy equivalence on {lean}`EuclideanHalfSpace 1`.
+-/
 def smoothSingularChainHomotopyEquivHalfLine
     {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{0} C] (R : C) :
     HomotopyEquiv
@@ -146,8 +157,8 @@ def smoothSingularChainHomotopyEquivHalfLine
     (smoothSingularChainHomotopyEquivOfStarConvex R starConvex_openHalfLine)
     (smoothSingularChainHomotopyEquivOfStarConvex_hom R starConvex_openHalfLine)
 
-/-- The forward map of `smoothSingularChainHomotopyEquivHalfLine` is the inclusion of smooth
-singular chains into continuous singular chains on `[0, ∞)`. -/
+/-- The forward map of {name}`smoothSingularChainHomotopyEquivHalfLine` is the inclusion of smooth
+singular chains into continuous singular chains on $`[0, \infty)`. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquivHalfLine_hom
     {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{0} C] (R : C) :
@@ -156,9 +167,10 @@ theorem smoothSingularChainHomotopyEquivHalfLine_hom
   rw [smoothSingularChainHomotopyEquivHalfLine,
     ContMDiff.smoothSingularChainHomotopyEquivOfRetract_hom]
 
-/-- The homotopy inverse of `smoothSingularChainHomotopyEquivHalfLine` pushes continuous singular
-chains of `[0, ∞)` into `(0, ∞)` by `halfLineInwardTranslation`, applies the star-convex
-homotopy inverse on `(0, ∞)`, and pushes smooth chains back along `openHalfLineInclusion`. -/
+/-- The homotopy inverse of {name}`smoothSingularChainHomotopyEquivHalfLine` pushes continuous
+singular chains of $`[0, \infty)` into $`(0, \infty)` by {name}`halfLineInwardTranslation`, applies
+the star-convex homotopy inverse on $`(0, \infty)`, and pushes smooth chains back along
+{name}`openHalfLineInclusion`. -/
 @[simp]
 theorem smoothSingularChainHomotopyEquivHalfLine_inv
     {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{0} C] (R : C) :
@@ -174,8 +186,8 @@ theorem smoothSingularChainHomotopyEquivHalfLine_inv
   rw [smoothSingularChainHomotopyEquivHalfLine,
     ContMDiff.smoothSingularChainHomotopyEquivOfRetract_inv]
 
-/-- On `[0, ∞)`, the transferred inverse sends every singular `0`-simplex (and in particular the
-boundary vertex `[0]`) via `(0, ∞)` to the interior smooth `0`-simplex `[1]`. -/
+/-- On $`[0, \infty)`, the transferred inverse sends every singular $`0`-simplex (and in particular
+the boundary vertex $`[0]`) via $`(0, \infty)` to the interior smooth $`0`-simplex $`[1]`. -/
 @[reassoc]
 theorem ι_smoothSingularChainHomotopyEquivHalfLine_inv_f_zero
     {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{0} C] (R : C)
@@ -203,20 +215,20 @@ theorem ι_smoothSingularChainHomotopyEquivHalfLine_inv_f_zero
       map_comp_constToSmoothSingularSubcomplex, hy]
   rw [hinv, SSet.ι_chainComplexMap_f, constToSmoothSingularSubcomplex_app_zero]
 
-/-- The smooth curve `t ↦ t²` in `[0, ∞)`, which stays in `[0, ∞)` for every real `t` because
-`t² ≥ 0`, bundled as a smooth `1`-simplex from `0` to `1`. -/
+/-- The smooth curve $`t \mapsto t^2` in $`[0, \infty)`, which stays in $`[0, \infty)` for every
+real $`t` because $`t^2 \ge 0`, bundled as a smooth $`1`-simplex from $`0` to $`1`. -/
 def halfLineBridge : SmoothSimplex (𝓡∂ 1) (EuclideanHalfSpace 1) 1 :=
   SmoothSimplex.ofCurve ((contDiff_id.pow 2).contMDiff.normalRay sq_nonneg)
 
-/-- Read on `Δ¹`, `halfLineBridge` evaluates `t ↦ t²`. -/
+/-- Read on $`\Delta^1`, {name}`halfLineBridge` evaluates $`t \mapsto t^2`. -/
 @[simp]
 theorem toContinuousMap_halfLineBridge_apply (x : fullSimplex 1) :
     halfLineBridge.toContinuousMap x = EuclideanHalfSpace.normalRay (x.val 0 ^ 2) :=
   SmoothSimplex.toContinuousMap_ofCurve_apply _ x
 
-/-- In the smooth singular chain complex of `[0, ∞)`, the boundary of `halfLineBridge` is
-`[1] - [0]`, witnessing that the transferred image `[1]` of the boundary vertex `[0]` is smoothly
-homologous to `[0]`. -/
+/-- In the smooth singular chain complex of $`[0, \infty)`, the boundary of {name}`halfLineBridge`
+is $`[1] - [0]`, witnessing that the transferred image $`[1]` of the boundary vertex $`[0]` is
+smoothly homologous to $`[0]`. -/
 theorem ιChainComplex_halfLineBridge_d
     {C : Type*} [Category* C] [Preadditive C] [HasCoproducts.{0} C] (R : C) :
     (smoothSingularSubcomplex (𝓡∂ 1) (EuclideanHalfSpace 1) : SSet).ιChainComplex halfLineBridge ≫

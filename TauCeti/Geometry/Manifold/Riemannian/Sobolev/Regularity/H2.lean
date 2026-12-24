@@ -12,51 +12,58 @@ import TauCeti.Analysis.PDE.Regularity.HigherOrder
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Linear
 import TauCeti.Analysis.Sobolev.Wkp.ClosedGraph
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `H²` elliptic regularity on the Sobolev space `H¹(M)`
+# Interior $`H^2` elliptic regularity on the Sobolev space $`H^1(M)`
 
-Let `M` be a closed manifold equipped with a smooth Riemannian metric, its Riemannian volume `dV`,
-and the Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). Using the local coordinate
-divergence-form representation of `TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart`,
-this file proves interior `H²` (`W^{2,2}`) regularity, the corresponding a priori `H²` estimate,
-and the converse `L²`-boundedness of the Dirichlet form for functions which are locally `W^{2,2}`
-in charts:
+Let $`M` be a closed manifold equipped with a smooth Riemannian metric, its Riemannian volume $`dV`,
+and the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). Using the local coordinate
+divergence-form representation of
+{module}`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart`, this file proves interior
+$`H^2` ($`W^{2,2}`) regularity, the corresponding a priori $`H^2` estimate, and the converse
+$`L^2`-boundedness of the Dirichlet form for functions which are locally $`W^{2,2}` in charts:
 
-* **Interior `H²` regularity**
-  (`TauCeti.Manifold.SobolevH1.exists_wkp_ae_eq_of_dirichletForm_add_eq`): for a smooth metric, a
-  continuous potential `V` and a forcing `f ∈ L²(M)`, every weak solution `w ∈ H¹(M)` of
-  `Δ⁺w + V w = f` has square-integrable second weak derivatives near every point: near each chart
-  point its reading in coordinates lies in `W^{2,2}`. In coordinates the coefficient `a` is smooth,
-  so Euclidean interior `H²` regularity
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) applies to the
-  forcing `√(det g) (f ∘ ψ)`, which is square integrable because the density is bounded above and
-  below on a coordinate ball.
-* **Interior `H²` a priori estimate**
-  (`TauCeti.Manifold.SobolevH1.exists_norm_wkp_le_of_dirichletForm_add_eq`): the corresponding
-  estimate `‖w‖_{W^{2,2}} ≤ C (‖f‖_{L²(M)} + ‖w‖_{H¹(M)})` near each point, with `C` independent of
-  `w` and `f`, follows by the closed graph theorem: the solution-forcing pairs form a closed
-  subspace of `H¹(M) × L²(M)`, and regularity factors the chart reading through `W^{2,2}`.
-* **`H²` implies an `L²`-bounded Dirichlet form**
-  (`TauCeti.Manifold.SobolevH1.exists_mem_nhds_abs_dirichletForm_le_of_wkp_ae_eq`): near a point
-  where `w ∈ H¹(M)` is `W^{2,2}` in a chart, integration by parts in coordinates gives
-  `|D(w, Φ)| ≤ C ‖Φ‖_{L²(M)}` for every smooth `Φ` supported nearby.
+* *Interior $`H^2` regularity*
+  ({forward}`TauCeti.Manifold.SobolevH1.exists_wkp_ae_eq_of_dirichletForm_add_eq`): for a smooth
+  metric, a continuous potential $`V` and a forcing $`f \in L^2(M)`, every weak solution
+  $`w \in H^1(M)` of $`\Delta^+w + V w = f` has square-integrable second weak derivatives near every
+  point: near each chart point its reading in coordinates lies in $`W^{2,2}`. In coordinates the
+  coefficient $`a` is smooth, so Euclidean interior $`H^2` regularity
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_value_eq_value_restrictL_of_contDiffOn`) applies to
+  the forcing $`\sqrt{\det g} (f \circ \psi)`, which is square integrable because the density is
+  bounded above and below on a coordinate ball.
+* *Interior $`H^2` a priori estimate*
+  ({forward}`TauCeti.Manifold.SobolevH1.exists_norm_wkp_le_of_dirichletForm_add_eq`): the
+  corresponding estimate $`\|w\|_{W^{2,2}} \le C (\|f\|_{L^2(M)} + \|w\|_{H^1(M)})` near each point,
+  with $`C` independent of $`w` and $`f`, follows by the closed graph theorem: the solution-forcing
+  pairs form a closed subspace of $`H^1(M) \times L^2(M)`, and regularity factors the chart reading
+  through $`W^{2,2}`.
+* *$`H^2` implies an $`L^2`-bounded Dirichlet form*
+  ({forward}`TauCeti.Manifold.SobolevH1.exists_mem_nhds_abs_dirichletForm_le_of_wkp_ae_eq`): near a
+  point where $`w \in H^1(M)` is $`W^{2,2}` in a chart, integration by parts in coordinates gives
+  $`|D(w, \Phi)| \le C \|\Phi\|_{L^2(M)}` for every smooth $`\Phi` supported nearby.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_wkp_ae_eq_of_dirichletForm_add_eq`: a weak solution of
-  `Δ⁺w + V w = f` with continuous `V` and `f ∈ L²(M)` lies in `W^{2,2}` in charts near every point.
-* `TauCeti.Manifold.SobolevH1.exists_norm_wkp_le_of_dirichletForm_add_eq`: the interior `H²`
-  estimate `‖w‖_{W^{2,2}} ≤ C (‖f‖_{L²(M)} + ‖w‖_{H¹(M)})` in charts near every point.
-* `TauCeti.Manifold.SobolevH1.exists_mem_nhds_abs_dirichletForm_le_of_wkp_ae_eq`: near a point
-  where `w ∈ H¹(M)` is `W^{2,2}` in a chart, `|D(w, Φ)| ≤ C ‖Φ‖_{L²(M)}` for `Φ` supported nearby.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_wkp_ae_eq_of_dirichletForm_add_eq`: a weak solution of
+  $`\Delta^+w + V w = f` with continuous $`V` and $`f \in L^2(M)` lies in $`W^{2,2}` in charts near
+  every point.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_norm_wkp_le_of_dirichletForm_add_eq`: the interior
+  $`H^2` estimate $`\|w\|_{W^{2,2}} \le C (\|f\|_{L^2(M)} + \|w\|_{H^1(M)})` in charts near every
+  point.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_mem_nhds_abs_dirichletForm_le_of_wkp_ae_eq`: near a
+  point where $`w \in H^1(M)` is $`W^{2,2}` in a chart, $`|D(w, \Phi)| \le C \|\Phi\|_{L^2(M)}` for
+  $`\Phi` supported nearby.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §3.7.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., American Mathematical Society (2010),
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §3.7.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., American Mathematical Society (2010),
   §6.3.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Chapter 8.
 -/
 
@@ -84,10 +91,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **`H²` in a chart for `Δ⁺ + V`.** If `w ∈ H¹(M)` weakly solves `Δ⁺w + V w = f` with continuous
-`V` and `f ∈ L²(M)`, then on every open set `U` whose closure is compact and contained in the
-coordinate domain of the chart data `d`, the reading of `w` in coordinates is the value of an
-element of `W^{2,2}(U)`. -/
+/-- *$`H^2` in a chart for $`\Delta^+ + V`.* If $`w \in H^1(M)` weakly solves $`\Delta^+w + V w = f`
+with continuous {lean}`V` and $`f \in L^2(M)`, then on every open set {lean}`U` whose closure is
+compact and contained in the coordinate domain of the chart data {lean}`d`, the reading of {lean}`w`
+in coordinates is the value of an element of $`W^{2,2}(U)`. -/
 private theorem IsChartPDEData.exists_wkp_ae_eq_of_dirichletForm_add_eq {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -120,11 +127,12 @@ private theorem IsChartPDEData.exists_wkp_ae_eq_of_dirichletForm_add_eq {p : M}
   exact ⟨u, hu' ▸ d.value_restrictL_ae hUΩ' w⟩
 
 omit [T2Space M] in
-/-- **The Dirichlet form of a function which is `H²` in a chart.** If the reading of `w ∈ H¹(M)` in
-the coordinates of the chart data `d` is the value of an element of `W^{2,2}(U)`, for an open `U`
-whose closure is compact and contained in the coordinate domain, then `|D(w, Φ)| ≤ C ‖Φ‖_{L²(M)}`
-for every smooth `Φ` supported in the open chart set `chartSet p U`: in coordinates `D(w, Φ)` is
-the pairing of the reading of `Φ` with `-div(a ∇(w ∘ ψ)) ∈ L²(U)`. -/
+/-- *The Dirichlet form of a function which is $`H^2` in a chart.* If the reading of $`w \in H^1(M)`
+in the coordinates of the chart data {lean}`d` is the value of an element of $`W^{2,2}(U)`, for an
+open {lean}`U` whose closure is compact and contained in the coordinate domain, then
+$`|D(w, \Phi)| \le C \|\Phi\|_{L^2(M)}` for every smooth $`\Phi` supported in the open chart set
+$`\operatorname{chartSet}(p, U)`: in coordinates $`D(w, \Phi)` is the pairing of the reading of
+$`\Phi` with $`-\operatorname{div}(a \nabla(w \circ \psi)) \in L^2(U)`. -/
 private theorem IsChartPDEData.exists_abs_dirichletForm_le_of_wkp {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -178,13 +186,15 @@ private theorem IsChartPDEData.exists_abs_dirichletForm_le_of_wkp {p : M}
     ae_restrict_mem U.isOpen.measurableSet] with y hy hyU
   rw [hy, hφ y hyU]
 
-/-- **Interior `H²` regularity on a closed manifold.** Let `M` be a closed smooth Riemannian
-manifold, `V` a continuous potential and `f ∈ L²(M)`. If `w ∈ H¹(M)` solves
-`D(w, φ) + ∫ V w φ dV = ∫ f φ dV` against every smooth function `φ`, that is `Δ⁺w + V w = f`
-weakly, then `w` has square-integrable second weak derivatives near every point of `M`: for every
-`p ∈ M` there are a linear identification `L` of the model space with `ℝⁿ`, an open neighbourhood
-`Ω` of `L (φ p)` in `ℝⁿ`, where `φ = extChartAt I p`, on which `φ⁻¹ ∘ L⁻¹` is defined, and an
-element of `W^{2,2}(Ω)` whose value is `w ∘ φ⁻¹ ∘ L⁻¹` almost everywhere on `Ω`. -/
+/-- *Interior $`H^2` regularity on a closed manifold.* Let {lean}`M` be a closed smooth Riemannian
+manifold, {lean}`V` a continuous potential and $`f \in L^2(M)`. If $`w \in H^1(M)` solves
+$`D(w, \varphi) + \int V w \varphi \, dV = \int f \varphi \, dV` against every smooth function
+$`\varphi`, that is $`\Delta^+w + V w = f` weakly, then {lean}`w` has square-integrable second weak
+derivatives near every point of {lean}`M`: for every $`p \in M` there are a linear identification
+$`L` of the model space with $`\mathbb{R}^n`, an open neighbourhood $`\Omega` of $`L(\varphi(p))` in
+$`\mathbb{R}^n`, where $`\varphi = \operatorname{extChartAt}(I, p)`, on which
+$`\varphi^{-1} \circ L^{-1}` is defined, and an element of $`W^{2,2}(\Omega)` whose value is
+$`w \circ \varphi^{-1} \circ L^{-1}` almost everywhere on $`\Omega`. -/
 theorem exists_wkp_ae_eq_of_dirichletForm_add_eq {V f : M → ℝ} (hV : Continuous V)
     (hf : MemLp f 2 (riemannianVolume I M)) {w : SobolevH1 I M}
     (hw : ∀ φ : C^∞⟮I, M; ℝ⟯, dirichletForm w (ofSmooth φ) +
@@ -207,9 +217,9 @@ theorem exists_wkp_ae_eq_of_dirichletForm_add_eq {V f : M → ℝ} (hV : Continu
   exact hu.mono fun y hy ↦ by simpa only [chartInvMap_apply] using hy
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The pairs `(w, f) ∈ H¹(M) × L²(M)` such that `w` weakly solves `Δ⁺w + V w = f` form a closed
-subspace: testing the equation against a smooth `φ` is the vanishing of a continuous linear
-functional of `(w, f)`. -/
+/-- The pairs $`(w, f) \in H^1(M) \times L^2(M)` such that $`w` weakly solves $`\Delta^+w + V w = f`
+form a closed subspace: testing the equation against a smooth $`\varphi` is the vanishing of a
+continuous linear functional of $`(w, f)`. -/
 private theorem exists_isClosed_and_mem_iff_dirichletForm_add_eq {V : M → ℝ}
     (hV : Continuous V) :
     ∃ S : Submodule ℝ (SobolevH1 I M × Lp ℝ 2 (riemannianVolume I M)),
@@ -243,13 +253,14 @@ private theorem exists_isClosed_and_mem_iff_dirichletForm_add_eq {V : M → ℝ}
   simp only [LinearMap.mem_ker, ContinuousLinearMap.coe_coe, funext_iff,
     ContinuousLinearMap.pi_apply, Pi.zero_apply, hℓ, sub_eq_zero]
 
-/-- **The interior `H²` estimate on a closed manifold.** Let `M` be a closed smooth Riemannian
-manifold and `V` a continuous potential. Near every point `p ∈ M` the `W^{2,2}` norm of the chart
-reading of a weak solution `w ∈ H¹(M)` of `Δ⁺w + V w = f`, `f ∈ L²(M)`, is controlled by the data:
-there are a linear identification `L` of the model space with `ℝⁿ`, an open neighbourhood `Ω` of
-`L (φ p)` in `ℝⁿ`, where `φ = extChartAt I p`, on which `φ⁻¹ ∘ L⁻¹` is defined, and a constant `C`
-such that for every such `w` and `f` the element of `W^{2,2}(Ω)` with value `w ∘ φ⁻¹ ∘ L⁻¹` has
-norm at most `C (‖f‖_{L²(M)} + ‖w‖_{H¹(M)})`. -/
+/-- *The interior $`H^2` estimate on a closed manifold.* Let {lean}`M` be a closed smooth Riemannian
+manifold and {lean}`V` a continuous potential. Near every point $`p \in M` the $`W^{2,2}` norm of
+the chart reading of a weak solution $`w \in H^1(M)` of $`\Delta^+w + V w = f`, $`f \in L^2(M)`, is
+controlled by the data: there are a linear identification $`L` of the model space with
+$`\mathbb{R}^n`, an open neighbourhood $`\Omega` of $`L(\varphi(p))` in $`\mathbb{R}^n`, where
+$`\varphi = \operatorname{extChartAt}(I, p)`, on which $`\varphi^{-1} \circ L^{-1}` is defined, and
+a constant $`C` such that for every such $`w` and $`f` the element of $`W^{2,2}(\Omega)` with value
+$`w \circ \varphi^{-1} \circ L^{-1}` has norm at most $`C (\|f\|_{L^2(M)} + \|w\|_{H^1(M)})`. -/
 theorem exists_norm_wkp_le_of_dirichletForm_add_eq {V : M → ℝ} (hV : Continuous V) (p : M) :
     ∃ (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E)))
       (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))),
@@ -290,13 +301,15 @@ theorem exists_norm_wkp_le_of_dirichletForm_add_eq {V : M → ℝ} (hV : Continu
   rw [← Submodule.norm_coe, Prod.norm_def]
   exact max_le (le_add_of_nonneg_left (norm_nonneg f)) (le_add_of_nonneg_right (norm_nonneg w))
 
-/-- **A function which is `H²` near a point has an `L²`-bounded Dirichlet form there.** Let `M` be
-a closed smooth Riemannian manifold, `w ∈ H¹(M)` and `p ∈ M`. Suppose that, for a linear
-identification `L` of the model space with `ℝⁿ` and an open neighbourhood `Ω` of `L (φ p)`, where
-`φ = extChartAt I p`, the reading `w ∘ φ⁻¹ ∘ L⁻¹` is the value of an element of `W^{2,2}(Ω)`.
-Then there are a neighbourhood `N` of `p` and a constant `C` with `|D(w, Φ)| ≤ C ‖Φ‖_{L²(M)}` for
-every smooth `Φ` supported in `N`: in coordinates `D(w, Φ)` is the pairing of the reading of `Φ`
-with `-div(a ∇(w ∘ φ⁻¹)) ∈ L²`. -/
+/-- *A function which is $`H^2` near a point has an $`L^2`-bounded Dirichlet form there.* Let
+{lean}`M` be a closed smooth Riemannian manifold, $`w \in H^1(M)` and $`p \in M`. Suppose that, for
+a linear identification {lean}`L` of the model space with $`\mathbb{R}^n` and an open neighbourhood
+{lean}`Ω` of $`L(\varphi(p))`, where $`\varphi = \operatorname{extChartAt}(I, p)`, the reading
+$`w \circ \varphi^{-1} \circ L^{-1}` is the value of an element of $`W^{2,2}(\Omega)`. Then there
+are a neighbourhood $`N` of {lean}`p` and a constant $`C` with
+$`|D(w, \Phi)| \le C \|\Phi\|_{L^2(M)}` for every smooth $`\Phi` supported in $`N`: in coordinates
+$`D(w, \Phi)` is the pairing of the reading of $`\Phi` with
+$`-\operatorname{div}(a \nabla(w \circ \varphi^{-1})) \in L^2`. -/
 theorem exists_mem_nhds_abs_dirichletForm_le_of_wkp_ae_eq {w : SobolevH1 I M} {p : M}
     {L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (finrank ℝ E))}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))} (hpΩ : L (extChartAt I p p) ∈ Ω)

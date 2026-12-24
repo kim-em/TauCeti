@@ -9,38 +9,42 @@ public import TauCeti.Geometry.Manifold.Riemannian.Invariant
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant smooth positive densities of compact group actions
 
-Equivariant analysis on a manifold `M` acted on by a group `G` (averaging operators over `G`, the
-unitary representation of `G` on `L²`, the equivariant index of an equivariant elliptic operator)
-is carried out with a measure `μ` on `M` that has a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`) and is preserved by every element of `G`. This file shows that
-such a measure always exists when `G` is a compact Lie group acting smoothly, or a finite group
-acting by smooth maps, on a σ-compact Hausdorff manifold without boundary.
+Equivariant analysis on a manifold $`M` acted on by a group $`G` (averaging operators over $`G`, the
+unitary representation of $`G` on $`L^2`, the equivariant index of an equivariant elliptic operator)
+is carried out with a measure $`\mu` on $`M` that has a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`) and is preserved by every element of $`G`. This file
+shows that such a measure always exists when $`G` is a compact Lie group acting smoothly, or a
+finite group acting by smooth maps, on a σ-compact Hausdorff manifold without boundary.
 
-The measure is the Riemannian volume of a `G`-invariant smooth Riemannian metric. Such a metric is
+The measure is the Riemannian volume of a $`G`-invariant smooth Riemannian metric. Such a metric is
 the average of the pullbacks of any smooth metric over the group
-(`TauCeti.of_forall_riemannianBundle_inner_mfderiv`, `TauCeti.averageRiemannianMetric`); its volume
-has a smooth positive density (`TauCeti.hasSmoothPositiveDensity_riemannianVolume`), is locally
-finite, and is preserved by every isometry (`TauCeti.measurePreserving_smul_riemannianVolume`). On
-a compact manifold it is therefore a finite measure.
+({name}`TauCeti.of_forall_riemannianBundle_inner_mfderiv`, {name}`TauCeti.averageRiemannianMetric`);
+its volume has a smooth positive density
+({name}`TauCeti.hasSmoothPositiveDensity_riemannianVolume`), is locally finite, and is preserved by
+every isometry ({name}`TauCeti.measurePreserving_smul_riemannianVolume`). On a compact manifold it
+is therefore a finite measure.
 
 ## Main results
 
-* `TauCeti.exists_hasSmoothPositiveDensity_measurePreserving_smul`: a compact Lie group acting
-  smoothly on a σ-compact Hausdorff manifold preserves a locally finite measure with a smooth
+* {forward}`TauCeti.exists_hasSmoothPositiveDensity_measurePreserving_smul`: a compact Lie group
+  acting smoothly on a σ-compact Hausdorff manifold preserves a locally finite measure with a smooth
   positive density.
-* `TauCeti.exists_hasSmoothPositiveDensity_measurePreserving_smul_of_finite`: the same for a finite
-  group acting by smooth maps.
+* {forward}`TauCeti.exists_hasSmoothPositiveDensity_measurePreserving_smul_of_finite`: the same for
+  a finite group acting by smooth maps.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press (1972),
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press (1972),
   Chapter VI, §2 (invariant Riemannian metrics for actions of compact Lie groups).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §5 (invariant metrics and densities for `G`-equivariant operators).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §5 (invariant metrics and densities for $`G`-equivariant operators).
 -/
 
 public section
@@ -74,10 +78,11 @@ private theorem exists_hasSmoothPositiveDensity_measurePreserving_smul_of_inner_
   exact ⟨riemannianVolume 𝓘(ℝ, E) M, hasSmoothPositiveDensity_riemannianVolume, inferInstance,
     fun a ↦ measurePreserving_smul_riemannianVolume a (hG a)⟩
 
-/-- **Invariant smooth positive densities of compact Lie group actions.** A compact group `G`
-that is a smooth manifold, acting smoothly on a σ-compact Hausdorff manifold `M` without boundary,
-preserves a locally finite measure on `M` with a smooth positive density: the Riemannian volume of
-a `G`-invariant smooth metric. On a compact manifold such a measure is finite. -/
+/-- *Invariant smooth positive densities of compact Lie group actions.* A compact group {lean}`G`
+that is a smooth manifold, acting smoothly on a σ-compact Hausdorff manifold {lean}`M` without
+boundary, preserves a locally finite measure on {lean}`M` with a smooth positive density: the
+Riemannian volume of a {lean}`G`-invariant smooth metric. On a compact manifold such a measure is
+finite. -/
 theorem exists_hasSmoothPositiveDensity_measurePreserving_smul
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H'] (J : ModelWithCorners ℝ E' H')
@@ -90,10 +95,10 @@ theorem exists_hasSmoothPositiveDensity_measurePreserving_smul
   exact of_forall_riemannianBundle_inner_mfderiv (I := 𝓘(ℝ, E)) J G
     exists_hasSmoothPositiveDensity_measurePreserving_smul_of_inner_mfderiv
 
-/-- **Invariant smooth positive densities of finite group actions.** A finite group `G` acting by
-smooth maps on a σ-compact Hausdorff manifold `M` without boundary preserves a locally finite
-measure on `M` with a smooth positive density: the Riemannian volume of the average of the
-pullbacks of a smooth metric over `G`. On a compact manifold such a measure is finite. -/
+/-- *Invariant smooth positive densities of finite group actions.* A finite group {lean}`G` acting
+by smooth maps on a σ-compact Hausdorff manifold {lean}`M` without boundary preserves a locally
+finite measure on {lean}`M` with a smooth positive density: the Riemannian volume of the average of
+the pullbacks of a smooth metric over {lean}`G`. On a compact manifold such a measure is finite. -/
 theorem exists_hasSmoothPositiveDensity_measurePreserving_smul_of_finite
     (G : Type*) [Group G] [Finite G] [MulAction G M] [ContMDiffConstSMul 𝓘(ℝ, E) ∞ G M] :
     ∃ μ : Measure M, HasSmoothPositiveDensity E μ ∧ IsLocallyFiniteMeasure μ ∧

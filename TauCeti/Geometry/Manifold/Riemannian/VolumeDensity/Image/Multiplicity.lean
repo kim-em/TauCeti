@@ -10,6 +10,8 @@ import TauCeti.MeasureTheory.Integral.FiberCardinality
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Riemannian volume and the multiplicity of a locally injective parametrization
 
@@ -20,7 +22,7 @@ bound then bounds the volume of a target set with a given minimum multiplicity.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 1.36.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 1.36.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

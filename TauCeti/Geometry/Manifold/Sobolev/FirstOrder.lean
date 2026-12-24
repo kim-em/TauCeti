@@ -11,34 +11,40 @@ import TauCeti.Analysis.Sobolev.Local.FirstOrder.ChangeOfVariables
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.ExtChartAt.ExtendCoordChange
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order local Sobolev functions on a manifold
 
-A function `u : M → F` on a manifold modelled on a finite-dimensional real normed space `E`, with
-values in a Banach space `F`, is in `W^{1,p}_loc(M; F)`, `TauCeti.MemW1pLocM I p u`, when each of
-its preferred chart representatives `u ∘ (extChartAt I x).symm` is in the Euclidean class
-`TauCeti.MemW1pLoc p` on the interior of the chart target, for the measure `volume` on the model.
-On a manifold without boundary the chart targets are open, and the interior is the target itself.
-The definition uses neither a metric nor a measure on `M`, and members need not be continuous.
+A function $`u : M \to F` on a manifold modelled on a finite-dimensional real normed space $`E`,
+with values in a Banach space $`F`, is in $`W^{1,p}_{\mathrm{loc}}(M; F)`,
+{forward}`TauCeti.MemW1pLocM` applied to $`I`, $`p` and $`u`, when each of its preferred chart
+representatives $`u \circ \operatorname{extChartAt}(I, x)^{-1}` is in the Euclidean class
+{name}`TauCeti.MemW1pLoc` with exponent $`p` on the interior of the chart target, for the measure
+{name}`MeasureTheory.MeasureSpace.volume` on the model. On a manifold without boundary the chart
+targets are open, and the interior is the target itself. The definition uses neither a metric nor a
+measure on $`M`, and members need not be continuous.
 
-The class does not depend on the Haar measure, and on a boundaryless `C¹` manifold it does not
+The class does not depend on the Haar measure, and on a boundaryless $`C^1` manifold it does not
 depend on the atlas.
 
 * It does not depend on the additive Haar measure on the model
-  (`TauCeti.memW1pLocM_iff_of_isAddHaarMeasure`).
-* On a boundaryless `C¹` manifold it does not depend on the atlas: a member is read as a member of
-  the Euclidean class in every chart of the `C¹` maximal atlas
-  (`TauCeti.MemW1pLocM.memW1pLoc_extend`), and it suffices to test the charts of any atlas
-  (`TauCeti.memW1pLocM_iff_of_iUnion_source_eq_univ`). Chart changes are `C¹` maps with invertible
-  derivative, which preserve the Euclidean class (`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`), and
-  membership is local (`TauCeti.memW1pLoc_iff_locally`).
+  ({forward}`TauCeti.memW1pLocM_iff_of_isAddHaarMeasure`).
+* On a boundaryless $`C^1` manifold it does not depend on the atlas: a member is read as a member of
+  the Euclidean class in every chart of the $`C^1` maximal atlas
+  ({forward}`TauCeti.MemW1pLocM.memW1pLoc_extend`), and it suffices to test the charts of any atlas
+  ({forward}`TauCeti.memW1pLocM_iff_of_iUnion_source_eq_univ`). Chart changes are $`C^1` maps with
+  invertible derivative, which preserve the Euclidean class
+  ({name}`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`), and membership is local
+  ({name}`TauCeti.memW1pLoc_iff_locally`).
 
 On a normed space seen as a manifold over itself, the class is the Euclidean class of the whole
-space (`TauCeti.memW1pLocM_modelWithCornersSelf_iff`). On a manifold without boundary, a member
-is locally `Lᵖ` (`TauCeti.MemW1pLocM.memLpLocM`). The class is closed under the vector space
-operations and continuous linear maps `F → G`, decreases in the exponent, and contains the `C¹`
-functions (`ContMDiff.memW1pLocM`).
+space ({forward}`TauCeti.memW1pLocM_modelWithCornersSelf_iff`). On a manifold without boundary, a
+member is locally $`L^p` ({forward}`TauCeti.MemW1pLocM.memLpLocM`). The class is closed under the
+vector space operations and continuous linear maps $`F \to G`, decreases in the exponent, and
+contains the $`C^1` functions ({forward}`ContMDiff.memW1pLocM`).
 
 ## References
 
@@ -60,77 +66,77 @@ variable {E H M F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measure
   {p q : ℝ≥0∞} {u v : M → F}
 
 variable (I) in
-/-- A function on a manifold is in `W^{1,p}_loc` when, in every preferred chart, its chart
-representative is in the Euclidean class `MemW1pLoc p` on the interior of the chart target, for
-the measure `volume` on the model. -/
+/-- A function on a manifold is in $`W^{1,p}_{\mathrm{loc}}` when, in every preferred chart, its
+chart representative is in the Euclidean class {name}`MemW1pLoc` with exponent $`p` on the interior
+of the chart target, for the measure {name}`volume` on the model. -/
 def MemW1pLocM (p : ℝ≥0∞) (u : M → F) : Prop :=
   ∀ x : M, MemW1pLoc p ⟨interior (extChartAt I x).target, isOpen_interior⟩
     (u ∘ (extChartAt I x).symm)
 
-/-- Unfolding characterization of `MemW1pLocM`. -/
+/-- Unfolding characterization of {name}`MemW1pLocM`. -/
 theorem memW1pLocM_iff :
     MemW1pLocM I p u ↔ ∀ x : M, MemW1pLoc p ⟨interior (extChartAt I x).target, isOpen_interior⟩
       (u ∘ (extChartAt I x).symm) :=
   Iff.rfl
 
-/-- The zero function is in `W^{1,p}_loc` on a manifold with Banach values. -/
+/-- The zero function is in $`W^{1,p}_{\mathrm{loc}}` on a manifold with Banach values. -/
 @[simp]
 theorem memW1pLocM_zero [CompleteSpace F] : MemW1pLocM I p (0 : M → F) :=
   fun _ ↦ memW1pLoc_zero
 
-/-- Constant functions are in `W^{1,p}_loc` on a manifold with Banach values. -/
+/-- Constant functions are in $`W^{1,p}_{\mathrm{loc}}` on a manifold with Banach values. -/
 @[simp]
 theorem memW1pLocM_const [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] [CompleteSpace F] (c : F) :
     MemW1pLocM I p (fun _ : M ↦ c) :=
   fun _ ↦ memW1pLoc_const c
 
-/-- The sum of two members of `W^{1,p}_loc` on a manifold is a member. -/
+/-- The sum of two members of $`W^{1,p}_{\mathrm{loc}}` on a manifold is a member. -/
 theorem MemW1pLocM.add [OpensMeasurableSpace E] (hu : MemW1pLocM I p u)
     (hv : MemW1pLocM I p v) : MemW1pLocM I p (u + v) :=
   fun x ↦ (hu x).add (hv x)
 
-/-- The negative of a member of `W^{1,p}_loc` on a manifold is a member. -/
+/-- The negative of a member of $`W^{1,p}_{\mathrm{loc}}` on a manifold is a member. -/
 theorem MemW1pLocM.neg (hu : MemW1pLocM I p u) : MemW1pLocM I p (-u) :=
   fun x ↦ (hu x).neg
 
-/-- The difference of two members of `W^{1,p}_loc` on a manifold is a member. -/
+/-- The difference of two members of $`W^{1,p}_{\mathrm{loc}}` on a manifold is a member. -/
 theorem MemW1pLocM.sub [OpensMeasurableSpace E] (hu : MemW1pLocM I p u)
     (hv : MemW1pLocM I p v) : MemW1pLocM I p (u - v) :=
   fun x ↦ (hu x).sub (hv x)
 
-/-- A scalar multiple of a member of `W^{1,p}_loc` on a manifold is a member. -/
+/-- A scalar multiple of a member of $`W^{1,p}_{\mathrm{loc}}` on a manifold is a member. -/
 theorem MemW1pLocM.const_smul (hu : MemW1pLocM I p u) (c : ℝ) : MemW1pLocM I p (c • u) :=
   fun x ↦ (hu x).const_smul c
 
-/-- A continuous linear map `F → G` carries members of `W^{1,p}_loc(M; F)` to members of
-`W^{1,p}_loc(M; G)`. -/
+/-- A continuous linear map $`F \to G` carries members of $`W^{1,p}_{\mathrm{loc}}(M; F)` to members
+of $`W^{1,p}_{\mathrm{loc}}(M; G)`. -/
 theorem MemW1pLocM.clm_comp [OpensMeasurableSpace E] [CompleteSpace G] (hu : MemW1pLocM I p u)
     (L : F →L[ℝ] G) : MemW1pLocM I p (fun x ↦ L (u x)) :=
   fun x ↦ (hu x).clm_comp L
 
-/-- `W^{1,p}_loc` on a manifold decreases in the exponent. -/
+/-- $`W^{1,p}_{\mathrm{loc}}` on a manifold decreases in the exponent. -/
 theorem MemW1pLocM.mono_exponent [IsFiniteMeasureOnCompacts (volume : Measure E)]
     (hu : MemW1pLocM I p u) (hqp : q ≤ p) : MemW1pLocM I q u :=
   fun x ↦ (hu x).mono_exponent hqp
 
-/-- On a normed space seen as a manifold over itself, `W^{1,p}_loc` membership is membership in
-the Euclidean class of the whole space. -/
+/-- On a normed space seen as a manifold over itself, $`W^{1,p}_{\mathrm{loc}}` membership is
+membership in the Euclidean class of the whole space. -/
 theorem memW1pLocM_modelWithCornersSelf_iff {u : E → F} :
     MemW1pLocM 𝓘(ℝ, E) p u ↔ MemW1pLoc p ⊤ u := by
   have h : (⟨interior univ, isOpen_interior⟩ : Opens E) = ⊤ := by ext; simp
   simp only [memW1pLocM_iff, extChartAt_model_space_eq_id, PartialEquiv.refl_target,
     PartialEquiv.refl_symm, PartialEquiv.refl_coe, Function.comp_id, h, forall_const]
 
-/-- **Independence of the Haar measure.** `W^{1,p}_loc` membership on a manifold can be tested in
-the preferred charts with any additive Haar measure on the finite-dimensional model. -/
+/-- *Independence of the Haar measure.* $`W^{1,p}_{\mathrm{loc}}` membership on a manifold can be
+tested in the preferred charts with any additive Haar measure on the finite-dimensional model. -/
 theorem memW1pLocM_iff_of_isAddHaarMeasure [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] (ν : Measure E) [ν.IsAddHaarMeasure] :
     MemW1pLocM I p u ↔ ∀ x : M, MemW1pLoc p ⟨interior (extChartAt I x).target, isOpen_interior⟩
       (u ∘ (extChartAt I x).symm) ν :=
   forall_congr' fun _ ↦ memW1pLoc_iff_of_isAddHaarMeasure _ _
 
-/-- A `C¹` function on a manifold is in `W^{1,p}_loc` for every exponent. -/
+/-- A $`C^1` function on a manifold is in $`W^{1,p}_{\mathrm{loc}}` for every exponent. -/
 theorem _root_.ContMDiff.memW1pLocM [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] [CompleteSpace F] [IsManifold I 1 M]
     (hu : ContMDiff I 𝓘(ℝ, F) 1 u) : MemW1pLocM I p u := by
@@ -154,7 +160,7 @@ theorem memW1pLocM_iff_of_boundaryless :
     Opens.ext (isOpen_extChartAt_target x).interior_eq
   rw [h]
 
-/-- On a manifold without boundary, a member of `W^{1,p}_loc` is locally `Lᵖ`. -/
+/-- On a manifold without boundary, a member of $`W^{1,p}_{\mathrm{loc}}` is locally $`L^p`. -/
 theorem MemW1pLocM.memLpLocM (hu : MemW1pLocM I p u) : MemLpLocM I p u :=
   memLpLocM_iff.2 fun x ↦ (memW1pLocM_iff_of_boundaryless.1 hu x).memLpLoc
 
@@ -168,9 +174,10 @@ variable [FiniteDimensional ℝ E] [BorelSpace E] [(volume : Measure E).IsAddHaa
   [I.Boundaryless] [CompleteSpace F] {e e' : OpenPartialHomeomorph M H}
 
 omit [CompleteSpace F] in
-/-- **Change of charts.** If `u` is read as a member of the Euclidean class `W^{1,p}_loc` in a
-chart `e` of the `C¹` maximal atlas, then it is read as a member in any other chart `e'` of the
-maximal atlas, on the part of the target of `e'` that corresponds to the source of `e`. -/
+/-- *Change of charts.* If {lean}`u` is read as a member of the Euclidean class
+$`W^{1,p}_{\mathrm{loc}}` in a chart {lean}`e` of the $`C^1` maximal atlas, then it is read as a
+member in any other chart {lean}`e'` of the maximal atlas, on the part of the target of {lean}`e'`
+that corresponds to the source of {lean}`e`. -/
 theorem memW1pLoc_extend_target_inter_of_mem_maximalAtlas
     (he : e ∈ IsManifold.maximalAtlas I 1 M) (he' : e' ∈ IsManifold.maximalAtlas I 1 M)
     (hu : MemW1pLoc p ⟨(e.extend I).target, e.isOpen_extend_target⟩ (u ∘ (e.extend I).symm)) :
@@ -184,9 +191,9 @@ theorem memW1pLoc_extend_target_inter_of_mem_maximalAtlas
   · exact I.det_fderiv_extendCoordChange_ne_zero one_ne_zero he' he (hΩ.interior_eq.symm ▸ hy)
   · simp only [Function.comp_apply, e.extend_left_inv hy.2]
 
-/-- **Locality in charts.** If every point of the source of a chart `e'` of the `C¹` maximal atlas
-lies in the source of a chart of the maximal atlas in which `u` is read as a member of the
-Euclidean class `W^{1,p}_loc`, then `u` is read as a member in `e'`. -/
+/-- *Locality in charts.* If every point of the source of a chart {lean}`e'` of the $`C^1` maximal
+atlas lies in the source of a chart of the maximal atlas in which {lean}`u` is read as a member of
+the Euclidean class $`W^{1,p}_{\mathrm{loc}}`, then {lean}`u` is read as a member in {lean}`e'`. -/
 theorem memW1pLoc_extend_of_forall_exists (he' : e' ∈ IsManifold.maximalAtlas I 1 M)
     (h : ∀ x ∈ e'.source, ∃ e ∈ IsManifold.maximalAtlas I 1 M, x ∈ e.source ∧
       MemW1pLoc p ⟨(e.extend I).target, e.isOpen_extend_target⟩ (u ∘ (e.extend I).symm)) :
@@ -199,8 +206,8 @@ theorem memW1pLoc_extend_of_forall_exists (he' : e' ∈ IsManifold.maximalAtlas 
 
 variable [IsManifold I 1 M]
 
-/-- `W^{1,p}_loc` membership on a manifold is membership of the representatives in every chart of
-the `C¹` maximal atlas. -/
+/-- $`W^{1,p}_{\mathrm{loc}}` membership on a manifold is membership of the representatives in every
+chart of the $`C^1` maximal atlas. -/
 theorem memW1pLocM_iff_forall_mem_maximalAtlas :
     MemW1pLocM I p u ↔ ∀ e ∈ IsManifold.maximalAtlas I 1 M,
       MemW1pLoc p ⟨(e.extend I).target, e.isOpen_extend_target⟩ (u ∘ (e.extend I).symm) :=
@@ -208,16 +215,16 @@ theorem memW1pLocM_iff_forall_mem_maximalAtlas :
     (fun _ ↦ memW1pLoc_extend_of_forall_exists) IsManifold.chart_mem_maximalAtlas
     (iUnion_source_chartAt H M)).symm
 
-/-- A member of `W^{1,p}_loc` on a manifold is read as a member of the Euclidean class in every
-chart of the `C¹` maximal atlas, not only in the preferred charts. -/
+/-- A member of $`W^{1,p}_{\mathrm{loc}}` on a manifold is read as a member of the Euclidean class
+in every chart of the $`C^1` maximal atlas, not only in the preferred charts. -/
 theorem MemW1pLocM.memW1pLoc_extend (hu : MemW1pLocM I p u)
     (he : e ∈ IsManifold.maximalAtlas I 1 M) :
     MemW1pLoc p ⟨(e.extend I).target, e.isOpen_extend_target⟩ (u ∘ (e.extend I).symm) :=
   memW1pLocM_iff_forall_mem_maximalAtlas.1 hu e he
 
-/-- **Independence of the atlas.** If the sources of a family of charts of the `C¹` maximal atlas
-cover `M`, a function is in `W^{1,p}_loc` exactly when it is read as a member of the Euclidean
-class in each of these charts. -/
+/-- *Independence of the atlas.* If the sources of a family of charts of the $`C^1` maximal atlas
+cover {lean}`M`, a function is in $`W^{1,p}_{\mathrm{loc}}` exactly when it is read as a member of
+the Euclidean class in each of these charts. -/
 theorem memW1pLocM_iff_of_iUnion_source_eq_univ {ι : Sort*} {e : ι → OpenPartialHomeomorph M H}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas I 1 M) (hcover : ⋃ i, (e i).source = univ) :
     MemW1pLocM I p u ↔ ∀ i, MemW1pLoc p ⟨((e i).extend I).target, (e i).isOpen_extend_target⟩

@@ -12,50 +12,57 @@ public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability
 import TauCeti.Analysis.InnerProductSpace.UnitarilyInvariantSeminorm.Frobenius.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squared norm of O'Neill's horizontal tensor
 
-Let `f : M → N` be a Riemannian submersion and let `X_i` be the horizontal lifts at `x` of an
-orthonormal basis of `T_(f x) N`. The squared norm of O'Neill's horizontal tensor is
-`|A|² = ∑ i j, ‖A_(X_i) X_j‖²` (`IsRiemannianSubmersion.oneillANormSq`). It does not depend on the
-horizontal orthonormal frame, vanishes exactly where `A` does, and is bounded on compact sets.
-Since `A_X` is skew-adjoint and exchanges horizontal and vertical vectors, also
-`∑ i a, ‖A_(X_i) V_a‖² = |A|²` for any orthonormal basis `V_a` of the vertical space `ker (df_x)`.
+Let $`f : M \to N` be a Riemannian submersion and let $`X_i` be the horizontal lifts at $`x` of an
+orthonormal basis of $`T_{f x} N`. The squared norm of O'Neill's horizontal tensor is
+$`|A|^2 = \sum_{i,j} \|A_{X_i} X_j\|^2`
+({forward (full := TauCeti.IsRiemannianSubmersion.oneillANormSq)}`IsRiemannianSubmersion.oneillANormSq`).
+It does not depend on the horizontal orthonormal frame, vanishes exactly where $`A` does, and is
+bounded on compact sets. Since $`A_X` is skew-adjoint and exchanges horizontal and vertical vectors,
+also $`\sum_{i,a} \|A_{X_i} V_a\|^2 = |A|^2` for any orthonormal basis $`V_a` of the vertical space
+$`\ker (df_x)`.
 
-Hence `2 |A|²` is the Hilbert–Schmidt energy `∑ i j, ‖A_(e_i) e_j‖²` of `A` in any orthonormal basis
-`e_i` of the whole tangent space, which is also the metric trace of the frame-free bilinear form
-`(u, u') ↦ ⟪A_u, A_(u')⟫_HS` (`IsRiemannianSubmersion.oneillAInnerForm`). In the chart-local frame
-this trace contracts against the inverse Gram matrix, so `|A|²` is a smooth function.
+Hence $`2 |A|^2` is the Hilbert–Schmidt energy $`\sum_{i,j} \|A_{e_i} e_j\|^2` of $`A` in any
+orthonormal basis $`e_i` of the whole tangent space, which is also the metric trace of the
+frame-free bilinear form $`(u, u') \mapsto \langle A_u, A_{u'} \rangle_{\mathrm{HS}}`
+({forward (full := TauCeti.IsRiemannianSubmersion.oneillAInnerForm)}`IsRiemannianSubmersion.oneillAInnerForm`).
+In the chart-local frame this trace contracts against the inverse Gram matrix, so $`|A|^2` is a
+smooth function.
 
 ## Main definitions
 
-* `TauCeti.IsRiemannianSubmersion.oneillANormSq`: the squared norm `|A|²` of O'Neill's horizontal
-  tensor.
-* `TauCeti.IsRiemannianSubmersion.oneillAInnerForm`: the bilinear form
-  `(u, u') ↦ ⟪A_u, A_(u')⟫_HS` on `T_x M`.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillANormSq`: the squared norm $`|A|^2` of O'Neill's
+  horizontal tensor.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillAInnerForm`: the bilinear form
+  $`(u, u') \mapsto \langle A_u, A_{u'} \rangle_{\mathrm{HS}}` on $`T_x M`.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.oneillANormSq_eq_sum`: `|A|²` may be computed in any horizontal
-  orthonormal frame.
-* `TauCeti.IsRiemannianSubmersion.oneillANormSq_eq_zero_iff`: `|A|²` vanishes exactly where `A`
-  does.
-* `TauCeti.IsRiemannianSubmersion.exists_oneillANormSq_le_of_isCompact`: `|A|²` is bounded on
-  compact sets.
-* `TauCeti.IsRiemannianSubmersion.sum_sum_norm_oneillA_horizontalLift_vertical`:
-  `∑ i a, ‖A_(X_i) V_a‖² = |A|²`.
-* `TauCeti.IsRiemannianSubmersion.two_mul_oneillANormSq_eq_bilinearHilbertSchmidtEnergy`:
-  `2 |A|²` is the Hilbert–Schmidt energy of `A` on `T_x M`.
-* `TauCeti.IsRiemannianSubmersion.metricTrace_oneillAInnerForm`: `2 |A|²` is the metric trace of
-  `oneillAInnerForm`.
-* `TauCeti.IsRiemannianSubmersion.contMDiff_oneillANormSq`: `|A|²` is smooth.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillANormSq_eq_sum`: $`|A|^2` may be computed in any
+  horizontal orthonormal frame.
+* {forward}`TauCeti.IsRiemannianSubmersion.oneillANormSq_eq_zero_iff`: $`|A|^2` vanishes exactly
+  where $`A` does.
+* {forward}`TauCeti.IsRiemannianSubmersion.exists_oneillANormSq_le_of_isCompact`: $`|A|^2` is
+  bounded on compact sets.
+* {forward}`TauCeti.IsRiemannianSubmersion.sum_sum_norm_oneillA_horizontalLift_vertical`:
+  $`\sum_{i,a} \|A_{X_i} V_a\|^2 = |A|^2`.
+* {forward}`TauCeti.IsRiemannianSubmersion.two_mul_oneillANormSq_eq_bilinearHilbertSchmidtEnergy`:
+  $`2 |A|^2` is the Hilbert–Schmidt energy of $`A` on $`T_x M`.
+* {forward}`TauCeti.IsRiemannianSubmersion.metricTrace_oneillAInnerForm`: $`2 |A|^2` is the metric
+  trace of {forward (full := TauCeti.IsRiemannianSubmersion.oneillAInnerForm)}`oneillAInnerForm`.
+* {forward}`TauCeti.IsRiemannianSubmersion.contMDiff_oneillANormSq`: $`|A|^2` is smooth.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, §1 and Theorem 2.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §C–§D.
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §C–§D.
 -/
 
 public section
@@ -84,15 +91,15 @@ variable
 
 include h
 
-/-- The squared norm `|A|² = ∑ i j, ‖A_(X_i) X_j‖²` of O'Neill's horizontal tensor at `x`, where
-`X_i` are the horizontal lifts of an orthonormal basis of `T_(f x) N`. It does not depend on the
-basis (`TauCeti.IsRiemannianSubmersion.oneillANormSq_eq_sum`). -/
+/-- The squared norm $`|A|^2 = \sum_{i,j} \|A_{X_i} X_j\|^2` of O'Neill's horizontal tensor at
+{lean}`x`, where $`X_i` are the horizontal lifts of an orthonormal basis of $`T_{f x} N`. It does
+not depend on the basis ({forward}`TauCeti.IsRiemannianSubmersion.oneillANormSq_eq_sum`). -/
 def oneillANormSq (x : M) : ℝ :=
   ∑ i, ∑ j, ‖h.oneillA x (h.horizontalLift x (stdOrthonormalBasis ℝ (TangentSpace J (f x)) i))
     (h.horizontalLift x (stdOrthonormalBasis ℝ (TangentSpace J (f x)) j))‖ ^ 2
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- `|A|²` may be computed in the horizontal lifts of any orthonormal basis of `T_(f x) N`. -/
+/-- $`|A|^2` may be computed in the horizontal lifts of any orthonormal basis of $`T_{f x} N`. -/
 theorem oneillANormSq_eq_sum (x : M) (b : OrthonormalBasis ι ℝ (TangentSpace J (f x))) :
     h.oneillANormSq x =
       ∑ i, ∑ j, ‖h.oneillA x (h.horizontalLift x (b i)) (h.horizontalLift x (b j))‖ ^ 2 := by
@@ -103,12 +110,13 @@ theorem oneillANormSq_eq_sum (x : M) (b : OrthonormalBasis ι ℝ (TangentSpace 
         (h.horizontalLift x).toLinearMap) (stdOrthonormalBasis ℝ (TangentSpace J (f x))) b
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- `|A|²` is nonnegative. -/
+/-- $`|A|^2` is nonnegative. -/
 theorem oneillANormSq_nonneg (x : M) : 0 ≤ h.oneillANormSq x := by
   unfold oneillANormSq
   positivity
 
-/-- `|A|²` vanishes at `x` exactly when O'Neill's horizontal tensor vanishes at `x`. -/
+/-- $`|A|^2` vanishes at {lean}`x` exactly when O'Neill's horizontal tensor vanishes at {lean}`x`.
+-/
 @[simp]
 theorem oneillANormSq_eq_zero_iff (x : M) :
     h.oneillANormSq x = 0 ↔ h.oneillA x = 0 := by
@@ -124,7 +132,7 @@ theorem oneillANormSq_eq_zero_iff (x : M) :
     (B := (h.oneillA x).toLinearMap₁₂.compl₁₂ (h.horizontalLift x).toLinearMap
       (h.horizontalLift x).toLinearMap) (B' := 0) (by simpa using hij)) u v
 
-/-- `|A|²` is bounded on every compact set. -/
+/-- $`|A|^2` is bounded on every compact set. -/
 theorem exists_oneillANormSq_le_of_isCompact {K : Set M} (hK : IsCompact K) :
     ∃ C : ℝ, ∀ x ∈ K, h.oneillANormSq x ≤ C := by
   obtain ⟨C, -, hC⟩ := h.exists_norm_oneillA_le_of_isCompact hK
@@ -147,7 +155,7 @@ theorem exists_oneillANormSq_le_of_isCompact {K : Set M} (hK : IsCompact K) :
 variable {x : M}
 
 /-- In an adapted orthonormal basis, the mixed squared norms of O'Neill's horizontal tensor add up
-to `|A|²`: `∑ i a, ‖A_(X_i) V_a‖² = ∑ i j, ‖A_(X_i) X_j‖²`. -/
+to $`|A|^2`: $`\sum_{i,a} \|A_{X_i} V_a\|^2 = \sum_{i,j} \|A_{X_i} X_j\|^2`. -/
 theorem sum_sum_norm_oneillA_horizontalLift_vertical
     (b : OrthonormalBasis ι ℝ (TangentSpace J (f x)))
     (c : OrthonormalBasis κ ℝ (mfderiv I J f x).ker) :
@@ -170,11 +178,11 @@ theorem sum_sum_norm_oneillA_horizontalLift_vertical
         exact c.sum_sq_inner_right
           ⟨_, h.oneillA_apply_mem_ker X (h.horizontalLift_mem_orthogonal_ker x (b j))⟩
 
-/-- `2 |A|²` is the Hilbert–Schmidt energy `∑ i j, ‖A_(e_i) e_j‖²` of `A` on `T_x M`, computed in
-any orthonormal basis `e_i` of the whole tangent space. In a basis adapted to the splitting into
-horizontal and vertical spaces, the pairs with a vertical first entry contribute nothing, and the
-horizontal-vertical pairs contribute `|A|²` by
-`TauCeti.IsRiemannianSubmersion.sum_sum_norm_oneillA_horizontalLift_vertical`. -/
+/-- $`2 |A|^2` is the Hilbert–Schmidt energy $`\sum_{i,j} \|A_{e_i} e_j\|^2` of $`A` on $`T_x M`,
+computed in any orthonormal basis $`e_i` of the whole tangent space. In a basis adapted to the
+splitting into horizontal and vertical spaces, the pairs with a vertical first entry contribute
+nothing, and the horizontal-vertical pairs contribute $`|A|^2` by
+{name}`TauCeti.IsRiemannianSubmersion.sum_sum_norm_oneillA_horizontalLift_vertical`. -/
 theorem two_mul_oneillANormSq_eq_bilinearHilbertSchmidtEnergy (x : M) :
     2 * h.oneillANormSq x = (h.oneillA x).bilinearHilbertSchmidtEnergy := by
   let b := stdOrthonormalBasis ℝ (TangentSpace J (f x))
@@ -188,9 +196,10 @@ theorem two_mul_oneillANormSq_eq_bilinearHilbertSchmidtEnergy (x : M) :
     zero_pow, Finset.sum_const_zero, add_zero, Finset.sum_add_distrib,
     h.sum_sum_norm_oneillA_horizontalLift_vertical b c, ← h.oneillANormSq_eq_sum x b, two_mul]
 
-/-- The bilinear form `(u, u') ↦ ⟪A_u, A_(u')⟫_HS` on `T_x M`: the Hilbert–Schmidt inner product
-of `A_u` and `A_(u')`, the metric trace of `(w, w') ↦ ⟪A_u w, A_(u') w'⟫`. Its metric trace is
-`2 |A|²` (`TauCeti.IsRiemannianSubmersion.metricTrace_oneillAInnerForm`). -/
+/-- The bilinear form $`(u, u') \mapsto \langle A_u, A_{u'} \rangle_{\mathrm{HS}}` on $`T_x M`: the
+Hilbert–Schmidt inner product of $`A_u` and $`A_{u'}`, the metric trace of
+$`(w, w') \mapsto \langle A_u w, A_{u'} w' \rangle`. Its metric trace is $`2 |A|^2`
+({forward}`TauCeti.IsRiemannianSubmersion.metricTrace_oneillAInnerForm`). -/
 def oneillAInnerForm (x : M) : BilinForm ℝ (TangentSpace I x) :=
   LinearMap.mk₂ ℝ (fun u u' ↦ (h.oneillA x u).hilbertSchmidtInner (h.oneillA x u'))
     (fun u₁ u₂ u' ↦ by rw [map_add, ContinuousLinearMap.hilbertSchmidtInner_add_left])
@@ -200,43 +209,44 @@ def oneillAInnerForm (x : M) : BilinForm ℝ (TangentSpace I x) :=
       rw [map_smul, ContinuousLinearMap.hilbertSchmidtInner_smul_right, smul_eq_mul])
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- The defining formula for `oneillAInnerForm`. -/
+/-- The defining formula for {name}`oneillAInnerForm`. -/
 @[simp]
 theorem oneillAInnerForm_apply (u u' : TangentSpace I x) :
     h.oneillAInnerForm x u u' = (h.oneillA x u).hilbertSchmidtInner (h.oneillA x u') :=
   (rfl)
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- `oneillAInnerForm` is symmetric. -/
+/-- {name}`oneillAInnerForm` is symmetric. -/
 theorem oneillAInnerForm_comm (u u' : TangentSpace I x) :
     h.oneillAInnerForm x u u' = h.oneillAInnerForm x u' u := by
   simp only [oneillAInnerForm_apply, ContinuousLinearMap.hilbertSchmidtInner_comm]
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- `oneillAInnerForm` is nonnegative on the diagonal. -/
+/-- {name}`oneillAInnerForm` is nonnegative on the diagonal. -/
 theorem oneillAInnerForm_self_nonneg (u : TangentSpace I x) : 0 ≤ h.oneillAInnerForm x u u :=
   (h.oneillA x u).hilbertSchmidtInner_self_nonneg
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- `oneillAInnerForm` vanishes on the diagonal at `u` exactly when `A_u = 0`. -/
+/-- {name}`oneillAInnerForm` vanishes on the diagonal at {lean}`u` exactly when $`A_u = 0`. -/
 theorem oneillAInnerForm_self_eq_zero_iff (u : TangentSpace I x) :
     h.oneillAInnerForm x u u = 0 ↔ h.oneillA x u = 0 :=
   (h.oneillA x u).hilbertSchmidtInner_self_eq_zero_iff
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- `oneillAInnerForm` is positive semidefinite. -/
+/-- {name}`oneillAInnerForm` is positive semidefinite. -/
 theorem isPosSemidef_oneillAInnerForm (x : M) : (h.oneillAInnerForm x).IsPosSemidef where
   isSymm := ⟨h.oneillAInnerForm_comm⟩
   isNonneg := ⟨h.oneillAInnerForm_self_nonneg⟩
 
 omit [IsManifold J ∞ N] [IsContMDiffRiemannianBundle J ∞ F fun y : N ↦ TangentSpace J y] in
-/-- In an orthonormal basis `e_j` of `T_x M`, `oneillAInnerForm` is `∑ j, ⟪A_u e_j, A_(u') e_j⟫`. -/
+/-- In an orthonormal basis $`e_j` of $`T_x M`, {name}`oneillAInnerForm` is
+$`\sum_j \langle A_u e_j, A_{u'} e_j \rangle`. -/
 theorem oneillAInnerForm_eq_sum (e : OrthonormalBasis ι ℝ (TangentSpace I x))
     (u u' : TangentSpace I x) :
     h.oneillAInnerForm x u u' = ∑ j, ⟪h.oneillA x u (e j), h.oneillA x u' (e j)⟫_ℝ := by
   rw [oneillAInnerForm_apply, ContinuousLinearMap.hilbertSchmidtInner_eq_sum _ _ e]
 
-/-- The metric trace of `oneillAInnerForm` is `2 |A|²`. -/
+/-- The metric trace of {name}`oneillAInnerForm` is $`2 |A|^2`. -/
 theorem metricTrace_oneillAInnerForm (x : M) :
     LinearMap.BilinMap.metricTrace (h.oneillAInnerForm x) = 2 * h.oneillANormSq x := by
   let e := stdOrthonormalBasis ℝ (TangentSpace I x)
@@ -245,8 +255,9 @@ theorem metricTrace_oneillAInnerForm (x : M) :
     ContinuousLinearMap.bilinearHilbertSchmidtEnergy_eq_sum e e]
   simp only [h.oneillAInnerForm_eq_sum e, real_inner_self_eq_norm_sq]
 
-/-- In the chart-local frame `e_i` at `a`, `|A|²` is half the contraction
-`gⁱʲ ⟪A_(e_i), A_(e_j)⟫_HS` against the inverse Gram matrix of the frame. -/
+/-- In the chart-local frame $`e_i` at {lean}`a`, $`|A|^2` is half the contraction
+$`g^{ij} \langle A_{e_i}, A_{e_j} \rangle_{\mathrm{HS}}` against the inverse Gram matrix of the
+frame. -/
 private theorem oneillANormSq_eq_sum_chartInvGramMatrix (a : M) (hx : x ∈ (chartAt H a).source) :
     h.oneillANormSq x = (∑ i, ∑ j, chartInvGramMatrix (I := I) a x i j *
       (h.oneillA x (chartLocalFrame (I := I) a i x)).hilbertSchmidtInner
@@ -257,7 +268,7 @@ private theorem oneillANormSq_eq_sum_chartInvGramMatrix (a : M) (hx : x ∈ (cha
 
 variable [T2Space M]
 
-/-- **`|A|²` is smooth.** -/
+/-- *$`|A|^2` is smooth.* -/
 theorem contMDiff_oneillANormSq : ContMDiff I 𝓘(ℝ) ∞ h.oneillANormSq := by
   let : IsManifold I (∞ + 1) M := by simpa using (inferInstance : IsManifold I ∞ M)
   intro a
@@ -274,7 +285,7 @@ theorem contMDiff_oneillANormSq : ContMDiff I 𝓘(ℝ) ∞ h.oneillANormSq := b
   filter_upwards [(chartAt H a).open_source.mem_nhds (mem_chart_source H a)] with x hx
   exact h.oneillANormSq_eq_sum_chartInvGramMatrix a hx
 
-/-- `|A|²` is continuous. -/
+/-- $`|A|^2` is continuous. -/
 theorem continuous_oneillANormSq : Continuous h.oneillANormSq :=
   h.contMDiff_oneillANormSq.continuous
 

@@ -10,13 +10,15 @@ public import TauCeti.Geometry.Manifold.Riemannian.ArcLength
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Curve speed, length and energy in a chosen metric
 
-The tautological map to `WithMetric g` transports a curve to the copy carrying `g`.
-Its native speed, real path length and energy are computed directly from `g.inner`
-and the original curve velocity. The speed and energy identities also cover the
-totalized zero velocity of a nondifferentiable curve.
+The tautological map to $`\operatorname{WithMetric}(g)` transports a curve to the copy carrying
+$`g`. Its native speed, real path length and energy are computed directly from
+{name}`Bundle.RiemannianMetric.inner` of $`g` and the original curve velocity. The speed and energy
+identities also cover the totalized zero velocity of a nondifferentiable curve.
 
 ## References
 
@@ -36,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {γ : ℝ → M}
 
-/-- The speed of a curve in the copy carrying `g₀` is the square root of its squared norm
-computed with `g₀`. No differentiability assumption on the curve is required. -/
+/-- The speed of a curve in the copy carrying {lean}`g₀` is the square root of its squared norm
+computed with {lean}`g₀`. No differentiability assumption on the curve is required. -/
 theorem norm_curveVelocity_toWithMetric
     (g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (u : ℝ) :
@@ -59,8 +61,8 @@ theorem norm_curveVelocity_toWithMetric
   simpa only [Function.comp_apply, TauCeti.WithMetric.ofWithMetric_toWithMetric] using
     congrArg Real.sqrt (congrArg₂ (fun v w ↦ g₀.inner (γ u) v w) hback hback)
 
-/-- The native length of a `C¹` curve in the copy carrying `g₀` is the integral of its speed
-computed with `g₀`, on a positively oriented interval. -/
+/-- The native length of a $`C^1` curve in the copy carrying {lean}`g₀` is the integral of its speed
+computed with {lean}`g₀`, on a positively oriented interval. -/
 theorem toReal_pathELength_toWithMetric_eq_integral
     (g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {a b : ℝ} (hab : a ≤ b) (hγ : ∀ u ∈ Icc a b, ContMDiffAt 𝓘(ℝ, ℝ) I 1 γ u) :
@@ -80,8 +82,8 @@ theorem toReal_pathELength_toWithMetric_eq_integral
   rw [curveVelocityWithin_of_mem_nhds (hOo.mem_nhds (hγ u hu'))]
   exact norm_curveVelocity_toWithMetric g₀ u
 
-/-- The native energy of a curve in the copy carrying `g₀` is half the integral of its
-squared speed computed with `g₀`. Both interval orientations and zero velocities are allowed. -/
+/-- The native energy of a curve in the copy carrying {lean}`g₀` is half the integral of its squared
+speed computed with {lean}`g₀`. Both interval orientations and zero velocities are allowed. -/
 theorem energy_toWithMetric_eq_integral
     (g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     (a b : ℝ) :

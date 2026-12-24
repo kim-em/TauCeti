@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
 public import TauCeti.Geometry.Manifold.SmoothApprox.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative approximation of continuous map families
 
@@ -19,9 +21,10 @@ near which the original family is already jointly differentiable.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* The loop-family formalizations in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* The loop-family formalizations in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -46,9 +49,9 @@ variable {E H M F G N V B P : Type*}
   [TopologicalSpace P] [ChartedSpace B P] [IsManifold K ∞ P] [T2Space P] [CompactSpace P]
 
 /-- A family of continuous maps on a compact source manifold has a weak Whitney-continuous
-family of `C^n` representatives, given by a jointly `C^n` map. The approximation is through a
+family of $`C^n` representatives, given by a jointly $`C^n` map. The approximation is through a
 compact-open homotopy relative to a closed set of parameters near which the initial family is
-jointly `C^n`. The homotopy stays within the indicated neighbourhood of the target diagonal. -/
+jointly $`C^n`. The homotopy stays within the indicated neighbourhood of the target diagonal. -/
 theorem exists_manifoldWeakWhitneyCurry_homotopyRel (n : ℕ∞) (f : C(P, C(M, N)))
     {S U : Set P} (hS : IsClosed S) (hU : U ∈ 𝓝ˢ S)
     (hf : ContMDiffOn (K.prod I) J n (fun p : P × M ↦ f p.1 p.2) (U ×ˢ univ))

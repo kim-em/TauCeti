@@ -15,6 +15,9 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume forms
@@ -23,28 +26,29 @@ An orientation and a Riemannian metric determine a top-degree alternating form o
 space.  This file packages Mathlib's oriented inner-product-space volume form fibrewise, giving the
 pointwise object for the manifold divergence and Stokes identities.
 
-The construction is total, as are the rough forms in the differential-form API.  Its defining
-characterization is that it evaluates to `1` on every positively oriented orthonormal basis, so any
-alternating top form bounded by `1` in absolute value on orthonormal frames is dominated pointwise
-by the Riemannian volume form (`TauCeti.abs_apply_le_abs_riemannianVolumeForm`,
-`TauCeti.abs_apply_le_riemannianVolumeForm`, `TauCeti.apply_le_riemannianVolumeForm`), the
-coefficient `c` of a top form `c vol` is bounded by its comass
-(`TauCeti.abs_le_norm_smul_riemannianVolumeForm`), and pulling back along a map whose
+The construction is total, as are the rough forms in the differential-form API. Its defining
+characterization is that it evaluates to $`1` on every positively oriented orthonormal basis, so any
+alternating top form bounded by $`1` in absolute value on orthonormal frames is dominated pointwise
+by the Riemannian volume form ({forward}`TauCeti.abs_apply_le_abs_riemannianVolumeForm`,
+{forward}`TauCeti.abs_apply_le_riemannianVolumeForm`,
+{forward}`TauCeti.apply_le_riemannianVolumeForm`), the coefficient $`c` of a top form
+$`c \operatorname{vol}` is bounded by its comass
+({forward}`TauCeti.abs_le_norm_smul_riemannianVolumeForm`), and pulling back along a map whose
 differential preserves orientations and inner products recovers the source volume form
-(`TauCeti.mpullback_riemannianVolumeForm_apply_of_isOrientationPreservingAt`,
-`TauCeti.mpullback_riemannianVolumeForm_of_isOrientationPreservingAt`).
+({forward}`TauCeti.mpullback_riemannianVolumeForm_apply_of_isOrientationPreservingAt`,
+{forward}`TauCeti.mpullback_riemannianVolumeForm_of_isOrientationPreservingAt`).
 
-For a `C^n` metric on a `C^(n+1)` manifold the volume form is a `C^n` form
-(`TauCeti.isSmoothForm_riemannianVolumeForm`): in the frame of a tangent trivialization its value
-is `±√(det g)`, the chart volume density `TauCeti.chartVolumeDensity`, with a sign that is
-locally constant because the orientation is. On the coordinate frame of a chart this is
-`TauCeti.exists_eventually_riemannianVolumeForm_chartLocalFrame_eq`; at every point of the chart
-source the sign is the chart sign of an orientation lift
-(`TauCeti.signBasis_mul_signAt_mul_riemannianVolumeForm_chartLocalFrame`).
+For a $`C^n` metric on a $`C^{n+1}` manifold the volume form is a $`C^n` form
+({forward}`TauCeti.isSmoothForm_riemannianVolumeForm`): in the frame of a tangent trivialization its
+value is $`\pm\sqrt{\det g}`, the chart volume density {name}`TauCeti.chartVolumeDensity`, with a
+sign that is locally constant because the orientation is. On the coordinate frame of a chart this is
+{forward}`TauCeti.exists_eventually_riemannianVolumeForm_chartLocalFrame_eq`; at every point of the
+chart source the sign is the chart sign of an orientation lift
+({forward}`TauCeti.signBasis_mul_signAt_mul_riemannianVolumeForm_chartLocalFrame`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Proposition 15.29.  The normalization on positively oriented orthonormal bases is the
   characterization stated in that proposition.
 -/
@@ -99,8 +103,8 @@ theorem riemannianVolumeForm_neg (o : Manifold.Orientation I M (Fin m)) :
   simp [riemannianVolumeForm_apply, _root_.Orientation.volumeForm_neg_orientation]
 
 open scoped Classical in
-/-- The volume form on a tangent basis `b` is `±√(det G)` for the Gram matrix `G` of `b`, with
-sign `+` exactly when `b` is positively oriented. -/
+/-- The volume form on a tangent basis {lean}`b` is $`\pm\sqrt{\det G}` for the Gram matrix $`G` of
+{lean}`b`, with sign $`+` exactly when {lean}`b` is positively oriented. -/
 theorem riemannianVolumeForm_apply_basis (o : Manifold.Orientation I M (Fin m)) (x : M)
     (b : Module.Basis (Fin m) ℝ (TangentSpace I x)) :
     riemannianVolumeForm o x b =
@@ -112,7 +116,7 @@ theorem riemannianVolumeForm_apply_basis (o : Manifold.Orientation I M (Fin m)) 
   · exact (o.orientationAt x).volumeForm_apply_eq_sqrt_det_gram b hb
   · exact (o.orientationAt x).volumeForm_apply_eq_neg_sqrt_det_gram b hb
 
-/-- The volume form takes value `1` on a positively oriented orthonormal tangent basis. -/
+/-- The volume form takes value $`1` on a positively oriented orthonormal tangent basis. -/
 theorem riemannianVolumeForm_apply_orthonormal
     (o : Manifold.Orientation I M (Fin m)) (x : M)
     (b : OrthonormalBasis (Fin m) ℝ (TangentSpace I x))
@@ -122,8 +126,8 @@ theorem riemannianVolumeForm_apply_orthonormal
   rw [riemannianVolumeForm_def]
   exact Orientation.volumeFormL_apply_orthonormal _ b hb
 
-/-- The Riemannian volume form takes value `1` on a positively oriented tangent `Module.Basis`
-whose vectors are orthonormal. -/
+/-- The Riemannian volume form takes value $`1` on a positively oriented tangent
+{name}`Module.Basis` whose vectors are orthonormal. -/
 theorem riemannianVolumeForm_apply_of_orthonormal
     (o : Manifold.Orientation I M (Fin m)) (x : M)
     (b : Module.Basis (Fin m) ℝ (TangentSpace I x))
@@ -144,8 +148,8 @@ theorem abs_riemannianVolumeForm_apply_orthonormal
   rw [Orientation.volumeFormL_apply]
   exact (Manifold.Orientation.orientationAt o x).abs_volumeForm_apply_of_orthonormal b
 
-/-- The coefficient of a top form `c vol` on the Riemannian volume form is bounded by its comass:
-`|c| ≤ ‖c vol‖`. -/
+/-- The coefficient of a top form $`c \operatorname{vol}` on the Riemannian volume form is bounded
+by its comass: $`|c| \le \|c \operatorname{vol}\|`. -/
 theorem abs_le_norm_smul_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m)) (x : M)
     (c : ℝ) : |c| ≤ ‖c • riemannianVolumeForm o x‖ := by
   let := o.fact_finrank_tangentSpace x
@@ -200,8 +204,8 @@ theorem eq_riemannianVolumeForm_of_apply_orthonormal
   rw [riemannianVolumeForm_def]
   exact Orientation.eq_volumeFormL_of_apply_orthonormal _ ω b hb hω
 
-/-- A top form taking value `1` on a positively oriented tangent `Module.Basis` whose vectors are
-orthonormal is the Riemannian volume form. -/
+/-- A top form taking value $`1` on a positively oriented tangent {name}`Module.Basis` whose vectors
+are orthonormal is the Riemannian volume form. -/
 theorem eq_riemannianVolumeForm_of_apply_of_orthonormal
     (o : Manifold.Orientation I M (Fin m)) (x : M)
     (ω : TangentSpace I x [⋀^Fin m]→L[ℝ] ℝ)
@@ -212,9 +216,10 @@ theorem eq_riemannianVolumeForm_of_apply_of_orthonormal
   eq_riemannianVolumeForm_of_apply_orthonormal o x ω (b.toOrthonormalBasis horth)
     (by rwa [b.toBasis_toOrthonormalBasis]) (by rwa [b.coe_toOrthonormalBasis])
 
-/-- **Pointwise comass inequality** on arbitrary tangent `m`-tuples: in every degree `m : ℕ`, if a
-continuous alternating form `ω` on `T_x M` has absolute value at most `1` on every orthonormal
-`m`-frame, then `|ω(v)| ≤ |dvol_g(v)|` for every `v : Fin m → T_x M`. -/
+/-- *Pointwise comass inequality* on arbitrary tangent {lean}`m`-tuples: in every degree
+$`m : \mathbb{N}`, if a continuous alternating form {lean}`ω` on $`T_x M` has absolute value at most
+$`1` on every orthonormal {lean}`m`-frame, then $`|\omega(v)| \le |\operatorname{dvol}_g(v)|` for
+every $`v : \operatorname{Fin}(m) \to T_x M`. -/
 theorem abs_apply_le_abs_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin m)) (x : M)
     (ω : TangentSpace I x [⋀^Fin m]→L[ℝ] ℝ)
@@ -245,9 +250,10 @@ theorem riemannianVolumeForm_apply_pos
   rw [riemannianVolumeForm_apply]
   exact _root_.Orientation.volumeForm_apply_pos_iff.2 hc
 
-/-- **Pointwise comass inequality** on positively oriented tangent bases: in every degree `m : ℕ`,
-if `|ω(v)| ≤ 1` on every orthonormal `m`-frame `v` of `T_x M`, then `|ω(c)| ≤ dvol_g(c)` on every
-positively oriented basis `c` of `T_x M`. -/
+/-- *Pointwise comass inequality* on positively oriented tangent bases: in every degree
+$`m : \mathbb{N}`, if $`|\omega(v)| \le 1` on every orthonormal {lean}`m`-frame $`v` of $`T_x M`,
+then $`|\omega(c)| \le \operatorname{dvol}_g(c)` on every positively oriented basis {lean}`c` of
+$`T_x M`. -/
 theorem abs_apply_le_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin m)) (x : M)
     (ω : TangentSpace I x [⋀^Fin m]→L[ℝ] ℝ)
@@ -259,8 +265,9 @@ theorem abs_apply_le_riemannianVolumeForm
     (abs_of_pos (riemannianVolumeForm_apply_pos o x c hc))
 
 /-- Signed pointwise comass inequality on positively oriented tangent bases: in every degree
-`m : ℕ`, if `|ω(v)| ≤ 1` on every orthonormal `m`-frame `v` of `T_x M`, then `ω(c) ≤ dvol_g(c)` on
-every positively oriented basis `c` of `T_x M`. -/
+$`m : \mathbb{N}`, if $`|\omega(v)| \le 1` on every orthonormal {lean}`m`-frame $`v` of $`T_x M`,
+then $`\omega(c) \le \operatorname{dvol}_g(c)` on every positively oriented basis {lean}`c` of
+$`T_x M`. -/
 theorem apply_le_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin m)) (x : M)
     (ω : TangentSpace I x [⋀^Fin m]→L[ℝ] ℝ)
@@ -270,8 +277,8 @@ theorem apply_le_riemannianVolumeForm
     ω c ≤ riemannianVolumeForm o x c :=
   (le_abs_self _).trans (abs_apply_le_riemannianVolumeForm o x ω hω c hc)
 
-/-- At every point of an oriented Riemannian manifold with nonempty orientation index `ι`, there
-exists a positively oriented tangent `Module.Basis` whose vectors are orthonormal. -/
+/-- At every point of an oriented Riemannian manifold with nonempty orientation index {lean}`ι`,
+there exists a positively oriented tangent {name}`Module.Basis` whose vectors are orthonormal. -/
 theorem Manifold.Orientation.exists_basis_orientationAt_eq_and_orthonormal
     {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]
     (o : Manifold.Orientation I M ι) (x : M) :
@@ -288,8 +295,8 @@ theorem Manifold.Orientation.exists_basis_orientationAt_eq_and_orthonormal
   exact b.orthonormal
 
 open scoped Classical in
-/-- In dimension zero, the Riemannian volume form evaluates to `1` or `-1` according to whether the
-tangent orientation is `positiveOrientation` or its opposite. -/
+/-- In dimension zero, the Riemannian volume form evaluates to $`1` or $`-1` according to whether
+the tangent orientation is {name}`positiveOrientation` or its opposite. -/
 theorem riemannianVolumeForm_zeroDim_apply (o : Manifold.Orientation I M (Fin 0)) (x : M)
     (v : Fin 0 → TangentSpace I x) :
     riemannianVolumeForm o x v =
@@ -302,8 +309,9 @@ theorem riemannianVolumeForm_zeroDim_apply (o : Manifold.Orientation I M (Fin 0)
         positiveOrientation := (Module.Ray.ne_neg_self _).symm
     simp [h, hne]
 
-/-- In dimension zero, the Riemannian volume form at `x` evaluates to `Orientation.signBasis` of the
-tangent orientation relative to any `Fin 0` basis of the model space. -/
+/-- In dimension zero, the Riemannian volume form at {lean}`x` evaluates to
+{name}`Orientation.signBasis` of the tangent orientation relative to any {lean}`Fin 0` basis of the
+model space. -/
 theorem riemannianVolumeForm_zeroDim_apply_eq_signBasis (o : Manifold.Orientation I M (Fin 0))
     (b : Module.Basis (Fin 0) ℝ E) (x : M) (v : Fin 0 → TangentSpace I x) :
     riemannianVolumeForm o x v = (Orientation.signBasis (o.orientationAt x) b : ℝ) := by
@@ -370,10 +378,11 @@ open Filter Module
 open scoped Topology
 
 open scoped Classical in
-/-- The volume of the frame of a tangent trivialization: at a point `y` of the base set of the
-trivialization `e` at `x`, the volume form on the basis `e.basisAt b` of the tangent space, for `b`
-a reindexing of the standard basis of the model space, is `±√(det G)`, the chart volume density
-up to sign, with sign `+` exactly when the frame is positively oriented. -/
+/-- The volume of the frame of a tangent trivialization: at a point {lean}`y` of the base set of the
+trivialization $`e` at {lean}`x`, the volume form on the basis $`\operatorname{basisAt}_e(b)` of the
+tangent space, for $`b` a reindexing of the standard basis of the model space, is
+$`\pm\sqrt{\det G}`, the chart volume density up to sign, with sign $`+` exactly when the frame is
+positively oriented. -/
 private theorem riemannianVolumeForm_basisAt (o : Manifold.Orientation I M (Fin m))
     (σ : Fin (finrank ℝ E) ≃ Fin m) {x y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
@@ -395,9 +404,9 @@ private theorem riemannianVolumeForm_basisAt (o : Manifold.Orientation I M (Fin 
   rw [riemannianVolumeForm_apply_basis, chartVolumeDensity_def, ← hdet]
   exact if_congr hor rfl rfl
 
-/-- **The volume form in a coordinate frame.** Near `x`, the volume form evaluated on the
-coordinate frame of the chart at `x`, reindexed along `σ`, is `±√(det g)`: the chart volume
-density times a sign that does not depend on the point. -/
+/-- *The volume form in a coordinate frame.* Near {lean}`x`, the volume form evaluated on the
+coordinate frame of the chart at {lean}`x`, reindexed along {lean}`σ`, is $`\pm\sqrt{\det g}`: the
+chart volume density times a sign that does not depend on the point. -/
 theorem exists_eventually_riemannianVolumeForm_chartLocalFrame_eq
     (o : Manifold.Orientation I M (Fin m)) (σ : Fin (finrank ℝ E) ≃ Fin m) (x : M) :
     ∃ c : ℝ, (c = 1 ∨ c = -1) ∧ ∀ᶠ y in 𝓝 x,
@@ -421,9 +430,10 @@ theorem exists_eventually_riemannianVolumeForm_chartLocalFrame_eq
     filter_upwards [hconst, e.open_baseSet.mem_nhds hx] with y hy hyb
     rw [hframe y hyb, riemannianVolumeForm_basisAt o σ hyb, hy hyb, ite_eq_right hP, neg_one_mul]
 
-/-- **The volume of a coordinate frame.** At every point `y` of the chart source at `x`, the
-volume form evaluated on the coordinate frame of the chart at `x`, reindexed along `σ`, has
-absolute value `√(det g)`, the chart volume density, whatever the orientation of the frame. -/
+/-- *The volume of a coordinate frame.* At every point {lean}`y` of the chart source at {lean}`x`,
+the volume form evaluated on the coordinate frame of the chart at {lean}`x`, reindexed along
+{lean}`σ`, has absolute value $`\sqrt{\det g}`, the chart volume density, whatever the orientation
+of the frame. -/
 theorem abs_riemannianVolumeForm_chartLocalFrame (o : Manifold.Orientation I M (Fin m))
     (σ : Fin (finrank ℝ E) ≃ Fin m) {x y : M} (hy : y ∈ (chartAt H x).source) :
     |riemannianVolumeForm o y (fun i ↦ Riemannian.Tensor.chartLocalFrame (I := I) x (σ.symm i) y)| =
@@ -438,11 +448,12 @@ theorem abs_riemannianVolumeForm_chartLocalFrame (o : Manifold.Orientation I M (
   · exact abs_of_nonneg (chartVolumeDensity_nonneg x y)
   · rw [abs_neg, abs_of_nonneg (chartVolumeDensity_nonneg x y)]
 
-/-- **The signed volume of a coordinate frame.** At every point `y` of the chart source at `x`,
-the volume form of the orientation of a lift `l`, evaluated on the coordinate frame of the chart at
-`x` reindexed along `σ`, times the sign of the reindexed standard model basis against the model
-orientation and the chart sign of `l` at `y`, is `√(det g)`, the chart volume density. This holds
-in every dimension, including dimension `0`. -/
+/-- *The signed volume of a coordinate frame.* At every point {lean}`y` of the chart source at
+{lean}`x`, the volume form of the orientation of a lift {lean}`l`, evaluated on the coordinate frame
+of the chart at {lean}`x` reindexed along {lean}`σ`, times the sign of the reindexed standard model
+basis against the model orientation and the chart sign of {lean}`l` at {lean}`y`, is
+$`\sqrt{\det g}`, the chart volume density. This holds in every dimension, including dimension $`0`.
+-/
 theorem signBasis_mul_signAt_mul_riemannianVolumeForm_chartLocalFrame
     (l : Manifold.OrientationLift I M (Fin m)) (σ : Fin (finrank ℝ E) ≃ Fin m) {x y : M}
     (hy : y ∈ (chartAt H x).source) :
@@ -476,8 +487,8 @@ theorem signBasis_mul_signAt_mul_riemannianVolumeForm_chartLocalFrame
 variable {n : WithTop ℕ∞} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The Riemannian volume form is smooth**: for a `C^n` metric on a `C^(n+1)` manifold, the
-volume form of an orientation is a `C^n` top form. -/
+/-- *The Riemannian volume form is smooth*: for a $`C^n` metric on a $`C^{n+1}` manifold, the
+volume form of an orientation is a $`C^n` top form. -/
 theorem isSmoothForm_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m)) :
     IsSmoothForm I n (riemannianVolumeForm o) := by
   classical

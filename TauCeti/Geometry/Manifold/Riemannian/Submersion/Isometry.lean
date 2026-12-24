@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Local
 
+set_option doc.verso true
+
 /-!
 # Isometry transport of Riemannian submersion splittings
 
@@ -27,7 +29,7 @@ injectivity or surjectivity of the isometries is needed.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, §1.
 -/
 
@@ -71,8 +73,8 @@ variable
 include h' hφ hψ
 
 omit [FiniteDimensional ℝ F] in
-/-- Local isometries intertwining two submersions near `x` transport the vertical projection
-at `x`. No submersion hypothesis on either diagonal composite is needed. -/
+/-- Local isometries intertwining two submersions near {lean}`x` transport the vertical projection
+at {lean}`x`. No submersion hypothesis on either diagonal composite is needed. -/
 theorem mfderiv_starProjection_ker_of_eventuallyEq {x : P}
     (hcomm : f ∘ φ =ᶠ[𝓝 x] ψ ∘ f') (v : TangentSpace K x) :
     mfderiv K I φ x ((mfderiv K L f' x).ker.starProjection v) =
@@ -101,8 +103,8 @@ theorem mfderiv_starProjection_ker_of_eventuallyEq {x : P}
     (Submodule.starProjection_map_apply e (mfderiv K L f' x).ker (e v)).symm
 
 omit [FiniteDimensional ℝ F] in
-/-- Local isometries intertwining two submersions near `x` transport the horizontal projection
-at `x`. No submersion hypothesis on either diagonal composite is needed. -/
+/-- Local isometries intertwining two submersions near {lean}`x` transport the horizontal projection
+at {lean}`x`. No submersion hypothesis on either diagonal composite is needed. -/
 theorem mfderiv_starProjection_orthogonal_ker_of_eventuallyEq {x : P}
     (hcomm : f ∘ φ =ᶠ[𝓝 x] ψ ∘ f') (v : TangentSpace K x) :
     mfderiv K I φ x ((mfderiv K L f' x).kerᗮ.starProjection v) =

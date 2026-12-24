@@ -10,12 +10,14 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
+set_option doc.verso true
+
 /-!
 # Parametrized surfaces of revolution
 
-Rotating a plane profile `(f(v), g(v))` about the vertical axis gives the parametrization
-`(u, v) ↦ (f(v) cos u, f(v) sin u, g(v))`. Its first fundamental form is diagonal, with
-coefficients `f(v)²` and `f'(v)² + g'(v)²`. The differential is injective wherever the radius
+Rotating a plane profile $`(f(v), g(v))` about the vertical axis gives the parametrization
+$`(u, v) \mapsto (f(v) \cos u, f(v) \sin u, g(v))`. Its first fundamental form is diagonal, with
+coefficients $`f(v)^2` and $`f'(v)^2 + g'(v)^2`. The differential is injective wherever the radius
 is nonzero and the profile velocity is nonzero. All differential statements are local in
 the profile parameter; neither completeness nor an invertible height function is assumed.
 
@@ -24,7 +26,7 @@ Ported from Yangyang Li's formalization in
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_,
   [electronic edition](https://academicweb.nd.edu/~lnicolae/Lectures.pdf),
   Example 5.1.16 and Theorem 5.1.17, pp. 211–212.
 -/
@@ -38,7 +40,7 @@ namespace TauCeti.SurfaceOfRevolution
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-/-- The surface obtained by revolving the profile `(f, g)` about the third coordinate axis. -/
+/-- The surface obtained by revolving the profile $`(f, g)` about the third coordinate axis. -/
 def parametrization (f g : ℝ → ℝ) (p : ℝ × ℝ) : E₃ :=
   (f p.2 * Real.cos p.1) • EuclideanSpace.basisFun (Fin 3) ℝ 0 +
     (f p.2 * Real.sin p.1) • EuclideanSpace.basisFun (Fin 3) ℝ 1 +
@@ -193,7 +195,7 @@ theorem inner_fderiv_parametrization {f g : ℝ → ℝ} {p : ℝ × ℝ}
     (f p.2 ^ 2 * w.1 * z.1 + deriv f p.2 ^ 2 * w.2 * z.2) *
       Real.sin_sq_add_cos_sq p.1
 
-/-- The parametrization is `C^n` whenever both generating functions are `C^n`. -/
+/-- The parametrization is $`C^n` whenever both generating functions are $`C^n`. -/
 theorem contDiff_parametrization {f g : ℝ → ℝ} {n : ℕ∞ω}
     (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g) :
     ContDiff ℝ n (parametrization f g) := by

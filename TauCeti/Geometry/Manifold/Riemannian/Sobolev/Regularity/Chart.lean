@@ -17,65 +17,78 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.ChartCutoff
 import TauCeti.Geometry.Manifold.Riemannian.Gradient.Coordinates
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local coordinate divergence-form representation of the Dirichlet form on `H¹(M)`
+# Local coordinate divergence-form representation of the Dirichlet form on $`H^1(M)`
 
-Let `M` be a closed smooth manifold equipped with a continuous Riemannian metric, its Riemannian
-volume `dV`, and the Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). Reading an element
-`w ∈ H¹(M)` in an extended chart around `p ∈ M` produces a Euclidean Sobolev function
-`T w ∈ W^{1,2}(Ω)` (`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`).
-This file packages the local coordinate bridge turning the Dirichlet form `D(w, ·)` and weak
-elliptic equations `Δ⁺w + V w = f` into uniformly elliptic divergence-form equations on open
-coordinate domains `Ω ⊂ ℝⁿ`.
+Let $`M` be a closed smooth manifold equipped with a continuous Riemannian metric, its Riemannian
+volume $`dV`, and the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). Reading an
+element $`w \in H^1(M)` in an extended chart around $`p \in M` produces a Euclidean Sobolev function
+$`T w \in W^{1,2}(\Omega)`
+({name}`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). This file packages
+the local coordinate bridge turning the Dirichlet form $`D(w, \cdot)` and weak elliptic equations
+$`\Delta^+w + V w = f` into uniformly elliptic divergence-form equations on open coordinate domains
+$`\Omega \subset \mathbb{R}^n`.
 
-In the basis-adapted coordinates `(Module.finBasis ℝ E).euclideanEquivL ∘ extChartAt I p`:
+In the basis-adapted coordinates
+$`\operatorname{euclideanEquivL}(\operatorname{finBasis}(\mathbb{R}, E)) \circ \operatorname{extChartAt}(I, p)`:
 
 * The Dirichlet form becomes the divergence-form energy form with principal coefficient matrix
-  `a(y) = √(det g(ψ(y))) g⁻¹(ψ(y))` (`TauCeti.Manifold.SobolevH1.chartMatrix`), where `g` is the
-  chart Gram matrix and `ψ` is the inverse chart (`TauCeti.Manifold.chartInvMap`).
-* On a closed coordinate ball inside the chart target, `a` is continuous and pointwise positive
+  $`a(y) = \sqrt{\det g(\psi(y))}\, g^{-1}(\psi(y))`
+  ({forward}`TauCeti.Manifold.SobolevH1.chartMatrix`), where $`g` is the chart Gram matrix and
+  $`\psi` is the inverse chart ({name}`TauCeti.Manifold.chartInvMap`).
+* On a closed coordinate ball inside the chart target, $`a` is continuous and pointwise positive
   definite, hence uniformly elliptic
-  (`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact_of_posDef`), and the chart volume density
-  `ρ` is bounded above and below by positive constants.
-* Test functions `φ ∈ 𝓓(Ω, ℝ)` transplant to smooth functions `Φ ∈ C^∞(M)` turning `D(w, Φ)` into
-  `PDE.energyFormH1 a 0 0 (T w) φ` and `∫_M f Φ dV` into `∫_Ω (chartWeighted p f) φ`.
-* Weak solutions `w ∈ H¹(M)` of `Δ⁺w + V w = f` with continuous `V` and `f ∈ L²(M)` solve the
-  corresponding Euclidean divergence-form equation against all of `H¹₀(Ω)`
-  (`TauCeti.Manifold.SobolevH1.IsChartPDEData.energyFormH1_eq_setIntegral_of_dirichletForm_add_eq`).
+  ({name}`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact_of_posDef`), and the chart volume
+  density $`\rho` is bounded above and below by positive constants.
+* Test functions $`\varphi \in \mathcal{D}(\Omega, \mathbb{R})` transplant to smooth functions
+  $`\Phi \in C^{\infty}(M)` turning $`D(w, \Phi)` into
+  $`\operatorname{energyFormH1}(a, 0, 0, T w, \varphi)` and $`\int_M f \Phi \, dV` into
+  $`\int_\Omega \operatorname{chartWeighted}(p, f)\, \varphi`.
+* Weak solutions $`w \in H^1(M)` of $`\Delta^+w + V w = f` with continuous $`V` and $`f \in L^2(M)`
+  solve the corresponding Euclidean divergence-form equation against all of $`H^1_0(\Omega)`
+  ({forward}`TauCeti.Manifold.SobolevH1.IsChartPDEData.energyFormH1_eq_setIntegral_of_dirichletForm_add_eq`).
 * When the metric is smooth, the coefficient matrix is smooth on the coordinate domain
-  (`TauCeti.Manifold.SobolevH1.contDiffOn_chartMatrix`).
+  ({forward}`TauCeti.Manifold.SobolevH1.contDiffOn_chartMatrix`).
 
-The imported module `TauCeti.Geometry.Manifold.ExtChartAt.EuclideanCoordinates` supplies
-`exists_testFunction_eq_chartInvMap`, which reads a smooth function with compact support in
-`chartSet p U` back as a test function on `U`.
-`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Chart.EuclideanCoordinates` supplies
+The imported module {module}`TauCeti.Geometry.Manifold.ExtChartAt.EuclideanCoordinates` supplies
+{name (full := TauCeti.Manifold.exists_testFunction_eq_chartInvMap)}`exists_testFunction_eq_chartInvMap`,
+which reads a smooth function with compact support in $`\operatorname{chartSet}(p, U)` back as a
+test function on $`U`.
+{module}`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Chart.EuclideanCoordinates` supplies
 smoothness of the chart density and weighted readings through
-`TauCeti.contDiffOn_chartVolumeDensity_chartInvMap` and `TauCeti.contDiffOn_chartWeighted`.
+{name}`TauCeti.contDiffOn_chartVolumeDensity_chartInvMap` and
+{name}`TauCeti.contDiffOn_chartWeighted`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.SobolevH1.chartMatrix`: the divergence-form principal coefficient matrix
-  `ρ(ψ y) • G⁻¹(ψ y)`.
-* `TauCeti.Manifold.SobolevH1.IsChartPDEData`: Prop-valued predicate asserting that `(Ω, T)` is a
-  local divergence-form PDE chart around `p ∈ M`.
+* {forward}`TauCeti.Manifold.SobolevH1.chartMatrix`: the divergence-form principal coefficient
+  matrix $`\rho(\psi y) \cdot G^{-1}(\psi y)`.
+* {forward}`TauCeti.Manifold.SobolevH1.IsChartPDEData`: Prop-valued predicate asserting that
+  $`(\Omega, T)` is a local divergence-form PDE chart around $`p \in M`.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_isChartPDEData`: every point `p ∈ M` admits a pair `(Ω, T)`
-  satisfying `IsChartPDEData`. For a fixed `p` and `Ω`,
-  `TauCeti.Manifold.SobolevH1.IsChartPDEData.unique` gives uniqueness of `T`.
-* `TauCeti.Manifold.SobolevH1.dirichletForm_eq_energyFormH1_of_eq`: equality between the manifold
-  Dirichlet form and the Euclidean divergence-form energy form on matching test functions.
-* `TauCeti.Manifold.SobolevH1.IsChartPDEData.energyFormH1_eq_setIntegral_of_dirichletForm_add_eq`:
-  a weak solution of `Δ⁺w + V w = f` solves the coordinate divergence-form equation against `H¹₀`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_isChartPDEData`: every point $`p \in M` admits a pair
+  $`(\Omega, T)` satisfying
+  {forward (full := TauCeti.Manifold.SobolevH1.IsChartPDEData)}`IsChartPDEData`. For a fixed $`p`
+  and $`\Omega`, {forward}`TauCeti.Manifold.SobolevH1.IsChartPDEData.unique` gives uniqueness of
+  $`T`.
+* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm_eq_energyFormH1_of_eq`: equality between the
+  manifold Dirichlet form and the Euclidean divergence-form energy form on matching test functions.
+* {forward}`TauCeti.Manifold.SobolevH1.IsChartPDEData.energyFormH1_eq_setIntegral_of_dirichletForm_add_eq`:
+  a weak solution of $`\Delta^+w + V w = f` solves the coordinate divergence-form equation against
+  $`H^1_0`.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §3.7.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., American Mathematical Society (2010),
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §3.7.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., American Mathematical Society (2010),
   §6.3.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Chapter 8.
 
 ## Attribution
@@ -106,13 +119,14 @@ section ChartFields
 
 variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The divergence-form principal matrix field `a(y) = ρ(ψ y) G⁻¹(ψ y)` in coordinates at `p`. -/
+/-- The divergence-form principal matrix field $`a(y) = \rho(\psi y) G^{-1}(\psi y)` in coordinates
+at {lean}`p`. -/
 def chartMatrix (p : M) (y : EuclideanSpace ℝ (Fin (finrank ℝ E))) :
     Matrix (Fin (finrank ℝ E)) (Fin (finrank ℝ E)) ℝ :=
   chartVolumeDensity (I := I) p (chartInvMap (I := I) p y) •
     chartInvGramMatrix (I := I) p (chartInvMap (I := I) p y)
 
-/-- Unfolding lemma for `chartMatrix`. -/
+/-- Unfolding lemma for {name}`chartMatrix`. -/
 @[simp]
 theorem chartMatrix_apply (p : M) (y : EuclideanSpace ℝ (Fin (finrank ℝ E))) :
     chartMatrix (I := I) p y =
@@ -127,7 +141,8 @@ section Coefficients
 variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The coefficient field `chartMatrix p` is continuous on any set mapped into the chart target. -/
+/-- The coefficient field {lean}`chartMatrix (I := I) p` is continuous on any set mapped into the
+chart target. -/
 theorem continuousOn_chartMatrix (p : M)
     {K : Set (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hKt : MapsTo (finBasis ℝ E).euclideanEquivL.symm K (extChartAt I p).target) :
@@ -142,8 +157,8 @@ theorem continuousOn_chartMatrix (p : M)
     (mapsTo_chartInvMap_baseSet p hKt)
 
 omit [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
-/-- The coefficient field `chartMatrix p` is positive definite at every point of the chart
-target. -/
+/-- The coefficient field {lean}`chartMatrix (I := I) p` is positive definite at every point of the
+chart target. -/
 theorem posDef_chartMatrix (p : M) {y : EuclideanSpace ℝ (Fin (finrank ℝ E))}
     (hy : (finBasis ℝ E).euclideanEquivL.symm y ∈ (extChartAt I p).target) :
     (chartMatrix (I := I) p y).PosDef := by
@@ -176,8 +191,8 @@ section SmoothCoefficients
 variable [IsManifold I ∞ M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- Smoothness of the coordinate coefficient matrix `chartMatrix p` when the Riemannian metric is
-smooth. -/
+/-- Smoothness of the coordinate coefficient matrix {lean}`chartMatrix (I := I) p` when the
+Riemannian metric is smooth. -/
 theorem contDiffOn_chartMatrix (p : M)
     {s : Set (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hs : MapsTo (finBasis ℝ E).euclideanEquivL.symm s (extChartAt I p).target)
@@ -199,8 +214,10 @@ variable [CompactSpace M] [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- Identity between `dirichletForm w (ofSmooth Φ)` and the Euclidean `energyFormH1` when `Φ` is a
-smooth function supported in `chartSet p Ω` that agrees with `φ ∈ 𝓓(Ω, ℝ)` in coordinates. -/
+/-- Identity between {lean}`dirichletForm w (ofSmooth Φ)` and the Euclidean
+{name (full := TauCeti.PDE.energyFormH1)}`energyFormH1` when {lean}`Φ` is a smooth function
+supported in $`\operatorname{chartSet}(p, \Omega)` that agrees with
+$`\varphi \in \mathcal{D}(\Omega, \mathbb{R})` in coordinates. -/
 theorem dirichletForm_eq_energyFormH1_of_eq [I.Boundaryless] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -248,8 +265,9 @@ theorem dirichletForm_eq_energyFormH1_of_eq [I.Boundaryless] (p : M)
     inner_mgradient_eq_matrixBilinearForm p (hΩt hy), hgradΦ]
   simp [chartMatrix, PDE.matrixBilinearForm_apply, smul_eq_mul]
 
-/-- Transplant a Euclidean test function `φ ∈ 𝓓(Ω, ℝ)` in basis-adapted coordinates to
-`Φ ∈ C^∞(M)`, transforming both `dirichletForm` and `L²(M)` pairings into coordinates. -/
+/-- Transplant a Euclidean test function $`\varphi \in \mathcal{D}(\Omega, \mathbb{R})` in
+basis-adapted coordinates to $`\Phi \in C^{\infty}(M)`, transforming both {name}`dirichletForm` and
+$`L^2(M)` pairings into coordinates. -/
 private theorem exists_contMDiff_of_testFunction [I.Boundaryless] [T2Space M] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -287,33 +305,36 @@ private theorem exists_contMDiff_of_testFunction [I.Boundaryless] [T2Space M] (p
   simpa only [Pi.mul_def, Function.comp_apply, hΦ_ψ y hy] using
     congrFun (chartWeighted_mul (I := I) p f (Φ : M → ℝ)) y
 
-/-- Predicate asserting that `(Ω, T)` is a local divergence-form PDE chart at `p ∈ M` identifying
-`dirichletForm` on `H¹(M)` with the Euclidean divergence-form energy form
-`energyFormH1 (chartMatrix p) 0 0` on the open coordinate domain `Ω`. -/
+/-- Predicate asserting that $`(\Omega, T)` is a local divergence-form PDE chart at $`p \in M`
+identifying {name}`dirichletForm` on $`H^1(M)` with the Euclidean divergence-form energy form
+$`\operatorname{energyFormH1}(\operatorname{chartMatrix}(p), 0, 0)` on the open coordinate domain
+{lean}`Ω`. -/
 structure IsChartPDEData (p : M) (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E))))
     (T : SobolevH1 I M →L[ℝ] W1p volume Ω 2) : Prop where
-  /-- The coordinate image of `p` lies in `Ω`. -/
+  /-- The coordinate image of {lean}`p` lies in {lean}`Ω`. -/
   mem_domain : (finBasis ℝ E).euclideanEquivL (extChartAt I p p) ∈ Ω
-  /-- `(finBasis ℝ E).euclideanEquivL.symm` maps `Ω` into the chart target at `p`. -/
+  /-- {lean}`(finBasis ℝ E).euclideanEquivL.symm` maps {lean}`Ω` into the chart target at {lean}`p`.
+-/
   mapsTo_target : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target
-  /-- The chart volume density is bounded below by a positive constant on `Ω`. -/
+  /-- The chart volume density is bounded below by a positive constant on {lean}`Ω`. -/
   exists_pos_le_density : ∃ m > 0,
     ∀ y ∈ Ω, m ≤ chartVolumeDensity (I := I) p (chartInvMap (I := I) p y)
-  /-- The chart volume density is bounded above in norm on `Ω`. -/
+  /-- The chart volume density is bounded above in norm on {lean}`Ω`. -/
   exists_norm_density_le : ∃ M,
     ∀ y ∈ Ω, ‖chartVolumeDensity (I := I) p (chartInvMap (I := I) p y)‖ ≤ M
-  /-- `chartMatrix p` is uniformly elliptic on `Ω`. -/
+  /-- {lean}`chartMatrix (I := I) p` is uniformly elliptic on {lean}`Ω`. -/
   exists_uniformlyEllipticOn : ∃ lam Lam,
     PDE.UniformlyEllipticOn (Ω : Set _) (chartMatrix (I := I) p) lam Lam
-  /-- The value of `T w` agrees almost everywhere with `toLp w ∘ chartInvMap p`. -/
+  /-- The value of {lean}`T w` agrees almost everywhere with
+  $`\operatorname{toLp}(w) \circ \operatorname{chartInvMap}(p)`. -/
   value_ae_eq : ∀ w : SobolevH1 I M,
     W1p.value (T w) =ᵐ[volume.restrict (Ω : Set _)]
       fun y ↦ toLp w (chartInvMap (I := I) p y)
-  /-- On smooth functions, the weak gradient of `T (ofSmooth u)` is the classical gradient. -/
+  /-- On smooth functions, the weak gradient of {lean}`T (ofSmooth u)` is the classical gradient. -/
   gradient_ofSmooth_ae_eq : ∀ u : C^∞⟮I, M; ℝ⟯,
     W1p.gradient (T (ofSmooth u)) =ᵐ[volume.restrict (Ω : Set _)]
       ∇ (fun y ↦ u (chartInvMap (I := I) p y))
-  /-- Test function transplantation from `𝓓(Ω, ℝ)` to `C^∞(M)`. -/
+  /-- Test function transplantation from $`\mathcal{D}(\Omega, \mathbb{R})` to $`C^{\infty}(M)`. -/
   exists_contMDiff_testFunction : ∀ φ : 𝓓(Ω, ℝ), ∃ Φ : C^∞⟮I, M; ℝ⟯,
     (∀ w : SobolevH1 I M, dirichletForm w (ofSmooth Φ) =
       PDE.energyFormH1 (chartMatrix (I := I) p) 0 0 (T w)
@@ -355,7 +376,7 @@ theorem IsChartPDEData.unique {p : M} {Ω : Opens (EuclideanSpace ℝ (Fin (finr
   ContinuousLinearMap.ext fun w ↦ W1p.ext_value (Lp.ext ((hT.value_ae_eq w).trans
     (hS.value_ae_eq w).symm))
 
-/-- Existence of a local divergence-form PDE chart `(Ω, T)` around any point `p ∈ M`. -/
+/-- Existence of a local divergence-form PDE chart $`(\Omega, T)` around any point $`p \in M`. -/
 theorem exists_isChartPDEData [I.Boundaryless] [T2Space M] (p : M) :
     ∃ (Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E))))
       (T : SobolevH1 I M →L[ℝ] W1p volume Ω 2),
@@ -402,8 +423,9 @@ theorem exists_isChartPDEData [I.Boundaryless] [T2Space M] (p : M) :
           (ae_restrict_of_ae_restrict_of_subset hΩΩ₀ (hT₀v w)), hTg,
       exists_contMDiff_of_testFunction p hΩt hcoeff ((W1p.restrictL hΩΩ₀).comp T₀) hTg⟩⟩
 
-/-- The coordinate reading `ρ (f ∘ ψ)` of a function `f ∈ Lʳ(M)` lies in `Lʳ` of the coordinate
-domain of the chart data `d`, since the chart density is bounded above and below there. -/
+/-- The coordinate reading $`\rho (f \circ \psi)` of a function $`f \in L^r(M)` lies in $`L^r` of
+the coordinate domain of the chart data {lean}`d`, since the chart density is bounded above and
+below there. -/
 theorem IsChartPDEData.memLp_chartWeighted {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -413,8 +435,9 @@ theorem IsChartPDEData.memLp_chartWeighted {p : M}
   obtain ⟨Mρ, hρ_max⟩ := d.exists_norm_density_le
   exact TauCeti.memLp_chartWeighted p d.mapsTo_target hm hρ_min hρ_max hf
 
-/-- On an open set `U` inside the coordinate domain of the chart data `d`, the value of the
-restricted chart reading `T w` is the reading `w ∘ ψ` of `w` in coordinates. -/
+/-- On an open set {lean}`U` inside the coordinate domain of the chart data {lean}`d`, the value of
+the restricted chart reading {lean}`T w` is the reading $`w \circ \psi` of {lean}`w` in coordinates.
+-/
 theorem IsChartPDEData.value_restrictL_ae {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -435,9 +458,9 @@ theorem IsChartPDEData.gradient_ofSmooth_restrictL_ae {p : M}
   (W1p.gradient_restrictL_ae hUΩ _).trans
     (ae_restrict_of_ae_restrict_of_subset hUΩ (d.gradient_ofSmooth_ae_eq u))
 
-/-- The coordinate reading `ρ (V ∘ ψ)` of a continuous function `V` is bounded on the coordinate
-domain of the chart data `d`, since the chart density is bounded there and `V` is bounded on the
-compact manifold. -/
+/-- The coordinate reading $`\rho (V \circ \psi)` of a continuous function {lean}`V` is bounded on
+the coordinate domain of the chart data {lean}`d`, since the chart density is bounded there and
+{lean}`V` is bounded on the compact manifold. -/
 private theorem IsChartPDEData.exists_norm_chartWeighted_le {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -448,10 +471,11 @@ private theorem IsChartPDEData.exists_norm_chartWeighted_le {p : M}
   refine ⟨Mρ * CV, fun y hy ↦ ?_⟩
   exact norm_chartWeighted_le_mul p (hρ_max y hy) (hCV _ (mem_range_self _))
 
-/-- **The weak equation `Δ⁺w + V w = f` in a chart, against test functions.** Read in the
-coordinates of the chart data `d`, a weak solution `w ∈ H¹(M)` of `Δ⁺w + V w = f` with
-continuous `V` weakly solves `-div(a ∇(w ∘ ψ)) + ρ (V ∘ ψ) (w ∘ ψ) = ρ (f ∘ ψ)` against test
-functions. -/
+/-- *The weak equation $`\Delta^+w + V w = f` in a chart, against test functions.* Read in the
+coordinates of the chart data {lean}`d`, a weak solution $`w \in H^1(M)` of $`\Delta^+w + V w = f`
+with continuous {lean}`V` weakly solves
+$`-\operatorname{div}(a \nabla(w \circ \psi)) + \rho(V \circ \psi, w \circ \psi) = \rho(f \circ \psi)`
+against test functions. -/
 private theorem IsChartPDEData.energyFormH1_ofTestFunctionₗ_eq_of_dirichletForm_add_eq {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -476,9 +500,11 @@ private theorem IsChartPDEData.energyFormH1_ofTestFunctionₗ_eq_of_dirichletFor
   rw [hy, hφ]
   exact congrArg (· * φ y) (congrFun (chartWeighted_mul (I := I) p V (toLp w : M → ℝ)) y).symm
 
-/-- **The weak equation `Δ⁺w + V w = f` in a chart.** Read in the coordinates of the chart data
-`d`, a weak solution `w ∈ H¹(M)` of `Δ⁺w + V w = f` with continuous `V` and `f ∈ L²(M)` weakly
-solves `-div(a ∇(w ∘ ψ)) + ρ (V ∘ ψ) (w ∘ ψ) = ρ (f ∘ ψ)` against all of `H¹₀`. -/
+/-- *The weak equation $`\Delta^+w + V w = f` in a chart.* Read in the coordinates of the chart data
+{lean}`d`, a weak solution $`w \in H^1(M)` of $`\Delta^+w + V w = f` with continuous {lean}`V` and
+$`f \in L^2(M)` weakly solves
+$`-\operatorname{div}(a \nabla(w \circ \psi)) + \rho(V \circ \psi, w \circ \psi) = \rho(f \circ \psi)`
+against all of $`H^1_0`. -/
 theorem IsChartPDEData.energyFormH1_eq_setIntegral_of_dirichletForm_add_eq {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)

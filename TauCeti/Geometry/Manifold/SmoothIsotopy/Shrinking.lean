@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 public import Mathlib.Analysis.LocallyConvex.Bounded
 public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shrinking smooth embeddings near their centre
@@ -24,21 +27,24 @@ It gives an isotopy through embeddings; extending it to an ambient isotopy is a 
 assertion. Neither finite dimensionality nor compactness of the source is required.
 
 A dilation moves only bounded parts of the source into a neighbourhood of the centre. When the
-source is finite-dimensional, the radial contractions `TauCeti.radialContraction` move all of it:
-precomposing with them gives a smooth isotopy from an embedding of `E` to one whose image lies in
-any prescribed neighbourhood of the centre (`compRadialContractionIsotopy`). Postcomposing an
-embedding into `E` with them gives a smooth isotopy into a Euclidean ball which never leaves a
-Euclidean ball about the centre containing the original image (`transRadialContractionIsotopy`).
+source is finite-dimensional, the radial contractions {name}`TauCeti.radialContraction` move all of
+it: precomposing with them gives a smooth isotopy from an embedding of $`E` to one whose image lies
+in any prescribed neighbourhood of the centre
+({forward (full := TauCeti.SmoothEmbedding.compRadialContractionIsotopy)}`compRadialContractionIsotopy`).
+Postcomposing an embedding into $`E` with them gives a smooth isotopy into a Euclidean ball which
+never leaves a Euclidean ball about the centre containing the original image
+({forward (full := TauCeti.SmoothEmbedding.transRadialContractionIsotopy)}`transRadialContractionIsotopy`).
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.shrinkingIsotopy`: shrinking by positive dilations of the source.
-* `TauCeti.SmoothEmbedding.compRadialContractionIsotopy`: shrinking by radial contractions of a
-  finite-dimensional source.
-* `TauCeti.SmoothEmbedding.transRadialContractionIsotopy`: radial contraction of the target of an
-  embedding into a finite-dimensional space.
+* {forward}`TauCeti.SmoothEmbedding.shrinkingIsotopy`: shrinking by positive dilations of the
+  source.
+* {forward}`TauCeti.SmoothEmbedding.compRadialContractionIsotopy`: shrinking by radial contractions
+  of a finite-dimensional source.
+* {forward}`TauCeti.SmoothEmbedding.transRadialContractionIsotopy`: radial contraction of the target
+  of an embedding into a finite-dimensional space.
 
-Reference: M. Hirsch, *Differential Topology*, GTM 33, Chapter 4, §6, Theorem 6.6.
+Reference: M. Hirsch, _Differential Topology_, GTM 33, Chapter 4, §6, Theorem 6.6.
 The bounded-set shrinking argument uses Mathlib's von Neumann boundedness and small-sets API.
 -/
 
@@ -56,7 +62,7 @@ variable {E F H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J : ModelWithCorners ℝ F H} [TopologicalSpace N] [ChartedSpace H N]
   {n : ℕ∞ω}
 
-/-- Reparametrize an embedding by positive source dilations, from scale one to scale `c`.
+/-- Reparametrize an embedding by positive source dilations, from scale one to scale {lean}`c`.
 The image of the origin remains fixed, and every time slice is an embedding. -/
 def shrinkingIsotopy (f : SmoothEmbedding 𝓘(ℝ, E) J n E N) {c : ℝ} (hc : 0 < c) :
     SmoothIsotopy f.toContMDiffMap
@@ -102,9 +108,10 @@ theorem shrinkingIsotopy_mapsTo_image (f : SmoothEmbedding 𝓘(ℝ, E) J n E N)
     nlinarith
   exact ⟨_, hs.smul_mem hx h₀ h₁, (f.shrinkingIsotopy_apply hc (t, x)).symm⟩
 
-/-- A bounded part of a smooth embedding can be mapped into any neighbourhood of its
-centre at the endpoint of a shrinking isotopy. For a star-convex source subset,
-`shrinkingIsotopy_mapsTo_image` gives containment in its original image throughout the motion. -/
+/-- A bounded part of a smooth embedding can be mapped into any neighbourhood of its centre at the
+endpoint of a shrinking isotopy. For a star-convex source subset,
+{name}`shrinkingIsotopy_mapsTo_image` gives containment in its original image throughout the motion.
+-/
 theorem exists_shrinkingIsotopy_mapsTo (f : SmoothEmbedding 𝓘(ℝ, E) J n E N)
     {s : Set E} (hs : Bornology.IsBounded s) {U : Set N} (hU : U ∈ 𝓝 (f 0)) :
     ∃ (c : ℝ) (hc : 0 < c), c ≤ 1 ∧
@@ -139,8 +146,9 @@ variable {F H N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topological
   {E₀ H₀ M : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [TopologicalSpace H₀]
   {I : ModelWithCorners ℝ E₀ H₀} [TopologicalSpace M] [ChartedSpace H₀ M]
 
-/-- The source contraction `t ↦ f ∘ radialContraction 0 (t κ)`, a smooth isotopy from `f` to
-`f.compRadialContraction hn hκ` fixing the image of `0`, preserving regularity `n ≤ ∞`. -/
+/-- The source contraction {lean}`fun t : ℝ => ⇑f ∘ radialContraction 0 (t * κ)`, a smooth isotopy
+from {lean}`f` to {lean}`f.compRadialContraction hn hκ` fixing the image of $`0`, preserving
+regularity $`n \le \infty`. -/
 def compRadialContractionIsotopy (f : SmoothEmbedding 𝓘(ℝ, E) J n E N) (hn : n ≤ ∞)
     {κ : ℝ}
     (hκ : 0 ≤ κ) :
@@ -162,8 +170,9 @@ theorem compRadialContractionIsotopy_apply (f : SmoothEmbedding 𝓘(ℝ, E) J n
     (hκ : 0 ≤ κ) (p : unitInterval × E) :
     f.compRadialContractionIsotopy hn hκ p = f (radialContraction 0 ((p.1 : ℝ) * κ) p.2) := (rfl)
 
-/-- The target contraction `t ↦ radialContraction c (t κ) ∘ f`, a smooth isotopy from `f` to
-`f.transRadialContraction c hn hκ`, preserving regularity `n ≤ ∞`. -/
+/-- The target contraction {lean}`fun t : ℝ => radialContraction c (t * κ) ∘ ⇑f`, a smooth isotopy
+from {lean}`f` to {lean}`f.transRadialContraction c hn hκ`, preserving regularity $`n \le \infty`.
+-/
 def transRadialContractionIsotopy (f : SmoothEmbedding I 𝓘(ℝ, E) n M E)
     (c : E) (hn : n ≤ ∞)
     {κ : ℝ}

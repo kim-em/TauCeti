@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Sum
 
+set_option doc.verso true
+
 /-!
 # Disjoint unions of continuous families of metrics
 
@@ -24,7 +26,8 @@ coordinates or a derivative estimate. This is useful for assembling families on 
 manifolds, for example metrics on the boundary components of a bordism.
 
 The topology and its family criterion are those of
-`Bundle.ContMDiffRiemannianMetric.chartCkTopology` and `continuous_chartCk_iff`.
+{name}`Bundle.ContMDiffRiemannianMetric.chartCkTopology` and
+{name (full := Bundle.ContMDiffRiemannianMetric.continuous_chartCk_iff)}`continuous_chartCk_iff`.
 -/
 
 public section

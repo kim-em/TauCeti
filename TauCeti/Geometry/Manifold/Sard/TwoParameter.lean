@@ -8,31 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import TauCeti.Geometry.Manifold.Sard.Basic
 public import TauCeti.Geometry.Manifold.Sard.EqualDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null images of two-parameter maps
 
-Let `F : ℝ × ℝ → M` be a map into a real manifold `M` modelled on a finite-dimensional space.
-This file records two null sets attached to `F`, in the sense of `TauCeti.IsNullSet`.
+Let $`F : \mathbb{R} \times \mathbb{R} \to M` be a map into a real manifold $`M` modelled on a
+finite-dimensional space. This file records two null sets attached to $`F`, in the sense of
+{name}`TauCeti.IsNullSet`.
 
-* If `M` has dimension at least two and `F` is differentiable on the frontier of a closed
+* If $`M` has dimension at least two and $`F` is differentiable on the frontier of a closed
   rectangle, the image of that frontier is null. The frontier is the union of four segments, and
-  each segment is mapped by a differentiable map from `ℝ`, so Sard's theorem for a source of
-  smaller dimension applies. No injectivity or regularity of `F` is needed, and degenerate
+  each segment is mapped by a differentiable map from $`\mathbb{R}`, so Sard's theorem for a source
+  of smaller dimension applies. No injectivity or regularity of $`F` is needed, and degenerate
   rectangles are allowed.
-* If `M` has dimension two, the image of the points at which `F` is differentiable and the curve
-  `s ↦ F (s, t)` has zero velocity is null. At such a point the differential of `F` kills the
-  first coordinate vector, so it is not injective, and Sard's theorem in equal dimensions
+* If $`M` has dimension two, the image of the points at which $`F` is differentiable and the curve
+  $`s \mapsto F (s, t)` has zero velocity is null. At such a point the differential of $`F` kills
+  the first coordinate vector, so it is not injective, and Sard's theorem in equal dimensions
   applies.
 
-The manifold `M` may have boundary or corners.
+The manifold $`M` may have boundary or corners.
 
 ## Main results
 
-* `TauCeti.isNullSet_image_frontier_Icc_prod_Icc`: the image of the frontier of a rectangle is
-  null.
-* `TauCeti.isNullSet_image_of_curveVelocity_fst_eq_zero`: the image of the points of vanishing
-  first partial velocity is null in dimension two.
+* {forward}`TauCeti.isNullSet_image_frontier_Icc_prod_Icc`: the image of the frontier of a rectangle
+  is null.
+* {forward}`TauCeti.isNullSet_image_of_curveVelocity_fst_eq_zero`: the image of the points of
+  vanishing first partial velocity is null in dimension two.
 -/
 
 public section

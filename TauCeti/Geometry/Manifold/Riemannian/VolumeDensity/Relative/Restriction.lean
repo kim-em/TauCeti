@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Volume
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Restriction
 public import TauCeti.Geometry.Manifold.ChartedSpace
 
+set_option doc.verso true
+
 /-!
 # Relative volume on open domains
 

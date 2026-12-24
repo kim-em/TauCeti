@@ -17,44 +17,50 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Completeness
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Comparison
 import TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Metric.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Günther's volume comparison theorem
 
 Combining the normal-ball volume formula in
-`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Normal` with the radial Jacobian lower bound
-from `TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Comparison` and the polar model
-integral in `TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Volume` yields
-**Günther's volume comparison theorem**: if `exp_p` is injective on `Metric.ball 0 r` with `0 < r`
-and `r ≤ π / √κ` (when `κ > 0`), and every radial plane along rays in `Metric.ball 0 r` has
-sectional curvature at most `κ`, then the Riemannian volume of `Metric.ball p r` is at least
-`(n * modelBallVolume κ n r) * ω_n`, where `n = finrank ℝ E` and `ω_n` is the Euclidean unit-ball
-volume (which equals the radius-`r` ball volume in the `n`-dimensional model space of constant
-curvature `κ` for `n ≥ 1`, and vanishes when `n = 0`). When `M` has constant sectional curvature
-`κ` (`HasSectionalCurvatureAt` on all tangent two-planes) along every closed ray in
-`Metric.ball 0 r`, equality holds in every positive dimension.
+{module}`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Normal` with the radial Jacobian lower
+bound from {module}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Exponential.Comparison` and the
+polar model integral in {module}`TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Volume`
+yields *Günther's volume comparison theorem*: if $`\exp_p` is injective on
+{forward_lean}`Metric.ball 0 r` with $`0 < r` and $`r \le \pi / \sqrt{\kappa}` (when $`\kappa > 0`),
+and every radial plane along rays in {forward_lean}`Metric.ball 0 r` has sectional curvature at most
+$`\kappa`, then the Riemannian volume of $`B(p, r)` is at least
+$`(n \cdot \operatorname{modelBallVolume}(\kappa, n, r)) \cdot \omega_n`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)` and $`\omega_n` is the Euclidean unit-ball volume
+(which equals the radius-$`r` ball volume in the $`n`-dimensional model space of constant curvature
+$`\kappa` for $`n \ge 1`, and vanishes when $`n = 0`). When $`M` has constant sectional curvature
+$`\kappa` ({name (full := CovariantDerivative.HasSectionalCurvatureAt)}`HasSectionalCurvatureAt` on
+all tangent two-planes) along every closed ray in {forward_lean}`Metric.ball 0 r`, equality holds in
+every positive dimension.
 
 ## Main results
 
-* `TauCeti.guenther_of_subset_expDomain`: local Günther volume comparison on any Riemannian manifold
-  once `Metric.ball 0 r ⊆ expDomain I M p`.
-* `TauCeti.guenther`, `TauCeti.guenther_of_sectionalCurvature_le`: Günther's volume comparison
-  theorem on complete Riemannian manifolds, in both curvature-numerator and `sectionalCurvature`
-  form.
-* `TauCeti.ofReal_pow_mul_volume_ball_le_riemannianVolume_ball_of_sectionalCurvature_nonpos`:
-  Euclidean ball volume lower bound `r ^ n * ω_n ≤ Vol(B(p, r))` under radial sectional curvature
-  `≤ 0`.
-* `TauCeti.riemannianVolume_ball_of_hasSectionalCurvatureAt`: exact volume of an injective geodesic
-  ball in constant sectional curvature `κ` (in positive dimension).
+* {forward}`TauCeti.guenther_of_subset_expDomain`: local Günther volume comparison on any Riemannian
+  manifold once $`B(0, r) \subseteq \operatorname{expDomain}(I, M, p)`.
+* {forward}`TauCeti.guenther`, {forward}`TauCeti.guenther_of_sectionalCurvature_le`: Günther's
+  volume comparison theorem on complete Riemannian manifolds, in both curvature-numerator and
+  {name (full := CovariantDerivative.sectionalCurvature)}`sectionalCurvature` form.
+* {forward}`TauCeti.ofReal_pow_mul_volume_ball_le_riemannianVolume_ball_of_sectionalCurvature_nonpos`:
+  Euclidean ball volume lower bound $`r^n \cdot \omega_n \le \operatorname{Vol}(B(p, r))` under
+  radial sectional curvature $`\le 0`.
+* {forward}`TauCeti.riemannianVolume_ball_of_hasSectionalCurvatureAt`: exact volume of an injective
+  geodesic ball in constant sectional curvature $`\kappa` (in positive dimension).
 
 ## References
 
-* P. Günther, *Einige Sätze über das Volumenelement eines Riemannschen Raumes*, Publ. Math.
-  Debrecen **7** (1960), 78–93.
-* A. Gray, *Tubes*, 2nd ed., Progress in Mathematics 221, Birkhäuser (2004), §3.3.
-* K.-K. Kwong, *Quantitative comparison theorems in Riemannian and Kähler geometry*, Theorem 10(2).
-* J.-H. Eschenburg, *Comparison Theorems in Riemannian Geometry*, §3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* P. Günther, _Einige Sätze über das Volumenelement eines Riemannschen Raumes_, Publ. Math.
+  Debrecen *7* (1960), 78–93.
+* A. Gray, _Tubes_, 2nd ed., Progress in Mathematics 221, Birkhäuser (2004), §3.3.
+* K.-K. Kwong, _Quantitative comparison theorems in Riemannian and Kähler geometry_, Theorem 10(2).
+* J.-H. Eschenburg, _Comparison Theorems in Riemannian Geometry_, §3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 10–11.
 -/
 
@@ -83,17 +89,20 @@ omit [I.Boundaryless] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsRiemannianManifold I M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] in
-/-- Canonical linear isometry equivalence from `EuclideanSpace ℝ (Fin (finrank ℝ E))` to
-`TangentSpace I p`. -/
+/-- Canonical linear isometry equivalence from {lean}`EuclideanSpace ℝ (Fin (Module.finrank ℝ E))`
+to {lean}`TangentSpace I p`. -/
 private def tangentEuclideanEquiv (p : M) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) ≃ₗᵢ[ℝ] TangentSpace I p :=
   ((stdOrthonormalBasis ℝ (TangentSpace I p)).reindex (finCongr (finrank_tangentSpace p))).repr.symm
 
-/-- **Günther's volume comparison theorem (local form on `expDomain`).** Suppose `0 < r`, with
-`r ≤ π / √κ` when `κ > 0`, `Metric.ball 0 r ⊆ expDomain I M p`, `exp_p` is injective on
-`Metric.ball 0 r`, and every radial plane along rays in `Metric.ball 0 r` has sectional curvature
-at most `κ`. Then `Vol(B(p, r)) ≥ (n * modelBallVolume κ n r) * ω_n`. No completeness hypothesis on
-`M` is needed. -/
+/-- *Günther's volume comparison theorem (local form on
+{name (full := TauCeti.Manifold.expDomain)}`expDomain`).* Suppose $`0 < r`, with
+$`r \le \pi / \sqrt{\kappa}` when $`\kappa > 0`,
+{lean}`Metric.ball (0 : TangentSpace I p) r ⊆ Manifold.expDomain I M p`, $`\exp_p` is injective on
+{lean}`Metric.ball 0 r`, and every radial plane along rays in {lean}`Metric.ball 0 r` has sectional
+curvature at most {lean}`κ`. Then
+$`\operatorname{Vol}(B(p, r)) \ge (n \cdot \operatorname{modelBallVolume}(\kappa, n, r)) \cdot \omega_n`.
+No completeness hypothesis on {lean}`M` is needed. -/
 theorem guenther_of_subset_expDomain {p : M} {κ r : ℝ} (hr : 0 < r)
     (hbound : 0 < κ → r ≤ π / √κ)
     (hsub : Metric.ball (0 : TangentSpace I p) r ⊆ Manifold.expDomain I M p)
@@ -140,10 +149,12 @@ theorem guenther_of_subset_expDomain {p : M} {κ r : ℝ} (hr : 0 < r)
       (Manifold.curvatureSine_pow_le_normDet_mfderiv_riemannianExp (hsub hAx) (hK (A x) hAx)
         fun hκ ↦ hx_norm.trans_le (hbound hκ)))
 
-/-- **Günther's volume comparison theorem (`sectionalCurvature` form).** On a complete Riemannian
-manifold, if `exp_p` is injective on `Metric.ball 0 r` with `0 < r` and `r ≤ π / √κ` (when `κ > 0`),
-and every radial plane along rays in `Metric.ball 0 r` has sectional curvature at most `κ`, then
-`Vol(B(p, r)) ≥ (n * modelBallVolume κ n r) * ω_n`. -/
+/-- *Günther's volume comparison theorem ({name}`sectionalCurvature` form).* On a complete
+Riemannian manifold, if $`\exp_p` is injective on {lean}`Metric.ball 0 r` with $`0 < r` and
+$`r \le \pi / \sqrt{\kappa}` (when $`\kappa > 0`), and every radial plane along rays in
+{lean}`Metric.ball 0 r` has sectional curvature at most {lean}`κ`, then
+$`\operatorname{Vol}(B(p, r)) \ge (n \cdot \operatorname{modelBallVolume}(\kappa, n, r)) \cdot \omega_n`.
+-/
 theorem guenther_of_sectionalCurvature_le [CompleteSpace M] (p : M) {κ r : ℝ} (hr : 0 < r)
     (hbound : 0 < κ → r ≤ π / √κ)
     (hinj : InjOn (Manifold.riemannianExp I M p) (Metric.ball 0 r))
@@ -161,13 +172,15 @@ theorem guenther_of_sectionalCurvature_le [CompleteSpace M] (p : M) {κ r : ℝ}
   guenther_of_subset_expDomain hr hbound
     ((Manifold.expDomain_eq_univ_of_completeSpace (I := I) p).symm ▸ subset_univ _) hinj hK
 
-/-- **Günther's volume comparison theorem.** Let `M` be a complete Riemannian manifold and `p : M`.
-Suppose `0 < r`, with `r ≤ π / √κ` when `κ > 0`, `exp_p` is injective on `Metric.ball 0 r`, and
-along every ray in `Metric.ball 0 r` the radial curvature numerator satisfies
-`⟪R(u, γ') γ', u⟫ ≤ κ (‖u‖² ‖γ'‖² - ⟪u, γ'⟫²)`. Then the Riemannian volume of `Metric.ball p r` is
-at least `(n * modelBallVolume κ n r) * ω_n`, which equals the volume of a ball of radius `r` in
-the simply connected `n`-dimensional model space of constant curvature `κ` in positive dimension
-`n ≥ 1` (and vanishes when `n = 0`). -/
+/-- *Günther's volume comparison theorem.* Let {lean}`M` be a complete Riemannian manifold and
+$`p : M`. Suppose $`0 < r`, with $`r \le \pi / \sqrt{\kappa}` when $`\kappa > 0`, $`\exp_p` is
+injective on {lean}`Metric.ball 0 r`, and along every ray in {lean}`Metric.ball 0 r` the radial
+curvature numerator satisfies
+$`\langle R(u, \gamma') \gamma', u \rangle \le \kappa (\|u\|^2 \|\gamma'\|^2 - \langle u, \gamma' \rangle^2)`.
+Then the Riemannian volume of {lean}`Metric.ball p r` is at least
+$`(n \cdot \operatorname{modelBallVolume}(\kappa, n, r)) \cdot \omega_n`, which equals the volume of
+a ball of radius {lean}`r` in the simply connected $`n`-dimensional model space of constant
+curvature {lean}`κ` in positive dimension $`n \ge 1` (and vanishes when $`n = 0`). -/
 theorem guenther [CompleteSpace M] (p : M) {κ r : ℝ} (hr : 0 < r)
     (hbound : 0 < κ → r ≤ π / √κ)
     (hinj : InjOn (Manifold.riemannianExp I M p) (Metric.ball 0 r))
@@ -191,10 +204,11 @@ theorem guenther [CompleteSpace M] (p : M) {κ r : ℝ} (hr : 0 < r)
   rw [Matrix.real_det_gram_fin_two, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
   exact hK v hv t ht u
 
-/-- **Euclidean ball volume lower bound under nonpositive radial sectional curvature.** When
-`0 < r`, `Metric.ball 0 r ⊆ expDomain I M p`, `exp_p` is injective on `Metric.ball 0 r`, and every
-radial plane along rays in `Metric.ball 0 r` has nonpositive sectional curvature, the Riemannian
-volume of `Metric.ball p r` is at least the Euclidean ball volume `r ^ n * ω_n`. -/
+/-- *Euclidean ball volume lower bound under nonpositive radial sectional curvature.* When $`0 < r`,
+{lean}`Metric.ball (0 : TangentSpace I p) r ⊆ Manifold.expDomain I M p`, $`\exp_p` is injective on
+{lean}`Metric.ball 0 r`, and every radial plane along rays in {lean}`Metric.ball 0 r` has
+nonpositive sectional curvature, the Riemannian volume of {lean}`Metric.ball p r` is at least the
+Euclidean ball volume $`r^n \cdot \omega_n`. -/
 theorem ofReal_pow_mul_volume_ball_le_riemannianVolume_ball_of_sectionalCurvature_nonpos
     {p : M} {r : ℝ} (hr : 0 < r)
     (hsub : Metric.ball (0 : TangentSpace I p) r ⊆ Manifold.expDomain I M p)
@@ -230,12 +244,14 @@ theorem ofReal_pow_mul_volume_ball_le_riemannianVolume_ball_of_sectionalCurvatur
   simp only [zero_mul, curvatureSine_zero_left, one_pow] at hjac
   exact ENNReal.ofReal_one.symm.trans_le (ENNReal.ofReal_le_ofReal hjac)
 
-/-- **Exact geodesic ball volume in constant sectional curvature.** In positive dimension
-`0 < finrank ℝ E`, if `0 < r` (with `r ≤ π / √κ` when `κ > 0`), `Metric.ball 0 r ⊆ expDomain I M p`,
-`exp_p` is injective on `Metric.ball 0 r`, and `M` has constant sectional curvature `κ` along every
-closed ray in `Metric.ball 0 r`, then `Vol(B(p, r)) = (n * modelBallVolume κ n r) * ω_n`.
-(In dimension zero a positive-radius ball is `{p}` of counting volume `1`, while the factor
-`n = 0` vanishes.) -/
+/-- *Exact geodesic ball volume in constant sectional curvature.* In positive dimension
+$`0 < \operatorname{finrank}(\mathbb{R}, E)`, if $`0 < r` (with $`r \le \pi / \sqrt{\kappa}` when
+$`\kappa > 0`), {lean}`Metric.ball (0 : TangentSpace I p) r ⊆ Manifold.expDomain I M p`, $`\exp_p`
+is injective on {lean}`Metric.ball 0 r`, and {lean}`M` has constant sectional curvature {lean}`κ`
+along every closed ray in {lean}`Metric.ball 0 r`, then
+$`\operatorname{Vol}(B(p, r)) = (n \cdot \operatorname{modelBallVolume}(\kappa, n, r)) \cdot \omega_n`.
+(In dimension zero a positive-radius ball is {lean}`({p} : Set M)` of counting volume $`1`, while
+the factor $`n = 0` vanishes.) -/
 theorem riemannianVolume_ball_of_hasSectionalCurvatureAt {p : M} {κ r : ℝ}
     (hdim : 0 < Module.finrank ℝ E) (hr : 0 < r) (hbound : 0 < κ → r ≤ π / √κ)
     (hsub : Metric.ball (0 : TangentSpace I p) r ⊆ Manifold.expDomain I M p)

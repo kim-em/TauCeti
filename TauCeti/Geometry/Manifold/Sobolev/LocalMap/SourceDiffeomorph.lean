@@ -8,40 +8,49 @@ module
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.Sobolev.LocalMap
 import TauCeti.Geometry.Manifold.Diffeomorph.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev maps under structomorphisms of the source
 
-Let `G` be a structure groupoid on a model `H'` read in `ℂ` through a model `J`, such as the
-holomorphic groupoid of Riemann surfaces or the bordered holomorphic groupoid of Riemann surfaces
-with boundary, and let `e : X' → X` be a `G`-structomorphism. A map `u : X → M` is in the local
-Sobolev class `W^{k,p}_loc` on `s ⊆ X` for `G` exactly when `u ∘ e` is in it on `e ⁻¹' s`, for
-every order `k` and exponent `p` (`Structomorph.memWkpLocMapOnGroupoid_comp_iff`). For Riemann
-surfaces without boundary the same holds for a biholomorphism given as a `C^n` diffeomorphism for
-the models `𝓘(ℂ)` with `1 ≤ n` (`Diffeomorph.memWkpLocMapOn_comp_diffeomorph_iff`).
+Let $`G` be a structure groupoid on a model $`H'` read in $`\mathbb{C}` through a model $`J`, such
+as the holomorphic groupoid of Riemann surfaces or the bordered holomorphic groupoid of Riemann
+surfaces with boundary, and let $`e : X' \to X` be a $`G`-structomorphism. A map $`u : X \to M` is
+in the local Sobolev class $`W^{k,p}_{\mathrm{loc}}` on $`s \subseteq X` for $`G` exactly when
+$`u \circ e` is in it on {forward_lean}`e ⁻¹' s`, for every order $`k` and exponent $`p`
+({forward}`Structomorph.memWkpLocMapOnGroupoid_comp_iff`). For Riemann surfaces without boundary the
+same holds for a biholomorphism given as a $`C^n` diffeomorphism for the models
+$`\mathcal{I}(\mathbb{C})` with $`1 \le n`
+({forward}`Diffeomorph.memWkpLocMapOn_comp_diffeomorph_iff`).
 
-No change of variables is involved: the class tests every chart of the maximal atlas, and the
-charts of the maximal atlas of `X'` are exactly the charts `e ≫ φ` for charts `φ` of the maximal
-atlas of `X`. In such a pair of charts the coordinate expressions of `u` and of `u ∘ e` are the same
-map on the same set (`TauCeti.MemWkpLocMapOnGroupoid.comp_of_forall_mem_maximalAtlas`).
-Composition on the target side is `Diffeomorph.memWkpLocMapOnGroupoid_diffeomorph_comp_iff`.
+No change of variables is involved: the class tests every chart of the maximal atlas, and the charts
+of the maximal atlas of $`X'` are exactly the charts $`e \gg \varphi` for charts $`\varphi` of the
+maximal atlas of $`X`. In such a pair of charts the coordinate expressions of $`u` and of
+$`u \circ e` are the same map on the same set
+({forward}`TauCeti.MemWkpLocMapOnGroupoid.comp_of_forall_mem_maximalAtlas`). Composition on the
+target side is
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas")}`Diffeomorph.memWkpLocMapOnGroupoid_diffeomorph_comp_iff`.
 
 ## Main results
 
-* `TauCeti.MemWkpLocMapOnGroupoid.comp_of_forall_mem_maximalAtlas`: precomposition with a map
-  matching the charts of the two maximal atlases preserves the class.
-* `TauCeti.MemWkpLocMapOnGroupoid.comp_structomorph`,
-  `TauCeti.MemWkpLocMapGroupoid.comp_structomorph`,
-  `Structomorph.memWkpLocMapOnGroupoid_comp_iff`, `Structomorph.memWkpLocMapGroupoid_comp_iff`:
-  invariance under structomorphisms of the source.
-* `TauCeti.MemWkpLocMapOn.comp_diffeomorph`, `TauCeti.MemWkpLocMap.comp_diffeomorph`,
-  `Diffeomorph.memWkpLocMapOn_comp_diffeomorph_iff`,
-  `Diffeomorph.memWkpLocMap_comp_diffeomorph_iff`: invariance under biholomorphisms of Riemann
-  surfaces without boundary.
+* {forward}`TauCeti.MemWkpLocMapOnGroupoid.comp_of_forall_mem_maximalAtlas`: precomposition with a
+  map matching the charts of the two maximal atlases preserves the class.
+* {forward}`TauCeti.MemWkpLocMapOnGroupoid.comp_structomorph`,
+  {forward}`TauCeti.MemWkpLocMapGroupoid.comp_structomorph`,
+  {forward}`Structomorph.memWkpLocMapOnGroupoid_comp_iff`,
+  {forward}`Structomorph.memWkpLocMapGroupoid_comp_iff`: invariance under structomorphisms of the
+  source.
+* {forward}`TauCeti.MemWkpLocMapOn.comp_diffeomorph`,
+  {forward}`TauCeti.MemWkpLocMap.comp_diffeomorph`,
+  {forward}`Diffeomorph.memWkpLocMapOn_comp_diffeomorph_iff`,
+  {forward}`Diffeomorph.memWkpLocMap_comp_diffeomorph_iff`: invariance under biholomorphisms of
+  Riemann surfaces without boundary.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -64,10 +73,11 @@ variable {H' : Type*} [TopologicalSpace H'] {G : StructureGroupoid H'} {J : Mode
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {p : ENNReal} {k : ℕ} {u : X → M} {s : Set X}
 
-/-- **Chart reindexing.** Let `g : X' → X` be continuous and such that every chart `φ'` of the
-maximal `G`-atlas of `X'` has a chart `φ` of the maximal `G`-atlas of `X` with the same target and
-with `φ⁻¹ = g ∘ φ'⁻¹`. If `u` is a local Sobolev map on `s`, then `u ∘ g` is one on `g ⁻¹' s`, of
-the same order and exponent: in `φ'` it reads as `u` reads in `φ`. -/
+/-- *Chart reindexing.* Let $`g : X' \to X` be continuous and such that every chart $`\varphi'` of
+the maximal {lean}`G`-atlas of {lean}`X'` has a chart $`\varphi` of the maximal {lean}`G`-atlas of
+{lean}`X` with the same target and with $`\varphi^{-1} = g \circ \varphi'^{-1}`. If {lean}`u` is a
+local Sobolev map on {lean}`s`, then $`u \circ g` is one on {lean}`g ⁻¹' s`, of the same order and
+exponent: in $`\varphi'` it reads as {lean}`u` reads in $`\varphi`. -/
 theorem MemWkpLocMapOnGroupoid.comp_of_forall_mem_maximalAtlas
     (hu : MemWkpLocMapOnGroupoid G J I p k u s) {g : X' → X} (hg : Continuous g)
     (hchart : ∀ φ' ∈ G.maximalAtlas X', ∃ φ ∈ G.maximalAtlas X,
@@ -85,17 +95,18 @@ theorem MemWkpLocMapOnGroupoid.comp_of_forall_mem_maximalAtlas
   rw [ht, hs] at h
   exact h
 
-/-- **Precomposition with a structomorphism.** If `u` is a local Sobolev map on `s` for `G` and
-`e : X' → X` is a `G`-structomorphism, then `u ∘ e` is one on `e ⁻¹' s`, of the same order and
-exponent. -/
+/-- *Precomposition with a structomorphism.* If {lean}`u` is a local Sobolev map on {lean}`s` for
+{lean}`G` and $`e : X' \to X` is a {lean}`G`-structomorphism, then $`u \circ e` is one on
+{forward_lean}`e ⁻¹' s`, of the same order and exponent. -/
 theorem MemWkpLocMapOnGroupoid.comp_structomorph (hu : MemWkpLocMapOnGroupoid G J I p k u s)
     (e : Structomorph G X' X) :
     MemWkpLocMapOnGroupoid G J I p k (u ∘ e.toHomeomorph) (e.toHomeomorph ⁻¹' s) :=
   hu.comp_of_forall_mem_maximalAtlas e.toHomeomorph.continuous fun _ hφ' ↦
     e.exists_mem_maximalAtlas_symm_eq_comp hφ'
 
-/-- **Precomposition with a structomorphism.** If `u` is a local Sobolev map for `G` and
-`e : X' → X` is a `G`-structomorphism, then `u ∘ e` is one, of the same order and exponent. -/
+/-- *Precomposition with a structomorphism.* If {lean}`u` is a local Sobolev map for {lean}`G` and
+$`e : X' \to X` is a {lean}`G`-structomorphism, then $`u \circ e` is one, of the same order and
+exponent. -/
 theorem MemWkpLocMapGroupoid.comp_structomorph {u : X → M}
     (hu : MemWkpLocMapGroupoid G J I p k u) (e : Structomorph G X' X) :
     MemWkpLocMapGroupoid G J I p k (u ∘ e.toHomeomorph) := by
@@ -118,9 +129,9 @@ variable {H' : Type*} [TopologicalSpace H'] {G : StructureGroupoid H'} {J : Mode
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {p : ENNReal} {k : ℕ} {u : X → M} {s : Set X}
 
-/-- **Invariance under structomorphisms of the source.** For a `G`-structomorphism `e : X' → X`, a
-map `u : X → M` is a local Sobolev map on `s` for `G` exactly when `u ∘ e` is one on `e ⁻¹' s`, for
-every order `k` and exponent `p`. -/
+/-- *Invariance under structomorphisms of the source.* For a {lean}`G`-structomorphism
+$`e : X' \to X`, a map $`u : X \to M` is a local Sobolev map on {lean}`s` for {lean}`G` exactly when
+$`u \circ e` is one on {forward_lean}`e ⁻¹' s`, for every order {lean}`k` and exponent {lean}`p`. -/
 theorem memWkpLocMapOnGroupoid_comp_iff (e : Structomorph G X' X) :
     MemWkpLocMapOnGroupoid G J I p k (u ∘ e.toHomeomorph) (e.toHomeomorph ⁻¹' s) ↔
       MemWkpLocMapOnGroupoid G J I p k u s := by
@@ -132,9 +143,9 @@ theorem memWkpLocMapOnGroupoid_comp_iff (e : Structomorph G X' X) :
     ext fun x ↦ by simp
   rwa [hu, hs] at h'
 
-/-- **Invariance under structomorphisms of the source.** For a `G`-structomorphism `e : X' → X`, a
-map `u : X → M` is a local Sobolev map for `G` exactly when `u ∘ e` is one, for every order `k` and
-exponent `p`. -/
+/-- *Invariance under structomorphisms of the source.* For a {lean}`G`-structomorphism
+$`e : X' \to X`, a map $`u : X \to M` is a local Sobolev map for {lean}`G` exactly when $`u \circ e`
+is one, for every order {lean}`k` and exponent {lean}`p`. -/
 theorem memWkpLocMapGroupoid_comp_iff (e : Structomorph G X' X) :
     MemWkpLocMapGroupoid G J I p k (u ∘ e.toHomeomorph) ↔ MemWkpLocMapGroupoid G J I p k u := by
   simpa only [preimage_univ, memWkpLocMapOnGroupoid_univ] using
@@ -151,16 +162,16 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {p : ENNReal} {k : ℕ} {u : X → M} {s : Set X} {n : WithTop ℕ∞}
 
-/-- **Precomposition with a biholomorphism.** If `u` is a local Sobolev map on `s` and
-`f : X' → X` is a biholomorphism, then `u ∘ f` is a local Sobolev map on `f ⁻¹' s`, of the same
-order and exponent. -/
+/-- *Precomposition with a biholomorphism.* If {lean}`u` is a local Sobolev map on {lean}`s` and
+$`f : X' \to X` is a biholomorphism, then $`u \circ f` is a local Sobolev map on {lean}`f ⁻¹' s`, of
+the same order and exponent. -/
 theorem MemWkpLocMapOn.comp_diffeomorph (hu : MemWkpLocMapOn I p k u s)
     (f : X' ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) (hn : 1 ≤ n) : MemWkpLocMapOn I p k (u ∘ f) (f ⁻¹' s) :=
   hu.comp_of_forall_mem_maximalAtlas f.continuous fun _ hφ' ↦
     f.exists_mem_maximalAtlas_symm_eq_comp hn hφ'
 
-/-- **Precomposition with a biholomorphism.** If `u` is a local Sobolev map and `f : X' → X` is a
-biholomorphism, then `u ∘ f` is a local Sobolev map of the same order and exponent. -/
+/-- *Precomposition with a biholomorphism.* If {lean}`u` is a local Sobolev map and $`f : X' \to X`
+is a biholomorphism, then $`u \circ f` is a local Sobolev map of the same order and exponent. -/
 theorem MemWkpLocMap.comp_diffeomorph (hu : MemWkpLocMap I p k u)
     (f : X' ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) (hn : 1 ≤ n) : MemWkpLocMap I p k (u ∘ f) := by
   have h : MemWkpLocMapOn I p k u univ := memWkpLocMapOnGroupoid_univ.2 hu
@@ -179,17 +190,17 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {p : ENNReal} {k : ℕ} {u : X → M} {s : Set X} {n : WithTop ℕ∞}
 
-/-- **Invariance under biholomorphisms of the source.** For a biholomorphism `f : X' → X`, a map
-`u : X → M` is a local Sobolev map on `s` exactly when `u ∘ f` is one on `f ⁻¹' s`, for every
-order `k` and exponent `p`. -/
+/-- *Invariance under biholomorphisms of the source.* For a biholomorphism $`f : X' \to X`, a map
+$`u : X \to M` is a local Sobolev map on {lean}`s` exactly when $`u \circ f` is one on
+{lean}`f ⁻¹' s`, for every order {lean}`k` and exponent {lean}`p`. -/
 theorem memWkpLocMapOn_comp_diffeomorph_iff (f : X' ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) (hn : 1 ≤ n) :
     MemWkpLocMapOn I p k (u ∘ f) (f ⁻¹' s) ↔ MemWkpLocMapOn I p k u s := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.comp_diffeomorph f hn⟩
   simpa [Function.comp_def, preimage_preimage] using h.comp_diffeomorph f.symm hn
 
-/-- **Invariance under biholomorphisms of the source.** For a biholomorphism `f : X' → X`, a map
-`u : X → M` is a local Sobolev map exactly when `u ∘ f` is one, for every order `k` and exponent
-`p`. -/
+/-- *Invariance under biholomorphisms of the source.* For a biholomorphism $`f : X' \to X`, a map
+$`u : X \to M` is a local Sobolev map exactly when $`u \circ f` is one, for every order {lean}`k`
+and exponent {lean}`p`. -/
 theorem memWkpLocMap_comp_diffeomorph_iff (f : X' ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ X) (hn : 1 ≤ n) :
     MemWkpLocMap I p k (u ∘ f) ↔ MemWkpLocMap I p k u := by
   simpa only [preimage_univ, memWkpLocMapOnGroupoid_univ] using

@@ -10,63 +10,72 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The IMS localization formula for the Witten Laplacian on manifolds
 
 Witten's analytic proof of the Morse inequalities localizes the quadratic form of the Witten
-Laplacian `Δ_t = d_t^* d_t + d_t d_t^*` (`TauCeti.wittenLaplacian`) of a function `f` near the
-critical points of `f` as `t → ∞`. The tool is the **IMS localization formula** (after Ismagilov,
-Morgan and Sigal): for smooth functions `Jₐ`, indexed by a finite type, with `∑ₐ Jₐ² = 1`,
+Laplacian $`\Delta_t = d_t^* d_t + d_t d_t^*` ({name}`TauCeti.wittenLaplacian`) of a function $`f`
+near the critical points of $`f` as $`t \to \infty`. The tool is the *IMS localization formula*
+(after Ismagilov, Morgan and Sigal): for smooth functions $`J_a`, indexed by a finite type, with
+$`\sum_a J_a^2 = 1`,
 
-`∑ₐ Jₐ Δ_t (Jₐ α) = Δ_t α + (∑ₐ |grad Jₐ|²) α`
+$`\sum_a J_a \Delta_t (J_a \alpha) = \Delta_t \alpha + \left(\sum_a |\operatorname{grad} J_a|^2\right) \alpha`
 
-at every point (`TauCeti.sum_smul_wittenLaplacian_funSMulₗ_apply`). Integrated against a compactly
-supported form `α`, it splits the quadratic form of `Δ_t` along the partition of unity, at the cost
-of the potential `∑ₐ |grad Jₐ|²`, which does not depend on `t`:
+at every point ({forward}`TauCeti.sum_smul_wittenLaplacian_funSMulₗ_apply`). Integrated against a
+compactly supported form $`\alpha`, it splits the quadratic form of $`\Delta_t` along the partition
+of unity, at the cost of the potential $`\sum_a |\operatorname{grad} J_a|^2`, which does not depend
+on $`t`:
 
-`∑ₐ ∫_M ⟨Δ_t (Jₐ α), Jₐ α⟩ vol = ∫_M ⟨Δ_t α, α⟩ vol + ∫_M (∑ₐ |grad Jₐ|²) |α|² vol`
+$`\sum_a \int_M \langle \Delta_t (J_a \alpha), J_a \alpha \rangle \operatorname{vol} = \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} + \int_M \left(\sum_a |\operatorname{grad} J_a|^2\right) |\alpha|^2 \operatorname{vol}`
 
-(`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`). When `∑ₐ |grad Jₐ|² ≤ C`, the
-quadratic form of `Δ_t` at `α` is therefore at least the sum of those at the pieces `Jₐ α`, minus
-`C ∫_M |α|² vol` (`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`). The pieces may
-then be estimated separately: near a critical point by a harmonic-oscillator model, and away from
-the critical points by the potential `t² |df|²`. This is the manifold form of the Euclidean formula
-`TauCeti.sum_smul_euclideanWittenLaplacian_smul_apply`.
+({forward}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`). When
+$`\sum_a |\operatorname{grad} J_a|^2 \le C`, the quadratic form of $`\Delta_t` at $`\alpha` is
+therefore at least the sum of those at the pieces $`J_a \alpha`, minus
+$`C \int_M |\alpha|^2 \operatorname{vol}`
+({forward}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`). The pieces may then be
+estimated separately: near a critical point by a harmonic-oscillator model, and away from the
+critical points by the potential $`t^2 |df|^2`. This is the manifold form of the Euclidean formula
+{name (scope := "TauCeti.Analysis.Calculus.WittenLaplacian.Localization")}`TauCeti.sum_smul_euclideanWittenLaplacian_smul_apply`.
 
-The proof expands `Δ_t = Δ + t K_f + t² |df|²` (`TauCeti.wittenLaplacian_apply`). The Hessian
-term `K_f` is linear over smooth functions (`TauCeti.wittenHessianTerm_funSMulₗ`) and `t² |df|²` is
-a multiplication operator, so they contribute `∑ₐ Jₐ² (t K_f + t² |df|²) α = (t K_f + t² |df|²) α`.
-For the Hodge Laplacian `Δ`, the principal symbol `[[Δ, g], g] = -2 |grad g|²`
-(`TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ`) gives
+The proof expands $`\Delta_t = \Delta + t K_f + t^2 |df|^2` ({name}`TauCeti.wittenLaplacian_apply`).
+The Hessian term $`K_f` is linear over smooth functions ({name}`TauCeti.wittenHessianTerm_funSMulₗ`)
+and $`t^2 |df|^2` is a multiplication operator, so they contribute
+$`\sum_a J_a^2 (t K_f + t^2 |df|^2) \alpha = (t K_f + t^2 |df|^2) \alpha`. For the Hodge Laplacian
+$`\Delta`, the principal symbol $`[[\Delta, g], g] = -2 |\operatorname{grad} g|^2`
+({name}`TauCeti.SmoothForm.coe_lie_lie_hodgeLaplacian_funSMulₗ`) gives
 
-`g Δ (g α) = ½ Δ (g² α) + ½ g² Δα + |grad g|² α`,
+$`g \Delta (g \alpha) = \frac{1}{2} \Delta (g^2 \alpha) + \frac{1}{2} g^2 \Delta\alpha + |\operatorname{grad} g|^2 \alpha`,
 
-which sums over a partition by squares (`TauCeti.SmoothForm.sum_funSMulₗ_funSMulₗ`) to
-`Δα + (∑ₐ |grad Jₐ|²) α`.
+which sums over a partition by squares ({name}`TauCeti.SmoothForm.sum_funSMulₗ_funSMulₗ`) to
+$`\Delta\alpha + \left(\sum_a |\operatorname{grad} J_a|^2\right) \alpha`.
 
 ## Main results
 
-* `TauCeti.sum_smul_wittenLaplacian_funSMulₗ_apply`: the IMS formula for the Witten Laplacian, at
-  every point.
-* `TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`: its integrated form for compactly
-  supported forms.
-* `TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`: the resulting lower bound for
-  the quadratic form of `Δ_t` when the potential `∑ₐ |grad Jₐ|²` is bounded.
-* `TauCeti.sum_integralTopForm_inner_funSMulₗ`: a partition by squares splits the `L²` norm of a
-  compactly supported form.
-* `TauCeti.sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_funSMulₗ`: lower
-  bounds for the quadratic form of `Δ_t` at the pieces `Jₐ α` of a compactly supported form give
-  one at `α`, at the cost of the potential.
-* `TauCeti.sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`: a lower bound for the
-  quadratic form of `Δ_t` on forms supported in the support of each `Jₐ` gives one on all
-  compactly supported forms, at the cost of the potential.
+* {forward}`TauCeti.sum_smul_wittenLaplacian_funSMulₗ_apply`: the IMS formula for the Witten
+  Laplacian, at every point.
+* {forward}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`: its integrated form for
+  compactly supported forms.
+* {forward}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`: the resulting lower
+  bound for the quadratic form of $`\Delta_t` when the potential
+  $`\sum_a |\operatorname{grad} J_a|^2` is bounded.
+* {forward}`TauCeti.sum_integralTopForm_inner_funSMulₗ`: a partition by squares splits the $`L^2`
+  norm of a compactly supported form.
+* {forward}`TauCeti.sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_funSMulₗ`:
+  lower bounds for the quadratic form of $`\Delta_t` at the pieces $`J_a \alpha` of a compactly
+  supported form give one at $`\alpha`, at the cost of the potential.
+* {forward}`TauCeti.sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`: a lower bound
+  for the quadratic form of $`\Delta_t` on forms supported in the support of each $`J_a` gives one
+  on all compactly supported forms, at the cost of the potential.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692,
   Section 2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Theorem 3.2 (the IMS localization formula) and Chapter 11 (Witten's proof of the Morse
   inequalities).
 -/
@@ -87,13 +96,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ} {ι : Type*} [Fintype ι] {J : ι → C^∞⟮I, M; ℝ⟯}
 
-/-- **The IMS localization formula for the Witten Laplacian**: for smooth functions `Jₐ` on an
-oriented Riemannian manifold, indexed by a finite type, with `∑ₐ Jₐ² = 1`, at every point,
+/-- *The IMS localization formula for the Witten Laplacian*: for smooth functions $`J_a` on an
+oriented Riemannian manifold, indexed by a finite type, with $`\sum_a J_a^2 = 1`, at every point,
 
-`∑ₐ Jₐ Δ_t (Jₐ α) = Δ_t α + (∑ₐ |grad Jₐ|²) α`.
+$`\sum_a J_a \Delta_t (J_a \alpha) = \Delta_t \alpha + \left(\sum_a |\operatorname{grad} J_a|^2\right) \alpha`.
 
-The potential `∑ₐ |grad Jₐ|²` does not depend on `t`. At `t = 0` this is the IMS formula for the
-Hodge Laplacian (`TauCeti.wittenLaplacian_zero`). -/
+The potential $`\sum_a |\operatorname{grad} J_a|^2` does not depend on {lean}`t`. At $`t = 0` this
+is the IMS formula for the Hodge Laplacian ({name}`TauCeti.wittenLaplacian_zero`). -/
 theorem sum_smul_wittenLaplacian_funSMulₗ_apply (o : Manifold.Orientation I M (Fin m))
     (f : C^∞⟮I, M; ℝ⟯) (t : ℝ) (hJ : ∀ x, ∑ a, J a x ^ 2 = 1) (hkl : k + l = m)
     (α : SmoothForm I M ℝ k) (x : M) :
@@ -133,14 +142,14 @@ theorem sum_smul_wittenLaplacian_funSMulₗ_apply (o : Manifold.Orientation I M 
     hΔsum, hJ, wittenLaplacian_apply]
   module
 
-/-- **The integrated IMS localization formula for the Witten Laplacian**: for smooth functions
-`Jₐ` on an oriented Riemannian manifold, indexed by a finite type, with `∑ₐ Jₐ² = 1`, and a
-compactly supported smooth form `α`,
+/-- *The integrated IMS localization formula for the Witten Laplacian*: for smooth functions
+$`J_a` on an oriented Riemannian manifold, indexed by a finite type, with $`\sum_a J_a^2 = 1`, and a
+compactly supported smooth form {lean}`α`,
 
-`∑ₐ ∫_M ⟨Δ_t (Jₐ α), Jₐ α⟩ vol = ∫_M ⟨Δ_t α, α⟩ vol + ∫_M (∑ₐ |grad Jₐ|²) |α|² vol`.
+$`\sum_a \int_M \langle \Delta_t (J_a \alpha), J_a \alpha \rangle \operatorname{vol} = \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} + \int_M \left(\sum_a |\operatorname{grad} J_a|^2\right) |\alpha|^2 \operatorname{vol}`.
 
-So the quadratic form of `Δ_t` splits along the partition of unity, up to the potential
-`∑ₐ |grad Jₐ|²`, which does not depend on `t`. -/
+So the quadratic form of $`\Delta_t` splits along the partition of unity, up to the potential
+$`\sum_a |\operatorname{grad} J_a|^2`, which does not depend on {lean}`t`. -/
 theorem sum_integralTopForm_inner_wittenLaplacian_funSMulₗ (o : Manifold.Orientation I M (Fin m))
     (f : C^∞⟮I, M; ℝ⟯) (t : ℝ) (hJ : ∀ x, ∑ a, J a x ^ 2 = 1) (hkl : k + l = m)
     {α : SmoothForm I M ℝ k} (hα : α ∈ compactlySupportedForms I M k) :
@@ -189,14 +198,14 @@ theorem sum_integralTopForm_inner_wittenLaplacian_funSMulₗ (o : Manifold.Orien
       (wittenLaplacian o f t hkl α).val]
   ring
 
-/-- **The IMS localization inequality for the Witten Laplacian**: if the potential of a partition
-by squares is bounded, `∑ₐ |grad Jₐ|² ≤ C`, then on an oriented Riemannian manifold of positive
-dimension, for every compactly supported smooth form `α`,
+/-- *The IMS localization inequality for the Witten Laplacian*: if the potential of a partition by
+squares is bounded, $`\sum_a |\operatorname{grad} J_a|^2 \le C`, then on an oriented Riemannian
+manifold of positive dimension, for every compactly supported smooth form {lean}`α`,
 
-`∑ₐ ∫_M ⟨Δ_t (Jₐ α), Jₐ α⟩ vol ≤ ∫_M ⟨Δ_t α, α⟩ vol + C ∫_M |α|² vol`.
+$`\sum_a \int_M \langle \Delta_t (J_a \alpha), J_a \alpha \rangle \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} + C \int_M |\alpha|^2 \operatorname{vol}`.
 
-Lower bounds for the quadratic form of `Δ_t` on the localized pieces `Jₐ α` therefore give a lower
-bound for that of `α`, at a cost `C` independent of `t`. -/
+Lower bounds for the quadratic form of $`\Delta_t` on the localized pieces $`J_a \alpha` therefore
+give a lower bound for that of {lean}`α`, at a cost {lean}`C` independent of {lean}`t`. -/
 theorem sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le [NeZero m]
     (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ)
     (hJ : ∀ x, ∑ a, J a x ^ 2 = 1) {C : ℝ} (hC : ∀ x, ∑ a, ‖Manifold.mgradient I (J a) x‖ ^ 2 ≤ C)
@@ -232,14 +241,14 @@ theorem sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le [NeZero m]
   exact integralTopForm_smul_riemannianVolumeForm_nonneg o fun x ↦
     mul_nonneg (sub_nonneg.2 (hC x)) (alternatingFormInner_self_nonneg _)
 
-/-- **A partition by squares splits the `L²` norm of forms**: for smooth functions `Jₐ` on an
-oriented Riemannian manifold, indexed by a finite type, with `∑ₐ Jₐ² = 1`, and a compactly
-supported smooth form `α`,
+/-- *A partition by squares splits the $`L^2` norm of forms*: for smooth functions $`J_a` on an
+oriented Riemannian manifold, indexed by a finite type, with $`\sum_a J_a^2 = 1`, and a compactly
+supported smooth form {lean}`α`,
 
-`∑ₐ ∫_M |Jₐ α|² vol = ∫_M |α|² vol`.
+$`\sum_a \int_M |J_a \alpha|^2 \operatorname{vol} = \int_M |\alpha|^2 \operatorname{vol}`.
 
 This is the companion of the IMS formula
-(`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`) for the `L²` norm. -/
+({name}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`) for the $`L^2` norm. -/
 theorem sum_integralTopForm_inner_funSMulₗ (o : Manifold.Orientation I M (Fin m))
     (hJ : ∀ x, ∑ a, J a x ^ 2 = 1)
     {α : SmoothForm I M ℝ k} (hα : α ∈ compactlySupportedForms I M k) :
@@ -265,12 +274,15 @@ theorem sum_integralTopForm_inner_funSMulₗ (o : Manifold.Orientation I M (Fin 
   funext x
   simp only [Finset.sum_apply, ← Finset.sum_smul, ← Finset.sum_mul, hJ, one_mul]
 
-/-- **Lower bounds for the pieces of a form give one for the form.** Let `Jₐ` be smooth functions
-on an oriented Riemannian manifold of positive dimension, indexed by a finite type, with
-`∑ₐ Jₐ² = 1` and potential `∑ₐ |grad Jₐ|² ≤ C`. If a compactly supported smooth form `α` has
-pieces `Jₐ α` satisfying `e ∫_M |Jₐ α|² vol ≤ ∫_M ⟨Δ_t (Jₐ α), Jₐ α⟩ vol` for every `a`, then
+/-- *Lower bounds for the pieces of a form give one for the form.* Let $`J_a` be smooth functions on
+an oriented Riemannian manifold of positive dimension, indexed by a finite type, with
+$`\sum_a J_a^2 = 1` and potential $`\sum_a |\operatorname{grad} J_a|^2 \le C`. If a compactly
+supported smooth form {lean}`α` has pieces $`J_a \alpha` satisfying
+$`e \int_M |J_a \alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t (J_a \alpha), J_a \alpha \rangle \operatorname{vol}`
+for every $`a`, then
 
-`(e - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`. -/
+$`(e - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`.
+-/
 theorem sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_funSMulₗ [NeZero m]
     (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ)
     (hJ : ∀ x, ∑ a, J a x ^ 2 = 1) {C : ℝ} (hC : ∀ x, ∑ a, ‖Manifold.mgradient I (J a) x‖ ^ 2 ≤ C)
@@ -291,16 +303,17 @@ theorem sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_funS
   have hIMS := sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le o f t hJ hC hkl hα
   linarith
 
-/-- **Local lower bounds for the Witten Laplacian give a global one.** Let `Jₐ` be smooth functions
+/-- *Local lower bounds for the Witten Laplacian give a global one.* Let $`J_a` be smooth functions
 on an oriented Riemannian manifold of positive dimension, indexed by a finite type, with
-`∑ₐ Jₐ² = 1` and potential `∑ₐ |grad Jₐ|² ≤ C`. If for each `a`, every compactly supported smooth
-form `β` supported in the support of `Jₐ` satisfies `e ∫_M |β|² vol ≤ ∫_M ⟨Δ_t β, β⟩ vol`, then
-every compactly supported smooth form `α` satisfies
+$`\sum_a J_a^2 = 1` and potential $`\sum_a |\operatorname{grad} J_a|^2 \le C`. If for each $`a`,
+every compactly supported smooth form $`\beta` supported in the support of $`J_a` satisfies
+$`e \int_M |\beta|^2 \operatorname{vol} \le \int_M \langle \Delta_t \beta, \beta \rangle \operatorname{vol}`,
+then every compactly supported smooth form {lean}`α` satisfies
 
-`(e - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`.
+$`(e - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`.
 
-The local bounds are applied to the pieces `Jₐ α`, and the IMS localization inequality
-(`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`) reassembles them. -/
+The local bounds are applied to the pieces $`J_a \alpha`, and the IMS localization inequality
+({name}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ_le`) reassembles them. -/
 theorem sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian [NeZero m]
     (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ)
     (hJ : ∀ x, ∑ a, J a x ^ 2 = 1) {C : ℝ} (hC : ∀ x, ∑ a, ‖Manifold.mgradient I (J a) x‖ ^ 2 ≤ C)

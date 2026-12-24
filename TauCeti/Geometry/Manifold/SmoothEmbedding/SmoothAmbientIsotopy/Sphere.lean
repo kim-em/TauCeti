@@ -10,56 +10,59 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.SphereBoost
 public import TauCeti.Geometry.Diffeomorphism.Sphere
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matching two circles in a sphere to first order by an ambient isotopy
 
-Let `K` be a smooth embedding of the circle into the unit sphere `Sⁿ` of a real inner product
-space `E`, with `n ≥ 2`, and let `L` be a loop in `Sⁿ` which is differentiable with injective
-derivative at a point `z₀` of the circle, for instance another embedding. Then `K` is smoothly
-ambient isotopic to an embedding `K'` which agrees with `L` to first order at `z₀`: `K'` and `L`
-take the same value and have the same derivative at `z₀`
-(`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`). For knots in `S³` and `L` a
-great circle, this makes a knot tangent to the standard unknot at a point, the first step in
-making it standard near that point, as the connected sum of knots requires.
+Let $`K` be a smooth embedding of the circle into the unit sphere $`S^n` of a real inner product
+space $`E`, with $`n \ge 2`, and let $`L` be a loop in $`S^n` which is differentiable with injective
+derivative at a point $`z_0` of the circle, for instance another embedding. Then $`K` is smoothly
+ambient isotopic to an embedding $`K'` which agrees with $`L` to first order at $`z_0`: $`K'` and
+$`L` take the same value and have the same derivative at $`z_0`
+({forward}`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`). For knots in $`S^3`
+and $`L` a great circle, this makes a knot tangent to the standard unknot at a point, the first step
+in making it standard near that point, as the connected sum of knots requires.
 
-The isotopy is a rotation followed by a boost. Read the two circles along `Circle.exp` in `E`, and
-write `x`, `y` for the points of `K` and `L` over `z₀ = exp (t i)` and `v`, `w` for their
-velocities there. Each velocity is tangent to the sphere
-(`TauCeti.inner_deriv_coe_comp_circleExp_eq_zero`) and nonzero, since both loops have injective
-derivative at `z₀` (`TauCeti.deriv_coe_comp_circleExp_ne_zero`). A rotation diffeotopy carries
-`x` to `y` and the direction of `v` to that of `w`
-(`TauCeti.exists_diffeotopy_final_apply_eq_and_apply_eq`); this is where `n ≥ 2` is used. The
-boost of rapidity `log (‖w‖ / ‖v‖)` toward `-y` then fixes `y` and multiplies the tangent vectors
-at `y` by `‖w‖ / ‖v‖` (`TauCeti.fderiv_sphereBoost_neg_self_apply`), which corrects the speed.
-Since the velocity read along `Circle.exp` determines the derivative
-(`TauCeti.mfderiv_eq_of_deriv_coe_comp_circleExp_eq`), the moved embedding agrees with `L` to first
-order.
+The isotopy is a rotation followed by a boost. Read the two circles along {name}`Circle.exp` in
+$`E`, and write $`x`, $`y` for the points of $`K` and $`L` over $`z_0 = \exp(t(i))` and $`v`, $`w`
+for their velocities there. Each velocity is tangent to the sphere
+({name}`TauCeti.inner_deriv_coe_comp_circleExp_eq_zero`) and nonzero, since both loops have
+injective derivative at $`z_0` ({name}`TauCeti.deriv_coe_comp_circleExp_ne_zero`). A rotation
+diffeotopy carries $`x` to $`y` and the direction of $`v` to that of $`w`
+({name}`TauCeti.exists_diffeotopy_final_apply_eq_and_apply_eq`); this is where $`n \ge 2` is used.
+The boost of rapidity $`\log (\|w\| / \|v\|)` toward $`-y` then fixes $`y` and multiplies the
+tangent vectors at $`y` by $`\|w\| / \|v\|` ({name}`TauCeti.fderiv_sphereBoost_neg_self_apply`),
+which corrects the speed. Since the velocity read along {name}`Circle.exp` determines the derivative
+({name}`TauCeti.mfderiv_eq_of_deriv_coe_comp_circleExp_eq`), the moved embedding agrees with $`L` to
+first order.
 
-For `n = 1` the statement is false: an isotopy of the circle cannot reverse the orientation of an
+For $`n = 1` the statement is false: an isotopy of the circle cannot reverse the orientation of an
 embedding of the circle into itself.
 
-More coarsely, an embedding of any manifold into `Sⁿ` moved by two linear isometries of the same
+More coarsely, an embedding of any manifold into $`S^n` moved by two linear isometries of the same
 determinant gives smoothly ambient isotopic embeddings
-(`TauCeti.SmoothEmbedding.smoothAmbientIsotopic_transDiffeomorph_unitSphereDiffeomorph`), since an
-isometry of determinant `1` restricts to the final map of a rotation diffeotopy
-(`TauCeti.exists_diffeotopy_final_apply_eq_of_det_eq_one`). For knots in `S³` this says that the
-mirror image does not depend on the reflection used to form it.
+({forward}`TauCeti.SmoothEmbedding.smoothAmbientIsotopic_transDiffeomorph_unitSphereDiffeomorph`),
+since an isometry of determinant $`1` restricts to the final map of a rotation diffeotopy
+({name}`TauCeti.exists_diffeotopy_final_apply_eq_of_det_eq_one`). For knots in $`S^3` this says that
+the mirror image does not depend on the reflection used to form it.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`: a smooth embedding of the
-  circle into a sphere of dimension at least two is smoothly ambient isotopic to one agreeing to
+* {forward}`TauCeti.SmoothEmbedding.exists_smoothAmbientIsotopic_mfderiv_eq`: a smooth embedding of
+  the circle into a sphere of dimension at least two is smoothly ambient isotopic to one agreeing to
   first order at a given point with any loop that has injective derivative there.
-* `TauCeti.SmoothEmbedding.smoothAmbientIsotopic_transDiffeomorph_unitSphereDiffeomorph`: moving
-  an embedding into a sphere by two linear isometries of the same determinant gives smoothly
+* {forward}`TauCeti.SmoothEmbedding.smoothAmbientIsotopic_transDiffeomorph_unitSphereDiffeomorph`:
+  moving an embedding into a sphere by two linear isometries of the same determinant gives smoothly
   ambient isotopic embeddings.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for diffeotopies
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for diffeotopies
   and ambient isotopy.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Springer GTM 175 (1997), Chapter 1, for
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Springer GTM 175 (1997), Chapter 1, for
   the connected sum of knots.
 -/
 
@@ -75,12 +78,12 @@ namespace TauCeti.SmoothEmbedding
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {k : ℕ∞ω}
 
-/-- **Matching two circles in a sphere to first order.** In the unit sphere `Sⁿ` of a real inner
-product space, `n ≥ 2`, a `C^k` embedding `K` of the circle, `k ≠ 0`, is smoothly ambient isotopic
-to an embedding `K'` which agrees to first order at a given point `z₀` with a given loop `L`
-with injective derivative at `z₀` (so `L` is differentiable at `z₀`, the derivative of a
-non-differentiable map being the junk value `0`): `K' z₀ = L z₀`, and `K'` and `L` have the same
-derivative at `z₀`. -/
+/-- *Matching two circles in a sphere to first order.* In the unit sphere $`S^n` of a real inner
+product space, $`n \ge 2`, a $`C^k` embedding {lean}`K` of the circle, $`k \ne 0`, is smoothly
+ambient isotopic to an embedding $`K'` which agrees to first order at a given point {lean}`z₀` with
+a given loop {lean}`L` with injective derivative at {lean}`z₀` (so {lean}`L` is differentiable at
+{lean}`z₀`, the derivative of a non-differentiable map being the junk value $`0`):
+$`K' z_0 = L z_0`, and $`K'` and {lean}`L` have the same derivative at {lean}`z₀`. -/
 theorem exists_smoothAmbientIsotopic_mfderiv_eq (hn : 2 ≤ n) (hk : k ≠ 0)
     (K : SmoothEmbedding (𝓡 1) (𝓡 n) k Circle (sphere (0 : E) 1))
     {L : Circle → sphere (0 : E) 1} {z₀ : Circle}
@@ -141,10 +144,10 @@ theorem exists_smoothAmbientIsotopic_mfderiv_eq (hn : 2 ≤ n) (hk : k ≠ 0)
   change fderiv ℝ (sphereBoost (-y) a) (e x) (e v) = w
   exact e.toLinearIsometry.fderiv_sphereBoost_log_apply_eq hy hex hxv hev
 
-/-- **Isometries of the same determinant give ambient isotopic embeddings.** Moving a `C^k`
-embedding into the unit sphere `Sⁿ` by two linear isometries of `E` with the same determinant gives
+/-- *Isometries of the same determinant give ambient isotopic embeddings.* Moving a $`C^k` embedding
+into the unit sphere $`S^n` by two linear isometries of {lean}`E` with the same determinant gives
 smoothly ambient isotopic embeddings. The second isometry is the first followed by an isometry of
-determinant `1`, the final map of a rotation diffeotopy of the sphere. -/
+determinant $`1`, the final map of a rotation diffeotopy of the sphere. -/
 theorem smoothAmbientIsotopic_transDiffeomorph_unitSphereDiffeomorph {EM HM M : Type*}
     [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
     {I : ModelWithCorners ℝ EM HM} [TopologicalSpace M] [ChartedSpace HM M]

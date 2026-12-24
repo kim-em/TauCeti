@@ -9,43 +9,49 @@ public import TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The round sphere of radius `r`
+# The round sphere of radius $`r`
 
-The round `n`-sphere `Sⁿ(r)` of radius `r > 0` is the unit sphere `Sⁿ` of a real inner product
-space `E` of dimension `n + 1`, carrying `r²` times its round metric. This is the metric induced by
-the embedding `p ↦ r • p` of the unit sphere into `E`, whose image is the sphere of radius `r`.
+The round $`n`-sphere $`S^n(r)` of radius $`r > 0` is the unit sphere $`S^n` of a real inner product
+space $`E` of dimension $`n + 1`, carrying $`r^2` times its round metric. This is the metric induced
+by the embedding $`p \mapsto r \cdot p` of the unit sphere into $`E`, whose image is the sphere of
+radius $`r`.
 
-Since the unit sphere has scalar curvature `n (n - 1)` and multiplying a metric by `c > 0`
-multiplies its scalar curvature by `c⁻¹`, the scalar curvature of `Sⁿ(r)` is `n (n - 1) / r²`.
-Hence `Sⁿ(r)` has positive scalar curvature exactly when `n ≥ 2`: the two-point sphere `S⁰` and
-the circle `S¹` are flat.
+Since the unit sphere has scalar curvature $`n(n - 1)` and multiplying a metric by $`c > 0`
+multiplies its scalar curvature by $`c^{-1}`, the scalar curvature of $`S^n(r)` is
+$`n (n - 1) / r^2`. Hence $`S^n(r)` has positive scalar curvature exactly when $`n \ge 2`: the
+two-point sphere $`S^0` and the circle $`S^1` are flat.
 
-Likewise the unit sphere has constant sectional curvature `1`, and multiplying a metric by `c > 0`
-multiplies its sectional curvature by `c⁻¹`, so `Sⁿ(r)` has constant sectional curvature `1 / r²`.
+Likewise the unit sphere has constant sectional curvature $`1`, and multiplying a metric by $`c > 0`
+multiplies its sectional curvature by $`c^{-1}`, so $`S^n(r)` has constant sectional curvature
+$`1 / r^2`.
 
 ## Main definitions
 
-* `TauCeti.sphereRoundMetricOfRadius`: the round metric of radius `r` on the unit sphere.
+* {forward}`TauCeti.sphereRoundMetricOfRadius`: the round metric of radius $`r` on the unit sphere.
 
 ## Main statements
 
-* `TauCeti.sphereRoundMetricOfRadius_inner_eq_inner_mvfderiv_smul`: the round metric of radius `r`
-  is induced by the embedding `p ↦ r • p`.
-* `TauCeti.isConstantCurvatureTensor_sphereRoundMetricOfRadius` and
-  `TauCeti.hasConstantSectionalCurvature_sphereRoundMetricOfRadius`: the round sphere of radius
-  `r` has constant sectional curvature `1 / r²`.
-* `TauCeti.scalarCurvature_sphereRoundMetricOfRadius`: the round `n`-sphere of radius `r` has
-  scalar curvature `n (n - 1) / r²`.
-* `TauCeti.ricciTensor_sphereRoundMetricOfRadius`: it is Einstein with constant `(n - 1) / r²`.
-* `TauCeti.hasPositiveScalarCurvature_sphereRoundMetricOfRadius_iff`: the round `n`-sphere of
-  radius `r` has positive scalar curvature if and only if `2 ≤ n`.
+* {forward}`TauCeti.sphereRoundMetricOfRadius_inner_eq_inner_mvfderiv_smul`: the round metric of
+  radius $`r` is induced by the embedding $`p \mapsto r \cdot p`.
+* {forward}`TauCeti.isConstantCurvatureTensor_sphereRoundMetricOfRadius` and
+  {forward}`TauCeti.hasConstantSectionalCurvature_sphereRoundMetricOfRadius`: the round sphere of
+  radius $`r` has constant sectional curvature $`1 / r^2`.
+* {forward}`TauCeti.scalarCurvature_sphereRoundMetricOfRadius`: the round $`n`-sphere of radius $`r`
+  has scalar curvature $`n (n - 1) / r^2`.
+* {forward}`TauCeti.ricciTensor_sphereRoundMetricOfRadius`: it is Einstein with constant
+  $`(n - 1) / r^2`.
+* {forward}`TauCeti.hasPositiveScalarCurvature_sphereRoundMetricOfRadius_iff`: the round $`n`-sphere
+  of radius $`r` has positive scalar curvature if and only if $`2 \le n`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
-  Chapter 3 (the round sphere of radius `R`) and Chapter 8 (its curvature).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
+  Chapter 3 (the round sphere of radius $`R`) and Chapter 8 (its curvature).
 -/
 
 public section
@@ -60,23 +66,23 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {r : ℝ}
 
-/-- The round metric of radius `r > 0` on the unit `n`-sphere: `r²` times the round metric. It is
-the metric induced by the embedding `p ↦ r • p` onto the sphere of radius `r`; see
-`sphereRoundMetricOfRadius_inner_eq_inner_mvfderiv_smul`. -/
+/-- The round metric of radius $`r > 0` on the unit {lean}`n`-sphere: $`r^2` times the round metric.
+It is the metric induced by the embedding $`p \mapsto r \cdot p` onto the sphere of radius
+{lean}`r`; see {forward}`sphereRoundMetricOfRadius_inner_eq_inner_mvfderiv_smul`. -/
 def sphereRoundMetricOfRadius (r : ℝ) (hr : 0 < r) :
     ContMDiffRiemannianMetric (𝓡 n) ∞ (EuclideanSpace ℝ (Fin n))
       (fun x : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) x) :=
   ((sphereRoundMetric (E := E)).ofLE le_top).rescale (fun _ ↦ r ^ 2) contMDiff_const
     fun _ ↦ pow_pos hr 2
 
-/-- Unfolding lemma for `sphereRoundMetricOfRadius`. -/
+/-- Unfolding lemma for {name}`sphereRoundMetricOfRadius`. -/
 theorem sphereRoundMetricOfRadius_def (hr : 0 < r) :
     sphereRoundMetricOfRadius (E := E) (n := n) r hr =
       ((sphereRoundMetric (E := E)).ofLE le_top).rescale (fun _ ↦ r ^ 2) contMDiff_const
         fun _ ↦ pow_pos hr 2 :=
   (rfl)
 
-/-- The round metric of radius `r` is `r²` times the round inner product. -/
+/-- The round metric of radius {lean}`r` is $`r^2` times the round inner product. -/
 @[simp]
 theorem sphereRoundMetricOfRadius_inner (hr : 0 < r) (p : sphere (0 : E) 1)
     (v w : TangentSpace (𝓡 n) p) :
@@ -84,8 +90,8 @@ theorem sphereRoundMetricOfRadius_inner (hr : 0 < r) (p : sphere (0 : E) 1)
   rw [sphereRoundMetricOfRadius, ContMDiffRiemannianMetric.rescale_inner,
     ContMDiffRiemannianMetric.ofLE_inner, sphereRoundMetric_inner, inner_tangentSpace_sphere]
 
-/-- Multiplying the round metric of radius `r` by the constant `c²` gives the round metric of
-radius `c * r`. -/
+/-- Multiplying the round metric of radius {lean}`r` by the constant $`c^2` gives the round metric
+of radius $`c \cdot r`. -/
 theorem rescale_sphereRoundMetricOfRadius {c : ℝ} (hr : 0 < r) (hc : 0 < c) :
     (sphereRoundMetricOfRadius (E := E) (n := n) r hr).rescale (fun _ ↦ c ^ 2) contMDiff_const
         (fun _ ↦ pow_pos hc 2) =
@@ -94,16 +100,17 @@ theorem rescale_sphereRoundMetricOfRadius {c : ℝ} (hr : 0 < r) (hc : 0 < c) :
   rw [ContMDiffRiemannianMetric.rescale_inner, sphereRoundMetricOfRadius_inner,
     sphereRoundMetricOfRadius_inner, ← mul_assoc, ← mul_pow]
 
-/-- The differential of `q ↦ r • q` on the unit sphere is `r` times the differential of the
-inclusion of the unit sphere. -/
+/-- The differential of $`q \mapsto r \cdot q` on the unit sphere is {lean}`r` times the
+differential of the inclusion of the unit sphere. -/
 theorem mvfderiv_const_smul_coe_sphere (r : ℝ) (p : sphere (0 : E) 1) :
     mvfderiv (𝓡 n) (fun q : sphere (0 : E) 1 ↦ r • (q : E)) p =
       r • mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) p := by
   have hι := (contMDiff_coe_sphere (E := E) (n := n) (m := 1) p).mdifferentiableAt one_ne_zero
   simp [mvfderiv_fun_smul mdifferentiableAt_const hι, mvfderiv_const]
 
-/-- The round metric of radius `r` is the metric induced by the embedding `p ↦ r • p` of the unit
-sphere into `E`, whose image is the sphere of radius `r`. -/
+/-- The round metric of radius {lean}`r` is the metric induced by the embedding
+$`p \mapsto r \cdot p` of the unit sphere into {lean}`E`, whose image is the sphere of radius
+{lean}`r`. -/
 theorem sphereRoundMetricOfRadius_inner_eq_inner_mvfderiv_smul (hr : 0 < r)
     (p : sphere (0 : E) 1) (v w : TangentSpace (𝓡 n) p) :
     (sphereRoundMetricOfRadius r hr).inner p v w =
@@ -113,8 +120,9 @@ theorem sphereRoundMetricOfRadius_inner_eq_inner_mvfderiv_smul (hr : 0 < r)
     real_inner_smul_left, real_inner_smul_right, sphereRoundMetricOfRadius_inner,
     inner_tangentSpace_sphere, ← mul_assoc, sq]
 
-/-- The round sphere of radius `r` has the constant-curvature tensor with parameter `1 / r²`:
-`R(w, u) v = r⁻² (⟪u, v⟫ w - ⟪w, v⟫ u)` for its metric `⟪·, ·⟫`. -/
+/-- The round sphere of radius {lean}`r` has the constant-curvature tensor with parameter
+$`1 / r^2`: $`R(w, u) v = r^{-2} (\langle u, v \rangle w - \langle w, v \rangle u)` for its metric
+$`\langle \cdot, \cdot \rangle`. -/
 theorem isConstantCurvatureTensor_sphereRoundMetricOfRadius (hr : 0 < r) :
     (sphereRoundMetricOfRadius (E := E) (n := n) r hr).IsConstantCurvatureTensor (r ^ 2)⁻¹ := by
   rw [sphereRoundMetricOfRadius,
@@ -122,8 +130,8 @@ theorem isConstantCurvatureTensor_sphereRoundMetricOfRadius (hr : 0 < r) :
     mul_inv_cancel₀ (pow_pos hr 2).ne']
   exact isConstantCurvatureTensor_sphereRoundMetric_ofLE
 
-/-- **Sectional curvature of the round sphere.** The round sphere of radius `r` has constant
-sectional curvature `1 / r²`. -/
+/-- *Sectional curvature of the round sphere.* The round sphere of radius {lean}`r` has constant
+sectional curvature $`1 / r^2`. -/
 theorem hasConstantSectionalCurvature_sphereRoundMetricOfRadius (hr : 0 < r) :
     letI : RiemannianBundle (fun x : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) x) :=
       ⟨(sphereRoundMetricOfRadius r hr).toRiemannianMetric⟩
@@ -136,8 +144,8 @@ theorem hasConstantSectionalCurvature_sphereRoundMetricOfRadius (hr : 0 < r) :
     (ContMDiffRiemannianMetric.IsConstantCurvatureTensor.curvatureTensor_eq _ _
       (isConstantCurvatureTensor_sphereRoundMetricOfRadius hr))
 
-/-- **Scalar curvature of the round sphere.** The round `n`-sphere of radius `r` has scalar
-curvature `n (n - 1) / r²`. -/
+/-- *Scalar curvature of the round sphere.* The round {lean}`n`-sphere of radius {lean}`r` has
+scalar curvature $`n (n - 1) / r^2`. -/
 @[simp]
 theorem scalarCurvature_sphereRoundMetricOfRadius (hr : 0 < r) (p : sphere (0 : E) 1) :
     (sphereRoundMetricOfRadius (E := E) (n := n) r hr).scalarCurvature p =
@@ -146,7 +154,7 @@ theorem scalarCurvature_sphereRoundMetricOfRadius (hr : 0 < r) (p : sphere (0 : 
     scalarCurvature_sphereRoundMetric_ofLE, inv_mul_eq_div]
   exact pow_pos hr 2
 
-/-- The round `n`-sphere of radius `r` is Einstein with constant `(n - 1) / r²`. -/
+/-- The round {lean}`n`-sphere of radius {lean}`r` is Einstein with constant $`(n - 1) / r^2`. -/
 theorem ricciTensor_sphereRoundMetricOfRadius (hr : 0 < r) (p : sphere (0 : E) 1)
     (u v : TangentSpace (𝓡 n) p) :
     (letI : RiemannianBundle (fun x : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) x) :=
@@ -164,7 +172,8 @@ theorem ricciTensor_sphereRoundMetricOfRadius (hr : 0 < r) (p : sphere (0 : E) 1
     ContMDiffRiemannianMetric.inner_riemannianBundle]
   rw [div_eq_mul_inv]
 
-/-- The round `n`-sphere of radius `r` has positive scalar curvature if and only if `2 ≤ n`. -/
+/-- The round {lean}`n`-sphere of radius {lean}`r` has positive scalar curvature if and only if
+$`2 \le n`. -/
 @[simp]
 theorem hasPositiveScalarCurvature_sphereRoundMetricOfRadius_iff (hr : 0 < r) :
     (sphereRoundMetricOfRadius (E := E) (n := n) r hr).HasPositiveScalarCurvature ↔ 2 ≤ n := by
@@ -180,7 +189,7 @@ theorem hasPositiveScalarCurvature_sphereRoundMetricOfRadius_iff (hr : 0 < r) :
     scalarCurvature_sphereRoundMetricOfRadius, div_pos_iff_of_pos_right (pow_pos hr 2), hpos]
   exact ⟨fun h ↦ h p, fun h _ ↦ h⟩
 
-/-- The round `n`-sphere of every radius has positive scalar curvature when `2 ≤ n`. -/
+/-- The round {lean}`n`-sphere of every radius has positive scalar curvature when $`2 \le n`. -/
 theorem hasPositiveScalarCurvature_sphereRoundMetricOfRadius (hr : 0 < r) (hn : 2 ≤ n) :
     (sphereRoundMetricOfRadius (E := E) (n := n) r hr).HasPositiveScalarCurvature :=
   (hasPositiveScalarCurvature_sphereRoundMetricOfRadius_iff hr).2 hn

@@ -8,14 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersed lines which are an affine line outside a compact set
 
-An injective `C^n` immersion `f : ℝ → V`, `1 ≤ n`, into a finite-dimensional real normed space,
-which agrees with an affine line `s ↦ p + s • e` outside a compact set, is a smooth embedding
-(`TauCeti.isSmoothEmbedding_of_eq_line`): such a map is proper, so
-`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap` applies.
+An injective $`C^n` immersion $`f : \mathbb{R} \to V`, $`1 \le n`, into a finite-dimensional real
+normed space, which agrees with an affine line $`s \mapsto p + s \cdot e` outside a compact set, is
+a smooth embedding ({forward}`TauCeti.isSmoothEmbedding_of_eq_line`): such a map is proper, so
+{name}`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap` applies.
 -/
 
 public section
@@ -27,9 +30,9 @@ open scoped _root_.Manifold ContDiff
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- An injective `C^n` immersion of the line, `1 ≤ n`, which is an affine line outside a compact
+/-- An injective $`C^n` immersion of the line, $`1 \le n`, which is an affine line outside a compact
 set, is a smooth embedding: it is proper, so
-`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap` applies. -/
+{name}`Manifold.IsImmersion.isSmoothEmbedding_of_isProperMap` applies. -/
 theorem isSmoothEmbedding_of_eq_line {n : ℕ∞ω} (hn : 1 ≤ n) {f : ℝ → V}
     (hf : ContDiff ℝ n f) (hinj : Injective f) {f' : ℝ → V} (hder : ∀ s, HasDerivAt f (f' s) s)
     (hf' : ∀ s, f' s ≠ 0) {p e : V} (he : e ≠ 0) {R : ℝ}

@@ -13,72 +13,78 @@ import TauCeti.Geometry.Manifold.Riemannian.Submersion.Connection
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 
+set_option doc.verso true
+
 /-!
 # O'Neill's horizontal curvature equations for a Riemannian submersion
 
-For a Riemannian submersion `f : M → N` between smooth Riemannian manifolds, O'Neill's horizontal
-curvature equation expresses the horizontal part of the curvature of `M` in terms of the curvature
-of `N` and O'Neill's horizontal tensor `A` (`IsRiemannianSubmersion.oneillA`). Under the curvature
-convention `R(X, Y)Z = ∇_X ∇_Y Z - ∇_Y ∇_X Z - ∇_[X, Y] Z` and
-`Rm(u, v, w, z) = ⟪R(u, v)w, z⟫`, for base tangent vectors `u, v, w, z` at `f x` with horizontal
-lifts `u', v', w', z'` at `x`:
+For a Riemannian submersion $`f : M \to N` between smooth Riemannian manifolds, O'Neill's
+horizontal curvature equation expresses the horizontal part of the curvature of $`M` in terms of
+the curvature of $`N` and O'Neill's horizontal tensor $`A`
+({name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`IsRiemannianSubmersion.oneillA`). Under
+the curvature convention $`R(X, Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z`
+and $`\operatorname{Rm}(u, v, w, z) = \langle R(u, v)w, z\rangle`, for base tangent vectors
+$`u, v, w, z` at $`f(x)` with horizontal lifts $`u', v', w', z'` at $`x`:
 
-* the horizontal projection of `R_M(u', v')w'` is
-  `horizontalLift x (R_N(u, v)w) + A_u'(A_v' w') - A_v'(A_u' w') - 2 A_w'(A_u' v')`;
-* the `(0, 4)` Riemann curvature tensors satisfy
-  `Rm_N(u, v, w, z) = Rm_M(u', v', w', z') + ⟪A_v' w', A_u' z'⟫ - ⟪A_u' w', A_v' z'⟫`
-  `- 2 ⟪A_u' v', A_w' z'⟫`;
+* the horizontal projection of $`R_M(u', v')w'` is
+  $`\operatorname{horizontalLift}(x, R_N(u, v)w) + A_{u'}(A_{v'} w') - A_{v'}(A_{u'} w') - 2 A_{w'}(A_{u'} v')`;
+* the $`(0, 4)` Riemann curvature tensors satisfy
+  $`\operatorname{Rm}_N(u, v, w, z) = \operatorname{Rm}_M(u', v', w', z') + \langle A_{v'} w', A_{u'} z'\rangle - \langle A_{u'} w', A_{v'} z'\rangle`
+  $`- 2 \langle A_{u'} v', A_{w'} z'\rangle`;
 * the sectional curvatures satisfy
-  `K_N(u, v) = K_M(u', v') + 3 ‖A_u' v'‖² / det(Gram(u, v))`,
-  which reduces on orthonormal horizontal pairs to `K_N(df_x u, df_x v) = K_M(u, v) + 3 ‖A_u v‖²`
-  and on horizontal vector fields `X, Y` to
-  `K_N(df_x(X x), df_x(Y x)) = K_M(X x, Y x) + (3 / 4) ‖v [X, Y]_x‖² / det(Gram(X x, Y x))`.
+  $`K_N(u, v) = K_M(u', v') + 3 \|A_{u'} v'\|^2 / \det(\operatorname{Gram}(u, v))`,
+  which reduces on orthonormal horizontal pairs to
+  $`K_N(df_x(u), df_x(v)) = K_M(u, v) + 3 \|A_u v\|^2` and on horizontal vector fields $`X, Y` to
+  $`K_N(df_x(X(x)), df_x(Y(x))) = K_M(X(x), Y(x)) + \frac{3}{4} \|\mathrm{v}[X, Y]_x\|^2 / \det(\operatorname{Gram}(X(x), Y(x)))`.
 
 In particular, a Riemannian submersion is sectional-curvature non-decreasing on horizontal planes:
-`K_M(u', v') ≤ K_N(u, v)`, with equality on any pair if and only if `A_u' v' = 0`, and equality on
-every pair at `f x` if and only if `oneillA x = 0` (as verified for Riemannian products in
-`TauCeti.Geometry.Manifold.Riemannian.Submersion.Prod`). Summing over an orthonormal basis of
-`T_(f x) N` expresses the Ricci and scalar curvatures of `N` in terms of horizontal curvature
-components of `M` and squared norms of `A`.
+$`K_M(u', v') \le K_N(u, v)`, with equality on any pair if and only if $`A_{u'} v' = 0`, and
+equality on every pair at $`f(x)` if and only if $`\operatorname{oneillA}(x) = 0` (as verified for
+Riemannian products in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Prod`). Summing over an
+orthonormal basis of $`T_{f(x)} N` expresses the Ricci and scalar curvatures of $`N` in terms of
+horizontal curvature components of $`M` and squared norms of $`A`.
 
 The operator-level formulas require no Hausdorff assumptions. Pointwise tensor, sectional, Ricci,
-and scalar identities assume `[T2Space M] [T2Space N]` so tangent vectors extend globally to smooth
-fields. Neither boundarylessness, completeness, compactness, nor global surjectivity of `f` is
-assumed, except surjectivity when transferring a global lower curvature bound to all of `N`.
+and scalar identities assume {name}`T2Space` instances on $`M` and $`N` so tangent vectors extend
+globally to smooth fields. Neither boundarylessness, completeness, compactness, nor global
+surjectivity of $`f` is assumed, except surjectivity when transferring a global lower curvature
+bound to all of $`N`.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.starProjection_orthogonal_ker_curvatureOperator_horizontalLift`
-  and `TauCeti.IsRiemannianSubmersion.inner_curvatureOperator_horizontalLift`: O'Neill's
-  horizontal curvature equations at the operator level on smooth base vector fields.
-* `TauCeti.IsRiemannianSubmersion.starProjection_orthogonal_ker_curvatureTensor_horizontalLift` and
-  `TauCeti.IsRiemannianSubmersion.curvatureTensor_eq_mfderiv_horizontalLift_add`: the horizontal
-  part of `R_M` and the pushforward formula for `R_N`.
-* `TauCeti.IsRiemannianSubmersion.riemannCurvatureTensor_eq_horizontalLift_add`,
-  `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_of_mem_orthogonal_ker`, and
-  `TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_self_of_mem_orthogonal_ker`: O'Neill's
-  `(0, 4)` horizontal curvature equations.
-* `TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv`,
-  `TauCeti.IsRiemannianSubmersion.sectionalCurvature_eq_horizontalLift_add_div`,
-  `TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv_eq_add_of_orthonormal`,
-  `TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv_eq_add_div_norm_mlieBracket`, and
-  `TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv_eq_add_norm_mlieBracket_of_orthonormal`
-  (O'Neill's horizontal sectional curvature formulas in `A`-tensor and Lie-bracket forms).
-* `TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontalLift_le`,
-  `TauCeti.IsRiemannianSubmersion.sectionalCurvature_eq_horizontalLift_iff`, and
-  `TauCeti.IsRiemannianSubmersion.forall_sectionalCurvature_eq_horizontalLift_iff`: monotonicity
-  and rigidity of horizontal sectional curvature.
-* `TauCeti.IsRiemannianSubmersion.ricciTensor_eq_sum_horizontalLift` and
-  `TauCeti.IsRiemannianSubmersion.scalarCurvature_eq_sum_horizontalLift`: horizontal contractions
-  for the base Ricci and scalar curvatures.
+* {forward}`TauCeti.IsRiemannianSubmersion.starProjection_orthogonal_ker_curvatureOperator_horizontalLift`
+  and {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureOperator_horizontalLift`:
+  O'Neill's horizontal curvature equations at the operator level on smooth base vector fields.
+* {forward}`TauCeti.IsRiemannianSubmersion.starProjection_orthogonal_ker_curvatureTensor_horizontalLift`
+  and {forward}`TauCeti.IsRiemannianSubmersion.curvatureTensor_eq_mfderiv_horizontalLift_add`:
+  the horizontal part of $`R_M` and the pushforward formula for $`R_N`.
+* {forward}`TauCeti.IsRiemannianSubmersion.riemannCurvatureTensor_eq_horizontalLift_add`,
+  {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_of_mem_orthogonal_ker`, and
+  {forward}`TauCeti.IsRiemannianSubmersion.inner_curvatureTensor_self_of_mem_orthogonal_ker`:
+  O'Neill's $`(0, 4)` horizontal curvature equations.
+* {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv`,
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_eq_horizontalLift_add_div`,
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv_eq_add_of_orthonormal`,
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv_eq_add_div_norm_mlieBracket`,
+  and
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_mfderiv_eq_add_norm_mlieBracket_of_orthonormal`
+  (O'Neill's horizontal sectional curvature formulas in $`A`-tensor and Lie-bracket forms).
+* {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_horizontalLift_le`,
+  {forward}`TauCeti.IsRiemannianSubmersion.sectionalCurvature_eq_horizontalLift_iff`, and
+  {forward}`TauCeti.IsRiemannianSubmersion.forall_sectionalCurvature_eq_horizontalLift_iff`:
+  monotonicity and rigidity of horizontal sectional curvature.
+* {forward}`TauCeti.IsRiemannianSubmersion.ricciTensor_eq_sum_horizontalLift` and
+  {forward}`TauCeti.IsRiemannianSubmersion.scalarCurvature_eq_sum_horizontalLift`:
+  horizontal contractions for the base Ricci and scalar curvatures.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
-  459–469, Theorem 2 {4} and Corollary 1.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §D (Proposition 9.28(f),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
+  459–469, Theorem 2 \{4\} and Corollary 1.
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §D (Proposition 9.28(f),
   Corollary 9.29, and Proposition 9.36).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 7
   (Theorem 7.47).
 -/
 
@@ -110,12 +116,13 @@ include h
 local instance : IsManifold I (∞ + 1) M := by
   simpa using (inferInstance : IsManifold I ∞ M)
 
-/-! ### Curvature operator on basic horizontal lifts -/
+/-! # Curvature operator on basic horizontal lifts -/
 
 section Operator
 
 /-- Second covariant derivative of basic horizontal lifts, projected horizontally:
-`h(∇_v' (∇_Y' Z')) = horizontalLift x (∇_v (∇_Y Z)) + A_v' (A_Y' Z')`. -/
+$`h(\nabla_{v'} (\nabla_{Y'} Z')) = \operatorname{horizontalLift}(x, \nabla_v (\nabla_Y Z)) + A_{v'} (A_{Y'} Z')`.
+-/
 private theorem starProjection_orthogonal_ker_second_leviCivitaConnection_horizontalLift
     {Y Z : Π z : N, TangentSpace J z} (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z))
     (x : M) (v : TangentSpace J (f x)) :
@@ -161,9 +168,11 @@ private theorem starProjection_orthogonal_ker_second_leviCivitaConnection_horizo
       (isLeviCivitaConnection_leviCivitaConnection J) ((hYZ (f x)).of_le (by simp)) v,
     ← hA]
 
-/-- **O'Neill's horizontal curvature operator formula.** For smooth vector fields `X, Y, Z` on `N`
-with basic horizontal lifts `X', Y', Z'` on `M`, the horizontal part of `R_M(X', Y')Z'` at `x` is
-`horizontalLift x (R_N(X, Y)Z (f x)) + A_X'(A_Y' Z') - A_Y'(A_X' Z') - 2 A_Z'(A_X' Y')`. -/
+/-- *O'Neill's horizontal curvature operator formula.* For smooth vector fields $`X, Y, Z` on
+{lean}`N` with basic horizontal lifts $`X', Y', Z'` on {lean}`M`, the horizontal part of
+$`R_M(X', Y')Z'` at {lean}`x` is
+$`\operatorname{horizontalLift}(x, R_N(X, Y)Z(f(x))) + A_{X'}(A_{Y'} Z') - A_{Y'}(A_{X'} Z') - 2 A_{Z'}(A_{X'} Y')`.
+-/
 theorem starProjection_orthogonal_ker_curvatureOperator_horizontalLift
     {X Y Z : Π z : N, TangentSpace J z}
     (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z)) (x : M) :
@@ -194,9 +203,9 @@ theorem starProjection_orthogonal_ker_curvatureOperator_horizontalLift
     curvatureOperator_apply, map_sub, map_sub, map_smul]
   abel
 
-/-- **O'Neill's horizontal curvature equation at the operator level.** Pairing `R_M(X', Y')Z'` at
-`x` with a horizontal lift `w'` relates it to `⟪R_N(X, Y)Z (f x), w⟫` and inner products of
-O'Neill's `A` tensor. -/
+/-- *O'Neill's horizontal curvature equation at the operator level.* Pairing $`R_M(X', Y')Z'` at
+{lean}`x` with a horizontal lift $`w'` relates it to $`\langle R_N(X, Y)Z(f(x)), w\rangle` and inner
+products of O'Neill's $`A` tensor. -/
 theorem inner_curvatureOperator_horizontalLift
     {X Y Z : Π z : N, TangentSpace J z}
     (hX : CMDiff ∞ (T% X)) (hY : CMDiff ∞ (T% Y)) (hZ : CMDiff ∞ (T% Z))
@@ -223,13 +232,13 @@ theorem inner_curvatureOperator_horizontalLift
 
 end Operator
 
-/-! ### Pointwise horizontal curvature equations -/
+/-! # Pointwise horizontal curvature equations -/
 
 section Tensor
 
 variable [T2Space M] [T2Space N] {x : M}
 
-/-- **Horizontal projection of the `(1, 3)` curvature tensor on horizontal lifts.** -/
+/-- *Horizontal projection of the $`(1, 3)` curvature tensor on horizontal lifts.* -/
 theorem starProjection_orthogonal_ker_curvatureTensor_horizontalLift
     (u v w : TangentSpace J (f x)) :
     (mfderiv I J f x).kerᗮ.starProjection
@@ -253,7 +262,7 @@ theorem starProjection_orthogonal_ker_curvatureTensor_horizontalLift
   rw [hcurvM, hcurvN]
   exact h.starProjection_orthogonal_ker_curvatureOperator_horizontalLift hX hY hZ x
 
-/-- **Horizontal projection of the `(1, 3)` curvature tensor on horizontal vectors.** -/
+/-- *Horizontal projection of the $`(1, 3)` curvature tensor on horizontal vectors.* -/
 theorem starProjection_orthogonal_ker_curvatureTensor_of_mem
     {u v w : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ)
@@ -273,8 +282,8 @@ theorem starProjection_orthogonal_ker_curvatureTensor_of_mem
     h.horizontalLift_mfderiv_of_mem x hu, h.horizontalLift_mfderiv_of_mem x hv,
     h.horizontalLift_mfderiv_of_mem x hw]
 
-/-- The `(1, 3)` curvature tensor of the base manifold `N` expressed as the differential of
-horizontal curvature and quadratic `A`-tensor terms on `M`. -/
+/-- The $`(1, 3)` curvature tensor of the base manifold {lean}`N` expressed as the differential of
+horizontal curvature and quadratic $`A`-tensor terms on {lean}`M`. -/
 theorem curvatureTensor_eq_mfderiv_horizontalLift_add (u v w : TangentSpace J (f x)) :
     (leviCivitaConnection J N).curvatureTensor (f x) u v w =
       mfderiv I J f x
@@ -294,8 +303,8 @@ theorem curvatureTensor_eq_mfderiv_horizontalLift_add (u v w : TangentSpace J (f
   rw [hcurv]
   abel
 
-/-- **O'Neill's horizontal curvature equation** expressing the `(0, 4)` Riemann curvature tensor of
-the base `N` in terms of `M` and O'Neill's `A` tensor. -/
+/-- *O'Neill's horizontal curvature equation* expressing the $`(0, 4)` Riemann curvature tensor of
+the base {lean}`N` in terms of {lean}`M` and O'Neill's $`A` tensor. -/
 theorem riemannCurvatureTensor_eq_horizontalLift_add (u v w z : TangentSpace J (f x)) :
     (leviCivitaConnection J N).riemannCurvatureTensor (f x) u v w z =
       (leviCivitaConnection I M).riemannCurvatureTensor x
@@ -318,9 +327,10 @@ theorem riemannCurvatureTensor_eq_horizontalLift_add (u v w z : TangentSpace J (
     ← riemannCurvatureTensor_apply, ← riemannCurvatureTensor_apply] at hcurv
   linarith
 
-/-- **O'Neill's horizontal curvature equation.** For horizontal vectors `u`, `v`, `w` and `z`,
-`⟨R_M(u, v) w, z⟩ = ⟨R_N(f_* u, f_* v) f_* w, f_* z⟩ + 2 ⟨A_u v, A_w z⟩ - ⟨A_v w, A_u z⟩ +
-⟨A_u w, A_v z⟩`. -/
+/-- *O'Neill's horizontal curvature equation.* For horizontal vectors {lean}`u`, {lean}`v`,
+{lean}`w` and {lean}`z`,
+$`\langle R_M(u, v) w, z\rangle = \langle R_N(f_* u, f_* v) f_* w, f_* z\rangle + 2 \langle A_u v, A_w z\rangle - \langle A_v w, A_u z\rangle + \langle A_u w, A_v z\rangle`.
+-/
 theorem inner_curvatureTensor_of_mem_orthogonal_ker
     {u v w z : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ)
     (hv : v ∈ (mfderiv I J f x).kerᗮ) (hw : w ∈ (mfderiv I J f x).kerᗮ)
@@ -337,10 +347,10 @@ theorem inner_curvatureTensor_of_mem_orthogonal_ker
     riemannCurvatureTensor_apply, riemannCurvatureTensor_apply] at hcurv
   linarith
 
-/-! ### Sectional curvature of horizontal planes -/
+/-! # Sectional curvature of horizontal planes -/
 
-/-- **O'Neill's horizontal curvature formula.** For horizontal vectors `u` and `w`,
-`⟨R_M(u, w) w, u⟩ = ⟨R_N(f_* u, f_* w) f_* w, f_* u⟩ - 3 |A_u w|²`. -/
+/-- *O'Neill's horizontal curvature formula.* For horizontal vectors {lean}`u` and {lean}`w`,
+$`\langle R_M(u, w) w, u\rangle = \langle R_N(f_* u, f_* w) f_* w, f_* u\rangle - 3 |A_u w|^2`. -/
 theorem inner_curvatureTensor_self_of_mem_orthogonal_ker
     {u w : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ)
     (hw : w ∈ (mfderiv I J f x).kerᗮ) :
@@ -353,7 +363,8 @@ theorem inner_curvatureTensor_self_of_mem_orthogonal_ker
   ring
 
 /-- Sectional-curvature numerator identity on horizontal lifts:
-`⟪R_N(u, v)v, u⟫ = ⟪R_M(u', v')v', u'⟫ + 3 ‖A_u' v'‖²` for arbitrary base vectors `u, v`. -/
+$`\langle R_N(u, v)v, u\rangle = \langle R_M(u', v')v', u'\rangle + 3 \|A_{u'} v'\|^2` for arbitrary
+base vectors $`u, v`. -/
 theorem inner_curvatureTensor_self_eq_horizontalLift_add (u v : TangentSpace J (f x)) :
     ⟪(leviCivitaConnection J N).curvatureTensor (f x) u v v, u⟫_ℝ =
       ⟪(leviCivitaConnection I M).curvatureTensor x
@@ -365,10 +376,10 @@ theorem inner_curvatureTensor_self_eq_horizontalLift_add (u v : TangentSpace J (
   simp only [h.mfderiv_horizontalLift] at hcurv
   linarith
 
-/-- **O'Neill's formula for sectional curvature.** The image under `f_*` of the plane spanned by
-horizontal vectors `u` and `w` has sectional curvature larger by `3 |A_u w|² / |u ∧ w|²`. For an
-orthonormal pair this is `K_N(f_* u, f_* w) = K_M(u, w) + 3 |A_u w|²`. On a dependent pair both
-sides are zero. -/
+/-- *O'Neill's formula for sectional curvature.* The image under $`f_*` of the plane spanned by
+horizontal vectors {lean}`u` and {lean}`w` has sectional curvature larger by
+$`3 |A_u w|^2 / |u \wedge w|^2`. For an orthonormal pair this is
+$`K_N(f_* u, f_* w) = K_M(u, w) + 3 |A_u w|^2`. On a dependent pair both sides are zero. -/
 theorem sectionalCurvature_mfderiv {u w : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hw : w ∈ (mfderiv I J f x).kerᗮ) :
     (leviCivitaConnection J N).sectionalCurvature (isMetricCompatible_leviCivitaConnection J)
@@ -382,7 +393,7 @@ theorem sectionalCurvature_mfderiv {u w : TangentSpace I x}
     h.inner_curvatureTensor_self_of_mem_orthogonal_ker hu hw, ← add_div]
   ring
 
-/-- **O'Neill's horizontal sectional curvature formula** on arbitrary base tangent vectors `u, v`.
+/-- *O'Neill's horizontal sectional curvature formula* on arbitrary base tangent vectors $`u, v`.
 On linearly dependent pairs both totalized Gram-determinant quotients vanish, so no linear
 independence hypothesis is required. -/
 theorem sectionalCurvature_eq_horizontalLift_add_div (u v : TangentSpace J (f x)) :
@@ -397,8 +408,8 @@ theorem sectionalCurvature_eq_horizontalLift_add_div (u v : TangentSpace J (f x)
     h.sectionalCurvature_mfderiv
       (h.horizontalLift_mem_orthogonal_ker x u) (h.horizontalLift_mem_orthogonal_ker x v)
 
-/-- On an orthonormal pair in `T_(f x) N`, the base sectional curvature exceeds the horizontal
-sectional curvature by `3 ‖A_u' v'‖²`. -/
+/-- On an orthonormal pair in $`T_{f x} N`, the base sectional curvature exceeds the horizontal
+sectional curvature by $`3 \|A_{u'} v'\|^2`. -/
 theorem sectionalCurvature_eq_horizontalLift_add_of_orthonormal
     {u v : TangentSpace J (f x)} (huv : Orthonormal ℝ ![u, v]) :
     (leviCivitaConnection J N).sectionalCurvature
@@ -410,8 +421,8 @@ theorem sectionalCurvature_eq_horizontalLift_add_of_orthonormal
   rw [h.sectionalCurvature_eq_horizontalLift_add_div, Matrix.gram_eq_one_iff_orthonormal.mpr huv,
     Matrix.det_one, div_one]
 
-/-- On an orthonormal horizontal pair `u, v ∈ (ker df_x)ᗮ`, the base sectional curvature is
-`K_M(u, v) + 3 ‖A_u v‖²`. -/
+/-- On an orthonormal horizontal pair $`u, v \in (\ker df_x)^\perp`, the base sectional curvature is
+$`K_M(u, v) + 3 \|A_u v\|^2`. -/
 theorem sectionalCurvature_mfderiv_eq_add_of_orthonormal
     {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).kerᗮ)
@@ -425,8 +436,8 @@ theorem sectionalCurvature_mfderiv_eq_add_of_orthonormal
   rw [h.sectionalCurvature_mfderiv hu hv,
     Matrix.gram_eq_one_iff_orthonormal.mpr huv, Matrix.det_one, div_one]
 
-/-- **O'Neill's horizontal sectional curvature formula in Lie-bracket form** for vector fields `X`
-and `Y` which are differentiable at `x` and horizontal near `x`. -/
+/-- *O'Neill's horizontal sectional curvature formula in Lie-bracket form* for vector fields
+{lean}`X` and {lean}`Y` which are differentiable at {lean}`x` and horizontal near {lean}`x`. -/
 theorem sectionalCurvature_mfderiv_eq_add_div_norm_mlieBracket
     {X Y : Π y : M, TangentSpace I y}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
@@ -443,9 +454,9 @@ theorem sectionalCurvature_mfderiv_eq_add_div_norm_mlieBracket
     h.starProjection_ker_mlieBracket hX hY hXh hYh, norm_smul, Real.norm_ofNat]
   ring
 
-/-- **O'Neill's horizontal sectional curvature formula in Lie-bracket form** for horizontal vector
-fields `X, Y` whose values at `x` are orthonormal:
-`K_N(df_x(X x), df_x(Y x)) = K_M(X x, Y x) + (3 / 4) ‖v [X, Y]_x‖²`. -/
+/-- *O'Neill's horizontal sectional curvature formula in Lie-bracket form* for horizontal vector
+fields $`X, Y` whose values at {lean}`x` are orthonormal:
+$`K_N(df_x(X(x)), df_x(Y(x))) = K_M(X(x), Y(x)) + (3 / 4) \|v [X, Y]_x\|^2`. -/
 theorem sectionalCurvature_mfderiv_eq_add_norm_mlieBracket_of_orthonormal
     {X Y : Π y : M, TangentSpace I y}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
@@ -461,9 +472,9 @@ theorem sectionalCurvature_mfderiv_eq_add_norm_mlieBracket_of_orthonormal
   rw [h.sectionalCurvature_mfderiv_eq_add_div_norm_mlieBracket hX hY hXh hYh,
     Matrix.gram_eq_one_iff_orthonormal.mpr hXY, Matrix.det_one, div_one]
 
-/-! ### Curvature monotonicity, rigidity, and prescribed total-space curvature -/
+/-! # Curvature monotonicity, rigidity, and prescribed total-space curvature -/
 
-/-- **A Riemannian submersion is sectional-curvature non-decreasing on horizontal planes.** -/
+/-- *A Riemannian submersion is sectional-curvature non-decreasing on horizontal planes.* -/
 theorem sectionalCurvature_horizontalLift_le (u v : TangentSpace J (f x)) :
     (leviCivitaConnection I M).sectionalCurvature
         (isMetricCompatible_leviCivitaConnection I) x
@@ -474,8 +485,8 @@ theorem sectionalCurvature_horizontalLift_le (u v : TangentSpace J (f x)) :
   exact le_add_of_nonneg_right
     (div_nonneg (by positivity) (Matrix.posSemidef_gram ℝ ![u, v]).det_nonneg)
 
-/-- Horizontal sectional curvature at `x` is bounded above by the base sectional curvature of the
-projected plane at `f x`. -/
+/-- Horizontal sectional curvature at {lean}`x` is bounded above by the base sectional curvature of
+the projected plane at {lean}`f x`. -/
 theorem sectionalCurvature_le_sectionalCurvature_mfderiv
     {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).kerᗮ) :
@@ -487,9 +498,9 @@ theorem sectionalCurvature_le_sectionalCurvature_mfderiv
   simpa only [h.horizontalLift_mfderiv_of_mem x hu, h.horizontalLift_mfderiv_of_mem x hv] using
     h.sectionalCurvature_horizontalLift_le (mfderiv I J f x u) (mfderiv I J f x v)
 
-/-- For any pair `u, v ∈ T_(f x) N`, the base sectional curvature equals the horizontal sectional
-curvature if and only if `A_u' v' = 0`. On linearly dependent pairs both sides hold trivially since
-the Gram-determinant quotients vanish and `A` is alternating on horizontal vectors. -/
+/-- For any pair $`u, v \in T_{f x} N`, the base sectional curvature equals the horizontal sectional
+curvature if and only if $`A_u' v' = 0`. On linearly dependent pairs both sides hold trivially since
+the Gram-determinant quotients vanish and $`A` is alternating on horizontal vectors. -/
 theorem sectionalCurvature_eq_horizontalLift_iff (u v : TangentSpace J (f x)) :
     (leviCivitaConnection J N).sectionalCurvature
         (isMetricCompatible_leviCivitaConnection J) (f x) u v =
@@ -513,8 +524,8 @@ theorem sectionalCurvature_eq_horizontalLift_iff (u v : TangentSpace J (f x)) :
     rw [h.sectionalCurvature_eq_horizontalLift_add_div, hdet, hA, div_zero, add_zero]
     simp
 
-/-- For any horizontal vectors `u, v ∈ (ker df_x)ᗮ`, the base sectional curvature equals the
-total-space sectional curvature if and only if `A_u v = 0`. -/
+/-- For any horizontal vectors $`u, v \in (\ker df_x)^\perp`, the base sectional curvature equals
+the total-space sectional curvature if and only if $`A_u v = 0`. -/
 theorem sectionalCurvature_mfderiv_eq_iff
     {u v : TangentSpace I x}
     (hu : u ∈ (mfderiv I J f x).kerᗮ) (hv : v ∈ (mfderiv I J f x).kerᗮ) :
@@ -527,7 +538,8 @@ theorem sectionalCurvature_mfderiv_eq_iff
   simpa only [h.horizontalLift_mfderiv_of_mem x hu, h.horizontalLift_mfderiv_of_mem x hv] using
     h.sectionalCurvature_eq_horizontalLift_iff (mfderiv I J f x u) (mfderiv I J f x v)
 
-/-- When `oneillA x = 0`, horizontal lifts preserve the `(0, 4)` Riemann curvature tensor at `x`. -/
+/-- When $`\operatorname{oneillA}(x) = 0`, horizontal lifts preserve the $`(0, 4)` Riemann curvature
+tensor at {lean}`x`. -/
 theorem riemannCurvatureTensor_eq_of_oneillA_eq_zero (hA : h.oneillA x = 0)
     (u v w z : TangentSpace J (f x)) :
     (leviCivitaConnection J N).riemannCurvatureTensor (f x) u v w z =
@@ -536,8 +548,8 @@ theorem riemannCurvatureTensor_eq_of_oneillA_eq_zero (hA : h.oneillA x = 0)
         (h.horizontalLift x w) (h.horizontalLift x z) := by
   simp [h.riemannCurvatureTensor_eq_horizontalLift_add, hA]
 
-/-- When `oneillA x = 0`, the `(1, 3)` base curvature tensor at `f x` is the differential of the
-total-space curvature tensor on horizontal lifts at `x`. -/
+/-- When $`\operatorname{oneillA}(x) = 0`, the $`(1, 3)` base curvature tensor at {lean}`f x` is the
+differential of the total-space curvature tensor on horizontal lifts at {lean}`x`. -/
 theorem curvatureTensor_eq_mfderiv_of_oneillA_eq_zero (hA : h.oneillA x = 0)
     (u v w : TangentSpace J (f x)) :
     (leviCivitaConnection J N).curvatureTensor (f x) u v w =
@@ -546,9 +558,9 @@ theorem curvatureTensor_eq_mfderiv_of_oneillA_eq_zero (hA : h.oneillA x = 0)
           (h.horizontalLift x u) (h.horizontalLift x v) (h.horizontalLift x w)) := by
   simp [h.curvatureTensor_eq_mfderiv_horizontalLift_add, hA]
 
-/-- **Pointwise sectional-curvature rigidity.** Every tangent pair at `f x` has the same sectional
-curvature in `N` as its horizontal lift in `M` at `x` if and only if O'Neill's horizontal tensor
-`A` vanishes at `x`. -/
+/-- *Pointwise sectional-curvature rigidity.* Every tangent pair at {lean}`f x` has the same
+sectional curvature in {lean}`N` as its horizontal lift in {lean}`M` at {lean}`x` if and only if
+O'Neill's horizontal tensor $`A` vanishes at {lean}`x`. -/
 theorem forall_sectionalCurvature_eq_horizontalLift_iff :
     (∀ u v : TangentSpace J (f x),
       (leviCivitaConnection J N).sectionalCurvature
@@ -560,7 +572,7 @@ theorem forall_sectionalCurvature_eq_horizontalLift_iff :
   rw [h.oneillA_eq_zero_iff_horizontalLift]
   exact forall₂_congr fun u v ↦ h.sectionalCurvature_eq_horizontalLift_iff u v
 
-/-- A lower sectional-curvature bound on horizontal planes at `x` descends to `T_(f x) N`. -/
+/-- A lower sectional-curvature bound on horizontal planes at {lean}`x` descends to $`T_{f x} N`. -/
 theorem le_sectionalCurvature_of_forall_mem_orthogonal_ker {κ : ℝ}
     (hκ : ∀ u' v' : TangentSpace I x,
       u' ∈ (mfderiv I J f x).kerᗮ → v' ∈ (mfderiv I J f x).kerᗮ →
@@ -574,7 +586,7 @@ theorem le_sectionalCurvature_of_forall_mem_orthogonal_ker {κ : ℝ}
     ((h.horizontalLift x).linearIndependent_pair_iff.mpr huv)).trans
     (h.sectionalCurvature_horizontalLift_le u v)
 
-/-- A lower sectional-curvature bound on all planes at `x` descends to `T_(f x) N`. -/
+/-- A lower sectional-curvature bound on all planes at {lean}`x` descends to $`T_{f x} N`. -/
 theorem le_sectionalCurvature_of_forall {κ : ℝ}
     (hκ : ∀ u v : TangentSpace I x, LinearIndependent ℝ ![u, v] →
       κ ≤ (leviCivitaConnection I M).sectionalCurvature
@@ -584,8 +596,8 @@ theorem le_sectionalCurvature_of_forall {κ : ℝ}
       (isMetricCompatible_leviCivitaConnection J) (f x) u v :=
   h.le_sectionalCurvature_of_forall_mem_orthogonal_ker (fun u' v' _ _ ↦ hκ u' v') huv
 
-/-- Under a surjective Riemannian submersion, a global lower sectional-curvature bound on `M`
-descends to a global lower sectional-curvature bound on `N`. -/
+/-- Under a surjective Riemannian submersion, a global lower sectional-curvature bound on {lean}`M`
+descends to a global lower sectional-curvature bound on {lean}`N`. -/
 theorem le_sectionalCurvature_of_surjective (hsurj : Function.Surjective f) {κ : ℝ}
     (hκ : ∀ (p : M) (u v : TangentSpace I p), LinearIndependent ℝ ![u, v] →
       κ ≤ (leviCivitaConnection I M).sectionalCurvature
@@ -596,8 +608,9 @@ theorem le_sectionalCurvature_of_surjective (hsurj : Function.Surjective f) {κ 
   obtain ⟨p, rfl⟩ := hsurj y
   exact h.le_sectionalCurvature_of_forall (hκ p) huv
 
-/-- When `M` has prescribed sectional curvature `κ` at `x`, the base sectional curvature of any
-linearly independent pair `u, v ∈ T_(f x) N` is `κ + 3 ‖A_u' v'‖² / det(Gram(u, v))`. -/
+/-- When {lean}`M` has prescribed sectional curvature {lean}`κ` at {lean}`x`, the base sectional
+curvature of any linearly independent pair $`u, v \in T_{f x} N` is
+$`\kappa + 3 \|A_{u'} v'\|^2 / \det(\operatorname{Gram}(u, v))`. -/
 theorem sectionalCurvature_eq_add_div_of_hasSectionalCurvatureAt {κ : ℝ}
     (hκ : (leviCivitaConnection I M).HasSectionalCurvatureAt
       (isMetricCompatible_leviCivitaConnection I) x κ)
@@ -609,8 +622,8 @@ theorem sectionalCurvature_eq_add_div_of_hasSectionalCurvatureAt {κ : ℝ}
   rw [h.sectionalCurvature_eq_horizontalLift_add_div,
     hκ.sectionalCurvature_eq _ _ ((h.horizontalLift x).linearIndependent_pair_iff.mpr huv)]
 
-/-- When `M` has prescribed sectional curvature `κ` at `x`, the base sectional curvature of any
-orthonormal pair `u, v ∈ T_(f x) N` is `κ + 3 ‖A_u' v'‖²`. -/
+/-- When {lean}`M` has prescribed sectional curvature {lean}`κ` at {lean}`x`, the base sectional
+curvature of any orthonormal pair $`u, v \in T_{f x} N` is $`\kappa + 3 \|A_{u'} v'\|^2`. -/
 theorem sectionalCurvature_eq_add_of_orthonormal_of_hasSectionalCurvatureAt {κ : ℝ}
     (hκ : (leviCivitaConnection I M).HasSectionalCurvatureAt
       (isMetricCompatible_leviCivitaConnection I) x κ)
@@ -621,10 +634,11 @@ theorem sectionalCurvature_eq_add_of_orthonormal_of_hasSectionalCurvatureAt {κ 
   rw [h.sectionalCurvature_eq_add_div_of_hasSectionalCurvatureAt hκ huv.linearIndependent,
     Matrix.gram_eq_one_iff_orthonormal.mpr huv, Matrix.det_one, div_one]
 
-/-! ### Horizontal trace formulas for base Ricci and scalar curvature -/
+/-! # Horizontal trace formulas for base Ricci and scalar curvature -/
 
-/-- In an orthonormal basis `b` of `T_(f x) N`, the base Ricci curvature is the horizontal trace of
-the Riemann curvature tensor of `M` plus `3 ∑ i, ⟪A_(b' i) u', A_(b' i) v'⟫`. -/
+/-- In an orthonormal basis {lean}`b` of $`T_{f x} N`, the base Ricci curvature is the horizontal
+trace of the Riemann curvature tensor of {lean}`M` plus
+$`3 \sum_i \langle A_{b'(i)} u', A_{b'(i)} v'\rangle`. -/
 theorem ricciTensor_eq_sum_horizontalLift {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace J (f x))) (u v : TangentSpace J (f x)) :
     (leviCivitaConnection J N).ricciTensor (f x) u v =
@@ -646,8 +660,8 @@ theorem ricciTensor_eq_sum_horizontalLift {ι : Type*} [Fintype ι]
     real_inner_comm (h.oneillA x (h.horizontalLift x (b i)) (h.horizontalLift x v))]
   ring
 
-/-- On the diagonal, the base Ricci curvature `Ric_N(u, u)` is the horizontal sectional-numerator
-sum on `M` plus `3 ∑ i, ‖A_(b' i) u'‖²`. -/
+/-- On the diagonal, the base Ricci curvature $`\operatorname{Ric}_N(u, u)` is the horizontal
+sectional-numerator sum on {lean}`M` plus $`3 \sum_i \|A_{b'(i)} u'\|^2`. -/
 theorem ricciTensor_self_eq_sum_horizontalLift {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace J (f x))) (u : TangentSpace J (f x)) :
     (leviCivitaConnection J N).ricciTensor (f x) u u =
@@ -658,8 +672,8 @@ theorem ricciTensor_self_eq_sum_horizontalLift {ι : Type*} [Fintype ι]
   rw [h.ricciTensor_eq_sum_horizontalLift b u u]
   simp only [real_inner_self_eq_norm_sq]
 
-/-- In an orthonormal basis `b` of `T_(f x) N`, the base scalar curvature is the double horizontal
-trace of `Rm_M` plus `3 ∑ j, ∑ i, ‖A_(b' i) (b' j)‖²`. -/
+/-- In an orthonormal basis {lean}`b` of $`T_{f x} N`, the base scalar curvature is the double
+horizontal trace of $`\operatorname{Rm}_M` plus $`3 \sum_j \sum_i \|A_{b'(i)} (b'(j))\|^2`. -/
 theorem scalarCurvature_eq_sum_horizontalLift {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace J (f x))) :
     (leviCivitaConnection J N).scalarCurvature (f x) =

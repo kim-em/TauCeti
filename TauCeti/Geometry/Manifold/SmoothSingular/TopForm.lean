@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Euclidean
 public import TauCeti.Geometry.Manifold.SmoothSingular.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over oriented simplices and integrals of top forms
 
-Let `N` be a manifold of dimension `p` with an orientation `o`, and let `σ` be a smooth singular
-`p`-simplex of `N`. Suppose that `σ` is the restriction to the full-dimensional simplex
-`Δᵖ ⊆ ℝᵖ` of a map `g : ℝᵖ → N` which, on an open neighbourhood `U` of `Δᵖ`, is an open embedding
-preserving orientation from the standard orientation of `ℝᵖ`
-(`TauCeti.Manifold.Orientation.euclideanSpace p`) to `o`. Then for every integrable top form `φ`
-supported in `σ(Δᵖ)`, for instance a continuous one, the integral of `φ` over the simplex is the
-integral of `φ` over the oriented manifold:
+Let $`N` be a manifold of dimension $`p` with an orientation $`o`, and let $`\sigma` be a smooth
+singular $`p`-simplex of $`N`. Suppose that $`\sigma` is the restriction to the full-dimensional
+simplex $`\Delta^p \subseteq \mathbb{R}^p` of a map $`g : \mathbb{R}^p \to N` which, on an open
+neighbourhood $`U` of $`\Delta^p`, is an open embedding preserving orientation from the standard
+orientation of $`\mathbb{R}^p` ({forward_lean}`TauCeti.Manifold.Orientation.euclideanSpace p`) to
+$`o`. Then for every integrable top form $`\varphi` supported in $`\sigma(\Delta^p)`, for instance a
+continuous one, the integral of $`\varphi` over the simplex is the integral of $`\varphi` over the
+oriented manifold:
 
-`∫_σ φ = ∫_N φ`
+$`\int_{\sigma} \varphi = \int_N \varphi`
 
-(`TauCeti.SmoothSimplex.integral_eq_integralTopForm`). Both sides are integrals over `Δᵖ` of the
-pullback `g^*φ` evaluated on the standard basis: the left side by definition, and the right side
-by `TauCeti.integralTopForm_eq_setIntegral_mpullback`, the change of variables along the open
-embedding `U → N`. For an orientation-reversing `g` the two sides differ by a sign
-(`TauCeti.SmoothSimplex.integral_eq_neg_integralTopForm`).
+({forward}`TauCeti.SmoothSimplex.integral_eq_integralTopForm`). Both sides are integrals over
+$`\Delta^p` of the pullback $`g^*\varphi` evaluated on the standard basis: the left side by
+definition, and the right side by {name}`TauCeti.integralTopForm_eq_setIntegral_mpullback`, the
+change of variables along the open embedding $`U \to N`. For an orientation-reversing $`g` the two
+sides differ by a sign ({forward}`TauCeti.SmoothSimplex.integral_eq_neg_integralTopForm`).
 
 This is the local identity in the comparison of integration of top forms with the pairing of
 de Rham classes against fundamental classes: a top form supported in the interior of a positively
@@ -34,14 +38,14 @@ manifold.
 
 ## Main results
 
-* `TauCeti.SmoothSimplex.integral_eq_integralTopForm`: `∫_σ φ = ∫_N φ` for an orientation-preserving
-  simplex.
-* `TauCeti.SmoothSimplex.integral_eq_neg_integralTopForm`: `∫_σ φ = -∫_N φ` for an
-  orientation-reversing simplex.
+* {forward}`TauCeti.SmoothSimplex.integral_eq_integralTopForm`:
+  $`\int_{\sigma} \varphi = \int_N \varphi` for an orientation-preserving simplex.
+* {forward}`TauCeti.SmoothSimplex.integral_eq_neg_integralTopForm`:
+  $`\int_{\sigma} \varphi = -\int_N \varphi` for an orientation-reversing simplex.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 16 (integration of top forms)
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 16 (integration of top forms)
   and Chapter 18 (integration over smooth chains).
 -/
 
@@ -60,12 +64,13 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {N : Type*} [TopologicalSpace N]
   [ChartedSpace H N] [IsManifold I 1 N] {p : ℕ}
 
-/-- **The integral over an oriented simplex is the integral over the manifold.** Let `σ` be a
-smooth `p`-simplex of a `p`-dimensional manifold `N` oriented by `o`, which is the restriction to
-`Δᵖ` of a map `g : ℝᵖ → N` that is an open embedding on an open neighbourhood `U` of `Δᵖ` and
-preserves orientation there from the standard orientation of `ℝᵖ`. Then every integrable top form
-supported in `g(Δᵖ)`, for instance a continuous one, has the same integral over `σ` as over `N`:
-`∫_σ φ = ∫_N φ`. -/
+/-- *The integral over an oriented simplex is the integral over the manifold.* Let {lean}`σ` be a
+smooth {lean}`p`-simplex of a {lean}`p`-dimensional manifold {lean}`N` oriented by {lean}`o`, which
+is the restriction to $`\Delta^p` of a map $`g : \mathbb{R}^p \to N` that is an open embedding on an
+open neighbourhood {lean}`U` of $`\Delta^p` and preserves orientation there from the standard
+orientation of $`\mathbb{R}^p`. Then every integrable top form supported in $`g(\Delta^p)`, for
+instance a continuous one, has the same integral over {lean}`σ` as over {lean}`N`:
+$`\int_{\sigma} \varphi = \int_N \varphi`. -/
 theorem integral_eq_integralTopForm (o : Manifold.Orientation I N (Fin p))
     (σ : SmoothSimplex I N p) {U : Opens (EuclideanSpace ℝ (Fin p))} (hU : fullSimplex p ⊆ U)
     {g : EuclideanSpace ℝ (Fin p) → N} (hgσ : ∀ x : fullSimplex p, g x = σ.toContinuousMap x)
@@ -79,9 +84,9 @@ theorem integral_eq_integralTopForm (o : Manifold.Orientation I N (Fin p))
     σ.integral_eq_setIntegral_mpullback φ hgσ fun x hx ↦
       mdifferentiableAt_of_isInvertible_mfderiv (ho x (hU hx)).isInvertible_mfderiv]
 
-/-- For a simplex given on a neighbourhood of `Δᵖ` by an orientation-reversing open embedding, the
-integral over the simplex of an integrable top form supported in its image is minus the integral
-over the manifold: `∫_σ φ = -∫_N φ`. -/
+/-- For a simplex given on a neighbourhood of $`\Delta^p` by an orientation-reversing open
+embedding, the integral over the simplex of an integrable top form supported in its image is minus
+the integral over the manifold: $`\int_{\sigma} \varphi = -\int_N \varphi`. -/
 theorem integral_eq_neg_integralTopForm (o : Manifold.Orientation I N (Fin p))
     (σ : SmoothSimplex I N p) {U : Opens (EuclideanSpace ℝ (Fin p))} (hU : fullSimplex p ⊆ U)
     {g : EuclideanSpace ℝ (Fin p) → N} (hgσ : ∀ x : fullSimplex p, g x = σ.toContinuousMap x)

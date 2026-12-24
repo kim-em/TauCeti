@@ -10,53 +10,59 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Opens
 import TauCeti.Geometry.Manifold.Morse.CriticalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative transversality through a retraction
 
-Let `e : P → V` be a map from a manifold to a finite-dimensional real vector space and `r : V → P`
-a retraction of it (`r ∘ e = id`) with surjective derivative on an open set `W`, as provided near
-the image of an embedding by a tubular neighbourhood. A map `h : Q → P` is perturbed along the
-family `s ↦ r (e (h q) + β q • s)`, where `β : Q → ℝ` is a nonnegative cutoff: the perturbation
-leaves `h` unchanged wherever `β` vanishes. The parameters `s` range over an open set `U ⊆ V` with
-`e (h q) + β q • s ∈ W` for every `q`, so that `r` is a submersion along the whole family.
+Let $`e : P \to V` be a map from a manifold to a finite-dimensional real vector space and
+$`r : V \to P` a retraction of it ($`r \circ e = id`) with surjective derivative on an open set
+$`W`, as provided near the image of an embedding by a tubular neighbourhood. A map $`h : Q \to P` is
+perturbed along the family $`s \mapsto r(e(h(q)) + \beta(q) \cdot s)`, where
+$`\beta : Q \to \mathbb{R}` is a nonnegative cutoff: the perturbation leaves $`h` unchanged wherever
+$`\beta` vanishes. The parameters $`s` range over an open set $`U \subseteq V` with
+$`e(h(q)) + \beta(q) \cdot s \in W` for every $`q`, so that $`r` is a submersion along the whole
+family.
 
-At a point `(q, s)` with `β q ≠ 0` the family is a submersion in `s`, hence transverse to any map
-`g : Z → P`. At a zero of `β` it is transverse to `g` provided that `h` is transverse to `g` at
-`q` and the differential of `β` vanishes at `q`; for a nonnegative `β`, every zero is a minimum,
-so the differential vanishes at zeros in the interior of `Q`, and in particular everywhere when `Q`
-has no boundary. When moreover `Q`, `P` and `Z` are finite-dimensional, `Q` is Lindelöf, the maps
-are `C^n` with `n ≥ dim Q + dim Z - dim P + 1` (so `n ≥ 1`), and `g` is a topological embedding,
-the parametric transversality theorem makes the member for almost every `s ∈ U` transverse to `g`,
-while it still agrees with `h` on the zero set of `β`. For a source with boundary or corners, the
-hypotheses at the zeros of `β` are required on each stratum separately. This is the relative
-transversality theorem with an abstract retraction.
+At a point $`(q, s)` with $`\beta q \ne 0` the family is a submersion in $`s`, hence transverse to
+any map $`g : Z \to P`. At a zero of $`\beta` it is transverse to $`g` provided that $`h` is
+transverse to $`g` at $`q` and the differential of $`\beta` vanishes at $`q`; for a nonnegative
+$`\beta`, every zero is a minimum, so the differential vanishes at zeros in the interior of $`Q`,
+and in particular everywhere when $`Q` has no boundary. When moreover $`Q`, $`P` and $`Z` are
+finite-dimensional, $`Q` is Lindelöf, the maps are $`C^n` with $`n \ge \dim Q + \dim Z - \dim P + 1`
+(so $`n \ge 1`), and $`g` is a topological embedding, the parametric transversality theorem makes
+the member for almost every $`s \in U` transverse to $`g`, while it still agrees with $`h` on the
+zero set of $`\beta`. For a source with boundary or corners, the hypotheses at the zeros of $`\beta`
+are required on each stratum separately. This is the relative transversality theorem with an
+abstract retraction.
 
 The half-space and quadrant versions follow the stratum-by-stratum reduction of
-`ContMDiff.isNullSet_setOf_exists_not_transverse_halfSpace`,
-`ContMDiff.isNullSet_setOf_exists_not_transverse_quadrant` and their density forms in
-`TauCeti.Geometry.Manifold.Sard.Transversality.Strata`, which serve as templates.
+{name}`ContMDiff.isNullSet_setOf_exists_not_transverse_halfSpace`,
+{name}`ContMDiff.isNullSet_setOf_exists_not_transverse_quadrant` and their density forms in
+{module}`TauCeti.Geometry.Manifold.Sard.Transversality.Strata`, which serve as templates.
 
 ## Main results
 
-* `TauCeti.sup_range_mfderiv_retractFamily_eq_top`: the family is transverse at a point `(q, s)`
-  where `r` is a submersion, provided that, if `β q = 0`, also `dβ_q = 0` and `h` is transverse
-  at `q`.
-* `ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily`,
-  `ContMDiff.dense_setOf_forall_transverse_retractFamily`: for a source without boundary, the
-  parameters giving a non-transverse member form a null set; the transverse ones are dense.
-* `ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_halfSpace`,
-  `ContMDiff.dense_setOf_forall_transverse_retractFamily_halfSpace`: the same for a source modelled
-  on a half-space, stratum by stratum.
-* `ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_quadrant`,
-  `ContMDiff.dense_setOf_forall_transverse_retractFamily_quadrant`: the same for a source modelled
-  on a quadrant, depth stratum by depth stratum.
+* {forward}`TauCeti.sup_range_mfderiv_retractFamily_eq_top`: the family is transverse at a point
+  $`(q, s)` where $`r` is a submersion, provided that, if $`\beta q = 0`, also $`d\beta_q = 0` and
+  $`h` is transverse at $`q`.
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily`,
+  {forward}`ContMDiff.dense_setOf_forall_transverse_retractFamily`: for a source without boundary,
+  the parameters giving a non-transverse member form a null set; the transverse ones are dense.
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_halfSpace`,
+  {forward}`ContMDiff.dense_setOf_forall_transverse_retractFamily_halfSpace`: the same for a source
+  modelled on a half-space, stratum by stratum.
+* {forward}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_quadrant`,
+  {forward}`ContMDiff.dense_setOf_forall_transverse_retractFamily_quadrant`: the same for a source
+  modelled on a quadrant, depth stratum by depth stratum.
 
 ## References
 
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 2, §3
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 2, §3
   (the extension theorem).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.36 (transversality homotopy theorem).
 -/
 
@@ -82,8 +88,8 @@ section Pointwise
 
 variable {e : P → V} {r : V → P} {h : Q → P} {β : Q → ℝ} {U : Opens V} {q : Q} {s : U}
 
-/-- Where `β q = 0` and `dβ_q = 0`, the slice of the family through `q` has the derivative of `h`,
-so the tangent image of the family contains that of `h`. -/
+/-- Where {lean}`β q = 0` and $`d\beta_q = 0`, the slice of the family through {lean}`q` has the
+derivative of {lean}`h`, so the tangent image of the family contains that of {lean}`h`. -/
 private theorem range_mfderiv_le_range_mfderiv_retractFamily (hre : ∀ y, r (e y) = y)
     (hr : MDifferentiableAt 𝓘(ℝ, V) IP r (e (h q) + β q • (s : V)))
     (he : MDifferentiableAt IP 𝓘(ℝ, V) e (h q)) (hh : MDifferentiableAt IQ IP h q)
@@ -121,8 +127,10 @@ private theorem range_mfderiv_le_range_mfderiv_retractFamily (hre : ∀ y, r (e 
   rw [hGq] at hr ⊢
   exact mfderiv_apply_mfderiv_of_eventuallyEq_comp hreh hr (he.comp q hh) v
 
-/-- Where `β q ≠ 0` and `r` has surjective derivative, the slice of the family through `q`, the
-map `t ↦ r (e (h q) + β q • t)`, has surjective derivative, hence so does the family. -/
+/-- Where {lean}`β q ≠ 0` and {lean}`r` has surjective derivative, the slice of the family through
+{lean}`q`, the map {lean}`fun t ↦ r (e (h q) + β q • t)`, has surjective derivative, hence so does
+the family.
+-/
 private theorem range_mfderiv_retractFamily_eq_top
     (hrs : Surjective (mfderiv 𝓘(ℝ, V) IP r (e (h q) + β q • (s : V)))) (hβq : β q ≠ 0)
     (hF : MDifferentiableAt (IQ.prod 𝓘(ℝ, V)) IP
@@ -148,11 +156,12 @@ private theorem range_mfderiv_retractFamily_eq_top
   exact (mfderiv_comp_const_add_smul_apply r (e (h q)) (s : V) (β q) u).trans
     ((congrArg (β q • ·) hu).trans (smul_inv_smul₀ hβq w))
 
-/-- **The retracted relative family is transverse.** Let `r : V → P` be a retraction of a map
-`e : P → V` (`r ∘ e = id`), let `h : Q → P` and `β : Q → ℝ`, and consider the family
-`(q, s) ↦ r (e (h q) + β q • s)` parametrized by an open subset `U` of `V`. At a point `(q, s)`
-where `r` has surjective derivative, the family is transverse to any map `g : Z → P` at `z`,
-provided that, if `β q = 0`, also `dβ_q = 0` and `h` is transverse to `g` at `q` and `z`. -/
+/-- *The retracted relative family is transverse.* Let $`r : V \to P` be a retraction of a map
+$`e : P \to V` ($`r \circ e = id`), let $`h : Q \to P` and $`\beta : Q \to \mathbb{R}`, and consider
+the family {lean}`fun (q, s) ↦ r (e (h q) + β q • s)` parametrized by an open subset {lean}`U` of
+{lean}`V`. At a point $`(q, s)` where {lean}`r` has surjective derivative, the family is transverse
+to any map $`g : Z \to P` at {lean}`z`, provided that, if {lean}`β q = 0`, also $`d\beta_q = 0` and
+{lean}`h` is transverse to {lean}`g` at {lean}`q` and {lean}`z`. -/
 theorem sup_range_mfderiv_retractFamily_eq_top (hre : ∀ y, r (e y) = y) {g : Z → P} {z : Z}
     (hr : MDifferentiableAt 𝓘(ℝ, V) IP r (e (h q) + β q • (s : V)))
     (hrs : Surjective (mfderiv 𝓘(ℝ, V) IP r (e (h q) + β q • (s : V))))
@@ -191,13 +200,15 @@ variable [IQ.Boundaryless] [IP.Boundaryless] [IZ.Boundaryless] [FiniteDimensiona
   [IsManifold IQ n Q] [IsManifold IP n P] [IsManifold IZ n Z] [LindelofSpace Q]
   {e : P → V} {r : V → P} {W : Set V} {h : Q → P} {β : Q → ℝ} {U : Opens V} {g : Z → P}
 
-/-- **Retracted relative perturbations are generically transverse.** Let `Q`, `P` and `Z` be
-manifolds without boundary over finite-dimensional models, `Q` Lindelöf, and `g : Z → P` a `C^n`
-topological embedding. Let `r : V → P` be `C^n` with surjective derivative on an open set `W`,
-retracting a `C^n` map `e : P → V`, let `h : Q → P` be `C^n`, and let `β : Q → ℝ` be `C^n` and
-nonnegative. If `h` is transverse to `g` at the zeros of `β`, and `e (h q) + β q • s ∈ W` for every
-`q` and every `s` in an open set `U ⊆ V`, then the `s ∈ U` for which `q ↦ r (e (h q) + β q • s)`
-fails to be transverse to `g` form a null set. Here `n > dim Q + dim Z - dim P`, `n ≥ 1`. -/
+/-- *Retracted relative perturbations are generically transverse.* Let {lean}`Q`, {lean}`P` and
+{lean}`Z` be manifolds without boundary over finite-dimensional models, {lean}`Q` Lindelöf, and
+$`g : Z \to P` a $`C^n` topological embedding. Let $`r : V \to P` be $`C^n` with surjective
+derivative on an open set {lean}`W`, retracting a $`C^n` map $`e : P \to V`, let $`h : Q \to P` be
+$`C^n`, and let $`\beta : Q \to \mathbb{R}` be $`C^n` and nonnegative. If {lean}`h` is transverse to
+{lean}`g` at the zeros of {lean}`β`, and $`e(h(q)) + \beta(q) \cdot s \in W` for every $`q` and
+every $`s` in an open set $`U \subseteq V`, then the $`s \in U` for which
+$`q \mapsto r(e(h(q)) + \beta(q) \cdot s)` fails to be transverse to {lean}`g` form a null set. Here
+$`n > \dim Q + \dim Z - \dim P`, $`n \ge 1`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily [MeasurableSpace V]
     [BorelSpace V] (hh : ContMDiff IQ IP n h) (hW : IsOpen W) (hr : ContMDiffOn 𝓘(ℝ, V) IP n r W)
     (hrs : ∀ v ∈ W, Surjective (mfderiv 𝓘(ℝ, V) IP r v)) (hre : ∀ y, r (e y) = y)
@@ -233,10 +244,10 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily [Me
   refine htr q z hq ?_
   simpa [hq, hre] using hqz
 
-/-- **Retracted relative perturbations are generically transverse**, as a density statement: under
-the hypotheses of `ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily`, without a
-measurable structure on `V`, the `s ∈ U` for which `q ↦ r (e (h q) + β q • s)` is transverse to `g`
-are dense in `U`. -/
+/-- *Retracted relative perturbations are generically transverse*, as a density statement: under the
+hypotheses of {name}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily`, without a
+measurable structure on {lean}`V`, the $`s \in U` for which
+$`q \mapsto r(e(h(q)) + \beta(q) \cdot s)` is transverse to {lean}`g` are dense in {lean}`U`. -/
 theorem _root_.ContMDiff.dense_setOf_forall_transverse_retractFamily (hh : ContMDiff IQ IP n h)
     (hW : IsOpen W) (hr : ContMDiffOn 𝓘(ℝ, V) IP n r W)
     (hrs : ∀ v ∈ W, Surjective (mfderiv 𝓘(ℝ, V) IP r v)) (hre : ∀ y, r (e y) = y)
@@ -268,12 +279,13 @@ variable [IP.Boundaryless] [IZ.Boundaryless] [FiniteDimensional ℝ EP] [FiniteD
   [IsManifold (𝓡∂ (d + 1)) n M] [LindelofSpace M]
   {e : P → V} {r : V → P} {W : Set V} {h : M → P} {β : M → ℝ} {U : Opens V} {g : Z → P}
 
-/-- **Retracted relative perturbations of a map on a manifold with boundary are generically
-transverse.** The analogue of `ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily` for a
-Lindelöf source `M` modelled on the half-space `𝓡∂ (d + 1)`: if the restrictions of `h` to the
-interior and to the boundary of `M` are transverse to `g` at the zeros of `β`, then the `s ∈ U`
-for which the restriction of `x ↦ r (e (h x) + β x • s)` to the interior or to the boundary of `M`
-fails to be transverse to `g` form a null set. -/
+/-- *Retracted relative perturbations of a map on a manifold with boundary are generically
+transverse.* The analogue of {name}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily`
+for a Lindelöf source {lean}`M` modelled on the half-space $`\mathcal{R}\partial (d + 1)`: if the
+restrictions of {lean}`h` to the interior and to the boundary of {lean}`M` are transverse to
+{lean}`g` at the zeros of {lean}`β`, then the $`s \in U` for which the restriction of
+$`x \mapsto r(e(h(x)) + \beta(x) \cdot s)` to the interior or to the boundary of {lean}`M` fails to
+be transverse to {lean}`g` form a null set. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_halfSpace
     [MeasurableSpace V] [BorelSpace V] (hh : ContMDiff (𝓡∂ (d + 1)) IP n h) (hW : IsOpen W)
     (hr : ContMDiffOn 𝓘(ℝ, V) IP n r W) (hrs : ∀ v ∈ W, Surjective (mfderiv 𝓘(ℝ, V) IP r v))
@@ -318,12 +330,12 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_hal
     gcongr
     omega
 
-/-- **Retracted relative perturbations of a map on a manifold with boundary are generically
-transverse**, as a density statement: under the hypotheses of
-`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_halfSpace`, without a measurable
-structure on `V`, the `s ∈ U` for which the
-restrictions of `x ↦ r (e (h x) + β x • s)` to the interior and to the boundary of `M` are both
-transverse to `g` are dense in `U`. -/
+/-- *Retracted relative perturbations of a map on a manifold with boundary are generically
+transverse*, as a density statement: under the hypotheses of
+{name}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_halfSpace`, without a
+measurable structure on {lean}`V`, the $`s \in U` for which the restrictions of
+$`x \mapsto r(e(h(x)) + \beta(x) \cdot s)` to the interior and to the boundary of {lean}`M` are both
+transverse to {lean}`g` are dense in {lean}`U`. -/
 theorem _root_.ContMDiff.dense_setOf_forall_transverse_retractFamily_halfSpace
     (hh : ContMDiff (𝓡∂ (d + 1)) IP n h) (hW : IsOpen W) (hr : ContMDiffOn 𝓘(ℝ, V) IP n r W)
     (hrs : ∀ v ∈ W, Surjective (mfderiv 𝓘(ℝ, V) IP r v)) (hre : ∀ y, r (e y) = y)
@@ -369,12 +381,13 @@ variable [IP.Boundaryless] [IZ.Boundaryless] [FiniteDimensional ℝ EP] [FiniteD
   [IsManifold (𝓡c d) 1 M] [IsManifold (𝓡c d) n M] [LindelofSpace M]
   {e : P → V} {r : V → P} {W : Set V} {h : M → P} {β : M → ℝ} {U : Opens V} {g : Z → P}
 
-/-- **Retracted relative perturbations of a map on a manifold with corners are generically
-transverse.** The analogue of `ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily` for a
-Lindelöf source `M` modelled on the quadrant `𝓡c d`: if for every `k` the restriction of `h` to the
-depth stratum `(𝓡c d).depthStratum M k` is transverse to `g` at the zeros of `β`, then the `s ∈ U`
-for which the restriction of `x ↦ r (e (h x) + β x • s)` to some depth stratum fails to be
-transverse to `g` form a null set. -/
+/-- *Retracted relative perturbations of a map on a manifold with corners are generically
+transverse.* The analogue of {name}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily`
+for a Lindelöf source {lean}`M` modelled on the quadrant {lean}`𝓡c d`: if for every $`k` the
+restriction of {lean}`h` to the depth stratum {name}`ModelWithCorners.depthStratum` of {lean}`𝓡c d`,
+{lean}`M` and $`k` is transverse to {lean}`g` at the zeros of {lean}`β`, then the $`s \in U` for
+which the restriction of $`x \mapsto r(e(h(x)) + \beta(x) \cdot s)` to some depth stratum fails to
+be transverse to {lean}`g` form a null set. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_quadrant
     [MeasurableSpace V] [BorelSpace V] (hh : ContMDiff (𝓡c d) IP n h) (hW : IsOpen W)
     (hr : ContMDiffOn 𝓘(ℝ, V) IP n r W) (hrs : ∀ v ∈ W, Surjective (mfderiv 𝓘(ℝ, V) IP r v))
@@ -406,12 +419,12 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_qua
   gcongr
   omega
 
-/-- **Retracted relative perturbations of a map on a manifold with corners are generically
-transverse**, as a density statement: under the hypotheses of
-`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_quadrant`, without a measurable
-structure on `V`, the `s ∈ U` for which the
-restriction of `x ↦ r (e (h x) + β x • s)` to every depth stratum of `M` is transverse to `g` are
-dense in `U`. -/
+/-- *Retracted relative perturbations of a map on a manifold with corners are generically
+transverse*, as a density statement: under the hypotheses of
+{name}`ContMDiff.isNullSet_setOf_exists_not_transverse_retractFamily_quadrant`, without a measurable
+structure on {lean}`V`, the $`s \in U` for which the restriction of
+$`x \mapsto r(e(h(x)) + \beta(x) \cdot s)` to every depth stratum of {lean}`M` is transverse to
+{lean}`g` are dense in {lean}`U`. -/
 theorem _root_.ContMDiff.dense_setOf_forall_transverse_retractFamily_quadrant
     (hh : ContMDiff (𝓡c d) IP n h) (hW : IsOpen W) (hr : ContMDiffOn 𝓘(ℝ, V) IP n r W)
     (hrs : ∀ v ∈ W, Surjective (mfderiv 𝓘(ℝ, V) IP r v)) (hre : ∀ y, r (e y) = y)

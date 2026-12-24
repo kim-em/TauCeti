@@ -10,23 +10,26 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Boundary
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Divergence.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 import TauCeti.Geometry.Manifold.Riemannian.Boundary.Flux
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral comparisons for the Riemannian volume form and divergence
 
-This module compares top-form integrals involving the Riemannian volume form `dV` and its interior
-product `ι_X dV` with measure integrals against the Riemannian volume and boundary volume:
+This module compares top-form integrals involving the Riemannian volume form $`dV` and its interior
+product $`\iota_X dV` with measure integrals against the Riemannian volume and boundary volume:
 
-* `TauCeti.integralTopForm_mextDeriv_interior_riemannianVolumeForm`:
-  `∫_M d(ι_X dV) = ∫_M div X dV` on any oriented `C²` Riemannian manifold (with or without
-  boundary).
-* `TauCeti.integralTopForm_boundaryRestriction_interior_riemannianVolumeForm`:
-  `∫_{∂M} ι^*(ι_X dV) = ∫_{∂M} ⟪X, N⟫ dS` on an oriented `C¹` half-space Riemannian manifold with
-  boundary and continuous metric.
+* {forward}`TauCeti.integralTopForm_mextDeriv_interior_riemannianVolumeForm`:
+  $`\int_M d(\iota_X dV) = \int_M \operatorname{div} X \, dV` on any oriented $`C^2` Riemannian
+  manifold (with or without boundary).
+* {forward}`TauCeti.integralTopForm_boundaryRestriction_interior_riemannianVolumeForm`:
+  $`\int_{\partial M} \iota^*(\iota_X dV) = \int_{\partial M} \langle X, N \rangle \, dS` on an
+  oriented $`C^1` half-space Riemannian manifold with boundary and continuous metric.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16,
   Theorem 16.32 (the divergence theorem).
 -/
 
@@ -39,8 +42,9 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- On any oriented `C²` Riemannian manifold (with or without boundary),
-`∫_M d(ι_X dV) = ∫_M div X dV` for any compactly supported `C¹` vector field `X`. -/
+/-- On any oriented $`C^2` Riemannian manifold (with or without boundary),
+$`\int_M d(\iota_X dV) = \int_M \operatorname{div} X \, dV` for any compactly supported $`C^1`
+vector field {lean}`X`. -/
 theorem integralTopForm_mextDeriv_interior_riemannianVolumeForm
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -60,9 +64,10 @@ theorem integralTopForm_mextDeriv_interior_riemannianVolumeForm
   exact integralTopForm_smul_riemannianVolumeForm o
     (Manifold.continuous_divergence (by simpa using hX)) (hc.divergence I)
 
-/-- On an oriented `C¹` half-space Riemannian manifold with boundary and continuous metric, the
-boundary top-form integral of `ι^*(ι_X dV)` equals `∫_{∂M} ⟪X, N⟫ dS` for any compactly supported
-continuous vector field `X`. -/
+/-- On an oriented $`C^1` half-space Riemannian manifold with boundary and continuous metric, the
+boundary top-form integral of $`\iota^*(\iota_X dV)` equals
+$`\int_{\partial M} \langle X, N \rangle \, dS` for any compactly supported continuous vector field
+{lean}`X`. -/
 theorem integralTopForm_boundaryRestriction_interior_riemannianVolumeForm
     {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (n + 1)) M]
     [IsManifold (𝓡∂ (n + 1)) 1 M] [LindelofSpace M] [MeasurableSpace M] [BorelSpace M]

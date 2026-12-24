@@ -11,22 +11,27 @@ import TauCeti.Analysis.Sobolev.W1p.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak derivatives in charts under changes of chart
 
-Let `X` be a `C¹` manifold modelled on a finite-dimensional real space `E` with Haar `volume`, and
-`u : X → M` a map into a manifold `M` with a family `du x : T_xX →L[ℝ] T_{u x}M`. The chart
-expression of `du` in charts `φ` of `X` and `ψ` of `M` is `TauCeti.chartTangentHom J I φ ψ u du`.
-This file shows that the property of being a weak derivative of the chart representative
-`ψ.extend I ∘ u ∘ (φ.extend J).symm` is preserved by changing the source chart and by
-postcomposing with a `C¹` map read in target charts.
+Let $`X` be a $`C^1` manifold modelled on a finite-dimensional real space $`E` with Haar
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, and $`u : X \to M` a map into a manifold
+$`M` with a family $`du(x)`, a continuous $`\mathbb{R}`-linear map from $`T_xX` to $`T_{u(x)}M`. The
+chart expression of $`du` in charts $`\varphi` of $`X` and $`\psi` of $`M` is
+{name}`TauCeti.chartTangentHom` applied to $`J`, $`I`, $`φ`, $`ψ`, $`u` and $`du`. This file shows
+that the property of being a weak derivative of the chart representative
+$`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, J)^{-1}` is preserved
+by changing the source chart and by postcomposing with a $`C^1` map read in target charts.
 
 ## Main declarations
 
-* `TauCeti.hasWeakFDerivOn_comp_chart_transition`: change of source chart, by the change of
+* {forward}`TauCeti.hasWeakFDerivOn_comp_chart_transition`: change of source chart, by the change of
   variables along the transition map.
-* `TauCeti.hasWeakFDerivOn_extend_comp`: the weak chain rule in charts, for a continuous
+* {forward}`TauCeti.hasWeakFDerivOn_extend_comp`: the weak chain rule in charts, for a continuous
   representative and a boundaryless target.
 -/
 
@@ -51,11 +56,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSpace E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H'' N]
   {u : X → M} {du : ∀ x : X, TangentSpace J x →L[ℝ] TangentSpace I (u x)}
 
-/-- **Change of source chart.** If the chart expression of `du` in charts `φ` of `X` and `ψ` of `M`
-is a weak derivative of the representative `ψ.extend I ∘ u ∘ (φ.extend J).symm` on `U`, and `φ'` is
-another chart of the `C¹` maximal atlas of `X`, then the chart expression of `du` in `φ'` and `ψ`
-is a weak derivative of the representative in these charts on every open `W` inside the interior
-of the overlap that the transition map `φ.extend J ∘ (φ'.extend J).symm` sends into `U`. -/
+/-- *Change of source chart.* If the chart expression of {lean}`du` in charts {lean}`φ` of {lean}`X`
+and {lean}`ψ` of {lean}`M` is a weak derivative of the representative
+{lean}`ψ.extend I ∘ u ∘ (φ.extend J).symm` on {lean}`U`, and {lean}`φ'` is another chart of the
+$`C^1` maximal atlas of {lean}`X`, then the chart expression of {lean}`du` in {lean}`φ'` and
+{lean}`ψ` is a weak derivative of the representative in these charts on every open {lean}`W` inside
+the interior of the overlap that the transition map {lean}`φ.extend J ∘ (φ'.extend J).symm` sends
+into {lean}`U`. -/
 theorem hasWeakFDerivOn_comp_chart_transition
     {φ φ' : OpenPartialHomeomorph X H'} (hφ : φ ∈ IsManifold.maximalAtlas J 1 X)
     (hφ' : φ' ∈ IsManifold.maximalAtlas J 1 X) (ψ : OpenPartialHomeomorph M H) {U W : Opens E}
@@ -77,13 +84,14 @@ theorem hasWeakFDerivOn_comp_chart_transition
   · filter_upwards [ae_restrict_mem W.isOpen.measurableSet] with w hw
     exact chartTangentHom_comp_fderiv_transition hφ hφ' ψ du (hW hw)
 
-/-- **Weak chain rule in charts.** Let `M` be boundaryless, `ψ` and `ψ'` charts of the `C¹`
-maximal atlases of `M` and `N`, and `f : M → N` a map that is `C¹` on an open set `t`. If the
-chart expression of `du` in charts `φ` of `X` and `ψ` is a weak derivative of the continuous
-representative `ψ.extend I ∘ u ∘ (φ.extend J).symm` on `W`, and `u` maps the points of `W` into
-`ψ.source ∩ t` with images in `ψ'.source` under `f`, then the chart expression of
-`x ↦ mfderiv f (u x) ∘ du x` in `φ` and `ψ'` is a weak derivative of the representative of
-`f ∘ u` on `W`. -/
+/-- *Weak chain rule in charts.* Let {lean}`M` be boundaryless, {lean}`ψ` and {lean}`ψ'` charts of
+the $`C^1` maximal atlases of {lean}`M` and {lean}`N`, and $`f : M \to N` a map that is $`C^1` on an
+open set {lean}`t`. If the chart expression of {lean}`du` in charts {lean}`φ` of {lean}`X` and
+{lean}`ψ` is a weak derivative of the continuous representative
+{lean}`ψ.extend I ∘ u ∘ (φ.extend J).symm` on {lean}`W`, and {lean}`u` maps the points of {lean}`W`
+into {lean}`ψ.source ∩ t` with images in {lean}`ψ'.source` under {lean}`f`, then the chart
+expression of {lean}`fun x ↦ mfderiv I I' f (u x) ∘L du x` in {lean}`φ` and {lean}`ψ'` is a weak
+derivative of the representative of $`f \circ u` on {lean}`W`. -/
 theorem hasWeakFDerivOn_extend_comp [I.Boundaryless] [CompleteSpace F']
     {φ : OpenPartialHomeomorph X H'} {ψ : OpenPartialHomeomorph M H}
     (hψ : ψ ∈ IsManifold.maximalAtlas I 1 M) {ψ' : OpenPartialHomeomorph N H''}

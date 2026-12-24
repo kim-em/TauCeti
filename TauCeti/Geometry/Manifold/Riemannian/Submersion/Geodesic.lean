@@ -11,69 +11,85 @@ import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Uniqueness
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Hom
 import TauCeti.Analysis.ODE.Gronwall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal geodesics and horizontal lifting under Riemannian submersions
 
-For a Riemannian submersion `f : M → N` between smooth Riemannian manifolds, this file develops the
-interaction between geodesics in the total space `M` and geodesics in the base `N`:
+For a Riemannian submersion $`f : M \to N` between smooth Riemannian manifolds, this file develops
+the interaction between geodesics in the total space $`M` and geodesics in the base $`N`:
 
-1. **Horizontal curves and acceleration.** A `C²` curve in `M` whose velocity is everywhere
-   horizontal is a geodesic if and only if its projection `f ∘ γ` is a geodesic in `N`
-   (`isGeodesicCurveOn_iff_comp`).
-2. **Horizontal invariance of geodesics.** Along any geodesic `γ` in `M`, the squared norm of the
-   vertical velocity `Q γ'` satisfies `(d/dt) ‖Q γ'‖² = 2 ⟪P γ', T_{Q γ'}(Q γ')⟫`
-   (`hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq`). Consequently, any geodesic
-   on a preconnected parameter set which is horizontal at one parameter remains horizontal
-   everywhere (`mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn`) and projects to a base
-   geodesic of the same speed and Riemannian path length
-   (`isGeodesicCurveOn_comp_of_mem_orthogonal_ker`, `pathELength_comp_eq_of_isGeodesicCurveOn`).
-3. **Exponential map and geodesic completeness.** For any horizontal vector `v ∈ T_p M` (and in
-   particular any lifted vector `horizontalLift p w`), `f` maps the maximal geodesic interval at
-   `(p, v)` into that at `(f p, df_p v)` (`geodesicInterval_subset_geodesicInterval_mfderiv`,
-   `geodesicInterval_horizontalLift_subset`), pushes geodesic completeness at `p` forward to `f p`
-   (`isGeodesicallyCompleteAt`), and intertwines `maximalGeodesic` and `riemannianExp`
-   (`map_maximalGeodesic_of_mem`, `map_riemannianExp_of_mem`,
-   `map_maximalGeodesic_horizontalLift`, `map_riemannianExp_horizontalLift`).
-4. **Horizontal lifting of base geodesics.** On a boundaryless Hausdorff total space `M`, horizontal
+1. *Horizontal curves and acceleration.* A $`C^2` curve in $`M` whose velocity is everywhere
+   horizontal is a geodesic if and only if its projection $`f \circ \gamma` is a geodesic in $`N`
+   ({forward (full := TauCeti.IsRiemannianSubmersion.isGeodesicCurveOn_iff_comp)}`isGeodesicCurveOn_iff_comp`).
+2. *Horizontal invariance of geodesics.* Along any geodesic $`\gamma` in $`M`, the squared norm of
+   the vertical velocity $`Q \gamma'` satisfies
+   $`\frac{d}{dt} \|Q \gamma'\|^2 = 2 \langle P \gamma', T_{Q \gamma'}(Q \gamma') \rangle`
+   ({forward (full := TauCeti.IsRiemannianSubmersion.hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq)}`hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq`).
+   Consequently, any geodesic on a preconnected parameter set which is horizontal at one parameter
+   remains horizontal everywhere
+   ({forward (full := TauCeti.IsRiemannianSubmersion.mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn)}`mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn`)
+   and projects to a base geodesic of the same speed and Riemannian path length
+   ({forward (full := TauCeti.IsRiemannianSubmersion.isGeodesicCurveOn_comp_of_mem_orthogonal_ker)}`isGeodesicCurveOn_comp_of_mem_orthogonal_ker`,
+   {forward (full := TauCeti.IsRiemannianSubmersion.pathELength_comp_eq_of_isGeodesicCurveOn)}`pathELength_comp_eq_of_isGeodesicCurveOn`).
+3. *Exponential map and geodesic completeness.* For any horizontal vector $`v \in T_p M` (and in
+   particular any lifted vector $`\operatorname{horizontalLift}(p, w)`), $`f` maps the maximal
+   geodesic interval at $`(p, v)` into that at $`(f p, df_p v)`
+   ({forward (full := TauCeti.IsRiemannianSubmersion.geodesicInterval_subset_geodesicInterval_mfderiv)}`geodesicInterval_subset_geodesicInterval_mfderiv`,
+   {forward (full := TauCeti.IsRiemannianSubmersion.geodesicInterval_horizontalLift_subset)}`geodesicInterval_horizontalLift_subset`),
+   pushes geodesic completeness at $`p` forward to $`f(p)`
+   ({forward (full := TauCeti.IsRiemannianSubmersion.isGeodesicallyCompleteAt)}`isGeodesicallyCompleteAt`),
+   and intertwines {name}`TauCeti.Manifold.maximalGeodesic` and
+   {name}`TauCeti.Manifold.riemannianExp`
+   ({forward (full := TauCeti.IsRiemannianSubmersion.map_maximalGeodesic_of_mem)}`map_maximalGeodesic_of_mem`,
+   {forward (full := TauCeti.IsRiemannianSubmersion.map_riemannianExp_of_mem)}`map_riemannianExp_of_mem`,
+   {forward (full := TauCeti.IsRiemannianSubmersion.map_maximalGeodesic_horizontalLift)}`map_maximalGeodesic_horizontalLift`,
+   {forward (full := TauCeti.IsRiemannianSubmersion.map_riemannianExp_horizontalLift)}`map_riemannianExp_horizontalLift`).
+4. *Horizontal lifting of base geodesics.* On a boundaryless Hausdorff total space $`M`, horizontal
    geodesic lifts of a base geodesic through a prescribed point in the fibre are unique on any
-   preconnected parameter set (`eqOn_of_isGeodesicCurveOn_horizontalLift`), exist locally around any
-   interior parameter (`exists_Ioo_isGeodesicCurveOn_horizontalLift`), and exist globally on `ℝ`
-   whenever `M` is geodesically complete at the starting point (in particular when `M` is metrically
-   complete, `exists_isGeodesicCurve_horizontalLift_of_completeSpace`).
+   preconnected parameter set
+   ({forward (full := TauCeti.IsRiemannianSubmersion.eqOn_of_isGeodesicCurveOn_horizontalLift)}`eqOn_of_isGeodesicCurveOn_horizontalLift`),
+   exist locally around any interior parameter
+   ({forward (full := TauCeti.IsRiemannianSubmersion.exists_Ioo_isGeodesicCurveOn_horizontalLift)}`exists_Ioo_isGeodesicCurveOn_horizontalLift`),
+   and exist globally on $`\mathbb{R}` whenever $`M` is geodesically complete at the starting point
+   (in particular when $`M` is metrically complete,
+   {forward (full := TauCeti.IsRiemannianSubmersion.exists_isGeodesicCurve_horizontalLift_of_completeSpace)}`exists_isGeodesicCurve_horizontalLift_of_completeSpace`).
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.isGeodesicCurveOn_iff_comp`,
-  `TauCeti.IsRiemannianSubmersion.isGeodesicCurve_iff_comp`: a `C²` horizontal curve is a geodesic
-  if and only if its projection is a geodesic.
-* `TauCeti.IsRiemannianSubmersion.hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq`:
-  derivative of the squared vertical speed along any geodesic in terms of `oneillT`.
-* `TauCeti.IsRiemannianSubmersion.mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn`,
-  `TauCeti.IsRiemannianSubmersion.mem_orthogonal_ker_curveVelocity_of_isGeodesicCurve`: horizontal
-  invariance of geodesics on preconnected parameter sets.
-* `TauCeti.IsRiemannianSubmersion.isGeodesicCurveOn_comp_of_mem_orthogonal_ker`,
-  `TauCeti.IsRiemannianSubmersion.isGeodesicCurveOnFrom_comp_horizontalLift`: horizontal geodesics
-  project to base geodesics with projected initial data.
-* `TauCeti.IsRiemannianSubmersion.geodesicInterval_horizontalLift_subset`,
-  `TauCeti.IsRiemannianSubmersion.isGeodesicallyCompleteAt`,
-  `TauCeti.IsRiemannianSubmersion.map_maximalGeodesic_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.map_riemannianExp_horizontalLift`: maximal intervals, geodesic
-  completeness, and naturality of the exponential map on horizontal vectors.
-* `TauCeti.IsRiemannianSubmersion.eqOn_of_isGeodesicCurveOn_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.exists_Ioo_isGeodesicCurveOn_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.exists_isGeodesicCurve_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.exists_isGeodesicCurve_horizontalLift_of_completeSpace`:
+* {forward}`TauCeti.IsRiemannianSubmersion.isGeodesicCurveOn_iff_comp`,
+  {forward}`TauCeti.IsRiemannianSubmersion.isGeodesicCurve_iff_comp`: a $`C^2` horizontal curve is a
+  geodesic if and only if its projection is a geodesic.
+* {forward}`TauCeti.IsRiemannianSubmersion.hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq`:
+  derivative of the squared vertical speed along any geodesic in terms of
+  {forward}`TauCeti.IsRiemannianSubmersion.oneillT`.
+* {forward}`TauCeti.IsRiemannianSubmersion.mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn`,
+  {forward}`TauCeti.IsRiemannianSubmersion.mem_orthogonal_ker_curveVelocity_of_isGeodesicCurve`:
+  horizontal invariance of geodesics on preconnected parameter sets.
+* {forward}`TauCeti.IsRiemannianSubmersion.isGeodesicCurveOn_comp_of_mem_orthogonal_ker`,
+  {forward}`TauCeti.IsRiemannianSubmersion.isGeodesicCurveOnFrom_comp_horizontalLift`: horizontal
+  geodesics project to base geodesics with projected initial data.
+* {forward}`TauCeti.IsRiemannianSubmersion.geodesicInterval_horizontalLift_subset`,
+  {forward}`TauCeti.IsRiemannianSubmersion.isGeodesicallyCompleteAt`,
+  {forward}`TauCeti.IsRiemannianSubmersion.map_maximalGeodesic_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.map_riemannianExp_horizontalLift`: maximal intervals,
+  geodesic completeness, and naturality of the exponential map on horizontal vectors.
+* {forward}`TauCeti.IsRiemannianSubmersion.eqOn_of_isGeodesicCurveOn_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.exists_Ioo_isGeodesicCurveOn_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.exists_isGeodesicCurve_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.exists_isGeodesicCurve_horizontalLift_of_completeSpace`:
   uniqueness and local/global existence of horizontal geodesic lifts of base geodesics.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966), 459–469,
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966), 459–469,
   Corollary 2.
-* A. L. Besse, *Einstein Manifolds*, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 10,
+* A. L. Besse, _Einstein Manifolds_, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 10,
   Springer-Verlag (1987), Chapter 9, §C (9.28–9.30).
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser (1992), Chapter 3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapters 5–6.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser (1992), Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapters 5–6.
 -/
 
 public section
@@ -106,8 +122,8 @@ section HorizontalInvariance
 
 include h
 
-/-- A `C²` curve in `M` whose velocity is horizontal at every parameter of `s` is a geodesic on `s`
-if and only if its projection `f ∘ γ` is a geodesic on `s`. -/
+/-- A $`C^2` curve in {lean}`M` whose velocity is horizontal at every parameter of {lean}`s` is a
+geodesic on {lean}`s` if and only if its projection $`f \circ \gamma` is a geodesic on {lean}`s`. -/
 theorem isGeodesicCurveOn_iff_comp {γ : ℝ → M} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s)
     (hhor : ∀ r ∈ s, curveVelocityWithin I γ s r ∈ (mfderiv I J f (γ r)).kerᗮ) :
@@ -120,8 +136,8 @@ theorem isGeodesicCurveOn_iff_comp {γ : ℝ → M} {s : Set ℝ}
       (h.accelerationWithin_eq_zero_iff_comp hgeo.uniqueDiffOn hγ hhor ht).mpr
         (hgeo.accelerationWithin_eq_zero t ht)⟩⟩
 
-/-- A globally `C²` horizontal curve in `M` is an all-time geodesic if and only if its projection
-`f ∘ γ` is an all-time geodesic in `N`. -/
+/-- A globally $`C^2` horizontal curve in {lean}`M` is an all-time geodesic if and only if its
+projection $`f \circ \gamma` is an all-time geodesic in {lean}`N`. -/
 theorem isGeodesicCurve_iff_comp {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ)
     (hhor : ∀ r, curveVelocity I γ r ∈ (mfderiv I J f (γ r)).kerᗮ) :
     IsGeodesicCurve I γ ↔ IsGeodesicCurve J (f ∘ γ) := by
@@ -129,9 +145,9 @@ theorem isGeodesicCurve_iff_comp {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ
   exact h.isGeodesicCurveOn_iff_comp hγ.contMDiffOn
     fun r _ ↦ by rw [curveVelocityWithin_univ]; exact hhor r
 
-/-- Along any geodesic `γ` on `s`, the squared norm of the vertical component `Q γ'` of its
-velocity has derivative `2 ⟪P γ', T_{Q γ'}(Q γ')⟫` within `s`, where `P` and `Q` are the
-horizontal and vertical orthogonal projections. -/
+/-- Along any geodesic {lean}`γ` on {lean}`s`, the squared norm of the vertical component
+$`Q \gamma'` of its velocity has derivative $`2 \langle P \gamma', T_{Q \gamma'}(Q \gamma') \rangle`
+within {lean}`s`, where $`P` and $`Q` are the horizontal and vertical orthogonal projections. -/
 theorem hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq
     {γ : ℝ → M} {s : Set ℝ} {t : ℝ} (hγ : IsGeodesicCurveOn I γ s) (ht : t ∈ s) :
     HasDerivWithinAt
@@ -225,9 +241,9 @@ theorem hasDerivWithinAt_norm_starProjection_ker_curveVelocityWithin_sq
   rw [real_inner_comm _ (Q (γ t) (V t)), hinner, ← two_mul] at hd
   simpa only [real_inner_self_eq_norm_sq] using hd
 
-/-- **Horizontal invariance of geodesics.** If a geodesic `γ` on a preconnected parameter set `s`
-has horizontal velocity at one parameter `t₀ ∈ s`, then its velocity is horizontal at every
-parameter `t ∈ s`. Neither completeness, boundarylessness, nor Hausdorffness is assumed. -/
+/-- *Horizontal invariance of geodesics.* If a geodesic {lean}`γ` on a preconnected parameter set
+{lean}`s` has horizontal velocity at one parameter $`t_0 \in s`, then its velocity is horizontal at
+every parameter $`t \in s`. Neither completeness, boundarylessness, nor Hausdorffness is assumed. -/
 theorem mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn
     {γ : ℝ → M} {s : Set ℝ} {t₀ t : ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     (ht₀ : t₀ ∈ s) (hhor : curveVelocityWithin I γ s t₀ ∈ (mfderiv I J f (γ t₀)).kerᗮ)
@@ -289,8 +305,8 @@ theorem mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn
   rw [← hveq t htIcc]
   exact (Submodule.starProjection_apply_eq_zero_iff _).mp hQt
 
-/-- **Horizontal invariance of all-time geodesics.** An all-time geodesic in `M` whose velocity is
-horizontal at one parameter `t₀` has horizontal velocity at every parameter `t`. -/
+/-- *Horizontal invariance of all-time geodesics.* An all-time geodesic in {lean}`M` whose velocity
+is horizontal at one parameter {lean}`t₀` has horizontal velocity at every parameter {lean}`t`. -/
 theorem mem_orthogonal_ker_curveVelocity_of_isGeodesicCurve
     {γ : ℝ → M} {t₀ : ℝ} (hγ : IsGeodesicCurve I γ)
     (hhor : curveVelocity I γ t₀ ∈ (mfderiv I J f (γ t₀)).kerᗮ) (t : ℝ) :
@@ -300,8 +316,8 @@ theorem mem_orthogonal_ker_curveVelocity_of_isGeodesicCurve
   exact h.mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn hγ isPreconnected_univ
     (mem_univ t₀) hhor (mem_univ t)
 
-/-- A geodesic on a preconnected parameter set `s` whose velocity is horizontal at one parameter
-`t₀ ∈ s` projects to a geodesic in `N` on `s`. -/
+/-- A geodesic on a preconnected parameter set {lean}`s` whose velocity is horizontal at one
+parameter $`t_0 \in s` projects to a geodesic in {lean}`N` on {lean}`s`. -/
 theorem isGeodesicCurveOn_comp_of_mem_orthogonal_ker
     {γ : ℝ → M} {s : Set ℝ} {t₀ : ℝ} (hγ : IsGeodesicCurveOn I γ s) (hs : IsPreconnected s)
     (ht₀ : t₀ ∈ s) (hhor : curveVelocityWithin I γ s t₀ ∈ (mfderiv I J f (γ t₀)).kerᗮ) :
@@ -309,8 +325,8 @@ theorem isGeodesicCurveOn_comp_of_mem_orthogonal_ker
   (h.isGeodesicCurveOn_iff_comp hγ.contMDiffOn fun _ hr ↦
     h.mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn hγ hs ht₀ hhor hr).mp hγ
 
-/-- An all-time geodesic in `M` whose velocity is horizontal at one parameter projects to an
-all-time geodesic in `N`. -/
+/-- An all-time geodesic in {lean}`M` whose velocity is horizontal at one parameter projects to an
+all-time geodesic in {lean}`N`. -/
 theorem isGeodesicCurve_comp_of_mem_orthogonal_ker
     {γ : ℝ → M} {t₀ : ℝ} (hγ : IsGeodesicCurve I γ)
     (hhor : curveVelocity I γ t₀ ∈ (mfderiv I J f (γ t₀)).kerᗮ) :
@@ -318,8 +334,8 @@ theorem isGeodesicCurve_comp_of_mem_orthogonal_ker
   (h.isGeodesicCurve_iff_comp hγ.contMDiff fun r ↦
       h.mem_orthogonal_ker_curveVelocity_of_isGeodesicCurve hγ hhor r).mp hγ
 
-/-- If a geodesic `γ` on `[a, b]` has horizontal velocity at some `t₀ ∈ [a, b]`, its projection
-`f ∘ γ` has the same `Manifold.pathELength` on `[a, b]` as `γ`. -/
+/-- If a geodesic {lean}`γ` on $`[a, b]` has horizontal velocity at some $`t_0 \in [a, b]`, its
+projection $`f \circ \gamma` has the same {name}`Manifold.pathELength` on $`[a, b]` as {lean}`γ`. -/
 theorem pathELength_comp_eq_of_isGeodesicCurveOn
     {γ : ℝ → M} {a b t₀ : ℝ} (hγ : IsGeodesicCurveOn I γ (Icc a b))
     (ht₀ : t₀ ∈ Icc a b)
@@ -331,8 +347,8 @@ theorem pathELength_comp_eq_of_isGeodesicCurveOn
   exact h.mem_orthogonal_ker_curveVelocityWithin_of_isGeodesicCurveOn hγ isPreconnected_Icc
     ht₀ hhor (Ioo_subset_Icc_self hr)
 
-/-- A geodesic from `(p, v)` on a preconnected parameter set `s` with horizontal initial velocity
-`v` projects to a geodesic in `N` on `s` from `(f p, df_p v)`. -/
+/-- A geodesic from $`(p, v)` on a preconnected parameter set {lean}`s` with horizontal initial
+velocity {lean}`v` projects to a geodesic in {lean}`N` on {lean}`s` from $`(f p, df_p v)`. -/
 theorem isGeodesicCurveOnFrom_comp_of_mem_orthogonal_ker
     {γ : ℝ → M} {s : Set ℝ} {p : M} {v : TangentSpace I p}
     (hγ : IsGeodesicCurveOnFrom I γ s p v) (hs : IsPreconnected s)
@@ -349,8 +365,8 @@ theorem isGeodesicCurveOnFrom_comp_of_mem_orthogonal_ker
       (hγ.isGeodesicCurveOn.mdifferentiableOn 0 hγ.zero_mem),
     hv0]
 
-/-- A geodesic from `(p, horizontalLift p w)` on a preconnected parameter set `s` projects to a
-geodesic in `N` on `s` from `(f p, w)`. -/
+/-- A geodesic from $`(p, \operatorname{horizontalLift}(p, w))` on a preconnected parameter set
+{lean}`s` projects to a geodesic in {lean}`N` on {lean}`s` from {lean}`(f p, w)`. -/
 theorem isGeodesicCurveOnFrom_comp_horizontalLift
     {γ : ℝ → M} {s : Set ℝ} {p : M} {w : TangentSpace J (f p)}
     (hγ : IsGeodesicCurveOnFrom I γ s p (h.horizontalLift p w)) (hs : IsPreconnected s) :
@@ -367,8 +383,8 @@ section MaximalAndExponential
 
 include h
 
-/-- For a horizontal vector `v ∈ T_p M`, a Riemannian submersion maps the maximal geodesic
-interval at `(p, v)` into the maximal geodesic interval at `(f p, df_p v)`. -/
+/-- For a horizontal vector $`v \in T_p M`, a Riemannian submersion maps the maximal geodesic
+interval at $`(p, v)` into the maximal geodesic interval at $`(f p, df_p v)`. -/
 theorem geodesicInterval_subset_geodesicInterval_mfderiv {p : M} {v : TangentSpace I p}
     (hv : v ∈ (mfderiv I J f p).kerᗮ) :
     geodesicInterval I M p v ⊆ geodesicInterval J N (f p) (mfderiv I J f p v) := by
@@ -377,30 +393,32 @@ theorem geodesicInterval_subset_geodesicInterval_mfderiv {p : M} {v : TangentSpa
   exact (mem_geodesicInterval_iff (I := J) (M := N)).mpr
     ⟨f ∘ γ, a, b, h.isGeodesicCurveOnFrom_comp_of_mem_orthogonal_ker hγ isPreconnected_Ioo hv, ht'⟩
 
-/-- Horizontal lifting at `p` maps the maximal geodesic interval at `(p, horizontalLift p w)` into
-the maximal geodesic interval at `(f p, w)`. -/
+/-- Horizontal lifting at {lean}`p` maps the maximal geodesic interval at
+$`(p, \operatorname{horizontalLift}(p, w))` into the maximal geodesic interval at {lean}`(f p, w)`.
+-/
 theorem geodesicInterval_horizontalLift_subset (p : M) (w : TangentSpace J (f p)) :
     geodesicInterval I M p (h.horizontalLift p w) ⊆ geodesicInterval J N (f p) w := by
   simpa only [h.mfderiv_horizontalLift] using
     h.geodesicInterval_subset_geodesicInterval_mfderiv (h.horizontalLift_mem_orthogonal_ker p w)
 
-/-- If a horizontal vector `v ∈ T_p M` lies in `expDomain I M p`, then `df_p v` lies in
-`expDomain J N (f p)`. -/
+/-- If a horizontal vector $`v \in T_p M` lies in {lean}`expDomain I M p`, then $`df_p v` lies in
+{lean}`expDomain J N (f p)`. -/
 theorem mfderiv_mem_expDomain {p : M} {v : TangentSpace I p}
     (hv : v ∈ expDomain I M p) (hhor : v ∈ (mfderiv I J f p).kerᗮ) :
     mfderiv I J f p v ∈ expDomain J N (f p) :=
   mem_expDomain_iff.mpr
     (h.geodesicInterval_subset_geodesicInterval_mfderiv hhor (mem_expDomain_iff.mp hv))
 
-/-- If `horizontalLift p w` lies in the natural domain of `riemannianExp` at `p`, then `w` lies in
-the natural domain of `riemannianExp` at `f p`. -/
+/-- If $`\operatorname{horizontalLift}(p, w)` lies in the natural domain of {name}`riemannianExp` at
+{lean}`p`, then {lean}`w` lies in the natural domain of {name}`riemannianExp` at {lean}`f p`. -/
 theorem mem_expDomain_of_horizontalLift_mem {p : M} {w : TangentSpace J (f p)}
     (hw : h.horizontalLift p w ∈ expDomain I M p) :
     w ∈ expDomain J N (f p) := by
   simpa only [h.mfderiv_horizontalLift] using
     h.mfderiv_mem_expDomain hw (h.horizontalLift_mem_orthogonal_ker p w)
 
-/-- If `M` is geodesically complete at `p`, then `N` is geodesically complete at `f p`. -/
+/-- If {lean}`M` is geodesically complete at {lean}`p`, then {lean}`N` is geodesically complete at
+{lean}`f p`. -/
 theorem isGeodesicallyCompleteAt {p : M} (hp : IsGeodesicallyCompleteAt I M p) :
     IsGeodesicallyCompleteAt J N (f p) :=
   isGeodesicallyCompleteAt_iff_forall_one_mem_geodesicInterval.mpr fun w ↦
@@ -417,8 +435,9 @@ theorem forall_isGeodesicallyCompleteAt_of_surjective (hsurj : Function.Surjecti
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] h in
-/-- If the total space `M` of a Riemannian submersion is metrically complete for its Riemannian
-distance, then the base `N` is geodesically complete at `f p` for every `p : M`. -/
+/-- If the total space {lean}`M` of a Riemannian submersion is metrically complete for its
+Riemannian distance, then the base {lean}`N` is geodesically complete at {lean}`f p` for every
+$`p : M`. -/
 theorem isGeodesicallyCompleteAt_of_completeSpace_source
     {M : Type*} [EMetricSpace M] [ChartedSpace H M] [I.Boundaryless]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I ∞ M]
@@ -441,8 +460,8 @@ private theorem mem_orthogonal_ker_of_totalSpace_eq {x p : M}
   subst hp
   rwa [TotalSpace.mk_inj.mp heq]
 
-/-- On its maximal interval of definition, the maximal geodesic from `p` with horizontal initial
-velocity `v` has horizontal velocity everywhere. -/
+/-- On its maximal interval of definition, the maximal geodesic from {lean}`p` with horizontal
+initial velocity {lean}`v` has horizontal velocity everywhere. -/
 theorem mem_orthogonal_ker_curveVelocityWithin_maximalGeodesic
     [I.Boundaryless] [T2Space M] {p : M} {v : TangentSpace I p} {t : ℝ}
     (hv : v ∈ (mfderiv I J f p).kerᗮ) (ht : t ∈ geodesicInterval I M p v) :
@@ -453,8 +472,8 @@ theorem mem_orthogonal_ker_curveVelocityWithin_maximalGeodesic
     isPreconnected_geodesicInterval hmax.zero_mem
     (mem_orthogonal_ker_of_totalSpace_eq hmax.initial_eq hv) ht
 
-/-- On its maximal interval of definition, the maximal geodesic from `p` with initial velocity
-`horizontalLift p w` has horizontal velocity everywhere. -/
+/-- On its maximal interval of definition, the maximal geodesic from {lean}`p` with initial velocity
+$`\operatorname{horizontalLift}(p, w)` has horizontal velocity everywhere. -/
 theorem mem_orthogonal_ker_curveVelocityWithin_maximalGeodesic_horizontalLift
     [I.Boundaryless] [T2Space M] {p : M} {w : TangentSpace J (f p)} {t : ℝ}
     (ht : t ∈ geodesicInterval I M p (h.horizontalLift p w)) :
@@ -464,8 +483,8 @@ theorem mem_orthogonal_ker_curveVelocityWithin_maximalGeodesic_horizontalLift
   h.mem_orthogonal_ker_curveVelocityWithin_maximalGeodesic
     (h.horizontalLift_mem_orthogonal_ker p w) ht
 
-/-- Projecting the maximal geodesic from `(p, horizontalLift p w)` gives a geodesic in `N` from
-`(f p, w)` on the source maximal geodesic interval. -/
+/-- Projecting the maximal geodesic from $`(p, \operatorname{horizontalLift}(p, w))` gives a
+geodesic in {lean}`N` from {lean}`(f p, w)` on the source maximal geodesic interval. -/
 theorem isGeodesicCurveOnFrom_comp_maximalGeodesic_horizontalLift
     [I.Boundaryless] [T2Space M] (p : M) (w : TangentSpace J (f p)) :
     IsGeodesicCurveOnFrom J (f ∘ maximalGeodesic I M p (h.horizontalLift p w))
@@ -474,8 +493,8 @@ theorem isGeodesicCurveOnFrom_comp_maximalGeodesic_horizontalLift
     (isGeodesicCurveOnFrom_maximalGeodesic (I := I) (M := M) p (h.horizontalLift p w))
     isPreconnected_geodesicInterval
 
-/-- Any open-interval geodesic in `M` from `(p, v)` with horizontal initial velocity `v` projects
-to the maximal geodesic in `N` from `(f p, df_p v)` on that interval. -/
+/-- Any open-interval geodesic in {lean}`M` from $`(p, v)` with horizontal initial velocity
+{lean}`v` projects to the maximal geodesic in {lean}`N` from $`(f p, df_p v)` on that interval. -/
 theorem map_maximalGeodesic_eq_of_isGeodesicCurveOnFrom
     [J.Boundaryless] [T2Space N] {γ : ℝ → M} {a b t : ℝ} {p : M} {v : TangentSpace I p}
     (hγ : IsGeodesicCurveOnFrom I γ (Ioo a b) p v) (hv : v ∈ (mfderiv I J f p).kerᗮ)
@@ -484,8 +503,8 @@ theorem map_maximalGeodesic_eq_of_isGeodesicCurveOnFrom
   ((h.isGeodesicCurveOnFrom_comp_of_mem_orthogonal_ker hγ isPreconnected_Ioo hv)
     |>.eqOn_maximalGeodesic ht).symm
 
-/-- Any open-interval geodesic in `M` from `(p, horizontalLift p w)` projects to the maximal
-geodesic in `N` from `(f p, w)` on that interval. -/
+/-- Any open-interval geodesic in {lean}`M` from $`(p, \operatorname{horizontalLift}(p, w))`
+projects to the maximal geodesic in {lean}`N` from {lean}`(f p, w)` on that interval. -/
 theorem map_maximalGeodesic_eq_of_isGeodesicCurveOnFrom_horizontalLift
     [J.Boundaryless] [T2Space N] {γ : ℝ → M} {a b t : ℝ} {p : M} {w : TangentSpace J (f p)}
     (hγ : IsGeodesicCurveOnFrom I γ (Ioo a b) p (h.horizontalLift p w)) (ht : t ∈ Ioo a b) :
@@ -516,24 +535,26 @@ theorem map_maximalGeodesic_horizontalLift_of_mem [I.Boundaryless] [J.Boundaryle
   simpa only [h.mfderiv_horizontalLift] using
     h.map_maximalGeodesic_of_mem (h.horizontalLift_mem_orthogonal_ker p w) ht
 
-/-- If `M` is geodesically complete at `p`, then `f` intertwines the maximal geodesic from `(p, v)`
-with the maximal geodesic from `(f p, df_p v)` at all times for every horizontal `v ∈ T_p M`. -/
+/-- If {lean}`M` is geodesically complete at {lean}`p`, then {lean}`f` intertwines the maximal
+geodesic from $`(p, v)` with the maximal geodesic from $`(f p, df_p v)` at all times for every
+horizontal $`v \in T_p M`. -/
 theorem map_maximalGeodesic [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {p : M} (hp : IsGeodesicallyCompleteAt I M p) {v : TangentSpace I p}
     (hv : v ∈ (mfderiv I J f p).kerᗮ) (t : ℝ) :
     f (maximalGeodesic I M p v t) = maximalGeodesic J N (f p) (mfderiv I J f p v) t :=
   h.map_maximalGeodesic_of_mem hv (hp.geodesicInterval_eq_univ v ▸ mem_univ t)
 
-/-- If `M` is geodesically complete at `p`, then `f` intertwines the maximal geodesic from
-`(p, horizontalLift p w)` with the maximal geodesic from `(f p, w)` at all times. -/
+/-- If {lean}`M` is geodesically complete at {lean}`p`, then {lean}`f` intertwines the maximal
+geodesic from $`(p, \operatorname{horizontalLift}(p, w))` with the maximal geodesic from
+{lean}`(f p, w)` at all times. -/
 theorem map_maximalGeodesic_horizontalLift [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {p : M} (hp : IsGeodesicallyCompleteAt I M p) (w : TangentSpace J (f p)) (t : ℝ) :
     f (maximalGeodesic I M p (h.horizontalLift p w) t) = maximalGeodesic J N (f p) w t := by
   simpa only [h.mfderiv_horizontalLift] using
     h.map_maximalGeodesic hp (h.horizontalLift_mem_orthogonal_ker p w) t
 
-/-- **Naturality of the exponential map on horizontal vectors.** For a horizontal vector
-`v ∈ expDomain I M p`, projecting `exp_p v` yields `exp_{f p} (df_p v)`. -/
+/-- *Naturality of the exponential map on horizontal vectors.* For a horizontal vector
+{lean}`v ∈ expDomain I M p`, projecting $`\exp_p v` yields $`\exp_{f p} (df_p v)`. -/
 theorem map_riemannianExp_of_mem [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {p : M} {v : TangentSpace I p} (hv : v ∈ expDomain I M p)
     (hhor : v ∈ (mfderiv I J f p).kerᗮ) :
@@ -541,16 +562,16 @@ theorem map_riemannianExp_of_mem [I.Boundaryless] [J.Boundaryless] [T2Space N]
   simpa only [riemannianExp_def] using
     h.map_maximalGeodesic_of_mem hhor (mem_expDomain_iff.mp hv)
 
-/-- Whenever `horizontalLift p w` belongs to `expDomain I M p`, projecting
-`exp_p (horizontalLift p w)` yields `exp_{f p} w`. -/
+/-- Whenever $`\operatorname{horizontalLift}(p, w)` belongs to {lean}`expDomain I M p`, projecting
+$`\exp_p(\operatorname{horizontalLift}(p, w))` yields $`\exp_{f p} w`. -/
 theorem map_riemannianExp_horizontalLift_of_mem [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {p : M} {w : TangentSpace J (f p)} (hw : h.horizontalLift p w ∈ expDomain I M p) :
     f (riemannianExp I M p (h.horizontalLift p w)) = riemannianExp J N (f p) w := by
   simpa only [h.mfderiv_horizontalLift] using
     h.map_riemannianExp_of_mem hw (h.horizontalLift_mem_orthogonal_ker p w)
 
-/-- If `M` is geodesically complete at `p`, then `f (exp_p v) = exp_{f p} (df_p v)` for every
-horizontal vector `v ∈ T_p M`. -/
+/-- If {lean}`M` is geodesically complete at {lean}`p`, then $`f(\exp_p(v)) = \exp_{f(p)}(df_p(v))`
+for every horizontal vector $`v \in T_p M`. -/
 theorem map_riemannianExp [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {p : M} (hp : IsGeodesicallyCompleteAt I M p) {v : TangentSpace I p}
     (hv : v ∈ (mfderiv I J f p).kerᗮ) :
@@ -558,8 +579,8 @@ theorem map_riemannianExp [I.Boundaryless] [J.Boundaryless] [T2Space N]
   h.map_riemannianExp_of_mem
     (mem_expDomain_iff.mpr (hp.geodesicInterval_eq_univ v ▸ mem_univ 1)) hv
 
-/-- If `M` is geodesically complete at `p`, then `f (exp_p (horizontalLift p w)) = exp_{f p} w`
-for every `w ∈ T_{f p} N`. -/
+/-- If {lean}`M` is geodesically complete at {lean}`p`, then
+$`f(\exp_p(\operatorname{horizontalLift}(p, w))) = \exp_{f(p)}(w)` for every $`w \in T_{f p} N`. -/
 theorem map_riemannianExp_horizontalLift [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {p : M} (hp : IsGeodesicallyCompleteAt I M p) (w : TangentSpace J (f p)) :
     f (riemannianExp I M p (h.horizontalLift p w)) = riemannianExp J N (f p) w := by
@@ -592,9 +613,10 @@ private theorem totalSpace_eq_of_tangentMap_eq {x₁ x₂ : M}
 
 omit [IsManifold J ∞ N]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)] in
-/-- **Uniqueness of horizontal geodesic lifts.** Two geodesics in `M` on a preconnected parameter
-set `s` that have the same projection in `N` on `s`, pass through the same point at some `t₀ ∈ s`,
-and both have horizontal velocity at `t₀` agree throughout `s`. -/
+/-- *Uniqueness of horizontal geodesic lifts.* Two geodesics in {lean}`M` on a preconnected
+parameter set {lean}`s` that have the same projection in {lean}`N` on {lean}`s`, pass through the
+same point at some $`t_0 \in s`, and both have horizontal velocity at {lean}`t₀` agree throughout
+{lean}`s`. -/
 theorem eqOn_of_isGeodesicCurveOn_horizontalLift [T2Space M]
     {γ₁ γ₂ : ℝ → M} {s : Set ℝ} {t₀ : ℝ}
     (hγ₁ : IsGeodesicCurveOn I γ₁ s) (hγ₂ : IsGeodesicCurveOn I γ₂ s)
@@ -650,10 +672,11 @@ private theorem exists_Ioo_horizontalLift_from [I.Boundaryless] [J.Boundaryless]
     (mem_orthogonal_ker_of_totalSpace_eq hγ₀u.initial_eq
       (h.horizontalLift_mem_orthogonal_ker p w)) hr
 
-/-- **Local horizontal lifting of base geodesics.** Let `c` be a geodesic in `N` on a parameter set
-`s` which is a neighbourhood of `t₀`, and let `p ∈ M` satisfy `f p = c t₀`. Then there exist an
-open interval `(a, b) ⊆ s` containing `t₀` and a horizontal geodesic `γ` in `M` on `(a, b)` with
-`γ t₀ = p` and `f ∘ γ = c` on `(a, b)`. -/
+/-- *Local horizontal lifting of base geodesics.* Let {lean}`c` be a geodesic in {lean}`N` on a
+parameter set {lean}`s` which is a neighbourhood of {lean}`t₀`, and let $`p \in M` satisfy
+{lean}`f p = c t₀`. Then there exist an open interval $`(a, b) \subseteq s` containing {lean}`t₀`
+and a horizontal geodesic $`\gamma` in {lean}`M` on $`(a, b)` with $`\gamma t_0 = p` and
+$`f \circ \gamma = c` on $`(a, b)`. -/
 theorem exists_Ioo_isGeodesicCurveOn_horizontalLift [I.Boundaryless] [J.Boundaryless] [T2Space N]
     {c : ℝ → N} {s : Set ℝ} {t₀ : ℝ} {p : M}
     (hc : IsGeodesicCurveOn J c s) (hs : s ∈ 𝓝 t₀) (hp : f p = c t₀) :
@@ -719,9 +742,10 @@ private theorem exists_global_horizontalLift_from
     (mem_orthogonal_ker_of_totalSpace_eq hγ₀.initial_eq
       (h.horizontalLift_mem_orthogonal_ker p w)) (mem_univ r)
 
-/-- **Global horizontal lifting of base geodesics under geodesic completeness.** If `M` is
-geodesically complete at `p` and `c` is an all-time geodesic in `N` with `f p = c t₀`, then there
-exists an all-time horizontal geodesic `γ` in `M` with `γ t₀ = p` and `f ∘ γ = c`. -/
+/-- *Global horizontal lifting of base geodesics under geodesic completeness.* If {lean}`M` is
+geodesically complete at {lean}`p` and {lean}`c` is an all-time geodesic in {lean}`N` with
+{lean}`f p = c t₀`, then there exists an all-time horizontal geodesic $`\gamma` in {lean}`M` with
+$`\gamma t_0 = p` and $`f \circ \gamma = c`. -/
 theorem exists_isGeodesicCurve_horizontalLift
     [I.Boundaryless] [T2Space M] [T2Space N]
     {c : ℝ → N} {t₀ : ℝ} {p : M} (hc : IsGeodesicCurve J c) (hp : f p = c t₀)
@@ -757,10 +781,10 @@ theorem exists_isGeodesicCurve_horizontalLift
 
 omit [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I ∞ M]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] h in
-/-- **Global horizontal lifting of base geodesics for a complete total space.** If `M` is
-metrically complete for its Riemannian distance and `c` is an all-time geodesic in `N` with
-`f p = c t₀`, then `c` lifts to an all-time horizontal geodesic `γ` in `M` with `γ t₀ = p` and
-`f ∘ γ = c`. -/
+/-- *Global horizontal lifting of base geodesics for a complete total space.* If {lean}`M` is
+metrically complete for its Riemannian distance and {lean}`c` is an all-time geodesic in {lean}`N`
+with {lean}`f p = c t₀`, then {lean}`c` lifts to an all-time horizontal geodesic $`\gamma` in
+{lean}`M` with $`\gamma t_0 = p` and $`f \circ \gamma = c`. -/
 theorem exists_isGeodesicCurve_horizontalLift_of_completeSpace
     {M : Type*} [EMetricSpace M] [ChartedSpace H M] [I.Boundaryless] [T2Space N]
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [IsManifold I ∞ M]

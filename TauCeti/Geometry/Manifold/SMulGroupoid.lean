@@ -13,75 +13,83 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Groupoid
 public import TauCeti.Topology.Algebra.ConstMulAction
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # (G, X)-manifolds
 
-Let a group `G` act on a topological space `X` by homeomorphisms. Thurston's pseudogroup generated
-by `G` consists of the homeomorphisms between open subsets of `X` that agree, near each point of
-their domain, with the action of some element of `G`. In Mathlib's language this is a structure
-groupoid on `X`, `TauCeti.smulGroupoid G X`, built from the pregroupoid
-`TauCeti.smulPregroupoid G X` exactly as `contDiffGroupoid` and `conformalGroupoid` are built from
+Let a group $`G` act on a topological space $`X` by homeomorphisms. Thurston's pseudogroup generated
+by $`G` consists of the homeomorphisms between open subsets of $`X` that agree, near each point of
+their domain, with the action of some element of $`G`. In Mathlib's language this is a structure
+groupoid on $`X`, {forward}`TauCeti.smulGroupoid` of $`G` and $`X`, built from the pregroupoid
+{forward}`TauCeti.smulPregroupoid` of $`G` and $`X` exactly as {name}`contDiffGroupoid` and
+{name (scope := "Mathlib.Geometry.Manifold.ConformalGroupoid")}`conformalGroupoid` are built from
 theirs.
 
-A *(G, X)-manifold* is then a charted space `M` over `X` whose transition maps lie in this groupoid,
-that is `[ChartedSpace X M] [HasGroupoid M (smulGroupoid G X)]`; no new structure is introduced.
-Specialising `(G, X)` gives the classical geometric structures: Euclidean manifolds for the
-isometries of Euclidean space, spherical manifolds for the orthogonal group acting on the sphere,
-and hyperbolic manifolds for the isometries of hyperbolic space.
+A _(G, X)-manifold_ is then a charted space $`M` over $`X` whose transition maps lie in this
+groupoid, that is {name}`ChartedSpace` $`X` $`M` together with {name}`HasGroupoid` of $`M` and
+{forward}`TauCeti.smulGroupoid` $`G` $`X`; no new structure is introduced. Specialising $`(G, X)`
+gives the classical geometric structures: Euclidean manifolds for the isometries of Euclidean space,
+spherical manifolds for the orthogonal group acting on the sphere, and hyperbolic manifolds for the
+isometries of hyperbolic space.
 
 Two results connect this notion to the rest of the manifold library.
 
-* If `X` is a `C^n` manifold modelled on `I` and `G` acts by `C^n` maps, then a (G, X)-manifold is
-  a `C^n` manifold for the charts obtained by composing its `X`-valued charts with the charts of
-  `X` (`TauCeti.isManifold_of_hasGroupoid_smulGroupoid`). So geometric structures are in
-  particular smooth structures.
-* The orbit space `X / Γ` of a free, properly discontinuous action of a group `Γ`, with the charts
-  of `MulAction.instChartedSpaceQuotient`, is a (Γ, X)-manifold
-  (`TauCeti.hasGroupoid_smulGroupoid_quotient`), and a (G, X)-manifold when `Γ` is a subgroup of
-  `G` (`TauCeti.hasGroupoid_smulGroupoid_quotient_subgroup`). This is the source of (G, X)-manifolds
-  of the form `X / Γ`. More generally, the charts pushed forward along a surjective local
-  homeomorphism `X → M` whose deck transformations are locally given by `G` form a (G, X)-atlas
-  (`IsLocalHomeomorph.hasGroupoid_smulGroupoid_chartedSpaceOfRightInverse`).
+* If $`X` is a $`C^n` manifold modelled on $`I` and $`G` acts by $`C^n` maps, then a (G, X)-manifold
+  is a $`C^n` manifold for the charts obtained by composing its $`X`-valued charts with the charts
+  of $`X` ({forward}`TauCeti.isManifold_of_hasGroupoid_smulGroupoid`). So geometric structures are
+  in particular smooth structures.
+* The orbit space $`X / \Gamma` of a free, properly discontinuous action of a group $`\Gamma`, with
+  the charts of {name}`MulAction.instChartedSpaceQuotient`, is a (Γ, X)-manifold
+  ({forward}`TauCeti.hasGroupoid_smulGroupoid_quotient`), and a (G, X)-manifold when $`\Gamma` is a
+  subgroup of $`G` ({forward}`TauCeti.hasGroupoid_smulGroupoid_quotient_subgroup`). This is the
+  source of (G, X)-manifolds of the form $`X / \Gamma`. More generally, the charts pushed forward
+  along a surjective local homeomorphism $`X \to M` whose deck transformations are locally given by
+  $`G` form a (G, X)-atlas
+  ({forward}`IsLocalHomeomorph.hasGroupoid_smulGroupoid_chartedSpaceOfRightInverse`).
 
-The deck-transformation hypothesis has the shape of Mathlib's `ContMDiffTransitions`, the
-hypothesis of `IsLocalHomeomorph.isManifold_of_rightInverse`, where the deck transformations are
-only required to be `C^n`. The developing map and completeness of a (G, X)-structure are not treated
-here.
+The deck-transformation hypothesis has the shape of Mathlib's {name}`ContMDiffTransitions`, the
+hypothesis of {name}`IsLocalHomeomorph.isManifold_of_rightInverse`, where the deck transformations
+are only required to be $`C^n`. The developing map and completeness of a (G, X)-structure are not
+treated here.
 
 ## Main definitions
 
-* `TauCeti.smulPregroupoid G X`: maps of `X` that agree near each point of a set with the action of
-  an element of `G`.
-* `TauCeti.smulGroupoid G X`: the structure groupoid of open partial homeomorphisms of `X` that are
-  locally given by the action of `G`.
+* {forward}`TauCeti.smulPregroupoid` of $`G` and $`X`: maps of $`X` that agree near each point of a
+  set with the action of an element of $`G`.
+* {forward}`TauCeti.smulGroupoid` of $`G` and $`X`: the structure groupoid of open partial
+  homeomorphisms of $`X` that are locally given by the action of $`G`.
 
 ## Main results
 
-* `TauCeti.mem_smulGroupoid_iff`: an open partial homeomorphism lies in `smulGroupoid G X` as soon
-  as it is locally given by the action of `G`; the inverse is then automatically of the same kind.
-* `TauCeti.hasGroupoid_smulGroupoid_iff`: a charted space over `X` is a (G, X)-manifold exactly
-  when its transition maps are locally given by the action of `G`.
-* `TauCeti.exists_smul_eventuallyEq_chartAt`: near each point of its source, a chart of a
-  (G, X)-manifold is the preferred chart there followed by the action of an element of `G`.
-* `TauCeti.smulGroupoid_le`: a group whose action is realised by another group's action gives a
-  smaller groupoid.
-* `TauCeti.contMDiffOn_of_mem_smulGroupoid`: for an action by `C^n` maps, every member of
-  `smulGroupoid G X` is `C^n` on its source.
-* `TauCeti.smulGroupoid_le_contMDiffGroupoid`: for an action by `C^n` maps, `smulGroupoid G X` is
-  contained in the groupoid `TauCeti.contMDiffGroupoid I n X` of `C^n` local diffeomorphisms.
-* `TauCeti.isManifold_of_hasGroupoid_smulGroupoid`: a (G, X)-manifold is a `C^n` manifold when `G`
-  acts by `C^n` maps on the `C^n` manifold `X`.
-* `TauCeti.contMDiffOn_of_mem_atlas_of_hasGroupoid_smulGroupoid`: each `X`-valued chart of such a
-  manifold is then `C^n` on its source.
-* `TauCeti.hasGroupoid_smulGroupoid_quotient`: the orbit space of a free, properly discontinuous
-  action of `Γ` on `X` is a (Γ, X)-manifold.
+* {forward}`TauCeti.mem_smulGroupoid_iff`: an open partial homeomorphism lies in
+  {forward}`TauCeti.smulGroupoid` of $`G` and $`X` as soon as it is locally given by the action of
+  $`G`; the inverse is then automatically of the same kind.
+* {forward}`TauCeti.hasGroupoid_smulGroupoid_iff`: a charted space over $`X` is a (G, X)-manifold
+  exactly when its transition maps are locally given by the action of $`G`.
+* {forward}`TauCeti.exists_smul_eventuallyEq_chartAt`: near each point of its source, a chart of a
+  (G, X)-manifold is the preferred chart there followed by the action of an element of $`G`.
+* {forward}`TauCeti.smulGroupoid_le`: a group whose action is realised by another group's action
+  gives a smaller groupoid.
+* {forward}`TauCeti.contMDiffOn_of_mem_smulGroupoid`: for an action by $`C^n` maps, every member of
+  {forward}`TauCeti.smulGroupoid` of $`G` and $`X` is $`C^n` on its source.
+* {forward}`TauCeti.smulGroupoid_le_contMDiffGroupoid`: for an action by $`C^n` maps,
+  {forward}`TauCeti.smulGroupoid` of $`G` and $`X` is contained in the groupoid
+  {name}`TauCeti.contMDiffGroupoid` of $`I`, $`n` and $`X` of $`C^n` local diffeomorphisms.
+* {forward}`TauCeti.isManifold_of_hasGroupoid_smulGroupoid`: a (G, X)-manifold is a $`C^n` manifold
+  when $`G` acts by $`C^n` maps on the $`C^n` manifold $`X`.
+* {forward}`TauCeti.contMDiffOn_of_mem_atlas_of_hasGroupoid_smulGroupoid`: each $`X`-valued chart of
+  such a manifold is then $`C^n` on its source.
+* {forward}`TauCeti.hasGroupoid_smulGroupoid_quotient`: the orbit space of a free, properly
+  discontinuous action of $`\Gamma` on $`X` is a (Γ, X)-manifold.
 
 ## References
 
-* W. P. Thurston, *Three-Dimensional Geometry and Topology, Vol. 1*, Princeton University Press,
-  1997, Definitions 3.1.1 and 3.1.2 (pseudogroups and `𝒢`-manifolds) and Section 3.3 ((G, X)-
-  manifolds, Examples 3.3.2, 3.3.5 and 3.3.6).
+* W. P. Thurston, _Three-Dimensional Geometry and Topology, Vol. 1_, Princeton University Press,
+  1997, Definitions 3.1.1 and 3.1.2 (pseudogroups and $`\mathcal{G}`-manifolds) and Section 3.3 ((G,
+  X)- manifolds, Examples 3.3.2, 3.3.5 and 3.3.6).
 -/
 
 public section
@@ -95,8 +103,9 @@ section Pregroupoid
 
 variable (G X : Type*) [Monoid G] [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
 
-/-- The pregroupoid of maps of `X` that are locally given by the action of `G`: a map `f` has the
-property on `u` if near each point of `u` it agrees with `x ↦ g • x` for some `g : G`. -/
+/-- The pregroupoid of maps of {lean}`X` that are locally given by the action of {lean}`G`: a map
+$`f` has the property on $`u` if near each point of $`u` it agrees with $`x \mapsto g \cdot x` for
+some $`g : G`. -/
 def smulPregroupoid : Pregroupoid X where
   property f u := ∀ x ∈ u, ∃ g : G, f =ᶠ[𝓝 x] (g • ·)
   comp {f f'} {_ _} hf hf' _ _ _ x hx := by
@@ -116,9 +125,9 @@ def smulPregroupoid : Pregroupoid X where
     filter_upwards [hu.mem_nhds hx, hg] with y hy hy'
     rw [h y hy, hy']
 
-/-- The structure groupoid of open partial homeomorphisms of `X` that are locally given by the
-action of `G`. When `G` is a group, this is Thurston's pseudogroup generated by `G`, and a charted
-space over `X` with this groupoid is a (G, X)-manifold. -/
+/-- The structure groupoid of open partial homeomorphisms of {lean}`X` that are locally given by the
+action of {lean}`G`. When {lean}`G` is a group, this is Thurston's pseudogroup generated by
+{lean}`G`, and a charted space over {lean}`X` with this groupoid is a (G, X)-manifold. -/
 def smulGroupoid : StructureGroupoid X :=
   (smulPregroupoid G X).groupoid
 
@@ -129,9 +138,10 @@ theorem smulPregroupoid_property {f : X → X} {u : Set X} :
     (smulPregroupoid G X).property f u ↔ ∀ x ∈ u, ∃ g : G, f =ᶠ[𝓝 x] (g • ·) :=
   Iff.rfl
 
-/-- If the action of each element of `G` on `X` is the action of some element of `G'`, then every
-map locally given by `G` is locally given by `G'`. This applies in particular to a subgroup of `G'`
-and to a group acting through a homomorphism to `G'`. -/
+/-- If the action of each element of {lean}`G` on {lean}`X` is the action of some element of
+{lean}`G'`, then every map locally given by {lean}`G` is locally given by {lean}`G'`. This applies
+in particular to a subgroup of {lean}`G'` and to a group acting through a homomorphism to
+{lean}`G'`. -/
 theorem smulGroupoid_le {G' : Type*} [Monoid G'] [MulAction G' X] [ContinuousConstSMul G' X]
     (h : ∀ g : G, ∃ g' : G', ∀ x : X, g • x = g' • x) :
     smulGroupoid G X ≤ smulGroupoid G' X :=
@@ -146,8 +156,8 @@ section Groupoid
 
 variable {G X : Type*} [Group G] [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
 
-/-- An open partial homeomorphism of `X` lies in `smulGroupoid G X` exactly when it is locally
-given by the action of `G` on its source. The same condition on the inverse then holds
+/-- An open partial homeomorphism of {lean}`X` lies in {lean}`smulGroupoid G X` exactly when it is
+locally given by the action of {lean}`G` on its source. The same condition on the inverse then holds
 automatically. -/
 theorem mem_smulGroupoid_iff {e : OpenPartialHomeomorph X X} :
     e ∈ smulGroupoid G X ↔ ∀ x ∈ e.source, ∃ g : G, e =ᶠ[𝓝 x] (g • ·) := by
@@ -159,21 +169,22 @@ theorem mem_smulGroupoid_iff {e : OpenPartialHomeomorph X X} :
   calc e.symm z = g⁻¹ • g • e.symm z := (inv_smul_smul g _).symm
     _ = g⁻¹ • z := by rw [← hz, hz']
 
-/-- The action of an element of `G`, as a homeomorphism of `X`, lies in `smulGroupoid G X`. -/
+/-- The action of an element of {lean}`G`, as a homeomorphism of {lean}`X`, lies in
+{lean}`smulGroupoid G X`. -/
 theorem smul_mem_smulGroupoid (g : G) :
     (Homeomorph.smul g : X ≃ₜ X).toOpenPartialHomeomorph ∈ smulGroupoid G X :=
   mem_smulGroupoid_iff.2 fun _ _ ↦ ⟨g, EventuallyEq.rfl⟩
 
-/-- A charted space over `X` is a (G, X)-manifold exactly when each transition map between two of
-its charts agrees, near each point of its source, with the action of an element of `G`. -/
+/-- A charted space over {lean}`X` is a (G, X)-manifold exactly when each transition map between two
+of its charts agrees, near each point of its source, with the action of an element of {lean}`G`. -/
 theorem hasGroupoid_smulGroupoid_iff {M : Type*} [TopologicalSpace M] [ChartedSpace X M] :
     HasGroupoid M (smulGroupoid G X) ↔ ∀ e ∈ atlas X M, ∀ e' ∈ atlas X M,
       ∀ x ∈ (e.symm ≫ₕ e').source, ∃ g : G, e.symm ≫ₕ e' =ᶠ[𝓝 x] (g • ·) :=
   ⟨fun h _ he _ he' ↦ mem_smulGroupoid_iff.1 (h.compatible he he'),
     fun h ↦ ⟨fun he he' ↦ mem_smulGroupoid_iff.2 (h _ he _ he')⟩⟩
 
-/-- Near a point `y` of its source, every chart of a (G, X)-manifold is the preferred chart at `y`
-followed by the action of an element of `G`. -/
+/-- Near a point {lean}`y` of its source, every chart of a (G, X)-manifold is the preferred chart at
+{lean}`y` followed by the action of an element of {lean}`G`. -/
 theorem exists_smul_eventuallyEq_chartAt {M : Type*} [TopologicalSpace M] [ChartedSpace X M]
     [HasGroupoid M (smulGroupoid G X)] {e : OpenPartialHomeomorph M X} (he : e ∈ atlas X M)
     {y : M} (hy : y ∈ e.source) : ∃ g : G, e =ᶠ[𝓝 y] fun z ↦ g • chartAt X y z := by
@@ -185,7 +196,7 @@ theorem exists_smul_eventuallyEq_chartAt {M : Type*} [TopologicalSpace M] [Chart
     (chartAt X y).open_source.mem_nhds (mem_chart_source X y)] with z hz hzs
   simpa [(chartAt X y).left_inv hzs] using hz
 
-/-- The groupoid `smulGroupoid G X` is closed under restriction, so open subsets of a
+/-- The groupoid {lean}`smulGroupoid G X` is closed under restriction, so open subsets of a
 (G, X)-manifold inherit the same (G, X)-structure. -/
 instance : ClosedUnderRestriction (smulGroupoid G X) where
   closedUnderRestriction {_} he _ _ :=
@@ -193,7 +204,7 @@ instance : ClosedUnderRestriction (smulGroupoid G X) where
 
 end Groupoid
 
-/-! ### (G, X)-manifolds are `C^n` manifolds -/
+/-! ### (G, X)-manifolds are $`C^n` manifolds -/
 
 section Smooth
 
@@ -202,23 +213,24 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {G X : Type*} [Monoid G] [TopologicalSpace X] [ChartedSpace H X] [MulAction G X]
   [ContinuousConstSMul G X] [ContMDiffConstSMul I n G X]
 
-/-- When `G` acts on `X` by `C^n` maps, every member of `smulGroupoid G X` is `C^n` on its
-source. -/
+/-- When {lean}`G` acts on {lean}`X` by $`C^n` maps, every member of {lean}`smulGroupoid G X` is
+$`C^n` on its source. -/
 theorem contMDiffOn_of_mem_smulGroupoid {e : OpenPartialHomeomorph X X}
     (he : e ∈ smulGroupoid G X) : ContMDiffOn I I n e e.source := fun x hx ↦ by
   obtain ⟨g, hg⟩ := smulPregroupoid_property.1 he.1 x hx
   exact ((contMDiff_const_smul g).contMDiffAt.congr_of_eventuallyEq hg).contMDiffWithinAt
 
 variable (I n G X) in
-/-- When `G` acts on `X` by `C^n` maps, every member of `smulGroupoid G X` is a `C^n` local
-diffeomorphism of `X`. -/
+/-- When {lean}`G` acts on {lean}`X` by $`C^n` maps, every member of {lean}`smulGroupoid G X` is a
+$`C^n` local diffeomorphism of {lean}`X`. -/
 theorem smulGroupoid_le_contMDiffGroupoid : smulGroupoid G X ≤ contMDiffGroupoid I n X :=
   fun _ he ↦ mem_contMDiffGroupoid_iff.2 ⟨contMDiffOn_of_mem_smulGroupoid he,
     contMDiffOn_of_mem_smulGroupoid ((smulGroupoid G X).symm he)⟩
 
 variable (I n G) in
-/-- A (G, X)-manifold, for an action of `G` by `C^n` maps on a `C^n` manifold `X` modelled on `I`,
-is a `C^n` manifold for the composite charts `ChartedSpace.comp H X M`. -/
+/-- A (G, X)-manifold, for an action of {lean}`G` by $`C^n` maps on a $`C^n` manifold {lean}`X`
+modelled on {lean}`I`, is a $`C^n` manifold for the composite charts
+{lean}`ChartedSpace.comp H X M`. -/
 theorem isManifold_of_hasGroupoid_smulGroupoid [IsManifold I n X] (M : Type*)
     [TopologicalSpace M] [ChartedSpace X M] [HasGroupoid M (smulGroupoid G X)] :
     letI := ChartedSpace.comp H X M
@@ -237,8 +249,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [ContinuousConstSMul G X] [ContMDiffConstSMul I n G X]
 
 variable (G) in
-/-- In a (G, X)-manifold, for an action of `G` by `C^n` maps, every `X`-valued chart is `C^n` on
-its source for the composite charts `ChartedSpace.comp H X M`. -/
+/-- In a (G, X)-manifold, for an action of {lean}`G` by $`C^n` maps, every {lean}`X`-valued chart is
+$`C^n` on its source for the composite charts {lean}`ChartedSpace.comp H X M`. -/
 theorem contMDiffOn_of_mem_atlas_of_hasGroupoid_smulGroupoid {M : Type*} [TopologicalSpace M]
     [ChartedSpace X M] [HasGroupoid M (smulGroupoid G X)] {e : OpenPartialHomeomorph M X}
     (he : e ∈ atlas X M) :
@@ -259,10 +271,10 @@ section Quotient
 variable {G X : Type*} [Group G] [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
   {M : Type*} [TopologicalSpace M] {f : X → M}
 
-/-- Let `f : X → M` be a local homeomorphism with a right inverse, whose deck transformations are
-locally given by the action of `G`: whenever `f z = f w`, some `g : G` sends `z` to `w` and
-satisfies `f (g • y) = f y` for `y` near `z`. Then the charts that `f` pushes forward from `X`
-make `M` a (G, X)-manifold. -/
+/-- Let $`f : X \to M` be a local homeomorphism with a right inverse, whose deck transformations are
+locally given by the action of {lean}`G`: whenever $`f(z) = f(w)`, some $`g : G` sends $`z` to $`w`
+and satisfies $`f (g \cdot y) = f y` for $`y` near $`z`. Then the charts that {lean}`f` pushes
+forward from {lean}`X` make {lean}`M` a (G, X)-manifold. -/
 theorem _root_.IsLocalHomeomorph.hasGroupoid_smulGroupoid_chartedSpaceOfRightInverse
     (hf : IsLocalHomeomorph f) {s : M → X} (hs : Function.RightInverse s f)
     (hdeck : ∀ z w, f z = f w → ∃ g : G, g • z = w ∧ f ∘ (g • ·) =ᶠ[𝓝 z] f) :
@@ -282,8 +294,8 @@ theorem _root_.IsLocalHomeomorph.hasGroupoid_smulGroupoid_chartedSpaceOfRightInv
 
 variable [T2Space X] [LocallyCompactSpace X]
 
-/-- The orbit space of a free, properly discontinuous action of a group `Γ` on `X`, with the charts
-pushed forward along the orbit projection, is a (Γ, X)-manifold. -/
+/-- The orbit space of a free, properly discontinuous action of a group {lean}`Γ` on {lean}`X`, with
+the charts pushed forward along the orbit projection, is a (Γ, X)-manifold. -/
 instance hasGroupoid_smulGroupoid_quotient (Γ : Type*) [Group Γ] [MulAction Γ X]
     [ContinuousConstSMul Γ X] [ProperlyDiscontinuousSMul Γ X] [IsCancelSMul Γ X] :
     HasGroupoid (MulAction.orbitRel.Quotient Γ X) (smulGroupoid Γ X) :=
@@ -293,8 +305,8 @@ instance hasGroupoid_smulGroupoid_quotient (Γ : Type*) [Group Γ] [MulAction Γ
         obtain ⟨γ, hγ⟩ := Quotient.exact h.symm
         exact ⟨γ, hγ, Eventually.of_forall fun y ↦ Quotient.sound ⟨γ, rfl⟩⟩
 
-/-- The orbit space `X / Γ` of a free, properly discontinuous action of a subgroup `Γ` of `G` is a
-(G, X)-manifold. -/
+/-- The orbit space $`X / \Gamma` of a free, properly discontinuous action of a subgroup {lean}`Γ`
+of {lean}`G` is a (G, X)-manifold. -/
 instance hasGroupoid_smulGroupoid_quotient_subgroup (Γ : Subgroup G)
     [ProperlyDiscontinuousSMul Γ X] [IsCancelSMul Γ X] :
     HasGroupoid (MulAction.orbitRel.Quotient Γ X) (smulGroupoid G X) :=

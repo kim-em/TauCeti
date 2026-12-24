@@ -11,21 +11,25 @@ import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stereographic metric and Christoffel formula
 
-The coordinate metric with scale `s` is `(2s / (s² + ‖x‖²))²` times the Euclidean
-inner product. Scale one gives equatorial stereographic coordinates; scale two gives
-Mathlib's coordinates. For `s ≠ 0`, this is the round unit-sphere metric pulled back by
-`y ↦ σ⁻¹((2 / s) • y)`, where `σ` is Mathlib's stereographic projection, up to the
-linear isometry identifying the coordinate space with the projection hyperplane.
-`metric_apply_eq_inner_mfderiv` identifies every nonzero scale with this pullback.
+The coordinate metric with scale $`s` is $`\left(\frac{2s}{s^2 + \|x\|^2}\right)^2` times the
+Euclidean inner product. Scale one gives equatorial stereographic coordinates; scale two gives
+Mathlib's coordinates. For $`s \ne 0`, this is the round unit-sphere metric pulled back by
+$`y \mapsto \sigma^{-1}((2 / s) \cdot y)`, where $`\sigma` is Mathlib's stereographic projection, up
+to the linear isometry identifying the coordinate space with the projection hyperplane.
+{forward (full := TauCeti.Manifold.SphereStereographic.metric_apply_eq_inner_mfderiv)}`metric_apply_eq_inner_mfderiv`
+identifies every nonzero scale with this pullback.
 
 Its Christoffel bilinear map is
-`-2 / (s² + ‖x‖²) • (⟪x,v⟫u + ⟪x,u⟫v - ⟪u,v⟫x)`.
-This expresses the Levi-Civita connection in these coordinates for computations of
-geodesics and second fundamental forms on the sphere.
+$`-\frac{2}{s^2 + \|x\|^2} \cdot \left(\langle x, v\rangle u + \langle x, u\rangle v - \langle u, v\rangle x\right)`.
+This expresses the Levi-Civita connection in these coordinates for computations of geodesics and
+second fundamental forms on the sphere.
 
 ## Formalization source
 
@@ -34,7 +38,7 @@ The port is by Riccardo Brasca.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Chapter 3.
 -/
 
 public noncomputable section

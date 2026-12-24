@@ -10,41 +10,47 @@ import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.Analysis.PDE.Regularity.Semilinear
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Semilinear elliptic regularity on the Sobolev space `H¹(M)`
+# Semilinear elliptic regularity on the Sobolev space $`H^1(M)`
 
-Let `M` be a closed smooth Riemannian manifold of dimension at most three, with Riemannian volume
-`dV` and Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). Using the local coordinate
-divergence-form representation of `TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart`
-and De Giorgi continuity from `TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic`, this
-file proves the semilinear `C^∞` bootstrap:
+Let $`M` be a closed smooth Riemannian manifold of dimension at most three, with Riemannian volume
+$`dV` and Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). Using the local coordinate
+divergence-form representation of
+{module}`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart` and De Giorgi continuity
+from {module}`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic`, this file proves the
+semilinear $`C^{\infty}` bootstrap:
 
-* **Semilinear `C^∞` bootstrap**
-  (`TauCeti.Manifold.SobolevH1.contMDiff_of_dirichletForm_eq_semilinear`): in dimension at most
-  three, if the metric, `A`, `C` on `M`, and `Φ : ℝ → ℝ` are smooth, then any continuous function
-  `u` representing a weak solution `w ∈ H¹(M)` of `Δ⁺w = A Φ(u) + C` is smooth on `M` and solves
-  `Δ⁺u = A Φ(u) + C` classically everywhere.
-* **Weak semilinear solutions are smooth**
-  (`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear`):
-  combining De Giorgi continuity with the bootstrap, a weak solution `w ∈ H¹(M)` of
-  `Δ⁺w = A Φ(w) + C` with `A Φ(w) + C ∈ L²(M)` in dimension at most three is a smooth classical
-  solution.
+* *Semilinear $`C^{\infty}` bootstrap*
+  ({forward}`TauCeti.Manifold.SobolevH1.contMDiff_of_dirichletForm_eq_semilinear`): in dimension at
+  most three, if the metric, $`A`, $`C` on $`M`, and $`\Phi : \mathbb{R} \to \mathbb{R}` are smooth,
+  then any continuous function $`u` representing a weak solution $`w \in H^1(M)` of
+  $`\Delta^+w = A \Phi(u) + C` is smooth on $`M` and solves $`\Delta^+u = A \Phi(u) + C` classically
+  everywhere.
+* *Weak semilinear solutions are smooth*
+  ({forward (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear`):
+  combining De Giorgi continuity with the bootstrap, a weak solution $`w \in H^1(M)` of
+  $`\Delta^+w = A \Phi(w) + C` with $`A \Phi(w) + C \in L^2(M)` in dimension at most three is a
+  smooth classical solution.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.contMDiff_of_dirichletForm_eq_semilinear`: smoothness and classical
-  equation `Δ⁺u = A Φ(u) + C` for continuous weak solutions in dimension at most three.
-* `SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear`:
-  a semilinear weak solution in dimension at most three with `L²` forcing is a smooth classical
+* {forward}`TauCeti.Manifold.SobolevH1.contMDiff_of_dirichletForm_eq_semilinear`: smoothness and
+  classical equation $`\Delta^+u = A \Phi(u) + C` for continuous weak solutions in dimension at most
+  three.
+* {forward (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear`:
+  a semilinear weak solution in dimension at most three with $`L^2` forcing is a smooth classical
   solution.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §3.7.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., American Mathematical Society (2010),
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §3.7.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., American Mathematical Society (2010),
   §6.3.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Chapter 8.
 
 ## Attribution
@@ -77,9 +83,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Semilinear smooth bootstrap in a chart.** In dimension at most three, a continuous
-representative `u` of a weak solution `w ∈ H¹(M)` of `Δ⁺w = A Φ(u) + C`, read in the coordinates of
-the chart data `d`, is smooth on the coordinate domain. -/
+/-- *Semilinear smooth bootstrap in a chart.* In dimension at most three, a continuous
+representative {lean}`u` of a weak solution $`w \in H^1(M)` of $`\Delta^+w = A \Phi(u) + C`, read in
+the coordinates of the chart data {lean}`d`, is smooth on the coordinate domain. -/
 private theorem IsChartPDEData.contDiffOn_comp_chartInvMap_of_dirichletForm_eq {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -132,8 +138,8 @@ private theorem IsChartPDEData.contDiffOn_comp_chartInvMap_of_dirichletForm_eq {
     (contDiffOn_chartMatrix p d.mapsTo_target) hA₀ hC₀ hΦ
     (hu_cont.continuousOn.comp hψ.continuousOn (mapsTo_univ _ _)) hTv_u hu_H10
 
-/-- Shared semilinear smooth bootstrap returning the `ContMDiff` proof together with
-`w = ofSmooth ⟨u, hu⟩` and the pointwise equation. -/
+/-- Shared semilinear smooth bootstrap returning the {name}`ContMDiff` proof together with
+$`w = \operatorname{ofSmooth}(\langle u, hu \rangle)` and the pointwise equation. -/
 private theorem contMDiff_and_eq_ofSmooth_of_dirichletForm_eq_semilinear (hE : finrank ℝ E < 4)
     {A C : M → ℝ} (hA : ContMDiff I 𝓘(ℝ) ∞ A) (hC : ContMDiff I 𝓘(ℝ) ∞ C)
     {Φ : ℝ → ℝ} (hΦ : ContDiff ℝ ∞ Φ) {w : SobolevH1 I M} {u : M → ℝ}
@@ -155,11 +161,14 @@ private theorem contMDiff_and_eq_ofSmooth_of_dirichletForm_eq_semilinear (hE : f
     ((hA.continuous.mul (hΦ.continuous.comp hu_cont)).add hC.continuous) hwu hw
   exact ⟨hu_smooth, hcl.1, hcl.2⟩
 
-/-- **Semilinear smooth bootstrap on `H¹(M)`.** Let `M` be a closed smooth Riemannian manifold of
-dimension at most three, let `A` and `C` be smooth on `M`, and let `Φ : ℝ → ℝ` be smooth. If
-`w ∈ H¹(M)` agrees almost everywhere with a continuous function `u : M → ℝ` and solves
-`D(w, φ) = ∫ (A Φ(u) + C) φ dV` against every smooth function `φ`, then `u` is smooth on `M`
-and `-laplaceBeltrami I u x = A x * Φ (u x) + C x` holds everywhere on `M`. -/
+/-- *Semilinear smooth bootstrap on $`H^1(M)`.* Let {lean}`M` be a closed smooth Riemannian manifold
+of dimension at most three, let {lean}`A` and {lean}`C` be smooth on {lean}`M`, and let
+$`\Phi : \mathbb{R} \to \mathbb{R}` be smooth. If $`w \in H^1(M)` agrees almost everywhere with a
+continuous function $`u : M \to \mathbb{R}` and solves
+$`D(w, \varphi) = \int (A \Phi(u) + C) \varphi \, dV` against every smooth function $`\varphi`, then
+{lean}`u` is smooth on {lean}`M` and
+$`-\operatorname{laplaceBeltrami}(I, u, x) = A(x) \cdot \Phi(u(x)) + C(x)` holds everywhere on
+{lean}`M`. -/
 theorem contMDiff_of_dirichletForm_eq_semilinear (hE : finrank ℝ E < 4)
     {A C : M → ℝ} (hA : ContMDiff I 𝓘(ℝ) ∞ A) (hC : ContMDiff I 𝓘(ℝ) ∞ C)
     {Φ : ℝ → ℝ} (hΦ : ContDiff ℝ ∞ Φ) {w : SobolevH1 I M} {u : M → ℝ}
@@ -171,11 +180,13 @@ theorem contMDiff_of_dirichletForm_eq_semilinear (hE : finrank ℝ E < 4)
     contMDiff_and_eq_ofSmooth_of_dirichletForm_eq_semilinear hE hA hC hΦ hu_cont hwu hw
   ⟨hu, hΔ⟩
 
-/-- **Semilinear weak solutions in dimension `< 4` are smooth.** Let `M` be a closed smooth
-Riemannian manifold of dimension `< 4`, let `A, C : M → ℝ` and `Φ : ℝ → ℝ` be smooth, and let
-`w ∈ H¹(M)` satisfy `D(w, ψ) = ∫ (A Φ(w) + C) ψ dV` for every smooth function `ψ`, with
-`A Φ(w) + C ∈ L²(M)`. Then `w` is a smooth function `u` solving `-laplaceBeltrami I u x =
-A x * Φ (u x) + C x` everywhere on `M`. -/
+/-- *Semilinear weak solutions in dimension $`< 4` are smooth.* Let {lean}`M` be a closed smooth
+Riemannian manifold of dimension $`< 4`, let $`A, C : M \to \mathbb{R}` and
+$`\Phi : \mathbb{R} \to \mathbb{R}` be smooth, and let $`w \in H^1(M)` satisfy
+$`D(w, \psi) = \int (A \Phi(w) + C) \psi \, dV` for every smooth function $`\psi`, with
+$`A \Phi(w) + C \in L^2(M)`. Then {lean}`w` is a smooth function $`u` solving
+$`-\operatorname{laplaceBeltrami}(I, u, x) = A(x) \cdot \Phi(u(x)) + C(x)` everywhere on {lean}`M`.
+-/
 theorem exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq_semilinear
     (hE : finrank ℝ E < 4)
     {A C : M → ℝ} (hA : ContMDiff I 𝓘(ℝ) ∞ A) (hC : ContMDiff I 𝓘(ℝ) ∞ C)

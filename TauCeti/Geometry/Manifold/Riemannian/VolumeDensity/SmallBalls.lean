@@ -21,6 +21,8 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
+set_option doc.verso true
+
 /-!
 # Volume bounds for Riemannian balls
 
@@ -38,12 +40,12 @@ all positive radii up to any prescribed finite bound.
 The proof uses one normal chart near each centre, continuity of its Riemannian Jacobian at
 the origin, and the change-of-variables formula for the native Riemannian volume. Coordinate
 balls about nearby centres give the local uniform estimate; a finite cover gives a common
-radius. In dimension three the coefficient `1 / 2` is the volume condition used when choosing
+radius. In dimension three the coefficient $`1 / 2` is the volume condition used when choosing
 a normalized initial metric.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Definition 4.10.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Definition 4.10.
 * Public formalizations:
   [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
   and [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
@@ -138,7 +140,7 @@ theorem eventually_riemannianVolume_ball_bounds (p : M) {a b : ℝ} (ha : a < 1)
       (setLIntegral_mono' (μ := volume) hs
         (fun x hx ↦ ENNReal.ofReal_le_ofReal (hJ x hx).2.le))
 
-/-- In dimension two, the volume bounds for small balls use the Euclidean area `π r²`. -/
+/-- In dimension two, the volume bounds for small balls use the Euclidean area $`\pi r^2`. -/
 theorem eventually_riemannianVolume_ball_toReal_bounds_of_finrank_eq_two (p : M)
     (hdim : Module.finrank ℝ E = 2) {b : ℝ} (hb : 1 < b) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ),
@@ -238,7 +240,7 @@ private theorem exists_normal_ball_jacobian_lower_bound (p : M) {C : ℝ≥0} (h
   exact (hδbound z (Metric.ball_subset_ball (min_le_right R δ) hz)).le
 
 /-- Every centre has a neighbourhood on which all sufficiently small Riemannian balls have
-volume at least a prescribed fraction `c < 1` of the Euclidean ball volume. The same radius
+volume at least a prescribed fraction $`c < 1` of the Euclidean ball volume. The same radius
 works for all centres in the neighbourhood and for every smaller positive radius. -/
 theorem exists_pos_eventually_riemannianVolume_eball_lower_bound (p : M)
     {c : ℝ≥0} (hc : c < 1) :
@@ -296,7 +298,7 @@ theorem exists_pos_eventually_riemannianVolume_eball_lower_bound (p : M)
   exact hscalar.trans h
 
 /-- Uniform small-ball volume lower bounds hold on an open neighbourhood of a compact set of
-centres. Any coefficient `c < 1` is allowed, with one positive radius for every centre and all
+centres. Any coefficient $`c < 1` is allowed, with one positive radius for every centre and all
 smaller positive radii. The compact set may be empty and the dimension may be zero. -/
 theorem _root_.IsCompact.exists_pos_exists_isOpen_superset_riemannianVolume_eball_lower_bound
     {K : Set M} (hK : IsCompact K) {c : ℝ≥0} (hc : c < 1) :
@@ -327,9 +329,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [CompactSpace M]
 
 /-- A smooth metric on a compact manifold has a uniform lower Euclidean volume ratio on all
-sufficiently small intrinsic balls. Taking `c = 1 / 2` gives the small-ball input for initial
+sufficiently small intrinsic balls. Taking $`c = 1 / 2` gives the small-ball input for initial
 metric normalization before rescaling. The statement uses the metric's native Riemannian
-volume on `WithMetric g` and allows disconnected and empty manifolds. -/
+volume on {lean}`TauCeti.WithMetric g` and allows disconnected and empty manifolds. -/
 theorem exists_pos_riemannianVolume_eball_lower_bound
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))
     {c : ℝ≥0} (hc : c < 1) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Geometric
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.StarImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star immersions from geometric complexes
@@ -14,12 +17,12 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.StarImmersion
 The comparison map from the realization of a geometric complex to its ambient normed space
 is an injective star immersion of every class: it is injective and equals its secant map.
 The facewise criteria for smooth triangulations from rectilinear complexes are in
-`TauCeti.Geometry.Manifold.SmoothTriangulation.Rectilinear`.
+{module -checked}`TauCeti.Geometry.Manifold.SmoothTriangulation.Rectilinear`.
 
 ## Main results
 
-* `Geometry.SimplicialComplex.isStarImmersion_realizationToAmbient`: the comparison map is a
-  star immersion of every class.
+* {forward}`Geometry.SimplicialComplex.isStarImmersion_realizationToAmbient`: the comparison map is
+  a star immersion of every class.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace Geometry.SimplicialComplex
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {K : SimplicialComplex ℝ V}
   {n : WithTop ℕ∞}
 
-/-- The comparison map of a geometric complex is a star immersion of every class `Cⁿ`. -/
+/-- The comparison map of a geometric complex is a star immersion of every class $`C^n`. -/
 theorem isStarImmersion_realizationToAmbient :
     TauCeti.IsStarImmersion n K.realizationToAmbient := by
   have h := isStarImmersion_secantMap (n := n) (f := K.realizationToAmbient) (by

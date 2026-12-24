@@ -15,34 +15,39 @@ import TauCeti.Geometry.Manifold.Complex.ClosedUpperHalfPlane
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Double
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev classes under changes of chart
 
-Let `M` be a `C¹` manifold without boundary modelled on `ℂ`. A transition map `φ.symm.trans ψ`
-between two charts of the maximal `C¹` atlas of `M` is a `C¹` diffeomorphism between open planar
-sets, so composing with it preserves the local Sobolev classes `TauCeti.MemWkpLoc` of order at most
-one, by the planar change of variables `TauCeti.MemWkpLoc.comp_contDiffOn_diffeo`.
+Let $`M` be a $`C^1` manifold without boundary modelled on $`\mathbb{C}`. A transition map
+$`\psi \circ \varphi^{-1}` between two charts of the maximal $`C^1` atlas of $`M` is a $`C^1`
+diffeomorphism between open planar sets, so composing with it preserves the local Sobolev classes
+{name}`TauCeti.MemWkpLoc` of order at most one, by the planar change of variables
+{name}`TauCeti.MemWkpLoc.comp_contDiffOn_diffeo`.
 
-On a `Cⁿ` manifold, `n ≠ 0`, a transition map between two charts of the maximal `Cⁿ` atlas is a
-`Cⁿ` map with invertible derivative on its open source, so composing with it also preserves the
-local classes on open sets of every order `k ≤ n`, for `1 ≤ p ≤ ∞` and maps into a
+On a $`C^n` manifold, $`n \ne 0`, a transition map between two charts of the maximal $`C^n` atlas is
+a $`C^n` map with invertible derivative on its open source, so composing with it also preserves the
+local classes on open sets of every order $`k \le n`, for $`1 \le p \le \infty` and maps into a
 finite-dimensional space, by the planar change of variables of every order
-`TauCeti.MemWkpLoc.comp_contDiffOn`.
+{name}`TauCeti.MemWkpLoc.comp_contDiffOn`.
 
 ## Main results
 
-* `TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas`: changes of chart preserve the local
-  classes of order at most one.
-* `TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas_of_le`: changes of chart in the maximal
-  `Cⁿ` atlas preserve the local classes on open sets of every order `k ≤ n`, provided `k ≤ 1` or
-  `1 ≤ p`.
-* `TauCeti.memWkpLoc_comp_bordered_transition`: on a Riemann surface with boundary, changes of
-  bordered holomorphic chart preserve the local classes of order at most one on subsets of the
+* {forward}`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas`: changes of chart preserve the
+  local classes of order at most one.
+* {forward}`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas_of_le`: changes of chart in the
+  maximal $`C^n` atlas preserve the local classes on open sets of every order $`k \le n`, provided
+  $`k \le 1` or $`1 \le p`.
+* {forward}`TauCeti.memWkpLoc_comp_bordered_transition`: on a Riemann surface with boundary, changes
+  of bordered holomorphic chart preserve the local classes of order at most one on subsets of the
   closed upper half-plane, through the Schwarz reflection of the transition map
-  (`TauCeti.exists_extension_bordered_transition`).
-* `TauCeti.MemWkpLoc.comp_bordered_transition`: for `1 ≤ p ≤ ∞`, they preserve the local classes
-  of every order of maps into a finite-dimensional space on the half-discs over open sets.
+  ({name}`TauCeti.exists_extension_bordered_transition`).
+* {forward}`TauCeti.MemWkpLoc.comp_bordered_transition`: for $`1 \le p \le \infty`, they preserve
+  the local classes of every order of maps into a finite-dimensional space on the half-discs over
+  open sets.
 -/
 
 public section
@@ -55,10 +60,11 @@ namespace TauCeti
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {k : ℕ} {n : WithTop ℕ∞}
 
-/-- **Changes of chart preserve the local classes of order at most one.** For charts `φ` and `ψ`
-of the maximal `C¹` atlas of `M` and a map `u` in `MemWkpLoc p U k` with `k ≤ 1`, the map
-`u ∘ ψ ∘ φ.symm` lies in the local class on the set of points of the source of the chart transition
-`φ.symm.trans ψ` that it maps into `U`. -/
+/-- *Changes of chart preserve the local classes of order at most one.* For charts {lean}`φ` and
+{lean}`ψ` of the maximal $`C^1` atlas of {lean}`M` and a map {lean}`u` in
+$`\operatorname{MemWkpLoc}(p, U, k)` with $`k \le 1`, the map {lean}`u ∘ ψ ∘ φ.symm` lies in the
+local class on the set of points of the source of the chart transition {lean}`φ.symm.trans ψ` that
+it maps into {lean}`U`. -/
 theorem MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas (hk : k ≤ 1)
     {φ ψ : OpenPartialHomeomorph M ℂ} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) 1 M)
     (hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) 1 M) {U : Set ℂ} {u : ℂ → F}
@@ -73,13 +79,14 @@ theorem MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas (hk : k ≤ 1)
         det_fderiv_symm_trans_ne_zero one_ne_zero hφ hψ hy.1) inter_subset_left
       fun y hy ↦ hy.2
 
-/-- **Changes of chart preserve the local classes of every order.** Let `n ≠ 0` and `k ≤ n`, and
-let either `k ≤ 1` or `1 ≤ p`. For charts `φ` and `ψ` of the maximal `Cⁿ` atlas of `M` and a
-map `u` into a finite-dimensional space in `MemWkpLoc p U k` on an open set `U`, the map
-`u ∘ ψ ∘ φ.symm` lies in the local class on the set of points of the source of the chart transition
-`φ.symm.trans ψ` that it maps into `U`. Orders `k ≤ 1` reduce to
-`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas`, which needs neither the openness of `U`
-nor the finite dimension. -/
+/-- *Changes of chart preserve the local classes of every order.* Let $`n \ne 0` and $`k \le n`, and
+let either $`k \le 1` or $`1 \le p`. For charts {lean}`φ` and {lean}`ψ` of the maximal $`C^n` atlas
+of {lean}`M` and a map {lean}`u` into a finite-dimensional space in {name}`TauCeti.MemWkpLoc` with
+parameters $`p`, $`U`, $`k` on an open set {lean}`U`, the map {lean}`u ∘ ψ ∘ φ.symm` lies in the
+local class on the set of points of the source of the chart transition {lean}`φ.symm.trans ψ` that
+it maps into {lean}`U`. Orders $`k \le 1` reduce to
+{name}`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas`, which needs neither the openness of
+{lean}`U` nor the finite dimension. -/
 theorem MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas_of_le [FiniteDimensional ℝ F]
     {φ ψ : OpenPartialHomeomorph M ℂ} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) n M)
     (hψ : ψ ∈ IsManifold.maximalAtlas 𝓘(ℝ, ℂ) n M) {U : Set ℂ} (hU : IsOpen U) {u : ℂ → F}
@@ -107,10 +114,10 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
 
 /-! ### Change of bordered holomorphic chart -/
 
-/-- **Change of bordered holomorphic chart.** Precomposition with the transition map
-`φ ∘ φ'⁻¹` between two bordered holomorphic charts preserves the planar classes of order at most
-one on subsets of the overlap. The transition map is read through its Schwarz
-reflection, a holomorphic chart of `ℂ` agreeing with it on the closed upper half-plane. -/
+/-- *Change of bordered holomorphic chart.* Precomposition with the transition map
+$`\varphi \circ \varphi'^{-1}` between two bordered holomorphic charts preserves the planar classes
+of order at most one on subsets of the overlap. The transition map is read through its Schwarz
+reflection, a holomorphic chart of $`\mathbb{C}` agreeing with it on the closed upper half-plane. -/
 theorem memWkpLoc_comp_bordered_transition
     {φ φ' : OpenPartialHomeomorph X ClosedUpperHalfPlane}
     (hφ : φ ∈ borderedHolomorphicGroupoid.maximalAtlas X)
@@ -140,12 +147,12 @@ theorem memWkpLoc_comp_bordered_transition
       OpenPartialHomeomorph.refl_apply, id_eq]
     rw [hagree z (hupper z hz), Function.comp_apply]
 
-/-- **Change of bordered holomorphic chart at every order.** For `1 ≤ p ≤ ∞` and every order `k`,
-precomposition with the transition map `φ ∘ φ'⁻¹` between two bordered holomorphic charts
-preserves the local classes of order `k`, on the half-discs over open sets, of maps into a
-finite-dimensional space. The transition map is read through its Schwarz reflection, a holomorphic
-map with invertible derivative that preserves the closed upper half-plane, so the half-disc change
-of variables `TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane` applies. -/
+/-- *Change of bordered holomorphic chart at every order.* For $`1 \le p \le \infty` and every order
+{lean}`k`, precomposition with the transition map $`\varphi \circ \varphi'^{-1}` between two
+bordered holomorphic charts preserves the local classes of order {lean}`k`, on the half-discs over
+open sets, of maps into a finite-dimensional space. The transition map is read through its Schwarz
+reflection, a holomorphic map with invertible derivative that preserves the closed upper half-plane,
+so the half-disc change of variables {name}`TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane` applies. -/
 theorem MemWkpLoc.comp_bordered_transition [Fact (1 ≤ p)]
     {φ φ' : OpenPartialHomeomorph X ClosedUpperHalfPlane}
     (hφ : φ ∈ borderedHolomorphicGroupoid.maximalAtlas X)

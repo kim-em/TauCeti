@@ -14,54 +14,59 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
 import TauCeti.Geometry.Manifold.Density.TopForm
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating against the Riemannian volume form
 
-On an oriented manifold `M` with a continuous Riemannian metric there are two ways to integrate a
-function `f`: as the top form `f dV` against the orientation (`TauCeti.integralTopForm`), where
-`dV` is the Riemannian volume form `TauCeti.riemannianVolumeForm`, and against the Riemannian
-volume measure `TauCeti.riemannianVolume`, which uses no orientation. This file proves that they
-agree on continuous compactly supported functions:
+On an oriented manifold $`M` with a continuous Riemannian metric there are two ways to integrate a
+function $`f`: as the top form $`f \, dV` against the orientation ({name}`TauCeti.integralTopForm`),
+where $`dV` is the Riemannian volume form {name}`TauCeti.riemannianVolumeForm`, and against the
+Riemannian volume measure {name}`TauCeti.riemannianVolume`, which uses no orientation. This file
+proves that they agree on continuous compactly supported functions:
 
-`∫_M f dV = ∫ f d(vol_g)`.
+$`\int_M f \, dV = \int f \, d(\operatorname{vol}_g)`.
 
 Integral identities proved for forms, such as Stokes' theorem or the pairing of closed forms with
 de Rham classes, thereby become statements about integrals against the Riemannian measure. The
-Riemannian measure is also the measure `|dV|` of the volume form
-(`TauCeti.measure_riemannianVolumeForm`).
+Riemannian measure is also the measure $`|dV|` of the volume form
+({forward}`TauCeti.measure_riemannianVolumeForm`).
 
-The identity is the oriented case of the orientation-free identity `∫ f d(vol_g) = ∫ f ρ_g` for
-the Riemannian density `ρ_g` (`TauCeti.integral_riemannianVolume_eq_integralDensity`): the integral
-of a top form is the integral of its density (`TauCeti.integralTopForm_eq_integralDensity`), and the
-density of `f dV` is `f ρ_g` (`TauCeti.toDensity_riemannianVolumeForm`). In the chart at `α`, with
-model basis `b` the standard basis `Module.finBasis` reindexed, the coefficient `dV(∂₁, …, ∂ₙ)` of
-the volume form is `±√(det g)`, the chart volume density `TauCeti.chartVolumeDensity` up to sign
-(`TauCeti.abs_inChartAt_riemannianVolumeForm`); with the chart sign of the orientation the signs
-cancel (`TauCeti.signBasis_mul_signedInChartAt_smul_riemannianVolumeForm`). This holds in every
-dimension, including dimension `0`.
+The identity is the oriented case of the orientation-free identity
+$`\int f \, d(\operatorname{vol}_g) = \int f \rho_g` for the Riemannian density $`\rho_g`
+({name}`TauCeti.integral_riemannianVolume_eq_integralDensity`): the integral of a top form is the
+integral of its density ({name}`TauCeti.integralTopForm_eq_integralDensity`), and the density of
+$`f \, dV` is $`f \rho_g` ({name}`TauCeti.toDensity_riemannianVolumeForm`). In the chart at
+$`\alpha`, with model basis $`b` the standard basis {name}`Module.finBasis` reindexed, the
+coefficient $`dV(\partial_1, \ldots, \partial_n)` of the volume form is $`\pm\sqrt{\det g}`, the
+chart volume density {name}`TauCeti.chartVolumeDensity` up to sign
+({forward}`TauCeti.abs_inChartAt_riemannianVolumeForm`); with the chart sign of the orientation the
+signs cancel ({forward}`TauCeti.signBasis_mul_signedInChartAt_smul_riemannianVolumeForm`). This
+holds in every dimension, including dimension $`0`.
 
 ## Main results
 
-* `TauCeti.abs_inChartAt_riemannianVolumeForm` and
-  `TauCeti.signBasis_mul_signedInChartAt_smul_riemannianVolumeForm`: in a chart, the coefficient of
-  the volume form is the chart volume density up to sign, and the signed coefficient of `f dV`
-  against the model-basis sign is `√(det g) f`.
-* `TauCeti.measure_riemannianVolumeForm`: the measure `|dV|` of the volume form is the Riemannian
-  volume measure.
-* `TauCeti.integralTopForm_smul_riemannianVolumeForm`: `∫_M f dV = ∫ f d(vol_g)` for continuous
-  compactly supported `f`.
-* `TauCeti.integralTopForm_riemannianVolumeForm`: on a compact manifold, `∫_M dV` is the total
-  Riemannian volume.
-* `TauCeti.SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm`: the energy
-  `∫_M |φ|² dV` of a compactly supported smooth form is its energy against the Riemannian
-  measure.
+* {forward}`TauCeti.abs_inChartAt_riemannianVolumeForm` and
+  {forward}`TauCeti.signBasis_mul_signedInChartAt_smul_riemannianVolumeForm`: in a chart, the
+  coefficient of the volume form is the chart volume density up to sign, and the signed coefficient
+  of $`f \, dV` against the model-basis sign is $`\sqrt{\det g} f`.
+* {forward}`TauCeti.measure_riemannianVolumeForm`: the measure $`|dV|` of the volume form is the
+  Riemannian volume measure.
+* {forward}`TauCeti.integralTopForm_smul_riemannianVolumeForm`:
+  $`\int_M f \, dV = \int f \, d(\operatorname{vol}_g)` for continuous compactly supported $`f`.
+* {forward}`TauCeti.integralTopForm_riemannianVolumeForm`: on a compact manifold, $`\int_M dV` is
+  the total Riemannian volume.
+* {forward}`TauCeti.SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm`: the energy
+  $`\int_M |\varphi|^2 \, dV` of a compactly supported smooth form is its energy against the
+  Riemannian measure.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 2.44 and the Riemannian density following it.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16
   (integration of top forms and densities, and the Riemannian density).
 -/
 
@@ -79,8 +84,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {m : ℕ}
 
-/-- In the chart at `α`, the coefficient of the Riemannian volume form on the reindexed standard
-model basis is the volume form on the coordinate frame. -/
+/-- In the chart at {lean}`α`, the coefficient of the Riemannian volume form on the reindexed
+standard model basis is the volume form on the coordinate frame. -/
 private theorem inChartAt_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m))
     (σ : Fin (finrank ℝ E) ≃ Fin m) (α : M) {y : E} (hy : y ∈ (extChartAt I α).target) :
     (riemannianVolumeForm o).inChartAt α y ((finBasis ℝ E).reindex σ) =
@@ -90,9 +95,9 @@ private theorem inChartAt_riemannianVolumeForm (o : Manifold.Orientation I M (Fi
   rw [RoughForm.inChartAt_apply, funext
     (Riemannian.Tensor.mfderivWithin_extChartAt_symm_finBasis_reindex_eq_chartLocalFrame σ α hy)]
 
-/-- **The volume form in a chart.** In the chart at `α` and the reindexed standard model basis,
-the coefficient of the Riemannian volume form is `±√(det g)`: its absolute value is the chart
-volume density. -/
+/-- *The volume form in a chart.* In the chart at {lean}`α` and the reindexed standard model basis,
+the coefficient of the Riemannian volume form is $`\pm\sqrt{\det g}`: its absolute value is the
+chart volume density. -/
 theorem abs_inChartAt_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m))
     (σ : Fin (finrank ℝ E) ≃ Fin m) (α : M) {y : E} (hy : y ∈ (extChartAt I α).target) :
     |(riemannianVolumeForm o).inChartAt α y ((finBasis ℝ E).reindex σ)| =
@@ -101,8 +106,9 @@ theorem abs_inChartAt_riemannianVolumeForm (o : Manifold.Orientation I M (Fin m)
   exact abs_riemannianVolumeForm_chartLocalFrame o σ
     (by simpa only [extChartAt_source] using (extChartAt I α).map_target hy)
 
-/-- The chart integrand of `f dV`: in the chart at `α`, the signed coefficient of `f dV`, with the
-sign of the model basis, is `√(det g) f`, the integrand of the Riemannian measure in that chart. -/
+/-- The chart integrand of $`f \, dV`: in the chart at {lean}`α`, the signed coefficient of
+$`f \, dV`, with the sign of the model basis, is $`\sqrt{\det g} f`, the integrand of the Riemannian
+measure in that chart. -/
 theorem signBasis_mul_signedInChartAt_smul_riemannianVolumeForm
     (l : Manifold.OrientationLift I M (Fin m)) (σ : Fin (finrank ℝ E) ≃ Fin m) (f : M → ℝ)
     (α : M) {x : M} (hx : x ∈ (extChartAt I α).source) :
@@ -126,7 +132,7 @@ variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
 
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
-/-- **The Riemannian measure is the measure of the volume form.** The measure `|dV|` of the
+/-- *The Riemannian measure is the measure of the volume form.* The measure $`|dV|` of the
 Riemannian volume form of any orientation is the Riemannian volume measure. -/
 @[simp]
 theorem measure_riemannianVolumeForm [Fact (finrank ℝ E = m)]
@@ -141,11 +147,11 @@ theorem measure_riemannianVolumeForm [Fact (finrank ℝ E = m)]
   dsimp only
   rw [abs_inChartAt_riemannianVolumeForm o _ α ((extChartAt I α).map_source (hsub hx))]
 
-/-- **Integration against the Riemannian volume form is integration against the Riemannian
-measure.** On an oriented manifold of any dimension with a continuous Riemannian metric, the
-integral of the top form `f dV`, for the Riemannian volume form `dV` of the orientation and a
-continuous compactly supported function `f`, is the integral of `f` against the Riemannian volume
-measure: `∫_M f dV = ∫ f d(vol_g)`. -/
+/-- *Integration against the Riemannian volume form is integration against the Riemannian measure.*
+On an oriented manifold of any dimension with a continuous Riemannian metric, the integral of the
+top form $`f \, dV`, for the Riemannian volume form $`dV` of the orientation and a continuous
+compactly supported function {lean}`f`, is the integral of {lean}`f` against the Riemannian volume
+measure: $`\int_M f \, dV = \int f \, d(\operatorname{vol}_g)`. -/
 theorem integralTopForm_smul_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin m)) {f : M → ℝ} (hf : Continuous f)
     (hc : HasCompactSupport f) :
@@ -158,9 +164,9 @@ theorem integralTopForm_smul_riemannianVolumeForm
     integral_riemannianVolume_eq_integralDensity (m := m) hf hc]
 
 omit [LindelofSpace M] in
-/-- **The integral of the volume form is the total volume.** On a compact oriented manifold with a
+/-- *The integral of the volume form is the total volume.* On a compact oriented manifold with a
 continuous Riemannian metric, the integral of the Riemannian volume form is the total Riemannian
-volume: `∫_M dV = vol_g(M)`. -/
+volume: $`\int_M dV = \operatorname{vol}_g(M)`. -/
 theorem integralTopForm_riemannianVolumeForm [CompactSpace M]
     (o : Manifold.Orientation I M (Fin m)) :
     integralTopForm o (riemannianVolumeForm o) = riemannianTotalVolume I M := by
@@ -169,9 +175,10 @@ theorem integralTopForm_riemannianVolumeForm [CompactSpace M]
   simp only [one_smul, integral_const, smul_eq_mul, mul_one] at h
   rw [h, riemannianTotalVolume_def]
 
-/-- **The energy against the Riemannian measure.** On an oriented manifold with a continuous
-Riemannian metric, the energy `∫_M |φ|² dV` of a compactly supported smooth `k`-form `φ` is the
-integral of the continuous function `|φ|² = ⟨φ, φ⟩` against the Riemannian volume measure. -/
+/-- *The energy against the Riemannian measure.* On an oriented manifold with a continuous
+Riemannian metric, the energy $`\int_M |\varphi|^2 \, dV` of a compactly supported smooth
+{lean}`k`-form {lean}`φ` is the integral of the continuous function
+$`|\varphi|^2 = \langle \varphi, \varphi \rangle` against the Riemannian volume measure. -/
 theorem SmoothForm.integralTopForm_inner_self_smul_riemannianVolumeForm
     (o : Manifold.Orientation I M (Fin m)) {k : ℕ} {φ : SmoothForm I M ℝ k}
     (hφ : φ ∈ compactlySupportedForms I M k) :

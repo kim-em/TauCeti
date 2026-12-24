@@ -8,49 +8,56 @@ module
 public import TauCeti.Geometry.Manifold.SmoothSingular.Homotopy
 public import TauCeti.Geometry.Manifold.SmoothSingular.Stokes
 public import TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration over smooth prisms
 
-Let `F : ℝ × M → N` be a smooth map, a homotopy from `f = F (0, ·)` to `g = F (1, ·)`. Its smooth
-prism operator `P` (`ContMDiff.smoothSingularChainHomotopyOfRealProd`) is a chain homotopy from the
-chain map of `f` to that of `g`, sending a smooth singular `n`-simplex to minus the alternating sum
-of the `n + 1` simplices triangulating its prism under `F`
-(`SSet.Homotopy.ιChainComplex_chainComplexMap_hom`). Let `Φ (x, t) = F (t, x)` be the restriction of
-`F` to the cylinder `M × [0, 1]` and `h` the homotopy operator `∫₀¹ ι_(∂ₜ) · dt` of the cylinder
-(`TauCeti.homotopyOperator`). This file proves the **prism formula**: for a closed `C¹` form `φ` on
-`N` and a smooth singular cycle `z` of `M`,
+Let $`F : \mathbb{R} \times M \to N` be a smooth map, a homotopy from $`f = F (0, \cdot)` to
+$`g = F (1, \cdot)`. Its smooth prism operator $`P`
+({name}`ContMDiff.smoothSingularChainHomotopyOfRealProd`) is a chain homotopy from the chain map of
+$`f` to that of $`g`, sending a smooth singular $`n`-simplex to minus the alternating sum of the
+$`n + 1` simplices triangulating its prism under $`F`
+({name}`SSet.Homotopy.ιChainComplex_chainComplexMap_hom`). Let $`\Phi (x, t) = F (t, x)` be the
+restriction of $`F` to the cylinder $`M \times [0, 1]` and $`h` the homotopy operator
+$`\int_0^1 \iota_{\partial_t} \cdot \, dt` of the cylinder ({name}`TauCeti.homotopyOperator`). This
+file proves the *prism formula*: for a closed $`C^1` form $`\varphi` on $`N` and a smooth singular
+cycle $`z` of $`M`,
 
-`∫_(P z) φ = -∫_z h (Φ^* φ)`
+$`\int_{P(z)} \varphi = -\int_z h(\Phi^* \varphi)`
 
-(`TauCeti.integrationCochain_smoothSingularChainHomotopyOfRealProd_hom_iCycles`). It compares the
-chain homotopy of smooth singular chains with the cochain homotopy of forms, and is the input of the
-homotopy formula for differential characters.
+({forward}`TauCeti.integrationCochain_smoothSingularChainHomotopyOfRealProd_hom_iCycles`). It
+compares the chain homotopy of smooth singular chains with the cochain homotopy of forms, and is the
+input of the homotopy formula for differential characters.
 
 ## Proof
 
-By naturality of the prism operator (`ContMDiff.smoothSingularChainHomotopyOfRealProd_comp_hom`),
-the prism of `z` under `F` is the image under `F` of its prism under the identity of `ℝ × M`, a
-homotopy from `i₀ x = (0, x)` to `i₁ x = (1, x)`; so it suffices to treat a closed form `ψ = F^* φ`
-on `ℝ × M` and the identity. The homotopy `G ((r, x), s) = (s r, x)` contracts `ℝ × M` onto the
-slice at `0`, so `ψ = dβ + c₀^* ψ` with `β = h (G^* ψ)` and `c₀ (r, x) = (0, x)`.
+By naturality of the prism operator
+({name}`ContMDiff.smoothSingularChainHomotopyOfRealProd_comp_hom`), the prism of $`z` under $`F` is
+the image under $`F` of its prism under the identity of $`\mathbb{R} \times M`, a homotopy from
+$`i_0 x = (0, x)` to $`i_1 x = (1, x)`; so it suffices to treat a closed form $`\psi = F^* \varphi`
+on $`\mathbb{R} \times M` and the identity. The homotopy $`G((r, x), s) = (s r, x)` contracts
+$`\mathbb{R} \times M` onto the slice at $`0`, so $`\psi = d\beta + c_0^* \psi` with
+$`\beta = h(G^* \psi)` and $`c_0 (r, x) = (0, x)`.
 
-* A homotopy constant in time, such as `c₀` composed with the identity homotopy, has degenerate
+* A homotopy constant in time, such as $`c_0` composed with the identity homotopy, has degenerate
   prism simplices, so every form integrates to zero over its prisms
-  (`ContMDiff.smoothSingularChainHomotopyOfRealProd_hom_comp_integrationCochain_eq_zero`). Hence
-  the prism of `z` integrates `c₀^* ψ` to zero.
-* The boundary of the prism of `z` is `i₀ z - i₁ z`, so by Stokes' theorem the prism integrates
-  `dβ` to `∫_z i₀^* β - ∫_z i₁^* β`.
-* On the cylinder side `h (j^* c₀^* ψ) = 0` for `j (x, t) = (t, x)`, as `c₀ ∘ j` is constant in
-  time, and `h (j^* dβ) = i₁^* β - i₀^* β - d (h (j^* β))` by the cochain-homotopy identity, or in
-  degree zero by the fundamental theorem of calculus; the last term integrates to zero over the
-  cycle `z`.
+  ({forward}`ContMDiff.smoothSingularChainHomotopyOfRealProd_hom_comp_integrationCochain_eq_zero`).
+  Hence the prism of $`z` integrates $`c_0^* \psi` to zero.
+* The boundary of the prism of $`z` is $`i_0 z - i_1 z`, so by Stokes' theorem the prism integrates
+  $`d\beta` to $`\int_z i_0^* \beta - \int_z i_1^* \beta`.
+* On the cylinder side $`h(j^* c_0^* \psi) = 0` for $`j(x, t) = (t, x)`, as $`c_0 \circ j` is
+  constant in time, and $`h(j^* d\beta) = i_1^* \beta - i_0^* \beta - d(h(j^* \beta))` by the
+  cochain-homotopy identity, or in degree zero by the fundamental theorem of calculus; the last term
+  integrates to zero over the cycle $`z`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 17, section Homotopy Invariance,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 17, section Homotopy Invariance,
   and Chapter 18, proof of Theorem 18.7 (the prism operator).
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, GTM 82, §4 (the homotopy
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, GTM 82, §4 (the homotopy
   operator).
 -/
 
@@ -72,9 +79,9 @@ namespace ContMDiff
 
 open TauCeti
 
-/-- **The prism of a homotopy constant in time integrates to zero.** If the smooth homotopy `F`
-does not depend on time, `F (t, x) = f x`, then every prism simplex of its smooth prism operator is
-degenerate, so every form integrates to zero over the prism of every chain. -/
+/-- *The prism of a homotopy constant in time integrates to zero.* If the smooth homotopy {lean}`F`
+does not depend on time, {lean}`∀ t x, F (t, x) = f x`, then every prism simplex of its smooth prism
+operator is degenerate, so every form integrates to zero over the prism of every chain. -/
 theorem smoothSingularChainHomotopyOfRealProd_hom_comp_integrationCochain_eq_zero
     (hF : ContMDiff (𝓘(ℝ).prod I) J ∞ F) (h₀ : ∀ x, F (0, x) = f x) (h₁ : ∀ x, F (1, x) = g x)
     (hFf : ∀ p, F p = f p.2) {n : ℕ} (α : RoughForm J N V (n + 1)) :
@@ -98,16 +105,16 @@ end ContMDiff
 namespace TauCeti
 
 variable (I M R) in
-/-- The smooth prism operator of the identity homotopy of `ℝ × M`, from the slice at `0` to the
-slice at `1`. -/
+/-- The smooth prism operator of the identity homotopy of $`\mathbb{R} \times M`, from the slice at
+$`0` to the slice at $`1`. -/
 private abbrev idPrism :=
   (contMDiff_id : ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) ∞ (id : ℝ × M → ℝ × M)
     ).smoothSingularChainHomotopyOfRealProd (f := fun x ↦ ((0 : ℝ), x))
       (g := fun x ↦ ((1 : ℝ), x)) (fun _ ↦ rfl) (fun _ ↦ rfl) (ModuleCat.of R R)
 
-/-- The prism of a chain under the identity homotopy of `ℝ × M` integrates a form pulled back
-along `c₀ (r, x) = (0, x)` to zero: its image under `c₀` is the prism under a homotopy constant in
-time. -/
+/-- The prism of a chain under the identity homotopy of $`\mathbb{R} \times M` integrates a form
+pulled back along $`c_0 (r, x) = (0, x)` to zero: its image under $`c_0` is the prism under a
+homotopy constant in time. -/
 private theorem integrationCochain_mpullback_prodMk_zero_hom_id {n : ℕ}
     (α : RoughForm (𝓘(ℝ).prod I) (ℝ × M) V (n + 1))
     (c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).X n) :
@@ -125,8 +132,8 @@ private theorem integrationCochain_mpullback_prodMk_zero_hom_id {n : ℕ}
   rw [← integrationCochain_chainComplexMap_apply hc₀ α]
   exact congrArg (fun u ↦ u.hom c) hzero
 
-/-- The homotopy operator kills a form pulled back along `c₀ (r, x) = (0, x)` to the cylinder by
-`j (x, t) = (t, x)`, since `c₀ ∘ j` is constant in time. -/
+/-- The homotopy operator kills a form pulled back along $`c_0 (r, x) = (0, x)` to the cylinder by
+$`j(x, t) = (t, x)`, since $`c_0 \circ j` is constant in time. -/
 private theorem homotopyOperator_mpullback_mpullback_prodMk_zero {k : ℕ}
     (α : RoughForm (𝓘(ℝ).prod I) (ℝ × M) V (k + 1)) :
     homotopyOperator (mpullback (I.prod (𝓡∂ 1)) (𝓘(ℝ).prod I)
@@ -145,8 +152,9 @@ section HomotopyOperator
 variable [IsManifold I 2 M] [CompleteSpace V]
 
 /-- Integrating the homotopy operator of an exact form over a cycle: for a homotopy
-`Φ : M × [0, 1] → N` and a `C¹` `n`-form `θ` on `N`, the integral of `h (Φ^* dθ)` over a cycle `z`
-is that of `Φ (·, 1)^* θ - Φ (·, 0)^* θ`. -/
+$`\Phi : M \times [0, 1] \to N` and a $`C^1` {lean}`n`-form {lean}`θ` on {lean}`N`, the integral of
+$`h(\Phi^* d\theta)` over a cycle {lean}`z` is that of
+$`\Phi(\cdot, 1)^* \theta - \Phi(\cdot, 0)^* \theta`. -/
 private theorem integrationCochain_homotopyOperator_mpullback_mextDeriv_iCycles
     [IsManifold J 2 N] {Φ : M × Icc (0 : ℝ) 1 → N} (hΦ : ContMDiff (I.prod (𝓡∂ 1)) J 2 Φ) {n : ℕ}
     {θ : RoughForm J N V n} (hθ : IsSmoothForm J 1 θ)
@@ -188,9 +196,9 @@ private theorem integrationCochain_homotopyOperator_mpullback_mextDeriv_iCycles
       ← integrationCochain_d_apply hK]
     simp
 
-/-- A closed `C¹` form `ψ` on `ℝ × M` differs from its pullback along `c₀ (r, x) = (0, x)` by the
-exterior derivative of a `C¹` form: the homotopy `((r, x), s) ↦ (s r, x)` contracts `ℝ × M` onto
-the slice at `0`. -/
+/-- A closed $`C^1` form {lean}`ψ` on $`\mathbb{R} \times M` differs from its pullback along
+$`c_0 (r, x) = (0, x)` by the exterior derivative of a $`C^1` form: the homotopy
+$`((r, x), s) \mapsto (s r, x)` contracts $`\mathbb{R} \times M` onto the slice at $`0`. -/
 private theorem exists_eq_mextDeriv_add_mpullback_prodMk_zero {n : ℕ}
     {ψ : RoughForm (𝓘(ℝ).prod I) (ℝ × M) V (n + 1)} (hψ : IsSmoothForm (𝓘(ℝ).prod I) 1 ψ)
     (hdψ : mextDeriv ψ = 0) :
@@ -209,8 +217,8 @@ private theorem exists_eq_mextDeriv_add_mpullback_prodMk_zero {n : ℕ}
   rw [sub_add_cancel]
   exact (mpullback_id ψ).symm
 
-/-- The prism formula for the identity homotopy of `ℝ × M`, from the slice at `0` to the slice at
-`1`. -/
+/-- The prism formula for the identity homotopy of $`\mathbb{R} \times M`, from the slice at $`0` to
+the slice at $`1`. -/
 private theorem integrationCochain_hom_id_iCycles {n : ℕ}
     {ψ : RoughForm (𝓘(ℝ).prod I) (ℝ × M) V (n + 1)} (hψ : IsSmoothForm (𝓘(ℝ).prod I) 1 ψ)
     (hdψ : mextDeriv ψ = 0)
@@ -249,11 +257,12 @@ private theorem integrationCochain_hom_id_iCycles {n : ℕ}
     map_sub, integrationCochain_chainComplexMap_apply, integrationCochain_chainComplexMap_apply, hK,
     neg_sub]
 
-/-- **The prism formula.** Let `F : ℝ × M → N` be a smooth map, a homotopy from `F (0, ·)` to
-`F (1, ·)`, and let `Φ (x, t) = F (t, x)` be its restriction to the cylinder `M × [0, 1]`. For a
-closed `C¹` form `φ` on `N` and a smooth singular cycle `z` of `M`, the integral of `φ` over the
-prism of `z` under `F` (`ContMDiff.smoothSingularChainHomotopyOfRealProd`) is minus the integral
-over `z` of the homotopy operator `h (Φ^* φ)`. -/
+/-- *The prism formula.* Let $`F : \mathbb{R} \times M \to N` be a smooth map, a homotopy from
+$`F (0, \cdot)` to $`F (1, \cdot)`, and let $`\Phi (x, t) = F (t, x)` be its restriction to the
+cylinder $`M \times [0, 1]`. For a closed $`C^1` form {lean}`φ` on {lean}`N` and a smooth singular
+cycle {lean}`z` of {lean}`M`, the integral of {lean}`φ` over the prism of {lean}`z` under {lean}`F`
+({name}`ContMDiff.smoothSingularChainHomotopyOfRealProd`) is minus the integral over {lean}`z` of
+the homotopy operator $`h(\Phi^* \varphi)`. -/
 theorem integrationCochain_smoothSingularChainHomotopyOfRealProd_hom_iCycles [IsManifold J 2 N]
     (hF : ContMDiff (𝓘(ℝ).prod I) J ∞ F) (h₀ : ∀ x, F (0, x) = f x) (h₁ : ∀ x, F (1, x) = g x)
     {n : ℕ} {φ : RoughForm J N V (n + 1)} (hφ : IsSmoothForm J 1 φ) (hdφ : mextDeriv φ = 0)

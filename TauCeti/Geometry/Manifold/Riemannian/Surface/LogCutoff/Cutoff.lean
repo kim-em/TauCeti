@@ -7,32 +7,39 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Radial
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.LogCutoff.Profile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic cutoff at the centre of a normal ball
 
-Let the normal domain at `p` contain the open tangent ball of radius `R` and let
-`0 < 2ε ≤ δ < R`. The logarithmic cutoff `χ_ε = ψ_ε (d(p, ·))`, with `ψ_ε = logCutoffProfile ε δ`,
-is smooth and takes values in `[0, 1]`. It vanishes on the closed `ε`-ball about `p` and equals `1`
-outside the open `δ`-ball. Since distance from the centre has a unit gradient on the punctured
-normal ball, the gradient of `χ_ε` has norm `ψ_ε' (d(p, ·))` there. On the constant inner
-and outer regions both derivatives vanish, giving the same identity everywhere. These regions
-localize the Dirichlet energy to the transition annulus, where its density is the square of the
-scalar profile derivative. Smoothness and the norm identity are instances of the general facts
-about radial functions in `Geodesic.Gauss.Radial`.
+Let the normal domain at $`p` contain the open tangent ball of radius $`R` and let
+$`0 < 2\varepsilon \le \delta < R`. The logarithmic cutoff
+$`\chi_{\varepsilon} = \psi_{\varepsilon} (d(p, \cdot))`, with
+$`\psi_{\varepsilon} = \operatorname{logCutoffProfile}(\varepsilon, \delta)`, is smooth and takes
+values in $`[0, 1]`. It vanishes on the closed $`\varepsilon`-ball about $`p` and equals $`1`
+outside the open $`\delta`-ball. Since distance from the centre has a unit gradient on the punctured
+normal ball, the gradient of $`\chi_{\varepsilon}` has norm $`\psi_{\varepsilon}' (d(p, \cdot))`
+there. On the constant inner and outer regions both derivatives vanish, giving the same identity
+everywhere. These regions localize the Dirichlet energy to the transition annulus, where its density
+is the square of the scalar profile derivative. Smoothness and the norm identity are instances of
+the general facts about radial functions in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Radial`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsNormalDomain.contMDiff_logCutoffProfile_dist`: `χ_ε` is smooth.
-* `TauCeti.Manifold.IsNormalDomain.norm_mgradient_logCutoffProfile_dist`:
-  `|grad χ_ε| = ψ_ε' ∘ d(p, ·)`.
+* {forward}`TauCeti.Manifold.IsNormalDomain.contMDiff_logCutoffProfile_dist`: $`\chi_{\varepsilon}`
+  is smooth.
+* {forward}`TauCeti.Manifold.IsNormalDomain.norm_mgradient_logCutoffProfile_dist`:
+  $`|\operatorname{grad} \chi_{\varepsilon}| = \psi_{\varepsilon}' \circ d(p, \cdot)`.
 
 ## References
 
-* Adapted from Giada Franz's formalization in ColdingMinicozziTheory at commit `bd800bbeea7e`.
+* Adapted from Giada Franz's formalization in ColdingMinicozziTheory at commit bd800bbeea7e.
   https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/bd800bbeea7e
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 6, for the
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 6, for the
   distance from the centre of a normal ball.
 -/
 
@@ -50,8 +57,8 @@ variable {M : Type*} [MetricSpace M] {p : M} {ε δ R : ℝ}
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   [I.Boundaryless] [IsRiemannianManifold I M] {U : Set (TangentSpace I p)}
 
-/-- The logarithmic cutoff `ψ_ε (d(p, ·))` centred at `p` in a normal ball of radius `R > δ`
-is smooth. -/
+/-- The logarithmic cutoff $`\psi_{\varepsilon} (d(p, \cdot))` centred at {lean}`p` in a normal ball
+of radius $`R > \delta` is smooth. -/
 theorem IsNormalDomain.contMDiff_logCutoffProfile_dist
     (h : IsNormalDomain I M p U) (hU : Metric.ball 0 R ⊆ U)
     (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (hδR : δ < R) :
@@ -61,8 +68,8 @@ theorem IsNormalDomain.contMDiff_logCutoffProfile_dist
     (fun _ hr ↦ logCutoffProfile_eq_zero_of_le hεδ hr)
     (fun _ hr ↦ logCutoffProfile_eq_one_of_ge hε hεδ hr)
 
-/-- For the logarithmic cutoff centred at `p` with `0 < 2ε ≤ δ < R`, the gradient norm at any
-`x : M` equals `ψ_ε' (d(p, x))`. -/
+/-- For the logarithmic cutoff centred at {lean}`p` with $`0 < 2\varepsilon \le \delta < R`, the
+gradient norm at any $`x : M` equals $`\psi_{\varepsilon}' (d(p, x))`. -/
 theorem IsNormalDomain.norm_mgradient_logCutoffProfile_dist
     (h : IsNormalDomain I M p U) (hU : Metric.ball 0 R ⊆ U)
     (hε : 0 < ε) (hεδ : 2 * ε ≤ δ) (hδR : δ < R) (x : M) :

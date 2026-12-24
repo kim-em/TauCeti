@@ -9,27 +9,34 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.Integral
 public import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration over smooth singular chains
 
-`TauCeti.chainIntegral c φ` integrates a differential form over a finite linear combination of
-smooth simplices, with coefficients in any ring `R` acting on the values of the form. It uses
-`SmoothSimplex.integral` and Mathlib's `Finsupp.linearCombination`; coefficients of repeated
-simplices are combined before integration.
-It is linear in the chain, additive on continuous forms, and commutes with pullback along smooth
-maps. No compactness or finite-dimensionality assumption on the manifold is needed.
+{forward_lean}`TauCeti.chainIntegral c φ` integrates a differential form over a finite linear
+combination of smooth simplices, with coefficients in any ring $`R` acting on the values of the
+form. It uses
+{name (full := TauCeti.SmoothSimplex.integral)}`SmoothSimplex.integral` and Mathlib's
+{name}`Finsupp.linearCombination`; coefficients of repeated simplices are combined before
+integration. It is linear in the chain, additive on continuous forms, and commutes with pullback
+along smooth maps. No compactness or finite-dimensionality assumption on the manifold is needed.
 
-`TauCeti.integrationCochain φ` is the same functional on the degree term of Mathlib's simplicial
-chain complex of `smoothSingularSubcomplex`. The comparison uses the existing
-`SSet.chainsLinearEquivFinsupp`, so integration uses the canonical chain complex, including its
-induced maps. Its value on a simplex with coefficient `a` is `a • σ.integral φ`. Transporting the
-simplex values of the integration cochain over `R` to an integral cochain gives the integral
-integration cochain (`TauCeti.cochainValuesEquiv_symm_cochainValuesEquiv_integrationCochain`).
-With real coefficients this is the chain pairing used to construct the de Rham comparison; with
-integer coefficients it gives the periods of closed forms on integral smooth singular homology.
-Stokes supplies the remaining compatibility with differentials needed for a cochain map. The
-categorical statements use small spaces, as does the real singular cohomology comparison.
+{forward_lean}`TauCeti.integrationCochain φ` is the same functional on the degree term of
+Mathlib's simplicial chain complex of
+{name (full := TauCeti.smoothSingularSubcomplex)}`smoothSingularSubcomplex`. The
+comparison uses the existing {name}`SSet.chainsLinearEquivFinsupp`, so integration uses the
+canonical chain complex, including its induced maps. Its value on a simplex with coefficient $`a` is
+$`a` times {name (full := TauCeti.SmoothSimplex.integral)}`SmoothSimplex.integral` of $`\varphi`
+over $`\sigma`. Transporting the simplex values of the integration cochain over $`R` to an integral
+cochain gives the integral integration cochain
+({forward}`TauCeti.cochainValuesEquiv_symm_cochainValuesEquiv_integrationCochain`). With real
+coefficients this is the chain pairing used to construct the de Rham comparison; with integer
+coefficients it gives the periods of closed forms on integral smooth singular homology. Stokes
+supplies the remaining compatibility with differentials needed for a cochain map. The categorical
+statements use small spaces, as does the real singular cohomology comparison.
 
 As with simplex integration, these are total Bochner integrals. Completeness of the coefficient
 space makes them meaningful for continuous forms; additivity in the form requires continuity,
@@ -37,7 +44,7 @@ whereas linearity in a finite chain holds even for the total integral.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, integration over smooth
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, integration over smooth
   chains.
 -/
 
@@ -61,8 +68,8 @@ section Semiring
 variable {R : Type*} [Semiring R] [Module R F]
 
 /-- Integration of a form over a finite linear combination of smooth singular simplices, with
-coefficients in a ring `R` acting on the values of the form. The integral on each simplex is the
-total Bochner integral `SmoothSimplex.integral`. -/
+coefficients in a ring {lean}`R` acting on the values of the form. The integral on each simplex is
+the total Bochner integral {name}`SmoothSimplex.integral`. -/
 def chainIntegral (c : SmoothSimplex I M p →₀ R) (φ : RoughForm I M F p) : F :=
   Finsupp.linearCombination R (fun σ ↦ σ.integral φ) c
 
@@ -132,7 +139,8 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type u} [TopologicalSpace N] [ChartedSpace H' N]
 
 /-- Integrating over the pushforward of a smooth chain is integrating the pulled-back form.
-`mapDomain` adds coefficients when different simplices have the same image. -/
+{name (full := Finsupp.mapDomain)}`mapDomain` adds coefficients when different simplices have the
+same image. -/
 theorem chainIntegral_mapDomain {f : M → N} (hf : ContMDiff I J ∞ f)
     (c : SmoothSimplex I M p →₀ R) (ψ : RoughForm J N F p) :
     chainIntegral
@@ -168,9 +176,9 @@ section Cochain
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {R : Type} [Ring R] [Module R F]
 
-/-- The linear functional on Mathlib's smooth singular chains with coefficients in `R` given by
-integrating a form. It is a cochain in degree `p`; being a cocycle additionally requires a closed
-form and Stokes. -/
+/-- The linear functional on Mathlib's smooth singular chains with coefficients in {lean}`R` given
+by integrating a form. It is a cochain in degree {lean}`p`; being a cocycle additionally requires a
+closed form and Stokes. -/
 def integrationCochain (φ : RoughForm I M F p) :
     ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).X p ⟶
       ModuleCat.of R F :=
@@ -184,7 +192,8 @@ theorem integrationCochain_apply (φ : RoughForm I M F p)
       chainIntegral ((smoothSingularSubcomplex I M : SSet).chainsLinearEquivFinsupp R p c) φ :=
   (rfl)
 
-/-- The integration cochain takes a simplex with coefficient `a` to `a` times its integral. -/
+/-- The integration cochain takes a simplex with coefficient {lean}`a` to {lean}`a` times its
+integral. -/
 @[simp]
 theorem integrationCochain_ιChainComplex (φ : RoughForm I M F p) (σ : SmoothSimplex I M p)
     (a : R) :
@@ -195,8 +204,8 @@ theorem integrationCochain_ιChainComplex (φ : RoughForm I M F p) (σ : SmoothS
       (smoothSingularSubcomplex I M : SSet) σ a]
   exact chainIntegral_single σ a φ
 
-/-- The integral cochain with the simplex values of the integration cochain of a form over `R` is
-its integral integration cochain. -/
+/-- The integral cochain with the simplex values of the integration cochain of a form over {lean}`R`
+is its integral integration cochain. -/
 theorem cochainValuesEquiv_symm_cochainValuesEquiv_integrationCochain (φ : RoughForm I M F p) :
     (cochainValuesEquiv ℤ (ModuleCat.of ℤ F) (smoothSingularSubcomplex I M : SSet) p).symm
         (cochainValuesEquiv R (ModuleCat.of R F) (smoothSingularSubcomplex I M : SSet) p
@@ -266,8 +275,8 @@ theorem integrationCochain_naturality {f : M → N} (hf : ContMDiff I J ∞ f)
     integrationCochain_apply (I := J), SSet.chainsLinearEquivFinsupp_chainComplexMap_f,
     chainIntegral_mapDomain hf]
 
-/-- Element form of `TauCeti.integrationCochain_naturality`: integrating over the pushforward of a
-chain is integrating the pulled-back form. -/
+/-- Element form of {name}`TauCeti.integrationCochain_naturality`: integrating over the pushforward
+of a chain is integrating the pulled-back form. -/
 theorem integrationCochain_chainComplexMap_apply {f : M → N} (hf : ContMDiff I J ∞ f)
     (ψ : RoughForm J N F p)
     (c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).X p) :

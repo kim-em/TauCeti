@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Geodesic
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Cylindrical geodesics and planar polar coordinates
 
@@ -46,8 +48,8 @@ theorem cylinderMetric_inner (p : U) (w z : TangentSpace IP p) :
       (NormedSpace.fromTangentSpace p.val (tangentSpaceOpenEquiv (I := IP) p z)) := by
   exact riemannianMetric_inner U _ _ _ _ p w z
 
-/-- The linear curve `t ↦ (a * t, b * t)` through the origin in the angular-height covering
-plane of the unit cylinder. It is constant when both coefficients vanish. -/
+/-- The linear curve $`t \mapsto (a \cdot t, b \cdot t)` through the origin in the angular-height
+covering plane of the unit cylinder. It is constant when both coefficients vanish. -/
 def cylinderCurve (a b t : ℝ) : U := ⟨(a * t, b * t), Set.mem_univ _⟩
 
 /-- The coordinates of the cylinder curve. -/
@@ -55,9 +57,9 @@ def cylinderCurve (a b t : ℝ) : U := ⟨(a * t, b * t), Set.mem_univ _⟩
 theorem cylinderCurve_val (a b t : ℝ) : (cylinderCurve a b t).val = (a * t, b * t) :=
   (rfl)
 
-/-- The curves `t ↦ (a * t, b * t)` are geodesics for the induced cylinder metric.
-These include helices through the coordinate origin, the generator `u = 0` and the parallel
-`v = 0`. -/
+/-- The curves $`t \mapsto (a \cdot t, b \cdot t)` are geodesics for the induced cylinder metric.
+These include helices through the coordinate origin, the generator $`u = 0` and the parallel
+$`v = 0`. -/
 theorem isGeodesicCurve_cylinderCurve (a b : ℝ) :
     letI : RiemannianBundle (fun p : U ↦ TangentSpace IP p) :=
       ⟨cylinderMetric.toRiemannianMetric⟩

@@ -13,44 +13,47 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.TubularNeighborhood.Retraction
 import TauCeti.Topology.UniformSpace.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative transversality up to homotopy
 
-Let `f : Q → P` be a continuous map from a Hausdorff σ-compact manifold into a compact manifold
-without boundary, `C ⊆ Q` closed, and `g : Z → P` a smooth topological embedding. If `f` is smooth
-on a neighbourhood of `C` and transverse to `g` at the points of `C`, then `f` is homotopic
-relative to `C` to a smooth map transverse to `g`, by a homotopy whose tracks stay in any given
-neighbourhood `D` of the diagonal of `P`. This is the transversality homotopy theorem in its
-relative form.
+Let $`f : Q \to P` be a continuous map from a Hausdorff σ-compact manifold into a compact manifold
+without boundary, $`C \subseteq Q` closed, and $`g : Z \to P` a smooth topological embedding. If
+$`f` is smooth on a neighbourhood of $`C` and transverse to $`g` at the points of $`C`, then $`f` is
+homotopic relative to $`C` to a smooth map transverse to $`g`, by a homotopy whose tracks stay in
+any given neighbourhood $`D` of the diagonal of $`P`. This is the transversality homotopy theorem in
+its relative form.
 
 For sources with boundary or corners the hypotheses and conclusions concern each stratum, and
-transversality along `C` is needed on the boundary strata too: for `Q = [0, 1]`, `C = {0}`, `P` a
-circle, `Z` a point and `f` an immersion with `f 0 ∈ range g`, `f` is transverse to `g` on the
-interior, but for every map agreeing with `f` at `0` the restriction to the boundary stratum `{0}`
-meets `g` without being transverse to it.
+transversality along $`C` is needed on the boundary strata too: for $`Q = [0, 1]`, $`C = \{0\}`,
+$`P` a circle, $`Z` a point and $`f` an immersion with $`f(0) \in \operatorname{range}(g)`, $`f` is
+transverse to $`g` on the interior, but for every map agreeing with $`f` at $`0` the restriction to
+the boundary stratum $`\{0\}` meets $`g` without being transverse to it.
 
 ## Main results
 
-* `ContinuousMap.exists_contMDiff_homotopyRel_transverse`: the relative transversality homotopy
-  theorem for a source without boundary.
-* `ContinuousMap.exists_contMDiff_homotopyRel_transverse_halfSpace`: the same for a source
+* {forward}`ContinuousMap.exists_contMDiff_homotopyRel_transverse`: the relative transversality
+  homotopy theorem for a source without boundary.
+* {forward}`ContinuousMap.exists_contMDiff_homotopyRel_transverse_halfSpace`: the same for a source
   modelled on a half-space, on the interior and the boundary separately.
-* `ContinuousMap.exists_contMDiff_homotopyRel_transverse_quadrant`: the same for a source
+* {forward}`ContinuousMap.exists_contMDiff_homotopyRel_transverse_quadrant`: the same for a source
   modelled on a quadrant, on each depth stratum.
 
 ## Implementation notes
 
-The proof smooths `f` relative to a closed neighbourhood of `C` and then perturbs the smoothed map
-`h` to `q ↦ r (e (h q) + β q • s)`, through a submersive tubular retraction `r` of an embedding
-`e : P → V` and a cutoff `β` vanishing exactly on `C`. Generic small `s` give a map transverse to
-`g`, and shrinking `s` to `0` gives the homotopy.
+The proof smooths $`f` relative to a closed neighbourhood of $`C` and then perturbs the smoothed map
+$`h` to $`q \mapsto r(e(h(q)) + \beta(q) \cdot s)`, through a submersive tubular retraction $`r` of
+an embedding $`e : P \to V` and a cutoff $`\beta` vanishing exactly on $`C`. Generic small $`s` give
+a map transverse to $`g`, and shrinking $`s` to $`0` gives the homotopy.
 
 ## References
 
-* V. Guillemin, A. Pollack, *Differential Topology*, Prentice-Hall, 1974, Chapter 2, §3
+* V. Guillemin, A. Pollack, _Differential Topology_, Prentice-Hall, 1974, Chapter 2, §3
   (the extension theorem).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.36 (transversality homotopy theorem).
 -/
 
@@ -63,15 +66,17 @@ open scoped Manifold ContDiff unitInterval
 
 namespace ContinuousMap
 
-/-- Moving `v` by `c • s` with `c ∈ [0, 1]` and `‖s‖ < ε` stays within `ε` of `v`: the case of
-`Convex.add_smul_mem` for the ball of radius `ε` about `v`. -/
+/-- Moving {lean}`v` by $`c \cdot s` with $`c \in [0, 1]` and $`\|s\| < \varepsilon` stays within
+{lean}`ε` of {lean}`v`: the case of {name}`Convex.add_smul_mem` for the ball of radius {lean}`ε`
+about {lean}`v`. -/
 private theorem dist_add_smul_lt {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {c ε : ℝ}
     (hc : c ∈ Icc 0 1) {s : V} (hs : ‖s‖ < ε) (v : V) : dist (v + c • s) v < ε :=
   (convex_ball v ε).add_smul_mem (mem_ball_self ((norm_nonneg s).trans_lt hs))
     (by simpa [dist_eq_norm] using hs) hc
 
-/-- Transversality to `g` of the restriction of a map to a subset `S`, at a point `x` of `S` where
-the map agrees near `x` with a map `f` whose restriction is transverse to `g` at `x`. -/
+/-- Transversality to {lean}`g` of the restriction of a map to a subset {lean}`S`, at a point
+{lean}`x` of {lean}`S` where the map agrees near {lean}`x` with a map {lean}`f` whose restriction is
+transverse to {lean}`g` at {lean}`x`. -/
 private theorem sup_range_mfderiv_comp_subtypeVal_eq_top_of_eventuallyEq
     {EP HP P EZ HZ Z ES HS M : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
     [TopologicalSpace HP] [NormedAddCommGroup EZ] [NormedSpace ℝ EZ] [TopologicalSpace HZ]
@@ -104,9 +109,9 @@ variable {EQ HQ Q EP HP P EZ HZ Z : Type*}
   {g : Z → P}
 
 omit [T2Space Q] [SigmaCompactSpace Q] [T2Space P] [CompactSpace P] in
-/-- The homotopy `t ↦ r (e (h q) + (t * β q) • s)` from `h` to its retracted perturbation, for a
-parameter `s` within the uniform radius of the retraction: it is fixed on the zeros of `β`, and its
-tracks stay `D`-close to `h`. -/
+/-- The homotopy {lean}`fun (t : ℝ) (q : Q) ↦ r (e (h q) + (t * β q) • s)` from {lean}`h` to its
+retracted perturbation, for a parameter {lean}`s` within the uniform radius of the retraction: it is
+fixed on the zeros of {lean}`β`, and its tracks stay {lean}`D`-close to {lean}`h`. -/
 private theorem exists_homotopyRel_retractFamily {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {D : Set (P × P)} {e : P → V} {r : V → P} {W : Set V} {ε : ℝ}
     (hr : ContinuousOn r W) (he : Continuous e) (hre : ∀ y, r (e y) = y)
@@ -130,10 +135,10 @@ private theorem exists_homotopyRel_retractFamily {V : Type*} [NormedAddCommGroup
             map_one_left := fun q ↦ by simp
             prop' := fun t q hq ↦ by simp [hq.out, hre] }, fun t q ↦ (hεW _ _ (hball t q)).2⟩
 
-/-- **Relative transversality up to homotopy, abstractly.** Smoothing `f` relative to a closed
-neighbourhood of `C` and then perturbing through a submersive tubular retraction gives a smooth map
-with any property `T` that holds for a dense set of retracted perturbations, homotopic to `f`
-relative to `C` within `D`. -/
+/-- *Relative transversality up to homotopy, abstractly.* Smoothing {lean}`f` relative to a closed
+neighbourhood of {name}`C` and then perturbing through a submersive tubular retraction gives a
+smooth map with any property {lean}`T` that holds for a dense set of retracted perturbations,
+homotopic to {lean}`f` relative to {name}`C` within {lean}`D`. -/
 private theorem exists_contMDiff_homotopyRel_of_dense {T : (Q → P) → Prop} (f : C(Q, P))
     {C U : Set Q} (hC : IsClosed C) (hU : U ∈ 𝓝ˢ C) (hfU : ContMDiffOn IQ IP ∞ f U)
     {D : Set (P × P)} (hD : D ∈ 𝓝ˢ (diagonal P)) (hT₀ : IsEmpty Q → T f)
@@ -193,12 +198,13 @@ private theorem exists_contMDiff_homotopyRel_of_dense {T : (Q → P) → Prop} (
   · exact hD₁D' _ _ (hF₁ _ x)
   · exact hD₁D ⟨_, hF₂ _ x, by simpa only [HomotopyWith.apply_one] using hF₁ 1 x⟩
 
-/-- **Relative transversality homotopy theorem.** Let `f : Q → P` be a continuous map from a
+/-- *Relative transversality homotopy theorem.* Let $`f : Q \to P` be a continuous map from a
 Hausdorff σ-compact manifold without boundary over a finite-dimensional model into a compact
-Hausdorff manifold without boundary, `C ⊆ Q` closed, and `g : Z → P` a smooth topological embedding
-of a manifold without boundary. If `f` is smooth on a neighbourhood `U` of `C` and transverse to `g`
-at the points of `C`, then `f` is homotopic relative to `C` to a smooth map transverse to `g`, by a
-homotopy whose tracks stay in a given neighbourhood `D` of the diagonal. -/
+Hausdorff manifold without boundary, $`C \subseteq Q` closed, and $`g : Z \to P` a smooth
+topological embedding of a manifold without boundary. If {lean}`f` is smooth on a neighbourhood
+{lean}`U` of {name}`C` and transverse to {lean}`g` at the points of {name}`C`, then {lean}`f` is
+homotopic relative to {name}`C` to a smooth map transverse to {lean}`g`, by a homotopy whose tracks
+stay in a given neighbourhood {lean}`D` of the diagonal. -/
 theorem exists_contMDiff_homotopyRel_transverse [IQ.Boundaryless] (f : C(Q, P)) {C U : Set Q}
     (hC : IsClosed C) (hU : U ∈ 𝓝ˢ C) (hfU : ContMDiffOn IQ IP ∞ f U) (hg : ContMDiff IZ IP ∞ g)
     (hgi : IsEmbedding g)
@@ -227,11 +233,12 @@ section Strata
 
 variable {d : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **Relative transversality homotopy theorem for a manifold with boundary.** The analogue of
-`ContinuousMap.exists_contMDiff_homotopyRel_transverse` for a source `M` modelled on the half-space
-`𝓡∂ (d + 1)`: if `f` is smooth near `C` and its restrictions to the interior and to the boundary of
-`M` are transverse to `g` at the points of `C`, then `f` is homotopic relative to `C`, within `D`,
-to a smooth map whose restrictions to the interior and to the boundary are transverse to `g`. -/
+/-- *Relative transversality homotopy theorem for a manifold with boundary.* The analogue of
+{name}`ContinuousMap.exists_contMDiff_homotopyRel_transverse` for a source {lean}`M` modelled on the
+half-space $`\mathcal{R}\partial (d + 1)`: if {lean}`f` is smooth near {name}`C` and its
+restrictions to the interior and to the boundary of {lean}`M` are transverse to {lean}`g` at the
+points of {name}`C`, then {lean}`f` is homotopic relative to {name}`C`, within {lean}`D`, to a
+smooth map whose restrictions to the interior and to the boundary are transverse to {lean}`g`. -/
 theorem exists_contMDiff_homotopyRel_transverse_halfSpace
     [ChartedSpace (EuclideanHalfSpace (d + 1)) M] [IsManifold (𝓡∂ (d + 1)) ∞ M] (f : C(M, P))
     {C U : Set M} (hC : IsClosed C) (hU : U ∈ 𝓝ˢ C) (hfU : ContMDiffOn (𝓡∂ (d + 1)) IP ∞ f U)
@@ -281,11 +288,12 @@ theorem exists_contMDiff_homotopyRel_transverse_halfSpace
           (hhC x (hβC x hq)) hqz (hbd x (hβC x hq) z)
   exact ⟨f', hf', hi, hb, F, hF⟩
 
-/-- **Relative transversality homotopy theorem for a manifold with corners.** The analogue of
-`ContinuousMap.exists_contMDiff_homotopyRel_transverse` for a source `M` modelled on the quadrant
-`𝓡c d`: if `f` is smooth near `C` and its restriction to every depth stratum of `M` is transverse
-to `g` at the points of `C`, then `f` is homotopic relative to `C`, within `D`, to a smooth map
-whose restriction to every depth stratum is transverse to `g`. -/
+/-- *Relative transversality homotopy theorem for a manifold with corners.* The analogue of
+{name}`ContinuousMap.exists_contMDiff_homotopyRel_transverse` for a source {lean}`M` modelled on the
+quadrant {lean}`𝓡c d`: if {lean}`f` is smooth near {name}`C` and its restriction to every depth
+stratum of {lean}`M` is transverse to {lean}`g` at the points of {name}`C`, then {lean}`f` is
+homotopic relative to {name}`C`, within {lean}`D`, to a smooth map whose restriction to every depth
+stratum is transverse to {lean}`g`. -/
 theorem exists_contMDiff_homotopyRel_transverse_quadrant [ChartedSpace (EuclideanQuadrant d) M]
     [IsManifold (𝓡c d) ∞ M] (f : C(M, P)) {C U : Set M} (hC : IsClosed C) (hU : U ∈ 𝓝ˢ C)
     (hfU : ContMDiffOn (𝓡c d) IP ∞ f U) (hg : ContMDiff IZ IP ∞ g) (hgi : IsEmbedding g)

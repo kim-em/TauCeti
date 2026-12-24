@@ -12,6 +12,8 @@ import TauCeti.Analysis.Calculus.Deriv.Quotient
 import TauCeti.Analysis.Distribution.Constancy.Measure
 import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 
+set_option doc.verso true
+
 /-!
 # Constant volume density for a manifold potential
 
@@ -84,8 +86,8 @@ variable [I.Boundaryless] [T2Space M] [LindelofSpace M] [MeasurableSpace M] [Bor
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- If `|grad f|² = q(f)` and `Δ f = q'(f)` with `q > 0` on an open slab, and preimages of
-compact subsets of the value interval are compact, the potential pushes the slab's
+/-- If $`|\operatorname{grad} f|^2 = q(f)` and $`\Delta f = q'(f)` with $`q > 0` on an open slab,
+and preimages of compact subsets of the value interval are compact, the potential pushes the slab's
 Riemannian volume to a constant multiple of Lebesgue measure. -/
 theorem exists_restrict_map_riemannianVolume_eq_smul_volume
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f) {q : ℝ → ℝ} {a b : ℝ} (hab : a < b)

@@ -13,40 +13,53 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Gradient
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.OrthogonalComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth structure of the sphere tangent bundle and radial-normal splitting
 
-For an `(n + 1)`-dimensional real inner product space `E`, `TauCeti.sphereTangentEquiv x`
-identifies the native tangent space `TangentSpace (𝓡 n) x` at `x : sphere (0 : E) 1` isometrically
-with the orthogonal complement `(ℝ ∙ (x : E))ᗮ`, and
-`TauCeti.sphereTangentProj x : E →L[ℝ] TangentSpace (𝓡 n) x` (in `Sphere/Basic.lean`) is the
-tangential projection: it restricts to `(TauCeti.sphereTangentEquiv x).symm` on `(ℝ ∙ (x : E))ᗮ` and
-kills `x`. Building on `TauCeti.contMDiff_coe_sphereTangentEquiv` (in `Sphere/Basic.lean`),
-`TauCeti.contMDiff_sphereTangentEquiv_symm` (in `Sphere/Gradient.lean`), and
-`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalSpan` (in
-`VectorBundle/Riemannian/OrthogonalComplement.lean`), this file promotes those pointwise
-identifications to `C^k` manifold and vector-bundle equivalences at every regularity `k : ℕ∞ω`:
+For an $`(n + 1)`-dimensional real inner product space $`E`, {name}`TauCeti.sphereTangentEquiv` at
+$`x` identifies the native tangent space $`\operatorname{TangentSpace}(\mathcal{R}(n), x)` at
+$`x : \operatorname{sphere}(0 : E, 1)` isometrically with the orthogonal complement
+$`(\mathbb{R} \cdot (x : E))^{\perp}`, and the map {name}`TauCeti.sphereTangentProj` at $`x`, a
+continuous $`\mathbb{R}`-linear map from $`E` to $`\operatorname{TangentSpace}(\mathcal{R}(n), x)`
+(in {module}`TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic`) is the tangential projection: it
+restricts to the inverse of {name}`TauCeti.sphereTangentEquiv` at $`x` on
+$`(\mathbb{R} \cdot (x : E))^{\perp}` and kills $`x`. Building on
+{name}`TauCeti.contMDiff_coe_sphereTangentEquiv` (in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic`),
+{name}`TauCeti.contMDiff_sphereTangentEquiv_symm` (in
+{module}`TauCeti.Geometry.Manifold.Riemannian.Sphere.Gradient`), and
+{name}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalSpan` (in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.OrthogonalComplement`), this file
+promotes those pointwise identifications to $`C^k` manifold and vector-bundle equivalences at every
+regularity $`k \in \operatorname{WithTop}(\mathbb{N}_{\infty})`:
 
-* `TauCeti.contMDiff_sphereTangentProj`: for any `C^k` base map `f : M → sphere (0 : E) 1` and
-  `C^k` ambient map `u : M → E`, the tangential projection
-  `z ↦ ⟨f z, sphereTangentProj (f z) (u z)⟩` into `TangentBundle (𝓡 n) (sphere (0 : E) 1)` is
-  `C^k` for all `k : ℕ∞ω`.
-* `TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere` and
-  `TauCeti.sphereTangentSubbundleDiffeomorph`: the orthogonal complements `(ℝ ∙ (x : E))ᗮ` form a
-  `C^k` subbundle of `Bundle.Trivial (sphere (0 : E) 1) E`, and `sphereTangentEquiv` gives a `C^k`
-  bundle diffeomorphism onto its total space.
-* `TauCeti.sphereTangentProdRealEquiv`, `TauCeti.sphereTangentProdTrivialDiffeomorph`, and
-  `TauCeti.sphereTangentProdRealDiffeomorph`: adjoining the radial normal line `ℝ ∙ (x : E)`
-  splits the ambient trivial bundle as `TSⁿ ⊕ ε¹ ≅ εⁿ⁺¹`, with explicit inverse
-  `u ↦ (sphereTangentProj x u, ⟪x, u⟫)`.
+* {forward}`TauCeti.contMDiff_sphereTangentProj`: for any $`C^k` base map
+  $`f : M \to \operatorname{sphere}(0 : E, 1)` and $`C^k` ambient map $`u : M \to E`, the tangential
+  projection $`z \mapsto (f(z), \operatorname{sphereTangentProj}(f(z), u(z)))` into
+  $`\operatorname{TangentBundle}(\mathcal{R}(n), \operatorname{sphere}(0 : E, 1))` is $`C^k` for all
+  $`k \in \operatorname{WithTop}(\mathbb{N}_{\infty})`.
+* {forward}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere` and
+  {forward}`TauCeti.sphereTangentSubbundleDiffeomorph`: the orthogonal complements
+  $`(\mathbb{R} \cdot (x : E))^{\perp}` form a $`C^k` subbundle of
+  {forward_lean (ns := TauCeti)}`Bundle.Trivial (Metric.sphere (0 : E) 1) E`, and
+  {name}`TauCeti.sphereTangentEquiv` gives a $`C^k` bundle diffeomorphism onto its total space.
+* {forward}`TauCeti.sphereTangentProdRealEquiv`,
+  {forward}`TauCeti.sphereTangentProdTrivialDiffeomorph`, and
+  {forward}`TauCeti.sphereTangentProdRealDiffeomorph`: adjoining the radial normal line
+  $`\mathbb{R} \cdot (x : E)` splits the ambient trivial bundle as
+  $`TS^n \oplus \varepsilon^1 \cong \varepsilon^{n+1}`, with explicit inverse
+  $`u \mapsto (\operatorname{sphereTangentProj}(x, u), \langle x, u \rangle)`.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press (1974), §3 and §11.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10.
-* A. Hatcher, *Vector Bundles and K-Theory*, §1.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10.
+* A. Hatcher, _Vector Bundles and K-Theory_, §1.1.
 -/
 
 public section
@@ -63,9 +76,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Smooth tangential projection -/
 
-/-- For any `C^k` base map `f : M → sphere (0 : E) 1` and `C^k` ambient map `u : M → E`, the
-tangential projection `z ↦ ⟨f z, sphereTangentProj (f z) (u z)⟩` into
-`TangentBundle (𝓡 n) (sphere (0 : E) 1)` is `C^k` at every regularity `k : ℕ∞ω`. -/
+/-- For any $`C^k` base map {lean}`f : M → sphere (0 : E) 1` and $`C^k` ambient map $`u : M \to E`,
+the tangential projection $`z \mapsto (f(z), \operatorname{sphereTangentProj}(f(z), u(z)))` into
+{lean}`TangentBundle (𝓡 n) (sphere (0 : E) 1)` is $`C^k` at every regularity {lean}`k : ℕ∞ω`. -/
 theorem contMDiff_sphereTangentProj {E' H' M : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M]
@@ -85,10 +98,11 @@ theorem contMDiff_sphereTangentProj {E' H' M : Type*}
   exact h.congr fun z ↦ congrArg (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) (f z))
     (by simp only [sphereTangentProj_apply, Subtype.coe_eta])
 
-/-! ### The smooth subbundle `(ℝ ∙ x)ᗮ` and bundle equivalence with `TSⁿ` -/
+/-! ### The smooth subbundle $`(\mathbb{R} \cdot x)^{\perp}` and bundle equivalence with $`TS^n` -/
 
-/-- The tangent hyperplanes `(ℝ ∙ (x : E))ᗮ` admit `C^k` local subbundle frames of rank `n` inside
-the ambient trivial bundle `Bundle.Trivial (sphere (0 : E) 1) E` at every regularity `k : ℕ∞ω`. -/
+/-- The tangent hyperplanes {lean}`(ℝ ∙ (x : E))ᗮ` admit $`C^k` local subbundle frames of rank
+{lean}`n` inside the ambient trivial bundle {lean}`Bundle.Trivial (sphere (0 : E) 1) E` at every
+regularity {lean}`k : ℕ∞ω`. -/
 theorem hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere {k : ℕ∞ω} :
     HasLocalContMDiffSubbundleFrames (𝓡 n) k E (Fin n)
       (fun x : sphere (0 : E) 1 ↦
@@ -96,28 +110,29 @@ theorem hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere {k : ℕ∞ω} :
   hasLocalContMDiffSubbundleFrames_orthogonalSpan contMDiff_coe_sphere ne_zero_of_mem_unit_sphere
 
 omit [Fact (finrank ℝ E = n + 1)] in
-/-- The total space of the orthogonal-complement hyperplanes `(ℝ ∙ (x : E))ᗮ` over the unit sphere
-carries the subspace topology from `sphere (0 : E) 1 × E`. -/
+/-- The total space of the orthogonal-complement hyperplanes $`(\mathbb{R} \cdot (x : E))^{\perp}`
+over the unit sphere carries the subspace topology from {lean}`sphere (0 : E) 1 × E`. -/
 instance instTopologicalSpaceTotalSpaceOrthogonalSpanSphere (F : Type*) :
     TopologicalSpace (TotalSpace F fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ) :=
   subbundleTopology E (F' := F)
     (fun x : sphere (0 : E) 1 ↦
       ((ℝ ∙ (x : E))ᗮ : Submodule ℝ (Bundle.Trivial (sphere (0 : E) 1) E x)))
 
-/-- The orthogonal-complement hyperplanes `(ℝ ∙ (x : E))ᗮ` form a rank-`n` fibre bundle over
-`sphere (0 : E) 1` via their analytic subbundle frames. -/
+/-- The orthogonal-complement hyperplanes $`(\mathbb{R} \cdot (x : E))^{\perp}` form a
+rank-{lean}`n` fibre bundle over {lean}`sphere (0 : E) 1` via their analytic subbundle frames. -/
 instance instFiberBundleOrthogonalSpanSphere :
     FiberBundle (Fin n → ℝ) (fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ) :=
   (hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere (E := E) (n := n) (k := ω)).fiberBundle
 
-/-- The orthogonal-complement hyperplanes `(ℝ ∙ (x : E))ᗮ` form a real vector bundle over
-`sphere (0 : E) 1`. -/
+/-- The orthogonal-complement hyperplanes $`(\mathbb{R} \cdot (x : E))^{\perp}` form a real vector
+bundle over {lean}`sphere (0 : E) 1`. -/
 instance instVectorBundleOrthogonalSpanSphere :
     VectorBundle ℝ (Fin n → ℝ) (fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ) :=
   (hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere (E := E) (n := n) (k := ω)).vectorBundle
 
-/-- The orthogonal-complement subbundle `(ℝ ∙ (x : E))ᗮ` over `sphere (0 : E) 1` is an analytic
-(`C^ω`, hence `C^k` for every `k : ℕ∞ω`) vector bundle. -/
+/-- The orthogonal-complement subbundle $`(\mathbb{R} \cdot (x : E))^{\perp}` over
+{lean}`sphere (0 : E) 1` is an analytic ($`C^{\omega}`, hence $`C^k` for every
+{forward_lean (ns := TauCeti)}`k : ℕ∞ω`) vector bundle. -/
 instance instContMDiffVectorBundleOrthogonalSpanSphere :
     ContMDiffVectorBundle ω (Fin n → ℝ) (fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ) (𝓡 n) :=
   (hasLocalContMDiffSubbundleFrames_orthogonalSpanSphere
@@ -135,10 +150,11 @@ private theorem contMDiff_sphereTangentSubbundle_symm {k : ℕ∞ω} :
   exact h.congr fun q ↦ congrArg (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) q.proj)
     (by simp only [LinearIsometryEquiv.coe_toContinuousLinearEquiv, Subtype.coe_eta])
 
-/-- **Smooth isomorphism between `TSⁿ` and the orthogonal-complement subbundle `x^⊥`.**
-Differentiating the ambient inclusion identifies `TangentBundle (𝓡 n) (sphere (0 : E) 1)` with the
-total space of the subbundle `x ↦ (ℝ ∙ (x : E))ᗮ` by a `C^k` bundle diffeomorphism at every
-regularity `k : ℕ∞ω`, with inverse `(sphereTangentEquiv x).symm`. -/
+/-- *Smooth isomorphism between $`TS^n` and the orthogonal-complement subbundle $`x^{\perp}`.*
+Differentiating the ambient inclusion identifies {lean}`TangentBundle (𝓡 n) (sphere (0 : E) 1)` with
+the total space of the subbundle {lean}`fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ` by a $`C^k`
+bundle diffeomorphism at every regularity {lean}`k : ℕ∞ω`, with inverse
+{lean}`fun x : sphere (0 : E) 1 ↦ (sphereTangentEquiv (n := n) x).symm`. -/
 def sphereTangentSubbundleDiffeomorph {k : ℕ∞ω} :
     TangentBundle (𝓡 n) (sphere (0 : E) 1) ≃ₘ^k⟮(𝓡 n).tangent, (𝓡 n).prod 𝓘(ℝ, Fin n → ℝ)⟯
       TotalSpace (Fin n → ℝ) (fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ) :=
@@ -146,7 +162,7 @@ def sphereTangentSubbundleDiffeomorph {k : ℕ∞ω} :
     (fun x ↦ (sphereTangentEquiv (n := n) x).symm.toContinuousLinearEquiv)
     (contMDiff_sphereTangentSubbundle_symm (E := E) (n := n) (k := k))).symm
 
-/-- Forward formula for `TauCeti.sphereTangentSubbundleDiffeomorph`. -/
+/-- Forward formula for {name}`TauCeti.sphereTangentSubbundleDiffeomorph`. -/
 @[simp]
 theorem sphereTangentSubbundleDiffeomorph_apply {k : ℕ∞ω}
     (p : TangentBundle (𝓡 n) (sphere (0 : E) 1)) :
@@ -154,7 +170,7 @@ theorem sphereTangentSubbundleDiffeomorph_apply {k : ℕ∞ω}
   rw [sphereTangentSubbundleDiffeomorph, bundleDiffeomorph_symm_apply]
   simp
 
-/-- Inverse formula for `TauCeti.sphereTangentSubbundleDiffeomorph`. -/
+/-- Inverse formula for {name}`TauCeti.sphereTangentSubbundleDiffeomorph`. -/
 @[simp]
 theorem sphereTangentSubbundleDiffeomorph_symm_apply {k : ℕ∞ω}
     (q : TotalSpace (Fin n → ℝ) (fun x : sphere (0 : E) 1 ↦ (ℝ ∙ (x : E))ᗮ)) :
@@ -163,12 +179,13 @@ theorem sphereTangentSubbundleDiffeomorph_symm_apply {k : ℕ∞ω}
   rw [sphereTangentSubbundleDiffeomorph, Diffeomorph.symm_symm, bundleDiffeomorph_apply]
   simp
 
-/-! ### Radial-normal splitting `TSⁿ ⊕ ε¹ ≅ εⁿ⁺¹` -/
+/-! ### Radial-normal splitting $`TS^n \oplus \varepsilon^1 \cong \varepsilon^{n+1}` -/
 
-/-- **Fibrewise radial-normal linear equivalence.** At `x : sphere (0 : E) 1`, adjoining the
-radial line `ℝ ∙ (x : E)` to `TangentSpace (𝓡 n) x` via `TauCeti.sphereTangentEquiv` and
-`LinearIsometryEquiv.toSpanUnitSingleton` gives a continuous linear equivalence
-`(TangentSpace (𝓡 n) x × ℝ) ≃L[ℝ] E`, mapping `p ↦ sphereTangentEquiv x p.1 + p.2 • x`. -/
+/-- *Fibrewise radial-normal linear equivalence.* At {lean}`x : sphere (0 : E) 1`, adjoining the
+radial line $`\mathbb{R} \cdot (x : E)` to {lean}`TangentSpace (𝓡 n) x` via
+{name}`TauCeti.sphereTangentEquiv` and {name}`LinearIsometryEquiv.toSpanUnitSingleton` gives a
+continuous linear equivalence {lean}`(TangentSpace (𝓡 n) x × ℝ) ≃L[ℝ] E`, mapping
+{lean}`fun p : TangentSpace (𝓡 n) x × ℝ ↦ sphereTangentEquiv x p.1 + p.2 • (x : E)`. -/
 def sphereTangentProdRealEquiv (x : sphere (0 : E) 1) :
     (TangentSpace (𝓡 n) x × ℝ) ≃L[ℝ] E :=
   (((sphereTangentEquiv x).toLinearEquiv.prodCongr
@@ -177,7 +194,7 @@ def sphereTangentProdRealEquiv (x : sphere (0 : E) 1) :
     (Submodule.prodEquivOfIsCompl (ℝ ∙ (x : E))ᗮ (ℝ ∙ (x : E))
       (Submodule.isCompl_orthogonal (ℝ ∙ (x : E))).symm)).toContinuousLinearEquiv
 
-/-- Forward formula for `TauCeti.sphereTangentProdRealEquiv`. -/
+/-- Forward formula for {name}`TauCeti.sphereTangentProdRealEquiv`. -/
 @[simp]
 theorem sphereTangentProdRealEquiv_apply (x : sphere (0 : E) 1)
     (p : TangentSpace (𝓡 n) x × ℝ) :
@@ -185,7 +202,7 @@ theorem sphereTangentProdRealEquiv_apply (x : sphere (0 : E) 1)
   simp [sphereTangentProdRealEquiv, Submodule.coe_prodEquivOfIsCompl',
     LinearIsometryEquiv.toSpanUnitSingleton_apply]
 
-/-- Inverse formula for `TauCeti.sphereTangentProdRealEquiv`, recovering the tangential
+/-- Inverse formula for {name}`TauCeti.sphereTangentProdRealEquiv`, recovering the tangential
 projection and radial inner product. -/
 @[simp]
 theorem sphereTangentProdRealEquiv_symm_apply (x : sphere (0 : E) 1) (u : E) :
@@ -194,9 +211,10 @@ theorem sphereTangentProdRealEquiv_symm_apply (x : sphere (0 : E) 1) (u : E) :
   apply (sphereTangentProdRealEquiv (n := n) x).injective
   simp
 
-/-- **Whitney-sum form of the radial-normal splitting (`TSⁿ ⊕ ε¹ ≅ εⁿ⁺¹`).** The direct sum of the
-sphere tangent bundle with the trivial real line bundle is `C^k`-diffeomorphic over
-`sphere (0 : E) 1` to the trivial rank-`(n + 1)` bundle with fibre `E`. -/
+/-- *Whitney-sum form of the radial-normal splitting
+($`TS^n \oplus \varepsilon^1 \cong \varepsilon^{n+1}`).* The direct sum of the sphere tangent bundle
+with the trivial real line bundle is $`C^k`-diffeomorphic over {lean}`sphere (0 : E) 1` to the
+trivial rank-$`(n + 1)` bundle with fibre {lean}`E`. -/
 def sphereTangentProdTrivialDiffeomorph {k : ℕ∞ω} :
     TotalSpace (EuclideanSpace ℝ (Fin n) × ℝ)
       ((fun x : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) x) ×ᵇ
@@ -216,7 +234,7 @@ def sphereTangentProdTrivialDiffeomorph {k : ℕ∞ω} :
     exact (Bundle.Trivial.contMDiff_mk_iff.mpr ⟨Bundle.contMDiff_proj _, h⟩).congr fun p ↦
       congrArg (TotalSpace.mk' E p.proj) (sphereTangentProdRealEquiv_apply p.proj p.snd)
 
-/-- Forward formula for `TauCeti.sphereTangentProdTrivialDiffeomorph`. -/
+/-- Forward formula for {name}`TauCeti.sphereTangentProdTrivialDiffeomorph`. -/
 @[simp]
 theorem sphereTangentProdTrivialDiffeomorph_apply {k : ℕ∞ω}
     (p : TotalSpace (EuclideanSpace ℝ (Fin n) × ℝ)
@@ -226,7 +244,7 @@ theorem sphereTangentProdTrivialDiffeomorph_apply {k : ℕ∞ω}
       ⟨p.proj, (sphereTangentEquiv p.proj p.snd.1 : E) + (p.snd.2 : ℝ) • (p.proj : E)⟩ := by
   simp [sphereTangentProdTrivialDiffeomorph]
 
-/-- Inverse formula for `TauCeti.sphereTangentProdTrivialDiffeomorph`. -/
+/-- Inverse formula for {name}`TauCeti.sphereTangentProdTrivialDiffeomorph`. -/
 @[simp]
 theorem sphereTangentProdTrivialDiffeomorph_symm_apply {k : ℕ∞ω}
     (q : TotalSpace E (Bundle.Trivial (sphere (0 : E) 1) E)) :
@@ -234,10 +252,13 @@ theorem sphereTangentProdTrivialDiffeomorph_symm_apply {k : ℕ∞ω}
       ⟨q.proj, (sphereTangentProj (n := n) q.proj q.snd, inner ℝ (q.proj : E) q.snd)⟩ := by
   simp [sphereTangentProdTrivialDiffeomorph]
 
-/-- **Radial-normal splitting of the sphere tangent bundle.** Adjoining the radial normal coordinate
-`t` sends `(⟨x, v⟩, t) : TangentBundle (𝓡 n) (sphere (0 : E) 1) × ℝ` to
-`(x, sphereTangentEquiv x v + t • x) : sphere (0 : E) 1 × E`, a `C^k` diffeomorphism with inverse
-`(x, u) ↦ (⟨x, sphereTangentProj x u⟩, ⟪x, u⟫)`. -/
+/-- *Radial-normal splitting of the sphere tangent bundle.* Adjoining the radial normal coordinate
+$`t` sends
+$`((x, v), t) : \operatorname{TangentBundle}(\mathcal{R}(n), \operatorname{sphere}(0 : E, 1)) \times \mathbb{R}`
+to
+$`(x, \operatorname{sphereTangentEquiv}(x, v) + t \cdot x) : \operatorname{sphere}(0 : E, 1) \times E`,
+a $`C^k` diffeomorphism with inverse
+$`(x, u) \mapsto ((x, \operatorname{sphereTangentProj}(x, u)), \langle x, u \rangle)`. -/
 def sphereTangentProdRealDiffeomorph {k : ℕ∞ω} :
     (TangentBundle (𝓡 n) (sphere (0 : E) 1) × ℝ) ≃ₘ^k⟮(𝓡 n).tangent.prod 𝓘(ℝ, ℝ),
       (𝓡 n).prod 𝓘(ℝ, E)⟯ (sphere (0 : E) 1 × E) :=
@@ -246,7 +267,7 @@ def sphereTangentProdRealDiffeomorph {k : ℕ∞ω} :
     (sphereTangentProdTrivialDiffeomorph (E := E) (n := n) (k := k))).trans
     (Bundle.Trivial.diffeomorphProd (𝓡 n) (sphere (0 : E) 1) E k)
 
-/-- Forward formula for `TauCeti.sphereTangentProdRealDiffeomorph`. -/
+/-- Forward formula for {name}`TauCeti.sphereTangentProdRealDiffeomorph`. -/
 @[simp]
 theorem sphereTangentProdRealDiffeomorph_apply {k : ℕ∞ω}
     (p : TangentBundle (𝓡 n) (sphere (0 : E) 1) × ℝ) :
@@ -254,7 +275,7 @@ theorem sphereTangentProdRealDiffeomorph_apply {k : ℕ∞ω}
       (p.1.proj, (sphereTangentEquiv p.1.proj p.1.snd : E) + p.2 • (p.1.proj : E)) := by
   simp [sphereTangentProdRealDiffeomorph]
 
-/-- Inverse formula for `TauCeti.sphereTangentProdRealDiffeomorph`. -/
+/-- Inverse formula for {name}`TauCeti.sphereTangentProdRealDiffeomorph`. -/
 @[simp]
 theorem sphereTangentProdRealDiffeomorph_symm_apply {k : ℕ∞ω} (q : sphere (0 : E) 1 × E) :
     (sphereTangentProdRealDiffeomorph (n := n) (k := k)).symm q =

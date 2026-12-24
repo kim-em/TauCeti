@@ -10,25 +10,29 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import Mathlib.Geometry.Manifold.SmoothApprox
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.Topology.UrysohnsLemma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth approximation in `Lᵖ` on manifolds, with control of the support
+# Smooth approximation in $`L^p` on manifolds, with control of the support
 
-On a finite-dimensional real manifold `M`, Hausdorff and second countable, with a measure on its
-Borel sets that is finite on compact sets, a function in `Lᵖ`, `1 ≤ p < ∞`, that vanishes almost
-everywhere off a closed set `s` is the `Lᵖ` limit of smooth compactly supported functions whose
-topological support lies in any prescribed neighbourhood `t` of `s`
-(`MeasureTheory.MemLp.exists_contMDiff_tsupport_subset_eLpNorm_sub_le`). This is the manifold
-counterpart of `MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le` on normed
-spaces. Support control is what lets the approximants of a function supported in a chart be read
-in that chart.
+On a finite-dimensional real manifold $`M`, Hausdorff and second countable, with a measure on its
+Borel sets that is finite on compact sets, a function in $`L^p`, $`1 \le p < \infty`, that vanishes
+almost everywhere off a closed set $`s` is the $`L^p` limit of smooth compactly supported functions
+whose topological support lies in any prescribed neighbourhood $`t` of $`s`
+({forward}`MeasureTheory.MemLp.exists_contMDiff_tsupport_subset_eLpNorm_sub_le`). This is the
+manifold counterpart of
+{name (scope := "TauCeti.Analysis.Normed.Lp.SmoothApprox")}`MeasureTheory.MemLp.exist_contDiff_tsupport_subset_eLpNorm_sub_le`
+on normed spaces. Support control is what lets the approximants of a function supported in a chart
+be read in that chart.
 
 The approximation goes through continuous functions: Mathlib's
-`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le` gives a continuous compactly
-supported `h` close to `f` in `Lᵖ`; a continuous cutoff `χ` with values in `[0, 1]`, equal to `1`
-on `s` and supported in `t`, does not increase the distance to `f`; and Mathlib's
-`Continuous.exists_contMDiff_approx` approximates `χ h` uniformly by a smooth function supported
-where `χ h` is, so within a fixed compact set of finite measure.
+{name}`MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le` gives a continuous compactly
+supported $`h` close to $`f` in $`L^p`; a continuous cutoff $`\chi` with values in $`[0, 1]`, equal
+to $`1` on $`s` and supported in $`t`, does not increase the distance to $`f`; and Mathlib's
+{name}`Continuous.exists_contMDiff_approx` approximates $`\chi h` uniformly by a smooth function
+supported where $`\chi h` is, so within a fixed compact set of finite measure.
 -/
 
 public section
@@ -44,9 +48,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
   {p : ℝ≥0∞}
 
-/-- A function in `Lᵖ`, `1 ≤ p < ∞`, on a finite-dimensional Hausdorff second-countable manifold,
-vanishing almost everywhere off a closed set `s`, is the `Lᵖ` limit of smooth compactly supported
-functions with topological support in `t`, for any neighbourhood `t` of `s`. -/
+/-- A function in $`L^p`, $`1 \le p < \infty`, on a finite-dimensional Hausdorff second-countable
+manifold, vanishing almost everywhere off a closed set {lean}`s`, is the $`L^p` limit of smooth
+compactly supported functions with topological support in {lean}`t`, for any neighbourhood {lean}`t`
+of {lean}`s`. -/
 theorem exists_contMDiff_tsupport_subset_eLpNorm_sub_le (hp : p ≠ ⊤) (hp₁ : 1 ≤ p) {f : M → F}
     (hf : MemLp f p μ) {s t : Set M} (hs : IsClosed s) (ht : t ∈ 𝓝ˢ s)
     (hfs : ∀ᵐ x ∂μ, x ∉ s → f x = 0) {ε : ℝ≥0∞} (hε : ε ≠ 0) :

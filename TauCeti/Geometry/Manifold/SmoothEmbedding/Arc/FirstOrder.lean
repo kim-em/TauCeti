@@ -12,51 +12,58 @@ import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.Geometry.Manifold.TimeShear
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making a concordance standard to first order along an arc
 
-Let `F : S¹ × ℝ → Sⁿ × ℝ` be a smooth concordance between circle embeddings `K` and `K'` into the
-unit sphere `Sⁿ` of a real inner product space, with `n ≥ 3`, and let `L : S¹ → Sⁿ` be a loop with
-which `K` and `K'` agree to first order at a point `z₀`. If `F` is the straight line over `z₀`
-level by level, that is `F (z₀, t) = (L z₀, t)` for every `t`, then `F` can be replaced by a
-concordance `G` from `K` to `K'` which still satisfies `G (z₀, t) = (L z₀, t)` for every `t`, and
-agrees with the strip `L × id` to first order along that line
-(`TauCeti.SmoothEmbedding.Concordance.exists_mfderiv_eq_prodMap`). For knots in connected-sum
-position and `L` the great circle, this is the first-order normalization of a concordance along the
-arc `{-i} × ℝ`, after which the concordance can be made the standard strip near that arc.
+Let $`F : S^1 \times \mathbb{R} \to S^n \times \mathbb{R}` be a smooth concordance between circle
+embeddings $`K` and $`K'` into the unit sphere $`S^n` of a real inner product space, with
+$`n \ge 3`, and let $`L : S^1 \to S^n` be a loop with which $`K` and $`K'` agree to first order at a
+point $`z_0`. If $`F` is the straight line over $`z_0` level by level, that is
+$`F (z_0, t) = (L z_0, t)` for every $`t`, then $`F` can be replaced by a concordance $`G` from $`K`
+to $`K'` which still satisfies $`G (z_0, t) = (L z_0, t)` for every $`t`, and agrees with the strip
+$`L \times id` to first order along that line
+({forward}`TauCeti.SmoothEmbedding.Concordance.exists_mfderiv_eq_prodMap`). For knots in
+connected-sum position and $`L` the great circle, this is the first-order normalization of a
+concordance along the arc $`\{-i\} \times \mathbb{R}`, after which the concordance can be made the
+standard strip near that arc.
 
-Along the line, the derivative of `F` sends the time direction to the time direction, and the
-circle direction to a vector `(A t, b t)` of `T_v Sⁿ × ℝ`, where `v = L z₀`, while the strip sends
-it to `(W, 0)`. Three moves correct this, and none of them changes `F` near its two ends.
+Along the line, the derivative of $`F` sends the time direction to the time direction, and the
+circle direction to a vector $`(A(t), b(t))` of $`T_v S^n \times \mathbb{R}`, where $`v = L z_0`,
+while the strip sends it to $`(W, 0)`. Three moves correct this, and none of them changes $`F` near
+its two ends.
 
-* A smooth family of linear isometries `Q t` fixing `v` turns the direction of `A t` into that of
-  `W` (`TauCeti.exists_contDiff_linearIsometryEquiv_apply_eq`). Each `Q t` is a product of four
-  hyperplane reflections, through an auxiliary unit vector orthogonal to `v` which avoids the
-  antipodes of the directions of all the `A t`. Such a vector exists because the cone over a curve
-  misses a point of a space of dimension at least three; this is where `n ≥ 3` is used.
-* A smooth family of boosts toward `-v` (`TauCeti.sphereBoost`) fixes `v` and rescales the
-  tangent vectors at `v` by `‖W‖ / ‖A t‖`. Applying `Q t` and then this boost at level `t` is a
-  diffeomorphism of `Sⁿ × ℝ` preserving the levels (`TauCeti.boostRotateDiffeomorph`).
-* The time shear `(z, t) ↦ (z, t - b t * h z)` of the source (`TauCeti.timeShear`), where `h` is a
-  small function on the circle vanishing at `z₀` with velocity `1` there
-  (`TauCeti.exists_shear_circle`), cancels the time component `b t`.
+* A smooth family of linear isometries $`Q(t)` fixing $`v` turns the direction of $`A(t)` into that
+  of $`W` ({name}`TauCeti.exists_contDiff_linearIsometryEquiv_apply_eq`). Each $`Q(t)` is a product
+  of four hyperplane reflections, through an auxiliary unit vector orthogonal to $`v` which avoids
+  the antipodes of the directions of all the $`A(t)`. Such a vector exists because the cone over a
+  curve misses a point of a space of dimension at least three; this is where $`n \ge 3` is used.
+* A smooth family of boosts toward $`-v` ({name}`TauCeti.sphereBoost`) fixes $`v` and rescales the
+  tangent vectors at $`v` by $`\|W\| / \|A t\|`. Applying $`Q(t)` and then this boost at level $`t`
+  is a diffeomorphism of $`S^n \times \mathbb{R}` preserving the levels
+  ({name}`TauCeti.boostRotateDiffeomorph`).
+* The time shear $`(z, t) \mapsto (z, t - b(t) h(z))` of the source ({name}`TauCeti.timeShear`),
+  where $`h` is a small function on the circle vanishing at $`z_0` with velocity $`1` there
+  ({name}`TauCeti.exists_shear_circle`), cancels the time component $`b(t)`.
 
-The derivatives of the result and of `L × id` along the line are compared slice by slice along
-`Circle.exp` (`TauCeti.mfderiv_eq_of_deriv_comp_circleExp_eq_prod`).
+The derivatives of the result and of $`L \times id` along the line are compared slice by slice along
+{name}`Circle.exp` ({name}`TauCeti.mfderiv_eq_of_deriv_comp_circleExp_eq_prod`).
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.Concordance.exists_mfderiv_eq_prodMap`: a concordance with
-  `F (z₀, t) = (L z₀, t)` for every `t` can be made to agree with `L × id` to first order along
-  the line `{z₀} × ℝ`, keeping `G (z₀, t) = (L z₀, t)` for every `t`.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.exists_mfderiv_eq_prodMap`: a concordance with
+  $`F (z_0, t) = (L z_0, t)` for every $`t` can be made to agree with $`L \times id` to first order
+  along the line $`\{z_0\} \times \mathbb{R}`, keeping $`G (z_0, t) = (L z_0, t)` for every $`t`.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer (1976),
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer (1976),
   Chapter 8, for concordances and isotopies of embeddings.
-* J. F. P. Hudson, *Concordance, isotopy, and diffeotopy*, Ann. of Math. 91 (1970), 425–448.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Graduate Texts in Mathematics 175,
+* J. F. P. Hudson, _Concordance, isotopy, and diffeotopy_, Ann. of Math. 91 (1970), 425–448.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Graduate Texts in Mathematics 175,
   Springer (1997), Chapter 1, for the connected sum of knots.
 -/
 
@@ -85,8 +92,8 @@ namespace SmoothEmbedding.Concordance
 
 variable {K K' : SmoothEmbedding (𝓡 1) (𝓡 n) ∞ Circle (sphere (0 : E) 1)}
 
-/-- A concordance between circle embeddings into `Sⁿ`, read in the coordinates
-`(θ, t) ↦ (exp (θ i), t)` of the cylinder and in `E × ℝ`. -/
+/-- A concordance between circle embeddings into $`S^n`, read in the coordinates
+$`(\theta, t) \mapsto (\exp(\theta i), t)` of the cylinder and in $`E \times \mathbb{R}`. -/
 private def track (F : Concordance K K') (q : ℝ × ℝ) : E × ℝ :=
   (((F (Circle.exp q.1, q.2)).1 : E), (F (Circle.exp q.1, q.2)).2)
 
@@ -116,9 +123,9 @@ private theorem hasDerivAt_track_right (F : Concordance K K') (θ t : ℝ) :
     ((hasDerivAt_const t θ).prodMk (hasDerivAt_id' t))
   exact h
 
-/-- A concordance `F` which is the straight line over `exp (θ₀ i)` and whose ends `K` and `K'` have
-the same derivative there as a loop `L` makes `L` differentiable at `exp (θ₀ i)`, with the same
-velocity there as `K` and `K'`. -/
+/-- A concordance {lean}`F` which is the straight line over $`\exp(\theta_0(i))` and whose ends
+{lean}`K` and {lean}`K'` have the same derivative there as a loop {lean}`L` makes {lean}`L`
+differentiable at $`\exp(\theta_0(i))`, with the same velocity there as {lean}`K` and {lean}`K'`. -/
 private theorem mdifferentiableAt_and_deriv_eq_of_collars (F : Concordance K K')
     {L : Circle → sphere (0 : E) 1} {θ₀ εl εr : ℝ}
     (hK : mfderiv (𝓡 1) (𝓡 n) K (Circle.exp θ₀) = mfderiv (𝓡 1) (𝓡 n) L (Circle.exp θ₀))
@@ -146,8 +153,8 @@ private theorem mdifferentiableAt_and_deriv_eq_of_collars (F : Concordance K K')
     deriv_coe_comp_circleExp_eq_of_mfderiv_eq
     (K'.contMDiff.mdifferentiableAt (by simp)) hLd hK'L hK'⟩
 
-/-- The circle velocity of the track at time `t` is the pair of velocities of the two components
-of its slice. -/
+/-- The circle velocity of the track at time {lean}`t` is the pair of velocities of the two
+components of its slice. -/
 private theorem fderiv_track_left_apply (F : Concordance K K') (θ t : ℝ) :
     fderiv ℝ (track F) (θ, t) (1, 0) = (deriv (fun θ' => ((F (Circle.exp θ', t)).1 : E)) θ,
       deriv (fun θ' => (F (Circle.exp θ', t)).2) θ) :=
@@ -157,8 +164,8 @@ private theorem fderiv_track_left_apply (F : Concordance K K') (θ t : ℝ) :
     ((ContinuousLinearMap.snd ℝ E ℝ).hasFDerivAt.comp_hasDerivAt θ
       (hasDerivAt_track_left F θ t)).deriv.symm
 
-/-- Where the slice of `F` at time `t` is the slice of an embedding `g`, the circle velocity of
-the track is the velocity of `g`, with no time component. -/
+/-- Where the slice of {lean}`F` at time {lean}`t` is the slice of an embedding {lean}`g`, the
+circle velocity of the track is the velocity of {lean}`g`, with no time component. -/
 private theorem fderiv_track_left_eq_of_slice (F : Concordance K K') {g : Circle → sphere (0 : E) 1}
     {θ₀ t : ℝ} (hg : ∀ x, F (x, t) = (g x, t)) :
     fderiv ℝ (track F) (θ₀, t) (1, 0) = (deriv (fun θ => (g (Circle.exp θ) : E)) θ₀, 0) := by
@@ -171,13 +178,14 @@ private theorem contDiff_fderiv_track_left (F : Concordance K K') (θ₀ : ℝ) 
   ((contDiff_infty_iff_fderiv.1 (contDiff_track F)).2.comp
     (contDiff_const.prodMk contDiff_id)).clm_apply contDiff_const
 
-/-- If `F` is the straight line over `exp (θ₀ i)`, its track runs along the line `s ↦ (v, s)`. -/
+/-- If {lean}`F` is the straight line over $`\exp(\theta_0(i))`, its track runs along the line
+$`s \mapsto (v, s)`. -/
 private theorem track_line (F : Concordance K K') {L : Circle → sphere (0 : E) 1} {θ₀ : ℝ}
     (h₀ : ∀ t, F (Circle.exp θ₀, t) = (L (Circle.exp θ₀), t)) (s : ℝ) :
     track F (θ₀, s) = ((L (Circle.exp θ₀) : E), s) := by
   simp only [track, h₀ s]
 
-/-- Along the straight line over `exp (θ₀ i)`, the derivative of the track sends the time
+/-- Along the straight line over $`\exp(\theta_0(i))`, the derivative of the track sends the time
 direction to itself. -/
 private theorem fderiv_track_right_line (F : Concordance K K') {L : Circle → sphere (0 : E) 1}
     {θ₀ : ℝ} (h₀ : ∀ t, F (Circle.exp θ₀, t) = (L (Circle.exp θ₀), t)) (t : ℝ) :
@@ -188,7 +196,7 @@ private theorem fderiv_track_right_line (F : Concordance K K') {L : Circle → s
   rw [hfun]
   exact (hasDerivAt_const t _).prodMk (hasDerivAt_id' t)
 
-/-- The circle velocity of the straight line over `exp (θ₀ i)`, at any time, is nonzero. -/
+/-- The circle velocity of the straight line over $`\exp(\theta_0(i))`, at any time, is nonzero. -/
 private theorem fderiv_track_left_fst_ne_zero (F : Concordance K K')
     {L : Circle → sphere (0 : E) 1} {θ₀ : ℝ}
     (h₀ : ∀ t, F (Circle.exp θ₀, t) = (L (Circle.exp θ₀), t)) (t : ℝ) :
@@ -197,7 +205,8 @@ private theorem fderiv_track_left_fst_ne_zero (F : Concordance K K')
   exact deriv_coe_fst_comp_circleExp_ne_zero
     ((F.toSmoothEmbedding.isImmersion.isDiffImmersionAt (by simp) _).mfderiv_injective) h₀
 
-/-- The circle velocity of the straight line over `exp (θ₀ i)` is orthogonal to the point `v`. -/
+/-- The circle velocity of the straight line over $`\exp(\theta_0(i))` is orthogonal to the point
+$`v`. -/
 private theorem inner_fderiv_track_left_fst (F : Concordance K K')
     {L : Circle → sphere (0 : E) 1} {θ₀ : ℝ}
     (h₀ : ∀ t, F (Circle.exp θ₀, t) = (L (Circle.exp θ₀), t)) (t : ℝ) :
@@ -207,9 +216,9 @@ private theorem inner_fderiv_track_left_fst (F : Concordance K K')
   rw [fderiv_track_left_apply, real_inner_comm]
   exact h
 
-/-- Along the line `{exp (θ₀ i)} × ℝ`, the track of `F` sheared in time by `β` with `β t` minus the
-time component of the circle velocity of the track has the circle velocity of the track, with
-its time component removed. -/
+/-- Along the line $`\{\exp(\theta_0 i)\} \times \mathbb{R}`, the track of {lean}`F` sheared in time
+by {lean}`β` with {lean}`β t` minus the time component of the circle velocity of the track has the
+circle velocity of the track, with its time component removed. -/
 private theorem hasDerivAt_track_timeShear (F : Concordance K K') {θ₀ t : ℝ} (β : ℝ → ℝ)
     {h : Circle → ℝ} (hh0 : h (Circle.exp θ₀) = 0)
     (hhd : HasDerivAt (fun θ => h (Circle.exp θ)) 1 θ₀)
@@ -247,9 +256,10 @@ private theorem isSmoothEmbedding_comp_timeShear (F : Concordance K K') {β : �
   exact isDiffImmersionAt_iff.1 ((F.toSmoothEmbedding.isImmersion.isDiffImmersionAt
     (by simp) _).comp (hφimm.isDiffImmersionAt (by simp) p))
 
-/-- Applying a level-preserving diffeomorphism `Ψ` of `Sⁿ × ℝ` after a concordance `F` composed
-with a time shear gives a concordance from `K` to `K'`, provided `Ψ` and the shear are trivial on
-the collars of `F`, and the shear moves times by less than the collars. -/
+/-- Applying a level-preserving diffeomorphism {lean}`Ψ` of $`S^n \times \mathbb{R}` after a
+concordance {lean}`F` composed with a time shear gives a concordance from {lean}`K` to {lean}`K'`,
+provided {lean}`Ψ` and the shear are trivial on the collars of {lean}`F`, and the shear moves times
+by less than the collars. -/
 private theorem exists_apply_eq_diffeomorph_comp_timeShear (F : Concordance K K')
     (Ψ : (sphere (0 : E) 1 × ℝ) ≃ₘ^∞⟮(𝓡 n).prod 𝓘(ℝ), (𝓡 n).prod 𝓘(ℝ)⟯ (sphere (0 : E) 1 × ℝ))
     (hΨ : ∀ p, (Ψ p).2 = p.2) {β : ℝ → ℝ} {h : Circle → ℝ} (hβ : ContDiff ℝ ∞ β)
@@ -288,12 +298,13 @@ private theorem exists_apply_eq_diffeomorph_comp_timeShear (F : Concordance K K'
         constructor <;> linarith [min_le_left εl εr, min_le_right εl εr, hI.1, hI.2]
   exact ⟨⟨G₀, hcol⟩, hG₀⟩
 
-/-- **Making a concordance standard to first order along an arc.** Let `F` be a concordance
-between smooth circle embeddings `K` and `K'` into the unit sphere `Sⁿ`, `n ≥ 3`, which is the
-straight line over `z₀` level by level, `F (z₀, t) = (L z₀, t)` for every `t`, where `K` and `K'`
-have the same derivative at `z₀` as the loop `L`. Then some concordance `G` from `K` to `K'` also
-satisfies `G (z₀, t) = (L z₀, t)` for every `t`, and has the same derivative as the strip `L × id`
-at every point `(z₀, t)`. -/
+/-- *Making a concordance standard to first order along an arc.* Let {lean}`F` be a concordance
+between smooth circle embeddings {lean}`K` and {lean}`K'` into the unit sphere $`S^n`, $`n \ge 3`,
+which is the straight line over {lean}`z₀` level by level, $`F (z_0, t) = (L z_0, t)` for every
+$`t`, where {lean}`K` and {lean}`K'` have the same derivative at {lean}`z₀` as the loop {lean}`L`.
+Then some concordance $`G` from {lean}`K` to {lean}`K'` also satisfies $`G (z_0, t) = (L z_0, t)`
+for every $`t`, and has the same derivative as the strip $`L \times id` at every point $`(z_0, t)`.
+-/
 theorem exists_mfderiv_eq_prodMap (hn : 3 ≤ n) (F : Concordance K K')
     {L : Circle → sphere (0 : E) 1} {z₀ : Circle}
     (hK : mfderiv (𝓡 1) (𝓡 n) K z₀ = mfderiv (𝓡 1) (𝓡 n) L z₀)

@@ -18,78 +18,90 @@ import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.Locality
 import TauCeti.Topology.ContinuousOn.NhdsWithin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak pseudoholomorphic maps from a Riemann surface
 
-Let `X` be a Riemann surface without boundary, given as a charted space modelled on `ℂ` with
-holomorphic coordinate changes, with its almost complex structure
-`j = TauCeti.SmoothAlmostComplexStructure.ofComplexManifold ℂ X`. Let `M` be a manifold modelled
-on a boundaryless model `I` with model vector space `E`, `J` a domain-dependent almost complex
-structure on `M` of class `C^ℓ` and `ν` an inhomogeneous term for `(j, J)`. A map `u : X → M` is
-*weakly pseudoholomorphic* on `s ⊆ X` for `(J, ν)` and an exponent `p`
-(`TauCeti.IsWeakPseudoholomorphicOn J ν p u s`) when it lies in the local Sobolev class
-`W^{1,p}_loc` on `s` and the equation `du + J(z, u) ∘ du ∘ j = 2ν(z, u)` holds almost everywhere
-in every pair of charts. In a holomorphic chart `φ` of `X` and a chart `ψ` of `M`, read in `E` as
-`ψ̂ = ψ.extendTrans I (Homeomorph.refl E)` (whose coordinates are `ψ.extend I`), the equation is
-read on the coordinate vector `∂ₛ` as the planar weak equation `TauCeti.IsWeakCauchyRiemannOn`
-for `ψ̂ ∘ u ∘ φ⁻¹`, with the structure `J_φψ(z, v) = dψ̂ ∘ J(φ⁻¹ z, ψ̂⁻¹ v) ∘ dψ̂⁻¹`
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField`) and the term
-`η_φψ(z, v) = 2 dψ̂ (ν(φ⁻¹ z, ψ̂⁻¹ v)(dφ⁻¹ 1))` (`TauCeti.InhomogeneousTerm.chartTerm`). Testing
-on `∂ₛ` alone suffices: the value of the equation on `∂ₜ = j ∂ₛ` is `-J(z, u)` applied to its
-value on `∂ₛ`, since `ν` is complex antilinear. Allowing any boundaryless model on `M` covers
-product targets such as `X × M`, on which graphs of solutions live.
+Let $`X` be a Riemann surface without boundary, given as a charted space modelled on $`\mathbb{C}`
+with holomorphic coordinate changes, with its almost complex structure $`j` =
+{name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` applied to $`\mathbb{C}` and $`X`.
+Let $`M` be a manifold modelled on a boundaryless model $`I` with model vector space $`E`, $`J` a
+domain-dependent almost complex structure on $`M` of class $`C^{\mathcal{l}}` and $`\nu` an
+inhomogeneous term for $`(j, J)`. A map $`u : X \to M` is _weakly pseudoholomorphic_ on
+$`s \subseteq X` for $`(J, \nu)` and an exponent $`p` ({name}`TauCeti.IsWeakPseudoholomorphicOn`
+applied to J ν p u s) when it lies in the local Sobolev class $`W^{1,p}_{\mathrm{loc}}` on $`s` and
+the equation $`du + J(z, u) \circ du \circ j = 2\nu(z, u)` holds almost everywhere in every pair of
+charts. In a holomorphic chart $`\varphi` of $`X` and a chart $`\psi` of $`M`, read in $`E` as
+$`\hat{\psi} = \operatorname{extendTrans}(\psi, I, \operatorname{refl}(E))` (that is,
+{name}`OpenPartialHomeomorph.extendTrans` of $`\psi` with {name}`Homeomorph.refl` of $`E`) (whose
+coordinates are $`\operatorname{extend}(\psi, I)`), the equation is read on the coordinate vector
+$`\partial_s` as the planar weak equation {name}`TauCeti.IsWeakCauchyRiemannOn` for
+$`\hat{\psi} \circ u \circ \varphi^{-1}`, with the structure
+$`J_{\varphi\psi}(z, v) = d\hat{\psi} \circ J(\varphi^{-1} z, \hat{\psi}^{-1} v) \circ d\hat{\psi}^{-1}`
+({name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField`) and the term
+$`\eta_{\varphi\psi}(z, v) = 2\, d\hat{\psi}(\nu(\varphi^{-1} z, \hat{\psi}^{-1} v)(d\varphi^{-1}(1)))`
+({name}`TauCeti.InhomogeneousTerm.chartTerm`). Testing on $`\partial_s` alone suffices: the value of
+the equation on $`\partial_t = j \partial_s` is $`-J(z, u)` applied to its value on $`\partial_s`,
+since $`\nu` is complex antilinear. Allowing any boundaryless model on $`M` covers product targets
+such as $`X \times M`, on which graphs of solutions live.
 
 ## Main results
 
-* `TauCeti.IsWeakPseudoholomorphicOn`, `TauCeti.IsWeakPseudoholomorphic`: the predicate on a set
-  and on the whole surface, with their unfolding, reading-off and monotonicity lemmas and
-  `TauCeti.isWeakPseudoholomorphicOn_univ`.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn`,
-  `TauCeti.isWeakPseudoholomorphic_iff_continuous_isWeakCauchyRiemannOn`: continuity together with
-  the coordinate equations already gives the Sobolev class.
-* `TauCeti.isWeakPseudoholomorphicOn_ofLE`, `TauCeti.isWeakPseudoholomorphic_ofLE`: the predicate
-  does not change when `J` and `ν` are regarded as being of lower regularity, nor when `J` is
-  replaced by an equal structure (`TauCeti.isWeakPseudoholomorphicOn_ofEq`); the homogeneous case
-  is `TauCeti.isWeakPseudoholomorphicOn_zero_ofLE`.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_locally`, `TauCeti.isWeakPseudoholomorphic_iff_locally`,
-  `TauCeti.isWeakPseudoholomorphicOn_iSup_iff`: it is a sheaf condition on `X`.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn`,
-  `TauCeti.isWeakPseudoholomorphic_iff_isPseudoholomorphic`: **Comparison.** For `ν = 0`, `J`
-  independent of the domain point and smooth, and `u` of class `C¹` on an open set, the predicate
-  is Tau Ceti's `IsPseudoholomorphicOn` for `j` and `J`. In particular holomorphic maps into a
-  complex manifold solve the equation for its structure
-  (`MDifferentiableOn.isWeakPseudoholomorphicOn`, `MDifferentiable.isWeakPseudoholomorphic`),
-  and so does the identity of `X` (`TauCeti.isWeakPseudoholomorphicOn_id`,
-  `TauCeti.isWeakPseudoholomorphic_id`).
-* `TauCeti.isWeakPseudoholomorphicOn_const`, `TauCeti.isWeakPseudoholomorphic_const`: constant
-  maps solve the homogeneous equation for every `J`.
-* `Diffeomorph.isWeakPseudoholomorphicOn_comp_biholomorph_iff`,
-  `Diffeomorph.isWeakPseudoholomorphic_comp_biholomorph_iff`: **Invariance under biholomorphisms.**
-  For a biholomorphism `Φ : X' → X`, the map `u ∘ Φ` solves the equation for `J` read at `Φ x`
-  and `ν` composed with `dΦ` exactly when `u` solves it for `(J, ν)`.
-* Check on `X = M = ℂ`: conjugation does not solve the equation for the structure `i`
-  (`TauCeti.not_isWeakPseudoholomorphicOn_conj`).
-* Check on `X = ℂ`, for any `M`: a constant map with value `u₀` solves the inhomogeneous equation
-  on an open set exactly when `ν(z, u₀)` vanishes on `∂ₛ` for almost every `z`
-  (`TauCeti.isWeakPseudoholomorphicOn_const_iff_complex`).
+* {forward}`TauCeti.IsWeakPseudoholomorphicOn`, {forward}`TauCeti.IsWeakPseudoholomorphic`: the
+  predicate on a set and on the whole surface, with their unfolding, reading-off and monotonicity
+  lemmas and {forward}`TauCeti.isWeakPseudoholomorphicOn_univ`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_iff_continuous_isWeakCauchyRiemannOn`: continuity
+  together with the coordinate equations already gives the Sobolev class.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_ofLE`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_ofLE`: the predicate does not change when $`J` and
+  $`\nu` are regarded as being of lower regularity, nor when $`J` is replaced by an equal structure
+  ({forward}`TauCeti.isWeakPseudoholomorphicOn_ofEq`); the homogeneous case is
+  {forward}`TauCeti.isWeakPseudoholomorphicOn_zero_ofLE`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_locally`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_iff_locally`,
+  {forward}`TauCeti.isWeakPseudoholomorphicOn_iSup_iff`: it is a sheaf condition on $`X`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_iff_isPseudoholomorphic`: *Comparison.* For $`\nu = 0`,
+  $`J` independent of the domain point and smooth, and $`u` of class $`C^1` on an open set, the
+  predicate is Tau Ceti's {name}`TauCeti.IsPseudoholomorphicOn` for $`j` and $`J`. In particular
+  holomorphic maps into a complex manifold solve the equation for its structure
+  ({forward}`MDifferentiableOn.isWeakPseudoholomorphicOn`,
+  {forward}`MDifferentiable.isWeakPseudoholomorphic`), and so does the identity of $`X`
+  ({forward}`TauCeti.isWeakPseudoholomorphicOn_id`, {forward}`TauCeti.isWeakPseudoholomorphic_id`).
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_const`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_const`: constant maps solve the homogeneous equation for
+  every $`J`.
+* {forward}`Diffeomorph.isWeakPseudoholomorphicOn_comp_biholomorph_iff`,
+  {forward}`Diffeomorph.isWeakPseudoholomorphic_comp_biholomorph_iff`: *Invariance under
+  biholomorphisms.* For a biholomorphism $`\Phi : X' \to X`, the map $`u \circ \Phi` solves the
+  equation for $`J` read at $`\Phi x` and $`\nu` composed with $`d\Phi` exactly when $`u` solves it
+  for $`(J, \nu)`.
+* Check on $`X = M = \mathbb{C}`: conjugation does not solve the equation for the structure $`i`
+  ({forward}`TauCeti.not_isWeakPseudoholomorphicOn_conj`).
+* Check on $`X = \mathbb{C}`, for any $`M`: a constant map with value $`u_0` solves the
+  inhomogeneous equation on an open set exactly when $`\nu(z, u_0)` vanishes on $`\partial_s` for
+  almost every $`z` ({forward}`TauCeti.isWeakPseudoholomorphicOn_const_iff_complex`).
 
 ## Implementation notes
 
-As for `TauCeti.MemWkpLocMapOn`, the charts tested are those of the maximal atlases, so the
-predicate does not depend on chosen atlases, and it is intended for open sets `s`. The class is
-meant for `p > 2`, where Sobolev maps are continuous; the definition is stated for every `p`.
-No dimension hypothesis on `E` is needed; the theorems assume it complete, as weak derivatives
-require.
-That the equation in one atlas of each implies it in all charts is
-`TauCeti.isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas`, in
-`TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas`. Invariance under diffeomorphisms of
-`M` is proved in `TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.TargetDiffeomorph`.
-Boundary conditions are not treated here.
+As for {name}`TauCeti.MemWkpLocMapOn`, the charts tested are those of the maximal atlases, so the
+predicate does not depend on chosen atlases, and it is intended for open sets $`s`. The class is
+meant for $`p > 2`, where Sobolev maps are continuous; the definition is stated for every $`p`. No
+dimension hypothesis on $`E` is needed; the theorems assume it complete, as weak derivatives
+require. That the equation in one atlas of each implies it in all charts is
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas")}`TauCeti.isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas`,
+in {module -checked}`TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Atlas`. Invariance under
+diffeomorphisms of $`M` is proved in
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.TargetDiffeomorph`. Boundary
+conditions are not treated here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.1, 3.1 and Appendix B.4.
 -/
 
@@ -111,16 +123,20 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   {J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ}
 
 variable (J) in
-/-- **Weak pseudoholomorphic maps.** For a domain-dependent almost complex structure `J` on `M`,
-an inhomogeneous term `ν` for `J` and the structure `j` of the Riemann surface `X`, and an exponent
-`p`, a map `u : X → M` is weakly pseudoholomorphic on `s` when it is in `W^{1,p}_loc` on `s` and,
-for every holomorphic chart `φ` of `X` and every smooth chart `ψ` of `M`, read in the model vector
-space as `ψ̂ = ψ.extendTrans I (Homeomorph.refl E)`, the coordinate expression `ψ̂ ∘ u ∘ φ⁻¹` is
-a weak solution of `∂ₛw + J_φψ(z, w) ∂ₜw = η_φψ(z, w)` on the part of the target of `φ` over `s`
-where `u` maps into the source of `ψ`. Here `J_φψ` is
-`ContMDiffAlmostComplexStructureFamily.chartField` and `η_φψ` is `InhomogeneousTerm.chartTerm`
-for `φ` and `ψ̂`: the equation `du + J(z, u) ∘ du ∘ j = 2ν(z, u)` evaluated on `∂ₛ`. The
-definition is intended for open `s` and `p > 2`. -/
+/-- *Weak pseudoholomorphic maps.* For a domain-dependent almost complex structure {lean}`J` on
+{lean}`M`, an inhomogeneous term {lean}`ν` for {lean}`J` and the structure $`j` of the Riemann
+surface {lean}`X`, and an exponent {lean}`p`, a map $`u : X \to M` is weakly pseudoholomorphic on
+{lean}`s` when it is in $`W^{1,p}_{\mathrm{loc}}` on {lean}`s` and, for every holomorphic chart
+$`\varphi` of {lean}`X` and every smooth chart $`\psi` of {lean}`M`, read in the model vector space
+as $`\hat{\psi} = \operatorname{extendTrans}(\psi, I, \operatorname{refl}(E))` (that is,
+{name}`OpenPartialHomeomorph.extendTrans` of $`\psi` with {name}`Homeomorph.refl` of $`E`), the
+coordinate expression $`\hat{\psi} \circ u \circ \varphi^{-1}` is a weak solution of
+$`\partial_s w + J_{\varphi\psi}(z, w) \partial_t w = \eta_{\varphi\psi}(z, w)` on the part of the
+target of $`\varphi` over {lean}`s` where {lean}`u` maps into the source of $`\psi`. Here
+$`J_{\varphi}\psi` is {name}`ContMDiffAlmostComplexStructureFamily.chartField` and
+$`\eta_{\varphi}\psi` is {name}`InhomogeneousTerm.chartTerm` for $`\varphi` and $`\hat{\psi}`: the
+equation $`du + J(z, u) \circ du \circ j = 2\nu(z, u)` evaluated on $`\partial_s`. The definition is
+intended for open {lean}`s` and $`p > 2`. -/
 def IsWeakPseudoholomorphicOn
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ) J)
     (p : ENNReal) (u : X → M) (s : Set X) : Prop :=
@@ -132,12 +148,15 @@ def IsWeakPseudoholomorphicOn
         (ψ.extendTrans I (Homeomorph.refl E) ∘ u ∘ φ.symm)
 
 variable (J) in
-/-- **Weak pseudoholomorphic maps on the whole surface.** A map `u : X → M` is weakly
-pseudoholomorphic for `J`, `ν` and `p` when it is in `W^{1,p}_loc` and, for every holomorphic
-chart `φ` of `X` and every smooth chart `ψ` of `M` read in the model vector space as
-`ψ̂ = ψ.extendTrans I (Homeomorph.refl E)`, the coordinate expression `ψ̂ ∘ u ∘ φ⁻¹` is a weak
-solution of the coordinate equation `∂ₛw + J_φψ(z, w) ∂ₜw = η_φψ(z, w)` on the part of the
-target of `φ` where `u` maps into the source of `ψ`. -/
+/-- *Weak pseudoholomorphic maps on the whole surface.* A map $`u : X \to M` is weakly
+pseudoholomorphic for {lean}`J`, {lean}`ν` and {lean}`p` when it is in $`W^{1,p}_{\mathrm{loc}}`
+and, for every holomorphic chart $`\varphi` of {lean}`X` and every smooth chart $`\psi` of {lean}`M`
+read in the model vector space as
+$`\hat{\psi} = \operatorname{extendTrans}(\psi, I, \operatorname{refl}(E))` (that is,
+{name}`OpenPartialHomeomorph.extendTrans` of $`\psi` with {name}`Homeomorph.refl` of $`E`), the
+coordinate expression $`\hat{\psi} \circ u \circ \varphi^{-1}` is a weak solution of the coordinate
+equation $`\partial_s w + J_{\varphi\psi}(z, w) \partial_t w = \eta_{\varphi\psi}(z, w)` on the part
+of the target of $`\varphi` where {lean}`u` maps into the source of $`\psi`. -/
 def IsWeakPseudoholomorphic
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ) J)
     (p : ENNReal) (u : X → M) : Prop :=
@@ -181,17 +200,17 @@ theorem isWeakPseudoholomorphicOn_univ :
 
 namespace IsWeakPseudoholomorphicOn
 
-/-- A weak pseudoholomorphic map on `s` is a local Sobolev map on `s`. -/
+/-- A weak pseudoholomorphic map on {lean}`s` is a local Sobolev map on {lean}`s`. -/
 theorem memWkpLocMapOn (h : IsWeakPseudoholomorphicOn J ν p u s) : MemWkpLocMapOn I p 1 u s :=
   h.1
 
-/-- A weak pseudoholomorphic map on `s` is continuous on `s`. -/
+/-- A weak pseudoholomorphic map on {lean}`s` is continuous on {lean}`s`. -/
 theorem continuousOn (h : IsWeakPseudoholomorphicOn J ν p u s) : ContinuousOn u s :=
   h.1.continuousOn
 
-/-- **Reading off the coordinate equation.** In a holomorphic chart `φ` and a smooth chart `ψ`,
-a weak pseudoholomorphic map solves the planar weak equation with the structure and term read in
-the charts. -/
+/-- *Reading off the coordinate equation.* In a holomorphic chart {lean}`φ` and a smooth chart
+{lean}`ψ`, a weak pseudoholomorphic map solves the planar weak equation with the structure and term
+read in the charts. -/
 theorem isWeakCauchyRiemannOn_chart (h : IsWeakPseudoholomorphicOn J ν p u s)
     {φ : OpenPartialHomeomorph X ℂ} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     {ψ : OpenPartialHomeomorph M H} (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
@@ -229,9 +248,9 @@ theorem isWeakPseudoholomorphicOn (h : IsWeakPseudoholomorphic J ν p u) :
     IsWeakPseudoholomorphicOn J ν p u s :=
   (isWeakPseudoholomorphicOn_univ.2 h).mono (subset_univ s)
 
-/-- **Reading off the coordinate equation.** In a holomorphic chart `φ` and a smooth chart `ψ`,
-a weak pseudoholomorphic map solves the planar weak equation with the structure and term read in
-the charts. -/
+/-- *Reading off the coordinate equation.* In a holomorphic chart {lean}`φ` and a smooth chart
+{lean}`ψ`, a weak pseudoholomorphic map solves the planar weak equation with the structure and term
+read in the charts. -/
 theorem isWeakCauchyRiemannOn_chart (h : IsWeakPseudoholomorphic J ν p u)
     {φ : OpenPartialHomeomorph X ℂ} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     {ψ : OpenPartialHomeomorph M H} (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
@@ -248,9 +267,9 @@ theorem mono_exponent (h : IsWeakPseudoholomorphic J ν p u) (hqp : q ≤ p) :
 
 end IsWeakPseudoholomorphic
 
-/-- **Continuity suffices for the Sobolev class.** A map is weakly pseudoholomorphic on `s`
-exactly when it is continuous on `s` and solves the coordinate equation in every pair of charts:
-each coordinate solution is already in `W^{1,p}_loc`. -/
+/-- *Continuity suffices for the Sobolev class.* A map is weakly pseudoholomorphic on {lean}`s`
+exactly when it is continuous on {lean}`s` and solves the coordinate equation in every pair of
+charts: each coordinate solution is already in $`W^{1,p}_{\mathrm{loc}}`. -/
 theorem isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn :
     IsWeakPseudoholomorphicOn J ν p u s ↔ ContinuousOn u s ∧
       ∀ φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
@@ -263,7 +282,7 @@ theorem isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn :
   rw [← ψ.coe_extendTrans_refl I]
   exact (h.2 φ hφ ψ hψ).memWkpLoc_one
 
-/-- **Continuity suffices for the Sobolev class.** A map is weakly pseudoholomorphic exactly when
+/-- *Continuity suffices for the Sobolev class.* A map is weakly pseudoholomorphic exactly when
 it is continuous and solves the coordinate equation in every pair of charts. -/
 theorem isWeakPseudoholomorphic_iff_continuous_isWeakCauchyRiemannOn :
     IsWeakPseudoholomorphic J ν p u ↔ Continuous u ∧
@@ -276,8 +295,8 @@ theorem isWeakPseudoholomorphic_iff_continuous_isWeakCauchyRiemannOn :
     isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn, continuousOn_univ,
     univ_inter]
 
-/-- Replacing `J` by an equal structure `J'`, and `ν` accordingly, does not change which maps are
-weakly pseudoholomorphic on `s`. -/
+/-- Replacing {lean}`J` by an equal structure {lean}`J'`, and {lean}`ν` accordingly, does not change
+which maps are weakly pseudoholomorphic on {lean}`s`. -/
 @[simp]
 theorem isWeakPseudoholomorphicOn_ofEq
     {J' : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ} (hj) (hJ : J = J') :
@@ -285,17 +304,18 @@ theorem isWeakPseudoholomorphicOn_ofEq
   subst hJ
   simp only [isWeakPseudoholomorphicOn_iff, InhomogeneousTerm.chartTerm_ofEq]
 
-/-- Replacing `J` by an equal structure `J'`, and `ν` accordingly, does not change which maps are
-weakly pseudoholomorphic. -/
+/-- Replacing {lean}`J` by an equal structure {lean}`J'`, and {lean}`ν` accordingly, does not change
+which maps are weakly pseudoholomorphic. -/
 @[simp]
 theorem isWeakPseudoholomorphic_ofEq
     {J' : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ} (hj) (hJ : J = J') :
     IsWeakPseudoholomorphic J' (ν.ofEq hj hJ) p u ↔ IsWeakPseudoholomorphic J ν p u := by
   simp only [← isWeakPseudoholomorphicOn_univ, isWeakPseudoholomorphicOn_ofEq]
 
-/-- **Regularity downgrade.** Regarding a `C^ℓ` structure `J` and an inhomogeneous term `ν` for
-it as `C^m`, for `m ≤ ℓ`, does not change which maps are weakly pseudoholomorphic on `s`. The
-downgraded structure may be given as any `J'` equal to `J.ofLE hmℓ`. -/
+/-- *Regularity downgrade.* Regarding a $`C^{\mathcal{l}}` structure {lean}`J` and an inhomogeneous
+term {lean}`ν` for it as $`C^m`, for $`m \le \mathcal{l}`, does not change which maps are weakly
+pseudoholomorphic on {lean}`s`. The downgraded structure may be given as any {lean}`J'` equal to
+{lean}`J.ofLE hmℓ`. -/
 @[simp]
 theorem isWeakPseudoholomorphicOn_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ)
     {J' : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X m} (hj) (hJ : J.ofLE hmℓ = J') :
@@ -305,9 +325,10 @@ theorem isWeakPseudoholomorphicOn_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ)
   simp only [isWeakPseudoholomorphicOn_iff, ContMDiffAlmostComplexStructureFamily.chartField_ofLE,
     InhomogeneousTerm.chartTerm_ofEq, InhomogeneousTerm.chartTerm_ofLE]
 
-/-- **Regularity downgrade.** Regarding a `C^ℓ` structure `J` and an inhomogeneous term `ν` for
-it as `C^m`, for `m ≤ ℓ`, does not change which maps are weakly pseudoholomorphic. The
-downgraded structure may be given as any `J'` equal to `J.ofLE hmℓ`. -/
+/-- *Regularity downgrade.* Regarding a $`C^{\mathcal{l}}` structure {lean}`J` and an inhomogeneous
+term {lean}`ν` for it as $`C^m`, for $`m \le \mathcal{l}`, does not change which maps are weakly
+pseudoholomorphic. The downgraded structure may be given as any {lean}`J'` equal to
+{lean}`J.ofLE hmℓ`. -/
 @[simp]
 theorem isWeakPseudoholomorphic_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ)
     {J' : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X m} (hj) (hJ : J.ofLE hmℓ = J') :
@@ -315,8 +336,9 @@ theorem isWeakPseudoholomorphic_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ)
       IsWeakPseudoholomorphic J ν p u := by
   simp only [← isWeakPseudoholomorphicOn_univ, isWeakPseudoholomorphicOn_ofLE]
 
-/-- **Regularity downgrade, homogeneous case.** Regarding a `C^ℓ` structure `J` as `C^m`, for
-`m ≤ ℓ`, does not change which maps are weakly pseudoholomorphic on `s` for the zero term. -/
+/-- *Regularity downgrade, homogeneous case.* Regarding a $`C^{\mathcal{l}}` structure {lean}`J` as
+$`C^m`, for $`m \le \mathcal{l}`, does not change which maps are weakly pseudoholomorphic on
+{lean}`s` for the zero term. -/
 @[simp]
 theorem isWeakPseudoholomorphicOn_zero_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ) :
     IsWeakPseudoholomorphicOn (J.ofLE hmℓ) 0 p u s ↔ IsWeakPseudoholomorphicOn J 0 p u s := by
@@ -324,8 +346,9 @@ theorem isWeakPseudoholomorphicOn_zero_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ) :
     isWeakPseudoholomorphicOn_ofLE (J := J) (ν := 0) (p := p) (u := u) (s := s) hmℓ
       (SmoothAlmostComplexStructure.toContMDiff_ofLE _ hmℓ) rfl
 
-/-- **Regularity downgrade, homogeneous case.** Regarding a `C^ℓ` structure `J` as `C^m`, for
-`m ≤ ℓ`, does not change which maps are weakly pseudoholomorphic for the zero term. -/
+/-- *Regularity downgrade, homogeneous case.* Regarding a $`C^{\mathcal{l}}` structure {lean}`J` as
+$`C^m`, for $`m \le \mathcal{l}`, does not change which maps are weakly pseudoholomorphic for the
+zero term. -/
 @[simp]
 theorem isWeakPseudoholomorphic_zero_ofLE {m : ℕ∞} (hmℓ : m ≤ ℓ) :
     IsWeakPseudoholomorphic (J.ofLE hmℓ) 0 p u ↔ IsWeakPseudoholomorphic J 0 p u := by
@@ -337,8 +360,8 @@ section Locality
 
 variable [CompleteSpace E]
 
-/-- **Locality.** A map is weakly pseudoholomorphic on `s` exactly when every point of `s` has a
-neighbourhood within `s` on which it is. -/
+/-- *Locality.* A map is weakly pseudoholomorphic on {lean}`s` exactly when every point of {lean}`s`
+has a neighbourhood within {lean}`s` on which it is. -/
 theorem isWeakPseudoholomorphicOn_iff_locally :
     IsWeakPseudoholomorphicOn J ν p u s ↔
       ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, IsWeakPseudoholomorphicOn J ν p u t := by
@@ -350,13 +373,13 @@ theorem isWeakPseudoholomorphicOn_iff_locally :
     exact ⟨_, (φ.continuousOn_symm z hz.1).inter_preimage_inter_mem_nhdsWithin ht,
       hut.isWeakCauchyRiemannOn_chart hφ hψ⟩
 
-/-- **Locality on the whole surface.** A map is weakly pseudoholomorphic exactly when every
+/-- *Locality on the whole surface.* A map is weakly pseudoholomorphic exactly when every
 point has a neighbourhood on which it is. -/
 theorem isWeakPseudoholomorphic_iff_locally :
     IsWeakPseudoholomorphic J ν p u ↔ ∀ x, ∃ t ∈ 𝓝 x, IsWeakPseudoholomorphicOn J ν p u t := by
   simp [← isWeakPseudoholomorphicOn_univ, isWeakPseudoholomorphicOn_iff_locally (s := univ)]
 
-/-- **The sheaf property.** A map is weakly pseudoholomorphic on a union of open sets exactly when
+/-- *The sheaf property.* A map is weakly pseudoholomorphic on a union of open sets exactly when
 it is on each of them. -/
 theorem isWeakPseudoholomorphicOn_iSup_iff {ι : Type*} (W : ι → Opens X) :
     IsWeakPseudoholomorphicOn J ν p u (⨆ i, W i : Opens X) ↔
@@ -374,10 +397,11 @@ section Comparison
 
 variable [CompleteSpace E]
 
-/-- **The comparison in one pair of charts.** For the zero inhomogeneous term, a smooth structure
-`J₀` independent of the domain point and a map `u` of class `C¹` on an open set `s`, the weak
-equation in a holomorphic chart `φ` and a smooth chart `ψ` says that the derivative of `u ∘ φ⁻¹`
-intertwines multiplication by `i` with `J₀` at every point of the coordinate domain. -/
+/-- *The comparison in one pair of charts.* For the zero inhomogeneous term, a smooth structure
+{lean}`J₀` independent of the domain point and a map {lean}`u` of class $`C^1` on an open set
+{lean}`s`, the weak equation in a holomorphic chart {lean}`φ` and a smooth chart {lean}`ψ` says that
+the derivative of $`u \circ \varphi^{-1}` intertwines multiplication by $`i` with {lean}`J₀` at
+every point of the coordinate domain. -/
 private theorem isWeakCauchyRiemannOn_chart_iff (J₀ : SmoothAlmostComplexStructure I M)
     (hs : IsOpen s) (hu : ContMDiffOn 𝓘(ℝ, ℂ) I 1 u s) {φ : OpenPartialHomeomorph X ℂ}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) {ψ : OpenPartialHomeomorph M H}
@@ -423,10 +447,11 @@ private theorem isWeakCauchyRiemannOn_chart_iff (J₀ : SmoothAlmostComplexStruc
       ((ψ.contMDiffAt_extendTrans_symm hψ hΨs.contDiffAt (ψ'.map_source hy)).mdifferentiableAt
         (by simp))
 
-/-- **Comparison with `IsPseudoholomorphicOn`.** For the zero inhomogeneous term, a smooth almost
-complex structure `J₀` on `M` regarded as a domain-independent family, and a map `u` of class `C¹`
-on an open set `s`, the weak pseudoholomorphic equation for any exponent is pseudoholomorphy of
-`u` on `s` for the structure `j` of `X` and `J₀`. -/
+/-- *Comparison with {name}`IsPseudoholomorphicOn`.* For the zero inhomogeneous term, a smooth
+almost complex structure {lean}`J₀` on {lean}`M` regarded as a domain-independent family, and a map
+{lean}`u` of class $`C^1` on an open set {lean}`s`, the weak pseudoholomorphic equation for any
+exponent is pseudoholomorphy of {lean}`u` on {lean}`s` for the structure $`j` of {lean}`X` and
+{lean}`J₀`. -/
 theorem isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn
     (J₀ : SmoothAlmostComplexStructure I M) (hs : IsOpen s)
     (hu : ContMDiffOn 𝓘(ℝ, ℂ) I 1 u s) :
@@ -482,10 +507,10 @@ theorem isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn
     have := (hx.comp hφs).mfderiv_apply_commute w
     rwa [SmoothAlmostComplexStructure.ofComplexManifold_apply, smul_eq_mul] at this
 
-/-- **Comparison with `IsPseudoholomorphic`.** For the zero inhomogeneous term, a smooth almost
-complex structure `J₀` on `M` regarded as a domain-independent family, and a map `u` of class
-`C¹`, the weak pseudoholomorphic equation for any exponent is pseudoholomorphy of `u` for the
-structure `j` of `X` and `J₀`. -/
+/-- *Comparison with {name}`IsPseudoholomorphic`.* For the zero inhomogeneous term, a smooth almost
+complex structure {lean}`J₀` on {lean}`M` regarded as a domain-independent family, and a map
+{lean}`u` of class $`C^1`, the weak pseudoholomorphic equation for any exponent is pseudoholomorphy
+of {lean}`u` for the structure $`j` of {lean}`X` and {lean}`J₀`. -/
 theorem isWeakPseudoholomorphic_iff_isPseudoholomorphic
     (J₀ : SmoothAlmostComplexStructure I M) (hu : ContMDiff 𝓘(ℝ, ℂ) I 1 u) :
     IsWeakPseudoholomorphic (ContMDiffAlmostComplexStructureFamily.const (J₀.toContMDiff ℓ)) 0
@@ -494,9 +519,9 @@ theorem isWeakPseudoholomorphic_iff_isPseudoholomorphic
   rw [← isWeakPseudoholomorphicOn_univ, ← isPseudoholomorphicOn_univ]
   exact isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn J₀ isOpen_univ hu.contMDiffOn
 
-/-- **Holomorphic maps.** A map from a Riemann surface into a complex manifold `N`, holomorphic
-on an open set, is weakly pseudoholomorphic there for the almost complex structure of `N` and
-`ν = 0`, for every exponent. -/
+/-- *Holomorphic maps.* A map from a Riemann surface into a complex manifold {lean}`N`, holomorphic
+on an open set, is weakly pseudoholomorphic there for the almost complex structure of {lean}`N` and
+$`\nu = 0`, for every exponent. -/
 theorem _root_.MDifferentiableOn.isWeakPseudoholomorphicOn {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] {N : Type*} [TopologicalSpace N] [ChartedSpace F N]
     [IsManifold 𝓘(ℂ, F) ∞ N] {f : X → N} (hf : MDifferentiableOn 𝓘(ℂ) 𝓘(ℂ, F) f s)
@@ -508,9 +533,9 @@ theorem _root_.MDifferentiableOn.isWeakPseudoholomorphicOn {F : Type*} [NormedAd
   exact (isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn _ hs hf').2
     (isPseudoholomorphicOn_ofComplexManifold_iff.2 hf)
 
-/-- **Holomorphic maps on the whole surface.** A holomorphic map from a Riemann surface into a
-complex manifold `N` is weakly pseudoholomorphic for the almost complex structure of `N` and
-`ν = 0`, for every exponent. -/
+/-- *Holomorphic maps on the whole surface.* A holomorphic map from a Riemann surface into a complex
+manifold {lean}`N` is weakly pseudoholomorphic for the almost complex structure of {lean}`N` and
+$`\nu = 0`, for every exponent. -/
 theorem _root_.MDifferentiable.isWeakPseudoholomorphic {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [CompleteSpace F] {N : Type*} [TopologicalSpace N] [ChartedSpace F N]
     [IsManifold 𝓘(ℂ, F) ∞ N] {f : X → N} (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ, F) f) :
@@ -518,16 +543,16 @@ theorem _root_.MDifferentiable.isWeakPseudoholomorphic {F : Type*} [NormedAddCom
       ((SmoothAlmostComplexStructure.ofComplexManifold F N).toContMDiff ℓ)) 0 p f :=
   isWeakPseudoholomorphicOn_univ.1 (hf.mdifferentiableOn.isWeakPseudoholomorphicOn isOpen_univ)
 
-/-- **The identity is a solution.** The identity of a Riemann surface is weakly pseudoholomorphic
-on every set for its own structure and `ν = 0`, for every exponent. -/
+/-- *The identity is a solution.* The identity of a Riemann surface is weakly pseudoholomorphic
+on every set for its own structure and $`\nu = 0`, for every exponent. -/
 @[simp]
 theorem isWeakPseudoholomorphicOn_id (s : Set X) :
     IsWeakPseudoholomorphicOn (ContMDiffAlmostComplexStructureFamily.const
       ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ)) 0 p id s :=
   (mdifferentiableOn_id.isWeakPseudoholomorphicOn isOpen_univ).mono (subset_univ s)
 
-/-- **The identity is a solution.** The identity of a Riemann surface is weakly pseudoholomorphic
-for its own structure and `ν = 0`, for every exponent. -/
+/-- *The identity is a solution.* The identity of a Riemann surface is weakly pseudoholomorphic
+for its own structure and $`\nu = 0`, for every exponent. -/
 @[simp]
 theorem isWeakPseudoholomorphic_id :
     IsWeakPseudoholomorphic (ContMDiffAlmostComplexStructureFamily.const
@@ -542,7 +567,7 @@ section Constant
 
 variable [CompleteSpace E]
 
-/-- **Constant maps solve the homogeneous equation** on every set, for every domain-dependent
+/-- *Constant maps solve the homogeneous equation* on every set, for every domain-dependent
 structure. -/
 @[simp]
 theorem isWeakPseudoholomorphicOn_const (y : M) :
@@ -551,7 +576,7 @@ theorem isWeakPseudoholomorphicOn_const (y : M) :
   rw [InhomogeneousTerm.chartTerm_zero]
   exact isWeakCauchyRiemannOn_const (ψ.extendTrans I (Homeomorph.refl E) y)
 
-/-- **Constant maps solve the homogeneous equation** for every domain-dependent structure. -/
+/-- *Constant maps solve the homogeneous equation* for every domain-dependent structure. -/
 @[simp]
 theorem isWeakPseudoholomorphic_const (y : M) : IsWeakPseudoholomorphic J 0 p (fun _ ↦ y) :=
   isWeakPseudoholomorphicOn_univ.1 (isWeakPseudoholomorphicOn_const y)
@@ -562,8 +587,8 @@ end Constant
 
 section Plane
 
-/-- **Conjugation does not solve the equation** on `X = M = ℂ` for the structure `i` and `ν = 0`,
-on any nonempty open set. -/
+/-- *Conjugation does not solve the equation* on $`X = M = \mathbb{C}` for the structure $`i` and
+$`\nu = 0`, on any nonempty open set. -/
 theorem not_isWeakPseudoholomorphicOn_conj {s : Set ℂ} (hs : IsOpen s) (hne : s.Nonempty) :
     ¬IsWeakPseudoholomorphicOn (ContMDiffAlmostComplexStructureFamily.const
       ((SmoothAlmostComplexStructure.ofComplexManifold ℂ ℂ).toContMDiff ℓ)) 0 p
@@ -589,9 +614,9 @@ theorem not_isWeakPseudoholomorphicOn_conj {s : Set ℂ} (hs : IsOpen s) (hne : 
 
 variable [CompleteSpace E]
 
-/-- **Constant maps and the inhomogeneous equation.** On `X = ℂ`, a constant map with value `y`
-is weakly pseudoholomorphic on an open set `s` exactly when the inhomogeneous term at `(z, y)`
-vanishes on `∂ₛ` for almost every `z ∈ s`. -/
+/-- *Constant maps and the inhomogeneous equation.* On $`X = \mathbb{C}`, a constant map with value
+{lean}`y` is weakly pseudoholomorphic on an open set {lean}`s` exactly when the inhomogeneous term
+at $`(z, y)` vanishes on $`\partial_s` for almost every $`z \in s`. -/
 theorem isWeakPseudoholomorphicOn_const_iff_complex
     {J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) ℂ ℓ}
     {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ ℂ).toContMDiff ℓ) J}
@@ -666,12 +691,14 @@ variable {X' : Type*} [TopologicalSpace X'] [ChartedSpace ℂ X'] [IsManifold �
 variable {J' : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X' ℓ}
   {ν' : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X').toContMDiff ℓ) J'}
 
-/-- **The coordinate equations of `u ∘ Φ` and of `u` agree in corresponding charts.** Let
-`Φ : X' → X` be a biholomorphism, `φ'` a holomorphic chart of `X'` and `χ` a holomorphic chart of
-`X` with the same target and `χ⁻¹ = Φ ∘ φ'⁻¹` there, so that `χ` is `φ'` transported along `Φ`.
-If `J'` is `J` read at the image domain point and `ν'` is `ν` composed with the differential of
-`Φ`, then `u ∘ Φ` solves the coordinate equation in the charts `φ'` and `ψ` exactly when `u`
-solves it in the charts `χ` and `ψ`. -/
+/-- *The coordinate equations of $`u \circ \Phi` and of {lean}`u` agree in corresponding charts.*
+Let $`\Phi : X' \to X` be a biholomorphism, {lean}`φ'` a holomorphic chart of {lean}`X'` and
+{lean}`χ` a holomorphic chart of {lean}`X` with the same target and
+$`\chi^{-1} = \Phi \circ \varphi'^{-1}` there, so that {lean}`χ` is {lean}`φ'` transported along
+{lean}`Φ`. If {lean}`J'` is {lean}`J` read at the image domain point and {lean}`ν'` is {lean}`ν`
+composed with the differential of {lean}`Φ`, then $`u \circ \Phi` solves the coordinate equation in
+the charts {lean}`φ'` and {lean}`ψ` exactly when {lean}`u` solves it in the charts {lean}`χ` and
+{lean}`ψ`. -/
 private theorem isWeakCauchyRiemannOn_comp_biholomorph_iff (Φ : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X)
     (hJ : ∀ x : X', J'.freeze x = J.freeze (Φ x))
     (hν : ∀ (x : X') (y : M) (v : TangentSpace 𝓘(ℝ, ℂ) x), ν'.val.tangentHom (x, y) v =
@@ -728,13 +755,15 @@ private theorem isWeakCauchyRiemannOn_comp_biholomorph_iff (Φ : X' ≃ₘ⟮�
     -- rewrite here.
     rfl
 
-/-- **Invariance under biholomorphisms of the surface.** Let `Φ : X' → X` be a biholomorphism of
-Riemann surfaces, `J'` the domain-dependent structure `J` read at the image domain point,
-`J'(x, y) = J(Φ x, y)`, and `ν'` the inhomogeneous term `ν` composed with the differential of `Φ`,
-`ν'(x, y) = ν(Φ x, y) ∘ dΦₓ`. Then `u ∘ Φ` is weakly pseudoholomorphic on `Φ⁻¹(s)` for `(J', ν')`
-exactly when `u` is weakly pseudoholomorphic on `s` for `(J, ν)`. The family `J.comp g`, for the
-real smooth map `g` underlying `Φ`, is such a `J'`
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.freeze_comp`). -/
+/-- *Invariance under biholomorphisms of the surface.* Let $`\Phi : X' \to X` be a biholomorphism of
+Riemann surfaces, {lean}`J'` the domain-dependent structure {lean}`J` read at the image domain
+point, $`J'(x, y) = J(\Phi x, y)`, and {lean}`ν'` the inhomogeneous term {lean}`ν` composed with the
+differential of {lean}`Φ`, $`\nu'(x, y) = \nu(\Phi x, y) \circ d\Phi_x`. Then $`u \circ \Phi` is
+weakly pseudoholomorphic on $`\Phi^{-1}(s)` for $`(J', \nu')` exactly when {lean}`u` is weakly
+pseudoholomorphic on {lean}`s` for $`(J, \nu)`. The family
+{name}`TauCeti.ContMDiffAlmostComplexStructureFamily.comp` of {lean}`J` and $`g`, for the real
+smooth map $`g` underlying {lean}`Φ`, is such a {lean}`J'`
+({name}`TauCeti.ContMDiffAlmostComplexStructureFamily.freeze_comp`). -/
 theorem _root_.Diffeomorph.isWeakPseudoholomorphicOn_comp_biholomorph_iff (Φ : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X)
     (hJ : ∀ x : X', J'.freeze x = J.freeze (Φ x))
     (hν : ∀ (x : X') (y : M) (v : TangentSpace 𝓘(ℝ, ℂ) x), ν'.val.tangentHom (x, y) v =
@@ -758,10 +787,10 @@ theorem _root_.Diffeomorph.isWeakPseudoholomorphicOn_comp_biholomorph_iff (Φ : 
       (h _ hχ ψ hψ)
     simp
 
-/-- **Invariance under biholomorphisms of the surface**, on the whole surface: for a
-biholomorphism `Φ : X' → X`, with `J'(x, y) = J(Φ x, y)` and `ν'(x, y) = ν(Φ x, y) ∘ dΦₓ`, the map
-`u ∘ Φ` is weakly pseudoholomorphic for `(J', ν')` exactly when `u` is weakly pseudoholomorphic for
-`(J, ν)`. -/
+/-- *Invariance under biholomorphisms of the surface*, on the whole surface: for a biholomorphism
+$`\Phi : X' \to X`, with $`J'(x, y) = J(\Phi x, y)` and
+$`\nu'(x, y) = \nu(\Phi x, y) \circ d\Phi_x`, the map $`u \circ \Phi` is weakly pseudoholomorphic
+for $`(J', \nu')` exactly when {lean}`u` is weakly pseudoholomorphic for $`(J, \nu)`. -/
 theorem _root_.Diffeomorph.isWeakPseudoholomorphic_comp_biholomorph_iff (Φ : X' ≃ₘ⟮𝓘(ℂ), 𝓘(ℂ)⟯ X)
     (hJ : ∀ x : X', J'.freeze x = J.freeze (Φ x))
     (hν : ∀ (x : X') (y : M) (v : TangentSpace 𝓘(ℝ, ℂ) x), ν'.val.tangentHom (x, y) v =

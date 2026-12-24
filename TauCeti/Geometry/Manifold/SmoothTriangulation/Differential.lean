@@ -12,40 +12,45 @@ import Mathlib.Order.Interval.Set.Infinite
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.Convex.SecantEstimate
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of a smooth triangulation is injective on stars
 
-Let `κ : |K| ≃ₜ M` be a smooth triangulation of a weakly locally compact manifold, for instance one
-modelled on a finite-dimensional real space: on every closed simplex `κ` is an immersion of the
-simplex. Read in an extended chart `φ`, its differential at a point `b` sends a point `x` of a
-closed simplex containing `b` to the derivative from the right at `0` of `φ ∘ κ` along the segment
-from `b` to `x`. This differential is injective on the whole closed star of `b`, also for points
-of different simplices (`TauCeti.IsSmoothTriangulation.eq_of_hasDerivWithinAt_extChartAt`). This
-is Munkres' Theorem 8.4: a homeomorphism onto a manifold which is non-degenerate on every closed
-simplex is an immersion of the complex. Consequently a smooth triangulation, read in a chart on a
-subcomplex whose image lies in the chart source, is a star immersion
-(`TauCeti.IsSmoothTriangulation.isStarImmersion_extChartAt_comp_realizationMap`), the form in which
-the secant approximation and rectification theorems for star immersions apply to it. The manifold
-`M` may have boundary or corners.
+Let $`\kappa : |K| \simeq_{t} M` be a smooth triangulation of a weakly locally compact manifold, for
+instance one modelled on a finite-dimensional real space: on every closed simplex $`\kappa` is an
+immersion of the simplex. Read in an extended chart $`\varphi`, its differential at a point $`b`
+sends a point $`x` of a closed simplex containing $`b` to the derivative from the right at $`0` of
+$`\varphi \circ \kappa` along the segment from $`b` to $`x`. This differential is injective on the
+whole closed star of $`b`, also for points of different simplices
+({forward}`TauCeti.IsSmoothTriangulation.eq_of_hasDerivWithinAt_extChartAt`). This is Munkres'
+Theorem 8.4: a homeomorphism onto a manifold which is non-degenerate on every closed simplex is an
+immersion of the complex. Consequently a smooth triangulation, read in a chart on a subcomplex whose
+image lies in the chart source, is a star immersion
+({forward}`TauCeti.IsSmoothTriangulation.isStarImmersion_extChartAt_comp_realizationMap`), the form
+in which the secant approximation and rectification theorems for star immersions apply to it. The
+manifold $`M` may have boundary or corners.
 
-That `κ` is a homeomorphism onto the manifold `M` is essential: the two edges `t ↦ (t, t ^ 2)` and
-`t ↦ (t, -t ^ 2)` leaving the origin of the plane form a topological embedding into the plane which
-is an immersion on each edge, but its differential at the common vertex identifies the two edges.
+That $`\kappa` is a homeomorphism onto the manifold $`M` is essential: the two edges
+$`t \mapsto (t, t^2)` and $`t \mapsto (t, -t^2)` leaving the origin of the plane form a topological
+embedding into the plane which is an immersion on each edge, but its differential at the common
+vertex identifies the two edges.
 
 ## Main results
 
-* `TauCeti.IsSmoothTriangulation.eq_of_hasDerivWithinAt_extChartAt`: read in a chart, the
+* {forward}`TauCeti.IsSmoothTriangulation.eq_of_hasDerivWithinAt_extChartAt`: read in a chart, the
   differential of a smooth triangulation at a point is injective on its closed star.
-* `TauCeti.IsSmoothTriangulation.isStarImmersion_extChartAt_comp_realizationMap`: a smooth
+* {forward}`TauCeti.IsSmoothTriangulation.isStarImmersion_extChartAt_comp_realizationMap`: a smooth
   triangulation, read in a chart on a subcomplex whose image lies in the chart source, is a star
   immersion.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Definitions 8.1–8.3 and Theorem 8.4.
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -61,10 +66,10 @@ variable {ι : Type*}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
   {K : AbstractSimplicialComplex ι}
 
-/-- Near a point `b` of `|K|` lying in finitely many closed simplices, every point lies in the open
-star of `b`, and on every closed simplex `ρ` containing `b` a map `F ρ` with a derivative `D ρ`
-within the simplex at `b` differs from its first-order approximation at `b` by at most `ε` times
-the distance to `b`. -/
+/-- Near a point {lean}`b` of $`|K|` lying in finitely many closed simplices, every point lies in
+the open star of {lean}`b`, and on every closed simplex $`\rho` containing {lean}`b` a map $`F \rho`
+with a derivative $`D \rho` within the simplex at {lean}`b` differs from its first-order
+approximation at {lean}`b` by at most {lean}`ε` times the distance to {lean}`b`. -/
 private theorem eventually_nhds_norm_sub_sub_le {b : Realization K}
     (hfin : {ρ : Face K | b.val.support ⊆ ρ.val}.Finite)
     {F : ∀ ρ : Face K, b.val.support ⊆ ρ.val → (ρ.val → ℝ) → E}
@@ -98,9 +103,10 @@ private theorem eventually_nhds_norm_sub_sub_le {b : Realization K}
       (lt_mem_nhds (Realization.pos_of_mem_support K b hv))).and
     (((eventually_all_finite hfin).2 hρev).mono fun z hz ρ hρ => hz ρ hρ hρ)
 
-/-- Along the segment from `bσ` to `x` in a closed simplex, along which `φ ∘ κ` has right derivative
-`u`, the points at small parameter `t > 0` map into the chart source, within `ε * t` of
-`φ (κ bσ) + t • u` and within `r` of `φ (κ bσ)`, where `φ` is an extended chart. -/
+/-- Along the segment from {lean}`bσ` to {lean}`x` in a closed simplex, along which
+$`\varphi \circ \kappa` has right derivative {lean}`u`, the points at small parameter $`t > 0` map
+into the chart source, within $`\varepsilon \cdot t` of $`\varphi(\kappa(b_\sigma)) + t \cdot u` and
+within {lean}`r` of $`\varphi(\kappa(b_\sigma))`, where $`\varphi` is an extended chart. -/
 private theorem eventually_exists_extChartAt_mem_ball (κ : Realization K ≃ₜ M) (x₀ : M)
     {σ : Face K} {bσ x : StandardSimplex σ.val}
     (hb : κ (faceInclusion K σ bσ) ∈ (extChartAt I x₀).source) {u : E}
@@ -134,12 +140,13 @@ private theorem eventually_exists_extChartAt_mem_ball (κ : Realization K ≃ₜ
       StandardSimplex.lineMap_apply]
     ring
 
-/-- Let `κ` be a homeomorphism, `b` a point of `|K|` with `κ b` in the source of an extended chart
-`φ`, and `x` and `y` points of closed simplices containing `b` along whose segments from `b` the map
-`φ ∘ κ` has the same right derivative `u`. Then every neighbourhood `G` of `b` contains, for
-`l` between `x i - b i` and `y i - b i`, a point `z` with `z i = b i + t * l` whose image is within
-`ε * t` of `φ (κ b) + t • u`, for some `t > 0`. The point `z` lies on the inverse image of a segment
-in the model, which is connected. -/
+/-- Let {lean}`κ` be a homeomorphism, {lean}`b` a point of $`|K|` with {lean}`κ b` in the source of
+an extended chart $`\varphi`, and {lean}`x` and {lean}`y` points of closed simplices containing
+{lean}`b` along whose segments from {lean}`b` the map $`\varphi \circ \kappa` has the same right
+derivative {lean}`u`. Then every neighbourhood {lean}`G` of {lean}`b` contains, for {lean}`l`
+between $`x(i) - b(i)` and $`y(i) - b(i)`, a point $`z` with $`z(i) = b(i) + t \cdot l` whose image
+is within $`\varepsilon \cdot t` of $`\varphi(\kappa(b)) + t \cdot u`, for some $`t > 0`. The point
+$`z` lies on the inverse image of a segment in the model, which is connected. -/
 private theorem exists_pos_exists_mem_apply_eq (κ : Realization K ≃ₜ M) (x₀ : M)
     {b : Realization K} (hb : κ b ∈ (extChartAt I x₀).source) {G : Set (Realization K)}
     (hG : G ∈ 𝓝 b) {σ τ : Face K} {bσ x : StandardSimplex σ.val} {bτ y : StandardSimplex τ.val}
@@ -197,11 +204,13 @@ private theorem exists_pos_exists_mem_apply_eq (κ : Realization K ≃ₜ M) (x�
   have := hs2 he
   rwa [mem_closedBall, dist_eq_norm, ← sub_sub, ← hfz] at this
 
-/-- The choice of a coordinate value `l` and a scale `ε`. Let finitely many simplices `ρ` contain
-`b`, each with a linear map `D ρ` injective on its directions. Between any `α < β` there are
-`l ≠ 0` and `ε > 0` such that no direction `a` of a simplex `ρ` containing the vertex `i` has
-`‖D ρ a - u‖ ≤ ε * ‖a‖ + ε` and `a i = l`: we avoid the `i`-th coordinates of the finitely many
-directions with `D ρ a = u`, at most one in each simplex. -/
+/-- The choice of a coordinate value $`l` and a scale $`\varepsilon`. Let finitely many simplices
+$`\rho` contain {lean}`b`, each with a linear map $`D \rho` injective on its directions. Between any
+$`\alpha < \beta` there are $`l \ne 0` and $`\varepsilon > 0` such that no direction $`a` of a
+simplex $`\rho` containing the vertex {lean}`i` has
+$`\|D \rho (a) - u\| \le \varepsilon \cdot \|a\| + \varepsilon` and $`a(i) = l`: we avoid the
+{lean}`i`-th coordinates of the finitely many directions with $`D \rho a = u`, at most one in each
+simplex. -/
 private theorem exists_mem_Ioo_ne_zero_exists_pos {b : Realization K}
     (hfin : {ρ : Face K | b.val.support ⊆ ρ.val}.Finite)
     {D : ∀ ρ : Face K, b.val.support ⊆ ρ.val → (ρ.val → ℝ) →L[ℝ] E}
@@ -230,12 +239,14 @@ private theorem exists_mem_Ioo_ne_zero_exists_pos {b : Realization K}
     (((eventually_all_finite hfin).2 hgood).and self_mem_nhdsWithin).exists
   exact ⟨l, hl, fun h => hlB (Or.inl h), ε, hε, fun ρ hρ => hεgood ρ hρ hρ⟩
 
-/-- The core of Munkres' Theorem 8.4. Let `κ : |K| ≃ₜ M` be a homeomorphism, `b` a point of `|K|`
-in finitely many closed simplices, with `κ b` in the source of the extended chart `φ`, and suppose
-that on every closed simplex `ρ` containing `b` the map `φ ∘ κ` has, in barycentric coordinates, a
-derivative within the simplex at `b` which is injective on the directions of the simplex. Then two
-points `x` and `y` of closed simplices containing `b` along whose segments from `b` the map
-`φ ∘ κ` has the same right derivative cannot have `x i < y i` for any vertex `i`. -/
+/-- The core of Munkres' Theorem 8.4. Let $`\kappa : |K| \simeq_{t} M` be a homeomorphism, {lean}`b`
+a point of $`|K|` in finitely many closed simplices, with {lean}`κ b` in the source of the extended
+chart $`\varphi`, and suppose that on every closed simplex $`\rho` containing {lean}`b` the map
+$`\varphi \circ \kappa` has, in barycentric coordinates, a derivative within the simplex at
+{lean}`b` which is injective on the directions of the simplex. Then two points {lean}`x` and
+{lean}`y` of closed simplices containing {lean}`b` along whose segments from {lean}`b` the map
+$`\varphi \circ \kappa` has the same right derivative cannot have $`x(i) < y(i)` for any vertex
+{lean}`i`. -/
 private theorem false_of_hasDerivWithinAt_of_lt (κ : Realization K ≃ₜ M) (x₀ : M)
     {b : Realization K} (hb : κ b ∈ (extChartAt I x₀).source)
     (hfin : {ρ : Face K | b.val.support ⊆ ρ.val}.Finite)
@@ -289,12 +300,12 @@ namespace IsSmoothTriangulation
 
 variable [WeaklyLocallyCompactSpace M] [IsManifold I 1 M] {κ : Realization K ≃ₜ M}
 
-/-- **Munkres, Theorem 8.4: the differential of a smooth triangulation is injective on stars.**
-Let `κ` be a `Cⁿ` triangulation of a weakly locally compact `C¹` manifold, read in
-an extended chart whose source contains `κ b`. If `κ` has, in the chart, the same derivative from
-the right along the segments from `b` to points `x` and `y` of closed simplices containing `b`,
-then `x = y`. This is the star condition of `TauCeti.IsStarImmersion` for the chart
-representative of `κ`. -/
+/-- *Munkres, Theorem 8.4: the differential of a smooth triangulation is injective on stars.* Let
+{lean}`κ` be a $`C^n` triangulation of a weakly locally compact $`C^1` manifold, read in an extended
+chart whose source contains $`\kappa b`. If {lean}`κ` has, in the chart, the same derivative from
+the right along the segments from {lean}`b` to points {lean}`x` and {lean}`y` of closed simplices
+containing {lean}`b`, then $`x = y`. This is the star condition of {name}`TauCeti.IsStarImmersion`
+for the chart representative of {lean}`κ`. -/
 theorem eq_of_hasDerivWithinAt_extChartAt (h : IsSmoothTriangulation I n κ) {x₀ : M}
     {σ τ : Face K} {b x : StandardSimplex σ.val} {b' y : StandardSimplex τ.val} {u : E}
     (hb : (b : ι →₀ ℝ) = b') (hb₀ : κ (faceInclusion K σ b) ∈ (extChartAt I x₀).source)
@@ -322,12 +333,13 @@ theorem eq_of_hasDerivWithinAt_extChartAt (h : IsSmoothTriangulation I n κ) {x�
   · exact heq
   · exact (false_of_hasDerivWithinAt_of_lt κ x₀ hb₀ hfin hD hbp rfl hy hx hlt).elim
 
-/-- **A smooth triangulation is a star immersion in charts.** Let `κ` be a `Cⁿ` triangulation of a
-weakly locally compact `Cⁿ` and `C¹` manifold, and `L` a subcomplex of `K` whose
-realization `κ` maps into the source of an extended chart `φ`. Then `φ ∘ κ` on `|L|` is a `Cⁿ`
-star immersion: it is an immersion on every closed simplex, and by Munkres' Theorem 8.4
-(`TauCeti.IsSmoothTriangulation.eq_of_hasDerivWithinAt_extChartAt`) its differential is injective
-on the closed star of every point. -/
+/-- *A smooth triangulation is a star immersion in charts.* Let {lean}`κ` be a $`C^n` triangulation
+of a weakly locally compact $`C^n` and $`C^1` manifold, and {lean}`L` a subcomplex of {lean}`K`
+whose realization {lean}`κ` maps into the source of an extended chart $`\varphi`. Then
+$`\varphi \circ \kappa` on $`|L|` is a $`C^n` star immersion: it is an immersion on every closed
+simplex, and by Munkres' Theorem 8.4
+({name}`TauCeti.IsSmoothTriangulation.eq_of_hasDerivWithinAt_extChartAt`) its differential is
+injective on the closed star of every point. -/
 theorem isStarImmersion_extChartAt_comp_realizationMap [IsManifold I n M]
     (h : IsSmoothTriangulation I n κ) {L : AbstractSimplicialComplex ι} (hLK : L ≤ K) {x₀ : M}
     (hL : ∀ z, κ (realizationMap hLK z) ∈ (extChartAt I x₀).source) :

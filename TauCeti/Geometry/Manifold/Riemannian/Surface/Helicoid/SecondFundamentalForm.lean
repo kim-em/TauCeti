@@ -10,16 +10,18 @@ public import TauCeti.Analysis.InnerProductSpace.SecondFundamentalForm
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.InnerProductSpace.RangeProjection
 
+set_option doc.verso true
+
 /-!
 # The second fundamental form of a helicoid
 
-The unnormalized normal `N=(-a sin u, a cos u, -v)` has squared length `a²+v²`.
-At a regular parameter, where `a ≠ 0 ∨ v ≠ 0`, the second fundamental form is
-`a/(a²+v²) (du⊗dv+dv⊗du) N`, so its diagonal coefficients vanish.
+The unnormalized normal $`N=(-a\sin u, a\cos u, -v)` has squared length $`a^2+v^2`.
+At a regular parameter, where $`a \ne 0 \lor v \ne 0`, the second fundamental form is
+$`a/(a^2+v^2) (du\otimes dv+dv\otimes du) N`, so its diagonal coefficients vanish.
 All formulas include the axis for nonzero pitch.
 
-Based on Yangyang Li's formalization in
-[ColdingMinicozziTheory, commit a8c5fe94](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/a8c5fe948e2fbd3572000e70d087d9e61a375342).
+Based on Yangyang Li's formalization in [ColdingMinicozziTheory, commit
+a8c5fe94](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/a8c5fe948e2fbd3572000e70d087d9e61a375342).
 -/
 
 public noncomputable section
@@ -52,7 +54,7 @@ def normal (a : ℝ) (p : E₂) : E₃ :=
     normal a p 2 = -(p 1) := by
   simp [normal, EuclideanSpace.basisFun_apply]
 
-/-- The normal has squared length `a²+v²`. -/
+/-- The normal has squared length $`a^2+v^2`. -/
 @[simp] theorem norm_normal_sq (a : ℝ) (p : E₂) :
     ‖normal a p‖ ^ 2 = a ^ 2 + p 1 ^ 2 := by
   rw [← real_inner_self_eq_norm_sq]

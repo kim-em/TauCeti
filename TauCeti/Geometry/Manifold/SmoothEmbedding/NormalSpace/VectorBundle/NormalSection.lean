@@ -11,15 +11,17 @@ public import Mathlib.Topology.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LineTrivialization
 
+set_option doc.verso true
+
 /-!
 # Triviality of the normal line from a nowhere-zero normal section
 
-A smooth nowhere-zero orthogonal normal section of a codimension-one embedding gives a
-nowhere-zero smooth section of its intrinsic normal bundle. More generally, a transverse
-`C^m` ambient tangent section along a `C^n` embedding suffices when `m + 1 ≤ n`, without a metric.
-The resulting bundle diffeomorphism sends a scalar to its multiple of the chosen normal class;
-its inverse reads the scalar coordinate. These maps identify intrinsic normal graphs with scalar
-graphs in the chosen section. No compactness, completeness, or normalization assumption is needed.
+A smooth nowhere-zero orthogonal normal section of a codimension-one embedding gives a nowhere-zero
+smooth section of its intrinsic normal bundle. More generally, a transverse $`C^m` ambient tangent
+section along a $`C^n` embedding suffices when $`m + 1 \le n`, without a metric. The resulting
+bundle diffeomorphism sends a scalar to its multiple of the chosen normal class; its inverse reads
+the scalar coordinate. These maps identify intrinsic normal graphs with scalar graphs in the chosen
+section. No compactness, completeness, or normalization assumption is needed.
 -/
 
 public noncomputable section
@@ -44,7 +46,7 @@ variable {E E' H H' M S : Type*}
     ContMDiff I' I.tangent m (fun x ↦ TotalSpace.mk' E (f x) (ν x)))
   (hνclass : ∀ x, f.isImmersion.normalClass x hn (ν x) ≠ 0)
 
-/-- A transverse `C^m` tangent section along an embedding trivializes its intrinsic normal line.
+/-- A transverse $`C^m` tangent section along an embedding trivializes its intrinsic normal line.
 The forward map takes a scalar to its multiple of the normal class of the section. -/
 def normalSpaceLineDiffeomorph :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
@@ -92,8 +94,8 @@ theorem normalSpaceLineDiffeomorph_symm_apply
   exact VectorBundle.lineSectionDiffeomorph_symm_apply _ _ _ p
 
 include hm hν hνclass in
-/-- A transverse `C^m` tangent section along a codimension-one embedding determines a compatible
-linear trivialization whose inverse sends `t` to `t` times its intrinsic normal class. -/
+/-- A transverse $`C^m` tangent section along a codimension-one embedding determines a compatible
+linear trivialization whose inverse sends $`t` to $`t` times its intrinsic normal class. -/
 theorem exists_normalSpace_trivialization_symm_apply_eq_smul_normalClass :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
     haveI : IsManifold I' 1 S := .of_le (n := m + 1) le_add_self
@@ -117,8 +119,9 @@ theorem exists_normalSpace_trivialization_symm_apply_eq_smul_normalClass :
   exact ⟨e, he, hmem, hbase, fun x t ↦ by simpa using hsymm x (mem_univ x) t⟩
 
 include hm hν in
-/-- A `C^m` nowhere-zero orthogonal normal section of a codimension-one embedding determines a
-compatible linear trivialization whose inverse sends `t` to `t` times its intrinsic normal class. -/
+/-- A $`C^m` nowhere-zero orthogonal normal section of a codimension-one embedding determines a
+compatible linear trivialization whose inverse sends $`t` to $`t` times its intrinsic normal class.
+-/
 theorem exists_normalSpace_trivialization_symm_apply_eq_smul_normalClass_of_orthogonal
     [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
     (hν_ne : ∀ x, ν x ≠ 0)

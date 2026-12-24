@@ -9,63 +9,69 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.Chains
 public import TauCeti.Analysis.Calculus.DifferentialForm.Simplex
 public import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.MeasureTheory.Integral.FullSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stokes' theorem for smooth singular simplices and chains
 
-Let `σ` be a smooth singular `(p + 1)`-simplex of a `C²` manifold `M` (possibly with boundary or
-corners) and `φ` a `C¹` `p`-form on `M` with values in a real normed space `F`. Then
+Let $`\sigma` be a smooth singular $`(p + 1)`-simplex of a $`C^2` manifold $`M` (possibly with
+boundary or corners) and $`\varphi` a $`C^1` $`p`-form on $`M` with values in a real normed space
+$`F`. Then
 
-`∫_σ dφ = ∑_{i = 0}^{p + 1} (-1)ⁱ ∫_{δᵢ σ} φ`,
+$`\int_\sigma d\varphi = \sum_{i = 0}^{p + 1} (-1)^i \int_{\delta_i \sigma} \varphi`,
 
-where `δᵢ σ` is the `i`-th face of `σ` in the simplicial set of smooth singular simplices
-(`TauCeti.SmoothSimplex.integral_mextDeriv`, and
-`TauCeti.SmoothSimplex.integral_mextDeriv_of_contMDiffAt` when `φ` is only `C¹` along the image of
-`σ`). Summing over the simplices of a chain, integration of
-forms turns the boundary of smooth singular chains into the exterior derivative: the integration
-cochain of `φ`, precomposed with the differential of the smooth singular chain complex, is the
-integration cochain of `dφ` (`TauCeti.d_comp_integrationCochain`). Consequently, the integration
-cochain of a closed form is a cocycle (`TauCeti.d_comp_integrationCochain_eq_zero`), and an exact
-form integrates to zero over every smooth singular cycle
-(`TauCeti.integrationCochain_mextDeriv_apply_eq_zero`).
+where $`\delta_i \sigma` is the $`i`-th face of $`\sigma` in the simplicial set of smooth singular
+simplices ({forward}`TauCeti.SmoothSimplex.integral_mextDeriv`, and
+{forward}`TauCeti.SmoothSimplex.integral_mextDeriv_of_contMDiffAt` when $`\varphi` is only $`C^1`
+along the image of $`\sigma`). Summing over the simplices of a chain, integration of forms turns the
+boundary of smooth singular chains into the exterior derivative: the integration cochain of
+$`\varphi`, precomposed with the differential of the smooth singular chain complex, is the
+integration cochain of $`d\varphi` ({forward}`TauCeti.d_comp_integrationCochain`). Consequently, the
+integration cochain of a closed form is a cocycle
+({forward}`TauCeti.d_comp_integrationCochain_eq_zero`), and an exact form integrates to zero over
+every smooth singular cycle ({forward}`TauCeti.integrationCochain_mextDeriv_apply_eq_zero`).
 
-The proof pulls `φ` back to the standard simplex `Δᵖ⁺¹ ⊆ ℝᵖ⁺¹` along `σ.extension`, with
-derivatives taken within `Δᵖ⁺¹`. Since `Δᵖ⁺¹` has unique derivatives
-(`TauCeti.uniqueDiffOn_fullSimplex`) and is the closure of its interior
-(`TauCeti.closure_interior_fullSimplex`), pullback within `Δᵖ⁺¹` commutes with exterior
-differentiation (`TauCeti.extDerivWithin_mpullbackWithin`), reducing the identity to Euclidean
-simplex Stokes (`ContDiffOn.integral_extDerivWithin_fullSimplex`) and the face-pullback formula
-`TauCeti.SmoothSimplex.integral_δ`.
+The proof pulls $`\varphi` back to the standard simplex $`\Delta^{p+1} \subseteq \mathbb{R}^{p+1}`
+along the extension of $`\sigma`, with derivatives taken within $`\Delta^{p+1}`. Since
+$`\Delta^{p+1}` has unique derivatives ({name}`TauCeti.uniqueDiffOn_fullSimplex`) and is the closure
+of its interior ({name}`TauCeti.closure_interior_fullSimplex`), pullback within $`\Delta^{p+1}`
+commutes with exterior differentiation ({name}`TauCeti.extDerivWithin_mpullbackWithin`), reducing
+the identity to Euclidean simplex Stokes ({name}`ContDiffOn.integral_extDerivWithin_fullSimplex`)
+and the face-pullback formula {name}`TauCeti.SmoothSimplex.integral_δ`.
 
-In degree `0`, the fundamental theorem of calculus for smooth `1`-simplices holds on any charted
-space without manifold smoothness hypotheses (`TauCeti.SmoothSimplex.integral_mextDeriv_ofFunction`,
-fixing the face sign convention `δ₀ σ` = endpoint, `δ₁ σ` = initial point), and for general `C¹`
-`0`-forms on any `C¹` manifold (`TauCeti.SmoothSimplex.integral_mextDeriv_eq_sub`).
+In degree $`0`, the fundamental theorem of calculus for smooth $`1`-simplices holds on any charted
+space without manifold smoothness hypotheses
+({forward}`TauCeti.SmoothSimplex.integral_mextDeriv_ofFunction`, fixing the face sign convention
+$`\delta_0 \sigma` = endpoint, $`\delta_1 \sigma` = initial point), and for general $`C^1`
+$`0`-forms on any $`C^1` manifold ({forward}`TauCeti.SmoothSimplex.integral_mextDeriv_eq_sub`).
 
 ## Main results
 
-* `TauCeti.SmoothSimplex.integral_mextDeriv_of_contMDiffAt`,
-  `TauCeti.SmoothSimplex.integral_mextDeriv`,
-  `TauCeti.SmoothSimplex.integral_mextDerivₗ`: Stokes' theorem for smooth singular simplices.
-* `TauCeti.SmoothSimplex.sum_integral_δ_eq_zero_of_mextDeriv_eq_zero_on`,
-  `TauCeti.SmoothSimplex.sum_integral_δ_eq_zero_of_mextDeriv_eq_zero`,
-  `TauCeti.SmoothSimplex.sum_integral_δ_eq_zero_of_mem_closedForms`: closed forms integrate to zero
-  over the boundary of a smooth `(p + 1)`-simplex.
-* `TauCeti.SmoothSimplex.integral_mextDeriv_ofFunction_of_contMDiffAt`,
-  `TauCeti.SmoothSimplex.integral_mextDeriv_ofFunction`,
-  `TauCeti.SmoothSimplex.integral_mextDeriv_eq_sub`,
-  `TauCeti.SmoothSimplex.integral_eq_zero_of_mem_exactForms_of_eq`: degree-`0` fundamental theorem
-  of calculus on smooth `1`-simplices.
-* `TauCeti.d_comp_integrationCochain`, `TauCeti.integrationCochain_d_apply`: Stokes' theorem for
-  smooth singular chains, as an identity of cochains and evaluated on a chain.
-* `TauCeti.d_comp_integrationCochain_eq_zero`: the integration cochain of a closed form is a
-  cocycle.
-* `TauCeti.integrationCochain_mextDeriv_apply_eq_zero`: an exact form integrates to zero over
-  every smooth singular cycle.
+* {forward}`TauCeti.SmoothSimplex.integral_mextDeriv_of_contMDiffAt`,
+  {forward}`TauCeti.SmoothSimplex.integral_mextDeriv`,
+  {forward}`TauCeti.SmoothSimplex.integral_mextDerivₗ`: Stokes' theorem for smooth singular
+  simplices.
+* {forward}`TauCeti.SmoothSimplex.sum_integral_δ_eq_zero_of_mextDeriv_eq_zero_on`,
+  {forward}`TauCeti.SmoothSimplex.sum_integral_δ_eq_zero_of_mextDeriv_eq_zero`,
+  {forward}`TauCeti.SmoothSimplex.sum_integral_δ_eq_zero_of_mem_closedForms`: closed forms integrate
+  to zero over the boundary of a smooth $`(p + 1)`-simplex.
+* {forward}`TauCeti.SmoothSimplex.integral_mextDeriv_ofFunction_of_contMDiffAt`,
+  {forward}`TauCeti.SmoothSimplex.integral_mextDeriv_ofFunction`,
+  {forward}`TauCeti.SmoothSimplex.integral_mextDeriv_eq_sub`,
+  {forward}`TauCeti.SmoothSimplex.integral_eq_zero_of_mem_exactForms_of_eq`: degree-$`0` fundamental
+  theorem of calculus on smooth $`1`-simplices.
+* {forward}`TauCeti.d_comp_integrationCochain`, {forward}`TauCeti.integrationCochain_d_apply`:
+  Stokes' theorem for smooth singular chains, as an identity of cochains and evaluated on a chain.
+* {forward}`TauCeti.d_comp_integrationCochain_eq_zero`: the integration cochain of a closed form is
+  a cocycle.
+* {forward}`TauCeti.integrationCochain_mextDeriv_apply_eq_zero`: an exact form integrates to zero
+  over every smooth singular cycle.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, Theorem 18.12 (Stokes's
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, Theorem 18.12 (Stokes's
   theorem for chains).
 -/
 
@@ -90,10 +96,11 @@ section Stokes
 
 variable [IsManifold I 2 M]
 
-/-- **Stokes' theorem for smooth singular simplices** (pointwise `C¹` hypothesis). For a smooth
-singular `(p + 1)`-simplex `σ` of a `C²` manifold `M` and a `p`-form `φ` with values in a real
-normed space `F` that is `C¹` at each point of the image of `σ`, the integral of `dφ` over `σ` is
-the alternating sum of the integrals of `φ` over the faces of `σ`. -/
+/-- *Stokes' theorem for smooth singular simplices* (pointwise $`C^1` hypothesis). For a smooth
+singular $`(p + 1)`-simplex {lean}`σ` of a $`C^2` manifold {lean}`M` and a {lean}`p`-form {lean}`φ`
+with values in a real normed space {lean}`F` that is $`C^1` at each point of the image of {lean}`σ`,
+the integral of $`d\varphi` over {lean}`σ` is the alternating sum of the integrals of {lean}`φ` over
+the faces of {lean}`σ`. -/
 theorem integral_mextDeriv_of_contMDiffAt (σ : SmoothSimplex I M (p + 1))
     {φ : RoughForm I M F p}
     (hφ : ∀ x : fullSimplex (p + 1), ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin p]→L[ℝ] F)) 1
@@ -128,8 +135,8 @@ theorem integral_mextDeriv_of_contMDiffAt (σ : SmoothSimplex I M (p + 1))
   refine hpull.integral_extDerivWithin_fullSimplex.trans
     (Finset.sum_congr rfl fun i _ ↦ congrArg ((-1 : ℝ) ^ (i : ℕ) • ·) (σ.integral_δ i φ).symm)
 
-/-- **Stokes' theorem for a smooth singular simplex.** The integral of the exterior derivative of
-a `C¹` form over a smooth singular `(p + 1)`-simplex is the alternating sum of the integrals of the
+/-- *Stokes' theorem for a smooth singular simplex.* The integral of the exterior derivative of a
+$`C^1` form over a smooth singular $`(p + 1)`-simplex is the alternating sum of the integrals of the
 form over the faces of the simplex. -/
 theorem integral_mextDeriv (σ : SmoothSimplex I M (p + 1))
     {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ) :
@@ -139,7 +146,7 @@ theorem integral_mextDeriv (σ : SmoothSimplex I M (p + 1))
   σ.integral_mextDeriv_of_contMDiffAt
     fun x ↦ (isSmoothForm_def _ _).mp hφ (σ.toContinuousMap x)
 
-/-- **Stokes' theorem for bundled smooth forms** over a smooth singular `(p + 1)`-simplex. -/
+/-- *Stokes' theorem for bundled smooth forms* over a smooth singular $`(p + 1)`-simplex. -/
 theorem integral_mextDerivₗ (σ : SmoothSimplex I M (p + 1)) (φ : SmoothForm I M F p) :
     σ.integral (mextDerivₗ I p φ).val =
       ∑ i : Fin (p + 2), (-1 : ℝ) ^ (i : ℕ) •
@@ -147,8 +154,9 @@ theorem integral_mextDerivₗ (σ : SmoothSimplex I M (p + 1)) (φ : SmoothForm 
   rw [mextDerivₗ_apply]
   exact σ.integral_mextDeriv (φ.isSmoothForm.of_le (by exact_mod_cast le_top))
 
-/-- If `dφ` vanishes along the image of a smooth `(p + 1)`-simplex `σ`, the alternating sum of the
-integrals of a `C¹` `p`-form `φ` over the faces of `σ` vanishes. -/
+/-- If $`d\varphi` vanishes along the image of a smooth $`(p + 1)`-simplex {lean}`σ`, the
+alternating sum of the integrals of a $`C^1` {lean}`p`-form {lean}`φ` over the faces of {lean}`σ`
+vanishes. -/
 theorem sum_integral_δ_eq_zero_of_mextDeriv_eq_zero_on (σ : SmoothSimplex I M (p + 1))
     {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ)
     (hd : ∀ x : fullSimplex (p + 1), mextDeriv φ (σ.toContinuousMap x) = 0) :
@@ -161,16 +169,16 @@ theorem sum_integral_δ_eq_zero_of_mextDeriv_eq_zero_on (σ : SmoothSimplex I M 
   -- Evaluating the zero alternating map gives `0`.
   rfl
 
-/-- If `φ` is a `C¹` `p`-form with `dφ = 0`, the alternating sum of the integrals of `φ` over the
-faces of any smooth `(p + 1)`-simplex vanishes. -/
+/-- If {lean}`φ` is a $`C^1` {lean}`p`-form with $`d\varphi = 0`, the alternating sum of the
+integrals of {lean}`φ` over the faces of any smooth $`(p + 1)`-simplex vanishes. -/
 theorem sum_integral_δ_eq_zero_of_mextDeriv_eq_zero (σ : SmoothSimplex I M (p + 1))
     {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ) (hd : mextDeriv φ = 0) :
     ∑ i : Fin (p + 2), (-1 : ℝ) ^ (i : ℕ) •
         integral ((smoothSingularSubcomplex I M : SSet).δ i σ) φ = 0 :=
   σ.sum_integral_δ_eq_zero_of_mextDeriv_eq_zero_on hφ fun x ↦ by simp [hd]
 
-/-- Closed smooth real `p`-forms integrate to zero over the boundary of any smooth
-`(p + 1)`-simplex. -/
+/-- Closed smooth real {lean}`p`-forms integrate to zero over the boundary of any smooth
+$`(p + 1)`-simplex. -/
 theorem sum_integral_δ_eq_zero_of_mem_closedForms (σ : SmoothSimplex I M (p + 1))
     {φ : SmoothForm I M ℝ p} (hφ : φ ∈ closedForms I M p) :
     ∑ i : Fin (p + 2), (-1 : ℝ) ^ (i : ℕ) •
@@ -182,8 +190,9 @@ end Stokes
 
 section DegreeZero
 
-/-- At a point of `Δᵖ` where `f : M → F` is differentiable along `σ`, the within-set pullback of
-`df` along `σ.extension` agrees with the Euclidean within-set derivative of `f ∘ σ.extension`. -/
+/-- At a point of $`\Delta^p` where $`f : M \to F` is differentiable along {lean}`σ`, the within-set
+pullback of $`df` along {lean}`σ.extension` agrees with the Euclidean within-set derivative of
+{lean}`f ∘ σ.extension`. -/
 private theorem mpullbackWithin_mextDeriv_ofFunction_apply (σ : SmoothSimplex I M p)
     {f : M → F} {x : EuclideanSpace ℝ (Fin p)} (hx : x ∈ fullSimplex p)
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f (σ.toContinuousMap ⟨x, hx⟩))
@@ -209,10 +218,10 @@ private theorem mpullbackWithin_mextDeriv_ofFunction_apply (σ : SmoothSimplex I
 
 variable [CompleteSpace F]
 
-/-- **Fundamental theorem of calculus for smooth `1`-simplices** (pointwise `C¹` function). Over a
-smooth `1`-simplex `σ` of any charted space `M`, the integral of `df` for a function `f : M → F`
-that is `C¹` at each point of the image of `σ` equals the difference of the values of `f` at the
-endpoints `σ(e₀)` and `σ(0)`. -/
+/-- *Fundamental theorem of calculus for smooth $`1`-simplices* (pointwise $`C^1` function). Over a
+smooth $`1`-simplex {lean}`σ` of any charted space {lean}`M`, the integral of $`df` for a function
+$`f : M \to F` that is $`C^1` at each point of the image of {lean}`σ` equals the difference of the
+values of {lean}`f` at the endpoints $`\sigma(e_0)` and $`\sigma(0)`. -/
 theorem integral_mextDeriv_ofFunction_of_contMDiffAt (σ : SmoothSimplex I M 1) {f : M → F}
     (hf : ∀ x : fullSimplex 1, ContMDiffAt I 𝓘(ℝ, F) 1 f (σ.toContinuousMap x)) :
     σ.integral (mextDeriv (RoughForm.ofFunction I f)) =
@@ -252,11 +261,11 @@ theorem integral_mextDeriv_ofFunction_of_contMDiffAt (σ : SmoothSimplex I M 1) 
   rw [setIntegral_congr_fun (isClosed_fullSimplex 0).measurableSet hface,
     setIntegral_const, volume_real_fullSimplex_zero, one_smul]
 
-/-- **The fundamental theorem of calculus for a smooth `1`-simplex.** Over a smooth `1`-simplex `σ`
-of any charted space `M`, the integral of the differential of a `C¹` function `f : M → F` is the
-difference of its values at the endpoints `σ(e₀)` and `σ(0)`. This fixes the sign convention of
-`TauCeti.SmoothSimplex.integral_mextDeriv`: the face `δ₀ σ` is the endpoint and `δ₁ σ` the initial
-point. -/
+/-- *The fundamental theorem of calculus for a smooth $`1`-simplex.* Over a smooth $`1`-simplex
+{lean}`σ` of any charted space {lean}`M`, the integral of the differential of a $`C^1` function
+$`f : M \to F` is the difference of its values at the endpoints $`\sigma(e_0)` and $`\sigma(0)`.
+This fixes the sign convention of {name}`TauCeti.SmoothSimplex.integral_mextDeriv`: the face
+$`\delta_0 \sigma` is the endpoint and $`\delta_1 \sigma` the initial point. -/
 theorem integral_mextDeriv_ofFunction (σ : SmoothSimplex I M 1) {f : M → F}
     (hf : ContMDiff I 𝓘(ℝ, F) 1 f) :
     σ.integral (mextDeriv (RoughForm.ofFunction I f)) =
@@ -264,8 +273,9 @@ theorem integral_mextDeriv_ofFunction (σ : SmoothSimplex I M 1) {f : M → F}
         f (σ.toContinuousMap ⟨0, zero_mem_fullSimplex 1⟩) :=
   σ.integral_mextDeriv_ofFunction_of_contMDiffAt fun x ↦ hf (σ.toContinuousMap x)
 
-/-- On a `C¹` manifold, the integral of the exterior derivative of a `C¹` `0`-form `ψ` over a
-smooth `1`-simplex `σ` is the difference of `ψ` evaluated at the endpoints `σ(e₀)` and `σ(0)`. -/
+/-- On a $`C^1` manifold, the integral of the exterior derivative of a $`C^1` $`0`-form {lean}`ψ`
+over a smooth $`1`-simplex {lean}`σ` is the difference of {lean}`ψ` evaluated at the endpoints
+$`\sigma(e_0)` and $`\sigma(0)`. -/
 theorem integral_mextDeriv_eq_sub [IsManifold I 1 M] (σ : SmoothSimplex I M 1)
     {ψ : RoughForm I M F 0} (hψ : IsSmoothForm I 1 ψ) :
     σ.integral (mextDeriv ψ) =
@@ -275,8 +285,8 @@ theorem integral_mextDeriv_eq_sub [IsManifold I 1 M] (σ : SmoothSimplex I M 1)
   have h := σ.integral_mextDeriv_ofFunction hψ
   rwa [← RoughForm.eq_ofFunction] at h
 
-/-- Exact smooth `1`-forms integrate to zero over closed smooth `1`-simplices (those whose two face
-vertices agree). -/
+/-- Exact smooth $`1`-forms integrate to zero over closed smooth $`1`-simplices (those whose two
+face vertices agree). -/
 theorem integral_eq_zero_of_mem_exactForms_of_eq [IsManifold I 2 M] (σ : SmoothSimplex I M 1)
     {φ : SmoothForm I M ℝ 1} (hφ : φ ∈ exactForms I M 1)
     (hclosed : σ.toContinuousMap ⟨0, zero_mem_fullSimplex 1⟩ =
@@ -296,10 +306,10 @@ section Cochain
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] {R : Type} [Ring R] [Module R F]
 
-/-- **Stokes' theorem for smooth singular chains.** Integrating a `C¹` form over the boundary of a
-smooth singular chain with coefficients in `R` is integrating its exterior derivative over the
-chain: the integration cochain of `φ`, precomposed with the differential of the smooth singular
-chain complex, is the integration cochain of `dφ`. -/
+/-- *Stokes' theorem for smooth singular chains.* Integrating a $`C^1` form over the boundary of a
+smooth singular chain with coefficients in {lean}`R` is integrating its exterior derivative over the
+chain: the integration cochain of {lean}`φ`, precomposed with the differential of the smooth
+singular chain complex, is the integration cochain of $`d\varphi`. -/
 @[reassoc]
 theorem d_comp_integrationCochain {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ) :
     ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).d (p + 1) p ≫
@@ -313,8 +323,9 @@ theorem d_comp_integrationCochain {φ : RoughForm I M F p} (hφ : IsSmoothForm I
     ← Int.cast_smul_eq_zsmul ℝ]
   simp
 
-/-- Element form of `TauCeti.d_comp_integrationCochain`: integrating a `C¹` form over the boundary
-of a smooth singular chain `c` is integrating its exterior derivative over `c`. -/
+/-- Element form of {name}`TauCeti.d_comp_integrationCochain`: integrating a $`C^1` form over the
+boundary of a smooth singular chain {lean}`c` is integrating its exterior derivative over {lean}`c`.
+-/
 theorem integrationCochain_d_apply {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ)
     (c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).X (p + 1)) :
     (integrationCochain φ).hom
@@ -323,15 +334,16 @@ theorem integrationCochain_d_apply {φ : RoughForm I M F p} (hφ : IsSmoothForm 
       (integrationCochain (mextDeriv φ)).hom c := by
   rw [← d_comp_integrationCochain hφ, ModuleCat.hom_comp, LinearMap.comp_apply]
 
-/-- The integration cochain of a closed `C¹` form is a cocycle. -/
+/-- The integration cochain of a closed $`C^1` form is a cocycle. -/
 theorem d_comp_integrationCochain_eq_zero {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) :
     ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).d (p + 1) p ≫
       integrationCochain φ = 0 := by
   rw [d_comp_integrationCochain hφ, hdφ, integrationCochain_zero]
 
-/-- An exact form integrates to zero over every smooth singular cycle: if the boundary of the
-smooth singular `(p + 1)`-chain `c` vanishes, then `∫_c dφ = 0` for every `C¹` `p`-form `φ`. -/
+/-- An exact form integrates to zero over every smooth singular cycle: if the boundary of the smooth
+singular $`(p + 1)`-chain {lean}`c` vanishes, then $`\int_c d\varphi = 0` for every $`C^1`
+{lean}`p`-form {lean}`φ`. -/
 theorem integrationCochain_mextDeriv_apply_eq_zero {φ : RoughForm I M F p}
     (hφ : IsSmoothForm I 1 φ)
     {c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).X (p + 1)}

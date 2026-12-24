@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Postcomposing smooth isotopies with local diffeomorphisms
 
-A smooth isotopy whose motion stays in a set `s`, postcomposed with a map which is a local
-diffeomorphism at every point of `s` and a topological embedding on `s`, is again a smooth
-isotopy. The map need not be defined smoothly, or injective, away from `s`, so this applies to the
+A smooth isotopy whose motion stays in a set $`s`, postcomposed with a map which is a local
+diffeomorphism at every point of $`s` and a topological embedding on $`s`, is again a smooth
+isotopy. The map need not be defined smoothly, or injective, away from $`s`, so this applies to the
 inverse of a chart on a motion confined to the chart's target, and to radial contractions of a
 model space.
 
-This is the smooth counterpart of `TauCeti.Isotopy.postcomp`, where any topological embedding may
-be applied; here the time slices must remain smooth embeddings, which
-`TauCeti.isSmoothEmbedding_isLocalDiffeomorphAt_comp` provides.
+This is the smooth counterpart of
+{name (scope := "TauCeti.Topology.Homotopy.Isotopy.Comp")}`TauCeti.Isotopy.postcomp`, where any
+topological embedding may be applied; here the time slices must remain smooth embeddings, which
+{name}`TauCeti.isSmoothEmbedding_isLocalDiffeomorphAt_comp` provides.
 
 ## Main definitions
 
-* `TauCeti.SmoothIsotopy.postcomp`: postcompose a smooth isotopy confined to `s` with a map which
-  is a local diffeomorphism along `s` and a topological embedding on `s`.
+* {forward}`TauCeti.SmoothIsotopy.postcomp`: postcompose a smooth isotopy confined to $`s` with a
+  map which is a local diffeomorphism along $`s` and a topological embedding on $`s`.
 -/
 
 public section
@@ -45,10 +49,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ∞ω} {P : Type*} [TopologicalSpace P] [ChartedSpace H' P] [IsManifold J n P]
   {f₀ f₁ : C^n⟮I, M; J, N⟯}
 
-/-- Postcompose a smooth isotopy with a map `k` which is a local diffeomorphism at every point of
-a set `s` containing the motion, and a topological embedding on `s`. The endpoints `g₀` and `g₁`
-are supplied as bundled maps agreeing with `k ∘ f₀` and `k ∘ f₁`, since `k` itself need not be
-smooth away from `s`. -/
+/-- Postcompose a smooth isotopy with a map {lean}`k` which is a local diffeomorphism at every point
+of a set {lean}`s` containing the motion, and a topological embedding on {lean}`s`. The endpoints
+{lean}`g₀` and {lean}`g₁` are supplied as bundled maps agreeing with $`k \circ f_0` and
+$`k \circ f_1`, since {lean}`k` itself need not be smooth away from {lean}`s`. -/
 def postcomp (K : SmoothIsotopy f₀ f₁) (k : N → P) {s : Set N} (hKs : ∀ p, K p ∈ s)
     (hk : ∀ y ∈ s, IsLocalDiffeomorphAt J J n k y) (hks : IsEmbedding (s.domRestrict k))
     (g₀ g₁ : C^n⟮I, M; J, P⟯) (hg₀ : ∀ x, g₀ x = k (f₀ x)) (hg₁ : ∀ x, g₁ x = k (f₁ x)) :

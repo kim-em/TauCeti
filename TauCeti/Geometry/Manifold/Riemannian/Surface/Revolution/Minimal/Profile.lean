@@ -13,14 +13,16 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Metric
 
+set_option doc.verso true
+
 /-!
 # The first integral of a minimal revolution profile
 
-The minimal-profile ODE `g' (f'² + g'²) + f (f' g'' - g' f'') = 0` is the
-minimal-surface (`H = 0`) equation for the surface of revolution of the profile `(f, g)`
-where the radius and speed are positive. In an arbitrary regular parameter it has the first
-integral `f g' / sqrt (f'² + g'²)`. Its vanishing gives a horizontal planar profile; a nonzero
-flux gives a catenoid profile. No arclength or height parametrization is assumed.
+The minimal-profile ODE $`g' (f'^2 + g'^2) + f (f' g'' - g' f'') = 0` is the minimal-surface
+($`H = 0`) equation for the surface of revolution of the profile $`(f, g)` where the radius and
+speed are positive. In an arbitrary regular parameter it has the first integral
+$`f(g') / \operatorname{sqrt}(f'^2 + g'^2)`. Its vanishing gives a horizontal planar profile; a
+nonzero flux gives a catenoid profile. No arclength or height parametrization is assumed.
 -/
 
 public noncomputable section

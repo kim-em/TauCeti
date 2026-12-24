@@ -11,46 +11,51 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Curve
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariables
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Null
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian volume of a one-dimensional manifold
 
-The Riemannian volume of a one-dimensional Riemannian manifold `M` is its arclength measure: in a
-parametrization `γ` of a part of `M` by a real parameter, the Riemannian Jacobian of `γ` is the
-speed `‖γ'‖`, so that the change of variables formula for the Riemannian volume reads
-`∫ φ ∂vol = ∫ ‖γ' t‖ * φ (γ t) dt`.
+The Riemannian volume of a one-dimensional Riemannian manifold $`M` is its arclength measure: in a
+parametrization $`\gamma` of a part of $`M` by a real parameter, the Riemannian Jacobian of
+$`\gamma` is the speed $`\|\gamma'\|`, so that the change of variables formula for the Riemannian
+volume reads
+$`\int \varphi \, \partial\operatorname{vol} = \int \|\gamma'(t)\| \cdot \varphi(\gamma(t)) \, dt`.
 
-Two kinds of parametrizations are treated. An arc is parametrized by a `C^n` partial
-diffeomorphism, with `n ≠ 0`, from `ℝ` to `M`. A closed curve is parametrized by a periodic local
-diffeomorphism `γ : ℝ → M` which is injective on the interior of a period interval. The remaining
-endpoint of the interval is sent to a single point, which has volume zero, so `γ` carries the
-speed-weighted Lebesgue measure
-on any period interval to the Riemannian volume on the range of `γ`. A diffeomorphism from
-`AddCircle p` onto `M`, read on `ℝ`, is such a parametrization of all of `M`.
+Two kinds of parametrizations are treated. An arc is parametrized by a $`C^n` partial
+diffeomorphism, with $`n \ne 0`, from $`\mathbb{R}` to $`M`. A closed curve is parametrized by a
+periodic local diffeomorphism $`\gamma : \mathbb{R} \to M` which is injective on the interior of a
+period interval. The remaining endpoint of the interval is sent to a single point, which has volume
+zero, so $`\gamma` carries the speed-weighted Lebesgue measure on any period interval to the
+Riemannian volume on the range of $`\gamma`. A diffeomorphism from {name}`AddCircle` $`p` onto $`M`,
+read on $`\mathbb{R}`, is such a parametrization of all of $`M`.
 
-The model space of `M` is any one-dimensional real normed space, and `M` may have boundary.
+The model space of $`M` is any one-dimensional real normed space, and $`M` may have boundary.
 
 ## Main results
 
-* `TauCeti.riemannianJacobian_singleton`: the Riemannian Jacobian of a curve with respect to the
-  basis `1` of `ℝ` is its speed.
-* `PartialDiffeomorph.map_withDensity_enorm_curveVelocity`: a `C^n` partial diffeomorphism,
-  with `n ≠ 0`, from `ℝ` to `M` carries the speed-weighted Lebesgue measure on its source to the
-  Riemannian volume on its target.
-* `PartialDiffeomorph.setLIntegral_riemannianVolume_eq_enorm_curveVelocity_mul`: the
+* {forward}`TauCeti.riemannianJacobian_singleton`: the Riemannian Jacobian of a curve with respect
+  to the basis $`1` of $`\mathbb{R}` is its speed.
+* {forward}`PartialDiffeomorph.map_withDensity_enorm_curveVelocity`: a $`C^n` partial
+  diffeomorphism, with $`n \ne 0`, from $`\mathbb{R}` to $`M` carries the speed-weighted Lebesgue
+  measure on its source to the Riemannian volume on its target.
+* {forward}`PartialDiffeomorph.setLIntegral_riemannianVolume_eq_enorm_curveVelocity_mul`: the
   corresponding formula for integrals over the target.
-* `IsLocalDiffeomorph.map_withDensity_enorm_curveVelocity_of_periodic`: a periodic local
-  diffeomorphism `γ : ℝ → M`, injective on the interior of a period interval, carries the
-  speed-weighted Lebesgue measure on that interval to the Riemannian volume on its range.
-* `IsLocalDiffeomorph.setIntegral_riemannianVolume_range_of_periodic`: the corresponding formula
-  for Bochner integrals, as an interval integral over a period.
-* `Diffeomorph.map_withDensity_enorm_curveVelocity_addCircle` and
-  `Diffeomorph.integral_riemannianVolume_addCircle`: the two formulas for a diffeomorphism from
-  `AddCircle p` onto `M`.
+* {forward}`IsLocalDiffeomorph.map_withDensity_enorm_curveVelocity_of_periodic`: a periodic local
+  diffeomorphism $`\gamma : \mathbb{R} \to M`, injective on the interior of a period interval,
+  carries the speed-weighted Lebesgue measure on that interval to the Riemannian volume on its
+  range.
+* {forward}`IsLocalDiffeomorph.setIntegral_riemannianVolume_range_of_periodic`: the corresponding
+  formula for Bochner integrals, as an interval integral over a period.
+* {forward}`Diffeomorph.map_withDensity_enorm_curveVelocity_addCircle` and
+  {forward}`Diffeomorph.integral_riemannianVolume_addCircle`: the two formulas for a diffeomorphism
+  from {name}`AddCircle` $`p` onto $`M`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2.
 -/
 
 open Bundle MeasureTheory Set TauCeti.Manifold
@@ -65,7 +70,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The Riemannian Jacobian of a curve with respect to the basis `1` of `ℝ` is its speed. -/
+/-- The Riemannian Jacobian of a curve with respect to the basis $`1` of $`\mathbb{R}` is its speed.
+-/
 @[simp]
 theorem riemannianJacobian_singleton {ι : Type*} [Fintype ι] [DecidableEq ι] [Unique ι]
     (γ : ℝ → M) (t : ℝ) :
@@ -78,9 +84,9 @@ variable [IsManifold I 1 M] [FiniteDimensional ℝ E]
 
 /-! ### Arcs -/
 
-/-- A `C^n` partial diffeomorphism `Φ`, with `n ≠ 0`, from `ℝ` to a one-dimensional Riemannian
-manifold carries the Lebesgue measure on its source, weighted by the speed of `Φ`, to the
-Riemannian volume on its target. -/
+/-- A $`C^n` partial diffeomorphism {lean}`Φ`, with $`n \ne 0`, from $`\mathbb{R}` to a
+one-dimensional Riemannian manifold carries the Lebesgue measure on its source, weighted by the
+speed of {lean}`Φ`, to the Riemannian volume on its target. -/
 theorem _root_.PartialDiffeomorph.map_withDensity_enorm_curveVelocity
     {n : ℕ∞ω} (Φ : PartialDiffeomorph 𝓘(ℝ) I ℝ M n) (hn : n ≠ 0) :
     Measure.map Φ ((volume.restrict Φ.source).withDensity fun t ↦ ‖curveVelocity I Φ t‖ₑ) =
@@ -88,10 +94,10 @@ theorem _root_.PartialDiffeomorph.map_withDensity_enorm_curveVelocity
   simpa only [Module.Basis.addHaar_singleton, riemannianJacobian_singleton, ofReal_norm] using
     Φ.map_withDensity_riemannianJacobian hn (Module.Basis.singleton (Fin 1) ℝ)
 
-/-- **Change of variables** over the target of a `C^n` partial diffeomorphism `Φ`, with `n ≠ 0`,
-from `ℝ` to a one-dimensional Riemannian manifold: the integral of `φ` over the target against
-Riemannian volume is the integral of `φ ∘ Φ` over the source, weighted by the speed of `Φ`.
-The nonnegative weight need not be measurable. -/
+/-- *Change of variables* over the target of a $`C^n` partial diffeomorphism {lean}`Φ`, with
+$`n \ne 0`, from $`\mathbb{R}` to a one-dimensional Riemannian manifold: the integral of {lean}`φ`
+over the target against Riemannian volume is the integral of $`\varphi \circ \Phi` over the source,
+weighted by the speed of {lean}`Φ`. The nonnegative weight need not be measurable. -/
 theorem _root_.PartialDiffeomorph.setLIntegral_riemannianVolume_eq_enorm_curveVelocity_mul
     {n : ℕ∞ω} (Φ : PartialDiffeomorph 𝓘(ℝ) I ℝ M n) (hn : n ≠ 0) (φ : M → ℝ≥0∞) :
     ∫⁻ y in Φ.target, φ y ∂riemannianVolume I M =
@@ -101,10 +107,10 @@ theorem _root_.PartialDiffeomorph.setLIntegral_riemannianVolume_eq_enorm_curveVe
 
 /-! ### Closed curves -/
 
-/-- A `p`-periodic `C^n` local diffeomorphism `γ` from `ℝ` to a Riemannian manifold, with `n ≠ 0`,
-which is injective on the open interval `(a, a + p)`, carries the Lebesgue measure on the period
-interval `(a, a + p]`, weighted by the speed of `γ`, to the Riemannian volume on the range of
-`γ`. -/
+/-- A {lean}`p`-periodic $`C^n` local diffeomorphism {lean}`γ` from $`\mathbb{R}` to a Riemannian
+manifold, with $`n \ne 0`, which is injective on the open interval $`(a, a + p)`, carries the
+Lebesgue measure on the period interval $`(a, a + p]`, weighted by the speed of {lean}`γ`, to the
+Riemannian volume on the range of {lean}`γ`. -/
 theorem _root_.IsLocalDiffeomorph.map_withDensity_enorm_curveVelocity_of_periodic
     {n : ℕ∞ω} {γ : ℝ → M} {p : ℝ} (hγ : IsLocalDiffeomorph 𝓘(ℝ) I n γ) (hn : n ≠ 0)
     (hper : γ.Periodic p) (hp : 0 < p) (a : ℝ) (hinj : InjOn γ (Ioo a (a + p))) :
@@ -123,10 +129,11 @@ theorem _root_.IsLocalDiffeomorph.map_withDensity_enorm_curveVelocity_of_periodi
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- For a `p`-periodic `C^n` local diffeomorphism `γ` from `ℝ` to a Riemannian manifold, with
-`n ≠ 0`, which is injective on the open interval `(a, a + p)`, the integral of `f` over the range
-of `γ` against the Riemannian volume is the integral over a period of `f ∘ γ` weighted by the
-speed of `γ`. The integrand need not be measurable or integrable. -/
+/-- For a {lean}`p`-periodic $`C^n` local diffeomorphism {lean}`γ` from $`\mathbb{R}` to a
+Riemannian manifold, with $`n \ne 0`, which is injective on the open interval $`(a, a + p)`, the
+integral of {lean}`f` over the range of {lean}`γ` against the Riemannian volume is the integral over
+a period of $`f \circ \gamma` weighted by the speed of {lean}`γ`. The integrand need not be
+measurable or integrable. -/
 theorem _root_.IsLocalDiffeomorph.setIntegral_riemannianVolume_range_of_periodic
     {n : ℕ∞ω} {γ : ℝ → M} {p : ℝ} (hγ : IsLocalDiffeomorph 𝓘(ℝ) I n γ) (hn : n ≠ 0)
     (hper : γ.Periodic p) (hp : 0 < p) (a : ℝ) (hinj : InjOn γ (Ioo a (a + p))) (f : M → G) :
@@ -144,11 +151,11 @@ theorem _root_.IsLocalDiffeomorph.setIntegral_riemannianVolume_range_of_periodic
     (hγ.isLocalDiffeomorphOn (Ioo a (a + p))).setIntegral_riemannianVolume_image hn
       measurableSet_Ioo hinj (Module.Basis.singleton (Fin 1) ℝ) f
 
-/-! ### Parametrizations by `AddCircle p` -/
+/-! ### Parametrizations by {name}`AddCircle` $`p` -/
 
-/-- A `C^n` diffeomorphism `e` from `AddCircle p` onto a Riemannian manifold `M`, with `n ≠ 0`,
-read on `ℝ`, carries the Lebesgue measure on the period interval `(a, a + p]`, weighted by the
-speed of `t ↦ e t`, to the Riemannian volume of `M`. -/
+/-- A $`C^n` diffeomorphism {lean}`e` from {lean}`AddCircle p` onto a Riemannian manifold {lean}`M`,
+with $`n \ne 0`, read on $`\mathbb{R}`, carries the Lebesgue measure on the period interval
+$`(a, a + p]`, weighted by the speed of $`t \mapsto e t`, to the Riemannian volume of {lean}`M`. -/
 theorem _root_.Diffeomorph.map_withDensity_enorm_curveVelocity_addCircle {n : ℕ∞ω} {p : ℝ}
     [Fact (0 < p)] (e : AddCircle p ≃ₘ^n⟮𝓘(ℝ), I⟯ M) (hn : n ≠ 0) (a : ℝ) :
     Measure.map (fun t : ℝ ↦ e t) ((volume.restrict (Ioc a (a + p))).withDensity
@@ -163,10 +170,10 @@ theorem _root_.Diffeomorph.map_withDensity_enorm_curveVelocity_addCircle {n : �
     (e.surjective.comp QuotientAddGroup.mk_surjective).range_eq
   rwa [hrange, Measure.restrict_univ] at h
 
-/-- For a `C^n` diffeomorphism `e` from `AddCircle p` onto a Riemannian manifold `M`, with
-`n ≠ 0`, the integral of `f` against the Riemannian volume of `M` is the integral over a period of
-`t ↦ f (e t)` weighted by the speed of `t ↦ e t`. No measurability or integrability
-assumption on `f` is needed. -/
+/-- For a $`C^n` diffeomorphism {lean}`e` from {lean}`AddCircle p` onto a Riemannian manifold
+{lean}`M`, with $`n \ne 0`, the integral of {lean}`f` against the Riemannian volume of {lean}`M` is
+the integral over a period of {lean}`fun t ↦ f (e t)` weighted by the speed of $`t \mapsto e t`. No
+measurability or integrability assumption on {lean}`f` is needed. -/
 theorem _root_.Diffeomorph.integral_riemannianVolume_addCircle {n : ℕ∞ω} {p : ℝ}
     [Fact (0 < p)] (e : AddCircle p ≃ₘ^n⟮𝓘(ℝ), I⟯ M) (hn : n ≠ 0) (a : ℝ) (f : M → G) :
     ∫ y, f y ∂riemannianVolume I M =

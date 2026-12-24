@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Trivialization
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Transition
 
+set_option doc.verso true
+
 /-!
 # Intrinsic normal vector bundles in manifolds
 
@@ -19,9 +21,9 @@ Local coordinates use a fixed complement to the differential in tangent charts, 
 with any chosen model of the codimension. These are the normal bundles needed for tubular
 neighbourhoods in an arbitrary ambient manifold.
 
-The construction combines `normalSpaceEquivOfComplement` and
-`normalSpaceTrivializationOfComplement`. For the tubular-neighbourhood context, see
-M. Hirsch, *Differential Topology*, Chapter 4, §§5–6.
+The construction combines {forward}`TauCeti.SmoothEmbedding.normalSpaceEquivOfComplement` and
+{forward}`TauCeti.SmoothEmbedding.normalSpaceTrivializationOfComplement`. For the
+tubular-neighbourhood context, see M. Hirsch, _Differential Topology_, Chapter 4, §§5–6.
 -/
 
 public section
@@ -45,7 +47,7 @@ variable {𝕜 E V P H G M N : Type*} [NontriviallyNormedField 𝕜]
 
 section ChartData
 
-/-! ### Normal chart data
+/-! ## Normal chart data
 
 A normal chart datum packages a base set, a complement to the differential, and the continuity
 of the resulting quotient coordinate. Its trivialization and transition formulas need neither
@@ -141,8 +143,8 @@ private theorem NormalChartData.contMDiffOn_coordChangeL {m : ℕ∞ω}
       d₀.invertible d₁.invertible (d₀.continuous_coordinate_apply f hn)
       (d₁.continuous_coordinate_apply f hn)
 
-/-- If a continuous map `g` sends `x` into the base set of a normal chart datum, then `g y` stays
-in that base set for all `y` near `x`. -/
+/-- If a continuous map {lean}`g` sends {lean}`x` into the base set of a normal chart datum, then
+$`g(y)` stays in that base set for all $`y` near {lean}`x`. -/
 private theorem NormalChartData.eventually_mem_baseSet
     {f : SmoothEmbedding I J n M N} {hn : n ≠ 0} {x₀ : M}
     (d : NormalChartData (P := P) f hn x₀) {X : Type*} [TopologicalSpace X] {g : X → M}
@@ -246,10 +248,11 @@ private theorem normalSpaceTrivialization_eq (f : SmoothEmbedding I J n M N) (hn
   rw [NormalChartData.baseSet_trivialization]
   exact (normalChartData f hn hdim x).mem_baseSet
 
-/-- The preferred intrinsic normal coordinates at `x₀` invert by one fixed complementary
-representative: their base set lies in the source and ambient charts at `x₀`, and over it the
-normal vector with coordinates `w` is the normal class of the ambient tangent vector whose
-coordinates in the tangent chart at `f x₀` are `B w`, for a fixed `B : P →L[𝕜] V`. -/
+/-- The preferred intrinsic normal coordinates at {lean}`x₀` invert by one fixed complementary
+representative: their base set lies in the source and ambient charts at {lean}`x₀`, and over it the
+normal vector with coordinates $`w` is the normal class of the ambient tangent vector whose
+coordinates in the tangent chart at {lean}`f x₀` are $`B(w)`, for a fixed $`B`, a continuous
+{lean}`𝕜`-linear map from {lean}`P` to {lean}`V`. -/
 theorem exists_normalSpaceTrivialization_symm_apply
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 V - Module.finrank 𝕜 E) (x₀ : M) :
@@ -375,13 +378,13 @@ end Topological
 
 section ContMDiff
 
-/-! ### The `C^m` vector bundle
+/-! ### The $`C^m` vector bundle
 
-Here the manifolds are assumed `C^(m + 1)`, and the `C^1` structures used by the normal spaces
+Here the manifolds are assumed $`C^{m + 1}`, and the $`C^1` structures used by the normal spaces
 are derived from that assumption inside each statement. -/
 
-/-- Transition operators for the preferred intrinsic normal coordinates are `C^m` for a
-`C^n` embedding when `m + 1 ≤ n`. -/
+/-- Transition operators for the preferred intrinsic normal coordinates are $`C^m` for a
+$`C^n` embedding when $`m + 1 \le n`. -/
 theorem contMDiffOn_normalSpaceTrivialization_coordChangeL {m : ℕ∞ω}
     [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)
@@ -398,8 +401,8 @@ theorem contMDiffOn_normalSpaceTrivialization_coordChangeL {m : ℕ∞ω}
   simp only [normalSpaceTrivialization_eq, NormalChartData.baseSet_trivialization]
   exact NormalChartData.contMDiffOn_coordChangeL f hn hm _ _
 
-/-- The intrinsic normal spaces of a `C^n` embedding form a `C^m` vector bundle when
-`m + 1 ≤ n`, retaining their quotient total-space topology. -/
+/-- The intrinsic normal spaces of a $`C^n` embedding form a $`C^m` vector bundle when
+$`m + 1 \le n`, retaining their quotient total-space topology. -/
 theorem normalSpaceContMDiffVectorBundle {m : ℕ∞ω}
     [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)

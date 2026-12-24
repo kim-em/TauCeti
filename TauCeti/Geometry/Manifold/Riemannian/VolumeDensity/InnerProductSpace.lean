@@ -11,22 +11,27 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian volume of a Euclidean space
 
-For a finite-dimensional real inner product space `E`, viewed as a Riemannian manifold modelled
+For a finite-dimensional real inner product space $`E`, viewed as a Riemannian manifold modelled
 on itself with its standard metric, the chart Gram matrix in the identity chart is the Gram matrix
-of the model basis, so the chart volume is the volume measure of `E`. Hence the Riemannian volume
+of the model basis, so the chart volume is the volume measure of $`E`. Hence the Riemannian volume
 of a Euclidean space is its volume measure. On the real line this computes the volume of an
 intrinsic ball as twice its radius.
 
-Ported from Giada Franz's `ForTauCeti` formalization.
+Ported from Giada Franz's the external project ForTauCeti formalization.
 
 ## Main results
 
-* `TauCeti.riemannianVolume_eq_volume`: the Riemannian volume of `E` is `volume`.
-* `TauCeti.riemannianVolume_riemannianEDist_lt_real`: the volume of a real-line intrinsic ball.
+* {forward}`TauCeti.riemannianVolume_eq_volume`: the Riemannian volume of $`E` is
+  {name}`MeasureTheory.MeasureSpace.volume`.
+* {forward}`TauCeti.riemannianVolume_riemannianEDist_lt_real`: the volume of a real-line intrinsic
+  ball.
 -/
 
 public section
@@ -45,7 +50,7 @@ local instance instIsContinuousRiemannianBundleInnerProductSpace :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, E)) (n := ∞)
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- In the identity chart of `E`, the Gram matrix of the standard metric is that of the model
+/-- In the identity chart of {lean}`E`, the Gram matrix of the standard metric is that of the model
 basis. -/
 private theorem chartGramMatrix_innerProductSpace (α z : E) :
     chartGramMatrix (I := 𝓘(ℝ, E)) α z = Matrix.gram ℝ (Module.finBasis ℝ E) := by

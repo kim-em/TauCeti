@@ -13,6 +13,9 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Geometry.Manifold.Measure.Chart.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume in a chart
@@ -23,37 +26,43 @@ measure on the source of each preferred manifold chart and proves that the resul
 agree on chart overlaps. The compatibility theorem is the descent input for assembling the
 Riemannian volume measure on the whole manifold.
 
-The coordinate Lebesgue measure is `Module.finBasis ℝ E |>.addHaar`, matching the basis used by
-`TauCeti.chartVolumeDensity`. The overlap proof applies Mathlib's change-of-variables theorem to
-the extended chart transition and uses
-`TauCeti.chartVolumeDensity_symm_apply_changeChart_fderivWithin` for its Jacobian factor.
+The coordinate Lebesgue measure is the {name}`Module.Basis.addHaar` measure of the basis
+{name}`Module.finBasis` of the real model space, matching the basis used by
+{name}`TauCeti.chartVolumeDensity`. The overlap proof applies Mathlib's change-of-variables theorem
+to the extended chart transition and uses
+{name}`TauCeti.chartVolumeDensity_symm_apply_changeChart_fderivWithin` for its Jacobian factor.
 
 The construction works without an orientation and for manifolds with boundary or corners. It
-follows J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+follows J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
 Proposition 2.44.
 
 ## Main definitions
 
-* `TauCeti.chartRiemannianVolume`: the Riemannian volume measure supplied by one preferred chart.
+* {forward}`TauCeti.chartRiemannianVolume`: the Riemannian volume measure supplied by one preferred
+  chart.
 
 ## Main results
 
-* `TauCeti.continuousOn_chartVolumeDensity_extChartAt_symm`: the chart density of a continuous
-  metric, read in coordinates, is continuous on the chart target.
-* `TauCeti.exists_ball_subset_target_chartVolumeDensity_mem_Icc`: on a small coordinate ball about
-  the chart image of a point `α`, whose chart preimage lies in a given neighbourhood of `α`, the
-  chart density is within a factor `1 ± δ` of its value at `α`.
-* `TauCeti.aemeasurable_ofReal_chartVolumeDensity_extChartAt_symm`: it is a.e.-measurable on
-  every measurable subset of the chart target.
-* `TauCeti.chartRiemannianVolume_apply`: the coordinate integral formula.
-* `TauCeti.setLIntegral_chartRiemannianVolume`, `TauCeti.setIntegral_chartRiemannianVolume`:
-  integration against a chart volume in coordinates.
-* `TauCeti.chartRiemannianVolume_restrict_source`: a chart volume is supported on its source.
-* `TauCeti.chartRiemannianVolume_restrict_overlap`: chart volume measures agree on overlaps.
-* `TauCeti.map_addHaar_eq_chartVolumeDensity_inv_smul_volume`: in coordinates which are
+* {forward}`TauCeti.continuousOn_chartVolumeDensity_extChartAt_symm`: the chart density of a
+  continuous metric, read in coordinates, is continuous on the chart target.
+* {forward}`TauCeti.exists_ball_subset_target_chartVolumeDensity_mem_Icc`: on a small coordinate
+  ball about the chart image of a point $`\alpha`, whose chart preimage lies in a given
+  neighbourhood of $`\alpha`, the chart density is within a factor $`1 \pm \delta` of its value at
+  $`\alpha`.
+* {forward}`TauCeti.aemeasurable_ofReal_chartVolumeDensity_extChartAt_symm`: it is a.e.-measurable
+  on every measurable subset of the chart target.
+* {forward}`TauCeti.chartRiemannianVolume_apply`: the coordinate integral formula.
+* {forward}`TauCeti.setLIntegral_chartRiemannianVolume`,
+  {forward}`TauCeti.setIntegral_chartRiemannianVolume`: integration against a chart volume in
+  coordinates.
+* {forward}`TauCeti.chartRiemannianVolume_restrict_source`: a chart volume is supported on its
+  source.
+* {forward}`TauCeti.chartRiemannianVolume_restrict_overlap`: chart volume measures agree on
+  overlaps.
+* {forward}`TauCeti.map_addHaar_eq_chartVolumeDensity_inv_smul_volume`: in coordinates which are
   orthonormal for the metric at the chart centre, the coordinate measure is the volume of
   Euclidean space divided by the chart density at the centre.
-* `TauCeti.exists_equiv_map_addHaar_eq_smul_volume`: such coordinates exist at every point.
+* {forward}`TauCeti.exists_equiv_map_addHaar_eq_smul_volume`: such coordinates exist at every point.
 -/
 
 public section
@@ -102,9 +111,9 @@ theorem continuousOn_chartVolumeDensity_extChartAt_symm
 
 omit [MeasurableSpace M] [BorelSpace M] in
 open scoped Topology in
-/-- Around the chart image of `α` there is a coordinate ball in the chart target whose chart
-preimage lies in a given neighbourhood `U` of `α`, and on which the chart density of a continuous
-metric is within a factor `1 ± δ` of its value at `α`. -/
+/-- Around the chart image of {lean}`α` there is a coordinate ball in the chart target whose chart
+preimage lies in a given neighbourhood {lean}`U` of {lean}`α`, and on which the chart density of a
+continuous metric is within a factor $`1 \pm \delta` of its value at {lean}`α`. -/
 theorem exists_ball_subset_target_chartVolumeDensity_mem_Icc
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [I.Boundaryless] (α : M)
     {δ : ℝ} (hδ : 0 < δ) {U : Set M} (hU : U ∈ 𝓝 α) :
@@ -159,8 +168,8 @@ private def chartVolumeDensityData
         intro y hy
         exact Set.piecewise_eq_of_mem _ _ _ hy }
 
-/-- The local Riemannian volume measure supplied by the preferred chart at `α`. It is supported
-on the source of that chart. -/
+/-- The local Riemannian volume measure supplied by the preferred chart at {lean}`α`. It is
+supported on the source of that chart. -/
 def chartRiemannianVolume
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] (α : M) : Measure M :=
   (((Module.finBasis ℝ E).addHaar.withDensity (chartVolumeDensityData (I := I) α).toFun).comap
@@ -195,9 +204,10 @@ theorem integrable_chartRiemannianVolume_iff
   exact integrable_congr (hd.mono fun y hy ↦ by
     simp only [hy, ENNReal.toReal_ofReal (chartVolumeDensity_nonneg _ _)])
 
-/-- **Integration in coordinates** against a chart volume measure: the integral of `φ` over a
-measurable set `s` is the coordinate integral, over the image of the part of `s` in the chart
-source, of `φ` read in the chart times the chart density. No measurability of `φ` is needed. -/
+/-- *Integration in coordinates* against a chart volume measure: the integral of {lean}`φ` over a
+measurable set {lean}`s` is the coordinate integral, over the image of the part of {lean}`s` in the
+chart source, of {lean}`φ` read in the chart times the chart density. No measurability of {lean}`φ`
+is needed. -/
 theorem setLIntegral_chartRiemannianVolume
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     (α : M) {s : Set M} (hs : MeasurableSet s) (φ : M → ℝ≥0∞) :
@@ -233,10 +243,10 @@ theorem setLIntegral_chartRiemannianVolume
   · rw [d.eq_on_target (htarget hy)]
     exact ENNReal.ofReal_lt_top
 
-/-- **Integration in coordinates** against a chart volume measure, for Bochner integrals: the
-integral of `φ` over a measurable set `s` is the coordinate integral, over the image of the part of
-`s` in the chart source, of `φ` read in the chart weighted by the chart density. No measurability
-or integrability of `φ` is needed. -/
+/-- *Integration in coordinates* against a chart volume measure, for Bochner integrals: the integral
+of {lean}`φ` over a measurable set {lean}`s` is the coordinate integral, over the image of the part
+of {lean}`s` in the chart source, of {lean}`φ` read in the chart weighted by the chart density. No
+measurability or integrability of {lean}`φ` is needed. -/
 theorem setIntegral_chartRiemannianVolume
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -332,8 +342,9 @@ theorem chartRiemannianVolume_restrict_source
   simp only [extChartAt_source, inter_assoc, inter_self]
 
 omit [MeasurableSpace M] [BorelSpace M] in
-/-- On the overlap of two chart sources, the `α` coordinate density is the `β` coordinate density
-times the absolute Jacobian determinant of the change of chart, read at the `α` coordinates. -/
+/-- On the overlap of two chart sources, the {lean}`α` coordinate density is the {lean}`β`
+coordinate density times the absolute Jacobian determinant of the change of chart, read at the
+{lean}`α` coordinates. -/
 private theorem ofReal_chartVolumeDensity_eq_mul_abs_det (α β : M) {x : M}
     (hxα : x ∈ (extChartAt I α).source) (hxβ : x ∈ (extChartAt I β).source) :
     ENNReal.ofReal (chartVolumeDensity (I := I) α x) =
@@ -349,9 +360,9 @@ private theorem ofReal_chartVolumeDensity_eq_mul_abs_det (α β : M) {x : M}
   rw [(extChartAt I α).left_inv hxα] at h
   rw [h, ENNReal.ofReal_mul (abs_nonneg _)]
 
-/-- Coordinate form of the cocycle condition: on a measurable subset `t` of the overlap of two
-chart sources, the `α` and `β` coordinate integrals of the chart densities over the images of `t`
-agree. -/
+/-- Coordinate form of the cocycle condition: on a measurable subset {lean}`t` of the overlap of two
+chart sources, the {lean}`α` and {lean}`β` coordinate integrals of the chart densities over the
+images of {lean}`t` agree. -/
 private theorem setLIntegral_chartVolumeDensity_image_eq (α β : M) {t : Set M}
     (ht : MeasurableSet t)
     (htα : t ⊆ (extChartAt I α).source) (htβ : t ⊆ (extChartAt I β).source) :
@@ -420,9 +431,10 @@ theorem chartRiemannianVolume_restrict_overlap
 
 omit [MeasurableSpace M] [BorelSpace M] in
 open InnerProductSpace in
-/-- **Orthonormal coordinates at the chart centre.** Let `L` carry the metric at `α`, read through
-the tangent chart at `α`, to the inner product of a Euclidean space `F`. Then `L` carries the
-coordinate measure to the volume of `F` divided by the chart density at `α`. -/
+/-- *Orthonormal coordinates at the chart centre.* Let {lean}`L` carry the metric at {lean}`α`, read
+through the tangent chart at {lean}`α`, to the inner product of a Euclidean space {lean}`F`. Then
+{lean}`L` carries the coordinate measure to the volume of {lean}`F` divided by the chart density at
+{lean}`α`. -/
 theorem map_addHaar_eq_chartVolumeDensity_inv_smul_volume {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] (α : M)
     (L : E ≃L[ℝ] F)
@@ -458,10 +470,10 @@ theorem map_addHaar_eq_chartVolumeDensity_inv_smul_volume {F : Type*} [NormedAdd
   simp [hd]
 
 omit [MeasurableSpace M] [BorelSpace M] in
-/-- Coordinates at `p` which are orthonormal for the metric at `p`: a continuous linear
-equivalence `L` of the model space with Euclidean space, matching the metric at `p` through an
-isometry `O` of the tangent space, and carrying the coordinate Haar measure to the Euclidean
-volume divided by the chart density at `p`. -/
+/-- Coordinates at {lean}`p` which are orthonormal for the metric at {lean}`p`: a continuous linear
+equivalence $`L` of the model space with Euclidean space, matching the metric at {lean}`p` through
+an isometry $`O` of the tangent space, and carrying the coordinate Haar measure to the Euclidean
+volume divided by the chart density at {lean}`p`. -/
 theorem exists_equiv_map_addHaar_eq_smul_volume (p : M) :
     ∃ L : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),
       (∃ O : TangentSpace I p ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),

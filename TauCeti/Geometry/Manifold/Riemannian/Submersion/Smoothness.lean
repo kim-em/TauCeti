@@ -10,29 +10,33 @@ public import TauCeti.Geometry.Manifold.Riemannian.Adjoint
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth horizontal and vertical projections
 
-The orthogonal horizontal and vertical projections of a Riemannian submersion are regular
-sections of the endomorphism bundle of its source tangent bundle. In particular, they send
-regular vector fields to regular vector fields, by `ContMDiff.clm_bundle_apply`. This allows
-covariant differentiation of the horizontal and vertical parts of a field, as needed in the
-fundamental equations of a submersion. Projecting a global section extension
-(`FiberBundle.exists_contMDiff_section_eq`) onto the vertical bundle likewise extends any vertical
-tangent vector to a global `C^n` vertical vector field (`exists_contMDiff_mem_ker`).
+The orthogonal horizontal and vertical projections of a Riemannian submersion are regular sections
+of the endomorphism bundle of its source tangent bundle. In particular, they send regular vector
+fields to regular vector fields, by {name}`ContMDiff.clm_bundle_apply`. This allows covariant
+differentiation of the horizontal and vertical parts of a field, as needed in the fundamental
+equations of a submersion. Projecting a global section extension
+({name}`FiberBundle.exists_contMDiff_section_eq`) onto the vertical bundle likewise extends any
+vertical tangent vector to a global $`C^n` vertical vector field
+({forward (full := TauCeti.IsRiemannianSubmersion.exists_contMDiff_mem_ker)}`exists_contMDiff_mem_ker`).
 
-The projections are the native `Submodule.starProjection` maps for the kernel of the
+The projections are the native {name}`Submodule.starProjection` maps for the kernel of the
 differential and its orthogonal complement, with the given Riemannian metric. There is no
 auxiliary choice of splitting. Horizontal projection is computed by differentiating and then
 horizontally lifting; vertical projection is its complement. The regularity proof uses
-`ContMDiffAt.mfderiv_adjoint_apply`, so it takes account of both varying metrics.
+{name}`ContMDiffAt.mfderiv_adjoint_apply`, so it takes account of both varying metrics.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, §1.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 2.
 -/
 
 public section
@@ -65,8 +69,8 @@ variable
 
 include h
 
-/-- The horizontal orthogonal projections of a smooth Riemannian submersion form a `C^n`
-endomorphism field when both metrics are `C^n`, for `n ≤ ∞`. -/
+/-- The horizontal orthogonal projections of a smooth Riemannian submersion form a $`C^n`
+endomorphism field when both metrics are $`C^n`, for $`n \le \infty`. -/
 theorem contMDiff_starProjection_orthogonal_ker (hn : n + 1 ≤ ∞) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -96,8 +100,8 @@ theorem contMDiff_starProjection_orthogonal_ker (hn : n + 1 ≤ ∞) :
   exact hs.contMDiffAt (e.open_baseSet.mem_nhds
     (FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) a))
 
-/-- The vertical orthogonal projections of a smooth Riemannian submersion form a `C^n`
-endomorphism field when both metrics are `C^n`, for `n ≤ ∞`. -/
+/-- The vertical orthogonal projections of a smooth Riemannian submersion form a $`C^n`
+endomorphism field when both metrics are $`C^n`, for $`n \le \infty`. -/
 theorem contMDiff_starProjection_ker (hn : n + 1 ≤ ∞) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -119,8 +123,8 @@ variable [T2Space M] [IsManifold I ∞ M] [IsManifold J 1 N]
 
 include h
 
-/-- Extend a vertical tangent vector at `x` to a global `C^n` vertical vector field on `M`, for
-`C^n` metrics and `n + 1 ≤ ∞`. -/
+/-- Extend a vertical tangent vector at {lean}`x` to a global $`C^n` vertical vector field on
+{lean}`M`, for $`C^n` metrics and $`n + 1 \le \infty`. -/
 theorem exists_contMDiff_mem_ker (n : ℕ∞ω)
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J n F (fun y : N ↦ TangentSpace J y)]

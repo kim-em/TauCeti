@@ -8,49 +8,56 @@ module
 public import TauCeti.Analysis.Calculus.WittenLaplacian.DifferentialForm
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Euclidean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten Laplacian of a Euclidean space
 
-Let `V` be a finite-dimensional real inner product space of dimension `n`, regarded as a manifold
-with its standard Riemannian metric (`riemannianMetricVectorSpace`) and the constant orientation
-`Manifold.Orientation.model o` of an orientation `o` of `V`. Its Hodge star and codifferential
-are those of the oriented inner product space `V` (`TauCeti.RoughForm.hodgeStar_model`,
-`TauCeti.SmoothForm.codifferential_model_apply`). This file shows that so are its Witten operators,
-defined from the tangent spaces with their Riemannian inner products, acting on forms
-`V → V [⋀^Fin k]→L[ℝ] ℝ`:
+Let $`V` be a finite-dimensional real inner product space of dimension $`n`, regarded as a manifold
+with its standard Riemannian metric ({name}`riemannianMetricVectorSpace`) and the constant
+orientation ({name (full := TauCeti.Manifold.Orientation.model)}`Manifold.Orientation.model`) given
+by an orientation $`o` of $`V`. Its Hodge star and
+codifferential are those of the oriented inner product space $`V`
+({name}`TauCeti.RoughForm.hodgeStar_model`, {name}`TauCeti.SmoothForm.codifferential_model_apply`).
+This file shows that so are its Witten operators, defined from the tangent spaces with their
+Riemannian inner products, acting on forms: maps from $`V` to the continuous alternating maps
+$`V^k \to \mathbb{R}` indexed by $`\mathrm{Fin}\,k` ({name}`ContinuousAlternatingMap`):
 
-* the Witten differential `d_t = e^{-t f} d e^{t f}` is `TauCeti.wittenExtDeriv`
-  (`TauCeti.wittenExtDerivₗ_modelSpace_val`), and the Witten codifferential
-  `d_t^* = e^{t f} d^* e^{-t f}` is `Orientation.wittenCodifferential`
-  (`TauCeti.wittenCodifferential_model_val`);
-* the Witten Laplacian `Δ_t = d_t^* d_t + d_t d_t^*` is `δ_t d_t + d_t δ_t` for these operators
-  (`TauCeti.wittenLaplacian_model_add_one_add_one_apply`), with only `δ_t d_t` in degree `0` and
-  only `d_t δ_t` in the top degree.
+* the Witten differential $`d_t = e^{-t f} d e^{t f}` is {name}`TauCeti.wittenExtDeriv`
+  ({forward}`TauCeti.wittenExtDerivₗ_modelSpace_val`), and the Witten codifferential
+  $`d_t^* = e^{t f} d^* e^{-t f}` is {name}`Orientation.wittenCodifferential`
+  ({forward}`TauCeti.wittenCodifferential_model_val`);
+* the Witten Laplacian $`\Delta_t = d_t^* d_t + d_t d_t^*` is $`\delta_t d_t + d_t \delta_t` for
+  these operators ({forward}`TauCeti.wittenLaplacian_model_add_one_add_one_apply`), with only
+  $`\delta_t d_t` in degree $`0` and only $`d_t \delta_t` in the top degree.
 
-So Witten's frame formula of `TauCeti.Analysis.Calculus.WittenLaplacian.DifferentialForm` computes
-the Witten Laplacian of `V`. This is the local model of the Witten Laplacian near a critical point
-where the metric is Euclidean. The Hessian term `K_f(x)` of the Witten Laplacian, the coefficient
-of `t` in `Δ_t = Δ + t K_f + t² |df|²` (`TauCeti.wittenHessianEnd`), is given in every orthonormal
-basis by Witten's frame formula on every oriented Riemannian manifold, in particular on `V`
-(`TauCeti.wittenHessianEnd_apply`).
+So Witten's frame formula of {module}`TauCeti.Analysis.Calculus.WittenLaplacian.DifferentialForm`
+computes the Witten Laplacian of $`V`. This is the local model of the Witten Laplacian near a
+critical point where the metric is Euclidean. The Hessian term $`K_f(x)` of the Witten Laplacian,
+the coefficient of $`t` in $`\Delta_t = \Delta + t K_f + t^2 |df|^2`
+({name}`TauCeti.wittenHessianEnd`), is given in every orthonormal basis by Witten's frame formula on
+every oriented Riemannian manifold, in particular on $`V`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Frame")}`TauCeti.wittenHessianEnd_apply`).
 
 ## Main results
 
-* `TauCeti.wittenExtDerivₗ_modelSpace_val`, `TauCeti.wittenCodifferential_model_val`: the Witten
-  differential and Witten codifferential of `V` as a Riemannian manifold are those of the inner
-  product space `V`, with pointwise versions `TauCeti.wittenExtDerivₗ_modelSpace_apply` and
-  `TauCeti.wittenCodifferential_model_apply`.
-* `TauCeti.wittenLaplacian_model_add_one_add_one_apply`,
-  `TauCeti.wittenLaplacian_model_zero_add_one_apply`,
-  `TauCeti.wittenLaplacian_model_add_one_zero_apply`: so is its Witten Laplacian, in intermediate
-  degrees, in degree `0` and in the top degree.
+* {forward}`TauCeti.wittenExtDerivₗ_modelSpace_val`,
+  {forward}`TauCeti.wittenCodifferential_model_val`: the Witten differential and Witten
+  codifferential of $`V` as a Riemannian manifold are those of the inner product space $`V`, with
+  pointwise versions {forward}`TauCeti.wittenExtDerivₗ_modelSpace_apply` and
+  {forward}`TauCeti.wittenCodifferential_model_apply`.
+* {forward}`TauCeti.wittenLaplacian_model_add_one_add_one_apply`,
+  {forward}`TauCeti.wittenLaplacian_model_zero_add_one_apply`,
+  {forward}`TauCeti.wittenLaplacian_model_add_one_zero_apply`: so is its Witten Laplacian, in
+  intermediate degrees, in degree $`0` and in the top degree.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340, §2.
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340, §2.
 -/
 
 public section
@@ -65,8 +72,8 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {n : ℕ} [Fact (finrank ℝ V = n)] (o : _root_.Orientation ℝ V (Fin n)) {k l : ℕ}
 
-/-- The Witten differential of a form on `V` is the Witten differential `TauCeti.wittenExtDeriv`
-of the inner product space `V`. -/
+/-- The Witten differential of a form on {lean}`V` is the Witten differential
+{name}`TauCeti.wittenExtDeriv` of the inner product space {lean}`V`. -/
 theorem wittenExtDerivₗ_modelSpace_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ)
     (φ : SmoothForm 𝓘(ℝ, V) V ℝ k) (x : V) :
     (wittenExtDerivₗ f t k φ).val x = wittenExtDeriv f t φ.val x := by
@@ -76,17 +83,18 @@ theorem wittenExtDerivₗ_modelSpace_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯)
   simp only [wittenExtDerivₗ_def, coe_expSMulEquiv, mextDerivₗ_apply, neg_mul]
   exact congrArg (Real.exp (-(t * f x)) • ·) (mextDeriv_eq_extDeriv _ x)
 
-/-- The Witten differential of forms on `V` is the Witten differential `TauCeti.wittenExtDeriv` of
-the inner product space `V`, as an equality of forms `V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ`. -/
+/-- The Witten differential of forms on {lean}`V` is the Witten differential
+{name}`TauCeti.wittenExtDeriv` of the inner product space {lean}`V`, as an equality of forms
+{lean}`V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ`. -/
 theorem wittenExtDerivₗ_modelSpace_val (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ)
     (φ : SmoothForm 𝓘(ℝ, V) V ℝ k) :
     ((wittenExtDerivₗ f t k φ).val : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) =
       wittenExtDeriv f t (φ.val : V → V [⋀^Fin k]→L[ℝ] ℝ) :=
   funext (wittenExtDerivₗ_modelSpace_apply f t φ)
 
-/-- The Witten codifferential of a form on `V`, for the constant orientation `o` and the standard
-Riemannian metric, is the Witten codifferential `Orientation.wittenCodifferential` of the oriented
-inner product space `V`. -/
+/-- The Witten codifferential of a form on {lean}`V`, for the constant orientation {lean}`o` and the
+standard Riemannian metric, is the Witten codifferential {name}`Orientation.wittenCodifferential` of
+the oriented inner product space {lean}`V`. -/
 theorem wittenCodifferential_model_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ) (hkl : k + 1 + l = n)
     (β : SmoothForm 𝓘(ℝ, V) V ℝ (k + 1)) (x : V) :
     (wittenCodifferential (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
@@ -104,9 +112,10 @@ theorem wittenCodifferential_model_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (
   -- form on `V`, which is definitional since `TangentSpace 𝓘(ℝ, V) y` is `V`.
   rfl
 
-/-- The Witten codifferential of forms on `V`, for the constant orientation `o` and the standard
-Riemannian metric, is the Witten codifferential `Orientation.wittenCodifferential` of the oriented
-inner product space `V`, as an equality of forms `V → V [⋀^Fin k]→L[ℝ] ℝ`. -/
+/-- The Witten codifferential of forms on {lean}`V`, for the constant orientation {lean}`o` and the
+standard Riemannian metric, is the Witten codifferential {name}`Orientation.wittenCodifferential` of
+the oriented inner product space {lean}`V`, as an equality of forms {lean}`V → V [⋀^Fin k]→L[ℝ] ℝ`.
+-/
 theorem wittenCodifferential_model_val (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ) (hkl : k + 1 + l = n)
     (β : SmoothForm 𝓘(ℝ, V) V ℝ (k + 1)) :
     ((wittenCodifferential (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
@@ -116,11 +125,11 @@ theorem wittenCodifferential_model_val (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t 
         (β.val : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) :=
   funext (wittenCodifferential_model_apply o f t hkl β)
 
-/-- **The Witten Laplacian of a Euclidean space.** Strictly between degree `0` and the top degree,
-the Witten Laplacian `Δ_t = d_t^* d_t + d_t d_t^*` of a form on `V`, for the constant orientation
-`o` and the standard Riemannian metric, is computed by the Witten differential
-`TauCeti.wittenExtDeriv` and the Witten codifferential `Orientation.wittenCodifferential` of the
-oriented inner product space `V`. -/
+/-- *The Witten Laplacian of a Euclidean space.* Strictly between degree $`0` and the top degree,
+the Witten Laplacian $`\Delta_t = d_t^* d_t + d_t d_t^*` of a form on {lean}`V`, for the constant
+orientation {lean}`o` and the standard Riemannian metric, is computed by the Witten differential
+{name}`TauCeti.wittenExtDeriv` and the Witten codifferential
+{name}`Orientation.wittenCodifferential` of the oriented inner product space {lean}`V`. -/
 theorem wittenLaplacian_model_add_one_add_one_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ)
     (hkl : k + 1 + (l + 1) = n) (α : SmoothForm 𝓘(ℝ, V) V ℝ (k + 1)) (x : V) :
     (wittenLaplacian (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
@@ -138,9 +147,9 @@ theorem wittenLaplacian_model_add_one_add_one_apply (f : C^∞⟮𝓘(ℝ, V), V
   -- forms on `V`, which is definitional since `TangentSpace 𝓘(ℝ, V) y` is `V`.
   rfl
 
-/-- In degree `0` the Witten Laplacian `Δ_t = d_t^* d_t` of a function on `V`, for the constant
-orientation `o` and the standard Riemannian metric, is `δ_t d_t` for the Witten operators of the
-oriented inner product space `V`. -/
+/-- In degree $`0` the Witten Laplacian $`\Delta_t = d_t^* d_t` of a function on {lean}`V`, for the
+constant orientation {lean}`o` and the standard Riemannian metric, is $`\delta_t d_t` for the Witten
+operators of the oriented inner product space {lean}`V`. -/
 theorem wittenLaplacian_model_zero_add_one_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ)
     (hl : 0 + (l + 1) = n) (α : SmoothForm 𝓘(ℝ, V) V ℝ 0) (x : V) :
     (wittenLaplacian (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o
@@ -151,9 +160,9 @@ theorem wittenLaplacian_model_zero_add_one_apply (f : C^∞⟮𝓘(ℝ, V), V; �
   rw [wittenLaplacian_def, SmoothForm.laplacian_zero_add_one _ _ hl (by omega),
     wittenCodifferential_model_apply, wittenExtDerivₗ_modelSpace_val]
 
-/-- In the top degree the Witten Laplacian `Δ_t = d_t d_t^*` of a form on `V`, for the constant
-orientation `o` and the standard Riemannian metric, is `d_t δ_t` for the Witten operators of the
-oriented inner product space `V`. -/
+/-- In the top degree the Witten Laplacian $`\Delta_t = d_t d_t^*` of a form on {lean}`V`, for the
+constant orientation {lean}`o` and the standard Riemannian metric, is $`d_t \delta_t` for the Witten
+operators of the oriented inner product space {lean}`V`. -/
 theorem wittenLaplacian_model_add_one_zero_apply (f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯) (t : ℝ)
     (hk : k + 1 + 0 = n) (α : SmoothForm 𝓘(ℝ, V) V ℝ (k + 1)) (x : V) :
     (wittenLaplacian (Manifold.Orientation.model (I := 𝓘(ℝ, V)) o

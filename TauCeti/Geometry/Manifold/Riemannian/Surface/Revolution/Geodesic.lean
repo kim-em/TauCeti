@@ -10,25 +10,27 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Opens
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Clairaut
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.ConstantSpeed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesics and Clairaut's theorem for surfaces of revolution
 
-For the genuine induced Riemannian metric on an open regular parameter domain, the native
-geodesic equation is the angular/meridional second-order system. Clairaut's angular momentum
-is constant on each connected time domain with unique derivatives. Eliminating the angular
-velocity through the angular momentum turns the meridional equation into an equation for the
-meridional coordinate alone
-(`TauCeti.SurfaceOfRevolution.derivWithin_derivWithin_snd_eq_of_isGeodesicCurveOn`). Coordinate
-velocities and accelerations use derivatives within that domain; the angle form includes the speed
-factor.
+For the genuine induced Riemannian metric on an open regular parameter domain, the native geodesic
+equation is the angular/meridional second-order system. Clairaut's angular momentum is constant on
+each connected time domain with unique derivatives. Eliminating the angular velocity through the
+angular momentum turns the meridional equation into an equation for the meridional coordinate alone
+({forward}`TauCeti.SurfaceOfRevolution.derivWithin_derivWithin_snd_eq_of_isGeodesicCurveOn`).
+Coordinate velocities and accelerations use derivatives within that domain; the angle form includes
+the speed factor.
 
 Ported from Yangyang Li's formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/tree/b442a9f3077a4be3823b712ec92b2335dd34e771/ForTauCeti/Geometry/Manifold/Riemannian/Surface/Revolution).
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_,
   [electronic edition](https://academicweb.nd.edu/~lnicolae/Lectures.pdf),
   Example 5.1.16 and Theorem 5.1.17, pp. 211–212.
 -/
@@ -139,9 +141,10 @@ theorem isGeodesicCurveOn_iff {γ : ℝ → U} {s : Set ℝ} (hs : UniqueDiffOn 
   simp only [Prod.fst_add, Prod.snd_add, Prod.fst_zero, Prod.snd_zero, neg_div]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith [h₁, h₂]
 
-/-- **The meridional geodesic equation with the angular velocity eliminated.** Along a geodesic
-whose Clairaut angular momentum is `a` at the parameter `t`, the meridional coordinate `v` satisfies
-`v'' = f'(v) a² / (f(v)³ (f'(v)² + g'(v)²)) − (f' f'' + g' g'')(v) / (f'(v)² + g'(v)²) · (v')²`
+/-- *The meridional geodesic equation with the angular velocity eliminated.* Along a geodesic whose
+Clairaut angular momentum is {lean}`a` at the parameter {lean}`t`, the meridional coordinate $`v`
+satisfies
+$`v'' = f'(v) a^2 / (f(v)^3 (f'(v)^2 + g'(v)^2)) - (f' f'' + g' g'')(v) / (f'(v)^2 + g'(v)^2) \cdot (v')^2`
 there. -/
 theorem derivWithin_derivWithin_snd_eq_of_isGeodesicCurveOn {γ : ℝ → U} {s : Set ℝ}
     (hγ : IsGeodesicCurveOn IP γ s) {t a : ℝ} (ht : t ∈ s)

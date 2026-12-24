@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Trivialization
 public import TauCeti.Geometry.Manifold.MFDeriv.NormalCoordinates
 
+set_option doc.verso true
+
 /-!
 # Smooth transitions of intrinsic normal coordinates
 
 Fixed complementary coordinates for the normal spaces of an embedding have smooth transition
 operators on their overlaps. When the product of the source and complementary model spaces is
-complete, the transitions of a `C^n` embedding are `C^m` when `m + 1 ≤ n`, including smooth
+complete, the transitions of a $`C^n` embedding are $`C^m` when $`m + 1 \le n`, including smooth
 and analytic orders. The source and ambient manifolds may have corners.
 
 The transition takes a complementary representative in the old ambient tangent chart, changes
@@ -22,7 +24,7 @@ the actual local normal-bundle trivializations with this operator formula. Thus 
 bundle constructions can use the quotient topology and the existing complementary charts without
 assuming regularity of their transitions.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the normal-bundle
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the normal-bundle
 construction preceding Theorem 6.24.
 -/
 
@@ -94,8 +96,8 @@ section Regularity
 
 variable [NormedAddCommGroup P] [NormedSpace 𝕜 P]
 
-/-- The complementary normal trivializations have `C^m` transition operators on their
-base-set overlaps for a `C^n` embedding with `m + 1 ≤ n`, provided the product of the source
+/-- The complementary normal trivializations have $`C^m` transition operators on their
+base-set overlaps for a $`C^n` embedding with $`m + 1 \le n`, provided the product of the source
 and complementary model spaces is complete. This supplies the transition regularity needed
 to assemble the intrinsic normal spaces as a smooth vector bundle. -/
 theorem contMDiffOn_normalSpaceTrivializationOfComplement_coordChangeL [CompleteSpace (E × P)]

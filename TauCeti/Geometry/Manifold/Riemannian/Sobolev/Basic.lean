@@ -9,56 +9,63 @@ public import Mathlib.Analysis.FunctionalSpaces.SobolevInequality
 public import TauCeti.Geometry.Manifold.Riemannian.ChartCutoff
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev inequality on a closed Riemannian manifold
 
-Let `M` be a compact manifold without boundary, of dimension `n`, with a continuous Riemannian
-metric and its Riemannian volume `dV`. For `1 ≤ p` and the Sobolev conjugate exponent `p'` given by
-`1 / p' = 1 / p - 1 / n`, the **Sobolev inequality** says that there is a constant `C` with
+Let $`M` be a compact manifold without boundary, of dimension $`n`, with a continuous Riemannian
+metric and its Riemannian volume $`dV`. For $`1 \le p` and the Sobolev conjugate exponent $`p'`
+given by $`1 / p' = 1 / p - 1 / n`, the *Sobolev inequality* says that there is a constant $`C` with
 
-`‖u‖_{L^{p'}} ≤ C (‖∇u‖_{Lᵖ} + ‖u‖_{Lᵖ})`
+$`\|u\|_{L^{p'}} \le C (\|\nabla u\|_{L^p} + \|u\|_{L^p})`
 
-for every `C¹` function `u` (`TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_add`). For
-`n > 2` and `p = 2` the exponent `p'` is the critical exponent `2 n / (n - 2)`, and the inequality
-bounds the `L^{2n/(n-2)}` norm of `u` by its `H¹` norm
-(`TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_two_add`). This is the a priori estimate
-behind the continuous embedding of `H¹(M)` into `L^{2n/(n-2)}(M)`, and the denominator bound of the
-Yamabe quotient.
+for every $`C^1` function $`u`
+({forward}`TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_add`). For $`n > 2` and $`p = 2`
+the exponent $`p'` is the critical exponent $`2 n / (n - 2)`, and the inequality bounds the
+$`L^{2n/(n-2)}` norm of $`u` by its $`H^1` norm
+({forward}`TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_two_add`). This is the a priori
+estimate behind the continuous embedding of $`H^1(M)` into $`L^{2n/(n-2)}(M)`, and the denominator
+bound of the Yamabe quotient.
 
 The proof localizes the Gagliardo–Nirenberg–Sobolev inequality on the model space,
-`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`, exactly as Trudinger's inequality is localized in
-`TauCeti.Geometry.Manifold.Riemannian.Trudinger`. Near each point `c`, in a coordinate ball around
-the chart image of `c`, the chart density is comparable to its value at `c` and the coordinate
-derivative of every function is bounded by a fixed multiple of the length of its gradient. A bump
-function equal to `1` on a smaller coordinate ball cuts `u` off to a compactly supported `C¹`
-function on the model space, whose derivative has `Lᵖ` norm at most a constant times
-`‖∇u‖_{Lᵖ} + ‖u‖_{Lᵖ}` (`ContDiffBump.eLpNorm_fderiv_mul_comp_extChartAt_symm_le`).
-The flat inequality then bounds the `L^{p'}` norm of `u` over the chart preimage of the smaller
-ball (`TauCeti.Manifold.exists_mem_nhds_eLpNorm_restrict_le_mul_eLpNorm_mgradient_add`), and
-finitely many such neighbourhoods cover `M`.
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`, exactly as Trudinger's inequality is
+localized in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Trudinger`. Near each point
+$`c`, in a coordinate ball around the chart image of $`c`, the chart density is comparable to its
+value at $`c` and the coordinate derivative of every function is bounded by a fixed multiple of the
+length of its gradient. A bump function equal to $`1` on a smaller coordinate ball cuts $`u` off to
+a compactly supported $`C^1` function on the model space, whose derivative has $`L^p` norm at most a
+constant times $`\|\nabla u\|_{L^p} + \|u\|_{L^p}`
+({name}`ContDiffBump.eLpNorm_fderiv_mul_comp_extChartAt_symm_le`). The flat inequality then bounds
+the $`L^{p'}` norm of $`u` over the chart preimage of the smaller ball
+({forward}`TauCeti.Manifold.exists_mem_nhds_eLpNorm_restrict_le_mul_eLpNorm_mgradient_add`), and
+finitely many such neighbourhoods cover $`M`.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_mem_nhds_eLpNorm_restrict_le_mul_eLpNorm_mgradient_add`: the local
-  Sobolev inequality, near any point of a manifold without boundary.
-* `TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_add`: the Sobolev inequality on a
-  closed Riemannian manifold.
-* `TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_two_add`: its form for `p = 2` and the
-  critical exponent `2 n / (n - 2)`.
-* `TauCeti.Manifold.exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add`: the same
-  inequality squared and written with integrals,
-  `(∫ |u| ^ p' dV) ^ (2 / p') ≤ K (∫ |∇u|² dV + ∫ u² dV)` for `p' = 2 n / (n - 2)`.
-* `TauCeti.Manifold.sum_integral_norm_mgradient_mul_sq_le`: localizing the Dirichlet energy along
-  a partition of unity by squares `∑ᵢ gᵢ² = 1` on a compact manifold,
-  `∑ᵢ ∫ |∇(gᵢ u)|² dV ≤ (1 + δ) ∫ |∇u|² dV + (1 + δ⁻¹) G ∫ u² dV` when `∑ᵢ |∇gᵢ|² ≤ G`.
+* {forward}`TauCeti.Manifold.exists_mem_nhds_eLpNorm_restrict_le_mul_eLpNorm_mgradient_add`: the
+  local Sobolev inequality, near any point of a manifold without boundary.
+* {forward}`TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_add`: the Sobolev inequality on
+  a closed Riemannian manifold.
+* {forward}`TauCeti.Manifold.exists_eLpNorm_le_mul_eLpNorm_mgradient_two_add`: its form for $`p = 2`
+  and the critical exponent $`2 n / (n - 2)`.
+* {forward}`TauCeti.Manifold.exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add`: the
+  same inequality squared and written with integrals,
+  $`\left(\int |u|^{p'} \, dV\right)^{2 / p'} \le K \left(\int |\nabla u|^2 \, dV + \int u^2 \, dV\right)`
+  for $`p' = 2 n / (n - 2)`.
+* {forward}`TauCeti.Manifold.sum_integral_norm_mgradient_mul_sq_le`: localizing the Dirichlet energy
+  along a partition of unity by squares $`\sum_i g_i^2 = 1` on a compact manifold,
+  $`\sum_i \int |\nabla(g_i u)|^2 \, dV \le (1 + \delta) \int |\nabla u|^2 \, dV + (1 + \delta^{-1}) G \int u^2 \, dV`
+  when $`\sum_i |\nabla g_i|^2 \le G`.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Chapter 2.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Chapter 2.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), Chapter 3.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2.
 -/
 
 public section
@@ -81,10 +88,11 @@ variable [MeasurableSpace M] [BorelSpace M]
 
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
-/-- **The Sobolev inequality near a point.** Let `1 ≤ p` and let `p'` be the Sobolev conjugate
-exponent, `1 / p' = 1 / p - 1 / n`, on a manifold without boundary of dimension `n > 0` with a
-continuous Riemannian metric. Every point `c` has a neighbourhood `V` with a constant `C` such that
-`‖u‖_{L^{p'}(V)} ≤ C (‖∇u‖_{Lᵖ} + ‖u‖_{Lᵖ})` for every `C¹` function `u`. -/
+/-- *The Sobolev inequality near a point.* Let $`1 \le p` and let {lean}`p'` be the Sobolev
+conjugate exponent, $`1 / p' = 1 / p - 1 / n`, on a manifold without boundary of dimension $`n > 0`
+with a continuous Riemannian metric. Every point {lean}`c` has a neighbourhood $`V` with a constant
+$`C` such that $`\|u\|_{L^{p'}(V)} \le C (\|\nabla u\|_{L^p} + \|u\|_{L^p})` for every $`C^1`
+function $`u`. -/
 theorem exists_mem_nhds_eLpNorm_restrict_le_mul_eLpNorm_mgradient_add [LindelofSpace M]
     {p p' : ℝ≥0} (hp : 1 ≤ p) (hn : 0 < finrank ℝ E)
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ E : ℝ)⁻¹) (c : M) :
@@ -144,10 +152,10 @@ theorem exists_mem_nhds_eLpNorm_restrict_le_mul_eLpNorm_mgradient_add [LindelofS
         rw [ENNReal.coe_toNNReal (by finiteness)]
         ring
 
-/-- **The Sobolev inequality on a closed Riemannian manifold.** Let `1 ≤ p` and let `p'` be the
-Sobolev conjugate exponent, `1 / p' = 1 / p - 1 / n`, on a compact manifold without boundary of
-dimension `n > 0` with a continuous Riemannian metric. There is a constant `C` such that
-`‖u‖_{L^{p'}} ≤ C (‖∇u‖_{Lᵖ} + ‖u‖_{Lᵖ})` for every `C¹` function `u`. -/
+/-- *The Sobolev inequality on a closed Riemannian manifold.* Let $`1 \le p` and let {lean}`p'` be
+the Sobolev conjugate exponent, $`1 / p' = 1 / p - 1 / n`, on a compact manifold without boundary of
+dimension $`n > 0` with a continuous Riemannian metric. There is a constant $`C` such that
+$`\|u\|_{L^{p'}} \le C (\|\nabla u\|_{L^p} + \|u\|_{L^p})` for every $`C^1` function $`u`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_mgradient_add [CompactSpace M] {p p' : ℝ≥0} (hp : 1 ≤ p)
     (hn : 0 < finrank ℝ E) (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ E : ℝ)⁻¹) :
     ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
@@ -179,9 +187,10 @@ theorem exists_eLpNorm_le_mul_eLpNorm_mgradient_add [CompactSpace M] {p p' : ℝ
         Finset.sum_le_sum fun c _ ↦ hC c u hu
     _ = _ := by push_cast; rw [Finset.sum_mul]
 
-/-- **The Sobolev inequality for `H¹` on a closed Riemannian manifold.** On a compact manifold
-without boundary of dimension `n > 2` with a continuous Riemannian metric, there is a constant `C`
-such that `‖u‖_{L^{2n/(n-2)}} ≤ C (‖∇u‖_{L²} + ‖u‖_{L²})` for every `C¹` function `u`. -/
+/-- *The Sobolev inequality for $`H^1` on a closed Riemannian manifold.* On a compact manifold
+without boundary of dimension $`n > 2` with a continuous Riemannian metric, there is a constant $`C`
+such that $`\|u\|_{L^{2n/(n-2)}} \le C (\|\nabla u\|_{L^2} + \|u\|_{L^2})` for every $`C^1` function
+$`u`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_mgradient_two_add [CompactSpace M] (hn : 2 < finrank ℝ E) :
     ∃ C : ℝ≥0, ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
       eLpNorm u (ENNReal.ofReal (2 * finrank ℝ E / (finrank ℝ E - 2))) (riemannianVolume I M) ≤
@@ -194,10 +203,11 @@ theorem exists_eLpNorm_le_mul_eLpNorm_mgradient_two_add [CompactSpace M] (hn : 2
     field_simp
   exact exists_eLpNorm_le_mul_eLpNorm_mgradient_add (I := I) (M := M) one_le_two (by omega) hp'
 
-/-- **The Sobolev inequality for `H¹` with integrals.** On a compact manifold without boundary of
-dimension `n > 2` with a continuous Riemannian metric, let `p' = 2 n / (n - 2)`. There is a constant
-`K > 0` such that `(∫ |u| ^ p' dV) ^ (2 / p') ≤ K (∫ |∇u|² dV + ∫ u² dV)` for every `C¹`
-function `u`. -/
+/-- *The Sobolev inequality for $`H^1` with integrals.* On a compact manifold without boundary of
+dimension $`n > 2` with a continuous Riemannian metric, let $`p' = 2 n / (n - 2)`. There is a
+constant $`K > 0` such that
+$`\left(\int |u|^{p'} \, dV\right)^{2 / p'} \le K \left(\int |\nabla u|^2 \, dV + \int u^2 \, dV\right)`
+for every $`C^1` function $`u`. -/
 theorem exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add [CompactSpace M]
     (hn : 2 < finrank ℝ E) :
     ∃ K, 0 < K ∧ ∀ u : M → ℝ, ContMDiff I 𝓘(ℝ) 1 u →
@@ -254,9 +264,11 @@ theorem exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add [CompactS
       ring
 
 omit [I.Boundaryless] in
-/-- **Localizing the Dirichlet energy along a partition of unity by squares.** On a compact
-manifold, if `∑ᵢ gᵢ² = 1` and `∑ᵢ |∇gᵢ|² ≤ G`, then for every `δ > 0` and `C¹` function `u`,
-`∑ᵢ ∫ |∇(gᵢ u)|² dV ≤ (1 + δ) ∫ |∇u|² dV + (1 + δ⁻¹) G ∫ u² dV`. -/
+/-- *Localizing the Dirichlet energy along a partition of unity by squares.* On a compact manifold,
+if $`\sum_i g_i^2 = 1` and $`\sum_i |\nabla g_i|^2 \le G`, then for every $`\delta > 0` and $`C^1`
+function {lean}`u`,
+$`\sum_i \int |\nabla(g_i u)|^2 \, dV \le (1 + \delta) \int |\nabla u|^2 \, dV + (1 + \delta^{-1}) G \int u^2 \, dV`.
+-/
 theorem sum_integral_norm_mgradient_mul_sq_le [CompactSpace M] {ι : Type*} [Fintype ι]
     {g : ι → M → ℝ} (hg : ∀ i, ContMDiff I 𝓘(ℝ) 1 (g i)) (hsum : ∀ x, ∑ i, g i x ^ 2 = 1)
     {G : ℝ} (hG : ∀ x, ∑ i, ‖mgradient I (g i) x‖ ^ 2 ≤ G) {u : M → ℝ}

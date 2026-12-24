@@ -10,14 +10,18 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Null
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume in basis-adapted Euclidean coordinates
 
-In the Euclidean coordinates of `TauCeti.Manifold.chartInvMap`, the Riemannian volume is Lebesgue
-measure weighted by the chart volume density. The change of variables transports almost-everywhere
-equalities and controls the norm of a pulled-back function wherever the density is bounded below.
-The function `TauCeti.chartWeighted` includes the density in the coordinate reading of a function.
+In the Euclidean coordinates of {name}`TauCeti.Manifold.chartInvMap`, the Riemannian volume is
+Lebesgue measure weighted by the chart volume density. The change of variables transports
+almost-everywhere equalities and controls the norm of a pulled-back function wherever the density is
+bounded below. The function {forward}`TauCeti.chartWeighted` includes the density in the coordinate
+reading of a function.
 
 The coordinate integrals and norm comparison are adapted from
 [TauCetiProject/TauCeti#40536](https://github.com/TauCetiProject/TauCeti/pull/40536).
@@ -41,20 +45,20 @@ section ChartFields
 
 variable [IsManifold I 1 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The reading `ρ (g ∘ ψ)` in the coordinates at `p` of a function `g` on `M`, weighted by the
-chart volume density `ρ`, where `ψ` is the inverse chart. Integrals against the Riemannian volume
-become Lebesgue integrals of such readings. -/
+/-- The reading $`\rho (g \circ \psi)` in the coordinates at {lean}`p` of a function {lean}`g` on
+{lean}`M`, weighted by the chart volume density $`\rho`, where $`\psi` is the inverse chart.
+Integrals against the Riemannian volume become Lebesgue integrals of such readings. -/
 def chartWeighted (p : M) (g : M → ℝ) (y : EuclideanSpace ℝ (Fin (finrank ℝ E))) : ℝ :=
   chartVolumeDensity (I := I) p (chartInvMap (I := I) p y) * g (chartInvMap (I := I) p y)
 
-/-- Unfolding lemma for `chartWeighted`. -/
+/-- Unfolding lemma for {name}`chartWeighted`. -/
 @[simp]
 theorem chartWeighted_apply (p : M) (g : M → ℝ) (y : EuclideanSpace ℝ (Fin (finrank ℝ E))) :
     chartWeighted (I := I) p g y =
       chartVolumeDensity (I := I) p (chartInvMap (I := I) p y) * g (chartInvMap (I := I) p y) :=
   (rfl)
 
-/-- Function-level unfolding lemma for `chartWeighted`. -/
+/-- Function-level unfolding lemma for {name}`chartWeighted`. -/
 theorem chartWeighted_def (p : M) (g : M → ℝ) :
     chartWeighted (I := I) p g =
       fun y ↦ chartVolumeDensity (I := I) p (chartInvMap (I := I) p y) *
@@ -125,8 +129,8 @@ theorem setIntegral_chartSet_riemannianVolume_eq_setIntegral_chartWeighted (p : 
     chartVolumeDensity (I := I) p ((extChartAt I p).symm z) *
       h ((extChartAt I p).symm z)).symm
 
-/-- A real function on `M` vanishing outside `chartSet p Ω` integrates over `M` to the
-density-weighted Euclidean integral over `Ω`. -/
+/-- A real function on {lean}`M` vanishing outside $`\operatorname{chartSet}(p, \Omega)` integrates
+over {lean}`M` to the density-weighted Euclidean integral over {lean}`Ω`. -/
 theorem integral_riemannianVolume_eq_setIntegral_chartWeighted (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -136,8 +140,8 @@ theorem integral_riemannianVolume_eq_setIntegral_chartWeighted (p : M)
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hsupp,
     setIntegral_chartSet_riemannianVolume_eq_setIntegral_chartWeighted p hΩt]
 
-/-- A `riemannianVolume`-null subset of `chartSet p Ω` corresponds to a Lebesgue null subset of
-`Ω`. -/
+/-- A {name}`riemannianVolume`-null subset of $`\operatorname{chartSet}(p, \Omega)` corresponds to a
+Lebesgue null subset of {lean}`Ω`. -/
 theorem ae_eq_restrict_chartSet_iff {G : Type*} (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -172,9 +176,9 @@ theorem ae_eq_restrict_chartSet_iff {G : Type*} (p : M)
     rw [← (finBasis ℝ E).measurePreserving_euclideanEquivL_symm.measure_preimage_emb hemb, hpre]
   rw [← himg, hvol]
 
-/-- If the chart density is at least `m > 0` on `Ω`, then `chartInvMap p` agrees almost everywhere
-on `Ω` with a measurable map pushing Lebesgue measure on `Ω` forward to at most `m⁻¹` times the
-Riemannian volume. -/
+/-- If the chart density is at least $`m > 0` on {lean}`Ω`, then $`\operatorname{chartInvMap}(p)`
+agrees almost everywhere on {lean}`Ω` with a measurable map pushing Lebesgue measure on {lean}`Ω`
+forward to at most $`m^{-1}` times the Riemannian volume. -/
 private theorem exists_measurable_map_le_smul_ae_eq_chartInvMap (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -226,8 +230,9 @@ private theorem exists_measurable_map_le_smul_ae_eq_chartInvMap (p : M)
   have hmemE : (finBasis ℝ E).euclideanEquivL.symm y ∈ ΩE := ⟨y, hy, rfl⟩
   simp only [Function.comp_apply, ψ, ψ₀, chartInvMap_apply, piecewise_eq_of_mem _ _ _ hmemE]
 
-/-- If the chart density is at least `m > 0` on `Ω`, precomposition with `chartInvMap p` multiplies
-`Lʳ` norms by at most `m^(-1/r)`: `‖f ∘ chartInvMap p‖_{Lʳ(Ω)} ≤ m^(-1/r) ‖f‖_{Lʳ(M)}`. -/
+/-- If the chart density is at least $`m > 0` on {lean}`Ω`, precomposition with
+$`\operatorname{chartInvMap}(p)` multiplies $`L^r` norms by at most $`m^{-1/r}`:
+$`\|f \circ \operatorname{chartInvMap}(p)\|_{L^r(\Omega)} \le m^{-1/r} \|f\|_{L^r(M)}`. -/
 theorem eLpNorm_comp_chartInvMap_le {G : Type*} [TopologicalSpace G] [ContinuousENorm G] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -240,8 +245,8 @@ theorem eLpNorm_comp_chartInvMap_le {G : Type*} [TopologicalSpace G] [Continuous
   exact (eLpNorm_congr_ae (hψ.fun_comp f)).symm.trans_le
     (eLpNorm_comp_le_of_map_le_smul hψm.aemeasurable hmap r)
 
-/-- Precomposition with `chartInvMap p` maps `Lʳ(M)` into `Lʳ(Ω)` whenever the chart density is
-bounded below on `Ω`. -/
+/-- Precomposition with $`\operatorname{chartInvMap}(p)` maps $`L^r(M)` into $`L^r(\Omega)` whenever
+the chart density is bounded below on {lean}`Ω`. -/
 theorem memLp_comp_chartInvMap {G : Type*} [TopologicalSpace G] [ContinuousENorm G] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -253,8 +258,9 @@ theorem memLp_comp_chartInvMap {G : Type*} [TopologicalSpace G] [ContinuousENorm
   exact ((hf.of_measure_le_smul ENNReal.ofReal_ne_top hmap).comp_of_map
     hψm.aemeasurable).ae_eq (hψ.fun_comp f)
 
-/-- If the chart density is at least `m > 0` on `Ω`, then the `L²(Ω)` norm of `f ∘ chartInvMap p`
-is at most `√m⁻¹` times the `L²(M)` norm of `f`. -/
+/-- If the chart density is at least $`m > 0` on {lean}`Ω`, then the $`L^2(\Omega)` norm of
+$`f \circ \operatorname{chartInvMap}(p)` is at most $`\sqrt{m}^{-1}` times the $`L^2(M)` norm of
+{lean}`f`. -/
 theorem norm_le_sqrt_inv_mul_of_ae_eq_comp_chartInvMap {G : Type*} [NormedAddCommGroup G] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -285,8 +291,9 @@ theorem continuousOn_chartVolumeDensity_chartInvMap (p : M)
     (continuousOn_chartVolumeDensity_extChartAt_symm p).comp
       (finBasis ℝ E).euclideanEquivL.symm.continuous.continuousOn hKt
 
-/-- Continuity of the density-weighted coordinate reading `chartWeighted p g` for a continuous
-Riemannian metric and a function `g` continuous on `chartInvMap p '' s`. -/
+/-- Continuity of the density-weighted coordinate reading {lean}`chartWeighted (I := I) p g` for a
+continuous Riemannian metric and a function {lean}`g` continuous on
+$`\operatorname{chartInvMap}(p) '' s`. -/
 theorem continuousOn_chartWeighted (p : M)
     {s : Set (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hs : MapsTo (finBasis ℝ E).euclideanEquivL.symm s (extChartAt I p).target)
@@ -297,7 +304,7 @@ theorem continuousOn_chartWeighted (p : M)
     (hg.comp (continuousOn_chartInvMap p hs) (mapsTo_image _ _))
 
 /-- On a chart domain with a positive lower density bound and a finite upper density bound,
-the density-weighted coordinate reading of an `Lʳ` function lies in `Lʳ` for every exponent. -/
+the density-weighted coordinate reading of an $`L^r` function lies in $`L^r` for every exponent. -/
 theorem memLp_chartWeighted [LindelofSpace M] [MeasurableSpace M] [BorelSpace M] (p : M)
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hΩt : MapsTo (finBasis ℝ E).euclideanEquivL.symm Ω (extChartAt I p).target)
@@ -329,8 +336,8 @@ theorem contDiffOn_chartVolumeDensity_chartInvMap (p : M)
   exact ((contMDiffOn_chartVolumeDensity (I := I) (n := ∞) p).comp
     (contMDiffOn_chartInvMap p hs) (mapsTo_chartInvMap_baseSet p hs)).contDiffOn
 
-/-- Smoothness of the density-weighted coordinate reading `chartWeighted p g` when the Riemannian
-metric is smooth and `g` is smooth on `chartInvMap p '' s`. -/
+/-- Smoothness of the density-weighted coordinate reading {lean}`chartWeighted (I := I) p g` when
+the Riemannian metric is smooth and {lean}`g` is smooth on $`\operatorname{chartInvMap}(p) '' s`. -/
 theorem contDiffOn_chartWeighted (p : M)
     {s : Set (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     (hs : MapsTo (finBasis ℝ E).euclideanEquivL.symm s (extChartAt I p).target)

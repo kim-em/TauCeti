@@ -8,30 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.Sobolev.LocalMap
 import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Topology.ContinuousOn.NhdsWithin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of local Sobolev maps from a surface
 
-The class `TauCeti.MemWkpLocMapOnGroupoid G J I p k u s` of local Sobolev maps from a surface `X`,
-tested in the charts of a structure groupoid `G`, into a manifold `M` has the sheaf property in
-the set `s ⊆ X`: it holds on `s` exactly when every point of `s` has a relative neighbourhood in
-`s` on which it holds, and on a union of open sets exactly when it holds on each of them. This is
-what allows membership to be checked near each point, for instance in a single pair of charts
-around it, and local solutions of equations on Sobolev maps, such as the weak pseudoholomorphic
-equation, to be glued along open covers. The results apply to Riemann surfaces without boundary
-(`TauCeti.MemWkpLocMapOn`, `TauCeti.MemWkpLocMap`) and to surfaces with boundary alike.
+The class {name}`TauCeti.MemWkpLocMapOnGroupoid` with arguments $`G`, $`J`, $`I`, $`p`, $`k`, $`u`,
+$`s` of local Sobolev maps from a surface $`X`, tested in the charts of a structure groupoid $`G`,
+into a manifold $`M` has the sheaf property in the set $`s \subseteq X`: it holds on $`s` exactly
+when every point of $`s` has a relative neighbourhood in $`s` on which it holds, and on a union of
+open sets exactly when it holds on each of them. This is what allows membership to be checked near
+each point, for instance in a single pair of charts around it, and local solutions of equations on
+Sobolev maps, such as the weak pseudoholomorphic equation, to be glued along open covers. The
+results apply to Riemann surfaces without boundary ({name}`TauCeti.MemWkpLocMapOn`,
+{name}`TauCeti.MemWkpLocMap`) and to surfaces with boundary alike.
 
 ## Main results
 
-* `TauCeti.memWkpLocMapOnGroupoid_iff_locally`, `TauCeti.memWkpLocMapGroupoid_iff_locally`: the
-  class is local on the surface.
-* `TauCeti.memWkpLocMapOnGroupoid_iSup_iff`: the sheaf property for open covers.
+* {forward}`TauCeti.memWkpLocMapOnGroupoid_iff_locally`,
+  {forward}`TauCeti.memWkpLocMapGroupoid_iff_locally`: the class is local on the surface.
+* {forward}`TauCeti.memWkpLocMapOnGroupoid_iSup_iff`: the sheaf property for open covers.
 
 ## Implementation notes
 
-The model vector space `F` of `I : ModelWithCorners ℝ F H`, in which the coordinate expressions
-`ψ.extend I ∘ u ∘ (φ.extend J)⁻¹` take values, is assumed complete, as for the planar locality
-theorem `TauCeti.memWkpLoc_iff_locally`.
+The model vector space $`F` of $`I : \operatorname{ModelWithCorners}(\mathbb{R}, F, H)`, in which
+the coordinate expressions
+$`\operatorname{extend}(\psi, I) \circ u \circ \operatorname{extend}(\varphi, J)^{-1}` take values,
+is assumed complete, as for the planar locality theorem {name}`TauCeti.memWkpLoc_iff_locally`.
 -/
 public section
 
@@ -47,8 +52,8 @@ variable {H' : Type*} [TopologicalSpace H'] {X : Type*} [TopologicalSpace X] [Ch
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {p : ENNReal} {k : ℕ} {u : X → M} {s : Set X}
 
-/-- **Locality.** A map is a local Sobolev map on `s` exactly when every point of `s` has a
-neighbourhood within `s` on which it is one. -/
+/-- *Locality.* A map is a local Sobolev map on {lean}`s` exactly when every point of {lean}`s` has
+a neighbourhood within {lean}`s` on which it is one. -/
 theorem memWkpLocMapOnGroupoid_iff_locally : MemWkpLocMapOnGroupoid G J I p k u s ↔
     ∀ x ∈ s, ∃ t ∈ 𝓝[s] x, MemWkpLocMapOnGroupoid G J I p k u t := by
   refine ⟨fun h _ _ ↦ ⟨s, self_mem_nhdsWithin, h⟩,
@@ -61,13 +66,13 @@ theorem memWkpLocMapOnGroupoid_iff_locally : MemWkpLocMapOnGroupoid G J I p k u 
     exact ⟨_, (φ.continuousOn_extend_symm (I := J) z hz.1).inter_preimage_inter_mem_nhdsWithin ht,
       hut.memWkpLoc_chart hφ hψ⟩
 
-/-- **Locality on the whole surface.** A map is a local Sobolev map exactly when every point
+/-- *Locality on the whole surface.* A map is a local Sobolev map exactly when every point
 has a neighbourhood on which it is one. -/
 theorem memWkpLocMapGroupoid_iff_locally : MemWkpLocMapGroupoid G J I p k u ↔
     ∀ x, ∃ t ∈ 𝓝 x, MemWkpLocMapOnGroupoid G J I p k u t := by
   simp [← memWkpLocMapOnGroupoid_univ, memWkpLocMapOnGroupoid_iff_locally (s := univ)]
 
-/-- **The sheaf property.** A map is a local Sobolev map on a union of open sets exactly when it
+/-- *The sheaf property.* A map is a local Sobolev map on a union of open sets exactly when it
 is one on each of them. -/
 theorem memWkpLocMapOnGroupoid_iSup_iff {ι : Type*} (W : ι → Opens X) :
     MemWkpLocMapOnGroupoid G J I p k u (⨆ i, W i : Opens X) ↔

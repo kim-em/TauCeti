@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 
+set_option doc.verso true
+
 /-!
 # Strict positivity of Riemannian volume integrals
 
-The Riemannian volume measure is positive on nonempty open sets. This file turns that local
-property into the strict `lintegral` positivity statement for continuous functions that are
-positive somewhere.
+The Riemannian volume measure is positive on nonempty open sets. This file turns that local property
+into the strict {name (full := MeasureTheory.lintegral)}`lintegral` positivity statement for
+continuous functions that are positive somewhere.
 -/
 
 public section

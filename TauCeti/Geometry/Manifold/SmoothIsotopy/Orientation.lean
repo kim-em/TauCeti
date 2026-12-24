@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Homogeneity
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Orientation
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Extend
 public import TauCeti.Geometry.Manifold.Orientation.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc theorem for oriented embeddings
@@ -21,38 +24,39 @@ Only orientation preservation at the centre is needed. Giving the target the opp
 also covers two orientation-reversing embeddings.
 
 This connects the intrinsic tangent-orientation condition to the chart determinant condition in
-`SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos`.
+{name (full := TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos)}`SmoothEmbedding.exists_smoothIsotopy_of_det_chartAt_mul_pos`.
 
 On a connected manifold the centres need not agree: this is the ambient disc theorem of Palais
-(`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt`). On every compact
-subset of `E`, one orientation-preserving embedding is the other followed by the final
+({forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt`). On every
+compact subset of $`E`, one orientation-preserving embedding is the other followed by the final
 diffeomorphism of a compactly supported diffeotopy. The homogeneity lemma
-(`TauCeti.exists_diffeotopy_final_apply_eq`) first moves the centre of the first embedding to the
-centre of the second by a compactly supported diffeotopy, whose final diffeomorphism preserves
-the orientation (`TauCeti.Diffeotopy.isOrientationPreservingAt_final`); the ambient disc theorem
-at a common centre (`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`) then
-finishes. That argument needs a σ-compact manifold. The relative form runs it in the open
-submanifold covered by the images of the two embeddings, which is σ-compact, and extends the
-result by the identity; taking `U` to be the whole manifold removes the σ-compactness assumption.
-This is what makes a connected sum independent of its balls.
+({name}`TauCeti.exists_diffeotopy_final_apply_eq`) first moves the centre of the first embedding to
+the centre of the second by a compactly supported diffeotopy, whose final diffeomorphism preserves
+the orientation ({name}`TauCeti.Diffeotopy.isOrientationPreservingAt_final`); the ambient disc
+theorem at a common centre
+({name}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_det_chartAt_mul_pos`) then finishes. That
+argument needs a σ-compact manifold. The relative form runs it in the open submanifold covered by
+the images of the two embeddings, which is σ-compact, and extends the result by the identity; taking
+$`U` to be the whole manifold removes the σ-compactness assumption. This is what makes a connected
+sum independent of its balls.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_isOrientationPreservingAt`: two
+* {forward}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_of_isOrientationPreservingAt`: two
   orientation-preserving embeddings with a common centre are isotopic relative to the centre.
-* `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt`: on a connected
-  manifold, two orientation-preserving embeddings agree on any compact set after an ambient
-  compactly supported diffeotopy.
-* `TauCeti.SmoothEmbedding.exists_diffeomorph_comp_eventuallyEq`: on a connected manifold, two
-  orientation-preserving embeddings agree near the origin after a diffeomorphism.
-* `TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_range_subset`:
-  the relative form, for two embeddings with images in a preconnected open set `U`; the
-  diffeotopy fixes every point outside a compact subset of `U`.
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt`: on a
+  connected manifold, two orientation-preserving embeddings agree on any compact set after an
+  ambient compactly supported diffeotopy.
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeomorph_comp_eventuallyEq`: on a connected manifold,
+  two orientation-preserving embeddings agree near the origin after a diffeomorphism.
+* {forward}`TauCeti.SmoothEmbedding.exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_range_subset`:
+  the relative form, for two embeddings with images in a preconnected open set $`U`; the diffeotopy
+  fixes every point outside a compact subset of $`U`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, §6, Theorem 6.6.
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, §6, Theorem 6.6.
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
 -/
 
 public noncomputable section
@@ -93,7 +97,7 @@ private theorem det_mul_pos_of_isOrientationPreservingAt
   rw [hdf, hdg]
   simpa only [← hef, ← heg] using! hprod
 
-/-- **The oriented common-centre disc theorem.** Two smooth embeddings that preserve the chosen
+/-- *The oriented common-centre disc theorem.* Two smooth embeddings that preserve the chosen
 orientations at the origin and have the same centre are smoothly isotopic relative to that centre.
 No orientation condition away from the origin is required. -/
 theorem exists_smoothIsotopy_of_isOrientationPreservingAt
@@ -131,8 +135,8 @@ private theorem exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_sigmaComp
   · exact Diffeotopy.eqOn_id_trans hΨL (fun t _ h ↦ hΘK t _ h) t hy
   · simpa [f'] using hΘ hx
 
-/-- The relative ambient disc theorem for a σ-compact open set `U`: the ambient disc theorem in
-the open submanifold `U`, extended by the identity. -/
+/-- The relative ambient disc theorem for a σ-compact open set {lean}`U`: the ambient disc theorem
+in the open submanifold {lean}`U`, extended by the identity. -/
 private theorem exists_diffeotopy_eqOn_of_range_subset_of_isSigmaCompact [T2Space M]
     {U : Set M} (hU : IsOpen U) (hUc : IsPreconnected U) (hUσ : IsSigmaCompact U)
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M) (hfU : range f ⊆ U) (hgU : range g ⊆ U)
@@ -163,12 +167,13 @@ private theorem exists_diffeotopy_eqOn_of_range_subset_of_isSigmaCompact [T2Spac
     _ = Λ.final (f' x) := by rw [Diffeotopy.final_apply, Diffeotopy.final_apply, hΦ]
     _ = g x := by rw [← Function.comp_apply (f := Λ.final), hΛ hx, val_codRestrict_apply]
 
-/-- **The relative ambient disc theorem.** Let `f` and `g` be smooth embeddings of `E` into a
-Hausdorff boundaryless manifold `M` modelled on `E`, preserving the orientations `o` of `E` and
-`oM` of `M` at the origin, with images in a preconnected open set `U`. On every compact subset `A`
-of `E`, `g` is `f` followed by the final diffeomorphism of a smooth diffeotopy of `M` fixing every
-point outside a compact subset of `U`. Points outside `U`, for instance protected discs and
-collars, are not moved. -/
+/-- *The relative ambient disc theorem.* Let {lean}`f` and {lean}`g` be smooth embeddings of
+{lean}`E` into a Hausdorff boundaryless manifold {lean}`M` modelled on {lean}`E`, preserving the
+orientations {lean}`o` of {lean}`E` and {lean}`oM` of {lean}`M` at the origin, with images in a
+preconnected open set {lean}`U`. On every compact subset {lean}`A` of {lean}`E`, {lean}`g` is
+{lean}`f` followed by the final diffeomorphism of a smooth diffeotopy of {lean}`M` fixing every
+point outside a compact subset of {lean}`U`. Points outside {lean}`U`, for instance protected discs
+and collars, are not moved. -/
 theorem exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_range_subset [T2Space M]
     {U : Set M} (hU : IsOpen U) (hUc : IsPreconnected U)
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M) (hfU : range f ⊆ U) (hgU : range g ⊆ U)
@@ -210,11 +215,12 @@ theorem exists_diffeotopy_eqOn_of_isOrientationPreservingAt_of_range_subset [T2S
   · exact Diffeotopy.eqOn_id_trans hΨL (fun t _ h ↦ hΘK t _ h) t hy
   · simpa [f'] using hΘ hx
 
-/-- **The ambient disc theorem for oriented embeddings** (Palais). Let `f` and `g` be smooth
-embeddings of `E` into a connected Hausdorff boundaryless manifold `M` modelled on `E`, which
-preserve the orientations `o` of `E` and `oM` of `M` at the origin; their centres `f 0` and `g 0`
-may differ. On every compact subset `A` of `E`, `g` is `f` followed by the final diffeomorphism of
-a smooth diffeotopy of `M` fixing every point outside a compact set. -/
+/-- *The ambient disc theorem for oriented embeddings* (Palais). Let {lean}`f` and {lean}`g` be
+smooth embeddings of {lean}`E` into a connected Hausdorff boundaryless manifold {lean}`M` modelled
+on {lean}`E`, which preserve the orientations {lean}`o` of {lean}`E` and {lean}`oM` of {lean}`M` at
+the origin; their centres {lean}`f 0` and {lean}`g 0` may differ. On every compact subset {lean}`A`
+of {lean}`E`, {lean}`g` is {lean}`f` followed by the final diffeomorphism of a smooth diffeotopy of
+{lean}`M` fixing every point outside a compact set. -/
 theorem exists_diffeotopy_eqOn_of_isOrientationPreservingAt [T2Space M] [PreconnectedSpace M]
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M)
     (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (oM : Manifold.Orientation 𝓘(ℝ, E) M ι)
@@ -227,8 +233,9 @@ theorem exists_diffeotopy_eqOn_of_isOrientationPreservingAt [T2Space M] [Preconn
       isPreconnected_univ f g (subset_univ _) (subset_univ _) o oM hf hg hA
   exact ⟨Φ, K, hK, hΦK, hΦ⟩
 
-/-- On a connected oriented manifold, two smooth embeddings of `E` which preserve the orientations
-`o` of `E` and `oM` of `M` at the origin agree near the origin after a diffeomorphism of `M`. -/
+/-- On a connected oriented manifold, two smooth embeddings of {lean}`E` which preserve the
+orientations {lean}`o` of {lean}`E` and {lean}`oM` of {lean}`M` at the origin agree near the origin
+after a diffeomorphism of {lean}`M`. -/
 theorem exists_diffeomorph_comp_eventuallyEq [T2Space M] [PreconnectedSpace M]
     (f g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ E M)
     (o : Manifold.Orientation 𝓘(ℝ, E) E ι) (oM : Manifold.Orientation 𝓘(ℝ, E) M ι)

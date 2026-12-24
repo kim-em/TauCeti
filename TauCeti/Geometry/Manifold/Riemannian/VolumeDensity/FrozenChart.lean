@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariables
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparison of Jacobians in a fixed Riemannian tangent norm
 

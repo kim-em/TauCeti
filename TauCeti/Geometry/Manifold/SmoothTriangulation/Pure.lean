@@ -10,29 +10,34 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Pure
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 import TauCeti.Geometry.Manifold.SmoothTriangulation.Dimension
 import TauCeti.Geometry.Manifold.SmoothTriangulation.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations are pure
 
-A smooth triangulation `κ : |K| ≃ₜ M` of a manifold modelled on a finite-dimensional real space
-`E` is pure of dimension `dim E`: every simplex of `K` is a face of a simplex with `dim E + 1`
-vertices (`TauCeti.IsSmoothTriangulation.isPure`).
+A smooth triangulation $`\kappa : |K| \simeq_t M` of a manifold modelled on a finite-dimensional
+real space $`E` is pure of dimension $`\dim E`: every simplex of $`K` is a face of a simplex with
+$`\dim E + 1` vertices ({forward}`TauCeti.IsSmoothTriangulation.isPure`).
 
-The upper bound `|σ| ≤ dim E + 1` is `TauCeti.IsSmoothTriangulation.card_le`. For the lower bound,
-a simplex lies in only finitely many simplices (local finiteness of `K`), so it lies in a maximal
-simplex `τ`. The points of `|K|` whose carrier contains `τ` form an open set, the intersection of
-the open stars of the vertices of `τ`, and by maximality they all lie in the closed simplex `τ`.
-If `|τ| ≤ dim E`, its image under `κ` would be a nonempty open subset of the null set `κ(τ)`
-(`TauCeti.IsSmoothTriangulation.isNullSet_image_range_faceInclusion`), which is impossible since
-null sets have empty interior.
+The upper bound $`|\sigma| \le \dim E + 1` is {name}`TauCeti.IsSmoothTriangulation.card_le`. For the
+lower bound, a simplex lies in only finitely many simplices (local finiteness of $`K`), so it lies
+in a maximal simplex $`\tau`. The points of $`|K|` whose carrier contains $`\tau` form an open set,
+the intersection of the open stars of the vertices of $`\tau`, and by maximality they all lie in the
+closed simplex $`\tau`. If $`|\tau| \le \dim E`, its image under $`\kappa` would be a nonempty open
+subset of the null set $`\kappa(\tau)`
+({name}`TauCeti.IsSmoothTriangulation.isNullSet_image_range_faceInclusion`), which is impossible
+since null sets have empty interior.
 
 ## Main results
 
-* `TauCeti.IsSmoothTriangulation.maximal_iff_card_eq`: the maximal simplices of a smooth
-  triangulation are exactly the faces with `dim E + 1` vertices.
-* `TauCeti.IsSmoothTriangulation.isPure`: a smooth triangulation is pure of dimension `dim E`.
-* `TauCeti.IsSmoothTriangulation.dimension_eq`: a smooth triangulation of a nonempty manifold has
-  dimension `dim E`.
+* {forward}`TauCeti.IsSmoothTriangulation.maximal_iff_card_eq`: the maximal simplices of a smooth
+  triangulation are exactly the faces with $`\dim E + 1` vertices.
+* {forward}`TauCeti.IsSmoothTriangulation.isPure`: a smooth triangulation is pure of dimension
+  $`\dim E`.
+* {forward}`TauCeti.IsSmoothTriangulation.dimension_eq`: a smooth triangulation of a nonempty
+  manifold has dimension $`\dim E`.
 -/
 
 public section
@@ -47,8 +52,9 @@ variable {ι : Type*}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] {n : WithTop ℕ∞}
   {K : AbstractSimplicialComplex ι} {κ : Realization K ≃ₜ M}
 
-/-- In a smooth triangulation of a manifold modelled on `E`, a maximal simplex has at least
-`dim E + 1` vertices: otherwise the image of its open simplex would be a nonempty open null set. -/
+/-- In a smooth triangulation of a manifold modelled on {lean}`E`, a maximal simplex has at least
+$`\dim E + 1` vertices: otherwise the image of its open simplex would be a nonempty open null set.
+-/
 theorem IsSmoothTriangulation.finrank_lt_card_of_maximal
     (h : IsSmoothTriangulation I n κ) {τ : Finset ι} (hτ : Maximal (· ∈ K) τ) :
     finrank ℝ E < τ.card := by
@@ -67,15 +73,16 @@ theorem IsSmoothTriangulation.finrank_lt_card_of_maximal
   rw [(h.isNullSet_image_range_faceInclusion ⟨τ, hτ.prop⟩ hle).interior_eq_empty] at hint
   exact hint (mem_image_of_mem κ hxO)
 
-/-- In a smooth triangulation of a manifold modelled on `E`, the maximal simplices are exactly
-the faces with `dim E + 1` vertices. -/
+/-- In a smooth triangulation of a manifold modelled on {lean}`E`, the maximal simplices are exactly
+the faces with $`\dim E + 1` vertices. -/
 theorem IsSmoothTriangulation.maximal_iff_card_eq (h : IsSmoothTriangulation I n κ)
     {σ : Finset ι} : Maximal (· ∈ K) σ ↔ σ ∈ K ∧ σ.card = finrank ℝ E + 1 :=
   ⟨fun hσ ↦ ⟨hσ.prop, (h.card_le hσ.prop).antisymm (h.finrank_lt_card_of_maximal hσ)⟩,
     fun hσ ↦ h.maximal_of_card_eq hσ.1 hσ.2⟩
 
-/-- **Smooth triangulations are pure.** In a smooth triangulation of a manifold modelled on a
-finite-dimensional space `E`, every simplex is a face of a simplex with `dim E + 1` vertices. -/
+/-- *Smooth triangulations are pure.* In a smooth triangulation of a manifold modelled on a
+finite-dimensional space {lean}`E`, every simplex is a face of a simplex with $`\dim E + 1`
+vertices. -/
 theorem IsSmoothTriangulation.isPure (h : IsSmoothTriangulation I n κ) :
     K.toPreAbstractSimplicialComplex.IsPure (finrank ℝ E) := by
   rw [PreAbstractSimplicialComplex.isPure_iff]
@@ -90,7 +97,7 @@ theorem IsSmoothTriangulation.isPure (h : IsSmoothTriangulation I n κ) :
   exact ⟨τ, hτ.prop.1, hτ.prop.2,
     le_antisymm (h.card_le hτ.prop.1) (h.finrank_lt_card_of_maximal hτK)⟩
 
-/-- A smooth triangulation of a nonempty manifold modelled on `E` has dimension `dim E`. -/
+/-- A smooth triangulation of a nonempty manifold modelled on {lean}`E` has dimension $`\dim E`. -/
 theorem IsSmoothTriangulation.dimension_eq [Nonempty M] (h : IsSmoothTriangulation I n κ) :
     K.dimension = (finrank ℝ E : WithBot ℕ∞) := by
   obtain ⟨x⟩ := (inferInstance : Nonempty M)

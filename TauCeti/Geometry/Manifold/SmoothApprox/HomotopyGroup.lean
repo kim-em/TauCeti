@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.SmoothApprox.Cube
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 
+set_option doc.verso true
+
 /-!
 # Homotopy groups of regular map spaces at constant maps
 
@@ -18,7 +20,7 @@ homotopy classes at a constant map and an equivalence of homotopy groups in posi
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 18.16.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 18.16.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

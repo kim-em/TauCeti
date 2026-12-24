@@ -16,97 +16,113 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.SmulLeft
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic
 import TauCeti.Geometry.Manifold.Sobolev.ChartReading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev spaces of a compact manifold as completions of smooth functions
 
-Let `M` be a manifold modelled on `ℝⁿ`, and let `ψᵢ` be finitely many cutoffs in charts `eᵢ` of the
-maximal atlas. A complex-valued smooth function `u` on `M` is read in the `i`-th chart as the
-Schwartz function `ψᵢ · (u ∘ eᵢ⁻¹)` (`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). For a real
-order `s`, the **chart readings** of `u` are the tuple of these readings in the Hilbert sum
-`⨁ᵢ H^s(ℝⁿ)` (`TauCeti.chartReading`), whose norm is `(∑ᵢ ‖ψᵢ · (u ∘ eᵢ⁻¹)‖²_{H^s})^{1/2}`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, and let $`\psi_i` be finitely many cutoffs in
+charts $`e_i` of the maximal atlas. A complex-valued smooth function $`u` on $`M` is read in the
+$`i`-th chart as the Schwartz function $`\psi_i \cdot (u \circ e_i^{-1})`
+({name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). For a real order $`s`, the *chart
+readings* of $`u` are the tuple of these readings in the Hilbert sum
+$`\bigoplus_i H^s(\mathbb{R}^n)` ({forward}`TauCeti.chartReading`), whose norm is
+$`\left(\sum_i \|\psi_i \cdot (u \circ e_i^{-1})\|^2_{H^s}\right)^{1/2}`.
 
-The **Sobolev space** `H^s(M)` of the family is the closure of the chart readings of all smooth
-functions (`TauCeti.chartSobolevSpace`), an instance of the closure of the range of a linear map
-(`LinearMap.rangeClosure`): a closed subspace of `⨁ᵢ H^s(ℝⁿ)`, hence a Hilbert space, in which the
-smooth functions are dense (`LinearMap.denseRange_toRangeClosure`). For a chart partition of a
-compact manifold it is the completion of the smooth functions in the norm through which Taylor
-defines the Sobolev spaces of a compact manifold. A continuous linear map out of it is determined
-by its values on smooth functions (`LinearMap.rangeClosure_ext`). This is the space on which
-operators defined on smooth functions, such as pseudodifferential operators, act once they satisfy
-an a priori estimate in the chart-reading norms (`TauCeti.chartSobolevExtension`, an instance of
-`LinearMap.rangeClosureExtension`); the extension is unique, and extensions compose.
+The *Sobolev space* $`H^s(M)` of the family is the closure of the chart readings of all smooth
+functions ({forward}`TauCeti.chartSobolevSpace`), an instance of the closure of the range of a
+linear map ({name}`LinearMap.rangeClosure`): a closed subspace of $`\bigoplus_i H^s(\mathbb{R}^n)`,
+hence a Hilbert space, in which the smooth functions are dense
+({name}`LinearMap.denseRange_toRangeClosure`). For a chart partition of a compact manifold it is the
+completion of the smooth functions in the norm through which Taylor defines the Sobolev spaces of a
+compact manifold. A continuous linear map out of it is determined by its values on smooth functions
+({name}`LinearMap.rangeClosure_ext`). This is the space on which operators defined on smooth
+functions, such as pseudodifferential operators, act once they satisfy an a priori estimate in the
+chart-reading norms ({forward}`TauCeti.chartSobolevExtension`, an instance of
+{name}`LinearMap.rangeClosureExtension`); the extension is unique, and extensions compose.
 
-* For `r ≤ s`, the inclusions `H^s(ℝⁿ) ⊆ H^r(ℝⁿ)` give the inclusion `H^s(M) ⊆ H^r(M)`
-  (`TauCeti.chartSobolevInclusion`), which restricts to the identity on smooth functions. It is
-  injective (`TauCeti.chartSobolevInclusion_injective`) with dense range
-  (`LinearMap.denseRange_rangeClosureMap`), and it commutes with the extensions of operators
-  (`LinearMap.rangeClosureMap_comp_rangeClosureExtension`,
-  `LinearMap.rangeClosureExtension_comp_rangeClosureMap`).
-* **Independence of the charts.** If the readings `ψᵢ ∘ eᵢ` of the cutoffs on `M`, extended by `0`,
-  add up to `1`, then the chart readings of `u` in any other finite family of charts and cutoffs are
-  bounded in `H^s` by those in the `eᵢ` (`TauCeti.exists_norm_chartReading_le`), because changing
-  the chart of a reading costs a constant
-  (`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`). So two
-  such families define the same space up to a continuous linear isomorphism that is the identity on
-  smooth functions (`TauCeti.chartSobolevSpaceCongr`), and these isomorphisms transport the
-  extension of an operator between the spaces of one pair of families to its extension between
-  those of another (`TauCeti.chartSobolevExtension_eq_chartSobolevSpaceCongr_comp`).
-* **Rellich's theorem.** For `r < s` the inclusion `H^s(M) ⊆ H^r(M)` is compact
-  (`TauCeti.isCompactOperator_chartSobolevInclusion`). Every chart reading `ψᵢ · (u ∘ eᵢ⁻¹)` is
-  fixed by a Schwartz function equal to `1` on the support of its cutoff
-  (`TauCeti.smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`), so componentwise
-  the inclusion is multiplication by that function, compact by the Euclidean Rellich theorem for a
-  common compact support in a finite Hilbert sum
-  (`BesselPotentialSpace.isCompactOperator_rangeClosureMap_piMap_inclusion`).
-* **Charts.** A single chart `c` with a cutoff `χ` localizes in both directions: the reading
-  `u ↦ χ · (u ∘ c⁻¹)` extends to `H^s(M) → H^s(ℝⁿ)` for a chart partition
-  (`TauCeti.chartSobolevReading`), and the pullback `u ↦ (χ u) ∘ c` of Schwartz functions extends
-  to `H^s(ℝⁿ) → H^s(M)` (`TauCeti.chartSobolevPullback`), compatibly with the inclusions
-  (`TauCeti.chartSobolevInclusion_chartSobolevPullback`). Through them an operator on `H^s(M)` is
-  compared with its chart compressions on `ℝⁿ`.
-* **Reconstruction.** For cutoffs `χᵢ` in the charts `eᵢ`, the sum of the pullbacks
-  `(wᵢ)ᵢ ↦ ∑ᵢ (χᵢ wᵢ) ∘ eᵢ` is a map `⨁ᵢ H^s(ℝⁿ) → H^s(M)` (`TauCeti.chartSobolevReconstruction`)
-  commuting with the inclusions (`TauCeti.chartSobolevInclusion_chartSobolevReconstruction`). For
-  a chart partition and `χᵢ = 1` on the supports of the `ψᵢ`, which exist
-  (`TestFunction.exists_forall_eq_one_of_mem_tsupport`), it is a left inverse of the inclusion
-  `H^s(M) ⊆ ⨁ᵢ H^s(ℝⁿ)` (`TauCeti.chartSobolevReconstruction_coe`).
+* For $`r \le s`, the inclusions $`H^s(\mathbb{R}^n) \subseteq H^r(\mathbb{R}^n)` give the inclusion
+  $`H^s(M) \subseteq H^r(M)` ({forward}`TauCeti.chartSobolevInclusion`), which restricts to the
+  identity on smooth functions. It is injective ({forward}`TauCeti.chartSobolevInclusion_injective`)
+  with dense range ({name}`LinearMap.denseRange_rangeClosureMap`), and it commutes with the
+  extensions of operators ({name}`LinearMap.rangeClosureMap_comp_rangeClosureExtension`,
+  {name}`LinearMap.rangeClosureExtension_comp_rangeClosureMap`).
+* *Independence of the charts.* If the readings $`\psi_i \circ e_i` of the cutoffs on $`M`, extended
+  by $`0`, add up to $`1`, then the chart readings of $`u` in any other finite family of charts and
+  cutoffs are bounded in $`H^s` by those in the $`e_i`
+  ({forward}`TauCeti.exists_norm_chartReading_le`), because changing the chart of a reading costs a
+  constant
+  ({name}`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`). So
+  two such families define the same space up to a continuous linear isomorphism that is the identity
+  on smooth functions ({forward}`TauCeti.chartSobolevSpaceCongr`), and these isomorphisms transport
+  the extension of an operator between the spaces of one pair of families to its extension between
+  those of another ({forward}`TauCeti.chartSobolevExtension_eq_chartSobolevSpaceCongr_comp`).
+* *Rellich's theorem.* For $`r < s` the inclusion $`H^s(M) \subseteq H^r(M)` is compact
+  ({forward}`TauCeti.isCompactOperator_chartSobolevInclusion`). Every chart reading
+  $`\psi_i \cdot (u \circ e_i^{-1})` is fixed by a Schwartz function equal to $`1` on the support of
+  its cutoff ({name}`TauCeti.smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`), so
+  componentwise the inclusion is multiplication by that function, compact by the Euclidean Rellich
+  theorem for a common compact support in a finite Hilbert sum
+  ({name}`BesselPotentialSpace.isCompactOperator_rangeClosureMap_piMap_inclusion`).
+* *Charts.* A single chart $`c` with a cutoff $`\chi` localizes in both directions: the reading
+  $`u \mapsto \chi \cdot (u \circ c^{-1})` extends to $`H^s(M) \to H^s(\mathbb{R}^n)` for a chart
+  partition ({forward}`TauCeti.chartSobolevReading`), and the pullback $`u \mapsto (\chi u) \circ c`
+  of Schwartz functions extends to $`H^s(\mathbb{R}^n) \to H^s(M)`
+  ({forward}`TauCeti.chartSobolevPullback`), compatibly with the inclusions
+  ({forward}`TauCeti.chartSobolevInclusion_chartSobolevPullback`). Through them an operator on
+  $`H^s(M)` is compared with its chart compressions on $`\mathbb{R}^n`.
+* *Reconstruction.* For cutoffs $`\chi_i` in the charts $`e_i`, the sum of the pullbacks
+  $`(w_i)_i \mapsto \sum_i (\chi_i w_i) \circ e_i` is a map
+  $`\bigoplus_i H^s(\mathbb{R}^n) \to H^s(M)` ({forward}`TauCeti.chartSobolevReconstruction`)
+  commuting with the inclusions
+  ({forward}`TauCeti.chartSobolevInclusion_chartSobolevReconstruction`). For a chart partition and
+  $`\chi_i = 1` on the supports of the $`\psi_i`, which exist
+  ({name}`TestFunction.exists_forall_eq_one_of_mem_tsupport`), it is a left inverse of the inclusion
+  $`H^s(M) \subseteq \bigoplus_i H^s(\mathbb{R}^n)`
+  ({forward}`TauCeti.chartSobolevReconstruction_coe`).
 
 Such families of cutoffs exist on every compact manifold
-(`IsCompact.exists_sum_cutoffPullback_eq_one`).
+({name}`IsCompact.exists_sum_cutoffPullback_eq_one`).
 
 ## Main definitions
 
-* `TauCeti.chartReading`: the chart readings of a smooth function, in `⨁ᵢ H^s(ℝⁿ)`.
-* `TauCeti.chartSobolevSpace`: the closure of the chart readings of smooth functions.
-* `TauCeti.toChartSobolevSpace`: a smooth function as an element of `H^s(M)`.
-* `TauCeti.chartSobolevInclusion`: the inclusion `H^s(M) ⊆ H^r(M)` for `r ≤ s`.
-* `TauCeti.chartSobolevExtension`: the continuous extension `H^s(M) → H^t(M)` of an operator on
-  smooth functions satisfying an a priori estimate.
-* `TauCeti.chartSobolevSpaceCongr`: the isomorphism between the spaces of two chart partitions.
-* `TauCeti.chartSobolevReading`: the reading `H^s(M) → H^s(ℝⁿ)` in a chart through a cutoff.
-* `TauCeti.chartSobolevPullback`: the pullback `H^s(ℝⁿ) → H^s(M)` through a cutoff in a chart.
-* `TauCeti.chartSobolevReconstruction`: the reconstruction `⨁ᵢ H^s(ℝⁿ) → H^s(M)` from cutoffs in
-  the charts.
+* {forward}`TauCeti.chartReading`: the chart readings of a smooth function, in
+  $`\bigoplus_i H^s(\mathbb{R}^n)`.
+* {forward}`TauCeti.chartSobolevSpace`: the closure of the chart readings of smooth functions.
+* {forward}`TauCeti.toChartSobolevSpace`: a smooth function as an element of $`H^s(M)`.
+* {forward}`TauCeti.chartSobolevInclusion`: the inclusion $`H^s(M) \subseteq H^r(M)` for $`r \le s`.
+* {forward}`TauCeti.chartSobolevExtension`: the continuous extension $`H^s(M) \to H^t(M)` of an
+  operator on smooth functions satisfying an a priori estimate.
+* {forward}`TauCeti.chartSobolevSpaceCongr`: the isomorphism between the spaces of two chart
+  partitions.
+* {forward}`TauCeti.chartSobolevReading`: the reading $`H^s(M) \to H^s(\mathbb{R}^n)` in a chart
+  through a cutoff.
+* {forward}`TauCeti.chartSobolevPullback`: the pullback $`H^s(\mathbb{R}^n) \to H^s(M)` through a
+  cutoff in a chart.
+* {forward}`TauCeti.chartSobolevReconstruction`: the reconstruction
+  $`\bigoplus_i H^s(\mathbb{R}^n) \to H^s(M)` from cutoffs in the charts.
 
 ## Main results
 
-* `TauCeti.toChartSobolevSpace_injective`: for a chart partition, a smooth function is determined
-  by its element of `H^s(M)`.
-* `TauCeti.isCompactOperator_chartSobolevInclusion`: the Rellich theorem, `H^s(M) ⊆ H^r(M)` is
-  compact for `r < s`.
-* `TauCeti.chartSobolevInclusion_injective`: the inclusion `H^s(M) ⊆ H^r(M)` is injective.
-* `TauCeti.norm_chartReading_le_of_le`: the chart-reading norms increase with the order.
-* `TauCeti.chartSobolevExtension_eq_chartSobolevSpaceCongr_comp`: the extension of an operator does
-  not depend on the chart partitions.
-* `TauCeti.exists_norm_chartReading_le`: chart readings in any family of charts are bounded by
-  those in a chart partition.
-* `TauCeti.exists_norm_chartReading_complexCutoffPullback_le`: the chart readings of `(χ u) ∘ c`
-  are bounded by the `H^s` norm of the Schwartz function `u`.
+* {forward}`TauCeti.toChartSobolevSpace_injective`: for a chart partition, a smooth function is
+  determined by its element of $`H^s(M)`.
+* {forward}`TauCeti.isCompactOperator_chartSobolevInclusion`: the Rellich theorem,
+  $`H^s(M) \subseteq H^r(M)` is compact for $`r < s`.
+* {forward}`TauCeti.chartSobolevInclusion_injective`: the inclusion $`H^s(M) \subseteq H^r(M)` is
+  injective.
+* {forward}`TauCeti.norm_chartReading_le_of_le`: the chart-reading norms increase with the order.
+* {forward}`TauCeti.chartSobolevExtension_eq_chartSobolevSpaceCongr_comp`: the extension of an
+  operator does not depend on the chart partitions.
+* {forward}`TauCeti.exists_norm_chartReading_le`: chart readings in any family of charts are bounded
+  by those in a chart partition.
+* {forward}`TauCeti.exists_norm_chartReading_complexCutoffPullback_le`: the chart readings of
+  $`(\chi u) \circ c` are bounded by the $`H^s` norm of the Schwartz function $`u`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds, defined through a partition of unity and charts).
 -/
 
@@ -124,8 +140,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ))
 
-/-- The **chart readings** of a smooth function `u` on `M` of order `s`: the tuple of its readings
-`ψᵢ · (u ∘ eᵢ⁻¹)` in the charts `eᵢ`, in the Hilbert sum `⨁ᵢ H^s(ℝⁿ)`. -/
+/-- The *chart readings* of a smooth function $`u` on {lean}`M` of order {lean}`s`: the tuple of its
+readings $`\psi_i \cdot (u \circ e_i^{-1})` in the charts $`e_i`, in the Hilbert sum
+$`\bigoplus_i H^s(\mathbb{R}^n)`.
+-/
 def chartReading (s : ℝ) :
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       PiLp 2 fun _ : ι ↦ H^{s}(CoordinateSpace n) where
@@ -144,8 +162,9 @@ theorem chartReading_apply (s : ℝ) (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), 
       SchwartzMap.toBesselPotentialSpaceCLM s 2 ((e i).cutoffPushforwardSchwartz (he i) (ψ i) u) :=
   (rfl)
 
-/-- The componentwise inclusion `⨁ᵢ H^s(ℝⁿ) ⊆ ⨁ᵢ H^r(ℝⁿ)` sends the chart readings of order `s`
-to those of order `r`. -/
+/-- The componentwise inclusion
+$`\bigoplus_i H^s(\mathbb{R}^n) \subseteq \bigoplus_i H^r(\mathbb{R}^n)` sends the chart readings of
+order {lean}`s` to those of order {lean}`r`. -/
 theorem piMap_inclusion_chartReading {r s : ℝ} (h : r ≤ s)
     (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     PiLp.piMap 2 (fun _ ↦ BesselPotentialSpace.inclusion h) (chartReading he ψ s u) =
@@ -155,14 +174,14 @@ theorem piMap_inclusion_chartReading {r s : ℝ} (h : r ≤ s)
 
 variable [Fintype ι]
 
-/-- The **Sobolev space** `H^s(M)` of the charts `eᵢ` and cutoffs `ψᵢ`: the closure in the Hilbert
-sum `⨁ᵢ H^s(ℝⁿ)` of the chart readings of the smooth functions on `M` (`LinearMap.rangeClosure`).
-It is closed, hence a Hilbert space. -/
+/-- The *Sobolev space* $`H^s(M)` of the charts $`e_i` and cutoffs $`\psi_i`: the closure in the
+Hilbert sum $`\bigoplus_i H^s(\mathbb{R}^n)` of the chart readings of the smooth functions on
+{lean}`M` ({name}`LinearMap.rangeClosure`). It is closed, hence a Hilbert space. -/
 abbrev chartSobolevSpace (s : ℝ) : Submodule ℂ (PiLp 2 fun _ : ι ↦ H^{s}(CoordinateSpace n)) :=
   (chartReading he ψ s).rangeClosure
 
-/-- A smooth function `u` on `M` as an element of the Sobolev space `H^s(M)`: its chart
-readings. Smooth functions are dense in `H^s(M)` (`LinearMap.denseRange_toRangeClosure`). -/
+/-- A smooth function $`u` on {lean}`M` as an element of the Sobolev space $`H^s(M)`: its chart
+readings. Smooth functions are dense in $`H^s(M)` ({name}`LinearMap.denseRange_toRangeClosure`). -/
 abbrev toChartSobolevSpace (s : ℝ) :
     C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ] chartSobolevSpace he ψ s :=
   (chartReading he ψ s).toRangeClosure
@@ -171,23 +190,24 @@ abbrev toChartSobolevSpace (s : ℝ) :
 
 variable {r s : ℝ}
 
-/-- The inclusion `H^s(M) ⊆ H^r(M)` for `r ≤ s`: the inclusion `H^s(ℝⁿ) ⊆ H^r(ℝⁿ)`
-(`BesselPotentialSpace.inclusion`) in every component, which sends the chart readings of order `s`
-of a smooth function to those of order `r` (`TauCeti.piMap_inclusion_chartReading`). -/
+/-- The inclusion $`H^s(M) \subseteq H^r(M)` for $`r \le s`: the inclusion
+$`H^s(\mathbb{R}^n) \subseteq H^r(\mathbb{R}^n)` ({name}`BesselPotentialSpace.inclusion`) in every
+component, which sends the chart readings of order {lean}`s` of a smooth function to those of order
+{lean}`r` ({name}`TauCeti.piMap_inclusion_chartReading`). -/
 abbrev chartSobolevInclusion (h : r ≤ s) :
     chartSobolevSpace he ψ s →L[ℂ] chartSobolevSpace he ψ r :=
   (chartReading he ψ s).rangeClosureMap (chartReading he ψ r)
     (PiLp.piMap 2 fun _ ↦ BesselPotentialSpace.inclusion h) (piMap_inclusion_chartReading he ψ h)
 
-/-- The inclusion `H^s(M) ⊆ H^r(M)` does not increase norms. -/
+/-- The inclusion $`H^s(M) \subseteq H^r(M)` does not increase norms. -/
 theorem norm_chartSobolevInclusion_apply_le (h : r ≤ s) (x : chartSobolevSpace he ψ s) :
     ‖chartSobolevInclusion he ψ h x‖ ≤ ‖x‖ := by
   simpa only [one_mul] using (chartSobolevInclusion he ψ h).le_of_opNorm_le
     ((LinearMap.norm_rangeClosureMap_le _).trans
       (PiLp.norm_piMap_le zero_le_one fun _ ↦ BesselPotentialSpace.norm_inclusion_le h)) x
 
-/-- **The chart-reading norms increase with the order.** For `r ≤ s` and every smooth `u`,
-`‖u‖_{H^r(M)} ≤ ‖u‖_{H^s(M)}`. -/
+/-- *The chart-reading norms increase with the order.* For $`r \le s` and every smooth {lean}`u`,
+$`\|u\|_{H^r(M)} \le \|u\|_{H^s(M)}`. -/
 theorem norm_chartReading_le_of_le (h : r ≤ s) (u : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ‖chartReading he ψ r u‖ ≤ ‖chartReading he ψ s u‖ := by
   rw [← piMap_inclusion_chartReading he ψ h]
@@ -195,20 +215,21 @@ theorem norm_chartReading_le_of_le (h : r ≤ s) (u : C^∞⟮𝓘(ℝ, Coordina
     (PiLp.norm_piMap_le zero_le_one fun _ ↦ BesselPotentialSpace.norm_inclusion_le h) _).trans_eq
       (one_mul _)
 
-/-- The inclusion `H^s(M) ⊆ H^s(M)` is the identity. -/
+/-- The inclusion $`H^s(M) \subseteq H^s(M)` is the identity. -/
 @[simp]
 theorem chartSobolevInclusion_self : chartSobolevInclusion he ψ (le_refl s) = 1 :=
   LinearMap.rangeClosure_ext _ fun u ↦ by simp
 
-/-- The inclusions `H^s(M) ⊆ H^r(M) ⊆ H^t(M)` compose to the inclusion `H^s(M) ⊆ H^t(M)`. -/
+/-- The inclusions $`H^s(M) \subseteq H^r(M) \subseteq H^t(M)` compose to the inclusion
+$`H^s(M) \subseteq H^t(M)`. -/
 @[simp]
 theorem chartSobolevInclusion_comp_chartSobolevInclusion {t : ℝ} (h₁ : r ≤ s) (h₂ : t ≤ r) :
     chartSobolevInclusion he ψ h₂ ∘L chartSobolevInclusion he ψ h₁ =
       chartSobolevInclusion he ψ (h₂.trans h₁) :=
   LinearMap.rangeClosure_ext _ fun u ↦ by simp
 
-/-- The inclusions `H^s(M) ⊆ H^r(M) ⊆ H^t(M)`, applied in turn to `x`, give the inclusion
-`H^s(M) ⊆ H^t(M)` applied to `x`. -/
+/-- The inclusions $`H^s(M) \subseteq H^r(M) \subseteq H^t(M)`, applied in turn to {lean}`x`, give
+the inclusion $`H^s(M) \subseteq H^t(M)` applied to {lean}`x`. -/
 @[simp]
 theorem chartSobolevInclusion_chartSobolevInclusion_apply {t : ℝ} (h₁ : r ≤ s) (h₂ : t ≤ r)
     (x : chartSobolevSpace he ψ s) :
@@ -216,7 +237,7 @@ theorem chartSobolevInclusion_chartSobolevInclusion_apply {t : ℝ} (h₁ : r �
       chartSobolevInclusion he ψ (h₂.trans h₁) x := by
   rw [← ContinuousLinearMap.comp_apply, chartSobolevInclusion_comp_chartSobolevInclusion]
 
-/-- The inclusion `H^s(M) ⊆ H^r(M)` is injective. -/
+/-- The inclusion $`H^s(M) \subseteq H^r(M)` is injective. -/
 theorem chartSobolevInclusion_injective (h : r ≤ s) :
     Function.Injective (chartSobolevInclusion he ψ h) :=
   LinearMap.rangeClosureMap_injective _
@@ -224,8 +245,8 @@ theorem chartSobolevInclusion_injective (h : r ≤ s) :
 
 /-! ### The Rellich theorem -/
 
-/-- **The Rellich theorem.** For real orders `r < s`, the inclusion `H^s(M) ⊆ H^r(M)` is a compact
-operator. -/
+/-- *The Rellich theorem.* For real orders $`r < s`, the inclusion $`H^s(M) \subseteq H^r(M)` is a
+compact operator. -/
 theorem isCompactOperator_chartSobolevInclusion (h : r < s) :
     IsCompactOperator (chartSobolevInclusion he ψ h.le) := by
   -- A Schwartz function `θ` equal to `1` on the finitely many compact supports of the `ψᵢ`.
@@ -242,13 +263,13 @@ variable {κ : Type*} [Fintype κ] {e' : κ → OpenPartialHomeomorph M (Coordin
   (he' : ∀ j, e' j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (φ : ∀ j, 𝓓(⟨(e' j).target, (e' j).open_target⟩, ℝ))
 
-/-- The **extension of an operator** `P` on smooth functions to a continuous linear map
-`H^s(M) → H^t(M)`, from the Sobolev space of the cutoffs `ψᵢ` in the charts `eᵢ` to that of the
-cutoffs `φⱼ` in the charts `e'ⱼ`, by continuity from the dense smooth functions
-(`LinearMap.rangeClosureExtension`). It extends `P` exactly when `P` satisfies an a priori
-estimate `‖P u‖_{H^t} ≤ C ‖u‖_{H^s}` in the chart-reading norms
-(`LinearMap.rangeClosureExtension_toRangeClosure`), and it is then the unique continuous extension
-(`LinearMap.rangeClosureExtension_eq`); extensions add and compose. -/
+/-- The *extension of an operator* {lean}`P` on smooth functions to a continuous linear map
+$`H^s(M) \to H^t(M)`, from the Sobolev space of the cutoffs $`\psi_i` in the charts $`e_i` to that
+of the cutoffs $`\varphi_j` in the charts $`e'_j`, by continuity from the dense smooth functions
+({name}`LinearMap.rangeClosureExtension`). It extends {lean}`P` exactly when {lean}`P` satisfies an
+a priori estimate $`\|P u\|_{H^t} \le C \|u\|_{H^s}` in the chart-reading norms
+({name}`LinearMap.rangeClosureExtension_toRangeClosure`), and it is then the unique continuous
+extension ({name}`LinearMap.rangeClosureExtension_eq`); extensions add and compose. -/
 abbrev chartSobolevExtension (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (s t : ℝ) :
     chartSobolevSpace he ψ s →L[ℂ] chartSobolevSpace he' φ t :=
@@ -258,9 +279,9 @@ abbrev chartSobolevExtension (P : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(
 
 variable [T2Space M]
 
-/-- **A smooth function is determined by its element of `H^s(M)`** when the readings `ψᵢ ∘ eᵢ` of
-the cutoffs on `M`, extended by `0`, add up to `1`: its readings `ψᵢ · (u ∘ eᵢ⁻¹)` are then its
-components, and they determine `u`. -/
+/-- *A smooth function is determined by its element of $`H^s(M)`* when the readings
+$`\psi_i \circ e_i` of the cutoffs on {lean}`M`, extended by $`0`, add up to $`1`: its readings
+$`\psi_i \cdot (u \circ e_i^{-1})` are then its components, and they determine $`u`. -/
 theorem toChartSobolevSpace_injective
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1) (s : ℝ) :
     Function.Injective (toChartSobolevSpace he ψ s) := by
@@ -270,11 +291,13 @@ theorem toChartSobolevSpace_injective
   rw [map_zero, ← chartReading_apply, ← LinearMap.coe_toRangeClosure, hu, ZeroMemClass.coe_zero,
     PiLp.zero_apply]
 
-/-- **Chart readings are controlled by those in a chart partition.** If the readings `ψᵢ ∘ eᵢ` of
-the cutoffs `ψᵢ` on `M`, extended by `0`, add up to `1`, then for any finitely many cutoffs `φⱼ` in
-charts `e'ⱼ` there is a constant `C` such that every smooth `u` on `M` satisfies
+/-- *Chart readings are controlled by those in a chart partition.* If the readings
+$`\psi_i \circ e_i` of the cutoffs $`\psi_i` on {lean}`M`, extended by $`0`, add up to $`1`, then
+for any finitely many cutoffs $`\varphi_j` in charts $`e'_j` there is a constant $`C` such that
+every smooth $`u` on {lean}`M` satisfies
 
-`‖(φⱼ · (u ∘ e'ⱼ⁻¹))ⱼ‖_{⨁ H^s} ≤ C ‖(ψᵢ · (u ∘ eᵢ⁻¹))ᵢ‖_{⨁ H^s}`. -/
+$`\|(\varphi_j \cdot (u \circ e'^{-1}_j))_j\|_{\bigoplus H^s} \le C \|(\psi_i \cdot (u \circ e_i^{-1}))_i\|_{\bigoplus H^s}`.
+-/
 theorem exists_norm_chartReading_le
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1) (s : ℝ) :
     ∃ C, ∀ u, ‖chartReading he' φ s u‖ ≤ C * ‖chartReading he ψ s u‖ := by
@@ -297,9 +320,9 @@ theorem exists_norm_chartReading_le
     _ ≤ ∑ j, (∑ i, |C j i|) * ‖chartReading he ψ s u‖ := Finset.sum_le_sum fun j _ ↦ hj j
     _ = (∑ j, ∑ i, |C j i|) * ‖chartReading he ψ s u‖ := (Finset.sum_mul ..).symm
 
-/-- **Independence of the charts.** The Sobolev spaces `H^s(M)` of two chart partitions, whose
-cutoffs read on `M` add up to `1`, are isomorphic Banach spaces, through the isomorphism that is
-the identity on smooth functions (`LinearMap.rangeClosureCongr_toRangeClosure`). -/
+/-- *Independence of the charts.* The Sobolev spaces $`H^s(M)` of two chart partitions, whose
+cutoffs read on {lean}`M` add up to $`1`, are isomorphic Banach spaces, through the isomorphism that
+is the identity on smooth functions ({name}`LinearMap.rangeClosureCongr_toRangeClosure`). -/
 abbrev chartSobolevSpaceCongr
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1) (s : ℝ) :
@@ -308,10 +331,11 @@ abbrev chartSobolevSpaceCongr
     (exists_norm_chartReading_le he ψ he' φ hψ s) (exists_norm_chartReading_le he' φ he ψ hφ s)
 
 variable {he ψ he' φ} in
-/-- **The extension of an operator does not depend on the chart partitions.** Let `P` satisfy an a
-priori estimate `‖P u‖_{H^t} ≤ C ‖u‖_{H^s}` in the chart readings of the partitions `ψ` and `φ`.
-Its extension between the spaces of two other chart partitions `ψ₂` and `φ₂` is its extension
-between those of `ψ` and `φ`, transported along the isomorphisms `TauCeti.chartSobolevSpaceCongr`.
+/-- *The extension of an operator does not depend on the chart partitions.* Let {lean}`P` satisfy an
+a priori estimate $`\|P u\|_{H^t} \le C \|u\|_{H^s}` in the chart readings of the partitions
+{lean}`ψ` and {lean}`φ`. Its extension between the spaces of two other chart partitions {lean}`ψ₂`
+and {lean}`φ₂` is its extension between those of {lean}`ψ` and {lean}`φ`, transported along the
+isomorphisms {name}`TauCeti.chartSobolevSpaceCongr`.
 -/
 theorem chartSobolevExtension_eq_chartSobolevSpaceCongr_comp {ι₂ κ₂ : Type*} [Fintype ι₂]
     [Fintype κ₂] {e₂ : ι₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -342,16 +366,17 @@ variable {c : OpenPartialHomeomorph M (CoordinateSpace n)}
   (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (χ : 𝓓(⟨c.target, c.open_target⟩, ℝ))
 
-/-- **Reading an element of `H^s(M)` in a chart.** The continuous linear map
-`H^s(M) → H^s(ℝⁿ)` extending the reading `u ↦ χ · (u ∘ c⁻¹)` of smooth functions in a chart `c`
-through a cutoff `χ`. It extends the reading when the readings `ψᵢ ∘ eᵢ` of the cutoffs defining
-`H^s(M)` add up to `1` (`TauCeti.chartSobolevReading_toChartSobolevSpace`). -/
+/-- *Reading an element of $`H^s(M)` in a chart.* The continuous linear map
+$`H^s(M) \to H^s(\mathbb{R}^n)` extending the reading $`u \mapsto \chi \cdot (u \circ c^{-1})` of
+smooth functions in a chart {lean}`c` through a cutoff {lean}`χ`. It extends the reading when the
+readings $`\psi_i \circ e_i` of the cutoffs defining $`H^s(M)` add up to $`1`
+({forward}`TauCeti.chartSobolevReading_toChartSobolevSpace`). -/
 def chartSobolevReading (s : ℝ) : chartSobolevSpace he ψ s →L[ℂ] H^{s}(CoordinateSpace n) :=
   ((SchwartzMap.toBesselPotentialSpaceCLM s 2).toLinearMap ∘ₗ
     c.cutoffPushforwardSchwartz hc χ).extendOfNorm (toChartSobolevSpace he ψ s)
 
-/-- For a chart partition, the reading of `H^s(M)` in the chart `c` through the cutoff `χ` sends a
-smooth function `u` to its reading `χ · (u ∘ c⁻¹)`. -/
+/-- For a chart partition, the reading of $`H^s(M)` in the chart {lean}`c` through the cutoff
+{lean}`χ` sends a smooth function {lean}`u` to its reading $`\chi \cdot (u \circ c^{-1})`. -/
 @[simp]
 theorem chartSobolevReading_toChartSobolevSpace
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1) (s : ℝ)
@@ -369,11 +394,11 @@ theorem chartSobolevReading_toChartSobolevSpace
       c.cutoffPushforwardSchwartz hc χ)
     (LinearMap.denseRange_toRangeClosure _) ⟨C, hle⟩ u
 
-/-- **The readings of a function pulled back from a chart.** For a cutoff `χ` in a chart `c` and
-every real `s` there is a constant `C` such that for every Schwartz function `u`, the smooth
-function `(χ u) ∘ c` on `M`, extended by `0`, has chart readings
+/-- *The readings of a function pulled back from a chart.* For a cutoff {lean}`χ` in a chart
+{lean}`c` and every real {lean}`s` there is a constant $`C` such that for every Schwartz function
+$`u`, the smooth function $`(\chi u) \circ c` on {lean}`M`, extended by $`0`, has chart readings
 
-`‖(ψᵢ · (((χ u) ∘ c) ∘ eᵢ⁻¹))ᵢ‖_{⨁ H^s} ≤ C ‖u‖_{H^s}`. -/
+$`\|(\psi_i \cdot (((\chi u) \circ c) \circ e_i^{-1}))_i\|_{\bigoplus H^s} \le C \|u\|_{H^s}`. -/
 theorem exists_norm_chartReading_complexCutoffPullback_le (s : ℝ) :
     ∃ C, ∀ u : 𝓢(CoordinateSpace n, ℂ),
       ‖chartReading he ψ s
@@ -425,17 +450,19 @@ theorem exists_norm_chartReading_complexCutoffPullback_le (s : ℝ) :
           ‖SchwartzMap.toBesselPotentialSpaceCLM s 2 u‖ := by
       rw [← Finset.sum_mul, mul_assoc]
 
-/-- **Pulling back from a chart into `H^s(M)`.** The continuous linear map `H^s(ℝⁿ) → H^s(M)`
-extending the map that sends a Schwartz function `u` to the smooth function `(χ u) ∘ c` on `M`,
-extended by `0` outside the chart source (`OpenPartialHomeomorph.complexCutoffPullback`), for a
-cutoff `χ` in a chart `c` (`TauCeti.chartSobolevPullback_toBesselPotentialSpaceCLM`). -/
+/-- *Pulling back from a chart into $`H^s(M)`.* The continuous linear map
+$`H^s(\mathbb{R}^n) \to H^s(M)` extending the map that sends a Schwartz function $`u` to the smooth
+function $`(\chi u) \circ c` on {lean}`M`, extended by $`0` outside the chart source
+({name}`OpenPartialHomeomorph.complexCutoffPullback`), for a cutoff {lean}`χ` in a chart {lean}`c`
+({forward}`TauCeti.chartSobolevPullback_toBesselPotentialSpaceCLM`). -/
 def chartSobolevPullback (s : ℝ) : H^{s}(CoordinateSpace n) →L[ℂ] chartSobolevSpace he ψ s :=
   (toChartSobolevSpace he ψ s ∘ₗ c.complexCutoffPullback hc χ ∘ₗ
     SchwartzMap.toContMDiffMapₗ).extendOfNorm
     (SchwartzMap.toBesselPotentialSpaceCLM s 2).toLinearMap
 
-/-- The pullback `H^s(ℝⁿ) → H^s(M)` through the cutoff `χ` in the chart `c` sends a Schwartz
-function `u` to the smooth function `(χ u) ∘ c` on `M`, extended by `0`. -/
+/-- The pullback $`H^s(\mathbb{R}^n) \to H^s(M)` through the cutoff {lean}`χ` in the chart {lean}`c`
+sends a Schwartz function {lean}`u` to the smooth function $`(\chi u) \circ c` on {lean}`M`,
+extended by $`0`. -/
 @[simp]
 theorem chartSobolevPullback_toBesselPotentialSpaceCLM (s : ℝ) (u : 𝓢(CoordinateSpace n, ℂ)) :
     chartSobolevPullback he ψ hc χ s (SchwartzMap.toBesselPotentialSpaceCLM s 2 u) =
@@ -450,9 +477,9 @@ theorem chartSobolevPullback_toBesselPotentialSpaceCLM (s : ℝ) (u : 𝓢(Coord
     exact hC v
   · rw [LinearMap.comp_apply, LinearMap.comp_apply, SchwartzMap.toContMDiffMapₗ_apply]
 
-/-- The pullback from a chart commutes with the inclusions: for `r ≤ s`, pulling back
-`v ∈ H^s(ℝⁿ)` into `H^s(M)` and including the result in `H^r(M)` is pulling back `v`, included
-in `H^r(ℝⁿ)`, into `H^r(M)`. -/
+/-- The pullback from a chart commutes with the inclusions: for $`r \le s`, pulling back
+$`v \in H^s(\mathbb{R}^n)` into $`H^s(M)` and including the result in $`H^r(M)` is pulling back
+{lean}`v`, included in $`H^r(\mathbb{R}^n)`, into $`H^r(M)`. -/
 @[simp]
 theorem chartSobolevInclusion_chartSobolevPullback (h : r ≤ s) (v : H^{s}(CoordinateSpace n)) :
     chartSobolevInclusion he ψ h (chartSobolevPullback he ψ hc χ s v) =
@@ -469,10 +496,12 @@ section Reconstruction
 
 variable (χ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ))
 
-/-- The **reconstruction** `⨁ᵢ H^s(ℝⁿ) → H^s(M)` through cutoffs `χᵢ` in the charts `eᵢ`: the sum of
-the pullbacks `wᵢ ↦ (χᵢ wᵢ) ∘ eᵢ` of the components (`TauCeti.chartSobolevPullback`). When the
-readings `ψᵢ ∘ eᵢ` add up to `1` and `χᵢ = 1` on the support of `ψᵢ`, it is a left inverse of the
-inclusion `H^s(M) ⊆ ⨁ᵢ H^s(ℝⁿ)` (`TauCeti.chartSobolevReconstruction_coe`). -/
+/-- The *reconstruction* $`\bigoplus_i H^s(\mathbb{R}^n) \to H^s(M)` through cutoffs $`\chi_i` in
+the charts $`e_i`: the sum of the pullbacks $`w_i \mapsto (\chi_i w_i) \circ e_i` of the components
+({name}`TauCeti.chartSobolevPullback`). When the readings $`\psi_i \circ e_i` add up to $`1` and
+$`\chi_i = 1` on the support of $`\psi_i`, it is a left inverse of the inclusion
+$`H^s(M) \subseteq \bigoplus_i H^s(\mathbb{R}^n)`
+({forward}`TauCeti.chartSobolevReconstruction_coe`). -/
 def chartSobolevReconstruction (s : ℝ) :
     (PiLp 2 fun _ : ι ↦ H^{s}(CoordinateSpace n)) →L[ℂ] chartSobolevSpace he ψ s :=
   ∑ i, chartSobolevPullback he ψ (he i) (χ i) s ∘L
@@ -484,9 +513,9 @@ theorem chartSobolevReconstruction_apply (s : ℝ)
       ∑ i, chartSobolevPullback he ψ (he i) (χ i) s (w i) := by
   simp [chartSobolevReconstruction]
 
-/-- The reconstructions of different orders commute with the inclusions: for `r ≤ s`, including
-the reconstruction of `w ∈ ⨁ᵢ H^s(ℝⁿ)` in `H^r(M)` is reconstructing `w`, included in
-`⨁ᵢ H^r(ℝⁿ)`. -/
+/-- The reconstructions of different orders commute with the inclusions: for $`r \le s`, including
+the reconstruction of $`w \in \bigoplus_i H^s(\mathbb{R}^n)` in $`H^r(M)` is reconstructing
+{lean}`w`, included in $`\bigoplus_i H^r(\mathbb{R}^n)`. -/
 @[simp]
 theorem chartSobolevInclusion_chartSobolevReconstruction (h : r ≤ s)
     (w : PiLp 2 fun _ : ι ↦ H^{s}(CoordinateSpace n)) :
@@ -495,9 +524,10 @@ theorem chartSobolevInclusion_chartSobolevReconstruction (h : r ≤ s)
         (PiLp.piMap 2 (fun _ ↦ BesselPotentialSpace.inclusion h) w) := by
   simp [chartSobolevReconstruction_apply]
 
-/-- For a chart partition and cutoffs `χᵢ = 1` on the supports of the `ψᵢ`, the reconstruction of
-the chart readings `(ψᵢ · (u ∘ eᵢ⁻¹))ᵢ` of a smooth function `u` is `u`: the pieces
-`(χᵢ ψᵢ · (u ∘ eᵢ⁻¹)) ∘ eᵢ = (ψᵢ ∘ eᵢ) u` add up to `u`. -/
+/-- For a chart partition and cutoffs $`\chi_i = 1` on the supports of the $`\psi_i`, the
+reconstruction of the chart readings $`(\psi_i \cdot (u \circ e_i^{-1}))_i` of a smooth function
+{lean}`u` is {lean}`u`: the pieces
+$`(\chi_i \psi_i \cdot (u \circ e_i^{-1})) \circ e_i = (\psi_i \circ e_i) u` add up to {lean}`u`. -/
 theorem chartSobolevReconstruction_chartReading
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hχ : ∀ i, ∀ y ∈ tsupport (ψ i), χ i y = 1) (s : ℝ)
@@ -512,10 +542,10 @@ theorem chartSobolevReconstruction_chartReading
           (mulLeft_ofReal_cutoffPullback_one_eq_complexCutoffPullback (he i) (hχ i) u).symm
     _ = u := (ContMDiffMap.eq_sum_mulLeft_ofReal _ _ (subset_univ _) fun x _ ↦ hψ x).symm
 
-/-- **The reconstruction is a retraction.** For a chart partition and cutoffs `χᵢ = 1` on the
-supports of the `ψᵢ`, the reconstruction `⨁ᵢ H^s(ℝⁿ) → H^s(M)` is a left inverse of the inclusion
-`H^s(M) ⊆ ⨁ᵢ H^s(ℝⁿ)`. Such cutoffs exist
-(`TestFunction.exists_forall_eq_one_of_mem_tsupport`). -/
+/-- *The reconstruction is a retraction.* For a chart partition and cutoffs $`\chi_i = 1` on the
+supports of the $`\psi_i`, the reconstruction $`\bigoplus_i H^s(\mathbb{R}^n) \to H^s(M)` is a left
+inverse of the inclusion $`H^s(M) \subseteq \bigoplus_i H^s(\mathbb{R}^n)`. Such cutoffs exist
+({name}`TestFunction.exists_forall_eq_one_of_mem_tsupport`). -/
 @[simp]
 theorem chartSobolevReconstruction_coe
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)

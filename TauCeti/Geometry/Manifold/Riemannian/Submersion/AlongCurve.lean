@@ -12,60 +12,70 @@ public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 import TauCeti.Geometry.Manifold.Riemannian.Submersion.Integrability
 import TauCeti.Geometry.Manifold.Riemannian.PathELength
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongCurve.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves and covariant differentiation along curves under Riemannian submersions
 
-For a Riemannian submersion `f : M → N`, the differential at every point is norm-decreasing and
-restricts to a linear isometry on the horizontal space `(mfderiv I J f x).kerᗮ`. Consequently,
-projecting a differentiable curve does not increase its speed or its `Manifold.pathELength`, and a
-curve is horizontal precisely when its velocity is the horizontal lift of the projected velocity
-(equivalently, when projection preserves its speed).
+For a Riemannian submersion $`f : M \to N`, the differential at every point is norm-decreasing and
+restricts to a linear isometry on the horizontal space
+$`(\ker \operatorname{mfderiv}(I, J, f, x))^\perp`. Consequently, projecting a differentiable curve
+does not increase its speed or its {name}`Manifold.pathELength`, and a curve is horizontal precisely
+when its velocity is the horizontal lift of the projected velocity (equivalently, when projection
+preserves its speed).
 
-For a differentiable tangent field `U` along the projected curve `f ∘ γ`, lifting `U` horizontally
-along `γ` preserves differentiability in local bundle coordinates. At any parameter where `γ` has
-horizontal velocity, the Levi-Civita covariant derivative of the lifted field along `γ` projects to
-the base covariant derivative of `U` along `f ∘ γ` (`mfderiv_alongCurveWithin_horizontalLift`). On
-smooth Riemannian manifolds, its vertical part is given by O'Neill's horizontal fundamental tensor
-`oneillA`, yielding the full decomposition
+For a differentiable tangent field $`U` along the projected curve $`f \circ \gamma`, lifting $`U`
+horizontally along $`\gamma` preserves differentiability in local bundle coordinates. At any
+parameter where $`\gamma` has horizontal velocity, the Levi-Civita covariant derivative of the
+lifted field along $`\gamma` projects to the base covariant derivative of $`U` along
+$`f \circ \gamma`
+({forward (full := TauCeti.IsRiemannianSubmersion.mfderiv_alongCurveWithin_horizontalLift)}`mfderiv_alongCurveWithin_horizontalLift`).
+On smooth Riemannian manifolds, its vertical part is given by O'Neill's horizontal fundamental
+tensor {name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA`, yielding the full
+decomposition
 
-`D_t (horizontalLift U) = horizontalLift (D_t U) + A_{γ'}(horizontalLift U)`
+$`D_t(\operatorname{horizontalLift}(U)) = \operatorname{horizontalLift}(D_t(U)) + A_{\gamma'}(\operatorname{horizontalLift}(U))`
 
-(`alongCurveWithin_horizontalLift`). Since `oneillA` is alternating on horizontal vectors,
-specializing to the velocity field of a `C²` horizontal curve shows that its total-space covariant
-acceleration is the horizontal lift of the projected curve's acceleration
-(`accelerationWithin_eq_horizontalLift`).
+({forward (full := TauCeti.IsRiemannianSubmersion.alongCurveWithin_horizontalLift)}`alongCurveWithin_horizontalLift`).
+Since {name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA` is alternating on horizontal
+vectors, specializing to the velocity field of a $`C^2` horizontal curve shows that its total-space
+covariant acceleration is the horizontal lift of the projected curve's acceleration
+({forward (full := TauCeti.IsRiemannianSubmersion.accelerationWithin_eq_horizontalLift)}`accelerationWithin_eq_horizontalLift`).
 
-All curve identities are stated within an arbitrary parameter set `s : Set ℝ`, so they apply to
-closed intervals as well as open intervals and the whole real line. Neither completeness nor
-surjectivity of the submersion is required.
+All curve identities are stated within an arbitrary parameter set $`s` of type {lean}`Set ℝ`, so
+they apply to closed intervals as well as open intervals and the whole real line. Neither
+completeness nor surjectivity of the submersion is required.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.curveVelocityWithin_eq_horizontalLift_iff`,
-  `TauCeti.IsRiemannianSubmersion.norm_curveVelocityWithin_comp_le`,
-  `TauCeti.IsRiemannianSubmersion.norm_curveVelocityWithin_comp_eq_iff`: velocity comparison and
-  characterizations of horizontal velocity.
-* `TauCeti.IsRiemannianSubmersion.pathELength_comp_le`,
-  `TauCeti.IsRiemannianSubmersion.pathELength_comp_eq_of_mem_orthogonal_ker`: Riemannian path
-  length decreases under projection and is preserved for horizontal curves.
-* `TauCeti.IsRiemannianSubmersion.differentiableWithinAt_sectionCoord_horizontalLift`: horizontal
-  lifting along a curve preserves differentiability in local bundle coordinates.
-* `TauCeti.IsRiemannianSubmersion.mfderiv_alongCurveWithin_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.starProjection_alongCurveWithin_horizontalLift`: horizontal
-  component of the along-curve Levi-Civita derivative of a lifted field at a horizontal velocity.
-* `TauCeti.IsRiemannianSubmersion.alongCurveWithin_horizontalLift`: full along-curve derivative of
-  a lifted field in terms of the lifted base derivative and `oneillA`.
-* `TauCeti.IsRiemannianSubmersion.accelerationWithin_eq_horizontalLift`,
-  `TauCeti.IsRiemannianSubmersion.accelerationWithin_eq_zero_iff_comp`: covariant acceleration of
-  a horizontal `C²` curve is the horizontal lift of the base acceleration.
+* {forward}`TauCeti.IsRiemannianSubmersion.curveVelocityWithin_eq_horizontalLift_iff`,
+  {forward}`TauCeti.IsRiemannianSubmersion.norm_curveVelocityWithin_comp_le`,
+  {forward}`TauCeti.IsRiemannianSubmersion.norm_curveVelocityWithin_comp_eq_iff`: velocity
+  comparison and characterizations of horizontal velocity.
+* {forward}`TauCeti.IsRiemannianSubmersion.pathELength_comp_le`,
+  {forward}`TauCeti.IsRiemannianSubmersion.pathELength_comp_eq_of_mem_orthogonal_ker`: Riemannian
+  path length decreases under projection and is preserved for horizontal curves.
+* {forward}`TauCeti.IsRiemannianSubmersion.differentiableWithinAt_sectionCoord_horizontalLift`:
+  horizontal lifting along a curve preserves differentiability in local bundle coordinates.
+* {forward}`TauCeti.IsRiemannianSubmersion.mfderiv_alongCurveWithin_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.starProjection_alongCurveWithin_horizontalLift`:
+  horizontal component of the along-curve Levi-Civita derivative of a lifted field at a horizontal
+  velocity.
+* {forward}`TauCeti.IsRiemannianSubmersion.alongCurveWithin_horizontalLift`: full along-curve
+  derivative of a lifted field in terms of the lifted base derivative and
+  {name (full := TauCeti.IsRiemannianSubmersion.oneillA)}`oneillA`.
+* {forward}`TauCeti.IsRiemannianSubmersion.accelerationWithin_eq_horizontalLift`,
+  {forward}`TauCeti.IsRiemannianSubmersion.accelerationWithin_eq_zero_iff_comp`: covariant
+  acceleration of a horizontal $`C^2` curve is the horizontal lift of the base acceleration.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966), 459–469,
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966), 459–469,
   Lemma 1 and Corollary 1.
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Chapter 2, Proposition 2.2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 5.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Chapter 2, Proposition 2.2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 5.
 -/
 
 public section
@@ -99,8 +109,8 @@ open scoped ENNReal
 
 variable {γ : ℝ → M} {s : Set ℝ} {t : ℝ}
 
-/-- Along a curve differentiable within `s` at `t` with unique derivatives, the velocity is the
-horizontal lift of the projected velocity if and only if it is horizontal. -/
+/-- Along a curve differentiable within {lean}`s` at {lean}`t` with unique derivatives, the velocity
+is the horizontal lift of the projected velocity if and only if it is horizontal. -/
 theorem curveVelocityWithin_eq_horizontalLift_iff (hs : UniqueDiffWithinAt ℝ s t)
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t) :
     curveVelocityWithin I γ s t =
@@ -110,7 +120,7 @@ theorem curveVelocityWithin_eq_horizontalLift_iff (hs : UniqueDiffWithinAt ℝ s
     h.isSubmersion.contMDiff.mdifferentiableAt (by simp)
   rw [curveVelocityWithin_map hf hs hγ, h.eq_horizontalLift_iff, and_iff_left rfl]
 
-/-- Along a curve differentiable at `t`, the velocity is the horizontal lift of the projected
+/-- Along a curve differentiable at {lean}`t`, the velocity is the horizontal lift of the projected
 velocity if and only if it is horizontal. -/
 theorem curveVelocity_eq_horizontalLift_iff (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t) :
     curveVelocity I γ t = h.horizontalLift (γ t) (curveVelocity J (f ∘ γ) t) ↔
@@ -119,7 +129,7 @@ theorem curveVelocity_eq_horizontalLift_iff (hγ : MDifferentiableAt 𝓘(ℝ, �
     h.curveVelocityWithin_eq_horizontalLift_iff uniqueDiffWithinAt_univ hγ.mdifferentiableWithinAt
 
 /-- Projecting a differentiable curve through a Riemannian submersion does not increase the norm
-of its velocity within `s`. -/
+of its velocity within {lean}`s`. -/
 theorem norm_curveVelocityWithin_comp_le (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t) :
     ‖curveVelocityWithin J (f ∘ γ) s t‖ ≤ ‖curveVelocityWithin I γ s t‖ := by
   by_cases hs : UniqueDiffWithinAt ℝ s t
@@ -151,8 +161,8 @@ theorem norm_curveVelocity_comp_eq_iff (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I
   simpa only [curveVelocityWithin_univ] using
     h.norm_curveVelocityWithin_comp_eq_iff uniqueDiffWithinAt_univ hγ.mdifferentiableWithinAt
 
-/-- Projecting a curve differentiable on `(a, b)` through a Riemannian submersion does not
-increase its Riemannian path length on `[a, b]`. -/
+/-- Projecting a curve differentiable on $`(a, b)` through a Riemannian submersion does not
+increase its Riemannian path length on $`[a, b]`. -/
 theorem pathELength_comp_le {a b : ℝ} (hγ : MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Ioo a b)) :
     Manifold.pathELength J (f ∘ γ) a b ≤ Manifold.pathELength I γ a b := by
   simpa only [ENNReal.coe_one, one_mul] using
@@ -162,8 +172,8 @@ theorem pathELength_comp_le {a b : ℝ} (hγ : MDifferentiableOn 𝓘(ℝ, ℝ) 
         simpa only [NNReal.coe_one, one_mul] using
           h.norm_mfderiv_le (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)))
 
-/-- A curve differentiable on `(a, b)` whose velocity is horizontal at every parameter in `(a, b)`
-has the same Riemannian path length on `[a, b]` as its projection. -/
+/-- A curve differentiable on $`(a, b)` whose velocity is horizontal at every parameter in $`(a, b)`
+has the same Riemannian path length on $`[a, b]` as its projection. -/
 theorem pathELength_comp_eq_of_mem_orthogonal_ker {a b : ℝ}
     (hγ : MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Ioo a b))
     (hhor : ∀ r ∈ Ioo a b, curveVelocity I γ r ∈ (mfderiv I J f (γ r)).kerᗮ) :
@@ -205,8 +215,8 @@ private local instance : IsManifold J 1 N := .of_le (n := 2) one_le_two
 omit [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- Horizontal lift to `M` of the `i`-th vector field of the tangent-bundle local frame at `y`
-associated to `b`. -/
+/-- Horizontal lift to {lean}`M` of the {lean}`i`-th vector field of the tangent-bundle local frame
+at {lean}`y` associated to {lean}`b`. -/
 private def horizontalLiftLocalFrame {ι : Type*} (b : Module.Basis ι ℝ F) (y : N) (i : ι) :
     (x : M) → TangentSpace I x :=
   fun x ↦ h.horizontalLift x ((trivializationAt F (TangentSpace J) y).localFrame b i (f x))
@@ -221,7 +231,7 @@ private theorem horizontalLiftLocalFrame_def {ι : Type*} (b : Module.Basis ι �
         ((trivializationAt F (TangentSpace J) y).localFrame b i (f x)) :=
   (rfl)
 
-/-- Each vector field of `horizontalLiftLocalFrame b (f x)` is `C¹` at `x`. -/
+/-- Each vector field of {lean}`h.horizontalLiftLocalFrame b (f x)` is $`C^1` at {lean}`x`. -/
 private theorem contMDiffAt_horizontalLiftLocalFrame {ι : Type*} (b : Module.Basis ι ℝ F)
     (x : M) (i : ι) :
     CMDiffAt 1 (T% (h.horizontalLiftLocalFrame b (f x) i)) x := by
@@ -231,8 +241,8 @@ private theorem contMDiffAt_horizontalLiftLocalFrame {ι : Type*} (b : Module.Ba
       (FiberBundle.mem_baseSet_trivializationAt F (TangentSpace J) (f x)))
     (by norm_num)
 
-/-- Pulling back `horizontalLiftLocalFrame b (f (γ t)) i` along `γ` yields a differentiable
-coordinate reading within `s` at `t`. -/
+/-- Pulling back {lean}`h.horizontalLiftLocalFrame b (f (γ t)) i` along {lean}`γ` yields a
+differentiable coordinate reading within {lean}`s` at {lean}`t`. -/
 private theorem differentiableWithinAt_sectionCoord_horizontalLiftLocalFrame
     {ι : Type*} (b : Module.Basis ι ℝ F)
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t) (i : ι) :
@@ -247,8 +257,9 @@ private theorem differentiableWithinAt_sectionCoord_horizontalLiftLocalFrame
 omit [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- Wherever `f (γ r)` lies in the trivialization base set at `y`, `horizontalLift (γ r) (U r)`
-expands in `horizontalLiftLocalFrame b y` with coefficients read from `sectionCoord (f ∘ γ) U y`. -/
+/-- Wherever {lean}`f (γ r)` lies in the trivialization base set at {lean}`y`,
+$`\operatorname{horizontalLift}(\gamma(r), U(r))` expands in {lean}`h.horizontalLiftLocalFrame b y`
+with coefficients read from $`\operatorname{sectionCoord}(f \circ \gamma, U, y)`. -/
 private theorem horizontalLift_eq_sum_repr_sectionCoord_smul
     {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ F)
     (U : ∀ r, TangentSpace J ((f ∘ γ) r)) {y : N} {r : ℝ}
@@ -262,8 +273,9 @@ private theorem horizontalLift_eq_sum_repr_sectionCoord_smul
 omit [IsManifold I 2 M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)] in
-/-- Along a curve differentiable within `s` at `t`, `horizontalLift (γ r) (U r)` eventually
-expands in `horizontalLiftLocalFrame b (f (γ t))`. -/
+/-- Along a curve differentiable within {lean}`s` at {lean}`t`,
+$`\operatorname{horizontalLift}(\gamma(r), U(r))` eventually expands in
+{lean}`h.horizontalLiftLocalFrame b (f (γ t))`. -/
 private theorem eventually_horizontalLift_eq_sum_repr_sectionCoord_smul
     {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ F)
     (U : ∀ r, TangentSpace J ((f ∘ γ) r))
@@ -278,8 +290,8 @@ private theorem eventually_horizontalLift_eq_sum_repr_sectionCoord_smul
   rw [hr]
   simp only [h.horizontalLiftLocalFrame_def, Function.comp_apply, map_sum, map_smul]
 
-/-- Horizontally lifting a tangent field along `f ∘ γ` preserves differentiability in local bundle
-coordinates within `s`. -/
+/-- Horizontally lifting a tangent field along $`f \circ \gamma` preserves differentiability in
+local bundle coordinates within {lean}`s`. -/
 theorem differentiableWithinAt_sectionCoord_horizontalLift
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t)
     (hU : DifferentiableWithinAt ℝ (sectionCoord ℝ (F := F) (f ∘ γ) U (f (γ t))) s t) :
@@ -300,8 +312,8 @@ theorem differentiableWithinAt_sectionCoord_horizontalLift
   · simp only [sectionCoord_apply, h.horizontalLift_eq_sum_repr_sectionCoord_smul b U
       (FiberBundle.mem_baseSet_trivializationAt F (TangentSpace J) (f (γ t)))]
 
-/-- Horizontally lifting a tangent field along `f ∘ γ` preserves differentiability in local bundle
-coordinates. -/
+/-- Horizontally lifting a tangent field along $`f \circ \gamma` preserves differentiability in
+local bundle coordinates. -/
 theorem differentiableAt_sectionCoord_horizontalLift (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
     (hU : DifferentiableAt ℝ (sectionCoord ℝ (F := F) (f ∘ γ) U (f (γ t))) t) :
     DifferentiableAt ℝ
@@ -313,8 +325,9 @@ theorem differentiableAt_sectionCoord_horizontalLift (hγ : MDifferentiableAt �
 variable {covM : CovariantDerivative I E (TangentSpace I : M → Type _)}
   {covN : CovariantDerivative J F (TangentSpace J : N → Type _)}
 
-/-- At a parameter where `γ` has horizontal velocity within `s`, the Levi-Civita derivative along
-`γ` of the horizontal lift of `U` projects to the Levi-Civita derivative of `U` along `f ∘ γ`. -/
+/-- At a parameter where {lean}`γ` has horizontal velocity within {lean}`s`, the Levi-Civita
+derivative along {lean}`γ` of the horizontal lift of {lean}`U` projects to the Levi-Civita
+derivative of {lean}`U` along $`f \circ \gamma`. -/
 theorem mfderiv_alongCurveWithin_horizontalLift
     (hM : covM.IsLeviCivitaConnection) (hN : covN.IsLeviCivitaConnection)
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t)
@@ -370,7 +383,7 @@ theorem mfderiv_alongCurveWithin_horizontalLift
   simp only [Function.comp_apply]
   rw [h.mfderiv_horizontalLift, h.mfderiv_covariantDerivative_horizontalLift hM hN (hE i)]
 
-/-- Unrestricted form of `mfderiv_alongCurveWithin_horizontalLift`. -/
+/-- Unrestricted form of {name}`mfderiv_alongCurveWithin_horizontalLift`. -/
 theorem mfderiv_alongCurve_horizontalLift
     (hM : covM.IsLeviCivitaConnection) (hN : covN.IsLeviCivitaConnection)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
@@ -382,9 +395,10 @@ theorem mfderiv_alongCurve_horizontalLift
   exact h.mfderiv_alongCurveWithin_horizontalLift hM hN hγ.mdifferentiableWithinAt
     hU.differentiableWithinAt (by rwa [curveVelocityWithin_univ])
 
-/-- At a parameter where `γ` has horizontal velocity within `s`, the horizontal projection of the
-total-space Levi-Civita derivative along `γ` of the horizontal lift of `U` is the horizontal lift
-of the base Levi-Civita derivative of `U` along `f ∘ γ`. -/
+/-- At a parameter where {lean}`γ` has horizontal velocity within {lean}`s`, the horizontal
+projection of the total-space Levi-Civita derivative along {lean}`γ` of the horizontal lift of
+{lean}`U` is the horizontal lift of the base Levi-Civita derivative of {lean}`U` along
+$`f \circ \gamma`. -/
 theorem starProjection_alongCurveWithin_horizontalLift
     (hM : covM.IsLeviCivitaConnection) (hN : covN.IsLeviCivitaConnection)
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t)
@@ -396,7 +410,7 @@ theorem starProjection_alongCurveWithin_horizontalLift
   rw [← h.horizontalLift_mfderiv,
     h.mfderiv_alongCurveWithin_horizontalLift hM hN hγ hU hhor]
 
-/-- Unrestricted form of `starProjection_alongCurveWithin_horizontalLift`. -/
+/-- Unrestricted form of {name}`starProjection_alongCurveWithin_horizontalLift`. -/
 theorem starProjection_alongCurve_horizontalLift
     (hM : covM.IsLeviCivitaConnection) (hN : covN.IsLeviCivitaConnection)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
@@ -422,10 +436,11 @@ variable [IsManifold I ∞ M] [IsManifold J ∞ N]
   [IsContMDiffRiemannianBundle J ∞ F (fun y : N ↦ TangentSpace J y)]
   {γ : ℝ → M} {U : ∀ r, TangentSpace J ((f ∘ γ) r)} {s : Set ℝ} {t : ℝ}
 
-/-- **Covariant derivative of a horizontal lift along a curve.** At a parameter where `γ` has
-horizontal velocity within `s`, the total-space Levi-Civita derivative of `horizontalLift U`
-decomposes into the horizontal lift of the base Levi-Civita derivative of `U` and O'Neill's
-horizontal tensor `A_{γ'}(horizontalLift U)`. -/
+/-- *Covariant derivative of a horizontal lift along a curve.* At a parameter where {lean}`γ` has
+horizontal velocity within {lean}`s`, the total-space Levi-Civita derivative of
+$`\operatorname{horizontalLift}(U)` decomposes into the horizontal lift of the base Levi-Civita
+derivative of {lean}`U` and O'Neill's horizontal tensor
+$`A_{\gamma'}(\operatorname{horizontalLift}(U))`. -/
 theorem alongCurveWithin_horizontalLift
     (hγ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ s t)
     (hU : DifferentiableWithinAt ℝ (sectionCoord ℝ (F := F) (f ∘ γ) U (f (γ t))) s t)
@@ -489,7 +504,7 @@ theorem alongCurveWithin_horizontalLift
       sub_add_cancel]
   exact hsplit.trans (congrArg₂ (· + ·) hP hQ)
 
-/-- Unrestricted form of `alongCurveWithin_horizontalLift`. -/
+/-- Unrestricted form of {name}`alongCurveWithin_horizontalLift`. -/
 theorem alongCurve_horizontalLift (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t)
     (hU : DifferentiableAt ℝ (sectionCoord ℝ (F := F) (f ∘ γ) U (f (γ t))) t)
     (hhor : curveVelocity I γ t ∈ (mfderiv I J f (γ t)).kerᗮ) :
@@ -500,9 +515,10 @@ theorem alongCurve_horizontalLift (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t
   exact h.alongCurveWithin_horizontalLift hγ.mdifferentiableWithinAt
     hU.differentiableWithinAt (by rwa [curveVelocityWithin_univ])
 
-/-- Along a `C²` horizontal curve within a parameter set with unique derivatives, the total-space
+/-- Along a $`C^2` horizontal curve within a parameter set with unique derivatives, the total-space
 covariant acceleration is the horizontal lift of the projected curve's covariant acceleration: the
-O'Neill `A`-term `A_{γ'}(γ')` vanishes because `A` is alternating on horizontal vectors. -/
+O'Neill $`A`-term $`A_{\gamma'}(\gamma')` vanishes because $`A` is alternating on horizontal
+vectors. -/
 theorem accelerationWithin_eq_horizontalLift (hs : UniqueDiffOn ℝ s)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s)
     (hhor : ∀ r ∈ s, curveVelocityWithin I γ s r ∈ (mfderiv I J f (γ r)).kerᗮ) (ht : t ∈ s) :
@@ -524,8 +540,8 @@ theorem accelerationWithin_eq_horizontalLift (hs : UniqueDiffOn ℝ s)
     h.alongCurveWithin_horizontalLift ((hγ.mdifferentiableOn (by norm_num)) t ht) hU (hhor t ht),
     ← hvel t ht, h.oneillA_self (hhor t ht), add_zero]
 
-/-- Unrestricted form of `accelerationWithin_eq_horizontalLift` for a globally `C²` horizontal
-curve. -/
+/-- Unrestricted form of {name}`accelerationWithin_eq_horizontalLift` for a globally $`C^2`
+horizontal curve. -/
 theorem acceleration_eq_horizontalLift (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ)
     (hhor : ∀ r, curveVelocity I γ r ∈ (mfderiv I J f (γ r)).kerᗮ) (t : ℝ) :
     acceleration (leviCivitaConnection I M) γ t =
@@ -534,8 +550,8 @@ theorem acceleration_eq_horizontalLift (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ)
   exact h.accelerationWithin_eq_horizontalLift uniqueDiffOn_univ hγ.contMDiffOn
     (fun r _ ↦ by rw [curveVelocityWithin_univ]; exact hhor r) (mem_univ t)
 
-/-- A `C²` curve whose velocity is horizontal throughout `s` has zero total-space acceleration at
-`t ∈ s` if and only if its projection has zero base acceleration at `t`. -/
+/-- A $`C^2` curve whose velocity is horizontal throughout {lean}`s` has zero total-space
+acceleration at $`t \in s` if and only if its projection has zero base acceleration at {lean}`t`. -/
 theorem accelerationWithin_eq_zero_iff_comp (hs : UniqueDiffOn ℝ s)
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 2 γ s)
     (hhor : ∀ r ∈ s, curveVelocityWithin I γ s r ∈ (mfderiv I J f (γ r)).kerᗮ) (ht : t ∈ s) :
@@ -544,8 +560,8 @@ theorem accelerationWithin_eq_zero_iff_comp (hs : UniqueDiffOn ℝ s)
   rw [h.accelerationWithin_eq_horizontalLift hs hγ hhor ht]
   exact map_eq_zero_iff _ (h.horizontalLift (γ t)).injective
 
-/-- A globally `C²` horizontal curve has zero total-space acceleration at `t` if and only if its
-projection has zero base acceleration at `t`. -/
+/-- A globally $`C^2` horizontal curve has zero total-space acceleration at {lean}`t` if and only if
+its projection has zero base acceleration at {lean}`t`. -/
 theorem acceleration_eq_zero_iff_comp (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ)
     (hhor : ∀ r, curveVelocity I γ r ∈ (mfderiv I J f (γ r)).kerᗮ) (t : ℝ) :
     acceleration (leviCivitaConnection I M) γ t = 0 ↔

@@ -10,20 +10,22 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import TauCeti.Analysis.Calculus.MeanValue
 public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 
+set_option doc.verso true
+
 /-!
 # Clairaut's integral in revolution coordinates
 
-The angular geodesic equation implies that `f(v)² u'` is constant on a connected parameter
-interval. For a unit-speed curve with positive radius this is `f(v) cos β`, where `β` is the
-actual Euclidean angle between its immersed velocity and the positive parallel direction.
-The coordinate equation used in the calculus lemmas is kept explicit.
+The angular geodesic equation implies that $`f(v)^2 u'` is constant on a connected parameter
+interval. For a unit-speed curve with positive radius this is $`f(v) \cos \beta`, where $`\beta` is
+the actual Euclidean angle between its immersed velocity and the positive parallel direction. The
+coordinate equation used in the calculus lemmas is kept explicit.
 
 Ported from Yangyang Li's formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/tree/b442a9f3077a4be3823b712ec92b2335dd34e771/ForTauCeti/Geometry/Manifold/Riemannian/Surface/Revolution).
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_,
   [electronic edition](https://academicweb.nd.edu/~lnicolae/Lectures.pdf),
   Example 5.1.16 and Theorem 5.1.17, pp. 211–212.
 -/
@@ -34,8 +36,8 @@ open scoped InnerProductSpace
 
 namespace TauCeti.SurfaceOfRevolution
 
-/-- The angular momentum per unit mass: radius squared times angular velocity `ω`,
-where `v` is the profile coordinate. -/
+/-- The angular momentum per unit mass: radius squared times angular velocity {lean}`ω`,
+where {lean}`v` is the profile coordinate. -/
 def angularMomentum (f : ℝ → ℝ) (v ω : ℝ) : ℝ :=
   f v ^ 2 * ω
 

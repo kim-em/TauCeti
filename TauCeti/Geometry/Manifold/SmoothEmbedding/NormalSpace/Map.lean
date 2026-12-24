@@ -7,27 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Basic
 import TauCeti.Geometry.Manifold.Immersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between intrinsic normal spaces
 
-A commuting square between two smooth embeddings of positive order induces a continuous linear
-map between their normal spaces. The ambient differential carries tangent vectors to tangent
-vectors, so it descends to the quotient. The induced map is an equivalence when the base
-differential is surjective and the ambient differential is invertible. In particular, these
-equivalences identify intrinsic normal fibres in different submanifold coordinates, without
-choosing a metric or a complement. For a reparametrization `f = e ∘ φ` of embeddings whose sources
-have the same finite-dimensional model, `dφ` is surjective, so the normal maps from `f` to `e`
-induced by the identity are injective (`TauCeti.SmoothEmbedding.normalMap_injective_of_comp`).
+A commuting square between two smooth embeddings of positive order induces a continuous linear map
+between their normal spaces. The ambient differential carries tangent vectors to tangent vectors, so
+it descends to the quotient. The induced map is an equivalence when the base differential is
+surjective and the ambient differential is invertible. In particular, these equivalences identify
+intrinsic normal fibres in different submanifold coordinates, without choosing a metric or a
+complement. For a reparametrization $`f = e \circ \varphi` of embeddings whose sources have the same
+finite-dimensional model, $`d\varphi` is surjective, so the normal maps from $`f` to $`e` induced by
+the identity are injective ({forward}`TauCeti.SmoothEmbedding.normalMap_injective_of_comp`).
 
-`normalMap` and `normalBundleMap` assume differentiability of neither the base map nor the
-ambient map. Where the ambient map is differentiable, so is the base map
-(`TauCeti.SmoothEmbedding.mdifferentiableAt_of_eventuallyEq`) by the pointwise differentiability
-criterion for the target embedding (`Manifold.IsSmoothEmbedding.mdifferentiableAt_iff_comp`).
-Where the ambient map is not differentiable, its
-differential vanishes, so the induced normal map is zero. The composition results
-(`normalMap_comp`, `normalBundleMap_comp`) and `map_tangentRange_mfderiv` assume the ambient maps
-differentiable.
+{forward (full := TauCeti.SmoothEmbedding.normalMap)}`normalMap` and
+{forward (full := TauCeti.SmoothEmbedding.normalBundleMap)}`normalBundleMap` assume
+differentiability of neither the base map nor the ambient map. Where the ambient map is
+differentiable, so is the base map
+({forward}`TauCeti.SmoothEmbedding.mdifferentiableAt_of_eventuallyEq`) by the pointwise
+differentiability criterion for the target embedding
+({name}`Manifold.IsSmoothEmbedding.mdifferentiableAt_iff_comp`). Where the ambient map is not
+differentiable, its differential vanishes, so the induced normal map is zero. The composition
+results ({forward (full := TauCeti.SmoothEmbedding.normalMap_comp)}`normalMap_comp`,
+{forward (full := TauCeti.SmoothEmbedding.normalBundleMap_comp)}`normalBundleMap_comp`) and
+{forward (full := TauCeti.SmoothEmbedding.map_tangentRange_mfderiv)}`map_tangentRange_mfderiv`
+assume the ambient maps differentiable.
 
 The square need only commute near the chosen base point. This local formulation allows the
 construction to be applied to coordinate maps and to their restrictions.
@@ -38,10 +45,10 @@ ambient maps are differentiable.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, §§5–6, for the
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, §§5–6, for the
   normal-bundle and tubular-neighbourhood setting.
-* Tau Ceti's `ContinuousLinearEquiv.quotientEquiv` topologically bundles Mathlib's
-  `Submodule.Quotient.equiv`.
+* Tau Ceti's {name}`ContinuousLinearEquiv.quotientEquiv` topologically bundles Mathlib's
+  {name}`Submodule.Quotient.equiv`.
 -/
 
 public section
@@ -73,15 +80,15 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (f : SmoothEmbedding I J n M N) (g : SmoothEmbedding I' J' m M' N')
   {u : M → M'} {v : N → N'} {x : M} {K K' : Type*}
 
-/-- In a square commuting near `x` between embeddings of positive order, the base map is
-differentiable at `x` when the ambient map is differentiable at `f x`. -/
+/-- In a square commuting near {lean}`x` between embeddings of positive order, the base map is
+differentiable at {lean}`x` when the ambient map is differentiable at {lean}`f x`. -/
 theorem mdifferentiableAt_of_eventuallyEq (hn : n ≠ 0) (hm : m ≠ 0)
     (hv : MDifferentiableAt J J' v (f x)) (h : v ∘ f =ᶠ[𝓝 x] g ∘ u) :
     MDifferentiableAt I I' u x := by
   have hgu := (hv.comp x (f.contMDiff.mdifferentiableAt hn)).congr_of_eventuallyEq h.symm
   exact (g.isSmoothEmbedding.mdifferentiableAt_iff_comp hm).2 hgu
 
-/-- The differentials in a square commuting near `x` commute at `x`. -/
+/-- The differentials in a square commuting near {lean}`x` commute at {lean}`x`. -/
 private theorem mfderiv_comp_eq_of_eventuallyEq (hn : n ≠ 0) (hm : m ≠ 0)
     (hv : MDifferentiableAt J J' v (f x)) (h : v ∘ f =ᶠ[𝓝 x] g ∘ u) :
     ((tangentSpaceCast J' (v (f x)) (g (u x))).toContinuousLinearMap.comp
@@ -117,8 +124,8 @@ theorem tangentRange_le_comap_mfderiv (hn : n ≠ 0) (hm : m ≠ 0)
   refine ⟨mfderiv I I' u x w, ?_⟩
   exact (congrArg (fun L => L w) (f.mfderiv_comp_eq_of_eventuallyEq g hn hm hv h)).symm
 
-/-- The normal map induced by a square commuting near `x`. On an ambient tangent class,
-it is given by the differential of `v`. -/
+/-- The normal map induced by a square commuting near {lean}`x`. On an ambient tangent class,
+it is given by the differential of {lean}`v`. -/
 def normalMap (hn : n ≠ 0) (hm : m ≠ 0) (h : v ∘ f =ᶠ[𝓝 x] g ∘ u) :
     f.isImmersion.NormalSpace x hn →L[𝕜] g.isImmersion.NormalSpace (u x) hm :=
   f.isImmersion.normalLiftL x hn ((g.isImmersion.normalClassL (u x) hm).comp
@@ -138,7 +145,7 @@ theorem normalMap_comp_normalClassL (hn : n ≠ 0) (hm : m ≠ 0) (h : v ∘ f =
         (mfderiv J J' v (f x))) := by
   exact f.isImmersion.normalLiftL_comp_normalClassL x hn _ _
 
-/-- The induced normal map sends the class of `w` to the class of `dv(w)`. -/
+/-- The induced normal map sends the class of {lean}`w` to the class of $`\operatorname{dv}(w)`. -/
 @[simp]
 theorem normalMap_normalClass (hn : n ≠ 0) (hm : m ≠ 0) (h : v ∘ f =ᶠ[𝓝 x] g ∘ u)
     (w : TangentSpace J (f x)) :
@@ -149,8 +156,9 @@ theorem normalMap_normalClass (hn : n ≠ 0) (hm : m ≠ 0) (h : v ∘ f =ᶠ[�
     Manifold.IsImmersion.normalClassL_apply] using
     congrArg (fun L => L w) (f.normalMap_comp_normalClassL g hn hm h)
 
-/-- The normal map of a square `v ∘ f = g` over the identity sends the normal class of `w` to the
-normal class of `dv w`, read in the tangent space at `g x = v (f x)`. -/
+/-- The normal map of a square $`v \circ f = g` over the identity sends the normal class of
+{lean}`w` to the normal class of $`\operatorname{dv}(w)`, read in the tangent space at
+{lean}`g x = v (f x)`. -/
 theorem normalMap_normalClass_of_comp (g : SmoothEmbedding I J' m M N') (hn : n ≠ 0)
     (hm : m ≠ 0) (h : v ∘ f = g) (w : TangentSpace J (f x)) :
     f.normalMap g (u := fun y ↦ y) hn hm (.of_eq h) (f.isImmersion.normalClass x hn w) =
@@ -245,7 +253,7 @@ theorem normalBundleMap_comp (hn : n ≠ 0) (hm : m ≠ 0) (hr : r ≠ 0)
 
 end Composition
 
-/-- If the ambient map is differentiable at `f x` and the base differential is surjective, the
+/-- If the ambient map is differentiable at {lean}`f x` and the base differential is surjective, the
 ambient differential carries the tangent range onto the target tangent range. -/
 theorem map_tangentRange_mfderiv (hn : n ≠ 0) (hm : m ≠ 0)
     (hv : MDifferentiableAt J J' v (f x))
@@ -321,9 +329,10 @@ section SameModel
 variable {H₀ M₀ : Type*} [TopologicalSpace H₀] {I₀ : ModelWithCorners 𝕜 E H₀}
   [TopologicalSpace M₀] [ChartedSpace H₀ M₀] [FiniteDimensional 𝕜 E]
 
-/-- **The normal maps of a reparametrization are injective.** Let `e : M₀ → N` be an embedding
-and `f = e ∘ φ`, the sources `M` and `M₀` having the same finite-dimensional model space. Then the
-normal map at `x` from `f` to `e`, induced by the identity of `N`, is injective. -/
+/-- *The normal maps of a reparametrization are injective.* Let $`e : M_0 \to N` be an embedding and
+$`f = e \circ \varphi`, the sources {lean}`M` and {lean}`M₀` having the same finite-dimensional
+model space. Then the normal map at {lean}`x` from {lean}`f` to {lean}`e`, induced by the identity
+of {lean}`N`, is injective. -/
 theorem normalMap_injective_of_comp (e : SmoothEmbedding I₀ J m M₀ N) (hn : n ≠ 0) (hm : m ≠ 0)
     {φ : M → M₀} (h : e ∘ φ = f) :
     Injective (f.normalMap e (u := φ) (v := _root_.id) (x := x) hn hm (.of_eq h.symm)) := by

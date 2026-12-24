@@ -10,46 +10,57 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Scalar.Basic
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.Deriv.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of the Riemannian volume density
 
-Let `g_τ` be a one-parameter family of Riemannian metrics on `M`, and suppose that at a point `x`
-the metrics have parameter derivative `h = ∂_τ g_τ` at `τ = t`, a bilinear form on `T_x M`. In the
-frame of a chart, the volume density of `g_τ` is `ρ_τ = √(det G_τ)`, where `G_τ` is the Gram
-matrix of `g_τ` in that frame. Jacobi's formula gives `∂_τ det G = det G * trace (G⁻¹ ∂_τ G)`,
-and the trace of `G⁻¹ ∂_τ G` is the metric trace `tr_g h = gⁱʲ hᵢⱼ`, so
+Let $`g_{\tau}` be a one-parameter family of Riemannian metrics on $`M`, and suppose that at a point
+$`x` the metrics have parameter derivative $`h = \partial_{\tau} g_{\tau}` at $`\tau = t`, a
+bilinear form on $`T_x M`. In the frame of a chart, the volume density of $`g_{\tau}` is
+$`\rho_{\tau} = \sqrt{\det G_{\tau}}`, where $`G_{\tau}` is the Gram matrix of $`g_{\tau}` in that
+frame. Jacobi's formula gives
+$`\partial_{\tau} \det G = \det G \cdot \operatorname{trace}(G^{-1} \partial_{\tau} G)`, and the
+trace of $`G^{-1} \partial_{\tau} G` is the metric trace $`tr_g h = g^{ij} h_{ij}`, so
 
-`∂_τ ρ = ½ tr_g(h) ρ`.
+$`\partial_{\tau} \rho = \tfrac{1}{2} \operatorname{tr}_g(h) \rho`.
 
-That is, the Riemannian volume form varies by `∂_τ dμ_g = ½ tr_g(h) dμ_g`. No orientation is
-involved, and the identity holds in every chart containing `x`. Since `TauCeti.riemannianVolume`
-is the coordinate Haar measure weighted by `TauCeti.chartVolumeDensity` on each chart, this is
+That is, the Riemannian volume form varies by
+$`\partial_{\tau} d\mu_g = \tfrac{1}{2} \operatorname{tr}_g(h) \, d\mu_g`. No orientation is
+involved, and the identity holds in every chart containing $`x`. Since
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume")}`TauCeti.riemannianVolume`
+is the coordinate Haar measure weighted by {name}`TauCeti.chartVolumeDensity` on each chart, this is
 the pointwise form of the variation of the Riemannian volume measure.
 
-Each metric `g_τ` is installed in turn as the `RiemannianBundle` instance of the tangent bundle,
-so that `TauCeti.chartVolumeDensity` and `LinearMap.BilinMap.metricTrace` are computed for it. Only
-the inner products at the single point `x` need to be differentiable in the parameter, and
-derivatives within a set of parameters cover one-sided derivatives at the ends of an interval.
+Each metric $`g_{\tau}` is installed in turn as the {name}`Bundle.RiemannianBundle` instance of the
+tangent bundle, so that {name}`TauCeti.chartVolumeDensity` and
+{name}`LinearMap.BilinMap.metricTrace` are computed for it. Only the inner products at the single
+point $`x` need to be differentiable in the parameter, and derivatives within a set of parameters
+cover one-sided derivatives at the ends of an interval.
 
-For a conformal variation `h = μ g` this gives `∂_τ ρ = (n μ / 2) ρ` in real dimension `n`. Along
-a Ricci flow, `h = -2 Ric(g)` and `tr_g Ric = Scal`, so the volume form evolves by
-`∂_τ dμ_g = -Scal(g) dμ_g`.
+For a conformal variation $`h = \mu g` this gives $`\partial_{\tau} \rho = (n \mu / 2) \rho` in real
+dimension $`n`. Along a Ricci flow, $`h = -2 \operatorname{Ric}(g)` and
+$`\operatorname{tr}_g \operatorname{Ric} = \operatorname{Scal}`, so the volume form evolves by
+$`\partial_{\tau} d\mu_g = -\operatorname{Scal}(g) \, d\mu_g`.
 
 ## Main results
 
-* `TauCeti.hasDerivWithinAt_chartVolumeDensity`, `TauCeti.hasDerivAt_chartVolumeDensity`: the
-  variation `∂_τ ρ = ½ tr_g(h) ρ` of the chart volume density.
-* `TauCeti.hasDerivWithinAt_chartVolumeDensity_of_conformal`: under `∂_τ g = μ g` the density
-  varies by `(n μ / 2) ρ`.
-* `TauCeti.hasDerivWithinAt_chartVolumeDensity_of_ricciFlow`: under `∂_τ g = -2 Ric(g)` the
-  density varies by `-Scal(g) ρ`.
+* {forward}`TauCeti.hasDerivWithinAt_chartVolumeDensity`,
+  {forward}`TauCeti.hasDerivAt_chartVolumeDensity`: the variation
+  $`\partial_{\tau} \rho = \tfrac{1}{2} \operatorname{tr}_g(h) \rho` of the chart volume density.
+* {forward}`TauCeti.hasDerivWithinAt_chartVolumeDensity_of_conformal`: under
+  $`\partial_{\tau} g = \mu g` the density varies by $`(n \mu / 2) \rho`.
+* {forward}`TauCeti.hasDerivWithinAt_chartVolumeDensity_of_ricciFlow`: under
+  $`\partial_{\tau} g = -2 \operatorname{Ric}(g)` the density varies by
+  $`-\operatorname{Scal}(g) \rho`.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, Cambridge University
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, Cambridge University
   Press (2006), Section 2.3 (variations of geometric quantities, including the volume form).
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K.
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K.
 -/
 
 public section
@@ -70,10 +81,11 @@ section Variation
 
 variable [IsManifold I 1 M] {g : ℝ → RiemannianMetric (fun x : M ↦ TangentSpace I x)}
 
-/-- **The variation of the volume density.** If the metrics `g_τ` have parameter derivative `h`
-at `x` at `τ = t` within `s`, then in every chart containing `x` the volume density
-`ρ_τ = √(det G_τ)` has derivative `½ tr_g(h) ρ` there, with the trace and the density computed
-for `g_t`. -/
+/-- *The variation of the volume density.* If the metrics $`g_{\tau}` have parameter derivative
+{lean}`h` at {lean}`x` at $`\tau = t` within {lean}`s`, then in every chart containing {lean}`x` the
+volume density $`\rho_{\tau} = \sqrt{\det G_{\tau}}` has derivative
+$`\tfrac{1}{2} \operatorname{tr}_g(h) \rho` there, with the trace and the density computed for
+$`g_t`. -/
 theorem hasDerivWithinAt_chartVolumeDensity (α : M) (hx : x ∈ (chartAt H α).source)
     {h : LinearMap.BilinForm ℝ (TangentSpace I x)}
     (hg : ∀ v w, HasDerivWithinAt (fun τ ↦ (g τ).inner x v w) (h v w) s t) :
@@ -123,9 +135,10 @@ theorem hasDerivWithinAt_chartVolumeDensity (α : M) (hx : x ∈ (chartAt H α).
   field_simp [(Real.sqrt_pos.2 hdet).ne']
   rw [Real.sq_sqrt hdet.le]
 
-/-- **The variation of the volume density.** If the metrics `g_τ` have parameter derivative `h`
-at `x` at `τ = t`, then in every chart containing `x` the volume density `ρ_τ = √(det G_τ)` has
-derivative `½ tr_g(h) ρ` at `t`, with the trace and the density computed for `g_t`. -/
+/-- *The variation of the volume density.* If the metrics $`g_{\tau}` have parameter derivative
+{lean}`h` at {lean}`x` at $`\tau = t`, then in every chart containing {lean}`x` the volume density
+$`\rho_{\tau} = \sqrt{\det G_{\tau}}` has derivative $`\tfrac{1}{2} \operatorname{tr}_g(h) \rho` at
+{lean}`t`, with the trace and the density computed for $`g_t`. -/
 theorem hasDerivAt_chartVolumeDensity (α : M) (hx : x ∈ (chartAt H α).source)
     {h : LinearMap.BilinForm ℝ (TangentSpace I x)}
     (hg : ∀ v w, HasDerivAt (fun τ ↦ (g τ).inner x v w) (h v w) t) :
@@ -137,9 +150,9 @@ theorem hasDerivAt_chartVolumeDensity (α : M) (hx : x ∈ (chartAt H α).source
   hasDerivWithinAt_univ.1 <|
     hasDerivWithinAt_chartVolumeDensity α hx fun v w ↦ (hg v w).hasDerivWithinAt
 
-/-- **The volume density under a conformal variation.** If `∂_τ g = μ g` at `x` at `τ = t`
-within `s`, then in real dimension `n` the chart volume density has derivative `(n μ / 2) ρ`
-there. -/
+/-- *The volume density under a conformal variation.* If $`\partial_{\tau} g = \mu g` at {lean}`x`
+at $`\tau = t` within {lean}`s`, then in real dimension $`n` the chart volume density has derivative
+$`(n \mu / 2) \rho` there. -/
 theorem hasDerivWithinAt_chartVolumeDensity_of_conformal (α : M)
     (hx : x ∈ (chartAt H α).source) {μ : ℝ}
     (hg : ∀ v w, HasDerivWithinAt (fun τ ↦ (g τ).inner x v w) (μ * (g t).inner x v w) s t) :
@@ -163,9 +176,11 @@ section RicciFlow
 variable [T2Space M] [IsManifold I ∞ M]
   {g : ℝ → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
 
-/-- **The volume density along a Ricci flow.** If the metrics satisfy the Ricci flow equation
-`∂_τ g = -2 Ric(g)` at `x` at `τ = t` within `s`, then in every chart containing `x` the volume
-density has derivative `-Scal(g_t)(x) ρ` there; that is, `∂_τ dμ_g = -Scal(g) dμ_g`. -/
+/-- *The volume density along a Ricci flow.* If the metrics satisfy the Ricci flow equation
+$`\partial_{\tau} g = -2 \operatorname{Ric}(g)` at {lean}`x` at $`\tau = t` within {lean}`s`, then
+in every chart containing {lean}`x` the volume density has derivative
+$`-\operatorname{Scal}(g_t)(x) \rho` there; that is,
+$`\partial_{\tau} d\mu_g = -\operatorname{Scal}(g) \, d\mu_g`. -/
 theorem hasDerivWithinAt_chartVolumeDensity_of_ricciFlow (α : M)
     (hx : x ∈ (chartAt H α).source)
     (hg : ∀ v w, HasDerivWithinAt (fun τ ↦ (g τ).inner x v w)

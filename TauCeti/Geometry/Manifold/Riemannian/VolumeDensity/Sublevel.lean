@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Null
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmallBalls
 
+set_option doc.verso true
+
 /-!
 # Riemannian volume of sublevels near an isotropic minimum
 
@@ -98,8 +100,8 @@ private theorem eventually_riemannianVolume_strictSublevel_div_sub_bounds_of_fin
           dsimp [c, l]
           field_simp
 
-/-- The area of small strict sublevels at a unique minimum with Hessian `a` times the metric,
-divided by the excess of the level over the minimum, tends to `2π/a`. -/
+/-- The area of small strict sublevels at a unique minimum with Hessian {lean}`a` times the metric,
+divided by the excess of the level over the minimum, tends to $`2\pi/a`. -/
 theorem tendsto_riemannianVolume_strictSublevel_div_sub_of_finrank_eq_two
     (hdim : Module.finrank ℝ E = 2) (hf : Continuous f) (hfp : ContMDiffAt I 𝓘(ℝ) 2 f p)
     (hmin : ∀ x, f p ≤ f x) (huniq : ∀ x, f x = f p → x = p) (ha : 0 < a)

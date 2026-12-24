@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Degree.Global
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
 
+set_option doc.verso true
+
 /-!
 # Degree and Riemannian volume
 
@@ -17,8 +19,8 @@ This is the area-counting step for conformal maps of closed surfaces, including 
 
 ## References
 
-* The degree–volume formulas were ported from Riccardo Brasca's `ForTauCeti` formalization.
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 17.35.
+* The degree–volume formulas were ported from Riccardo Brasca's ForTauCeti formalization.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 17.35.
 -/
 
 public section
@@ -61,7 +63,7 @@ variable [MeasurableSpace M] [BorelSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- If the pullback of the target volume form has Jacobian `j`, its Riemannian integral is
+/-- If the pullback of the target volume form has Jacobian {lean}`j`, its Riemannian integral is
 the degree times the target volume. The equality of forms is pointwise and remains meaningful
 at branch points, where the Jacobian vanishes. -/
 theorem integral_jacobian_eq_degree_mul_volume

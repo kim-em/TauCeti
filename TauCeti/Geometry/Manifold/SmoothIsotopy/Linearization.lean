@@ -11,39 +11,46 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearizing an embedding at a fixed point
 
-Let `f : E → F` be a `C^(n+1)` map between real normed spaces, with `F` complete, which is a
-`C^n` smooth embedding, fixes the origin, and has a continuous linear equivalence `L` as its
-derivative there. Rescaling `f` about the origin gives the embeddings `x ↦ t⁻¹ • f (t • x)` for
-`0 < t ≤ 1`, which converge to `L` as `t → 0`. Hadamard's factorization `f y = A y y`, with `A y`
-the derivative of `f` averaged along the segment from `0` to `y` (`hadamardFactor f 0`), writes the
-rescaled map as `x ↦ A (t • x) x`. This formula still makes sense at `t = 0`, where it is `L`, and
-is jointly `C^n` in `(t, x)`. The result is a smooth isotopy `TauCeti.linearizationIsotopy` from
-`L` to `f` through embeddings, all of which fix the origin.
+Let $`f : E \to F` be a $`C^{n+1}` map between real normed spaces, with $`F` complete, which is a
+$`C^n` smooth embedding, fixes the origin, and has a continuous linear equivalence $`L` as its
+derivative there. Rescaling $`f` about the origin gives the embeddings
+$`x \mapsto t^{-1} \cdot f (t \cdot x)` for $`0 < t \le 1`, which converge to $`L` as $`t \to 0`.
+Hadamard's factorization $`f(y) = A(y)(y)`, with $`A(y)` the derivative of $`f` averaged along the
+segment from $`0` to $`y` ($`\operatorname{hadamardFactor}(f, 0)`), writes the rescaled map as
+$`x \mapsto A (t \cdot x) x`. This formula still makes sense at $`t = 0`, where it is $`L`, and is
+jointly $`C^n` in $`(t, x)`. The result is a smooth isotopy {forward}`TauCeti.linearizationIsotopy`
+from $`L` to $`f` through embeddings, all of which fix the origin.
 
-The isotopy supplies the vector-space linearization step in the proof of the disc theorem,
-replacing an embedding of `ℝⁿ` fixing the origin by its derivative there. In this vector-space
+The isotopy supplies the vector-space linearization step in the proof of the disc theorem, replacing
+an embedding of $`\mathbb{R}^n` fixing the origin by its derivative there. In this vector-space
 case, connecting the derivatives uses the connectedness of the group of linear maps of positive
-determinant. The general-manifold disc theorem says that two embeddings of `ℝⁿ` into a manifold,
-sending `0` to the same point, whose derivatives at `0` differ by a linear map of positive
-determinant, are isotopic rel `0`. That case also requires shrinking the embeddings into a common
-chart and assembling the isotopy; these steps are not supplied by this construction.
+determinant. The general-manifold disc theorem says that two embeddings of $`\mathbb{R}^n` into a
+manifold, sending $`0` to the same point, whose derivatives at $`0` differ by a linear map of
+positive determinant, are isotopic rel $`0`. That case also requires shrinking the embeddings into a
+common chart and assembling the isotopy; these steps are not supplied by this construction.
 
 ## Main definitions and results
 
-* `TauCeti.linearizationIsotopy`: the smooth isotopy from the derivative `L` at the origin to `f`.
-* `TauCeti.linearizationIsotopy_apply_of_ne_zero`: at a nonzero time `t` the isotopy is the
-  rescaling `x ↦ t⁻¹ • f (t • x)`; at time `0` it is `L` (`SmoothIsotopy.apply_zero`).
-* `TauCeti.linearizationIsotopy_apply_mk_zero`: every stage of the isotopy fixes the origin.
+* {forward}`TauCeti.linearizationIsotopy`: the smooth isotopy from the derivative $`L` at the origin
+  to $`f`.
+* {forward}`TauCeti.linearizationIsotopy_apply_of_ne_zero`: at a nonzero time $`t` the isotopy is
+  the rescaling $`x \mapsto t^{-1} \cdot f (t \cdot x)`; at time $`0` it is $`L`
+  ({name (full := TauCeti.SmoothIsotopy.apply_zero)}`SmoothIsotopy.apply_zero`).
+* {forward}`TauCeti.linearizationIsotopy_apply_mk_zero`: every stage of the isotopy fixes the
+  origin.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Theorem 6.6 (the disc
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Theorem 6.6 (the disc
   theorem) and the isotopy of tubular neighbourhoods used in its proof.
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277, for the disc
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277, for the disc
   theorem.
 -/
 
@@ -60,8 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {n : ℕ∞} {f : E → F}
 
-/-- The rescaling `x ↦ t⁻¹ • f (t • x)` of `f` about the origin, written through Hadamard's
-factorization so that it is defined at `t = 0` too, where it is the derivative of `f`. -/
+/-- The rescaling $`x \mapsto t^{-1} \cdot f (t \cdot x)` of {lean}`f` about the origin, written
+through Hadamard's factorization so that it is defined at $`t = 0` too, where it is the derivative
+of {lean}`f`. -/
 private def linearizationMotion (f : E → F) (p : ℝ × E) : F :=
   hadamardFactor f 0 (p.1 • p.2) p.2
 
@@ -85,8 +93,8 @@ private theorem contDiff_linearizationMotion (hf : ContDiff ℝ (n + 1) f) :
   ((ContDiff.contDiff_hadamardFactor_of_succ n f hf 0).comp
     (contDiff_fst.smul contDiff_snd)).clm_apply contDiff_snd
 
-/-- Every stage `x ↦ t⁻¹ • f (t • x)`, `t ≠ 0`, of the rescaling of a smooth embedding `f` is a
-smooth embedding: it is `f` conjugated by two dilations. -/
+/-- Every stage $`x \mapsto t^{-1} \cdot f (t \cdot x)`, $`t \ne 0`, of the rescaling of a smooth
+embedding {lean}`f` is a smooth embedding: it is {lean}`f` conjugated by two dilations. -/
 private theorem isSmoothEmbedding_linearizationMotion_of_ne_zero (hf : ContDiff ℝ 1 f)
     (hf0 : f 0 = 0) (hemb : IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) n f) {t : ℝ} (ht : t ≠ 0) :
     IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) n (fun x => linearizationMotion f (t, x)) := by
@@ -102,11 +110,11 @@ private theorem isSmoothEmbedding_linearizationMotion_of_ne_zero (hf : ContDiff 
   exact isSmoothEmbedding_diffeomorph_comp
     (isSmoothEmbedding_comp_continuousLinearEquiv dilate hemb) shrink
 
-/-- **The linearization isotopy.** A smooth embedding `f : E → F` which is `C^(n+1)`, fixes the
-origin, and has derivative a continuous linear equivalence `L` there, is smoothly isotopic to `L`.
-At time `t ≠ 0` the isotopy is the rescaling `x ↦ t⁻¹ • f (t • x)`
-(`linearizationIsotopy_apply_of_ne_zero`), at time `0` it is `L`, and it fixes the origin
-throughout (`linearizationIsotopy_apply_mk_zero`). -/
+/-- *The linearization isotopy.* A smooth embedding $`f : E \to F` which is $`C^{n+1}`, fixes the
+origin, and has derivative a continuous linear equivalence {lean}`L` there, is smoothly isotopic to
+{lean}`L`. At time $`t \ne 0` the isotopy is the rescaling $`x \mapsto t^{-1} \cdot f (t \cdot x)`
+({forward}`linearizationIsotopy_apply_of_ne_zero`), at time $`0` it is {lean}`L`, and it fixes the
+origin throughout ({forward}`linearizationIsotopy_apply_mk_zero`). -/
 def linearizationIsotopy (f : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) n E F) (L : E ≃L[ℝ] F)
     (hf : ContDiff ℝ (n + 1) f) (hL : HasFDerivAt f (L : E →L[ℝ] F) 0) (hf0 : f 0 = 0) :
     SmoothIsotopy (SmoothEmbedding.ofContinuousLinearEquiv L).toContMDiffMap f.toContMDiffMap where
@@ -130,7 +138,8 @@ def linearizationIsotopy (f : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) n E F) (
 variable {g : SmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) n E F} {L : E ≃L[ℝ] F} {hg : ContDiff ℝ (n + 1) g}
   {hL : HasFDerivAt g (L : E →L[ℝ] F) 0} {hg0 : g 0 = 0}
 
-/-- At a nonzero time `t`, the linearization isotopy is the rescaling `x ↦ t⁻¹ • g (t • x)`. -/
+/-- At a nonzero time {lean}`t`, the linearization isotopy is the rescaling
+$`x \mapsto t^{-1} \cdot g (t \cdot x)`. -/
 theorem linearizationIsotopy_apply_of_ne_zero {t : unitInterval} (ht : (t : ℝ) ≠ 0) (x : E) :
     linearizationIsotopy g L hg hL hg0 (t, x) = (t : ℝ)⁻¹ • g ((t : ℝ) • x) :=
   linearizationMotion_of_ne_zero (hg.of_le le_add_self) hg0 ht x

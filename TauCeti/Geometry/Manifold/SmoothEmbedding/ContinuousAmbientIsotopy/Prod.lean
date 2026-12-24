@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.ContinuousAmbientIsotopy.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of continuously ambient-isotopic smooth embeddings
 
 The geometric presentation of a knot or link is a smooth embedding, and ambient isotopy is defined
-generally, then specialised to those presentations. `TauCeti.Topology.Homotopy.Isotopy.Prod`
+generally, then specialised to those presentations. {module}`TauCeti.Topology.Homotopy.Isotopy.Prod`
 proves product closure for the general continuous ambient-isotopy relation, and
-`TauCeti.Geometry.Manifold.SmoothEmbedding.Basic` bundles the product of smooth embeddings. This
-file connects those two APIs.
+{module}`TauCeti.Geometry.Manifold.SmoothEmbedding.Basic` bundles the product of smooth embeddings.
+This file connects those two APIs.
 
 This is deliberately a thin specialisation: it does not introduce a knot type or a new isotopy
 notion. It says that the product presentation built from two pairs of continuously ambient-isotopic
 smooth embeddings is again continuously ambient isotopic, with the statement phrased entirely in
-the bundled `SmoothEmbedding` API.
+the bundled {name}`TauCeti.SmoothEmbedding` API.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic.prodMap`: products preserve continuous ambient
-  isotopy of bundled smooth embeddings.
-* `TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic.prodMap_setoid`: the same fact in
+* {forward}`TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic.prodMap`: products preserve continuous
+  ambient isotopy of bundled smooth embeddings.
+* {forward}`TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic.prodMap_setoid`: the same fact in
   setoid-relation form.
 -/
 
@@ -62,10 +65,10 @@ variable [IsManifold I₁ n M₁] [IsManifold I₂ n M₂] [IsManifold J₁ n N�
 
 /-- Products preserve continuous ambient isotopy of bundled smooth embeddings.
 
-If `f` is continuously ambient isotopic to `f'` and `g` is continuously ambient isotopic to `g'`,
-then the bundled product embedding `f.prodMap g` is continuously ambient isotopic to
-`f'.prodMap g'`. This is the smooth-embedding specialisation of
-`TauCeti.AmbientIsotopic.prodMap`. -/
+If {lean}`f` is continuously ambient isotopic to {lean}`f'` and {lean}`g` is continuously ambient
+isotopic to {lean}`g'`, then the bundled product embedding {lean}`f.prodMap g` is continuously
+ambient isotopic to {lean}`f'.prodMap g'`. This is the smooth-embedding specialisation of
+{name}`TauCeti.AmbientIsotopic.prodMap`. -/
 theorem prodMap (hff' : ContinuousAmbientIsotopic f f') (hgg' : ContinuousAmbientIsotopic g g') :
     ContinuousAmbientIsotopic (f.prodMap g) (f'.prodMap g') := by
   rw [continuousAmbientIsotopic_def] at hff' hgg' ⊢

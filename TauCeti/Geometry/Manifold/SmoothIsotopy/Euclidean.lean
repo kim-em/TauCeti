@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.SmoothIsotopy.Linearization
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Shrinking
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Trans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean disc theorem
@@ -23,23 +26,26 @@ of their derivative determinants, so both determinants may be negative.
 Translate the common centre to zero, linearize both embeddings by rescaling, and
 connect the two linear maps through their orientation-preserving relative map.
 Smooth concatenation and translation back give the relative isotopy. This is the
-Euclidean ambient-space case of the disc theorem, for the open-disc source `ℝⁿ`.
+Euclidean ambient-space case of the disc theorem, for the open-disc source $`\mathbb{R}^n`.
 It provides the comparison of embeddings in Euclidean coordinates; it does not assert
 an ambient isotopy or compare embeddings into a general manifold.
 
 For self-embeddings with values in a Euclidean ball about the common centre, the isotopy can be
-confined to that ball (`exists_smoothIsotopy_mapsTo_ball`): the motion is followed by a radial
-contraction onto the ball, and its ends are joined to the two embeddings by radial contractions,
-which keep the ball in place. This is the form in which a chart carries the theorem to a manifold.
+confined to that ball
+({forward (full := TauCeti.SmoothEmbedding.exists_smoothIsotopy_mapsTo_ball)}`exists_smoothIsotopy_mapsTo_ball`):
+the motion is followed by a radial contraction onto the ball, and its ends are joined to the two
+embeddings by radial contractions, which keep the ball in place. This is the form in which a chart
+carries the theorem to a manifold.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, §6,
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, §6,
   Theorem 6.6, p. 117.
-* R. Palais, *Extending diffeomorphisms*, Proc. Amer. Math. Soc. 11 (1960), 274–277.
+* R. Palais, _Extending diffeomorphisms_, Proc. Amer. Math. Soc. 11 (1960), 274–277.
 
-The construction uses `linearizationIsotopy`,
-`ContinuousLinearEquiv.exists_smoothIsotopy`, and `SmoothIsotopy.trans`.
+The construction uses {name}`TauCeti.linearizationIsotopy`,
+{name}`ContinuousLinearEquiv.exists_smoothIsotopy`, and
+{name (full := TauCeti.SmoothIsotopy.trans)}`SmoothIsotopy.trans`.
 -/
 
 public section
@@ -54,7 +60,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Euclidean disc theorem.** Smooth embeddings with a common centre and derivative
+/-- *Euclidean disc theorem.* Smooth embeddings with a common centre and derivative
 equivalences with positive relative determinant are smoothly isotopic relative to that centre.
 The source is finite-dimensional; the target needs neither an orientation nor a completeness
 instance. -/
@@ -125,7 +131,7 @@ theorem exists_smoothIsotopy_of_det_pos
   -- Evaluate the locally constructed translated motion.
   exact (congrArg τ.symm (hK t)).trans (by simp [hτsymm])
 
-/-- **Euclidean disc theorem.** Smooth self-embeddings with a common centre and the
+/-- *Euclidean disc theorem.* Smooth self-embeddings with a common centre and the
 same derivative orientation there are smoothly isotopic relative to that centre.
 The determinant condition permits either common orientation and includes dimension zero. -/
 theorem exists_smoothIsotopy_of_det_mul_pos
@@ -156,7 +162,7 @@ theorem exists_smoothIsotopy_of_det_mul_pos
       inv_mul_eq_div, div_pos_iff] using mul_pos_iff.mp hdet
   exact f.exists_smoothIsotopy_of_det_pos g hcentre Lf Lg hLf hLg hrelative
 
-/-- **The disc theorem in a ball.** Smooth self-embeddings with values in a Euclidean ball, centred
+/-- *The disc theorem in a ball.* Smooth self-embeddings with values in a Euclidean ball, centred
 at its centre, with the same derivative orientation there, are smoothly isotopic relative to the
 centre through embeddings with values in the ball. -/
 theorem exists_smoothIsotopy_mapsTo_ball {c : E} {r : ℝ}

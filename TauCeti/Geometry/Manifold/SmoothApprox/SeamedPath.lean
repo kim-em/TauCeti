@@ -11,54 +11,62 @@ import TauCeti.Geometry.Manifold.ContMDiff.Fract
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representatives of paths of seamed paths
 
-Let `ψ` be a homeomorphism of a Hausdorff boundaryless manifold `M` modelled on a
-finite-dimensional space, `C^n` with a `C^n` inverse, and let `γ`, `γ₀` be `ψ`-seamed paths,
-`γ 1 = ψ (γ 0)` (`TauCeti.SeamedPath`), which are the restrictions to `[0, 1]` of `C^n` maps
-`g g₀ : ℝ → M` with the seam relation `g (t + 1) = ψ (g t)` for every `t`. This file shows that
-every path `P` of seamed paths from `γ` to `γ₀` is homotopic, relative to its endpoints, to the
-path of seamed paths `s ↦ u (s, ·)` of a `C^n` map `u : ℝ × ℝ → M` with
-`u (s, t + 1) = ψ (u (s, t))` for all `s` and `t`, `u (0, ·) = g` and `u (1, ·) = g₀`
-(`TauCeti.exists_contMDiff_seamed_homotopic`). The target need not be compact.
-Its based-loop analogue is `TauCeti.exists_contMDiff_periodic_homotopic`, for paths of loops at a
-fixed base point, where the seam point does not move; that is not a special case of this file,
-since with `ψ = id` the homotopy here is one of free loops and need not keep the seam point fixed.
+Let $`\psi` be a homeomorphism of a Hausdorff boundaryless manifold $`M` modelled on a
+finite-dimensional space, $`C^n` with a $`C^n` inverse, and let $`\gamma`, $`\gamma_0` be
+$`\psi`-seamed paths, $`\gamma 1 = \psi (\gamma 0)` ({name}`TauCeti.SeamedPath`), which are the
+restrictions to $`[0, 1]` of $`C^n` maps $`g g_0 : \mathbb{R} \to M` with the seam relation
+$`g(t + 1) = \psi(g(t))` for every $`t`. This file shows that every path $`P` of seamed paths from
+$`\gamma` to $`\gamma_0` is homotopic, relative to its endpoints, to the path of seamed paths
+$`s \mapsto u (s, \cdot)` of a $`C^n` map $`u : \mathbb{R} \times \mathbb{R} \to M` with
+$`u (s, t + 1) = \psi (u (s, t))` for all $`s` and $`t`, $`u (0, \cdot) = g` and
+$`u (1, \cdot) = g_0` ({forward}`TauCeti.exists_contMDiff_seamed_homotopic`). The target need not be
+compact. Its based-loop analogue is
+{name (scope := "TauCeti.Geometry.Manifold.SmoothApprox.PeriodicLoop")}`TauCeti.exists_contMDiff_periodic_homotopic`,
+for paths of loops at a fixed base point, where the seam point does not move; that is not a special
+case of this file, since with $`\psi = id` the homotopy here is one of free loops and need not keep
+the seam point fixed.
 
-Unlike for loops at a base point, the seam point `P s 0` moves with `s`, along a curve `c` which is
-only continuous. It is first replaced by a smooth curve `c'` homotopic to it relative to its ends
-(`Path.exists_homotopic_contMDiff_extend`), through a homotopy `H` from `c` to `c'`. Then `P` is
-replaced by a continuous map of the plane which is already smooth off a rectangle inside the unit
-square, and satisfies the seam relation near the seam. Fix the collared smooth transition `ρ` of
-`[0, 1]` (`TauCeti.collaredSmoothTransition`), which is `0` near `0` and `1` near `1`, and its
-linear interpolation `τ_r = (1 - r) id + r ρ` with the identity
-(`TauCeti.collaredSmoothTransitionLineMap`). Then:
+Unlike for loops at a base point, the seam point $`P(s)(0)` moves with $`s`, along a curve $`c`
+which is only continuous. It is first replaced by a smooth curve $`c'` homotopic to it relative to
+its ends ({name}`Path.exists_homotopic_contMDiff_extend`), through a homotopy $`H` from $`c` to
+$`c'`. Then $`P` is replaced by a continuous map of the plane which is already smooth off a
+rectangle inside the unit square, and satisfies the seam relation near the seam. Fix the collared
+smooth transition $`\rho` of $`[0, 1]` ({name}`TauCeti.collaredSmoothTransition`), which is $`0`
+near $`0` and $`1` near $`1`, and its linear interpolation $`\tau_r = (1 - r) id + r \rho` with the
+identity ({name}`TauCeti.collaredSmoothTransitionLineMap`). Then:
 
-* near the edge `s = 0` the map is `g ∘ τ_r`, with `r` rising smoothly from `0` to `1`;
-* near the edge `s = 1` it is `g₀ ∘ τ_r`, with `r` falling smoothly from `1` to `0`;
-* in between, at `v = 3 s - 1`, it is `P v ∘ ρ` for `t ∈ [1/4, 3/4]`; on `[0, 1/4]` it runs back
-  along the track `a ↦ H (a, v)` from `c' v` to `c v`, resting at `c' v` near `t = 0`, and on
-  `[3/4, 1]` it runs along the image of that track under `ψ`, resting at `ψ (c' v)` near `t = 1`.
+* near the edge $`s = 0` the map is $`g \circ \tau_r`, with $`r` rising smoothly from $`0` to $`1`;
+* near the edge $`s = 1` it is $`g_0 \circ \tau_r`, with $`r` falling smoothly from $`1` to $`0`;
+* in between, at $`v = 3 s - 1`, it is $`P v \circ \rho` for $`t \in [1/4, 3/4]`; on $`[0, 1/4]` it
+  runs back along the track $`a \mapsto H (a, v)` from $`c'(v)` to $`c(v)`, resting at $`c'(v)` near
+  $`t = 0`, and on $`[3/4, 1]` it runs along the image of that track under $`\psi`, resting at
+  $`\psi (c' v)` near $`t = 1`.
 
-Near the seam this map is `c' (3 s - 1)` and `ψ (c' (3 s - 1))`, so it is smooth there. Its class
-is that of `P`: the tracks of `H` shrink to the points `c v` through the homotopy, and what remains
-is a reparametrization of `P`. The relative Whitney approximation theorem
-(`ContinuousMap.exists_contMDiff_homotopicRel_of_isCompact_closure_range`), applied on a strip
+Near the seam this map is $`c'(3 s - 1)` and $`\psi (c' (3 s - 1))`, so it is smooth there. Its
+class is that of $`P`: the tracks of $`H` shrink to the points $`c(v)` through the homotopy, and
+what remains is a reparametrization of $`P`. The relative Whitney approximation theorem
+({name}`ContinuousMap.exists_contMDiff_homotopicRel_of_isCompact_closure_range`), applied on a strip
 around the unit square, makes it smooth without changing it off the rectangle. The result is
-periodized in `t` with the twist `ψ`, `u (s, t) = ψ^⌊t⌋ (G (s, fract t))`, which is smooth since
-the map satisfies the seam relation near the seam (`ContMDiff.zpow_floor_comp_fract_snd`).
+periodized in $`t` with the twist $`\psi`,
+$`u(s, t) = \psi^{\lfloor t \rfloor}(G(s, \operatorname{fract}(t)))`, which is smooth since the map
+satisfies the seam relation near the seam ({name}`ContMDiff.zpow_floor_comp_fract_snd`).
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_seamed_homotopic`: every path of seamed paths between `C^n` seamed
-  curves is homotopic to the path of seamed paths of a `C^n` map of the plane with the seam
+* {forward}`TauCeti.exists_contMDiff_seamed_homotopic`: every path of seamed paths between $`C^n`
+  seamed curves is homotopic to the path of seamed paths of a $`C^n` map of the plane with the seam
   relation.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Theorem 6.26
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Theorem 6.26
   (relative Whitney approximation).
 -/
 
@@ -75,7 +83,7 @@ namespace TauCeti
 
 section Reparam
 
-/-- A smooth map of the line which is `0` up to `1/12` and `1` from `1/4` on. -/
+/-- A smooth map of the line which is $`0` up to $`1/12` and $`1` from $`1/4` on. -/
 private def seamRamp (s : ℝ) : ℝ :=
   collaredSmoothTransition (3 * s)
 
@@ -92,7 +100,7 @@ private theorem contDiff_seamRamp {n : ℕ∞} : ContDiff ℝ n seamRamp :=
   (contDiff_collaredSmoothTransition (WithTop.coe_le_coe.2 le_top)).comp
     (contDiff_const.mul contDiff_id)
 
-/-- The cut-off which is `1` up to `1/8` and `0` from `1/4` on, with values in `[0, 1]`. -/
+/-- The cut-off which is $`1` up to $`1/8` and $`0` from $`1/4` on, with values in $`[0, 1]`. -/
 private def seamCut (t : ℝ) : I :=
   projIcc 0 1 zero_le_one (2 - 8 * t)
 
@@ -113,7 +121,7 @@ section Model
 
 variable {M : Type*} [TopologicalSpace M] {ψ : M ≃ₜ M} {γ γ₀ : SeamedPath ψ}
 
-/-- The seam curve `s ↦ P s 0` of a path of seamed paths. -/
+/-- The seam curve $`s \mapsto P s 0` of a path of seamed paths. -/
 private def seamCurve (P : Path γ γ₀) : Path (γ.val 0) (γ₀.val 0) :=
   P.map (f := fun δ : SeamedPath ψ ↦ δ.val 0)
     ((continuous_eval_const 0).comp continuous_subtypeVal)
@@ -123,17 +131,18 @@ private theorem seamCurve_apply (P : Path γ γ₀) (s : I) : seamCurve P s = (P
 
 variable (P : Path γ γ₀) {c c' : Path (γ.val 0) (γ₀.val 0)}
 
-/-- The middle part of the model at `v = 3 s - 1`, with the parameter `a` of the homotopy which
-shrinks the tracks of `H`: back along the track `H (·, v)` on `[0, 1/4]`, `P v ∘ ρ` on
-`[1/4, 3/4]`, and along the image of the track under `ψ` on `[3/4, 1]`. -/
+/-- The middle part of the model at $`v = 3 s - 1`, with the parameter {lean}`a` of the homotopy
+which shrinks the tracks of {lean}`H`: back along the track $`H (\cdot, v)` on $`[0, 1/4]`,
+$`P v \circ \rho` on $`[1/4, 3/4]`, and along the image of the track under {lean}`ψ` on $`[3/4, 1]`.
+-/
 private def seamMid (H : Path.Homotopy c c') (a : I) (v t : ℝ) : M :=
   if t ≤ 1 / 4 then H (a * seamCut t, projIcc 0 1 zero_le_one v)
   else if t ≤ 3 / 4 then (P (projIcc 0 1 zero_le_one v)).val (collaredSmoothTransitionUnit t)
   else ψ (H (a * seamCut (1 - t), projIcc 0 1 zero_le_one v))
 
-/-- The model of the path of seamed paths `P`, for seamed extensions `g`, `g₀` of its ends:
-`g ∘ τ_{r s}` for `s ≤ 1/3`, `g₀ ∘ τ_{r (1 - s)}` for `s > 2/3`, and in between the middle part
-`seamMid` at `3 s - 1`. -/
+/-- The model of the path of seamed paths {lean}`P`, for seamed extensions {lean}`g`, {lean}`g₀` of
+its ends: $`g \circ \tau_{r s}` for $`s \le 1/3`, $`g_0 \circ \tau_{r (1 - s)}` for $`s > 2/3`, and
+in between the middle part {name}`seamMid` at $`3 s - 1`. -/
 private def seamModel (g g₀ : ℝ → M) (H : Path.Homotopy c c') (a : I) (z : ℝ × ℝ) :
     M :=
   if z.1 ≤ 1 / 3 then g (collaredSmoothTransitionLineMap (seamRamp z.1) z.2)
@@ -162,7 +171,7 @@ private theorem seamMid_of_ge {a : I} {v t : ℝ} (ht : 3 / 4 < t) :
     seamMid P H a v t = ψ (H (a * seamCut (1 - t), projIcc 0 1 zero_le_one v)) := by
   simp only [seamMid, (by linarith : ¬t ≤ 1 / 4), ht.not_ge, ↓reduceIte]
 
-/-- Without shrinking, the middle part is `P v ∘ ρ`. -/
+/-- Without shrinking, the middle part is $`P v \circ \rho`. -/
 private theorem seamMid_zero (hc : ∀ s, c s = (P s).val 0) (v t : ℝ) :
     seamMid P H 0 v t = (P (projIcc 0 1 zero_le_one v)).val (collaredSmoothTransitionUnit t) := by
   rcases le_or_gt t (1 / 4) with ht | ht
@@ -174,8 +183,8 @@ private theorem seamMid_zero (hc : ∀ s, c s = (P s).val 0) (v t : ℝ) :
       collaredSmoothTransitionUnit_eq_one_of_ge ht'.le, SeamedPath.apply_one]
     exact congrArg ψ (hc _)
 
-/-- At the ends `v ≤ 0` and `v ≥ 1` the tracks of `H` are constant, so the middle part is the end
-curve read through `ρ`. -/
+/-- At the ends $`v \le 0` and $`v \ge 1` the tracks of {lean}`H` are constant, so the middle part
+is the end curve read through $`\rho`. -/
 private theorem seamMid_eq_of_projIcc {a : I} {v : ℝ} {δ : SeamedPath ψ}
     (hδ : P (projIcc 0 1 zero_le_one v) = δ)
     (hH : ∀ b, H (b, projIcc 0 1 zero_le_one v) = δ.val 0) (t : ℝ) :
@@ -206,7 +215,7 @@ private theorem seamMid_one_left {a : I} (t : ℝ) :
   rw [seamMid_eq_of_projIcc (δ := γ₀) (by rw [h1]; exact P.target)
     (fun b ↦ by rw [h1, H.target]), hγ₀, coe_collaredSmoothTransitionUnit_eq]
 
-/-- The middle part is jointly continuous in the shrinking parameter, `v` and `t`. -/
+/-- The middle part is jointly continuous in the shrinking parameter, $`v` and $`t`. -/
 private theorem continuous_seamMid (hc : ∀ s, c s = (P s).val 0) :
     Continuous fun q : I × ℝ × ℝ ↦ seamMid P H q.1 q.2.1 q.2.2 := by
   have hp : Continuous fun q : I × ℝ × ℝ ↦ projIcc (0 : ℝ) 1 zero_le_one q.2.1 :=
@@ -263,7 +272,7 @@ private theorem continuous_seamModel (hc : ∀ s, c s = (P s).val 0) :
       seamRamp_of_ge (by norm_num), collaredSmoothTransitionLineMap_one_left]
 
 include hgψ hg₀ψ in
-/-- The model satisfies the seam relation at `t = 0, 1` for every shrinking parameter. -/
+/-- The model satisfies the seam relation at $`t = 0, 1` for every shrinking parameter. -/
 private theorem seamModel_seam (a : I) (s : ℝ) :
     seamModel P g g₀ H a (s, 1) = ψ (seamModel P g g₀ H a (s, 0)) := by
   rcases le_or_gt s (1 / 3) with hs | hs
@@ -275,12 +284,12 @@ private theorem seamModel_seam (a : I) (s : ℝ) :
   · rw [seamModel_of_gt hs', seamModel_of_gt hs', collaredSmoothTransitionLineMap_one_right,
       collaredSmoothTransitionLineMap_zero_right, ← hg₀ψ, zero_add]
 
-/-- Along `s = 0` the model is `g`. -/
+/-- Along $`s = 0` the model is {lean}`g`. -/
 private theorem seamModel_zero (a : I) (t : ℝ) : seamModel P g g₀ H a (0, t) = g t := by
   rw [seamModel_of_le (by norm_num), seamRamp_of_le (by norm_num),
     collaredSmoothTransitionLineMap_zero_left]
 
-/-- Along `s = 1` the model is `g₀`. -/
+/-- Along $`s = 1` the model is {lean}`g₀`. -/
 private theorem seamModel_one (a : I) (t : ℝ) : seamModel P g g₀ H a (1, t) = g₀ t := by
   rw [seamModel_of_gt (by norm_num), sub_self, seamRamp_of_le (by norm_num),
     collaredSmoothTransitionLineMap_zero_left]
@@ -300,8 +309,8 @@ private theorem seamModel_one_add_one (s : ℝ) {t : ℝ} (ht₀ : -1 / 8 ≤ t)
       collaredSmoothTransitionLineMap_add_one _ (by linarith) (by linarith), hg₀ψ]
 
 include hγ hγ₀ in
-/-- Without shrinking, the model on the unit square is `P (3 s - 1)` read through `τ_{ρ s}`, for
-the weight `ρ s = min (r s) (r (1 - s))`. -/
+/-- Without shrinking, the model on the unit square is $`P(3 s - 1)` read through $`\tau_{\rho s}`,
+for the weight $`\rho(s) = \min(r(s), r(1 - s))`. -/
 private theorem seamModel_zero_eq (hc : ∀ s, c s = (P s).val 0) (s t : I) :
     seamModel P g g₀ H 0 (s, t) = (P (projIcc 0 1 zero_le_one (3 * s - 1))).val
       (collaredSmoothTransitionLineMapUnit
@@ -325,9 +334,9 @@ private theorem seamModel_zero_eq (hc : ∀ s, c s = (P s).val 0) (s t : I) :
       coe_collaredSmoothTransitionLineMapUnit, projIcc_of_mem _ (seamRamp_mem (1 - s))]
 
 include hγ hγ₀ in
-/-- Without shrinking, the model has the class of `P`: it is the image of the diagonal of the
-square of seamed paths `(a, s) ↦ P (σ_a s) ∘ τ_{ρ_a s}`, whose edges `s = 0` and `s = 1` are `γ`
-and `γ₀`. -/
+/-- Without shrinking, the model has the class of {lean}`P`: it is the image of the diagonal of the
+square of seamed paths $`(a, s) \mapsto P(\sigma_a(s)) \circ \tau_{\rho_a(s)}`, whose edges $`s = 0`
+and $`s = 1` are {lean}`γ` and {lean}`γ₀`. -/
 private theorem homotopic_seamModel_zero (hc : ∀ s, c s = (P s).val 0)
     {p : Path γ γ₀} (hp : ∀ s t : I, (p s).val t = seamModel P g g₀ H 0 (s, t)) :
     P.Homotopic p := by
@@ -379,7 +388,7 @@ private theorem homotopic_seamModel_zero (hc : ∀ s, c s = (P s).val 0)
     simp only [K, h₂, collaredSmoothTransitionLineMapUnit_zero_left, h₀, P.target]
 
 include hg hg₀ hgψ hg₀ψ hγ hγ₀ in
-/-- Shrinking the tracks of `H` is a homotopy of the model through paths of seamed paths. -/
+/-- Shrinking the tracks of {lean}`H` is a homotopy of the model through paths of seamed paths. -/
 private theorem homotopic_seamModel (hc : ∀ s, c s = (P s).val 0) {p q : Path γ γ₀}
     (hp : ∀ s t : I, (p s).val t = seamModel P g g₀ H 0 (s, t))
     (hq : ∀ s t : I, (q s).val t = seamModel P g g₀ H 1 (s, t)) : p.Homotopic q :=
@@ -393,8 +402,8 @@ private theorem homotopic_seamModel (hc : ∀ s, c s = (P s).val 0) {p q : Path 
     (fun a t ↦ by simpa using (seamModel_one a t).trans (hγ₀ t).symm)
 
 include hγ hγ₀ in
-/-- Near the seam `t = 0` of the strip `1/4 < s < 3/4`, the model with full tracks is the smooth
-seam curve `c'` at `3 s - 1`. -/
+/-- Near the seam $`t = 0` of the strip $`1/4 < s < 3/4`, the model with full tracks is the smooth
+seam curve {lean}`c'` at $`3 s - 1`. -/
 private theorem seamModel_one_eq_extend {z : ℝ × ℝ} (hz₁ : 1 / 4 < z.1) (hz₂ : z.1 < 3 / 4)
     (ht : z.2 ≤ 1 / 8) : seamModel P g g₀ H 1 z = c'.extend (3 * z.1 - 1) := by
   rcases le_or_gt z.1 (1 / 3) with hs | hs
@@ -410,8 +419,8 @@ private theorem seamModel_one_eq_extend {z : ℝ × ℝ} (hz₁ : 1 / 4 < z.1) (
       ← Icc.coe_zero, ← hγ₀]
 
 include hgψ hg₀ψ hγ hγ₀ in
-/-- Near the seam `t = 1` of the strip `1/4 < s < 3/4`, the model with full tracks is the image
-under `ψ` of the smooth seam curve `c'` at `3 s - 1`. -/
+/-- Near the seam $`t = 1` of the strip $`1/4 < s < 3/4`, the model with full tracks is the image
+under {lean}`ψ` of the smooth seam curve {lean}`c'` at $`3 s - 1`. -/
 private theorem seamModel_one_eq_extend' {z : ℝ × ℝ} (hz₁ : 1 / 4 < z.1) (hz₂ : z.1 < 3 / 4)
     (ht : 7 / 8 ≤ z.2) : seamModel P g g₀ H 1 z = ψ (c'.extend (3 * z.1 - 1)) := by
   rcases le_or_gt z.1 (1 / 3) with hs | hs
@@ -426,8 +435,8 @@ private theorem seamModel_one_eq_extend' {z : ℝ × ℝ} (hz₁ : 1 / 4 < z.1) 
       collaredSmoothTransition_eq_one_of_ge (by linarith), c'.extend_of_one_le (by linarith),
       ← zero_add (1 : ℝ), hg₀ψ, ← Icc.coe_zero, ← hγ₀]
 
-/-- The model takes its values in the images of `g`, `g₀`, the homotopy `H`, its image under `ψ`,
-and the path `P`, once `t` is confined to `[-1/4, 5/4]`. -/
+/-- The model takes its values in the images of {lean}`g`, {lean}`g₀`, the homotopy {lean}`H`, its
+image under {lean}`ψ`, and the path {lean}`P`, once $`t` is confined to $`[-1/4, 5/4]`. -/
 private theorem seamModel_mem {a : I} {z : ℝ × ℝ} (ht : z.2 ∈ Icc (-1 / 4 : ℝ) (5 / 4)) :
     seamModel P g g₀ H a z ∈ g '' Icc (-1 / 4) (5 / 4) ∪ g₀ '' Icc (-1 / 4) (5 / 4) ∪
       range H ∪ ψ '' range H ∪ range fun q : I × I ↦ (P q.1).val q.2 := by
@@ -455,8 +464,8 @@ end Model
 
 section Smoothing
 
-/-- The open set near which the model with full tracks is smooth: the strips `s < 1/3` and
-`s > 2/3`, and the parts of the strip `1/4 < s < 3/4` near the seam. -/
+/-- The open set near which the model with full tracks is smooth: the strips $`s < 1/3` and
+$`s > 2/3`, and the parts of the strip $`1/4 < s < 3/4` near the seam. -/
 private def seamSmoothSet : Set (ℝ × ℝ) :=
   {z | z.1 < 1 / 3} ∪ {z | 2 / 3 < z.1} ∪
     ({z | 1 / 4 < z.1} ∩ {z | z.1 < 3 / 4} ∩ ({z | z.2 < 1 / 8} ∪ {z | 7 / 8 < z.2}))
@@ -470,7 +479,7 @@ private theorem isOpen_seamSmoothSet : IsOpen seamSmoothSet :=
         (isOpen_lt continuous_const continuous_snd)))
 
 /-- The closed set on which the smoothing keeps the values of the model: the complement of a
-rectangle inside the unit square, within the strip `-1/5 ≤ t ≤ 6/5`. -/
+rectangle inside the unit square, within the strip $`-1/5 \le t \le 6/5`. -/
 private def seamFixedSet : Set (ℝ × ℝ) :=
   {z | z.2 ∈ Icc (-1 / 5 : ℝ) (6 / 5)} ∩ (Ioo (3 / 10 : ℝ) (7 / 10) ×ˢ Ioo (1 / 10 : ℝ) (9 / 10))ᶜ
 
@@ -489,7 +498,7 @@ private theorem mk_zero_mem_seamFixedSet (s : ℝ) : (s, 0) ∈ seamFixedSet :=
 private theorem mk_one_mem_seamFixedSet (s : ℝ) : (s, 1) ∈ seamFixedSet :=
   mk_mem_seamFixedSet (by norm_num) (by norm_num) (Or.inr (Or.inr (Or.inr (by norm_num))))
 
-/-- The edges `s = 0` and `s = 1` of the unit square lie in the fixed set. -/
+/-- The edges $`s = 0` and $`s = 1` of the unit square lie in the fixed set. -/
 private theorem mk_mem_seamFixedSet_of_edge {s : ℝ} (hs : s = 0 ∨ s = 1) (t : unitInterval) :
     (s, (t : ℝ)) ∈ seamFixedSet :=
   mk_mem_seamFixedSet (by linarith [t.property.1]) (by linarith [t.property.2])
@@ -513,7 +522,7 @@ variable {F G M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [Topological
   {γ γ₀ : SeamedPath ψ} {P : Path γ γ₀} {c c' : Path (γ.val 0) (γ₀.val 0)} {H : Path.Homotopy c c'}
   {g g₀ : ℝ → M} {n : ℕ∞}
 
-/-- The model with full tracks is `C^n` near every point of `seamSmoothSet`. -/
+/-- The model with full tracks is $`C^n` near every point of {name}`seamSmoothSet`. -/
 private theorem contMDiffAt_seamModel (hψ : ContMDiff J J n ψ) (hg : ContMDiff 𝓘(ℝ, ℝ) J n g)
     (hg₀ : ContMDiff 𝓘(ℝ, ℝ) J n g₀) (hgψ : ∀ t, g (t + 1) = ψ (g t))
     (hg₀ψ : ∀ t, g₀ (t + 1) = ψ (g₀ t)) (hγ : ∀ t : I, γ.val t = g t)
@@ -552,10 +561,10 @@ private theorem contMDiffAt_seamModel (hψ : ContMDiff J J n ψ) (hg : ContMDiff
       exact seamModel_one_eq_extend' hgψ hg₀ψ hγ hγ₀ hw₁ hw₂ (le_of_lt hw)
     exact (hψ.comp hc'₁).contMDiffAt.congr_of_eventuallyEq h
 
-/-- **The twisted periodization of a smoothing of the model.** A `C^n` map `G` which agrees with
-the model with full tracks on the fixed set satisfies the seam relation near the seam, so its
-twisted periodization `u (s, t) = ψ^⌊t⌋ (G (s, fract t))` is `C^n`, satisfies the seam relation
-everywhere, and agrees with `G` for `t ∈ [0, 1]`. -/
+/-- *The twisted periodization of a smoothing of the model.* A $`C^n` map {lean}`G` which agrees
+with the model with full tracks on the fixed set satisfies the seam relation near the seam, so its
+twisted periodization $`u(s, t) = \psi^{\lfloor t \rfloor}(G(s, \operatorname{fract}(t)))` is
+$`C^n`, satisfies the seam relation everywhere, and agrees with {lean}`G` for $`t \in [0, 1]`. -/
 private theorem exists_seamTwist (hψ : ContMDiff J J n ψ) (hψ' : ContMDiff J J n ψ.symm)
     (hgψ : ∀ t, g (t + 1) = ψ (g t)) (hg₀ψ : ∀ t, g₀ (t + 1) = ψ (g₀ t)) {G : ℝ × ℝ → M}
     (hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) J n G)
@@ -613,9 +622,9 @@ private theorem homotopic_of_seamSmoothing (hgψ : ∀ t, g (t + 1) = ψ (g t))
 
 variable [FiniteDimensional ℝ F] [IsManifold J ∞ M] [BoundarylessManifold J M] [T2Space M]
 
-/-- **The smoothing of the model.** The model with full tracks is homotopic, relative to the fixed
-set, to a `C^n` map: it is `C^n` near the fixed set, and once `t` is clamped to `[-1/4, 5/4]` its
-image is relatively compact, so the relative Whitney approximation theorem applies. -/
+/-- *The smoothing of the model.* The model with full tracks is homotopic, relative to the fixed
+set, to a $`C^n` map: it is $`C^n` near the fixed set, and once $`t` is clamped to $`[-1/4, 5/4]`
+its image is relatively compact, so the relative Whitney approximation theorem applies. -/
 private theorem exists_seamSmoothing (hψ : ContMDiff J J n ψ) (hg : ContMDiff 𝓘(ℝ, ℝ) J n g)
     (hg₀ : ContMDiff 𝓘(ℝ, ℝ) J n g₀) (hgψ : ∀ t, g (t + 1) = ψ (g t))
     (hg₀ψ : ∀ t, g₀ (t + 1) = ψ (g₀ t)) (hγ : ∀ t : I, γ.val t = g t)
@@ -664,13 +673,14 @@ private theorem exists_seamSmoothing (hψ : ContMDiff J J n ψ) (hg : ContMDiff 
     fun a z hz ↦ (R.eq_fst a hz).trans (hf (hS hz))⟩
   exact (R.apply_zero _).trans (hf ⟨by linarith [t.property.1], by linarith [t.property.2]⟩)
 
-/-- **Smooth representatives of paths of seamed paths.** Let `ψ` be a homeomorphism of a Hausdorff
-boundaryless manifold modelled on a finite-dimensional space, `C^n` with a `C^n` inverse, and let
-`γ` and `γ₀` be `ψ`-seamed paths, the restrictions of `C^n` maps `g g₀ : ℝ → M` with the seam
-relation `g (t + 1) = ψ (g t)`. Every path of seamed paths `P` from `γ` to `γ₀` is homotopic,
-relative to its endpoints, to the path of seamed paths `s ↦ u (s, ·)` of a `C^n` map
-`u : ℝ × ℝ → M` with `u (s, t + 1) = ψ (u (s, t))` for all `s` and `t`, `u (0, ·) = g` and
-`u (1, ·) = g₀`. -/
+/-- *Smooth representatives of paths of seamed paths.* Let {lean}`ψ` be a homeomorphism of a
+Hausdorff boundaryless manifold modelled on a finite-dimensional space, $`C^n` with a $`C^n`
+inverse, and let {lean}`γ` and {lean}`γ₀` be {lean}`ψ`-seamed paths, the restrictions of $`C^n` maps
+$`g g_0 : \mathbb{R} \to M` with the seam relation $`g(t + 1) = \psi(g(t))`. Every path of seamed
+paths {lean}`P` from {lean}`γ` to {lean}`γ₀` is homotopic, relative to its endpoints, to the path of
+seamed paths $`s \mapsto u (s, \cdot)` of a $`C^n` map $`u : \mathbb{R} \times \mathbb{R} \to M`
+with $`u (s, t + 1) = \psi (u (s, t))` for all $`s` and $`t`, $`u (0, \cdot) = g` and
+$`u (1, \cdot) = g_0`. -/
 theorem exists_contMDiff_seamed_homotopic (hψ : ContMDiff J J n ψ)
     (hψ' : ContMDiff J J n ψ.symm) (hg : ContMDiff 𝓘(ℝ, ℝ) J n g)
     (hgψ : ∀ t, g (t + 1) = ψ (g t)) (hγ : ∀ t : I, γ.val t = g t)

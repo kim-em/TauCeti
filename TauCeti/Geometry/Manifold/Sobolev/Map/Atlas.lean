@@ -12,33 +12,38 @@ import TauCeti.Analysis.Sobolev.Local.FirstOrder.ChainRule
 import TauCeti.Analysis.Sobolev.Local.FirstOrder.ChangeOfVariables
 import TauCeti.Geometry.Manifold.ExtChartAt.ExtendCoordChange
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the atlas for Sobolev maps between manifolds
 
-A map `f : M → N` is in `W^{1,p}_loc(M, N)` (`TauCeti.IsSobolevMap I J p f`) when it is continuous
-and its representatives in the preferred charts are in the Euclidean class `TauCeti.MemW1pLoc p`.
-For boundaryless `C¹` manifolds `M` and `N`, with `M` modelled on a finite-dimensional space and
-`N` on a Banach space, this file shows that the preferred charts play no special role: the
-representative `e'.extend J ∘ f ∘ (e.extend I).symm` of a member, in any chart `e` of the `C¹`
-maximal atlas of `M` and any chart `e'` of the `C¹` maximal atlas of `N`, is in the Euclidean class
-on the open part of the target of `e.extend I` that `f` maps into the source of `e'`.
+A map $`f : M \to N` is in $`W^{1,p}_{\mathrm{loc}}(M, N)` ({name}`TauCeti.IsSobolevMap` applied to
+$`I`, $`J`, $`p` and $`f`) when it is continuous and its representatives in the preferred charts are
+in the Euclidean class {name}`TauCeti.MemW1pLoc` with exponent $`p`. For boundaryless $`C^1`
+manifolds $`M` and $`N`, with $`M` modelled on a finite-dimensional space and $`N` on a Banach
+space, this file shows that the preferred charts play no special role: the representative
+$`\operatorname{extend}_J(e') \circ f \circ \operatorname{extend}_I(e)^{-1}` of a member, in any
+chart $`e` of the $`C^1` maximal atlas of $`M` and any chart $`e'` of the $`C^1` maximal atlas of
+$`N`, is in the Euclidean class on the open part of the target of $`\operatorname{extend}_I(e)` that
+$`f` maps into the source of $`e'`.
 
-* `TauCeti.isSobolevMap_iff_forall_mem_maximalAtlas`: membership is continuity together with the
-  Euclidean condition in every pair of charts of the maximal atlases.
-* `TauCeti.isSobolevMap_iff_of_iUnion_source_eq_univ`: it suffices to test every pair of charts
-  from two families of charts of the maximal atlases whose sources cover `M` and `N`.
+* {forward}`TauCeti.isSobolevMap_iff_forall_mem_maximalAtlas`: membership is continuity together
+  with the Euclidean condition in every pair of charts of the maximal atlases.
+* {forward}`TauCeti.isSobolevMap_iff_of_iUnion_source_eq_univ`: it suffices to test every pair of
+  charts from two families of charts of the maximal atlases whose sources cover $`M` and $`N`.
 
-Changing the chart of `N` composes a continuous representative with a `C¹` transition map, which
+Changing the chart of $`N` composes a continuous representative with a $`C^1` transition map, which
 preserves the Euclidean class with no bound on its derivative
-(`TauCeti.MemW1pLoc.contDiffOn_comp`). Changing the chart of `M` precomposes with a `C¹` transition
-map with invertible derivative (`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`). Both steps are made
-on the overlaps of the charts and glued by the locality of the Euclidean class
-(`TauCeti.memW1pLoc_iff_locally`), as for functions on a manifold
-(`TauCeti.memW1pLocM_iff_forall_mem_maximalAtlas`).
+({name}`TauCeti.MemW1pLoc.contDiffOn_comp`). Changing the chart of $`M` precomposes with a $`C^1`
+transition map with invertible derivative ({name}`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`). Both
+steps are made on the overlaps of the charts and glued by the locality of the Euclidean class
+({name}`TauCeti.memW1pLoc_iff_locally`), as for functions on a manifold
+({name}`TauCeti.memW1pLocM_iff_forall_mem_maximalAtlas`).
 
-Both manifolds are assumed boundaryless. The target transition maps are then `C¹` on open sets,
-as the chain rule requires, and since `f` is continuous the sets on which the representatives are
+Both manifolds are assumed boundaryless. The target transition maps are then $`C^1` on open sets,
+as the chain rule requires, and since $`f` is continuous the sets on which the representatives are
 read are open.
 
 ## References
@@ -64,12 +69,13 @@ variable {E H M E' H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Mea
   {f : M → N} {p : ℝ≥0∞} {e₁ e₂ : OpenPartialHomeomorph M H}
   {e₁' e₂' : OpenPartialHomeomorph N H'}
 
-/-- **Change of charts.** Let `f` be continuous. If the representative of `f` in charts `e₁` of `M`
-and `e₁'` of `N` of the `C¹` maximal atlases is in the Euclidean class `W^{1,p}_loc` on the
-interior of the set where it is defined (the set itself, as `f` is continuous), then the
-representative in any other charts `e₂` and `e₂'` of the maximal atlases is in the Euclidean class
-on the part of the target of `e₂.extend I` that corresponds to points of the source of `e₁` that
-`f` maps into the sources of `e₁'` and `e₂'`. -/
+/-- *Change of charts.* Let {lean}`f` be continuous. If the representative of {lean}`f` in charts
+{lean}`e₁` of {lean}`M` and {lean}`e₁'` of {lean}`N` of the $`C^1` maximal atlases is in the
+Euclidean class $`W^{1,p}_{\mathrm{loc}}` on the interior of the set where it is defined (the set
+itself, as {lean}`f` is continuous), then the representative in any other charts {lean}`e₂` and
+{lean}`e₂'` of the maximal atlases is in the Euclidean class on the part of the target of
+{lean}`e₂.extend I` that corresponds to points of the source of {lean}`e₁` that {lean}`f` maps into
+the sources of {lean}`e₁'` and {lean}`e₂'`. -/
 theorem memW1pLoc_extend_comp_extend_symm_of_mem_maximalAtlas (hf : Continuous f)
     (he₁ : e₁ ∈ IsManifold.maximalAtlas I 1 M) (he₂ : e₂ ∈ IsManifold.maximalAtlas I 1 M)
     (he₁' : e₁' ∈ IsManifold.maximalAtlas J 1 N) (he₂' : e₂' ∈ IsManifold.maximalAtlas J 1 N)
@@ -114,11 +120,13 @@ theorem memW1pLoc_extend_comp_extend_symm_of_mem_maximalAtlas (hf : Continuous f
     exact hy.2.2
   · simp only [Function.comp_apply, e₁.extend_left_inv hy.2.1]
 
-/-- **Locality in charts.** Let `f` be continuous, and `e₂`, `e₂'` charts of the `C¹` maximal
-atlases of `M` and `N`. If every point of the source of `e₂` that `f` maps into the source of `e₂'`
-lies in the source of a chart `e₁` of the maximal atlas of `M`, with its image in the source of a
-chart `e₁'` of the maximal atlas of `N`, such that the representative of `f` in `e₁` and `e₁'` is in
-the Euclidean class `W^{1,p}_loc`, then so is the representative of `f` in `e₂` and `e₂'`. -/
+/-- *Locality in charts.* Let {lean}`f` be continuous, and {lean}`e₂`, {lean}`e₂'` charts of the
+$`C^1` maximal atlases of {lean}`M` and {lean}`N`. If every point of the source of {lean}`e₂` that
+{lean}`f` maps into the source of {lean}`e₂'` lies in the source of a chart $`e_1` of the maximal
+atlas of {lean}`M`, with its image in the source of a chart $`e_1'` of the maximal atlas of
+{lean}`N`, such that the representative of {lean}`f` in $`e_1` and $`e_1'` is in the Euclidean class
+$`W^{1,p}_{\mathrm{loc}}`, then so is the representative of {lean}`f` in {lean}`e₂` and {lean}`e₂'`.
+-/
 theorem memW1pLoc_extend_comp_extend_symm_of_forall_exists (hf : Continuous f)
     (he₂ : e₂ ∈ IsManifold.maximalAtlas I 1 M) (he₂' : e₂' ∈ IsManifold.maximalAtlas J 1 N)
     (h : ∀ x ∈ e₂.source ∩ f ⁻¹' e₂'.source,
@@ -140,11 +148,13 @@ theorem memW1pLoc_extend_comp_extend_symm_of_forall_exists (hf : Continuous f)
 
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- **Independence of the atlas.** A map is in `W^{1,p}_loc(M, N)` exactly when it is continuous
-and, for every chart `e` of the `C¹` maximal atlas of `M` and every chart `e'` of the `C¹` maximal
-atlas of `N`, its representative `e'.extend J ∘ f ∘ (e.extend I).symm` is in the Euclidean class
-`W^{1,p}_loc` on the interior of the part of the target of `e.extend I` that `f` maps into the
-source of `e'`. For continuous `f` this set is open, so the interior changes nothing. -/
+/-- *Independence of the atlas.* A map is in $`W^{1,p}_{\mathrm{loc}}(M, N)` exactly when it is
+continuous and, for every chart $`e` of the $`C^1` maximal atlas of {lean}`M` and every chart $`e'`
+of the $`C^1` maximal atlas of {lean}`N`, its representative
+$`\operatorname{extend}_J(e') \circ f \circ \operatorname{extend}_I(e)^{-1}` is in the Euclidean
+class $`W^{1,p}_{\mathrm{loc}}` on the interior of the part of the target of
+$`\operatorname{extend}_I(e)` that {lean}`f` maps into the source of $`e'`. For continuous {lean}`f`
+this set is open, so the interior changes nothing. -/
 theorem isSobolevMap_iff_forall_mem_maximalAtlas :
     IsSobolevMap I J p f ↔ Continuous f ∧
       ∀ e ∈ IsManifold.maximalAtlas I 1 M, ∀ e' ∈ IsManifold.maximalAtlas J 1 N,
@@ -166,9 +176,10 @@ theorem isSobolevMap_iff_forall_mem_maximalAtlas :
         (hchart x).1 (hf x)⟩, fun h x ↦ (hchart x).2 <|
           h _ (IsManifold.chart_mem_maximalAtlas x) _ (IsManifold.chart_mem_maximalAtlas (f x))⟩
 
-/-- The representative of a member of `W^{1,p}_loc(M, N)` in any charts `e` and `e'` of the `C¹`
-maximal atlases of `M` and `N` is in the Euclidean class `W^{1,p}_loc` on the interior of the part
-of the target of `e.extend I` that `f` maps into the source of `e'`. -/
+/-- The representative of a member of $`W^{1,p}_{\mathrm{loc}}(M, N)` in any charts {lean}`e` and
+{lean}`e'` of the $`C^1` maximal atlases of {lean}`M` and {lean}`N` is in the Euclidean class
+$`W^{1,p}_{\mathrm{loc}}` on the interior of the part of the target of {lean}`e.extend I` that
+{lean}`f` maps into the source of {lean}`e'`. -/
 theorem IsSobolevMap.memW1pLoc_extend_comp_extend_symm (hf : IsSobolevMap I J p f)
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 1 M)
     {e' : OpenPartialHomeomorph N H'} (he' : e' ∈ IsManifold.maximalAtlas J 1 N) :
@@ -176,10 +187,12 @@ theorem IsSobolevMap.memW1pLoc_extend_comp_extend_symm (hf : IsSobolevMap I J p 
       isOpen_interior⟩ (e'.extend J ∘ f ∘ (e.extend I).symm) :=
   (isSobolevMap_iff_forall_mem_maximalAtlas.1 hf).2 e he e' he'
 
-/-- **Testing on atlases.** If the sources of a family `e` of charts of the `C¹` maximal atlas of
-`M` cover `M` and the sources of a family `e'` of charts of the `C¹` maximal atlas of `N` cover
-`N`, a map is in `W^{1,p}_loc(M, N)` exactly when it is continuous and its representative in each
-pair of charts `e i`, `e' j` is in the Euclidean class `W^{1,p}_loc`. -/
+/-- *Testing on atlases.* If the sources of a family {lean}`e` of charts of the $`C^1` maximal atlas
+of {lean}`M` cover {lean}`M` and the sources of a family {lean}`e'` of charts of the $`C^1` maximal
+atlas of {lean}`N` cover {lean}`N`, a map is in $`W^{1,p}_{\mathrm{loc}}(M, N)` exactly when it is
+continuous and its representative in each pair of charts $`e(i)`, $`e'(j)` is in the Euclidean class
+$`W^{1,p}_{\mathrm{loc}}`.
+-/
 theorem isSobolevMap_iff_of_iUnion_source_eq_univ {ι κ : Sort*}
     {e : ι → OpenPartialHomeomorph M H} (he : ∀ i, e i ∈ IsManifold.maximalAtlas I 1 M)
     (hcover : ⋃ i, (e i).source = univ)

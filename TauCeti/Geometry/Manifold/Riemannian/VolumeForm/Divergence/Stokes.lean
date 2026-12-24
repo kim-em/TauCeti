@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Stokes
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Divergence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence theorem on an oriented manifold with boundary
 
-Let `M` be an oriented smooth manifold with boundary carrying a `C¹` Riemannian metric, with
-Riemannian volume form `dV`. For a compactly supported `C¹` vector field `X`, the integral of the
-divergence of `X` against the Riemannian volume is the integral over the boundary, with its
-outward-first orientation, of the restriction of the flux form `ι_X dV`:
+Let $`M` be an oriented smooth manifold with boundary carrying a $`C^1` Riemannian metric, with
+Riemannian volume form $`dV`. For a compactly supported $`C^1` vector field $`X`, the integral of
+the divergence of $`X` against the Riemannian volume is the integral over the boundary, with its
+outward-first orientation, of the restriction of the flux form $`\iota_X \, dV`:
 
-`∫_M div X dV = ∫_{∂M} ι_X dV`.
+$`\int_M \operatorname{div}(X) \, dV = \int_{\partial M} \iota_X \, dV`.
 
-This is Stokes' theorem for `ι_X dV`, combined with the identity `d (ι_X dV) = (div X) dV` and the
-identification of the integral of `f dV` with the integral of `f` against the Riemannian measure
-(`TauCeti.integralTopForm_mextDeriv_interior_riemannianVolumeForm`).
+This is Stokes' theorem for $`\iota_X \, dV`, combined with the identity
+$`d(\iota_X \, dV) = \operatorname{div}(X) \, dV` and the identification of the integral of
+$`f \, dV` with the integral of $`f` against the Riemannian measure
+({name}`TauCeti.integralTopForm_mextDeriv_interior_riemannianVolumeForm`).
 
 ## Main results
 
-* `TauCeti.integral_divergence_eq_integralTopForm_boundaryRestriction`: the divergence theorem
-  `∫_M div X dV = ∫_{∂M} ι_X dV`.
+* {forward}`TauCeti.integral_divergence_eq_integralTopForm_boundaryRestriction`: the divergence
+  theorem $`\int_M \operatorname{div}(X) \, dV = \int_{\partial M} \iota_X \, dV`.
 
 This module is ported from Riccardo Brasca’s ForTauCeti formalization of the divergence theorem.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 16,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 16,
   Theorem 16.32 (the divergence theorem).
 -/
 
@@ -56,9 +60,10 @@ variable [IsManifold (𝓡∂ (n + 1)) ∞ M] [T2Space M] [SigmaCompactSpace M]
     (fun x : M ↦ TangentSpace (𝓡∂ (n + 1)) x)]
   [MeasurableSpace M] [BorelSpace M]
 
-/-- **The divergence theorem** on an oriented manifold with boundary: for a compactly supported
-`C¹` vector field `X`, the integral of `div X` against the Riemannian volume is the integral of the
-flux form `ι_X dV` over the boundary, with its outward-first orientation. -/
+/-- *The divergence theorem* on an oriented manifold with boundary: for a compactly supported $`C^1`
+vector field {lean}`X`, the integral of $`\operatorname{div}(X)` against the Riemannian volume is
+the integral of the flux form $`\iota_X \, dV` over the boundary, with its outward-first
+orientation. -/
 theorem integral_divergence_eq_integralTopForm_boundaryRestriction
     (o : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1)))
     {X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x}

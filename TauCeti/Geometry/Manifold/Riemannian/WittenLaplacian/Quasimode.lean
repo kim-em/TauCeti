@@ -16,85 +16,94 @@ import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Integral
 import TauCeti.LinearAlgebra.LinearIndependent.Lemmas
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasimodes of the Witten Laplacian in isometric Morse charts
 
-Let `f` be a smooth function on an oriented Riemannian manifold `M` of dimension `n`, and
-`Δ_t = Δ + t K_f + t² |df|²` its Witten Laplacian (`TauCeti.wittenLaplacian`). Witten's analytic
-proof of the Morse inequalities compares, for large `t`, the number of low-lying eigenvalues of
-`Δ_t` in degree `m` with the number of critical points of `f` of Morse index `m`. This file proves
-the lower bound, in the form of a statement about the quadratic form of `Δ_t` on compactly
-supported smooth forms: near critical points where the metric is Euclidean and `f` is a
-nondegenerate quadratic model, the cut-off ground states of the harmonic-oscillator models span,
-in degree `m`, a space of dimension the number of these critical points of index `m`, on which
-`∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`, for any `ε > 0` and all large `t`. The linear-in-`t` gap
-in the other degrees is
-`TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`.
+Let $`f` be a smooth function on an oriented Riemannian manifold $`M` of dimension $`n`, and
+$`\Delta_t = \Delta + t K_f + t^2 |df|^2` its Witten Laplacian ({name}`TauCeti.wittenLaplacian`).
+Witten's analytic proof of the Morse inequalities compares, for large $`t`, the number of low-lying
+eigenvalues of $`\Delta_t` in degree $`m` with the number of critical points of $`f` of Morse index
+$`m`. This file proves the lower bound, in the form of a statement about the quadratic form of
+$`\Delta_t` on compactly supported smooth forms: near critical points where the metric is Euclidean
+and $`f` is a nondegenerate quadratic model, the cut-off ground states of the harmonic-oscillator
+models span, in degree $`m`, a space of dimension the number of these critical points of index $`m`,
+on which
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`,
+for any $`\varepsilon > 0` and all large $`t`. The linear-in-$`t` gap in the other degrees is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Gap")}`TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`.
 
-An *isometric Morse chart* is, as in `TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Gap`,
-an orientation-preserving local Riemannian isometry `φ : U → M` which is an open embedding, from an
-open subset `U` of a Euclidean space `V`, in which `f ∘ φ` is the quadratic model
-`f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - p⟩² / 2` for an orthonormal basis `(eᵢ)` of `V`. Its Morse index is the
-number of negative `aᵢ`.
+An _isometric Morse chart_ is, as in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Gap`, an
+orientation-preserving local Riemannian isometry $`\varphi : U \to M` which is an open embedding,
+from an open subset $`U` of a Euclidean space $`V`, in which $`f \circ \varphi` is the quadratic
+model $`f_0 + \sum_i a_i \langle e_i, y - p \rangle^2 / 2` for an orthonormal basis $`(e_i)` of
+$`V`. Its Morse index is the number of negative $`a_i`.
 
-* **On a Euclidean space.** In the linear coordinates of `(eᵢ)`, the Gaussian ground state of the
-  model, cut off near `p`, is a quasimode of the coordinate Witten Laplacian
-  (`TauCeti.exists_forall_integral_sum_euclideanWittenLaplacian_smul_mul_le`). It is the coordinate
-  form of the form `θ Ψ_t e^{s₀}` on `V`, where `e^{s₀}` is the constant form of the coframe with
-  the multi-index `s₀ = {i | aᵢ < 0}` (`OrthonormalBasis.exists_alternatingFormCoeffs_eq_single`).
-  Reading the quadratic form of the Witten Laplacian of `V` in coordinates
-  (`OrthonormalBasis.integralTopForm_inner_wittenLaplacian_model_eq_integral`) shows that this form
-  is a quasimode of `Δ_t` on `V`, supported near `p` and nonzero at `p` (in the namespace
-  `OrthonormalBasis`, `exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le`).
-* **In an isometric Morse chart.** The quasimode on `V`, supported in `U`, is transplanted to `M`
-  along `φ` (`TauCeti.compactlySupportedForms.exists_mpullback_eq_of_isLocalDiffeomorph`). Both
-  integrals are transported along `φ` and along the inclusion of `U` in `V`
-  (`IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq`
-  in the `TauCeti` namespace), so the
-  transplanted form is a quasimode of `Δ_t` on `M`, supported in the image of `φ` (in the
-  namespace `TauCeti.IsLocalRiemannianIsometry`,
-  `exists_forall_exists_integralTopForm_inner_wittenLaplacian_le`).
-* **Forms with disjoint supports.** `Δ_t` is a local operator, so it does not mix forms with
-  disjoint supports (`TauCeti.alternatingFormInner_wittenLaplacian_sum_smul_of_notMem_tsupport`),
-  and the span of linearly independent quasimodes with disjoint supports is a space of the same
-  dimension on which the quadratic form of `Δ_t` is small
-  (`TauCeti.exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`).
-* **The low-energy space.** For finitely many isometric Morse charts with pairwise disjoint images,
-  the quasimodes at the charts of index `m` have disjoint supports. They are linearly independent,
+* *On a Euclidean space.* In the linear coordinates of $`(e_i)`, the Gaussian ground state of the
+  model, cut off near $`p`, is a quasimode of the coordinate Witten Laplacian
+  ({name}`TauCeti.exists_forall_integral_sum_euclideanWittenLaplacian_smul_mul_le`). It is the
+  coordinate form of the form $`\theta \Psi_t e^{s_0}` on $`V`, where $`e^{s_0}` is the constant
+  form of the coframe with the multi-index {forward_lean}`s₀ = {i | aᵢ < 0}`
+  ({name}`OrthonormalBasis.exists_alternatingFormCoeffs_eq_single`). Reading the quadratic form of
+  the Witten Laplacian of $`V` in coordinates
+  ({name}`OrthonormalBasis.integralTopForm_inner_wittenLaplacian_model_eq_integral`) shows that this
+  form is a quasimode of $`\Delta_t` on $`V`, supported near $`p` and nonzero at $`p` (in the
+  namespace {name}`OrthonormalBasis`,
+  {forward (full := OrthonormalBasis.exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le)}`exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le`).
+* *In an isometric Morse chart.* The quasimode on $`V`, supported in $`U`, is transplanted to $`M`
+  along $`\varphi`
+  ({name}`TauCeti.compactlySupportedForms.exists_mpullback_eq_of_isLocalDiffeomorph`). Both
+  integrals are transported along $`\varphi` and along the inclusion of $`U` in $`V`
+  ({name (full := TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq)}`IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq`
+  in the TauCeti namespace), so the transplanted form is a quasimode of $`\Delta_t` on $`M`,
+  supported in the image of $`\varphi` (in the namespace {name}`TauCeti.IsLocalRiemannianIsometry`,
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.exists_forall_exists_integralTopForm_inner_wittenLaplacian_le)}`exists_forall_exists_integralTopForm_inner_wittenLaplacian_le`).
+* *Forms with disjoint supports.* $`\Delta_t` is a local operator, so it does not mix forms with
+  disjoint supports
+  ({forward}`TauCeti.alternatingFormInner_wittenLaplacian_sum_smul_of_notMem_tsupport`), and the
+  span of linearly independent quasimodes with disjoint supports is a space of the same dimension on
+  which the quadratic form of $`\Delta_t` is small
+  ({forward}`TauCeti.exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`).
+* *The low-energy space.* For finitely many isometric Morse charts with pairwise disjoint images,
+  the quasimodes at the charts of index $`m` have disjoint supports. They are linearly independent,
   since each one is nonzero at the centre of its chart, where the others vanish. Their span is the
   required space
-  (`TauCeti.eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`).
+  ({forward}`TauCeti.eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`).
 
 As in the Euclidean statement
-`TauCeti.exists_forall_exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`,
+{name}`TauCeti.exists_forall_exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`,
 this is a statement about the quadratic form on compactly supported smooth forms. For a self-adjoint
-realization of `Δ_t` whose quadratic form extends this one, min-max turns it into a lower bound on
-the number of eigenvalues at most `ε` in degree `m`. Critical points of `f` outside the given
-charts, if any, are not counted.
+realization of $`\Delta_t` whose quadratic form extends this one, min-max turns it into a lower
+bound on the number of eigenvalues at most $`\varepsilon` in degree $`m`. Critical points of $`f`
+outside the given charts, if any, are not counted.
 
 ## Main results
 
-* `exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le` (in the
-  `OrthonormalBasis` namespace): a quasimode of the Witten Laplacian of a Euclidean space at a
-  nondegenerate quadratic critical point.
-* `exists_forall_exists_integralTopForm_inner_wittenLaplacian_le` (in the
-  `TauCeti.IsLocalRiemannianIsometry` namespace): a quasimode of the Witten Laplacian of `M`,
-  supported in an isometric Morse chart.
-* `TauCeti.exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`: the span of
+* {forward (full := OrthonormalBasis.exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le)}`exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le`
+  (in the {name}`OrthonormalBasis` namespace): a quasimode of the Witten Laplacian of a Euclidean
+  space at a nondegenerate quadratic critical point.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.exists_forall_exists_integralTopForm_inner_wittenLaplacian_le)}`exists_forall_exists_integralTopForm_inner_wittenLaplacian_le`
+  (in the {name}`TauCeti.IsLocalRiemannianIsometry` namespace): a quasimode of the Witten Laplacian
+  of $`M`, supported in an isometric Morse chart.
+* {forward}`TauCeti.exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`: the span of
   quasimodes with disjoint supports.
-* `TauCeti.eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`: in
-  degree `m`, the quadratic form of `Δ_t` is at most `ε` times the squared `L²` norm on a space of
-  compactly supported smooth forms whose dimension is the number of charts of Morse index `m`.
+* {forward}`TauCeti.eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`:
+  in degree $`m`, the quadratic form of $`\Delta_t` is at most $`\varepsilon` times the squared
+  $`L^2` norm on a space of compactly supported smooth forms whose dimension is the number of charts
+  of Morse index $`m`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (the upper bound on the low-lying eigenvalues by cut-off harmonic-oscillator ground
   states).
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV : étude du complexe
-  de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
+  de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
 -/
 
 public section
@@ -113,9 +122,10 @@ open TauCeti
 
 variable (b : OrthonormalBasis ι ℝ V) (o : _root_.Orientation ℝ V (Fin n))
 
-/-- For `t ≥ 0`, a smooth compactly supported cutoff `θ` times the translated ground state
-`Ψ_{0,s₀}(y - y₀)` of the harmonic-oscillator model, read in the coordinates of `b`, is the
-coordinate form of a compactly supported smooth form on `V`, nonzero wherever `θ` is. -/
+/-- For $`t \ge 0`, a smooth compactly supported cutoff {lean}`θ` times the translated ground state
+$`\Psi_{0,s_0}(y - y_0)` of the harmonic-oscillator model, read in the coordinates of {lean}`b`, is
+the coordinate form of a compactly supported smooth form on {lean}`V`, nonzero wherever {lean}`θ`
+is. -/
 private theorem exists_smoothForm_alternatingFormCoeffs_eq_smul {a : ι → ℝ}
     {θ : (ι → ℝ) → ℝ} (hθ : ContDiff ℝ ∞ θ) (hθc : HasCompactSupport θ) {t : ℝ} (ht : 0 ≤ t)
     (y₀ : ι → ℝ) (hm : (Finset.univ.filter fun i ↦ a i < 0).card = m) :
@@ -156,14 +166,17 @@ private theorem exists_smoothForm_alternatingFormCoeffs_eq_smul {a : ι → ℝ}
     conv_rhs => rw [hΨ]
     exact (smul_smul _ _ _).symm
 
-/-- **A quasimode of the Witten Laplacian of a Euclidean space.** Let `f` be, on an open set `U`
-containing `p`, the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, x - p⟩² / 2` in the orthonormal basis `(eᵢ)`,
-with every `aᵢ ≠ 0`, and let `m = #{i | aᵢ < 0}` be its Morse index at `p`. Then for every `ε > 0`
-and all large `t` there is a compactly supported smooth `m`-form `β` on `V`, supported in `U` and
-nonzero at `p`, with `∫_V ⟨Δ_t β, β⟩ vol ≤ ε ∫_V |β|² vol`, for the Witten Laplacian `Δ_t` of `V`
-with the constant orientation `o` and the standard Riemannian metric.
+/-- *A quasimode of the Witten Laplacian of a Euclidean space.* Let {lean}`f` be, on an open set
+{lean}`U` containing {lean}`p`, the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, x - p \rangle^2 / 2` in the orthonormal basis $`(e_i)`, with every
+$`a_i \ne 0`, and let $`m = \#\{i \mid a_i < 0\}` be its Morse index at {lean}`p`. Then for every
+$`\varepsilon > 0` and all large $`t` there is a compactly supported smooth {lean}`m`-form $`\beta`
+on {lean}`V`, supported in {lean}`U` and nonzero at {lean}`p`, with
+$`\int_V \langle \Delta_t \beta, \beta \rangle \operatorname{vol} \le \varepsilon \int_V |\beta|^2 \operatorname{vol}`,
+for the Witten Laplacian $`\Delta_t` of {lean}`V` with the constant orientation {lean}`o` and the
+standard Riemannian metric.
 
-The form `β` is the Gaussian ground state of the model, cut off near `p`. -/
+The form $`\beta` is the Gaussian ground state of the model, cut off near {lean}`p`. -/
 theorem exists_forall_exists_integralTopForm_inner_wittenLaplacian_model_le
     {f : C^∞⟮𝓘(ℝ, V), V; ℝ⟯} {a : ι → ℝ} {p : V} {f₀ : ℝ} {U : Set V} (hU : IsOpen U)
     (hpU : p ∈ U) (hf : ∀ x ∈ U, f x = f₀ + diagonalQuadratic a (b.toBasis.equivFunL (x - p)))
@@ -230,14 +243,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace IsLocalRiemannianIsometry
 
-/-- **A quasimode of the Witten Laplacian in an isometric Morse chart.** Let `φ : U → M` be an
-orientation-preserving local Riemannian isometry which is an open embedding into a Hausdorff
-manifold, from an open subset `U` of a Euclidean space `V` (with its standard metric and the
-constant orientation `oV`), in which `f ∘ φ` is the quadratic model
-`f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - p⟩² / 2` in an orthonormal basis `(eᵢ)` of `V`, with `p ∈ U` and every
-`aᵢ ≠ 0`. Let `m = #{i | aᵢ < 0}` be the Morse index of `f` at `φ p`. Then for every `ε > 0` and
-all large `t` there is a compactly supported smooth `m`-form `α` on `M`, supported in the image of
-`φ` and nonzero at `φ p`, with `∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`. -/
+/-- *A quasimode of the Witten Laplacian in an isometric Morse chart.* Let $`\varphi : U \to M` be
+an orientation-preserving local Riemannian isometry which is an open embedding into a Hausdorff
+manifold, from an open subset {lean}`U` of a Euclidean space {lean}`V` (with its standard metric and
+the constant orientation {lean}`oV`), in which $`f \circ \varphi` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, y - p \rangle^2 / 2` in an orthonormal basis $`(e_i)` of {lean}`V`,
+with $`p \in U` and every $`a_i \ne 0`. Let $`m = \#\{i \mid a_i < 0\}` be the Morse index of
+{lean}`f` at $`\varphi p`. Then for every $`\varepsilon > 0` and all large $`t` there is a compactly
+supported smooth {lean}`m`-form $`\alpha` on {lean}`M`, supported in the image of {lean}`φ` and
+nonzero at $`\varphi p`, with
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`.
+-/
 theorem exists_forall_exists_integralTopForm_inner_wittenLaplacian_le [T2Space M]
     {U : Opens V} {φ : U → M} (hφ : IsLocalRiemannianIsometry 𝓘(ℝ, V) I φ)
     (hφ' : Topology.IsOpenEmbedding φ) (o : Manifold.Orientation I M (Fin n))
@@ -293,9 +309,10 @@ section Disjoint
 
 variable {κ : Type*} [Fintype κ] {α : κ → SmoothForm I M ℝ m}
 
-/-- **The Witten Laplacian does not mix forms with disjoint supports.** If `x` lies in the
-topological support of at most one of the forms `α j`, the pointwise energy of `∑ⱼ cⱼ αⱼ` at `x`
-is `∑ⱼ cⱼ²` times the pointwise energies of the `α j`, since `Δ_t` is a local operator. -/
+/-- *The Witten Laplacian does not mix forms with disjoint supports.* If {lean}`x` lies in the
+topological support of at most one of the forms $`\alpha j`, the pointwise energy of
+$`\sum_j c_j \alpha_j` at {lean}`x` is $`\sum_j c_j^2` times the pointwise energies of the
+$`\alpha j`, since $`\Delta_t` is a local operator. -/
 theorem alternatingFormInner_wittenLaplacian_sum_smul_of_notMem_tsupport
     (o : Manifold.Orientation I M (Fin n)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ) (hml : m + l = n)
     (c : κ → ℝ) {x : M}
@@ -330,11 +347,11 @@ theorem alternatingFormInner_wittenLaplacian_sum_smul_of_notMem_tsupport
   rw [hsum] at h
   exact h
 
-/-- **The span of forms with disjoint supports.** Let `α j` be linearly independent compactly
-supported smooth `m`-forms with pairwise disjoint supports, on each of which the quadratic form of
-the Witten Laplacian `Δ_t` is at most `ε` times the squared `L²` norm. Then their span has
-dimension the number of the `α j`, and on every element of it the quadratic form is at most `ε`
-times the squared `L²` norm. -/
+/-- *The span of forms with disjoint supports.* Let $`\alpha j` be linearly independent compactly
+supported smooth {lean}`m`-forms with pairwise disjoint supports, on each of which the quadratic
+form of the Witten Laplacian $`\Delta_t` is at most {lean}`ε` times the squared $`L^2` norm. Then
+their span has dimension the number of the $`\alpha j`, and on every element of it the quadratic
+form is at most {lean}`ε` times the squared $`L^2` norm. -/
 theorem exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le
     (o : Manifold.Orientation I M (Fin n)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ) (hml : m + l = n)
     {ε : ℝ} (hli : LinearIndependent ℝ α) (hαc : ∀ j, α j ∈ compactlySupportedForms I M m)
@@ -397,17 +414,19 @@ end Disjoint
 
 /-! ### The low-energy space -/
 
-/-- **Quasimodes in isometric Morse charts span a low-energy space.** Let `f` be a smooth function
-on an oriented, Hausdorff Riemannian manifold `M` of dimension `n`, and let `φₚ : Uₚ → M`,
-indexed by a finite type, be isometric Morse charts with pairwise disjoint images: each is an
-orientation-preserving local Riemannian isometry and open embedding from an open subset `Uₚ` of a
-Euclidean space `V`, in which `f ∘ φₚ` is the quadratic model `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - pₚ⟩² / 2`,
-with `pₚ ∈ Uₚ` and every `aₚᵢ ≠ 0`. Then for every degree `m`, every `ε > 0` and all large `t`,
-there is a space of compactly supported smooth `m`-forms on `M`, whose dimension is the number of
-charts of Morse index `#{i | aₚᵢ < 0} = m`, on which `∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`.
+/-- *Quasimodes in isometric Morse charts span a low-energy space.* Let {lean}`f` be a smooth
+function on an oriented, Hausdorff Riemannian manifold {lean}`M` of dimension {lean}`n`, and let
+$`\varphi_p : U_p \to M`, indexed by a finite type, be isometric Morse charts with pairwise disjoint
+images: each is an orientation-preserving local Riemannian isometry and open embedding from an open
+subset $`U_p` of a Euclidean space {lean}`V`, in which $`f \circ \varphi_p` is the quadratic model
+$`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - p_p \rangle^2 / 2`, with $`p_p \in U_p` and every
+$`a_{pi} \ne 0`. Then for every degree {lean}`m`, every $`\varepsilon > 0` and all large $`t`, there
+is a space of compactly supported smooth {lean}`m`-forms on {lean}`M`, whose dimension is the number
+of charts of Morse index $`\#\{i \mid a_{pi} < 0\} = m`, on which
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`.
 
-For a self-adjoint realization of `Δ_t` whose quadratic form extends this one, min-max turns this
-into a lower bound on the number of eigenvalues at most `ε` in degree `m`. -/
+For a self-adjoint realization of $`\Delta_t` whose quadratic form extends this one, min-max turns
+this into a lower bound on the number of eigenvalues at most {lean}`ε` in degree {lean}`m`. -/
 theorem eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le [T2Space M]
     (o : Manifold.Orientation I M (Fin n)) (oV : Orientation ℝ V (Fin n))
     (f : C^∞⟮I, M; ℝ⟯) (hml : m + l = n) {P : Type*} [Fintype P]

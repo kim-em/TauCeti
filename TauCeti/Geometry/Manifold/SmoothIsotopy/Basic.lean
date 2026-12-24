@@ -8,20 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth isotopies through embeddings
 
-A `SmoothIsotopy f₀ f₁` is a jointly `C^n` map on `unitInterval × M` from `f₀` to
-`f₁` whose time slices are smooth embeddings. The endpoints are arbitrary bundled
-smooth maps; existence of an isotopy forces them to be embeddings.
+A {forward_lean (ns := TauCeti)}`SmoothIsotopy f₀ f₁` is a jointly $`C^n` map on
+{forward_lean}`unitInterval × M` from $`f_0` to $`f_1` whose time slices are smooth embeddings.
+The endpoints are arbitrary bundled smooth maps; existence of an isotopy forces them to be
+embeddings.
 
-The time interval carries Mathlib's manifold-with-boundary structure. Forgetting
-smoothness produces the existing continuous `TauCeti.Isotopy`, with exactly the
-same time slices. Constant isotopies, smooth changes of time, and time reversal
-are provided here, as is the isotopy `SmoothIsotopy.ofContDiff` given by a `C^n` map on
-`ℝ × E` between normed spaces. Smooth concatenation is provided in `SmoothIsotopy.Trans`;
-isotopy extension is a separate result.
+The time interval carries Mathlib's manifold-with-boundary structure. Forgetting smoothness produces
+the existing continuous {name}`TauCeti.Isotopy`, with exactly the same time slices. Constant
+isotopies, smooth changes of time, and time reversal are provided here, as is the isotopy
+{forward (full := TauCeti.SmoothIsotopy.ofContDiff)}`SmoothIsotopy.ofContDiff` given by a $`C^n` map
+on $`\mathbb{R} \times E` between normed spaces. Smooth concatenation is provided in
+the companion module SmoothIsotopy.Trans; isotopy extension is a separate result.
 
 This slice-wise convention does not impose properness on a noncompact source.
 Ambient isotopy remains the relation used for knot equivalence; a smooth isotopy
@@ -30,10 +34,10 @@ an extension exists.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1.
 
-The continuous forgetful construction follows Mathlib's `ContinuousMap.HomotopyWith`
-and Tau Ceti's `Isotopy`.
+The continuous forgetful construction follows Mathlib's {name}`ContinuousMap.HomotopyWith`
+and Tau Ceti's {name (full := TauCeti.Isotopy)}`Isotopy`.
 -/
 
 public section
@@ -52,14 +56,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω}
 
-/-- A jointly `C^n` homotopy through smooth embeddings, with prescribed endpoints.
+/-- A jointly $`C^n` homotopy through smooth embeddings, with prescribed endpoints.
 The source and target may have boundary or corners. -/
 structure SmoothIsotopy (f₀ f₁ : C^n⟮I, M; J, N⟯) where
   /-- The motion, smooth in both time and the source variable. -/
   toContMDiffMap : C^n⟮(𝓡∂ 1).prod I, unitInterval × M; J, N⟯
-  /-- The motion starts at `f₀`. -/
+  /-- The motion starts at {lean}`f₀`. -/
   map_zero_left (x : M) : toContMDiffMap (0, x) = f₀ x
-  /-- The motion ends at `f₁`. -/
+  /-- The motion ends at {lean}`f₁`. -/
   map_one_left (x : M) : toContMDiffMap (1, x) = f₁ x
   /-- Every time slice is a smooth embedding. -/
   isSmoothEmbedding (t : unitInterval) :
@@ -103,7 +107,7 @@ theorem ext {F G : SmoothIsotopy f₀ f₁} (h : ∀ p, F p = G p) : F = G :=
 theorem contMDiff (F : SmoothIsotopy f₀ f₁) :
     ContMDiff ((𝓡∂ 1).prod I) J n F := F.toContMDiffMap.contMDiff
 
-/-- The time-`t` slice, bundled as a smooth embedding. -/
+/-- The time-{lean}`t` slice, bundled as a smooth embedding. -/
 def timeSlice (F : SmoothIsotopy f₀ f₁) (t : unitInterval) :
     SmoothEmbedding I J n M N :=
   SmoothEmbedding.ofIsSmoothEmbedding (fun x => F (t, x)) (F.isSmoothEmbedding t)
@@ -197,7 +201,7 @@ def symm (F : SmoothIsotopy f₀ f₁) : SmoothIsotopy f₁ f₀ where
     exact F.map_zero_left x
   isSmoothEmbedding t := F.isSmoothEmbedding (unitInterval.symm t)
 
-/-- Time reversal evaluates the original isotopy at `1 - t`. -/
+/-- Time reversal evaluates the original isotopy at $`1 - t`. -/
 @[simp]
 theorem symm_apply (F : SmoothIsotopy f₀ f₁) (p : unitInterval × M) :
     F.symm p = F (unitInterval.symm p.1, p.2) := (rfl)
@@ -208,8 +212,9 @@ theorem symm_symm (F : SmoothIsotopy f₀ f₁) : F.symm.symm = F := by
   ext p
   simp
 
-/-- The smooth isotopy given by a `C^n` map `G` on `ℝ × E`, read on `[0, 1] × E`, which starts at
-`f₀`, ends at `f₁`, and whose time slices over `[0, 1]` are smooth embeddings. -/
+/-- The smooth isotopy given by a $`C^n` map {lean}`G` on $`\mathbb{R} \times E`, read on
+$`[0, 1] \times E`, which starts at {lean}`f₀`, ends at {lean}`f₁`, and whose time slices over
+$`[0, 1]` are smooth embeddings. -/
 def ofContDiff {f₀ f₁ : C^n⟮𝓘(ℝ, E), E; 𝓘(ℝ, E'), E'⟯} (G : ℝ × E → E') (hG : ContDiff ℝ n G)
     (h₀ : ∀ x, G (0, x) = f₀ x) (h₁ : ∀ x, G (1, x) = f₁ x)
     (hemb : ∀ u ∈ Set.Icc (0 : ℝ) 1,
@@ -221,7 +226,7 @@ def ofContDiff {f₀ f₁ : C^n⟮𝓘(ℝ, E), E; 𝓘(ℝ, E'), E'⟯} (G : �
   map_one_left x := h₁ x
   isSmoothEmbedding t := hemb t t.property
 
-/-- The isotopy given by a `C^n` map on `ℝ × E` evaluates to that map. -/
+/-- The isotopy given by a $`C^n` map on $`\mathbb{R} \times E` evaluates to that map. -/
 @[simp]
 theorem ofContDiff_apply {f₀ f₁ : C^n⟮𝓘(ℝ, E), E; 𝓘(ℝ, E'), E'⟯} (G : ℝ × E → E')
     (hG : ContDiff ℝ n G) (h₀ : ∀ x, G (0, x) = f₀ x) (h₁ : ∀ x, G (1, x) = f₁ x)

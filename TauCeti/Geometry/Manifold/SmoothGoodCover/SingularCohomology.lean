@@ -7,32 +7,34 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.Cech.LocallyConstantSheaf
 public import TauCeti.Geometry.Manifold.SmoothGoodCover.ConstantSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech cohomology of a smooth good cover and singular cohomology
 
-Let `C` be a smooth good cover of a manifold `M` (`TauCeti.SmoothGoodCover`). Every nonempty
+Let $`C` be a smooth good cover of a manifold $`M` ({name}`TauCeti.SmoothGoodCover`). Every nonempty
 finite intersection of its members is contractible
-(`TauCeti.SmoothGoodCover.contractibleSpace_openCoverTupleIntersection`), so by the nerve theorem
-the Čech cohomology of `C` with coefficients in the sheaf `R_M` of locally constant `R`-valued
-functions is the singular cohomology of `M` with coefficients in `R`
-(`TauCeti.SmoothGoodCover.cechHomologyLocallyConstantIsoSingularCohomology`).
+({forward}`TauCeti.SmoothGoodCover.contractibleSpace_openCoverTupleIntersection`), so by the nerve
+theorem the Čech cohomology of $`C` with coefficients in the sheaf $`R_M` of locally constant
+$`R`-valued functions is the singular cohomology of $`M` with coefficients in $`R`
+({forward}`TauCeti.SmoothGoodCover.cechHomologyLocallyConstantIsoSingularCohomology`).
 
-For `R = ℤ` and in degree `2`, the source is the group `H²(C; ℤ_M)` in which the transition class
-of a smooth principal circle bundle trivialized over the members of `C` lives
-(`TauCeti.SmoothGoodCover.transitionClass`), so this isomorphism carries transition classes to
-singular cohomology classes in `H²(M; ℤ)`. The isomorphism is compatible with refinement of good
-covers
-(`TauCeti.SmoothGoodCover.`
-`homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`) and natural
-under pullback along continuous maps
-(`TauCeti.SmoothGoodCover.`
-`homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`), so the
-singular class of a Čech class does not depend on the good cover through which it is read.
+For $`R = \mathbb{Z}` and in degree $`2`, the source is the group $`H^2(C; \mathbb{Z}_M)` in which
+the transition class of a smooth principal circle bundle trivialized over the members of $`C` lives
+({name (scope := "TauCeti.Geometry.Manifold.SmoothGoodCover.CircleBundle")}`TauCeti.SmoothGoodCover.transitionClass`),
+so this isomorphism carries transition classes to singular cohomology classes in
+$`H^2(M; \mathbb{Z})`. The isomorphism is compatible with refinement of good covers
+({name}`TauCeti.SmoothGoodCover`
+{forward (full := TauCeti.SmoothGoodCover.homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom)}`homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`)
+and natural under pullback along continuous maps ({name}`TauCeti.SmoothGoodCover`
+{forward (full := TauCeti.SmoothGoodCover.homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom)}`homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom`),
+so the singular class of a Čech class does not depend on the good cover through which it is read.
 
 ## References
 
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, §8 and §15 (Čech, de Rham and singular cohomology of a good cover).
 -/
 
@@ -69,9 +71,9 @@ end
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace H M] (C : SmoothGoodCover I (M := M))
 
-/-- **The Čech cohomology of a smooth good cover is singular cohomology.** For a smooth good cover
-`C` of `M` and a ring `R`, the Čech cohomology of `C` with coefficients in the sheaf of locally
-constant `R`-valued functions is the singular cohomology `Hⁿ(M; R)`. -/
+/-- *The Čech cohomology of a smooth good cover is singular cohomology.* For a smooth good cover
+{lean}`C` of {lean}`M` and a ring {lean}`R`, the Čech cohomology of {lean}`C` with coefficients in
+the sheaf of locally constant {lean}`R`-valued functions is the singular cohomology $`H^n(M; R)`. -/
 def cechHomologyLocallyConstantIsoSingularCohomology (R : Type) [Ring R] (n : ℕ) :
     ((cechComplexFunctor (C := Opens (_root_.TopCat.of M)) C.openSet).obj
         (_root_.TopCat.locallyConstantAddCommGrpSheaf (_root_.TopCat.of M) R).obj).homology n ≅
@@ -81,8 +83,9 @@ def cechHomologyLocallyConstantIsoSingularCohomology (R : Type) [Ring R] (n : �
   TopCat.cechHomologyLocallyConstantIsoSingularCohomology R C.iUnion_openSet
     (fun _ a ↦ C.contractibleSpace_openCoverTupleIntersection a) n
 
-/-- `TauCeti.SmoothGoodCover.cechHomologyLocallyConstantIsoSingularCohomology` is the comparison
-`TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology` for the cover `C`. -/
+/-- {name}`TauCeti.SmoothGoodCover.cechHomologyLocallyConstantIsoSingularCohomology` is the
+comparison {name}`TauCeti.TopCat.cechHomologyLocallyConstantIsoSingularCohomology` for the cover
+{lean}`C`. -/
 theorem cechHomologyLocallyConstantIsoSingularCohomology_def (R : Type) [Ring R] (n : ℕ) :
     C.cechHomologyLocallyConstantIsoSingularCohomology R n =
       TopCat.cechHomologyLocallyConstantIsoSingularCohomology R C.iUnion_openSet
@@ -91,10 +94,10 @@ theorem cechHomologyLocallyConstantIsoSingularCohomology_def (R : Type) [Ring R]
 
 variable {C}
 
-/-- **The comparison with singular cohomology commutes with refinement.** For a refinement `φ` of a
-smooth good cover `C` by a smooth good cover `C'`, the comparison of Čech cohomology with locally
-constant coefficients and singular cohomology through `C'`, composed with the refinement map of
-Čech cohomology, is the comparison through `C`. -/
+/-- *The comparison with singular cohomology commutes with refinement.* For a refinement {lean}`φ`
+of a smooth good cover {lean}`C` by a smooth good cover {lean}`C'`, the comparison of Čech
+cohomology with locally constant coefficients and singular cohomology through {lean}`C'`, composed
+with the refinement map of Čech cohomology, is the comparison through {lean}`C`. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_cechComplexMap_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom
     {C' : SmoothGoodCover I (M := M)}
@@ -113,12 +116,12 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] {HN : Type*}
   [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} {N : Type} [TopologicalSpace N]
   [ChartedSpace HN N]
 
-/-- **The comparison with singular cohomology is natural under pullback.** Let `f : N → M` be
-continuous, `C` and `C'` smooth good covers of `M` and `N`, and `φ` a refinement of the
-inverse-image cover `f⁻¹(C)` by `C'`. Then the comparisons of Čech cohomology with locally constant
-coefficients and singular cohomology carry the pullback map of Čech cohomology, which composes
-locally constant functions with `f` and restricts along `φ`, to the pullback `f^*` on singular
-cohomology. -/
+/-- *The comparison with singular cohomology is natural under pullback.* Let $`f : N \to M` be
+continuous, {lean}`C` and {lean}`C'` smooth good covers of {lean}`M` and {lean}`N`, and {lean}`φ` a
+refinement of the inverse-image cover $`f^{-1}(C)` by {lean}`C'`. Then the comparisons of Čech
+cohomology with locally constant coefficients and singular cohomology carry the pullback map of Čech
+cohomology, which composes locally constant functions with {lean}`f` and restricts along {lean}`φ`,
+to the pullback $`f^*` on singular cohomology. -/
 @[reassoc]
 theorem homologyMap_cechComplexPullback_comp_cechHomologyLocallyConstantIsoSingularCohomology_hom
     {C' : SmoothGoodCover IN (M := N)} {f : N → M} (hf : Continuous f)

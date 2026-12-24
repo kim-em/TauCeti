@@ -10,51 +10,59 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Geometry.Manifold.Riemannian.Induced
 import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The round metric on the unit sphere
 
-The unit sphere `Sⁿ` of a real inner product space `E` of dimension `n + 1` is an analytic manifold
-modelled on `ℝⁿ` (Mathlib's stereographic atlas), and its inclusion into `E` is an analytic
-immersion. The *round metric* is the Riemannian metric induced by this immersion: the inner
-product of two tangent vectors is the inner product in `E` of their images under the differential
-of the inclusion. This file installs it as the `RiemannianBundle` instance on the tangent bundle of
-the sphere, together with its analyticity.
+The unit sphere $`S^n` of a real inner product space $`E` of dimension $`n + 1` is an analytic
+manifold modelled on $`\mathbb{R}^n` (Mathlib's stereographic atlas), and its inclusion into $`E` is
+an analytic immersion. The _round metric_ is the Riemannian metric induced by this immersion: the
+inner product of two tangent vectors is the inner product in $`E` of their images under the
+differential of the inclusion. This file installs it as the
+{name (full := Bundle.RiemannianBundle)}`RiemannianBundle` instance on the tangent bundle of the
+sphere, together with its analyticity.
 
-With `E = EuclideanSpace ℝ (Fin 4)` this is the round three-sphere `S³`, the spherical one of
-Thurston's eight model geometries.
+With {forward_lean}`E = EuclideanSpace ℝ (Fin 4)` this is the round three-sphere $`S^3`, the
+spherical one of Thurston's eight model geometries.
 
 ## Main definitions
 
-* `TauCeti.sphereTangentEquiv`: the isometric identification of tangent spaces with the
+* {forward}`TauCeti.sphereTangentEquiv`: the isometric identification of tangent spaces with the
   orthogonal complements of their radius vectors.
-* `TauCeti.sphereTangentProj`: continuous linear tangential projection
-  `E →L[ℝ] TangentSpace (𝓡 n) x`.
-* `TauCeti.sphereRoundMetric`: the analytic round metric on the unit sphere.
-* `TauCeti.instRiemannianBundleSphere`, `TauCeti.instIsContMDiffRiemannianBundleSphere`,
-  `TauCeti.instIsContMDiffRiemannianBundleOneSphere` and
-  `TauCeti.instIsContinuousRiemannianBundleSphere`: the corresponding instances.
+* {forward}`TauCeti.sphereTangentProj`: continuous linear tangential projection
+  from $`E` to the {name}`TangentSpace` of the sphere at $`x`.
+* {forward}`TauCeti.sphereRoundMetric`: the analytic round metric on the unit sphere.
+* {forward}`TauCeti.instRiemannianBundleSphere`,
+  {forward}`TauCeti.instIsContMDiffRiemannianBundleSphere`,
+  {forward}`TauCeti.instIsContMDiffRiemannianBundleOneSphere` and
+  {forward}`TauCeti.instIsContinuousRiemannianBundleSphere`: the corresponding instances.
 
 ## Main statements
 
-* `TauCeti.inner_tangentSpace_sphere`: the round inner product of two tangent vectors is the inner
-  product of their images in `E`.
-* `TauCeti.norm_tangentSpace_sphere`: the round norm of a tangent vector is the norm of its image
-  in `E`.
-* `TauCeti.inner_coe_mvfderiv_subtypeVal_sphere`: tangent vectors are orthogonal to the radius.
-* `TauCeti.inner_mvfderiv_subtypeVal_sphere_self_pos`: nonzero tangent vectors have positive
-  squared length in `E`.
-* `TauCeti.contMDiff_coe_sphereTangentEquiv`: reading a tangent vector in `E` via
-  `sphereTangentEquiv` is `C^m` on the tangent bundle.
-* `TauCeti.mfderiv_subtypeVal_sphereTangentProj`, `TauCeti.sphereTangentProj_mfderiv_subtypeVal`,
-  and `TauCeti.ker_sphereTangentProj`: ambient projection formula, left-inverse identity, and kernel
-  characterization for `TauCeti.sphereTangentProj`.
-* `TauCeti.edist_le_riemannianEDist_sphere`: the chordal distance in `E` is at most the round
-  distance.
+* {forward}`TauCeti.inner_tangentSpace_sphere`: the round inner product of two tangent vectors is
+  the inner product of their images in $`E`.
+* {forward}`TauCeti.norm_tangentSpace_sphere`: the round norm of a tangent vector is the norm of its
+  image in $`E`.
+* {forward}`TauCeti.inner_coe_mvfderiv_subtypeVal_sphere`: tangent vectors are orthogonal to the
+  radius.
+* {forward}`TauCeti.inner_mvfderiv_subtypeVal_sphere_self_pos`: nonzero tangent vectors have
+  positive squared length in $`E`.
+* {forward}`TauCeti.contMDiff_coe_sphereTangentEquiv`: reading a tangent vector in $`E` via
+  {forward (full := TauCeti.sphereTangentEquiv)}`sphereTangentEquiv` is $`C^m` on the tangent
+  bundle.
+* {forward}`TauCeti.mfderiv_subtypeVal_sphereTangentProj`,
+  {forward}`TauCeti.sphereTangentProj_mfderiv_subtypeVal`, and
+  {forward}`TauCeti.ker_sphereTangentProj`: ambient projection formula, left-inverse identity, and
+  kernel characterization for {forward}`TauCeti.sphereTangentProj`.
+* {forward}`TauCeti.edist_le_riemannianEDist_sphere`: the chordal distance in $`E` is at most the
+  round distance.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the round metric as an induced metric).
 -/
 
@@ -70,16 +78,16 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- The round metric on the unit sphere of `E`: the analytic Riemannian metric induced by the
-inclusion of the sphere into `E`. -/
+/-- The round metric on the unit sphere of {lean}`E`: the analytic Riemannian metric induced by the
+inclusion of the sphere into {lean}`E`. -/
 def sphereRoundMetric :
     ContMDiffRiemannianMetric (𝓡 n) ω (EuclideanSpace ℝ (Fin n))
       (fun x : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) x) :=
   inducedRiemannianMetric (n := ω) ((↑) : sphere (0 : E) 1 → E) contMDiff_coe_sphere
     injective_mvfderiv_subtypeVal_sphere
 
-/-- The round metric evaluates the inner product of `E` on the images of tangent vectors under the
-differential of the inclusion. -/
+/-- The round metric evaluates the inner product of {lean}`E` on the images of tangent vectors under
+the differential of the inclusion. -/
 @[simp]
 theorem sphereRoundMetric_inner (x : sphere (0 : E) 1) (v w : TangentSpace (𝓡 n) x) :
     (sphereRoundMetric (E := E)).inner x v w =
@@ -98,7 +106,7 @@ instance instIsContMDiffRiemannianBundleSphere :
       (fun x : sphere (0 : E) 1 ↦ TangentSpace (𝓡 n) x) :=
   Bundle.instIsContMDiffRiemannianBundle (sphereRoundMetric (E := E))
 
-/-- The round metric is in particular `C¹`, the smoothness under which gradient flows are
+/-- The round metric is in particular $`C^1`, the smoothness under which gradient flows are
 studied. -/
 instance instIsContMDiffRiemannianBundleOneSphere :
     IsContMDiffRiemannianBundle (𝓡 n) 1 (EuclideanSpace ℝ (Fin n))
@@ -112,8 +120,8 @@ instance instIsContinuousRiemannianBundleSphere :
   Bundle.instIsContinuousRiemannianBundle
     (sphereRoundMetric (E := E)).toContinuousRiemannianMetric
 
-/-- The round inner product of two tangent vectors to the sphere is the inner product in `E` of
-their images under the differential of the inclusion. -/
+/-- The round inner product of two tangent vectors to the sphere is the inner product in {lean}`E`
+of their images under the differential of the inclusion. -/
 @[simp]
 theorem inner_tangentSpace_sphere (x : sphere (0 : E) 1) (v w : TangentSpace (𝓡 n) x) :
     inner ℝ v w =
@@ -134,7 +142,7 @@ theorem inner_mfderiv_sphere
   simp only [inner_tangentSpace_sphere, mvfderiv_comp_apply x
     (contMDiff_coe_sphere.mdifferentiableAt two_ne_zero) hf]
 
-/-- The round norm of a tangent vector to the sphere is the norm in `E` of its image under the
+/-- The round norm of a tangent vector to the sphere is the norm in {lean}`E` of its image under the
 differential of the inclusion. -/
 @[simp]
 theorem norm_tangentSpace_sphere (x : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) x) :
@@ -164,15 +172,15 @@ theorem coe_sphereTangentEquiv_apply (x : sphere (0 : E) 1)
     (NormedSpace.fromTangentSpace_apply _ _)
 
 /-- The image of a tangent vector to the sphere under the differential of the inclusion is the
-value of `TauCeti.sphereTangentEquiv` on it. -/
+value of {name}`TauCeti.sphereTangentEquiv` on it. -/
 theorem mvfderiv_subtypeVal_sphere_eq_sphereTangentEquiv (x : sphere (0 : E) 1)
     (v : TangentSpace (𝓡 n) x) :
     mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) x v = sphereTangentEquiv x v := by
   rw [coe_sphereTangentEquiv_apply, mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply]
   exact NormedSpace.fromTangentSpace_apply _ _
 
-/-- Reading a tangent vector to the unit sphere in the ambient inner product space `E` via
-`sphereTangentEquiv` is `C^m` for every `m : ℕ∞ω` (including `m = ω`). -/
+/-- Reading a tangent vector to the unit sphere in the ambient inner product space {lean}`E` via
+{name}`sphereTangentEquiv` is $`C^m` for every {lean}`m : ℕ∞ω` (including $`m = \omega`). -/
 theorem contMDiff_coe_sphereTangentEquiv {m : ℕ∞ω} :
     ContMDiff (𝓡 n).tangent 𝓘(ℝ, E) m
       (fun p : TangentBundle (𝓡 n) (sphere (0 : E) 1) ↦
@@ -192,29 +200,29 @@ theorem inner_coe_mvfderiv_subtypeVal_sphere (x : sphere (0 : E) 1)
   rw [Submodule.mem_orthogonal_singleton_iff_inner_right, coe_sphereTangentEquiv_apply] at h
   rwa [mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply]
 
-/-- Tangential projection of an ambient vector in `E` into the native tangent space
-`TangentSpace (𝓡 n) x` at `x : sphere (0 : E) 1`, as a continuous linear map. -/
+/-- Tangential projection of an ambient vector in {lean}`E` into the native tangent space
+{lean}`TangentSpace (𝓡 n) x` at {lean}`x : sphere (0 : E) 1`, as a continuous linear map. -/
 def sphereTangentProj (x : sphere (0 : E) 1) : E →L[ℝ] TangentSpace (𝓡 n) x :=
   (sphereTangentEquiv x).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
     (ℝ ∙ (x : E))ᗮ.orthogonalProjectionOnto
 
-/-- Unfolding of `TauCeti.sphereTangentProj` in terms of `TauCeti.sphereTangentEquiv` and
-orthogonal projection onto `(ℝ ∙ (x : E))ᗮ`. -/
+/-- Unfolding of {name}`TauCeti.sphereTangentProj` in terms of {name}`TauCeti.sphereTangentEquiv`
+and orthogonal projection onto {lean}`(ℝ ∙ (x : E))ᗮ`. -/
 theorem sphereTangentProj_apply (x : sphere (0 : E) 1) (u : E) :
     sphereTangentProj (n := n) x u =
       (sphereTangentEquiv x).symm ((ℝ ∙ (x : E))ᗮ.orthogonalProjectionOnto u) := by
   simp [sphereTangentProj]
 
-/-- Applying `TauCeti.sphereTangentEquiv` after `TauCeti.sphereTangentProj` recovers the
-orthogonal projection onto `(ℝ ∙ (x : E))ᗮ`. -/
+/-- Applying {name}`TauCeti.sphereTangentEquiv` after {name}`TauCeti.sphereTangentProj` recovers the
+orthogonal projection onto {lean}`(ℝ ∙ (x : E))ᗮ`. -/
 theorem sphereTangentEquiv_sphereTangentProj (x : sphere (0 : E) 1) (u : E) :
     sphereTangentEquiv (n := n) x (sphereTangentProj (n := n) x u) =
       (ℝ ∙ (x : E))ᗮ.orthogonalProjectionOnto u := by
   rw [sphereTangentProj_apply, LinearIsometryEquiv.apply_symm_apply]
 
-/-- Ambient formula for the tangential projection `TauCeti.sphereTangentProj`: pushing the
+/-- Ambient formula for the tangential projection {name}`TauCeti.sphereTangentProj`: pushing the
 projected tangent vector forward by the differential of the sphere inclusion subtracts the
-radial component `⟪x, u⟫ • x` from `u`. -/
+radial component {lean}`inner ℝ (x : E) u • (x : E)` from {lean}`u`. -/
 @[simp]
 theorem mfderiv_subtypeVal_sphereTangentProj (x : sphere (0 : E) 1) (u : E) :
     mfderiv (𝓡 n) 𝓘(ℝ, E) ((↑) : sphere (0 : E) 1 → E) x (sphereTangentProj (n := n) x u) =
@@ -224,17 +232,18 @@ theorem mfderiv_subtypeVal_sphereTangentProj (x : sphere (0 : E) 1) (u : E) :
     Submodule.starProjection_orthogonal_val,
     Submodule.starProjection_unit_singleton ℝ (norm_eq_of_mem_sphere x)]
 
-/-- On an ambient vector already orthogonal to the radius vector `x`, `TauCeti.sphereTangentProj`
-agrees with `(TauCeti.sphereTangentEquiv x).symm`. -/
+/-- On an ambient vector already orthogonal to the radius vector {lean}`x`,
+{name}`TauCeti.sphereTangentProj` agrees with {lean}`(TauCeti.sphereTangentEquiv (n := n) x).symm`.
+-/
 @[simp]
 theorem sphereTangentProj_of_mem_orthogonal {x : sphere (0 : E) 1} {u : E}
     (hu : u ∈ (ℝ ∙ (x : E))ᗮ) :
     sphereTangentProj (n := n) x u = (sphereTangentEquiv (n := n) x).symm ⟨u, hu⟩ := by
   rw [sphereTangentProj_apply, Submodule.orthogonalProjectionOnto_mem_subspace_eq_self ⟨u, hu⟩]
 
-/-- Left-inverse identity for `TauCeti.sphereTangentProj` against the differential of the sphere
-inclusion: projecting the ambient pushforward of a native tangent vector `v` recovers `v`
-exactly. -/
+/-- Left-inverse identity for {name}`TauCeti.sphereTangentProj` against the differential of the
+sphere inclusion: projecting the ambient pushforward of a native tangent vector {lean}`v` recovers
+{lean}`v` exactly. -/
 @[simp]
 theorem sphereTangentProj_mfderiv_subtypeVal (x : sphere (0 : E) 1)
     (v : TangentSpace (𝓡 n) x) :
@@ -243,7 +252,8 @@ theorem sphereTangentProj_mfderiv_subtypeVal (x : sphere (0 : E) 1)
   rw [← coe_sphereTangentEquiv_apply]
   simp [sphereTangentProj_of_mem_orthogonal hv, -coe_sphereTangentEquiv_apply]
 
-/-- The radial vector `x` lies in the kernel of `TauCeti.sphereTangentProj x`. -/
+/-- The radial vector {lean}`x` lies in the kernel of {lean}`TauCeti.sphereTangentProj (n := n) x`.
+-/
 @[simp]
 theorem sphereTangentProj_coe_self (x : sphere (0 : E) 1) :
     sphereTangentProj (n := n) x (x : E) = 0 := by
@@ -252,14 +262,15 @@ theorem sphereTangentProj_coe_self (x : sphere (0 : E) 1) :
       (Submodule.mem_span_singleton_self (x : E)),
     map_zero]
 
-/-- The kernel of `TauCeti.sphereTangentProj x` is the radial line `ℝ ∙ (x : E)`. -/
+/-- The kernel of {lean}`TauCeti.sphereTangentProj (n := n) x` is the radial line
+$`\mathbb{R} \cdot (x : E)`. -/
 @[simp]
 theorem ker_sphereTangentProj (x : sphere (0 : E) 1) :
     (sphereTangentProj (n := n) x).ker = ℝ ∙ (x : E) := by
   ext u
   simp [sphereTangentProj_apply]
 
-/-- A nonzero tangent vector to the unit sphere has positive squared length in `E`: the
+/-- A nonzero tangent vector to the unit sphere has positive squared length in {lean}`E`: the
 differential of the inclusion is injective. -/
 theorem inner_mvfderiv_subtypeVal_sphere_self_pos (x : sphere (0 : E) 1)
     {v : TangentSpace (𝓡 n) x} (hv : v ≠ 0) :
@@ -268,10 +279,10 @@ theorem inner_mvfderiv_subtypeVal_sphere_self_pos (x : sphere (0 : E) 1)
   real_inner_self_pos.2 fun h ↦
     hv (injective_mvfderiv_subtypeVal_sphere x (h.trans (map_zero _).symm))
 
-/-- **The chordal distance is at most the round distance.** The distance in `E` between two points
-of the unit sphere is at most their Riemannian distance for the round metric: the inclusion of the
-sphere into `E` preserves the length of tangent vectors, so every path on the sphere is at least as
-long as the chord between its endpoints. -/
+/-- *The chordal distance is at most the round distance.* The distance in {lean}`E` between two
+points of the unit sphere is at most their Riemannian distance for the round metric: the inclusion
+of the sphere into {lean}`E` preserves the length of tangent vectors, so every path on the sphere is
+at least as long as the chord between its endpoints. -/
 theorem edist_le_riemannianEDist_sphere (x y : sphere (0 : E) 1) :
     edist x y ≤ Manifold.riemannianEDist (𝓡 n) x y := by
   have h := Manifold.edist_le_mul_riemannianEDist (I := 𝓡 n) (C := 1)

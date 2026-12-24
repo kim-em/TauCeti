@@ -9,54 +9,59 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.LocallyConvex.Bounded
 public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.WarpedBilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Warped products of Riemannian manifolds
 
-Given Riemannian manifolds `M` and `N` and a nowhere vanishing function `f : M → ℝ`, the
-*warped product* `M ×_f N` is `M × N` with the Riemannian metric
+Given Riemannian manifolds $`M` and $`N` and a nowhere vanishing function $`f : M \to \mathbb{R}`,
+the _warped product_ $`M \times_f N` is $`M \times N` with the Riemannian metric
 
-`⟪(u₁, u₂), (v₁, v₂)⟫ = ⟪u₁, v₁⟫ + f(x)² ⟪u₂, v₂⟫`
+$`\langle (u_1, u_2), (v_1, v_2) \rangle = \langle u_1, v_1 \rangle + f(x)^2 \langle u_2, v_2 \rangle`
 
-at `(x, y)`. The fibres `{x} × N` are copies of `N` rescaled by the constant `f(x)²`, the
-horizontal slices `M × {y}` are isometric copies of `M`, and the two are orthogonal. A constant
-warping function `f = 1` gives the product metric, which
-`TauCeti.Geometry.Manifold.Riemannian.Prod.Basic` constructs as that case. Warped products are the
-standard models of rotationally symmetric metrics: the Euclidean metric away from the origin is
-`(0, ∞) ×_r S^(n-1)`, the round sphere minus two antipodal points is `(0, π) ×_(sin r) S^(n-1)`,
-and hyperbolic space minus a point is `(0, ∞) ×_(sinh r) S^(n-1)`. The inner product is the warped
-sum `TauCeti.Manifold.warpedProdTangentSpaceBilinear` of the inner products of the factors, which
+at $`(x, y)`. The fibres $`\{x\} \times N` are copies of $`N` rescaled by the constant $`f(x)^2`,
+the horizontal slices $`M \times \{y\}` are isometric copies of $`M`, and the two are orthogonal. A
+constant warping function $`f = 1` gives the product metric, which
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Prod.Basic` constructs as that case. Warped
+products are the standard models of rotationally symmetric metrics: the Euclidean metric away from
+the origin is $`(0, \infty) \times_r S^{n-1}`, the round sphere minus two antipodal points is
+$`(0, \pi) \times_{\sin r} S^{n-1}`, and hyperbolic space minus a point is
+$`(0, \infty) \times_{\sinh r} S^{n-1}`. The inner product is the warped sum
+{name}`TauCeti.Manifold.warpedProdTangentSpaceBilinear` of the inner products of the factors, which
 also gives the warped products of nondegenerate metrics of any signature.
 
-The predicate `TauCeti.Manifold.IsWarpedProduct I J N f` says that the Riemannian metric installed
-on `M × N` is the warped product of the metrics installed on the factors. Geometric quantities of a
-warped product, such as its Levi-Civita connection, are computed for any metric satisfying it, so
-that they apply both to the construction below and to any metric shown to have the warped form.
+The predicate {forward}`TauCeti.Manifold.IsWarpedProduct` applied to $`I`, $`J`, $`N` and $`f` says
+that the Riemannian metric installed on $`M \times N` is the warped product of the metrics installed
+on the factors. Geometric quantities of a warped product, such as its Levi-Civita connection, are
+computed for any metric satisfying it, so that they apply both to the construction below and to any
+metric shown to have the warped form.
 
 ## Main definitions
 
-* `Bundle.RiemannianMetric.warpedProdTangentSpace`: the warped product of two Riemannian metrics
-  with a nowhere vanishing warping function.
-* `Bundle.ContMDiffRiemannianMetric.warpedProdTangentSpace`: the warped product of two `C^n`
-  Riemannian metrics with a nowhere vanishing `C^n` warping function, as a `C^n` Riemannian
+* {forward}`Bundle.RiemannianMetric.warpedProdTangentSpace`: the warped product of two Riemannian
+  metrics with a nowhere vanishing warping function.
+* {forward}`Bundle.ContMDiffRiemannianMetric.warpedProdTangentSpace`: the warped product of two
+  $`C^n` Riemannian metrics with a nowhere vanishing $`C^n` warping function, as a $`C^n` Riemannian
   metric.
-* `TauCeti.Manifold.IsWarpedProduct`: the metric of `M × N` is the warped product of the metrics
-  of `M` and `N` with warping function `f`.
+* {forward}`TauCeti.Manifold.IsWarpedProduct`: the metric of $`M \times N` is the warped product of
+  the metrics of $`M` and $`N` with warping function $`f`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdLinearIsometryEquiv`: multiplying the
+* {forward}`TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdLinearIsometryEquiv`: multiplying the
   vertical tangent component by the warping function identifies the warped tangent space
-  isometrically with the `L²` product of the factor tangent spaces.
-* `TauCeti.Manifold.isWarpedProduct_of_eq`: the warped product metric is a warped product.
-* `TauCeti.Manifold.IsWarpedProduct.isContMDiffRiemannianBundle`: a warped product of `C^n`
-  metrics with a `C^n` warping function is `C^n`.
+  isometrically with the $`L^2` product of the factor tangent spaces.
+* {forward}`TauCeti.Manifold.isWarpedProduct_of_eq`: the warped product metric is a warped product.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.isContMDiffRiemannianBundle`: a warped product of
+  $`C^n` metrics with a $`C^n` warping function is $`C^n`.
 
 ## References
 
-* R. L. Bishop and B. O'Neill, *Manifolds of negative curvature*, Trans. Amer. Math. Soc. 145
+* R. L. Bishop and B. O'Neill, _Manifolds of negative curvature_, Trans. Amer. Math. Soc. 145
   (1969), 1–49, Section 7.
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7.
 -/
 
 public section
@@ -76,9 +81,10 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- The warped product of Riemannian metrics `g₁` on `M` and `g₂` on `N` with a nowhere vanishing
-warping function `f : M → ℝ`: the Riemannian metric on `M × N` whose inner product of tangent
-vectors `(v₁, v₂)` and `(w₁, w₂)` at `(x, y)` is `g₁ x v₁ w₁ + f(x)² g₂ y v₂ w₂`. -/
+/-- The warped product of Riemannian metrics {lean}`g₁` on {lean}`M` and {lean}`g₂` on {lean}`N`
+with a nowhere vanishing warping function $`f : M \to \mathbb{R}`: the Riemannian metric on
+$`M \times N` whose inner product of tangent vectors $`(v_1, v_2)` and $`(w_1, w_2)` at $`(x, y)` is
+$`g_1 x v_1 w_1 + f(x)^2 g_2 y v_2 w_2`. -/
 def warpedProdTangentSpace (g₁ : RiemannianMetric (fun x : M ↦ TangentSpace I x))
     (f : M → ℝ) (hf : ∀ x, f x ≠ 0) (g₂ : RiemannianMetric (fun y : N ↦ TangentSpace J y)) :
     RiemannianMetric (fun p : M × N ↦ TangentSpace (I.prod J) p) where
@@ -153,8 +159,9 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N] {n : ℕ∞ω}
 
-/-- The warped product of `C^n` Riemannian metrics on `M` and `N` with a nowhere vanishing `C^n`
-warping function `f : M → ℝ` is a `C^n` Riemannian metric on `M × N`. -/
+/-- The warped product of $`C^n` Riemannian metrics on {lean}`M` and {lean}`N` with a nowhere
+vanishing $`C^n` warping function $`f : M \to \mathbb{R}` is a $`C^n` Riemannian metric on
+$`M \times N`. -/
 def warpedProdTangentSpace (g₁ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) n f) (hf₀ : ∀ x, f x ≠ 0)
     (g₂ : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) :
@@ -163,7 +170,7 @@ def warpedProdTangentSpace (g₁ : ContMDiffRiemannianMetric I n E (fun x : M �
     contMDiff :=
       TauCeti.Manifold.contMDiff_warpedProdTangentSpaceBilinear g₁.contMDiff hf g₂.contMDiff }
 
-/-- The warped product of `C^n` Riemannian metrics pairs tangent vectors factor by factor, with
+/-- The warped product of $`C^n` Riemannian metrics pairs tangent vectors factor by factor, with
 the second factor rescaled by the square of the warping function. -/
 @[simp]
 theorem warpedProdTangentSpace_inner
@@ -178,7 +185,7 @@ theorem warpedProdTangentSpace_inner
           (TauCeti.Manifold.tangentSpaceProdEquiv p w).2 :=
   TauCeti.Manifold.warpedProdTangentSpaceBilinear_apply p v w
 
-/-- Forgetting smoothness after taking the warped product of two `C^n` Riemannian metrics gives
+/-- Forgetting smoothness after taking the warped product of two $`C^n` Riemannian metrics gives
 the warped product of the underlying Riemannian metrics. -/
 @[simp]
 theorem warpedProdTangentSpace_toRiemannianMetric
@@ -204,9 +211,10 @@ variable
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 variable (I J N) in
-/-- The Riemannian metric installed on `M × N` is the **warped product** of the metrics of `M`
-and `N` with warping function `f : M → ℝ`: at `(x, y)` the inner product of `(u₁, u₂)` and
-`(v₁, v₂)` is `⟪u₁, v₁⟫ + f(x)² ⟪u₂, v₂⟫`. -/
+/-- The Riemannian metric installed on $`M \times N` is the *warped product* of the metrics of
+{lean}`M` and {lean}`N` with warping function $`f : M \to \mathbb{R}`: at $`(x, y)` the inner
+product of $`(u_1, u_2)` and $`(v_1, v_2)` is
+$`\langle u_1, v_1 \rangle + f(x)^2 \langle u_2, v_2 \rangle`. -/
 structure IsWarpedProduct [RiemannianBundle (fun p : M × N ↦ TangentSpace (I.prod J) p)]
     (f : M → ℝ) : Prop where
   /-- The inner product of the warped product. -/
@@ -218,7 +226,7 @@ section TangentIsometry
 
 variable [RiemannianBundle (fun p : M × N ↦ TangentSpace (I.prod J) p)]
 
-/-- The tangent space of a warped product is isometric to the `L²` product of the factor
+/-- The tangent space of a warped product is isometric to the $`L^2` product of the factor
 tangent spaces after multiplying the vertical component by the warping function.
 The inverse divides the vertical component by that function, so it transports product
 orthonormal bases to orthonormal bases for the warped metric. -/
@@ -236,7 +244,7 @@ def IsWarpedProduct.tangentSpaceProdLinearIsometryEquiv {f : M → ℝ}
         rw [h.inner_eq]
         ring
 
-/-- The warped tangent isometry multiplies precisely the vertical component by `f`. -/
+/-- The warped tangent isometry multiplies precisely the vertical component by {lean}`f`. -/
 @[simp]
 theorem IsWarpedProduct.tangentSpaceProdLinearIsometryEquiv_apply {f : M → ℝ}
     (h : IsWarpedProduct I J N f) (p : M × N) (hf : f p.1 ≠ 0)
@@ -245,7 +253,7 @@ theorem IsWarpedProduct.tangentSpaceProdLinearIsometryEquiv_apply {f : M → ℝ
       WithLp.toLp 2 ((tangentSpaceProdEquiv p v).1, f p.1 • (tangentSpaceProdEquiv p v).2) :=
   (rfl)
 
-/-- The inverse warped tangent isometry divides the vertical component by `f`. -/
+/-- The inverse warped tangent isometry divides the vertical component by {lean}`f`. -/
 @[simp]
 theorem IsWarpedProduct.tangentSpaceProdLinearIsometryEquiv_symm_apply {f : M → ℝ}
     (h : IsWarpedProduct I J N f) (p : M × N) (hf : f p.1 ≠ 0)
@@ -269,9 +277,9 @@ theorem IsWarpedProduct.eq_zero_of_warping_eq_zero {f : M → ℝ}
 
 end TangentIsometry
 
-/-- A metric on `M × N` equal to the warped product metric
-`Bundle.RiemannianMetric.warpedProdTangentSpace` of the metrics of `M` and `N` is a warped
-product. -/
+/-- A metric on $`M \times N` equal to the warped product metric
+{name}`Bundle.RiemannianMetric.warpedProdTangentSpace` of the metrics of {lean}`M` and {lean}`N` is
+a warped product. -/
 theorem isWarpedProduct_of_eq [RiemannianBundle (fun p : M × N ↦ TangentSpace (I.prod J) p)]
     {f : M → ℝ} (hf : ∀ x, f x ≠ 0)
     (hg : (RiemannianBundle.g : RiemannianMetric (fun p : M × N ↦ TangentSpace (I.prod J) p)) =
@@ -284,7 +292,7 @@ theorem isWarpedProduct_of_eq [RiemannianBundle (fun p : M × N ↦ TangentSpace
 variable [IsManifold I 1 M] [IsManifold J 1 N]
   [RiemannianBundle (fun p : M × N ↦ TangentSpace (I.prod J) p)]
 
-/-- A warped product of `C^n` metrics with a `C^n` warping function is a `C^n` metric. -/
+/-- A warped product of $`C^n` metrics with a $`C^n` warping function is a $`C^n` metric. -/
 theorem IsWarpedProduct.isContMDiffRiemannianBundle {n : ℕ∞ω} {f : M → ℝ}
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J n F (fun y : N ↦ TangentSpace J y)]

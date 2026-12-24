@@ -13,24 +13,30 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Subbundle
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Subbundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential image of a smooth embedding as a `C^m` vector subbundle
+# The differential image of a smooth embedding as a $`C^m` vector subbundle
 
 Applying the differential-image frame construction from
-`TauCeti.Geometry.Manifold.VectorBundle.Tangent.Subbundle` to a `C^n` `SmoothEmbedding` `f : M → N`
-(`n ≠ 0`, `m + 1 ≤ n`) with finite-dimensional source model `E` yields `C^m` local subbundle frames
-of `x ↦ f.isImmersion.tangentRange x hn` inside `f *ᵖ TangentSpace J`
-(`TauCeti.SmoothEmbedding.hasLocalContMDiffSubbundleFrames_tangentRange`). Over `ℝ` or `ℂ`, this
-equips `x ↦ f.isImmersion.tangentRange x hn` with its canonical `C^m` vector subbundle structure
-(`tangentRangeContMDiffVectorBundle`) and induces a `C^m` bundle diffeomorphism
-`f.tangentBundleDiffeomorphTangentRange` from `TangentSpace I` onto
-`x ↦ f.isImmersion.tangentRange x hn`.
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Tangent.Subbundle` to a $`C^n`
+{name (full := TauCeti.SmoothEmbedding)}`SmoothEmbedding` $`f : M \to N` ($`n \ne 0`,
+$`m + 1 \le n`) with finite-dimensional source model $`E` yields $`C^m` local subbundle frames of
+$`x \mapsto df_x(T_x M)` inside $`f^{*} \operatorname{TangentSpace}(J)`
+({forward}`TauCeti.SmoothEmbedding.hasLocalContMDiffSubbundleFrames_tangentRange`). Over
+$`\mathbb{R}` or $`\mathbb{C}`, this equips $`x \mapsto df_x(T_x M)` with its canonical $`C^m`
+vector subbundle structure
+({forward (full := TauCeti.SmoothEmbedding.tangentRangeContMDiffVectorBundle)}`tangentRangeContMDiffVectorBundle`)
+and induces a $`C^m` bundle diffeomorphism
+{forward}`TauCeti.SmoothEmbedding.tangentBundleDiffeomorphTangentRange` of $`f` from
+$`\operatorname{TangentSpace}(I)` onto $`x \mapsto df_x(T_x M)`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Proposition 10.34.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Proposition 10.34.
 -/
 
 public noncomputable section
@@ -46,9 +52,9 @@ variable {𝕜 E V H G M N : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace N] [ChartedSpace G N] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 V G}
   {n m : ℕ∞ω} [IsManifold J 1 N] [IsManifold I (m + 1) M]
 
-/-- For a `C^n` smooth embedding `f` (`n ≠ 0`, `m + 1 ≤ n`) with finite-dimensional source model
-`E`, `x ↦ f.isImmersion.tangentRange x hn` admits `C^m` local subbundle frames inside
-`f *ᵖ TangentSpace J`. -/
+/-- For a $`C^n` smooth embedding {lean}`f` ($`n \ne 0`, $`m + 1 \le n`) with finite-dimensional
+source model {lean}`E`, {lean}`fun x ↦ f.isImmersion.tangentRange x hn` admits $`C^m` local
+subbundle frames inside $`f^{*} \operatorname{TangentSpace}(J)`. -/
 theorem hasLocalContMDiffSubbundleFrames_tangentRange [FiniteDimensional 𝕜 E]
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n) :
     HasLocalContMDiffSubbundleFrames (E := (f : M → N) *ᵖ (TangentSpace J)) I m V
@@ -60,8 +66,8 @@ section BundleDiffeomorph
 variable [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E]
 
 omit [IsRCLikeNormedField 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I (m + 1) M] in
-/-- The subspace topology on the total space of `x ↦ f.isImmersion.tangentRange x hn` induced from
-`TotalSpace V ((f : M → N) *ᵖ (TangentSpace J))`. Install with `letI`. -/
+/-- The subspace topology on the total space of {lean}`fun x ↦ f.isImmersion.tangentRange x hn`
+induced from {lean}`TotalSpace V ((f : M → N) *ᵖ (TangentSpace J))`. Install with {tactic}`letI`. -/
 @[instance_reducible]
 def tangentRangeTopology (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) :
     TopologicalSpace
@@ -71,16 +77,16 @@ def tangentRangeTopology (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) :
 
 variable (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)
 
-/-- The fibre-bundle structure on `x ↦ f.isImmersion.tangentRange x hn` given by its `C^m` local
-subbundle frames. Install with `letI`. -/
+/-- The fibre-bundle structure on {lean}`fun x ↦ f.isImmersion.tangentRange x hn` given by its
+$`C^m` local subbundle frames. Install with {tactic}`letI`. -/
 @[instance_reducible]
 def tangentRangeFiberBundle :
     letI := f.tangentRangeTopology (E := E) (V := V) hn
     FiberBundle (Fin (Module.finrank 𝕜 E) → 𝕜) (fun x ↦ f.isImmersion.tangentRange x hn) :=
   (f.hasLocalContMDiffSubbundleFrames_tangentRange hn hm).fiberBundle
 
-/-- The `𝕜`-vector bundle structure on `x ↦ f.isImmersion.tangentRange x hn` as a subbundle of
-`f *ᵖ TangentSpace J`. -/
+/-- The {lean}`𝕜`-vector bundle structure on {lean}`fun x ↦ f.isImmersion.tangentRange x hn` as a
+subbundle of $`f^{*} \operatorname{TangentSpace}(J)`. -/
 theorem tangentRangeVectorBundle :
     letI := f.tangentRangeTopology (E := E) (V := V) hn; letI := f.tangentRangeFiberBundle hn hm
     VectorBundle 𝕜 (Fin (Module.finrank 𝕜 E) → 𝕜) (fun x ↦ f.isImmersion.tangentRange x hn) :=
@@ -91,8 +97,8 @@ variable [IsManifold J (m + 1) N]
 local instance : ContMDiffVectorBundle m V (TangentSpace J : N → Type _) J :=
   TangentBundle.contMDiffVectorBundle
 
-/-- **The differential image `x ↦ f.isImmersion.tangentRange x hn` is a `C^m` vector subbundle of
-`f *ᵖ TangentSpace J`.** -/
+/-- *The differential image {lean}`fun x ↦ f.isImmersion.tangentRange x hn` is a $`C^m` vector
+subbundle of $`f^{*} \operatorname{TangentSpace}(J)`.* -/
 theorem tangentRangeContMDiffVectorBundle :
     letI := f.tangentRangeTopology (E := E) (V := V) hn; letI := f.tangentRangeFiberBundle hn hm
     letI := f.tangentRangeVectorBundle hn hm
@@ -102,8 +108,8 @@ theorem tangentRangeContMDiffVectorBundle :
     (f.contMDiff.of_le ((le_add_right le_rfl).trans hm))
   (f.hasLocalContMDiffSubbundleFrames_tangentRange hn hm).contMDiffVectorBundle (𝕜 := 𝕜)
 
-/-- The canonical inclusion of the subbundle `x ↦ f.isImmersion.tangentRange x hn` into
-`f *ᵖ TangentSpace J` is `C^m` on total spaces. -/
+/-- The canonical inclusion of the subbundle {lean}`fun x ↦ f.isImmersion.tangentRange x hn` into
+$`f^{*} \operatorname{TangentSpace}(J)` is $`C^m` on total spaces. -/
 theorem contMDiff_totalSpace_inclusion_tangentRange :
     letI := f.tangentRangeTopology (E := E) (V := V) hn; letI := f.tangentRangeFiberBundle hn hm
     ContMDiff (I.prod 𝓘(𝕜, Fin (Module.finrank 𝕜 E) → 𝕜)) (I.prod 𝓘(𝕜, V)) m
@@ -165,11 +171,11 @@ private def tangentBundleDiffeomorphTangentRangeData :
       (f.contMDiff_tangentSpaceEquivTangentRange hn hm),
     bundleDiffeomorph_apply _ _, bundleDiffeomorph_symm_apply _ _⟩
 
-/-- **The tangent bundle of an embedded submanifold is `C^m`-isomorphic to its differential image
-subbundle.** Over `ℝ` or `ℂ` (`[IsRCLikeNormedField 𝕜]`),
-`f.isImmersion.tangentSpaceEquivTangentRange` induces a `C^m` diffeomorphism of total spaces from
-`TangentSpace I` onto `x ↦ f.isImmersion.tangentRange x hn` equipped with its subbundle structure
-inside `f *ᵖ TangentSpace J`. -/
+/-- *The tangent bundle of an embedded submanifold is $`C^m`-isomorphic to its differential image
+subbundle.* Over $`\mathbb{R}` or $`\mathbb{C}` ({lean}`[IsRCLikeNormedField 𝕜]`),
+{lean}`f.isImmersion.tangentSpaceEquivTangentRange` induces a $`C^m` diffeomorphism of total spaces
+from {name}`TangentSpace` of $`I` onto {lean}`fun x ↦ f.isImmersion.tangentRange x hn` equipped with
+its subbundle structure inside $`f^{*} \operatorname{TangentSpace}(J)`. -/
 def tangentBundleDiffeomorphTangentRange :
     letI := f.tangentRangeTopology (E := E) (V := V) hn; letI := f.tangentRangeFiberBundle hn hm
     TotalSpace E (TangentSpace I : M → Type _) ≃ₘ^m⟮I.prod 𝓘(𝕜, E),
@@ -191,8 +197,8 @@ def tangentBundleDiffeomorphTangentRange :
       ⟨p.proj, (f.isImmersion.tangentSpaceEquivTangentRange p.proj hn).symm p.snd⟩ :=
   (f.tangentBundleDiffeomorphTangentRangeData hn hm).property.right p
 
-/-- Composing `f.tangentBundleDiffeomorphTangentRange` with subbundle inclusion and
-`Bundle.Pullback.lift f` recovers `tangentMap I J f`. -/
+/-- Composing {forward}`TauCeti.SmoothEmbedding.tangentBundleDiffeomorphTangentRange` of $`f` with
+subbundle inclusion and {lean}`Bundle.Pullback.lift f` recovers {lean}`tangentMap I J f`. -/
 theorem lift_mk'_tangentBundleDiffeomorphTangentRange_eq_tangentMap
     (p : TotalSpace E (TangentSpace I : M → Type _)) :
     letI := f.tangentRangeTopology (E := E) (V := V) hn; letI := f.tangentRangeFiberBundle hn hm

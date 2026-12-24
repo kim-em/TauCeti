@@ -15,6 +15,8 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Calculus
 import TauCeti.Topology.UniformSpace.Equicontinuity
 
+set_option doc.verso true
+
 /-!
 # Locally uniform compactness of manifold-valued Sobolev maps
 
@@ -25,7 +27,7 @@ space and use the uniformly continuous inverse on the compact image.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   American Mathematical Society, Theorem 4.1.1 and Theorem B.4.2 with Remark B.4.3.
 -/
 
@@ -49,9 +51,9 @@ variable [FiniteDimensional ℝ E] [T2Space M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Equicontinuity in a source chart.** A family of weakly differentiable maps into a smooth
+/-- *Equicontinuity in a source chart.* A family of weakly differentiable maps into a smooth
 manifold is equicontinuous on a planar chart domain where its images stay in a common compact
-set and the Riemannian norms of its weak differentials have a uniform `Lᵖ` bound, for `p > 2`. -/
+set and the Riemannian norms of its weak differentials have a uniform $`L^p` bound, for $`p > 2`. -/
 theorem equicontinuousOn_sourceChart_of_hasWeakMFDerivOnGroupoid
     {ι : Type*} {u : ι → X → M}
     {du : ∀ i x, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] TangentSpace I (u i x)}
@@ -147,15 +149,15 @@ private theorem exists_nhds_eventually_equicontinuousOn_of_hasWeakMFDerivOnGroup
     ⟨hx, mem_ball_self (half_pos hr)⟩, ⟨N, q.equicontinuousOn_source_inter_preimage he⟩,
     ⟨K, hK, hKmap.mono fun _ hn ↦ hn.mono_left hO⟩⟩
 
-/-- **Locally uniform compactness from weak gradient bounds.** Let the open domains `U n` of a
+/-- *Locally uniform compactness from weak gradient bounds.* Let the open domains $`U_n` of a
 sequence of maps from a second-countable surface eventually contain each compact subset. Assume
 that on each compact subset the images eventually lie in a common compact subset of the target.
-If the `Lᵖ` norms of the weak differentials in source charts are eventually bounded on relatively
-compact chart domains, for `p > 2`, a single subsequence converges locally uniformly to a
+If the $`L^p` norms of the weak differentials in source charts are eventually bounded on relatively
+compact chart domains, for $`p > 2`, a single subsequence converges locally uniformly to a
 continuous, manifold-valued limit. The weak differentials and the chart bounds can be tested in
 the source groupoid, and the gradient norm uses a continuous Riemannian metric in the target.
 
-This is the `C⁰` step of McDuff–Salamon, Theorem 4.1.1 and Theorem B.4.2 with Remark B.4.3,
+This is the $`C^0` step of McDuff–Salamon, Theorem 4.1.1 and Theorem B.4.2 with Remark B.4.3,
 for manifold targets and varying domains. -/
 theorem exists_subseq_tendstoLocallyUniformly_of_hasWeakMFDerivOnGroupoid
     [SecondCountableTopology X] [HasGroupoid X G] [(𝓤 M).IsCountablyGenerated]

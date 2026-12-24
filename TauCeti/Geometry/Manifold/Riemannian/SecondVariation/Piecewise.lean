@@ -49,7 +49,8 @@ each transverse curve is geodesic near $`s = 0` and therefore has vanishing cova
 at $`s = 0` (including at the partition vertices), so all outer, corner, and bulk
 transverse-acceleration terms vanish, while
 {name}`TauCeti.Manifold.sum_indexForm_adjacent_intervals` combines the piece index forms into the
-single unrestricted `TauCeti.Manifold.indexForm I γ V V`. Along a geodesic $`\gamma` on $`(a, b)`
+single unrestricted index form $`I(V, V)` ({name}`TauCeti.Manifold.indexForm`). Along a
+geodesic $`\gamma` on $`(a, b)`
 with cancelling outer first-variation pairings, any continuous piecewise $`C^3` field $`V` with
 $`I(V, V) < 0` therefore strictly decreases the energy of $`\exp_{\gamma \cdot} (s \cdot V \cdot)`
 for small $`s \ne 0` — the broken-field shortening principle of Morse index theory.

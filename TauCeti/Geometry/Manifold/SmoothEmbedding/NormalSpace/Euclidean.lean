@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Immersion.SecondFundamentalForm
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Topology
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.NormalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient and orthogonal Euclidean normal bundles
@@ -15,21 +18,23 @@ public import TauCeti.Geometry.Manifold.TubularNeighborhood.NormalFrame
 The intrinsic normal fibre of an embedding is a quotient of the ambient tangent space.
 For an embedding into a real Hilbert space, orthogonal projection selects a unique normal
 representative. The quotient topology on the total space, induced by taking normal classes
-in the pullback of the ambient tangent bundle (whose total space is identified with `M × V`),
+in the pullback of the ambient tangent bundle (whose total space is identified with $`M \times V`),
 agrees with the subspace topology on the orthogonal normal bundle.
 
-`SmoothEmbedding.normalBundleHomeomorphOrthogonal` establishes this agreement for an embedding
-of positive regularity from a finite-dimensional boundaryless manifold. It preserves base points,
-is linear on fibres, and sends the zero section to the zero section. Thus the orthogonal
-normal-bundle charts can be used for intrinsic normal classes with their quotient topology.
+{forward (full := TauCeti.SmoothEmbedding.normalBundleHomeomorphOrthogonal)}`SmoothEmbedding.normalBundleHomeomorphOrthogonal`
+establishes this agreement for an embedding of positive regularity from a finite-dimensional
+boundaryless manifold. It preserves base points, is linear on fibres, and sends the zero section to
+the zero section. Thus the orthogonal normal-bundle charts can be used for intrinsic normal classes
+with their quotient topology.
 
-The fibre equivalence reuses Mathlib's `Submodule.quotientEquivOfIsTopCompl`. Continuity of
-orthogonal representatives uses `TauCeti.contMDiff_normalSubspace_starProjection`. On a
-finite-dimensional boundaryless manifold, `SmoothEmbedding.coe_normalSpaceOrthogonalEquiv_sndFDeriv`
+The fibre equivalence reuses Mathlib's {name}`Submodule.quotientEquivOfIsTopCompl`. Continuity of
+orthogonal representatives uses {name}`TauCeti.contMDiff_normalSubspace_starProjection`. On a
+finite-dimensional boundaryless manifold,
+{forward (full := TauCeti.SmoothEmbedding.coe_normalSpaceOrthogonalEquiv_sndFDeriv)}`SmoothEmbedding.coe_normalSpaceOrthogonalEquiv_sndFDeriv`
 identifies the orthogonal representative of the intrinsic normal class of the coordinate second
-derivative with `TauCeti.manifoldSecondFundamentalForm`.
+derivative with {name}`TauCeti.manifoldSecondFundamentalForm`.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the normal-bundle
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the normal-bundle
 construction preceding Theorem 6.24.
 -/
 
@@ -198,9 +203,10 @@ theorem isEmbedding_normalBundle_mk (f : SmoothEmbedding I 𝓘(ℝ, V) n M V)
   rfl
 
 omit [IsManifold I 1 M] in
-/-- For a smooth embedding `f : M → V` into a real Hilbert space, `manifoldSecondFundamentalForm`
-is the orthogonal representative (`TauCeti.SmoothEmbedding.normalSpaceOrthogonalEquiv`) of the
-intrinsic normal class of the coordinate second derivative. -/
+/-- For a smooth embedding $`f : M \to V` into a real Hilbert space,
+{name}`manifoldSecondFundamentalForm` is the orthogonal representative
+({name}`TauCeti.SmoothEmbedding.normalSpaceOrthogonalEquiv`) of the intrinsic normal class of the
+coordinate second derivative. -/
 theorem coe_normalSpaceOrthogonalEquiv_sndFDeriv
     (f : SmoothEmbedding I 𝓘(ℝ, V) n M V) (x : M) (hn : n ≠ 0) (v w : TangentSpace I x) :
     (f.normalSpaceOrthogonalEquiv x hn

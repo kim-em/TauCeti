@@ -10,17 +10,21 @@ public import TauCeti.Geometry.Manifold.Riemannian.Adjoint
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Basic
 public import TauCeti.Geometry.Manifold.VectorField.Related
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal Levi-Civita differentiation under a Riemannian submersion
 
 Horizontal lifts of vector fields on the base preserve their regularity and inner products, and
-every horizontal tangent vector extends locally to a `C^n` basic horizontal lift on an open
-neighbourhood without assuming `[T2Space N]` (`exists_contMDiffOn_horizontalLift`).
-Their brackets project to the brackets on the base, although those brackets need not themselves
-be horizontal. The Koszul formula then identifies the horizontal component of their covariant
-derivative with the lift of the base covariant derivative. This is the connection comparison
-used in the fundamental curvature equations for a Riemannian submersion.
+every horizontal tangent vector extends locally to a $`C^n` basic horizontal lift on an open
+neighbourhood without assuming {name}`T2Space` for $`N`
+({forward (full := TauCeti.IsRiemannianSubmersion.exists_contMDiffOn_horizontalLift)}`exists_contMDiffOn_horizontalLift`).
+Their brackets project to the brackets on the base, although those brackets need not themselves be
+horizontal. The Koszul formula then identifies the horizontal component of their covariant
+derivative with the lift of the base covariant derivative. This is the connection comparison used in
+the fundamental curvature equations for a Riemannian submersion.
 
 The connections may be any connections satisfying the native Levi-Civita predicate. No global
 surjectivity, completeness or connectedness is needed. All differentiation identities are local
@@ -28,9 +32,9 @@ at the specified source point.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, Lemma 1.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 2.
 
 The construction uses the native metric-adjoint horizontal lift, the naturality theorem for
 related vector fields, and Mathlib's Koszul characterization of Levi-Civita connections.
@@ -65,8 +69,8 @@ variable [IsManifold I 1 M] [IsManifold J 1 N]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle J n F (fun y : N ↦ TangentSpace J y)]
 
-/-- Horizontal lifting of a base vector field preserves `C^n` regularity at a point, for
-`C^n` metrics and `n + 1 ≤ ∞`. -/
+/-- Horizontal lifting of a base vector field preserves $`C^n` regularity at a point, for
+$`C^n` metrics and $`n + 1 \le \infty`. -/
 theorem contMDiffAt_horizontalLift {X : Π y : N, TangentSpace J y} {x : M}
     (hX : ContMDiffAt J (J.prod 𝓘(ℝ, F)) n (T% X) (f x)) (hn : n + 1 ≤ ∞) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E)) n
@@ -75,8 +79,8 @@ theorem contMDiffAt_horizontalLift {X : Π y : N, TangentSpace J y} {x : M}
   simpa only [h.horizontalLift_apply, Function.comp_def] using
     hf.mfderiv_adjoint_apply (hX.comp x (hf.of_le le_self_add))
 
-/-- Horizontal lifting of a `C^n` base vector field is `C^n`, for `C^n` metrics and
-`n + 1 ≤ ∞`. -/
+/-- Horizontal lifting of a $`C^n` base vector field is $`C^n`, for $`C^n` metrics and
+$`n + 1 \le \infty`. -/
 theorem contMDiff_horizontalLift {X : Π y : N, TangentSpace J y}
     (hX : ContMDiff J (J.prod 𝓘(ℝ, F)) n (T% X)) (hn : n + 1 ≤ ∞) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) n
@@ -84,8 +88,9 @@ theorem contMDiff_horizontalLift {X : Π y : N, TangentSpace J y}
   fun x ↦ h.contMDiffAt_horizontalLift (hX (f x)) hn
 
 variable (n) in
-/-- Extend a horizontal tangent vector at `x` locally to a basic horizontal lift that is `C^n` on
-an open neighbourhood of `x`, for `C^n` metrics and `n + 1 ≤ ∞`, without assuming `[T2Space N]`. -/
+/-- Extend a horizontal tangent vector at {lean}`x` locally to a basic horizontal lift that is
+$`C^n` on an open neighbourhood of {lean}`x`, for $`C^n` metrics and $`n + 1 \le \infty`, without
+assuming {lean}`[T2Space N]`. -/
 theorem exists_contMDiffOn_horizontalLift [IsManifold J (n + 1) N] {x : M}
     {u : TangentSpace I x} (hu : u ∈ (mfderiv I J f x).kerᗮ) (hn : n + 1 ≤ ∞) :
     ∃ (W : Set N) (B : Π z : N, TangentSpace J z),
@@ -103,7 +108,8 @@ theorem exists_contMDiffOn_horizontalLift [IsManifold J (n + 1) N] {x : M}
 
 end ContMDiff
 
-/-- Horizontal lifting of a base vector field that is `C^1` at `f x` is differentiable at `x`. -/
+/-- Horizontal lifting of a base vector field that is $`C^1` at {lean}`f x` is differentiable at
+{lean}`x`. -/
 theorem mdifferentiableAt_horizontalLift [IsManifold I 2 M] [IsManifold J 1 N]
     [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle J 1 F (fun y : N ↦ TangentSpace J y)]

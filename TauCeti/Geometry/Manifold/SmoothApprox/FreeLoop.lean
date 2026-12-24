@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.FreeLoop
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.FreeLoop
 public import TauCeti.Geometry.Manifold.SmoothApprox.HomotopyGroup
 
+set_option doc.verso true
+
 /-!
 # Regular free loops and their homotopy groups
 
@@ -21,7 +23,7 @@ original degree is trivial at the given base point.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 18.16.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 18.16.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -82,9 +84,9 @@ theorem contractibleRegularLoopsHomotopyGroupMulEquiv_apply {ι : Type*}
   exact HomotopyGroup.map_congr
     (ContinuousMap.ext fun f ↦ (coe_forgetContractibleRegularLoop_apply n f).symm) _ _ a
 
-/-- When the manifold's homotopy group in degree `m + 1` is trivial, the homotopy group
+/-- When the manifold's homotopy group in degree $`m + 1` is trivial, the homotopy group
 of its regular contractible loop space in that degree is isomorphic to the manifold's
-homotopy group in degree `m + 2`. -/
+homotopy group in degree $`m + 2`. -/
 def contractibleRegularLoopsHomotopyGroupMulEquivSucc
     (e : SmoothEmbedding I 𝓘(ℝ, V) ∞ M V) (n : ℕ∞) (x : M) (m : ℕ)
     [Subsingleton (π_ (m + 1) M x)] :

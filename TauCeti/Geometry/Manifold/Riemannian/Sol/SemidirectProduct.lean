@@ -8,24 +8,26 @@ module
 public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.Geometry.Manifold.Riemannian.Sol.Isotropy
 
+set_option doc.verso true
+
 /-!
 # The semidirect-product isometries of Sol
 
-The eight dihedral isometries fixing the identity of Sol are also automorphisms of its
-solvable group structure. They therefore act on the translations, giving a faithful
-homomorphism from `Sol ⋊ D₄` to the Riemannian isometry group. Its image consists exactly of
+The eight dihedral isometries fixing the identity of Sol are also automorphisms of its solvable
+group structure. They therefore act on the translations, giving a faithful homomorphism from
+$`\operatorname{Sol} \rtimes D_4` to the Riemannian isometry group. Its image consists exactly of
 isometries whose translation to fix the identity lies in the dihedral subgroup.
 
 This separates the algebraic assembly of the isometry group from stabilizer exhaustion:
 surjectivity holds precisely when every isometry fixing the identity is dihedral. No such
 exhaustion result is assumed in constructing the action or proving its faithfulness.
 
-The construction uses Mathlib's `SemidirectProduct.lift`, following the corresponding
-translation and orthogonal-action assembly in `TauCeti.Geometry.Manifold.Riemannian.Nil`.
+The construction uses Mathlib's {name}`SemidirectProduct.lift`, following the corresponding
+translation and orthogonal-action assembly in the TauCeti development of Nil geometry.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4, pp. 470–471 (Sol and its isometry group).
 -/
 
@@ -72,7 +74,8 @@ def semidirectProductToIsom :
   SemidirectProduct.lift toIsom dihedralToIsom fun g => MonoidHom.ext fun p =>
     (dihedralToIsom_conj_toIsom g p).symm
 
-/-- The semidirect-product element `(p, g)` acts by first applying `g`, then translating by `p`. -/
+/-- The semidirect-product element $`(p, g)` acts by first applying $`g`, then translating by
+{lean}`p`. -/
 @[simp]
 theorem semidirectProductToIsom_apply
     (a : Sol ⋊[dihedralMulAut] DihedralGroup 4) (p : Sol) :

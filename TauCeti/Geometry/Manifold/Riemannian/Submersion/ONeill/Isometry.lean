@@ -9,10 +9,12 @@ public import TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Isometry
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
 
+set_option doc.verso true
+
 /-!
 # Isometry naturality of O'Neill's fundamental tensors
 
-The tensors `A` and `T` of a Riemannian submersion commute with local Riemannian
+The tensors $`A` and $`T` of a Riemannian submersion commute with local Riemannian
 isometries of its source. A local isometry of the base leaves both tensors unchanged.
 More generally, local isometries intertwining two submersions near a point transport
 both tensors at that point, without any submersion assumption on the diagonal composite.
@@ -25,9 +27,9 @@ Riemannian-submersion hypotheses, including their boundary normal forms.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13
   (1966), 459–469, §1 (the intrinsic fundamental tensors).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Proposition 5.13
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Proposition 5.13
   (naturality of the Levi-Civita connection).
 -/
 
@@ -123,8 +125,8 @@ private theorem mfderiv_leviCivitaConnection_projections_of_eventuallyEq
   · rw [hcov.congr_of_eventuallyEq hVd' (hφ.mdifferentiableAt_mpullback hVd)
         (by simp) hV, hφ.mfderiv_leviCivitaConnection_mpullback hVd]
 
-/-- Local isometries intertwining two submersions near `x` transport O'Neill's horizontal
-tensor at `x`. No submersion hypothesis on either diagonal composite is needed. -/
+/-- Local isometries intertwining two submersions near {lean}`x` transport O'Neill's horizontal
+tensor at {lean}`x`. No submersion hypothesis on either diagonal composite is needed. -/
 theorem mfderiv_oneillA_of_eventuallyEq {x : P}
     (hcomm : f ∘ φ =ᶠ[𝓝 x] ψ ∘ f') (u v : TangentSpace K x) :
     mfderiv K I φ x (h'.oneillA x u v) =
@@ -142,8 +144,8 @@ theorem mfderiv_oneillA_of_eventuallyEq {x : P}
   simpa only [hYx, Y, FiberBundle.extend_apply_self] using
     ha.trans (h.oneillA_apply hY (mfderiv K I φ x u)).symm
 
-/-- Local isometries intertwining two submersions near `x` transport O'Neill's vertical
-tensor at `x`. No submersion hypothesis on either diagonal composite is needed. -/
+/-- Local isometries intertwining two submersions near {lean}`x` transport O'Neill's vertical
+tensor at {lean}`x`. No submersion hypothesis on either diagonal composite is needed. -/
 theorem mfderiv_oneillT_of_eventuallyEq {x : P}
     (hcomm : f ∘ φ =ᶠ[𝓝 x] ψ ∘ f') (u v : TangentSpace K x) :
     mfderiv K I φ x (h'.oneillT x u v) =

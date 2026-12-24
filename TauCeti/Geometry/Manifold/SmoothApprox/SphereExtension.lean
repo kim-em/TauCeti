@@ -13,17 +13,19 @@ import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Topology.Homotopy.Affine
 
+set_option doc.verso true
+
 /-!
 # Smooth extensions of nullhomotopic maps of spheres
 
-A nullhomotopic `C^m` map from a unit sphere into a manifold without boundary points has a
-`C^m` extension to the ambient space. The extension may be chosen to agree with the radially
+A nullhomotopic $`C^m` map from a unit sphere into a manifold without boundary points has a
+$`C^m` extension to the ambient space. The extension may be chosen to agree with the radially
 constant continuation beyond any prescribed positive radius. In particular, taking the radius
 strictly less than one preserves the original parametrization on a collar of the unit sphere.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -113,9 +115,9 @@ private theorem exists_contMDiff_homotopicRel_radial
   obtain ⟨g, hg, H⟩ := G.exists_contMDiff_homotopicRel_of_isCompact_closure_range m hG hS hSU hU
   exact ⟨g, hg, H, fun x hx ↦ (H.fst_eq_snd hx).symm.trans (hrad x ((half_lt_self hr).le.trans hx))⟩
 
-/-- A `C^m` map on the unit sphere with a continuous filling has an ambient `C^m` extension
+/-- A $`C^m` map on the unit sphere with a continuous filling has an ambient $`C^m` extension
 in the same relative homotopy class on the closed unit ball. Outside any specified positive
-radius `r`, the extension is the given sphere map composed with radial projection. -/
+radius {lean}`r`, the extension is the given sphere map composed with radial projection. -/
 theorem exists_contMDiff_extension_homotopicRel
     (F : C(closedBall (0 : E) 1, M))
     (hF : ∀ x : sphere (0 : E) 1, F ⟨x, sphere_subset_closedBall x.property⟩ = f x)
@@ -148,7 +150,7 @@ theorem exists_contMDiff_extension_homotopicRel
   exact ⟨g, hg, ⟨(L.compContinuousMap F).trans K'⟩,
     fun x hx ↦ hEq x ((min_le_left r 1).trans hx)⟩
 
-/-- A `C^m` map from the unit sphere is nullhomotopic precisely when it has a global `C^m`
+/-- A $`C^m` map from the unit sphere is nullhomotopic precisely when it has a global $`C^m`
 extension to the ambient space. -/
 theorem nullhomotopic_iff_exists_contMDiff_extension (f : C(sphere (0 : E) 1, M))
     (hf : ContMDiff (𝓡 n) J m f) :

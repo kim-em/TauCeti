@@ -10,16 +10,18 @@ import TauCeti.Analysis.InnerProductSpace.Normalize
 import TauCeti.Analysis.InnerProductSpace.RangeProjection
 import TauCeti.Analysis.Normed.Module.Normalize
 
+set_option doc.verso true
+
 /-!
 # The upward normal fields of the paraboloid
 
-The Cartesian graph normal `N=(-2x₀,-2x₁,1)` has squared length `1+4‖x‖²`
+The Cartesian graph normal $`N=(-2x_0,-2x_1,1)` has squared length $`1+4\|x\|^2`
 and spans the graph normal space. Normalize it to obtain a smooth unit normal
 at every point, including the vertex.
 
-Adapted from Yangyang Li's formalization in ColdingMinicozziTheory:
-[Cartesian graph and tensor work](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/ab114a15)
-and [curvature follow-up](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/234e55b3).
+Adapted from Yangyang Li's formalization in ColdingMinicozziTheory: [Cartesian graph and tensor
+work](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/ab114a15) and [curvature
+follow-up](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/234e55b3).
 -/
 
 public noncomputable section
@@ -52,7 +54,7 @@ theorem paraboloidNormal_apply_one (x : V₂) : paraboloidNormal x 1 = -2 * x 1 
 theorem paraboloidNormal_apply_two (x : V₂) : paraboloidNormal x 2 = 1 := by
   simp [paraboloidNormal, EuclideanSpace.basisFun_apply]
 
-/-- The normal has squared length `1+4‖x‖²`, and is therefore never zero. -/
+/-- The normal has squared length $`1+4\|x\|^2`, and is therefore never zero. -/
 @[simp]
 theorem norm_paraboloidNormal_sq (x : V₂) :
     ‖paraboloidNormal x‖ ^ 2 = 1 + 4 * ‖x‖ ^ 2 := by

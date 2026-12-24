@@ -7,33 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import TauCeti.Topology.Homotopy.AmbientIsotopic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous ambient isotopy of bundled smooth embeddings
 
 Geometric knot presentations are smooth embeddings, and isotopy and ambient isotopy are defined
-generally before being specialised to them. `TauCeti.AmbientIsotopic` already gives the point-set
-ambient-isotopy relation for continuous maps. This file connects that relation to the bundled
-smooth embeddings of `TauCeti.Geometry.Manifold.SmoothEmbedding.Basic`.
+generally before being specialised to them. {name}`TauCeti.AmbientIsotopic` already gives the
+point-set ambient-isotopy relation for continuous maps. This file connects that relation to the
+bundled smooth embeddings of {module}`TauCeti.Geometry.Manifold.SmoothEmbedding.Basic`.
 
 The relation here does not assert that the ambient isotopy is smooth in time or in the ambient
-variable. It is the continuous ambient-isotopy relation on the underlying maps of two bundled
-smooth embeddings, which is the topological relation later smooth-knot and concordance files can
-specialise further when they need differentiable isotopies. Because the smooth and topological
-ambient-isotopy relations genuinely differ in high dimensions, the name says `Continuous`: this
-is not a smooth ambient isotopy of the embeddings, only continuous ambient isotopy of their
-underlying maps.
+variable. It is the continuous ambient-isotopy relation on the underlying maps of two bundled smooth
+embeddings, which is the topological relation later smooth-knot and concordance files can specialise
+further when they need differentiable isotopies. Because the smooth and topological ambient-isotopy
+relations genuinely differ in high dimensions, the name says {name}`Continuous`: this is not a
+smooth ambient isotopy of the embeddings, only continuous ambient isotopy of their underlying maps.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic`: two bundled smooth embeddings are
+* {forward}`TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic`: two bundled smooth embeddings are
   continuously ambient isotopic when their underlying continuous maps are ambient isotopic.
-* `TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic.setoid`: continuous ambient isotopy as a
-  setoid on bundled smooth embeddings.
+* {forward}`TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic.setoid`: continuous ambient isotopy as
+  a setoid on bundled smooth embeddings.
 
-The source for the topological ambient-isotopy notion is Burde--Zieschang, *Knots*, Chapter 1,
-Definition 1.2, via the existing `TauCeti.Topology.Homotopy.Isotopy.Basic` and
-`TauCeti.Topology.Homotopy.AmbientIsotopic.Basic` files.
+The source for the topological ambient-isotopy notion is Burde--Zieschang, _Knots_, Chapter 1,
+Definition 1.2, via the existing {module}`TauCeti.Topology.Homotopy.Isotopy.Basic` and
+{module}`TauCeti.Topology.Homotopy.AmbientIsotopic.Basic` files.
 -/
 
 public section
@@ -71,14 +73,14 @@ theorem continuousAmbientIsotopic_def :
 
 namespace ContinuousAmbientIsotopic
 
-/-- An ambient isotopy whose final map carries `f` to `g` witnesses continuous ambient isotopy of
-the two bundled smooth embeddings. -/
+/-- An ambient isotopy whose final map carries {lean}`f` to {lean}`g` witnesses continuous ambient
+isotopy of the two bundled smooth embeddings. -/
 theorem of_ambientIsotopy (Φ : TauCeti.AmbientIsotopy N)
     (hΦ : Φ.final.comp f.toContinuousMap = g.toContinuousMap) : ContinuousAmbientIsotopic f g :=
   continuousAmbientIsotopic_def.mpr ⟨Φ, hΦ⟩
 
-/-- A symmetric form of `SmoothEmbedding.ContinuousAmbientIsotopic.of_ambientIsotopy`, useful when
-the endpoint equation is oriented as `g = Φ.final ∘ f`. -/
+/-- A symmetric form of {name}`SmoothEmbedding.ContinuousAmbientIsotopic.of_ambientIsotopy`, useful
+when the endpoint equation is oriented as {lean}`g = Φ.final ∘ f`. -/
 theorem of_eq_final_comp (Φ : TauCeti.AmbientIsotopy N)
     (hΦ : g.toContinuousMap = Φ.final.comp f.toContinuousMap) : ContinuousAmbientIsotopic f g :=
   of_ambientIsotopy Φ hΦ.symm
@@ -111,7 +113,7 @@ theorem equivalence :
   ⟨refl, fun hfg => hfg.symm, fun hfg hgh => hfg.trans hgh⟩
 
 /-- The continuous-ambient-isotopy equivalence relation on bundled smooth embeddings, packaged as
-a `Setoid`. -/
+a {name}`Setoid`. -/
 def setoid (I : ModelWithCorners 𝕜 E H) (J : ModelWithCorners 𝕜 E' H') (n : ℕ∞ω)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
     (N : Type*) [TopologicalSpace N] [ChartedSpace H' N] :

@@ -18,6 +18,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Complete
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.RegularValue
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.Flow
 
+set_option doc.verso true
+
 /-!
 # Splitting by a parallel unit gradient
 
@@ -117,7 +119,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M] [ConnectedSpace M]
   {f : M → ℝ}
 
-/-- **Parallel gradient splitting.** A complete connected Riemannian manifold with a smooth
+/-- *Parallel gradient splitting.* A complete connected Riemannian manifold with a smooth
 unit gradient and vanishing Hessian is the metric product of its actual complete connected
 zero level and the real line. -/
 theorem exists_riemannianIsometry_prod_zeroLevel

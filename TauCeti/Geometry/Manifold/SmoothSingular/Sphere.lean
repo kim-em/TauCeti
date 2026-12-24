@@ -10,48 +10,54 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Sphere
 public import TauCeti.Geometry.Manifold.SmoothSingular.Period
 public import TauCeti.Geometry.Manifold.SmoothSingular.Smoothing
 import TauCeti.MeasureTheory.Integral.FullSimplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals over spheres factor through the Hurewicz map
 
-Let `φ` be a closed `C¹` two-form on a compact boundaryless manifold `M`, with values in a real
-normed space `F`. Its integral over a class `a ∈ π₂(M, x)` (`TauCeti.sphereIntegral φ x a`) is the
-integral of `φ` over the unit square along a smooth sphere representing `a`. This file shows that
-these integrals factor through the integral Hurewicz map `π₂(M, x) → H₂(M; ℤ)`, uniformly in the
-base point: there is an additive map `P : H₂(M; ℤ) → F` with `P (h a) = ∫_a φ` for every `x` and
-every `a ∈ π₂(M, x)` (`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom`). For the
-symplectic form of a closed symplectic manifold, `P` is an area homomorphism on `H₂(M; ℤ)` that
-agrees with the symplectic area of spheres on their Hurewicz classes, the compatibility through
-which the capped action descends to cap classes
-(`TauCeti.Floer.SphericalCapClass.action`).
+Let $`\varphi` be a closed $`C^1` two-form on a compact boundaryless manifold $`M`, with values in a
+real normed space $`F`. Its integral over a class $`a \in \pi_2(M, x)`
+({name}`TauCeti.sphereIntegral` applied to $`\varphi`, $`x` and $`a`) is the integral of
+$`\varphi` over the unit square along a smooth sphere representing $`a`. This file
+shows that these integrals factor through the integral Hurewicz map
+$`\pi_2(M, x) \to H_2(M; \mathbb{Z})`, uniformly in the base point: there is an additive map
+$`P : H_2(M; \mathbb{Z}) \to F` with $`P(h(a)) = \int_a \varphi` for every $`x` and every
+$`a \in \pi_2(M, x)` ({forward}`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom`).
+For the symplectic form of a closed symplectic manifold, $`P` is an area homomorphism on
+$`H_2(M; \mathbb{Z})` that agrees with the symplectic area of spheres on their Hurewicz classes, the
+compatibility through which the capped action descends to cap classes
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Action")}`TauCeti.Floer.SphericalCapClass.action`).
 
-The map is a period of `φ`. For a smooth sphere `v` at `x`, the two affine triangles of the unit
-square composed with `v` are smooth singular simplices: on the full-dimensional simplex `Δ²` they
-are `v ∘ A` for the shears `A y = (y₀ + y₁, y₁)` and `A y = (y₀, y₀ + y₁)`, both of determinant one.
-So the triangulated cycle `GenLoop.squareChain` of the generalized loop of `v` is the image of a
-smooth singular cycle, and the period of `φ` on its class (`TauCeti.smoothHomologyPeriodHom`) is the
-sum of the integrals of `φ` over the two triangles. The two shears carry `Δ²` onto the lower and
-upper halves of the unit square, which meet in a null set, so this sum is the integral of `φ` over
-the square along `v`
-(`TauCeti.IsSmoothSphere.smoothHomologyPeriodHom_smoothSingularHomologyIso_inv_squareClass`).
-Since the square class is a universal integer multiple `k` of the Hurewicz class
-(`GenLoop.exists_forall_squareClass_eq_zsmul_hurewicz`), `P` is `k` times the period of `φ` read in
-smooth singular homology through the smoothing isomorphism
-(`TauCeti.smoothSingularHomologyIso`).
+The map is a period of $`\varphi`. For a smooth sphere $`v` at $`x`, the two affine triangles of the
+unit square composed with $`v` are smooth singular simplices: on the full-dimensional simplex
+$`\Delta^2` they are $`v \circ A` for the shears $`A y = (y_0 + y_1, y_1)` and
+$`A y = (y_0, y_0 + y_1)`, both of determinant one. So the triangulated cycle
+{name}`GenLoop.squareChain` of the generalized loop of $`v` is the image of a smooth singular cycle,
+and the period of $`\varphi` on its class ({name}`TauCeti.smoothHomologyPeriodHom`) is the sum of
+the integrals of $`\varphi` over the two triangles. The two shears carry $`\Delta^2` onto the lower
+and upper halves of the unit square, which meet in a null set, so this sum is the integral of
+$`\varphi` over the square along $`v`
+({forward}`TauCeti.IsSmoothSphere.smoothHomologyPeriodHom_smoothSingularHomologyIso_inv_squareClass`).
+Since the square class is a universal integer multiple $`k` of the Hurewicz class
+({name}`GenLoop.exists_forall_squareClass_eq_zsmul_hurewicz`), $`P` is $`k` times the period of
+$`\varphi` read in smooth singular homology through the smoothing isomorphism
+({name}`TauCeti.smoothSingularHomologyIso`).
 
 ## Main results
 
-* `TauCeti.IsSmoothSphere.smoothHomologyPeriodHom_smoothSingularHomologyIso_inv_squareClass`: the
-  period of a closed two-form on the square class of a smooth sphere is its integral over the
+* {forward}`TauCeti.IsSmoothSphere.smoothHomologyPeriodHom_smoothSingularHomologyIso_inv_squareClass`:
+  the period of a closed two-form on the square class of a smooth sphere is its integral over the
   sphere.
-* `TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom`: the integral of a closed
-  two-form over spheres factors through the Hurewicz map into `H₂(M; ℤ)`.
+* {forward}`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom`: the integral of a
+  closed two-form over spheres factors through the Hurewicz map into $`H_2(M; \mathbb{Z})`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18 (integration over smooth
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18 (integration over smooth
   singular chains and the de Rham homomorphism).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 11.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 11.1, on the
   symplectic area of spherical classes.
 -/
 
@@ -66,11 +72,13 @@ namespace TauCeti
 
 variable {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The parametrization `y ↦ (y₀ + y₁, y₁)` of the lower triangle of the unit square by `Δ²`. -/
+/-- The parametrization $`y \mapsto (y_0 + y_1, y_1)` of the lower triangle of the unit square by
+$`\Delta^2`. -/
 private def lowerTriangleMap : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ :=
   (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2) + EuclideanSpace.proj 1).prod (EuclideanSpace.proj 1)
 
-/-- The parametrization `y ↦ (y₀, y₀ + y₁)` of the upper triangle of the unit square by `Δ²`. -/
+/-- The parametrization $`y \mapsto (y_0, y_0 + y_1)` of the upper triangle of the unit square by
+$`\Delta^2`. -/
 private def upperTriangleMap : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ :=
   (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).prod (EuclideanSpace.proj 0 + EuclideanSpace.proj 1)
 
@@ -85,15 +93,17 @@ private theorem upperTriangleMap_apply (y : EuclideanSpace ℝ (Fin 2)) :
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The two-form `φ` evaluated along a map `v` of the plane on the coordinate vectors,
-`z ↦ φ_{v z}(∂_s v, ∂_t v)`: the integrand of `TauCeti.rectangleIntegral φ v`. -/
+/-- The two-form {lean}`φ` evaluated along a map {lean}`v` of the plane on the coordinate vectors,
+$`z \mapsto \varphi_{v(z)}(\partial_s v, \partial_t v)`: the integrand of
+{lean}`TauCeti.rectangleIntegral φ v`. -/
 private abbrev planeIntegrand (φ : RoughForm I M F 2) (v : ℝ × ℝ → M) (z : ℝ × ℝ) : F :=
   φ (v z) ![mfderiv 𝓘(ℝ, ℝ × ℝ) I v z (1, 0), mfderiv 𝓘(ℝ, ℝ × ℝ) I v z (0, 1)]
 
-/-- The pullback of a two-form by `v ∘ A` along a linear parametrization `A` of a triangle of the
-unit square. Let `b₀ = (1, 0)` and `b₁ = (0, 1)`. If `A` sends the coordinate vector `eⱼ` of `Δ²`
-to `bⱼ`, except that it sends `eᵢ` to `bᵢ + bₖ` for some `k ≠ i`, then on the coordinate vectors of
-`Δ²` the pullback is the plane integrand of `v` at `A y`: the form does not see the added `bₖ`. -/
+/-- The pullback of a two-form by $`v \circ A` along a linear parametrization {lean}`A` of a
+triangle of the unit square. Let $`b_0 = (1, 0)` and $`b_1 = (0, 1)`. If {lean}`A` sends the
+coordinate vector $`e_j` of $`\Delta^2` to $`b_j`, except that it sends $`e_i` to $`b_i + b_k` for
+some $`k \ne i`, then on the coordinate vectors of $`\Delta^2` the pullback is the plane integrand
+of {lean}`v` at {lean}`A y`: the form does not see the added $`b_k`. -/
 private theorem mpullback_comp_apply_of_update {v : ℝ × ℝ → M}
     (hv : MDifferentiable 𝓘(ℝ, ℝ × ℝ) I v) (φ : RoughForm I M F 2)
     {A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ} {i k : Fin 2} (hik : i ≠ k)
@@ -121,8 +131,9 @@ private theorem mpullback_comp_apply_of_update {v : ℝ × ℝ → M}
   ext j
   fin_cases j <;> rfl
 
-/-- Along the lower triangle parametrization `A y = (y₀ + y₁, y₁)`, the pullback of a two-form by
-`v ∘ A` on the coordinate vectors of `Δ²` is the plane integrand of `v` at `A y`. -/
+/-- Along the lower triangle parametrization $`A y = (y_0 + y_1, y_1)`, the pullback of a two-form
+by $`v \circ A` on the coordinate vectors of $`\Delta^2` is the plane integrand of {lean}`v` at
+$`A y`. -/
 private theorem mpullback_comp_lowerTriangleMap_apply {v : ℝ × ℝ → M}
     (hv : MDifferentiable 𝓘(ℝ, ℝ × ℝ) I v) (φ : RoughForm I M F 2)
     (y : EuclideanSpace ℝ (Fin 2)) :
@@ -131,8 +142,9 @@ private theorem mpullback_comp_lowerTriangleMap_apply {v : ℝ × ℝ → M}
   mpullback_comp_apply_of_update hv φ (i := 1) (k := 0) (by decide)
     (fun j ↦ by fin_cases j <;> simp [lowerTriangleMap_apply]) y
 
-/-- Along the upper triangle parametrization `A y = (y₀, y₀ + y₁)`, the pullback of a two-form by
-`v ∘ A` on the coordinate vectors of `Δ²` is the plane integrand of `v` at `A y`. -/
+/-- Along the upper triangle parametrization $`A y = (y_0, y_0 + y_1)`, the pullback of a two-form
+by $`v \circ A` on the coordinate vectors of $`\Delta^2` is the plane integrand of {lean}`v` at
+$`A y`. -/
 private theorem mpullback_comp_upperTriangleMap_apply {v : ℝ × ℝ → M}
     (hv : MDifferentiable 𝓘(ℝ, ℝ × ℝ) I v) (φ : RoughForm I M F 2)
     (y : EuclideanSpace ℝ (Fin 2)) :
@@ -141,19 +153,22 @@ private theorem mpullback_comp_upperTriangleMap_apply {v : ℝ × ℝ → M}
   mpullback_comp_apply_of_update hv φ (i := 0) (k := 1) (by decide)
     (fun j ↦ by fin_cases j <;> simp [upperTriangleMap_apply]) y
 
-/-- Read on `Δ²`, the barycentric coordinates `w₁` and `w₂` are the coordinates `y₀` and `y₁`. -/
+/-- Read on $`\Delta^2`, the barycentric coordinates $`w_1` and $`w_2` are the coordinates $`y_0`
+and $`y_1`. -/
 private theorem fullSimplexEquivStdSimplex_weights_one_two (y : fullSimplex 2) :
     (fullSimplexEquivStdSimplex 2 y).weights 1 = y.val 0 ∧
       (fullSimplexEquivStdSimplex 2 y).weights 2 = y.val 1 :=
   ⟨fullSimplexEquivStdSimplex_weights_succ y 0, fullSimplexEquivStdSimplex_weights_succ y 1⟩
 
-/-- Read on `Δ²`, the lower triangle of the square is the parametrization `y ↦ (y₀ + y₁, y₁)`. -/
+/-- Read on $`\Delta^2`, the lower triangle of the square is the parametrization
+$`y \mapsto (y_0 + y_1, y_1)`. -/
 private theorem squareLowerTriangle_fullSimplexEquivStdSimplex (y : fullSimplex 2) :
     (((squareLowerTriangle (fullSimplexEquivStdSimplex 2 y) 0 : ℝ),
       (squareLowerTriangle (fullSimplexEquivStdSimplex 2 y) 1 : ℝ))) = lowerTriangleMap y := by
   simp [lowerTriangleMap_apply, fullSimplexEquivStdSimplex_weights_one_two]
 
-/-- Read on `Δ²`, the upper triangle of the square is the parametrization `y ↦ (y₀, y₀ + y₁)`. -/
+/-- Read on $`\Delta^2`, the upper triangle of the square is the parametrization
+$`y \mapsto (y_0, y_0 + y_1)`. -/
 private theorem squareUpperTriangle_fullSimplexEquivStdSimplex (y : fullSimplex 2) :
     (((squareUpperTriangle (fullSimplexEquivStdSimplex 2 y) 0 : ℝ),
       (squareUpperTriangle (fullSimplexEquivStdSimplex 2 y) 1 : ℝ))) = upperTriangleMap y := by
@@ -163,9 +178,9 @@ namespace IsSmoothSphere
 
 variable {x : M} {v : ℝ × ℝ → M}
 
-/-- For a triangle `T` of the unit square which, read on `Δ²`, is a linear map `A : ℝ² → ℝ²`, the
-singular simplex `p ∘ T` of the generalized loop `p` of a smooth sphere `v` is smooth: on `Δ²` it
-is `v ∘ A`. -/
+/-- For a triangle {lean}`T` of the unit square which, read on $`\Delta^2`, is a linear map
+$`A : \mathbb{R}^2 \to \mathbb{R}^2`, the singular simplex $`p \circ T` of the generalized loop $`p`
+of a smooth sphere {lean}`v` is smooth: on $`\Delta^2` it is $`v \circ A`. -/
 private def triangleSimplex (hv : IsSmoothSphere I x v)
     (T : C(Convexity.StdSimplex ℝ (Fin 3), Fin 2 → unitInterval))
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ × ℝ)
@@ -184,14 +199,14 @@ variable {T : C(Convexity.StdSimplex ℝ (Fin 3), Fin 2 → unitInterval)}
   {hTA : ∀ y : fullSimplex 2,
     ((T (fullSimplexEquivStdSimplex 2 y) 0 : ℝ), (T (fullSimplexEquivStdSimplex 2 y) 1 : ℝ)) = A y}
 
-/-- The underlying singular simplex of the triangle simplex of `v` is the singular simplex of
-`p ∘ T`, for the generalized loop `p` of `v`. -/
+/-- The underlying singular simplex of the triangle simplex of {lean}`v` is the singular simplex of
+$`p \circ T`, for the generalized loop $`p` of {lean}`v`. -/
 private theorem triangleSimplex_val (hv : IsSmoothSphere I x v) :
     (hv.triangleSimplex T A hTA).val = ((TopCat.of M).toSSetObjEquiv (.op ⦋2⦌)).symm
       ((hv.genLoop : C(Fin 2 → unitInterval, M)).comp T) :=
   (rfl)
 
-/-- Read on `Δ²`, the triangle simplex of a smooth sphere `v` is `v ∘ A`. -/
+/-- Read on $`\Delta^2`, the triangle simplex of a smooth sphere {lean}`v` is $`v \circ A`. -/
 private theorem triangleSimplex_toContinuousMap_apply (hv : IsSmoothSphere I x v)
     (y : fullSimplex 2) : (hv.triangleSimplex T A hTA).toContinuousMap y = v (A y) := by
   rw [SmoothSimplex.toContinuousMap_apply]
@@ -199,8 +214,8 @@ private theorem triangleSimplex_toContinuousMap_apply (hv : IsSmoothSphere I x v
   rw [Equiv.apply_symm_apply]
   exact (hv.genLoop_apply _).trans (congrArg v (hTA y))
 
-/-- The integral of a two-form over a triangle simplex of a smooth sphere `v` is the integral over
-`Δ²` of the pullback of the form by `v ∘ A` on the coordinate vectors. -/
+/-- The integral of a two-form over a triangle simplex of a smooth sphere {lean}`v` is the integral
+over $`\Delta^2` of the pullback of the form by $`v \circ A` on the coordinate vectors. -/
 private theorem integral_triangleSimplex (hv : IsSmoothSphere I x v) (φ : RoughForm I M F 2) :
     (hv.triangleSimplex T A hTA).integral φ = ∫ y in fullSimplex 2,
       mpullback 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I (v ∘ A) φ y
@@ -219,8 +234,8 @@ private abbrev upperSimplex (hv : IsSmoothSphere I x v) : SmoothSimplex I M 2 :=
   hv.triangleSimplex squareUpperTriangle upperTriangleMap
     squareUpperTriangle_fullSimplexEquivStdSimplex
 
-/-- The triangulated cycle of a smooth sphere `v`, as a smooth singular chain: the lower and upper
-triangle simplices minus twice the constant simplex at `x`. -/
+/-- The triangulated cycle of a smooth sphere {lean}`v`, as a smooth singular chain: the lower and
+upper triangle simplices minus twice the constant simplex at {lean}`x`. -/
 private def smoothSquareChain (hv : IsSmoothSphere I x v) :
     ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).X 2 :=
   ((smoothSingularSubcomplex I M : SSet).ιChainComplex (R := ModuleCat.of ℤ ℤ)
@@ -277,8 +292,8 @@ section Period
 
 variable [IsManifold I 2 M]
 
-/-- The period of a closed `C¹` two-form on the smooth square class of a smooth sphere `v` is its
-integral over `v` on the unit square. -/
+/-- The period of a closed $`C^1` two-form on the smooth square class of a smooth sphere {lean}`v`
+is its integral over {lean}`v` on the unit square. -/
 private theorem smoothHomologyPeriodHom_smoothSquareClass (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0) (hv : IsSmoothSphere I x v) :
     smoothHomologyPeriodHom φ hv.smoothSquareClass = rectangleIntegral φ v (0, 0) (1, 1) := by
@@ -300,10 +315,10 @@ end Period
 
 variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 
-/-- **The period on the square class of a smooth sphere.** For a smooth sphere `v` at `x` and a
-closed `C¹` two-form `φ`, the period of `φ` on the square class of the generalized loop of `v`,
-read in smooth singular homology through the smoothing isomorphism, is the integral of `φ` over `v`
-on the unit square. -/
+/-- *The period on the square class of a smooth sphere.* For a smooth sphere {lean}`v` at {lean}`x`
+and a closed $`C^1` two-form {lean}`φ`, the period of {lean}`φ` on the square class of the
+generalized loop of {lean}`v`, read in smooth singular homology through the smoothing isomorphism,
+is the integral of {lean}`φ` over {lean}`v` on the unit square. -/
 theorem smoothHomologyPeriodHom_smoothSingularHomologyIso_inv_squareClass
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) (hv : IsSmoothSphere I x v) :
     smoothHomologyPeriodHom φ ((smoothSingularHomologyIso I M (ModuleCat.of ℤ ℤ) 2).inv.hom
@@ -316,11 +331,13 @@ end IsSmoothSphere
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
 
-/-- **Integrals over spheres factor through the Hurewicz map.** For a closed `C¹` two-form `φ` on
-a compact boundaryless manifold `M`, there is an additive map `P : H₂(M; ℤ) → F` whose value on the
-Hurewicz class of every `a ∈ π₂(M, x)`, at every base point `x`, is the integral of `φ` over `a`.
-For the symplectic form of a closed symplectic manifold, `P` is an area homomorphism on `H₂(M; ℤ)`
-agreeing with the symplectic area of spheres on their Hurewicz classes. -/
+/-- *Integrals over spheres factor through the Hurewicz map.* For a closed $`C^1` two-form {lean}`φ`
+on a compact boundaryless manifold {lean}`M`, there is an additive map
+$`P : H_2(M; \mathbb{Z}) \to F` whose value on the Hurewicz class of every $`a \in \pi_2(M, x)`, at
+every base point $`x`, is the integral of {lean}`φ` over $`a`. For the symplectic form of a closed
+symplectic manifold, $`P` is an area homomorphism on $`H_2(M; \mathbb{Z})` agreeing with the
+symplectic area of spheres on their Hurewicz classes.
+-/
 theorem exists_addMonoidHom_hurewiczIntHom_eq_sphereIntegralHom {φ : RoughForm I M F 2}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) :
     ∃ P : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj

@@ -9,26 +9,32 @@ public import TauCeti.Geometry.Manifold.RegularValue
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocallyFlat.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local transverse defining equations of smooth embeddings
 
-Around any point `x₀ : M` of a `C^n` (`n ≠ 0`) smooth embedding `f : M → N` between boundaryless
-manifolds over a complete nontrivially normed field `𝕜` with finite-dimensional ambient model `V`
-and codimension model `P` (`finrank 𝕜 P = finrank 𝕜 V - finrank 𝕜 E`), projecting a `C^n` ambient
-slice chart onto its transverse factor yields an open neighbourhood `S ⊆ N` of `f x₀` and a `C^n`
-map `g : N → P` that is regular at every point of `S` and cuts out `Set.range f` on `S`
-(`TauCeti.SmoothEmbedding.exists_contMDiffOn_eq_zero`).
+Around any point $`x_0 : M` of a $`C^n` ($`n \ne 0`) smooth embedding $`f : M \to N` between
+boundaryless manifolds over a complete nontrivially normed field $`\mathbb{k}` with
+finite-dimensional ambient model $`V` and codimension model $`P`
+($`\operatorname{finrank}(\mathbb{k}, P) = \operatorname{finrank}(\mathbb{k}, V) - \operatorname{finrank}(\mathbb{k}, E)`),
+projecting a $`C^n` ambient slice chart onto its transverse factor yields an open neighbourhood
+$`S \subseteq N` of $`f x_0` and a $`C^n` map $`g : N \to P` that is regular at every point of $`S`
+and cuts out {forward_lean}`Set.range f` on $`S`
+({forward}`TauCeti.SmoothEmbedding.exists_contMDiffOn_eq_zero`).
 
-When `P` is nontrivial, the image `Set.range f` is closed in `N` if and only if every ambient point
-`y₀ : N` admits such a local defining equation regular along `S ∩ Set.range f`
-(`TauCeti.SmoothEmbedding.isClosed_range_iff_forall_exists_contMDiffOn_eq_zero`).
+When $`P` is nontrivial, the image {forward_lean}`Set.range f` is closed in $`N` if and only if
+every ambient point $`y_0 : N` admits such a local defining equation regular along
+{forward_lean}`S ∩ Set.range f`
+({forward}`TauCeti.SmoothEmbedding.isClosed_range_iff_forall_exists_contMDiffOn_eq_zero`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Chapter 5 (Theorem 5.8 and
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Chapter 5 (Theorem 5.8 and
   Proposition 5.16).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.1.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.1.
 -/
 
 public noncomputable section
@@ -45,9 +51,10 @@ variable {𝕜 E V P H G M N : Type*} [NontriviallyNormedField 𝕜] [CompleteSp
   [TopologicalSpace N] [ChartedSpace G N] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 V G}
   [I.Boundaryless] [J.Boundaryless] {n : ℕ∞ω} [IsManifold J n N]
 
-/-- **Local defining equations of a smooth embedding.** Around every `x₀ : M`, there is an open
-ambient set `S ⊆ N` containing `f x₀` and a `C^n` map `g : N → P` cutting out `Set.range f` on `S`
-(`y ∈ Set.range f ↔ g y = 0`) and regular at every `y ∈ S`. -/
+/-- *Local defining equations of a smooth embedding.* Around every $`x_0 : M`, there is an open
+ambient set $`S \subseteq N` containing {lean}`f x₀` and a $`C^n` map $`g : N \to P` cutting out
+{lean}`Set.range f` on $`S` ($`y \in \operatorname{range}(f) \iff g(y) = 0`) and regular at every
+$`y \in S`. -/
 theorem exists_contMDiffOn_eq_zero (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 V - Module.finrank 𝕜 E) (x₀ : M) :
     ∃ S : Set N, IsOpen S ∧ f x₀ ∈ S ∧ ∃ g : N → P, ContMDiffOn J 𝓘(𝕜, P) n g S ∧
@@ -73,11 +80,11 @@ theorem exists_contMDiffOn_eq_zero (f : SmoothEmbedding I J n M N) (hn : n ≠ 0
     exact (c.surjective.comp Prod.snd_surjective).comp
       (hloc.mfderivToContinuousLinearEquiv hn).surjective
 
-/-- **Characterization of closed embedded submanifolds by local defining equations.** When the
-codimension model `P` is nontrivial, the image of a `C^n` (`n ≠ 0`) smooth embedding `f : M → N`
-between boundaryless manifolds is closed in `N` if and only if every ambient point `y₀ : N` admits
-an open neighbourhood `S` on which `Set.range f` is cut out by a `C^n` map `g : N → P` that is
-regular along `S ∩ Set.range f`. -/
+/-- *Characterization of closed embedded submanifolds by local defining equations.* When the
+codimension model {lean}`P` is nontrivial, the image of a $`C^n` ($`n \ne 0`) smooth embedding
+$`f : M \to N` between boundaryless manifolds is closed in {lean}`N` if and only if every ambient
+point $`y_0 : N` admits an open neighbourhood $`S` on which {lean}`Set.range f` is cut out by a
+$`C^n` map $`g : N \to P` that is regular along {forward_lean}`S ∩ Set.range f`. -/
 theorem isClosed_range_iff_forall_exists_contMDiffOn_eq_zero [Nontrivial P]
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 V - Module.finrank 𝕜 E) :

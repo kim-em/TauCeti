@@ -10,21 +10,23 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 import TauCeti.Geometry.Euclidean.Inversion
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Intrinsic conformality of Hersch transformations
 
-For `‖a‖ < 1`, on the unit sphere a Hersch transformation agrees with a spherical inversion
-followed by a translation. Its differential scales the round inner product by the square of
-the positive factor `√(1 - ‖a‖²) / (1 + ⟪a, x⟫)`. This holds in any dimension and tracks
-round metric distortion when using Hersch maps to balance sphere-valued test functions.
+For $`\|a\| < 1`, on the unit sphere a Hersch transformation agrees with a spherical inversion
+followed by a translation. Its differential scales the round inner product by the square of the
+positive factor $`\sqrt{1 - \|a\|^2} / (1 + \langle a, x \rangle)`. This holds in any dimension and
+tracks round metric distortion when using Hersch maps to balance sphere-valued test functions.
 
-The proof uses `EuclideanGeometry.hasFDerivAt_inversion` for differentiability,
-`EuclideanGeometry.inner_fderiv_inversion` for the ambient metric scaling, and
-`TauCeti.inner_tangentSpace_sphere` to pass to the intrinsic round metric.
+The proof uses {name}`EuclideanGeometry.hasFDerivAt_inversion` for differentiability,
+{name}`EuclideanGeometry.inner_fderiv_inversion` for the ambient metric scaling, and
+{name}`TauCeti.inner_tangentSpace_sphere` to pass to the intrinsic round metric.
 
 ## References
 
-* J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques homogènes*,
+* J. Hersch, _Quatre propriétés isopérimétriques de membranes sphériques homogènes_,
   C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
 -/
 
@@ -81,7 +83,7 @@ private theorem mvfderiv_coe_herschHomeomorph {a : E} (ha : ‖a‖ < 1)
     (fderiv_const_add (2 • b))
 
 /-- The differential of a Hersch transformation is conformal for the intrinsic round metric,
-with length factor `√(1 - ‖a‖²) / (1 + ⟪a, x⟫)`. -/
+with length factor $`\sqrt{1 - \|a\|^2} / (1 + \langle a, x \rangle)`. -/
 theorem inner_mfderiv_herschHomeomorph {a : E} (ha : ‖a‖ < 1)
     (x : sphere (0 : E) 1) (u v : TangentSpace (𝓡 n) x) :
     let g : sphere (0 : E) 1 → sphere (0 : E) 1 := herschHomeomorph ha

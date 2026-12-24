@@ -9,65 +9,73 @@ public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Manifold.Immersion.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing smooth embeddings with diffeomorphisms
 
-Mathlib defines `Manifold.IsSmoothEmbedding` as an immersion that is also a topological embedding,
-and lists `Diffeomorph.isSmoothEmbedding` as a `TODO` in
-`Mathlib/Geometry/Manifold/SmoothEmbedding.lean`, because a general composite of immersions has to
-combine two complements.
+Mathlib defines {name}`Manifold.IsSmoothEmbedding` as an immersion that is also a topological
+embedding, and lists the fact that a diffeomorphism is a smooth embedding (proved here as
+{forward}`TauCeti.isSmoothEmbedding_diffeomorph`) as a TODO in
+{module}`Mathlib.Geometry.Manifold.SmoothEmbedding`, because a general composite of immersions has
+to combine two complements.
 
-Composing with a **diffeomorphism** is elementary, and
-`TauCeti/Geometry/Manifold/Immersion.lean` settles it at the level of immersions: a diffeomorphism
-carries charts to charts, so both composites are immersions with the *same* complement. This file
-adds the topological half — composing with a diffeomorphism on either side preserves being a
-topological embedding — and packages the result as operations on the bundled type
-`TauCeti.SmoothEmbedding`.
+Composing with a *diffeomorphism* is elementary, and
+{module}`TauCeti.Geometry.Manifold.Immersion.Basic` settles it at the level of immersions: a
+diffeomorphism carries charts to charts, so both composites are immersions with the _same_
+complement. This file adds the topological half — composing with a diffeomorphism on either side
+preserves being a topological embedding — and packages the result as operations on the bundled
+type {name}`TauCeti.SmoothEmbedding`.
 
 Since the composition is transparent, the bundled operations are just reindexing: a
-`TauCeti.SmoothEmbedding` may be reparametrised by a diffeomorphism of its source
-(`TauCeti.SmoothEmbedding.compDiffeomorph`) or transported by a diffeomorphism of its target
-(`TauCeti.SmoothEmbedding.transDiffeomorph`). Reparametrisation leaves the image alone and
-transport moves it by the ambient diffeomorphism, and the two assemble into an action of the
-self-diffeomorphism group `TauCeti.Diff` of the target and a right action of that of the source;
-the two actions commute, which is recorded as a `SMulCommClass` instance.
+{name}`TauCeti.SmoothEmbedding` may be reparametrised by a diffeomorphism of its source
+({forward}`TauCeti.SmoothEmbedding.compDiffeomorph`) or transported by a diffeomorphism of its
+target ({forward}`TauCeti.SmoothEmbedding.transDiffeomorph`). Reparametrisation leaves the image
+alone and transport moves it by the ambient diffeomorphism, and the two assemble into an action of
+the self-diffeomorphism group {name}`TauCeti.Diff` of the target and a right action of that of the
+source; the two actions commute, which is recorded as a {name}`SMulCommClass` instance.
 
 This is the transport needed by geometric knot presentations, where a knot presentation is a
-smooth embedding of the circle into the ambient manifold `N`: reversing the orientation of such a
+smooth embedding of the circle into the ambient manifold $`N`: reversing the orientation of such a
 presentation and rotating its parametrisation are precisely precomposition with a diffeomorphism
-of the circle, while the ambient `Diff(N)`-action is postcomposition.
+of the circle, while the ambient $`\operatorname{Diff}(N)`-action is postcomposition.
 
 ## Main results
 
-* `TauCeti.isSmoothEmbedding_comp_diffeomorph` and
-  `TauCeti.isSmoothEmbedding_diffeomorph_comp`, with their `_iff` companions: smooth embeddings are
-  stable under composition with a diffeomorphism on either side.
-* `TauCeti.isSmoothEmbedding_comp_continuousLinearEquiv`: a smooth embedding of a vector space stays
-  one after a linear change of coordinates of the source, which changes its model.
-* `Diffeomorph.isSmoothEmbedding_comp`: from a boundaryless source, a diffeomorphism onto a
+* {forward}`TauCeti.isSmoothEmbedding_comp_diffeomorph` and
+  {forward}`TauCeti.isSmoothEmbedding_diffeomorph_comp`, with their companions
+  {forward}`TauCeti.isSmoothEmbedding_comp_diffeomorph_iff` and
+  {forward}`TauCeti.isSmoothEmbedding_diffeomorph_comp_iff`: smooth
+  embeddings are stable under composition with a diffeomorphism on either side.
+* {forward}`TauCeti.isSmoothEmbedding_comp_continuousLinearEquiv`: a smooth embedding of a vector
+  space stays one after a linear change of coordinates of the source, which changes its model.
+* {forward}`Diffeomorph.isSmoothEmbedding_comp`: from a boundaryless source, a diffeomorphism onto a
   boundaryless manifold with a different finite-dimensional model transports smooth embeddings.
-* `TauCeti.isSmoothEmbedding_diffeomorph`: a diffeomorphism is a smooth embedding.
-* `TauCeti.isSmoothEmbedding_continuousLinearEquiv`: a continuous linear equivalence between normed
-  spaces is a smooth embedding.
-* `Manifold.IsSmoothEmbedding.exists_diffeomorph_of_range_eq`: conversely, two smooth embeddings
-  with the same image differ by a diffeomorphism of their sources.
+* {forward}`TauCeti.isSmoothEmbedding_diffeomorph`: a diffeomorphism is a smooth embedding.
+* {forward}`TauCeti.isSmoothEmbedding_continuousLinearEquiv`: a continuous linear equivalence
+  between normed spaces is a smooth embedding.
+* {forward}`Manifold.IsSmoothEmbedding.exists_diffeomorph_of_range_eq`: conversely, two smooth
+  embeddings with the same image differ by a diffeomorphism of their sources.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.ofDiffeomorph`: a diffeomorphism as a bundled smooth embedding.
-* `TauCeti.SmoothEmbedding.ofContinuousLinearEquiv`: a continuous linear equivalence as a bundled
-  smooth embedding.
-* `TauCeti.SmoothEmbedding.compDiffeomorph`: reparametrise a bundled smooth embedding by a
+* {forward}`TauCeti.SmoothEmbedding.ofDiffeomorph`: a diffeomorphism as a bundled smooth embedding.
+* {forward}`TauCeti.SmoothEmbedding.ofContinuousLinearEquiv`: a continuous linear equivalence as a
+  bundled smooth embedding.
+* {forward}`TauCeti.SmoothEmbedding.compDiffeomorph`: reparametrise a bundled smooth embedding by a
   diffeomorphism of its source.
-* `TauCeti.SmoothEmbedding.transDiffeomorph`: transport a bundled smooth embedding by a
+* {forward}`TauCeti.SmoothEmbedding.transDiffeomorph`: transport a bundled smooth embedding by a
   diffeomorphism of its target.
-* the `MulAction (Diff J N n) (SmoothEmbedding I J n M N)` given by transport, and the
-  reparametrisation action of `(Diff I M n)ᵐᵒᵖ`.
+* the
+  $`\operatorname{MulAction}(\operatorname{Diff}(J, N, n), \operatorname{SmoothEmbedding}(I, J, n, M, N))`
+  given by transport, and the reparametrisation action of
+  $`\operatorname{Diff}(I, M, n)^{\mathrm{mop}}`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, for immersions and
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, for immersions and
   embeddings and their behaviour under composition.
 -/
 
@@ -134,9 +142,9 @@ theorem isSmoothEmbedding_diffeomorph_comp_iff [IsManifold J n N] [IsManifold J 
 
 /-- A diffeomorphism is a smooth embedding.
 
-This is the statement Mathlib lists as the `TODO` `Diffeomorph.isSmoothEmbedding` in
-`Mathlib/Geometry/Manifold/SmoothEmbedding.lean`; the name is flat here because a `Diffeomorph`
-namespace nested in `TauCeti` would break dot notation on Mathlib's type. -/
+This is the statement Mathlib lists as a TODO in the {name}`Diffeomorph` namespace in
+{module}`Mathlib.Geometry.Manifold.SmoothEmbedding`; the name is flat here because a
+{name}`Diffeomorph` namespace nested in TauCeti would break dot notation on Mathlib's type. -/
 theorem isSmoothEmbedding_diffeomorph [IsManifold I n M] [IsManifold I n M']
     (e : M ≃ₘ^n⟮I, I⟯ M') : IsSmoothEmbedding I I n e :=
   ⟨e.isImmersion, e.toHomeomorph.isEmbedding⟩
@@ -180,9 +188,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M P N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace P]
   [ChartedSpace H' P] [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω} {f : M → N} {g : P → N}
 
-/-- **Smooth embeddings with the same image differ by a diffeomorphism.** If `f : M → N` and
-`g : P → N` are `C^n` embeddings with the same image, then `g⁻¹ ∘ f` is a `C^n` diffeomorphism from
-`M` to `P`, which may be modelled on a different space. -/
+/-- *Smooth embeddings with the same image differ by a diffeomorphism.* If $`f : M \to N` and
+$`g : P \to N` are $`C^n` embeddings with the same image, then $`g^{-1} \circ f` is a $`C^n`
+diffeomorphism from {lean}`M` to {lean}`P`, which may be modelled on a different space. -/
 theorem _root_.Manifold.IsSmoothEmbedding.exists_diffeomorph_of_range_eq
     (hf : IsSmoothEmbedding I J n f) (hg : IsSmoothEmbedding I' J n g) (h : range f = range g) :
     ∃ e : M ≃ₘ^n⟮I, I'⟯ P, ∀ x, g (e x) = f x := by
@@ -250,17 +258,17 @@ theorem coe_ofContinuousLinearEquiv (e : E ≃L[𝕜] E') :
 
 /-- A diffeomorphism is onto, so as a smooth embedding it has full image.
 
-Not a `simp` lemma: `coe_ofDiffeomorph` already rewrites the left-hand side, so this form is never
-in normal form. -/
+Not a {tactic}`simp` lemma: {name}`coe_ofDiffeomorph` already rewrites the left-hand side, so this
+form is never in normal form. -/
 theorem range_ofDiffeomorph [IsManifold I n M] [IsManifold I n M'] (e : M ≃ₘ^n⟮I, I⟯ M') :
     range (ofDiffeomorph e) = univ := by
   rw [coe_ofDiffeomorph]
   exact (EquivLike.surjective e).range_eq
 
-/-- **Reparametrisation.** A diffeomorphism `e : M' ≃ₘ M` of the source turns a bundled smooth
-embedding `f : M → N` into the bundled smooth embedding `f ∘ e : M' → N`. For a geometric knot
-presentation, an embedding of the circle into the ambient manifold `N`, this is the change of
-parametrisation of the knot, orientation reversal included. -/
+/-- *Reparametrisation.* A diffeomorphism {lean}`(e : M' ≃ₘ^n⟮I, I⟯ M)` of the source turns a
+bundled smooth embedding $`f : M \to N` into the bundled smooth embedding $`f \circ e : M' \to N`.
+For a geometric knot presentation, an embedding of the circle into the ambient manifold {lean}`N`,
+this is the change of parametrisation of the knot, orientation reversal included. -/
 def compDiffeomorph [IsManifold I n M'] (f : SmoothEmbedding I J n M N)
     (e : M' ≃ₘ^n⟮I, I⟯ M) : SmoothEmbedding I J n M' N :=
   SmoothEmbedding.ofIsSmoothEmbedding (f ∘ e)
@@ -301,17 +309,17 @@ theorem compDiffeomorph_compDiffeomorph [IsManifold I n M']
 
 /-- Reparametrisation does not move the image of an embedding.
 
-Not a `simp` lemma: `coe_compDiffeomorph` already rewrites the left-hand side, so this form is never
-in normal form. -/
+Not a {tactic}`simp` lemma: {name}`coe_compDiffeomorph` already rewrites the left-hand side, so this
+form is never in normal form. -/
 theorem range_compDiffeomorph [IsManifold I n M']
     (f : SmoothEmbedding I J n M N) (e : M' ≃ₘ^n⟮I, I⟯ M) :
     range (f.compDiffeomorph e) = range f := by
   rw [coe_compDiffeomorph]
   exact (EquivLike.surjective e).range_comp _
 
-/-- **Ambient transport.** A diffeomorphism `e : N ≃ₘ P` of the target turns a bundled smooth
-embedding `f : M → N` into the bundled smooth embedding `e ∘ f : M → P`. For a geometric knot
-presentation this is the action of the ambient diffeomorphism group on knots. -/
+/-- *Ambient transport.* A diffeomorphism {lean}`(e : N ≃ₘ^n⟮J, J⟯ P)` of the target turns a bundled
+smooth embedding $`f : M \to N` into the bundled smooth embedding $`e \circ f : M \to P`. For a
+geometric knot presentation this is the action of the ambient diffeomorphism group on knots. -/
 def transDiffeomorph [IsManifold J n P] (f : SmoothEmbedding I J n M N)
     (e : N ≃ₘ^n⟮J, J⟯ P) : SmoothEmbedding I J n M P :=
   SmoothEmbedding.ofIsSmoothEmbedding (e ∘ f)
@@ -352,8 +360,8 @@ theorem transDiffeomorph_transDiffeomorph {Q : Type*} [TopologicalSpace Q] [Char
 
 /-- Ambient transport moves the image of an embedding by the ambient diffeomorphism.
 
-Not a `simp` lemma: `coe_transDiffeomorph` already rewrites the left-hand side, so this form is
-never in normal form. -/
+Not a {tactic}`simp` lemma: {name}`coe_transDiffeomorph` already rewrites the left-hand side, so
+this form is never in normal form. -/
 theorem range_transDiffeomorph [IsManifold J n P]
     (f : SmoothEmbedding I J n M N) (e : N ≃ₘ^n⟮J, J⟯ P) :
     range (f.transDiffeomorph e) = e '' range f := by
@@ -370,7 +378,8 @@ theorem transDiffeomorph_compDiffeomorph [IsManifold I n M'] [IsManifold J n P]
     compDiffeomorph_apply, transDiffeomorph_apply]
 
 /-- The self-diffeomorphism group of the target acts on the smooth embeddings into it, by ambient
-transport. This is the action of `Diff(N)` on geometric knot presentations in `N`. -/
+transport. This is the action of $`\operatorname{Diff}(N)` on geometric knot presentations in
+{lean}`N`. -/
 instance instMulActionDiff [IsManifold J n N] :
     MulAction (Diff J N n) (SmoothEmbedding I J n M N) where
   smul e f := f.transDiffeomorph e

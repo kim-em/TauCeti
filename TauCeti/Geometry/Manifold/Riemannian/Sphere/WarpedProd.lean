@@ -12,20 +12,22 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 import TauCeti.Geometry.Manifold.Riemannian.Restriction.Real
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Curvature of warped round spheres over the real line
 
-On any open subset of `ℝ`, the metric `dr² + f(r)² g_(Sⁿ)` has scalar curvature
-`n(n-1)(1-f'²)/f² - 2n f''/f`. The warping function need only be smooth and
+On any open subset of $`\mathbb{R}`, the metric $`dr^2 + f(r)^2 g_{S^n}` has scalar curvature
+$`n(n-1)(1-f'^2)/f^2 - 2n f''/f`. The warping function need only be smooth and
 nowhere zero on that open set. In particular, no standard-cap assumptions enter
-these computations. The sectional curvature is nonnegative when `f f'' ≤ 0` and
-`f'² ≤ 1` at the point, and equals `k` when `f'' = -k f` and `f'² + k f² = 1` there. The
-latter holds for `f(r) = 2 sin (r / 2)` with `k = 1 / 4`, the profile of the round sphere of
-radius `2`.
+these computations. The sectional curvature is nonnegative when $`f f'' \le 0` and
+$`f'^2 \le 1` at the point, and equals $`k` when $`f'' = -k f` and $`f'^2 + k f^2 = 1` there. The
+latter holds for $`f(r) = 2 \sin(r / 2)` with $`k = 1 / 4`, the profile of the round sphere of
+radius $`2`.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press (1983), Chapter 7,
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press (1983), Chapter 7,
   Proposition 42 and Corollary 43.
 -/
 
@@ -37,9 +39,9 @@ open scoped ContDiff InnerProductSpace Manifold
 
 namespace TauCeti
 
-/-- Scalar curvature of `dr² + f(r)² g_(Sⁿ)` on an arbitrary open subset of
-`ℝ` times the unit sphere. Smoothness and nonvanishing are required only on the
-open set; the sign of `f` is irrelevant. -/
+/-- Scalar curvature of $`dr^2 + f(r)^2 g_{S^n}` on an arbitrary open subset of
+$`\mathbb{R}` times the unit sphere. Smoothness and nonvanishing are required only on the
+open set; the sign of {lean}`f` is irrelevant. -/
 theorem scalarCurvature_warpedProdTangentSpace_real_sphere
     (U : Opens ℝ) {f : ℝ → ℝ}
     (hf : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ (fun r : U ↦ f r))
@@ -69,8 +71,8 @@ theorem scalarCurvature_warpedProdTangentSpace_real_sphere
   simp only [finrank_euclideanSpace_fin]
   ring
 
-/-- The metric `dr² + f(r)² g_(Sⁿ)` has nonnegative sectional curvature when
-`f f'' ≤ 0` and `f'² ≤ 1` at the radial coordinate. The warping function need
+/-- The metric $`dr^2 + f(r)^2 g_{S^n}` has nonnegative sectional curvature when
+$`f f'' \le 0` and $`f'^2 \le 1` at the radial coordinate. The warping function need
 only be smooth and nonzero on the open set; its sign is irrelevant. -/
 theorem sectionalCurvature_warpedProdTangentSpace_real_sphere_nonneg
     (U : Opens ℝ) {f : ℝ → ℝ}
@@ -117,10 +119,10 @@ theorem sectionalCurvature_warpedProdTangentSpace_real_sphere_nonneg
     simp only [real_inner_comm b a] at *
     nlinarith
 
-/-- The metric `dr² + f(r)² g_(Sⁿ)` has sectional curvature `k` at a point where
-`f'' = -k f` and `f'² + k f² = 1`. These are the equations satisfied by the profiles
-`sin (√k r) / √k` of round spheres when `k > 0`. The warping function need only be smooth and
-nonzero on the open set; its sign is irrelevant. -/
+/-- The metric $`dr^2 + f(r)^2 g_{S^n}` has sectional curvature {lean}`k` at a point where
+$`f'' = -k f` and $`f'^2 + k f^2 = 1`. These are the equations satisfied by the profiles
+$`\sin(\sqrt{k}(r)) / \sqrt{k}` of round spheres when $`k > 0`. The warping function need only be
+smooth and nonzero on the open set; its sign is irrelevant. -/
 theorem hasSectionalCurvatureAt_warpedProdTangentSpace_real_sphere
     (U : Opens ℝ) {f : ℝ → ℝ}
     (hf : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ (fun r : U ↦ f r))

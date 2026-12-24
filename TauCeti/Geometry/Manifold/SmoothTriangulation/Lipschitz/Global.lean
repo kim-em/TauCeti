@@ -8,34 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Lipschitz.Basic
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Secant
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Secant embeddings from quantitative separation
 
-A map of a complex on a finite vertex type which is `C¹` on every closed simplex and satisfies a
+A map of a complex on a finite vertex type which is $`C^1` on every closed simplex and satisfies a
 quantitative separation bound in barycentric coordinates has closed embedded secant
 interpolants on every sufficiently fine edgewise subdivision. The separation assumption uses the
 original barycentric metric and rules out collisions across subdivided faces.
 
 The global secant-error estimate is provided by
-`TauCeti.eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision` in `Lipschitz.Basic`.
-Mathlib's `AntilipschitzWith.add_sub_lipschitzWith` preserves separation under the resulting
-small error. No immersion or completeness assumption is needed.
+{name}`TauCeti.eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision` in
+{module}`TauCeti.Geometry.Manifold.SmoothTriangulation.Lipschitz.Basic`. Mathlib's
+{name}`AntilipschitzWith.add_sub_lipschitzWith` preserves separation under the resulting small
+error. No immersion or completeness assumption is needed.
 
 ## Main results
 
-* `TauCeti.exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub_of_antilipschitzWith`: the
-  secant maps of an anti-Lipschitz map on fine edgewise subdivisions are anti-Lipschitz, with a
+* {forward}`TauCeti.exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub_of_antilipschitzWith`:
+  the secant maps of an anti-Lipschitz map on fine edgewise subdivisions are anti-Lipschitz, with a
   constant independent of the subdivision.
-* `TauCeti.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision_of_antilipschitzWith`:
+* {forward}`TauCeti.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision_of_antilipschitzWith`:
   these secant maps are closed embeddings.
-* `ContDiffOn.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision`: secant embeddings
-  for `C¹` maps with a quantitative separation bound on the original simplex.
+* {forward}`ContDiffOn.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision`: secant
+  embeddings for $`C^1` maps with a quantitative separation bound on the original simplex.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9.
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public noncomputable section
@@ -49,13 +53,13 @@ namespace TauCeti
 variable {ι E : Type*} [LinearOrder ι] [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι} {f : Realization K → E}
 
-/-- **Secant maps of anti-Lipschitz maps are uniformly anti-Lipschitz.** Let `f` be a map of the
-realization of a complex on a finite vertex type which is `C¹` on every closed simplex and
-anti-Lipschitz in barycentric coordinates. There is a constant `C'` such that for all
-sufficiently large `k`, the secant map `s` of `f` on the `k`-th edgewise subdivision satisfies
-`‖x - y‖ ≤ C' * ‖s x - s y‖` for all points `x` and `y` of the subdivision, where `‖x - y‖` is
-the distance of their images in the barycentric coordinates of `|K|`. The constant does not
-depend on `k`. -/
+/-- *Secant maps of anti-Lipschitz maps are uniformly anti-Lipschitz.* Let {lean}`f` be a map of the
+realization of a complex on a finite vertex type which is $`C^1` on every closed simplex and
+anti-Lipschitz in barycentric coordinates. There is a constant $`C'` such that for all sufficiently
+large $`k`, the secant map $`s` of {lean}`f` on the $`k`-th edgewise subdivision satisfies
+$`\|x - y\| \le C' \cdot \|s(x) - s(y)\|` for all points $`x` and $`y` of the subdivision, where
+$`\|x - y\|` is the distance of their images in the barycentric coordinates of $`|K|`. The constant
+does not depend on $`k`. -/
 theorem exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub_of_antilipschitzWith
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧
@@ -98,10 +102,10 @@ theorem exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub_of_antilipschit
   simpa only [hdist, dist_eq_norm, comp_apply, Homeomorph.symm_apply_apply] using
     (hanti₁.add_sub_lipschitzWith hlip hlt).le_mul_dist (Ψ x) (Ψ y)
 
-/-- **Secant maps of anti-Lipschitz maps are closed embeddings.** Let `f` be a map of the
-realization of a complex on a finite vertex type which is `C¹` on every closed simplex and
-anti-Lipschitz in barycentric coordinates. For all sufficiently large `k`, the secant map of `f`
-on the `k`-th edgewise subdivision is a closed embedding. -/
+/-- *Secant maps of anti-Lipschitz maps are closed embeddings.* Let {lean}`f` be a map of the
+realization of a complex on a finite vertex type which is $`C^1` on every closed simplex and
+anti-Lipschitz in barycentric coordinates. For all sufficiently large $`k`, the secant map of
+{lean}`f` on the $`k`-th edgewise subdivision is a closed embedding. -/
 theorem eventually_isClosedEmbedding_secantMap_edgewiseSubdivision_of_antilipschitzWith
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧
@@ -130,7 +134,7 @@ namespace ContDiffOn
 variable {ι E : Type*} [LinearOrder ι] [Fintype ι]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- An anti-Lipschitz `C¹` map on a closed simplex has closed embedded secant interpolants
+/-- An anti-Lipschitz $`C^1` map on a closed simplex has closed embedded secant interpolants
 on every sufficiently fine edgewise subdivision. The separation assumption is on the
 whole original simplex, and the conclusion rules out collisions across subdivided faces. -/
 theorem eventually_isClosedEmbedding_secantMap_edgewiseSubdivision

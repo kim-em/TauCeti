@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Normed.Operator.PositiveDeterminant
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # Linear isotopies fixing the origin
 
@@ -19,10 +21,10 @@ smoothly isotopic, even when their source and target are different normed spaces
 This is the linear step in the disc theorem, before transporting and extending the isotopy in
 an ambient manifold.
 
-The smooth family comes from `ContinuousLinearMap.exists_contDiff_det_pos`, which uses
+The smooth family comes from {name}`ContinuousLinearMap.exists_contDiff_det_pos`, which uses
 transvection generation and a positive diagonal factor.
 
-Reference: M. Hirsch, *Differential Topology*, Chapter 4, §6, Theorem 6.6.
+Reference: M. Hirsch, _Differential Topology_, Chapter 4, §6, Theorem 6.6.
 -/
 
 public section

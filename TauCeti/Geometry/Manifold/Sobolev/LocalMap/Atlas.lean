@@ -16,57 +16,65 @@ import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.Sobolev.ChartTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart calculus for local Sobolev maps of order at most one
 
-Let `X` be a Riemann surface and `M` a smooth manifold without boundary modelled on a real Banach
-space. The local Sobolev class `TauCeti.MemWkpLocMapOn I p k u s` tests the coordinate expressions
-of `u : X → M` in all charts of the maximal atlases. For `k ≤ 1` and open `s` we show that it
-suffices to test the charts of any subfamilies of the maximal atlases covering `s` and `u '' s`,
-and that composition with `C^ℓ` maps, `ℓ ≥ k`, preserves the class. Composition is treated for
-the classes `TauCeti.MemWkpLocMapOnGroupoid` of any structure groupoid, so it also applies up to
-the boundary of a bordered surface.
+Let $`X` be a Riemann surface and $`M` a smooth manifold without boundary modelled on a real Banach
+space. The local Sobolev class {name}`TauCeti.MemWkpLocMapOn` applied to $`I`, $`p`, $`k`, $`u`,
+$`s` tests the coordinate expressions of $`u : X \to M` in all charts of the maximal atlases. For
+$`k \le 1` and open $`s` we show that it suffices to test the charts of any subfamilies of the
+maximal atlases covering $`s` and $`u '' s`, and that composition with $`C^{\mathcal{l}}` maps,
+$`\mathcal{l} \ge k`, preserves the class. Composition is treated for the classes
+{name}`TauCeti.MemWkpLocMapOnGroupoid` of any structure groupoid, so it also applies up to the
+boundary of a bordered surface.
 
-Changing the holomorphic chart is the change of variables `MemWkpLoc.comp_contDiffOn_diffeo`
-along the transition map, which is real `C¹` with invertible derivative. Changing the chart of
-`M`, or composing with a `C^ℓ` map, is the chain rule `MemWkpLoc.contDiffOn_comp` for continuous
-`W^{1,p}_loc` maps. The two steps are glued with the locality of the planar classes,
-`memWkpLoc_iff_locally`. At order zero the class consists of the continuous maps
-(`TauCeti.memWkpLocMapOnGroupoid_zero_iff`).
+Changing the holomorphic chart is the change of variables
+{name (full := TauCeti.MemWkpLoc.comp_contDiffOn_diffeo)}`MemWkpLoc.comp_contDiffOn_diffeo` along
+the transition map, which is real $`C^1` with invertible derivative. Changing the chart of $`M`, or
+composing with a $`C^{\mathcal{l}}` map, is the chain rule
+{name (full := TauCeti.MemWkpLoc.contDiffOn_comp)}`MemWkpLoc.contDiffOn_comp` for continuous
+$`W^{1,p}_{\mathrm{loc}}` maps. The two steps are glued with the locality of the planar classes,
+{name (full := TauCeti.memWkpLoc_iff_locally)}`memWkpLoc_iff_locally`. At order zero the class
+consists of the continuous maps ({name}`TauCeti.memWkpLocMapOnGroupoid_zero_iff`).
 
 ## Main declarations
 
-* `TauCeti.memWkpLoc_extend_comp`: changing the target chart through a `C¹` map preserves the
-  planar class of order one on any set.
-* `TauCeti.memWkpLocMapOn_iff_of_subset_maximalAtlas`: **chart independence**, testing families of
-  charts covering `s` and `u '' s`; `TauCeti.memWkpLocMapOn_iff_atlas` and
-  `TauCeti.memWkpLocMapOn_iff_chartAt` for the atlases and the preferred charts, and the versions
-  for `TauCeti.MemWkpLocMap`.
-* `TauCeti.MemWkpLocMapOnGroupoid.contMDiffOn_comp`, `ContMDiff.comp_memWkpLocMapGroupoid`:
-  composition with `C^ℓ` maps into any manifold modelled on a real Banach space, for the classes
-  of any structure groupoid, in particular also up to the boundary of a bordered surface.
-* `Diffeomorph.memWkpLocMapOnGroupoid_diffeomorph_comp_iff`,
-  `Diffeomorph.memWkpLocMapGroupoid_diffeomorph_comp_iff`: invariance under diffeomorphisms of the
-  target.
-* `TauCeti.memWkpLoc_mulLeft_two_chart_iff`: on `X = ℂ` the charts `z` and `2 z` give the same
-  coordinate tests at every order, with first derivatives scaled by `2`
-  (`TauCeti.HasWeakFDerivOn.comp_two_mul`); `TauCeti.conj_chart_notMem_maximalAtlas`: the
-  conjugation chart is not a holomorphic chart.
+* {forward}`TauCeti.memWkpLoc_extend_comp`: changing the target chart through a $`C^1` map preserves
+  the planar class of order one on any set.
+* {forward}`TauCeti.memWkpLocMapOn_iff_of_subset_maximalAtlas`: *chart independence*, testing
+  families of charts covering $`s` and $`u '' s`; {forward}`TauCeti.memWkpLocMapOn_iff_atlas` and
+  {forward}`TauCeti.memWkpLocMapOn_iff_chartAt` for the atlases and the preferred charts, and the
+  versions for {name}`TauCeti.MemWkpLocMap`.
+* {forward}`TauCeti.MemWkpLocMapOnGroupoid.contMDiffOn_comp`,
+  {forward}`ContMDiff.comp_memWkpLocMapGroupoid`: composition with $`C^{\mathcal{l}}` maps into any
+  manifold modelled on a real Banach space, for the classes of any structure groupoid, in particular
+  also up to the boundary of a bordered surface.
+* {forward}`Diffeomorph.memWkpLocMapOnGroupoid_diffeomorph_comp_iff`,
+  {forward}`Diffeomorph.memWkpLocMapGroupoid_diffeomorph_comp_iff`: invariance under diffeomorphisms
+  of the target.
+* {forward}`TauCeti.memWkpLoc_mulLeft_two_chart_iff`: on $`X = \mathbb{C}` the charts $`z` and
+  $`2 z` give the same coordinate tests at every order, with first derivatives scaled by $`2`
+  ({name}`TauCeti.HasWeakFDerivOn.comp_two_mul`); {forward}`TauCeti.conj_chart_notMem_maximalAtlas`:
+  the conjugation chart is not a holomorphic chart.
 
 ## Implementation notes
 
-The target `M` is assumed boundaryless: for a model with corners the transition maps of `M` are
-`C¹` only within the range of the model, while the chain rule for `MemWkpLoc` composes with maps
-that are `C¹` on an open set. The target `N` of a composition may have corners. The gluing proofs
-are stated for the charts of any structure groupoid and take the planar change of variables and
-chain rule of the given order as hypotheses, so that
-`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas.Higher` reuses them at every order for
-`2 < p < ∞`, and `TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas` up to the boundary.
+The target $`M` is assumed boundaryless: for a model with corners the transition maps of $`M` are
+$`C^1` only within the range of the model, while the chain rule for {name}`TauCeti.MemWkpLoc`
+composes with maps that are $`C^1` on an open set. The target $`N` of a composition may have
+corners. The gluing proofs are stated for the charts of any structure groupoid and take the planar
+change of variables and chain rule of the given order as hypotheses, so that
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas.Higher` reuses them at every
+order for $`2 < p < \infty`, and
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas` up to the boundary.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -90,8 +98,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
 
 /-! ### Gluing coordinate expressions along changes of chart -/
 
-/-- **Change of holomorphic chart.** Precomposition with the transition map `φ ∘ φ'⁻¹` between
-two holomorphic charts preserves the local classes of order at most one. -/
+/-- *Change of holomorphic chart.* Precomposition with the transition map
+$`\varphi \circ \varphi'^{-1}` between two holomorphic charts preserves the local classes of order
+at most one. -/
 private theorem memWkpLoc_comp_chart_transition {φ φ' : OpenPartialHomeomorph X ℂ}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hφ' : φ' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℂ → E} {U W : Set ℂ} (hk : k ≤ 1)
@@ -102,11 +111,12 @@ private theorem memWkpLoc_comp_chart_transition {φ φ' : OpenPartialHomeomorph 
     (IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero 1 one_ne_zero hφ)).mono
       fun _ hz ↦ ⟨hW hz, hmaps hz⟩
 
-/-- **Change of target chart through a `C^k` map.** Let `ψ ∘ v` be such that its composition with
-every `C^k` map on an open set containing `(ψ ∘ v) '' W` is in `W^{k,p}_loc(W)`, with `v` mapping
-`W` into the source of `ψ`. If `f` is `C^k` on an open set containing `v '' W`, then
-`ψ' ∘ f ∘ v` is in `W^{k,p}_loc(W)` for every chart `ψ'` of the target whose source contains
-`f '' (v '' W)`. -/
+/-- *Change of target chart through a $`C^k` map.* Let $`\psi \circ v` be such that its composition
+with every $`C^k` map on an open set containing $`(\psi \circ v) '' W` is in
+$`W^{k,p}_{\mathrm{loc}}(W)`, with {lean}`v` mapping {lean}`W` into the source of {lean}`ψ`. If
+{lean}`f` is $`C^k` on an open set containing $`v '' W`, then $`\psi' \circ f \circ v` is in
+$`W^{k,p}_{\mathrm{loc}}(W)` for every chart {lean}`ψ'` of the target whose source contains
+$`f '' (v '' W)`. -/
 private theorem memWkpLoc_extend_comp_of_planar [I.Boundaryless]
     {ψ : OpenPartialHomeomorph M H} (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M)
     {ψ' : OpenPartialHomeomorph N H'} (hψ' : ψ' ∈ IsManifold.maximalAtlas I' ∞ N)
@@ -134,10 +144,11 @@ private theorem memWkpLoc_extend_comp_of_planar [I.Boundaryless]
   refine (hchain hO (contMDiffOn_iff_contDiffOn.1 hh) hmaps').congr fun w hw ↦ ?_
   simp [ψ.left_inv (hmaps hw).1]
 
-/-- **Change of target chart through a `C¹` map.** If `ψ ∘ v` is a continuous `W^{1,p}_loc` map on
-a set `W` with `v` mapping `W` into the source of `ψ`, and `f` is `C¹` on an open set
-containing `v '' W`, then `ψ' ∘ f ∘ v` is in `W^{1,p}_loc(W)` for every chart `ψ'` of the target
-whose source contains `f '' (v '' W)`. -/
+/-- *Change of target chart through a $`C^1` map.* If $`\psi \circ v` is a continuous
+$`W^{1,p}_{\mathrm{loc}}` map on a set {lean}`W` with {lean}`v` mapping {lean}`W` into the source of
+{lean}`ψ`, and {lean}`f` is $`C^1` on an open set containing $`v '' W`, then
+$`\psi' \circ f \circ v` is in $`W^{1,p}_{\mathrm{loc}}(W)` for every chart {lean}`ψ'` of the target
+whose source contains $`f '' (v '' W)`. -/
 theorem memWkpLoc_extend_comp [I.Boundaryless] [CompleteSpace F']
     {ψ : OpenPartialHomeomorph M H} (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M)
     {ψ' : OpenPartialHomeomorph N H'} (hψ' : ψ' ∈ IsManifold.maximalAtlas I' ∞ N)
@@ -154,13 +165,16 @@ section Groupoid
 variable {H₀ : Type*} [TopologicalSpace H₀] {Y : Type*} [TopologicalSpace Y] [ChartedSpace H₀ Y]
   {G : StructureGroupoid H₀} {J : ModelWithCorners ℝ ℂ H₀} {v : Y → M} {S : Set Y}
 
-/-- **Chart independence from the planar calculus.** Let `k ≥ 1` be an order for which the planar
-classes `MemWkpLoc p _ k` of maps into `F` are preserved by precomposition with transition maps of
-charts of the structure groupoid `G`, read in `ℂ` through `J`, and by composing continuous maps on
-coordinate domains with `C^k` maps on open sets. The coordinate domains are the parts
-`(φ.extend J).target ∩ (φ.extend J).symm ⁻¹' T` of extended chart targets over open sets `T`.
-Then for open `S` it suffices to test the coordinate expressions in the charts of a family `A` of
-charts of `G` covering `S` and a family `B` of smooth charts of `M` covering `v '' S`. -/
+/-- *Chart independence from the planar calculus.* Let $`k \ge 1` be an order for which the planar
+classes {lean}`fun U : Set ℂ => MemWkpLoc p U k (F := F)` of maps into {lean}`F` are preserved by
+precomposition with transition maps of charts of the structure groupoid {lean}`G`, read in
+$`\mathbb{C}` through {lean}`J`, and by composing continuous maps on coordinate domains with $`C^k`
+maps on open sets. The coordinate
+domains are the parts
+{lean}`fun (φ : OpenPartialHomeomorph Y H₀) (T : Set Y) => (φ.extend J).target ∩ (φ.extend J).symm ⁻¹' T`
+of extended chart targets over open sets $`T`. Then for open {lean}`S` it suffices to test the
+coordinate expressions in the charts of a family {lean}`A` of charts of {lean}`G` covering {lean}`S`
+and a family {lean}`B` of smooth charts of {lean}`M` covering $`v '' S`. -/
 private theorem memWkpLocMapOnGroupoid_iff_of_subset_maximalAtlas_of_planar [I.Boundaryless]
     [CompleteSpace F]
     (htrans : 1 ≤ k → ∀ {φ φ' : OpenPartialHomeomorph Y H₀},
@@ -221,12 +235,14 @@ private theorem memWkpLocMapOnGroupoid_iff_of_subset_maximalAtlas_of_planar [I.B
       ((hc.extend_comp_extend_symm φ' ψ).mono fun w hw ↦ ⟨hw.1, hw.2.1.1, hw.2.2⟩) hO'' hg hm)
     fun w hw ↦ ⟨hw.2.2, mem_univ _, hw.2.1.2⟩).mono fun w hw ↦ ⟨hw.1.1, hw.1.2, hw.2.2⟩
 
-/-- **Composition with `C^ℓ` maps from the planar calculus.** Let `k ≥ 1` be an order for which
-the planar class `MemWkpLoc p _ k` is preserved by composing continuous maps into `F` on the
-coordinate domains `(φ.extend J).target ∩ (φ.extend J).symm ⁻¹' T` of charts `φ` of `G` over open
-sets `T` with `C^k` maps into `F'` on open sets. If `v` is a local Sobolev map of order `k` on an
-open set `S`, mapping `S` into an open set `t` on which `f : M → N` is `C^ℓ` with `k ≤ ℓ`, then
-`f ∘ v` is a local Sobolev map of order `k` on `S`. -/
+/-- *Composition with $`C^{\mathcal{l}}` maps from the planar calculus.* Let $`k \ge 1` be an order
+for which the planar class {lean}`fun U : Set ℂ => MemWkpLoc p U k (F := F)` is preserved by
+composing continuous maps into {lean}`F` on the coordinate domains
+{lean}`fun (φ : OpenPartialHomeomorph Y H₀) (T : Set Y) => (φ.extend J).target ∩ (φ.extend J).symm ⁻¹' T`
+of charts $`\varphi` of {lean}`G` over open sets $`T` with $`C^k` maps into {lean}`F'` on open sets.
+If {lean}`v` is a local Sobolev map of order {lean}`k` on an open set {lean}`S`, mapping {lean}`S`
+into an open set {lean}`t` on which $`f : M \to N` is $`C^{\mathcal{l}}` with $`k \le \mathcal{l}`,
+then $`f \circ v` is a local Sobolev map of order {lean}`k` on {lean}`S`. -/
 private theorem MemWkpLocMapOnGroupoid.contMDiffOn_comp_of_planar [IsManifold I ∞ M]
     [I.Boundaryless] [CompleteSpace F']
     (hchain : 1 ≤ k → ∀ {φ : OpenPartialHomeomorph Y H₀} {T : Set Y} {w : ℂ → F} {g : F → F'}
@@ -259,12 +275,13 @@ private theorem MemWkpLocMapOnGroupoid.contMDiffOn_comp_of_planar [IsManifold I 
 
 end Groupoid
 
-/-- **Chart independence from the planar calculus**, for holomorphic charts. Let `k ≥ 1` be an
-order for which the planar classes `MemWkpLoc p _ k` of maps into `F` are preserved by
-precomposition with transition maps of holomorphic charts and by composing continuous maps on open
-sets with `C^k` maps on open sets. Then for open `s` it suffices to test the coordinate
-expressions in the charts of a family `A` of holomorphic charts covering `s` and a family `B` of
-smooth charts of `M` covering `u '' s`. -/
+/-- *Chart independence from the planar calculus*, for holomorphic charts. Let $`k \ge 1` be an
+order for which the planar classes {lean}`fun U : Set ℂ => MemWkpLoc p U k (F := F)` of maps into
+{lean}`F` are preserved by precomposition with transition maps of holomorphic charts and by
+composing continuous maps on open sets with $`C^k` maps on open sets. Then for open {lean}`s` it
+suffices to test the coordinate expressions in the charts of a family {lean}`A` of holomorphic
+charts covering {lean}`s` and a family {lean}`B` of smooth charts of {lean}`M` covering
+$`u '' s`. -/
 private theorem memWkpLocMapOn_iff_of_subset_maximalAtlas_of_planar [I.Boundaryless]
     [CompleteSpace F]
     (htrans : 1 ≤ k → ∀ {φ φ' : OpenPartialHomeomorph X ℂ},
@@ -299,9 +316,9 @@ section ChartIndependence
 
 variable [I.Boundaryless] [CompleteSpace F]
 
-/-- **Chart independence of the local Sobolev class.** For `k ≤ 1` and open `s`, it suffices to
-test the coordinate expressions in the charts of a family `A` of holomorphic charts covering `s`
-and a family `B` of smooth charts of `M` covering `u '' s`. -/
+/-- *Chart independence of the local Sobolev class.* For $`k \le 1` and open {lean}`s`, it suffices
+to test the coordinate expressions in the charts of a family {lean}`A` of holomorphic charts
+covering {lean}`s` and a family {lean}`B` of smooth charts of {lean}`M` covering $`u '' s`. -/
 theorem memWkpLocMapOn_iff_of_subset_maximalAtlas (hk : k ≤ 1) (hs : IsOpen s)
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     (hAs : ∀ x ∈ s, ∃ φ ∈ A, x ∈ φ.source)
@@ -316,9 +333,9 @@ theorem memWkpLocMapOn_iff_of_subset_maximalAtlas (hk : k ≤ 1) (hs : IsOpen s)
       exact hv.contDiffOn_comp hvc hO hg hmaps)
     hs hA hAs hB hBs
 
-/-- **Chart independence on the whole surface.** For `k ≤ 1`, it suffices to test the coordinate
-expressions in the charts of a family `A` of holomorphic charts covering `X` and a family `B` of
-smooth charts covering the image of `u`. -/
+/-- *Chart independence on the whole surface.* For $`k \le 1`, it suffices to test the coordinate
+expressions in the charts of a family {lean}`A` of holomorphic charts covering {lean}`X` and a
+family {lean}`B` of smooth charts covering the image of {lean}`u`. -/
 theorem memWkpLocMap_iff_of_subset_maximalAtlas (hk : k ≤ 1)
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     (hAs : ∀ x, ∃ φ ∈ A, x ∈ φ.source)
@@ -332,8 +349,8 @@ theorem memWkpLocMap_iff_of_subset_maximalAtlas (hk : k ≤ 1)
     (fun x _ ↦ hAs x) hB (fun x _ ↦ hBs x)]
   simp only [continuousOn_univ, univ_inter]
 
-/-- Chart independence: for `k ≤ 1` and open `s`, it suffices to test the charts of the atlases
-of `X` and `M`. -/
+/-- Chart independence: for $`k \le 1` and open {lean}`s`, it suffices to test the charts of the
+atlases of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapOn_iff_atlas [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] (hk : k ≤ 1)
     (hs : IsOpen s) :
     MemWkpLocMapOn I p k u s ↔ ContinuousOn u s ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
@@ -342,8 +359,8 @@ theorem memWkpLocMapOn_iff_atlas [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M]
     (fun x _ ↦ ⟨_, chart_mem_atlas ℂ x, mem_chart_source ℂ x⟩) IsManifold.subset_maximalAtlas
     fun x _ ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence: for `k ≤ 1`, it suffices to test the charts of the atlases of `X` and
-`M`. -/
+/-- Chart independence: for $`k \le 1`, it suffices to test the charts of the atlases of {lean}`X`
+and {lean}`M`. -/
 theorem memWkpLocMap_iff_atlas [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] (hk : k ≤ 1) :
     MemWkpLocMap I p k u ↔ Continuous u ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
       MemWkpLoc p (φ.target ∩ φ.symm ⁻¹' (u ⁻¹' ψ.source)) k (ψ.extend I ∘ u ∘ φ.symm) :=
@@ -351,8 +368,8 @@ theorem memWkpLocMap_iff_atlas [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] (
     (fun x ↦ ⟨_, chart_mem_atlas ℂ x, mem_chart_source ℂ x⟩) IsManifold.subset_maximalAtlas
     fun x ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence: for `k ≤ 1` and open `s`, it suffices to test the preferred charts of `X`
-and `M`. -/
+/-- Chart independence: for $`k \le 1` and open {lean}`s`, it suffices to test the preferred charts
+of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapOn_iff_chartAt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] (hk : k ≤ 1)
     (hs : IsOpen s) :
     MemWkpLocMapOn I p k u s ↔ ContinuousOn u s ∧ ∀ x : X, ∀ y : M,
@@ -365,7 +382,8 @@ theorem memWkpLocMapOn_iff_chartAt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ 
     fun x _ ↦ ⟨_, mem_range_self (u x), mem_chart_source H (u x)⟩]
   simp only [forall_mem_range, extChartAt]
 
-/-- Chart independence: for `k ≤ 1`, it suffices to test the preferred charts of `X` and `M`. -/
+/-- Chart independence: for $`k \le 1`, it suffices to test the preferred charts of {lean}`X` and
+{lean}`M`. -/
 theorem memWkpLocMap_iff_chartAt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M] (hk : k ≤ 1) :
     MemWkpLocMap I p k u ↔ Continuous u ∧ ∀ x : X, ∀ y : M,
       MemWkpLoc p ((chartAt ℂ x).target ∩ (chartAt ℂ x).symm ⁻¹' (u ⁻¹' (chartAt H y).source))
@@ -385,10 +403,11 @@ variable {H₀ : Type*} [TopologicalSpace H₀] {Y : Type*} [TopologicalSpace Y]
   {G : StructureGroupoid H₀} {J : ModelWithCorners ℝ ℂ H₀} {v : Y → M} {S : Set Y}
   [IsManifold I ∞ M] [I.Boundaryless] [CompleteSpace F']
 
-/-- **Composition with `C^ℓ` maps.** If `v` is a local Sobolev map of order `k ≤ 1` on an open set
-`S`, for the charts of any structure groupoid, mapping `S` into an open set `t` on which
-`f : M → N` is `C^ℓ` with `k ≤ ℓ`, then `f ∘ v` is a local Sobolev map of order `k` on `S`. The
-manifold `N` may have corners. -/
+/-- *Composition with $`C^{\mathcal{l}}` maps.* If {lean}`v` is a local Sobolev map of order
+$`k \le 1` on an open set {lean}`S`, for the charts of any structure groupoid, mapping {lean}`S`
+into an open set {lean}`t` on which $`f : M \to N` is $`C^{\mathcal{l}}` with $`k \le \mathcal{l}`,
+then $`f \circ v` is a local Sobolev map of order {lean}`k` on {lean}`S`. The manifold {lean}`N` may
+have corners. -/
 theorem MemWkpLocMapOnGroupoid.contMDiffOn_comp {n : ℕ∞ω} {f : M → N} {t : Set M}
     (hv : MemWkpLocMapOnGroupoid G J I p k v S) (hk : k ≤ 1) (hf : ContMDiffOn I I' n f t)
     (hkn : (k : ℕ∞ω) ≤ n) (hS : IsOpen S) (ht : IsOpen t) (hSt : MapsTo v S t) :
@@ -398,9 +417,9 @@ theorem MemWkpLocMapOnGroupoid.contMDiffOn_comp {n : ℕ∞ω} {f : M → N} {t 
       exact hw.contDiffOn_comp hwc hO hg hmaps)
     hf hkn hS ht hSt
 
-/-- **Composition with `C^ℓ` maps.** If `v` is a local Sobolev map of order `k ≤ 1`, for the
-charts of any structure groupoid, and `f : M → N` is `C^ℓ` with `k ≤ ℓ`, then `f ∘ v` is a local
-Sobolev map of order `k`. -/
+/-- *Composition with $`C^{\mathcal{l}}` maps.* If {lean}`v` is a local Sobolev map of order
+$`k \le 1`, for the charts of any structure groupoid, and $`f : M \to N` is $`C^{\mathcal{l}}` with
+$`k \le \mathcal{l}`, then $`f \circ v` is a local Sobolev map of order {lean}`k`. -/
 theorem _root_.ContMDiff.comp_memWkpLocMapGroupoid {n : ℕ∞ω} {f : M → N}
     (hf : ContMDiff I I' n f) (hv : MemWkpLocMapGroupoid G J I p k v) (hk : k ≤ 1)
     (hkn : (k : ℕ∞ω) ≤ n) : MemWkpLocMapGroupoid G J I' p k (f ∘ v) :=
@@ -409,8 +428,9 @@ theorem _root_.ContMDiff.comp_memWkpLocMapGroupoid {n : ℕ∞ω} {f : M → N}
 
 variable [IsManifold I' ∞ N] [I'.Boundaryless] [CompleteSpace F]
 
-/-- Composition with a `C^ℓ` diffeomorphism, `ℓ ≥ k`, preserves and reflects the local Sobolev
-classes of order `k ≤ 1` on open sets, for the charts of any structure groupoid. -/
+/-- Composition with a $`C^{\mathcal{l}}` diffeomorphism, $`\mathcal{l} \ge k`, preserves and
+reflects the local Sobolev classes of order $`k \le 1` on open sets, for the charts of any structure
+groupoid. -/
 theorem _root_.Diffeomorph.memWkpLocMapOnGroupoid_diffeomorph_comp_iff {n : ℕ∞ω}
     (e : M ≃ₘ^n⟮I, I'⟯ N) (hk : k ≤ 1) (hkn : (k : ℕ∞ω) ≤ n) (hS : IsOpen S) :
     MemWkpLocMapOnGroupoid G J I' p k (e ∘ v) S ↔ MemWkpLocMapOnGroupoid G J I p k v S := by
@@ -419,8 +439,8 @@ theorem _root_.Diffeomorph.memWkpLocMapOnGroupoid_diffeomorph_comp_iff {n : ℕ�
   have := h.contMDiffOn_comp hk e.symm.contMDiff.contMDiffOn hkn hS isOpen_univ (mapsTo_univ _ _)
   simpa [Function.comp_def] using this
 
-/-- Composition with a `C^ℓ` diffeomorphism, `ℓ ≥ k`, preserves and reflects the local Sobolev
-classes of order `k ≤ 1`, for the charts of any structure groupoid. -/
+/-- Composition with a $`C^{\mathcal{l}}` diffeomorphism, $`\mathcal{l} \ge k`, preserves and
+reflects the local Sobolev classes of order $`k \le 1`, for the charts of any structure groupoid. -/
 theorem _root_.Diffeomorph.memWkpLocMapGroupoid_diffeomorph_comp_iff {n : ℕ∞ω}
     (e : M ≃ₘ^n⟮I, I'⟯ N) (hk : k ≤ 1) (hkn : (k : ℕ∞ω) ≤ n) :
     MemWkpLocMapGroupoid G J I' p k (e ∘ v) ↔ MemWkpLocMapGroupoid G J I p k v := by
@@ -433,7 +453,7 @@ end Composition
 
 section Checks
 
-/-- The chart `z ↦ 2 z` of `ℂ` is a holomorphic chart. -/
+/-- The chart $`z \mapsto 2 z` of $`\mathbb{C}` is a holomorphic chart. -/
 theorem mulLeft_two_chart_mem_maximalAtlas :
     (Homeomorph.mulLeft₀ (2 : ℂ) two_ne_zero).toOpenPartialHomeomorph ∈
       IsManifold.maximalAtlas 𝓘(ℂ) 1 ℂ := by
@@ -442,9 +462,11 @@ theorem mulLeft_two_chart_mem_maximalAtlas :
     exact (contDiff_const.mul contDiff_id).contDiffOn
 
 omit [ChartedSpace H M] in
-/-- **The charts `z` and `2 z` give the same coordinate tests.** For `v : ℂ → M`, every order `k`
-and every chart `ψ` of `M`, the coordinate expression of `v` on `S` in the chart `z ↦ 2 z` is in the
-planar class `MemWkpLoc p _ k` exactly when the coordinate expression in the identity chart is. -/
+/-- *The charts $`z` and $`2 z` give the same coordinate tests.* For $`v : \mathbb{C} \to M`, every
+order {lean}`k` and every chart {lean}`ψ` of {lean}`M`, the coordinate expression of {lean}`v` on
+{lean}`S` in the chart $`z \mapsto 2 z` is in the planar class
+{lean}`fun U : Set ℂ => MemWkpLoc p U k (F := F)` exactly when the coordinate expression in the
+identity chart is. -/
 theorem memWkpLoc_mulLeft_two_chart_iff {v : ℂ → M} {S : Set ℂ} (ψ : OpenPartialHomeomorph M H) :
     MemWkpLoc p ((Homeomorph.mulLeft₀ (2 : ℂ) two_ne_zero).toOpenPartialHomeomorph.target ∩
         (Homeomorph.mulLeft₀ (2 : ℂ) two_ne_zero).toOpenPartialHomeomorph.symm ⁻¹'
@@ -466,8 +488,8 @@ theorem memWkpLoc_mulLeft_two_chart_iff {v : ℂ → M} {S : Set ℂ} (ψ : Open
     simpa [Function.comp_def, hAs] using
       h.comp_continuousLinearEquiv_add A.symm 0 fun z hz ↦ by simpa [hAs] using hz
 
-/-- The conjugation chart `z ↦ conj z` of `ℂ` is not a holomorphic chart, so it is never tested
-in the definition of the local Sobolev class. -/
+/-- The conjugation chart {lean}`fun z : ℂ => conj z` of $`\mathbb{C}` is not a holomorphic chart,
+so it is never tested in the definition of the local Sobolev class. -/
 theorem conj_chart_notMem_maximalAtlas :
     Complex.conjCLE.toHomeomorph.toOpenPartialHomeomorph ∉ IsManifold.maximalAtlas 𝓘(ℂ) 1 ℂ := by
   intro h

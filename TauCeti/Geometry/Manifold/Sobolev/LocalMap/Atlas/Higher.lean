@@ -11,49 +11,58 @@ import all TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Higher
 import TauCeti.Analysis.Sobolev.Local.ChangeOfVariables.Higher
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart calculus for local Sobolev maps of every order
 
-Let `X` be a Riemann surface and `M` a smooth manifold without boundary modelled on a
-finite-dimensional real normed space, and let `2 < p < ∞`. For every order `k` and open `s`, the
-local Sobolev class `TauCeti.MemWkpLocMapOn I p k u s` may be tested in the charts of any
-subfamilies of the maximal atlases covering `s` and `u '' s`, and composition with `C^ℓ` maps,
-`ℓ ≥ k`, preserves it. The file `TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas` proves the same
-for `k ≤ 1` and every exponent.
+Let $`X` be a Riemann surface and $`M` a smooth manifold without boundary modelled on a
+finite-dimensional real normed space, and let $`2 < p < \infty`. For every order $`k` and open $`s`,
+the local Sobolev class {name}`TauCeti.MemWkpLocMapOn` $`I` $`p` $`k` $`u` $`s` may be tested in the
+charts of any subfamilies of the maximal atlases covering $`s` and $`u '' s`, and composition with
+$`C^{\mathcal{l}}` maps, $`\mathcal{l} \ge k`, preserves it. The file
+{module}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas` proves the same for $`k \le 1` and every
+exponent.
 
-Changing the holomorphic chart is the change of variables `MemWkpLoc.comp_contDiffOn` of every
-order along the transition map, which is real `C^k` with invertible derivative. Changing the chart
-of `M`, or composing with a `C^ℓ` map, is the chain rule `MemWkpLoc.contDiffOn_comp_succ` for
-continuous `W^{k,p}_loc` maps, which needs `p > 2`; continuity is part of the class. The two steps
-are glued with the locality of the planar classes, `memWkpLoc_iff_locally`, by the proofs of the
-order-one file, which take the planar change of variables and chain rule as hypotheses.
+Changing the holomorphic chart is the change of variables
+{name (full := TauCeti.MemWkpLoc.comp_contDiffOn)}`MemWkpLoc.comp_contDiffOn` of every order along
+the transition map, which is real $`C^k` with invertible derivative. Changing the chart of $`M`, or
+composing with a $`C^{\mathcal{l}}` map, is the chain rule
+{name (full := TauCeti.MemWkpLoc.contDiffOn_comp_succ)}`MemWkpLoc.contDiffOn_comp_succ` for
+continuous $`W^{k,p}_{\mathrm{loc}}` maps, which needs $`p > 2`; continuity is part of the class.
+The two steps are glued with the locality of the planar classes,
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Locality")}`TauCeti.memWkpLoc_iff_locally`, by the
+proofs of the order-one file, which take the planar change of variables and chain rule as
+hypotheses.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.comp_chart_transition`: for `1 ≤ p ≤ ∞` and every order, precomposition with
-  the transition map between two holomorphic charts preserves the planar classes of maps into a
-  finite-dimensional space.
-* `TauCeti.memWkpLocMapOn_iff_of_subset_maximalAtlas_of_two_lt`: **chart independence** at every
-  order, testing families of charts covering `s` and `u '' s`;
-  `TauCeti.memWkpLocMapOn_iff_atlas_of_two_lt` and `TauCeti.memWkpLocMapOn_iff_chartAt_of_two_lt`
-  for the atlases and the preferred charts, and the versions for `TauCeti.MemWkpLocMap`.
-* `TauCeti.MemWkpLocMapOn.contMDiffOn_comp_of_two_lt`, `ContMDiff.comp_memWkpLocMap_of_two_lt`:
-  composition with `C^ℓ` maps, `ℓ ≥ k`, into any manifold modelled on a finite-dimensional real
-  normed space.
-* `Diffeomorph.memWkpLocMapOn_diffeomorph_comp_iff_of_two_lt`,
-  `Diffeomorph.memWkpLocMap_diffeomorph_comp_iff_of_two_lt`: invariance under `C^ℓ`
-  diffeomorphisms of the target, `ℓ ≥ k`.
+* {forward}`TauCeti.MemWkpLoc.comp_chart_transition`: for $`1 \le p \le \infty` and every order,
+  precomposition with the transition map between two holomorphic charts preserves the planar classes
+  of maps into a finite-dimensional space.
+* {forward}`TauCeti.memWkpLocMapOn_iff_of_subset_maximalAtlas_of_two_lt`: *chart independence* at
+  every order, testing families of charts covering $`s` and $`u '' s`;
+  {forward}`TauCeti.memWkpLocMapOn_iff_atlas_of_two_lt` and
+  {forward}`TauCeti.memWkpLocMapOn_iff_chartAt_of_two_lt` for the atlases and the preferred charts,
+  and the versions for {name}`TauCeti.MemWkpLocMap`.
+* {forward}`TauCeti.MemWkpLocMapOn.contMDiffOn_comp_of_two_lt`,
+  {forward}`ContMDiff.comp_memWkpLocMap_of_two_lt`: composition with $`C^{\mathcal{l}}` maps,
+  $`\mathcal{l} \ge k`, into any manifold modelled on a finite-dimensional real normed space.
+* {forward}`Diffeomorph.memWkpLocMapOn_diffeomorph_comp_iff_of_two_lt`,
+  {forward}`Diffeomorph.memWkpLocMap_diffeomorph_comp_iff_of_two_lt`: invariance under
+  $`C^{\mathcal{l}}` diffeomorphisms of the target, $`\mathcal{l} \ge k`.
 
 ## Implementation notes
 
-As for orders at most one, the target `M` is assumed boundaryless, while the target `N` of a
-composition may have corners. The model spaces of `M` and `N` are finite-dimensional because the
+As for orders at most one, the target $`M` is assumed boundaryless, while the target $`N` of a
+composition may have corners. The model spaces of $`M` and $`N` are finite-dimensional because the
 planar chain rule and change of variables of every order are proved for finite-dimensional values.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -78,9 +87,10 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
 /-! ### Change of holomorphic chart -/
 
 omit [FiniteDimensional ℝ F] in
-/-- **Change of holomorphic chart at every order.** For `1 ≤ p ≤ ∞` and every order `k`,
-precomposition with the transition map `φ ∘ φ'⁻¹` between two holomorphic charts preserves the
-local classes of order `k` of maps into a finite-dimensional space. -/
+/-- *Change of holomorphic chart at every order.* For $`1 \le p \le \infty` and every order
+{lean}`k`, precomposition with the transition map $`\varphi \circ \varphi'^{-1}` between two
+holomorphic charts preserves the local classes of order {lean}`k` of maps into a finite-dimensional
+space. -/
 theorem MemWkpLoc.comp_chart_transition [Fact (1 ≤ p)]
     {φ φ' : OpenPartialHomeomorph X ℂ}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hφ' : φ' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
@@ -109,10 +119,10 @@ section ChartIndependence
 
 variable [I.Boundaryless]
 
-/-- **Chart independence of the local Sobolev class at every order.** For `2 < p < ∞`, every
-order `k` and open `s`, it suffices to test the coordinate expressions in the charts of a family
-`A` of holomorphic charts covering `s` and a family `B` of smooth charts of `M` covering
-`u '' s`. -/
+/-- *Chart independence of the local Sobolev class at every order.* For $`2 < p < \infty`, every
+order {lean}`k` and open {lean}`s`, it suffices to test the coordinate expressions in the charts of
+a family {lean}`A` of holomorphic charts covering {lean}`s` and a family {lean}`B` of smooth charts
+of {lean}`M` covering $`u '' s`. -/
 theorem memWkpLocMapOn_iff_of_subset_maximalAtlas_of_two_lt (hp : 2 < p) (hp' : p ≠ ⊤)
     (hs : IsOpen s)
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
@@ -129,9 +139,10 @@ theorem memWkpLocMapOn_iff_of_subset_maximalAtlas_of_two_lt (hp : 2 < p) (hp' : 
       hv.contDiffOn_comp_of_one_le hp hp' hk hW hvc hO hg hmaps)
     hs hA hAs hB hBs
 
-/-- **Chart independence on the whole surface at every order.** For `2 < p < ∞` and every order
-`k`, it suffices to test the coordinate expressions in the charts of a family `A` of holomorphic
-charts covering `X` and a family `B` of smooth charts covering the image of `u`. -/
+/-- *Chart independence on the whole surface at every order.* For $`2 < p < \infty` and every order
+{lean}`k`, it suffices to test the coordinate expressions in the charts of a family {lean}`A` of
+holomorphic charts covering {lean}`X` and a family {lean}`B` of smooth charts covering the image of
+{lean}`u`. -/
 theorem memWkpLocMap_iff_of_subset_maximalAtlas_of_two_lt (hp : 2 < p) (hp' : p ≠ ⊤)
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     (hAs : ∀ x, ∃ φ ∈ A, x ∈ φ.source)
@@ -145,8 +156,8 @@ theorem memWkpLocMap_iff_of_subset_maximalAtlas_of_two_lt (hp : 2 < p) (hp' : p 
     (fun x _ ↦ hAs x) hB (fun x _ ↦ hBs x)]
   simp only [continuousOn_univ, univ_inter]
 
-/-- Chart independence at every order: for `2 < p < ∞` and open `s`, it suffices to test the
-charts of the atlases of `X` and `M`. -/
+/-- Chart independence at every order: for $`2 < p < \infty` and open {lean}`s`, it suffices to test
+the charts of the atlases of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapOn_iff_atlas_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M]
     (hp : 2 < p) (hp' : p ≠ ⊤) (hs : IsOpen s) :
     MemWkpLocMapOn I p k u s ↔ ContinuousOn u s ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
@@ -155,8 +166,8 @@ theorem memWkpLocMapOn_iff_atlas_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManifol
     (fun x _ ↦ ⟨_, chart_mem_atlas ℂ x, mem_chart_source ℂ x⟩) IsManifold.subset_maximalAtlas
     fun x _ ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence at every order: for `2 < p < ∞`, it suffices to test the charts of the
-atlases of `X` and `M`. -/
+/-- Chart independence at every order: for $`2 < p < \infty`, it suffices to test the charts of the
+atlases of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMap_iff_atlas_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M]
     (hp : 2 < p) (hp' : p ≠ ⊤) :
     MemWkpLocMap I p k u ↔ Continuous u ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
@@ -165,8 +176,8 @@ theorem memWkpLocMap_iff_atlas_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManifold 
     (fun x ↦ ⟨_, chart_mem_atlas ℂ x, mem_chart_source ℂ x⟩) IsManifold.subset_maximalAtlas
     fun x ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence at every order: for `2 < p < ∞` and open `s`, it suffices to test the
-preferred charts of `X` and `M`. -/
+/-- Chart independence at every order: for $`2 < p < \infty` and open {lean}`s`, it suffices to test
+the preferred charts of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapOn_iff_chartAt_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M]
     (hp : 2 < p) (hp' : p ≠ ⊤) (hs : IsOpen s) :
     MemWkpLocMapOn I p k u s ↔ ContinuousOn u s ∧ ∀ x : X, ∀ y : M,
@@ -179,8 +190,8 @@ theorem memWkpLocMapOn_iff_chartAt_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManif
     fun x _ ↦ ⟨_, mem_range_self (u x), mem_chart_source H (u x)⟩]
   simp only [forall_mem_range, extChartAt]
 
-/-- Chart independence at every order: for `2 < p < ∞`, it suffices to test the preferred charts
-of `X` and `M`. -/
+/-- Chart independence at every order: for $`2 < p < \infty`, it suffices to test the preferred
+charts of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMap_iff_chartAt_of_two_lt [IsManifold 𝓘(ℂ) 1 X] [IsManifold I ∞ M]
     (hp : 2 < p) (hp' : p ≠ ⊤) :
     MemWkpLocMap I p k u ↔ Continuous u ∧ ∀ x : X, ∀ y : M,
@@ -199,9 +210,10 @@ section Composition
 
 variable [IsManifold I ∞ M] [I.Boundaryless]
 
-/-- **Composition with `C^ℓ` maps at every order.** Let `2 < p < ∞`. If `u` is a local Sobolev map
-of order `k` on an open set `s`, mapping `s` into an open set `t` on which `f : M → N` is `C^ℓ`
-with `k ≤ ℓ`, then `f ∘ u` is a local Sobolev map of order `k` on `s`. The manifold `N` may have
+/-- *Composition with $`C^{\mathcal{l}}` maps at every order.* Let $`2 < p < \infty`. If {lean}`u`
+is a local Sobolev map of order {lean}`k` on an open set {lean}`s`, mapping {lean}`s` into an open
+set {lean}`t` on which $`f : M \to N` is $`C^{\mathcal{l}}` with $`k \le \mathcal{l}`, then
+$`f \circ u` is a local Sobolev map of order {lean}`k` on {lean}`s`. The manifold {lean}`N` may have
 corners. -/
 theorem MemWkpLocMapOn.contMDiffOn_comp_of_two_lt {n : ℕ∞ω} {f : M → N} {t : Set M}
     (hu : MemWkpLocMapOn I p k u s) (hp : 2 < p) (hp' : p ≠ ⊤) (hf : ContMDiffOn I I' n f t)
@@ -212,9 +224,9 @@ theorem MemWkpLocMapOn.contMDiffOn_comp_of_two_lt {n : ℕ∞ω} {f : M → N} {
       (φ.continuousOn_extend_symm.isOpen_inter_preimage φ.isOpen_extend_target hT) hvc hO hg hmaps)
     hf hkn hs ht hst
 
-/-- **Composition with `C^ℓ` maps at every order.** Let `2 < p < ∞`. If `u` is a local Sobolev map
-of order `k` and `f : M → N` is `C^ℓ` with `k ≤ ℓ`, then `f ∘ u` is a local Sobolev map of order
-`k`. -/
+/-- *Composition with $`C^{\mathcal{l}}` maps at every order.* Let $`2 < p < \infty`. If {lean}`u`
+is a local Sobolev map of order {lean}`k` and $`f : M \to N` is $`C^{\mathcal{l}}` with
+$`k \le \mathcal{l}`, then $`f \circ u` is a local Sobolev map of order {lean}`k`. -/
 theorem _root_.ContMDiff.comp_memWkpLocMap_of_two_lt {n : ℕ∞ω} {f : M → N}
     (hf : ContMDiff I I' n f) (hu : MemWkpLocMap I p k u) (hp : 2 < p) (hp' : p ≠ ⊤)
     (hkn : (k : ℕ∞ω) ≤ n) : MemWkpLocMap I' p k (f ∘ u) :=
@@ -224,8 +236,8 @@ theorem _root_.ContMDiff.comp_memWkpLocMap_of_two_lt {n : ℕ∞ω} {f : M → N
 
 variable [IsManifold I' ∞ N] [I'.Boundaryless]
 
-/-- Composition with a `C^ℓ` diffeomorphism, `ℓ ≥ k`, preserves and reflects the local Sobolev
-classes of every order `k` on open sets, for `2 < p < ∞`. -/
+/-- Composition with a $`C^{\mathcal{l}}` diffeomorphism, $`\mathcal{l} \ge k`, preserves and
+reflects the local Sobolev classes of every order {lean}`k` on open sets, for $`2 < p < \infty`. -/
 theorem _root_.Diffeomorph.memWkpLocMapOn_diffeomorph_comp_iff_of_two_lt {n : ℕ∞ω}
     (e : M ≃ₘ^n⟮I, I'⟯ N) (hp : 2 < p) (hp' : p ≠ ⊤) (hkn : (k : ℕ∞ω) ≤ n) (hs : IsOpen s) :
     MemWkpLocMapOn I' p k (e ∘ u) s ↔ MemWkpLocMapOn I p k u s := by
@@ -235,8 +247,8 @@ theorem _root_.Diffeomorph.memWkpLocMapOn_diffeomorph_comp_iff_of_two_lt {n : �
     (mapsTo_univ _ _)
   simpa [Function.comp_def] using this
 
-/-- Composition with a `C^ℓ` diffeomorphism, `ℓ ≥ k`, preserves and reflects the local Sobolev
-classes of every order `k`, for `2 < p < ∞`. -/
+/-- Composition with a $`C^{\mathcal{l}}` diffeomorphism, $`\mathcal{l} \ge k`, preserves and
+reflects the local Sobolev classes of every order {lean}`k`, for $`2 < p < \infty`. -/
 theorem _root_.Diffeomorph.memWkpLocMap_diffeomorph_comp_iff_of_two_lt {n : ℕ∞ω}
     (e : M ≃ₘ^n⟮I, I'⟯ N) (hp : 2 < p) (hp' : p ≠ ⊤) (hkn : (k : ℕ∞ω) ≤ n) :
     MemWkpLocMap I' p k (e ∘ u) ↔ MemWkpLocMap I p k u := by

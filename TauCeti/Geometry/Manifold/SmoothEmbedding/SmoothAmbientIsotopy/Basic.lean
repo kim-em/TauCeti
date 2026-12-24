@@ -7,40 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Basic
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.ContinuousAmbientIsotopy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth ambient isotopy of smooth embeddings
 
-This file specializes `TauCeti.SmoothAmbientIsotopic`, the smooth ambient-isotopy relation on
-arbitrary bundled smooth maps, to bundled smooth embeddings.  Two embeddings are related when a
-diffeotopy of the codomain carries the first to the second at time one.  This is the smooth
+This file specializes {name}`TauCeti.SmoothAmbientIsotopic`, the smooth ambient-isotopy relation on
+arbitrary bundled smooth maps, to bundled smooth embeddings. Two embeddings are related when a
+diffeotopy of the codomain carries the first to the second at time one. This is the smooth
 equivalence relation needed by geometric knot presentations: unlike
-`SmoothEmbedding.ContinuousAmbientIsotopic`, its witness is smooth in both time and the ambient
-variable and every time slice is a diffeomorphism.
+{name (full := TauCeti.SmoothEmbedding.ContinuousAmbientIsotopic)}`SmoothEmbedding.ContinuousAmbientIsotopic`,
+its witness is smooth in both time and the ambient variable and every time slice is a
+diffeomorphism.
 
-The general relation is defined once for arbitrary `C^n` maps; this file's relation is its thin
-specialization along `SmoothEmbedding.toContMDiffMap`. Smooth knots are obtained by taking the
-domain to be the circle and the codomain to be the ambient 3-manifold. Forgetting the
-diffeotopy's smoothness recovers continuous ambient isotopy.
+The general relation is defined once for arbitrary $`C^n` maps; this file's relation is its thin
+specialization along
+{name (full := TauCeti.SmoothEmbedding.toContMDiffMap)}`SmoothEmbedding.toContMDiffMap`. Smooth
+knots are obtained by taking the domain to be the circle and the codomain to be the ambient
+3-manifold. Forgetting the diffeotopy's smoothness recovers continuous ambient isotopy.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic`: smooth ambient isotopy of bundled smooth
+* {forward}`TauCeti.SmoothEmbedding.SmoothAmbientIsotopic`: smooth ambient isotopy of bundled smooth
   embeddings.
-* `TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.setoid`: the resulting equivalence relation.
+* {forward}`TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.setoid`: the resulting equivalence
+  relation.
 
 ## Main results
 
-* `SmoothAmbientIsotopic.refl`, `symm`, and `trans`: smooth ambient isotopy is an equivalence
-  relation.
-* `SmoothAmbientIsotopic.continuousAmbientIsotopic`: smoothly ambient isotopic embeddings are
-  continuously ambient isotopic.
+* {forward (full := TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.refl)}`SmoothAmbientIsotopic.refl`,
+  {name}`symm`, and {forward (full := TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.trans)}`trans`:
+  smooth ambient isotopy is an equivalence relation.
+* {forward (full := TauCeti.SmoothEmbedding.SmoothAmbientIsotopic.continuousAmbientIsotopic)}`SmoothAmbientIsotopic.continuousAmbientIsotopic`:
+  smoothly ambient isotopic embeddings are continuously ambient isotopic.
 
 ## References
 
-* G. Burde and H. Zieschang, *Knots*, 2nd ed., de Gruyter (2003), Chapter 1, for ambient
+* G. Burde and H. Zieschang, _Knots_, 2nd ed., de Gruyter (2003), Chapter 1, for ambient
   isotopy as knot equivalence.
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for smooth
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for smooth
   isotopies.
 -/
 
@@ -64,13 +71,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {f g h : SmoothEmbedding I J n M N}
 
-/-- Two smooth embeddings are **smoothly ambient isotopic** when the final diffeomorphism of a
-`C^n` diffeotopy of the codomain carries the first embedding to the second. -/
+/-- Two smooth embeddings are *smoothly ambient isotopic* when the final diffeomorphism of a
+$`C^n` diffeotopy of the codomain carries the first embedding to the second. -/
 def SmoothAmbientIsotopic (f g : SmoothEmbedding I J n M N) : Prop :=
   TauCeti.SmoothAmbientIsotopic f.toContMDiffMap g.toContMDiffMap
 
 /-- Smooth ambient isotopy of embeddings is exactly the general relation
-`TauCeti.SmoothAmbientIsotopic` on the underlying bundled smooth maps. -/
+{name}`TauCeti.SmoothAmbientIsotopic` on the underlying bundled smooth maps. -/
 theorem smoothAmbientIsotopic_iff_toContMDiffMap :
     SmoothAmbientIsotopic f g ↔
       TauCeti.SmoothAmbientIsotopic f.toContMDiffMap g.toContMDiffMap :=
@@ -95,7 +102,7 @@ theorem smoothAmbientIsotopic_def :
 
 namespace SmoothAmbientIsotopic
 
-/-- A diffeotopy carrying `f` to `g` witnesses their smooth ambient isotopy. -/
+/-- A diffeotopy carrying {lean}`f` to {lean}`g` witnesses their smooth ambient isotopy. -/
 theorem of_diffeotopy (Φ : Diffeotopy J n N) (hΦ : ∀ x, Φ.final (f x) = g x) :
     SmoothAmbientIsotopic f g :=
   smoothAmbientIsotopic_def.mpr ⟨Φ, hΦ⟩

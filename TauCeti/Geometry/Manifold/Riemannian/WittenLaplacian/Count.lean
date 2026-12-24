@@ -10,72 +10,77 @@ public import TauCeti.Geometry.Manifold.Morse.IsometricChart.Normalized
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.LowEnergy
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Quasimode
 import TauCeti.Geometry.Manifold.Morse.IsometricChart.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of low-energy forms of the Witten Laplacian on a closed manifold
 
-Let `f` be a smooth function on a compact oriented Riemannian manifold `M` of dimension `n`, and
-`Δ_t = Δ + t K_f + t² |df|²` its Witten Laplacian (`TauCeti.wittenLaplacian`). Witten's analytic
-proof of the Morse inequalities shows that, for large `t`, `Δ_t` has in degree `k` exactly as many
-low-lying eigenvalues as `f` has critical points of Morse index `k`, and that the rest of its
-spectrum lies above a gap linear in `t`. This file proves this count for the quadratic form of
-`Δ_t` on smooth forms, when the metric is Euclidean near the critical points.
+Let $`f` be a smooth function on a compact oriented Riemannian manifold $`M` of dimension $`n`, and
+$`\Delta_t = \Delta + t K_f + t^2 |df|^2` its Witten Laplacian ({name}`TauCeti.wittenLaplacian`).
+Witten's analytic proof of the Morse inequalities shows that, for large $`t`, $`\Delta_t` has in
+degree $`k` exactly as many low-lying eigenvalues as $`f` has critical points of Morse index $`k`,
+and that the rest of its spectrum lies above a gap linear in $`t`. This file proves this count for
+the quadratic form of $`\Delta_t` on smooth forms, when the metric is Euclidean near the critical
+points.
 
-The two halves of the count are on hand for given charts: quasimodes in isometric Morse charts
-with disjoint images span a space of dimension the number `N` of charts of Morse index `k` on which
-`∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`
-(`TauCeti.eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`), and for a
-partition by squares adapted to the charts, every space on which
-`∫_M ⟨Δ_t α, α⟩ vol ≤ t c ∫_M |α|² vol` has dimension at most `N`
-(`TauCeti.eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le`). Both ask the
-charts to preserve orientation. This file removes that requirement and the supplied partition:
+The two halves of the count are on hand for given charts: quasimodes in isometric Morse charts with
+disjoint images span a space of dimension the number $`N` of charts of Morse index $`k` on which
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`
+({name}`TauCeti.eventually_exists_finrank_eq_forall_integralTopForm_inner_wittenLaplacian_le`), and
+for a partition by squares adapted to the charts, every space on which
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le t c \int_M |\alpha|^2 \operatorname{vol}`
+has dimension at most $`N`
+({name}`TauCeti.eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le`). Both ask
+the charts to preserve orientation. This file removes that requirement and the supplied partition:
 
-* **Orientation.** Inside an isometric Morse chart `φ : U → M` centred at `x₀` there is one which
-  preserves orientation everywhere, with the same centre and quadratic model
-  (`TauCeti.IsLocalRiemannianIsometry.exists_isOrientationPreservingAt`), so the charts may be
+* *Orientation.* Inside an isometric Morse chart $`\varphi : U \to M` centred at $`x_0` there is one
+  which preserves orientation everywhere, with the same centre and quadratic model
+  ({name}`TauCeti.IsLocalRiemannianIsometry.exists_isOrientationPreservingAt`), so the charts may be
   replaced by orientation-preserving ones.
-* **The count for isometric Morse charts.** On a closed manifold, for isometric Morse charts with
-  disjoint images centred at all the critical points of `f`, the partition by squares of
-  `TauCeti.exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero` gives the upper bound, and so
-  for every `ε > 0` and all large `t` the largest dimension of a space of smooth `k`-forms on which
-  the quadratic form of `Δ_t` is at most `λ` times the squared `L²` norm is `N`, for every
-  `ε ≤ λ ≤ t c`
-  (`TauCeti.eventually_exists_finrank_eq_and_forall_rank_le_wittenLaplacian`).
-* **The count for Morse charts.** When the Euclidean charts of Morse charts
-  (`TauCeti.MorseBottChart.euclideanChart`) in their coordinates
-  (`TauCeti.MorseBottChart.euclideanCoord`) at the critical points are local Riemannian isometries
-  with disjoint images, their weights are `±1` and their numbers of negative weights are the Morse
-  indices, so `N` is the number of critical points of `f` of Morse index `k`
-  (`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`).
-* **The count for normalized Morse charts.** When instead the metric is Euclidean in the
-  normalized coordinates `f = f x - |v⁻|² + |v⁺|²` of Morse charts at the critical points
-  (`TauCeti.MorseChart.IsNormalizedEuclidean`), as for the standard metrics of Morse–Smale theory,
-  the inverse normalized charts are isometric Morse charts with weights `±2`, and the count holds
-  with the gap `2 t`:
-  `eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized`.
+* *The count for isometric Morse charts.* On a closed manifold, for isometric Morse charts with
+  disjoint images centred at all the critical points of $`f`, the partition by squares of
+  {name}`TauCeti.exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero` gives the upper bound, and
+  so for every $`\varepsilon > 0` and all large $`t` the largest dimension of a space of smooth
+  $`k`-forms on which the quadratic form of $`\Delta_t` is at most $`\lambda` times the squared
+  $`L^2` norm is $`N`, for every $`\varepsilon \le \lambda \le t c`
+  ({forward}`TauCeti.eventually_exists_finrank_eq_and_forall_rank_le_wittenLaplacian`).
+* *The count for Morse charts.* When the Euclidean charts of Morse charts
+  ({name}`TauCeti.MorseBottChart.euclideanChart`) in their coordinates
+  ({name}`TauCeti.MorseBottChart.euclideanCoord`) at the critical points are local Riemannian
+  isometries with disjoint images, their weights are $`\pm1` and their numbers of negative weights
+  are the Morse indices, so $`N` is the number of critical points of $`f` of Morse index $`k`
+  ({forward}`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`).
+* *The count for normalized Morse charts.* When instead the metric is Euclidean in the normalized
+  coordinates $`f = f(x) - |v^-|^2 + |v^+|^2` of Morse charts at the critical points
+  ({name}`TauCeti.MorseChart.IsNormalizedEuclidean`), as for the standard metrics of Morse–Smale
+  theory, the inverse normalized charts are isometric Morse charts with weights $`\pm2`, and the
+  count holds with the gap $`2 t`:
+  {forward (full := TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized)}`eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized`.
 
-For the self-adjoint Witten Laplacian on `L²` forms, the min-max principle turns the count into
-the statement that `Δ_t` has exactly `N` eigenvalues in `[0, ε]` and none in `(ε, t]` in degree
-`k`, counted with multiplicity
-(`TauCeti.L2Form.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq_and_Ioc_eq_bot`,
-in `TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Count`).
+For the self-adjoint Witten Laplacian on $`L^2` forms, the min-max principle turns the count into
+the statement that $`\Delta_t` has exactly $`N` eigenvalues in $`[0, \varepsilon]` and none in
+$`(\varepsilon, t]` in degree $`k`, counted with multiplicity
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Count")}`TauCeti.L2Form.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq_and_Ioc_eq_bot`,
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Count`).
 
 ## Main results
 
-* `TauCeti.eventually_exists_finrank_eq_and_forall_rank_le_wittenLaplacian`: the low-energy count
-  on a closed manifold by the isometric Morse charts of index `k`.
-* `TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`: the
-  low-energy count on a closed manifold by the critical points of Morse index `k`.
-* `eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized`:
-  the same count, with the gap `2 t`, for metrics Euclidean in normalized Morse coordinates.
+* {forward}`TauCeti.eventually_exists_finrank_eq_and_forall_rank_le_wittenLaplacian`: the low-energy
+  count on a closed manifold by the isometric Morse charts of index $`k`.
+* {forward}`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`:
+  the low-energy count on a closed manifold by the critical points of Morse index $`k`.
+* {forward (full := TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized)}`eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized`:
+  the same count, with the gap $`2 t`, for metrics Euclidean in normalized Morse coordinates.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities).
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV : étude du complexe
-  de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
+  de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
 -/
 
 public section
@@ -98,23 +103,26 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] [LinearOrder ι]
 
-/-- **The low-energy forms of the Witten Laplacian on a closed manifold.** Let `f` be a smooth
-function on a compact, oriented, Hausdorff, boundaryless Riemannian manifold `M` of positive
-dimension `n`, and let `φₚ : Uₚ → M`, indexed by a finite type, be isometric Morse charts with
-pairwise disjoint images, centred at all the critical points of `f`: each is a local Riemannian
-isometry and open embedding from an open subset `Uₚ` of a Euclidean space `V`, in which `f ∘ φₚ`
-is the quadratic model `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - xₚ⟩² / 2`, with `xₚ ∈ Uₚ` and `0 < c ≤ |aₚᵢ|`, and
-every critical point of `f` is a centre `φₚ xₚ`. Let `N` be the number of charts of Morse index
-`#{i | aₚᵢ < 0} = k`. Then for every `ε > 0` and all large `t`:
+/-- *The low-energy forms of the Witten Laplacian on a closed manifold.* Let {lean}`f` be a smooth
+function on a compact, oriented, Hausdorff, boundaryless Riemannian manifold {lean}`M` of positive
+dimension {lean}`n`, and let $`\varphi_p : U_p \to M`, indexed by a finite type, be isometric Morse
+charts with pairwise disjoint images, centred at all the critical points of {lean}`f`: each is a
+local Riemannian isometry and open embedding from an open subset $`U_p` of a Euclidean space
+{lean}`V`, in which $`f \circ \varphi_p` is the quadratic model
+$`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - x_p \rangle^2 / 2`, with $`x_p \in U_p` and
+$`0 < c \le |a_{pi}|`, and every critical point of {lean}`f` is a centre $`\varphi_p x_p`. Let $`N`
+be the number of charts of Morse index $`\#\{i \mid a_{pi} < 0\} = k`. Then for every
+$`\varepsilon > 0` and all large $`t`:
 
-* there is a space of smooth `k`-forms of dimension `N` on which
-  `∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`;
-* every space of smooth `k`-forms on which `∫_M ⟨Δ_t α, α⟩ vol ≤ t c ∫_M |α|² vol` has dimension
-  at most `N`.
+* there is a space of smooth {lean}`k`-forms of dimension $`N` on which
+  $`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`;
+* every space of smooth {lean}`k`-forms on which
+  $`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le t c \int_M |\alpha|^2 \operatorname{vol}`
+  has dimension at most $`N`.
 
-So the largest dimension of a space of smooth `k`-forms on which the quadratic form of `Δ_t` is at
-most `λ` times the squared `L²` norm is exactly `N` for every `λ` between `ε` and `t c`. The charts
-need not preserve orientation. -/
+So the largest dimension of a space of smooth {lean}`k`-forms on which the quadratic form of
+$`\Delta_t` is at most $`\lambda` times the squared $`L^2` norm is exactly $`N` for every $`\lambda`
+between {lean}`ε` and $`t c`. The charts need not preserve orientation. -/
 theorem eventually_exists_finrank_eq_and_forall_rank_le_wittenLaplacian
     [T2Space M] [CompactSpace M] [BoundarylessManifold I M] [NeZero n]
     (o : Manifold.Orientation I M (Fin n)) (f : C^∞⟮I, M; ℝ⟯) (hkl : k + l = n) {P : Type*}
@@ -174,9 +182,9 @@ section MorseIndex
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M]
 
-/-- Counting the critical points of Morse index `k` through any function `g` that agrees with the
-Morse index: the number of critical points `x` with `g x = k` is the number of critical points of
-index `k`. -/
+/-- Counting the critical points of Morse index {lean}`k` through any function {lean}`g` that agrees
+with the Morse index: the number of critical points $`x` with $`g(x) = k` is the number of critical
+points of index {lean}`k`. -/
 private theorem card_filter_eq_ncard_manifoldMorseIndex_eq {f : M → ℝ}
     [Fintype (criticalPoints 𝓘(ℝ, E) f)] {g : criticalPoints 𝓘(ℝ, E) f → ℕ}
     (hg : ∀ x, g x = manifoldMorseIndex 𝓘(ℝ, E) f x) (k : ℕ) :
@@ -197,27 +205,29 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)] {k l : ℕ}
 
-/-- **As many low-energy forms of the Witten Laplacian as critical points of Morse index `k`.**
-Let `f` be a smooth function with finitely many critical points on a compact, oriented, Hausdorff
-Riemannian manifold `M` of positive dimension, modelled on `E`. Suppose that the metric is
-Euclidean near the critical points: each critical point `x` has a Morse chart `φₓ`
-(`TauCeti.MorseChart`), in which `f = f x + ∑ᵢ wᵢ yᵢ² / 2` with `wᵢ = ±1`, whose Euclidean chart
-(`TauCeti.MorseBottChart.euclideanChart`) in the coordinates
-`TauCeti.MorseBottChart.euclideanCoord` is a local Riemannian isometry, and the images of these
-charts are pairwise disjoint. Let `N` be the number of critical points of `f` of Morse index `k`
-(`TauCeti.manifoldMorseIndex`). Then for every `ε > 0` and all large `t`:
+/-- *As many low-energy forms of the Witten Laplacian as critical points of Morse index {lean}`k`.*
+Let {lean}`f` be a smooth function with finitely many critical points on a compact, oriented,
+Hausdorff Riemannian manifold {lean}`M` of positive dimension, modelled on {lean}`E`. Suppose that
+the metric is Euclidean near the critical points: each critical point $`x` has a Morse chart
+$`\varphi_x` ({name}`TauCeti.MorseChart`), in which $`f = f(x) + \sum_i w_i y_i^2 / 2` with
+$`w_i = \pm1`, whose Euclidean chart ({name}`TauCeti.MorseBottChart.euclideanChart`) in the
+coordinates {name}`TauCeti.MorseBottChart.euclideanCoord` is a local Riemannian isometry, and the
+images of these charts are pairwise disjoint. Let $`N` be the number of critical points of {lean}`f`
+of Morse index {lean}`k` ({name}`TauCeti.manifoldMorseIndex`). Then for every $`\varepsilon > 0` and
+all large $`t`:
 
-* there is a space of smooth `k`-forms of dimension `N` on which
-  `∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`;
-* every space of smooth `k`-forms on which `∫_M ⟨Δ_t α, α⟩ vol ≤ t ∫_M |α|² vol` has dimension at
-  most `N`.
+* there is a space of smooth {lean}`k`-forms of dimension $`N` on which
+  $`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`;
+* every space of smooth {lean}`k`-forms on which
+  $`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le t \int_M |\alpha|^2 \operatorname{vol}`
+  has dimension at most $`N`.
 
 Such a metric and such charts exist for every function with nondegenerate critical points
-(`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`). For the
-self-adjoint Witten Laplacian on `L²` forms, the min-max principle turns this into the statement
-that `Δ_t` has exactly `N` eigenvalues, counted with multiplicity, in `[0, ε]` and none in
-`(ε, t]`, in degree `k`
-(`TauCeti.L2Form.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq_and_Ioc_eq_bot`).
+({name}`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`). For
+the self-adjoint Witten Laplacian on $`L^2` forms, the min-max principle turns this into the
+statement that $`\Delta_t` has exactly $`N` eigenvalues, counted with multiplicity, in
+$`[0, \varepsilon]` and none in $`(\varepsilon, t]`, in degree {lean}`k`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Count")}`TauCeti.L2Form.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq_and_Ioc_eq_bot`).
 -/
 theorem eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian [T2Space M]
     [CompactSpace M] [NeZero (finrank ℝ E)] (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E)))
@@ -273,27 +283,29 @@ theorem eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplac
   filter_upwards [h] with t ht
   simpa only [hN, mul_one] using ht
 
-/-- **Witten's count for metrics Euclidean in normalized Morse coordinates.** Let `f` be a smooth
-function with finitely many critical points on a compact, oriented, Hausdorff Riemannian manifold
-`M` of positive dimension, modelled on `E`. Suppose that the metric is Euclidean in the normalized
-coordinates near the critical points: each critical point `x` has a Morse chart `φₓ`
-(`TauCeti.MorseChart`) in whose normalized coordinates `f = f x - |v⁻|² + |v⁺|²` and the metric is
-Euclidean (`TauCeti.MorseChart.IsNormalizedEuclidean`), and the sources of these charts are
-pairwise disjoint. Let `N` be the number of critical points of `f` of Morse index `k`
-(`TauCeti.manifoldMorseIndex`). Then for every `ε > 0` and all large `t`:
+/-- *Witten's count for metrics Euclidean in normalized Morse coordinates.* Let {lean}`f` be a
+smooth function with finitely many critical points on a compact, oriented, Hausdorff Riemannian
+manifold {lean}`M` of positive dimension, modelled on {lean}`E`. Suppose that the metric is
+Euclidean in the normalized coordinates near the critical points: each critical point $`x` has a
+Morse chart $`\varphi_x` ({name}`TauCeti.MorseChart`) in whose normalized coordinates
+$`f = f(x) - |v^-|^2 + |v^+|^2` and the metric is Euclidean
+({name}`TauCeti.MorseChart.IsNormalizedEuclidean`), and the sources of these charts are pairwise
+disjoint. Let $`N` be the number of critical points of {lean}`f` of Morse index {lean}`k`
+({name}`TauCeti.manifoldMorseIndex`). Then for every $`\varepsilon > 0` and all large $`t`:
 
-* there is a space of smooth `k`-forms of dimension `N` on which
-  `∫_M ⟨Δ_t α, α⟩ vol ≤ ε ∫_M |α|² vol`;
-* every space of smooth `k`-forms on which `∫_M ⟨Δ_t α, α⟩ vol ≤ 2 t ∫_M |α|² vol` has dimension
-  at most `N`.
+* there is a space of smooth {lean}`k`-forms of dimension $`N` on which
+  $`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le \varepsilon \int_M |\alpha|^2 \operatorname{vol}`;
+* every space of smooth {lean}`k`-forms on which
+  $`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le 2 t \int_M |\alpha|^2 \operatorname{vol}`
+  has dimension at most $`N`.
 
-In the normalized coordinates the Hessian of `f` has eigenvalues `±2`, so the gap above the
-low-lying spectrum is `2 t`, twice the gap `t` of
-`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`, whose
+In the normalized coordinates the Hessian of {lean}`f` has eigenvalues $`\pm2`, so the gap above the
+low-lying spectrum is $`2 t`, twice the gap $`t` of
+{name}`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`, whose
 metrics are Euclidean in the half-quadratic coordinates of the Morse charts, with Hessian
-eigenvalues `±1`. Such a metric and such charts, with sources of pairwise disjoint closures,
+eigenvalues $`\pm1`. Such a metric and such charts, with sources of pairwise disjoint closures,
 exist for every function with nondegenerate critical points
-(`IsCompact.exists_contMDiffRiemannianMetric_isNormalizedEuclidean`). -/
+({name}`IsCompact.exists_contMDiffRiemannianMetric_isNormalizedEuclidean`). -/
 theorem eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian_of_normalized
     [T2Space M] [CompactSpace M] [NeZero (finrank ℝ E)]
     (o : Manifold.Orientation 𝓘(ℝ, E) M (Fin (finrank ℝ E))) (f : C^∞⟮𝓘(ℝ, E), M; ℝ⟯)

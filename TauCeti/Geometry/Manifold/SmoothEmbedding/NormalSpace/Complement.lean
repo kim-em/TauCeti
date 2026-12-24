@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Calculus.QuotientRange
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Topology.VectorBundle.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Fixed complementary coordinates for intrinsic normal spaces
 
@@ -24,12 +26,12 @@ neighbourhood on which the operators have that regularity. Smoothness at a point
 supply a single neighbourhood for all derivative orders. These are fibre coordinates, independent
 of any topology or atlas on the total normal bundle, and supply local models for constructing it.
 
-The construction composes `normalSpaceEquivInTangentCoordinates` with
-`ContinuousLinearMap.quotientRangeEquiv`. Local existence uses the fixed-complement theorem
-`ContinuousAt.exists_isInvertible_coprod_subtypeL` and Mathlib's regularity of the differential
-in tangent coordinates.
+The construction composes {name}`TauCeti.SmoothEmbedding.normalSpaceEquivInTangentCoordinates` with
+{name}`ContinuousLinearMap.quotientRangeEquiv`. Local existence uses the fixed-complement theorem
+{name}`ContinuousAt.exists_isInvertible_coprod_subtypeL` and Mathlib's regularity of the
+differential in tangent coordinates.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the
 normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -57,7 +59,7 @@ section Coordinates
 variable {P : Type*} [TopologicalSpace P] [AddCommGroup P] [Module 𝕜 P]
 
 /-- Intrinsic normal coordinates in a fixed complementary parameter space. The complement
-is specified by `B`; invertibility says it complements the coordinate differential's range. -/
+is specified by {lean}`B`; invertibility says it complements the coordinate differential's range. -/
 def normalSpaceEquivOfComplement (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     {x₀ x : M} (hx : x ∈ (chartAt H x₀).source)
     (hy : f x ∈ (chartAt G (f x₀)).source) (B : P →L[𝕜] F)
@@ -98,7 +100,7 @@ tangent chart and take its normal class. -/
 
 /-- Changing the complement and the ambient tangent chart gives the normal-coordinate
 transition by applying the ambient tangent transition to the old complementary representative.
-Use this rule with `rw`; expanding a general transition during simplification can obscure
+Use this rule with {tactic}`rw`; expanding a general transition during simplification can obscure
 the cancellation of a coordinate equivalence with its inverse. -/
 theorem normalSpaceEquivOfComplement_apply_symm_eq_quotientRangeCoordinate_coordChangeL
     {P' : Type*} [TopologicalSpace P'] [AddCommGroup P'] [Module 𝕜 P']
@@ -135,8 +137,8 @@ end Coordinates
 
 variable [CompleteSpace F] {P : Type*} [NormedAddCommGroup P] [NormedSpace 𝕜 P]
 
-/-- For any valid fixed complement, the normal-coordinate operator is `C^m` at the chart
-centre when the embedding is `C^(m+1)` there. This includes smooth and analytic regularity. -/
+/-- For any valid fixed complement, the normal-coordinate operator is $`C^m` at the chart
+centre when the embedding is $`C^{m+1}` there. This includes smooth and analytic regularity. -/
 theorem contMDiffAt_inTangentCoordinates_quotientRangeCoordinate
     (f : SmoothEmbedding I J n M N) {m : ℕ∞ω} (hm : m + 1 ≤ n) (x₀ : M)
     (B : P →L[𝕜] F)
@@ -154,8 +156,8 @@ theorem contMDiffAt_inTangentCoordinates_quotientRangeCoordinate
   exact hq.comp_contMDiffAt (f.contMDiff.contMDiffAt.mfderiv_const hm)
 
 /-- A positive-regularity embedding has a fixed closed complementary model for its intrinsic
-normal fibres near each point. For every finite or analytic order `m` with `m + 1 ≤ n`, the
-complementary coordinate operators are `C^m` on one open neighbourhood contained in the
+normal fibres near each point. For every finite or analytic order {lean}`m` with $`m + 1 \le n`, the
+complementary coordinate operators are $`C^m` on one open neighbourhood contained in the
 source and ambient tangent-chart domains. No metric or finite-dimensionality is required. -/
 theorem exists_contMDiffOn_inTangentCoordinates_quotientRangeCoordinate
     {m : ℕ∞ω} [IsManifold I m M]

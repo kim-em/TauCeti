@@ -10,32 +10,36 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Volume
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.Deriv.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative volume of a family of metrics
 
-For a family of metrics `g_t` whose inner products depend `C^k` jointly on `(t, x)`, and a
-reference metric `g` whose inner products are `C^k`, the relative density
-`(t, x) ↦ J(g, g_t)(x)` is `C^k`; this applies in particular to `g = g_{t₀}`. On a compact
-manifold, the relative volume
-`V(t) = V(g₀, g_t)` with respect to any fixed metric `g₀` is then `C^k` in `t`. For `k = 1` and
-`k = 2` its first two derivatives at `t₀` are computed by differentiation under the integral
-sign, with the density and the volume taken relative to `g_{t₀}`:
+For a family of metrics $`g_t` whose inner products depend $`C^k` jointly on $`(t, x)`, and a
+reference metric $`g` whose inner products are $`C^k`, the relative density
+$`(t, x) \mapsto J(g, g_t)(x)` is $`C^k`; this applies in particular to $`g = g_{t_0}`. On a compact
+manifold, the relative volume $`V(t) = V(g_0, g_t)` with respect to any fixed metric $`g_0` is then
+$`C^k` in $`t`. For $`k = 1` and $`k = 2` its first two derivatives at $`t_0` are computed by
+differentiation under the integral sign, with the density and the volume taken relative to
+$`g_{t_0}`:
 
-`V'(t₀) = ∫ ∂_t J(g_{t₀}, g_t) dV_{g_{t₀}}` and `V''(t₀) = ∫ ∂_t² J(g_{t₀}, g_t) dV_{g_{t₀}}`,
+$`V'(t_0) = \int \partial_t J(g_{t_0}, g_t) \, dV_{g_{t_0}}` and
+$`V''(t_0) = \int \partial_t^2 J(g_{t_0}, g_t) \, dV_{g_{t_0}}`,
 
-the derivatives of `J` being taken at `t = t₀`. Changing the reference metric `g₀` changes `V`
-by a constant. Pointwise, if the inner products of `g_t` at `x` have parameter derivative `k` at
-`t₀`, then `∂_t J(g_{t₀}, g_t)(x) = ½ ∑ᵢ k(eᵢ, eᵢ)` in a `g_{t₀}`-orthonormal basis `(eᵢ)`, by
-Jacobi's formula for the Gram determinant.
+the derivatives of $`J` being taken at $`t = t_0`. Changing the reference metric $`g_0` changes $`V`
+by a constant. Pointwise, if the inner products of $`g_t` at $`x` have parameter derivative $`k` at
+$`t_0`, then $`\partial_t J(g_{t_0}, g_t)(x) = \frac{1}{2} \sum_i k(e_i, e_i)` in a
+$`g_{t_0}`-orthonormal basis $`(e_i)`, by Jacobi's formula for the Gram determinant.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume`,
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume` and
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume`: regularity and the first
-  two derivatives of the relative volume of a family of metrics on a compact manifold.
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity`: the variation of the
+* {forward}`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume`: regularity and the
+  first two derivatives of the relative volume of a family of metrics on a compact manifold.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolumeDensity`: the variation of the
   relative volume density of a family of metrics.
 -/
 
@@ -60,10 +64,11 @@ section Family
 variable {g₀ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)}
   {g : ℝ → ContMDiffRiemannianMetric I n' E (fun x : M ↦ TangentSpace I x)} {t₀ : ℝ}
 
-/-- **The variation of the relative volume density.** Let `g_t` be a family of metrics whose inner
-products at `x` have parameter derivative `h` at `t₀`. Then the relative volume density of `g_t`
-with respect to `g_{t₀}` has derivative `½ ∑ᵢ h(eᵢ, eᵢ)` at `t₀`, for every `g_{t₀}`-orthonormal
-basis `(eᵢ)` of `T_x M`: half the `g_{t₀}`-trace of `h`. -/
+/-- *The variation of the relative volume density.* Let $`g_t` be a family of metrics whose inner
+products at {lean}`x` have parameter derivative {lean}`h` at {lean}`t₀`. Then the relative volume
+density of $`g_t` with respect to $`g_{t_0}` has derivative $`\frac{1}{2} \sum_i h(e_i, e_i)` at
+{lean}`t₀`, for every $`g_{t_0}`-orthonormal basis $`(e_i)` of $`T_x M`: half the $`g_{t_0}`-trace
+of {lean}`h`. -/
 theorem hasDerivAt_relativeVolumeDensity {x : M}
     {h : TangentSpace I x → TangentSpace I x → ℝ} {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℝ (TangentSpace I x))
@@ -86,17 +91,17 @@ theorem hasDerivAt_relativeVolumeDensity {x : M}
 
 variable [CompactSpace M]
 
-/-- On a compact manifold, the relative volume of `g_t` with respect to `g₀` differs from the
-relative volume with respect to `g_{t₀}` by a constant. -/
+/-- On a compact manifold, the relative volume of $`g_t` with respect to {lean}`g₀` differs from the
+relative volume with respect to $`g_{t_0}` by a constant. -/
 private theorem relativeVolume_eq_add_const :
     (fun t ↦ relativeVolume g₀ (g t)) =
       fun t ↦ relativeVolume (g t₀) (g t) + relativeVolume g₀ (g t₀) :=
   funext fun t ↦ by rw [add_comm, relativeVolume_add_relativeVolume]
 
-/-- **Regularity of the relative volume of a family of metrics.** On a compact manifold, if the
-inner products of a family of metrics `g_t` are `C^k` jointly in `(t, x)` at every point
-`(t₀, x)`, then the relative volume of `g_t` with respect to any fixed metric `g₀` is a `C^k`
-function of `t` at `t₀`. -/
+/-- *Regularity of the relative volume of a family of metrics.* On a compact manifold, if the inner
+products of a family of metrics $`g_t` are $`C^k` jointly in $`(t, x)` at every point $`(t_0, x)`,
+then the relative volume of $`g_t` with respect to any fixed metric {lean}`g₀` is a $`C^k` function
+of $`t` at {lean}`t₀`. -/
 theorem contDiffAt_relativeVolume [T2Space M] {k : ℕ∞} [IsManifold I (k + 1) M]
     (hg : ∀ x : M, ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) k
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -111,10 +116,10 @@ theorem contDiffAt_relativeVolume [T2Space M] {k : ℕ∞} [IsManifold I (k + 1)
       ((hg _).comp _ (contMDiffAt_const.prodMk contMDiffAt_id)) (hg _))).contDiffAt.add
     contDiffAt_const
 
-/-- **The first variation of the relative volume of a family of metrics.** On a compact manifold,
-if the inner products of a family of metrics `g_t` are `C^1` jointly in `(t, x)` at every point
-`(t₀, x)`, then the relative volume of `g_t` with respect to any fixed metric `g₀` has derivative
-`∫ ∂_t J(g_{t₀}, g_t) dV_{g_{t₀}}` at `t₀`. -/
+/-- *The first variation of the relative volume of a family of metrics.* On a compact manifold, if
+the inner products of a family of metrics $`g_t` are $`C^1` jointly in $`(t, x)` at every point
+$`(t_0, x)`, then the relative volume of $`g_t` with respect to any fixed metric {lean}`g₀` has
+derivative $`\int \partial_t J(g_{t_0}, g_t) \, dV_{g_{t_0}}` at {lean}`t₀`. -/
 theorem hasDerivAt_relativeVolume [IsManifold I 2 M]
     (hg : ∀ x : M, ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -130,10 +135,10 @@ theorem hasDerivAt_relativeVolume [IsManifold I 2 M]
       ((hg _).comp _ (contMDiffAt_const.prodMk contMDiffAt_id)) (hg _))).add_const
       (relativeVolume g₀ (g t₀))
 
-/-- **The second variation of the relative volume of a family of metrics.** On a compact manifold,
-if the inner products of a family of metrics `g_t` are `C^2` jointly in `(t, x)` at every point
-`(t₀, x)`, then the derivative of the relative volume of `g_t` with respect to any fixed metric
-`g₀` has derivative `∫ ∂_t² J(g_{t₀}, g_t) dV_{g_{t₀}}` at `t₀`. -/
+/-- *The second variation of the relative volume of a family of metrics.* On a compact manifold,
+if the inner products of a family of metrics $`g_t` are $`C^2` jointly in $`(t, x)` at every point
+$`(t_0, x)`, then the derivative of the relative volume of $`g_t` with respect to any fixed metric
+{lean}`g₀` has derivative $`\int \partial_t^2 J(g_{t_0}, g_t) \, dV_{g_{t_0}}` at {lean}`t₀`. -/
 theorem hasDerivAt_deriv_relativeVolume [IsManifold I 3 M]
     (hg : ∀ x : M, ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)

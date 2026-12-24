@@ -10,20 +10,24 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.Basic
 
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Injective
 import TauCeti.Order.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations and barycentric subdivision
 
-A smooth triangulation `f : |K| ≃ₜ M` stays a smooth triangulation after barycentric
-subdivision: composing `f` with the canonical homeomorphism `|K'| ≃ₜ |K|` from the realization
-of the barycentric subdivision `K'` gives a smooth triangulation of `M` of the same class.
+A smooth triangulation $`f : |K| \simeq_{t} M` stays a smooth triangulation after barycentric
+subdivision: composing $`f` with the canonical homeomorphism $`|K'| \simeq_{t} |K|` from the
+realization of the barycentric subdivision $`K'` gives a smooth triangulation of $`M` of the same
+class.
 
-A simplex of `K'` is a chain of faces of `K`, and the canonical homeomorphism maps it into the
-greatest face `σ` of the chain, sending each vertex of the chain to the barycenter of its face.
-In barycentric coordinates this is a linear map, injective because the barycenters of a chain of
-faces are linearly independent. So the restriction of the subdivided triangulation to the
-simplex is the restriction of `f` to `σ` precomposed with an injective linear map of simplices,
-and is again an immersion of the simplex.
+A simplex of $`K'` is a chain of faces of $`K`, and the canonical homeomorphism maps it into the
+greatest face $`\sigma` of the chain, sending each vertex of the chain to the barycenter of its
+face. In barycentric coordinates this is a linear map, injective because the barycenters of a chain
+of faces are linearly independent. So the restriction of the subdivided triangulation to the simplex
+is the restriction of $`f` to $`\sigma` precomposed with an injective linear map of simplices, and
+is again an immersion of the simplex.
 
 Subdivisions are how smooth triangulations are compared: by Whitehead's theorem any two smooth
 triangulations of a manifold have subdivisions which are linearly isomorphic (Munkres, Theorem
@@ -31,13 +35,13 @@ triangulations of a manifold have subdivisions which are linearly isomorphic (Mu
 
 ## Main results
 
-* `TauCeti.IsSmoothTriangulation.barycentricSubdivisionRealizationHomeomorph_trans`: the
+* {forward}`TauCeti.IsSmoothTriangulation.barycentricSubdivisionRealizationHomeomorph_trans`: the
   barycentric subdivision of a smooth triangulation is a smooth triangulation of the same class.
 
 ## References
 
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Definition 8.3 and Theorem 10.5.
 -/
 
@@ -57,8 +61,8 @@ variable {ι : Type*}
 
 namespace IsSmoothTriangulation
 
-/-- The barycentric subdivision of a `Cⁿ` triangulation of `M` is a `Cⁿ` triangulation of `M`:
-composing it with the canonical homeomorphism from the realization of the barycentric
+/-- The barycentric subdivision of a $`C^n` triangulation of {lean}`M` is a $`C^n` triangulation of
+{lean}`M`: composing it with the canonical homeomorphism from the realization of the barycentric
 subdivision gives a smooth triangulation. -/
 theorem barycentricSubdivisionRealizationHomeomorph_trans {K : AbstractSimplicialComplex ι}
     {f : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n f) :

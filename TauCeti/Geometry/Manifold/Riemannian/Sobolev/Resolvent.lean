@@ -8,48 +8,56 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Variational.Spectrum
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Eigenspace
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent of the Laplacian on a closed manifold
 
-Let `M` be a closed manifold with a continuous Riemannian metric, its Riemannian volume `dV` and
-the Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`) with its Dirichlet form `D`. For `t > 0`
-and `f ∈ L²(M)`, the weak form of the equation `(Δ⁺ + t) u = f` for the nonnegative Laplacian
-`Δ⁺ = -div grad` asks for `u ∈ H¹(M)` with
+Let $`M` be a closed manifold with a continuous Riemannian metric, its Riemannian volume $`dV` and
+the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`) with its Dirichlet form $`D`. For
+$`t > 0` and $`f \in L^2(M)`, the weak form of the equation $`(\Delta^+ + t) u = f` for the
+nonnegative Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}` asks for $`u \in H^1(M)`
+with
 
-`D(u, v) + t ⟪u, v⟫_{L²} = ⟪f, v⟫_{L²}` for every `v ∈ H¹(M)`.
+$`D(u, v) + t \langle u, v\rangle_{L^2} = \langle f, v\rangle_{L^2}` for every $`v \in H^1(M)`.
 
-The shifted form `D + t ⟪·, ·⟫_{L²}` (`ContinuousLinearMap.shiftedForm`)
-is coercive on `H¹(M)`, with constant `min 1 t`, since the squared `H¹` norm is
-`D(u, u) + ‖u‖²_{L²}` (`TauCeti.Manifold.SobolevH1.norm_sq_eq_dirichletForm_add`). So
-by the Lax–Milgram theorem the equation has exactly one solution, which depends continuously on `f`.
-This is the **resolvent** `(Δ⁺ + t)⁻¹ : L²(M) → H¹(M)`
-(`TauCeti.Manifold.SobolevH1.resolvent`), characterized by the variational equation
-(`TauCeti.Manifold.SobolevH1.dirichletForm_resolvent_add`,
-`TauCeti.Manifold.SobolevH1.eq_resolvent`). On the values of a weak `μ`-eigenfunction it is
-multiplication by `(μ + t)⁻¹` (`TauCeti.Manifold.SobolevH1.resolvent_toLp_of_mem_weakEigenspace`).
+The shifted form $`D + t \langle \cdot, \cdot\rangle_{L^2}`
+({name}`ContinuousLinearMap.shiftedForm`) is coercive on $`H^1(M)`, with constant
+{forward_lean}`min 1 t`, since the squared $`H^1` norm is $`D(u, u) + \|u\|^2_{L^2}`
+({name}`TauCeti.Manifold.SobolevH1.norm_sq_eq_dirichletForm_add`). So by the Lax–Milgram theorem the
+equation has exactly one solution, which depends continuously on $`f`. This is the *resolvent*
+$`(\Delta^+ + t)^{-1} : L^2(M) \to H^1(M)` ({forward}`TauCeti.Manifold.SobolevH1.resolvent`),
+characterized by the variational equation
+({forward}`TauCeti.Manifold.SobolevH1.dirichletForm_resolvent_add`,
+{forward}`TauCeti.Manifold.SobolevH1.eq_resolvent`). On the values of a weak $`\mu`-eigenfunction it
+is multiplication by $`(\mu + t)^{-1}`
+({forward}`TauCeti.Manifold.SobolevH1.resolvent_toLp_of_mem_weakEigenspace`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.SobolevH1.resolvent`: the resolvent `(Δ⁺ + t)⁻¹ : L²(M) →L[ℝ] H¹(M)` for
-  `t > 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.resolvent`: the resolvent $`(\Delta^+ + t)^{-1}`, a
+  continuous $`\mathbb{R}`-linear map from $`L^2(M)` to $`H^1(M)` for $`t > 0`.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.isCoercive_shiftedForm_dirichletForm`: `D + t ⟪·, ·⟫_{L²}` is coercive
-  for `t > 0`.
-* `TauCeti.Manifold.SobolevH1.dirichletForm_resolvent_add`: the resolvent solves the weak equation.
-* `TauCeti.Manifold.SobolevH1.eq_resolvent`: the solution of the weak equation is unique.
-* `TauCeti.Manifold.SobolevH1.resolvent_toLp_of_mem_weakEigenspace`: the resolvent on weak
+* {forward}`TauCeti.Manifold.SobolevH1.isCoercive_shiftedForm_dirichletForm`:
+  $`D + t \langle \cdot, \cdot\rangle_{L^2}` is coercive for $`t > 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm_resolvent_add`: the resolvent solves the weak
+  equation.
+* {forward}`TauCeti.Manifold.SobolevH1.eq_resolvent`: the solution of the weak equation is unique.
+* {forward}`TauCeti.Manifold.SobolevH1.resolvent_toLp_of_mem_weakEigenspace`: the resolvent on weak
   eigenfunctions.
 
-For a smooth metric, the shifted operator `t - Δ` maps smooth functions onto smooth
-functions for `t > 0` (`SobolevH1.exists_smooth_sub_laplaceBeltrami_eq`).
+For a smooth metric, the shifted operator $`t - \Delta` maps smooth functions onto smooth functions
+for $`t > 0`
+({forward (full := TauCeti.Manifold.SobolevH1.exists_smooth_sub_laplaceBeltrami_eq)}`SobolevH1.exists_smooth_sub_laplaceBeltrami_eq`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.2 (the Lax–Milgram theorem and
-  weak solutions of `Lu + t u = f`).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.2 (the Lax–Milgram theorem and
+  weak solutions of $`Lu + t u = f`).
 -/
 
 public section
@@ -67,7 +75,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace M] [BorelSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- For `t > 0` the shifted form `D + t ⟪·, ·⟫_{L²}` is coercive, with constant `min 1 t`. -/
+/-- For $`t > 0` the shifted form $`D + t \langle \cdot, \cdot\rangle_{L^2}` is coercive, with
+constant {lean}`min 1 t`. -/
 theorem isCoercive_shiftedForm_dirichletForm {t : ℝ} (ht : 0 < t) :
     IsCoercive ((toLp (I := I) (M := M)).shiftedForm dirichletForm t) := by
   refine ⟨min 1 t, lt_min one_pos ht, fun u ↦ ?_⟩
@@ -77,17 +86,20 @@ theorem isCoercive_shiftedForm_dirichletForm {t : ℝ} (ht : 0 < t) :
   nlinarith [min_le_left 1 t, min_le_right 1 t, sq_nonneg ‖toLp u‖]
 
 variable (I M) in
-/-- The **resolvent** `(Δ⁺ + t)⁻¹ : L²(M) → H¹(M)` of the nonnegative Laplacian `Δ⁺ = -div grad`
-for `t > 0`: it sends `f ∈ L²(M)` to the unique `u ∈ H¹(M)` with
-`D(u, v) + t ⟪u, v⟫_{L²} = ⟪f, v⟫_{L²}` for every `v ∈ H¹(M)`
-(`TauCeti.Manifold.SobolevH1.dirichletForm_resolvent_add`,
-`TauCeti.Manifold.SobolevH1.eq_resolvent`). In the convention `R(λ) = (λ - A)⁻¹` it is the
-resolvent of the Laplace–Beltrami operator `Δ = div grad = -Δ⁺` at `λ = t`. -/
+/-- The *resolvent* $`(\Delta^+ + t)^{-1} : L^2(M) \to H^1(M)` of the nonnegative Laplacian
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}` for $`t > 0`: it sends $`f \in L^2(M)` to the
+unique $`u \in H^1(M)` with $`D(u, v) + t \langle u, v\rangle_{L^2} = \langle f, v\rangle_{L^2}` for
+every $`v \in H^1(M)` ({forward}`TauCeti.Manifold.SobolevH1.dirichletForm_resolvent_add`,
+{forward}`TauCeti.Manifold.SobolevH1.eq_resolvent`). In the convention
+$`R(\lambda) = (\lambda - A)^{-1}` it is the resolvent of the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \operatorname{grad} = -\Delta^+` at $`\lambda = t`. -/
 def resolvent {t : ℝ} (ht : 0 < t) : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] SobolevH1 I M :=
   (isCoercive_shiftedForm_dirichletForm ht).formSolutionMap toLp
 
-/-- **The resolvent solves the weak equation** `(Δ⁺ + t) u = f`:
-`D(u, v) + t ⟪u, v⟫_{L²} = ⟪f, v⟫_{L²}` for `u = (Δ⁺ + t)⁻¹ f` and every `v ∈ H¹(M)`. -/
+/-- *The resolvent solves the weak equation* $`(\Delta^+ + t) u = f`:
+$`D(u, v) + t \langle u, v\rangle_{L^2} = \langle f, v\rangle_{L^2}` for
+$`u = (\Delta^+ + t)^{-1} f` and every $`v \in H^1(M)`.
+-/
 theorem dirichletForm_resolvent_add {t : ℝ} (ht : 0 < t) (f : Lp ℝ 2 (riemannianVolume I M))
     (v : SobolevH1 I M) :
     dirichletForm (resolvent I M ht f) v + t * ⟪toLp (resolvent I M ht f), toLp v⟫_ℝ =
@@ -95,24 +107,26 @@ theorem dirichletForm_resolvent_add {t : ℝ} (ht : 0 < t) (f : Lp ℝ 2 (rieman
   have h := (isCoercive_shiftedForm_dirichletForm ht).apply_formSolutionMap toLp f v
   rwa [shiftedForm_dirichletForm_apply] at h
 
-/-- **Uniqueness of weak solutions.** If `u ∈ H¹(M)` satisfies
-`D(u, v) + t ⟪u, v⟫_{L²} = ⟪f, v⟫_{L²}` for every `v ∈ H¹(M)`, then `u = (Δ⁺ + t)⁻¹ f`. -/
+/-- *Uniqueness of weak solutions.* If $`u \in H^1(M)` satisfies
+$`D(u, v) + t \langle u, v\rangle_{L^2} = \langle f, v\rangle_{L^2}` for every $`v \in H^1(M)`, then
+$`u = (\Delta^+ + t)^{-1} f`. -/
 theorem eq_resolvent {t : ℝ} (ht : 0 < t) {f : Lp ℝ 2 (riemannianVolume I M)} {u : SobolevH1 I M}
     (hu : ∀ v, dirichletForm u v + t * ⟪toLp u, toLp v⟫_ℝ = ⟪f, toLp v⟫_ℝ) :
     u = resolvent I M ht f :=
   (isCoercive_shiftedForm_dirichletForm ht).eq_formSolutionMap toLp fun v ↦ by
     rw [shiftedForm_dirichletForm_apply, hu]
 
-/-- `u = (Δ⁺ + t)⁻¹ f` exactly when `u` solves the weak equation
-`D(u, v) + t ⟪u, v⟫_{L²} = ⟪f, v⟫_{L²}` for every `v ∈ H¹(M)`. -/
+/-- $`u = (\Delta^+ + t)^{-1} f` exactly when {lean}`u` solves the weak equation
+$`D(u, v) + t \langle u, v\rangle_{L^2} = \langle f, v\rangle_{L^2}` for every $`v \in H^1(M)`. -/
 theorem eq_resolvent_iff {t : ℝ} (ht : 0 < t) {f : Lp ℝ 2 (riemannianVolume I M)}
     {u : SobolevH1 I M} :
     u = resolvent I M ht f ↔
       ∀ v, dirichletForm u v + t * ⟪toLp u, toLp v⟫_ℝ = ⟪f, toLp v⟫_ℝ :=
   ⟨fun hu ↦ hu ▸ dirichletForm_resolvent_add ht f, eq_resolvent ht⟩
 
-/-- **The resolvent on eigenfunctions.** For a weak `μ`-eigenfunction `w` of `Δ⁺` and `t > 0`,
-`(Δ⁺ + t)⁻¹` sends the value of `w` in `L²(M)` to `(μ + t)⁻¹ w`. -/
+/-- *The resolvent on eigenfunctions.* For a weak {lean}`μ`-eigenfunction {lean}`w` of $`\Delta^+`
+and $`t > 0`, $`(\Delta^+ + t)^{-1}` sends the value of {lean}`w` in $`L^2(M)` to
+$`(\mu + t)^{-1} w`. -/
 theorem resolvent_toLp_of_mem_weakEigenspace {t : ℝ} (ht : 0 < t) {μ : ℝ} {w : SobolevH1 I M}
     (hw : w ∈ weakEigenspace I M μ) : resolvent I M ht (toLp w) = (μ + t)⁻¹ • w := by
   by_cases hw₀ : toLp w = 0
@@ -145,7 +159,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 local notation "ν" => riemannianVolume I M
 
-/-- The smooth shifted Laplacian `t - Δ` is onto the smooth functions when `t > 0`. -/
+/-- The smooth shifted Laplacian $`t - \Delta` is onto the smooth functions when $`t > 0`. -/
 theorem exists_smooth_sub_laplaceBeltrami_eq {t : ℝ} (ht : 0 < t) (f : C^∞⟮I, M; ℝ⟯) :
     ∃ v : C^∞⟮I, M; ℝ⟯, ∀ x, t * v x - laplaceBeltrami I v x = f x := by
   let w := resolvent I M ht (toLp (ofSmooth f))

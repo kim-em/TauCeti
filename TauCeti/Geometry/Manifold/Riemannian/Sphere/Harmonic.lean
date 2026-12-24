@@ -17,59 +17,68 @@ import TauCeti.Analysis.MvPolynomial.Jacobian
 import TauCeti.Analysis.MvPolynomial.Laplacian
 import TauCeti.Geometry.Manifold.Riemannian.DivergenceTheorem.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spherical harmonics as eigenfunctions of the round Laplace–Beltrami operator
 
-This file connects the algebraic space `MvPolynomial.harmonicSubmodule σ ℝ d` of degree-`d`
-harmonic homogeneous polynomials and its continuous sphere restriction
-`MvPolynomial.harmonicSphereRestriction` to the Riemannian geometry and `L²` spectral theory of the
-unit round sphere `Sᵐ ⊂ EuclideanSpace ℝ σ` (`dim = m + 1`), with the sign convention
-`Δ_{Sᵐ} = div ∘ grad`.
+This file connects the algebraic space $`\operatorname{harmonicSubmodule}(\sigma, \mathbb{R}, d)` of
+degree-$`d` harmonic homogeneous polynomials and its continuous sphere restriction
+{name}`MvPolynomial.harmonicSphereRestriction` to the Riemannian geometry and $`L^2` spectral theory
+of the unit round sphere $`S^m \subset \operatorname{EuclideanSpace}(\mathbb{R}, \sigma)`
+($`\dim = m + 1`), with the sign convention
+$`\Delta_{S^m} = \operatorname{div} \circ \operatorname{grad}`.
 
-1. **Smoothness and eigenvalue equation.** Every restricted harmonic homogeneous polynomial of
-   degree `d` is analytic on `Sᵐ` and satisfies
-   `Δ_{Sᵐ} (harmonicSphereRestriction σ d p) = -d (d + m - 1) (harmonicSphereRestriction σ d p)`
-   for every `m ≥ 0` (`TauCeti.laplaceBeltrami_harmonicSphereRestriction`), obtained from Euler's
-   homogeneity reduction `TauCeti.laplaceBeltrami_comp_coe_sphere_of_smul` and
-   `MvPolynomial.laplacian_eval_euclidean`.
-2. **Orthogonality.** For `m ≥ 1`, the sequence `d ↦ d (d + m - 1)` is strictly increasing
-   (`TauCeti.strictMono_natCast_mul_add_sub_one`), so Green's second identity for
-   `riemannianVolume` forces spherical harmonics of distinct degrees (and, more generally, any `C²`
-   eigenfunction with `Δ_{Sᵐ} g = -λ g` and `λ ≠ d (d + m - 1)`) to be `L²`-orthogonal to
-   degree-`d` spherical harmonics (`TauCeti.integral_harmonicSphereRestriction_mul_eq_zero`, and
-   `TauCeti.inner_toLp_harmonicSphereRestriction_eq_zero` over any `[RCLike 𝕜]`).
-3. **Complete `C²` eigenspace classification (`m ≥ 1`).** Combining `L²` completeness of spherical
-   harmonics (`TauCeti.eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero`) with
-   orthogonal projection onto the finite-dimensional degree-`d` harmonic subspace in `L²(Sᵐ, ℝ)`
-   identifies the full `C²` eigenspace of `-d (d + m - 1)` with the range of
-   `harmonicSphereRestriction σ d`
-   (`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`), and every nonzero
-   `C²` solution of `Δ_{Sᵐ} f = -λ f` has `λ = d (d + m - 1)` and comes from a degree-`d` harmonic
-   homogeneous polynomial (`TauCeti.eq_harmonicSphereRestriction_of_laplaceBeltrami_eq_neg_mul`).
-   The hypothesis `1 ≤ m` is sharp: on `S⁰ = {±1}` the Laplace–Beltrami operator vanishes
-   identically while `f(1) = 1, f(-1) = 2` is neither constant (`d = 0`) nor odd (`d = 1`).
+1. *Smoothness and eigenvalue equation.* Every restricted harmonic homogeneous polynomial of degree
+   $`d` is analytic on $`S^m` and satisfies
+   $`\Delta_{S^m}(\operatorname{harmonicSphereRestriction}(\sigma, d, p)) = -d(d + m - 1, \operatorname{harmonicSphereRestriction}(\sigma, d, p))`
+   for every $`m \ge 0` ({forward}`TauCeti.laplaceBeltrami_harmonicSphereRestriction`), obtained
+   from Euler's homogeneity reduction {name}`TauCeti.laplaceBeltrami_comp_coe_sphere_of_smul` and
+   {name}`MvPolynomial.laplacian_eval_euclidean`.
+2. *Orthogonality.* For $`m \ge 1`, the sequence $`d \mapsto d (d + m - 1)` is strictly increasing
+   ({forward}`TauCeti.strictMono_natCast_mul_add_sub_one`), so Green's second identity for
+   {name}`TauCeti.riemannianVolume` forces spherical harmonics of distinct degrees (and, more
+   generally, any $`C^2` eigenfunction with $`\Delta_{S^m} g = -\lambda g` and
+   $`\lambda \ne d(d + m - 1)`) to be $`L^2`-orthogonal to degree-$`d` spherical harmonics
+   ({forward}`TauCeti.integral_harmonicSphereRestriction_mul_eq_zero`, and
+   {forward}`TauCeti.inner_toLp_harmonicSphereRestriction_eq_zero` over any
+   {forward_lean}`[RCLike 𝕜]`).
+3. *Complete $`C^2` eigenspace classification ($`m \ge 1`).* Combining $`L^2` completeness of
+   spherical harmonics
+   ({name}`TauCeti.eq_zero_of_forall_inner_toLp_harmonicSphereRestriction_eq_zero`) with orthogonal
+   projection onto the finite-dimensional degree-$`d` harmonic subspace in $`L^2(S^m, \mathbb{R})`
+   identifies the full $`C^2` eigenspace of $`-d(d + m - 1)` with the range of
+   $`\operatorname{harmonicSphereRestriction}(\sigma, d)`
+   ({forward}`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`), and every
+   nonzero $`C^2` solution of $`\Delta_{S^m} f = -\lambda f` has $`\lambda = d(d + m - 1)` and comes
+   from a degree-$`d` harmonic homogeneous polynomial
+   ({forward}`TauCeti.eq_harmonicSphereRestriction_of_laplaceBeltrami_eq_neg_mul`). The hypothesis
+   $`1 \le m` is sharp: on $`S^0 = \{\pm 1\}` the Laplace–Beltrami operator vanishes identically
+   while $`f(1) = 1, f(-1) = 2` is neither constant ($`d = 0`) nor odd ($`d = 1`).
 
 ## Main results
 
-* `MvPolynomial.contMDiff_sphereEval`, `TauCeti.contMDiff_harmonicSphereRestriction`:
-  polynomial restrictions and spherical harmonics are `C^k` (`k : ℕ∞ω`) on `Sᵐ`.
-* `TauCeti.laplaceBeltrami_harmonicSphereRestriction`: degree-`d` spherical harmonics satisfy
-  `Δ_{Sᵐ} f = -d (d + m - 1) f`.
-* `TauCeti.integral_harmonicSphereRestriction_mul_eq_zero`,
-  `TauCeti.inner_toLp_harmonicSphereRestriction_eq_zero`: orthogonality of distinct degrees
-  (`m ≥ 1`, over `ℝ` and any `[RCLike 𝕜]`).
-* `TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`,
-  `TauCeti.eq_harmonicSphereRestriction_of_laplaceBeltrami_eq_neg_mul`: complete `C²` eigenspace
-  identification on `Sᵐ` (`m ≥ 1`).
+* {forward}`MvPolynomial.contMDiff_sphereEval`,
+  {forward}`TauCeti.contMDiff_harmonicSphereRestriction`: polynomial restrictions and spherical
+  harmonics are $`C^k` ($`k \in \mathbb{N} \cup \{\infty, \omega\}`) on $`S^m`.
+* {forward}`TauCeti.laplaceBeltrami_harmonicSphereRestriction`: degree-$`d` spherical harmonics
+  satisfy $`\Delta_{S^m} f = -d (d + m - 1) f`.
+* {forward}`TauCeti.integral_harmonicSphereRestriction_mul_eq_zero`,
+  {forward}`TauCeti.inner_toLp_harmonicSphereRestriction_eq_zero`: orthogonality of distinct degrees
+  ($`m \ge 1`, over $`\mathbb{R}` and any {forward_lean}`[RCLike 𝕜]`).
+* {forward}`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`,
+  {forward}`TauCeti.eq_harmonicSphereRestriction_of_laplaceBeltrami_eq_neg_mul`: complete $`C^2`
+  eigenspace identification on $`S^m` ($`m \ge 1`).
 
 ## References
 
-* M. E. Taylor, *Introduction to Lie Groups*, §8.2, Proposition 8.2.1 (spherical harmonics and the
+* M. E. Taylor, _Introduction to Lie Groups_, §8.2, Proposition 8.2.1 (spherical harmonics and the
   spectrum of the round Laplacian).
-* S. Axler, P. Bourdon and W. Ramey, *Harmonic Function Theory*, 2nd ed., Springer (2001),
-  Chapter 5 (spherical harmonics and `L²` decomposition on the unit sphere).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapters 2
+* S. Axler, P. Bourdon and W. Ramey, _Harmonic Function Theory_, 2nd ed., Springer (2001),
+  Chapter 5 (spherical harmonics and $`L^2` decomposition on the unit sphere).
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapters 2
   and 8 (round metric, Riemannian volume, and Green's identities).
 -/
 
@@ -82,8 +91,8 @@ noncomputable section
 
 namespace MvPolynomial
 
-/-- Restricting a polynomial over a normed commutative `ℝ`-algebra to the unit round sphere gives a
-`C^k` map for every `k : ℕ∞ω` (including `ω` and `∞`). -/
+/-- Restricting a polynomial over a normed commutative $`\mathbb{R}`-algebra to the unit round
+sphere gives a $`C^k` map for every {lean}`k : ℕ∞ω` (including $`\omega` and $`\infty`). -/
 theorem contMDiff_sphereEval {σ R : Type*} [Fintype σ] {m : ℕ}
     [Fact (finrank ℝ (EuclideanSpace ℝ σ) = m + 1)] [NormedCommRing R] [NormedAlgebra ℝ R]
     {k : ℕ∞ω} (p : MvPolynomial σ R) :
@@ -98,8 +107,8 @@ end MvPolynomial
 
 namespace TauCeti
 
-/-- Every spherical harmonic in the image of `MvPolynomial.harmonicSphereRestriction` is `C^k` on
-the round sphere for every `k : ℕ∞ω` (in particular analytic and `C^∞`). -/
+/-- Every spherical harmonic in the image of {name}`MvPolynomial.harmonicSphereRestriction` is
+$`C^k` on the round sphere for every {lean}`k : ℕ∞ω` (in particular analytic and $`C^{\infty}`). -/
 theorem contMDiff_harmonicSphereRestriction {σ R : Type*} [Fintype σ] {m : ℕ}
     [Fact (finrank ℝ (EuclideanSpace ℝ σ) = m + 1)] [NormedCommRing R] [NormedAlgebra ℝ R]
     {k : ℕ∞ω} (d : ℕ) (p : MvPolynomial.harmonicSubmodule σ R d) :
@@ -111,10 +120,11 @@ section Eigenvalue
 
 variable {σ : Type*} [Fintype σ] {m : ℕ} [Fact (finrank ℝ (EuclideanSpace ℝ σ) = m + 1)]
 
-/-- **Spherical harmonics are round Laplace–Beltrami eigenfunctions.** Every real harmonic
-homogeneous polynomial `p` of degree `d` restricts on `Sᵐ` to an eigenfunction of
-`Manifold.laplaceBeltrami (𝓡 m)` with eigenvalue `-d (d + m - 1)` (`Δ_{Sᵐ} f = -d (d + m - 1) f`),
-valid for every `m : ℕ` and `d : ℕ`. -/
+/-- *Spherical harmonics are round Laplace–Beltrami eigenfunctions.* Every real harmonic homogeneous
+polynomial {lean}`p` of degree {lean}`d` restricts on $`S^m` to an eigenfunction of
+{lean}`Manifold.laplaceBeltrami (𝓡 m) (M := sphere (0 : EuclideanSpace ℝ σ) 1)` with eigenvalue
+$`-d(d + m - 1)` ($`\Delta_{S^m} f = -d (d + m - 1) f`), valid for every
+$`m : \mathbb{N}` and $`d : \mathbb{N}`. -/
 theorem laplaceBeltrami_harmonicSphereRestriction (d : ℕ)
     (p : MvPolynomial.harmonicSubmodule σ ℝ d) (x : sphere (0 : EuclideanSpace ℝ σ) 1) :
     Manifold.laplaceBeltrami (𝓡 m) (MvPolynomial.harmonicSphereRestriction σ d p) x =
@@ -141,8 +151,8 @@ theorem laplaceBeltrami_harmonicSphereRestriction (d : ℕ)
   simp only [Function.comp_apply, F]
   ring
 
-/-- For `1 ≤ m`, the eigenvalues `d ↦ d (d + m - 1)` of `-Δ_{Sᵐ}` are strictly increasing in the
-degree `d : ℕ`. -/
+/-- For $`1 \le m`, the eigenvalues $`d \mapsto d (d + m - 1)` of $`-\Delta_{S^m}` are strictly
+increasing in the degree $`d : \mathbb{N}`. -/
 theorem strictMono_natCast_mul_add_sub_one {m : ℕ} (hm : 1 ≤ m) :
     StrictMono fun d : ℕ ↦ (d : ℝ) * ((d : ℝ) + m - 1) := by
   intro d₁ d₂ hd
@@ -150,8 +160,9 @@ theorem strictMono_natCast_mul_add_sub_one {m : ℕ} (hm : 1 ≤ m) :
   have hm_ge : (1 : ℝ) ≤ m := Nat.one_le_cast.2 hm
   nlinarith [hd_lt, hm_ge, Nat.cast_nonneg (α := ℝ) d₁]
 
-/-- Any `C²` function `g` on `Sᵐ` satisfying `Δ_{Sᵐ} g = -λ g` with `λ ≠ d (d + m - 1)` is
-`L²`-orthogonal (with respect to `riemannianVolume`) to every degree-`d` spherical harmonic. -/
+/-- Any $`C^2` function {lean}`g` on $`S^m` satisfying $`\Delta_{S^m} g = -\lambda g` with
+$`\lambda \ne d(d + m - 1)` is $`L^2`-orthogonal (with respect to {name}`riemannianVolume`) to every
+degree-{lean}`d` spherical harmonic. -/
 theorem integral_harmonicSphereRestriction_mul_eq_zero_of_laplaceBeltrami_eq_neg_mul
     {g : sphere (0 : EuclideanSpace ℝ σ) 1 → ℝ} (hg : ContMDiff (𝓡 m) 𝓘(ℝ, ℝ) 2 g) {lam : ℝ}
     (heig : ∀ x, Manifold.laplaceBeltrami (𝓡 m) g x = -lam * g x) {d : ℕ}
@@ -164,8 +175,8 @@ theorem integral_harmonicSphereRestriction_mul_eq_zero_of_laplaceBeltrami_eq_neg
     (contMDiff_harmonicSphereRestriction d p) (HasCompactSupport.of_compactSpace _) hg
     (fun x ↦ by rw [laplaceBeltrami_harmonicSphereRestriction]; ring) heig hlam.symm
 
-/-- Spherical harmonics of distinct degrees on `Sᵐ` (`m ≥ 1`) are orthogonal with respect to the
-round `riemannianVolume`. -/
+/-- Spherical harmonics of distinct degrees on $`S^m` ($`m \ge 1`) are orthogonal with respect to
+the round {name}`riemannianVolume`. -/
 theorem integral_harmonicSphereRestriction_mul_eq_zero (hm : 1 ≤ m) {d₁ d₂ : ℕ} (hd : d₁ ≠ d₂)
     (p₁ : MvPolynomial.harmonicSubmodule σ ℝ d₁) (p₂ : MvPolynomial.harmonicSubmodule σ ℝ d₂) :
     ∫ x, MvPolynomial.harmonicSphereRestriction σ d₁ p₁ x *
@@ -176,8 +187,8 @@ theorem integral_harmonicSphereRestriction_mul_eq_zero (hm : 1 ≤ m) {d₁ d₂
     (fun x ↦ by rw [laplaceBeltrami_harmonicSphereRestriction]; ring)
     ((strictMono_natCast_mul_add_sub_one hm).injective.ne hd.symm) p₁
 
-/-- In `L²(Sᵐ, 𝕜)` with the round Riemannian volume (`m ≥ 1`, `[RCLike 𝕜]`), spherical harmonics of
-distinct degrees are orthogonal. -/
+/-- In $`L^2(S^m, \mathbb{k})` with the round Riemannian volume ($`m \ge 1`, {lean}`[RCLike 𝕜]`),
+spherical harmonics of distinct degrees are orthogonal. -/
 theorem inner_toLp_harmonicSphereRestriction_eq_zero {𝕜 : Type*} [RCLike 𝕜] (hm : 1 ≤ m)
     {d₁ d₂ : ℕ} (hd : d₁ ≠ d₂) (p₁ : MvPolynomial.harmonicSubmodule σ 𝕜 d₁)
     (p₂ : MvPolynomial.harmonicSubmodule σ 𝕜 d₂) :
@@ -228,9 +239,9 @@ section Completeness
 
 variable {σ : Type*} [Fintype σ] {m : ℕ} [Fact (finrank ℝ (EuclideanSpace ℝ σ) = m + 1)]
 
-/-- **Complete `C²` degree-`d` eigenspace identification on the round sphere (`m ≥ 1`).** A `C²`
-function `f : Sᵐ → ℝ` satisfies `Δ_{Sᵐ} f = -d (d + m - 1) f` if and only if it is the restriction
-of a real harmonic homogeneous polynomial of degree `d`. -/
+/-- *Complete $`C^2` degree-{lean}`d` eigenspace identification on the round sphere ($`m \ge 1`).* A
+$`C^2` function $`f : S^m \to \mathbb{R}` satisfies $`\Delta_{S^m} f = -d (d + m - 1) f` if and only
+if it is the restriction of a real harmonic homogeneous polynomial of degree {lean}`d`. -/
 theorem laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction (hm : 1 ≤ m) (d : ℕ)
     {f : sphere (0 : EuclideanSpace ℝ σ) 1 → ℝ} (hf : ContMDiff (𝓡 m) 𝓘(ℝ, ℝ) 2 f) :
     (∀ x, Manifold.laplaceBeltrami (𝓡 m) f x = -(d : ℝ) * ((d : ℝ) + m - 1) * f x) ↔
@@ -262,9 +273,10 @@ theorem laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction (hm : 1 
   · rintro ⟨p, rfl⟩ x
     exact laplaceBeltrami_harmonicSphereRestriction d p x
 
-/-- **Smooth/`C²` eigenfunctions of the round sphere (`m ≥ 1`).** Every nonzero `C²` function `f`
-on the unit round sphere `Sᵐ` satisfying `Δ_{Sᵐ} f = -λ f` has `λ = d (d + m - 1)` for some degree
-`d : ℕ` and is the restriction of a real harmonic homogeneous polynomial of degree `d`. -/
+/-- *Smooth/$`C^2` eigenfunctions of the round sphere ($`m \ge 1`).* Every nonzero $`C^2` function
+{lean}`f` on the unit round sphere $`S^m` satisfying $`\Delta_{S^m} f = -\lambda f` has
+$`\lambda = d(d + m - 1)` for some degree $`d : \mathbb{N}` and is the restriction of a real
+harmonic homogeneous polynomial of degree $`d`. -/
 theorem eq_harmonicSphereRestriction_of_laplaceBeltrami_eq_neg_mul (hm : 1 ≤ m)
     (f : sphere (0 : EuclideanSpace ℝ σ) 1 → ℝ) (hf : ContMDiff (𝓡 m) 𝓘(ℝ, ℝ) 2 f) (hf0 : f ≠ 0)
     {lam : ℝ} (heig : ∀ x, Manifold.laplaceBeltrami (𝓡 m) f x = -lam * f x) :

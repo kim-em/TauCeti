@@ -8,19 +8,22 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Quotient
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identifying an intrinsic normal bundle with another vector bundle
 
-Let `f : M → N` be an embedding between finite-dimensional manifolds and `E₂` a vector bundle
-over `M`. A family of continuous linear maps `g x : T_(f x) N → E₂ x`, each with kernel exactly
-the tangent range `df_x(T_x M)` and with target of the dimension of the normal space, identifies
-each normal space with the fibre `E₂ x` (`Manifold.IsImmersion.normalSpaceEquivOfKer`).
-If `⟨x, v⟩ ↦ ⟨x, g x v⟩` is `C^m` on the pulled-back ambient tangent bundle, these fibrewise
-equivalences are `C^m` on the intrinsic normal bundle
-(`TauCeti.SmoothEmbedding.contMDiff_normalSpaceEquivOfKer`), so they assemble into a
-`C^m` diffeomorphism of total spaces over the identity of `M`
-(`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer`).
+Let $`f : M \to N` be an embedding between finite-dimensional manifolds and $`E_2` a vector bundle
+over $`M`. A family of continuous linear maps $`g x : T_{f x} N \to E_2 x`, each with kernel exactly
+the tangent range $`df_x(T_x M)` and with target of the dimension of the normal space, identifies
+each normal space with the fibre $`E_2 x` ({name}`Manifold.IsImmersion.normalSpaceEquivOfKer`). If
+$`\langle x, v\rangle \mapsto \langle x, g x v\rangle` is $`C^m` on the pulled-back ambient tangent
+bundle, these fibrewise equivalences are $`C^m` on the intrinsic normal bundle
+({forward}`TauCeti.SmoothEmbedding.contMDiff_normalSpaceEquivOfKer`), so they assemble into a $`C^m`
+diffeomorphism of total spaces over the identity of $`M`
+({forward}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer`).
 
 This is the common form of the identifications of the normal bundle of a Lagrangian embedding
 with its cotangent bundle, and of a Legendrian embedding with the cotangent bundle plus a trivial
@@ -52,11 +55,11 @@ variable {𝕜 E V P W H G M N : Type*} [NontriviallyNormedField 𝕜] [Complete
   (f : SmoothEmbedding I J n M N)
 
 omit [VectorBundle 𝕜 W E₂] in
-/-- **The identification of the normal bundle by a smooth family of maps is smooth.** For a
-`C^n` embedding with `m + 1 ≤ n` and a family `g x : T_(f x) N → E₂ x` with kernels the tangent
-ranges, if `⟨x, v⟩ ↦ ⟨x, g x v⟩` is `C^m` on the pulled-back ambient tangent bundle, then the
-induced map from the intrinsic normal bundle, with model fibre `P` of the codimension, to `E₂` is
-`C^m`. -/
+/-- *The identification of the normal bundle by a smooth family of maps is smooth.* For a $`C^n`
+embedding with $`m + 1 \le n` and a family $`g x : T_{f x} N \to E_2 x` with kernels the tangent
+ranges, if $`\langle x, v\rangle \mapsto \langle x, g x v\rangle` is $`C^m` on the pulled-back
+ambient tangent bundle, then the induced map from the intrinsic normal bundle, with model fibre
+{lean}`P` of the codimension, to {lean}`E₂` is $`C^m`. -/
 theorem contMDiff_normalSpaceEquivOfKer (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : finrank 𝕜 P = finrank 𝕜 V - finrank 𝕜 E) (g : ∀ x, TangentSpace J (f x) →L[𝕜] E₂ x)
     (hg : ∀ x v, g x v = 0 ↔ v ∈ f.isImmersion.tangentRange x hn)
@@ -77,11 +80,11 @@ theorem contMDiff_normalSpaceEquivOfKer (hn : n ≠ 0) (hm : m + 1 ≤ n)
   exact congrArg (TotalSpace.mk' W x)
     (f.isImmersion.normalSpaceEquivOfKer_normalClass x hn (g x) (hg x) (hgdim x) v)
 
-/-- **The normal bundle is diffeomorphic to any bundle it is identified with by a smooth family of
-maps.** For a `C^n` embedding with `m + 1 ≤ n` and a family `g x : T_(f x) N → E₂ x` with kernels
-the tangent ranges which is `C^m` on the pulled-back ambient tangent bundle, the intrinsic normal
-bundle, with model fibre `P` of the codimension, is `C^m`-diffeomorphic to `E₂` over the identity
-of `M`, by `[v] ↦ g x v` on each fibre. -/
+/-- *The normal bundle is diffeomorphic to any bundle it is identified with by a smooth family of
+maps.* For a $`C^n` embedding with $`m + 1 \le n` and a family $`g x : T_{f x} N \to E_2 x` with
+kernels the tangent ranges which is $`C^m` on the pulled-back ambient tangent bundle, the intrinsic
+normal bundle, with model fibre {lean}`P` of the codimension, is $`C^m`-diffeomorphic to {lean}`E₂`
+over the identity of {lean}`M`, by $`[v] \mapsto g x v` on each fibre. -/
 def normalBundleDiffeomorphOfKer (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : finrank 𝕜 P = finrank 𝕜 V - finrank 𝕜 E) (g : ∀ x, TangentSpace J (f x) →L[𝕜] E₂ x)
     (hg : ∀ x v, g x v = 0 ↔ v ∈ f.isImmersion.tangentRange x hn)
@@ -98,7 +101,7 @@ def normalBundleDiffeomorphOfKer (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (fun x ↦ f.isImmersion.normalSpaceEquivOfKer x hn (g x) (hg x) (hgdim x))
     (f.contMDiff_normalSpaceEquivOfKer hn hm hdim g hg hgdim hgs)
 
-/-- The diffeomorphism sends a normal vector at `x` to the corresponding vector of `E₂ x`. -/
+/-- The diffeomorphism sends a normal vector at $`x` to the corresponding vector of $`E_2 x`. -/
 @[simp]
 theorem normalBundleDiffeomorphOfKer_apply (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : finrank 𝕜 P = finrank 𝕜 V - finrank 𝕜 E) (g : ∀ x, TangentSpace J (f x) →L[𝕜] E₂ x)
@@ -117,8 +120,8 @@ theorem normalBundleDiffeomorphOfKer_apply (hn : n ≠ 0) (hm : m + 1 ≤ n)
   let := f.normalSpaceVectorBundle hn hdim
   exact TauCeti.bundleDiffeomorph_apply _ _ p
 
-/-- The inverse diffeomorphism sends a vector of `E₂ x` to the corresponding normal vector at
-`x`. -/
+/-- The inverse diffeomorphism sends a vector of $`E_2 x` to the corresponding normal vector at
+$`x`. -/
 @[simp]
 theorem normalBundleDiffeomorphOfKer_symm_apply (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : finrank 𝕜 P = finrank 𝕜 V - finrank 𝕜 E) (g : ∀ x, TangentSpace J (f x) →L[𝕜] E₂ x)

@@ -11,27 +11,30 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import all TauCeti.Geometry.Manifold.Riemannian.Sol.Basic
 
+set_option doc.verso true
+
 /-!
 # The Levi-Civita connection of Sol
 
 Compute the Levi-Civita derivative of constant coordinate fields for the metric
-`exp (2z) dx² + exp (-2z) dy² + dz²`, and its Christoffel map in the global coordinates.
+$`\exp (2z) dx^2 + \exp (-2z) dy^2 + dz^2`, and its Christoffel map in the global coordinates.
 These coefficients are the input for curvature computations and for the geodesic equation
 of Sol. The Christoffel map takes the field value first and the differentiation direction
 second, following the local-frame convention.
 
 The calculation uses Mathlib's Levi-Civita connection, characterized by the Koszul formula
-`CovariantDerivative.two_inner_leviCivitaConnection_eq_koszul`. Constant coordinate fields
-commute, but their metric inner products vary with height. This follows the constant-field
-Koszul calculation in `TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Connection`;
-the chart-frame identification uses the model-space trivializations as in
-`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean`.
+{name}`CovariantDerivative.two_inner_leviCivitaConnection_eq_koszul`. Constant coordinate fields
+commute, but their metric inner products vary with height. This follows the constant-field Koszul
+calculation in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.UpperHalfSpace.Connection`; the
+chart-frame identification uses the model-space trivializations as in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Geodesic.Euclidean`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 5
   (the Koszul formula and Christoffel symbols).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983), 401–487
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983), 401–487
   (the Sol geometry and its metric).
 -/
 
@@ -47,7 +50,7 @@ namespace TauCeti.Sol
 local notation "P" => ℝ × ℝ × ℝ
 local notation "J" => 𝓘(ℝ, P)
 
-/-- The vector field with constant value `v` in the global coordinates of Sol. -/
+/-- The vector field with constant value {lean}`v` in the global coordinates of Sol. -/
 def constantField (v : P) (p : Sol) : TangentSpace J p :=
   (tangentSpaceCastModel J p).symm v
 
@@ -130,7 +133,7 @@ private theorem mvfderiv_inner_constantField (u v w : P) (p : Sol) :
 
 /-- The Levi-Civita derivative of a constant coordinate field on Sol. The horizontal
 coefficients couple the horizontal and vertical directions; the vertical coefficient is
-`-exp (2z) u₁ v₁ + exp (-2z) u₂ v₂`. -/
+$`-\exp (2z) u_1 v_1 + \exp (-2z) u_2 v_2`. -/
 @[simp] theorem leviCivitaConnection_const_apply (p : Sol) (u v : P) :
     tangentSpaceCastModel J p
       (leviCivitaConnection J Sol

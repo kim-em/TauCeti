@@ -11,49 +11,59 @@ import TauCeti.Geometry.Manifold.ContMDiff.LeftInverse
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal bundles from local defining functions
 
-Let `f : M → N` be an embedding of positive regularity into a finite-dimensional manifold, and
-let `P` be a space whose dimension is the codimension of `f`. A *local defining function* near a
-point of `M` is a map `g : N → P` which is constant on the image of `f` near that point and whose
-differential there is onto, so that the image of `f` is locally a regular level set of `g`.
-`TauCeti.SmoothEmbedding.DefiningFunctions` is a point-indexed atlas of such functions: for every
-`x : M`, a defining function `φ x` valid on an open neighbourhood `φ.baseSet x` of `x`. For a
-complex hypersurface of a complex manifold, `P = ℂ` and the `φ x` are local holomorphic equations.
+Let $`f : M \to N` be an embedding of positive regularity into a finite-dimensional manifold, and
+let $`P` be a space whose dimension is the codimension of $`f`. A _local defining function_ near a
+point of $`M` is a map $`g : N \to P` which is constant on the image of $`f` near that point and
+whose differential there is onto, so that the image of $`f` is locally a regular level set of $`g`.
+{forward}`TauCeti.SmoothEmbedding.DefiningFunctions` is a point-indexed atlas of such functions: for
+every $`x : M`, a defining function $`\varphi x` valid on an open neighbourhood
+$`\operatorname{baseSet}_{\varphi}(x)` of $`x`. For a complex hypersurface of a complex manifold,
+$`P = \mathbb{C}` and the $`\varphi x` are local holomorphic equations.
 
-The differential of `φ x` identifies the intrinsic normal space `T_(f y) N / df(T_y M)` at a point
-`y` of `φ.baseSet x` with `P` (`TauCeti.SmoothEmbedding.DefiningFunctions.normalEquiv`). Two
-defining functions are related on their overlap by the transition
-`TauCeti.SmoothEmbedding.DefiningFunctions.coordChange`, the linear automorphism of `P` sending
-`d(φ x₀)(v)` to `d(φ x₁)(v)`. These transitions are `C^m` when `m + 1 ≤ n`
-(`contMDiffOn_coordChange`), and for scalar defining functions they are multiplication by the
-ratio of the normal derivatives (`coordChange_apply_eq_div_mul`). They form the vector-bundle
-core `TauCeti.SmoothEmbedding.DefiningFunctions.core`, the *transition-cocycle model* of the
-normal bundle, which is a `C^m` vector bundle (`isContMDiff_core`).
+The differential of $`\varphi x` identifies the intrinsic normal space $`T_{f y} N / df(T_y M)` at a
+point $`y` of $`\operatorname{baseSet}_{\varphi}(x)` with $`P`
+({forward}`TauCeti.SmoothEmbedding.DefiningFunctions.normalEquiv`). Two defining functions are
+related on their overlap by the transition
+{forward}`TauCeti.SmoothEmbedding.DefiningFunctions.coordChange`, the linear automorphism of $`P`
+sending $`d(\varphi x_0)(v)` to $`d(\varphi x_1)(v)`. These transitions are $`C^m` when
+$`m + 1 \le n`
+({forward (full := TauCeti.SmoothEmbedding.DefiningFunctions.contMDiffOn_coordChange)}`contMDiffOn_coordChange`),
+and for scalar defining functions they are multiplication by the ratio of the normal derivatives
+({forward (full := TauCeti.SmoothEmbedding.DefiningFunctions.coordChange_apply_eq_div_mul)}`coordChange_apply_eq_div_mul`).
+They form the vector-bundle core {forward}`TauCeti.SmoothEmbedding.DefiningFunctions.core`, the
+_transition-cocycle model_ of the normal bundle, which is a $`C^m` vector bundle
+({forward (full := TauCeti.SmoothEmbedding.DefiningFunctions.isContMDiff_core)}`isContMDiff_core`).
 
-The main result, `TauCeti.SmoothEmbedding.DefiningFunctions.normalBundleDiffeomorph`, identifies
-the intrinsic normal bundle, with its quotient topology and its atlas of complementary normal
-coordinates, `C^m`-diffeomorphically over the identity of `M` with the transition-cocycle model:
-in the chart at `x₀` of the model, a normal vector is read through the differential of the
-defining function `φ x₀` (`localTriv_core_normalBundleDiffeomorph`). Every embedding has such an
-atlas (`TauCeti.SmoothEmbedding.nonempty_definingFunctions`): in charts in which the embedding is
-the inclusion `u ↦ (u, 0)`, the second coordinate is a defining function.
+The main result, {forward}`TauCeti.SmoothEmbedding.DefiningFunctions.normalBundleDiffeomorph`,
+identifies the intrinsic normal bundle, with its quotient topology and its atlas of complementary
+normal coordinates, $`C^m`-diffeomorphically over the identity of $`M` with the transition-cocycle
+model: in the chart at $`x_0` of the model, a normal vector is read through the differential of the
+defining function $`\varphi x_0`
+({forward (full := TauCeti.SmoothEmbedding.DefiningFunctions.localTriv_core_normalBundleDiffeomorph)}`localTriv_core_normalBundleDiffeomorph`).
+Every embedding has such an atlas ({forward}`TauCeti.SmoothEmbedding.nonempty_definingFunctions`):
+in charts in which the embedding is the inclusion $`u \mapsto (u, 0)`, the second coordinate is a
+defining function.
 
-Over `𝕜 = ℂ` with `m = n = ∞` all of this is holomorphic. The normal bundle of a complex
-hypersurface is then biholomorphic to the holomorphic line bundle whose transition functions are
-the ratios `∂_ν g₁ / ∂_ν g₀` of the normal derivatives of local equations. This is the cocycle
-through which the adjunction formula compares the normal bundle with the line bundle of the
-hypersurface; that comparison is not made here.
+Over $`\mathbb{k} = \mathbb{C}` with $`m = n = \infty` all of this is holomorphic. The normal bundle
+of a complex hypersurface is then biholomorphic to the holomorphic line bundle whose transition
+functions are the ratios $`\partial_\nu g_1 / \partial_\nu g_0` of the normal derivatives of local
+equations. This is the cocycle through which the adjunction formula compares the normal bundle with
+the line bundle of the hypersurface; that comparison is not made here.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 5 (embedded
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 5 (embedded
   submanifolds, slice charts and local defining functions).
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.4 (the normal
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.4 (the normal
   bundle of a hypersurface and the adjunction formula).
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1,
   Section 1 (normal bundles of submanifolds and line bundles of divisors).
 -/
 
@@ -75,29 +85,31 @@ variable {𝕜 E V P H G M N : Type*} [NontriviallyNormedField 𝕜]
   {n m : ℕ∞ω}
 
 variable (P) in
-/-- A point-indexed atlas of local defining functions for the image of an embedding
-`f : M → N`: for every `x : M`, a `C^n` map `φ x : N → P` which is constant on the image of `f`
-near every point `y` of an open neighbourhood `φ.baseSet x` of `x`, and whose differential at
-`f y` is onto. When `P` has the dimension of the codimension of `f`, the image of `f` is locally
-the regular level set of `φ x`. For a complex hypersurface, `P = ℂ` and `φ x` is a local
-holomorphic equation of the hypersurface. -/
+/-- A point-indexed atlas of local defining functions for the image of an embedding $`f : M \to N`:
+for every $`x : M`, a $`C^n` map $`\varphi x : N \to P` which is constant on the image of {lean}`f`
+near every point $`y` of an open neighbourhood $`\operatorname{baseSet}_{\varphi}(x)` of $`x`, and
+whose differential at $`f(y)` is onto. When {lean}`P` has the dimension of the codimension of
+{lean}`f`, the image of {lean}`f` is locally the regular level set of $`\varphi x`. For a complex
+hypersurface, $`P = \mathbb{C}` and $`\varphi x` is a local holomorphic equation of the
+hypersurface. -/
 structure DefiningFunctions (f : SmoothEmbedding I J n M N) where
-  /-- The open set of `M` on which the defining function chosen at `x` cuts out the image. -/
+  /-- The open set of {lean}`M` on which the defining function chosen at $`x` cuts out the image. -/
   baseSet : M → Set M
   /-- Each base set is open. -/
   isOpen_baseSet (x : M) : IsOpen (baseSet x)
   /-- Each point lies in its own base set. -/
   mem_baseSet (x : M) : x ∈ baseSet x
-  /-- The defining function chosen at `x`. -/
+  /-- The defining function chosen at $`x`. -/
   toFun : M → N → P
-  /-- The defining function chosen at `x` is `C^n` at the image of every point of its base set. -/
+  /-- The defining function chosen at {lean}`x` is $`C^n` at the image of every point of its base
+  set. -/
   contMDiffAt (x : M) {y : M} (hy : y ∈ baseSet x) : ContMDiffAt J 𝓘(𝕜, P) n (toFun x) (f y)
-  /-- The defining function chosen at `x` is constant on the image of `f` near every point of its
-  base set. -/
+  /-- The defining function chosen at {lean}`x` is constant on the image of {lean}`f` near every
+  point of its base set. -/
   eventually_eq (x : M) {y : M} (hy : y ∈ baseSet x) :
     ∀ᶠ z in 𝓝 y, toFun x (f z) = toFun x (f y)
-  /-- The differential of the defining function chosen at `x` is onto at the image of every point
-  of its base set. -/
+  /-- The differential of the defining function chosen at {lean}`x` is onto at the image of every
+  point of its base set. -/
   isRegularPoint (x : M) {y : M} (hy : y ∈ baseSet x) :
     IsRegularPoint J 𝓘(𝕜, P) (toFun x) (f y)
 
@@ -113,12 +125,12 @@ instance : CoeFun (f.DefiningFunctions P) (fun _ ↦ M → N → P) :=
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 V] (φ : f.DefiningFunctions P) (hn : n ≠ 0)
   (hdim : finrank 𝕜 E + finrank 𝕜 P = finrank 𝕜 V)
 
-/-- The identification of the normal space at `y` with `P` by the differential of the defining
-function chosen at `x`, for `y` in its base set. -/
+/-- The identification of the normal space at {lean}`y` with {lean}`P` by the differential of the
+defining function chosen at {lean}`x`, for {lean}`y` in its base set. -/
 def normalEquiv (x : M) {y : M} (hy : y ∈ φ.baseSet x) : f.isImmersion.NormalSpace y hn ≃L[𝕜] P :=
   f.normalSpaceEquivOfLevel y hn (φ.eventually_eq x hy) (φ.isRegularPoint x hy) hdim
 
-/-- The defining function chosen at `x` sends the normal class of an ambient tangent vector to
+/-- The defining function chosen at {lean}`x` sends the normal class of an ambient tangent vector to
 its differential. -/
 @[simp]
 theorem normalEquiv_normalClass (x : M) {y : M} (hy : y ∈ φ.baseSet x)
@@ -127,10 +139,10 @@ theorem normalEquiv_normalClass (x : M) {y : M} (hy : y ∈ φ.baseSet x)
       mfderiv J 𝓘(𝕜, P) (φ x) (f y) v :=
   f.normalSpaceEquivOfLevel_normalClass y hn _ _ hdim v
 
-/-- The transition from the defining function chosen at `x₀` to the one chosen at `x₁`: at a
-point `y` of both base sets it is the linear automorphism of `P` sending `d(φ x₀)(v)` to
-`d(φ x₁)(v)` for every ambient tangent vector `v` at `f y`. Outside the overlap it is the
-identity. -/
+/-- The transition from the defining function chosen at {lean}`x₀` to the one chosen at {lean}`x₁`:
+at a point {lean}`y` of both base sets it is the linear automorphism of {lean}`P` sending
+$`d(\varphi x_0)(v)` to $`d(\varphi x_1)(v)` for every ambient tangent vector $`v` at {lean}`f y`.
+Outside the overlap it is the identity. -/
 def coordChange (x₀ x₁ y : M) : P →L[𝕜] P :=
   open scoped Classical in
   if h : y ∈ φ.baseSet x₀ ∩ φ.baseSet x₁ then
@@ -145,10 +157,10 @@ theorem coordChange_normalEquiv {x₀ x₁ y : M} (h₀ : y ∈ φ.baseSet x₀)
       φ.normalEquiv hn hdim x₁ h₁ v := by
   simp [coordChange, h₀, h₁]
 
-/-- **The transition law of defining functions.** The transition from the defining function
-chosen at `x₀` to the one chosen at `x₁` sends the differential of the first to the differential
-of the second. For a hypersurface, with `P` the scalar field, it is multiplication by the ratio
-of the two normal derivatives (`coordChange_apply_eq_div_mul`). -/
+/-- *The transition law of defining functions.* The transition from the defining function chosen at
+{lean}`x₀` to the one chosen at {lean}`x₁` sends the differential of the first to the differential
+of the second. For a hypersurface, with {lean}`P` the scalar field, it is multiplication by the
+ratio of the two normal derivatives ({forward}`coordChange_apply_eq_div_mul`). -/
 theorem coordChange_mfderiv {x₀ x₁ y : M} (h₀ : y ∈ φ.baseSet x₀) (h₁ : y ∈ φ.baseSet x₁)
     (v : TangentSpace J (f y)) :
     φ.coordChange hn hdim x₀ x₁ y (mfderiv J 𝓘(𝕜, P) (φ x₀) (f y) v) =
@@ -172,11 +184,12 @@ theorem coordChange_comp {x₀ x₁ x₂ y : M} (h₀ : y ∈ φ.baseSet x₀) (
   rw [φ.coordChange_normalEquiv hn hdim h₀ h₁, φ.coordChange_normalEquiv hn hdim h₁ h₂,
     φ.coordChange_normalEquiv hn hdim h₀ h₂]
 
-/-- **The transitions of a hypersurface are ratios of normal derivatives.** For scalar-valued
-defining functions, as for the local equations of a hypersurface, the transition from the
-defining function chosen at `x₀` to the one chosen at `x₁` is multiplication by the ratio
-`d(φ x₁)(ν) / d(φ x₀)(ν)` of their derivatives along any nonzero normal vector `ν`. On the normal
-class of an ambient tangent vector `v`, `normalEquiv` is `d(φ x)(v)` (`normalEquiv_normalClass`). -/
+/-- *The transitions of a hypersurface are ratios of normal derivatives.* For scalar-valued defining
+functions, as for the local equations of a hypersurface, the transition from the defining function
+chosen at {lean}`x₀` to the one chosen at {lean}`x₁` is multiplication by the ratio
+$`d(\varphi x_1)(\nu) / d(\varphi x_0)(\nu)` of their derivatives along any nonzero normal vector
+{lean}`ν`. On the normal class of an ambient tangent vector $`v`, {name}`normalEquiv` is
+$`d(\varphi x)(v)` ({name}`normalEquiv_normalClass`). -/
 theorem coordChange_apply_eq_div_mul (φ : f.DefiningFunctions 𝕜)
     (hdim : finrank 𝕜 E + finrank 𝕜 𝕜 = finrank 𝕜 V) {x₀ x₁ y : M} (h₀ : y ∈ φ.baseSet x₀)
     (h₁ : y ∈ φ.baseSet x₁) {ν : f.isImmersion.NormalSpace y hn} (hν : ν ≠ 0) (w : 𝕜) :
@@ -191,8 +204,8 @@ theorem coordChange_apply_eq_div_mul (φ : f.DefiningFunctions 𝕜)
 
 variable [FiniteDimensional 𝕜 P] [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- The transitions between defining functions are `C^m` on the overlaps of their base sets, for
-a `C^n` embedding and `C^n` defining functions with `m + 1 ≤ n`. -/
+/-- The transitions between defining functions are $`C^m` on the overlaps of their base sets, for
+a $`C^n` embedding and $`C^n` defining functions with $`m + 1 \le n`. -/
 theorem contMDiffOn_coordChange (hm : m + 1 ≤ n) (x₀ x₁ : M) :
     ContMDiffOn I 𝓘(𝕜, P →L[𝕜] P) m (φ.coordChange hn hdim x₀ x₁)
       (φ.baseSet x₀ ∩ φ.baseSet x₁) := by
@@ -233,10 +246,11 @@ theorem contMDiffOn_coordChange (hm : m + 1 ≤ n) (x₀ x₁ : M) :
   ext w
   rw [ContinuousLinearMap.comp_apply, ← hcomp hy', hy w]
 
-/-- **The transition-cocycle model of the normal bundle.** The vector-bundle core over `M` with
-fibre `P` whose chart at `x` has base set `φ.baseSet x` and whose transitions are the transitions
-`φ.coordChange` between the differentials of the defining functions. Its charts are indexed by
-the points of `M`, the chart at `x` being labelled by `x`. -/
+/-- *The transition-cocycle model of the normal bundle.* The vector-bundle core over {lean}`M` with
+fibre {lean}`P` whose chart at $`x` has base set $`\operatorname{baseSet}_{\varphi}(x)` and whose
+transitions are the transitions {lean}`φ.coordChange` between the differentials of the defining
+functions. Its charts are indexed by the points of {lean}`M`, the chart at $`x` being labelled by
+$`x`. -/
 def core : VectorBundleCore 𝕜 M P M where
   baseSet := φ.baseSet
   isOpen_baseSet := φ.isOpen_baseSet
@@ -258,21 +272,22 @@ theorem core_indexAt (x : M) : (φ.core hn hdim).indexAt x = x := (rfl)
 @[simp]
 theorem core_coordChange : (φ.core hn hdim).coordChange = φ.coordChange hn hdim := (rfl)
 
-/-- The chart of the transition-cocycle model at `x` is the one labelled by `x`. -/
+/-- The chart of the transition-cocycle model at {lean}`x` is the one labelled by {lean}`x`. -/
 @[simp]
 theorem core_trivializationAt (x : M) :
     trivializationAt P (φ.core hn hdim).Fiber x = (φ.core hn hdim).localTriv x :=
   (rfl)
 
-/-- The transition-cocycle model of the normal bundle is a `C^m` vector bundle for a `C^n`
-embedding and `C^n` defining functions with `m + 1 ≤ n`. Over `ℂ`, with `m = n = ∞`, it is a
-holomorphic vector bundle. -/
+/-- The transition-cocycle model of the normal bundle is a $`C^m` vector bundle for a $`C^n`
+embedding and $`C^n` defining functions with $`m + 1 \le n`. Over $`\mathbb{C}`, with
+$`m = n = \infty`, it is a holomorphic vector bundle. -/
 theorem isContMDiff_core (hm : m + 1 ≤ n) : (φ.core hn hdim).IsContMDiff I m :=
   ⟨fun x₀ x₁ ↦ by
     simpa only [core_coordChange, core_baseSet] using φ.contMDiffOn_coordChange hn hdim hm x₀ x₁⟩
 
-/-- The chart at `x` of the transition-cocycle model reads a vector over a point `y` of its base
-set, given in the chart at `y` by a differential `d(φ y)(v)`, as the differential `d(φ x)(v)`. -/
+/-- The chart at {lean}`x` of the transition-cocycle model reads a vector over a point {lean}`y` of
+its base set, given in the chart at {lean}`y` by a differential $`d(\varphi y)(v)`, as the
+differential $`d(\varphi x)(v)`. -/
 theorem localTriv_core_mk_mfderiv {x y : M} (hy : y ∈ φ.baseSet x) (v : TangentSpace J (f y)) :
     (φ.core hn hdim).localTriv x ⟨y, mfderiv J 𝓘(𝕜, P) (φ y) (f y) v⟩ =
       (y, mfderiv J 𝓘(𝕜, P) (φ x) (f y) v) := by
@@ -281,7 +296,7 @@ theorem localTriv_core_mk_mfderiv {x y : M} (hy : y ∈ φ.baseSet x) (v : Tange
   rfl
 
 /-- Reading an ambient tangent vector along the embedding through the differential of the
-defining function chosen at its base point is a `C^m` map from the pulled-back ambient tangent
+defining function chosen at its base point is a $`C^m` map from the pulled-back ambient tangent
 bundle to the transition-cocycle model. -/
 theorem contMDiff_totalSpaceMk_mfderiv (hm : m + 1 ≤ n) :
     ContMDiff (I.prod 𝓘(𝕜, V)) (I.prod 𝓘(𝕜, P)) m
@@ -315,7 +330,7 @@ theorem contMDiff_totalSpaceMk_mfderiv (hm : m + 1 ≤ n) :
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 P] [IsManifold I 1 M] [IsManifold J 1 N] in
 include hdim in
-/-- The differential of the defining function chosen at `x` vanishes exactly on the vectors
+/-- The differential of the defining function chosen at {lean}`x` vanishes exactly on the vectors
 tangent to the embedded submanifold. -/
 theorem mfderiv_eq_zero_iff (x : M) (v : TangentSpace J (f x)) :
     mfderiv J 𝓘(𝕜, P) (φ x) (f x) v = 0 ↔ v ∈ f.isImmersion.tangentRange x hn := by
@@ -325,7 +340,7 @@ theorem mfderiv_eq_zero_iff (x : M) (v : TangentSpace J (f x)) :
 variable [FiniteDimensional 𝕜 E] [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
 
 /-- The identification of the normal spaces by the differentials of the chosen defining functions
-is a `C^m` map from the intrinsic normal bundle to the transition-cocycle model. -/
+is a $`C^m` map from the intrinsic normal bundle to the transition-cocycle model. -/
 theorem contMDiff_normalEquiv (hm : m + 1 ≤ n) :
     letI := f.normalSpaceFiberBundle hn (P := P) (Nat.eq_sub_of_add_eq' hdim)
     ContMDiff (I.prod 𝓘(𝕜, P)) (I.prod 𝓘(𝕜, P)) m
@@ -338,16 +353,17 @@ theorem contMDiff_normalEquiv (hm : m + 1 ≤ n) :
   rw [Function.comp_apply, normalQuotientMap_apply]
   exact congrArg (TotalSpace.mk' P x) (φ.normalEquiv_normalClass hn hdim x _ v)
 
-/-- **The normal bundle is the transition-cocycle model.** For a `C^n` embedding with local
-defining functions `φ` and `m + 1 ≤ n`, the intrinsic normal bundle, with model fibre `P` of the
-codimension, is `C^m`-diffeomorphic over the identity of `M` to the total space of the
-vector-bundle core `φ.core` built from the transitions between the differentials of the defining
-functions. On the fibre over `x` it is the identification `φ.normalEquiv` given by the defining
-function chosen at `x`, and in the chart at `x₀` of the core it is the one given by the defining
-function chosen at `x₀` (`localTriv_core_normalBundleDiffeomorph`). For a complex hypersurface,
-with `𝕜 = ℂ`, `P = ℂ` and `m = n = ∞`, it identifies the normal bundle biholomorphically with
-the holomorphic line bundle whose transitions are the ratios of the normal derivatives of local
-equations (`coordChange_apply_eq_div_mul`). -/
+/-- *The normal bundle is the transition-cocycle model.* For a $`C^n` embedding with local defining
+functions {lean}`φ` and $`m + 1 \le n`, the intrinsic normal bundle, with model fibre {lean}`P` of
+the codimension, is $`C^m`-diffeomorphic over the identity of {lean}`M` to the total space of the
+vector-bundle core {lean}`φ.core` built from the transitions between the differentials of the
+defining functions. On the fibre over $`x` it is the identification {lean}`φ.normalEquiv` given by
+the defining function chosen at $`x`, and in the chart at $`x_0` of the core it is the one given by
+the defining function chosen at $`x_0` ({forward}`localTriv_core_normalBundleDiffeomorph`). For a
+complex hypersurface, with $`\mathbb{k} = \mathbb{C}`, $`P = \mathbb{C}` and $`m = n = \infty`, it
+identifies the normal bundle biholomorphically with the holomorphic line bundle whose transitions
+are the ratios of the normal derivatives of local equations ({name}`coordChange_apply_eq_div_mul`).
+-/
 def normalBundleDiffeomorph (hm : m + 1 ≤ n) :
     letI := f.normalSpaceFiberBundle hn (P := P) (Nat.eq_sub_of_add_eq' hdim)
     TotalSpace P (fun x ↦ f.isImmersion.NormalSpace x hn) ≃ₘ^m⟮I.prod 𝓘(𝕜, P), I.prod 𝓘(𝕜, P)⟯
@@ -357,8 +373,8 @@ def normalBundleDiffeomorph (hm : m + 1 ≤ n) :
   TauCeti.bundleDiffeomorph (E₂ := (φ.core hn hdim).Fiber)
     (fun x ↦ φ.normalEquiv hn hdim x (φ.mem_baseSet x)) (φ.contMDiff_normalEquiv hn hdim hm)
 
-/-- The diffeomorphism sends a normal vector at `x` to its image under the differential of the
-defining function chosen at `x`. -/
+/-- The diffeomorphism sends a normal vector at $`x` to its image under the differential of the
+defining function chosen at $`x`. -/
 @[simp]
 theorem normalBundleDiffeomorph_apply (hm : m + 1 ≤ n)
     (p : TotalSpace P (fun x ↦ f.isImmersion.NormalSpace x hn)) :
@@ -369,8 +385,8 @@ theorem normalBundleDiffeomorph_apply (hm : m + 1 ≤ n)
   letI := f.normalSpaceVectorBundle hn (P := P) (Nat.eq_sub_of_add_eq' hdim)
   TauCeti.bundleDiffeomorph_apply _ _ p
 
-/-- The inverse diffeomorphism sends a vector over `x` to the normal vector whose image under the
-differential of the defining function chosen at `x` it is. -/
+/-- The inverse diffeomorphism sends a vector over $`x` to the normal vector whose image under the
+differential of the defining function chosen at $`x` it is. -/
 @[simp]
 theorem normalBundleDiffeomorph_symm_apply (hm : m + 1 ≤ n) (q : (φ.core hn hdim).TotalSpace) :
     letI := f.normalSpaceFiberBundle hn (P := P) (Nat.eq_sub_of_add_eq' hdim)
@@ -380,9 +396,9 @@ theorem normalBundleDiffeomorph_symm_apply (hm : m + 1 ≤ n) (q : (φ.core hn h
   let := f.normalSpaceVectorBundle hn (P := P) (Nat.eq_sub_of_add_eq' hdim)
   exact TauCeti.bundleDiffeomorph_symm_apply _ _ q
 
-/-- In the chart at `x₀` of the transition-cocycle model, the comparison diffeomorphism is the
+/-- In the chart at {lean}`x₀` of the transition-cocycle model, the comparison diffeomorphism is the
 identification of the normal spaces by the differential of the defining function chosen at
-`x₀`: the defining function at `x₀` trivializes the normal bundle over its base set. -/
+{lean}`x₀`: the defining function at {lean}`x₀` trivializes the normal bundle over its base set. -/
 theorem localTriv_core_normalBundleDiffeomorph (hm : m + 1 ≤ n) {x₀ : M}
     (p : TotalSpace P (fun x ↦ f.isImmersion.NormalSpace x hn)) (hp : p.proj ∈ φ.baseSet x₀) :
     letI := f.normalSpaceFiberBundle hn (P := P) (Nat.eq_sub_of_add_eq' hdim)
@@ -399,9 +415,10 @@ section Existence
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 V]
 
-/-- Near every point an embedding of positive regularity into a finite-dimensional manifold has
-a defining function with values in a space `P` of the codimension: the second coordinate, read
-in `P`, of a chart of the target in which the embedding is the inclusion `u ↦ (u, 0)`. -/
+/-- Near every point an embedding of positive regularity into a finite-dimensional manifold has a
+defining function with values in a space {lean}`P` of the codimension: the second coordinate, read
+in {lean}`P`, of a chart of the target in which the embedding is the inclusion $`u \mapsto (u, 0)`.
+-/
 theorem exists_definingFunction [FiniteDimensional 𝕜 P] (f : SmoothEmbedding I J n M N)
     (hn : n ≠ 0) (hdim : finrank 𝕜 E + finrank 𝕜 P = finrank 𝕜 V) (x : M) :
     ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ ∃ g : N → P,
@@ -435,9 +452,9 @@ theorem exists_definingFunction [FiniteDimensional 𝕜 P] (f : SmoothEmbedding 
       (h.codChart.mdifferentiableAt_extend hmax hfy), T.mfderiv_eq, ← hD]
     exact hT.comp D.surjective
 
-/-- **Every embedding has local defining functions.** An embedding of positive regularity into a
-finite-dimensional manifold admits local defining functions with values in any space `P` of the
-codimension (`exists_definingFunction`). -/
+/-- *Every embedding has local defining functions.* An embedding of positive regularity into a
+finite-dimensional manifold admits local defining functions with values in any space {lean}`P` of
+the codimension ({name}`exists_definingFunction`). -/
 theorem nonempty_definingFunctions [FiniteDimensional 𝕜 P] (f : SmoothEmbedding I J n M N)
     (hn : n ≠ 0) (hdim : finrank 𝕜 E + finrank 𝕜 P = finrank 𝕜 V) :
     Nonempty (f.DefiningFunctions P) := by

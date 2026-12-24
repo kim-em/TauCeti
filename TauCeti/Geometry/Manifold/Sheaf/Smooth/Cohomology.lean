@@ -11,55 +11,65 @@ public import TauCeti.Geometry.Manifold.Sheaf.Smooth.ScalarAction
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Fine
 import Mathlib.Topology.Sets.OpenCover
 import TauCeti.Geometry.Manifold.Algebra.SmoothFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fineness and sheaf cohomology of smooth functions on a manifold
 
 Smooth partitions of unity make the sheaf of smooth vector-valued functions
-`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` on a Hausdorff, `σ`-compact finite-dimensional real
-manifold *fine* (`TopCat.Sheaf.IsFine`). By the general acyclicity of fine sheaves
-(`TauCeti.Topology.Sheaves.Fine`), its sheaf cohomology vanishes in every positive degree, with no
-boundarylessness assumption on the model with corners `I`.
+$`\operatorname{smoothSheafAddCommGroup}(I, \mathcal{I}(\mathbb{R}, V), M, V)` on a Hausdorff,
+$`\sigma`-compact finite-dimensional real manifold _fine_ ({name}`TopCat.Sheaf.IsFine`). By the
+general acyclicity of fine sheaves ({module}`TauCeti.Topology.Sheaves.Fine`), its sheaf cohomology
+vanishes in every positive degree, with no boundarylessness assumption on the model with corners
+$`I`.
 
-When `M` is Hausdorff and second countable, every open subset `U` of `M` is itself a Hausdorff,
-`σ`-compact smooth manifold whose restricted sheaf `U.sheafRestrict.obj _` is isomorphic to the
-sheaf of smooth functions on `U` (`TauCeti.smoothSheafAddCommGroup.restrictIso`). Consequently the
-cohomology `Sheaf.H'` vanishes in positive degrees over every open subset `U` of `M` as well as
-globally (`TauCeti.subsingleton_H'_smoothSheafAddCommGroup`,
-`TauCeti.subsingleton_H_smoothSheafAddCommGroup`).
+When $`M` is Hausdorff and second countable, every open subset $`U` of $`M` is itself a Hausdorff,
+$`\sigma`-compact smooth manifold whose restricted sheaf (the image of the sheaf under
+{name (full := TopologicalSpace.Opens.sheafRestrict)}`Opens.sheafRestrict`) is isomorphic to the
+sheaf of smooth functions on $`U` ({name}`TauCeti.smoothSheafAddCommGroup.restrictIso`).
+Consequently the cohomology {name (full := CategoryTheory.Sheaf.H')}`Sheaf.H'` vanishes in positive
+degrees over every open subset $`U` of $`M` as well as globally
+({forward}`TauCeti.subsingleton_H'_smoothSheafAddCommGroup`,
+{forward}`TauCeti.subsingleton_H_smoothSheafAddCommGroup`).
 
 The same partitions of unity act on every sheaf of modules over the sheaf of smooth real functions
-(the sheaf of commutative rings `smoothSheafCommRing I 𝓘(ℝ) M ℝ`, viewed as a sheaf of rings), by
-multiplication with global sections (`SheafOfModules.isPartitionOfUnity_smulEnd`). So on a
-Hausdorff, `σ`-compact finite-dimensional manifold the abelian sheaf underlying every such module
-sheaf is fine and has no higher sheaf cohomology
-(`SheafOfModules.subsingleton_H_toSheaf_obj_of_smoothSheafCommRing`).
+(the sheaf of commutative rings
+$`\operatorname{smoothSheafCommRing}(I, \mathcal{I}(\mathbb{R}), M, \mathbb{R})`, viewed as a sheaf
+of rings), by multiplication with global sections
+({name}`SheafOfModules.isPartitionOfUnity_smulEnd`). So on a Hausdorff, $`\sigma`-compact
+finite-dimensional manifold the abelian sheaf underlying every such module sheaf is fine and has no
+higher sheaf cohomology
+({forward}`SheafOfModules.subsingleton_H_toSheaf_obj_of_smoothSheafCommRing`).
 
 ## Main declarations
 
-* `SmoothPartitionOfUnity.isPartitionOfUnity_smoothSheafAddCommGroup`: a subordinate smooth
-  partition of unity induces a sheaf partition of unity on `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V`.
-* `TauCeti.smoothSheafAddCommGroup.isFine` and
-  `TauCeti.smoothSheafAddCommGroup.subsingleton_H_of_pos`: fineness and global positive-degree
-  cohomology vanishing on Hausdorff, `σ`-compact finite-dimensional smooth real manifolds.
-* `TauCeti.smoothSheafAddCommGroup.subsingleton_H'_of_sigmaCompactSpace`,
-  `TauCeti.subsingleton_H'_smoothSheafAddCommGroup`, and
-  `TauCeti.subsingleton_H_smoothSheafAddCommGroup`: positive-degree sheaf cohomology of
-  `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes over Hausdorff `σ`-compact open subsets, and
-  over all open subsets and globally on any Hausdorff, second-countable finite-dimensional smooth
-  real manifold.
-* `SheafOfModules.isFine_toSheaf_obj_of_smoothSheafCommRing` and
-  `SheafOfModules.subsingleton_H_toSheaf_obj_of_smoothSheafCommRing`: fineness and
+* {forward}`SmoothPartitionOfUnity.isPartitionOfUnity_smoothSheafAddCommGroup`: a subordinate smooth
+  partition of unity induces a sheaf partition of unity on
+  $`\operatorname{smoothSheafAddCommGroup}(I, \mathcal{I}(\mathbb{R}, V), M, V)`.
+* {forward}`TauCeti.smoothSheafAddCommGroup.isFine` and
+  {forward}`TauCeti.smoothSheafAddCommGroup.subsingleton_H_of_pos`: fineness and global
+  positive-degree cohomology vanishing on Hausdorff, $`\sigma`-compact finite-dimensional smooth
+  real manifolds.
+* {forward}`TauCeti.smoothSheafAddCommGroup.subsingleton_H'_of_sigmaCompactSpace`,
+  {forward}`TauCeti.subsingleton_H'_smoothSheafAddCommGroup`, and
+  {forward}`TauCeti.subsingleton_H_smoothSheafAddCommGroup`: positive-degree sheaf cohomology of
+  $`\operatorname{smoothSheafAddCommGroup}(I, \mathcal{I}(\mathbb{R}, V), M, V)` vanishes over
+  Hausdorff $`\sigma`-compact open subsets, and over all open subsets and globally on any Hausdorff,
+  second-countable finite-dimensional smooth real manifold.
+* {forward}`SheafOfModules.isFine_toSheaf_obj_of_smoothSheafCommRing` and
+  {forward}`SheafOfModules.subsingleton_H_toSheaf_obj_of_smoothSheafCommRing`: fineness and
   positive-degree cohomology vanishing for every sheaf of modules over the sheaf of smooth real
-  functions on a Hausdorff, `σ`-compact finite-dimensional smooth real manifold.
+  functions on a Hausdorff, $`\sigma`-compact finite-dimensional smooth real manifold.
 
 ## References
 
-* R. Godement, *Topologie algébrique et théorie des faisceaux*, Hermann, Paris, 1958, Chapitre II,
+* R. Godement, _Topologie algébrique et théorie des faisceaux_, Hermann, Paris, 1958, Chapitre II,
   §3.7 and §4.4.
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter IV, Lemma (4.18) and
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter IV, Lemma (4.18) and
   Corollary (4.19).
-* Frank W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* Frank W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer, 1983, Chapter 5, §5.11 and §5.25.
 -/
 
@@ -78,8 +88,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   {ι : Type*} {U : ι → Opens (TopCat.of M)}
 
-/-- The open complement `(tsupport (ρ i))ᶜ` of the topological support of the `i`-th function in a
-smooth partition of unity `ρ`. -/
+/-- The open complement {lean}`(tsupport (ρ i))ᶜ` of the topological support of the {lean}`i`-th
+function in a smooth partition of unity {lean}`ρ`. -/
 private def complSupport (ρ : SmoothPartitionOfUnity ι I M) (i : ι) : Opens (TopCat.of M) :=
   ⟨(tsupport (ρ i))ᶜ, (isClosed_tsupport _).isOpen_compl⟩
 
@@ -102,8 +112,8 @@ private theorem exists_local_finset (ρ : SmoothPartitionOfUnity ι I M) (x : M)
   exact ρ.sum_finsupport' y.val (Set.mem_univ y.val)
     ((ρ.finsupport_subset_fintsupport y.val).trans (hO_sub (hW y.property)))
 
-/-- A smooth partition of unity `ρ` subordinate to an open family `U` induces a sheaf partition of
-unity on `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` by pointwise multiplication. -/
+/-- A smooth partition of unity {lean}`ρ` subordinate to an open family {lean}`U` induces a sheaf
+partition of unity on {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` by pointwise multiplication. -/
 theorem isPartitionOfUnity_smoothSheafAddCommGroup (ρ : SmoothPartitionOfUnity ι I M)
     (hρ : ρ.IsSubordinate fun i ↦ (U i : Set M))
     (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V] :
@@ -141,9 +151,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-/-- On a Hausdorff, `σ`-compact finite-dimensional smooth real manifold (possibly with boundary or
-corners), the abelian sheaf underlying every sheaf of modules over the sheaf of smooth real
-functions is fine. -/
+/-- On a Hausdorff, $`\sigma`-compact finite-dimensional smooth real manifold (possibly with
+boundary or corners), the abelian sheaf underlying every sheaf of modules over the sheaf of smooth
+real functions is fine. -/
 instance isFine_toSheaf_obj_of_smoothSheafCommRing (𝓜 : SheafOfModules.{v}
       ((sheafCompose _ (forget₂ CommRingCat RingCat)).obj (smoothSheafCommRing I 𝓘(ℝ) M ℝ))) :
     TopCat.Sheaf.IsFine ((toSheaf _).obj 𝓜) where
@@ -161,9 +171,9 @@ instance isFine_toSheaf_obj_of_smoothSheafCommRing (𝓜 : SheafOfModules.{v}
       let ev := ContMDiffMap.evalRingHom (I := I) (I' := 𝓘(ℝ)) (n := ∞) (R := ℝ) y
       exact (map_sum ev _ s).trans ((hsum le_rfl y).trans (map_one ev).symm)
 
-/-- On a Hausdorff, `σ`-compact finite-dimensional smooth real manifold (possibly with boundary or
-corners), every sheaf of modules over the sheaf of smooth real functions has vanishing sheaf
-cohomology in every positive degree. -/
+/-- On a Hausdorff, $`\sigma`-compact finite-dimensional smooth real manifold (possibly with
+boundary or corners), every sheaf of modules over the sheaf of smooth real functions has vanishing
+sheaf cohomology in every positive degree. -/
 theorem subsingleton_H_toSheaf_obj_of_smoothSheafCommRing (𝓜 : SheafOfModules.{0}
       ((sheafCompose _ (forget₂ CommRingCat RingCat)).obj (smoothSheafCommRing I 𝓘(ℝ) M ℝ)))
     (n : ℕ) (hn : 0 < n) :
@@ -185,9 +195,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace smoothSheafAddCommGroup
 
-/-- On a Hausdorff, `σ`-compact finite-dimensional smooth real manifold (possibly with boundary or
-corners), the sheaf `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` of smooth `V`-valued functions is
-fine. -/
+/-- On a Hausdorff, $`\sigma`-compact finite-dimensional smooth real manifold (possibly with
+boundary or corners), the sheaf {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` of smooth
+{lean}`V`-valued functions is fine. -/
 instance isFine (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V] :
     (smoothSheafAddCommGroup I 𝓘(ℝ, V) M V).IsFine where
   exists_isPartitionOfUnity _ U hU := by
@@ -195,8 +205,8 @@ instance isFine (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V] :
       (fun i ↦ (U i : Set M)) (fun i ↦ (U i).isOpen) (IsOpenCover.mk hU).iSup_set_eq_univ.ge
     exact ⟨_, ρ.isPartitionOfUnity_smoothSheafAddCommGroup hρ V⟩
 
-/-- On a Hausdorff, `σ`-compact finite-dimensional smooth real manifold, the sheaf cohomology of
-`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree. -/
+/-- On a Hausdorff, $`\sigma`-compact finite-dimensional smooth real manifold, the sheaf cohomology
+of {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree. -/
 theorem subsingleton_H_of_pos {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (n : ℕ) (hn : 0 < n) :
     Subsingleton ((smoothSheafAddCommGroup I 𝓘(ℝ, V) M V).H n) :=
@@ -212,9 +222,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- Over any Hausdorff, `σ`-compact open subset `U` of a finite-dimensional smooth real manifold
-`M` (without requiring `M` itself to be Hausdorff or `σ`-compact), the sheaf cohomology
-`Sheaf.H'` of `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree. -/
+/-- Over any Hausdorff, $`\sigma`-compact open subset {lean}`U` of a finite-dimensional smooth real
+manifold {lean}`M` (without requiring {lean}`M` itself to be Hausdorff or $`\sigma`-compact), the
+sheaf cohomology {name}`Sheaf.H'` of {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every
+positive degree. -/
 theorem smoothSheafAddCommGroup.subsingleton_H'_of_sigmaCompactSpace
     {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (U : Opens (TopCat.of M)) [T2Space U] [SigmaCompactSpace U] (n : ℕ) (hn : 0 < n) :
@@ -235,18 +246,19 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T2Space M] [SecondCountableTopology M]
   {V : Type u} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Open-subset acyclicity of smooth functions.** On a Hausdorff, second-countable
+/-- *Open-subset acyclicity of smooth functions.* On a Hausdorff, second-countable
 finite-dimensional smooth real manifold (possibly with boundary or corners), the sheaf cohomology
-`Sheaf.H'` of `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree over every
-open subset `U` of `M`. -/
+{name}`Sheaf.H'` of {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree
+over every open subset {lean}`U` of {lean}`M`. -/
 theorem subsingleton_H'_smoothSheafAddCommGroup (U : Opens (TopCat.of M)) (n : ℕ) (hn : 0 < n) :
     Subsingleton ((smoothSheafAddCommGroup I 𝓘(ℝ, V) M V).H' n U) := by
   have : LocallyCompactSpace U := Manifold.locallyCompact_of_finiteDimensional I
   exact smoothSheafAddCommGroup.subsingleton_H'_of_sigmaCompactSpace I U n hn
 
-/-- **Acyclicity of the sheaf of smooth functions.** On a Hausdorff, second-countable
+/-- *Acyclicity of the sheaf of smooth functions.* On a Hausdorff, second-countable
 finite-dimensional smooth real manifold (possibly with boundary or corners), the sheaf cohomology
-`Sheaf.H` of `smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree. -/
+{name}`Sheaf.H` of {lean}`smoothSheafAddCommGroup I 𝓘(ℝ, V) M V` vanishes in every positive degree.
+-/
 theorem subsingleton_H_smoothSheafAddCommGroup (n : ℕ) (hn : 0 < n) :
     Subsingleton ((smoothSheafAddCommGroup I 𝓘(ℝ, V) M V).H n) := by
   have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional I

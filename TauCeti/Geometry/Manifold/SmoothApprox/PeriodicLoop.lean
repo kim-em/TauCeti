@@ -10,47 +10,54 @@ import TauCeti.Geometry.Manifold.ContMDiff.Fract
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth representatives of paths of smooth loops
 
-Let `M` be a Hausdorff boundaryless manifold, and let `γ₀`, `γ₁` be loops at `x` that are the
-restrictions to `[0, 1]` of `C^n` `1`-periodic maps `g₀ g₁ : ℝ → M`. A path of loops `P` from
-`γ₀` to `γ₁` is a continuous cylinder whose seam stays at `x`. This file shows that `P` is
-homotopic, relative to its endpoints, to the path of loops `s ↦ u (s, ·)` of a `C^n` map
-`u : ℝ × ℝ → M` that is `1`-periodic in its second coordinate, with `u (0, ·) = g₀` and
-`u (1, ·) = g₁`. The target need not be compact. For `n ≥ 2` such a `u` is a cylinder in the sense
-of `TauCeti.IsLoopCylinder`; the consequences for cylinders and caps are drawn in
-`Geometry/Symplectic/Hamiltonian/ContractibleAction/Smooth.lean`, and those for raw caps in
-`Geometry/Symplectic/Floer/Cap/Smoothing.lean`.
+Let $`M` be a Hausdorff boundaryless manifold, and let $`\gamma_0`, $`\gamma_1` be loops at $`x`
+that are the restrictions to $`[0, 1]` of $`C^n` $`1`-periodic maps $`g_0 g_1 : \mathbb{R} \to M`. A
+path of loops $`P` from $`\gamma_0` to $`\gamma_1` is a continuous cylinder whose seam stays at
+$`x`. This file shows that $`P` is homotopic, relative to its endpoints, to the path of loops
+$`s \mapsto u (s, \cdot)` of a $`C^n` map $`u : \mathbb{R} \times \mathbb{R} \to M` that is
+$`1`-periodic in its second coordinate, with $`u (0, \cdot) = g_0` and $`u (1, \cdot) = g_1`. The
+target need not be compact. For $`n \ge 2` such a $`u` is a cylinder in the sense of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Basic")}`TauCeti.IsLoopCylinder`;
+the consequences for cylinders and caps are drawn in
+{module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.ContractibleAction.Smooth`, and those for
+raw caps in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Smoothing`.
 
 The proof smooths a disc relative to its boundary, keeping the boundary values exactly. The path
-`P` is first replaced by a continuous map of the plane which is already smooth off a rectangle
-inside the unit square. Fix a smooth map `c` of `[0, 1]` onto itself which is `0` near `0` and `1`
-near `1` (`TauCeti.collaredSmoothTransition`), and its linear interpolation `τ_r = (1 - r) id + r c`
-with the identity (`TauCeti.collaredSmoothTransitionLineMap`). Then:
+$`P` is first replaced by a continuous map of the plane which is already smooth off a rectangle
+inside the unit square. Fix a smooth map $`c` of $`[0, 1]` onto itself which is $`0` near $`0` and
+$`1` near $`1` ({name}`TauCeti.collaredSmoothTransition`), and its linear interpolation
+$`\tau_r = (1 - r) id + r c` with the identity ({name}`TauCeti.collaredSmoothTransitionLineMap`).
+Then:
 
-* near the edge `s = 0` the map is `g₀ ∘ τ_r`, with `r` rising smoothly from `0` to `1`;
-* near the edge `s = 1` it is `g₁ ∘ τ_r`, with `r` falling smoothly from `1` to `0`;
-* in between, it is `P` precomposed with `c` in the loop direction, so it is constant equal to `x`
-  near the seam `t ∈ ℤ`.
+* near the edge $`s = 0` the map is $`g_0 \circ \tau_r`, with $`r` rising smoothly from $`0` to
+  $`1`;
+* near the edge $`s = 1` it is $`g_1 \circ \tau_r`, with $`r` falling smoothly from $`1` to $`0`;
+* in between, it is $`P` precomposed with $`c` in the loop direction, so it is constant equal to
+  $`x` near the seam $`t \in \mathbb{Z}`.
 
-Its class is that of `P`: it is the image of the diagonal of the square of loops
-`(a, s) ↦ P (σ_a s) ∘ τ_{ρ_a s}`, whose edges `s = 0` and `s = 1` are `γ₀` and `γ₁`. The
-relative Whitney approximation theorem
-(`ContinuousMap.exists_contMDiff_homotopicRel_of_isCompact_closure_range`) then makes it smooth
-without changing it off the rectangle. The result is periodized in `t`;
-since the map is periodic near the seam, the periodization is still smooth
-(`ContMDiff.comp_fract_snd`), and on the unit square it is the smoothed map.
+Its class is that of $`P`: it is the image of the diagonal of the square of loops
+$`(a, s) \mapsto P(\sigma_a(s)) \circ \tau_{\rho_a(s)}`, whose edges $`s = 0` and $`s = 1` are
+$`\gamma_0` and $`\gamma_1`. The relative Whitney approximation theorem
+({name}`ContinuousMap.exists_contMDiff_homotopicRel_of_isCompact_closure_range`) then makes it
+smooth without changing it off the rectangle. The result is periodized in $`t`; since the map is
+periodic near the seam, the periodization is still smooth ({name}`ContMDiff.comp_fract_snd`), and on
+the unit square it is the smoothed map.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_periodic_homotopic`: every path of loops between `C^n` periodic loops
-  is homotopic to the path of loops of a `C^n` periodic map of the plane.
+* {forward}`TauCeti.exists_contMDiff_periodic_homotopic`: every path of loops between $`C^n`
+  periodic loops is homotopic to the path of loops of a $`C^n` periodic map of the plane.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Theorem 6.26
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Theorem 6.26
   (relative Whitney approximation).
 -/
 
@@ -67,7 +74,7 @@ namespace TauCeti
 
 section Reparam
 
-/-- A smooth map of the line which is `0` up to `1/6` and `1` from `1/4` on. -/
+/-- A smooth map of the line which is $`0` up to $`1/6` and $`1` from $`1/4` on. -/
 private def loopRamp (s : ℝ) : ℝ :=
   Real.smoothTransition (12 * s - 2)
 
@@ -91,11 +98,14 @@ section Model
 
 variable {M : Type*} [TopologicalSpace M] {x : M} {γ₀ γ₁ : Path x x}
 
-/-- The model of the path of loops `P`, for periodic extensions `g₀`, `g₁` of its ends: `g₀`
-precomposed with `collaredSmoothTransitionLineMap (loopRamp s)` for `s ≤ 1/3`, `g₁` precomposed
-with `collaredSmoothTransitionLineMap (loopRamp (1 - s))` for `s > 2/3`, and in between `P`
-precomposed with `collaredSmoothTransition` in the loop direction, run three times as fast. It is
-smooth near the edges `s = 0` and `s = 1`, and equal to `x` near the seam in between. -/
+/-- The model of the path of loops {lean}`P`, for periodic extensions {lean}`g₀`, {lean}`g₁` of its
+ends: {lean}`g₀` precomposed with
+$`\operatorname{collaredSmoothTransitionLineMap}(\operatorname{loopRamp}(s))` for $`s \le 1/3`,
+{lean}`g₁` precomposed with
+$`\operatorname{collaredSmoothTransitionLineMap}(\operatorname{loopRamp}(1 - s))` for $`s > 2/3`,
+and in between {lean}`P` precomposed with {name}`collaredSmoothTransition` in the loop direction,
+run three times as fast. It is smooth near the edges $`s = 0` and $`s = 1`, and equal to {lean}`x`
+near the seam in between. -/
 private def loopModel (g₀ g₁ : ℝ → M) (P : Path γ₀ γ₁) (z : ℝ × ℝ) : M :=
   if z.1 ≤ 1 / 3 then g₀ (collaredSmoothTransitionLineMap (loopRamp z.1) z.2)
   else if z.1 ≤ 2 / 3 then P.extend (3 * z.1 - 1) (collaredSmoothTransitionUnit z.2)
@@ -124,7 +134,7 @@ private theorem loopModel_one (t : ℝ) : loopModel g₀ g₁ P (1, t) = g₁ t 
     collaredSmoothTransitionLineMap_zero_left]
 
 /-- The open set on which the model is constant equal to the base point: the parts near the seam
-of the strip `1/4 < s < 3/4`. -/
+of the strip $`1/4 < s < 3/4`. -/
 private def loopBaseSet : Set (ℝ × ℝ) :=
   {z | 1 / 4 < z.1} ∩ {z | z.1 < 3 / 4} ∩ ({z | z.2 < 1 / 4} ∪ {z | 3 / 4 < z.2})
 
@@ -133,8 +143,8 @@ private theorem isOpen_loopBaseSet : IsOpen loopBaseSet :=
     (isOpen_lt continuous_fst continuous_const)).inter
     ((isOpen_lt continuous_snd continuous_const).union (isOpen_lt continuous_const continuous_snd))
 
-/-- The open set near which the model is smooth: the strips `s < 1/3` and `s > 2/3`, and the set on
-which the model is the base point. -/
+/-- The open set near which the model is smooth: the strips $`s < 1/3` and $`s > 2/3`, and the set
+on which the model is the base point. -/
 private def loopSmoothSet : Set (ℝ × ℝ) :=
   {z | z.1 < 1 / 3} ∪ {z | 2 / 3 < z.1} ∪ loopBaseSet
 
@@ -192,7 +202,7 @@ private theorem continuous_loopModel (hg₀ : Continuous g₀) (hg₁ : Continuo
     rw [loopRamp_of_ge (by norm_num), P.extend_of_le_zero (by norm_num), hγ₀,
       collaredSmoothTransitionLineMap_one_left, coe_collaredSmoothTransitionUnit_eq]
 
-/-- The model is `x` near the seam for `1/4 < s < 3/4`. -/
+/-- The model is {lean}`x` near the seam for $`1/4 < s < 3/4`. -/
 private theorem loopModel_eq_base {z : ℝ × ℝ} (hz₁ : 1 / 4 < z.1) (hz₂ : z.1 < 3 / 4)
     (ht : z.2 ≤ 1 / 4 ∨ 3 / 4 ≤ z.2) : loopModel g₀ g₁ P z = x := by
   obtain ⟨h₀, h₀'⟩ := apply_zero_eq_base hγ₀ hγ₁
@@ -233,7 +243,7 @@ private theorem loopModel_seam_one (s : ℝ) : loopModel g₀ g₁ P (s, 1) = x 
       (apply_one_eq_base hγ₀ hγ₁).2]
 
 omit hγ₀ hγ₁ in
-/-- The model is periodic in `t` near the seam. -/
+/-- The model is periodic in {lean}`t` near the seam. -/
 private theorem loopModel_add_one (hgp₀ : Periodic g₀ 1) (hgp₁ : Periodic g₁ 1) (s : ℝ) {t : ℝ}
     (ht₀ : -1 / 4 ≤ t) (ht₁ : t ≤ 1 / 4) :
     loopModel g₀ g₁ P (s, t + 1) = loopModel g₀ g₁ P (s, t) := by
@@ -287,8 +297,10 @@ private theorem loopModelPath_apply (hg₀ : Continuous g₀) (hg₁ : Continuou
     loopModelPath (P := P) hγ₀ hγ₁ hg₀ hg₁ s t = loopModel g₀ g₁ P (s, t) :=
   Path.ofContinuousFamily_apply _ _ _ _ _ _ s t
 
-/-- The model has the class of `P`: it is the image of the diagonal of the square of loops
-`(a, s) ↦ P (σ_a s) ∘ τ_{ρ_a s}`, whose edges `s = 0` and `s = 1` are `γ₀` and `γ₁`. -/
+/-- The model has the class of {lean}`P`: it is the image of the diagonal of the square of loops
+$`(a, s) \mapsto P(\sigma_a(s)) \circ \tau_{\rho_a(s)}`, whose edges $`s = 0` and $`s = 1` are
+{lean}`γ₀` and {lean}`γ₁`.
+-/
 private theorem homotopic_loopModelPath (hg₀ : Continuous g₀) (hg₁ : Continuous g₁) :
     P.Homotopic (loopModelPath (P := P) hγ₀ hγ₁ hg₀ hg₁) := by
   -- The square `(a, s) ↦ P (σ_a s) ∘ τ_{ρ_a s}`, with `(ρ_a, σ_a)` interpolating linearly between
@@ -374,8 +386,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {x : M} {γ₀ γ₁ : Path x x}
   {g₀ g₁ : ℝ → M} {n : ℕ∞}
 
-/-- The periodization in `t` of a `C^n` map `G` which agrees with the model off a rectangle
-inside the unit square is `C^n`: near the seam the model, hence `G`, is periodic. -/
+/-- The periodization in $`t` of a $`C^n` map {lean}`G` which agrees with the model off a rectangle
+inside the unit square is $`C^n`: near the seam the model, hence {lean}`G`, is periodic. -/
 private theorem contMDiff_periodize (hgp₀ : Periodic g₀ 1) (hgp₁ : Periodic g₁ 1)
     {P : Path γ₀ γ₁} {G : ℝ × ℝ → M} (hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I n G)
     (hGf : ∀ z ∈ loopFixedSet, G z = loopModel g₀ g₁ P z) :
@@ -388,8 +400,8 @@ private theorem contMDiff_periodize (hgp₀ : Periodic g₀ 1) (hgp₁ : Periodi
           loopModel_add_one hgp₀ hgp₁ s (by linarith) (by linarith)]
 
 /-- A homotopy, relative to the complement of a rectangle inside the unit square, from the model
-to a map `G` gives a homotopy of paths in the loop space from the model path to every path of
-loops given on the unit square by the periodization of `G`. -/
+to a map {lean}`G` gives a homotopy of paths in the loop space from the model path to every path of
+loops given on the unit square by the periodization of {lean}`G`. -/
 private theorem homotopic_loopModelPath_of_homotopyRel (hγ₀ : ∀ t : unitInterval, γ₀ t = g₀ t)
     (hγ₁ : ∀ t : unitInterval, γ₁ t = g₁ t) (hc₀ : Continuous g₀) (hc₁ : Continuous g₁)
     {P : Path γ₀ γ₁} {G : C(ℝ × ℝ, M)}
@@ -434,11 +446,12 @@ private theorem homotopic_loopModelPath_of_homotopyRel (hγ₀ : ∀ t : unitInt
 
 variable [FiniteDimensional ℝ E] [BoundarylessManifold I M] [IsManifold I ∞ M] [T2Space M]
 
-/-- **Smooth representatives of paths of loops.** Let `γ₀` and `γ₁` be loops at `x` in a
-Hausdorff boundaryless manifold, the restrictions of `C^n` `1`-periodic maps `g₀ g₁ : ℝ → M`. Every
-path of loops `P` from `γ₀` to `γ₁` is homotopic, relative to its endpoints, to the path of loops
-`s ↦ u (s, ·)` of a `C^n` map `u : ℝ × ℝ → M` that is `1`-periodic in its second coordinate, with
-`u (0, ·) = g₀` and `u (1, ·) = g₁`. -/
+/-- *Smooth representatives of paths of loops.* Let {lean}`γ₀` and {lean}`γ₁` be loops at {lean}`x`
+in a Hausdorff boundaryless manifold, the restrictions of $`C^n` $`1`-periodic maps
+$`g_0 g_1 : \mathbb{R} \to M`. Every path of loops {lean}`P` from {lean}`γ₀` to {lean}`γ₁` is
+homotopic, relative to its endpoints, to the path of loops $`s \mapsto u (s, \cdot)` of a $`C^n` map
+$`u : \mathbb{R} \times \mathbb{R} \to M` that is $`1`-periodic in its second coordinate, with
+$`u (0, \cdot) = g_0` and $`u (1, \cdot) = g_1`. -/
 theorem exists_contMDiff_periodic_homotopic (hg₀ : ContMDiff 𝓘(ℝ, ℝ) I n g₀)
     (hgp₀ : Periodic g₀ 1) (hγ₀ : ∀ t : unitInterval, γ₀ t = g₀ t)
     (hg₁ : ContMDiff 𝓘(ℝ, ℝ) I n g₁) (hgp₁ : Periodic g₁ 1)

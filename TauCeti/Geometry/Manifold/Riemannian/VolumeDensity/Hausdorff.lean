@@ -12,44 +12,49 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume of an isometrically immersed manifold
 
-Let `M` be a Lindelöf (equivalently, second countable) manifold without boundary, modelled on a
-real vector space of dimension `m`, with a continuous Riemannian metric, and let `Φ : M → V` be a
-map into a finite-dimensional real inner product space whose tangent maps preserve the inner
-products, `⟪dΦ_x v, dΦ_x w⟫ = g_x(v, w)`. This is the situation of
-a submanifold of Euclidean space with its induced metric, such as the round sphere. This file
-proves that `Φ` carries the Riemannian volume of `M` to the normalized `m`-dimensional Hausdorff
-measure `μHE[m]` of `V`: for every measurable set `s` on which `Φ` is injective,
+Let $`M` be a Lindelöf (equivalently, second countable) manifold without boundary, modelled on a
+real vector space of dimension $`m`, with a continuous Riemannian metric, and let $`\Phi : M \to V`
+be a map into a finite-dimensional real inner product space whose tangent maps preserve the inner
+products, $`\langle d\Phi_x v, d\Phi_x w \rangle = g_x(v, w)`. This is the situation of a
+submanifold of Euclidean space with its induced metric, such as the round sphere. This file proves
+that $`\Phi` carries the Riemannian volume of $`M` to the normalized $`m`-dimensional Hausdorff
+measure $`\mu\mathrm{HE}[m]` of $`V`: for every measurable set $`s` on which $`\Phi` is injective,
 
-`μHE[m] (Φ '' s) = vol_g s`.
+$`\mu\mathrm{HE}[m](\Phi(s)) = \operatorname{vol}_g(s)`.
 
-In particular, for an injective `Φ`, the pushforward of the Riemannian volume along `Φ` is `μHE[m]`
-restricted to the image of `Φ`. The intrinsic volume of a submanifold therefore agrees with its
-extrinsic surface measure.
+In particular, for an injective $`\Phi`, the pushforward of the Riemannian volume along $`\Phi` is
+$`\mu\mathrm{HE}[m]` restricted to the image of $`\Phi`. The intrinsic volume of a submanifold
+therefore agrees with its extrinsic surface measure.
 
-Pointwise, for a map `f` from an inner product space `F` into `M` and an orthonormal basis of `F`,
-the Riemannian Jacobian of `f` is the Euclidean Jacobian `(fderiv ℝ (Φ ∘ f) x).normDet` of the
-composite map into `V`. Integrating this in charts, the change of variables formula for the
-Riemannian volume and the area formula for `μHE[m]` give the two sides of the identity.
+Pointwise, for a map $`f` from an inner product space $`F` into $`M` and an orthonormal basis of
+$`F`, the Riemannian Jacobian of $`f` is the Euclidean Jacobian
+$`\operatorname{normDet}(\operatorname{fderiv}(\mathbb{R}, \Phi \circ f, x))` of the composite map
+into $`V`. Integrating this in charts, the change of variables formula for the Riemannian volume and
+the area formula for $`\mu\mathrm{HE}[m]` give the two sides of the identity.
 
 ## Main results
 
-* `TauCeti.riemannianJacobian_eq_normDet_fderiv_comp`: the Riemannian Jacobian of `f` is the
-  Euclidean Jacobian of `Φ ∘ f`.
-* `TauCeti.euclideanHausdorffMeasure_image_eq_riemannianVolume_of_inner_mfderiv`:
-  `μHE[m] (Φ '' s) = vol_g s` for a measurable set `s` on which `Φ` is injective.
-* `TauCeti.map_riemannianVolume_eq_restrict_euclideanHausdorffMeasure_of_inner_mfderiv`: for an
-  injective `Φ`, the pushforward of the Riemannian volume is `μHE[m]` restricted to the range of
-  `Φ`.
+* {forward}`TauCeti.riemannianJacobian_eq_normDet_fderiv_comp`: the Riemannian Jacobian of $`f` is
+  the Euclidean Jacobian of $`\Phi \circ f`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_image_eq_riemannianVolume_of_inner_mfderiv`:
+  $`\mu\mathrm{HE}[m](\Phi(s)) = \operatorname{vol}_g(s)` for a measurable set $`s` on which $`\Phi`
+  is injective.
+* {forward}`TauCeti.map_riemannianVolume_eq_restrict_euclideanHausdorffMeasure_of_inner_mfderiv`:
+  for an injective $`\Phi`, the pushforward of the Riemannian volume is $`\mu\mathrm{HE}[m]`
+  restricted to the range of $`\Phi`.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.3 (the area formula).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the Riemannian density).
 -/
 
@@ -68,9 +73,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **The Riemannian Jacobian through an isometric immersion.** If the tangent map of `Φ : M → V`
-at `f x` preserves the inner products, then the Riemannian Jacobian of `f : F → M` at `x`, for an
-orthonormal basis of `F`, is the Euclidean Jacobian `(fderiv ℝ (Φ ∘ f) x).normDet`. -/
+/-- *The Riemannian Jacobian through an isometric immersion.* If the tangent map of
+$`\Phi : M \to V` at {lean}`f x` preserves the inner products, then the Riemannian Jacobian of
+$`f : F \to M` at {lean}`x`, for an orthonormal basis of {lean}`F`, is the Euclidean Jacobian
+{lean}`(fderiv ℝ (Φ ∘ f) x).normDet`. -/
 theorem riemannianJacobian_eq_normDet_fderiv_comp {ι : Type*} [Fintype ι] [DecidableEq ι]
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     (b : OrthonormalBasis ι ℝ F)
@@ -91,8 +97,8 @@ theorem riemannianJacobian_eq_normDet_fderiv_comp {ι : Type*} [Fintype ι] [Dec
   simp only [RCLike.ofReal_real_eq_id, id_eq] at hsq
   rw [riemannianJacobian_eq_sqrt_det_gram, hgram, ← hsq, Real.sqrt_sq (LinearMap.normDet_nonneg _)]
 
-/-- If the tangent map of `Φ` at `f x` preserves the inner products and `f` has injective
-differential at `x`, then `Φ ∘ f` has injective derivative at `x`. -/
+/-- If the tangent map of {lean}`Φ` at {lean}`f x` preserves the inner products and {lean}`f` has
+injective differential at {lean}`x`, then $`\Phi \circ f` has injective derivative at {lean}`x`. -/
 private theorem injective_fderiv_comp_of_inner_mfderiv {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {Φ : M → V} {f : F → M} {x : F} (hf : MDifferentiableAt 𝓘(ℝ, F) I f x)
     (hfD : Function.Injective (mfderiv 𝓘(ℝ, F) I f x))
@@ -112,7 +118,8 @@ variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
-/-- The identity `μHE[m] (Φ '' u) = vol_g u` on a measurable subset `u` of a chart source. -/
+/-- The identity $`\mu\mathrm{HE}[m](\Phi(u)) = \operatorname{vol}_g(u)` on a measurable subset
+{lean}`u` of a chart source. -/
 private theorem euclideanHausdorffMeasure_image_eq_riemannianVolume_of_subset_chart {Φ : M → V}
     {α : M} {u : Set M} (hu : MeasurableSet u) (huα : u ⊆ (chartAt H α).source)
     (hinj : InjOn Φ u)
@@ -163,12 +170,12 @@ private theorem euclideanHausdorffMeasure_image_eq_riemannianVolume_of_subset_ch
   refine setLIntegral_congr_fun hs fun y hy ↦ ?_
   rw [riemannianJacobian_eq_normDet_fderiv_comp b (hf hy) (hinner (f y) (hfu hy))]
 
-/-- **Riemannian volume as Hausdorff measure.** Let `M` be a Lindelöf (equivalently, second
-countable) manifold without boundary, modelled on a space of dimension `m`, with a continuous
-Riemannian metric, and let `V` be a finite-dimensional inner product space. If `Φ : M → V` is
-injective on a measurable set `s` and its tangent maps at points of `s` preserve the inner
-products, then the normalized `m`-dimensional Hausdorff measure of `Φ '' s` is the Riemannian
-volume of `s`. -/
+/-- *Riemannian volume as Hausdorff measure.* Let {lean}`M` be a Lindelöf (equivalently, second
+countable) manifold without boundary, modelled on a space of dimension $`m`, with a continuous
+Riemannian metric, and let {lean}`V` be a finite-dimensional inner product space. If
+$`\Phi : M \to V` is injective on a measurable set {lean}`s` and its tangent maps at points of
+{lean}`s` preserve the inner products, then the normalized $`m`-dimensional Hausdorff measure of
+$`\Phi '' s` is the Riemannian volume of {lean}`s`. -/
 theorem euclideanHausdorffMeasure_image_eq_riemannianVolume_of_inner_mfderiv {Φ : M → V}
     {s : Set M} (hs : MeasurableSet s) (hinj : InjOn Φ s)
     (hinner : ∀ x ∈ s, ∀ v w : TangentSpace I x,
@@ -188,9 +195,9 @@ theorem euclideanHausdorffMeasure_image_eq_riemannianVolume_of_inner_mfderiv {Φ
   exact euclideanHausdorffMeasure_image_eq_riemannianVolume_of_subset_chart hu hux
     (hinj.mono hus) fun y hy ↦ hinner y (hus hy)
 
-/-- **Riemannian volume as Hausdorff measure.** If `Φ : M → V` is injective and its tangent maps
-preserve the inner products, then it carries the Riemannian volume of `M` to the normalized
-`m`-dimensional Hausdorff measure on its range, where `m` is the dimension of `M`. -/
+/-- *Riemannian volume as Hausdorff measure.* If $`\Phi : M \to V` is injective and its tangent maps
+preserve the inner products, then it carries the Riemannian volume of {lean}`M` to the normalized
+$`m`-dimensional Hausdorff measure on its range, where $`m` is the dimension of {lean}`M`. -/
 theorem map_riemannianVolume_eq_restrict_euclideanHausdorffMeasure_of_inner_mfderiv {Φ : M → V}
     (hinj : Function.Injective Φ)
     (hinner : ∀ x (v w : TangentSpace I x),

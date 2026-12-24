@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.StarImmersion
 import TauCeti.Geometry.Manifold.SmoothTriangulation.Lipschitz.Basic
 import TauCeti.Topology.MetricSpace.Lipschitz.Perturbation
 
+set_option doc.verso true
+
 /-!
 # Ambient straightening by secant approximation
 
@@ -26,9 +28,9 @@ embedded complex; it does not construct a triangulation of an arbitrary manifold
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Sections 9–10 (secant approximation and fitting together triangulations).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section

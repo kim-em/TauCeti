@@ -11,6 +11,8 @@ import TauCeti.Geometry.Manifold.Immersion.ModelChange
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Graph
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph
 
+set_option doc.verso true
+
 /-!
 # Smooth graph embeddings through partial diffeomorphisms
 
@@ -38,8 +40,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace M] [ChartedSpace L M]
   {n : ℕ∞ω} [IsManifold I n P] [IsManifold J n Q] [IsManifold S n M]
 
-/-- A `Cⁿ` graph contained in the source of a `Cⁿ` partial diffeomorphism, with `n ≠ 0`,
-is a `Cⁿ` embedding after applying the partial diffeomorphism. -/
+/-- A $`C^n` graph contained in the source of a $`C^n` partial diffeomorphism, with $`n \ne 0`,
+is a $`C^n` embedding after applying the partial diffeomorphism. -/
 theorem isSmoothEmbedding_graph (Φ : PartialDiffeomorph (I.prod J) S (P × Q) M n)
     {h : P → Q} (hh : ContMDiff I J n h) (hn : n ≠ 0)
     (hmem : ∀ p, (p, h p) ∈ Φ.source) :

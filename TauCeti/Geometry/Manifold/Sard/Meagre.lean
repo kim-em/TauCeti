@@ -11,6 +11,8 @@ import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Sard.Fredholm
 
+set_option doc.verso true
+
 /-!
 # Meagreness of critical values on manifolds
 
@@ -21,19 +23,19 @@ Consequently an everywhere rank-deficient smooth or real analytic map between fi
 manifolds without boundary has meagre image (and on an empty source the range is empty without
 requiring finite dimension of the target).
 
-The theorem is the finite-dimensional, smooth case of the Sard--Smale theorem on Banach
-manifolds (`TauCeti.isMeagre_image_of_not_isRegularPoint_of_isFredholm`): every operator between
-finite-dimensional spaces is Fredholm (`ContinuousLinearMap.isFredholm_of_finiteDimensional`),
-and a smooth map meets the regularity bound for every index. No decomposition of analytic zero
-sets is needed.
+The theorem is the finite-dimensional, smooth case of the Sard--Smale theorem on Banach manifolds
+({name}`TauCeti.isMeagre_image_of_not_isRegularPoint_of_isFredholm`): every operator between
+finite-dimensional spaces is Fredholm ({name}`ContinuousLinearMap.isFredholm_of_finiteDimensional`),
+and a smooth map meets the regularity bound for every index. No decomposition of analytic zero sets
+is needed.
 
 ## References
 
-* S. Łojasiewicz, *Triangulation of semi-analytic sets*, Annali della Scuola Normale Superiore
+* S. Łojasiewicz, _Triangulation of semi-analytic sets_, Annali della Scuola Normale Superiore
 di Pisa (3) 18 (1964), 449–474, §2, Lemma 1 (the real analytic case).
-* S. Smale, *An infinite dimensional version of Sard's theorem*, American Journal of
+* S. Smale, _An infinite dimensional version of Sard's theorem_, American Journal of
 Mathematics 87 (1965), 861–866; the input is
-`TauCeti.isMeagre_image_of_not_isRegularPoint_of_isFredholm`.
+{name}`TauCeti.isMeagre_image_of_not_isRegularPoint_of_isFredholm`.
 -/
 
 public section
@@ -57,10 +59,10 @@ variable [FiniteDimensional ℝ E']
 
 variable [J.Boundaryless]
 
-/-- **Sard's theorem, in Baire category form.** The image of a Lindelöf set of critical points
+/-- *Sard's theorem, in Baire category form.* The image of a Lindelöf set of critical points
 at which a map is smooth is meagre. Both manifolds are finite-dimensional and without boundary;
-their dimensions may differ. Smoothness is required in the ambient manifold at points of `s`,
-not merely within `s`. -/
+their dimensions may differ. Smoothness is required in the ambient manifold at points of {lean}`s`,
+not merely within {lean}`s`. -/
 theorem isMeagre_image_of_not_isRegularPoint {s : Set M} [LindelofSpace s]
     (hf : ∀ x ∈ s, ContMDiffAt I J ∞ f x) (hs : ∀ x ∈ s, ¬ IsRegularPoint I J f x) :
     IsMeagre (f '' s) :=
@@ -81,11 +83,11 @@ theorem _root_.ContMDiff.isMeagre_image_criticalPoints [LindelofSpace M] {n : �
 
 end FiniteDimensionalTarget
 
-/-- An everywhere rank-deficient smooth or real analytic map between finite-dimensional
-manifolds without boundary with Lindelöf source has meagre image; when `M` is nonempty, `hrank`
-forces `finrank ℝ E'` to be positive and hence `E'` to be finite-dimensional, while for empty `M`
-the range is empty. The rank is the dimension of the range of its native manifold derivative. For
-an analytic map, the regularity hypothesis `∞ ≤ ω` is automatic. -/
+/-- An everywhere rank-deficient smooth or real analytic map between finite-dimensional manifolds
+without boundary with Lindelöf source has meagre image; when {lean}`M` is nonempty, {lean}`hrank`
+forces {lean}`finrank ℝ E'` to be positive and hence {lean}`E'` to be finite-dimensional, while for
+empty {lean}`M` the range is empty. The rank is the dimension of the range of its native manifold
+derivative. For an analytic map, the regularity hypothesis $`\infty \le \omega` is automatic. -/
 theorem _root_.ContMDiff.isMeagre_range_of_finrank_mfderiv_lt [J.Boundaryless] [LindelofSpace M]
     {n : ℕ∞ω} (hf : ContMDiff I J n f) (hn : ∞ ≤ n)
     (hrank : ∀ x, finrank ℝ (mfderiv I J f x).range < finrank ℝ E') :

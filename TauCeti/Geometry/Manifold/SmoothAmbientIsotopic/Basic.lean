@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Topology.Homotopy.AmbientIsotopic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth ambient-isotopy equivalence relation
@@ -16,30 +19,31 @@ manifolds. Two maps are smoothly ambient isotopic when the final diffeomorphism 
 of the codomain carries the first map to the second.
 
 The relation is defined generally before its specialization to bundled smooth embeddings in
-`TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic`. Forgetting smoothness
-recovers `TauCeti.AmbientIsotopic`.
+{module -checked}`TauCeti.Geometry.Manifold.SmoothEmbedding.SmoothAmbientIsotopy.Basic`. Forgetting
+smoothness recovers {name}`TauCeti.AmbientIsotopic`.
 
 ## Main definitions
 
-* `TauCeti.SmoothAmbientIsotopic`: smooth ambient isotopy of arbitrary bundled smooth maps.
-* `TauCeti.SmoothAmbientIsotopic.setoid`: the resulting equivalence relation.
+* {forward}`TauCeti.SmoothAmbientIsotopic`: smooth ambient isotopy of arbitrary bundled smooth maps.
+* {forward}`TauCeti.SmoothAmbientIsotopic.setoid`: the resulting equivalence relation.
 
 ## Main results
 
-* `TauCeti.SmoothAmbientIsotopic.refl`, `symm`, and `trans`: smooth ambient isotopy is an
+* {forward}`TauCeti.SmoothAmbientIsotopic.refl`, {name}`symm`, and
+  {forward (full := TauCeti.SmoothAmbientIsotopic.trans)}`trans`: smooth ambient isotopy is an
   equivalence relation.
-* `TauCeti.SmoothAmbientIsotopic.final_comp`: a map is smoothly ambient isotopic to its
+* {forward}`TauCeti.SmoothAmbientIsotopic.final_comp`: a map is smoothly ambient isotopic to its
   postcomposition with the time-one map of a diffeotopy.
-* `TauCeti.SmoothAmbientIsotopic.precomp`: smooth ambient isotopy is preserved by precomposing
-  both maps with a fixed smooth map.
-* `TauCeti.SmoothAmbientIsotopic.ambientIsotopic`: smooth ambient isotopy implies continuous
-  ambient isotopy.
+* {forward}`TauCeti.SmoothAmbientIsotopic.precomp`: smooth ambient isotopy is preserved by
+  precomposing both maps with a fixed smooth map.
+* {forward}`TauCeti.SmoothAmbientIsotopic.ambientIsotopic`: smooth ambient isotopy implies
+  continuous ambient isotopy.
 
 ## References
 
-* G. Burde and H. Zieschang, *Knots*, 2nd ed., de Gruyter (2003), Chapter 1, for ambient
+* G. Burde and H. Zieschang, _Knots_, 2nd ed., de Gruyter (2003), Chapter 1, for ambient
   isotopy of knots.
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1, for smooth
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1, for smooth
   isotopies and diffeotopies.
 -/
 
@@ -60,8 +64,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {f g h : C^n⟮J, M; J', N⟯}
 
-/-- Two bundled smooth maps are **smoothly ambient isotopic** when the final diffeomorphism of a
-`C^n` diffeotopy of the codomain carries the first map to the second. -/
+/-- Two bundled smooth maps are *smoothly ambient isotopic* when the final diffeomorphism of a
+$`C^n` diffeotopy of the codomain carries the first map to the second. -/
 def SmoothAmbientIsotopic (f g : C^n⟮J, M; J', N⟯) : Prop :=
   ∃ Φ : Diffeotopy J' n N, Φ.final.toContMDiffMap.comp f = g
 
@@ -74,12 +78,12 @@ theorem smoothAmbientIsotopic_def :
 
 namespace SmoothAmbientIsotopic
 
-/-- A diffeotopy carrying `f` to `g` witnesses their smooth ambient isotopy. -/
+/-- A diffeotopy carrying {lean}`f` to {lean}`g` witnesses their smooth ambient isotopy. -/
 theorem of_diffeotopy (Φ : Diffeotopy J' n N)
     (hΦ : Φ.final.toContMDiffMap.comp f = g) : SmoothAmbientIsotopic f g :=
   ⟨Φ, hΦ⟩
 
-/-- **Transport along a diffeotopy is an ambient isotopy.** A smooth map and its postcomposition
+/-- *Transport along a diffeotopy is an ambient isotopy.* A smooth map and its postcomposition
 with the time-one map of a diffeotopy of the codomain are smoothly ambient isotopic: the diffeotopy
 itself is the witness. -/
 theorem final_comp (f : C^n⟮J, M; J', N⟯) (Φ : Diffeotopy J' n N) :

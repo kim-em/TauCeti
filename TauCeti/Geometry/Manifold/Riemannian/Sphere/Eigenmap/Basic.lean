@@ -12,50 +12,58 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 public import TauCeti.Geometry.Sphere.Connected
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-specific harmonic subspaces of the round sphere and their reproducing kernels
 
-The spherical harmonics of degree `d` on the unit sphere `Sᵐ ⊂ ℝᵐ⁺¹` form a finite-dimensional
-space of continuous functions, which we view as a subspace `harmonicsL2 m d` of `L²(Sᵐ)` for the
-round Riemannian volume. Each of its elements has a continuous representative
-`toContinuousMap m d w`.
-For `1 ≤ m`, these harmonic subspaces are nonzero. Their identification with the full `C²`
-eigenspaces of the round Laplace–Beltrami operator is supplied by
-`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`.
-This file constructs the degree-specific harmonic subspaces in every dimension.
+The spherical harmonics of degree $`d` on the unit sphere $`S^m \subset \mathbb{R}^{m+1}` form a
+finite-dimensional space of continuous functions, which we view as a subspace
+{forward_lean (ns := TauCeti.Manifold.Eigenmap)}`harmonicsL2 m d` of $`L^2(S^m)` for the round
+Riemannian volume. Each of its elements has a continuous representative
+{forward_lean (ns := TauCeti.Manifold.Eigenmap)}`toContinuousMap m d w`. For $`1 \le m`, these
+harmonic subspaces are nonzero. Their identification with the full $`C^2` eigenspaces of the round
+Laplace–Beltrami operator is supplied by
+{name}`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`. This file
+constructs the degree-specific harmonic subspaces in every dimension.
 
-Pullback by linear isometries `e` of `ℝᵐ⁺¹` defines a right action `w ↦ w ∘ (e • ·)` on it,
-by isometries, since they preserve the round volume. For an orthonormal basis `f₁, …, f_N` of
-the harmonic subspace, the reproducing kernel
-`K(x, y) = Σᵢ fᵢ(x) fᵢ(y)` does not depend on the basis: it is the inner product of the Riesz
-representatives of the evaluations at `x` and at `y`. Hence it is invariant under the linear
-isometries, and since they act transitively on the sphere, `Σᵢ fᵢ(x)²` is constant. Integrating,
-the constant is `N / Vol(Sᵐ)`.
+Pullback by linear isometries $`e` of $`\mathbb{R}^{m+1}` defines a right action
+$`w \mapsto w \circ (e \cdot \cdot)` on it, by isometries, since they preserve the round volume. For
+an orthonormal basis $`f_1, \ldots, f_N` of the harmonic subspace, the reproducing kernel
+$`K(x, y) = \Sigma_i f_i(x) f_i(y)` does not depend on the basis: it is the inner product of the
+Riesz representatives of the evaluations at $`x` and at $`y`. Hence it is invariant under the linear
+isometries, and since they act transitively on the sphere, $`\Sigma_i f_i(x)^2` is constant.
+Integrating, the constant is $`N / \operatorname{Vol}(S^m)`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.Eigenmap.harmonicsL2`: the degree-`d` spherical harmonics in `L²(Sᵐ)`.
-* `TauCeti.Manifold.Eigenmap.toContinuousMap`: the continuous representative map.
-* `TauCeti.Manifold.Eigenmap.act`: the right pullback action of linear isometries.
+* {forward}`TauCeti.Manifold.Eigenmap.harmonicsL2`: the degree-$`d` spherical harmonics in
+  $`L^2(S^m)`.
+* {forward}`TauCeti.Manifold.Eigenmap.toContinuousMap`: the continuous representative map.
+* {forward}`TauCeti.Manifold.Eigenmap.act`: the right pullback action of linear isometries.
 
 ## Main results
 
-* `TauCeti.Manifold.Eigenmap.finrank_harmonicsL2_pos`: the harmonic subspaces are nonzero
-  when `1 ≤ m`.
-* `TauCeti.Manifold.Eigenmap.inner_eq_integral`: the inner product is `∫ f g`.
-* `TauCeti.Manifold.Eigenmap.inner_act`: the right pullback action preserves inner products.
-* `TauCeti.Manifold.Eigenmap.sum_toContinuousMap_mul_toContinuousMap_smul`: the reproducing
+* {forward}`TauCeti.Manifold.Eigenmap.finrank_harmonicsL2_pos`: the harmonic subspaces are nonzero
+  when $`1 \le m`.
+* {forward}`TauCeti.Manifold.Eigenmap.inner_eq_integral`: the inner product is $`\int f g`.
+* {forward}`TauCeti.Manifold.Eigenmap.inner_act`: the right pullback action preserves inner
+  products.
+* {forward}`TauCeti.Manifold.Eigenmap.sum_toContinuousMap_mul_toContinuousMap_smul`: the reproducing
   kernel is invariant.
-* `TauCeti.Manifold.Eigenmap.sum_toContinuousMap_sq_eq_card_div_volume`: `Σᵢ fᵢ(x)² = N / Vol(Sᵐ)`.
+* {forward}`TauCeti.Manifold.Eigenmap.sum_toContinuousMap_sq_eq_card_div_volume`:
+  $`\Sigma_i f_i(x)^2 = N / \operatorname{Vol}(S^m)`.
 
 Adapted from Giada Franz’s formalization in
 [ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/cec8d4477da2d9786e275ed10f217513e9a52264/ForTauCeti/Geometry/Manifold/Riemannian/Sphere/Eigenmap/Basic.lean),
-revision `cec8d4477da2d9786e275ed10f217513e9a52264`.
+revision
+[cec8d4477da2d9786e275ed10f217513e9a52264](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cec8d4477da2d9786e275ed10f217513e9a52264).
 
 ## References
 
-* T. Takahashi, *Minimal immersions of Riemannian manifolds*, J. Math. Soc. Japan 18 (1966),
+* T. Takahashi, _Minimal immersions of Riemannian manifolds_, J. Math. Soc. Japan 18 (1966),
   380–385.
 -/
 
@@ -76,7 +84,7 @@ local notation "volₘ" => riemannianVolume (𝓡 m) (sphere (0 : EuclideanSpace
 
 attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
-/-- The spherical harmonics of degree `d`, as continuous functions on `Sᵐ`. -/
+/-- The spherical harmonics of degree {lean}`d`, as continuous functions on $`S^m`. -/
 def harmonics : Submodule ℝ C(Sₘ, ℝ) :=
   LinearMap.range (harmonicSphereRestriction (Fin (m + 1)) (R := ℝ) d)
 
@@ -85,24 +93,25 @@ theorem harmonics_def : harmonics m d =
     LinearMap.range (harmonicSphereRestriction (Fin (m + 1)) (R := ℝ) d) :=
   (rfl)
 
-/-- The degree-`d` harmonic subspace of `L²(Sᵐ)`, in every dimension. For `1 ≤ m`, it
-corresponds to the full `C²` round Laplace–Beltrami eigenspace of eigenvalue
-`-d * (d + m - 1)`, by
-`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`. -/
+/-- The degree-{lean}`d` harmonic subspace of $`L^2(S^m)`, in every dimension. For $`1 \le m`, it
+corresponds to the full $`C^2` round Laplace–Beltrami eigenspace of eigenvalue
+$`-d \cdot (d + m - 1)`, by
+{name}`TauCeti.laplaceBeltrami_eq_neg_mul_iff_exists_harmonicSphereRestriction`. -/
 def harmonicsL2 : Submodule ℝ (Lp ℝ 2 volₘ) :=
   (harmonics m d).map (ContinuousMap.toLp (E := ℝ) 2 volₘ ℝ).toLinearMap
 
-/-- Membership in the `L²` harmonic subspace is represented by a continuous harmonic. -/
+/-- Membership in the $`L^2` harmonic subspace is represented by a continuous harmonic. -/
 theorem mem_harmonicsL2_iff (w : Lp ℝ 2 volₘ) :
     w ∈ harmonicsL2 m d ↔ ∃ f ∈ harmonics m d,
       ContinuousMap.toLp (E := ℝ) 2 volₘ ℝ f = w :=
   (Iff.rfl)
 
-/-- The `L²` harmonic subspace is identified with the continuous spherical harmonics. -/
+/-- The $`L^2` harmonic subspace is identified with the continuous spherical harmonics. -/
 def harmonicsEquivHarmonicsL2 : harmonics m d ≃ₗ[ℝ] harmonicsL2 m d :=
   Submodule.equivMapOfInjective _ (ContinuousMap.toLp_injective volₘ) _
 
-/-- The degree-`d` harmonic subspace has positive dimension for every `d` when `1 ≤ m`. -/
+/-- The degree-{lean}`d` harmonic subspace has positive dimension for every {lean}`d` when
+$`1 \le m`. -/
 theorem finrank_harmonicsL2_pos (hm : 1 ≤ m) : 0 < finrank ℝ (harmonicsL2 m d) := by
   rw [← (harmonicsEquivHarmonicsL2 m d).finrank_eq, harmonics_def]
   exact finrank_range_harmonicSphereRestriction_pos (K := ℝ) (Fintype.card_fin (m + 1)) d hm
@@ -116,7 +125,7 @@ instance instFiniteDimensionalHarmonicsL2 : FiniteDimensional ℝ (harmonicsL2 m
 instance instCompleteSpaceHarmonicsL2 : CompleteSpace (harmonicsL2 m d) :=
   FiniteDimensional.completeSpace ℝ _
 
-/-- The continuous representative of an element of the `L²` harmonic subspace, as a linear map. -/
+/-- The continuous representative of an element of the $`L^2` harmonic subspace, as a linear map. -/
 def toContinuousMap : harmonicsL2 m d →ₗ[ℝ] C(Sₘ, ℝ) :=
   (harmonics m d).subtype ∘ₗ (harmonicsEquivHarmonicsL2 m d).symm.toLinearMap
 
@@ -126,7 +135,8 @@ theorem toContinuousMap_harmonicsEquivHarmonicsL2 (f : harmonics m d) :
     toContinuousMap m d (harmonicsEquivHarmonicsL2 m d f) = f := by
   simp [toContinuousMap]
 
-/-- The underlying `L²` class of a continuous harmonic is its `toLp` image. -/
+/-- The underlying $`L^2` class of a continuous harmonic is its
+{name (full := ContinuousMap.toLp)}`toLp` image. -/
 @[simp]
 theorem coe_harmonicsEquivHarmonicsL2 (f : harmonics m d) :
     (harmonicsEquivHarmonicsL2 m d f : Lp ℝ 2 volₘ) =
@@ -136,7 +146,7 @@ theorem coe_harmonicsEquivHarmonicsL2 (f : harmonics m d) :
 theorem toContinuousMap_mem (w : harmonicsL2 m d) : toContinuousMap m d w ∈ harmonics m d :=
   ((harmonicsEquivHarmonicsL2 m d).symm w).property
 
-/-- Sending a continuous representative back to `L²` recovers the original class. -/
+/-- Sending a continuous representative back to $`L^2` recovers the original class. -/
 @[simp]
 theorem toLp_toContinuousMap (w : harmonicsL2 m d) :
     ContinuousMap.toLp (E := ℝ) 2 volₘ ℝ (toContinuousMap m d w) = w :=
@@ -156,7 +166,7 @@ instance instRKHSHarmonicsL2 : RKHS ℝ (harmonicsL2 m d) Sₘ ℝ where
 theorem coe_eq_toContinuousMap (w : harmonicsL2 m d) : ⇑w = toContinuousMap m d w :=
   (rfl)
 
-/-- The inner product of the harmonic subspace is the `L²` pairing of the representatives. -/
+/-- The inner product of the harmonic subspace is the $`L^2` pairing of the representatives. -/
 theorem inner_eq_integral (w w' : harmonicsL2 m d) :
     ⟪w, w'⟫_ℝ = ∫ x, toContinuousMap m d w x * toContinuousMap m d w' x ∂volₘ := by
   rw [Submodule.coe_inner, ← toLp_toContinuousMap m d w, ← toLp_toContinuousMap m d w',
@@ -164,9 +174,9 @@ theorem inner_eq_integral (w w' : harmonicsL2 m d) :
   simp only [conj_trivial]
   exact integral_congr_ae (Filter.Eventually.of_forall fun x ↦ mul_comm _ _)
 
-/-- The right pullback action of linear isometries on the harmonic subspace, `w ↦ w ∘ (e • ·)`.
-Pullback reverses composition:
-`act m d (e₁ * e₂) w = act m d e₂ (act m d e₁ w)`. -/
+/-- The right pullback action of linear isometries on the harmonic subspace,
+$`w \mapsto w \circ (e \cdot \cdot)`. Pullback reverses composition:
+{forward_lean}`act m d (e₁ * e₂) w = act m d e₂ (act m d e₁ w)`. -/
 def act (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) : harmonicsL2 m d →ₗ[ℝ] harmonicsL2 m d :=
   (harmonicsEquivHarmonicsL2 m d).toLinearMap ∘ₗ
     (((ContinuousMap.compCLM ℝ (M := ℝ)
@@ -185,7 +195,7 @@ theorem toContinuousMap_act (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) (w : harmonicsL2 m d)
     LinearEquiv.symm_apply_apply, Submodule.coe_subtype]
   exact congrArg (toContinuousMap m d w) (e.unitSphereIsometryEquiv_apply_eq_smul x)
 
-/-- **The right pullback action preserves inner products**, since linear isometries preserve
+/-- *The right pullback action preserves inner products*, since linear isometries preserve
 the round volume. -/
 theorem inner_act (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) (w w' : harmonicsL2 m d) :
     ⟪act m d e w, act m d e w'⟫_ℝ = ⟪w, w'⟫_ℝ := by
@@ -216,7 +226,7 @@ def actEquiv (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) : harmonicsL2 m d ≃ₗᵢ[ℝ] har
   LinearIsometryEquiv.ofSurjective ((act m d e).isometryOfInner (inner_act m d e))
     (LinearMap.surjective_of_injective ((act m d e).isometryOfInner (inner_act m d e)).injective)
 
-/-- The bundled pullback equivalence acts by `act`. -/
+/-- The bundled pullback equivalence acts by {name}`act`. -/
 @[simp]
 theorem actEquiv_apply (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) (w : harmonicsL2 m d) :
     actEquiv m d e w = act m d e w :=
@@ -231,7 +241,7 @@ theorem kernel_smul (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) (x y : Sₘ) :
   conv_rhs => rw [← RKHS.sum_outerKernel (b.map (actEquiv m d e))]
   simp [Matrix.sum_apply, coe_eq_toContinuousMap, toContinuousMap_act]
 
-/-- **The reproducing kernel is invariant under the linear isometries.** -/
+/-- *The reproducing kernel is invariant under the linear isometries.* -/
 theorem sum_toContinuousMap_mul_toContinuousMap_smul {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (harmonicsL2 m d))
     (e : Eₘ ≃ₗᵢ[ℝ] Eₘ) (x y : Sₘ) :
@@ -248,7 +258,8 @@ theorem sum_toContinuousMap_sq_eq {ι : Type*} [Fintype ι]
   simp only [sq]
   exact (sum_toContinuousMap_mul_toContinuousMap_smul m d b e x x).symm
 
-/-- **The sum of squares of an orthonormal basis of a harmonic subspace is `N / Vol(Sᵐ)`.** -/
+/-- *The sum of squares of an orthonormal basis of a harmonic subspace is
+$`N / \operatorname{Vol}(S^m)`.* -/
 theorem sum_toContinuousMap_sq_eq_card_div_volume {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (harmonicsL2 m d)) (x : Sₘ) :
     ∑ i, toContinuousMap m d (b i) x ^ 2 = Fintype.card ι / (volₘ).real univ := by

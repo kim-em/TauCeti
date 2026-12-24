@@ -13,47 +13,50 @@ import TauCeti.Geometry.Manifold.InvarianceOfDomain
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
 import TauCeti.Geometry.Manifold.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometry invariance of the Riemannian volume
 
-A homeomorphism `Φ : M ≃ₜ N` between manifolds with continuous Riemannian metrics whose tangent
-maps preserve the Riemannian inner products carries the Riemannian volume of `M` to the
-Riemannian volume of `N`; such a map is automatically differentiable. In particular isometric
-manifolds have the same Riemannian volume, which is what makes the total volume a Riemannian
-invariant.
+A homeomorphism {lean}`fun (M N : Type) [TopologicalSpace M] [TopologicalSpace N] (Φ : M ≃ₜ N) => Φ`
+between manifolds with continuous Riemannian metrics whose tangent maps preserve the Riemannian
+inner products carries the Riemannian volume of $`M` to the Riemannian volume of $`N`; such a map is
+automatically differentiable. In particular isometric manifolds have the same Riemannian volume,
+which is what makes the total volume a Riemannian invariant.
 
 The isometry condition is stated pointwise, on the tangent maps, and no orientation is used, so
 orientation-reversing isometries and manifolds with boundary or corners are covered. The two
-manifolds may have different model vector spaces. The chart comparison uses an equivalence
-matching the coordinate bases and their normalized Haar measures, using
-`Module.Basis.measurePreserving_equiv` (based on Mathlib's `Module.Basis.map_addHaar`) and
-`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`.
+manifolds may have different model vector spaces. The chart comparison uses an equivalence matching
+the coordinate bases and their normalized Haar measures, using
+{name}`Module.Basis.measurePreserving_equiv` (based on Mathlib's {name}`Module.Basis.map_addHaar`)
+and {name}`MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`.
 
 The statement is the invariance of the Riemannian density under isometries, as in
-J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
 (Riemannian volume forms and densities).
 
 ## Main results
 
-* `TauCeti.chartVolumeDensity_eq_abs_det_mul_of_inner_mfderiv`: the chart volume densities of
-  two Riemannian manifolds differ by the absolute Jacobian determinant of a map whose tangent map
-  preserves the inner products, after identifying their model spaces by an equivalence matching
-  the coordinate bases.
-* `TauCeti.chartRiemannianVolume_image_of_inner_mfderiv`: such a map, injective on a subset of a
-  chart source, carries its chart volume to the chart volume of its image. The set must be
-  measurable and its image must lie in the target chart source; independent models must have
-  equal dimension.
-* `TauCeti.riemannianVolume_image_of_inner_mfderiv`: the global image formula for
+* {forward}`TauCeti.chartVolumeDensity_eq_abs_det_mul_of_inner_mfderiv`: the chart volume densities
+  of two Riemannian manifolds differ by the absolute Jacobian determinant of a map whose tangent map
+  preserves the inner products, after identifying their model spaces by an equivalence matching the
+  coordinate bases.
+* {forward}`TauCeti.chartRiemannianVolume_image_of_inner_mfderiv`: such a map, injective on a subset
+  of a chart source, carries its chart volume to the chart volume of its image. The set must be
+  measurable and its image must lie in the target chart source; independent models must have equal
+  dimension.
+* {forward}`TauCeti.riemannianVolume_image_of_inner_mfderiv`: the global image formula for
   a map injective on a measurable set, over independent model vector spaces of equal dimension.
-* `TauCeti.riemannianVolume_map_eq_restrict_range_of_inner_mfderiv`: an injective map preserving
-  tangent inner products in equal dimensions carries the source volume to the target volume
-  restricted to its image.
-* `TauCeti.IsLocalRiemannianIsometry.measurePreserving_riemannianVolume_of_ae_mem_range`:
+* {forward}`TauCeti.riemannianVolume_map_eq_restrict_range_of_inner_mfderiv`: an injective map
+  preserving tangent inner products in equal dimensions carries the source volume to the target
+  volume restricted to its image.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.measurePreserving_riemannianVolume_of_ae_mem_range`:
   an injective local isometry onto a conull subset preserves Riemannian volume.
-* `Homeomorph.measurePreserving_riemannianVolume`: a homeomorphism whose tangent maps preserve
-  the inner products preserves the Riemannian volume.
-* `TauCeti.measurePreserving_smul_riemannianVolume`: for a group acting by smooth maps, a
+* {forward}`Homeomorph.measurePreserving_riemannianVolume`: a homeomorphism whose tangent maps
+  preserve the inner products preserves the Riemannian volume.
+* {forward}`TauCeti.measurePreserving_smul_riemannianVolume`: for a group acting by smooth maps, a
   translation whose tangent maps preserve the inner products preserves the Riemannian volume.
 -/
 
@@ -78,10 +81,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' 1 N]
   [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
 
-/-- If the tangent map of `f` at `x` preserves the Riemannian inner products, then the source
-chart density is the target chart density multiplied by the absolute coordinate determinant.
-The equivalence `C` identifies the independent model spaces and matches their coordinate bases,
-up to the reindexing `σ`. -/
+/-- If the tangent map of {lean}`f` at {lean}`x` preserves the Riemannian inner products, then the
+source chart density is the target chart density multiplied by the absolute coordinate determinant.
+The equivalence {lean}`C` identifies the independent model spaces and matches their coordinate
+bases, up to the reindexing {lean}`σ`. -/
 theorem chartVolumeDensity_eq_abs_det_mul_of_inner_mfderiv
     {C : E ≃L[ℝ] F} {σ : Fin (Module.finrank ℝ F) ≃ Fin (Module.finrank ℝ E)}
     (hC : (Module.finBasis ℝ E).map C.toLinearEquiv = (Module.finBasis ℝ F).reindex σ)
@@ -172,12 +175,12 @@ private theorem setLIntegral_chartVolumeDensity_image_of_inner_mfderiv
       (hsα hx) (hsβ hx) (hinner x hx),
     ENNReal.ofReal_mul (abs_nonneg _)]
 
-/-- An injective map on a measurable subset of the chart at `α`, with image in the chart at
-`β`, preserves chart volume if its tangent maps preserve inner products at points of the set
+/-- An injective map on a measurable subset of the chart at {lean}`α`, with image in the chart at
+{lean}`β`, preserves chart volume if its tangent maps preserve inner products at points of the set
 and the two model vector spaces have equal dimension. No neighborhood isometry is assumed.
 
 The coordinate change-of-variables argument is adapted from
-`TauCeti.chartRiemannianVolume_restrict_overlap`. -/
+{name}`TauCeti.chartRiemannianVolume_restrict_overlap`. -/
 theorem chartRiemannianVolume_image_of_inner_mfderiv
     {f : M → N} {α : M} {β : N} {s : Set M}
     (hs : MeasurableSet s) (hinj : InjOn f s)
@@ -222,11 +225,11 @@ theorem chartRiemannianVolume_image_of_inner_mfderiv
       exact (hHaar.setLIntegral_comp_preimage_emb hC _ _).symm
     _ = _ := setLIntegral_chartVolumeDensity_image_of_inner_mfderiv hb hs hinj hsα hsβ hinner
 
-/-- **Volume of an injective isometric image in equal dimensions.** If `Φ` is injective on a
-measurable set `s` and preserves the tangent inner products there, then `Φ '' s` has the
-Riemannian volume of `s`. Tangent inner-product preservation is required only at points of `s`,
-with no neighborhood isometry assumption; for instance,
-a Riemannian covering map preserves the volume of every measurable set on which it is injective. -/
+/-- *Volume of an injective isometric image in equal dimensions.* If {lean}`Φ` is injective on a
+measurable set {lean}`s` and preserves the tangent inner products there, then $`\Phi '' s` has the
+Riemannian volume of {lean}`s`. Tangent inner-product preservation is required only at points of
+{lean}`s`, with no neighborhood isometry assumption; for instance, a Riemannian covering map
+preserves the volume of every measurable set on which it is injective. -/
 theorem riemannianVolume_image_of_inner_mfderiv
     [LindelofSpace M] [LindelofSpace N]
     {Φ : M → N} {s : Set M} (hs : MeasurableSet s) (hinj : InjOn Φ s)
@@ -299,9 +302,9 @@ theorem measurePreserving_riemannianVolume_of_ae_mem_range [LindelofSpace M] [Li
 
 end IsLocalRiemannianIsometry
 
-/-- **Isometry invariance of the Riemannian volume.** A homeomorphism whose tangent maps preserve
-the Riemannian inner products carries the Riemannian volume of `M` to the Riemannian volume of
-`N`, even over different model vector spaces. -/
+/-- *Isometry invariance of the Riemannian volume.* A homeomorphism whose tangent maps preserve
+the Riemannian inner products carries the Riemannian volume of {lean}`M` to the Riemannian volume of
+{lean}`N`, even over different model vector spaces. -/
 theorem _root_.Homeomorph.measurePreserving_riemannianVolume [LindelofSpace M] [LindelofSpace N]
     (Φ : M ≃ₜ N)
     (hinner : ∀ x (v w : TangentSpace I x),
@@ -326,7 +329,7 @@ variable [MeasurableSpace M] [BorelSpace M] [MeasurableSpace N] [BorelSpace N]
 
 /-- A Riemannian isometry preserves the Riemannian volume measure.
 
-This packages the general homeomorphism theorem at the canonical `RiemannianIsometry` API. -/
+This packages the general homeomorphism theorem at the canonical {name}`RiemannianIsometry` API. -/
 theorem measurePreserving_riemannianVolume [LindelofSpace M] [LindelofSpace N]
     (Φ : RiemannianIsometry I I' M N) :
     MeasurePreserving Φ (riemannianVolume I M) (riemannianVolume I' N) := by
@@ -348,9 +351,9 @@ variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   {G : Type*} [Group G] [MulAction G M] [ContMDiffConstSMul I ∞ G M]
 
-/-- **Isometric translations preserve volume.** For a group acting on `M` by smooth maps, if the
-differentials of the translation `x ↦ g • x` preserve the Riemannian inner products, then it
-preserves the Riemannian volume. -/
+/-- *Isometric translations preserve volume.* For a group acting on {lean}`M` by smooth maps, if the
+differentials of the translation $`x \mapsto g \cdot x` preserve the Riemannian inner products, then
+it preserves the Riemannian volume. -/
 theorem measurePreserving_smul_riemannianVolume (g : G)
     (hg : ∀ (x : M) (u w : TangentSpace I x),
       ⟪mfderiv I I (g • ·) x u, mfderiv I I (g • ·) x w⟫_ℝ = ⟪u, w⟫_ℝ) :

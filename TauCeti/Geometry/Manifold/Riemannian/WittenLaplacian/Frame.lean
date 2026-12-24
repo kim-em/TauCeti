@@ -9,79 +9,92 @@ public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian
 public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.LeviCivita
 import TauCeti.Analysis.InnerProductSpace.AlternatingForm.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witten's frame formula for the Hessian term in every degree
 
-Let `M` be an oriented Riemannian manifold of dimension `m` and `f` a smooth function on `M`. The
-Witten Laplacian is `Δ_t = Δ + t K_f + t² |df|²` (`TauCeti.wittenLaplacian_apply`), where the
-Hessian term
+Let $`M` be an oriented Riemannian manifold of dimension $`m` and $`f` a smooth function on $`M`.
+The Witten Laplacian is $`\Delta_t = \Delta + t K_f + t^2 |df|^2`
+({name}`TauCeti.wittenLaplacian_apply`), where the Hessian term
 
-`K_f = (ι_(grad f) d + d ι_(grad f)) + (d^* (df ∧ ·) + df ∧ d^* ·)`
+$`K_f = (\iota_{\operatorname{grad} f} d + d \iota_{\operatorname{grad} f}) + (d^* (df \land \cdot) + df \land d^* \cdot)`
 
-(`TauCeti.wittenHessianTerm`) acts at each point `x` by an endomorphism `K_f(x)` of the
-alternating forms on `TₓM` (`TauCeti.wittenHessianEnd`). This file proves **Witten's frame
-formula** for every metric and in every positive degree: in an orthonormal basis `(eᵢ)` of
-`TₓM`,
+({name}`TauCeti.wittenHessianTerm`) acts at each point $`x` by an endomorphism $`K_f(x)` of the
+alternating forms on $`T_xM` ({name}`TauCeti.wittenHessianEnd`). This file proves *Witten's frame
+formula* for every metric and in every positive degree: in an orthonormal basis $`(e_i)` of
+$`T_xM`,
 
-`K_f(x) = ∑_{i,j} Hess f(eᵢ, eⱼ) [eⁱ ∧ ·, ι_{eⱼ}]`
+$`K_f(x) = \sum_{i,j} \operatorname{Hess} f(e_i, e_j) [e^i \land \cdot, \iota_{e_j}]`
 
-(`TauCeti.wittenHessianEnd_apply`), with `[eⁱ ∧ ·, ι_{eⱼ}] a = eⁱ ∧ ι_{eⱼ} a - ι_{eⱼ} (eⁱ ∧ a)`.
-In degree `0` and in the top degree `K_f(x)` is multiplication by `(Δf)(x)` and by `-(Δf)(x)`
-(`TauCeti.wittenHessianEnd_zero`, `TauCeti.wittenHessianEnd_top`); in the top degree the frame
-formula reduces to the latter, since there `eⁱ ∧ a = 0` and `eⁱ ∧ ι_{eⱼ} a = δᵢⱼ a`.
+({forward}`TauCeti.wittenHessianEnd_apply`), with
+$`[e^i \land \cdot, \iota_{e_j}] a = e^i \land \iota_{e_j} a - \iota_{e_j} (e^i \land a)`. In degree
+$`0` and in the top degree $`K_f(x)` is multiplication by $`(\Delta f)(x)` and by $`-(\Delta f)(x)`
+({name}`TauCeti.wittenHessianEnd_zero`, {name}`TauCeti.wittenHessianEnd_top`); in the top degree the
+frame formula reduces to the latter, since there $`e^i \land a = 0` and
+$`e^i \land \iota_{e_j} a = \delta_{ij} a`.
 
-Equivalently, writing `∇_v grad f` for the Levi-Civita derivative of the gradient, the Hessian
-endomorphism with `Hess f(v, w) = ⟪∇_v grad f, w⟫`, on forms of degree `k + 1`
+Equivalently, writing $`\nabla_v \operatorname{grad} f` for the Levi-Civita derivative of the
+gradient, the Hessian endomorphism with
+$`\operatorname{Hess} f(v, w) = \langle \nabla_v \operatorname{grad} f, w \rangle`, on forms of
+degree $`k + 1`
 
-`(K_f α)(v₀, …, vₖ) = 2 ∑ₚ α(v₀, …, ∇_{vₚ} grad f, …, vₖ) - (div grad f) α(v₀, …, vₖ)`
+$`(K_f \alpha)(v_0, \ldots, v_k) = 2 \sum_p \alpha(v_0, \ldots, \nabla_{v_p} \operatorname{grad} f, \ldots, v_k) - (\operatorname{div} \operatorname{grad} f)\, \alpha(v_0, \ldots, v_k)`
 
-(`TauCeti.wittenHessianTerm_apply`): `K_f` is twice the derivation of forms induced by the Hessian
-endomorphism, which applies it to one argument at a time and sums
-(`LinearMap.alternatingDerivation`), minus the Laplace–Beltrami operator `div grad f`. This follows
-from the frame formula and the identity `∑_{i,j} ⟪H eᵢ, eⱼ⟫ [ε_{eᵢ}, ι_{eⱼ}] = 2 D_H - tr H` for a
-symmetric endomorphism `H` (`TauCeti.sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply`).
+({forward}`TauCeti.wittenHessianTerm_apply`): $`K_f` is twice the derivation of forms induced by the
+Hessian endomorphism, which applies it to one argument at a time and sums
+({name}`LinearMap.alternatingDerivation`), minus the Laplace–Beltrami operator
+$`\operatorname{div} \operatorname{grad} f`. This follows from the frame formula and the identity
+$`\sum_{i,j} \langle H e_i, e_j \rangle [\varepsilon_{e_i}, \iota_{e_j}] = 2 D_H - \operatorname{tr} H`
+for a symmetric endomorphism $`H`
+({name}`TauCeti.sum_sum_inner_smul_wedgeCovector_curryLeft_sub_apply`).
 
-Below the top degree, write `G = grad f`, `∇` for the Levi-Civita connection and the connection
-it induces on forms, `ε_u = ⟪u, ·⟫ ∧ ·` (`TauCeti.wedgeCovector`) and `ι_u` for the contraction
-with `u`. In the frame
-`d = ∑ᵢ ε_{eᵢ} ∇_{eᵢ}` and `d^* = -∑ᵢ ι_{eᵢ} ∇_{eᵢ}`
-(`TauCeti.SmoothForm.mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection`,
-`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection`), and the
-Leibniz rules `∇_u (ι_G α) = ι_G ∇_u α + ι_{∇_u G} α` and `∇_u (df ∧ α) = ε_{∇_u G} α + ε_G ∇_u α`
-hold (`TauCeti.SmoothForm.leviCivitaConnection_gradInteriorₗ`,
-`TauCeti.SmoothForm.leviCivitaConnection_extDerivWedgeₗ`). With the anticommutation relation
-`ι_u ε_w + ε_w ι_u = ⟪u, w⟫` (`TauCeti.curryLeftFlipL_wedgeCovector_add`) and
-`∑ᵢ ⟪eᵢ, G⟫ ∇_{eᵢ} = ∇_G`, the two halves of `K_f` are
+Below the top degree, write $`G = \operatorname{grad}(f)`, $`\nabla` for the Levi-Civita connection
+and the connection it induces on forms, $`\varepsilon_u = \langle u, \cdot \rangle \land \cdot`
+({name}`TauCeti.wedgeCovector`) and $`\iota_u` for the contraction with $`u`. In the frame
+$`d = \sum_i \varepsilon_{e_i} \nabla_{e_i}` and $`d^* = -\sum_i \iota_{e_i} \nabla_{e_i}`
+({name}`TauCeti.SmoothForm.mextDerivₗ_apply_eq_sum_wedgeCovector_leviCivitaConnection`,
+{name}`TauCeti.SmoothForm.codifferential_apply_eq_neg_sum_curryLeft_leviCivitaConnection`), and the
+Leibniz rules $`\nabla_u (\iota_G \alpha) = \iota_G \nabla_u \alpha + \iota_{\nabla_u G} \alpha` and
+$`\nabla_u (df \land \alpha) = \varepsilon_{\nabla_u G} \alpha + \varepsilon_G \nabla_u \alpha` hold
+({name}`TauCeti.SmoothForm.leviCivitaConnection_gradInteriorₗ`,
+{name}`TauCeti.SmoothForm.leviCivitaConnection_extDerivWedgeₗ`). With the anticommutation relation
+$`\iota_u \varepsilon_w + \varepsilon_w \iota_u = \langle u, w \rangle`
+({name}`TauCeti.curryLeftFlipL_wedgeCovector_add`) and
+$`\sum_i \langle e_i, G \rangle \nabla_{e_i} = \nabla_G`, the two halves of $`K_f` are
 
-* `ι_G dα + d ι_G α = ∇_G α + ∑ᵢ ε_{eᵢ} ι_{∇_{eᵢ} G} α`
-  (`TauCeti.SmoothForm.gradInteriorₗ_mextDerivₗ_add_mextDerivₗ_gradInteriorₗ_apply`), the Lie
-  derivative of `α` along `G`, and
-* `d^*(df ∧ α) + df ∧ d^* α = -∇_G α - ∑ᵢ ι_{eᵢ} ε_{∇_{eᵢ} G} α`
-  (`TauCeti.SmoothForm.codifferential_extDerivWedgeₗ_add_extDerivWedgeₗ_codifferential_apply`).
+* $`\iota_G d\alpha + d \iota_G \alpha = \nabla_G \alpha + \sum_i \varepsilon_{e_i} \iota_{\nabla_{e_i} G} \alpha`
+  ({forward}`TauCeti.SmoothForm.gradInteriorₗ_mextDerivₗ_add_mextDerivₗ_gradInteriorₗ_apply`), the
+  Lie derivative of $`\alpha` along $`G`, and
+* $`d^*(df \land \alpha) + df \land d^* \alpha = -\nabla_G \alpha - \sum_i \iota_{e_i} \varepsilon_{\nabla_{e_i} G} \alpha`
+  ({forward}`TauCeti.SmoothForm.codifferential_extDerivWedgeₗ_add_extDerivWedgeₗ_codifferential_apply`).
 
-The covariant derivatives of `α` cancel in their sum, and expanding
-`∇_{eᵢ} G = ∑ⱼ Hess f(eᵢ, eⱼ) eⱼ` with the symmetry of the Hessian gives the frame formula
-(`TauCeti.sum_wedgeCovector_curryLeft_sub_sum_curryLeft_wedgeCovector`).
+The covariant derivatives of $`\alpha` cancel in their sum, and expanding
+$`\nabla_{e_i} G = \sum_j \operatorname{Hess} f(e_i, e_j) e_j` with the symmetry of the Hessian
+gives the frame formula
+({name}`TauCeti.sum_wedgeCovector_curryLeft_sub_sum_curryLeft_wedgeCovector`).
 
 ## Main results
 
-* `TauCeti.SmoothForm.gradInteriorₗ_mextDerivₗ_add_mextDerivₗ_gradInteriorₗ_apply`: the Lie
-  derivative along `grad f` in an orthonormal frame.
-* `TauCeti.SmoothForm.codifferential_extDerivWedgeₗ_add_extDerivWedgeₗ_codifferential_apply`:
-  the operator `d^*(df ∧ ·) + df ∧ d^*` in an orthonormal frame.
-* `TauCeti.wittenHessianEnd_apply`: **Witten's frame formula** for the Hessian term in every
+* {forward}`TauCeti.SmoothForm.gradInteriorₗ_mextDerivₗ_add_mextDerivₗ_gradInteriorₗ_apply`: the Lie
+  derivative along $`\operatorname{grad}(f)` in an orthonormal frame.
+* {forward}`TauCeti.SmoothForm.codifferential_extDerivWedgeₗ_add_extDerivWedgeₗ_codifferential_apply`:
+  the operator $`d^*(df \land \cdot) + df \land d^*` in an orthonormal frame.
+* {forward}`TauCeti.wittenHessianEnd_apply`: *Witten's frame formula* for the Hessian term in every
   positive degree.
-* `TauCeti.wittenHessianTerm_apply`: on forms of positive degree,
-  `(K_f α)(v) = 2 ∑ₚ α(v₀, …, ∇_{vₚ} grad f, …, vₖ) - (div grad f) α(v)`.
+* {forward}`TauCeti.wittenHessianTerm_apply`: on forms of positive degree,
+  $`(K_f \alpha)(v) = 2 \sum_p \alpha(v_0, \ldots, \nabla_{v_p} \operatorname{grad} f, \ldots, v_k) - (\operatorname{div} \operatorname{grad} f)\, \alpha(v)`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (the Witten Laplacian and its expansion in an orthonormal frame).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
-  Chapter II (the operators `d = ∑ⱼ eⱼ ∧ ∇_{eⱼ}` and `d* = -∑ⱼ eⱼ ⌟ ∇_{eⱼ}`).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989), Chapter II
+  (the operators $`d = \sum_j e_j \land \nabla_{e_j}` and
+  $`d^* = -\sum_j e_j \lrcorner \nabla_{e_j}`).
 -/
 
 public section
@@ -102,7 +115,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace SmoothForm
 
-/-- `∑ᵢ ⟪eᵢ, Y⟫ ∇_{eᵢ} α = ∇_Y α`. -/
+/-- $`\sum_i \langle e_i, Y \rangle \nabla_{e_i} \alpha = \nabla_Y \alpha`. -/
 private theorem sum_inner_smul_leviCivitaConnection (α : SmoothForm I M ℝ k) (x : M) {ι : Type*}
     [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (Y : TangentSpace I x) :
     ∑ i, ⟪b i, Y⟫ •
@@ -112,9 +125,10 @@ private theorem sum_inner_smul_leviCivitaConnection (α : SmoothForm I M ℝ k) 
   rw [map_sum]
   simp only [map_smul]
 
-/-- **The Lie derivative along a gradient in an orthonormal frame**: for a smooth `(k + 1)`-form
-`α`, `(ι_(grad f) dα + d ι_(grad f) α)(x) = ∇_(grad f) α + ∑ᵢ eⁱ ∧ ι_{∇_{eᵢ} grad f} α`, where
-`∇` is the connection induced on forms by the Levi-Civita connection. -/
+/-- *The Lie derivative along a gradient in an orthonormal frame*: for a smooth $`(k + 1)`-form
+{lean}`α`,
+$`(\iota_{\operatorname{grad} f} d\alpha + d \iota_{\operatorname{grad} f} \alpha)(x) = \nabla_{\operatorname{grad} f} \alpha + \sum_i e^i \land \iota_{\nabla_{e_i} \operatorname{grad} f} \alpha`,
+where $`\nabla` is the connection induced on forms by the Levi-Civita connection. -/
 theorem gradInteriorₗ_mextDerivₗ_add_mextDerivₗ_gradInteriorₗ_apply (f : C^∞⟮I, M; ℝ⟯)
     (α : SmoothForm I M ℝ (k + 1)) (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
@@ -136,10 +150,10 @@ theorem gradInteriorₗ_mextDerivₗ_add_mextDerivₗ_gradInteriorₗ_apply (f :
   rw [real_inner_comm] at K
   linear_combination (norm := module) K
 
-/-- **The adjoint half of the Hessian term in an orthonormal frame**: for a smooth `(k + 1)`-form
-`α` of intermediate degree,
-`(d^*(df ∧ α) + df ∧ d^* α)(x) = -∇_(grad f) α - ∑ᵢ ι_{eᵢ} ((∇_{eᵢ} grad f)♭ ∧ α)`, where `∇` is
-the connection induced on forms by the Levi-Civita connection. -/
+/-- *The adjoint half of the Hessian term in an orthonormal frame*: for a smooth $`(k + 1)`-form
+{lean}`α` of intermediate degree,
+$`(d^*(df \land \alpha) + df \land d^* \alpha)(x) = -\nabla_{\operatorname{grad} f} \alpha - \sum_i \iota_{e_i} ((\nabla_{e_i} \operatorname{grad} f)^\flat \land \alpha)`,
+where $`\nabla` is the connection induced on forms by the Levi-Civita connection. -/
 theorem codifferential_extDerivWedgeₗ_add_extDerivWedgeₗ_codifferential_apply [T2Space M]
     (o : Manifold.Orientation I M (Fin m)) (hkl : k + 1 + (l + 1) = m)
     (hkl' : k + 1 + 1 + l = m) (f : C^∞⟮I, M; ℝ⟯) (α : SmoothForm I M ℝ (k + 1)) (x : M)
@@ -165,13 +179,13 @@ theorem codifferential_extDerivWedgeₗ_add_extDerivWedgeₗ_codifferential_appl
 
 end SmoothForm
 
-/-- **Witten's frame formula for the Hessian term**: on an oriented Riemannian manifold, in every
-positive degree and every orthonormal basis `(eᵢ)` of the tangent space at `x`, the Hessian term of
-the Witten Laplacian acts on alternating forms at `x` by
+/-- *Witten's frame formula for the Hessian term*: on an oriented Riemannian manifold, in every
+positive degree and every orthonormal basis $`(e_i)` of the tangent space at {lean}`x`, the Hessian
+term of the Witten Laplacian acts on alternating forms at {lean}`x` by
 
-`K_f(x) a = ∑_{i,j} Hess f(eᵢ, eⱼ) [eⁱ ∧ ·, ι_{eⱼ}] a`,
+$`K_f(x) a = \sum_{i,j} \operatorname{Hess} f(e_i, e_j) [e^i \land \cdot, \iota_{e_j}] a`,
 
-where `[eⁱ ∧ ·, ι_{eⱼ}] a = eⁱ ∧ ι_{eⱼ} a - ι_{eⱼ} (eⁱ ∧ a)`. -/
+where $`[e^i \land \cdot, \iota_{e_j}] a = e^i \land \iota_{e_j} a - \iota_{e_j} (e^i \land a)`. -/
 theorem wittenHessianEnd_apply [T2Space M] (o : Manifold.Orientation I M (Fin m))
     (f : C^∞⟮I, M; ℝ⟯) (hkl : k + 1 + l = m) (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) (a : TangentSpace I x [⋀^Fin (k + 1)]→L[ℝ] ℝ) :
@@ -216,14 +230,15 @@ theorem wittenHessianEnd_apply [T2Space M] (o : Manifold.Orientation I M (Fin m)
       ← I.hessian_eq_inner_leviCivitaConnection_mgradient,
       Manifold.hessian_symm x (f.contMDiff.contMDiffAt.of_le (by simp))]
 
-/-- **The Hessian term on forms of positive degree**: for a smooth `(k + 1)`-form `α` on an
+/-- *The Hessian term on forms of positive degree*: for a smooth $`(k + 1)`-form {lean}`α` on an
 oriented Riemannian manifold,
 
-`(K_f α)(v₀, …, vₖ) = 2 ∑ₚ α(v₀, …, ∇_{vₚ} grad f, …, vₖ) - (div grad f) α(v₀, …, vₖ)`,
+$`(K_f \alpha)(v_0, \ldots, v_k) = 2 \sum_p \alpha(v_0, \ldots, \nabla_{v_p} \operatorname{grad} f, \ldots, v_k) - (\operatorname{div} \operatorname{grad} f)\, \alpha(v_0, \ldots, v_k)`,
 
-where `∇_{vₚ} grad f` is the Levi-Civita derivative of the gradient, so that
-`⟪∇_v grad f, w⟫ = Hess f(v, w)`. Thus `K_f` is twice the derivation of forms induced by the
-Hessian endomorphism, plus multiplication by `Δf = -div grad f`. -/
+where $`\nabla_{v_p} \operatorname{grad} f` is the Levi-Civita derivative of the gradient, so that
+$`\langle \nabla_v \operatorname{grad} f, w \rangle = \operatorname{Hess} f(v, w)`. Thus $`K_f` is
+twice the derivation of forms induced by the Hessian endomorphism, plus multiplication by
+$`\Delta f = -\operatorname{div} \operatorname{grad} f`. -/
 theorem wittenHessianTerm_apply [T2Space M] (o : Manifold.Orientation I M (Fin m))
     (f : C^∞⟮I, M; ℝ⟯) (hkl : k + 1 + l = m) (α : SmoothForm I M ℝ (k + 1)) (x : M)
     (v : Fin (k + 1) → TangentSpace I x) :

@@ -12,24 +12,26 @@ import Mathlib.Topology.Order.IntermediateValue
 -- The global coordinate calculation uses Sol's inherited model-space chart.
 import all TauCeti.Geometry.Manifold.Riemannian.Sol.Basic
 
+set_option doc.verso true
+
 /-!
 # Height rigidity of isometries of Sol
 
-Every Riemannian isometry of Sol carries the height function to either `z + c` or
-`-z + c`. The sign is constant over the whole space. In particular, isometries carry
+Every Riemannian isometry of Sol carries the height function to either $`z + c` or
+$`-z + c`. The sign is constant over the whole space. In particular, isometries carry
 horizontal planes to horizontal planes. This is the first constraint on arbitrary
 isometries needed to identify the full isometry group from translations and the
 eight dihedral isometries.
 
-The Ricci tensor `-2 dz ⊗ dz` determines the height differential up to sign.
+The Ricci tensor $`-2 dz \otimes dz` determines the height differential up to sign.
 Continuity and connectedness fix that sign globally; equality of derivatives then
 determines the height function up to its value at the identity.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4, pp. 470–471 (Sol and its isometry group).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (invariance of Ricci curvature under isometries).
 -/
 
@@ -92,8 +94,8 @@ private theorem height_derivative_sign_constant (Φ : Isom J Sol) (p : P) :
     exact (hz q hq).elim
   · exact hp.trans h0.symm
 
-/-- The height component of the differential of a Sol isometry is `ε dz`, for one
-sign `ε = ±1` independent of the base point. -/
+/-- The height component of the differential of a Sol isometry is $`\varepsilon dz`, for one
+sign $`\varepsilon = \pm1` independent of the base point. -/
 theorem exists_mfderiv_height_eq (Φ : Isom J Sol) :
     ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ ∀ (p : Sol) (u : TangentSpace J p),
       (tangentSpaceCastModel J (Φ p) (mfderiv J J Φ p u)).2.2 =

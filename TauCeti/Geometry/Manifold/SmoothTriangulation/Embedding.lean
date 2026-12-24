@@ -9,28 +9,33 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.Secant
 public import TauCeti.Analysis.Calculus.FDeriv.Antilipschitz
 import TauCeti.Analysis.Convex.SecantEstimate
 import TauCeti.Analysis.Convex.StdSimplex.Faces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation bounds for embedded smooth simplices
 
-An injective `C¹` immersion of a closed simplex has a positive uniform lower bound on chords,
+An injective $`C^1` immersion of a closed simplex has a positive uniform lower bound on chords,
 measured in its barycentric coordinates. This is stronger than the non-degeneracy of individual
 secants: it controls pairs anywhere in the original simplex, including different subdivided
 faces. Such a bound is the quantitative input for keeping secant perturbations injective.
 
-The argument uses derivatives only on directions of coordinate sum zero. It does not require
-an extension which is an immersion on the ambient barycentric-coordinate space.
-`exists_antilipschitzWith` states the separation bound on the barycentric-coordinate image,
-using `Finset.standardSimplexCoordinatesHomeomorph`. Mathlib's
-`AntilipschitzWith.add_sub_lipschitzWith` then preserves a quantitative separation bound under
-any Lipschitz error smaller than the inverse antilipschitz constant; its `.injective` consequence
-rules out collisions. No differentiability of the perturbation is required.
+The argument uses derivatives only on directions of coordinate sum zero. It does not require an
+extension which is an immersion on the ambient barycentric-coordinate space.
+{forward (full := TauCeti.IsSimplexImmersion.exists_antilipschitzWith)}`exists_antilipschitzWith`
+states the separation bound on the barycentric-coordinate image, using
+{name}`Finset.standardSimplexCoordinatesHomeomorph`. Mathlib's
+{name}`AntilipschitzWith.add_sub_lipschitzWith` then preserves a quantitative separation bound under
+any Lipschitz error smaller than the inverse antilipschitz constant; its
+{name}`AntilipschitzWith.injective` consequence rules out collisions. No differentiability of the
+perturbation is required.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, §9 (secant approximations)
+* J. Munkres, _Elementary Differential Topology_, Chapter II, §9 (secant approximations)
   and Theorems 10.5–10.6 (smooth triangulations).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -40,7 +45,7 @@ open scoped Manifold ContDiff
 
 namespace TauCeti.IsSimplexImmersion
 
-/-- An injective immersion of a closed simplex of class at least `C¹` is antilipschitz in
+/-- An injective immersion of a closed simplex of class at least $`C^1` is antilipschitz in
 barycentric coordinates, including on the boundary. -/
 theorem exists_antilipschitzWith
     {ι E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {σ : Finset ι}

@@ -14,55 +14,63 @@ import Mathlib.Algebra.FiveLemma
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Module
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham homomorphism and the Mayer–Vietoris connecting maps
 
-Let `M` be a Hausdorff `σ`-compact smooth manifold modelled on a finite-dimensional real model
-with corners, and let `U` and `V` be open subsets with `U ⊔ V = ⊤`. This file proves that the de
-Rham homomorphism `TauCeti.deRhamHom` intertwines the connecting map
-`TauCeti.deRhamCohomology.mayerVietorisδ : H^k_dR(U ⊓ V) → H^{k+1}_dR(U ⊔ V)` of de Rham
-cohomology with the connecting map `TopCat.singularCohomologyMayerVietorisδ` of singular cohomology
-(`TauCeti.deRhamHom_map_mayerVietorisδ`). Together with the naturality of the de Rham homomorphism
-under restriction, this makes the de Rham homomorphism a map from the de Rham Mayer–Vietoris
-sequence to the singular one, so by the five lemma it is bijective on `M` once it is bijective on
-`U`, on `V` and on `U ⊓ V` (`TauCeti.bijective_deRhamHom_of_sup_eq_top`). This is the
-Mayer–Vietoris step of the de Rham theorem.
+Let $`M` be a Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional real
+model with corners, and let $`U` and $`V` be open subsets with $`U \sqcup V = \top`. This file
+proves that the de Rham homomorphism {name}`TauCeti.deRhamHom` intertwines the connecting map
+{name}`TauCeti.deRhamCohomology.mayerVietorisδ`
+$`H^k_{\mathrm{dR}}(U \sqcap V) \to H^{k+1}_{\mathrm{dR}}(U \sqcup V)` of de Rham cohomology
+with the connecting map {name}`TopCat.singularCohomologyMayerVietorisδ` of singular cohomology
+({forward}`TauCeti.deRhamHom_map_mayerVietorisδ`). Together with the naturality of the de Rham
+homomorphism under restriction, this makes the de Rham homomorphism a map from the de Rham
+Mayer–Vietoris sequence to the singular one, so by the five lemma it is bijective on $`M` once it is
+bijective on $`U`, on $`V` and on $`U \sqcap V`
+({forward}`TauCeti.bijective_deRhamHom_of_sup_eq_top`). This is the Mayer–Vietoris step of the de
+Rham theorem.
 
-**The proof.** Integration of forms over smooth singular simplices is a morphism from the
+*The proof.* Integration of forms over smooth singular simplices is a morphism from the
 Mayer–Vietoris short exact sequence of de Rham complexes
-`Ω^•(U ⊔ V) ⟶ Ω^•(U) ⊞ Ω^•(V) ⟶ Ω^•(U ⊓ V)` (`TauCeti.mayerVietorisShortComplex`) to the cochain
-Mayer–Vietoris sequence of the pushout square of smooth singular simplices of `U ⊓ V`, `U`, `V`
-and of the smooth singular simplices of `M` lying in `U` or in `V`
-(`TauCeti.isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex`). On the first
-term it is integration over `M` followed by restriction to those small smooth simplices. That this
-is a morphism of short complexes is the naturality of integration
-(`TauCeti.deRhamIntegration_naturality`); since connecting morphisms are natural, integration
+$`\Omega^\bullet(U \sqcup V) \longrightarrow \Omega^\bullet(U) \boxplus \Omega^\bullet(V) \longrightarrow \Omega^\bullet(U \sqcap V)`
+({name}`TauCeti.mayerVietorisShortComplex`) to the cochain Mayer–Vietoris sequence of the pushout
+square of smooth singular simplices of $`U \sqcap V`, $`U`, $`V` and of the smooth singular
+simplices of $`M` lying in $`U` or in $`V`
+({name}`TauCeti.isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex`). On the
+first term it is integration over $`M` followed by restriction to those small smooth simplices. That
+this is a morphism of short complexes is the naturality of integration
+({name}`TauCeti.deRhamIntegration_naturality`); since connecting morphisms are natural, integration
 carries the de Rham connecting map to the cochain connecting map of the smooth square.
 
 On the singular side, the inclusion of the smooth square into the square of singular simplices of
-`U ⊓ V`, `U`, `V` and of the singular simplices of `M` lying in `U` or in `V` is a map of pushout
-squares, so the cochain connecting maps of the two squares correspond under restriction
-(`SSet.mayerVietorisCochainδ_naturality`). The singular connecting map is, after restriction to
-the singular simplices lying in `U` or in `V`, the cochain connecting map of the singular square
-(`TopCat.singularCohomologyMayerVietorisδ_comp_homologyMap`).
+$`U \sqcap V`, $`U`, $`V` and of the singular simplices of $`M` lying in $`U` or in $`V` is a map of
+pushout squares, so the cochain connecting maps of the two squares correspond under restriction
+({name}`SSet.mayerVietorisCochainδ_naturality`). The singular connecting map is, after restriction
+to the singular simplices lying in $`U` or in $`V`, the cochain connecting map of the singular
+square ({name}`TopCat.singularCohomologyMayerVietorisδ_comp_homologyMap`).
 
-Both sides of the identity are therefore equal after restriction from all singular simplices of
-`M` to its smooth simplices lying in `U` or in `V`. That restriction is a quasi-isomorphism
-(`TauCeti.quasiIso_cochainComplexMap_smallSmoothSingularSubcomplex_ι`), by the smoothing theorem
-and the small-chain theorem for affinely stable subcomplexes, so it is injective on cohomology.
+Both sides of the identity are therefore equal after restriction from all singular simplices of $`M`
+to its smooth simplices lying in $`U` or in $`V`. That restriction is a quasi-isomorphism
+({name}`TauCeti.quasiIso_cochainComplexMap_smallSmoothSingularSubcomplex_ι`), by the smoothing
+theorem and the small-chain theorem for affinely stable subcomplexes, so it is injective on
+cohomology.
 
 ## Main results
 
-* `TauCeti.deRhamHom_map_mayerVietorisδ`: for open subsets `U` and `V` with `U ⊔ V = ⊤`, the de
-  Rham homomorphism carries the de Rham Mayer–Vietoris connecting map to the singular one.
-* `TauCeti.bijective_deRhamHom_of_sup_eq_top`: if the de Rham homomorphism is bijective in every
-  degree on `U`, on `V` and on `U ⊓ V`, where `U ⊔ V = ⊤`, then it is bijective in every degree on
-  `M`.
+* {forward}`TauCeti.deRhamHom_map_mayerVietorisδ`: for open subsets $`U` and $`V` with
+  $`U \sqcup V = \top`, the de Rham homomorphism carries the de Rham Mayer–Vietoris connecting map
+  to the singular one.
+* {forward}`TauCeti.bijective_deRhamHom_of_sup_eq_top`: if the de Rham homomorphism is bijective in
+  every degree on $`U`, on $`V` and on $`U \sqcap V`, where $`U \sqcup V = \top`, then it is
+  bijective in every degree on $`M`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 18.13 and the proof of Theorem 18.14.
 -/
 
@@ -80,9 +88,9 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [ChartedSpace H M] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
-/-- Integrating over `M` a form on `U ⊔ V = ⊤` and restricting to the smooth simplices of an open
-subset `W` lying in a member of the cover is restricting the form to `W` and integrating over
-`W`. -/
+/-- Integrating over {lean}`M` a form on $`U \sqcup V = \top` and restricting to the smooth
+simplices of an open subset {lean}`W` lying in a member of the cover is restricting the form to
+{lean}`W` and integrating over {lean}`W`. -/
 private theorem integration_toSmallSmoothSingularSubcomplex (U V W : Opens M) (hUV : U ⊔ V = ⊤)
     (hWUV : W ≤ U ⊔ V) {i : Fin 2} (hW : (W : Set M) ⊆ ![(U : Set M), (V : Set M)] i) :
     deRhamComplex.map (Diffeomorph.ofTop (I := I) (n := ∞) (U ⊔ V) hUV).symm
@@ -99,11 +107,12 @@ private theorem integration_toSmallSmoothSingularSubcomplex (U V W : Opens M) (h
   congr 2
   exact funext fun x ↦ Subtype.ext (Diffeomorph.coe_ofTop_symm_apply (x : M))
 
-/-- Integration of forms over smooth singular simplices, as a morphism from the Mayer–Vietoris
-short complex of de Rham complexes of an open cover `U ⊔ V = ⊤` to the cochain Mayer–Vietoris
-sequence of the smooth singular simplices of `U ⊓ V`, `U`, `V` and of the smooth singular simplices
-of `M` lying in `U` or in `V`. On the first term it is integration over `M`, through `U ⊔ V = M`,
-followed by restriction to those small smooth simplices. -/
+/-- Integration of forms over smooth singular simplices, as a morphism from the Mayer–Vietoris short
+complex of de Rham complexes of an open cover $`U \sqcup V = \top` to the cochain Mayer–Vietoris
+sequence of the smooth singular simplices of $`U \sqcap V`, {lean}`U`, {lean}`V` and of the smooth
+singular simplices of {lean}`M` lying in {lean}`U` or in {lean}`V`. On the first term it is
+integration over {lean}`M`, through $`U \sqcup V = M`, followed by restriction to those small smooth
+simplices. -/
 private def mayerVietorisIntegration (U V : Opens M) (hUV : U ⊔ V = ⊤) :
     mayerVietorisShortComplex I U V ⟶
       SSet.mayerVietorisCochainShortComplex (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ)
@@ -140,10 +149,10 @@ private def mayerVietorisIntegration (U V : Opens M) (hUV : U ⊔ V = ⊤) :
     · rw [biprod.inr_map_assoc, biprod.inr_desc, biprod.inr_desc_assoc, Preadditive.comp_neg,
         Preadditive.neg_comp, deRhamIntegration_naturality]
 
-/-- On the de Rham side: restricted to the smooth singular simplices of `M` lying in `U` or in `V`,
-the de Rham homomorphism of the image of `c` under the de Rham connecting map is the cochain
-connecting map of the smooth square applied to the integration of `c`, since integration is a
-morphism of the Mayer–Vietoris short exact sequences. -/
+/-- On the de Rham side: restricted to the smooth singular simplices of {lean}`M` lying in {lean}`U`
+or in {lean}`V`, the de Rham homomorphism of the image of {lean}`c` under the de Rham connecting map
+is the cochain connecting map of the smooth square applied to the integration of {lean}`c`, since
+integration is a morphism of the Mayer–Vietoris short exact sequences. -/
 private theorem homologyMap_ι_deRhamHom_map_mayerVietorisδ (U V : Opens M) (hUV : U ⊔ V = ⊤)
     (k : ℕ) (c : deRhamCohomology I (U ⊓ V : Opens M) k) :
     HomologicalComplex.homologyMap
@@ -189,10 +198,11 @@ private theorem homologyMap_ι_deRhamHom_map_mayerVietorisδ (U V : Opens M) (hU
     ModuleCat.ofHom_apply]
 
 omit [SigmaCompactSpace M] in
-/-- On the singular side: restricted to the smooth singular simplices of `M` lying in `U` or in
-`V`, the singular connecting map of the de Rham homomorphism of `c` is the cochain connecting map
-of the smooth square applied to the integration of `c`, by naturality of cochain connecting maps
-under the inclusion of the smooth square into the singular one. -/
+/-- On the singular side: restricted to the smooth singular simplices of {lean}`M` lying in
+{lean}`U` or in {lean}`V`, the singular connecting map of the de Rham homomorphism of {lean}`c` is
+the cochain connecting map of the smooth square applied to the integration of {lean}`c`, by
+naturality of cochain connecting maps under the inclusion of the smooth square into the singular
+one. -/
 private theorem homologyMap_ι_singularCohomologyMayerVietorisδ_deRhamHom (U V : Opens M)
     (hUV : U ⊔ V = ⊤) [SigmaCompactSpace (U ⊓ V : Opens M)] (k : ℕ)
     (c : deRhamCohomology I (U ⊓ V : Opens M) k) :
@@ -229,13 +239,15 @@ private theorem homologyMap_ι_singularCohomologyMayerVietorisδ_deRhamHom (U V 
     HomologicalComplex.homologyMap_comp, ConcreteCategory.comp_apply, hδ, hsing,
     homologyMap_cochainComplexMap_deRhamHom]
 
-/-- **The de Rham homomorphism intertwines the Mayer–Vietoris connecting maps.** Let `U` and `V`
-be open subsets of `M` with `U ⊔ V = ⊤`. For a de Rham class `c` on `U ⊓ V`, the de Rham
-homomorphism of `M` sends the image of `c` under the de Rham Mayer–Vietoris connecting map,
-carried from `U ⊔ V` to `M`, to the image under the singular Mayer–Vietoris connecting map of the
-de Rham homomorphism of `U ⊓ V` applied to `c`. The `σ`-compactness of `U ⊓ V`, which the de Rham
-homomorphism of `U ⊓ V` requires, holds automatically
-(`TauCeti.Manifold.sigmaCompactSpace_opens`). -/
+/-- *The de Rham homomorphism intertwines the Mayer–Vietoris connecting maps.* Let {lean}`U` and
+{lean}`V` be open subsets of {lean}`M` with $`U \sqcup V = \top`. For a de Rham class {lean}`c` on
+$`U \sqcap V`, the de Rham homomorphism of {lean}`M` sends the image of {lean}`c` under the de Rham
+Mayer–Vietoris connecting map, carried from $`U \sqcup V` to {lean}`M`, to the image under the
+singular Mayer–Vietoris connecting map of the de Rham homomorphism of $`U \sqcap V` applied to
+{lean}`c`. The $`\sigma`-compactness of $`U \sqcap V`, which the de Rham homomorphism of
+$`U \sqcap V` requires, holds automatically
+({name (scope := "TauCeti.Geometry.Manifold.Metrizable")}`TauCeti.Manifold.sigmaCompactSpace_opens`).
+-/
 theorem deRhamHom_map_mayerVietorisδ (U V : Opens M) (hUV : U ⊔ V = ⊤)
     [SigmaCompactSpace (U ⊓ V : Opens M)] (k : ℕ)
     (c : deRhamCohomology I (U ⊓ V : Opens M) k) :
@@ -256,9 +268,9 @@ theorem deRhamHom_map_mayerVietorisδ (U V : Opens M) (hUV : U ⊔ V = ⊤)
     ((homologyMap_ι_deRhamHom_map_mayerVietorisδ I U V hUV k c).trans
       (homologyMap_ι_singularCohomologyMayerVietorisδ_deRhamHom I U V hUV k c).symm)
 
-/-- The de Rham homomorphism of an open subset `W ≤ U ⊔ V = ⊤` of `M`, applied to the restriction
-to `W` of a class on `U ⊔ V` carried from `M`, is the singular restriction to `W` of the de Rham
-homomorphism of `M` applied to that class. -/
+/-- The de Rham homomorphism of an open subset $`W \le U \sqcup V = \top` of {lean}`M`, applied to
+the restriction to {lean}`W` of a class on $`U \sqcup V` carried from {lean}`M`, is the singular
+restriction to {lean}`W` of the de Rham homomorphism of {lean}`M` applied to that class. -/
 private theorem deRhamHom_map_inclusion_equivOfDiffeomorph_symm (U V W : Opens M)
     (hUV : U ⊔ V = ⊤) (hW : W ≤ U ⊔ V) [SigmaCompactSpace W] (k : ℕ)
     (x : deRhamCohomology I M k) :
@@ -280,8 +292,8 @@ private theorem deRhamHom_map_inclusion_equivOfDiffeomorph_symm (U V W : Opens M
   exact deRhamHom_map contMDiff_subtypeVal k x
 
 omit [SigmaCompactSpace M] in
-/-- The de Rham homomorphism carries the difference of the de Rham restrictions from `U` and `V`
-to `U ⊓ V` to the difference of the singular restrictions. -/
+/-- The de Rham homomorphism carries the difference of the de Rham restrictions from {lean}`U` and
+{lean}`V` to $`U \sqcap V` to the difference of the singular restrictions. -/
 private theorem singularCohomologyMayerVietorisFromProd_comp_prodMap_deRhamHom (U V : Opens M)
     [SigmaCompactSpace U] [SigmaCompactSpace V] [SigmaCompactSpace (U ⊓ V : Opens M)] (n : ℕ) :
     TopCat.singularCohomologyMayerVietorisFromProd (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ)
@@ -296,13 +308,15 @@ private theorem singularCohomologyMayerVietorisFromProd_comp_prodMap_deRhamHom (
   -- continuous map.
   rfl
 
-/-- **The Mayer–Vietoris step of the de Rham theorem.** Let `U` and `V` be open subsets of `M`
-with `U ⊔ V = ⊤`. If the de Rham homomorphism is bijective in every degree on `U`, on `V` and on
-`U ⊓ V`, then it is bijective in every degree on `M`. In degree zero this holds on every manifold
-(`TauCeti.bijective_deRhamHom_zero`); in positive degrees it is the five lemma applied to the
-Mayer–Vietoris sequences, which the de Rham homomorphism intertwines
-(`TauCeti.deRhamHom_map_mayerVietorisδ`). The `σ`-compactness of the open subsets holds
-automatically (`TauCeti.Manifold.sigmaCompactSpace_opens`). -/
+/-- *The Mayer–Vietoris step of the de Rham theorem.* Let {lean}`U` and {lean}`V` be open subsets of
+{lean}`M` with $`U \sqcup V = \top`. If the de Rham homomorphism is bijective in every degree on
+{lean}`U`, on {lean}`V` and on $`U \sqcap V`, then it is bijective in every degree on {lean}`M`. In
+degree zero this holds on every manifold ({name}`TauCeti.bijective_deRhamHom_zero`); in positive
+degrees it is the five lemma applied to the Mayer–Vietoris sequences, which the de Rham homomorphism
+intertwines ({name}`TauCeti.deRhamHom_map_mayerVietorisδ`). The $`\sigma`-compactness of the open
+subsets holds automatically
+({name (scope := "TauCeti.Geometry.Manifold.Metrizable")}`TauCeti.Manifold.sigmaCompactSpace_opens`).
+-/
 theorem bijective_deRhamHom_of_sup_eq_top (U V : Opens M) (hUV : U ⊔ V = ⊤)
     [SigmaCompactSpace U] [SigmaCompactSpace V] [SigmaCompactSpace (U ⊓ V : Opens M)]
     (hU : ∀ k, Function.Bijective (deRhamHom I U k))

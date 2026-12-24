@@ -14,29 +14,32 @@ import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ambient velocity on a compact part of a smooth motion
 
-Let a boundaryless manifold `M` move through a finite-dimensional boundaryless manifold `N`
-by smooth embeddings. On any compact subset `A` of `M`, the velocity extends to a smooth
-ambient time-dependent vector field with support in a fixed compact subset of `N`, provided
-that the motion of `A` is stationary outside a bounded time interval. The source itself need
-not be compact. In particular, `A` can be a closed disc in an open-disc source.
+Let a boundaryless manifold $`M` move through a finite-dimensional boundaryless manifold $`N`
+by smooth embeddings. On any compact subset $`A` of $`M`, the velocity extends to a smooth
+ambient time-dependent vector field with support in a fixed compact subset of $`N`, provided
+that the motion of $`A` is stationary outside a bounded time interval. The source itself need
+not be compact. In particular, $`A` can be a closed disc in an open-disc source.
 
 The time-preserving track is an injective immersion. Its restriction to a precompact open
 neighbourhood of the compact portion under consideration is a topological embedding: it
 is a restriction of a continuous injection from the compact closure into a Hausdorff space.
-Extend the track velocity using `Topology.IsEmbedding.exists_contMDiffSection_extension`
+Extend the track velocity using {name}`Topology.IsEmbedding.exists_contMDiffSection_extension`
 and cut off in time. This is the velocity-extension step in the proof of isotopy extension;
 integration of the field is separate.
 
-`TauCeti.exists_ambientVelocityField` allows arbitrary codimension and loses one derivative.
-It requires stationarity only on the compact subset whose velocity is extended.
+{forward}`TauCeti.exists_ambientVelocityField` allows arbitrary codimension and loses one
+derivative. It requires stationarity only on the compact subset whose velocity is extended.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §1,
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §1,
   Theorems 1.3--1.4 and their proof.
 -/
 
@@ -58,10 +61,10 @@ variable {E E' H H' M N : Type*}
   [I.Boundaryless] [J.Boundaryless] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-/-- The velocity of a motion by smooth embeddings extends from the track of a compact subset
-over a compact time interval to a compactly supported smooth section of the
-tangent bundle of `ℝ × N`. Its spatial part at a point `(t, G (t, x))` of that part of the track is
-the time derivative of `s ↦ G (s, x)` at `t`. -/
+/-- The velocity of a motion by smooth embeddings extends from the track of a compact subset over a
+compact time interval to a compactly supported smooth section of the tangent bundle of
+$`\mathbb{R} \times N`. Its spatial part at a point $`(t, G(t, x))` of that part of the track is the
+time derivative of $`s \mapsto G (s, x)` at $`t`. -/
 private theorem exists_section_eq_velocity {n m : ℕ∞} [IsManifold I n M] {G : ℝ × M → N}
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) J n G)
     (hslice : ∀ t, IsSmoothEmbedding I J n fun x => G (t, x)) (hmn : m + 1 ≤ n)
@@ -128,10 +131,10 @@ private theorem exists_section_eq_velocity {n m : ℕ∞} [IsManifold I n M] {G 
   -- tangent spaces of the products, which are only definitionally the products of model spaces.
   rfl
 
-/-- A compact part of a motion through smooth embeddings moves along a compactly supported
-smooth ambient vector field. The source need not be compact, and stationarity outside the time
-interval `[a, b]` is required only on `A`. The field is jointly `C^m` in time and space when the
-motion is `C^n`, for every `m` with `m + 1 ≤ n`. -/
+/-- A compact part of a motion through smooth embeddings moves along a compactly supported smooth
+ambient vector field. The source need not be compact, and stationarity outside the time interval
+$`[a, b]` is required only on {lean}`A`. The field is jointly $`C^m` in time and space when the
+motion is $`C^n`, for every {lean}`m` with $`m + 1 \le n`. -/
 theorem exists_ambientVelocityField {n m : ℕ∞} [IsManifold I n M] {G : ℝ × M → N}
     (hG : ContMDiff (𝓘(ℝ, ℝ).prod I) J n G)
     (hslice : ∀ t, IsSmoothEmbedding I J n fun x => G (t, x))

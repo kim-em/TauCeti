@@ -9,13 +9,15 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Geometry.Manifold.Immersion.Graph
 
+set_option doc.verso true
+
 /-!
 # Smooth embeddings given by graphs
 
-The graph parametrization of a `Cⁿ` map between boundaryless manifolds is a `Cⁿ` embedding,
+The graph parametrization of a $`C^n` map between boundaryless manifolds is a $`C^n` embedding,
 with the target model of the original map as a uniform complement. The model spaces may be
 infinite dimensional and the original map need not be injective. In charts, the shear
-`(u, w) ↦ (u, w - g u)` straightens the graph of `g` to `u ↦ (u, 0)`.
+$`(u, w) \mapsto (u, w - g u)` straightens the graph of $`g` to $`u \mapsto (u, 0)`.
 -/
 
 public section
@@ -32,7 +34,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace N] [ChartedSpace H' N]
   {n : ℕ∞ω}
 
-/-- The graph of a `Cⁿ` map is a `Cⁿ` embedding, even for noninjective maps. -/
+/-- The graph of a $`C^n` map is a $`C^n` embedding, even for noninjective maps. -/
 theorem ContMDiff.isSmoothEmbedding_graph [IsManifold I n M] [IsManifold J n N] {f : M → N}
     (hf : ContMDiff I J n f) :
     Manifold.IsSmoothEmbedding I (I.prod J) n (fun x ↦ (x, f x)) := by

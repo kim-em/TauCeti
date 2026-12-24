@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Map
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Topology.VectorBundle.Constructions
 
+set_option doc.verso true
+
 /-!
 # The topology of the intrinsic normal bundle
 
@@ -22,8 +24,9 @@ ambient tangent map descends through the quotient. This is
 the topological compatibility needed to express normal-bundle coordinates in different
 ambient manifold charts.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the normal-bundle
-construction preceding Theorem 6.24. The fibre maps are the existing `SmoothEmbedding.normalMap`.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the normal-bundle
+construction preceding Theorem 6.24. The fibre maps are the existing
+{name (full := TauCeti.SmoothEmbedding.normalMap)}`SmoothEmbedding.normalMap`.
 -/
 
 public section
@@ -45,7 +48,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N] {n : ℕ∞ω}
 
 /-- Take normal classes in the pulled-back ambient tangent bundle. The model parameter
-`K` of the target total space does not affect the quotient construction. -/
+{lean}`K` of the target total space does not affect the quotient construction. -/
 def normalQuotientMap (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (p : TotalSpace F ((f : M → N) *ᵖ (TangentSpace J))) :
     TotalSpace K (fun x => f.isImmersion.NormalSpace x hn) :=

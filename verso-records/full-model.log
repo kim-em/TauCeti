@@ -3883,3 +3883,5 @@
 2026-12-24 16:14:09 chunk 146: 500 files from TauCeti/Geometry/Manifold/Riemannian/Curvature/Operator/Rescale.lean to TauCeti/Geometry/Manifold/Riemannian/MaximumPrinciple.lean
 2026-12-24 16:40:02 chunk 146 done in 1553s: 500 files, chunk cost $20.83, escalated 51, errors 0; total 40551 files, $2583.00
 2026-12-24 16:40:03 chunk 147: 500 files from TauCeti/Geometry/Manifold/Riemannian/MaximumPrinciple/Cutoff.lean to TauCeti/Geometry/Manifold/SmoothIsotopy/Shrinking.lean
+2026-12-24 17:10:48 chunk 147 done in 1844s: 500 files, chunk cost $25.68, escalated 61, errors 0; total 41051 files, $2608.69
+2026-12-24 17:10:50 chunk 148: 500 files from TauCeti/Geometry/Manifold/SmoothIsotopy/Straightening.lean to TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/Dirac/DifferentialOperator.lean

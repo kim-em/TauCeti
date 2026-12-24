@@ -11,96 +11,114 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Resolvent
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Intertwining
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transplantation of eigenfunctions, resolvents and spectral projections along finite coverings
 
-Let a finite group `G` act on a closed Riemannian manifold `M`, and let `q : M → N` be a quotient
-covering map for this action (`IsQuotientCoveringMap q G`) which is a local Riemannian isometry
-onto a closed Riemannian manifold `N`, as for the projection `X → X / H` onto the quotient by a
-finite group of isometries acting freely. The normalized pullback `J = |G| ^ (-1/2) q^*` is a
-linear isometry `H¹(N) → H¹(M)` (`TauCeti.Manifold.SobolevH1.normalizedPullback`) and
-`L²(N) → L²(M)` (`IsQuotientCoveringMap.normalizedPullbackLp`), onto the deck-invariant elements,
-and it preserves the Dirichlet form `D`. This file shows that it transplants the spectral theory of
-the nonnegative Laplacian `Δ⁺ = -div grad` of `N` into that of `M`.
+Let a finite group $`G` act on a closed Riemannian manifold $`M`, and let $`q : M \to N` be a
+quotient covering map for this action ({name}`IsQuotientCoveringMap` for $`q` and $`G`) which is a
+local Riemannian isometry onto a closed Riemannian manifold $`N`, as for the projection
+$`X \to X / H` onto the quotient by a finite group of isometries acting freely. The normalized
+pullback $`J = |G|^{-1/2} q^*` is a linear isometry $`H^1(N) \to H^1(M)`
+({name}`TauCeti.Manifold.SobolevH1.normalizedPullback`) and $`L^2(N) \to L^2(M)`
+({name}`IsQuotientCoveringMap.normalizedPullbackLp`), onto the deck-invariant elements, and it
+preserves the Dirichlet form $`D`. This file shows that it transplants the spectral theory of the
+nonnegative Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}` of $`N` into that of
+$`M`.
 
-* **Eigenfunctions.** `w ∈ H¹(N)` is a weak `μ`-eigenfunction of `Δ⁺` exactly when `J w` is one
-  on `M` (`normalizedPullback_mem_weakEigenspace_iff`), so `J` maps the weak `μ`-eigenspace of `N`
-  onto the deck-invariant part of the weak `μ`-eigenspace of `M`
-  (`map_normalizedPullback_weakEigenspace`). One direction is the identity
-  `D(J w, J v) = D(w, v)`. For the other, the weak eigenvalue equation of the invariant element
-  `J w` has to be tested against every `v ∈ H¹(M)`, not only the invariant ones; but the defect
-  `v ↦ D(J w, v) - μ ⟪J w, v⟫_{L²}` is invariant under the deck transformations, so it takes the
-  same value at `v` and at the average of `v` over the deck group, which is invariant and hence
-  of the form `J y`. The same argument transplants the weak equation
-  `D(u, v) + c ⟪u, v⟫_{L²} = ⟪F, v⟫_{L²}` of `Δ⁺ + c` for the shifted form `D + c ⟪·, ·⟫_{L²}`
-  (`ContinuousLinearMap.shiftedForm`) with right-hand side `J F`
-  (`forall_shiftedForm_dirichletForm_normalizedPullback_iff`); the eigenvalue equation is its
-  case `c = -μ`, `F = 0`.
-* **Resolvents.** The case `c = t > 0` shows that `J` intertwines the resolvents
-  `(Δ⁺ + t)⁻¹ : L² → H¹` (`TauCeti.Manifold.SobolevH1.resolvent`):
-  `J ((Δ⁺_N + t)⁻¹ f) = (Δ⁺_M + t)⁻¹ (J f)` (`normalizedPullback_resolvent`).
-* **Spectral projections.** On a closed manifold `L²` has a Hilbert basis of values of weak
-  eigenfunctions (`exists_hilbertBasis_mem_weakEigenspace`), and the values of the weak
-  `μ`-eigenspace are spanned by the basis vectors of eigenvalue `μ`
-  (`map_toLp_weakEigenspace_eq_span`). So `Δ⁺` has pure point spectrum, and its spectral
-  projection for the eigenvalue `μ` is the orthogonal projection `Π_μ` of `L²` onto the values of
-  the weak `μ`-eigenspace, a finite-dimensional subspace. The normalized pullback intertwines
-  these projections:
+* *Eigenfunctions.* $`w \in H^1(N)` is a weak $`\mu`-eigenfunction of $`\Delta^+` exactly when
+  $`J w` is one on $`M`
+  ({forward (full := TauCeti.Manifold.SobolevH1.normalizedPullback_mem_weakEigenspace_iff)}`normalizedPullback_mem_weakEigenspace_iff`),
+  so $`J` maps the weak $`\mu`-eigenspace of $`N` onto the deck-invariant part of the weak
+  $`\mu`-eigenspace of $`M`
+  ({forward (full := TauCeti.Manifold.SobolevH1.map_normalizedPullback_weakEigenspace)}`map_normalizedPullback_weakEigenspace`).
+  One direction is the identity $`D(J w, J v) = D(w, v)`. For the other, the weak eigenvalue
+  equation of the invariant element $`J w` has to be tested against every $`v \in H^1(M)`, not only
+  the invariant ones; but the defect $`v \mapsto D(J w, v) - \mu \langle J w, v\rangle_{L^2}` is
+  invariant under the deck transformations, so it takes the same value at $`v` and at the average of
+  $`v` over the deck group, which is invariant and hence of the form $`J y`. The same argument
+  transplants the weak equation $`D(u, v) + c \langle u, v\rangle_{L^2} = \langle F, v\rangle_{L^2}`
+  of $`\Delta^+ + c` for the shifted form $`D + c \langle \cdot, \cdot\rangle_{L^2}`
+  ({name}`ContinuousLinearMap.shiftedForm`) with right-hand side $`J F`
+  ({forward (full := TauCeti.Manifold.SobolevH1.forall_shiftedForm_dirichletForm_normalizedPullback_iff)}`forall_shiftedForm_dirichletForm_normalizedPullback_iff`);
+  the eigenvalue equation is its case $`c = -\mu`, $`F = 0`.
+* *Resolvents.* The case $`c = t > 0` shows that $`J` intertwines the resolvents
+  $`(\Delta^+ + t)^{-1} : L^2 \to H^1` ({name}`TauCeti.Manifold.SobolevH1.resolvent`):
+  $`J ((\Delta^+_N + t)^{-1} f) = (\Delta^+_M + t)^{-1} (J f)`
+  ({forward (full := TauCeti.Manifold.SobolevH1.normalizedPullback_resolvent)}`normalizedPullback_resolvent`).
+* *Spectral projections.* On a closed manifold $`L^2` has a Hilbert basis of values of weak
+  eigenfunctions
+  ({name (full := TauCeti.Manifold.SobolevH1.exists_hilbertBasis_mem_weakEigenspace)}`exists_hilbertBasis_mem_weakEigenspace`),
+  and the values of the weak $`\mu`-eigenspace are spanned by the basis vectors of eigenvalue $`\mu`
+  ({name (full := TauCeti.Manifold.SobolevH1.map_toLp_weakEigenspace_eq_span)}`map_toLp_weakEigenspace_eq_span`).
+  So $`\Delta^+` has pure point spectrum, and its spectral projection for the eigenvalue $`\mu` is
+  the orthogonal projection $`\Pi_{\mu}` of $`L^2` onto the values of the weak $`\mu`-eigenspace, a
+  finite-dimensional subspace. The normalized pullback intertwines these projections:
 
-  `J (Π^N_μ f) = Π^M_μ (J f)` for every `f ∈ L²(N)`
+  $`J (\Pi^N_{\mu} f) = \Pi^M_{\mu} (J f)` for every $`f \in L^2(N)`
 
-  (`normalizedPullbackLp_starProjection`). Indeed `J Π^N_μ f` is a `μ`-eigenfunction on `M`, and
-  `J (f - Π^N_μ f)` is orthogonal to every `μ`-eigenfunction `e` on `M`: being deck-invariant, its
-  inner product with `e` is its inner product with the average of `e` over the deck group, which
-  is the transplant `J e'` of a `μ`-eigenfunction `e'` on `N`, orthogonal to `f - Π^N_μ f`.
+  ({forward (full := TauCeti.Manifold.SobolevH1.normalizedPullbackLp_starProjection)}`normalizedPullbackLp_starProjection`).
+  Indeed $`J \Pi^N_{\mu} f` is a $`\mu`-eigenfunction on $`M`, and $`J (f - \Pi^N_{\mu} f)` is
+  orthogonal to every $`\mu`-eigenfunction $`e` on $`M`: being deck-invariant, its inner product
+  with $`e` is its inner product with the average of $`e` over the deck group, which is the
+  transplant $`J e'` of a $`\mu`-eigenfunction $`e'` on $`N`, orthogonal to $`f - \Pi^N_{\mu} f`.
 
-* **The Laplacian.** The normalized pullback `J : L²(N) → L²(M)` transports the self-adjoint
-  realization `Δ⁺` of the Laplacian on `L²` (`TauCeti.Manifold.SobolevH1.negLaplacian`):
-  `(J f, J g)` lies on the graph of `Δ⁺_M` exactly when `(f, g)` lies on that of `Δ⁺_N`
-  (`mem_graph_negLaplacian_normalizedPullbackLp_iff`). In particular `J` intertwines `Δ⁺_N`
-  and `Δ⁺_M` in the sense of `LinearPMap.Intertwines`
-  (`intertwines_negLaplacian_normalizedPullbackLp`), which follows from the intertwining of
-  the resolvents. Hence `J f` lies in the domain of `Δ⁺_M` exactly when `f` lies in that of
-  `Δ⁺_N`, and then `Δ⁺_M (J f) = J (Δ⁺_N f)` (`negLaplacian_normalizedPullbackLp`). Since
-  the range of `J` is the deck-invariant subspace of `L²(M)`, `J` maps the domain of `Δ⁺_N`
-  onto the deck-invariant part of the domain of `Δ⁺_M`
-  (`map_normalizedPullbackLp_domain_negLaplacian`), and identifies `Δ⁺_N` with the restriction
-  of `Δ⁺_M` to the deck-invariant subspace. The graph statement follows from the resolvents:
-  `Δ⁺ f = g` exactly when `f` is the value of `(Δ⁺ + 1)⁻¹ (g + f)`
-  (`mem_graph_negLaplacian_iff_toLp_resolvent`), and `J` intertwines the resolvents.
+* *The Laplacian.* The normalized pullback $`J : L^2(N) \to L^2(M)` transports the self-adjoint
+  realization $`\Delta^+` of the Laplacian on $`L^2`
+  ({name}`TauCeti.Manifold.SobolevH1.negLaplacian`): $`(J f, J g)` lies on the graph of
+  $`\Delta^+_M` exactly when $`(f, g)` lies on that of $`\Delta^+_N`
+  ({forward (full := TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_normalizedPullbackLp_iff)}`mem_graph_negLaplacian_normalizedPullbackLp_iff`).
+  In particular $`J` intertwines $`\Delta^+_N` and $`\Delta^+_M` in the sense of
+  {name}`LinearPMap.Intertwines`
+  ({forward (full := TauCeti.Manifold.SobolevH1.intertwines_negLaplacian_normalizedPullbackLp)}`intertwines_negLaplacian_normalizedPullbackLp`),
+  which follows from the intertwining of the resolvents. Hence $`J f` lies in the domain of
+  $`\Delta^+_M` exactly when $`f` lies in that of $`\Delta^+_N`, and then
+  $`\Delta^+_M (J f) = J (\Delta^+_N f)`
+  ({forward (full := TauCeti.Manifold.SobolevH1.negLaplacian_normalizedPullbackLp)}`negLaplacian_normalizedPullbackLp`).
+  Since the range of $`J` is the deck-invariant subspace of $`L^2(M)`, $`J` maps the domain of
+  $`\Delta^+_N` onto the deck-invariant part of the domain of $`\Delta^+_M`
+  ({forward (full := TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_domain_negLaplacian)}`map_normalizedPullbackLp_domain_negLaplacian`),
+  and identifies $`\Delta^+_N` with the restriction of $`\Delta^+_M` to the deck-invariant subspace.
+  The graph statement follows from the resolvents: $`\Delta^+ f = g` exactly when $`f` is the value
+  of $`(\Delta^+ + 1)^{-1} (g + f)`
+  ({name (full := TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_toLp_resolvent)}`mem_graph_negLaplacian_iff_toLp_resolvent`),
+  and $`J` intertwines the resolvents.
 
-Isometries of `M` preserve the weak eigenspaces
-(`compRiemannianIsometry_mem_weakEigenspace_iff`), the weak form of the fact that the Laplacian
-commutes with isometries.
+Isometries of $`M` preserve the weak eigenspaces
+({forward (full := TauCeti.Manifold.SobolevH1.compRiemannianIsometry_mem_weakEigenspace_iff)}`compRiemannianIsometry_mem_weakEigenspace_iff`),
+the weak form of the fact that the Laplacian commutes with isometries.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.compRiemannianIsometry_mem_weakEigenspace_iff`: pullback along a
-  Riemannian isometry preserves weak eigenfunctions.
-* `TauCeti.Manifold.SobolevH1.forall_shiftedForm_dirichletForm_normalizedPullback_iff`:
-  transplantation of the weak equation of `Δ⁺ + c`.
-* `TauCeti.Manifold.SobolevH1.normalizedPullback_mem_weakEigenspace_iff`,
-  `TauCeti.Manifold.SobolevH1.map_normalizedPullback_weakEigenspace`: the normalized pullback
-  identifies the weak `μ`-eigenspace of `N` with the deck-invariant weak `μ`-eigenspace of `M`.
-* `TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_map_toLp_weakEigenspace`: the same for the
-  `μ`-eigenspaces in `L²`.
-* `TauCeti.Manifold.SobolevH1.normalizedPullback_resolvent`: the normalized pullback intertwines
-  the resolvents of `Δ⁺`.
-* `TauCeti.Manifold.SobolevH1.normalizedPullbackLp_starProjection`: the normalized pullback
-  intertwines the spectral projections of `Δ⁺`.
-* `TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_normalizedPullbackLp_iff`,
-  `TauCeti.Manifold.SobolevH1.intertwines_negLaplacian_normalizedPullbackLp`,
-  `TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_domain_negLaplacian_iff`,
-  `TauCeti.Manifold.SobolevH1.negLaplacian_normalizedPullbackLp`: the normalized pullback
-  transports the Laplacian `Δ⁺` on `L²`, with its domain.
-* `TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_domain_negLaplacian`: it maps the domain
-  of `Δ⁺_N` onto the deck-invariant part of the domain of `Δ⁺_M`.
+* {forward}`TauCeti.Manifold.SobolevH1.compRiemannianIsometry_mem_weakEigenspace_iff`: pullback
+  along a Riemannian isometry preserves weak eigenfunctions.
+* {forward}`TauCeti.Manifold.SobolevH1.forall_shiftedForm_dirichletForm_normalizedPullback_iff`:
+  transplantation of the weak equation of $`\Delta^+ + c`.
+* {forward}`TauCeti.Manifold.SobolevH1.normalizedPullback_mem_weakEigenspace_iff`,
+  {forward}`TauCeti.Manifold.SobolevH1.map_normalizedPullback_weakEigenspace`: the normalized
+  pullback identifies the weak $`\mu`-eigenspace of $`N` with the deck-invariant weak
+  $`\mu`-eigenspace of $`M`.
+* {forward}`TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_map_toLp_weakEigenspace`: the same
+  for the $`\mu`-eigenspaces in $`L^2`.
+* {forward}`TauCeti.Manifold.SobolevH1.normalizedPullback_resolvent`: the normalized pullback
+  intertwines the resolvents of $`\Delta^+`.
+* {forward}`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_starProjection`: the normalized pullback
+  intertwines the spectral projections of $`\Delta^+`.
+* {forward}`TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_normalizedPullbackLp_iff`,
+  {forward}`TauCeti.Manifold.SobolevH1.intertwines_negLaplacian_normalizedPullbackLp`,
+  {forward}`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_domain_negLaplacian_iff`,
+  {forward}`TauCeti.Manifold.SobolevH1.negLaplacian_normalizedPullbackLp`: the normalized pullback
+  transports the Laplacian $`\Delta^+` on $`L^2`, with its domain.
+* {forward}`TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_domain_negLaplacian`: it maps the
+  domain of $`\Delta^+_N` onto the deck-invariant part of the domain of $`\Delta^+_M`.
 
 ## References
 
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II, Theorem 14, Lemma 16 and Comment 18, pp. 158–160.
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II, Theorem 14, Lemma 16 and Comment 18, pp. 158–160.
 -/
 
 public section
@@ -124,7 +142,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Weak eigenfunctions under isometries -/
 
-/-- Pullback along a Riemannian isometry preserves the shifted form `D + c ⟪·, ·⟫_{L²}`. -/
+/-- Pullback along a Riemannian isometry preserves the shifted form
+$`D + c \langle \cdot, \cdot\rangle_{L^2}`. -/
 theorem shiftedForm_dirichletForm_compRiemannianIsometry (Φ : RiemannianIsometry I I' M N)
     (c : ℝ) (u v : SobolevH1 I' N) :
     toLp.shiftedForm dirichletForm c (compRiemannianIsometry Φ u) (compRiemannianIsometry Φ v) =
@@ -132,9 +151,9 @@ theorem shiftedForm_dirichletForm_compRiemannianIsometry (Φ : RiemannianIsometr
   simp only [shiftedForm_dirichletForm_apply, dirichletForm_compRiemannianIsometry,
     inner_toLp_compRiemannianIsometry]
 
-/-- **Isometries preserve weak eigenfunctions.** For a Riemannian isometry `Φ : M → N`, the
-pullback `w ∘ Φ` of `w ∈ H¹(N)` is a weak `μ`-eigenfunction of `Δ⁺` on `M` exactly when `w` is
-one on `N`. -/
+/-- *Isometries preserve weak eigenfunctions.* For a Riemannian isometry $`\Phi : M \to N`, the
+pullback $`w \circ \Phi` of $`w \in H^1(N)` is a weak {lean}`μ`-eigenfunction of $`\Delta^+` on
+{lean}`M` exactly when {lean}`w` is one on {lean}`N`. -/
 @[simp]
 theorem compRiemannianIsometry_mem_weakEigenspace_iff (Φ : RiemannianIsometry I I' M N)
     {μ : ℝ} {w : SobolevH1 I' N} :
@@ -149,8 +168,8 @@ theorem compRiemannianIsometry_mem_weakEigenspace_iff (Φ : RiemannianIsometry I
 variable [BoundarylessManifold I M] [IsManifold I ∞ M] [IsManifold I' ∞ N]
   {G : Type*} [Group G] [MulAction G M] {q : M → N} [Finite G]
 
-/-- The deck-invariant normalized pullback `J F` of `F ∈ L²(N)` pairs with the value of `v` in
-`L²(M)` as with that of `J v'`, when `J v'` is the deck average of `v`. -/
+/-- The deck-invariant normalized pullback $`J F` of $`F \in L^2(N)` pairs with the value of
+{lean}`v` in $`L^2(M)` as with that of $`J v'`, when $`J v'` is the deck average of {lean}`v`. -/
 private theorem inner_normalizedPullbackLp_eq_of_eq_smul_sum [Fintype G]
     (hq : IsQuotientCoveringMap q G) (hf : IsLocalRiemannianIsometry I I' q)
     {v : SobolevH1 I M} {v' : SobolevH1 I' N} (hv' : normalizedPullback hq hf v' =
@@ -166,10 +185,11 @@ private theorem inner_normalizedPullbackLp_eq_of_eq_smul_sum [Fintype G]
   conv_lhs => rw [← hq.compMeasurePreserving_normalizedPullbackLp hf.inner_mfderiv F g]
   exact Lp.inner_compMeasurePreserving _ _ _
 
-/-- **Transplantation of the weak equation of `Δ⁺ + c`.** For `w ∈ H¹(N)` and `F ∈ L²(N)`, the
-normalized pullbacks `J w` and `J F` along the finite quotient covering `q : M → N` satisfy the
-weak equation `D(J w, v) + c ⟪J w, v⟫_{L²} = ⟪J F, v⟫_{L²}` on `M` exactly when `w` and `F`
-satisfy it on `N`. -/
+/-- *Transplantation of the weak equation of $`\Delta^+ + c`.* For $`w \in H^1(N)` and
+$`F \in L^2(N)`, the normalized pullbacks $`J w` and $`J F` along the finite quotient covering
+$`q : M \to N` satisfy the weak equation
+$`D(J w, v) + c \langle J w, v\rangle_{L^2} = \langle J F, v\rangle_{L^2}` on {lean}`M` exactly when
+{lean}`w` and {lean}`F` satisfy it on {lean}`N`. -/
 theorem forall_shiftedForm_dirichletForm_normalizedPullback_iff (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) {c : ℝ} {w : SobolevH1 I' N}
     {F : Lp ℝ 2 (riemannianVolume I' N)} :
@@ -193,9 +213,9 @@ theorem forall_shiftedForm_dirichletForm_normalizedPullback_iff (hq : IsQuotient
     LinearIsometry.inner_map_map, ← h v']
   simp [shiftedForm_dirichletForm_apply, -ContinuousLinearMap.shiftedForm_apply]
 
-/-- **Transplantation of eigenfunctions.** For a finite quotient covering map `q : M → N` which
-is a local Riemannian isometry, the normalized pullback `J w` of `w ∈ H¹(N)` is a weak
-`μ`-eigenfunction of `Δ⁺` on `M` exactly when `w` is one on `N`. -/
+/-- *Transplantation of eigenfunctions.* For a finite quotient covering map $`q : M \to N` which
+is a local Riemannian isometry, the normalized pullback $`J w` of $`w \in H^1(N)` is a weak
+{lean}`μ`-eigenfunction of $`\Delta^+` on {lean}`M` exactly when {lean}`w` is one on {lean}`N`. -/
 @[simp]
 theorem normalizedPullback_mem_weakEigenspace_iff (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) {μ : ℝ} {w : SobolevH1 I' N} :
@@ -203,8 +223,8 @@ theorem normalizedPullback_mem_weakEigenspace_iff (hq : IsQuotientCoveringMap q 
   simpa [mem_weakEigenspace_iff_shiftedForm, -ContinuousLinearMap.shiftedForm_apply] using
     forall_shiftedForm_dirichletForm_normalizedPullback_iff hq hf (c := -μ) (w := w) (F := 0)
 
-/-- **The transplanted eigenspace.** The normalized pullback maps the weak `μ`-eigenspace of `Δ⁺`
-on `N` onto the deck-invariant weak `μ`-eigenfunctions on `M`. -/
+/-- *The transplanted eigenspace.* The normalized pullback maps the weak {lean}`μ`-eigenspace of
+$`\Delta^+` on {lean}`N` onto the deck-invariant weak {lean}`μ`-eigenfunctions on {lean}`M`. -/
 theorem map_normalizedPullback_weakEigenspace (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) (μ : ℝ) :
     (weakEigenspace I' N μ).map (normalizedPullback hq hf).toLinearMap =
@@ -216,10 +236,10 @@ theorem map_normalizedPullback_weakEigenspace (hq : IsQuotientCoveringMap q G)
 
 /-! ### The resolvent -/
 
-/-- **The normalized pullback intertwines the resolvents.** For `t > 0`, the resolvents
-`(Δ⁺ + t)⁻¹ : L² → H¹` of `M` and `N` and the normalized pullbacks `J = |G| ^ (-1/2) q^*` on `L²`
-and on `H¹` along the finite quotient covering `q : M → N` satisfy
-`J ((Δ⁺_N + t)⁻¹ f) = (Δ⁺_M + t)⁻¹ (J f)` for every `f ∈ L²(N)`. -/
+/-- *The normalized pullback intertwines the resolvents.* For $`t > 0`, the resolvents
+$`(\Delta^+ + t)^{-1} : L^2 \to H^1` of {lean}`M` and {lean}`N` and the normalized pullbacks
+$`J = |G|^{-1/2} q^*` on $`L^2` and on $`H^1` along the finite quotient covering $`q : M \to N`
+satisfy $`J ((\Delta^+_N + t)^{-1} f) = (\Delta^+_M + t)^{-1} (J f)` for every $`f \in L^2(N)`. -/
 theorem normalizedPullback_resolvent (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) {t : ℝ} (ht : 0 < t)
     (f : Lp ℝ 2 (riemannianVolume I' N)) :
@@ -230,11 +250,11 @@ theorem normalizedPullback_resolvent (hq : IsQuotientCoveringMap q G)
   refine (forall_shiftedForm_dirichletForm_normalizedPullback_iff hq hf).2 (fun v' ↦ ?_) v
   rw [shiftedForm_dirichletForm_apply, dirichletForm_resolvent_add]
 
-/-! ### The eigenspaces in `L²` and their spectral projections -/
+/-! ### The eigenspaces in $`L^2` and their spectral projections -/
 
-/-- **Transplantation of the `L²` eigenspaces.** The normalized pullback `L²(N) → L²(M)` maps the
-values of the weak `μ`-eigenspace of `Δ⁺` on `N` onto the deck-invariant elements of the values
-of the weak `μ`-eigenspace on `M`. -/
+/-- *Transplantation of the $`L^2` eigenspaces.* The normalized pullback $`L^2(N) \to L^2(M)` maps
+the values of the weak {lean}`μ`-eigenspace of $`\Delta^+` on {lean}`N` onto the deck-invariant
+elements of the values of the weak {lean}`μ`-eigenspace on {lean}`M`. -/
 theorem map_normalizedPullbackLp_map_toLp_weakEigenspace (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) (μ : ℝ) :
     ((weakEigenspace I' N μ).map (toLp : SobolevH1 I' N →L[ℝ] _).toLinearMap).map
@@ -262,11 +282,12 @@ theorem map_normalizedPullbackLp_map_toLp_weakEigenspace (hq : IsQuotientCoverin
     exact ⟨toLp y, ⟨y, (normalizedPullback_mem_weakEigenspace_iff hq hf).1 hu, rfl⟩,
       (toLp_normalizedPullback hq hf y).symm⟩
 
-/-- **Transplantation of spectral projections.** For a finite quotient covering map `q : M → N`
-which is a local Riemannian isometry, the normalized pullback `J : L²(N) → L²(M)` intertwines the
-spectral projections of `Δ⁺` for the eigenvalue `μ`, the orthogonal projections `Π_μ` onto the
-values of the weak `μ`-eigenspaces: `J (Π^N_μ f) = Π^M_μ (J f)`. On closed manifolds these values
-form finite-dimensional subspaces (`finiteDimensional_weakEigenspace`), so the projections exist. -/
+/-- *Transplantation of spectral projections.* For a finite quotient covering map $`q : M \to N`
+which is a local Riemannian isometry, the normalized pullback $`J : L^2(N) \to L^2(M)` intertwines
+the spectral projections of $`\Delta^+` for the eigenvalue {lean}`μ`, the orthogonal projections
+$`\Pi_{\mu}` onto the values of the weak {lean}`μ`-eigenspaces:
+$`J (\Pi^N_{\mu} f) = \Pi^M_{\mu} (J f)`. On closed manifolds these values form finite-dimensional
+subspaces ({name}`finiteDimensional_weakEigenspace`), so the projections exist. -/
 theorem normalizedPullbackLp_starProjection (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) (μ : ℝ)
     [((weakEigenspace I' N μ).map
@@ -302,16 +323,16 @@ theorem normalizedPullbackLp_starProjection (hq : IsQuotientCoveringMap q G)
     LinearIsometry.inner_map_map, real_inner_comm]
   exact K.sub_starProjection_mem_orthogonal f _ ⟨y, hyμ, rfl⟩
 
-/-! ### The Laplacian on `L²` -/
+/-! ### The Laplacian on $`L^2` -/
 
 section Laplacian
 
 variable [T2Space M] [T2Space N]
 
-/-- **Transplantation of the Laplacian.** For a finite quotient covering map `q : M → N` which is
-a local Riemannian isometry and `f, g ∈ L²(N)`, the normalized pullbacks satisfy `Δ⁺_M (J f) = J g`
-exactly when `Δ⁺_N f = g`: `(J f, J g)` lies on the graph of `Δ⁺_M` exactly when `(f, g)` lies on
-the graph of `Δ⁺_N`. -/
+/-- *Transplantation of the Laplacian.* For a finite quotient covering map $`q : M \to N` which is a
+local Riemannian isometry and $`f, g \in L^2(N)`, the normalized pullbacks satisfy
+$`\Delta^+_M (J f) = J g` exactly when $`\Delta^+_N f = g`: $`(J f, J g)` lies on the graph of
+$`\Delta^+_M` exactly when $`(f, g)` lies on the graph of $`\Delta^+_N`. -/
 theorem mem_graph_negLaplacian_normalizedPullbackLp_iff (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) {f g : Lp ℝ 2 (riemannianVolume I' N)} :
     (hq.normalizedPullbackLp ℝ 2 hf.inner_mfderiv f,
@@ -323,10 +344,10 @@ theorem mem_graph_negLaplacian_normalizedPullbackLp_iff (hq : IsQuotientCovering
     ← normalizedPullback_resolvent hq hf one_pos, toLp_normalizedPullback]
   exact (hq.normalizedPullbackLp ℝ 2 hf.inner_mfderiv).injective.eq_iff
 
-/-- **The normalized pullback intertwines the Laplacians.** For a finite quotient covering map
-`q : M → N` which is a local Riemannian isometry, the normalized pullback `J : L²(N) → L²(M)` maps
-the domain of `Δ⁺_N` into that of `Δ⁺_M`, and `Δ⁺_M (J f) = J (Δ⁺_N f)` there, since it
-intertwines the resolvents. -/
+/-- *The normalized pullback intertwines the Laplacians.* For a finite quotient covering map
+$`q : M \to N` which is a local Riemannian isometry, the normalized pullback
+$`J : L^2(N) \to L^2(M)` maps the domain of $`\Delta^+_N` into that of $`\Delta^+_M`, and
+$`\Delta^+_M (J f) = J (\Delta^+_N f)` there, since it intertwines the resolvents. -/
 theorem intertwines_negLaplacian_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) :
     (negLaplacian I' N).Intertwines (negLaplacian I M)
@@ -337,8 +358,8 @@ theorem intertwines_negLaplacian_normalizedPullbackLp (hq : IsQuotientCoveringMa
       simp [← normalizedPullback_resolvent hq hf, toLp_normalizedPullback])
 
 omit [T2Space N] in
-/-- The Laplacian of a deck-invariant element of the domain of `Δ⁺_M` is deck invariant, hence the
-normalized pullback of an element of `L²(N)`. -/
+/-- The Laplacian of a deck-invariant element of the domain of $`\Delta^+_M` is deck invariant,
+hence the normalized pullback of an element of $`L^2(N)`. -/
 private theorem negLaplacian_mem_range_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) (f : Lp ℝ 2 (riemannianVolume I' N))
     (h : hq.normalizedPullbackLp ℝ 2 hf.inner_mfderiv f ∈ (negLaplacian I M).domain) :
@@ -355,9 +376,9 @@ private theorem negLaplacian_mem_range_normalizedPullbackLp (hq : IsQuotientCove
   rw [compMeasurePreserving_negLaplacian_eq_self _ (f := ⟨_, h⟩) hJ] at hae
   simpa only [IsQuotientCoveringMap.coe_deckIsometry, Function.comp_def] using hae.symm
 
-/-- **The normalized pullback preserves the domain of the Laplacian.** For a finite quotient
-covering map `q : M → N` which is a local Riemannian isometry, `J f` lies in the domain of `Δ⁺_M`
-exactly when `f` lies in the domain of `Δ⁺_N`. -/
+/-- *The normalized pullback preserves the domain of the Laplacian.* For a finite quotient covering
+map $`q : M \to N` which is a local Riemannian isometry, $`J f` lies in the domain of $`\Delta^+_M`
+exactly when {lean}`f` lies in the domain of $`\Delta^+_N`. -/
 theorem normalizedPullbackLp_mem_domain_negLaplacian_iff (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) {f : Lp ℝ 2 (riemannianVolume I' N)} :
     hq.normalizedPullbackLp ℝ 2 hf.inner_mfderiv f ∈ (negLaplacian I M).domain ↔
@@ -371,9 +392,9 @@ theorem normalizedPullbackLp_mem_domain_negLaplacian_iff (hq : IsQuotientCoverin
   exact LinearPMap.mem_domain_of_mem_graph
     ((mem_graph_negLaplacian_normalizedPullbackLp_iff hq hf).1 hgraph)
 
-/-- **The normalized pullback intertwines the Laplacians.** For a finite quotient covering map
-`q : M → N` which is a local Riemannian isometry and `f` in the domain of `Δ⁺_N`,
-`Δ⁺_M (J f) = J (Δ⁺_N f)`. -/
+/-- *The normalized pullback intertwines the Laplacians.* For a finite quotient covering map
+$`q : M \to N` which is a local Riemannian isometry and {lean}`f` in the domain of $`\Delta^+_N`,
+$`\Delta^+_M (J f) = J (\Delta^+_N f)`. -/
 @[simp]
 theorem negLaplacian_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) (f : (negLaplacian I' N).domain) :
@@ -382,10 +403,10 @@ theorem negLaplacian_normalizedPullbackLp (hq : IsQuotientCoveringMap q G)
       hq.normalizedPullbackLp ℝ 2 hf.inner_mfderiv (negLaplacian I' N f) :=
   ((intertwines_negLaplacian_normalizedPullbackLp hq hf).apply_eq f).symm
 
-/-- **The transplanted domain.** For a finite quotient covering map `q : M → N` which is a local
-Riemannian isometry, the normalized pullback `J : L²(N) → L²(M)` maps the domain of `Δ⁺_N` onto
-the elements of the domain of `Δ⁺_M` in its range, which are the deck-invariant elements
-(`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`). -/
+/-- *The transplanted domain.* For a finite quotient covering map $`q : M \to N` which is a local
+Riemannian isometry, the normalized pullback $`J : L^2(N) \to L^2(M)` maps the domain of
+$`\Delta^+_N` onto the elements of the domain of $`\Delta^+_M` in its range, which are the
+deck-invariant elements ({name}`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`). -/
 theorem map_normalizedPullbackLp_domain_negLaplacian (hq : IsQuotientCoveringMap q G)
     (hf : IsLocalRiemannianIsometry I I' q) :
     (negLaplacian I' N).domain.map (hq.normalizedPullbackLp ℝ 2 hf.inner_mfderiv).toLinearMap =

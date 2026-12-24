@@ -7,17 +7,23 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth Riemannian isometries for `WithMetric`
+# Smooth Riemannian isometries for {name}`TauCeti.WithMetric`
 
-The copy `TauCeti.WithMetric g` of a manifold `M` carries the metric `g` as its `RiemannianBundle`
-instance, and the tautological diffeomorphism `diffeomorph g ∞ : WithMetric g ≃ₘ^∞⟮I, I⟯ M`
-preserves tangent inner products when `g` is installed as the `RiemannianBundle` instance on `M`
-(`TauCeti.WithMetric.riemannianIsometry`), or more generally whenever `M` carries an ambient
-`RiemannianBundle` whose inner product agrees pointwise with `g`
-(`TauCeti.WithMetric.riemannianIsometryOfInner`). Two pointwise-equal smooth metrics have
-isometric `WithMetric` copies (`TauCeti.WithMetric.riemannianIsometryOfInnerEq`).
+The copy {name}`TauCeti.WithMetric` $`g` of a manifold $`M` carries the metric $`g` as its
+{name}`Bundle.RiemannianBundle` instance, and the tautological $`C^\infty` diffeomorphism
+{name}`TauCeti.WithMetric.diffeomorph` $`g\ \infty` from {name}`TauCeti.WithMetric` $`g` to $`M`
+(with model $`I` on both sides) preserves tangent inner products when $`g` is
+installed as the {name}`Bundle.RiemannianBundle` instance on $`M`
+({forward}`TauCeti.WithMetric.riemannianIsometry`), or more generally whenever $`M` carries an
+ambient {name}`Bundle.RiemannianBundle` whose inner product agrees pointwise with $`g`
+({forward}`TauCeti.WithMetric.riemannianIsometryOfInner`). Two pointwise-equal smooth metrics have
+isometric {name}`TauCeti.WithMetric` copies
+({forward}`TauCeti.WithMetric.riemannianIsometryOfInnerEq`).
 -/
 
 public section
@@ -41,30 +47,33 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 include hg
 
-/-- The tautological diffeomorphism `WithMetric g → M` upgraded to a `RiemannianIsometry` whenever
-the ambient `RiemannianBundle` on `M` has inner product `g.inner`. -/
+/-- The tautological diffeomorphism {lean}`WithMetric g → M` upgraded to a
+{name}`RiemannianIsometry` whenever the ambient {name}`RiemannianBundle` on {lean}`M` has inner
+product {lean}`g.inner`. -/
 def riemannianIsometryOfInner : RiemannianIsometry I I (WithMetric g) M where
   toDiffeomorph := diffeomorph g ∞
   inner_mfderiv' x v w := by rw [coe_diffeomorph, hg, inner_def]
 
-/-- Coercing `riemannianIsometryOfInner` to a function yields `ofWithMetric`. -/
+/-- Coercing {name}`riemannianIsometryOfInner` to a function yields {name}`ofWithMetric`. -/
 @[simp] theorem coe_riemannianIsometryOfInner :
     ⇑(riemannianIsometryOfInner g hg) = ofWithMetric :=
   (RiemannianIsometry.coe_toDiffeomorph _).symm.trans (coe_diffeomorph (g := g) ∞)
 
-/-- Evaluating `riemannianIsometryOfInner` at `x` returns `x.ofWithMetric`. -/
+/-- Evaluating {name}`riemannianIsometryOfInner` at {lean}`x` returns {lean}`x.ofWithMetric`. -/
 @[simp] theorem riemannianIsometryOfInner_apply (x : WithMetric g) :
     riemannianIsometryOfInner g hg x = x.ofWithMetric :=
   congrFun (coe_riemannianIsometryOfInner g hg) x
 
-/-- Evaluating the inverse of `riemannianIsometryOfInner` at `x` returns `toWithMetric g x`. -/
+/-- Evaluating the inverse of {name}`riemannianIsometryOfInner` at {lean}`x` returns
+{lean}`toWithMetric g x`. -/
 @[simp] theorem riemannianIsometryOfInner_symm_apply (x : M) :
     (riemannianIsometryOfInner g hg).symm x = toWithMetric g x :=
   congrFun ((riemannianIsometryOfInner g hg).coe_symm.trans (coe_diffeomorph_symm (g := g) ∞)) x
 
 end Inner
 
-/-- The tautological smooth Riemannian isometry from `WithMetric g` to `M` equipped with `g`. -/
+/-- The tautological smooth Riemannian isometry from {lean}`WithMetric g` to {lean}`M` equipped with
+{lean}`g`. -/
 def riemannianIsometry :
     letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩
     RiemannianIsometry I I (WithMetric g) M :=
@@ -98,15 +107,16 @@ variable (g₁ g₂ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpac
 
 include h
 
-/-- Two smooth Riemannian metrics on `M` with pointwise equal inner products have isometric
-`WithMetric` copies via the identity diffeomorphism. -/
+/-- Two smooth Riemannian metrics on {lean}`M` with pointwise equal inner products have isometric
+{name}`WithMetric` copies via the identity diffeomorphism. -/
 def riemannianIsometryOfInnerEq : RiemannianIsometry I I (WithMetric g₁) (WithMetric g₂) :=
   letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g₁.toRiemannianMetric⟩
   (riemannianIsometryOfInner g₁ g₁.inner_riemannianBundle).trans
     (riemannianIsometryOfInner g₂
       fun x v w ↦ (g₁.inner_riemannianBundle x v w).trans (h x v w)).symm
 
-/-- Evaluating `riemannianIsometryOfInnerEq` at `x` returns `toWithMetric g₂ x.ofWithMetric`. -/
+/-- Evaluating {name}`riemannianIsometryOfInnerEq` at {lean}`x` returns
+{lean}`toWithMetric g₂ x.ofWithMetric`. -/
 @[simp] theorem riemannianIsometryOfInnerEq_apply (x : WithMetric g₁) :
     riemannianIsometryOfInnerEq g₁ g₂ h x = toWithMetric g₂ x.ofWithMetric :=
   let _ : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g₁.toRiemannianMetric⟩
@@ -115,8 +125,8 @@ def riemannianIsometryOfInnerEq : RiemannianIsometry I I (WithMetric g₁) (With
       (fun x v w ↦ (g₁.inner_riemannianBundle x v w).trans (h x v w)) _).trans
       (congrArg (toWithMetric g₂) (riemannianIsometryOfInner_apply g₁ g₁.inner_riemannianBundle x))
 
-/-- Evaluating the inverse of `riemannianIsometryOfInnerEq` at `x` returns
-`toWithMetric g₁ x.ofWithMetric`. -/
+/-- Evaluating the inverse of {name}`riemannianIsometryOfInnerEq` at {lean}`x` returns
+{lean}`toWithMetric g₁ x.ofWithMetric`. -/
 @[simp] theorem riemannianIsometryOfInnerEq_symm_apply (x : WithMetric g₂) :
     (riemannianIsometryOfInnerEq g₁ g₂ h).symm x = toWithMetric g₁ x.ofWithMetric :=
   (EquivLike.injective (riemannianIsometryOfInnerEq g₁ g₂ h)).eq_iff.1 <| by simp

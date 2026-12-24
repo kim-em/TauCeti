@@ -9,11 +9,13 @@ public import TauCeti.Analysis.Normed.Module.Ball.Opens
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # Complements of embedded discs
 
 Two smooth embeddings of the open unit ball into a Hausdorff manifold give two closed
-radius-`1/2` disc images. Their complement is open. The original radial collar stays in
+radius-$`1/2` disc images. Their complement is open. The original radial collar stays in
 that complement when the two embedding images are disjoint.
 
 ## References
@@ -33,7 +35,7 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The closed radius-`1/2` disc lies in the open unit ball. -/
+/-- The closed radius-$`1/2` disc lies in the open unit ball. -/
 def halfDiscInclusion (p : closedBall (0 : (EuclideanSpace ℝ (Fin n))) (1 / 2)) :
   TauCeti.unitBallOpens (EuclideanSpace ℝ (Fin n)) :=
   ⟨p, TauCeti.mem_unitBallOpens.2 ((mem_closedBall_zero_iff.1 p.property).trans_lt (by norm_num))⟩
@@ -49,7 +51,7 @@ section Complement
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
 
-/-- The literal open complement of the two supplied closed radius-`1/2` discs. -/
+/-- The literal open complement of the two supplied closed radius-$`1/2` discs. -/
 def twoDiscComplementOpens
     (f : Fin 2 → SmoothEmbedding 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
       𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ (unitBallOpens (EuclideanSpace ℝ (Fin n))) M) : Opens M :=
@@ -80,7 +82,7 @@ theorem mem_twoDiscComplementOpens
 
 end Complement
 
-/-- The original radial collar point `((1+s)/2) • z` in the open unit ball. -/
+/-- The original radial collar point $`((1+s)/2) \cdot z` in the open unit ball. -/
 def discCollarPoint (z : (sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) (s : Ioo (0 : ℝ) 1) :
     TauCeti.unitBallOpens (EuclideanSpace ℝ (Fin n)) :=
   ⟨((1 + (s : ℝ)) / 2) • (z : (EuclideanSpace ℝ (Fin n))), TauCeti.mem_unitBallOpens.2 (by
@@ -95,7 +97,7 @@ theorem coe_discCollarPoint (z : sphere (0 : EuclideanSpace ℝ (Fin n)) 1)
     (discCollarPoint z s : EuclideanSpace ℝ (Fin n)) = ((1 + (s : ℝ)) / 2) • (z : _) := by
   rfl
 
-/-- The Euclidean radius of an original collar point is `(1+s)/2`. -/
+/-- The Euclidean radius of an original collar point is $`(1+s)/2`. -/
 theorem norm_discCollarPoint (z : (sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) (s : Ioo (0 :
     ℝ) 1) :
     ‖(discCollarPoint z s : (EuclideanSpace ℝ (Fin n)))‖ = (1 + (s : ℝ)) / 2 := by

@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 -- Use the complementary charts chosen by the normal-bundle atlas without exporting their data.
 import all TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth quotient maps to intrinsic normal bundles
 
@@ -28,7 +30,7 @@ or boundarylessness is needed.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the normal-bundle construction
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the normal-bundle construction
   preceding Theorem 6.24.
 -/
 
@@ -49,8 +51,8 @@ variable {𝕜 E V P H G M N : Type*} [NontriviallyNormedField 𝕜] [CompleteSp
   [TopologicalSpace N] [ChartedSpace G N]
   {n m : ℕ∞ω} [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
 
-/-- Taking the intrinsic normal class of an ambient tangent vector is `C^m` for a `C^n`
-embedding when `m + 1 ≤ n`. Both bundles carry their usual bundle charts. -/
+/-- Taking the intrinsic normal class of an ambient tangent vector is $`C^m` for a $`C^n`
+embedding when $`m + 1 \le n`. Both bundles carry their usual bundle charts. -/
 theorem contMDiff_normalQuotientMap (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (hm : m + 1 ≤ n)
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 V - Module.finrank 𝕜 E) :
@@ -100,8 +102,8 @@ theorem contMDiff_normalQuotientMap (f : SmoothEmbedding I J n M N) (hn : n ≠ 
     f.normalSpaceEquivOfComplement_normalClass hn
       (d.subset_charts hq).1 (d.subset_charts hq).2 d.complement (d.invertible q.proj hq) q.snd
 
-/-- A `C^m` ambient tangent section along a `C^n` embedding gives a `C^m` section of
-its intrinsic normal bundle when `m + 1 ≤ n`. -/
+/-- A $`C^m` ambient tangent section along a $`C^n` embedding gives a $`C^m` section of
+its intrinsic normal bundle when $`m + 1 \le n`. -/
 theorem contMDiff_normalClass_section (f : SmoothEmbedding I J n M N) (hn : n ≠ 0)
     (hm : m + 1 ≤ n)
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 V - Module.finrank 𝕜 E)
@@ -125,10 +127,10 @@ theorem contMDiff_normalClass_section (f : SmoothEmbedding I J n M N) (hn : n �
   exact ((f.contMDiff_normalQuotientMap hn hm hdim).comp hpb).congr
     (fun x ↦ (f.normalQuotientMap_apply hn ⟨x, ν x⟩).symm)
 
-/-- The normal-class maps `x ↦ normalClassL x` form a `C^m` section of the bundle of linear maps
-from the pulled-back ambient tangent bundle to the intrinsic normal bundle, for a `C^n` embedding
-with `m + 1 ≤ n`. This is `TauCeti.SmoothEmbedding.contMDiff_normalQuotientMap` read as a section
-of the Hom bundle. -/
+/-- The normal-class maps $`x \mapsto \operatorname{normalClassL}(x)` form a $`C^m` section of the
+bundle of linear maps from the pulled-back ambient tangent bundle to the intrinsic normal bundle,
+for a $`C^n` embedding with $`m + 1 \le n`. This is
+{name}`TauCeti.SmoothEmbedding.contMDiff_normalQuotientMap` read as a section of the Hom bundle. -/
 theorem contMDiff_normalClassL (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : Module.finrank 𝕜 P = Module.finrank 𝕜 V - Module.finrank 𝕜 E) :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
@@ -149,7 +151,7 @@ theorem contMDiff_normalClassL (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (h
       ((normalQuotientMap_apply f hn p).trans (congrArg (TotalSpace.mk' P p.proj)
         (Manifold.IsImmersion.normalClassL_apply _ _ _ _).symm)).symm)
 
-/-- Near each intrinsic normal vector there is a `C^m` choice of ambient tangent
+/-- Near each intrinsic normal vector there is a $`C^m` choice of ambient tangent
 representatives. The right-inverse identity holds on a neighbourhood of that normal vector. -/
 theorem exists_contMDiffOn_normalQuotientMap_rightInverse
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)
@@ -207,7 +209,7 @@ theorem exists_contMDiffOn_normalQuotientMap_rightInverse
     apply congrArg (TotalSpace.mk q.proj)
     exact d.normalClass_symm_complement_trivialization f hn hq
 
-/-- A map out of an intrinsic normal bundle is `C^m` exactly when it is `C^m` on
+/-- A map out of an intrinsic normal bundle is $`C^m` exactly when it is $`C^m` on
 ambient tangent representatives. This is the smooth descent property of the normal quotient. -/
 theorem contMDiff_normalBundle_iff
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)

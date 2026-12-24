@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.Sard.Basic
 public import Mathlib.Geometry.Manifold.Instances.Real
 import TauCeti.Geometry.Manifold.Boundary.Charts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's theorem for manifolds with boundary
@@ -15,28 +18,28 @@ import TauCeti.Geometry.Manifold.Boundary.Charts
 For a map from a Lindelöf manifold modelled on the Euclidean half-space, the critical values
 are chartwise null, and the regular values are dense. The target may have corners and its
 model may have any finite dimension. The regularity bound is the sharp Sard bound
-`k > dim M - dim N`, with `k ≥ 1`; in particular smooth maps satisfy it.
+$`k > \dim M - \dim N`, with $`k \ge 1`; in particular smooth maps satisfy it.
 
 The interior critical values are null by
-`TauCeti.isNullSet_image_of_not_isRegularPoint_of_isInteriorPoint`. At a boundary
+{name}`TauCeti.isNullSet_image_of_not_isRegularPoint_of_isInteriorPoint`. At a boundary
 critical point the restriction to the boundary is also critical, because its derivative
 factors through the nonsurjective ambient derivative. The boundary carries the canonical
-charts of `TauCeti.boundaryChartedSpace` and is a `C^k` manifold of dimension one less by
-`TauCeti.isManifold_boundary`. It is Lindelöf as a closed subspace. Applying the boundaryless
+charts of {name}`TauCeti.boundaryChartedSpace` and is a $`C^k` manifold of dimension one less by
+{name}`TauCeti.isManifold_boundary`. It is Lindelöf as a closed subspace. Applying the boundaryless
 Sard theorem to this restriction and taking a union proves the result.
 The converse implication on critical points is false: the identity on the half-line is
 regular at its endpoint, while its restriction to that endpoint is critical.
 
 ## Main results
 
-* `TauCeti.isNullSet_image_of_not_isRegularPoint_halfSpace`: a pointwise version for any set
-  of critical points.
-* `ContMDiff.isNullSet_image_criticalPoints_halfSpace`: the critical values are null.
-* `ContMDiff.dense_isRegularValue_halfSpace`: the regular values are dense.
+* {forward}`TauCeti.isNullSet_image_of_not_isRegularPoint_halfSpace`: a pointwise version for any
+  set of critical points.
+* {forward}`ContMDiff.isNullSet_image_criticalPoints_halfSpace`: the critical values are null.
+* {forward}`ContMDiff.dense_isRegularValue_halfSpace`: the regular values are dense.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Springer GTM 218 (2013),
   Theorem 6.10, including the reduction from manifolds with boundary to their interior and
   boundary.
 -/
@@ -57,10 +60,10 @@ variable {d : ℕ} [NeZero d] {k : ℕ∞ω}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J k N]
   {f : M → N} {s : Set M}
 
-/-- **Sard's theorem for manifolds with boundary**, on a set of critical points. Let `M` be a
-Lindelöf half-space `C^k` manifold of dimension `d` and `N` a finite-dimensional real `C^k`
-manifold. If `f` is `C^k` at every point of a set `s` of critical points, then `f '' s` is null
-when `k > d - dim N` and `k ≥ 1`. -/
+/-- *Sard's theorem for manifolds with boundary*, on a set of critical points. Let {lean}`M` be a
+Lindelöf half-space $`C^k` manifold of dimension {lean}`d` and {lean}`N` a finite-dimensional real
+$`C^k` manifold. If {lean}`f` is $`C^k` at every point of a set {lean}`s` of critical points, then
+$`f '' s` is null when $`k > d - \dim N` and $`k \ge 1`. -/
 theorem isNullSet_image_of_not_isRegularPoint_halfSpace
     (hk : ((d - finrank ℝ E + 1 : ℕ) : ℕ∞ω) ≤ k)
     (hf : ∀ x ∈ s, ContMDiffAt (𝓡∂ d) J k f x)
@@ -88,9 +91,9 @@ theorem isNullSet_image_of_not_isRegularPoint_halfSpace
   · exact Or.inl ⟨x, ⟨hx, hxi⟩, rfl⟩
   · exact Or.inr ⟨⟨x, ((𝓡∂ (d + 1)).isBoundaryPoint_iff_not_isInteriorPoint x).2 hxi⟩, hx, rfl⟩
 
-/-- The critical values of a `C^k` map from a Lindelöf half-space `C^k` manifold of dimension
-`d` to a finite-dimensional real `C^k` manifold `N` are null when `k > d - dim N` and `k ≥ 1`.
-In particular, this holds for every smooth map. -/
+/-- The critical values of a $`C^k` map from a Lindelöf half-space $`C^k` manifold of dimension
+{lean}`d` to a finite-dimensional real $`C^k` manifold {lean}`N` are null when $`k > d - \dim N` and
+$`k \ge 1`. In particular, this holds for every smooth map. -/
 theorem _root_.ContMDiff.isNullSet_image_criticalPoints_halfSpace
     (hf : ContMDiff (𝓡∂ d) J k f)
     (hk : ((d - finrank ℝ E + 1 : ℕ) : ℕ∞ω) ≤ k) :
@@ -98,9 +101,9 @@ theorem _root_.ContMDiff.isNullSet_image_criticalPoints_halfSpace
   isNullSet_image_of_not_isRegularPoint_halfSpace hk (fun x _ ↦ hf x) fun _ hx ↦ hx
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The regular values of a `C^k` map from a Lindelöf half-space `C^k` manifold of dimension
-`d` to a finite-dimensional real `C^k` manifold `N` are dense when `k > d - dim N` and `k ≥ 1`.
-In particular, this holds for every smooth map. -/
+/-- The regular values of a $`C^k` map from a Lindelöf half-space $`C^k` manifold of dimension
+{lean}`d` to a finite-dimensional real $`C^k` manifold {lean}`N` are dense when $`k > d - \dim N`
+and $`k \ge 1`. In particular, this holds for every smooth map. -/
 theorem _root_.ContMDiff.dense_isRegularValue_halfSpace
     (hf : ContMDiff (𝓡∂ d) J k f)
     (hk : ((d - finrank ℝ E + 1 : ℕ) : ℕ∞ω) ≤ k) :

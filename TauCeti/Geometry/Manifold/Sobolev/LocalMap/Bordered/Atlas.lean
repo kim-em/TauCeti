@@ -14,59 +14,66 @@ import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.Sobolev.ChartTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart calculus up to the boundary for local Sobolev maps of order at most one
 
-Let `X` be a Riemann surface with boundary, charted on the closed upper half-plane with chart
-changes in `TauCeti.borderedHolomorphicGroupoid`, and let `M` be a smooth manifold modelled on a
-real Banach space. The local Sobolev class up to the boundary
-`TauCeti.MemWkpLocMapOnBordered I p k u s` tests the coordinate expressions of `u : X → M` in all
-charts of the maximal atlases, on relatively open subsets of the closed upper half-plane. For
-`k ≤ 1`, open `s` and boundaryless `M` we show that it suffices to test the charts of any
-subfamilies of the maximal atlases covering `s` and `u '' s`, and that on the interior of `X` the
-class restricts to the class `TauCeti.MemWkpLocMapOn` of the Riemann surface
-`TauCeti.borderedInterior X`. Order zero and composition with `C^ℓ` maps are treated for the
-classes of any structure groupoid (`TauCeti.memWkpLocMapOnGroupoid_zero_iff`,
-`TauCeti.MemWkpLocMapOnGroupoid.contMDiffOn_comp`), so they apply up to the boundary as well.
+Let $`X` be a Riemann surface with boundary, charted on the closed upper half-plane with chart
+changes in {name}`TauCeti.borderedHolomorphicGroupoid`, and let $`M` be a smooth manifold modelled
+on a real Banach space. The local Sobolev class up to the boundary
+{name}`TauCeti.MemWkpLocMapOnBordered` applied to $`I`, $`p`, $`k`, $`u`, $`s` tests the coordinate
+expressions of $`u : X \to M` in all charts of the maximal atlases, on relatively open subsets of
+the closed upper half-plane. For $`k \le 1`, open $`s` and boundaryless $`M` we show that it
+suffices to test the charts of any subfamilies of the maximal atlases covering $`s` and $`u '' s`,
+and that on the interior of $`X` the class restricts to the class {name}`TauCeti.MemWkpLocMapOn` of
+the Riemann surface {name}`TauCeti.borderedInterior` of $`X`. Order zero and composition with
+$`C^{\mathcal{l}}` maps are treated for the classes of any structure groupoid
+({name}`TauCeti.memWkpLocMapOnGroupoid_zero_iff`,
+{name}`TauCeti.MemWkpLocMapOnGroupoid.contMDiffOn_comp`), so they apply up to the boundary as well.
 
-A change of bordered holomorphic chart `e` is smooth only up to the real axis. Its Schwarz
-reflection `TauCeti.ClosedUpperHalfPlane.schwarzDouble e` is a holomorphic chart of `ℂ` that agrees
-with `e` on the closed upper half-plane. So the change of chart
-`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas` along the reflection, which holds on
+A change of bordered holomorphic chart $`e` is smooth only up to the real axis. Its Schwarz
+reflection {forward_lean}`TauCeti.ClosedUpperHalfPlane.schwarzDouble e` is a holomorphic chart of
+$`\mathbb{C}` that agrees with $`e` on the closed upper half-plane. So the change of chart
+{name}`TauCeti.MemWkpLoc.comp_symm_trans_of_mem_maximalAtlas` along the reflection, which holds on
 arbitrary subsets of the plane, applies on the relatively open test sets
-(`TauCeti.memWkpLoc_comp_bordered_transition`, in
-`TauCeti.Geometry.Manifold.Sobolev.ChartTransition`). Changing the chart of `M` is the chain rule
-`TauCeti.memWkpLoc_extend_comp`, which also holds on arbitrary subsets of the plane.
-The steps are glued with the locality of the planar classes, `memWkpLoc_iff_locally`.
+({name}`TauCeti.memWkpLoc_comp_bordered_transition`, in
+{module}`TauCeti.Geometry.Manifold.Sobolev.ChartTransition`). Changing the chart of $`M` is the
+chain rule {name}`TauCeti.memWkpLoc_extend_comp`, which also holds on arbitrary subsets of the
+plane. The steps are glued with the locality of the planar classes,
+{name (full := TauCeti.memWkpLoc_iff_locally)}`memWkpLoc_iff_locally`.
 
 ## Main declarations
 
-* `TauCeti.memWkpLocMapOnBordered_iff_of_subset_maximalAtlas`: **chart independence** up to the
-  boundary, testing families of charts covering `s` and `u '' s`;
-  `TauCeti.memWkpLocMapOnBordered_iff_atlas` and `TauCeti.memWkpLocMapOnBordered_iff_chartAt` for
-  the atlases and the preferred charts, and the versions for `TauCeti.MemWkpLocMapBordered`.
-* `TauCeti.MemWkpLocMapOnBordered.memWkpLocMapOn_preimage`: a local Sobolev map up to the
-  boundary on `s` is a local Sobolev map of the interior on the part of `s` in the interior, the
-  converse of `TauCeti.MemWkpLocMapOn.memWkpLocMapOnBordered_image`;
-  `TauCeti.memWkpLocMapOnBordered_image_iff` combines the two, and
-  `TauCeti.memWkpLocMapOnBordered_borderedInterior_iff` and
-  `TauCeti.MemWkpLocMapBordered.memWkpLocMap` are the versions for the whole interior.
-* `TauCeti.memWkpLocMapOnBordered_sqrt_im`: on the closed upper half-disc, `z ↦ √(Im z)` is in
-  the class of order `1` for every `p < 2`, the companion of
-  `TauCeti.not_memWkpLocMapOnBordered_sqrt_im`.
+* {forward}`TauCeti.memWkpLocMapOnBordered_iff_of_subset_maximalAtlas`: *chart independence* up to
+  the boundary, testing families of charts covering $`s` and $`u '' s`;
+  {forward}`TauCeti.memWkpLocMapOnBordered_iff_atlas` and
+  {forward}`TauCeti.memWkpLocMapOnBordered_iff_chartAt` for the atlases and the preferred charts,
+  and the versions for {name}`TauCeti.MemWkpLocMapBordered`.
+* {forward}`TauCeti.MemWkpLocMapOnBordered.memWkpLocMapOn_preimage`: a local Sobolev map up to the
+  boundary on $`s` is a local Sobolev map of the interior on the part of $`s` in the interior, the
+  converse of {name}`TauCeti.MemWkpLocMapOn.memWkpLocMapOnBordered_image`;
+  {forward}`TauCeti.memWkpLocMapOnBordered_image_iff` combines the two, and
+  {forward}`TauCeti.memWkpLocMapOnBordered_borderedInterior_iff` and
+  {forward}`TauCeti.MemWkpLocMapBordered.memWkpLocMap` are the versions for the whole interior.
+* {forward}`TauCeti.memWkpLocMapOnBordered_sqrt_im`: on the closed upper half-disc,
+  $`z \mapsto \sqrt{\operatorname{Im} z}` is in the class of order $`1` for every $`p < 2`, the
+  companion of {name}`TauCeti.not_memWkpLocMapOnBordered_sqrt_im`.
 
 ## Implementation notes
 
-As in `TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas`, chart independence assumes `M`
-boundaryless. Orders `k ≥ 2` need the higher-order change of variables for the half-disc classes
-and are treated, for `2 < p < ∞`, in
-`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas.Higher`. The restriction to the
-interior changes only the chart of the surface, so it holds for targets with boundary or corners.
+As in {module}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Atlas`, chart independence assumes $`M`
+boundaryless. Orders $`k \ge 2` need the higher-order change of variables for the half-disc classes
+and are treated, for $`2 < p < \infty`, in
+{module -checked}`TauCeti.Geometry.Manifold.Sobolev.LocalMap.Bordered.Atlas.Higher`. The restriction
+to the interior changes only the chart of the surface, so it holds for targets with boundary or
+corners.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 and Section 2.4.
 -/
 
@@ -93,9 +100,10 @@ section ChartIndependence
 
 variable [I.Boundaryless] [CompleteSpace F]
 
-/-- **Chart independence of the local Sobolev class up to the boundary.** For `k ≤ 1` and open
-`s`, it suffices to test the coordinate expressions in the charts of a family `A` of bordered
-holomorphic charts covering `s` and a family `B` of smooth charts of `M` covering `u '' s`. -/
+/-- *Chart independence of the local Sobolev class up to the boundary.* For $`k \le 1` and open
+{lean}`s`, it suffices to test the coordinate expressions in the charts of a family {lean}`A` of
+bordered holomorphic charts covering {lean}`s` and a family {lean}`B` of smooth charts of {lean}`M`
+covering $`u '' s`. -/
 theorem memWkpLocMapOnBordered_iff_of_subset_maximalAtlas (hk : k ≤ 1) (hs : IsOpen s)
     {A : Set (OpenPartialHomeomorph X ClosedUpperHalfPlane)}
     (hA : A ⊆ borderedHolomorphicGroupoid.maximalAtlas X) (hAs : ∀ x ∈ s, ∃ φ ∈ A, x ∈ φ.source)
@@ -113,9 +121,9 @@ theorem memWkpLocMapOnBordered_iff_of_subset_maximalAtlas (hk : k ≤ 1) (hs : I
       exact hv.contDiffOn_comp hvc hO hg hmaps)
     hs hA hAs hB hBs
 
-/-- **Chart independence up to the boundary on the whole surface.** For `k ≤ 1`, it suffices to
-test the coordinate expressions in the charts of a family `A` of bordered holomorphic charts
-covering `X` and a family `B` of smooth charts covering the image of `u`. -/
+/-- *Chart independence up to the boundary on the whole surface.* For $`k \le 1`, it suffices to
+test the coordinate expressions in the charts of a family {lean}`A` of bordered holomorphic charts
+covering {lean}`X` and a family {lean}`B` of smooth charts covering the image of {lean}`u`. -/
 theorem memWkpLocMapBordered_iff_of_subset_maximalAtlas (hk : k ≤ 1)
     {A : Set (OpenPartialHomeomorph X ClosedUpperHalfPlane)}
     (hA : A ⊆ borderedHolomorphicGroupoid.maximalAtlas X) (hAs : ∀ x, ∃ φ ∈ A, x ∈ φ.source)
@@ -133,8 +141,8 @@ theorem memWkpLocMapBordered_iff_of_subset_maximalAtlas (hk : k ≤ 1)
 
 variable [HasGroupoid X borderedHolomorphicGroupoid] [IsManifold I ∞ M]
 
-/-- Chart independence up to the boundary: for `k ≤ 1` and open `s`, it suffices to test the
-charts of the atlases of `X` and `M`. -/
+/-- Chart independence up to the boundary: for $`k \le 1` and open {lean}`s`, it suffices to test
+the charts of the atlases of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapOnBordered_iff_atlas (hk : k ≤ 1) (hs : IsOpen s) :
     MemWkpLocMapOnBordered I p k u s ↔ ContinuousOn u s ∧
       ∀ φ ∈ atlas ClosedUpperHalfPlane X, ∀ ψ ∈ atlas H M,
@@ -146,8 +154,8 @@ theorem memWkpLocMapOnBordered_iff_atlas (hk : k ≤ 1) (hs : IsOpen s) :
     (fun x _ ↦ ⟨_, chart_mem_atlas _ x, mem_chart_source _ x⟩) IsManifold.subset_maximalAtlas
     fun x _ ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence up to the boundary: for `k ≤ 1`, it suffices to test the charts of the
-atlases of `X` and `M`. -/
+/-- Chart independence up to the boundary: for $`k \le 1`, it suffices to test the charts of the
+atlases of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapBordered_iff_atlas (hk : k ≤ 1) :
     MemWkpLocMapBordered I p k u ↔ Continuous u ∧
       ∀ φ ∈ atlas ClosedUpperHalfPlane X, ∀ ψ ∈ atlas H M,
@@ -159,8 +167,8 @@ theorem memWkpLocMapBordered_iff_atlas (hk : k ≤ 1) :
     (fun x ↦ ⟨_, chart_mem_atlas _ x, mem_chart_source _ x⟩) IsManifold.subset_maximalAtlas
     fun x ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence up to the boundary: for `k ≤ 1` and open `s`, it suffices to test the
-preferred charts of `X` and `M`. -/
+/-- Chart independence up to the boundary: for $`k \le 1` and open {lean}`s`, it suffices to test
+the preferred charts of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapOnBordered_iff_chartAt (hk : k ≤ 1) (hs : IsOpen s) :
     MemWkpLocMapOnBordered I p k u s ↔ ContinuousOn u s ∧ ∀ x : X, ∀ y : M,
       MemWkpLoc p ((extChartAt closedUpperHalfPlaneModel x).target ∩
@@ -174,8 +182,8 @@ theorem memWkpLocMapOnBordered_iff_chartAt (hk : k ≤ 1) (hs : IsOpen s) :
     fun x _ ↦ ⟨_, mem_range_self (u x), mem_chart_source H (u x)⟩]
   simp only [forall_mem_range, extChartAt]
 
-/-- Chart independence up to the boundary: for `k ≤ 1`, it suffices to test the preferred charts
-of `X` and `M`. -/
+/-- Chart independence up to the boundary: for $`k \le 1`, it suffices to test the preferred charts
+of {lean}`X` and {lean}`M`. -/
 theorem memWkpLocMapBordered_iff_chartAt (hk : k ≤ 1) :
     MemWkpLocMapBordered I p k u ↔ Continuous u ∧ ∀ x : X, ∀ y : M,
       MemWkpLoc p ((extChartAt closedUpperHalfPlaneModel x).target ∩
@@ -229,11 +237,12 @@ theorem MemWkpLocMapOnBordered.memWkpLoc_chartAt_borderedInterior
 
 variable [CompleteSpace F]
 
-/-- To restrict a bordered Sobolev map to the interior, it suffices to transport each
-preferred coordinate expression to overlapping interior charts: `hChange` must provide, for
-every holomorphic chart `φ` of the interior and every target chart `ψ`, that the preferred
-coordinate expression at `x` composed with `chartAt ℂ x ∘ φ.symm` is locally Sobolev on the
-transported test set. -/
+/-- To restrict a bordered Sobolev map to the interior, it suffices to transport each preferred
+coordinate expression to overlapping interior charts: {lean}`hChange` must provide, for every
+holomorphic chart $`\varphi` of the interior and every target chart $`\psi`, that the preferred
+coordinate expression at $`x` composed with
+$`\operatorname{chartAt}_{\mathbb{C}}(x) \circ \varphi^{-1}` is locally Sobolev on the transported
+test set. -/
 theorem MemWkpLocMapOnBordered.memWkpLocMapOn_preimage_of_chartTransition
     (hu : MemWkpLocMapOnBordered I p k u s)
     (hChange : ContinuousOn (u ∘ (↑)) ((↑) ⁻¹' s : Set (borderedInterior X)) →
@@ -262,11 +271,11 @@ theorem MemWkpLocMapOnBordered.memWkpLocMapOn_preimage_of_chartTransition
     exact hw.1.2
   · simp only [Function.comp_apply, (chartAt ℂ x).left_inv hw.2.2]
 
-/-- On the interior, a local Sobolev map up to the boundary on a set `s` is a local Sobolev map of
-the Riemann surface `borderedInterior X` on the part of `s` in the interior, with the same order
-`k ≤ 1` and exponent. In the preferred charts the coordinate expressions of the interior
-are those up to the boundary, restricted to the open upper half-plane; any other holomorphic chart
-of the interior is reached by a change of holomorphic chart. -/
+/-- On the interior, a local Sobolev map up to the boundary on a set {lean}`s` is a local Sobolev
+map of the Riemann surface {lean}`borderedInterior X` on the part of {lean}`s` in the interior, with
+the same order $`k \le 1` and exponent. In the preferred charts the coordinate expressions of the
+interior are those up to the boundary, restricted to the open upper half-plane; any other
+holomorphic chart of the interior is reached by a change of holomorphic chart. -/
 theorem MemWkpLocMapOnBordered.memWkpLocMapOn_preimage (hu : MemWkpLocMapOnBordered I p k u s)
     (hk : k ≤ 1) :
     MemWkpLocMapOn I p k (u ∘ (↑)) ((↑) ⁻¹' s : Set (borderedInterior X)) := by
@@ -277,9 +286,9 @@ theorem MemWkpLocMapOnBordered.memWkpLocMapOn_preimage (hu : MemWkpLocMapOnBorde
     (IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero 1 one_ne_zero
       (IsManifold.chart_mem_maximalAtlas x))
 
-/-- On an open subset `s` of the interior of a Riemann surface with boundary, a map is a local
-Sobolev map up to the boundary on `s` exactly when it is a local Sobolev map of the Riemann
-surface `borderedInterior X` on `s`, for every order `k ≤ 1` and exponent. -/
+/-- On an open subset {lean}`s` of the interior of a Riemann surface with boundary, a map is a local
+Sobolev map up to the boundary on {lean}`s` exactly when it is a local Sobolev map of the Riemann
+surface {lean}`borderedInterior X` on {lean}`s`, for every order $`k \le 1` and exponent. -/
 theorem memWkpLocMapOnBordered_image_iff {s : Set (borderedInterior X)} (hk : k ≤ 1)
     (hs : IsOpen s) :
     MemWkpLocMapOnBordered I p k u ((↑) '' s) ↔ MemWkpLocMapOn I p k (u ∘ (↑)) s := by
@@ -288,16 +297,16 @@ theorem memWkpLocMapOnBordered_image_iff {s : Set (borderedInterior X)} (hk : k 
     h.memWkpLocMapOn_preimage hk
 
 /-- A map is a local Sobolev map up to the boundary on the interior of a Riemann surface with
-boundary exactly when it is a local Sobolev map of the Riemann surface `borderedInterior X`, for
-every order `k ≤ 1` and exponent. -/
+boundary exactly when it is a local Sobolev map of the Riemann surface {lean}`borderedInterior X`,
+for every order $`k \le 1` and exponent. -/
 theorem memWkpLocMapOnBordered_borderedInterior_iff (hk : k ≤ 1) :
     MemWkpLocMapOnBordered I p k u (borderedInterior X) ↔
       MemWkpLocMap I p k (u ∘ ((↑) : borderedInterior X → X)) := by
   simpa using memWkpLocMapOnBordered_image_iff (I := I) (p := p) (u := u) hk
     (isOpen_univ : IsOpen (univ : Set (borderedInterior X)))
 
-/-- A local Sobolev map up to the boundary of order `k ≤ 1` restricts to a local Sobolev map of
-the Riemann surface `borderedInterior X`, with the same order and exponent. -/
+/-- A local Sobolev map up to the boundary of order $`k \le 1` restricts to a local Sobolev map of
+the Riemann surface {lean}`borderedInterior X`, with the same order and exponent. -/
 theorem MemWkpLocMapBordered.memWkpLocMap (hu : MemWkpLocMapBordered I p k u) (hk : k ≤ 1) :
     MemWkpLocMap I p k (u ∘ ((↑) : borderedInterior X → X)) :=
   (memWkpLocMapOnBordered_borderedInterior_iff hk).1 hu.memWkpLocMapOnGroupoid
@@ -306,12 +315,13 @@ end Interior
 
 /-! ### A square-root profile on the closed upper half-disc -/
 
-/-- On the closed upper half-disc `{z | ‖z‖ < 1}` of `ClosedUpperHalfPlane`, the map
-`z ↦ √(Im z)` is a local Sobolev map up to the boundary of order `1` for every exponent `p < 2`:
-in the identity charts its coordinate expression is `z ↦ √(Im z)` on
-`ball 0 1 ∩ {z | 0 ≤ z.im}`, whose derivative `(2 √(Im z))⁻¹` is `p`-integrable up to the real
-axis exactly for `p < 2` (`TauCeti.memWkpLoc_sqrt_im_iff`). For `p ≥ 2` it is not in the class
-(`TauCeti.not_memWkpLocMapOnBordered_sqrt_im`). -/
+/-- On the closed upper half-disc {lean}`{z : ℂ | ‖z‖ < 1}` of {name}`ClosedUpperHalfPlane`, the map
+$`z \mapsto \sqrt{\operatorname{Im} z}` is a local Sobolev map up to the boundary of order $`1` for
+every exponent $`p < 2`: in the identity charts its coordinate expression is
+$`z \mapsto \sqrt{\operatorname{Im} z}` on {lean}`Metric.ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`, whose
+derivative $`(2 \sqrt{\operatorname{Im} z})^{-1}` is {lean}`p`-integrable up to the real axis
+exactly for $`p < 2` ({name}`TauCeti.memWkpLoc_sqrt_im_iff`). For $`p \ge 2` it is not in the class
+({name}`TauCeti.not_memWkpLocMapOnBordered_sqrt_im`). -/
 theorem memWkpLocMapOnBordered_sqrt_im (hp : p < 2) :
     MemWkpLocMapOnBordered 𝓘(ℝ) p 1 (fun z : ClosedUpperHalfPlane ↦ √(z : ℂ).im)
       {z | ‖(z : ℂ)‖ < 1} := by

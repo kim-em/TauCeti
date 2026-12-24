@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Scaling
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+set_option doc.verso true
+
 /-!
 # Volume normalization of Riemannian metrics
 
@@ -20,7 +22,7 @@ manifold. In positive dimension the rescaled metric has the reference volume.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, §1.2.3.
+* P. Topping, _Lectures on the Ricci Flow_, §1.2.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

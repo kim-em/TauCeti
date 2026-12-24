@@ -10,35 +10,37 @@ public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Gauss.Polar.Constant
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Compact
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 import TauCeti.Analysis.InnerProductSpace.NormPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential of the exponential map of the round sphere
 
-The exponential map of the unit sphere `Sⁿ ⊆ E` at `p` is, in ambient coordinates,
-`exp_p(v) = cos ‖v‖ p + (sin ‖v‖ / ‖v‖) v`, where `v` is read in `E` through the differential
-of the inclusion (`TauCeti.coe_riemannianExp_sphere`).
+The exponential map of the unit sphere $`S^n \subseteq E` at $`p` is, in ambient coordinates,
+$`\exp_p(v) = \cos \|v\| p + (\sin \|v\| / \|v\|) v`, where $`v` is read in $`E` through the
+differential of the inclusion ({name}`TauCeti.coe_riemannianExp_sphere`).
 
-Differentiating this formula at a nonzero `x` in a direction `h` orthogonal to `x` only
+Differentiating this formula at a nonzero $`x` in a direction $`h` orthogonal to $`x` only
 differentiates the linear factor, leaving its coefficient fixed, because the norm is stationary
-along `h`:
-`d(exp_p)_x(h) = (sin ‖x‖ / ‖x‖) h` in ambient coordinates. For `x = r v` and `h = r w`, with
-`v` a unit vector and `w ⊥ v`, this has norm `|sin r| ‖w‖`: the angular Jacobian of geodesic
-polar coordinates on the round sphere is `|sin r|` on unit angular directions, and equals
-`sin r` for `0 ≤ r ≤ π`.
+along $`h`: $`d(\exp_p)_x(h) = (\sin \|x\| / \|x\|) h` in ambient coordinates. For $`x = r v` and
+$`h = r w`, with $`v` a unit vector and $`w \bot v`, this has norm $`|\sin r| \|w\|`: the angular
+Jacobian of geodesic polar coordinates on the round sphere is $`|\sin r|` on unit angular
+directions, and equals $`\sin r` for $`0 \le r \le \pi`.
 
 The polar Jacobian formula is derived from the general constant-curvature formula and the
-unit sphere's sectional curvature `1`.
+unit sphere's sectional curvature $`1`.
 
 ## Main results
 
-* `TauCeti.mvfderiv_coe_mfderiv_riemannianExp_sphere_of_inner_eq_zero`: the ambient
+* {forward}`TauCeti.mvfderiv_coe_mfderiv_riemannianExp_sphere_of_inner_eq_zero`: the ambient
   differential of the exponential map in a direction orthogonal to the base vector.
-* `TauCeti.polarJacobian_sphere`: the polar Jacobian of the unit sphere is `|sin r|` on unit
-  angular directions.
+* {forward}`TauCeti.polarJacobian_sphere`: the polar Jacobian of the unit sphere is $`|\sin r|` on
+  unit angular directions.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapter 5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapter 5
   (geodesics of the round sphere) and Chapter 10 (Jacobi fields of constant curvature spaces).
 -/
 
@@ -59,7 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 local notation "ι" => ((↑) : sphere (0 : E) 1 → E)
 
 /-- The differential of the round-sphere exponential map in a direction orthogonal to a nonzero
-base vector, in ambient coordinates: `d(exp_p)_x(h) = (sin ‖x‖ / ‖x‖) h`. -/
+base vector, in ambient coordinates: $`d(\exp_p)_x(h) = (\sin \|x\| / \|x\|) h`. -/
 theorem mvfderiv_coe_mfderiv_riemannianExp_sphere_of_inner_eq_zero (p : sphere (0 : E) 1)
     {x h : TangentSpace (𝓡 n) p} (hx : x ≠ 0) (hxh : ⟪x, h⟫_ℝ = 0) :
     mvfderiv (𝓡 n) ι (riemannianExp (𝓡 n) (sphere (0 : E) 1) p x)
@@ -94,8 +96,8 @@ theorem mvfderiv_coe_mfderiv_riemannianExp_sphere_of_inner_eq_zero (p : sphere (
     mvfderiv_eq_fderiv_apply, NormedSpace.fromTangentSpace_symm_apply, hDh] at hcomp
   exact hcomp.symm
 
-/-- The polar Jacobian of the unit sphere: for a unit vector `v` and `w ⊥ v`,
-`j(r) = ‖d(exp_p)_(r v)(r w)‖ = |sin r| ‖w‖`. -/
+/-- The polar Jacobian of the unit sphere: for a unit vector {lean}`v` and $`w \bot v`,
+$`j(r) = \|d(\exp_p)_{r v}(r w)\| = |\sin r| \|w\|`. -/
 theorem polarJacobian_sphere (p : sphere (0 : E) 1) {v w : TangentSpace (𝓡 n) p} (hv : ‖v‖ = 1)
     (hvw : ⟪v, w⟫_ℝ = 0) (r : ℝ) : polarJacobian p v w r = |Real.sin r| * ‖w‖ := by
   have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n

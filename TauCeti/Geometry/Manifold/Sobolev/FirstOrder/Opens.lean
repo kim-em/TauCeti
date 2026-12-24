@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.Sobolev.FirstOrder
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction and locality of first-order local Sobolev functions on a manifold
 
-A member `u` of `W^{1,p}_loc(M; F)` (`TauCeti.MemW1pLocM`) restricts to a member of
-`W^{1,p}_loc(U; F)` on every open subset `U`, for the charts that `U` inherits from `M`
-(`TauCeti.MemW1pLocM.comp_subtypeVal`): the interiors of the inherited chart targets are subsets
-of the interiors of the ambient ones, on which the representatives agree. Conversely, on a
-boundaryless `C¹` manifold, membership is local: it holds when it holds on the open sets of some
-cover (`TauCeti.memW1pLocM_of_forall_exists_opens`, `TauCeti.memW1pLocM_iff_of_iSup_eq_top`). The
-proof reads the restriction near a point in the restricted chart `(chartAt H z).restr U`, which
-lies in the maximal atlas of `M` and has the target of the inherited chart
-(`TopologicalSpace.Opens.extend_restr_chartAt_target`), and then uses the independence of the
-atlas (`TauCeti.memW1pLoc_extend_of_forall_exists`), as for local `Lᵖ` functions in
-`TauCeti.Geometry.Manifold.Measure.MemLpLoc.Opens`.
+A member $`u` of $`W^{1,p}_{\mathrm{loc}}(M; F)` ({name}`TauCeti.MemW1pLocM`) restricts to a member
+of $`W^{1,p}_{\mathrm{loc}}(U; F)` on every open subset $`U`, for the charts that $`U` inherits from
+$`M` ({forward}`TauCeti.MemW1pLocM.comp_subtypeVal`): the interiors of the inherited chart targets
+are subsets of the interiors of the ambient ones, on which the representatives agree. Conversely, on
+a boundaryless $`C^1` manifold, membership is local: it holds when it holds on the open sets of some
+cover ({forward}`TauCeti.memW1pLocM_of_forall_exists_opens`,
+{forward}`TauCeti.memW1pLocM_iff_of_iSup_eq_top`). The proof reads the restriction near a point in
+the restricted chart $`\operatorname{restr}(\operatorname{chartAt}(H, z), U)`, which lies in the
+maximal atlas of $`M` and has the target of the inherited chart
+({name}`TopologicalSpace.Opens.extend_restr_chartAt_target`), and then uses the independence of the
+atlas ({name}`TauCeti.memW1pLoc_extend_of_forall_exists`), as for local $`L^p` functions in
+{module -checked}`TauCeti.Geometry.Manifold.Measure.MemLpLoc.Opens`.
 
 ## Main results
 
-* `TauCeti.MemW1pLocM.comp_subtypeVal`: restriction to an open subset.
-* `TauCeti.memW1pLocM_iff_forall_exists_opens`, `TauCeti.memW1pLocM_iff_of_iSup_eq_top`:
-  locality on boundaryless `C¹` manifolds.
+* {forward}`TauCeti.MemW1pLocM.comp_subtypeVal`: restriction to an open subset.
+* {forward}`TauCeti.memW1pLocM_iff_forall_exists_opens`,
+  {forward}`TauCeti.memW1pLocM_iff_of_iSup_eq_top`: locality on boundaryless $`C^1` manifolds.
 -/
 
 public section
@@ -41,8 +45,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasureSp
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {u : M → F}
 
-/-- The restriction of a member of `W^{1,p}_loc(M; F)` to an open subset `U` is a member of
-`W^{1,p}_loc(U; F)`, for the charts that `U` inherits from `M`. -/
+/-- The restriction of a member of $`W^{1,p}_{\mathrm{loc}}(M; F)` to an open subset {lean}`U` is a
+member of $`W^{1,p}_{\mathrm{loc}}(U; F)`, for the charts that {lean}`U` inherits from {lean}`M`. -/
 theorem MemW1pLocM.comp_subtypeVal [OpensMeasurableSpace E] (hu : MemW1pLocM I p u)
     (U : Opens M) : MemW1pLocM I p (u ∘ ((↑) : U → M)) := by
   refine memW1pLocM_iff.2 fun x ↦ ?_
@@ -50,8 +54,9 @@ theorem MemW1pLocM.comp_subtypeVal [OpensMeasurableSpace E] (hu : MemW1pLocM I p
     (interior_mono (U.extChartAt_target_subset x))
   simp only [Function.comp_apply, U.coe_extChartAt_symm_apply x (interior_subset hy)]
 
-/-- **Locality.** On a boundaryless `C¹` manifold, a function is in `W^{1,p}_loc(M; F)` when every
-point has an open neighbourhood `U` on which its restriction is in `W^{1,p}_loc(U; F)`. -/
+/-- *Locality.* On a boundaryless $`C^1` manifold, a function is in $`W^{1,p}_{\mathrm{loc}}(M; F)`
+when every point has an open neighbourhood $`U` on which its restriction is in
+$`W^{1,p}_{\mathrm{loc}}(U; F)`. -/
 theorem memW1pLocM_of_forall_exists_opens [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] [I.Boundaryless] [CompleteSpace F]
     [IsManifold I 1 M]
@@ -72,16 +77,17 @@ theorem memW1pLocM_of_forall_exists_opens [FiniteDimensional ℝ E] [BorelSpace 
   refine hz.congr fun w hw ↦ ?_
   simp only [Function.comp_apply, U.extend_restr_chartAt_symm_apply hzU hw]
 
-/-- **Locality.** On a boundaryless `C¹` manifold, `W^{1,p}_loc(M; F)` membership is membership of
-the restrictions to the open sets of some open cover. -/
+/-- *Locality.* On a boundaryless $`C^1` manifold, $`W^{1,p}_{\mathrm{loc}}(M; F)` membership is
+membership of the restrictions to the open sets of some open cover. -/
 theorem memW1pLocM_iff_forall_exists_opens [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] [I.Boundaryless] [CompleteSpace F]
     [IsManifold I 1 M] :
     MemW1pLocM I p u ↔ ∀ x : M, ∃ U : Opens M, x ∈ U ∧ MemW1pLocM I p (u ∘ ((↑) : U → M)) :=
   ⟨fun hu _ ↦ ⟨⊤, trivial, hu.comp_subtypeVal ⊤⟩, memW1pLocM_of_forall_exists_opens⟩
 
-/-- **Sheaf property.** On a boundaryless `C¹` manifold covered by open sets `U i`, a function is in
-`W^{1,p}_loc(M; F)` exactly when each restriction is in `W^{1,p}_loc(U i; F)`. -/
+/-- *Sheaf property.* On a boundaryless $`C^1` manifold covered by open sets $`U(i)`, a function is
+in $`W^{1,p}_{\mathrm{loc}}(M; F)` exactly when each restriction is in
+$`W^{1,p}_{\mathrm{loc}}(U(i); F)`. -/
 theorem memW1pLocM_iff_of_iSup_eq_top [FiniteDimensional ℝ E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] [I.Boundaryless] [CompleteSpace F]
     [IsManifold I 1 M] {ι : Sort*} {U : ι → Opens M} (hU : iSup U = ⊤) :

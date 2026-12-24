@@ -16,39 +16,48 @@ import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.Measure.Atlas
 import TauCeti.Geometry.Manifold.Measure.Differentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak differential of a local Sobolev map: definitions, locality, and uniqueness
 
-For a surface `X` (possibly with boundary) and `M` modelled on `I : ModelWithCorners ℝ F H`,
-`TauCeti.HasWeakMFDerivOnGroupoid G J I u du s` requires `ContinuousOn u s` and that
-`TauCeti.chartTangentHom J I φ ψ u du` is a weak Fréchet derivative on the interior of every chart
-overlap domain, independent of `p` and retaining both `(1, 0)` and `(0, 1)` components.
+For a surface $`X` (possibly with boundary) and $`M` modelled on $`I`, a model with corners
+{name}`ModelWithCorners` over $`\mathbb{R}` with model vector space $`F` and model space $`H`,
+{forward}`TauCeti.HasWeakMFDerivOnGroupoid` (with arguments $`G`, $`J`, $`I`, $`u`, $`du`, $`s`)
+requires {name}`ContinuousOn` (of $`u` on $`s`) and that {name}`TauCeti.chartTangentHom` (applied to
+J, I, φ, ψ, u, du) is a weak Fréchet derivative on the interior of every chart overlap domain,
+independent of $`p` and retaining both $`(1, 0)` and $`(0, 1)` components.
 
 ## Main declarations
 
-* `TauCeti.HasWeakMFDerivOnGroupoid`, `TauCeti.HasWeakMFDerivGroupoid`,
-  `TauCeti.HasWeakMFDerivOn`, `TauCeti.HasWeakMFDeriv`,
-  `TauCeti.HasWeakMFDerivOnBordered`, `TauCeti.HasWeakMFDerivBordered`: weak differential
-  predicates at groupoid generality and `abbrev` specializations for surfaces without/with boundary.
-* `TauCeti.HasWeakMFDerivOnGroupoid.aestronglyMeasurable_chartTangentHom`,
-  `TauCeti.HasWeakMFDerivOnGroupoid.memLpLoc_chartTangentHom`,
-  `TauCeti.HasWeakMFDerivOnGroupoid.memWkpLocMapOnGroupoid_one_iff`: measurability and `MemLpLoc`
-  regularity of `chartTangentHom` up to `∂J`.
-* `TauCeti.hasWeakMFDerivOnGroupoid_iff_locally`, `TauCeti.ContMDiffOn.hasWeakMFDerivOnGroupoid`,
-  `TauCeti.HasWeakMFDerivOnGroupoid.isNullSet_ne`: locality, `mfderiv` consistency, and a.e.
-  uniqueness.
-* `TauCeti.hasWeakMFDerivOnGroupoid_iff_isNullSet_ne_mfderiv`,
-  `TauCeti.HasWeakMFDerivGroupoid.isNullSet_ne_mfderiv`: for `C¹` maps, the weak differentials
-  are exactly the fields agreeing with `mfderiv` off a chartwise null set.
-* `TauCeti.hasWeakMFDerivOnBordered_iff_isNullSet_ne_mfderiv`: on a surface with boundary, the
-  weak differentials of a `C¹` map are the fields agreeing with `mfderiv` off a chartwise null set
-  (which may contain the boundary). The groupoid uniqueness and `mfderiv` agreement statements
-  apply directly to `HasWeakMFDerivOnBordered` and `HasWeakMFDerivBordered`.
+* {forward}`TauCeti.HasWeakMFDerivOnGroupoid`, {forward}`TauCeti.HasWeakMFDerivGroupoid`,
+  {forward}`TauCeti.HasWeakMFDerivOn`, {forward}`TauCeti.HasWeakMFDeriv`,
+  {forward}`TauCeti.HasWeakMFDerivOnBordered`, {forward}`TauCeti.HasWeakMFDerivBordered`: weak
+  differential predicates at groupoid generality and their specializations (abbreviations) for
+  surfaces without/with boundary.
+* {forward}`TauCeti.HasWeakMFDerivOnGroupoid.aestronglyMeasurable_chartTangentHom`,
+  {forward}`TauCeti.HasWeakMFDerivOnGroupoid.memLpLoc_chartTangentHom`,
+  {forward}`TauCeti.HasWeakMFDerivOnGroupoid.memWkpLocMapOnGroupoid_one_iff`: measurability and
+  {name}`TauCeti.MemLpLoc` regularity of {name}`TauCeti.chartTangentHom` up to $`\partial J`.
+* {forward}`TauCeti.hasWeakMFDerivOnGroupoid_iff_locally`,
+  {forward}`ContMDiffOn.hasWeakMFDerivOnGroupoid`,
+  {forward}`TauCeti.HasWeakMFDerivOnGroupoid.isNullSet_ne`: locality, {name}`mfderiv` consistency,
+  and a.e. uniqueness.
+* {forward}`TauCeti.hasWeakMFDerivOnGroupoid_iff_isNullSet_ne_mfderiv`,
+  {forward}`TauCeti.HasWeakMFDerivGroupoid.isNullSet_ne_mfderiv`: for $`C^1` maps, the weak
+  differentials are exactly the fields agreeing with {name}`mfderiv` off a chartwise null set.
+* {forward}`TauCeti.hasWeakMFDerivOnBordered_iff_isNullSet_ne_mfderiv`: on a surface with boundary,
+  the weak differentials of a $`C^1` map are the fields agreeing with {name}`mfderiv` off a
+  chartwise null set (which may contain the boundary). The groupoid uniqueness and {name}`mfderiv`
+  agreement statements apply directly to
+  {forward (full := TauCeti.HasWeakMFDerivOnBordered)}`HasWeakMFDerivOnBordered` and
+  {forward (full := TauCeti.HasWeakMFDerivBordered)}`HasWeakMFDerivBordered`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 and Section 3.1.
 -/
 
@@ -73,7 +82,8 @@ variable {H' : Type*} [TopologicalSpace H'] {X : Type*} [TopologicalSpace X] [Ch
   {φ : OpenPartialHomeomorph X H'} {ψ : OpenPartialHomeomorph M H}
 
 variable (G J I) in
-/-- Weak differential of `u : X → M` on `s ⊆ X` for `G`, tested on open chart-overlap interiors. -/
+/-- Weak differential of $`u : X \to M` on $`s \subseteq X` for {lean}`G`, tested on open
+chart-overlap interiors. -/
 def HasWeakMFDerivOnGroupoid (u : X → M)
     (du : ∀ x : X, TangentSpace J x →L[ℝ] TangentSpace I (u x)) (s : Set X) : Prop :=
   ContinuousOn u s ∧ ∀ φ ∈ G.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
@@ -82,7 +92,7 @@ def HasWeakMFDerivOnGroupoid (u : X → M)
       (ψ.extend I ∘ u ∘ (φ.extend J).symm) (chartTangentHom J I φ ψ u du)
 
 variable (G J I) in
-/-- Global weak differential of `u : X → M` on `X` for the structure groupoid `G`. -/
+/-- Global weak differential of $`u : X \to M` on {lean}`X` for the structure groupoid {lean}`G`. -/
 def HasWeakMFDerivGroupoid (u : X → M)
     (du : ∀ x : X, TangentSpace J x →L[ℝ] TangentSpace I (u x)) : Prop :=
   Continuous u ∧ ∀ φ ∈ G.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
@@ -90,42 +100,42 @@ def HasWeakMFDerivGroupoid (u : X → M)
       (Opens.interior ((φ.extend J).target ∩ (φ.extend J).symm ⁻¹' (u ⁻¹' ψ.source)))
       (ψ.extend I ∘ u ∘ (φ.extend J).symm) (chartTangentHom J I φ ψ u du)
 
-/-- Unfolding `HasWeakMFDerivOnGroupoid`. -/
+/-- Unfolding {name}`HasWeakMFDerivOnGroupoid`. -/
 theorem hasWeakMFDerivOnGroupoid_iff : HasWeakMFDerivOnGroupoid G J I u du s ↔ ContinuousOn u s ∧
     ∀ φ ∈ G.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M, HasWeakFDerivOn volume
       (Opens.interior ((φ.extend J).target ∩ (φ.extend J).symm ⁻¹' (s ∩ u ⁻¹' ψ.source)))
       (ψ.extend I ∘ u ∘ (φ.extend J).symm) (chartTangentHom J I φ ψ u du) := by rfl
 
-/-- Unfolding `HasWeakMFDerivGroupoid`. -/
+/-- Unfolding {name}`HasWeakMFDerivGroupoid`. -/
 theorem hasWeakMFDerivGroupoid_iff : HasWeakMFDerivGroupoid G J I u du ↔ Continuous u ∧
     ∀ φ ∈ G.maximalAtlas X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M, HasWeakFDerivOn volume
       (Opens.interior ((φ.extend J).target ∩ (φ.extend J).symm ⁻¹' (u ⁻¹' ψ.source)))
       (ψ.extend I ∘ u ∘ (φ.extend J).symm) (chartTangentHom J I φ ψ u du) := by rfl
 
-/-- On `univ`, the relative weak differential predicate agrees with the global one. -/
+/-- On {name}`univ`, the relative weak differential predicate agrees with the global one. -/
 @[simp] theorem hasWeakMFDerivOnGroupoid_univ :
     HasWeakMFDerivOnGroupoid G J I u du univ ↔ HasWeakMFDerivGroupoid G J I u du := by
   simp only [HasWeakMFDerivOnGroupoid, HasWeakMFDerivGroupoid, continuousOn_univ, univ_inter]
 
-/-- Vacuous weak differentiability on `∅`. -/
+/-- Vacuous weak differentiability on {lean}`(∅ : Set X)`. -/
 @[simp] theorem hasWeakMFDerivOnGroupoid_empty [CompleteSpace F] :
     HasWeakMFDerivOnGroupoid G J I u du ∅ :=
   ⟨continuousOn_empty u, fun _ _ _ _ ↦ hasWeakFDerivOn_iff_locally.2 fun _ hz ↦
     False.elim (interior_subset hz).2.1⟩
 
-/-- A constant map `fun _ ↦ c` has weak differential `0` on any set `s`. -/
+/-- A constant map {lean}`fun _ ↦ c` has weak differential $`0` on any set {lean}`s`. -/
 theorem hasWeakMFDerivOnGroupoid_const [CompleteSpace F] (c : M) :
     HasWeakMFDerivOnGroupoid G J I (fun _ : X ↦ c) (fun _ ↦ 0) s :=
   ⟨continuousOn_const, fun _ _ ψ _ ↦ hasWeakFDerivOn_iff.2 fun v ↦ by
     simpa only [Function.comp_def, chartTangentHom_zero, zero_apply] using
       hasWeakLineDerivOn_const (μ := volume) (ψ.extend I c) (v := v)⟩
 
-/-- A constant map `fun _ ↦ c` has global weak differential `0`. -/
+/-- A constant map {lean}`fun _ ↦ c` has global weak differential $`0`. -/
 theorem hasWeakMFDerivGroupoid_const [CompleteSpace F] (c : M) :
     HasWeakMFDerivGroupoid G J I (fun _ : X ↦ c) (fun _ ↦ 0) :=
   hasWeakMFDerivOnGroupoid_univ.1 (hasWeakMFDerivOnGroupoid_const c)
 
-/-- Continuity on `s` of a map with a weak differential on `s`. -/
+/-- Continuity on {lean}`s` of a map with a weak differential on {lean}`s`. -/
 theorem HasWeakMFDerivOnGroupoid.continuousOn (h : HasWeakMFDerivOnGroupoid G J I u du s) :
     ContinuousOn u s := h.1
 
@@ -133,14 +143,15 @@ theorem HasWeakMFDerivOnGroupoid.continuousOn (h : HasWeakMFDerivOnGroupoid G J 
 theorem HasWeakMFDerivGroupoid.continuous (h : HasWeakMFDerivGroupoid G J I u du) :
     Continuous u := h.1
 
-/-- Reading off the planar weak derivative in charts `φ` and `ψ`. -/
+/-- Reading off the planar weak derivative in charts {lean}`φ` and {lean}`ψ`. -/
 theorem HasWeakMFDerivOnGroupoid.hasWeakFDerivOn_chart (h : HasWeakMFDerivOnGroupoid G J I u du s)
     (hφ : φ ∈ G.maximalAtlas X) (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
     HasWeakFDerivOn volume
       (Opens.interior ((φ.extend J).target ∩ (φ.extend J).symm ⁻¹' (s ∩ u ⁻¹' ψ.source)))
       (ψ.extend I ∘ u ∘ (φ.extend J).symm) (chartTangentHom J I φ ψ u du) := h.2 φ hφ ψ hψ
 
-/-- Reading off the planar weak derivative of a global weak differential in charts `φ` and `ψ`. -/
+/-- Reading off the planar weak derivative of a global weak differential in charts {lean}`φ` and
+{lean}`ψ`. -/
 theorem HasWeakMFDerivGroupoid.hasWeakFDerivOn_chart (h : HasWeakMFDerivGroupoid G J I u du)
     (hφ : φ ∈ G.maximalAtlas X) (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
     HasWeakFDerivOn volume
@@ -158,15 +169,16 @@ theorem HasWeakMFDerivGroupoid.hasWeakMFDerivOnGroupoid (h : HasWeakMFDerivGroup
     HasWeakMFDerivOnGroupoid G J I u du s :=
   (hasWeakMFDerivOnGroupoid_univ.2 h).mono (subset_univ s)
 
-/-- Replacing `du` by a section agreeing with it on `s` preserves `HasWeakMFDerivOnGroupoid`. -/
+/-- Replacing {lean}`du` by a section agreeing with it on {lean}`s` preserves
+{name}`HasWeakMFDerivOnGroupoid`. -/
 theorem HasWeakMFDerivOnGroupoid.congr_deriv (h : HasWeakMFDerivOnGroupoid G J I u du s)
     (hdu : ∀ x ∈ s, du x = du' x) : HasWeakMFDerivOnGroupoid G J I u du' s := by
   refine ⟨h.1, fun φ hφ ψ hψ ↦ (h.2 φ hφ ψ hψ).congr_ae_deriv ?_⟩
   filter_upwards [ae_restrict_mem isOpen_interior.measurableSet] with z hz
   exact chartTangentHom_congr (hdu _ (interior_subset hz).2.1)
 
-/-- Congruence of `HasWeakMFDerivOnGroupoid` under `(u, du)` agreeing on `s` up to
-`tangentSpaceCast`. -/
+/-- Congruence of {name}`HasWeakMFDerivOnGroupoid` under {lean}`(u, du)` agreeing on {lean}`s` up to
+{name}`tangentSpaceCast`. -/
 theorem HasWeakMFDerivOnGroupoid.congr {u' : X → M}
     {du' : ∀ x : X, TangentSpace J x →L[ℝ] TangentSpace I (u' x)}
     (h : HasWeakMFDerivOnGroupoid G J I u du s) (hu : EqOn u u' s)
@@ -182,7 +194,7 @@ theorem HasWeakMFDerivOnGroupoid.congr {u' : X → M}
   · filter_upwards [ae_restrict_mem isOpen_interior.measurableSet] with z hz
     exact chartTangentHom_congr_map (hu (interior_subset hz).2.1) (hdu _ (interior_subset hz).2.1)
 
-/-- Global congruence of `HasWeakMFDerivGroupoid` up to `tangentSpaceCast`. -/
+/-- Global congruence of {name}`HasWeakMFDerivGroupoid` up to {name}`tangentSpaceCast`. -/
 theorem HasWeakMFDerivGroupoid.congr {u' : X → M}
     {du' : ∀ x : X, TangentSpace J x →L[ℝ] TangentSpace I (u' x)}
     (h : HasWeakMFDerivGroupoid G J I u du) (hu : ∀ x, u x = u' x)
@@ -191,7 +203,7 @@ theorem HasWeakMFDerivGroupoid.congr {u' : X → M}
   hasWeakMFDerivOnGroupoid_univ.1
     ((hasWeakMFDerivOnGroupoid_univ.2 h).congr (fun x _ ↦ hu x) (fun x _ ↦ hdu x))
 
-/-- Local integrability of `chartTangentHom` on the interior of every chart overlap domain. -/
+/-- Local integrability of {name}`chartTangentHom` on the interior of every chart overlap domain. -/
 theorem HasWeakMFDerivOnGroupoid.locallyIntegrableOn_chartTangentHom
     (h : HasWeakMFDerivOnGroupoid G J I u du s)
     (hφ : φ ∈ G.maximalAtlas X) (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
@@ -199,7 +211,8 @@ theorem HasWeakMFDerivOnGroupoid.locallyIntegrableOn_chartTangentHom
       (interior ((φ.extend J).target ∩ (φ.extend J).symm ⁻¹' (s ∩ u ⁻¹' ψ.source))) volume :=
   (h.hasWeakFDerivOn_chart hφ hψ).locallyIntegrableOn_deriv
 
-/-- A.e. strong measurability of `chartTangentHom` on the full chart overlap domain (up to `∂J`). -/
+/-- A.e. strong measurability of {name}`chartTangentHom` on the full chart overlap domain (up to
+$`\partial J`). -/
 theorem HasWeakMFDerivOnGroupoid.aestronglyMeasurable_chartTangentHom
     (h : HasWeakMFDerivOnGroupoid G J I u du s) (hs : IsOpen s)
     (hφ : φ ∈ G.maximalAtlas X) (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
@@ -208,7 +221,8 @@ theorem HasWeakMFDerivOnGroupoid.aestronglyMeasurable_chartTangentHom
   rw [← φ.measure_restrict_interior_extend_eq (h.1.isOpen_inter_preimage hs ψ.open_source) volume]
   exact (h.locallyIntegrableOn_chartTangentHom hφ hψ).aestronglyMeasurable
 
-/-- Local `Lᵖ` regularity of `chartTangentHom` up to `∂J` for `MemWkpLocMapOnGroupoid G J I p 1`. -/
+/-- Local $`L^p` regularity of {name}`chartTangentHom` up to $`\partial J` for
+{name}`TauCeti.MemWkpLocMapOnGroupoid` (with arguments $`G`, $`J`, $`I`, $`p`, $`1`). -/
 theorem HasWeakMFDerivOnGroupoid.memLpLoc_chartTangentHom
     (h : HasWeakMFDerivOnGroupoid G J I u du s) (hu : MemWkpLocMapOnGroupoid G J I p 1 u s)
     (hs : IsOpen s) (hφ : φ ∈ G.maximalAtlas X) (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
@@ -220,8 +234,8 @@ theorem HasWeakMFDerivOnGroupoid.memLpLoc_chartTangentHom
     (h.1.isOpen_inter_preimage hs ψ.open_source) volume] at hae
   exact (memWkpLoc_zero_iff.1 hDp).congr_ae hae
 
-/-- Given `du` on open `s`, `MemWkpLocMapOnGroupoid G J I p 1 u s` holds iff every `chartTangentHom`
-is `MemLpLoc p`. -/
+/-- Given {lean}`du` on open {lean}`s`, {lean}`MemWkpLocMapOnGroupoid G J I p 1 u s` holds iff every
+{name}`chartTangentHom` is {name}`TauCeti.MemLpLoc` (with exponent $`p`). -/
 theorem HasWeakMFDerivOnGroupoid.memWkpLocMapOnGroupoid_one_iff
     (h : HasWeakMFDerivOnGroupoid G J I u du s) (hs : IsOpen s) :
     MemWkpLocMapOnGroupoid G J I p 1 u s ↔
@@ -233,7 +247,7 @@ theorem HasWeakMFDerivOnGroupoid.memWkpLocMapOnGroupoid_one_iff
       ⟨(h.1.extend_comp_extend_symm φ ψ).memLpLoc, chartTangentHom J I φ ψ u du,
         h.hasWeakFDerivOn_chart hφ hψ, memWkpLoc_zero_iff.2 (hLp φ hφ ψ hψ)⟩⟩⟩
 
-/-- **Neighborhood locality of weak differentials** on an open set `s`. -/
+/-- *Neighborhood locality of weak differentials* on an open set {lean}`s`. -/
 theorem hasWeakMFDerivOnGroupoid_iff_locally [CompleteSpace F] (hs : IsOpen s) :
     HasWeakMFDerivOnGroupoid G J I u du s ↔
       ∀ x ∈ s, ∃ U ⊆ s, IsOpen U ∧ x ∈ U ∧ HasWeakMFDerivOnGroupoid G J I u du U := by
@@ -250,7 +264,7 @@ theorem hasWeakMFDerivOnGroupoid_iff_locally [CompleteSpace F] (hs : IsOpen s) :
         ⟨hxU, (interior_subset hz).2.2⟩),
     hU.hasWeakFDerivOn_chart hφ hψ⟩
 
-/-- **Open-cover locality of weak differentials** on `⋃ i, U i`. -/
+/-- *Open-cover locality of weak differentials* on {lean}`⋃ i, U i`. -/
 theorem hasWeakMFDerivOnGroupoid_iUnion_iff [CompleteSpace F] {ι : Sort*} {U : ι → Set X}
     (hU : ∀ i, IsOpen (U i)) : HasWeakMFDerivOnGroupoid G J I u du (⋃ i, U i) ↔
       ∀ i, HasWeakMFDerivOnGroupoid G J I u du (U i) := by
@@ -276,7 +290,7 @@ theorem HasWeakMFDerivOnGroupoid.union {s₁ s₂ : Set X} (hs₁ : IsOpen s₁)
       ((h₂.1.isOpen_inter_preimage hs₂ ψ.open_source).mem_nhds ⟨hzs, (interior_subset hz).2.2⟩),
       h₂.hasWeakFDerivOn_chart hφ hψ⟩
 
-/-- **Consistency with `mfderiv`** for `C^n` (`1 ≤ n`) maps on open `s`. -/
+/-- *Consistency with {name}`mfderiv`* for $`C^n` ($`1 \le n`) maps on open {lean}`s`. -/
 theorem _root_.ContMDiffOn.hasWeakMFDerivOnGroupoid [CompleteSpace F] {n : ℕ∞ω}
     (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X) (hu : ContMDiffOn J I n u s)
     (hn : 1 ≤ n) (hs : IsOpen s) :
@@ -297,7 +311,8 @@ theorem _root_.ContMDiffOn.hasWeakMFDerivOnGroupoid [CompleteSpace F] {n : ℕ�
     (interior_subset hz).2.2 (((hu.of_le hn _ (interior_subset hz).2.1).contMDiffAt
       (hs.mem_nhds (interior_subset hz).2.1)).mdifferentiableAt one_ne_zero)).symm
 
-/-- Modifying `du` on a chartwise null subset of `s` preserves `HasWeakMFDerivOnGroupoid`. -/
+/-- Modifying {lean}`du` on a chartwise null subset of {lean}`s` preserves
+{name}`HasWeakMFDerivOnGroupoid`. -/
 theorem HasWeakMFDerivOnGroupoid.congr_deriv_of_isNullSet [IsManifold J 1 X]
     (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X)
     (h : HasWeakMFDerivOnGroupoid G J I u du s) (hnull : IsNullSet J {x ∈ s | du x ≠ du' x}) :
@@ -308,7 +323,7 @@ theorem HasWeakMFDerivOnGroupoid.congr_deriv_of_isNullSet [IsManifold J 1 X]
   exact chartTangentHom_congr
     (not_not.1 fun hne ↦ hz (interior_subset hzV).1 ⟨(interior_subset hzV).2.1, hne⟩)
 
-/-- **Almost-everywhere uniqueness of the weak differential** on an open set `s`. -/
+/-- *Almost-everywhere uniqueness of the weak differential* on an open set {lean}`s`. -/
 theorem HasWeakMFDerivOnGroupoid.isNullSet_ne [IsManifold J 1 X] [HasGroupoid X G]
     [IsManifold I ∞ M] (hs : IsOpen s) (h₁ : HasWeakMFDerivOnGroupoid G J I u du s)
     (h₂ : HasWeakMFDerivOnGroupoid G J I u du' s) : IsNullSet J {x ∈ s | du x ≠ du' x} := by
@@ -326,7 +341,8 @@ theorem HasWeakMFDerivOnGroupoid.isNullSet_ne [IsManifold J 1 X] [HasGroupoid X 
   refine hzA.2 ((chartTangentHom_chartAt_eq_iff hxsrc hzV'.2.2).1 ?_)
   rwa [(extChartAt J a).right_inv hzV'.1]
 
-/-- On open `s` where `u` is `C^n` (`1 ≤ n`), any weak differential agrees a.e. with `mfderiv`. -/
+/-- On open {lean}`s` where {lean}`u` is $`C^n` ($`1 \le n`), any weak differential agrees a.e. with
+{name}`mfderiv`. -/
 theorem HasWeakMFDerivOnGroupoid.isNullSet_ne_mfderiv [IsManifold J 1 X] [HasGroupoid X G]
     [IsManifold I ∞ M] {n : ℕ∞ω} (h : HasWeakMFDerivOnGroupoid G J I u du s)
     (hu : ContMDiffOn J I n u s) (hn : 1 ≤ n) (hs : IsOpen s) :
@@ -342,17 +358,17 @@ theorem HasWeakMFDerivOnGroupoid.isNullSet_ne_mfderiv [IsManifold J 1 X] [HasGro
       ⟨h.1, fun φ hφ ψ hψ ↦ h.2 φ (StructureGroupoid.maximalAtlas_mono inf_le_left hφ) ψ hψ⟩)
     (hu.hasWeakMFDerivOnGroupoid (StructureGroupoid.maximalAtlas_mono inf_le_right) hn hs)
 
-/-- On the whole of `X`, for a `C^n` map `u` with `1 ≤ n`, any weak differential agrees with
-`mfderiv` off a chartwise null set. -/
+/-- On the whole of {lean}`X`, for a $`C^n` map {lean}`u` with $`1 \le n`, any weak differential
+agrees with {name}`mfderiv` off a chartwise null set. -/
 theorem HasWeakMFDerivGroupoid.isNullSet_ne_mfderiv [IsManifold J 1 X] [HasGroupoid X G]
     [IsManifold I ∞ M] {n : ℕ∞ω} (h : HasWeakMFDerivGroupoid G J I u du)
     (hu : ContMDiff J I n u) (hn : 1 ≤ n) : IsNullSet J {x | du x ≠ mfderiv J I u x} := by
   simpa using (hasWeakMFDerivOnGroupoid_univ.2 h).isNullSet_ne_mfderiv hu.contMDiffOn hn
     isOpen_univ
 
-/-- **Weak differentials of a `C¹` map are `mfderiv`, up to a null set.** On open `s` where `u` is
-`C^n` (`1 ≤ n`), a field `du` is a weak differential of `u` exactly when it agrees with `mfderiv`
-off a chartwise null subset of `s`. -/
+/-- *Weak differentials of a $`C^1` map are {name}`mfderiv`, up to a null set.* On open {lean}`s`
+where {lean}`u` is $`C^n` ($`1 \le n`), a field {lean}`du` is a weak differential of {lean}`u`
+exactly when it agrees with {name}`mfderiv` off a chartwise null subset of {lean}`s`. -/
 theorem hasWeakMFDerivOnGroupoid_iff_isNullSet_ne_mfderiv [IsManifold J 1 X] [HasGroupoid X G]
     [IsManifold I ∞ M] [CompleteSpace F] {n : ℕ∞ω}
     (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X) (hu : ContMDiffOn J I n u s)
@@ -375,18 +391,20 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
   {u : X → M} {du du' : ∀ x : X, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] TangentSpace I (u x)} {s : Set X}
 
 variable (I) in
-/-- Weak differential of `u : X → M` on `s ⊆ X` for a Riemann surface `X` without boundary. -/
+/-- Weak differential of $`u : X \to M` on $`s \subseteq X` for a Riemann surface {lean}`X` without
+boundary. -/
 abbrev HasWeakMFDerivOn (u : X → M)
     (du : ∀ x : X, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] TangentSpace I (u x)) (s : Set X) : Prop :=
   HasWeakMFDerivOnGroupoid (contDiffGroupoid 1 𝓘(ℂ)) 𝓘(ℝ, ℂ) I u du s
 
 variable (I) in
-/-- Global weak differential of `u : X → M` from a Riemann surface without boundary. -/
+/-- Global weak differential of $`u : X \to M` from a Riemann surface without boundary. -/
 abbrev HasWeakMFDeriv (u : X → M)
     (du : ∀ x : X, TangentSpace 𝓘(ℝ, ℂ) x →L[ℝ] TangentSpace I (u x)) : Prop :=
   HasWeakMFDerivGroupoid (contDiffGroupoid 1 𝓘(ℂ)) 𝓘(ℝ, ℂ) I u du
 
-/-- Unfolding `HasWeakMFDerivOn` on an open set `s` of a Riemann surface without boundary. -/
+/-- Unfolding {name}`HasWeakMFDerivOn` on an open set {lean}`s` of a Riemann surface without
+boundary. -/
 theorem hasWeakMFDerivOn_iff (hs : IsOpen s) : HasWeakMFDerivOn I u du s ↔ ∃ hc : ContinuousOn u s,
     ∀ φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
       HasWeakFDerivOn volume ⟨φ.target ∩ φ.symm ⁻¹' (s ∩ u ⁻¹' ψ.source),
@@ -399,7 +417,7 @@ theorem hasWeakMFDerivOn_iff (hs : IsOpen s) : HasWeakMFDerivOn I u du s ↔ ∃
     simpa only [OpenPartialHomeomorph.extend_modelWithCornersSelf,
       OpenPartialHomeomorph.coe_toPartialEquiv_symm, hO] using h φ hφ ψ hψ
 
-/-- Unfolding `HasWeakMFDeriv` on a Riemann surface without boundary. -/
+/-- Unfolding {name}`HasWeakMFDeriv` on a Riemann surface without boundary. -/
 theorem hasWeakMFDeriv_iff : HasWeakMFDeriv I u du ↔ ∃ hc : Continuous u,
     ∀ φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X, ∀ ψ ∈ IsManifold.maximalAtlas I ∞ M,
       HasWeakFDerivOn volume ⟨φ.target ∩ φ.symm ⁻¹' (u ⁻¹' ψ.source),
@@ -408,14 +426,16 @@ theorem hasWeakMFDeriv_iff : HasWeakMFDeriv I u du ↔ ∃ hc : Continuous u,
   simpa only [← hasWeakMFDerivOnGroupoid_univ, continuousOn_univ, univ_inter] using
     hasWeakMFDerivOn_iff (I := I) (u := u) (du := du) isOpen_univ
 
-/-- Consistency of `HasWeakMFDerivOn` with `mfderiv` for `C^n` (`1 ≤ n`) maps on open `s`. -/
+/-- Consistency of {name}`HasWeakMFDerivOn` with {name}`mfderiv` for $`C^n` ($`1 \le n`) maps on
+open {lean}`s`. -/
 theorem _root_.ContMDiffOn.hasWeakMFDerivOn [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiffOn 𝓘(ℝ, ℂ) I n u s) (hn : 1 ≤ n) (hs : IsOpen s) :
     HasWeakMFDerivOn I u (fun x ↦ mfderiv 𝓘(ℝ, ℂ) I u x) s :=
   hu.hasWeakMFDerivOnGroupoid
     (IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero 1 one_ne_zero) hn hs
 
-/-- Global consistency of `HasWeakMFDeriv` with `mfderiv` for `C^n` (`1 ≤ n`) maps. -/
+/-- Global consistency of {name}`HasWeakMFDeriv` with {name}`mfderiv` for $`C^n` ($`1 \le n`) maps.
+-/
 theorem _root_.ContMDiff.hasWeakMFDeriv [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiff 𝓘(ℝ, ℂ) I n u) (hn : 1 ≤ n) :
     HasWeakMFDeriv I u (fun x ↦ mfderiv 𝓘(ℝ, ℂ) I u x) :=
@@ -428,7 +448,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H'' M']
   [IsManifold 𝓘(ℂ) 1 X] [IsManifold I'' 1 M'] {f : X → M'}
 
-/-- A map holomorphic on an open set `s` has `mfderiv` as a weak differential on `s`. -/
+/-- A map holomorphic on an open set {lean}`s` has {name}`mfderiv` as a weak differential on
+{lean}`s`. -/
 theorem _root_.MDifferentiableOn.hasWeakMFDerivOn (hf : MDifferentiableOn 𝓘(ℂ) I'' f s)
     (hs : IsOpen s) : HasWeakMFDerivOn (I''.restrictScalars ℝ) f
       (fun x ↦ mfderiv 𝓘(ℝ, ℂ) (I''.restrictScalars ℝ) f x) s := by
@@ -436,7 +457,7 @@ theorem _root_.MDifferentiableOn.hasWeakMFDerivOn (hf : MDifferentiableOn 𝓘(�
   rw [modelWithCornersSelf_restrictScalars] at hf'
   exact hf'.hasWeakMFDerivOn le_rfl hs
 
-/-- A holomorphic map from a Riemann surface has `mfderiv` as a global weak differential. -/
+/-- A holomorphic map from a Riemann surface has {name}`mfderiv` as a global weak differential. -/
 theorem _root_.MDifferentiable.hasWeakMFDeriv (hf : MDifferentiable 𝓘(ℂ) I'' f) :
     HasWeakMFDeriv (I''.restrictScalars ℝ) f
       (fun x ↦ mfderiv 𝓘(ℝ, ℂ) (I''.restrictScalars ℝ) f x) :=
@@ -464,7 +485,7 @@ theorem HasWeakMFDerivOn.congr_deriv_of_isNullSet (h : HasWeakMFDerivOn I u du s
   HasWeakMFDerivOnGroupoid.congr_deriv_of_isNullSet
     (IsManifold.maximalAtlas_subset_restrictScalars_of_ne_zero 1 one_ne_zero) h hnull
 
-/-- Consistency uniqueness against `mfderiv` on an open subset of a Riemann surface. -/
+/-- Consistency uniqueness against {name}`mfderiv` on an open subset of a Riemann surface. -/
 theorem HasWeakMFDerivOn.isNullSet_ne_mfderiv [IsManifold I ∞ M] {n : ℕ∞ω}
     (h : HasWeakMFDerivOn I u du s) (hu : ContMDiffOn 𝓘(ℝ, ℂ) I n u s) (hn : 1 ≤ n)
     (hs : IsOpen s) : IsNullSet 𝓘(ℝ, ℂ) {x ∈ s | du x ≠ mfderiv 𝓘(ℝ, ℂ) I u x} :=
@@ -486,25 +507,28 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
   {s : Set X}
 
 variable (I) in
-/-- Weak differential of `u : X → M` on `s ⊆ X` for a Riemann surface `X` with boundary. -/
+/-- Weak differential of $`u : X \to M` on $`s \subseteq X` for a Riemann surface {lean}`X` with
+boundary. -/
 abbrev HasWeakMFDerivOnBordered (u : X → M)
     (du : ∀ x : X, TangentSpace closedUpperHalfPlaneModel x →L[ℝ] TangentSpace I (u x))
     (s : Set X) : Prop :=
   HasWeakMFDerivOnGroupoid borderedHolomorphicGroupoid closedUpperHalfPlaneModel I u du s
 
 variable (I) in
-/-- Global weak differential of `u : X → M` on a Riemann surface with boundary. -/
+/-- Global weak differential of $`u : X \to M` on a Riemann surface with boundary. -/
 abbrev HasWeakMFDerivBordered (u : X → M)
     (du : ∀ x : X, TangentSpace closedUpperHalfPlaneModel x →L[ℝ] TangentSpace I (u x)) : Prop :=
   HasWeakMFDerivGroupoid borderedHolomorphicGroupoid closedUpperHalfPlaneModel I u du
 
-/-- Consistency of `HasWeakMFDerivOnBordered` with `mfderiv` for `C^n` (`1 ≤ n`) maps on `s`. -/
+/-- Consistency of {name}`HasWeakMFDerivOnBordered` with {name}`mfderiv` for $`C^n` ($`1 \le n`)
+maps on {lean}`s`. -/
 theorem _root_.ContMDiffOn.hasWeakMFDerivOnBordered [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiffOn closedUpperHalfPlaneModel I n u s) (hn : 1 ≤ n) (hs : IsOpen s) :
     HasWeakMFDerivOnBordered I u (fun x ↦ mfderiv closedUpperHalfPlaneModel I u x) s :=
   hu.hasWeakMFDerivOnGroupoid (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp)) hn hs
 
-/-- Global consistency of `HasWeakMFDerivBordered` with `mfderiv` for `C^n` (`1 ≤ n`) maps. -/
+/-- Global consistency of {name}`HasWeakMFDerivBordered` with {name}`mfderiv` for $`C^n`
+($`1 \le n`) maps. -/
 theorem _root_.ContMDiff.hasWeakMFDerivBordered [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiff closedUpperHalfPlaneModel I n u) (hn : 1 ≤ n) :
     HasWeakMFDerivBordered I u (fun x ↦ mfderiv closedUpperHalfPlaneModel I u x) :=
@@ -518,9 +542,10 @@ theorem HasWeakMFDerivOnBordered.congr_deriv_of_isNullSet
   HasWeakMFDerivOnGroupoid.congr_deriv_of_isNullSet
     (borderedHolomorphicGroupoid_maximalAtlas_subset (by simp)) h hnull
 
-/-- **Weak differentials of a `C¹` map are `mfderiv`, up to a null set.** On an open subset `s`
-of a Riemann surface with boundary where `u` is `C^n`, `1 ≤ n`, a field `du` is a weak
-differential of `u` exactly when it agrees with `mfderiv` off a chartwise null subset of `s`. -/
+/-- *Weak differentials of a $`C^1` map are {name}`mfderiv`, up to a null set.* On an open subset
+{lean}`s` of a Riemann surface with boundary where {lean}`u` is $`C^n`, $`1 \le n`, a field
+{lean}`du` is a weak differential of {lean}`u` exactly when it agrees with {name}`mfderiv` off a
+chartwise null subset of {lean}`s`. -/
 theorem hasWeakMFDerivOnBordered_iff_isNullSet_ne_mfderiv
     [HasGroupoid X borderedHolomorphicGroupoid] [IsManifold I ∞ M] [CompleteSpace F] {n : ℕ∞ω}
     (hu : ContMDiffOn closedUpperHalfPlaneModel I n u s) (hn : 1 ≤ n) (hs : IsOpen s) :
@@ -536,7 +561,8 @@ end BorderedSurface
 
 section Checks
 
-/-- Reading `du` in the holomorphic chart `z ↦ 2 z` of `ℂ` scales `chartTangentHom` by `2⁻¹`. -/
+/-- Reading {lean}`du` in the holomorphic chart $`z \mapsto 2 z` of $`\mathbb{C}` scales
+{name}`chartTangentHom` by $`2^{-1}`. -/
 theorem chartTangentHom_mulLeft_two {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] (ψ : OpenPartialHomeomorph M H) (u : ℂ → M)
@@ -546,7 +572,7 @@ theorem chartTangentHom_mulLeft_two {F : Type*} [NormedAddCommGroup F] [NormedSp
       (2⁻¹ : ℝ) • chartTangentHom 𝓘(ℝ, ℂ) I (OpenPartialHomeomorph.refl ℂ) ψ u du (2⁻¹ * w) := by
   simpa using chartTangentHom_mulLeft₀ (𝕜 := ℝ) (D := ℂ) ψ u du (c := 2) (by norm_num) w
 
-/-- Complex conjugation `conj : ℂ → ℂ` has weak differential `Complex.conjCLE`. -/
+/-- Complex conjugation {lean}`(conj : ℂ → ℂ)` has weak differential {name}`Complex.conjCLE`. -/
 theorem hasWeakMFDeriv_conj : HasWeakMFDeriv 𝓘(ℝ, ℂ) (conj : ℂ → ℂ) fun z ↦
     (NormedSpace.fromTangentSpace (𝕜 := ℝ) (conj z)).symm.toContinuousLinearMap ∘L
       Complex.conjCLE.toContinuousLinearMap ∘L
@@ -562,7 +588,8 @@ private theorem not_hasWeakMFDerivOn_zero_of_ne {u : ℂ → ℂ}
   hne.ne_empty (hs.interior_eq ▸
     ((h0.isNullSet_ne hs hu).mono fun z hzs ↦ ⟨hzs, (hdu z).symm⟩).interior_eq_empty)
 
-/-- On any nonempty open subset `s ⊆ ℂ`, `0` is not a weak differential of `id : ℂ → ℂ`. -/
+/-- On any nonempty open subset $`s \subseteq \mathbb{C}`, $`0` is not a weak differential of
+$`id : \mathbb{C} \to \mathbb{C}`. -/
 theorem not_hasWeakMFDerivOn_id_zero {s : Set ℂ} (hs : IsOpen s) (hne : s.Nonempty) :
     ¬ HasWeakMFDerivOn 𝓘(ℝ, ℂ) (id : ℂ → ℂ) (fun _ ↦ 0) s :=
   not_hasWeakMFDerivOn_zero_of_ne hs hne (contMDiffOn_id.hasWeakMFDerivOn (n := 1) le_rfl hs)
@@ -570,7 +597,8 @@ theorem not_hasWeakMFDerivOn_id_zero {s : Set ℂ} (hs : IsOpen s) (hne : s.None
       simpa [mfderiv_id] using congrArg (NormedSpace.fromTangentSpace (𝕜 := ℝ) z)
         (DFunLike.congr_fun h ((NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm 1))
 
-/-- On any nonempty open subset `s ⊆ ℂ`, `0` is not a weak differential of `conj : ℂ → ℂ`. -/
+/-- On any nonempty open subset $`s \subseteq \mathbb{C}`, $`0` is not a weak differential of
+{lean}`(conj : ℂ → ℂ)`. -/
 theorem not_hasWeakMFDerivOn_conj_zero {s : Set ℂ} (hs : IsOpen s) (hne : s.Nonempty) :
     ¬ HasWeakMFDerivOn 𝓘(ℝ, ℂ) (conj : ℂ → ℂ) (fun _ ↦ 0) s :=
   not_hasWeakMFDerivOn_zero_of_ne hs hne hasWeakMFDeriv_conj.hasWeakMFDerivOnGroupoid

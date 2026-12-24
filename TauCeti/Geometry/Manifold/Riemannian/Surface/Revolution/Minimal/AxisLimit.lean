@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.Revolution.Minimal.Profile
 
+set_option doc.verso true
+
 /-!
 # Rotational minimal profiles approaching the axis
 

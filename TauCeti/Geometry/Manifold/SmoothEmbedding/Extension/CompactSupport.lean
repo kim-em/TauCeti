@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Extension.Basic
 public import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported extensions from an embedded submanifold
 
-Let `i : S → M` be a smooth embedding of a boundaryless manifold. Every compactly supported
-vector-valued function of class `C^k` on `S` is the restriction along `i` of a compactly supported
-function of class `C^k` on `M`
-(`Manifold.IsSmoothEmbedding.exists_contMDiff_extension_hasCompactSupport`). The image need not be
-closed, and no finite-dimensionality assumption on the source is needed.
+Let $`i : S \to M` be a smooth embedding of a boundaryless manifold. Every compactly supported
+vector-valued function of class $`C^k` on $`S` is the restriction along $`i` of a compactly
+supported function of class $`C^k` on $`M`
+({forward}`Manifold.IsSmoothEmbedding.exists_contMDiff_extension_hasCompactSupport`). The image need
+not be closed, and no finite-dimensionality assumption on the source is needed.
 
 Use this result to represent compactly supported test functions on a submanifold as ambient
 test functions, with equality along the entire submanifold. The ambient manifold is assumed
-finite-dimensional, Hausdorff and of class `C^k`; σ-compactness is not required. The data may take
+finite-dimensional, Hausdorff and of class $`C^k`; σ-compactness is not required. The data may take
 values in any normed real vector space.
 
 ## Main statements
 
-* `Manifold.IsSmoothEmbedding.exists_contMDiff_extension_hasCompactSupport`: compactly supported
-  data on an embedded submanifold extend to compactly supported data.
+* {forward}`Manifold.IsSmoothEmbedding.exists_contMDiff_extension_hasCompactSupport`: compactly
+  supported data on an embedded submanifold extend to compactly supported data.
 -/
 
 public section
@@ -43,9 +46,9 @@ variable {E E' H H' S M V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k
   [TopologicalSpace S] [ChartedSpace H S] [TopologicalSpace M] [ChartedSpace H' M]
   [I.Boundaryless] [IsManifold J k M] [T2Space M]
 
-/-- **Compactly supported extension from an embedded submanifold.** A compactly supported
-vector-valued function of class `C^k` on an embedded boundaryless submanifold,
-closed or not, is the restriction of a compactly supported function of class `C^k` on the ambient
+/-- *Compactly supported extension from an embedded submanifold.* A compactly supported
+vector-valued function of class $`C^k` on an embedded boundaryless submanifold,
+closed or not, is the restriction of a compactly supported function of class $`C^k` on the ambient
 manifold. -/
 theorem exists_contMDiff_extension_hasCompactSupport
     {i : S → M} (hi : IsSmoothEmbedding I J k i) {f : S → V} (hf : ContMDiff I 𝓘(ℝ, V) k f)

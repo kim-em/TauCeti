@@ -8,23 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal spaces of smooth embeddings
 
-At a point of a smoothly embedded submanifold, the normal space is the ambient tangent space
-modulo the image of the differential of the embedding. This quotient is intrinsic: it needs no
-metric or choice of complementary subspace. It is the normal space
-`Manifold.IsImmersion.NormalSpace` of the underlying immersion `f.isImmersion`, where its
-algebraic and topological structure, its quotient map and its dimension are developed. This file
-adds the results that are stated for bundled embeddings.
+At a point of a smoothly embedded submanifold, the normal space is the ambient tangent space modulo
+the image of the differential of the embedding. This quotient is intrinsic: it needs no metric or
+choice of complementary subspace. It is the normal space {name}`Manifold.IsImmersion.NormalSpace` of
+the underlying immersion
+{name (scope := "TauCeti.Geometry.Manifold.SmoothEmbedding.Basic")}`Manifold.SmoothEmbedding.isImmersion`
+of $`f`, where its algebraic and topological structure, its quotient map and its dimension are
+developed. This file adds the results that are stated for bundled embeddings.
 
 The inclusion of an open subset is the extreme case: it is tangent to every ambient direction
-(`TauCeti.SmoothEmbedding.tangentRange_ofOpens`), so its normal spaces are zero
-(`TauCeti.SmoothEmbedding.subsingleton_normalSpace_ofOpens`).
+({forward}`TauCeti.SmoothEmbedding.tangentRange_ofOpens`), so its normal spaces are zero
+({forward}`TauCeti.SmoothEmbedding.subsingleton_normalSpace_ofOpens`).
 
 For the tubular-neighbourhood application of normal bundles, see M. Hirsch,
-*Differential Topology*, Theorem 6.3.
+_Differential Topology_, Theorem 6.3.
 -/
 
 public section

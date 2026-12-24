@@ -16,105 +16,116 @@ public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Noncritical
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Square
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linear-in-`t` gap of the Witten Laplacian in isometric Morse charts
+# The linear-in-$`t` gap of the Witten Laplacian in isometric Morse charts
 
-Let `f` be a smooth function on an oriented Riemannian manifold `M` of dimension `n`, and
-`Δ_t = Δ + t K_f + t² |df|²` its Witten Laplacian (`TauCeti.wittenLaplacian`). Witten's analytic
-proof of the Morse inequalities rests on a lower bound for the quadratic form of `Δ_t` which is
-linear in `t`. When the metric is Euclidean near each critical point of `f` and `f` is a
-nondegenerate quadratic form in an isometric chart there, then
+Let $`f` be a smooth function on an oriented Riemannian manifold $`M` of dimension $`n`, and
+$`\Delta_t = \Delta + t K_f + t^2 |df|^2` its Witten Laplacian ({name}`TauCeti.wittenLaplacian`).
+Witten's analytic proof of the Morse inequalities rests on a lower bound for the quadratic form of
+$`\Delta_t` which is linear in $`t`. When the metric is Euclidean near each critical point of $`f`
+and $`f` is a nondegenerate quadratic form in an isometric chart there, then
 
-`(2 t c - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`
+$`(2 t c - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`
 
-for all large `t` and all compactly supported smooth `k`-forms `α` whose pieces `Jₚ α` in the
-charts of Morse index `k` are orthogonal to the ground states of the quadratic models there, where
-`c` bounds the moduli of the Hessian eigenvalues from below and `C` does not depend on `t`. In a
-degree `k` which is not the Morse index of any chart this holds for all compactly supported
-`α`. This file proves these bounds for a partition by squares adapted to such charts, given as a
-hypothesis, and on a closed manifold constructs that partition, so that the bound in a degree which
-is not a Morse index holds whenever the critical points lie in such charts.
+for all large $`t` and all compactly supported smooth $`k`-forms $`\alpha` whose pieces
+$`J_p \alpha` in the charts of Morse index $`k` are orthogonal to the ground states of the quadratic
+models there, where $`c` bounds the moduli of the Hessian eigenvalues from below and $`C` does not
+depend on $`t`. In a degree $`k` which is not the Morse index of any chart this holds for all
+compactly supported $`\alpha`. This file proves these bounds for a partition by squares adapted to
+such charts, given as a hypothesis, and on a closed manifold constructs that partition, so that the
+bound in a degree which is not a Morse index holds whenever the critical points lie in such charts.
 
-An *isometric Morse chart* is an orientation-preserving local Riemannian isometry `φ : U → M`
-which is an open embedding, from an open subset `U` of a Euclidean space `V` with its standard
-metric, in which `f ∘ φ` is the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - p⟩² / 2` for an orthonormal
-basis `(eᵢ)` of `V`.
+An _isometric Morse chart_ is an orientation-preserving local Riemannian isometry
+$`\varphi : U \to M` which is an open embedding, from an open subset $`U` of a Euclidean space $`V`
+with its standard metric, in which $`f \circ \varphi` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, y - p \rangle^2 / 2` for an orthonormal basis $`(e_i)` of $`V`.
 
-* A form `α` on `M` with compact support in the image of such a chart obeys the harmonic-oscillator
-  bound `2 t c ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol` for `t ≥ 0` and `c ≤ |aᵢ|`, if the pullback of
-  `α` to `U` is orthogonal, in the coordinates of `(eᵢ)`, to the Gaussian ground state
-  `Ψ_{0,s₀}` of the model (`TauCeti.diagonalQuadraticWittenEigenform`) in the degree of its Morse
-  index `#{i | aᵢ < 0}`, that is, if their pairing `TauCeti.groundStatePairing` vanishes
-  (`two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal` in the
-  `TauCeti.IsLocalRiemannianIsometry` namespace). This orthogonality is automatic when `k` is not
-  the Morse index (`two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian` in the
-  same namespace).
-  The pullback of `α` to `U` extends by zero to `V`
-  (`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq_mpullback`), the quadratic form
-  of `Δ_t` and the squared `L²` norm are transported along `φ` and along the inclusion of `U` in
-  `V` (`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback` and
-  `TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_mpullback`; both
-  transports are combined in
-  `IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq`
-  in the `TauCeti` namespace), the pairing with the ground state is transported from `U` to `V`
-  (`OrthonormalBasis.integral_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal`), and on
-  `V` the harmonic-oscillator gap above the ground state (the variant `..._of_orthogonal` of
-  `OrthonormalBasis.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model`)
+* A form $`\alpha` on $`M` with compact support in the image of such a chart obeys the
+  harmonic-oscillator bound
+  $`2 t c \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`
+  for $`t \ge 0` and $`c \le |a_i|`, if the pullback of $`\alpha` to $`U` is orthogonal, in the
+  coordinates of $`(e_i)`, to the Gaussian ground state $`\Psi_{0,s_0}` of the model
+  ({name}`TauCeti.diagonalQuadraticWittenEigenform`) in the degree of its Morse index
+  $`\#\{i \mid a_i < 0\}`, that is, if their pairing {forward}`TauCeti.groundStatePairing` vanishes
+  ({forward (full := TauCeti.IsLocalRiemannianIsometry.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal)}`two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal`
+  in the {name}`TauCeti.IsLocalRiemannianIsometry` namespace). This orthogonality is automatic when
+  $`k` is not the Morse index
+  ({forward (full := TauCeti.IsLocalRiemannianIsometry.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian)}`two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`
+  in the same namespace). The pullback of $`\alpha` to $`U` extends by zero to $`V`
+  ({name}`TauCeti.compactlySupportedForms.exists_mpullback_subtypeVal_eq_mpullback`), the quadratic
+  form of $`\Delta_t` and the squared $`L^2` norm are transported along $`\varphi` and along the
+  inclusion of $`U` in $`V`
+  ({name}`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback` and
+  {name}`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_mpullback`; both transports are
+  combined in
+  {name (full := TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq)}`IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq`
+  in the TauCeti namespace), the pairing with the ground state is transported from $`U` to $`V`
+  ({name}`OrthonormalBasis.integral_comap_sum_mul_alternatingFormCoeffs_mpullback_subtypeVal`), and
+  on $`V` the harmonic-oscillator gap above the ground state (the variant {name}`OrthonormalBasis`
+  of
+  {name}`OrthonormalBasis.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model`)
   applies.
-* Given a partition by squares `∑ₚ Jₚ² + ∑_q K_q² = 1` with bounded potential
-  `∑ₚ |grad Jₚ|² + ∑_q |grad K_q|² ≤ C`, where each `Jₚ` is supported in the image of an
-  isometric Morse chart and each `K_q` is compactly supported away from the critical points of `f`,
-  the gap above holds for all large `t` and every compactly supported `α` whose pieces `Jₚ α` in
-  the charts of Morse index `k` are orthogonal to the ground states
-  (`eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal`
-  in the `TauCeti` namespace), and so for every compactly supported `α` when no chart has Morse
-  index `k`
-  (`TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`). The
-  chart pieces are estimated by the previous bound, the pieces `K_q` by the potential `t² |df|²`
-  (`TauCeti.exists_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`), which beats
-  `2 t c` for large `t`, and the IMS localization formula reassembles them
-  (`TauCeti.sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_funSMulₗ`).
+* Given a partition by squares $`\sum_p J_p^2 + \sum_q K_q^2 = 1` with bounded potential
+  $`\sum_p |\operatorname{grad} J_p|^2 + \sum_q |\operatorname{grad} K_q|^2 \le C`, where each
+  $`J_p` is supported in the image of an isometric Morse chart and each $`K_q` is compactly
+  supported away from the critical points of $`f`, the gap above holds for all large $`t` and every
+  compactly supported $`\alpha` whose pieces $`J_p \alpha` in the charts of Morse index $`k` are
+  orthogonal to the ground states
+  ({forward (full := TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal)}`eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal`
+  in the TauCeti namespace), and so for every compactly supported $`\alpha` when no chart has Morse
+  index $`k`
+  ({forward}`TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`).
+  The chart pieces are estimated by the previous bound, the pieces $`K_q` by the potential
+  $`t^2 |df|^2`
+  ({name}`TauCeti.exists_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`), which beats
+  $`2 t c` for large $`t`, and the IMS localization formula reassembles them
+  ({name}`TauCeti.sub_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_funSMulₗ`).
 * On a closed manifold whose critical points lie in the images of finitely many isometric Morse
   charts, a smooth partition of unity subordinate to the chart images and to the open set where
-  `grad f ≠ 0` gives such a partition by squares, through its normalized square roots
-  (`SmoothPartitionOfUnity.sqrtNormalized`), and the potential is bounded by compactness
-  (`TauCeti.exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero`). In a
-  degree which is not the Morse index of any chart, the gap then holds with no partition supplied
-  (`TauCeti.exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`).
-  When `c > 0` it forces `Δ_t` to have no nonzero harmonic `k`-forms for large `t`
-  (`TauCeti.eventually_ker_wittenLaplacian_eq_bot`).
+  $`\operatorname{grad}(f) \ne 0` gives such a partition by squares, through its normalized square
+  roots ({name}`SmoothPartitionOfUnity.sqrtNormalized`), and the potential is bounded by compactness
+  ({forward}`TauCeti.exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero`). In a degree which is
+  not the Morse index of any chart, the gap then holds with no partition supplied
+  ({forward}`TauCeti.exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`).
+  When $`c > 0` it forces $`\Delta_t` to have no nonzero harmonic $`k`-forms for large $`t`
+  ({forward}`TauCeti.eventually_ker_wittenLaplacian_eq_bot`).
 
 ## Main definitions and results
 
-* `TauCeti.groundStatePairing`: the `L²` pairing on the domain of a chart of the pullback of a form
-  with the ground state of the quadratic model (`TauCeti.groundStatePairing_eq_integral`),
-  additive (`TauCeti.groundStatePairing_add`) and homogeneous (`TauCeti.groundStatePairing_smul`)
-  in the form, and zero outside the degree of the Morse index
-  (`TauCeti.groundStatePairing_eq_zero_of_card_ne`).
-* `two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal` (in the
-  `TauCeti.IsLocalRiemannianIsometry` namespace): the harmonic-oscillator gap above the ground
-  state for forms supported in an isometric Morse chart, and its special case
-  `two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian` in a degree which is not
-  the Morse index.
-* `eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal` (in
-  the `TauCeti` namespace): the linear-in-`t` gap of the Witten Laplacian above the ground states
+* {forward}`TauCeti.groundStatePairing`: the $`L^2` pairing on the domain of a chart of the pullback
+  of a form with the ground state of the quadratic model
+  ({forward}`TauCeti.groundStatePairing_eq_integral`), additive
+  ({forward}`TauCeti.groundStatePairing_add`) and homogeneous
+  ({forward}`TauCeti.groundStatePairing_smul`) in the form, and zero outside the degree of the Morse
+  index ({forward}`TauCeti.groundStatePairing_eq_zero_of_card_ne`).
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal)}`two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal`
+  (in the {name}`TauCeti.IsLocalRiemannianIsometry` namespace): the harmonic-oscillator gap above
+  the ground state for forms supported in an isometric Morse chart, and its special case
+  {forward (full := TauCeti.IsLocalRiemannianIsometry.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian)}`two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`
+  in a degree which is not the Morse index.
+* {forward (full := TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal)}`eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal`
+  (in the TauCeti namespace): the linear-in-$`t` gap of the Witten Laplacian above the ground states
   of the charts.
-* `TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`: the
-  linear-in-`t` gap of the Witten Laplacian in a degree which is not the Morse index of any chart.
-* `TauCeti.exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero`: on a closed manifold, a
-  partition by squares with bounded potential, adapted to open sets covering the critical points.
-* `TauCeti.exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`:
+* {forward}`TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`:
+  the linear-in-$`t` gap of the Witten Laplacian in a degree which is not the Morse index of any
+  chart.
+* {forward}`TauCeti.exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero`: on a closed manifold,
+  a partition by squares with bounded potential, adapted to open sets covering the critical points.
+* {forward}`TauCeti.exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`:
   the same gap on a closed manifold, without a supplied partition by squares.
-* `TauCeti.eventually_ker_wittenLaplacian_eq_bot`: on a closed manifold, the Witten Laplacian has
-  no nonzero harmonic forms for large `t` in a degree which is not a Morse index.
+* {forward}`TauCeti.eventually_ker_wittenLaplacian_eq_bot`: on a closed manifold, the Witten
+  Laplacian has no nonzero harmonic forms for large $`t` in a degree which is not a Morse index.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV : étude du complexe
-  de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+  de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities).
 -/
 
@@ -139,12 +150,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- **The pairing with the ground state of a chart.** For a smooth map `φ : U → M` from an open
-subset `U` of a Euclidean space `V`, an orthonormal basis `(eᵢ)` of `V`, and the quadratic model
-`∑ᵢ aᵢ ⟨eᵢ, y - p⟩² / 2`, the `L²` pairing on `U`, in the coordinates of `(eᵢ)`, of the pullback
-along `φ` of a smooth `k`-form `α` on `M` with the Gaussian ground state `Ψ_{0,s₀}` of the model at
-`t` (`TauCeti.diagonalQuadraticWittenEigenform`), centred at `p`, in the degree
-`s₀ = {i | aᵢ < 0}` of its Morse index. -/
+/-- *The pairing with the ground state of a chart.* For a smooth map $`\varphi : U \to M` from an
+open subset {lean}`U` of a Euclidean space {lean}`V`, an orthonormal basis $`(e_i)` of {lean}`V`,
+and the quadratic model $`\sum_i a_i \langle e_i, y - p \rangle^2 / 2`, the $`L^2` pairing on
+{lean}`U`, in the coordinates of $`(e_i)`, of the pullback along {lean}`φ` of a smooth
+{lean}`k`-form {lean}`α` on {lean}`M` with the Gaussian ground state $`\Psi_{0,s_0}` of the model at
+{lean}`t` ({name}`TauCeti.diagonalQuadraticWittenEigenform`), centred at {lean}`p`, in the degree
+{forward_lean}`s₀ = {i | aᵢ < 0}` of its Morse index. -/
 def groundStatePairing [MeasurableSpace V] [BorelSpace V] {U : Opens V} (φ : U → M)
     (hφ : ContMDiff 𝓘(ℝ, V) I ∞ φ) (b : OrthonormalBasis ι ℝ V) (a : ι → ℝ) (t : ℝ) (p : V)
     (α : SmoothForm I M ℝ k) : ℝ :=
@@ -154,8 +166,8 @@ def groundStatePairing [MeasurableSpace V] [BorelSpace V] {U : Opens V} (φ : U 
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The pairing with the ground state of a chart is the `L²` pairing on `U`, in the coordinates
-of `(eᵢ)`, of the pullback of the form with the ground state. -/
+/-- The pairing with the ground state of a chart is the $`L^2` pairing on {lean}`U`, in the
+coordinates of $`(e_i)`, of the pullback of the form with the ground state. -/
 theorem groundStatePairing_eq_integral [MeasurableSpace V] [BorelSpace V] {U : Opens V}
     (φ : U → M) (hφ : ContMDiff 𝓘(ℝ, V) I ∞ φ) (b : OrthonormalBasis ι ℝ V) (a : ι → ℝ) (t : ℝ)
     (p : V) (α : SmoothForm I M ℝ k) :
@@ -168,8 +180,8 @@ theorem groundStatePairing_eq_integral [MeasurableSpace V] [BorelSpace V] {U : O
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- The pairing with the ground state of a chart vanishes in a degree `k` other than the Morse
-index `#{i | aᵢ < 0}` of the model, in which the ground state lives. -/
+/-- The pairing with the ground state of a chart vanishes in a degree {lean}`k` other than the Morse
+index $`\#\{i \mid a_i < 0\}` of the model, in which the ground state lives. -/
 theorem groundStatePairing_eq_zero_of_card_ne [MeasurableSpace V] [BorelSpace V] {U : Opens V}
     (φ : U → M) (hφ : ContMDiff 𝓘(ℝ, V) I ∞ φ) (b : OrthonormalBasis ι ℝ V) {a : ι → ℝ} (t : ℝ)
     (p : V) (hk : (Finset.univ.filter fun i ↦ a i < 0).card ≠ k) (α : SmoothForm I M ℝ k) :
@@ -198,8 +210,9 @@ theorem groundStatePairing_smul [MeasurableSpace V] [BorelSpace V] {U : Opens V}
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
-/-- For a smooth open embedding `φ : U → M` and a compactly supported smooth form `α` supported in
-the image of `φ`, the integrand of the pairing with the ground state of the chart is integrable. -/
+/-- For a smooth open embedding $`\varphi : U \to M` and a compactly supported smooth form {lean}`α`
+supported in the image of {lean}`φ`, the integrand of the pairing with the ground state of the chart
+is integrable. -/
 private theorem integrable_groundStatePairing_integrand [MeasurableSpace V] [BorelSpace V]
     {U : Opens V} {φ : U → M} (hφ : ContMDiff 𝓘(ℝ, V) I ∞ φ)
     (hφ' : Topology.IsOpenEmbedding φ) (b : OrthonormalBasis ι ℝ V) {a : ι → ℝ} {t : ℝ} {p : V}
@@ -220,7 +233,7 @@ private theorem integrable_groundStatePairing_integrand [MeasurableSpace V] [Bor
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] in
 /-- The pairing with the ground state of a chart is additive on the compactly supported smooth
-forms supported in the image of a smooth open embedding `φ`. -/
+forms supported in the image of a smooth open embedding {lean}`φ`. -/
 theorem groundStatePairing_add [MeasurableSpace V] [BorelSpace V] {U : Opens V} {φ : U → M}
     (hφ : ContMDiff 𝓘(ℝ, V) I ∞ φ) (hφ' : Topology.IsOpenEmbedding φ)
     (b : OrthonormalBasis ι ℝ V) (a : ι → ℝ) (t : ℝ) (p : V) {α β : SmoothForm I M ℝ k}
@@ -242,15 +255,18 @@ theorem groundStatePairing_add [MeasurableSpace V] [BorelSpace V] {U : Opens V} 
 
 namespace IsLocalRiemannianIsometry
 
-/-- **The harmonic-oscillator gap above the ground state in an isometric Morse chart.** Let
-`φ : U → M` be an orientation-preserving local Riemannian isometry which is an open embedding, from
-an open subset `U` of a Euclidean space `V` (with its standard metric and the constant orientation
-`oV`), in which `f ∘ φ` is the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - p⟩² / 2` in an orthonormal
-basis `(eᵢ)` of `V`, with `c ≤ |aᵢ|` for every `i`. Let `α` be a smooth `k`-form on `M` with
-compact support in the image of `φ`, whose pullback to `U` is orthogonal, in the coordinates of
-`(eᵢ)`, to the Gaussian ground state `Ψ_{0,s₀}` of the model, centred at `p`, in the degree
-`s₀ = {i | aᵢ < 0}` of its Morse index (`TauCeti.groundStatePairing`). Then for `t ≥ 0`,
-`2 t c ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`. -/
+/-- *The harmonic-oscillator gap above the ground state in an isometric Morse chart.* Let
+$`\varphi : U \to M` be an orientation-preserving local Riemannian isometry which is an open
+embedding, from an open subset {lean}`U` of a Euclidean space {lean}`V` (with its standard metric
+and the constant orientation {lean}`oV`), in which $`f \circ \varphi` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, y - p \rangle^2 / 2` in an orthonormal basis $`(e_i)` of {lean}`V`,
+with $`c \le |a_i|` for every $`i`. Let {lean}`α` be a smooth {lean}`k`-form on {lean}`M` with
+compact support in the image of {lean}`φ`, whose pullback to {lean}`U` is orthogonal, in the
+coordinates of $`(e_i)`, to the Gaussian ground state $`\Psi_{0,s_0}` of the model, centred at
+{lean}`p`, in the degree {forward_lean}`s₀ = {i | aᵢ < 0}` of its Morse index
+({name}`TauCeti.groundStatePairing`). Then for $`t \ge 0`,
+$`2 t c \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`.
+-/
 theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal
     [MeasurableSpace V] [BorelSpace V]
     {U : Opens V} {φ : U → M} (hφ : IsLocalRiemannianIsometry 𝓘(ℝ, V) I φ)
@@ -289,13 +305,16 @@ theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_
   exact b.two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_model_of_orthogonal
     oV (f := g) (p := p) (f₀ := f₀) ht hc hkl hβ (fun _ _ ↦ EventuallyEq.rfl) horth
 
-/-- **The harmonic-oscillator gap in an isometric Morse chart.** Let `φ : U → M` be an
+/-- *The harmonic-oscillator gap in an isometric Morse chart.* Let $`\varphi : U \to M` be an
 orientation-preserving local Riemannian isometry which is an open embedding, from an open subset
-`U` of a Euclidean space `V` (with its standard metric and the constant orientation `oV`), in
-which `f ∘ φ` is the quadratic model `f₀ + ∑ᵢ aᵢ ⟨eᵢ, y - p⟩² / 2` in an orthonormal basis `(eᵢ)`
-of `V`, with `c ≤ |aᵢ|` for every `i`. If the degree `k` is not the Morse index `#{i | aᵢ < 0}` of
-the model and `t ≥ 0`, then every smooth `k`-form `α` on `M` with compact support in the image of
-`φ` satisfies `2 t c ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`. -/
+{lean}`U` of a Euclidean space {lean}`V` (with its standard metric and the constant orientation
+{lean}`oV`), in which $`f \circ \varphi` is the quadratic model
+$`f_0 + \sum_i a_i \langle e_i, y - p \rangle^2 / 2` in an orthonormal basis $`(e_i)` of {lean}`V`,
+with $`c \le |a_i|` for every $`i`. If the degree {lean}`k` is not the Morse index
+$`\#\{i \mid a_i < 0\}` of the model and $`t \ge 0`, then every smooth {lean}`k`-form {lean}`α` on
+{lean}`M` with compact support in the image of {lean}`φ` satisfies
+$`2 t c \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`.
+-/
 theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian
     {U : Opens V} {φ : U → M} (hφ : IsLocalRiemannianIsometry 𝓘(ℝ, V) I φ)
     (hφ' : Topology.IsOpenEmbedding φ) (o : Manifold.Orientation I M (Fin n))
@@ -320,25 +339,26 @@ theorem two_mul_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian
 
 end IsLocalRiemannianIsometry
 
-/-- **The linear-in-`t` gap of the Witten Laplacian above the ground states.** Let `f` be a smooth
-function on an oriented, Hausdorff, σ-compact, boundaryless Riemannian manifold `M` of positive
-dimension `n`, and let `Jₚ`, `K_q` be smooth functions indexed by finite types, forming a partition
-by squares, `∑ₚ Jₚ² + ∑_q K_q² = 1`, with potential `∑ₚ |grad Jₚ|² + ∑_q |grad K_q|² ≤ C`. Suppose
-that
+/-- *The linear-in-$`t` gap of the Witten Laplacian above the ground states.* Let {lean}`f` be a
+smooth function on an oriented, Hausdorff, σ-compact, boundaryless Riemannian manifold {lean}`M` of
+positive dimension {lean}`n`, and let $`J_p`, $`K_q` be smooth functions indexed by finite types,
+forming a partition by squares, $`\sum_p J_p^2 + \sum_q K_q^2 = 1`, with potential
+$`\sum_p |\operatorname{grad} J_p|^2 + \sum_q |\operatorname{grad} K_q|^2 \le C`. Suppose that
 
-* each `Jₚ` is supported in the image of an isometric Morse chart `φₚ : Uₚ → M`: an
-  orientation-preserving local Riemannian isometry and open embedding from an open subset `Uₚ` of a
-  Euclidean space `V`, in which `f ∘ φₚ` is the quadratic model
-  `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - xₚ⟩² / 2`, with `c ≤ |aₚᵢ|`;
-* each `K_q` is compactly supported away from the critical points of `f`.
+* each $`J_p` is supported in the image of an isometric Morse chart $`\varphi_p : U_p \to M`: an
+  orientation-preserving local Riemannian isometry and open embedding from an open subset $`U_p` of
+  a Euclidean space {lean}`V`, in which $`f \circ \varphi_p` is the quadratic model
+  $`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - x_p \rangle^2 / 2`, with $`c \le |a_{pi}|`;
+* each $`K_q` is compactly supported away from the critical points of {lean}`f`.
 
-Then for all large `t`, every compactly supported smooth `k`-form `α` satisfies
+Then for all large $`t`, every compactly supported smooth {lean}`k`-form $`\alpha` satisfies
 
-`(2 t c - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`
+$`(2 t c - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`
 
-provided that, for each chart of Morse index `#{i | aₚᵢ < 0} = k`, the pullback of the piece
-`Jₚ α` to `Uₚ` is orthogonal, in the coordinates of `(eₚᵢ)`, to the Gaussian ground state
-`Ψ_{0,s₀}` of the model, centred at `xₚ` (`TauCeti.groundStatePairing`). -/
+provided that, for each chart of Morse index $`\#\{i \mid a_{pi} < 0\} = k`, the pullback of the
+piece $`J_p \alpha` to $`U_p` is orthogonal, in the coordinates of $`(e_{pi})`, to the Gaussian
+ground state $`\Psi_{0,s_0}` of the model, centred at $`x_p` ({name}`TauCeti.groundStatePairing`).
+-/
 theorem eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal
     [MeasurableSpace V] [BorelSpace V] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
     [NeZero n]
@@ -410,20 +430,23 @@ theorem eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLap
     rw [abs_of_nonneg ht]
     nlinarith
 
-/-- **The linear-in-`t` gap of the Witten Laplacian.** Let `f` be a smooth function on an oriented,
-Hausdorff, σ-compact, boundaryless Riemannian manifold `M` of positive dimension `n`, and let `Jₚ`,
-`K_q` be smooth functions indexed by finite types, forming a partition by squares,
-`∑ₚ Jₚ² + ∑_q K_q² = 1`, with potential `∑ₚ |grad Jₚ|² + ∑_q |grad K_q|² ≤ C`. Suppose that
+/-- *The linear-in-$`t` gap of the Witten Laplacian.* Let {lean}`f` be a smooth function on an
+oriented, Hausdorff, σ-compact, boundaryless Riemannian manifold {lean}`M` of positive dimension
+{lean}`n`, and let $`J_p`, $`K_q` be smooth functions indexed by finite types, forming a partition
+by squares, $`\sum_p J_p^2 + \sum_q K_q^2 = 1`, with potential
+$`\sum_p |\operatorname{grad} J_p|^2 + \sum_q |\operatorname{grad} K_q|^2 \le C`. Suppose that
 
-* each `Jₚ` is supported in the image of an isometric Morse chart `φₚ : Uₚ → M`: an
-  orientation-preserving local Riemannian isometry and open embedding from an open subset `Uₚ` of a
-  Euclidean space `V`, in which `f ∘ φₚ` is the quadratic model
-  `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - pₚ⟩² / 2`, with `c ≤ |aₚᵢ|` and Morse index `#{i | aₚᵢ < 0} ≠ k`;
-* each `K_q` is compactly supported away from the critical points of `f`.
+* each $`J_p` is supported in the image of an isometric Morse chart $`\varphi_p : U_p \to M`: an
+  orientation-preserving local Riemannian isometry and open embedding from an open subset $`U_p` of
+  a Euclidean space {lean}`V`, in which $`f \circ \varphi_p` is the quadratic model
+  $`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - p_p \rangle^2 / 2`, with $`c \le |a_{pi}|` and Morse
+  index $`\#\{i \mid a_{pi} < 0\} \ne k`;
+* each $`K_q` is compactly supported away from the critical points of {lean}`f`.
 
-Then for all large `t`, every compactly supported smooth `k`-form `α` satisfies
+Then for all large $`t`, every compactly supported smooth {lean}`k`-form $`\alpha` satisfies
 
-`(2 t c - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`. -/
+$`(2 t c - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`.
+-/
 theorem eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian
     [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] [NeZero n]
     (o : Manifold.Orientation I M (Fin n)) (oV : Orientation ℝ V (Fin n))
@@ -459,13 +482,14 @@ theorem eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLap
   exact ht α hα fun p hp ↦ absurd hp (hk p)
 
 omit [Fact (finrank ℝ V = n)] in
-/-- **A partition by squares adapted to a cover of the critical points.** On a compact Hausdorff
-Riemannian manifold `M`, let `f` be smooth and let `Wₚ`, indexed by a finite type, be open sets
-covering the critical points of `f`. Then there are smooth functions `Jₚ` and `K` forming a
-partition by squares, `∑ₚ Jₚ² + K² = 1`, with each `Jₚ` supported in `Wₚ` and `K` supported where
-`grad f ≠ 0`, together with a bound `C` on the potential `∑ₚ |grad Jₚ|² + |grad K|²`. These are
-the normalized square roots (`SmoothPartitionOfUnity.sqrtNormalized`) of a smooth partition of
-unity subordinate to the `Wₚ` and to the open set where `grad f ≠ 0`. -/
+/-- *A partition by squares adapted to a cover of the critical points.* On a compact Hausdorff
+Riemannian manifold {lean}`M`, let {lean}`f` be smooth and let $`W_p`, indexed by a finite type, be
+open sets covering the critical points of {lean}`f`. Then there are smooth functions $`J_p` and $`K`
+forming a partition by squares, $`\sum_p J_p^2 + K^2 = 1`, with each $`J_p` supported in $`W_p` and
+$`K` supported where $`\operatorname{grad}(f) \ne 0`, together with a bound $`C` on the potential
+$`\sum_p |\operatorname{grad} J_p|^2 + |\operatorname{grad} K|^2`. These are the normalized square
+roots ({name}`SmoothPartitionOfUnity.sqrtNormalized`) of a smooth partition of unity subordinate to
+the $`W_p` and to the open set where $`\operatorname{grad}(f) \ne 0`. -/
 theorem exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero [T2Space M] [CompactSpace M]
     (f : C^∞⟮I, M; ℝ⟯) {P : Type*} [Fintype P] {W : P → Set M}
     (hW : ∀ p, IsOpen (W p)) (hcrit : ∀ x, Manifold.mgradient I f x = 0 → ∃ p, x ∈ W p) :
@@ -501,15 +525,18 @@ theorem exists_sum_sq_add_sq_eq_one_of_forall_mgradient_eq_zero [T2Space M] [Com
       ρ.sum_sq_sqrtNormalized_eq_one (mem_univ x)
   · simpa [Fintype.sum_option, add_comm] using hC ⟨x, rfl⟩
 
-/-- **The linear-in-`t` gap of the Witten Laplacian on a closed manifold.** Let `f` be a smooth
-function on a compact, oriented, Hausdorff, boundaryless Riemannian manifold `M` of positive
-dimension `n`. Suppose that every critical point of `f` lies in the image of one of finitely many
-isometric Morse charts `φₚ : Uₚ → M`: orientation-preserving local Riemannian isometries and open
-embeddings from open subsets `Uₚ` of a Euclidean space `V`, in which `f ∘ φₚ` is the quadratic
-model `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - pₚ⟩² / 2`, with `c ≤ |aₚᵢ|` and Morse index `#{i | aₚᵢ < 0} ≠ k`.
-Then there is a constant `C` such that for all large `t`, every smooth `k`-form `α` satisfies
+/-- *The linear-in-$`t` gap of the Witten Laplacian on a closed manifold.* Let {lean}`f` be a smooth
+function on a compact, oriented, Hausdorff, boundaryless Riemannian manifold {lean}`M` of positive
+dimension {lean}`n`. Suppose that every critical point of {lean}`f` lies in the image of one of
+finitely many isometric Morse charts $`\varphi_p : U_p \to M`: orientation-preserving local
+Riemannian isometries and open embeddings from open subsets $`U_p` of a Euclidean space {lean}`V`,
+in which $`f \circ \varphi_p` is the quadratic model
+$`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - p_p \rangle^2 / 2`, with $`c \le |a_{pi}|` and Morse
+index $`\#\{i \mid a_{pi} < 0\} \ne k`. Then there is a constant $`C` such that for all large $`t`,
+every smooth {lean}`k`-form $`\alpha` satisfies
 
-`(2 t c - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol`. -/
+$`(2 t c - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol}`.
+-/
 theorem exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian
     [T2Space M] [CompactSpace M] [BoundarylessManifold I M] [NeZero n]
     (o : Manifold.Orientation I M (Fin n)) (oV : Orientation ℝ V (Fin n))
@@ -542,10 +569,11 @@ theorem exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wi
     with t ht α
   exact ht α (by simp [compactlySupportedForms_eq_top])
 
-/-- **No Witten-harmonic forms in a degree which is not a Morse index.** Under the hypotheses of
-`TauCeti.exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`
-with `c > 0`, on a closed manifold, if no critical point of `f` has Morse index `k`, then for all
-large `t` the only smooth `k`-form `α` with `Δ_t α = 0` is `α = 0`. -/
+/-- *No Witten-harmonic forms in a degree which is not a Morse index.* Under the hypotheses of
+{name}`TauCeti.exists_eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian`
+with $`c > 0`, on a closed manifold, if no critical point of {lean}`f` has Morse index {lean}`k`,
+then for all large $`t` the only smooth {lean}`k`-form $`\alpha` with $`\Delta_t \alpha = 0` is
+$`\alpha = 0`. -/
 theorem eventually_ker_wittenLaplacian_eq_bot
     [T2Space M] [CompactSpace M] [BoundarylessManifold I M] [NeZero n]
     (o : Manifold.Orientation I M (Fin n)) (oV : Orientation ℝ V (Fin n))

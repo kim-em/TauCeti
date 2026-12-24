@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.CompactSupport
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative volume of a family of immersions
 
-The metrics `g_t = F_t^* h` induced by a jointly smooth family of immersions `F_t : M → N` into a
-Riemannian manifold `(N, h)` form a family of metrics to which
-`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family` applies. On a compact
-manifold, their relative volume with respect to any fixed metric `g₀`, such as `F_0^* h`, is
-therefore as regular in `t` as the family allows, with first two derivatives given by
+The metrics $`g_t = F_t^* h` induced by a jointly smooth family of immersions $`F_t : M \to N` into
+a Riemannian manifold $`(N, h)` form a family of metrics to which
+{module}`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family` applies. On a compact
+manifold, their relative volume with respect to any fixed metric $`g_0`, such as $`F_0^* h`, is
+therefore as regular in $`t` as the family allows, with first two derivatives given by
 differentiation under the integral sign. The family is not required to fix the boundary.
 
-On a manifold that need not be compact, if `F_t = F_{t₀}` outside a compact set `K` for `t` near
-`t₀`, the induced metrics `F_t^* h` agree with `F_{t₀}^* h` outside `K`, so
-`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.CompactSupport` applies instead.
+On a manifold that need not be compact, if $`F_t = F_{t_0}` outside a compact set $`K` for $`t` near
+$`t_0`, the induced metrics $`F_t^* h` agree with $`F_{t_0}^* h` outside $`K`, so
+{module}`TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.CompactSupport` applies
+instead.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.contDiff_relativeVolume_pullback`,
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback` and
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume_pullback`: regularity and the
-  first two derivatives of the relative volume of a family of immersions of a compact manifold.
-* `Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume_pullback_of_isCompact`,
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact` and
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume_pullback_of_isCompact`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.contDiff_relativeVolume_pullback`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume_pullback`: regularity
+  and the first two derivatives of the relative volume of a family of immersions of a compact
+  manifold.
+* {forward}`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume_pullback_of_isCompact`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_pullback_of_isCompact` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume_pullback_of_isCompact`:
   regularity and the first two derivatives of the relative volume of a family of immersions of a
   manifold, not necessarily compact, that is constant outside a compact set.
 -/
@@ -59,11 +64,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (h : ContMDiffRiemannianMetric J n F (fun y : N ↦ TangentSpace J y)) {Φ : ℝ → M → N}
   {n₀ : ℕ∞ω} {g₀ : ContMDiffRiemannianMetric I n₀ E (fun x : M ↦ TangentSpace I x)}
 
-/-- **Regularity of the relative volume of a compactly supported family of immersions.** Let
-`F_t : M → N` be a jointly `C^(n+1)` family of immersions of a manifold `M`, not necessarily
-compact, into a manifold with a `C^n` metric `h`, with `F_t = F_{t₀}` outside a compact set `K`
-for all `t` near `t₀`. Then the relative volume of `F_t^* h` with respect to `F_{t₀}^* h` is `C^k`
-at `t₀` for every `k ≤ n`. -/
+/-- *Regularity of the relative volume of a compactly supported family of immersions.* Let
+$`F_t : M \to N` be a jointly $`C^{n+1}` family of immersions of a manifold {lean}`M`, not
+necessarily compact, into a manifold with a $`C^n` metric {lean}`h`, with $`F_t = F_{t_0}` outside a
+compact set {lean}`K` for all $`t` near {lean}`t₀`. Then the relative volume of $`F_t^* h` with
+respect to $`F_{t_0}^* h` is $`C^k` at {lean}`t₀` for every $`k \le n`. -/
 theorem contDiffAt_relativeVolume_pullback_of_isCompact [LindelofSpace M] [T2Space M] {k : ℕ∞}
     [IsManifold I (k + 1) M] (hk : (k : ℕ∞ω) ≤ n)
     (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (uncurry Φ))
@@ -78,12 +83,13 @@ theorem contDiffAt_relativeVolume_pullback_of_isCompact [LindelofSpace M] [T2Spa
     (fun x _ ↦ (h.contMDiffAt_uncurry_pullback hΦ hinj (t₀, x)).of_le hk)
     (h.eventually_forall_notMem_pullback_inner_eq hΦ hinj hK.isClosed hΦK)
 
-/-- **The first variation of the relative volume of a compactly supported family of
-immersions.** Let `F_t : M → N` be a jointly `C^(n+1)` family of immersions of a manifold `M`, not
-necessarily compact, into a manifold with a `C^n` metric `h`, `n ≥ 1`, with `F_t = F_{t₀}` outside a
-compact set `K` for `t` near `t₀`. Then the relative volume of `F_t^* h` with respect to
-`F_{t₀}^* h` has derivative `∫ ∂_t J(F_{t₀}^* h, F_t^* h) dV_{F_{t₀}^* h}` at `t₀`, where `J` is
-the relative volume density. -/
+/-- *The first variation of the relative volume of a compactly supported family of immersions.* Let
+$`F_t : M \to N` be a jointly $`C^{n+1}` family of immersions of a manifold {lean}`M`, not
+necessarily compact, into a manifold with a $`C^n` metric {lean}`h`, $`n \ge 1`, with
+$`F_t = F_{t_0}` outside a compact set {lean}`K` for $`t` near {lean}`t₀`. Then the relative volume
+of $`F_t^* h` with respect to $`F_{t_0}^* h` has derivative
+$`\int \partial_t J(F_{t_0}^* h, F_t^* h) \, dV_{F_{t_0}^* h}` at {lean}`t₀`, where {lean}`J` is the
+relative volume density. -/
 theorem hasDerivAt_relativeVolume_pullback_of_isCompact [LindelofSpace M] [T2Space M]
     [IsManifold I 2 M] (hn : 1 ≤ n) (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (uncurry Φ))
     (hinj : ∀ t x, Injective (mfderiv I J (Φ t) x)) {t₀ : ℝ} {K : Set M} (hK : IsCompact K)
@@ -102,11 +108,12 @@ theorem hasDerivAt_relativeVolume_pullback_of_isCompact [LindelofSpace M] [T2Spa
     (fun x _ ↦ (h.contMDiffAt_uncurry_pullback hΦ hinj (t₀, x)).of_le hn)
     (h.eventually_forall_notMem_pullback_inner_eq hΦ hinj hK.isClosed hΦK)
 
-/-- **The second variation of the relative volume of a compactly supported family of
-immersions.** Let `F_t : M → N` be a jointly `C^(n+1)` family of immersions of a manifold `M`, not
-necessarily compact, into a manifold with a `C^n` metric `h`, `n ≥ 2`, with `F_t = F_{t₀}` outside a
-compact set `K` for `t` near `t₀`. Then the derivative of the relative volume of `F_t^* h` with
-respect to `F_{t₀}^* h` has derivative `∫ ∂_t² J(F_{t₀}^* h, F_t^* h) dV_{F_{t₀}^* h}` at `t₀`. -/
+/-- *The second variation of the relative volume of a compactly supported family of immersions.* Let
+$`F_t : M \to N` be a jointly $`C^{n+1}` family of immersions of a manifold {lean}`M`, not
+necessarily compact, into a manifold with a $`C^n` metric {lean}`h`, $`n \ge 2`, with
+$`F_t = F_{t_0}` outside a compact set {lean}`K` for $`t` near {lean}`t₀`. Then the derivative of
+the relative volume of $`F_t^* h` with respect to $`F_{t_0}^* h` has derivative
+$`\int \partial_t^2 J(F_{t_0}^* h, F_t^* h) \, dV_{F_{t_0}^* h}` at {lean}`t₀`. -/
 theorem hasDerivAt_deriv_relativeVolume_pullback_of_isCompact [LindelofSpace M] [T2Space M]
     [IsManifold I 3 M] (hn : 2 ≤ n) (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (uncurry Φ))
     (hinj : ∀ t x, Injective (mfderiv I J (Φ t) x)) {t₀ : ℝ} {K : Set M} (hK : IsCompact K)
@@ -127,10 +134,10 @@ theorem hasDerivAt_deriv_relativeVolume_pullback_of_isCompact [LindelofSpace M] 
 
 variable [CompactSpace M]
 
-/-- **Regularity of the relative volume of a family of immersions.** For a jointly `C^(n+1)`
-family of immersions `F_t` of a compact manifold into a manifold with a `C^n` metric `h`, the
-relative volume of `F_t^* h` with respect to any fixed metric `g₀`, such as `F_0^* h`, is a `C^k`
-function of `t` for every `k ≤ n`. -/
+/-- *Regularity of the relative volume of a family of immersions.* For a jointly $`C^{n+1}` family
+of immersions $`F_t` of a compact manifold into a manifold with a $`C^n` metric {lean}`h`, the
+relative volume of $`F_t^* h` with respect to any fixed metric {lean}`g₀`, such as $`F_0^* h`, is a
+$`C^k` function of $`t` for every $`k \le n`. -/
 theorem contDiff_relativeVolume_pullback [T2Space M] {k : ℕ∞} [IsManifold I (k + 1) M]
     (hk : (k : ℕ∞ω) ≤ n) (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (uncurry Φ))
     (hinj : ∀ t x, Injective (mfderiv I J (Φ t) x)) :
@@ -139,11 +146,11 @@ theorem contDiff_relativeVolume_pullback [T2Space M] {k : ℕ∞} [IsManifold I 
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_relativeVolume fun _ ↦
     (h.contMDiffAt_uncurry_pullback hΦ hinj _).of_le hk
 
-/-- **The first variation of the relative volume of a family of immersions.** For a jointly
-`C^(n+1)` family of immersions `F_t` of a compact manifold into a manifold with a `C^n` metric `h`,
-`n ≥ 1`, the relative volume of `F_t^* h` with respect to any fixed metric `g₀`, such as
-`F_0^* h`, has derivative `∫ ∂_t J(F_{t₀}^* h, F_t^* h) dV_{F_{t₀}^* h}` at every `t₀`, where `J`
-is the relative volume density. -/
+/-- *The first variation of the relative volume of a family of immersions.* For a jointly $`C^{n+1}`
+family of immersions $`F_t` of a compact manifold into a manifold with a $`C^n` metric {lean}`h`,
+$`n \ge 1`, the relative volume of $`F_t^* h` with respect to any fixed metric {lean}`g₀`, such as
+$`F_0^* h`, has derivative $`\int \partial_t J(F_{t_0}^* h, F_t^* h) \, dV_{F_{t_0}^* h}` at every
+{lean}`t₀`, where {lean}`J` is the relative volume density. -/
 theorem hasDerivAt_relativeVolume_pullback [IsManifold I 2 M] (hn : 1 ≤ n)
     (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (uncurry Φ))
     (hinj : ∀ t x, Injective (mfderiv I J (Φ t) x)) (t₀ : ℝ) :
@@ -155,11 +162,12 @@ theorem hasDerivAt_relativeVolume_pullback [IsManifold I 2 M] (hn : 1 ≤ n)
       t₀ :=
   hasDerivAt_relativeVolume fun _ ↦ (h.contMDiffAt_uncurry_pullback hΦ hinj _).of_le hn
 
-/-- **The second variation of the relative volume of a family of immersions.** For a jointly
-`C^(n+1)` family of immersions `F_t` of a compact manifold into a manifold with a `C^n` metric `h`,
-`n ≥ 2`, the derivative of the relative volume of `F_t^* h` with respect to any fixed metric
-`g₀`, such as `F_0^* h`, has derivative `∫ ∂_t² J(F_{t₀}^* h, F_t^* h) dV_{F_{t₀}^* h}` at every
-`t₀`, where `J` is the relative volume density. -/
+/-- *The second variation of the relative volume of a family of immersions.* For a jointly
+$`C^{n+1}` family of immersions $`F_t` of a compact manifold into a manifold with a $`C^n` metric
+{lean}`h`, $`n \ge 2`, the derivative of the relative volume of $`F_t^* h` with respect to any fixed
+metric {lean}`g₀`, such as $`F_0^* h`, has derivative
+$`\int \partial_t^2 J(F_{t_0}^* h, F_t^* h) \, dV_{F_{t_0}^* h}` at every {lean}`t₀`, where
+{lean}`J` is the relative volume density. -/
 theorem hasDerivAt_deriv_relativeVolume_pullback [IsManifold I 3 M] (hn : 2 ≤ n)
     (hΦ : ContMDiff (𝓘(ℝ).prod I) J (n + 1) (uncurry Φ))
     (hinj : ∀ t x, Injective (mfderiv I J (Φ t) x)) (t₀ : ℝ) :

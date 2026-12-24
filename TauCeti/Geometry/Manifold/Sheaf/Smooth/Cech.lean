@@ -13,47 +13,54 @@ public import TauCeti.Geometry.Manifold.Sheaf.Smooth.Basic
 public import TauCeti.Logic.Function.Extend
 public import TauCeti.Topology.Sheaves.Cech.Colimit
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of smooth functions has no higher Čech cohomology
 
-Let `M` be a Hausdorff, `σ`-compact real manifold, modelled on a finite-dimensional space, and let
-`V` be a normed space over a normed field `𝕜` which is a normed `ℝ`-algebra. This file shows that
-the sheaf `TauCeti.smoothSheafModule I M 𝕜 V` of smooth `V`-valued functions is acyclic for every
-open cover of `M`: the augmented Čech complex `0 ⟶ ℰ(M) ⟶ Č⁰(U, ℰ) ⟶ Č¹(U, ℰ) ⟶ ⋯` is exact.
-Hence its Čech cohomology vanishes in every positive degree, while in degree `0` it is the space of
-global smooth functions (`TauCeti.Topology.cechCohomologyZeroIso`). For a Riemann surface, viewed
-as a real surface, and `𝕜 = V = ℂ`, this is the vanishing `H¹(X, ℰ) = 0` used with the
-Dolbeault lemma to compute `H¹(X, 𝒪)` on discs.
+Let $`M` be a Hausdorff, $`\sigma`-compact real manifold, modelled on a finite-dimensional space,
+and let $`V` be a normed space over a normed field $`\mathbb{k}` which is a normed
+$`\mathbb{R}`-algebra. This file shows that the sheaf {name}`TauCeti.smoothSheafModule` of smooth
+$`V`-valued functions is acyclic for every open cover of $`M`: the augmented Čech complex
+$`0 \to \mathcal{E}(M) \to \check{C}^0(U, \mathcal{E}) \to \check{C}^1(U, \mathcal{E}) \to \cdots`
+is exact. Hence its Čech cohomology vanishes in every positive degree, while in degree $`0` it is
+the space of global smooth functions ({name}`TauCeti.Topology.cechCohomologyZeroIso`). For a Riemann
+surface, viewed as a real surface, and $`\mathbb{k} = V = \mathbb{C}`, this is the vanishing
+$`H^1(X, \mathcal{E}) = 0` used with the Dolbeault lemma to compute $`H^1(X, \mathcal{O})` on discs.
 
-Smooth functions form a fine sheaf. Given a smooth partition of unity `ρ i` subordinate to the
-cover `U`, a family of smooth functions `sᵢ` on the opens `U i ∩ W` glues to the smooth function
-`∑ᵢ ρ i • sᵢ` on `W`, each term extended by zero off `U i`; the sum is locally finite. Restricting
-a function `s` on `W` to the opens `U i ∩ W` and gluing back gives `∑ᵢ ρ i • s = s`. So the sheaf
-is a retract of the product of its restrictions to the members of the cover, and the Čech
-acyclicity of such retracts (`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_retract_pi`)
-applies. In cochain terms this is the classical contracting homotopy
-`(h c)_{i₀ ⋯ iₙ} = ∑ₖ ρ k • c_{k i₀ ⋯ iₙ}`.
+Smooth functions form a fine sheaf. Given a smooth partition of unity $`\rho i` subordinate to the
+cover $`U`, a family of smooth functions $`s_i` on the opens $`U i \cap W` glues to the smooth
+function $`\sum_i \rho i \cdot s_i` on $`W`, each term extended by zero off $`U i`; the sum is
+locally finite. Restricting a function $`s` on $`W` to the opens $`U i \cap W` and gluing back gives
+$`\sum_i \rho i \cdot s = s`. So the sheaf is a retract of the product of its restrictions to the
+members of the cover, and the Čech acyclicity of such retracts
+({name}`TauCeti.CategoryTheory.quasiIso_cechAugmentation_of_retract_pi`) applies. In cochain terms
+this is the classical contracting homotopy
+$`(h c)_{i_0 \cdots i_n} = \sum_k \rho k \cdot c_{k i_0 \cdots i_n}`.
 
 ## Main results
 
-* `TauCeti.smoothSheafModule.retractPiRestrict`: the sheaf of smooth functions is a retract of the
-  product of its restrictions to the members of an open cover with a subordinate smooth partition
-  of unity. Its inclusion is restriction (`retractPiRestrict_i_app_π`) and its retraction is
-  gluing with the partition of unity (`sectionsEquiv_retractPiRestrict_r_app`).
-* `TauCeti.smoothSheafModule.quasiIso_cechAugmentation`: the sheaf of smooth functions is acyclic
-  for every open cover.
-* `TauCeti.smoothSheafModule.isZero_cechCohomology_obj_succ`: the Čech cohomology of the sheaf of
-  smooth functions vanishes in every positive degree.
-* `TauCeti.smoothSheafAddCommGroup.isZero_homology_cechComplex_succ`: the Čech complex of Mathlib's
-  sheaf of abelian groups `smoothSheafAddCommGroup` for any open cover has no cohomology in
-  positive degrees, transported along `TauCeti.smoothSheafModule.forget₂Iso`.
+* {forward}`TauCeti.smoothSheafModule.retractPiRestrict`: the sheaf of smooth functions is a retract
+  of the product of its restrictions to the members of an open cover with a subordinate smooth
+  partition of unity. Its inclusion is restriction
+  ({forward (full := TauCeti.smoothSheafModule.retractPiRestrict_i_app_π)}`retractPiRestrict_i_app_π`)
+  and its retraction is gluing with the partition of unity
+  ({forward (full := TauCeti.smoothSheafModule.sectionsEquiv_retractPiRestrict_r_app)}`sectionsEquiv_retractPiRestrict_r_app`).
+* {forward}`TauCeti.smoothSheafModule.quasiIso_cechAugmentation`: the sheaf of smooth functions is
+  acyclic for every open cover.
+* {forward}`TauCeti.smoothSheafModule.isZero_cechCohomology_obj_succ`: the Čech cohomology of the
+  sheaf of smooth functions vanishes in every positive degree.
+* {forward}`TauCeti.smoothSheafAddCommGroup.isZero_homology_cechComplex_succ`: the Čech complex of
+  Mathlib's sheaf of abelian groups {name}`smoothSheafAddCommGroup` for any open cover has no
+  cohomology in positive degrees, transported along {name}`TauCeti.smoothSheafModule.forget₂Iso`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  Theorem 12.6 (`H¹(X, ℰ) = 0`, by the same partition-of-unity formula).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  Theorem 12.6 ($`H^1(X, \mathcal{E}) = 0`, by the same partition-of-unity formula).
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer, 1982, Proposition 8.5 (the contracting homotopy of the Čech complex of a sheaf with
   partitions of unity, in all degrees).
 -/
@@ -89,7 +96,7 @@ private lemma mem_prod_iff {W W' : Opens (TopCat.of M)} {y : M} :
 
 variable {U} in
 /-- The components, as functions, of a section of the product of the restrictions of the sheaf of
-smooth functions to the members of `U`. -/
+smooth functions to the members of {lean}`U`. -/
 private abbrev component {W : Opens (TopCat.of M)}
     (x : (∏ᶜ fun i ↦ (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj).obj (op W))
     (i : ι) : (U i ⨯ W : Opens (TopCat.of M)) → V :=
@@ -108,8 +115,8 @@ private lemma component_smul {W : Opens (TopCat.of M)} (c : 𝕜)
       (op W)) (i : ι) : component (c • x) i = c • component x i := by
   simp [component]
 
-/-- The glued function `∑ᵢ ρ i • sᵢ` of a family of functions `sᵢ` on the opens `U i ∩ W`, each
-extended by zero. -/
+/-- The glued function $`\sum_i \rho i \cdot s_i` of a family of functions $`s_i` on the opens
+$`U i \cap W`, each extended by zero. -/
 private def glueFun {W : Opens (TopCat.of M)} (s : ∀ i, (U i ⨯ W : Opens (TopCat.of M)) → V)
     (y : M) : V :=
   ∑ᶠ i, ρ i y • Subtype.val.extend (s i) 0 y
@@ -150,8 +157,10 @@ private lemma glueFun_smul {W : Opens (TopCat.of M)} (c : 𝕜)
     rfl
   exact (finsum_congr h).trans (smul_finsum' c (finite_support_glue U ρ s y)).symm
 
-/-- Gluing over `W`: the section `∑ᵢ ρ i • sᵢ` of the sheaf of smooth functions over `W`
-determined by a section `(sᵢ)ᵢ` of the product of its restrictions to the members of `U`. -/
+/-- Gluing over {lean}`W`: the section $`\sum_i \rho i \cdot s_i` of the sheaf of smooth functions
+over {lean}`W` determined by a section $`(s_i)_i` of the product of its restrictions to the members
+of {lean}`U`.
+-/
 private def glue (W : Opens (TopCat.of M)) :
     (∏ᶜ fun i ↦ (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj).obj (op W) →ₗ[𝕜]
       (smoothSheafModule I M 𝕜 V).obj.obj (op W) where
@@ -192,7 +201,7 @@ private lemma component_map {W W' : Opens (TopCat.of M)} (h : W' ⟶ W)
   rw [component, this]
   exact sectionsEquiv_map ((prod.functor.obj (U i)).map h) _
 
-/-- The gluing maps `(sᵢ)ᵢ ↦ ∑ᵢ ρ i • sᵢ`, as a morphism of presheaves. -/
+/-- The gluing maps $`(s_i)_i \mapsto \sum_i \rho i \cdot s_i`, as a morphism of presheaves. -/
 private def glueHom :
     (∏ᶜ fun i ↦ (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj) ⟶
       (smoothSheafModule I M 𝕜 V).obj where
@@ -220,7 +229,7 @@ private lemma sectionsEquiv_glueHom_app (W : Opens (TopCat.of M))
   sectionsEquiv_glue U ρ hρ W x
 
 variable {U} in
-/-- The restriction of the sheaf of smooth functions to a member of `U`. -/
+/-- The restriction of the sheaf of smooth functions to a member of {lean}`U`. -/
 private def restrictHom (i : ι) :
     (smoothSheafModule I M 𝕜 V).obj ⟶
       (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj where
@@ -238,9 +247,9 @@ private lemma component_restrictHom {W : Opens (TopCat.of M)}
     Pi.lift_comp_π]
   exact sectionsEquiv_map _ _
 
-/-- **The sheaf of smooth functions is a retract of the product of its restrictions** to the
-members of an open cover `U` with a subordinate smooth partition of unity `ρ`: the restrictions
-are split by gluing, `(sᵢ)ᵢ ↦ ∑ᵢ ρ i • sᵢ` with each term extended by zero. -/
+/-- *The sheaf of smooth functions is a retract of the product of its restrictions* to the members
+of an open cover {lean}`U` with a subordinate smooth partition of unity {lean}`ρ`: the restrictions
+are split by gluing, $`(s_i)_i \mapsto \sum_i \rho i \cdot s_i` with each term extended by zero. -/
 def retractPiRestrict : Retract (smoothSheafModule I M 𝕜 V).obj
     (∏ᶜ fun i ↦ (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj) where
   i := Pi.lift restrictHom
@@ -264,8 +273,8 @@ def retractPiRestrict : Retract (smoothSheafModule I M 𝕜 V).obj
     rw [finsum_congr h, ← finsum_smul' (ρ.locallyFinite.point_finite y),
       ρ.sum_eq_one (Set.mem_univ _), one_smul]
 
-/-- The inclusion of `retractPiRestrict` is restriction: its component at `i` sends a section over
-`W` to its restriction to `U i ∩ W`. -/
+/-- The inclusion of {name}`retractPiRestrict` is restriction: its component at {lean}`i` sends a
+section over {lean}`W` to its restriction to $`U i \cap W`. -/
 theorem retractPiRestrict_i_app_π (W : Opens (TopCat.of M))
     (s : (smoothSheafModule I M 𝕜 V).obj.obj (op W)) (i : ι) :
     (Pi.π (fun i ↦ (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj) i).app (op W)
@@ -275,9 +284,9 @@ theorem retractPiRestrict_i_app_π (W : Opens (TopCat.of M))
   exact congrArg (fun f ↦ f s) (congrArg (fun α ↦ ConcreteCategory.hom (NatTrans.app α (op W)))
     (Pi.lift_comp_π (restrictHom (U := U)) i))
 
-/-- The retraction of `retractPiRestrict` is gluing with the partition of unity: it sends a family
-of sections `sᵢ` over the opens `U i ∩ W` to the function `∑ᵢ ρ i • sᵢ` on `W`, each `sᵢ` extended
-by zero. -/
+/-- The retraction of {name}`retractPiRestrict` is gluing with the partition of unity: it sends a
+family of sections $`s_i` over the opens $`U i \cap W` to the function $`\sum_i \rho i \cdot s_i` on
+{lean}`W`, each $`s_i` extended by zero. -/
 theorem sectionsEquiv_retractPiRestrict_r_app (W : Opens (TopCat.of M))
     (x : (∏ᶜ fun i ↦ (prod.functor.obj (U i)).op ⋙ (smoothSheafModule I M 𝕜 V).obj).obj
       (op W)) (y : W) :
@@ -294,9 +303,11 @@ end Retract
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
 variable (I 𝕜 V) in
-/-- **The sheaf of smooth functions is acyclic for every open cover.** For an open cover `U` of a
-Hausdorff, `σ`-compact manifold modelled on a finite-dimensional space, the augmented Čech complex
-`0 ⟶ ℰ(M) ⟶ Č⁰(U, ℰ) ⟶ Č¹(U, ℰ) ⟶ ⋯` of the sheaf `ℰ` of smooth `V`-valued functions is exact. -/
+/-- *The sheaf of smooth functions is acyclic for every open cover.* For an open cover {lean}`U` of
+a Hausdorff, $`\sigma`-compact manifold modelled on a finite-dimensional space, the augmented Čech
+complex
+$`0 \to \mathcal{E}(M) \to \check{C}^0(U, \mathcal{E}) \to \check{C}^1(U, \mathcal{E}) \to \cdots`
+of the sheaf $`\mathcal{E}` of smooth {lean}`V`-valued functions is exact. -/
 theorem quasiIso_cechAugmentation {ι : Type u} (U : ι → Opens (TopCat.of M))
     (hU : IsOpenCover U) :
     QuasiIso (CategoryTheory.cechAugmentation U isTerminalTop (smoothSheafModule I M 𝕜 V).obj) := by
@@ -306,9 +317,9 @@ theorem quasiIso_cechAugmentation {ι : Type u} (U : ι → Opens (TopCat.of M))
     (retractPiRestrict U ρ hρ)
 
 variable (I M 𝕜 V) in
-/-- **The sheaf of smooth functions has no higher Čech cohomology.** On a Hausdorff, `σ`-compact
+/-- *The sheaf of smooth functions has no higher Čech cohomology.* On a Hausdorff, $`\sigma`-compact
 manifold modelled on a finite-dimensional space, the Čech cohomology of the sheaf of smooth
-`V`-valued functions vanishes in every positive degree. -/
+{lean}`V`-valued functions vanishes in every positive degree. -/
 theorem isZero_cechCohomology_obj_succ (n : ℕ) :
     IsZero ((Topology.cechCohomology (TopCat.of M) (ModuleCat.{max u v} 𝕜) (n + 1)).obj
       (smoothSheafModule I M 𝕜 V).obj) :=
@@ -326,10 +337,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   (V : Type u) [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The sheaf of abelian groups of smooth functions has no higher Čech cohomology on any cover.**
-For an open cover `U` of a Hausdorff, `σ`-compact manifold modelled on a finite-dimensional space,
-the Čech complex `Č(U, C^∞(-, V))` of the presheaf of abelian groups of smooth `V`-valued functions
-has zero cohomology in every positive degree. -/
+/-- *The sheaf of abelian groups of smooth functions has no higher Čech cohomology on any cover.*
+For an open cover {lean}`U` of a Hausdorff, $`\sigma`-compact manifold modelled on a
+finite-dimensional space, the Čech complex $`\check{C}(U, C^\infty(-, V))` of the presheaf of
+abelian groups of smooth {lean}`V`-valued functions has zero cohomology in every positive degree. -/
 theorem isZero_homology_cechComplex_succ {ι : Type u}
     (U : ι → Opens (TopCat.of M)) (hU : IsOpenCover U) (n : ℕ) :
     IsZero (((cechComplexFunctor U).obj

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Family
 
+set_option doc.verso true
+
 /-!
 # Joint continuity of relative volume densities
 

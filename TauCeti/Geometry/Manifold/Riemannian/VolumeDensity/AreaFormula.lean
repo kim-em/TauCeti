@@ -14,6 +14,9 @@ import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 import TauCeti.MeasureTheory.Integral.FiberCardinality
 import TauCeti.MeasureTheory.Measure.ChangeOfVariables
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian area formula
@@ -32,49 +35,55 @@ parameter domain, weighting the pulled-back integrand by the Riemannian Jacobian
 
 ## Main results
 
-* `OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_tsum`: the weighted area
+* {forward}`OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_tsum`: the weighted area
   formula for a locally Lipschitz map on a null-measurable subset of an open set.
-* `OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard`: the area formula with
-  multiplicity.
-* `LocallyLipschitzOn.aemeasurable_tsum_fiber_of_isOpen`: the weighted fiber sums are almost
-  everywhere measurable for normalized Hausdorff measure.
-* `OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_tsum_of_ae_eq_interior`,
-  `OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard_of_ae_eq_interior`,
-  `LocallyLipschitzOn.aemeasurable_tsum_fiber_of_ae_eq_interior`: the same results on a carrier
-  that agrees almost everywhere with its interior.
-* `OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_tsum_of_convex`,
-  `OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard_of_convex`,
-  `LocallyLipschitzOn.aemeasurable_tsum_fiber_of_convex`: the same results on a convex carrier.
-* In the namespace `OrthonormalBasis`,
-  `map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn`:
-  an injective locally Lipschitz map pushes the Jacobian density on a null-measurable carrier
-  to normalized Hausdorff measure, in the dimension of the source, restricted to the image.
-* `OrthonormalBasis.setLIntegral_euclideanHausdorffMeasure_image_of_injOn`,
-  `OrthonormalBasis.integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn`,
-  `OrthonormalBasis.setIntegral_euclideanHausdorffMeasure_image_of_injOn`: the corresponding
-  change of variables for lower integrals, integrability and Bochner integrals over the image.
-* The `_of_ae_eq_interior` forms of these four results, on a carrier that agrees almost
-  everywhere with its interior and where the map is locally Lipschitz.
+* {forward}`OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard`: the area formula
+  with multiplicity.
+* {forward}`LocallyLipschitzOn.aemeasurable_tsum_fiber_of_isOpen`: the weighted fiber sums are
+  almost everywhere measurable for normalized Hausdorff measure.
+* {forward}`OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_tsum_of_ae_eq_interior`,
+  {forward}`OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard_of_ae_eq_interior`,
+  {forward}`LocallyLipschitzOn.aemeasurable_tsum_fiber_of_ae_eq_interior`: the same results on a
+  carrier that agrees almost everywhere with its interior.
+* {forward}`OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_tsum_of_convex`,
+  {forward}`OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard_of_convex`,
+  {forward}`LocallyLipschitzOn.aemeasurable_tsum_fiber_of_convex`: the same results on a convex
+  carrier.
+* In the namespace {name}`OrthonormalBasis`,
+  {forward (full := OrthonormalBasis.map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn)}`map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn`:
+  an injective locally Lipschitz map pushes the Jacobian density on a null-measurable carrier to
+  normalized Hausdorff measure, in the dimension of the source, restricted to the image.
+* {forward}`OrthonormalBasis.setLIntegral_euclideanHausdorffMeasure_image_of_injOn`,
+  {forward}`OrthonormalBasis.integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn`,
+  {forward}`OrthonormalBasis.setIntegral_euclideanHausdorffMeasure_image_of_injOn`: the
+  corresponding change of variables for lower integrals, integrability and Bochner integrals over
+  the image.
+* {forward (full := OrthonormalBasis.map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn_of_ae_eq_interior)}`map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn_of_ae_eq_interior`,
+  {forward}`OrthonormalBasis.setLIntegral_euclideanHausdorffMeasure_image_of_injOn_of_ae_eq_interior`,
+  {forward}`OrthonormalBasis.integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn_of_ae_eq_interior`,
+  {forward}`OrthonormalBasis.setIntegral_euclideanHausdorffMeasure_image_of_injOn_of_ae_eq_interior`:
+  the forms of these four results on a carrier that agrees almost everywhere with its interior
+  and where the map is locally Lipschitz.
 
 ## Implementation notes
 
 The injective results specialize
-`OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard`, counting fibers by
-`Set.InjOn.encard_inter_preimage_singleton`. The image of a measurable carrier is measurable by
-the charted Lusin–Souslin theorem `MeasurableSet.image_of_continuousOn_injOn_chartedSpace`, and
-the map is a measurable embedding of the carrier by
-`ContinuousOn.measurableEmbedding_chartedSpace`. Measures and integrals are transported by
-`MeasureTheory.Measure.map_withDensity_eq_restrict_image` and
-`MeasureTheory.setIntegral_image_eq_of_map_withDensity`, following the equal-dimensional
-Riemannian volume results `Module.Basis.map_withDensity_riemannianJacobian_of_injOn`,
-`Module.Basis.restrict_map_withDensity_riemannianJacobian_of_injOn` and
-`Module.Basis.setIntegral_riemannianVolume_image_of_injOn`.
+{forward}`OrthonormalBasis.lintegral_riemannianJacobian_eq_lintegral_encard`, counting fibers by
+{name}`Set.InjOn.encard_inter_preimage_singleton`. The image of a measurable carrier is measurable
+by the charted Lusin–Souslin theorem {name}`MeasurableSet.image_of_continuousOn_injOn_chartedSpace`,
+and the map is a measurable embedding of the carrier by
+{name}`ContinuousOn.measurableEmbedding_chartedSpace`. Measures and integrals are transported by
+{name}`MeasureTheory.Measure.map_withDensity_eq_restrict_image` and
+{name}`MeasureTheory.setIntegral_image_eq_of_map_withDensity`, following the equal-dimensional
+Riemannian volume results {name}`Module.Basis.map_withDensity_riemannianJacobian_of_injOn`,
+{name}`Module.Basis.restrict_map_withDensity_riemannianJacobian_of_injOn` and
+{name}`Module.Basis.setIntegral_riemannianVolume_image_of_injOn`.
 
 ## References
 
-* H. Federer, *Geometric Measure Theory*, Springer, 1969, §3.2 (the area formula, including
+* H. Federer, _Geometric Measure Theory_, Springer, 1969, §3.2 (the area formula, including
   maps into Riemannian manifolds, and its injective case).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §3.3 (the area formula).
 -/
 
@@ -174,7 +183,7 @@ theorem _root_.LocallyLipschitzOn.aemeasurable_tsum_fiber_of_isOpen {f : F → M
   ((stdOrthonormalBasis ℝ F).riemannian_area_comparison (I := I) hO hf hs hsO hw
     (r := 2) one_lt_two).1
 
-/-- **Weighted Riemannian area formula.** A locally Lipschitz map on an open subset of a
+/-- *Weighted Riemannian area formula.* A locally Lipschitz map on an open subset of a
 finite-dimensional inner product space has a weighted Riemannian Jacobian integral on every
 null-measurable subset of its domain. For an almost everywhere measurable weight, that integral
 equals the normalized Hausdorff integral of the weighted fiber sums, in the dimension of the
@@ -193,7 +202,7 @@ theorem _root_.OrthonormalBasis.lintegral_riemannianJacobian_mul_eq_lintegral_ts
     rw [ENNReal.ofReal]
   exacts [happrox.2, happrox.1]
 
-/-- **Riemannian area formula with multiplicity.** A locally Lipschitz map on an open subset
+/-- *Riemannian area formula with multiplicity.* A locally Lipschitz map on an open subset
 of a finite-dimensional inner product space has a Riemannian Jacobian integral on every
 null-measurable subset of its domain. That integral equals the normalized Hausdorff integral of
 the extended cardinalities of the corresponding fibers, in the dimension of the source. -/
@@ -297,10 +306,11 @@ private theorem euclideanHausdorffMeasure_image_eq_lintegral_riemannianJacobian 
         hs.nullMeasurableSet hsO).symm
 
 omit [IsRiemannianManifold I M] in
-/-- A null-measurable carrier `s` inside an open set where a map is locally Lipschitz, with the map
-injective on `s`, contains a measurable carrier `t` equal to `s` almost everywhere, whose image
-agrees almost everywhere with that of `s`. The map restricts to a measurable embedding of `t`, and
-its Riemannian Jacobian is almost everywhere measurable on `t`. -/
+/-- A null-measurable carrier {lean}`s` inside an open set where a map is locally Lipschitz, with
+the map injective on {lean}`s`, contains a measurable carrier $`t` equal to {lean}`s` almost
+everywhere, whose image agrees almost everywhere with that of {lean}`s`. The map restricts to a
+measurable embedding of $`t`, and its Riemannian Jacobian is almost everywhere measurable on $`t`.
+-/
 private theorem exists_measurableSet_injective_patch {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : OrthonormalBasis ι ℝ F) {f : F → M} {O s : Set F} (hO : IsOpen O)
     (hf : LocallyLipschitzOn O f) (hs : NullMeasurableSet s volume) (hsO : s ⊆ O)
@@ -408,7 +418,7 @@ theorem setIntegral_euclideanHausdorffMeasure_image_of_injOn
         ht.nullMeasurableSet (hts.trans hsO) (hi.mono hts)) g
 
 /-- The pushforward identity of
-`map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn` holds on a
+{name}`map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injOn` holds on a
 carrier that agrees almost everywhere with its interior, for a parametrization locally Lipschitz
 and injective on the carrier. -/
 theorem
@@ -425,7 +435,7 @@ map_withDensity_riemannianJacobian_eq_euclideanHausdorffMeasure_restrict_of_injO
     subset_rfl (hi.mono interior_subset)
 
 /-- The lower integral change of variables of
-`setLIntegral_euclideanHausdorffMeasure_image_of_injOn` holds on a carrier that agrees almost
+{name}`setLIntegral_euclideanHausdorffMeasure_image_of_injOn` holds on a carrier that agrees almost
 everywhere with its interior, for a parametrization locally Lipschitz and injective on the
 carrier. -/
 theorem setLIntegral_euclideanHausdorffMeasure_image_of_injOn_of_ae_eq_interior
@@ -439,7 +449,7 @@ theorem setLIntegral_euclideanHausdorffMeasure_image_of_injOn_of_ae_eq_interior
     (hf.mono interior_subset) isOpen_interior.measurableSet.nullMeasurableSet subset_rfl
     (hi.mono interior_subset) g
 
-/-- The integrability criterion of `integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn`
+/-- The integrability criterion of {name}`integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn`
 holds on a carrier that agrees almost everywhere with its interior, for a parametrization locally
 Lipschitz and injective on the carrier. -/
 theorem integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn_of_ae_eq_interior
@@ -453,7 +463,7 @@ theorem integrableOn_euclideanHausdorffMeasure_image_iff_of_injOn_of_ae_eq_inter
     (hf.mono interior_subset) isOpen_interior.measurableSet.nullMeasurableSet subset_rfl
     (hi.mono interior_subset) g
 
-/-- The Bochner change of variables of `setIntegral_euclideanHausdorffMeasure_image_of_injOn`
+/-- The Bochner change of variables of {name}`setIntegral_euclideanHausdorffMeasure_image_of_injOn`
 holds on a carrier that agrees almost everywhere with its interior, for a parametrization locally
 Lipschitz and injective on the carrier. -/
 theorem setIntegral_euclideanHausdorffMeasure_image_of_injOn_of_ae_eq_interior

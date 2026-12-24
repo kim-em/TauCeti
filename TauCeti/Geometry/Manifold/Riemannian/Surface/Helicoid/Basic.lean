@@ -10,12 +10,14 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # Helicoids with arbitrary pitch
 
-The parametrization `(u,v) ↦ (v cos u, v sin u, a u)` on the standard Euclidean plane has
+The parametrization $`(u,v) \mapsto (v \cos u, v \sin u, a u)` on the standard Euclidean plane has
 first fundamental form
-`(a²+v²)du²+dv²`. The differential is injective exactly when the pitch or the signed radial
+$`(a^2+v^2)du^2+dv^2`. The differential is injective exactly when the pitch or the signed radial
 parameter is nonzero. At zero pitch on the axis, the angular coordinate vector lies in its kernel.
 
 Based on Yangyang Li's formalization of the arbitrary-pitch helicoid in
@@ -23,7 +25,7 @@ Based on Yangyang Li's formalization of the arbitrary-pitch helicoid in
 
 ## References
 
-* M. P. do Carmo, *Differential Geometry of Curves and Surfaces*, Chapter 3.
+* M. P. do Carmo, _Differential Geometry of Curves and Surfaces_, Chapter 3.
 -/
 
 public noncomputable section
@@ -35,7 +37,8 @@ namespace TauCeti.Helicoid
 local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-/-- The helicoid of pitch `a`, obtained from planar polar coordinates by adding height `au`. -/
+/-- The helicoid of pitch {lean}`a`, obtained from planar polar coordinates by adding height $`au`.
+-/
 def parametrization (a : ℝ) (p : E₂) : E₃ :=
   SurfaceOfRevolution.parametrization id (fun _ ↦ 0) (euclideanPlaneEquivProdL p) +
     (a * p 0) • EuclideanSpace.basisFun (Fin 3) ℝ 2
@@ -49,7 +52,7 @@ theorem parametrization_apply (a : ℝ) (p : E₂) :
   simp only [parametrization, euclideanPlaneEquivProdL_apply,
     SurfaceOfRevolution.parametrization_def, id_eq, zero_smul, add_zero]
 
-/-- The helicoid parametrization is `C^n` for every order, including analytic, and every pitch. -/
+/-- The helicoid parametrization is $`C^n` for every order, including analytic, and every pitch. -/
 theorem contDiff_parametrization (a : ℝ) {n : ℕ∞ω} : ContDiff ℝ n (parametrization a) := by
   unfold parametrization
   exact ((SurfaceOfRevolution.contDiff_parametrization contDiff_id contDiff_const).comp
@@ -91,7 +94,7 @@ theorem fderiv_parametrization (a : ℝ) (p w : E₂) :
     (differentiableAt_const 0),
     deriv_id, deriv_const, id_eq, zero_mul, zero_smul, add_zero, one_mul]
 
-/-- The first fundamental form of the helicoid is diagonal with coefficients `a²+v²,1`. -/
+/-- The first fundamental form of the helicoid is diagonal with coefficients $`a^2+v^2,1`. -/
 @[simp] theorem inner_fderiv_parametrization (a : ℝ) (p w z : E₂) :
     inner ℝ (fderiv ℝ (parametrization a) p w) (fderiv ℝ (parametrization a) p z) =
       (a ^ 2 + p 1 ^ 2) * w 0 * z 0 + w 1 * z 1 := by

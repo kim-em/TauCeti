@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Pullback.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced metric on an intrinsic normal bundle
@@ -22,26 +25,31 @@ without choosing a global normal frame.
 
 Without an ambient metric, the normal bundle of a smooth embedding of a σ-compact manifold into a
 Hausdorff manifold still carries a smooth fibre metric
-(`SmoothEmbedding.nonempty_contMDiffRiemannianMetric_normalSpace`), by the existence of
-Riemannian metrics on smooth vector bundles.
+({forward (full := TauCeti.SmoothEmbedding.nonempty_contMDiffRiemannianMetric_normalSpace)}`SmoothEmbedding.nonempty_contMDiffRiemannianMetric_normalSpace`),
+by the existence of Riemannian metrics on smooth vector bundles.
 
-Normal metrics pull back along ambient maps. Let `f : M → N` and `g : M → N'` be smooth
-embeddings of the same manifold and `v : N → N'` a `C^(r + 1)` map with `v ∘ f = g` whose
-differential is invertible along `f`, such as a diffeomorphism carrying `f` to `g`. The normal maps
-induced by `dv` form a `C^r` diffeomorphism of the normal bundles
-(`SmoothEmbedding.normalBundleDiffeomorphOfComp`), so a `C^r` fibre metric `μ` on the normal
-bundle of `g` pulls back to a `C^r` fibre metric on the normal bundle of `f`
-(`SmoothEmbedding.comapNormalContMDiffRiemannianMetric`) for which these normal maps are isometries
-(`SmoothEmbedding.comapNormalContMDiffRiemannianMetric_inner`). Constructions on the normal bundle
-that depend on a fibre metric, such as the negative normal bundle of a Morse–Bott critical
-submanifold and its disc bundles, can then be compared along `v` for metrics that correspond.
+Normal metrics pull back along ambient maps. Let $`f : M \to N` and $`g : M \to N'` be smooth
+embeddings of the same manifold and $`v : N \to N'` a $`C^{r + 1}` map with $`v \circ f = g` whose
+differential is invertible along $`f`, such as a diffeomorphism carrying $`f` to $`g`. The normal
+maps induced by $`dv` form a $`C^r` diffeomorphism of the normal bundles
+({name (full := TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfComp)}`SmoothEmbedding.normalBundleDiffeomorphOfComp`),
+so a $`C^r` fibre metric $`\mu` on the normal bundle of $`g` pulls back to a $`C^r` fibre metric on
+the normal bundle of $`f`
+({forward (full := TauCeti.SmoothEmbedding.comapNormalContMDiffRiemannianMetric)}`SmoothEmbedding.comapNormalContMDiffRiemannianMetric`)
+for which these normal maps are isometries
+({forward (full := TauCeti.SmoothEmbedding.comapNormalContMDiffRiemannianMetric_inner)}`SmoothEmbedding.comapNormalContMDiffRiemannianMetric_inner`).
+Constructions on the normal bundle that depend on a fibre metric, such as the negative normal bundle
+of a Morse–Bott critical submanifold and its disc bundles, can then be compared along $`v` for
+metrics that correspond.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 
-The construction uses `SmoothEmbedding.normalSpaceOrthogonalComplementEquiv` and the total-space
-regularity theorem `SmoothEmbedding.contMDiff_normalRepresentative`.
+The construction uses
+{name (full := TauCeti.SmoothEmbedding.normalSpaceOrthogonalComplementEquiv)}`SmoothEmbedding.normalSpaceOrthogonalComplementEquiv`
+and the total-space regularity theorem
+{name (full := TauCeti.SmoothEmbedding.contMDiff_normalRepresentative)}`SmoothEmbedding.contMDiff_normalRepresentative`.
 -/
 
 public noncomputable section
@@ -140,8 +148,8 @@ private theorem contMDiffOn_normalMetric_localFrame (f : SmoothEmbedding I J n M
       (w := fun y => f.normalRepresentative y hn (e.localFrame b j y)) hi hj
   simpa only [normalRiemannianMetric_inner] using hpair
 
-/-- The induced normal metric is `C^m` for a `C^n` embedding with `m + 1 ≤ n` into a manifold
-with a `C^m` Riemannian metric. No compactness, boundarylessness or normal framing is required. -/
+/-- The induced normal metric is $`C^m` for a $`C^n` embedding with $`m + 1 \le n` into a manifold
+with a $`C^m` Riemannian metric. No compactness, boundarylessness or normal framing is required. -/
 def normalContMDiffRiemannianMetric (f : SmoothEmbedding I J n M N)
     (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E) :
@@ -193,7 +201,7 @@ theorem toRiemannianMetric_normalContMDiffRiemannianMetric
       f.normalRiemannianMetric hn :=
   (rfl)
 
-/-- The fibrewise normal metric varies `C^m` in the intrinsic normal bundle atlas. -/
+/-- The fibrewise normal metric varies $`C^m` in the intrinsic normal bundle atlas. -/
 theorem isContMDiffRiemannianBundle_normalRiemannianMetric
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E) :
@@ -230,10 +238,10 @@ variable {E V P H G M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-/-- **Existence of smooth normal metrics.** The intrinsic normal bundle of a smooth embedding of a
+/-- *Existence of smooth normal metrics.* The intrinsic normal bundle of a smooth embedding of a
 σ-compact manifold into a Hausdorff manifold carries a smooth fibre metric. No ambient metric is
 needed: this is the existence of Riemannian metrics on smooth vector bundles
-(`TauCeti.nonempty_contMDiffRiemannianMetric`). -/
+({name}`TauCeti.nonempty_contMDiffRiemannianMetric`). -/
 theorem nonempty_contMDiffRiemannianMetric_normalSpace [T2Space N] [SigmaCompactSpace M]
     (f : SmoothEmbedding I J ∞ M N) (hn : (∞ : ℕ∞ω) ≠ 0)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E) :
@@ -273,12 +281,12 @@ variable {E V V' P P' H G G' M N N' : Type*}
   (hdim' : Module.finrank ℝ P' = Module.finrank ℝ V' - Module.finrank ℝ E)
   (hv : ContMDiff J J' (r + 1) v)
 
-/-- **The pullback of a normal metric along an ambient map.** Let `f : M → N` and `g : M → N'` be
-smooth embeddings of the same manifold and `v : N → N'` a `C^(r + 1)` map with `v ∘ f = g` whose
-differential is invertible at every point of `f`. A `C^r` fibre metric `μ` on the normal bundle of
-`g` pulls back along the normal maps induced by `dv` (`normalSpaceEquivOfComp`) to a `C^r` fibre
-metric on the normal bundle of `f`, for which these normal maps are isometries
-(`comapNormalContMDiffRiemannianMetric_inner`). -/
+/-- *The pullback of a normal metric along an ambient map.* Let $`f : M \to N` and $`g : M \to N'`
+be smooth embeddings of the same manifold and $`v : N \to N'` a $`C^{r + 1}` map with
+$`v \circ f = g` whose differential is invertible at every point of {lean}`f`. A $`C^r` fibre metric
+{lean}`μ` on the normal bundle of {lean}`g` pulls back along the normal maps induced by $`dv`
+({name}`normalSpaceEquivOfComp`) to a $`C^r` fibre metric on the normal bundle of {lean}`f`, for
+which these normal maps are isometries ({forward}`comapNormalContMDiffRiemannianMetric_inner`). -/
 def comapNormalContMDiffRiemannianMetric
     (μ : haveI : IsManifold I 1 M := .of_le (n := r + 1) le_add_self
       haveI : IsManifold J' 1 N' := .of_le (n := r + 1) le_add_self
@@ -302,8 +310,9 @@ def comapNormalContMDiffRiemannianMetric
       (f.normalBundleDiffeomorphOfComp g hn hn' hvi h hfn hgn hdim hdim' hv).contMDiff.congr
         fun p ↦ by simp
 
-/-- The pulled-back normal metric pairs two normal vectors of `f` by pairing their images under the
-normal map induced by `dv`: the normal maps are isometries from the pulled-back metric to `μ`. -/
+/-- The pulled-back normal metric pairs two normal vectors of {lean}`f` by pairing their images
+under the normal map induced by $`dv`: the normal maps are isometries from the pulled-back metric to
+{lean}`μ`. -/
 @[simp]
 theorem comapNormalContMDiffRiemannianMetric_inner
     (μ : haveI : IsManifold I 1 M := .of_le (n := r + 1) le_add_self

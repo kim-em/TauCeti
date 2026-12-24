@@ -10,46 +10,51 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The round metric in stereographic coordinates
 
-Let `v` be a unit vector of a real inner product space `E` of dimension `n + 1`. Mathlib's
-stereographic projection `stereographic' n v` from `v` is a chart of the unit sphere `Sⁿ` with
-values in `ℝⁿ`; it projects onto the hyperplane orthogonal to `v` through `-v`, so its inverse is
+Let $`v` be a unit vector of a real inner product space $`E` of dimension $`n + 1`. Mathlib's
+stereographic projection {name}`stereographic'` applied to $`n` and $`v` from $`v` is a chart of the
+unit sphere $`S^n` with values in $`\mathbb{R}^n`; it projects onto the hyperplane orthogonal to
+$`v` through $`-v`, so its inverse is
 
-`σ⁻¹(w) = (‖w‖² + 4)⁻¹ (4 w + (‖w‖² - 4) v)`
+$`\sigma^{-1}(w) = (\|w\|^2 + 4)^{-1} (4 w + (\|w\|^2 - 4) v)`
 
-(`stereoInvFunAux`), up to the linear isometry of `(ℝ ∙ v)ᗮ` with `ℝⁿ` used by
-`stereographic'`. This file proves that `σ⁻¹` is conformal, and computes its conformal factor:
-for `w`, `a`, `b` orthogonal to `v`,
+({name}`stereoInvFunAux`), up to the linear isometry of $`(\mathbb{R} \cdot v)^\perp` with
+$`\mathbb{R}^n` used by {name}`stereographic'`. This file proves that $`\sigma^{-1}` is conformal,
+and computes its conformal factor: for $`w`, $`a`, $`b` orthogonal to $`v`,
 
-`⟪dσ⁻¹_w a, dσ⁻¹_w b⟫ = (4 / (‖w‖² + 4))² ⟪a, b⟫`.
+$`\langle d\sigma^{-1}_w(a), d\sigma^{-1}_w(b) \rangle = (4 / (\|w\|^2 + 4))^2 \langle a, b \rangle`.
 
-Equivalently, the round metric of the sphere (`TauCeti.sphereRoundMetric`) reads in the
-stereographic chart as `(4 / (‖y‖² + 4))²` times the Euclidean metric of `ℝⁿ`. For the more common
-projection onto the equatorial hyperplane, which is `y ↦ σ⁻¹(2 y)`, the factor is the familiar
-`(2 / (1 + ‖y‖²))²`.
+Equivalently, the round metric of the sphere ({name}`TauCeti.sphereRoundMetric`) reads in the
+stereographic chart as $`(4 / (\|y\|^2 + 4))^2` times the Euclidean metric of $`\mathbb{R}^n`. For
+the more common projection onto the equatorial hyperplane, which is $`y \mapsto \sigma^{-1}(2 y)`,
+the factor is the familiar $`(2 / (1 + \|y\|^2))^2`.
 
 ## Main results
 
-* `TauCeti.fderiv_stereoInvFunAux_apply`: the differential of `σ⁻¹`.
-* `TauCeti.inner_fderiv_stereoInvFunAux`: the conformal factor of `σ⁻¹` on the hyperplane
-  orthogonal to `v`.
-* `TauCeti.inner_fderiv_stereoInvFunAux_two_smul`: the conformal factor `(2 / (1 + ‖y‖²))²` of
-  `y ↦ σ⁻¹ (2 J y)` for a linear isometry `J` into that hyperplane.
-* `TauCeti.inner_fderiv_subtypeVal_comp_stereographic'_symm`: the conformal factor of the inverse
-  of the stereographic chart `stereographic' n v`, read in `E`.
-* `TauCeti.inner_mfderiv_stereographic'_symm`: the round metric pulled back along the inverse of
-  the stereographic chart `stereographic' n v`.
-* `TauCeti.inner_mvfderiv_subtypeVal_sphere`: at the centre of the preferred chart, the differential
-  of the inclusion of the sphere is an isometry from the chart coordinates.
+* {forward}`TauCeti.fderiv_stereoInvFunAux_apply`: the differential of $`\sigma^{-1}`.
+* {forward}`TauCeti.inner_fderiv_stereoInvFunAux`: the conformal factor of $`\sigma^{-1}` on the
+  hyperplane orthogonal to $`v`.
+* {forward}`TauCeti.inner_fderiv_stereoInvFunAux_two_smul`: the conformal factor
+  $`(2 / (1 + \|y\|^2))^2` of $`y \mapsto \sigma^{-1}(2 J(y))` for a linear isometry $`J` into that
+  hyperplane.
+* {forward}`TauCeti.inner_fderiv_subtypeVal_comp_stereographic'_symm`: the conformal factor of the
+  inverse of the stereographic chart {name}`stereographic'` applied to $`n` and $`v`, read in $`E`.
+* {forward}`TauCeti.inner_mfderiv_stereographic'_symm`: the round metric pulled back along the
+  inverse of the stereographic chart {name}`stereographic'` applied to $`n` and $`v`.
+* {forward}`TauCeti.inner_mvfderiv_subtypeVal_sphere`: at the centre of the preferred chart, the
+  differential of the inclusion of the sphere is an isometry from the chart coordinates.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 3
   (stereographic coordinates on the round sphere).
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 3.
 -/
 
@@ -64,8 +69,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : E}
 
-/-- The differential at `w` of the inverse `stereoInvFunAux v` of stereographic projection, which
-is `w ↦ (‖w‖² + 4)⁻¹ (4 w + (‖w‖² - 4) v)`. -/
+/-- The differential at {lean}`w` of the inverse {lean}`stereoInvFunAux v` of stereographic
+projection, which is $`w \mapsto (\|w\|^2 + 4)^{-1} (4 w + (\|w\|^2 - 4) v)`. -/
 theorem fderiv_stereoInvFunAux_apply (v w a : E) :
     fderiv ℝ (stereoInvFunAux v) w a =
       (‖w‖ ^ 2 + 4)⁻¹ • ((4 : ℝ) • a + (2 * ⟪w, a⟫_ℝ) • v) -
@@ -81,9 +86,11 @@ theorem fderiv_stereoInvFunAux_apply (v w a : E) :
     coe_innerSL_apply, nsmul_eq_mul, Nat.cast_ofNat, neg_apply, smul_eq_mul]
   module
 
-/-- **Inverse stereographic projection is conformal.** For a unit vector `v` and vectors `w`, `a`,
-`b` orthogonal to `v`, the differential of `σ⁻¹ = stereoInvFunAux v` at `w` satisfies
-`⟪dσ⁻¹_w a, dσ⁻¹_w b⟫ = (4 / (‖w‖² + 4))² ⟪a, b⟫`. -/
+/-- *Inverse stereographic projection is conformal.* For a unit vector {lean}`v` and vectors
+{lean}`w`, {lean}`a`, {lean}`b` orthogonal to {lean}`v`, the differential of
+$`\sigma^{-1} = \operatorname{stereoInvFunAux}(v)` at {lean}`w` satisfies
+$`\langle d\sigma^{-1}_w(a), d\sigma^{-1}_w(b) \rangle = (4 / (\|w\|^2 + 4))^2 \langle a, b \rangle`.
+-/
 theorem inner_fderiv_stereoInvFunAux (hv : ‖v‖ = 1) {w a b : E} (hw : w ∈ (ℝ ∙ v)ᗮ)
     (ha : a ∈ (ℝ ∙ v)ᗮ) (hb : b ∈ (ℝ ∙ v)ᗮ) :
     ⟪fderiv ℝ (stereoInvFunAux v) w a, fderiv ℝ (stereoInvFunAux v) w b⟫_ℝ =
@@ -97,9 +104,11 @@ theorem inner_fderiv_stereoInvFunAux (hv : ‖v‖ = 1) {w a b : E} (hw : w ∈ 
   field_simp
   ring
 
-/-- **The conformal factor of equatorial stereographic coordinates.** For a unit vector `v` and a
-linear isometry `J` of a real inner product space `F` into the hyperplane orthogonal to `v`, the
-map `y ↦ σ⁻¹ (2 J y)` satisfies `⟪dσ⁻¹ a, dσ⁻¹ b⟫ = (2 / (1 + ‖y‖²))² ⟪a, b⟫` at `y`. -/
+/-- *The conformal factor of equatorial stereographic coordinates.* For a unit vector {lean}`v` and
+a linear isometry {lean}`J` of a real inner product space {lean}`F` into the hyperplane orthogonal
+to {lean}`v`, the map $`y \mapsto \sigma^{-1}(2 J(y))` satisfies
+$`\langle d\sigma^{-1}(a), d\sigma^{-1}(b) \rangle = (2 / (1 + \|y\|^2))^2 \langle a, b \rangle` at
+{lean}`y`. -/
 theorem inner_fderiv_stereoInvFunAux_two_smul {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] (hv : ‖v‖ = 1) (J : F →ₗᵢ[ℝ] E) (hJ : ∀ c, J c ∈ (ℝ ∙ v)ᗮ)
     (y a b : F) :
@@ -122,9 +131,9 @@ theorem inner_fderiv_stereoInvFunAux_two_smul {F : Type*} [NormedAddCommGroup F]
 
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-/-- **The inverse stereographic chart is conformal.** Read in `E`, the inverse of the
-stereographic chart `stereographic' n v` of the unit sphere scales the Euclidean inner product of
-`ℝⁿ` by `(4 / (‖y‖² + 4))²` at `y`. -/
+/-- *The inverse stereographic chart is conformal.* Read in {lean}`E`, the inverse of the
+stereographic chart {lean}`stereographic' n v` of the unit sphere scales the Euclidean inner product
+of $`\mathbb{R}^n` by $`(4 / (\|y\|^2 + 4))^2` at {lean}`y`. -/
 theorem inner_fderiv_subtypeVal_comp_stereographic'_symm (v : sphere (0 : E) 1)
     (y a b : EuclideanSpace ℝ (Fin n)) :
     ⟪fderiv ℝ (((↑) : sphere (0 : E) 1 → E) ∘ (stereographic' n v).symm) y a,
@@ -149,9 +158,9 @@ theorem inner_fderiv_subtypeVal_comp_stereographic'_symm (v : sphere (0 : E) 1)
     Submodule.norm_coe, LinearIsometryEquiv.norm_map, ← Submodule.coe_inner,
     LinearIsometryEquiv.inner_map_map]
 
-/-- **The round metric in stereographic coordinates.** Pulled back along the inverse of the
-stereographic chart `stereographic' n v` of the unit sphere, the round metric is
-`(4 / (‖y‖² + 4))²` times the Euclidean metric of `ℝⁿ` at `y`. -/
+/-- *The round metric in stereographic coordinates.* Pulled back along the inverse of the
+stereographic chart {lean}`stereographic' n v` of the unit sphere, the round metric is
+$`(4 / (\|y\|^2 + 4))^2` times the Euclidean metric of $`\mathbb{R}^n` at {lean}`y`. -/
 theorem inner_mfderiv_stereographic'_symm (v : sphere (0 : E) 1)
     (y a b : EuclideanSpace ℝ (Fin n)) :
     inner ℝ (mfderiv (𝓡 n) (𝓡 n) (stereographic' n v).symm y a)
@@ -169,11 +178,11 @@ theorem inner_mfderiv_stereographic'_symm (v : sphere (0 : E) 1)
     rfl
   rw [inner_tangentSpace_sphere, hd a, hd b, inner_fderiv_subtypeVal_comp_stereographic'_symm]
 
-/-- **The preferred chart is isometric at its centre.** The preferred chart of the unit sphere at
-`x` is stereographic projection from `-x`, which sends `x` to the origin, where the conformal factor
-`(4 / (‖y‖² + 4))²` is one. So the differential at `x` of the inclusion of the sphere preserves the
-Euclidean inner product of the chart coordinates `tangentSpaceCastModel (𝓡 n) x` of tangent
-vectors. -/
+/-- *The preferred chart is isometric at its centre.* The preferred chart of the unit sphere at
+{lean}`x` is stereographic projection from $`-x`, which sends {lean}`x` to the origin, where the
+conformal factor $`(4 / (\|y\|^2 + 4))^2` is one. So the differential at {lean}`x` of the inclusion
+of the sphere preserves the Euclidean inner product of the chart coordinates
+{lean}`tangentSpaceCastModel (𝓡 n) x` of tangent vectors. -/
 theorem inner_mvfderiv_subtypeVal_sphere (x : sphere (0 : E) 1) (a b : TangentSpace (𝓡 n) x) :
     inner ℝ (mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) x a)
         (mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) x b) =

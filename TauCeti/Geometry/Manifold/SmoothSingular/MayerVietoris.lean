@@ -9,76 +9,82 @@ public import TauCeti.AlgebraicTopology.SimplicialSet.Subcomplex
 public import TauCeti.AlgebraicTopology.Singular.MayerVietoris.Basic
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Subcomplex
 public import TauCeti.Geometry.Manifold.SmoothSingular.Subdivision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of smooth singular chains
 
-Let `M` be a manifold and let `U` and `V` be open subsets. This file proves that if the inclusion
-of smooth singular chains into singular chains is a quasi-isomorphism on `U`, on `V` and on
-`U ∩ V`, then it is one on `U ∪ V`
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_sup`). This is the binary-union
-hypothesis of Mayer–Vietoris induction (`TauCeti.mayerVietoris_induction`) for the comparison of
-smooth with singular homology; the disjoint-union hypothesis is
-`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iSup`.
+Let $`M` be a manifold and let $`U` and $`V` be open subsets. This file proves that if the inclusion
+of smooth singular chains into singular chains is a quasi-isomorphism on $`U`, on $`V` and on
+$`U \cap V`, then it is one on $`U \cup V`
+({forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_sup`). This is the
+binary-union hypothesis of Mayer–Vietoris induction
+({name (scope := "TauCeti.Topology.MayerVietoris")}`TauCeti.mayerVietoris_induction`) for the
+comparison of smooth with singular homology; the disjoint-union hypothesis is
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.Additivity")}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iSup`.
 
-Write `W = U ∪ V` and `S` for the smooth singular simplices of `W`. Inside the singular simplicial
-set of `W`, the simplices lying in `U ∩ V`, in `U` and in `V` and the simplices lying in `U` or in
-`V` form a bicartesian square of subcomplexes (`TopCat.bicartSq_range_toSSet_map_inclusion`), and
-intersecting it with `S` gives the bicartesian square of the corresponding smooth simplices
-(`Lattice.BicartSq.inf_left`). Its corners are the smooth simplices of `U ∩ V`, of
-`U` and of `V`: a singular simplex of `W` lying in `U` is smooth exactly when it is smooth as a
-simplex of `U` (`TauCeti.range_smoothSingularSubcomplexMap_inclusion_ι`). The inclusion of the
-smooth square into the singular square is a map of Mayer–Vietoris short exact sequences of chain
-complexes. By hypothesis it is a quasi-isomorphism on the first two terms
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff_homOfLE`), hence on the third,
-the chains of simplices lying in `U` or in `V`
-(`SSet.quasiIso_chainComplexMap_homOfLE_inf_of_bicartSq`). The small-chain theorems, for singular
-chains and for the affinely stable subcomplex `S`, identify the homology of those chains with the
-singular and the smooth singular homology of `W`
-(`TauCeti.quasiIso_chainComplexMap_ι_iff_homOfLE_inf_smallSingularSubcomplex`), which gives the
-conclusion.
+Write $`W = U \cup V` and $`S` for the smooth singular simplices of $`W`. Inside the singular
+simplicial set of $`W`, the simplices lying in $`U \cap V`, in $`U` and in $`V` and the simplices
+lying in $`U` or in $`V` form a bicartesian square of subcomplexes
+({name}`TopCat.bicartSq_range_toSSet_map_inclusion`), and intersecting it with $`S` gives the
+bicartesian square of the corresponding smooth simplices ({name}`Lattice.BicartSq.inf_left`). Its
+corners are the smooth simplices of $`U \cap V`, of $`U` and of $`V`: a singular simplex of $`W`
+lying in $`U` is smooth exactly when it is smooth as a simplex of $`U`
+({name}`TauCeti.range_smoothSingularSubcomplexMap_inclusion_ι`). The inclusion of the smooth square
+into the singular square is a map of Mayer–Vietoris short exact sequences of chain complexes. By
+hypothesis it is a quasi-isomorphism on the first two terms
+({forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff_homOfLE`), hence on the
+third, the chains of simplices lying in $`U` or in $`V`
+({name}`SSet.quasiIso_chainComplexMap_homOfLE_inf_of_bicartSq`). The small-chain theorems, for
+singular chains and for the affinely stable subcomplex $`S`, identify the homology of those chains
+with the singular and the smooth singular homology of $`W`
+({name}`TauCeti.quasiIso_chainComplexMap_ι_iff_homOfLE_inf_smallSingularSubcomplex`), which gives
+the conclusion.
 
-A singular simplex of an open set `U` is smooth in `U` precisely when its image in `M` is smooth,
-so the smooth singular subcomplexes of `U ⊓ V`, `U`, and `V` form a pushout square with the
-subcomplex `TauCeti.smallSmoothSingularSubcomplex I ![(U : Set M), (V : Set M)]` of smooth singular
-simplices of `M` whose image lies in `U` or in `V`
-(`TauCeti.isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex`). When
-`U ⊔ V = ⊤`, the small-chain theorem for affinely stable subcomplexes
-(`TauCeti.subcomplexSmallHomologyIso`) identifies the homology of this subcomplex with the smooth
-singular homology of `M`; combined with the Mayer–Vietoris sequence of a pushout of simplicial sets
-this gives the Mayer–Vietoris long exact sequence of smooth singular homology, with connecting
-morphism `TauCeti.smoothMayerVietorisδ`, compatible with the singular Mayer–Vietoris connecting
-morphism (`TauCeti.smoothMayerVietorisδ_ι`).
+A singular simplex of an open set $`U` is smooth in $`U` precisely when its image in $`M` is smooth,
+so the smooth singular subcomplexes of $`U \sqcap V`, $`U`, and $`V` form a pushout square with the
+subcomplex {forward}`TauCeti.smallSmoothSingularSubcomplex` of the family $`(U, V)`, the subcomplex
+of smooth singular simplices of $`M` whose image lies in $`U` or in $`V`
+({forward}`TauCeti.isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex`). When
+$`U \sqcup V = \top`, the small-chain theorem for affinely stable subcomplexes
+({name}`TauCeti.subcomplexSmallHomologyIso`) identifies the homology of this subcomplex with the
+smooth singular homology of $`M`; combined with the Mayer–Vietoris sequence of a pushout of
+simplicial sets this gives the Mayer–Vietoris long exact sequence of smooth singular homology, with
+connecting morphism {forward}`TauCeti.smoothMayerVietorisδ`, compatible with the singular
+Mayer–Vietoris connecting morphism ({forward}`TauCeti.smoothMayerVietorisδ_ι`).
 
-No `IsManifold` hypothesis on `M`, Hausdorff property or finite-dimensionality is used.
+No {name}`IsManifold` hypothesis on $`M`, Hausdorff property or finite-dimensionality is used.
 
 ## Main results
 
-* `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff_homOfLE`: for open sets
-  `U ≤ W`, the inclusion of smooth into singular chains of `U` is a quasi-isomorphism exactly when
-  that of the smooth simplices of `W` lying in `U` into all singular simplices of `W` lying in `U`
-  is.
-* `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_sup`: the Mayer–Vietoris step of the
-  comparison of smooth and singular chains.
-* `TauCeti.smallSmoothSingularSubcomplex`, `TauCeti.mem_smallSmoothSingularSubcomplex_iff`, and
-  `TauCeti.toSmallSmoothSingularSubcomplex`: the subcomplex of smooth singular simplices
+* {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff_homOfLE`: for open sets
+  $`U \le W`, the inclusion of smooth into singular chains of $`U` is a quasi-isomorphism exactly
+  when that of the smooth simplices of $`W` lying in $`U` into all singular simplices of $`W` lying
+  in $`U` is.
+* {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_sup`: the Mayer–Vietoris
+  step of the comparison of smooth and singular chains.
+* {forward}`TauCeti.smallSmoothSingularSubcomplex`,
+  {forward}`TauCeti.mem_smallSmoothSingularSubcomplex_iff`, and
+  {forward}`TauCeti.toSmallSmoothSingularSubcomplex`: the subcomplex of smooth singular simplices
   subordinate to a family of subsets, its membership characterization, and the map into it from an
   open subset contained in a member of the family.
-* `TauCeti.isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex`: the pushout
-  square of smooth singular subcomplexes for two open sets.
-* `TauCeti.smoothMayerVietorisδ`, `TauCeti.smoothMayerVietoris_exact₁`,
-  `TauCeti.smoothMayerVietoris_exact₂`, `TauCeti.smoothMayerVietoris_exact₃`: the Mayer–Vietoris
-  connecting morphism and long exact sequence in smooth singular homology, compatible with singular
-  Mayer–Vietoris via `TauCeti.smoothMayerVietorisδ_ι`.
-* `TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_sup_eq_top`: the binary-cover
-  step of the comparison: for `U ⊔ V = ⊤`, quasi-isomorphisms on `U`, `V` and `U ⊓ V` give one on
-  `M`.
+* {forward}`TauCeti.isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex`: the
+  pushout square of smooth singular subcomplexes for two open sets.
+* {forward}`TauCeti.smoothMayerVietorisδ`, {forward}`TauCeti.smoothMayerVietoris_exact₁`,
+  {forward}`TauCeti.smoothMayerVietoris_exact₂`, {forward}`TauCeti.smoothMayerVietoris_exact₃`: the
+  Mayer–Vietoris connecting morphism and long exact sequence in smooth singular homology, compatible
+  with singular Mayer–Vietoris via {forward}`TauCeti.smoothMayerVietorisδ_ι`.
+* {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_sup_eq_top`: the
+  binary-cover step of the comparison: for $`U \sqcup V = \top`, quasi-isomorphisms on $`U`, $`V`
+  and $`U \sqcap V` give one on $`M`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, proof of Theorem 18.7 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, proof of Theorem 18.7 (the
   Mayer–Vietoris step of the comparison of smooth and singular homology).
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the Mayer–Vietoris sequences.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the Mayer–Vietoris sequences.
 -/
 
 public section
@@ -103,10 +109,10 @@ variable {C : Type v} [Category.{w} C] [Preadditive C] [HasCoproducts.{u} C]
   [CategoryWithHomology C] (R : C)
 
 variable (I) in
-/-- For open sets `U ≤ W` of `M`, the inclusion of smooth singular chains into singular chains of
-`U` is a quasi-isomorphism exactly when the inclusion of the chains of the smooth singular
-simplices of `W` lying in `U` into the chains of all singular simplices of `W` lying in `U` is
-one. The two inclusions are isomorphic as arrows. -/
+/-- For open sets $`U \le W` of {lean}`M`, the inclusion of smooth singular chains into singular
+chains of {lean}`U` is a quasi-isomorphism exactly when the inclusion of the chains of the smooth
+singular simplices of {lean}`W` lying in {lean}`U` into the chains of all singular simplices of
+{lean}`W` lying in {lean}`U` is one. The two inclusions are isomorphic as arrows. -/
 theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_iff_homOfLE :
     QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I U).ι R) ↔
       QuasiIso (SSet.chainComplexMap (SSet.Subcomplex.homOfLE (inf_le_right :
@@ -128,9 +134,10 @@ section MayerVietoris
 
 variable (I) {C : Type v} [Category.{w} C] [Abelian C] [HasCoproducts.{u} C] (R : C)
 
-/-- **The Mayer–Vietoris step of the comparison of smooth and singular chains.** If the inclusion
-of smooth singular chains into singular chains, with coefficients in `R`, is a quasi-isomorphism on
-the open sets `U`, `V` and `U ∩ V` of `M`, then it is a quasi-isomorphism on `U ∪ V`. -/
+/-- *The Mayer–Vietoris step of the comparison of smooth and singular chains.* If the inclusion of
+smooth singular chains into singular chains, with coefficients in {lean}`R`, is a quasi-isomorphism
+on the open sets {lean}`U`, {lean}`V` and $`U \cap V` of {lean}`M`, then it is a quasi-isomorphism
+on $`U \cup V`. -/
 theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_sup (U V : Opens M)
     (hU : QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I U).ι R))
     (hV : QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I V).ι R))
@@ -164,8 +171,8 @@ section Subcomplex
 open SSet.Subcomplex
 
 variable (I) in
-/-- The subcomplex of smooth singular simplices of `M` whose image lies in some member of the
-family `S` of subsets of `M`. -/
+/-- The subcomplex of smooth singular simplices of {lean}`M` whose image lies in some member of the
+family {lean}`S` of subsets of {lean}`M`. -/
 def smallSmoothSingularSubcomplex {ι : Type*} (S : ι → Set M) :
     (TopCat.toSSet.obj (TopCat.of M)).Subcomplex :=
   smoothSingularSubcomplex I M ⊓ (TopCat.of M).smallSingularSubcomplex S
@@ -189,8 +196,8 @@ theorem smallSmoothSingularSubcomplex_le_smallSingularSubcomplex {ι : Type*} (S
     smallSmoothSingularSubcomplex I S ≤ (TopCat.of M).smallSingularSubcomplex S :=
   inf_le_right
 
-/-- A singular simplex lies in `smallSmoothSingularSubcomplex I S` if and only if it is smooth
-and its image is contained in some member of `S`. -/
+/-- A singular simplex lies in {lean}`smallSmoothSingularSubcomplex I S` if and only if it is smooth
+and its image is contained in some member of {lean}`S`. -/
 @[simp]
 theorem mem_smallSmoothSingularSubcomplex_iff {ι : Type*} (S : ι → Set M)
     {k : SimplexCategoryᵒᵖ} (σ : (TopCat.toSSet.obj (TopCat.of M)).obj k) :
@@ -202,8 +209,9 @@ theorem mem_smallSmoothSingularSubcomplex_iff {ι : Type*} (S : ι → Set M)
     mem_smoothSingularSubcomplex_iff, TopCat.mem_smallSingularSubcomplex_iff]
 
 variable (I) in
-/-- For an open subset `V` contained in a member `S i` of a family `S` of subsets of `M`, the map
-from the smooth singular subcomplex of `V` into the small smooth singular subcomplex of `S`. -/
+/-- For an open subset {lean}`V` contained in a member {lean}`S i` of a family {lean}`S` of subsets
+of {lean}`M`, the map from the smooth singular subcomplex of {lean}`V` into the small smooth
+singular subcomplex of {lean}`S`. -/
 def toSmallSmoothSingularSubcomplex {ι : Type*} (S : ι → Set M) {V : Opens M} {i : ι}
     (h : (V : Set M) ⊆ S i) :
     (smoothSingularSubcomplex I V : SSet) ⟶ (smallSmoothSingularSubcomplex I S : SSet) :=
@@ -218,8 +226,9 @@ def toSmallSmoothSingularSubcomplex {ι : Type*} (S : ι → Set M) {V : Opens M
         TauCeti.TopCat.toSSetObjEquiv_toSSet_map_app, ContinuousMap.coe_comp, Set.range_comp]
       exact ⟨i, (Set.image_subset_range _ _).trans (Subtype.range_coe.trans_subset h)⟩)
 
-/-- Composing `toSmallSmoothSingularSubcomplex` with the inclusion into all singular simplices of
-`M` recovers the inclusion of smooth simplices of `V` followed by the subspace map. -/
+/-- Composing {name}`toSmallSmoothSingularSubcomplex` with the inclusion into all singular simplices
+of {lean}`M` recovers the inclusion of smooth simplices of {lean}`V` followed by the subspace map.
+-/
 @[reassoc (attr := simp)]
 theorem toSmallSmoothSingularSubcomplex_ι {ι : Type*} (S : ι → Set M) {V : Opens M} {i : ι}
     (h : (V : Set M) ⊆ S i) :
@@ -228,8 +237,8 @@ theorem toSmallSmoothSingularSubcomplex_ι {ι : Type*} (S : ι → Set M) {V : 
         TopCat.toSSet.map (TopCat.ofHom (ContinuousMap.subtypeVal (V : Set M))) :=
   SSet.Subcomplex.lift_ι _ _
 
-/-- Composing `toSmallSmoothSingularSubcomplex` with the inclusion into all smooth singular
-simplices of `M` gives the map of smooth singular subcomplexes induced by `V ⊆ M`. -/
+/-- Composing {name}`toSmallSmoothSingularSubcomplex` with the inclusion into all smooth singular
+simplices of {lean}`M` gives the map of smooth singular subcomplexes induced by $`V \subseteq M`. -/
 @[reassoc (attr := simp)]
 theorem toSmallSmoothSingularSubcomplex_homOfLE_left {ι : Type*} (S : ι → Set M) {V : Opens M}
     {i : ι} (h : (V : Set M) ⊆ S i) :
@@ -239,8 +248,8 @@ theorem toSmallSmoothSingularSubcomplex_homOfLE_left {ι : Type*} (S : ι → Se
   rw [← cancel_mono (smoothSingularSubcomplex I M).ι, Category.assoc, homOfLE_ι,
     toSmallSmoothSingularSubcomplex_ι, smoothSingularSubcomplexMap_subtypeVal_ι]
 
-/-- Composing `toSmallSmoothSingularSubcomplex` with the inclusion into singular small simplices
-intertwines the smooth-to-singular inclusions of `V` and of the small subcomplex. -/
+/-- Composing {name}`toSmallSmoothSingularSubcomplex` with the inclusion into singular small
+simplices intertwines the smooth-to-singular inclusions of {lean}`V` and of the small subcomplex. -/
 @[reassoc (attr := simp)]
 theorem toSmallSmoothSingularSubcomplex_homOfLE_right {ι : Type*} (S : ι → Set M) {V : Opens M}
     {i : ι} (h : (V : Set M) ⊆ S i) :
@@ -279,9 +288,10 @@ private lemma bicartSq_range_smoothSingularSubcomplex (U V : Opens M) :
     tauto
 
 variable (I) in
-/-- **The smooth singular subcomplexes of two open sets form a pushout square.** For open sets `U`
-and `V` of `M`, the smooth singular subcomplexes of `U ⊓ V`, `U`, and `V` form a pushout square
-with the subcomplex of smooth singular simplices of `M` whose image lies in `U` or in `V`. -/
+/-- *The smooth singular subcomplexes of two open sets form a pushout square.* For open sets
+{lean}`U` and {lean}`V` of {lean}`M`, the smooth singular subcomplexes of $`U \sqcap V`, {lean}`U`,
+and {lean}`V` form a pushout square with the subcomplex of smooth singular simplices of {lean}`M`
+whose image lies in {lean}`U` or in {lean}`V`. -/
 theorem isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex (U V : Opens M) :
     IsPushout
       (smoothSingularSubcomplexMap (Opens.inclusion (inf_le_left : U ⊓ V ≤ U))
@@ -315,8 +325,8 @@ theorem isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex (
   · rw [← cancel_mono (smallSmoothSingularSubcomplex I ![(U : Set M), (V : Set M)]).ι]
     simp [gV]
 
-/-- The inclusions of `U ⊓ V` into `U` and `V` and of `U` and `V` into `M` form a commutative
-square of smooth singular subcomplexes. -/
+/-- The inclusions of $`U \sqcap V` into {lean}`U` and {lean}`V` and of {lean}`U` and {lean}`V` into
+{lean}`M` form a commutative square of smooth singular subcomplexes. -/
 theorem commSq_smoothSingularSubcomplexMap_inter (I : ModelWithCorners ℝ E H) (U V : Opens M) :
     CommSq
       (smoothSingularSubcomplexMap (Opens.inclusion (inf_le_left : U ⊓ V ≤ U))
@@ -357,8 +367,9 @@ private lemma smoothCoverHomologyIso_hom (hUV : U ⊔ V = ⊤) (n : ℕ) :
           ![(U : Set M), (V : Set M)])) R n :=
   subcomplexSmallHomologyIso_hom R (smoothSingularSubcomplex I M) _ _ _ n
 
-/-- The Mayer–Vietoris connecting morphism `Hₙ^∞(M) ⟶ Hₘ^∞(U ⊓ V)`, `m + 1 = n`, in smooth
-singular homology for an open cover `U ⊔ V = ⊤` of `M`. -/
+/-- The Mayer–Vietoris connecting morphism
+$`H_n^{\infty}(M) \longrightarrow H_m^{\infty}(U \sqcap V)`, $`m + 1 = n`, in smooth singular
+homology for an open cover $`U \sqcup V = \top` of {lean}`M`. -/
 def smoothMayerVietorisδ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 1 = n := by lia) :
     (smoothSingularSubcomplex I M : SSet).homology R n ⟶
       (smoothSingularSubcomplex I ↥(U ⊓ V) : SSet).homology R m :=
@@ -366,7 +377,7 @@ def smoothMayerVietorisδ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 1 = n := by
     SSet.mayerVietorisδ R
       (isPushout_smoothSingularSubcomplex_inter_smallSmoothSingularSubcomplex I U V) n m h
 
-/-- On the homology of the smooth simplices subordinate to the cover, `smoothMayerVietorisδ`
+/-- On the homology of the smooth simplices subordinate to the cover, {name}`smoothMayerVietorisδ`
 restricts to the connecting morphism of the pushout square of smooth singular subcomplexes. -/
 @[reassoc (attr := simp)]
 theorem homologyMap_homOfLE_comp_smoothMayerVietorisδ (hUV : U ⊔ V = ⊤) (n m : ℕ)
@@ -426,8 +437,8 @@ private lemma smoothMayerVietorisFromBiprod_comp_homologyMap
       (smoothSingularSubcomplexMap (Subtype.val : V → M) (contMDiff_subtypeVal (I := I))) n := by
   ext <;> simp [← SSet.homologyMap_comp]
 
-/-- Composing `smoothMayerVietorisδ` with the inclusion difference into `Hₘ^∞(U) ⊞ Hₘ^∞(V)` is
-zero. -/
+/-- Composing {name}`smoothMayerVietorisδ` with the inclusion difference into
+$`H_m^\infty(U) \boxplus H_m^\infty(V)` is zero. -/
 @[reassoc (attr := simp)]
 theorem smoothMayerVietorisδ_toBiprod (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 1 = n := by lia) :
     smoothMayerVietorisδ I R hUV n m h ≫
@@ -438,8 +449,8 @@ theorem smoothMayerVietorisδ_toBiprod (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m 
           (contMDiff_inclusion (I := I) _)) m = 0 := by
   simp [smoothMayerVietorisδ]
 
-/-- Composing the sum of inclusions from `Hₙ^∞(U) ⊞ Hₙ^∞(V)` with `smoothMayerVietorisδ` is
-zero. -/
+/-- Composing the sum of inclusions from $`H_n^\infty(U) \boxplus H_n^\infty(V)` with
+{name}`smoothMayerVietorisδ` is zero. -/
 @[reassoc (attr := simp)]
 theorem smoothMayerVietorisFromBiprod_δ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 1 = n := by lia) :
     SSet.mayerVietorisFromBiprod R
@@ -451,7 +462,7 @@ theorem smoothMayerVietorisFromBiprod_δ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : 
     homologyMap_homOfLE_comp_smoothMayerVietorisδ I R hUV n m h,
     SSet.mayerVietorisFromBiprod_δ R _ n m h]
 
-/-- **Exactness of the smooth Mayer–Vietoris sequence at `Hₘ^∞(U ⊓ V)`.** -/
+/-- *Exactness of the smooth Mayer–Vietoris sequence at $`H_m^{\infty}(U \sqcap V)`.* -/
 theorem smoothMayerVietoris_exact₁ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (smoothMayerVietorisδ_toBiprod I R hUV n m h)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1 (SSet.mayerVietoris_exact₁ R
@@ -460,7 +471,7 @@ theorem smoothMayerVietoris_exact₁ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 
     (by simp)
   simp
 
-/-- **Exactness of the smooth Mayer–Vietoris sequence at `Hₙ^∞(U) ⊞ Hₙ^∞(V)`.** -/
+/-- *Exactness of the smooth Mayer–Vietoris sequence at $`H_n^\infty(U) \boxplus H_n^\infty(V)`.* -/
 theorem smoothMayerVietoris_exact₂ (hUV : U ⊔ V = ⊤) (n : ℕ) :
     (ShortComplex.mk _ _ (SSet.mayerVietorisToBiprod_fromBiprod R
       (commSq_smoothSingularSubcomplexMap_inter I U V) n)).Exact := by
@@ -470,7 +481,7 @@ theorem smoothMayerVietoris_exact₂ (hUV : U ⊔ V = ⊤) (n : ℕ) :
     (by simp) ?_
   simp [smoothMayerVietorisFromBiprod_comp_homologyMap]
 
-/-- **Exactness of the smooth Mayer–Vietoris sequence at `Hₙ^∞(M)`.** -/
+/-- *Exactness of the smooth Mayer–Vietoris sequence at $`H_n^{\infty}(M)`.* -/
 theorem smoothMayerVietoris_exact₃ (hUV : U ⊔ V = ⊤) (n m : ℕ) (h : m + 1 = n := by lia) :
     (ShortComplex.mk _ _ (smoothMayerVietorisFromBiprod_δ I R hUV n m h)).Exact := by
   refine (ShortComplex.exact_iff_of_iso ?_).1 (SSet.mayerVietoris_exact₃ R
@@ -489,10 +500,10 @@ open SSet.Subcomplex
 
 variable {C : Type v} [Category.{w} C] [HasCoproducts.{u} C] [Abelian C] (R : C)
 
-/-- **The binary-cover step of the smoothing theorem.** Let `U` and `V` be open subsets of `M`
-with `U ⊔ V = ⊤`. If the inclusion of smooth singular chains into singular chains with
-coefficients in `R` is a quasi-isomorphism on `U`, on `V`, and on `U ⊓ V`, then it is a
-quasi-isomorphism on `M`. -/
+/-- *The binary-cover step of the smoothing theorem.* Let {lean}`U` and {lean}`V` be open subsets of
+{lean}`M` with $`U \sqcup V = \top`. If the inclusion of smooth singular chains into singular chains
+with coefficients in {lean}`R` is a quasi-isomorphism on {lean}`U`, on {lean}`V`, and on
+$`U \sqcap V`, then it is a quasi-isomorphism on {lean}`M`. -/
 theorem quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_of_sup_eq_top
     {U V : Opens M} (hUV : U ⊔ V = ⊤)
     (hU : QuasiIso (SSet.chainComplexMap (smoothSingularSubcomplex I U).ι R))

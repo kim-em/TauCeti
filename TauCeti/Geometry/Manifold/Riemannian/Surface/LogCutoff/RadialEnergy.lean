@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Surface.LogCutoff.Profile
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial energy of the logarithmic cutoff profile
 
-Let `L` be a continuous real-valued function on `[0, δ]` with `|L(t) - 2πt| ≤ C₁ t²`, as the
-length of the geodesic circles of a surface is. For `0 < 4ε ≤ δ` and `Λ = log (δ / ε)`, the radial
-energy `∫₀^δ ψ_ε'(t)² L(t) dt` of the logarithmic cutoff profile differs from `2π / Λ` by at most
-`C / Λ²`, with `C` independent of `ε`. On `[2ε, δ / 2]`, where `ψ_ε' = 1 / (tΛ)`, the energy is
-`Λ⁻² ∫ L(t) t⁻² dt`, which is `2π (Λ - 2 log 2) / Λ²` up to `C₁ δ / Λ²`. On each of `[ε, 2ε]` and
-`[δ / 2, δ]` the bound `ψ_ε' ≤ c₀ / (tΛ)` and `|L(t)| ≤ (2π + C₁ δ) t` bound the absolute energy by
-`c₀² (2π + C₁ δ) log 2 / Λ²`.
+Let $`L` be a continuous real-valued function on $`[0, \delta]` with $`|L(t) - 2\pi t| \le C_1 t^2`,
+as the length of the geodesic circles of a surface is. For $`0 < 4\varepsilon \le \delta` and
+$`\Lambda = \log (\delta / \varepsilon)`, the radial energy
+$`\int_0^\delta \psi_\varepsilon'(t)^2 L(t)\, dt` of the logarithmic cutoff profile differs from
+$`2\pi / \Lambda` by at most $`C / \Lambda^2`, with $`C` independent of $`\varepsilon`. On
+$`[2\varepsilon, \delta / 2]`, where $`\psi_\varepsilon' = 1 / (t\Lambda)`, the energy is
+$`\Lambda^{-2} \int L(t) t^{-2}\, dt`, which is $`2\pi (\Lambda - 2 \log 2) / \Lambda^2` up to
+$`C_1 \delta / \Lambda^2`. On each of $`[\varepsilon, 2\varepsilon]` and $`[\delta / 2, \delta]` the
+bound $`\psi_\varepsilon' \le c_0 / (t\Lambda)` and $`|L(t)| \le (2\pi + C_1 \delta) t` bound the
+absolute energy by $`c_0^2 (2\pi + C_1 \delta) \log 2 / \Lambda^2`.
 
 ## Main results
 
-* `TauCeti.abs_integral_deriv_logCutoffProfile_sq_mul_sub_le`: the energy bound, with the
-  explicit constant `4π log 2 + 2 c₀² (2π + C₁ δ) log 2 + C₁ δ`.
+* {forward}`TauCeti.abs_integral_deriv_logCutoffProfile_sq_mul_sub_le`: the energy bound, with the
+  explicit constant $`4\pi \log 2 + 2 c_0^2 (2\pi + C_1 \delta) \log 2 + C_1 \delta`.
 
 ## Attribution
 
@@ -158,9 +164,9 @@ private theorem abs_integral_radialEnergyDensity_middle_sub_le
   · rw [abs_of_nonneg (by linarith)]
     linarith
 
-/-- If the continuous real-valued radial weight is `2πt` up to an error bounded by `C₁ t²`,
-the energy of the logarithmic cutoff differs from `2π / log (δ / ε)` by at most
-`C / log (δ / ε)²`, with the displayed constant `C` independent of `ε`. -/
+/-- If the continuous real-valued radial weight is $`2\pi t` up to an error bounded by $`C_1 t^2`,
+the energy of the logarithmic cutoff differs from $`2\pi / \log (\delta / \varepsilon)` by at most
+$`C / \log (\delta / \varepsilon)^2`, with the displayed constant $`C` independent of {lean}`ε`. -/
 theorem abs_integral_deriv_logCutoffProfile_sq_mul_sub_le (hε : 0 < ε) (hεδ : 4 * ε ≤ δ)
     (hL : ContinuousOn L (Icc 0 δ))
     (hLC : ∀ t ∈ Icc 0 δ, |L t - 2 * π * t| ≤ C₁ * t ^ 2) :

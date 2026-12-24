@@ -9,38 +9,43 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint unions of Riemannian manifolds
 
-The disjoint union `M ⊕ M'` of two manifolds modelled on the same space carries the Riemannian
-metric which is a given metric `g₁` on `M` and a given metric `g₂` on `M'`. This file constructs
-that metric and shows that it is `C^n` when `g₁` and `g₂` are. Each summand is open in `M ⊕ M'`
-and its charts are those of the summand, so near a point of `M` the tangent-bundle trivializations
-of `M ⊕ M'` are those of `M`, and the metric there is read in the same coordinates as `g₁`.
+The disjoint union $`M \oplus M'` of two manifolds modelled on the same space carries the Riemannian
+metric which is a given metric $`g_1` on $`M` and a given metric $`g_2` on $`M'`. This file
+constructs that metric and shows that it is $`C^n` when $`g_1` and $`g_2` are. Each summand is open
+in $`M \oplus M'` and its charts are those of the summand, so near a point of $`M` the
+tangent-bundle trivializations of $`M \oplus M'` are those of $`M`, and the metric there is read in
+the same coordinates as $`g_1`.
 
 Disjoint unions are how manifolds with several components, such as the boundary of a bordism,
 are assembled from connected pieces; the curvature of the disjoint union metric is computed in
-`TauCeti.Geometry.Manifold.Riemannian.Isometry.Sum`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Isometry.Sum`.
 
 ## Main definitions and results
 
-* `Bundle.RiemannianMetric.sumTangentSpace`: the disjoint union of two Riemannian metrics.
-* `Bundle.RiemannianMetric.sumTangentSpace_inner_inl` and
-  `Bundle.RiemannianMetric.sumTangentSpace_inner_inr`: it restricts to the given metrics on the two
-  summands.
-* `Bundle.ContMDiffRiemannianMetric.sumTangentSpace`: the disjoint union of two `C^n` Riemannian
-  metrics, as a `C^n` Riemannian metric.
-* `Bundle.ContMDiffRiemannianMetric.sumTangentSpace_inner_inl` and
-  `Bundle.ContMDiffRiemannianMetric.sumTangentSpace_inner_inr`: it restricts to the given metrics
-  on the two summands.
-* `Bundle.ContMDiffRiemannianMetric.toRiemannianMetric_sumTangentSpace`: forgetting smoothness, it
-  is the disjoint union of the underlying Riemannian metrics.
-* `Bundle.instRiemannianBundleSum`, `Bundle.instIsContMDiffRiemannianBundleSum`: when `M` and `M'`
-  are Riemannian manifolds, `M ⊕ M'` is one, with the metric of each summand on that summand; the
-  metric is `C^n` when both metrics are.
-* `Bundle.riemannianBundle_g_inner_sum_inl`, `Bundle.riemannianBundle_g_inner_sum_inr`: on each
-  summand, the metric of `M ⊕ M'` is that of the summand.
+* {forward}`Bundle.RiemannianMetric.sumTangentSpace`: the disjoint union of two Riemannian metrics.
+* {forward}`Bundle.RiemannianMetric.sumTangentSpace_inner_inl` and
+  {forward}`Bundle.RiemannianMetric.sumTangentSpace_inner_inr`: it restricts to the given metrics on
+  the two summands.
+* {forward}`Bundle.ContMDiffRiemannianMetric.sumTangentSpace`: the disjoint union of two $`C^n`
+  Riemannian metrics, as a $`C^n` Riemannian metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.sumTangentSpace_inner_inl` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.sumTangentSpace_inner_inr`: it restricts to the given
+  metrics on the two summands.
+* {forward}`Bundle.ContMDiffRiemannianMetric.toRiemannianMetric_sumTangentSpace`: forgetting
+  smoothness, it is the disjoint union of the underlying Riemannian metrics.
+* {forward}`Bundle.instRiemannianBundleSum`, {forward}`Bundle.instIsContMDiffRiemannianBundleSum`:
+  when $`M` and $`M'` are Riemannian manifolds, $`M \oplus M'` is one, with the metric of each
+  summand on that summand; the metric is $`C^n` when both metrics are.
+* {forward}`Bundle.riemannianBundle_g_inner_sum_inl`,
+  {forward}`Bundle.riemannianBundle_g_inner_sum_inr`: on each summand, the metric of $`M \oplus M'`
+  is that of the summand.
 -/
 
 public section
@@ -58,9 +63,10 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 
-/-- The disjoint union of Riemannian metrics `g₁` on `M` and `g₂` on `M'`: the Riemannian metric
-on `M ⊕ M'` which is `g₁` on `M` and `g₂` on `M'`. It is the metric of the Riemannian manifold
-`M ⊕ M'` (`Bundle.instRiemannianBundleSum`). -/
+/-- The disjoint union of Riemannian metrics {lean}`g₁` on {lean}`M` and {lean}`g₂` on {lean}`M'`:
+the Riemannian metric on $`M \oplus M'` which is {lean}`g₁` on {lean}`M` and {lean}`g₂` on
+{lean}`M'`. It is the metric of the Riemannian manifold $`M \oplus M'`
+({forward}`Bundle.instRiemannianBundleSum`). -/
 def sumTangentSpace (g₁ : RiemannianMetric (fun x : M ↦ TangentSpace I x))
     (g₂ : RiemannianMetric (fun x : M' ↦ TangentSpace I x)) :
     RiemannianMetric (fun p : M ⊕ M' ↦ TangentSpace I p) where
@@ -84,13 +90,13 @@ variable
   (g₁ : RiemannianMetric (fun x : M ↦ TangentSpace I x))
   (g₂ : RiemannianMetric (fun x : M' ↦ TangentSpace I x))
 
-/-- On `M`, the disjoint union of the metrics `g₁` and `g₂` is `g₁`. -/
+/-- On {lean}`M`, the disjoint union of the metrics {lean}`g₁` and {lean}`g₂` is {lean}`g₁`. -/
 @[simp]
 theorem sumTangentSpace_inner_inl (x : M) :
     (g₁.sumTangentSpace g₂).inner (Sum.inl x) = g₁.inner x :=
   (rfl)
 
-/-- On `M'`, the disjoint union of the metrics `g₁` and `g₂` is `g₂`. -/
+/-- On {lean}`M'`, the disjoint union of the metrics {lean}`g₁` and {lean}`g₂` is {lean}`g₂`. -/
 @[simp]
 theorem sumTangentSpace_inner_inr (y : M') :
     (g₁.sumTangentSpace g₂).inner (Sum.inr y) = g₂.inner y :=
@@ -106,9 +112,9 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I 1 M']
 
-/-- The disjoint union of `C^n` Riemannian metrics `g₁` on `M` and `g₂` on `M'`: the `C^n`
-Riemannian metric on `M ⊕ M'` which is `g₁` on `M` and `g₂` on `M'`. Its fibre data is
-`Bundle.RiemannianMetric.sumTangentSpace`. -/
+/-- The disjoint union of $`C^n` Riemannian metrics {lean}`g₁` on {lean}`M` and {lean}`g₂` on
+{lean}`M'`: the $`C^n` Riemannian metric on $`M \oplus M'` which is {lean}`g₁` on {lean}`M` and
+{lean}`g₂` on {lean}`M'`. Its fibre data is {name}`Bundle.RiemannianMetric.sumTangentSpace`. -/
 def sumTangentSpace (g₁ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     (g₂ : ContMDiffRiemannianMetric I n E (fun x : M' ↦ TangentSpace I x)) :
     ContMDiffRiemannianMetric I n E (fun p : M ⊕ M' ↦ TangentSpace I p) where
@@ -181,20 +187,20 @@ variable
   (g₁ : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
   (g₂ : ContMDiffRiemannianMetric I n E (fun x : M' ↦ TangentSpace I x))
 
-/-- On `M`, the disjoint union of the metrics `g₁` and `g₂` is `g₁`. -/
+/-- On {lean}`M`, the disjoint union of the metrics {lean}`g₁` and {lean}`g₂` is {lean}`g₁`. -/
 @[simp]
 theorem sumTangentSpace_inner_inl (x : M) (v w : TangentSpace I x) :
     (g₁.sumTangentSpace g₂).inner (Sum.inl x) v w = g₁.inner x v w :=
   (rfl)
 
-/-- On `M'`, the disjoint union of the metrics `g₁` and `g₂` is `g₂`. -/
+/-- On {lean}`M'`, the disjoint union of the metrics {lean}`g₁` and {lean}`g₂` is {lean}`g₂`. -/
 @[simp]
 theorem sumTangentSpace_inner_inr (y : M') (v w : TangentSpace I y) :
     (g₁.sumTangentSpace g₂).inner (Sum.inr y) v w = g₂.inner y v w :=
   (rfl)
 
-/-- Forgetting smoothness of the disjoint union of `g₁` and `g₂` gives the disjoint union of the
-underlying Riemannian metrics. -/
+/-- Forgetting smoothness of the disjoint union of {lean}`g₁` and {lean}`g₂` gives the disjoint
+union of the underlying Riemannian metrics. -/
 @[simp]
 theorem toRiemannianMetric_sumTangentSpace :
     (g₁.sumTangentSpace g₂).toRiemannianMetric =
@@ -213,27 +219,27 @@ variable
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [RiemannianBundle (fun x : M' ↦ TangentSpace I x)]
 
-/-- **The disjoint union of two Riemannian manifolds is a Riemannian manifold**, with the metric of
-`M` on `M` and the metric of `M'` on `M'`. -/
+/-- *The disjoint union of two Riemannian manifolds is a Riemannian manifold*, with the metric of
+{lean}`M` on {lean}`M` and the metric of {lean}`M'` on {lean}`M'`. -/
 instance instRiemannianBundleSum : RiemannianBundle (fun p : M ⊕ M' ↦ TangentSpace I p) :=
   ⟨RiemannianBundle.g.sumTangentSpace RiemannianBundle.g⟩
 
-/-- On `M`, the metric of `M ⊕ M'` is that of `M`. -/
+/-- On {lean}`M`, the metric of $`M \oplus M'` is that of {lean}`M`. -/
 @[simp]
 theorem riemannianBundle_g_inner_sum_inl (x : M) :
     (RiemannianBundle.g : RiemannianMetric (fun p : M ⊕ M' ↦ TangentSpace I p)).inner (.inl x) =
       (RiemannianBundle.g : RiemannianMetric (fun x : M ↦ TangentSpace I x)).inner x :=
   (rfl)
 
-/-- On `M'`, the metric of `M ⊕ M'` is that of `M'`. -/
+/-- On {lean}`M'`, the metric of $`M \oplus M'` is that of {lean}`M'`. -/
 @[simp]
 theorem riemannianBundle_g_inner_sum_inr (y : M') :
     (RiemannianBundle.g : RiemannianMetric (fun p : M ⊕ M' ↦ TangentSpace I p)).inner (.inr y) =
       (RiemannianBundle.g : RiemannianMetric (fun y : M' ↦ TangentSpace I y)).inner y :=
   (rfl)
 
-/-- The metric of the disjoint union of two `C^n` Riemannian manifolds is `C^n`: it is the
-disjoint union `Bundle.ContMDiffRiemannianMetric.sumTangentSpace` of the two metrics. -/
+/-- The metric of the disjoint union of two $`C^n` Riemannian manifolds is $`C^n`: it is the
+disjoint union {name}`Bundle.ContMDiffRiemannianMetric.sumTangentSpace` of the two metrics. -/
 instance instIsContMDiffRiemannianBundleSum [IsManifold I 1 M] [IsManifold I 1 M'] {n : ℕ∞ω}
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I n E (fun x : M' ↦ TangentSpace I x)] :

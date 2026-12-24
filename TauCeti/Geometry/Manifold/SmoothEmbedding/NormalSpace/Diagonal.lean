@@ -11,19 +11,21 @@ import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # The intrinsic normal bundle of the diagonal
 
 The normal space of the diagonal is the ambient tangent space modulo the image of its actual
 manifold differential. Its canonical comparison with the tangent space sends the class of
-`(v, w)` to `w - v`, with inverse sending `u` to the class of `(0, u)`. These formulas use the
+$`(v, w)` to $`w - v`, with inverse sending $`u` to the class of $`(0, u)`. These formulas use the
 native identification of product tangent spaces and the existing quotient normal bundle.
 
 No metric or positive-dimensionality assumption is needed.
 
 ## References
 
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §11 (the normal bundle of the diagonal).
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §11 (the normal bundle of the diagonal).
 -/
 
 public noncomputable section
@@ -65,7 +67,7 @@ private theorem sub_eq_zero_of_mem_diagonal_tangentRange (x : M)
       (tangentSpaceProdEquiv (I := I) (J := I) (x, x) v).1 = 0 :=
   sub_eq_zero.2 ((mem_diagonal_tangentRange_iff x v).1 hv).symm
 
-/-- The intrinsic normal-to-tangent map of the diagonal, descended from `w - v`. -/
+/-- The intrinsic normal-to-tangent map of the diagonal, descended from $`w - v`. -/
 private def diagonalNormalToTangentL (x : M) :
     (diagonal (I := I) (M := M)).isImmersion.NormalSpace x (by simp) →L[𝕜] TangentSpace I x :=
   (diagonal (I := I)).isImmersion.normalLiftL x (by simp)
@@ -86,7 +88,7 @@ private theorem diagonalNormalToTangentL_normalClass (x : M)
         (tangentSpaceProdEquiv (I := I) (J := I) (x, x) v).1 := by
   exact (diagonal (I := I)).isImmersion.normalLiftL_normalClass x (by simp) _ _ v
 
-/-- The inverse comparison sends `u` to the actual quotient class of `(0, u)`. -/
+/-- The inverse comparison sends $`u` to the actual quotient class of $`(0, u)`. -/
 private def tangentToDiagonalNormalL (x : M) :
     TangentSpace I x →L[𝕜] (diagonal (I := I) (M := M)).isImmersion.NormalSpace x (by simp) :=
   ((diagonal (I := I)).isImmersion.normalClassL x (by simp)).comp
@@ -158,7 +160,7 @@ theorem diagonalNormalEquiv_normalClass_tangentCoordinates (x₀ x : M)
           (tangentSpaceProdEquiv (I := I) (J := I) (x, x) v).1 := by
   rw [diagonalNormalEquiv_normalClass, map_sub]
 
-/-- The inverse of the canonical equivalence is the quotient class of `(0, u)`. -/
+/-- The inverse of the canonical equivalence is the quotient class of $`(0, u)`. -/
 @[simp]
 theorem diagonalNormalEquiv_symm_apply (x : M) (u : TangentSpace I x) :
     (diagonalNormalEquiv (I := I) x).symm u =
@@ -178,7 +180,7 @@ def diagonalTangentNormalEquiv (x : M) :
         (ContinuousLinearMap.id 𝕜 (TangentSpace I x))).trans
           (TauCeti.Manifold.tangentSpaceProdEquiv (I := I) (J := I) (x, x)).symm)
 
-/-- In native product tangent coordinates, the splitting sends `(a, q)` to `(a, a + φ q)`.
+/-- In native product tangent coordinates, the splitting sends $`(a, q)` to $`(a, a + \varphi q)`.
 -/
 @[simp]
 theorem diagonalTangentNormalEquiv_apply (x : M) (a : TangentSpace I x)

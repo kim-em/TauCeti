@@ -10,97 +10,109 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.Smoothing
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Algebra.Homology.Kronecker
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.HomologyCross
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periods of closed forms on integral smooth singular and singular homology
 
-A closed `C¹` `p`-form `φ` on a `C²` manifold `M`, with values in a real normed space `F`, can be
-integrated over the smooth singular `p`-chains of `M` with coefficients in any ring `R` acting on
-`F` (`TauCeti.integrationCochain`); with **integer** coefficients the chain `∑ nᵢ σᵢ` integrates
-to `∑ nᵢ ∫_{σᵢ} φ`. By Stokes' theorem the integral of `φ` over a boundary `∂c` is the integral of
-`dφ = 0` over `c` (`TauCeti.d_comp_integrationCochain`), so it descends to an `R`-linear map
+A closed $`C^1` $`p`-form $`\varphi` on a $`C^2` manifold $`M`, with values in a real normed space
+$`F`, can be integrated over the smooth singular $`p`-chains of $`M` with coefficients in any ring
+$`R` acting on $`F` ({name}`TauCeti.integrationCochain`); with *integer* coefficients the chain
+$`\sum n_i \sigma_i` integrates to $`\sum n_i \int_{\sigma_i} \varphi`. By Stokes' theorem the
+integral of $`\varphi` over a boundary $`\partial c` is the integral of $`d\varphi = 0` over $`c`
+({name}`TauCeti.d_comp_integrationCochain`), so it descends to an $`R`-linear map
 
-`TauCeti.smoothHomologyPeriodHom φ : H_p^sm(M; R) →ₗ[R] F`
+{forward}`TauCeti.smoothHomologyPeriodHom` $`\varphi : H_p^{sm}(M; R) \to_{R} F`
 
-from the smooth singular homology of `M`, the **periods** of `φ`. Exact forms have vanishing
-periods (`TauCeti.smoothHomologyPeriodHom_mextDeriv`), and the periods are natural under smooth
-maps: those of a pullback `f^* ψ` are those of `ψ` on the pushforward classes
-(`TauCeti.smoothHomologyPeriodHom_homologyMap`). For smooth real forms they therefore only depend
-on the de Rham class, and with integer coefficients give the **pairing of de Rham cohomology with
-integral smooth singular homology** (`TauCeti.deRhamCohomology.smoothHomologyPeriod`), a linear map
+from the smooth singular homology of $`M`, the *periods* of $`\varphi`. Exact forms have vanishing
+periods ({forward}`TauCeti.smoothHomologyPeriodHom_mextDeriv`), and the periods are natural under
+smooth maps: those of a pullback $`f^* \psi` are those of $`\psi` on the pushforward classes
+({forward}`TauCeti.smoothHomologyPeriodHom_homologyMap`). For smooth real forms they therefore only
+depend on the de Rham class, and with integer coefficients give the *pairing of de Rham cohomology
+with integral smooth singular homology* ({forward}`TauCeti.deRhamCohomology.smoothHomologyPeriod`),
+a linear map
 
-`H^p_dR(M) →ₗ[ℝ] (H_p^sm(M; ℤ) →+ ℝ)`,
+a real-linear map from $`H^p_{dR}(M)` to the additive homomorphisms
+$`H_p^{sm}(M; \mathbb{Z}) \to \mathbb{R}`,
 
-natural in smooth maps (`TauCeti.deRhamCohomology.smoothHomologyPeriod_map`). The periods are the
-Kronecker evaluation (`TauCeti.ChainComplex.kronecker`) of the class of the cocycle
-`TauCeti.integrationCochain φ`. That the pairing is not trivial, the angular form of the circle
-having period `2π` on the standard loop, is shown in
-`TauCeti.Geometry.Manifold.SmoothSingular.Circle`.
+natural in smooth maps ({forward}`TauCeti.deRhamCohomology.smoothHomologyPeriod_map`). The periods
+are the Kronecker evaluation ({name}`TauCeti.ChainComplex.kronecker`) of the class of the cocycle
+{name}`TauCeti.integrationCochain` $`\varphi`. That the pairing is not trivial, the angular form of
+the circle having period $`2\pi` on the standard loop, is shown in
+{module -checked}`TauCeti.Geometry.Manifold.SmoothSingular.Circle`.
 
-The real-coefficient cochain-level counterpart is `TauCeti.deRhamCohomology.integration`, which
-sends a de Rham class to a class in smooth singular cohomology with real coefficients. Integer
+The real-coefficient cochain-level counterpart is
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Basic")}`TauCeti.deRhamCohomology.integration`,
+which sends a de Rham class to a class in smooth singular cohomology with real coefficients. Integer
 coefficients are what is needed to pair a closed form with integral homology classes, such as the
-area `ω(A)` of a class `A ∈ H₂(M; ℤ)` of a symplectic manifold `(M, ω)`.
+area $`\omega(A)` of a class $`A \in H_2(M; \mathbb{Z})` of a symplectic manifold $`(M, \omega)`.
 
-On a Hausdorff `σ`-compact smooth manifold modelled on a finite-dimensional space, the smoothing
-theorem identifies smooth singular homology with singular homology
-(`TauCeti.smoothSingularHomologyIso`). Precomposing with the inverse of this identification gives
-the **period of a closed smooth real form on integral singular homology**,
+On a Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional space, the
+smoothing theorem identifies smooth singular homology with singular homology
+({name}`TauCeti.smoothSingularHomologyIso`). Precomposing with the inverse of this identification
+gives the *period of a closed smooth real form on integral singular homology*,
 
-`TauCeti.closedFormHomologyPeriod φ : H_p(M; ℤ) →+ ℝ`.
+{forward}`TauCeti.closedFormHomologyPeriod` $`\varphi : H_p(M; \mathbb{Z}) \to_{+} \mathbb{R}`.
 
-On the image of the class of a smooth cycle `Σ nᵢ σᵢ` it is `Σ nᵢ ∫_{σᵢ} φ`
-(`TauCeti.closedFormHomologyPeriod_homologyMap_ι_homologyπ`). It is additive and homogeneous in the
-form, vanishes for exact forms, and is natural: for a smooth map `f : M → N`, the periods of
-`f^* φ` are those of `φ` composed with `f_* : H_p(M; ℤ) → H_p(N; ℤ)`
-(`TauCeti.closedFormHomologyPeriod_mpullback`). Combined with the vanishing of `pr₂_* (a × b)` for
-a class `a` of positive degree
-(`TopCat.singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero`), naturality shows that a
-closed form pulled back from the second factor of a product `A × B` has zero period on every cross
-product `a × b` with `a` of positive degree
-(`TauCeti.closedFormHomologyPeriod_mpullback_snd_singularHomologyCrossBilinear_eq_zero`).
+On the image of the class of a smooth cycle $`\Sigma n_i \sigma_i` it is
+$`\Sigma n_i \int_{\sigma_i} \varphi`
+({forward}`TauCeti.closedFormHomologyPeriod_homologyMap_ι_homologyπ`). It is additive and
+homogeneous in the form, vanishes for exact forms, and is natural: for a smooth map $`f : M \to N`,
+the periods of $`f^* \varphi` are those of $`\varphi` composed with
+$`f_* : H_p(M; \mathbb{Z}) \to H_p(N; \mathbb{Z})`
+({forward}`TauCeti.closedFormHomologyPeriod_mpullback`). Combined with the vanishing of
+$`\operatorname{pr}_{2*}(a \times b)` for a class $`a` of positive degree
+({name}`TopCat.singularHomologyMap_snd_singularHomologyCrossBilinear_eq_zero`), naturality shows
+that a closed form pulled back from the second factor of a product $`A \times B` has zero period on
+every cross product $`a \times b` with $`a` of positive degree
+({forward}`TauCeti.closedFormHomologyPeriod_mpullback_snd_singularHomologyCrossBilinear_eq_zero`).
 
-In degree one, `TauCeti.homologyPeriodHom` instead integrates closed one-forms along the
-continuous paths traced by singular `1`-simplices, which needs no smoothing; this file does not
-compare the two constructions.
+In degree one,
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.HomologyPeriod")}`TauCeti.homologyPeriodHom`
+instead integrates closed one-forms along the continuous paths traced by singular $`1`-simplices,
+which needs no smoothing; this file does not compare the two constructions.
 
 ## Main definitions
 
-* `TauCeti.smoothHomologyPeriodHom φ`: the periods of a closed `C¹` form on `H_p^sm(M; R)`,
-  and `0` for other forms.
-* `TauCeti.deRhamCohomology.smoothHomologyPeriod`: the periods of de Rham classes, a linear map
-  `H^p_dR(M) →ₗ[ℝ] (H_p^sm(M; ℤ) →+ ℝ)`.
-* `TauCeti.closedFormHomologyPeriod φ`: the periods of a closed smooth real form on integral
-  singular homology.
+* {forward}`TauCeti.smoothHomologyPeriodHom` $`\varphi`: the periods of a closed $`C^1` form on
+  $`H_p^{sm}(M; R)`, and $`0` for other forms.
+* {forward}`TauCeti.deRhamCohomology.smoothHomologyPeriod`: the periods of de Rham classes, a linear
+  map $`H^p_{dR}(M) \to_{\mathbb{R}} (H_p^{sm}(M; \mathbb{Z}) \to_{+} \mathbb{R})`.
+* {forward}`TauCeti.closedFormHomologyPeriod` $`\varphi`: the periods of a closed smooth real form
+  on integral singular homology.
 
 ## Main results
 
-* `TauCeti.smoothHomologyPeriodHom_homologyπ`: the period on the class of a cycle is the integral
-  over the cycle.
-* `TauCeti.smoothHomologyPeriodHom_mextDeriv`,
-  `TauCeti.smoothHomologyPeriodHom_eq_zero_of_mem_exactForms`: exact forms have vanishing periods.
-* `TauCeti.smoothHomologyPeriodHom_homologyMap`: naturality under smooth maps, from the
+* {forward}`TauCeti.smoothHomologyPeriodHom_homologyπ`: the period on the class of a cycle is the
+  integral over the cycle.
+* {forward}`TauCeti.smoothHomologyPeriodHom_mextDeriv`,
+  {forward}`TauCeti.smoothHomologyPeriodHom_eq_zero_of_mem_exactForms`: exact forms have vanishing
+  periods.
+* {forward}`TauCeti.smoothHomologyPeriodHom_homologyMap`: naturality under smooth maps, from the
   naturality of the class of the integration cocycle
-  (`TauCeti.homologyMap_homologyClassOfComp_integrationCochain`).
-* `TauCeti.deRhamCohomology.smoothHomologyPeriod_mk`,
-  `TauCeti.deRhamCohomology.smoothHomologyPeriod_map`: the class-level pairing and its
+  ({forward}`TauCeti.homologyMap_homologyClassOfComp_integrationCochain`).
+* {forward}`TauCeti.deRhamCohomology.smoothHomologyPeriod_mk`,
+  {forward}`TauCeti.deRhamCohomology.smoothHomologyPeriod_map`: the class-level pairing and its
   naturality.
-* `TauCeti.closedFormHomologyPeriod_homologyMap_ι_homologyπ`: the period on integral singular
-  homology of the class of a smooth cycle is the integral over the cycle.
-* `TauCeti.closedFormHomologyPeriod_add`, `TauCeti.closedFormHomologyPeriod_smul`,
-  `TauCeti.closedFormHomologyPeriod_zero`, `TauCeti.closedFormHomologyPeriod_neg`,
-  `TauCeti.closedFormHomologyPeriod_sub`: linearity in the form, and
-  `TauCeti.closedFormHomologyPeriod_eq_zero_of_mem_exactForms`: exact forms have zero periods.
-* `TauCeti.closedFormHomologyPeriod_mpullback`: naturality under smooth maps.
-* `TauCeti.closedFormHomologyPeriod_mpullback_snd_singularHomologyCrossBilinear_eq_zero`: a closed
-  form pulled back from the second factor has zero period on cross products with a positive-degree
-  class of the first factor.
+* {forward}`TauCeti.closedFormHomologyPeriod_homologyMap_ι_homologyπ`: the period on integral
+  singular homology of the class of a smooth cycle is the integral over the cycle.
+* {forward}`TauCeti.closedFormHomologyPeriod_add`, {forward}`TauCeti.closedFormHomologyPeriod_smul`,
+  {forward}`TauCeti.closedFormHomologyPeriod_zero`, {forward}`TauCeti.closedFormHomologyPeriod_neg`,
+  {forward}`TauCeti.closedFormHomologyPeriod_sub`: linearity in the form, and
+  {forward}`TauCeti.closedFormHomologyPeriod_eq_zero_of_mem_exactForms`: exact forms have zero
+  periods.
+* {forward}`TauCeti.closedFormHomologyPeriod_mpullback`: naturality under smooth maps.
+* {forward}`TauCeti.closedFormHomologyPeriod_mpullback_snd_singularHomologyCrossBilinear_eq_zero`: a
+  closed form pulled back from the second factor has zero period on cross products with a
+  positive-degree class of the first factor.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18 (integration over smooth
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18 (integration over smooth
   chains, Stokes' theorem for chains, the smoothing theorem and the de Rham homomorphism).
-* A. Hatcher, *Algebraic Topology*, Section 3.B (the homology cross product).
+* A. Hatcher, _Algebraic Topology_, Section 3.B (the homology cross product).
 -/
 
 public section
@@ -123,8 +135,8 @@ section Period
 variable [IsManifold I 2 M] {R : Type} [Ring R] [Module R F]
 
 /-- Stokes' theorem for the integration cochain of a closed form, with the source degree of the
-differential written as the successor of `p` in the shape of the dual cochain complex, as
-`TauCeti.ChainComplex.homologyClassOfComp` takes it. -/
+differential written as the successor of {lean}`p` in the shape of the dual cochain complex, as
+{name}`TauCeti.ChainComplex.homologyClassOfComp` takes it. -/
 theorem d_next_comp_integrationCochain_eq_zero {φ : RoughForm I M F p}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) :
     ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).d
@@ -133,10 +145,11 @@ theorem d_next_comp_integrationCochain_eq_zero {φ : RoughForm I M F p}
   exact d_comp_integrationCochain_eq_zero hφ hdφ
 
 open Classical in
-/-- The **periods** of a closed `C¹` `p`-form `φ` on the smooth singular homology of `M` with
-coefficients in `R`: the integral of `φ` over smooth singular `p`-cycles, which only depends on
-their homology classes by Stokes' theorem. It is the Kronecker evaluation of the class of the
-cocycle `TauCeti.integrationCochain φ`, and `0` when `φ` is not a closed `C¹` form. -/
+/-- The *periods* of a closed $`C^1` {lean}`p`-form {lean}`φ` on the smooth singular homology of
+{lean}`M` with coefficients in {lean}`R`: the integral of {lean}`φ` over smooth singular
+{lean}`p`-cycles, which only depends on their homology classes by Stokes' theorem. It is the
+Kronecker evaluation of the class of the cocycle {lean}`TauCeti.integrationCochain (R := R) φ`,
+and $`0` when {lean}`φ` is not a closed $`C^1` form. -/
 def smoothHomologyPeriodHom (φ : RoughForm I M F p) :
     ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).homology p →ₗ[R] F :=
   if h : IsSmoothForm I 1 φ ∧ mextDeriv φ = 0 then
@@ -146,7 +159,7 @@ def smoothHomologyPeriodHom (φ : RoughForm I M F p) :
         (integrationCochain φ) (d_next_comp_integrationCochain_eq_zero h.1 h.2) (𝟙 _))).hom
   else 0
 
-/-- The periods of a closed `C¹` form are the Kronecker evaluation of the class of its
+/-- The periods of a closed $`C^1` form are the Kronecker evaluation of the class of its
 integration cocycle. -/
 theorem smoothHomologyPeriodHom_of_isSmoothForm {φ : RoughForm I M F p}
     (hφ : IsSmoothForm I 1 φ) (hdφ : mextDeriv φ = 0) :
@@ -157,7 +170,8 @@ theorem smoothHomologyPeriodHom_of_isSmoothForm {φ : RoughForm I M F p}
           (integrationCochain φ) (d_next_comp_integrationCochain_eq_zero hφ hdφ) (𝟙 _))).hom :=
   dite_eq_left ⟨hφ, hdφ⟩
 
-/-- The period on the homology class of a cycle `∑ nᵢ σᵢ` is `∑ nᵢ ∫_{σᵢ} φ`. -/
+/-- The period on the homology class of a cycle $`\sum n_i \sigma_i` is
+$`\sum n_i \int_{\sigma_i} \varphi`. -/
 @[simp]
 theorem smoothHomologyPeriodHom_homologyπ {φ : RoughForm I M F p} (hφ : IsSmoothForm I 1 φ)
     (hdφ : mextDeriv φ = 0)
@@ -172,14 +186,14 @@ theorem smoothHomologyPeriodHom_homologyπ {φ : RoughForm I M F p} (hφ : IsSmo
   exact ConcreteCategory.congr_hom
     (ChainComplex.homologyπ_kronecker_homologyClassOfComp _ _ (𝟙 _)) z
 
-/-- The periods of a `p`-form which is not a closed `C¹` form are `0` by convention. -/
+/-- The periods of a {lean}`p`-form which is not a closed $`C^1` form are $`0` by convention. -/
 theorem smoothHomologyPeriodHom_undef {φ : RoughForm I M F p}
     (h : ¬(IsSmoothForm I 1 φ ∧ mextDeriv φ = 0)) :
     smoothHomologyPeriodHom (R := R) φ = 0 :=
   dite_eq_right h
 
-/-- **Exact forms have vanishing periods.** For a `C¹` form `θ`, the periods of `dθ` on smooth
-singular homology vanish. -/
+/-- *Exact forms have vanishing periods.* For a $`C^1` form {lean}`θ`, the periods of $`d\theta` on
+smooth singular homology vanish. -/
 theorem smoothHomologyPeriodHom_mextDeriv {θ : RoughForm I M F p} (hθ : IsSmoothForm I 1 θ) :
     smoothHomologyPeriodHom (R := R) (mextDeriv θ) = 0 := by
   by_cases h : IsSmoothForm I 1 (mextDeriv θ) ∧ mextDeriv (mextDeriv θ) = 0
@@ -191,7 +205,7 @@ theorem smoothHomologyPeriodHom_mextDeriv {θ : RoughForm I M F p} (hθ : IsSmoo
     ← d_comp_integrationCochain hθ]
   simp
 
-/-- **Exact smooth real forms have vanishing periods.** -/
+/-- *Exact smooth real forms have vanishing periods.* -/
 theorem smoothHomologyPeriodHom_eq_zero_of_mem_exactForms [Module R ℝ] {φ : SmoothForm I M ℝ p}
     (hφ : φ ∈ exactForms I M p) : smoothHomologyPeriodHom (R := R) (φ : RoughForm I M ℝ p) = 0 := by
   cases p with
@@ -230,8 +244,8 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J 2 N]
 
-/-- The pullback along a smooth map `f : M → N` of the class of the integration cocycle of a
-closed `C¹` form `ψ` on `N` is the class of the integration cocycle of `f^* ψ`. -/
+/-- The pullback along a smooth map $`f : M \to N` of the class of the integration cocycle of a
+closed $`C^1` form {lean}`ψ` on {lean}`N` is the class of the integration cocycle of $`f^* \psi`. -/
 theorem homologyMap_homologyClassOfComp_integrationCochain {f : M → N} (hf : ContMDiff I J ∞ f)
     {ψ : RoughForm J N F p} (hψ : IsSmoothForm J 1 ψ) (hdψ : mextDeriv ψ = 0) :
     HomologicalComplex.homologyMap
@@ -254,9 +268,9 @@ theorem homologyMap_homologyClassOfComp_integrationCochain {f : M → N} (hf : C
   rw [ChainComplex.iCycles_cyclesMap_linearYonedaFunctor_map_apply,
     ChainComplex.iCycles_cocycleOfComp, ← integrationCochain_naturality hf, Category.assoc]
 
-/-- **Naturality of the periods.** For a smooth map `f : M → N` and a closed `C¹` form `ψ` on `N`,
-the period of `ψ` on the pushforward `f_* c` of a class `c ∈ H_p^sm(M; R)` is the period of the
-pullback `f^* ψ` on `c`. -/
+/-- *Naturality of the periods.* For a smooth map $`f : M \to N` and a closed $`C^1` form {lean}`ψ`
+on {lean}`N`, the period of {lean}`ψ` on the pushforward $`f_* c` of a class $`c \in H_p^{sm}(M; R)`
+is the period of the pullback $`f^* \psi` on {lean}`c`. -/
 theorem smoothHomologyPeriodHom_homologyMap {f : M → N} (hf : ContMDiff I J ∞ f)
     {ψ : RoughForm J N F p} (hψ : IsSmoothForm J 1 ψ) (hdψ : mextDeriv ψ = 0)
     (c : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of R R)).homology p) :
@@ -309,9 +323,9 @@ private theorem ker_mk_le_ker_smoothHomologyPeriodClosedForms :
   refine AddMonoidHom.ext fun z ↦ ?_
   simp [smoothHomologyPeriodClosedForms_apply, smoothHomologyPeriodHom_eq_zero_of_mem_exactForms hφ]
 
-/-- The **pairing of de Rham cohomology with integral smooth singular homology**: the periods
-`smoothHomologyPeriodHom` of any closed form representing a de Rham class, as a linear map from
-`H^p_dR(M)` to the homomorphisms `H_p^sm(M; ℤ) → ℝ`. -/
+/-- The *pairing of de Rham cohomology with integral smooth singular homology*: the periods
+{name}`smoothHomologyPeriodHom` of any closed form representing a de Rham class, as a linear map
+from $`H^p_{dR}(M)` to the homomorphisms $`H_p^{sm}(M; \mathbb{Z}) \to \mathbb{R}`. -/
 def smoothHomologyPeriod :
     deRhamCohomology I M p →ₗ[ℝ]
       ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology p →+ ℝ :=
@@ -332,9 +346,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J 2 N]
 
-/-- **Naturality of the pairing.** For a smooth map `f : M → N`, the pairing of the pullback
-`f^* c` of a de Rham class `c` of `N` with a class `z ∈ H_p^sm(M; ℤ)` is the pairing of `c` with
-the pushforward `f_* z`. -/
+/-- *Naturality of the pairing.* For a smooth map $`f : M \to N`, the pairing of the pullback
+$`f^* c` of a de Rham class {lean}`c` of {lean}`N` with a class $`z \in H_p^{sm}(M; \mathbb{Z})` is
+the pairing of {lean}`c` with the pushforward $`f_* z`. -/
 theorem smoothHomologyPeriod_map {f : M → N} (hf : ContMDiff I J ∞ f)
     (c : deRhamCohomology J N p)
     (z : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).homology p) :
@@ -353,15 +367,16 @@ section Singular
 
 variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]
 
-/-- The **period of a closed form on integral singular homology** `H_p(M; ℤ)`: the periods
-`smoothHomologyPeriodHom` on integral smooth singular homology, transported along the smoothing
-isomorphism. On the class of a smooth cycle `Σ nᵢ σᵢ` it is `Σ nᵢ ∫_{σᵢ} φ`. -/
+/-- The *period of a closed form on integral singular homology* $`H_p(M; \mathbb{Z})`: the periods
+{name}`smoothHomologyPeriodHom` on integral smooth singular homology, transported along the
+smoothing isomorphism. On the class of a smooth cycle $`\Sigma n_i \sigma_i` it is
+$`\Sigma n_i \int_{\sigma_i} \varphi`. -/
 def closedFormHomologyPeriod (φ : closedForms I M p) :
     ((singularChains ℤ).obj (TopCat.of M)).homology p →+ ℝ :=
   (smoothHomologyPeriodHom (R := ℤ) (φ.val : RoughForm I M ℝ p)).toAddMonoidHom.comp
     (smoothSingularHomologyIso I M (ModuleCat.of ℤ ℤ) p).inv.hom.toAddMonoidHom
 
-/-- The period of a closed form on `H_p(M; ℤ)` is its period on smooth singular homology,
+/-- The period of a closed form on $`H_p(M; \mathbb{Z})` is its period on smooth singular homology,
 evaluated on the preimage under the smoothing isomorphism. -/
 theorem closedFormHomologyPeriod_apply (φ : closedForms I M p)
     (c : ((singularChains ℤ).obj (TopCat.of M)).homology p) :
@@ -383,8 +398,8 @@ theorem closedFormHomologyPeriod_homologyMap_ι (φ : closedForms I M p)
   -- by definition; this is the identification that types the statement itself.
   exact (closedFormHomologyPeriod_apply φ _).trans (congrArg _ (Iso.hom_inv_id_apply _ _))
 
-/-- The period of a closed form on the class of a smooth cycle `z` is the integral of the form
-over `z`. -/
+/-- The period of a closed form on the class of a smooth cycle {lean}`z` is the integral of the form
+over {lean}`z`. -/
 theorem closedFormHomologyPeriod_homologyMap_ι_homologyπ (φ : closedForms I M p)
     (z : ((smoothSingularSubcomplex I M : SSet).chainComplex (ModuleCat.of ℤ ℤ)).cycles p) :
     closedFormHomologyPeriod φ
@@ -414,7 +429,7 @@ theorem closedFormHomologyPeriod_smul (a : ℝ) (φ : closedForms I M p) :
   exact LinearMap.congr_fun (smoothHomologyPeriodHom_smul a
     (φ.val.isSmoothForm.of_le (by simp)) ((mem_closedForms I _).mp φ.property)) _
 
-/-- **Exact forms have zero periods.** -/
+/-- *Exact forms have zero periods.* -/
 theorem closedFormHomologyPeriod_eq_zero_of_mem_exactForms (φ : closedForms I M p)
     (hφ : φ.val ∈ exactForms I M p) : closedFormHomologyPeriod φ = 0 := by
   ext c
@@ -443,8 +458,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDim
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N]
   [ChartedSpace H' N] [T2Space N] [SigmaCompactSpace N] [IsManifold J ∞ N]
 
-/-- **Naturality of the periods.** For a smooth map `f : M → N`, the periods of the pullback
-`f^* φ` are the periods of `φ` on the images under `f_* : H_p(M; ℤ) → H_p(N; ℤ)`. -/
+/-- *Naturality of the periods.* For a smooth map $`f : M \to N`, the periods of the pullback
+$`f^* \varphi` are the periods of {lean}`φ` on the images under
+$`f_* : H_p(M; \mathbb{Z}) \to H_p(N; \mathbb{Z})`. -/
 theorem closedFormHomologyPeriod_mpullback {f : M → N} (hf : ContMDiff I J ∞ f)
     (φ : closedForms J N p) (c : ((singularChains ℤ).obj (TopCat.of M)).homology p) :
     closedFormHomologyPeriod (closedForms.mpullback f hf p φ) c =
@@ -460,9 +476,10 @@ variable {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [Finit
   [TopologicalSpace H''] {K : ModelWithCorners ℝ E'' H''} {A : Type} [TopologicalSpace A]
   [ChartedSpace H'' A] [T2Space A] [SigmaCompactSpace A] [IsManifold K ∞ A]
 
-/-- **A form pulled back from the second factor vanishes on cross products.** On a product
-`A × B`, a closed form `pr₂^* φ` pulled back from `B` has zero period on every cross product
-`a × b` of a class `a ∈ H_i(A; ℤ)` of positive degree with a class `b ∈ H_j(B; ℤ)`. -/
+/-- *A form pulled back from the second factor vanishes on cross products.* On a product
+$`A \times B`, a closed form $`\operatorname{pr}_2^* \varphi` pulled back from $`B` has zero period
+on every cross product $`a \times b` of a class $`a \in H_i(A; \mathbb{Z})` of positive degree with
+a class $`b \in H_j(B; \mathbb{Z})`. -/
 @[simp]
 theorem closedFormHomologyPeriod_mpullback_snd_singularHomologyCrossBilinear_eq_zero {i j : ℕ}
     (h : i + j = p) (hi : i ≠ 0) (φ : closedForms J N p)

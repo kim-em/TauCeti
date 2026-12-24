@@ -9,54 +9,63 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.MayerVietoris
 import TauCeti.Geometry.Manifold.MayerVietoris
 import TauCeti.Geometry.Manifold.Metrizable
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The de Rham theorem
 
-Let `M` be a Hausdorff `σ`-compact smooth manifold modelled on a finite-dimensional real model
-with corners, possibly with boundary or corners. **The de Rham theorem** says that the de Rham
-homomorphism `TauCeti.deRhamHom I M k : H^k_dR(M) → Hᵏ(M; ℝ)`, integration of closed forms over
-smooth singular simplices, is bijective in every degree (`TauCeti.bijective_deRhamHom`). This
-gives the **de Rham isomorphism** `TauCeti.deRhamEquiv I M k : H^k_dR(M) ≃ₗ[ℝ] Hᵏ(M; ℝ)` between
-de Rham cohomology and singular cohomology with real coefficients: every real singular class is
-the image of the class of a closed form, and a closed form whose class has zero image is exact.
+Let $`M` be a Hausdorff $`\sigma`-compact smooth manifold modelled on a finite-dimensional real
+model with corners, possibly with boundary or corners. *The de Rham theorem* says that the de Rham
+homomorphism the map {name}`TauCeti.deRhamHom` of $`I`, $`M` and $`k`, from $`H^k_{\mathrm{dR}}(M)`
+to $`H^k(M; \mathbb{R})`, integration of closed forms over smooth singular simplices, is bijective
+in every degree ({forward}`TauCeti.bijective_deRhamHom`). This gives the *de Rham isomorphism* the
+$`\mathbb{R}`-linear equivalence {forward}`TauCeti.deRhamEquiv` of $`I`, $`M` and $`k`, from
+$`H^k_{\mathrm{dR}}(M)` to $`H^k(M; \mathbb{R})` between de Rham cohomology and singular cohomology
+with real coefficients: every real singular class is the image of the class of a closed form, and a
+closed form whose class has zero image is exact.
 
-**The proof** is a Mayer–Vietoris induction over the open subsets `U` of `M`
-(`TauCeti.mayerVietoris_induction_extChartAt`), for the property that the de Rham homomorphism of
-`U` is bijective in every degree. Every open subset of `M` is again a Hausdorff `σ`-compact
-manifold (`TauCeti.Manifold.sigmaCompactSpace_opens`), and `M` is second countable and locally
-compact, so the induction applies. Its hypotheses are the following.
+*The proof* is a Mayer–Vietoris induction over the open subsets $`U` of $`M`
+({name}`TauCeti.mayerVietoris_induction_extChartAt`), for the property that the de Rham homomorphism
+of $`U` is bijective in every degree. Every open subset of $`M` is again a Hausdorff
+$`\sigma`-compact manifold ({name}`TauCeti.Manifold.sigmaCompactSpace_opens`), and $`M` is second
+countable and locally compact, so the induction applies. Its hypotheses are the following.
 
-* **The empty set**: both cohomologies vanish (`TauCeti.bijective_deRhamHom_of_isEmpty`).
-* **Convex chart domains**: the extended chart at `x` maps the open set
-  `(chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for a convex open `C` with
-  `C ∩ range I ⊆ (extChartAt I x).target`, onto the convex set `C ∩ range I`. Contracting along
-  straight lines in the chart, the de Rham homomorphism is bijective there
-  (`TauCeti.bijective_deRhamHom_of_starConvex_image_extChartAt`).
-* **Binary unions**: if it is bijective on `U`, on `V` and on `U ⊓ V`, the five lemma applied to
-  the two Mayer–Vietoris sequences gives bijectivity on `U ⊔ V`
-  (`TauCeti.bijective_deRhamHom_of_sup_eq_top`). That step is stated for a cover of the whole
-  manifold, so it is applied to the manifold `U ⊔ V`, whose open subsets lying over `U`, `V` and
-  `U ⊓ V` are diffeomorphic to them (`Diffeomorph.nestedOpen`); bijectivity of the de Rham
-  homomorphism is invariant under diffeomorphisms, by its naturality `TauCeti.deRhamHom_map`.
-* **Countable disjoint unions**: both cohomologies of a disjoint union of open sets are the
-  products of those of the pieces (`TauCeti.bijective_deRhamHom_iSup`).
+* *The empty set*: both cohomologies vanish ({name}`TauCeti.bijective_deRhamHom_of_isEmpty`).
+* *Convex chart domains*: the extended chart at $`x` maps the open set
+  $`\operatorname{source}(\operatorname{chartAt}(H, x)) \cap \operatorname{extChartAt}(I, x)^{-1}(C)`,
+  for a convex open $`C` with
+  $`C \cap \operatorname{range}(I) \subseteq \operatorname{target}(\operatorname{extChartAt}(I, x))`,
+  onto the convex set $`C \cap \operatorname{range}(I)`. Contracting along straight lines in the
+  chart, the de Rham homomorphism is bijective there
+  ({name}`TauCeti.bijective_deRhamHom_of_starConvex_image_extChartAt`).
+* *Binary unions*: if it is bijective on $`U`, on $`V` and on $`U \sqcap V`, the five lemma applied
+  to the two Mayer–Vietoris sequences gives bijectivity on $`U \sqcup V`
+  ({name}`TauCeti.bijective_deRhamHom_of_sup_eq_top`). That step is stated for a cover of the whole
+  manifold, so it is applied to the manifold $`U \sqcup V`, whose open subsets lying over $`U`, $`V`
+  and $`U \sqcap V` are diffeomorphic to them ({name}`Diffeomorph.nestedOpen`); bijectivity of the
+  de Rham homomorphism is invariant under diffeomorphisms, by its naturality
+  {name}`TauCeti.deRhamHom_map`.
+* *Countable disjoint unions*: both cohomologies of a disjoint union of open sets are the
+  products of those of the pieces ({name}`TauCeti.bijective_deRhamHom_iSup`).
 
-Taking `U = M` proves the theorem.
+Taking $`U = M` proves the theorem.
 
 ## Main results
 
-* `TauCeti.bijective_deRhamHom`: the de Rham theorem, that the de Rham homomorphism is bijective
-  in every degree.
-* `TauCeti.deRhamEquiv`: the de Rham isomorphism `H^k_dR(M) ≃ₗ[ℝ] Hᵏ(M; ℝ)`.
-* `TauCeti.deRhamCohomology.bijective_integration`: integration is a bijection from de Rham
+* {forward}`TauCeti.bijective_deRhamHom`: the de Rham theorem, that the de Rham homomorphism is
+  bijective in every degree.
+* {forward}`TauCeti.deRhamEquiv`: the de Rham isomorphism
+  $`H^k_{\mathrm{dR}}(M) \to H^k(M; \mathbb{R})` (an $`\mathbb{R}`-linear equivalence).
+* {forward}`TauCeti.deRhamCohomology.bijective_integration`: integration is a bijection from de Rham
   cohomology onto the cohomology of the smooth singular cochains.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 18.14 and its proof.
-* R. Bott and L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics
+* R. Bott and L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics
   82, Springer, 1982, Theorem 8.9 and §5.
 -/
 
@@ -75,9 +84,9 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 
 variable {M} in
 /-- The de Rham homomorphism is bijective in every degree on a nonempty convex chart domain
-`U = (chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for a convex set `C` with
-`C ∩ range I ⊆ (extChartAt I x).target`: the extended chart maps `U` onto the convex set
-`C ∩ range I`. -/
+{lean}`U = (chartAt H x).source ∩ (extChartAt I x)⁻¹' C`, for a convex set {lean}`C` with
+{lean}`C ∩ range I ⊆ (extChartAt I x).target`: the extended chart maps {lean}`U` onto the convex set
+{lean}`C ∩ range I`. -/
 private theorem bijective_deRhamHom_of_eq_inter_preimage_extChartAt {x : M} {C : Set E}
     {U : Opens M} [SigmaCompactSpace U] (hC : Convex ℝ C)
     (hCt : C ∩ range I ⊆ (extChartAt I x).target)
@@ -98,10 +107,11 @@ private theorem bijective_deRhamHom_of_eq_inter_preimage_extChartAt {x : M} {C :
 variable [SigmaCompactSpace M]
 
 variable {I M} in
-/-- Bijectivity of the de Rham homomorphism is invariant under diffeomorphisms: for a
-diffeomorphism `Φ : M ≃ N`, the de Rham homomorphism of `M` is bijective in degree `k` exactly when
-that of `N` is. By the naturality `TauCeti.deRhamHom_map`, pulling back along `Φ` intertwines them,
-and pullback along `Φ` is bijective on both de Rham and singular cohomology. -/
+/-- Bijectivity of the de Rham homomorphism is invariant under diffeomorphisms: for a diffeomorphism
+$`\Phi : M \simeq N`, the de Rham homomorphism of {lean}`M` is bijective in degree {lean}`k` exactly
+when that of {lean}`N` is. By the naturality {name}`TauCeti.deRhamHom_map`, pulling back along
+{lean}`Φ` intertwines them, and pullback along {lean}`Φ` is bijective on both de Rham and singular
+cohomology. -/
 private theorem _root_.Diffeomorph.bijective_deRhamHom_iff {E' H' : Type}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {N : Type} [TopologicalSpace N] [ChartedSpace H' N]
@@ -127,9 +137,9 @@ private theorem _root_.Diffeomorph.bijective_deRhamHom_iff {E' H' : Type}
   rw [← Function.Bijective.of_comp_iff _ (deRhamCohomology.equivOfDiffeomorph Φ k).bijective, h,
     Function.Bijective.of_comp_iff' (CategoryTheory.ConcreteCategory.bijective_of_isIso _)]
 
-/-- **The Mayer–Vietoris step of the de Rham theorem for open subsets**: if the de Rham
-homomorphism is bijective in every degree on open subsets `U`, `V` and `U ⊓ V` of `M`, it is
-bijective in every degree on `U ⊔ V`. -/
+/-- *The Mayer–Vietoris step of the de Rham theorem for open subsets*: if the de Rham homomorphism
+is bijective in every degree on open subsets {lean}`U`, {lean}`V` and $`U \sqcap V` of {lean}`M`, it
+is bijective in every degree on $`U \sqcup V`. -/
 private theorem bijective_deRhamHom_sup {U V : Opens M} [SigmaCompactSpace (U ⊔ V : Opens M)]
     (hU : ∀ [SigmaCompactSpace U] k, Function.Bijective (deRhamHom I U k))
     (hV : ∀ [SigmaCompactSpace V] k, Function.Bijective (deRhamHom I V k))
@@ -161,10 +171,10 @@ private theorem bijective_deRhamHom_sup {U V : Opens M} [SigmaCompactSpace (U �
   exact bijective_deRhamHom_of_sup_eq_top I _ _ hcov (hnested le_sup_left fun k ↦ hU k)
     (hnested le_sup_right fun k ↦ hV k) (fun k ↦ hinf k) k
 
-/-- **The de Rham theorem**: on a Hausdorff `σ`-compact smooth manifold `M` modelled on a
+/-- *The de Rham theorem*: on a Hausdorff $`\sigma`-compact smooth manifold {lean}`M` modelled on a
 finite-dimensional real model with corners, the de Rham homomorphism
-`H^k_dR(M) → Hᵏ(M; ℝ)`, integration of closed forms over smooth singular simplices, is bijective
-in every degree. Boundary and corners are allowed. -/
+$`H^k_{\mathrm{dR}}(M) \to H^k(M; \mathbb{R})`, integration of closed forms over smooth singular
+simplices, is bijective in every degree. Boundary and corners are allowed. -/
 theorem bijective_deRhamHom (k : ℕ) : Function.Bijective (deRhamHom I M k) := by
   have := I.locallyCompactSpace
   have := I.secondCountableTopology
@@ -186,9 +196,10 @@ theorem bijective_deRhamHom (k : ℕ) : Function.Bijective (deRhamHom I M k) := 
   have := Manifold.sigmaCompactSpace_opens I (⊤ : Opens M)
   exact ((Diffeomorph.ofTop (I := I) (n := ∞) ⊤ rfl).bijective_deRhamHom_iff k).1 (key ⊤ k)
 
-/-- **The de Rham isomorphism** `H^k_dR(M) ≃ₗ[ℝ] Hᵏ(M; ℝ)` of a Hausdorff `σ`-compact smooth
-manifold modelled on a finite-dimensional real model with corners: the de Rham homomorphism
-`TauCeti.deRhamHom`, which is bijective by the de Rham theorem `TauCeti.bijective_deRhamHom`. -/
+/-- *The de Rham isomorphism* $`H^k_{\mathrm{dR}}(M) \to H^k(M; \mathbb{R})` (an
+$`\mathbb{R}`-linear equivalence) of a Hausdorff $`\sigma`-compact smooth manifold modelled on a
+finite-dimensional real model with corners: the de Rham homomorphism {name}`TauCeti.deRhamHom`,
+which is bijective by the de Rham theorem {name}`TauCeti.bijective_deRhamHom`. -/
 def deRhamEquiv (k : ℕ) :
     deRhamCohomology I M k ≃ₗ[ℝ]
       (TopCat.of M).singularCohomology (ModuleCat.of ℝ ℝ) ℝ (ModuleCat.of ℝ ℝ) k :=
@@ -219,10 +230,11 @@ theorem deRhamEquiv_symm_deRhamHom_apply (k : ℕ) (c : deRhamCohomology I M k) 
     (deRhamEquiv I M k).symm (deRhamHom I M k c) = c :=
   (deRhamEquiv I M k).symm_apply_apply c
 
-/-- **The de Rham theorem for smooth singular cochains**: integration of closed forms induces a
-bijection `deRhamCohomology.integration I M k` from de Rham cohomology onto the cohomology of the
-smooth singular cochains `Hom(C_*^∞(M; ℝ), ℝ)`. It is the de Rham homomorphism followed by the
-smoothing isomorphism `TauCeti.smoothSingularCohomologyIso`. -/
+/-- *The de Rham theorem for smooth singular cochains*: integration of closed forms induces a
+bijection {lean}`deRhamCohomology.integration I M k` from de Rham cohomology onto the cohomology of
+the smooth singular cochains $`\operatorname{Hom}(C_*^\infty(M; \mathbb{R}), \mathbb{R})`. It is the
+de Rham homomorphism followed by the smoothing isomorphism
+{name}`TauCeti.smoothSingularCohomologyIso`. -/
 theorem deRhamCohomology.bijective_integration (k : ℕ) :
     Function.Bijective (deRhamCohomology.integration I M k) := by
   have h : ⇑(deRhamCohomology.integration I M k) =
@@ -234,9 +246,9 @@ theorem deRhamCohomology.bijective_integration (k : ℕ) :
   rw [h]
   exact (CategoryTheory.ConcreteCategory.bijective_of_isIso _).comp (bijective_deRhamHom I M k)
 
-/-- **The de Rham theorem on cochain complexes**: integration over smooth singular simplices is a
-quasi-isomorphism `TauCeti.deRhamIntegration I M` from the de Rham complex to the complex of real
-smooth singular cochains. -/
+/-- *The de Rham theorem on cochain complexes*: integration over smooth singular simplices is a
+quasi-isomorphism {lean}`TauCeti.deRhamIntegration I M` from the de Rham complex to the complex of
+real smooth singular cochains. -/
 instance quasiIso_deRhamIntegration : QuasiIso (deRhamIntegration I M) := by
   rw [quasiIso_iff]
   intro k

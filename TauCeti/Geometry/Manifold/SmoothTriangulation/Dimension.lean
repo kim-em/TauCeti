@@ -8,21 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Dimension
 public import TauCeti.InformationTheory.Coding.Elementary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations have no simplices above the dimension of the manifold
 
-A `Cⁿ` immersion of a closed simplex with vertex set `σ` into a manifold modelled on a
-finite-dimensional real space `E` has, at each point, a derivative that is injective on the
-directions of the simplex, the vectors of `σ → ℝ` with coordinate sum zero. These form the
-subspace `TauCeti.singleParityCheckCode ℝ σ` of dimension `|σ| - 1`, so `|σ| ≤ dim E + 1`
-(`TauCeti.IsSimplexImmersion.card_le`). Hence a smooth triangulation `κ : |K| ≃ₜ M` of a manifold
-modelled on `E` has no simplices of dimension above `dim E`
-(`TauCeti.IsSmoothTriangulation.card_le`, `TauCeti.IsSmoothTriangulation.dimension_le`), and a
-face with `dim E + 1` vertices is maximal (`TauCeti.IsSmoothTriangulation.maximal_of_card_eq`).
+A $`C^n` immersion of a closed simplex with vertex set $`\sigma` into a manifold modelled on a
+finite-dimensional real space $`E` has, at each point, a derivative that is injective on the
+directions of the simplex, the vectors of $`\sigma \to \mathbb{R}` with coordinate sum zero. These
+form the subspace {name}`TauCeti.singleParityCheckCode` ℝ σ of dimension $`|\sigma| - 1`, so
+$`|\sigma| \le \dim E + 1` ({forward}`TauCeti.IsSimplexImmersion.card_le`). Hence a smooth
+triangulation (a homeomorphism) $`\kappa : |K| \to M` of a manifold modelled on $`E` has no
+simplices of dimension above $`\dim E` ({forward}`TauCeti.IsSmoothTriangulation.card_le`,
+{forward}`TauCeti.IsSmoothTriangulation.dimension_le`), and a face with $`\dim E + 1` vertices is
+maximal ({forward}`TauCeti.IsSmoothTriangulation.maximal_of_card_eq`).
 
-This is the upper half of purity: the triangulating complex of an `n`-manifold has no simplices
-of dimension above `n`.
+This is the upper half of purity: the triangulating complex of an $`n`-manifold has no simplices
+of dimension above $`n`.
 -/
 
 public section
@@ -36,8 +40,9 @@ variable {ι : Type*}
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
 
-/-- A `Cⁿ` immersion of the closed simplex on a vertex set `σ` into a manifold modelled on a
-finite-dimensional space `E` has `|σ| ≤ dim E + 1`: the simplex has dimension at most `dim E`. -/
+/-- A $`C^n` immersion of the closed simplex on a vertex set {lean}`σ` into a manifold modelled on a
+finite-dimensional space {lean}`E` has $`|\sigma| \le \dim E + 1`: the simplex has dimension at most
+$`\dim E`. -/
 theorem IsSimplexImmersion.card_le {σ : Finset ι} {g : StandardSimplex σ → M}
     (h : IsSimplexImmersion I n g) : σ.card ≤ finrank ℝ E + 1 := by
   rcases σ.eq_empty_or_nonempty with rfl | ⟨a₀, ha₀⟩
@@ -52,14 +57,14 @@ theorem IsSimplexImmersion.card_le {σ : Finset ι} {g : StandardSimplex σ → 
   rw [finrank_singleParityCheckCode, Fintype.card_coe] at this
   omega
 
-/-- Every face of a smooth triangulation of a manifold modelled on a finite-dimensional space `E`
-has at most `dim E + 1` vertices. -/
+/-- Every face of a smooth triangulation of a manifold modelled on a finite-dimensional space
+{lean}`E` has at most $`\dim E + 1` vertices. -/
 theorem IsSmoothTriangulation.card_le {K : AbstractSimplicialComplex ι} {κ : Realization K ≃ₜ M}
     (h : IsSmoothTriangulation I n κ) {σ : Finset ι} (hσ : σ ∈ K) : σ.card ≤ finrank ℝ E + 1 :=
   (isSmoothTriangulation_iff.mp h ⟨σ, hσ⟩).card_le
 
-/-- In a smooth triangulation of a manifold modelled on a finite-dimensional space `E`, a face
-with `dim E + 1` vertices is maximal. -/
+/-- In a smooth triangulation of a manifold modelled on a finite-dimensional space {lean}`E`, a face
+with $`\dim E + 1` vertices is maximal. -/
 theorem IsSmoothTriangulation.maximal_of_card_eq {K : AbstractSimplicialComplex ι}
     {κ : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n κ) {σ : Finset ι} (hσ : σ ∈ K)
     (hcard : σ.card = finrank ℝ E + 1) : Maximal (· ∈ K) σ :=
@@ -67,8 +72,8 @@ theorem IsSmoothTriangulation.maximal_of_card_eq {K : AbstractSimplicialComplex 
     have := h.card_le hτ
     omega)).ge⟩
 
-/-- A smooth triangulation of a manifold modelled on a finite-dimensional space `E` has dimension
-at most `dim E`: it has no simplices of dimension above that of the manifold. -/
+/-- A smooth triangulation of a manifold modelled on a finite-dimensional space {lean}`E` has
+dimension at most $`\dim E`: it has no simplices of dimension above that of the manifold. -/
 theorem IsSmoothTriangulation.dimension_le {K : AbstractSimplicialComplex ι}
     {κ : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n κ) :
     K.dimension ≤ (finrank ℝ E : WithBot ℕ∞) := by

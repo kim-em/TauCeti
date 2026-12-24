@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import Mathlib.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Full support of Riemannian volume
 

@@ -7,43 +7,48 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Covering
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.H1.ChartSobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transplantation of the chart Sobolev space `H¹` along finite coverings
+# Transplantation of the chart Sobolev space $`H^1` along finite coverings
 
-Let a finite group `G` act on a closed manifold `M` modelled on `ℝⁿ`, `n ≠ 0`, and let
-`q : M → N` be a quotient covering map for this action (`IsQuotientCoveringMap q G`) which is a
-local Riemannian isometry onto a closed Riemannian manifold `N`, both metrics being smooth. This is
-the situation of the projection `X → X / H` onto the quotient by a finite group of isometries
-acting freely. The normalized pullback `J = |G| ^ (-1/2) q^*` is a linear isometry from the
-complex `L²(N)` to the complex `L²(M)` (`IsQuotientCoveringMap.normalizedPullbackLp`), onto the
-deck-invariant elements (`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`).
+Let a finite group $`G` act on a closed manifold $`M` modelled on $`\mathbb{R}^n`, $`n \ne 0`, and
+let $`q : M \to N` be a quotient covering map for this action ({name}`IsQuotientCoveringMap` of $`q`
+and $`G`) which is a local Riemannian isometry onto a closed Riemannian manifold $`N`, both metrics
+being smooth. This is the situation of the projection $`X \to X / H` onto the quotient by a finite
+group of isometries acting freely. The normalized pullback $`J = |G|^{-1/2} q^*` is a linear
+isometry from the complex $`L^2(N)` to the complex $`L^2(M)`
+({name}`IsQuotientCoveringMap.normalizedPullbackLp`), onto the deck-invariant elements
+({name}`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`).
 
-This file shows that `J` identifies the Sobolev space `H¹(N)` of a chart partition of `N`
-(`TauCeti.chartSobolevSpace`), the space of order one on which the pseudodifferential operators of
-`N` act, with the deck-invariant part of the chart space `H¹(M)`:
+This file shows that $`J` identifies the Sobolev space $`H^1(N)` of a chart partition of $`N`
+({name}`TauCeti.chartSobolevSpace`), the space of order one on which the pseudodifferential
+operators of $`N` act, with the deck-invariant part of the chart space $`H^1(M)`:
 
-* `J u` lies in `H¹(M)` exactly when `u` lies in `H¹(N)`
-  (`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_range_chartSobolevToLp_iff`);
-* `J` maps `H¹(N)` onto the deck-invariant elements of `H¹(M)`
-  (`TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_range_chartSobolevToLp`).
+* $`J(u)` lies in $`H^1(M)` exactly when $`u` lies in $`H^1(N)`
+  ({forward}`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_range_chartSobolevToLp_iff`);
+* $`J` maps $`H^1(N)` onto the deck-invariant elements of $`H^1(M)`
+  ({forward}`TauCeti.Manifold.SobolevH1.map_normalizedPullbackLp_range_chartSobolevToLp`).
 
-Here `H¹(M)` and `H¹(N)` are viewed inside `L²` through their inclusions
-(`TauCeti.chartSobolevToLp`), and the chart partitions of `M` and `N` are arbitrary. The order-two
-counterpart, for the domains `H²` of the Laplacians, is
-`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_domain_chartSobolevRealization_iff`.
+Here $`H^1(M)` and $`H^1(N)` are viewed inside $`L^2` through their inclusions
+({name}`TauCeti.chartSobolevToLp`), and the chart partitions of $`M` and $`N` are arbitrary. The
+order-two counterpart, for the domains $`H^2` of the Laplacians, is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sobolev.Transplantation.H2")}`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_domain_chartSobolevRealization_iff`.
 
-The proof splits into real and imaginary parts. A complex function lies in the chart space `H¹`
-exactly when its real and imaginary parts are values of the Riemannian Sobolev space `H¹`
-(`TauCeti.Manifold.SobolevH1.mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp`), the
+The proof splits into real and imaginary parts. A complex function lies in the chart space $`H^1`
+exactly when its real and imaginary parts are values of the Riemannian Sobolev space $`H^1`
+({name}`TauCeti.Manifold.SobolevH1.mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp`), the
 normalized pullback commutes with taking real and imaginary parts
-(`IsQuotientCoveringMap.compLp_normalizedPullbackLp`), and it preserves the values of the
-Riemannian space `H¹` (`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_range_toLp_iff`).
+({name}`IsQuotientCoveringMap.compLp_normalizedPullbackLp`), and it preserves the values of the
+Riemannian space $`H^1`
+({name}`TauCeti.Manifold.SobolevH1.normalizedPullbackLp_mem_range_toLp_iff`).
 
 ## References
 
-* P. Bérard, *Transplantation et isospectralité I*, Séminaire de Théorie spectrale et
-  géométrie **9** (1990–1991), §II, Lemma 16 and Comment 18, pp. 159–160.
+* P. Bérard, _Transplantation et isospectralité I_, Séminaire de Théorie spectrale et
+  géométrie *9* (1990–1991), §II, Lemma 16 and Comment 18, pp. 159–160.
 -/
 
 public section
@@ -80,10 +85,10 @@ variable {n : ℕ} [NeZero n]
 
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
-/-- **The normalized pullback preserves `H¹`.** For a finite quotient covering map `q : M → N`
-which is a local Riemannian isometry, the normalized pullback `J u ∈ L²(M)` of a complex
-`u ∈ L²(N)` lies in the Sobolev space `H¹(M)` of a chart partition of `M` exactly when `u` lies in
-the Sobolev space `H¹(N)` of a chart partition of `N`. -/
+/-- *The normalized pullback preserves $`H^1`.* For a finite quotient covering map $`q : M \to N`
+which is a local Riemannian isometry, the normalized pullback $`J u \in L^2(M)` of a complex
+$`u \in L^2(N)` lies in the Sobolev space $`H^1(M)` of a chart partition of {lean}`M` exactly when
+{lean}`u` lies in the Sobolev space $`H^1(N)` of a chart partition of {lean}`N`. -/
 theorem normalizedPullbackLp_mem_range_chartSobolevToLp_iff
     {u : Lp ℂ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) N)} :
     hq.normalizedPullbackLp ℂ 2 hf.inner_mfderiv u ∈
@@ -94,11 +99,11 @@ theorem normalizedPullbackLp_mem_range_chartSobolevToLp_iff
   simp only [mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp,
     hq.compLp_normalizedPullbackLp (𝕜' := ℝ), normalizedPullbackLp_mem_range_toLp_iff hq hf]
 
-/-- **The transplanted `H¹`.** For a finite quotient covering map `q : M → N` which is a local
-Riemannian isometry, the normalized pullback `J : L²(N) → L²(M)` maps the Sobolev space `H¹(N)` of
-a chart partition of `N` onto the elements of the Sobolev space `H¹(M)` of a chart partition of `M`
-in its range, which are the deck-invariant elements
-(`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`). -/
+/-- *The transplanted $`H^1`.* For a finite quotient covering map $`q : M \to N` which is a local
+Riemannian isometry, the normalized pullback $`J : L^2(N) \to L^2(M)` maps the Sobolev space
+$`H^1(N)` of a chart partition of {lean}`N` onto the elements of the Sobolev space $`H^1(M)` of a
+chart partition of {lean}`M` in its range, which are the deck-invariant elements
+({name}`IsQuotientCoveringMap.mem_range_normalizedPullbackLp_iff`). -/
 theorem map_normalizedPullbackLp_range_chartSobolevToLp :
     (LinearMap.range (chartSobolevToLp (riemannianVolume 𝓘(ℝ, CoordinateSpace n) N) hc' ψ'
         hasSmoothPositiveDensity_riemannianVolume hψ' zero_le_one).toLinearMap).map

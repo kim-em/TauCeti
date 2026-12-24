@@ -10,42 +10,46 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.Smoothing
 
 import TauCeti.Algebra.Homology.DerivedCategory.KProjective
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smoothing theorem for open pairs
 
-Let `U` be an open subset of a smooth manifold `M`. A smooth singular simplex of `M` with image in
-`U` is a smooth singular simplex of `U`
-(`TauCeti.smoothSingularSubcomplex_preimage_subtypeVal`), so the inclusion of `U` induces a
-monomorphism from the smooth singular simplicial set of `U` to that of `M`. This is the *smooth
-singular pair* `TauCeti.smoothSingularPair I U` of `(M, U)`. Its relative chains are the smooth
-singular chains of `M` modulo those of `U`, and its relative homology is the smooth relative
-homology of `(M, U)`: a smooth relative cycle is a smooth chain of `M` whose boundary is a smooth
-chain of `U`.
+Let $`U` be an open subset of a smooth manifold $`M`. A smooth singular simplex of $`M` with image
+in $`U` is a smooth singular simplex of $`U`
+({name}`TauCeti.smoothSingularSubcomplex_preimage_subtypeVal`), so the inclusion of $`U` induces a
+monomorphism from the smooth singular simplicial set of $`U` to that of $`M`. This is the *smooth
+singular pair* {forward}`TauCeti.smoothSingularPair` applied to $`I` and $`U` of $`(M, U)`. Its
+relative chains are the smooth singular chains of $`M` modulo those of $`U`, and its relative
+homology is the smooth relative homology of $`(M, U)`: a smooth relative cycle is a smooth chain of
+$`M` whose boundary is a smooth chain of $`U`.
 
-The inclusions of smooth singular simplices into singular simplices of `U` and of `M` form a map
-of pairs `TauCeti.smoothSingularPairι I U` from the smooth singular pair to the singular pair of
-the topological pair `(M, U)`. When `M` is a Hausdorff `σ`-compact manifold modelled on a
-finite-dimensional real model with corners, the smoothing theorem
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_opens`) applies to `U` and to `M`,
-and the five lemma for pairs (`SSetPair.quasiIso_chainComplexMap`) turns it into the **relative
-smoothing theorem**: the map of relative chain complexes is a quasi-isomorphism
-(`TauCeti.quasiIso_chainComplexMap_smoothSingularPairι`). Hence smooth relative homology is
-relative singular homology (`TauCeti.smoothSingularRelativeHomologyIso`). The identification is
-natural in smooth maps of pairs, compatible with the maps from absolute to relative homology and
-with the connecting maps of the two long exact sequences. In particular, a smooth relative cycle
-whose relative singular class vanishes is, up to a smooth chain of `U`, the boundary of a smooth
-chain of `M`.
+The inclusions of smooth singular simplices into singular simplices of $`U` and of $`M` form a map
+of pairs {forward}`TauCeti.smoothSingularPairι` applied to $`I` and $`U` from the smooth singular
+pair to the singular pair of the topological pair $`(M, U)`. When $`M` is a Hausdorff
+$`\sigma`-compact manifold modelled on a finite-dimensional real model with corners, the smoothing
+theorem ({name}`TauCeti.quasiIso_chainComplexMap_smoothSingularSubcomplex_ι_opens`) applies to $`U`
+and to $`M`, and the five lemma for pairs ({name}`SSetPair.quasiIso_chainComplexMap`) turns it into
+the *relative smoothing theorem*: the map of relative chain complexes is a quasi-isomorphism
+({forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularPairι`). Hence smooth relative homology is
+relative singular homology ({forward}`TauCeti.smoothSingularRelativeHomologyIso`). The
+identification is natural in smooth maps of pairs, compatible with the maps from absolute to
+relative homology and with the connecting maps of the two long exact sequences. In particular, a
+smooth relative cycle whose relative singular class vanishes is, up to a smooth chain of $`U`, the
+boundary of a smooth chain of $`M`.
 
 When the coefficient object is projective, all relative chain groups are projective, so the
 quasi-isomorphism is a chain homotopy equivalence
-(`TauCeti.smoothSingularPairChainHomotopyEquiv`) whose homotopy inverse is natural up to chain
-homotopy, and applying `Hom(-, Y)` gives the dual cochain homotopy equivalence
-(`TauCeti.smoothSingularPairCochainHomotopyEquiv`), the dual statement for relative cochains
-(`TauCeti.quasiIso_cochainComplexMap_smoothSingularPairι`) and an isomorphism from relative
-singular cohomology to smooth relative cohomology (`TauCeti.smoothSingularRelativeCohomologyIso`).
-It is again natural in smooth maps of pairs and
-compatible with the maps from relative to absolute cohomology and with the connecting maps.
+({forward}`TauCeti.smoothSingularPairChainHomotopyEquiv`) whose homotopy inverse is natural up to
+chain homotopy, and applying $`\operatorname{Hom}(-, Y)` gives the dual cochain homotopy equivalence
+({forward}`TauCeti.smoothSingularPairCochainHomotopyEquiv`), the dual statement for relative
+cochains ({forward}`TauCeti.quasiIso_cochainComplexMap_smoothSingularPairι`) and an isomorphism from
+relative singular cohomology to smooth relative cohomology
+({forward}`TauCeti.smoothSingularRelativeCohomologyIso`). It is again natural in smooth maps of
+pairs and compatible with the maps from relative to absolute cohomology and with the connecting
+maps.
 
 This is the comparison through which integrals of differential forms over smooth relative cycles,
 such as a positively oriented simplex around the support of a top form, can be compared with
@@ -53,41 +57,44 @@ relative singular homology classes, such as fundamental classes along compact su
 
 ## Main definitions
 
-* `TauCeti.smoothSingularPair I U`: the pair of smooth singular simplicial sets of `(M, U)`.
-* `TauCeti.smoothSingularPairι I U`: its inclusion into the singular pair of `(M, U)`.
-* `TauCeti.smoothSingularPairMap hf hUV`: the map of smooth singular pairs induced by a smooth map
-  of pairs.
-* `TauCeti.smoothSingularRelativeHomologyIso I R U n`: smooth relative homology is relative
-  singular homology.
-* `TauCeti.smoothSingularPairChainHomotopyEquiv I R U`: the relative smoothing chain homotopy
-  equivalence for projective coefficients.
-* `TauCeti.smoothSingularPairCochainHomotopyEquiv I R k Y U`: the dual relative smoothing cochain
-  homotopy equivalence.
-* `TauCeti.smoothSingularRelativeCohomologyIso I R k Y U n`: relative singular cohomology is smooth
-  relative cohomology.
+* {forward}`TauCeti.smoothSingularPair` applied to $`I` and $`U`: the pair of smooth singular
+  simplicial sets of $`(M, U)`.
+* {forward}`TauCeti.smoothSingularPairι` applied to $`I` and $`U`: its inclusion into the singular
+  pair of $`(M, U)`.
+* {forward}`TauCeti.smoothSingularPairMap`: the map of smooth singular pairs induced by a smooth
+  map of pairs $`f : M \to N` carrying $`U` into $`V`.
+* {forward}`TauCeti.smoothSingularRelativeHomologyIso` applied to $`I`, $`R`, $`U` and $`n`: smooth
+  relative homology is relative singular homology.
+* {forward}`TauCeti.smoothSingularPairChainHomotopyEquiv` applied to $`I`, $`R` and $`U`: the
+  relative smoothing chain homotopy equivalence for projective coefficients.
+* {forward}`TauCeti.smoothSingularPairCochainHomotopyEquiv` applied to $`I`, $`R`, $`k`, $`Y` and
+  $`U`: the dual relative smoothing cochain homotopy equivalence.
+* {forward}`TauCeti.smoothSingularRelativeCohomologyIso` applied to $`I`, $`R`, $`k`, $`Y`, $`U` and
+  $`n`: relative singular cohomology is smooth relative cohomology.
 
 ## Main results
 
-* `TauCeti.quasiIso_chainComplexMap_smoothSingularPairι`: the relative smoothing theorem.
-* `TauCeti.smoothSingularRelativeHomologyIso_hom_naturality`: naturality in smooth maps of pairs.
-* `TauCeti.homologyπ_comp_smoothSingularRelativeHomologyIso_hom`: compatibility with the maps from
-  absolute to relative homology.
-* `TauCeti.smoothSingularRelativeHomologyIso_hom_comp_singularHomologyδ`: compatibility with the
-  connecting maps.
-* `TauCeti.smoothSingularPairChainHomotopyEquivInvNaturality`,
-  `TauCeti.smoothSingularPairCochainHomotopyEquivInvNaturality`: the relative smoothing homotopy
-  inverses are natural up to chain homotopy.
-* `TauCeti.quasiIso_cochainComplexMap_smoothSingularPairι`: the relative smoothing theorem for
-  cochains.
-* `TauCeti.smoothSingularRelativeCohomologyIso_hom_naturality`,
-  `TauCeti.smoothSingularRelativeCohomologyIso_inv_naturality`,
-  `TauCeti.singularCohomologyπ_comp_smoothSingularCohomologyIso_hom` and
-  `TauCeti.singularCohomologyδ_comp_smoothSingularRelativeCohomologyIso_hom`: naturality of the
-  cohomology isomorphism and its compatibility with the long exact sequences.
+* {forward}`TauCeti.quasiIso_chainComplexMap_smoothSingularPairι`: the relative smoothing theorem.
+* {forward}`TauCeti.smoothSingularRelativeHomologyIso_hom_naturality`: naturality in smooth maps of
+  pairs.
+* {forward}`TauCeti.homologyπ_comp_smoothSingularRelativeHomologyIso_hom`: compatibility with the
+  maps from absolute to relative homology.
+* {forward}`TauCeti.smoothSingularRelativeHomologyIso_hom_comp_singularHomologyδ`: compatibility
+  with the connecting maps.
+* {forward}`TauCeti.smoothSingularPairChainHomotopyEquivInvNaturality`,
+  {forward}`TauCeti.smoothSingularPairCochainHomotopyEquivInvNaturality`: the relative smoothing
+  homotopy inverses are natural up to chain homotopy.
+* {forward}`TauCeti.quasiIso_cochainComplexMap_smoothSingularPairι`: the relative smoothing theorem
+  for cochains.
+* {forward}`TauCeti.smoothSingularRelativeCohomologyIso_hom_naturality`,
+  {forward}`TauCeti.smoothSingularRelativeCohomologyIso_inv_naturality`,
+  {forward}`TauCeti.singularCohomologyπ_comp_smoothSingularCohomologyIso_hom` and
+  {forward}`TauCeti.singularCohomologyδ_comp_smoothSingularRelativeCohomologyIso_hom`: naturality of
+  the cohomology isomorphism and its compatibility with the long exact sequences.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, Theorem 18.7 (the absolute
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, Theorem 18.7 (the absolute
   smoothing theorem, from which the relative one follows by the five lemma).
 -/
 
@@ -111,9 +118,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} {N : Type u} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The smooth singular pair `(M, U)` of an open subset `U` of `M`: the inclusion of the smooth
-singular simplicial set of `U` into that of `M` induced by the inclusion of `U`. Its relative
-chains are the smooth singular chains of `M` modulo those of `U`. -/
+/-- The smooth singular pair $`(M, U)` of an open subset {lean}`U` of {lean}`M`: the inclusion of
+the smooth singular simplicial set of {lean}`U` into that of {lean}`M` induced by the inclusion of
+{lean}`U`. Its relative chains are the smooth singular chains of {lean}`M` modulo those of
+{lean}`U`. -/
 @[expose] def smoothSingularPair (U : Opens M) : SSetPair.{u} :=
   SSetPair.of (smoothSingularSubcomplexMap (Subtype.val : U → M) (contMDiff_subtypeVal (I := I)))
 
@@ -133,8 +141,8 @@ theorem smoothSingularPair_hom (U : Opens M) :
       smoothSingularSubcomplexMap (Subtype.val : U → M) (contMDiff_subtypeVal (I := I)) :=
   rfl
 
-/-- The inclusion of the smooth singular pair of `(M, U)` into the singular pair of the
-topological pair `(M, U)`: on both members it is the inclusion of smooth singular simplices into
+/-- The inclusion of the smooth singular pair of $`(M, U)` into the singular pair of the
+topological pair $`(M, U)`: on both members it is the inclusion of smooth singular simplices into
 singular simplices. -/
 def smoothSingularPairι (U : Opens M) :
     smoothSingularPair I U ⟶ TopPair.toSSetPair.obj (TopPair.ofSubset (U : Set (TopCat.of M))) :=
@@ -155,10 +163,10 @@ theorem smoothSingularPairι_right (U : Opens M) :
 
 variable {I}
 
-/-- The map of smooth singular pairs `(M, U) ⟶ (N, V)` induced by a smooth map `f : M → N`
-carrying `U` into `V`. On the smooth singular simplices of `U` it is induced by the restriction
-`U → V` of `f`, which is smooth because the charts of `U` and `V` are restrictions of those of
-`M` and `N`. -/
+/-- The map of smooth singular pairs $`(M, U) \longrightarrow (N, V)` induced by a smooth map
+$`f : M \to N` carrying {lean}`U` into {lean}`V`. On the smooth singular simplices of {lean}`U` it
+is induced by the restriction $`U \to V` of {lean}`f`, which is smooth because the charts of
+{lean}`U` and {lean}`V` are restrictions of those of {lean}`M` and {lean}`N`. -/
 def smoothSingularPairMap {f : M → N} (hf : ContMDiff I J ∞ f) {U : Opens M} {V : Opens N}
     (hUV : Set.MapsTo f U V) : smoothSingularPair I U ⟶ smoothSingularPair J V :=
   SSetPair.homMk
@@ -169,8 +177,9 @@ def smoothSingularPairMap {f : M → N} (hf : ContMDiff I J ∞ f) {U : Opens M}
     ((smoothSingularSubcomplexMap_comp contMDiff_subtypeVal _).symm.trans
       (smoothSingularSubcomplexMap_comp hf contMDiff_subtypeVal))
 
-/-- On the smooth singular simplices of `U`, the map of smooth singular pairs induced by `f` is the
-restriction of the map of singular simplicial sets induced by the restriction `U → V` of `f`. -/
+/-- On the smooth singular simplices of {lean}`U`, the map of smooth singular pairs induced by
+{lean}`f` is the restriction of the map of singular simplicial sets induced by the restriction
+$`U \to V` of {lean}`f`. -/
 @[reassoc]
 theorem smoothSingularPairMap_left_comp_ι {f : M → N} (hf : ContMDiff I J ∞ f) {U : Opens M}
     {V : Opens N} (hUV : Set.MapsTo f U V) :
@@ -193,7 +202,7 @@ theorem smoothSingularPairMap_right {f : M → N} (hf : ContMDiff I J ∞ f) {U 
     (smoothSingularPairMap hf hUV).right = smoothSingularSubcomplexMap f hf :=
   (rfl)
 
-/-- The identity of `M` induces the identity of the smooth singular pair `(M, U)`. -/
+/-- The identity of {lean}`M` induces the identity of the smooth singular pair $`(M, U)`. -/
 @[simp]
 theorem smoothSingularPairMap_id (U : Opens M) :
     smoothSingularPairMap (I := I) (J := I) contMDiff_id (Set.mapsTo_id (U : Set M)) = 𝟙 _ :=
@@ -244,10 +253,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {C : Type v} [Category.{w} C] [Abelian C] [HasCoproducts.{u} C]
   [HasExactColimitsOfShape (Discrete ℕ) C] (R : C)
 
-/-- **The relative smoothing theorem.** For an open subset `U` of a Hausdorff `σ`-compact smooth
-manifold `M` modelled on a finite-dimensional real model with corners, the inclusion of the smooth
-relative singular chains of `(M, U)` into its relative singular chains, with coefficients in `R`,
-is a quasi-isomorphism whenever countable coproducts are exact in `C`. -/
+/-- *The relative smoothing theorem.* For an open subset {lean}`U` of a Hausdorff $`\sigma`-compact
+smooth manifold {lean}`M` modelled on a finite-dimensional real model with corners, the inclusion of
+the smooth relative singular chains of $`(M, U)` into its relative singular chains, with
+coefficients in {lean}`R`, is a quasi-isomorphism whenever countable coproducts are exact in
+{lean}`C`. -/
 instance quasiIso_chainComplexMap_smoothSingularPairι (U : Opens M) :
     QuasiIso (SSetPair.chainComplexMap (smoothSingularPairι I U) R) := by
   have : QuasiIso (SSet.chainComplexMap (smoothSingularPairι I U).left R) :=
@@ -256,8 +266,8 @@ instance quasiIso_chainComplexMap_smoothSingularPairι (U : Opens M) :
     quasiIso_chainComplexMap_smoothSingularSubcomplex_ι R
   exact SSetPair.quasiIso_chainComplexMap _ R
 
-/-- **Smooth relative homology is relative singular homology.** The inclusion of smooth singular
-simplices induces an isomorphism from the smooth relative homology of `(M, U)` to its relative
+/-- *Smooth relative homology is relative singular homology.* The inclusion of smooth singular
+simplices induces an isomorphism from the smooth relative homology of $`(M, U)` to its relative
 singular homology, in every degree. -/
 def smoothSingularRelativeHomologyIso (U : Opens M) (n : ℕ) :
     (smoothSingularPair I U).homology R n ≅
@@ -271,7 +281,7 @@ theorem smoothSingularRelativeHomologyIso_hom (U : Opens M) (n : ℕ) :
   (rfl)
 
 /-- The map from absolute to relative homology commutes with the smoothing isomorphisms: a smooth
-cycle of `M` has the same relative class, read in smooth or in singular relative homology. -/
+cycle of {lean}`M` has the same relative class, read in smooth or in singular relative homology. -/
 @[reassoc]
 theorem homologyπ_comp_smoothSingularRelativeHomologyIso_hom (U : Opens M) (n : ℕ) :
     (smoothSingularPair I U).homologyπ R n ≫ (smoothSingularRelativeHomologyIso I R U n).hom =
@@ -285,8 +295,8 @@ theorem homologyπ_comp_smoothSingularRelativeHomologyIso_hom (U : Opens M) (n :
   rfl
 
 /-- The smoothing isomorphisms commute with the connecting maps of the long exact sequences of the
-smooth and the singular pair: the boundary of a smooth relative cycle of `(M, U)` is a smooth cycle
-of `U`, whose singular class is the singular connecting map of its relative class. -/
+smooth and the singular pair: the boundary of a smooth relative cycle of $`(M, U)` is a smooth cycle
+of {lean}`U`, whose singular class is the singular connecting map of its relative class. -/
 @[reassoc]
 theorem smoothSingularRelativeHomologyIso_hom_comp_singularHomologyδ (U : Opens M) (n m : ℕ)
     (h : m + 1 = n := by lia) :
@@ -306,7 +316,7 @@ variable {I} {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Finit
   {N : Type u} [TopologicalSpace N] [ChartedSpace H' N]
   [T2Space N] [SigmaCompactSpace N] [IsManifold J ∞ N]
 
-/-- `smoothSingularRelativeHomologyIso` is natural in smooth maps of pairs. -/
+/-- {name}`smoothSingularRelativeHomologyIso` is natural in smooth maps of pairs. -/
 @[reassoc]
 theorem smoothSingularRelativeHomologyIso_hom_naturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) (n : ℕ) :
@@ -319,7 +329,7 @@ theorem smoothSingularRelativeHomologyIso_hom_naturality {f : M → N} (hf : Con
     TopPair.singularHomologyMap, ← SSetPair.homologyMap_comp, ← SSetPair.homologyMap_comp,
     smoothSingularPairMap_comp_smoothSingularPairι]
 
-/-- The inverse of `smoothSingularRelativeHomologyIso` is natural in smooth maps of pairs. -/
+/-- The inverse of {name}`smoothSingularRelativeHomologyIso` is natural in smooth maps of pairs. -/
 @[reassoc]
 theorem smoothSingularRelativeHomologyIso_inv_naturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) (n : ℕ) :
@@ -344,9 +354,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {C : Type v} [Category.{w} C] [Abelian C] [HasCoproducts.{u} C]
   [HasExactColimitsOfShape (Discrete ℕ) C] (R : C) [Projective R]
 
-/-- **The relative smoothing theorem (chain homotopy equivalence form).** When `R` is projective,
-the relative chain groups of both pairs are projective, so the inclusion of smooth relative
-singular chains of `(M, U)` into relative singular chains is a chain homotopy equivalence. -/
+/-- *The relative smoothing theorem (chain homotopy equivalence form).* When {lean}`R` is
+projective, the relative chain groups of both pairs are projective, so the inclusion of smooth
+relative singular chains of $`(M, U)` into relative singular chains is a chain homotopy equivalence.
+-/
 def smoothSingularPairChainHomotopyEquiv (U : Opens M) :
     HomotopyEquiv ((smoothSingularPair I U).chainComplex R)
       ((TopPair.ofSubset (U : Set (TopCat.of M))).singularChainComplex R) :=
@@ -358,8 +369,8 @@ theorem smoothSingularPairChainHomotopyEquiv_hom (U : Opens M) :
       SSetPair.chainComplexMap (smoothSingularPairι I U) R := by
   rw [smoothSingularPairChainHomotopyEquiv, HomotopyEquiv.ofQuasiIsoOfProjective_hom]
 
-/-- The map induced on homology by the inverse of `smoothSingularPairChainHomotopyEquiv` is the
-inverse of `smoothSingularRelativeHomologyIso`. -/
+/-- The map induced on homology by the inverse of {name}`smoothSingularPairChainHomotopyEquiv` is
+the inverse of {name}`smoothSingularRelativeHomologyIso`. -/
 @[simp]
 theorem homologyMap_smoothSingularPairChainHomotopyEquiv_inv (U : Opens M) (n : ℕ) :
     HomologicalComplex.homologyMap (smoothSingularPairChainHomotopyEquiv I R U).inv n =
@@ -369,22 +380,23 @@ theorem homologyMap_smoothSingularPairChainHomotopyEquiv_inv (U : Opens M) (n : 
 
 variable (k : Type*) [Ring k] [Linear k C] (Y : C)
 
-/-- **The relative smoothing theorem for cochains.** When `R` is projective, restricting relative
-singular cochains of `(M, U)` with values in `Y` to smooth relative chains is a quasi-isomorphism.
+/-- *The relative smoothing theorem for cochains.* When {lean}`R` is projective, restricting
+relative singular cochains of $`(M, U)` with values in {lean}`Y` to smooth relative chains is a
+quasi-isomorphism.
 -/
 instance quasiIso_cochainComplexMap_smoothSingularPairι (U : Opens M) :
     QuasiIso (SSetPair.cochainComplexMap (R := R) (k := k) (M := Y) (smoothSingularPairι I U)) :=
   ChainComplex.quasiIso_linearYonedaFunctor_map_of_projective _ k Y
 
-/-- **The dual relative smoothing cochain homotopy equivalence.** Applying `Hom(-, Y)` to
-`smoothSingularPairChainHomotopyEquiv` yields a cochain homotopy equivalence from the relative
-singular cochain complex of `(M, U)` to its smooth relative cochain complex. -/
+/-- *The dual relative smoothing cochain homotopy equivalence.* Applying $`\operatorname{Hom}(-, Y)`
+to {name}`smoothSingularPairChainHomotopyEquiv` yields a cochain homotopy equivalence from the
+relative singular cochain complex of $`(M, U)` to its smooth relative cochain complex. -/
 def smoothSingularPairCochainHomotopyEquiv (U : Opens M) :
     HomotopyEquiv ((TopPair.ofSubset (U : Set (TopCat.of M))).singularCochainComplex R k Y)
       (((smoothSingularPair I U).chainComplex R).linearYonedaObj k Y) :=
   (smoothSingularPairChainHomotopyEquiv I R U).linearYonedaFunctorMap k Y
 
-/-- The forward map of `smoothSingularPairCochainHomotopyEquiv` is restriction of relative
+/-- The forward map of {name}`smoothSingularPairCochainHomotopyEquiv` is restriction of relative
 singular cochains to smooth relative chains. -/
 @[simp]
 theorem smoothSingularPairCochainHomotopyEquiv_hom (U : Opens M) :
@@ -393,17 +405,17 @@ theorem smoothSingularPairCochainHomotopyEquiv_hom (U : Opens M) :
   rw [smoothSingularPairCochainHomotopyEquiv, HomotopyEquiv.linearYonedaFunctorMap_hom,
     smoothSingularPairChainHomotopyEquiv_hom]
 
-/-- The inverse map of `smoothSingularPairCochainHomotopyEquiv` is precomposition with the inverse
-of `smoothSingularPairChainHomotopyEquiv`. -/
+/-- The inverse map of {name}`smoothSingularPairCochainHomotopyEquiv` is precomposition with the
+inverse of {name}`smoothSingularPairChainHomotopyEquiv`. -/
 theorem smoothSingularPairCochainHomotopyEquiv_inv (U : Opens M) :
     (smoothSingularPairCochainHomotopyEquiv I R k Y U).inv =
       (ChainComplex.linearYonedaFunctor k Y).map
         (smoothSingularPairChainHomotopyEquiv I R U).inv.op := by
   rw [smoothSingularPairCochainHomotopyEquiv, HomotopyEquiv.linearYonedaFunctorMap_inv]
 
-/-- **Relative singular cohomology is smooth relative cohomology.** When `R` is projective,
+/-- *Relative singular cohomology is smooth relative cohomology.* When {lean}`R` is projective,
 restriction to smooth simplices induces an isomorphism from the relative singular cohomology of
-`(M, U)` with values in `Y` to its smooth relative cohomology, in every degree. -/
+$`(M, U)` with values in {lean}`Y` to its smooth relative cohomology, in every degree. -/
 def smoothSingularRelativeCohomologyIso (U : Opens M) (n : ℕ) :
     (TopPair.ofSubset (U : Set (TopCat.of M))).singularCohomology R k Y n ≅
       (((smoothSingularPair I U).chainComplex R).linearYonedaObj k Y).homology n :=
@@ -418,7 +430,7 @@ theorem smoothSingularRelativeCohomologyIso_hom (U : Opens M) (n : ℕ) :
   (rfl)
 
 /-- Restricting the image of a smooth relative cohomology class under the inverse of
-`smoothSingularRelativeCohomologyIso` back to smooth relative chains recovers the class. -/
+{name}`smoothSingularRelativeCohomologyIso` back to smooth relative chains recovers the class. -/
 @[simp]
 theorem homologyMap_cochainComplexMap_smoothSingularRelativeCohomologyIso_inv_apply (U : Opens M)
     (n : ℕ) (x : (((smoothSingularPair I U).chainComplex R).linearYonedaObj k Y).homology n) :
@@ -427,8 +439,8 @@ theorem homologyMap_cochainComplexMap_smoothSingularRelativeCohomologyIso_inv_ap
         ((smoothSingularRelativeCohomologyIso I R k Y U n).inv x) = x := by
   rw [← smoothSingularRelativeCohomologyIso_hom, Iso.inv_hom_id_apply]
 
-/-- The map induced on cohomology by the inverse of `smoothSingularPairCochainHomotopyEquiv` is the
-inverse of `smoothSingularRelativeCohomologyIso`. -/
+/-- The map induced on cohomology by the inverse of {name}`smoothSingularPairCochainHomotopyEquiv`
+is the inverse of {name}`smoothSingularRelativeCohomologyIso`. -/
 @[simp]
 theorem homologyMap_smoothSingularPairCochainHomotopyEquiv_inv (U : Opens M) (n : ℕ) :
     HomologicalComplex.homologyMap (smoothSingularPairCochainHomotopyEquiv I R k Y U).inv n =
@@ -437,8 +449,8 @@ theorem homologyMap_smoothSingularPairCochainHomotopyEquiv_inv (U : Opens M) (n 
     smoothSingularRelativeCohomologyIso, asIso_inv]
 
 /-- The map from relative to absolute cohomology commutes with the smoothing isomorphisms: a
-relative singular cocycle of `(M, U)` restricts to the same smooth cochain of `M`, whether it is
-first restricted to smooth relative chains or first regarded as a cochain of `M`. -/
+relative singular cocycle of $`(M, U)` restricts to the same smooth cochain of {lean}`M`, whether it
+is first restricted to smooth relative chains or first regarded as a cochain of {lean}`M`. -/
 @[reassoc]
 theorem singularCohomologyπ_comp_smoothSingularCohomologyIso_hom (U : Opens M) (n : ℕ) :
     (TopPair.ofSubset (U : Set (TopCat.of M))).singularCohomologyπ R k Y n ≫
@@ -458,8 +470,8 @@ theorem singularCohomologyπ_comp_smoothSingularCohomologyIso_hom (U : Opens M) 
 
 /-- The smoothing isomorphisms commute with the connecting maps of the long exact cohomology
 sequences of the singular and the smooth pair: the relative singular class of the coboundary of a
-singular cochain of `U` restricts to the smooth connecting map of its restriction to smooth chains
-of `U`. -/
+singular cochain of {lean}`U` restricts to the smooth connecting map of its restriction to smooth
+chains of {lean}`U`. -/
 @[reassoc]
 theorem singularCohomologyδ_comp_smoothSingularRelativeCohomologyIso_hom (U : Opens M) (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -491,8 +503,8 @@ variable {I} {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Finit
   {N : Type u} [TopologicalSpace N] [ChartedSpace H' N]
   [T2Space N] [SigmaCompactSpace N] [IsManifold J ∞ N]
 
-/-- The forward map of `smoothSingularPairChainHomotopyEquiv` commutes strictly with the chain maps
-induced by a smooth map of pairs. -/
+/-- The forward map of {name}`smoothSingularPairChainHomotopyEquiv` commutes strictly with the chain
+maps induced by a smooth map of pairs. -/
 @[reassoc]
 theorem smoothSingularPairChainHomotopyEquiv_hom_naturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) :
@@ -505,10 +517,10 @@ theorem smoothSingularPairChainHomotopyEquiv_hom_naturality {f : M → N} (hf : 
     TopPair.singularChainComplexMap, ← Functor.map_comp, ← Functor.map_comp,
     smoothSingularPairMap_comp_smoothSingularPairι]
 
-/-- **Naturality up to chain homotopy of the relative smoothing inverse.** For a smooth map of
-pairs `f : (M, U) → (N, V)`, composing the relative smoothing homotopy inverse on `(M, U)` with the
-smooth pushforward along `f` is chain homotopic to pushing forward relative singular chains along
-`f` and then applying the relative smoothing homotopy inverse on `(N, V)`. -/
+/-- *Naturality up to chain homotopy of the relative smoothing inverse.* For a smooth map of pairs
+$`f : (M, U) \to (N, V)`, composing the relative smoothing homotopy inverse on $`(M, U)` with the
+smooth pushforward along {lean}`f` is chain homotopic to pushing forward relative singular chains
+along {lean}`f` and then applying the relative smoothing homotopy inverse on $`(N, V)`. -/
 def smoothSingularPairChainHomotopyEquivInvNaturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) :
     Homotopy
@@ -521,8 +533,8 @@ def smoothSingularPairChainHomotopyEquivInvNaturality {f : M → N} (hf : ContMD
     (smoothSingularPairChainHomotopyEquiv J R V)
     (.ofEq (smoothSingularPairChainHomotopyEquiv_hom_naturality R hf hUV))
 
-/-- The forward map of `smoothSingularPairCochainHomotopyEquiv` commutes strictly with the cochain
-maps induced by a smooth map of pairs. -/
+/-- The forward map of {name}`smoothSingularPairCochainHomotopyEquiv` commutes strictly with the
+cochain maps induced by a smooth map of pairs. -/
 @[reassoc]
 theorem smoothSingularPairCochainHomotopyEquiv_hom_naturality {f : M → N}
     (hf : ContMDiff I J ∞ f) {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) :
@@ -534,10 +546,10 @@ theorem smoothSingularPairCochainHomotopyEquiv_hom_naturality {f : M → N}
     TopPair.singularCochainComplexMap_eq, ← SSetPair.cochainComplexMap_comp,
     ← SSetPair.cochainComplexMap_comp, smoothSingularPairMap_comp_smoothSingularPairι]
 
-/-- **Naturality up to cochain homotopy of the dual relative smoothing inverse.** For a smooth map
-of pairs `f : (M, U) → (N, V)`, pulling back smooth relative cochains along `f` and extending to
-relative singular cochains on `(M, U)` is cochain homotopic to extending on `(N, V)` first and then
-pulling back relative singular cochains along `f`. -/
+/-- *Naturality up to cochain homotopy of the dual relative smoothing inverse.* For a smooth map of
+pairs $`f : (M, U) \to (N, V)`, pulling back smooth relative cochains along {lean}`f` and extending
+to relative singular cochains on $`(M, U)` is cochain homotopic to extending on $`(N, V)` first and
+then pulling back relative singular cochains along {lean}`f`. -/
 def smoothSingularPairCochainHomotopyEquivInvNaturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) :
     Homotopy
@@ -550,7 +562,7 @@ def smoothSingularPairCochainHomotopyEquivInvNaturality {f : M → N} (hf : Cont
     (smoothSingularPairCochainHomotopyEquiv I R k Y U)
     (.ofEq (smoothSingularPairCochainHomotopyEquiv_hom_naturality R k Y hf hUV).symm)).symm
 
-/-- `smoothSingularRelativeCohomologyIso` is natural in smooth maps of pairs. -/
+/-- {name}`smoothSingularRelativeCohomologyIso` is natural in smooth maps of pairs. -/
 @[reassoc]
 theorem smoothSingularRelativeCohomologyIso_hom_naturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) (n : ℕ) :
@@ -568,7 +580,8 @@ theorem smoothSingularRelativeCohomologyIso_hom_naturality {f : M → N} (hf : C
     TopPair.singularCohomologyMap_eq]
   exact h.symm
 
-/-- The inverse of `smoothSingularRelativeCohomologyIso` is natural in smooth maps of pairs. -/
+/-- The inverse of {name}`smoothSingularRelativeCohomologyIso` is natural in smooth maps of pairs.
+-/
 @[reassoc]
 theorem smoothSingularRelativeCohomologyIso_inv_naturality {f : M → N} (hf : ContMDiff I J ∞ f)
     {U : Opens M} {V : Opens N} (hUV : Set.MapsTo f U V) (n : ℕ) :

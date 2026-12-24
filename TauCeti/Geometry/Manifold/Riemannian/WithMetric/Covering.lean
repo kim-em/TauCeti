@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Basic
 public import TauCeti.Topology.Covering.Quotient
 
+set_option doc.verso true
+
 /-!
 # Covering maps on metric copies
 
-The tautological homeomorphisms of `WithMetric` transport covering maps and quotient coverings
-to the metric copies. For quotient coverings the group action is transported along the source
-homeomorphism at the same time.
+The tautological homeomorphisms of {name}`TauCeti.WithMetric` transport covering maps and quotient
+coverings to the metric copies. For quotient coverings the group action is transported along the
+source homeomorphism at the same time.
 -/
 
 public section

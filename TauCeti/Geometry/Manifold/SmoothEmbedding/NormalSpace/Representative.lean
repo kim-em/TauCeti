@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Representatives of normal classes in a complement of the tangent space
 
-A topological complement `W` of the tangent space of an embedding at `x` picks a canonical
-representative of every intrinsic normal class: the unique vector of the class lying in `W`.
-This identifies the normal space with `W`, using Mathlib's `Submodule.quotientEquivOfIsTopCompl`.
+A topological complement $`W` of the tangent space of an embedding at $`x` picks a canonical
+representative of every intrinsic normal class: the unique vector of the class lying in $`W`. This
+identifies the normal space with $`W`, using Mathlib's {name}`Submodule.quotientEquivOfIsTopCompl`.
 
 Specific complements, such as the orthogonal complement for a Riemannian metric or the
 symplectic complement of a symplectic submanifold, instantiate this construction.
@@ -53,8 +55,8 @@ theorem normalSpaceComplementEquiv_symm_apply (f : SmoothEmbedding I J n M N) (x
   rw [Manifold.IsImmersion.normalClass_def]
   exact Submodule.quotientEquivOfIsTopCompl_symm_apply hW v
 
-/-- The **complement representative** of a normal class: the unique vector of the class lying
-in the given topological complement `W` of the tangent space. -/
+/-- The *complement representative* of a normal class: the unique vector of the class lying
+in the given topological complement {lean}`W` of the tangent space. -/
 def complementRepresentative (f : SmoothEmbedding I J n M N) (x : M) (hn : n ≠ 0)
     {W : Submodule 𝕜 (TangentSpace J (f x))} (hW : (f.isImmersion.tangentRange x hn).IsTopCompl W) :
     f.isImmersion.NormalSpace x hn →L[𝕜] TangentSpace J (f x) :=

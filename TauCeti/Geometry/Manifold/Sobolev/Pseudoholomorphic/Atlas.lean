@@ -11,62 +11,73 @@ import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Locality
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.TargetChange
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart independence of the weak pseudoholomorphic equation
 
-Let `X` be a Riemann surface and `M` a manifold modelled on a boundaryless model `I` with model
-vector space `E`. A map `u : X → M` is weakly pseudoholomorphic on `s` for a domain-dependent
-almost complex structure `J` and an inhomogeneous term `ν`
+Let $`X` be a Riemann surface and $`M` a manifold modelled on a boundaryless model $`I` with model
+vector space $`E`. A map $`u : X \to M` is weakly pseudoholomorphic on $`s` for a domain-dependent
+almost complex structure $`J` and an inhomogeneous term $`\nu`
 (`TauCeti.IsWeakPseudoholomorphicOn J ν p u s`) when it is continuous and, for every holomorphic
-chart `φ` of `X` and every chart `ψ` of the maximal atlas of `M`, its coordinate expression solves
-the planar weak equation `∂ₛw + J_φψ(z, w) ∂ₜw = η_φψ(z, w)`. This file shows that it suffices to
-test the charts of one family of holomorphic charts covering `s` and one family of charts of `M`
-covering `u '' s`, for instance the atlases or the preferred charts. No openness of `s` is needed.
+chart $`\varphi` of $`X` and every chart $`\psi` of the maximal atlas of $`M`, its coordinate
+expression solves the planar weak equation
+$`\partial_s w + J_{\varphi\psi}(z, w) \partial_t w = \eta_{\varphi\psi}(z, w)`. This file shows
+that it suffices to test the charts of one family of holomorphic charts covering $`s` and one family
+of charts of $`M` covering $`u '' s`, for instance the atlases or the preferred charts. No openness
+of $`s` is needed.
 
 The proof transports the coordinate equation along the two kinds of chart change.
 
-* **Holomorphic chart change.** For holomorphic charts `φ` and `φ'` with transition
-  `τ = φ ∘ φ'⁻¹` and `τ' = a + b i`, the coordinate vector `∂ₛ` of `φ'` is `a ∂ₛ + b ∂ₜ` in the
-  coordinates of `φ`, and `∂ₜ = j ∂ₛ`. Since `ν` is complex antilinear, the term read in `φ'` is
-  `a η_φψ(τ z, ·) - b J_φψ(τ z, ·) η_φψ(τ z, ·)`
-  (`TauCeti.InhomogeneousTerm.chartTerm_eq_re_smul_sub_im_smul`), while the structure read in `φ'`
-  is `J_φψ(τ z, ·)`. This is exactly how the planar equation transforms under the biholomorphism
-  `τ` (`TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn`).
-* **Target chart change.** For charts `ψ₁` and `ψ₂` of `M` with transition `Θ = ψ₂ ∘ ψ₁⁻¹`, the
-  derivative of `Θ` intertwines the structures read in the two charts
-  (`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_symm_trans_comp_fderiv`) and carries
-  one term to the other (`TauCeti.InhomogeneousTerm.chartTerm_symm_trans_apply`). This is how
-  the planar equation transforms under the `C¹` map `Θ`
-  (`TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine`).
+* *Holomorphic chart change.* For holomorphic charts $`\varphi` and $`\varphi'` with transition
+  $`\tau = \varphi \circ \varphi'^{-1}` and $`\tau' = a + b i`, the coordinate vector $`\partial_s`
+  of $`\varphi'` is $`a \partial_s + b \partial_t` in the coordinates of $`\varphi`, and
+  $`\partial_t = j \partial_s`. Since $`\nu` is complex antilinear, the term read in $`\varphi'` is
+  $`a \eta_{\varphi}\psi(\tau z, \cdot) - b J_{\varphi}\psi(\tau z, \cdot) \eta_{\varphi}\psi(\tau z, \cdot)`
+  ({name}`TauCeti.InhomogeneousTerm.chartTerm_eq_re_smul_sub_im_smul`), while the structure read in
+  $`\varphi'` is $`J_{\varphi}\psi(\tau z, \cdot)`. This is exactly how the planar equation
+  transforms under the biholomorphism $`\tau`
+  ({name}`TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn`).
+* *Target chart change.* For charts $`\psi_1` and $`\psi_2` of $`M` with transition
+  $`\Theta = \psi_2 \circ \psi_1^{-1}`, the derivative of $`\Theta` intertwines the structures read
+  in the two charts
+  ({name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_symm_trans_comp_fderiv`) and
+  carries one term to the other ({name}`TauCeti.InhomogeneousTerm.chartTerm_symm_trans_apply`). This
+  is how the planar equation transforms under the $`C^1` map $`\Theta`
+  ({name}`TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine`).
 
 The two steps are glued by the locality of the planar equation,
-`TauCeti.isWeakCauchyRiemannOn_iff_locally`.
+{name}`TauCeti.isWeakCauchyRiemannOn_iff_locally`.
 
 ## Main results
 
-* `TauCeti.IsWeakCauchyRiemannOn.symm_trans_comp`: the coordinate equation under a change of
-  target chart, for charts into possibly different normed spaces, and its case
-  `TauCeti.IsWeakCauchyRiemannOn.chartPushforward_symm_trans_comp` for a structure independent of
-  the domain point and the zero term.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas`,
-  `TauCeti.isWeakPseudoholomorphic_iff_of_subset_maximalAtlas`: **chart independence**, testing
-  families of charts covering `s` and `u '' s`.
-* `TauCeti.isWeakPseudoholomorphicOn_of_forall_exists_chart`: it suffices that, for each chart `ψ`
-  of a family covering `u '' s`, every point has some holomorphic chart around it in which the
-  equation holds; the holomorphic chart may depend on `ψ`. This is used for product targets, whose
-  product charts are tested against their own first factor.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_atlas`, `TauCeti.isWeakPseudoholomorphic_iff_atlas`:
-  it suffices to test the atlases of `X` and `M`.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_chartAt`, `TauCeti.isWeakPseudoholomorphic_iff_chartAt`:
-  it suffices to test the preferred charts of `X` and `M`.
-* `TauCeti.isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn_self`: for maps from
-  the plane into a normed space it suffices to test the identity charts, so the predicate is the
-  planar weak equation `∂ₛu + J(z, u) ∂ₜu = 2ν(z, u)(1)` together with continuity.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.symm_trans_comp`: the coordinate equation under a change
+  of target chart, for charts into possibly different normed spaces, and its case
+  {forward}`TauCeti.IsWeakCauchyRiemannOn.chartPushforward_symm_trans_comp` for a structure
+  independent of the domain point and the zero term.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_iff_of_subset_maximalAtlas`: *chart independence*,
+  testing families of charts covering $`s` and $`u '' s`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_of_forall_exists_chart`: it suffices that, for each
+  chart $`\psi` of a family covering $`u '' s`, every point has some holomorphic chart around it in
+  which the equation holds; the holomorphic chart may depend on $`\psi`. This is used for product
+  targets, whose product charts are tested against their own first factor.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_atlas`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_iff_atlas`: it suffices to test the atlases of $`X` and
+  $`M`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_chartAt`,
+  {forward}`TauCeti.isWeakPseudoholomorphic_iff_chartAt`: it suffices to test the preferred charts
+  of $`X` and $`M`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn_self`: for maps
+  from the plane into a normed space it suffices to test the identity charts, so the predicate is
+  the planar weak equation $`\partial_s u + J(z, u) \partial_t u = 2\nu(z, u)(1)` together with
+  continuity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 and Appendix B.4.
 -/
 
@@ -94,9 +105,10 @@ section Transport
 variable {p : ENNReal} {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G']
   {ψ₁ : OpenPartialHomeomorph M G} {ψ₂ : OpenPartialHomeomorph M G'}
 
-/-- **The coordinate equation under a change of holomorphic chart.** A solution `g` of the
-coordinate equation read in the holomorphic chart `φ` and a chart `ψ` of `M` gives, composed with
-the transition `φ ∘ φ'⁻¹`, a solution of the coordinate equation read in `φ'` and `ψ`. -/
+/-- *The coordinate equation under a change of holomorphic chart.* A solution {lean}`g` of the
+coordinate equation read in the holomorphic chart {lean}`φ` and a chart {lean}`ψ` of {lean}`M`
+gives, composed with the transition $`\varphi \circ \varphi'^{-1}`, a solution of the coordinate
+equation read in {lean}`φ'` and {lean}`ψ`. -/
 private theorem IsWeakCauchyRiemannOn.comp_symm_trans_of_mem_maximalAtlas
     {φ φ' : OpenPartialHomeomorph X ℂ}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hφ' : φ' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
@@ -132,10 +144,11 @@ private theorem IsWeakCauchyRiemannOn.comp_symm_trans_of_mem_maximalAtlas
     exact (ν.chartTerm_eq_re_smul_sub_im_smul hφ hφ' (hU (interior_subset hz)) hx (hdiff _ hx).1
       (hdiff _ hx).2).symm
 
-/-- **The coordinate equation under a change of target chart.** A solution `g` of the coordinate
-equation read in the holomorphic chart `φ` and a chart `ψ₁` of `M` gives, after the transition
-`ψ₂ ∘ ψ₁⁻¹`, a solution of the coordinate equation read in `φ` and `ψ₂`, when both charts are
-`C¹` with `C¹` inverses. The two charts may take values in different normed spaces. -/
+/-- *The coordinate equation under a change of target chart.* A solution {lean}`g` of the coordinate
+equation read in the holomorphic chart {lean}`φ` and a chart {lean}`ψ₁` of {lean}`M` gives, after
+the transition $`\psi_2 \circ \psi_1^{-1}`, a solution of the coordinate equation read in {lean}`φ`
+and {lean}`ψ₂`, when both charts are $`C^1` with $`C^1` inverses. The two charts may take values in
+different normed spaces. -/
 theorem IsWeakCauchyRiemannOn.symm_trans_comp [CompleteSpace G']
     (φ : OpenPartialHomeomorph X ℂ)
     (hψ₁ : ContMDiffOn I 𝓘(ℝ, G) 1 ψ₁ ψ₁.source)
@@ -170,12 +183,14 @@ theorem IsWeakCauchyRiemannOn.symm_trans_comp [CompleteSpace G']
     exact ν.chartTerm_symm_trans_apply φ z (hg (interior_subset hz)) h1 h3
 
 omit [IsManifold 𝓘(ℂ) ∞ X] in
-/-- **The homogeneous equation for a structure independent of the domain point, under a change of
-target chart.** For an almost complex structure `J₀` on `M` and charts `ψ₁`, `ψ₂` of `M` into
-normed spaces, both `C¹` with `C¹` inverses, a weak solution `g` of `∂ₛg + ψ₁_* J₀(g) ∂ₜg = 0` on
-`U` with values in the source of `Θ = ψ₂ ∘ ψ₁⁻¹` gives the weak solution `Θ ∘ g` of
-`∂ₛg + ψ₂_* J₀(g) ∂ₜg = 0`. This is `IsWeakCauchyRiemannOn.symm_trans_comp` for the
-domain-independent family on `ℂ` and the zero term. -/
+/-- *The homogeneous equation for a structure independent of the domain point, under a change of
+target chart.* For an almost complex structure {lean}`J₀` on {lean}`M` and charts {lean}`ψ₁`,
+{lean}`ψ₂` of {lean}`M` into normed spaces, both $`C^1` with $`C^1` inverses, a weak solution
+{lean}`g` of $`\partial_s g + {\psi_1}_* J_0(g) \partial_t g = 0` on {lean}`U` with values in the
+source of $`\Theta = \psi_2 \circ \psi_1^{-1}` gives the weak solution $`\Theta \circ g` of
+$`\partial_s g + {\psi_2}_* J_0(g) \partial_t g = 0`. This is
+{name}`IsWeakCauchyRiemannOn.symm_trans_comp` for the domain-independent family on $`\mathbb{C}` and
+the zero term. -/
 theorem IsWeakCauchyRiemannOn.chartPushforward_symm_trans_comp [CompleteSpace G'] {n : ℕ∞}
     {J₀ : ContMDiffAlmostComplexStructure I n M}
     (hψ₁ : ContMDiffOn I 𝓘(ℝ, G) 1 ψ₁ ψ₁.source)
@@ -202,7 +217,8 @@ section ChartIndependence
 variable [I.Boundaryless] [CompleteSpace E] {p : ENNReal} {u : X → M} {s : Set X}
 
 omit [IsManifold I ∞ M] [CompleteSpace E] in
-/-- The charts of the maximal atlas of `M`, read in `E`, are `C¹` with `C¹` inverses. -/
+/-- The charts of the maximal atlas of {lean}`M`, read in {lean}`E`, are $`C^1` with $`C^1`
+inverses. -/
 private theorem contMDiffOn_extendTrans_refl {ψ : OpenPartialHomeomorph M H}
     (hψ : ψ ∈ IsManifold.maximalAtlas I ∞ M) :
     ContMDiffOn I 𝓘(ℝ, E) 1 (ψ.extendTrans I (Homeomorph.refl E))
@@ -214,11 +230,12 @@ private theorem contMDiffOn_extendTrans_refl {ψ : OpenPartialHomeomorph M H}
     (ψ.contMDiffOn_extendTrans_symm hψ (Ψ := Homeomorph.refl E) contDiff_id.contDiffOn).of_le
       (by exact_mod_cast le_top)⟩
 
-/-- **Testing holomorphic charts near each point.** A map continuous on `s` is weakly
-pseudoholomorphic on `s` once, for a family `B` of charts of `M` covering `u '' s`, every chart
-`ψ` of `B` and every point `x` of `s` with `u x` in the source of `ψ` admit a holomorphic chart `φ`
-of a family `A` around `x` in which the coordinate expression solves the coordinate equation. The
-holomorphic chart may depend on `ψ` and on `x`. -/
+/-- *Testing holomorphic charts near each point.* A map continuous on {lean}`s` is weakly
+pseudoholomorphic on {lean}`s` once, for a family {lean}`B` of charts of {lean}`M` covering
+$`u '' s`, every chart $`\psi` of {lean}`B` and every point $`x` of {lean}`s` with $`u(x)` in the
+source of $`\psi` admit a holomorphic chart $`\varphi` of a family {lean}`A` around $`x` in which
+the coordinate expression solves the coordinate equation. The holomorphic chart may depend on
+$`\psi` and on $`x`. -/
 theorem isWeakPseudoholomorphicOn_of_forall_exists_chart
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     {B : Set (OpenPartialHomeomorph M H)} (hB : B ⊆ IsManifold.maximalAtlas I ∞ M)
@@ -269,10 +286,10 @@ theorem isWeakPseudoholomorphicOn_of_forall_exists_chart
   · have hu : u (φ'.symm w) ∈ ψ.source := hw.2
     simp [ψ.left_inv hu]
 
-/-- **Chart independence of the weak pseudoholomorphic equation.** A map is weakly
-pseudoholomorphic on `s` exactly when it is continuous on `s` and its coordinate expressions solve
-the coordinate equation for the charts of a family `A` of holomorphic charts covering `s` and a
-family `B` of charts of `M` covering `u '' s`. -/
+/-- *Chart independence of the weak pseudoholomorphic equation.* A map is weakly pseudoholomorphic
+on {lean}`s` exactly when it is continuous on {lean}`s` and its coordinate expressions solve the
+coordinate equation for the charts of a family {lean}`A` of holomorphic charts covering {lean}`s`
+and a family {lean}`B` of charts of {lean}`M` covering $`u '' s`. -/
 theorem isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     (hAs : ∀ x ∈ s, ∃ φ ∈ A, x ∈ φ.source)
@@ -287,10 +304,10 @@ theorem isWeakPseudoholomorphicOn_iff_of_subset_maximalAtlas
     fun ⟨hc, h⟩ ↦ isWeakPseudoholomorphicOn_of_forall_exists_chart hA hB hBs hc
       fun ψ hψ x hx _ ↦ (hAs x hx).imp fun φ ⟨hφ, hxφ⟩ ↦ ⟨hφ, hxφ, h φ hφ ψ hψ⟩⟩
 
-/-- **Chart independence on the whole surface.** A map is weakly pseudoholomorphic exactly when
-it is continuous and its coordinate expressions solve the coordinate equation for the charts of a
-family `A` of holomorphic charts covering `X` and a family `B` of charts covering the image of
-`u`. -/
+/-- *Chart independence on the whole surface.* A map is weakly pseudoholomorphic exactly when it is
+continuous and its coordinate expressions solve the coordinate equation for the charts of a family
+{lean}`A` of holomorphic charts covering {lean}`X` and a family {lean}`B` of charts covering the
+image of {lean}`u`. -/
 theorem isWeakPseudoholomorphic_iff_of_subset_maximalAtlas
     {A : Set (OpenPartialHomeomorph X ℂ)} (hA : A ⊆ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     (hAs : ∀ x, ∃ φ ∈ A, x ∈ φ.source)
@@ -305,7 +322,7 @@ theorem isWeakPseudoholomorphic_iff_of_subset_maximalAtlas
     (fun x _ ↦ hAs x) hB fun x _ ↦ hBs x]
   simp only [continuousOn_univ, univ_inter]
 
-/-- Chart independence: it suffices to test the charts of the atlases of `X` and `M`. -/
+/-- Chart independence: it suffices to test the charts of the atlases of {lean}`X` and {lean}`M`. -/
 theorem isWeakPseudoholomorphicOn_iff_atlas :
     IsWeakPseudoholomorphicOn J ν p u s ↔ ContinuousOn u s ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
       IsWeakCauchyRiemannOn p (φ.target ∩ φ.symm ⁻¹' (s ∩ u ⁻¹' ψ.source))
@@ -316,8 +333,8 @@ theorem isWeakPseudoholomorphicOn_iff_atlas :
     (fun x _ ↦ ⟨_, chart_mem_atlas ℂ x, mem_chart_source ℂ x⟩) IsManifold.subset_maximalAtlas
     fun x _ ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence on the whole surface: it suffices to test the charts of the atlases of `X`
-and `M`. -/
+/-- Chart independence on the whole surface: it suffices to test the charts of the atlases of
+{lean}`X` and {lean}`M`. -/
 theorem isWeakPseudoholomorphic_iff_atlas :
     IsWeakPseudoholomorphic J ν p u ↔ Continuous u ∧ ∀ φ ∈ atlas ℂ X, ∀ ψ ∈ atlas H M,
       IsWeakCauchyRiemannOn p (φ.target ∩ φ.symm ⁻¹' (u ⁻¹' ψ.source))
@@ -328,7 +345,7 @@ theorem isWeakPseudoholomorphic_iff_atlas :
     (fun x ↦ ⟨_, chart_mem_atlas ℂ x, mem_chart_source ℂ x⟩) IsManifold.subset_maximalAtlas
     fun x ↦ ⟨_, chart_mem_atlas H (u x), mem_chart_source H (u x)⟩
 
-/-- Chart independence: it suffices to test the preferred charts of `X` and `M`. -/
+/-- Chart independence: it suffices to test the preferred charts of {lean}`X` and {lean}`M`. -/
 theorem isWeakPseudoholomorphicOn_iff_chartAt :
     IsWeakPseudoholomorphicOn J ν p u s ↔ ContinuousOn u s ∧ ∀ (x : X) (y : M),
       IsWeakCauchyRiemannOn p
@@ -343,8 +360,8 @@ theorem isWeakPseudoholomorphicOn_iff_chartAt :
     fun x _ ↦ ⟨_, mem_range_self (u x), mem_chart_source H (u x)⟩]
   simp only [forall_mem_range]
 
-/-- Chart independence on the whole surface: it suffices to test the preferred charts of `X` and
-`M`. -/
+/-- Chart independence on the whole surface: it suffices to test the preferred charts of {lean}`X`
+and {lean}`M`. -/
 theorem isWeakPseudoholomorphic_iff_chartAt :
     IsWeakPseudoholomorphic J ν p u ↔ Continuous u ∧ ∀ (x : X) (y : M),
       IsWeakCauchyRiemannOn p
@@ -366,9 +383,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
   {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ ℂ).toContMDiff ℓ) J}
   {u : ℂ → F} {s : Set ℂ}
 
-/-- **Maps from the plane into a normed space.** For `X = ℂ` and `M = F`, it suffices to test the
-identity charts: a map `u` is weakly pseudoholomorphic on `s` exactly when it is continuous on `s`
-and solves the planar weak equation `∂ₛu + J(z, u) ∂ₜu = 2ν(z, u)(1)` on `s`. -/
+/-- *Maps from the plane into a normed space.* For $`X = \mathbb{C}` and $`M = F`, it suffices to
+test the identity charts: a map {lean}`u` is weakly pseudoholomorphic on {lean}`s` exactly when it
+is continuous on {lean}`s` and solves the planar weak equation
+$`\partial_s u + J(z, u) \partial_t u = 2\nu(z, u)(1)` on {lean}`s`. -/
 theorem isWeakPseudoholomorphicOn_iff_continuousOn_isWeakCauchyRiemannOn_self :
     IsWeakPseudoholomorphicOn J ν p u s ↔ ContinuousOn u s ∧
       IsWeakCauchyRiemannOn p s (fun z v ↦ J.toEndomorphism (z, v))

@@ -6,53 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Sard.Transversality.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic loops meet a family of surfaces in codimension one
 
-Let `X` be a four-manifold and `u : M → D → X` a smooth family of maps from a surface `D` to `X`,
-parametrized by a manifold `M` of dimension `d`. Its universal curve `(m, z) ↦ u m z` has
-dimension `d + 2`, so meeting a fixed loop, of dimension one, is a condition of codimension one
+Let $`X` be a four-manifold and $`u : M \to D \to X` a smooth family of maps from a surface $`D` to
+$`X`, parametrized by a manifold $`M` of dimension $`d`. Its universal curve $`(m, z) \mapsto u m z`
+has dimension $`d + 2`, so meeting a fixed loop, of dimension one, is a condition of codimension one
 on the members of the family: for a generic loop, the pairs of a member and a point at which it
-meets the loop form a manifold of dimension `d - 1`, and when `d = 0` no member meets it. This is
+meets the loop form a manifold of dimension $`d - 1`, and when $`d = 0` no member meets it. This is
 the dimension count behind loop insertions in counts of pseudoholomorphic curves, as point
 constraints are behind point insertions
-(`MDifferentiable.isNullSet_setOf_exists_finset_forall_mem_range_of_finrank_eq_four`).
+({name (scope := "TauCeti.Geometry.Manifold.Sard.Incidence")}`MDifferentiable.isNullSet_setOf_exists_finset_forall_mem_range_of_finrank_eq_four`).
 
-The loops are the slices `Γ (·, l)` of a smooth family `Γ : T × L → X`, where `T` is a manifold
-of dimension one, such as a circle, and `l` runs over a manifold `L` of parameters. The family is
-assumed to be transverse to the universal curve. This holds, for instance, when the family is a
-submersion in the parameter wherever it meets the universal curve, that is, when the differential
-of `l ↦ Γ (t, l)` is surjective there. On a normed space, every loop `γ₀` gives such a family
-`Γ (t, l) = l + γ₀ t`, parametrized by its translates. For all parameters `l`
-outside a null set of `L`:
+The loops are the slices $`\Gamma (\cdot, l)` of a smooth family $`\Gamma : T \times L \to X`, where
+$`T` is a manifold of dimension one, such as a circle, and $`l` runs over a manifold $`L` of
+parameters. The family is assumed to be transverse to the universal curve. This holds, for instance,
+when the family is a submersion in the parameter wherever it meets the universal curve, that is,
+when the differential of $`l \mapsto \Gamma (t, l)` is surjective there. On a normed space, every
+loop $`\gamma_0` gives such a family $`\Gamma (t, l) = l + \gamma_0 t`, parametrized by its
+translates. For all parameters $`l` outside a null set of $`L`:
 
-* when `d = 0`, the loop `Γ (·, l)` meets no member of the family
-  (`ContMDiff.isNullSet_setOf_exists_apply_eq_apply_of_finrank_eq_four`); in particular a generic
-  loop avoids a countable family of curves of index zero, such as embedded square-zero tori and
-  exceptional spheres;
-* the loop incidence set `{(t, (m, z)) | Γ (t, l) = u m z}` is a manifold of dimension `d - 1`,
-  embedded in `T × (M × D)`
-  (`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding_of_finrank_eq_four`).
+* when $`d = 0`, the loop $`\Gamma (\cdot, l)` meets no member of the family
+  ({forward}`ContMDiff.isNullSet_setOf_exists_apply_eq_apply_of_finrank_eq_four`); in particular a
+  generic loop avoids a countable family of curves of index zero, such as embedded square-zero tori
+  and exceptional spheres;
+* the loop incidence set $`\{(t, (m, z)) \mid \Gamma(t, l) = u(m, z)\}` is a manifold of dimension
+  $`d - 1`, embedded in $`T \times (M \times D)`
+  ({forward}`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding_of_finrank_eq_four`).
 
 Both follow from parametric transversality to the universal curve
-(`ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt` and
-`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding`), which needs no embedding
+({name}`ContMDiff.isNullSet_setOf_exists_eq_of_finrank_add_lt` and
+{name}`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding`), which needs no embedding
 hypothesis on the universal curve.
 
 ## Main results
 
-* `ContMDiff.isNullSet_setOf_exists_apply_eq_apply_of_finrank_eq_four`: generic loops miss every
-  member of a zero-dimensional family of surfaces in a four-manifold.
-* `ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding_of_finrank_eq_four`: for
-  generic loops, the incidence set with a `d`-dimensional family of surfaces in a four-manifold is
-  an embedded manifold of dimension `d - 1`.
+* {forward}`ContMDiff.isNullSet_setOf_exists_apply_eq_apply_of_finrank_eq_four`: generic loops miss
+  every member of a zero-dimensional family of surfaces in a four-manifold.
+* {forward}`ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding_of_finrank_eq_four`:
+  for generic loops, the incidence set with a $`d`-dimensional family of surfaces in a four-manifold
+  is an embedded manifold of dimension $`d - 1`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, Chapter 6 (evaluation maps as
   pseudocycles and the dimension count for homology constraints).
 -/
@@ -83,11 +86,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ∞ω} [IsManifold I n X] [IsManifold IF n M] [IsManifold IG n D] [IsManifold IT n T]
   [IsManifold IL n L] {u : M → D → X} {Γ : T × L → X}
 
-/-- **Generic loops miss a zero-dimensional family of surfaces.** Let `u` be a `C^n` family of
-maps from a surface to a four-manifold `X`, parametrized by a zero-dimensional manifold `M`, and
-let `Γ : T × L → X` be a `C^n` family of loops, `n ≥ 1`, with `T` of dimension one, transverse to
-the universal curve `(m, z) ↦ u m z`. Then the parameters `l` for which the
-loop `Γ (·, l)` meets some member `u m` form a null set of `L`. -/
+/-- *Generic loops miss a zero-dimensional family of surfaces.* Let {lean}`u` be a $`C^n` family of
+maps from a surface to a four-manifold {lean}`X`, parametrized by a zero-dimensional manifold
+{lean}`M`, and let $`\Gamma : T \times L \to X` be a $`C^n` family of loops, $`n \ge 1`, with
+{lean}`T` of dimension one, transverse to the universal curve $`(m, z) \mapsto u m z`. Then the
+parameters $`l` for which the loop $`\Gamma (\cdot, l)` meets some member $`u(m)` form a null set of
+{lean}`L`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_exists_apply_eq_apply_of_finrank_eq_four
     (hΓ : ContMDiff (IT.prod IL) I n Γ) (hu : ContMDiff (IF.prod IG) I n (uncurry u))
     (hn : 1 ≤ n) (hE : finrank ℝ E = 4) (hG : finrank ℝ G = 2) (hT : finrank ℝ ET = 1)
@@ -102,12 +106,13 @@ theorem _root_.ContMDiff.isNullSet_setOf_exists_apply_eq_apply_of_finrank_eq_fou
   rintro l ⟨t, m, z, h⟩
   exact ⟨(t, (m, z)), h⟩
 
-/-- **Generic loops meet a family of surfaces in codimension one.** Let `u` be a `C^n` family of
-maps from a surface to a four-manifold `X`, parametrized by a manifold `M` of dimension `d`, with
-`d ≤ n` and `1 ≤ n`, and let `Γ : T × L → X` be a `C^n` family of loops, with `T` of dimension one,
-transverse to the universal curve `(m, z) ↦ u m z`. Then for all parameters `l`
-outside a null set of `L`, the loop incidence set `{(t, (m, z)) | Γ (t, l) = u m z}` is a `C^n`
-manifold of dimension `d - 1`, embedded in `T × (M × D)`. -/
+/-- *Generic loops meet a family of surfaces in codimension one.* Let {lean}`u` be a $`C^n` family
+of maps from a surface to a four-manifold {lean}`X`, parametrized by a manifold {lean}`M` of
+dimension $`d`, with $`d \le n` and $`1 \le n`, and let $`\Gamma : T \times L \to X` be a $`C^n`
+family of loops, with {lean}`T` of dimension one, transverse to the universal curve
+$`(m, z) \mapsto u m z`. Then for all parameters $`l` outside a null set of {lean}`L`, the loop
+incidence set $`\{(t, (m, z)) \mid \Gamma(t, l) = u(m, z)\}` is a $`C^n` manifold of dimension
+$`d - 1`, embedded in $`T \times (M \times D)`. -/
 theorem _root_.ContMDiff.isNullSet_setOf_not_exists_isManifold_isSmoothEmbedding_of_finrank_eq_four
     (hΓ : ContMDiff (IT.prod IL) I n Γ) (hu : ContMDiff (IF.prod IG) I n (uncurry u))
     (hn : 1 ≤ n) (hk : (finrank ℝ F : ℕ∞ω) ≤ n) (hE : finrank ℝ E = 4) (hG : finrank ℝ G = 2)

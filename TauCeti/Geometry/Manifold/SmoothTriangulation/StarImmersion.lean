@@ -16,81 +16,84 @@ import TauCeti.Analysis.Calculus.FDeriv.Antilipschitz
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import TauCeti.Geometry.Manifold.SmoothTriangulation.Lipschitz.Global
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star immersions of complexes
 
-Munkres calls a map `f : |K| → E` of a complex an *immersion* if it is `C¹` on every closed
-simplex and, at every point `b`, its differential is injective on the closed star of `b`: on a
-simplex `σ` containing `b`, the differential sends `x` to the derivative of `f` at `b` in the
-direction `x - b`, and the condition compares points of different simplices of the star. We call
-these maps star immersions, to distinguish them from immersions of a single simplex.
+Munkres calls a map $`f : |K| \to E` of a complex an _immersion_ if it is $`C^1` on every closed
+simplex and, at every point $`b`, its differential is injective on the closed star of $`b`: on a
+simplex $`\sigma` containing $`b`, the differential sends $`x` to the derivative of $`f` at $`b` in
+the direction $`x - b`, and the condition compares points of different simplices of the star. We
+call these maps star immersions, to distinguish them from immersions of a single simplex.
 
 The condition across simplices is what makes an injective immersion of a complex quantitatively
-injective. Being an immersion on every closed simplex is not enough: two edges leaving a vertex
-in the same direction, say as `t ↦ (t, t ^ 2)` and `t ↦ (t, -t ^ 2)`, give an injective map
-whose points at parameter `t` are at distance `2 * t ^ 2` in the plane but at barycentric
-distance of order `t`. For star immersions of a finite complex there is no such loss: an
-injective star immersion is antilipschitz in barycentric coordinates.
+injective. Being an immersion on every closed simplex is not enough: two edges leaving a vertex in
+the same direction, say as $`t \mapsto (t, t^2)` and $`t \mapsto (t, -t^2)`, give an injective map
+whose points at parameter $`t` are at distance $`2 \cdot t^2` in the plane but at barycentric
+distance of order $`t`. For star immersions of a finite complex there is no such loss: an injective
+star immersion is antilipschitz in barycentric coordinates.
 
-By `AntilipschitzWith.add_sub_lipschitzWith`, this keeps perturbations with small Lipschitz error
-antilipschitz, hence injective. The secant maps of `f` on fine edgewise subdivisions are such
-perturbations: their difference with `f` is Lipschitz with arbitrarily small constant in
-barycentric coordinates, also across different simplices. Hence the
-secant maps of an injective star immersion of a finite complex are antilipschitz, with a constant
-independent of the subdivision, and are closed embeddings. This is Munkres' secant approximation
-of an embedding of a complex (Chapter II, Section 9): an embedding which is linear on every
-simplex of a subdivision replaces the smooth one.
+By {name}`AntilipschitzWith.add_sub_lipschitzWith`, this keeps perturbations with small Lipschitz
+error antilipschitz, hence injective. The secant maps of $`f` on fine edgewise subdivisions are such
+perturbations: their difference with $`f` is Lipschitz with arbitrarily small constant in
+barycentric coordinates, also across different simplices. Hence the secant maps of an injective star
+immersion of a finite complex are antilipschitz, with a constant independent of the subdivision, and
+are closed embeddings. This is Munkres' secant approximation of an embedding of a complex (Chapter
+II, Section 9): an embedding which is linear on every simplex of a subdivision replaces the smooth
+one.
 
 By Munkres' Theorem 8.4, a smooth triangulation of a manifold is a star immersion in charts, so
 this is the separation input for comparing and fitting together smooth triangulations.
 
 ## Main definitions
 
-* `TauCeti.IsStarImmersion n f`: `f` is a `Cⁿ` immersion on every closed simplex, and its
-  differential at every point is injective on the closed star of that point.
+* {forward}`TauCeti.IsStarImmersion` applied to $`n` and $`f`: $`f` is a $`C^n` immersion on every
+  closed simplex, and its differential at every point is injective on the closed star of that point.
 
 ## Main results
 
-* `TauCeti.IsStarImmersion.exists_pos_mul_norm_sub_le_norm_sub`: a `C¹` star immersion of a
-  complex on a finite vertex type separates nearby points uniformly in barycentric coordinates.
-* `TauCeti.isStarImmersion_of_forall_mul_norm_sub_le`: conversely, a map which is `Cⁿ` on every
-  closed simplex and separates nearby points uniformly is a `Cⁿ` star immersion.
-* `TauCeti.isStarImmersion_iff_exists_pos_mul_norm_sub_le`: for maps of a complex on a finite
-  vertex type, being a `Cⁿ` star immersion is being `Cⁿ` on every closed simplex and separating
-  nearby points uniformly.
-* `TauCeti.IsStarImmersion.exists_antilipschitzWith`: an injective `C¹` star immersion of a
-  complex on a finite vertex type is antilipschitz in barycentric coordinates.
-* `TauCeti.IsStarImmersion.exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub`: the secant
-  maps of an injective `C¹` star immersion on fine edgewise subdivisions are antilipschitz in
-  barycentric coordinates, uniformly in the subdivision.
-* `TauCeti.IsStarImmersion.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision`: the
-  secant maps of an injective `C¹` star immersion of a finite complex on all sufficiently fine
+* {forward}`TauCeti.IsStarImmersion.exists_pos_mul_norm_sub_le_norm_sub`: a $`C^1` star immersion of
+  a complex on a finite vertex type separates nearby points uniformly in barycentric coordinates.
+* {forward}`TauCeti.isStarImmersion_of_forall_mul_norm_sub_le`: conversely, a map which is $`C^n` on
+  every closed simplex and separates nearby points uniformly is a $`C^n` star immersion.
+* {forward}`TauCeti.isStarImmersion_iff_exists_pos_mul_norm_sub_le`: for maps of a complex on a
+  finite vertex type, being a $`C^n` star immersion is being $`C^n` on every closed simplex and
+  separating nearby points uniformly.
+* {forward}`TauCeti.IsStarImmersion.exists_antilipschitzWith`: an injective $`C^1` star immersion of
+  a complex on a finite vertex type is antilipschitz in barycentric coordinates.
+* {forward}`TauCeti.IsStarImmersion.exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub`: the
+  secant maps of an injective $`C^1` star immersion on fine edgewise subdivisions are antilipschitz
+  in barycentric coordinates, uniformly in the subdivision.
+* {forward}`TauCeti.IsStarImmersion.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision`: the
+  secant maps of an injective $`C^1` star immersion of a finite complex on all sufficiently fine
   edgewise subdivisions are closed embeddings.
-* `AbstractSimplicialComplex.isStarImmersion_secantMap`: an injective secant map, linear in
+* {forward}`AbstractSimplicialComplex.isStarImmersion_secantMap`: an injective secant map, linear in
   barycentric coordinates on every closed simplex, is a star immersion.
 
 ## Implementation notes
 
-The differential at `b` in the direction of `x` is the derivative from the right at `0` of `f`
-along the segment from `b` to `x`, read with `Set.IccExtend` on `[0, 1]`. This needs no choice of
-extensions of `f` off its simplices. The proof of the separation bound works in the ambient
-coordinates `ι → ℝ`. Near a pair of nearby points `x` and `y` of two simplices it chooses a common
-point `z` of the two simplices, compares `f` with its differential at `z`, and bounds the
-differential from below by compactness after rescaling the pair from the barycenter of the common
-face. Conversely, separation gives injectivity of the differential: two segments leaving a common
-point with the same right derivative do not separate linearly
-(`HasDerivWithinAt.nonpos_of_mul_le_norm_sub`), so they have the same endpoint. For the secant
+The differential at $`b` in the direction of $`x` is the derivative from the right at $`0` of $`f`
+along the segment from $`b` to $`x`, read with {name}`Set.IccExtend` on $`[0, 1]`. This needs no
+choice of extensions of $`f` off its simplices. The proof of the separation bound works in the
+ambient coordinates $`\iota \to \mathbb{R}`. Near a pair of nearby points $`x` and $`y` of two
+simplices it chooses a common point $`z` of the two simplices, compares $`f` with its differential
+at $`z`, and bounds the differential from below by compactness after rescaling the pair from the
+barycenter of the common face. Conversely, separation gives injectivity of the differential: two
+segments leaving a common point with the same right derivative do not separate linearly
+({name}`HasDerivWithinAt.nonpos_of_mul_le_norm_sub`), so they have the same endpoint. For the secant
 maps, the antilipschitz bound is combined with
-`TauCeti.exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub_of_antilipschitzWith` and
-`TauCeti.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision_of_antilipschitzWith` in
-`SmoothTriangulation.Lipschitz.Global`.
+{name}`TauCeti.exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub_of_antilipschitzWith` and
+{name}`TauCeti.eventually_isClosedEmbedding_secantMap_edgewiseSubdivision_of_antilipschitzWith` in
+{module}`TauCeti.Geometry.Manifold.SmoothTriangulation.Lipschitz.Global`.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Definitions 8.1–8.3 and Theorem 8.4, and Sections 9–10.
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -106,13 +109,13 @@ variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι} {n : WithTop ℕ∞}
 
 variable (n) in
-/-- A map `f` from the realization of a complex into a normed space is a `Cⁿ` *star immersion*
-(Munkres' immersion of a complex) if it is a `Cⁿ` immersion on every closed simplex, and at every
-point `b` its differential is injective on the closed star of `b`. The differential at `b` sends a
-point `x` of a closed simplex containing `b` to the derivative at `0`, from the right, of
-`t ↦ f (b + t • (x - b))`; it is linear on each closed simplex containing `b`. Injectivity on the
-closed star asks that two points `x` and `y` of closed simplices containing `b` with the same
-image are equal, also when they lie in different simplices. -/
+/-- A map {lean}`f` from the realization of a complex into a normed space is a $`C^n` _star
+immersion_ (Munkres' immersion of a complex) if it is a $`C^n` immersion on every closed simplex,
+and at every point $`b` its differential is injective on the closed star of $`b`. The differential
+at $`b` sends a point $`x` of a closed simplex containing $`b` to the derivative at $`0`, from the
+right, of $`t \mapsto f (b + t \cdot (x - b))`; it is linear on each closed simplex containing $`b`.
+Injectivity on the closed star asks that two points $`x` and $`y` of closed simplices containing
+$`b` with the same image are equal, also when they lie in different simplices. -/
 def IsStarImmersion (f : Realization K → E) : Prop :=
   (∀ σ : Face K, IsSimplexImmersion 𝓘(ℝ, E) n (f ∘ faceInclusion K σ)) ∧
     ∀ (σ τ : Face K) (b x : StandardSimplex σ.val) (b' y : StandardSimplex τ.val) (u : E),
@@ -125,7 +128,7 @@ def IsStarImmersion (f : Realization K → E) : Prop :=
         u (Icc 0 1) 0 →
       (x : ι →₀ ℝ) = y
 
-/-- Unfold `TauCeti.IsStarImmersion`. -/
+/-- Unfold {name}`TauCeti.IsStarImmersion`. -/
 theorem isStarImmersion_iff {f : Realization K → E} :
     IsStarImmersion n f ↔
       (∀ σ : Face K, IsSimplexImmersion 𝓘(ℝ, E) n (f ∘ faceInclusion K σ)) ∧
@@ -146,7 +149,7 @@ section Coordinates
 
 variable [Fintype ι] {σ : Finset ι}
 
-/-- The closed simplex on `σ`, as a set of coordinate vectors. -/
+/-- The closed simplex on {lean}`σ`, as a set of coordinate vectors. -/
 private def coordSimplex (σ : Finset ι) : Set (ι → ℝ) :=
   {z | (∀ i, 0 ≤ z i) ∧ (∀ i ∉ σ, z i = 0) ∧ ∑ i, z i = 1}
 
@@ -162,9 +165,9 @@ private theorem isCompact_coordSimplex : IsCompact (coordSimplex σ) := by
   rw [← range_standardSimplex_coe]
   exact isCompact_range continuous_induced_dom
 
-/-- A `Cⁿ` immersion of a simplex, `1 ≤ n`, read in the ambient barycentric coordinates `ι → ℝ`
-of a finite vertex type: it is the restriction of a map with a continuous derivative within the
-simplex. -/
+/-- A $`C^n` immersion of a simplex, $`1 \le n`, read in the ambient barycentric coordinates
+$`\iota \to \mathbb{R}` of a finite vertex type: it is the restriction of a map with a continuous
+derivative within the simplex. -/
 private theorem exists_coord {g : StandardSimplex σ → E}
     (h : IsSimplexImmersion 𝓘(ℝ, E) n g) (hn : 1 ≤ n) :
     ∃ G : (ι → ℝ) → E, ∃ G' : (ι → ℝ) → (ι → ℝ) →L[ℝ] E,
@@ -184,8 +187,9 @@ private theorem exists_coord {g : StandardSimplex σ → E}
     fun w hw => (hFd _ (hmaps hw)).comp w r.hasFDerivWithinAt hmaps, ?_⟩
   exact (hFc.comp r.continuous.continuousOn hmaps).clm_comp continuousOn_const
 
-/-- In ambient coordinates, the right derivative at `0` of `g` along the segment from `b` to `x`
-is the derivative of a coordinate extension at `b` applied to `x - b`. -/
+/-- In ambient coordinates, the right derivative at $`0` of {lean}`g` along the segment from
+{lean}`b` to {lean}`x` is the derivative of a coordinate extension at {lean}`b` applied to $`x - b`.
+-/
 private theorem hasDerivWithinAt_lineMap {g : StandardSimplex σ → E} {G : (ι → ℝ) → E}
     {G' : (ι → ℝ) → (ι → ℝ) →L[ℝ] E} (hGg : ∀ x : StandardSimplex σ, G x.val = g x)
     (hG : ∀ w ∈ coordSimplex σ, HasFDerivWithinAt G (G' w) (coordSimplex σ) w)
@@ -202,9 +206,10 @@ private theorem hasDerivWithinAt_lineMap {g : StandardSimplex σ → E} {G : (ι
   rw [IccExtend_of_mem _ _ ht, comp_apply, comp_apply, ← hGg, StandardSimplex.coe_lineMap]
   simp [AffineMap.lineMap_apply_module]
 
-/-- Moving from a point `β` of the closed simplex on `σ ∩ τ`, all of whose coordinates on
-`σ ∩ τ` are at least `κ`, by `s • (u - z)` with `u` in the simplex on `σ` and `z` in that on
-`σ ∩ τ`, stays in the simplex on `σ` as long as `s * ‖u - z‖ ≤ κ`. -/
+/-- Moving from a point {lean}`β` of the closed simplex on $`\sigma \cap \tau`, all of whose
+coordinates on $`\sigma \cap \tau` are at least {lean}`κ`, by $`s \cdot (u - z)` with {lean}`u` in
+the simplex on {lean}`σ` and {lean}`z` in that on $`\sigma \cap \tau`, stays in the simplex on
+{lean}`σ` as long as $`s \cdot \|u - z\| \le \kappa`. -/
 private theorem add_smul_sub_mem {σ τ : Finset ι} {u z β : ι → ℝ} (hu : u ∈ coordSimplex σ)
     (hz : z ∈ coordSimplex σ ∩ coordSimplex τ) (hβ : β ∈ coordSimplex σ ∩ coordSimplex τ)
     {κ s : ℝ} (hβκ : ∀ i ∈ σ, i ∈ τ → κ ≤ β i) (hs : 0 ≤ s) (hsκ : s * ‖u - z‖ ≤ κ) :
@@ -228,7 +233,7 @@ private theorem add_smul_sub_mem {σ τ : Finset ι} {u z β : ι → ℝ} (hu :
     exact hβ.1.2.2
 
 /-- By compactness, jointly injective differentials at the common points of two closed simplices
-are bounded below on pairs of points at a fixed distance `r > 0`. -/
+are bounded below on pairs of points at a fixed distance $`r > 0`. -/
 private theorem exists_pos_le_norm_differential {σ τ : Finset ι}
     {G'σ G'τ : (ι → ℝ) → (ι → ℝ) →L[ℝ] E}
     (hG'σ : ContinuousOn G'σ (coordSimplex σ)) (hG'τ : ContinuousOn G'τ (coordSimplex τ))
@@ -257,12 +262,13 @@ private theorem exists_pos_le_norm_differential {σ τ : Finset ι}
       exact hr.ne hdist)
   exact ⟨c, hc, fun b hb x hx y hy hxy => hle (b, x, y) ⟨hb, ⟨hx, hy⟩, hxy⟩⟩
 
-/-- The differentials at common points of two closed simplices are uniformly bounded below on
-nearby pairs. Let `G'σ` and `G'τ` be continuous within the closed simplices on `σ` and on `τ`, and
-agree along their intersection. Suppose that at every common point `b`, the differential
-`x ↦ G'σ b (x - b)` on the simplex on `σ` and `y ↦ G'τ b (y - b)` on the simplex on `τ` together
-are injective. Then nearby points `x` and `y` of the two simplices have a common nearby point `z`
-at which the differential separates them. -/
+/-- The differentials at common points of two closed simplices are uniformly bounded below on nearby
+pairs. Let {lean}`G'σ` and {lean}`G'τ` be continuous within the closed simplices on {lean}`σ` and on
+{lean}`τ`, and agree along their intersection. Suppose that at every common point $`b`, the
+differential $`x \mapsto G'\sigma b (x - b)` on the simplex on {lean}`σ` and
+$`y \mapsto G'\tau b (y - b)` on the simplex on {lean}`τ` together are injective. Then nearby points
+$`x` and $`y` of the two simplices have a common nearby point $`z` at which the differential
+separates them. -/
 private theorem exists_pos_mul_norm_sub_le_differential {σ τ : Finset ι}
     {G'σ G'τ : (ι → ℝ) → (ι → ℝ) →L[ℝ] E}
     (hG'σ : ContinuousOn G'σ (coordSimplex σ)) (hG'τ : ContinuousOn G'τ (coordSimplex τ))
@@ -323,11 +329,11 @@ private theorem exists_pos_mul_norm_sub_le_differential {σ τ : Finset ι}
         mul_le_mul_of_nonneg_right h hpos.le
     _ = ‖G'σ z (x - z) - G'τ z (y - z)‖ * r := by rw [← hsr]; ring
 
-/-- Local lower bound for a pair of closed simplices, in ambient coordinates. Let `Gσ` and `Gτ` be
-maps with continuous derivatives within the closed simplices on `σ` and on `τ`, which agree on
-their intersection together with their derivatives along it. If at every common point `b` the
-differential is injective on the union of the two simplices, then `Gσ x` and `Gτ y` are uniformly
-separated for nearby `x` and `y`. -/
+/-- Local lower bound for a pair of closed simplices, in ambient coordinates. Let {lean}`Gσ` and
+{lean}`Gτ` be maps with continuous derivatives within the closed simplices on {lean}`σ` and on
+{lean}`τ`, which agree on their intersection together with their derivatives along it. If at every
+common point $`b` the differential is injective on the union of the two simplices, then
+$`G_\sigma(x)` and $`G_\tau(y)` are uniformly separated for nearby $`x` and $`y`. -/
 private theorem exists_pos_mul_norm_sub_le {σ τ : Finset ι} {Gσ Gτ : (ι → ℝ) → E}
     {G'σ G'τ : (ι → ℝ) → (ι → ℝ) →L[ℝ] E}
     (hGσ : ∀ w ∈ coordSimplex σ, HasFDerivWithinAt Gσ (G'σ w) (coordSimplex σ) w)
@@ -391,7 +397,7 @@ theorem isSimplexImmersion (h : IsStarImmersion n f) (σ : Face K) :
     IsSimplexImmersion 𝓘(ℝ, E) n (f ∘ faceInclusion K σ) :=
   h.1 σ
 
-/-- A star immersion of class `Cⁿ` is one of every lower class `Cᵐ`. -/
+/-- A star immersion of class $`C^n` is one of every lower class $`C^m`. -/
 theorem of_le {m : WithTop ℕ∞} (h : IsStarImmersion n f) (hmn : m ≤ n) : IsStarImmersion m f :=
   ⟨fun σ => (h.1 σ).of_le hmn, h.2⟩
 
@@ -419,9 +425,9 @@ private theorem exists_eq_of_mem_coordSimplex (σ : Face K) {w : ι → ℝ}
   rw [← range_standardSimplex_coe] at hw
   exact hw
 
-/-- The hypotheses of `exists_pos_mul_norm_sub_le` for coordinate extensions of a star immersion
-on two closed simplices: the extensions agree on the common face, so do their derivatives along
-it, and their differentials at common points are jointly injective. -/
+/-- The hypotheses of {name}`exists_pos_mul_norm_sub_le` for coordinate extensions of a star
+immersion on two closed simplices: the extensions agree on the common face, so do their derivatives
+along it, and their differentials at common points are jointly injective. -/
 private theorem pair_conditions (h : IsStarImmersion n f) {G : Face K → (ι → ℝ) → E}
     {G' : Face K → (ι → ℝ) → (ι → ℝ) →L[ℝ] E}
     (hGf : ∀ σ (x : StandardSimplex σ.val), G σ x.val = (f ∘ faceInclusion K σ) x)
@@ -469,11 +475,11 @@ private theorem pair_conditions (h : IsStarImmersion n f) {G : Face K → (ι �
     rw [hqb, ← hxy] at h₂
     exact congrArg _ (h.2 σ τ pb px qb qy _ (DFunLike.coe_injective hqb.symm) (hseg σ pb px) h₂)
 
-/-- **Star immersions separate nearby points.** A `Cⁿ` star immersion, `1 ≤ n`, of a complex on a
-finite vertex type separates nearby points uniformly in barycentric coordinates: there are `c > 0`
-and `δ > 0` with `c * ‖x - y‖ ≤ ‖f x - f y‖` whenever `‖x - y‖ < δ`. No injectivity is needed.
-The converse, for maps which are `Cⁿ` on every closed simplex, is
-`TauCeti.isStarImmersion_of_forall_mul_norm_sub_le`. -/
+/-- *Star immersions separate nearby points.* A $`C^n` star immersion, $`1 \le n`, of a complex on a
+finite vertex type separates nearby points uniformly in barycentric coordinates: there are $`c > 0`
+and $`\delta > 0` with $`c \|x - y\| \le \|f(x) - f(y)\|` whenever $`\|x - y\| < \delta`. No
+injectivity is needed. The converse, for maps which are $`C^n` on every closed simplex, is
+{forward}`TauCeti.isStarImmersion_of_forall_mul_norm_sub_le`. -/
 theorem exists_pos_mul_norm_sub_le_norm_sub (h : IsStarImmersion n f) (hn : 1 ≤ n) :
     ∃ c > 0, ∃ δ > 0, ∀ x y : Realization K, ‖(x.val : ι → ℝ) - y.val‖ < δ →
       c * ‖(x.val : ι → ℝ) - y.val‖ ≤ ‖f x - f y‖ := by
@@ -501,11 +507,11 @@ theorem exists_pos_mul_norm_sub_le_norm_sub (h : IsStarImmersion n f) (hn : 1 �
     (hpair (carrier K x, carrier K y) _ (mem_coordSimplex _ ⟨x.val, mem_convexHull_carrier K x⟩) _
       (mem_coordSimplex _ ⟨y.val, mem_convexHull_carrier K y⟩) (hxy.trans_le (hp₁ _)))
 
-/-- **Injective star immersions of finite complexes are antilipschitz.** Let `f` be a `Cⁿ` star
-immersion, `1 ≤ n`, of the realization of a complex on a finite vertex type into a normed space.
-If `f` is injective, it is antilipschitz in barycentric coordinates: there is `C > 0` with
-`‖x - y‖ ≤ C * ‖f x - f y‖` for all points `x` and `y`, including points of different simplices
-and points close to a common face. -/
+/-- *Injective star immersions of finite complexes are antilipschitz.* Let {lean}`f` be a $`C^n`
+star immersion, $`1 \le n`, of the realization of a complex on a finite vertex type into a normed
+space. If {lean}`f` is injective, it is antilipschitz in barycentric coordinates: there is $`C > 0`
+with $`\|x - y\| \le C \|f(x) - f(y)\|` for all points $`x` and $`y`, including points of different
+simplices and points close to a common face. -/
 theorem exists_antilipschitzWith (h : IsStarImmersion n f) (hn : 1 ≤ n) (hf : Injective f) :
     ∃ C > 0,
       AntilipschitzWith C (f ∘ (K.realizationHomeomorphRange (Set.toFinite K.faces)).symm) := by
@@ -530,7 +536,7 @@ open Filter _root_.PreAbstractSimplicialComplex
 variable [LinearOrder ι]
 
 omit [Fintype ι] [LinearOrder ι] in
-/-- On every closed simplex, a star immersion is the restriction of a `C¹` map in barycentric
+/-- On every closed simplex, a star immersion is the restriction of a $`C^1` map in barycentric
 coordinates. -/
 theorem exists_contDiffOn_faceInclusion (h : IsStarImmersion n f) (hn : 1 ≤ n)
     (σ : Face K) : ∃ F : (σ.val → ℝ) → E,
@@ -539,12 +545,12 @@ theorem exists_contDiffOn_faceInclusion (h : IsStarImmersion n f) (hn : 1 ≤ n)
   obtain ⟨F, hFg, hF, -⟩ := isSimplexImmersion_iff.mp (h.1 σ)
   exact ⟨F, hFg, (contMDiffOn_iff_contDiffOn.mp hF).of_le hn⟩
 
-/-- **Secant maps of embeddings are uniformly antilipschitz.** Let `f` be an injective `Cⁿ` star
-immersion, `1 ≤ n`, of a complex on a finite vertex type into a normed space. There is a constant
-`C` such that for all sufficiently large `k`, the secant map of `f` on the `k`-th edgewise
-subdivision satisfies `‖x - y‖ ≤ C * ‖s x - s y‖` for all points `x` and `y` of the subdivision,
-where `‖x - y‖` is the distance of their images in the barycentric coordinates of `|K|`. The
-constant does not depend on `k`. -/
+/-- *Secant maps of embeddings are uniformly antilipschitz.* Let {lean}`f` be an injective $`C^n`
+star immersion, $`1 \le n`, of a complex on a finite vertex type into a normed space. There is a
+constant $`C` such that for all sufficiently large $`k`, the secant map of {lean}`f` on the $`k`-th
+edgewise subdivision satisfies $`\|x - y\| \le C \|s(x) - s(y)\|` for all points $`x` and $`y` of
+the subdivision, where $`\|x - y\|` is the distance of their images in the barycentric coordinates
+of $`|K|`. The constant does not depend on $`k`. -/
 theorem exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub (h : IsStarImmersion n f)
     (hn : 1 ≤ n) (hf : Injective f) :
     ∃ C > 0, ∀ᶠ k in atTop, ∀ x y : Realization (K.edgewiseSubdivision k),
@@ -557,11 +563,11 @@ theorem exists_pos_eventually_norm_sub_le_mul_norm_secantMap_sub (h : IsStarImme
     (h.exists_contDiffOn_faceInclusion hn) hanti
 
 omit [Fintype ι] in
-/-- **Secant maps of embeddings are embeddings.** Let `f` be an injective `Cⁿ` star immersion,
-`1 ≤ n`, of a complex on a finite vertex type into a normed space. For all sufficiently large
-`k`, the secant map of `f` on the `k`-th edgewise subdivision, the map which agrees with `f` at
-the points `edgewisePoint u` and is linear on every simplex of the subdivision, is a closed
-embedding. -/
+/-- *Secant maps of embeddings are embeddings.* Let {lean}`f` be an injective $`C^n` star immersion,
+$`1 \le n`, of a complex on a finite vertex type into a normed space. For all sufficiently large
+$`k`, the secant map of {lean}`f` on the $`k`-th edgewise subdivision, the map which agrees with
+{lean}`f` at the points {forward_lean}`edgewisePoint u` and is linear on every simplex of the
+subdivision, is a closed embedding. -/
 theorem eventually_isClosedEmbedding_secantMap_edgewiseSubdivision [Finite ι]
     (h : IsStarImmersion n f) (hn : 1 ≤ n) (hf : Injective f) :
     ∀ᶠ k in atTop, Topology.IsClosedEmbedding
@@ -585,8 +591,8 @@ open Filter Topology
 
 variable {f : Realization K → E}
 
-/-- Along a segment in a closed simplex, a map with a coordinate extension `F` has as right
-derivative the derivative of `F` at the starting point applied to the direction of the
+/-- Along a segment in a closed simplex, a map with a coordinate extension {lean}`F` has as right
+derivative the derivative of {lean}`F` at the starting point applied to the direction of the
 segment. -/
 private theorem hasDerivWithinAt_lineMap_of_hasFDerivWithinAt {σ : Finset ι}
     {g : StandardSimplex σ → E} {F : (σ → ℝ) → E} {F' : (σ → ℝ) →L[ℝ] E}
@@ -607,9 +613,9 @@ private theorem hasDerivWithinAt_lineMap_of_hasFDerivWithinAt {σ : Finset ι}
 
 variable [Fintype ι]
 
-/-- If `f` separates nearby points uniformly in barycentric coordinates, two segments from a
-common point of two closed simplices along which `f` has the same right derivative have the same
-endpoint. This is the star condition of `TauCeti.IsStarImmersion`. -/
+/-- If {lean}`f` separates nearby points uniformly in barycentric coordinates, two segments from a
+common point of two closed simplices along which {lean}`f` has the same right derivative have the
+same endpoint. This is the star condition of {name}`TauCeti.IsStarImmersion`. -/
 private theorem eq_of_hasDerivWithinAt_of_forall_mul_norm_sub_le {c δ : ℝ} (hc : 0 < c)
     (hδ : 0 < δ) (hsep : ∀ x y : Realization K, ‖(x.val : ι → ℝ) - y.val‖ < δ →
       c * ‖(x.val : ι → ℝ) - y.val‖ ≤ ‖f x - f y‖)
@@ -654,8 +660,8 @@ private theorem eq_of_hasDerivWithinAt_of_forall_mul_norm_sub_le {c δ : ℝ} (h
   have hD : D = 0 := le_antisymm (nonpos_of_mul_nonpos_right hcD hc) (norm_nonneg _)
   exact DFunLike.coe_injective (sub_eq_zero.mp (norm_eq_zero.mp hD))
 
-/-- A map which separates nearby points uniformly in barycentric coordinates and is `Cⁿ` on a
-closed simplex, `1 ≤ n`, is a `Cⁿ` immersion of that simplex. -/
+/-- A map which separates nearby points uniformly in barycentric coordinates and is $`C^n` on a
+closed simplex, $`1 \le n`, is a $`C^n` immersion of that simplex. -/
 private theorem isSimplexImmersion_of_forall_mul_norm_sub_le {c δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)
     (hsep : ∀ x y : Realization K, ‖(x.val : ι → ℝ) - y.val‖ < δ →
       c * ‖(x.val : ι → ℝ) - y.val‖ ≤ ‖f x - f y‖)
@@ -715,11 +721,12 @@ private theorem isSimplexImmersion_of_forall_mul_norm_sub_le {c δ : ℝ} (hc : 
     rw [← hx, ← hy, hxy]
   rw [← posPart_sub_negPart v, smul_right_injective _ (inv_ne_zero hs0.ne') hcoord, sub_self]
 
-/-- **Separation gives star immersions.** Let `f` be a map of the realization of a complex on a
-finite vertex type into a normed space which is `Cⁿ` on every closed simplex, `1 ≤ n`: in
-barycentric coordinates it is the restriction of a map `Cⁿ` within the standard simplex. If `f`
-separates nearby points uniformly in barycentric coordinates, `c * ‖x - y‖ ≤ ‖f x - f y‖`
-whenever `‖x - y‖ < δ`, then `f` is a `Cⁿ` star immersion. -/
+/-- *Separation gives star immersions.* Let {lean}`f` be a map of the realization of a complex on a
+finite vertex type into a normed space which is $`C^n` on every closed simplex, $`1 \le n`: in
+barycentric coordinates it is the restriction of a map $`C^n` within the standard simplex. If
+{lean}`f` separates nearby points uniformly in barycentric coordinates,
+$`c \|x - y\| \le \|f(x) - f(y)\|` whenever $`\|x - y\| < \delta`, then {lean}`f` is a $`C^n` star
+immersion. -/
 theorem isStarImmersion_of_forall_mul_norm_sub_le
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧
@@ -733,10 +740,9 @@ theorem isStarImmersion_of_forall_mul_norm_sub_le
   obtain ⟨F, hFg, hF⟩ := hf σ
   exact isSimplexImmersion_of_forall_mul_norm_sub_le hc hδ hsep σ hFg hF hn
 
-/-- **Star immersions are the uniformly separating maps.** A map of the realization of a complex
-on a finite vertex type into a normed space is a `Cⁿ` star immersion, `1 ≤ n`, if and only if it
-is `Cⁿ` on every closed simplex and separates nearby points uniformly in barycentric
-coordinates. -/
+/-- *Star immersions are the uniformly separating maps.* A map of the realization of a complex on a
+finite vertex type into a normed space is a $`C^n` star immersion, $`1 \le n`, if and only if it is
+$`C^n` on every closed simplex and separates nearby points uniformly in barycentric coordinates. -/
 theorem isStarImmersion_iff_exists_pos_mul_norm_sub_le (hn : 1 ≤ n) :
     IsStarImmersion n f ↔
       (∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
@@ -760,8 +766,8 @@ open TauCeti
 variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι} {n : WithTop ℕ∞}
 
-/-- An injective secant map is a star immersion of every class `Cⁿ`: it is linear in barycentric
-coordinates on every closed simplex, and its differential at `b` sends `x` to `g x - g b`. -/
+/-- An injective secant map is a star immersion of every class $`C^n`: it is linear in barycentric
+coordinates on every closed simplex, and its differential at $`b` sends $`x` to $`g(x) - g(b)`. -/
 theorem isStarImmersion_secantMap {f : Realization K → E} (hinj : Injective (K.secantMap f)) :
     IsStarImmersion n (K.secantMap f) := by
   set g := K.secantMap f with hgdef

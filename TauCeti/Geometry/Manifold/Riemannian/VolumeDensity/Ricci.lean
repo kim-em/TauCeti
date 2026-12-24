@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Volume
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
+set_option doc.verso true
+
 /-!
 # Ricci upper volume comparison on a normal ball
 
@@ -21,7 +23,7 @@ cut locus; no global cut-locus or Bishop–Gromov assertion is made.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -46,7 +48,7 @@ local instance instIsContinuousRiemannianBundle :
     IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
 
-/-- **Bishop upper volume comparison on a normal ball.** In positive dimension, a lower radial
+/-- *Bishop upper volume comparison on a normal ball.* In positive dimension, a lower radial
 Ricci bound gives the constant-curvature model upper bound for the Riemannian volume of a ball
 contained in a normal domain. No completeness assumption is needed. -/
 theorem riemannianVolume_ball_le_model_of_ricci (h : IsNormalDomain I M p U)

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 public import TauCeti.Geometry.Manifold.SmoothAmbientIsotopic.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # Smooth isotopies induced by diffeotopies
 
@@ -19,10 +21,11 @@ the general smooth isotopy type without assuming an isotopy extension theorem.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 8, §8.1.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 8, §8.1.
 
-The construction uses Tau Ceti's `Diffeotopy.timeSlice` and the smooth-embedding
-invariance theorem `isSmoothEmbedding_diffeomorph_comp`.
+The construction uses Tau Ceti's {name (full := TauCeti.Diffeotopy.timeSlice)}`Diffeotopy.timeSlice`
+and the smooth-embedding invariance theorem
+{name (full := TauCeti.isSmoothEmbedding_diffeomorph_comp)}`isSmoothEmbedding_diffeomorph_comp`.
 -/
 
 public section

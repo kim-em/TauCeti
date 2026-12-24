@@ -9,74 +9,84 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
 public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Eigenbasis
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.L2
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectral truncation on `H¹` of a closed manifold
+# Spectral truncation on $`H^1` of a closed manifold
 
-Let `M` be a closed manifold with a `C¹` Riemannian metric, and let `b` be a Hilbert basis of
-`L²(M)` whose vectors are the values `bᵢ = J uᵢ` of weak eigenfunctions `uᵢ ∈ H¹(M)` of the
-nonnegative Laplacian `Δ⁺ = -div grad`, with eigenvalues `μᵢ`; here `J : H¹(M) → L²(M)` is the
-value map `TauCeti.Manifold.SobolevH1.toLp`. The shifted Laplacian `L = Δ⁺ + 1` has the
-eigenvalues `μᵢ + 1` in this basis. Its *spectral truncation* at `R` is the coordinate projection
+Let $`M` be a closed manifold with a $`C^1` Riemannian metric, and let $`b` be a Hilbert basis of
+$`L^2(M)` whose vectors are the values $`b_i = J u_i` of weak eigenfunctions $`u_i \in H^1(M)` of
+the nonnegative Laplacian $`\Delta^+ = -\operatorname{div} \operatorname{grad}`, with eigenvalues
+$`\mu_i`; here $`J : H^1(M) \to L^2(M)` is the value map {name}`TauCeti.Manifold.SobolevH1.toLp`.
+The shifted Laplacian $`L = \Delta^+ + 1` has the eigenvalues $`\mu_i + 1` in this basis. Its
+_spectral truncation_ at $`R` is the coordinate projection
 
-`Π_R = b.projection {i | μᵢ + 1 ≤ R²}`
+$`\Pi_R`, the projection {name}`HilbertBasis.projection` of $`b` onto
+$`\{i \mid \mu_i + 1 \le R^2\}`,
 
-onto the eigenfunctions with eigenvalue of `L` at most `R²`. This file shows that `Π_R` has finite
-rank, with range in the span of finitely many eigenfunctions, and that every bounded operator `T`
-on `L²(M)` is approximated by the finite-rank operators `T ∘ Π_R` in the operator norm from
-`H¹(M)` to the target:
+onto the eigenfunctions with eigenvalue of $`L` at most $`R^2`. This file shows that $`\Pi_R` has
+finite rank, with range in the span of finitely many eigenfunctions, and that every bounded operator
+$`T` on $`L^2(M)` is approximated by the finite-rank operators $`T \circ \Pi_R` in the operator norm
+from $`H^1(M)` to the target:
 
-`‖T ∘ J - T ∘ Π_R ∘ J‖_{H¹ → F} ≤ ‖T‖ / R`
+$`\|T \circ J - T \circ \Pi_R \circ J\|_{H^1 \to F} \le \|T\| / R`
 
-(`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`), so that
-`T ∘ Π_R ∘ J → T ∘ J` as `R → ∞`
-(`TauCeti.Manifold.SobolevH1.tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp`).
+({forward}`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`), so that
+$`T \circ \Pi_R \circ J \to T \circ J` as $`R \to \infty`
+({forward}`TauCeti.Manifold.SobolevH1.tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp`).
 
-The estimate is measured in the norm of `H¹(M)`, the form domain of `Δ⁺`, rather than in the graph
-norm of `Δ⁺`: in an eigenbasis, `‖w‖²_{H¹} = ∑ (μᵢ + 1) ⟪bᵢ, J w⟫²`
-(`TauCeti.Manifold.SobolevH1.hasSum_norm_sq`), and the coordinates of `J w - Π_R (J w)` live on
-the indices with `μᵢ + 1 > R²`, so `R² ‖J w - Π_R (J w)‖² ≤ ‖w‖²_{H¹}`
-(`HilbertBasis.mul_norm_apply_projection_sq_le`). For a smooth metric the eigenfunctions can be
-taken smooth (`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_smoothLaplaceBeltrami_eq_neg_smul`),
-and then every truncation `Π_R f` is a finite combination of smooth eigenfunctions.
+The estimate is measured in the norm of $`H^1(M)`, the form domain of $`\Delta^+`, rather than in
+the graph norm of $`\Delta^+`: in an eigenbasis,
+$`\|w\|^2_{H^1} = \sum (\mu_i + 1) \langle b_i, J(w) \rangle^2`
+({name}`TauCeti.Manifold.SobolevH1.hasSum_norm_sq`), and the coordinates of $`J(w) - \Pi_R(J(w))`
+live on the indices with $`\mu_i + 1 > R^2`, so $`R^2 \|J(w) - \Pi_R(J(w))\|^2 \le \|w\|^2_{H^1}`
+({name}`HilbertBasis.mul_norm_apply_projection_sq_le`). For a smooth metric the eigenfunctions can
+be taken smooth
+({name}`TauCeti.Manifold.SobolevH1.exists_hilbertBasis_smoothLaplaceBeltrami_eq_neg_smul`), and then
+every truncation $`\Pi_R f` is a finite combination of smooth eigenfunctions.
 
-**Smooth kernels.** If the basis vectors are the classes of smooth functions `uᵢ` and a bounded
-operator `T` sends finitely many of them, `bᵢ` with `i ∈ s`, to classes of smooth functions `wᵢ`,
-as a smoothing operator does, then `T ∘ b.projection s` is the integral operator
-(`TauCeti.integralOperatorL2`) of the smooth kernel `K(x, y) = ∑_{i ∈ s} wᵢ(x) uᵢ(y)` on `M × M`
-(`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`): its rank-one pieces
-`⟪bᵢ, ·⟫ • T bᵢ` are the integral operators of the kernels `wᵢ(x) uᵢ(y)`
-(`TauCeti.integralOperatorL2_prodMul_star`,
-`TauCeti.Manifold.SobolevH1.prodMul_toLp_ofSmooth_star`). With the truncation estimate, an operator
-sending smooth eigenfunctions to smooth functions is thus approximated in the operator norm from
-`H¹(M)` by integral operators with smooth kernels, within `‖T‖ / R`
-(`TauCeti.Manifold.SobolevH1.exists_norm_comp_toLp_sub_integralOperatorL2_comp_toLp_le`).
+*Smooth kernels.* If the basis vectors are the classes of smooth functions $`u_i` and a bounded
+operator $`T` sends finitely many of them, $`b_i` with $`i \in s`, to classes of smooth functions
+$`w_i`, as a smoothing operator does, then $`T` composed with the projection
+{name}`HilbertBasis.projection` of $`b` onto $`s` is the integral operator
+({name}`TauCeti.integralOperatorL2`) of the smooth kernel $`K(x, y) = \sum_{i \in s} w_i(x) u_i(y)`
+on $`M \times M`
+({forward}`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`): its rank-one
+pieces $`\langle b_i, \cdot \rangle \cdot T(b_i)` are the integral operators of the kernels
+$`w_i(x) u_i(y)` ({name}`TauCeti.integralOperatorL2_prodMul_star`,
+{forward}`TauCeti.Manifold.SobolevH1.prodMul_toLp_ofSmooth_star`). With the truncation estimate, an
+operator sending smooth eigenfunctions to smooth functions is thus approximated in the operator norm
+from $`H^1(M)` by integral operators with smooth kernels, within $`\|T\| / R`
+({forward}`TauCeti.Manifold.SobolevH1.exists_norm_comp_toLp_sub_integralOperatorL2_comp_toLp_le`).
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.finite_setOf_add_one_le`: only finitely many indices are kept by
-  `Π_R`.
-* `TauCeti.Manifold.SobolevH1.hasFiniteRange_projection_setOf_add_one_le`: the truncation `Π_R`
-  has finite rank.
-* `TauCeti.Manifold.SobolevH1.projection_setOf_add_one_le_apply_mem`: its values are the values in
-  `L²(M)` of finite combinations of the eigenfunctions `uᵢ` with `μᵢ + 1 ≤ R²`.
-* `TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`: a truncation
-  `T ∘ b.projection s` of an operator sending the `bᵢ`, `i ∈ s`, to smooth functions is the
-  integral operator of a smooth kernel, with `TauCeti.Manifold.SobolevH1.prodMul_toLp_ofSmooth_star`
-  the class of the rank-one kernel of two smooth functions.
-* `TauCeti.Manifold.SobolevH1.mul_norm_apply_sub_apply_projection_le`: the pointwise truncation
-  estimate `R ‖T (J w) - T (Π_R (J w))‖ ≤ ‖T‖ ‖w‖_{H¹}`.
-* `TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`,
-  `TauCeti.Manifold.SobolevH1.tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp`: the same
-  estimate in the operator norm of `H¹(M) → F`, and the resulting convergence in that norm.
-* `TauCeti.Manifold.SobolevH1.exists_norm_comp_toLp_sub_integralOperatorL2_comp_toLp_le`: the
-  approximation within `‖T‖ / R` by an integral operator with a smooth kernel.
+* {forward}`TauCeti.Manifold.SobolevH1.finite_setOf_add_one_le`: only finitely many indices are kept
+  by $`\Pi_R`.
+* {forward}`TauCeti.Manifold.SobolevH1.hasFiniteRange_projection_setOf_add_one_le`: the truncation
+  $`\Pi_R` has finite rank.
+* {forward}`TauCeti.Manifold.SobolevH1.projection_setOf_add_one_le_apply_mem`: its values are the
+  values in $`L^2(M)` of finite combinations of the eigenfunctions $`u_i` with $`\mu_i + 1 \le R^2`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`: a truncation
+  $`T \circ \operatorname{projection}_b(s)` of an operator sending the $`b_i`, $`i \in s`, to smooth
+  functions is the integral operator of a smooth kernel, with
+  {forward}`TauCeti.Manifold.SobolevH1.prodMul_toLp_ofSmooth_star` the class of the rank-one kernel
+  of two smooth functions.
+* {forward}`TauCeti.Manifold.SobolevH1.mul_norm_apply_sub_apply_projection_le`: the pointwise
+  truncation estimate $`R \|T (J w) - T (\Pi_R (J w))\| \le \|T\| \|w\|_{H^1}`.
+* {forward}`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`,
+  {forward}`TauCeti.Manifold.SobolevH1.tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp`: the
+  same estimate in the operator norm of $`H^1(M) \to F`, and the resulting convergence in that norm.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_norm_comp_toLp_sub_integralOperatorL2_comp_toLp_le`:
+  the approximation within $`\|T\| / R` by an integral operator with a smooth kernel.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VI.5 (compact operators as norm limits of finite-rank operators).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9 (approximation of the product of two elliptic operators).
 -/
 
@@ -99,29 +109,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Finite rank -/
 
-/-- **Finiteness of the spectral truncation indices.** If a Hilbert basis `b` of `L²(M)` consists of
-the values of weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`, then only finitely many eigenvalues
-`μᵢ + 1` of the shifted Laplacian `Δ⁺ + 1` lie below any bound `C`. -/
+/-- *Finiteness of the spectral truncation indices.* If a Hilbert basis {lean}`b` of $`L^2(M)`
+consists of the values of weak eigenfunctions $`u_i` with eigenvalues $`\mu_i`, then only finitely
+many eigenvalues $`\mu_i + 1` of the shifted Laplacian $`\Delta^+ + 1` lie below any bound
+{lean}`C`. -/
 theorem finite_setOf_add_one_le (hu : ∀ i, toLp (u i) = b i)
     (hμ : ∀ i, u i ∈ weakEigenspace I M (μ i)) (C : ℝ) : {i | μ i + 1 ≤ C}.Finite := by
   have hon : Orthonormal ℝ (toLp ∘ u) := by
     simpa only [Function.comp_def, hu] using b.orthonormal
   simpa only [le_sub_iff_add_le] using finite_setOf_le_of_orthonormal hon hμ (C - 1)
 
-/-- **Spectral truncations on a closed manifold have finite rank.** If a Hilbert basis `b` of
-`L²(M)` consists of the values of weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`, then for every
-`C` the projection `b.projection {i | μᵢ + 1 ≤ C}` onto the eigenfunctions of `Δ⁺ + 1` with
-eigenvalue at most `C` has finite rank. -/
+/-- *Spectral truncations on a closed manifold have finite rank.* If a Hilbert basis {lean}`b` of
+$`L^2(M)` consists of the values of weak eigenfunctions $`u_i` with eigenvalues $`\mu_i`, then for
+every {lean}`C` the projection {lean}`b.projection {i | μ i + 1 ≤ C}` onto the eigenfunctions of
+$`\Delta^+ + 1` with eigenvalue at most {lean}`C` has finite rank. -/
 theorem hasFiniteRange_projection_setOf_add_one_le (hu : ∀ i, toLp (u i) = b i)
     (hμ : ∀ i, u i ∈ weakEigenspace I M (μ i)) (C : ℝ) :
     (b.projection {i | μ i + 1 ≤ C} :
       Lp ℝ 2 (riemannianVolume I M) →ₗ[ℝ] Lp ℝ 2 (riemannianVolume I M)).HasFiniteRange :=
   b.hasFiniteRange_projection _ (finite_setOf_add_one_le hu hμ C)
 
-/-- **Spectral truncations are finite eigenfunction expansions.** If a Hilbert basis `b` of
-`L²(M)` consists of the values of weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`, then every value
-of the projection `b.projection {i | μᵢ + 1 ≤ C}` is the value in `L²(M)` of an element of the span
-of the eigenfunctions `uᵢ` with `μᵢ + 1 ≤ C`, a finite set of them. -/
+/-- *Spectral truncations are finite eigenfunction expansions.* If a Hilbert basis {lean}`b` of
+$`L^2(M)` consists of the values of weak eigenfunctions $`u_i` with eigenvalues $`\mu_i`, then every
+value of the projection {lean}`b.projection {i | μ i + 1 ≤ C}` is the value in $`L^2(M)` of an
+element of the span of the eigenfunctions $`u_i` with $`\mu_i + 1 \le C`, a finite set of them. -/
 theorem projection_setOf_add_one_le_apply_mem (hu : ∀ i, toLp (u i) = b i)
     (hμ : ∀ i, u i ∈ weakEigenspace I M (μ i)) (C : ℝ) (f : Lp ℝ 2 (riemannianVolume I M)) :
     b.projection {i | μ i + 1 ≤ C} f ∈ (Submodule.span ℝ (u '' {i | μ i + 1 ≤ C})).map
@@ -140,9 +151,10 @@ section SmoothKernel
 variable [SecondCountableTopology M]
 
 omit [I.Boundaryless] in
-/-- **The rank-one kernel of two smooth functions.** For smooth functions `f` and `g` on `M`, the
-pointwise product `(x, y) ↦ f x * conj (g y)` of their values in `L²(M)` is the class in
-`L²(M × M)` of the smooth function `(x, y) ↦ f x * g y`. -/
+/-- *The rank-one kernel of two smooth functions.* For smooth functions {lean}`f` and {lean}`g` on
+{lean}`M`, the pointwise product $`(x, y) \mapsto f(x) \cdot \operatorname{conj}(g(y))` of their
+values in $`L^2(M)` is the class in $`L^2(M \times M)` of the smooth function
+$`(x, y) \mapsto f(x) \cdot g(y)`. -/
 theorem prodMul_toLp_ofSmooth_star (f g : C^∞⟮I, M; ℝ⟯) :
     Lp.prodMul (toLp (ofSmooth f)) (star (toLp (ofSmooth g))) =
       ContinuousMap.toLp 2 ((riemannianVolume I M).prod (riemannianVolume I M)) ℝ
@@ -161,13 +173,15 @@ theorem prodMul_toLp_ofSmooth_star (f g : C^∞⟮I, M; ℝ⟯) :
   simp
 
 omit [I.Boundaryless] in
-/-- **Truncations of operators have smooth kernels.** Let a Hilbert basis `b` of `L²(M)` consist
-of the values of smooth functions `uᵢ`, let `s` be a finite set of indices, and let `T` be a
-bounded operator on `L²(M)` sending each `bᵢ`, `i ∈ s`, to the value of a smooth function `wᵢ`,
-as a smoothing operator does. Then `T ∘ b.projection s` is the integral operator of the smooth
-kernel `K(x, y) = ∑_{i ∈ s} wᵢ(x) uᵢ(y)` on `M × M`: for every `f ∈ L²(M)` and almost every `x`,
+/-- *Truncations of operators have smooth kernels.* Let a Hilbert basis {lean}`b` of $`L^2(M)`
+consist of the values of smooth functions $`u_i`, let {lean}`s` be a finite set of indices, and let
+{lean}`T` be a bounded operator on $`L^2(M)` sending each $`b_i`, $`i \in s`, to the value of a
+smooth function $`w_i`, as a smoothing operator does. Then {lean}`T ∘ b.projection s` is the
+integral operator of the smooth kernel $`K(x, y) = \sum_{i \in s} w_i(x) u_i(y)` on $`M \times M`:
+for every $`f \in L^2(M)` and almost every $`x`,
 
-`T (b.projection s f) (x) = ∫ K(x, y) f(y) dV(y)`. -/
+$`T(P_s f)(x) = \int K(x, y) f(y) \, dV(y)`, where $`P_s` is the projection
+{name}`HilbertBasis.projection` of $`b` onto $`s`. -/
 theorem exists_comp_projection_eq_integralOperatorL2 {u : ι → C^∞⟮I, M; ℝ⟯}
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i)
     (T : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] Lp ℝ 2 (riemannianVolume I M)) (s : Finset ι)
@@ -198,17 +212,18 @@ theorem exists_comp_projection_eq_integralOperatorL2 {u : ι → C^∞⟮I, M; �
 
 end SmoothKernel
 
-/-! ### The truncation estimate in `H¹` -/
+/-! ### The truncation estimate in $`H^1` -/
 
 variable [IsManifold I ∞ M] [T2Space M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The spectral truncation estimate in `H¹`.** Let a Hilbert basis `b` of `L²(M)` consist of the
-values of weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`, and let
-`Π_R = b.projection {i | μᵢ + 1 ≤ R²}` be the spectral truncation of `Δ⁺ + 1` at `R²`. For every
-bounded operator `T` on `L²(M)`, every `R ≥ 0` and every `w ∈ H¹(M)`,
+/-- *The spectral truncation estimate in $`H^1`.* Let a Hilbert basis {lean}`b` of $`L^2(M)` consist
+of the values of weak eigenfunctions $`u_i` with eigenvalues $`\mu_i`, and let $`\Pi_R`, the
+projection {name}`HilbertBasis.projection` of $`b` onto $`\{i \mid \mu_i + 1 \le R^2\}`, be the
+spectral truncation of $`\Delta^+ + 1` at $`R^2`. For every bounded operator {lean}`T` on $`L^2(M)`,
+every $`R \ge 0` and every $`w \in H^1(M)`,
 
-`R ‖T w - T (Π_R w)‖ ≤ ‖T‖ ‖w‖_{H¹}`. -/
+$`R \|T w - T (\Pi_R w)\| \le \|T\| \|w\|_{H^1}`. -/
 theorem mul_norm_apply_sub_apply_projection_le (hu : ∀ i, toLp (u i) = b i)
     (hμ : ∀ i, u i ∈ weakEigenspace I M (μ i)) {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] F) {R : ℝ} (hR : 0 ≤ R)
@@ -219,13 +234,14 @@ theorem mul_norm_apply_sub_apply_projection_le (hu : ∀ i, toLp (u i) = b i)
       (by rw [hu]; exact b.orthonormal.ne_zero i)]
   · simpa only [Real.norm_eq_abs, sq_abs] using hasSum_norm_sq hu hμ v
 
-/-- **The spectral truncation estimate in the operator norm of `H¹(M) → F`.** Let a Hilbert basis
-`b` of `L²(M)` consist of the values of weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`, and let
-`Π_R = b.projection {i | μᵢ + 1 ≤ R²}`. For every bounded operator `T` on `L²(M)` and `R > 0`, the
-finite-rank operator `T ∘ Π_R ∘ J` approximates `T ∘ J`, where `J : H¹(M) → L²(M)` is the value
-map:
+/-- *The spectral truncation estimate in the operator norm of $`H^1(M) \to F`.* Let a Hilbert basis
+{lean}`b` of $`L^2(M)` consist of the values of weak eigenfunctions $`u_i` with eigenvalues
+$`\mu_i`, and let $`\Pi_R`, the projection {name}`HilbertBasis.projection` of $`b` onto
+$`\{i \mid \mu_i + 1 \le R^2\}`,. For every bounded operator {lean}`T` on $`L^2(M)` and $`R > 0`,
+the finite-rank operator $`T \circ \Pi_R \circ J` approximates $`T \circ J`, where
+$`J : H^1(M) \to L^2(M)` is the value map:
 
-`‖T ∘ J - T ∘ Π_R ∘ J‖ ≤ ‖T‖ / R`. -/
+$`\|T \circ J - T \circ \Pi_R \circ J\| \le \|T\| / R`. -/
 theorem norm_comp_toLp_sub_comp_projection_comp_toLp_le (hu : ∀ i, toLp (u i) = b i)
     (hμ : ∀ i, u i ∈ weakEigenspace I M (μ i)) {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] F) {R : ℝ} (hR : 0 < R) :
@@ -236,10 +252,12 @@ theorem norm_comp_toLp_sub_comp_projection_comp_toLp_le (hu : ∀ i, toLp (u i) 
       (by rw [hu]; exact b.orthonormal.ne_zero i)]
   · simpa only [Real.norm_eq_abs, sq_abs] using hasSum_norm_sq hu hμ v
 
-/-- **Norm convergence of the spectral truncations.** Let a Hilbert basis `b` of `L²(M)` consist of
-the values of weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`. For every bounded operator `T` on
-`L²(M)`, the finite-rank operators `T ∘ b.projection {i | μᵢ + 1 ≤ R²} ∘ J` converge to `T ∘ J` in
-the operator norm of `H¹(M) → F` as `R → ∞`, where `J : H¹(M) → L²(M)` is the value map. -/
+/-- *Norm convergence of the spectral truncations.* Let a Hilbert basis {lean}`b` of $`L^2(M)`
+consist of the values of weak eigenfunctions $`u_i` with eigenvalues $`\mu_i`. For every bounded
+operator {lean}`T` on $`L^2(M)`, the finite-rank operators $`T \circ \Pi_R \circ J`, with $`\Pi_R`
+the projection {name}`HilbertBasis.projection` of $`b` onto $`\{i \mid \mu_i + 1 \le R^2\}`,
+converge to $`T \circ J` in the operator norm of $`H^1(M) \to F` as $`R \to \infty`, where
+$`J : H^1(M) \to L^2(M)` is the value map. -/
 theorem tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp (hu : ∀ i, toLp (u i) = b i)
     (hμ : ∀ i, u i ∈ weakEigenspace I M (μ i)) {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] (T : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] F) :
@@ -252,17 +270,18 @@ theorem tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp (hu : ∀ i, toLp (
   · simpa only [Real.norm_eq_abs, sq_abs] using hasSum_norm_sq hu hμ v
 
 variable [SecondCountableTopology M] in
-/-- **Approximation by operators with smooth kernels in `H¹`.** Let a Hilbert basis `b` of `L²(M)`
-consist of the values of smooth weak eigenfunctions `uᵢ` with eigenvalues `μᵢ`, and let `T` be a
-bounded operator on `L²(M)` sending each `bᵢ` with `μᵢ + 1 ≤ R²` to the value of a smooth function
-`wᵢ`, as a smoothing operator does. Then for `R > 0` there is an integral operator `T_K` with a
-smooth kernel `K` on `M × M` such that, with `J : H¹(M) → L²(M)` the value map,
+/-- *Approximation by operators with smooth kernels in $`H^1`.* Let a Hilbert basis {lean}`b` of
+$`L^2(M)` consist of the values of smooth weak eigenfunctions $`u_i` with eigenvalues $`\mu_i`, and
+let {lean}`T` be a bounded operator on $`L^2(M)` sending each $`b_i` with $`\mu_i + 1 \le R^2` to
+the value of a smooth function $`w_i`, as a smoothing operator does. Then for $`R > 0` there is an
+integral operator $`T_K` with a smooth kernel $`K` on $`M \times M` such that, with
+$`J : H^1(M) \to L^2(M)` the value map,
 
-`‖T ∘ J - T_K ∘ J‖ ≤ ‖T‖ / R`.
+$`\|T \circ J - T_K \circ J\| \le \|T\| / R`.
 
-The statement records only that such a `K` exists. For the explicit smooth kernel of a
-truncation `T ∘ b.projection s` over a finite set `s`, see
-`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`. -/
+The statement records only that such a $`K` exists. For the explicit smooth kernel of a truncation
+$`T` composed with the projection {name}`HilbertBasis.projection` of $`b` onto $`s` over a finite
+set $`s`, see {name}`TauCeti.Manifold.SobolevH1.exists_comp_projection_eq_integralOperatorL2`. -/
 theorem exists_norm_comp_toLp_sub_integralOperatorL2_comp_toLp_le {u : ι → C^∞⟮I, M; ℝ⟯}
     (hu : ∀ i, toLp (ofSmooth (u i)) = b i) (hμ : ∀ i, ofSmooth (u i) ∈ weakEigenspace I M (μ i))
     (T : Lp ℝ 2 (riemannianVolume I M) →L[ℝ] Lp ℝ 2 (riemannianVolume I M)) {R : ℝ} (hR : 0 < R)

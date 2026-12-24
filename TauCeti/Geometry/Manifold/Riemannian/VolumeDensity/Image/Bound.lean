@@ -12,6 +12,9 @@ import TauCeti.Geometry.Manifold.Measure.Differentiable
 import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Null
 import TauCeti.MeasureTheory.Function.LusinN.MeasurableImage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian volume of an image under a differential bound
@@ -21,17 +24,18 @@ image volume by change of variables.
 
 ## Main results
 
-* `MDifferentiableOn.hasLusinN` and `TauCeti.nullMeasurableSet_image_of_mdifferentiableOn`:
-  a map differentiable within a set preserves null sets and null-measurable sets there
-  when the target dimension is at least the source dimension.
-* `Module.Basis.setLIntegral_riemannianVolume_image_of_injOn₀`: change of variables on a
+* {forward}`MDifferentiableOn.hasLusinN` and
+  {forward}`TauCeti.nullMeasurableSet_image_of_mdifferentiableOn`: a map differentiable within a set
+  preserves null sets and null-measurable sets there when the target dimension is at least the
+  source dimension.
+* {forward}`Module.Basis.setLIntegral_riemannianVolume_image_of_injOn₀`: change of variables on a
   null-measurable injective carrier for arbitrary bases and nonnegative weights.
-* `TauCeti.riemannianVolume_image_eq_setLIntegral_riemannianJacobian_of_injOn`: the image volume
-  of a null-measurable injective carrier equals its Jacobian integral.
-* `TauCeti.le_riemannianVolume_image_of_le_norm_mfderiv`: a lower differential bound gives a
-  lower image-volume bound.
-* `TauCeti.riemannianVolume_image_le_of_norm_mfderiv_le`: an upper differential bound gives an
-  upper image-volume bound.
+* {forward}`TauCeti.riemannianVolume_image_eq_setLIntegral_riemannianJacobian_of_injOn`: the image
+  volume of a null-measurable injective carrier equals its Jacobian integral.
+* {forward}`TauCeti.le_riemannianVolume_image_of_le_norm_mfderiv`: a lower differential bound gives
+  a lower image-volume bound.
+* {forward}`TauCeti.riemannianVolume_image_le_of_norm_mfderiv_le`: an upper differential bound gives
+  an upper image-volume bound.
 
 ## References
 
@@ -60,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F]
 
-/-- A map differentiable within `s` has property (N) from Haar measure to Riemannian
+/-- A map differentiable within {lean}`s` has property (N) from Haar measure to Riemannian
 volume when the target dimension is at least the source dimension. -/
 theorem _root_.MDifferentiableOn.hasLusinN {σ : F → M} {s : Set F}
     (hσ : MDifferentiableOn 𝓘(ℝ, F) I σ s) (hdim : Module.finrank ℝ F ≤ Module.finrank ℝ E)
@@ -116,9 +120,10 @@ theorem riemannianVolume_image_eq_setLIntegral_riemannianJacobian_of_injOn
     (stdOrthonormalBasis ℝ V).toBasis.setLIntegral_riemannianVolume_image_of_injOn₀
       hdim (by simpa only [OrthonormalBasis.addHaar_eq_volume] using hs) hinj hσ (fun _ ↦ 1)
 
-/-- An injective map differentiable at every point of a null-measurable carrier `s`, between
-spaces of equal dimension, has image volume at least `c ^ n * volume s` if its differential
-stretches every vector by at least the nonnegative factor `c`, where `n` is the dimension. -/
+/-- An injective map differentiable at every point of a null-measurable carrier {lean}`s`, between
+spaces of equal dimension, has image volume at least $`c^n \cdot \operatorname{volume}(s)` if its
+differential stretches every vector by at least the nonnegative factor {lean}`c`, where $`n` is the
+dimension. -/
 theorem le_riemannianVolume_image_of_le_norm_mfderiv
     (hdim : Module.finrank ℝ V = Module.finrank ℝ E) {σ : V → M} {s : Set V}
     (hs : NullMeasurableSet s volume) (hinj : InjOn σ s)
@@ -133,9 +138,10 @@ theorem le_riemannianVolume_image_of_le_norm_mfderiv
   exact ENNReal.ofReal_le_ofReal
     (LinearMap.pow_finrank_le_normDet_of_mul_norm_le _ c.val_nonneg (hc y hy))
 
-/-- An injective map differentiable at every point of a null-measurable carrier `s`, between
-spaces of equal dimension, has image volume at most `C ^ n * volume s` if its differential
-stretches every vector by at most the real factor `C`, where `n` is the dimension. -/
+/-- An injective map differentiable at every point of a null-measurable carrier {lean}`s`, between
+spaces of equal dimension, has image volume at most $`C^n \cdot \operatorname{volume}(s)` if its
+differential stretches every vector by at most the real factor {lean}`C`, where $`n` is the
+dimension. -/
 theorem riemannianVolume_image_le_of_norm_mfderiv_le
     (hdim : Module.finrank ℝ V = Module.finrank ℝ E) {σ : V → M} {s : Set V}
     (hs : NullMeasurableSet s volume) (hinj : InjOn σ s)

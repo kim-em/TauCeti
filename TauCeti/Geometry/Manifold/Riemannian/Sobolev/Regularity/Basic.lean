@@ -15,71 +15,77 @@ import TauCeti.Geometry.Manifold.Riemannian.Poisson
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior elliptic regularity on the Sobolev space `H¹(M)`
+# Interior elliptic regularity on the Sobolev space $`H^1(M)`
 
-Let `M` be a closed manifold equipped with a Riemannian metric, its Riemannian volume `dV`, and the
-Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). Using the local coordinate divergence-form
-representation of `TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart`, this file
-transfers Euclidean interior regularity to `H¹(M)` for linear elliptic equations:
+Let $`M` be a closed manifold equipped with a Riemannian metric, its Riemannian volume $`dV`, and
+the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). Using the local coordinate
+divergence-form representation of
+{module}`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Chart`, this file transfers
+Euclidean interior regularity to $`H^1(M)` for linear elliptic equations:
 
-* **De Giorgi continuity**
-  (`TauCeti.Manifold.SobolevH1.exists_continuous_ae_eq_of_dirichletForm_eq`):
-  for a continuous Riemannian metric and a forcing `f ∈ Lʳ(M)` with `r ≥ 2` and `r > dim M / 2`,
-  every weak solution `w ∈ H¹(M)` of `Δ⁺w = f` agrees almost everywhere with a continuous function
-  on `M`.
-* **Weak-to-classical equation for smooth representatives**
-  (`TauCeti.Manifold.SobolevH1.eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq`):
-  for a `C¹` metric and continuous forcing `f`, a weak solution agreeing almost everywhere with a
-  smooth function `u` equals `ofSmooth u` and satisfies `Δ⁺u = f` pointwise everywhere.
-* **Linear `C^∞` regularity in every dimension**
-  (`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq`):
-  if the metric, a potential `V` and a forcing `f` are smooth, every weak solution `w ∈ H¹(M)` of
-  `Δ⁺w + V w = f` is a smooth function solving the equation classically. In coordinates the
-  potential becomes the mass term of a divergence-form operator with smooth coefficients, to which
-  Euclidean interior smoothness
-  (`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`) applies. In particular
-  weak eigenfunctions of `Δ⁺` are smooth
-  (`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul`). With
-  the weak Poisson theory of `TauCeti.Geometry.Manifold.Riemannian.Poisson` this solves `Δ⁺u = f`
-  with `u` smooth for every smooth `f` of integral zero on a connected closed manifold
-  (`TauCeti.Manifold.SobolevH1.exists_neg_laplaceBeltrami_eq`). For a smooth `1`-form `a` on a
-  closed four-manifold, this is the scalar equation `Δ⁺ξ = d*a / 2` of the global Coulomb gauge
-  `d*(a - 2 dξ) = 0`.
+* *De Giorgi continuity*
+  ({forward}`TauCeti.Manifold.SobolevH1.exists_continuous_ae_eq_of_dirichletForm_eq`): for a
+  continuous Riemannian metric and a forcing $`f \in L^r(M)` with $`r \ge 2` and $`r > \dim M / 2`,
+  every weak solution $`w \in H^1(M)` of $`\Delta^+w = f` agrees almost everywhere with a continuous
+  function on $`M`.
+* *Weak-to-classical equation for smooth representatives*
+  ({forward}`TauCeti.Manifold.SobolevH1.eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq`):
+  for a $`C^1` metric and continuous forcing $`f`, a weak solution agreeing almost everywhere with a
+  smooth function $`u` equals $`\operatorname{ofSmooth}(u)` and satisfies $`\Delta^+u = f` pointwise
+  everywhere.
+* *Linear $`C^{\infty}` regularity in every dimension*
+  ({forward (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq`):
+  if the metric, a potential $`V` and a forcing $`f` are smooth, every weak solution $`w \in H^1(M)`
+  of $`\Delta^+w + V w = f` is a smooth function solving the equation classically. In coordinates
+  the potential becomes the mass term of a divergence-form operator with smooth coefficients, to
+  which Euclidean interior smoothness
+  ({name}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiffOn_ae_eq_of_contDiffOn`) applies. In
+  particular weak eigenfunctions of $`\Delta^+` are smooth
+  ({forward (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul`).
+  With the weak Poisson theory of {module}`TauCeti.Geometry.Manifold.Riemannian.Poisson` this solves
+  $`\Delta^+u = f` with $`u` smooth for every smooth $`f` of integral zero on a connected closed
+  manifold ({forward}`TauCeti.Manifold.SobolevH1.exists_neg_laplaceBeltrami_eq`). For a smooth
+  $`1`-form $`a` on a closed four-manifold, this is the scalar equation $`\Delta^+\xi = d^*a / 2` of
+  the global Coulomb gauge $`d^*(a - 2\, d\xi) = 0`.
 
 Local continuous or smooth representatives constructed in charts are glued to a global one by
-`TauCeti.exists_contMDiff_ae_eq_of_locally`, since the Riemannian volume charges every nonempty
-open set (`TauCeti.isOpenPosMeasure_riemannianVolume`). A smooth representative solves the equation
-classically: by Green's identity, `Δ⁺u - f` is continuous and orthogonal to every smooth function,
-hence zero (`ae_eq_zero_of_integral_contMDiff_smul_eq_zero`).
+{name}`TauCeti.exists_contMDiff_ae_eq_of_locally`, since the Riemannian volume charges every
+nonempty open set ({name}`TauCeti.isOpenPosMeasure_riemannianVolume`). A smooth representative
+solves the equation classically: by Green's identity, $`\Delta^+u - f` is continuous and orthogonal
+to every smooth function, hence zero ({name}`ae_eq_zero_of_integral_contMDiff_smul_eq_zero`).
 
-Interior `H²` regularity and its a priori estimate live in
-`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.H2`, and the semilinear `C^∞` bootstrap in
-dimension at most three lives in
-`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Semilinear`.
+Interior $`H^2` regularity and its a priori estimate live in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.H2`, and the semilinear
+$`C^{\infty}` bootstrap in dimension at most three lives in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Sobolev.Regularity.Semilinear`.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.exists_continuous_ae_eq_of_dirichletForm_eq`: De Giorgi continuity of
-  weak solutions of `Δ⁺w = f` for `f ∈ Lʳ(M)`, `r ≥ 2`, `r > dim M / 2`.
-* `TauCeti.Manifold.SobolevH1.eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq`: a weak
-  solution agreeing almost everywhere with a smooth function `u` is `ofSmooth u`, and `u` solves
-  `Δ⁺u = f` everywhere.
-* `SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq`:
-  a weak solution of `Δ⁺w + V w = f` with smooth `V` and `f` is a smooth classical solution, in
-  every dimension.
-* `SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul`:
-  a weak solution of `Δ⁺w = μ w` is a smooth classical eigenfunction.
-* `TauCeti.Manifold.SobolevH1.exists_neg_laplaceBeltrami_eq`: on a connected closed manifold, every
-  smooth `f` of integral zero is `Δ⁺u` for a smooth `u` of integral zero.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_continuous_ae_eq_of_dirichletForm_eq`: De Giorgi
+  continuity of weak solutions of $`\Delta^+w = f` for $`f \in L^r(M)`, $`r \ge 2`,
+  $`r > \dim M / 2`.
+* {forward}`TauCeti.Manifold.SobolevH1.eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq`:
+  a weak solution agreeing almost everywhere with a smooth function $`u` is
+  $`\operatorname{ofSmooth}(u)`, and $`u` solves $`\Delta^+u = f` everywhere.
+* {forward (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq`:
+  a weak solution of $`\Delta^+w + V w = f` with smooth $`V` and $`f` is a smooth classical
+  solution, in every dimension.
+* {forward (full := TauCeti.Manifold.SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul)}`SobolevH1.exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul`:
+  a weak solution of $`\Delta^+w = \mu w` is a smooth classical eigenfunction.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_neg_laplaceBeltrami_eq`: on a connected closed
+  manifold, every smooth $`f` of integral zero is $`\Delta^+u` for a smooth $`u` of integral zero.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §3.7.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., American Mathematical Society (2010),
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §3.7.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., American Mathematical Society (2010),
   §6.3.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Chapter 8.
 
 ## Attribution
@@ -111,9 +117,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **De Giorgi continuity in a chart.** For `r ≥ 2` with `r > dim M / 2` and `f ∈ Lʳ(M)`, a weak
-solution `w ∈ H¹(M)` of `Δ⁺w = f` agrees almost everywhere on the chart neighbourhood of `d` with a
-function continuous there. -/
+/-- *De Giorgi continuity in a chart.* For $`r \ge 2` with $`r > \dim M / 2` and $`f \in L^r(M)`, a
+weak solution $`w \in H^1(M)` of $`\Delta^+w = f` agrees almost everywhere on the chart
+neighbourhood of {lean}`d` with a function continuous there. -/
 private theorem IsChartPDEData.exists_continuousOn_ae_eq [Nonempty (Fin (finrank ℝ E))] {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -148,10 +154,11 @@ private theorem IsChartPDEData.exists_continuousOn_ae_eq [Nonempty (Fin (finrank
       rw [euclideanEquivL_extChartAt_chartInvMap (d.mapsTo_target hy)]
     rw [h1, h2, hψg]
 
-/-- **De Giorgi continuity on `H¹(M)`.** Let `M` be a closed smooth manifold with a continuous
-Riemannian metric, let `r ≥ 2` with `r > dim M / 2`, and let `f ∈ Lʳ(M)`. Every `w ∈ H¹(M)`
-solving `D(w, φ) = ∫ f φ dV` against all smooth functions `φ` agrees `riemannianVolume`-almost
-everywhere with a continuous function on `M`. -/
+/-- *De Giorgi continuity on $`H^1(M)`.* Let {lean}`M` be a closed smooth manifold with a continuous
+Riemannian metric, let $`r \ge 2` with $`r > \dim M / 2`, and let $`f \in L^r(M)`. Every
+$`w \in H^1(M)` solving $`D(w, \varphi) = \int f \varphi \, dV` against all smooth functions
+$`\varphi` agrees {name}`riemannianVolume`-almost everywhere with a continuous function on
+{lean}`M`. -/
 theorem exists_continuous_ae_eq_of_dirichletForm_eq {r : ℝ≥0} (hr : 2 ≤ r)
     (hrn : (finrank ℝ E : ℝ) < 2 * r) {f : M → ℝ} (hf : MemLp f r (riemannianVolume I M))
     {w : SobolevH1 I M}
@@ -190,9 +197,9 @@ variable [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfOne
 
-/-- If `w ∈ H¹(M)` agrees almost everywhere with a smooth function `u` and solves `D(w, φ) = ∫ f φ`
-for a continuous function `f`, then `w = ofSmooth u` and `-laplaceBeltrami I u x = f x` holds
-pointwise everywhere on `M`. -/
+/-- If $`w \in H^1(M)` agrees almost everywhere with a smooth function {lean}`u` and solves
+$`D(w, \varphi) = \int f \varphi` for a continuous function {lean}`f`, then {lean}`w = ofSmooth u`
+and $`-\operatorname{laplaceBeltrami}(I, u, x) = f(x)` holds pointwise everywhere on {lean}`M`. -/
 theorem eq_ofSmooth_and_neg_laplaceBeltrami_eq_of_dirichletForm_eq
     {w : SobolevH1 I M} {u : C^∞⟮I, M; ℝ⟯} {f : M → ℝ} (hf : Continuous f)
     (hwu : toLp w =ᵐ[riemannianVolume I M] u)
@@ -233,9 +240,10 @@ variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 attribute [local instance] IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundleTangentOfInfty
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Smoothness in a chart for `Δ⁺ + V`.** If `w ∈ H¹(M)` weakly solves `Δ⁺w + V w = f` with
-smooth `V` and `f`, then its reading in the coordinates of the chart data `d` agrees almost
-everywhere with a function smooth on the coordinate domain. -/
+/-- *Smoothness in a chart for $`\Delta^+ + V`.* If $`w \in H^1(M)` weakly solves
+$`\Delta^+w + V w = f` with smooth {lean}`V` and {lean}`f`, then its reading in the coordinates of
+the chart data {lean}`d` agrees almost everywhere with a function smooth on the coordinate domain.
+-/
 private theorem IsChartPDEData.exists_contDiffOn_ae_eq_of_dirichletForm_add_eq {p : M}
     {Ω : Opens (EuclideanSpace ℝ (Fin (finrank ℝ E)))}
     {T : SobolevH1 I M →L[ℝ] W1p volume Ω 2} (d : IsChartPDEData (I := I) p Ω T)
@@ -267,10 +275,13 @@ private theorem IsChartPDEData.exists_contDiffOn_ae_eq_of_dirichletForm_add_eq {
       (hf.continuous.memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) hw)
   exact ⟨g, hg, (d.value_ae_eq w).symm.trans hug⟩
 
-/-- **Weak solutions of `Δ⁺w + V w = f` are smooth.** Let `M` be a closed smooth Riemannian
-manifold, of any dimension, and let the potential `V` and the forcing `f` be smooth on `M`. If
-`w ∈ H¹(M)` solves `D(w, φ) + ∫ V w φ dV = ∫ f φ dV` against every smooth function `φ`, then `w`
-is a smooth function `u`, and `-laplaceBeltrami I u x + V x * u x = f x` holds everywhere on `M`. -/
+/-- *Weak solutions of $`\Delta^+w + V w = f` are smooth.* Let {lean}`M` be a closed smooth
+Riemannian manifold, of any dimension, and let the potential {lean}`V` and the forcing {lean}`f` be
+smooth on {lean}`M`. If $`w \in H^1(M)` solves
+$`D(w, \varphi) + \int V w \varphi \, dV = \int f \varphi \, dV` against every smooth function
+$`\varphi`, then {lean}`w` is a smooth function $`u`, and
+$`-\operatorname{laplaceBeltrami}(I, u, x) + V(x) \cdot u(x) = f(x)` holds everywhere on {lean}`M`.
+-/
 theorem exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_add_eq
     {V f : M → ℝ} (hV : ContMDiff I 𝓘(ℝ) ∞ V) (hf : ContMDiff I 𝓘(ℝ) ∞ f) {w : SobolevH1 I M}
     (hw : ∀ φ : C^∞⟮I, M; ℝ⟯, dirichletForm w (ofSmooth φ) +
@@ -310,10 +321,11 @@ theorem exists_eq_ofSmooth_and_neg_laplaceBeltrami_add_mul_eq_of_dirichletForm_a
   simp only [Pi.sub_apply, Pi.mul_apply] at h
   linarith
 
-/-- **Eigenfunctions of `Δ⁺` are smooth.** Let `M` be a closed smooth Riemannian manifold, of any
-dimension. If `w ∈ H¹(M)` solves `D(w, φ) = μ ∫ w φ dV` against every smooth function `φ`, for
-instance if `D(w, v) = μ ⟪w, v⟫_{L²}` for every `v ∈ H¹(M)`, then `w` is a smooth function `u`
-with `-laplaceBeltrami I u = μ u` everywhere on `M`. -/
+/-- *Eigenfunctions of $`\Delta^+` are smooth.* Let {lean}`M` be a closed smooth Riemannian
+manifold, of any dimension. If $`w \in H^1(M)` solves $`D(w, \varphi) = \mu \int w \varphi \, dV`
+against every smooth function $`\varphi`, for instance if
+$`D(w, v) = \mu \langle w, v \rangle_{L^2}` for every $`v \in H^1(M)`, then {lean}`w` is a smooth
+function $`u` with $`-\operatorname{laplaceBeltrami}(I, u) = \mu(u)` everywhere on {lean}`M`. -/
 theorem exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mul
     {μ : ℝ} {w : SobolevH1 I M}
     (hw : ∀ φ : C^∞⟮I, M; ℝ⟯,
@@ -330,9 +342,9 @@ theorem exists_eq_ofSmooth_and_neg_laplaceBeltrami_eq_mul_of_dirichletForm_eq_mu
   simp only [Pi.zero_apply] at h
   linarith
 
-/-- **The smooth Poisson equation on a closed manifold.** On a closed connected manifold of any
-dimension with a smooth Riemannian metric, every smooth function `f` of integral zero is `Δ⁺u` for
-a smooth function `u` of integral zero. -/
+/-- *The smooth Poisson equation on a closed manifold.* On a closed connected manifold of any
+dimension with a smooth Riemannian metric, every smooth function {lean}`f` of integral zero is
+$`\Delta^+u` for a smooth function $`u` of integral zero. -/
 theorem exists_neg_laplaceBeltrami_eq [PreconnectedSpace M] {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∫ x, f x ∂riemannianVolume I M = 0) :
     ∃ u : C^∞⟮I, M; ℝ⟯, ∫ x, u x ∂riemannianVolume I M = 0 ∧

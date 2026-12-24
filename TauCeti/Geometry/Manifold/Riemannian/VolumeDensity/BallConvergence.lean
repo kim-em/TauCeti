@@ -10,17 +10,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 import TauCeti.MeasureTheory.Measure.BallRadius
 import TauCeti.Topology.Instances.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Volume convergence of intrinsic Riemannian balls
 
-A two-sided comparison of quadratic forms gives radius distortion by `c` and
-volume distortion by `c ^ dim M`. These bounds give convergence of the volumes
+A two-sided comparison of quadratic forms gives radius distortion by $`c` and
+volume distortion by $`c^{\dim M}`. These bounds give convergence of the volumes
 of intrinsic balls at a radius whose reference distance level set is null,
 provided some larger reference ball has finite volume.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -37,9 +39,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RegularSpace M] [LindelofSpace M] [MeasurableSpace M] [BorelSpace M] {n : ℕ∞ω}
 
-/-- If the metrics `g'` and `g` are each bounded by `c ^ 2` times the other, the volume of the
-`g'`-ball of radius `r` is at most `c ^ dim M` times the volume of the `g`-ball of radius
-`c * r`. -/
+/-- If the metrics {lean}`g'` and {lean}`g` are each bounded by $`c^2` times the other, the volume
+of the {lean}`g'`-ball of radius {lean}`r` is at most $`c^{\dim M}` times the volume of the
+{lean}`g`-ball of radius $`c \cdot r`. -/
 theorem riemannianVolume_eball_le_of_inner_le
     (g g' : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {c : ℝ≥0} (hc : c ≠ 0)
@@ -73,8 +75,9 @@ theorem riemannianVolume_eball_le_of_inner_le
       c.coe_nonneg (fun y _ ↦ hf y)
 
 /-- Uniform two-sided quadratic-form convergence to the reference metric gives convergence of
-intrinsic ball volumes at radius `r` if the distance level `edist y x = ENNReal.ofReal r` in the
-reference metric is null and some larger reference ball has finite volume. -/
+intrinsic ball volumes at radius {lean}`r` if the distance level $`\operatorname{edist}(y, x) = `
+{name}`ENNReal.ofReal` $`(r)` in the reference metric is null and some larger reference ball has
+finite volume. -/
 theorem tendsto_riemannianVolume_eball_of_eventually_inner_le
     {A : Type*} {l : Filter A}
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))

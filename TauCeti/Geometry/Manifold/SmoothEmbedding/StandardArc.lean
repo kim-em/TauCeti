@@ -14,55 +14,63 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Deriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Manifold.SmoothIsotopy.Arc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving an arc of a concordance onto a straight line
 
-Let `F : M × ℝ → Sⁿ × ℝ` be a smooth concordance (`TauCeti.SmoothEmbedding.Concordance`) from `f`
-to `g`, two smooth embeddings into the unit sphere `Sⁿ` of an `(n + 1)`-dimensional real inner
-product space, and let `z₀` be a point of `M` with `f z₀ = g z₀`. Along the line `{z₀} × ℝ` the
-concordance traces an arc `t ↦ F (z₀, t)` which is the straight line `t ↦ (f z₀, t)` near both ends.
-In dimension `n ≥ 3` the arc can be straightened in the middle as well: some concordance `G` from
-`f` to `g` has `G (z₀, t) = (f z₀, t)` for every `t`
-(`TauCeti.SmoothEmbedding.Concordance.exists_apply_eq_line`). It is `Ψ ∘ F` for a diffeomorphism
-`Ψ` of `Sⁿ × ℝ` which is the identity outside a compact subset of the open slab `Sⁿ × (0, 1)`.
+Let $`F : M \times \mathbb{R} \to S^n \times \mathbb{R}` be a smooth concordance
+({name}`TauCeti.SmoothEmbedding.Concordance`) from $`f` to $`g`, two smooth embeddings into the unit
+sphere $`S^n` of an $`(n + 1)`-dimensional real inner product space, and let $`z_0` be a point of
+$`M` with $`f z_0 = g z_0`. Along the line $`\{z_0\} \times \mathbb{R}` the concordance traces an
+arc $`t \mapsto F (z_0, t)` which is the straight line $`t \mapsto (f z_0, t)` near both ends. In
+dimension $`n \ge 3` the arc can be straightened in the middle as well: some concordance $`G` from
+$`f` to $`g` has $`G (z_0, t) = (f z_0, t)` for every $`t`
+({forward}`TauCeti.SmoothEmbedding.Concordance.exists_apply_eq_line`). It is $`\Psi \circ F` for a
+diffeomorphism $`\Psi` of $`S^n \times \mathbb{R}` which is the identity outside a compact subset of
+the open slab $`S^n \times (0, 1)`.
 
 The arc is read in one chart, where arcs are unknotted.
 
-* **The chart.** A differentiable path in a sphere of dimension at least two omits a point `p`
-  (`TauCeti.exists_notMem_range_real_sphere`); `p ≠ f z₀`, since the arc passes over `f z₀`. The
-  map `χ : (y, s) ↦ (σ⁻¹_p y, Real.sigmoid s)`, from `ℝⁿ × ℝ` to `Sⁿ × ℝ`, where `σ⁻¹_p` is inverse
-  stereographic projection from `p`, is an open embedding and a smooth local diffeomorphism onto
-  `(Sⁿ \ {p}) × (0, 1)`, which contains the arc over the open interval `(0, 1)`.
-* **The arc in the chart.** Run at the time `Real.sigmoid s`, the arc is `χ ∘ β` for a smooth
-  injective immersion `β : ℝ → ℝⁿ × ℝ` which is the affine line `s ↦ (σ_p (f z₀), s)` for large
-  `|s|`.
-* **Unknotting.** In `ℝⁿ × ℝ`, of dimension at least four, a compactly supported diffeomorphism `Φ`
-  carries `β` onto the line (`TauCeti.exists_diffeomorph_apply_eq_line_of_four_le_finrank`), and
-  `Φ` extends along `χ` by the identity to the diffeomorphism `Ψ` of `Sⁿ × ℝ`
-  (`IsLocalDiffeomorph.exists_diffeomorph_extend_of_isCompact`). It fixes everything outside the
-  image under `χ` of a compact set off which `Φ` is the identity; that image is a compact subset of
-  the open slab, so `Ψ ∘ F` is again a collared track from `f` to `g`
-  (`TauCeti.IsCollaredTrack.comp_of_isCompact`).
+* *The chart.* A differentiable path in a sphere of dimension at least two omits a point $`p`
+  ({name}`TauCeti.exists_notMem_range_real_sphere`); $`p \ne f z_0`, since the arc passes over
+  $`f z_0`. The map $`\chi : (y, s) \mapsto (\sigma^{-1}_p(y), \operatorname{sigmoid}(s))`, from
+  $`\mathbb{R}^n \times \mathbb{R}` to $`S^n \times \mathbb{R}`, where $`\sigma^{-1}_p` is inverse
+  stereographic projection from $`p`, is an open embedding and a smooth local diffeomorphism onto
+  $`(S^n \setminus \{p\}) \times (0, 1)`, which contains the arc over the open interval $`(0, 1)`.
+* *The arc in the chart.* Run at the time {forward_lean}`Real.sigmoid s`, the arc is
+  $`\chi \circ \beta` for a smooth injective immersion
+  $`\beta : \mathbb{R} \to \mathbb{R}^n \times \mathbb{R}` which is the affine line
+  $`s \mapsto (\sigma_p(f(z_0)), s)` for large $`|s|`.
+* *Unknotting.* In $`\mathbb{R}^n \times \mathbb{R}`, of dimension at least four, a compactly
+  supported diffeomorphism $`\Phi` carries $`\beta` onto the line
+  ({name}`TauCeti.exists_diffeomorph_apply_eq_line_of_four_le_finrank`), and $`\Phi` extends along
+  $`\chi` by the identity to the diffeomorphism $`\Psi` of $`S^n \times \mathbb{R}`
+  ({name}`IsLocalDiffeomorph.exists_diffeomorph_extend_of_isCompact`). It fixes everything outside
+  the image under $`\chi` of a compact set off which $`\Phi` is the identity; that image is a
+  compact subset of the open slab, so $`\Psi \circ F` is again a collared track from $`f` to $`g`
+  ({name}`TauCeti.IsCollaredTrack.comp_of_isCompact`).
 
-For knots `f, g : S¹ → S³` in connected-sum position, joined by a concordance, this puts the arc of
-the concordance over the base point `-i` of the circle onto the line of the standard strip
-`(z, t) ↦ (ι z, t)`, a first step toward a concordance which agrees with the strip near that
-line.
+For knots $`f, g : S^1 \to S^3` in connected-sum position, joined by a concordance, this puts the
+arc of the concordance over the base point $`-i` of the circle onto the line of the standard strip
+$`(z, t) \mapsto (\iota z, t)`, a first step toward a concordance which agrees with the strip near
+that line.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.Concordance.exists_diffeomorph_apply_eq_line`: a diffeomorphism of
-  `Sⁿ × ℝ`, the identity outside a compact subset of the open slab, carrying the arc of a
-  concordance onto the straight line.
-* `TauCeti.SmoothEmbedding.Concordance.exists_apply_eq_line`: a concordance from `f` to `g` whose
-  arc over `z₀` is the straight line.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.exists_diffeomorph_apply_eq_line`: a diffeomorphism
+  of $`S^n \times \mathbb{R}`, the identity outside a compact subset of the open slab, carrying the
+  arc of a concordance onto the straight line.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.exists_apply_eq_line`: a concordance from $`f` to
+  $`g` whose arc over $`z_0` is the straight line.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer (1976),
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer (1976),
   Chapter 8, §1 (isotopy extension).
-* J. F. P. Hudson, *Concordance, isotopy, and diffeotopy*, Ann. of Math. 91 (1970), 425–448.
+* J. F. P. Hudson, _Concordance, isotopy, and diffeotopy_, Ann. of Math. 91 (1970), 425–448.
 -/
 
 public section
@@ -82,8 +90,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {f g : SmoothEmbedding I (𝓡 n) ∞ M (sphere (0 : E) 1)}
 
-/-- The chart `(y, s) ↦ (σ⁻¹_p y, Real.sigmoid s)` of the product `Sⁿ × ℝ`, inverse stereographic
-projection from `p` times the logistic sigmoid. -/
+/-- The chart $`(y, s) \mapsto (\sigma^{-1}_p(y), \operatorname{sigmoid}(s))` of the product
+$`S^n \times \mathbb{R}`, inverse stereographic projection from {lean}`p` times the logistic
+sigmoid. -/
 private def slabChart (p : sphere (0 : E) 1) :
     EuclideanSpace ℝ (Fin n) × ℝ → sphere (0 : E) 1 × ℝ :=
   Prod.map (stereographic' n p).symm Real.sigmoid
@@ -105,7 +114,8 @@ private theorem isLocalDiffeomorph_slabChart (p : sphere (0 : E) 1) :
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact hst.prodMap (isLocalDiffeomorph_sigmoid (by simp))
 
-/-- The points of `Sⁿ × ℝ` in the image of the chart are those off `{p} × ℝ` in the open slab. -/
+/-- The points of $`S^n \times \mathbb{R}` in the image of the chart are those off
+$`\{p\} \times \mathbb{R}` in the open slab. -/
 private theorem mem_range_slabChart {p : sphere (0 : E) 1} {q : sphere (0 : E) 1 × ℝ}
     (hq₁ : q.1 ≠ p) (hq₂ : q.2 ∈ Ioo (0 : ℝ) 1) : q ∈ range (slabChart (n := n) p) :=
   ⟨((stereographic' n p) q.1, Real.log (q.2 / (1 - q.2))), Prod.ext
@@ -117,7 +127,8 @@ private theorem snd_mem_Ioo_of_mem_range_slabChart {p : sphere (0 : E) 1}
   obtain ⟨y, rfl⟩ := hq
   exact ⟨Real.sigmoid_pos _, Real.sigmoid_lt_one _⟩
 
-/-- The chart carries the horizontal line through `(σ_p x, 0)` to the vertical line over `x`. -/
+/-- The chart carries the horizontal line through $`(\sigma_p x, 0)` to the vertical line over
+{lean}`x`. -/
 private theorem slabChart_line {p x : sphere (0 : E) 1} (hx : x ≠ p) (s : ℝ) :
     slabChart (n := n) p
         (((stereographic' n p) x, (0 : ℝ)) + s • ((0 : EuclideanSpace ℝ (Fin n)), (1 : ℝ))) =
@@ -126,8 +137,10 @@ private theorem slabChart_line {p x : sphere (0 : E) 1} (hx : x ≠ p) (s : ℝ)
     add_zero, smul_eq_mul, mul_one, zero_add]
   rw [(stereographic' n p).left_inv (by simpa using hx)]
 
-/-- The arc `s ↦ F (z₀, Real.sigmoid s)` of a concordance has injective differential: it is the
-embedding `F` after `s ↦ (z₀, Real.sigmoid s)`, whose second component has nonzero derivative. -/
+/-- The arc {lean}`fun s : ℝ => F (z₀, Real.sigmoid s)` of a concordance has injective differential:
+it is the embedding {lean}`F` after {lean}`fun s : ℝ => (z₀, Real.sigmoid s)`, whose second
+component has nonzero derivative.
+-/
 private theorem injective_mfderiv_arc (F : Concordance f g) (z₀ : M) (s : ℝ) :
     Injective (mfderiv 𝓘(ℝ) ((𝓡 n).prod 𝓘(ℝ)) (fun s : ℝ => F (z₀, Real.sigmoid s)) s) := by
   have hσ : Injective (mfderiv 𝓘(ℝ) 𝓘(ℝ) Real.sigmoid s) := by
@@ -151,9 +164,10 @@ private theorem injective_mfderiv_arc (F : Concordance f g) (z₀ : M) (s : ℝ)
   rw [← coe_toSmoothEmbedding]
   exact F.toSmoothEmbedding.isImmersion.mfderiv_injective (by simp) _
 
-/-- **The arc of a concordance in the chart.** If the arc `t ↦ F (z₀, t)` of a concordance stays off
-`{p} × ℝ`, then, run at the time `Real.sigmoid s`, it is `χ ∘ β` for the chart `χ` at `p` and a
-smooth injective immersion `β : ℝ → ℝⁿ × ℝ`. -/
+/-- *The arc of a concordance in the chart.* If the arc $`t \mapsto F (z_0, t)` of a concordance
+stays off $`\{p\} \times \mathbb{R}`, then, run at the time {forward_lean}`Real.sigmoid s`, it is
+$`\chi \circ \beta` for the chart $`\chi` at {lean}`p` and a smooth injective immersion
+$`\beta : \mathbb{R} \to \mathbb{R}^n \times \mathbb{R}`. -/
 private theorem exists_slabChart_comp_eq (F : Concordance f g) (z₀ : M) {p : sphere (0 : E) 1}
     (hp : ∀ t, (F (z₀, t)).1 ≠ p) :
     ∃ β : C^∞⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, EuclideanSpace ℝ (Fin n) × ℝ), EuclideanSpace ℝ (Fin n) × ℝ⟯,
@@ -197,11 +211,12 @@ private theorem exists_slabChart_comp_eq (F : Concordance f g) (z₀ : M) {p : s
   have h1 : (1 : ℝ) = 0 := hinj h10
   exact one_ne_zero h1
 
-/-- **Moving the arc of a concordance onto a straight line.** Let `F` be a smooth concordance from
-`f` to `g`, smooth embeddings into the unit sphere `Sⁿ`, `n ≥ 3`, and `z₀` a point with
-`g z₀ = f z₀`. Some diffeomorphism `Ψ` of `Sⁿ × ℝ`, equal to the identity outside a compact subset
-`C` of the open slab `Sⁿ × (0, 1)`, carries the arc `t ↦ F (z₀, t)` onto the straight line
-`t ↦ (f z₀, t)`. -/
+/-- *Moving the arc of a concordance onto a straight line.* Let {lean}`F` be a smooth concordance
+from {lean}`f` to {lean}`g`, smooth embeddings into the unit sphere $`S^n`, $`n \ge 3`, and
+{lean}`z₀` a point with {lean}`g z₀ = f z₀`. Some diffeomorphism $`\Psi` of
+$`S^n \times \mathbb{R}`, equal to the identity outside a compact subset $`C` of the open slab
+$`S^n \times (0, 1)`, carries the arc $`t \mapsto F (z_0, t)` onto the straight line
+$`t \mapsto (f z_0, t)`. -/
 theorem exists_diffeomorph_apply_eq_line (hn : 3 ≤ n) (F : Concordance f g) {z₀ : M}
     (hz₀ : g z₀ = f z₀) :
     ∃ (Ψ : (sphere (0 : E) 1 × ℝ) ≃ₘ⟮(𝓡 n).prod 𝓘(ℝ), (𝓡 n).prod 𝓘(ℝ)⟯ (sphere (0 : E) 1 × ℝ))
@@ -259,10 +274,12 @@ theorem exists_diffeomorph_apply_eq_line (hn : 3 ≤ n) (F : Concordance f g) {z
     rw [hy] at hy'
     exact ht hy'
 
-/-- **A concordance whose arc over a point is a straight line.** Let `F` be a smooth concordance
-from `f` to `g`, smooth embeddings into the unit sphere `Sⁿ`, `n ≥ 3`, and `z₀` a point with
-`g z₀ = f z₀`. Then some concordance `G` from `f` to `g` is the straight line over `f z₀` along
-`{z₀} × ℝ`: `G (z₀, t) = (f z₀, t)` for every `t`. -/
+/-- *A concordance whose arc over a point is a straight line.* Let {lean}`F` be a smooth concordance
+from {lean}`f` to {lean}`g`, smooth embeddings into the unit sphere $`S^n`, $`n \ge 3`, and
+{lean}`z₀` a point with {lean}`g z₀ = f z₀`. Then some concordance $`G` from {lean}`f` to {lean}`g`
+is the straight line over {lean}`f z₀` along $`\{z_0\} \times \mathbb{R}`:
+$`G (z_0, t) = (f z_0, t)` for every $`t`.
+-/
 theorem exists_apply_eq_line (hn : 3 ≤ n) (F : Concordance f g) {z₀ : M}
     (hz₀ : g z₀ = f z₀) : ∃ G : Concordance f g, ∀ t, G (z₀, t) = (f z₀, t) := by
   obtain ⟨Ψ, C, hC, hCslab, hΨC, hΨF⟩ := exists_diffeomorph_apply_eq_line hn F hz₀

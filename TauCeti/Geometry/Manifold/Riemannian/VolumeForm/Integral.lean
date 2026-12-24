@@ -13,59 +13,73 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ZeroDim
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrating functions and top forms against the Riemannian volume form
 
-On an oriented Riemannian manifold `M`, a function `f : M → ℝ` is integrated as the top form
-`f vol`, where `vol = TauCeti.riemannianVolumeForm o` is the Riemannian volume form of the
-orientation `o`: `∫_M f vol = integralTopForm o (fun x ↦ f x • vol x)`. This file records the
-basic properties of this integral that pointwise estimates need: it is nonnegative on nonnegative
-functions, it commutes with constant factors, and on a compact manifold it is additive and
-monotone on continuous functions. Thus a pointwise inequality `f ≤ g` between continuous functions
-integrates to `∫_M f vol ≤ ∫_M g vol`.
+On an oriented Riemannian manifold $`M`, a function $`f : M \to \mathbb{R}` is integrated as the top
+form $`f \operatorname{vol}`, where $`\operatorname{vol}` =
+{forward_lean (ns := TauCeti)}`TauCeti.riemannianVolumeForm o` is the Riemannian volume form of the
+orientation $`o`:
+$`\int_M f \operatorname{vol} = \operatorname{integralTopForm}(o, x \mapsto f(x) \cdot \operatorname{vol}(x))`.
+This file records the basic properties of this integral that pointwise estimates need: it is
+nonnegative on nonnegative functions, it commutes with constant factors, and on a compact manifold
+it is additive and monotone on continuous functions. Thus a pointwise inequality $`f \le g` between
+continuous functions integrates to $`\int_M f \operatorname{vol} \le \int_M g \operatorname{vol}`.
 
-In every dimension `m : ℕ` (including `m = 0`), the integral of `vol` itself is nonnegative, forces
-compactness of `M` when integrable, is strictly positive on nonempty compact `M` for a continuous
-metric, and is independent of the choice of orientation `o`. Moreover, on a compact manifold with a
-continuous Riemannian metric, any rough top form `η` bounded by `1` in absolute value on orthonormal
-frames satisfies `∫_M η ≤ ∫_M vol` and `|∫_M η| ≤ ∫_M vol`, and for continuous `η` equality holds
-if and only if `η = vol`.
+In every dimension $`m : \mathbb{N}` (including $`m = 0`), the integral of $`\operatorname{vol}`
+itself is nonnegative, forces compactness of $`M` when integrable, is strictly positive on nonempty
+compact $`M` for a continuous metric, and is independent of the choice of orientation $`o`.
+Moreover, on a compact manifold with a continuous Riemannian metric, any rough top form $`\eta`
+bounded by $`1` in absolute value on orthonormal frames satisfies
+$`\int_M \eta \le \int_M \operatorname{vol}` and $`|\int_M \eta| \le \int_M \operatorname{vol}`, and
+for continuous $`\eta` equality holds if and only if $`\eta = \operatorname{vol}`.
 
 ## Main results
 
-* `TauCeti.compactSpace_of_integrableTopForm_riemannianVolumeForm` and
-  `TauCeti.integrableTopForm_riemannianVolumeForm_iff_compactSpace`: integrability of `vol`
-  characterizes compactness of `M`.
-* `TauCeti.integralTopForm_riemannianVolumeForm_nonneg`,
-  `TauCeti.integralTopForm_riemannianVolumeForm_pos`, and
-  `TauCeti.integralTopForm_riemannianVolumeForm_congr`: nonnegativity, strict positivity on
-  nonempty compact manifolds, and orientation independence of `∫_M vol` in all dimensions.
-* `TauCeti.integralTopForm_le_riemannianVolumeForm`,
-  `TauCeti.abs_integralTopForm_le_riemannianVolumeForm`, and
-  `TauCeti.integralTopForm_eq_riemannianVolumeForm_iff`: integrated comass bounds and equality
-  characterization against `vol` on compact manifolds.
-* `TauCeti.integralTopForm_smul_riemannianVolumeForm_nonneg`: `0 ≤ f` gives `0 ≤ ∫_M f vol`.
-* `TauCeti.integralTopForm_mul_smul_riemannianVolumeForm`: `∫_M c f vol = c ∫_M f vol`.
-* `TauCeti.integralTopForm_sub_smul_riemannianVolumeForm`: `∫_M (f - g) vol = ∫_M f vol - ∫_M g vol`
-  when `f vol` and `g vol` are integrable.
-* `TauCeti.isSmoothForm_zero_riemannianVolumeForm`,
-  `TauCeti.isSmoothForm_smul_riemannianVolumeForm`: for a continuous metric, `vol` is a continuous
-  top form, and so is `f vol` when `f` is continuous.
-* `TauCeti.integralTopForm_add_smul_riemannianVolumeForm`: on a compact manifold,
-  `∫_M (f + g) vol = ∫_M f vol + ∫_M g vol` for continuous `f` and `g`.
-* `TauCeti.integralTopForm_smul_riemannianVolumeForm_mono`: on a compact manifold, `f ≤ g`
-  gives `∫_M f vol ≤ ∫_M g vol` for continuous `f` and `g`.
-* `TauCeti.abs_integralTopForm_inner_smul_riemannianVolumeForm_le`: on a compact manifold, the
-  `L²` pairing of continuous forms satisfies `|∫_M ⟨α, β⟩ vol| ≤ K ∫_M |β| vol` when `|α| ≤ K`
-  pointwise.
-* `TauCeti.abs_integralTopForm_le_integralTopForm_smul_riemannianVolumeForm`: on a compact
-  manifold, a top form `η` with comass `‖η‖ ≤ ρ` pointwise, for a continuous function `ρ`,
-  satisfies `|∫_M η| ≤ ∫_M ρ vol`.
+* {forward}`TauCeti.compactSpace_of_integrableTopForm_riemannianVolumeForm` and
+  {forward}`TauCeti.integrableTopForm_riemannianVolumeForm_iff_compactSpace`: integrability of
+  $`\operatorname{vol}` characterizes compactness of $`M`.
+* {forward}`TauCeti.integralTopForm_riemannianVolumeForm_nonneg`,
+  {forward}`TauCeti.integralTopForm_riemannianVolumeForm_pos`, and
+  {forward}`TauCeti.integralTopForm_riemannianVolumeForm_congr`: nonnegativity, strict positivity on
+  nonempty compact manifolds, and orientation independence of $`\int_M \operatorname{vol}` in all
+  dimensions.
+* {forward}`TauCeti.integralTopForm_le_riemannianVolumeForm`,
+  {forward}`TauCeti.abs_integralTopForm_le_riemannianVolumeForm`, and
+  {forward}`TauCeti.integralTopForm_eq_riemannianVolumeForm_iff`: integrated comass bounds and
+  equality characterization against $`\operatorname{vol}` on compact manifolds.
+* {forward}`TauCeti.integralTopForm_smul_riemannianVolumeForm_nonneg`: $`0 \le f` gives
+  $`0 \le \int_M f \operatorname{vol}`.
+* {forward}`TauCeti.integralTopForm_mul_smul_riemannianVolumeForm`:
+  $`\int_M c f \operatorname{vol} = c \int_M f \operatorname{vol}`.
+* {forward}`TauCeti.integralTopForm_sub_smul_riemannianVolumeForm`:
+  $`\int_M (f - g) \operatorname{vol} = \int_M f \operatorname{vol} - \int_M g \operatorname{vol}`
+  when $`f \operatorname{vol}` and $`g \operatorname{vol}` are integrable.
+* {forward}`TauCeti.isSmoothForm_zero_riemannianVolumeForm`,
+  {forward}`TauCeti.isSmoothForm_smul_riemannianVolumeForm`: for a continuous metric,
+  $`\operatorname{vol}` is a continuous top form, and so is $`f \operatorname{vol}` when $`f` is
+  continuous.
+* {forward}`TauCeti.integralTopForm_add_smul_riemannianVolumeForm`: on a compact manifold,
+  $`\int_M (f + g) \operatorname{vol} = \int_M f \operatorname{vol} + \int_M g \operatorname{vol}`
+  for continuous $`f` and $`g`.
+* {forward}`TauCeti.integralTopForm_smul_riemannianVolumeForm_mono`: on a compact manifold,
+  $`f \le g` gives $`\int_M f \operatorname{vol} \le \int_M g \operatorname{vol}` for continuous
+  $`f` and $`g`.
+* {forward}`TauCeti.abs_integralTopForm_inner_smul_riemannianVolumeForm_le`: on a compact manifold,
+  the $`L^2` pairing of continuous forms satisfies
+  $`|\int_M \langle\alpha, \beta\rangle \operatorname{vol}| \le K \int_M |\beta| \operatorname{vol}`
+  when $`|\alpha| \le K` pointwise.
+* {forward}`TauCeti.abs_integralTopForm_le_integralTopForm_smul_riemannianVolumeForm`: on a compact
+  manifold, a top form $`\eta` with comass $`\|\eta\| \le \rho` pointwise, for a continuous function
+  $`\rho`, satisfies $`|\int_M \eta| \le \int_M \rho \operatorname{vol}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Proposition 16.6 and Proposition 15.29.
 -/
 
@@ -84,22 +98,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   {m : ℕ} (o : Manifold.Orientation I M (Fin m))
 
-/-- Because `riemannianVolumeForm o` vanishes nowhere, its integrability forces compactness of the
-manifold. -/
+/-- Because {lean}`riemannianVolumeForm o` vanishes nowhere, its integrability forces compactness of
+the manifold. -/
 theorem compactSpace_of_integrableTopForm_riemannianVolumeForm
     (h : IntegrableTopForm (riemannianVolumeForm o)) : CompactSpace M :=
   ⟨by simpa using h.isCompact⟩
 
-/-- On a noncompact manifold, `riemannianVolumeForm o` is not compactly supported, so its
-`integralTopForm` evaluates to `0`. -/
+/-- On a noncompact manifold, {lean}`riemannianVolumeForm o` is not compactly supported, so its
+{name}`integralTopForm` evaluates to $`0`. -/
 theorem integralTopForm_riemannianVolumeForm_eq_zero_of_not_compactSpace
     (h : ¬ CompactSpace M) :
     integralTopForm o (riemannianVolumeForm o) = 0 :=
   integralTopForm_eq_zero_of_not_integrable o _ fun hi ↦
     h (compactSpace_of_integrableTopForm_riemannianVolumeForm o hi)
 
-/-- In every dimension `m : ℕ` (including `m = 0`), the integral of the Riemannian volume form is
-nonnegative. -/
+/-- In every dimension $`m : \mathbb{N}` (including $`m = 0`), the integral of the Riemannian volume
+form is nonnegative. -/
 theorem integralTopForm_riemannianVolumeForm_nonneg :
     0 ≤ integralTopForm o (riemannianVolumeForm o) := by
   classical
@@ -139,9 +153,9 @@ private theorem zeroDim_summand_le (o : Manifold.Orientation I M (Fin 0))
     exact (neg_le_abs _).trans hbdd
 
 /-- The dimension-zero case of
-`TauCeti.abs_integralTopForm_le_integralTopForm_smul_riemannianVolumeForm`: there `M` is finite,
-both integrals are sums over its points with the signs `±1` of `o`, and `vol` is that sign at each
-point. -/
+{forward}`TauCeti.abs_integralTopForm_le_integralTopForm_smul_riemannianVolumeForm`: there {lean}`M`
+is finite, both integrals are sums over its points with the signs $`\pm1` of {lean}`o`, and
+$`\operatorname{vol}` is that sign at each point. -/
 private theorem abs_integralTopForm_le_integralTopForm_smul_riemannianVolumeForm_zeroDim
     [CompactSpace M] (o : Manifold.Orientation I M (Fin 0)) {η : RoughForm I M ℝ 0} {ρ : M → ℝ}
     (hηρ : ∀ x, ‖η x‖ ≤ ρ x) :
@@ -162,8 +176,8 @@ section ContinuousMetric
 
 variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- For a continuous Riemannian metric, `riemannianVolumeForm o` is integrable if and only if the
-manifold is compact. -/
+/-- For a continuous Riemannian metric, {lean}`riemannianVolumeForm o` is integrable if and only if
+the manifold is compact. -/
 theorem integrableTopForm_riemannianVolumeForm_iff_compactSpace :
     IntegrableTopForm (riemannianVolumeForm o) ↔ CompactSpace M := by
   refine ⟨compactSpace_of_integrableTopForm_riemannianVolumeForm o, fun h ↦ ?_⟩
@@ -174,8 +188,8 @@ theorem integrableTopForm_riemannianVolumeForm_iff_compactSpace :
     (by simp [h.isCompact_univ])
     (Module.finBasisOfFinrankEq ℝ E (by simpa using o.card_eq.symm))
 
-/-- On a nonempty compact oriented Riemannian manifold of any dimension `m : ℕ`, the integral of the
-Riemannian volume form is strictly positive. -/
+/-- On a nonempty compact oriented Riemannian manifold of any dimension $`m : \mathbb{N}`, the
+integral of the Riemannian volume form is strictly positive. -/
 theorem integralTopForm_riemannianVolumeForm_pos [CompactSpace M] [Nonempty M] :
     0 < integralTopForm o (riemannianVolumeForm o) := by
   let : MeasurableSpace M := borel M
@@ -196,11 +210,11 @@ theorem integralTopForm_riemannianVolumeForm_congr
   · rw [integralTopForm_riemannianVolumeForm_eq_zero_of_not_compactSpace o₁ hc,
       integralTopForm_riemannianVolumeForm_eq_zero_of_not_compactSpace o₂ hc]
 
-/-- **Integrated comass inequality** on a compact oriented Riemannian manifold: in every dimension
-`m : ℕ`, if a rough top form `η` has absolute value at most `1` on orthonormal frames everywhere,
-then `∫_M η ≤ ∫_M dvol_g`. When `η` is not integrable, the left-hand side evaluates to `0` by
-`integralTopForm`'s compact-support fallback and the bound holds by nonnegativity of
-`∫_M dvol_g`. -/
+/-- *Integrated comass inequality* on a compact oriented Riemannian manifold: in every dimension
+$`m : \mathbb{N}`, if a rough top form {lean}`η` has absolute value at most $`1` on orthonormal
+frames everywhere, then $`\int_M \eta \le \int_M \operatorname{dvol}_g`. When {lean}`η` is not
+integrable, the left-hand side evaluates to $`0` by {name}`integralTopForm`'s compact-support
+fallback and the bound holds by nonnegativity of $`\int_M \operatorname{dvol}_g`. -/
 theorem integralTopForm_le_riemannianVolumeForm [CompactSpace M] {η : RoughForm I M ℝ m}
     (hcomass : ∀ x (v : Fin m → TangentSpace I x), Orthonormal ℝ v → |η x v| ≤ 1) :
     integralTopForm o η ≤ integralTopForm o (riemannianVolumeForm o) := by
@@ -225,7 +239,8 @@ theorem integralTopForm_le_riemannianVolumeForm [CompactSpace M] {η : RoughForm
     exact integralTopForm_riemannianVolumeForm_nonneg o
 
 /-- Absolute integrated comass inequality on a compact oriented Riemannian manifold: in every
-dimension `m : ℕ`, if `|η(v)| ≤ 1` on orthonormal frames everywhere, then `|∫_M η| ≤ ∫_M dvol_g`. -/
+dimension $`m : \mathbb{N}`, if $`|\eta(v)| \le 1` on orthonormal frames everywhere, then
+$`|\int_M \eta| \le \int_M \operatorname{dvol}_g`. -/
 theorem abs_integralTopForm_le_riemannianVolumeForm [CompactSpace M] {η : RoughForm I M ℝ m}
     (hcomass : ∀ x (v : Fin m → TangentSpace I x), Orthonormal ℝ v → |η x v| ≤ 1) :
     |integralTopForm o η| ≤ integralTopForm o (riemannianVolumeForm o) := by
@@ -235,9 +250,10 @@ theorem abs_integralTopForm_le_riemannianVolumeForm [CompactSpace M] {η : Rough
   rw [← neg_one_smul ℝ η, integralTopForm_smul, neg_one_mul] at hneg
   linarith
 
-/-- **Equality case of the integrated comass inequality** on a compact oriented Riemannian manifold:
-for a continuous top form `η` (`IsSmoothForm I 0 η`) bounded by `1` in absolute value on orthonormal
-frames everywhere, `∫_M η = ∫_M dvol_g` holds if and only if `η = dvol_g`. -/
+/-- *Equality case of the integrated comass inequality* on a compact oriented Riemannian manifold:
+for a continuous top form {lean}`η` ({lean}`IsSmoothForm I 0 η`) bounded by $`1` in absolute value
+on orthonormal frames everywhere, $`\int_M \eta = \int_M \operatorname{dvol}_g` holds if and only if
+$`\eta = \operatorname{dvol}_g`. -/
 theorem integralTopForm_eq_riemannianVolumeForm_iff [CompactSpace M] {η : RoughForm I M ℝ m}
     (hη : IsSmoothForm I 0 η)
     (hcomass : ∀ x (v : Fin m → TangentSpace I x), Orthonormal ℝ v → |η x v| ≤ 1) :
@@ -295,22 +311,23 @@ theorem integralTopForm_eq_riemannianVolumeForm_iff [CompactSpace M] {η : Rough
 
 end ContinuousMetric
 
-/-- The integral `∫_M f vol` of a nonnegative function against the Riemannian volume form is
-nonnegative, on an oriented Riemannian manifold of positive dimension. -/
+/-- The integral $`\int_M f \operatorname{vol}` of a nonnegative function against the Riemannian
+volume form is nonnegative, on an oriented Riemannian manifold of positive dimension. -/
 theorem integralTopForm_smul_riemannianVolumeForm_nonneg [NeZero m] {f : M → ℝ}
     (hf : ∀ x, 0 ≤ f x) :
     0 ≤ integralTopForm o (fun x ↦ f x • riemannianVolumeForm o x) :=
   integralTopForm_smul_nonneg o (fun x c hc ↦ (riemannianVolumeForm_apply_pos o x c hc).le) hf
 
 /-- Constant factors come out of the integral against the Riemannian volume form:
-`∫_M c f vol = c ∫_M f vol`. -/
+$`\int_M c f \operatorname{vol} = c \int_M f \operatorname{vol}`. -/
 theorem integralTopForm_mul_smul_riemannianVolumeForm (c : ℝ) (f : M → ℝ) :
     integralTopForm o (fun x ↦ (c * f x) • riemannianVolumeForm o x) =
       c * integralTopForm o (fun x ↦ f x • riemannianVolumeForm o x) :=
   integralTopForm_mul_smul o c f _
 
 /-- The integral against the Riemannian volume form respects subtraction of integrable integrands:
-`∫_M (f - g) vol = ∫_M f vol - ∫_M g vol` when `f vol` and `g vol` are integrable. -/
+$`\int_M (f - g) \operatorname{vol} = \int_M f \operatorname{vol} - \int_M g \operatorname{vol}`
+when $`f \operatorname{vol}` and $`g \operatorname{vol}` are integrable. -/
 theorem integralTopForm_sub_smul_riemannianVolumeForm {f g : M → ℝ}
     (hf : IntegrableTopForm fun x ↦ f x • riemannianVolumeForm o x)
     (hg : IntegrableTopForm fun x ↦ g x • riemannianVolumeForm o x) :
@@ -333,7 +350,7 @@ theorem isSmoothForm_zero_riemannianVolumeForm : IsSmoothForm I 0 (riemannianVol
   have : IsManifold I (0 + 1) M := by simpa using (inferInstance : IsManifold I 1 M)
   exact isSmoothForm_riemannianVolumeForm o
 
-/-- For a continuous function `f`, the top form `f vol` is continuous. -/
+/-- For a continuous function {lean}`f`, the top form $`f \operatorname{vol}` is continuous. -/
 theorem isSmoothForm_smul_riemannianVolumeForm {f : M → ℝ} (hf : Continuous f) :
     IsSmoothForm I 0 (fun x ↦ f x • riemannianVolumeForm o x) :=
   (isSmoothForm_zero_riemannianVolumeForm o).fun_smul_of_continuous hf
@@ -341,7 +358,8 @@ theorem isSmoothForm_smul_riemannianVolumeForm {f : M → ℝ} (hf : Continuous 
 variable [CompactSpace M]
 
 /-- On a compact oriented Riemannian manifold, the integral against the Riemannian volume form is
-additive on continuous functions: `∫_M (f + g) vol = ∫_M f vol + ∫_M g vol`. -/
+additive on continuous functions:
+$`\int_M (f + g) \operatorname{vol} = \int_M f \operatorname{vol} + \int_M g \operatorname{vol}`. -/
 theorem integralTopForm_add_smul_riemannianVolumeForm {f g : M → ℝ} (hf : Continuous f)
     (hg : Continuous g) :
     integralTopForm o (fun x ↦ (f x + g x) • riemannianVolumeForm o x) =
@@ -349,9 +367,9 @@ theorem integralTopForm_add_smul_riemannianVolumeForm {f g : M → ℝ} (hf : Co
         integralTopForm o (fun x ↦ g x • riemannianVolumeForm o x) :=
   integralTopForm_add_smul_of_compactSpace o (isSmoothForm_zero_riemannianVolumeForm o) hf hg
 
-/-- **Monotonicity of the integral against the Riemannian volume form**: on a compact oriented
-Riemannian manifold of positive dimension, continuous functions with `f ≤ g` satisfy
-`∫_M f vol ≤ ∫_M g vol`. -/
+/-- *Monotonicity of the integral against the Riemannian volume form*: on a compact oriented
+Riemannian manifold of positive dimension, continuous functions with $`f \le g` satisfy
+$`\int_M f \operatorname{vol} \le \int_M g \operatorname{vol}`. -/
 theorem integralTopForm_smul_riemannianVolumeForm_mono [NeZero m] {f g : M → ℝ}
     (hf : Continuous f) (hg : Continuous g) (hfg : ∀ x, f x ≤ g x) :
     integralTopForm o (fun x ↦ f x • riemannianVolumeForm o x) ≤
@@ -359,10 +377,13 @@ theorem integralTopForm_smul_riemannianVolumeForm_mono [NeZero m] {f g : M → �
   integralTopForm_smul_mono_of_compactSpace o (isSmoothForm_zero_riemannianVolumeForm o)
     (fun x c hc ↦ (riemannianVolumeForm_apply_pos o x c hc).le) hf hg hfg
 
-/-- **The `L²` pairing against a bounded form.** On a compact oriented Riemannian manifold, if a
-continuous `k`-form `α` has pointwise norm `|α| = √⟨α, α⟩ ≤ K`, then its `L²` pairing with a
-continuous `k`-form `β` satisfies `|∫_M ⟨α, β⟩ vol| ≤ K ∫_M |β| vol`. This is the fibrewise
-Cauchy–Schwarz inequality `|⟨α, β⟩| ≤ |α| |β|`, integrated against the Riemannian measure. -/
+/-- *The $`L^2` pairing against a bounded form.* On a compact oriented Riemannian manifold, if a
+continuous {lean}`k`-form {lean}`α` has pointwise norm
+$`|\alpha| = \sqrt{\langle}\alpha, \alpha\rangle \le K`, then its $`L^2` pairing with a continuous
+{lean}`k`-form {lean}`β` satisfies
+$`|\int_M \langle\alpha, \beta\rangle \operatorname{vol}| \le K \int_M |\beta| \operatorname{vol}`.
+This is the fibrewise Cauchy–Schwarz inequality
+$`|\langle\alpha, \beta\rangle| \le |\alpha| |\beta|`, integrated against the Riemannian measure. -/
 theorem abs_integralTopForm_inner_smul_riemannianVolumeForm_le {k : ℕ}
     {α β : RoughForm I M ℝ k} (hα : IsSmoothForm I 0 α) (hβ : IsSmoothForm I 0 β) {K : ℝ}
     (hαK : ∀ x, √(alternatingFormInner (TangentSpace I x) k (α x) (α x)) ≤ K) :
@@ -389,9 +410,10 @@ theorem abs_integralTopForm_inner_smul_riemannianVolumeForm_le {k : ℕ}
   exact norm_integral_le_of_norm_le (hg.integrable_of_hasCompactSupport (.of_compactSpace _))
     (ae_of_all _ hpt)
 
-/-- **The integral of a top form bounded by a function.** On a compact oriented Riemannian
-manifold, if a top form `η` has comass `‖η x‖ ≤ ρ x` at every point, for a continuous function
-`ρ`, then `|∫_M η| ≤ ∫_M ρ vol`. No continuity or integrability hypothesis on `η` is needed. -/
+/-- *The integral of a top form bounded by a function.* On a compact oriented Riemannian manifold,
+if a top form {lean}`η` has comass $`\|\eta x\| \le \rho x` at every point, for a continuous
+function {lean}`ρ`, then $`|\int_M \eta| \le \int_M \rho \operatorname{vol}`. No continuity or
+integrability hypothesis on {lean}`η` is needed. -/
 theorem abs_integralTopForm_le_integralTopForm_smul_riemannianVolumeForm
     {η : RoughForm I M ℝ m} {ρ : M → ℝ} (hρ : Continuous ρ) (hηρ : ∀ x, ‖η x‖ ≤ ρ x) :
     |integralTopForm o η| ≤ integralTopForm o (fun x ↦ ρ x • riemannianVolumeForm o x) := by

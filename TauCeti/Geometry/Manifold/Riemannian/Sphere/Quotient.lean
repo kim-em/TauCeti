@@ -8,16 +8,18 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 
+set_option doc.verso true
+
 /-!
 # Round metrics on sphere quotients
 
 A free, properly discontinuous smooth action preserving the round metric of the unit sphere in
-a real inner-product space of dimension `n + 1` gives the orbit space a round metric.
-Its curvature tensor has parameter one, and its scalar curvature is `n (n - 1)`.
+a real inner-product space of dimension $`n + 1` gives the orbit space a round metric.
+Its curvature tensor has parameter one, and its scalar curvature is $`n(n - 1)`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Chapter 1.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Chapter 1.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -103,7 +105,7 @@ theorem isConstantCurvatureTensor_sphereRoundQuotientMetric :
   exact (ContMDiffRiemannianMetric.isConstantCurvatureTensor_quotient_iff _
     (preserves_sphereRoundMetric h) 1).2 isConstantCurvatureTensor_sphereRoundMetric_ofLE
 
-/-- The scalar curvature of the round quotient of the unit `n`-sphere is `n (n - 1)`. -/
+/-- The scalar curvature of the round quotient of the unit {lean}`n`-sphere is $`n(n - 1)`. -/
 @[simp]
 theorem scalarCurvature_sphereRoundQuotientMetric (y : Q) :
     letI := FiniteDimensional.of_fact_finrank_eq_succ (K := ℝ) (V := E) n

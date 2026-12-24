@@ -14,76 +14,86 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.MeasureTheory.Integral.FullSimplex
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration of differential forms over smooth singular simplices
 
-A smooth singular `p`-simplex `σ` of a manifold `M` (`TauCeti.SmoothSimplex I M p`) is read on the
-full-dimensional standard simplex `Δᵖ = {x ∈ ℝᵖ | 0 ≤ xᵢ, ∑ xᵢ ≤ 1}`. The integral of a
-`p`-form `φ` over `σ` is
+A smooth singular $`p`-simplex $`\sigma` of a manifold $`M` ({name}`TauCeti.SmoothSimplex`
+with model $`I`) is read on the full-dimensional standard simplex
+$`\Delta^p = \{x \in \mathbb{R}^p \mid 0 \le x_i, \sum x_i \le 1\}`. The integral of a $`p`-form
+$`\varphi` over $`\sigma` is
 
-`∫_σ φ = ∫_{Δᵖ} (σ^*φ)(e₁, …, eₚ) dx`,
+$`\int_\sigma \varphi = \int_{\Delta^p} (\sigma^*\varphi)(e_1, \ldots, e_p)\, dx`,
 
-the Bochner integral over `Δᵖ` of the pullback of `φ`, evaluated on the standard basis of `ℝᵖ`.
-It is meaningful for a complete coefficient space `F` and an integrable integrand, such as that of a
-continuous form; otherwise Bochner's convention makes it `0`.
-The derivative of `σ` is taken within `Δᵖ`, where it is unique at every point, faces and corners
-included (`TauCeti.uniqueDiffOn_fullSimplex`), and it only depends on the values of `σ` on `Δᵖ`.
-Hence the integral may be computed from any map `g : ℝᵖ → M` that agrees with `σ` on `Δᵖ`
-(`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullbackWithin`), and with the ordinary pullback
-along such a `g` when it is differentiable at each point of `Δᵖ`
-(`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullback`). No single smooth extension of `σ` to a
-neighbourhood of `Δᵖ` need exist, which is why the derivative within `Δᵖ` defines the integral.
+the Bochner integral over $`\Delta^p` of the pullback of $`\varphi`, evaluated on the standard basis
+of $`\mathbb{R}^p`. It is meaningful for a complete coefficient space $`F` and an integrable
+integrand, such as that of a continuous form; otherwise Bochner's convention makes it $`0`. The
+derivative of $`\sigma` is taken within $`\Delta^p`, where it is unique at every point, faces and
+corners included ({name}`TauCeti.uniqueDiffOn_fullSimplex`), and it only depends on the values of
+$`\sigma` on $`\Delta^p`. Hence the integral may be computed from any map $`g : \mathbb{R}^p \to M`
+that agrees with $`\sigma` on $`\Delta^p`
+({forward}`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullbackWithin`), and with the ordinary
+pullback along such a $`g` when it is differentiable at each point of $`\Delta^p`
+({forward}`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullback`). No single smooth extension of
+$`\sigma` to a neighbourhood of $`\Delta^p` need exist, which is why the derivative within
+$`\Delta^p` defines the integral.
 
-On a `C¹` manifold, a `C^n` form pulls back within `Δᵖ` to a `C^n` map into alternating maps
-(`TauCeti.SmoothSimplex.contDiffOn_mpullbackWithin`); in particular, the integrand of a continuous
-form is continuous on the compact simplex, hence integrable
-(`TauCeti.SmoothSimplex.integrableOn_mpullbackWithin`), so the integral is linear in the form. It
-is natural under smooth maps, `∫_{f ∘ σ} ψ = ∫_σ f^*ψ`
-(`TauCeti.SmoothSimplex.integral_smoothSingularSubcomplexMap_app`), transforms under simplicial
-operators by precomposition with `simplexMapAmbient` (`TauCeti.SmoothSimplex.integral_map`,
-`TauCeti.SmoothSimplex.integral_δ`), vanishes on degeneracies (`TauCeti.SmoothSimplex.integral_σ`),
-evaluates a function at the image point over a `0`-simplex
-(`TauCeti.SmoothSimplex.integral_ofFunction`), and agrees with `pathIntegral φ γ 0 1` over the
-smooth `1`-simplex `SmoothSimplex.ofCurve hγ` of a smooth curve `γ : ℝ → M`
-(`TauCeti.SmoothSimplex.integral_ofCurve`).
+On a $`C^1` manifold, a $`C^n` form pulls back within $`\Delta^p` to a $`C^n` map into alternating
+maps ({forward}`TauCeti.SmoothSimplex.contDiffOn_mpullbackWithin`); in particular, the integrand of
+a continuous form is continuous on the compact simplex, hence integrable
+({forward}`TauCeti.SmoothSimplex.integrableOn_mpullbackWithin`), so the integral is linear in the
+form. It is natural under smooth maps, $`\int_{f \circ \sigma} \psi = \int_\sigma f^*\psi`
+({forward}`TauCeti.SmoothSimplex.integral_smoothSingularSubcomplexMap_app`), transforms under
+simplicial operators by precomposition with
+{forward_lean (ns := TauCeti.SmoothSimplex)}`simplexMapAmbient`
+({forward}`TauCeti.SmoothSimplex.integral_map`, {forward}`TauCeti.SmoothSimplex.integral_δ`),
+vanishes on degeneracies ({forward}`TauCeti.SmoothSimplex.integral_σ`), evaluates a function at the
+image point over a $`0`-simplex ({forward}`TauCeti.SmoothSimplex.integral_ofFunction`), and agrees
+with $`\operatorname{pathIntegral}(\varphi, \gamma, 0, 1)` over the smooth $`1`-simplex
+{name}`TauCeti.SmoothSimplex.ofCurve` applied to the smoothness hypothesis hγ of a smooth curve
+$`\gamma : \mathbb{R} \to M` ({forward}`TauCeti.SmoothSimplex.integral_ofCurve`).
 
 These integrals, summed over smooth chains, are the pairing between differential forms and smooth
 singular chains that underlies the de Rham homomorphism to singular cohomology.
 
 ## Main definitions and results
 
-* `TauCeti.mpullbackWithin_comp_simplexMapAmbient`: within-set pullback along precomposition by
-  `simplexMapAmbient`.
-* `TauCeti.SmoothSimplex.integral`, `TauCeti.SmoothSimplex.integral_def`: the integral of a
-  `p`-form over a smooth `p`-simplex.
-* `TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullbackWithin`: computation from any extension.
-* `TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullback`: computation by the ordinary pullback
-  along an extension differentiable at the points of `Δᵖ`.
-* `TauCeti.SmoothSimplex.contDiffOn_mpullbackWithin_of_contMDiffAt`,
-  `TauCeti.SmoothSimplex.contDiffOn_mpullbackWithin`: `C^n` regularity of the within-set pullback.
-* `TauCeti.SmoothSimplex.integral_add`, `TauCeti.SmoothSimplex.integral_neg`,
-  `TauCeti.SmoothSimplex.integral_sub`, `TauCeti.SmoothSimplex.integral_smul`,
-  `TauCeti.SmoothSimplex.integral_sum`: linearity.
-* `TauCeti.SmoothSimplex.integral_const`: forms of positive degree integrate to zero over constant
-  simplices.
-* `TauCeti.SmoothSimplex.integral_map`, `TauCeti.SmoothSimplex.integral_δ`,
-  `TauCeti.SmoothSimplex.integral_map_eq_zero_of_lt`, `TauCeti.SmoothSimplex.integral_σ`:
-  simplicial operators and degeneracy vanishing.
-* `TauCeti.SmoothSimplex.integral_smoothSingularSubcomplexMap_app`: naturality.
-* `TauCeti.SmoothSimplex.integral_ofFunction`,
-  `TauCeti.SmoothSimplex.integral_equiv₀_symm_ofFunction`: integration over a `0`-simplex is
-  evaluation.
-* `TauCeti.SmoothSimplex.integral_ofContMDiffOn`,
-  `TauCeti.SmoothSimplex.integral_ofContMDiff`: integration over a smooth map on a neighbourhood of
-  `Δᵖ` or on `ℝᵖ`.
-* `TauCeti.SmoothSimplex.integral_ofCurve`,
-  `TauCeti.SmoothSimplex.integral_ofCurve_id_realLineCoordForm`: compatibility with `pathIntegral`
-  and concrete orientation check on `ℝ`.
+* {forward}`TauCeti.mpullbackWithin_comp_simplexMapAmbient`: within-set pullback along
+  precomposition by {forward_lean (ns := TauCeti.SmoothSimplex)}`simplexMapAmbient`.
+* {forward}`TauCeti.SmoothSimplex.integral`, {forward}`TauCeti.SmoothSimplex.integral_def`: the
+  integral of a $`p`-form over a smooth $`p`-simplex.
+* {forward}`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullbackWithin`: computation from any
+  extension.
+* {forward}`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullback`: computation by the ordinary
+  pullback along an extension differentiable at the points of $`\Delta^p`.
+* {forward}`TauCeti.SmoothSimplex.contDiffOn_mpullbackWithin_of_contMDiffAt`,
+  {forward}`TauCeti.SmoothSimplex.contDiffOn_mpullbackWithin`: $`C^n` regularity of the within-set
+  pullback.
+* {forward}`TauCeti.SmoothSimplex.integral_add`, {forward}`TauCeti.SmoothSimplex.integral_neg`,
+  {forward}`TauCeti.SmoothSimplex.integral_sub`, {forward}`TauCeti.SmoothSimplex.integral_smul`,
+  {forward}`TauCeti.SmoothSimplex.integral_sum`: linearity.
+* {forward}`TauCeti.SmoothSimplex.integral_const`: forms of positive degree integrate to zero over
+  constant simplices.
+* {forward}`TauCeti.SmoothSimplex.integral_map`, {forward}`TauCeti.SmoothSimplex.integral_δ`,
+  {forward}`TauCeti.SmoothSimplex.integral_map_eq_zero_of_lt`,
+  {forward}`TauCeti.SmoothSimplex.integral_σ`: simplicial operators and degeneracy vanishing.
+* {forward}`TauCeti.SmoothSimplex.integral_smoothSingularSubcomplexMap_app`: naturality.
+* {forward}`TauCeti.SmoothSimplex.integral_ofFunction`,
+  {forward}`TauCeti.SmoothSimplex.integral_equiv₀_symm_ofFunction`: integration over a $`0`-simplex
+  is evaluation.
+* {forward}`TauCeti.SmoothSimplex.integral_ofContMDiffOn`,
+  {forward}`TauCeti.SmoothSimplex.integral_ofContMDiff`: integration over a smooth map on a
+  neighbourhood of $`\Delta^p` or on $`\mathbb{R}^p`.
+* {forward}`TauCeti.SmoothSimplex.integral_ofCurve`,
+  {forward}`TauCeti.SmoothSimplex.integral_ofCurve_id_realLineCoordForm`: compatibility with
+  {name}`TauCeti.pathIntegral` and concrete orientation check on $`\mathbb{R}`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, *Integration over smooth
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, *Integration over smooth
   chains*.
 -/
 
@@ -102,9 +112,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℕ}
 
-/-- Pulling back within `Δᵐ` along `g` composed with the affine map `simplexMapAmbient f` induced
-by a vertex map `f` is the flat pullback, along `simplexMapAmbient f`, of the pullback along `g`
-within `Δⁿ`. -/
+/-- Pulling back within $`\Delta^m` along {lean}`g` composed with the affine map
+{lean}`simplexMapAmbient f` induced by a vertex map {lean}`f` is the flat pullback, along
+{lean}`simplexMapAmbient f`, of the pullback along {lean}`g` within $`\Delta^n`. -/
 theorem mpullbackWithin_comp_simplexMapAmbient {m n k : ℕ} (f : Fin (m + 1) → Fin (n + 1))
     {g : EuclideanSpace ℝ (Fin n) → M} {y : EuclideanSpace ℝ (Fin m)} (hy : y ∈ fullSimplex m)
     (hg : MDifferentiableWithinAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I g (fullSimplex n)
@@ -119,28 +129,29 @@ theorem mpullbackWithin_comp_simplexMapAmbient {m n k : ℕ} (f : Fin (m + 1) �
 
 namespace SmoothSimplex
 
-/-- The integral of a `p`-form `φ` over a smooth singular `p`-simplex `σ`: the integral over the
-full-dimensional simplex `Δᵖ ⊆ ℝᵖ` of the pullback `σ^*φ` evaluated on the standard basis, with the
-derivative of `σ` taken within `Δᵖ`. To form that derivative, `σ` is extended to `ℝᵖ`
-(`TauCeti.SmoothSimplex.extension`); only its values on `Δᵖ` matter
-(`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullbackWithin`).
+/-- The integral of a {lean}`p`-form {lean}`φ` over a smooth singular {lean}`p`-simplex {lean}`σ`:
+the integral over the full-dimensional simplex $`\Delta^p \subseteq \mathbb{R}^p` of the pullback
+$`\sigma^*\varphi` evaluated on the standard basis, with the derivative of {lean}`σ` taken within
+$`\Delta^p`. To form that derivative, {lean}`σ` is extended to $`\mathbb{R}^p`
+({name}`TauCeti.SmoothSimplex.extension`); only its values on $`\Delta^p` matter
+({forward}`TauCeti.SmoothSimplex.integral_eq_setIntegral_mpullbackWithin`).
 
-This is a Bochner integral: it is meaningful when `F` is complete and the integrand is integrable,
-as for continuous forms (`TauCeti.SmoothSimplex.integrableOn_mpullbackWithin`), and it is `0`
-otherwise. -/
+This is a Bochner integral: it is meaningful when {lean}`F` is complete and the integrand is
+integrable, as for continuous forms ({forward}`TauCeti.SmoothSimplex.integrableOn_mpullbackWithin`),
+and it is $`0` otherwise. -/
 def integral (σ : SmoothSimplex I M p) (φ : RoughForm I M F p) : F :=
   ∫ x in fullSimplex p, mpullbackWithin 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I σ.extension
     (fullSimplex p) φ x fun i ↦ EuclideanSpace.single i 1
 
-/-- The integral over a smooth simplex is the Bochner integral over `Δᵖ` of the within-set pullback
-along `σ.extension` evaluated on the standard basis. -/
+/-- The integral over a smooth simplex is the Bochner integral over $`\Delta^p` of the within-set
+pullback along {lean}`σ.extension` evaluated on the standard basis. -/
 theorem integral_def (σ : SmoothSimplex I M p) (φ : RoughForm I M F p) :
     σ.integral φ = ∫ x in fullSimplex p, mpullbackWithin 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I
       σ.extension (fullSimplex p) φ x fun i ↦ EuclideanSpace.single i 1 :=
   (rfl)
 
-/-- The integral over a smooth simplex may be computed from any map `g : ℝᵖ → M` that agrees with
-the simplex on `Δᵖ`, differentiating within `Δᵖ`. -/
+/-- The integral over a smooth simplex may be computed from any map $`g : \mathbb{R}^p \to M` that
+agrees with the simplex on $`\Delta^p`, differentiating within $`\Delta^p`. -/
 theorem integral_eq_setIntegral_mpullbackWithin (σ : SmoothSimplex I M p)
     (φ : RoughForm I M F p) {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ∀ x : fullSimplex p, g x = σ.toContinuousMap x) :
@@ -153,8 +164,9 @@ theorem integral_eq_setIntegral_mpullbackWithin (σ : SmoothSimplex I M p)
   rw [σ.extension_coe ⟨y, hy⟩, hg ⟨y, hy⟩]
 
 /-- The integral over a smooth simplex may be computed by the ordinary pullback along any map
-`g : ℝᵖ → M` that agrees with the simplex on `Δᵖ` and is differentiable at each point of `Δᵖ`, for
-instance the restriction of a smooth map on a neighbourhood of `Δᵖ`. -/
+$`g : \mathbb{R}^p \to M` that agrees with the simplex on $`\Delta^p` and is differentiable at each
+point of $`\Delta^p`, for instance the restriction of a smooth map on a neighbourhood of
+$`\Delta^p`. -/
 theorem integral_eq_setIntegral_mpullback (σ : SmoothSimplex I M p)
     (φ : RoughForm I M F p) {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ∀ x : fullSimplex p, g x = σ.toContinuousMap x)
@@ -207,9 +219,9 @@ theorem integral_const (x₀ : M) (φ : RoughForm I M F (p + 1)) :
 
 variable [IsManifold I 1 M]
 
-/-- Along a map that agrees with a smooth simplex on `Δᵖ`, a `k`-form that is `C^n` at each point
-of the image of `σ` pulls back within `Δᵖ` to a `C^n` map into the space of alternating maps on
-`ℝᵖ`. -/
+/-- Along a map that agrees with a smooth simplex on $`\Delta^p`, a {lean}`k`-form that is $`C^n` at
+each point of the image of {lean}`σ` pulls back within $`\Delta^p` to a $`C^n` map into the space of
+alternating maps on $`\mathbb{R}^p`. -/
 theorem contDiffOn_mpullbackWithin_of_contMDiffAt {k : ℕ} {n : ℕ∞}
     (σ : SmoothSimplex I M p) {φ : RoughForm I M F k}
     (hφ : ∀ x : fullSimplex p, ContMDiffAt I (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] F)) n
@@ -230,8 +242,8 @@ theorem contDiffOn_mpullbackWithin_of_contMDiffAt {k : ℕ} {n : ℕ∞}
     (hgx.contMDiffWithinAt.mpullbackWithin_form (hgs x hx)
       (by simp) (mapsTo_univ _ _) hx hu)
 
-/-- Along a map that agrees with a smooth simplex on `Δᵖ`, a `C^n` `k`-form pulls back within `Δᵖ`
-to a `C^n` map into the space of alternating maps on `ℝᵖ`. -/
+/-- Along a map that agrees with a smooth simplex on $`\Delta^p`, a $`C^n` {lean}`k`-form pulls back
+within $`\Delta^p` to a $`C^n` map into the space of alternating maps on $`\mathbb{R}^p`. -/
 theorem contDiffOn_mpullbackWithin {k : ℕ} {n : ℕ∞} (σ : SmoothSimplex I M p)
     {φ : RoughForm I M F k} (hφ : IsSmoothForm I n φ) {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ∀ x : fullSimplex p, g x = σ.toContinuousMap x) :
@@ -240,8 +252,9 @@ theorem contDiffOn_mpullbackWithin {k : ℕ} {n : ℕ∞} (σ : SmoothSimplex I 
   σ.contDiffOn_mpullbackWithin_of_contMDiffAt
     (fun x ↦ (isSmoothForm_def _ _).mp hφ (σ.toContinuousMap x)) hg
 
-/-- Along a map that agrees with a smooth simplex on `Δᵖ`, a continuous `p`-form pulls back within
-`Δᵖ` to a form that is integrable on `Δᵖ` once evaluated on the standard basis. -/
+/-- Along a map that agrees with a smooth simplex on $`\Delta^p`, a continuous {lean}`p`-form pulls
+back within $`\Delta^p` to a form that is integrable on $`\Delta^p` once evaluated on the standard
+basis. -/
 theorem integrableOn_mpullbackWithin (σ : SmoothSimplex I M p) {φ : RoughForm I M F p}
     (hφ : IsSmoothForm I 0 φ) {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ∀ x : fullSimplex p, g x = σ.toContinuousMap x) :
@@ -284,9 +297,9 @@ end Linearity
 
 section Simplicial
 
-/-- Integrating a `q`-form over the image of a smooth `p`-simplex under a simplicial operator
-`f : ⦋q⦌ ⟶ ⦋p⦌` integrates over `Δ^q` the pullback of `φ` along `σ`, precomposed with the ambient
-affine map `simplexMapAmbient f.toOrderHom`. -/
+/-- Integrating a {lean}`q`-form over the image of a smooth {lean}`p`-simplex under a simplicial
+operator {lean}`f : ⦋q⦌ ⟶ ⦋p⦌` integrates over $`\Delta^q` the pullback of {lean}`φ` along
+{lean}`σ`, precomposed with the ambient affine map {lean}`simplexMapAmbient f.toOrderHom`. -/
 theorem integral_map {q : ℕ} (σ : SmoothSimplex I M p) (f : ⦋q⦌ ⟶ ⦋p⦌) (φ : RoughForm I M F q) :
     integral ((smoothSingularSubcomplex I M : SSet).map f.op σ) φ =
       ∫ x in fullSimplex q,
@@ -304,9 +317,9 @@ theorem integral_map {q : ℕ} (σ : SmoothSimplex I M p) (f : ⦋q⦌ ⟶ ⦋p�
   -- `compContinuousLinearMap` evaluates by precomposing the vector arguments.
   rfl
 
-/-- Integrating a `p`-form over the `i`-th face of a smooth `(p + 1)`-simplex integrates over `Δᵖ`
-the pullback of `φ` along the simplex, restricted along the ambient face map
-`simplexMapAmbient i.succAbove`. -/
+/-- Integrating a {lean}`p`-form over the {lean}`i`-th face of a smooth $`(p + 1)`-simplex
+integrates over $`\Delta^p` the pullback of {lean}`φ` along the simplex, restricted along the
+ambient face map {lean}`simplexMapAmbient i.succAbove`. -/
 theorem integral_δ (σ : SmoothSimplex I M (p + 1)) (i : Fin (p + 2)) (φ : RoughForm I M F p) :
     integral ((smoothSingularSubcomplex I M : SSet).δ i σ) φ =
       ∫ x in fullSimplex p,
@@ -315,9 +328,9 @@ theorem integral_δ (σ : SmoothSimplex I M (p + 1)) (i : Fin (p + 2)) (φ : Rou
           fun k ↦ (simplexMapAmbient i.succAbove).contLinear (EuclideanSpace.single k 1) :=
   σ.integral_map (SimplexCategory.δ i) φ
 
-/-- If `p < q`, the integral of any `q`-form over the image of a smooth `p`-simplex under a
-simplicial operator `f : ⦋q⦌ ⟶ ⦋p⦌` vanishes, since any `q` vectors in `ℝᵖ` are linearly
-dependent. -/
+/-- If $`p < q`, the integral of any {lean}`q`-form over the image of a smooth {lean}`p`-simplex
+under a simplicial operator {lean}`f : ⦋q⦌ ⟶ ⦋p⦌` vanishes, since any {lean}`q` vectors in
+$`\mathbb{R}^p` are linearly dependent. -/
 theorem integral_map_eq_zero_of_lt {q : ℕ} (σ : SmoothSimplex I M p) (hpq : p < q) (f : ⦋q⦌ ⟶ ⦋p⦌)
     (φ : RoughForm I M F q) :
     integral ((smoothSingularSubcomplex I M : SSet).map f.op σ) φ = 0 := by
@@ -336,8 +349,8 @@ theorem integral_map_eq_zero_of_lt {q : ℕ} (σ : SmoothSimplex I M p) (hpq : p
 
 -- `simp` reduces `SmoothSimplex` in implicit type arguments via `Subfunctor.toFunctor_obj` before
 -- looking up `integral_σ`, so the left-hand side is normalized with `dsimp% only`.
-/-- **Degeneracy vanishing.** The integral of any `(p + 1)`-form over a degenerate smooth
-`(p + 1)`-simplex vanishes. -/
+/-- *Degeneracy vanishing.* The integral of any $`(p + 1)`-form over a degenerate smooth
+$`(p + 1)`-simplex vanishes. -/
 @[simp]
 theorem integral_σ (σ : SmoothSimplex I M p) (i : Fin (p + 1)) (φ : RoughForm I M F (p + 1)) :
     (dsimp% only [Subfunctor.toFunctor_obj]
@@ -351,7 +364,7 @@ section Naturality
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} {N : Type u} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- **Naturality of integration over smooth simplices.** Integrating over the image of a smooth
+/-- *Naturality of integration over smooth simplices.* Integrating over the image of a smooth
 simplex under a smooth map is integrating the pulled-back form over the simplex. -/
 theorem integral_smoothSingularSubcomplexMap_app {f : M → N} (hf : ContMDiff I J ∞ f)
     (σ : SmoothSimplex I M p) (ψ : RoughForm J N F p) :
@@ -369,7 +382,7 @@ theorem integral_smoothSingularSubcomplexMap_app {f : M → N} (hf : ContMDiff I
 
 end Naturality
 
-/-- Integrating the `0`-form of a function over a smooth `0`-simplex evaluates the function at the
+/-- Integrating the $`0`-form of a function over a smooth $`0`-simplex evaluates the function at the
 image point of the simplex. The coefficient space is complete, as Bochner integration requires. -/
 @[simp]
 theorem integral_ofFunction [CompleteSpace F] (σ : SmoothSimplex I M 0) (a : M → F) :
@@ -383,14 +396,14 @@ theorem integral_ofFunction [CompleteSpace F] (σ : SmoothSimplex I M 0) (a : M 
     fun x _ ↦ RoughForm.ofFunction_apply (M := EuclideanSpace ℝ (Fin 0)) _ _ _).trans ?_
   rw [setIntegral_const, volume_real_fullSimplex_zero, one_smul]
 
-/-- Integrating the `0`-form of a function over the smooth `0`-simplex of `x₀` evaluates the
-function at `x₀`. -/
+/-- Integrating the $`0`-form of a function over the smooth $`0`-simplex of {lean}`x₀` evaluates the
+function at {lean}`x₀`. -/
 theorem integral_equiv₀_symm_ofFunction [CompleteSpace F] (x₀ : M) (a : M → F) :
     ((equiv₀ I M).symm x₀).integral (RoughForm.ofFunction I a) = a x₀ := by
   rw [integral_ofFunction, toContinuousMap_equiv₀_symm_apply]
 
-/-- Integrating over `SmoothSimplex.ofContMDiffOn hg hU` integrates the ordinary pullback along `g`
-over `Δᵖ`. -/
+/-- Integrating over {lean}`SmoothSimplex.ofContMDiffOn hg hU` integrates the ordinary pullback
+along {lean}`g` over $`\Delta^p`. -/
 theorem integral_ofContMDiffOn {U : Set (EuclideanSpace ℝ (Fin p))}
     {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I ∞ g U) (hU : U ∈ 𝓝ˢ (fullSimplex p))
@@ -402,8 +415,8 @@ theorem integral_ofContMDiffOn {U : Set (EuclideanSpace ℝ (Fin p))}
     fun x hx ↦ ((hg.contMDiffAt (Filter.mem_of_superset (mem_nhdsSet_iff_forall.mp hU x hx)
       Subset.rfl)).mdifferentiableAt (by simp))
 
-/-- Integrating over `SmoothSimplex.ofContMDiff hg` integrates the ordinary pullback along `g` over
-`Δᵖ`. -/
+/-- Integrating over {lean}`SmoothSimplex.ofContMDiff hg` integrates the ordinary pullback along
+{lean}`g` over $`\Delta^p`. -/
 theorem integral_ofContMDiff {g : EuclideanSpace ℝ (Fin p) → M}
     (hg : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin p)) I ∞ g) (φ : RoughForm I M F p) :
     (ofContMDiff hg).integral φ = ∫ x in fullSimplex p,
@@ -412,9 +425,10 @@ theorem integral_ofContMDiff {g : EuclideanSpace ℝ (Fin p) → M}
     (fun x ↦ (toContinuousMap_ofContMDiff_apply hg x).symm)
     fun x _ ↦ (hg.mdifferentiable (by simp)) x
 
-/-- Integrating a `1`-form over the smooth `1`-simplex `SmoothSimplex.ofCurve hγ` of a smooth curve
-`γ : ℝ → M` agrees with the line integral `pathIntegral φ γ 0 1`. Neither manifold smoothness nor
-completeness of `F` is required. -/
+/-- Integrating a $`1`-form over the smooth $`1`-simplex {lean}`SmoothSimplex.ofCurve hγ` of a
+smooth curve $`\gamma : \mathbb{R} \to M` agrees with the line integral
+{lean}`pathIntegral φ γ 0 1`. Neither manifold smoothness nor completeness of {lean}`F` is required.
+-/
 theorem integral_ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (φ : RoughForm I M F 1) :
     (ofCurve hγ).integral φ = pathIntegral φ γ 0 1 := by
   let P : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ := EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 1) 0
@@ -443,8 +457,9 @@ theorem integral_ofCurve {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ 
     integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one,
     pathIntegral_eq_integral_mpullback]
 
-/-- Integrating the coordinate `1`-form `dt` of `ℝ` over the identity `1`-simplex yields `+1`,
-pinning the orientation convention of `SmoothSimplex.ofCurve` and `SmoothSimplex.integral`. -/
+/-- Integrating the coordinate $`1`-form $`dt` of $`\mathbb{R}` over the identity $`1`-simplex
+yields $`+1`, pinning the orientation convention of {name}`SmoothSimplex.ofCurve` and
+{name}`SmoothSimplex.integral`. -/
 @[simp]
 theorem integral_ofCurve_id_realLineCoordForm :
     (ofCurve (I := 𝓘(ℝ)) (γ := id) contMDiff_id).integral SmoothForm.realLineCoordForm.val = 1 := by

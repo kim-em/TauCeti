@@ -10,56 +10,59 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.Basic
 import TauCeti.Analysis.Convex.Combination
 import TauCeti.Analysis.Convex.SecantEstimate
 import TauCeti.Analysis.Convex.StdSimplex.Faces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Secant maps of smooth triangulations
 
-The *secant map* of a map `f : |K| → E` from the realization of a simplicial complex into a real
-normed space is the map which agrees with `f` at the vertices of `K` and is linear on every closed
+The _secant map_ of a map $`f : |K| \to E` from the realization of a simplicial complex into a real
+normed space is the map which agrees with $`f` at the vertices of $`K` and is linear on every closed
 simplex; it is defined, with its uniqueness and idempotence, in
-`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LinearExtension`. Secant maps are how
-Whitehead and Munkres pass from smooth to piecewise-linear maps: both the existence of smooth
-triangulations and their uniqueness up to linearly isomorphic subdivisions (Munkres, Theorems
-10.5 and 10.6) replace a simplexwise immersion of class at least `C¹`, simplex by simplex, by its
-secant map, and use that the secant map is again non-degenerate on sufficiently small simplices of
-a subdivision with a uniform fatness bound.
+{module}`TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LinearExtension`. Secant maps are
+how Whitehead and Munkres pass from smooth to piecewise-linear maps: both the existence of smooth
+triangulations and their uniqueness up to linearly isomorphic subdivisions (Munkres, Theorems 10.5
+and 10.6) replace a simplexwise immersion of class at least $`C^1`, simplex by simplex, by its
+secant map, and use that the secant map is again non-degenerate on sufficiently small simplices of a
+subdivision with a uniform fatness bound.
 
 The estimate behind that replacement on a single simplex, in barycentric coordinates, is proved in
-`TauCeti.Analysis.Convex.SecantEstimate`. Let `F : (σ → ℝ) → E` be differentiable within the
-standard simplex, with derivative within `ε` of a fixed linear map `A` at every point of the
-simplex. Then the linear map of barycentric coordinates that agrees with `F` at the vertices
-differs from `A` by at most `ε * ∑ a, |v a|` on every direction `v` of the simplex (every vector
-with coordinate sum zero). This file applies the estimate to secant maps. If moreover
-`c * ∑ a, |v a| ≤ ‖A v‖` on these directions with `ε < c`, the secant map is injective on them,
-so it is an immersion of the simplex. When `F` is `C¹` and `A` is its
-derivative at one point of a small simplex, the first condition holds with small `ε` by uniform
-continuity of the derivative, and the second holds when the simplex is not too thin. This file
-draws that conclusion for an immersion `g` of a simplex into a normed space of class at least
-`C¹`: for every `t > 0` there is `δ > 0` such that the secant map of `g` on every simplex inside
-it of size `d < δ` which is `t`-fat at scale `d` is again an immersion. Applied to the simplices
-of a fine subdivision whose simplices are uniformly fat, this is Munkres' secant approximation
-theorem.
+{module}`TauCeti.Analysis.Convex.SecantEstimate`. Let $`F : (\sigma \to \mathbb{R}) \to E` be
+differentiable within the standard simplex, with derivative within $`\varepsilon` of a fixed linear
+map $`A` at every point of the simplex. Then the linear map of barycentric coordinates that agrees
+with $`F` at the vertices differs from $`A` by at most $`\varepsilon \sum_a |v(a)|` on every
+direction $`v` of the simplex (every vector with coordinate sum zero). This file applies the
+estimate to secant maps. If moreover $`c \sum_a |v(a)| \le \|A(v)\|` on these directions with
+$`\varepsilon < c`, the secant map is injective on them, so it is an immersion of the simplex. When
+$`F` is $`C^1` and $`A` is its derivative at one point of a small simplex, the first condition holds
+with small $`\varepsilon` by uniform continuity of the derivative, and the second holds when the
+simplex is not too thin. This file draws that conclusion for an immersion $`g` of a simplex into a
+normed space of class at least $`C^1`: for every $`t > 0` there is $`\delta > 0` such that the
+secant map of $`g` on every simplex inside it of size $`d < \delta` which is $`t`-fat at scale $`d`
+is again an immersion. Applied to the simplices of a fine subdivision whose simplices are uniformly
+fat, this is Munkres' secant approximation theorem.
 
 ## Main results
 
-* `LinearMap.isSimplexImmersion`: a map of a simplex that is linear in barycentric
+* {forward}`LinearMap.isSimplexImmersion`: a map of a simplex that is linear in barycentric
   coordinates and injective on the directions of the simplex is an immersion of the simplex.
-* `AbstractSimplicialComplex.isSimplexImmersion_secantMap_comp_faceInclusion`: the secant map of
-  a map that is close to an injective linear map on a closed simplex is an immersion of that
+* {forward}`AbstractSimplicialComplex.isSimplexImmersion_secantMap_comp_faceInclusion`: the secant
+  map of a map that is close to an injective linear map on a closed simplex is an immersion of that
   simplex.
-* `AbstractSimplicialComplex.isSimplexImmersion_secantMap_comp_faceInclusion_of_injOn`: a secant
-  map which is injective on a closed simplex is an immersion of that simplex.
-* `TauCeti.IsSimplexImmersion.exists_continuousOn_hasFDerivWithinAt`: a `C¹` immersion of a
-  simplex into a normed space has a continuous derivative within the simplex, injective on its
+* {forward}`AbstractSimplicialComplex.isSimplexImmersion_secantMap_comp_faceInclusion_of_injOn`: a
+  secant map which is injective on a closed simplex is an immersion of that simplex.
+* {forward}`TauCeti.IsSimplexImmersion.exists_continuousOn_hasFDerivWithinAt`: a $`C^1` immersion of
+  a simplex into a normed space has a continuous derivative within the simplex, injective on its
   directions.
-* `TauCeti.IsSimplexImmersion.exists_pos_forall_isSimplexImmersion_sum_smul`: the secant map of a
-  `C¹` immersion of a simplex on every sufficiently small simplex inside it of a fixed fatness is
-  an immersion.
+* {forward}`TauCeti.IsSimplexImmersion.exists_pos_forall_isSimplexImmersion_sum_smul`: the secant
+  map of a $`C^1` immersion of a simplex on every sufficiently small simplex inside it of a fixed
+  fatness is an immersion.
 
 ## References
 
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 9 (secant approximations) and Theorems 10.5–10.6.
 -/
 
@@ -77,7 +80,8 @@ variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n 
 /-! ### Maps of a simplex that are linear in barycentric coordinates -/
 
 /-- A map of a closed simplex into a normed space that is linear in barycentric coordinates, and
-injective on the directions of the simplex, is a `Cⁿ` immersion of the simplex for every `n`. -/
+injective on the directions of the simplex, is a $`C^n` immersion of the simplex for every
+{lean}`n`. -/
 theorem isSimplexImmersion {σ : Finset ι} (L : (σ → ℝ) →ₗ[ℝ] E)
     (hL : ∀ v : σ → ℝ, ∑ a, v a = 0 → L v = 0 → v = 0) :
     TauCeti.IsSimplexImmersion 𝓘(ℝ, E) n fun x : StandardSimplex σ => L fun a => x.val a := by
@@ -95,11 +99,12 @@ namespace AbstractSimplicialComplex
 variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : WithTop ℕ∞}
   {K : AbstractSimplicialComplex ι}
 
-/-- **Non-degeneracy of secant maps.** Let `σ` be a closed simplex of `K`, and let
-`F : (σ → ℝ) → E` take the values of `f` at the vertices of `σ`. If the derivative of `F` within
-the simplex is everywhere within `ε` of a linear map `A` with `c * ∑ a, |v a| ≤ ‖A v‖` on the
-directions `v` of the simplex, and `ε < c`, then the secant map of `f` is a `Cⁿ` immersion of
-`σ`, for every `n`. -/
+/-- *Non-degeneracy of secant maps.* Let {lean}`σ` be a closed simplex of {lean}`K`, and let
+$`F : (\sigma \to \mathbb{R}) \to E` take the values of {lean}`f` at the vertices of {lean}`σ`. If
+the derivative of {lean}`F` within the simplex is everywhere within {lean}`ε` of a linear map
+{lean}`A` with $`c \sum_a |v(a)| \le \|A(v)\|` on the directions $`v` of the simplex, and
+$`\varepsilon < c`, then the secant map of {lean}`f` is a $`C^n` immersion of {lean}`σ`, for every
+{lean}`n`. -/
 theorem isSimplexImmersion_secantMap_comp_faceInclusion [DecidableEq ι] {f : Realization K → E}
     {σ : Face K} {F : (σ.val → ℝ) → E} (hFf : ∀ a : σ.val, F (Pi.single a 1) = f (vertex K a))
     {F' : (σ.val → ℝ) → (σ.val → ℝ) →L[ℝ] E} {A : (σ.val → ℝ) →L[ℝ] E} {ε c : ℝ}
@@ -124,8 +129,8 @@ theorem isSimplexImmersion_secantMap_comp_faceInclusion [DecidableEq ι] {f : Re
   exact abs_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg fun b _ => abs_nonneg _).mp hsum a
     (Finset.mem_univ a))
 
-/-- A secant map which is injective on a closed simplex is a `Cⁿ` immersion of that simplex, for
-every `n`. -/
+/-- A secant map which is injective on a closed simplex is a $`C^n` immersion of that simplex, for
+every {lean}`n`. -/
 theorem isSimplexImmersion_secantMap_comp_faceInclusion_of_injOn {f : Realization K → E}
     {σ : Face K} (hinj : InjOn (K.secantMap f) (range (faceInclusion K σ))) :
     TauCeti.IsSimplexImmersion 𝓘(ℝ, E) n (K.secantMap f ∘ faceInclusion K σ) := by
@@ -173,9 +178,9 @@ namespace TauCeti.IsSimplexImmersion
 variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : WithTop ℕ∞}
   {σ : Finset ι} {g : StandardSimplex σ → E}
 
-/-- A `Cⁿ` immersion of a simplex into a normed space, for `1 ≤ n`, is in barycentric coordinates
-the restriction of a map with a derivative within the standard simplex which is continuous on the
-simplex and injective on its directions at every point of the simplex. -/
+/-- A $`C^n` immersion of a simplex into a normed space, for $`1 \le n`, is in barycentric
+coordinates the restriction of a map with a derivative within the standard simplex which is
+continuous on the simplex and injective on its directions at every point of the simplex. -/
 theorem exists_continuousOn_hasFDerivWithinAt (h : IsSimplexImmersion 𝓘(ℝ, E) n g)
     (hn : 1 ≤ n) :
     ∃ F : (σ → ℝ) → E, ∃ F' : (σ → ℝ) → (σ → ℝ) →L[ℝ] E,
@@ -196,14 +201,14 @@ theorem exists_continuousOn_hasFDerivWithinAt (h : IsSimplexImmersion 𝓘(ℝ, 
   exact hinj v hv (((hasMFDerivWithinAt_iff_hasFDerivWithinAt.mp hG).apply_eq_of_sum_eq_zero
     (hFd _ ⟨t, rfl⟩) ⟨t, rfl⟩ hv).trans hv0)
 
-/-- **Secant approximation on small fat simplices.** Let `g` be a `Cⁿ` immersion of a simplex into
-a normed space, `1 ≤ n`. For every `t > 0` there is `δ > 0` with the following property. Let `p`
-be points of the simplex, indexed by the vertices of a simplex `τ`, at mutual distance at most `d`
-in barycentric coordinates, where `0 < d < δ`, which are `t`-fat at scale `d`: every combination of
-their coordinate vectors with coefficients `v` summing to zero has norm at least
-`t * d * ∑ a, |v a|`. Then the secant map of `g` on the simplex spanned by `p`, the map of `τ`
-that is linear in barycentric coordinates and sends each vertex `a` to `g (p a)`, is a `Cᵐ`
-immersion of `τ` for every `m`. -/
+/-- *Secant approximation on small fat simplices.* Let {lean}`g` be a $`C^n` immersion of a simplex
+into a normed space, $`1 \le n`. For every $`t > 0` there is $`\delta > 0` with the following
+property. Let $`p` be points of the simplex, indexed by the vertices of a simplex $`\tau`, at mutual
+distance at most $`d` in barycentric coordinates, where $`0 < d < \delta`, which are {lean}`t`-fat
+at scale $`d`: every combination of their coordinate vectors with coefficients $`v` summing to zero
+has norm at least $`t \, d \sum_a |v(a)|`. Then the secant map of {lean}`g` on the simplex spanned
+by $`p`, the map of $`\tau` that is linear in barycentric coordinates and sends each vertex $`a` to
+$`g(p(a))`, is a $`C^m` immersion of $`\tau` for every $`m`. -/
 theorem exists_pos_forall_isSimplexImmersion_sum_smul (h : IsSimplexImmersion 𝓘(ℝ, E) n g)
     (hn : 1 ≤ n) {t : ℝ} (ht : 0 < t) :
     ∃ δ > 0, ∀ {κ : Type*} {τ : Finset κ} (p : τ → StandardSimplex σ) (d : ℝ), 0 < d → d < δ →

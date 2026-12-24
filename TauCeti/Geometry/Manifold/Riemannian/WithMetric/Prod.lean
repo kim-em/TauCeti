@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Metric copies of Riemannian products
 

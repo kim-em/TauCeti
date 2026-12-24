@@ -9,11 +9,14 @@ public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Topology.Maps.Proper.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.Track
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth tracks and their split differentials
 
-The time-preserving track `(t, x) ↦ (t, F(t, x))` of a smooth isotopy is jointly
+The time-preserving track $`(t, x) \mapsto (t, F(t, x))` of a smooth isotopy is jointly
 smooth. Its differential admits a continuous linear left inverse whenever the
 isotopy has positive differentiability order. For compact sources and Hausdorff
 targets, the track is also a closed topological embedding.
@@ -22,12 +25,12 @@ These results supply the space-time image and its split tangent directions used
 when extending the velocity of an isotopy to an ambient vector field. They apply
 to manifolds with corners and infinite-dimensional models. A split differential
 is not asserted to provide an immersion normal form at boundary points. For boundaryless
-manifolds and a finite-dimensional target model, `ContMDiff.isSmoothEmbedding_fst_prod`
+manifolds and a finite-dimensional target model, {forward}`ContMDiff.isSmoothEmbedding_fst_prod`
 shows that a real-time motion through smooth embeddings has a smoothly embedded track.
 
-Reference: M. Hirsch, *Differential Topology*, Chapter 8, §1, the proof of the
+Reference: M. Hirsch, _Differential Topology_, Chapter 8, §1, the proof of the
 isotopy extension theorem. The differential calculation uses Mathlib's product
-chain rule and `Manifold.IsImmersion.isDiffImmersionAt`.
+chain rule and {name}`Manifold.IsImmersion.isDiffImmersionAt`.
 -/
 
 public section

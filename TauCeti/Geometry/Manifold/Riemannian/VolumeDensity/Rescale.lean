@@ -8,11 +8,13 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Conformal
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Distance
 
+set_option doc.verso true
+
 /-!
 # Intrinsic ball volume under constant metric scaling
 
-Rescaling a Riemannian metric by `c²`, with `c > 0`, multiplies intrinsic distances by `c`
-and volume by `c^dim`. The ball-volume identity retains infinite distances between components.
+Rescaling a Riemannian metric by $`c^2`, with $`c > 0`, multiplies intrinsic distances by $`c`
+and volume by $`c^{\dim}`. The ball-volume identity retains infinite distances between components.
 
 The scaling arguments are adapted from the formalizations in
 [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
@@ -33,7 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
 
-/-- Multiplying a metric by `c²` multiplies the measure of corresponding sets by `c^dim`. -/
+/-- Multiplying a metric by $`c^2` multiplies the measure of corresponding sets by $`c^{\dim}`. -/
 theorem riemannianVolume_rescale_const_sq_apply [LindelofSpace M] {c : ℝ} (hc : 0 < c)
     (s : Set (WithMetric (g.rescale (fun _ ↦ c ^ 2) contMDiff_const
       (fun _ ↦ sq_pos_of_pos hc)))) :
@@ -47,8 +49,10 @@ theorem riemannianVolume_rescale_const_sq_apply [LindelofSpace M] {c : ℝ} (hc 
     (measurableEmbedding_toWithMetric_ofWithMetric g _).map_apply]
   simp only [g.relativeVolumeDensity_homothety hc, withDensity_const, smul_apply, smul_eq_mul]
 
-/-- Under `g ↦ c² g`, the volume of an intrinsic ball of radius `r` is `c^dim` times the old
-volume at radius `r / c`. The equality holds for every extended radius and every component. -/
+/-- Under $`g \mapsto c^2 g`, the volume of an intrinsic ball of radius {lean}`r` is $`c^{\dim}`
+times the old volume at radius $`r / c`. The equality holds for every extended radius and every
+component.
+-/
 theorem riemannianVolume_eball_rescale_const_sq [T3Space M] [LindelofSpace M]
     {c : ℝ} (hc : 0 < c) (x : M) (r : ℝ≥0∞) :
     letI : EMetricSpace (WithMetric g) := .ofRiemannianMetric I (WithMetric g)
@@ -72,8 +76,9 @@ theorem riemannianVolume_eball_rescale_const_sq [T3Space M] [LindelofSpace M]
     ENNReal.lt_div_iff_mul_lt (Or.inl (ENNReal.ofReal_ne_zero_iff.mpr hc))
       (Or.inl ENNReal.ofReal_ne_top), mul_comm]
 
-/-- Under `g ↦ c g`, the volume of an intrinsic ball of radius `r` is `√c^dim` times the old
-volume at radius `r / √c`. The equality holds for every extended radius and every component. -/
+/-- Under $`g \mapsto c g`, the volume of an intrinsic ball of radius {lean}`r` is
+$`\sqrt{c}^{\dim}` times the old volume at radius $`r / \sqrt{c}`. The equality holds for every
+extended radius and every component. -/
 theorem riemannianVolume_eball_rescale_const [T3Space M] [LindelofSpace M]
     {c : ℝ} (hc : 0 < c) (x : M) (r : ℝ≥0∞) :
     letI : EMetricSpace (WithMetric g) := .ofRiemannianMetric I (WithMetric g)
@@ -89,8 +94,8 @@ theorem riemannianVolume_eball_rescale_const [T3Space M] [LindelofSpace M]
   rw [g.rescale_const_sqrt_sq hc] at h
   exact h
 
-/-- Under `g ↦ c² g`, a power-law lower bound for intrinsic ball volumes on radii at most `R`
-holds on radii at most `c * R`. -/
+/-- Under $`g \mapsto c^2 g`, a power-law lower bound for intrinsic ball volumes on radii at most
+{lean}`R` holds on radii at most $`c \cdot R`. -/
 theorem riemannianVolume_eball_lower_bound_rescale_const_sq [T3Space M] [LindelofSpace M]
     {c : ℝ} (hc : 0 < c) {a : ℝ≥0∞} {R : ℝ}
     (hvol : letI : EMetricSpace (WithMetric g) := .ofRiemannianMetric I (WithMetric g)
@@ -123,8 +128,8 @@ theorem riemannianVolume_eball_lower_bound_rescale_const_sq [T3Space M] [Lindelo
   convert h using 1
   rw [mul_left_comm, hscale]
 
-/-- A power-law lower bound for intrinsic ball volumes on radii at most `R` is preserved by
-rescaling the metric by `c > 0`, transferred to radii at most `√c * R`. -/
+/-- A power-law lower bound for intrinsic ball volumes on radii at most {lean}`R` is preserved by
+rescaling the metric by $`c > 0`, transferred to radii at most $`\sqrt{c} \cdot R`. -/
 theorem riemannianVolume_eball_lower_bound_rescale_const [T3Space M] [LindelofSpace M]
     {c : ℝ} (hc : 0 < c) {a : ℝ≥0∞} {R : ℝ}
     (hvol : letI : EMetricSpace (WithMetric g) := .ofRiemannianMetric I (WithMetric g)

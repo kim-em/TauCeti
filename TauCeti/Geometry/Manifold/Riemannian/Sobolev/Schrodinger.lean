@@ -9,74 +9,81 @@ public import Mathlib.MeasureTheory.Function.Holder
 public import TauCeti.Geometry.Manifold.Riemannian.Poisson
 import TauCeti.MeasureTheory.Function.L2Space.Pairing
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schrödinger operators with a nonnegative potential on a closed manifold
 
-Let `M` be a compact connected manifold without boundary, with a continuous Riemannian metric, its
-Riemannian volume `dV` and the Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). For a bounded
-potential `V ∈ L^∞(M)` this file inverts the Schrödinger operator `Δ⁺ + V`, where `Δ⁺ = -div grad`
-is the nonnegative Laplacian, in the weak sense on all of `H¹(M)`, as soon as `V ≥ 0` and
-`∫ V dV > 0`.
+Let $`M` be a compact connected manifold without boundary, with a continuous Riemannian metric, its
+Riemannian volume $`dV` and the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). For a
+bounded potential $`V \in L^{\infty}(M)` this file inverts the Schrödinger operator $`\Delta^+ + V`,
+where $`\Delta^+ = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian, in the
+weak sense on all of $`H^1(M)`, as soon as $`V \ge 0` and $`\int V \, dV > 0`.
 
-The weak form of `Δ⁺w + V w = f`, for `f ∈ L²(M)`, asks for `w ∈ H¹(M)` with
+The weak form of $`\Delta^+w + V w = f`, for $`f \in L^2(M)`, asks for $`w \in H^1(M)` with
 
-`D(w, v) + P_V(w, v) = ∫ f v dV` for every `v ∈ H¹(M)`,
+$`D(w, v) + P_V(w, v) = \int f v \, dV` for every $`v \in H^1(M)`,
 
-where `D` is the Dirichlet form (`TauCeti.Manifold.SobolevH1.dirichletForm`) and
-`P_V(w, v) = ∫ V w v dV` is the potential form (`TauCeti.Manifold.SobolevH1.potentialForm`).
-Unlike the Poisson equation `Δ⁺w = f` (`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`),
-no compatibility condition on `f` is needed and the solution is unique in all of `H¹(M)`: a
-nonnegative potential that is not almost everywhere zero removes the constants from the kernel.
+where $`D` is the Dirichlet form ({name}`TauCeti.Manifold.SobolevH1.dirichletForm`) and
+$`P_V(w, v) = \int V w v \, dV` is the potential form
+({forward}`TauCeti.Manifold.SobolevH1.potentialForm`). Unlike the Poisson equation $`\Delta^+w = f`
+({name}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_eq`), no compatibility condition on
+$`f` is needed and the solution is unique in all of $`H^1(M)`: a nonnegative potential that is not
+almost everywhere zero removes the constants from the kernel.
 
-The key estimate is the coercivity of `D + P_V` in the full `H¹` norm
-(`TauCeti.Manifold.SobolevH1.exists_norm_sq_le_mul_dirichletForm_add_potentialForm`). Write
-`w = w₀ + m` with `m` the mean of `w`, so that `w₀` has integral zero. The Poincaré–Wirtinger
-inequality on `H¹(M)` (`TauCeti.Manifold.SobolevH1.exists_norm_toLp_sq_le`) bounds `‖w₀‖²_{L²}` by
-`D(w, w)`. Since `P_V` is a nonnegative symmetric form,
-`m² ∫ V dV = P_V(m, m) ≤ 2 P_V(w, w) + 2 P_V(w₀, w₀)`, and `P_V(w₀, w₀) ≤ ‖V‖_∞ ‖w₀‖²_{L²}`. So the
-mean is controlled by `D(w, w) + P_V(w, w)` too. The Lax–Milgram theorem then gives existence and
-uniqueness (`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_add_potentialForm_eq`), and
-coercivity bounds the solution, `‖w‖_{H¹} ≤ C ‖f‖_{L²}`
-(`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_of_dirichletForm_add_potentialForm_eq`).
+The key estimate is the coercivity of $`D + P_V` in the full $`H^1` norm
+({forward}`TauCeti.Manifold.SobolevH1.exists_norm_sq_le_mul_dirichletForm_add_potentialForm`). Write
+$`w = w_0 + m` with $`m` the mean of $`w`, so that $`w_0` has integral zero. The Poincaré–Wirtinger
+inequality on $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1.exists_norm_toLp_sq_le`) bounds
+$`\|w_0\|^2_{L^2}` by $`D(w, w)`. Since $`P_V` is a nonnegative symmetric form,
+$`m^2 \int V \, dV = P_V(m, m) \le 2 P_V(w, w) + 2 P_V(w_0, w_0)`, and
+$`P_V(w_0, w_0) \le \|V\|_\infty \|w_0\|^2_{L^2}`. So the mean is controlled by
+$`D(w, w) + P_V(w, w)` too. The Lax–Milgram theorem then gives existence and uniqueness
+({forward}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_add_potentialForm_eq`), and
+coercivity bounds the solution, $`\|w\|_{H^1} \le C \|f\|_{L^2}`
+({forward}`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_of_dirichletForm_add_potentialForm_eq`).
 
 The main example is the gauge-fixing Laplacian of the Seiberg–Witten equations on a closed
-four-manifold. The infinitesimal action `ξ ↦ (-2 dξ, ξ ψ)` of an imaginary function `ξ` at a
-configuration `(A, ψ)` composed with its formal adjoint is `4 Δ⁺ + |ψ|²`, which is `4` times the
-Schrödinger operator with the continuous potential `V = |ψ|² / 4`. This potential is nonnegative,
-and it has positive integral exactly when the spinor `ψ` is not identically zero. The weak inverse
-of this operator on `H¹(M)` is therefore available at every configuration with nonzero spinor.
+four-manifold. The infinitesimal action $`\xi \mapsto (-2 \, d\xi, \xi \psi)` of an imaginary
+function $`\xi` at a configuration $`(A, \psi)` composed with its formal adjoint is
+$`4 \Delta^+ + |\psi|^2`, which is $`4` times the Schrödinger operator with the continuous potential
+$`V = |\psi|^2 / 4`. This potential is nonnegative, and it has positive integral exactly when the
+spinor $`\psi` is not identically zero. The weak inverse of this operator on $`H^1(M)` is therefore
+available at every configuration with nonzero spinor.
 
 ## Main definitions
 
-* `TauCeti.Manifold.SobolevH1.potentialForm V`: the continuous bilinear form
-  `P_V(w, v) = ∫ V w v dV` on `H¹(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.potentialForm` applied to $`V`: the continuous bilinear form
+  $`P_V(w, v) = \int V w v \, dV` on $`H^1(M)`.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.potentialForm_apply`,
-  `TauCeti.Manifold.SobolevH1.potentialForm_ofSmooth`: `P_V(w, v) = ∫ V w v dV`.
-* `TauCeti.Manifold.SobolevH1.dirichletForm_add_potentialForm_ofSmooth_self`: for a continuous
-  potential, `D(v, v) + P_V(v, v) = ∫ ‖∇v‖² + V v² dV` for a smooth function `v`.
-* `TauCeti.Manifold.SobolevH1.dirichletForm_add_potentialForm_ofSmooth_eq_mul_inner`: a smooth
-  eigenfunction of `Δ⁺ + V` is a weak eigenfunction against all of `H¹(M)`.
-* `TauCeti.Manifold.SobolevH1.potentialForm_self_nonneg`,
-  `TauCeti.Manifold.SobolevH1.potentialForm_self_le`: `0 ≤ P_V(w, w) ≤ ‖V‖_∞ ‖w‖²_{L²}` for
-  `V ≥ 0`.
-* `TauCeti.Manifold.SobolevH1.exists_norm_sq_le_mul_dirichletForm_add_potentialForm`: the
-  coercivity estimate `‖w‖²_{H¹} ≤ C (D(w, w) + P_V(w, w))`.
-* `TauCeti.Manifold.SobolevH1.isCoercive_dirichletForm_add_potentialForm`: `D + P_V` is
+* {forward}`TauCeti.Manifold.SobolevH1.potentialForm_apply`,
+  {forward}`TauCeti.Manifold.SobolevH1.potentialForm_ofSmooth`: $`P_V(w, v) = \int V w v \, dV`.
+* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm_add_potentialForm_ofSmooth_self`: for a
+  continuous potential, $`D(v, v) + P_V(v, v) = \int \|\nabla v\|^2 + V v^2 \, dV` for a smooth
+  function $`v`.
+* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm_add_potentialForm_ofSmooth_eq_mul_inner`: a
+  smooth eigenfunction of $`\Delta^+ + V` is a weak eigenfunction against all of $`H^1(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.potentialForm_self_nonneg`,
+  {forward}`TauCeti.Manifold.SobolevH1.potentialForm_self_le`:
+  $`0 \le P_V(w, w) \le \|V\|_\infty \|w\|^2_{L^2}` for $`V \ge 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_norm_sq_le_mul_dirichletForm_add_potentialForm`: the
+  coercivity estimate $`\|w\|^2_{H^1} \le C (D(w, w) + P_V(w, w))`.
+* {forward}`TauCeti.Manifold.SobolevH1.isCoercive_dirichletForm_add_potentialForm`: $`D + P_V` is
   coercive.
-* `TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_add_potentialForm_eq`: existence and
-  uniqueness of the weak solution of `Δ⁺w + V w = f`.
-* `TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_of_dirichletForm_add_potentialForm_eq`:
-  the bound `‖w‖_{H¹} ≤ C ‖f‖_{L²}` on weak solutions.
-* `TauCeti.Manifold.SobolevH1.exists_integral_mul_neg_laplaceBeltrami_add_eq`: the
-  distributional form of the solution, for a `C¹` metric.
+* {forward}`TauCeti.Manifold.SobolevH1.existsUnique_dirichletForm_add_potentialForm_eq`: existence
+  and uniqueness of the weak solution of $`\Delta^+w + V w = f`.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_of_dirichletForm_add_potentialForm_eq`:
+  the bound $`\|w\|_{H^1} \le C \|f\|_{L^2}` on weak solutions.
+* {forward}`TauCeti.Manifold.SobolevH1.exists_integral_mul_neg_laplaceBeltrami_add_eq`: the
+  distributional form of the solution, for a $`C^1` metric.
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Theorem 5.8 (the Lax–Milgram theorem) and Chapter 8 (weak solutions).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press (1996) (the gauge-fixing
@@ -100,23 +107,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The potential form -/
 
-/-- The **potential form** `P_V(w, v) = ∫ V w v dV` of a bounded potential `V` on `H¹(M)`
-(`TauCeti.Manifold.SobolevH1.potentialForm_apply`). Together with the Dirichlet form it is the
-weak form of the Schrödinger operator `Δ⁺ + V`. It is the `L²` pairing of `V w` with `v`, where
-multiplication by `V` acts on `L²(M)` through Hölder's inequality. -/
+/-- The *potential form* $`P_V(w, v) = \int V w v \, dV` of a bounded potential {lean}`V` on
+$`H^1(M)` ({forward}`TauCeti.Manifold.SobolevH1.potentialForm_apply`). Together with the Dirichlet
+form it is the weak form of the Schrödinger operator $`\Delta^+ + V`. It is the $`L^2` pairing of
+$`V w` with $`v`, where multiplication by {lean}`V` acts on $`L^2(M)` through Hölder's inequality.
+-/
 def potentialForm (V : Lp ℝ ∞ (riemannianVolume I M)) :
     SobolevH1 I M →L[ℝ] SobolevH1 I M →L[ℝ] ℝ :=
   (innerSL ℝ).bilinearComp
     (((ContinuousLinearMap.mul ℝ ℝ).holderL (riemannianVolume I M) ∞ 2 2 V).comp toLp) toLp
 
-/-- Unfolding lemma for `TauCeti.Manifold.SobolevH1.potentialForm`: the `L²` pairing of `V w`
-with `v`. -/
+/-- Unfolding lemma for {name}`TauCeti.Manifold.SobolevH1.potentialForm`: the $`L^2` pairing of
+$`V w` with {lean}`v`. -/
 private theorem potentialForm_eq_inner (V : Lp ℝ ∞ (riemannianVolume I M))
     (w v : SobolevH1 I M) :
     potentialForm V w v = ⟪(ContinuousLinearMap.mul ℝ ℝ).holder 2 V (toLp w), toLp v⟫_ℝ :=
   (rfl)
 
-/-- The potential form is `P_V(w, v) = ∫ V w v dV`. -/
+/-- The potential form is $`P_V(w, v) = \int V w v \, dV`. -/
 theorem potentialForm_apply (V : Lp ℝ ∞ (riemannianVolume I M)) (w v : SobolevH1 I M) :
     potentialForm V w v = ∫ x, V x * toLp w x * toLp v x ∂riemannianVolume I M := by
   rw [potentialForm_eq_inner, L2.inner_def]
@@ -140,8 +148,8 @@ theorem potentialForm_self_nonneg {V : Lp ℝ ∞ (riemannianVolume I M)}
   filter_upwards [hV] with x hx
   simpa [mul_assoc] using mul_nonneg hx (mul_self_nonneg (toLp w x))
 
-/-- The absolute value of the potential form is bounded on the diagonal by the `L²` norm:
-`|P_V(w, w)| ≤ ‖V‖_∞ ‖w‖²_{L²}`. -/
+/-- The absolute value of the potential form is bounded on the diagonal by the $`L^2` norm:
+$`|P_V(w, w)| \le \|V\|_\infty \|w\|^2_{L^2}`. -/
 theorem abs_potentialForm_self_le (V : Lp ℝ ∞ (riemannianVolume I M)) (w : SobolevH1 I M) :
     |potentialForm V w w| ≤ ‖V‖ * ‖toLp w‖ ^ 2 := by
   have h := (ContinuousLinearMap.mul ℝ ℝ).norm_holder_apply_apply_le (r := 2) V (toLp w)
@@ -151,12 +159,12 @@ theorem abs_potentialForm_self_le (V : Lp ℝ ∞ (riemannianVolume I M)) (w : S
   have hVw := mul_nonneg (norm_nonneg V) (norm_nonneg (toLp w))
   nlinarith [mul_le_mul_of_nonneg_right hmul hVw, norm_nonneg (toLp w)]
 
-/-- The potential form is bounded above by `‖V‖_∞ ‖w‖²_{L²}`. -/
+/-- The potential form is bounded above by $`\|V\|_\infty \|w\|^2_{L^2}`. -/
 theorem potentialForm_self_le (V : Lp ℝ ∞ (riemannianVolume I M)) (w : SobolevH1 I M) :
     potentialForm V w w ≤ ‖V‖ * ‖toLp w‖ ^ 2 :=
   (le_abs_self _).trans (abs_potentialForm_self_le V w)
 
-/-- The potential form of two smooth functions is `∫ V u v dV`. -/
+/-- The potential form of two smooth functions is $`\int V u v \, dV`. -/
 @[simp]
 theorem potentialForm_ofSmooth (V : Lp ℝ ∞ (riemannianVolume I M)) (u v : C^∞⟮I, M; ℝ⟯) :
     potentialForm V (ofSmooth u) (ofSmooth v) = ∫ x, V x * u x * v x ∂riemannianVolume I M := by
@@ -165,7 +173,7 @@ theorem potentialForm_ofSmooth (V : Lp ℝ ∞ (riemannianVolume I M)) (u v : C^
   filter_upwards [toLp_ofSmooth_ae_eq u, toLp_ofSmooth_ae_eq v] with x hu hv
   rw [hu, hv]
 
-/-- The potential form against a smooth function `φ` is `∫ V w φ dV`. -/
+/-- The potential form against a smooth function {lean}`φ` is $`\int V w \varphi \, dV`. -/
 theorem potentialForm_ofSmooth_right (V : Lp ℝ ∞ (riemannianVolume I M)) (w : SobolevH1 I M)
     (φ : C^∞⟮I, M; ℝ⟯) :
     potentialForm V w (ofSmooth φ) = ∫ x, V x * toLp w x * φ x ∂riemannianVolume I M := by
@@ -174,8 +182,9 @@ theorem potentialForm_ofSmooth_right (V : Lp ℝ ∞ (riemannianVolume I M)) (w 
   filter_upwards [toLp_ofSmooth_ae_eq φ] with x hx
   rw [hx]
 
-/-- For a continuous potential `V` represented by `pV ∈ L^∞(M)`, the Schrödinger form of a smooth
-function `v` is `D(v, v) + P_V(v, v) = ∫ ‖∇v‖² + V v² dV`. -/
+/-- For a continuous potential {lean}`V` represented by {lean}`pV` $`\in L^{\infty}(M)`, the
+Schrödinger form of a smooth function {lean}`v` is
+$`D(v, v) + P_V(v, v) = \int \|\nabla v\|^2 + V v^2 \, dV`. -/
 theorem dirichletForm_add_potentialForm_ofSmooth_self {V : M → ℝ} (hV : Continuous V)
     (pV : Lp ℝ ∞ (riemannianVolume I M)) (hrepV : pV =ᵐ[riemannianVolume I M] V)
     (v : C^∞⟮I, M; ℝ⟯) :
@@ -191,10 +200,11 @@ theorem dirichletForm_add_potentialForm_ofSmooth_self {V : M → ℝ} (hV : Cont
     exact hgrad.integrable_of_compactSpace
   · exact (hV.mul ((map_continuous v).pow 2)).integrable_of_compactSpace
 
-/-- **Smooth eigenfunctions are weak eigenfunctions.** On a closed manifold with a `C¹` metric,
-let `V` be a continuous potential represented by `pV ∈ L^∞(M)`. A smooth solution `g` of
-`Δ⁺g + V g = μ g`, where `Δ⁺ = -div grad`, satisfies `D(z, g) + P_V(z, g) = μ ⟪z, g⟫_{L²}` for
-every `z ∈ H¹(M)`. -/
+/-- *Smooth eigenfunctions are weak eigenfunctions.* On a closed manifold with a $`C^1` metric, let
+{lean}`V` be a continuous potential represented by {lean}`pV` $`\in L^{\infty}(M)`. A smooth
+solution {lean}`g` of $`\Delta^+g + V g = \mu g`, where
+$`\Delta^+ = -\operatorname{div} \operatorname{grad}`, satisfies
+$`D(z, g) + P_V(z, g) = \mu \langle z, g \rangle_{L^2}` for every $`z \in H^1(M)`. -/
 theorem dirichletForm_add_potentialForm_ofSmooth_eq_mul_inner [I.Boundaryless] [IsManifold I ∞ M]
     [T2Space M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] {V : M → ℝ}
     (hV : Continuous V) (pV : Lp ℝ ∞ (riemannianVolume I M))
@@ -224,10 +234,10 @@ theorem dirichletForm_add_potentialForm_ofSmooth_eq_mul_inner [I.Boundaryless] [
 
 variable [I.Boundaryless] [PreconnectedSpace M]
 
-/-- **Coercivity of the Schrödinger form.** On a closed connected manifold with a continuous metric,
-let `V ∈ L^∞(M)` be nonnegative with `∫ V dV > 0`. Then there is a constant `C` such that every
-`w ∈ H¹(M)` satisfies `‖w‖²_{H¹} ≤ C (D(w, w) + P_V(w, w))`, where `D` is the Dirichlet form and
-`P_V(w, w) = ∫ V w² dV`. -/
+/-- *Coercivity of the Schrödinger form.* On a closed connected manifold with a continuous metric,
+let $`V \in L^{\infty}(M)` be nonnegative with $`\int V \, dV > 0`. Then there is a constant $`C`
+such that every $`w \in H^1(M)` satisfies $`\|w\|^2_{H^1} \le C (D(w, w) + P_V(w, w))`, where $`D`
+is the Dirichlet form and $`P_V(w, w) = \int V w^2 \, dV`. -/
 theorem exists_norm_sq_le_mul_dirichletForm_add_potentialForm
     {V : Lp ℝ ∞ (riemannianVolume I M)} (hV₀ : ∀ᵐ x ∂riemannianVolume I M, 0 ≤ V x)
     (hV : 0 < ∫ x, V x ∂riemannianVolume I M) :
@@ -303,8 +313,10 @@ theorem exists_norm_sq_le_mul_dirichletForm_add_potentialForm
   nlinarith [mul_nonneg hvS hP, mul_nonneg (mul_nonneg hvS (mul_nonneg hB hC0)) hP,
     mul_nonneg hC0 hP, mul_nonneg hvS hD]
 
-/-- **The Schrödinger form is coercive.** On a closed connected manifold with a continuous metric,
-`D + P_V` is coercive on `H¹(M)` for every nonnegative `V ∈ L^∞(M)` with `∫ V dV > 0`. -/
+/-- *The Schrödinger form is coercive.* On a closed connected manifold with a continuous metric,
+$`D + P_V` is coercive on $`H^1(M)` for every nonnegative $`V \in L^{\infty}(M)` with
+$`\int V \, dV > 0`.
+-/
 theorem isCoercive_dirichletForm_add_potentialForm {V : Lp ℝ ∞ (riemannianVolume I M)}
     (hV₀ : ∀ᵐ x ∂riemannianVolume I M, 0 ≤ V x) (hV : 0 < ∫ x, V x ∂riemannianVolume I M) :
     IsCoercive (dirichletForm + potentialForm V : SobolevH1 I M →L[ℝ] SobolevH1 I M →L[ℝ] ℝ) := by
@@ -317,10 +329,12 @@ theorem isCoercive_dirichletForm_add_potentialForm {V : Lp ℝ ∞ (riemannianVo
 
 /-! ### The weak Schrödinger equation -/
 
-/-- **The weak Schrödinger equation on a closed manifold.** On a closed connected manifold with a
-continuous metric, let `V ∈ L^∞(M)` be nonnegative with `∫ V dV > 0`. Then for every `f ∈ L²(M)`
-there is exactly one `w ∈ H¹(M)` solving `Δ⁺w + V w = f` weakly, that is, with
-`D(w, v) + ∫ V w v dV = ∫ f v dV` for every `v ∈ H¹(M)`, where `D` is the Dirichlet form. -/
+/-- *The weak Schrödinger equation on a closed manifold.* On a closed connected manifold with a
+continuous metric, let $`V \in L^{\infty}(M)` be nonnegative with $`\int V \, dV > 0`. Then for
+every $`f \in L^2(M)` there is exactly one $`w \in H^1(M)` solving $`\Delta^+w + V w = f` weakly,
+that is, with $`D(w, v) + \int V w v \, dV = \int f v \, dV` for every $`v \in H^1(M)`, where $`D`
+is the Dirichlet form.
+-/
 theorem existsUnique_dirichletForm_add_potentialForm_eq {V : Lp ℝ ∞ (riemannianVolume I M)}
     (hV₀ : ∀ᵐ x ∂riemannianVolume I M, 0 ≤ V x) (hV : 0 < ∫ x, V x ∂riemannianVolume I M)
     (f : Lp ℝ 2 (riemannianVolume I M)) :
@@ -333,10 +347,10 @@ theorem existsUnique_dirichletForm_add_potentialForm_eq {V : Lp ℝ ∞ (riemann
   simpa only [add_apply, hℓ] using
     (isCoercive_dirichletForm_add_potentialForm hV₀ hV).existsUnique_forall_eq ℓ
 
-/-- **The weak inverse of `Δ⁺ + V` is bounded from `L²` to `H¹`.** On a closed connected manifold
-with a continuous metric, let `V ∈ L^∞(M)` be nonnegative with `∫ V dV > 0`. Then there is a
-constant `C` such that every weak solution `w ∈ H¹(M)` of `Δ⁺w + V w = f` satisfies
-`‖w‖_{H¹} ≤ C ‖f‖_{L²}`. -/
+/-- *The weak inverse of $`\Delta^+ + V` is bounded from $`L^2` to $`H^1`.* On a closed connected
+manifold with a continuous metric, let $`V \in L^{\infty}(M)` be nonnegative with
+$`\int V \, dV > 0`. Then there is a constant $`C` such that every weak solution $`w \in H^1(M)` of
+$`\Delta^+w + V w = f` satisfies $`\|w\|_{H^1} \le C \|f\|_{L^2}`. -/
 theorem exists_norm_le_mul_norm_of_dirichletForm_add_potentialForm_eq
     {V : Lp ℝ ∞ (riemannianVolume I M)} (hV₀ : ∀ᵐ x ∂riemannianVolume I M, 0 ≤ V x)
     (hV : 0 < ∫ x, V x ∂riemannianVolume I M) :
@@ -362,10 +376,11 @@ theorem exists_norm_le_mul_norm_of_dirichletForm_add_potentialForm_eq
 variable [IsManifold I ∞ M] [T2Space M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The distributional Schrödinger equation.** On a closed connected manifold with a `C¹`
-metric, let `V ∈ L^∞(M)` be nonnegative with `∫ V dV > 0`, and let `f ∈ L²(M)`. Then there is
-`w ∈ H¹(M)` with `∫ w Δ⁺φ dV + ∫ V w φ dV = ∫ f φ dV` for every smooth function `φ`, where
-`Δ⁺ = -div grad`. -/
+/-- *The distributional Schrödinger equation.* On a closed connected manifold with a $`C^1` metric,
+let $`V \in L^{\infty}(M)` be nonnegative with $`\int V \, dV > 0`, and let $`f \in L^2(M)`. Then
+there is $`w \in H^1(M)` with
+$`\int w \Delta^+\varphi \, dV + \int V w \varphi \, dV = \int f \varphi \, dV` for every smooth
+function $`\varphi`, where $`\Delta^+ = -\operatorname{div} \operatorname{grad}`. -/
 theorem exists_integral_mul_neg_laplaceBeltrami_add_eq {V : Lp ℝ ∞ (riemannianVolume I M)}
     (hV₀ : ∀ᵐ x ∂riemannianVolume I M, 0 ≤ V x) (hV : 0 < ∫ x, V x ∂riemannianVolume I M)
     (f : Lp ℝ 2 (riemannianVolume I M)) :

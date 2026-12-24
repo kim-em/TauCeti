@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth concatenation of isotopies
 
 Concatenate two smooth isotopies by traversing the first in the first quarter of
 the interval and the second in the last quarter. Both motions are stationary on
 an open neighbourhood of the joining time, so their concatenation is jointly smooth.
-This works at finite regularity and at `C^∞`; no analytic concatenation is asserted.
+This works at finite regularity and at $`C^{\infty}`; no analytic concatenation is asserted.
 
-The smoothing uses Mathlib's `Real.smoothTransition`, following the stationary-time
-reparametrization in Hirsch, *Differential Topology*, Chapter 8, §8.1.
+The smoothing uses Mathlib's {name}`Real.smoothTransition`, following the stationary-time
+reparametrization in Hirsch, _Differential Topology_, Chapter 8, §8.1.
 -/
 
 public section
@@ -97,7 +99,7 @@ private theorem contMDiff_concatMotion (F : SmoothIsotopy f₀ f₁)
   exact (F.map_one_left q.2).trans (G.map_zero_left q.2).symm
 
 /-- Concatenate smooth isotopies, making the motion stationary around the join.
-Finite differentiability and `C^∞` are allowed. -/
+Finite differentiability and $`C^{\infty}` are allowed. -/
 def trans (F : SmoothIsotopy f₀ f₁) (G : SmoothIsotopy f₁ f₂) (hn : n ≤ ∞) :
     SmoothIsotopy f₀ f₂ where
   toContMDiffMap := ⟨concatMotion F G, contMDiff_concatMotion F G hn⟩
@@ -160,7 +162,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] {n : ℕ∞ω}
   {f₀ f₁ f₂ : C^n⟮I, M; J, N⟯}
 
-/-- Smooth isotopy is transitive at finite regularity and at `C^∞`. -/
+/-- Smooth isotopy is transitive at finite regularity and at $`C^{\infty}`. -/
 theorem trans (h₀₁ : SmoothIsotopic f₀ f₁) (h₁₂ : SmoothIsotopic f₁ f₂) (hn : n ≤ ∞) :
     SmoothIsotopic f₀ f₂ := by
   obtain ⟨F⟩ := smoothIsotopic_def.mp h₀₁

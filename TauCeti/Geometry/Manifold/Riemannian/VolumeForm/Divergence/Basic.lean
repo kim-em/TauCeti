@@ -13,40 +13,44 @@ import TauCeti.LinearAlgebra.Alternating.Uncurry.Fin
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Divergence
 import TauCeti.Geometry.Manifold.VectorField.CoordinateFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divergence and the Riemannian volume form
 
-On an oriented Riemannian manifold with volume form `dV`, the divergence of a vector field `X`,
+On an oriented Riemannian manifold with volume form $`dV`, the divergence of a vector field $`X`,
 defined as the trace of its Levi-Civita covariant derivative, is characterized by
 
-`d (ι_X dV) = (div X) dV`.
+$`d(\iota_X dV) = (\operatorname{div} X)\, dV`.
 
-This is the form-level description of the divergence: `ι_X dV` is the flux form of `X`, and the
-identity is what turns Stokes' theorem for `ι_X dV` into the divergence theorem. The divergence
-itself is defined without reference to an orientation; reversing the orientation changes the sign
-of both `dV` and `ι_X dV`.
+This is the form-level description of the divergence: $`\iota_X dV` is the flux form of $`X`, and
+the identity is what turns Stokes' theorem for $`\iota_X dV` into the divergence theorem. The
+divergence itself is defined without reference to an orientation; reversing the orientation changes
+the sign of both $`dV` and $`\iota_X dV`.
 
-The proof is a computation in the coordinate frame `e₁, …, eₙ` of a chart. There
-`dV(e₁, …, eₙ) = ±ρ` with `ρ = √det (gᵢⱼ)` and a locally constant sign, and contracting `X` into
-`dV` and evaluating on the frame with `eᵢ` removed gives `±(-1)^(i-1) ρ Xⁱ`. Since coordinate
-vector fields commute, the invariant formula for the exterior derivative reduces to
-`d (ι_X dV)(e₁, …, eₙ) = ± ∑ᵢ ∂ᵢ (ρ Xⁱ)`, which is `± ρ div X` by the coordinate formula for the
-divergence. The identity holds at every point where `X` is differentiable, including boundary and
-corner points.
+The proof is a computation in the coordinate frame $`e_1, \ldots, e_n` of a chart. There
+$`\operatorname{dV}(e_1, \ldots, e_n) = \pm\rho` with $`\rho = \sqrt{d}et (g_{ij})` and a locally
+constant sign, and contracting $`X` into $`dV` and evaluating on the frame with $`e_i` removed gives
+$`\pm(-1)^{i-1} \rho X^i`. Since coordinate vector fields commute, the invariant formula for the
+exterior derivative reduces to
+$`d(\iota_X dV)(e_1, \ldots, e_n) = \pm \sum_i \partial_i (\rho X^i)`, which is
+$`\pm \rho \operatorname{div} X` by the coordinate formula for the divergence. The identity holds at
+every point where $`X` is differentiable, including boundary and corner points.
 
 ## Main results
 
-* `TauCeti.mextDeriv_interior_riemannianVolumeForm_apply`: `d (ι_X dV) = (div X) dV` at a point
-  where `X` is differentiable.
-* `TauCeti.mextDeriv_interior_riemannianVolumeForm`: the same identity for a differentiable
+* {forward}`TauCeti.mextDeriv_interior_riemannianVolumeForm_apply`:
+  $`d(\iota_X dV) = (\operatorname{div} X)\, dV` at a point where $`X` is differentiable.
+* {forward}`TauCeti.mextDeriv_interior_riemannianVolumeForm`: the same identity for a differentiable
   vector field, as an equality of forms.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Chapter 16, the divergence of a vector field on an oriented Riemannian manifold.
-* John M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* John M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 5, the divergence as the trace of the covariant derivative.
 -/
 
@@ -66,9 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] {m : ℕ}
 
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- Near `x`, contracting `X` into the volume form and evaluating on the coordinate frame with its
-`i`-th vector removed gives `(-1)^i c ρ Xⁱ`, where `Xⁱ` is the `i`-th coordinate of `X` and
-`c ρ` is the volume of the frame. -/
+/-- Near {lean}`x`, contracting {lean}`X` into the volume form and evaluating on the coordinate
+frame with its $`i`-th vector removed gives $`(-1)^i c \rho X^i`, where $`X^i` is the $`i`-th
+coordinate of {lean}`X` and $`c \rho` is the volume of the frame. -/
 private theorem eventually_interior_riemannianVolumeForm_removeNth
     (o : Manifold.Orientation I M (Fin (m + 1))) (σ : Fin (finrank ℝ E) ≃ Fin (m + 1))
     (X : (x : M) → TangentSpace I x) {x : M} {c : ℝ}
@@ -93,8 +97,8 @@ private theorem eventually_interior_riemannianVolumeForm_removeNth
   rw [RoughForm.interior_apply]
   linear_combination h
 
-/-- The directional derivative of `(ι_X dV)(e₁, …, êᵢ, …, eₙ)` along `eᵢ` at `x` is
-`(-1)^i c ∂ᵢ (ρ Xⁱ)`. -/
+/-- The directional derivative of $`(\iota_X dV)(e_1, \ldots, \hat{e}_i, \ldots, e_n)` along $`e_i`
+at {lean}`x` is $`(-1)^i c\, \partial_i (\rho X^i)`. -/
 private theorem mvfderiv_interior_riemannianVolumeForm_removeNth
     (o : Manifold.Orientation I M (Fin (m + 1))) (σ : Fin (finrank ℝ E) ≃ Fin (m + 1))
     {X : (x : M) → TangentSpace I x} {x : M} {c : ℝ}
@@ -123,9 +127,10 @@ private theorem mvfderiv_interior_riemannianVolumeForm_removeNth
     ((eventually_interior_riemannianVolumeForm_removeNth o σ X hc).mono fun y hy ↦ hy i)]
   exact congrArg (fun L ↦ L (chartLocalFrame x (σ.symm i) x)) h
 
-/-- **The divergence through the volume form.** At a point where the vector field `X` is
-differentiable, the exterior derivative of the contraction of `X` into the Riemannian volume form
-is the divergence of `X` times the volume form: `d (ι_X dV) = (div X) dV`. -/
+/-- *The divergence through the volume form.* At a point where the vector field {lean}`X` is
+differentiable, the exterior derivative of the contraction of {lean}`X` into the Riemannian volume
+form is the divergence of {lean}`X` times the volume form:
+$`d(\iota_X dV) = (\operatorname{div} X)\, dV`. -/
 theorem mextDeriv_interior_riemannianVolumeForm_apply
     (o : Manifold.Orientation I M (Fin (m + 1))) {X : (x : M) → TangentSpace I x} {x : M}
     (hX : MDifferentiableAt I I.tangent (fun y ↦ (X y : TangentBundle I M)) x) :
@@ -173,9 +178,9 @@ theorem mextDeriv_interior_riemannianVolumeForm_apply
     hc.self_of_nhds]
   ring
 
-/-- **The divergence through the volume form.** For a differentiable vector field `X`, the
-exterior derivative of the contraction of `X` into the Riemannian volume form is the divergence of
-`X` times the volume form: `d (ι_X dV) = (div X) dV`. -/
+/-- *The divergence through the volume form.* For a differentiable vector field {lean}`X`, the
+exterior derivative of the contraction of {lean}`X` into the Riemannian volume form is the
+divergence of {lean}`X` times the volume form: $`d(\iota_X dV) = (\operatorname{div} X)\, dV`. -/
 theorem mextDeriv_interior_riemannianVolumeForm (o : Manifold.Orientation I M (Fin (m + 1)))
     {X : (x : M) → TangentSpace I x}
     (hX : MDifferentiable I I.tangent (fun y ↦ (X y : TangentBundle I M))) :

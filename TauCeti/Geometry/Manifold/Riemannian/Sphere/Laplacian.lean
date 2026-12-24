@@ -22,55 +22,62 @@ import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Gradient
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Immersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hessian, Laplace–Beltrami operator, and polar Laplacian on the round sphere
 
-For an ambient function `F : E → ℝ` that is `C²` at a point `p` of the unit sphere `Sⁿ ⊂ E`
-(`dim E = n + 1`), the Gauss formula for the isometric immersion `Sⁿ → E` expresses the round scalar
-Hessian of the restriction `F ∘ (↑)` as
+For an ambient function $`F : E \to \mathbb{R}` that is $`C^2` at a point $`p` of the unit sphere
+$`S^n \subset E` ($`\dim E = n + 1`), the Gauss formula for the isometric immersion $`S^n \to E`
+expresses the round scalar Hessian of the restriction $`F \circ (\uparrow)` as
 
-`Hess_{Sⁿ}(F|_{Sⁿ})(p)(v, w) = D²F(p)(v, w) - ⟪∇F(p), p⟫ ⟪v, w⟫`,
+$`\operatorname{Hess}_{S^n}(F|_{S^n})(p)(v, w) = D^2F(p)(v, w) - \langle \nabla F(p), p \rangle \langle v, w \rangle`,
 
-where tangent vectors are read in `E` through the differential of the inclusion. Tracing over an
-orthonormal basis of `T_p Sⁿ` extended by the unit normal `p` to an orthonormal basis of `E` gives
-the ambient restriction formula for the round Laplace–Beltrami operator `Δ_{Sⁿ} = div ∘ grad`:
+where tangent vectors are read in $`E` through the differential of the inclusion. Tracing over an
+orthonormal basis of $`T_p S^n` extended by the unit normal $`p` to an orthonormal basis of $`E`
+gives the ambient restriction formula for the round Laplace–Beltrami operator
+$`\Delta_{S^n} = \operatorname{div} \circ \operatorname{grad}`:
 
-`Δ_{Sⁿ}(F|_{Sⁿ})(p) = Δ_E F(p) - D²F(p)(p, p) - n ⟪∇F(p), p⟫`.
+$`\Delta_{S^n}(F|_{S^n})(p) = \Delta_E F(p) - D^2F(p)(p, p) - n \langle \nabla F(p), p \rangle`.
 
-When `F` is positively homogeneous of real degree `μ` along the ray `t • p` near `t = 1`, Euler's
-identities `⟪∇F(p), p⟫ = μ F(p)` and `D²F(p)(p, p) = μ (μ - 1) F(p)` collapse this to
+When $`F` is positively homogeneous of real degree $`\mu` along the ray $`t \cdot p` near $`t = 1`,
+Euler's identities $`\langle \nabla F(p), p \rangle = \mu F(p)` and
+$`D^2F(p)(p, p) = \mu (\mu - 1) F(p)` collapse this to
 
-`Δ_{Sⁿ}(F|_{Sⁿ})(p) = Δ_E F(p) - μ (μ + n - 1) F(p)`.
+$`\Delta_{S^n}(F|_{S^n})(p) = \Delta_E F(p) - \mu (\mu + n - 1) F(p)`.
 
-Conversely, extending a function `f : Sⁿ → ℝ` radially to `E` by `TauCeti.sphereExtend f` yields
-the polar decomposition of the Euclidean Laplacian away from `0`:
+Conversely, extending a function $`f : S^n \to \mathbb{R}` radially to $`E` by
+{name}`TauCeti.sphereExtend` applied to $`f` yields the polar decomposition of the Euclidean
+Laplacian away from $`0`:
 
-`Δ_E (y ↦ g ‖y‖ * sphereExtend f y)(x) =
-  (g''(‖x‖) + n g'(‖x‖) / ‖x‖) sphereExtend f x + g(‖x‖) Δ_{Sⁿ} f (x / ‖x‖) / ‖x‖²`,
+$`\Delta_E (y \mapsto g(\|y\|) \operatorname{sphereExtend}(f, y))(x) = (g''(\|x\|) + n g'(\|x\|) / \|x\|) \operatorname{sphereExtend}(f, x) + g(\|x\|) \Delta_{S^n} f(x / \|x\|) / \|x\|^2`,
 
-and for radial power profiles `‖y‖ ^ μ * sphereExtend f y`,
+and for radial power profiles $`\|y\|^{\mu} \operatorname{sphereExtend}(f, y)`,
 
-`Δ_E (y ↦ ‖y‖ ^ μ * sphereExtend f y)(x) =
-  ‖x‖ ^ (μ - 2) (μ (μ + n - 1) sphereExtend f x + Δ_{Sⁿ} f (x / ‖x‖))`.
+$`\Delta_E (y \mapsto \|y\|^{\mu} \operatorname{sphereExtend}(f, y))(x) = \|x\|^{\mu - 2} (\mu (\mu + n - 1) \operatorname{sphereExtend}(f, x) + \Delta_{S^n} f(x / \|x\|))`.
 
 ## Main results
 
-* `TauCeti.hessian_comp_coe_sphere`, `TauCeti.hessian_inner_coe_sphere`,
-  `TauCeti.hessian_sphereHeight`: round Hessian of `F ∘ (↑)` and of linear height functions
-  `p ↦ ⟪a, p⟫`.
-* `TauCeti.laplaceBeltrami_comp_coe_sphere`, `TauCeti.laplaceBeltrami_inner_coe_sphere`: round
-  Laplace–Beltrami operator of `F ∘ (↑)` and of linear height functions (`-n ⟪a, p⟫`).
-* `TauCeti.laplaceBeltrami_comp_coe_sphere_of_smul`: Euler homogeneity formula
-  `Δ_{Sⁿ}(F|_{Sⁿ})(p) = Δ_E F(p) - μ (μ + n - 1) F(p)`.
-* `TauCeti.laplacian_sphereExtend`, `TauCeti.laplacian_comp_norm_mul_sphereExtend`,
-  `TauCeti.laplacian_norm_rpow_mul_sphereExtend`: polar decomposition of the Euclidean Laplacian.
+* {forward}`TauCeti.hessian_comp_coe_sphere`, {forward}`TauCeti.hessian_inner_coe_sphere`,
+  {forward}`TauCeti.hessian_sphereHeight`: round Hessian of $`F \circ (\uparrow)` and of linear
+  height functions $`p \mapsto \langle a, p \rangle`.
+* {forward}`TauCeti.laplaceBeltrami_comp_coe_sphere`,
+  {forward}`TauCeti.laplaceBeltrami_inner_coe_sphere`: round Laplace–Beltrami operator of
+  $`F \circ (\uparrow)` and of linear height functions ($`-n \langle a, p \rangle`).
+* {forward}`TauCeti.laplaceBeltrami_comp_coe_sphere_of_smul`: Euler homogeneity formula
+  $`\Delta_{S^n}(F|_{S^n})(p) = \Delta_E F(p) - \mu (\mu + n - 1) F(p)`.
+* {forward}`TauCeti.laplacian_sphereExtend`,
+  {forward}`TauCeti.laplacian_comp_norm_mul_sphereExtend`,
+  {forward}`TauCeti.laplacian_norm_rpow_mul_sphereExtend`: polar decomposition of the Euclidean
+  Laplacian.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapters 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapters 2
   and 8 (Gauss formula and the round Laplacian).
-* M. E. Taylor, *Partial Differential Equations II*, 2nd ed., Springer (2011), Chapter 8, §4
+* M. E. Taylor, _Partial Differential Equations II_, 2nd ed., Springer (2011), Chapter 8, §4
   (polar coordinates and the spherical Laplacian).
 -/
 
@@ -92,9 +99,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 local notation "ι" => ((↑) : sphere (0 : E) 1 → E)
 
-/-- **Round Hessian of a restricted ambient function.** For `F : E → ℝ` that is `C²` at `p ∈ Sⁿ`,
-the scalar Hessian of `F ∘ (↑)` for the round metric is the ambient second derivative on the
-pushforward tangent vectors minus `⟪∇ F p, p⟫` times the round metric. -/
+/-- *Round Hessian of a restricted ambient function.* For $`F : E \to \mathbb{R}` that is $`C^2` at
+$`p \in S^n`, the scalar Hessian of $`F \circ (\uparrow)` for the round metric is the ambient second
+derivative on the pushforward tangent vectors minus {lean}`⟪∇ F p, p⟫` times the round metric. -/
 theorem hessian_comp_coe_sphere [CompleteSpace E] {F : E → ℝ} {p : sphere (0 : E) 1}
     (hF : ContDiffAt ℝ 2 F p) (v w : TangentSpace (𝓡 n) p) :
     Manifold.hessian (𝓡 n) (F ∘ ι) p v w =
@@ -138,8 +145,8 @@ theorem hessian_comp_coe_sphere [CompleteSpace E] {F : E → ℝ} {p : sphere (0
     inner_coe_mvfderiv_subtypeVal_sphere, mul_zero, add_zero, inner_fderiv_gradient,
     ← inner_tangentSpace_sphere]
 
-/-- The round Hessian of the height function `q ↦ ⟪a, q⟫` at `p ∈ Sⁿ` is `-⟪a, p⟫` times the round
-metric. -/
+/-- The round Hessian of the height function {lean}`fun q : sphere (0 : E) 1 ↦ ⟪a, (q : E)⟫` at
+$`p \in S^n` is {lean}`-⟪a, p⟫` times the round metric. -/
 theorem hessian_inner_coe_sphere (a : E) (p : sphere (0 : E) 1) (v w : TangentSpace (𝓡 n) p) :
     Manifold.hessian (𝓡 n) (fun q : sphere (0 : E) 1 ↦ inner ℝ a (q : E)) p v w =
       -inner ℝ a (p : E) * inner ℝ v w := by
@@ -151,8 +158,8 @@ theorem hessian_inner_coe_sphere (a : E) (p : sphere (0 : E) 1) (v w : TangentSp
     (innerSL ℝ a).iteratedFDeriv_add_two 0 (p : E)]
   simp
 
-/-- The round Hessian of the height function `TauCeti.sphereHeight v` at `x ∈ Sⁿ` is
-`-sphereHeight v x` times the round metric. -/
+/-- The round Hessian of the height function {lean}`TauCeti.sphereHeight v` at $`x \in S^n` is
+{lean}`-sphereHeight v x` times the round metric. -/
 theorem hessian_sphereHeight (v x : sphere (0 : E) 1) (u w : TangentSpace (𝓡 n) x) :
     Manifold.hessian (𝓡 n) (sphereHeight v) x u w = -sphereHeight v x * inner ℝ u w := by
   have hfun : sphereHeight v = fun y : sphere (0 : E) 1 ↦ inner ℝ (v : E) (y : E) :=
@@ -160,8 +167,9 @@ theorem hessian_sphereHeight (v x : sphere (0 : E) 1) (u w : TangentSpace (𝓡 
   rw [hfun]
   exact hessian_inner_coe_sphere _ x u w
 
-/-- **Round Laplace–Beltrami of a restricted ambient function.** For `F : E → ℝ` that is `C²` at
-`p ∈ Sⁿ`, `Δ_{Sⁿ}(F|_{Sⁿ})(p) = Δ_E F(p) - D²F(p)(p, p) - n ⟪∇ F p, p⟫`. -/
+/-- *Round Laplace–Beltrami of a restricted ambient function.* For $`F : E \to \mathbb{R}` that is
+$`C^2` at $`p \in S^n`,
+$`\Delta_{S^n}(F|_{S^n})(p) = \Delta_E F(p) - D^2F(p)(p, p) - n \langle \nabla F(p), p \rangle`. -/
 theorem laplaceBeltrami_comp_coe_sphere [FiniteDimensional ℝ E] {F : E → ℝ}
     {p : sphere (0 : E) 1} (hF : ContDiffAt ℝ 2 F p) :
     Manifold.laplaceBeltrami (𝓡 n) (F ∘ ι) p =
@@ -191,8 +199,9 @@ theorem laplaceBeltrami_comp_coe_sphere [FiniteDimensional ℝ E] {F : E → ℝ
     nsmul_eq_mul, hΔ]
   ring
 
-/-- The height function `q ↦ ⟪a, q⟫` on `Sⁿ` is a round Laplace–Beltrami eigenfunction with
-eigenvalue `-n`: `Δ_{Sⁿ}(⟪a, ·⟫)(p) = -n ⟪a, p⟫`. -/
+/-- The height function {lean}`fun q : sphere (0 : E) 1 ↦ ⟪a, (q : E)⟫` on $`S^n` is a round
+Laplace–Beltrami eigenfunction with eigenvalue $`-n`:
+$`\Delta_{S^n}(\langle a, \cdot \rangle)(p) = -n \langle a, p \rangle`. -/
 theorem laplaceBeltrami_inner_coe_sphere (a : E) (p : sphere (0 : E) 1) :
     Manifold.laplaceBeltrami (𝓡 n) (fun q : sphere (0 : E) 1 ↦ inner ℝ a (q : E)) p =
       -(n : ℝ) * inner ℝ a (p : E) := by
@@ -201,9 +210,9 @@ theorem laplaceBeltrami_inner_coe_sphere (a : E) (p : sphere (0 : E) 1) :
     (hessian_inner_coe_sphere a p), hdim]
   ring
 
-/-- **Euler homogeneity reduction for the round Laplace–Beltrami operator.** If `F : E → ℝ` is `C²`
-at `p ∈ Sⁿ` and satisfies `F (t • p) = t ^ μ * F p` for `t` near `1`, then
-`Δ_{Sⁿ}(F|_{Sⁿ})(p) = Δ_E F(p) - μ (μ + n - 1) F(p)`. -/
+/-- *Euler homogeneity reduction for the round Laplace–Beltrami operator.* If
+$`F : E \to \mathbb{R}` is $`C^2` at $`p \in S^n` and satisfies $`F(t \cdot p) = t^{\mu} \cdot F(p)`
+for $`t` near $`1`, then $`\Delta_{S^n}(F|_{S^n})(p) = \Delta_E F(p) - \mu (\mu + n - 1) F(p)`. -/
 theorem laplaceBeltrami_comp_coe_sphere_of_smul [FiniteDimensional ℝ E] {F : E → ℝ}
     {p : sphere (0 : E) 1} {μ : ℝ} (hF : ContDiffAt ℝ 2 F p)
     (hsmul : (fun t : ℝ ↦ F (t • (p : E))) =ᶠ[𝓝 (1 : ℝ)] fun t ↦ t ^ μ * F p) :
@@ -235,15 +244,16 @@ theorem laplaceBeltrami_comp_coe_sphere_of_smul [FiniteDimensional ℝ E] {F : E
 
 end AmbientRestriction
 
-/-! ### Polar decomposition of the Euclidean Laplacian via `sphereExtend` -/
+/-! ### Polar decomposition of the Euclidean Laplacian via {name}`sphereExtend` -/
 
 section PolarLaplacian
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] [FiniteDimensional ℝ E]
 
-/-- **Euclidean Laplacian of a `0`-homogeneous radial extension.** For `x ≠ 0` and `f : Sⁿ → ℝ`
-that is `C²` at `x / ‖x‖`, `Δ (sphereExtend f) x = Δ_{Sⁿ} f (x / ‖x‖) / ‖x‖²`. -/
+/-- *Euclidean Laplacian of a $`0`-homogeneous radial extension.* For $`x \ne 0` and
+$`f : S^n \to \mathbb{R}` that is $`C^2` at $`x / \|x\|`,
+$`\Delta(\operatorname{sphereExtend}(f))(x) = \Delta_{S^n} f(x / \|x\|) / \|x\|^2`. -/
 theorem laplacian_sphereExtend {f : sphere (0 : E) 1 → ℝ} {x : E} (hx : x ≠ 0)
     (hf : ContMDiffAt (𝓡 n) 𝓘(ℝ) 2 f
       ⟨NormedSpace.normalize x, mem_sphere_zero_iff_norm.2 (NormedSpace.norm_normalize hx)⟩) :
@@ -274,8 +284,8 @@ theorem laplacian_sphereExtend {f : sphere (0 : E) 1 → ℝ} {x : E} (hx : x �
   rw [hfun, hx_eq, smul_eq_mul] at hscale
   rw [hunit, hscale, mul_div_cancel_left₀ _ (pow_ne_zero 2 hr.ne')]
 
-/-- **Polar decomposition of the Euclidean Laplacian** for a radial-angular product
-`y ↦ g ‖y‖ * sphereExtend f y` away from the origin. -/
+/-- *Polar decomposition of the Euclidean Laplacian* for a radial-angular product
+{lean}`fun y : E ↦ g ‖y‖ * sphereExtend f y` away from the origin. -/
 theorem laplacian_comp_norm_mul_sphereExtend {g : ℝ → ℝ} {f : sphere (0 : E) 1 → ℝ} {x : E}
     (hx : x ≠ 0) (hg : ContDiffAt ℝ 2 g ‖x‖)
     (hf : ContMDiffAt (𝓡 n) 𝓘(ℝ) 2 f
@@ -301,8 +311,8 @@ theorem laplacian_comp_norm_mul_sphereExtend {g : ℝ → ℝ} {f : sphere (0 : 
     hdim]
   ring
 
-/-- **Polar Laplacian of a homogeneous radial-angular product** `y ↦ ‖y‖ ^ μ * sphereExtend f y`
-away from the origin (`μ ∈ ℝ`). -/
+/-- *Polar Laplacian of a homogeneous radial-angular product*
+{lean}`fun y : E ↦ ‖y‖ ^ μ * sphereExtend f y` away from the origin ($`\mu \in \mathbb{R}`). -/
 theorem laplacian_norm_rpow_mul_sphereExtend (μ : ℝ) {f : sphere (0 : E) 1 → ℝ} {x : E}
     (hx : x ≠ 0)
     (hf : ContMDiffAt (𝓡 n) 𝓘(ℝ) 2 f

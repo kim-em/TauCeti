@@ -11,61 +11,68 @@ public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian
 import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Naturality
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witten Laplacian under local isometries
 
-Let `φ : M → N` be an orientation-preserving local Riemannian isometry between oriented
-Riemannian manifolds of the same dimension, and `f` a smooth function on `N`. Pullback along `φ`
-carries the Witten operators of `f` on `N` to those of `f ∘ φ` on `M`:
+Let $`\varphi : M \to N` be an orientation-preserving local Riemannian isometry between oriented
+Riemannian manifolds of the same dimension, and $`f` a smooth function on $`N`. Pullback along
+$`\varphi` carries the Witten operators of $`f` on $`N` to those of $`f \circ \varphi` on $`M`:
 
-* the Witten differential, `d_t^{f ∘ φ} φ^* α = φ^* d_t^f α`, for every smooth map `φ`
-  (`TauCeti.wittenExtDerivₗ_mpullback`);
-* the Witten codifferential, `d_t^{*, f ∘ φ} φ^* β = φ^* d_t^{*, f} β`
-  (`TauCeti.IsLocalRiemannianIsometry.wittenCodifferential_mpullback`), since multiplication by
-  `e^{± t f}` and the codifferential both commute with pullback;
-* the Witten Laplacian, `Δ_t^{f ∘ φ} φ^* α = φ^* Δ_t^f α`
-  (`TauCeti.IsLocalRiemannianIsometry.wittenLaplacian_mpullback`).
+* the Witten differential, $`d_t^{f \circ \varphi} \varphi^* \alpha = \varphi^* d_t^f \alpha`, for
+  every smooth map $`\varphi` ({name}`TauCeti.wittenExtDerivₗ_mpullback`);
+* the Witten codifferential,
+  $`d_t^{*, f \circ \varphi} \varphi^* \beta = \varphi^* d_t^{*, f} \beta`
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.wittenCodifferential_mpullback`), since
+  multiplication by $`e^{\pm t f}` and the codifferential both commute with pullback;
+* the Witten Laplacian, $`\Delta_t^{f \circ \varphi} \varphi^* \alpha = \varphi^* \Delta_t^f \alpha`
+  ({forward}`TauCeti.IsLocalRiemannianIsometry.wittenLaplacian_mpullback`).
 
-If `φ` is moreover an open embedding, the `L²` pairing of forms is preserved as well, so the
-quadratic form of the Witten Laplacian is transported:
+If $`\varphi` is moreover an open embedding, the $`L^2` pairing of forms is preserved as well, so
+the quadratic form of the Witten Laplacian is transported:
 
-`∫_M ⟨Δ_t^{f ∘ φ} φ^* α, φ^* α⟩ vol_M = ∫_N ⟨Δ_t^f α, α⟩ vol_N`
+$`\int_M \langle\Delta_t^{f \circ \varphi} \varphi^* \alpha, \varphi^* \alpha\rangle \operatorname{vol}_M = \int_N \langle\Delta_t^f \alpha, \alpha\rangle \operatorname{vol}_N`
 
-for forms `α` with `⟨Δ_t^f α, α⟩` supported in the image of `φ`
-(`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback`). In Witten's
-analytic proof of the Morse inequalities, the quadratic form of `Δ_t` is localized near the
-critical points of a Morse function by the IMS formula
-(`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`). When the metric is Euclidean near
-each critical point, this transport along an isometric chart `φ` reduces each localized piece to
-the quadratic form of the Witten Laplacian of `f ∘ φ` on the model side. On the whole model space,
-in every positive degree, the Hessian term of that Witten Laplacian is described by Witten's frame
-formula (`TauCeti.wittenHessianEnd_apply`). For a chart
-`φ : U → M` from an open subset `U` of a Euclidean space `V`, combining the transport along `φ`
-with the transport along the inclusion of `U` in `V` shows that the quadratic form of the Witten
-Laplacian and the squared `L²` norm of a form supported in the image of `φ` equal those of any form
-on `V` supported in `U` with the same pullback to `U`
-(`integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq` in the
-`TauCeti.IsLocalRiemannianIsometry` namespace).
+for forms $`\alpha` with $`\langle\Delta_t^f \alpha, \alpha\rangle` supported in the image of
+$`\varphi`
+({forward}`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback`). In
+Witten's analytic proof of the Morse inequalities, the quadratic form of $`\Delta_t` is localized
+near the critical points of a Morse function by the IMS formula
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Localization")}`TauCeti.sum_integralTopForm_inner_wittenLaplacian_funSMulₗ`).
+When the metric is Euclidean near each critical point, this transport along an isometric chart
+$`\varphi` reduces each localized piece to the quadratic form of the Witten Laplacian of
+$`f \circ \varphi` on the model side. On the whole model space, in every positive degree, the
+Hessian term of that Witten Laplacian is described by Witten's frame formula
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Frame")}`TauCeti.wittenHessianEnd_apply`).
+For a chart $`\varphi : U \to M` from an open subset $`U` of a Euclidean space $`V`, combining the
+transport along $`\varphi` with the transport along the inclusion of $`U` in $`V` shows that the
+quadratic form of the Witten Laplacian and the squared $`L^2` norm of a form supported in the image
+of $`\varphi` equal those of any form on $`V` supported in $`U` with the same pullback to $`U`
+({forward (full := TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq)}`integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq`
+in the {name}`TauCeti.IsLocalRiemannianIsometry` namespace).
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.wittenCodifferential_mpullback`: the Witten codifferential
-  commutes with pullback along an orientation-preserving local isometry.
-* `TauCeti.IsLocalRiemannianIsometry.wittenLaplacian_mpullback`: so does the Witten Laplacian.
-* `TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback`: an
+* {forward}`TauCeti.IsLocalRiemannianIsometry.wittenCodifferential_mpullback`: the Witten
+  codifferential commutes with pullback along an orientation-preserving local isometry.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.wittenLaplacian_mpullback`: so does the Witten
+  Laplacian.
+* {forward}`TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_mpullback`: an
   orientation-preserving local isometry which is an open embedding transports the quadratic form
   of the Witten Laplacian.
-* `integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq` (in the
-  `TauCeti.IsLocalRiemannianIsometry` namespace): for an isometric chart `φ : U → M` from an open
-  subset `U` of a Euclidean space `V`, the quadratic form of the Witten Laplacian and the squared
-  `L²` norm of a form on `M` supported in the image of `φ` equal those of any form on `V`
-  supported in `U` with the same pullback to `U`.
+* {forward (full := TauCeti.IsLocalRiemannianIsometry.integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq)}`integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq`
+  (in the {name}`TauCeti.IsLocalRiemannianIsometry` namespace): for an isometric chart
+  $`\varphi : U \to M` from an open subset $`U` of a Euclidean space $`V`, the quadratic form of the
+  Witten Laplacian and the squared $`L^2` norm of a form on $`M` supported in the image of
+  $`\varphi` equal those of any form on $`V` supported in $`U` with the same pullback to $`U`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (the localization of the Witten Laplacian near the critical points).
 -/
 
@@ -93,7 +100,8 @@ variable {E H M F H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topo
   {φ : M → N}
 
 /-- The Witten codifferential commutes with pullback along an orientation-preserving local
-Riemannian isometry `φ`: `d_t^{*, f ∘ φ} φ^* β = φ^* d_t^{*, f} β`. -/
+Riemannian isometry {lean}`φ`:
+$`d_t^{*, f \circ \varphi} \varphi^* \beta = \varphi^* d_t^{*, f} \beta`. -/
 theorem wittenCodifferential_mpullback (hφ : IsLocalRiemannianIsometry I J φ)
     (ho : ∀ x, o.IsOrientationPreservingAt o' φ x) (f : C^∞⟮J, N; ℝ⟯) (t : ℝ)
     (hkl : k + 1 + l = m) (β : SmoothForm J N ℝ (k + 1)) :
@@ -104,7 +112,7 @@ theorem wittenCodifferential_mpullback (hφ : IsLocalRiemannianIsometry I J φ)
     hφ.codifferential_mpullback ho, expSMulEquiv_mpullback]
 
 /-- The Witten Laplacian commutes with pullback along an orientation-preserving local Riemannian
-isometry `φ`: `Δ_t^{f ∘ φ} φ^* α = φ^* Δ_t^f α`. -/
+isometry {lean}`φ`: $`\Delta_t^{f \circ \varphi} \varphi^* \alpha = \varphi^* \Delta_t^f \alpha`. -/
 theorem wittenLaplacian_mpullback (hφ : IsLocalRiemannianIsometry I J φ)
     (ho : ∀ x, o.IsOrientationPreservingAt o' φ x) (f : C^∞⟮J, N; ℝ⟯) (t : ℝ)
     (hkl : k + l = m) (α : SmoothForm J N ℝ k) :
@@ -115,10 +123,11 @@ theorem wittenLaplacian_mpullback (hφ : IsLocalRiemannianIsometry I J φ)
     (fun k α ↦ wittenExtDerivₗ_mpullback hφ.contMDiff f t α)
     (fun hkl β ↦ hφ.wittenCodifferential_mpullback ho f t hkl β) hkl α
 
-/-- **An orientation-preserving local Riemannian isometry `φ` which is an open embedding
-transports the quadratic form of the Witten Laplacian**:
-`∫_M ⟨Δ_t^{f ∘ φ} φ^* α, φ^* α⟩ vol_M = ∫_N ⟨Δ_t^f α, α⟩ vol_N`, provided the top form
-`⟨Δ_t^f α, α⟩ vol_N` is supported in the image of `φ`. -/
+/-- *An orientation-preserving local Riemannian isometry {lean}`φ` which is an open embedding
+transports the quadratic form of the Witten Laplacian*:
+$`\int_M \langle\Delta_t^{f \circ \varphi} \varphi^* \alpha, \varphi^* \alpha\rangle \operatorname{vol}_M = \int_N \langle\Delta_t^f \alpha, \alpha\rangle \operatorname{vol}_N`,
+provided the top form $`\langle\Delta_t^f \alpha, \alpha\rangle \operatorname{vol}_N` is supported
+in the image of {lean}`φ`. -/
 theorem integralTopForm_inner_wittenLaplacian_mpullback (hφ : IsLocalRiemannianIsometry I J φ)
     (hφ' : Topology.IsOpenEmbedding φ) (ho : ∀ x, o.IsOrientationPreservingAt o' φ x)
     (f : C^∞⟮J, N; ℝ⟯) (t : ℝ) (hkl : k + l = m) {α : SmoothForm J N ℝ k}
@@ -146,13 +155,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {n k l : ℕ} [Fact (finrank ℝ V = n)]
 
-/-- **Transporting the quadratic form of the Witten Laplacian from an isometric chart.** Let
-`φ : U → M` be an orientation-preserving local Riemannian isometry which is an open embedding, from
-an open subset `U` of a Euclidean space `V` (with its standard metric and the constant orientation
-`oV`), and let `g` be a smooth function on `V` with `f ∘ φ = g` on `U`. If a smooth `k`-form `α` on
-`M`, supported in the image of `φ`, and a smooth `k`-form `β` on `V`, supported in `U`, have the
-same pullback to `U`, then `∫_M ⟨Δ_t^f α, α⟩ vol = ∫_V ⟨Δ_t^g β, β⟩ vol` and
-`∫_M |α|² vol = ∫_V |β|² vol`. -/
+/-- *Transporting the quadratic form of the Witten Laplacian from an isometric chart.* Let
+$`\varphi : U \to M` be an orientation-preserving local Riemannian isometry which is an open
+embedding, from an open subset {lean}`U` of a Euclidean space {lean}`V` (with its standard metric
+and the constant orientation {lean}`oV`), and let {lean}`g` be a smooth function on {lean}`V` with
+$`f \circ \varphi = g` on {lean}`U`. If a smooth {lean}`k`-form {lean}`α` on {lean}`M`, supported in
+the image of {lean}`φ`, and a smooth {lean}`k`-form {lean}`β` on {lean}`V`, supported in {lean}`U`,
+have the same pullback to {lean}`U`, then
+$`\int_M \langle\Delta_t^f \alpha, \alpha\rangle \operatorname{vol} = \int_V \langle\Delta_t^g \beta, \beta\rangle \operatorname{vol}`
+and $`\int_M |\alpha|^2 \operatorname{vol} = \int_V |\beta|^2 \operatorname{vol}`. -/
 theorem integralTopForm_inner_wittenLaplacian_eq_and_inner_eq_of_mpullback_eq
     {U : Opens V} {φ : U → M} (hφ : IsLocalRiemannianIsometry 𝓘(ℝ, V) I φ)
     (hφ' : Topology.IsOpenEmbedding φ) (o : Manifold.Orientation I M (Fin n))

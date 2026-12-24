@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Normalization
 import TauCeti.Analysis.Calculus.IntervalIntegral.Inverse
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Time and metric families for volume normalization
 
@@ -18,7 +20,7 @@ the inverse clock provides a smooth family with the reference volume in positive
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, §1.2.3.
+* P. Topping, _Lectures on the Ricci Flow_, §1.2.3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -43,7 +45,7 @@ variable [Nonempty M]
 
 namespace TauCeti
 
-/-- The normalized time elapsed from `t₀` is the integral of the positive metric scale. -/
+/-- The normalized time elapsed from {lean}`t₀` is the integral of the positive metric scale. -/
 def _root_.Bundle.ContMDiffRiemannianMetric.volumeNormalizedTime
     (g₀ : Metric) (g : ℝ → Metric) (t₀ t : ℝ) : ℝ :=
   ∫ q in t₀..t, volumeNormalizationScale g₀ (g q)

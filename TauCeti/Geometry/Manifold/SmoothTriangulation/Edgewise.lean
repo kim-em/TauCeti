@@ -12,6 +12,9 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.Secant
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Compact
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.Approximation
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.Fatness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations and secant maps on edgewise subdivisions
@@ -20,61 +23,63 @@ Whitehead's and Munkres' proofs that a smooth manifold has an essentially unique
 triangulation (Munkres, Theorems 10.5 and 10.6) replace a smooth triangulation, simplex by simplex,
 by its secant map on a fine subdivision, and need that secant map to be non-degenerate on every
 simplex of the subdivision at once. The uniform secant approximation
-`TauCeti.IsSimplexImmersion.exists_pos_forall_isSimplexImmersion_sum_smul` gives this on simplices
-which are small and uniformly fat; iterated barycentric subdivisions are small but not uniformly
-fat. The edgewise subdivisions are both: their simplices have mesh `1 / k` and fatness bounded
-below independently of `k`.
+{name}`TauCeti.IsSimplexImmersion.exists_pos_forall_isSimplexImmersion_sum_smul` gives this on
+simplices which are small and uniformly fat; iterated barycentric subdivisions are small but not
+uniformly fat. The edgewise subdivisions are both: their simplices have mesh $`1 / k` and fatness
+bounded below independently of $`k`.
 
-This file combines the two. Let `g` be a `C¹` immersion of the closed simplex on `σ` into a
-normed space. For all sufficiently large `k`, on every face `ρ` of the `k`-th edgewise subdivision
-of any complex whose vertices have their entries in `σ`, the secant map of `g`, the map that is
-linear in barycentric coordinates on `ρ` and sends each vertex `a` of `ρ` to `g` at the point
-`edgewisePoint a`, is again an immersion.
+This file combines the two. Let $`g` be a $`C^1` immersion of the closed simplex on $`\sigma` into a
+normed space. For all sufficiently large $`k`, on every face $`\rho` of the $`k`-th edgewise
+subdivision of any complex whose vertices have their entries in $`\sigma`, the secant map of $`g`,
+the map that is linear in barycentric coordinates on $`\rho` and sends each vertex $`a` of $`\rho`
+to $`g` at the point {forward_lean (ns := TauCeti.IsSmoothTriangulation)}`edgewisePoint a`, is again
+an immersion.
 
-For a complex `K` with finitely many faces, the bounds on `k` for the individual faces of `K`
-combine into secant approximation of a whole map `f : |K| → E`, read on the `k`-th edgewise
-subdivision through the canonical map onto `|K|`. If `f` is a `C¹` immersion on every closed
+For a complex $`K` with finitely many faces, the bounds on $`k` for the individual faces of $`K`
+combine into secant approximation of a whole map $`f : |K| \to E`, read on the $`k`-th edgewise
+subdivision through the canonical map onto $`|K|`. If $`f` is a $`C^1` immersion on every closed
 simplex, its secant map on the subdivision is an immersion on every closed simplex of the
-subdivision for all large `k`. If `f` is only continuous, its secant map is uniformly close to `f`
-for all large `k`. These are the non-degeneracy and zeroth-order parts of Munkres' secant
+subdivision for all large $`k`. If $`f` is only continuous, its secant map is uniformly close to
+$`f` for all large $`k`. These are the non-degeneracy and zeroth-order parts of Munkres' secant
 approximation of a map of a finite complex (Chapter II, Section 9).
 
-It also shows that a smooth triangulation `f : |K| ≃ₜ M` stays a smooth triangulation after
-edgewise subdivision: composing `f` with the canonical homeomorphism from the realization of the
-`k`-th edgewise subdivision onto `|K|` gives a smooth triangulation of `M` of the same class. On
+It also shows that a smooth triangulation $`f : |K| \simeq_{t} M` stays a smooth triangulation after
+edgewise subdivision: composing $`f` with the canonical homeomorphism from the realization of the
+$`k`-th edgewise subdivision onto $`|K|` gives a smooth triangulation of $`M` of the same class. On
 a simplex of the subdivision that homeomorphism is linear in barycentric coordinates, and it is
 injective on the directions of the simplex because the simplices of the subdivision are uniformly
-fat. When `M` is compact the complex has finitely many faces, and the closed simplices of fine
+fat. When $`M` is compact the complex has finitely many faces, and the closed simplices of fine
 edgewise subdivisions refine any open cover of its realization
-(`AbstractSimplicialComplex.eventually_forall_exists_range_subset_edgewiseSubdivision`). So a
+({name}`AbstractSimplicialComplex.eventually_forall_exists_range_subset_edgewiseSubdivision`). So a
 smooth triangulation of a compact manifold can be refined to one whose closed simplices each lie
 in a member of a prescribed open cover, such as a cover by coordinate charts.
 
 ## Main results
 
-* `TauCeti.IsSimplexImmersion.eventually_isSimplexImmersion_edgewiseSubdivision`: the secant map
-  of a `C¹` immersion of a simplex is an immersion on every face of all sufficiently fine edgewise
-  subdivisions of that simplex.
-* `TauCeti.IsSmoothTriangulation.edgewiseSubdivisionRealizationHomeomorph_trans`: the edgewise
-  subdivisions of a smooth triangulation are smooth triangulations of the same class.
-* `TauCeti.IsSmoothTriangulation.exists_edgewiseSubdivision_forall_range_subset`: a smooth
+* {forward}`TauCeti.IsSimplexImmersion.eventually_isSimplexImmersion_edgewiseSubdivision`: the
+  secant map of a $`C^1` immersion of a simplex is an immersion on every face of all sufficiently
+  fine edgewise subdivisions of that simplex.
+* {forward}`TauCeti.IsSmoothTriangulation.edgewiseSubdivisionRealizationHomeomorph_trans`: the
+  edgewise subdivisions of a smooth triangulation are smooth triangulations of the same class.
+* {forward}`TauCeti.IsSmoothTriangulation.exists_edgewiseSubdivision_forall_range_subset`: a smooth
   triangulation of a compact manifold has an edgewise subdivision which is a smooth triangulation
   of the same class subordinate to any prescribed open cover.
-* `AbstractSimplicialComplex.eventually_isSimplexImmersion_secantMap_edgewiseSubdivision`: on a
-  finite complex, the secant map of a map which is a `C¹` immersion on every closed simplex is an
-  immersion on every closed simplex of all sufficiently fine edgewise subdivisions.
-* `AbstractSimplicialComplex.secantMap_faceInclusion_edgewiseSubdivision`: on a simplex of the
-  edgewise subdivision, the secant map of `f` is the combination of the values of `f` at the
-  points `edgewisePoint u` of its vertices, placed in a face of `K` by `edgewiseVertexPoint`.
-* `Continuous.eventually_norm_secantMap_sub_lt_edgewiseSubdivision`: on a finite complex, the
-  secant maps of a continuous map on fine edgewise subdivisions converge to it uniformly.
+* {forward}`AbstractSimplicialComplex.eventually_isSimplexImmersion_secantMap_edgewiseSubdivision`:
+  on a finite complex, the secant map of a map which is a $`C^1` immersion on every closed simplex
+  is an immersion on every closed simplex of all sufficiently fine edgewise subdivisions.
+* {forward}`AbstractSimplicialComplex.secantMap_faceInclusion_edgewiseSubdivision`: on a simplex of
+  the edgewise subdivision, the secant map of $`f` is the combination of the values of $`f` at the
+  points {forward_lean (ns := TauCeti.IsSmoothTriangulation)}`edgewisePoint u` of its vertices,
+  placed in a face of $`K` by {name}`AbstractSimplicialComplex.edgewiseVertexPoint`.
+* {forward}`Continuous.eventually_norm_secantMap_sub_lt_edgewiseSubdivision`: on a finite complex,
+  the secant maps of a continuous map on fine edgewise subdivisions converge to it uniformly.
 
 ## References
 
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 9 (secant approximations) and Theorems 10.5–10.6.
-* H. Freudenthal, *Simplizialzerlegungen von beschränkter Flachheit*, Ann. of Math. 43 (1942),
+* H. Freudenthal, _Simplizialzerlegungen von beschränkter Flachheit_, Ann. of Math. 43 (1942),
   580–582.
 -/
 
@@ -88,12 +93,13 @@ namespace TauCeti.IsSimplexImmersion
 variable {ι : Type*} [LinearOrder ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : WithTop ℕ∞} {σ : Finset ι} {g : StandardSimplex σ → E}
 
-/-- **Secant approximation on edgewise subdivisions.** Let `g` be a `Cⁿ` immersion of the closed
-simplex on `σ` into a normed space, with `1 ≤ n`, and let `K` be a simplicial complex on the same
-ordered vertex set. For all sufficiently large `k`, for every face `ρ` of the `k`-th edgewise
-subdivision of `K` whose vertices `a` are placed at points `p a` of the simplex on `σ`, the secant
-map of `g` on `ρ`, the map of `ρ` that is linear in barycentric coordinates and sends each vertex
-`a` to `g (p a)`, is a `Cᵐ` immersion of `ρ` for every `m`. -/
+/-- *Secant approximation on edgewise subdivisions.* Let {lean}`g` be a $`C^n` immersion of the
+closed simplex on {lean}`σ` into a normed space, with $`1 \le n`, and let {lean}`K` be a simplicial
+complex on the same ordered vertex set. For all sufficiently large $`k`, for every face $`\rho` of
+the $`k`-th edgewise subdivision of {lean}`K` whose vertices $`a` are placed at points $`p(a)` of
+the simplex on {lean}`σ`, the secant map of {lean}`g` on $`\rho`, the map of $`\rho` that is linear
+in barycentric coordinates and sends each vertex $`a` to $`g(p(a))`, is a $`C^m` immersion of
+$`\rho` for every $`m`. -/
 theorem eventually_isSimplexImmersion_edgewiseSubdivision (h : IsSimplexImmersion 𝓘(ℝ, E) n g)
     (hn : 1 ≤ n) (K : PreAbstractSimplicialComplex ι) :
     ∀ᶠ k in atTop, ∀ ρ ∈ K.edgewiseSubdivision k, ∀ p : ρ → StandardSimplex σ,
@@ -133,9 +139,9 @@ variable {ι : Type*} [LinearOrder ι]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : WithTop ℕ∞} {k : ℕ}
 
-/-- The `k`-th edgewise subdivision of a `Cⁿ` triangulation of `M` is a `Cⁿ` triangulation of
-`M`, for `k ≠ 0`: composing it with the canonical homeomorphism from the realization of the
-edgewise subdivision gives a smooth triangulation. -/
+/-- The {lean}`k`-th edgewise subdivision of a $`C^n` triangulation of {lean}`M` is a $`C^n`
+triangulation of {lean}`M`, for $`k \ne 0`: composing it with the canonical homeomorphism from the
+realization of the edgewise subdivision gives a smooth triangulation. -/
 theorem edgewiseSubdivisionRealizationHomeomorph_trans {K : AbstractSimplicialComplex ι}
     {f : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n f) (hk : k ≠ 0) :
     IsSmoothTriangulation I n ((edgewiseSubdivisionRealizationHomeomorph K hk).trans f) := by
@@ -173,9 +179,9 @@ theorem edgewiseSubdivisionRealizationHomeomorph_trans {K : AbstractSimplicialCo
     exact abs_eq_zero.mp ((sum_eq_zero_iff_of_nonneg fun a _ => abs_nonneg _).mp hsum a
       (mem_univ a))
 
-/-- **Smooth triangulations subordinate to an open cover.** A `Cⁿ` triangulation `f` of a compact
-manifold `M` has an edgewise subdivision which is again a `Cⁿ` triangulation of `M` and maps every
-closed simplex into a member of a prescribed open cover of `M`. -/
+/-- *Smooth triangulations subordinate to an open cover.* A $`C^n` triangulation {lean}`f` of a
+compact manifold {lean}`M` has an edgewise subdivision which is again a $`C^n` triangulation of
+{lean}`M` and maps every closed simplex into a member of a prescribed open cover of {lean}`M`. -/
 theorem exists_edgewiseSubdivision_forall_range_subset [CompactSpace M]
     {K : AbstractSimplicialComplex ι} {f : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n f)
     {α : Sort*} {U : α → Set M} (hU : ∀ i, IsOpen (U i)) (hcov : ⋃ i, U i = Set.univ) :
@@ -209,9 +215,10 @@ open TauCeti
 variable {ι : Type*} [LinearOrder ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι} {k : ℕ}
 
-/-- On a simplex `ρ` of the edgewise subdivision whose vertices have their entries in a face `σ`
-of `K`, the secant map of `f` pulled back to the subdivision is the secant map of `f` on `σ`
-through the points `edgewisePoint a` of the vertices `a` of `ρ`. -/
+/-- On a simplex {lean}`ρ` of the edgewise subdivision whose vertices have their entries in a face
+{lean}`σ` of {lean}`K`, the secant map of {lean}`f` pulled back to the subdivision is the secant map
+of {lean}`f` on {lean}`σ` through the points {forward_lean}`edgewisePoint a` of the vertices $`a` of
+{lean}`ρ`. -/
 theorem secantMap_faceInclusion_edgewiseSubdivision (f : Realization K → E)
     (ρ : Face (K.edgewiseSubdivision k)) (σ : Face K) (hρσ : ∀ u ∈ ρ.val, ∀ l, u.val l ∈ σ.val)
     (x : StandardSimplex ρ.val) :
@@ -222,12 +229,12 @@ theorem secantMap_faceInclusion_edgewiseSubdivision (f : Realization K → E)
   refine Finset.sum_congr rfl fun a _ => congrArg (x.val a • ·) (congrArg f (Subtype.ext ?_))
   rw [edgewiseSubdivisionRealizationMap_vertex, faceInclusion_val, coe_edgewiseVertexPoint]
 
-/-- **Secant approximation of a finite complex.** Let `f` be a map of the realization of a
-complex `K` with finitely many faces into a normed space, a `Cⁿ` immersion on every closed
-simplex, with `1 ≤ n`. For all sufficiently large `k`, the secant map of `f` on the `k`-th
-edgewise subdivision of `K`, the map which agrees with `f` at the points `edgewisePoint u` and is
-linear on every simplex of the subdivision, is a `Cᵐ` immersion on every closed simplex of the
-subdivision, for every `m`. -/
+/-- *Secant approximation of a finite complex.* Let {lean}`f` be a map of the realization of a
+complex {lean}`K` with finitely many faces into a normed space, a $`C^n` immersion on every closed
+simplex, with $`1 \le n`. For all sufficiently large $`k`, the secant map of {lean}`f` on the
+$`k`-th edgewise subdivision of {lean}`K`, the map which agrees with {lean}`f` at the points
+{forward_lean}`edgewisePoint u` and is linear on every simplex of the subdivision, is a $`C^m`
+immersion on every closed simplex of the subdivision, for every $`m`. -/
 theorem eventually_isSimplexImmersion_secantMap_edgewiseSubdivision (hK : K.faces.Finite)
     {n : WithTop ℕ∞} {f : Realization K → E}
     (hf : ∀ σ : Face K, IsSimplexImmersion 𝓘(ℝ, E) n (f ∘ faceInclusion K σ)) (hn : 1 ≤ n) :
@@ -260,10 +267,11 @@ open TauCeti
 variable {ι : Type*} [LinearOrder ι] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {K : AbstractSimplicialComplex ι}
 
-/-- **Secant approximation of a finite complex, in values.** Let `f` be a continuous map of the
-realization of a complex `K` with finitely many faces into a normed space. For all sufficiently
-large `k`, the secant map of `f` on the `k`-th edgewise subdivision of `K` is uniformly within
-`ε` of `f`, read on the subdivision through the canonical map onto `|K|`. -/
+/-- *Secant approximation of a finite complex, in values.* Let {lean}`f` be a continuous map of the
+realization of a complex {lean}`K` with finitely many faces into a normed space. For all
+sufficiently large $`k`, the secant map of {lean}`f` on the $`k`-th edgewise subdivision of
+{lean}`K` is uniformly within {lean}`ε` of {lean}`f`, read on the subdivision through the canonical
+map onto $`|K|`. -/
 theorem eventually_norm_secantMap_sub_lt_edgewiseSubdivision {f : Realization K → E}
     (hf : Continuous f) (hK : K.faces.Finite) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ k in atTop, ∀ x : Realization (K.edgewiseSubdivision k),

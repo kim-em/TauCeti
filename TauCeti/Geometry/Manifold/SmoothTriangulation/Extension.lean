@@ -8,51 +8,55 @@ module
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Fitting
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Glue
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Refinement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an embedded complex over a polyhedron in a chart
 
-Let `f : |K| → E` be an injective `Cⁿ` star immersion, `1 ≤ n`, of a complex on a finite vertex
-type into a finite-dimensional real normed space, for instance a smooth triangulation of part of a
-manifold read in a coordinate chart, and let `P` be a finite geometric complex in `E`, for instance
-a simplex of the chart still to be triangulated. This file shows that, on every fine edgewise
-subdivision `K'` of `K`, after a small perturbation `f' : |K'| → E` of `f` near `|P|`, the embedded
-complex and `|P|` together are again one embedded complex: there is a finite complex `K''` and an
-injective star immersion `H : |K''| → E` of class `min n ∞` with image `f'(|K'|) ∪ |P|`, which
-restricts to `f'` on a subdivision of the coordinate complex of `K'` and to the inclusion on a
-geometric complex `N`.
-The complex `N` contains a subdivision of `P`, and `|N| ⊆ f'(|K'|) ∪ |P|`. This is the step of
-Whitehead's and Munkres' construction of a smooth triangulation which enlarges the triangulated
-part of a manifold inside one coordinate chart.
+Let $`f : |K| \to E` be an injective $`C^n` star immersion, $`1 \le n`, of a complex on a finite
+vertex type into a finite-dimensional real normed space, for instance a smooth triangulation of part
+of a manifold read in a coordinate chart, and let $`P` be a finite geometric complex in $`E`, for
+instance a simplex of the chart still to be triangulated. This file shows that, on every fine
+edgewise subdivision $`K'` of $`K`, after a small perturbation $`f' : |K'| \to E` of $`f` near
+$`|P|`, the embedded complex and $`|P|` together are again one embedded complex: there is a finite
+complex $`K''` and an injective star immersion $`H : |K''| \to E` of class $`\min n \infty` with
+image $`f'(|K'|) \cup |P|`, which restricts to $`f'` on a subdivision of the coordinate complex of
+$`K'` and to the inclusion on a geometric complex $`N`. The complex $`N` contains a subdivision of
+$`P`, and $`|N| \subseteq f'(|K'|) \cup |P|`. This is the step of Whitehead's and Munkres'
+construction of a smooth triangulation which enlarges the triangulated part of a manifold inside one
+coordinate chart.
 
-It assembles four steps. The perturbation makes `f` linear on the closed simplices meeting `|P|`,
-and fits it together with `|P|` along a subcomplex `L` on which it is linear
-(`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_space_eq_union`). A finite
-subdivision `M` of the coordinate complex of `K'` induces the triangulation of `f'(|L|)` chosen
-there (`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`), and `f'` read on `M` is
-again an injective star immersion
-(`Geometry.SimplicialComplex.IsSubdivision.isStarImmersion_comp_coordinateRealizationHomeomorph`,
-proved for this purpose in `TauCeti.Geometry.Manifold.SmoothTriangulation.Refinement`). Finally
-the polyhedral gluing `TauCeti.exists_isStarImmersion_injective_range_eq_union` glues it to the
-triangulation of `f'(|L|) ∪ |P|`. What has to be checked for the gluing is that the faces of `M`
-over `|L|` are rectilinear, and that the closed star of a point of `M` sent into `|P|` lies over
-`|L|`: every closed simplex of `K'` containing such a point meets `|P|`, so lies in `L`.
+It assembles four steps. The perturbation makes $`f` linear on the closed simplices meeting $`|P|`,
+and fits it together with $`|P|` along a subcomplex $`L` on which it is linear
+({name}`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_space_eq_union`). A finite
+subdivision $`M` of the coordinate complex of $`K'` induces the triangulation of $`f'(|L|)` chosen
+there ({name}`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`), and $`f'` read on
+$`M` is again an injective star immersion
+({name}`Geometry.SimplicialComplex.IsSubdivision.isStarImmersion_comp_coordinateRealizationHomeomorph`,
+proved for this purpose in {module}`TauCeti.Geometry.Manifold.SmoothTriangulation.Refinement`).
+Finally the polyhedral gluing {name}`TauCeti.exists_isStarImmersion_injective_range_eq_union` glues
+it to the triangulation of $`f'(|L|) \cup |P|`. What has to be checked for the gluing is that the
+faces of $`M` over $`|L|` are rectilinear, and that the closed star of a point of $`M` sent into
+$`|P|` lies over $`|L|`: every closed simplex of $`K'` containing such a point meets $`|P|`, so lies
+in $`L`.
 
 ## Main results
 
-* `TauCeti.IsStarImmersion.exists_isStarImmersion_comp_eq_and_range_eq_union`: an injective star
-  immersion which is linear on the closed simplices meeting a finite polyhedron `P` extends, after
-  a subdivision, to an injective star immersion of one complex with image its own image union
-  `|P|`.
-* `TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_comp_eq_and_range_eq_union`: on every
-  fine edgewise subdivision, an injective `Cⁿ` star immersion can be perturbed near a finite
-  polyhedron `P` so that it extends in this way.
+* {forward}`TauCeti.IsStarImmersion.exists_isStarImmersion_comp_eq_and_range_eq_union`: an injective
+  star immersion which is linear on the closed simplices meeting a finite polyhedron $`P` extends,
+  after a subdivision, to an injective star immersion of one complex with image its own image union
+  $`|P|`.
+* {forward}`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_comp_eq_and_range_eq_union`:
+  on every fine edgewise subdivision, an injective $`C^n` star immersion can be perturbed near a
+  finite polyhedron $`P` so that it extends in this way.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 10 (fitting together triangulations, Theorems 10.5–10.6).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -80,8 +84,9 @@ variable {L : AbstractSimplicialComplex ι} (hL : L ≤ K)
   (hM : M.IsSubdivision (K.imageComplex _ (injective_linearExtension_single K)))
   (hMf : M.faces.Finite)
 
-/-- Over a subcomplex `L` on which `g` is the linear extension of its vertex values, `g` is the
-linear map `Fintype.linearCombination` of the vertex values applied to the coordinate vector. -/
+/-- Over a subcomplex {lean}`L` on which {lean}`g` is the linear extension of its vertex values,
+{lean}`g` is the linear map {name}`Fintype.linearCombination` of the vertex values applied to the
+coordinate vector. -/
 private theorem apply_eq_linearCombination [Fintype ι] {g : Realization K → E}
     (hcomp : g ∘ realizationMap hL = L.linearExtension (g ∘ vertex K)) (y : Realization K)
     (hy : y.val.support ∈ L) :
@@ -91,7 +96,7 @@ private theorem apply_eq_linearCombination [Fintype ι] {g : Realization K → E
     ← Finsupp.linearCombination_eq_fintype_linearCombination_apply,
     Finsupp.linearEquivFunOnFinite_symm_coe]
 
-/-- If a point of the subdivision lies over `L`, so do the vertices of its carrier. -/
+/-- If a point of the subdivision lies over {lean}`L`, so do the vertices of its carrier. -/
 private theorem support_vertex_mem (x : Realization M.vertexScheme)
     (hx : (hM.coordinateRealizationHomeomorph hMf x).val.support ∈ L) {v : M.vertices}
     (hv : v ∈ x.val.support) :
@@ -104,8 +109,8 @@ private theorem support_vertex_mem (x : Realization M.vertexScheme)
 variable {g : Realization K → E} (hcomp : g ∘ realizationMap hL = L.linearExtension (g ∘ vertex K))
 
 include hcomp in
-/-- At a vertex of the subdivision over `L`, the map read on the subdivision is the linear map
-`Fintype.linearCombination` of the vertex values of `g` applied to that vertex. -/
+/-- At a vertex of the subdivision over {lean}`L`, the map read on the subdivision is the linear map
+{name}`Fintype.linearCombination` of the vertex values of {lean}`g` applied to that vertex. -/
 private theorem apply_vertex_eq [Fintype ι] {v : M.vertices}
     (hv : (hM.coordinateRealizationHomeomorph hMf (vertex _ v)).val.support ∈ L) :
     g (hM.coordinateRealizationHomeomorph hMf (vertex _ v)) =
@@ -115,7 +120,7 @@ private theorem apply_vertex_eq [Fintype ι] {v : M.vertices}
     Geometry.SimplicialComplex.realizationToAmbient_vertex]
 
 include hcomp in
-/-- At a point of the subdivision over `L`, the map read on the subdivision is linear in the
+/-- At a point of the subdivision over {lean}`L`, the map read on the subdivision is linear in the
 barycentric coordinates of the subdivision. -/
 private theorem apply_eq_linearExtension [Finite ι] (x : Realization M.vertexScheme)
     (hx : (hM.coordinateRealizationHomeomorph hMf x).val.support ∈ L) :
@@ -140,8 +145,8 @@ variable [Fintype ι] {J : Geometry.SimplicialComplex ℝ E}
     (Fintype.linearCombination ℝ (g ∘ vertex K)) hΦ haff = J)
 
 include hcomp in
-/-- The image under `Fintype.linearCombination` of the vertex values of a face of the subdivision
-over `L` is its image under the map read on the subdivision. -/
+/-- The image under {name}`Fintype.linearCombination` of the vertex values of a face of the
+subdivision over {lean}`L` is its image under the map read on the subdivision. -/
 private theorem coe_image_eq_image (ρ : Finset M.vertices)
     (hρ : ∀ v ∈ ρ, (hM.coordinateRealizationHomeomorph hMf (vertex _ v)).val.support ∈ L) :
     (ρ.image (g ∘ hM.coordinateRealizationHomeomorph hMf ∘ vertex _) : Set E) =
@@ -151,7 +156,8 @@ private theorem coe_image_eq_image (ρ : Finset M.vertices)
   exact image_congr fun v hv => apply_vertex_eq hL hM hMf hcomp (hρ v hv)
 
 include hcomp hMJ in
-/-- A face of the subdivision all of whose vertices lie over `L` is sent onto a face of `J`. -/
+/-- A face of the subdivision all of whose vertices lie over {lean}`L` is sent onto a face of
+{lean}`J`. -/
 private theorem image_mem_faces {ρ : Finset M.vertices} (hρM : ρ ∈ M.vertexScheme)
     (hρ : ∀ v ∈ ρ, (hM.coordinateRealizationHomeomorph hMf (vertex _ v)).val.support ∈ L) :
     ρ.image (g ∘ hM.coordinateRealizationHomeomorph hMf ∘ vertex _) ∈ J.faces := by
@@ -168,8 +174,8 @@ private theorem image_mem_faces {ρ : Finset M.vertices} (hρM : ρ ∈ M.vertex
   exact this.2 (hρ v hv)
 
 include hcomp hMJ in
-/-- Every face of `J` is the image of a face of the subdivision whose closed simplex lies over
-`L`. -/
+/-- Every face of {lean}`J` is the image of a face of the subdivision whose closed simplex lies over
+{lean}`L`. -/
 private theorem exists_image_eq_of_mem_faces
     (hMsub : Geometry.SimplicialComplex.IsSubdivision
       (M.restrict (L.imageComplex _ (injective_linearExtension_single L)).space)
@@ -198,9 +204,9 @@ variable {P P' N : Geometry.SimplicialComplex ℝ E}
 
 omit [Fintype ι] in
 include hM in
-/-- If a point of a closed simplex `ρ` of the subdivision is sent into `|P|`, the whole closed
-simplex lies over `L`, when `L` contains every face of `K` whose closed simplex meets `|P|` under
-`g`. -/
+/-- If a point of a closed simplex {lean}`ρ` of the subdivision is sent into $`|P|`, the whole
+closed simplex lies over {lean}`L`, when {lean}`L` contains every face of {lean}`K` whose closed
+simplex meets $`|P|` under {lean}`g`. -/
 private theorem support_mem_of_support_subset
     (hmeet : ∀ σ : Face K, (∃ x : StandardSimplex σ.val, g (faceInclusion K σ x) ∈ P.space) →
       σ.val ∈ L)
@@ -221,7 +227,8 @@ private theorem support_mem_of_support_subset
 
 include hcomp hMJ in
 /-- The map read on the subdivision is linear at every point whose carrier is sent onto a face of
-the fitted complex `N`, whose faces are those of `J` and of a subdivision `P'` of `P`. -/
+the fitted complex {lean}`N`, whose faces are those of {lean}`J` and of a subdivision {lean}`P'` of
+{lean}`P`. -/
 private theorem apply_eq_linearExtension_of_image_mem_faces (hgi : Injective g)
     (hmeet : ∀ σ : Face K, (∃ x : StandardSimplex σ.val, g (faceInclusion K σ x) ∈ P.space) →
       σ.val ∈ L)
@@ -254,8 +261,8 @@ private theorem apply_eq_linearExtension_of_image_mem_faces (hgi : Injective g)
 
 omit [Fintype ι] in
 include hL hcomp in
-/-- A point of the subdivision sent into the fitted polyhedron `|N|` lies over `L`, when `g(|K|)`
-meets `|N|` exactly in `g(|L|)`. -/
+/-- A point of the subdivision sent into the fitted polyhedron $`|N|` lies over {lean}`L`, when
+$`g(|K|)` meets $`|N|` exactly in $`g(|L|)`. -/
 private theorem support_mem_of_mem_space (hgi : Injective g)
     (hrange : range g ∩ N.space = range (L.linearExtension (g ∘ vertex K)))
     {x : Realization M.vertexScheme} (hx : g (hM.coordinateRealizationHomeomorph hMf x) ∈ N.space) :
@@ -271,20 +278,20 @@ end Subdivision
 end Extension
 
 open Extension in
-/-- **Extending an embedded complex over a polyhedron.** Let `g : |K| → E` be an injective `Cⁿ`
-star immersion of a complex on a finite vertex type into a finite-dimensional real normed space,
-and `P` a finite geometric complex in `E`, and suppose that `g` is linear in barycentric
-coordinates on every closed simplex whose image meets `|P|`. Then there are a finite subdivision
-`M` of the coordinate complex of `K`, a finite geometric complex `N` in `E` containing a
-subdivision of `P` with `|N| ⊆ g(|K|) ∪ |P|`, and a complex `K''` on points of `E` whose faces are
-those of `M` and of `N`, relabelled along simplicial maps `fM` and `fN`, with an injective `Cⁿ`
-star immersion `H : |K''| → E` such that
+/-- *Extending an embedded complex over a polyhedron.* Let $`g : |K| \to E` be an injective $`C^n`
+star immersion of a complex on a finite vertex type into a finite-dimensional real normed space, and
+{lean}`P` a finite geometric complex in {lean}`E`, and suppose that {lean}`g` is linear in
+barycentric coordinates on every closed simplex whose image meets $`|P|`. Then there are a finite
+subdivision $`M` of the coordinate complex of {lean}`K`, a finite geometric complex $`N` in
+{lean}`E` containing a subdivision of {lean}`P` with $`|N| \subseteq g(|K|) \cup |P|`, and a complex
+$`K''` on points of {lean}`E` whose faces are those of $`M` and of $`N`, relabelled along simplicial
+maps $`f_M` and $`f_N`, with an injective $`C^n` star immersion $`H : |K''| \to E` such that
 
-* `H` restricts to `g`, read on `M` through the refinement homeomorphism, on the copy of `|M|`,
-  and to the comparison map of `N` on the copy of `|N|`;
-* the image of `H` is `g(|K|) ∪ |P|`.
+* $`H` restricts to {lean}`g`, read on $`M` through the refinement homeomorphism, on the copy of
+  $`|M|`, and to the comparison map of $`N` on the copy of $`|N|`;
+* the image of $`H` is $`g(|K|) \cup |P|`.
 
-The vertices of `K''` are labelled by their images under `H`. -/
+The vertices of $`K''` are labelled by their images under $`H`. -/
 theorem IsStarImmersion.exists_isStarImmersion_comp_eq_and_range_eq_union [Finite ι]
     [FiniteDimensional ℝ E] {g : Realization K → E} (hg : IsStarImmersion n g)
     (hgi : Injective g) {P : Geometry.SimplicialComplex ℝ E} (hP : P.faces.Finite)
@@ -355,16 +362,18 @@ namespace IsStarImmersion
 
 variable {f : Realization K → E}
 
-/-- **Extending an embedded complex over a polyhedron in a chart.** Let `f` be an injective `Cⁿ`
-star immersion, `1 ≤ n`, of a complex `K` on a finite vertex type into a finite-dimensional real
-normed space, let `P` be a finite geometric complex with `|P|` contained in an open set `U`, and
-let `ε > 0`. For all sufficiently large `k`, the `k`-th edgewise subdivision `K'` of `K` has an
-injective star immersion `g` of class `min n ∞`, within `ε` of `f ∘ π` and equal to `f ∘ π` at
-every point that `f ∘ π` sends outside `U`, where `π` is the canonical map onto `|K|`, which extends
-over `|P|`: there are a finite subdivision `M` of the coordinate complex of `K'`, a finite geometric
-complex `N` containing a subdivision of `P` with `|N| ⊆ g(|K'|) ∪ |P|`, and an injective star
-immersion `H` of class `min n ∞` of a complex whose faces are those of `M` and of `N`, restricting
-to `g` read on `M` and to the comparison map of `N`, with image `g(|K'|) ∪ |P|`. -/
+/-- *Extending an embedded complex over a polyhedron in a chart.* Let {lean}`f` be an injective
+$`C^n` star immersion, $`1 \le n`, of a complex {lean}`K` on a finite vertex type into a
+finite-dimensional real normed space, let {lean}`P` be a finite geometric complex with $`|P|`
+contained in an open set {lean}`U`, and let $`\varepsilon > 0`. For all sufficiently large $`k`, the
+$`k`-th edgewise subdivision $`K'` of {lean}`K` has an injective star immersion $`g` of class
+{lean}`min n ∞`, within {lean}`ε` of $`f \circ \pi` and equal to $`f \circ \pi` at every point that
+$`f \circ \pi` sends outside {lean}`U`, where $`\pi` is the canonical map onto $`|K|`, which extends
+over $`|P|`: there are a finite subdivision $`M` of the coordinate complex of $`K'`, a finite
+geometric complex $`N` containing a subdivision of {lean}`P` with $`|N| \subseteq g(|K'|) \cup |P|`,
+and an injective star immersion $`H` of class {lean}`min n ∞` of a complex whose faces are those of
+$`M` and of $`N`, restricting to $`g` read on $`M` and to the comparison map of $`N`, with image
+$`g(|K'|) \cup |P|`. -/
 theorem eventually_exists_isStarImmersion_comp_eq_and_range_eq_union
     [Finite ι] [LinearOrder ι] [FiniteDimensional ℝ E] (h : IsStarImmersion n f) (hn : 1 ≤ n)
     (hf : Injective f) {P : Geometry.SimplicialComplex ℝ E} (hP : P.faces.Finite) {U : Set E}

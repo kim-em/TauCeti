@@ -13,37 +13,43 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Hausdorff
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian volume of the round sphere
 
-The round metric on the unit sphere `Sⁿ` of a real inner product space `E` of dimension `n + 1`
-(`TauCeti.sphereRoundMetric`) is induced by the inclusion of the sphere into `E`. Its Riemannian
-volume is therefore the extrinsic surface measure of the sphere: the inclusion carries it to the
-normalized `n`-dimensional Hausdorff measure `μHE[n]` of `E` restricted to the sphere. In
-particular the round sphere has total volume `|Sⁿ| = TauCeti.roundSphereVolume n`, the constant in
-the Yamabe invariant `Y(Sⁿ) = n (n - 1) |Sⁿ| ^ (2 / n)` of the round sphere.
+The round metric on the unit sphere $`S^n` of a real inner product space $`E` of dimension $`n + 1`
+({name}`TauCeti.sphereRoundMetric`) is induced by the inclusion of the sphere into $`E`. Its
+Riemannian volume is therefore the extrinsic surface measure of the sphere: the inclusion carries it
+to the normalized $`n`-dimensional Hausdorff measure $`\mu_{HE}[n]` of $`E` restricted to the
+sphere. In particular the round sphere has total volume $`|S^n| =` {name}`TauCeti.roundSphereVolume`
+$`n`, the constant in the Yamabe invariant $`Y(S^n) = n (n - 1) |S^n|^{2 / n}` of the round sphere.
 
 The antipodal map preserves this volume. For mean-zero cancellation, also import
-`TauCeti.MeasureTheory.Integral.OddSymmetric` and apply `MeasureTheory.integral_eq_zero_of_odd`;
-the instance `TauCeti.isNegInvariant_riemannianVolume_sphere` supplies negation invariance. For a
-pointwise odd function, pass `Filter.Eventually.of_forall hodd` as the symmetry hypothesis.
+{module -checked}`TauCeti.MeasureTheory.Integral.OddSymmetric` and apply
+{name (scope := "TauCeti.MeasureTheory.Integral.OddSymmetric")}`MeasureTheory.integral_eq_zero_of_odd`;
+the instance {forward}`TauCeti.isNegInvariant_riemannianVolume_sphere` supplies negation invariance.
+For a pointwise odd function, pass {name}`Filter.Eventually.of_forall` applied to the oddness
+hypothesis as the symmetry hypothesis.
 This gives the mean-zero step in the stability calculation for the projective equator.
 
 ## Main results
 
-* `TauCeti.isNegInvariant_riemannianVolume_sphere`: native Riemannian volume on the round unit
-  sphere is invariant under negation.
-* `TauCeti.map_subtypeVal_riemannianVolume_sphere_eq_restrict_euclideanHausdorffMeasure`: the
-  inclusion of the sphere carries its Riemannian volume to `μHE[n]` restricted to the sphere.
-* `TauCeti.riemannianTotalVolume_sphere`: the round sphere has total volume `|Sⁿ|`.
+* {forward}`TauCeti.isNegInvariant_riemannianVolume_sphere`: native Riemannian volume on the round
+  unit sphere is invariant under negation.
+* {forward}`TauCeti.map_subtypeVal_riemannianVolume_sphere_eq_restrict_euclideanHausdorffMeasure`:
+  the inclusion of the sphere carries its Riemannian volume to $`\mu_{HE}[n]` restricted to the
+  sphere.
+* {forward}`TauCeti.riemannianTotalVolume_sphere`: the round sphere has total volume $`|S^n|`.
 
 The proof of antipodal invariance originated in
-[`ColdingMinicozziTheory`](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/1666783/ForTauCeti/Geometry/Manifold/Riemannian/Examples/Immersion/ProjectiveEquator/OddMean.lean).
+[ColdingMinicozziTheory](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/1666783/ForTauCeti/Geometry/Manifold/Riemannian/Examples/Immersion/ProjectiveEquator/OddMean.lean).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the round metric as an induced metric, and the Riemannian density).
 -/
 
@@ -78,9 +84,9 @@ open Metric Module Set
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The Riemannian volume of the round sphere is its surface measure.** The inclusion of the unit
-sphere `Sⁿ` into `E` carries the Riemannian volume of the round metric to the normalized
-`n`-dimensional Hausdorff measure of `E` restricted to the sphere. -/
+/-- *The Riemannian volume of the round sphere is its surface measure.* The inclusion of the unit
+sphere $`S^n` into {lean}`E` carries the Riemannian volume of the round metric to the normalized
+{lean}`n`-dimensional Hausdorff measure of {lean}`E` restricted to the sphere. -/
 theorem map_subtypeVal_riemannianVolume_sphere_eq_restrict_euclideanHausdorffMeasure :
     (riemannianVolume (𝓡 n) (sphere (0 : E) 1)).map ((↑) : sphere (0 : E) 1 → E) =
       (μHE[n]).restrict (sphere (0 : E) 1) := by
@@ -92,8 +98,8 @@ theorem map_subtypeVal_riemannianVolume_sphere_eq_restrict_euclideanHausdorffMea
       rfl
   rwa [finrank_euclideanSpace_fin, Subtype.range_coe] at h
 
-/-- **The volume of the round sphere.** The unit sphere `Sⁿ` with its round metric has total volume
-`|Sⁿ| = 2 π ^ ((n + 1) / 2) / Γ((n + 1) / 2)`. -/
+/-- *The volume of the round sphere.* The unit sphere $`S^n` with its round metric has total volume
+$`|S^n| = 2 \pi^{(n + 1) / 2} / \Gamma((n + 1) / 2)`. -/
 @[simp]
 theorem riemannianTotalVolume_sphere :
     riemannianTotalVolume (𝓡 n) (sphere (0 : E) 1) = roundSphereVolume n := by

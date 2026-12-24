@@ -10,10 +10,12 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCiv
 public import TauCeti.Topology.Algebra.Module.BilinearForm
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
 # The metric and Christoffel symbols of a surface of revolution
 
-The metric in the original profile parameter is `f² du² + (f'² + g'²) dv²`.
+The metric in the original profile parameter is $`f^2 du^2 + (f'^2 + g'^2) dv^2`.
 The formulas below compute the native Christoffel symbols from this metric,
 including the meridional coefficient for a profile not parametrized by arclength.
 
@@ -22,7 +24,7 @@ Ported from Yangyang Li's formalization in
 
 ## References
 
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*,
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_,
   [electronic edition](https://academicweb.nd.edu/~lnicolae/Lectures.pdf),
   Example 5.1.16 and Theorem 5.1.17, pp. 211–212.
 -/
@@ -137,8 +139,8 @@ theorem fderiv_metric {f g : ℝ → ℝ} {p : ℝ × ℝ}
   simp [angularForm, meridionalForm, mul_assoc, mul_left_comm, mul_comm]
 
 /-- All Christoffel symbols at once, as the native Christoffel bilinear map. This includes
-`Γ¹₁₂ = Γ¹₂₁ = f'/f`, `Γ²₁₁ = -ff'/(f'²+g'²)` and
-`Γ²₂₂ = (f'f''+g'g'')/(f'²+g'²)`; the other coefficients vanish. -/
+$`\Gamma^1_{12} = \Gamma^1_{21} = f'/f`, $`\Gamma^2_{11} = -ff'/(f'^2+g'^2)` and
+$`\Gamma^2_{22} = (f'f''+g'g'')/(f'^2+g'^2)`; the other coefficients vanish. -/
 theorem christoffelSecondKind_metric {f g : ℝ → ℝ} {p : ℝ × ℝ}
     (hf : DifferentiableAt ℝ f p.2)
     (hff : DifferentiableAt ℝ (deriv f) p.2)

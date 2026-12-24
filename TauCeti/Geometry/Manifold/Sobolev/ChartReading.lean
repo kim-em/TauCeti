@@ -14,58 +14,65 @@ import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LocalizedChangeOfVariables
 import TauCeti.Analysis.Sobolev.BesselPotential.LocalizedChangeOfVariables
 import TauCeti.Analysis.Sobolev.BesselPotential.Rellich.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the chart of a Sobolev or Besov reading of a function on a manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`. A complex-valued smooth function `u` on `M` is read in a
-chart `e` of the maximal atlas through a cutoff `τ` as the Schwartz function `τ · (u ∘ e⁻¹)` on
-`ℝⁿ` (`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). This file shows that the `H^{s,p}` norm
-of such a reading is controlled by the reading in any other chart: if `Ψ` is a cutoff `ψ` in a
-chart `e'` read on `M`, then for every real `s` and `1 < p < ∞`
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`. A complex-valued smooth function $`u` on $`M` is
+read in a chart $`e` of the maximal atlas through a cutoff $`\tau` as the Schwartz function
+$`\tau \cdot (u \circ e^{-1})` on $`\mathbb{R}^n`
+({name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz`). This file shows that the $`H^{s,p}` norm
+of such a reading is controlled by the reading in any other chart: if $`\Psi` is a cutoff $`\psi` in
+a chart $`e'` read on $`M`, then for every real $`s` and $`1 < p < \infty`
 
-`‖τ · ((Ψ g) ∘ e⁻¹)‖_{H^{s,p}} ≤ C ‖ψ · (g ∘ e'⁻¹)‖_{H^{s,p}}`
+$`\|\tau \cdot (\Psi(g) \circ e^{-1})\|_{H^{s,p}} \le C \|\psi \cdot (g \circ e'^{-1})\|_{H^{s,p}}`
 
-(`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`), and that
-the same holds for the Besov norms `B^s_{p,q}`, `1 ≤ p, q ≤ ∞`, among them the Hölder–Zygmund norms
-`𝒞^s = B^s_{∞,∞}` (`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`).
-The reading in `e` is `θ · (w ∘ κ)` for the reading `w` in `e'`, the transition map `κ = e' ∘ e⁻¹`
-and a cutoff `θ` with compact support in the source of `κ` (`OpenPartialHomeomorph.overlapCutoff`,
-`TauCeti.cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply`). So changing the chart
-of a reading is bounded in every norm in which such localized changes of variables are bounded
-(`TauCeti.exists_norm_cutoffPushforwardSchwartz_mulLeft_le`), among them the norms of `H^{s,p}`
-(`BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp`) and of
-`B^s_{p,q}` (`TauCeti.BesovSpace.exists_norm_toBesovSpaceCLM_le_of_eq_smul_comp`).
+({forward}`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`), and
+that the same holds for the Besov norms $`B^s_{p,q}`, $`1 \le p, q \le \infty`, among them the
+Hölder–Zygmund norms $`\mathcal{C}^s = B^s_{\infty,\infty}`
+({forward}`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`). The reading
+in $`e` is $`\theta \cdot (w \circ \kappa)` for the reading $`w` in $`e'`, the transition map
+$`\kappa = e' \circ e^{-1}` and a cutoff $`\theta` with compact support in the source of $`\kappa`
+({name}`OpenPartialHomeomorph.overlapCutoff`,
+{forward}`TauCeti.cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply`). So changing the
+chart of a reading is bounded in every norm in which such localized changes of variables are bounded
+({forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_mulLeft_le`), among them the norms of
+$`H^{s,p}` ({name}`BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp`)
+and of $`B^s_{p,q}` ({name}`TauCeti.BesovSpace.exists_norm_toBesovSpaceCLM_le_of_eq_smul_comp`).
 
-The readings through a fixed cutoff `φ` are all fixed in every `H^t` by multiplication by one
-Schwartz function
-(`TauCeti.exists_smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`). So readings
-bounded in `H^s` through finitely many fixed cutoffs form a relatively compact set in `H^r` for
-`r < s`, by Rellich's theorem for a common compact support
-(`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`).
+The readings through a fixed cutoff $`\varphi` are all fixed in every $`H^t` by multiplication by
+one Schwartz function
+({forward}`TauCeti.exists_smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`). So
+readings bounded in $`H^s` through finitely many fixed cutoffs form a relatively compact set in
+$`H^r` for $`r < s`, by Rellich's theorem for a common compact support
+({forward}`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`).
 
 ## Main results
 
-* `TauCeti.cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply`: the reading of `Ψ g` in
-  `e` as a localized change of variables of the reading of `g` in `e'`.
-* `TauCeti.exists_norm_cutoffPushforwardSchwartz_mulLeft_le`: changing the chart of a reading
-  costs a constant in every norm in which localized changes of variables are bounded.
-* `TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`: changing
-  the chart of a reading costs a constant in the `H^{s,p}` norm.
-* `TauCeti.smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`: a reading through a
-  cutoff is fixed in `H^t` by multiplication by a Schwartz function equal to `1` on its support.
-* `TauCeti.exists_smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`: the readings
-  through a cutoff are fixed in every `H^t` by multiplication by one Schwartz function.
-* `TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`:
-  Rellich's theorem for chart readings, from `H^s` to `H^r` for `r < s`.
-* `TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`: changing the chart of
-  a reading costs a constant in the `B^s_{p,q}` norm.
+* {forward}`TauCeti.cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply`: the reading of
+  $`\Psi g` in $`e` as a localized change of variables of the reading of $`g` in $`e'`.
+* {forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_mulLeft_le`: changing the chart of a
+  reading costs a constant in every norm in which localized changes of variables are bounded.
+* {forward}`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`:
+  changing the chart of a reading costs a constant in the $`H^{s,p}` norm.
+* {forward}`TauCeti.smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`: a reading
+  through a cutoff is fixed in $`H^t` by multiplication by a Schwartz function equal to $`1` on its
+  support.
+* {forward}`TauCeti.exists_smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz`: the
+  readings through a cutoff are fixed in every $`H^t` by multiplication by one Schwartz function.
+* {forward}`TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`:
+  Rellich's theorem for chart readings, from $`H^s` to $`H^r` for $`r < s`.
+* {forward}`TauCeti.exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le`: changing the
+  chart of a reading costs a constant in the $`B^s_{p,q}` norm.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces on compact manifolds, defined through a partition of unity and charts).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (Besov spaces on manifolds,
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (Besov spaces on manifolds,
   defined through charts and a partition of unity).
 -/
 
@@ -81,12 +88,14 @@ namespace TauCeti
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpace n) M]
   [T2Space M] {e e' : OpenPartialHomeomorph M (CoordinateSpace n)}
 
-/-- **A reading in a second chart.** Let `ψ` be a cutoff in a chart `e'`, with `Ψ` the smooth
-function `ψ ∘ e'` on `M`, extended by `0`, `τ` a cutoff in a chart `e` and `ψ₁` a cutoff in `e'`
-equal to `1` near the support of `ψ`. The reading `τ · ((Ψ g) ∘ e⁻¹)` of `Ψ g` in `e` is
-`θ · (w ∘ κ)` for the reading `w = ψ · (g ∘ e'⁻¹)` of `g` in `e'`, the transition map
-`κ = e' ∘ e⁻¹` and the cutoff `θ = τ · (ψ₁ ∘ κ)` (`OpenPartialHomeomorph.overlapCutoff`), which has
-compact support in the source of `κ`. -/
+/-- *A reading in a second chart.* Let {lean}`ψ` be a cutoff in a chart {lean}`e'`, with $`\Psi` the
+smooth function $`\psi \circ e'` on {lean}`M`, extended by $`0`, {lean}`τ` a cutoff in a chart
+{lean}`e` and {lean}`ψ₁` a cutoff in {lean}`e'` equal to $`1` near the support of {lean}`ψ`. The
+reading $`\tau \cdot ((\Psi g) \circ e^{-1})` of $`\Psi g` in {lean}`e` is
+$`\theta \cdot (w \circ \kappa)` for the reading $`w = \psi \cdot (g \circ e'^{-1})` of {lean}`g` in
+{lean}`e'`, the transition map $`\kappa = e' \circ e^{-1}` and the cutoff
+$`\theta = \tau \cdot (\psi_1 \circ \kappa)` ({name}`OpenPartialHomeomorph.overlapCutoff`), which
+has compact support in the source of $`\kappa`. -/
 theorem cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -108,13 +117,15 @@ theorem cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply
   · rw [overlapCutoff_apply he' he, cutoffPullback_apply_of_notMem he' _ _ hy]
     simp [cutoffPullback_apply_of_notMem he' _ _ hy]
 
-/-- **Changing the chart of a reading, in an abstract norm.** Let `L` be a map out of
-`𝓢(ℝⁿ, ℂ)` into a seminormed group in whose norm every localized change of variables
-`u ↦ θ · (u ∘ κ)` is bounded, `ψ` a cutoff in a chart `e'`, with `Ψ` the smooth function `ψ ∘ e'`
-on `M`, extended by `0`, and `τ` a cutoff in a chart `e`. There is a constant `C` such that for
-every smooth `g` on `M`, the reading `τ · ((Ψ g) ∘ e⁻¹)` of `Ψ g` in `e` satisfies
+/-- *Changing the chart of a reading, in an abstract norm.* Let {lean}`L` be a map out of
+$`\mathcal{S}(\mathbb{R}^n, \mathbb{C})` into a seminormed group in whose norm every localized
+change of variables $`u \mapsto \theta \cdot (u \circ \kappa)` is bounded, {lean}`ψ` a cutoff in a
+chart {lean}`e'`, with $`\Psi` the smooth function $`\psi \circ e'` on {lean}`M`, extended by $`0`,
+and {lean}`τ` a cutoff in a chart {lean}`e`. There is a constant $`C` such that for every smooth
+$`g` on {lean}`M`, the reading $`\tau \cdot ((\Psi g) \circ e^{-1})` of $`\Psi g` in {lean}`e`
+satisfies
 
-`‖L (τ · ((Ψ g) ∘ e⁻¹))‖ ≤ C ‖L (ψ · (g ∘ e'⁻¹))‖`. -/
+$`\|L (\tau \cdot ((\Psi g) \circ e^{-1}))\| \le C \|L (\psi \cdot (g \circ e'^{-1}))\|`. -/
 theorem exists_norm_cutoffPushforwardSchwartz_mulLeft_le {X G : Type*} [SeminormedAddCommGroup X]
     [FunLike G 𝓢(CoordinateSpace n, ℂ) X] (L : G)
     (hL : ∀ {κ : OpenPartialHomeomorph (CoordinateSpace n) (CoordinateSpace n)},
@@ -138,12 +149,14 @@ theorem exists_norm_cutoffPushforwardSchwartz_mulLeft_le {X G : Type*} [Seminorm
   exact ⟨C, fun g ↦ hC _ _
     (cutoffPushforwardSchwartz_mulLeft_ofReal_cutoffPullback_apply he he' τ ψ hψ₁ g)⟩
 
-/-- **Changing the chart of a reading.** Let `ψ` be a cutoff in a chart `e'`, with `Ψ` the smooth
-function `ψ ∘ e'` on `M`, extended by `0`, and `τ` a cutoff in a chart `e`. For every real `s`
-and `1 < p < ∞` there is a constant `C` such that for every smooth `g` on `M`, the reading
-`τ · ((Ψ g) ∘ e⁻¹)` of `Ψ g` in `e` satisfies
+/-- *Changing the chart of a reading.* Let {lean}`ψ` be a cutoff in a chart {lean}`e'`, with $`\Psi`
+the smooth function $`\psi \circ e'` on {lean}`M`, extended by $`0`, and {lean}`τ` a cutoff in a
+chart {lean}`e`. For every real {lean}`s` and $`1 < p < \infty` there is a constant $`C` such that
+for every smooth $`g` on {lean}`M`, the reading $`\tau \cdot ((\Psi g) \circ e^{-1})` of $`\Psi g`
+in {lean}`e` satisfies
 
-`‖τ · ((Ψ g) ∘ e⁻¹)‖_{H^{s,p}} ≤ C ‖ψ · (g ∘ e'⁻¹)‖_{H^{s,p}}`. -/
+$`\|\tau \cdot (\Psi(g) \circ e^{-1})\|_{H^{s,p}} \le C \|\psi \cdot (g \circ e'^{-1})\|_{H^{s,p}}`.
+-/
 theorem exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -157,12 +170,14 @@ theorem exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_mulLeft_
     BesselPotentialSpace.exists_norm_toBesselPotentialSpaceCLM_le_of_eq_smul_comp hκ hκ' hθ hθc
       hθs hp hp_top s) he he' τ ψ
 
-/-- **Changing the chart of a Besov reading.** Let `ψ` be a cutoff in a chart `e'`, with `Ψ` the
-smooth function `ψ ∘ e'` on `M`, extended by `0`, and `τ` a cutoff in a chart `e`. For every real
-`s` and all `1 ≤ p, q ≤ ∞` there is a constant `C` such that for every smooth `g` on `M`, the
-reading `τ · ((Ψ g) ∘ e⁻¹)` of `Ψ g` in `e` satisfies
+/-- *Changing the chart of a Besov reading.* Let {lean}`ψ` be a cutoff in a chart {lean}`e'`, with
+$`\Psi` the smooth function $`\psi \circ e'` on {lean}`M`, extended by $`0`, and {lean}`τ` a cutoff
+in a chart {lean}`e`. For every real {lean}`s` and all $`1 \le p, q \le \infty` there is a constant
+$`C` such that for every smooth $`g` on {lean}`M`, the reading $`\tau \cdot ((\Psi g) \circ e^{-1})`
+of $`\Psi g` in {lean}`e` satisfies
 
-`‖τ · ((Ψ g) ∘ e⁻¹)‖_{B^s_{p,q}} ≤ C ‖ψ · (g ∘ e'⁻¹)‖_{B^s_{p,q}}`. -/
+$`\|\tau \cdot (\Psi(g) \circ e^{-1})\|_{B^s_{p,q}} \le C \|\psi \cdot (g \circ e'^{-1})\|_{B^s_{p,q}}`.
+-/
 theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -178,9 +193,10 @@ theorem exists_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_mulLeft_le
     τ ψ
 
 omit [T2Space M] in
-/-- **Cutoffs equal to one on the support fix a reading.** If a Schwartz function `θ` equals `1` on
-the support of a cutoff `φ` in a chart `e`, then multiplication by `θ` fixes the reading
-`φ · (u ∘ e⁻¹)` of every smooth function `u` on `M` in `H^t(ℝⁿ)`. -/
+/-- *Cutoffs equal to one on the support fix a reading.* If a Schwartz function {lean}`θ` equals
+$`1` on the support of a cutoff {lean}`φ` in a chart {lean}`e`, then multiplication by {lean}`θ`
+fixes the reading $`\varphi \cdot (u \circ e^{-1})` of every smooth function {lean}`u` on {lean}`M`
+in $`H^t(\mathbb{R}^n)`. -/
 theorem smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     {φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {θ : 𝓢(CoordinateSpace n, ℂ)}
@@ -199,10 +215,10 @@ theorem smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz
   · rw [hθ (subset_tsupport _ hy), Pi.one_apply, one_smul]
 
 omit [T2Space M] in
-/-- **A reading is fixed by a Schwartz cutoff.** For a cutoff `φ` in a chart `e`, there is a
-Schwartz function `χ`, independent of the function `u` on `M` and of `t`, such that multiplication
-by `χ` fixes the reading `φ · (u ∘ e⁻¹)` in every `H^t`. (The proof takes `χ` equal to `1` near the
-support of `φ`.) -/
+/-- *A reading is fixed by a Schwartz cutoff.* For a cutoff {lean}`φ` in a chart {lean}`e`, there is
+a Schwartz function $`\chi`, independent of the function $`u` on {lean}`M` and of $`t`, such that
+multiplication by $`\chi` fixes the reading $`\varphi \cdot (u \circ e^{-1})` in every $`H^t`. (The
+proof takes $`\chi` equal to $`1` near the support of {lean}`φ`.) -/
 theorem exists_smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
@@ -219,13 +235,13 @@ theorem exists_smulLeftCLM_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz
     fun y hy ↦ by simp [hχ, hθ.self_of_nhdsSet y hy]⟩
 
 omit [T2Space M] in
-/-- **Rellich's theorem for chart readings.** Let `φⱼ` be cutoffs in charts `eⱼ` and `gⱼ u` smooth
-functions on `M` depending on a parameter `u`. If the readings `φⱼ · ((gⱼ u) ∘ eⱼ⁻¹)` in `H^s` are
-bounded by `Cⱼ N(u)` for a nonnegative `N`, then for `r < s` their readings
-`(φⱼ · ((gⱼ u) ∘ eⱼ⁻¹))ⱼ` in `H^r`, over the `u` with `N(u) ≤ B`, form a set with compact closure:
-in each chart they are bounded in `H^s` and fixed by multiplication by one Schwartz function, so
-relatively compact in `H^r`
-(`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`). -/
+/-- *Rellich's theorem for chart readings.* Let $`\varphi_j` be cutoffs in charts $`e_j` and
+$`g_j u` smooth functions on {lean}`M` depending on a parameter $`u`. If the readings
+$`\varphi_j \cdot ((g_j u) \circ e_j^{-1})` in $`H^s` are bounded by $`C_j N(u)` for a nonnegative
+{lean}`N`, then for $`r < s` their readings $`(\varphi_j \cdot ((g_j u) \circ e_j^{-1}))_j` in
+$`H^r`, over the $`u` with $`N(u) \le B`, form a set with compact closure: in each chart they are
+bounded in $`H^s` and fixed by multiplication by one Schwartz function, so relatively compact in
+$`H^r` ({name}`BesselPotentialSpace.isCompact_closure_image_inclusion_of_smulLeftCLM_eq`). -/
 theorem isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le
     {ν X : Type*} {e : ν → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : ∀ j, e j ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

@@ -7,54 +7,67 @@ module
 
 public import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms between manifolds as locally ringed spaces
 
-Mathlib views a smooth manifold `M` over a field `𝕜` as a locally ringed space
-`ChartedSpace.locallyRingedSpace IM M`, whose structure sheaf is the sheaf of smooth functions
-`M → 𝕜`, and a smooth map `f : M → N` as the morphism `ChartedSpace.locallyRingedSpaceMap f hf`,
-which pulls back functions along `f`. This file proves the converse when `N` is
-finite-dimensional and `𝕜` is complete: every morphism of locally ringed spaces
-`φ : locallyRingedSpace IM M ⟶ locallyRingedSpace IN N` which preserves values at points comes
-from a unique smooth map, namely its underlying continuous map.
+Mathlib views a smooth manifold $`M` over a field $`\mathbb{k}` as a locally ringed space
+{name}`ChartedSpace.locallyRingedSpace` of $`IM` and $`M`, whose structure sheaf is the sheaf of
+smooth functions $`M \to \mathbb{k}`, and a smooth map $`f : M \to N` as the morphism
+{name}`ChartedSpace.locallyRingedSpaceMap` of $`f` and $`hf`, which pulls back functions along $`f`.
+This file proves the converse when $`N` is finite-dimensional and $`\mathbb{k}` is complete: every
+morphism of locally ringed spaces
+$`\varphi : \operatorname{locallyRingedSpace}(IM, M) \longrightarrow \operatorname{locallyRingedSpace}(IN, N)`
+which preserves values at points comes from a unique smooth map, namely its underlying continuous
+map.
 
-Preserving values (`ChartedSpace.PreservesValues`) means
-`φ.stalkMap x ≫ evalHom x = evalHom (φ.base x)` for every `x`: the induced map of residue fields
-`𝕜 → 𝕜` is the identity. This is the condition of a morphism of
-locally `𝕜`-ringed spaces, and it is not automatic: on a one-point complex manifold, whose
-structure sheaf is `ℂ`, complex conjugation is an endomorphism of the locally ringed space
-which is not induced by any map. By the usual residue-field argument, it suffices to check the
-condition on constant functions (`ChartedSpace.stalkMap_evalHom_of_forall_C`).
+Preserving values ({forward}`ChartedSpace.PreservesValues`) means
+$`\operatorname{stalkMap}(\varphi, x) \gg \operatorname{evalHom}(x) = \operatorname{evalHom}(\operatorname{base}(\varphi)(x))`
+for every $`x`: the induced map of residue fields $`\mathbb{k} \to \mathbb{k}` is the identity. This
+is the condition of a morphism of locally $`\mathbb{k}`-ringed spaces, and it is not automatic: on a
+one-point complex manifold, whose structure sheaf is $`\mathbb{C}`, complex conjugation is an
+endomorphism of the locally ringed space which is not induced by any map. By the usual residue-field
+argument, it suffices to check the condition on constant functions
+({forward}`ChartedSpace.stalkMap_evalHom_of_forall_C`).
 
-Given this condition, a section `g` of the structure sheaf of `N` is sent to `g ∘ φ.base`
-(`ChartedSpace.locallyRingedSpace_c_app_apply`): the germ of `φ.c.app (op V) g` at `x` is the
-image of the germ of `g` under the stalk map, so they have the same value. Applied to the chart
-coordinates `ℓ ∘ extChartAt IN y` for continuous linear functionals `ℓ`, this shows that the
-coordinates of `φ.base` in a chart are smooth, so `φ.base` is smooth
-(`ChartedSpace.contMDiff_base`). Since both morphisms act on sections by composition, `φ` is the
-morphism induced by `φ.base` (`ChartedSpace.eq_locallyRingedSpaceMap`).
+Given this condition, a section $`g` of the structure sheaf of $`N` is sent to
+$`g \circ \operatorname{base}(\varphi)` ({forward}`ChartedSpace.locallyRingedSpace_c_app_apply`):
+the germ of $`\operatorname{app}(\operatorname{c}(\varphi), \operatorname{op}(V))(g)` at $`x` is the
+image of the germ of $`g` under the stalk map, so they have the same value. Applied to the chart
+coordinates $`\ell` composed with {name}`extChartAt` of $`IN` and $`y` for continuous linear
+functionals $`\mathcal{l}`, this shows that the coordinates of $`\operatorname{base}(\varphi)` in a
+chart are smooth, so $`\operatorname{base}(\varphi)` is smooth
+({forward}`ChartedSpace.contMDiff_base`). Since both morphisms act on sections by composition,
+$`\varphi` is the morphism induced by $`\operatorname{base}(\varphi)`
+({forward}`ChartedSpace.eq_locallyRingedSpaceMap`).
 
 ## Main declarations
 
-* `ChartedSpace.PreservesValues`: the morphisms inducing the identity on residue fields; this
-  holds for identities, compositions and `locallyRingedSpaceMap`.
-* `ChartedSpace.contMDiff_base`: the underlying map of a value-preserving morphism is smooth.
-* `ChartedSpace.eq_locallyRingedSpaceMap`: such a morphism is induced by its underlying map.
-* `ChartedSpace.locallyRingedSpaceMapEquiv`: smooth maps `M → N` correspond bijectively to
-  value-preserving morphisms of locally ringed spaces, compatibly with identities and
+* {forward}`ChartedSpace.PreservesValues`: the morphisms inducing the identity on residue fields;
+  this holds for identities, compositions and
+  {name (full := ChartedSpace.locallyRingedSpaceMap)}`locallyRingedSpaceMap`.
+* {forward}`ChartedSpace.contMDiff_base`: the underlying map of a value-preserving morphism is
+  smooth.
+* {forward}`ChartedSpace.eq_locallyRingedSpaceMap`: such a morphism is induced by its underlying
+  map.
+* {forward}`ChartedSpace.locallyRingedSpaceMapEquiv`: smooth maps $`M \to N` correspond bijectively
+  to value-preserving morphisms of locally ringed spaces, compatibly with identities and
   composition.
 
-For `𝕜 = ℂ` the smooth functions and maps are the holomorphic ones;
-`TauCeti.holomorphicMapLocalRingedEquiv` restates the correspondence for holomorphic maps.
+For $`\mathbb{k} = \mathbb{C}` the smooth functions and maps are the holomorphic ones;
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.SmoothComparison")}`TauCeti.holomorphicMapLocalRingedEquiv`
+restates the correspondence for holomorphic maps.
 
 ## References
 
 * The locally ringed spaces and their morphisms are those of
-  `Mathlib/Geometry/Manifold/Sheaf/LocallyRingedSpace.lean`, by Heather Macbeth, whose TODO list
+  {module}`Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace`, by Heather Macbeth, whose TODO list
   asks for this converse.
-* H. Grauert and R. Remmert, *Coherent Analytic Sheaves*, Chapter 1, for `ℂ`-ringed spaces and
-  the description of their morphisms between manifolds by pullback of functions.
+* H. Grauert and R. Remmert, _Coherent Analytic Sheaves_, Chapter 1, for $`\mathbb{C}`-ringed spaces
+  and the description of their morphisms between manifolds by pullback of functions.
 -/
 
 public noncomputable section
@@ -77,14 +90,15 @@ variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 
 namespace ChartedSpace
 
-/-- A morphism of locally ringed spaces between manifolds *preserves values* if at every point `x`
-its stalk map followed by evaluation at `x` is evaluation at the image of `x`, that is, it induces
-the identity on the residue fields `𝕜`. These are the morphisms of locally `𝕜`-ringed spaces. -/
+/-- A morphism of locally ringed spaces between manifolds _preserves values_ if at every point $`x`
+its stalk map followed by evaluation at $`x` is evaluation at the image of $`x`, that is, it induces
+the identity on the residue fields {lean}`𝕜`. These are the morphisms of locally {lean}`𝕜`-ringed
+spaces. -/
 def PreservesValues (φ : locallyRingedSpace IM M ⟶ locallyRingedSpace IN N) : Prop :=
   ∀ x : M, φ.stalkMap x ≫ smoothSheafCommRing.evalHom IM 𝓘(𝕜) M 𝕜 x =
     smoothSheafCommRing.evalHom IN 𝓘(𝕜) N 𝕜 (φ.base x)
 
-/-- Unfolding `PreservesValues` into its pointwise condition. -/
+/-- Unfolding {name}`PreservesValues` into its pointwise condition. -/
 theorem preservesValues_iff (φ : locallyRingedSpace IM M ⟶ locallyRingedSpace IN N) :
     PreservesValues φ ↔ ∀ x : M, φ.stalkMap x ≫ smoothSheafCommRing.evalHom IM 𝓘(𝕜) M 𝕜 x =
       smoothSheafCommRing.evalHom IN 𝓘(𝕜) N 𝕜 (φ.base x) :=
@@ -121,7 +135,7 @@ theorem locallyRingedSpace_c_app_apply
   exact (smoothSheafCommRing.evalHom_germ IM 𝓘(𝕜) M 𝕜 _ x hx _).symm.trans
     (h.trans (smoothSheafCommRing.evalHom_germ IN 𝓘(𝕜) N 𝕜 V _ hx g))
 
-/-- The chart coordinate `ℓ ∘ extChartAt IN y`, as a smooth function on the chart domain. -/
+/-- The chart coordinate {lean}`ℓ ∘ extChartAt IN y`, as a smooth function on the chart domain. -/
 private def chartCoordinateSection [IsManifold IN ∞ N] (y : N) (ℓ : EN →L[𝕜] 𝕜) :
     (smoothSheafCommRing IN 𝓘(𝕜) N 𝕜).presheaf.obj (op ⟨(chartAt HN y).source,
       (chartAt HN y).open_source⟩) :=
@@ -172,8 +186,8 @@ theorem eq_locallyRingedSpaceMap [CompleteSpace 𝕜] [FiniteDimensional 𝕜 EN
   refine Subtype.ext (funext fun z ↦ ?_)
   exact locallyRingedSpace_c_app_apply φ hφ g z.property
 
-/-- A morphism of locally ringed spaces between manifolds preserves values at a point `x` as soon
-as it preserves the values of the germs of constant functions at `x`. -/
+/-- A morphism of locally ringed spaces between manifolds preserves values at a point {lean}`x` as
+soon as it preserves the values of the germs of constant functions at {lean}`x`. -/
 theorem stalkMap_evalHom_of_forall_C
     (φ : locallyRingedSpace IM M ⟶ locallyRingedSpace IN N) (x : M)
     (h : ∀ c : 𝕜, smoothSheafCommRing.evalHom IM 𝓘(𝕜) M 𝕜 x (φ.stalkMap x
@@ -199,9 +213,9 @@ theorem stalkMap_evalHom_of_forall_C
     sub_eq_zero] at hφs
   exact hφs.trans (h _)
 
-/-- Smooth maps `M → N` into a finite-dimensional manifold are the morphisms of locally ringed
-spaces `locallyRingedSpace IM M ⟶ locallyRingedSpace IN N` which preserve values at points: a
-smooth map gives `locallyRingedSpaceMap`, and a morphism gives its underlying map. -/
+/-- Smooth maps $`M \to N` into a finite-dimensional manifold are the morphisms of locally ringed
+spaces {lean}`locallyRingedSpace IM M ⟶ locallyRingedSpace IN N` which preserve values at points: a
+smooth map gives {name}`locallyRingedSpaceMap`, and a morphism gives its underlying map. -/
 def locallyRingedSpaceMapEquiv [CompleteSpace 𝕜] [FiniteDimensional 𝕜 EN] [IsManifold IN ∞ N] :
     C^∞⟮IM, M; IN, N⟯ ≃
       {φ : locallyRingedSpace IM M ⟶ locallyRingedSpace IN N // PreservesValues φ} where
@@ -210,7 +224,8 @@ def locallyRingedSpaceMapEquiv [CompleteSpace 𝕜] [FiniteDimensional 𝕜 EN] 
   left_inv _ := rfl
   right_inv φ := Subtype.ext (eq_locallyRingedSpaceMap φ.val φ.property).symm
 
-/-- The morphism of locally ringed spaces attached to a smooth map is `locallyRingedSpaceMap`. -/
+/-- The morphism of locally ringed spaces attached to a smooth map is {name}`locallyRingedSpaceMap`.
+-/
 @[simp]
 theorem locallyRingedSpaceMapEquiv_apply_coe [CompleteSpace 𝕜] [FiniteDimensional 𝕜 EN]
     [IsManifold IN ∞ N] (f : C^∞⟮IM, M; IN, N⟯) :

@@ -8,21 +8,23 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Sol.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
 
+set_option doc.verso true
+
 /-!
 # Dihedral isometries of Sol
 
-The maps `(x, y, z) ↦ (x, -y, z)` and `(x, y, z) ↦ (y, x, -z)` preserve the
-metric `e^{2z} dx² + e^{-2z} dy² + dz²`. They generate a faithful dihedral group of
+The maps $`(x, y, z) \mapsto (x, -y, z)` and $`(x, y, z) \mapsto (y, x, -z)` preserve the
+metric $`e^{2z} dx^2 + e^{-2z} dy^2 + dz^2`. They generate a faithful dihedral group of
 eight Riemannian isometries fixing the identity of Sol. Together with left translations,
 these give the candidates for the full isometry group. This file constructs the finite
 subgroup; it does not assert that every isometry fixing the identity belongs to it.
 
-The homomorphism and its injectivity reuse `TauCeti.dihedralHom` and
-`TauCeti.dihedralHom_injective`.
+The homomorphism and its injectivity reuse {name}`TauCeti.dihedralHom` and
+{name}`TauCeti.dihedralHom_injective`.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4, pp. 470–471 (the geometry Sol and its eight linear isometries).
 -/
 
@@ -98,7 +100,7 @@ private def isometryOfInvolution (L : (ℝ × ℝ × ℝ) →L[ℝ] ℝ × ℝ �
       hmetric (toProd p) (tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) p v)
         (tangentSpaceCastModel 𝓘(ℝ, ℝ × ℝ × ℝ) p w)
 
-/-- Reflection in the `xz`-plane, as a Riemannian isometry of Sol. -/
+/-- Reflection in the $`xz`-plane, as a Riemannian isometry of Sol. -/
 def reflection : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol :=
   isometryOfInvolution reflectionL.toContinuousLinearMap
     (fun v => by
@@ -107,7 +109,7 @@ def reflection : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol :=
         ContinuousLinearEquiv.symm_neg] using reflectionL.symm_apply_apply v)
     (fun p v w => by simp only [ContinuousLinearEquiv.coe_coe, reflectionL_apply]; ring)
 
-/-- Reflection negates the `y` coordinate and preserves the other two coordinates. -/
+/-- Reflection negates the {name}`y` coordinate and preserves the other two coordinates. -/
 @[simp] theorem reflection_apply (p : Sol) : reflection p = mk p.x (-p.y) p.z := by
   calc
     reflection p = toProd.symm (reflectionL (toProd p)) := (rfl)
@@ -135,7 +137,7 @@ def axisSwap : Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol :=
       apply toProd.injective
       simp [axisSwapL_apply]
 
-/-- Reflection in the `xz`-plane preserves the solvable group product of Sol. -/
+/-- Reflection in the $`xz`-plane preserves the solvable group product of Sol. -/
 theorem reflection_map_mul (p q : Sol) : reflection (p * q) = reflection p * reflection q := by
   ext <;> simp [add_comm]
 
@@ -143,7 +145,7 @@ theorem reflection_map_mul (p q : Sol) : reflection (p * q) = reflection p * ref
 theorem axisSwap_map_mul (p q : Sol) : axisSwap (p * q) = axisSwap p * axisSwap q := by
   ext <;> simp [add_comm]
 
-/-- Reflection in the `xz`-plane is an involution. -/
+/-- Reflection in the $`xz`-plane is an involution. -/
 @[simp] theorem reflection_mul_self : reflection * reflection = 1 := by
   apply RiemannianIsometry.ext
   intro p
@@ -177,8 +179,8 @@ private theorem axisSwap_ne_one : axisSwap ≠ 1 := by
   have := congrArg Sol.x (DFunLike.congr_fun h (mk 1 0 0))
   norm_num at this
 
-/-- The dihedral action by the eight linear isometries of Sol.
-The basic rotation maps to `reflection * axisSwap` and the basic reflection to `reflection`. -/
+/-- The dihedral action by the eight linear isometries of Sol. The basic rotation maps to
+{lean}`reflection * axisSwap` and the basic reflection to {name}`reflection`. -/
 def dihedralToIsom : DihedralGroup 4 →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol :=
   dihedralHom reflection_mul_self axisSwap_mul_self
     (orderOf_reflection_mul_axisSwap ▸ pow_orderOf_eq_one (reflection * axisSwap))
@@ -188,7 +190,7 @@ def dihedralToIsom : DihedralGroup 4 →* Isom 𝓘(ℝ, ℝ × ℝ × ℝ) Sol 
     dihedralToIsom (.r i) = (reflection * axisSwap) ^ (ZMod.cast i : ℤ) :=
   dihedralHom_r _ _ _ i
 
-/-- Dihedral reflections act by the `xz`-reflection followed by a dihedral rotation. -/
+/-- Dihedral reflections act by the $`xz`-reflection followed by a dihedral rotation. -/
 @[simp] theorem dihedralToIsom_sr (i : ZMod 4) :
     dihedralToIsom (.sr i) = reflection * (reflection * axisSwap) ^ (ZMod.cast i : ℤ) :=
   dihedralHom_sr _ _ _ i

@@ -8,50 +8,57 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Gap
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# At most as many low-energy forms of the Witten Laplacian as Morse charts of index `k`
+# At most as many low-energy forms of the Witten Laplacian as Morse charts of index $`k`
 
-Let `f` be a smooth function on an oriented Riemannian manifold `M` of dimension `n`, and
-`Δ_t = Δ + t K_f + t² |df|²` its Witten Laplacian (`TauCeti.wittenLaplacian`). Witten's analytic
-proof of the Morse inequalities shows that, for large `t`, the number of low-lying eigenvalues of
-`Δ_t` in degree `k` is at most the number of critical points of Morse index `k`. This file proves
-the corresponding upper bound by the number of isometric Morse charts of index `k`, for the
-quadratic form of `Δ_t` on compactly supported smooth forms, in the setting of
-`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Gap`: a partition by squares
-`∑ₚ Jₚ² + ∑_q K_q² = 1` with bounded potential, each `Jₚ` supported in an isometric Morse chart
-`φₚ : Uₚ → M` in which `f` is the quadratic model `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - xₚ⟩² / 2` with
-`0 < c ≤ |aₚᵢ|`, and each `K_q` compactly supported away from the critical points of `f`.
+Let $`f` be a smooth function on an oriented Riemannian manifold $`M` of dimension $`n`, and
+$`\Delta_t = \Delta + t K_f + t^2 |df|^2` its Witten Laplacian ({name}`TauCeti.wittenLaplacian`).
+Witten's analytic proof of the Morse inequalities shows that, for large $`t`, the number of
+low-lying eigenvalues of $`\Delta_t` in degree $`k` is at most the number of critical points of
+Morse index $`k`. This file proves the corresponding upper bound by the number of isometric Morse
+charts of index $`k`, for the quadratic form of $`\Delta_t` on compactly supported smooth forms, in
+the setting of {module}`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Gap`: a partition by
+squares $`\sum_p J_p^2 + \sum_q K_q^2 = 1` with bounded potential, each $`J_p` supported in an
+isometric Morse chart $`\varphi_p : U_p \to M` in which $`f` is the quadratic model
+$`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - x_p \rangle^2 / 2` with $`0 < c \le |a_{pi}|`, and each
+$`K_q` compactly supported away from the critical points of $`f`.
 
-For all large `t`, every space `W` of compactly supported smooth `k`-forms on which
-`∫_M ⟨Δ_t α, α⟩ vol ≤ t c ∫_M |α|² vol` has dimension at most the number `N` of charts of Morse
-index `k` (`TauCeti.eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le`). When
-the charts are centred at pairwise distinct critical points `φₚ xₚ` of `f`, `N` is at most the
-number of critical points of Morse index `k`. The `N` linear functionals `α ↦ ⟨φₚ^* (Jₚ α), Ψₚ⟩`
-(`TauCeti.groundStatePairing`), the pairings on `Uₚ` of the localized pieces with the Gaussian
-ground states `Ψₚ` of the charts of Morse index `k`, are injective on `W`. Indeed, on their common
-kernel the linear-in-`t` gap above the ground states
-(`eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal` in
-the `TauCeti` namespace) gives
-`(2 t c - C) ∫_M |α|² vol ≤ ∫_M ⟨Δ_t α, α⟩ vol ≤ t c ∫_M |α|² vol`, which forces `α = 0` once
-`t c > C`.
+For all large $`t`, every space $`W` of compactly supported smooth $`k`-forms on which
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le t c \int_M |\alpha|^2 \operatorname{vol}`
+has dimension at most the number $`N` of charts of Morse index $`k`
+({forward}`TauCeti.eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le`). When the
+charts are centred at pairwise distinct critical points $`\varphi_p x_p` of $`f`, $`N` is at most
+the number of critical points of Morse index $`k`. The $`N` linear functionals
+$`\alpha \mapsto \langle \varphi_p^* (J_p \alpha), \Psi_p \rangle`
+({name}`TauCeti.groundStatePairing`), the pairings on $`U_p` of the localized pieces with the
+Gaussian ground states $`\Psi_p` of the charts of Morse index $`k`, are injective on $`W`. Indeed,
+on their common kernel the linear-in-$`t` gap above the ground states
+({name (full := TauCeti.eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal)}`eventually_forall_mul_integralTopForm_le_integralTopForm_inner_wittenLaplacian_of_orthogonal`
+in the TauCeti namespace) gives
+$`(2 t c - C) \int_M |\alpha|^2 \operatorname{vol} \le \int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le t c \int_M |\alpha|^2 \operatorname{vol}`,
+which forces $`\alpha = 0` once $`t c > C`.
 
 This is the manifold counterpart of the Euclidean upper bound
-`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`. For a self-adjoint
-realization of `Δ_t` whose quadratic form is the closure of this one, the min-max principle turns
-it into the statement that `Δ_t` has at most `N` eigenvalues below `t c` in degree `k`, counted
-with multiplicity.
+{name (scope := "TauCeti.Analysis.Calculus.WittenLaplacian.LowEnergy")}`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`.
+For a self-adjoint realization of $`\Delta_t` whose quadratic form is the closure of this one, the
+min-max principle turns it into the statement that $`\Delta_t` has at most $`N` eigenvalues below
+$`t c` in degree $`k`, counted with multiplicity.
 
 ## Main results
 
-* `TauCeti.eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le`: for large `t`,
-  a space of compactly supported `k`-forms with quadratic form at most `t c ∫_M |α|² vol` has
-  dimension at most the number of charts of Morse index `k`.
+* {forward}`TauCeti.eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le`: for
+  large $`t`, a space of compactly supported $`k`-forms with quadratic form at most
+  $`t c \int_M |\alpha|^2 \operatorname{vol}` has dimension at most the number of charts of Morse
+  index $`k`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities).
 -/
 
@@ -72,21 +79,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {n k l : ℕ} [Fact (finrank ℝ V = n)] {ι : Type*} [Fintype ι] [LinearOrder ι]
 
-/-- **At most as many low-energy forms as Morse charts of index `k`.** Let `f` be a smooth
-function on an oriented, Hausdorff, σ-compact, boundaryless Riemannian manifold `M` of positive
-dimension `n`, and let `Jₚ`, `K_q` be smooth functions indexed by finite types, forming a
-partition by squares, `∑ₚ Jₚ² + ∑_q K_q² = 1`, with potential
-`∑ₚ |grad Jₚ|² + ∑_q |grad K_q|² ≤ C`. Suppose that
+/-- *At most as many low-energy forms as Morse charts of index {lean}`k`.* Let {lean}`f` be a smooth
+function on an oriented, Hausdorff, σ-compact, boundaryless Riemannian manifold {lean}`M` of
+positive dimension {lean}`n`, and let $`J_p`, $`K_q` be smooth functions indexed by finite types,
+forming a partition by squares, $`\sum_p J_p^2 + \sum_q K_q^2 = 1`, with potential
+$`\sum_p |\operatorname{grad} J_p|^2 + \sum_q |\operatorname{grad} K_q|^2 \le C`. Suppose that
 
-* each `Jₚ` is supported in the image of an isometric Morse chart `φₚ : Uₚ → M`: an
-  orientation-preserving local Riemannian isometry and open embedding from an open subset `Uₚ` of a
-  Euclidean space `V`, in which `f ∘ φₚ` is the quadratic model
-  `f₀ₚ + ∑ᵢ aₚᵢ ⟨eₚᵢ, y - xₚ⟩² / 2`, with `0 < c ≤ |aₚᵢ|`;
-* each `K_q` is compactly supported away from the critical points of `f`.
+* each $`J_p` is supported in the image of an isometric Morse chart $`\varphi_p : U_p \to M`: an
+  orientation-preserving local Riemannian isometry and open embedding from an open subset $`U_p` of
+  a Euclidean space {lean}`V`, in which $`f \circ \varphi_p` is the quadratic model
+  $`f_{0p} + \sum_i a_{pi} \langle e_{pi}, y - x_p \rangle^2 / 2`, with $`0 < c \le |a_{pi}|`;
+* each $`K_q` is compactly supported away from the critical points of {lean}`f`.
 
-Then for all large `t`, every space `W` of compactly supported smooth `k`-forms on which
-`∫_M ⟨Δ_t α, α⟩ vol ≤ t c ∫_M |α|² vol` has dimension at most the number of charts of Morse index
-`k`, the number of `p` with `#{i | aₚᵢ < 0} = k`. -/
+Then for all large $`t`, every space $`W` of compactly supported smooth {lean}`k`-forms on which
+$`\int_M \langle \Delta_t \alpha, \alpha \rangle \operatorname{vol} \le t c \int_M |\alpha|^2 \operatorname{vol}`
+has dimension at most the number of charts of Morse index {lean}`k`, the number of $`p` with
+$`\#\{i \mid a_{pi} < 0\} = k`. -/
 theorem eventually_forall_rank_le_of_integralTopForm_inner_wittenLaplacian_le
     [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] [NeZero n]
     (o : Manifold.Orientation I M (Fin n)) (oV : Orientation ℝ V (Fin n))

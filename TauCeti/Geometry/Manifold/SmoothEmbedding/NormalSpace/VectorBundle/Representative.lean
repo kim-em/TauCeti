@@ -13,28 +13,32 @@ import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth tangential corrections along an embedding
 
-Let `f : M → N` be an embedding, `b` a smooth family of bilinear forms on the ambient tangent
-spaces and `a` a smooth family of invertible bilinear forms on the tangent spaces of `M`. For an
-ambient tangent vector `v` at `f x`, the tangent vector `u = (a x)⁻¹ (b(v, df_x ·))` of `M` is
-the one whose `a`-pairings reproduce the `b`-pairings of `v` with the tangent space, and
-`v - df_x u` is the corresponding correction of `v` by a tangent vector. This file shows that
-the tangent vector `u` depends `C^m` on `v` in the pulled-back ambient tangent bundle for a `C^n`
-embedding with `m + 1 ≤ n` (`TauCeti.SmoothEmbedding.contMDiff_inverse_comp_mfderiv`), and hence
-so does the correction (`TauCeti.SmoothEmbedding.contMDiff_of_eq_sub_mfderiv_inverse`).
+Let $`f : M \to N` be an embedding, $`b` a smooth family of bilinear forms on the ambient tangent
+spaces and $`a` a smooth family of invertible bilinear forms on the tangent spaces of $`M`. For an
+ambient tangent vector $`v` at $`f(x)`, the tangent vector $`u = (a x)^{-1} (b(v, df_x \cdot))` of
+$`M` is the one whose $`a`-pairings reproduce the $`b`-pairings of $`v` with the tangent space, and
+$`v - df_x u` is the corresponding correction of $`v` by a tangent vector. This file shows that the
+tangent vector $`u` depends $`C^m` on $`v` in the pulled-back ambient tangent bundle for a $`C^n`
+embedding with $`m + 1 \le n` ({forward}`TauCeti.SmoothEmbedding.contMDiff_inverse_comp_mfderiv`),
+and hence so does the correction
+({forward}`TauCeti.SmoothEmbedding.contMDiff_of_eq_sub_mfderiv_inverse`).
 
-With `b` the ambient Riemannian metric and `a` the induced metric, `v - df_x u` is the orthogonal
-representative of the normal class of `v`; with `b` a nondegenerate two-form and `a` its pullback
+With $`b` the ambient Riemannian metric and $`a` the induced metric, $`v - df_x u` is the orthogonal
+representative of the normal class of $`v`; with $`b` a nondegenerate two-form and $`a` its pullback
 to a symplectic submanifold, it is the symplectic representative. A family of representatives
 that is smooth on ambient tangent vectors descends to the intrinsic normal bundle
-(`TauCeti.SmoothEmbedding.contMDiff_normalBundle_of_contMDiff_normalClass`).
+({forward}`TauCeti.SmoothEmbedding.contMDiff_normalBundle_of_contMDiff_normalClass`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
 -/
 
 public noncomputable section
@@ -57,11 +61,11 @@ variable {E V P H G M N : Type*}
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
 omit [FiniteDimensional ℝ V] in
-/-- **Smooth tangential component.** For a `C^m` family `b` of bilinear forms on the ambient
-tangent spaces and a `C^m` family `a` of invertible bilinear forms on the tangent spaces of `M`,
-the tangent vector `(a x)⁻¹ (b(v, df_x ·))` of `M` determined by an ambient tangent vector `v` at
-`f x` depends `C^m` on `v` in the pulled-back ambient tangent bundle of a `C^n` embedding with
-`m + 1 ≤ n`. -/
+/-- *Smooth tangential component.* For a $`C^m` family {lean}`b` of bilinear forms on the ambient
+tangent spaces and a $`C^m` family {lean}`a` of invertible bilinear forms on the tangent spaces of
+{lean}`M`, the tangent vector $`(a x)^{-1} (b(v, df_x \cdot))` of {lean}`M` determined by an ambient
+tangent vector $`v` at $`f(x)` depends $`C^m` on $`v` in the pulled-back ambient tangent bundle of a
+$`C^n` embedding with $`m + 1 \le n`. -/
 theorem contMDiff_inverse_comp_mfderiv (f : SmoothEmbedding I J n M N) (hm : m + 1 ≤ n)
     {a : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     (ha : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) m
@@ -98,11 +102,12 @@ theorem contMDiff_inverse_comp_mfderiv (f : SmoothEmbedding I J n M N) (hm : m +
   exact ((ha.clm_bundle_inverse hainv).comp hbase).clm_bundle_apply hφ
 
 omit [FiniteDimensional ℝ V] in
-/-- **Smooth tangential correction.** For a `C^m` family `b` of bilinear forms on the ambient
-tangent spaces and a `C^m` family `a` of invertible bilinear forms on the tangent spaces of `M`,
-a map `r` on ambient tangent vectors given by `r x v = v - df_x ((a x)⁻¹ (b(v, df_x ·)))` is
-`C^m` on the pulled-back ambient tangent bundle of a `C^n` embedding with `m + 1 ≤ n`. Both the
-base point and the ambient tangent vector may vary. -/
+/-- *Smooth tangential correction.* For a $`C^m` family {lean}`b` of bilinear forms on the ambient
+tangent spaces and a $`C^m` family {lean}`a` of invertible bilinear forms on the tangent spaces of
+{lean}`M`, a map {lean}`r` on ambient tangent vectors given by
+$`r x v = v - df_x ((a x)^{-1} (b(v, df_x \cdot)))` is $`C^m` on the pulled-back ambient tangent
+bundle of a $`C^n` embedding with $`m + 1 \le n`. Both the base point and the ambient tangent vector
+may vary. -/
 theorem contMDiff_of_eq_sub_mfderiv_inverse (f : SmoothEmbedding I J n M N) (hm : m + 1 ≤ n)
     {a : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     (ha : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) m
@@ -130,9 +135,9 @@ theorem contMDiff_of_eq_sub_mfderiv_inverse (f : SmoothEmbedding I J n M N) (hm 
     (f.contMDiff.of_le (le_self_add.trans hm))).add_sectionAlong hneg).congr fun p ↦
     congrArg (TotalSpace.mk (f p.proj)) (hformula p.proj p.snd)
 
-/-- **Smooth descent of representatives.** A family of maps `r x` from the normal spaces to the
-ambient tangent spaces is `C^m` on the intrinsic normal bundle as soon as its values on normal
-classes of ambient tangent vectors are `C^m` on the pulled-back ambient tangent bundle. -/
+/-- *Smooth descent of representatives.* A family of maps $`r(x)` from the normal spaces to the
+ambient tangent spaces is $`C^m` on the intrinsic normal bundle as soon as its values on normal
+classes of ambient tangent vectors are $`C^m` on the pulled-back ambient tangent bundle. -/
 theorem contMDiff_normalBundle_of_contMDiff_normalClass (f : SmoothEmbedding I J n M N)
     (hn : n ≠ 0) (hm : m + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)

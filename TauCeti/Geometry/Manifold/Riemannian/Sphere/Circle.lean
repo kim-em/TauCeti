@@ -12,61 +12,75 @@ import TauCeti.Analysis.Complex.Inner
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Laplacian
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Parallelizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotation field of the round circle
 
-The unit circle `S¹` is the unit sphere of `ℂ`, with its round metric. Its **rotation field**
-`∂ₓ` (`TauCeti.circleRotationField`) is the vector field `z ↦ i z`, the skew field
-(`ContinuousLinearMap.sphereSkewField`) of multiplication by `i`, and the derivative `d/dx` in the
-angle `z = e^(ix)`. It has unit length (`TauCeti.norm_circleRotationField`) and spans every
-tangent line (`TauCeti.eq_inner_circleRotationField_smul`), so the gradient of a function is
-`grad f = (∂ₓ f) ∂ₓ` (`TauCeti.mgradient_eq_smul_circleRotationField`). It differentiates the height
-functions `⟪a, ·⟫` into height functions, `∂ₓ ⟪a, ·⟫ = ⟪-i a, ·⟫`; at `z = e^(ix)` the imaginary and
-real parts are `sin x` and `cos x`, and this is `∂ₓ sin = cos` and `∂ₓ cos = -sin`
-(`TauCeti.mvfderiv_im_circleRotationField`, `TauCeti.mvfderiv_re_circleRotationField`).
+The unit circle $`S^1` is the unit sphere of $`\mathbb{C}`, with its round metric. Its *rotation
+field* $`\partial_x` ({forward}`TauCeti.circleRotationField`) is the vector field $`z \mapsto i z`,
+the skew field ({name}`ContinuousLinearMap.sphereSkewField`) of multiplication by $`i`, and the
+derivative $`\frac{d}{dx}` in the angle $`z = e^{ix}`. It has unit length
+({forward}`TauCeti.norm_circleRotationField`) and spans every tangent line
+({forward}`TauCeti.eq_inner_circleRotationField_smul`), so the gradient of a function is
+$`\operatorname{grad} f = (\partial_x f)\, \partial_x`
+({forward}`TauCeti.mgradient_eq_smul_circleRotationField`). It differentiates the height functions
+$`\langle a, \cdot \rangle` into height functions,
+$`\partial_x \langle a, \cdot \rangle = \langle -i a, \cdot \rangle`; at $`z = e^{ix}` the imaginary
+and real parts are $`\sin x` and $`\cos x`, and this is $`\partial_x \sin = \cos` and
+$`\partial_x \cos = -\sin` ({forward}`TauCeti.mvfderiv_im_circleRotationField`,
+{forward}`TauCeti.mvfderiv_re_circleRotationField`).
 
-Since `grad g = (∂ₓ g) ∂ₓ`, the Laplace–Beltrami operator is
-`Δ g = ∂ₓ (∂ₓ g) + (∂ₓ g) div ∂ₓ`
-(`TauCeti.laplaceBeltrami_eq_mvfderiv_circleRotationField_add`). Comparing this for
-`g = ⟪a, ·⟫` with `Δ ⟪a, ·⟫ = -⟪a, ·⟫` (`TauCeti.laplaceBeltrami_inner_coe_sphere`) shows that
-`∂ₓ` is divergence free (`TauCeti.divergence_circleRotationField`), and then the Laplace–Beltrami
-operator of the circle is `Δ = ∂ₓ²`
-(`TauCeti.laplaceBeltrami_eq_vectorFieldDerivation_circleRotationField`).
+Since $`\operatorname{grad} g = (\partial_x g)\, \partial_x`, the Laplace–Beltrami operator is
+$`\Delta g = \partial_x (\partial_x g) + (\partial_x g) \operatorname{div} \partial_x`
+({forward}`TauCeti.laplaceBeltrami_eq_mvfderiv_circleRotationField_add`). Comparing this for
+$`g = \langle a, \cdot \rangle` with $`\Delta \langle a, \cdot \rangle = -\langle a, \cdot \rangle`
+({name}`TauCeti.laplaceBeltrami_inner_coe_sphere`) shows that $`\partial_x` is divergence free
+({forward}`TauCeti.divergence_circleRotationField`), and then the Laplace–Beltrami operator of the
+circle is $`\Delta = \partial_x^2`
+({forward}`TauCeti.laplaceBeltrami_eq_vectorFieldDerivation_circleRotationField`).
 
-The Fourier modes `e^(ikx) = z ^ k` satisfy `∂ₓ z ^ k = i k z ^ k`
-(`TauCeti.mvfderiv_clm_pow_coe_circleRotationField`, read through a real-linear map), so their real
-and imaginary parts `cos (kx)` and `sin (kx)` are eigenfunctions of the Laplacian,
-`Δ cos (kx) = -k² cos (kx)` and `Δ sin (kx) = -k² sin (kx)`
-(`TauCeti.laplaceBeltrami_clm_pow_coe_circle`). Since `z ^ (-k)` is the complex conjugate of
-`z ^ k` on the circle, the same holds for every integer frequency
-(`TauCeti.laplaceBeltrami_clm_zpow_coe_circle`).
+The Fourier modes $`e^{ikx} = z^k` satisfy $`\partial_x z^k = i k z^k`
+({forward}`TauCeti.mvfderiv_clm_pow_coe_circleRotationField`, read through a real-linear map), so
+their real and imaginary parts $`\cos (kx)` and $`\sin (kx)` are eigenfunctions of the Laplacian,
+$`\Delta \cos (kx) = -k^2 \cos (kx)` and $`\Delta \sin (kx) = -k^2 \sin (kx)`
+({forward}`TauCeti.laplaceBeltrami_clm_pow_coe_circle`). Since $`z^{-k}` is the complex conjugate of
+$`z^k` on the circle, the same holds for every integer frequency
+({forward}`TauCeti.laplaceBeltrami_clm_zpow_coe_circle`).
 
 ## Main definitions
 
-* `TauCeti.circleRotationField`: the rotation field `z ↦ i z` of the unit circle.
+* {forward}`TauCeti.circleRotationField`: the rotation field $`z \mapsto i z` of the unit circle.
 
 ## Main results
 
-* `TauCeti.eq_inner_circleRotationField_smul`, `TauCeti.mgradient_eq_smul_circleRotationField`:
-  tangent vectors and gradients are multiples of the rotation field; for instance `grad Im = Re ∂ₓ`
-  (`TauCeti.mgradient_im_eq_re_smul_circleRotationField`).
-* `TauCeti.mvfderiv_inner_coe_circleRotationField`: `∂ₓ ⟪a, ·⟫ = ⟪-i a, ·⟫`, and in particular
-  `∂ₓ Im = Re` and `∂ₓ Re = -Im` (`TauCeti.mvfderiv_im_circleRotationField`,
-  `TauCeti.mvfderiv_re_circleRotationField`).
-* `TauCeti.laplaceBeltrami_eq_mvfderiv_circleRotationField_add`:
-  `Δ g = ∂ₓ (∂ₓ g) + (∂ₓ g) div ∂ₓ`.
-* `TauCeti.divergence_circleRotationField`: the rotation field is divergence free.
-* `TauCeti.laplaceBeltrami_eq_vectorFieldDerivation_circleRotationField`: `Δ = ∂ₓ²` on the
-  circle.
-* `TauCeti.mvfderiv_clm_pow_coe_circleRotationField`: `∂ₓ L (z ^ k) = L (i k z ^ k)`.
-* `TauCeti.laplaceBeltrami_clm_pow_coe_circle`: `Δ L (z ^ k) = -k² L (z ^ k)`, in particular
-  `Δ cos (kx) = -k² cos (kx)` and `Δ sin (kx) = -k² sin (kx)` for the real and imaginary parts;
-  `TauCeti.laplaceBeltrami_clm_zpow_coe_circle` is the same for integer frequencies `k`.
+* {forward}`TauCeti.eq_inner_circleRotationField_smul`,
+  {forward}`TauCeti.mgradient_eq_smul_circleRotationField`: tangent vectors and gradients are
+  multiples of the rotation field; for instance
+  $`\operatorname{grad} \operatorname{Im} = \operatorname{Re}\, \partial_x`
+  ({forward}`TauCeti.mgradient_im_eq_re_smul_circleRotationField`).
+* {forward}`TauCeti.mvfderiv_inner_coe_circleRotationField`:
+  $`\partial_x \langle a, \cdot \rangle = \langle -i a, \cdot \rangle`, and in particular
+  $`\partial_x \operatorname{Im} = \operatorname{Re}` and
+  $`\partial_x \operatorname{Re} = -\operatorname{Im}`
+  ({forward}`TauCeti.mvfderiv_im_circleRotationField`,
+  {forward}`TauCeti.mvfderiv_re_circleRotationField`).
+* {forward}`TauCeti.laplaceBeltrami_eq_mvfderiv_circleRotationField_add`:
+  $`\Delta g = \partial_x (\partial_x g) + (\partial_x g) \operatorname{div} \partial_x`.
+* {forward}`TauCeti.divergence_circleRotationField`: the rotation field is divergence free.
+* {forward}`TauCeti.laplaceBeltrami_eq_vectorFieldDerivation_circleRotationField`:
+  $`\Delta = \partial_x^2` on the circle.
+* {forward}`TauCeti.mvfderiv_clm_pow_coe_circleRotationField`: $`\partial_x L(z^k) = L(i k z^k)`.
+* {forward}`TauCeti.laplaceBeltrami_clm_pow_coe_circle`: $`\Delta L (z^k) = -k^2 L (z^k)`, in
+  particular $`\Delta \cos (kx) = -k^2 \cos (kx)` and $`\Delta \sin (kx) = -k^2 \sin (kx)` for the
+  real and imaginary parts; {forward}`TauCeti.laplaceBeltrami_clm_zpow_coe_circle` is the same for
+  integer frequencies $`k`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the round metric, gradient and divergence).
 -/
 
@@ -81,9 +95,9 @@ namespace TauCeti
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- The **rotation field** `∂ₓ` of the unit circle `S¹ ⊂ ℂ`, the unit vector field `z ↦ i z`
-generating the rotations `z ↦ e^(it) z`, that is the skew field of multiplication by `i`. In the
-angle `z = e^(ix)` it is the derivative `d/dx`. -/
+/-- The *rotation field* $`\partial_x` of the unit circle $`S^1 \subset \mathbb{C}`, the unit vector
+field $`z \mapsto i z` generating the rotations $`z \mapsto e^{it} z`, that is the skew field of
+multiplication by $`i`. In the angle $`z = e^{ix}` it is the derivative $`\frac{d}{dx}`. -/
 def circleRotationField :
     Cₛ^∞⟮𝓡 1; EuclideanSpace ℝ (Fin 1), (TangentSpace (𝓡 1) : sphere (0 : ℂ) 1 → Type _)⟯ :=
   -- Multiplication by `i` is skew-symmetric for the real inner product of `ℂ`.
@@ -93,14 +107,14 @@ def circleRotationField :
       ring,
     ContinuousLinearMap.contMDiff_sphereSkewField _ _⟩
 
-/-- Read in `ℂ`, the rotation field at `z` is `i z`. -/
+/-- Read in $`\mathbb{C}`, the rotation field at {lean}`z` is $`i z`. -/
 @[simp]
 theorem mfderiv_coe_circleRotationField (z : sphere (0 : ℂ) 1) :
     mfderiv (𝓡 1) 𝓘(ℝ, ℂ) ((↑) : sphere (0 : ℂ) 1 → ℂ) z (circleRotationField z) =
       Complex.I * (z : ℂ) :=
   ContinuousLinearMap.mfderiv_coe_sphereSkewField _ _ z
 
-/-- Read in `ℂ` through `mvfderiv`, the rotation field at `z` is `i z`. -/
+/-- Read in $`\mathbb{C}` through {name}`mvfderiv`, the rotation field at {lean}`z` is $`i z`. -/
 theorem mvfderiv_coe_circleRotationField (z : sphere (0 : ℂ) 1) :
     mvfderiv (𝓡 1) ((↑) : sphere (0 : ℂ) 1 → ℂ) z (circleRotationField z) = Complex.I * z :=
   ContinuousLinearMap.mvfderiv_coe_sphereSkewField _ _ z
@@ -110,8 +124,8 @@ theorem norm_circleRotationField (z : sphere (0 : ℂ) 1) : ‖circleRotationFie
   rw [norm_tangentSpace_sphere, mvfderiv_coe_circleRotationField, norm_mul, Complex.norm_I,
     norm_eq_of_mem_sphere z, one_mul]
 
-/-- The derivative of the height function `⟪a, ·⟫` along the rotation field is the height function
-`⟪-i a, ·⟫`. -/
+/-- The derivative of the height function $`\langle a, \cdot \rangle` along the rotation field is
+the height function $`\langle -i a, \cdot \rangle`. -/
 theorem mvfderiv_inner_coe_circleRotationField (a : ℂ) (z : sphere (0 : ℂ) 1) :
     mvfderiv (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ ⟪a, (q : ℂ)⟫) z (circleRotationField z) =
       ⟪-Complex.I * a, (z : ℂ)⟫ := by
@@ -121,7 +135,7 @@ theorem mvfderiv_inner_coe_circleRotationField (a : ℂ) (z : sphere (0 : ℂ) 1
   ring
 
 /-- The derivative of the imaginary part along the rotation field is the real part:
-`∂ₓ sin x = cos x` in the angle `z = e^(ix)`. -/
+$`\partial_x \sin x = \cos x` in the angle $`z = e^{ix}`. -/
 theorem mvfderiv_im_circleRotationField (z : sphere (0 : ℂ) 1) :
     mvfderiv (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ (q : ℂ).im) z (circleRotationField z) =
       (z : ℂ).re := by
@@ -130,7 +144,7 @@ theorem mvfderiv_im_circleRotationField (z : sphere (0 : ℂ) 1) :
   simpa only [Complex.real_inner_I_left] using h
 
 /-- The derivative of the real part along the rotation field is minus the imaginary part:
-`∂ₓ cos x = -sin x` in the angle `z = e^(ix)`. -/
+$`\partial_x \cos x = -\sin x` in the angle $`z = e^{ix}`. -/
 theorem mvfderiv_re_circleRotationField (z : sphere (0 : ℂ) 1) :
     mvfderiv (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ (q : ℂ).re) z (circleRotationField z) =
       -(z : ℂ).im := by
@@ -139,7 +153,7 @@ theorem mvfderiv_re_circleRotationField (z : sphere (0 : ℂ) 1) :
   simpa only [Complex.real_inner_one_left] using h
 
 /-- The tangent spaces of the circle are lines spanned by the rotation field:
-`v = ⟪∂ₓ, v⟫ ∂ₓ`. -/
+$`v = \langle \partial_x, v \rangle\, \partial_x`. -/
 theorem eq_inner_circleRotationField_smul (z : sphere (0 : ℂ) 1) (v : TangentSpace (𝓡 1) z) :
     v = ⟪circleRotationField z, v⟫ • circleRotationField z := by
   have h : finrank ℝ (TangentSpace (𝓡 1) z) = 1 :=
@@ -148,7 +162,7 @@ theorem eq_inner_circleRotationField_smul (z : sphere (0 : ℂ) 1) (v : TangentS
     (norm_circleRotationField z)).sum_repr' v).symm
 
 /-- On the circle the gradient of a function is its derivative along the rotation field times the
-rotation field: `grad f = (∂ₓ f) ∂ₓ`. -/
+rotation field: $`\operatorname{grad} f = (\partial_x f)\, \partial_x`. -/
 theorem mgradient_eq_smul_circleRotationField (f : sphere (0 : ℂ) 1 → ℝ) (z : sphere (0 : ℂ) 1) :
     mgradient (𝓡 1) f z = mvfderiv (𝓡 1) f z (circleRotationField z) • circleRotationField z := by
   refine (eq_mgradient_iff.2 fun v ↦ ?_).symm
@@ -156,14 +170,15 @@ theorem mgradient_eq_smul_circleRotationField (f : sphere (0 : ℂ) 1 → ℝ) (
   rw [real_inner_smul_left, map_smul, smul_eq_mul, mul_comm]
 
 /-- The gradient of the imaginary part is the real part times the rotation field:
-`grad sin x = cos x ∂ₓ` in the angle `z = e^(ix)`. -/
+$`\operatorname{grad} \sin x = \cos x\, \partial_x` in the angle $`z = e^{ix}`. -/
 theorem mgradient_im_eq_re_smul_circleRotationField (z : sphere (0 : ℂ) 1) :
     mgradient (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ (q : ℂ).im) z =
       (z : ℂ).re • circleRotationField z := by
   rw [mgradient_eq_smul_circleRotationField, mvfderiv_im_circleRotationField]
 
 /-- On the circle the Laplace–Beltrami operator is computed from the rotation field:
-`Δ g = ∂ₓ (∂ₓ g) + (∂ₓ g) div ∂ₓ` wherever `∂ₓ g` is differentiable. -/
+$`\Delta g = \partial_x (\partial_x g) + (\partial_x g) \operatorname{div} \partial_x` wherever
+$`\partial_x g` is differentiable. -/
 theorem laplaceBeltrami_eq_mvfderiv_circleRotationField_add (g : sphere (0 : ℂ) 1 → ℝ)
     (z : sphere (0 : ℂ) 1)
     (hg : MDifferentiableAt (𝓡 1) 𝓘(ℝ)
@@ -206,7 +221,7 @@ theorem divergence_circleRotationField (z : sphere (0 : ℂ) 1) :
   linear_combination -h
 
 /-- On the circle the Laplace–Beltrami operator is the square of the rotation field:
-`Δ f = ∂ₓ² f`. -/
+$`\Delta f = \partial_x^2 f`. -/
 theorem laplaceBeltrami_eq_vectorFieldDerivation_circleRotationField
     (f : C^∞⟮𝓡 1, sphere (0 : ℂ) 1; ℝ⟯) (z : sphere (0 : ℂ) 1) :
     laplaceBeltrami (𝓡 1) f z =
@@ -220,18 +235,19 @@ theorem laplaceBeltrami_eq_vectorFieldDerivation_circleRotationField
     divergence_circleRotationField, mul_zero, add_zero,
     ContMDiffSection.vectorFieldDerivation_apply_apply, hd]
 
-/-! ### The Fourier modes `e^(ikx)` -/
+/-! ### The Fourier modes $`e^{ikx}` -/
 
-/-- A Fourier mode `z ↦ L (z ^ k)`, read through a real-linear map `L` on `ℂ`, is smooth on the
-circle. -/
+/-- A Fourier mode $`z \mapsto L (z^k)`, read through a real-linear map {lean}`L` on $`\mathbb{C}`,
+is smooth on the circle. -/
 theorem contMDiff_clm_pow_coe_circle {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : ℂ →L[ℝ] F) (k : ℕ) :
     ContMDiff (𝓡 1) 𝓘(ℝ, F) ∞ fun q : sphere (0 : ℂ) 1 ↦ L ((q : ℂ) ^ k) :=
   (L.contDiff.comp (contDiff_id.pow k)).contMDiff.comp contMDiff_coe_sphere
 
-/-- **The derivative of a Fourier mode along the rotation field.** For a real-linear map `L` on
-`ℂ`, the derivative of `z ↦ L (z ^ k)` along the rotation field is `z ↦ L (i k z ^ k)`. In the
-angle `z = e^(ix)` this is `∂ₓ e^(ikx) = i k e^(ikx)`, read through `L`. -/
+/-- *The derivative of a Fourier mode along the rotation field.* For a real-linear map {lean}`L` on
+$`\mathbb{C}`, the derivative of $`z \mapsto L (z^k)` along the rotation field is
+$`z \mapsto L(i k z^k)`. In the angle $`z = e^{ix}` this is $`\partial_x e^{ikx} = i k e^{ikx}`,
+read through {lean}`L`. -/
 theorem mvfderiv_clm_pow_coe_circleRotationField {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (L : ℂ →L[ℝ] F) (k : ℕ) (z : sphere (0 : ℂ) 1) :
     mvfderiv (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ L ((q : ℂ) ^ k)) z (circleRotationField z) =
@@ -252,13 +268,15 @@ theorem mvfderiv_clm_pow_coe_circleRotationField {F : Type*} [NormedAddCommGroup
   · rw [Nat.add_sub_cancel, pow_succ]
     ring
 
-/-- **Fourier modes are eigenfunctions of the Laplacian of the circle.** For a real-linear form
-`L` on `ℂ`, `Δ (L (z ^ k)) = -k² L (z ^ k)`. Taking for `L` the real and imaginary parts, in the
-angle `z = e^(ix)` this is `Δ cos (kx) = -k² cos (kx)` and `Δ sin (kx) = -k² sin (kx)`
-(with `L` equal to `Complex.reCLM` and `Complex.imCLM`). These are the spherical harmonics of
-degree `k` of the circle, here computed on the unit sphere of `ℂ` from `Δ = ∂ₓ²`; the round
-spheres of `EuclideanSpace ℝ σ` are treated in general by
-`TauCeti.laplaceBeltrami_harmonicSphereRestriction`. -/
+/-- *Fourier modes are eigenfunctions of the Laplacian of the circle.* For a real-linear form
+{lean}`L` on $`\mathbb{C}`, $`\Delta (L (z^k)) = -k^2 L (z^k)`. Taking for {lean}`L` the real and
+imaginary parts, in the angle $`z = e^{ix}` this is $`\Delta \cos (kx) = -k^2 \cos (kx)` and
+$`\Delta \sin (kx) = -k^2 \sin (kx)` (with {lean}`L` equal to {name}`Complex.reCLM` and
+{name}`Complex.imCLM`). These are the spherical harmonics of degree {lean}`k` of the circle, here
+computed on the unit sphere of $`\mathbb{C}` from $`\Delta = \partial_x^2`; the round spheres of
+{forward_lean}`EuclideanSpace ℝ σ` are treated in general by
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sphere.Harmonic")}`TauCeti.laplaceBeltrami_harmonicSphereRestriction`.
+-/
 theorem laplaceBeltrami_clm_pow_coe_circle (L : ℂ →L[ℝ] ℝ) (k : ℕ) (z : sphere (0 : ℂ) 1) :
     laplaceBeltrami (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ L ((q : ℂ) ^ k)) z =
       -(k ^ 2 : ℝ) * L ((z : ℂ) ^ k) := by
@@ -280,8 +298,9 @@ theorem laplaceBeltrami_clm_pow_coe_circle (L : ℂ →L[ℝ] ℝ) (k : ℕ) (z 
     ContinuousLinearMap.mul_apply', h, map_smul, smul_eq_mul]
 
 /-- On the circle a Fourier mode of negative frequency is the conjugate of the mode of the opposite
-frequency: read through a real-linear map `L`, the mode `z ↦ L (z ^ k)` for `k : ℤ` is the mode
-`z ↦ L' (z ^ |k|)` for the real-linear map `L'`, which is `L` or `L ∘ conj`. -/
+frequency: read through a real-linear map {lean}`L`, the mode $`z \mapsto L (z^k)` for
+$`k : \mathbb{Z}` is the mode $`z \mapsto L'(z^{|k|})` for the real-linear map $`L'`, which is
+{lean}`L` or $`L \circ \operatorname{conj}`. -/
 private theorem exists_clm_zpow_coe_circle_eq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (L : ℂ →L[ℝ] F) (k : ℤ) :
     ∃ L' : ℂ →L[ℝ] F, ∀ q : sphere (0 : ℂ) 1, L ((q : ℂ) ^ k) = L' ((q : ℂ) ^ k.natAbs) := by
@@ -292,17 +311,18 @@ private theorem exists_clm_zpow_coe_circle_eq {F : Type*} [NormedAddCommGroup F]
     rw [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, Complex.conjCLE_apply,
       ← Complex.inv_eq_conj hq, ← zpow_natCast, ← zpow_neg, ← hk]
 
-/-- A Fourier mode `z ↦ L (z ^ k)` of integer frequency `k`, read through a real-linear map `L` on
-`ℂ`, is smooth on the circle. -/
+/-- A Fourier mode $`z \mapsto L (z^k)` of integer frequency {lean}`k`, read through a real-linear
+map {lean}`L` on $`\mathbb{C}`, is smooth on the circle. -/
 theorem contMDiff_clm_zpow_coe_circle {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : ℂ →L[ℝ] F) (k : ℤ) :
     ContMDiff (𝓡 1) 𝓘(ℝ, F) ∞ fun q : sphere (0 : ℂ) 1 ↦ L ((q : ℂ) ^ k) := by
   obtain ⟨L', hL'⟩ := exists_clm_zpow_coe_circle_eq L k
   simpa only [hL'] using contMDiff_clm_pow_coe_circle L' k.natAbs
 
-/-- **The Fourier modes of integer frequency are eigenfunctions of the Laplacian of the circle.**
-For a real-linear form `L` on `ℂ` and `k : ℤ`, `Δ L (z ^ k) = -k² L (z ^ k)`. At `z = e^(ix)` the
-modes `e^(ikx)` and `e^(-ikx)` have the same eigenvalue `-k²`. -/
+/-- *The Fourier modes of integer frequency are eigenfunctions of the Laplacian of the circle.* For
+a real-linear form {lean}`L` on $`\mathbb{C}` and $`k : \mathbb{Z}`,
+$`\Delta L (z^k) = -k^2 L (z^k)`. At $`z = e^{ix}` the modes $`e^{ikx}` and $`e^{-ikx}` have the
+same eigenvalue $`-k^2`. -/
 theorem laplaceBeltrami_clm_zpow_coe_circle (L : ℂ →L[ℝ] ℝ) (k : ℤ) (z : sphere (0 : ℂ) 1) :
     laplaceBeltrami (𝓡 1) (fun q : sphere (0 : ℂ) 1 ↦ L ((q : ℂ) ^ k)) z =
       -(k ^ 2 : ℝ) * L ((z : ℂ) ^ k) := by

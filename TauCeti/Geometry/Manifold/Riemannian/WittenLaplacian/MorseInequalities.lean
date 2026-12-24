@@ -10,78 +10,90 @@ public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Hodge
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.SmallComplex
 import TauCeti.Algebra.BigOperators.AlternatingSum
 import TauCeti.Geometry.Manifold.Riemannian.HodgeStar.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witten's proof of the Morse inequalities
 
-Let `f` be a smooth function with finitely many critical points on a compact oriented Riemannian
-manifold `M` without boundary, modelled on `ℝⁿ`, and suppose that the metric is Euclidean near the
-critical points, in Morse charts with disjoint images. Witten's analytic proof of the weak Morse
-inequalities combines two facts about the Witten Laplacian `Δ_t` in degree `k`:
+Let $`f` be a smooth function with finitely many critical points on a compact oriented Riemannian
+manifold $`M` without boundary, modelled on $`\mathbb{R}^n`, and suppose that the metric is
+Euclidean near the critical points, in Morse charts with disjoint images. Witten's analytic proof of
+the weak Morse inequalities combines two facts about the Witten Laplacian $`\Delta_t` in degree
+$`k`:
 
-* for every `t`, the Witten-harmonic `k`-forms, the smooth forms with `Δ_t α = 0`, have dimension
-  the `k`-th Betti number `b_k` (`TauCeti.finrank_wittenHarmonicForms`, the Hodge theorem for
-  `Δ_t`);
-* for large `t`, every space of smooth `k`-forms on which `∫_M ⟨Δ_t α, α⟩ vol ≤ t ∫_M |α|² vol`
-  has dimension at most the number `c_k` of critical points of `f` of Morse index `k`
-  (`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`).
+* for every $`t`, the Witten-harmonic $`k`-forms, the smooth forms with $`\Delta_t \alpha = 0`, have
+  dimension the $`k`-th Betti number $`b_k` ({name}`TauCeti.finrank_wittenHarmonicForms`, the Hodge
+  theorem for $`\Delta_t`);
+* for large $`t`, every space of smooth $`k`-forms on which
+  $`\int_M \langle \Delta_t \alpha, \alpha\rangle \operatorname{vol} \le t \int_M |\alpha|^2 \operatorname{vol}`
+  has dimension at most the number $`c_k` of critical points of $`f` of Morse index $`k`
+  ({name}`TauCeti.eventually_exists_finrank_eq_ncard_and_forall_rank_le_ncard_wittenLaplacian`).
 
-On the Witten-harmonic forms the quadratic form of `Δ_t` vanishes, so `b_k ≤ c_k`
-(`TauCeti.finrank_deRhamCohomology_le_ncard_criticalPoints`). Here `b_k` is the dimension of de
-Rham cohomology. The weak Morse inequalities for singular homology, proved by attaching handles
-along the sublevel sets of a Morse function, are `TauCeti.IsMorse.finrank_singularHomology_le`.
+On the Witten-harmonic forms the quadratic form of $`\Delta_t` vanishes, so $`b_k \le c_k`
+({forward}`TauCeti.finrank_deRhamCohomology_le_ncard_criticalPoints`). Here $`b_k` is the dimension
+of de Rham cohomology. The weak Morse inequalities for singular homology, proved by attaching
+handles along the sublevel sets of a Morse function, are
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Inequalities")}`TauCeti.IsMorse.finrank_singularHomology_le`.
 
 The strong Morse inequalities come from Witten's small complex
-(`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.SmallComplex`): for large `t`, the
-eigenforms of `Δ_t` with eigenvalue at most `1` form a subcomplex of the Witten complex of
-dimension `c_k` in degree `k`
-(`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`), whose cohomology is
-de Rham cohomology. So `c_k = b_k + q_k + q_{k-1}` with `q_k` the rank of `d_t` in degree `k`
-(`TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add`), and the alternating sums
-`c_N - c_{N-1} + ⋯ ± c₀` and `b_N - b_{N-1} + ⋯ ± b₀` differ by `q_N ≥ 0`
-(`TauCeti.sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le`). Their counterpart for singular
-homology is `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_le`.
+({module}`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.SmallComplex`): for large $`t`, the
+eigenforms of $`\Delta_t` with eigenvalue at most $`1` form a subcomplex of the Witten complex of
+dimension $`c_k` in degree $`k`
+({name}`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`), whose cohomology
+is de Rham cohomology. So $`c_k = b_k + q_k + q_{k-1}` with $`q_k` the rank of $`d_t` in degree $`k`
+({name}`TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add`), and the alternating
+sums $`c_N - c_{N-1} + \cdots \pm c_0` and $`b_N - b_{N-1} + \cdots \pm b_0` differ by $`q_N \ge 0`
+({forward}`TauCeti.sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le`). Their counterpart for
+singular homology is
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Inequalities")}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_le`.
 
 ## The orientation and the metric
 
 The theorems here are proved for oriented manifolds only. The conclusions do not mention the
 orientation, but the analysis needs one: it defines the Hodge star, hence the codifferential, the
-Witten codifferential `d_t^*` and the Witten Laplacian `Δ_t` (`TauCeti.SmoothForm.codifferential`,
-`TauCeti.wittenLaplacian`), and the integral `∫_M ⟨α, β⟩ vol` of the `L²` pairing
-(`TauCeti.integralTopForm`, `TauCeti.riemannianVolumeForm`). Reversing the orientation does not
-change these operators (`TauCeti.wittenLaplacian_neg_orientation`), but one has to exist. The weak
-Morse inequalities need no orientation: they hold on non-orientable closed manifolds such as
-`ℝP²`, and `TauCeti.IsMorse.finrank_singularHomology_le` has no orientation hypothesis. For a
-Morse function on a compact Hausdorff manifold in `Type`, the de Rham isomorphism
-`TauCeti.deRhamEquiv` and the universal coefficient theorem `TopCat.finrank_singularCohomology`
+Witten codifferential $`d_t^*` and the Witten Laplacian $`\Delta_t`
+({name}`TauCeti.SmoothForm.codifferential`, {name}`TauCeti.wittenLaplacian`), and the integral
+$`\int_M \langle\alpha, \beta\rangle \operatorname{vol}` of the $`L^2` pairing
+({name}`TauCeti.integralTopForm`, {name}`TauCeti.riemannianVolumeForm`). Reversing the orientation
+does not change these operators ({name}`TauCeti.wittenLaplacian_neg_orientation`), but one has to
+exist. The weak Morse inequalities need no orientation: they hold on non-orientable closed manifolds
+such as $`\mathbb{R}P^2`, and
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Inequalities")}`TauCeti.IsMorse.finrank_singularHomology_le`
+has no orientation hypothesis. For a Morse function on a compact Hausdorff manifold in {lean}`Type`,
+the de Rham isomorphism
+{name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.DeRham.Equiv")}`TauCeti.deRhamEquiv` and
+the universal coefficient theorem
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Field")}`TopCat.finrank_singularCohomology`
 carry that singular bound over to de Rham cohomology, with no orientation and no metric, in every
-degree. Witten's analytic argument needs no orientation either, once the formal adjoint of `d` is
-taken for the Riemannian density, as with a Hodge star twisted by the orientation line; that
-version is not formalised here.
+degree. Witten's analytic argument needs no orientation either, once the formal adjoint of $`d` is
+taken for the Riemannian density, as with a Hodge star twisted by the orientation line; that version
+is not formalised here.
 
-The metric is the given one, and the theorems ask it to be Euclidean near the critical points:
-each critical point has a Morse chart whose Euclidean chart is a local Riemannian isometry, and
-the images of these charts are pairwise disjoint. For a function with nondegenerate critical
-points on a compact manifold, some smooth metric has such charts
-(`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`). De Rham
-cohomology does not depend on the metric, so applying the weak inequalities to that metric bounds
-`b_k`, for `k ≤ n`, for every Morse function on a compact oriented manifold of positive dimension
-`n`.
+The metric is the given one, and the theorems ask it to be Euclidean near the critical points: each
+critical point has a Morse chart whose Euclidean chart is a local Riemannian isometry, and the
+images of these charts are pairwise disjoint. For a function with nondegenerate critical points on a
+compact manifold, some smooth metric has such charts
+({name}`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`). De
+Rham cohomology does not depend on the metric, so applying the weak inequalities to that metric
+bounds $`b_k`, for $`k \le n`, for every Morse function on a compact oriented manifold of positive
+dimension $`n`.
 
 ## Main results
 
-* `TauCeti.finrank_deRhamCohomology_le_ncard_criticalPoints`: Witten's weak Morse inequalities
-  `b_k ≤ c_k` for de Rham cohomology, on compact oriented manifolds.
-* `TauCeti.sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le`: Witten's strong Morse
+* {forward}`TauCeti.finrank_deRhamCohomology_le_ncard_criticalPoints`: Witten's weak Morse
+  inequalities $`b_k \le c_k` for de Rham cohomology, on compact oriented manifolds.
+* {forward}`TauCeti.sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le`: Witten's strong Morse
   inequalities for de Rham cohomology, on compact oriented manifolds.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692,
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692,
   Section 2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV : étude du complexe
-  de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+  de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities).
 -/
 
@@ -101,21 +113,23 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)]
   [T2Space M] [CompactSpace M] {k l : ℕ}
 
-/-- **Witten's weak Morse inequalities**, on oriented manifolds. Let `f` be a smooth function with
-finitely many critical points on a compact, oriented, Hausdorff Riemannian manifold `M` without
-boundary, of positive dimension `n`, modelled on `ℝⁿ`. Suppose that the metric is Euclidean near
-the critical points: each critical point `x` has a Morse chart `φₓ` (`TauCeti.MorseChart`) whose
-Euclidean chart (`TauCeti.MorseBottChart.euclideanChart`) in the coordinates
-`TauCeti.MorseBottChart.euclideanCoord` is a local Riemannian isometry, and the images of these
-charts are pairwise disjoint. Then for `k + l = n` the `k`-th de Rham cohomology of `M` has
-dimension at most the number of critical points of `f` of Morse index `k`
-(`TauCeti.manifoldMorseIndex`).
+/-- *Witten's weak Morse inequalities*, on oriented manifolds. Let {lean}`f` be a smooth function
+with finitely many critical points on a compact, oriented, Hausdorff Riemannian manifold {lean}`M`
+without boundary, of positive dimension {lean}`n`, modelled on $`\mathbb{R}^n`. Suppose that the
+metric is Euclidean near the critical points: each critical point $`x` has a Morse chart
+$`\varphi_x` ({name}`TauCeti.MorseChart`) whose Euclidean chart
+({name}`TauCeti.MorseBottChart.euclideanChart`) in the coordinates
+{name}`TauCeti.MorseBottChart.euclideanCoord` is a local Riemannian isometry, and the images of
+these charts are pairwise disjoint. Then for $`k + l = n` the {lean}`k`-th de Rham cohomology of
+{lean}`M` has dimension at most the number of critical points of {lean}`f` of Morse index {lean}`k`
+({name}`TauCeti.manifoldMorseIndex`).
 
-The orientation `o` and the complementary degree `l` do not appear in the conclusion. The theorem
-does not apply to non-orientable manifolds such as `ℝP²`, where the inequalities also hold (see
-the module docstring for the statements without orientation), nor to degrees `k > n`. A metric
-and charts as above exist for every function with nondegenerate critical points on a compact
-manifold (`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`). -/
+The orientation {lean}`o` and the complementary degree {lean}`l` do not appear in the conclusion.
+The theorem does not apply to non-orientable manifolds such as $`\mathbb{R}P^2`, where the
+inequalities also hold (see the module docstring for the statements without orientation), nor to
+degrees $`k > n`. A metric and charts as above exist for every function with nondegenerate critical
+points on a compact manifold
+({name}`IsCompact.exists_contMDiffRiemannianMetric_isLocalRiemannianIsometry_euclideanChart`). -/
 theorem finrank_deRhamCohomology_le_ncard_criticalPoints [NeZero n]
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin (finrank ℝ (CoordinateSpace n))))
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hkl : k + l = finrank ℝ (CoordinateSpace n))
@@ -141,8 +155,8 @@ theorem finrank_deRhamCohomology_le_ncard_criticalPoints [NeZero n]
     (RoughForm.integralTopForm_inner_self_smul_riemannianVolumeForm_nonneg o α.val)
 
 omit [T2Space M] [CompactSpace M] in
-/-- The Witten Laplacian in degree `k` does not depend on the proof that `k + l = m`, nor on how
-`l` is written. -/
+/-- The Witten Laplacian in degree {lean}`k` does not depend on the proof that $`k + l = m`, nor on
+how $`l` is written. -/
 private theorem wittenLaplacian_congr {m l₁ l₂ : ℕ}
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (t : ℝ) (h₁ : k + l₁ = m) (h₂ : k + l₂ = m) :
@@ -150,10 +164,10 @@ private theorem wittenLaplacian_congr {m l₁ l₂ : ℕ}
   obtain rfl : l₁ = l₂ := by omega
   rfl
 
-/-- **The Euler data of the small complex.** If the small complex of `Δ_t`, its eigenforms with
-eigenvalue at most `1`, has dimension `cᵢ` in every degree `i ≤ n`, then through every degree
-`j ≤ n` the alternating sum of the `cᵢ` is that of the Betti numbers `bᵢ` plus the rank `q_j` of
-`d_t` in degree `j`. -/
+/-- *The Euler data of the small complex.* If the small complex of $`\Delta_t`, its eigenforms with
+eigenvalue at most $`1`, has dimension $`c_i` in every degree $`i \le n`, then through every degree
+$`j \le n` the alternating sum of the $`c_i` is that of the Betti numbers $`b_i` plus the rank
+$`q_j` of $`d_t` in degree {lean}`j`. -/
 private theorem sum_range_neg_one_pow_mul_ncard_eq_add
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin (finrank ℝ (CoordinateSpace n))))
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (t : ℝ)
@@ -199,21 +213,22 @@ private theorem sum_range_neg_one_pow_mul_ncard_eq_add
     push_cast
     ring
 
-/-- **Witten's strong Morse inequalities.** Let `f` be a smooth function with finitely many
-critical points on a compact, oriented, Hausdorff Riemannian manifold `M` of positive dimension
-`n`, modelled on `ℝⁿ`, and suppose that the metric is Euclidean near the critical points, in Morse
-charts with disjoint images. Write `bᵢ` for the dimension of the `i`-th de Rham cohomology of `M`
-and `cᵢ` for the number of critical points of `f` of Morse index `i`. Then for every `N`,
-`b_N - b_{N-1} + ⋯ ± b₀ ≤ c_N - c_{N-1} + ⋯ ± c₀`.
+/-- *Witten's strong Morse inequalities.* Let {lean}`f` be a smooth function with finitely many
+critical points on a compact, oriented, Hausdorff Riemannian manifold {lean}`M` of positive
+dimension {lean}`n`, modelled on $`\mathbb{R}^n`, and suppose that the metric is Euclidean near the
+critical points, in Morse charts with disjoint images. Write $`b_i` for the dimension of the $`i`-th
+de Rham cohomology of {lean}`M` and $`c_i` for the number of critical points of {lean}`f` of Morse
+index $`i`. Then for every {lean}`N`,
+$`b_N - b_{N-1} + \cdots \pm b_0 \le c_N - c_{N-1} + \cdots \pm c_0`.
 
-For large `t` the small complex of the Witten Laplacian, its eigenforms with eigenvalue at most
-`1` with the differential `d_t`, has dimension `cᵢ` in degree `i`
-(`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`) and cohomology of
-dimension `bᵢ` (`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`,
-`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`), so `cᵢ = bᵢ + qᵢ + qᵢ₋₁` with
-`qᵢ` the rank of `d_t` in degree `i`, and the alternating sums differ by `q_N ≥ 0`. Above the
-dimension `bᵢ = cᵢ = 0`, and `q_n = 0` since there are no forms of degree `n + 1`, so there the
-two alternating sums agree. -/
+For large $`t` the small complex of the Witten Laplacian, its eigenforms with eigenvalue at most
+$`1` with the differential $`d_t`, has dimension $`c_i` in degree $`i`
+({name}`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`) and cohomology of
+dimension $`b_i` ({name}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`,
+{name}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`), so
+$`c_i = b_i + q_i + q_{i-1}` with $`q_i` the rank of $`d_t` in degree $`i`, and the alternating sums
+differ by $`q_N \ge 0`. Above the dimension $`b_i = c_i = 0`, and $`q_n = 0` since there are no
+forms of degree $`n + 1`, so there the two alternating sums agree. -/
 theorem sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le [NeZero n]
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin (finrank ℝ (CoordinateSpace n))))
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)

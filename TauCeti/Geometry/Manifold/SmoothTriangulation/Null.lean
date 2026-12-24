@@ -11,27 +11,31 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.Realization
 import TauCeti.Analysis.Convex.StdSimplex.HausdorffDimension
 import TauCeti.Geometry.Manifold.Sard.Basic
 import TauCeti.Geometry.Manifold.SmoothTriangulation.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower-dimensional simplices of a smooth triangulation are null
 
-An immersion `g` of the closed simplex on a vertex set `σ` into a manifold `M` modelled on `E`,
-of any class `Cⁿ`, is the restriction of a map `F : (σ → ℝ) → M` with a derivative within the
-standard simplex at every point of it, injective on the zero-sum directions; only the existence of
-the derivative is used here. The standard simplex has Hausdorff dimension below `|σ|`
-(`Convexity.StdSimplex.dimH_range_weights_lt_card`), so when `|σ| ≤ dim E` its image under `F` is
-null
-(`MDifferentiableOn.isNullSet_image_of_dimH_lt_finrank`): `range g` is a null set of `M`
-(`TauCeti.IsSimplexImmersion.isNullSet_range`).
+An immersion $`g` of the closed simplex on a vertex set $`\sigma` into a manifold $`M` modelled on
+$`E`, of any class $`C^n`, is the restriction of a map $`F : (\sigma \to \mathbb{R}) \to M` with a
+derivative within the standard simplex at every point of it, injective on the zero-sum directions;
+only the existence of the derivative is used here. The standard simplex has Hausdorff dimension
+below $`|\sigma|` ({name}`Convexity.StdSimplex.dimH_range_weights_lt_card`), so when
+$`|\sigma| \le \dim E` its image under $`F` is null
+({name}`MDifferentiableOn.isNullSet_image_of_dimH_lt_finrank`): $`\operatorname{range}(g)` is a null
+set of $`M` ({forward}`TauCeti.IsSimplexImmersion.isNullSet_range`).
 
-For a smooth triangulation `κ : |K| ≃ₜ M`, the image of every closed simplex of dimension below
-`dim E` is null (`TauCeti.IsSmoothTriangulation.isNullSet_image_range_faceInclusion`), and so is
-the image of the union of all of them, for complexes with any number of simplices
-(`TauCeti.IsSmoothTriangulation.isNullSet_biUnion_image_range_faceInclusion`): nullity is local
-(`TauCeti.isNullSet_iff_forall_exists_nhds`), and when `E` is finite-dimensional a compact
-neighbourhood of a point meets only finitely many closed simplices
-(`AbstractSimplicialComplex.finite_setOf_image_range_faceInclusion_inter_nonempty_of_manifold`).
-When `E` is infinite-dimensional, `dim E = 0` and only the empty vertex set has at most `dim E`
+For a smooth triangulation $`\kappa`, a homeomorphism from $`|K|` to $`M`, the image of every closed
+simplex of dimension below $`\dim E` is null
+({forward}`TauCeti.IsSmoothTriangulation.isNullSet_image_range_faceInclusion`), and so is the image
+of the union of all of them, for complexes with any number of simplices
+({forward}`TauCeti.IsSmoothTriangulation.isNullSet_biUnion_image_range_faceInclusion`): nullity is
+local ({name}`TauCeti.isNullSet_iff_forall_exists_nhds`), and when $`E` is finite-dimensional a
+compact neighbourhood of a point meets only finitely many closed simplices
+({name}`AbstractSimplicialComplex.finite_setOf_image_range_faceInclusion_inter_nonempty_of_manifold`).
+When $`E` is infinite-dimensional, $`\dim E = 0` and only the empty vertex set has at most $`\dim E`
 vertices.
 -/
 
@@ -48,8 +52,9 @@ variable {ι : Type*}
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] {n : WithTop ℕ∞}
 
-/-- An immersion of the closed simplex on a vertex set `σ` with `|σ| ≤ dim E` into a manifold
-modelled on `E` has null image: the simplex has dimension below that of the manifold. -/
+/-- An immersion of the closed simplex on a vertex set {lean}`σ` with $`|\sigma| \le \dim E` into a
+manifold modelled on {lean}`E` has null image: the simplex has dimension below that of the manifold.
+-/
 theorem IsSimplexImmersion.isNullSet_range {σ : Finset ι}
     {g : StandardSimplex σ → M} (h : IsSimplexImmersion I n g) (hσ : σ.card ≤ finrank ℝ E) :
     IsNullSet I (range g) := by
@@ -73,8 +78,8 @@ theorem IsSimplexImmersion.isNullSet_range {σ : Finset ι}
     (Convexity.StdSimplex.dimH_range_weights_lt_card.trans_le ?_)
   exact_mod_cast (Fintype.card_coe σ).trans_le hσ
 
-/-- In a smooth triangulation of a manifold modelled on `E`, the image of every closed simplex with
-at most `dim E` vertices is null. -/
+/-- In a smooth triangulation of a manifold modelled on {lean}`E`, the image of every closed simplex
+with at most $`\dim E` vertices is null. -/
 theorem IsSmoothTriangulation.isNullSet_image_range_faceInclusion
     {K : AbstractSimplicialComplex ι} {κ : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n κ)
     (σ : Face K) (hσ : σ.val.card ≤ finrank ℝ E) :
@@ -82,9 +87,9 @@ theorem IsSmoothTriangulation.isNullSet_image_range_faceInclusion
   rw [← range_comp]
   exact (isSmoothTriangulation_iff.mp h σ).isNullSet_range hσ
 
-/-- In a smooth triangulation of a manifold modelled on `E`, the image of the union of the closed
-simplices of dimension below `dim E` is null. No countability hypothesis on the simplices is
-needed. -/
+/-- In a smooth triangulation of a manifold modelled on {lean}`E`, the image of the union of the
+closed simplices of dimension below $`\dim E` is null. No countability hypothesis on the simplices
+is needed. -/
 theorem IsSmoothTriangulation.isNullSet_biUnion_image_range_faceInclusion
     {K : AbstractSimplicialComplex ι} {κ : Realization K ≃ₜ M} (h : IsSmoothTriangulation I n κ) :
     IsNullSet I (⋃ σ ∈ {σ : Face K | σ.val.card ≤ finrank ℝ E},

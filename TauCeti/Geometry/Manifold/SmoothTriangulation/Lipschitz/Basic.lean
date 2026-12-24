@@ -14,54 +14,58 @@ import TauCeti.Analysis.Convex.Lipschitz
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz control of secant errors on edgewise faces
 
-On every face of a sufficiently fine edgewise subdivision, the error between a `C¹` map
+On every face of a sufficiently fine edgewise subdivision, the error between a $`C^1` map
 and its affine interpolant has an arbitrarily small Lipschitz bound, measured in the original
 simplex coordinates. The constant is uniform over all subdivided faces, including their
 boundaries. No immersion or injectivity hypothesis is needed.
 
-The first-order estimate in `SmoothTriangulation.Approximation` compares derivatives on
-geometric directions. Here the directional mean value inequality integrates that estimate
-along chords of each face. This supplies the facewise bounds needed to glue a Lipschitz
-estimate across a finite closed simplex cover; simplexwise immersion alone does not give
+The first-order estimate in {module}`TauCeti.Geometry.Manifold.SmoothTriangulation.Approximation`
+compares derivatives on geometric directions. Here the directional mean value inequality integrates
+that estimate along chords of each face. This supplies the facewise bounds needed to glue a
+Lipschitz estimate across a finite closed simplex cover; simplexwise immersion alone does not give
 such an estimate.
 
-A map which is `C¹` on every closed simplex of a complex on a finite vertex type is Lipschitz in
-barycentric coordinates, by `TauCeti.exists_norm_sub_le_mul_norm_sub_of_contDiffOn`. For a cut-off
-function `φ` this bounds the product `φ • (s - f ∘ π)`, so interpolating between `f` and its
-secant map `s` by `φ`, to make `f` rectilinear on one part of the complex while keeping it on
-another, is again a perturbation with arbitrarily small Lipschitz error.
+A map which is $`C^1` on every closed simplex of a complex on a finite vertex type is Lipschitz in
+barycentric coordinates, by {name}`TauCeti.exists_norm_sub_le_mul_norm_sub_of_contDiffOn`. For a
+cut-off function $`\varphi` this bounds the product $`\varphi \cdot (s - f \circ \pi)`, so
+interpolating between $`f` and its secant map $`s` by $`\varphi`, to make $`f` rectilinear on one
+part of the complex while keeping it on another, is again a perturbation with arbitrarily small
+Lipschitz error.
 
 ## Main results
 
-* `ContDiffOn.eventually_norm_linearCombination_sub_comp_sub_le_edgewiseSubdivision`: the
-  estimate for a single `C¹` map on a simplex, over all faces of fine edgewise subdivisions.
-* `TauCeti.eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision_faceInclusion`: for a map of
-  a complex on a finite vertex type which is `C¹` on every closed simplex, the difference between
-  its secant map on a fine edgewise subdivision and the map itself is `ε`-Lipschitz on every
-  closed simplex of the subdivision, in the original coordinates.
-* `TauCeti.eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision`: the same difference is
-  `ε`-Lipschitz on the whole subdivision, also between points of different simplices.
-* `TauCeti.eventually_norm_lineMap_secantMap_sub_sub_le_edgewiseSubdivision`: interpolating
-  between a map which is `C¹` on every closed simplex and its secant map by a cut-off function
-  which is `C¹` on every closed simplex changes the map by an `ε`-Lipschitz error on all fine
-  edgewise subdivisions.
+* {forward}`ContDiffOn.eventually_norm_linearCombination_sub_comp_sub_le_edgewiseSubdivision`: the
+  estimate for a single $`C^1` map on a simplex, over all faces of fine edgewise subdivisions.
+* {forward}`TauCeti.eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision_faceInclusion`: for a
+  map of a complex on a finite vertex type which is $`C^1` on every closed simplex, the difference
+  between its secant map on a fine edgewise subdivision and the map itself is
+  $`\varepsilon`-Lipschitz on every closed simplex of the subdivision, in the original coordinates.
+* {forward}`TauCeti.eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision`: the same difference
+  is $`\varepsilon`-Lipschitz on the whole subdivision, also between points of different simplices.
+* {forward}`TauCeti.eventually_norm_lineMap_secantMap_sub_sub_le_edgewiseSubdivision`: interpolating
+  between a map which is $`C^1` on every closed simplex and its secant map by a cut-off function
+  which is $`C^1` on every closed simplex changes the map by an $`\varepsilon`-Lipschitz error on
+  all fine edgewise subdivisions.
 
 ## Implementation notes
 
 The cross-face bound glues the facewise bounds across the simplices of the subdivision on each
-closed simplex of `K`. It then passes between two closed simplices of `K` through a common
-nearby point given by `AbstractSimplicialComplex.exists_mem_inter_range_standardSimplex_coe`;
+closed simplex of $`K`. It then passes between two closed simplices of $`K` through a common
+nearby point given by {name}`AbstractSimplicialComplex.exists_mem_inter_range_standardSimplex_coe`;
 distant pairs are handled by the uniform convergence of the secant maps.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Chapter II, Section 9 (secant approximation)
+* J. Munkres, _Elementary Differential Topology_, Chapter II, Section 9 (secant approximation)
   and Theorems 10.5–10.6 (uniqueness and existence of smooth triangulations).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -73,8 +77,8 @@ namespace ContDiffOn
 
 /-- The error of affine interpolation on each face of a sufficiently fine edgewise subdivision
 is Lipschitz with arbitrarily small constant in the original simplex coordinates. In the
-conclusion, `A` places barycentric coordinates in the original simplex and `B` interpolates
-the values of `F` at its vertices. The estimate is uniform over faces and pairs of points,
+conclusion, $`A` places barycentric coordinates in the original simplex and $`B` interpolates
+the values of {lean}`F` at its vertices. The estimate is uniform over faces and pairs of points,
 including boundary points, and does not lose a factor depending on the subdivision scale. -/
 theorem eventually_norm_linearCombination_sub_comp_sub_le_edgewiseSubdivision
     {ι E : Type*} [LinearOrder ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -140,10 +144,11 @@ variable {ι E : Type*} [LinearOrder ι] [Fintype ι] [NormedAddCommGroup E] [No
   {K : AbstractSimplicialComplex ι} {f : Realization K → E}
 
 /-- On the closed simplices of every sufficiently fine edgewise subdivision, the secant error
-`s - f ∘ φ` of a map `f` which is `C¹` on every closed simplex is `ε`-Lipschitz in the original
-coordinates. Here `s` is the secant map of `f` on the subdivision, `φ` is the canonical map onto
-`|K|`, and being `C¹` on a closed simplex means being, in barycentric coordinates, the restriction
-of a map which is `C¹` within the standard simplex. -/
+$`s - f \circ \varphi` of a map {lean}`f` which is $`C^1` on every closed simplex is
+{lean}`ε`-Lipschitz in the original coordinates. Here $`s` is the secant map of {lean}`f` on the
+subdivision, $`\varphi` is the canonical map onto $`|K|`, and being $`C^1` on a closed simplex means
+being, in barycentric coordinates, the restriction of a map which is $`C^1` within the standard
+simplex. -/
 theorem eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision_faceInclusion
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧
@@ -201,15 +206,16 @@ theorem eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision_faceInclusion
   exact norm_le_pi_norm (((edgewiseSubdivisionFaceMap hρσ y).val : ι → ℝ) -
     ((edgewiseSubdivisionFaceMap hρσ x).val : ι → ℝ)) i.val
 
-/-- The secant error of `f` on the `k`-th edgewise subdivision: the difference between the secant
-map of `f` and `f`, read on the subdivision through the canonical map onto `|K|`. -/
+/-- The secant error of {lean}`f` on the {lean}`k`-th edgewise subdivision: the difference between
+the secant map of {lean}`f` and {lean}`f`, read on the subdivision through the canonical map onto
+$`|K|`. -/
 private noncomputable def secantError (f : Realization K → E) (k : ℕ)
     (x : Realization (K.edgewiseSubdivision k)) : E :=
   (K.edgewiseSubdivision k).secantMap (f ∘ edgewiseSubdivisionRealizationMap K k) x -
     f (edgewiseSubdivisionRealizationMap K k x)
 
 omit [Fintype ι] in
-/-- Unfolding the secant error, used to fold the public statements into `secantError`. -/
+/-- Unfolding the secant error, used to fold the public statements into {name}`secantError`. -/
 private theorem secantError_apply (f : Realization K → E) (k : ℕ)
     (x : Realization (K.edgewiseSubdivision k)) :
     secantError f k x =
@@ -217,8 +223,8 @@ private theorem secantError_apply (f : Realization K → E) (k : ℕ)
         f (edgewiseSubdivisionRealizationMap K k x) :=
   rfl
 
-/-- The secant error, read as a function of the original coordinates `ι → ℝ` (and extended by
-zero off the realization). -/
+/-- The secant error, read as a function of the original coordinates $`\iota \to \mathbb{R}` (and
+extended by zero off the realization). -/
 private noncomputable def secantErrorCoord (f : Realization K → E) (k : ℕ) : (ι → ℝ) → E :=
   Function.extend
     (fun x : Realization (K.edgewiseSubdivision k) =>
@@ -235,7 +241,7 @@ private theorem secantErrorCoord_apply (f : Realization K → E) (k : ℕ)
     (Subtype.ext (DFunLike.coe_injective h))) _ _ x
 
 /-- A Lipschitz bound for the secant error on the closed simplices of the edgewise subdivision
-holds on every closed simplex of `K`, in the original coordinates. -/
+holds on every closed simplex of {lean}`K`, in the original coordinates. -/
 private theorem lipschitzOnWith_secantErrorCoord {k : ℕ} (hk : k ≠ 0) {ε : ℝ} (hε : 0 ≤ ε)
     (hface : ∀ (ρ : Face (K.edgewiseSubdivision k)) (x y : StandardSimplex ρ.val),
       ‖secantError f k (faceInclusion _ ρ y) - secantError f k (faceInclusion _ ρ x)‖ ≤
@@ -262,11 +268,12 @@ private theorem lipschitzOnWith_secantErrorCoord {k : ℕ} (hk : k ≠ 0) {ε : 
       Real.coe_toNNReal _ hε]
     exact hface ρ t' t
 
-/-- On every sufficiently fine edgewise subdivision, the secant error `s - f ∘ φ` of a
-map `f` which is `C¹` on every closed simplex is `ε`-Lipschitz in the original coordinates, also
-between points of different simplices. Here `s` is the secant map of `f` on the subdivision, `φ`
-is the canonical map onto `|K|`, and being `C¹` on a closed simplex means being, in barycentric
-coordinates, the restriction of a map which is `C¹` within the standard simplex. -/
+/-- On every sufficiently fine edgewise subdivision, the secant error $`s - f \circ \varphi` of a
+map {lean}`f` which is $`C^1` on every closed simplex is {lean}`ε`-Lipschitz in the original
+coordinates, also between points of different simplices. Here $`s` is the secant map of {lean}`f` on
+the subdivision, $`\varphi` is the canonical map onto $`|K|`, and being $`C^1` on a closed simplex
+means being, in barycentric coordinates, the restriction of a map which is $`C^1` within the
+standard simplex. -/
 theorem eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧
@@ -325,12 +332,14 @@ theorem eventually_norm_secantMap_sub_sub_le_edgewiseSubdivision
       _ ≤ ε / (N + 1) * ((N + 1) * ‖c x - c y‖) := by gcongr
       _ = ε * ‖c x - c y‖ := by field_simp
 
-/-- On every sufficiently fine edgewise subdivision, interpolating between `f` and its secant
-map by a cut-off function `φ` changes `f` by a map which is `ε`-Lipschitz in the original
-coordinates. Here `f` is `C¹` on every closed simplex and `φ` is real-valued and `C¹` on every
-closed simplex; the interpolation is `AffineMap.lineMap (f (π x)) (s x) (φ (π x))`, where `s` is
-the secant map of `f` on the subdivision and `π` is the canonical map onto `|K|`. It agrees with
-`s` where `φ = 1` and with `f ∘ π` where `φ = 0`. -/
+/-- On every sufficiently fine edgewise subdivision, interpolating between {lean}`f` and its secant
+map by a cut-off function {lean}`φ` changes {lean}`f` by a map which is {lean}`ε`-Lipschitz in the
+original coordinates. Here {lean}`f` is $`C^1` on every closed simplex and {lean}`φ` is real-valued
+and $`C^1` on every closed simplex; the interpolation is
+$`x \mapsto \operatorname{lineMap}(f(\pi(x)), s(x), \varphi(\pi(x)))` (with
+{name}`AffineMap.lineMap`), where $`s` is the secant map of {lean}`f` on the
+subdivision and $`\pi` is the canonical map onto $`|K|`. It agrees with $`s` where $`\varphi = 1`
+and with $`f \circ \pi` where $`\varphi = 0`. -/
 theorem eventually_norm_lineMap_secantMap_sub_sub_le_edgewiseSubdivision {φ : Realization K → ℝ}
     (hf : ∀ σ : Face K, ∃ F : (σ.val → ℝ) → E,
       (∀ x : StandardSimplex σ.val, F (fun a => x.val a) = f (faceInclusion K σ x)) ∧

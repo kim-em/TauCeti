@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Euclidean
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.VectorBundle
 public import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intrinsic Euclidean normal vector bundle
@@ -15,16 +18,19 @@ public import TauCeti.Topology.FiberBundle.Trivialization
 The intrinsic normal spaces of a Euclidean embedding form a vector bundle with their
 existing quotient topology. Its atlas is transported from the orthogonal normal bundle
 by taking orthogonal representatives. Consequently the transition operators are exactly
-those of the orthogonal atlas, and a `C^(n+1)` embedding gives a `C^n` vector bundle.
+those of the orthogonal atlas, and a $`C^{n+1}` embedding gives a $`C^n` vector bundle.
 
-These coordinates let tubular parametrizations use intrinsic normal classes rather than
-chosen orthogonal vectors. Install `SmoothEmbedding.orthogonalNormalSpaceFiberBundle` and
-`SmoothEmbedding.orthogonalNormalSpaceVectorBundle` locally to use this atlas.
+These coordinates let tubular parametrizations use intrinsic normal classes rather than chosen
+orthogonal vectors. Install
+{forward (full := TauCeti.SmoothEmbedding.orthogonalNormalSpaceFiberBundle)}`SmoothEmbedding.orthogonalNormalSpaceFiberBundle`
+and
+{forward (full := TauCeti.SmoothEmbedding.orthogonalNormalSpaceVectorBundle)}`SmoothEmbedding.orthogonalNormalSpaceVectorBundle`
+locally to use this atlas.
 
-The construction reuses `Bundle.Trivialization.compHomeomorphOfEq`, the quotient-to-orthogonal
+The construction reuses {name}`Bundle.Trivialization.compHomeomorphOfEq`, the quotient-to-orthogonal
 homeomorphism, and the fixed-model orthogonal normal trivializations.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the
 normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -169,7 +175,7 @@ theorem orthogonalNormalSpaceVectorBundle (f : SmoothEmbedding I 𝓘(ℝ, V) n 
     exact f.orthogonalNormalSpaceTrivialization_coordChangeL hn hdim x x' (by simpa using hy)
 
 omit [IsManifold I 1 M] in
-/-- An embedding of regularity at least `C^(m+1)` has a `C^m` intrinsic normal vector
+/-- An embedding of regularity at least $`C^{m+1}` has a $`C^m` intrinsic normal vector
 bundle, retaining the quotient topology on its total space. -/
 theorem orthogonalNormalSpaceContMDiffVectorBundle {m : ℕ∞ω}
     [IsManifold I (m + 1) M]

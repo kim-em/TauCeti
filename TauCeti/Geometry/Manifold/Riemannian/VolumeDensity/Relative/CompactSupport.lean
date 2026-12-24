@@ -10,45 +10,51 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Volume
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative volume of a compactly supported variation of a metric
 
-On a manifold `M` that need not be compact, let `g_t` be a family of metrics that agrees with a
-fixed metric `g₀` outside one compact set `K`, for all `t` near `t₀`. The relative density
-`J(g₀, g_t)` is then `1` off `K`, so the relative volume `V(t) = ∫ (J(g₀, g_t) - 1) dV_{g₀}` is
-finite without `M` having finite volume, and it is `C^k` in `t` at `t₀` when the inner products of
-`g₀` are `C^k` at the points of `K` and those of `g_t` are `C^k` jointly in `(t, x)` at the points
-`(t₀, x)` with `x ∈ K` (`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume_of_isCompact`).
-This is the noncompact case of the relative-volume functional, whose compact case is
-`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume`.
+On a manifold $`M` that need not be compact, let $`g_t` be a family of metrics that agrees with a
+fixed metric $`g_0` outside one compact set $`K`, for all $`t` near $`t_0`. The relative density
+$`J(g_0, g_t)` is then $`1` off $`K`, so the relative volume
+$`V(t) = \int (J(g_0, g_t) - 1) \, dV_{g_0}` is finite without $`M` having finite volume, and it is
+$`C^k` in $`t` at $`t_0` when the inner products of $`g_0` are $`C^k` at the points of $`K` and
+those of $`g_t` are $`C^k` jointly in $`(t, x)` at the points $`(t_0, x)` with $`x \in K`
+({forward}`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume_of_isCompact`). This is the
+noncompact case of the relative-volume functional, whose compact case is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family")}`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume`.
 
-Its first two derivatives at `t₀` are computed by differentiation under the integral sign:
+Its first two derivatives at $`t_0` are computed by differentiation under the integral sign:
 
-`V'(t₀) = ∫ ∂_t J(g₀, g_t) dV_{g₀}` and `V''(t₀) = ∫ ∂_t² J(g₀, g_t) dV_{g₀}`,
+$`V'(t_0) = \int \partial_t J(g_0, g_t) \, dV_{g_0}` and
+$`V''(t_0) = \int \partial_t^2 J(g_0, g_t) \, dV_{g_0}`,
 
-the derivatives of `J` being taken at `t = t₀`. The integrands vanish outside `K`.
+the derivatives of $`J` being taken at $`t = t_0`. The integrands vanish outside $`K`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.continuousOn_integral_riemannianVolume_of_isCompact`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.continuousOn_integral_riemannianVolume_of_isCompact`:
   continuity of compactly supported integrals against an evolving volume.
-* `TauCeti.IsSmoothMetricFamilyOn.continuousOn_riemannianTotalVolume`: continuity of total volume
-  along a smooth metric family on a compact manifold.
-* `TauCeti.IsSmoothMetricFamilyOn.contMDiffOn_relativeVolumeDensity`: joint regularity of the
-  density of a smooth metric family relative to a fixed reference metric.
-* `TauCeti.IsSmoothMetricFamilyOn.continuousOn_setIntegral_riemannianVolume` and
-  `TauCeti.IsSmoothMetricFamilyOn.continuousOn_riemannianVolume_real`: continuity of integrals
-  and volume over a fixed measurable subset of a compact set.
-* `Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume_of_isCompact`: the relative volume
-  of a compactly supported variation of a metric is `C^k`.
-* `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_of_isCompact` and
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume_of_isCompact`: its first two
-  derivatives. They are the noncompact counterparts of
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume` and
-  `Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume`, with the density and the
-  volume taken relative to the fixed metric `g₀` instead of `g t₀`; the formulas agree when
-  `g₀ = g t₀`.
+* {forward}`TauCeti.IsSmoothMetricFamilyOn.continuousOn_riemannianTotalVolume`: continuity of total
+  volume along a smooth metric family on a compact manifold.
+* {forward}`TauCeti.IsSmoothMetricFamilyOn.contMDiffOn_relativeVolumeDensity`: joint regularity of
+  the density of a smooth metric family relative to a fixed reference metric.
+* {forward}`TauCeti.IsSmoothMetricFamilyOn.continuousOn_setIntegral_riemannianVolume` and
+  {forward}`TauCeti.IsSmoothMetricFamilyOn.continuousOn_riemannianVolume_real`: continuity of
+  integrals and volume over a fixed measurable subset of a compact set.
+* {forward}`Bundle.ContMDiffRiemannianMetric.contDiffAt_relativeVolume_of_isCompact`: the relative
+  volume of a compactly supported variation of a metric is $`C^k`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume_of_isCompact` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume_of_isCompact`: its
+  first two derivatives. They are the noncompact counterparts of
+  {name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family")}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_relativeVolume`
+  and
+  {name (scope := "TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Family")}`Bundle.ContMDiffRiemannianMetric.hasDerivAt_deriv_relativeVolume`,
+  with the density and the volume taken relative to the fixed metric $`g_0` instead of $`g t_0`; the
+  formulas agree when $`g_0 = g t_0`.
 -/
 
 public section
@@ -96,8 +102,8 @@ theorem continuousOn_integral_riemannianVolume_of_isCompact
     integral_riemannianVolume_eq_integral_relativeVolumeDensity_smul g₀ (g t) (u t)
 
 omit [LindelofSpace M] in
-/-- The integrand `J(g₀, g_t) - 1` of the relative volume vanishes outside `K` for `t` near `t₀`
-when `g_t = g₀` outside `K` for `t` near `t₀`. -/
+/-- The integrand $`J(g_0, g_t) - 1` of the relative volume vanishes outside {lean}`K` for $`t` near
+{lean}`t₀` when $`g_t = g_0` outside {lean}`K` for $`t` near {lean}`t₀`. -/
 theorem eventually_relativeVolume_integrand_eq_zero
     (hgK : ∀ᶠ t in 𝓝 t₀, ∀ x ∉ K, (g t).inner x = g₀.inner x) :
     ∀ᶠ t in 𝓝 t₀, ∀ a ∉ (WithMetric.ofWithMetric ⁻¹' K : Set (WithMetric g₀)),
@@ -106,11 +112,12 @@ theorem eventually_relativeVolume_integrand_eq_zero
   rw [relativeVolumeDensity_congr g₀ (g t) (g₁ := g₀) (g₂ := g₀) rfl (ht _ ha),
     relativeVolumeDensity_self, sub_self]
 
-/-- **Regularity of the relative volume of a compactly supported variation.** Let `K` be a compact
-subset of a manifold `M`, not necessarily compact, and `g_t` a family of metrics with
-`g_t = g₀` outside `K` for all `t` near `t₀`. If the inner products of `g₀` are `C^k` at the points
-of `K`, and those of `g_t` are `C^k` jointly in `(t, x)` at the points `(t₀, x)` with `x ∈ K`, then
-the relative volume `t ↦ ∫ (J(g₀, g_t) - 1) dV_{g₀}` is `C^k` at `t₀`. -/
+/-- *Regularity of the relative volume of a compactly supported variation.* Let {lean}`K` be a
+compact subset of a manifold {lean}`M`, not necessarily compact, and $`g_t` a family of metrics with
+$`g_t = g_0` outside {lean}`K` for all $`t` near {lean}`t₀`. If the inner products of {lean}`g₀` are
+$`C^k` at the points of {lean}`K`, and those of $`g_t` are $`C^k` jointly in $`(t, x)` at the points
+$`(t_0, x)` with $`x \in K`, then the relative volume
+$`t \mapsto \int (J(g_0, g_t) - 1) \, dV_{g_0}` is $`C^k` at {lean}`t₀`. -/
 theorem contDiffAt_relativeVolume_of_isCompact [T2Space M] {k : ℕ∞} [IsManifold I (k + 1) M]
     (hK : IsCompact K)
     (hg₀ : ∀ x ∈ K, ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) k
@@ -129,12 +136,13 @@ theorem contDiffAt_relativeVolume_of_isCompact [T2Space M] {k : ℕ∞} [IsManif
     (fun a ha ↦ contMDiffAt_relativeVolume_integrand (hg₀ _ ha) (hg _ ha))
     (eventually_relativeVolume_integrand_eq_zero hgK)).contDiffAt
 
-/-- **The first variation of the relative volume of a compactly supported variation.** Let `K` be
-a compact subset of a manifold `M`, not necessarily compact, and `g_t` a family of metrics with
-`g_t = g₀` outside `K` for all `t` near `t₀`. If the inner products of `g₀` are `C¹` at the points
-of `K`, and those of `g_t` are `C¹` jointly in `(t, x)` at the points `(t₀, x)` with `x ∈ K`, then
-the relative volume `t ↦ ∫ (J(g₀, g_t) - 1) dV_{g₀}` has derivative `∫ ∂_t J(g₀, g_t) dV_{g₀}`
-at `t₀`. -/
+/-- *The first variation of the relative volume of a compactly supported variation.* Let {lean}`K`
+be a compact subset of a manifold {lean}`M`, not necessarily compact, and $`g_t` a family of metrics
+with $`g_t = g_0` outside {lean}`K` for all $`t` near {lean}`t₀`. If the inner products of
+{lean}`g₀` are $`C^1` at the points of {lean}`K`, and those of $`g_t` are $`C^1` jointly in
+$`(t, x)` at the points $`(t_0, x)` with $`x \in K`, then the relative volume
+$`t \mapsto \int (J(g_0, g_t) - 1) \, dV_{g_0}` has derivative
+$`\int \partial_t J(g_0, g_t) \, dV_{g_0}` at {lean}`t₀`. -/
 theorem hasDerivAt_relativeVolume_of_isCompact [T2Space M] [IsManifold I 2 M] (hK : IsCompact K)
     (hg₀ : ∀ x ∈ K, ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 1
       (fun x : M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -154,12 +162,13 @@ theorem hasDerivAt_relativeVolume_of_isCompact [T2Space M] [IsManifold I 2 M] (h
       (fun a ha ↦ contMDiffAt_relativeVolume_integrand (hg₀ _ ha) (hg _ ha))
       (eventually_relativeVolume_integrand_eq_zero hgK)
 
-/-- **The second variation of the relative volume of a compactly supported variation.** Let `K` be
-a compact subset of a manifold `M`, not necessarily compact, and `g_t` a family of metrics with
-`g_t = g₀` outside `K` for all `t` near `t₀`. If the inner products of `g₀` are `C²` at the points
-of `K`, and those of `g_t` are `C²` jointly in `(t, x)` at the points `(t₀, x)` with `x ∈ K`, then
-the derivative of the relative volume `t ↦ ∫ (J(g₀, g_t) - 1) dV_{g₀}` has derivative
-`∫ ∂_t² J(g₀, g_t) dV_{g₀}` at `t₀`. -/
+/-- *The second variation of the relative volume of a compactly supported variation.* Let {lean}`K`
+be a compact subset of a manifold {lean}`M`, not necessarily compact, and $`g_t` a family of metrics
+with $`g_t = g_0` outside {lean}`K` for all $`t` near {lean}`t₀`. If the inner products of
+{lean}`g₀` are $`C^2` at the points of {lean}`K`, and those of $`g_t` are $`C^2` jointly in
+$`(t, x)` at the points $`(t_0, x)` with $`x \in K`, then the derivative of the relative volume
+$`t \mapsto \int (J(g_0, g_t) - 1) \, dV_{g_0}` has derivative
+$`\int \partial_t^2 J(g_0, g_t) \, dV_{g_0}` at {lean}`t₀`. -/
 theorem hasDerivAt_deriv_relativeVolume_of_isCompact [T2Space M] [IsManifold I 3 M]
     (hK : IsCompact K)
     (hg₀ : ∀ x ∈ K, ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
@@ -193,7 +202,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {g : ℝ → ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)} {J : Set ℝ}
 
 /-- The relative volume density of a smooth metric family with respect to a fixed metric is
-jointly `C¹` in time and space on the family's time set. -/
+jointly $`C^1` in time and space on the family's time set. -/
 theorem IsSmoothMetricFamilyOn.contMDiffOn_relativeVolumeDensity
     (hg : IsSmoothMetricFamilyOn g J)
     (g₀ : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)) :

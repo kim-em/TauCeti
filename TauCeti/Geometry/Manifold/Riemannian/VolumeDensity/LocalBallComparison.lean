@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Distance
 import TauCeti.Geometry.Manifold.Riemannian.Distance.LocalCoverage
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Image.Comparison
 
+set_option doc.verso true
+
 /-!
 # Local comparison of Riemannian ball volumes
 
@@ -23,7 +25,7 @@ compares the target ball volume with the volumes of the two source balls.
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -48,10 +50,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
   [IsContinuousRiemannianBundle F (fun y : N ↦ TangentSpace J y)] [IsRiemannianManifold J N]
 
-/-- A local diffeomorphism that is injective on a compact closed ball of radius `C * r`
-compares the volume of the target ball of radius `r` with the volumes of source balls of
-radii `r / C` and `C * r`. The differential stretches lengths by factors between `1 / C`
-and `C` on the larger open ball, giving a volume distortion factor of `C ^ dim M`. -/
+/-- A local diffeomorphism that is injective on a compact closed ball of radius $`C \cdot r`
+compares the volume of the target ball of radius {lean}`r` with the volumes of source balls of
+radii $`r / C` and $`C \cdot r`. The differential stretches lengths by factors between $`1 / C`
+and {lean}`C` on the larger open ball, giving a volume distortion factor of $`C^{\dim M}`. -/
 theorem riemannianVolume_eball_bounds_of_norm_mfderiv {f : M → N} {p : M} {r : ℝ≥0∞}
     {C : ℝ≥0} (hf : IsLocalDiffeomorphOn I J 1 f (closedEBall p ((C : ℝ≥0∞) * r)))
     (hinj : InjOn f (closedEBall p ((C : ℝ≥0∞) * r)))

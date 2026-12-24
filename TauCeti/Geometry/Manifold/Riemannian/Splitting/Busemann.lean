@@ -12,6 +12,8 @@ import TauCeti.Geometry.Manifold.Riemannian.Gradient.SphereIncrement
 import TauCeti.Geometry.Manifold.Riemannian.LengthSpace
 import TauCeti.Topology.MetricSpace.Length.Proper
 
+set_option doc.verso true
+
 /-!
 # Unit gradient of Busemann functions
 
@@ -22,7 +24,7 @@ coordinates and the first-order expansion at the centre.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 2.3.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 2.3.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

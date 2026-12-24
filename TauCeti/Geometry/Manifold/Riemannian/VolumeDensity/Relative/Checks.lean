@@ -9,17 +9,19 @@ public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Relative.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Homothety
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Checks for the relative volume density of a family of metrics
 
-The relative density `J_t` of a family of metrics `g_t` with respect to a fixed metric `g` is
-tested on three families, through the first two parameter derivatives at `t = 0`:
+The relative density $`J_t` of a family of metrics $`g_t` with respect to a fixed metric $`g` is
+tested on three families, through the first two parameter derivatives at $`t = 0`:
 
-* the constant family `g_t = g`: `J_t = 1`, and both derivatives vanish;
-* the homothety family `g_t = (1 + t)² g`, `|t| < 1`, the metrics induced by the Euclidean
-  homotheties `F_t = (1 + t) f` of an immersion `f`, in dimension `m`: `J_t = (1 + t)^m`,
-  `J'_0 = m` and `J''_0 = m (m - 1)`. The Gram determinant ratio without its square root is
-  `(1 + t)^(2m)`, whose first derivative `2m` is twice `J'_0`;
+* the constant family $`g_t = g`: $`J_t = 1`, and both derivatives vanish;
+* the homothety family $`g_t = (1 + t)^2 g`, $`|t| < 1`, the metrics induced by the Euclidean
+  homotheties $`F_t = (1 + t) f` of an immersion $`f`, in dimension $`m`: $`J_t = (1 + t)^m`,
+  $`J'_0 = m` and $`J''_0 = m (m - 1)`. The Gram determinant ratio without its square root is
+  $`(1 + t)^{2m}`, whose first derivative $`2m` is twice $`J'_0`;
 * dimension zero: the relative density of any two metrics is one, so both parameter derivatives
   vanish for every family of metrics.
 -/

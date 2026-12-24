@@ -8,27 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Basic
 import Mathlib.SetTheory.Cardinal.Order
 import TauCeti.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing weak manifold differentials on open covers
 
-If a map `u : X → M` has a weak differential for the structure groupoid `G`
-(`TauCeti.HasWeakMFDerivOnGroupoid`) on each member of an open cover of a set, then it has one on
-the union. The cover may be indexed by an arbitrary type, and the source `X`, modelled on a subset
-of `ℂ` and possibly with boundary, need not be Lindelöf or second countable.
+If a map $`u : X \to M` has a weak differential for the structure groupoid $`G`
+({name}`TauCeti.HasWeakMFDerivOnGroupoid`) on each member of an open cover of a set, then it has one
+on the union. The cover may be indexed by an arbitrary type, and the source $`X`, modelled on a
+subset of $`\mathbb{C}` and possibly with boundary, need not be Lindelöf or second countable.
 
 ## Main declaration
 
-* `TauCeti.exists_hasWeakMFDerivOnGroupoid_iUnion`: weak differentials for `G` on the members of
-  an arbitrary open cover give a weak differential for `G` on the union.
+* {forward}`TauCeti.exists_hasWeakMFDerivOnGroupoid_iUnion`: weak differentials for $`G` on the
+  members of an arbitrary open cover give a weak differential for $`G` on the union.
 
 ## Implementation notes
 
-The glued field takes at each point the value of the member that comes first in a well-order of
-the index type. Weak differentials of the same map agree almost everywhere on overlaps, and in
-each preferred chart only countably many members are first at some point
-(`WellFounded.countable_range_min_of_isOpen_cover`), so the glued field differs from each member's
-field on a null set.
+The glued field takes at each point the value of the member that comes first in a well-order of the
+index type. Weak differentials of the same map agree almost everywhere on overlaps, and in each
+preferred chart only countably many members are first at some point
+({name}`WellFounded.countable_range_min_of_isOpen_cover`), so the glued field differs from each
+member's field on a null set.
 -/
 
 public noncomputable section
@@ -44,8 +47,8 @@ variable {H' : Type*} [TopologicalSpace H'] {X : Type*} [TopologicalSpace X]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ F H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {u : X → M}
 
-/-- If `u` has a weak differential for `G` on each open set `V i`, then it has one on
-`⋃ i, V i`, for an arbitrary index type and without countability assumptions on `X`. -/
+/-- If {lean}`u` has a weak differential for {lean}`G` on each open set $`V(i)`, then it has one on
+{lean}`⋃ i, V i`, for an arbitrary index type and without countability assumptions on {lean}`X`. -/
 theorem exists_hasWeakMFDerivOnGroupoid_iUnion [IsManifold J 1 X] [HasGroupoid X G]
     [IsManifold I ∞ M] [CompleteSpace F] {ι : Type*}
     (hG : G.maximalAtlas X ⊆ IsManifold.maximalAtlas J 1 X) {V : ι → Set X}

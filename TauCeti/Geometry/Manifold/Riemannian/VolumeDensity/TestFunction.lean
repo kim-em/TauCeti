@@ -9,14 +9,16 @@ public import TauCeti.Geometry.Lie.TestFunction.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariables
 import TauCeti.Topology.Algebra.Support
 
+set_option doc.verso true
+
 /-!
 # Transporting test functions through a partial diffeomorphism
 
-Let `a` be a compactly supported coordinate function, smooth on the source of a partial
-diffeomorphism `Φ`, whose topological support lies inside `Φ.source`. Dividing `a` by the
-Riemannian Jacobian, transporting it along `Φ` and extending by zero yields a test function on
-the manifold. The support condition is what makes the zero extension smooth. The integral of
-this test function against any vector-valued function is the integral in the original
+Let $`a` be a compactly supported coordinate function, smooth on the source of a partial
+diffeomorphism $`\Phi`, whose topological support lies inside $`\operatorname{source}(\Phi)`.
+Dividing $`a` by the Riemannian Jacobian, transporting it along $`\Phi` and extending by zero yields
+a test function on the manifold. The support condition is what makes the zero extension smooth. The
+integral of this test function against any vector-valued function is the integral in the original
 coordinates. The integrand may be arbitrary.
 
 This is the local step that turns coordinate kernels in a chart, such as one given by ordered
@@ -26,12 +28,12 @@ test functions.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176,
   2018, Chapter 2 (Riemannian volume and integration).
 * J. Dixmier, P. Malliavin, *Factorisations de fonctions et de vecteurs indéfiniment
   différentiables*, Bull. Sci. Math. (2) 102 (1978), 307–330.
 * Lecture notes on the Dixmier–Malliavin theorem, Grand Valley State University,
-  <https://faculty.gvsu.edu/alayontf/notes/dixmier_malliavin.pdf>, Theorem 3.1, step (1)
+  {url}`https://faculty.gvsu.edu/alayontf/notes/dixmier_malliavin.pdf`, Theorem 3.1, step (1)
   (the local transport of coordinate kernels to test functions on the group).
 -/
 
@@ -101,10 +103,11 @@ variable [MeasurableSpace F] [BorelSpace F] [FiniteDimensional ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- A smooth coordinate function `a` with compact support inside `Φ.source` gives a Lie test
-function `f` with `tsupport f ⊆ Φ '' tsupport a`. For every vector-valued function `w`, the
-Riemannian volume integral of `f • w` equals the integral of `a • (w ∘ Φ)` against `b.addHaar`.
-The identity allows arbitrary `w`. -/
+/-- A smooth coordinate function {lean}`a` with compact support inside {lean}`Φ.source` gives a Lie
+test function $`f` with $`\operatorname{tsupport}(f) \subseteq \Phi '' \operatorname{tsupport}(a)`.
+For every vector-valued function $`w`, the Riemannian volume integral of $`f \cdot w` equals the
+integral of $`a \cdot (w \circ \Phi)` against {lean}`b.addHaar`. The identity allows arbitrary $`w`.
+-/
 theorem exists_lieTestFunction_integral_eq
     (Φ : PartialDiffeomorph 𝓘(ℝ, F) I F M ∞) (b : Module.Basis ι ℝ F)
     {a : F → ℂ} (ha : ContDiffOn ℝ ∞ a Φ.source) (hc : HasCompactSupport a)

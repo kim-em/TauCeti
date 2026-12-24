@@ -11,44 +11,48 @@ import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak pseudoholomorphic maps up to the boundary of class `C¹` are pseudoholomorphic
+# Weak pseudoholomorphic maps up to the boundary of class $`C^1` are pseudoholomorphic
 
-Let `X` be a Riemann surface with boundary, with its almost complex structure
-`j = TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic X`, and `J₀` a smooth almost
-complex structure on a manifold `M` modelled on a boundaryless model. For the zero inhomogeneous
-term and a map `u` of class `C¹` on an open set `s ⊆ X`, the weak pseudoholomorphic equation up to
-the boundary (`TauCeti.IsWeakPseudoholomorphicOnBordered`) for `J₀`, regarded as a family
-independent of the domain point, is pseudoholomorphy of `u` on `s`
-(`TauCeti.isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn`). This is the bordered
-form of `TauCeti.isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn`.
+Let $`X` be a Riemann surface with boundary, with its almost complex structure
+$`j` = {name}`TauCeti.SmoothAlmostComplexStructure.ofBorderedHolomorphic` $`X`, and $`J_0` a smooth almost
+complex structure on a manifold $`M` modelled on a boundaryless model. For the zero inhomogeneous
+term and a map $`u` of class $`C^1` on an open set $`s \subseteq X`, the weak pseudoholomorphic
+equation up to the boundary ({name}`TauCeti.IsWeakPseudoholomorphicOnBordered`) for $`J_0`, regarded
+as a family independent of the domain point, is pseudoholomorphy of $`u` on $`s`
+({forward}`TauCeti.isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn`). This is the
+bordered form of
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic")}`TauCeti.isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn`.
 
-The weak equation is tested in the extended bordered holomorphic charts `φ` of `X`, on a set
-`U ⊆ ℂ` that is relatively open in the closed upper half-plane, and only on the interior of `U`.
-There a `C¹` weak solution solves the equation pointwise. At a boundary point of `X`, the
-derivative of `u` read in the chart at that point is the derivative within the closed upper
-half-plane, which is continuous on `U`: the pointwise equation passes from the points of
+The weak equation is tested in the extended bordered holomorphic charts $`\varphi` of $`X`, on a set
+$`U \subseteq \mathbb{C}` that is relatively open in the closed upper half-plane, and only on the
+interior of $`U`. There a $`C^1` weak solution solves the equation pointwise. At a boundary point of
+$`X`, the derivative of $`u` read in the chart at that point is the derivative within the closed
+upper half-plane, which is continuous on $`U`: the pointwise equation passes from the points of
 positive imaginary part to the real axis, and
-`TauCeti.ContMDiffAlmostComplexStructure.fderivWithin_chart_comp_add_eq_zero_iff` turns it into
-the equation `du ∘ j = J₀ ∘ du`. Conversely, at a point of positive imaginary part the inverse of
-a bordered holomorphic chart has complex linear derivative, so pseudoholomorphy of `u` gives the
-pointwise equation in every chart.
+{name}`TauCeti.ContMDiffAlmostComplexStructure.fderivWithin_chart_comp_add_eq_zero_iff` turns it
+into the equation $`du \circ j = J_0 \circ du`. Conversely, at a point of positive imaginary part
+the inverse of a bordered holomorphic chart has complex linear derivative, so pseudoholomorphy of
+$`u` gives the pointwise equation in every chart.
 
 ## Main results
 
-* `TauCeti.isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn`,
-  `TauCeti.isWeakPseudoholomorphicBordered_iff_isPseudoholomorphic`: **comparison with
-  pseudoholomorphic maps** for `ν = 0`, `J₀` independent of the domain point and `u` of class
-  `C¹`, for every exponent.
-* `TauCeti.not_isPseudoholomorphicOn_conj`: conjugation, from the closed upper half-plane to `ℂ`,
-  is not pseudoholomorphic on any nonempty open set, read off from
-  `TauCeti.not_isWeakPseudoholomorphicOnBordered_conj`.
+* {forward}`TauCeti.isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn`,
+  {forward}`TauCeti.isWeakPseudoholomorphicBordered_iff_isPseudoholomorphic`: *comparison with
+  pseudoholomorphic maps* for $`\nu = 0`, $`J_0` independent of the domain point and $`u` of class
+  $`C^1`, for every exponent.
+* {forward}`TauCeti.not_isPseudoholomorphicOn_conj`: conjugation, from the closed upper half-plane
+  to $`\mathbb{C}`, is not pseudoholomorphic on any nonempty open set, read off from
+  {name}`TauCeti.not_isWeakPseudoholomorphicOnBordered_conj`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Sections 2.2 and 3.1 and Appendix B.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Sections 2.2 and 3.1 and Appendix B.4.
 -/
 
 public section
@@ -70,9 +74,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
   {p : ENNReal} {u : X → M} {s : Set X}
 
 omit [HasGroupoid X borderedHolomorphicGroupoid] [IsManifold I ∞ M] in
-/-- A map of class `C¹` on `s`, read in a bordered holomorphic chart `φ` of `X` and a chart `ψ` of
-`M`, is of class `C¹` on the part of the extended target of `φ` over `s` where `u` maps into the
-source of `ψ`. -/
+/-- A map of class $`C^1` on {lean}`s`, read in a bordered holomorphic chart {lean}`φ` of {lean}`X`
+and a chart {lean}`ψ` of {lean}`M`, is of class $`C^1` on the part of the extended target of
+{lean}`φ` over {lean}`s` where {lean}`u` maps into the source of {lean}`ψ`. -/
 private theorem contDiffOn_chart (hu : ContMDiffOn closedUpperHalfPlaneModel I 1 u s)
     {φ : OpenPartialHomeomorph X ClosedUpperHalfPlane}
     (hφ : φ ∈ borderedHolomorphicGroupoid.maximalAtlas X)
@@ -86,10 +90,11 @@ private theorem contDiffOn_chart (hu : ContMDiffOn closedUpperHalfPlaneModel I 1
     (borderedHolomorphicGroupoid_maximalAtlas_subset (n := 1) (by exact_mod_cast le_top) hφ)
     (IsManifold.maximalAtlas_subset_of_le (by exact_mod_cast le_top) hψ) hu
 
-/-- **The equation reaches the real axis.** Let `f` be of class `C¹` and `A` continuous on the part
-of an open set `O ⊆ ℂ` in the closed upper half-plane. If `∂ₛf + A ∂ₜf = 0` at the points of `O`
-of positive imaginary part, then it holds at every point of `O` in the closed upper half-plane for
-the derivatives within the closed upper half-plane, which are continuous there. -/
+/-- *The equation reaches the real axis.* Let {lean}`f` be of class $`C^1` and {lean}`A` continuous
+on the part of an open set $`O \subseteq \mathbb{C}` in the closed upper half-plane. If
+$`\partial_s f + A\,\partial_t f = 0` at the points of {lean}`O` of positive imaginary part, then it holds at every
+point of {lean}`O` in the closed upper half-plane for the derivatives within the closed upper
+half-plane, which are continuous there. -/
 private theorem fderivWithin_add_eq_zero_of_im_pos {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : ℂ → F} {A : ℂ → F →L[ℝ] F} {O : Set ℂ} (hO : IsOpen O)
     (hf : ContDiffOn ℝ 1 f (O ∩ range closedUpperHalfPlaneModel))
@@ -126,8 +131,8 @@ private theorem fderivWithin_add_eq_zero_of_im_pos {F : Type*} [NormedAddCommGro
 variable [CompleteSpace E]
 
 omit [HasGroupoid X borderedHolomorphicGroupoid] [CompleteSpace E] in
-/-- The structure `J₀` pushed forward along a chart `ψ` of `M` is continuous along the coordinate
-expression of a map of class `C¹`. -/
+/-- The structure {lean}`J₀` pushed forward along a chart {lean}`ψ` of {lean}`M` is continuous along
+the coordinate expression of a map of class $`C^1`. -/
 private theorem continuousOn_chartPushforward_chart (J₀ : SmoothAlmostComplexStructure I M)
     (hu : ContMDiffOn closedUpperHalfPlaneModel I 1 u s)
     (φ : OpenPartialHomeomorph X ClosedUpperHalfPlane) {ψ : OpenPartialHomeomorph M H}
@@ -151,9 +156,10 @@ private theorem continuousOn_chartPushforward_chart (J₀ : SmoothAlmostComplexS
   exact (ψ.extendTrans I (Homeomorph.refl E)).map_source (by simpa using hz.2.2)
 
 omit [CompleteSpace E] in
-/-- **The equation in the charts at a point.** If the coordinate expression of `u` in the charts
-at `x` and at `u x` solves `∂ₛf + J₀ ∂ₜf = 0` at the chart point, for the derivatives within the
-closed upper half-plane, then `u` is pseudoholomorphic at `x`, also at a boundary point of `X`. -/
+/-- *The equation in the charts at a point.* If the coordinate expression of {lean}`u` in the charts
+at {lean}`x` and at {lean}`u x` solves $`\partial_s f + J_0\,\partial_t f = 0` at the chart point, for the derivatives
+within the closed upper half-plane, then {lean}`u` is pseudoholomorphic at {lean}`x`, also at a
+boundary point of {lean}`X`. -/
 private theorem isPseudoholomorphicAt_of_fderivWithin_chart
     (J₀ : SmoothAlmostComplexStructure I M) {x : X}
     (hud : MDifferentiableAt closedUpperHalfPlaneModel I u x)
@@ -203,11 +209,11 @@ private theorem isPseudoholomorphicAt_of_fderivWithin_chart
   -- `ℂ`; the tangent spaces at `z₀` and `x` are `ℂ` by definition.
   exact hcrw
 
-/-- **Weak solutions are pseudoholomorphic, at one point.** For the zero inhomogeneous term and a
-map `u` of class `C¹` on an open set `s`, a weak solution up to the boundary is pseudoholomorphic
-within `s` at each point `x ∈ s`, also at a boundary point of `X`: read in the charts at `x` and at
-`u x`, the pointwise equation off the real axis extends to the real axis by continuity of the
-derivative within the closed upper half-plane. -/
+/-- *Weak solutions are pseudoholomorphic, at one point.* For the zero inhomogeneous term and a map
+{lean}`u` of class $`C^1` on an open set {lean}`s`, a weak solution up to the boundary is
+pseudoholomorphic within {lean}`s` at each point $`x \in s`, also at a boundary point of {lean}`X`:
+read in the charts at {lean}`x` and at {lean}`u x`, the pointwise equation off the real axis extends
+to the real axis by continuity of the derivative within the closed upper half-plane. -/
 private theorem isPseudoholomorphicWithinAt_of_isWeakPseudoholomorphicOnBordered
     (J₀ : SmoothAlmostComplexStructure I M) (hs : IsOpen s)
     (hu : ContMDiffOn closedUpperHalfPlaneModel I 1 u s)
@@ -257,11 +263,11 @@ private theorem isPseudoholomorphicWithinAt_of_isWeakPseudoholomorphicOnBordered
     ((hu.contMDiffAt (hs.mem_nhds hx)).mdifferentiableAt one_ne_zero)
     hG₀).isPseudoholomorphicWithinAt
 
-/-- **Pseudoholomorphic maps are weak solutions, in one pair of charts.** For a map `u` of class
-`C¹` on an open set `s`, pseudoholomorphic there, the coordinate expression in a bordered
-holomorphic chart `φ` of `X` and a chart `ψ` of `M` solves the homogeneous weak equation for `J₀`
-pushed forward along `ψ`. The weak equation only sees points of positive imaginary part, where the
-inverse of `φ` has complex linear derivative. -/
+/-- *Pseudoholomorphic maps are weak solutions, in one pair of charts.* For a map {lean}`u` of class
+$`C^1` on an open set {lean}`s`, pseudoholomorphic there, the coordinate expression in a bordered
+holomorphic chart {lean}`φ` of {lean}`X` and a chart {lean}`ψ` of {lean}`M` solves the homogeneous
+weak equation for {lean}`J₀` pushed forward along {lean}`ψ`. The weak equation only sees points of
+positive imaginary part, where the inverse of {lean}`φ` has complex linear derivative. -/
 private theorem isWeakCauchyRiemannOn_chart_of_isPseudoholomorphicOn
     (J₀ : SmoothAlmostComplexStructure I M) (hs : IsOpen s)
     (hu : ContMDiffOn closedUpperHalfPlaneModel I 1 u s)
@@ -316,11 +322,12 @@ private theorem isWeakCauchyRiemannOn_chart_of_isPseudoholomorphicOn
     SmoothAlmostComplexStructure.toContMDiff_apply]
   exact hc
 
-/-- **Comparison with `IsPseudoholomorphicOn`.** For the zero inhomogeneous term, a smooth almost
-complex structure `J₀` on `M` regarded as a domain-independent family, and a map `u` of class `C¹`
-on an open set `s` of a Riemann surface with boundary, the weak pseudoholomorphic equation up to
-the boundary, for any exponent, is pseudoholomorphy of `u` on `s` for the structure `j` of `X` and
-`J₀`, at the boundary points of `X` as well as at the interior points. -/
+/-- *Comparison with {name}`IsPseudoholomorphicOn`.* For the zero inhomogeneous term, a smooth
+almost complex structure {lean}`J₀` on {lean}`M` regarded as a domain-independent family, and a map
+{lean}`u` of class $`C^1` on an open set {lean}`s` of a Riemann surface with boundary, the weak
+pseudoholomorphic equation up to the boundary, for any exponent, is pseudoholomorphy of {lean}`u` on
+{lean}`s` for the structure $`j` of {lean}`X` and {lean}`J₀`, at the boundary points of {lean}`X` as
+well as at the interior points. -/
 theorem isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn
     (J₀ : SmoothAlmostComplexStructure I M) (hs : IsOpen s)
     (hu : ContMDiffOn closedUpperHalfPlaneModel I 1 u s) :
@@ -335,10 +342,11 @@ theorem isWeakPseudoholomorphicOnBordered_iff_isPseudoholomorphicOn
     InhomogeneousTerm.chartTermExtend_zero]
   exact isWeakCauchyRiemannOn_chart_of_isPseudoholomorphicOn J₀ hs hu h hφ hψ
 
-/-- **Comparison with `IsPseudoholomorphic`.** For the zero inhomogeneous term, a smooth almost
-complex structure `J₀` on `M` regarded as a domain-independent family, and a map `u` of class `C¹`
-on a Riemann surface with boundary, the weak pseudoholomorphic equation up to the boundary, for
-any exponent, is pseudoholomorphy of `u` for the structure `j` of `X` and `J₀`. -/
+/-- *Comparison with {name}`IsPseudoholomorphic`.* For the zero inhomogeneous term, a smooth almost
+complex structure {lean}`J₀` on {lean}`M` regarded as a domain-independent family, and a map
+{lean}`u` of class $`C^1` on a Riemann surface with boundary, the weak pseudoholomorphic equation up
+to the boundary, for any exponent, is pseudoholomorphy of {lean}`u` for the structure $`j` of
+{lean}`X` and {lean}`J₀`. -/
 theorem isWeakPseudoholomorphicBordered_iff_isPseudoholomorphic
     (J₀ : SmoothAlmostComplexStructure I M) (hu : ContMDiff closedUpperHalfPlaneModel I 1 u) :
     IsWeakPseudoholomorphicBordered (ContMDiffAlmostComplexStructureFamily.const
@@ -358,10 +366,10 @@ example : IsWeakPseudoholomorphicBordered (ContMDiffAlmostComplexStructureFamily
     ClosedUpperHalfPlane.contMDiff_coe).2
       SmoothAlmostComplexStructure.isPseudoholomorphic_coe_ofBorderedHolomorphic
 
-/-- **Conjugation is not pseudoholomorphic.** The map `z ↦ conj z` from the closed upper
-half-plane to `ℂ` is not pseudoholomorphic, for the structure of the closed upper half-plane and
-the complex structure of `ℂ`, on any nonempty open set: by the comparison it would be a weak
-solution, which `TauCeti.not_isWeakPseudoholomorphicOnBordered_conj` excludes. -/
+/-- *Conjugation is not pseudoholomorphic.* The map {lean}`fun z : ClosedUpperHalfPlane ↦ conj (z : ℂ)` from the closed upper half-plane to
+$`\mathbb{C}` is not pseudoholomorphic, for the structure of the closed upper half-plane and the
+complex structure of $`\mathbb{C}`, on any nonempty open set: by the comparison it would be a weak
+solution, which {name}`TauCeti.not_isWeakPseudoholomorphicOnBordered_conj` excludes. -/
 theorem not_isPseudoholomorphicOn_conj {s : Set ClosedUpperHalfPlane} (hs : IsOpen s)
     (hne : s.Nonempty) :
     ¬IsPseudoholomorphicOn (SmoothAlmostComplexStructure.ofBorderedHolomorphic ClosedUpperHalfPlane)

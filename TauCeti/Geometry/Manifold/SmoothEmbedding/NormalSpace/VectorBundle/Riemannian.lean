@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Smooth orthogonal representatives in intrinsic normal bundles
 
@@ -22,13 +24,13 @@ tangent bundle used by the normal exponential.
 For embeddings, the orthogonal representative of the normal class of an ambient vector is its
 orthogonal projection onto the normal space of the embedding as an immersion, so its smoothness is
 that of the immersion normal projection
-(`TauCeti.contMDiffAt_starProjection_orthogonalNormalSpace`); it descends through the smooth normal
-quotient.
+({name}`TauCeti.contMDiffAt_starProjection_orthogonalNormalSpace`); it descends through the smooth
+normal quotient.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -53,8 +55,8 @@ variable {m : ℕ∞ω} [IsManifold J 1 N]
   [IsContMDiffRiemannianBundle J m V (fun y : N ↦ TangentSpace J y)]
 
 omit [FiniteDimensional ℝ E] in
-/-- Orthogonal normal projection is `C^m` on the pulled-back ambient tangent bundle for a
-`C^n` embedding with `m + 1 ≤ n` and a `C^m` ambient metric. Both the base point and the
+/-- Orthogonal normal projection is $`C^m` on the pulled-back ambient tangent bundle for a
+$`C^n` embedding with $`m + 1 \le n` and a $`C^m` ambient metric. Both the base point and the
 ambient tangent vector may vary. -/
 theorem contMDiff_normalRepresentative_normalClass
     [IsManifold I 1 M]
@@ -75,7 +77,7 @@ theorem contMDiff_normalRepresentative_normalClass
     (f.normalRepresentative_normalClass_eq_starProjection_orthogonalNormalSpace q.proj hn q.snd)
 
 /-- The map taking an intrinsic normal vector to its orthogonal representative in the ambient
-tangent bundle is `C^m` for a `C^n` embedding with `m + 1 ≤ n` and a `C^m` ambient metric. -/
+tangent bundle is $`C^m` for a $`C^n` embedding with $`m + 1 \le n` and a $`C^m` ambient metric. -/
 theorem contMDiff_normalRepresentative
     [IsManifold I (m + 1) M] [IsManifold J (m + 1) N]
     (f : SmoothEmbedding I J n M N) (hn : n ≠ 0) (hm : m + 1 ≤ n)

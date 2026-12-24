@@ -8,13 +8,15 @@ module
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 
-/-!
-# The local predicate of `C^n` regularity
+set_option doc.verso true
 
-The existing `ContMDiff` condition, including smooth and analytic regularity, is a local
+/-!
+# The local predicate of $`C^n` regularity
+
+The existing {name}`ContMDiff` condition, including smooth and analytic regularity, is a local
 predicate for functions whose source and target may lie in independent universes. This is the
-`ContMDiff` specialization of `StructureGroupoid.LocalInvariantProp.localPredicate` with those
-universes independent. Its public predicate law identifies the original regularity condition.
+{name}`ContMDiff` specialization of {name}`StructureGroupoid.LocalInvariantProp.localPredicate` with
+those universes independent. Its public predicate law identifies the original regularity condition.
 -/
 
 public section
@@ -34,7 +36,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   (n : ℕ∞ω) (X : Type u) [TopologicalSpace X] [ChartedSpace H X]
   (Y : Type v) [TopologicalSpace Y] [ChartedSpace H' Y]
 
-/-- The local predicate of `C^n` regularity, with independent source and target universes. -/
+/-- The local predicate of $`C^n` regularity, with independent source and target universes. -/
 -- As for Mathlib's LocalInvariantProp.localPredicate, expose this data constructor so that
 -- its subsheaf has the literal existing differentiable-map carrier.
 @[expose]
@@ -47,7 +49,7 @@ def contMDiffLocalPredicate : TopCat.LocalPredicate (fun _ : TopCat.of X ↦ Y) 
       (leOfHom i) f ⟨x, hx⟩).2 (hW ⟨x, hx⟩)
 
 variable {I J n X Y} in
-/-- The predicate has the original `C^n` regularity condition. -/
+/-- The predicate has the original $`C^n` regularity condition. -/
 @[simp]
 theorem contMDiffLocalPredicate_pred {U : Opens (TopCat.of X)} (f : U → Y) :
     (contMDiffLocalPredicate I J n X Y).pred f ↔ ContMDiff I J n f :=

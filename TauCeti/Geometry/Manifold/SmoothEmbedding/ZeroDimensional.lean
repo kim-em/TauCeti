@@ -13,29 +13,32 @@ import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.ModelWithCorners.Boundaryless
 import Mathlib.Topology.Instances.Nat
 import Mathlib.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper embeddings of zero-dimensional charted spaces
 
-A second-countable charted space with a subsingleton model is a countable discrete space.
-The model with corners may be arbitrary; no manifold assumption is needed.
-Enumerating its points by distinct natural numbers gives a closed, proper embedding into
-`ℝ`, and hence into any `RCLike` scalar field `𝕜`. All maps out of such a space are smooth,
-and their differentials are injective. Consequently the enumeration is a regular analytic
-embedding in the real case and a regular holomorphic embedding in the complex case.
+A second-countable charted space with a subsingleton model is a countable discrete space. The model
+with corners may be arbitrary; no manifold assumption is needed. Enumerating its points by distinct
+natural numbers gives a closed, proper embedding into $`\mathbb{R}`, and hence into any
+{name}`RCLike` scalar field $`\mathbb{k}`. All maps out of such a space are smooth, and their
+differentials are injective. Consequently the enumeration is a regular analytic embedding in the
+real case and a regular holomorphic embedding in the complex case.
 
-`TauCeti.exists_isProperMap_isSmoothEmbedding_of_subsingleton` gives the proper smooth embedding
-into `𝕜` for every positive differentiability order. For `𝕜 = ℂ` this gives the zero-dimensional
-holomorphic embedding case.
+{forward}`TauCeti.exists_isProperMap_isSmoothEmbedding_of_subsingleton` gives the proper smooth
+embedding into $`\mathbb{k}` for every positive differentiability order. For
+$`\mathbb{k} = \mathbb{C}` this gives the zero-dimensional holomorphic embedding case.
 
-We also give a real-analytic embedding into `Fin 2 → ℝ`, with closed discrete image. When
+We also give a real-analytic embedding into {lean}`Fin 2 → ℝ`, with closed discrete image. When
 the source is nonempty this image is a native zero-dimensional analytic submanifold;
 the empty source instead has empty image. No compactness of the source is required.
 
 ## References
 
-* H. Grauert, *On Levi's Problem and the Imbedding of Real-Analytic Manifolds*,
-  Annals of Mathematics **68** (1958), 460–472 (the dimension-zero embedding case).
+* H. Grauert, _On Levi's Problem and the Imbedding of Real-Analytic Manifolds_,
+  Annals of Mathematics *68* (1958), 460–472 (the dimension-zero embedding case).
 -/
 
 public section
@@ -80,9 +83,9 @@ variable {𝕜 E H M : Type*} [RCLike 𝕜]
 
 /-- A second-countable real or complex charted space with subsingleton model (any model with
 corners, no manifold assumption) admits a proper smooth embedding into its scalar field, at every
-positive differentiability order. In particular, `𝕜 = ℂ` and `n = ∞` give a proper holomorphic
-embedding, while `𝕜 = ℝ` and `n = ω` give a proper real-analytic embedding. The empty space is
-included. -/
+positive differentiability order. In particular, $`\mathbb{k} = \mathbb{C}` and $`n = \infty` give a
+proper holomorphic embedding, while $`\mathbb{k} = \mathbb{R}` and $`n = \omega` give a proper
+real-analytic embedding. The empty space is included. -/
 theorem exists_isProperMap_isSmoothEmbedding_of_subsingleton (hn : 1 ≤ n) :
     ∃ f : M → 𝕜, IsProperMap f ∧ IsSmoothEmbedding I 𝓘(𝕜) n f ∧
       IsClosed (range f) := by
@@ -98,7 +101,7 @@ theorem exists_isProperMap_isSmoothEmbedding_of_subsingleton (hn : 1 ≤ n) :
     hf.isClosed_range⟩
 
 /-- A second-countable real charted space with subsingleton model has a proper regular
-real-analytic embedding into `ℝ²` with closed image. Its image is empty if the source is
+real-analytic embedding into $`\mathbb{R}^2` with closed image. Its image is empty if the source is
 empty, and is a zero-dimensional analytic submanifold otherwise. -/
 theorem exists_isProperMap_isSmoothEmbedding_real_two_of_subsingleton
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Subsingleton E]

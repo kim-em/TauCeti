@@ -9,99 +9,104 @@ public import TauCeti.Analysis.InnerProductSpace.PointSpectrum
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Witten.Count
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Hodge
 import TauCeti.LinearAlgebra.Dimension.RankNullity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witten's small complex and the strong Morse inequalities
 
-Let `M` be a compact oriented Riemannian manifold without boundary, `f` a smooth function on `M`,
-`t` a real parameter and `Δ_t = d_t^* d_t + d_t d_t^*` the Witten Laplacian
-(`TauCeti.wittenLaplacian`). For a set `Ω` of reals, the smooth eigenforms of `Δ_t` with
-eigenvalues in `Ω` span its point-spectral subspace selected by `Ω`
-(`Module.End.pointSpectralSubspace`). Since `Δ_t` commutes with `d_t` and with `d_t^*`
-(`TauCeti.wittenLaplacian_wittenExtDerivₗ`, `TauCeti.wittenLaplacian_wittenCodifferential`), the
-Witten differential maps these subspaces into each other
-(`TauCeti.wittenExtDerivₗ_mem_pointSpectralSubspace_wittenLaplacian`): they form a subcomplex of the
-Witten complex, the *spectral subcomplex* selected by `Ω`. For `Ω = (-∞, ε]` and large `t` it is
-Witten's *small complex*, the complex that Helffer and Sjöstrand compare with the Morse cochain
-complex through the integration map `I_t(ω)(p) = ∫_{W^u(p)} e^{t f} ω`. That comparison is not part
-of this file.
+Let $`M` be a compact oriented Riemannian manifold without boundary, $`f` a smooth function on $`M`,
+$`t` a real parameter and $`\Delta_t = d_t^* d_t + d_t d_t^*` the Witten Laplacian
+({name}`TauCeti.wittenLaplacian`). For a set $`\Omega` of reals, the smooth eigenforms of
+$`\Delta_t` with eigenvalues in $`\Omega` span its point-spectral subspace selected by $`\Omega`
+({name}`Module.End.pointSpectralSubspace`). Since $`\Delta_t` commutes with $`d_t` and with $`d_t^*`
+({name}`TauCeti.wittenLaplacian_wittenExtDerivₗ`,
+{name}`TauCeti.wittenLaplacian_wittenCodifferential`), the Witten differential maps these subspaces
+into each other ({forward}`TauCeti.wittenExtDerivₗ_mem_pointSpectralSubspace_wittenLaplacian`): they
+form a subcomplex of the Witten complex, the _spectral subcomplex_ selected by $`\Omega`. For
+$`\Omega = (-\infty, \varepsilon]` and large $`t` it is Witten's _small complex_, the complex that
+Helffer and Sjöstrand compare with the Morse cochain complex through the integration map
+$`I_t(\omega)(p) = \int_{W^u(p)} e^{t f} \omega`. That comparison is not part of this file.
 
-**Cohomology.** For `0 ∈ Ω` the spectral subcomplex computes de Rham cohomology, for every `t`.
-Its cocycles (`TauCeti.wittenSpectralCocycles`) map to de Rham cohomology by `α ↦ [e^{t f} α]`
-(`TauCeti.wittenSpectralCocycles.toDeRhamCohomology`). This map is onto, since the Witten-harmonic
-forms, which represent every class (`TauCeti.wittenHarmonicForms.toDeRhamCohomology_bijective`), are
-the eigenforms with eigenvalue `0`
-(`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`). In positive degree its kernel
-consists of the `d_t` of the spectral subspace in one degree less
-(`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`), and in degree `0` it is injective
-(`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_injective_zero`). The point is that the part of
-the subcomplex away from the eigenvalue `0` is acyclic
-(`TauCeti.exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem`): an eigenform `v` with
-eigenvalue `μ ≠ 0` is `v = d_t (μ⁻¹ d_t^* v) + d_t^* (μ⁻¹ d_t v)`, both terms again in the
-subcomplex, and a `d_t`-closed form in the image of `d_t^*` vanishes. So a cocycle is a
-Witten-harmonic form plus a coboundary
-(`TauCeti.exists_mem_wittenHarmonicForms_add_wittenExtDerivₗ_eq`).
+*Cohomology.* For $`0 \in \Omega` the spectral subcomplex computes de Rham cohomology, for every
+$`t`. Its cocycles ({forward}`TauCeti.wittenSpectralCocycles`) map to de Rham cohomology by
+$`\alpha \mapsto [e^{t f} \alpha]` ({forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology`).
+This map is onto, since the Witten-harmonic forms, which represent every class
+({name}`TauCeti.wittenHarmonicForms.toDeRhamCohomology_bijective`), are the eigenforms with
+eigenvalue $`0` ({forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`). In
+positive degree its kernel consists of the $`d_t` of the spectral subspace in one degree less
+({forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`), and in degree $`0` it is
+injective ({forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_injective_zero`). The point
+is that the part of the subcomplex away from the eigenvalue $`0` is acyclic
+({forward}`TauCeti.exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem`): an eigenform
+$`v` with eigenvalue $`\mu \ne 0` is $`v = d_t(\mu^{-1} d_t^* v) + d_t^*(\mu^{-1} d_t v)`, both
+terms again in the subcomplex, and a $`d_t`-closed form in the image of $`d_t^*` vanishes. So a
+cocycle is a Witten-harmonic form plus a coboundary
+({forward}`TauCeti.exists_mem_wittenHarmonicForms_add_wittenExtDerivₗ_eq`).
 
-**Dimension.** The smooth spectral subspaces are the spectral subspaces of the self-adjoint Witten
-Laplacian on `L²` forms, read through the `L²` classes of smooth forms
-(`TauCeti.L2Form.pointSpectralSubspace_wittenLaplacian_eq_map`), since `L²` eigenforms are smooth.
-Hence they are finite-dimensional when `Ω` is bounded above
-(`TauCeti.finiteDimensional_pointSpectralSubspace_wittenLaplacian`), and when the metric is
-Euclidean near the critical points, the small complex in degree `k` has, for large `t`, dimension
-the number `c_k` of critical points of `f` of Morse index `k`
-(`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`), by Witten's count of
-the low-lying eigenvalues on `L²` forms.
+*Dimension.* The smooth spectral subspaces are the spectral subspaces of the self-adjoint Witten
+Laplacian on $`L^2` forms, read through the $`L^2` classes of smooth forms
+({name}`TauCeti.L2Form.pointSpectralSubspace_wittenLaplacian_eq_map`), since $`L^2` eigenforms are
+smooth. Hence they are finite-dimensional when $`\Omega` is bounded above
+({name}`TauCeti.finiteDimensional_pointSpectralSubspace_wittenLaplacian`), and when the metric is
+Euclidean near the critical points, the small complex in degree $`k` has, for large $`t`, dimension
+the number $`c_k` of critical points of $`f` of Morse index $`k`
+({forward}`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`), by Witten's
+count of the low-lying eigenvalues on $`L^2` forms.
 
-**Strong Morse inequalities.** Writing `b_k` for the dimension of the `k`-th de Rham cohomology and
-`q_k` for the rank of `d_t` on the small complex in degree `k`, rank–nullity and the description of
-the cohomology give `c_k = b_k + q_k + q_{k-1}`
-(`TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add`). The alternating sums
-`c_N - c_{N-1} + ⋯ ± c₀` and `b_N - b_{N-1} + ⋯ ± b₀` therefore differ by `q_N ≥ 0`, which are
-Witten's strong Morse inequalities
-(`TauCeti.sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le`, in
-`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.MorseInequalities`). The weak inequalities
-`b_k ≤ c_k` are `TauCeti.finrank_deRhamCohomology_le_ncard_criticalPoints`. The strong
-inequalities for singular homology, proved by attaching handles along the sublevel sets of a Morse
-function, are `TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_le`; here they
-come out of the spectral analysis of `Δ_t`, through the same small complex that `I_t` compares
-with the Morse complex.
+*Strong Morse inequalities.* Writing $`b_k` for the dimension of the $`k`-th de Rham cohomology and
+$`q_k` for the rank of $`d_t` on the small complex in degree $`k`, rank–nullity and the description
+of the cohomology give $`c_k = b_k + q_k + q_{k-1}`
+({forward}`TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add`). The alternating sums
+$`c_N - c_{N-1} + \cdots \pm c_0` and $`b_N - b_{N-1} + \cdots \pm b_0` therefore differ by
+$`q_N \ge 0`, which are Witten's strong Morse inequalities
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.MorseInequalities")}`TauCeti.sum_range_neg_one_pow_mul_finrank_deRhamCohomology_le`,
+in {module -checked}`TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.MorseInequalities`). The
+weak inequalities $`b_k \le c_k` are
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.MorseInequalities")}`TauCeti.finrank_deRhamCohomology_le_ncard_criticalPoints`.
+The strong inequalities for singular homology, proved by attaching handles along the sublevel sets
+of a Morse function, are
+{name (scope := "TauCeti.Geometry.Manifold.Morse.Inequalities")}`TauCeti.IsMorse.sum_range_neg_one_pow_mul_finrank_singularHomology_le`;
+here they come out of the spectral analysis of $`\Delta_t`, through the same small complex that
+$`I_t` compares with the Morse complex.
 
-The same subcomplex for a Hilbert complex on `L²` forms is
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.SpectralSubcomplex`; working with
-smooth eigenforms avoids comparing the weak and strong closed extensions of `d_t`.
+The same subcomplex for a Hilbert complex on $`L^2` forms is
+{module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.SpectralSubcomplex`;
+working with smooth eigenforms avoids comparing the weak and strong closed extensions of $`d_t`.
 
 ## Main definitions
 
-* `TauCeti.wittenSpectralCocycles`: the `d_t`-closed forms of the spectral subcomplex selected by
-  `Ω`.
-* `TauCeti.wittenSpectralCocycles.toDeRhamCohomology`: the map `α ↦ [e^{t f} α]` from them to de
-  Rham cohomology.
+* {forward}`TauCeti.wittenSpectralCocycles`: the $`d_t`-closed forms of the spectral subcomplex
+  selected by $`\Omega`.
+* {forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology`: the map
+  $`\alpha \mapsto [e^{t f} \alpha]` from them to de Rham cohomology.
 
 ## Main results
 
-* `TauCeti.wittenExtDerivₗ_mem_pointSpectralSubspace_wittenLaplacian`,
-  `TauCeti.wittenCodifferential_mem_pointSpectralSubspace_wittenLaplacian`: `d_t` and `d_t^*`
-  preserve the spectral subspaces of `Δ_t`.
-* `TauCeti.exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem`: away from the eigenvalue
-  `0` the spectral subcomplex is acyclic.
-* `TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`,
-  `TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`,
-  `TauCeti.wittenSpectralCocycles.toDeRhamCohomology_injective_zero`: for `0 ∈ Ω`, the spectral
-  subcomplex computes de Rham cohomology.
-* `TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_zero_eq_add`,
-  `TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add`: for `0 ∈ Ω`, a
-  finite-dimensional spectral subspace in degree `k` has dimension `b_k + q_{k-1} + q_k`.
-* `TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`: for large `t` the small
-  complex has dimension `c_k` in degree `k`.
+* {forward}`TauCeti.wittenExtDerivₗ_mem_pointSpectralSubspace_wittenLaplacian`,
+  {forward}`TauCeti.wittenCodifferential_mem_pointSpectralSubspace_wittenLaplacian`: $`d_t` and
+  $`d_t^*` preserve the spectral subspaces of $`\Delta_t`.
+* {forward}`TauCeti.exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem`: away from the
+  eigenvalue $`0` the spectral subcomplex is acyclic.
+* {forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`,
+  {forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`,
+  {forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_injective_zero`: for $`0 \in \Omega`,
+  the spectral subcomplex computes de Rham cohomology.
+* {forward}`TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_zero_eq_add`,
+  {forward}`TauCeti.finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add`: for $`0 \in \Omega`,
+  a finite-dimensional spectral subspace in degree $`k` has dimension $`b_k + q_{k-1} + q_k`.
+* {forward}`TauCeti.eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq`: for large $`t`
+  the small complex has dimension $`c_k` in degree $`k`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2
   (the small complex and the strong Morse inequalities).
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV : étude du complexe
-  de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340 (the spectral subcomplex
+  de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340 (the spectral subcomplex
   and its comparison with the Morse complex).
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Springer, 1987,
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Springer, 1987,
   Chapter 11 (Witten's proof of the Morse inequalities).
 -/
 
@@ -125,8 +130,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ} (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯) (t : ℝ) {Ω : Set ℝ}
 
-/-- **The Witten differential preserves the spectral subspaces of the Witten Laplacian**: if `α` is
-a sum of eigenforms of `Δ_t` with eigenvalues in `Ω`, so is `d_t α`. -/
+/-- *The Witten differential preserves the spectral subspaces of the Witten Laplacian*: if {lean}`α`
+is a sum of eigenforms of $`\Delta_t` with eigenvalues in {lean}`Ω`, so is $`d_t \alpha`. -/
 theorem wittenExtDerivₗ_mem_pointSpectralSubspace_wittenLaplacian (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) {α : SmoothForm I M ℝ k}
     (hα : α ∈ Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl') Ω) :
@@ -134,8 +139,9 @@ theorem wittenExtDerivₗ_mem_pointSpectralSubspace_wittenLaplacian (hkl : k + 1
   Module.End.map_pointSpectralSubspace_le_of_comp_eq (wittenExtDerivₗ f t k)
     (LinearMap.ext (wittenLaplacian_wittenExtDerivₗ o f t hkl hkl')) Ω ⟨α, hα, rfl⟩
 
-/-- **The Witten codifferential preserves the spectral subspaces of the Witten Laplacian**: if `β`
-is a sum of eigenforms of `Δ_t` with eigenvalues in `Ω`, so is `d_t^* β`. -/
+/-- *The Witten codifferential preserves the spectral subspaces of the Witten Laplacian*: if
+{lean}`β` is a sum of eigenforms of $`\Delta_t` with eigenvalues in {lean}`Ω`, so is $`d_t^* \beta`.
+-/
 theorem wittenCodifferential_mem_pointSpectralSubspace_wittenLaplacian (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) {β : SmoothForm I M ℝ (k + 1)}
     (hβ : β ∈ Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω) :
@@ -144,8 +150,8 @@ theorem wittenCodifferential_mem_pointSpectralSubspace_wittenLaplacian (hkl : k 
   Module.End.map_pointSpectralSubspace_le_of_comp_eq (wittenCodifferential o f t hkl)
     (LinearMap.ext (wittenLaplacian_wittenCodifferential o f t hkl hkl')) Ω ⟨β, hβ, rfl⟩
 
-/-- The Witten-harmonic forms, the eigenforms of `Δ_t` with eigenvalue `0`, lie in every spectral
-subspace of `Δ_t` selected by a set containing `0`. -/
+/-- The Witten-harmonic forms, the eigenforms of $`\Delta_t` with eigenvalue $`0`, lie in every
+spectral subspace of $`\Delta_t` selected by a set containing $`0`. -/
 theorem wittenHarmonicForms_le_pointSpectralSubspace_wittenLaplacian (hkl : k + l = m)
     (hΩ : 0 ∈ Ω) :
     wittenHarmonicForms o f t hkl ≤
@@ -154,14 +160,14 @@ theorem wittenHarmonicForms_le_pointSpectralSubspace_wittenLaplacian (hkl : k + 
   refine Module.End.eigenspace_le_pointSpectralSubspace hΩ ?_
   simpa [Module.End.eigenspace_zero] using hα
 
-/-- The **cocycles of the spectral subcomplex** of the Witten Laplacian selected by `Ω`: the
-`d_t`-closed forms that are sums of eigenforms of `Δ_t` with eigenvalues in `Ω`. -/
+/-- The *cocycles of the spectral subcomplex* of the Witten Laplacian selected by {lean}`Ω`: the
+$`d_t`-closed forms that are sums of eigenforms of $`\Delta_t` with eigenvalues in {lean}`Ω`. -/
 def wittenSpectralCocycles (hkl : k + l = m) (Ω : Set ℝ) : Submodule ℝ (SmoothForm I M ℝ k) :=
   Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω ⊓
     LinearMap.ker (wittenExtDerivₗ f t k)
 
-/-- A form is a cocycle of the spectral subcomplex selected by `Ω` exactly when it lies in the
-spectral subspace selected by `Ω` and is annihilated by `d_t`. -/
+/-- A form is a cocycle of the spectral subcomplex selected by {lean}`Ω` exactly when it lies in the
+spectral subspace selected by {lean}`Ω` and is annihilated by $`d_t`. -/
 @[simp]
 theorem mem_wittenSpectralCocycles (hkl : k + l = m) (α : SmoothForm I M ℝ k) :
     α ∈ wittenSpectralCocycles o f t hkl Ω ↔
@@ -175,18 +181,19 @@ theorem wittenSpectralCocycles_le_pointSpectralSubspace (hkl : k + l = m) :
       Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω :=
   fun α hα ↦ ((mem_wittenSpectralCocycles o f t hkl α).1 hα).1
 
-/-- The de Rham class of `e^{t f} α` for a cocycle `α` of the spectral subcomplex of the Witten
-Laplacian. For `0 ∈ Ω` on a closed manifold it is onto
-(`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`), and its kernel consists of the
-`d_t` of the spectral subspace in one degree less
-(`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`). -/
+/-- The de Rham class of $`e^{t f} \alpha` for a cocycle $`\alpha` of the spectral subcomplex of the
+Witten Laplacian. For $`0 \in \Omega` on a closed manifold it is onto
+({forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_surjective`), and its kernel consists
+of the $`d_t` of the spectral subspace in one degree less
+({forward}`TauCeti.wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff`). -/
 def wittenSpectralCocycles.toDeRhamCohomology (hkl : k + l = m) (Ω : Set ℝ) :
     wittenSpectralCocycles o f t hkl Ω →ₗ[ℝ] deRhamCohomology I M k :=
   deRhamCohomology.mk I k ∘ₗ (expSMulEquiv k f t).toLinearMap.restrict
     fun α hα ↦ (expSMulEquiv_mem_closedForms_iff f t α).2
       ((mem_wittenSpectralCocycles o f t hkl α).1 hα).2
 
-/-- A cocycle `α` of the spectral subcomplex is sent to the de Rham class of `e^{t f} α`. -/
+/-- A cocycle {lean}`α` of the spectral subcomplex is sent to the de Rham class of
+$`e^{t f} \alpha`. -/
 @[simp]
 theorem wittenSpectralCocycles.toDeRhamCohomology_apply (hkl : k + l = m)
     (α : wittenSpectralCocycles o f t hkl Ω) :
@@ -196,8 +203,8 @@ theorem wittenSpectralCocycles.toDeRhamCohomology_apply (hkl : k + l = m)
           ((mem_wittenSpectralCocycles o f t hkl α.val).1 α.property).2⟩ :=
   (rfl)
 
-/-- **Rank–nullity for the spectral subcomplex.** The dimension of a finite-dimensional spectral
-subspace of `Δ_t` is that of its `d_t`-closed part plus that of its image under `d_t`. -/
+/-- *Rank–nullity for the spectral subcomplex.* The dimension of a finite-dimensional spectral
+subspace of $`\Delta_t` is that of its $`d_t`-closed part plus that of its image under $`d_t`. -/
 private theorem finrank_pointSpectralSubspace_eq_add (hkl : k + l = m)
     [FiniteDimensional ℝ (Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω)] :
     finrank ℝ (Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω) =
@@ -207,8 +214,8 @@ private theorem finrank_pointSpectralSubspace_eq_add (hkl : k + l = m)
   rw [add_comm]
   exact ((wittenExtDerivₗ f t k).finrank_map_add_finrank_inf_ker _).symm
 
-/-- **The map to de Rham cohomology is injective in degree `0`.** There are no exact `0`-forms,
-so the de Rham class of `e^{t f} g` vanishes only when `e^{t f} g`, hence `g`, does. -/
+/-- *The map to de Rham cohomology is injective in degree $`0`.* There are no exact $`0`-forms,
+so the de Rham class of $`e^{t f} g` vanishes only when $`e^{t f} g`, hence $`g`, does. -/
 theorem wittenSpectralCocycles.toDeRhamCohomology_injective_zero (hl : 0 + l = m) :
     Function.Injective (wittenSpectralCocycles.toDeRhamCohomology o f t hl Ω) := by
   intro g g' h
@@ -217,11 +224,12 @@ theorem wittenSpectralCocycles.toDeRhamCohomology_injective_zero (hl : 0 + l = m
 
 variable [BoundarylessManifold I M] [T2Space M] [CompactSpace M]
 
-/-- **The spectral subcomplex is acyclic away from `0`.** On a closed manifold, let `0 ∉ Ω`. A
-`d_t`-closed `(k + 1)`-form `α` that is a sum of eigenforms of `Δ_t` with eigenvalues in `Ω` is
-`d_t β` for a `k`-form `β` that is a sum of such eigenforms: for an eigenform `v` with eigenvalue
-`μ ≠ 0`, `v = d_t (μ⁻¹ d_t^* v) + d_t^* (μ⁻¹ d_t v)`, and a `d_t`-closed form in the image of
-`d_t^*` vanishes. -/
+/-- *The spectral subcomplex is acyclic away from $`0`.* On a closed manifold, let
+$`0 \notin \Omega`. A $`d_t`-closed $`(k + 1)`-form {lean}`α` that is a sum of eigenforms of
+$`\Delta_t` with eigenvalues in {lean}`Ω` is $`d_t \beta` for a {lean}`k`-form $`\beta` that is a
+sum of such eigenforms: for an eigenform $`v` with eigenvalue $`\mu \ne 0`,
+$`v = d_t(\mu^{-1} d_t^* v) + d_t^*(\mu^{-1} d_t v)`, and a $`d_t`-closed form in the image of
+$`d_t^*` vanishes. -/
 theorem exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) (hΩ : 0 ∉ Ω) {α : SmoothForm I M ℝ (k + 1)}
     (hα : α ∈ Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω)
@@ -275,10 +283,10 @@ theorem exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem (hkl : k
     add_zero]
   exact ⟨β, hβ, rfl⟩
 
-/-- **Cocycles of the spectral subcomplex.** On a closed manifold, a `d_t`-closed `(k + 1)`-form
-`α` that is a sum of eigenforms of `Δ_t` with eigenvalues in `Ω` is `h + d_t β` for a
-Witten-harmonic form `h` and a `k`-form `β` that is a sum of such eigenforms. If `0 ∉ Ω`, then
-`h = 0` will do. -/
+/-- *Cocycles of the spectral subcomplex.* On a closed manifold, a $`d_t`-closed $`(k + 1)`-form
+{lean}`α` that is a sum of eigenforms of $`\Delta_t` with eigenvalues in {lean}`Ω` is
+$`h + d_t \beta` for a Witten-harmonic form $`h` and a {lean}`k`-form $`\beta` that is a sum of such
+eigenforms. If $`0 \notin \Omega`, then $`h = 0` will do. -/
 theorem exists_mem_wittenHarmonicForms_add_wittenExtDerivₗ_eq (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) {α : SmoothForm I M ℝ (k + 1)}
     (hα : α ∈ Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω)
@@ -302,9 +310,9 @@ theorem exists_mem_wittenHarmonicForms_add_wittenExtDerivₗ_eq (hkl : k + 1 + l
     exists_mem_pointSpectralSubspace_wittenExtDerivₗ_eq_of_notMem o f t hkl hkl' (by simp) hα' hdα
   exact ⟨h, hh', β, Module.End.pointSpectralSubspace_mono sdiff_subset hβ, rfl⟩
 
-/-- **The kernel of the map to de Rham cohomology.** On a closed manifold, a cocycle `α` of degree
-`k + 1` of the spectral subcomplex selected by `Ω` has `e^{t f} α` exact exactly when `α = d_t β`
-for a `k`-form `β` of the spectral subcomplex. -/
+/-- *The kernel of the map to de Rham cohomology.* On a closed manifold, a cocycle {lean}`α` of
+degree $`k + 1` of the spectral subcomplex selected by {lean}`Ω` has $`e^{t f} \alpha` exact exactly
+when $`\alpha = d_t \beta` for a {lean}`k`-form $`\beta` of the spectral subcomplex. -/
 theorem wittenSpectralCocycles.toDeRhamCohomology_eq_zero_iff (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) (α : wittenSpectralCocycles o f t hkl Ω) :
     wittenSpectralCocycles.toDeRhamCohomology o f t hkl Ω α = 0 ↔
@@ -345,10 +353,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
   (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (t : ℝ) {Ω : Set ℝ}
 
-/-- **The cohomology of the spectral subcomplex is onto de Rham cohomology.** On a compact oriented
-Riemannian manifold without boundary, let `0 ∈ Ω`. Every de Rham class is the class of `e^{t f} α`
-for a `d_t`-closed form `α` that is a sum of eigenforms of `Δ_t` with eigenvalues in `Ω`: a
-Witten-harmonic representative will do. -/
+/-- *The cohomology of the spectral subcomplex is onto de Rham cohomology.* On a compact oriented
+Riemannian manifold without boundary, let $`0 \in \Omega`. Every de Rham class is the class of
+$`e^{t f} \alpha` for a $`d_t`-closed form $`\alpha` that is a sum of eigenforms of $`\Delta_t` with
+eigenvalues in {lean}`Ω`: a Witten-harmonic representative will do. -/
 theorem wittenSpectralCocycles.toDeRhamCohomology_surjective (hkl : k + l = m) (hΩ : 0 ∈ Ω) :
     Function.Surjective (wittenSpectralCocycles.toDeRhamCohomology o f t hkl Ω) := by
   intro c
@@ -359,8 +367,8 @@ theorem wittenSpectralCocycles.toDeRhamCohomology_surjective (hkl : k + l = m) (
   rw [wittenSpectralCocycles.toDeRhamCohomology_apply,
     wittenHarmonicForms.toDeRhamCohomology_apply]
 
-/-- The `d_t`-closed part of a finite-dimensional spectral subspace of `Δ_t` selected by a set
-containing `0` has the dimension of de Rham cohomology plus that of its `d_t`-exact part. -/
+/-- The $`d_t`-closed part of a finite-dimensional spectral subspace of $`\Delta_t` selected by a
+set containing $`0` has the dimension of de Rham cohomology plus that of its $`d_t`-exact part. -/
 private theorem finrank_wittenSpectralCocycles_eq_add (hkl : k + l = m) (hΩ : 0 ∈ Ω)
     [FiniteDimensional ℝ (wittenSpectralCocycles o f t hkl Ω)] :
     finrank ℝ (wittenSpectralCocycles o f t hkl Ω) =
@@ -373,9 +381,10 @@ private theorem finrank_wittenSpectralCocycles_eq_add (hkl : k + l = m) (hΩ : 0
     LinearMap.range_eq_top.2 (wittenSpectralCocycles.toDeRhamCohomology_surjective o f t hkl hΩ),
     finrank_top]
 
-/-- **The Euler data of the spectral subcomplex in degree `0`.** If the spectral subspace of
-`Δ_t` on functions selected by a set containing `0` is finite-dimensional, its dimension is
-`b₀ + q₀`, with `b₀` the dimension of de Rham cohomology and `q₀` that of its image under `d_t`. -/
+/-- *The Euler data of the spectral subcomplex in degree $`0`.* If the spectral subspace of
+$`\Delta_t` on functions selected by a set containing $`0` is finite-dimensional, its dimension is
+$`b_0 + q_0`, with $`b_0` the dimension of de Rham cohomology and $`q_0` that of its image under
+$`d_t`. -/
 theorem finrank_pointSpectralSubspace_wittenLaplacian_zero_eq_add (hl : 0 + l = m) (hΩ : 0 ∈ Ω)
     [FiniteDimensional ℝ (Module.End.pointSpectralSubspace (wittenLaplacian o f t hl) Ω)] :
     finrank ℝ (Module.End.pointSpectralSubspace (wittenLaplacian o f t hl) Ω) =
@@ -388,10 +397,10 @@ theorem finrank_pointSpectralSubspace_wittenLaplacian_zero_eq_add (hl : 0 + l = 
     finrank_wittenSpectralCocycles_eq_add o f t hl hΩ, LinearMap.ker_eq_bot_of_injective
       (wittenSpectralCocycles.toDeRhamCohomology_injective_zero o f t hl), finrank_bot, add_zero]
 
-/-- **The Euler data of the spectral subcomplex in positive degree.** If the spectral subspace of
-`Δ_t` on `(k + 1)`-forms selected by a set containing `0` is finite-dimensional, its dimension is
-`b_{k+1} + q_k + q_{k+1}`, with `b_{k+1}` the dimension of de Rham cohomology and `q_j` that of the
-image under `d_t` of the spectral subspace in degree `j`. -/
+/-- *The Euler data of the spectral subcomplex in positive degree.* If the spectral subspace of
+$`\Delta_t` on $`(k + 1)`-forms selected by a set containing $`0` is finite-dimensional, its
+dimension is $`b_{k+1} + q_k + q_{k+1}`, with $`b_{k+1}` the dimension of de Rham cohomology and
+$`q_j` that of the image under $`d_t` of the spectral subspace in degree $`j`. -/
 theorem finrank_pointSpectralSubspace_wittenLaplacian_succ_eq_add (hkl : k + 1 + l = m)
     (hkl' : k + (l + 1) = m) (hΩ : 0 ∈ Ω)
     [FiniteDimensional ℝ (Module.End.pointSpectralSubspace (wittenLaplacian o f t hkl) Ω)] :
@@ -445,12 +454,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 include hfin hφ hdisj
 
-/-- **Witten's count of the small complex.** Let `f` be a smooth function with finitely many
-critical points on a compact, oriented, Hausdorff Riemannian manifold `M` of positive dimension,
-modelled on `ℝⁿ`, and suppose that the metric is Euclidean near the critical points, in Morse
-charts with disjoint images. Then for every `ε > 0` and all large `t`, the smooth eigenforms of the
-Witten Laplacian `Δ_t` on `k`-forms with eigenvalue at most `ε` span a space whose dimension is the
-number of critical points of `f` of Morse index `k`. -/
+/-- *Witten's count of the small complex.* Let {lean}`f` be a smooth function with finitely many
+critical points on a compact, oriented, Hausdorff Riemannian manifold {lean}`M` of positive
+dimension, modelled on $`\mathbb{R}^n`, and suppose that the metric is Euclidean near the critical
+points, in Morse charts with disjoint images. Then for every $`\varepsilon > 0` and all large $`t`,
+the smooth eigenforms of the Witten Laplacian $`\Delta_t` on {lean}`k`-forms with eigenvalue at most
+{lean}`ε` span a space whose dimension is the number of critical points of {lean}`f` of Morse index
+{lean}`k`. -/
 theorem eventually_finrank_pointSpectralSubspace_wittenLaplacian_Iic_eq {k l : ℕ}
     (hkl : k + l = finrank ℝ (CoordinateSpace n)) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ t in atTop,

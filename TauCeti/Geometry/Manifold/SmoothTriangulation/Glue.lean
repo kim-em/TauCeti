@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Geometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing embedded complexes along common faces
@@ -13,45 +16,45 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.Geometric
 In Whitehead's and Munkres' construction of a smooth triangulation of a manifold, an embedded
 complex in a coordinate chart is first made rectilinear near a polyhedron of the chart, and fitted
 together with it along a common subcomplex
-(`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_space_eq_union`). This file supplies
-the gluing used after fitting, once the fitted complex has been subdivided compatibly with the
-triangulation of the overlap: the embedded complex and the polyhedron together are again one
-embedded complex, a single injective star immersion of one complex.
+({name (scope := "TauCeti.Geometry.Manifold.SmoothTriangulation.Fitting")}`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_space_eq_union`).
+This file supplies the gluing used after fitting, once the fitted complex has been subdivided
+compatibly with the triangulation of the overlap: the embedded complex and the polyhedron together
+are again one embedded complex, a single injective star immersion of one complex.
 
 Injective star immersions represent the embedded complexes used here. A star immersion
-(`TauCeti.IsStarImmersion`) is an immersion on every closed simplex whose differential at every
-point is injective on the closed star of that point; global injectivity is a separate requirement.
-Being an immersion on every closed simplex is a condition on one simplex at a
-time and glues freely; injectivity on stars does not. Two edges leaving a common vertex, embedded
-in the plane as `t ↦ (t, t ^ 2)` and `t ↦ (t, -t ^ 2)`, are each star immersions and meet only at
+({name}`TauCeti.IsStarImmersion`) is an immersion on every closed simplex whose differential at
+every point is injective on the closed star of that point; global injectivity is a separate
+requirement. Being an immersion on every closed simplex is a condition on one simplex at a time and
+glues freely; injectivity on stars does not. Two edges leaving a common vertex, embedded in the
+plane as $`t \mapsto (t, t^2)` and $`t \mapsto (t, -t^2)`, are each star immersions and meet only at
 the vertex, but the glued map is not a star immersion: its differential identifies the two edges.
 The gluing theorems therefore ask that the closed star of every point lies in one of the pieces.
 
-The general form glues two injective star immersions `GA : |A| → E` and `GB : |B| → E` defined on
-two subcomplexes of a complex `K`, the relabellings of `A` and `B` along injective vertex maps,
-which agree exactly on the common part. The polyhedral form constructs `K`: for an injective star
-immersion `G : |A| → E` and a geometric simplicial complex `N` in `E`, labelling every vertex of
-`A` by its image under `G`, the faces of `A` and of `N` form one complex on the labels, and `G`
-together with the inclusion of `|N|` glues to an injective star immersion of it with image
-`G(|A|) ∪ |N|`. The hypotheses require that `G` is linear on the faces it sends onto
-faces of `N`, meets `|N|` only in them, and sends the whole closed star of any point where it meets
-a face of `N` not coming from `A` onto faces of `N`.
+The general form glues two injective star immersions $`\mathit{GA} : |A| \to E` and
+$`\mathit{GB} : |B| \to E` defined on two subcomplexes of a complex $`K`, the relabellings of $`A`
+and $`B` along injective vertex maps, which agree exactly on the common part. The polyhedral form
+constructs $`K`: for an injective star immersion $`G : |A| \to E` and a geometric simplicial complex
+$`N` in $`E`, labelling every vertex of $`A` by its image under $`G`, the faces of $`A` and of $`N`
+form one complex on the labels, and $`G` together with the inclusion of $`|N|` glues to an injective
+star immersion of it with image $`G(|A|) \cup |N|`. The hypotheses require that $`G` is linear on
+the faces it sends onto faces of $`N`, meets $`|N|` only in them, and sends the whole closed star of
+any point where it meets a face of $`N` not coming from $`A` onto faces of $`N`.
 
 ## Main results
 
-* `TauCeti.exists_isStarImmersion_injective_comp_realizationMap_eq`: two injective star
+* {forward}`TauCeti.exists_isStarImmersion_injective_comp_realizationMap_eq`: two injective star
   immersions of subcomplexes covering a complex, agreeing exactly on their overlap, glue to an
   injective star immersion when every closed star lies in one of the subcomplexes.
-* `TauCeti.exists_isStarImmersion_injective_range_eq_union`: an injective star immersion and a
-  geometric complex meeting it along faces on which it is linear glue to an injective star
+* {forward}`TauCeti.exists_isStarImmersion_injective_range_eq_union`: an injective star immersion
+  and a geometric complex meeting it along faces on which it is linear glue to an injective star
   immersion of one complex, with image the union of the two.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Definitions 8.1–8.3 (immersions and embeddings of complexes) and Section 10 (fitting together
   embedded complexes in coordinate charts).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -74,8 +77,9 @@ variable {V α β E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Decidab
 variable {f : α ↪ V}
   (hf : A.toPreAbstractSimplicialComplex.map f ≤ K.toPreAbstractSimplicialComplex)
 
-/-- On the closed simplex of the image of a face `ρ` of `A`, a map `h` on `|K|` which restricts
-to `G` on `|A|` is `G` on the closed simplex of `ρ`, read through the relabelling. -/
+/-- On the closed simplex of the image of a face {lean}`ρ` of {lean}`A`, a map {lean}`h` on $`|K|`
+which restricts to {lean}`G` on $`|A|` is {lean}`G` on the closed simplex of {lean}`ρ`, read through
+the relabelling. -/
 private theorem comp_faceInclusion_image {X : Type*} {h : Realization K → X}
     {G : Realization A → X}
     (hG : h ∘ (SimplicialMap.ofMapLE f hf).realizationMap = G) (ρ : Face A)
@@ -92,7 +96,7 @@ private theorem comp_faceInclusion_image {X : Type*} {h : Realization K → X}
     SimplicialMap.coe_ofMapLE,
     ← StandardSimplex.map_val, StandardSimplex.map_comap]
 
-/-- The star condition of a star immersion holds on pairs of faces in the image of `A`. -/
+/-- The star condition of a star immersion holds on pairs of faces in the image of {lean}`A`. -/
 private theorem eq_of_hasDerivWithinAt_image {h : Realization K → E} {G : Realization A → E}
     (hG : h ∘ (SimplicialMap.ofMapLE f hf).realizationMap = G) (hGs : IsStarImmersion n G)
     (ρ ρ' : Face A) (hρ : ρ.val.image f ∈ K) (hρ' : ρ'.val.image f ∈ K)
@@ -115,8 +119,8 @@ private theorem eq_of_hasDerivWithinAt_image {h : Realization K → E} {G : Real
   rw [← StandardSimplex.map_comap (f := f) x, ← StandardSimplex.map_comap (f := f) y,
     StandardSimplex.map_val, StandardSimplex.map_val, hc]
 
-/-- On every face of `K` in the image of `A`, a map `h` restricting to an immersion `G` of every
-closed simplex of `A` is an immersion of the closed simplex. -/
+/-- On every face of {lean}`K` in the image of {lean}`A`, a map {lean}`h` restricting to an
+immersion {lean}`G` of every closed simplex of {lean}`A` is an immersion of the closed simplex. -/
 private theorem isSimplexImmersion_image {h : Realization K → E} {G : Realization A → E}
     (hG : h ∘ (SimplicialMap.ofMapLE f hf).realizationMap = G) (hGs : IsStarImmersion n G)
     (ρ : Face A) (hρ : ρ.val.image f ∈ K) :
@@ -126,13 +130,13 @@ private theorem isSimplexImmersion_image {h : Realization K → E} {G : Realizat
 
 omit hf
 
-/-- **Gluing two embedded complexes along common faces.** Let `K` contain two subcomplexes,
-the relabellings of complexes `A` and `B` along injective vertex
-maps `fA` and `fB`. Let `GA : |A| → E` and `GB : |B| → E` be injective `Cⁿ` star immersions which
-agree exactly on the common part: a point of `|A|` and a point of `|B|` have the same image in
-`|K|` if and only if they have the same image in `E`. Suppose that the closed star of every point
-of `|K|` lies in one of the two subcomplexes. Then `GA` and `GB` glue to an injective `Cⁿ` star
-immersion of `|K|`.
+/-- *Gluing two embedded complexes along common faces.* Let {lean}`K` contain two subcomplexes, the
+relabellings of complexes {lean}`A` and {lean}`B` along injective vertex maps {lean}`fA` and
+{lean}`fB`. Let $`\mathit{GA} : |A| \to E` and $`\mathit{GB} : |B| \to E` be injective $`C^n` star
+immersions which agree exactly on the common part: a point of $`|A|` and a point of $`|B|` have the
+same image in $`|K|` if and only if they have the same image in {lean}`E`. Suppose that the closed
+star of every point of $`|K|` lies in one of the two subcomplexes. Then {lean}`GA` and {lean}`GB`
+glue to an injective $`C^n` star immersion of $`|K|`.
 
 The hypothesis on stars is needed: two edges sharing a vertex, each embedded by a star immersion
 of its own, can be tangent at that vertex. -/
@@ -223,29 +227,29 @@ variable {α E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : WithTop 
   {A : AbstractSimplicialComplex α} {G : Realization A → E} {N : Geometry.SimplicialComplex ℝ E}
 
 variable (N) in
-/-- The label of a vertex of `A`: its image under `G`. -/
+/-- The label of a vertex of {lean}`A`: its image under {lean}`G`. -/
 private def labelA (hGi : Injective G) : α ↪ ↥(range (G ∘ vertex A) ∪ N.vertices) :=
   Embedding.codRestrict _ ⟨G ∘ vertex A, hGi.comp (vertex_injective A)⟩
     fun a => Or.inl ⟨a, rfl⟩
 
 variable (G N) in
-/-- The label of a vertex of `N`: the vertex itself. -/
+/-- The label of a vertex of {lean}`N`: the vertex itself. -/
 private def labelN : N.vertices ↪ ↥(range (G ∘ vertex A) ∪ N.vertices) :=
   Set.embeddingOfSubset N.vertices (range (G ∘ vertex A) ∪ N.vertices) subset_union_right
 
-/-- Reading the labels of `A` as points of `E` gives `G` on the vertices; this holds by the
-definition of `labelA`. -/
+/-- Reading the labels of {lean}`A` as points of {lean}`E` gives {lean}`G` on the vertices; this
+holds by the definition of {name}`labelA`. -/
 private theorem val_comp_labelA (hGi : Injective G) :
     Subtype.val ∘ labelA N hGi = G ∘ vertex A :=
   rfl
 
-/-- Reading the labels of `N` as points of `E` gives the vertices themselves; this holds by the
-definition of `labelN`. -/
+/-- Reading the labels of {lean}`N` as points of {lean}`E` gives the vertices themselves; this holds
+by the definition of {name}`labelN`. -/
 private theorem val_comp_labelN : Subtype.val ∘ labelN G N = Subtype.val :=
   rfl
 
 variable (N) in
-/-- The complex of the faces of `A` and of `N`, labelled by points of `E`. -/
+/-- The complex of the faces of {lean}`A` and of {lean}`N`, labelled by points of {lean}`E`. -/
 private def unionComplex (hGi : Injective G) :
     AbstractSimplicialComplex ↥(range (G ∘ vertex A) ∪ N.vertices) :=
   PreAbstractSimplicialComplex.toAbstractSimplicialComplex _
@@ -256,40 +260,43 @@ private def unionComplex (hGi : Injective G) :
       · exact Or.inr ⟨{⟨w, hw⟩}, N.vertexScheme.singleton_mem _,
           Finset.image_singleton (labelN G N) ⟨w, hw⟩⟩)
 
-/-- The faces of `A`, labelled by `G`, are faces of the union complex. This is `le_sup_left`
-by definition: `toAbstractSimplicialComplex` preserves the underlying precomplex. -/
+/-- The faces of {lean}`A`, labelled by {lean}`G`, are faces of the union complex. This is
+{name}`le_sup_left` by definition: {name}`toAbstractSimplicialComplex` preserves the underlying
+precomplex. -/
 private theorem map_labelA_le (hGi : Injective G) :
     A.toPreAbstractSimplicialComplex.map (labelA N hGi) ≤
       (unionComplex N hGi).toPreAbstractSimplicialComplex :=
   le_sup_left
 
-/-- The faces of `N` are faces of the union complex. This is `le_sup_right` by definition:
-`toAbstractSimplicialComplex` preserves the underlying precomplex. -/
+/-- The faces of {lean}`N` are faces of the union complex. This is {name}`le_sup_right` by
+definition: {name}`toAbstractSimplicialComplex` preserves the underlying precomplex. -/
 private theorem map_labelN_le (hGi : Injective G) :
     N.vertexScheme.toPreAbstractSimplicialComplex.map (labelN G N) ≤
       (unionComplex N hGi).toPreAbstractSimplicialComplex :=
   le_sup_right
 
-/-- Every face of the union complex comes from `A` or from `N`. This holds by definition:
-`toAbstractSimplicialComplex` preserves faces, and the supremum takes their set union. -/
+/-- Every face of the union complex comes from {lean}`A` or from {lean}`N`. This holds by
+definition: {name}`toAbstractSimplicialComplex` preserves faces, and the supremum takes their set
+union. -/
 private theorem mem_map_or_mem_map_of_mem_unionComplex (hGi : Injective G) {σ}
     (hσ : σ ∈ unionComplex N hGi) :
     σ ∈ A.toPreAbstractSimplicialComplex.map (labelA N hGi) ∨
       σ ∈ N.vertexScheme.toPreAbstractSimplicialComplex.map (labelN G N) :=
   hσ
 
-/-- The labels of a set of vertices of `A`, read in `E`, are their images under `G`. -/
+/-- The labels of a set of vertices of {lean}`A`, read in {lean}`E`, are their images under
+{lean}`G`. -/
 private theorem image_val_image_labelA (hGi : Injective G) (s : Finset α) :
     (s.image (labelA N hGi)).image Subtype.val = s.image (G ∘ vertex A) := by
   rw [Finset.image_image, val_comp_labelA]
 
-/-- The labels of a set of vertices of `N`, read in `E`, are the vertices themselves. -/
+/-- The labels of a set of vertices of {lean}`N`, read in {lean}`E`, are the vertices themselves. -/
 private theorem image_val_image_labelN (t : Finset N.vertices) :
     (t.image (labelN G N)).image Subtype.val = t.map (Embedding.subtype (· ∈ N.vertices)) := by
   rw [Finset.image_image, val_comp_labelN, Finset.map_eq_image, Embedding.coe_subtype]
 
-/-- A face of `A` whose image under `G` spans a face of `N` is, in the union complex, a face
-coming from `N`. -/
+/-- A face of {lean}`A` whose image under {lean}`G` spans a face of {lean}`N` is, in the union
+complex, a face coming from {lean}`N`. -/
 private theorem image_labelA_mem_map_labelN (hGi : Injective G) (s : Finset α)
     (hs : s.image (G ∘ vertex A) ∈ N.faces) :
     s.image (labelA N hGi) ∈ N.vertexScheme.toPreAbstractSimplicialComplex.map (labelN G N) := by
@@ -297,20 +304,20 @@ private theorem image_labelA_mem_map_labelN (hGi : Injective G) (s : Finset α)
   refine ⟨τ, hτ, Finset.image_injective Subtype.val_injective ?_⟩
   rw [image_val_image_labelN, image_val_image_labelA, hτs]
 
-/-- The copy of `|A|` in the union complex relabels supports along `labelA`. -/
+/-- The copy of $`|A|` in the union complex relabels supports along {name}`labelA`. -/
 private theorem support_realizationMap_labelA (hGi : Injective G) (x : Realization A) :
     ((SimplicialMap.ofMapLE (labelA N hGi) (map_labelA_le hGi)).realizationMap x).val.support =
       x.val.support.image (labelA N hGi) := by
   rw [support_realizationMap, SimplicialMap.coe_ofMapLE]
 
-/-- The copy of `|N|` in the union complex relabels supports along `labelN`. -/
+/-- The copy of $`|N|` in the union complex relabels supports along {name}`labelN`. -/
 private theorem support_realizationMap_labelN (hGi : Injective G) (z : Realization N.vertexScheme) :
     ((SimplicialMap.ofMapLE (labelN G N) (map_labelN_le hGi)).realizationMap z).val.support =
       z.val.support.image (labelN G N) := by
   rw [support_realizationMap, SimplicialMap.coe_ofMapLE]
 
-/-- Where the copies of `|A|` and `|N|` in the union complex meet, `G` and the comparison map of
-`N` agree, as `G` is linear there. -/
+/-- Where the copies of $`|A|` and $`|N|` in the union complex meet, {lean}`G` and the comparison
+map of {lean}`N` agree, as {lean}`G` is linear there. -/
 private theorem eq_realizationToAmbient_of_realizationMap_eq (hGi : Injective G)
     (hlin : ∀ x : Realization A, x.val.support.image (G ∘ vertex A) ∈ N.faces →
       G x = A.linearExtension (G ∘ vertex A) x)
@@ -334,8 +341,8 @@ private theorem eq_realizationToAmbient_of_realizationMap_eq (hGi : Injective G)
   rw [hlin x hs, ← hlinA, hxz, hlinN, Geometry.SimplicialComplex.realizationToAmbient_apply,
     linearExtension_apply]
 
-/-- The closed star of every point of the union complex lies in the copy of `A` or in the copy of
-`N`. -/
+/-- The closed star of every point of the union complex lies in the copy of {lean}`A` or in the copy
+of {lean}`N`. -/
 private theorem star_subset_map_labelA_or_map_labelN (hGi : Injective G)
     (hlin : ∀ x : Realization A, x.val.support.image (G ∘ vertex A) ∈ N.faces →
       G x = A.linearExtension (G ∘ vertex A) x)
@@ -392,23 +399,25 @@ private theorem star_subset_map_labelA_or_map_labelN (hGi : Injective G)
     exact ((A.toPreAbstractSimplicialComplex.map (labelA N hGi)).isRelLowerSet_faces hσA).2 hyσ
       (support_nonempty _ y)
 
-/-- **Gluing an embedded complex and a polyhedron along common faces.** Let `G : |A| → E` be an
-injective `Cⁿ` star immersion of a complex `A`, and `N` a geometric simplicial complex in `E`.
-Label each vertex `a` of `A` by its image `G a`. Suppose that
+/-- *Gluing an embedded complex and a polyhedron along common faces.* Let $`G : |A| \to E` be an
+injective $`C^n` star immersion of a complex {lean}`A`, and {lean}`N` a geometric simplicial complex
+in {lean}`E`. Label each vertex $`a` of {lean}`A` by its image $`G(a)`. Suppose that
 
-* `G` is linear in barycentric coordinates at every point whose carrier is sent onto a face of
-  `N`,
-* every point which `G` sends into `|N|` has its carrier sent onto a face of `N`, and
-* wherever `G` meets the closed simplex of a face of `N` which is not the image of a face of `A`,
-  every face of `A` in the closed star of that point is sent onto a face of `N`.
+* {lean}`G` is linear in barycentric coordinates at every point whose carrier is sent onto a face of
+  {lean}`N`,
+* every point which {lean}`G` sends into $`|N|` has its carrier sent onto a face of {lean}`N`, and
+* wherever {lean}`G` meets the closed simplex of a face of {lean}`N` which is not the image of a
+  face of {lean}`A`, every face of {lean}`A` in the closed star of that point is sent onto a face of
+  {lean}`N`.
 
-Then the faces of `A` and of `N`, labelled by points of `E`, form a complex `K` on the vertex set
-`G(vertices of A) ∪ vertices of N`, and `G` and the inclusion of `|N|` glue to an injective `Cⁿ`
-star immersion `h : |K| → E` with image `G(|A|) ∪ |N|`. On the copies of `A` and of the vertex
-scheme of `N` in `K`, `h` restricts to `G` and to the comparison map of `N`.
+Then the faces of {lean}`A` and of {lean}`N`, labelled by points of {lean}`E`, form a complex $`K`
+on the vertex set $`G(\operatorname{vertices}(of, A)) \cup \operatorname{vertices}(of, N)`, and
+{lean}`G` and the inclusion of $`|N|` glue to an injective $`C^n` star immersion $`h : |K| \to E`
+with image $`G(|A|) \cup |N|`. On the copies of {lean}`A` and of the vertex scheme of {lean}`N` in
+$`K`, $`h` restricts to {lean}`G` and to the comparison map of {lean}`N`.
 
-The third condition keeps `h` an immersion on stars: near a point of a face of `N` not coming
-from `A`, all the simplices of `K` are rectilinear. -/
+The third condition keeps $`h` an immersion on stars: near a point of a face of {lean}`N` not coming
+from {lean}`A`, all the simplices of $`K` are rectilinear. -/
 theorem exists_isStarImmersion_injective_range_eq_union (hG : IsStarImmersion n G)
     (hGi : Injective G)
     (hlin : ∀ x : Realization A, x.val.support.image (G ∘ vertex A) ∈ N.faces →

@@ -14,47 +14,51 @@ import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Chart
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rellich–Kondrachov theorem on a closed Riemannian manifold
 
-Let `M` be a compact manifold without boundary with a continuous Riemannian metric, its Riemannian
-volume `dV`, and the Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`). This file proves that
-the value map `H¹(M) → L²(M)` is a compact operator
-(`TauCeti.Manifold.SobolevH1.isCompactOperator_toLp`): a bounded sequence in `H¹(M)` has a
-subsequence converging in `L²(M)`. In dimension `n > 2`, interpolating with the critical Sobolev
-embedding `H¹(M) → L^{2n/(n-2)}(M)` gives compactness of `H¹(M) → L^q(M)` for every
-`1 ≤ q < 2n/(n-2)` (`TauCeti.Manifold.SobolevH1.isCompactOperator_toLpOfLE`); the critical
-exponent itself is excluded.
+Let $`M` be a compact manifold without boundary with a continuous Riemannian metric, its Riemannian
+volume $`dV`, and the Sobolev space $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). This file proves
+that the value map $`H^1(M) \to L^2(M)` is a compact operator
+({forward}`TauCeti.Manifold.SobolevH1.isCompactOperator_toLp`): a bounded sequence in $`H^1(M)` has
+a subsequence converging in $`L^2(M)`. In dimension $`n > 2`, interpolating with the critical
+Sobolev embedding $`H^1(M) \to L^{2n/(n-2)}(M)` gives compactness of $`H^1(M) \to L^q(M)` for every
+$`1 \le q < 2n/(n-2)` ({forward}`TauCeti.Manifold.SobolevH1.isCompactOperator_toLpOfLE`); the
+critical exponent itself is excluded.
 
 Compactness of these embeddings is the input of the direct method of the calculus of variations
-on `H¹(M)`: it turns minimizing sequences of Rayleigh quotients, such as that of a Schrödinger
-operator `Δ⁺ + V`, or of the subcritical Yamabe quotients, into convergent ones.
+on $`H^1(M)`: it turns minimizing sequences of Rayleigh quotients, such as that of a Schrödinger
+operator $`\Delta^+ + V`, or of the subcritical Yamabe quotients, into convergent ones.
 
 ## The argument
 
-Compactness is local. Around every point `p`, reading in a chart is a continuous linear map
-`T : H¹(M) → W^{1,2}(Ω)` to the Sobolev space of an open set `Ω` of coordinates
-(`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). On a coordinate ball `V`
-whose closure lies in `Ω`, restricting values from `W^{1,2}(Ω)` to `L²(V)` is compact by the
-local Rellich–Kondrachov theorem (`TauCeti.W1p.isCompactOperator_value_restrictL`). Since the chart
-density of the Riemannian volume is bounded on the compact closure of `V`, the `L²` norm of an
-element of `H¹(M)` on the corresponding open set `U ∋ p` of `M` is bounded by a multiple of the
-`L²(V)` norm of its chart reading. Finitely many such sets `U` cover `M`, so the `L²(M)` norm is
-dominated by the sum of the norms of finitely many compact operators, and an operator so dominated
-is compact (`IsCompactOperator.of_enorm_le_mul_sum`).
+Compactness is local. Around every point $`p`, reading in a chart is a continuous linear map
+$`T : H^1(M) \to W^{1,2}(\Omega)` to the Sobolev space of an open set $`\Omega` of coordinates
+({name}`TauCeti.Manifold.SobolevH1.exists_continuousLinearMap_w1p_extChartAt`). On a coordinate ball
+$`V` whose closure lies in $`\Omega`, restricting values from $`W^{1,2}(\Omega)` to $`L^2(V)` is
+compact by the local Rellich–Kondrachov theorem
+({name}`TauCeti.W1p.isCompactOperator_value_restrictL`). Since the chart density of the Riemannian
+volume is bounded on the compact closure of $`V`, the $`L^2` norm of an element of $`H^1(M)` on the
+corresponding open set $`U \ni p` of $`M` is bounded by a multiple of the $`L^2(V)` norm of its
+chart reading. Finitely many such sets $`U` cover $`M`, so the $`L^2(M)` norm is dominated by the
+sum of the norms of finitely many compact operators, and an operator so dominated is compact
+({name}`IsCompactOperator.of_enorm_le_mul_sum`).
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1.isCompactOperator_toLp`: **Rellich–Kondrachov**, the value map
-  `H¹(M) → L²(M)` is compact.
-* `TauCeti.Manifold.SobolevH1.isCompactOperator_toLpOfLE`: the Sobolev embedding
-  `H¹(M) → L^q(M)` is compact for `1 ≤ q < 2n/(n-2)`.
+* {forward}`TauCeti.Manifold.SobolevH1.isCompactOperator_toLp`: *Rellich–Kondrachov*, the value map
+  $`H^1(M) \to L^2(M)` is compact.
+* {forward}`TauCeti.Manifold.SobolevH1.isCompactOperator_toLpOfLE`: the Sobolev embedding
+  $`H^1(M) \to L^q(M)` is compact for $`1 \le q < 2n/(n-2)`.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Theorem 2.34.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987),
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Theorem 2.34.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987),
   Theorem 2.2.
 -/
 
@@ -78,9 +82,9 @@ section Local
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasureSpace F] [BorelSpace F] [(volume : Measure F).IsAddHaarMeasure]
 
-/-- **Rellich compactness near a point.** Around every point `p` of `M` there are an open set
-`U ∋ p` and a compact operator `R` from `H¹(M)` into an `L²` space of coordinates whose norm
-controls the `L²` norm on `U` of elements of `H¹(M)`. -/
+/-- *Rellich compactness near a point.* Around every point {lean}`p` of {lean}`M` there are an open
+set $`U \ni p` and a compact operator $`R` from $`H^1(M)` into an $`L^2` space of coordinates whose
+norm controls the $`L^2` norm on $`U` of elements of $`H^1(M)`. -/
 private theorem exists_isCompactOperator_setLIntegral_le (L : E ≃L[ℝ] F) (p : M) :
     ∃ U : Set M, IsOpen U ∧ p ∈ U ∧ ∃ (V : Set F)
       (R : SobolevH1 I M →L[ℝ] Lp ℝ 2 (volume.restrict V)) (C : ℝ≥0∞), C ≠ ⊤ ∧
@@ -120,9 +124,9 @@ private theorem exists_isCompactOperator_setLIntegral_le (L : E ≃L[ℝ] F) (p 
 
 end Local
 
-/-- **The Rellich–Kondrachov theorem on a closed manifold.** On a compact manifold without
-boundary with a continuous Riemannian metric, the value map `H¹(M) → L²(M)` is a compact operator:
-every bounded sequence in `H¹(M)` has a subsequence converging in `L²(M)`. -/
+/-- *The Rellich–Kondrachov theorem on a closed manifold.* On a compact manifold without boundary
+with a continuous Riemannian metric, the value map $`H^1(M) \to L^2(M)` is a compact operator: every
+bounded sequence in $`H^1(M)` has a subsequence converging in $`L^2(M)`. -/
 theorem isCompactOperator_toLp :
     IsCompactOperator (toLp : SobolevH1 I M →L[ℝ] Lp ℝ 2 (riemannianVolume I M)) := by
   choose U hUo hpU V R C hC hR hRle using
@@ -155,9 +159,9 @@ theorem isCompactOperator_toLp :
     ENNReal.mul_rpow_of_nonneg _ _ zero_le_two, ENNReal.rpow_inv_rpow two_ne_zero]
   exact hle w
 
-/-- **Compact Sobolev embeddings on a closed manifold.** On a compact manifold without boundary of
-dimension `n > 2` with a continuous Riemannian metric, the Sobolev embedding `H¹(M) → L^q(M)` is a
-compact operator for every `1 ≤ q < 2n/(n-2)`. -/
+/-- *Compact Sobolev embeddings on a closed manifold.* On a compact manifold without boundary of
+dimension $`n > 2` with a continuous Riemannian metric, the Sobolev embedding $`H^1(M) \to L^q(M)`
+is a compact operator for every $`1 \le q < 2n/(n-2)`. -/
 theorem isCompactOperator_toLpOfLE {q : ℝ≥0∞} [Fact (1 ≤ q)] (hn : 2 < finrank ℝ E)
     (hq : q < ENNReal.ofReal (2 * finrank ℝ E / (finrank ℝ E - 2))) :
     IsCompactOperator (toLpOfLE (I := I) (M := M) hn hq.le) := by

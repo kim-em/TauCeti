@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Euclidean
 public import Mathlib.Geometry.Manifold.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # Smooth identification of intrinsic and orthogonal normal bundles
 
@@ -20,10 +22,13 @@ The comparison is smooth at every order because the intrinsic atlas is transport
 the orthogonal atlas. The regularity of either bundle as a manifold is separately supplied
 by the regularity of the embedding and its normal vector-bundle atlas.
 
-The construction upgrades `normalBundleHomeomorphOrthogonal`, using
-`orthogonalNormalSpaceTrivialization_apply` and Mathlib's bundle-valued smoothness criterion.
+The construction upgrades
+{name (full := TauCeti.SmoothEmbedding.normalBundleHomeomorphOrthogonal)}`normalBundleHomeomorphOrthogonal`,
+using
+{name (full := TauCeti.SmoothEmbedding.orthogonalNormalSpaceTrivialization_apply)}`orthogonalNormalSpaceTrivialization_apply`
+and Mathlib's bundle-valued smoothness criterion.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, the normal-bundle
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, the normal-bundle
 construction preceding Theorem 6.24.
 -/
 
@@ -44,7 +49,7 @@ variable {E V F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ∞ω}
 
 /-- Orthogonal representatives identify intrinsic and orthogonal normal bundles smoothly.
-Both charted structures use the same fixed model fibre `F`. -/
+Both charted structures use the same fixed model fibre {lean}`F`. -/
 def normalBundleDiffeomorphOrthogonal (f : SmoothEmbedding I 𝓘(ℝ, V) n M V)
     (hn : n ≠ 0)
     (hdim : Module.finrank ℝ F = Module.finrank ℝ V - Module.finrank ℝ E) (m : ℕ∞ω) :

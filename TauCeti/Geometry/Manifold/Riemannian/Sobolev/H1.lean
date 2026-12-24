@@ -17,68 +17,80 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev space `H¹` of a closed Riemannian manifold
+# The Sobolev space $`H^1` of a closed Riemannian manifold
 
-Let `M` be a compact manifold with a continuous Riemannian metric and its Riemannian volume `dV`.
-The Sobolev space `H¹(M)` (`TauCeti.Manifold.SobolevH1`) is the completion of the smooth functions
-on `M` for the inner product
+Let $`M` be a compact manifold with a continuous Riemannian metric and its Riemannian volume $`dV`.
+The Sobolev space $`H^1(M)` ({forward}`TauCeti.Manifold.SobolevH1`) is the completion of the smooth
+functions on $`M` for the inner product
 
-`⟪u, v⟫_{H¹} = ∫ u v dV + ∫ ⟪∇u, ∇v⟫ dV`.
+$`\langle u, v\rangle_{H^1} = \int u v \, dV + \int \langle \nabla u, \nabla v\rangle \, dV`.
 
 It is a real Hilbert space in which the smooth functions are dense
-(`TauCeti.Manifold.SobolevH1.denseRange_ofSmooth`), and it is the natural domain of the weak
-formulation of second order elliptic equations on `M` such as the Poisson equation.
+({forward}`TauCeti.Manifold.SobolevH1.denseRange_ofSmooth`), and it is the natural domain of the
+weak formulation of second order elliptic equations on $`M` such as the Poisson equation.
 
-The inclusion of the smooth functions into `L²(M)` does not increase norms, so it extends to a
-continuous linear map `TauCeti.Manifold.SobolevH1.toLp : H¹(M) →L[ℝ] L²(M)`, the value of an
-element of `H¹(M)`. When `M` has no boundary and the metric is `C¹`, Green's identity for smooth
-functions extends by continuity to all of `H¹(M)`: for `w ∈ H¹(M)` and a smooth function `φ`,
+The inclusion of the smooth functions into $`L^2(M)` does not increase norms, so it extends to a
+continuous real-linear map {forward}`TauCeti.Manifold.SobolevH1.toLp` from $`H^1(M)` to
+$`L^2(M)`, the value of an element of $`H^1(M)`. When $`M` has no boundary and the metric is
+$`C^1`, Green's identity for smooth functions extends by continuity to all of $`H^1(M)`: for
+$`w \in H^1(M)` and a smooth function $`\varphi`,
 
-`⟪w, φ⟫_{H¹} = ∫ w (φ - Δφ) dV`
+$`\langle w, \varphi\rangle_{H^1} = \int w (\varphi - \Delta\varphi) \, dV`
 
-(`TauCeti.Manifold.SobolevH1.inner_ofSmooth_right`), where `Δ = div grad` is the
-Laplace–Beltrami operator. Consequently an element of `H¹(M)` with value zero is orthogonal to
-the dense set of smooth functions, so `toLp` is injective
-(`TauCeti.Manifold.SobolevH1.toLp_injective`), and `H¹(M)` is a subspace of `L²(M)`. Its
-values are dense in `L²(M)` (`TauCeti.Manifold.SobolevH1.denseRange_toLp`).
+({forward}`TauCeti.Manifold.SobolevH1.inner_ofSmooth_right`), where
+$`\Delta = \operatorname{div} \operatorname{grad}` is the Laplace–Beltrami operator. Consequently an
+element of $`H^1(M)` with value zero is orthogonal to the dense set of smooth functions, so
+{forward (full := TauCeti.Manifold.SobolevH1.toLp)}`toLp` is injective
+({forward}`TauCeti.Manifold.SobolevH1.toLp_injective`), and $`H^1(M)` is a subspace of $`L^2(M)`.
+Its values are dense in $`L^2(M)` ({forward}`TauCeti.Manifold.SobolevH1.denseRange_toLp`).
 
-The **Dirichlet form** `TauCeti.Manifold.SobolevH1.dirichletForm` is the continuous bilinear form
-`⟪w, v⟫_{H¹} - ⟪w, v⟫_{L²}` on `H¹(M)`. It extends `∫ ⟪∇u, ∇v⟫ dV` from smooth functions, and
-against a smooth function `φ` it is `∫ w Δ⁺φ dV`, where `Δ⁺ = -Δ` is the nonnegative Laplacian.
+The *Dirichlet form* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm` is the continuous bilinear
+form $`\langle w, v\rangle_{H^1} - \langle w, v\rangle_{L^2}` on $`H^1(M)`. It extends
+$`\int \langle \nabla u, \nabla v\rangle \, dV` from smooth functions, and against a smooth function
+$`\varphi` it is $`\int w \Delta^+\varphi \, dV`, where $`\Delta^+ = -\Delta` is the nonnegative
+Laplacian.
 
 ## Main results
 
-* `TauCeti.Manifold.SobolevH1`: the Sobolev space `H¹(M)`, with
-  `TauCeti.Manifold.SobolevH1.ofSmooth` the inclusion of the smooth functions (injective by
-  `TauCeti.Manifold.SobolevH1.ofSmooth_injective`, so a smooth function vanishes in `H¹(M)` only
-  if it is zero by `TauCeti.Manifold.SobolevH1.ofSmooth_eq_zero_iff`),
-  `TauCeti.Manifold.SobolevH1.inner_ofSmooth` the inner product of two smooth functions, and
-  `TauCeti.Manifold.SobolevH1.subsingleton_of_isEmpty` showing `H¹(M)` is a subsingleton on an empty
-  manifold, and `TauCeti.Manifold.SobolevH1.nontrivial_of_nonempty` showing it is nontrivial on a
+* {forward}`TauCeti.Manifold.SobolevH1`: the Sobolev space $`H^1(M)`, with
+  {forward}`TauCeti.Manifold.SobolevH1.ofSmooth` the inclusion of the smooth functions (injective by
+  {forward}`TauCeti.Manifold.SobolevH1.ofSmooth_injective`, so a smooth function vanishes in
+  $`H^1(M)` only if it is zero by {forward}`TauCeti.Manifold.SobolevH1.ofSmooth_eq_zero_iff`),
+  {forward}`TauCeti.Manifold.SobolevH1.inner_ofSmooth` the inner product of two smooth functions,
+  and {forward}`TauCeti.Manifold.SobolevH1.subsingleton_of_isEmpty` showing $`H^1(M)` is a
+  subsingleton on an empty manifold, and
+  {forward}`TauCeti.Manifold.SobolevH1.nontrivial_of_nonempty` showing it is nontrivial on a
   nonempty one.
-* `TauCeti.Manifold.SobolevH1.liftSmooth`: continuous linear extension of a bounded `ℝ`-linear map
-  from smooth functions to `H¹(M)`, characterized by `liftSmooth_ofSmooth` and `liftSmooth_unique`.
-* `TauCeti.Manifold.SobolevH1.toLp`: the value map `H¹(M) → L²(M)`, injective by
-  `TauCeti.Manifold.SobolevH1.toLp_injective`, with dense range by
-  `TauCeti.Manifold.SobolevH1.denseRange_toLp`.
-* `TauCeti.Manifold.SobolevH1.norm_toLp_ofSmooth_sq`: the squared `L²` norm of a smooth
-  function `u` is `∫ u² dV`.
-* `TauCeti.Manifold.SobolevH1.inner_ofSmooth_right`: Green's identity on `H¹(M)`.
-* `TauCeti.Manifold.SobolevH1.dirichletForm`: the Dirichlet form.
+* {forward}`TauCeti.Manifold.SobolevH1.liftSmooth`: continuous linear extension of a bounded
+  $`\mathbb{R}`-linear map from smooth functions to $`H^1(M)`, characterized by
+  {forward (full := TauCeti.Manifold.SobolevH1.liftSmooth_ofSmooth)}`liftSmooth_ofSmooth` and
+  {forward (full := TauCeti.Manifold.SobolevH1.liftSmooth_unique)}`liftSmooth_unique`.
+* {forward}`TauCeti.Manifold.SobolevH1.toLp`: the value map $`H^1(M) \to L^2(M)`, injective by
+  {forward}`TauCeti.Manifold.SobolevH1.toLp_injective`, with dense range by
+  {forward}`TauCeti.Manifold.SobolevH1.denseRange_toLp`.
+* {forward}`TauCeti.Manifold.SobolevH1.norm_toLp_ofSmooth_sq`: the squared $`L^2` norm of a smooth
+  function $`u` is $`\int u^2 \, dV`.
+* {forward}`TauCeti.Manifold.SobolevH1.inner_ofSmooth_right`: Green's identity on $`H^1(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.dirichletForm`: the Dirichlet form.
 
 ## Implementation notes
 
-The pre-completion inner product space `TauCeti.Manifold.PreSobolevH1`, a type synonym of the
-smooth functions carrying the `H¹` inner product before taking the completion, follows the
-pattern of Mathlib's `PositiveLinearMap.PreGNS` and `PositiveLinearMap.GNS` in
-`Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.lean`.
+The pre-completion inner product space {forward}`TauCeti.Manifold.PreSobolevH1`, a type synonym of
+the smooth functions carrying the $`H^1` inner product before taking the completion, follows the
+pattern of Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.PreGNS` and
+{name (scope := "Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal")}`PositiveLinearMap.GNS` in
+{module -checked}`Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal`.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §2.2.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §2.2.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), §2.1.
 -/
 
@@ -96,8 +108,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (I M) in
-/-- The smooth functions on `M`, as the space on which the `H¹` inner product is defined before
-completion. -/
+/-- The smooth functions on {lean}`M`, as the space on which the $`H^1` inner product is defined
+before completion. -/
 def PreSobolevH1 : Type _ := C^∞⟮I, M; ℝ⟯
 
 instance : AddCommGroup (PreSobolevH1 I M) := inferInstanceAs (AddCommGroup C^∞⟮I, M; ℝ⟯)
@@ -106,10 +118,10 @@ instance : Module ℝ (PreSobolevH1 I M) := inferInstanceAs (Module ℝ C^∞⟮
 
 namespace PreSobolevH1
 
-/-- A smooth function, as an element of `PreSobolevH1`. -/
+/-- A smooth function, as an element of {name}`PreSobolevH1`. -/
 def toPreSobolevH1 : C^∞⟮I, M; ℝ⟯ ≃ₗ[ℝ] PreSobolevH1 I M := LinearEquiv.refl ℝ _
 
-/-- An element of `PreSobolevH1`, as a smooth function. -/
+/-- An element of {name}`PreSobolevH1`, as a smooth function. -/
 def ofPreSobolevH1 : PreSobolevH1 I M ≃ₗ[ℝ] C^∞⟮I, M; ℝ⟯ := toPreSobolevH1.symm
 
 @[simp]
@@ -126,7 +138,8 @@ variable [FiniteDimensional ℝ E] [CompactSpace M] [IsManifold I 1 M] [Measurab
   [BorelSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- The integral `∫ u v dV` of the product of two smooth functions is additive in `u`. -/
+/-- The integral $`\int u v \, dV` of the product of two smooth functions is additive in {lean}`u`.
+-/
 private theorem integral_mul_add_left (u v w : C^∞⟮I, M; ℝ⟯) :
     ∫ x, (u + v) x * w x ∂riemannianVolume I M =
       ∫ x, u x * w x ∂riemannianVolume I M + ∫ x, v x * w x ∂riemannianVolume I M := by
@@ -134,7 +147,8 @@ private theorem integral_mul_add_left (u v w : C^∞⟮I, M; ℝ⟯) :
   exact integral_add (((map_continuous u).mul (map_continuous w)).integrable_of_compactSpace)
     (((map_continuous v).mul (map_continuous w)).integrable_of_compactSpace)
 
-/-- The integral `∫ ⟪∇u, ∇v⟫ dV` of two smooth functions is additive in `u`. -/
+/-- The integral $`\int \langle \nabla u, \nabla v\rangle \, dV` of two smooth functions is additive
+in {lean}`u`. -/
 private theorem integral_inner_mgradient_add_left (u v w : C^∞⟮I, M; ℝ⟯) :
     ∫ x, ⟪mgradient I (u + v) x, mgradient I w x⟫_ℝ ∂riemannianVolume I M =
       ∫ x, ⟪mgradient I u x, mgradient I w x⟫_ℝ ∂riemannianVolume I M +
@@ -148,7 +162,8 @@ private theorem integral_inner_mgradient_add_left (u v w : C^∞⟮I, M; ℝ⟯)
   exact integral_add (continuous_inner_mgradient hu hw).integrable_of_compactSpace
     (continuous_inner_mgradient hv hw).integrable_of_compactSpace
 
-/-- The `H¹` pre-inner product `∫ u v dV + ∫ ⟪∇u, ∇v⟫ dV` on smooth functions. -/
+/-- The $`H^1` pre-inner product $`\int u v \, dV + \int \langle \nabla u, \nabla v\rangle \, dV` on
+smooth functions. -/
 abbrev preInner : PreInnerProductSpace.Core ℝ (PreSobolevH1 I M) where
   inner u v := ∫ x, ofPreSobolevH1 u x * ofPreSobolevH1 v x ∂riemannianVolume I M +
     ∫ x, ⟪mgradient I (ofPreSobolevH1 u) x, mgradient I (ofPreSobolevH1 v) x⟫_ℝ
@@ -173,7 +188,7 @@ instance : SeminormedAddCommGroup (PreSobolevH1 I M) :=
 instance : InnerProductSpace ℝ (PreSobolevH1 I M) :=
   InnerProductSpace.ofCore preInner
 
-/-- The `H¹` inner product of two smooth functions. -/
+/-- The $`H^1` inner product of two smooth functions. -/
 theorem inner_toPreSobolevH1 (u v : C^∞⟮I, M; ℝ⟯) :
     ⟪toPreSobolevH1 u, toPreSobolevH1 v⟫_ℝ =
       ∫ x, u x * v x ∂riemannianVolume I M +
@@ -189,22 +204,23 @@ variable [FiniteDimensional ℝ E] [CompactSpace M] [IsManifold I 1 M] [Measurab
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
 variable (I M) in
-/-- The **Sobolev space** `H¹(M)` of a compact Riemannian manifold: the completion of the smooth
-functions on `M` for the inner product `⟪u, v⟫_{H¹} = ∫ u v dV + ∫ ⟪∇u, ∇v⟫ dV`. -/
+/-- The *Sobolev space* $`H^1(M)` of a compact Riemannian manifold: the completion of the smooth
+functions on {lean}`M` for the inner product
+$`\langle u, v\rangle_{H^1} = \int u v \, dV + \int \langle \nabla u, \nabla v\rangle \, dV`. -/
 abbrev SobolevH1 := UniformSpace.Completion (PreSobolevH1 I M)
 
 namespace SobolevH1
 
-/-- The inclusion of the smooth functions into `H¹(M)`. -/
+/-- The inclusion of the smooth functions into $`H^1(M)`. -/
 def ofSmooth : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] SobolevH1 I M :=
   UniformSpace.Completion.toComplL.toLinearMap ∘ₗ toPreSobolevH1.toLinearMap
 
-/-- A smooth function in `H¹(M)` is the image of its copy in the pre-completion space. -/
+/-- A smooth function in $`H^1(M)` is the image of its copy in the pre-completion space. -/
 theorem ofSmooth_apply (u : C^∞⟮I, M; ℝ⟯) :
     ofSmooth u = ((toPreSobolevH1 u : PreSobolevH1 I M) : SobolevH1 I M) :=
   (rfl)
 
-/-- **The `H¹` inner product of smooth functions.** -/
+/-- *The $`H^1` inner product of smooth functions.* -/
 @[simp]
 theorem inner_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
     ⟪ofSmooth u, ofSmooth v⟫_ℝ =
@@ -212,26 +228,27 @@ theorem inner_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
         ∫ x, ⟪mgradient I u x, mgradient I v x⟫_ℝ ∂riemannianVolume I M := by
   rw [ofSmooth_apply, ofSmooth_apply, UniformSpace.Completion.inner_coe, inner_toPreSobolevH1]
 
-/-- The squared `H¹` norm of a smooth function is `∫ u² dV + ∫ ‖∇u‖² dV`. -/
+/-- The squared $`H^1` norm of a smooth function is $`\int u^2 \, dV + \int \|\nabla u\|^2 \, dV`.
+-/
 theorem norm_ofSmooth_sq (u : C^∞⟮I, M; ℝ⟯) :
     ‖ofSmooth u‖ ^ 2 =
       ∫ x, u x ^ 2 ∂riemannianVolume I M + ∫ x, ‖mgradient I u x‖ ^ 2 ∂riemannianVolume I M := by
   rw [← real_inner_self_eq_norm_sq, inner_ofSmooth]
   simp only [real_inner_self_eq_norm_sq, sq]
 
-/-- The smooth functions are dense in `H¹(M)`. -/
+/-- The smooth functions are dense in $`H^1(M)`. -/
 theorem denseRange_ofSmooth : DenseRange (ofSmooth (I := I) (M := M)) :=
   UniformSpace.Completion.denseRange_coe.comp toPreSobolevH1.surjective.denseRange
     (UniformSpace.Completion.continuous_coe _)
 
-/-- **Induction principle for `H¹(M)`.** A closed property of elements of `H¹(M)` that holds for
+/-- *Induction principle for $`H^1(M)`.* A closed property of elements of $`H^1(M)` that holds for
 all smooth functions holds everywhere. -/
 @[elab_as_elim]
 theorem induction_on {p : SobolevH1 I M → Prop} (w : SobolevH1 I M) (hp : IsClosed {w | p w})
     (h : ∀ u : C^∞⟮I, M; ℝ⟯, p (ofSmooth u)) : p w :=
   denseRange_ofSmooth.induction_on w hp h
 
-/-- On an empty manifold, `H¹(M)` is a subsingleton. -/
+/-- On an empty manifold, $`H^1(M)` is a subsingleton. -/
 instance subsingleton_of_isEmpty [IsEmpty M] : Subsingleton (SobolevH1 I M) :=
   ⟨fun w₁ w₂ ↦ by
     have hz (w : SobolevH1 I M) : w = 0 :=
@@ -247,11 +264,11 @@ section LiftSmooth
 variable {F : Type*} [SeminormedAddCommGroup F] [Module ℝ F] [UniformContinuousConstSMul ℝ F]
   [T0Space F] [CompleteSpace F]
 
-/-- **Extension of a bounded linear map from smooth functions to `H¹(M)`.** Any `ℝ`-linear map
-`L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F` into a complete separated seminormed space that is bounded in the `H¹`
-norm extends uniquely (`TauCeti.Manifold.SobolevH1.liftSmooth_unique`) to a continuous linear map
-`H¹(M) →L[ℝ] F` agreeing with `L` on smooth functions
-(`TauCeti.Manifold.SobolevH1.liftSmooth_ofSmooth`). -/
+/-- *Extension of a bounded linear map from smooth functions to $`H^1(M)`.* Any $`\mathbb{R}`-linear
+map {lean}`L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F` into a complete separated seminormed space that is bounded in
+the $`H^1` norm extends uniquely ({forward}`TauCeti.Manifold.SobolevH1.liftSmooth_unique`) to a
+continuous linear map over $`\mathbb{R}` from $`H^1(M)` to {lean}`F` agreeing with {lean}`L` on
+smooth functions ({forward}`TauCeti.Manifold.SobolevH1.liftSmooth_ofSmooth`). -/
 def liftSmooth (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
     (hL : ∃ C : ℝ, ∀ u : C^∞⟮I, M; ℝ⟯, ‖L u‖ ≤ C * ‖ofSmooth u‖) :
     SobolevH1 I M →L[ℝ] F :=
@@ -263,7 +280,7 @@ def liftSmooth (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
       simpa only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         ofPreSobolevH1_toPreSobolevH1] using h).fromCompletion
 
-/-- On a smooth function `u`, `liftSmooth L hL` agrees with `L u`. -/
+/-- On a smooth function {lean}`u`, {lean}`liftSmooth L hL` agrees with {lean}`L u`. -/
 @[simp]
 theorem liftSmooth_ofSmooth (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
     (hL : ∃ C : ℝ, ∀ u : C^∞⟮I, M; ℝ⟯, ‖L u‖ ≤ C * ‖ofSmooth u‖) (u : C^∞⟮I, M; ℝ⟯) :
@@ -272,8 +289,8 @@ theorem liftSmooth_ofSmooth (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
     LinearMap.mkContinuousOfExistsBound_apply]
   simp
 
-/-- Uniqueness of `liftSmooth`: any continuous linear map `H¹(M) →L[ℝ] F` agreeing with `L` on
-smooth functions equals `liftSmooth L hL`. -/
+/-- Uniqueness of {name}`liftSmooth`: any continuous linear map over $`\mathbb{R}` from $`H^1(M)` to
+{lean}`F` agreeing with {lean}`L` on smooth functions equals {lean}`liftSmooth L hL`. -/
 theorem liftSmooth_unique (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
     (hL : ∃ C : ℝ, ∀ u : C^∞⟮I, M; ℝ⟯, ‖L u‖ ≤ C * ‖ofSmooth u‖)
     {T : SobolevH1 I M →L[ℝ] F} (hT : ∀ u : C^∞⟮I, M; ℝ⟯, T (ofSmooth u) = L u) :
@@ -282,7 +299,7 @@ theorem liftSmooth_unique (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
   refine induction_on w (isClosed_eq T.continuous (liftSmooth L hL).continuous) fun u ↦ ?_
   rw [hT u, liftSmooth_ofSmooth]
 
-/-- A norm bound on smooth functions extends to all of `H¹(M)` for `liftSmooth`. -/
+/-- A norm bound on smooth functions extends to all of $`H^1(M)` for {name}`liftSmooth`. -/
 theorem norm_liftSmooth_apply_le (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
     (hL : ∃ C : ℝ, ∀ u : C^∞⟮I, M; ℝ⟯, ‖L u‖ ≤ C * ‖ofSmooth u‖)
     {C : ℝ} (hC : ∀ u : C^∞⟮I, M; ℝ⟯, ‖L u‖ ≤ C * ‖ofSmooth u‖) (w : SobolevH1 I M) :
@@ -293,7 +310,7 @@ theorem norm_liftSmooth_apply_le (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
 
 end LiftSmooth
 
-/-- Operator-norm bound for `liftSmooth`. -/
+/-- Operator-norm bound for {name}`liftSmooth`. -/
 theorem norm_liftSmooth_le {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℝ F] [T0Space F]
     [CompleteSpace F] (L : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] F)
     (hL : ∃ C : ℝ, ∀ u : C^∞⟮I, M; ℝ⟯, ‖L u‖ ≤ C * ‖ofSmooth u‖)
@@ -301,9 +318,9 @@ theorem norm_liftSmooth_le {F : Type*} [SeminormedAddCommGroup F] [NormedSpace �
     ‖liftSmooth L hL‖ ≤ C :=
   ContinuousLinearMap.opNorm_le_bound _ hC0 (norm_liftSmooth_apply_le L hL hC)
 
-/-! ### The value in `L²` -/
+/-! ### The value in $`L^2` -/
 
-/-- The inclusion of the smooth functions into `L²(M)`, on the pre-completion space. -/
+/-- The inclusion of the smooth functions into $`L^2(M)`, on the pre-completion space. -/
 private def preToLp : PreSobolevH1 I M →L[ℝ] Lp ℝ 2 (riemannianVolume I M) :=
   LinearMap.mkContinuous
     ((ContinuousMap.toLp 2 (riemannianVolume I M) ℝ).toLinearMap ∘ₗ
@@ -323,12 +340,12 @@ private theorem preToLp_toPreSobolevH1 (u : C^∞⟮I, M; ℝ⟯) :
         (ContinuousMap.ofClass u) :=
   (rfl)
 
-/-- The **value** of an element of `H¹(M)` in `L²(M)`: the continuous extension of the inclusion
-of the smooth functions into `L²(M)`. -/
+/-- The *value* of an element of $`H^1(M)` in $`L^2(M)`: the continuous extension of the inclusion
+of the smooth functions into $`L^2(M)`. -/
 def toLp : SobolevH1 I M →L[ℝ] Lp ℝ 2 (riemannianVolume I M) :=
   preToLp.fromCompletion
 
-/-- The value of a smooth function in `L²(M)` is its class. -/
+/-- The value of a smooth function in $`L^2(M)` is its class. -/
 @[simp]
 theorem toLp_ofSmooth (u : C^∞⟮I, M; ℝ⟯) :
     toLp (ofSmooth u) = ContinuousMap.toLp 2 (riemannianVolume I M) ℝ (ContinuousMap.ofClass u) :=
@@ -336,41 +353,41 @@ theorem toLp_ofSmooth (u : C^∞⟮I, M; ℝ⟯) :
   rw [toLp, ofSmooth_apply, ContinuousLinearMap.fromCompletion_apply_coe,
     preToLp_toPreSobolevH1]
 
-/-- The value of a smooth function in `L²(M)` is almost everywhere equal to the function. -/
+/-- The value of a smooth function in $`L^2(M)` is almost everywhere equal to the function. -/
 theorem toLp_ofSmooth_ae_eq (u : C^∞⟮I, M; ℝ⟯) :
     toLp (ofSmooth u) =ᵐ[riemannianVolume I M] u := by
   rw [toLp_ofSmooth]
   exact ContinuousMap.coeFn_toLp (p := 2) (𝕜 := ℝ) _ _
 
-/-- **Smooth functions embed into `H¹(M)`.** Two smooth functions with the same image in `H¹(M)`
-have the same class in `L²(M)`, hence agree, since the Riemannian volume charges every nonempty open
-set. -/
+/-- *Smooth functions embed into $`H^1(M)`.* Two smooth functions with the same image in $`H^1(M)`
+have the same class in $`L^2(M)`, hence agree, since the Riemannian volume charges every nonempty
+open set. -/
 theorem ofSmooth_injective : Function.Injective (ofSmooth (I := I) (M := M)) := fun u v huv ↦ by
   have h : ContinuousMap.ofClass u = ContinuousMap.ofClass v := ContinuousMap.toLp_injective (p :=
       2) (𝕜 := ℝ)
     (riemannianVolume I M) (by simpa only [toLp_ofSmooth] using congrArg toLp huv)
   exact ContMDiffMap.ext fun x ↦ DFunLike.congr_fun h x
 
-/-- A smooth function is zero in `H¹(M)` if and only if it is zero. -/
+/-- A smooth function is zero in $`H^1(M)` if and only if it is zero. -/
 @[simp]
 theorem ofSmooth_eq_zero_iff {u : C^∞⟮I, M; ℝ⟯} : ofSmooth u = 0 ↔ u = 0 :=
   map_eq_zero_iff _ ofSmooth_injective
 
-/-- On a nonempty manifold, the constant function `1` is nonzero in `H¹(M)`. -/
+/-- On a nonempty manifold, the constant function $`1` is nonzero in $`H^1(M)`. -/
 theorem ofSmooth_one_ne_zero [Nonempty M] : ofSmooth (1 : C^∞⟮I, M; ℝ⟯) ≠ 0 :=
   ofSmooth_eq_zero_iff.not.2 fun h ↦ one_ne_zero (congrArg (· (Classical.arbitrary M)) h)
 
-/-- On a nonempty manifold, `H¹(M)` is nontrivial: the constant function `1` is nonzero. -/
+/-- On a nonempty manifold, $`H^1(M)` is nontrivial: the constant function $`1` is nonzero. -/
 instance nontrivial_of_nonempty [Nonempty M] : Nontrivial (SobolevH1 I M) :=
   nontrivial_of_ne _ _ ofSmooth_one_ne_zero
 
-/-- The `L²` inner product of the values of two smooth functions is `∫ u v dV`. -/
+/-- The $`L^2` inner product of the values of two smooth functions is $`\int u v \, dV`. -/
 theorem inner_toLp_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
     ⟪toLp (ofSmooth u), toLp (ofSmooth v)⟫_ℝ = ∫ x, u x * v x ∂riemannianVolume I M := by
   rw [toLp_ofSmooth, toLp_ofSmooth, ContinuousMap.inner_toLp]
   simp only [conj_trivial, ContinuousMap.coe_ofClass, mul_comm (v _)]
 
-/-- The value map does not increase norms: `‖w‖_{L²} ≤ ‖w‖_{H¹}`. -/
+/-- The value map does not increase norms: $`\|w\|_{L^2} \le \|w\|_{H^1}`. -/
 theorem norm_toLp_le (w : SobolevH1 I M) : ‖toLp w‖ ≤ ‖w‖ := by
   induction w using induction_on with
   | hp => exact isClosed_le (toLp (I := I) (M := M)).continuous.norm continuous_norm
@@ -380,7 +397,8 @@ theorem norm_toLp_le (w : SobolevH1 I M) : ‖toLp w‖ ≤ ‖w‖ := by
     simp only [← sq]
     exact le_add_of_nonneg_right (integral_nonneg fun x ↦ by positivity)
 
-/-- The `L²` norm of the length of the gradient of a smooth function is at most its `H¹` norm. -/
+/-- The $`L^2` norm of the length of the gradient of a smooth function is at most its $`H^1` norm.
+-/
 theorem norm_toLp_norm_mgradient_le (u : C^∞⟮I, M; ℝ⟯) :
     ‖ContinuousMap.toLp 2 (riemannianVolume I M) ℝ
         ⟨fun x ↦ ‖mgradient I u x‖,
@@ -390,32 +408,32 @@ theorem norm_toLp_norm_mgradient_le (u : C^∞⟮I, M; ℝ⟯) :
   simp only [ContinuousMap.coe_mk, conj_trivial, ← sq]
   exact le_add_of_nonneg_left (integral_nonneg fun x ↦ sq_nonneg _)
 
-/-- The `L²` inner product of the value of `w ∈ H¹(M)` with a smooth function `φ` is
-`∫ w φ dV`. -/
+/-- The $`L^2` inner product of the value of $`w \in H^1(M)` with a smooth function {lean}`φ` is
+$`\int w \varphi \, dV`. -/
 theorem inner_toLp_ofSmooth_right (w : SobolevH1 I M) (φ : C^∞⟮I, M; ℝ⟯) :
     ⟪toLp w, toLp (ofSmooth φ)⟫_ℝ = ∫ x, toLp w x * φ x ∂riemannianVolume I M := by
   rw [toLp_ofSmooth, L2.inner_toLp_continuousMap]
   simp only [ContinuousMap.coe_ofClass, conj_trivial, mul_comm (φ _)]
 
-/-- The integral of the value of `w ∈ H¹(M)` is its `L²` inner product with the constant
-function `1`. -/
+/-- The integral of the value of $`w \in H^1(M)` is its $`L^2` inner product with the constant
+function $`1`. -/
 theorem integral_toLp_eq_inner_toLp_ofSmooth_one (w : SobolevH1 I M) :
     ∫ x, toLp w x ∂riemannianVolume I M = ⟪toLp w, toLp (ofSmooth (1 : C^∞⟮I, M; ℝ⟯))⟫_ℝ := by
   rw [inner_toLp_ofSmooth_right]
   simp
 
-/-- The integral of the square of the value of `w ∈ H¹(M)` is its squared `L²` norm. -/
+/-- The integral of the square of the value of $`w \in H^1(M)` is its squared $`L^2` norm. -/
 theorem integral_toLp_sq_eq_norm_sq (w : SobolevH1 I M) :
     ∫ x, toLp w x ^ 2 ∂riemannianVolume I M = ‖toLp w‖ ^ 2 := by
   simpa only [Real.norm_eq_abs, sq_abs] using Lp.integral_norm_sq_eq_norm_sq (toLp w)
 
-/-- The squared `L²` norm of the constant function `1` is the total volume. -/
+/-- The squared $`L^2` norm of the constant function $`1` is the total volume. -/
 theorem norm_toLp_ofSmooth_one_sq :
     ‖toLp (ofSmooth (1 : C^∞⟮I, M; ℝ⟯))‖ ^ 2 = riemannianTotalVolume I M := by
   rw [← real_inner_self_eq_norm_sq, inner_toLp_ofSmooth]
   simp [riemannianTotalVolume_def]
 
-/-- The squared `L²` norm of a smooth function `u` is `∫ u² dV`. -/
+/-- The squared $`L^2` norm of a smooth function {lean}`u` is $`\int u^2 \, dV`. -/
 theorem norm_toLp_ofSmooth_sq (u : C^∞⟮I, M; ℝ⟯) :
     ‖toLp (ofSmooth u)‖ ^ 2 = ∫ x, u x ^ 2 ∂riemannianVolume I M := by
   rw [← real_inner_self_eq_norm_sq, inner_toLp_ofSmooth]
@@ -423,18 +441,19 @@ theorem norm_toLp_ofSmooth_sq (u : C^∞⟮I, M; ℝ⟯) :
 
 /-! ### The Dirichlet form -/
 
-/-- The **Dirichlet form** `D(w, v) = ⟪w, v⟫_{H¹} - ⟪w, v⟫_{L²}` on `H¹(M)`, the continuous
-extension of `∫ ⟪∇u, ∇v⟫ dV` from smooth functions
-(`TauCeti.Manifold.SobolevH1.dirichletForm_ofSmooth`). -/
+/-- The *Dirichlet form* $`D(w, v) = \langle w, v\rangle_{H^1} - \langle w, v\rangle_{L^2}` on
+$`H^1(M)`, the continuous extension of $`\int \langle \nabla u, \nabla v\rangle \, dV` from smooth
+functions ({forward}`TauCeti.Manifold.SobolevH1.dirichletForm_ofSmooth`). -/
 def dirichletForm : SobolevH1 I M →L[ℝ] SobolevH1 I M →L[ℝ] ℝ :=
   innerSL ℝ - (innerSL ℝ).bilinearComp toLp toLp
 
-/-- Unfolding lemma for `TauCeti.Manifold.SobolevH1.dirichletForm`. -/
+/-- Unfolding lemma for {name}`TauCeti.Manifold.SobolevH1.dirichletForm`. -/
 theorem dirichletForm_apply (w v : SobolevH1 I M) :
     dirichletForm w v = ⟪w, v⟫_ℝ - ⟪toLp w, toLp v⟫_ℝ :=
   (rfl)
 
-/-- The Dirichlet form of two smooth functions is `∫ ⟪∇u, ∇v⟫ dV`. -/
+/-- The Dirichlet form of two smooth functions is $`\int \langle \nabla u, \nabla v\rangle \, dV`.
+-/
 @[simp]
 theorem dirichletForm_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
     dirichletForm (ofSmooth u) (ofSmooth v) =
@@ -452,13 +471,13 @@ theorem dirichletForm_self_nonneg (w : SobolevH1 I M) : 0 ≤ dirichletForm w w 
   | h u =>
     exact (dirichletForm_ofSmooth u u).ge.trans' (integral_nonneg fun x ↦ real_inner_self_nonneg)
 
-/-- The squared `H¹` norm is the Dirichlet energy plus the squared `L²` norm. -/
+/-- The squared $`H^1` norm is the Dirichlet energy plus the squared $`L^2` norm. -/
 theorem norm_sq_eq_dirichletForm_add (w : SobolevH1 I M) :
     ‖w‖ ^ 2 = dirichletForm w w + ‖toLp w‖ ^ 2 := by
   rw [dirichletForm_apply, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq,
     sub_add_cancel]
 
-/-- The Dirichlet form vanishes against the constant function `1`. -/
+/-- The Dirichlet form vanishes against the constant function $`1`. -/
 @[simp]
 theorem dirichletForm_ofSmooth_one (w : SobolevH1 I M) :
     dirichletForm w (ofSmooth (1 : C^∞⟮I, M; ℝ⟯)) = 0 := by
@@ -473,12 +492,13 @@ section Green
 variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- The function `φ - Δφ` for a smooth function `φ`, as a continuous function. -/
+/-- The function $`\varphi - \Delta\varphi` for a smooth function {lean}`φ`, as a continuous
+function. -/
 private def subLaplaceBeltrami (φ : C^∞⟮I, M; ℝ⟯) : C(M, ℝ) :=
   ⟨fun x ↦ φ x - laplaceBeltrami I φ x,
     (map_continuous φ).sub (continuous_laplaceBeltrami (φ.contMDiff.of_le (by simp)))⟩
 
-/-- Green's identity on `H¹(M)`, with the right-hand side as an `L²` inner product. -/
+/-- Green's identity on $`H^1(M)`, with the right-hand side as an $`L^2` inner product. -/
 private theorem inner_ofSmooth_right_eq_inner (w : SobolevH1 I M) (φ : C^∞⟮I, M; ℝ⟯) :
     ⟪w, ofSmooth φ⟫_ℝ =
       ⟪toLp w, ContinuousMap.toLp 2 (riemannianVolume I M) ℝ (subLaplaceBeltrami φ)⟫_ℝ := by
@@ -495,42 +515,44 @@ private theorem inner_ofSmooth_right_eq_inner (w : SobolevH1 I M) (φ : C^∞⟮
   simp_rw [mul_comm (laplaceBeltrami I φ _) (u _), mul_comm (φ _) (u _)]
   rw [integral_mul_laplaceBeltrami hu (HasCompactSupport.of_compactSpace _) hφ, sub_neg_eq_add]
 
-/-- **Green's identity on `H¹(M)`.** On a closed manifold with a `C¹` metric, for `w ∈ H¹(M)` and a
-smooth function `φ`, `⟪w, φ⟫_{H¹} = ∫ w (φ - Δφ) dV`, where `Δ = div grad`. -/
+/-- *Green's identity on $`H^1(M)`.* On a closed manifold with a $`C^1` metric, for $`w \in H^1(M)`
+and a smooth function {lean}`φ`,
+$`\langle w, \varphi\rangle_{H^1} = \int w (\varphi - \Delta\varphi) \, dV`, where
+$`\Delta = \operatorname{div} \operatorname{grad}`. -/
 theorem inner_ofSmooth_right (w : SobolevH1 I M) (φ : C^∞⟮I, M; ℝ⟯) :
     ⟪w, ofSmooth φ⟫_ℝ =
       ∫ x, toLp w x * (φ x - laplaceBeltrami I φ x) ∂riemannianVolume I M := by
   rw [inner_ofSmooth_right_eq_inner, L2.inner_toLp_continuousMap]
   simp only [subLaplaceBeltrami, ContinuousMap.coe_mk, conj_trivial, mul_comm (_ - _)]
 
-/-- **The value map is injective.** An element of `H¹(M)` whose value in `L²(M)` vanishes is
-zero, so `H¹(M)` is a subspace of `L²(M)`. -/
+/-- *The value map is injective.* An element of $`H^1(M)` whose value in $`L^2(M)` vanishes is
+zero, so $`H^1(M)` is a subspace of $`L^2(M)`. -/
 theorem toLp_injective : Function.Injective (toLp (I := I) (M := M)) := by
   refine (injective_iff_map_eq_zero toLp).2 fun w hw ↦ ?_
   -- By Green's identity `w` is orthogonal to the dense set of smooth functions.
   refine denseRange_ofSmooth.eq_zero_of_inner_left ℝ fun φ ↦ ?_
   rw [inner_ofSmooth_right_eq_inner, hw, inner_zero_left]
 
-/-- The value of `w ∈ H¹(M)` in `L²(M)` vanishes exactly when `w` does. -/
+/-- The value of $`w \in H^1(M)` in $`L^2(M)` vanishes exactly when {lean}`w` does. -/
 @[simp]
 theorem toLp_eq_zero_iff {w : SobolevH1 I M} : toLp w = 0 ↔ w = 0 :=
   toLp_injective.eq_iff' (map_zero _)
 
-/-- The value of `w ∈ H¹(M)` has positive `L²` norm exactly when `w ≠ 0`. -/
+/-- The value of $`w \in H^1(M)` has positive $`L^2` norm exactly when $`w \ne 0`. -/
 theorem norm_toLp_pos_iff {w : SobolevH1 I M} : 0 < ‖toLp w‖ ↔ w ≠ 0 := by
   rw [norm_pos_iff, Ne, toLp_eq_zero_iff]
 
-/-- An element of `H¹(M)` agrees almost everywhere in `L²(M)` with a smooth function `u`
-if and only if it equals `ofSmooth u`. -/
+/-- An element of $`H^1(M)` agrees almost everywhere in $`L^2(M)` with a smooth function {lean}`u`
+if and only if it equals {lean}`ofSmooth u`. -/
 @[simp]
 theorem toLp_ae_eq_iff_eq_ofSmooth {w : SobolevH1 I M} {u : C^∞⟮I, M; ℝ⟯} :
     toLp w =ᵐ[riemannianVolume I M] u ↔ w = ofSmooth u :=
   ⟨fun hwu ↦ toLp_injective (Lp.ext (hwu.trans (toLp_ofSmooth_ae_eq u).symm)),
     fun h ↦ h ▸ toLp_ofSmooth_ae_eq u⟩
 
-/-- **The Dirichlet form against a smooth function.** On a closed manifold with a `C¹` metric,
-`D(w, φ) = ∫ w Δ⁺φ dV` for `w ∈ H¹(M)` and a smooth function `φ`, where `Δ⁺ = -div grad` is the
-nonnegative Laplacian. -/
+/-- *The Dirichlet form against a smooth function.* On a closed manifold with a $`C^1` metric,
+$`D(w, \varphi) = \int w \Delta^+\varphi \, dV` for $`w \in H^1(M)` and a smooth function {lean}`φ`,
+where $`\Delta^+ = -\operatorname{div} \operatorname{grad}` is the nonnegative Laplacian. -/
 theorem dirichletForm_ofSmooth_right (w : SobolevH1 I M) (φ : C^∞⟮I, M; ℝ⟯) :
     dirichletForm w (ofSmooth φ) =
       ∫ x, toLp w x * -laplaceBeltrami I φ x ∂riemannianVolume I M := by
@@ -540,10 +562,10 @@ theorem dirichletForm_ofSmooth_right (w : SobolevH1 I M) (φ : C^∞⟮I, M; ℝ
 
 end Green
 
-/-! ### Density of the values in `L²(M)` -/
+/-! ### Density of the values in $`L^2(M)` -/
 
-/-- **The values of `H¹(M)` are dense in `L²(M)`.** They contain the classes of the smooth
-functions, which are dense (`ContMDiffMap.denseRange_toLp`). -/
+/-- *The values of $`H^1(M)` are dense in $`L^2(M)`.* They contain the classes of the smooth
+functions, which are dense ({name}`ContMDiffMap.denseRange_toLp`). -/
 theorem denseRange_toLp [IsManifold I ∞ M] [T2Space M] :
     DenseRange (toLp (I := I) (M := M)) :=
   (ContMDiffMap.denseRange_toLp (riemannianVolume I M) ℝ).mono <| by

@@ -14,16 +14,18 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Sphere.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Curvature
 
+set_option doc.verso true
+
 /-!
 # The round metric on the antipodal sphere-line quotient
 
 The simultaneous antipodal and reflection action preserves the round cylinder metric with any
 positive constant scale on its sphere factor. The quotient projection is locally isometric.
-Both metrics have scalar curvature `n(n-1)/c`, where `c` is the sphere scale.
+Both metrics have scalar curvature $`n(n-1)/c`, where $`c` is the sphere scale.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.42.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.42.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -47,7 +49,7 @@ local notation "P" => ModelWithCorners.prod (𝓡 n) 𝓘(ℝ)
 
 attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
-/-- The cylinder metric on the cover with the round sphere metric scaled by `c`. -/
+/-- The cylinder metric on the cover with the round sphere metric scaled by {lean}`c`. -/
 def coverMetric (c : ℝ) (hc : 0 < c) :
     ContMDiffRiemannianMetric P ∞ (EuclideanSpace ℝ (Fin n) × ℝ)
       (fun p : C ↦ TangentSpace P p) :=
@@ -109,7 +111,7 @@ theorem isLocalRiemannianIsometry_mk (c : ℝ) (hc : 0 < c) :
   exact (coverMetric n c hc).isLocalRiemannianIsometry_quotient
     (coverMetric_inner_mfderiv_smul n c hc)
 
-/-- The cover cylinder with sphere scale `c` has scalar curvature `n(n-1)/c`. -/
+/-- The cover cylinder with sphere scale {lean}`c` has scalar curvature $`n(n-1)/c`. -/
 theorem scalarCurvature_coverMetric (c : ℝ) (hc : 0 < c) (p : C) :
     (coverMetric n c hc).scalarCurvature p = n * ((n : ℝ) - 1) / c := by
   rw [coverMetric, ContMDiffRiemannianMetric.scalarCurvature_cylinder,
@@ -117,7 +119,7 @@ theorem scalarCurvature_coverMetric (c : ℝ) (hc : 0 < c) (p : C) :
     scalarCurvature_sphereRoundMetric_ofLE]
   ring
 
-/-- The descended metric has scalar curvature `n(n-1)/c`. -/
+/-- The descended metric has scalar curvature $`n(n-1)/c`. -/
 theorem scalarCurvature_metric (c : ℝ) (hc : 0 < c) (q : SphereLineQuotient n) :
     (metric n c hc).scalarCurvature q = n * ((n : ℝ) - 1) / c := by
   obtain ⟨p, rfl⟩ := mk_surjective n q

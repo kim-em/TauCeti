@@ -8,21 +8,27 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Rescale
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Exponential
 public import TauCeti.Geometry.Manifold.Riemannian.WithMetric.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential transport for `WithMetric`
+# Exponential transport for {name}`TauCeti.WithMetric`
 
-The tautological map `ofWithMetric : WithMetric g → M` identifies `expDomain` and `riemannianExp`
-on `WithMetric g` with those on `M` whenever `M` carries `g`, both in `[RiemannianBundle]` form
-(`TauCeti.WithMetric.mem_expDomain_iff_mfderiv_ofWithMetric`,
-`TauCeti.WithMetric.ofWithMetric_riemannianExp`) and in
-`letI` form at `toWithMetric g p` (`TauCeti.WithMetric.mem_expDomain_toWithMetric_iff`,
-`TauCeti.WithMetric.ofWithMetric_riemannianExp_toWithMetric`). Under constant metric rescaling
-`g ↦ c g`, `diffeomorphWithMetric` scales tangent norms by `√c`
-(`TauCeti.WithMetric.norm_mfderiv_diffeomorphWithMetric_rescale_const`) and intertwines `expDomain`
-and `riemannianExp`
-(`TauCeti.WithMetric.mfderiv_diffeomorphWithMetric_rescale_const_mem_expDomain`,
-`TauCeti.WithMetric.riemannianExp_mfderiv_diffeomorphWithMetric_rescale_const`).
+The tautological map {name (full := TauCeti.WithMetric.ofWithMetric)}`ofWithMetric` from
+{name (full := TauCeti.WithMetric)}`WithMetric` $`g` to $`M` identifies
+{name}`TauCeti.Manifold.expDomain` and {name}`TauCeti.Manifold.riemannianExp` on
+{name (full := TauCeti.WithMetric)}`WithMetric` $`g` with those on $`M` whenever $`M` carries $`g`,
+both in {name}`Bundle.RiemannianBundle` form
+({forward}`TauCeti.WithMetric.mem_expDomain_iff_mfderiv_ofWithMetric`,
+{forward}`TauCeti.WithMetric.ofWithMetric_riemannianExp`) and in {tactic}`letI` form at
+$`\operatorname{toWithMetric}(g, p)` ({forward}`TauCeti.WithMetric.mem_expDomain_toWithMetric_iff`,
+{forward}`TauCeti.WithMetric.ofWithMetric_riemannianExp_toWithMetric`). Under constant metric
+rescaling $`g \mapsto c g`, {name}`TauCeti.WithMetric.diffeomorphWithMetric` scales tangent norms by
+$`\sqrt{c}` ({forward}`TauCeti.WithMetric.norm_mfderiv_diffeomorphWithMetric_rescale_const`) and
+intertwines {name}`TauCeti.Manifold.expDomain` and {name}`TauCeti.Manifold.riemannianExp`
+({forward}`TauCeti.WithMetric.mfderiv_diffeomorphWithMetric_rescale_const_mem_expDomain`,
+{forward}`TauCeti.WithMetric.riemannianExp_mfderiv_diffeomorphWithMetric_rescale_const`).
 -/
 
 public section
@@ -48,15 +54,16 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 include hg
 
-/-- Membership in `expDomain` on `WithMetric g` reduces to `M` when `M` carries `g`. -/
+/-- Membership in {name}`expDomain` on {lean}`WithMetric g` reduces to {lean}`M` when {lean}`M`
+carries {lean}`g`. -/
 theorem mem_expDomain_iff_mfderiv_ofWithMetric {x : WithMetric g} {v : TangentSpace I x} :
     v ∈ expDomain I (WithMetric g) x ↔
       mfderiv I I ofWithMetric x v ∈ expDomain I M x.ofWithMetric := by
   have h := (riemannianIsometryOfInner g hg).mfderiv_mem_expDomain_iff (p := x) (v := v)
   rw [coe_riemannianIsometryOfInner] at h; exact h.symm
 
-/-- `ofWithMetric` intertwines `riemannianExp` on `WithMetric g` with `riemannianExp` on `M` when
-`M` carries `g`. -/
+/-- {name}`ofWithMetric` intertwines {name}`riemannianExp` on {lean}`WithMetric g` with
+{name}`riemannianExp` on {lean}`M` when {lean}`M` carries {lean}`g`. -/
 theorem ofWithMetric_riemannianExp [I.Boundaryless] [T2Space M]
     (x : WithMetric g) (v : TangentSpace I x) :
     (riemannianExp I (WithMetric g) x v).ofWithMetric =
@@ -66,7 +73,8 @@ theorem ofWithMetric_riemannianExp [I.Boundaryless] [T2Space M]
 
 end RiemannianBundle
 
-/-- `letI` version of `mem_expDomain_iff_mfderiv_ofWithMetric` at `toWithMetric g p`. -/
+/-- {tactic}`letI` version of {name}`mem_expDomain_iff_mfderiv_ofWithMetric` at
+{lean}`toWithMetric g p`. -/
 theorem mem_expDomain_toWithMetric_iff (p : M) (v : TangentSpace I (toWithMetric g p)) :
     v ∈ expDomain I (WithMetric g) (toWithMetric g p) ↔
       (letI : RiemannianBundle (fun x : M ↦ TangentSpace I x) := ⟨g.toRiemannianMetric⟩;
@@ -79,7 +87,7 @@ theorem mem_expDomain_toWithMetric_iff (p : M) (v : TangentSpace I (toWithMetric
     mem_expDomain_iff_mfderiv_ofWithMetric g g.inner_riemannianBundle (x := toWithMetric g p)
       (v := v)
 
-/-- `letI` version of `ofWithMetric_riemannianExp` at `toWithMetric g p`. -/
+/-- {tactic}`letI` version of {name}`ofWithMetric_riemannianExp` at {lean}`toWithMetric g p`. -/
 theorem ofWithMetric_riemannianExp_toWithMetric [I.Boundaryless] [T2Space M]
     (p : M) (v : TangentSpace I (toWithMetric g p)) :
     (riemannianExp I (WithMetric g) (toWithMetric g p) v).ofWithMetric =
@@ -92,7 +100,7 @@ theorem ofWithMetric_riemannianExp_toWithMetric [I.Boundaryless] [T2Space M]
   simpa only [ofWithMetric_toWithMetric] using
     ofWithMetric_riemannianExp g g.inner_riemannianBundle (toWithMetric g p) v
 
-/-- Tangent norm scaling under `diffeomorphWithMetric` for constant metric rescaling. -/
+/-- Tangent norm scaling under {name}`diffeomorphWithMetric` for constant metric rescaling. -/
 theorem norm_mfderiv_diffeomorphWithMetric_rescale_const
     {c : ℝ} (hc : 0 < c) (x : WithMetric g) (v : TangentSpace I x) :
     ‖(diffeomorphWithMetric g (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc)
@@ -107,7 +115,8 @@ theorem norm_mfderiv_diffeomorphWithMetric_rescale_const
   exact congr_mfderiv_ofWithMetric_diffeomorphWithMetric g_c ∞ (by simp)
     (fun b u ↦ g.inner b u u) x v
 
-/-- Exponential-domain transport under `diffeomorphWithMetric` for constant metric rescaling. -/
+/-- Exponential-domain transport under {name}`diffeomorphWithMetric` for constant metric rescaling.
+-/
 theorem mfderiv_diffeomorphWithMetric_rescale_const_mem_expDomain
     {c : ℝ} (hc : 0 < c) {x : WithMetric g} {v : TangentSpace I x}
     (hv : v ∈ expDomain I (WithMetric g) x) :
@@ -132,7 +141,7 @@ theorem mfderiv_diffeomorphWithMetric_rescale_const_mem_expDomain
   exact (congr_mfderiv_ofWithMetric_diffeomorphWithMetric g_c ∞ (by simp)
     (fun b u ↦ u ∈ expDomain I M b) x v).mpr hmem
 
-/-- Exponential equivariance under `diffeomorphWithMetric` for constant metric rescaling. -/
+/-- Exponential equivariance under {name}`diffeomorphWithMetric` for constant metric rescaling. -/
 theorem riemannianExp_mfderiv_diffeomorphWithMetric_rescale_const [I.Boundaryless] [T2Space M]
     {c : ℝ} (hc : 0 < c) (x : WithMetric g) (v : TangentSpace I x) :
     riemannianExp I (WithMetric (g.rescale (fun _ ↦ c) contMDiff_const fun _ ↦ hc))

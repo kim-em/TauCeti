@@ -11,15 +11,18 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Analysis.InnerProductSpace.Variational.Rayleigh
 import TauCeti.Analysis.Variational.QuadraticEnergy
 public import TauCeti.Analysis.InnerProductSpace.LinearPMap.ClosedForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowest weak Schrödinger eigenvalue on a closed manifold
 
-For a bounded real potential, the Dirichlet and potential forms on `H¹` have a lowest weak
-eigenvalue relative to the `L²` norm. Adding a positive mass shift makes the form coercive.
+For a bounded real potential, the Dirichlet and potential forms on $`H^1` have a lowest weak
+eigenvalue relative to the $`L^2` norm. Adding a positive mass shift makes the form coercive.
 Rellich compactness gives an eigenfunction attaining the optimal Rayleigh bound. Conversely, every
-element of `H¹` attaining a lower Rayleigh bound is a weak eigenfunction
-(`TauCeti.Manifold.SobolevH1.dirichletForm_add_potentialForm_eq_mul_inner_of_eq`).
+element of $`H^1` attaining a lower Rayleigh bound is a weak eigenfunction
+({forward}`TauCeti.Manifold.SobolevH1.dirichletForm_add_potentialForm_eq_mul_inner_of_eq`).
 -/
 
 public section
@@ -50,7 +53,7 @@ theorem isCoercive_shiftedForm_dirichletForm_add_potentialForm
   nlinarith [mul_le_mul_of_nonneg_right (min_le_left 1 (c - ‖V‖)) hD,
     mul_le_mul_of_nonneg_right (min_le_right 1 (c - ‖V‖)) (sq_nonneg ‖toLp w‖)]
 
-/-- The lowest weak eigenvalue of the Schrödinger form `D + P_V` is attained on a nonempty
+/-- The lowest weak eigenvalue of the Schrödinger form $`D + P_V` is attained on a nonempty
 closed manifold and is a lower bound for every Rayleigh quotient. -/
 theorem exists_lowest_weakSchrodingerEigenpair [I.Boundaryless] [Nonempty M]
     (V : Lp ℝ ∞ (riemannianVolume I M)) :
@@ -89,9 +92,9 @@ theorem exists_lowest_weakSchrodingerEigenpair [I.Boundaryless] [Nonempty M]
     rw [sub_mul]
     linarith
 
-/-- **Rayleigh minimizers are weak Schrödinger eigenfunctions.** If `μ ‖w‖²_{L²} ≤ D(w, w) +
-P_V(w, w)` for every `w ∈ H¹(M)` and `w` attains this bound, then
-`D(w, v) + P_V(w, v) = μ ⟪w, v⟫_{L²}` for every `v ∈ H¹(M)`. -/
+/-- *Rayleigh minimizers are weak Schrödinger eigenfunctions.* If
+$`\mu \|w\|^2_{L^2} \le D(w, w) + P_V(w, w)` for every $`w \in H^1(M)` and {lean}`w` attains this
+bound, then $`D(w, v) + P_V(w, v) = \mu \langle w, v \rangle_{L^2}` for every $`v \in H^1(M)`. -/
 theorem dirichletForm_add_potentialForm_eq_mul_inner_of_eq
     (V : Lp ℝ ∞ (riemannianVolume I M)) {μ : ℝ}
     (hμ : ∀ w : SobolevH1 I M, μ * ‖toLp w‖ ^ 2 ≤ dirichletForm w w + potentialForm V w w)

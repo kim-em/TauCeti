@@ -7,58 +7,64 @@ module
 
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Secant
 public import TauCeti.Analysis.Normed.Affine.HalfSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersed simplices in charts
 
-A map of a closed simplex into the source of an extended chart is a `Cⁿ` immersion of the simplex
+A map of a closed simplex into the source of an extended chart is a $`C^n` immersion of the simplex
 exactly when its chart expression, a map into the model vector space, is one. This lets the
 Euclidean theory of immersed simplices (secant maps and their approximation estimates) be applied
 to maps into a manifold one chart at a time.
 
-Munkres' construction of a smooth triangulation of a manifold `M` (Theorem 10.6) starts from
-embedded rectilinear complexes in coordinate charts whose images cover `M`, and then fits them
+Munkres' construction of a smooth triangulation of a manifold $`M` (Theorem 10.6) starts from
+embedded rectilinear complexes in coordinate charts whose images cover $`M`, and then fits them
 together. We supply the local input. If an affine basis of the model space spans a simplex in the
-target of the extended chart at `x` which is a neighbourhood of the chart image of `x` relative to
+target of the extended chart at $`x` which is a neighbourhood of the chart image of $`x` relative to
 the range of the model, then the inverse chart is a closed embedding of that simplex into a
-Hausdorff manifold which is both `Cⁿ` and `C¹`, and a `Cⁿ` immersion of the simplex, whose image is
-a neighbourhood of `x`. Such simplices exist inside any prescribed neighbourhood at every interior
-point, and at every point, boundary points included, when the range of the model is a closed
-half-space `{y | c ≤ ℓ y}` of a finite-dimensional space `E` (as for Mathlib's `𝓡∂ n`): there the
-simplex is the cone on a small simplex of the boundary hyperplane
-(`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`). Compact sets of such points
-therefore admit finite covers by interiors of embedded simplices of the top dimension
-`finrank ℝ E`, subordinate to a prescribed neighbourhood at each selected point.
+Hausdorff manifold which is both $`C^n` and $`C^1`, and a $`C^n` immersion of the simplex, whose
+image is a neighbourhood of $`x`. Such simplices exist inside any prescribed neighbourhood at every
+interior point, and at every point, boundary points included, when the range of the model is a
+closed half-space $`\{y \mid c \le \ell(y)\}` of a finite-dimensional space $`E` (as for Mathlib's
+$`\mathcal{R}\partial n`): there the simplex is the cone on a small simplex of the boundary
+hyperplane ({name}`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`). Compact sets of
+such points therefore admit finite covers by interiors of embedded simplices of the top dimension
+$`\operatorname{finrank}(\mathbb{R}, E)`, subordinate to a prescribed neighbourhood at each selected
+point.
 
 ## Main results
 
-* `TauCeti.IsSimplexImmersion.extChartAt_comp`, `TauCeti.IsSimplexImmersion.extChartAt_symm_comp`:
-  extended charts and their inverses carry immersed simplices to immersed simplices.
-* `TauCeti.isSimplexImmersion_extChartAt_comp_iff`: a map of a simplex into the source of an
-  extended chart is an immersion exactly when its chart expression is.
-* `TauCeti.IsSimplexImmersion.exists_hasFDerivWithinAt_extChartAt`: at a point of the simplex
-  mapped into the source of an extended chart, the chart expression of an immersion of a simplex
-  has a derivative within the simplex which is injective on its directions.
-* `AffineBasis.exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds`: a simplex in a chart
-  which is a neighbourhood of the chart image of `x` relative to the range of the model gives an
-  embedded immersed simplex in `M` which is a neighbourhood of `x`.
-* `ModelWithCorners.IsInteriorPoint.exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds`:
+* {forward}`TauCeti.IsSimplexImmersion.extChartAt_comp`,
+  {forward}`TauCeti.IsSimplexImmersion.extChartAt_symm_comp`: extended charts and their inverses
+  carry immersed simplices to immersed simplices.
+* {forward}`TauCeti.isSimplexImmersion_extChartAt_comp_iff`: a map of a simplex into the source of
+  an extended chart is an immersion exactly when its chart expression is.
+* {forward}`TauCeti.IsSimplexImmersion.exists_hasFDerivWithinAt_extChartAt`: at a point of the
+  simplex mapped into the source of an extended chart, the chart expression of an immersion of a
+  simplex has a derivative within the simplex which is injective on its directions.
+* {forward}`AffineBasis.exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds`: a simplex in a
+  chart which is a neighbourhood of the chart image of $`x` relative to the range of the model gives
+  an embedded immersed simplex in $`M` which is a neighbourhood of $`x`.
+* {forward}`ModelWithCorners.IsInteriorPoint.exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds`:
   every interior point of a Hausdorff manifold modelled on a finite-dimensional space is in the
-  interior of the image of a `Cⁿ` closed embedding of a top-dimensional simplex which is an
+  interior of the image of a $`C^n` closed embedding of a top-dimensional simplex which is an
   immersion of the simplex, contained in a prescribed neighbourhood.
-* `TauCeti.exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds_of_range_eq`: the same at
-  every point, boundary points included, of a manifold whose model has range a closed half-space.
-* `IsCompact.exists_finite_isSimplexImmersion_cover_of_forall_mem_nhds`: a compact set of points
-  with arbitrarily small embedded immersed simplex neighbourhoods has a finite cover by their
-  interiors, subordinate to prescribed neighbourhoods.
-* `IsCompact.exists_finite_isSimplexImmersion_cover`,
-  `IsCompact.exists_finite_isSimplexImmersion_cover_of_range_eq`: such finite covers of compact
-  sets of interior points, and of arbitrary compact sets when the range of the model is a closed
+* {forward}`TauCeti.exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds_of_range_eq`: the
+  same at every point, boundary points included, of a manifold whose model has range a closed
   half-space.
+* {forward}`IsCompact.exists_finite_isSimplexImmersion_cover_of_forall_mem_nhds`: a compact set of
+  points with arbitrarily small embedded immersed simplex neighbourhoods has a finite cover by their
+  interiors, subordinate to prescribed neighbourhoods.
+* {forward}`IsCompact.exists_finite_isSimplexImmersion_cover`,
+  {forward}`IsCompact.exists_finite_isSimplexImmersion_cover_of_range_eq`: such finite covers of
+  compact sets of interior points, and of arbitrary compact sets when the range of the model is a
+  closed half-space.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Theorem 10.6.
 -/
 
@@ -102,10 +108,10 @@ theorem extChartAt_symm_comp {g : StandardSimplex σ → E} (h : IsSimplexImmers
 
 omit [IsManifold I n M] in
 /-- An immersion of a simplex, read in an extended chart whose source contains its value at a point
-`w` of the simplex, is in barycentric coordinates the restriction of a map with a derivative within
-the simplex at `w` that is injective on the directions of the simplex, the vectors with coordinate
-sum zero. Unlike `TauCeti.IsSimplexImmersion.extChartAt_comp`, only `g w` need lie in the chart
-source. -/
+{lean}`w` of the simplex, is in barycentric coordinates the restriction of a map with a derivative
+within the simplex at {lean}`w` that is injective on the directions of the simplex, the vectors with
+coordinate sum zero. Unlike {name}`TauCeti.IsSimplexImmersion.extChartAt_comp`, only {lean}`g w`
+need lie in the chart source. -/
 theorem exists_hasFDerivWithinAt_extChartAt {g : StandardSimplex σ → M}
     (h : IsSimplexImmersion I n g) {w : StandardSimplex σ} (hw : g w ∈ (extChartAt I x).source) :
     ∃ F : (σ → ℝ) → E, ∃ D : (σ → ℝ) →L[ℝ] E,
@@ -148,12 +154,12 @@ namespace AffineBasis
 
 open TauCeti
 
-/-- **Embedded simplices from simplices in a chart.** Let `b` be an affine basis of the model space
-whose closed simplex lies in the target of the extended chart at `x` and is a neighbourhood of the
-chart image of `x` relative to the range of the model. Then the inverse chart, read on that simplex
-in barycentric coordinates, is a closed embedding of a simplex into the Hausdorff manifold `M`
-which is a `Cⁿ` immersion of the simplex. Its image is a neighbourhood of `x`, the image of the
-simplex of `b` under the inverse chart. -/
+/-- *Embedded simplices from simplices in a chart.* Let {lean}`b` be an affine basis of the model
+space whose closed simplex lies in the target of the extended chart at {lean}`x` and is a
+neighbourhood of the chart image of {lean}`x` relative to the range of the model. Then the inverse
+chart, read on that simplex in barycentric coordinates, is a closed embedding of a simplex into the
+Hausdorff manifold {lean}`M` which is a $`C^n` immersion of the simplex. Its image is a
+neighbourhood of {lean}`x`, the image of the simplex of {lean}`b` under the inverse chart. -/
 theorem exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds [T2Space M]
     [IsManifold I n M] [IsManifold I 1 M] (b : AffineBasis σ ℝ E) {x : M}
     (hbx : convexHull ℝ (range b) ∈ 𝓝[range I] extChartAt I x x)
@@ -192,12 +198,12 @@ namespace ModelWithCorners.IsInteriorPoint
 
 open TauCeti
 
-/-- **Embedded simplices at interior points.** Every interior point `x` of a Hausdorff `Cⁿ`
-manifold modelled on a finite-dimensional space `E` has a neighbourhood which is the image of a
-closed embedding of a simplex with `finrank ℝ E + 1` vertices that is a `Cⁿ` immersion of the
-simplex. It can be chosen inside any prescribed neighbourhood `s` of `x`. The simplex is the
-image under the inverse chart at `x` of a small rectilinear simplex around the chart image
-of `x`. -/
+/-- *Embedded simplices at interior points.* Every interior point {lean}`x` of a Hausdorff $`C^n`
+manifold modelled on a finite-dimensional space {lean}`E` has a neighbourhood which is the image of
+a closed embedding of a simplex with {lean}`finrank ℝ E + 1` vertices that is a $`C^n` immersion of
+the simplex. It can be chosen inside any prescribed neighbourhood {lean}`s` of {lean}`x`. The
+simplex is the image under the inverse chart at {lean}`x` of a small rectilinear simplex around the
+chart image of {lean}`x`. -/
 theorem exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds [FiniteDimensional ℝ E]
     [T2Space M] [IsManifold I n M] [IsManifold I 1 M] {x : M} (hx : I.IsInteriorPoint x)
     (hσ : σ.card = finrank ℝ E + 1) {s : Set M} (hs : s ∈ 𝓝 x) :
@@ -223,15 +229,16 @@ end ModelWithCorners.IsInteriorPoint
 
 namespace TauCeti
 
-/-- **Embedded simplices on manifolds modelled on a half-space.** Let `M` be a Hausdorff `Cⁿ`
-manifold whose model `I` has range a closed half-space `{y | c ≤ ℓ y}` of a finite-dimensional
-space `E`, such as Mathlib's `𝓡∂ n`, or the whole of `E` for `ℓ = 0` and `c = 0`. Every point `x`
-of `M`, in its interior or on its boundary, has a neighbourhood which is the image of a closed
-embedding of a simplex with `finrank ℝ E + 1` vertices that is a `Cⁿ` immersion of the simplex. It
-can be chosen inside any prescribed neighbourhood `s` of `x`. The simplex is the image under the
-inverse chart at `x` of a small rectilinear simplex in the half-space which is a neighbourhood of
-the chart image of `x` relative to the half-space
-(`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`). -/
+/-- *Embedded simplices on manifolds modelled on a half-space.* Let {lean}`M` be a Hausdorff $`C^n`
+manifold whose model {lean}`I` has range a closed half-space {lean}`{y | c ≤ ℓ y}` of a
+finite-dimensional space {lean}`E`, such as Mathlib's $`\mathcal{R}\partial n`, or the whole of
+{lean}`E` for $`\mathcal{l} = 0` and $`c = 0`. Every point {lean}`x` of {lean}`M`, in its interior
+or on its boundary, has a neighbourhood which is the image of a closed embedding of a simplex with
+{lean}`finrank ℝ E + 1` vertices that is a $`C^n` immersion of the simplex. It can be chosen inside
+any prescribed neighbourhood {lean}`s` of {lean}`x`. The simplex is the image under the inverse
+chart at {lean}`x` of a small rectilinear simplex in the half-space which is a neighbourhood of the
+chart image of {lean}`x` relative to the half-space
+({name}`TauCeti.exists_convexHull_affineBasis_mem_nhdsWithin_setOf_le`). -/
 theorem exists_isSimplexImmersion_isClosedEmbedding_range_mem_nhds_of_range_eq
     [FiniteDimensional ℝ E] [T2Space M] [IsManifold I n M] [IsManifold I 1 M]
     {ℓ : E →L[ℝ] ℝ} {c : ℝ} (hI : range I = {y | c ≤ ℓ y}) (hσ : σ.card = finrank ℝ E + 1)
@@ -261,10 +268,10 @@ end TauCeti
 
 namespace IsCompact
 
-/-- A compact set `K`, each point of which has arbitrarily small neighbourhoods which are images of
-closed embeddings of a simplex that are `Cⁿ` immersions of the simplex, has a finite cover by
-interiors of such images. The simplex at each selected point lies in its prescribed neighbourhood.
-No compatibility between different simplices is assumed or asserted. -/
+/-- A compact set {lean}`K`, each point of which has arbitrarily small neighbourhoods which are
+images of closed embeddings of a simplex that are $`C^n` immersions of the simplex, has a finite
+cover by interiors of such images. The simplex at each selected point lies in its prescribed
+neighbourhood. No compatibility between different simplices is assumed or asserted. -/
 theorem exists_finite_isSimplexImmersion_cover_of_forall_mem_nhds {K : Set M} (hK : IsCompact K)
     (hloc : ∀ x ∈ K, ∀ s ∈ 𝓝 x, ∃ g : StandardSimplex σ → M,
       TauCeti.IsSimplexImmersion I n g ∧ IsClosedEmbedding g ∧ range g ∈ 𝓝 x ∧ range g ⊆ s)
@@ -285,7 +292,7 @@ theorem exists_finite_isSimplexImmersion_cover_of_forall_mem_nhds {K : Set M} (h
   exact mem_iUnion.mpr ⟨⟨y, hy⟩, hxy⟩
 
 /-- A compact set of interior points has a finite cover by interiors of closed embeddings of
-top-dimensional simplices which are `Cⁿ` immersions of the simplex. The simplex at each
+top-dimensional simplices which are $`C^n` immersions of the simplex. The simplex at each
 selected point lies in its prescribed neighbourhood. No
 compatibility between different simplices is assumed or asserted. This supplies the finite
 local cover used before fitting simplices together in a smooth triangulation. -/
@@ -302,9 +309,9 @@ theorem exists_finite_isSimplexImmersion_cover [FiniteDimensional ℝ E] [T2Spac
     U hU
 
 /-- On a manifold whose model has range a closed half-space, such as a manifold with boundary
-modelled on Mathlib's `𝓡∂ n`, every compact set has a finite cover by interiors of closed
-embeddings of top-dimensional simplices which are `Cⁿ` immersions of the simplex, boundary points
-included. The simplex at each selected point lies in its prescribed neighbourhood. No
+modelled on Mathlib's $`\mathcal{R}\partial n`, every compact set has a finite cover by interiors of
+closed embeddings of top-dimensional simplices which are $`C^n` immersions of the simplex, boundary
+points included. The simplex at each selected point lies in its prescribed neighbourhood. No
 compatibility between different simplices is assumed or asserted. -/
 theorem exists_finite_isSimplexImmersion_cover_of_range_eq [FiniteDimensional ℝ E] [T2Space M]
     [IsManifold I n M] [IsManifold I 1 M] {ℓ : E →L[ℝ] ℝ} {c : ℝ}

@@ -8,36 +8,41 @@ module
 public import TauCeti.AlgebraicTopology.Singular.Subdivision.Subcomplex
 public import TauCeti.Geometry.Manifold.SmoothSingular.Basic
 
+set_option doc.verso true
+
 /-!
 # Barycentric subdivision of smooth singular chains
 
-An affine map `A : Δᵏ → Δᵐ` of standard simplices, read on full-dimensional simplices, is the
-restriction of a continuous affine map of the ambient Euclidean spaces
-(`TauCeti.exists_continuousAffineMap_eq_affineMapMk`). So the composite `σ ∘ A` of a smooth singular
-simplex `σ` of a manifold `M` with `A` is again smooth: the subcomplex of smooth singular simplices
-is affinely stable (`SSet.Subcomplex.IsAffineStable`).
+An affine map $`A : \Delta^k \to \Delta^m` of standard simplices, read on full-dimensional
+simplices, is the restriction of a continuous affine map of the ambient Euclidean spaces
+({name}`TauCeti.exists_continuousAffineMap_eq_affineMapMk`). So the composite $`\sigma \circ A` of a
+smooth singular simplex $`\sigma` of a manifold $`M` with $`A` is again smooth: the subcomplex of
+smooth singular simplices is affinely stable ({name}`SSet.Subcomplex.IsAffineStable`).
 
-Barycentric subdivision and its prism operator therefore restrict to the smooth singular chains
-`(smoothSingularSubcomplex I M : SSet).chainComplex R`. On these chains subdivision is a chain map
-compatible with the inclusion into singular chains (`TauCeti.subcomplexSubdivisionChainMap_ι`),
-chain homotopic to the identity through the prism operator
-(`TauCeti.subcomplexSubdivisionHomotopy`), and it induces the identity on smooth singular homology
-(`TauCeti.homologyMap_subcomplexSubdivisionChainMap`). Both operators commute with the maps
-`TauCeti.smoothSingularSubcomplexMap` induced by smooth maps
-(`TauCeti.subcomplexSubdivisionChainMap_naturality` and `TauCeti.subcomplexPrismX_naturality`,
-with `TauCeti.smoothSingularSubcomplexMap_ι` as the compatibility hypothesis).
+Barycentric subdivision and its prism operator therefore restrict to the smooth singular chains,
+the chain complex ({name}`SSet.chainComplex`, with coefficients $`R`) of the simplicial set
+{name}`TauCeti.smoothSingularSubcomplex` of $`M`. On these chains subdivision is a chain map
+compatible with the inclusion into singular chains
+({name}`TauCeti.subcomplexSubdivisionChainMap_ι`), chain homotopic to the identity through the prism
+operator ({name}`TauCeti.subcomplexSubdivisionHomotopy`), and it induces the identity on smooth
+singular homology ({name}`TauCeti.homologyMap_subcomplexSubdivisionChainMap`). Both operators
+commute with the maps {name}`TauCeti.smoothSingularSubcomplexMap` induced by smooth maps
+({name}`TauCeti.subcomplexSubdivisionChainMap_naturality` and
+{name}`TauCeti.subcomplexPrismX_naturality`, with {name}`TauCeti.smoothSingularSubcomplexMap_ι` as
+the compatibility hypothesis).
 
 These operators are the input to the small-chain theorem for smooth chains, in which a smooth chain
 is replaced by a fine subdivision of it without leaving the smooth chains: for an open cover of
-`M`, the smooth singular simplices subordinate to the cover include into all smooth singular
-chains by a chain homotopy equivalence (`TauCeti.subcomplexSmallChainHomotopyEquiv`, which applies
-to every affinely stable subcomplex). That theorem is a step in comparing smooth with continuous
-singular homology.
+$`M`, the smooth singular simplices subordinate to the cover include into all smooth singular chains
+by a chain homotopy equivalence
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Subdivision.Small.Subcomplex")}`TauCeti.subcomplexSmallChainHomotopyEquiv`,
+which applies to every affinely stable subcomplex). That theorem is a step in comparing smooth with
+continuous singular homology.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, proof of Theorem 18.7.
-* A. Hatcher, *Algebraic Topology*, Section 2.1, proof of Proposition 2.21.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, proof of Theorem 18.7.
+* A. Hatcher, _Algebraic Topology_, Section 2.1, proof of Proposition 2.21.
 -/
 
 public section

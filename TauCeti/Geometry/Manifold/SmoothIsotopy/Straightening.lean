@@ -17,40 +17,43 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 public import TauCeti.Geometry.Manifold.SmoothIsotopy.Basic
 public import TauCeti.Topology.Circle.Arc
 public import Mathlib.Geometry.Manifold.Algebra.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straightening a circle embedding near a point
 
-A smooth embedding `K : S¹ → M` of the circle into a boundaryless manifold `M` modelled on a
-finite-dimensional real normed space, and a smooth map `L : S¹ → M`, which agree to first order at a
-point `z₀` (same value and same derivative there), can be made to agree on a neighbourhood of
-`z₀`: `K` is smoothly isotopic to an embedding which coincides with `L` near `z₀`, by an isotopy
-which is stationary off any prescribed neighbourhood of `z₀`
-(`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`).
+A smooth embedding $`K : S^1 \to M` of the circle into a boundaryless manifold $`M` modelled on a
+finite-dimensional real normed space, and a smooth map $`L : S^1 \to M`, which agree to first order
+at a point $`z_0` (same value and same derivative there), can be made to agree on a neighbourhood of
+$`z_0`: $`K` is smoothly isotopic to an embedding which coincides with $`L` near $`z_0`, by an
+isotopy which is stationary off any prescribed neighbourhood of $`z_0`
+({forward}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`).
 
 For knots this is how a knot is made standard near a point. The connected sum of knots in a sphere
 is defined for knots which agree with a fixed great circle near a point; a knot passing through a
 point of that great circle with the same derivative there is isotopic, hence concordant, to such a
 knot.
 
-The isotopy is a splice in a chart. Reading `K` and `L` along the arc `z₀ exp (t i)`, `|t|` small,
-in a chart at `K z₀` gives two curves `k` and `l` in the model space with `k 0 = l 0` and
-`k' 0 = l' 0 = v ≠ 0`. With a smooth cutoff `χ` which is `1` on `[-1, 1]` and vanishes off
-`(-2, 2)`, the curves `k + s χ (t / δ) (l - k)` for `s ∈ [0, 1]` (splices of `k` with
-`k + s (l - k)` in the sense of `TauCeti.spliceAlong`) run from `k` to a curve which is
-`l` on `[-δ, δ]`, and all of them are `k` off `(-2δ, 2δ)`. Since `l - k` vanishes to first order at
-`0`, the term coming from the derivative of the cutoff has size `δ⁻¹ · o(δ)`, so on a fixed
-interval `[-ρ, ρ]` all these curves have velocity close to `v`, uniformly in `δ` and `s`. A linear
-functional normalizing `v` is then strictly increasing along each of them, which makes them
-injective immersions. A small scale `δ` keeps the modified stretch in a small ball avoiding the
-rest of `K`, and read back through the chart the spliced curves form a smooth isotopy through
-embeddings.
+The isotopy is a splice in a chart. Reading $`K` and $`L` along the arc $`z_0 \exp(t i)`, $`|t|`
+small, in a chart at $`K z_0` gives two curves $`k` and $`l` in the model space with $`k(0) = l(0)`
+and $`k' 0 = l' 0 = v \ne 0`. With a smooth cutoff $`\chi` which is $`1` on $`[-1, 1]` and vanishes
+off $`(-2, 2)`, the curves $`k + s \chi (t / \delta) (l - k)` for $`s \in [0, 1]` (splices of $`k`
+with $`k + s(l - k)` in the sense of {name}`TauCeti.spliceAlong`) run from $`k` to a curve which is
+$`l` on $`[-\delta, \delta]`, and all of them are $`k` off $`(-2\delta, 2\delta)`. Since $`l - k`
+vanishes to first order at $`0`, the term coming from the derivative of the cutoff has size
+$`\delta^{-1} \cdot o(\delta)`, so on a fixed interval $`[-\rho, \rho]` all these curves have
+velocity close to $`v`, uniformly in $`\delta` and $`s`. A linear functional normalizing $`v` is
+then strictly increasing along each of them, which makes them injective immersions. A small scale
+$`\delta` keeps the modified stretch in a small ball avoiding the rest of $`K`, and read back
+through the chart the spliced curves form a smooth isotopy through embeddings.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`: a circle embedding
-  is smoothly isotopic, by an isotopy supported near `z₀`, to one agreeing near `z₀` with any
-  smooth circle tangent to it at `z₀`.
+* {forward}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`: a circle
+  embedding is smoothly isotopic, by an isotopy supported near $`z_0`, to one agreeing near $`z_0`
+  with any smooth circle tangent to it at $`z_0`.
 -/
 
 public section
@@ -68,10 +71,11 @@ section Splice
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The curve `k` with its stretch over `[-δ, δ]` replaced by the curve `l`: the convex combination
-of `k t` and `l t` with weight `s` times the cutoff `spliceCutoff` at scale `δ`. It is the splice of
-`k` with the convex combination `k + s (l - k)`. For `s = 1` it is `l` on `[-δ, δ]`, and for every
-`s` it is `k` off `(-2δ, 2δ)`. -/
+/-- The curve {lean}`k` with its stretch over $`[-\delta, \delta]` replaced by the curve {lean}`l`:
+the convex combination of $`k(t)` and $`l(t)` with weight {lean}`s` times the cutoff
+{name}`spliceCutoff` at scale {lean}`δ`. It is the splice of {lean}`k` with the convex combination
+$`k + s(l - k)`. For $`s = 1` it is {lean}`l` on $`[-\delta, \delta]`, and for every {lean}`s` it is
+{lean}`k` off $`(-2\delta, 2\delta)`. -/
 private def splice (k l : ℝ → E) (δ s : ℝ) : ℝ → E :=
   spliceAlong (ContinuousLinearMap.id ℝ ℝ) k (fun t => k t + s • (l t - k t)) δ
 
@@ -86,7 +90,7 @@ private theorem splice_one_of_abs_le {k l : ℝ → E} {δ : ℝ} {t : ℝ}
     (ht : |t| ≤ δ) : splice k l δ 1 t = l t := by
   rw [splice, spliceAlong_of_abs_le ht, one_smul, add_sub_cancel]
 
-/-- For `s ∈ [0, 1]` the spliced curve is a convex combination of the two curves, so it stays in
+/-- For $`s \in [0, 1]` the spliced curve is a convex combination of the two curves, so it stays in
 any convex set containing both. -/
 private theorem splice_mem {k l : ℝ → E} {S : Set E} (hS : Convex ℝ S) (δ : ℝ) {s : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) {t : ℝ} (hk : k t ∈ S) (hl : l t ∈ S) : splice k l δ s t ∈ S :=
@@ -102,10 +106,11 @@ private theorem contDiffOn_splice {k l : ℝ → E} {T : Set ℝ}
     (ContinuousLinearMap.snd ℝ ℝ ℝ) δ).congr fun p _ => ?_
   simp [splice, spliceAlong_apply]
 
-/-- **The velocity of a spliced curve.** If the velocities `k'` and `l'` of `k` and `l` at `t` are
-within `ε` of `v`, `‖l t - k t‖ ≤ 2 ε |t|`, and `B` bounds the derivative of the cutoff, then at
-every scale `δ` and weight `s ∈ [0, 1]` the spliced curve is differentiable at `t` with velocity
-within `(3 + 4 B) ε` of `v`. -/
+/-- *The velocity of a spliced curve.* If the velocities {lean}`k'` and {lean}`l'` of {lean}`k` and
+{lean}`l` at {lean}`t` are within {lean}`ε` of {lean}`v`, $`\|l t - k t\| \le 2 \varepsilon |t|`,
+and {lean}`B` bounds the derivative of the cutoff, then at every scale {lean}`δ` and weight
+$`s \in [0, 1]` the spliced curve is differentiable at {lean}`t` with velocity within
+$`(3 + 4 B) \varepsilon` of {lean}`v`. -/
 private theorem norm_deriv_splice_sub_le {k l : ℝ → E} {k' l' v : E} {δ s t ε B : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (hB : ∀ x, |deriv spliceCutoff x| ≤ B) (hk : HasDerivAt k k' t)
     (hl : HasDerivAt l l' t) (hk' : ‖k' - v‖ ≤ ε) (hl' : ‖l' - v‖ ≤ ε)
@@ -134,7 +139,8 @@ private theorem norm_deriv_splice_sub_le {k l : ℝ → E} {k' l' v : E} {δ s t
         ContinuousLinearMap.le_opNorm _ _
     _ ≤ (3 + 4 * B) * ε := by rw [norm_one, mul_one]; exact hh'v
 
-/-- A `C¹` curve on `(-r, r)` has velocity within `ε` of its velocity `v` at `0` near `0`. -/
+/-- A $`C^1` curve on $`(-r, r)` has velocity within {lean}`ε` of its velocity {lean}`v` at $`0`
+near $`0`. -/
 private theorem exists_norm_deriv_sub_lt {f : ℝ → E} {r ε : ℝ} {v : E}
     (hf : ContDiffOn ℝ 1 f (Ioo (-r) r)) (hr : 0 < r) (hf0 : deriv f 0 = v) (hε : 0 < ε) :
     ∃ ρ > 0, ∀ t, |t| < ρ → ‖deriv f t - v‖ < ε := by
@@ -145,9 +151,10 @@ private theorem exists_norm_deriv_sub_lt {f : ℝ → E} {r ε : ℝ} {v : E}
   exact ⟨ρ, hρ, fun t ht => by
     simpa [dist_eq_norm, hf0] using h (by simpa [Real.dist_eq] using ht)⟩
 
-/-- **A small interval where two curves with the same velocity at `0` are close.** If `k` and `l`
-are `C¹` on `(-r, r)`, agree at `0` and have the same velocity there, then on some `[-ρ, ρ]` with
-`ρ < r` both velocities are within `ε` of that velocity, and `‖l t - k t‖ ≤ 2 * ε * |t|`. -/
+/-- *A small interval where two curves with the same velocity at $`0` are close.* If {lean}`k` and
+{lean}`l` are $`C^1` on $`(-r, r)`, agree at $`0` and have the same velocity there, then on some
+$`[-\rho, \rho]` with $`\rho < r` both velocities are within {lean}`ε` of that velocity, and
+$`\|l(t) - k(t)\| \le 2 \varepsilon |t|`. -/
 private theorem exists_Icc_norm_deriv_sub_lt_and_norm_sub_le {k l : ℝ → E} {r ε : ℝ} (hr : 0 < r)
     (hk : ContDiffOn ℝ 1 k (Ioo (-r) r)) (hl : ContDiffOn ℝ 1 l (Ioo (-r) r))
     (h0 : k 0 = l 0) (hd : deriv k 0 = deriv l 0) (hε0 : 0 < ε) :
@@ -183,12 +190,13 @@ private theorem exists_Icc_norm_deriv_sub_lt_and_norm_sub_le {k l : ℝ → E} {
     ht ⟨neg_nonpos.2 hρ0.le, hρ0.le⟩ h0
   simpa [Real.norm_eq_abs] using h
 
-/-- **The spliced curves are uniformly regular.** If `k` and `l` are `C¹` near `0`, agree at `0`
-and have the same nonzero velocity `v` there, then on a fixed interval `[-ρ, ρ]` the velocity of
-every spliced curve, at every scale `δ` and weight `s ∈ [0, 1]`, has positive pairing with a fixed
-functional `ℓ` normalizing `v`. The key estimate is the bound `‖l t - k t‖ ≤ 2 ε |t|`, so the
-derivative `δ⁻¹ χ' (δ⁻¹ t)` of the cutoff, which is supported where `|t| ≤ 2 |δ|`, only meets a
-difference of size `O(ε |t|)`. -/
+/-- *The spliced curves are uniformly regular.* If {lean}`k` and {lean}`l` are $`C^1` near $`0`,
+agree at $`0` and have the same nonzero velocity $`v` there, then on a fixed interval
+$`[-\rho, \rho]` the velocity of every spliced curve, at every scale $`\delta` and weight
+$`s \in [0, 1]`, has positive pairing with a fixed functional $`\mathcal{l}` normalizing $`v`. The
+key estimate is the bound $`\|l t - k t\| \le 2 \varepsilon |t|`, so the derivative
+$`\delta^{-1} \chi'(\delta^{-1} t)` of the cutoff, which is supported where $`|t| \le 2 |\delta|`,
+only meets a difference of size $`O(\varepsilon |t|)`. -/
 private theorem exists_pos_deriv_splice {k l : ℝ → E} {r : ℝ} (hr : 0 < r)
     (hk : ContDiffOn ℝ 1 k (Ioo (-r) r)) (hl : ContDiffOn ℝ 1 l (Ioo (-r) r))
     (h0 : k 0 = l 0) (hd : deriv k 0 = deriv l 0) (hv : deriv k 0 ≠ 0) :
@@ -237,8 +245,8 @@ attribute [local instance] finrank_real_complex_fact'
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
 
-/-- The circle map which is `K` off the arc `|arg z| < ρ`, and on that arc is a curve `g` read
-through the inverse of a chart `φ`. -/
+/-- The circle map which is {lean}`K` off the arc {lean}`|arg z| < ρ`, and on that arc is a curve
+{lean}`g` read through the inverse of a chart {lean}`φ`. -/
 private def spliceMap (K : Circle → M) (φ : OpenPartialHomeomorph M E) (ρ : ℝ) (g : ℝ → E)
     (z : Circle) : M :=
   if |arg z| < ρ then φ.symm (g (arg z)) else K z
@@ -250,7 +258,7 @@ private theorem spliceMap_of_abs_lt {z : Circle} (hz : |arg z| < ρ) :
     spliceMap K φ ρ g z = φ.symm (g (arg z)) := by
   simp [spliceMap, hz]
 
-/-- Where `g` is `K` read in the chart, the spliced map is `K`. -/
+/-- Where {lean}`g` is {lean}`K` read in the chart, the spliced map is {lean}`K`. -/
 private theorem spliceMap_of_le_abs (hgK : ∀ t, a ≤ |t| → |t| < r → g t = φ (K (Circle.exp t)))
     (hKφ : ∀ t, |t| < r → K (Circle.exp t) ∈ φ.source) (hρr : ρ ≤ r) {z : Circle}
     (hz : a ≤ |arg z|) : spliceMap K φ ρ g z = K z := by
@@ -262,9 +270,9 @@ private theorem spliceMap_of_le_abs (hgK : ∀ t, a ≤ |t| → |t| < r → g t 
 variable [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- **The spliced maps form a smooth motion.** A family of curves `G s`, jointly smooth in `s` and
-`t`, landing in the chart target on `(-ρ, ρ)` and equal to `K` read in the chart where `a ≤ |t|`,
-splices into a motion of the circle which is smooth in time and space. -/
+/-- *The spliced maps form a smooth motion.* A family of curves $`G(s)`, jointly smooth in $`s` and
+$`t`, landing in the chart target on $`(-\rho, \rho)` and equal to {lean}`K` read in the chart where
+$`a \le |t|`, splices into a motion of the circle which is smooth in time and space. -/
 private theorem contMDiff_spliceMap {G : ℝ → ℝ → E}
     (hG : ContDiffOn ℝ ∞ (fun p : ℝ × ℝ => G p.1 p.2) (univ ×ˢ Ioo (-r) r))
     (hGφ : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t, |t| < ρ → G s t ∈ φ.target)
@@ -305,8 +313,8 @@ private theorem contMDiff_spliceMap {G : ℝ → ℝ → E}
     exact (K.contMDiff.comp contMDiff_snd).contMDiffAt.congr_of_eventuallyEq hev
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- The spliced map is injective, provided the curve `g` is injective on `(-ρ, ρ)` and its stretch
-over `(-a, a)` avoids the image of the rest of the circle under `K`. -/
+/-- The spliced map is injective, provided the curve {lean}`g` is injective on $`(-\rho, \rho)` and
+its stretch over $`(-a, a)` avoids the image of the rest of the circle under {lean}`K`. -/
 private theorem injective_spliceMap
     (hgφ : ∀ t, |t| < ρ → g t ∈ φ.target)
     (hgK : ∀ t, a ≤ |t| → |t| < r → g t = φ (K (Circle.exp t)))
@@ -341,8 +349,9 @@ private theorem injective_spliceMap
       spliceMap_of_le_abs hgK hKφ hρr (haρ.le.trans (not_lt.1 hw))] at hzw
     exact K.isEmbedding.injective hzw
 
-/-- **The spliced map is a smooth embedding**, provided the curve `g` is regular and injective on
-`(-ρ, ρ)`, and its stretch over `(-a, a)` avoids the image of the rest of the circle under `K`. -/
+/-- *The spliced map is a smooth embedding*, provided the curve {lean}`g` is regular and injective
+on $`(-\rho, \rho)`, and its stretch over $`(-a, a)` avoids the image of the rest of the circle
+under {lean}`K`. -/
 private theorem isSmoothEmbedding_spliceMap [T2Space M]
     (hsmooth : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ (spliceMap K φ ρ g))
     (hgφ : ∀ t, |t| < ρ → g t ∈ φ.target)
@@ -387,9 +396,10 @@ private theorem isSmoothEmbedding_spliceMap [T2Space M]
       exact spliceMap_of_le_abs hgK hKφ hρr (not_le.1 (mt mem_circleExp_image_Icc_neg_iff.2 hw)).le
     exact (K.isImmersion.isImmersionAt z).congr_of_eventuallyEq hev.symm
 
-/-- **The spliced map is a smooth embedding**, provided the curve `g` is regular and its velocity
-has positive pairing with a functional `ℓ` on `[-ρ, ρ]` (so `g` is injective there), and its
-stretch over `(-a, a)` avoids the image of the rest of the circle under `K`. -/
+/-- *The spliced map is a smooth embedding*, provided the curve {lean}`g` is regular and its
+velocity has positive pairing with a functional {lean}`ℓ` on $`[-\rho, \rho]` (so {lean}`g` is
+injective there), and its stretch over $`(-a, a)` avoids the image of the rest of the circle under
+{lean}`K`. -/
 private theorem isSmoothEmbedding_spliceMap_of_pos_deriv [T2Space M] (ℓ : StrongDual ℝ E)
     (hsmooth : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ (spliceMap K φ ρ g))
     (hgφ : ∀ t, |t| < ρ → g t ∈ φ.target)
@@ -429,9 +439,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable [T2Space M]
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-/-- For scales `δ < ρ / 2` small enough, for every weight `s ∈ [0, 1]` and every `|t| < 2 δ` the
-spliced curve at `t` lies in `φ.target`, and its preimage under `φ` avoids the image under `K` of
-the circle outside the arc `|arg z| < ρ`. Here `k` and `l` take the value `φ (K 1)` at `0`. -/
+/-- For scales $`\delta < \rho / 2` small enough, for every weight $`s \in [0, 1]` and every
+$`|t| < 2 \delta` the spliced curve at $`t` lies in {lean}`φ.target`, and its preimage under
+{lean}`φ` avoids the image under {lean}`K` of the circle outside the arc $`|\arg z| < \rho`. Here
+{lean}`k` and {lean}`l` take the value {lean}`φ (K 1)` at $`0`. -/
 private theorem exists_scale_splice_mem_target (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) ∞ Circle M)
     {φ : OpenPartialHomeomorph M E} (hpφ : K 1 ∈ φ.source) {k l : ℝ → E} {r ρ : ℝ} (hr : 0 < r)
     (hρ0 : 0 < ρ) (hρr : ρ < r) (hrπ : r ≤ Real.pi) (hkC : ContinuousOn k (Ioo (-r) r))
@@ -466,8 +477,8 @@ private theorem exists_scale_splice_mem_target (K : SmoothEmbedding (𝓡 1) �
   refine ⟨δ, hδ, hδρ, fun s hs t ht => ?_⟩
   exact hball (hinball s hs t ht)
 
-/-- Straightening at the base point `1` of the circle; the general statement is
-`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`. -/
+/-- Straightening at the base point $`1` of the circle; the general statement is
+{forward}`TauCeti.SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq`. -/
 private theorem exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq_one
     (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) ∞ Circle M) {L : Circle → M}
     (hL : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ L) (h₀ : K 1 = L 1)
@@ -549,12 +560,12 @@ private theorem exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq_one
     have hzr : r ≤ |arg z| := not_lt.1 fun h => hz (hrU ((Circle.mem_centeredArc hrπ).2 h))
     exact spliceMap_of_le_abs (fun t' ht' _ => hGK t t' ht') hKφ hρr.le (by linarith)
 
-/-- **Straightening a circle embedding near a point.** Let `K` be a smooth embedding of the circle
-into a boundaryless manifold `M`, and `L` a smooth map of the circle into `M`, which agree to first
-order at `z₀`: `K z₀ = L z₀` and `K` and `L` have the same derivative there. Then `K` is smoothly
-isotopic to an embedding `K'` which agrees with `L` on a neighbourhood of `z₀`, by an isotopy which
-is stationary off any given
-neighbourhood `U` of `z₀`. -/
+/-- *Straightening a circle embedding near a point.* Let {lean}`K` be a smooth embedding of the
+circle into a boundaryless manifold {lean}`M`, and {lean}`L` a smooth map of the circle into
+{lean}`M`, which agree to first order at {lean}`z₀`: {lean}`K z₀ = L z₀` and {lean}`K` and {lean}`L`
+have the same derivative there. Then {lean}`K` is smoothly isotopic to an embedding $`K'` which
+agrees with {lean}`L` on a neighbourhood of {lean}`z₀`, by an isotopy which is stationary off any
+given neighbourhood {lean}`U` of {lean}`z₀`. -/
 theorem SmoothEmbedding.exists_smoothIsotopy_eventuallyEq_of_mfderiv_eq
     (K : SmoothEmbedding (𝓡 1) 𝓘(ℝ, E) ∞ Circle M) {L : Circle → M}
     (hL : ContMDiff (𝓡 1) 𝓘(ℝ, E) ∞ L) {z₀ : Circle} (h₀ : K z₀ = L z₀)

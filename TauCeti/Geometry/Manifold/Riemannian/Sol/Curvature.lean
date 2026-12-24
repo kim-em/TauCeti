@@ -10,23 +10,26 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvatu
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 import Mathlib.LinearAlgebra.Basis.Prod
 
+set_option doc.verso true
+
 /-!
 # Curvature and Ricci curvature of Sol
 
-Compute the curvature tensor of the metric `exp (2z) dx² + exp (-2z) dy² + dz²`
-in global coordinates. Its Ricci tensor is `-2 dz ⊗ dz`: its kernel is precisely the
+Compute the curvature tensor of the metric $`\exp (2z) dx^2 + \exp (-2z) dy^2 + dz^2`
+in global coordinates. Its Ricci tensor is $`-2 dz \otimes dz`: its kernel is precisely the
 horizontal plane, and its negative direction singles out the vertical line. These
 intrinsic subspaces constrain the differential of an isometry of Sol.
 
-The calculation uses `Sol.leviCivitaConnection_const_apply`, the connection's Leibniz
-rule, and the basis-independent trace defining Ricci curvature. The curvature
-convention is `R(u,v)w = ∇ᵤ∇ᵥw - ∇ᵥ∇ᵤw - ∇_[u,v]w`.
+The calculation uses
+{name (full := TauCeti.Sol.leviCivitaConnection_const_apply)}`Sol.leviCivitaConnection_const_apply`,
+the connection's Leibniz rule, and the basis-independent trace defining Ricci curvature. The
+curvature convention is $`R(u,v)w = \nabla_u \nabla_v w - \nabla_v \nabla_u w - \nabla_{[u,v]} w`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 7
   (curvature and Ricci contraction).
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4 (Sol and its isometry group).
 -/
 
@@ -111,7 +114,7 @@ curvature directions and the third is the vector acted on. -/
     second_connection_const, second_connection_const]
   ext <;> simp <;> ring
 
-/-- Ricci curvature of Sol is `-2 dz ⊗ dz`, at every point. The formula uses global
+/-- Ricci curvature of Sol is $`-2 dz \otimes dz`, at every point. The formula uses global
 coordinate vectors, without choosing an orthonormal frame. -/
 -- Evaluate before the generic Ricci simp rule expands the tensor to a trace.
 @[simp↓] theorem ricciTensor_eq (p : Sol) (u v : TangentSpace J p) :

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sol.Height
 
 import TauCeti.Analysis.Calculus.FDeriv.ConstantDirection
 
+set_option doc.verso true
+
 /-!
 # Vertical lines under isometries of Sol
 
@@ -20,9 +22,9 @@ of Sol isometries.
 
 ## References
 
-* P. Scott, *The geometries of 3-manifolds*, Bull. London Math. Soc. 15 (1983),
+* P. Scott, _The geometries of 3-manifolds_, Bull. London Math. Soc. 15 (1983),
   401–487, Section 4, pp. 470–471 (Sol and its isometry group).
-* `TauCeti.Sol.exists_mfderiv_height_eq`: the height rigidity used here.
+* {name}`TauCeti.Sol.exists_mfderiv_height_eq`: the height rigidity used here.
 -/
 
 public noncomputable section

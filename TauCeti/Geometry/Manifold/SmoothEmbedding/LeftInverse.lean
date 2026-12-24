@@ -9,21 +9,24 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Differential
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth embeddings with a left inverse
 
-A `C^n` map between boundaryless manifolds with finite-dimensional target model, with `1 ≤ n`,
-which has a global `C¹` left inverse is a `C^n` embedding
-(`ContMDiff.isSmoothEmbedding_of_leftInverse`): it is an immersion by
-`ContMDiff.isImmersion_of_leftInverse`, and a continuous left inverse makes it a topological
+A $`C^n` map between boundaryless manifolds with finite-dimensional target model, with $`1 \le n`,
+which has a global $`C^1` left inverse is a $`C^n` embedding
+({forward}`ContMDiff.isSmoothEmbedding_of_leftInverse`): it is an immersion by
+{name}`ContMDiff.isImmersion_of_leftInverse`, and a continuous left inverse makes it a topological
 embedding. For example, a smooth section of a smooth fibre bundle is a smooth embedding; in
-particular the zero section of a `C^n` vector bundle with finite-dimensional base model and fibre is
-a `C^n` embedding (`Bundle.isSmoothEmbedding_zeroSection`), bundled as
-`Bundle.zeroSectionSmoothEmbedding`.
+particular the zero section of a $`C^n` vector bundle with finite-dimensional base model and fibre
+is a $`C^n` embedding ({forward}`Bundle.isSmoothEmbedding_zeroSection`), bundled as
+{forward}`Bundle.zeroSectionSmoothEmbedding`.
 
-The inclusion of a point, read as a constant map from a trivial model space, is a
-smooth embedding (`TauCeti.isSmoothEmbedding_const_of_subsingleton`). This exhibits a point as a
+The inclusion of a point, read as a constant map from a trivial model space, is a smooth embedding
+({forward}`TauCeti.isSmoothEmbedding_const_of_subsingleton`). This exhibits a point as a
 zero-dimensional embedded submanifold.
 -/
 
@@ -42,8 +45,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   {n : ℕ∞ω} [I.Boundaryless] [J.Boundaryless] [IsManifold I n M] [IsManifold J n N]
   {f : M → N}
 
-/-- A `C^n` map between boundaryless manifolds, with `1 ≤ n`, which has a `C¹` left inverse is a
-`C^n` embedding. For example, a smooth section of a smooth fibre bundle is a smooth embedding. -/
+/-- A $`C^n` map between boundaryless manifolds, with $`1 \le n`, which has a $`C^1` left inverse is
+a $`C^n` embedding. For example, a smooth section of a smooth fibre bundle is a smooth embedding. -/
 theorem ContMDiff.isSmoothEmbedding_of_leftInverse [FiniteDimensional 𝕜 E'] {g : N → M}
     (hf : ContMDiff I J n f)
     (hn : 1 ≤ n) (hg : ContMDiff J I 1 g) (hgf : LeftInverse g f) :
@@ -51,8 +54,8 @@ theorem ContMDiff.isSmoothEmbedding_of_leftInverse [FiniteDimensional 𝕜 E'] {
   ⟨hf.isImmersion_of_leftInverse hn (fun _ ↦ (hg _).mdifferentiableAt one_ne_zero) hgf,
     hgf.isEmbedding hg.continuous hf.continuous⟩
 
-/-- The zero section of a `C^n` vector bundle, over a boundaryless manifold with finite-dimensional
-model and with finite-dimensional model fibre, is a `C^n` embedding for `1 ≤ n`: the bundle
+/-- The zero section of a $`C^n` vector bundle, over a boundaryless manifold with finite-dimensional
+model and with finite-dimensional model fibre, is a $`C^n` embedding for $`1 \le n`: the bundle
 projection is a smooth left inverse. -/
 theorem Bundle.isSmoothEmbedding_zeroSection [FiniteDimensional 𝕜 E] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F] (V : M → Type*)
@@ -63,8 +66,8 @@ theorem Bundle.isSmoothEmbedding_zeroSection [FiniteDimensional 𝕜 E] {F : Typ
   (contMDiff_zeroSection 𝕜 V).isSmoothEmbedding_of_leftInverse hn (contMDiff_proj V)
     fun _ ↦ rfl
 
-/-- The zero section of a `C^n` vector bundle, as a bundled smooth embedding
-(`Bundle.isSmoothEmbedding_zeroSection`). -/
+/-- The zero section of a $`C^n` vector bundle, as a bundled smooth embedding
+({name}`Bundle.isSmoothEmbedding_zeroSection`). -/
 def Bundle.zeroSectionSmoothEmbedding [FiniteDimensional 𝕜 E] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F] (V : M → Type*)
     [TopologicalSpace (Bundle.TotalSpace F V)] [∀ x, AddCommMonoid (V x)] [∀ x, Module 𝕜 (V x)]
@@ -82,9 +85,9 @@ theorem Bundle.coe_zeroSectionSmoothEmbedding [FiniteDimensional 𝕜 E] {F : Ty
     ⇑(Bundle.zeroSectionSmoothEmbedding (I := I) V hn) = Bundle.zeroSection F V := by
   rw [Bundle.zeroSectionSmoothEmbedding, TauCeti.SmoothEmbedding.coe_ofIsSmoothEmbedding]
 
-/-- The inclusion of a point `y`, read as a constant map from a trivial model space, is a `C^n`
-embedding for `1 ≤ n`: the constant map back to the unique point of the source is a smooth left
-inverse. -/
+/-- The inclusion of a point {lean}`y`, read as a constant map from a trivial model space, is a
+$`C^n` embedding for $`1 \le n`: the constant map back to the unique point of the source is a smooth
+left inverse. -/
 theorem TauCeti.isSmoothEmbedding_const_of_subsingleton [FiniteDimensional 𝕜 E'] [Subsingleton E]
     (hn : 1 ≤ n) (y : N) : Manifold.IsSmoothEmbedding 𝓘(𝕜, E) J n (fun _ : E ↦ y) :=
   contMDiff_const.isSmoothEmbedding_of_leftInverse hn (contMDiff_const (c := (0 : E)))

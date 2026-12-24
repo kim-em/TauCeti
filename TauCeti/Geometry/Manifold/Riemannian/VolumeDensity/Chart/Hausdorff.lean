@@ -8,15 +8,17 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.MetricBridge
 public import TauCeti.MeasureTheory.Measure.Haar.Lipschitz
 
+set_option doc.verso true
+
 /-!
 # Local comparison of Riemannian and tangent Hausdorff measures
 
-On a sufficiently small chart neighborhood, normalized Hausdorff measures in any
-degree are comparable with the measures in the tangent norm at the chart center.
-The comparison factors are arbitrarily close to one. This uses the pairwise
-bi-Lipschitz chart estimate
-`exists_open_lipschitzOnWith_extChartAt_tangentSpace_and_leftInvOn` of `MetricBridge` and
-Lipschitz distortion of Hausdorff measure. See Federer, *Geometric Measure Theory*, §2.10.
+On a sufficiently small chart neighborhood, normalized Hausdorff measures in any degree are
+comparable with the measures in the tangent norm at the chart center. The comparison factors are
+arbitrarily close to one. This uses the pairwise bi-Lipschitz chart estimate
+{name (full := TauCeti.Manifold.exists_open_lipschitzOnWith_extChartAt_tangentSpace_and_leftInvOn)}`exists_open_lipschitzOnWith_extChartAt_tangentSpace_and_leftInvOn`
+of {module}`TauCeti.Geometry.Manifold.Riemannian.MetricBridge` and Lipschitz distortion of Hausdorff
+measure. See Federer, _Geometric Measure Theory_, §2.10.
 -/
 
 public noncomputable section
@@ -34,7 +36,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace M] [BorelSpace M]
 
 /-- In every degree, normalized Hausdorff measure on all subsets of a common chart
-neighborhood compares to tangent Hausdorff measure with distortion at most `r ^ d`
+neighborhood compares to tangent Hausdorff measure with distortion at most $`r^d`
 in both directions. The target norm is the Riemannian norm at the chart center. -/
 theorem exists_open_euclideanHausdorffMeasure_image_le_mul_and_ge_extChartAt_tangentSpace
     (x : M) [MeasurableSpace (TangentSpace I x)] [BorelSpace (TangentSpace I x)]

@@ -12,60 +12,64 @@ import TauCeti.Analysis.Calculus.Sard.LowDimension
 import TauCeti.Analysis.Calculus.Sard.OutermostStratum
 import TauCeti.Geometry.Manifold.RegularValue.ManifoldLevel
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sard's theorem for maps between manifolds of arbitrary dimensions
 
-Let `f : M → N` be a map between real manifolds modelled on finite-dimensional spaces `E` and
-`E'`, of dimensions `m` and `n`, with `M` Lindelöf (for instance second countable). This file
-proves that the critical values of `f`, the images of the points where `mfderiv I J f` is not
-surjective, form a null set of `N`: their image in every chart of `N` is null for every Haar
-measure on `E'` (`TauCeti.IsNullSet`). No measure on `N` itself is chosen. The regularity needed
-depends on the dimensions.
+Let $`f : M \to N` be a map between real manifolds modelled on finite-dimensional spaces $`E` and
+$`E'`, of dimensions $`m` and $`n`, with $`M` Lindelöf (for instance second countable). This file
+proves that the critical values of $`f`, the images of the points where
+$`\operatorname{mfderiv}(I, J, f)` is not surjective, form a null set of $`N`: their image in every
+chart of $`N` is null for every Haar measure on $`E'` ({name}`TauCeti.IsNullSet`). No measure on
+$`N` itself is chosen. The regularity needed depends on the dimensions.
 
-* If `m < n`, every point is critical and the whole image of a differentiable map is null; here
-  `M` and `N` may have boundary or corners.
-* In general, a `C^k` map with `k > m - n` and `k ≥ 1` suffices, in particular a smooth map. This
-  is the sharp regularity of Sard's theorem: Whitney's example shows that a `C¹` function on the
-  plane can have critical values of positive measure.
+* If $`m < n`, every point is critical and the whole image of a differentiable map is null; here
+  $`M` and $`N` may have boundary or corners.
+* In general, a $`C^k` map with $`k > m - n` and $`k \ge 1` suffices, in particular a smooth map.
+  This is the sharp regularity of Sard's theorem: Whitney's example shows that a $`C^1` function on
+  the plane can have critical values of positive measure.
 
-Each statement only asks for the regularity at the points of a given set `s` of critical points,
-so it applies to maps that are only defined, or only regular, on an open subset of `M`. Except in
-the first case, the points of `s` must be interior points of `M`. This is automatic when `M` has
+Each statement only asks for the regularity at the points of a given set $`s` of critical points,
+so it applies to maps that are only defined, or only regular, on an open subset of $`M`. Except in
+the first case, the points of $`s` must be interior points of $`M`. This is automatic when $`M` has
 empty intrinsic boundary, even if its model has corners.
 
-The proofs read `f` in pairs of extended charts and apply the corresponding theorem for maps
-between normed spaces (`TauCeti.addHaar_image_criticalPoints_eq_zero` and
-`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`). A countable family of charts
-covers `M` (`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`), and since nullity is
-tested in every chart of `N`, no comparison of target charts is needed. The equal-dimensional
+The proofs read $`f` in pairs of extended charts and apply the corresponding theorem for maps
+between normed spaces ({name}`TauCeti.addHaar_image_criticalPoints_eq_zero` and
+{name}`DifferentiableOn.addHaar_image_eq_zero_of_finrank_lt_finrank`). A countable family of charts
+covers $`M` ({name}`TauCeti.isNullSet_image_of_forall_addHaar_image_extChartAt`), and since nullity
+is tested in every chart of $`N`, no comparison of target charts is needed. The equal-dimensional
 case, which needs only first derivatives and allows boundary in the source, is
-`TauCeti.isNullSet_image_of_not_isRegularPoint`.
+{name (scope := "TauCeti.Geometry.Manifold.Sard.EqualDimension")}`TauCeti.isNullSet_image_of_not_isRegularPoint`.
 
 ## Main results
 
-* `TauCeti.isNullSet_image_of_finrank_lt_finrank`: the image of a differentiable map from a
+* {forward}`TauCeti.isNullSet_image_of_finrank_lt_finrank`: the image of a differentiable map from a
   manifold of smaller dimension is null.
-* `MDifferentiable.finrank_le_finrank_of_surjective`: a differentiable surjection from a Lindelöf
-  manifold onto a nonempty manifold forces `dim N ≤ dim M`.
-* `ContMDiff.finrank_sub_le_finrank_of_isRegularValue_of_surjOn_fiber`: a `C¹` map from a
-  Lindelöf manifold onto a nonempty regular fibre forces `dim P - dim B ≤ dim M`.
-* `MDifferentiableOn.isNullSet_image_of_dimH_lt_finrank`: the image of a subset of a normed space
-  of Hausdorff dimension below `dim N`, under a map to `N` differentiable within it, is null.
-* `TauCeti.isNullSet_image_of_not_isRegularPoint_of_isInteriorPoint`: Sard's theorem on a set
-  of interior critical points, for an arbitrary model with corners.
-* `TauCeti.isNullSet_image_of_not_isRegularPoint_of_contMDiffAt`: Sard's theorem at the sharp
-  regularity `k > m - n`, `k ≥ 1`, for arbitrary dimensions and a boundaryless source
-  (`BoundarylessManifold I M`).
-* `ContMDiff.isNullSet_image_criticalPoints` and `ContMDiff.dense_isRegularValue`: the critical
-  values of such a map with boundaryless source (`BoundarylessManifold I M`) are null, and its
-  regular values are dense.
+* {forward}`MDifferentiable.finrank_le_finrank_of_surjective`: a differentiable surjection from a
+  Lindelöf manifold onto a nonempty manifold forces $`\dim N \le \dim M`.
+* {forward}`ContMDiff.finrank_sub_le_finrank_of_isRegularValue_of_surjOn_fiber`: a $`C^1` map from a
+  Lindelöf manifold onto a nonempty regular fibre forces $`\dim P - \dim B \le \dim M`.
+* {forward}`MDifferentiableOn.isNullSet_image_of_dimH_lt_finrank`: the image of a subset of a normed
+  space of Hausdorff dimension below $`\dim N`, under a map to $`N` differentiable within it, is
+  null.
+* {forward}`TauCeti.isNullSet_image_of_not_isRegularPoint_of_isInteriorPoint`: Sard's theorem on a
+  set of interior critical points, for an arbitrary model with corners.
+* {forward}`TauCeti.isNullSet_image_of_not_isRegularPoint_of_contMDiffAt`: Sard's theorem at the
+  sharp regularity $`k > m - n`, $`k \ge 1`, for arbitrary dimensions and a boundaryless source
+  ({name}`BoundarylessManifold` for $`I` and $`M`).
+* {forward}`ContMDiff.isNullSet_image_criticalPoints` and {forward}`ContMDiff.dense_isRegularValue`:
+  the critical values of such a map with boundaryless source ({name}`BoundarylessManifold` for $`I`
+  and $`M`) are null, and its regular values are dense.
 
 ## References
 
-* A. Sard, *The measure of the critical values of differentiable maps*, Bull. Amer. Math. Soc.
+* A. Sard, _The measure of the critical values of differentiable maps_, Bull. Amer. Math. Soc.
   48 (1942), 883–890.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 6.10 and its proof (passage from coordinates to manifolds).
 -/
 
@@ -90,9 +94,9 @@ section LowDimension
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
 omit [FiniteDimensional ℝ E'] in
-/-- **Sard's theorem when the source has smaller dimension.** If the model of `M` has smaller
-dimension than the model of `N` and `f` is differentiable at every point of `s`, then `f '' s` is
-null in `N`. Both manifolds may have boundary or corners. -/
+/-- *Sard's theorem when the source has smaller dimension.* If the model of {lean}`M` has smaller
+dimension than the model of {lean}`N` and {lean}`f` is differentiable at every point of {lean}`s`,
+then $`f '' s` is null in {lean}`N`. Both manifolds may have boundary or corners. -/
 theorem isNullSet_image_of_finrank_lt_finrank (hdim : finrank ℝ E < finrank ℝ E')
     (hf : ∀ x ∈ s, MDifferentiableAt I J f x) : IsNullSet J (f '' s) := by
   refine isNullSet_image_of_forall_addHaar_image_extChartAt (I := I) fun x₀ y₀ μ _ ↦ ?_
@@ -125,8 +129,8 @@ theorem _root_.MDifferentiable.finrank_le_finrank_of_surjective [Nonempty N]
   exact Set.not_nonempty_empty hdense.nonempty
 
 omit [FiniteDimensional ℝ E'] in
-/-- A map from a real normed space to a manifold modelled on `E'` that is differentiable within a
-set of Hausdorff dimension below `dim E'` sends that set to a null set. -/
+/-- A map from a real normed space to a manifold modelled on {lean}`E'` that is differentiable
+within a set of Hausdorff dimension below $`\dim E'` sends that set to a null set. -/
 theorem _root_.MDifferentiableOn.isNullSet_image_of_dimH_lt_finrank {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {g : F → N} {t : Set F}
     (hg : MDifferentiableOn 𝓘(ℝ, F) J g t) (ht : dimH t < finrank ℝ E') :
@@ -151,8 +155,9 @@ variable {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
 
 omit [FiniteDimensional ℝ E] [LindelofSpace M] [FiniteDimensional ℝ E'] [MeasurableSpace E']
   [BorelSpace E'] in
-/-- At a non-regular point where `f` is `C^n`, `n ≠ 0`, the coordinate expression of `f` in charts
-containing the interior point and its image is `C^n` and has nonsurjective derivative. -/
+/-- At a non-regular point where {lean}`f` is $`C^n`, $`n \ne 0`, the coordinate expression of
+{lean}`f` in charts containing the interior point and its image is $`C^n` and has nonsurjective
+derivative. -/
 private theorem contDiffAt_and_not_surjective_fderiv_extChartAt (hn : n ≠ 0) {x₀ x : M} {y₀ : N}
     (hf : ContMDiffAt I J n f x) (hreg : ¬ IsRegularPoint I J f x)
     (hxi : I.IsInteriorPoint x)
@@ -171,10 +176,10 @@ private theorem contDiffAt_and_not_surjective_fderiv_extChartAt (hn : n ≠ 0) {
   simpa only [fderivWithin_of_mem_nhds hnhds] using h.not.mp hreg
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- Transfer of a Sard theorem for maps between normed spaces to manifolds. If every map `E → E'`
-that is `C^n` at the points of a set `U` sends the points of `U` where its derivative is not
+/-- Transfer of a Sard theorem for maps between normed spaces to manifolds. If every map $`E \to E'`
+that is $`C^n` at the points of a set $`U` sends the points of $`U` where its derivative is not
 surjective to a Haar-null set, then the same holds for sets of interior critical points of maps
-between manifolds modelled on `E` and `E'`. -/
+between manifolds modelled on {lean}`E` and {lean}`E'`. -/
 private theorem isNullSet_image_of_forall_addHaar_image_criticalPoints (hn : n ≠ 0)
     (hflat : ∀ (g : E → E') (U : Set E) (μ : Measure E') [μ.IsAddHaarMeasure],
       (∀ z ∈ U, ContDiffAt ℝ n g z) → μ (g '' (U ∩ {z | ¬ Surjective (fderiv ℝ g z)})) = 0)
@@ -194,9 +199,9 @@ private theorem isNullSet_image_of_forall_addHaar_image_criticalPoints (hn : n �
     fun z hz ↦ (key z hz).1)
   exact ⟨hz, (key z hz).2⟩
 
-/-- **Sard's theorem on the interior.** For a Lindelöf manifold with any model with corners,
-a set of interior critical points where `f` is `C^k` has null image if
-`k > dim M - dim N` and `k ≥ 1`. No boundarylessness assumption is made on either model. -/
+/-- *Sard's theorem on the interior.* For a Lindelöf manifold with any model with corners,
+a set of interior critical points where {lean}`f` is $`C^k` has null image if
+$`k > \dim M - \dim N` and $`k \ge 1`. No boundarylessness assumption is made on either model. -/
 theorem isNullSet_image_of_not_isRegularPoint_of_isInteriorPoint
     (hk : ((finrank ℝ E - finrank ℝ E' + 1 : ℕ) : ℕ∞ω) ≤ n)
     (hf : ∀ x ∈ s, ContMDiffAt I J n f x) (hs : ∀ x ∈ s, ¬ IsRegularPoint I J f x)
@@ -211,10 +216,10 @@ section Boundaryless
 
 variable [BoundarylessManifold I M] {n : ℕ∞ω} [IsManifold I n M] [IsManifold J n N]
 
-/-- **Sard's theorem.** Let `M` be a boundaryless Lindelöf manifold modelled on a space of
-dimension `m` and `N` a manifold modelled on a space of dimension `n`. If `f` is `C^k` at every
-point of `s` with `k > m - n` and `k ≥ 1`, and no point of `s` is regular, then `f '' s` is null in
-`N`. This is the sharp regularity of Sard's theorem. -/
+/-- *Sard's theorem.* Let {lean}`M` be a boundaryless Lindelöf manifold modelled on a space of
+dimension $`m` and {lean}`N` a manifold modelled on a space of dimension {lean}`n`. If {lean}`f` is
+$`C^k` at every point of {lean}`s` with $`k > m - n` and $`k \ge 1`, and no point of {lean}`s` is
+regular, then $`f '' s` is null in {lean}`N`. This is the sharp regularity of Sard's theorem. -/
 theorem isNullSet_image_of_not_isRegularPoint_of_contMDiffAt
     (hk : ((finrank ℝ E - finrank ℝ E' + 1 : ℕ) : ℕ∞ω) ≤ n)
     (hf : ∀ x ∈ s, ContMDiffAt I J n f x) (hs : ∀ x ∈ s, ¬ IsRegularPoint I J f x) :
@@ -222,18 +227,18 @@ theorem isNullSet_image_of_not_isRegularPoint_of_contMDiffAt
   isNullSet_image_of_not_isRegularPoint_of_isInteriorPoint hk hf hs
     fun _ _ ↦ BoundarylessManifold.isInteriorPoint
 
-/-- **Sard's theorem.** The critical values of a `C^k` map from a boundaryless Lindelöf manifold
-of dimension `m` to a manifold of dimension `n` form a null set when `k > m - n` and `k ≥ 1`, in
-particular when the map is smooth. -/
+/-- *Sard's theorem.* The critical values of a $`C^k` map from a boundaryless Lindelöf manifold of
+dimension $`m` to a manifold of dimension {lean}`n` form a null set when $`k > m - n` and
+$`k \ge 1`, in particular when the map is smooth. -/
 theorem _root_.ContMDiff.isNullSet_image_criticalPoints (hf : ContMDiff I J n f)
     (hk : ((finrank ℝ E - finrank ℝ E' + 1 : ℕ) : ℕ∞ω) ≤ n) :
     IsNullSet J (f '' {x | ¬ IsRegularPoint I J f x}) :=
   isNullSet_image_of_not_isRegularPoint_of_contMDiffAt hk (fun x _ ↦ hf x) fun _ hx ↦ hx
 
 omit [MeasurableSpace E'] [BorelSpace E'] in
-/-- The regular values of a `C^k` map from a boundaryless Lindelöf manifold of dimension `m` to a
-manifold of dimension `n` are dense when `k > m - n` and `k ≥ 1`, in particular when the map is
-smooth. -/
+/-- The regular values of a $`C^k` map from a boundaryless Lindelöf manifold of dimension $`m` to a
+manifold of dimension {lean}`n` are dense when $`k > m - n` and $`k \ge 1`, in particular when the
+map is smooth. -/
 theorem _root_.ContMDiff.dense_isRegularValue (hf : ContMDiff I J n f)
     (hk : ((finrank ℝ E - finrank ℝ E' + 1 : ℕ) : ℕ∞ω) ≤ n) :
     Dense {y | IsRegularValue I J f y} := by
@@ -251,10 +256,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {n : ℕ∞ω} [IsManifold K n P] [IsManifold J n N] {ι : P → M}
 
 omit [FiniteDimensional ℝ E] [LindelofSpace M] in
-/-- **Sard's theorem along a boundaryless submanifold.** Let `ι : P → M` be a `C^k` map from a
-boundaryless Lindelöf manifold `P` of dimension at most `p`, and `f` a map that is `C^k` and
-critical at every point of `s`. Then `f ∘ ι` maps `ι ⁻¹' s` to a null set when `k > p - dim N` and
-`k ≥ 1`. -/
+/-- *Sard's theorem along a boundaryless submanifold.* Let $`\iota : P \to M` be a $`C^k` map from a
+boundaryless Lindelöf manifold {lean}`P` of dimension at most {lean}`p`, and {lean}`f` a map that is
+$`C^k` and critical at every point of {lean}`s`. Then $`f \circ \iota` maps {lean}`ι ⁻¹' s` to a
+null set when $`k > p - \dim N` and $`k \ge 1`. -/
 theorem isNullSet_image_comp_of_not_isRegularPoint (hι : ContMDiff K I n ι) {p : ℕ}
     (hp : finrank ℝ F ≤ p) (hk : ((p - finrank ℝ E' + 1 : ℕ) : ℕ∞ω) ≤ n)
     (hf : ∀ x ∈ s, ContMDiffAt I J n f x) (hs : ∀ x ∈ s, ¬ IsRegularPoint I J f x) :
@@ -268,11 +273,11 @@ end Restriction
 
 section RegularFiber
 
-/-- **Dimension lower bound for a smooth surjection onto a nonempty regular fibre.** If `p : P → B`
-is `C¹` from a finite-dimensional real manifold `P` modelled on a boundaryless model with corners
-to a finite-dimensional real manifold `B`, `c : B` is a regular value of `p` with nonempty fibre,
-and `θ : M → P` is a `C¹` map from a Lindelöf manifold surjecting onto `p ⁻¹' {c}`, then
-`finrank ℝ EP - finrank ℝ EB ≤ finrank ℝ EM`. -/
+/-- *Dimension lower bound for a smooth surjection onto a nonempty regular fibre.* If $`p : P \to B`
+is $`C^1` from a finite-dimensional real manifold {lean}`P` modelled on a boundaryless model with
+corners to a finite-dimensional real manifold {lean}`B`, $`c : B` is a regular value of {lean}`p`
+with nonempty fibre, and $`\theta : M \to P` is a $`C^1` map from a Lindelöf manifold surjecting
+onto {lean}`p ⁻¹' {c}`, then {lean}`finrank ℝ EP - finrank ℝ EB ≤ finrank ℝ EM`. -/
 theorem _root_.ContMDiff.finrank_sub_le_finrank_of_isRegularValue_of_surjOn_fiber
     {EP : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [FiniteDimensional ℝ EP]
     {HP : Type*} [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP} [IP.Boundaryless]

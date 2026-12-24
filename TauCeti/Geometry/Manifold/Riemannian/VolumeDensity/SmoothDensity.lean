@@ -8,42 +8,47 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.ChangeOfVariables
 public import TauCeti.Geometry.Manifold.Measure.SmoothDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemannian volume has a smooth positive density
 
-Let `M` be a boundaryless manifold modelled on a finite-dimensional real normed space `E`, with a
-smooth Riemannian metric. In a chart `e` of the maximal smooth atlas of `M`, not only in a
-preferred chart, the Riemannian volume reads as `ρ(y) dy` with
+Let $`M` be a boundaryless manifold modelled on a finite-dimensional real normed space $`E`, with a
+smooth Riemannian metric. In a chart $`e` of the maximal smooth atlas of $`M`, not only in a
+preferred chart, the Riemannian volume reads as $`\rho(y) dy` with
 
-`ρ(y) = c · √(det ⟪∂ᵢ, ∂ⱼ⟫_{e⁻¹ y})`,
+$`\rho(y) = c \cdot \sqrt{\det \langle \partial_i, \partial_j \rangle_{e^{-1}(y)}}`,
 
-the square root of the Gram determinant of the coordinate vectors `d(e⁻¹)_y (bᵢ)` of a basis `b`
-of `E` (the Riemannian Jacobian `TauCeti.riemannianJacobian b e.symm`), times the constant `c`
-comparing the Haar measure of `b` with the measure `volume` on `E`. This density is smooth and
-positive on the chart target, since `e⁻¹` is a diffeomorphism there. So the Riemannian volume has
-a smooth positive density (`TauCeti.hasSmoothPositiveDensity_riemannianVolume`), and the results
-on manifolds that are stated for such a measure, such as formal adjoints of pseudodifferential
-operators and their realizations in `L²`, apply to the Riemannian volume. Since every σ-compact
-Hausdorff manifold carries a smooth metric, it carries a locally finite measure with a smooth
-positive density (`TauCeti.exists_hasSmoothPositiveDensity`). Comparing with such a reference
-measure shows that, on a second countable Hausdorff manifold, a measure has a smooth positive
-density as soon as it has one in the preferred chart at every point
-(`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`), as for a product of two such measures.
+the square root of the Gram determinant of the coordinate vectors $`d(e^{-1})_y (b_i)` of a basis
+$`b` of $`E` (the Riemannian Jacobian $`\operatorname{riemannianJacobian}(b, e^{-1})`), times the
+constant $`c` comparing the Haar measure of $`b` with the measure
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` on $`E`. This density is smooth and
+positive on the chart target, since $`e^{-1}` is a diffeomorphism there. So the Riemannian volume
+has a smooth positive density ({forward}`TauCeti.hasSmoothPositiveDensity_riemannianVolume`), and
+the results on manifolds that are stated for such a measure, such as formal adjoints of
+pseudodifferential operators and their realizations in $`L^2`, apply to the Riemannian volume. Since
+every σ-compact Hausdorff manifold carries a smooth metric, it carries a locally finite measure with
+a smooth positive density ({forward}`TauCeti.exists_hasSmoothPositiveDensity`). Comparing with such
+a reference measure shows that, on a second countable Hausdorff manifold, a measure has a smooth
+positive density as soon as it has one in the preferred chart at every point
+({forward}`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`), as for a product of two such
+measures.
 
 ## Main results
 
-* `TauCeti.hasSmoothPositiveDensity_riemannianVolume`: the Riemannian volume of a smooth metric
+* {forward}`TauCeti.hasSmoothPositiveDensity_riemannianVolume`: the Riemannian volume of a smooth
+  metric has a smooth positive density.
+* {forward}`TauCeti.exists_hasSmoothPositiveDensity`: a σ-compact Hausdorff manifold carries a
+  locally finite measure with a smooth positive density.
+* {forward}`TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`: on a second countable Hausdorff
+  manifold, a measure that reads as a smooth positive density in the preferred chart at every point
   has a smooth positive density.
-* `TauCeti.exists_hasSmoothPositiveDensity`: a σ-compact Hausdorff manifold carries a locally
-  finite measure with a smooth positive density.
-* `TauCeti.hasSmoothPositiveDensity_of_forall_chartAt`: on a second countable Hausdorff manifold,
-  a measure that reads as a smooth positive density in the preferred chart at every point has a
-  smooth positive density.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 2.44 (the Riemannian density in coordinates).
 -/
 
@@ -66,11 +71,11 @@ variable [LindelofSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(�
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, E) ∞ E (fun x : M ↦ TangentSpace 𝓘(ℝ, E) x)]
 
-/-- **The Riemannian volume has a smooth positive density.** For a smooth Riemannian metric on a
-boundaryless manifold modelled on a finite-dimensional real normed space `E`, in every chart `e`
-of the maximal atlas the Riemannian volume is `ρ(y) dy` for a smooth positive function `ρ` on the
-chart target, where `dy` is any additive Haar measure `volume` on `E`: `ρ` is a constant multiple
-of the Riemannian Jacobian of `e⁻¹`. -/
+/-- *The Riemannian volume has a smooth positive density.* For a smooth Riemannian metric on a
+boundaryless manifold modelled on a finite-dimensional real normed space {lean}`E`, in every chart
+{lean}`e` of the maximal atlas the Riemannian volume is $`\rho(y) dy` for a smooth positive function
+$`\rho` on the chart target, where $`dy` is any additive Haar measure {name}`volume` on {lean}`E`:
+$`\rho` is a constant multiple of the Riemannian Jacobian of $`e^{-1}`. -/
 theorem hasSmoothPositiveDensity_riemannianVolume [MeasureSpace E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] :
     HasSmoothPositiveDensity E (riemannianVolume 𝓘(ℝ, E) M) := by
@@ -106,7 +111,7 @@ theorem hasSmoothPositiveDensity_riemannianVolume [MeasureSpace E] [BorelSpace E
 
 end RiemannianVolume
 
-/-- **Smooth positive densities exist.** A σ-compact Hausdorff manifold without boundary carries a
+/-- *Smooth positive densities exist.* A σ-compact Hausdorff manifold without boundary carries a
 locally finite measure with a smooth positive density: the Riemannian volume of a smooth metric.
 On a compact manifold such a measure is finite. -/
 theorem exists_hasSmoothPositiveDensity [MeasureSpace E] [BorelSpace E]
@@ -121,13 +126,13 @@ theorem exists_hasSmoothPositiveDensity [MeasureSpace E] [BorelSpace E]
     IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := 𝓘(ℝ, E)) (n := ∞)
   exact ⟨riemannianVolume 𝓘(ℝ, E) M, hasSmoothPositiveDensity_riemannianVolume, inferInstance⟩
 
-/-- **Smooth positive densities are detected in the preferred charts.** On a second countable
-Hausdorff manifold without boundary, a measure `μ` has a smooth positive density as soon as it
-reads in the preferred chart at every point as `w(y) dy` on the chart target, for a function `w`
-smooth and positive there; the charts of the whole maximal atlas need not be tested. Indeed `μ` is
-then a smooth positive multiple of a reference measure with a smooth positive density
-(`TauCeti.exists_hasSmoothPositiveDensity`,
-`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt`). -/
+/-- *Smooth positive densities are detected in the preferred charts.* On a second countable
+Hausdorff manifold without boundary, a measure {lean}`μ` has a smooth positive density as soon as it
+reads in the preferred chart at every point as $`w(y)\, dy` on the chart target, for a function $`w`
+smooth and positive there; the charts of the whole maximal atlas need not be tested. Indeed
+{lean}`μ` is then a smooth positive multiple of a reference measure with a smooth positive density
+({name}`TauCeti.exists_hasSmoothPositiveDensity`,
+{name}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity_of_forall_chartAt`). -/
 theorem hasSmoothPositiveDensity_of_forall_chartAt [MeasureSpace E] [BorelSpace E]
     [(volume : Measure E).IsAddHaarMeasure] [T2Space M] [SecondCountableTopology M]
     {μ : Measure M}

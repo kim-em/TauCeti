@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Star.Basic
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 import TauCeti.Topology.MetricSpace.LocalToGlobalInjectivity
 
+set_option doc.verso true
+
 /-!
 # From starwise injectivity to global secant embeddings
 
@@ -25,9 +27,9 @@ it does not establish starwise injectivity or the existence of a smooth triangul
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966),
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966),
   Chapter II, Section 9 (secant approximation), and Theorems 10.5–10.6.
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section

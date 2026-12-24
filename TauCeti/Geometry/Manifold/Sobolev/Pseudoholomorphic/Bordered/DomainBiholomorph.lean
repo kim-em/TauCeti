@@ -9,51 +9,57 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.MaximalAtlas
 public import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Bordered
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.Comp
 import TauCeti.Geometry.Manifold.Sobolev.LocalMap.SourceDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak pseudoholomorphic maps up to the boundary under biholomorphisms of the domain
 
-Let `f : X' → X` be a biholomorphism of Riemann surfaces with boundary, that is a structomorphism
-for `TauCeti.borderedHolomorphicGroupoid`. It is smooth up to the boundary
-(`Structomorph.contMDiff_borderedHolomorphic`) and its differential is complex linear, also at
-boundary points (`Structomorph.mfderiv_ofBorderedHolomorphic_apply`). A domain-dependent almost
-complex structure `J` on `M` parametrized by `X` reparametrizes to `J ∘ f`
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.compStructomorph`), and an inhomogeneous term `ν`
-to `f^* ν`, `(x, y) ↦ ν(f x, y) ∘ df_x` (`TauCeti.InhomogeneousTerm.compStructomorph`). The weak
-pseudoholomorphic equation up to the boundary is invariant: `u` is weakly pseudoholomorphic up to
-the boundary on `s` for `(J, ν)` exactly when `u ∘ f` is on `f ⁻¹' s` for `(J ∘ f, f^* ν)`
-(`Structomorph.isWeakPseudoholomorphicOnBordered_comp_iff`). Since `f` maps the boundary of `X'`
-onto the boundary of `X`, the boundary condition `u(∂X) ⊆ ι(L)` is unchanged, with the same `ι`
-(`Structomorph.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_iff`).
+Let $`f : X' \to X` be a biholomorphism of Riemann surfaces with boundary, that is a structomorphism
+for {name}`TauCeti.borderedHolomorphicGroupoid`. It is smooth up to the boundary
+({name}`Structomorph.contMDiff_borderedHolomorphic`) and its differential is complex linear, also at
+boundary points ({name}`Structomorph.mfderiv_ofBorderedHolomorphic_apply`). A domain-dependent
+almost complex structure $`J` on $`M` parametrized by $`X` reparametrizes to $`J \circ f`
+({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.compStructomorph`), and an inhomogeneous
+term $`\nu` to `f^* ν`, $`(x, y) \mapsto \nu(f x, y) \circ df_x`
+({forward}`TauCeti.InhomogeneousTerm.compStructomorph`). The weak pseudoholomorphic equation up to
+the boundary is invariant: $`u` is weakly pseudoholomorphic up to the boundary on $`s` for
+$`(J, \nu)` exactly when $`u \circ f` is on {forward_lean}`f ⁻¹' s` for `(J ∘ f, f^* ν)`
+({forward}`Structomorph.isWeakPseudoholomorphicOnBordered_comp_iff`). Since $`f` maps the boundary
+of $`X'` onto the boundary of $`X`, the boundary condition $`u(\partial X) \subseteq \iota(L)` is
+unchanged, with the same $`\iota`
+({forward}`Structomorph.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_iff`).
 
 The proof is that of `Diffeomorph.isWeakPseudoholomorphicOn_comp_diffeomorph_iff` for surfaces
-without boundary. The bordered holomorphic charts of `X'` are exactly the charts `f ≫ φ` for
-bordered holomorphic charts `φ` of `X`. In such a pair of charts the extended charts satisfy
-`f ∘ (φ'.extend)⁻¹ = φ.extend⁻¹`, so the coordinate expressions of `u` and `u ∘ f` coincide, and
-so do the structures and the terms read in the charts
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp`,
-`TauCeti.InhomogeneousTerm.chartTermExtend_comp`). No change of variables in the plane is needed.
+without boundary. The bordered holomorphic charts of $`X'` are exactly the charts $`f \gg \varphi`
+for bordered holomorphic charts $`\varphi` of $`X`. In such a pair of charts the extended charts
+satisfy `f ∘ (φ'.extend)⁻¹ = φ.extend⁻¹`, so the coordinate expressions of $`u` and $`u \circ f`
+coincide, and so do the structures and the terms read in the charts
+({name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp`,
+{name}`TauCeti.InhomogeneousTerm.chartTermExtend_comp`). No change of variables in the plane is
+needed.
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.compStructomorph`,
-  `TauCeti.InhomogeneousTerm.compStructomorph`: the transported structure `J ∘ f` and term `f^* ν`,
-  the latter linear in `ν`.
-* `Structomorph.isWeakPseudoholomorphicOnBordered_comp_iff`,
-  `Structomorph.isWeakPseudoholomorphicBordered_comp_iff`: **invariance under biholomorphisms of
-  the domain**, transporting `J` and `ν`.
-* `Structomorph.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_iff`,
-  `Structomorph.isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_comp_iff`: the same for the
-  boundary value problem.
-* `TauCeti.isWeakPseudoholomorphicOnBordered_const_zero_comp_iff`: for a structure independent of
-  the domain point and the zero term, nothing needs to be transported.
-* Check: on the closed upper half-plane, `u` and `z ↦ u (2 z)` are weak solutions of the same
-  autonomous homogeneous boundary value problem together
-  (`TauCeti.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_twoMul_iff`).
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.compStructomorph`,
+  {forward}`TauCeti.InhomogeneousTerm.compStructomorph`: the transported structure $`J \circ f` and
+  term `f^* ν`, the latter linear in $`\nu`.
+* {forward}`Structomorph.isWeakPseudoholomorphicOnBordered_comp_iff`,
+  {forward}`Structomorph.isWeakPseudoholomorphicBordered_comp_iff`: *invariance under
+  biholomorphisms of the domain*, transporting $`J` and $`\nu`.
+* {forward}`Structomorph.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_iff`,
+  {forward}`Structomorph.isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_comp_iff`: the same
+  for the boundary value problem.
+* {forward}`TauCeti.isWeakPseudoholomorphicOnBordered_const_zero_comp_iff`: for a structure
+  independent of the domain point and the zero term, nothing needs to be transported.
+* Check: on the closed upper half-plane, $`u` and $`z \mapsto u (2 z)` are weak solutions of the
+  same autonomous homogeneous boundary value problem together
+  ({forward}`TauCeti.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_twoMul_iff`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.1 and 3.1 and Appendix B.4.
 -/
 
@@ -76,15 +82,15 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ClosedUpperHalfPlane X]
 
 namespace ContMDiffAlmostComplexStructureFamily
 
-/-- The reparametrization `J ∘ f` of a domain-dependent almost complex structure along a
-biholomorphism `f : X' → X` of Riemann surfaces with boundary. -/
+/-- The reparametrization $`J \circ f` of a domain-dependent almost complex structure along a
+biholomorphism $`f : X' \to X` of Riemann surfaces with boundary. -/
 def compStructomorph
     (J : ContMDiffAlmostComplexStructureFamily I M closedUpperHalfPlaneModel X ℓ)
     (f : Structomorph borderedHolomorphicGroupoid X' X) :
     ContMDiffAlmostComplexStructureFamily I M closedUpperHalfPlaneModel X' ℓ :=
   J.comp ⟨f.toHomeomorph, f.contMDiff_borderedHolomorphic (by exact_mod_cast le_top)⟩
 
-/-- The reparametrized structure at `(x, y)` is the structure at `(f x, y)`. -/
+/-- The reparametrized structure at $`(x, y)` is the structure at `(f x, y)`. -/
 @[simp]
 theorem compStructomorph_toEndomorphism_apply
     (J : ContMDiffAlmostComplexStructureFamily I M closedUpperHalfPlaneModel X ℓ)
@@ -107,9 +113,9 @@ namespace InhomogeneousTerm
 
 variable {J : ContMDiffAlmostComplexStructureFamily I M closedUpperHalfPlaneModel X ℓ}
 
-/-- The reparametrization `f^* ν` of an inhomogeneous term along a biholomorphism `f : X' → X` of
-Riemann surfaces with boundary: at `(x, y)` it is `ν(f x, y) ∘ df_x`, an inhomogeneous term for
-the structure of `X'` and the reparametrized family `J ∘ f`. -/
+/-- The reparametrization `f^* ν` of an inhomogeneous term along a biholomorphism $`f : X' \to X` of
+Riemann surfaces with boundary: at $`(x, y)` it is $`\nu(f x, y) \circ df_x`, an inhomogeneous term
+for the structure of {lean}`X'` and the reparametrized family $`J \circ f`. -/
 def compStructomorph
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ℓ)
       J) (f : Structomorph borderedHolomorphicGroupoid X' X) :
@@ -119,8 +125,8 @@ def compStructomorph
     simpa only [SmoothAlmostComplexStructure.toContMDiff_apply, ContMDiffMap.coeFn_mk] using
       f.mfderiv_ofBorderedHolomorphic_apply x v
 
-/-- The reparametrized term at `(x, y)`, evaluated on a tangent vector `v`, is
-`ν(f x, y)(df_x v)`. -/
+/-- The reparametrized term at $`(x, y)`, evaluated on a tangent vector {lean}`v`, is
+$`\nu(f x, y)(df_x v)`. -/
 @[simp]
 theorem compStructomorph_val_tangentHom_apply
     (ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ℓ)
@@ -179,10 +185,11 @@ variable [I.Boundaryless]
   {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofBorderedHolomorphic X).toContMDiff ℓ) J}
   {p : ENNReal} {u : X → M} {s : Set X}
 
-/-- **Invariance in one pair of charts.** Let `φ'` be a bordered holomorphic chart of `X'` and `φ`
-a chart of `X` with `f ∘ φ'⁻¹ = φ⁻¹` and the same target, such as `φ' = f ≫ φ`. In `φ'` and a
-chart `ψ` of `M`, the coordinate equation of `u ∘ f` for the reparametrized data is the coordinate
-equation of `u` in `φ` and `ψ`. -/
+/-- *Invariance in one pair of charts.* Let {lean}`φ'` be a bordered holomorphic chart of {lean}`X'`
+and {lean}`φ` a chart of {lean}`X` with $`f \circ \varphi'^{-1} = \varphi^{-1}` and the same target,
+such as $`\varphi' = f \gg \varphi`. In {lean}`φ'` and a chart {lean}`ψ` of {lean}`M`, the
+coordinate equation of $`u \circ f` for the reparametrized data is the coordinate equation of
+{lean}`u` in {lean}`φ` and {lean}`ψ`. -/
 private theorem _root_.Structomorph.isWeakCauchyRiemannOn_chart_comp_iff
     (f : Structomorph borderedHolomorphicGroupoid X' X)
     {φ' : OpenPartialHomeomorph X' ClosedUpperHalfPlane}
@@ -236,10 +243,11 @@ private theorem _root_.Structomorph.isWeakCauchyRiemannOn_chart_comp_iff
       (OpenPartialHomeomorph.extend_target_subset_range _ hz')) _
   · rw [hset]
 
-/-- **Invariance under biholomorphisms of the domain.** For a biholomorphism `f : X' → X` of
-Riemann surfaces with boundary, a map `u : X → M` is weakly pseudoholomorphic up to the boundary on
-`s` for `(J, ν)` exactly when `u ∘ f` is weakly pseudoholomorphic up to the boundary on `f ⁻¹' s`
-for the reparametrized structure `J ∘ f` and term `f^* ν`. -/
+/-- *Invariance under biholomorphisms of the domain.* For a biholomorphism $`f : X' \to X` of
+Riemann surfaces with boundary, a map $`u : X \to M` is weakly pseudoholomorphic up to the boundary
+on {lean}`s` for $`(J, \nu)` exactly when $`u \circ f` is weakly pseudoholomorphic up to the
+boundary on {forward_lean}`f ⁻¹' s` for the reparametrized structure $`J \circ f` and term `f^* ν`.
+-/
 theorem _root_.Structomorph.isWeakPseudoholomorphicOnBordered_comp_iff
     (f : Structomorph borderedHolomorphicGroupoid X' X) :
     IsWeakPseudoholomorphicOnBordered (J.compStructomorph f) (ν.compStructomorph f) p
@@ -260,10 +268,10 @@ theorem _root_.Structomorph.isWeakPseudoholomorphicOnBordered_comp_iff
     exact (f.isWeakCauchyRiemannOn_chart_comp_iff hφ' hsymm.symm htarget.symm ψ).2
       (h φ hφ ψ hψ)
 
-/-- **Invariance under biholomorphisms of the domain.** For a biholomorphism `f : X' → X` of
-Riemann surfaces with boundary, a map `u : X → M` is weakly pseudoholomorphic up to the boundary
-for `(J, ν)` exactly when `u ∘ f` is weakly pseudoholomorphic up to the boundary for the
-reparametrized structure `J ∘ f` and term `f^* ν`. -/
+/-- *Invariance under biholomorphisms of the domain.* For a biholomorphism $`f : X' \to X` of
+Riemann surfaces with boundary, a map $`u : X \to M` is weakly pseudoholomorphic up to the boundary
+for $`(J, \nu)` exactly when $`u \circ f` is weakly pseudoholomorphic up to the boundary for the
+reparametrized structure $`J \circ f` and term `f^* ν`. -/
 theorem _root_.Structomorph.isWeakPseudoholomorphicBordered_comp_iff
     (f : Structomorph borderedHolomorphicGroupoid X' X) :
     IsWeakPseudoholomorphicBordered (J.compStructomorph f) (ν.compStructomorph f) p
@@ -272,12 +280,13 @@ theorem _root_.Structomorph.isWeakPseudoholomorphicBordered_comp_iff
   simpa only [preimage_univ, isWeakPseudoholomorphicOnBordered_univ] using
     f.isWeakPseudoholomorphicOnBordered_comp_iff (ν := ν) (p := p) (u := u) (s := univ)
 
-/-- **Invariance of the boundary value problem under biholomorphisms of the domain.** For a
-biholomorphism `f : X' → X` of Riemann surfaces with boundary and a map `ι : L → M`, the map
-`u ∘ f` is weakly pseudoholomorphic up to the boundary on `f ⁻¹' s` for `J ∘ f` and `f^* ν` and
-maps the boundary of `X'` into `L` along `ι` exactly when `u` is weakly pseudoholomorphic up to the
-boundary on `s` for `J` and `ν` and maps the boundary of `X` into `L` along `ι`: `f` maps the
-boundary of `X'` onto that of `X`, so `ι` is unchanged. -/
+/-- *Invariance of the boundary value problem under biholomorphisms of the domain.* For a
+biholomorphism $`f : X' \to X` of Riemann surfaces with boundary and a map $`\iota : L \to M`, the
+map $`u \circ f` is weakly pseudoholomorphic up to the boundary on {forward_lean}`f ⁻¹' s` for
+$`J \circ f` and `f^* ν` and maps the boundary of {lean}`X'` into {lean}`L` along {lean}`ι` exactly
+when {lean}`u` is weakly pseudoholomorphic up to the boundary on {lean}`s` for {lean}`J` and
+{lean}`ν` and maps the boundary of {lean}`X` into {lean}`L` along {lean}`ι`: {lean}`f` maps the
+boundary of {lean}`X'` onto that of {lean}`X`, so {lean}`ι` is unchanged. -/
 theorem _root_.Structomorph.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_iff
     {L : Type*} (ι : L → M) (f : Structomorph borderedHolomorphicGroupoid X' X) :
     IsWeakPseudoholomorphicOnBordered (J.compStructomorph f) (ν.compStructomorph f) p
@@ -289,11 +298,12 @@ theorem _root_.Structomorph.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryIn
     borderedHolomorphicGroupoid_le_contDiffGroupoid f,
     mapsBoundaryInto_comp_diffeomorph_iff (by simp)]
 
-/-- **Invariance of the boundary value problem under biholomorphisms of the domain.** For a
-biholomorphism `f : X' → X` of Riemann surfaces with boundary and a map `ι : L → M`, the map
-`u ∘ f` is weakly pseudoholomorphic up to the boundary for `J ∘ f` and `f^* ν` and maps the
-boundary into `L` along `ι` exactly when `u` is weakly pseudoholomorphic up to the boundary for `J`
-and `ν` and maps the boundary into `L` along `ι`. -/
+/-- *Invariance of the boundary value problem under biholomorphisms of the domain.* For a
+biholomorphism $`f : X' \to X` of Riemann surfaces with boundary and a map $`\iota : L \to M`, the
+map $`u \circ f` is weakly pseudoholomorphic up to the boundary for $`J \circ f` and `f^* ν` and
+maps the boundary into {lean}`L` along {lean}`ι` exactly when {lean}`u` is weakly pseudoholomorphic
+up to the boundary for {lean}`J` and {lean}`ν` and maps the boundary into {lean}`L` along {lean}`ι`.
+-/
 theorem _root_.Structomorph.isWeakPseudoholomorphicBordered_and_mapsBoundaryInto_comp_iff
     {L : Type*} (ι : L → M) (f : Structomorph borderedHolomorphicGroupoid X' X) :
     IsWeakPseudoholomorphicBordered (J.compStructomorph f) (ν.compStructomorph f) p
@@ -305,10 +315,11 @@ theorem _root_.Structomorph.isWeakPseudoholomorphicBordered_and_mapsBoundaryInto
     f.isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_iff (ν := ν) (p := p) (u := u)
       (s := univ) ι
 
-/-- **Reparametrizing solutions of an autonomous homogeneous equation.** For a structure `K` on `M`
-independent of the domain point and the zero term, a map `u : X → M` is weakly pseudoholomorphic
-up to the boundary on `s` exactly when `u ∘ f` is on `f ⁻¹' s`, for every biholomorphism
-`f : X' → X` of Riemann surfaces with boundary: no data has to be transported. -/
+/-- *Reparametrizing solutions of an autonomous homogeneous equation.* For a structure {lean}`K` on
+{lean}`M` independent of the domain point and the zero term, a map $`u : X \to M` is weakly
+pseudoholomorphic up to the boundary on {lean}`s` exactly when $`u \circ f` is on
+{forward_lean}`f ⁻¹' s`, for every biholomorphism $`f : X' \to X` of Riemann surfaces with boundary:
+no data has to be transported. -/
 theorem isWeakPseudoholomorphicOnBordered_const_zero_comp_iff
     (K : ContMDiffAlmostComplexStructure I ℓ M)
     (f : Structomorph borderedHolomorphicGroupoid X' X) :
@@ -323,11 +334,11 @@ theorem isWeakPseudoholomorphicOnBordered_const_zero_comp_iff
 
 /-! ### Check: dilations of the closed upper half-plane -/
 
-/-- **Check: dilation by `2`.** On the closed upper half-plane, for a structure `K` on `M`
-independent of the domain point and the zero term, a map `u` is weakly pseudoholomorphic up to the
-boundary on `s` and maps the boundary into `L` along `ι` exactly when `z ↦ u (2 z)` is weakly
-pseudoholomorphic up to the boundary on `{z | 2 z ∈ s}` and maps the boundary into `L` along the
-same `ι`. -/
+/-- *Check: dilation by $`2`.* On the closed upper half-plane, for a structure {lean}`K` on
+{lean}`M` independent of the domain point and the zero term, a map {lean}`u` is weakly
+pseudoholomorphic up to the boundary on {lean}`s` and maps the boundary into {lean}`L` along
+{lean}`ι` exactly when $`z \mapsto u (2 z)` is weakly pseudoholomorphic up to the boundary on
+`{z | 2 z ∈ s}` and maps the boundary into {lean}`L` along the same {lean}`ι`. -/
 theorem isWeakPseudoholomorphicOnBordered_and_mapsBoundaryInto_comp_twoMul_iff
     (K : ContMDiffAlmostComplexStructure I ℓ M) {L : Type*} (ι : L → M)
     {u : ClosedUpperHalfPlane → M} {s : Set ClosedUpperHalfPlane} :

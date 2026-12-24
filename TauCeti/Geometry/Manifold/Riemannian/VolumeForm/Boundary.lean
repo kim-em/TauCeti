@@ -11,26 +11,30 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Boundary.OutwardUnitNormal
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal contraction of the Riemannian volume form at the boundary
 
-On a Riemannian manifold `M` with boundary modeled on `EuclideanHalfSpace (n + 1)` (`𝓡∂ (n + 1)`),
-contracting an oriented volume form along the outward unit normal `N` at a boundary point yields
-the induced volume form on `∂M` for the outward-first boundary orientation (`n ≥ 0`). Pulling back
-`ι_X dV` to `∂M` therefore gives `⟪X, N⟫ dS`.
+On a Riemannian manifold $`M` with boundary modeled on {forward_lean}`EuclideanHalfSpace (n + 1)`
+($`\mathcal{R}\partial (n + 1)`), contracting an oriented volume form along the outward unit normal
+$`N` at a boundary point yields the induced volume form on $`\partial M` for the outward-first
+boundary orientation ($`n \ge 0`). Pulling back $`\iota_X \, dV` to $`\partial M` therefore gives
+$`\langle X, N \rangle \, dS`.
 
 ## Main results
 
-* `TauCeti.volumeForm_cons_mfderiv_subtypeVal_boundary`: evaluating an oriented ambient volume form
-  at `x ∈ ∂M` on `u` followed by `dι(vᵢ)` gives `inner ℝ u N` times the outward-first boundary
-  volume form.
-* `TauCeti.boundaryRestriction_interior_riemannianVolumeForm`: restricting `ι_X dV` to `∂M` gives
-  `⟪X, N⟫ dS`.
+* {forward}`TauCeti.volumeForm_cons_mfderiv_subtypeVal_boundary`: evaluating an oriented ambient
+  volume form at $`x \in \partial M` on $`u` followed by $`d\iota(v_i)` gives
+  $`\operatorname{inner}(\mathbb{R}, u, N)` times the outward-first boundary volume form.
+* {forward}`TauCeti.boundaryRestriction_interior_riemannianVolumeForm`: restricting $`\iota_X \, dV`
+  to $`\partial M` gives $`\langle X, N \rangle \, dS`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Proposition
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Proposition
   15.33 and Theorem 16.32.
 -/
 
@@ -53,8 +57,9 @@ local instance instIsManifoldBoundaryVolumeForm :
 
 private abbrev bdryI (n : ℕ) := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
 
-/-- At a boundary point `x`, an orthonormal basis `b` of `T_x (∂M)` extends by `N` to an
-orthonormal basis `b'` of `T_x M` whose orientation matches `o` iff `b` matches `∂o`. -/
+/-- At a boundary point {lean}`x`, an orthonormal basis $`b` of $`T_x (\partial M)` extends by $`N`
+to an orthonormal basis $`b'` of $`T_x M` whose orientation matches {lean}`o` iff $`b` matches
+$`\partial o`. -/
 private theorem exists_orthonormalBasis_cons_outwardUnitNormal
     (x : (𝓡∂ (n + 1)).boundary M)
     (o : Orientation ℝ (TangentSpace (𝓡∂ (n + 1)) (x : M)) (Fin (n + 1))) :
@@ -88,9 +93,10 @@ private theorem exists_orthonormalBasis_cons_outwardUnitNormal
   simp only [Fin.cons_succ, dι, mfderiv_subtypeVal_boundary, OrthonormalBasis.coe_toBasis] at hi ⊢
   exact hi
 
-/-- **Normal contraction of the volume form at a boundary point.** For any orientation `o` of the
-ambient tangent space at `x ∈ ∂M`, evaluating `o.volumeForm` on `u` followed by `dι(vᵢ)` gives
-`inner ℝ u N` times the volume form of `Orientation.halfSpaceBoundaryOrientation o`, all `n ≥ 0`. -/
+/-- *Normal contraction of the volume form at a boundary point.* For any orientation {lean}`o` of
+the ambient tangent space at $`x \in \partial M`, evaluating {lean}`o.volumeForm` on {lean}`u`
+followed by $`d\iota(v_i)` gives $`\operatorname{inner}(\mathbb{R}, u, N)` times the volume form of
+{lean}`Orientation.halfSpaceBoundaryOrientation o`, all $`n \ge 0`. -/
 theorem volumeForm_cons_mfderiv_subtypeVal_boundary (x : (𝓡∂ (n + 1)).boundary M)
     [Fact (Module.finrank ℝ (TangentSpace (𝓡∂ (n + 1)) (x : M)) = n + 1)]
     [Fact (Module.finrank ℝ (TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x) = n)]
@@ -129,8 +135,9 @@ theorem volumeForm_cons_mfderiv_subtypeVal_boundary (x : (𝓡∂ (n + 1)).bound
   · rw [o.volumeForm_robust_neg b' (mt horient.2 hb), neg_apply, b'.toBasis.det_self,
       Orientation.volumeForm_robust_neg (E := TangentSpace (bdryI n) x) o_b b hb, neg_apply]; ring
 
-/-- **Pullback of the interior product of the Riemannian volume form to the boundary.** On an
-oriented Riemannian manifold with boundary, restricting `ι_X dV` to `∂M` gives `⟪X, N⟫ dS`. -/
+/-- *Pullback of the interior product of the Riemannian volume form to the boundary.* On an oriented
+Riemannian manifold with boundary, restricting $`\iota_X \, dV` to $`\partial M` gives
+$`\langle X, N \rangle \, dS`. -/
 theorem boundaryRestriction_interior_riemannianVolumeForm
     (o : Manifold.Orientation (𝓡∂ (n + 1)) M (Fin (n + 1)))
     (X : (x : M) → TangentSpace (𝓡∂ (n + 1)) x) (x : (𝓡∂ (n + 1)).boundary M) :

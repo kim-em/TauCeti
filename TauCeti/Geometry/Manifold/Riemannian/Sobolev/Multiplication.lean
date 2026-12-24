@@ -11,35 +11,46 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.H1
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Conformal
 import TauCeti.MeasureTheory.Function.Lp.Precomposition
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth multiplication and conformal metric change on `H¹`
+# Smooth multiplication and conformal metric change on $`H^1`
 
-Let `M` be a compact `C¹` manifold with a continuous Riemannian metric and Sobolev space `H¹(M)`
-(`TauCeti.Manifold.SobolevH1`). On compact `M`, the product rule `∇(u v) = u ∇v + v ∇u` and uniform
-bounds on `|u|` and `‖∇u‖` bound `‖u v‖_{H¹}` by a multiple of `‖v‖_{H¹}`, so `v ↦ u v` extends from
-smooth functions to `TauCeti.Manifold.SobolevH1.mulLeft u : H¹(M) →L[ℝ] H¹(M)` with `L²` value
-`x ↦ u x * toLp w x` (`TauCeti.Manifold.SobolevH1.toLp_mulLeft_ae_eq`), giving a continuous linear
-equivalence `TauCeti.Manifold.SobolevH1.mulLeftEquiv` when `u` is nowhere vanishing.
+Let $`M` be a compact $`C^1` manifold with a continuous Riemannian metric and Sobolev space
+$`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`). On compact $`M`, the product rule
+$`\nabla(u v) = u \nabla v + v \nabla u` and uniform bounds on $`|u|` and $`\|\nabla u\|` bound
+$`\|u v\|_{H^1}` by a multiple of $`\|v\|_{H^1}`, so $`v \mapsto u v` extends from smooth functions
+to a continuous linear map $`\operatorname{mulLeft}(u) : H^1(M) \to H^1(M)`
+({forward}`TauCeti.Manifold.SobolevH1.mulLeft`) with $`L^2` value
+$`x \mapsto u(x) \cdot \operatorname{toLp}(w)(x)`
+({forward}`TauCeti.Manifold.SobolevH1.toLp_mulLeft_ae_eq`), giving a continuous linear equivalence
+{forward}`TauCeti.Manifold.SobolevH1.mulLeftEquiv` when $`u` is nowhere vanishing.
 
-For a conformally rescaled `C^n` metric `ĝ = f g` with `f > 0`, the volume density `f ^ (N / 2)` and
-Dirichlet weight `f⁻¹` are bounded above and away from zero on compact `M`, inducing an equivalence
-`TauCeti.Manifold.SobolevH1.congrRescale : H¹(WithMetric ĝ) ≃L[ℝ] H¹(WithMetric g)` compatible with
-`L²` (`TauCeti.Manifold.SobolevH1.toLp_congrRescale_ae_eq`).
+For a conformally rescaled $`C^n` metric $`\hat{g} = f g` with $`f > 0`, the volume density
+$`f^{N / 2}` and Dirichlet weight $`f^{-1}` are bounded above and away from zero on compact $`M`,
+inducing a continuous linear equivalence
+$`H^1(\operatorname{WithMetric}(\hat{g})) \simeq H^1(\operatorname{WithMetric}(g))`
+({forward}`TauCeti.Manifold.SobolevH1.congrRescale`) compatible with
+$`L^2` ({forward}`TauCeti.Manifold.SobolevH1.toLp_congrRescale_ae_eq`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.SobolevH1.mulLeft`: multiplication by `u : C^∞⟮I, M; ℝ⟯` on `H¹(M)`.
-* `TauCeti.Manifold.SobolevH1.mulLeftEquiv`: equivalence `H¹(M) ≃L[ℝ] H¹(M)` when `∀ x, u x ≠ 0`.
-* `TauCeti.Manifold.SobolevH1.congrRescale`: equivalence
-  `H¹(WithMetric (g.rescale f hf hf_pos)) ≃L[ℝ] H¹(WithMetric g)` on a compact manifold.
+* {forward}`TauCeti.Manifold.SobolevH1.mulLeft`: multiplication by $`u \in C^\infty(M, \mathbb{R})`
+  on $`H^1(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.mulLeftEquiv`: continuous linear equivalence
+  $`H^1(M) \simeq H^1(M)` when $`\forall x,\ u(x) \ne 0`.
+* {forward}`TauCeti.Manifold.SobolevH1.congrRescale`: continuous linear equivalence
+  $`H^1(\operatorname{WithMetric}(f g)) \simeq H^1(\operatorname{WithMetric}(g))` on a compact
+  manifold.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), §2.2.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), §2.2.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), §2.1.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2.
 -/
 
 public section
@@ -58,7 +69,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- Pointwise squared-gradient bound for a product of `C¹` functions. -/
+/-- Pointwise squared-gradient bound for a product of $`C^1` functions. -/
 private theorem norm_mgradient_mul_sq_le {u v : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 1 u)
     (hv : ContMDiff I 𝓘(ℝ) 1 v) {M₀ G₀ : ℝ} {x : M} (hux : |u x| ≤ M₀)
     (hgx : ‖mgradient I u x‖ ≤ G₀) :
@@ -77,7 +88,8 @@ private theorem norm_mgradient_mul_sq_le {u v : M → ℝ} (hu : ContMDiff I �
 variable [CompactSpace M] [MeasurableSpace M] [BorelSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- Multiplication by a smooth function `u` is bounded on smooth functions in the `H¹` norm. -/
+/-- Multiplication by a smooth function {lean}`u` is bounded on smooth functions in the $`H^1` norm.
+-/
 private theorem exists_norm_ofSmooth_mul_le (u : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, ∀ v : C^∞⟮I, M; ℝ⟯, ‖ofSmooth (u * v)‖ ≤ C * ‖ofSmooth v‖ := by
   have hu1 : ContMDiff I 𝓘(ℝ) 1 u := u.contMDiff.of_le (by simp)
@@ -112,19 +124,20 @@ private theorem exists_norm_ofSmooth_mul_le (u : C^∞⟮I, M; ℝ⟯) :
   nlinarith [integral_nonneg (μ := dV) fun x ↦ sq_nonneg (v x),
     integral_nonneg (μ := dV) fun x ↦ sq_nonneg ‖mgradient I v x‖, sq_nonneg M₀, sq_nonneg G₀]
 
-/-- **Multiplication by a smooth function on `H¹(M)`.** On a compact Riemannian manifold, pointwise
-multiplication `v ↦ u * v` by `u : C^∞⟮I, M; ℝ⟯` extends from smooth functions to a continuous
-linear operator `H¹(M) →L[ℝ] H¹(M)`. -/
+/-- *Multiplication by a smooth function on $`H^1(M)`.* On a compact Riemannian manifold, pointwise
+multiplication $`v \mapsto u \cdot v` by {lean}`u : C^∞⟮I, M; ℝ⟯` extends from smooth functions to a
+continuous linear operator a continuous $`\mathbb{R}`-linear map from $`H^1(M)` to $`H^1(M)`. -/
 def mulLeft (u : C^∞⟮I, M; ℝ⟯) : SobolevH1 I M →L[ℝ] SobolevH1 I M :=
   liftSmooth (ofSmooth.comp (LinearMap.mulLeft ℝ u)) (exists_norm_ofSmooth_mul_le u)
 
-/-- On a smooth function `v`, `mulLeft u` gives the class of `u * v`. -/
+/-- On a smooth function {lean}`v`, {lean}`mulLeft u` gives the class of $`u \cdot v`. -/
 @[simp]
 theorem mulLeft_ofSmooth (u v : C^∞⟮I, M; ℝ⟯) :
     mulLeft u (ofSmooth v) = ofSmooth (u * v) :=
   liftSmooth_ofSmooth _ _ v
 
-/-- The value in `L²(M)` of `mulLeft u w` is the Hölder product of `u ∈ L^∞(M)` and `toLp w`. -/
+/-- The value in $`L^2(M)` of {lean}`mulLeft u w` is the Hölder product of $`u \in L^{\infty}(M)`
+and {lean}`toLp w`. -/
 theorem toLp_mulLeft (u : C^∞⟮I, M; ℝ⟯) (w : SobolevH1 I M) :
     toLp (mulLeft u w) =
       (ContinuousLinearMap.mul ℝ ℝ).holder 2
@@ -148,8 +161,8 @@ theorem toLp_mulLeft (u : C^∞⟮I, M; ℝ⟯) (w : SobolevH1 I M) :
     with x huv hmul hu hv
   rw [huv, hmul, ContinuousLinearMap.mul_apply', hu, hv]; rfl
 
-/-- **Compatibility of `mulLeft` with `L²`.** The value of `mulLeft u w` is almost everywhere equal
-to `x ↦ u x * toLp w x`. -/
+/-- *Compatibility of {name}`mulLeft` with $`L^2`.* The value of {lean}`mulLeft u w` is almost
+everywhere equal to $`x \mapsto u(x) \cdot \operatorname{toLp}(w)(x)`. -/
 theorem toLp_mulLeft_ae_eq (u : C^∞⟮I, M; ℝ⟯) (w : SobolevH1 I M) :
     toLp (mulLeft u w) =ᵐ[riemannianVolume I M] fun x ↦ u x * toLp w x := by
   rw [toLp_mulLeft]
@@ -178,9 +191,9 @@ theorem mulLeft_mul (u₁ u₂ : C^∞⟮I, M; ℝ⟯) :
     mulLeft (u₁ * u₂) = (mulLeft u₁).comp (mulLeft u₂) := by
   ext1 w; exact induction_on w (isClosed_eq (by fun_prop) (by fun_prop)) fun v ↦ by simp [mul_assoc]
 
-/-- **Multiplication by a nowhere-vanishing smooth function on `H¹(M)`.** When `u x ≠ 0` for all
-`x`, multiplication by `u` is a continuous linear equivalence `H¹(M) ≃L[ℝ] H¹(M)` with inverse
-multiplication by `u⁻¹`. -/
+/-- *Multiplication by a nowhere-vanishing smooth function on $`H^1(M)`.* When $`u x \ne 0` for all
+$`x`, multiplication by {lean}`u` is a continuous linear equivalence
+{lean}`SobolevH1 I M ≃L[ℝ] SobolevH1 I M` with inverse multiplication by $`u^{-1}`. -/
 def mulLeftEquiv (u : C^∞⟮I, M; ℝ⟯) (hu : ∀ x, u x ≠ 0) : SobolevH1 I M ≃L[ℝ] SobolevH1 I M :=
   let uInv : C^∞⟮I, M; ℝ⟯ := ⟨fun x ↦ (u x)⁻¹, u.contMDiff.inv₀ hu⟩
   ContinuousLinearEquiv.ofContinuousLinearMap (mulLeft u) (mulLeft uInv)
@@ -205,7 +218,7 @@ theorem mulLeftEquiv_symm_apply (u : C^∞⟮I, M; ℝ⟯) (hu : ∀ x, u x ≠ 
 
 end MulLeft
 
-/-! ### Conformal rescaling of the metric on `H¹` -/
+/-! ### Conformal rescaling of the metric on $`H^1` -/
 
 section Rescale
 
@@ -213,7 +226,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {n : ℕ∞ω}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- Precomposition of smooth functions with `WithMetric.diffeomorphWithMetric g g' ∞`. -/
+/-- Precomposition of smooth functions with {lean}`WithMetric.diffeomorphWithMetric g g' ∞`. -/
 private def compDiffeomorphWithMetricLinear
     (g g' : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) :
     C^∞⟮I, WithMetric g'; ℝ⟯ →ₗ[ℝ] C^∞⟮I, WithMetric g; ℝ⟯ where
@@ -230,8 +243,8 @@ private theorem compDiffeomorphWithMetricLinear_apply
 
 variable [FiniteDimensional ℝ E] [CompactSpace M]
 
-/-- Squared `H¹` norm of a smooth function on `WithMetric (g.rescale f hf hf_pos)`, written as a
-weighted integral against the Riemannian volume of `WithMetric g`. -/
+/-- Squared $`H^1` norm of a smooth function on {lean}`WithMetric (g.rescale f hf hf_pos)`, written
+as a weighted integral against the Riemannian volume of {lean}`WithMetric g`. -/
 private theorem norm_ofSmooth_rescale_sq
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)
@@ -275,7 +288,8 @@ private theorem norm_ofSmooth_rescale_sq
     rw [WithMetric.toWithMetric_ofWithMetric g x] at hg
     dsimp only; rw [hg]; ring
 
-/-- Forward `H¹` norm bound from `WithMetric (g.rescale f hf hf_pos)` to `WithMetric g`. -/
+/-- Forward $`H^1` norm bound from {lean}`WithMetric (g.rescale f hf hf_pos)` to
+{lean}`WithMetric g`. -/
 private theorem exists_norm_ofSmooth_comp_diffeomorphWithMetric_le
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x) :
@@ -325,7 +339,8 @@ private theorem exists_norm_ofSmooth_comp_diffeomorphWithMetric_le
   rw [mul_pow, Real.sq_sqrt hK0, norm_ofSmooth_sq, norm_ofSmooth_rescale_sq g hf hf_pos u, mul_add]
   exact add_le_add hval hgrad
 
-/-- Inverse `H¹` norm bound from `WithMetric g` to `WithMetric (g.rescale f hf hf_pos)`. -/
+/-- Inverse $`H^1` norm bound from {lean}`WithMetric g` to
+{lean}`WithMetric (g.rescale f hf hf_pos)`. -/
 private theorem exists_norm_ofSmooth_comp_diffeomorphWithMetric_symm_le
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x) :
@@ -369,9 +384,10 @@ private theorem exists_norm_ofSmooth_comp_diffeomorphWithMetric_symm_le
     mul_add]
   exact add_le_add hval hgrad
 
-/-- **Equivalence of `H¹` under conformal rescaling.** On a compact manifold, the identity map
-induces a continuous linear equivalence between `H¹(WithMetric (g.rescale f hf hf_pos))` and
-`H¹(WithMetric g)`. -/
+/-- *Equivalence of $`H^1` under conformal rescaling.* On a compact manifold, the identity map
+induces a continuous linear equivalence between
+$`H^1(\operatorname{WithMetric}(\operatorname{rescale}(g, f)))` and
+$`H^1(\operatorname{WithMetric}(g))`. -/
 def congrRescale
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x) :
@@ -412,8 +428,9 @@ theorem congrRescale_symm_ofSmooth
         (v.comp (WithMetric.diffeomorphWithMetric (g.rescale f hf hf_pos) g ∞).toContMDiffMap) :=
   liftSmooth_ofSmooth _ _ v
 
-/-- Pushforward of `riemannianVolume I (WithMetric g)` to `WithMetric (g.rescale f hf hf_pos)` is
-dominated by a finite multiple of the rescaled volume. -/
+/-- Pushforward of {lean}`riemannianVolume I (WithMetric g)` to
+{lean}`WithMetric (g.rescale f hf hf_pos)` is dominated by a finite multiple of the rescaled volume.
+-/
 private theorem exists_map_riemannianVolume_le_smul_rescale
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x) :
@@ -440,9 +457,10 @@ private theorem exists_map_riemannianVolume_le_smul_rescale
   exact ENNReal.ofReal_le_ofReal ((inv_mul_cancel₀ (hfN_pos _).ne').symm.trans_le
     (mul_le_mul_of_nonneg_right (kC.apply_le_norm _) (hfN_pos _).le))
 
-/-- **Compatibility of `congrRescale` with `L²`.** Under `congrRescale`, the value in
-`L²(WithMetric g)` is almost everywhere the value in `L²(WithMetric (g.rescale f hf hf_pos))`
-transported along the identity between the two copies. -/
+/-- *Compatibility of {name}`congrRescale` with $`L^2`.* Under {name}`congrRescale`, the value in
+$`L^2(\operatorname{WithMetric}(g))` is almost everywhere the value in
+$`L^2(\operatorname{WithMetric}(\operatorname{rescale}(g, f)))` transported along the identity
+between the two copies. -/
 theorem toLp_congrRescale_ae_eq
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x))
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) n f) (hf_pos : ∀ x, 0 < f x)

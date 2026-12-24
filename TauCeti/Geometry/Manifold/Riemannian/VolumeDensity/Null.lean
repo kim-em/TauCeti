@@ -8,27 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Volume
 public import TauCeti.Geometry.Manifold.Measure.PositiveDensity
 import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null sets for the Riemannian volume
 
 The Riemannian volume of a continuous metric is a positive continuous density measure
-(`TauCeti.isPositiveDensityMeasure_riemannianVolume`), so a set has Riemannian volume zero exactly
-when its images in the charts are null for Haar measure. In other words, the null sets
-of `TauCeti.riemannianVolume` are the chartwise null sets `TauCeti.IsNullSet`. This makes
+({name}`TauCeti.isPositiveDensityMeasure_riemannianVolume`), so a set has Riemannian volume zero
+exactly when its images in the charts are null for Haar measure. In other words, the null sets of
+{name}`TauCeti.riemannianVolume` are the chartwise null sets {name}`TauCeti.IsNullSet`. This makes
 chartwise results such as Sard's theorem apply to the Riemannian volume, also on manifolds with
 boundary or corners.
 
 ## Main results
 
-* `TauCeti.riemannianVolume_eq_zero_iff_image_of_subset`: a subset of a chart source has volume
-  zero exactly when its image in the chart is null for an additive Haar measure.
-* `TauCeti.isNullSet_iff_riemannianVolume_eq_zero`: a set is chartwise null exactly when it has
-  Riemannian volume zero.
-* `TauCeti.ae_riemannianVolume`: almost everywhere for the Riemannian volume of any continuous
-  metric means almost everywhere for the chartwise null sets, `TauCeti.Manifold.ae I M`.
-* `TauCeti.nullSingletonClass_riemannianVolume`: on a manifold of positive dimension, every point
+* {forward}`TauCeti.riemannianVolume_eq_zero_iff_image_of_subset`: a subset of a chart source has
+  volume zero exactly when its image in the chart is null for an additive Haar measure.
+* {forward}`TauCeti.isNullSet_iff_riemannianVolume_eq_zero`: a set is chartwise null exactly when it
   has Riemannian volume zero.
+* {forward}`TauCeti.ae_riemannianVolume`: almost everywhere for the Riemannian volume of any
+  continuous metric means almost everywhere for the chartwise null sets, {name}`TauCeti.Manifold.ae`
+  applied to $`I` and $`M`.
+* {forward}`TauCeti.nullSingletonClass_riemannianVolume`: on a manifold of positive dimension, every
+  point has Riemannian volume zero.
 -/
 
 public noncomputable section
@@ -65,7 +69,7 @@ theorem isNullSet_iff_riemannianVolume_eq_zero {s : Set M} :
 theorem IsNullSet.riemannianVolume_eq_zero {s : Set M} (hs : IsNullSet I s) :
     riemannianVolume I M s = 0 := isNullSet_iff_riemannianVolume_eq_zero.mp hs
 
-/-- **Almost everywhere does not depend on the metric.** The almost-everywhere filter of the
+/-- *Almost everywhere does not depend on the metric.* The almost-everywhere filter of the
 Riemannian volume of a continuous metric is the almost-everywhere filter of chartwise null sets. -/
 theorem ae_riemannianVolume : ae (riemannianVolume I M) = Manifold.ae I M :=
   isPositiveDensityMeasure_riemannianVolume.ae_eq

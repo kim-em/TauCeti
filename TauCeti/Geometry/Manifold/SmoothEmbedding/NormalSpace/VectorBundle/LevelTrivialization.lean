@@ -11,17 +11,20 @@ import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Equiv
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal bundle trivialization along a single regular defining map
 
-`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfLevel` trivializes the intrinsic normal
+{forward}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfLevel` trivializes the intrinsic normal
 bundle when an embedded submanifold is locally a regular level of one defining map. The
 trivialization is induced by the differential of the defining map via
-`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer` and `Bundle.Trivial.diffeomorphProd`.
-Its forward and inverse application lemmas identify it with the fibrewise
-`TauCeti.SmoothEmbedding.normalSpaceEquivOfLevel`. At analytic order over `ℂ` it gives
-a holomorphic trivialization in arbitrary codimension.
+{name}`TauCeti.SmoothEmbedding.normalBundleDiffeomorphOfKer` and
+{name}`Bundle.Trivial.diffeomorphProd`. Its forward and inverse application lemmas identify it with
+the fibrewise {name}`TauCeti.SmoothEmbedding.normalSpaceEquivOfLevel`. At analytic order over
+$`\mathbb{C}` it gives a holomorphic trivialization in arbitrary codimension.
 -/
 
 public noncomputable section
@@ -46,10 +49,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   (hreg : ∀ x, IsRegularPoint J 𝓘(𝕜, P) g (f x))
   (hdim : Module.finrank 𝕜 E + Module.finrank 𝕜 P = Module.finrank 𝕜 V)
 
-/-- A `C^(m + 1)` defining map that is locally constant along a `C^n` embedding, regular at every
+/-- A $`C^{m + 1}` defining map that is locally constant along a $`C^n` embedding, regular at every
 image point, and has target dimension equal to the codimension trivializes the intrinsic normal
-bundle by its differential. The trivialization is a fibrewise linear `C^m` diffeomorphism over
-the base when `m + 1 ≤ n`. -/
+bundle by its differential. The trivialization is a fibrewise linear $`C^m` diffeomorphism over
+the base when $`m + 1 \le n`. -/
 def normalBundleDiffeomorphOfLevel :
     haveI : IsManifold I 1 M := .of_le (n := m + 1) le_add_self
     haveI : IsManifold J 1 N := .of_le (n := m + 1) le_add_self

@@ -15,46 +15,60 @@ import TauCeti.Geometry.Manifold.Measure.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Manifold.Sobolev.Map.ChartChange
 import TauCeti.Geometry.Manifold.Sobolev.Map.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak differential of a Sobolev map between manifolds
 
-Let `M` and `N` be manifolds modelled on real normed spaces `E` and `E'`, and `f : M → N`. A family
-`Df x : T_xM →L[ℝ] T_{f x}N` is a *weak differential* of `f`, `TauCeti.HasWeakMFDerivMap I J f Df`,
-when for every `x` the chart expression `y ↦ dψ ∘ Df (φ⁻¹ y) ∘ dφ⁻¹_y` of `Df`
-(`TauCeti.chartTangentHom`), for the preferred charts `φ` at `x` and `ψ` at `f x`, is a weak
-derivative (`TauCeti.HasWeakFDerivOn`) of the chart representative `writtenInExtChartAt I J x f` on
-`TauCeti.chartDomain I J f x`, for the measure `volume` on the model. No metric enters, and no
-measure on `N`. For a normed space seen as a manifold over itself as target, these are the weak
-differentials of functions on `M` (`TauCeti.hasWeakMFDerivMap_modelWithCornersSelf_iff`).
-The name `TauCeti.HasWeakMFDeriv` is used by the weak differential of a map from a Riemann surface;
-the two notions are compared in `TauCeti.hasWeakMFDeriv_iff_hasWeakMFDerivMap`.
+Let $`M` and $`N` be manifolds modelled on real normed spaces $`E` and $`E'`, and $`f : M \to N`. A
+family $`Df(x)`, a continuous $`\mathbb{R}`-linear map from $`T_xM` to $`T_{f(x)}N` is a _weak
+differential_ of $`f`, {forward}`TauCeti.HasWeakMFDerivMap` applied to $`I`, $`J`, $`f` and $`Df`,
+when for every $`x` the chart expression
+$`y \mapsto d\psi \circ Df(\varphi^{-1}(y)) \circ d\varphi^{-1}_y` of $`Df`
+({name}`TauCeti.chartTangentHom`), for the preferred charts $`\varphi` at $`x` and $`\psi` at
+$`f(x)`, is a weak derivative ({name}`TauCeti.HasWeakFDerivOn`) of the chart representative
+$`\operatorname{writtenInExtChartAt}(I, J, x, f)` on {name}`TauCeti.chartDomain` applied to $`I`,
+$`J`, $`f` and $`x`, for the measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume` on
+the model. No metric enters, and no measure on $`N`. For a normed space seen as a manifold over
+itself as target, these are the weak differentials of functions on $`M`
+({forward}`TauCeti.hasWeakMFDerivMap_modelWithCornersSelf_iff`). The name
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Basic")}`TauCeti.HasWeakMFDeriv`
+is used by the weak differential of a map from a Riemann surface; the two notions are compared in
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.LocalMap.WeakDeriv.Calculus")}`TauCeti.hasWeakMFDeriv_iff_hasWeakMFDerivMap`.
 
-For a manifold modelled on a finite-dimensional space with Haar `volume`:
+For a manifold modelled on a finite-dimensional space with Haar
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`:
 
-* changing `Df` on a null set of `M` (`TauCeti.Manifold.ae`) gives a weak differential
-  (`TauCeti.HasWeakMFDerivMap.congr_ae_deriv`), and two weak differentials of a continuous map agree
-  almost everywhere (`TauCeti.HasWeakMFDerivMap.ae_eq`), also on manifolds with boundary;
-* a `C¹` map has the weak differential `mfderiv` (`ContMDiff.hasWeakMFDerivMap_mfderiv`).
+* changing $`Df` on a null set of $`M` ({name}`TauCeti.Manifold.ae`) gives a weak differential
+  ({forward}`TauCeti.HasWeakMFDerivMap.congr_ae_deriv`), and two weak differentials of a continuous
+  map agree almost everywhere ({forward}`TauCeti.HasWeakMFDerivMap.ae_eq`), also on manifolds with
+  boundary;
+* a $`C^1` map has the weak differential {name}`mfderiv`
+  ({forward}`ContMDiff.hasWeakMFDerivMap_mfderiv`).
 
-For boundaryless `C¹` manifolds `M` and `N`, `M` modelled on a finite-dimensional space and `N` on a
-Banach space, and continuous `f`:
+For boundaryless $`C^1` manifolds $`M` and $`N`, $`M` modelled on a finite-dimensional space and
+$`N` on a Banach space, and continuous $`f`:
 
-* the chart expression of a weak differential in any charts `e` and `e'` of the `C¹` maximal
-  atlases is a weak derivative of the representative `e'.extend J ∘ f ∘ (e.extend I).symm`
-  (`TauCeti.HasWeakMFDerivMap.hasWeakFDerivOn_extend_comp_extend_symm`), and it suffices to test
-  the charts of any two atlases (`TauCeti.hasWeakMFDerivMap_iff_of_iUnion_source_eq_univ`). The
-  target charts change by the weak chain rule for continuous maps
-  (`TauCeti.hasWeakFDerivOn_extend_comp`), the source charts by the change of variables
-  (`TauCeti.hasWeakFDerivOn_comp_chart_transition`);
-* a weak differential is chart measurable (`TauCeti.HasWeakMFDerivMap.isChartMeasurableMFDeriv`);
-* on a second-countable `M`, every member of `W^{1,p}_loc(M, N)` has a weak differential
-  (`TauCeti.IsSobolevMap.exists_hasWeakMFDerivMap`), whose chart expressions are locally `Lᵖ`
-  (`TauCeti.IsSobolevMap.memLpLoc_chartTangentHom`). Weak derivatives of the representatives over
-  countably many pairs of charts are read back on `M` through the chart derivatives, one pair at
-  each point, and agree almost everywhere with each other by uniqueness. Conversely, a continuous
-  map with a weak differential whose chart expressions are locally `Lᵖ` is in `W^{1,p}_loc(M, N)`
-  (`TauCeti.isSobolevMap_iff_exists_hasWeakMFDerivMap`).
+* the chart expression of a weak differential in any charts $`e` and $`e'` of the $`C^1` maximal
+  atlases is a weak derivative of the representative
+  $`\operatorname{extend}(e', J) \circ f \circ \operatorname{extend}(e, I)^{-1}`
+  ({forward}`TauCeti.HasWeakMFDerivMap.hasWeakFDerivOn_extend_comp_extend_symm`), and it suffices to
+  test the charts of any two atlases
+  ({forward}`TauCeti.hasWeakMFDerivMap_iff_of_iUnion_source_eq_univ`). The target charts change by
+  the weak chain rule for continuous maps ({name}`TauCeti.hasWeakFDerivOn_extend_comp`), the source
+  charts by the change of variables ({name}`TauCeti.hasWeakFDerivOn_comp_chart_transition`);
+* a weak differential is chart measurable
+  ({forward}`TauCeti.HasWeakMFDerivMap.isChartMeasurableMFDeriv`);
+* on a second-countable $`M`, every member of $`W^{1,p}_{\mathrm{loc}}(M, N)` has a weak
+  differential ({forward}`TauCeti.IsSobolevMap.exists_hasWeakMFDerivMap`), whose chart expressions
+  are locally $`L^p` ({forward}`TauCeti.IsSobolevMap.memLpLoc_chartTangentHom`). Weak derivatives of
+  the representatives over countably many pairs of charts are read back on $`M` through the chart
+  derivatives, one pair at each point, and agree almost everywhere with each other by uniqueness.
+  Conversely, a continuous map with a weak differential whose chart expressions are locally $`L^p`
+  is in $`W^{1,p}_{\mathrm{loc}}(M, N)`
+  ({forward}`TauCeti.isSobolevMap_iff_exists_hasWeakMFDerivMap`).
 
 ## References
 
@@ -76,23 +90,24 @@ variable {E H M E' H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Mea
   {Df Df' : (x : M) → TangentSpace I x →L[ℝ] TangentSpace J (f x)}
 
 variable (I J) in
-/-- `Df` is a weak differential of `f : M → N`: for every `x`, the chart expression
-`y ↦ dψ ∘ Df (φ⁻¹ y) ∘ dφ⁻¹_y` (`TauCeti.chartTangentHom`) in the preferred charts `φ` at `x` and
-`ψ` at `f x` is a weak derivative of the chart representative `writtenInExtChartAt I J x f` on
-`TauCeti.chartDomain I J f x`, for the measure `volume` on the model. -/
+/-- {lean}`Df` is a weak differential of $`f : M \to N`: for every $`x`, the chart expression
+$`y \mapsto d\psi \circ Df(\varphi^{-1}(y)) \circ d\varphi^{-1}_y` ({name}`TauCeti.chartTangentHom`)
+in the preferred charts $`\varphi` at $`x` and $`\psi` at $`f(x)` is a weak derivative of the chart
+representative $`\operatorname{writtenInExtChartAt}(I, J, x, f)` on {name}`TauCeti.chartDomain`
+applied to $`I`, $`J`, $`f` and $`x`, for the measure {name}`volume` on the model. -/
 def HasWeakMFDerivMap (f : M → N) (Df : (x : M) → TangentSpace I x →L[ℝ] TangentSpace J (f x)) :
     Prop :=
   ∀ x : M, HasWeakFDerivOn volume (chartDomain I J f x) (writtenInExtChartAt I J x f)
     (chartTangentHom I J (chartAt H x) (chartAt H' (f x)) f Df)
 
-/-- Unfolding characterization of `HasWeakMFDerivMap`. -/
+/-- Unfolding characterization of {name}`HasWeakMFDerivMap`. -/
 theorem hasWeakMFDerivMap_iff : HasWeakMFDerivMap I J f Df ↔ ∀ x : M,
     HasWeakFDerivOn volume (chartDomain I J f x) (writtenInExtChartAt I J x f)
       (chartTangentHom I J (chartAt H x) (chartAt H' (f x)) f Df) :=
   Iff.rfl
 
-/-- The defining condition of `HasWeakMFDerivMap` at `x`, written with the charts `chartAt H x`
-and `chartAt H' (f x)` of the maximal atlases. -/
+/-- The defining condition of {name}`HasWeakMFDerivMap` at {lean}`x`, written with the charts
+{lean}`chartAt H x` and {lean}`chartAt H' (f x)` of the maximal atlases. -/
 private theorem hasWeakFDerivOn_chartDomain_iff (x : M) :
     HasWeakFDerivOn volume (chartDomain I J f x) (writtenInExtChartAt I J x f)
         (chartTangentHom I J (chartAt H x) (chartAt H' (f x)) f Df) ↔
@@ -103,9 +118,9 @@ private theorem hasWeakFDerivOn_chartDomain_iff (x : M) :
   rw [show chartDomain I J f x = ⟨_, isOpen_interior⟩ from Opens.ext coe_chartDomain]
   simp only [writtenInExtChartAt, extChartAt, OpenPartialHomeomorph.extend_source]
 
-/-- **Normed targets.** For a normed space `E'` seen as a manifold over itself, `Df` is a weak
-differential of the map `f : M → E'` exactly when it is a weak differential of `f` as a function
-(`TauCeti.HasWeakMFDerivFun`). -/
+/-- *Normed targets.* For a normed space {lean}`E'` seen as a manifold over itself, {lean}`Df` is a
+weak differential of the map $`f : M \to E'` exactly when it is a weak differential of {lean}`f` as
+a function ({name}`TauCeti.HasWeakMFDerivFun`). -/
 theorem hasWeakMFDerivMap_modelWithCornersSelf_iff [OpensMeasurableSpace E] {f : M → E'}
     {Df : (x : M) → TangentSpace I x →L[ℝ] TangentSpace 𝓘(ℝ, E') (f x)} :
     HasWeakMFDerivMap I 𝓘(ℝ, E') f Df ↔ HasWeakMFDerivFun I f Df := by
@@ -133,14 +148,14 @@ theorem hasWeakMFDerivMap_modelWithCornersSelf_iff [OpensMeasurableSpace E] {f :
   have hae := ae_restrict_of_forall_mem (μ := volume) isOpen_interior.measurableSet hD
   exact ⟨fun h ↦ h.congr_ae_deriv hae, fun h ↦ h.congr_ae_deriv (hae.mono fun _ h ↦ h.symm)⟩
 
-/-! ### Almost-everywhere properties and `C¹` maps -/
+/-! ### Almost-everywhere properties and $`C^1` maps -/
 
 section AE
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure]
   [IsManifold I 1 M]
 
-/-- Changing a weak differential on a null set of `M` gives a weak differential. -/
+/-- Changing a weak differential on a null set of {lean}`M` gives a weak differential. -/
 theorem HasWeakMFDerivMap.congr_ae_deriv (h : HasWeakMFDerivMap I J f Df)
     (hae : ∀ᶠ x in Manifold.ae I M, Df x = Df' x) : HasWeakMFDerivMap I J f Df' := fun x ↦ by
   have hae' := Manifold.ae_extend_of_ae hae (IsManifold.chart_mem_maximalAtlas x) volume
@@ -149,7 +164,7 @@ theorem HasWeakMFDerivMap.congr_ae_deriv (h : HasWeakMFDerivMap I J f Df)
   filter_upwards [hae'] with y hy hyΩ
   exact chartTangentHom_congr (hy (chartDomain_subset hyΩ).1)
 
-/-- **Uniqueness.** On a `C¹` manifold, possibly with boundary, two weak differentials of a
+/-- *Uniqueness.* On a $`C^1` manifold, possibly with boundary, two weak differentials of a
 continuous map agree almost everywhere. -/
 theorem HasWeakMFDerivMap.ae_eq [IsManifold J 1 N] (hf : Continuous f)
     (h : HasWeakMFDerivMap I J f Df) (h' : HasWeakMFDerivMap I J f Df') :
@@ -180,7 +195,7 @@ theorem HasWeakMFDerivMap.ae_eq [IsManifold J 1 N] (hf : Continuous f)
     (IsManifold.chart_mem_maximalAtlas (f x)) hzt (by rw [hleft]; exact hzf)).1 (hne hy)
   rwa [hleft] at key
 
-/-- A `C¹` map has the weak differential `mfderiv`. -/
+/-- A $`C^1` map has the weak differential {name}`mfderiv`. -/
 theorem _root_.ContMDiff.hasWeakMFDerivMap_mfderiv [IsManifold J 1 N] [CompleteSpace E']
     (hf : ContMDiff I J 1 f) : HasWeakMFDerivMap I J f (fun x ↦ mfderiv I J f x) := fun x ↦ by
   -- The representative is `C¹` on `chartDomain`, with derivative the chart expression of
@@ -195,7 +210,7 @@ theorem _root_.ContMDiff.hasWeakMFDerivMap_mfderiv [IsManifold J 1 N] [CompleteS
     (IsManifold.chart_mem_maximalAtlas (f x)) (interior_mono inter_subset_left hy)
     (by rw [← extChartAt_source (I := J)]; exact hy'.2) (hf.mdifferentiableAt one_ne_zero)).symm
 
-/-- The identity of a manifold has the weak differential `id`. -/
+/-- The identity of a manifold has the weak differential {name}`id`. -/
 theorem hasWeakMFDerivMap_id :
     HasWeakMFDerivMap I I (id : M → M) fun x ↦ ContinuousLinearMap.id ℝ (TangentSpace I x) := by
   simpa only [mfderiv_id] using contMDiff_id.hasWeakMFDerivMap_mfderiv (I := I) (M := M)
@@ -210,12 +225,13 @@ variable [FiniteDimensional ℝ E] [BorelSpace E] [(volume : Measure E).IsAddHaa
   [I.Boundaryless] [J.Boundaryless] [CompleteSpace E'] {e₁ e₂ : OpenPartialHomeomorph M H}
   {e₁' e₂' : OpenPartialHomeomorph N H'}
 
-/-- **Change of charts.** Let `f` be continuous. If the chart expression of `Df` in charts `e₁` of
-`M` and `e₁'` of `N` of the `C¹` maximal atlases is a weak derivative of the representative of `f`
-in these charts, then its chart expression in any other charts `e₂` and `e₂'` of the maximal
-atlases is a weak derivative of the representative of `f` in `e₂` and `e₂'`, on the part of the
-target of `e₂.extend I` that corresponds to points of the source of `e₁` that `f` maps into the
-sources of `e₁'` and `e₂'`. -/
+/-- *Change of charts.* Let {lean}`f` be continuous. If the chart expression of {lean}`Df` in charts
+{lean}`e₁` of {lean}`M` and {lean}`e₁'` of {lean}`N` of the $`C^1` maximal atlases is a weak
+derivative of the representative of {lean}`f` in these charts, then its chart expression in any
+other charts {lean}`e₂` and {lean}`e₂'` of the maximal atlases is a weak derivative of the
+representative of {lean}`f` in {lean}`e₂` and {lean}`e₂'`, on the part of the target of
+{lean}`e₂.extend I` that corresponds to points of the source of {lean}`e₁` that {lean}`f` maps into
+the sources of {lean}`e₁'` and {lean}`e₂'`. -/
 theorem hasWeakFDerivOn_extend_comp_extend_symm_of_mem_maximalAtlas (hf : Continuous f)
     (he₁ : e₁ ∈ IsManifold.maximalAtlas I 1 M) (he₂ : e₂ ∈ IsManifold.maximalAtlas I 1 M)
     (he₁' : e₁' ∈ IsManifold.maximalAtlas J 1 N) (he₂' : e₂' ∈ IsManifold.maximalAtlas J 1 N)
@@ -253,11 +269,12 @@ theorem hasWeakFDerivOn_extend_comp_extend_symm_of_mem_maximalAtlas (hf : Contin
   rw [mem_preimage, Function.comp_apply, e₁.extend_left_inv hy.2.1]
   exact hy.2.2
 
-/-- **Locality in charts.** Let `f` be continuous, and `e₂`, `e₂'` charts of the `C¹` maximal
-atlases of `M` and `N`. If every point of the source of `e₂` that `f` maps into the source of `e₂'`
-lies in the source of a chart `e₁` of the maximal atlas of `M`, with its image in the source of a
-chart `e₁'` of the maximal atlas of `N`, such that the chart expression of `Df` in `e₁` and `e₁'`
-is a weak derivative of the representative of `f`, then the same holds in `e₂` and `e₂'`. -/
+/-- *Locality in charts.* Let {lean}`f` be continuous, and {lean}`e₂`, {lean}`e₂'` charts of the
+$`C^1` maximal atlases of {lean}`M` and {lean}`N`. If every point of the source of {lean}`e₂` that
+{lean}`f` maps into the source of {lean}`e₂'` lies in the source of a chart $`e_1` of the maximal
+atlas of {lean}`M`, with its image in the source of a chart $`e_1'` of the maximal atlas of
+{lean}`N`, such that the chart expression of {lean}`Df` in $`e_1` and $`e_1'` is a weak derivative
+of the representative of {lean}`f`, then the same holds in {lean}`e₂` and {lean}`e₂'`. -/
 theorem hasWeakFDerivOn_extend_comp_extend_symm_of_forall_exists (hf : Continuous f)
     (he₂ : e₂ ∈ IsManifold.maximalAtlas I 1 M) (he₂' : e₂' ∈ IsManifold.maximalAtlas J 1 N)
     (h : ∀ x ∈ e₂.source ∩ f ⁻¹' e₂'.source,
@@ -277,11 +294,12 @@ theorem hasWeakFDerivOn_extend_comp_extend_symm_of_forall_exists (hf : Continuou
   exact ⟨⟨_, hΩ₂⟩, ⟨hy'.1, hx, hfx, hy'.2⟩,
     hasWeakFDerivOn_extend_comp_extend_symm_of_mem_maximalAtlas hf he₁ he₂ he₁' he₂' h₁⟩
 
-/-- A weak derivative `g` of the representative of `f` in charts `e₁` and `e₁'`, read back on `M`
-as `x ↦ de₁'⁻¹ ∘ g (e₁ x) ∘ de₁_x`, has as chart expression in any other charts `e₂` and `e₂'` a
-weak derivative of the representative of `f` in these charts, on the part of the target of
-`e₂.extend I` corresponding to points of the source of `e₁` that `f` maps into the sources of `e₁'`
-and `e₂'`. -/
+/-- A weak derivative {lean}`g` of the representative of {lean}`f` in charts {lean}`e₁` and
+{lean}`e₁'`, read back on {lean}`M` as $`x \mapsto (de_1')^{-1} \circ g(e_1(x)) \circ (de_1)_x`, has
+as chart expression in any other charts {lean}`e₂` and {lean}`e₂'` a weak derivative of the
+representative of {lean}`f` in these charts, on the part of the target of {lean}`e₂.extend I`
+corresponding to points of the source of {lean}`e₁` that {lean}`f` maps into the sources of
+{lean}`e₁'` and {lean}`e₂'`. -/
 private theorem hasWeakFDerivOn_chartTangentHom_readBack (hf : Continuous f)
     (he₁ : e₁ ∈ IsManifold.maximalAtlas I 1 M) (he₂ : e₂ ∈ IsManifold.maximalAtlas I 1 M)
     (he₁' : e₁' ∈ IsManifold.maximalAtlas J 1 N) (he₂' : e₂' ∈ IsManifold.maximalAtlas J 1 N)
@@ -302,10 +320,10 @@ private theorem hasWeakFDerivOn_chartTangentHom_readBack (hf : Continuous f)
 
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- The chart expression of a weak differential of a continuous map, in any charts `e` and `e'` of
-the `C¹` maximal atlases of `M` and `N`, is a weak derivative of the representative
-`e'.extend J ∘ f ∘ (e.extend I).symm` on the part of the target of `e.extend I` that `f` maps into
-the source of `e'`. -/
+/-- The chart expression of a weak differential of a continuous map, in any charts {lean}`e` and
+{lean}`e'` of the $`C^1` maximal atlases of {lean}`M` and {lean}`N`, is a weak derivative of the
+representative {lean}`e'.extend J ∘ f ∘ (e.extend I).symm` on the part of the target of
+{lean}`e.extend I` that {lean}`f` maps into the source of {lean}`e'`. -/
 theorem HasWeakMFDerivMap.hasWeakFDerivOn_extend_comp_extend_symm (h : HasWeakMFDerivMap I J f Df)
     (hf : Continuous f) {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 1 M)
     {e' : OpenPartialHomeomorph N H'} (he' : e' ∈ IsManifold.maximalAtlas J 1 N) :
@@ -317,9 +335,9 @@ theorem HasWeakMFDerivMap.hasWeakFDerivOn_extend_comp_extend_symm (h : HasWeakMF
       IsManifold.chart_mem_maximalAtlas (f x), mem_chart_source H x, mem_chart_source H' (f x),
       (hasWeakFDerivOn_chartDomain_iff x).1 (h x)⟩
 
-/-- **Independence of the atlas.** For a continuous map, `Df` is a weak differential exactly when
-its chart expression in every pair of charts of the `C¹` maximal atlases is a weak derivative of
-the corresponding representative. -/
+/-- *Independence of the atlas.* For a continuous map, {lean}`Df` is a weak differential exactly
+when its chart expression in every pair of charts of the $`C^1` maximal atlases is a weak derivative
+of the corresponding representative. -/
 theorem hasWeakMFDerivMap_iff_forall_mem_maximalAtlas (hf : Continuous f) :
     HasWeakMFDerivMap I J f Df ↔
       ∀ e ∈ IsManifold.maximalAtlas I 1 M, ∀ e' ∈ IsManifold.maximalAtlas J 1 N,
@@ -330,10 +348,11 @@ theorem hasWeakMFDerivMap_iff_forall_mem_maximalAtlas (hf : Continuous f) :
     (hasWeakFDerivOn_chartDomain_iff x).2 <|
       h _ (IsManifold.chart_mem_maximalAtlas x) _ (IsManifold.chart_mem_maximalAtlas (f x))⟩
 
-/-- **Testing on atlases.** If the sources of a family `e` of charts of the `C¹` maximal atlas of
-`M` cover `M` and the sources of a family `e'` of charts of the `C¹` maximal atlas of `N` cover
-`N`, then for a continuous map, `Df` is a weak differential exactly when its chart expression in
-each pair of charts `e i`, `e' j` is a weak derivative of the corresponding representative. -/
+/-- *Testing on atlases.* If the sources of a family {lean}`e` of charts of the $`C^1` maximal atlas
+of {lean}`M` cover {lean}`M` and the sources of a family {lean}`e'` of charts of the $`C^1` maximal
+atlas of {lean}`N` cover {lean}`N`, then for a continuous map, {lean}`Df` is a weak differential
+exactly when its chart expression in each pair of charts $`e(i)`, $`e'(j)` is a weak derivative of
+the corresponding representative. -/
 theorem hasWeakMFDerivMap_iff_of_iUnion_source_eq_univ (hf : Continuous f) {ι κ : Sort*}
     {e : ι → OpenPartialHomeomorph M H} (he : ∀ i, e i ∈ IsManifold.maximalAtlas I 1 M)
     (hcover : ⋃ i, (e i).source = univ)
@@ -370,9 +389,10 @@ theorem HasWeakMFDerivMap.isChartMeasurableMFDeriv (h : HasWeakMFDerivMap I J f 
 
 variable {p : ℝ≥0∞}
 
-/-- The chart expressions of a weak differential of a member of `W^{1,p}_loc(M, N)`, in any charts
-`e` and `e'` of the `C¹` maximal atlases of `M` and `N`, are locally `Lᵖ` on the part of the
-target of `e.extend I` that `f` maps into the source of `e'`. -/
+/-- The chart expressions of a weak differential of a member of $`W^{1,p}_{\mathrm{loc}}(M, N)`, in
+any charts {lean}`e` and {lean}`e'` of the $`C^1` maximal atlases of {lean}`M` and {lean}`N`, are
+locally $`L^p` on the part of the target of {lean}`e.extend I` that {lean}`f` maps into the source
+of {lean}`e'`. -/
 theorem IsSobolevMap.memLpLoc_chartTangentHom (hf : IsSobolevMap I J p f)
     (hDf : HasWeakMFDerivMap I J f Df) {e : OpenPartialHomeomorph M H}
     (he : e ∈ IsManifold.maximalAtlas I 1 M) {e' : OpenPartialHomeomorph N H'}
@@ -383,8 +403,8 @@ theorem IsSobolevMap.memLpLoc_chartTangentHom (hf : IsSobolevMap I J p f)
     (memW1pLoc_iff (μ := volume)).1 (hf.memW1pLoc_extend_comp_extend_symm he he')
   exact hgLp.congr_ae (hg.ae_eq (hDf.hasWeakFDerivOn_extend_comp_extend_symm hf.continuous he he'))
 
-/-- **Existence of the weak differential.** On a second-countable manifold, a member of
-`W^{1,p}_loc(M, N)` has a weak differential. -/
+/-- *Existence of the weak differential.* On a second-countable manifold, a member of
+$`W^{1,p}_{\mathrm{loc}}(M, N)` has a weak differential. -/
 theorem IsSobolevMap.exists_hasWeakMFDerivMap [SecondCountableTopology M]
     (hf : IsSobolevMap I J p f) :
     ∃ Df : (x : M) → TangentSpace I x →L[ℝ] TangentSpace J (f x), HasWeakMFDerivMap I J f Df := by
@@ -436,8 +456,9 @@ theorem IsSobolevMap.exists_hasWeakMFDerivMap [SecondCountableTopology M]
   exact (hy (c z) (hcs z) ⟨hyΩ'.1, (hzc z).1, (hzc z).2, hyΩ'.2⟩).symm.trans
     (chartTangentHom_congr rfl)
 
-/-- On a second-countable manifold, `f` is in `W^{1,p}_loc(M, N)` exactly when it is continuous and
-has a weak differential whose chart expressions in the preferred charts are locally `Lᵖ`. -/
+/-- On a second-countable manifold, {lean}`f` is in $`W^{1,p}_{\mathrm{loc}}(M, N)` exactly when it
+is continuous and has a weak differential whose chart expressions in the preferred charts are
+locally $`L^p`. -/
 theorem isSobolevMap_iff_exists_hasWeakMFDerivMap [SecondCountableTopology M] :
     IsSobolevMap I J p f ↔ Continuous f ∧
       ∃ Df : (x : M) → TangentSpace I x →L[ℝ] TangentSpace J (f x), HasWeakMFDerivMap I J f Df ∧

@@ -14,11 +14,13 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Geometry.Manifold.ContMDiffMap.L2
 import Mathlib.Analysis.Normed.Operator.Extend
 
+set_option doc.verso true
+
 /-!
 # Once differentiable functions in the Riemannian Sobolev space
 
 A continuously differentiable function on a closed smooth Riemannian manifold has an
-`H¹` representative. Its Sobolev Dirichlet energy is bounded by its classical energy.
+$`H^1` representative. Its Sobolev Dirichlet energy is bounded by its classical energy.
 -/
 
 public section
@@ -113,7 +115,7 @@ private theorem abs_pairingSmooth_shift_le (u : C(M, ℝ))
   rw [mul_pow, Real.sq_sqrt (by positivity), hCD]
   nlinarith only [sq_nonneg (A * D - B * C)]
 
-/-- A `C¹` function on a closed smooth Riemannian manifold represents an `H¹` element whose
+/-- A $`C^1` function on a closed smooth Riemannian manifold represents an $`H^1` element whose
 Dirichlet form is bounded by the classical Dirichlet energy. -/
 theorem exists_toLp_ae_eq_and_dirichletForm_le_of_contMDiffOne
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) 1 u) :

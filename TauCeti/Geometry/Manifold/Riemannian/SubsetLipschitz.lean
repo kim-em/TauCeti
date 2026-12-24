@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.ContMDiff.OnSubset
 public import TauCeti.Topology.EMetricSpace.Lipschitz.Compact
 import TauCeti.Geometry.Manifold.Riemannian.Distance
 
+set_option doc.verso true
+
 /-!
 # Lipschitz maps on smooth subsets
 

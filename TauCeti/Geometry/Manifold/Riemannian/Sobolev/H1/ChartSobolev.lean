@@ -10,79 +10,85 @@ public import TauCeti.Geometry.Manifold.Riemannian.Sobolev.H2
 import TauCeti.Analysis.Pseudodifferential.Manifold.Spectrum
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.RCLike
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H¹(M)` is the real part of the chart Sobolev space `H¹`
+# $`H^1(M)` is the real part of the chart Sobolev space $`H^1`
 
-Let `M` be a closed manifold modelled on `ℝⁿ`, `n ≠ 0`, with a smooth Riemannian metric and its
-Riemannian volume `dV`. There are two Sobolev spaces of order one on `M`:
+Let $`M` be a closed manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth Riemannian
+metric and its Riemannian volume $`dV`. There are two Sobolev spaces of order one on $`M`:
 
-* the **Riemannian space** `H¹(M)` (`TauCeti.Manifold.SobolevH1`), the completion of the real
-  smooth functions for `‖u‖²_{H¹} = ∫ u² dV + ∫ ‖∇u‖² dV`, on which the Dirichlet form and the
-  spectral theory of the Laplacian are built;
-* the **chart space** `H¹` of a chart partition (`TauCeti.chartSobolevSpace`), the closure of the
-  chart readings of the complex smooth functions in a finite sum of Bessel potential spaces
-  `H¹(ℝⁿ)`, on which the pseudodifferential operators of `M` act.
+* the *Riemannian space* $`H^1(M)` ({name}`TauCeti.Manifold.SobolevH1`), the completion of the real
+  smooth functions for $`\|u\|_{H^1}^2 = \int u^2 \, dV + \int \|\nabla u\|^2 \, dV`, on which the
+  Dirichlet form and the spectral theory of the Laplacian are built;
+* the *chart space* $`H^1` of a chart partition ({name}`TauCeti.chartSobolevSpace`), the closure of
+  the chart readings of the complex smooth functions in a finite sum of Bessel potential spaces
+  $`H^1(\mathbb{R}^n)`, on which the pseudodifferential operators of $`M` act.
 
-This file identifies `H¹(M)`, with equivalent norms, with the real functions in the chart space
-`H¹`. The complexification of real functions extends to a real-linear map `H¹(M) → H¹`
-(`TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne`) which is bounded above and below
-(`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_toChartSobolevSpaceOne`), has the real part
-`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace` as a left inverse
-(`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace_toChartSobolevSpaceOne`), and commutes with the
-inclusions of both spaces into `L²(M)`
-(`TauCeti.Manifold.SobolevH1.chartSobolevToLp_toChartSobolevSpaceOne`). A real function
-`f ∈ L²(M)` is the value of an element of `H¹(M)` exactly when its complexification lies in the
-chart space `H¹` (`TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_exists_chartSobolevToLp_eq`),
-and a complex function lies in the chart space `H¹` exactly when its real and imaginary parts are
-values of elements of `H¹(M)`
-(`TauCeti.Manifold.SobolevH1.mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp`).
+This file identifies $`H^1(M)`, with equivalent norms, with the real functions in the chart space
+$`H^1`. The complexification of real functions extends to a real-linear map $`H^1(M) \to H^1`
+({forward}`TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne`) which is bounded above and below
+({forward}`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_toChartSobolevSpaceOne`), has the real
+part {forward}`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace` as a left inverse
+({forward}`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace_toChartSobolevSpaceOne`), and commutes
+with the inclusions of both spaces into $`L^2(M)`
+({forward}`TauCeti.Manifold.SobolevH1.chartSobolevToLp_toChartSobolevSpaceOne`). A real function
+$`f \in L^2(M)` is the value of an element of $`H^1(M)` exactly when its complexification lies in
+the chart space $`H^1`
+({forward}`TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_exists_chartSobolevToLp_eq`), and a complex
+function lies in the chart space $`H^1` exactly when its real and imaginary parts are values of
+elements of $`H^1(M)`
+({forward}`TauCeti.Manifold.SobolevH1.mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp`).
 
-The comparison goes through the spectral square root of `1 - Δ`, where `Δ = div grad`. The
-complexification of `1 - Δ` is a formally self-adjoint elliptic classical pseudodifferential
-operator of order `2`
-(`TauCeti.isClassicalElliptic_complexifyLinearMap_id_sub_smoothLaplaceBeltrami`), so its
-realization `A` in the complex space `L²(M)` with domain `H²` is self-adjoint with compact
-resolvent (`TauCeti.isSelfAdjoint_chartSobolevRealization_id_sub_smoothLaplaceBeltrami`,
-`TauCeti.hasCompactResolvent_chartSobolevRealization_id_sub_smoothLaplaceBeltrami`). Its quadratic
-form on a complex smooth function `v` is the sum of the squared `H¹(M)` norms of the real and
-imaginary parts of `v` (in the namespace `TauCeti.Manifold.SobolevH1`,
-`re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_toL2`), so `A` is bounded below by
-`1`, and its spectral square root measures the norm of `H¹(M)`: for a real smooth function `u`,
-`‖A^{1/2} u‖ = ‖u‖_{H¹}` (in the same namespace,
-`norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq`).
-Since `A^{-1/2}` is an isomorphism of `L²(M)` onto the chart space `H¹`
-(`TauCeti.IsClassicalElliptic.exists_norm_le_mul_norm_posPow`), the two norms are equivalent on
-smooth functions, which are dense in both spaces.
+The comparison goes through the spectral square root of $`1 - \Delta`, where
+$`\Delta = \operatorname{div} \operatorname{grad}`. The complexification of $`1 - \Delta` is a
+formally self-adjoint elliptic classical pseudodifferential operator of order $`2`
+({name}`TauCeti.isClassicalElliptic_complexifyLinearMap_id_sub_smoothLaplaceBeltrami`), so its
+realization $`A` in the complex space $`L^2(M)` with domain $`H^2` is self-adjoint with compact
+resolvent ({name}`TauCeti.isSelfAdjoint_chartSobolevRealization_id_sub_smoothLaplaceBeltrami`,
+{forward}`TauCeti.hasCompactResolvent_chartSobolevRealization_id_sub_smoothLaplaceBeltrami`). Its
+quadratic form on a complex smooth function $`v` is the sum of the squared $`H^1(M)` norms of the
+real and imaginary parts of $`v` (in the namespace {name}`TauCeti.Manifold.SobolevH1`,
+{forward (full := TauCeti.Manifold.SobolevH1.re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_toL2)}`re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_toL2`),
+so $`A` is bounded below by $`1`, and its spectral square root measures the norm of $`H^1(M)`: for a
+real smooth function $`u`, $`\|A^{1/2} u\| = \|u\|_{H^1}` (in the same namespace,
+{forward (full := TauCeti.Manifold.SobolevH1.norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq)}`norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq`).
+Since $`A^{-1/2}` is an isomorphism of $`L^2(M)` onto the chart space $`H^1`
+({name}`TauCeti.IsClassicalElliptic.exists_norm_le_mul_norm_posPow`), the two norms are equivalent
+on smooth functions, which are dense in both spaces.
 
 ## Main definitions
 
-* `TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne`: the inclusion of `H¹(M)` into the chart
-  space `H¹`.
-* `TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace`: the real part of an element of the chart
-  space `H¹`, as an element of `H¹(M)`.
+* {forward}`TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne`: the inclusion of $`H^1(M)` into the
+  chart space $`H^1`.
+* {forward}`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace`: the real part of an element of the
+  chart space $`H^1`, as an element of $`H^1(M)`.
 
 ## Main results
 
-All in the namespace `TauCeti.Manifold.SobolevH1`:
+All in the namespace {name}`TauCeti.Manifold.SobolevH1`:
 
-* `exists_toLp_eq_iff_exists_chartSobolevToLp_eq`: the values of `H¹(M)` in `L²(M)` are the real
-  functions in the chart space `H¹`.
-* `mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp`: a complex function lies in the chart
-  space `H¹` exactly when its real and imaginary parts are values of `H¹(M)`.
-* `exists_norm_le_mul_norm_toChartSobolevSpaceOne`: the norms of `H¹(M)` and of the chart space
-  `H¹` are equivalent.
-* `toChartSobolevSpaceOne_injective`: the inclusion is injective.
-* `norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq`: on smooth functions,
-  the norm of `H¹(M)` is the spectral norm `‖(1 - Δ)^{1/2} u‖`.
+* {forward (full := TauCeti.Manifold.SobolevH1.exists_toLp_eq_iff_exists_chartSobolevToLp_eq)}`exists_toLp_eq_iff_exists_chartSobolevToLp_eq`:
+  the values of $`H^1(M)` in $`L^2(M)` are the real functions in the chart space $`H^1`.
+* {forward (full := TauCeti.Manifold.SobolevH1.mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp)}`mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp`:
+  a complex function lies in the chart space $`H^1` exactly when its real and imaginary parts are
+  values of $`H^1(M)`.
+* {forward (full := TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_toChartSobolevSpaceOne)}`exists_norm_le_mul_norm_toChartSobolevSpaceOne`:
+  the norms of $`H^1(M)` and of the chart space $`H^1` are equivalent.
+* {forward (full := TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne_injective)}`toChartSobolevSpaceOne_injective`:
+  the inclusion is injective.
+* {forward (full := TauCeti.Manifold.SobolevH1.norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq)}`norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq`:
+  on smooth functions, the norm of $`H^1(M)` is the spectral norm $`\|(1 - \Delta)^{1/2} u\|`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter I, §7 (Sobolev spaces on a compact manifold) and Chapter II, §10 (powers of positive
   elliptic operators and their Sobolev domains).
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
-  Notes **5**, AMS, 1999, Chapter 2 (Sobolev spaces of a compact Riemannian manifold).
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
+  Notes *5*, AMS, 1999, Chapter 2 (Sobolev spaces of a compact Riemannian manifold).
 -/
 
 public section
@@ -107,7 +113,7 @@ variable {ι : Type*} [Fintype ι] {c : ι → OpenPartialHomeomorph M (Coordina
   (ψ : ∀ i, 𝓓(⟨(c i).target, (c i).open_target⟩, ℝ))
   (hψ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (ψ i) 1 x = 1)
 
-/-- **The `H²` realization of the complexification of `1 - Δ` has compact resolvent.** -/
+/-- *The $`H^2` realization of the complexification of $`1 - \Delta` has compact resolvent.* -/
 theorem hasCompactResolvent_chartSobolevRealization_id_sub_smoothLaplaceBeltrami [NeZero n] :
     (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
       (ContMDiffMap.complexifyLinearMap
@@ -121,7 +127,8 @@ namespace Manifold.SobolevH1
 
 /-! ### Real and imaginary parts -/
 
-/-- The squared norm in `H¹(M)` of a real smooth function `a` is `⟪(1 - Δ) a, a⟫_{L²}`. -/
+/-- The squared norm in $`H^1(M)` of a real smooth function {lean}`a` is
+$`\langle (1 - \Delta) a, a \rangle_{L^2}`. -/
 private theorem norm_ofSmooth_sq_eq_inner (a : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) :
     ‖ofSmooth a‖ ^ 2 = ⟪toLp (ofSmooth
       ((LinearMap.id - smoothLaplaceBeltrami 𝓘(ℝ, CoordinateSpace n) M :
@@ -136,8 +143,8 @@ private theorem norm_ofSmooth_sq_eq_inner (a : C^∞⟮𝓘(ℝ, CoordinateSpace
   simp [sub_eq_add_neg, add_comm]
 
 omit [T2Space M] in
-/-- The squared norm in `L²(M)` of a complex smooth function `v` is the sum of the squared norms of
-its real and imaginary parts. -/
+/-- The squared norm in $`L^2(M)` of a complex smooth function {lean}`v` is the sum of the squared
+norms of its real and imaginary parts. -/
 private theorem norm_toL2_sq (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ‖ContMDiffMap.toL2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) v‖ ^ 2 =
       ‖toLp (ofSmooth (ContMDiffMap.re v))‖ ^ 2 + ‖toLp (ofSmooth (ContMDiffMap.im v))‖ ^ 2 := by
@@ -145,11 +152,13 @@ private theorem norm_toL2_sq (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(
     Lp.re_inner_ofRealCLM_compLp_add_I_smul, real_inner_self_eq_norm_sq,
     real_inner_self_eq_norm_sq]
 
-/-! ### The quadratic form of `1 - Δ` -/
+/-! ### The quadratic form of $`1 - \Delta` -/
 
-/-- **The quadratic form of `1 - Δ` is the energy of the real and imaginary parts.** For a complex
-smooth function `v`, the realization `A` of the complexification of `1 - Δ` satisfies
-`re ⟪A v, v⟫ = ‖Re v‖²_{H¹} + ‖Im v‖²_{H¹}`, the squared norms taken in `H¹(M)`. -/
+/-- *The quadratic form of $`1 - \Delta` is the energy of the real and imaginary parts.* For a
+complex smooth function {lean}`v`, the realization $`A` of the complexification of $`1 - \Delta`
+satisfies
+$`\operatorname{re} \langle A v, v \rangle = \|\operatorname{Re} v\|_{H^1}^2 + \|\operatorname{Im} v\|_{H^1}^2`,
+the squared norms taken in $`H^1(M)`. -/
 theorem re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_toL2
     (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     RCLike.re ⟪chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
@@ -163,8 +172,8 @@ theorem re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_toL2
     ← ContMDiffMap.toL2_apply, toL2_complexifyLinearMap, toL2_eq_ofRealCLM_compLp_add,
     Lp.re_inner_ofRealCLM_compLp_add_I_smul, norm_ofSmooth_sq_eq_inner, norm_ofSmooth_sq_eq_inner]
 
-/-- **The realization of `1 - Δ` is bounded below by `1`**: `‖f‖² ≤ re ⟪A f, f⟫` for every `f` in
-its domain `H²`. -/
+/-- *The realization of $`1 - \Delta` is bounded below by $`1`*:
+$`\|f\|^2 \le \operatorname{re} \langle A f, f \rangle` for every {lean}`f` in its domain $`H^2`. -/
 theorem norm_sq_le_re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami
     (f : (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
       (ContMDiffMap.complexifyLinearMap
@@ -190,8 +199,8 @@ theorem norm_sq_le_re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami
     ← ContMDiffMap.toL2_apply, ← ContMDiffMap.toL2_apply, h, norm_toL2_sq]
   gcongr <;> exact norm_toLp_le _
 
-/-- **The realization of `1 - Δ` is nonnegative**: `0 ≤ re ⟪A f, f⟫` for every `f` in its domain
-`H²`. -/
+/-- *The realization of $`1 - \Delta` is nonnegative*:
+$`0 \le \operatorname{re} \langle A f, f \rangle` for every {lean}`f` in its domain $`H^2`. -/
 theorem re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_nonneg
     (f : (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
       (ContMDiffMap.complexifyLinearMap
@@ -203,7 +212,7 @@ theorem re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_nonneg
   (sq_nonneg _).trans
     (norm_sq_le_re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami hc ψ hψ f)
 
-/-- **The realization of `1 - Δ` is injective.** -/
+/-- *The realization of $`1 - \Delta` is injective.* -/
 theorem ker_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_eq_bot :
     (chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
       (ContMDiffMap.complexifyLinearMap
@@ -216,14 +225,15 @@ theorem ker_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_eq_bot :
   rw [hy, inner_zero_left, map_zero] at h
   exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h (by positivity)))
 
-/-! ### The spectral norm of `H¹(M)` -/
+/-! ### The spectral norm of $`H^1(M)` -/
 
 variable [NeZero n]
 
-/-- **The spectral norm of `1 - Δ`.** For a complex smooth function `v`, the spectral square root
-`A^{1/2}` of the realization `A` of the complexification of `1 - Δ` satisfies
-`‖A^{1/2} v‖² = ‖Re v‖²_{H¹} + ‖Im v‖²_{H¹}`, the squared norms taken in `H¹(M)`. In particular
-`‖A^{1/2} u‖ = ‖u‖_{H¹}` for a real smooth function `u`. -/
+/-- *The spectral norm of $`1 - \Delta`.* For a complex smooth function {lean}`v`, the spectral
+square root $`A^{1/2}` of the realization $`A` of the complexification of $`1 - \Delta` satisfies
+$`\|A^{1/2} v\|^2 = \|\operatorname{Re} v\|_{H^1}^2 + \|\operatorname{Im} v\|_{H^1}^2`, the squared
+norms taken in $`H^1(M)`. In particular $`\|A^{1/2} u\| = \|u\|_{H^1}` for a real smooth function
+$`u`. -/
 theorem norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq
     (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     ‖(chartSobolevRealization hasSmoothPositiveDensity_riemannianVolume hc ψ hψ
@@ -249,12 +259,14 @@ theorem norm_posPow_half_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_sq
       rw [← hA', ← re_inner_chartSobolevRealization_id_sub_smoothLaplaceBeltrami_toL2 hc ψ hψ v,
         ContMDiffMap.toL2_apply]
 
-/-! ### The inclusion of `H¹(M)` into the chart space `H¹` -/
+/-! ### The inclusion of $`H^1(M)` into the chart space $`H^1` -/
 
 include hψ in
-/-- **The two `H¹` norms are equivalent on smooth functions.** There is `C` such that for every
-complex smooth function `v`, with `E(v)² = ‖Re v‖²_{H¹} + ‖Im v‖²_{H¹}` taken in `H¹(M)`, the norm
-of `v` in the chart space `H¹` is at most `C E(v)`, and `E(v)` is at most `C` times that norm.
+/-- *The two $`H^1` norms are equivalent on smooth functions.* There is $`C` such that for every
+complex smooth function $`v`, with
+$`E(v)^2 = \|\operatorname{Re} v\|_{H^1}^2 + \|\operatorname{Im} v\|_{H^1}^2` taken in $`H^1(M)`,
+the norm of $`v` in the chart space $`H^1` is at most $`C E(v)`, and $`E(v)` is at most $`C` times
+that norm.
 -/
 private theorem exists_norm_toChartSobolevSpace_le_and_le :
     ∃ C, ∀ v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
@@ -284,7 +296,8 @@ private theorem exists_norm_toChartSobolevSpace_le_and_le :
   exact ⟨h₁, h₂⟩
 
 include hψ in
-/-- The norm in the chart space `H¹` of a real smooth function `a` is at most `C ‖a‖_{H¹}`. -/
+/-- The norm in the chart space $`H^1` of a real smooth function $`a` is at most $`C \|a\|_{H^1}`.
+-/
 private theorem exists_norm_toChartSobolevSpace_ofReal_le :
     ∃ C, ∀ a : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯,
       ‖toChartSobolevSpace hc ψ 1 (ContMDiffMap.ofReal a)‖ ≤ C * ‖ofSmooth a‖ := by
@@ -293,8 +306,8 @@ private theorem exists_norm_toChartSobolevSpace_ofReal_le :
   simpa [Real.sqrt_sq (norm_nonneg _)] using (hC (ContMDiffMap.ofReal a)).1
 
 include hψ in
-/-- The norm in `H¹(M)` of the real part of a complex smooth function `v` is at most `C` times the
-norm of `v` in the chart space `H¹`. -/
+/-- The norm in $`H^1(M)` of the real part of a complex smooth function $`v` is at most $`C` times
+the norm of $`v` in the chart space $`H^1`. -/
 private theorem exists_norm_ofSmooth_re_le :
     ∃ C, ∀ v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯,
       ‖ofSmooth (ContMDiffMap.re v)‖ ≤ C * ‖toChartSobolevSpace hc ψ 1 v‖ := by
@@ -303,13 +316,15 @@ private theorem exists_norm_ofSmooth_re_le :
   exact le_add_of_nonneg_right (sq_nonneg _)
 
 include hψ in
-/-- **The inclusion of `H¹(M)` into the chart space `H¹`.** On a closed manifold modelled on `ℝⁿ`,
-`n ≠ 0`, with a smooth Riemannian metric, this is the real-linear map from the Riemannian Sobolev
-space `H¹(M)` to the Sobolev space `H¹` of a chart partition that sends a real smooth function to
-its complexification (`TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne_ofSmooth`): the continuous
-extension of the complexification, bounded in the norm of `H¹(M)`. It commutes with the inclusions
-of both spaces into `L²(M)` (`TauCeti.Manifold.SobolevH1.chartSobolevToLp_toChartSobolevSpaceOne`)
-and is bounded below (`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_toChartSobolevSpaceOne`).
+/-- *The inclusion of $`H^1(M)` into the chart space $`H^1`.* On a closed manifold modelled on
+$`\mathbb{R}^n`, $`n \ne 0`, with a smooth Riemannian metric, this is the real-linear map from the
+Riemannian Sobolev space $`H^1(M)` to the Sobolev space $`H^1` of a chart partition that sends a
+real smooth function to its complexification
+({forward}`TauCeti.Manifold.SobolevH1.toChartSobolevSpaceOne_ofSmooth`): the continuous extension of
+the complexification, bounded in the norm of $`H^1(M)`. It commutes with the inclusions of both
+spaces into $`L^2(M)`
+({forward}`TauCeti.Manifold.SobolevH1.chartSobolevToLp_toChartSobolevSpaceOne`) and is bounded below
+({forward}`TauCeti.Manifold.SobolevH1.exists_norm_le_mul_norm_toChartSobolevSpaceOne`).
 -/
 def toChartSobolevSpaceOne :
     SobolevH1 𝓘(ℝ, CoordinateSpace n) M →L[ℝ] chartSobolevSpace hc ψ 1 :=
@@ -317,16 +332,16 @@ def toChartSobolevSpaceOne :
       (ContMDiffMap.ofReal : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ →ₐ[ℝ] _).toLinearMap)
     (exists_norm_toChartSobolevSpace_ofReal_le hc ψ hψ)
 
-/-- The inclusion `H¹(M) → H¹` sends a real smooth function to its complexification. -/
+/-- The inclusion $`H^1(M) \to H^1` sends a real smooth function to its complexification. -/
 @[simp]
 theorem toChartSobolevSpaceOne_ofSmooth (a : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) :
     toChartSobolevSpaceOne hc ψ hψ (ofSmooth a) =
       toChartSobolevSpace hc ψ 1 (ContMDiffMap.ofReal a) :=
   liftSmooth_ofSmooth _ _ a
 
-/-- **The inclusion `H¹(M) → H¹` commutes with the values in `L²(M)`**: the image in `L²(M)` of
-the element of the chart space `H¹` corresponding to `w ∈ H¹(M)` is the complexification of the
-value of `w`. -/
+/-- *The inclusion $`H^1(M) \to H^1` commutes with the values in $`L^2(M)`*: the image in $`L^2(M)`
+of the element of the chart space $`H^1` corresponding to $`w \in H^1(M)` is the complexification of
+the value of {lean}`w`. -/
 @[simp]
 theorem chartSobolevToLp_toChartSobolevSpaceOne (w : SobolevH1 𝓘(ℝ, CoordinateSpace n) M) :
     chartSobolevToLp (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) hc ψ
@@ -338,21 +353,25 @@ theorem chartSobolevToLp_toChartSobolevSpaceOne (w : SobolevH1 𝓘(ℝ, Coordin
   rw [toChartSobolevSpaceOne_ofSmooth, chartSobolevToLp_toChartSobolevSpace,
     ofRealCLM_compLp_toLp_ofSmooth, ContMDiffMap.toL2_apply]
 
-/-- **The real part of an element of the chart space `H¹`**, as an element of `H¹(M)`: the
-`LinearMap.extendOfNorm` of `v ↦ Re v` from the complex smooth functions. When `ψ` is a partition
-of unity, `∑ i, cutoffPullback (ψ i) = 1`, this is the continuous real-linear extension of
-`v ↦ Re v` (`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace_toChartSobolevSpace`), a left inverse
-of the inclusion `H¹(M) → H¹`
-(`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace_toChartSobolevSpaceOne`), and its value in
-`L²(M)` is the real part of the value of its argument
-(`TauCeti.Manifold.SobolevH1.toLp_reOfChartSobolevSpace`). For other `ψ` its value is unspecified.
+/-- *The real part of an element of the chart space $`H^1`*, as an element of $`H^1(M)`: the
+{name}`LinearMap.extendOfNorm` of $`v \mapsto \operatorname{Re} v` from the complex smooth
+functions. When {lean}`ψ` is a partition of unity,
+$`\sum_i \operatorname{cutoffPullback}(\psi(i)) = 1`, this is the continuous real-linear extension
+of $`v \mapsto \operatorname{Re} v`
+({forward}`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace_toChartSobolevSpace`), a left inverse of
+the inclusion $`H^1(M) \to H^1`
+({forward}`TauCeti.Manifold.SobolevH1.reOfChartSobolevSpace_toChartSobolevSpaceOne`), and its value
+in $`L^2(M)` is the real part of the value of its argument
+({forward}`TauCeti.Manifold.SobolevH1.toLp_reOfChartSobolevSpace`). For other {lean}`ψ` its value is
+unspecified.
 -/
 def reOfChartSobolevSpace :
     chartSobolevSpace hc ψ 1 →L[ℝ] SobolevH1 𝓘(ℝ, CoordinateSpace n) M :=
   (ofSmooth ∘ₗ ContMDiffMap.re).extendOfNorm ((toChartSobolevSpace hc ψ 1).restrictScalars ℝ)
 
 include hψ in
-/-- The real part of the chart reading of a complex smooth function `v` is the real part of `v`. -/
+/-- The real part of the chart reading of a complex smooth function {lean}`v` is the real part of
+{lean}`v`. -/
 theorem reOfChartSobolevSpace_toChartSobolevSpace
     (v : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
     reOfChartSobolevSpace hc ψ (toChartSobolevSpace hc ψ 1 v) = ofSmooth (ContMDiffMap.re v) :=
@@ -360,7 +379,8 @@ theorem reOfChartSobolevSpace_toChartSobolevSpace
     (e := (toChartSobolevSpace hc ψ 1).restrictScalars ℝ)
     (chartReading hc ψ 1).denseRange_toRangeClosure (exists_norm_ofSmooth_re_le hc ψ hψ) v
 
-/-- The value in `L²(M)` of the real part of `x` is the real part of the image of `x`. -/
+/-- The value in $`L^2(M)` of the real part of {lean}`x` is the real part of the image of {lean}`x`.
+-/
 theorem toLp_reOfChartSobolevSpace (x : chartSobolevSpace hc ψ 1) :
     toLp (reOfChartSobolevSpace hc ψ x) =
       (RCLike.reCLM (K := ℂ)).compLp
@@ -372,7 +392,7 @@ theorem toLp_reOfChartSobolevSpace (x : chartSobolevSpace hc ψ 1) :
   rw [reOfChartSobolevSpace_toChartSobolevSpace hc ψ hψ, chartSobolevToLp_toChartSobolevSpace,
     ← ContMDiffMap.toL2_apply, reCLM_compLp_toL2]
 
-/-- **Taking the real part is a left inverse of the inclusion `H¹(M) → H¹`.** -/
+/-- *Taking the real part is a left inverse of the inclusion $`H^1(M) \to H^1`.* -/
 @[simp]
 theorem reOfChartSobolevSpace_toChartSobolevSpaceOne (w : SobolevH1 𝓘(ℝ, CoordinateSpace n) M) :
     reOfChartSobolevSpace hc ψ (toChartSobolevSpaceOne hc ψ hψ w) = w := by
@@ -380,14 +400,14 @@ theorem reOfChartSobolevSpace_toChartSobolevSpaceOne (w : SobolevH1 𝓘(ℝ, Co
   rw [toChartSobolevSpaceOne_ofSmooth, reOfChartSobolevSpace_toChartSobolevSpace hc ψ hψ,
     ContMDiffMap.ofReal_re]
 
-/-- **The inclusion `H¹(M) → H¹` is injective.** -/
+/-- *The inclusion $`H^1(M) \to H^1` is injective.* -/
 theorem toChartSobolevSpaceOne_injective :
     Function.Injective (toChartSobolevSpaceOne hc ψ hψ (M := M)) :=
   Function.LeftInverse.injective (reOfChartSobolevSpace_toChartSobolevSpaceOne hc ψ hψ)
 
-/-- **The norms of `H¹(M)` and of the chart space `H¹` are equivalent.** There is `C` such that
-`‖w‖_{H¹(M)} ≤ C ‖w‖_{H¹}` and `‖w‖_{H¹} ≤ C ‖w‖_{H¹(M)}` for every `w ∈ H¹(M)`, the norm `‖w‖_{H¹}`
-being that of its image in the chart space `H¹`. -/
+/-- *The norms of $`H^1(M)` and of the chart space $`H^1` are equivalent.* There is $`C` such that
+$`\|w\|_{H^1(M)} \le C \|w\|_{H^1}` and $`\|w\|_{H^1} \le C \|w\|_{H^1(M)}` for every
+$`w \in H^1(M)`, the norm $`\|w\|_{H^1}` being that of its image in the chart space $`H^1`. -/
 theorem exists_norm_le_mul_norm_toChartSobolevSpaceOne :
     ∃ C, ∀ w : SobolevH1 𝓘(ℝ, CoordinateSpace n) M,
       ‖w‖ ≤ C * ‖toChartSobolevSpaceOne hc ψ hψ w‖ ∧
@@ -400,10 +420,10 @@ theorem exists_norm_le_mul_norm_toChartSobolevSpaceOne :
   · exact ((toChartSobolevSpaceOne hc ψ hψ).le_opNorm _).trans
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (norm_nonneg _))
 
-/-- **The values of `H¹(M)` are the real functions in the chart space `H¹`.** On a closed manifold
-modelled on `ℝⁿ`, `n ≠ 0`, with a smooth Riemannian metric, a real function `f ∈ L²(M)` is the
-value of an element of the Riemannian Sobolev space `H¹(M)` exactly when its complexification lies
-in the Sobolev space `H¹` of a chart partition. -/
+/-- *The values of $`H^1(M)` are the real functions in the chart space $`H^1`.* On a closed manifold
+modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth Riemannian metric, a real function
+$`f \in L^2(M)` is the value of an element of the Riemannian Sobolev space $`H^1(M)` exactly when
+its complexification lies in the Sobolev space $`H^1` of a chart partition. -/
 theorem exists_toLp_eq_iff_exists_chartSobolevToLp_eq
     {f : Lp ℝ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     (∃ w : SobolevH1 𝓘(ℝ, CoordinateSpace n) M, toLp w = f) ↔
@@ -415,10 +435,10 @@ theorem exists_toLp_eq_iff_exists_chartSobolevToLp_eq
     fun ⟨x, hx⟩ ↦ ⟨reOfChartSobolevSpace hc ψ x, ?_⟩⟩
   simp [toLp_reOfChartSobolevSpace hc ψ hψ, hx]
 
-/-- **A complex function lies in `H¹` exactly when its real and imaginary parts lie in `H¹(M)`.**
-On a closed manifold modelled on `ℝⁿ`, `n ≠ 0`, with a smooth Riemannian metric, a complex function
-`u ∈ L²(M)` lies in the Sobolev space `H¹` of a chart partition exactly when its real and imaginary
-parts are values of elements of the Riemannian Sobolev space `H¹(M)`. -/
+/-- *A complex function lies in $`H^1` exactly when its real and imaginary parts lie in $`H^1(M)`.*
+On a closed manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a smooth Riemannian metric, a
+complex function $`u \in L^2(M)` lies in the Sobolev space $`H^1` of a chart partition exactly when
+its real and imaginary parts are values of elements of the Riemannian Sobolev space $`H^1(M)`. -/
 theorem mem_range_chartSobolevToLp_iff_reCLM_compLp_imCLM_compLp
     {u : Lp ℂ 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     u ∈ LinearMap.range (chartSobolevToLp (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M) hc ψ

@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Refinement
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.Basic
 public import TauCeti.Geometry.Manifold.SmoothTriangulation.StarImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations under geometric refinement
@@ -18,21 +21,21 @@ an old one; its barycentric map is linear and injective on the directions of the
 This permits subdivisions chosen to agree with prescribed triangulations on overlaps in the
 construction of smooth triangulations.
 
-The same holds for star immersions into a normed space: composing a star immersion of `K` with
+The same holds for star immersions into a normed space: composing a star immersion of $`K` with
 the refinement homeomorphism gives a star immersion of the subdivision, since each closed simplex
-of the subdivision maps affinely into a closed simplex of `K`, carrying segments to segments.
+of the subdivision maps affinely into a closed simplex of $`K`, carrying segments to segments.
 
 ## Main results
 
-In the namespace `Geometry.SimplicialComplex.IsSubdivision`:
+In the namespace {name}`Geometry.SimplicialComplex.IsSubdivision`:
 
-* `isSmoothTriangulation_coordinateRealizationHomeomorph_trans`: a finite geometric refinement of
-  a smooth triangulation is a smooth triangulation.
-* `isStarImmersion_comp_coordinateRealizationHomeomorph`: a finite geometric refinement of a star
-  immersion is a star immersion.
+* {forward (full := Geometry.SimplicialComplex.IsSubdivision.isSmoothTriangulation_coordinateRealizationHomeomorph_trans)}`isSmoothTriangulation_coordinateRealizationHomeomorph_trans`:
+  a finite geometric refinement of a smooth triangulation is a smooth triangulation.
+* {forward (full := Geometry.SimplicialComplex.IsSubdivision.isStarImmersion_comp_coordinateRealizationHomeomorph)}`isStarImmersion_comp_coordinateRealizationHomeomorph`:
+  a finite geometric refinement of a star immersion is a star immersion.
 
-References: Munkres, *Elementary Differential Topology*, Chapter II, Sections 8 and 10;
-Rourke–Sanderson, *Introduction to Piecewise-Linear Topology*, Chapter 2.
+References: Munkres, _Elementary Differential Topology_, Chapter II, Sections 8 and 10;
+Rourke–Sanderson, _Introduction to Piecewise-Linear Topology_, Chapter 2.
 -/
 
 public section
@@ -117,8 +120,8 @@ theorem isSmoothTriangulation_coordinateRealizationHomeomorph_trans
     h.isSimplexImmersion_comp_coordinateRealizationHomeomorph hJ
       (TauCeti.isSmoothTriangulation_iff.mp hf) ρ
 
-/-- A finite geometric refinement preserves star immersions: composing a `Cⁿ` star immersion of
-`K` with the refinement homeomorphism gives a `Cⁿ` star immersion of the subdivision. -/
+/-- A finite geometric refinement preserves star immersions: composing a $`C^n` star immersion of
+{lean}`K` with the refinement homeomorphism gives a $`C^n` star immersion of the subdivision. -/
 theorem isStarImmersion_comp_coordinateRealizationHomeomorph {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F]
     (h : J.IsSubdivision (K.imageComplex _ (injective_linearExtension_single K)))

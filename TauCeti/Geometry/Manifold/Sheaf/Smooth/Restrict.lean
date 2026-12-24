@@ -8,54 +8,64 @@ module
 public import Mathlib.Geometry.Manifold.Sheaf.Smooth
 public import Mathlib.Geometry.RingedSpace.Stalks
 public import Mathlib.Topology.Sheaves.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting sheaves of smooth functions to an open subset
 
-Let `R` be a smooth ring, for instance `ℂ` with the model `𝓘(ℂ)`. Mathlib's
-`smoothSheafRing IM I M R` is the sheaf of rings, valued in `RingCat`, of smooth functions
-`M → R`. Sheaves of modules (`SheafOfModules`) are defined over sheaves valued in `RingCat`, so
-this is the structure sheaf over which sheaves of modules on `M` are taken. It is the image of the
-sheaf of commutative rings `smoothSheafCommRing IM I M R` under the forgetful functor
-`CommRingCat ⥤ RingCat`, by definition
-(`TauCeti.smoothSheafRing.sheafCompose_forget₂_smoothSheafCommRing`). For a complex manifold `M`
-modelled on `𝓘(ℂ, E)` and `R = ℂ` it is the holomorphic structure sheaf, since complex-smooth
-functions are holomorphic; for finite-dimensional `E`,
-`TauCeti.holomorphicStructureSheaf.smoothSheafIso` compares `smoothSheafCommRing` with the sheaf of
-complex analytic functions.
+Let $`R` be a smooth ring, for instance $`\mathbb{C}` with the model $`\mathcal{I}(\mathbb{C})`.
+Mathlib's {name}`smoothSheafRing` of $`IM`, $`I`, $`M` and $`R` is the sheaf of rings, valued in
+{name}`RingCat`, of smooth functions $`M \to R`. Sheaves of modules
+({name (scope := "Mathlib.Algebra.Category.ModuleCat.Sheaf")}`SheafOfModules`) are defined over
+sheaves valued in {name}`RingCat`, so this is the structure sheaf over which sheaves of modules
+on $`M` are taken. It is the image of the sheaf of commutative rings {name}`smoothSheafCommRing` of
+$`IM`, $`I`, $`M` and $`R` under the forgetful functor from {name}`CommRingCat` to {name}`RingCat`,
+by definition ({forward}`TauCeti.smoothSheafRing.sheafCompose_forget₂_smoothSheafCommRing`). For a
+complex manifold $`M` modelled on $`\mathcal{I}(\mathbb{C}, E)` and $`R = \mathbb{C}` it is the
+holomorphic structure sheaf, since complex-smooth functions are holomorphic; for finite-dimensional
+$`E`,
+{name (scope := "TauCeti.Geometry.Manifold.Complex.StructureSheaf.SmoothComparison")}`TauCeti.holomorphicStructureSheaf.smoothSheafIso`
+compares {name}`smoothSheafCommRing` with the sheaf of complex analytic functions.
 
-An open subset `U` of `M` is a manifold in its own right, with the restricted charts. This file
-identifies its sheaf of smooth functions with the restriction `U.sheafRestrict` of the sheaf of
-smooth functions on `M` (`TauCeti.smoothSheafRing.restrictIso`), and likewise for the abelian-group
-sheaf `smoothSheafAddCommGroup IM I M A` of smooth functions into an abelian additive Lie group `A`
-(`TauCeti.smoothSheafAddCommGroup.restrictIso`). Over an open subset `V` of `U`, a section of the
-restricted sheaf is a smooth function on the image of `V` in `M`, and the isomorphism composes it
-with the identification of `V` with its image. Composing with Mathlib's
-`TopologicalSpace.Opens.overPullbackSheafEquivOver` gives the same identification for the
-restriction of `smoothSheafRing` to the over site of `U` (`TauCeti.smoothSheafRing.overIso`), the
-carrier of `TopologicalSpace.Opens.sheafOfModulesEquivOver`. The identification is compatible with
-germs: through it, the stalk of the sheaf of `U` at `x` is the stalk of the sheaf of `M` at `x`
-(`TauCeti.smoothSheafRing.stalkIso`, `TauCeti.smoothSheafRing.germ_stalkIso_hom`).
+An open subset $`U` of $`M` is a manifold in its own right, with the restricted charts. This file
+identifies its sheaf of smooth functions with the restriction to $`U`
+({name (full := TopologicalSpace.Opens.sheafRestrict)}`Opens.sheafRestrict`) of the sheaf of smooth
+functions on $`M` ({forward}`TauCeti.smoothSheafRing.restrictIso`), and likewise for the
+abelian-group sheaf {name}`smoothSheafAddCommGroup` of $`IM`, $`I`, $`M` and $`A` of smooth
+functions into an abelian additive Lie group $`A`
+({forward}`TauCeti.smoothSheafAddCommGroup.restrictIso`). Over an open
+subset $`V` of $`U`, a section of the restricted sheaf is a smooth function on the image of $`V` in
+$`M`, and the isomorphism composes it with the identification of $`V` with its image. Composing with
+Mathlib's {name}`TopologicalSpace.Opens.overPullbackSheafEquivOver` gives the same identification
+for the restriction of {name}`smoothSheafRing` to the over site of $`U`
+({forward}`TauCeti.smoothSheafRing.overIso`), the carrier of
+{name (scope := "Mathlib.Topology.Sheaves.Module")}`TopologicalSpace.Opens.sheafOfModulesEquivOver`.
+The identification is compatible with germs: through it, the stalk of the sheaf of $`U` at $`x` is
+the stalk of the sheaf of $`M` at $`x`
+({forward}`TauCeti.smoothSheafRing.stalkIso`, {forward}`TauCeti.smoothSheafRing.germ_stalkIso_hom`).
 
 No manifold axioms are needed: only the charted space structures enter.
 
 ## Main declarations
 
-* `TauCeti.smoothSheafRing.restrictIso`: `U.sheafRestrict.obj (smoothSheafRing IM I M R)` is the
-  sheaf of smooth ring-valued functions on `U`.
-* `TauCeti.smoothSheafRing.overIso`: the same for the restriction to the over site of `U`.
-* `TauCeti.smoothSheafRing.stalkIso`: the stalks of the sheaves of `U` and of `M` at a point of `U`
-  agree, compatibly with germs.
-* `TauCeti.smoothSheafAddCommGroup.map_apply`: the restriction map of
-  `smoothSheafAddCommGroup IM I M A` acts on sections by `ContMDiffMap.restrictAddMonoidHom`.
-* `TauCeti.smoothSheafAddCommGroup.restrictIso`:
-  `U.sheafRestrict.obj (smoothSheafAddCommGroup IM I M A)` is the sheaf of smooth functions on `U`
-  into an abelian additive Lie group `A`.
+* {forward}`TauCeti.smoothSheafRing.restrictIso`: the restriction to $`U` of {name}`smoothSheafRing`
+  of $`IM`, $`I`, $`M` and $`R` is the sheaf of smooth ring-valued functions on $`U`.
+* {forward}`TauCeti.smoothSheafRing.overIso`: the same for the restriction to the over site of $`U`.
+* {forward}`TauCeti.smoothSheafRing.stalkIso`: the stalks of the sheaves of $`U` and of $`M` at a
+  point of $`U` agree, compatibly with germs.
+* {forward}`TauCeti.smoothSheafAddCommGroup.map_apply`: the restriction map of
+  {name}`smoothSheafAddCommGroup` of $`IM`, $`I`, $`M` and $`A` acts on sections by
+  {name}`ContMDiffMap.restrictAddMonoidHom`.
+* {forward}`TauCeti.smoothSheafAddCommGroup.restrictIso`: the restriction to $`U` of
+  {name}`smoothSheafAddCommGroup` of $`IM`, $`I`, $`M` and $`A` is the sheaf of smooth functions on
+  $`U` into an abelian additive Lie group $`A`.
 
 ## References
 
-* The sheaves are those of `Mathlib/Geometry/Manifold/Sheaf/Smooth.lean`, by Heather Macbeth and
-  Adam Topaz; the stalk comparison is `AlgebraicGeometry.PresheafedSpace.restrictStalkIso`.
+* The sheaves are those of {module}`Mathlib.Geometry.Manifold.Sheaf.Smooth`, by Heather Macbeth and
+  Adam Topaz; the stalk comparison is {name}`AlgebraicGeometry.PresheafedSpace.restrictStalkIso`.
 -/
 
 public section
@@ -80,12 +90,14 @@ section Image
 
 variable {IM M}
 
-/-- A point of an open subset `V` of `U`, as a point of the image of `V` in `M`. -/
+/-- A point of an open subset {lean}`V` of {lean}`U`, as a point of the image of {lean}`V` in
+{lean}`M`. -/
 private def toImage {U : Opens (TopCat.of M)} {V : Opens U} (x : V) :
     U.isOpenEmbedding.isOpenMap.functor.obj V :=
   ⟨x.val.val, x.val, x.property, rfl⟩
 
-/-- A point of the image in `M` of an open subset `V` of `U`, as a point of `V`. -/
+/-- A point of the image in {lean}`M` of an open subset {lean}`V` of {lean}`U`, as a point of
+{lean}`V`. -/
 private def ofImage {U : Opens (TopCat.of M)} {V : Opens U}
     (y : U.isOpenEmbedding.isOpenMap.functor.obj V) : V :=
   ⟨⟨y.val, Subtype.coe_image_subset _ _ y.property⟩, by
@@ -107,8 +119,8 @@ end Image
 
 namespace TauCeti.smoothSheafRing
 
-/-- The sheaf of smooth functions with values in a smooth ring, valued in `RingCat`, is the image
-of the sheaf of smooth functions valued in `CommRingCat` under the forgetful functor. -/
+/-- The sheaf of smooth functions with values in a smooth ring, valued in {name}`RingCat`, is the
+image of the sheaf of smooth functions valued in {name}`CommRingCat` under the forgetful functor. -/
 theorem sheafCompose_forget₂_smoothSheafCommRing [CommRing R] [ContMDiffRing I ∞ R] :
     (sheafCompose (Opens.grothendieckTopology (TopCat.of M)) (forget₂ CommRingCat RingCat)).obj
       (smoothSheafCommRing IM I M R) = smoothSheafRing IM I M R :=
@@ -116,8 +128,8 @@ theorem sheafCompose_forget₂_smoothSheafCommRing [CommRing R] [ContMDiffRing I
 
 variable [Ring R] [ContMDiffRing I ∞ R] {M}
 
-/-- Smooth functions on the image in `M` of an open subset `V` of `U` are the smooth functions
-on `V`. -/
+/-- Smooth functions on the image in {lean}`M` of an open subset {lean}`V` of {lean}`U` are the
+smooth functions on {lean}`V`. -/
 private def sectionsRingEquiv {U : Opens (TopCat.of M)} (V : Opens U) :
     C^∞⟮IM, U.isOpenEmbedding.isOpenMap.functor.obj V; I, R⟯ ≃+* C^∞⟮IM, V; I, R⟯ where
   toFun f := ⟨f ∘ toImage, f.contMDiff.comp (contMDiff_toImage V)⟩
@@ -127,10 +139,11 @@ private def sectionsRingEquiv {U : Opens (TopCat.of M)} (V : Opens U) :
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-/-- **The sheaf of smooth functions restricts to open subsets.** The restriction to an open
-subset `U` of the sheaf of smooth `R`-valued functions on `M` is the sheaf of smooth `R`-valued
-functions on the manifold `U`. Over an open subset `V` of `U`, a smooth function on the image of
-`V` in `M` corresponds to its composite with the identification of `V` with that image. -/
+/-- *The sheaf of smooth functions restricts to open subsets.* The restriction to an open subset
+{lean}`U` of the sheaf of smooth {lean}`R`-valued functions on {lean}`M` is the sheaf of smooth
+{lean}`R`-valued functions on the manifold {lean}`U`. Over an open subset $`V` of {lean}`U`, a
+smooth function on the image of $`V` in {lean}`M` corresponds to its composite with the
+identification of $`V` with that image. -/
 def restrictIso (U : Opens (TopCat.of M)) :
     U.sheafRestrict.obj (smoothSheafRing IM I M R) ≅ smoothSheafRing IM I U R :=
   ObjectProperty.isoMk _ <| NatIso.ofComponents
@@ -138,7 +151,7 @@ def restrictIso (U : Opens (TopCat.of M)) :
 
 -- Stored simp keys keep the carrier of `TopCat.of M` as a projection, which simp reduces in the
 -- goal, so the simp lemmas below keep the section, point and open-set terms out of the index.
-/-- The restriction isomorphism evaluates a section at the corresponding point of `M`. -/
+/-- The restriction isomorphism evaluates a section at the corresponding point of {lean}`M`. -/
 @[simp]
 theorem restrictIso_hom_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
     (f : C^∞⟮IM, U.isOpenEmbedding.isOpenMap.functor.obj V; I, R⟯) (x : V) :
@@ -148,7 +161,7 @@ theorem restrictIso_hom_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
   (rfl)
 
 /-- The inverse of the restriction isomorphism evaluates a section at the corresponding point
-of `V`. -/
+of {lean}`V`. -/
 @[simp]
 theorem restrictIso_inv_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
     (g : C^∞⟮IM, V; I, R⟯) (x : V) :
@@ -159,21 +172,21 @@ theorem restrictIso_inv_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
       g x :=
   (rfl)
 
-/-- The restriction of the sheaf of smooth functions to the over site of an open subset `U`,
-transported to a sheaf on `U`, is the sheaf of smooth functions on `U`. -/
+/-- The restriction of the sheaf of smooth functions to the over site of an open subset {lean}`U`,
+transported to a sheaf on {lean}`U`, is the sheaf of smooth functions on {lean}`U`. -/
 def overIso (U : Opens (TopCat.of M)) :
     U.sheafEquivOver.functor.obj ((smoothSheafRing IM I M R).over U) ≅ smoothSheafRing IM I U R :=
   U.overPullbackSheafEquivOver.app _ ≪≫ restrictIso IM I R U
 
-/-- Over each open subset of `U`, the comparison for the over site is the restriction
+/-- Over each open subset of {lean}`U`, the comparison for the over site is the restriction
 isomorphism. -/
 @[simp]
 theorem overIso_hom_app (U : Opens (TopCat.of M)) (V : Opens U) :
     (overIso IM I R U).hom.hom.app (no_index (op V)) = (restrictIso IM I R U).hom.hom.app (op V) :=
   (rfl)
 
-/-- The stalk at a point `x` of an open subset `U` of the sheaf of smooth functions on `U` is the
-stalk at `x` of the sheaf of smooth functions on `M`. -/
+/-- The stalk at a point {lean}`x` of an open subset {lean}`U` of the sheaf of smooth functions on
+{lean}`U` is the stalk at {lean}`x` of the sheaf of smooth functions on {lean}`M`. -/
 def stalkIso (U : Opens (TopCat.of M)) (x : U) :
     (smoothSheafRing IM I U R).presheaf.stalk x ≅ (smoothSheafRing IM I M R).presheaf.stalk x.val :=
   (TopCat.Presheaf.stalkFunctor RingCat (X := TopCat.of U) x).mapIso
@@ -181,8 +194,9 @@ def stalkIso (U : Opens (TopCat.of M)) (x : U) :
     (AlgebraicGeometry.PresheafedSpace.mk (TopCat.of M)
       (smoothSheafRing IM I M R).presheaf).restrictStalkIso U.isOpenEmbedding x
 
-/-- The stalk comparison sends the germ of a smooth function on an open subset `V` of `U` to the
-germ of the corresponding smooth function on the image of `V` in `M`. -/
+/-- The stalk comparison sends the germ of a smooth function on an open subset {lean}`V` of
+{lean}`U` to the germ of the corresponding smooth function on the image of {lean}`V` in {lean}`M`.
+-/
 @[reassoc (attr := simp), elementwise (attr := simp)]
 theorem germ_stalkIso_hom (U : Opens (TopCat.of M)) (V : Opens U) (x : U) (hx : x ∈ V) :
     (smoothSheafRing IM I U R).presheaf.germ V x hx ≫ (stalkIso IM I R U x).hom =
@@ -204,8 +218,8 @@ namespace TauCeti.smoothSheafAddCommGroup
 
 variable [AddCommGroup A] [LieAddGroup I ∞ A] {M}
 
-/-- The restriction map of `smoothSheafAddCommGroup IM I M A` acts on sections by
-`ContMDiffMap.restrictAddMonoidHom`. -/
+/-- The restriction map of {lean}`smoothSheafAddCommGroup IM I M A` acts on sections by
+{name}`ContMDiffMap.restrictAddMonoidHom`. -/
 @[simp]
 theorem map_apply {U₁ U₂ : (Opens (TopCat.of M))ᵒᵖ} (h : U₁ ⟶ U₂)
     (f : C^∞⟮IM, U₁.unop; I, A⟯) :
@@ -213,8 +227,8 @@ theorem map_apply {U₁ U₂ : (Opens (TopCat.of M))ᵒᵖ} (h : U₁ ⟶ U₂)
       ContMDiffMap.restrictAddMonoidHom IM I A (leOfHom h.unop) f :=
   rfl
 
-/-- Smooth group-valued functions on the image in `M` of an open subset `V` of `U` are the smooth
-group-valued functions on `V`. -/
+/-- Smooth group-valued functions on the image in {lean}`M` of an open subset {lean}`V` of {lean}`U`
+are the smooth group-valued functions on {lean}`V`. -/
 private def sectionsAddEquiv {U : Opens (TopCat.of M)} (V : Opens U) :
     C^∞⟮IM, U.isOpenEmbedding.isOpenMap.functor.obj V; I, A⟯ ≃+ C^∞⟮IM, V; I, A⟯ where
   toFun f := ⟨f ∘ toImage, f.contMDiff.comp (contMDiff_toImage V)⟩
@@ -223,9 +237,9 @@ private def sectionsAddEquiv {U : Opens (TopCat.of M)} (V : Opens U) :
   right_inv _ := rfl
   map_add' _ _ := rfl
 
-/-- **The sheaf of smooth functions into an abelian Lie group restricts to open subsets.** The
-restriction to an open subset `U` of `smoothSheafAddCommGroup IM I M A` is
-`smoothSheafAddCommGroup IM I U A`. -/
+/-- *The sheaf of smooth functions into an abelian Lie group restricts to open subsets.* The
+restriction to an open subset {lean}`U` of {lean}`smoothSheafAddCommGroup IM I M A` is
+{lean}`smoothSheafAddCommGroup IM I U A`. -/
 def restrictIso (U : Opens (TopCat.of M)) :
     U.sheafRestrict.obj (smoothSheafAddCommGroup IM I M A) ≅ smoothSheafAddCommGroup IM I U A :=
   ObjectProperty.isoMk _ <| NatIso.ofComponents
@@ -236,7 +250,7 @@ def restrictIso (U : Opens (TopCat.of M)) :
     (fun _ ↦ rfl)
 
 /-- The restriction isomorphism evaluates a smooth group-valued section at the corresponding point
-of `M`. -/
+of {lean}`M`. -/
 @[simp]
 theorem restrictIso_hom_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
     (f : C^∞⟮IM, U.isOpenEmbedding.isOpenMap.functor.obj V; I, A⟯) (x : V) :
@@ -246,7 +260,7 @@ theorem restrictIso_hom_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
   (rfl)
 
 /-- The inverse of the restriction isomorphism evaluates a smooth group-valued section at the
-corresponding point of `V`. -/
+corresponding point of {lean}`V`. -/
 @[simp]
 theorem restrictIso_inv_app_apply (U : Opens (TopCat.of M)) (V : Opens U)
     (g : C^∞⟮IM, V; I, A⟯) (x : V) :

@@ -11,6 +11,8 @@ import TauCeti.Analysis.Normed.Operator.NormBounds
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Topology.Instances.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Convergence of volumes under pointed metric comparison
 
@@ -21,7 +23,7 @@ uniformly to one on one fixed reference ball of radius larger than the test radi
 
 ## References
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Corollary 44.1.
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Corollary 44.1.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -54,8 +56,8 @@ local instance pointedConvergenceContinuousRiemannianBundle :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
 
 /-- If the forward maps are eventually injective local diffeomorphisms on a fixed closed
-ball of radius `R > r` and preserve tangent norms there with arbitrarily small multiplicative
-distortion, the volumes of the corresponding target balls of radius `r` converge.
+ball of radius $`R > r` and preserve tangent norms there with arbitrarily small multiplicative
+distortion, the volumes of the corresponding target balls of radius {lean}`r` converge.
 Target spaces may vary with the index. -/
 theorem tendsto_riemannianVolume_eball_of_eventually_norm_mfderiv
     {l : Filter A} (f : ∀ a, M → N a) (p : M) {r R : ℝ} (hr : 0 < r) (hrR : r < R)
@@ -97,7 +99,7 @@ theorem tendsto_riemannianVolume_eball_of_eventually_norm_mfderiv
   rwa [hR, hd, hcoe] at h
 
 /-- Uniform convergence of the pulled-back quadratic forms on unit tangent vectors
-gives convergence of the target ball volumes at a positive radius `r`. The error estimate
+gives convergence of the target ball volumes at a positive radius {lean}`r`. The error estimate
 and the injective local diffeomorphism conditions are required on one larger reference ball. -/
 theorem tendsto_riemannianVolume_eball_of_eventually_inner_mfderiv
     {l : Filter A} (f : ∀ a, M → N a) (p : M) {r R : ℝ} (hr : 0 < r) (hrR : r < R)

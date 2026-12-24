@@ -14,55 +14,63 @@ import TauCeti.Analysis.Calculus.Deriv.EqLine
 import TauCeti.Geometry.Manifold.SmoothEmbedding.EqLine
 import TauCeti.Analysis.Normed.Module.Dual.Submodule
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth arcs in dimension at least four are unknotted
 
-Let `V` be a real normed space of dimension at least four, and let `γ : ℝ → V` be an injective
-`C^n` immersion, `2 ≤ n ≤ ∞`, which agrees with the affine line `s ↦ p + s • e` outside a compact
-set. Then `γ` is smoothly isotopic to that line, through injective immersions which all agree with
-the line outside a fixed compact set (`TauCeti.exists_smoothIsotopy_line_of_four_le_finrank`).
-Arcs cannot be knotted in dimension four and higher.
+Let $`V` be a real normed space of dimension at least four, and let $`\gamma : \mathbb{R} \to V` be
+an injective $`C^n` immersion, $`2 \le n \le \infty`, which agrees with the affine line
+$`s \mapsto p + s \cdot e` outside a compact set. Then $`\gamma` is smoothly isotopic to that line,
+through injective immersions which all agree with the line outside a fixed compact set
+({forward}`TauCeti.exists_smoothIsotopy_line_of_four_le_finrank`). Arcs cannot be knotted in
+dimension four and higher.
 
 The isotopy is the concatenation of two explicit straight-line motions.
 
-* **Projection.** Since `2 · 1 + 1 < dim V`, some direction `d` is neither on a secant line
-  `ℝ • (γ s - γ s')` nor on a tangent line `ℝ • γ' s` of the arc
-  (`ContDiff.exists_forall_smul_sub_ne_and_fderiv_ne`); the line direction `e` is a tangent
-  vector of `γ`, so `d` and `e` are independent. Pick a linear form `φ` with `φ d = 1` and
-  `φ e = 0`. The motion `γ - u • φ (γ - p) • d`, `u ∈ [0, 1]`, ends at the projection `π γ` of the
-  arc to the hyperplane `p + ker φ` along `d`. Every stage is injective, because `γ s - γ s'` is
-  never a multiple of `d`, and an immersion, because `γ' s` never is; the line is fixed throughout.
-* **Straightening above the hyperplane.** Let `k` be a smooth function which is the identity on
-  `[-L, L]` and vanishes outside `[-L - 1, L + 1]`. The motion
-  `p + (1 - u) • (π γ - p) + (u * s) • e + (4 * u * (1 - u) * k s) • d` joins `π γ` to the line.
-  The `φ`-coordinate `4 u (1 - u) k s` separates the parameters in `[-L, L]` at intermediate times,
-  and for `L` large the hyperplane component keeps the parameters outside `[-L, L]` away from the
-  others. The `φ`-coordinate `4 u (1 - u) k' s` of the velocity is nonzero on `(-L, L)` at
-  intermediate times, and where the arc is the line the velocity is `e` plus a multiple of `d`.
+* *Projection.* Since $`2 \cdot 1 + 1 < \dim V`, some direction $`d` is neither on a secant line
+  $`\mathbb{R} \cdot (\gamma s - \gamma s')` nor on a tangent line $`\mathbb{R} \cdot \gamma' s` of
+  the arc ({name}`ContDiff.exists_forall_smul_sub_ne_and_fderiv_ne`); the line direction $`e` is a
+  tangent vector of $`\gamma`, so $`d` and $`e` are independent. Pick a linear form $`\varphi` with
+  $`\varphi d = 1` and $`\varphi e = 0`. The motion
+  $`\gamma - u \cdot \varphi (\gamma - p) \cdot d`, $`u \in [0, 1]`, ends at the projection
+  $`\pi \gamma` of the arc to the hyperplane $`p + \ker \varphi` along $`d`. Every stage is
+  injective, because $`\gamma s - \gamma s'` is never a multiple of $`d`, and an immersion, because
+  $`\gamma' s` never is; the line is fixed throughout.
+* *Straightening above the hyperplane.* Let $`k` be a smooth function which is the identity on
+  $`[-L, L]` and vanishes outside $`[-L - 1, L + 1]`. The motion
+  $`p + (1 - u) \cdot (\pi(\gamma) - p) + (u \cdot s) \cdot e + (4 \cdot u \cdot (1 - u) \cdot k(s)) \cdot d`
+  joins $`\pi \gamma` to the line. The $`\varphi`-coordinate $`4 u (1 - u) k(s)` separates the
+  parameters in $`[-L, L]` at intermediate times, and for $`L` large the hyperplane component keeps
+  the parameters outside $`[-L, L]` away from the others. The $`\varphi`-coordinate
+  $`4 u (1 - u) k'(s)` of the velocity is nonzero on $`(-L, L)` at intermediate times, and where the
+  arc is the line the velocity is $`e` plus a multiple of $`d`.
 
 The projection step is Whitney's projection argument (Hirsch, Chapter 1, §3). By the isotopy
 extension theorem, in the form keeping fixed the part of the line that the isotopy does not move
-(`TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem`), the isotopy is realized by a
-compactly supported ambient diffeomorphism carrying the arc onto the line
-(`TauCeti.exists_diffeomorph_apply_eq_line_of_four_le_finrank`); this is how an arc in a manifold
-of dimension at least four, read in a chart, is moved onto a straight arc. In dimension three the
-theorem fails: an arc with a knot tied in a compact region is not isotopic to a straight line by an
-isotopy fixed near infinity.
+({name}`TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem`), the isotopy is realized
+by a compactly supported ambient diffeomorphism carrying the arc onto the line
+({forward}`TauCeti.exists_diffeomorph_apply_eq_line_of_four_le_finrank`); this is how an arc in a
+manifold of dimension at least four, read in a chart, is moved onto a straight arc. In dimension
+three the theorem fails: an arc with a knot tied in a compact region is not isotopic to a straight
+line by an isotopy fixed near infinity.
 
 ## Main results
 
-* `TauCeti.exists_smoothIsotopy_line_of_four_le_finrank`: an injective `C^n` immersion of the
-  line in a real normed space of dimension at least four, agreeing with an affine line outside a
+* {forward}`TauCeti.exists_smoothIsotopy_line_of_four_le_finrank`: an injective $`C^n` immersion of
+  the line in a real normed space of dimension at least four, agreeing with an affine line outside a
   compact set, is smoothly isotopic to it by an isotopy fixed outside a compact set.
-* `TauCeti.exists_diffeomorph_apply_eq_line_of_four_le_finrank`: such an arc is carried onto the
-  line by a diffeomorphism of the ambient space equal to the identity outside a compact set.
+* {forward}`TauCeti.exists_diffeomorph_apply_eq_line_of_four_le_finrank`: such an arc is carried
+  onto the line by a diffeomorphism of the ambient space equal to the identity outside a compact
+  set.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer (1976),
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer (1976),
   Chapter 1, §3 (projections of embeddings), and Chapter 8, §1 (isotopy extension).
-* H. Whitney, *Differentiable manifolds*, Ann. of Math. 37 (1936), 645–680.
+* H. Whitney, _Differentiable manifolds_, Ann. of Math. 37 (1936), 645–680.
 -/
 
 public section
@@ -76,9 +84,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The projection motion.** If `d` is on no secant line and no tangent line of the arc `γ`, then
-`u ↦ γ - u • φ (γ - p) • d` is a smooth isotopy from `γ` to its projection `g` along `d` onto the
-hyperplane `p + ker φ` (when `φ d = 1`). It fixes the parameters where `φ (γ s - p) = 0`. -/
+/-- *The projection motion.* If {lean}`d` is on no secant line and no tangent line of the arc
+{lean}`γ`, then $`u \mapsto \gamma - u \cdot \varphi (\gamma - p) \cdot d` is a smooth isotopy from
+{lean}`γ` to its projection {lean}`g` along {lean}`d` onto the hyperplane $`p + \ker \varphi` (when
+{lean}`φ d = 1`). It fixes the parameters where $`\varphi(\gamma(s) - p) = 0`. -/
 private theorem exists_smoothIsotopy_projection {n : ℕ∞ω} (hn : 1 ≤ n)
     (γ g : C^n⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, V), V⟯) {p d e : V} (he : e ≠ 0) {φ : V →L[ℝ] ℝ}
     (hg : ∀ s, g s = γ s - φ (γ s - p) • d) (hsec : ∀ s s' (c : ℝ), γ s - γ s' = c • d → s = s')
@@ -109,11 +118,12 @@ private theorem exists_smoothIsotopy_projection {n : ℕ∞ω} (hn : 1 ≤ n)
     fun t s hs => by rw [SmoothIsotopy.ofContDiff_apply]; exact hAline _ s hs⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- **Injectivity of the straightening motion.** Let `H` be a map into `ker φ`, with `φ d = 1`,
-which is the line `s ↦ s • e` for `|s| > L` and stays in the ball of radius `L * ‖e‖` for
-`|s| ≤ L`, and let `k` be the identity on `[-L, L]`. Then `s ↦ p + H s + (c * k s) • d` is
-injective, provided `H` is injective when `c = 0`: the `φ`-coordinate `c * k s` separates the
-parameters in `[-L, L]`, and the ball keeps them away from the others. -/
+/-- *Injectivity of the straightening motion.* Let {lean}`H` be a map into $`\ker \varphi`, with
+{lean}`φ d = 1`, which is the line $`s \mapsto s \cdot e` for $`|s| > L` and stays in the ball of
+radius $`L \cdot \|e\|` for $`|s| \le L`, and let {lean}`k` be the identity on $`[-L, L]`. Then
+{lean}`fun s => p + H s + (c * k s) • d` is injective, provided {lean}`H` is injective when
+$`c = 0`: the {lean}`φ`-coordinate $`c \cdot k(s)` separates the parameters in $`[-L, L]`, and the
+ball keeps them away from the others. -/
 private theorem injective_add_add_smul {H : ℝ → V} {k : ℝ → ℝ} {c : ℝ} {p d e : V}
     {φ : V →L[ℝ] ℝ} (hφd : φ d = 1) (hφH : ∀ s, φ (H s) = 0) (he : e ≠ 0) {L : ℝ}
     (hk : ∀ s, |s| ≤ L → k s = s) (hHbig : ∀ s, L < |s| → H s = s • e)
@@ -144,9 +154,10 @@ private theorem injective_add_add_smul {H : ℝ → V} {k : ℝ → ℝ} {c : �
     exact smul_left_injective ℝ he hH
 
 omit [FiniteDimensional ℝ V] in
-/-- **The velocity of the straightening motion vanishes nowhere.** Let `φ d = 1`, `φ e = 0`, and
-let `g'` be a nonzero vector of `ker φ`. If `κ = 1` or `g' = e`, then
-`(1 - u) • g' + (u * 1) • e + (4 * u * (1 - u) * κ) • d ≠ 0`. -/
+/-- *The velocity of the straightening motion vanishes nowhere.* Let {lean}`φ d = 1`,
+{lean}`φ e = 0`, and let {lean}`g'` be a nonzero vector of $`\ker \varphi`. If $`\kappa = 1` or
+$`g' = e`, then
+$`(1 - u) \cdot g' + (u \cdot 1) \cdot e + (4 \cdot u \cdot (1 - u) \cdot \kappa) \cdot d \ne 0`. -/
 private theorem straightening_velocity_ne_zero {g' d e : V} {φ : V →L[ℝ] ℝ} (he : e ≠ 0)
     (hφd : φ d = 1) (hφe : φ e = 0) (hφg' : φ g' = 0) (hg' : g' ≠ 0) {u κ : ℝ}
     (hκ : κ = 1 ∨ g' = e) :
@@ -171,7 +182,7 @@ private theorem straightening_velocity_ne_zero {g' d e : V} {φ : V →L[ℝ] �
   · rw [mul_one, ← add_smul] at h
     exact hg' (by simpa using h)
 
-/-- For `0 < r` there is a radius `L > 0` exceeding `R` with `C ≤ L * r`. -/
+/-- For $`0 < r` there is a radius $`L > 0` exceeding {lean}`R` with $`C \le L \cdot r`. -/
 private theorem exists_radius_lt_and_le_mul {r : ℝ} (hr : 0 < r) (R C : ℝ) :
     ∃ L : ℝ, 0 < L ∧ R < L ∧ C ≤ L * r := by
   have h1 := le_max_left R 1
@@ -182,8 +193,8 @@ private theorem exists_radius_lt_and_le_mul {r : ℝ} (hr : 0 < r) (R C : ℝ) :
   exact (div_le_iff₀ hr).1 (by linarith)
 
 omit [FiniteDimensional ℝ V] in
-/-- Away from the compact set where `g` leaves the line, the hyperplane component of the
-straightening motion is `s • e`. -/
+/-- Away from the compact set where {lean}`g` leaves the line, the hyperplane component of the
+straightening motion is $`s \cdot e`. -/
 private theorem hyperplane_component_of_line {g : ℝ → V} {p e : V} {R : ℝ}
     (hline : ∀ s, R ≤ |s| → g s = p + s • e) (u s : ℝ) (hs : R ≤ |s|) :
     (1 - u) • (g s - p) + (u * s) • e = s • e := by
@@ -192,8 +203,9 @@ private theorem hyperplane_component_of_line {g : ℝ → V} {p e : V} {R : ℝ}
   ring
 
 omit [FiniteDimensional ℝ V] in
-/-- The hyperplane component of the straightening motion at times `u ∈ [0, 1]` has norm at most
-`L * ‖e‖` for `|s| ≤ L`, when `‖g s - p‖ ≤ C ≤ L * ‖e‖` on the compact set `[-R, R]`. -/
+/-- The hyperplane component of the straightening motion at times $`u \in [0, 1]` has norm at most
+$`L \cdot \|e\|` for $`|s| \le L`, when $`\|g(s) - p\| \le C \le L \cdot \|e\|` on the compact set
+$`[-R, R]`. -/
 private theorem norm_hyperplane_component_le {g : ℝ → V} {p e : V} {R C L : ℝ}
     (hline : ∀ s, R ≤ |s| → g s = p + s • e) (hC : ∀ s ∈ Icc (-R) R, ‖g s - p‖ ≤ C)
     (hCL : C ≤ L * ‖e‖) {u : ℝ} (hu : u ∈ Icc (0 : ℝ) 1) {s : ℝ} (hs : |s| ≤ L) :
@@ -214,8 +226,8 @@ private theorem norm_hyperplane_component_le {g : ℝ → V} {p e : V} {R C L : 
       _ = L * ‖e‖ := by ring
 
 omit [FiniteDimensional ℝ V] in
-/-- The hyperplane component of the straightening motion is injective at the times `u` where the
-coefficient `4 * u * (1 - u)` of the `d`-component vanishes. -/
+/-- The hyperplane component of the straightening motion is injective at the times {lean}`u` where
+the coefficient $`4 \cdot u \cdot (1 - u)` of the $`d`-component vanishes. -/
 private theorem injective_hyperplane_component_of_eq_zero {g : ℝ → V} {p e : V} (he : e ≠ 0)
     (hinj : Injective g) {u : ℝ} (hc : 4 * u * (1 - u) = 0) :
     Injective fun s => (1 - u) • (g s - p) + (u * s) • e := by
@@ -231,11 +243,11 @@ private theorem injective_hyperplane_component_of_eq_zero {g : ℝ → V} {p e :
     simp only [sub_self, zero_smul, one_mul, zero_add] at h
     exact smul_left_injective ℝ he h
 
-/-- **Straightening an arc in a hyperplane.** Let `φ d = 1` and `φ e = 0`, and let `g` be an
-injective `C^n` immersion of the line into the hyperplane `p + ker φ` which is the line `ℓ` for
-`|s| ≥ R`. Then `g` is smoothly isotopic to `ℓ`, by
-`p + (1 - u) • (g - p) + (u * s) • e + (4 * u * (1 - u) * k s) • d` with `k` a cutoff of the
-identity, and the isotopy agrees with `ℓ` for `|s| ≥ R'`. -/
+/-- *Straightening an arc in a hyperplane.* Let {lean}`φ d = 1` and {lean}`φ e = 0`, and let
+{lean}`g` be an injective $`C^n` immersion of the line into the hyperplane $`p + \ker \varphi` which
+is the line {lean}`ℓ` for $`|s| \ge R`. Then {lean}`g` is smoothly isotopic to {lean}`ℓ`, by
+$`p + (1 - u) \cdot (g - p) + (u \cdot s) \cdot e + (4 \cdot u \cdot (1 - u) \cdot k(s)) \cdot d`
+with $`k` a cutoff of the identity, and the isotopy agrees with {lean}`ℓ` for $`|s| \ge R'`. -/
 private theorem exists_smoothIsotopy_line_of_map_sub_eq_zero {n : ℕ∞ω} (hn₁ : 1 ≤ n)
     (hn : n ≤ ∞) (g ℓ : C^n⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, V), V⟯) {p d e : V} (hℓ : ∀ s, ℓ s = p + s • e)
     (he : e ≠ 0) {φ : V →L[ℝ] ℝ} (hφd : φ d = 1) (hφe : φ e = 0) (hinj : Injective g)
@@ -296,10 +308,11 @@ private theorem exists_smoothIsotopy_line_of_map_sub_eq_zero {n : ℕ∞ω} (hn�
     hBemb, L + 1, fun t s hs => ?_⟩
   rw [SmoothIsotopy.ofContDiff_apply, hBline _ s hs, hℓ]
 
-/-- **Smooth arcs in dimension at least four are unknotted.** Let `V` be a real normed space of
-dimension at least four, `ℓ : s ↦ p + s • e` an affine line in `V`, and `γ : ℝ → V` an injective
-`C^n` immersion, `2 ≤ n ≤ ∞`, which agrees with `ℓ` for `|s| ≥ R`. Then `γ` is smoothly isotopic
-to `ℓ` by an isotopy which agrees with `ℓ` for `|s| ≥ R'`, for some `R'`. -/
+/-- *Smooth arcs in dimension at least four are unknotted.* Let {lean}`V` be a real normed space of
+dimension at least four, $`\mathcal{l} : s \mapsto p + s \cdot e` an affine line in {lean}`V`, and
+$`\gamma : \mathbb{R} \to V` an injective $`C^n` immersion, $`2 \le n \le \infty`, which agrees with
+{lean}`ℓ` for $`|s| \ge R`. Then {lean}`γ` is smoothly isotopic to {lean}`ℓ` by an isotopy which
+agrees with {lean}`ℓ` for $`|s| \ge R'`, for some $`R'`. -/
 theorem exists_smoothIsotopy_line_of_four_le_finrank {n : ℕ∞ω} (hn₂ : 2 ≤ n) (hn : n ≤ ∞)
     (hV : 4 ≤ finrank ℝ V) (γ ℓ : C^n⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, V), V⟯) {p e : V}
     (hℓ : ∀ s, ℓ s = p + s • e) (hinj : Injective γ) (hγ' : ∀ s, deriv γ s ≠ 0) {R : ℝ}
@@ -356,15 +369,16 @@ theorem exists_smoothIsotopy_line_of_four_le_finrank {n : ℕ∞ω} (hn₂ : 2 �
   · exact hF₂ t s ((le_max_right _ _).trans hs)
 
 omit [FiniteDimensional ℝ V] in
-/-- **Ambient unknotting of smooth arcs in dimension at least four.** Let `V` be a
-real normed space of finite dimension at least four, and `γ : ℝ → V` an injective `C^n`
-immersion which agrees with the affine line `ℓ : s ↦ p + s • e` for `|s| ≥ R`. Then some `C^m`
-diffeomorphism `Φ` of `V`, equal to the identity outside a compact set, carries `γ` onto `ℓ`:
-`Φ (γ s) = p + s • e` for every `s`. Here `1 ≤ m` and `m + 1 ≤ n`.
+/-- *Ambient unknotting of smooth arcs in dimension at least four.* Let {lean}`V` be a real normed
+space of finite dimension at least four, and $`\gamma : \mathbb{R} \to V` an injective $`C^n`
+immersion which agrees with the affine line $`\mathcal{l} : s \mapsto p + s \cdot e` for
+$`|s| \ge R`. Then some $`C^m` diffeomorphism $`\Phi` of {lean}`V`, equal to the identity outside a
+compact set, carries {lean}`γ` onto $`\mathcal{l}`: $`\Phi(\gamma(s)) = p + s \cdot e` for every
+$`s`. Here $`1 \le m` and $`m + 1 \le n`.
 
-The isotopy of `TauCeti.exists_smoothIsotopy_line_of_four_le_finrank` is extended to an ambient
-diffeotopy by `TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem`, which keeps
-the far part of the line, where the isotopy does not move, fixed. -/
+The isotopy of {name}`TauCeti.exists_smoothIsotopy_line_of_four_le_finrank` is extended to an
+ambient diffeotopy by {name}`TauCeti.SmoothIsotopy.exists_diffeotopy_apply_eq_of_forall_notMem`,
+which keeps the far part of the line, where the isotopy does not move, fixed. -/
 theorem exists_diffeomorph_apply_eq_line_of_four_le_finrank {n m : ℕ∞} (hm : 1 ≤ m)
     (hmn : m + 1 ≤ n) (hV : 4 ≤ finrank ℝ V) (γ : C^n⟮𝓘(ℝ, ℝ), ℝ; 𝓘(ℝ, V), V⟯) {p e : V}
     (hinj : Injective γ) (hγ' : ∀ s, deriv γ s ≠ 0) {R : ℝ}

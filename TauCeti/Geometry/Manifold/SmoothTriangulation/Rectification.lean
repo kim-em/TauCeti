@@ -11,51 +11,55 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Topology.MetricSpace.Thickening
 import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Edgewise.Approximation
 import TauCeti.Geometry.Manifold.SmoothTriangulation.Edgewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making an embedding of a complex rectilinear near a compact set
 
-Let `f : |K| → E` be an injective `Cⁿ` star immersion, `1 ≤ n`, of a complex `K` on a finite
-vertex type into a finite-dimensional real normed space, let `A` be a compact subset of `E` and
-`U` an open neighbourhood of `A`. For all sufficiently fine edgewise subdivisions of `K` there is
-an injective star immersion `g` of the subdivision, of class `min n ∞`, which
+Let $`f : |K| \to E` be an injective $`C^n` star immersion, $`1 \le n`, of a complex $`K` on a
+finite vertex type into a finite-dimensional real normed space, let $`A` be a compact subset of $`E`
+and $`U` an open neighbourhood of $`A`. For all sufficiently fine edgewise subdivisions of $`K`
+there is an injective star immersion $`g` of the subdivision, of class $`\min n \infty`, which
 
-* is uniformly as close to `f` as desired,
-* equals `f ∘ π` wherever `f ∘ π` lands outside `U`, where `π` is the canonical map from the
-  realization of the subdivision onto `|K|`, and
-* is rectilinear on every closed simplex of the subdivision whose image meets `A`: on such a
-  simplex, `g` is the combination of its values at the vertices, with the barycentric coordinates
+* is uniformly as close to $`f` as desired,
+* equals $`f \circ \pi` wherever $`f \circ \pi` lands outside $`U`, where $`\pi` is the canonical
+  map from the realization of the subdivision onto $`|K|`, and
+* is rectilinear on every closed simplex of the subdivision whose image meets $`A`: on such a
+  simplex, $`g` is the combination of its values at the vertices, with the barycentric coordinates
   as weights.
 
-So every point of `A` in the image of `g` lies in the image of a closed simplex on which `g` is
-linear, the convex hull of the images of its vertices, while `g` equals `f ∘ π` wherever `f ∘ π`
-lands outside `U`: this is pointwise agreement, and no closed-support condition is asserted.
-This is the step of Munkres' construction of a smooth triangulation in which
-an embedded complex is straightened in a coordinate chart, before it is fitted together there with
-a rectilinear triangulation of another part of the manifold.
+So every point of $`A` in the image of $`g` lies in the image of a closed simplex on which $`g` is
+linear, the convex hull of the images of its vertices, while $`g` equals $`f \circ \pi` wherever
+$`f \circ \pi` lands outside $`U`: this is pointwise agreement, and no closed-support condition is
+asserted. This is the step of Munkres' construction of a smooth triangulation in which an embedded
+complex is straightened in a coordinate chart, before it is fitted together there with a rectilinear
+triangulation of another part of the manifold.
 
-The map `g` is the interpolation `AffineMap.lineMap (f (π x)) (s x) (ψ (f (π x)))` between `f` and
-its secant map `s` on the subdivision, read through `π`, by a smooth cut-off `ψ` on `E` which is
-one on a neighbourhood of `A` and whose support, the set where it is nonzero, is `U`. For fine
-subdivisions it is an injective star immersion
-(`TauCeti.IsStarImmersion.eventually_isStarImmersion_and_injective_lineMap_secantMap`). The closed
-simplices of fine subdivisions are small, so `f ∘ π` varies little on each of them
-(`Continuous.eventually_norm_sub_lt_edgewiseSubdivision`). A closed simplex whose image under `g`
-meets `A` is therefore sent by `f ∘ π` into the neighbourhood of `A` where `ψ = 1`, and there `g`
-is the secant map (`AbstractSimplicialComplex.lineMap_secantMap_faceInclusion_eq_sum`).
+The map $`g` is the interpolation $`\operatorname{lineMap}(f(\pi(x)), s(x), \psi(f(\pi(x))))`
+between $`f` and its secant map $`s` on the subdivision, read through $`\pi`, by a smooth cut-off
+$`\psi` on $`E` which is one on a neighbourhood of $`A` and whose support, the set where it is
+nonzero, is $`U`. For fine subdivisions it is an injective star immersion
+({name}`TauCeti.IsStarImmersion.eventually_isStarImmersion_and_injective_lineMap_secantMap`). The
+closed simplices of fine subdivisions are small, so $`f \circ \pi` varies little on each of them
+({name}`Continuous.eventually_norm_sub_lt_edgewiseSubdivision`). A closed simplex whose image under
+$`g` meets $`A` is therefore sent by $`f \circ \pi` into the neighbourhood of $`A` where
+$`\psi = 1`, and there $`g` is the secant map
+({name}`AbstractSimplicialComplex.lineMap_secantMap_faceInclusion_eq_sum`).
 
 ## Main results
 
-* `TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_injective_and_eq_sum`: an
+* {forward}`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_injective_and_eq_sum`: an
   injective star immersion can be made rectilinear near a compact set, on all fine edgewise
-  subdivisions, by a small perturbation which equals `f ∘ π` wherever `f ∘ π` lands outside a
-  prescribed neighbourhood of that set.
+  subdivisions, by a small perturbation which equals $`f \circ \pi` wherever $`f \circ \pi` lands
+  outside a prescribed neighbourhood of that set.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 10 (fitting together embedded complexes in coordinate charts).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -70,16 +74,17 @@ variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsStarImmersion
 
-/-- **Making an embedding rectilinear near a compact set.** Let `f` be an injective `Cⁿ` star
-immersion, `1 ≤ n`, of a complex `K` on a finite vertex type into a finite-dimensional real normed
-space, let `A` be compact and `U` an open neighbourhood of `A`, and let `ε > 0`. For all
-sufficiently large `k`, the `k`-th edgewise subdivision of `K` has an injective star immersion `g`
-of class `min n ∞` with the following properties, where `π` is the canonical map onto `|K|`:
+/-- *Making an embedding rectilinear near a compact set.* Let {lean}`f` be an injective $`C^n` star
+immersion, $`1 \le n`, of a complex {lean}`K` on a finite vertex type into a finite-dimensional real
+normed space, let {lean}`A` be compact and {lean}`U` an open neighbourhood of {lean}`A`, and let
+$`\varepsilon > 0`. For all sufficiently large $`k`, the $`k`-th edgewise subdivision of {lean}`K`
+has an injective star immersion $`g` of class {lean}`min n ∞` with the following properties, where
+$`\pi` is the canonical map onto $`|K|`:
 
-* `g` is within `ε` of `f ∘ π`;
-* `g` agrees with `f ∘ π` at every point that `f ∘ π` sends outside `U`;
-* on every closed simplex of the subdivision whose image under `g` meets `A`, `g` is linear in
-  barycentric coordinates: it is the combination of the values of `g` at the vertices of the
+* $`g` is within {lean}`ε` of $`f \circ \pi`;
+* $`g` agrees with $`f \circ \pi` at every point that $`f \circ \pi` sends outside {lean}`U`;
+* on every closed simplex of the subdivision whose image under $`g` meets {lean}`A`, $`g` is linear
+  in barycentric coordinates: it is the combination of the values of $`g` at the vertices of the
   simplex, with the barycentric coordinates as weights. -/
 theorem eventually_exists_isStarImmersion_and_injective_and_eq_sum
     [Finite ι] [LinearOrder ι] [FiniteDimensional ℝ E] (h : IsStarImmersion n f) (hn : 1 ≤ n)

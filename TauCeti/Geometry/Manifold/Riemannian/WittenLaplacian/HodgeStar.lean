@@ -8,53 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 public import TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hodge duality of the Witten Laplacian
 
-Let `M` be an oriented Riemannian manifold of dimension `m` and `f` a smooth function on `M`. The
-Witten differential `d_t = e^{-t f} d e^{t f}` and codifferential `d_t^* = e^{t f} d^* e^{-t f}`
-are conjugate to `d` and `d^*` by multiplication by positive functions, which commutes with the
-Hodge star `⋆`. So the identities `⋆d^* = ± d⋆` and `⋆d = ± d^*⋆` give
-`⋆d_t^* = (-1) ^ (k + 1) d_{-t}⋆` and `⋆d_t = (-1) ^ (k + 1) d_{-t}^*⋆` on forms of degree
-`k + 1` and `k` (`TauCeti.hodgeStar_wittenCodifferential`, `TauCeti.hodgeStar_wittenExtDerivₗ`),
-with the sign of `t` reversed. The signs cancel in the Laplacian, so the Hodge star carries the
-Witten Laplacian `Δ_t` on `k`-forms to `Δ_{-t}` on `(m - k)`-forms:
+Let $`M` be an oriented Riemannian manifold of dimension $`m` and $`f` a smooth function on $`M`.
+The Witten differential $`d_t = e^{-t f} d e^{t f}` and codifferential
+$`d_t^* = e^{t f} d^* e^{-t f}` are conjugate to $`d` and $`d^*` by multiplication by positive
+functions, which commutes with the Hodge star $`\star`. So the identities $`\star d^* = \pm d \star`
+and $`\star d = \pm d^* \star` give $`\star d_t^* = (-1)^{k + 1} d_{-t} \star` and
+$`\star d_t = (-1)^{k + 1} d_{-t}^* \star` on forms of degree $`k + 1` and $`k`
+({forward}`TauCeti.hodgeStar_wittenCodifferential`, {forward}`TauCeti.hodgeStar_wittenExtDerivₗ`),
+with the sign of $`t` reversed. The signs cancel in the Laplacian, so the Hodge star carries the
+Witten Laplacian $`\Delta_t` on $`k`-forms to $`\Delta_{-t}` on $`(m - k)`-forms:
 
-`⋆Δ_t α = Δ_{-t} ⋆α`
+$`\star \Delta_t \alpha = \Delta_{-t} \star \alpha`
 
-(`TauCeti.hodgeStar_wittenLaplacian`). Since `d_{-t}` is the Witten differential of `-f` at `t`,
-this is Witten's form of Poincaré duality, which exchanges the critical points of index `k` of `f`
-with those of index `m - k` of `-f`.
+({forward}`TauCeti.hodgeStar_wittenLaplacian`). Since $`d_{-t}` is the Witten differential of $`-f`
+at $`t`, this is Witten's form of Poincaré duality, which exchanges the critical points of index
+$`k` of $`f` with those of index $`m - k` of $`-f`.
 
-In the expansion `Δ_t = Δ + t K_f + t² |df|²` the Hodge Laplacian and the potential commute with
-`⋆` and are even in `t`, so the Hessian term, the coefficient of `t`, anticommutes with `⋆`:
-`⋆K_f α = -K_f ⋆α` (`TauCeti.hodgeStar_wittenHessianTerm`), and at each point
-`K_f(x) ∘ ⋆ = -⋆ ∘ K_f(x)` on the alternating forms of `TₓM`
-(`TauCeti.wittenHessianEnd_formHodgeStarCLM`).
+In the expansion $`\Delta_t = \Delta + t K_f + t^2 |df|^2` the Hodge Laplacian and the potential
+commute with $`\star` and are even in $`t`, so the Hessian term, the coefficient of $`t`,
+anticommutes with $`\star`: $`\star K_f \alpha = -K_f \star \alpha`
+({forward}`TauCeti.hodgeStar_wittenHessianTerm`), and at each point
+$`K_f(x) \circ \star = -\star \circ K_f(x)` on the alternating forms of $`T_xM`
+({forward}`TauCeti.wittenHessianEnd_formHodgeStarCLM`).
 
-The operators `∑_{i,j} cᵢⱼ [ε_{eᵢ}, ι_{eⱼ}]`, where `ε_{eᵢ} = ⟪eᵢ, ·⟫ ∧ ·`, with a symmetric
-matrix `c` and any family of vectors `e` anticommute with `⋆` as well
-(`Orientation.formHodgeStar_sum_sum_smul_wedgeCovector_curryLeft_sub`). Hence Witten's frame
-formula `K_f(x) = ∑_{i,j} Hess f(eᵢ, eⱼ) [ε_{eᵢ}, ι_{eⱼ}]` holds in degree `m - j` as soon as it
-holds in degree `j`, for `0 < j < m` (`TauCeti.wittenHessianEnd_apply_of_forall`). The frame
-formula itself, in every degree `0 < j < m`, is `TauCeti.wittenHessianEnd_apply`.
+The operators $`\sum_{i,j} c_{ij} [\varepsilon_{e_i}, \iota_{e_j}]`, where
+$`\varepsilon_{e_i} = \langle e_i, \cdot \rangle \wedge \cdot`, with a symmetric matrix $`c` and any
+family of vectors $`e` anticommute with $`\star` as well
+({name}`Orientation.formHodgeStar_sum_sum_smul_wedgeCovector_curryLeft_sub`). Hence Witten's frame
+formula $`K_f(x) = \sum_{i,j} \operatorname{Hess} f(e_i, e_j) [\varepsilon_{e_i}, \iota_{e_j}]`
+holds in degree $`m - j` as soon as it holds in degree $`j`, for $`0 < j < m`
+({forward}`TauCeti.wittenHessianEnd_apply_of_forall`). The frame formula itself, in every degree
+$`0 < j < m`, is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.WittenLaplacian.Frame")}`TauCeti.wittenHessianEnd_apply`.
 
 ## Main results
 
-* `TauCeti.hodgeStar_wittenCodifferential`, `TauCeti.hodgeStar_wittenExtDerivₗ`:
-  `⋆d_t^* = (-1) ^ (k + 1) d_{-t}⋆` and `⋆d_t = (-1) ^ (k + 1) d_{-t}^*⋆`.
-* `TauCeti.hodgeStar_wittenLaplacian`: `⋆Δ_t α = Δ_{-t} ⋆α`.
-* `TauCeti.hodgeStar_wittenHessianTerm`: `⋆K_f α = -K_f ⋆α`.
-* `TauCeti.wittenHessianEnd_formHodgeStarCLM`: `K_f(x) (⋆a) = -⋆(K_f(x) a)` at each point.
-* `TauCeti.wittenHessianEnd_apply_of_forall`: the frame formula passes from degree `k + 1` to
-  degree `m - k - 1`.
+* {forward}`TauCeti.hodgeStar_wittenCodifferential`, {forward}`TauCeti.hodgeStar_wittenExtDerivₗ`:
+  $`\star d_t^* = (-1)^{k + 1} d_{-t} \star` and $`\star d_t = (-1)^{k + 1} d_{-t}^* \star`.
+* {forward}`TauCeti.hodgeStar_wittenLaplacian`: $`\star \Delta_t \alpha = \Delta_{-t} \star \alpha`.
+* {forward}`TauCeti.hodgeStar_wittenHessianTerm`: $`\star K_f \alpha = -K_f \star \alpha`.
+* {forward}`TauCeti.wittenHessianEnd_formHodgeStarCLM`: $`K_f(x)(\star a) = -\star(K_f(x)(a))` at
+  each point.
+* {forward}`TauCeti.wittenHessianEnd_apply_of_forall`: the frame formula passes from degree $`k + 1`
+  to degree $`m - k - 1`.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2
-  (the Witten Laplacian, its expansion in an orthonormal frame, and the duality between `f` and
-  `-f`).
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2
+  (the Witten Laplacian, its expansion in an orthonormal frame, and the duality between $`f` and
+  $`-f`).
 -/
 
 public section
@@ -73,8 +82,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   {m k l : ℕ}
 
-/-- **The Hodge star of the Witten codifferential**: `⋆d_t^* β = (-1) ^ (k + 1) d_{-t} ⋆β` for a
-`(k + 1)`-form `β`, the conjugate by `e^{t f}` of `⋆d^* β = (-1) ^ (k + 1) d⋆β`. -/
+/-- *The Hodge star of the Witten codifferential*:
+$`\star d_t^* \beta = (-1)^{k + 1} d_{-t} \star \beta` for a $`(k + 1)`-form {lean}`β`, the
+conjugate by $`e^{t f}` of $`\star d^* \beta = (-1)^{k + 1} d \star \beta`. -/
 theorem hodgeStar_wittenCodifferential (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯)
     (t : ℝ) (hkl : k + 1 + l = m) (hkl' : k + (l + 1) = m) (β : SmoothForm I M ℝ (k + 1)) :
     SmoothForm.hodgeStar o hkl' (wittenCodifferential o f t hkl β) =
@@ -83,8 +93,9 @@ theorem hodgeStar_wittenCodifferential (o : Manifold.Orientation I M (Fin m)) (f
     SmoothForm.hodgeStar_codifferential o hkl hkl', hodgeStar_expSMulEquiv, map_smul,
     wittenExtDerivₗ_def, neg_neg]
 
-/-- **The Hodge star of the Witten differential**: `⋆d_t α = (-1) ^ (k + 1) d_{-t}^* ⋆α` for a
-`k`-form `α`, the conjugate by `e^{-t f}` of `⋆dα = (-1) ^ (k + 1) d^*⋆α`. -/
+/-- *The Hodge star of the Witten differential*:
+$`\star d_t \alpha = (-1)^{k + 1} d_{-t}^* \star \alpha` for a {lean}`k`-form {lean}`α`, the
+conjugate by $`e^{-t f}` of $`\star d\alpha = (-1)^{k + 1} d^* \star \alpha`. -/
 theorem hodgeStar_wittenExtDerivₗ (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯)
     (t : ℝ) (hkl : k + (l + 1) = m) (hlk : l + 1 + k = m) (hkl' : k + 1 + l = m)
     (α : SmoothForm I M ℝ k) :
@@ -93,9 +104,9 @@ theorem hodgeStar_wittenExtDerivₗ (o : Manifold.Orientation I M (Fin m)) (f : 
   rw [wittenExtDerivₗ_def, hodgeStar_expSMulEquiv, SmoothForm.hodgeStar_mextDeriv o hkl hlk hkl',
     hodgeStar_expSMulEquiv, map_smul, wittenCodifferential_def, neg_neg]
 
-/-- **Hodge duality of the Witten Laplacian**: `⋆Δ_t α = Δ_{-t} ⋆α`. The Hodge star carries the
-Witten Laplacian of `f` on `k`-forms to the Witten Laplacian with the opposite parameter, that is
-the Witten Laplacian of `-f`, on `(m - k)`-forms. -/
+/-- *Hodge duality of the Witten Laplacian*: $`\star \Delta_t \alpha = \Delta_{-t} \star \alpha`.
+The Hodge star carries the Witten Laplacian of {lean}`f` on {lean}`k`-forms to the Witten Laplacian
+with the opposite parameter, that is the Witten Laplacian of $`-f`, on $`(m - k)`-forms. -/
 theorem hodgeStar_wittenLaplacian (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯)
     (t : ℝ) (hkl : k + l = m) (hlk : l + k = m) (α : SmoothForm I M ℝ k) :
     SmoothForm.hodgeStar o hkl (wittenLaplacian o f t hkl α) =
@@ -110,9 +121,10 @@ theorem hodgeStar_wittenLaplacian (o : Manifold.Orientation I M (Fin m)) (f : C^
       hodgeStar_wittenCodifferential o f t hkl (by omega), map_smul,
       neg_one_pow_smul_neg_one_pow_smul]
 
-/-- **The Hessian term anticommutes with the Hodge star**: `⋆K_f α = -K_f ⋆α`. In
-`Δ_t = Δ + t K_f + t² |df|²` only the Hessian term is odd in `t`, so it is half the difference
-of `Δ_1` and `Δ_{-1}`, which `⋆` exchanges (`TauCeti.hodgeStar_wittenLaplacian`). -/
+/-- *The Hessian term anticommutes with the Hodge star*: $`\star K_f \alpha = -K_f \star \alpha`. In
+$`\Delta_t = \Delta + t K_f + t^2 |df|^2` only the Hessian term is odd in $`t`, so it is half the
+difference of $`\Delta_1` and $`\Delta_{-1}`, which $`\star` exchanges
+({name}`TauCeti.hodgeStar_wittenLaplacian`). -/
 theorem hodgeStar_wittenHessianTerm (o : Manifold.Orientation I M (Fin m)) (f : C^∞⟮I, M; ℝ⟯)
     (hkl : k + l = m) (hlk : l + k = m) (α : SmoothForm I M ℝ k) :
     SmoothForm.hodgeStar o hkl (wittenHessianTerm o f hkl α) =
@@ -127,8 +139,8 @@ section Pointwise
 
 variable [T2Space M]
 
-/-- **The Hessian term at a point anticommutes with the Hodge star**: for an alternating `k`-form
-`a` on `TₓM`, `K_f(x) (⋆a) = -⋆(K_f(x) a)`. -/
+/-- *The Hessian term at a point anticommutes with the Hodge star*: for an alternating
+{lean}`k`-form {lean}`a` on $`T_xM`, $`K_f(x)(\star a) = -\star(K_f(x)(a))`. -/
 theorem wittenHessianEnd_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m))
     (f : C^∞⟮I, M; ℝ⟯) (hkl : k + l = m) (hlk : l + k = m) (x : M)
     (a : TangentSpace I x [⋀^Fin k]→L[ℝ] ℝ) :
@@ -142,13 +154,16 @@ theorem wittenHessianEnd_formHodgeStarCLM (o : Manifold.Orientation I M (Fin m))
     ← wittenHessianTerm_apply_eq_wittenHessianEnd, hstar, hodgeStar_wittenHessianTerm o f hkl hlk,
     Submodule.coe_neg, Pi.neg_apply, neg_neg]
 
-/-- **Witten's frame formula passes to the complementary degree**: if at `x` the Hessian term on
-`(k + 1)`-forms is `K_f(x) = ∑_{i,j} Hess f(bᵢ, bⱼ) [ε_{bᵢ}, ι_{bⱼ}]` for a family of tangent
-vectors `b`, then the same formula holds on forms of the complementary degree `l + 1`, where
-`k + 1 + l + 1 = m`. Here `[ε_{bᵢ}, ι_{bⱼ}] a = ε_{bᵢ} ι_{bⱼ} a - ι_{bⱼ} ε_{bᵢ} a`, with
-`ε_{bᵢ} = ⟪bᵢ, ·⟫ ∧ ·` (`TauCeti.wedgeCovector`) and `ι_{bⱼ} a = a.curryLeft bⱼ`. Both sides
-anticommute with the Hodge star (`TauCeti.wittenHessianEnd_formHodgeStarCLM` and
-`Orientation.formHodgeStar_sum_sum_smul_wedgeCovector_curryLeft_sub`, by the symmetry of the
+/-- *Witten's frame formula passes to the complementary degree*: if at {lean}`x` the Hessian term on
+$`(k + 1)`-forms is
+$`K_f(x) = \sum_{i,j} \operatorname{Hess} f(b_i, b_j) [\varepsilon_{b_i}, \iota_{b_j}]` for a family
+of tangent vectors {lean}`b`, then the same formula holds on forms of the complementary degree
+$`l + 1`, where $`k + 1 + l + 1 = m`. Here
+$`[\varepsilon_{b_i}, \iota_{b_j}] a = \varepsilon_{b_i} \iota_{b_j} a - \iota_{b_j} \varepsilon_{b_i} a`,
+with $`\varepsilon_{b_i} = \langle b_i, \cdot \rangle \wedge \cdot` ({name}`TauCeti.wedgeCovector`)
+and $`\iota_{b_j} a` given by {name}`ContinuousAlternatingMap.curryLeft` of $`a` at $`b_j`. Both
+sides anticommute with the Hodge star ({name}`TauCeti.wittenHessianEnd_formHodgeStarCLM` and
+{name}`Orientation.formHodgeStar_sum_sum_smul_wedgeCovector_curryLeft_sub`, by the symmetry of the
 Hessian), which is onto. -/
 theorem wittenHessianEnd_apply_of_forall (o : Manifold.Orientation I M (Fin m))
     (f : C^∞⟮I, M; ℝ⟯) (hkl : k + 1 + (l + 1) = m) (hlk : l + 1 + (k + 1) = m) (x : M)

@@ -8,45 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.Curvature.Sectional
 public import TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # O'Neill's scalar-curvature formula for totally geodesic fibres
 
-Let `f : M → N` be a Riemannian submersion. At a point `x` of `M`, horizontal lifts `X_i` of an
-orthonormal basis of `T_(f x) N` together with an orthonormal basis `V_a` of the vertical space
-`ker (df_x)` form an orthonormal basis of `T_x M`
-(`IsRiemannianSubmersion.horizontalVerticalBasis`, in
-`TauCeti.Geometry.Manifold.Riemannian.Submersion.Basic`). The squared norm
-`|A|² = ∑ i j, ‖A_(X_i) X_j‖²` of O'Neill's horizontal tensor
-(`IsRiemannianSubmersion.oneillANormSq`, in
-`TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.NormSq`) also satisfies
-`∑ i a, ‖A_(X_i) V_a‖² = |A|²`.
+Let $`f : M \to N` be a Riemannian submersion. At a point $`x` of $`M`, horizontal lifts $`X_i` of
+an orthonormal basis of $`T_{f x} N` together with an orthonormal basis $`V_a` of the vertical space
+$`\ker (df_x)` form an orthonormal basis of $`T_x M`
+({name (full := TauCeti.IsRiemannianSubmersion.horizontalVerticalBasis)}`IsRiemannianSubmersion.horizontalVerticalBasis`,
+in {module}`TauCeti.Geometry.Manifold.Riemannian.Submersion.Basic`). The squared norm
+$`|A|^2 = \sum_{i,j} \|A_{X_i} X_j\|^2` of O'Neill's horizontal tensor
+({name (full := TauCeti.IsRiemannianSubmersion.oneillANormSq)}`IsRiemannianSubmersion.oneillANormSq`,
+in {module}`TauCeti.Geometry.Manifold.Riemannian.Submersion.ONeill.NormSq`) also satisfies
+$`\sum_{i,a} \|A_{X_i} V_a\|^2 = |A|^2`.
 
-Splitting the double trace `Scal = ∑ Rm(e_β, e_α, e_α, e_β)` in this adapted basis gives three
-kinds of terms. The horizontal-horizontal terms are `Scal_N(f x) - 3 |A|²` by O'Neill's horizontal
-curvature equation. When the vertical tensor `T` vanishes near `x`, that is when the fibres are
-totally geodesic there, each mixed term is `‖A_(X_i) V_a‖²` by O'Neill's mixed curvature equation,
-and the mixed terms add up to `2 |A|²`. Hence
+Splitting the double trace
+$`\operatorname{Scal} = \sum \operatorname{Rm}(e_\beta, e_\alpha, e_\alpha, e_\beta)` in this
+adapted basis gives three kinds of terms. The horizontal-horizontal terms are
+$`\operatorname{Scal}_N(f(x)) - 3 |A|^2` by O'Neill's horizontal curvature equation. When the
+vertical tensor $`T` vanishes near $`x`, that is when the fibres are totally geodesic there, each
+mixed term is $`\|A_{X_i} V_a\|^2` by O'Neill's mixed curvature equation, and the mixed terms add up
+to $`2 |A|^2`. Hence
 
-`Scal_M(x) = Scal_N(f x) + ∑ a b, Rm_M(V_b, V_a, V_a, V_b) - |A|²`
+$`\operatorname{Scal}_M(x) = \operatorname{Scal}_N(f(x)) + \sum_{a,b} \operatorname{Rm}_M(V_b, V_a, V_a, V_b) - |A|^2`
 
-(`IsRiemannianSubmersion.scalarCurvature_eq_of_eventually_oneillT_eq_zero`). The middle term is the
-trace of the curvature of `M` over the vertical space. For totally geodesic fibres the Gauss
-equation identifies it with the scalar curvature of the fibre through `x`, which turns this into
-O'Neill's formula `Scal_M = Scal_N ∘ f + Scal_F - |A|²`; that identification is not made here.
-This is the formula behind the scalar curvature `Scal_N + ε⁻² Scal_F - ε² |A|²` of a connection
-metric whose totally geodesic fibres are scaled by `ε²`.
+({forward (full := TauCeti.IsRiemannianSubmersion.scalarCurvature_eq_of_eventually_oneillT_eq_zero)}`IsRiemannianSubmersion.scalarCurvature_eq_of_eventually_oneillT_eq_zero`).
+The middle term is the trace of the curvature of $`M` over the vertical space. For totally geodesic
+fibres the Gauss equation identifies it with the scalar curvature of the fibre through $`x`, which
+turns this into O'Neill's formula
+$`\operatorname{Scal}_M = \operatorname{Scal}_N \circ f + \operatorname{Scal}_F - |A|^2`; that
+identification is not made here. This is the formula behind the scalar curvature
+$`\operatorname{Scal}_N + \varepsilon^{-2} \operatorname{Scal}_F - \varepsilon^2 |A|^2` of a
+connection metric whose totally geodesic fibres are scaled by $`\varepsilon^2`.
 
 ## Main results
 
-* `TauCeti.IsRiemannianSubmersion.scalarCurvature_eq_of_eventually_oneillT_eq_zero`: O'Neill's
-  scalar-curvature formula for totally geodesic fibres.
+* {forward}`TauCeti.IsRiemannianSubmersion.scalarCurvature_eq_of_eventually_oneillT_eq_zero`:
+  O'Neill's scalar-curvature formula for totally geodesic fibres.
 
 ## References
 
-* B. O'Neill, *The fundamental equations of a submersion*, Michigan Math. J. 13 (1966),
+* B. O'Neill, _The fundamental equations of a submersion_, Michigan Math. J. 13 (1966),
   459–469, Theorem 2 and Corollaries 1–2.
-* A. L. Besse, *Einstein Manifolds*, Springer, 1987, Chapter 9, §D (Proposition 9.36 and
+* A. L. Besse, _Einstein Manifolds_, Springer, 1987, Chapter 9, §D (Proposition 9.36 and
   Corollary 9.37).
 -/
 
@@ -81,10 +88,10 @@ section Scalar
 
 variable [T2Space M] [T2Space N] {x : M}
 
-/-- **O'Neill's scalar-curvature formula for totally geodesic fibres.** If the vertical tensor `T`
-vanishes near `x`, then for any orthonormal basis `V_a` of the vertical space `ker (df_x)`,
-`Scal_M(x) = Scal_N(f x) + ∑ a b, Rm_M(V_b, V_a, V_a, V_b) - |A|²`. The middle term is the trace
-of the curvature of `M` over the vertical space. -/
+/-- *O'Neill's scalar-curvature formula for totally geodesic fibres.* If the vertical tensor $`T`
+vanishes near {lean}`x`, then for any orthonormal basis $`V_a` of the vertical space $`\ker (df_x)`,
+$`\operatorname{Scal}_M(x) = \operatorname{Scal}_N(f(x)) + \sum_{a,b} \operatorname{Rm}_M(V_b, V_a, V_a, V_b) - |A|^2`.
+The middle term is the trace of the curvature of {lean}`M` over the vertical space. -/
 theorem scalarCurvature_eq_of_eventually_oneillT_eq_zero (hT : ∀ᶠ y in 𝓝 x, h.oneillT y = 0)
     (c : OrthonormalBasis κ ℝ (mfderiv I J f x).ker) :
     (leviCivitaConnection I M).scalarCurvature x =

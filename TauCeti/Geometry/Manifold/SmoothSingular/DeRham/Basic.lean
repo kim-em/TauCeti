@@ -8,23 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.SmoothSingular.Stokes
 public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.AlgebraicTopology.Cohomology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration from de Rham forms to smooth singular cochains
 
-Integration over smooth simplices defines a cochain map `deRhamIntegration` from the de Rham
-complex to the dual of the smooth singular chain complex. Its induced map on cohomology is
-`deRhamCohomology.integration`. Both maps are natural under smooth maps, and the class of a
-closed form is sent to the class of its integration cochain.
+Integration over smooth simplices defines a cochain map
+{forward (full := TauCeti.deRhamIntegration)}`deRhamIntegration` from the de Rham complex to the
+dual of the smooth singular chain complex. Its induced map on cohomology is
+{forward (full := TauCeti.deRhamCohomology.integration)}`deRhamCohomology.integration`. Both maps
+are natural under smooth maps, and the class of a closed form is sent to the class of its
+integration cochain.
 
-The target here is **smooth** singular cohomology, not ordinary singular cohomology. No
-smoothing theorem or comparison is assumed. The construction works on real `C²` manifolds
+The target here is *smooth* singular cohomology, not ordinary singular cohomology. No
+smoothing theorem or comparison is assumed. The construction works on real $`C^2` manifolds
 with corners, without finite-dimensionality or separation hypotheses. Stokes' theorem for
 smooth singular chains supplies the cochain identity.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, Proposition 18.13.
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Chapter 18, Proposition 18.13.
 -/
 
 public section
@@ -91,7 +96,7 @@ theorem deRhamIntegration_f_inv_apply (k : ℕ) (φ : SmoothForm I M ℝ k) :
 
 -- Not `@[simp]`: `ChainComplex.linearYonedaObj_X` rewrites a type appearing in the coercion on
 -- the left-hand side, so tagging this theorem is a `simpNF` violation.
-/-- The constant function `1`, viewed as a zero-form, integrates to `1` on every smooth
+/-- The constant function $`1`, viewed as a zero-form, integrates to $`1` on every smooth
 zero-simplex. This fixes the normalization of the integration map in degree zero. -/
 theorem deRhamIntegration_f_inv_apply_one (σ : SmoothSimplex I M 0) :
     ((deRhamIntegration I M).f 0 ((deRhamComplexXIso I 0).inv

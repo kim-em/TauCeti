@@ -11,49 +11,52 @@ public import TauCeti.Geometry.Manifold.SmoothTriangulation.Rectification
 import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Subcomplex
 import TauCeti.Analysis.Convex.SimplicialComplex.Basic
 import TauCeti.Analysis.Convex.SimplicialComplex.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fitting an embedded complex together with a polyhedron in a chart
 
-Let `f : |K| → E` be an injective `Cⁿ` star immersion, `1 ≤ n`, of a complex `K` on a finite
-vertex type into a finite-dimensional real normed space, and let `P` be a finite geometric complex
-in `E`, for instance a simplex covering the part of a coordinate chart still to be triangulated.
-In general `f(|K|) ∪ |P|` is not a polyhedron in any useful sense: `f(|K|)` is curved, and it
-meets `|P|` in an arbitrary compact set.
+Let $`f : |K| \to E` be an injective $`C^n` star immersion, $`1 \le n`, of a complex $`K` on a
+finite vertex type into a finite-dimensional real normed space, and let $`P` be a finite geometric
+complex in $`E`, for instance a simplex covering the part of a coordinate chart still to be
+triangulated. In general $`f(|K|) \cup |P|` is not a polyhedron in any useful sense: $`f(|K|)` is
+curved, and it meets $`|P|` in an arbitrary compact set.
 
-For all sufficiently fine edgewise subdivisions `K'` of `K` this is repaired by a small
-perturbation `g` of `f`, again an injective star immersion, which agrees with `f` wherever `f`
-lands outside a prescribed open neighbourhood `U` of `|P|`. There is a subcomplex `L` of `K'` on
-which `g` is linear in barycentric coordinates, and a finite geometric complex `N` in `E` whose
-faces are those of a subdivision of the image of `L` and of a subdivision of `P`, such that
-`|N| = g(|L|) ∪ |P|` and `g(|K'|) ∩ |N| = g(|L|)`. So `g(|K'|) ∪ |P|` is the union of the embedded
-complex `g(|K'|)` with the polyhedron `|N|`, and the two overlap in a subcomplex of `N` along which
-`g` is linear. The triangulation of `g(|L|)` by faces of `N` is in turn induced by a finite
-subdivision of the coordinate complex of all of `K'`
-(`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`).
+For all sufficiently fine edgewise subdivisions $`K'` of $`K` this is repaired by a small
+perturbation $`g` of $`f`, again an injective star immersion, which agrees with $`f` wherever $`f`
+lands outside a prescribed open neighbourhood $`U` of $`|P|`. There is a subcomplex $`L` of $`K'` on
+which $`g` is linear in barycentric coordinates, and a finite geometric complex $`N` in $`E` whose
+faces are those of a subdivision of the image of $`L` and of a subdivision of $`P`, such that
+$`|N| = g(|L|) \cup |P|` and $`g(|K'|) \cap |N| = g(|L|)`. So $`g(|K'|) \cup |P|` is the union of
+the embedded complex $`g(|K'|)` with the polyhedron $`|N|`, and the two overlap in a subcomplex of
+$`N` along which $`g` is linear. The triangulation of $`g(|L|)` by faces of $`N` is in turn induced
+by a finite subdivision of the coordinate complex of all of $`K'`
+({name}`AbstractSimplicialComplex.exists_isSubdivision_map_restrict_eq`).
 
 The perturbation is the rectification
-`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_injective_and_eq_sum`, which makes
-`g` linear on every closed simplex whose image meets `|P|`; the polyhedral part is
-`AbstractSimplicialComplex.exists_space_eq_range_linearExtension_union`. This is the step of
-Whitehead's and Munkres' construction of a smooth triangulation in which an embedded complex is
+{name}`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_injective_and_eq_sum`, which
+makes $`g` linear on every closed simplex whose image meets $`|P|`; the polyhedral part is
+{forward}`AbstractSimplicialComplex.exists_space_eq_range_linearExtension_union`. This is the step
+of Whitehead's and Munkres' construction of a smooth triangulation in which an embedded complex is
 fitted together, inside one coordinate chart, with a rectilinear complex triangulating more of the
 manifold.
 
 ## Main results
 
-* `AbstractSimplicialComplex.exists_space_eq_range_linearExtension_union`: an injective map of a
-  complex on a finite vertex type which is linear on the closed simplices meeting a finite
+* {forward}`AbstractSimplicialComplex.exists_space_eq_range_linearExtension_union`: an injective map
+  of a complex on a finite vertex type which is linear on the closed simplices meeting a finite
   polyhedron fits together with that polyhedron along a subcomplex on which it is linear.
-* `TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_space_eq_union`: on every fine
-  edgewise subdivision, an injective star immersion can be perturbed near a finite polyhedron so
-  that its image fits together with that polyhedron along a common subcomplex.
+* {forward}`TauCeti.IsStarImmersion.eventually_exists_isStarImmersion_and_space_eq_union`: on every
+  fine edgewise subdivision, an injective star immersion can be perturbed near a finite polyhedron
+  so that its image fits together with that polyhedron along a common subcomplex.
 
 ## References
 
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Section 10 (fitting together embedded complexes in coordinate charts).
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
 -/
 
 public section
@@ -65,20 +68,21 @@ namespace AbstractSimplicialComplex
 
 variable {ι : Type*} {K : AbstractSimplicialComplex ι}
 
-/-- **Fitting a partly rectilinear embedded complex together with a polyhedron.** Let `K` be a
-complex on a finite vertex type, `g : |K| → F` an injective map into a finite-dimensional real
-normed space, and `P` a finite geometric complex in `F`, and suppose that `g` is linear in
-barycentric coordinates on every closed simplex whose image meets `|P|`. Then there is a
-subcomplex `L` of `K`, containing every face whose closed simplex is sent to meet `|P|`, on whose
-realization `g` is the injective linear extension of its vertex values, so that `g(|L|)` is the
-polyhedron of the image complex of `L`, and a finite geometric complex `N` in `F` such that
+/-- *Fitting a partly rectilinear embedded complex together with a polyhedron.* Let {lean}`K` be a
+complex on a finite vertex type, $`g : |K| \to F` an injective map into a finite-dimensional real
+normed space, and {lean}`P` a finite geometric complex in {lean}`F`, and suppose that {lean}`g` is
+linear in barycentric coordinates on every closed simplex whose image meets $`|P|`. Then there is a
+subcomplex $`L` of {lean}`K`, containing every face whose closed simplex is sent to meet $`|P|`, on
+whose realization {lean}`g` is the injective linear extension of its vertex values, so that
+$`g(|L|)` is the polyhedron of the image complex of $`L`, and a finite geometric complex $`N` in
+{lean}`F` such that
 
-* the faces of `N` are those of a subdivision of the image complex of `L` together with those of a
-  subdivision of `P`, so `|N| = g(|L|) ∪ |P|`;
-* `g(|K|)` meets `|N|` exactly in `g(|L|)`.
+* the faces of $`N` are those of a subdivision of the image complex of $`L` together with those of a
+  subdivision of {lean}`P`, so $`|N| = g(|L|) \cup |P|`;
+* $`g(|K|)` meets $`|N|` exactly in $`g(|L|)`.
 
-Thus `g(|K|) ∪ |P|` is the union of `g(|K|)` and the polyhedron `|N|`, which overlap in a
-subcomplex of `N` on which `g` is linear. -/
+Thus $`g(|K|) \cup |P|` is the union of $`g(|K|)` and the polyhedron $`|N|`, which overlap in a
+subcomplex of $`N` on which {lean}`g` is linear. -/
 theorem exists_space_eq_range_linearExtension_union {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [FiniteDimensional ℝ F] [Finite ι] {g : Realization K → F}
     (hg : Injective g) {P : Geometry.SimplicialComplex ℝ F} (hP : P.faces.Finite)
@@ -148,19 +152,20 @@ variable {ι : Type*} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsStarImmersion
 
-/-- **Fitting an embedded complex together with a polyhedron.** Let `f` be an injective `Cⁿ` star
-immersion, `1 ≤ n`, of a complex `K` on a finite vertex type into a finite-dimensional real normed
-space, let `P` be a finite geometric complex with `|P|` contained in an open set `U`, and let
-`ε > 0`. For all sufficiently large `k`, the `k`-th edgewise subdivision `K'` of `K` has an
-injective star immersion `g` of class `min n ∞`, within `ε` of `f ∘ π` and equal to `f ∘ π` at
-every point that `f ∘ π` sends outside `U`, where `π` is the canonical map onto `|K|`, together
-with
+/-- *Fitting an embedded complex together with a polyhedron.* Let {lean}`f` be an injective $`C^n`
+star immersion, $`1 \le n`, of a complex {lean}`K` on a finite vertex type into a finite-dimensional
+real normed space, let {lean}`P` be a finite geometric complex with $`|P|` contained in an open set
+{lean}`U`, and let $`\varepsilon > 0`. For all sufficiently large $`k`, the $`k`-th edgewise
+subdivision $`K'` of {lean}`K` has an injective star immersion $`g` of class {lean}`min n ∞`, within
+{lean}`ε` of $`f \circ \pi` and equal to $`f \circ \pi` at every point that $`f \circ \pi` sends
+outside {lean}`U`, where $`\pi` is the canonical map onto $`|K|`, together with
 
-* a subcomplex `L` of the subdivision, containing every face whose closed simplex `g` sends to
-  meet `|P|`, on whose realization `g` is the injective linear extension of its vertex values,
+* a subcomplex $`L` of the subdivision, containing every face whose closed simplex $`g` sends to
+  meet $`|P|`, on whose realization $`g` is the injective linear extension of its vertex values,
   and
-* a finite geometric complex `N` whose faces are those of a subdivision of the image complex of
-  `L` and of a subdivision of `P`, with `|N| = g(|L|) ∪ |P|` and `g(|K'|) ∩ |N| = g(|L|)`. -/
+* a finite geometric complex $`N` whose faces are those of a subdivision of the image complex of
+  $`L` and of a subdivision of {lean}`P`, with $`|N| = g(|L|) \cup |P|` and
+  $`g(|K'|) \cap |N| = g(|L|)`. -/
 theorem eventually_exists_isStarImmersion_and_space_eq_union
     [Finite ι] [LinearOrder ι] [FiniteDimensional ℝ E] (h : IsStarImmersion n f) (hn : 1 ≤ n)
     (hf : Injective f) {P : Geometry.SimplicialComplex ℝ E} (hP : P.faces.Finite) {U : Set E}

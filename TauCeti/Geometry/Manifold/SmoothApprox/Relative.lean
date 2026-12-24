@@ -9,62 +9,69 @@ public import Mathlib.Geometry.Manifold.SmoothApprox
 public import Mathlib.Topology.Homotopy.Basic
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
 import TauCeti.Topology.MetricSpace.ContinuousRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative smooth approximation into a normed space
 
-Let `M` be a Hausdorff σ-compact manifold over a finite-dimensional real model with corners, `F`
-a real normed space, `A ⊆ M` closed and `f : M → F` continuous. Mathlib's
-`Continuous.exists_contMDiff_approx_and_eqOn` approximates `f` by a smooth map equal to `f` on
-`A`, provided `f` is already smooth near `A`. Here `f` need not be smooth anywhere: it suffices
-that it agrees on `A` with a map `e` which is smooth on a neighbourhood of `A`. The approximation
-`g` is then equal to `e`, not merely to `f`, on a neighbourhood of `A`, with precision prescribed
-by any continuous positive function (`Continuous.exists_contMDiff_approx_and_eventuallyEq`).
+Let $`M` be a Hausdorff σ-compact manifold over a finite-dimensional real model with corners, $`F` a
+real normed space, $`A \subseteq M` closed and $`f : M \to F` continuous. Mathlib's
+{name}`Continuous.exists_contMDiff_approx_and_eqOn` approximates $`f` by a smooth map equal to $`f`
+on $`A`, provided $`f` is already smooth near $`A`. Here $`f` need not be smooth anywhere: it
+suffices that it agrees on $`A` with a map $`e` which is smooth on a neighbourhood of $`A`. The
+approximation $`g` is then equal to $`e`, not merely to $`f`, on a neighbourhood of $`A`, with
+precision prescribed by any continuous positive function
+({forward}`Continuous.exists_contMDiff_approx_and_eventuallyEq`).
 
-The typical use takes `A` to be the boundary `I.boundary M` and `e` an extension of boundary data
-over a collar: a continuous filling of smooth boundary data is approximated by a smooth filling
-with the same germ along the boundary. The smooth `e` cannot be dropped. On the closed disc, the
-continuous filling `(x, y) ↦ (|y|, 0)` has the boundary trace `θ ↦ (|sin θ|, 0)`, which is the
-restriction of no smooth map near the circle, so no smooth map agrees with it on the circle.
+The typical use takes $`A` to be the manifold boundary $`\partial M` of $`M` with respect to the
+model $`I`, and $`e` an extension of boundary data over a collar: a continuous filling of smooth
+boundary data is approximated by a smooth filling with the same germ along the boundary. The smooth
+$`e` cannot be dropped. On the closed disc, the continuous filling $`(x, y) \mapsto (|y|, 0)` has
+the boundary trace
+$`\theta \mapsto (|\sin \theta|, 0)`, which is the restriction of no smooth map near the circle, so
+no smooth map agrees with it on the circle.
 
-Two refinements follow. The straight-line homotopy from `f` to `g` is constant on `A` and stays
-within the prescribed precision of `f`, and if `f` takes values in an open set `U ⊆ F`, then `g`
-and the whole homotopy can be kept in `U`
-(`Continuous.exists_contMDiff_eventuallyEq_and_homotopyRel`).
-If `f` is only given on a subset `D ⊇ A` onto which `M` retracts continuously, the same
-approximation holds on `D` (`ContinuousOn.exists_contMDiff_approx_and_eventuallyEq_of_retraction`).
-This applies in particular to a closed ball `D` of a finite-dimensional normed space with `A` its
-boundary sphere (`ContinuousOn.exists_contDiff_approx_and_eventuallyEq_sphere`): a continuous map
-on the interval, the square (a ball for the sup norm on `ℝ × ℝ`) or the disc, agreeing on the
-boundary with a map smooth near it, is uniformly approximated by a smooth map on the ambient space
-with the same germ along the boundary.
+Two refinements follow. The straight-line homotopy from $`f` to $`g` is constant on $`A` and stays
+within the prescribed precision of $`f`, and if $`f` takes values in an open set $`U \subseteq F`,
+then $`g` and the whole homotopy can be kept in $`U`
+({forward}`Continuous.exists_contMDiff_eventuallyEq_and_homotopyRel`). If $`f` is only given on a
+subset $`D \supseteq A` onto which $`M` retracts continuously, the same approximation holds on $`D`
+({forward}`ContinuousOn.exists_contMDiff_approx_and_eventuallyEq_of_retraction`). This applies in
+particular to a closed ball $`D` of a finite-dimensional normed space with $`A` its boundary sphere
+({forward}`ContinuousOn.exists_contDiff_approx_and_eventuallyEq_sphere`): a continuous map on the
+interval, the square (a ball for the sup norm on $`\mathbb{R} \times \mathbb{R}`) or the disc,
+agreeing on the boundary with a map smooth near it, is uniformly approximated by a smooth map on the
+ambient space with the same germ along the boundary.
 
 ## Implementation notes
 
-Let `O'` be the open set of points of the interior of the neighbourhood `O` of `A` on which `e`
-is within `ε / 2` of `f`; it contains `A`. A smooth Urysohn function `ρ : M → [0, 1]` equal to `1`
-near `A` and to `0` near the complement of `O'` interpolates `h = f + ρ • (e - f)`, which is
-continuous, within `ε / 2` of `f`, and equal to `e`, hence smooth, near `A`. Mathlib's relative
-approximation theorem (A. Dedecker and P. Massot) applied to `h` with precision `ε / 2`, keeping
-a closed neighbourhood of `A` fixed, gives the result.
+Let $`O'` be the open set of points of the interior of the neighbourhood $`O` of $`A` on which $`e`
+is within $`\varepsilon / 2` of $`f`; it contains $`A`. A smooth Urysohn function
+$`\rho : M \to [0, 1]` equal to $`1` near $`A` and to $`0` near the complement of $`O'` interpolates
+$`h = f + \rho \cdot (e - f)`, which is continuous, within $`\varepsilon / 2` of $`f`, and equal to
+$`e`, hence smooth, near $`A`. Mathlib's relative approximation theorem (A. Dedecker and P. Massot)
+applied to $`h` with precision $`\varepsilon / 2`, keeping a closed neighbourhood of $`A` fixed,
+gives the result.
 
 ## Main results
 
-* `Continuous.exists_contMDiff_approx_and_eventuallyEq`: relative smooth approximation of a
+* {forward}`Continuous.exists_contMDiff_approx_and_eventuallyEq`: relative smooth approximation of a
   continuous map agreeing on a closed set with a map smooth near it.
-* `Continuous.exists_contDiff_approx_and_eventuallyEq`: the same on a finite-dimensional normed
-  space.
-* `Continuous.exists_contMDiff_eventuallyEq_and_homotopyRel`: the approximation is homotopic to
-  the original map relative to the closed set, by a homotopy that stays close to it and in a
-  prescribed open set containing its image.
-* `ContinuousOn.exists_contMDiff_approx_and_eventuallyEq_of_retraction`: approximation of a map
-  given on a retract.
-* `ContinuousOn.exists_contDiff_approx_and_eventuallyEq_sphere`: approximation on a closed ball,
-  with the prescribed germ along its boundary sphere.
+* {forward}`Continuous.exists_contDiff_approx_and_eventuallyEq`: the same on a finite-dimensional
+  normed space.
+* {forward}`Continuous.exists_contMDiff_eventuallyEq_and_homotopyRel`: the approximation is
+  homotopic to the original map relative to the closed set, by a homotopy that stays close to it and
+  in a prescribed open set containing its image.
+* {forward}`ContinuousOn.exists_contMDiff_approx_and_eventuallyEq_of_retraction`: approximation of a
+  map given on a retract.
+* {forward}`ContinuousOn.exists_contDiff_approx_and_eventuallyEq_sphere`: approximation on a closed
+  ball, with the prescribed germ along its boundary sphere.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., GTM 218, Springer, 2013, Theorem 6.21
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., GTM 218, Springer, 2013, Theorem 6.21
   (Whitney approximation for functions into a Euclidean space, relative to a closed set).
 -/
 
@@ -83,10 +90,11 @@ variable {E F H M : Type*}
 
 variable {f e : M → F} {ε : M → ℝ} {A O : Set M}
 
-/-- **Relative smooth approximation.** Let `f : M → F` be continuous, `A ⊆ M` closed, and `e` a
-map which is `C^n` on a neighbourhood `O` of `A` and agrees with `f` on `A`. Then for every
-continuous positive precision `ε`, there is a `C^n` map `g` with `dist (g x) (f x) < ε x` for all
-`x`, equal to `e` on a neighbourhood of `A`. -/
+/-- *Relative smooth approximation.* Let $`f : M \to F` be continuous, $`A \subseteq M` closed, and
+{lean}`e` a map which is $`C^n` on a neighbourhood {lean}`O` of {lean}`A` and agrees with {lean}`f`
+on {lean}`A`. Then for every continuous positive precision {lean}`ε`, there is a $`C^n` map $`g`
+with $`\operatorname{dist}(g(x), f(x)) < \varepsilon(x)` for all $`x`, equal to {lean}`e` on a
+neighbourhood of {lean}`A`. -/
 theorem Continuous.exists_contMDiff_approx_and_eventuallyEq (n : ℕ∞)
     (hf : Continuous f) (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x)
     (hA : IsClosed A) (hO : O ∈ 𝓝ˢ A) (he : CMDiff[O] n e) (hfe : EqOn f e A) :
@@ -137,10 +145,11 @@ theorem Continuous.exists_contMDiff_approx_and_eventuallyEq (n : ℕ∞)
   · exact eventually_of_mem (mem_of_superset (hu.mem_nhdsSet.mpr hAu) subset_closure)
       fun x hx ↦ (hgS hx).trans (hhW x (huW hx))
 
-/-- **Relative smooth approximation, with a homotopy in a prescribed open set.** Under the
-hypotheses of `Continuous.exists_contMDiff_approx_and_eventuallyEq`, if moreover `f` takes values
-in an open set `U ⊆ F`, the `C^n` approximation `g`, equal to `e` near `A`, can be chosen
-homotopic to `f` relative to `A`, by a homotopy which stays within `ε` of `f` and in `U`. -/
+/-- *Relative smooth approximation, with a homotopy in a prescribed open set.* Under the hypotheses
+of {name}`Continuous.exists_contMDiff_approx_and_eventuallyEq`, if moreover {lean}`f` takes values
+in an open set $`U \subseteq F`, the $`C^n` approximation $`g`, equal to {lean}`e` near {lean}`A`,
+can be chosen homotopic to {lean}`f` relative to {lean}`A`, by a homotopy which stays within
+{lean}`ε` of {lean}`f` and in {lean}`U`. -/
 theorem Continuous.exists_contMDiff_eventuallyEq_and_homotopyRel (n : ℕ∞)
     (hf : Continuous f) (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x)
     (hA : IsClosed A) (hO : O ∈ 𝓝ˢ A) (he : CMDiff[O] n e) (hfe : EqOn f e A)
@@ -167,11 +176,12 @@ theorem Continuous.exists_contMDiff_eventuallyEq_and_homotopyRel (n : ℕ∞)
     fun t x ↦ ⟨(hdist t x).trans_le (min_le_left _ _),
       hηU x _ ((hdist t x).trans_le (min_le_right _ _))⟩⟩
 
-/-- **Relative smooth approximation on a retract.** Let `D ⊆ M` be a set onto which `M` retracts
-continuously, `f` continuous on `D`, `A ⊆ D` closed in `M`, and `e` a map which is `C^n` on a
-neighbourhood of `A` and agrees with `f` on `A`. Then for every continuous positive precision `ε`
-there is a `C^n` map `g : M → F` with `dist (g x) (f x) < ε x` for `x ∈ D`, equal to `e` on a
-neighbourhood of `A`. -/
+/-- *Relative smooth approximation on a retract.* Let $`D \subseteq M` be a set onto which {lean}`M`
+retracts continuously, {lean}`f` continuous on {lean}`D`, $`A \subseteq D` closed in {lean}`M`, and
+{lean}`e` a map which is $`C^n` on a neighbourhood of {lean}`A` and agrees with {lean}`f` on
+{lean}`A`. Then for every continuous positive precision {lean}`ε` there is a $`C^n` map
+$`g : M \to F` with $`\operatorname{dist}(g(x), f(x)) < \varepsilon(x)` for $`x \in D`, equal to
+{lean}`e` on a neighbourhood of {lean}`A`. -/
 theorem ContinuousOn.exists_contMDiff_approx_and_eventuallyEq_of_retraction (n : ℕ∞) {D : Set M}
     {r : M → M} (hf : ContinuousOn f D) (hr : Continuous r) (hrD : ∀ x, r x ∈ D)
     (hrid : ∀ x ∈ D, r x = x) (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x)
@@ -192,10 +202,11 @@ variable {E F : Type*}
 
 variable {f e : E → F} {ε : E → ℝ} {A O : Set E}
 
-/-- **Relative smooth approximation on a normed space.** Let `f : E → F` be continuous, `A ⊆ E`
-closed, and `e` a map which is `C^n` on a neighbourhood `O` of `A` and agrees with `f` on `A`.
-Then for every continuous positive precision `ε`, there is a `C^n` map `g` with
-`dist (g x) (f x) < ε x` for all `x`, equal to `e` on a neighbourhood of `A`. -/
+/-- *Relative smooth approximation on a normed space.* Let $`f : E \to F` be continuous,
+$`A \subseteq E` closed, and {lean}`e` a map which is $`C^n` on a neighbourhood {lean}`O` of
+{lean}`A` and agrees with {lean}`f` on {lean}`A`. Then for every continuous positive precision
+{lean}`ε`, there is a $`C^n` map $`g` with $`\operatorname{dist}(g(x), f(x)) < \varepsilon(x)` for
+all $`x`, equal to {lean}`e` on a neighbourhood of {lean}`A`. -/
 theorem Continuous.exists_contDiff_approx_and_eventuallyEq (n : ℕ∞)
     (hf : Continuous f) (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x)
     (hA : IsClosed A) (hO : O ∈ 𝓝ˢ A) (he : ContDiffOn ℝ n e O) (hfe : EqOn f e A) :
@@ -204,13 +215,14 @@ theorem Continuous.exists_contDiff_approx_and_eventuallyEq (n : ℕ∞)
     he.contMDiffOn hfe
   exact ⟨g, g.contMDiff.contDiff, hg, hge⟩
 
-/-- **Relative smooth approximation on a closed ball.** Let `f` be continuous on the closed ball
-`closedBall c r` of a finite-dimensional normed space, and `e` a map which is `C^n` on a
-neighbourhood of the sphere `sphere c r` and agrees with `f` there. Then for every continuous
-positive precision `ε`, there is a `C^n` map `g : E → F` with `dist (g x) (f x) < ε x` on the
-closed ball, equal to `e` on a neighbourhood of the sphere. For `0 < r` the sphere is the
-frontier of the ball, so this applies to the interval, to the square (a ball for the sup norm on
-`ℝ × ℝ`) and to the closed disc. -/
+/-- *Relative smooth approximation on a closed ball.* Let {lean}`f` be continuous on the closed ball
+{lean}`closedBall c r` of a finite-dimensional normed space, and {lean}`e` a map which is $`C^n` on
+a neighbourhood of the sphere {lean}`sphere c r` and agrees with {lean}`f` there. Then for every
+continuous positive precision {lean}`ε`, there is a $`C^n` map $`g : E \to F` with
+$`\operatorname{dist}(g(x), f(x)) < \varepsilon(x)` on the closed ball, equal to {lean}`e` on a
+neighbourhood of the sphere. For $`0 < r` the sphere is the frontier of the ball, so this applies to
+the interval, to the square (a ball for the sup norm on $`\mathbb{R} \times \mathbb{R}`) and to the
+closed disc. -/
 theorem ContinuousOn.exists_contDiff_approx_and_eventuallyEq_sphere (n : ℕ∞) {c : E} {r : ℝ}
     (hf : ContinuousOn f (closedBall c r)) (hε : Continuous ε) (hε_pos : ∀ x, 0 < ε x)
     (hO : O ∈ 𝓝ˢ (sphere c r)) (he : ContDiffOn ℝ n e O) (hfe : EqOn f e (sphere c r)) :

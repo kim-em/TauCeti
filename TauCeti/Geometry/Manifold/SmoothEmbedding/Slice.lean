@@ -8,30 +8,35 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal slices of a product
 
-For boundaryless manifolds `B` and `M` and a point `c ∈ M`, the horizontal slice `b ↦ (b, c)` of
-`B × M` is the graph of the constant map at `c`, so it is a `Cⁿ` embedding
-(`TauCeti.isSmoothEmbedding_prodMkLeft`). Bundled at infinite order it is
-`TauCeti.SmoothEmbedding.prodMkLeft`. Its differential sends `w` to the horizontal vector `(w, 0)`
-(`TauCeti.SmoothEmbedding.mfderiv_prodMkLeft_apply`), so an ambient tangent vector is tangent to
-the slice exactly when its vertical component vanishes
-(`TauCeti.SmoothEmbedding.mem_tangentRange_prodMkLeft_iff`), and two ambient tangent vectors have
-the same normal class exactly when their vertical components agree
-(`TauCeti.SmoothEmbedding.normalClass_prodMkLeft_eq_iff`). Read in the extended charts at `b` and
-`(b, c)`, the slice is `e ↦ (e, φ c)` near the chart centre
-(`TauCeti.SmoothEmbedding.writtenInExtChartAt_prodMkLeft_eventuallyEq`).
+For boundaryless manifolds $`B` and $`M` and a point $`c \in M`, the horizontal slice
+$`b \mapsto (b, c)` of $`B \times M` is the graph of the constant map at $`c`, so it is a $`C^n`
+embedding ({forward}`TauCeti.isSmoothEmbedding_prodMkLeft`). Bundled at infinite order it is
+{forward}`TauCeti.SmoothEmbedding.prodMkLeft`. Its differential sends $`w` to the horizontal vector
+$`(w, 0)` ({forward}`TauCeti.SmoothEmbedding.mfderiv_prodMkLeft_apply`), so an ambient tangent
+vector is tangent to the slice exactly when its vertical component vanishes
+({forward}`TauCeti.SmoothEmbedding.mem_tangentRange_prodMkLeft_iff`), and two ambient tangent
+vectors have the same normal class exactly when their vertical components agree
+({forward}`TauCeti.SmoothEmbedding.normalClass_prodMkLeft_eq_iff`). Read in the extended charts at
+$`b` and $`(b, c)`, the slice is $`e \mapsto (e, \varphi c)` near the chart centre
+({forward}`TauCeti.SmoothEmbedding.writtenInExtChartAt_prodMkLeft_eventuallyEq`).
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.prodMkLeft`: the horizontal slice `b ↦ (b, c)` as a smooth embedding.
+* {forward}`TauCeti.SmoothEmbedding.prodMkLeft`: the horizontal slice $`b \mapsto (b, c)` as a
+  smooth embedding.
 
 ## Main results
 
-* `TauCeti.isSmoothEmbedding_prodMkLeft`: horizontal slices of a product are `Cⁿ` embeddings.
-* `TauCeti.SmoothEmbedding.normalClass_prodMkLeft_eq_iff`: normal classes along a slice are
+* {forward}`TauCeti.isSmoothEmbedding_prodMkLeft`: horizontal slices of a product are $`C^n`
+  embeddings.
+* {forward}`TauCeti.SmoothEmbedding.normalClass_prodMkLeft_eq_iff`: normal classes along a slice are
   determined by vertical components.
 -/
 
@@ -51,8 +56,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 F H'} [I.Boundaryless] [I'.Boundaryless]
   [TopologicalSpace B] [ChartedSpace H B] [TopologicalSpace M] [ChartedSpace H' M]
 
-/-- **Horizontal slices of a product are `Cⁿ` embeddings.** For every point `c`, the slice
-`b ↦ (b, c)` of `B × M` is a `Cⁿ` embedding: it is the graph of the constant map at `c`. -/
+/-- *Horizontal slices of a product are $`C^n` embeddings.* For every point {lean}`c`, the slice
+$`b \mapsto (b, c)` of $`B \times M` is a $`C^n` embedding: it is the graph of the constant map at
+{lean}`c`. -/
 theorem isSmoothEmbedding_prodMkLeft {n : ℕ∞ω} [IsManifold I n B] [IsManifold I' n M] (c : M) :
     Manifold.IsSmoothEmbedding I (I.prod I') n (fun b : B ↦ (b, c)) :=
   (contMDiff_const (c := c)).isSmoothEmbedding_graph
@@ -62,21 +68,23 @@ variable [IsManifold I ∞ B] [IsManifold I' ∞ M]
 namespace SmoothEmbedding
 
 variable (I I') in
-/-- The **horizontal slice** `b ↦ (b, c)` of `B × M` through `c`, as a smooth embedding. -/
+/-- The *horizontal slice* $`b \mapsto (b, c)` of $`B \times M` through {lean}`c`, as a smooth
+embedding. -/
 def prodMkLeft (c : M) : SmoothEmbedding I (I.prod I') ∞ B (B × M) where
   toContMDiffMap := ⟨fun b ↦ (b, c), contMDiff_id.prodMk contMDiff_const⟩
   isSmoothEmbedding_toFun := isSmoothEmbedding_prodMkLeft c
 
-/-- The slice through `c` is the map `b ↦ (b, c)`. -/
+/-- The slice through {lean}`c` is the map $`b \mapsto (b, c)`. -/
 @[simp]
 theorem coe_prodMkLeft (c : M) : ⇑(prodMkLeft I I' (B := B) c) = fun b ↦ (b, c) :=
   (rfl)
 
-/-- The slice through `c` sends `b` to `(b, c)`. -/
+/-- The slice through {lean}`c` sends {lean}`b` to $`(b, c)`. -/
 theorem prodMkLeft_apply (c : M) (b : B) : prodMkLeft I I' c b = (b, c) :=
   (rfl)
 
-/-- The differential of the slice through `c` sends `w` to the horizontal vector `(w, 0)`. -/
+/-- The differential of the slice through {lean}`c` sends {lean}`w` to the horizontal vector
+$`(w, 0)`. -/
 theorem mfderiv_prodMkLeft_apply (c : M) (b : B) (w : TangentSpace I b) :
     mfderiv I (I.prod I') (prodMkLeft I I' c) b w = ((w, 0) : E × F) := by
   rw [coe_prodMkLeft, mfderiv_prod_left]
@@ -84,8 +92,9 @@ theorem mfderiv_prodMkLeft_apply (c : M) (b : B) (w : TangentSpace I b) :
   -- is `TangentSpace I b × TangentSpace I' c` by definition rather than syntactically.
   exact ContinuousLinearMap.inl_apply w
 
-/-- Read in the extended charts at `b` and `(b, c)`, the slice through `c` is `e ↦ (e, φ c)` near
-the chart centre, where `φ` is the extended chart of `M` at `c`. -/
+/-- Read in the extended charts at {lean}`b` and $`(b, c)`, the slice through {lean}`c` is
+$`e \mapsto (e, \varphi c)` near the chart centre, where $`\varphi` is the extended chart of
+{lean}`M` at {lean}`c`. -/
 theorem writtenInExtChartAt_prodMkLeft_eventuallyEq (c : M) (b : B) :
     writtenInExtChartAt I (I.prod I') b (prodMkLeft I I' c) =ᶠ[𝓝 (extChartAt I b b)]
       fun e ↦ (e, extChartAt I' c c) := by
@@ -95,8 +104,8 @@ theorem writtenInExtChartAt_prodMkLeft_eventuallyEq (c : M) (b : B) :
 
 variable (hn : (∞ : ℕ∞ω) ≠ 0)
 
-/-- A tangent vector along the slice through `c` is tangent to the slice exactly when its vertical
-component vanishes. -/
+/-- A tangent vector along the slice through {lean}`c` is tangent to the slice exactly when its
+vertical component vanishes. -/
 theorem mem_tangentRange_prodMkLeft_iff (c : M) (b : B)
     (v : TangentSpace (I.prod I') (prodMkLeft I I' c b)) :
     v ∈ (prodMkLeft I I' c).isImmersion.tangentRange b hn ↔ (v : E × F).2 = 0 := by
@@ -107,8 +116,8 @@ theorem mem_tangentRange_prodMkLeft_iff (c : M) (b : B)
   · intro h
     exact ⟨(v : E × F).1, (mfderiv_prodMkLeft_apply c b _).trans (Prod.ext rfl h.symm)⟩
 
-/-- Two tangent vectors along the slice through `c` have the same normal class exactly when their
-vertical components agree. -/
+/-- Two tangent vectors along the slice through {lean}`c` have the same normal class exactly when
+their vertical components agree. -/
 theorem normalClass_prodMkLeft_eq_iff (c : M) (b : B)
     (v w : TangentSpace (I.prod I') (prodMkLeft I I' c b)) :
     (prodMkLeft I I' c).isImmersion.normalClass b hn v =

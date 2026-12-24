@@ -13,66 +13,71 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import TauCeti.Analysis.Convex.SecantEstimate
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth triangulations of manifolds
 
-A *smooth triangulation* of a manifold `M` (Whitehead's `C¹`-triangulation, Munkres' `Cʳ`
-triangulation) is a homeomorphism `f : |K| ≃ₜ M` from the geometric realization of a simplicial
-complex such that on every closed simplex `f` is `Cⁿ` with injective differential. These are the
-triangulations through which a smooth manifold acquires its PL structure: by Whitehead's theorem
-every smooth manifold, with or without boundary, has one, and any two have linearly isomorphic
-subdivisions (Munkres, Theorems 10.5 and 10.6).
+A _smooth triangulation_ of a manifold $`M` (Whitehead's $`C^1`-triangulation, Munkres' $`C^r`
+triangulation) is a homeomorphism $`f \colon |K| \simeq_{t} M` from the geometric realization of a
+simplicial complex such that on every closed simplex $`f` is $`C^n` with injective differential.
+These are the triangulations through which a smooth manifold acquires its PL structure: by
+Whitehead's theorem every smooth manifold, with or without boundary, has one, and any two have
+linearly isomorphic subdivisions (Munkres, Theorems 10.5 and 10.6).
 
-A nonempty closed simplex has empty interior in the coordinate space `σ → ℝ`, so smoothness on it
-is smoothness within a set.
-We read a map on the closed coordinate simplex `StandardSimplex σ` in barycentric coordinates,
-that is, as a map on the set of weight vectors of Mathlib's `Convexity.StdSimplex ℝ σ` inside the
-finite-dimensional space `σ → ℝ`. The map is a `Cⁿ` *immersion of the simplex* if it is the
-restriction of a map `(σ → ℝ) → M` which is `Cⁿ` within that set and has, at every point of the
-simplex, a derivative within the simplex that is injective on the directions of the simplex, the
-vectors with coordinate sum zero; all derivatives within the simplex agree on these directions.
-Munkres calls such maps non-degenerate. The notion is meant for `1 ≤ n`, as in Munkres; for
-`n = 0` it still asks for an injective derivative. Munkres asks for an extension to a
-neighbourhood of the simplex in its plane rather than smoothness within the closed simplex. We use
-smoothness within the closed simplex: it makes sense when `M` has boundary or corners, where an
-extension into `M` itself need not exist (the identity of `[0, 1]` has no differentiable extension
-into `[0, 1]` near `0`).
+A nonempty closed simplex has empty interior in the coordinate space $`\sigma \to \mathbb{R}`, so
+smoothness on it is smoothness within a set. We read a map on the closed coordinate simplex
+{forward_lean}`AbstractSimplicialComplex.StandardSimplex σ` in barycentric coordinates, that is, as
+a map on the set of weight vectors of Mathlib's {forward_lean}`Convexity.StdSimplex ℝ σ` inside the
+finite-dimensional space $`\sigma \to \mathbb{R}`. The map is a $`C^n` _immersion of the simplex_
+if it is the restriction of a map $`(\sigma \to \mathbb{R}) \to M` which is $`C^n` within that set
+and has, at every point of the simplex, a derivative within the simplex that is injective on the
+directions of the simplex, the vectors with coordinate sum zero; all derivatives within the simplex
+agree on these directions.
+Munkres calls such maps non-degenerate. The notion is meant for $`1 \le n`, as in Munkres; for
+$`n = 0` it still asks for an injective derivative. Munkres asks for an extension to a neighbourhood
+of the simplex in its plane rather than smoothness within the closed simplex. We use smoothness
+within the closed simplex: it makes sense when $`M` has boundary or corners, where an extension into
+$`M` itself need not exist (the identity of $`[0, 1]` has no differentiable extension into $`[0, 1]`
+near $`0`).
 
-Munkres defines a `Cʳ` triangulation as a homeomorphism onto `M` whose differential is injective
+Munkres defines a $`C^r` triangulation as a homeomorphism onto $`M` whose differential is injective
 on the closed star of every point, not only on every closed simplex. By his Theorem 8.4 the two
 conditions agree for homeomorphisms, and we use the simplexwise one, which is Whitehead's.
 
 ## Main definitions
 
-* `TauCeti.IsSimplexImmersion I n g`: a map from a closed coordinate simplex into a manifold is a
-  `Cⁿ` immersion of the simplex.
-* `TauCeti.IsSmoothTriangulation I n f`: a homeomorphism from a realization onto a manifold is a
-  `Cⁿ` triangulation.
+* {forward}`TauCeti.IsSimplexImmersion` with $`I`, $`n` and $`g`: a map from a closed coordinate
+  simplex into a manifold is a $`C^n` immersion of the simplex.
+* {forward}`TauCeti.IsSmoothTriangulation` with $`I`, $`n` and $`f`: a homeomorphism from a
+  realization onto a manifold is a $`C^n` triangulation.
 
 ## Main results
 
-* `TauCeti.IsSimplexImmersion.comp_of_contMDiffOn`, `TauCeti.IsSimplexImmersion.comp`:
-  post-composing with a map that is `Cⁿ` within a set containing the image, with injective
-  differentials within that set, preserves immersions of simplices.
-* `TauCeti.IsSimplexImmersion.comp_linear`: precomposing with a map of simplices that is linear
-  and injective in barycentric coordinates preserves immersions of simplices.
-* `TauCeti.IsSimplexImmersion.comp_comap`: relabelling the vertices of a simplex injectively
-  preserves immersions of the simplex.
-* `TauCeti.IsSmoothTriangulation.trans_diffeomorph`: a smooth triangulation can be pushed forward
-  along a diffeomorphism.
-* `TauCeti.IsSmoothTriangulation.realizationHomeomorph_trans`: relabelling the complex of a smooth
-  triangulation by a simplicial isomorphism gives a smooth triangulation.
-* `TauCeti.isSmoothTriangulation_realizationOneSimplexHomeomorphUnitInterval`: the standard
+* {forward}`TauCeti.IsSimplexImmersion.comp_of_contMDiffOn`,
+  {forward}`TauCeti.IsSimplexImmersion.comp`: post-composing with a map that is $`C^n` within a set
+  containing the image, with injective differentials within that set, preserves immersions of
+  simplices.
+* {forward}`TauCeti.IsSimplexImmersion.comp_linear`: precomposing with a map of simplices that is
+  linear and injective in barycentric coordinates preserves immersions of simplices.
+* {forward}`TauCeti.IsSimplexImmersion.comp_comap`: relabelling the vertices of a simplex
+  injectively preserves immersions of the simplex.
+* {forward}`TauCeti.IsSmoothTriangulation.trans_diffeomorph`: a smooth triangulation can be pushed
+  forward along a diffeomorphism.
+* {forward}`TauCeti.IsSmoothTriangulation.realizationHomeomorph_trans`: relabelling the complex of a
+  smooth triangulation by a simplicial isomorphism gives a smooth triangulation.
+* {forward}`TauCeti.isSmoothTriangulation_realizationOneSimplexHomeomorphUnitInterval`: the standard
   one-simplex is a smooth triangulation of the unit interval, for every smoothness exponent.
-* `TauCeti.exists_contMDiff_not_isSmoothTriangulation_trans`: following that triangulation by the
-  analytic homeomorphism `t ↦ t ^ 2` of the interval does not give a `Cⁿ` triangulation for any
-  `n`, so the injectivity of the differential is a genuine condition.
+* {forward}`TauCeti.exists_contMDiff_not_isSmoothTriangulation_trans`: following that triangulation
+  by the analytic homeomorphism $`t \mapsto t^2` of the interval does not give a $`C^n`
+  triangulation for any $`n`, so the injectivity of the differential is a genuine condition.
 
 ## References
 
-* J. H. C. Whitehead, *On C¹-complexes*, Ann. of Math. 41 (1940), 809–824.
-* J. Munkres, *Elementary Differential Topology*, Annals of Math. Studies 54 (1966), Chapter II,
+* J. H. C. Whitehead, _On C¹-complexes_, Ann. of Math. 41 (1940), 809–824.
+* J. Munkres, _Elementary Differential Topology_, Annals of Math. Studies 54 (1966), Chapter II,
   Definitions 8.1–8.3, Theorem 8.4, and Theorems 10.5–10.6.
 -/
 
@@ -95,15 +100,17 @@ variable {ι : Type*}
   {m n : WithTop ℕ∞}
 
 variable (I n) in
-/-- A map `g` from the closed coordinate simplex on `σ` into a manifold `M` is a `Cⁿ` immersion of
-the simplex if, in barycentric coordinates, it is the restriction of a map `F : (σ → ℝ) → M` that
-is `Cⁿ` within the standard simplex (the weight vectors of `Convexity.StdSimplex ℝ σ`) and that
-has, at every point of the simplex, a derivative within the simplex which is injective on the
-directions of the simplex, the vectors with coordinate sum zero.
+/-- A map {lean}`g` from the closed coordinate simplex on {lean}`σ` into a manifold {lean}`M` is a
+$`C^n` immersion of the simplex if, in barycentric coordinates, it is the restriction of a map
+$`F : (\sigma \to \mathbb{R}) \to M` that is $`C^n` within the standard simplex (the weight vectors
+of {lean}`Convexity.StdSimplex ℝ σ`) and that has, at every point of the simplex, a derivative
+within the simplex which is injective on the directions of the simplex, the vectors with coordinate
+sum zero.
 
-Because `F` is a total map, for the empty vertex set `σ = ∅` (the empty coordinate simplex) this
-holds exactly when `M` is nonempty. The convention is harmless: faces of an abstract simplicial
-complex are nonempty, so `IsSmoothTriangulation` never involves `σ = ∅`. -/
+Because $`F` is a total map, for the empty vertex set $`\sigma = \emptyset` (the empty coordinate
+simplex) this holds exactly when {lean}`M` is nonempty. The convention is harmless: faces of an
+abstract simplicial complex are nonempty, so {forward}`IsSmoothTriangulation` never involves
+$`\sigma = \emptyset`. -/
 def IsSimplexImmersion {σ : Finset ι} (g : StandardSimplex σ → M) : Prop :=
   ∃ F : (σ → ℝ) → M, (∀ x : StandardSimplex σ, F (fun a => x.val a) = g x) ∧
     ContMDiffOn 𝓘(ℝ, σ → ℝ) I n F (range fun t : Convexity.StdSimplex ℝ σ => ⇑t.weights) ∧
@@ -112,7 +119,7 @@ def IsSimplexImmersion {σ : Finset ι} (g : StandardSimplex σ → M) : Prop :=
         t.weights F' ∧
         ∀ v : σ → ℝ, ∑ a, v a = 0 → F' v = 0 → v = 0
 
-/-- Unfold `TauCeti.IsSimplexImmersion` into its defining witness. -/
+/-- Unfold {name}`TauCeti.IsSimplexImmersion` into its defining witness. -/
 theorem isSimplexImmersion_iff {σ : Finset ι} {g : StandardSimplex σ → M} :
     IsSimplexImmersion I n g ↔
       ∃ F : (σ → ℝ) → M, (∀ x : StandardSimplex σ, F (fun a => x.val a) = g x) ∧
@@ -180,7 +187,7 @@ namespace IsSimplexImmersion
 
 variable {σ : Finset ι} {g : StandardSimplex σ → M}
 
-/-- An immersion of a simplex of class `Cⁿ` is one of every lower class `Cᵐ`. -/
+/-- An immersion of a simplex of class $`C^n` is one of every lower class $`C^m`. -/
 theorem of_le (h : IsSimplexImmersion I n g) (hmn : m ≤ n) : IsSimplexImmersion I m g := by
   obtain ⟨F, hFg, hF, hF'⟩ := h
   exact ⟨F, hFg, hF.of_le hmn, hF'⟩
@@ -190,7 +197,7 @@ theorem continuous (h : IsSimplexImmersion I n g) : Continuous g := by
   obtain ⟨F, hFg, hF, -⟩ := h
   exact Finset.continuous_of_continuousOn_coordinates hFg hF.continuousOn
 
-/-- Post-composing an immersion of a simplex with a map that is `Cⁿ` within a set containing its
+/-- Post-composing an immersion of a simplex with a map that is $`C^n` within a set containing its
 image, and has an injective derivative within that set at every point of the image, gives an
 immersion of the simplex. -/
 theorem comp_of_contMDiffOn (h : IsSimplexImmersion I n g) {φ : M → N} {s : Set M}
@@ -212,7 +219,7 @@ theorem comp_of_contMDiffOn (h : IsSimplexImmersion I n g) {φ : M → N} {s : S
   exact ⟨φ'.comp F', hφt.comp (⇑t.weights) hFt hmaps.subset_preimage,
     fun v hv hv0 => hinj v hv (hφinj (hv0.trans (map_zero _).symm))⟩
 
-/-- Post-composing an immersion of a simplex with a `Cⁿ` map whose differential is injective at
+/-- Post-composing an immersion of a simplex with a $`C^n` map whose differential is injective at
 every point gives an immersion of the simplex. -/
 theorem comp (h : IsSimplexImmersion I n g) {φ : M → N} (hφ : ContMDiff I J n φ)
     (hφ' : ∀ x, Injective (mfderiv I J φ x)) :
@@ -265,13 +272,14 @@ theorem comp_comap {κ : Type*} [DecidableEq κ] {f : ι ↪ κ} (h : IsSimplexI
 end IsSimplexImmersion
 
 variable (I n) in
-/-- A homeomorphism `f` from the realization of a simplicial complex `K` onto a manifold `M` is a
-`Cⁿ` triangulation of `M` if it is a `Cⁿ` immersion on every closed simplex of `K`. This is
-Whitehead's notion of a `C¹`-triangulation, in class `Cⁿ`. -/
+/-- A homeomorphism {lean}`f` from the realization of a simplicial complex {lean}`K` onto a manifold
+{lean}`M` is a $`C^n` triangulation of {lean}`M` if it is a $`C^n` immersion on every closed simplex
+of {lean}`K`. This is Whitehead's notion of a $`C^1`-triangulation, in class $`C^n`. -/
 def IsSmoothTriangulation {K : AbstractSimplicialComplex ι} (f : Realization K ≃ₜ M) : Prop :=
   ∀ σ : Face K, IsSimplexImmersion I n (f ∘ faceInclusion K σ)
 
-/-- Unfold `TauCeti.IsSmoothTriangulation`: `f` is an immersion on every closed simplex. -/
+/-- Unfold {name}`TauCeti.IsSmoothTriangulation`: {lean}`f` is an immersion on every closed simplex.
+-/
 theorem isSmoothTriangulation_iff {K : AbstractSimplicialComplex ι} {f : Realization K ≃ₜ M} :
     IsSmoothTriangulation I n f ↔ ∀ σ : Face K, IsSimplexImmersion I n (f ∘ faceInclusion K σ) :=
   Iff.rfl
@@ -280,12 +288,13 @@ namespace IsSmoothTriangulation
 
 variable {K : AbstractSimplicialComplex ι} {f : Realization K ≃ₜ M}
 
-/-- A smooth triangulation of class `Cⁿ` is one of every lower class `Cᵐ`. -/
+/-- A smooth triangulation of class $`C^n` is one of every lower class $`C^m`. -/
 theorem of_le (h : IsSmoothTriangulation I n f) (hmn : m ≤ n) : IsSmoothTriangulation I m f :=
   fun σ => (h σ).of_le hmn
 
-/-- A smooth triangulation of `M` followed by a diffeomorphism `M ≃ N` is a smooth triangulation
-of `N`. The diffeomorphism may be of any class `Cᵐ` with `n ≤ m` and `m ≠ 0`. -/
+/-- A smooth triangulation of {lean}`M` followed by a diffeomorphism $`M \simeq N` is a smooth
+triangulation of {lean}`N`. The diffeomorphism may be of any class $`C^m` with $`n \le m` and
+$`m \ne 0`. -/
 theorem trans_diffeomorph (h : IsSmoothTriangulation I n f) (Φ : M ≃ₘ^m⟮I, J⟯ N) (hnm : n ≤ m)
     (hm : m ≠ 0) : IsSmoothTriangulation J n (f.trans Φ.toHomeomorph) := fun σ =>
   -- `(f.trans Φ.toHomeomorph) ∘ faceInclusion K σ` is `Φ ∘ (f ∘ faceInclusion K σ)` by definition.
@@ -335,8 +344,8 @@ end IsSmoothTriangulation
 
 section UnitInterval
 
-/-- On a face `σ` of the standard one-simplex, the barycentric coordinate at the vertex `1`, as a
-linear functional on `σ → ℝ`; it vanishes when `1 ∉ σ`. -/
+/-- On a face {lean}`σ` of the standard one-simplex, the barycentric coordinate at the vertex $`1`,
+as a linear functional on $`\sigma \to \mathbb{R}`; it vanishes when $`1 \notin \sigma`. -/
 private def coordOne (σ : Finset (Fin 2)) : (σ → ℝ) →L[ℝ] ℝ :=
   if h : (1 : Fin 2) ∈ σ then ContinuousLinearMap.proj (⟨1, h⟩ : σ) else 0
 
@@ -353,7 +362,7 @@ private theorem coordOne_weights_mem_Icc {σ : Finset (Fin 2)} (t : Convexity.St
   · simp [coordOne, h, t.weights_apply_le_one]
   · simp [coordOne, h]
 
-/-- The coordinate at the vertex `1` is injective on the directions of every face of the standard
+/-- The coordinate at the vertex $`1` is injective on the directions of every face of the standard
 one-simplex. -/
 private theorem eq_zero_of_coordOne_eq_zero {σ : Finset (Fin 2)} {v : σ → ℝ}
     (hv : ∑ a, v a = 0) (hv1 : coordOne σ v = 0) : v = 0 := by
@@ -370,8 +379,8 @@ private theorem eq_zero_of_coordOne_eq_zero {σ : Finset (Fin 2)} {v : σ → �
       (by simp)] at hv
 
 
-/-- The within-derivative of `projIcc` composed with the barycentric coordinate at the vertex `1` is
-injective on the directions of every face of the standard one-simplex. -/
+/-- The within-derivative of {name}`projIcc` composed with the barycentric coordinate at the vertex
+$`1` is injective on the directions of every face of the standard one-simplex. -/
 private theorem eq_zero_of_mfderivWithin_projIcc_comp_coordOne {σ : Finset (Fin 2)}
     (t : Convexity.StdSimplex ℝ σ) {v : σ → ℝ} (hv : ∑ a, v a = 0)
     (hv0 : ((mfderivWithin 𝓘(ℝ) (𝓡∂ 1) (projIcc 0 1 zero_le_one) (Icc 0 1)
@@ -394,7 +403,7 @@ private theorem eq_zero_of_mfderivWithin_projIcc_comp_coordOne {σ : Finset (Fin
   exact zero_ne_one (α := ℝ) h
 
 /-- The standard one-simplex, realized as the unit interval through its second barycentric
-coordinate, is a `Cⁿ` triangulation of the unit interval for every `n`. -/
+coordinate, is a $`C^n` triangulation of the unit interval for every {lean}`n`. -/
 theorem isSmoothTriangulation_realizationOneSimplexHomeomorphUnitInterval :
     IsSmoothTriangulation (𝓡∂ 1) n realizationOneSimplexHomeomorphUnitInterval := by
   intro σ
@@ -430,9 +439,9 @@ private theorem contMDiff_sqHomeomorph : ContMDiff (𝓡∂ 1) (𝓡∂ 1) n sqH
     ⟨sqHomeomorph.continuous,
       (contDiff_id.pow 2).contMDiff.comp (contMDiff_subtypeVal_Icc (x := 0) (y := 1))⟩
 
-/-- If `F` extends the standard triangulation of the unit interval followed by squaring on a face
-`σ`, then, read in `ℝ`, `F` is the square of the barycentric coordinate at the vertex `1` on the
-standard simplex. -/
+/-- If {lean}`F` extends the standard triangulation of the unit interval followed by squaring on a
+face {lean}`σ`, then, read in $`\mathbb{R}`, {lean}`F` is the square of the barycentric coordinate
+at the vertex $`1` on the standard simplex. -/
 private theorem eqOn_sq_of_trans_sqHomeomorph {σ : Face (⊤ : AbstractSimplicialComplex (Fin 2))}
     {F : (σ.val → ℝ) → unitInterval} (hFg : ∀ x : StandardSimplex σ.val, F (fun a => x.val a) =
       (realizationOneSimplexHomeomorphUnitInterval.trans sqHomeomorph ∘ faceInclusion ⊤ σ) x)
@@ -445,9 +454,9 @@ private theorem eqOn_sq_of_trans_sqHomeomorph {σ : Face (⊤ : AbstractSimplici
 
 /-- Smoothness of a triangulating homeomorphism on every simplex does not make it a smooth
 triangulation: following the standard triangulation of the unit interval by the analytic
-homeomorphism `t ↦ t ^ 2`, whose derivative vanishes at `0`, gives a homeomorphism that is not a
-`Cⁿ` triangulation for any `n`. In particular, `IsSmoothTriangulation.trans_diffeomorph` fails for
-smooth homeomorphisms. -/
+homeomorphism $`t \mapsto t^2`, whose derivative vanishes at $`0`, gives a homeomorphism that is not
+a $`C^n` triangulation for any $`n`. In particular, {name}`IsSmoothTriangulation.trans_diffeomorph`
+fails for smooth homeomorphisms. -/
 theorem exists_contMDiff_not_isSmoothTriangulation_trans :
     ∃ h : unitInterval ≃ₜ unitInterval, ContMDiff (𝓡∂ 1) (𝓡∂ 1) ω h ∧
       ∀ n, ¬IsSmoothTriangulation (𝓡∂ 1) n

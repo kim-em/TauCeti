@@ -8,37 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending smooth data from an embedded submanifold
 
-A smooth embedding of a boundaryless manifold admits local smooth retractions.
-In particular a smooth map which near a point takes values in the image of the embedding factors
-there through the embedding by a map smooth at that point
-(`Manifold.IsImmersionAt.exists_contMDiffAt_comp_eventuallyEq`), which does not need the source
-to be boundaryless. Consequently,
-vector-valued smooth data on its source extend to the ambient
-manifold along any closed portion of its image. The ambient extension can be
-supported inside a prescribed open neighbourhood, and has compact support when
-the portion is compact. Neither the full embedded image nor the source needs to
-be compact or closed.
+A smooth embedding of a boundaryless manifold admits local smooth retractions. In particular a
+smooth map which near a point takes values in the image of the embedding factors there through the
+embedding by a map smooth at that point
+({forward}`Manifold.IsImmersionAt.exists_contMDiffAt_comp_eventuallyEq`), which does not need the
+source to be boundaryless. Consequently, vector-valued smooth data on its source extend to the
+ambient manifold along any closed portion of its image. The ambient extension can be supported
+inside a prescribed open neighbourhood, and has compact support when the portion is compact. Neither
+the full embedded image nor the source needs to be compact or closed.
 
 The same holds for sections of a smooth vector bundle on the ambient manifold
 given along the embedding, such as tangent vectors at the points of the image. Near
 an image point, the section is moved to nearby fibres by reading it at the retracted
 point in a local trivialization. The local extensions are glued by Mathlib's
-`exists_contMDiffSection_forall_mem_convex_of_local`, with the convex constraint of
+{name}`exists_contMDiffSection_forall_mem_convex_of_local`, with the convex constraint of
 agreeing with the given section on the image portion and vanishing off the
 prescribed neighbourhood. Here the embedding need only be a topological embedding
 which is an immersion at the points of the portion.
 
 These are the local-coordinate and partition-of-unity steps in extending an
 isotopy's velocity to an ambient vector field. The local retraction uses
-Mathlib's immersion normal form, projecting `(u, v)` to `u`; gluing uses
-`IsClosed.exists_contMDiffMap_eqOn`. The source must be boundaryless because
+Mathlib's immersion normal form, projecting $`(u, v)` to $`u`; gluing uses
+{name}`IsClosed.exists_contMDiffMap_eqOn`. The source must be boundaryless because
 that projection must land in an open source-chart target.
 
-Reference: M. Hirsch, *Differential Topology*, Chapter 8, §1 (isotopy extension).
+Reference: M. Hirsch, _Differential Topology_, Chapter 8, §1 (isotopy extension).
 -/
 
 public section
@@ -62,9 +63,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [I.Boundaryless] {n : ℕ∞ω} {f : M → N} {x : M}
 
 omit [I.Boundaryless] in
-/-- The local retraction of an embedding with a `C^n` immersion normal form at `x`, on a set `V`
-containing the intersection of the image with a neighbourhood of `f x`. The set `V` is open as
-soon as the target of the extended chart at `x` is. -/
+/-- The local retraction of an embedding with a $`C^n` immersion normal form at {lean}`x`, on a set
+$`V` containing the intersection of the image with a neighbourhood of {lean}`f x`. The set $`V` is
+open as soon as the target of the extended chart at {lean}`x` is. -/
 private theorem exists_contMDiffOn_retraction_aux (h : IsImmersionAt I J n f x)
     (hf : IsEmbedding f) :
     ∃ V : Set N, f x ∈ V ∧ (IsOpen (h.domChart.extend I).target → IsOpen V) ∧
@@ -111,10 +112,10 @@ private theorem exists_contMDiffOn_retraction_aux (h : IsImmersionAt I J n f x)
     rw [Function.comp_apply, hqf y hydom]
     exact (h.domChart.extend I).left_inv (by rwa [h.domChart.extend_source])
 
-/-- A topological embedding with a `C^n` immersion normal form at `x` admits a
-local `C^n` retraction to its boundaryless source. Its left-inverse law holds for
+/-- A topological embedding with a $`C^n` immersion normal form at {lean}`x` admits a
+local $`C^n` retraction to its boundaryless source. Its left-inverse law holds for
 every source point whose image is in the chosen neighbourhood, not just for one
-source chart. No immersion or smoothness hypothesis is needed away from `x`. -/
+source chart. No immersion or smoothness hypothesis is needed away from {lean}`x`. -/
 theorem exists_contMDiffOn_retraction (h : IsImmersionAt I J n f x) (hf : IsEmbedding f) :
     ∃ V : Set N, IsOpen V ∧ f x ∈ V ∧ ∃ r : N → M,
       ContMDiffOn J I n r V ∧ ∀ y, f y ∈ V → r (f y) = y := by
@@ -122,9 +123,10 @@ theorem exists_contMDiffOn_retraction (h : IsImmersionAt I J n f x) (hf : IsEmbe
   exact ⟨V, hV h.domChart.isOpen_extend_target, hxV, r, hr, hrf⟩
 
 omit [I.Boundaryless] in
-/-- A map `g` which is `C^n` at `p`, with `g p = f x`, and which near `p` takes values in the image
-of a topological embedding `f` with a `C^n` immersion normal form at `x`, factors near `p` through
-`f` by a map which is `C^n` at `p` and sends `p` to `x`: compose `g` with a local retraction. -/
+/-- A map {lean}`g` which is $`C^n` at {lean}`p`, with {lean}`g p = f x`, and which near {lean}`p`
+takes values in the image of a topological embedding {lean}`f` with a $`C^n` immersion normal form
+at {lean}`x`, factors near {lean}`p` through {lean}`f` by a map which is $`C^n` at {lean}`p` and
+sends {lean}`p` to {lean}`x`: compose {lean}`g` with a local retraction. -/
 theorem exists_contMDiffAt_comp_eventuallyEq (h : IsImmersionAt I J n f x) (hf : IsEmbedding f)
     {E'' H'' P : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H'']
     {K : ModelWithCorners 𝕜 E'' H''} [TopologicalSpace P] [ChartedSpace H'' P]
@@ -165,8 +167,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ y, TopologicalSpace (V y)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V J]
 
-/-- Near the image of a point where a topological embedding has a `C^n` immersion normal form,
-a `C^n` section of a vector bundle along the embedding extends to a `C^n` local section of the
+/-- Near the image of a point where a topological embedding has a $`C^n` immersion normal form,
+a $`C^n` section of a vector bundle along the embedding extends to a $`C^n` local section of the
 bundle on an open neighbourhood, agreeing with it at every source point whose image lies there. -/
 theorem exists_contMDiffOn_section_extension (h : IsImmersionAt I J n f x) (hf : IsEmbedding f)
     (s : (x : M) → V (f x))
@@ -272,7 +274,7 @@ variable {E E' H H' S M V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {k
   [TopologicalSpace S] [ChartedSpace H S] [TopologicalSpace M] [ChartedSpace H' M]
   [I.Boundaryless] [IsManifold J ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-/-- A vector-valued function of class `C^k` on a closed embedded submanifold extends to
+/-- A vector-valued function of class $`C^k` on a closed embedded submanifold extends to
 a function of the same class on the ambient manifold. -/
 theorem exists_contMDiff_extension_of_isClosed_range {i : S → M}
     (hi : IsSmoothEmbedding I J k i) (hclosed : IsClosed (range i))
@@ -304,10 +306,10 @@ variable {E E' F H H' M N : Type*}
   [∀ y, TopologicalSpace (V y)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V J]
 
-/-- A `C^n` section of a vector bundle along a topological embedding of a boundaryless manifold
-extends to a global `C^n` section of the bundle. The extension agrees with the given section on a
-portion `K` of the source with closed image, at whose points the embedding is a `C^n` immersion,
-and vanishes outside a prescribed open neighbourhood of that image. -/
+/-- A $`C^n` section of a vector bundle along a topological embedding of a boundaryless manifold
+extends to a global $`C^n` section of the bundle. The extension agrees with the given section on a
+portion {lean}`K` of the source with closed image, at whose points the embedding is a $`C^n`
+immersion, and vanishes outside a prescribed open neighbourhood of that image. -/
 theorem exists_contMDiffSection_extension {f : M → N} (hf : IsEmbedding f) {K : Set M}
     (himm : ∀ x ∈ K, IsImmersionAt I J n f x) (hK : IsClosed (f '' K)) {U : Set N}
     (hU : IsOpen U) (hKU : f '' K ⊆ U) (s : (x : M) → V (f x))
