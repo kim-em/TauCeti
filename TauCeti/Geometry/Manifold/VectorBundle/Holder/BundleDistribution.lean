@@ -9,24 +9,28 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.Atlas
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.ChartComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder sections as distributional sections
 
-Let `V → M` be a smooth real vector bundle with finite-dimensional model fibre `F` over a smooth
-manifold without boundary modelled on a finite-dimensional real inner product space `E`, and let
-`A` be a finite bundle atlas of `V`, so that `M` is compact. An element `w` of the Hölder space
-`C^{k,α}(V)` of `TauCeti.HolderSection A k α` is a continuous section
-(`TauCeti.HolderSection.continuous_toSection`). This file sends `w` to the distributional section
-`TauCeti.BundleDistribution.ofSection` of its section
-(`TauCeti.HolderSection.toBundleDistribution`), which determines `w`
-(`TauCeti.HolderSection.toBundleDistribution_injective`), and shows that each evaluation
-`w ↦ toBundleDistribution w ψ` at a test `ψ` of the dual-density bundle `V →L |Λ|` is continuous
-(`TauCeti.HolderSection.continuous_toBundleDistribution_apply`).
+Let $`V \to M` be a smooth real vector bundle with finite-dimensional model fibre $`F` over a smooth
+manifold without boundary modelled on a finite-dimensional real inner product space $`E`, and let
+$`A` be a finite bundle atlas of $`V`, so that $`M` is compact. An element $`w` of the Hölder space
+$`C^{k,\alpha}(V)` of {name}`TauCeti.HolderSection` (at $`A`, $`k` and $`\alpha`) is a continuous
+section ({name}`TauCeti.HolderSection.continuous_toSection`). This file sends $`w`
+to the distributional section {name}`TauCeti.BundleDistribution.ofSection` of its section
+({forward}`TauCeti.HolderSection.toBundleDistribution`), which determines $`w`
+({forward}`TauCeti.HolderSection.toBundleDistribution_injective`), and shows that each evaluation
+$`w \mapsto \operatorname{toBundleDistribution}(w, \psi)` at a test $`\psi` of the dual-density
+bundle $`V \to L |\Lambda|` is continuous
+({forward}`TauCeti.HolderSection.continuous_toBundleDistribution_apply`).
 
-The continuity holds since the evaluation of the distributional section of `w` at `ψ` is bounded
-by a multiple of the supremum of the readings of `w` in the charts of `A`
-(`TauCeti.FiniteBundleAtlas.exists_abs_ofSection_apply_le`), which is at most `‖w‖`.
+The continuity holds since the evaluation of the distributional section of $`w` at $`\psi` is
+bounded by a multiple of the supremum of the readings of $`w` in the charts of $`A`
+({name}`TauCeti.FiniteBundleAtlas.exists_abs_ofSection_apply_le`), which is at most $`\|w\|`.
 -/
 
 public section
@@ -51,9 +55,10 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {A : FiniteBundleAtlas E M F V} {k : ℕ} {α : ℝ≥0}
 
 variable (A k α) in
-/-- **The distributional section of a Hölder section**: an element `w` of `C^{k,α}(V)` acts on the
-tests of the dual-density bundle `V →L |Λ|` as the distributional section of its section
-`TauCeti.HolderSection.toSection w` (`TauCeti.HolderSection.toBundleDistribution_apply`). -/
+/-- *The distributional section of a Hölder section*: an element $`w` of $`C^{k,\alpha}(V)` acts on
+the tests of the dual-density bundle $`V \to L |\Lambda|` as the distributional section of its
+section {name}`TauCeti.HolderSection.toSection` of $`w`
+({forward}`TauCeti.HolderSection.toBundleDistribution_apply`). -/
 def toBundleDistribution : HolderSection A k α →ₗ[ℝ] BundleDistribution 𝓘(ℝ, E) M F V where
   toFun w := BundleDistribution.ofSection 𝓘(ℝ, E) F (toSection w)
   map_add' w w' := by
@@ -69,15 +74,16 @@ theorem toBundleDistribution_apply (w : HolderSection A k α) :
     toBundleDistribution A k α w = BundleDistribution.ofSection 𝓘(ℝ, E) F (toSection w) :=
   (rfl)
 
-/-- **Injectivity.** An element of `C^{k,α}(V)` is determined by its distributional section. -/
+/-- *Injectivity.* An element of $`C^{k,\alpha}(V)` is determined by its distributional section. -/
 theorem toBundleDistribution_injective : Function.Injective (toBundleDistribution A k α) :=
   fun w w' h ↦ toSection_injective (BundleDistribution.ofSection_injective_of_continuous
     (continuous_toSection w) (continuous_toSection w')
     (by rwa [toBundleDistribution_apply, toBundleDistribution_apply] at h))
 
 omit [FiniteDimensional ℝ F] in
-/-- **Continuity of the evaluations.** For every test `ψ` of the dual-density bundle, the evaluation
-`w ↦ toBundleDistribution w ψ` is continuous on `C^{k,α}(V)`. -/
+/-- *Continuity of the evaluations.* For every test {lean}`ψ` of the dual-density bundle, the
+evaluation $`w \mapsto \operatorname{toBundleDistribution}(w, \psi)` is continuous on
+$`C^{k,\alpha}(V)`. -/
 theorem continuous_toBundleDistribution_apply (ψ : DualDensityTest 𝓘(ℝ, E) M F V) :
     Continuous fun w : HolderSection A k α ↦ toBundleDistribution A k α w ψ := by
   obtain ⟨C, hC⟩ := A.exists_abs_ofSection_apply_le ψ

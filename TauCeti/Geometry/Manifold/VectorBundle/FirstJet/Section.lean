@@ -9,25 +9,27 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
 
+set_option doc.verso true
+
 /-!
 # First-jet extension as a differential operator
 
-The first-jet extension sends a smooth section of `V` to a smooth section of `J¹V`.
+The first-jet extension sends a smooth section of $`V` to a smooth section of $`J^1V`.
 It is linear over the ground field, but generally not over smooth functions: its Leibniz rule is
 
-`j¹(f s)(x) = f(x) • j¹s(x) + ofDeriv ((df)(x).smulRight (s(x)))`.
+$`j^1(f s)(x) = f(x) \cdot j^1 s(x) + \operatorname{ofDeriv}(\operatorname{smulRight}(df(x), s(x)))`.
 
-Consequently its commutator with multiplication by `f` is a smooth-function-linear map,
+Consequently its commutator with multiplication by $`f` is a smooth-function-linear map,
 and first-jet extension is a differential operator of order at most one in the iterated
 commutator filtration. The formula identifies the derivative contribution intrinsically
 in the kernel of the first-jet projection, without choosing a connection. Nonzero values
-of `df` and `s` at a common point witness that the operator does not have order zero.
+of $`df` and $`s` at a common point witness that the operator does not have order zero.
 
 Neither finite rank nor finite dimension of the base is needed.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17.
 -/
 
@@ -80,7 +82,7 @@ theorem jetExtension_smul_apply (f : C^∞⟮I, M; 𝕜⟯) (s : Cₛ^∞⟮I; F
   exact jet_smul (f.contMDiff.mdifferentiable (by simp) x)
     (s.contMDiff.mdifferentiable (by simp) x)
 
-/-- The commutator of jet extension and multiplication is insertion of `df ⊗ s`. -/
+/-- The commutator of jet extension and multiplication is insertion of $`df \otimes s`. -/
 theorem smulCommutator_jetExtension_apply (f : C^∞⟮I, M; 𝕜⟯)
     (s : Cₛ^∞⟮I; F, V⟯) (x : M) :
     letI := VectorBundle.isTopologicalAddGroup 𝕜 F V

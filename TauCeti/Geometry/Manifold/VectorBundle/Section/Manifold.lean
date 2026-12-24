@@ -9,25 +9,28 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Chart
 public import Mathlib.Geometry.Manifold.Immersion
 import TauCeti.Analysis.Calculus.ContDiff.Shear
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth atlases on regular zero sets of bundle sections
 
 For a section along a map from a Banach manifold, continuous at its zeros, the zeros at which the
-coordinate derivative is surjective with complemented kernel form a manifold modelled on any
-Banach space `Y` with chosen identifications of all these kernels. The kernels may be
-infinite-dimensional. For a surjective Fredholm derivative of constant index `n`, the model is
-`Fin n → 𝕜` through `ContinuousLinearMap.kerModelEquiv`, so regular zeros of a Fredholm section
-form a manifold of dimension the index. The atlas is on the actual zero set, not on an extended
-fiber-coordinate equation, which can have spurious zeros outside a trivialization.
+coordinate derivative is surjective with complemented kernel form a manifold modelled on any Banach
+space $`Y` with chosen identifications of all these kernels. The kernels may be
+infinite-dimensional. For a surjective Fredholm derivative of constant index $`n`, the model is
+{forward_lean}`Fin n → 𝕜` through {name}`ContinuousLinearMap.kerModelEquiv`, so regular zeros of a
+Fredholm section form a manifold of dimension the index. The atlas is on the actual zero set, not on
+an extended fiber-coordinate equation, which can have spurious zeros outside a trivialization.
 
 We choose a bundle trivialization at each zero, compose a source chart with implicit coordinates,
 and restrict the source to the neighbourhood where the implicit-function coordinate map has
 invertible derivative.
 The inverse charts are then smooth throughout their targets. Chart transitions are inverse
 charts followed by ambient source charts and linear projections of coordinate displacement,
-so no global trivialization is needed. Atlas assembly follows `levelSetChartedSpace` and
-`isManifold_levelSet` for ordinary maps. The inclusion into the parameter space is smooth
+so no global trivialization is needed. Atlas assembly follows {name}`TauCeti.levelSetChartedSpace` and
+{name}`TauCeti.isManifold_levelSet` for ordinary maps. The inclusion into the parameter space is smooth
 for this atlas and is an immersion with complement the fiber model.
 
 Smoothness is stated in fiber coordinates and preferred source charts at zeros in the chosen
@@ -36,14 +39,14 @@ differentiability order.
 At order zero, chart continuity suffices. Only the base map needs to be continuous at the zeros;
 no differentiability of that map or smooth bundle structure is needed once these coordinate
 hypotheses are supplied. The source is a manifold modelled on a Banach space without boundary. No
-second-countability hypothesis is imposed: `IsManifold`
+second-countability hypothesis is imposed: {name}`IsManifold`
 asserts smooth compatibility of the atlas, not second countability.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.3, for the regular-zero theorem for Fredholm sections.
-* S. Lang, *Fundamentals of Differential Geometry*, Springer GTM 191, 1999, Chapter II, §2, for
+* S. Lang, _Fundamentals of Differential Geometry_, Springer GTM 191, 1999, Chapter II, §2, for
   submanifolds cut out by maps whose derivatives are surjective with complemented kernels.
 -/
 
@@ -153,10 +156,10 @@ theorem contDiffOn_sectionZeroChartAt_trans (z w : ↥{y | s y = 0}) :
   rfl
 
 include hs in
-/-- The actual zero set of a section whose coordinate derivatives at the zeros are surjective
-with complemented kernels is a smooth manifold modelled on `Y`, with the preferred section-zero
-atlas. For a Fredholm section of constant index `n`, with `Y = Fin n → 𝕜`, it is a manifold of
-dimension the index. -/
+/-- The actual zero set of a section whose coordinate derivatives at the zeros are surjective with
+complemented kernels is a smooth manifold modelled on {lean}`Y`, with the preferred section-zero
+atlas. For a Fredholm section of constant index $`n`, with {forward_lean}`Y = Fin n → 𝕜`, it is a
+manifold of dimension the index. -/
 theorem isManifold_sectionZero :
     letI := sectionZeroChartedSpace hf hsurj hker K hb he
     IsManifold (modelWithCornersSelf 𝕜 Y) m ↥{y | s y = 0} := by
@@ -169,10 +172,10 @@ theorem isManifold_sectionZero :
     Set.inter_univ, Set.preimage_id, Function.comp_id, Function.id_comp] using
     contDiffOn_sectionZeroChartAt_trans hf hsurj hker K hs z w
 
-/-- The differential of the zero-set inclusion at a zero is the inclusion of the kernel
-of its coordinate derivative, read through the identification `K z` of that kernel with `Y`.
-Both tangent spaces use the preferred charts, so the ambient source-chart differential at its
-centre is the identity. -/
+/-- The differential of the zero-set inclusion at a zero is the inclusion of the kernel of its
+coordinate derivative, read through the identification {lean}`K z` of that kernel with {lean}`Y`.
+Both tangent spaces use the preferred charts, so the ambient source-chart differential at its centre
+is the identity. -/
 theorem hasMFDerivAt_coe_sectionZero (z : ↥{y | s y = 0}) :
     letI := sectionZeroChartedSpace hf hsurj hker K hb he
     HasMFDerivAt 𝓘(𝕜, Y) 𝓘(𝕜, X)
@@ -214,7 +217,7 @@ theorem hasMFDerivAt_coe_sectionZero (z : ↥{y | s y = 0}) :
 
 include hs in
 /-- For the preferred section-zero atlas, the inclusion into the Banach source manifold is
-an immersion with complement the fiber model `F`. Only the atlas's coordinate smoothness
+an immersion with complement the fiber model {lean}`F`. Only the atlas's coordinate smoothness
 hypotheses are needed; no smooth bundle structure or differentiability of the base map is
 required. -/
 theorem isImmersionOfComplement_coe_sectionZero :

@@ -13,72 +13,78 @@ import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth invariant fibre metrics by Haar averaging
 
-Let a compact group `G` which is a manifold, for instance a compact Lie group, act on a `C^n` real
-vector bundle `E → B` of finite rank by linear isomorphisms of the fibres covering an action on
-`B` (`TauCeti.LinearBundleAction`), and suppose the action is `C^n`: the map
-`(g, v) ↦ g⁻¹ • v` of `G × E` to `E`, sending a vector `v` over `y` to `(Φ g y)⁻¹ v` over
-`g⁻¹ • y`, is `C^n`. For a nonzero finite measure `μ` on `G`, the average of a `C^n` Riemannian
-metric `h` on `E`,
+Let a compact group $`G` which is a manifold, for instance a compact Lie group, act on a $`C^n` real
+vector bundle $`E \to B` of finite rank by linear isomorphisms of the fibres covering an action on
+$`B` ({name}`TauCeti.LinearBundleAction`), and suppose the action is $`C^n`: the map
+$`(g, v) \mapsto g^{-1} \cdot v` of $`G \times E` to $`E`, sending a vector $`v` over $`y` to
+$`(\Phi g y)^{-1} v` over $`g^{-1} \cdot y`, is $`C^n`. For a nonzero finite measure $`\mu` on $`G`,
+the average of a $`C^n` Riemannian metric $`h` on $`E`,
 
-`h_G y (u, v) = ∫ h (g⁻¹ • y) ((Φ g y)⁻¹ u, (Φ g y)⁻¹ v) dμ(g)`,
+$`h_G(y)(u, v) = \int h(g^{-1} \cdot y)((\Phi(g, y))^{-1} u, (\Phi(g, y))^{-1} v) \, d\mu(g)`,
 
-which is a continuous Riemannian metric (`TauCeti.LinearBundleAction.averageMetric`), is then a
-`C^n` Riemannian metric (`TauCeti.LinearBundleAction.contMDiffAverageMetric`). When `μ` is
-left-invariant, such as a Haar measure, every element of `G` acts isometrically for it
-(`TauCeti.LinearBundleAction.inner_contMDiffAverageMetric_apply_apply`), so over a σ-compact
-Hausdorff base every `C^n` linear action of a compact Lie group on a `C^n` vector bundle preserves
-a `C^n` Riemannian metric
-(`TauCeti.LinearBundleAction.exists_contMDiffRiemannianMetric_inner_apply_apply_eq`).
+which is a continuous Riemannian metric ({name}`TauCeti.LinearBundleAction.averageMetric`), is then
+a $`C^n` Riemannian metric ({forward}`TauCeti.LinearBundleAction.contMDiffAverageMetric`). When
+$`\mu` is left-invariant, such as a Haar measure, every element of $`G` acts isometrically for it
+({forward}`TauCeti.LinearBundleAction.inner_contMDiffAverageMetric_apply_apply`), so over a
+σ-compact Hausdorff base every $`C^n` linear action of a compact Lie group on a $`C^n` vector bundle
+preserves a $`C^n` Riemannian metric
+({forward}`TauCeti.LinearBundleAction.exists_contMDiffRiemannianMetric_inner_apply_apply_eq`).
 
 Invariant smooth fibre metrics are the first choice made before averaging operators over a compact
 group or forming equivariant connections and Laplacians: for such a metric the action is isometric
-on the fibres (`TauCeti.LinearBundleAction.toIsometricBundleAction`), which, together with an
-invariant density on the base, makes the action on `L²` sections unitary.
+on the fibres ({name}`TauCeti.LinearBundleAction.toIsometricBundleAction`), which, together with an
+invariant density on the base, makes the action on $`L^2` sections unitary.
 
 ## The argument
 
-Smoothness is checked in the trivialization `e` of `E` at a point `x₀`. Read in the induced
-trivialization of the bundle of bilinear forms, the averaged metric at `y` near `x₀` is the
-bilinear form `(v, w) ↦ h_G y (e⁻¹ v, e⁻¹ w)` on the model fibre. Since the model fibre is
-finite-dimensional, this family is `C^n` once each of its values on fixed `v`, `w` is
-(`TauCeti.contMDiffAt_clm_apply`). That value is the integral over the compact manifold `G` of
-`h (g⁻¹ • y) ((Φ g y)⁻¹ e⁻¹ v, (Φ g y)⁻¹ e⁻¹ w)`, which is jointly `C^n` in `(y, g)`: the vectors
-`(Φ g y)⁻¹ e⁻¹ v` are the images of the `C^n` local section `y ↦ e⁻¹ v` under the `C^n` action,
-and the metric `h` is a `C^n` section of the bundle of bilinear forms. Differentiation under the
-integral over a compact manifold of parameters (`TauCeti.contMDiffAt_parametric_integral`) then
-gives the claim. This is the argument of `TauCeti.measureAverageRiemannianMetric` for metrics on
-the tangent bundle, with the differentials of the action replaced by the fibre maps `Φ g y`.
+Smoothness is checked in the trivialization $`e` of $`E` at a point $`x_0`. Read in the induced
+trivialization of the bundle of bilinear forms, the averaged metric at $`y` near $`x_0` is the
+bilinear form $`(v, w) \mapsto h_G(y)(e^{-1} v, e^{-1} w)` on the model fibre. Since the model fibre
+is finite-dimensional, this family is $`C^n` once each of its values on fixed $`v`, $`w` is
+({name}`TauCeti.contMDiffAt_clm_apply`). That value is the integral over the compact manifold $`G`
+of $`h (g^{-1} \cdot y) ((\Phi g y)^{-1} e^{-1} v, (\Phi g y)^{-1} e^{-1} w)`, which is jointly
+$`C^n` in $`(y, g)`: the vectors $`(\Phi g y)^{-1} e^{-1} v` are the images of the $`C^n` local
+section $`y \mapsto e^{-1} v` under the $`C^n` action, and the metric $`h` is a $`C^n` section of
+the bundle of bilinear forms. Differentiation under the integral over a compact manifold of
+parameters ({name}`TauCeti.contMDiffAt_parametric_integral`) then gives the claim. This is the
+argument of
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Invariant")}`TauCeti.measureAverageRiemannianMetric`
+for metrics on the tangent bundle, with the differentials of the action replaced by the fibre maps
+$`\Phi g y`.
 
 ## Main definitions
 
-* `TauCeti.LinearBundleAction.contMDiffAverageMetric`: the `μ`-average of a `C^n` Riemannian
-  metric over a `C^n` linear bundle action, as a `C^n` Riemannian metric.
+* {forward}`TauCeti.LinearBundleAction.contMDiffAverageMetric`: the $`\mu`-average of a $`C^n`
+  Riemannian metric over a $`C^n` linear bundle action, as a $`C^n` Riemannian metric.
 
 ## Main results
 
-* `TauCeti.LinearBundleAction.contMDiffAverageMetric_inner_apply`: the averaged metric is the
-  integral of the metrics moved by the group.
-* `TauCeti.LinearBundleAction.inner_contMDiffAverageMetric_apply_apply`: for a left-invariant
-  measure the averaged metric is invariant.
-* `TauCeti.LinearBundleAction.contMDiffAverageMetric_eq_self_iff`: averaging with a left-invariant
-  probability measure fixes exactly the invariant metrics.
-* `TauCeti.LinearBundleAction.exists_contMDiffRiemannianMetric_inner_apply_apply_eq`: a `C^n`
-  linear action of a compact Lie group on a `C^n` vector bundle of finite rank over a σ-compact
-  Hausdorff manifold preserves a `C^n` Riemannian metric.
-* `TauCeti.LinearBundleAction.contMDiffAverageMetric_inner_smul_I`: for an action by
-  complex-linear maps on a complex bundle, averaging keeps invariance under multiplication by `i`,
-  so the action preserves the real part of a `C^n` Hermitian metric
-  (`exists_contMDiffRiemannianMetric_inner_apply_apply_eq_and_inner_smul_I`).
+* {forward}`TauCeti.LinearBundleAction.contMDiffAverageMetric_inner_apply`: the averaged metric is
+  the integral of the metrics moved by the group.
+* {forward}`TauCeti.LinearBundleAction.inner_contMDiffAverageMetric_apply_apply`: for a
+  left-invariant measure the averaged metric is invariant.
+* {forward}`TauCeti.LinearBundleAction.contMDiffAverageMetric_eq_self_iff`: averaging with a
+  left-invariant probability measure fixes exactly the invariant metrics.
+* {forward}`TauCeti.LinearBundleAction.exists_contMDiffRiemannianMetric_inner_apply_apply_eq`: a
+  $`C^n` linear action of a compact Lie group on a $`C^n` vector bundle of finite rank over a
+  σ-compact Hausdorff manifold preserves a $`C^n` Riemannian metric.
+* {forward}`TauCeti.LinearBundleAction.contMDiffAverageMetric_inner_smul_I`: for an action by
+  complex-linear maps on a complex bundle, averaging keeps invariance under multiplication by $`i`,
+  so the action preserves the real part of a $`C^n` Hermitian metric
+  ({forward (full := TauCeti.LinearBundleAction.exists_contMDiffRiemannianMetric_inner_apply_apply_eq_and_inner_smul_I)}`exists_contMDiffRiemannianMetric_inner_apply_apply_eq_and_inner_smul_I`).
 
 ## References
 
-* G. Segal, *Equivariant K-theory*, Publ. Math. IHÉS 34 (1968), §1 (invariant metrics on
-  `G`-vector bundles over compact groups, by averaging).
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Academic Press (1972),
+* G. Segal, _Equivariant K-theory_, Publ. Math. IHÉS 34 (1968), §1 (invariant metrics on
+  $`G`-vector bundles over compact groups, by averaging).
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Academic Press (1972),
   Chapter VI (smooth actions of compact Lie groups and their invariant Riemannian metrics).
 -/
 
@@ -106,8 +112,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 variable [ContMDiffVectorBundle n F E IB]
 
-/-- The vectors `(Φ g y)⁻¹ (e⁻¹ v)` over `g⁻¹ • y`, for the trivialization `e` of `E` at `x₀` and a
-fixed `v` in the model fibre, depend `C^n` on `(y, g)` near `x₀`. -/
+/-- The vectors $`(\Phi g y)^{-1} (e^{-1} v)` over $`g^{-1} \cdot y`, for the trivialization $`e` of
+{lean}`E` at {lean}`x₀` and a fixed {lean}`v` in the model fibre, depend $`C^n` on $`(y, g)` near
+{lean}`x₀`. -/
 private theorem contMDiffAt_symm_symmL
     (hΦ : ContMDiff (IG.prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) n
       fun q : G × TotalSpace F E ↦
@@ -126,8 +133,8 @@ private theorem contMDiffAt_symm_symmL
     simp [e.symmL_apply hy, e.apply_mk_symm hy]
   exact (hΦ _).comp (x₀, g₀) (contMDiffAt_snd.prodMk (hs.comp (x₀, g₀) contMDiffAt_fst))
 
-/-- The metric `h` on two vectors over `y`, moved back by `g`, and read through the trivialization
-`e` of `E` at `x₀`, is `C^n` in `(y, g)` near `x₀`. -/
+/-- The metric {lean}`h` on two vectors over $`y`, moved back by $`g`, and read through the
+trivialization $`e` of {lean}`E` at {lean}`x₀`, is $`C^n` in $`(y, g)` near {lean}`x₀`. -/
 private theorem contMDiffAt_inner_symm_symmL (h : ContMDiffRiemannianMetric IB n F E)
     (hΦ : ContMDiff (IG.prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) n
       fun q : G × TotalSpace F E ↦
@@ -147,7 +154,7 @@ variable [IsManifold IB n B] [IsManifold IG n G] [FiniteDimensional ℝ F] [Comp
   [T2Space G] [MeasurableSpace G] [OpensMeasurableSpace G] (μ : Measure G) [IsFiniteMeasure μ]
   [NeZero μ] (h : ContMDiffRiemannianMetric IB n F E)
 
-/-- The averaged metric is a `C^n` section of the bundle of bilinear forms. -/
+/-- The averaged metric is a $`C^n` section of the bundle of bilinear forms. -/
 private theorem contMDiff_averageMetric
     (hΦ : ContMDiff (IG.prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) n
       fun q : G × TotalSpace F E ↦
@@ -173,14 +180,15 @@ private theorem contMDiff_averageMetric
   exact contMDiffAt_parametric_integral (J := IG)
     fun g₀ ↦ contMDiffAt_inner_symm_symmL Φ h hΦ x₀ g₀ v w
 
-/-- **The Haar average of a `C^n` Riemannian metric.** For a `C^n` linear action `Φ` of a compact
-group `G`, which is a manifold, on a `C^n` vector bundle of finite rank, a nonzero finite measure
-`μ` on `G` and a `C^n` Riemannian metric `h`, the `C^n` Riemannian metric
-`h_G y (u, v) = ∫ h (g⁻¹ • y) ((Φ g y)⁻¹ u, (Φ g y)⁻¹ v) dμ(g)`. It is the continuous metric
-`TauCeti.LinearBundleAction.averageMetric` of `h`
-(`TauCeti.LinearBundleAction.toContinuousRiemannianMetric_contMDiffAverageMetric`). When `μ` is
-left-invariant, the action is isometric for it
-(`TauCeti.LinearBundleAction.inner_contMDiffAverageMetric_apply_apply`). -/
+/-- *The Haar average of a $`C^n` Riemannian metric.* For a $`C^n` linear action {lean}`Φ` of a
+compact group {lean}`G`, which is a manifold, on a $`C^n` vector bundle of finite rank, a nonzero
+finite measure {lean}`μ` on {lean}`G` and a $`C^n` Riemannian metric {lean}`h`, the $`C^n`
+Riemannian metric
+$`h_G(y)(u, v) = \int h(g^{-1} \cdot y)((\Phi(g, y))^{-1} u, (\Phi(g, y))^{-1} v) \, d\mu(g)`. It is
+the continuous metric {name}`TauCeti.LinearBundleAction.averageMetric` of {lean}`h`
+({forward}`TauCeti.LinearBundleAction.toContinuousRiemannianMetric_contMDiffAverageMetric`). When
+{lean}`μ` is left-invariant, the action is isometric for it
+({forward}`TauCeti.LinearBundleAction.inner_contMDiffAverageMetric_apply_apply`). -/
 def contMDiffAverageMetric
     (hΦ : ContMDiff (IG.prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)) n
       fun q : G × TotalSpace F E ↦
@@ -196,32 +204,33 @@ variable (hΦ : ContMDiff (IG.prod (IB.prod 𝓘(ℝ, F))) (IB.prod 𝓘(ℝ, F)
   fun q : G × TotalSpace F E ↦
     TotalSpace.mk' F (q.1⁻¹ • q.2.proj) ((Φ q.1 q.2.proj).symm q.2.snd))
 
-/-- The `C^n` average of a `C^n` metric is, as a continuous metric, the average of `h` as a
-continuous metric. In particular the action is an isometric bundle action on the copy of `E`
-carrying it (`TauCeti.LinearBundleAction.toIsometricBundleAction`). -/
+/-- The $`C^n` average of a $`C^n` metric is, as a continuous metric, the average of {lean}`h` as a
+continuous metric. In particular the action is an isometric bundle action on the copy of {lean}`E`
+carrying it ({name}`TauCeti.LinearBundleAction.toIsometricBundleAction`). -/
 @[simp]
 theorem toContinuousRiemannianMetric_contMDiffAverageMetric :
     (Φ.contMDiffAverageMetric μ h hΦ).toContinuousRiemannianMetric =
       Φ.averageMetric μ h.toContinuousRiemannianMetric :=
   (rfl)
 
-/-- The averaged metric is the integral of the metric `h` on the vectors moved back by the group. -/
+/-- The averaged metric is the integral of the metric {lean}`h` on the vectors moved back by the
+group. -/
 theorem contMDiffAverageMetric_inner_apply (y : B) (u v : E y) :
     (Φ.contMDiffAverageMetric μ h hΦ).inner y u v =
       ∫ g, h.inner (g⁻¹ • y) ((Φ g y).symm u) ((Φ g y).symm v) ∂μ :=
   averageMetric_inner_apply Φ μ h.toContinuousRiemannianMetric y u v
 
-/-- **The averaged metric is invariant.** For a left-invariant measure `μ`, every element `k` of
-the group acts isometrically for the averaged metric. -/
+/-- *The averaged metric is invariant.* For a left-invariant measure {lean}`μ`, every element
+{lean}`k` of the group acts isometrically for the averaged metric. -/
 theorem inner_contMDiffAverageMetric_apply_apply [MeasurableMul G] [μ.IsMulLeftInvariant] (k : G)
     (y : B) (u v : E (k⁻¹ • y)) :
     (Φ.contMDiffAverageMetric μ h hΦ).inner y (Φ k y u) (Φ k y v) =
       (Φ.contMDiffAverageMetric μ h hΦ).inner (k⁻¹ • y) u v :=
   inner_averageMetric_apply_apply Φ μ h.toContinuousRiemannianMetric k y u v
 
-/-- **Averaging fixes exactly the invariant metrics.** For a left-invariant probability measure `μ`,
-such as the normalised Haar measure, averaging gives back `h` if and only if the action is
-isometric for `h`. -/
+/-- *Averaging fixes exactly the invariant metrics.* For a left-invariant probability measure
+{lean}`μ`, such as the normalised Haar measure, averaging gives back {lean}`h` if and only if the
+action is isometric for {lean}`h`. -/
 theorem contMDiffAverageMetric_eq_self_iff [IsProbabilityMeasure μ] [MeasurableMul G]
     [μ.IsMulLeftInvariant] :
     Φ.contMDiffAverageMetric μ h hΦ = h ↔
@@ -233,10 +242,10 @@ theorem contMDiffAverageMetric_eq_self_iff [IsProbabilityMeasure μ] [Measurable
 
 omit [IsManifold IB n B] [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hΦ in
-/-- **Smooth invariant metrics exist.** A `C^n` linear action of a compact group which is a
-manifold, such as a compact Lie group, on a `C^n` real vector bundle of finite rank over a
-σ-compact Hausdorff manifold modelled on a finite-dimensional space preserves some `C^n` Riemannian
-metric: the Haar average of any `C^n` Riemannian metric. -/
+/-- *Smooth invariant metrics exist.* A $`C^n` linear action of a compact group which is a
+manifold, such as a compact Lie group, on a $`C^n` real vector bundle of finite rank over a
+σ-compact Hausdorff manifold modelled on a finite-dimensional space preserves some $`C^n` Riemannian
+metric: the Haar average of any $`C^n` Riemannian metric. -/
 theorem exists_contMDiffRiemannianMetric_inner_apply_apply_eq [IsTopologicalGroup G]
     [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B] [IsManifold IB ∞ B] :
     ∃ h : ContMDiffRiemannianMetric IB n F E, ∀ (k : G) (y : B) (u v : E (k⁻¹ • y)),
@@ -251,16 +260,16 @@ section Hermitian
 
 /-! ### Hermitian metrics
 
-On a complex vector bundle, a real metric invariant under multiplication by `i` is the real part
-of a Hermitian metric (`Bundle.ContMDiffRiemannianMetric.complexInnerProductSpace`). Averaging over
-an action by complex-linear maps keeps this invariance, so such an action preserves a `C^n`
+On a complex vector bundle, a real metric invariant under multiplication by $`i` is the real part of
+a Hermitian metric ({name}`Bundle.ContMDiffRiemannianMetric.complexInnerProductSpace`). Averaging
+over an action by complex-linear maps keeps this invariance, so such an action preserves a $`C^n`
 Hermitian metric. -/
 
 variable [∀ x, Module ℂ (E x)]
 
-/-- **Averaging over complex-linear actions keeps `i`-invariance.** If the fibre maps of the action
-commute with multiplication by `i` and `h` is invariant under multiplication by `i`, so is the
-averaged metric. -/
+/-- *Averaging over complex-linear actions keeps $`i`-invariance.* If the fibre maps of the action
+commute with multiplication by $`i` and {lean}`h` is invariant under multiplication by $`i`, so is
+the averaged metric. -/
 theorem contMDiffAverageMetric_inner_smul_I
     (hI : ∀ (k : G) (y : B) (u : E (k⁻¹ • y)), Φ k y (Complex.I • u) = Complex.I • Φ k y u)
     (hh : ∀ (y : B) (u v : E y), h.inner y (Complex.I • u) (Complex.I • v) = h.inner y u v)
@@ -271,10 +280,10 @@ theorem contMDiffAverageMetric_inner_smul_I
 
 omit [IsManifold IB n B] [FiniteDimensional ℝ F] [MeasurableSpace G] [OpensMeasurableSpace G] in
 include hΦ in
-/-- **Smooth invariant Hermitian metrics exist.** A `C^n` action of a compact group which is a
-manifold, such as a compact Lie group, by complex-linear maps on a `C^n` complex vector bundle of
+/-- *Smooth invariant Hermitian metrics exist.* A $`C^n` action of a compact group which is a
+manifold, such as a compact Lie group, by complex-linear maps on a $`C^n` complex vector bundle of
 finite rank over a σ-compact Hausdorff manifold modelled on a finite-dimensional space preserves
-some `C^n` real metric invariant under multiplication by `i`, that is, the real part of a `C^n`
+some $`C^n` real metric invariant under multiplication by $`i`, that is, the real part of a $`C^n`
 Hermitian metric. -/
 theorem exists_contMDiffRiemannianMetric_inner_apply_apply_eq_and_inner_smul_I
     [IsTopologicalGroup G] [NormedSpace ℂ F] [IsScalarTower ℝ ℂ F] [FiniteDimensional ℂ F]

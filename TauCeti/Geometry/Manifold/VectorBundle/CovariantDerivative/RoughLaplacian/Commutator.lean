@@ -8,50 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ThirdCovariantDerivative
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator of the rough Laplacian with the covariant derivative
 
-Let `∇` be a smooth connection on a vector bundle `V` over a Riemannian manifold `M`, and `∇ᵀ` a
-smooth torsion-free metric connection on the tangent bundle, such as the Levi-Civita connection.
-The covariant derivative `∇σ` of a smooth section `σ` of `V` is a section of `Hom(TM, V)`, which
-carries the connection induced by `∇ᵀ` and `∇`, and so has its own rough Laplacian `∇*∇(∇σ)`. This
-file computes its difference with the covariant derivative of the rough Laplacian of `σ`: for every
-orthonormal basis `eᵢ` of the tangent space at `x` and every tangent vector `v`,
+Let $`\nabla` be a smooth connection on a vector bundle $`V` over a Riemannian manifold $`M`, and
+$`\nabla^T` a smooth torsion-free metric connection on the tangent bundle, such as the Levi-Civita
+connection. The covariant derivative $`\nabla\sigma` of a smooth section $`\sigma` of $`V` is a
+section of $`\operatorname{Hom}(TM, V)`, which carries the connection induced by $`\nabla^T` and
+$`\nabla`, and so has its own rough Laplacian $`\nabla\cdot\nabla(\nabla\sigma)`. This file computes
+its difference with the covariant derivative of the rough Laplacian of $`\sigma`: for every
+orthonormal basis $`e_i` of the tangent space at $`x` and every tangent vector $`v`,
 
-`∇*∇(∇σ)(v) - ∇_v(∇*∇σ) = ∑ᵢ (2 R(v, eᵢ) ∇_{eᵢ}σ + (∇_{eᵢ}R)(v, eᵢ) σ - ∇_{Rᵀ(v, eᵢ) eᵢ} σ)`
+$`\nabla^*\nabla(\nabla\sigma)(v) - \nabla_v(\nabla^*\nabla\sigma) = \sum_i \left(2 R(v, e_i) \nabla_{e_i}\sigma + (\nabla_{e_i}R)(v, e_i) \sigma - \nabla_{R^T(v, e_i) e_i} \sigma\right)`
 
-(`roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian`), where `R` is
-the curvature of `∇`, `∇R` its covariant derivative (`CovariantDerivative.derivCurvatureTensor`),
-and `Rᵀ` the curvature of `∇ᵀ`. For the Levi-Civita connection, `∑ᵢ Rᵀ(v, eᵢ) eᵢ` is the vector
-metric-dual to the Ricci curvature `Ric(v, ·)`. On the trivial line bundle, where
-`R = 0`, this is the identity `∇*∇ df = d(∇*∇ f) - Ric(df)` behind the Bochner formula for
-functions (`TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient`).
+({forward (full := CovariantDerivative.roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian)}`roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian`),
+where $`R` is the curvature of $`\nabla`, $`\nabla R` its covariant derivative
+({name}`CovariantDerivative.derivCurvatureTensor`), and $`R^T` the curvature of $`\nabla^T`. For the
+Levi-Civita connection, $`\sum_i R^T(v, e_i) e_i` is the vector metric-dual to the Ricci curvature
+$`\operatorname{Ric}(v, \cdot)`. On the trivial line bundle, where $`R = 0`, this is the identity
+$`\nabla^*\nabla\, df = d(\nabla^*\nabla f) - \operatorname{Ric}(df)` behind the Bochner formula for
+functions
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Bochner.Basic")}`TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient`).
 
-This is the rule for differentiating an equation of Laplace type once. If `σ` solves
-`∇*∇σ = Φ(σ)`, then `∇σ` solves `∇*∇(∇σ) = ∇Φ(σ) + (curvature terms)`, whose curvature terms are of
-order zero in `∇σ` and `σ`. Pairing with `∇σ` gives differential inequalities for `|∇σ|²`, the
-input of maximum-principle bounds on the gradient such as Taubes's gradient bound for
-large-parameter Seiberg–Witten solutions (`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`).
+This is the rule for differentiating an equation of Laplace type once. If $`\sigma` solves
+$`\nabla\cdot\nabla\sigma = \Phi(\sigma)`, then $`\nabla\sigma` solves
+$`\nabla^*\nabla(\nabla\sigma) = \nabla\Phi(\sigma) + (\text{curvature terms})`, whose curvature
+terms are of order zero in $`\nabla\sigma` and $`\sigma`. Pairing with $`\nabla\sigma` gives
+differential inequalities for $`|\nabla\sigma|^2`, the input of maximum-principle bounds on the
+gradient such as Taubes's gradient bound for large-parameter Seiberg–Witten solutions
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.GradientBound")}`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`).
 
 Both sides are computed through the third covariant derivative
-`∇³σ(u, w, z) = (∇_u ∇²σ)(w, z)`, the covariant derivative of the section `∇²σ` of
-`Hom(TM, Hom(TM, V))`:
+$`\nabla^3\sigma(u, w, z) = (\nabla_u \nabla^2\sigma)(w, z)`, the covariant derivative of the
+section $`\nabla^2\sigma` of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`:
 
-* `∇*∇(∇σ)(v) = -∑ᵢ ∇³σ(eᵢ, eᵢ, v)`, since the second covariant derivative of `∇σ` is `∇³σ`
-  (`CovariantDerivative.secondCovariantDerivative_covariantDerivative`,
-  `CovariantDerivative.roughLaplacian_covariantDerivative_apply_eq_sum`);
-* `∇_v(∇*∇σ) = -∑ᵢ ∇³σ(v, eᵢ, eᵢ)`, since a metric connection commutes with the metric trace
-  (`CovariantDerivative.covariantDerivative_roughLaplacian_eq_sum`, an instance of
-  `CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`);
-* the Ricci identities for `∇³σ` swap its first two and its last two slots
-  (`Curvature/ThirdCovariantDerivative.lean`).
+* $`\nabla^*\nabla(\nabla\sigma)(v) = -\sum_i \nabla^3\sigma(e_i, e_i, v)`, since the second
+  covariant derivative of $`\nabla\sigma` is $`\nabla^3\sigma`
+  ({name}`CovariantDerivative.secondCovariantDerivative_covariantDerivative`,
+  {forward}`CovariantDerivative.roughLaplacian_covariantDerivative_apply_eq_sum`);
+* $`\nabla_v(\nabla^*\nabla\sigma) = -\sum_i \nabla^3\sigma(v, e_i, e_i)`, since a metric connection
+  commutes with the metric trace
+  ({forward}`CovariantDerivative.covariantDerivative_roughLaplacian_eq_sum`, an instance of
+  {name}`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`);
+* the Ricci identities for $`\nabla^3\sigma` swap its first two and its last two slots
+  ({module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ThirdCovariantDerivative`).
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
   technique and the commutation of covariant derivatives).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 7 (the Ricci identities).
 -/
 
@@ -84,8 +94,10 @@ section Trace
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- **The rough Laplacian of `∇σ`.** For every orthonormal basis `eᵢ` of the tangent space at `x`,
-the rough Laplacian of the section `∇σ` of `Hom(TM, V)` is `∇*∇(∇σ)(v) = -∑ᵢ ∇³σ(eᵢ, eᵢ, v)`. -/
+/-- *The rough Laplacian of $`\nabla\sigma`.* For every orthonormal basis $`e_i` of the tangent
+space at {lean}`x`, the rough Laplacian of the section $`\nabla\sigma` of
+$`\operatorname{Hom}(TM, V)` is
+$`\nabla^*\nabla(\nabla\sigma)(v) = -\sum_i \nabla^3\sigma(e_i, e_i, v)`. -/
 theorem roughLaplacian_covariantDerivative_apply_eq_sum (hσ : CMDiff ∞ (T% σ)) (x : M)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x))
     (v : TangentSpace I x) :
@@ -96,9 +108,10 @@ theorem roughLaplacian_covariantDerivative_apply_eq_sum (hσ : CMDiff ∞ (T% σ
     neg_apply, sum_apply]
 
 omit [ContMDiffVectorBundle ∞ F V I] [ContMDiffCovariantDerivative covT ∞] in
-/-- **The rough Laplacian in a chart frame.** On the chart domain at `α`, the rough Laplacian is
-`∇*∇σ = -∑ᵢ ∇²σ(Fᵢ, Dᵢ)`, where `Fᵢ` is the chart-local frame and `Dᵢ` its metric-dual frame.
-Unlike a pointwise choice of orthonormal basis, these frames depend smoothly on the point. -/
+/-- *The rough Laplacian in a chart frame.* On the chart domain at {lean}`α`, the rough Laplacian is
+$`\nabla^*\nabla\sigma = -\sum_i \nabla^2\sigma(F_i, D_i)`, where $`F_i` is the chart-local frame
+and $`D_i` its metric-dual frame. Unlike a pointwise choice of orthonormal basis, these frames
+depend smoothly on the point. -/
 theorem roughLaplacian_eq_neg_sum_chartDualFrame (α : M) {y : M}
     (hy : y ∈ (chartAt H α).source) :
     cov.roughLaplacian covT σ y = -∑ i, cov.secondCovariantDerivative covT σ y
@@ -107,9 +120,10 @@ theorem roughLaplacian_eq_neg_sum_chartDualFrame (α : M) {y : M}
 
 variable [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The covariant derivative of the rough Laplacian.** For a metric connection `∇ᵀ` and every
-orthonormal basis `eᵢ` of the tangent space at `x`, `∇_v(∇*∇σ) = -∑ᵢ ∇³σ(v, eᵢ, eᵢ)`: covariant
-differentiation commutes with the metric trace that defines `∇*∇`. -/
+/-- *The covariant derivative of the rough Laplacian.* For a metric connection $`\nabla^T` and every
+orthonormal basis $`e_i` of the tangent space at {lean}`x`,
+$`\nabla_v(\nabla^*\nabla\sigma) = -\sum_i \nabla^3\sigma(v, e_i, e_i)`: covariant differentiation
+commutes with the metric trace that defines $`\nabla^*\nabla`. -/
 theorem covariantDerivative_roughLaplacian_eq_sum
     (hcov : IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) covT)
     (hσ : CMDiff ∞ (T% σ)) (x : M) {ι : Type*} [Fintype ι]
@@ -132,15 +146,16 @@ theorem covariantDerivative_roughLaplacian_eq_sum
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The commutator of the rough Laplacian with the covariant derivative.** Let `∇ᵀ` be a
+/-- *The commutator of the rough Laplacian with the covariant derivative.* Let $`\nabla^T` be a
 torsion-free metric connection on the tangent bundle, such as the Levi-Civita connection, and let
-`σ` be a smooth section of `V`. For every orthonormal basis `eᵢ` of the tangent space at `x` and
-every tangent vector `v`,
+{lean}`σ` be a smooth section of {lean}`V`. For every orthonormal basis $`e_i` of the tangent space
+at {lean}`x` and every tangent vector {lean}`v`,
 
-`∇*∇(∇σ)(v) - ∇_v(∇*∇σ) = ∑ᵢ (2 R(v, eᵢ) ∇_{eᵢ}σ + (∇_{eᵢ}R)(v, eᵢ) σ - ∇_{Rᵀ(v, eᵢ) eᵢ} σ)`,
+$`\nabla^*\nabla(\nabla\sigma)(v) - \nabla_v(\nabla^*\nabla\sigma) = \sum_i \left(2 R(v, e_i) \nabla_{e_i}\sigma + (\nabla_{e_i}R)(v, e_i) \sigma - \nabla_{R^T(v, e_i) e_i} \sigma\right)`,
 
-where `∇*∇(∇σ)` is the rough Laplacian of the section `∇σ` of `Hom(TM, V)`, `R` is the curvature
-of `∇`, `∇R` its covariant derivative and `Rᵀ` the curvature of `∇ᵀ`. -/
+where $`\nabla\cdot\nabla(\nabla\sigma)` is the rough Laplacian of the section $`\nabla\sigma` of
+$`\operatorname{Hom}(TM, V)`, $`R` is the curvature of $`\nabla`, $`\nabla R` its covariant
+derivative and $`R^T` the curvature of $`\nabla^T`. -/
 theorem roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian
     (ht : covT.IsTorsionFree)
     (hcov : IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) covT)

@@ -15,6 +15,8 @@ import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Smooth extraction of metric-preserving coordinate transitions
 
@@ -25,7 +27,7 @@ identity in the limit.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 5.6 and 5.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 5.6 and 5.11.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

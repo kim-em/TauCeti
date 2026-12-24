@@ -9,49 +9,57 @@ public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.ExternalTensor
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of external tensor products of bundle-valued distribution densities
 
-Let `f : M → X` and `g : N → Y` be smooth maps and `V → X`, `W → Y` finite-rank smooth vector
-bundles. A functional `S` on the tests of the pullback `f*V` over `M` and a functional `T` on the
-tests of `g*W` over `N` have an external tensor product `S ⊠ T`, a functional on the tests of
-`f*V ⊠ g*W` over `M × N` (`TauCeti.BundleTest.externalTensorProduct`). When `V = B*` and `W = C*`
-are dual bundles, `S` and `T` are distribution densities with values in `f*B` and `g*C`, and
-`S ⊠ T` is the distribution density with values in `f*B ⊠ g*C = (f × g)*(B ⊠ C)`.
+Let $`f : M \to X` and $`g : N \to Y` be smooth maps and $`V \to X`, $`W \to Y` finite-rank smooth
+vector bundles. A functional $`S` on the tests of the pullback $`f\cdot V` over $`M` and a
+functional $`T` on the tests of $`g\cdot W` over $`N` have an external tensor product
+$`S \boxtimes T`, a functional on the tests of $`f\cdot V \boxtimes g\cdot W` over $`M \times N`
+({name}`TauCeti.BundleTest.externalTensorProduct`). When $`V = B^*` and $`W = C^*` are dual bundles,
+$`S` and $`T` are distribution densities with values in $`f\cdot B` and $`g\cdot C`, and
+$`S \boxtimes T` is the distribution density with values in
+$`f\cdot B \boxtimes g\cdot C = (f \times g)\cdot(B \boxtimes C)`.
 
-The bundle `f*V ⊠ g*W` is the pullback of `V ⊠ W` along `f × g`: both have the fibre
-`V (f x) ⊗ W (g y)` over `(x, y)`, and the identity of these fibres is smooth
-(`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`). So a test `s` of `V ⊠ W` over
-`X × Y`, cut off by a smooth compactly supported function `χ` on `M × N`, pulls back to the test
-`(x, y) ↦ χ (x, y) • s (f x, g y)` of `f*V ⊠ g*W`
-(`TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`). These cutoff pullbacks form a family
-of cutoff pullbacks along `f × g`
-(`TauCeti.BundleTest.Pullback.isCutoffPullback_cutoffCompExternalTensorCLM`), through which a
-functional on the tests of `f*V ⊠ g*W` whose support `f × g` is proper on has a pushforward along
-`f × g`, a functional on the tests of `V ⊠ W`.
+The bundle $`f\cdot V \boxtimes g\cdot W` is the pullback of $`V \boxtimes W` along $`f \times g`:
+both have the fibre $`V(f(x)) \otimes W(g(y))` over $`(x, y)`, and the identity of these fibres is
+smooth ({name}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`). So a test $`s` of
+$`V \boxtimes W` over $`X \times Y`, cut off by a smooth compactly supported function $`\chi` on
+$`M \times N`, pulls back to the test $`(x, y) \mapsto \chi(x, y) \cdot s(f(x), g(y))` of
+$`f\cdot V \boxtimes g\cdot W` ({forward}`TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`).
+These cutoff pullbacks form a family of cutoff pullbacks along $`f \times g`
+({forward}`TauCeti.BundleTest.Pullback.isCutoffPullback_cutoffCompExternalTensorCLM`), through which
+a functional on the tests of $`f\cdot V \boxtimes g\cdot W` whose support $`f \times g` is proper on
+has a pushforward along $`f \times g`, a functional on the tests of $`V \boxtimes W`.
 
-**Pushforward commutes with the external tensor product.** If `f` is proper on the support of `S`
-and `g` on that of `T`, then `f × g` is proper on the support of `S ⊠ T`
-(`TauCeti.BundleTest.IsProperOnSupport.externalTensorProduct`) and
+*Pushforward commutes with the external tensor product.* If $`f` is proper on the support of $`S`
+and $`g` on that of $`T`, then $`f \times g` is proper on the support of $`S \boxtimes T`
+({forward}`TauCeti.BundleTest.IsProperOnSupport.externalTensorProduct`) and
 
-`(f × g)_* (S ⊠ T) = f_* S ⊠ g_* T`
+$`(f \times g)_* (S \boxtimes T) = f_* S \boxtimes g_* T`
 
-(`TauCeti.BundleTest.Pullback.pushforward_externalTensorProduct`). This is the bundle-valued form
-of `TauCeti.BundleTest.pushforward_tensorProduct`, whose tests are scalar.
+({forward}`TauCeti.BundleTest.Pullback.pushforward_externalTensorProduct`). This is the
+bundle-valued form of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.TensorProduct")}`TauCeti.BundleTest.pushforward_tensorProduct`,
+whose tests are scalar.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`: the cutoff pullback
-  `s ↦ χ (f × g)^*s` from the tests of `V ⊠ W` to those of `f*V ⊠ g*W`.
-* `TauCeti.BundleTest.Pullback.isCutoffPullback_cutoffCompExternalTensorCLM`: these form a family
-  of cutoff pullbacks along `f × g`.
-* `TauCeti.BundleTest.Pullback.pushforward_externalTensorProduct`:
-  `(f × g)_* (S ⊠ T) = f_* S ⊠ g_* T`.
+* {forward}`TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`: the cutoff pullback
+  $`s \mapsto \chi\, (f \times g)^* s` from the tests of $`V \boxtimes W` to those of
+  $`f\cdot V \boxtimes g\cdot W`.
+* {forward}`TauCeti.BundleTest.Pullback.isCutoffPullback_cutoffCompExternalTensorCLM`: these form a
+  family of cutoff pullbacks along $`f \times g`.
+* {forward}`TauCeti.BundleTest.Pullback.pushforward_externalTensorProduct`:
+  $`(f \times g)_* (S \boxtimes T) = f_* S \boxtimes g_* T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.1 (tensor products of distributions), §6.3 (distributions and densities on
   manifolds, with values in vector bundles) and §8.2 (pushforward).
 * C. Brouder, N. V. Dang and F. Hélein, *Continuity of the fundamental operations on
@@ -88,18 +96,20 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace (TotalSpace F' W)] [FiberBundle F' W] [VectorBundle ℝ F' W]
   [ContMDiffVectorBundle ∞ F' W IY]
 
-/-! ### Pulling tests of `V ⊠ W` back along `f × g` -/
+/-! ### Pulling tests of $`V \boxtimes W` back along $`f \times g` -/
 
 section CutoffComp
 
-/-- The product map `(x, y) ↦ (f x, g y)`. This is `ContMDiffMap.prodMap f g`, restated so that its
-values are `(f x, g y)` by definition here (the body of `ContMDiffMap.prodMap` is not exposed): the
-fibres of the pullback of `V ⊠ W` along it are then those of `f*V ⊠ g*W`, `V (f x) ⊗ W (g y)`. -/
+/-- The product map $`(x, y) \mapsto (f x, g y)`. This is {lean}`ContMDiffMap.prodMap f g`, restated
+so that its values are $`(f(x), g(y))` by definition here (the body of {name}`ContMDiffMap.prodMap`
+is not exposed): the fibres of the pullback of $`V \boxtimes W` along it are then those of
+$`f\cdot V \boxtimes g\cdot W`, $`V(f(x)) \otimes W(g(y))`. -/
 private def prodMapAux (f : C^∞⟮I, M; IX, X⟯) (g : C^∞⟮J, N; IY, Y⟯) :
     C^∞⟮I.prod J, M × N; IX.prod IY, X × Y⟯ :=
   ⟨Prod.map f g, f.contMDiff.prodMap g.contMDiff⟩
 
-/-- The test `(x, y) ↦ χ (x, y) • s (f x, g y)` of `f*V ⊠ g*W`, for a test `s` of `V ⊠ W`. -/
+/-- The test $`(x, y) \mapsto \chi(x, y) \cdot s(f(x), g(y))` of $`f\cdot V \boxtimes g\cdot W`, for
+a test {lean}`s` of $`V \boxtimes W`. -/
 private def cutoffCompExternalTensorFun (χ : C^∞⟮I.prod J, M × N; ℝ⟯) (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, M; IX, X⟯) (g : C^∞⟮J, N; IY, Y⟯)
     (s : BundleTest (IX.prod IY) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W)) :
@@ -130,7 +140,7 @@ private theorem cutoffCompExternalTensorFun_apply (χ : C^∞⟮I.prod J, M × N
   erw [ContMDiffSection.map_apply, ContMDiffSection.pullback_apply]
   rfl
 
-/-- The linear map underlying `TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`. -/
+/-- The linear map underlying {forward}`TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`. -/
 private def cutoffCompExternalTensorLinearMap (χ : C^∞⟮I.prod J, M × N; ℝ⟯)
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, M; IX, X⟯) (g : C^∞⟮J, N; IY, Y⟯) :
     BundleTest (IX.prod IY) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →ₗ[ℝ]
@@ -148,12 +158,15 @@ private def cutoffCompExternalTensorLinearMap (χ : C^∞⟮I.prod J, M × N; �
     -- fibres are the same module by definition.
     rfl
 
-/-- The **pullback of tests of `V ⊠ W` along `f × g`, cut off by `χ`**: a test `s` of `V ⊠ W`
-over `X × Y` is sent to the test `(x, y) ↦ χ (x, y) • s (f x, g y)` of `f*V ⊠ g*W` over `M × N`,
-for a smooth compactly supported function `χ` on `M × N`. It is a continuous linear map for the
-test topologies. These maps form a family of cutoff pullbacks along `f × g`
-(`TauCeti.BundleTest.Pullback.isCutoffPullback_cutoffCompExternalTensorCLM`), through which
-functionals on the tests of `f*V ⊠ g*W` are pushed forward along `f × g`. -/
+/-- The *pullback of tests of $`V \boxtimes W` along $`f \times g`, cut off by {lean}`χ`*: a test
+$`s` of $`V \boxtimes W` over $`X \times Y` is sent to the test
+$`(x, y) \mapsto \chi(x, y) \cdot s(f(x), g(y))` of $`f\cdot V \boxtimes g\cdot W` over
+$`M \times N`, for a smooth compactly supported function {lean}`χ` on $`M \times N`. It is a
+continuous linear map for the test topologies. These maps form a family of cutoff pullbacks along
+$`f \times g` ({forward}`TauCeti.BundleTest.Pullback.isCutoffPullback_cutoffCompExternalTensorCLM`),
+through which functionals on the tests of $`f\cdot V \boxtimes g\cdot W` are pushed forward along
+$`f \times g`.
+-/
 def cutoffCompExternalTensorCLM (χ : C^∞⟮I.prod J, M × N; ℝ⟯) (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, M; IX, X⟯) (g : C^∞⟮J, N; IY, Y⟯) :
     BundleTest (IX.prod IY) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L[ℝ]
@@ -182,7 +195,8 @@ def cutoffCompExternalTensorCLM (χ : C^∞⟮I.prod J, M × N; ℝ⟯) (hχ : H
 -- Not `@[simp]`, like `TauCeti.BundleTest.Pullback.cutoffCompCLM_apply`: the pullback bundles
 -- `ofClass f *ᵖ V` and `ofClass g *ᵖ W` in the type of the left-hand side are rewritten by
 -- `ContinuousMap.coe_ofClass`.
-/-- The cutoff pullback of a test `s` of `V ⊠ W` is `(x, y) ↦ χ (x, y) • s (f x, g y)`. -/
+/-- The cutoff pullback of a test {lean}`s` of $`V \boxtimes W` is
+$`(x, y) \mapsto \chi(x, y) \cdot s(f(x), g(y))`. -/
 theorem cutoffCompExternalTensorCLM_apply (χ : C^∞⟮I.prod J, M × N; ℝ⟯)
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, M; IX, X⟯) (g : C^∞⟮J, N; IY, Y⟯)
     (s : BundleTest (IX.prod IY) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W)) (q : M × N) :
@@ -192,9 +206,9 @@ theorem cutoffCompExternalTensorCLM_apply (χ : C^∞⟮I.prod J, M × N; ℝ⟯
   cutoffCompExternalTensorFun_apply χ hχ f g s q
 
 variable (f : C^∞⟮I, M; IX, X⟯) (g : C^∞⟮J, N; IY, Y⟯) in
-/-- The cutoff pullbacks `s ↦ χ (f × g)^*s` from the tests of `V ⊠ W` to those of `f*V ⊠ g*W` form
-a family of cutoff pullbacks along `f × g`, so the generic pushforward theory of
-`TauCeti.BundleTest.IsCutoffPullback` applies to them. -/
+/-- The cutoff pullbacks $`s \mapsto \chi\, (f \times g)^* s` from the tests of $`V \boxtimes W` to
+those of $`f\cdot V \boxtimes g\cdot W` form a family of cutoff pullbacks along $`f \times g`, so
+the generic pushforward theory of {name}`TauCeti.BundleTest.IsCutoffPullback` applies to them. -/
 theorem isCutoffPullback_cutoffCompExternalTensorCLM :
     IsCutoffPullback (f.prodMap g) fun χ hχ ↦
       cutoffCompExternalTensorCLM (V := V) (W := W) (F := F) (F' := F') χ hχ f g where
@@ -236,9 +250,9 @@ variable {V₀ : M → Type*} [∀ x, AddCommGroup (V₀ x)] [∀ x, Module ℝ 
   {S : BundleTest I F V₀ →L_c[ℝ] A} {T : BundleTest J F' W₀ →L_c[ℝ] A}
 
 omit [FiniteDimensional ℝ EX] [IsManifold IX ∞ X] [FiniteDimensional ℝ EY] [IsManifold IY ∞ Y] in
-/-- If `f` is proper on the support of `S` and `g` on that of `T`, then `f × g` is proper on the
-support of `S ⊠ T`. Here `S` and `T` are functionals on the tests of any bundles `V₀` over `M` and
-`W₀` over `N`. -/
+/-- If {lean}`f` is proper on the support of {lean}`S` and {lean}`g` on that of {lean}`T`, then
+$`f \times g` is proper on the support of $`S \boxtimes T`. Here {lean}`S` and {lean}`T` are
+functionals on the tests of any bundles {lean}`V₀` over {lean}`M` and {lean}`W₀` over {lean}`N`. -/
 theorem _root_.TauCeti.BundleTest.IsProperOnSupport.externalTensorProduct
     (hS : IsProperOnSupport ⇑S f) (hT : IsProperOnSupport ⇑T g) :
     IsProperOnSupport ⇑(BundleTest.externalTensorProduct S T) (f.prodMap g) := by
@@ -254,10 +268,12 @@ variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   {S : BundleTest I F (ContinuousMap.ofClass f *ᵖ V) →L_c[ℝ] A}
   {T : BundleTest J F' (ContinuousMap.ofClass g *ᵖ W) →L_c[ℝ] A}
 
-/-- **Pushforward commutes with the external tensor product.** If `f` is proper on the support of
-`S` and `g` on that of `T`, then `(f × g)_* (S ⊠ T) = f_* S ⊠ g_* T`. Here `S ⊠ T` is a functional
-on the tests of `f*V ⊠ g*W`, the pullback of `V ⊠ W` along `f × g`, and it is pushed forward along
-`f × g` through the cutoff pullbacks `TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`. -/
+/-- *Pushforward commutes with the external tensor product.* If {lean}`f` is proper on the support
+of {lean}`S` and {lean}`g` on that of {lean}`T`, then
+$`(f \times g)_* (S \boxtimes T) = f_* S \boxtimes g_* T`. Here $`S \boxtimes T` is a functional on
+the tests of $`f\cdot V \boxtimes g\cdot W`, the pullback of $`V \boxtimes W` along $`f \times g`,
+and it is pushed forward along $`f \times g` through the cutoff pullbacks
+{name}`TauCeti.BundleTest.Pullback.cutoffCompExternalTensorCLM`. -/
 theorem pushforward_externalTensorProduct (hS : IsProperOnSupport ⇑S f)
     (hT : IsProperOnSupport ⇑T g) :
     (isCutoffPullback_cutoffCompExternalTensorCLM f g).pushforward

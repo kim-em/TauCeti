@@ -10,17 +10,20 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Restriction
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signature
 public import TauCeti.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions and inextendibility of nondegenerate metrics
 
-Let `g` be a symmetric nondegenerate metric of class `C^k`, of any signature, on a manifold `M`.
-An *extension of class `C^l`* of `(M, g)` is a smooth embedding `ι : M → M'` into a manifold with
-the same model, carrying a nondegenerate metric `g'` of class `C^l` with `ι^* g' = g`, such that
-`ι` is not surjective. The pair `(M, g)` is `C^l`-*inextendible* if it has no extension of class
-`C^l` into a connected Hausdorff manifold in the universe of `M`. Inextendibility results such as
-the `C^0`-inextendibility of the Schwarzschild spacetime are stated in these terms, and the
-regularity `l` of the extended metric is part of the statement.
+Let $`g` be a symmetric nondegenerate metric of class $`C^k`, of any signature, on a manifold $`M`.
+An _extension of class $`C^l`_ of $`(M, g)` is a smooth embedding $`\iota : M \to M'` into a
+manifold with the same model, carrying a nondegenerate metric $`g'` of class $`C^l` with
+$`\iota^* g' = g`, such that $`\iota` is not surjective. The pair $`(M, g)` is $`C^l`-_inextendible_
+if it has no extension of class $`C^l` into a connected Hausdorff manifold in the universe of $`M`.
+Inextendibility results such as the $`C^0`-inextendibility of the Schwarzschild spacetime are stated
+in these terms, and the regularity $`l` of the extended metric is part of the statement.
 
 On a finite-dimensional model, an extension preserves the signature, and the connectedness of
 the target forces the same signature everywhere on it; an extension of a manifold without
@@ -29,48 +32,59 @@ manifold, with the restricted metric, extends to the whole manifold, and extensi
 without boundary on a finite-dimensional model compose with isometric smooth embeddings. An
 extension whose target is cut down to an open subset containing its image, but not contained in
 it, is again an extension. Since a higher regularity of the extended metric is a stronger
-requirement on the extension, `C^l`-inextendibility implies `C^{l'}`-inextendibility for
-`l ≤ l'`.
+requirement on the extension, $`C^l`-inextendibility implies $`C^{l'}`-inextendibility for
+$`l \le l'`.
 
-The main result reduces inextendibility to second-countable targets: a connected,
-second-countable manifold without boundary on a finite-dimensional model is `C^l`-inextendible as
-soon as it has no `C^l` extension into a connected, second-countable Hausdorff manifold. Given
-any extension `ι : M → M'`, the image `ι(M)` is open, nonempty and different from the connected
-`M'`, so it is not closed and has a frontier point `p`. The union of `ι(M)` with a connected chart
-neighbourhood of `p` is a connected, second-countable open subset of `M'`, strictly larger than
-`ι(M)`, and `ι` into it with the restricted metric is again an extension.
+The main result reduces inextendibility to second-countable targets: a connected, second-countable
+manifold without boundary on a finite-dimensional model is $`C^l`-inextendible as soon as it has no
+$`C^l` extension into a connected, second-countable Hausdorff manifold. Given any extension
+$`\iota : M \to M'`, the image $`\iota(M)` is open, nonempty and different from the connected $`M'`,
+so it is not closed and has a frontier point $`p`. The union of $`\iota(M)` with a connected chart
+neighbourhood of $`p` is a connected, second-countable open subset of $`M'`, strictly larger than
+$`\iota(M)`, and $`\iota` into it with the restricted metric is again an extension.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `IsExtension g g' ι`: `ι` is an extension of `(M, g)` into `(M', g')`.
-* `IsInextendible l g`: `(M, g)` has no extension of class `C^l` into a connected Hausdorff
-  manifold of the same universe and model; `isInextendible_iff` unfolds it.
-* `IsInextendible.mono`: `C^l`-inextendibility implies `C^{l'}`-inextendibility for `l ≤ l'`.
-* `IsExtension.isLocalDiffeomorph`, `IsExtension.isOpen_range`: an extension of a manifold
-  without boundary with finite-dimensional model is a local diffeomorphism with open image.
-* `IsExtension.signature_apply`, `IsExtension.signature_eq`: an extension with
-  finite-dimensional model preserves the signature, and the extended metric has the signature
-  of `g` at every point of a connected target.
-* `isExtension_subtypeVal`, `not_isInextendible_restrictOpenTangentSpace`: a proper open subset,
-  with the restricted metric, extends to the ambient manifold, so it is not inextendible when the
-  ambient manifold is connected and Hausdorff.
-* `IsExtension.comp`: for a manifold without boundary on a finite-dimensional model, extensions
-  compose with isometric smooth embeddings.
-* `IsExtension.codRestrict`: an extension cut down to an open subset of the target that contains
-  its image and some point outside it.
-* `isInextendible_iff_forall_secondCountable`: for a connected second-countable manifold without
-  boundary on a finite-dimensional model, inextendibility needs to exclude only second-countable
-  extensions.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension)}`IsExtension`
+  applied to $`g`, $`g'` and $`\iota`: $`\iota` is an extension of $`(M, g)` into $`(M', g')`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsInextendible)}`IsInextendible`
+  applied to $`l` and $`g`: $`(M, g)` has no extension of class $`C^l` into a connected Hausdorff
+  manifold of the same universe and model;
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isInextendible_iff)}`isInextendible_iff`
+  unfolds it.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsInextendible.mono)}`IsInextendible.mono`:
+  $`C^l`-inextendibility implies $`C^{l'}`-inextendibility for $`l \le l'`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension.isLocalDiffeomorph)}`IsExtension.isLocalDiffeomorph`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension.isOpen_range)}`IsExtension.isOpen_range`:
+  an extension of a manifold without boundary with finite-dimensional model is a local
+  diffeomorphism with open image.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension.signature_apply)}`IsExtension.signature_apply`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension.signature_eq)}`IsExtension.signature_eq`:
+  an extension with finite-dimensional model preserves the signature, and the extended metric has
+  the signature of $`g` at every point of a connected target.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isExtension_subtypeVal)}`isExtension_subtypeVal`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.not_isInextendible_restrictOpenTangentSpace)}`not_isInextendible_restrictOpenTangentSpace`:
+  a proper open subset, with the restricted metric, extends to the ambient manifold, so it is not
+  inextendible when the ambient manifold is connected and Hausdorff.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension.comp)}`IsExtension.comp`:
+  for a manifold without boundary on a finite-dimensional model, extensions compose with isometric
+  smooth embeddings.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsExtension.codRestrict)}`IsExtension.codRestrict`:
+  an extension cut down to an open subset of the target that contains its image and some point
+  outside it.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isInextendible_iff_forall_secondCountable)}`isInextendible_iff_forall_secondCountable`:
+  for a connected second-countable manifold without boundary on a finite-dimensional model,
+  inextendibility needs to exclude only second-countable extensions.
 
 ## References
 
-* J. Sbierski, *The `C^0`-inextendibility of the Schwarzschild spacetime and the spacelike
+* J. Sbierski, *The $`C^0`-inextendibility of the Schwarzschild spacetime and the spacelike
   diameter in Lorentzian geometry*, J. Differential Geom. 108 (2018), §1 (extensions of a
   Lorentzian manifold by isometric embeddings into manifolds of the same dimension).
 * G. J. Galloway, E. Ling, J. Sbierski, *Timelike completeness as an obstruction to
-  `C^0`-extensions*, Comm. Math. Phys. 359 (2018).
+  $`C^0`-extensions*, Comm. Math. Phys. 359 (2018).
 -/
 
 public section
@@ -87,10 +101,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {k l : ℕ∞ω}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-/-- An *extension* of class `C^l` of a nondegenerate metric `g` on `M`: a smooth embedding
-`ι : M → M'` into a manifold with the same model, carrying a nondegenerate metric `g'` of class
-`C^l` that pulls back to `g` along `ι`, such that `ι` is not surjective. No signature is
-prescribed. -/
+/-- An _extension_ of class $`C^l` of a nondegenerate metric {lean}`g` on {lean}`M`: a smooth
+embedding $`\iota : M \to M'` into a manifold with the same model, carrying a nondegenerate metric
+{lean}`g'` of class $`C^l` that pulls back to {lean}`g` along {lean}`ι`, such that {lean}`ι` is not
+surjective. No signature is prescribed. -/
 structure IsExtension (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     (g' : ContMDiffNondegenerateMetric (I := I) (M := M') l) (ι : M → M') : Prop where
   /-- An extension is a smooth embedding. -/
@@ -101,9 +115,9 @@ structure IsExtension (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
   /-- An extension is not surjective. -/
   range_ne_univ : range ι ≠ univ
 
-/-- A nondegenerate metric `g` on `M` is `C^l`-*inextendible* if it has no extension of class
-`C^l` into a connected Hausdorff manifold in the universe of `M`, modelled on the same model with
-corners. -/
+/-- A nondegenerate metric {lean}`g` on {lean}`M` is $`C^l`-_inextendible_ if it has no extension of
+class $`C^l` into a connected Hausdorff manifold in the universe of {lean}`M`, modelled on the same
+model with corners. -/
 def IsInextendible (l : ℕ∞ω) (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) : Prop :=
   ∀ (M' : Type u) [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M'] [T2Space M']
     [ConnectedSpace M'] (g' : ContMDiffNondegenerateMetric (I := I) (M := M') l) (ι : M → M'),
@@ -111,7 +125,7 @@ def IsInextendible (l : ℕ∞ω) (g : ContMDiffNondegenerateMetric (I := I) (M 
 
 variable {g : ContMDiffNondegenerateMetric (I := I) (M := M) k}
 
-/-- A metric is `C^l`-inextendible exactly when it has no extension of class `C^l` into a
+/-- A metric is $`C^l`-inextendible exactly when it has no extension of class $`C^l` into a
 connected Hausdorff manifold in its universe. -/
 theorem isInextendible_iff :
     g.IsInextendible l ↔ ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace H N]
@@ -138,16 +152,16 @@ namespace IsExtension
 
 variable {g' : ContMDiffNondegenerateMetric (I := I) (M := M') l} {ι : M → M'}
 
-/-- An extension of class `C^l` is an extension of every lower class. -/
+/-- An extension of class $`C^l` is an extension of every lower class. -/
 theorem ofLE (h : g.IsExtension g' ι) {l' : ℕ∞ω} (hl : l' ≤ l) :
     g.IsExtension (g'.ofLE hl) ι where
   isSmoothEmbedding := h.isSmoothEmbedding
   apply_mfderiv x v w := by rw [ofLE_apply, h.apply_mfderiv]
   range_ne_univ := h.range_ne_univ
 
-/-- An extension `ι : M → M'` whose image lies in an open subset `V` of `M'` restricts to an
-extension into `V`, with the restricted metric, as long as `V` contains a point outside the
-image of `ι`. -/
+/-- An extension $`\iota : M \to M'` whose image lies in an open subset {lean}`V` of {lean}`M'`
+restricts to an extension into {lean}`V`, with the restricted metric, as long as {lean}`V` contains
+a point outside the image of {lean}`ι`. -/
 theorem codRestrict (h : g.IsExtension g' ι) (V : Opens M') (hιV : ∀ x, ι x ∈ V)
     (hV : ∃ y ∈ V, y ∉ range ι) :
     g.IsExtension (g'.restrictOpenTangentSpace V) fun x ↦ (⟨ι x, hιV x⟩ : V) where
@@ -203,10 +217,10 @@ theorem isLocalDiffeomorph (h : g.IsExtension g' ι) : IsLocalDiffeomorph I I �
 theorem isOpen_range (h : g.IsExtension g' ι) : IsOpen (range ι) :=
   h.isLocalDiffeomorph.isOpen_range
 
-/-- **Extensions compose with isometric embeddings.** If `ι` is an extension of `(M, g)` into
-`(M', g')`, with `M` without boundary and modelled on a finite-dimensional space, and
-`j : M' → M''` is a smooth embedding pulling `g''` back to `g'`, then `j ∘ ι` is an extension of
-`(M, g)` into `(M'', g'')`. -/
+/-- *Extensions compose with isometric embeddings.* If {lean}`ι` is an extension of $`(M, g)` into
+$`(M', g')`, with {lean}`M` without boundary and modelled on a finite-dimensional space, and
+$`j : M' \to M''` is a smooth embedding pulling {lean}`g''` back to {lean}`g'`, then
+$`j \circ \iota` is an extension of $`(M, g)` into $`(M'', g'')`. -/
 theorem comp {M'' : Type*} [TopologicalSpace M''] [ChartedSpace H M''] [IsManifold I ∞ M'']
     {m : ℕ∞ω} {g'' : ContMDiffNondegenerateMetric (I := I) (M := M'') m} {j : M' → M''}
     (h : g.IsExtension g' ι) (hj : IsSmoothEmbedding I I ∞ j)
@@ -230,12 +244,12 @@ end FiniteDimensional
 
 end IsExtension
 
-/-- If a metric is `C^l`-inextendible, it is `C^{l'}`-inextendible for every `l ≤ l'`. -/
+/-- If a metric is $`C^l`-inextendible, it is $`C^{l'}`-inextendible for every $`l \le l'`. -/
 theorem IsInextendible.mono (h : g.IsInextendible l) {l' : ℕ∞ω} (hl : l ≤ l') :
     g.IsInextendible l' :=
   fun _ _ _ _ _ _ g' ι hι ↦ h.not_isExtension (g'.ofLE hl) ι (hι.ofLE hl)
 
-/-- A proper open subset `U` of a manifold, with the restricted metric, extends to the whole
+/-- A proper open subset {lean}`U` of a manifold, with the restricted metric, extends to the whole
 manifold along the inclusion. -/
 theorem isExtension_subtypeVal (g' : ContMDiffNondegenerateMetric (I := I) (M := M') l)
     {U : Opens M'} (hU : (U : Set M') ≠ univ) :
@@ -254,9 +268,9 @@ theorem not_isInextendible_restrictOpenTangentSpace {N : Type u} [TopologicalSpa
     (hU : (U : Set N) ≠ univ) : ¬ (g'.restrictOpenTangentSpace U).IsInextendible l :=
   (isExtension_subtypeVal g' hU).not_isInextendible
 
-/-- **Inextendibility is tested on second-countable extensions.** A connected, second-countable
-manifold without boundary with finite-dimensional model is `C^l`-inextendible exactly when it has
-no extension of class `C^l` into a connected, second-countable Hausdorff manifold of its universe.
+/-- *Inextendibility is tested on second-countable extensions.* A connected, second-countable
+manifold without boundary with finite-dimensional model is $`C^l`-inextendible exactly when it has
+no extension of class $`C^l` into a connected, second-countable Hausdorff manifold of its universe.
 -/
 theorem isInextendible_iff_forall_secondCountable [FiniteDimensional ℝ E] [I.Boundaryless]
     [SecondCountableTopology M] [ConnectedSpace M] (l : ℕ∞ω)

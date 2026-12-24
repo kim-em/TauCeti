@@ -9,18 +9,21 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Complexification.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Complexification.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexified Hom coefficients on smooth sections and native test sections
 
-`ContMDiffSection.homComplexificationEquiv` identifies complexified real Hom sections
+{forward}`ContMDiffSection.homComplexificationEquiv` identifies complexified real Hom sections
 with complex-linear Hom sections. The identification preserves support and compact stages
-at every differentiability order. `TauCeti.BundleTest.homComplexificationCLE` is the real
+at every differentiability order. {forward}`TauCeti.BundleTest.homComplexificationCLE` is the real
 continuous linear equivalence for the existing native smooth test-section topologies.
 
-The fibre models may be incomplete or infinite dimensional. The native test topology
-requires a locally compact base model and smooth bundles; no boundaryless assumption is used.
-Specializing the target bundle to `DensityBundle I M` gives density-valued test coefficients,
+The fibre models may be incomplete or infinite dimensional. The native test topology requires a
+locally compact base model and smooth bundles; no boundaryless assumption is used. Specializing the
+target bundle to $`\operatorname{DensityBundle}(I, M)` gives density-valued test coefficients,
 without introducing a complex scalar action on the native test-section carrier.
 -/
 
@@ -49,8 +52,9 @@ variable {M : Type uM} [TopologicalSpace M]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- The fibrewise Hom complexification comparison `bundleHomComplexificationEquiv`, as the real
-linear equivalence of fibres consumed by section transport (`ContMDiffSection.mapEquiv`). -/
+/-- The fibrewise Hom complexification comparison {name}`bundleHomComplexificationEquiv`, as the
+real linear equivalence of fibres consumed by section transport ({name}`ContMDiffSection.mapEquiv`).
+-/
 def _root_.TauCeti.bundleHomComplexificationLinearEquiv (x : M) :
     (ℂ ⊗[ℝ] (V x →L[ℝ] L x)) ≃ₗ[ℝ] ((ℂ ⊗[ℝ] V x) →L[ℂ] (ℂ ⊗[ℝ] L x)) :=
   (bundleHomComplexificationEquiv (F := F) (G := G) (V := V) (L := L)
@@ -70,7 +74,8 @@ theorem _root_.TauCeti.bundleHomComplexificationLinearEquiv_symm_apply (x : M)
       (bundleHomComplexificationEquiv (F := F) (G := G) x).symm u :=
   (rfl)
 
-/-- The fibrewise Hom comparison is smooth on total spaces, in the form `mapEquiv` consumes. -/
+/-- The fibrewise Hom comparison is smooth on total spaces, in the form {name}`mapEquiv` consumes.
+-/
 theorem _root_.TauCeti.contMDiff_bundleHomComplexificationLinearEquiv :
     ContMDiff (I.prod 𝓘(ℝ, Complexification (F →L[ℝ] G)))
       (I.prod 𝓘(ℝ, Complexification F →L[ℂ] Complexification G)) n
@@ -80,7 +85,7 @@ theorem _root_.TauCeti.contMDiff_bundleHomComplexificationLinearEquiv :
             (fun x ↦ (ℂ ⊗[ℝ] V x) →L[ℂ] (ℂ ⊗[ℝ] L x)))) :=
   contMDiff_bundleHomComplexificationEquiv
 
-/-- The inverse fibrewise Hom comparison is smooth on total spaces, in the form `mapEquiv`
+/-- The inverse fibrewise Hom comparison is smooth on total spaces, in the form {name}`mapEquiv`
 consumes. -/
 theorem _root_.TauCeti.contMDiff_bundleHomComplexificationLinearEquiv_symm :
     ContMDiff (I.prod 𝓘(ℝ, Complexification F →L[ℂ] Complexification G))
@@ -191,7 +196,7 @@ theorem CompactlySupported.homComplexificationEquiv_ofSupportedIn (K : Topologic
   mapCompactlySupportedEquiv_ofSupportedIn _ _ _ K s
 
 /-- Multiplying compact Hom coefficients by the real quarter-turn multiplies the resulting
-complex-linear Hom value by `I`. -/
+complex-linear Hom value by {lean}`I`. -/
 theorem CompactlySupported.homComplexificationEquiv_smulIEquiv_apply
     (s : compactlySupported I (Complexification (F →L[ℝ] G)) n
       (fun x ↦ ℂ ⊗[ℝ] (V x →L[ℝ] L x))) (x : M) :
@@ -280,8 +285,8 @@ theorem CompactlySupported.homComplexificationEquivProd_apply
   simp only [CompactlySupported.homComplexificationEquivProd, LinearEquiv.trans_apply,
     CompactlySupported.complexificationEquivProd_apply]
 
-/-- Recombining real and imaginary compact Hom sections includes the first with coefficient `1`
-and the second with coefficient `Complex.I`, then applies the native Hom comparison. -/
+/-- Recombining real and imaginary compact Hom sections includes the first with coefficient $`1`
+and the second with coefficient {name}`Complex.I`, then applies the native Hom comparison. -/
 @[simp]
 theorem CompactlySupported.homComplexificationEquivProd_symm_apply
     (s : compactlySupported I (F →L[ℝ] G) n (fun x ↦ V x →L[ℝ] L x) ×
@@ -293,7 +298,7 @@ theorem CompactlySupported.homComplexificationEquivProd_symm_apply
     LinearEquiv.symm_symm, CompactlySupported.complexificationEquivProd_symm_apply]
 
 /-- Recombined Hom coefficients evaluate on an included real vector by the real value plus
-`I` times the imaginary value. -/
+{lean}`I` times the imaginary value. -/
 theorem CompactlySupported.homComplexificationEquivProd_symm_apply_oneTmul
     (s : compactlySupported I (F →L[ℝ] G) n (fun x ↦ V x →L[ℝ] L x) ×
       compactlySupported I (F →L[ℝ] G) n (fun x ↦ V x →L[ℝ] L x)) (x : M) (v : V x) :
@@ -564,7 +569,7 @@ variable [LocallyCompactSpace E]
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ G L I] [IsManifold I ∞ M]
 
 /-- Hom coefficients as a real continuous linear equivalence of native smooth test sections.
-It is the generic native transport `TauCeti.BundleTest.mapCLE` of the fibrewise Hom
+It is the generic native transport {name}`TauCeti.BundleTest.mapCLE` of the fibrewise Hom
 comparison, computed in the preferred common frame domains. -/
 def _root_.TauCeti.BundleTest.homComplexificationCLE :
     BundleTest I (Complexification (F →L[ℝ] G))

@@ -10,18 +10,20 @@ public import Mathlib.Analysis.InnerProductSpace.LinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 
+set_option doc.verso true
+
 /-!
 # Rank-one maps out of a Riemannian bundle
 
-The rank-one map `v ↦ ⟪τ, v⟫ • σ` depends smoothly on fields `τ` in a
-Riemannian bundle `V` and `σ` in an arbitrary normed vector bundle `W`, along the same base
-map, as a field in the Hom bundle from `V` to `W`. Neither bundle needs finite rank.
-Taking `W = V`, this provides smooth matrix units from orthonormal local frames, with the
-native Hom-bundle topology.
+The rank-one map $`v \mapsto \langle \tau, v \rangle \cdot \sigma` depends smoothly on fields
+$`\tau` in a Riemannian bundle $`V` and $`\sigma` in an arbitrary normed vector bundle $`W`, along
+the same base map, as a field in the Hom bundle from $`V` to $`W`. Neither bundle needs finite rank.
+Taking $`W = V`, this provides smooth matrix units from orthonormal local frames, with the native
+Hom-bundle topology.
 
-The construction is Mathlib's `InnerProductSpace.rankOne`, which is the product
-`(innerSL ℝ τ).smulRight σ`; smoothness follows by metric duality and the regularity of such
-products (`ContMDiffWithinAt.clm_bundle_smulRight`).
+The construction is Mathlib's {name}`InnerProductSpace.rankOne`, which is the product
+{name}`ContinuousLinearMap.smulRight` applied to {name}`innerSL` ℝ τ and σ; smoothness follows by
+metric duality and the regularity of such products ({name}`ContMDiffWithinAt.clm_bundle_smulRight`).
 -/
 
 public section
@@ -46,9 +48,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace B] [ChartedSpace HB B]
   {b : B → M} {σ : Π y : B, W (b y)} {τ : Π y : B, V (b y)} {s : Set B} {x : B}
 
-/-- Rank-one maps `v ↦ ⟪τ, v⟫ • σ` formed from `C^n` fields in `W` and the Riemannian
-bundle `V` along a common base map form a `C^n` Hom-bundle field within the same set.
-No finite-dimensionality or smooth-transition assumption is needed. -/
+/-- Rank-one maps $`v \mapsto \langle \tau, v \rangle \cdot \sigma` formed from $`C^n` fields in
+{lean}`W` and the Riemannian bundle {lean}`V` along a common base map form a $`C^n` Hom-bundle field
+within the same set. No finite-dimensionality or smooth-transition assumption is needed. -/
 theorem ContMDiffWithinAt.rankOne_bundle
     (hσ : ContMDiffWithinAt IB (I.prod 𝓘(ℝ, F')) n
       (fun y ↦ TotalSpace.mk' F' (b y) (σ y)) s x)
@@ -59,7 +61,7 @@ theorem ContMDiffWithinAt.rankOne_bundle
         (rankOne ℝ (σ y) (τ y))) s x := by
   simpa only [rankOne_def] using hτ.innerSL_bundle.clm_bundle_smulRight hσ
 
-/-- Rank-one maps formed from `C^n` fields along a common base map form a `C^n`
+/-- Rank-one maps formed from $`C^n` fields along a common base map form a $`C^n`
 Hom-bundle field at the same point. -/
 theorem ContMDiffAt.rankOne_bundle
     (hσ : ContMDiffAt IB (I.prod 𝓘(ℝ, F')) n
@@ -71,7 +73,7 @@ theorem ContMDiffAt.rankOne_bundle
         (rankOne ℝ (σ y) (τ y))) x :=
   ContMDiffWithinAt.rankOne_bundle hσ hτ
 
-/-- Rank-one maps formed from `C^n` fields along a common base map form a `C^n`
+/-- Rank-one maps formed from $`C^n` fields along a common base map form a $`C^n`
 Hom-bundle field on the same set. -/
 theorem ContMDiffOn.rankOne_bundle
     (hσ : ContMDiffOn IB (I.prod 𝓘(ℝ, F')) n
@@ -83,7 +85,7 @@ theorem ContMDiffOn.rankOne_bundle
         (rankOne ℝ (σ y) (τ y))) s :=
   fun x hx ↦ (hσ x hx).rankOne_bundle (hτ x hx)
 
-/-- Rank-one maps formed from `C^n` fields along a common base map form a `C^n`
+/-- Rank-one maps formed from $`C^n` fields along a common base map form a $`C^n`
 Hom-bundle field. -/
 theorem ContMDiff.rankOne_bundle
     (hσ : ContMDiff IB (I.prod 𝓘(ℝ, F')) n

@@ -12,51 +12,58 @@ public import TauCeti.LinearAlgebra.Complex.Module
 public import TauCeti.RingTheory.Derivation.DifferentialOperator
 import Mathlib.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Support.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of complex bundles as modules over complex-valued functions
 
-Let `V` be a complex vector bundle over a real manifold `M`, and let
-`A_ℂ = C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯` be the complex-valued `C^n` functions on `M`, where differentiability
-is taken over `ℝ`, so they are not required to be holomorphic. Pointwise multiplication makes
-the `C^n` sections of `V` an `A_ℂ`-module (`ContMDiffSection.instModuleContMDiffMapOfNormedAlgebra`,
-for the extension `ℝ ⊆ ℂ`). This is the module on which complex differential operators between
-complex bundles over a real base act, in the same way as `ContMDiffSection.instModuleContMDiffMap`
-makes sections of a real bundle a module over the real functions. This file relates the
-`A_ℂ`-action to the complex structure of the fibres and to complexification.
+Let $`V` be a complex vector bundle over a real manifold $`M`, and let
+$`A_{\mathbb{C}} = C^n\langle I, M; \mathcal{I}(\mathbb{R}, \mathbb{C}), \mathbb{C}\rangle` be the
+complex-valued $`C^n` functions on $`M`, where differentiability is taken over $`\mathbb{R}`, so
+they are not required to be holomorphic. Pointwise multiplication makes the $`C^n` sections of $`V`
+an $`A_{\mathbb{C}}`-module ({name}`ContMDiffSection.instModuleContMDiffMapOfNormedAlgebra`, for the
+extension $`\mathbb{R} \subseteq \mathbb{C}`). This is the module on which complex differential
+operators between complex bundles over a real base act, in the same way as
+{name}`ContMDiffSection.instModuleContMDiffMap` makes sections of a real bundle a module over the
+real functions. This file relates the $`A_{\mathbb{C}}`-action to the complex structure of the
+fibres and to complexification.
 
-Complex scalars act through constant functions and real functions through their complex
-inclusion. Writing `J s = I • s` for fibrewise multiplication by `i`, a function
-`u + i v` acts by `(u + i v) • s = u • s + v • J s`
-(`ContMDiffSection.smul_eq_re_smul_add_im_smul_I_smul`). On the complexification `ℂ ⊗[ℝ] E` of a
-real bundle `E`, the real and imaginary parts of `(u + i v) • σ` are `u Re σ - v Im σ` and
-`u Im σ + v Re σ`. On a real section `s`, this reads
-`(u + i v) • (1 ⊗ s) = 1 ⊗ (u • s) + i ⊗ (v • s)`
-(`ContMDiffSection.smul_function_oneTmulLinearMap_of_normedAlgebra`). The identification of
-`ℂ ⊗[ℝ] Γ(E)` with the sections of `ℂ ⊗[ℝ] E` intertwines the real function actions.
+Complex scalars act through constant functions and real functions through their complex inclusion.
+Writing $`J s = I \cdot s` for fibrewise multiplication by $`i`, a function $`u + i v` acts by
+$`(u + i v) \cdot s = u \cdot s + v \cdot J s`
+({forward}`ContMDiffSection.smul_eq_re_smul_add_im_smul_I_smul`). On the complexification
+$`\mathbb{C} \otimes_{\mathbb{R}} E` of a real bundle $`E`, the real and imaginary parts of
+$`(u + i v) \cdot \sigma` are $`u \operatorname{Re} \sigma - v \operatorname{Im} \sigma` and
+$`u \operatorname{Im} \sigma + v \operatorname{Re} \sigma`. On a real section $`s`, this reads
+$`(u + i v) \cdot (1 \otimes s) = 1 \otimes (u \cdot s) + i \otimes (v \cdot s)`
+({forward}`ContMDiffSection.smul_function_oneTmulLinearMap_of_normedAlgebra`). The identification of
+$`\mathbb{C} \otimes_{\mathbb{R}} \Gamma(E)` with the sections of
+$`\mathbb{C} \otimes_{\mathbb{R}} E` intertwines the real function actions.
 
 A complex differential operator between sections of complex bundles, of finite order in
-Grothendieck's sense for commutators with multiplication by elements of `A_ℂ`, is local: `P s`
-vanishes near every point near which `s` vanishes
-(`TauCeti.complexDifferentialOperators_section_apply_eq_zero_of_eventuallyEq`), so it does not
-enlarge closed supports
-(`TauCeti.tsupport_complexDifferentialOperators_section_apply_subset`). In particular an
-`A_ℂ`-linear operator is local (`TauCeti.apply_eq_zero_of_map_smul`). When the real structures of
-the fibres are those underlying their complex structures, a real function acts on sections as its
-complex inclusion does, so such an operator is also, as a real-linear operator, a differential
-operator of the same order for commutators with real-valued functions
-(`TauCeti.restrictScalars_mem_differentialOperators_of_complex`), and its iterated commutators with
-a real function are those of the complex operator with the function's complex inclusion
-(`TauCeti.smulCommutator_pow_restrictScalars_ofReal`). Conversely a complex-linear operator which
-is a real differential operator of order at most `m` is a complex one
-(`TauCeti.restrictScalars_mem_differentialOperators_iff`), since the commutator with `u + i v` is
-the commutator with `u` plus `i` times the commutator with `v`.
+Grothendieck's sense for commutators with multiplication by elements of $`A_{\mathbb{C}}`, is local:
+$`P(s)` vanishes near every point near which $`s` vanishes
+({forward}`TauCeti.complexDifferentialOperators_section_apply_eq_zero_of_eventuallyEq`), so it does
+not enlarge closed supports
+({forward}`TauCeti.tsupport_complexDifferentialOperators_section_apply_subset`). In particular an
+$`A_{\mathbb{C}}`-linear operator is local ({forward}`TauCeti.apply_eq_zero_of_map_smul`). When the
+real structures of the fibres are those underlying their complex structures, a real function acts on
+sections as its complex inclusion does, so such an operator is also, as a real-linear operator, a
+differential operator of the same order for commutators with real-valued functions
+({forward}`TauCeti.restrictScalars_mem_differentialOperators_of_complex`), and its iterated
+commutators with a real function are those of the complex operator with the function's complex
+inclusion ({forward}`TauCeti.smulCommutator_pow_restrictScalars_ofReal`). Conversely a
+complex-linear operator which is a real differential operator of order at most $`m` is a complex one
+({forward}`TauCeti.restrictScalars_mem_differentialOperators_iff`), since the commutator with
+$`u + i v` is the commutator with $`u` plus $`i` times the commutator with $`v`.
 
 ## References
 
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §10.
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2.
 -/
 
 public section
@@ -95,9 +102,10 @@ theorem complexSmoothConstants_smul (z : ℂ) (s : Cₛ^n⟮I; F, V⟯) :
 variable [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] [∀ x, IsScalarTower ℝ ℂ (V x)]
 
 omit [∀ x, IsScalarTower ℝ ℂ (V x)] in
-/-- **Splitting a section by a partition of unity.** If real-valued smooth functions `ρ i` add up
-to `1` on a set `K` containing the support of a section `σ`, then `σ` is the sum of the products
-`ρ i · σ`. This is the section version of `ContMDiffMap.eq_sum_mulLeft_ofReal`. -/
+/-- *Splitting a section by a partition of unity.* If real-valued smooth functions $`\rho i` add up
+to $`1` on a set {lean}`K` containing the support of a section {lean}`σ`, then {lean}`σ` is the sum
+of the products $`\rho i \cdot \sigma`. This is the section version of
+{name}`ContMDiffMap.eq_sum_mulLeft_ofReal`. -/
 theorem eq_sum_ofReal_smul {ι : Type*} (s : Finset ι) (ρ : ι → C^n⟮I, M; ℝ⟯) {K : Set M}
     {σ : Cₛ^n⟮I; F, V⟯} (hσ : σ.tsupport ⊆ K) (hρ : ∀ x ∈ K, ∑ i ∈ s, ρ i x = 1) :
     σ = ∑ i ∈ s, ContMDiffMap.ofReal (ρ i) • σ := by
@@ -116,8 +124,8 @@ theorem ofReal_smul (f : C^n⟮I, M; ℝ⟯) (s : Cₛ^n⟮I; F, V⟯) :
     ContMDiffMap.ofReal f • s = f • s :=
   ext fun x ↦ by simpa using algebraMap_smul ℂ (f x) (s x)
 
-/-- A complex function `u + i v` acts on a section by `u • s + v • (i • s)`, where `u` and `v`
-act through the real function action. -/
+/-- A complex function $`u + i v` acts on a section by $`u \cdot s + v \cdot (i \cdot s)`, where
+$`u` and $`v` act through the real function action. -/
 theorem smul_eq_re_smul_add_im_smul_I_smul (f : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (s : Cₛ^n⟮I; F, V⟯) :
     f • s = f.re • s + f.im • (Complex.I • s) := by
   ext x
@@ -138,7 +146,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} 
   [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
   [VectorBundle ℝ F E] [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
 
-/-- The real part of `(u + i v) • σ` is `u • Re σ - v • Im σ`. -/
+/-- The real part of $`(u + i v) \cdot \sigma` is
+$`u \cdot \operatorname{Re} \sigma - v \cdot \operatorname{Im} \sigma`. -/
 @[simp]
 theorem realPartLinearMap_smul_function_of_normedAlgebra (f : C^n⟮IB, B; 𝓘(ℝ, ℂ), ℂ⟯)
     (σ : Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯) :
@@ -146,7 +155,8 @@ theorem realPartLinearMap_smul_function_of_normedAlgebra (f : C^n⟮IB, B; 𝓘(
       f.re • realPartLinearMap IB F n E σ - f.im • imaginaryPartLinearMap IB F n E σ :=
   ext fun x ↦ by simp [ContMDiffMap.re_apply, ContMDiffMap.im_apply]
 
-/-- The imaginary part of `(u + i v) • σ` is `u • Im σ + v • Re σ`. -/
+/-- The imaginary part of $`(u + i v) \cdot \sigma` is
+$`u \cdot \operatorname{Im} \sigma + v \cdot \operatorname{Re} \sigma`. -/
 @[simp]
 theorem imaginaryPartLinearMap_smul_function_of_normedAlgebra (f : C^n⟮IB, B; 𝓘(ℝ, ℂ), ℂ⟯)
     (σ : Cₛ^n⟮IB; Complexification F, fun x ↦ ℂ ⊗[ℝ] E x⟯) :
@@ -168,20 +178,20 @@ theorem imaginaryPartLinearMap_smul_function (f : C^n⟮IB, B; ℝ⟯)
     imaginaryPartLinearMap IB F n E (f • σ) = f • imaginaryPartLinearMap IB F n E σ :=
   ext fun x ↦ by simp
 
-/-- The real inclusion `s ↦ 1 ⊗ s` commutes with the real function action. -/
+/-- The real inclusion $`s \mapsto 1 \otimes s` commutes with the real function action. -/
 @[simp]
 theorem oneTmulLinearMap_smul_function (f : C^n⟮IB, B; ℝ⟯) (s : Cₛ^n⟮IB; F, E⟯) :
     oneTmulLinearMap IB F n E (f • s) = f • oneTmulLinearMap IB F n E s :=
   ext fun x ↦ by simp [TensorProduct.tmul_smul]
 
-/-- The imaginary inclusion `s ↦ i ⊗ s` commutes with the real function action. -/
+/-- The imaginary inclusion $`s \mapsto i \otimes s` commutes with the real function action. -/
 @[simp]
 theorem ITmulLinearMap_smul_function (f : C^n⟮IB, B; ℝ⟯) (s : Cₛ^n⟮IB; F, E⟯) :
     ITmulLinearMap IB F n E (f • s) = f • ITmulLinearMap IB F n E s :=
   ext fun x ↦ by simp [TensorProduct.tmul_smul]
 
-/-- Multiplying the complexification `1 ⊗ s` of a real section by `u + i v` gives
-`1 ⊗ (u • s) + i ⊗ (v • s)`. -/
+/-- Multiplying the complexification $`1 \otimes s` of a real section by $`u + i v` gives
+$`1 \otimes (u \cdot s) + i \otimes (v \cdot s)`. -/
 theorem smul_function_oneTmulLinearMap_of_normedAlgebra (f : C^n⟮IB, B; 𝓘(ℝ, ℂ), ℂ⟯)
     (s : Cₛ^n⟮IB; F, E⟯) :
     f • oneTmulLinearMap IB F n E s =
@@ -189,9 +199,9 @@ theorem smul_function_oneTmulLinearMap_of_normedAlgebra (f : C^n⟮IB, B; 𝓘(�
   rw [smul_eq_re_smul_add_im_smul_I_smul, I_smul_oneTmulLinearMap, oneTmulLinearMap_smul_function,
     ITmulLinearMap_smul_function]
 
-/-- The identification of `ℂ ⊗[ℝ] Γ(E)` with the sections of `ℂ ⊗[ℝ] E` carries the real
-function action on the second tensor factor to the real function action on sections of
-`ℂ ⊗[ℝ] E`. -/
+/-- The identification of $`\mathbb{C} \otimes_{\mathbb{R}} \Gamma(E)` with the sections of
+$`\mathbb{C} \otimes_{\mathbb{R}} E` carries the real function action on the second tensor factor to
+the real function action on sections of $`\mathbb{C} \otimes_{\mathbb{R}} E`. -/
 theorem complexificationEquiv_tmul_smul_function (z : ℂ) (f : C^n⟮IB, B; ℝ⟯)
     (s : Cₛ^n⟮IB; F, E⟯) :
     complexificationEquiv IB F n E (z ⊗ₜ[ℝ] (f • s)) =
@@ -221,10 +231,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 open scoped Topology
 
-/-- **Complex differential operators between sections are local.** A complex-linear operator
-`P : Γ(V) → Γ(W)` between sections of complex bundles which is a differential operator of order at
-most `m` in Grothendieck's sense, for commutators with multiplication by complex-valued smooth
-functions, is local: `P s` vanishes at every point near which `s` vanishes. -/
+/-- *Complex differential operators between sections are local.* A complex-linear operator
+$`P : \Gamma(V) \to \Gamma(W)` between sections of complex bundles which is a differential operator
+of order at most {lean}`m` in Grothendieck's sense, for commutators with multiplication by
+complex-valued smooth functions, is local: {lean}`P s` vanishes at every point near which {lean}`s`
+vanishes. -/
 theorem complexDifferentialOperators_section_apply_eq_zero_of_eventuallyEq {m : ℕ}
     {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℂ C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ Cₛ^∞⟮I; F, V⟯ Cₛ^∞⟮I; F', W⟯ m)
@@ -262,7 +273,7 @@ theorem tsupport_complexDifferentialOperators_section_apply_subset {m : ℕ}
     (fun _ _ hs ↦ complexDifferentialOperators_section_apply_eq_zero_of_eventuallyEq hP hs) s
 
 /-- An operator between sections of complex bundles which is linear over the complex-valued smooth
-functions is local: `P s` vanishes at every point near which `s` vanishes. -/
+functions is local: {lean}`P s` vanishes at every point near which {lean}`s` vanishes. -/
 theorem apply_eq_zero_of_map_smul {P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℂ] Cₛ^∞⟮I; F', W⟯}
     (hP : ∀ (f : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) s, P (f • s) = f • P s)
     {s : Cₛ^∞⟮I; F, V⟯} {x : M} (hs : ∀ᶠ y in 𝓝 x, s y = 0) :
@@ -287,13 +298,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, Module ℂ (W x)]
   [∀ x, IsScalarTower ℝ ℂ (W x)] [VectorBundle ℝ F' W] [VectorBundle ℂ F' W] {n : ℕ∞ω}
 
-/-- **Complex differential operators are real differential operators.** Let the real structures
-of the fibres of `V` and `W` be those underlying their complex structures. A complex-linear
-operator `P` between the `C^n` sections of `V` and `W` which is a differential operator of order
-at most `m` in Grothendieck's sense, for commutators with multiplication by complex-valued `C^n`
-functions, is, as a real-linear operator, a differential operator of order at most `m` for
-commutators with multiplication by real-valued `C^n` functions. Indeed a real function acts on
-sections as its complex inclusion does (`ContMDiffSection.ofReal_smul`). -/
+/-- *Complex differential operators are real differential operators.* Let the real structures of the
+fibres of {lean}`V` and {lean}`W` be those underlying their complex structures. A complex-linear
+operator {lean}`P` between the $`C^n` sections of {lean}`V` and {lean}`W` which is a differential
+operator of order at most {lean}`m` in Grothendieck's sense, for commutators with multiplication by
+complex-valued $`C^n` functions, is, as a real-linear operator, a differential operator of order at
+most {lean}`m` for commutators with multiplication by real-valued $`C^n` functions. Indeed a real
+function acts on sections as its complex inclusion does ({name}`ContMDiffSection.ofReal_smul`). -/
 theorem restrictScalars_mem_differentialOperators_of_complex {m : ℕ}
     {P : Cₛ^n⟮I; F, V⟯ →ₗ[ℂ] Cₛ^n⟮I; F', W⟯}
     (hP : P ∈ differentialOperators ℂ C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ Cₛ^n⟮I; F, V⟯ Cₛ^n⟮I; F', W⟯ m) :
@@ -302,9 +313,10 @@ theorem restrictScalars_mem_differentialOperators_of_complex {m : ℕ}
     (fun b ↦ ⟨ContMDiffMap.ofReal b, fun s ↦ by simp, fun s ↦ by simp⟩)
     (restrictScalars_mem_differentialOperators hP)
 
-/-- The `k`-fold commutator with a real function `f` of the real operator underlying `P` is the
-real operator underlying the `k`-fold commutator of `P` with `f` viewed as a complex function,
-since real functions act on sections through their complex inclusions. -/
+/-- The {lean}`k`-fold commutator with a real function {lean}`f` of the real operator underlying
+{lean}`P` is the real operator underlying the {lean}`k`-fold commutator of {lean}`P` with {lean}`f`
+viewed as a complex function, since real functions act on sections through their complex inclusions.
+-/
 theorem smulCommutator_pow_restrictScalars_ofReal {k : ℕ}
     (P : Cₛ^n⟮I; F, V⟯ →ₗ[ℂ] Cₛ^n⟮I; F', W⟯) (f : C^n⟮I, M; ℝ⟯) :
     (smulCommutator ℝ f ^ k) (P.restrictScalars ℝ) =
@@ -314,13 +326,14 @@ theorem smulCommutator_pow_restrictScalars_ofReal {k : ℕ}
     LinearMap.ext fun D ↦ LinearMap.ext fun s ↦ by simp
   rw [← h, smulCommutator_pow_restrictScalars]
 
-/-- **Complex-linear real differential operators are complex differential operators.** Let the
-real structures of the fibres of `V` and `W` be those underlying their complex structures. A
-complex-linear operator `P` between the `C^n` sections of `V` and `W` is a differential operator
-of order at most `m` for commutators with multiplication by complex-valued `C^n` functions exactly
-when, as a real-linear operator, it is one for commutators with multiplication by real-valued `C^n`
-functions. Indeed a complex function is `u + i v` with real `u` and `v`, so its commutator with `P`
-is the commutator with `u` plus `i` times the commutator with `v`. -/
+/-- *Complex-linear real differential operators are complex differential operators.* Let the real
+structures of the fibres of {lean}`V` and {lean}`W` be those underlying their complex structures. A
+complex-linear operator {lean}`P` between the $`C^n` sections of {lean}`V` and {lean}`W` is a
+differential operator of order at most {lean}`m` for commutators with multiplication by
+complex-valued $`C^n` functions exactly when, as a real-linear operator, it is one for commutators
+with multiplication by real-valued $`C^n` functions. Indeed a complex function is $`u + i v` with
+real $`u` and $`v`, so its commutator with {lean}`P` is the commutator with $`u` plus $`i` times the
+commutator with $`v`. -/
 theorem restrictScalars_mem_differentialOperators_iff {m : ℕ}
     {P : Cₛ^n⟮I; F, V⟯ →ₗ[ℂ] Cₛ^n⟮I; F', W⟯} :
     P.restrictScalars ℝ ∈ differentialOperators ℝ C^n⟮I, M; ℝ⟯ Cₛ^n⟮I; F, V⟯ Cₛ^n⟮I; F', W⟯ m ↔

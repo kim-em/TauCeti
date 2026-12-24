@@ -12,6 +12,8 @@ import TauCeti.Analysis.Analytic.Order
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Topology.VectorBundle.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Finite zero support of holomorphic line sections
 
@@ -21,7 +23,7 @@ exactly its zero set.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public section

@@ -17,62 +17,70 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.AddOneForm
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a connection by a scalar one-form
 
-Let `V` be a real vector bundle with a connection `∇`, let `J` be a field of endomorphisms of `V`
-and let `θ` be a smooth real one-form. The endomorphism-valued one-form
-`θ ⊗ J : (σ, v) ↦ θ(v) J σ` (`CovariantDerivative.smulRightOneForm`) gives the connection
-`∇ + θ ⊗ J`, that is `(∇ + θ ⊗ J)_v σ = ∇_v σ + θ(v) J σ`, through Mathlib's
-`CovariantDerivative.addOneForm`.
+Let $`V` be a real vector bundle with a connection $`\nabla`, let $`J` be a field of endomorphisms
+of $`V` and let $`\theta` be a smooth real one-form. The endomorphism-valued one-form
+$`\theta \otimes J : (\sigma, v) \mapsto \theta(v) J \sigma`
+({forward}`CovariantDerivative.smulRightOneForm`) gives the connection $`\nabla + \theta \otimes J`,
+that is $`(\nabla + \theta \otimes J)_v \sigma = \nabla_v \sigma + \theta(v) J \sigma`, through
+Mathlib's {name}`CovariantDerivative.addOneForm`.
 
-This is how a connection on a line bundle twists a connection on `V`. If `V` is a complex vector
-bundle, regarded as a real one with `J` the multiplication by `i`, then `∇ + θ ⊗ J` is
-`∇ + i θ`: changing a unitary connection on a line `L` by the imaginary one-form `i θ` changes the
-tensor product connection on `V ⊗ L` in this way. For the spinor bundles of a `Spinᶜ` structure,
-changing the connection on the determinant line by `i b` changes the spin connection by
-`i b / 2`, the twist by `θ = b / 2`.
+This is how a connection on a line bundle twists a connection on $`V`. If $`V` is a complex vector
+bundle, regarded as a real one with $`J` the multiplication by $`i`, then
+$`\nabla + \theta \otimes J` is $`\nabla + i \theta`: changing a unitary connection on a line $`L`
+by the imaginary one-form $`i \theta` changes the tensor product connection on $`V \otimes L` in
+this way. For the spinor bundles of a $`\operatorname{Spin}^c` structure, changing the connection on
+the determinant line by $`i b` changes the spin connection by $`i b / 2`, the twist by
+$`\theta = b / 2`.
 
-The main result computes the curvature of the twisted connection. If `J` is parallel for `∇`,
+The main result computes the curvature of the twisted connection. If $`J` is parallel for $`\nabla`,
 then
 
-`R^(∇ + θ ⊗ J)(X, Y) σ = R^∇(X, Y) σ + dθ(X, Y) J σ`
+$`R^{\nabla + \theta \otimes J}(X, Y) \sigma = R^\nabla(X, Y) \sigma + d\theta(X, Y) J \sigma`
 
-(`CovariantDerivative.curvatureOperator_addOneForm_smulRightOneForm`): the terms quadratic in `θ`
-cancel because `J` commutes with itself, and the covariant exterior derivative of `θ ⊗ J` is
-`dθ ⊗ J` because `J` is parallel. For a complex line this is the additivity of curvature under
-tensor products, `F_(∇ ⊗ (d + iθ)) = F_∇ + i dθ`. The identity holds at a point, under
-differentiability hypotheses there only. For a smooth `J`, the same identity holds for the
-pointwise curvature tensors, `R^(∇ + θ ⊗ J)(u, v) σ = R^∇(u, v) σ + dθ(u, v) J σ`, at a point
-where `J` is parallel along `σ`
-(`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm`), and so for every fibre vector
-at a point where `J` is parallel
-(`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`).
+({forward}`CovariantDerivative.curvatureOperator_addOneForm_smulRightOneForm`): the terms quadratic
+in $`\theta` cancel because $`J` commutes with itself, and the covariant exterior derivative of
+$`\theta \otimes J` is $`d\theta \otimes J` because $`J` is parallel. For a complex line this is the
+additivity of curvature under tensor products,
+$`F_{\nabla \otimes (d + i\theta)} = F_\nabla + i\, d\theta`. The identity holds at a point, under
+differentiability hypotheses there only. For a smooth $`J`, the same identity holds for the
+pointwise curvature tensors,
+$`R^{\nabla + \theta \otimes J}(u, v) \sigma = R^\nabla(u, v) \sigma + d\theta(u, v) J \sigma`, at a
+point where $`J` is parallel along $`\sigma`
+({forward}`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm`), and so for every fibre
+vector at a point where $`J` is parallel
+({forward}`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`).
 
-The twisted connection keeps the regularity of `∇` when `J` is smooth
-(`CovariantDerivative.contMDiffCovariantDerivative_addOneForm_smulRightOneForm`), and it is metric
-for a metric `∇` when every `J x` is skew-adjoint
-(`CovariantDerivative.IsMetricCompatible.addOneForm_smulRightOneForm`), as multiplication by `i` is
-for a Hermitian metric.
+The twisted connection keeps the regularity of $`\nabla` when $`J` is smooth
+({forward}`CovariantDerivative.contMDiffCovariantDerivative_addOneForm_smulRightOneForm`), and it is
+metric for a metric $`\nabla` when every $`J(x)` is skew-adjoint
+({forward}`CovariantDerivative.IsMetricCompatible.addOneForm_smulRightOneForm`), as multiplication
+by $`i` is for a Hermitian metric.
 
 ## Main results
 
-* `CovariantDerivative.smulRightOneForm`: the endomorphism-valued one-form `θ ⊗ J`.
-* `CovariantDerivative.curvatureOperator_addOneForm_smulRightOneForm`: the curvature of
-  `∇ + θ ⊗ J` for a parallel `J`.
-* `CovariantDerivative.contMDiffCovariantDerivative_addOneForm_smulRightOneForm`: smoothness of
-  `∇ + θ ⊗ J`.
-* `CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm`: the pointwise curvature
-  tensor of `∇ + θ ⊗ J`.
-* `CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`: the same on
-  every fibre vector, at a point where `J` is parallel.
-* `CovariantDerivative.IsMetricCompatible.addOneForm_smulRightOneForm`: metric compatibility of
-  `∇ + θ ⊗ J`.
+* {forward}`CovariantDerivative.smulRightOneForm`: the endomorphism-valued one-form
+  $`\theta \otimes J`.
+* {forward}`CovariantDerivative.curvatureOperator_addOneForm_smulRightOneForm`: the curvature of
+  $`\nabla + \theta \otimes J` for a parallel $`J`.
+* {forward}`CovariantDerivative.contMDiffCovariantDerivative_addOneForm_smulRightOneForm`:
+  smoothness of $`\nabla + \theta \otimes J`.
+* {forward}`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm`: the pointwise
+  curvature tensor of $`\nabla + \theta \otimes J`.
+* {forward}`CovariantDerivative.curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero`: the
+  same on every fibre vector, at a point where $`J` is parallel.
+* {forward}`CovariantDerivative.IsMetricCompatible.addOneForm_smulRightOneForm`: metric
+  compatibility of $`\nabla + \theta \otimes J`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience,
   1963, Chapter II, §5 (the structure equation of a connection).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
@@ -99,10 +107,12 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, TopologicalSpace (V x)] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul ℝ (V x)]
 
-/-- The **endomorphism-valued one-form `θ ⊗ J`** of a real one-form `θ` and a field `J` of
-endomorphisms: `(θ ⊗ J)(σ, v) = θ(v) J σ` (`CovariantDerivative.smulRightOneForm_apply`). Adding it
-to a connection `∇` gives the twisted connection `(∇ + θ ⊗ J)_v σ = ∇_v σ + θ(v) J σ`. As in
-`CovariantDerivative.addOneForm`, the section value comes before the tangent vector. -/
+/-- The *endomorphism-valued one-form $`\theta \otimes J`* of a real one-form {lean}`θ` and a field
+{lean}`J` of endomorphisms: $`(\theta \otimes J)(\sigma, v) = \theta(v) J \sigma`
+({forward}`CovariantDerivative.smulRightOneForm_apply`). Adding it to a connection $`\nabla` gives
+the twisted connection
+$`(\nabla + \theta \otimes J)_v \sigma = \nabla_v \sigma + \theta(v) J \sigma`. As in
+{name}`CovariantDerivative.addOneForm`, the section value comes before the tangent vector. -/
 def smulRightOneForm (θ : SmoothForm I M ℝ 1) (J : Π x : M, V x →L[ℝ] V x) :
     Π x : M, V x →L[ℝ] TangentSpace I x →L[ℝ] V x :=
   fun x ↦ (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (TangentSpace I x) (V x)
@@ -114,15 +124,17 @@ theorem smulRightOneForm_apply (θ : SmoothForm I M ℝ 1) (J : Π x : M, V x �
     smulRightOneForm θ J x u v = θ.val x ![v] • J x u := by
   simp [smulRightOneForm]
 
-/-- The twisted connection `∇ + θ ⊗ J` evaluates as `∇_v σ + θ(v) J σ`. -/
+/-- The twisted connection $`\nabla + \theta \otimes J` evaluates as
+$`\nabla_v \sigma + \theta(v) J \sigma`. -/
 theorem addOneForm_smulRightOneForm_apply [FiberBundle F V] (cov : _root_.CovariantDerivative I F V)
     (θ : SmoothForm I M ℝ 1) (J : Π x : M, V x →L[ℝ] V x) (σ : Π x : M, V x) (x : M)
     (v : TangentSpace I x) :
     cov.addOneForm (smulRightOneForm θ J) σ x v = cov σ x v + θ.val x ![v] • J x (σ x) := by
   simp [addOneForm_apply]
 
-/-- **The twisted connection commutes with `J` wherever `∇` does.** If `∇_v (J σ) = J ∇_v σ` at
-`x`, then `(∇ + θ ⊗ J)_v (J σ) = J (∇ + θ ⊗ J)_v σ` there. -/
+/-- *The twisted connection commutes with {lean}`J` wherever $`\nabla` does.* If
+$`\nabla_v (J \sigma) = J \nabla_v \sigma` at {lean}`x`, then
+$`(\nabla + \theta \otimes J)_v (J \sigma) = J (\nabla + \theta \otimes J)_v \sigma` there. -/
 theorem addOneForm_smulRightOneForm_apply_comm [FiberBundle F V]
     (cov : _root_.CovariantDerivative I F V) (θ : SmoothForm I M ℝ 1)
     (J : Π x : M, V x →L[ℝ] V x) {σ : Π x : M, V x} {x : M} {v : TangentSpace I x}
@@ -131,14 +143,16 @@ theorem addOneForm_smulRightOneForm_apply_comm [FiberBundle F V]
       J x (cov.addOneForm (smulRightOneForm θ J) σ x v) := by
   rw [addOneForm_smulRightOneForm_apply, addOneForm_smulRightOneForm_apply, h, map_add, map_smul]
 
-/-- **Curvature of a connection twisted by a scalar one-form.** Let `J` be a field of
-endomorphisms of `V` and `θ` a smooth real one-form. If `J σ` is differentiable at `x` with
-`∇_v (J σ) = J ∇_v σ` there, then the curvature of `∇ + θ ⊗ J` is
+/-- *Curvature of a connection twisted by a scalar one-form.* Let {lean}`J` be a field of
+endomorphisms of {lean}`V` and {lean}`θ` a smooth real one-form. If $`J \sigma` is differentiable at
+{lean}`x` with $`\nabla_v (J \sigma) = J \nabla_v \sigma` there, then the curvature of
+$`\nabla + \theta \otimes J` is
 
-`R^(∇ + θ ⊗ J)(X, Y) σ = R^∇(X, Y) σ + dθ(X, Y) J σ`
+$`R^{\nabla + \theta \otimes J}(X, Y) \sigma = R^\nabla(X, Y) \sigma + d\theta(X, Y) J \sigma`
 
-at `x`. The other hypotheses are the differentiability at `x` of the vector fields and of the
-sections `∇_X σ`, `∇_Y σ`, which the outer covariant derivatives differentiate. -/
+at {lean}`x`. The other hypotheses are the differentiability at {lean}`x` of the vector fields and
+of the sections $`\nabla_X \sigma`, $`\nabla_Y \sigma`, which the outer covariant derivatives
+differentiate. -/
 theorem curvatureOperator_addOneForm_smulRightOneForm [FiberBundle F V] [VectorBundle ℝ F V]
     (cov : _root_.CovariantDerivative I F V) (θ : SmoothForm I M ℝ 1)
     (J : Π x : M, V x →L[ℝ] V x) {X Y : Π x : M, TangentSpace I x} {σ : Π x : M, V x} {x : M}
@@ -182,8 +196,9 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, NormedSpace ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **The twisted connection is as regular as the twist.** If `∇` is a `C^n` connection and `J`
-is a `C^n` field of endomorphisms, `n ≤ ∞`, then `∇ + θ ⊗ J` is a `C^n` connection. -/
+/-- *The twisted connection is as regular as the twist.* If $`\nabla` is a $`C^n` connection and
+{lean}`J` is a $`C^n` field of endomorphisms, $`n \le \infty`, then $`\nabla + \theta \otimes J` is
+a $`C^n` connection. -/
 theorem contMDiffCovariantDerivative_addOneForm_smulRightOneForm {n : WithTop ℕ∞} [ENat.LEInfty n]
     {cov : _root_.CovariantDerivative I F V} (hcov : ContMDiffCovariantDerivative cov n)
     (θ : SmoothForm I M ℝ 1) {J : Π x : M, V x →L[ℝ] V x}
@@ -202,14 +217,15 @@ theorem contMDiffCovariantDerivative_addOneForm_smulRightOneForm {n : WithTop �
   exact ContMDiff.clm_bundle_flip (V₁ := fun x : M ↦ TangentSpace I x) (V₂ := V) (V₃ := V)
     fun x ↦ (hθ x).clm_bundle_smulRight (hJ x)
 
-/-- **The curvature tensor of a connection twisted by a scalar one-form.** Let `∇` be a smooth
-connection, `J` a smooth field of endomorphisms and `θ` a smooth real one-form. If `J` is parallel
-along a smooth section `σ` at `x`, `∇_v (J σ) = J ∇_v σ`, then the pointwise curvature tensor of the
-smooth connection `∇ + θ ⊗ J` is
+/-- *The curvature tensor of a connection twisted by a scalar one-form.* Let $`\nabla` be a smooth
+connection, {lean}`J` a smooth field of endomorphisms and {lean}`θ` a smooth real one-form. If
+{lean}`J` is parallel along a smooth section {lean}`σ` at {lean}`x`,
+$`\nabla_v (J \sigma) = J \nabla_v \sigma`, then the pointwise curvature tensor of the smooth
+connection $`\nabla + \theta \otimes J` is
 
-`R^(∇ + θ ⊗ J)(u, v) σ = R^∇(u, v) σ + dθ(u, v) J σ`
+$`R^{\nabla + \theta \otimes J}(u, v) \sigma = R^\nabla(u, v) \sigma + d\theta(u, v) J \sigma`
 
-at `x`, for all tangent vectors `u` and `v` at `x`. -/
+at {lean}`x`, for all tangent vectors {lean}`u` and {lean}`v` at {lean}`x`. -/
 theorem curvatureTensor_addOneForm_smulRightOneForm [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
     (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
@@ -233,13 +249,14 @@ theorem curvatureTensor_addOneForm_smulRightOneForm [FiniteDimensional ℝ E] [I
       ((cov.contMDiff_apply hY hσ').mdifferentiableAt (by simp))
       ((hJs.clm_bundle_apply hσ).mdifferentiableAt (by simp)) hJ]
 
-/-- **The curvature tensor of a connection twisted along a parallel field.** Let `∇` be a smooth
-connection, `θ` a smooth real one-form and `J` a smooth field of endomorphisms which is parallel
-at `x`, `(∇J)(x) = 0`. Then the pointwise curvature tensor of `∇ + θ ⊗ J` at `x` is
+/-- *The curvature tensor of a connection twisted along a parallel field.* Let $`\nabla` be a smooth
+connection, {lean}`θ` a smooth real one-form and {lean}`J` a smooth field of endomorphisms which is
+parallel at {lean}`x`, $`(\nabla J)(x) = 0`. Then the pointwise curvature tensor of
+$`\nabla + \theta \otimes J` at {lean}`x` is
 
-`R^(∇ + θ ⊗ J)(u, v) s = R^∇(u, v) s + dθ(u, v) J s`
+$`R^{\nabla + \theta \otimes J}(u, v) s = R^\nabla(u, v) s + d\theta(u, v) J s`
 
-for all tangent vectors `u`, `v` and every fibre vector `s` at `x`. -/
+for all tangent vectors {lean}`u`, {lean}`v` and every fibre vector {lean}`s` at {lean}`x`. -/
 theorem curvatureTensor_addOneForm_smulRightOneForm_of_hom_eq_zero [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
     (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
@@ -265,9 +282,9 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
-/-- **The twisted connection of a metric connection by skew-adjoint endomorphisms is metric.** If
-`∇` is metric and every `J x` is skew-adjoint, as multiplication by `i` is for a Hermitian metric,
-then `∇ + θ ⊗ J` is metric for every real one-form `θ`. -/
+/-- *The twisted connection of a metric connection by skew-adjoint endomorphisms is metric.* If
+$`\nabla` is metric and every $`J(x)` is skew-adjoint, as multiplication by $`i` is for a Hermitian
+metric, then $`\nabla + \theta \otimes J` is metric for every real one-form {lean}`θ`. -/
 theorem IsMetricCompatible.addOneForm_smulRightOneForm {cov : _root_.CovariantDerivative I F V}
     (hcov : cov.IsMetricCompatible) (θ : SmoothForm I M ℝ 1) {J : Π x : M, V x →L[ℝ] V x}
     (hJ : ∀ x (u w : V x), inner ℝ (J x u) w = -inner ℝ u (J x w)) :

@@ -8,60 +8,69 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bundle atlases of derived bundles
 
-The charts of a `TauCeti.FiniteBundleAtlas E M F V` serve as a finite bundle atlas of a second
-fibre bundle `V'` whose preferred trivializations contain the closures of the chart domains
-(`TauCeti.FiniteBundleAtlas.ofBaseSet`). This file uses this to build atlases of bundles
-constructed from `V` and `V'`, so that function spaces of sections of these bundles are built on
-the same charts as those of `V` and `V'`:
+The charts of a {name}`TauCeti.FiniteBundleAtlas` for $`E`, $`M`, $`F`, $`V` serve as a finite
+bundle atlas of a second fibre bundle $`V'` whose preferred trivializations contain the closures of
+the chart domains ({name}`TauCeti.FiniteBundleAtlas.ofBaseSet`). This file uses this to build
+atlases of bundles constructed from $`V` and $`V'`, so that function spaces of sections of these
+bundles are built on the same charts as those of $`V` and $`V'`:
 
-* the fibrewise product `V ×ᵇ V'` (`TauCeti.FiniteBundleAtlas.prod`), whose sections are read in
-  each chart as the pair of the readings of their components
-  (`TauCeti.FiniteBundleAtlas.coord_prod`);
-* the bundle of continuous linear maps `x ↦ V₁ x →L[𝕜] V₂ x` of two vector bundles over a
-  nontrivially normed field `𝕜` (`TauCeti.FiniteBundleAtlas.hom`), whose sections are read in
-  each chart through `ContinuousLinearMap.inCoordinates` (`TauCeti.FiniteBundleAtlas.coord_hom`),
-  so that applying a section of the hom bundle to a section of `V₁` is applying the chart readings
-  pointwise (`TauCeti.FiniteBundleAtlas.coord_hom_apply`);
-* the bundle `x ↦ TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x` of `V`-valued one-forms
-  (`TauCeti.FiniteBundleAtlas.tangentHom`), which needs no hypothesis because the preferred
+* the fibrewise product $`V \times^{b} V'` ({forward}`TauCeti.FiniteBundleAtlas.prod`), whose
+  sections are read in each chart as the pair of the readings of their components
+  ({forward}`TauCeti.FiniteBundleAtlas.coord_prod`);
+* the bundle of continuous linear maps $`x \mapsto \mathcal{L}_{\mathbb{k}}(V_1(x), V_2(x))` of two
+  vector bundles over a nontrivially normed field $`\mathbb{k}`
+  ({forward}`TauCeti.FiniteBundleAtlas.hom`), whose sections are read in each chart through
+  {name}`ContinuousLinearMap.inCoordinates`
+  ({forward}`TauCeti.FiniteBundleAtlas.coord_hom`), so that applying a section of the hom bundle to
+  a section of $`V_1` is applying the chart readings pointwise
+  ({forward}`TauCeti.FiniteBundleAtlas.coord_hom_apply`);
+* the bundle $`x \mapsto \mathcal{L}_{\mathbb{R}}(T_x M, V(x))` of $`V`-valued one-forms
+  ({forward}`TauCeti.FiniteBundleAtlas.tangentHom`), which needs no hypothesis because the preferred
   trivialization of the tangent bundle has the chart source as its base set.
 
 Joint atlases of two bundles exist on every compact Hausdorff manifold
-(`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset_baseSet`).
+({name}`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset_baseSet`).
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.prod`: the atlas of `V ×ᵇ V'` on the charts of an atlas of `V`.
-* `TauCeti.FiniteBundleAtlas.hom`: the atlas of the hom bundle of `V₁` and `V₂` on the charts of an
-  atlas of `V₁`.
-* `TauCeti.FiniteBundleAtlas.tangent`: the charts of an atlas of `V` as an atlas of the tangent
-  bundle.
-* `TauCeti.FiniteBundleAtlas.tangentHom`: the atlas of the bundle of `V`-valued one-forms on the
-  charts of an atlas of `V`.
+* {forward}`TauCeti.FiniteBundleAtlas.prod`: the atlas of $`V \times^{b} V'` on the charts of an
+  atlas of $`V`.
+* {forward}`TauCeti.FiniteBundleAtlas.hom`: the atlas of the hom bundle of $`V_1` and $`V_2` on the
+  charts of an atlas of $`V_1`.
+* {forward}`TauCeti.FiniteBundleAtlas.tangent`: the charts of an atlas of $`V` as an atlas of the
+  tangent bundle.
+* {forward}`TauCeti.FiniteBundleAtlas.tangentHom`: the atlas of the bundle of $`V`-valued one-forms
+  on the charts of an atlas of $`V`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.coord_prod`, `TauCeti.FiniteBundleAtlas.coord_hom`,
-  `TauCeti.FiniteBundleAtlas.coord_hom_apply`, `TauCeti.FiniteBundleAtlas.coord_tangentHom`: the
-  chart readings of sections of the derived bundles.
-* `TauCeti.FiniteBundleAtlas.differentiableAt_coord_tangentHom_apply`: the reading of a
+* {forward}`TauCeti.FiniteBundleAtlas.coord_prod`, {forward}`TauCeti.FiniteBundleAtlas.coord_hom`,
+  {forward}`TauCeti.FiniteBundleAtlas.coord_hom_apply`,
+  {forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom`: the chart readings of sections of the
+  derived bundles.
+* {forward}`TauCeti.FiniteBundleAtlas.differentiableAt_coord_tangentHom_apply`: the reading of a
   differentiable one-form evaluated at a fixed model vector is differentiable.
-* `TauCeti.FiniteBundleAtlas.coord_tangentHom_prod`: a one-form with values in `V ×ᵇ V'` is read
-  in the charts of `A.prod h` as the `prod` of the readings of its components.
-* `TauCeti.FiniteBundleAtlas.coord_hom_eq_coordChange`,
-  `TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_coordChange`: on an overlap, the readings of a
-  section of the hom bundle in two charts differ by the coordinate changes of both bundles, which
-  for a `V`-valued one-form are the derivative of the chart transition and the coordinate change
-  of `V` (`TauCeti.FiniteBundleAtlas.fderiv_transition`).
-* `TauCeti.FiniteBundleAtlas.center_tangentHom`, `TauCeti.FiniteBundleAtlas.chart_tangentHom`,
-  `TauCeti.FiniteBundleAtlas.image_tangentHom`,
-  `TauCeti.FiniteBundleAtlas.overlap_tangentHom`, `TauCeti.FiniteBundleAtlas.transition_tangentHom`:
-  the atlas of `V`-valued one-forms has the same centres, charts, chart images, overlaps and
-  transitions as `A`.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_prod`: a one-form with values in
+  $`V \times^{b} V'` is read in the charts of the product atlas as the
+  {forward (full := TauCeti.FiniteBundleAtlas.prod)}`prod` of the readings of its components.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_hom_eq_coordChange`,
+  {forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_eq_coordChange`: on an overlap, the readings
+  of a section of the hom bundle in two charts differ by the coordinate changes of both bundles,
+  which for a $`V`-valued one-form are the derivative of the chart transition and the coordinate
+  change of $`V` ({forward}`TauCeti.FiniteBundleAtlas.fderiv_transition`).
+* {forward}`TauCeti.FiniteBundleAtlas.center_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.chart_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.image_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.overlap_tangentHom`,
+  {forward}`TauCeti.FiniteBundleAtlas.transition_tangentHom`: the atlas of $`V`-valued one-forms has
+  the same centres, charts, chart images, overlaps and transitions as $`A`.
 -/
 
 public section
@@ -89,10 +98,11 @@ variable (A : FiniteBundleAtlas E M F V)
 
 variable [∀ x, Zero (V x)] [∀ x, Zero (V' x)]
 
-/-- The finite bundle atlas of the fibrewise product `V ×ᵇ V'` on the charts of a finite bundle
-atlas of `V`, when the closures of the chart domains also lie in the base sets of the preferred
-trivializations of `V'`. The preferred trivialization of `V ×ᵇ V'` is the product of those of `V`
-and `V'`, with the intersection of their base sets as its base set. -/
+/-- The finite bundle atlas of the fibrewise product {lean}`V ×ᵇ V'` on the charts of a finite
+bundle atlas of {lean}`V`, when the closures of the chart domains also lie in the base sets of the
+preferred trivializations of {lean}`V'`. The preferred trivialization of {lean}`V ×ᵇ V'` is the
+product of those of {lean}`V` and {lean}`V'`, with the intersection of their base sets as its base
+set. -/
 @[expose, simps! n center dom]
 def prod (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet) :
     FiniteBundleAtlas E M (F × F') (V ×ᵇ V') :=
@@ -117,8 +127,8 @@ theorem overlap_prod (i i' : Fin A.n) : (A.prod h).overlap i i' = A.overlap i i'
 end Prod
 
 omit [∀ x, Zero (V x)] in
-/-- The product atlas on the charts of `A.ofBaseSet h₁` is the atlas of the product bundle on the
-charts of `A`. -/
+/-- The product atlas on the charts of {lean}`A.ofBaseSet h₁` is the atlas of the product bundle on
+the charts of {lean}`A`. -/
 @[simp]
 theorem prod_ofBaseSet {F₁ : Type*} [TopologicalSpace F₁] {V₁ : M → Type*}
     [TopologicalSpace (TotalSpace F₁ V₁)] [∀ x, TopologicalSpace (V₁ x)] [FiberBundle F₁ V₁]
@@ -130,8 +140,8 @@ theorem prod_ofBaseSet {F₁ : Type*} [TopologicalSpace F₁] {V₁ : M → Type
       A.ofBaseSet (V' := V₁ ×ᵇ V') fun i ↦ subset_inter (h₁ i) (h i) :=
   (rfl)
 
-/-- A section of `V ×ᵇ V'` read in a chart of `A.prod h` is the pair of its components read in the
-corresponding charts of `A` and `A.ofBaseSet h`. -/
+/-- A section of {lean}`V ×ᵇ V'` read in a chart of {lean}`A.prod h` is the pair of its components
+read in the corresponding charts of {lean}`A` and {lean}`A.ofBaseSet h`. -/
 theorem coord_prod (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet)
     (i : Fin A.n) (s : ∀ x, (V ×ᵇ V') x) (y : E) :
     (A.prod h).coord i s y =
@@ -155,11 +165,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 variable (A : FiniteBundleAtlas E M F₁ V₁)
 
-/-- The finite bundle atlas of the bundle `x ↦ V₁ x →L[𝕜] V₂ x` of continuous linear maps on the
-charts of a finite bundle atlas of `V₁`, when the closures of the chart domains also lie in the
-base sets of the preferred trivializations of `V₂`. The preferred trivialization of the hom bundle
-is built from those of `V₁` and `V₂`, with the intersection of their base sets as its base set
-(`hom_trivializationAt_baseSet`). -/
+/-- The finite bundle atlas of the bundle {lean}`fun x ↦ V₁ x →L[𝕜] V₂ x` of continuous linear maps
+on the charts of a finite bundle atlas of {lean}`V₁`, when the closures of the chart domains also
+lie in the base sets of the preferred trivializations of {lean}`V₂`. The preferred trivialization of
+the hom bundle is built from those of {lean}`V₁` and {lean}`V₂`, with the intersection of their base
+sets as its base set ({name}`hom_trivializationAt_baseSet`). -/
 @[expose, simps! n center dom]
 def hom (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet) :
     FiniteBundleAtlas E M (F₁ →L[𝕜] F₂) (fun x ↦ V₁ x →L[𝕜] V₂ x) :=
@@ -187,14 +197,14 @@ end HomImage
 
 variable (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet)
 
-/-- The chart images of `A`, as an atlas of `V₂`, lie in those of the hom atlas. -/
+/-- The chart images of {lean}`A`, as an atlas of {lean}`V₂`, lie in those of the hom atlas. -/
 theorem image_ofBaseSet_subset_image_hom (i : Fin A.n) :
     ((A.ofBaseSet h).image i : Set E) ⊆ (A.hom (𝕜 := 𝕜) h).image i :=
   SetLike.coe_subset_coe.2 ((image_ofBaseSet i).trans (image_hom i).symm).le
 
-/-- A section of the hom bundle read in a chart of `A.hom h` is its value at the corresponding
-point of `M` expressed in the preferred trivializations of `V₁` and `V₂` at the centre of the
-chart (`hom_trivializationAt_apply`). -/
+/-- A section of the hom bundle read in a chart of {lean}`A.hom (𝕜 := 𝕜) h` is its value at the
+corresponding point of {lean}`M` expressed in the preferred trivializations of {lean}`V₁` and
+{lean}`V₂` at the centre of the chart ({name}`hom_trivializationAt_apply`). -/
 theorem coord_hom (i : Fin A.n) (φ : ∀ x, V₁ x →L[𝕜] V₂ x) (y : E) :
     (A.hom h).coord i φ y =
       ContinuousLinearMap.inCoordinates F₁ V₁ F₂ V₂ (A.center i) ((A.chart i).symm y)
@@ -202,10 +212,11 @@ theorem coord_hom (i : Fin A.n) (φ : ∀ x, V₁ x →L[𝕜] V₂ x) (y : E) :
   rw [coord_def (A.hom h) i, hom_trivializationAt_apply]
   rfl
 
-/-- **Hom sections act chartwise over the base sets.** At every point `y` whose preimage under
-chart `i` lies in the base sets of the trivializations of `V₁` and `V₂` at the centre of the chart,
-applying the chart reading of a section `φ` of the hom bundle to the chart reading of a section `s`
-of `V₁` gives the chart reading of the section `x ↦ φ x (s x)` of `V₂`. -/
+/-- *Hom sections act chartwise over the base sets.* At every point {lean}`y` whose preimage under
+chart {lean}`i` lies in the base sets of the trivializations of {lean}`V₁` and {lean}`V₂` at the
+centre of the chart, applying the chart reading of a section {lean}`φ` of the hom bundle to the
+chart reading of a section {lean}`s` of {lean}`V₁` gives the chart reading of the section
+{lean}`fun x ↦ φ x (s x)` of {lean}`V₂`. -/
 theorem coord_hom_apply_of_mem_baseSet (i : Fin A.n) (φ : ∀ x, V₁ x →L[𝕜] V₂ x)
     (s : ∀ x, V₁ x) {y : E} (h₁ : (A.chart i).symm y ∈ (A.triv i).baseSet)
     (h₂ : (A.chart i).symm y ∈ (trivializationAt F₂ V₂ (A.center i)).baseSet) :
@@ -216,9 +227,9 @@ theorem coord_hom_apply_of_mem_baseSet (i : Fin A.n) (φ : ∀ x, V₁ x →L[�
     Trivialization.continuousLinearEquivAt_apply]
   rfl
 
-/-- **Hom sections act chartwise.** On the image of a chart, applying the chart reading of a
-section `φ` of the hom bundle to the chart reading of a section `s` of `V₁` gives the chart reading
-of the section `x ↦ φ x (s x)` of `V₂`. -/
+/-- *Hom sections act chartwise.* On the image of a chart, applying the chart reading of a section
+{lean}`φ` of the hom bundle to the chart reading of a section {lean}`s` of {lean}`V₁` gives the
+chart reading of the section {lean}`fun x ↦ φ x (s x)` of {lean}`V₂`. -/
 theorem coord_hom_apply (i : Fin A.n) (φ : ∀ x, V₁ x →L[𝕜] V₂ x) (s : ∀ x, V₁ x) {y : E}
     (hy : y ∈ A.image i) :
     (A.hom h).coord i φ y (A.coord i s y) = (A.ofBaseSet h).coord i (fun x ↦ φ x (s x)) y := by
@@ -226,9 +237,10 @@ theorem coord_hom_apply (i : Fin A.n) (φ : ∀ x, V₁ x →L[𝕜] V₂ x) (s 
   exact A.coord_hom_apply_of_mem_baseSet h i φ s (A.dom_subset_baseSet i hdom)
     (h i (subset_closure hdom))
 
-/-- **Change of chart for hom sections.** On the overlap of charts `i` and `i'`, the reading in
-chart `i'` of a section of the hom bundle is its reading in chart `i` at the transition point,
-precomposed with the coordinate change of `V₁` and followed by the coordinate change of `V₂`. -/
+/-- *Change of chart for hom sections.* On the overlap of charts {lean}`i` and {lean}`i'`, the
+reading in chart {lean}`i'` of a section of the hom bundle is its reading in chart {lean}`i` at the
+transition point, precomposed with the coordinate change of {lean}`V₁` and followed by the
+coordinate change of {lean}`V₂`. -/
 theorem coord_hom_eq_coordChange {i i' : Fin A.n} (φ : ∀ x, V₁ x →L[𝕜] V₂ x) {y : E}
     (hy : y ∈ A.overlap i i') :
     (A.hom h).coord i' φ y =
@@ -254,13 +266,14 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [To
 
 variable (A : FiniteBundleAtlas E M F V)
 
-/-- The charts of a finite bundle atlas of `V` as a finite bundle atlas of the tangent bundle of
-`M`. No hypothesis is needed: the preferred trivialization of the tangent bundle at a point has
-the source of the preferred chart as its base set (`TangentBundle.trivializationAt_baseSet`). -/
+/-- The charts of a finite bundle atlas of {lean}`V` as a finite bundle atlas of the tangent bundle
+of {lean}`M`. No hypothesis is needed: the preferred trivialization of the tangent bundle at a point
+has the source of the preferred chart as its base set
+({name}`TangentBundle.trivializationAt_baseSet`). -/
 abbrev tangent : FiniteBundleAtlas E M E (TangentSpace 𝓘(ℝ, E)) :=
   A.ofBaseSet A.closure_dom_subset_source
 
-/-- On the overlap of charts `i` and `i'`, the derivative of the chart transition is the
+/-- On the overlap of charts {lean}`i` and {lean}`i'`, the derivative of the chart transition is the
 coordinate change of the tangent bundle between the trivializations of the two charts. -/
 theorem fderiv_transition {i i' : Fin A.n} {y : E} (hy : y ∈ A.overlap i i') :
     fderiv ℝ (A.transition i i') y =
@@ -302,29 +315,29 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [To
 
 variable (A : FiniteBundleAtlas E M F V)
 
-/-- The finite bundle atlas of the bundle `x ↦ TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x` of `V`-valued
-one-forms on the charts of a finite bundle atlas of `V`. -/
+/-- The finite bundle atlas of the bundle {lean}`fun x ↦ TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x` of
+{lean}`V`-valued one-forms on the charts of a finite bundle atlas of {lean}`V`. -/
 abbrev tangentHom :
     FiniteBundleAtlas E M (E →L[ℝ] F) (fun x ↦ TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) :=
   A.tangent.hom A.closure_dom_subset_baseSet
 
-/-- The chart centres of the atlas of `V`-valued one-forms are those of `A`. -/
+/-- The chart centres of the atlas of {lean}`V`-valued one-forms are those of {lean}`A`. -/
 @[simp]
 theorem center_tangentHom (i : Fin A.n) : A.tangentHom.center i = A.center i :=
   (A.tangent.hom_center (𝕜 := ℝ) A.closure_dom_subset_baseSet i).trans
     (A.ofBaseSet_center A.closure_dom_subset_source i)
 
-/-- The charts of the atlas of `V`-valued one-forms are those of `A`. -/
+/-- The charts of the atlas of {lean}`V`-valued one-forms are those of {lean}`A`. -/
 @[simp]
 theorem chart_tangentHom (i : Fin A.n) : A.tangentHom.chart i = A.chart i :=
   (chart_hom (A := A.tangent) i).trans (chart_ofBaseSet i)
 
-/-- The chart images of the atlas of `V`-valued one-forms are those of `A`. -/
+/-- The chart images of the atlas of {lean}`V`-valued one-forms are those of {lean}`A`. -/
 @[simp]
 theorem image_tangentHom (i : Fin A.n) : A.tangentHom.image i = A.image i :=
   (image_hom (A := A.tangent) i).trans (image_ofBaseSet i)
 
-/-- The image of chart `i` is read from the base set of the trivialization of `V`-valued
+/-- The image of chart {lean}`i` is read from the base set of the trivialization of {lean}`V`-valued
 one-forms. -/
 theorem image_subset_target_inter_preimage_baseSet_tangentHom (i : Fin A.n) :
     (A.image i : Set E) ⊆
@@ -332,36 +345,37 @@ theorem image_subset_target_inter_preimage_baseSet_tangentHom (i : Fin A.n) :
   simpa only [image_tangentHom, chart_tangentHom] using
     A.tangentHom.image_subset_target_inter_preimage_baseSet i
 
-/-- The chart overlaps of the atlas of `V`-valued one-forms are those of `A`. -/
+/-- The chart overlaps of the atlas of {lean}`V`-valued one-forms are those of {lean}`A`. -/
 @[simp]
 theorem overlap_tangentHom (i i' : Fin A.n) : A.tangentHom.overlap i i' = A.overlap i i' :=
   (overlap_hom (A := A.tangent) i i').trans (overlap_ofBaseSet i i')
 
-/-- The chart transitions of the atlas of `V`-valued one-forms are those of `A`. -/
+/-- The chart transitions of the atlas of {lean}`V`-valued one-forms are those of {lean}`A`. -/
 @[simp]
 theorem transition_tangentHom (i i' : Fin A.n) :
     A.tangentHom.transition i i' = A.transition i i' :=
   (transition_ofBaseSet (A := A.tangent) i i').trans (transition_ofBaseSet i i')
 
-/-- The base set of the trivialization of one-forms of chart `i` consists of the points of the chart
-source in the base set of the trivialization of `V`. -/
+/-- The base set of the trivialization of one-forms of chart {lean}`i` consists of the points of the
+chart source in the base set of the trivialization of {lean}`V`. -/
 theorem mem_tangentHom_triv_baseSet_iff {i : Fin A.n} {x : M} :
     x ∈ (A.tangentHom.triv i).baseSet ↔ x ∈ (A.chart i).source ∧ x ∈ (A.triv i).baseSet := by
   simp only [hom_trivializationAt_baseSet, TangentBundle.trivializationAt_baseSet, mem_inter_iff]
   -- The centres of the one-form atlas are those of `A`, by definition.
   exact Iff.rfl
 
-/-- A `V`-valued one-form read in a chart of `A.tangentHom` is its value at the corresponding point
-of `M` expressed in the preferred trivializations of the tangent bundle and of `V` at the centre
-of the chart. -/
+/-- A {lean}`V`-valued one-form read in a chart of {lean}`A.tangentHom` is its value at the
+corresponding point of {lean}`M` expressed in the preferred trivializations of the tangent bundle
+and of {lean}`V` at the centre of the chart. -/
 theorem coord_tangentHom (i : Fin A.n) (ω : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) (y : E) :
     A.tangentHom.coord i ω y =
       ContinuousLinearMap.inCoordinates E (TangentSpace 𝓘(ℝ, E)) F V (A.center i)
         ((A.chart i).symm y) (A.center i) ((A.chart i).symm y) (ω ((A.chart i).symm y)) :=
   A.tangent.coord_hom A.closure_dom_subset_baseSet i ω y
 
-/-- On the image of a chart, applying the chart reading of a `V`-valued one-form `ω` to the chart
-reading of a vector field `v` gives the chart reading of the section `x ↦ ω x (v x)` of `V`. -/
+/-- On the image of a chart, applying the chart reading of a {lean}`V`-valued one-form {lean}`ω` to
+the chart reading of a vector field {lean}`v` gives the chart reading of the section
+{lean}`fun x ↦ ω x (v x)` of {lean}`V`. -/
 theorem coord_tangentHom_apply (i : Fin A.n) (ω : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x)
     (v : ∀ x, TangentSpace 𝓘(ℝ, E) x) {y : E} (hy : y ∈ A.image i) :
     A.tangentHom.coord i ω y (A.tangent.coord i v y) = A.coord i (fun x ↦ ω x (v x)) y :=
@@ -369,7 +383,7 @@ theorem coord_tangentHom_apply (i : Fin A.n) (ω : ∀ x, TangentSpace 𝓘(ℝ,
     (A.tangent.mem_image.2 (A.mem_image.1 hy))
 
 /-- If a one-form is differentiable at a point, its reading evaluated at a fixed model
-vector `v` is differentiable at the corresponding chart point. -/
+vector {lean}`v` is differentiable at the corresponding chart point. -/
 theorem differentiableAt_coord_tangentHom_apply
     [ContMDiffVectorBundle 1 (E →L[ℝ] F) (fun x ↦ TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) 𝓘(ℝ, E)]
     (i : Fin A.n) (v : E)
@@ -385,8 +399,8 @@ theorem differentiableAt_coord_tangentHom_apply
   rw [funext (A.tangentHom.coord_def i η), chart_tangentHom]
   exact (hd.comp y hsymm).differentiableAt.clm_apply (differentiableAt_const v)
 
-/-- For a `𝕜`-vector bundle `V`, the reading of the one-form `c • θ` in chart `i` is `c` times the
-reading of `θ`, for every scalar `c : 𝕜`. -/
+/-- For a {lean}`𝕜`-vector bundle {lean}`V`, the reading of the one-form $`c \cdot \theta` in chart
+{lean}`i` is {lean}`c` times the reading of {lean}`θ`, for every scalar $`c : \mathbb{k}`. -/
 theorem coord_tangentHom_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
     [SMulCommClass ℝ 𝕜 F] [∀ x, Module 𝕜 (V x)] [∀ x, SMulCommClass ℝ 𝕜 (V x)]
     [∀ x, ContinuousConstSMul 𝕜 (V x)] [VectorBundle 𝕜 F V] (i : Fin A.n) (c : 𝕜)
@@ -395,9 +409,10 @@ theorem coord_tangentHom_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜] [Nor
   rw [coord_tangentHom, coord_tangentHom]
   exact ContinuousLinearMap.inCoordinates_smul _ _
 
-/-- **Change of chart for one-forms.** On the overlap of charts `i` and `i'`, the reading in chart
-`i'` of a `V`-valued one-form is its reading in chart `i` at the transition point, precomposed with
-the derivative of the chart transition and followed by the coordinate change of `V`. -/
+/-- *Change of chart for one-forms.* On the overlap of charts {lean}`i` and {lean}`i'`, the reading
+in chart {lean}`i'` of a {lean}`V`-valued one-form is its reading in chart {lean}`i` at the
+transition point, precomposed with the derivative of the chart transition and followed by the
+coordinate change of {lean}`V`. -/
 theorem coord_tangentHom_eq_coordChange {i i' : Fin A.n}
     (ω : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x) {y : E} (hy : y ∈ A.overlap i i') :
     A.tangentHom.coord i' ω y =
@@ -414,9 +429,9 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] {V' : M → T
   [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V'] [VectorBundle ℝ F' V']
   [∀ x, IsTopologicalAddGroup (V' x)] [∀ x, ContinuousSMul ℝ (V' x)]
 
-/-- On the image of a chart, a one-form with values in `V ×ᵇ V'` is read in the chart of
-`A.prod h` as the pair of the readings of its two components in the charts of `A` and of
-`A.ofBaseSet h`. -/
+/-- On the image of a chart, a one-form with values in {lean}`V ×ᵇ V'` is read in the chart of
+{lean}`A.prod h` as the pair of the readings of its two components in the charts of {lean}`A` and of
+{lean}`A.ofBaseSet h`. -/
 theorem coord_tangentHom_prod
     (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet) (i : Fin A.n)
     (ω : ∀ x, TangentSpace 𝓘(ℝ, E) x →L[ℝ] (V ×ᵇ V') x) {y : E} (hy : y ∈ A.image i) :

@@ -14,6 +14,9 @@ import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.Riemannian.Section
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Gram pairings of alternating forms
@@ -25,18 +28,19 @@ fibre pairing needed to integrate inner products of differential forms without c
 orientation or replacing their continuous-alternating-map fibres.
 
 The regularity theorem works locally and at every differentiability order, for sections along an
-arbitrary map into the base (`ContMDiffWithinAt.alternatingFormInner_bundle`), such as the slices of
-a form on a product read along the projection to the second factor. The proof uses
-the smooth orthonormal frames constructed by Gram–Schmidt and the pointwise formula
-`TauCeti.alternatingFormInner_eq_sum`. The Gram inner product is then a `C^n` Riemannian metric
-on the whole bundle of alternating forms (`TauCeti.alternatingFormRiemannianMetric`), recorded as
-data so that the fibres keep their operator norm. Restricting `TauCeti.alternatingFormInner` to
-any `C^n` subbundle of alternating forms given by `C^n` local frames likewise yields an induced
-`C^n` Riemannian bundle metric (`TauCeti.alternatingFormSubbundleRiemannianMetric`).
+arbitrary map into the base ({forward}`ContMDiffWithinAt.alternatingFormInner_bundle`), such as the
+slices of a form on a product read along the projection to the second factor. The proof uses the
+smooth orthonormal frames constructed by Gram–Schmidt and the pointwise formula
+{name}`TauCeti.alternatingFormInner_eq_sum`. The Gram inner product is then a $`C^n` Riemannian
+metric on the whole bundle of alternating forms
+({forward}`TauCeti.alternatingFormRiemannianMetric`), recorded as data so that the fibres keep their
+operator norm. Restricting {name}`TauCeti.alternatingFormInner` to any $`C^n` subbundle of
+alternating forms given by $`C^n` local frames likewise yields an induced $`C^n` Riemannian bundle
+metric ({forward}`TauCeti.alternatingFormSubbundleRiemannianMetric`).
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.1.
 -/
 
@@ -60,8 +64,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {EN HN N : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN] [TopologicalSpace HN]
   {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N] {b : N → M}
 
-/-- The Gram pairing of two `C^n` sections of the real alternating-form bundle along a map
-`b : N → M` is `C^n` within a set. No orientation of the original bundle is required. -/
+/-- The Gram pairing of two $`C^n` sections of the real alternating-form bundle along a map
+$`b : N \to M` is $`C^n` within a set. No orientation of the original bundle is required. -/
 theorem ContMDiffWithinAt.alternatingFormInner_bundle
     {α β : ∀ p, V (b p) [⋀^Fin k]→L[ℝ] ℝ} {s : Set N} {x : N}
     (hα : ContMDiffWithinAt IN (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ)) n
@@ -155,8 +159,8 @@ theorem ContMDiff.alternatingFormInner_bundle
 namespace TauCeti
 
 variable (I n F V k) in
-/-- The Gram inner product `TauCeti.alternatingFormInner` on the exterior `k`-forms of a
-finite-rank `C^n` Riemannian bundle `V` is a `C^n` Riemannian metric on the bundle of
+/-- The Gram inner product {name}`TauCeti.alternatingFormInner` on the exterior {lean}`k`-forms of a
+finite-rank $`C^n` Riemannian bundle {lean}`V` is a $`C^n` Riemannian metric on the bundle of
 alternating forms, whose fibres keep their operator-norm topology. -/
 def alternatingFormRiemannianMetric [FiniteDimensional ℝ F] :
     ContMDiffRiemannianMetric I n (F [⋀^Fin k]→L[ℝ] ℝ) (fun x ↦ V x [⋀^Fin k]→L[ℝ] ℝ) :=
@@ -176,8 +180,8 @@ def alternatingFormRiemannianMetric [FiniteDimensional ℝ F] :
         fun _ v hv ↦ (alternatingFormInner_self_nonneg v).lt_of_ne'
           (mt alternatingFormInner_self_eq_zero.mp hv)⟩)
 
-/-- `TauCeti.alternatingFormRiemannianMetric` is the Gram inner product
-`TauCeti.alternatingFormInner`. -/
+/-- {name}`TauCeti.alternatingFormRiemannianMetric` is the Gram inner product
+{name}`TauCeti.alternatingFormInner`. -/
 @[simp]
 theorem alternatingFormRiemannianMetric_inner [FiniteDimensional ℝ F] (x : M)
     (v w : V x [⋀^Fin k]→L[ℝ] ℝ) :
@@ -185,9 +189,10 @@ theorem alternatingFormRiemannianMetric_inner [FiniteDimensional ℝ F] (x : M)
   rw [alternatingFormRiemannianMetric, ContMDiffRiemannianMetric.ofPositiveDefiniteSection_inner]
   rfl
 
-/-- Restricting the Gram inner product `TauCeti.alternatingFormInner` on exterior `k`-forms of a
-finite-rank `C^n` Riemannian bundle `V` to any `C^n` subbundle `W` given by `C^n` local frames
-yields an induced `C^n` Riemannian bundle metric on `W`. -/
+/-- Restricting the Gram inner product {name}`TauCeti.alternatingFormInner` on exterior
+{lean}`k`-forms of a finite-rank $`C^n` Riemannian bundle {lean}`V` to any $`C^n` subbundle
+{lean}`W` given by $`C^n` local frames yields an induced $`C^n` Riemannian bundle metric on
+{lean}`W`. -/
 def alternatingFormSubbundleRiemannianMetric
     {ι : Type*} [Fintype ι] {W : ∀ x, Submodule ℝ (V x [⋀^Fin k]→L[ℝ] ℝ)}
     (hW : HasLocalContMDiffSubbundleFrames I n (F [⋀^Fin k]→L[ℝ] ℝ) ι W) :
@@ -217,8 +222,8 @@ def alternatingFormSubbundleRiemannianMetric
         fun _ v hv ↦ (alternatingFormInner_self_nonneg v.val).lt_of_ne'
           (mt (fun h0 ↦ Subtype.ext (alternatingFormInner_self_eq_zero.mp h0)) hv)⟩)
 
-/-- `TauCeti.alternatingFormSubbundleRiemannianMetric` evaluates on `v, w ∈ W x` as the ambient
-Gram inner product `TauCeti.alternatingFormInner`. -/
+/-- {name}`TauCeti.alternatingFormSubbundleRiemannianMetric` evaluates on $`v, w \in W x` as the
+ambient Gram inner product {name}`TauCeti.alternatingFormInner`. -/
 @[simp]
 theorem alternatingFormSubbundleRiemannianMetric_inner
     {ι : Type*} [Fintype ι] {W : ∀ x, Submodule ℝ (V x [⋀^Fin k]→L[ℝ] ℝ)}

@@ -14,42 +14,47 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities on product manifolds
 
-A density `μ` at a point `x` of a manifold `M` and a density `ν` at `y ∈ N` have a product
-`TauCeti.DensityBundle.prod μ ν`, a density at `(x, y)` on `M × N`: the product of densities of
-`TauCeti.Density.prod` on `T_x M × T_y N`, read on the tangent space of the product through
-`TauCeti.Manifold.tangentSpaceProdEquiv`. On a pair of tuples of tangent vectors to the two
-factors it is the product of the values of `μ` and `ν`
-(`TauCeti.DensityBundle.prod_apply_append`). It is bilinear, and it vanishes only when a factor
-does (`TauCeti.DensityBundle.prod_eq_zero_iff`).
+A density $`\mu` at a point $`x` of a manifold $`M` and a density $`\nu` at $`y \in N` have a
+product {forward_lean}`TauCeti.DensityBundle.prod μ ν`, a density at $`(x, y)` on $`M \times N`: the
+product of densities of {name}`TauCeti.Density.prod` on $`T_x M \times T_y N`, read on the tangent
+space of the product through {name}`TauCeti.Manifold.tangentSpaceProdEquiv`. On a pair of tuples of
+tangent vectors to the two factors it is the product of the values of $`\mu` and $`\nu`
+({forward}`TauCeti.DensityBundle.prod_apply_append`). It is bilinear, and it vanishes only when a
+factor does ({forward}`TauCeti.DensityBundle.prod_eq_zero_iff`).
 
-The product of two `C^n` density sections is a `C^n` density section on `M × N`
-(`TauCeti.DensityBundle.contMDiff_prod`; pointwise, `TauCeti.DensityBundle.contMDiffAt_prod`).
-In the preferred local frames the product reads as the product of the two factor readings, up to
-a constant depending only on the model spaces
-(`TauCeti.DensityBundle.prod_apply_trivializationAt_symm`), since the inverse tangent
+The product of two $`C^n` density sections is a $`C^n` density section on $`M \times N`
+({forward}`TauCeti.DensityBundle.contMDiff_prod`; pointwise,
+{forward}`TauCeti.DensityBundle.contMDiffAt_prod`). In the preferred local frames the product reads
+as the product of the two factor readings, up to a constant depending only on the model spaces
+({forward}`TauCeti.DensityBundle.prod_apply_trivializationAt_symm`), since the inverse tangent
 trivialization of a product is the product of the inverse trivializations of the factors.
 
 On each fibre, the product of densities identifies the external tensor product
-`|Λ|_M ⊠ |Λ|_N` of the density bundles of the factors with the density bundle `|Λ|_{M × N}` of
-the product (`TauCeti.DensityBundle.externalTensorEquiv`). This identification is a smooth
-isomorphism of line bundles. In the preferred frames at a point `p₀`, induced on `|Λ|_M ⊠ |Λ|_N` by
-those of `|Λ|_M` at `p₀.1` and of `|Λ|_N` at `p₀.2`, it is multiplication by the constant
-`TauCeti.DensityBundle.prodFrameConstant E E'`, a nonzero number depending only on the model
-spaces (`TauCeti.DensityBundle.externalTensorEquiv_inFrame`; on a pure tensor `a ⊗ b`,
-`TauCeti.DensityBundle.externalTensorEquiv_tmul_inFrame`). So it and its inverse are smooth maps
-of total spaces (`TauCeti.DensityBundle.contMDiff_externalTensorEquiv`,
-`TauCeti.DensityBundle.contMDiff_externalTensorEquiv_symm`). This is what carries kernels on
-`M × N` of operators between densities on `M` and `N` to distributions on `M × N`
-(`TauCeti.BundleTest.densityExternalTensorEquiv`).
+$`|\Lambda|_M \boxtimes |\Lambda|_N` of the density bundles of the factors with the density bundle
+$`|\Lambda|_{M \times N}` of the product ({forward}`TauCeti.DensityBundle.externalTensorEquiv`).
+This identification is a smooth isomorphism of line bundles. In the preferred frames at a point
+$`p_0`, induced on $`|\Lambda|_M \boxtimes |\Lambda|_N` by those of $`|\Lambda|_M` at the first
+component of $`p_0` and of $`|\Lambda|_N` at the second component of $`p_0`, it is multiplication by
+the constant {forward}`TauCeti.DensityBundle.prodFrameConstant` of the model spaces $`E` and $`E'`,
+a nonzero number depending only on the model spaces
+({forward}`TauCeti.DensityBundle.externalTensorEquiv_inFrame`; on a pure tensor $`a \otimes b`,
+{forward}`TauCeti.DensityBundle.externalTensorEquiv_tmul_inFrame`). So it and its inverse are smooth
+maps of total spaces ({forward}`TauCeti.DensityBundle.contMDiff_externalTensorEquiv`,
+{forward}`TauCeti.DensityBundle.contMDiff_externalTensorEquiv_symm`). This is what carries kernels
+on $`M \times N` of operators between densities on $`M` and $`N` to distributions on $`M \times N`
+(({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Density")}`TauCeti.BundleTest.densityExternalTensorEquiv`)).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16, Densities.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16, Densities.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (density bundles and kernels on products of manifolds).
 -/
 
@@ -67,16 +72,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- The **product** of a density `μ` at `x ∈ M` and a density `ν` at `y ∈ N`: the density at
-`(x, y)` on `M × N` given on `T_{(x, y)} (M × N) ≃ T_x M × T_y N` by the product of densities
-`TauCeti.Density.prod`. -/
+/-- The *product* of a density {lean}`μ` at $`x \in M` and a density {lean}`ν` at $`y \in N`: the
+density at $`(x, y)` on $`M \times N` given on $`T_{(x, y)} (M \times N) \simeq T_x M \times T_y N`
+by the product of densities {name}`TauCeti.Density.prod`. -/
 def prod {x : M} {y : N} (μ : DensityBundle I M x) (ν : DensityBundle J N y) :
     DensityBundle (I.prod J) (M × N) (x, y) :=
   Density.map (Manifold.tangentSpaceProdEquiv (I := I) (J := J) (x, y)).symm.toLinearEquiv
     (Density.prod μ ν)
 
-/-- The product density reads a tuple of tangent vectors to `M × N` through
-`T_{(x, y)} (M × N) ≃ T_x M × T_y N`. -/
+/-- The product density reads a tuple of tangent vectors to $`M \times N` through
+$`T_{(x, y)} (M \times N) \simeq T_x M \times T_y N`. -/
 theorem prod_apply {x : M} {y : N} (μ : DensityBundle I M x) (ν : DensityBundle J N y)
     (v : Fin (finrank ℝ (E × E')) → TangentSpace (I.prod J) (x, y)) :
     prod μ ν v =
@@ -120,8 +125,9 @@ theorem prod_eq_zero_iff {x : M} {y : N} {μ : DensityBundle I M x} {ν : Densit
   exact Density.prod_eq_zero_iff (TauCeti.finrank_tangentSpace x) (TauCeti.finrank_tangentSpace y)
     finrank_prod.symm
 
-/-- **The product density on product frames.** On tangent vectors `(v i, 0)` followed by
-`(0, w j)`, the product of densities `μ` at `x` and `ν` at `y` takes the value `μ v * ν w`. -/
+/-- *The product density on product frames.* On tangent vectors $`(v_i, 0)` followed by $`(0, w_j)`,
+the product of densities {lean}`μ` at {lean}`x` and {lean}`ν` at {lean}`y` takes the value
+{lean}`μ v * ν w`. -/
 theorem prod_apply_append {x : M} {y : N} (μ : DensityBundle I M x) (ν : DensityBundle J N y)
     (v : Fin (finrank ℝ E) → TangentSpace I x) (w : Fin (finrank ℝ E') → TangentSpace J y) :
     prod μ ν (fun r ↦ (Manifold.tangentSpaceProdEquiv (I := I) (J := J) (x, y)).symm
@@ -132,9 +138,9 @@ theorem prod_apply_append {x : M} {y : N} (μ : DensityBundle I M x) (ν : Densi
   exact Density.prod_apply_append μ ν (TauCeti.finrank_tangentSpace x)
     (TauCeti.finrank_tangentSpace y) finrank_prod.symm v w
 
-/-- **The density line of a product manifold.** At `p ∈ M × N`, the fibre of the external tensor
-product `|Λ|_M ⊠ |Λ|_N` of the density bundles of the factors is identified with the density line
-of `M × N` by the product of densities. -/
+/-- *The density line of a product manifold.* At $`p \in M \times N`, the fibre of the external
+tensor product $`|\Lambda|_M \boxtimes |\Lambda|_N` of the density bundles of the factors is
+identified with the density line of $`M \times N` by the product of densities. -/
 def externalTensorEquiv (p : M × N) :
     ExternalTensor ℝ (DensityBundle I M) (DensityBundle J N) p ≃ₗ[ℝ]
       DensityBundle (I.prod J) (M × N) p :=
@@ -154,7 +160,7 @@ theorem externalTensorEquiv_tmul (p : M × N) (μ : DensityBundle I M p.1)
     (Density.prodTensorEquiv_tmul (TauCeti.finrank_tangentSpace p.1)
       (TauCeti.finrank_tangentSpace p.2) finrank_prod.symm μ ν)
 
-/-- The inverse of `TauCeti.DensityBundle.externalTensorEquiv` on a product of densities. -/
+/-- The inverse of {name}`TauCeti.DensityBundle.externalTensorEquiv` on a product of densities. -/
 @[simp]
 theorem externalTensorEquiv_symm_prod (p : M × N) (μ : DensityBundle I M p.1)
     (ν : DensityBundle J N p.2) :
@@ -164,15 +170,17 @@ theorem externalTensorEquiv_symm_prod (p : M × N) (μ : DensityBundle I M p.1)
 
 variable (E E') in
 /-- The constant relating the preferred frames of densities on a product to those of its factors:
-the absolute determinant of the standard basis of `E × E'` in the product of the standard bases of
-`E` and `E'` (`TauCeti.DensityBundle.prod_apply_trivializationAt_symm`). -/
+the absolute determinant of the standard basis of $`E \times E'` in the product of the standard
+bases of {lean}`E` and {lean}`E'`
+({forward}`TauCeti.DensityBundle.prod_apply_trivializationAt_symm`). -/
 noncomputable def prodFrameConstant : ℝ :=
   |(((finBasis ℝ E).prod (finBasis ℝ E')).reindex
     (finSumFinEquiv.trans (finCongr finrank_prod.symm))).det (finBasis ℝ (E × E'))|
 
 variable (E E') in
-/-- The value of `TauCeti.DensityBundle.prodFrameConstant E E'`: the absolute determinant of the
-standard basis of `E × E'` in the product of the standard bases of `E` and `E'`. -/
+/-- The value of {lean}`TauCeti.DensityBundle.prodFrameConstant E E'`: the absolute determinant of
+the standard basis of $`E \times E'` in the product of the standard bases of {lean}`E` and
+{lean}`E'`. -/
 theorem prodFrameConstant_def : prodFrameConstant E E' =
     |(((finBasis ℝ E).prod (finBasis ℝ E')).reindex
       (finSumFinEquiv.trans (finCongr finrank_prod.symm))).det (finBasis ℝ (E × E'))| :=
@@ -186,11 +194,12 @@ theorem prodFrameConstant_ne_zero : prodFrameConstant E E' ≠ 0 :=
 
 variable [IsManifold I 1 M] [IsManifold J 1 N]
 
-/-- **The product density in the preferred frames.** Near `p₀`, the product of densities at
-`p.1` and `p.2`, evaluated on the inverse local frame of the tangent bundle of `M × N` at `p₀`, is
-the product of their values on the inverse local frames of `M` at `p₀.1` and of `N` at `p₀.2`,
-times the absolute determinant `TauCeti.DensityBundle.prodFrameConstant E E'` of the standard basis
-of `E × E'` in the product of the standard bases of `E` and `E'`. -/
+/-- *The product density in the preferred frames.* Near {lean}`p₀`, the product of densities at
+{lean}`p.1` and {lean}`p.2`, evaluated on the inverse local frame of the tangent bundle of
+$`M \times N` at {lean}`p₀`, is the product of their values on the inverse local frames of {lean}`M`
+at {lean}`p₀.1` and of {lean}`N` at {lean}`p₀.2`, times the absolute determinant
+{lean}`TauCeti.DensityBundle.prodFrameConstant E E'` of the standard basis of $`E \times E'` in the
+product of the standard bases of {lean}`E` and {lean}`E'`. -/
 theorem prod_apply_trivializationAt_symm {p₀ p : M × N}
     (hp : p ∈ (chartAt (ModelProd H H') p₀).source) (μ : DensityBundle I M p.1)
     (ν : DensityBundle J N p.2) :
@@ -242,9 +251,10 @@ theorem prod_apply_trivializationAt_symm {p₀ p : M × N}
 
 variable {n : WithTop ℕ∞}
 
-/-- **Products of smooth densities are smooth.** If the density sections `μ` on `M` and `ν` on
-`N` are `C^n` at `p₀.1` and at `p₀.2`, then `(x, y) ↦ prod (μ x) (ν y)` is a density section on
-`M × N` that is `C^n` at `p₀`. -/
+/-- *Products of smooth densities are smooth.* If the density sections {lean}`μ` on {lean}`M` and
+{lean}`ν` on {lean}`N` are $`C^n` at {lean}`p₀.1` and at {lean}`p₀.2`, then
+{lean}`fun (x, y) ↦ prod (μ x) (ν y)` is a density section on $`M \times N` that is $`C^n` at
+{lean}`p₀`. -/
 theorem contMDiffAt_prod {μ : ∀ x, DensityBundle I M x} {ν : ∀ y, DensityBundle J N y}
     {p₀ : M × N} (hμ : ContMDiffAt I (I.prod 𝓘(ℝ)) n (fun x ↦ TotalSpace.mk' ℝ x (μ x)) p₀.1)
     (hν : ContMDiffAt J (J.prod 𝓘(ℝ)) n (fun y ↦ TotalSpace.mk' ℝ y (ν y)) p₀.2) :
@@ -265,8 +275,9 @@ theorem contMDiffAt_prod {μ : ∀ x, DensityBundle I M x} {ν : ∀ y, DensityB
       ((chartAt (ModelProd H H') p₀).open_source.mem_nhds (mem_chart_source _ p₀))
       fun p hp ↦ prod_apply_trivializationAt_symm hp (μ p.1) (ν p.2)
 
-/-- **Products of smooth densities are smooth.** If `μ` and `ν` are `C^n` density sections on `M`
-and on `N`, then `(x, y) ↦ prod (μ x) (ν y)` is a `C^n` density section on `M × N`. -/
+/-- *Products of smooth densities are smooth.* If {lean}`μ` and {lean}`ν` are $`C^n` density
+sections on {lean}`M` and on {lean}`N`, then {lean}`fun (x, y) ↦ prod (μ x) (ν y)` is a $`C^n`
+density section on $`M \times N`. -/
 theorem contMDiff_prod {μ : ∀ x, DensityBundle I M x} {ν : ∀ y, DensityBundle J N y}
     (hμ : ContMDiff I (I.prod 𝓘(ℝ)) n (fun x ↦ TotalSpace.mk' ℝ x (μ x)))
     (hν : ContMDiff J (J.prod 𝓘(ℝ)) n (fun y ↦ TotalSpace.mk' ℝ y (ν y))) :
@@ -277,9 +288,9 @@ theorem contMDiff_prod {μ : ∀ x, DensityBundle I M x} {ν : ∀ y, DensityBun
 
 /-! ### The density line of a product as a smooth line bundle -/
 
-/-- The preferred trivialization of `|Λ|_M ⊠ |Λ|_N` at `p₀` is the one induced by the preferred
-trivializations of `|Λ|_M` at `p₀.1` and of `|Λ|_N` at `p₀.2`, so its base set is the source of the
-chart of `M × N` at `p₀`. -/
+/-- The preferred trivialization of $`|\Lambda|_M \boxtimes |\Lambda|_N` at {lean}`p₀` is the one
+induced by the preferred trivializations of $`|\Lambda|_M` at {lean}`p₀.1` and of $`|\Lambda|_N` at
+{lean}`p₀.2`, so its base set is the source of the chart of $`M \times N` at {lean}`p₀`. -/
 theorem baseSet_trivializationAt_externalTensor (p₀ : M × N) :
     (trivializationAt (ProjectiveTensor ℝ ℝ ℝ)
       (ExternalTensor ℝ (DensityBundle I M) (DensityBundle J N)) p₀).baseSet =
@@ -288,10 +299,11 @@ theorem baseSet_trivializationAt_externalTensor (p₀ : M × N) :
     baseSet_trivializationAt, baseSet_trivializationAt, prodChartedSpace_chartAt,
     OpenPartialHomeomorph.prod_source]
 
-/-- **The density line of a product in the preferred frames.** Near `p₀`, in the preferred frames
-at `p₀` of `|Λ|_M ⊠ |Λ|_N`, with model fibre `ℝ ⊗ ℝ`, and of `|Λ|_{M × N}`, with model fibre `ℝ`,
-the identification `TauCeti.DensityBundle.externalTensorEquiv` is `a ⊗ b ↦ c a b` for the constant
-`c = TauCeti.DensityBundle.prodFrameConstant E E'`. -/
+/-- *The density line of a product in the preferred frames.* Near {lean}`p₀`, in the preferred
+frames at {lean}`p₀` of $`|\Lambda|_M \boxtimes |\Lambda|_N`, with model fibre
+$`\mathbb{R} \otimes \mathbb{R}`, and of $`|\Lambda|_{M \times N}`, with model fibre $`\mathbb{R}`,
+the identification {name}`TauCeti.DensityBundle.externalTensorEquiv` is $`a \otimes b \mapsto c a b`
+for the constant $`c` equal to {lean}`TauCeti.DensityBundle.prodFrameConstant E E'`. -/
 theorem externalTensorEquiv_inFrame {p₀ p : M × N}
     (hp : p ∈ (chartAt (ModelProd H H') p₀).source)
     (u : ExternalTensor ℝ (DensityBundle I M) (DensityBundle J N) p) :
@@ -326,10 +338,13 @@ theorem externalTensorEquiv_inFrame {p₀ p : M × N}
     exact prod_apply_trivializationAt_symm hp μ ν
   | add u v hu hv => simp only [map_add, hu, hv, mul_add]
 
-/-- **The product of two densities in the preferred frames.** Near `p₀`, the preferred frame of
-`|Λ|_{M × N}` at `p₀` reads the product of `a ∈ |Λ|_M p.1` and `b ∈ |Λ|_N p.2` as `c` times the
-product of the readings of `a` and `b` in the preferred frames at `p₀.1` and `p₀.2`, for the
-constant `c = TauCeti.DensityBundle.prodFrameConstant E E'`. -/
+/-- *The product of two densities in the preferred frames.* Near {lean}`p₀`, the preferred frame of
+$`|\Lambda|_{M \times N}` at {lean}`p₀` reads the product of $`a` in the fibre of
+$`|\Lambda|_M` at the first component of $`p` and $`b` in the fibre of $`|\Lambda|_N` at the
+second component of $`p` as $`c` times the product of the readings of
+{lean}`a` and {lean}`b` in the preferred frames at {lean}`p₀.1` and {lean}`p₀.2`, for the constant
+$`c` equal to {lean}`TauCeti.DensityBundle.prodFrameConstant E E'`.
+-/
 theorem externalTensorEquiv_tmul_inFrame {p₀ p : M × N}
     (hp : p ∈ (chartAt (ModelProd H H') p₀).source) (a : DensityBundle I M p.1)
     (b : DensityBundle J N p.2) :
@@ -344,9 +359,10 @@ theorem externalTensorEquiv_tmul_inFrame {p₀ p : M × N}
   rw [externalTensorEquiv_inFrame hp, ExternalTensor.trivializationAt_eq,
     Trivialization.externalTensor_apply_mk_tmul hp', ProjectiveTensor.lid_tmul, smul_eq_mul]
 
-/-- **The inverse identification in the preferred frames.** Near `p₀`, in the preferred frames at
-`p₀`, the inverse of `TauCeti.DensityBundle.externalTensorEquiv` is `a ↦ c⁻¹ a (1 ⊗ 1)` for the
-constant `c = TauCeti.DensityBundle.prodFrameConstant E E'`. -/
+/-- *The inverse identification in the preferred frames.* Near {lean}`p₀`, in the preferred frames
+at {lean}`p₀`, the inverse of {name}`TauCeti.DensityBundle.externalTensorEquiv` is
+$`a \mapsto c^{-1} a (1 \otimes 1)` for the constant
+$`c` equal to {lean}`TauCeti.DensityBundle.prodFrameConstant E E'`. -/
 theorem externalTensorEquiv_symm_inFrame {p₀ p : M × N}
     (hp : p ∈ (chartAt (ModelProd H H') p₀).source) (μ : DensityBundle (I.prod J) (M × N) p) :
     (trivializationAt (ProjectiveTensor ℝ ℝ ℝ)
@@ -358,9 +374,9 @@ theorem externalTensorEquiv_symm_inFrame {p₀ p : M × N}
     ← (externalTensorEquiv p).apply_symm_apply μ, externalTensorEquiv_inFrame hp,
     LinearEquiv.apply_symm_apply, inv_mul_cancel_left₀ prodFrameConstant_ne_zero]
 
-/-- **The product of densities is smooth.** The identification
-`TauCeti.DensityBundle.externalTensorEquiv` of `|Λ|_M ⊠ |Λ|_N` with `|Λ|_{M × N}` is a smooth map
-of total spaces. -/
+/-- *The product of densities is smooth.* The identification
+{name}`TauCeti.DensityBundle.externalTensorEquiv` of $`|\Lambda|_M \boxtimes |\Lambda|_N` with
+$`|\Lambda|_{M \times N}` is a smooth map of total spaces. -/
 theorem contMDiff_externalTensorEquiv :
     ContMDiff ((I.prod J).prod 𝓘(ℝ, ProjectiveTensor ℝ ℝ ℝ)) ((I.prod J).prod 𝓘(ℝ)) n
       (fun q : TotalSpace (ProjectiveTensor ℝ ℝ ℝ)
@@ -373,9 +389,9 @@ theorem contMDiff_externalTensorEquiv :
     fun p₀ _ hp _ ↦ (externalTensorEquiv_inFrame
       ((baseSet_trivializationAt_externalTensor (I := I) (J := J) p₀) ▸ hp.1) _).trans (by simp)
 
-/-- **The splitting of densities on a product is smooth.** The inverse of the identification
-`TauCeti.DensityBundle.externalTensorEquiv` of `|Λ|_M ⊠ |Λ|_N` with `|Λ|_{M × N}` is a smooth map
-of total spaces. -/
+/-- *The splitting of densities on a product is smooth.* The inverse of the identification
+{name}`TauCeti.DensityBundle.externalTensorEquiv` of $`|\Lambda|_M \boxtimes |\Lambda|_N` with
+$`|\Lambda|_{M \times N}` is a smooth map of total spaces. -/
 theorem contMDiff_externalTensorEquiv_symm :
     ContMDiff ((I.prod J).prod 𝓘(ℝ)) ((I.prod J).prod 𝓘(ℝ, ProjectiveTensor ℝ ℝ ℝ)) n
       (fun q : TotalSpace ℝ (DensityBundle (I.prod J) (M × N)) ↦

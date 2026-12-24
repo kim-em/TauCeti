@@ -9,19 +9,22 @@ public import TauCeti.Analysis.Normed.Module.TensorProduct.Associator
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # A point twist as a tensor product with the point line
 
 For either sign, tensoring a vector bundle with the signed twist of the trivial complex line
-identifies each fibre with that of the signed point twist of the vector bundle. In local
-coordinates the identification sends a pure tensor to the scalar multiple of its vector.
-The comparison is a diffeomorphism for every differentiability order, including the analytic
-order. For the negative sign the square with the inclusions commutes on every tensor. The
-once-twisted trivial line is the line of a singleton signed divisor in `TauCeti.divisorCore`.
+identifies each fibre with that of the signed point twist of the vector bundle. In local coordinates
+the identification sends a pure tensor to the scalar multiple of its vector. The comparison is a
+diffeomorphism for every differentiability order, including the analytic order. For the negative
+sign the square with the inclusions commutes on every tensor. The once-twisted trivial line is the
+line of a singleton signed divisor in
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Divisor")}`TauCeti.divisorCore`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public noncomputable section
@@ -41,8 +44,8 @@ local notation "Twist" => signedPointTwistCore F E
 local notation "PF" => ProjectiveTensor ℂ F ℂ
 
 variable (F E) in
-/-- The tensor of a fibre of `E` with the signed point line identifies with the corresponding
-fibre of the signed point twist of `E`. -/
+/-- The tensor of a fibre of {lean}`E` with the signed point line identifies with the corresponding
+fibre of the signed point twist of {lean}`E`. -/
 def signedPointTwistTensorEquiv (x : X) (s : Bool) (z : X) :
     (E z ⊗[ℂ] (PointLine x s).Fiber z) ≃ₗ[ℂ] (Twist x s).Fiber z :=
   (TensorProduct.rid ℂ (E z)).trans

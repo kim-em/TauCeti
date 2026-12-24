@@ -8,69 +8,81 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ConnectionLaplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.SelfAdjoint
 public import TauCeti.MeasureTheory.Function.LpSection.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The domain of the rough Laplacian of a Hermitian bundle is `H²`
+# The domain of the rough Laplacian of a Hermitian bundle is $`H^2`
 
-Let `M` be a closed manifold modelled on `ℝⁿ` with a smooth Riemannian metric and its Riemannian
-volume `dV`, let `E` be a smooth complex vector bundle over `M` with a Hermitian metric whose real
-part is a smooth Riemannian metric, and let `∇` be a complex-linear connection on `E` which is
-metric for that real part. The rough Laplacian `∇*∇` has two self-adjoint realizations on `L²(E)`:
+Let $`M` be a closed manifold modelled on $`\mathbb{R}^n` with a smooth Riemannian metric and its
+Riemannian volume $`dV`, let $`E` be a smooth complex vector bundle over $`M` with a Hermitian
+metric whose real part is a smooth Riemannian metric, and let $`\nabla` be a complex-linear
+connection on $`E` which is metric for that real part. The rough Laplacian $`\nabla^*\nabla` has two
+self-adjoint realizations on $`L^2(E)`:
 
-* the **form realization** `CovariantDerivative.SobolevH1.roughLaplacian ∇`, the operator of the
-  energy form `Q(σ, τ) = ∫ ⟪∇σ, ∇τ⟫ dV` on the Sobolev space `H¹(E)` of `∇`, on the real space
-  `L²(E)` of the underlying real bundle with the real parts of the Hermitian inner products; its
-  domain is the maximal weak domain `{f ∈ H¹(E) | v ↦ Q(f, v) is L²-bounded}`;
-* the **`H²` realization** `TauCeti.sectionChartSobolevRealization` of the complex-linear operator
-  `∇*∇` (`CovariantDerivative.complexSmoothRoughLaplacian`), an elliptic classical
-  pseudodifferential operator of order `2`, on the complex space `L²(E)`, whose domain is the
-  Sobolev space `H²(M; E)` of chart and frame data (`TauCeti.sectionChartSobolevSpace`).
+* the *form realization* {name}`CovariantDerivative.SobolevH1.roughLaplacian` $`\nabla`, the
+  operator of the energy form
+  $`Q(\sigma, \tau) = \int \langle \nabla\sigma, \nabla\tau \rangle \, dV` on the Sobolev space
+  $`H^1(E)` of $`\nabla`, on the real space $`L^2(E)` of the underlying real bundle with the real
+  parts of the Hermitian inner products; its domain is the maximal weak domain
+  $`\{f \in H^1(E) \mid v \mapsto Q(f, v) \text{ is } L^2\text{-bounded}\}`;
+* the *$`H^2` realization* {name}`TauCeti.sectionChartSobolevRealization` of the complex-linear
+  operator $`\nabla^*\nabla` ({name}`CovariantDerivative.complexSmoothRoughLaplacian`), an elliptic
+  classical pseudodifferential operator of order $`2`, on the complex space $`L^2(E)`, whose domain
+  is the Sobolev space $`H^2(M; E)` of chart and frame data
+  ({name}`TauCeti.sectionChartSobolevSpace`).
 
-The real and complex spaces `L²(E)` have the same elements (`TauCeti.LpSection.complexToReal`).
-This file shows that the two realizations are the same operator: a pair `(f, g)` of `L²` sections
-lies on the graph of the form realization exactly when it lies on the graph of the `H²` realization
-(`SobolevH1.mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization`, in the
-namespace `CovariantDerivative`). In particular the domain of the form realization is exactly
-`H²(M; E)` (`SobolevH1.mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq`),
-where the form realization takes the values of the `H²` realization
-(`CovariantDerivative.SobolevH1.roughLaplacian_complexToReal`). So the energy-form construction and
-the pseudodifferential construction of the Laplace-type operator `∇*∇` give the same analytic
-object.
+The real and complex spaces $`L^2(E)` have the same elements
+({name}`TauCeti.LpSection.complexToReal`). This file shows that the two realizations are the same
+operator: a pair $`(f, g)` of $`L^2` sections lies on the graph of the form realization exactly when
+it lies on the graph of the $`H^2` realization
+({forward (full := CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization)}`SobolevH1.mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization`,
+in the namespace {name}`CovariantDerivative`). In particular the domain of the form realization is
+exactly $`H^2(M; E)`
+({forward (full := CovariantDerivative.SobolevH1.mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq)}`SobolevH1.mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq`),
+where the form realization takes the values of the $`H^2` realization
+({forward}`CovariantDerivative.SobolevH1.roughLaplacian_complexToReal`). So the energy-form
+construction and the pseudodifferential construction of the Laplace-type operator $`\nabla^*\nabla`
+give the same analytic object.
 
 ## The argument
 
 Both inclusions come from self-adjointness, together with elliptic regularity, as for the scalar
 Laplacian
-(`TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization`).
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sobolev.H2")}`TauCeti.Manifold.SobolevH1.mem_graph_negLaplacian_iff_mem_graph_chartSobolevRealization`).
 
-* If `(f, g)` lies on the graph of the form realization, then `f` is a weak solution of
-  `∇*∇ f = g`: since the form realization is symmetric and agrees with `∇*∇` on smooth sections,
-  `re ⟪f, ∇*∇ u⟫ = re ⟪g, u⟫` for every smooth section `u`, and applying this to `i u` gives the
-  imaginary parts, since `∇*∇` is complex linear. Elliptic regularity for weak `L²` solutions
-  (`IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_forall_inner_eq`, in
-  the namespace `TauCeti`) puts `f` in `H²(M; E)`, and since the `H²` realization is symmetric its
-  value at `f` is `g`.
-* Conversely let `(f, g)` lie on the graph of the `H²` realization. For every `h` in the domain of
-  the form realization, the first step and the symmetry of the `H²` realization give
-  `re ⟪∇*∇ h, f⟫ = re ⟪h, g⟫`, so `f` lies in the domain of the adjoint of the form realization,
-  with value `g`, and the form realization is self-adjoint.
+* If $`(f, g)` lies on the graph of the form realization, then $`f` is a weak solution of
+  $`\nabla\cdot\nabla f = g`: since the form realization is symmetric and agrees with
+  $`\nabla^*\nabla` on smooth sections,
+  $`\operatorname{re} \langle f, \nabla^*\nabla u \rangle = \operatorname{re} \langle g, u \rangle`
+  for every smooth section $`u`, and applying this to $`i u` gives the imaginary parts, since
+  $`\nabla^*\nabla` is complex linear. Elliptic regularity for weak $`L^2` solutions
+  ({name (full := TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_forall_inner_eq)}`IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_forall_inner_eq`,
+  in the namespace TauCeti) puts $`f` in $`H^2(M; E)`, and since the $`H^2` realization is symmetric
+  its value at $`f` is $`g`.
+* Conversely let $`(f, g)` lie on the graph of the $`H^2` realization. For every $`h` in the domain
+  of the form realization, the first step and the symmetry of the $`H^2` realization give
+  $`\operatorname{re} \langle \nabla^*\nabla h, f \rangle = \operatorname{re} \langle h, g \rangle`,
+  so $`f` lies in the domain of the adjoint of the form realization, with value $`g`, and the form
+  realization is self-adjoint.
 
 ## Main results
 
-All in the namespace `CovariantDerivative.SobolevH1`:
+All in the namespace {name}`CovariantDerivative.SobolevH1`:
 
-* `mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization`: the form realization of
-  `∇*∇` is its `H²` realization.
-* `mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq`: the domain of the form
-  realization is `H²(M; E)`.
-* `roughLaplacian_complexToReal`: on its domain, the form realization takes the values of the `H²`
-  realization.
+* {forward (full := CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization)}`mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization`:
+  the form realization of $`\nabla^*\nabla` is its $`H^2` realization.
+* {forward (full := CovariantDerivative.SobolevH1.mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq)}`mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq`:
+  the domain of the form realization is $`H^2(M; E)`.
+* {forward (full := CovariantDerivative.SobolevH1.roughLaplacian_complexToReal)}`roughLaplacian_complexToReal`:
+  on its domain, the form realization takes the values of the $`H^2` realization.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
-  Chapter I, §8 (elliptic operators on a compact manifold as self-adjoint operators in `L²`).
-* T. Kato, *Perturbation Theory for Linear Operators*, Chapter VI, §2 (the operator of a closed
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
+  Chapter I, §8 (elliptic operators on a compact manifold as self-adjoint operators in $`L^2`).
+* T. Kato, _Perturbation Theory for Linear Operators_, Chapter VI, §2 (the operator of a closed
   form).
 -/
 
@@ -124,8 +136,8 @@ local instance instIsContMDiffRiemannianBundleOneTangentSpaceRoughLaplacianH2 :
 /-! ### Smooth sections -/
 
 include hE hcov in
-/-- The value in the real `L²` space of the class of the complex rough Laplacian of a smooth
-section `u` is the value of the form realization at the class of `u`. -/
+/-- The value in the real $`L^2` space of the class of the complex rough Laplacian of a smooth
+section {lean}`u` is the value of the form realization at the class of {lean}`u`. -/
 private theorem mem_graph_roughLaplacian_complexToReal_toLp
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -150,10 +162,11 @@ private theorem mem_graph_roughLaplacian_complexToReal_toLp
   exact mem_graph_roughLaplacian_toLp_ofSmooth hcov u
 
 include hE hcov in
-/-- **A pair on the graph of the form realization is a weak solution.** If `(f, g)` lies on the
-graph of the form realization of `∇*∇`, then `⟪f, ∇*∇ u⟫ = ⟪g, u⟫` in the complex `L²(E)` for every
-smooth section `u`. The real parts come from the symmetry of the form realization, and the
-imaginary parts from the real parts at `i u`. -/
+/-- *A pair on the graph of the form realization is a weak solution.* If $`(f, g)` lies on the graph
+of the form realization of $`\nabla^*\nabla`, then
+$`\langle f, \nabla^*\nabla u \rangle = \langle g, u \rangle` in the complex $`L^2(E)` for every
+smooth section {lean}`u`. The real parts come from the symmetry of the form realization, and the
+imaginary parts from the real parts at $`i u`. -/
 private theorem inner_toLp_complexSmoothRoughLaplacian_eq_of_mem_graph
     {f g : LpSection ℂ V E 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)}
     (h : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -188,9 +201,9 @@ private theorem inner_toLp_complexSmoothRoughLaplacian_eq_of_mem_graph
 /-! ### The two realizations of the rough Laplacian -/
 
 include hE hcov in
-/-- **The form realization lies in the `H²` realization.** If `(f, g)` lies on the graph of the
-form realization of `∇*∇`, then `f` lies in `H²(M; E)` and the `H²` realization of `∇*∇` sends it
-to `g`. -/
+/-- *The form realization lies in the $`H^2` realization.* If $`(f, g)` lies on the graph of the
+form realization of $`\nabla^*\nabla`, then {lean}`f` lies in $`H^2(M; E)` and the $`H^2`
+realization of $`\nabla^*\nabla` sends it to {lean}`g`. -/
 private theorem mem_graph_sectionChartSobolevRealization_of_mem_graph_roughLaplacian
     {f g : LpSection ℂ V E 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)}
     (h : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -229,13 +242,14 @@ private theorem mem_graph_sectionChartSobolevRealization_of_mem_graph_roughLapla
   exact hsymm.trans (hweak u)
 
 include hE hcov in
-/-- **The form realization of `∇*∇` is its `H²` realization.** On a closed manifold modelled on
-`ℝⁿ` with a smooth Riemannian metric, let `∇` be a complex-linear connection on a Hermitian bundle
-`E`, metric for the real part of the Hermitian metric. A pair `(f, g)` of `L²` sections lies on the
-graph of the operator of the energy form `∫ ⟪∇σ, ∇τ⟫ dV` of `∇`, on the real space `L²(E)` with the
-real parts of the Hermitian inner products, exactly when it lies on the graph of the realization of
-the complex-linear operator `∇*∇` with domain the Sobolev space `H²(M; E)` of chart and frame
-data. -/
+/-- *The form realization of $`\nabla^*\nabla` is its $`H^2` realization.* On a closed manifold
+modelled on $`\mathbb{R}^n` with a smooth Riemannian metric, let $`\nabla` be a complex-linear
+connection on a Hermitian bundle {lean}`E`, metric for the real part of the Hermitian metric. A pair
+$`(f, g)` of $`L^2` sections lies on the graph of the operator of the energy form
+$`\int \langle \nabla\sigma, \nabla\tau \rangle \, dV` of $`\nabla`, on the real space $`L^2(E)`
+with the real parts of the Hermitian inner products, exactly when it lies on the graph of the
+realization of the complex-linear operator $`\nabla^*\nabla` with domain the Sobolev space
+$`H^2(M; E)` of chart and frame data. -/
 theorem mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization
     {f g : LpSection ℂ V E 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -274,11 +288,12 @@ theorem mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization
   rw [h₁, h₂, hsymm, hAz]
 
 include hJ hE hcov in
-/-- **The domain of the form realization of `∇*∇` is `H²`.** On a closed manifold modelled on `ℝⁿ`
-with a smooth Riemannian metric, for a complex-linear connection `∇` on a Hermitian bundle `E`,
-metric for the real part of the Hermitian metric, an `L²` section lies in the domain of the
-operator of the energy form `∫ ⟪∇σ, ∇τ⟫ dV` exactly when it lies in the Sobolev space `H²(M; E)` of
-chart and frame data. -/
+/-- *The domain of the form realization of $`\nabla^*\nabla` is $`H^2`.* On a closed manifold
+modelled on $`\mathbb{R}^n` with a smooth Riemannian metric, for a complex-linear connection
+$`\nabla` on a Hermitian bundle {lean}`E`, metric for the real part of the Hermitian metric, an
+$`L^2` section lies in the domain of the operator of the energy form
+$`\int \langle \nabla\sigma, \nabla\tau \rangle \, dV` exactly when it lies in the Sobolev space
+$`H^2(M; E)` of chart and frame data. -/
 theorem mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq
     {f : LpSection ℂ V E 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -313,9 +328,11 @@ theorem mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq
         hρ b hψ hρψ).2 (A.mem_graph ⟨f, hf⟩))
 
 include hE hcov in
-/-- **The form realization of `∇*∇` on its domain is the `H²` realization.** For `f` in the domain
-`H²(M; E)` of the realization of the complex-linear operator `∇*∇`, the operator of the energy form
-`∫ ⟪∇σ, ∇τ⟫ dV` takes at `f` the value of that realization. -/
+/-- *The form realization of $`\nabla^*\nabla` on its domain is the $`H^2` realization.* For
+{lean}`f` in the domain $`H^2(M; E)` of the realization of the complex-linear operator
+$`\nabla^*\nabla`, the operator of the energy form
+$`\int \langle \nabla\sigma, \nabla\tau \rangle \, dV` takes at {lean}`f` the value of that
+realization. -/
 theorem roughLaplacian_complexToReal
     (f : (sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t ρ hρ b hψ
       hρψ he ψ t ρ hρ b hψ hρψ

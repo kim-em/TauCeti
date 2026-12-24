@@ -14,58 +14,66 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Reg
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Commutator
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian as a differential operator on smooth sections
 
-Let `∇` be a smooth connection on a smooth vector bundle `V` over a manifold `M` with a smooth
-Riemannian metric, and `∇ᵀ` a smooth connection on the tangent bundle. The rough Laplacian
-`∇*∇ σ = -tr_g ∇²σ` (`CovariantDerivative.roughLaplacian`) of a smooth section `σ` is again a
-smooth section (`CovariantDerivative.contMDiff_roughLaplacian`): near a point `x` it is the finite
-sum `-∑ᵢ ∇²σ(Fᵢ, Dᵢ)` over the chart frame `Fᵢ` and its metric-dual frame `Dᵢ`, which depend
-smoothly on the point. So `∇*∇` is a real-linear endomorphism of the smooth sections
-(`CovariantDerivative.smoothRoughLaplacian`), the operator on the carrier
-`Γ(V) →ₗ[ℝ] Γ(V)` of differential operators between sections, principal symbols and formal
-adjoints.
+Let $`\nabla` be a smooth connection on a smooth vector bundle $`V` over a manifold $`M` with a
+smooth Riemannian metric, and $`\nabla^T` a smooth connection on the tangent bundle. The rough
+Laplacian $`\nabla^*\nabla \sigma = -\operatorname{tr}_g \nabla^2\sigma`
+({name}`CovariantDerivative.roughLaplacian`) of a smooth section $`\sigma` is again a smooth section
+({forward}`CovariantDerivative.contMDiff_roughLaplacian`): near a point $`x` it is the finite sum
+$`-\sum_i \nabla^2\sigma(F_i, D_i)` over the chart frame $`F_i` and its metric-dual frame $`D_i`,
+which depend smoothly on the point. So $`\nabla^*\nabla` is a real-linear endomorphism of the smooth
+sections ({forward}`CovariantDerivative.smoothRoughLaplacian`), the operator on the carrier
+$`\Gamma(V) \to_{\mathbb{R}} \Gamma(V)` of differential operators between sections,
+principal symbols and formal adjoints.
 
 On this carrier it is a differential operator of order at most two in Grothendieck's sense
-(`TauCeti.differentialOperators`): its double commutators with multiplication by smooth
-functions `f` and `g` are multiplication by `-2 ⟪grad f, grad g⟫`
-(`CovariantDerivative.roughLaplacian_smul_smul_sub`), an operator of order zero. Hence its
-geometric principal symbol (`TauCeti.sectionPrincipalSymbol`) is
+({name}`TauCeti.differentialOperators`): its double commutators with multiplication by smooth
+functions $`f` and $`g` are multiplication by
+$`-2 \langle \operatorname{grad} f, \operatorname{grad} g\rangle`
+({name}`CovariantDerivative.roughLaplacian_smul_smul_sub`), an operator of order zero. Hence its
+geometric principal symbol ({name}`TauCeti.sectionPrincipalSymbol`) is
 
-`σ_geom(∇*∇)(ξ) = -‖ξ‖² Id`,
+$`\sigma_{\mathrm{geom}}(\nabla^*\nabla)(\xi) = -\|\xi\|^2 \operatorname{Id}`,
 
-equivalently `σ_F(∇*∇)(ξ) = ‖ξ‖² Id` in the Fourier convention, where `∂ⱼ` has symbol `i ξⱼ`.
-This is the symbol of an operator of Laplace type with constant `1`
-(`CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`). For a metric connection
-`∇`, the Levi-Civita connection `∇ᵀ` and a manifold without boundary, the energy identity makes
-`∇*∇` its own formal adjoint for the Riemannian volume
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian`).
+equivalently $`\sigma_F(\nabla^*\nabla)(\xi) = \|\xi\|^2 \operatorname{Id}` in the Fourier
+convention, where $`\partial_j` has symbol $`i \xi_j`. This is the symbol of an operator of Laplace
+type with constant $`1` ({forward}`CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`).
+For a metric connection $`\nabla`, the Levi-Civita connection $`\nabla^T` and a manifold without
+boundary, the energy identity makes $`\nabla^*\nabla` its own formal adjoint for the Riemannian
+volume ({forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian`).
 
 ## Main definitions and results
 
-* `CovariantDerivative.contMDiff_roughLaplacian`: the rough Laplacian of every section is smooth.
-* `CovariantDerivative.smoothRoughLaplacian`: the rough Laplacian as a real-linear endomorphism of
-  the smooth sections.
-* `CovariantDerivative.smulCommutator_smoothRoughLaplacian_apply`: with the Levi-Civita
-  connection on the tangent bundle, the commutators `[∇*∇, f] σ = -2 ∇_{grad f} σ - (Δ f) σ`.
-* `CovariantDerivative.smulCommutator_smulCommutator_smoothRoughLaplacian_apply`: the double
-  commutators `[[∇*∇, f], g] σ = -2 ⟪grad f, grad g⟫ σ`.
-* `CovariantDerivative.smoothRoughLaplacian_mem_differentialOperators_two`: `∇*∇` has order at
-  most two.
-* `CovariantDerivative.sectionPrincipalSymbol_smoothRoughLaplacian`: its geometric principal
-  symbol is `ξ ↦ -‖ξ‖² Id`.
-* `CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`: `∇*∇` is of Laplace type with
-  constant `1`.
-* `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian`: for a metric
-  connection, `∇*∇` is formally self-adjoint for the Riemannian volume.
+* {forward}`CovariantDerivative.contMDiff_roughLaplacian`: the rough Laplacian of every section is
+  smooth.
+* {forward}`CovariantDerivative.smoothRoughLaplacian`: the rough Laplacian as a real-linear
+  endomorphism of the smooth sections.
+* {forward}`CovariantDerivative.smulCommutator_smoothRoughLaplacian_apply`: with the Levi-Civita
+  connection on the tangent bundle, the commutators
+  $`[\nabla^*\nabla, f] \sigma = -2 \nabla_{\operatorname{grad} f} \sigma - (\Delta f) \sigma`.
+* {forward}`CovariantDerivative.smulCommutator_smulCommutator_smoothRoughLaplacian_apply`: the
+  double commutators
+  $`[[\nabla^*\nabla, f], g] \sigma = -2 \langle \operatorname{grad} f, \operatorname{grad} g\rangle \sigma`.
+* {forward}`CovariantDerivative.smoothRoughLaplacian_mem_differentialOperators_two`:
+  $`\nabla^*\nabla` has order at most two.
+* {forward}`CovariantDerivative.sectionPrincipalSymbol_smoothRoughLaplacian`: its geometric
+  principal symbol is $`\xi \mapsto -\|\xi\|^2 \operatorname{Id}`.
+* {forward}`CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`: $`\nabla^*\nabla` is of
+  Laplace type with constant $`1`.
+* {forward}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian`: for a
+  metric connection, $`\nabla^*\nabla` is formally self-adjoint for the Riemannian volume.
 
 ## References
 
-* P. B. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, in Handbook of
+* P. B. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, in Handbook of
   Global Analysis, Elsevier, 2008, §2 (the rough Laplacian is of Laplace type).
-* N. Berline, E. Getzler, M. Vergne, *Heat Kernels and Dirac Operators*, Springer, 1992, §2.1
+* N. Berline, E. Getzler, M. Vergne, _Heat Kernels and Dirac Operators_, Springer, 1992, §2.1
   (generalized Laplacians and connection Laplacians).
 -/
 
@@ -96,9 +104,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
   [ContMDiffCovariantDerivative covT ∞]
 
-/-- **The rough Laplacian is smooth.** For a smooth connection `∇` on `V`, a smooth connection
-`∇ᵀ` on the tangent bundle and a smooth metric, the rough Laplacian `∇*∇ σ` of every section `σ`
-is a smooth section; it is zero when `σ` is not smooth. -/
+/-- *The rough Laplacian is smooth.* For a smooth connection $`\nabla` on {lean}`V`, a smooth
+connection $`\nabla^T` on the tangent bundle and a smooth metric, the rough Laplacian
+$`\nabla\cdot\nabla \sigma` of every section {lean}`σ` is a smooth section; it is zero when
+{lean}`σ` is not smooth. -/
 theorem contMDiff_roughLaplacian (σ : Π y : M, V y) :
     CMDiff ∞ (T% (cov.roughLaplacian covT σ)) := by
   by_cases hσ : CMDiff ∞ (T% σ)
@@ -128,9 +137,10 @@ theorem contMDiff_roughLaplacian (σ : Π y : M, V y) :
   rw [roughLaplacian_eq_neg_sum_chartDualFrame cov covT x (by simpa using hy)]
   simp [secondCovariantDerivative_eq_hom_apply cov covT hσ, Fr, D]
 
-/-- The rough Laplacian `∇*∇ σ = -tr_g ∇²σ` (`CovariantDerivative.roughLaplacian`) of a smooth
-connection `∇` on `V`, built with a smooth connection `∇ᵀ` on the tangent bundle, as a real-linear
-endomorphism of the smooth sections of `V`. -/
+/-- The rough Laplacian $`\nabla^*\nabla \sigma = -\operatorname{tr}_g \nabla^2\sigma`
+({name}`CovariantDerivative.roughLaplacian`) of a smooth connection $`\nabla` on {lean}`V`, built
+with a smooth connection $`\nabla^T` on the tangent bundle, as a real-linear endomorphism of the
+smooth sections of {lean}`V`. -/
 def smoothRoughLaplacian : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯ where
   toFun σ := ⟨cov.roughLaplacian covT σ, cov.contMDiff_roughLaplacian covT σ⟩
   map_add' σ τ := ContMDiffSection.ext fun x ↦ by
@@ -142,10 +152,12 @@ theorem smoothRoughLaplacian_apply (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :
     cov.smoothRoughLaplacian covT σ x = cov.roughLaplacian covT σ x :=
   (rfl)
 
-/-- **The commutator of the rough Laplacian with multiplication.** With the Levi-Civita connection
-on the tangent bundle, `[∇*∇, f] σ = ∇*∇(f σ) - f ∇*∇ σ = -2 ∇_{grad f} σ - (Δ f) σ`, where
-`Δ = div ∘ grad` is the Laplace–Beltrami operator. The leading part `-2 ∇_{grad f}` of this
-first-order operator is where the connection `∇` enters. -/
+/-- *The commutator of the rough Laplacian with multiplication.* With the Levi-Civita connection on
+the tangent bundle,
+$`[\nabla^*\nabla, f] \sigma = \nabla^*\nabla(f \sigma) - f \nabla^*\nabla \sigma = -2 \nabla_{\operatorname{grad} f} \sigma - (\Delta f) \sigma`,
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is the Laplace–Beltrami operator. The
+leading part $`-2 \nabla_{\operatorname{grad} f}` of this first-order operator is where the
+connection $`\nabla` enters. -/
 theorem smulCommutator_smoothRoughLaplacian_apply (f : C^∞⟮I, M; ℝ⟯) (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :
     smulCommutator ℝ f (cov.smoothRoughLaplacian (leviCivitaConnection I M)) σ x =
       -(2 : ℝ) • cov σ x (TauCeti.Manifold.mgradient I f x) -
@@ -156,8 +168,9 @@ theorem smulCommutator_smoothRoughLaplacian_apply (f : C^∞⟮I, M; ℝ⟯) (σ
   module
 
 /-- The double commutator of the rough Laplacian with multiplication by smooth functions is
-multiplication by `-2` times the inner product of their gradients:
-`[[∇*∇, f], g] σ = -2 ⟪grad f, grad g⟫ σ`. -/
+multiplication by $`-2` times the inner product of their gradients:
+$`[[\nabla^*\nabla, f], g] \sigma = -2 \langle \operatorname{grad} f, \operatorname{grad} g\rangle \sigma`.
+-/
 theorem smulCommutator_smulCommutator_smoothRoughLaplacian_apply (f g : C^∞⟮I, M; ℝ⟯)
     (σ : Cₛ^∞⟮I; F, V⟯) (x : M) :
     smulCommutator ℝ g (smulCommutator ℝ f (cov.smoothRoughLaplacian covT)) σ x =
@@ -175,9 +188,10 @@ theorem smoothRoughLaplacian_mem_differentialOperators_two :
   mem_differentialOperators_two_of_smulCommutator_smulCommutator
     (cov.smulCommutator_smulCommutator_smoothRoughLaplacian_apply covT)
 
-/-- **The principal symbol of the rough Laplacian.** The geometric principal symbol of `∇*∇` is
-`ξ ↦ -‖ξ‖² Id`, the norm being the one the metric induces on `T_x*M`; in the Fourier convention
-it is `‖ξ‖² Id`, the symbol of an operator of Laplace type with constant `1`. -/
+/-- *The principal symbol of the rough Laplacian.* The geometric principal symbol of
+$`\nabla^*\nabla` is $`\xi \mapsto -\|\xi\|^2 \operatorname{Id}`, the norm being the one the metric
+induces on $`T_x\cdot M`; in the Fourier convention it is $`\|\xi\|^2 \operatorname{Id}`, the symbol
+of an operator of Laplace type with constant $`1`. -/
 @[simp]
 theorem sectionPrincipalSymbol_smoothRoughLaplacian [FiniteDimensional ℝ F] {x : M}
     (hx : I.IsInteriorPoint x) (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -187,8 +201,10 @@ theorem sectionPrincipalSymbol_smoothRoughLaplacian [FiniteDimensional ℝ F] {x
   sectionPrincipalSymbol_of_smulCommutator_smulCommutator
     (cov.smulCommutator_smulCommutator_smoothRoughLaplacian_apply covT) hx ξ
 
-/-- **The rough Laplacian is of Laplace type** with constant `1`: its geometric principal symbol
-is `-‖ξ‖² Id`. In particular it is elliptic (`TauCeti.IsSectionLaplaceType.isSectionElliptic`). -/
+/-- *The rough Laplacian is of Laplace type* with constant $`1`: its geometric principal symbol is
+$`-\|\xi\|^2 \operatorname{Id}`. In particular it is elliptic
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Elliptic")}`TauCeti.IsSectionLaplaceType.isSectionElliptic`).
+-/
 theorem isSectionLaplaceType_smoothRoughLaplacian [FiniteDimensional ℝ F] :
     TauCeti.IsSectionLaplaceType
       ⟨cov.smoothRoughLaplacian covT, cov.smoothRoughLaplacian_mem_differentialOperators_two covT⟩
@@ -215,10 +231,12 @@ local instance instIsContinuousRiemannianBundleTangentSpaceRoughLaplacian :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **The rough Laplacian is formally self-adjoint.** For a metric connection `∇` on a Riemannian
-vector bundle over a Riemannian manifold without boundary, with the Levi-Civita connection on the
-tangent bundle, `∇*∇` is its own formal adjoint for the Riemannian volume:
-`∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪σ, ∇*∇ τ⟫ dV` whenever `σ` or `τ` has compact support. -/
+/-- *The rough Laplacian is formally self-adjoint.* For a metric connection $`\nabla` on a
+Riemannian vector bundle over a Riemannian manifold without boundary, with the Levi-Civita
+connection on the tangent bundle, $`\nabla^*\nabla` is its own formal adjoint for the Riemannian
+volume:
+$`\int \langle \nabla^*\nabla \sigma, \tau\rangle \, dV = \int \langle \sigma, \nabla^*\nabla \tau\rangle \, dV`
+whenever $`\sigma` or $`\tau` has compact support. -/
 theorem IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian (hcov : cov.IsMetricCompatible) :
     (cov.smoothRoughLaplacian (leviCivitaConnection I M)).IsFormalAdjoint
       (cov.smoothRoughLaplacian (leviCivitaConnection I M)) (riemannianVolume I M) := by

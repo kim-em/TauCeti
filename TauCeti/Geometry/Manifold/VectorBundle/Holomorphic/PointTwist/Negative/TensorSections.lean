@@ -10,29 +10,33 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Nega
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.TensorProduct
 import Mathlib.Algebra.Order.Group.Multiset
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic sections of a negative divisor twist
 
-Let `D` be an effective divisor on a complex curve, with points listed with multiplicity.
-For every nonempty presentation of `nD`, `negDivisorTwistVanishingEquiv` identifies the
-holomorphic sections of `E ⊗ 𝒪(-nD)` with the subspace of sections of `E` vanishing to order
-at least `n * D.count z` at every `z`. We compare the tensor product with the successive
-point twists in preferred charts. Each additional point contributes the same scalar to
-the two transition functions.
+Let $`D` be an effective divisor on a complex curve, with points listed with multiplicity. For every
+nonempty presentation of $`nD`,
+{forward (full := TauCeti.negDivisorTwistVanishingEquiv)}`negDivisorTwistVanishingEquiv` identifies
+the holomorphic sections of $`E \otimes \mathcal{O}(-nD)` with the subspace of sections of $`E`
+vanishing to order at least $`n \cdot \operatorname{count}_D(z)` at every $`z`. We compare the
+tensor product with the successive point twists in preferred charts. Each additional point
+contributes the same scalar to the two transition functions.
 
-If the original section space is finite-dimensional and `D` meets every component, all
+If the original section space is finite-dimensional and $`D` meets every component, all
 sufficiently high negative tensor twists have zero holomorphic section space. On a compact
 Hausdorff curve this applies to finite-rank holomorphic bundles with one fixed model
 fibre across all components, by the instance in
-`TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.FiniteDimensional`. If the rank varies,
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.FiniteDimensional`. If the rank varies,
 one must apply the result on each component and assemble the componentwise conclusions.
 In the Serre duality argument the bundle is the canonical bundle tensored with the dual
 of the original bundle.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public noncomputable section
@@ -149,8 +153,9 @@ def negDivisorTwistSectionEquiv {n : ℕ∞ω} :
   rfl
 
 variable (F E x l) in
-/-- Holomorphic sections of `E ⊗ 𝒪(-D)` correspond to sections of `E` vanishing to the orders
-prescribed by `D`. Here `l ++ [x]` is any nonempty list presenting the effective divisor. -/
+/-- Holomorphic sections of $`E \otimes \mathcal{O}(-D)` correspond to sections of {lean}`E`
+vanishing to the orders prescribed by $`D`. Here $`l ++ [x]` is any nonempty list presenting the
+effective divisor. -/
 def negDivisorTwistVanishingEquiv [DecidableEq X] :
     Cₛ^ω⟮𝓘(ℂ); PF, Tens (l ++ [x])⟯ ≃ₗ[ℂ]
       ContMDiffSection.vanishingSubmodule F E (↑(l ++ [x]) : Multiset X).count :=

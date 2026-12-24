@@ -15,34 +15,37 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric-compatible connections on real vector bundles
 
-For a finite-rank real vector bundle with a `C¹` metric over a real charted space, the metric
+For a finite-rank real vector bundle with a $`C^1` metric over a real charted space, the metric
 defect of a connection determines a correction: raise one metric slot and divide by two. Adding
 this correction gives a metric-compatible connection on the same native bundle. A connection
 that is already metric is unchanged on every section, including nondifferentiable sections.
 
-For every `n : ℕ∞`, correction preserves `C^n` regularity when the bundle and metric are
-`C^(n+1)`, on a finite-dimensional Hausdorff smooth base. On a σ-compact such base, native bare
-connection existence therefore gives actual metric-compatible connections. Rank zero, model
-dimension zero and empty bases are included.
+For every $`n \in \mathbb{N}_\infty`, correction preserves $`C^n` regularity when the bundle and
+metric are $`C^{n+1}`, on a finite-dimensional Hausdorff smooth base. On a σ-compact such base,
+native bare connection existence therefore gives actual metric-compatible connections. Rank zero,
+model dimension zero and empty bases are included.
 
 ## Main results
 
-* `CovariantDerivative.metricCorrected`: correction of an arbitrary native connection.
-* `CovariantDerivative.isMetricCompatible_metricCorrected`: metric compatibility.
-* `CovariantDerivative.derivMetricTensor_eq_inner_metricCorrection_add`: the metric defect is the
-  symmetric part of the correction.
-* `CovariantDerivative.IsMetricCompatible.metricCorrected_eq`: exact fixedness.
-* `CovariantDerivative.ContMDiffCovariantDerivative.metricCorrected`: preservation of
-  `C^n` regularity for every `n : ℕ∞`, including smoothness.
-* `CovariantDerivative.exists_contMDiffCovariantDerivative_isMetricCompatible`: existence.
+* {forward}`CovariantDerivative.metricCorrected`: correction of an arbitrary native connection.
+* {forward}`CovariantDerivative.isMetricCompatible_metricCorrected`: metric compatibility.
+* {forward}`CovariantDerivative.derivMetricTensor_eq_inner_metricCorrection_add`: the metric defect
+  is the symmetric part of the correction.
+* {forward}`CovariantDerivative.IsMetricCompatible.metricCorrected_eq`: exact fixedness.
+* {forward}`CovariantDerivative.ContMDiffCovariantDerivative.metricCorrected`: preservation of
+  $`C^n` regularity for every $`n \in \mathbb{N}_\infty`, including smoothness.
+* {forward}`CovariantDerivative.exists_contMDiffCovariantDerivative_isMetricCompatible`: existence.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
 -/
 
 public noncomputable section
@@ -62,8 +65,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContMDiffRiemannianBundle I 1 F V]
 
 omit [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V] in
-/-- The metric defect evaluated on a `C^(n+1)` section is `C^n` in its two remaining slots
-when the connection is `C^n` and the metric is `C^(n+1)`. This includes `n = 0` and rank zero. -/
+/-- The metric defect evaluated on a $`C^{n+1}` section is $`C^n` in its two remaining slots
+when the connection is $`C^n` and the metric is $`C^{n+1}`. This includes $`n = 0` and rank zero. -/
 theorem contMDiff_derivMetricTensor_apply [FiniteDimensional ℝ E] [T2Space M]
     [IsManifold I ∞ M] {n : ℕ∞}
     [ContMDiffVectorBundle (n + 1) F V I] [IsContMDiffRiemannianBundle I (n + 1) F V]
@@ -111,7 +114,7 @@ theorem contMDiff_derivMetricTensor_apply [FiniteDimensional ℝ E] [T2Space M]
   rw [real_inner_comm (cov σ x X) (τ x)]
 
 /-- Half the metric defect with one fibre slot raised by the metric. The section vector
-precedes the tangent direction, as in `CovariantDerivative.addOneForm`. -/
+precedes the tangent direction, as in {name}`CovariantDerivative.addOneForm`. -/
 def metricCorrection (cov : CovariantDerivative I F V) (x : M) :
     V x →L[ℝ] TangentSpace I x →L[ℝ] V x :=
   letI := VectorBundle.finiteDimensional ℝ F V x
@@ -153,7 +156,7 @@ theorem inner_metricCorrection (cov : CovariantDerivative I F V) (x : M)
 
 
 /-- Correct a connection by adding half its metric defect, with one fibre slot raised by the
-metric (`metricCorrection`). -/
+metric ({name}`metricCorrection`). -/
 def metricCorrected (cov : CovariantDerivative I F V) : CovariantDerivative I F V :=
   cov.addOneForm cov.metricCorrection
 
@@ -182,9 +185,9 @@ theorem isMetricCompatible_metricCorrected (cov : CovariantDerivative I F V) :
     hsymm]
   ring
 
-/-- The metric defect of a connection is the symmetric part of its correction `C`:
-`X ⟪u, v⟫ - ⟪∇_X u, v⟫ - ⟪u, ∇_X v⟫ = ⟪C(u, X), v⟫ + ⟪u, C(v, X)⟫`. So a connection is metric
-exactly when its correction is skew-adjoint in every tangent direction. -/
+/-- The metric defect of a connection is the symmetric part of its correction $`C`:
+$`X \langle\!\langle u, v \rangle\!\rangle - \langle\!\langle \nabla_X u, v \rangle\!\rangle - \langle\!\langle u, \nabla_X v \rangle\!\rangle = \langle\!\langle C(u, X), v \rangle\!\rangle + \langle\!\langle u, C(v, X) \rangle\!\rangle`.
+So a connection is metric exactly when its correction is skew-adjoint in every tangent direction. -/
 theorem derivMetricTensor_eq_inner_metricCorrection_add (cov : CovariantDerivative I F V)
     (x : M) (u v : V x) (X : TangentSpace I x) :
     cov.derivMetricTensor x u v X =
@@ -210,8 +213,8 @@ theorem IsMetricCompatible.metricCorrected_eq {cov : CovariantDerivative I F V}
   simp [hz]
 
 omit [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V] in
-/-- The metric correction of a `C^n` connection is `C^n` when the metric and bundle are
-`C^(n+1)`. No positive rank or dimension assumption is needed. -/
+/-- The metric correction of a $`C^n` connection is $`C^n` when the metric and bundle are
+$`C^{n+1}`. No positive rank or dimension assumption is needed. -/
 theorem contMDiff_metricCorrection [FiniteDimensional ℝ E] [T2Space M]
     [IsManifold I ∞ M] {n : ℕ∞}
     [ContMDiffVectorBundle (n + 1) F V I] [IsContMDiffRiemannianBundle I (n + 1) F V]
@@ -244,7 +247,7 @@ theorem contMDiff_metricCorrection [FiniteDimensional ℝ E] [T2Space M]
     congrArg (TotalSpace.mk' (E →L[ℝ] F) x) (cov.metricCorrection_apply x (σ x)).symm
 
 omit [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V] in
-/-- Correcting a `C^n` connection using a `C^(n+1)` metric preserves its order of regularity,
+/-- Correcting a $`C^n` connection using a $`C^{n+1}` metric preserves its order of regularity,
 including continuity and smoothness. -/
 instance ContMDiffCovariantDerivative.metricCorrected [FiniteDimensional ℝ E] [T2Space M]
     [IsManifold I ∞ M] {n : ℕ∞ω} [ENat.LEInfty n]
@@ -260,8 +263,8 @@ instance ContMDiffCovariantDerivative.metricCorrected [FiniteDimensional ℝ E] 
   exact hcov.addOneForm cov.contMDiff_metricCorrection
 
 omit [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V] in
-/-- Every finite-rank real `C^k` vector bundle with a `C^k` metric over a finite-dimensional,
-σ-compact Hausdorff smooth manifold admits a `C^n` metric-compatible connection if `n+1≤k`.
+/-- Every finite-rank real $`C^k` vector bundle with a $`C^k` metric over a finite-dimensional,
+σ-compact Hausdorff smooth manifold admits a $`C^n` metric-compatible connection if $`n+1\le k`.
 This includes continuous and smooth connections, and rank zero. -/
 theorem exists_contMDiffCovariantDerivative_isMetricCompatible
     [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [IsManifold I ∞ M]

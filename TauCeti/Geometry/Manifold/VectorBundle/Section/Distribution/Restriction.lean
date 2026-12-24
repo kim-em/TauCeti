@@ -10,21 +10,24 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 public import TauCeti.Geometry.Manifold.VectorBundle.Density.OpenSubset
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of native bundle distributions
 
-Intrinsic dual-density tests on an open subset `U` are identified with tests valued in the
-pullback of the ambient dual densities (`TauCeti.BundleTest.openDensityHomCLE`, the native
-transport `TauCeti.BundleTest.mapCLE` of `TauCeti.DensityBundle.openHomEquiv`). Followed by native
-extension by zero this gives `TauCeti.BundleDistribution.testExtensionCLM`, and its
+Intrinsic dual-density tests on an open subset $`U` are identified with tests valued in the pullback
+of the ambient dual densities ({forward}`TauCeti.BundleTest.openDensityHomCLE`, the native transport
+{name}`TauCeti.BundleTest.mapCLE` of {name}`TauCeti.DensityBundle.openHomEquiv`). Followed by native
+extension by zero this gives {forward}`TauCeti.BundleDistribution.testExtensionCLM`, and its
 compact-convergence transpose is restriction of native bundle distributions,
-`TauCeti.BundleDistribution.restrictCLM`.
+{forward}`TauCeti.BundleDistribution.restrictCLM`.
 
 Restriction is compatible with point masses, smooth multipliers, nested opens
-(`TauCeti.BundleDistribution.restrictCLM_nested`, through the comparison
-`TauCeti.BundleDistribution.nestedTestCLE` of intrinsic tests on the double pullback) and the
-universal open (`TauCeti.BundleDistribution.univCLE`).
+({forward}`TauCeti.BundleDistribution.restrictCLM_nested`, through the comparison
+{forward}`TauCeti.BundleDistribution.nestedTestCLE` of intrinsic tests on the double pullback) and
+the universal open ({forward}`TauCeti.BundleDistribution.univCLE`).
 -/
 
 public noncomputable section
@@ -56,8 +59,8 @@ private abbrev intrinsicFrame (x : U) :=
 private abbrev pulledFrame (x : U) :=
   trivializationAt (F →L[ℝ] ℝ) (pullbackAmbientHomBundle (I := I) (V := V) (U := U)) x
 
-/-- A neighbourhood of `x` on which the open dual-density comparison has the identity as
-coordinate expression in the two preferred frames at `x`. -/
+/-- A neighbourhood of {lean}`x` on which the open dual-density comparison has the identity as
+coordinate expression in the two preferred frames at {lean}`x`. -/
 private def coefficientFrameDomain (x : U) : Opens U :=
   ⟨(intrinsicFrame (I := I) (F := F) (V := V) x).baseSet ∩
     (pulledFrame (I := I) (F := F) (V := V) x).baseSet ∩
@@ -134,8 +137,8 @@ private theorem frameCoordinates_openHomSectionEquiv_symm (i : U)
   exact h.symm
 
 /-- Intrinsic dual-density tests identify continuously with tests valued in the pullback
-of the ambient dual-density bundle. This is the native transport `TauCeti.BundleTest.mapCLE`
-of `TauCeti.DensityBundle.openHomEquiv`, whose frame expression is the identity near each
+of the ambient dual-density bundle. This is the native transport {name}`TauCeti.BundleTest.mapCLE`
+of {name}`TauCeti.DensityBundle.openHomEquiv`, whose frame expression is the identity near each
 point. -/
 def openDensityHomCLE :
     TauCeti.BundleTest I (F →L[ℝ] ℝ) (openHomBundle (I := I) (V := V) (U := U)) ≃L[ℝ]
@@ -341,8 +344,8 @@ theorem restrictCLM_smulLeftDualCLM (f : C^∞⟮I, M; ℝ⟯) (T : TauCeti.Bund
     smulLeftDualCLM_apply, restrictCLM_apply_eq_restrictDualCLM, openDensityHomCLE_smulLeftCLM]
 
 omit [T2Space M] in
-/-- `localizeCLM_apply` for tests valued in the ambient dual densities, read on
-`pullbackAmbientHomBundle`. -/
+/-- {name}`localizeCLM_apply` for tests valued in the ambient dual densities, read on
+{name}`pullbackAmbientHomBundle`. -/
 private theorem localizeCLM_ambientHomBundle_apply {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] [IsManifold I ∞ N] {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {Z : N → Type*} [∀ x, AddCommGroup (Z x)] [∀ x, Module ℝ (Z x)]
@@ -562,8 +565,8 @@ private theorem nestedTestCLE_symm_apply_eq {D : Opens M} (h : U ≤ D)
   (rfl)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-/-- The three open dual-density comparisons along `nestedOpen U D ⊆ D ⊆ M` and back to `U`
-preserve the underlying functional. -/
+/-- The three open dual-density comparisons along {lean}`nestedOpen U D` $`\subseteq D \subseteq M`
+and back to {lean}`U` preserve the underlying functional. -/
 private theorem openHomEquiv_nested_apply {D : Opens M} (x : nestedOpen U D)
     (ℓ : doubleHomBundle (I := I) (V := V) (U := U) D x) :
     (TauCeti.DensityBundle.openHomEquiv (I := I) (V := V) (⟨x.val.val, x.property⟩ : U)).symm
@@ -577,7 +580,8 @@ private theorem openHomEquiv_nested_apply {D : Opens M} (x : nestedOpen U D)
     TauCeti.DensityBundle.openHomEquiv_symm_apply (I := I) (V := V)]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
-/-- The inverse comparisons from `U` back to `nestedOpen U D` preserve the underlying functional. -/
+/-- The inverse comparisons from {lean}`U` back to {lean}`nestedOpen U D` preserve the underlying
+functional. -/
 private theorem openHomEquiv_nested_symm_apply {D : Opens M} (x : nestedOpen U D)
     (ℓ : openHomBundle (I := I) (V := V) (U := U) (⟨x.val.val, x.property⟩ : U)) :
     (TauCeti.DensityBundle.openHomEquiv (I := I) (M := D)
@@ -714,8 +718,8 @@ theorem univTestCLE_apply
   rw [univTestCLE, ContinuousLinearEquiv.trans_apply, TauCeti.BundleTest.univCLE_apply]
   exact openDensityHomCLE_apply s ⟨x, Set.mem_univ x⟩
 
-/-- `univTestCLE_symm_apply` before `ContinuousMap.coe_mk` normalization: the bundled inclusion
-keeps the bundle instances the rewrites in its proof need. -/
+/-- {forward}`univTestCLE_symm_apply` before {name}`ContinuousMap.coe_mk` normalization: the bundled
+inclusion keeps the bundle instances the rewrites in its proof need. -/
 private theorem univTestCLE_symm_apply_aux
     (s : TauCeti.BundleTest I (F →L[ℝ] ℝ) (ambientHomBundle (I := I) (V := V)))
     (x : (⊤ : Opens M)) :

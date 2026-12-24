@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 import TauCeti.Algebra.Star.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
 
+set_option doc.verso true
+
 /-!
 # Algebra of compactly supported complexified sections
 
@@ -17,7 +19,7 @@ These algebraic maps, conjugation and the real quarter-turn are defined at every
 order, including analytic order. No topology on the section submodules or chart cover is needed.
 The actions restrict the native all-section actions, with exact support preservation proved
 once at section level. The fixed submodules are pullbacks of the existing native
-`TauCeti.realPoints`.
+{name}`TauCeti.realPoints`.
 -/
 
 public section

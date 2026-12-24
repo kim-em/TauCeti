@@ -8,67 +8,78 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Hessian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The squared norm of a section and the maximum principle for the rough Laplacian
 
-Let `∇` be a metric connection on a Riemannian vector bundle `V` over a Riemannian manifold `M`,
-and let `∇*∇` be its rough Laplacian (`CovariantDerivative.roughLaplacian`), built with the
-Levi-Civita connection on the tangent bundle. For a smooth section `σ`, tracing the Hessian of
-`|σ|²` (`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`) gives
+Let $`\nabla` be a metric connection on a Riemannian vector bundle $`V` over a Riemannian manifold
+$`M`, and let $`\nabla^*\nabla` be its rough Laplacian ({name}`CovariantDerivative.roughLaplacian`),
+built with the Levi-Civita connection on the tangent bundle. For a smooth section $`\sigma`, tracing
+the Hessian of $`|\sigma|^2` ({name}`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`) gives
 
-`Δ |σ|² = 2 |∇σ|² - 2 ⟪∇*∇σ, σ⟫`,   `|∇σ|² = ∑ᵢ |∇_{eᵢ} σ|²`
+$`\Delta |\sigma|^2 = 2 |\nabla\sigma|^2 - 2 \langle \nabla^*\nabla\sigma, \sigma \rangle`,
+$`|\nabla\sigma|^2 = \sum_i |\nabla_{e_i} \sigma|^2`
 
-for every orthonormal basis `eᵢ` of the tangent space, where `Δ = div ∘ grad` is
-`TauCeti.Manifold.laplaceBeltrami`. With the nonnegative Laplacian `d*d = -Δ` this reads
-`(1/2) d*d |σ|² + |∇σ|² = ⟪∇*∇σ, σ⟫`, the form in which Weitzenböck formulas are paired with a
-section.
+for every orthonormal basis $`e_i` of the tangent space, where
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami`. With the nonnegative Laplacian $`d\cdot d = -\Delta` this
+reads $`(1/2)\, d^*d |\sigma|^2 + |\nabla\sigma|^2 = \langle \nabla^*\nabla\sigma, \sigma \rangle`,
+the form in which Weitzenböck formulas are paired with a section.
 
-At a local maximum of `|σ|` on a boundaryless manifold `Δ |σ|² ≤ 0`, so
-`|∇σ|² ≤ ⟪∇*∇σ, σ⟫` there. On a compact boundaryless manifold this bounds every section obeying a
-pointwise inequality of the form
+At a local maximum of $`|\sigma|` on a boundaryless manifold $`\Delta |\sigma|^2 \le 0`, so
+$`|\nabla\sigma|^2 \le \langle \nabla^*\nabla\sigma, \sigma \rangle` there. On a compact
+boundaryless manifold this bounds every section obeying a pointwise inequality of the form
 
-`⟪∇*∇σ, σ⟫ + c |σ|⁴ ≤ K |σ|²`,   `c > 0`,
+$`\langle \nabla^*\nabla\sigma, \sigma \rangle + c |\sigma|^4 \le K |\sigma|^2`,   $`c > 0`,
 
-by `|σ|² ≤ max 0 (K / c)`: at a maximum point of `|σ|²` the left side is at least `c |σ|⁴`. This
-is the a priori `C⁰` bound for the spinor of a solution of the Seiberg–Witten equations. There the
-Weitzenböck formula `D_A* D_A = ∇_A*∇_A + s / 4 + c(F_A⁺) / 2` and the curvature equation turn
-`D_A ψ = 0` into such an inequality, with `c = 1 / 4` and `K` controlled by the scalar curvature
-`s` and the perturbation.
+by $`|\sigma|^2 \le \max(0, K / c)`: at a maximum point of $`|\sigma|^2` the left side is at least
+$`c |\sigma|^4`. This is the a priori $`C^0` bound for the spinor of a solution of the
+Seiberg–Witten equations. There the Weitzenböck formula
+$`D_A^* D_A = \nabla_A^*\nabla_A + s / 4 + c(F_A^+) / 2` and the curvature equation turn
+$`D_A \psi = 0` into such an inequality, with $`c = 1 / 4` and $`K` controlled by the scalar
+curvature $`s` and the perturbation.
 
 For Taubes's large-parameter equations on a symplectic four-manifold the normalized spinor
-`ψ = α u₀ + β` satisfies an equation of Ginzburg–Landau type,
+$`\psi = \alpha u_0 + \beta` satisfies an equation of Ginzburg–Landau type,
 
-`∇*∇ψ + (r / 4) (|ψ|² - 1) ψ + τ = 0`,   `τ = (r / 2) β + R ψ`,
+$`\nabla^*\nabla\psi + (r / 4) (|\psi|^2 - 1) \psi + \tau = 0`,   $`\tau = (r / 2) \beta + R \psi`,
 
-where `R` collects the scalar curvature and curvature terms, bounded independently of `r`. Since
-`⟪β, ψ⟫ = |β|² ≥ 0`, the remaining term satisfies `⟪τ, ψ⟫ ≥ -K |ψ|²` with `K` independent of `r`,
-and the maximum principle gives `|α|² + |β|² ≤ 1 + 4 K / r` for `K ≥ 0`.
+where $`R` collects the scalar curvature and curvature terms, bounded independently of $`r`. Since
+$`\langle \beta, \psi \rangle = |\beta|^2 \ge 0`, the remaining term satisfies
+$`\langle \tau, \psi \rangle \ge -K |\psi|^2` with $`K` independent of $`r`, and the maximum
+principle gives $`|\alpha|^2 + |\beta|^2 \le 1 + 4 K / r` for $`K \ge 0`.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq`:
-  `Δ |σ|² = 2 ∑ᵢ |∇_{eᵢ} σ|² - 2 ⟪∇*∇σ, σ⟫`.
-* `CovariantDerivative.IsMetricCompatible.sum_norm_sq_le_inner_roughLaplacian_of_isLocalMax`: at a
-  local maximum of `|σ|`, `∑ᵢ |∇_{eᵢ} σ|² ≤ ⟪∇*∇σ, σ⟫`.
-* `CovariantDerivative.IsMetricCompatible.exists_forall_norm_le_and_inner_roughLaplacian_nonneg`:
-  on a compact boundaryless manifold, `⟪∇*∇σ, σ⟫ ≥ 0` at a maximum point of `|σ|`.
-* `CovariantDerivative.IsMetricCompatible.norm_sq_le_max_of_inner_roughLaplacian_add_le`: on a
-  compact boundaryless manifold, `⟪∇*∇σ, σ⟫ + c |σ|⁴ ≤ K |σ|²` everywhere implies
-  `|σ|² ≤ max 0 (K / c)` everywhere.
-* `CovariantDerivative.IsMetricCompatible.norm_sq_le_max_of_roughLaplacian_add_eq_zero`: the same
-  bound `|σ|² ≤ max 0 (1 + K / c)` for a solution of `∇*∇σ + c (|σ|² - 1) σ + τ = 0` whose
-  remaining term satisfies `⟪τ, σ⟫ ≥ -K |σ|²`.
+* {forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_norm_sq`:
+  $`\Delta |\sigma|^2 = 2 \sum_i |\nabla_{e_i} \sigma|^2 - 2 \langle \nabla^*\nabla\sigma, \sigma \rangle`.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_norm_sq_le_inner_roughLaplacian_of_isLocalMax`:
+  at a local maximum of $`|\sigma|`,
+  $`\sum_i |\nabla_{e_i} \sigma|^2 \le \langle \nabla^*\nabla\sigma, \sigma \rangle`.
+* {forward}`CovariantDerivative.IsMetricCompatible.exists_forall_norm_le_and_inner_roughLaplacian_nonneg`:
+  on a compact boundaryless manifold, $`\langle \nabla^*\nabla\sigma, \sigma \rangle \ge 0` at a
+  maximum point of $`|\sigma|`.
+* {forward}`CovariantDerivative.IsMetricCompatible.norm_sq_le_max_of_inner_roughLaplacian_add_le`:
+  on a compact boundaryless manifold,
+  $`\langle \nabla^*\nabla\sigma, \sigma \rangle + c |\sigma|^4 \le K |\sigma|^2` everywhere implies
+  $`|\sigma|^2 \le \max(0, K / c)` everywhere.
+* {forward}`CovariantDerivative.IsMetricCompatible.norm_sq_le_max_of_roughLaplacian_add_eq_zero`:
+  the same bound $`|\sigma|^2 \le \max(0, 1 + K / c)` for a solution of
+  $`\nabla^*\nabla\sigma + c (|\sigma|^2 - 1) \sigma + \tau = 0` whose remaining term satisfies
+  $`\langle \tau, \sigma \rangle \ge -K |\sigma|^2`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
   technique).
-* P. B. Kronheimer and T. S. Mrowka, *The genus of embedded surfaces in the projective plane*,
+* P. B. Kronheimer and T. S. Mrowka, _The genus of embedded surfaces in the projective plane_,
   Math. Res. Lett. 1 (1994), 797–808 (the pointwise bound on the spinor).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Princeton University Press (1996), Chapter 5 (compactness of the moduli space).
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 -/
 
@@ -94,10 +105,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {σ : Π x : M, V x}
 
-/-- **The Laplacian of the squared norm of a section.** For a metric connection `∇`, a smooth
-section `σ` and an orthonormal basis `eᵢ` of the tangent space at `x`,
-`Δ |σ|² = 2 ∑ᵢ |∇_{eᵢ} σ|² - 2 ⟪∇*∇σ, σ⟫`, where `Δ = div ∘ grad` is the Laplace–Beltrami operator
-and `∇*∇` is the rough Laplacian built with the Levi-Civita connection. -/
+/-- *The Laplacian of the squared norm of a section.* For a metric connection $`\nabla`, a smooth
+section {lean}`σ` and an orthonormal basis $`e_i` of the tangent space at {lean}`x`,
+$`\Delta |\sigma|^2 = 2 \sum_i |\nabla_{e_i} \sigma|^2 - 2 \langle \nabla^*\nabla\sigma, \sigma \rangle`,
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is the Laplace–Beltrami operator and
+$`\nabla^*\nabla` is the rough Laplacian built with the Levi-Civita connection. -/
 theorem laplaceBeltrami_norm_sq (hcov : cov.IsMetricCompatible) (hσ : CMDiff ∞ (T% σ)) (x : M)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     TauCeti.Manifold.laplaceBeltrami I (fun y ↦ ‖σ y‖ ^ 2) x =
@@ -111,9 +123,11 @@ theorem laplaceBeltrami_norm_sq (hcov : cov.IsMetricCompatible) (hσ : CMDiff �
 
 variable [I.Boundaryless]
 
-/-- **The rough Laplacian at a maximum of the norm.** At a local maximum of `|σ|` on a
-boundaryless manifold, `∑ᵢ |∇_{eᵢ} σ|² ≤ ⟪∇*∇σ, σ⟫` for every orthonormal basis `eᵢ` of the
-tangent space; in particular `⟪∇*∇σ, σ⟫ ≥ 0` there. -/
+/-- *The rough Laplacian at a maximum of the norm.* At a local maximum of $`|\sigma|` on a
+boundaryless manifold,
+$`\sum_i |\nabla_{e_i} \sigma|^2 \le \langle \nabla^*\nabla\sigma, \sigma \rangle` for every
+orthonormal basis $`e_i` of the tangent space; in particular
+$`\langle \nabla^*\nabla\sigma, \sigma \rangle \ge 0` there. -/
 theorem sum_norm_sq_le_inner_roughLaplacian_of_isLocalMax (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ)) {x : M} (hmax : IsLocalMax (fun y ↦ ‖σ y‖) x)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
@@ -128,8 +142,9 @@ theorem sum_norm_sq_le_inner_roughLaplacian_of_isLocalMax (hcov : cov.IsMetricCo
   rw [hcov.laplaceBeltrami_norm_sq hσ x b] at hlap
   linarith
 
-/-- **The rough Laplacian at a maximum point of the norm.** On a nonempty compact boundaryless
-manifold, `|σ|` attains its maximum at some point `x₀`, and `⟪∇*∇σ, σ⟫ ≥ 0` there. -/
+/-- *The rough Laplacian at a maximum point of the norm.* On a nonempty compact boundaryless
+manifold, $`|\sigma|` attains its maximum at some point $`x_0`, and
+$`\langle \nabla^*\nabla\sigma, \sigma \rangle \ge 0` there. -/
 theorem exists_forall_norm_le_and_inner_roughLaplacian_nonneg [CompactSpace M] [Nonempty M]
     (hcov : cov.IsMetricCompatible) (hσ : CMDiff ∞ (T% σ)) :
     ∃ x₀, (∀ y, ‖σ y‖ ≤ ‖σ x₀‖) ∧
@@ -143,10 +158,11 @@ theorem exists_forall_norm_le_and_inner_roughLaplacian_nonneg [CompactSpace M] [
     (hx₀.isLocalMax Filter.univ_mem) (stdOrthonormalBasis ℝ (TangentSpace I x₀))
   exact ⟨x₀, fun y ↦ hx₀ (Set.mem_univ y), (Finset.sum_nonneg fun i _ ↦ sq_nonneg _).trans hlap⟩
 
-/-- **The maximum principle bound for a section.** On a compact boundaryless manifold, if a smooth
-section `σ` satisfies `⟪∇*∇σ, σ⟫ + c |σ|⁴ ≤ K |σ|²` everywhere, with `c > 0`, then
-`|σ|² ≤ max 0 (K / c)` everywhere. For the spinor of a Seiberg–Witten solution the inequality is
-the Weitzenböck formula paired with the spinor. -/
+/-- *The maximum principle bound for a section.* On a compact boundaryless manifold, if a smooth
+section {lean}`σ` satisfies
+$`\langle \nabla^*\nabla\sigma, \sigma \rangle + c |\sigma|^4 \le K |\sigma|^2` everywhere, with
+$`c > 0`, then $`|\sigma|^2 \le \max(0, K / c)` everywhere. For the spinor of a Seiberg–Witten
+solution the inequality is the Weitzenböck formula paired with the spinor. -/
 theorem norm_sq_le_max_of_inner_roughLaplacian_add_le [CompactSpace M]
     (hcov : cov.IsMetricCompatible) (hσ : CMDiff ∞ (T% σ)) {c K : ℝ} (hc : 0 < c)
     (h : ∀ y, ⟪cov.roughLaplacian (leviCivitaConnection I M) σ y, σ y⟫ + c * ‖σ y‖ ^ 4 ≤
@@ -166,12 +182,13 @@ theorem norm_sq_le_max_of_inner_roughLaplacian_add_le [CompactSpace M]
   · refine le_max_of_le_right ((le_div_iff₀ hc).2 ?_)
     nlinarith
 
-/-- **The maximum principle bound for a Ginzburg–Landau type equation.** On a compact
-boundaryless manifold, let a smooth section `σ` satisfy
-`∇*∇σ + c (|σ|² - 1) σ + τ = 0` with `c > 0`, where the remaining term `τ` obeys
-`⟪τ, σ⟫ ≥ -K |σ|²`. Then `|σ|² ≤ max 0 (1 + K / c)` everywhere. For Taubes's large-parameter
-Seiberg–Witten equations `c = r / 4`, and `τ` collects the curvature terms of the Weitzenböck
-formula and the term `(r / 2) β`, whose pairing with the spinor is nonnegative. -/
+/-- *The maximum principle bound for a Ginzburg–Landau type equation.* On a compact boundaryless
+manifold, let a smooth section {lean}`σ` satisfy
+$`\nabla^*\nabla\sigma + c (|\sigma|^2 - 1) \sigma + \tau = 0` with $`c > 0`, where the remaining
+term {lean}`τ` obeys $`\langle \tau, \sigma \rangle \ge -K |\sigma|^2`. Then
+$`|\sigma|^2 \le \max(0, 1 + K / c)` everywhere. For Taubes's large-parameter Seiberg–Witten
+equations $`c = r / 4`, and {lean}`τ` collects the curvature terms of the Weitzenböck formula and
+the term $`(r / 2) \beta`, whose pairing with the spinor is nonnegative. -/
 theorem norm_sq_le_max_of_roughLaplacian_add_eq_zero [CompactSpace M]
     (hcov : cov.IsMetricCompatible) (hσ : CMDiff ∞ (T% σ)) {τ : Π x : M, V x} {c K : ℝ}
     (hc : 0 < c) (hτ : ∀ y, -K * ‖σ y‖ ^ 2 ≤ ⟪τ y, σ y⟫)

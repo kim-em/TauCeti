@@ -6,56 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transfer domains of a finite bundle atlas
 
-Let `A` be a finite bundle atlas of a manifold `M` modelled on `E` for a fibre bundle `V → M`. The
-chart data of a section in chart `j` are compared with those in chart `i` on the transfer domain
-`A.transferDomain i j`: the chart-`j` coordinates whose preimage lies in the source of chart `i` and
-in the base sets of the bundle charts `i` and `j`. This file collects the geometry of transfer
-domains used to move chart data between charts.
+Let $`A` be a finite bundle atlas of a manifold $`M` modelled on $`E` for a fibre bundle $`V \to M`.
+The chart data of a section in chart $`j` are compared with those in chart $`i` on the transfer
+domain {name}`TauCeti.FiniteBundleAtlas.transferDomain` of $`A` at $`i` and $`j`: the chart-$`j`
+coordinates whose preimage lies in the source of chart $`i` and in the base sets of the bundle
+charts $`i` and $`j`. This file collects the geometry of transfer domains used to move chart data
+between charts.
 
-For an open `Q` in chart `i`, the localized image `A.localizedImage i j Q` is the part of the image
-of chart `j` read in chart `i` inside `Q`: data supported over the points of `Q` live there in chart
-`j`. If the closure of `Q` lies in the image of chart `i`, the closure of the localized image lies
-in the transfer domain.
+For an open $`Q` in chart $`i`, the localized image {name}`TauCeti.FiniteBundleAtlas.localizedImage`
+of $`A` at $`i`, $`j` and $`Q` is the part of the image of chart $`j` read in chart $`i` inside
+$`Q`: data supported over the points of $`Q` live there in chart $`j`. If the closure of $`Q` lies
+in the image of chart $`i`, the closure of the localized image lies in the transfer domain.
 
-For a `C^n` vector bundle over a `C^n` manifold without boundary modelled on a real normed space,
-the coordinate change of the bundle, read in chart `j`, is `C^n` on the transfer domain.
+For a $`C^n` vector bundle over a $`C^n` manifold without boundary modelled on a real normed space,
+the coordinate change of the bundle, read in chart $`j`, is $`C^n` on the transfer domain.
 
-If `M` and `E` are Hausdorff, the image of each chart is covered by open pieces, one for each
+If $`M` and $`E` are Hausdorff, the image of each chart is covered by open pieces, one for each
 chart of a covering family, with compact closure in a transfer domain, each mapped by the chart
-coordinate change `(A.chart j).symm ≫ₕ A.chart i` into an open set with compact closure in the
-image of another chart. These pieces are built from the shrinking
-`TauCeti.FiniteBundleAtlas.exists_isOpen_closure_subset_dom` of the chart domains, and the
-covering family may be the charts of the atlas or any family of charts whose domains still cover
-the manifold.
+coordinate change $`\operatorname{chart}_A(j)^{-1} \gg_{h} \operatorname{chart}_A(i)` into an open
+set with compact closure in the image of another chart. These pieces are built from the shrinking
+{name}`TauCeti.FiniteBundleAtlas.exists_isOpen_closure_subset_dom` of the chart domains, and the
+covering family may be the charts of the atlas or any family of charts whose domains still cover the
+manifold.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.transferDomain`: the chart-`j` coordinates on which chart `i` and the
-  bundle charts `i` and `j` are defined.
-* `TauCeti.FiniteBundleAtlas.localizedImage`: the part of the image of chart `j` read in chart `i`
-  inside a given open set.
+* {forward}`TauCeti.FiniteBundleAtlas.transferDomain`: the chart-$`j` coordinates on which chart
+  $`i` and the bundle charts $`i` and $`j` are defined.
+* {forward}`TauCeti.FiniteBundleAtlas.localizedImage`: the part of the image of chart $`j` read in
+  chart $`i` inside a given open set.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.mem_transferDomain`,
-  `TauCeti.FiniteBundleAtlas.overlap_subset_transferDomain`: membership in transfer domains, which
-  contain the overlaps of chart domains.
-* `TauCeti.FiniteBundleAtlas.exists_transfer_cover`: the transfer cover of the chart images, and
-  `TauCeti.FiniteBundleAtlas.exists_transfer_cover_of_iUnion_dom_eq` for transfers from a family of
-  charts whose domains cover the manifold, and
-  `TauCeti.FiniteBundleAtlas.exists_transfer_cover_append` for transfers from the charts of one
-  atlas to those of another.
-* `TauCeti.FiniteBundleAtlas.exists_transfer_piece`: for a compact set inside the domain of chart
-  `i`, the image of chart `j` is covered by a transfer piece from chart `i` and an open set avoiding
-  the compact set.
-* `TauCeti.FiniteBundleAtlas.closure_localizedImage_subset_transferDomain`: the localized image of
-  an open set with closure in the image of chart `i` lies, with its closure, in the transfer domain.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_coordChangeL_transferDomain`: the coordinate change of the
-  bundle, read in chart `j`, is `C^n` on the transfer domain.
+* {forward}`TauCeti.FiniteBundleAtlas.mem_transferDomain`,
+  {forward}`TauCeti.FiniteBundleAtlas.overlap_subset_transferDomain`: membership in transfer
+  domains, which contain the overlaps of chart domains.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_transfer_cover`: the transfer cover of the chart
+  images, and {forward}`TauCeti.FiniteBundleAtlas.exists_transfer_cover_of_iUnion_dom_eq` for
+  transfers from a family of charts whose domains cover the manifold, and
+  {forward}`TauCeti.FiniteBundleAtlas.exists_transfer_cover_append` for transfers from the charts of
+  one atlas to those of another.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_transfer_piece`: for a compact set inside the domain of
+  chart $`i`, the image of chart $`j` is covered by a transfer piece from chart $`i` and an open set
+  avoiding the compact set.
+* {forward}`TauCeti.FiniteBundleAtlas.closure_localizedImage_subset_transferDomain`: the localized
+  image of an open set with closure in the image of chart $`i` lies, with its closure, in the
+  transfer domain.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_coordChangeL_transferDomain`: the coordinate change
+  of the bundle, read in chart $`j`, is $`C^n` on the transfer domain.
 -/
 
 public section
@@ -79,9 +84,9 @@ namespace FiniteBundleAtlas
 
 /-! ### Transfer domains and the transfer cover -/
 
-/-- The chart-`j` coordinates on which the transfer of chart data from chart `i` is defined: points
-of the target of chart `j` whose preimage lies in the source of chart `i` and in the base sets of
-the bundle charts `i` and `j`. -/
+/-- The chart-{lean}`j` coordinates on which the transfer of chart data from chart {lean}`i` is
+defined: points of the target of chart {lean}`j` whose preimage lies in the source of chart
+{lean}`i` and in the base sets of the bundle charts {lean}`i` and {lean}`j`. -/
 def transferDomain (i j : Fin A.n) : Set E :=
   (A.chart j).target ∩
     (A.chart j).symm ⁻¹' ((A.chart i).source ∩ ((A.triv j).baseSet ∩ (A.triv i).baseSet))
@@ -91,8 +96,8 @@ theorem mem_transferDomain {i j : Fin A.n} {y : E} :
       (A.chart j).symm y ∈ (A.triv j).baseSet ∧ (A.chart j).symm y ∈ (A.triv i).baseSet :=
   Iff.rfl
 
-/-- The overlap of the domains of charts `i` and `j`, read in chart `j`, lies in the transfer
-domain. -/
+/-- The overlap of the domains of charts {lean}`i` and {lean}`j`, read in chart {lean}`j`, lies in
+the transfer domain. -/
 theorem overlap_subset_transferDomain (i j : Fin A.n) : A.overlap i j ⊆ A.transferDomain i j := by
   intro _ hy
   obtain ⟨x, ⟨hxi, hxj⟩, rfl⟩ := A.mem_overlap.1 hy
@@ -106,20 +111,20 @@ theorem isOpen_transferDomain (i j : Fin A.n) : IsOpen (A.transferDomain i j) :=
   (A.chart j).isOpen_inter_preimage_symm ((A.chart i).open_source.inter
     ((A.triv j).open_baseSet.inter (A.triv i).open_baseSet))
 
-/-- The transfer domain lies in the source of the chart coordinate change from chart `j` to chart
-`i`. -/
+/-- The transfer domain lies in the source of the chart coordinate change from chart {lean}`j` to
+chart {lean}`i`. -/
 theorem transferDomain_subset_source (i j : Fin A.n) :
     A.transferDomain i j ⊆ ((A.chart j).symm ≫ₕ A.chart i).source := fun _ hy ↦ by
   rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.symm_source]
   exact ⟨hy.1, hy.2.1⟩
 
-/-- **Transfer cover from a covering family of charts.** Let `σ` pick a family of charts of a
-finite bundle atlas of a Hausdorff manifold whose domains still cover `M`. Then the image of each
-chart `j` is covered by the open pieces `P l j`, one for each chart `σ l` of the family.
-The piece `P l j` lies in the overlap of the domains of charts `σ l` and `j`, has compact closure
-in the transfer domain, and is mapped by the chart coordinate change into an open set `Q l` with
-compact closure inside the image of chart `σ l`. Chart-`j` data can thus be transferred from the
-charts of the family alone. -/
+/-- *Transfer cover from a covering family of charts.* Let {lean}`σ` pick a family of charts of a
+finite bundle atlas of a Hausdorff manifold whose domains still cover {lean}`M`. Then the image of
+each chart $`j` is covered by the open pieces $`P(l, j)`, one for each chart $`\sigma l` of the
+family. The piece $`P(l, j)` lies in the overlap of the domains of charts $`\sigma l` and $`j`, has
+compact closure in the transfer domain, and is mapped by the chart coordinate change into an open
+set $`Q(l)` with compact closure inside the image of chart $`\sigma l`. Chart-$`j` data can thus be
+transferred from the charts of the family alone. -/
 theorem exists_transfer_cover_of_iUnion_dom_eq [T2Space E] [T2Space M] {ι : Type*}
     (σ : ι → Fin A.n) (hσ : ⋃ l, A.dom (σ l) = univ) :
     ∃ (P : ι → Fin A.n → Opens E) (Q : ι → Opens E),
@@ -171,10 +176,11 @@ theorem exists_transfer_cover_of_iUnion_dom_eq [T2Space E] [T2Space M] {ι : Typ
     obtain ⟨l, hl⟩ := hcov x
     exact Opens.mem_iSup.2 ⟨l, ⟨x, ⟨hx, hl⟩, rfl⟩⟩
 
-/-- **Transfer cover.** For a finite bundle atlas of a Hausdorff manifold, the image of each chart
-`j` is covered by finitely many open pieces `P i j`. The piece `P i j` lies in the overlap of the
-domains of charts `i` and `j`, has compact closure in the transfer domain, and is mapped by the
-chart coordinate change into an open set `Q i` with compact closure inside the image of chart `i`.
+/-- *Transfer cover.* For a finite bundle atlas of a Hausdorff manifold, the image of each chart
+$`j` is covered by finitely many open pieces $`P(i, j)`. The piece $`P(i, j)` lies in the overlap of
+the domains of charts $`i` and $`j`, has compact closure in the transfer domain, and is mapped by
+the chart coordinate change into an open set $`Q(i)` with compact closure inside the image of chart
+$`i`.
 -/
 theorem exists_transfer_cover [T2Space E] [T2Space M] :
     ∃ (P : Fin A.n → Fin A.n → Opens E) (Q : Fin A.n → Opens E),
@@ -185,12 +191,13 @@ theorem exists_transfer_cover [T2Space E] [T2Space M] :
       ∀ j, A.image j ≤ ⨆ i, P i j :=
   A.exists_transfer_cover_of_iUnion_dom_eq id A.iUnion_dom
 
-/-- **Transfer cover between two atlases.** For two finite bundle atlases `A` and `B` of a
-Hausdorff manifold, the image of each chart `j` of `B` is covered by finitely many open pieces
-`P i j`, one for each chart `i` of `A`. In the union atlas `A.append B`, the piece `P i j` lies in
-the overlap of the domains of the charts `i` of `A` and `j` of `B`, has compact closure in their
-transfer domain, and is mapped by the chart coordinate change into an open set `Q i` inside the
-image of chart `i` of `A`. Chart data for `B` can thus be transferred from chart data for `A`. -/
+/-- *Transfer cover between two atlases.* For two finite bundle atlases {lean}`A` and {lean}`B` of a
+Hausdorff manifold, the image of each chart $`j` of {lean}`B` is covered by finitely many open
+pieces $`P(i, j)`, one for each chart $`i` of {lean}`A`. In the union atlas {lean}`A.append B`, the
+piece $`P(i, j)` lies in the overlap of the domains of the charts $`i` of {lean}`A` and $`j` of
+{lean}`B`, has compact closure in their transfer domain, and is mapped by the chart coordinate
+change into an open set $`Q(i)` inside the image of chart $`i` of {lean}`A`. Chart data for
+{lean}`B` can thus be transferred from chart data for {lean}`A`. -/
 theorem exists_transfer_cover_append [T2Space E] [T2Space M] (B : FiniteBundleAtlas E M F V) :
     ∃ (P : Fin A.n → Fin B.n → Opens E) (Q : Fin A.n → Opens E),
       (∀ i j, (P i j : Set E) ⊆ (A.append B).overlap (Fin.castAdd B.n i) (Fin.natAdd A.n j)) ∧
@@ -214,12 +221,13 @@ theorem exists_transfer_cover_append [T2Space E] [T2Space M] (B : FiniteBundleAt
     exact SetLike.coe_subset_coe.1 h
   · simpa using hcov (Fin.natAdd A.n j)
 
-/-- **Transfer piece of a compact set.** Let `K` be compact, and `U` an open neighbourhood of `K`
-whose closure lies in the domain of chart `i`. In chart `j` there are open sets `P` and `R` covering
-the image of chart `j` such that `P` lies in the overlap of the domains of charts `i` and `j`, has
-compact closure in the transfer domain and is mapped by the chart coordinate change into the image
-of chart `i`, while `R` lies in the image of chart `j` and avoids the points of `K`. Chart-`j` data
-of a section vanishing outside `K` are thus transferred from chart `i` on `P` and vanish on `R`. -/
+/-- *Transfer piece of a compact set.* Let {lean}`K` be compact, and {lean}`U` an open neighbourhood
+of {lean}`K` whose closure lies in the domain of chart {lean}`i`. In chart {lean}`j` there are open
+sets $`P` and $`R` covering the image of chart {lean}`j` such that $`P` lies in the overlap of the
+domains of charts {lean}`i` and {lean}`j`, has compact closure in the transfer domain and is mapped
+by the chart coordinate change into the image of chart {lean}`i`, while $`R` lies in the image of
+chart {lean}`j` and avoids the points of {lean}`K`. Chart-{lean}`j` data of a section vanishing
+outside {lean}`K` are thus transferred from chart {lean}`i` on $`P` and vanish on $`R`. -/
 theorem exists_transfer_piece [T2Space E] {K U : Set M} {i : Fin A.n} (hKU : K ⊆ U)
     (hU : IsOpen U) (hUi : closure U ⊆ A.dom i) (hK : IsCompact K) (j : Fin A.n) :
     ∃ P R : Opens E, (P : Set E) ⊆ A.overlap i j ∧ IsCompact (closure (P : Set E)) ∧
@@ -270,8 +278,9 @@ theorem exists_transfer_piece [T2Space E] {K U : Set M} {i : Fin A.n} (hKU : K �
 
 /-! ### Localized images -/
 
-/-- The points of the image of chart `j` whose preimage lies in the domain of chart `i` and is
-read in chart `i` inside `Q`: the part of chart `j` that sees data supported over `Q`. -/
+/-- The points of the image of chart {lean}`j` whose preimage lies in the domain of chart {lean}`i`
+and is read in chart {lean}`i` inside {lean}`Q`: the part of chart {lean}`j` that sees data
+supported over {lean}`Q`. -/
 def localizedImage (i j : Fin A.n) (Q : Opens E) : Opens E :=
   ⟨(A.image j : Set E) ∩ (A.chart j).symm ⁻¹' (A.dom i ∩ A.chart i ⁻¹' Q), by
     refine (A.continuousOn_chart_symm j).isOpen_inter_preimage (A.image j).isOpen ?_
@@ -305,8 +314,8 @@ theorem isCompact_closure_localizedImage [T2Space E] (i j : Fin A.n) (Q : Opens 
   (A.isCompact_closure_image j).of_isClosed_subset isClosed_closure
     (closure_mono (A.localizedImage_le_image i j Q))
 
-/-- If the closure of `Q` lies in the image of chart `i`, the closure of the localized image lies
-in the domain on which data are transferred from chart `i` to chart `j`. -/
+/-- If the closure of {lean}`Q` lies in the image of chart {lean}`i`, the closure of the localized
+image lies in the domain on which data are transferred from chart {lean}`i` to chart {lean}`j`. -/
 theorem closure_localizedImage_subset_transferDomain [T2Space E] [T2Space M] {i j : Fin A.n}
     {Q : Opens E} (hQi : closure (Q : Set E) ⊆ A.image i) :
     closure (A.localizedImage i j Q : Set E) ⊆ A.transferDomain i j := by
@@ -337,8 +346,8 @@ theorem closure_localizedImage_subset_transferDomain [T2Space E] [T2Space M] {i 
   exact ⟨A.dom_subset_chart_source i (hKi hxK), A.closure_dom_subset_baseSet j hx,
     A.dom_subset_baseSet i (hKi hxK)⟩
 
-/-- A point of the image of chart `j` outside the localized image does not come from a point of
-`K ⊆ Q` read in chart `i`. -/
+/-- A point of the image of chart {lean}`j` outside the localized image does not come from a point
+of $`K \subseteq Q` read in chart {lean}`i`. -/
 theorem symm_notMem_image_of_notMem_localizedImage [T2Space E] {i j : Fin A.n} {Q : Opens E}
     {K : Set E} (hKQ : K ⊆ Q) (hQi : (Q : Set E) ⊆ A.image i) {y : E} (hy : y ∈ A.image j)
     (hyP : y ∉ A.localizedImage i j Q) : (A.chart j).symm y ∉ (A.chart i).symm '' K := by
@@ -366,8 +375,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [To
 
 namespace FiniteBundleAtlas
 
-/-- The coordinate change from bundle chart `i` to bundle chart `j`, read in chart `j`, is `C^n` on
-the transfer domain. -/
+/-- The coordinate change from bundle chart {lean}`i` to bundle chart {lean}`j`, read in chart
+{lean}`j`, is $`C^n` on the transfer domain. -/
 theorem contDiffOn_coordChangeL_transferDomain (i j : Fin A.n) :
     ContDiffOn ℝ n
       (fun y ↦ ((A.triv i).coordChangeL ℝ (A.triv j) ((A.chart j).symm y) : F →L[ℝ] F))

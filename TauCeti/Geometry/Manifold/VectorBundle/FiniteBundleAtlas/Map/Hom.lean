@@ -10,19 +10,25 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Map
 import TauCeti.Geometry.Manifold.MFDeriv.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart readings of one-forms pulled back to an image atlas
 
-Let `A` be a finite bundle atlas of the trivial bundle `M × F` over a manifold without boundary
-modelled on a real normed space `E`, and `φ : M → N` a smooth diffeomorphism for which `A` has an
-image atlas `A.map φ` (`TauCeti.FiniteBundleAtlas.map`). In chart `i` of `A` and chart `i` of
-`A.map φ`, the coordinate expression of `φ` is its expression in the extended charts at the chart
-centres, so its derivative is the derivative of `φ` in the tangent coordinates at the centres
-(`MDifferentiableAt.fderiv_writtenInExtChartAt_eq_inTangentCoordinates`). Hence the reading of
-the pullback `x ↦ θ (φ x) ∘ dφ_x` of an `F`-valued one-form `θ` on `N` is the reading of `θ` at
-the image point, precomposed with the derivative of the coordinate expression of `φ`
-(`TauCeti.FiniteBundleAtlas.coord_tangentHom_comp_mfderiv`).
+Let $`A` be a finite bundle atlas of the trivial bundle $`M \times F` over a manifold without
+boundary modelled on a real normed space $`E`, and $`\varphi : M \to N` a smooth diffeomorphism for
+which $`A` has an image atlas $`A.\operatorname{map}\,\varphi`
+({name}`TauCeti.FiniteBundleAtlas.map`). In chart $`i` of $`A` and chart $`i` of
+$`A.\operatorname{map}\,\varphi`, the coordinate expression of $`\varphi` is its expression in the
+extended charts at the chart centres, so its derivative is the derivative of $`\varphi` in the
+tangent coordinates at the centres
+({name}`MDifferentiableAt.fderiv_writtenInExtChartAt_eq_inTangentCoordinates`). Hence the reading of
+the pullback $`x \mapsto \theta(\varphi(x)) \circ d\varphi_x` of an $`F`-valued one-form $`\theta`
+on $`N` is the reading of $`\theta` at the image point, precomposed with the derivative of the
+coordinate expression of $`\varphi`
+({forward}`TauCeti.FiniteBundleAtlas.coord_tangentHom_comp_mfderiv`).
 -/
 
 public section
@@ -43,10 +49,11 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] (A : FiniteBundleAtlas E M F (Trivial M F)) (φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ N)
   (hφ : ∀ i, closure (φ '' A.dom i) ⊆ (chartAt E (φ (A.center i))).source)
 
-/-- **Readings of a pulled-back one-form.** On the image of chart `i` of `A`, the reading of the
-pullback `x ↦ θ (φ x) ∘ dφ_x` of an `F`-valued one-form `θ` on `N` is the reading of `θ` in chart
-`i` of the image atlas `A.map φ`, at the image of the point under the coordinate expression of `φ`,
-precomposed with the derivative of that coordinate expression. -/
+/-- *Readings of a pulled-back one-form.* On the image of chart {lean}`i` of {lean}`A`, the reading
+of the pullback $`x \mapsto \theta(\varphi(x)) \circ d\varphi_x` of an {lean}`F`-valued one-form
+{lean}`θ` on {lean}`N` is the reading of {lean}`θ` in chart {lean}`i` of the image atlas
+{lean}`A.map φ`, at the image of the point under the coordinate expression of {lean}`φ`, precomposed
+with the derivative of that coordinate expression. -/
 theorem coord_tangentHom_comp_mfderiv
     (θ : ∀ y : N, TangentSpace 𝓘(ℝ, E) y →L[ℝ] Trivial N F y) {i : Fin A.n} {y : E}
     (hy : y ∈ A.image i) :

@@ -11,44 +11,47 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.DifferentialOperator
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian of an external tensor product
 
-Let `M` and `N` be Riemannian manifolds, give `M × N` the product metric, and let `∇¹` and `∇²` be
-smooth connections on vector bundles `V` over `M` and `W` over `N`. This file proves that the rough
-Laplacian of the external tensor product connection `∇¹ ⊠ ∇²` on `V ⊠ W`
-(`CovariantDerivative.externalTensor`), for the Levi-Civita connection of the product metric, is
-the sum of the rough Laplacians of the factors:
+Let $`M` and $`N` be Riemannian manifolds, give $`M \times N` the product metric, and let
+$`\nabla^1` and $`\nabla^2` be smooth connections on vector bundles $`V` over $`M` and $`W` over
+$`N`. This file proves that the rough Laplacian of the external tensor product connection
+$`\nabla^1 \boxtimes \nabla^2` on $`V \boxtimes W` ({name}`CovariantDerivative.externalTensor`), for
+the Levi-Civita connection of the product metric, is the sum of the rough Laplacians of the factors:
 
-`∇*∇ (s ⊗ t) = (∇*∇ s) ⊗ t + s ⊗ (∇*∇ t)`
+$`\nabla\cdot\nabla (s \otimes t) = (\nabla\cdot\nabla s) \otimes t + s \otimes (\nabla\cdot\nabla t)`
 
-for smooth sections `s` of `V` and `t` of `W`
-(`CovariantDerivative.roughLaplacian_externalTensor_tmul`). That is,
-`∇*∇_{V ⊠ W} = ∇*∇_V ⊗ 1 + 1 ⊗ ∇*∇_W` on the sections `s ⊗ t`. In particular a product of
-eigensections with eigenvalues `λ` and `μ` is an eigensection with eigenvalue `λ + μ`
-(`CovariantDerivative.roughLaplacian_externalTensor_tmul_of_eq_smul`), and for smooth sections
-`s ⊗ t` is a smooth eigensection
-(`CovariantDerivative.smoothRoughLaplacian_externalTensor_of_eq_smul`).
+for smooth sections $`s` of $`V` and $`t` of $`W`
+({forward}`CovariantDerivative.roughLaplacian_externalTensor_tmul`). That is,
+$`\nabla^*\nabla_{V \boxtimes W} = \nabla^*\nabla_V \otimes 1 + 1 \otimes \nabla^*\nabla_W` on the
+sections $`s \otimes t`. In particular a product of eigensections with eigenvalues $`\lambda` and
+$`\mu` is an eigensection with eigenvalue $`\lambda + \mu`
+({forward}`CovariantDerivative.roughLaplacian_externalTensor_tmul_of_eq_smul`), and for smooth
+sections $`s \otimes t` is a smooth eigensection
+({forward}`CovariantDerivative.smoothRoughLaplacian_externalTensor_of_eq_smul`).
 
-The second covariant derivative of `s ⊗ t` on tangent vectors of one factor is the second
+The second covariant derivative of $`s \otimes t` on tangent vectors of one factor is the second
 covariant derivative of that factor tensored with the other section
-(`CovariantDerivative.secondCovariantDerivative_externalTensor_tmul_mk_zero`,
-`CovariantDerivative.secondCovariantDerivative_externalTensor_tmul_zero_mk`): along `M`, the
-connection `∇¹ ⊠ ∇²` differentiates only `s`
-(`CovariantDerivative.externalTensor_tmul_apply_mk_zero`),
-and the Levi-Civita connection of the product metric differentiates a field `(Y, 0)` along
-`(v, 0)` as the Levi-Civita connection of `M`
-(`TauCeti.Manifold.leviCivitaConnection_prodVectorField_mk_zero`). The rough Laplacian is the
-trace in an orthonormal basis of `T(M × N)` made of orthonormal bases of the two factors. This is
-the bundle analogue of the splitting of the Laplace–Beltrami operator of a product metric,
-`TauCeti.Manifold.laplaceBeltrami_prod`.
+({forward}`CovariantDerivative.secondCovariantDerivative_externalTensor_tmul_mk_zero`,
+{forward}`CovariantDerivative.secondCovariantDerivative_externalTensor_tmul_zero_mk`): along $`M`,
+the connection $`\nabla^1 \boxtimes \nabla^2` differentiates only $`s`
+({name}`CovariantDerivative.externalTensor_tmul_apply_mk_zero`), and the Levi-Civita connection of
+the product metric differentiates a field $`(Y, 0)` along $`(v, 0)` as the Levi-Civita connection of
+$`M` ({name}`TauCeti.Manifold.leviCivitaConnection_prodVectorField_mk_zero`). The rough Laplacian is
+the trace in an orthonormal basis of $`T(M \times N)` made of orthonormal bases of the two factors.
+This is the bundle analogue of the splitting of the Laplace–Beltrami operator of a product metric,
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Laplacian")}`TauCeti.Manifold.laplaceBeltrami_prod`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (the external product of elliptic operators).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 4
   (the second covariant derivative) and Chapter 5 (the Levi-Civita connection).
 -/
 
@@ -91,9 +94,9 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   (cov₁ : CovariantDerivative I F V) (cov₂ : CovariantDerivative J G W)
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- **The second covariant derivative of `s ⊗ t` along the first factor**, for the external tensor
-product connection and the Levi-Civita connection of the product metric:
-`∇²(s ⊗ t)((v, 0), (w, 0)) = ∇²s(v, w) ⊗ t`. -/
+/-- *The second covariant derivative of $`s \otimes t` along the first factor*, for the external
+tensor product connection and the Levi-Civita connection of the product metric:
+$`\nabla^2(s \otimes t)((v, 0), (w, 0)) = \nabla^2 s(v, w) \otimes t`. -/
 theorem secondCovariantDerivative_externalTensor_tmul_mk_zero (hs : CMDiff ∞ (T% s))
     (ht : CMDiff ∞ (T% t)) (p : M × N) (v w : TangentSpace I p.1) :
     (cov₁.externalTensor cov₂).secondCovariantDerivative
@@ -140,9 +143,9 @@ theorem secondCovariantDerivative_externalTensor_tmul_mk_zero (hs : CMDiff ∞ (
       (((v, 0) : TangentSpace I p.1 × TangentSpace J p.2)), h₁, h₂,
     secondCovariantDerivative_apply cov₁ _ hs p.1 hY v, ExternalTensor.sub_tmul]
 
-/-- **The second covariant derivative of `s ⊗ t` along the second factor**, for the external tensor
-product connection and the Levi-Civita connection of the product metric:
-`∇²(s ⊗ t)((0, v), (0, w)) = s ⊗ ∇²t(v, w)`. -/
+/-- *The second covariant derivative of $`s \otimes t` along the second factor*, for the external
+tensor product connection and the Levi-Civita connection of the product metric:
+$`\nabla^2(s \otimes t)((0, v), (0, w)) = s \otimes \nabla^2 t(v, w)`. -/
 theorem secondCovariantDerivative_externalTensor_tmul_zero_mk (hs : CMDiff ∞ (T% s))
     (ht : CMDiff ∞ (T% t)) (p : M × N) (v w : TangentSpace J p.2) :
     (cov₁.externalTensor cov₂).secondCovariantDerivative
@@ -189,10 +192,11 @@ theorem secondCovariantDerivative_externalTensor_tmul_zero_mk (hs : CMDiff ∞ (
       (((0, v) : TangentSpace I p.1 × TangentSpace J p.2)), h₁, h₂,
     secondCovariantDerivative_apply cov₂ _ ht p.2 hY v, ExternalTensor.tmul_sub]
 
-/-- **The rough Laplacian of an external tensor product** is the sum of the rough Laplacians of the
-factors: for the external tensor product connection on `V ⊠ W` and the Levi-Civita connection of
-the product metric on `M × N`, `∇*∇ (s ⊗ t) = (∇*∇ s) ⊗ t + s ⊗ (∇*∇ t)` for smooth sections `s`
-of `V` and `t` of `W`. -/
+/-- *The rough Laplacian of an external tensor product* is the sum of the rough Laplacians of the
+factors: for the external tensor product connection on $`V \boxtimes W` and the Levi-Civita
+connection of the product metric on $`M \times N`,
+$`\nabla\cdot\nabla (s \otimes t) = (\nabla\cdot\nabla s) \otimes t + s \otimes (\nabla\cdot\nabla t)`
+for smooth sections {lean}`s` of {lean}`V` and {lean}`t` of {lean}`W`. -/
 theorem roughLaplacian_externalTensor_tmul (hs : CMDiff ∞ (T% s)) (ht : CMDiff ∞ (T% t))
     (p : M × N) :
     (cov₁.externalTensor cov₂).roughLaplacian (leviCivitaConnection (I.prod J) (M × N))
@@ -217,9 +221,10 @@ theorem roughLaplacian_externalTensor_tmul (hs : CMDiff ∞ (T% s)) (ht : CMDiff
     ExternalTensor.tmul_neg]
   rw [ExternalTensor.sum_tmul, ExternalTensor.tmul_sum]
 
-/-- **Products of eigensections are eigensections**: if `∇*∇ s = λ s` at `p.1` and `∇*∇ t = μ t` at
-`p.2`, then `∇*∇ (s ⊗ t) = (λ + μ) (s ⊗ t)` at `p`, for the external tensor product connection and
-the Levi-Civita connection of the product metric. -/
+/-- *Products of eigensections are eigensections*: if $`\nabla^*\nabla s = \lambda s` at {lean}`p.1`
+and $`\nabla\cdot\nabla t = \mu(t)` at {lean}`p.2`, then
+$`\nabla^*\nabla (s \otimes t) = (\lambda + \mu) (s \otimes t)` at {lean}`p`, for the external
+tensor product connection and the Levi-Civita connection of the product metric. -/
 theorem roughLaplacian_externalTensor_tmul_of_eq_smul (hs : CMDiff ∞ (T% s))
     (ht : CMDiff ∞ (T% t)) {p : M × N} {lam mu : ℝ}
     (hs' : cov₁.roughLaplacian (leviCivitaConnection I M) s p.1 = lam • s p.1)
@@ -265,10 +270,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
   (cov₁ : CovariantDerivative I F V) (cov₂ : CovariantDerivative J G W)
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- **Products of smooth eigensections are smooth eigensections**: if `∇*∇ s = λ s` and
-`∇*∇ t = μ t` for smooth sections `s` of `V` and `t` of `W`, then `∇*∇ (s ⊗ t) = (λ + μ) (s ⊗ t)`
-for the external tensor product connection on `V ⊠ W` and the Levi-Civita connection of the
-product metric. -/
+/-- *Products of smooth eigensections are smooth eigensections*: if $`\nabla^*\nabla s = \lambda s`
+and $`\nabla\cdot\nabla t = \mu(t)` for smooth sections {lean}`s` of {lean}`V` and {lean}`t` of
+{lean}`W`, then $`\nabla^*\nabla (s \otimes t) = (\lambda + \mu) (s \otimes t)` for the external
+tensor product connection on $`V \boxtimes W` and the Levi-Civita connection of the product metric.
+-/
 theorem smoothRoughLaplacian_externalTensor_of_eq_smul {s : Cₛ^∞⟮I; F, V⟯}
     {t : Cₛ^∞⟮J; G, W⟯} {lam mu : ℝ}
     (hs : cov₁.smoothRoughLaplacian (leviCivitaConnection I M) s = lam • s)

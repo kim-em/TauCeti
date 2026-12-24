@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Analysis.InnerProductSpace.Orthonormal
 
+set_option doc.verso true
+
 /-!
 # Coefficients in orthonormal local frames
 

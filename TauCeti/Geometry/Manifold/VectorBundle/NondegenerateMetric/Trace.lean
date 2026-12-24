@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Variati
 public import TauCeti.Topology.Algebra.Module.Trace
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Variation of an inverse-metric contraction
 
@@ -18,7 +20,7 @@ variation formula.
 
 ## References
 
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, CUP (2006), §2.3.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, CUP (2006), §2.3.
 * [Poincaré Conjecture](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/

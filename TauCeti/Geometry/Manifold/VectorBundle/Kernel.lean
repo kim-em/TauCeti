@@ -8,16 +8,20 @@ module
 public import TauCeti.Topology.VectorBundle.Kernel
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth bundles of split kernels
 
-Let `A x : E →L[𝕜] F` be a family of operators and let `q : E →L[𝕜] G` be a fixed
-complementary coordinate such that `(A x).prod q` is invertible. The kernel bundle
-with its subspace topology and the chart `kernelTrivialization` is a smooth vector
-bundle. If `A` is `C^n`, its inclusion into `X × E` is `C^n` as well. A map into
-this bundle is `C^n` exactly when its base and underlying domain vector are `C^n`.
-In particular, this characterizes smooth sections without unfolding kernel charts.
+Let $`A(x)`, a continuous $`\Bbbk`-linear map from $`E` to $`F` be a family of operators and let
+$`q`, a continuous $`\Bbbk`-linear map from $`E` to $`G` be a fixed complementary coordinate such
+that {name}`ContinuousLinearMap.prod` of $`A(x)` and $`q` is invertible. The kernel bundle with its
+subspace topology and the chart {forward}`TauCeti.kernelTrivialization` is a smooth vector bundle.
+If $`A` is $`C^n`, its inclusion into $`X \times E` is $`C^n` as well. A map into this bundle is
+$`C^n` exactly when its base and underlying domain vector are $`C^n`. In particular, this
+characterizes smooth sections without unfolding kernel charts.
 
 No finite-dimensionality is needed. These bundles supply the smooth structure
 for finite-rank stabilized Fredholm kernels, whose determinant lines are the
@@ -25,7 +29,7 @@ local models for the Fredholm determinant bundle.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second
   edition, Appendix A.2 (stabilized kernels and determinant bundles).
 -/
 
@@ -45,9 +49,9 @@ variable {𝕜 X E F G : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace X] [ChartedSpace HX X]
   {n : ℕ∞ω} {A : X → E →L[𝕜] F} {q : E →L[𝕜] G}
 
-/-- The split-kernel chart defines a `C^n` vector bundle. Its chart transitions
+/-- The split-kernel chart defines a $`C^n` vector bundle. Its chart transitions
 are identities; smoothness of the ambient inclusion additionally requires
-smoothness of `A`, as in `contMDiff_kernel_inclusion`. -/
+smoothness of {lean}`A`, as in {forward}`contMDiff_kernel_inclusion`. -/
 theorem kernelContMDiffVectorBundle (hA : Continuous A)
     (h : ∀ x, ((A x).prod q).IsInvertible) :
     letI := kernelFiberBundle hA h
@@ -90,8 +94,8 @@ variable {M EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM]
   [TopologicalSpace HM] {J : ModelWithCorners 𝕜 EM HM}
   [TopologicalSpace M] [ChartedSpace HM M]
 
-/-- A map into the split-kernel bundle is `C^n` within a set at a point
-exactly when its base and its underlying domain vector are `C^n` there. -/
+/-- A map into the split-kernel bundle is $`C^n` within a set at a point
+exactly when its base and its underlying domain vector are $`C^n` there. -/
 theorem contMDiffWithinAt_kernel_iff
     {f : M → TotalSpace G (fun x ↦ (A x).ker)} {s : Set M} {y : M} :
     letI := kernelFiberBundle hA.continuous h
@@ -134,7 +138,7 @@ theorem contMDiff_kernel_iff
 end Maps
 
 /-- The natural inclusion of the split-kernel total space into the ambient
-product is `C^n` when the operator family is `C^n`. -/
+product is $`C^n` when the operator family is $`C^n`. -/
 theorem contMDiff_kernel_inclusion :
     letI := kernelFiberBundle hA.continuous h
     ContMDiff (I.prod 𝓘(𝕜, G)) (I.prod 𝓘(𝕜, E)) n
@@ -144,8 +148,8 @@ theorem contMDiff_kernel_inclusion :
     (contMDiff_id (I := I.prod 𝓘(𝕜, G)) (n := n))
   exact hi.1.prodMk hi.2
 
-/-- A section of the kernel bundle is `C^n` exactly when its underlying
-`E`-valued section is `C^n`. -/
+/-- A section of the kernel bundle is $`C^n` exactly when its underlying
+{lean}`E`-valued section is $`C^n`. -/
 theorem contMDiff_kernel_section_iff {v : ∀ x, (A x).ker} :
     letI := kernelFiberBundle hA.continuous h
     ContMDiff I (I.prod 𝓘(𝕜, G)) n (fun x ↦ TotalSpace.mk' G x (v x)) ↔

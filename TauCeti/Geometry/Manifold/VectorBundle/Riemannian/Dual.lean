@@ -12,16 +12,18 @@ import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Analysis.InnerProductSpace.Dual
 
+set_option doc.verso true
+
 /-!
 # Regularity of metric dual covectors
 
-Lowering a vector-bundle section with a regular metric preserves its regularity, including
-for sections along a varying base map. This is the covector-valued version of Mathlib's
-`ContMDiffWithinAt.inner_bundle`. The metric itself is a regular section of the Hom bundle
-to the continuous dual. In finite rank its inverse is a regular Hom-bundle section as well.
-Lowering a finite family of sections at once gives a regular bundle map to a trivial bundle, and
-contracting with a single regular section, `v ↦ ⟪σ x, v⟫`, is a regular bundle map to the trivial
-line bundle.
+Lowering a vector-bundle section with a regular metric preserves its regularity, including for
+sections along a varying base map. This is the covector-valued version of Mathlib's
+{name}`ContMDiffWithinAt.inner_bundle`. The metric itself is a regular section of the Hom bundle to
+the continuous dual. In finite rank its inverse is a regular Hom-bundle section as well. Lowering a
+finite family of sections at once gives a regular bundle map to a trivial bundle, and contracting
+with a single regular section, $`v \mapsto \langle \sigma(x), v \rangle`, is a regular bundle map to
+the trivial line bundle.
 -/
 
 public noncomputable section
@@ -94,8 +96,9 @@ theorem ContMDiffWithinAt.innerSL_bundle {n : ℕ∞ω}
     exact (heq x v w).symm
   simpa only [hdual] using hd
 
-/-- Contraction with a `C^n` section `σ` through a `C^n` fibre metric, `v ↦ ⟪σ x, v⟫` on the fibre
-over `x`, is a `C^n` bundle map to the trivial line bundle. -/
+/-- Contraction with a $`C^n` section {lean}`σ` through a $`C^n` fibre metric,
+$`v \mapsto \langle \sigma(x), v \rangle` on the fibre over {lean}`x`, is a $`C^n` bundle map to the
+trivial line bundle. -/
 theorem ContMDiff.innerSL_bundle_totalSpace {n : ℕ∞ω} [IsContMDiffRiemannianBundle I n F V]
     {σ : Π x, V x} (hσ : CMDiff n (T% σ)) :
     ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, ℝ)) n
@@ -113,8 +116,8 @@ theorem ContMDiff.innerSL_bundle_totalSpace {n : ℕ∞ω} [IsContMDiffRiemannia
 namespace TauCeti
 
 /-- On a finite-rank Riemannian bundle, metric duality applied to a finite family of regular
-sections `X i` gives a regular bundle map `v ↦ (⟪X i y, v⟫)ᵢ` to the trivial bundle with fibre
-`ι → ℝ`. -/
+sections $`X(i)` gives a regular bundle map $`v \mapsto (\langle X(i, y), v \rangle)_i` to the
+trivial bundle with fibre $`\iota \to \mathbb{R}`. -/
 theorem contMDiffWithinAt_pi_innerSL_bundle {n : ℕ∞ω} [FiniteDimensional ℝ F]
     [IsContMDiffRiemannianBundle I n F V] {ι : Type*} [Fintype ι] {X : ι → Π x, V x}
     {t : Set M} {x : M} (hX : ∀ i, CMDiffAt[t] n (T% (X i)) x) :

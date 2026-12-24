@@ -8,30 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex interpolation of Riemannian metrics
 
-`Bundle.ContMDiffRiemannianMetric.convexCombination g h t` is the metric
-`(1 - t) g + t h`, for `t` in the unit interval. It is the constant-weight case of
-`Bundle.ContMDiffRiemannianMetric.convexCombinationFun g h f`, the metric `(1 - f) g + f h` for
-a `C^n` weight `f` on the base with values in `[0, 1]`; for instance, a weight depending only on
-`t` interpolates two cylinder metrics on `M × ℝ` along the cylinder. The construction uses the
-positive symmetric bilinear sections, and allows arbitrary regularity and boundary charts.
-It preserves the metric at every point where the two input metrics agree.
+{forward}`Bundle.ContMDiffRiemannianMetric.convexCombination` of $`g`, $`h` and $`t` is the metric
+$`(1 - t) g + t h`, for $`t` in the unit interval. It is the constant-weight case of
+{forward}`Bundle.ContMDiffRiemannianMetric.convexCombinationFun` of $`g`, $`h` and $`f`, the metric
+$`(1 - f) g + f h` for a $`C^n` weight $`f` on the base with values in $`[0, 1]`; for instance,
+a weight depending only on $`t` interpolates two cylinder metrics on $`M \times \mathbb{R}` along
+the cylinder. The construction uses the positive symmetric bilinear sections, and allows arbitrary
+regularity and boundary charts. It preserves the metric at every point where the two input metrics
+agree.
 
-For smooth tangent metrics on a boundaryless manifold, interpolation is jointly continuous
-in both metrics and the interval parameter for the chart C² topology. The coordinate
-derivatives of every order interpolate linearly. For a fixed smooth weight `f`, interpolation
-is jointly continuous in both metrics for every chart Cᵏ topology
-(`Bundle.ContMDiffRiemannianMetric.continuous_convexCombinationFun`): the Leibniz rule bounds
-the derivatives of `(1 - f) (g - g₀) + f (h - h₀)` on compact chart sets by those of `g - g₀`
-and `h - h₀` of no larger order. These facts allow local combinations of metrics in
-approximation arguments, including arguments relative to a fixed spatial region.
-They do not assert that scalar positivity is preserved by convex combinations.
+For smooth tangent metrics on a boundaryless manifold, interpolation is jointly continuous in both
+metrics and the interval parameter for the chart C² topology. The coordinate derivatives of every
+order interpolate linearly. For a fixed smooth weight $`f`, interpolation is jointly continuous in
+both metrics for every chart Cᵏ topology
+({forward}`Bundle.ContMDiffRiemannianMetric.continuous_convexCombinationFun`): the Leibniz rule
+bounds the derivatives of $`(1 - f) (g - g_0) + f (h - h_0)` on compact chart sets by those of
+$`g - g_0` and $`h - h_0` of no larger order. These facts allow local combinations of metrics in
+approximation arguments, including arguments relative to a fixed spatial region. They do not assert
+that scalar positivity is preserved by convex combinations.
 
 The ambient section space and its positive cone are those of
-`Bundle.ContMDiffRiemannianMetric.positiveDefiniteSectionEquiv`.
+{name}`Bundle.ContMDiffRiemannianMetric.positiveDefiniteSectionEquiv`.
 -/
 
 public section
@@ -54,8 +58,8 @@ variable
   [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- Convex interpolation of two finite-rank Riemannian metrics with a weight varying over the
-base: over `x` it is `(1 - f x) g + f x h`, for a `C^n` function `f` with values in `[0, 1]`.
+/-- Convex interpolation of two finite-rank Riemannian metrics with a weight varying over the base:
+over $`x` it is $`(1 - f(x)) g + f(x) h`, for a $`C^n` function {lean}`f` with values in $`[0, 1]`.
 This preserves positive definiteness, not necessarily positive scalar curvature. -/
 def convexCombinationFun (g h : ContMDiffRiemannianMetric IB n F V) (f : B → ℝ)
     (hf : ContMDiff IB 𝓘(ℝ) n f) (hf₀ : ∀ x, 0 ≤ f x) (hf₁ : ∀ x, f x ≤ 1) :
@@ -83,14 +87,14 @@ theorem convexCombinationFun_inner (g h : ContMDiffRiemannianMetric IB n F V) (f
       (1 - f x) * g.inner x v w + f x * h.inner x v w := by
   simp [convexCombinationFun]
 
-/-- Convex interpolation of two finite-rank Riemannian metrics, with weights `1 - t` and `t`.
+/-- Convex interpolation of two finite-rank Riemannian metrics, with weights $`1 - t` and {lean}`t`.
 This preserves positive definiteness, not necessarily positive scalar curvature. -/
 def convexCombination (g h : ContMDiffRiemannianMetric IB n F V) (t : unitInterval) :
     ContMDiffRiemannianMetric IB n F V :=
   g.convexCombinationFun h (fun _ ↦ (t : ℝ)) contMDiff_const (fun _ ↦ t.property.1)
     (fun _ ↦ t.property.2)
 
-/-- Interpolation with a constant weight is `convexCombination`. -/
+/-- Interpolation with a constant weight is {name}`convexCombination`. -/
 @[simp]
 theorem convexCombinationFun_const (g h : ContMDiffRiemannianMetric IB n F V)
     (t : unitInterval) :
@@ -262,10 +266,10 @@ theorem continuous_convexCombination {P : Type*} [TopologicalSpace P]
   exact hleft.add hright
 
 omit [FiniteDimensional ℝ E] in
-/-- For a coefficient `c` that is smooth on a chart target, the coordinate derivatives of order
-`m ≤ k` of `c (g - g₀)` tend to zero uniformly on compact subsets of the target as `g` tends to `g₀`
-in the chart Cᵏ topology. This is the Leibniz bound
-`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul`. -/
+/-- For a coefficient {lean}`c` that is smooth on a chart target, the coordinate derivatives of
+order $`m \le k` of $`c (g - g_0)` tend to zero uniformly on compact subsets of the target as
+{lean}`g` tends to {lean}`g₀` in the chart Cᵏ topology. This is the Leibniz bound
+{name}`ContDiffOn.tendstoUniformlyOn_iteratedFDerivWithin_smul`. -/
 private theorem tendstoUniformlyOn_iteratedFDerivWithin_smul_chartMetric_sub (k : ℕ∞)
     {ι : Type*} {l : Filter ι}
     {g : ι → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
@@ -288,9 +292,9 @@ private theorem tendstoUniformlyOn_iteratedFDerivWithin_smul_chartMetric_sub (k 
     (contDiffOn_infty.mp (g₀.toNondegenerateMetric.contDiffOn_chartMetric x) j)
     ((tendsto_chartCk_iff k).mp hg x j ((Nat.cast_le.2 hj).trans hm) K hKU hK)
 
-/-- On a chart target, the coordinate derivatives of two interpolations with the same weight `f`
-differ by those of `(1 - f) (g - g₀) + f (h - h₀)`, with the weight read through the inverse
-chart. -/
+/-- On a chart target, the coordinate derivatives of two interpolations with the same weight
+{lean}`f` differ by those of $`(1 - f) (g - g_0) + f (h - h_0)`, with the weight read through the
+inverse chart. -/
 private theorem iteratedFDeriv_chartMetric_convexCombinationFun_sub
     (g h g₀ h₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hf₀ : ∀ x, 0 ≤ f x) (hf₁ : ∀ x, f x ≤ 1) (x : M) (m : ℕ)
@@ -334,8 +338,8 @@ private theorem iteratedFDeriv_chartMetric_convexCombinationFun_sub
     ← fun_iteratedFDeriv_add_apply h₁ h₂]
   exact (heq.iteratedFDeriv ℝ m).self_of_nhds
 
-/-- For a fixed smooth weight `f` with values in `[0, 1]`, interpolation `(1 - f) g + f h` is
-jointly continuous in the two metrics `g` and `h` for every chart Cᵏ topology. -/
+/-- For a fixed smooth weight {lean}`f` with values in $`[0, 1]`, interpolation $`(1 - f) g + f h`
+is jointly continuous in the two metrics $`g` and $`h` for every chart Cᵏ topology. -/
 theorem continuous_convexCombinationFun (k : ℕ∞) (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hf₀ : ∀ x, 0 ≤ f x) (hf₁ : ∀ x, f x ≤ 1) :
     letI := chartCkTopology (I := I) (M := M) k

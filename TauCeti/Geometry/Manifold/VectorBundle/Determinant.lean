@@ -10,56 +10,63 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Topology.VectorBundle.Determinant.Dual
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Determinant lines of `C^n` vector bundles
+# Determinant lines of $`C^n` vector bundles
 
-Let `E → B` be a vector bundle over a manifold, with finite-dimensional model fibre `F` of
-dimension `r`. Its determinant line `det E = ⋀ʳ E` is `TauCeti.DetBundle 𝕜 F E`, whose coordinate
-changes are the determinants of those of `E` (`TauCeti.DetBundle.coordChangeL_trivialization`).
-Since the determinant is a polynomial in the matrix entries, the determinant line of a `C^n`
-vector bundle is a `C^n` line bundle (`TauCeti.DetBundle.contMDiffVectorBundle`). Over `ℂ` with
-`n = ∞`, the determinant line of a holomorphic vector bundle is a holomorphic line bundle.
+Let $`E \to B` be a vector bundle over a manifold, with finite-dimensional model fibre $`F` of
+dimension $`r`. Its determinant line $`\det E = \bigwedge^r E` is {name}`TauCeti.DetBundle`
+applied to $`\mathbb{k}`, $`F` and $`E`, whose coordinate changes are the determinants of those
+of $`E` ({name}`TauCeti.DetBundle.coordChangeL_trivialization`). Since the determinant is a
+polynomial in the matrix entries, the determinant line of a $`C^n` vector bundle is a $`C^n` line
+bundle ({forward}`TauCeti.DetBundle.contMDiffVectorBundle`). Over $`\mathbb{C}` with
+$`n = \infty`, the determinant line of a holomorphic vector bundle is a holomorphic line bundle.
 
-Over a real manifold, a complex vector bundle may only be `C^n` as a real bundle, as are the
+Over a real manifold, a complex vector bundle may only be $`C^n` as a real bundle, as are the
 bundles on which real Cauchy–Riemann operators act. Its complex determinant line is then a
-real-`C^n` line bundle (`TauCeti.DetBundle.contMDiffVectorBundle_restrictScalars`): its real
-coordinate changes are multiplication by the complex determinants of the complex coordinate
-changes of `E`, which are the complex-linear parts of the real ones.
+real-$`C^n` line bundle ({forward}`TauCeti.DetBundle.contMDiffVectorBundle_restrictScalars`): its
+real coordinate changes are multiplication by the complex determinants of the complex coordinate
+changes of $`E`, which are the complex-linear parts of the real ones.
 
-The determinant line of the dual bundle `V^* = (x ↦ V x →L[𝕜] 𝕜)` of a vector bundle `V` with
-model fibre `F` of dimension `r` is identified fibrewise with the top-degree forms on `V` by
-`TauCeti.DetBundle.dualAlternatingEquiv`, which in the trivializations of the two bundles induced
-by one trivialization of `V` is multiplication by a fixed top-degree form on the model fibre
-(`TauCeti.DetBundle.trivializationAt_dualAlternatingEquiv`). Hence it is a `C^n` diffeomorphism
-of total spaces over the identity of the base for every `n`, with no smoothness assumption on `V`
-(`TauCeti.DetBundle.dualAlternatingDiffeomorph`). For the tangent bundle of a manifold it
-identifies the determinant line of the cotangent bundle with the canonical bundle.
+The determinant line of the dual bundle $`V^* = (x \mapsto V(x) \to_{L} \mathbb{k})` of a vector
+bundle $`V` with model fibre $`F` of dimension $`r` is identified fibrewise with the top-degree
+forms on $`V` by {name}`TauCeti.DetBundle.dualAlternatingEquiv`, which in the trivializations of the
+two bundles induced by one trivialization of $`V` is multiplication by a fixed top-degree form on
+the model fibre ({name}`TauCeti.DetBundle.trivializationAt_dualAlternatingEquiv`). Hence it is a
+$`C^n` diffeomorphism of total spaces over the identity of the base for every $`n`, with no
+smoothness assumption on $`V` ({forward}`TauCeti.DetBundle.dualAlternatingDiffeomorph`). For the
+tangent bundle of a manifold it identifies the determinant line of the cotangent bundle with the
+canonical bundle.
 
-For a bundle `E` with model fibre `Fin r → 𝕜`, the determinant line `FiniteRankBundleCore.det` of
-its coordinate core `FiniteRankBundleCore.ofBundle 𝕜 r E` is identified with `det E` by a
-homeomorphism (`TauCeti.DetBundle.ofBundleDetHomeomorph`) which in the preferred trivializations
-is the fixed coordinate of the rank-one model fibre. Hence it is a `C^n` diffeomorphism of total
-spaces for every `n` (`TauCeti.DetBundle.ofBundleDetDiffeomorph`): the two constructions of the
-determinant line of a `C^n` (for `𝕜 = ℂ` and `n = ∞`, holomorphic) vector bundle agree as `C^n`
-line bundles.
+For a bundle $`E` with model fibre {forward_lean}`Fin r → 𝕜`, the determinant line
+{name (full := TauCeti.FiniteRankBundleCore.det)}`FiniteRankBundleCore.det` of its coordinate core
+{name (full := TauCeti.FiniteRankBundleCore.ofBundle)}`FiniteRankBundleCore.ofBundle` (applied to
+$`\mathbb{k}`, $`r` and $`E`) is identified with $`\det E` by a homeomorphism
+({name}`TauCeti.DetBundle.ofBundleDetHomeomorph`) which in the preferred trivializations is the
+fixed coordinate of the rank-one model fibre. Hence it is a $`C^n` diffeomorphism of total spaces
+for every $`n` ({forward}`TauCeti.DetBundle.ofBundleDetDiffeomorph`): the two constructions of the
+determinant line of a $`C^n` (for $`\mathbb{k} = \mathbb{C}` and $`n = \infty`, holomorphic) vector
+bundle agree as $`C^n` line bundles.
 
 ## Main declarations
 
-* `TauCeti.DetBundle.contMDiffVectorBundle`: the determinant line of a `C^n` vector bundle is
-  `C^n`.
-* `TauCeti.DetBundle.contMDiffVectorBundle_restrictScalars`: the complex determinant line of a
-  real-`C^n` complex bundle over a real manifold is a real-`C^n` line bundle.
-* `TauCeti.DetBundle.dualAlternatingDiffeomorph`: the determinant line of `V^*` is the bundle of
-  top-degree forms on `V`.
-* `TauCeti.DetBundle.ofBundleDetDiffeomorph`: the determinant line of the coordinate core of `E`
-  is `det E`.
+* {forward}`TauCeti.DetBundle.contMDiffVectorBundle`: the determinant line of a $`C^n` vector bundle
+  is $`C^n`.
+* {forward}`TauCeti.DetBundle.contMDiffVectorBundle_restrictScalars`: the complex determinant line
+  of a real-$`C^n` complex bundle over a real manifold is a real-$`C^n` line bundle.
+* {forward}`TauCeti.DetBundle.dualAlternatingDiffeomorph`: the determinant line of $`V^*` is the
+  bundle of top-degree forms on $`V`.
+* {forward}`TauCeti.DetBundle.ofBundleDetDiffeomorph`: the determinant line of the coordinate core
+  of $`E` is $`\det E`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
 -/
 
 public section
@@ -75,7 +82,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {B : Type*} [TopologicalSpace B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-! ### The `C^n` structure -/
+/-! ### The $`C^n` structure -/
 
 section ContMDiff
 
@@ -85,8 +92,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*}
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)] [FiberBundle F E]
   [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB]
 
-/-- The coordinate changes of the determinant line, the determinants of those of `E`, are `C^n`
-when those of `E` are. -/
+/-- The coordinate changes of the determinant line, the determinants of those of {lean}`E`, are
+$`C^n` when those of {lean}`E` are. -/
 instance vectorPrebundle.isContMDiff : (vectorPrebundle 𝕜 F E).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
     intro _ he₁ _ he₂
@@ -100,8 +107,9 @@ instance vectorPrebundle.isContMDiff : (vectorPrebundle 𝕜 F E).IsContMDiff IB
       chartCoord_chartCoord_symm, smul_apply, ContinuousLinearMap.id_apply,
       smul_eq_mul]
 
-/-- **The determinant line of a `C^n` vector bundle is a `C^n` line bundle.** Over `ℂ` with
-`n = ∞`, the determinant line of a holomorphic vector bundle is a holomorphic line bundle. -/
+/-- *The determinant line of a $`C^n` vector bundle is a $`C^n` line bundle.* Over $`\mathbb{C}`
+with $`n = \infty`, the determinant line of a holomorphic vector bundle is a holomorphic line
+bundle. -/
 instance contMDiffVectorBundle : ContMDiffVectorBundle n 𝕜 (DetBundle 𝕜 F E) IB :=
   (vectorPrebundle 𝕜 F E).contMDiffVectorBundle IB
 
@@ -118,8 +126,9 @@ variable {V : B → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*}
   [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [ChartedSpace HB B] {n : ℕ∞ω}
 
-/-- The identification of the determinant line of `V^*` with the top-degree forms on `V` is `C^n`
-on total spaces for every `n`: in the induced trivializations it is a constant linear map. -/
+/-- The identification of the determinant line of $`V^*` with the top-degree forms on {lean}`V` is
+$`C^n` on total spaces for every {lean}`n`: in the induced trivializations it is a constant linear
+map. -/
 theorem contMDiff_dualAlternatingEquiv :
     ContMDiff (IB.prod 𝓘(𝕜, 𝕜)) (IB.prod 𝓘(𝕜, F [⋀^Fin (finrank 𝕜 F)]→L[𝕜] 𝕜)) n
       (fun p : TotalSpace 𝕜 (DetBundle 𝕜 (F →L[𝕜] 𝕜) (fun x ↦ V x →L[𝕜] 𝕜)) ↦
@@ -134,12 +143,13 @@ theorem contMDiff_dualAlternatingEquiv :
       exact trivializationAt_dualAlternatingEquiv a (by simpa using hx.2) ξ
 
 variable (𝕜 F V IB n) in
-/-- **The determinant line of the dual bundle is the bundle of top-degree forms.** For a vector
-bundle `V` of rank `r` over a manifold, the fibrewise identifications
-`TauCeti.DetBundle.dualAlternatingEquiv` of `⋀ʳ (V_x^*)` with the continuous alternating `r`-forms
-on `V_x` form a `C^n` diffeomorphism of total spaces over the identity of the base, for every `n`.
-For the tangent bundle of a complex manifold and `n = ∞` this identifies the determinant line of
-the holomorphic cotangent bundle with the holomorphic canonical bundle. -/
+/-- *The determinant line of the dual bundle is the bundle of top-degree forms.* For a vector bundle
+{lean}`V` of rank $`r` over a manifold, the fibrewise identifications
+{name}`TauCeti.DetBundle.dualAlternatingEquiv` of $`\bigwedge^r (V_x^*)` with the continuous
+alternating $`r`-forms on $`V_x` form a $`C^n` diffeomorphism of total spaces over the identity of
+the base, for every {lean}`n`. For the tangent bundle of a complex manifold and $`n = \infty` this
+identifies the determinant line of the holomorphic cotangent bundle with the holomorphic canonical
+bundle. -/
 def dualAlternatingDiffeomorph :
     TotalSpace 𝕜 (DetBundle 𝕜 (F →L[𝕜] 𝕜) (fun x ↦ V x →L[𝕜] 𝕜)) ≃ₘ^n⟮IB.prod 𝓘(𝕜, 𝕜),
       IB.prod 𝓘(𝕜, F [⋀^Fin (finrank 𝕜 F)]→L[𝕜] 𝕜)⟯
@@ -147,16 +157,16 @@ def dualAlternatingDiffeomorph :
         (fun x ↦ V x [⋀^Fin (finrank 𝕜 F)]→L[𝕜] 𝕜) :=
   bundleDiffeomorph (dualAlternatingEquiv 𝕜 F V) contMDiff_dualAlternatingEquiv
 
-/-- `TauCeti.DetBundle.dualAlternatingDiffeomorph` applies `TauCeti.DetBundle.dualAlternatingEquiv`
-in each fibre. -/
+/-- {name}`TauCeti.DetBundle.dualAlternatingDiffeomorph` applies
+{name}`TauCeti.DetBundle.dualAlternatingEquiv` in each fibre. -/
 @[simp]
 theorem dualAlternatingDiffeomorph_apply
     (p : TotalSpace 𝕜 (DetBundle 𝕜 (F →L[𝕜] 𝕜) (fun x ↦ V x →L[𝕜] 𝕜))) :
     dualAlternatingDiffeomorph 𝕜 F V IB n p = ⟨p.proj, dualAlternatingEquiv 𝕜 F V p.proj p.snd⟩ :=
   bundleDiffeomorph_apply _ _ p
 
-/-- The inverse of `TauCeti.DetBundle.dualAlternatingDiffeomorph` applies the inverse of
-`TauCeti.DetBundle.dualAlternatingEquiv` in each fibre. -/
+/-- The inverse of {name}`TauCeti.DetBundle.dualAlternatingDiffeomorph` applies the inverse of
+{name}`TauCeti.DetBundle.dualAlternatingEquiv` in each fibre. -/
 @[simp]
 theorem dualAlternatingDiffeomorph_symm_apply
     (p : TotalSpace (F [⋀^Fin (finrank 𝕜 F)]→L[𝕜] 𝕜)
@@ -177,10 +187,10 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*}
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace (Fin n → 𝕜) E)]
   [FiberBundle (Fin n → 𝕜) E] [VectorBundle 𝕜 (Fin n → 𝕜) E]
 
-/-- The fibrewise comparison `TauCeti.DetBundle.ofBundleDetFiberEquiv` of the determinant line of
-the coordinate core of `E` with the determinant line of `E` is `C^m` on total spaces for every
-`m`: in the preferred trivializations it is the constant linear map
-`FiniteRankBundleCore.detCoord`. -/
+/-- The fibrewise comparison {name}`TauCeti.DetBundle.ofBundleDetFiberEquiv` of the determinant line
+of the coordinate core of {lean}`E` with the determinant line of {lean}`E` is $`C^m` on total spaces
+for every {lean}`m`: in the preferred trivializations it is the constant linear map
+{name}`FiniteRankBundleCore.detCoord`. -/
 theorem contMDiff_ofBundleDetFiberEquiv :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (FiniteRankBundleCore.ofBundle 𝕜 n E).det.rank → 𝕜))
       (IB.prod 𝓘(𝕜, 𝕜)) m
@@ -195,23 +205,28 @@ theorem contMDiff_ofBundleDetFiberEquiv :
     (by simpa only [trivializationAt_eq, trivialization_baseSet] using hx.2) v
 
 variable (IB m E) in
-/-- **The two determinant lines of a bundle agree as `C^m` line bundles.** For a vector bundle `E`
-with model fibre `Fin n → 𝕜`, the homeomorphism `TauCeti.DetBundle.ofBundleDetHomeomorph` between
-the determinant line `FiniteRankBundleCore.det` of the coordinate core
-`FiniteRankBundleCore.ofBundle 𝕜 n E` and the determinant line `TauCeti.DetBundle` of `E` is a
-`C^m` diffeomorphism of total spaces over the identity of the base, for every `m` and with no
-smoothness assumption on `E`. When `E` is a `C^m` vector bundle both sides are `C^m` line bundles
-(`TauCeti.DetBundle.contMDiffVectorBundle`, and `TauCeti.FiniteRankBundleCore.isContMDiff_ofBundle`
-with `TauCeti.FiniteRankBundleCore.isContMDiff_det`); over `ℂ` with `m = ∞` this identifies the
-two holomorphic determinant lines of a holomorphic vector bundle by a biholomorphism. -/
+/-- *The two determinant lines of a bundle agree as $`C^m` line bundles.* For a vector bundle
+{lean}`E` with model fibre {lean}`Fin n → 𝕜`, the homeomorphism
+{name}`TauCeti.DetBundle.ofBundleDetHomeomorph` between the determinant line
+{name}`FiniteRankBundleCore.det` of the coordinate core {lean}`FiniteRankBundleCore.ofBundle 𝕜 n E`
+and the determinant line {name}`TauCeti.DetBundle` of {lean}`E` is a $`C^m` diffeomorphism of total
+spaces over the identity of the base, for every {lean}`m` and with no smoothness assumption on
+{lean}`E`. When {lean}`E` is a $`C^m` vector bundle both sides are $`C^m` line bundles
+({name}`TauCeti.DetBundle.contMDiffVectorBundle`, and
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Basic")}`TauCeti.FiniteRankBundleCore.isContMDiff_ofBundle`
+with
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.ExteriorPower")}`TauCeti.FiniteRankBundleCore.isContMDiff_det`);
+over $`\mathbb{C}` with $`m = \infty` this identifies the two holomorphic determinant lines of a
+holomorphic vector bundle by a biholomorphism.
+-/
 def ofBundleDetDiffeomorph :
     (FiniteRankBundleCore.ofBundle 𝕜 n E).det.core.TotalSpace ≃ₘ^m⟮
       IB.prod 𝓘(𝕜, Fin (FiniteRankBundleCore.ofBundle 𝕜 n E).det.rank → 𝕜), IB.prod 𝓘(𝕜, 𝕜)⟯
       TotalSpace 𝕜 (DetBundle 𝕜 (Fin n → 𝕜) E) :=
   bundleDiffeomorph (ofBundleDetFiberEquiv E) contMDiff_ofBundleDetFiberEquiv
 
-/-- The underlying homeomorphism of `TauCeti.DetBundle.ofBundleDetDiffeomorph` is
-`TauCeti.DetBundle.ofBundleDetHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.DetBundle.ofBundleDetDiffeomorph` is
+{name}`TauCeti.DetBundle.ofBundleDetHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_ofBundleDetDiffeomorph :
     (ofBundleDetDiffeomorph IB m E).toHomeomorph = ofBundleDetHomeomorph (𝕜 := 𝕜) (n := n) E :=
@@ -232,7 +247,7 @@ theorem ofBundleDetDiffeomorph_symm_apply (p : TotalSpace 𝕜 (DetBundle 𝕜 (
 
 end FiniteRank
 
-/-! ### The real `C^n` structure of a complex determinant line -/
+/-! ### The real $`C^n` structure of a complex determinant line -/
 
 section RealBase
 
@@ -245,11 +260,12 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*}
   [VectorBundle ℝ F E] [VectorBundle ℂ F E]
   [ContMDiffVectorBundle n F E IB]
 
-/-- **The determinant line of a real-`C^n` complex bundle is a real-`C^n` line bundle.** Let `E`
-be a complex vector bundle over a real manifold whose underlying real bundle is `C^n`. Then the
-real bundle underlying its complex determinant line `det E = ⋀ʳ_ℂ E`, obtained by restricting
-scalars, is `C^n`: its coordinate changes are multiplication by the complex determinants of the
-complex coordinate changes of `E`, and these are the complex-linear parts of the real ones. -/
+/-- *The determinant line of a real-$`C^n` complex bundle is a real-$`C^n` line bundle.* Let
+{lean}`E` be a complex vector bundle over a real manifold whose underlying real bundle is $`C^n`.
+Then the real bundle underlying its complex determinant line $`\det E = \bigwedge^r_{\mathbb{C}} E`,
+obtained by restricting scalars, is $`C^n`: its coordinate changes are multiplication by the complex
+determinants of the complex coordinate changes of {lean}`E`, and these are the complex-linear parts
+of the real ones. -/
 theorem contMDiffVectorBundle_restrictScalars :
     let : VectorBundle ℝ ℂ (DetBundle ℂ F E) := VectorBundle.restrictScalars ℝ ℂ ℂ _
     ContMDiffVectorBundle n ℂ (DetBundle ℂ F E) IB := by

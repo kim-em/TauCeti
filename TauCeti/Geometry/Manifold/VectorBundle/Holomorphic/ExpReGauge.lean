@@ -8,35 +8,39 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
 public import TauCeti.Topology.FiberBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A real-smooth gauge that is not holomorphic
 
-For positive regularity `n ≠ 0`, the holomorphic trivializations of a holomorphic vector bundle
-are the members of the maximal atlas of the groupoid `contMDiffFiberwiseLinear B F 𝓘(ℂ, EB) n`,
-and a change of frame must be a holomorphic gauge
-(`Bundle.Trivialization.transFiberwiseLinear_mem_maximalAtlas_iff`). This file shows that the
+For positive regularity $`n \ne 0`, the holomorphic trivializations of a holomorphic vector bundle
+are the members of the maximal atlas of the groupoid
+$`\operatorname{contMDiffFiberwiseLinear}(B, F, \mathcal{I}(\mathbb{C}, EB), n)`, and a change of
+frame must be a holomorphic gauge
+({name}`Bundle.Trivialization.transFiberwiseLinear_mem_maximalAtlas_iff`). This file shows that the
 restriction to that maximal atlas is necessary, already for the trivial line bundle
-`Bundle.Trivial ℂ ℂ` over `ℂ`.
+{lean}`Bundle.Trivial ℂ ℂ` over $`\mathbb{C}`.
 
-The gauge `TauCeti.expReGauge` multiplies the fibre by `exp (re z)`. It is complex linear on
-every fibre and real smooth in `z`, but not holomorphic. The gauge transform
-`TauCeti.expReTrivialization` of the standard trivialization is therefore not a holomorphic
-trivialization. It sends the holomorphic constant section `1` to the coordinate function
-`z ↦ exp (re z)`, which is nowhere complex differentiable, so the section criterion
-`Bundle.Trivialization.contMDiffAt_section_iff_of_mem_maximalAtlas` fails for it.
+The gauge {forward}`TauCeti.expReGauge` multiplies the fibre by $`\exp(\operatorname{re}(z))`. It is
+complex linear on every fibre and real smooth in $`z`, but not holomorphic. The gauge transform
+{forward}`TauCeti.expReTrivialization` of the standard trivialization is therefore not a holomorphic
+trivialization. It sends the holomorphic constant section $`1` to the coordinate function
+$`z \mapsto \exp(\operatorname{re}(z))`, which is nowhere complex differentiable, so the section
+criterion {name}`Bundle.Trivialization.contMDiffAt_section_iff_of_mem_maximalAtlas` fails for it.
 
 ## Main results
 
-* `TauCeti.contDiff_expReGauge`: the gauge is real smooth.
-* `TauCeti.expReTrivialization_notMem_maximalAtlas`: its gauge transform of the standard
+* {forward}`TauCeti.contDiff_expReGauge`: the gauge is real smooth.
+* {forward}`TauCeti.expReTrivialization_notMem_maximalAtlas`: its gauge transform of the standard
   trivialization is not a holomorphic trivialization.
-* `TauCeti.not_contMDiffAt_section_one_iff_expReTrivialization`: the constant section `1` is
-  holomorphic, while its coordinate in that gauge transform is not.
+* {forward}`TauCeti.not_contMDiffAt_section_one_iff_expReTrivialization`: the constant section $`1`
+  is holomorphic, while its coordinate in that gauge transform is not.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
 -/
 
 public section
@@ -46,8 +50,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- Multiplication by `exp (re z)`, a complex linear automorphism of the fibre `ℂ` depending on
-`z : ℂ`. -/
+/-- Multiplication by $`\exp(\operatorname{re}(z))`, a complex linear automorphism of the fibre
+$`\mathbb{C}` depending on $`z : \mathbb{C}`. -/
 noncomputable def expReGauge (z : ℂ) : ℂ ≃L[ℂ] ℂ :=
   ContinuousLinearEquiv.unitsEquivAut ℂ
     (Units.mk0 (Real.exp z.re) (Complex.ofReal_ne_zero.2 (Real.exp_pos z.re).ne'))
@@ -60,26 +64,27 @@ theorem expReGauge_apply (z v : ℂ) : expReGauge z v = v * Real.exp z.re := by
 theorem expReGauge_symm_apply (z v : ℂ) : (expReGauge z).symm v = v * Real.exp (-z.re) := by
   simp [expReGauge, Real.exp_neg]
 
-/-- As a continuous linear map, the gauge is the scalar `exp (re z)`. -/
+/-- As a continuous linear map, the gauge is the scalar $`\exp(\operatorname{re}(z))`. -/
 theorem coe_expReGauge (z : ℂ) :
     (expReGauge z : ℂ →L[ℂ] ℂ) = (Real.exp z.re : ℂ) • ContinuousLinearMap.id ℂ ℂ := by
   ext
   simp [mul_comm]
 
-/-- As a continuous linear map, the inverse gauge is the scalar `exp (- re z)`. -/
+/-- As a continuous linear map, the inverse gauge is the scalar {lean}`Real.exp (-z.re)`. -/
 theorem coe_expReGauge_symm (z : ℂ) :
     ((expReGauge z).symm : ℂ →L[ℂ] ℂ) = (Real.exp (-z.re) : ℂ) • ContinuousLinearMap.id ℂ ℂ := by
   ext
   simp [mul_comm]
 
-/-- The gauge `exp (re z)` depends real smoothly on `z`. -/
+/-- The gauge $`\exp(\operatorname{re}(z))` depends real smoothly on $`z`. -/
 theorem contDiff_expReGauge : ContDiff ℝ ∞ fun z ↦ (expReGauge z : ℂ →L[ℂ] ℂ) := by
   simp_rw [coe_expReGauge]
   exact (Complex.ofRealCLM.contDiff.comp (Real.contDiff_exp.comp Complex.reCLM.contDiff)).smul
     contDiff_const
 
-/-- The function `z ↦ exp (re z)` is nowhere complex differentiable: its derivative along the real
-axis is `exp (re z)`, while it is constant along the imaginary axis. -/
+/-- The function $`z \mapsto \exp(\operatorname{re}(z))` is nowhere complex differentiable: its
+derivative along the real axis is $`\exp(\operatorname{re}(z))`, while it is constant along the
+imaginary axis. -/
 theorem not_differentiableAt_ofReal_exp_re (z : ℂ) :
     ¬ DifferentiableAt ℂ (fun w : ℂ ↦ (Real.exp w.re : ℂ)) z := by
   intro h
@@ -100,8 +105,9 @@ theorem not_differentiableAt_ofReal_exp_re (z : ℂ) :
   rw [hre'] at him
   simp at him
 
-/-- The gauge transform of the standard trivialization of the trivial line bundle over `ℂ` by
-`expReGauge`. It sends `⟨z, v⟩` to `(z, v * exp (re z))`. -/
+/-- The gauge transform of the standard trivialization of the trivial line bundle over $`\mathbb{C}`
+by {name}`expReGauge`. It sends $`\langle z, v\rangle` to
+$`(z, v \cdot \exp(\operatorname{re}(z)))`. -/
 noncomputable def expReTrivialization : Trivialization ℂ (π ℂ (Bundle.Trivial ℂ ℂ)) :=
   (Bundle.Trivial.trivialization ℂ ℂ).transFiberwiseLinear expReGauge
     (contDiff_expReGauge.continuous.continuousOn)
@@ -119,8 +125,10 @@ theorem expReTrivialization_apply (p : TotalSpace ℂ (Bundle.Trivial ℂ ℂ)) 
 theorem baseSet_expReTrivialization : expReTrivialization.baseSet = univ := by
   simp [expReTrivialization]
 
-/-- The gauge transform of the standard trivialization by `exp (re z)` is not a holomorphic
-trivialization of the trivial line bundle over `ℂ`, at any positive order of smoothness. -/
+/-- The gauge transform of the standard trivialization by $`\exp(\operatorname{re}(z))` is not a
+holomorphic trivialization of the trivial line bundle over $`\mathbb{C}`, at any positive order of
+smoothness.
+-/
 theorem expReTrivialization_notMem_maximalAtlas {n : ℕ∞ω} (hn : n ≠ 0) :
     expReTrivialization.toOpenPartialHomeomorph ∉
       (contMDiffFiberwiseLinear ℂ ℂ 𝓘(ℂ, ℂ) n).maximalAtlas
@@ -132,9 +140,10 @@ theorem expReTrivialization_notMem_maximalAtlas {n : ℕ∞ω} (hn : n ≠ 0) :
   apply not_differentiableAt_ofReal_exp_re 0
   simpa using ((hφ.differentiable hn) 0).clm_apply (differentiableAt_const (1 : ℂ))
 
-/-- The criterion `Bundle.Trivialization.contMDiffAt_section_iff_of_mem_maximalAtlas` fails for
-`expReTrivialization`: the constant section `1` of the trivial line bundle over `ℂ` is
-holomorphic, but its coordinate `z ↦ exp (re z)` in this trivialization is not. -/
+/-- The criterion {name}`Bundle.Trivialization.contMDiffAt_section_iff_of_mem_maximalAtlas` fails
+for {name}`expReTrivialization`: the constant section $`1` of the trivial line bundle over
+$`\mathbb{C}` is holomorphic, but its coordinate $`z \mapsto \exp(\operatorname{re}(z))` in this
+trivialization is not. -/
 theorem not_contMDiffAt_section_one_iff_expReTrivialization {n : ℕ∞ω} (hn : n ≠ 0) (z : ℂ) :
     ¬ (ContMDiffAt 𝓘(ℂ, ℂ) (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ)) n
           (fun w ↦ TotalSpace.mk' ℂ (E := Bundle.Trivial ℂ ℂ) w 1) z ↔

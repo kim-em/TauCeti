@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Determinant
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Naturality of `C^n` determinant lines
+# Naturality of $`C^n` determinant lines
 
-The determinant line `det E = ⋀ʳ E` of a vector bundle (`TauCeti.DetBundle`) is natural in the
-bundle, compatible with pullback and trivial on lines, by homeomorphisms of total spaces
-(`TauCeti.DetBundle.congrModelHomeomorph`, `TauCeti.DetBundle.pullbackHomeomorph`,
-`TauCeti.DetBundle.lineHomeomorph`). This file shows that these are `C^n` diffeomorphisms over the
-identity of the base, so that `det` is a functor on `C^n` vector bundles and their `C^n` fibrewise
-linear isomorphisms. Over `ℂ` with `n = ∞`, the determinant line of a holomorphic vector bundle is
-thus natural in holomorphic bundle isomorphisms, commutes with holomorphic pullback, and is the
-bundle itself for a holomorphic line bundle, all by biholomorphisms of total spaces.
+The determinant line $`\det E = \bigwedge^{r} E` of a vector bundle ({name}`TauCeti.DetBundle`) is
+natural in the bundle, compatible with pullback and trivial on lines, by homeomorphisms of total
+spaces ({name}`TauCeti.DetBundle.congrModelHomeomorph`,
+{name}`TauCeti.DetBundle.pullbackHomeomorph`, {name}`TauCeti.DetBundle.lineHomeomorph`). This file
+shows that these are $`C^n` diffeomorphisms over the identity of the base, so that $`\det` is a
+functor on $`C^n` vector bundles and their $`C^n` fibrewise linear isomorphisms. Over $`\mathbb{C}`
+with $`n = \infty`, the determinant line of a holomorphic vector bundle is thus natural in
+holomorphic bundle isomorphisms, commutes with holomorphic pullback, and is the bundle itself for a
+holomorphic line bundle, all by biholomorphisms of total spaces.
 
-* A `C^n` fibrewise linear isomorphism `e` between bundles with finite-dimensional model fibres
-  `F₁` and `F'` induces the `C^n` diffeomorphism `TauCeti.DetBundle.congrModelDiffeomorph e`,
-  `v₁ ∧ ⋯ ∧ vᵣ ↦ e v₁ ∧ ⋯ ∧ e vᵣ` on each fibre. Read in the induced charts it is multiplication by
-  the determinant of the coordinate expression of `e`
-  (`TauCeti.DetBundle.chartCoord_congrModelEquiv`), a polynomial in the matrix entries of that
-  expression. For a common model fibre this is `TauCeti.DetBundle.congrDiffeomorph`, which
+* A $`C^n` fibrewise linear isomorphism $`e` between bundles with finite-dimensional model fibres
+  $`F_1` and $`F'` induces the $`C^n` diffeomorphism
+  {forward}`TauCeti.DetBundle.congrModelDiffeomorph` of $`e`,
+  $`v_1 \land \cdots \land v_r \mapsto e v_1 \land \cdots \land e v_r` on each fibre. Read in the
+  induced charts it is multiplication by the determinant of the coordinate expression of $`e`
+  ({name}`TauCeti.DetBundle.chartCoord_congrModelEquiv`), a polynomial in the matrix entries of that
+  expression. For a common model fibre this is {forward}`TauCeti.DetBundle.congrDiffeomorph`, which
   preserves identities, composition and inverses.
-* For a continuous map `f`, the pullback of `det E` along `f` and the determinant line of the
-  pullback of `E` are identified by `TauCeti.DetBundle.pullbackDiffeomorph`, and for a line bundle
-  `L`, `det L` is identified with `L` by `TauCeti.DetBundle.lineDiffeomorph`. In the induced charts
-  both are constant linear maps, so both are `C^n` for every `n` with no smoothness assumption on
-  `E`, `L` or `f`.
+* For a continuous map $`f`, the pullback of $`\det E` along $`f` and the determinant line of the
+  pullback of $`E` are identified by {forward}`TauCeti.DetBundle.pullbackDiffeomorph`, and for a
+  line bundle $`L`, $`\det L` is identified with $`L` by
+  {forward}`TauCeti.DetBundle.lineDiffeomorph`. In the induced charts both are constant linear maps,
+  so both are $`C^n` for every $`n` with no smoothness assumption on $`E`, $`L` or $`f`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §3.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
 -/
 
 public section
@@ -54,7 +59,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type*}
   [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [ChartedSpace HB B] {n : ℕ∞ω}
 
-/-! ### Functoriality in `C^n` bundle isomorphisms -/
+/-! ### Functoriality in $`C^n` bundle isomorphisms -/
 
 section ModelCongr
 
@@ -67,8 +72,9 @@ variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [Finit
   [∀ x, TopologicalSpace (E' x)] [TopologicalSpace (TotalSpace F' E')]
   [FiberBundle F' E'] [VectorBundle 𝕜 F' E']
 
-/-- The determinant line transport `TauCeti.DetBundle.congrModelEquiv e` of a `C^n` fibrewise
-linear isomorphism `e` is `C^n` on total spaces. -/
+/-- The determinant line transport
+{lean}`TauCeti.DetBundle.congrModelEquiv (F₁ := F₁) (F' := F') e` of a $`C^n` fibrewise linear
+isomorphism {lean}`e` is $`C^n` on total spaces. -/
 theorem contMDiff_congrModelEquiv (e : ∀ x, E₁ x ≃L[𝕜] E' x)
     (he : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F')) n
       (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd))) :
@@ -97,12 +103,12 @@ variable (e : ∀ x, E₁ x ≃L[𝕜] E' x)
   (he : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F')) n
     (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd)))
 
-/-- **Functoriality of the determinant line in `C^n` bundle isomorphisms.** A `C^n` fibrewise
-linear isomorphism `e` between vector bundles with finite-dimensional model fibres `F₁` and `F'`,
-not necessarily the same, induces a `C^n` diffeomorphism of the total spaces of their determinant
-lines over the identity of the base, which is `TauCeti.DetBundle.congrModelEquiv e` on each fibre.
-Over `ℂ` with `n = ∞`, a biholomorphic isomorphism of holomorphic vector bundles induces a
-biholomorphic isomorphism of their determinant lines. -/
+/-- *Functoriality of the determinant line in $`C^n` bundle isomorphisms.* A $`C^n` fibrewise linear
+isomorphism {lean}`e` between vector bundles with finite-dimensional model fibres {lean}`F₁` and
+{lean}`F'`, not necessarily the same, induces a $`C^n` diffeomorphism of the total spaces of their
+determinant lines over the identity of the base, which is {name}`TauCeti.DetBundle.congrModelEquiv`
+of {lean}`e` on each fibre. Over $`\mathbb{C}` with $`n = \infty`, a biholomorphic isomorphism of
+holomorphic vector bundles induces a biholomorphic isomorphism of their determinant lines. -/
 def congrModelDiffeomorph :
     TotalSpace 𝕜 (DetBundle 𝕜 F₁ E₁) ≃ₘ^n⟮IB.prod 𝓘(𝕜, 𝕜), IB.prod 𝓘(𝕜, 𝕜)⟯
       TotalSpace 𝕜 (DetBundle 𝕜 F' E') :=
@@ -118,8 +124,8 @@ theorem congrModelDiffeomorph_symm_apply (p : TotalSpace 𝕜 (DetBundle 𝕜 F'
     (congrModelDiffeomorph e he).symm p = ⟨p.proj, (congrModelEquiv e p.proj).symm p.snd⟩ :=
   bundleDiffeomorph_symm_apply _ _ p
 
-/-- The underlying homeomorphism of `TauCeti.DetBundle.congrModelDiffeomorph` is
-`TauCeti.DetBundle.congrModelHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.DetBundle.congrModelDiffeomorph` is
+{name}`TauCeti.DetBundle.congrModelHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_congrModelDiffeomorph :
     (congrModelDiffeomorph e he).toHomeomorph = congrModelHomeomorph e he.continuous :=
@@ -140,9 +146,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensio
   [∀ x, TopologicalSpace (E'' x)] [TopologicalSpace (TotalSpace F E'')]
   [FiberBundle F E''] [VectorBundle 𝕜 F E'']
 
-/-- The isomorphism `TauCeti.DetBundle.congrEquiv e` of determinant lines induced by a `C^n`
-fibrewise linear isomorphism `e` between bundles with the same model fibre is `C^n` on total
-spaces. -/
+/-- The isomorphism {lean}`TauCeti.DetBundle.congrEquiv (F := F) e` of determinant lines induced
+by a $`C^n` fibrewise linear isomorphism {lean}`e` between bundles with the same model fibre is
+$`C^n` on total spaces. -/
 theorem contMDiff_congrEquiv (e : ∀ x, E x ≃L[𝕜] E' x)
     (he : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace F E ↦ TotalSpace.mk' F p.proj (e p.proj p.snd))) :
@@ -151,10 +157,10 @@ theorem contMDiff_congrEquiv (e : ∀ x, E x ≃L[𝕜] E' x)
         (E := DetBundle 𝕜 F E') p.proj (congrEquiv e p.proj p.snd)) := by
   simpa only [congrModelEquiv_eq_congrEquiv] using contMDiff_congrModelEquiv e he
 
-/-- **Functoriality of the determinant line in `C^n` bundle isomorphisms.** A `C^n` fibrewise
-linear isomorphism `e` between vector bundles with the same finite-dimensional model fibre induces
-a `C^n` diffeomorphism of the total spaces of their determinant lines over the identity of the
-base, which is `TauCeti.DetBundle.congrEquiv e` on each fibre. -/
+/-- *Functoriality of the determinant line in $`C^n` bundle isomorphisms.* A $`C^n` fibrewise linear
+isomorphism {lean}`e` between vector bundles with the same finite-dimensional model fibre induces a
+$`C^n` diffeomorphism of the total spaces of their determinant lines over the identity of the base,
+which is {name}`TauCeti.DetBundle.congrEquiv` of {lean}`e` on each fibre. -/
 def congrDiffeomorph (e : ∀ x, E x ≃L[𝕜] E' x)
     (he : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace F E ↦ TotalSpace.mk' F p.proj (e p.proj p.snd))) :
@@ -178,8 +184,8 @@ theorem congrDiffeomorph_symm_apply (p : TotalSpace 𝕜 (DetBundle 𝕜 F E')) 
     (congrDiffeomorph e he).symm p = ⟨p.proj, (congrEquiv e p.proj).symm p.snd⟩ :=
   bundleDiffeomorph_symm_apply _ _ p
 
-/-- The underlying homeomorphism of `TauCeti.DetBundle.congrDiffeomorph` is
-`TauCeti.DetBundle.congrHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.DetBundle.congrDiffeomorph` is
+{name}`TauCeti.DetBundle.congrHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_congrDiffeomorph :
     (congrDiffeomorph e he).toHomeomorph = congrHomeomorph e he.continuous :=
@@ -194,7 +200,7 @@ theorem congrDiffeomorph_refl
     congrDiffeomorph (fun x ↦ ContinuousLinearEquiv.refl 𝕜 (E x)) h = Diffeomorph.refl _ _ _ :=
   Diffeomorph.ext fun p ↦ by simp
 
-/-- The diffeomorphisms of determinant lines induced by `C^n` bundle isomorphisms compose. -/
+/-- The diffeomorphisms of determinant lines induced by $`C^n` bundle isomorphisms compose. -/
 theorem congrDiffeomorph_trans (e' : ∀ x, E' x ≃L[𝕜] E'' x)
     (he' : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace F E' ↦ TotalSpace.mk' F p.proj (e' p.proj p.snd)))
@@ -204,8 +210,8 @@ theorem congrDiffeomorph_trans (e' : ∀ x, E' x ≃L[𝕜] E'' x)
       (congrDiffeomorph e he).trans (congrDiffeomorph e' he') :=
   Diffeomorph.ext fun p ↦ by simp [congrEquiv_trans]
 
-/-- The inverse of the diffeomorphism of determinant lines induced by `e` is induced by the
-inverse of `e`. -/
+/-- The inverse of the diffeomorphism of determinant lines induced by {lean}`e` is induced by the
+inverse of {lean}`e`. -/
 theorem congrDiffeomorph_symm
     (h : ContMDiff (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace F E' ↦ TotalSpace.mk' F p.proj ((e p.proj).symm p.snd))) :
@@ -229,9 +235,9 @@ variable {EB' : Type*} [NormedAddCommGroup EB'] [NormedSpace 𝕜 EB'] {HB' : Ty
   [TopologicalSpace HB'] {IB' : ModelWithCorners 𝕜 EB' HB'} {B' : Type*} [TopologicalSpace B']
   [ChartedSpace HB' B'] {K : Type*} [FunLike K B' B] [ContinuousMapClass K B' B] (f : K)
 
-/-- The identification `TauCeti.DetBundle.pullbackEquiv` of the pullback of `det E` with the
-determinant line of the pullback of `E` is `C^n` on total spaces for every `n`: in the induced
-trivializations it is the identity of `𝕜`. -/
+/-- The identification {name}`TauCeti.DetBundle.pullbackEquiv` of the pullback of $`\det E` with the
+determinant line of the pullback of {lean}`E` is $`C^n` on total spaces for every {lean}`n`: in the
+induced trivializations it is the identity of {lean}`𝕜`. -/
 theorem contMDiff_pullbackEquiv :
     ContMDiff (IB'.prod 𝓘(𝕜, 𝕜)) (IB'.prod 𝓘(𝕜, 𝕜)) n
       (fun p : TotalSpace 𝕜 ((f : B' → B) *ᵖ (DetBundle 𝕜 F E)) ↦ TotalSpace.mk' 𝕜
@@ -244,11 +250,12 @@ theorem contMDiff_pullbackEquiv :
     rw [trivializationAt_baseSet] at hy
     exact trivializationAt_pullbackEquiv_snd f hy v
 
-/-- **Pullback of the determinant line as a `C^n` diffeomorphism.** For a continuous map
-`f : B' → B` between manifolds, the pullback of the determinant line of `E` and the determinant
-line of `f *ᵖ E` are `C^n` diffeomorphic, for every `n`, by
-`TauCeti.DetBundle.pullbackEquiv` on each fibre. Over `ℂ` with `n = ∞`, the pullback of the
-holomorphic determinant line is biholomorphic to the determinant line of the pullback. -/
+/-- *Pullback of the determinant line as a $`C^n` diffeomorphism.* For a continuous map
+$`f : B' \to B` between manifolds, the pullback of the determinant line of {lean}`E` and the
+determinant line of {lean}`f *ᵖ E` are $`C^n` diffeomorphic, for every {lean}`n`, by
+{name}`TauCeti.DetBundle.pullbackEquiv` on each fibre. Over $`\mathbb{C}` with $`n = \infty`, the
+pullback of the holomorphic determinant line is biholomorphic to the determinant line of the
+pullback. -/
 def pullbackDiffeomorph :
     TotalSpace 𝕜 ((f : B' → B) *ᵖ (DetBundle 𝕜 F E)) ≃ₘ^n⟮IB'.prod 𝓘(𝕜, 𝕜), IB'.prod 𝓘(𝕜, 𝕜)⟯
       TotalSpace 𝕜 (DetBundle 𝕜 F ((f : B' → B) *ᵖ E)) :=
@@ -267,8 +274,8 @@ theorem pullbackDiffeomorph_symm_apply
       ⟨p.proj, (pullbackEquiv (f : B' → B) p.proj).symm p.snd⟩ :=
   bundleDiffeomorph_symm_apply _ _ p
 
-/-- The underlying homeomorphism of `TauCeti.DetBundle.pullbackDiffeomorph` is
-`TauCeti.DetBundle.pullbackHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.DetBundle.pullbackDiffeomorph` is
+{name}`TauCeti.DetBundle.pullbackHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_pullbackDiffeomorph :
     (pullbackDiffeomorph (IB' := IB') (n := n) (F := F) (E := E) f).toHomeomorph =
@@ -281,9 +288,10 @@ end Pullback
 
 section Line
 
-/-- The identification `TauCeti.DetBundle.lineEquiv` of the determinant line of a line bundle
-`L` with `L` is `C^n` on total spaces for every `n`: in the induced trivializations it sends `c`
-to `c` times the single vector of the basis `Module.finBasis 𝕜 F` of the model fibre. -/
+/-- The identification {name}`TauCeti.DetBundle.lineEquiv` of the determinant line of a line bundle
+$`L` with $`L` is $`C^n` on total spaces for every {lean}`n`: in the induced trivializations it
+sends $`c` to $`c` times the single vector of the basis {lean}`Module.finBasis 𝕜 F` of the model
+fibre. -/
 theorem contMDiff_lineEquiv (hF : finrank 𝕜 F = 1) :
     ContMDiff (IB.prod 𝓘(𝕜, 𝕜)) (IB.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace 𝕜 (DetBundle 𝕜 F E) ↦
@@ -296,10 +304,10 @@ theorem contMDiff_lineEquiv (hF : finrank 𝕜 F = 1) :
   rw [snd_apply_lineEquiv hF _ hx _ default, trivializationAt_apply_mk hx,
     ContinuousLinearMap.toSpanSingleton_apply]
 
-/-- **The determinant line of a line bundle is the line bundle, as a `C^n` diffeomorphism.** For
-a vector bundle `L` whose model fibre is a line, `det L` and `L` are `C^n` diffeomorphic, for
-every `n`, by `TauCeti.DetBundle.lineEquiv` on each fibre. Over `ℂ` with `n = ∞`, the determinant
-line of a holomorphic line bundle is biholomorphic to it. -/
+/-- *The determinant line of a line bundle is the line bundle, as a $`C^n` diffeomorphism.* For a
+vector bundle $`L` whose model fibre is a line, $`\det L` and $`L` are $`C^n` diffeomorphic, for
+every {lean}`n`, by {name}`TauCeti.DetBundle.lineEquiv` on each fibre. Over $`\mathbb{C}` with
+$`n = \infty`, the determinant line of a holomorphic line bundle is biholomorphic to it. -/
 def lineDiffeomorph (hF : finrank 𝕜 F = 1) :
     TotalSpace 𝕜 (DetBundle 𝕜 F E) ≃ₘ^n⟮IB.prod 𝓘(𝕜, 𝕜), IB.prod 𝓘(𝕜, F)⟯ TotalSpace F E :=
   bundleDiffeomorph (lineEquiv hF) (contMDiff_lineEquiv hF)
@@ -315,8 +323,8 @@ theorem lineDiffeomorph_symm_apply (hF : finrank 𝕜 F = 1) (p : TotalSpace F E
       ⟨p.proj, (lineEquiv hF p.proj).symm p.snd⟩ :=
   bundleDiffeomorph_symm_apply _ _ p
 
-/-- The underlying homeomorphism of `TauCeti.DetBundle.lineDiffeomorph` is
-`TauCeti.DetBundle.lineHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`TauCeti.DetBundle.lineDiffeomorph` is
+{name}`TauCeti.DetBundle.lineHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_lineDiffeomorph (hF : finrank 𝕜 F = 1) :
     (lineDiffeomorph (IB := IB) (n := n) (E := E) hF).toHomeomorph = lineHomeomorph hF :=

@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Radial
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth disc neighbourhoods in Riemannian vector bundles
@@ -18,20 +21,20 @@ import TauCeti.Topology.VectorBundle.Riemannian.Basic
 Every open neighbourhood of the zero section contains a closed disc bundle of positive smooth
 radius, with the radius smaller than any prescribed positive continuous bound. Only a continuous
 fibre metric is needed for this selection. In particular, a partial diffeomorphism whose source
-contains the zero section restricts to one whose source is exactly an open disc bundle of
-positive smooth radius (`PartialDiffeomorph.exists_source_eq_norm_lt_bundle`). If the metric is
+contains the zero section restricts to one whose source is exactly an open disc bundle of positive
+smooth radius ({forward}`PartialDiffeomorph.exists_source_eq_norm_lt_bundle`). If the metric is
 smooth, radial compression then identifies the entire total space diffeomorphically with a smaller
 open neighbourhood of the zero section, preserving base points and fixing zero vectors.
 
 This permits tubular coordinates initially defined only near the zero section to be
 parametrized by the whole normal bundle, including over noncompact submanifolds. The radius
-selection uses Mathlib's `exists_contMDiffMap_forall_mem_convex_of_local_const`; compression
-uses `TauCeti.vectorBundleRadialPartialDiffeomorphOfRadius`.
+selection uses Mathlib's {name}`exists_contMDiffMap_forall_mem_convex_of_local_const`; compression
+uses {name}`TauCeti.vectorBundleRadialPartialDiffeomorphOfRadius`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -51,7 +54,7 @@ variable {B F E H : Type*} [TopologicalSpace B]
 namespace IsOpen
 
 /-- An open neighbourhood of the zero section contains closed fibre discs of a positive
-`C^n` radius smaller than any prescribed positive continuous bound. The fibre metric need
+$`C^n` radius smaller than any prescribed positive continuous bound. The fibre metric need
 only be continuous, and the fibres need not be finite-dimensional. -/
 theorem exists_contMDiffMap_norm_le_subset_bundle [IsContinuousRiemannianBundle F V]
     {U : Set (TotalSpace F V)} (hU : IsOpen U) (hzero : ∀ b, zeroSection F V b ∈ U)
@@ -89,8 +92,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {ET G HT H' M : Type*}
 
 /-- A partial diffeomorphism whose source contains the zero section of a vector bundle with a
 continuous fibre metric restricts, with the same forward map, to a partial diffeomorphism whose
-source is exactly an open disc bundle `{v | ‖v‖ < r}` of positive `C^n` radius `r`. Its target
-stays inside the original target. The manifold structure of the total space is arbitrary. -/
+source is exactly an open disc bundle $`\{v \mid \|v\| < r\}` of positive $`C^n` radius $`r`. Its
+target stays inside the original target. The manifold structure of the total space is arbitrary. -/
 theorem exists_source_eq_norm_lt_bundle [IsContinuousRiemannianBundle F V]
     (Φ₀ : PartialDiffeomorph IT J (TotalSpace F V) M m)
     (hzero : ∀ b, zeroSection F V b ∈ Φ₀.source) :
@@ -112,11 +115,11 @@ end PartialDiffeomorph
 
 namespace TauCeti
 
-/-- The whole total space of a smooth Riemannian vector bundle is diffeomorphic, over the
-base and fixing the zero section, to an open neighbourhood inside any prescribed open
-neighbourhood of the zero section. No compactness of the base or finite rank is required. The
-diffeomorphism is the radial compression `v ↦ r(b) (1 + ‖v‖²)^(-1/2) v` of the fibres, for a
-positive radius function `r`. -/
+/-- The whole total space of a smooth Riemannian vector bundle is diffeomorphic, over the base and
+fixing the zero section, to an open neighbourhood inside any prescribed open neighbourhood of the
+zero section. No compactness of the base or finite rank is required. The diffeomorphism is the
+radial compression $`v \mapsto r(b) (1 + \|v\|^2)^{-1/2} v` of the fibres, for a positive radius
+function $`r`. -/
 theorem exists_diffeomorph_subset_zeroSection [IsContMDiffRiemannianBundle I n F V]
     {U : Set (TotalSpace F V)} (hU : IsOpen U) (hzero : ∀ b, zeroSection F V b ∈ U) :
     ∃ W : TopologicalSpace.Opens (TotalSpace F V), (W : Set (TotalSpace F V)) ⊆ U ∧

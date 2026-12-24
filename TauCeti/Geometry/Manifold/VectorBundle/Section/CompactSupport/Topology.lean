@@ -11,6 +11,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.TestFunction
 public import TauCeti.Analysis.LocallyConvex.FinalTopology
 import TauCeti.Analysis.Distribution.TestFunction.WeakWhitney
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed-compact inductive topology on bundle tests
@@ -22,24 +25,24 @@ spaces are continuous exactly when they are continuous on every stage. This is t
 presentation of the topology used for bundle-valued tests.
 
 A native test function on the target of a smooth chart, read in a smooth bundle frame, extends by
-zero to a compactly supported section (`Bundle.Trivialization.chartTestSection`). These chart
-extensions are continuous from the native LF topology of `TestFunction`
-(`Bundle.Trivialization.continuous_chartTestSection`), so precomposing a continuous linear
-functional on bundle tests with a chart extension gives a continuous linear functional on the
-native test functions of the chart target. When the model space is locally compact and a single
-chart with `C^n` inverse covers the entire manifold inside a bundle frame, chart extension is a
-continuous linear equivalence with Mathlib's `TestFunction`
-(`Bundle.Trivialization.chartTestSectionEquiv`). In any smooth frame the coefficients of an
-extended test are the test function composed with the chart and multiplied by the smooth
-transition matrix, and both operations are continuous in the weak Whitney topology on coefficient
-functions (`Bundle.Trivialization.continuous_frameCoordinates_chartTestSection_ofSupportedIn`).
+zero to a compactly supported section ({name}`Bundle.Trivialization.chartTestSection`). These chart
+extensions are continuous from the native LF topology of {name}`TestFunction`
+({forward}`Bundle.Trivialization.continuous_chartTestSection`), so precomposing a continuous linear
+functional on bundle tests with a chart extension gives a continuous linear functional on the native
+test functions of the chart target. When the model space is locally compact and a single chart with
+$`C^n` inverse covers the entire manifold inside a bundle frame, chart extension is a continuous
+linear equivalence with Mathlib's {name}`TestFunction`
+({forward}`Bundle.Trivialization.chartTestSectionEquiv`). In any smooth frame the coefficients of an
+extended test are the test function composed with the chart and multiplied by the smooth transition
+matrix, and both operations are continuous in the weak Whitney topology on coefficient functions
+({forward}`Bundle.Trivialization.continuous_frameCoordinates_chartTestSection_ofSupportedIn`).
 
 The topology is Hausdorff for a covering frame system, is independent of that frame cover,
 and on a compact base agrees with the compact derivative topology on all sections. In
 particular, taking the final topology does not discard the section values. Convergence in a
 single fixed-support stage implies convergence in the test topology.
 
-We reuse `TauCeti.finalLocallyConvexTopology`, rather than the final topology of topological
+We reuse {name}`TauCeti.finalLocallyConvexTopology`, rather than the final topology of topological
 spaces, so the test topology is a locally convex vector topology. No completeness or strict
 inductive-limit assertion is made.
 -/
@@ -139,7 +142,7 @@ theorem continuous_val_compactlySupportedTopology :
 
 /-- Each fixed-compact stage retains exactly its compact derivative topology inside the
 test space; the final locally convex construction does not collapse a stage. Its
-`Topology.IsEmbedding.tendsto_nhds_iff` characterizes convergence within a fixed stage. -/
+{name}`Topology.IsEmbedding.tendsto_nhds_iff` characterizes convergence within a fixed stage. -/
 theorem isEmbedding_ofSupportedIn (K : Compacts M) :
     letI := frameTopology (I := I) (n := n) e U hU
     letI := compactlySupportedTopology (I := I) (n := n) e U hU
@@ -297,9 +300,9 @@ theorem continuous_frameCoordinates_chartTestSection_ofSupportedIn {K : Compacts
 variable {ι : Type*} (e : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **Chart extensions of test functions are continuous.** Extending native test functions on a
+/-- *Chart extensions of test functions are continuous.* Extending native test functions on a
 chart target by zero, through a smooth bundle frame, is continuous from the LF topology of
-`TestFunction` to the fixed-compact inductive topology on compactly supported sections. -/
+{name}`TestFunction` to the fixed-compact inductive topology on compactly supported sections. -/
 theorem continuous_chartTestSection :
     letI := compactlySupportedTopology (I := I) (n := n) e U hU
     Continuous (t.chartTestSection c hc hct) := by
@@ -413,10 +416,10 @@ private theorem continuous_chartTestSectionLinearEquiv_symm :
         ((chartTestSectionLinearEquiv t c hc hct hc' hcsource).apply_symm_apply
           (ofSupportedIn K sec)).symm
 
-/-- **Global-chart equivalence with native test functions.** When the model space is locally
-compact and a smooth chart with `C^n` inverse covers the entire manifold inside a smooth bundle
+/-- *Global-chart equivalence with native test functions.* When the model space is locally
+compact and a smooth chart with $`C^n` inverse covers the entire manifold inside a smooth bundle
 frame (for instance, an open subset of a finite-dimensional real normed space with a trivial
-bundle), chart extension is a continuous linear equivalence from Mathlib's `TestFunction` to
+bundle), chart extension is a continuous linear equivalence from Mathlib's {name}`TestFunction` to
 compactly supported sections with their fixed-compact inductive topology. -/
 def chartTestSectionEquiv :
     letI := compactlySupportedTopology (I := I) (n := n) e U hU
@@ -433,14 +436,14 @@ private theorem chartTestSectionEquiv_symm_eq (s : compactlySupported I F n V) :
       (chartTestSectionLinearEquiv t c hc hct hc' hcsource).symm s :=
   rfl
 
-/-- The forward map of `chartTestSectionEquiv` is `chartTestSection`. -/
+/-- The forward map of {name}`chartTestSectionEquiv` is {name}`chartTestSection`. -/
 @[simp]
 theorem chartTestSectionEquiv_apply (φ : 𝓓^{n}(⟨c.target, c.open_target⟩, F)) :
     t.chartTestSectionEquiv c hc hct hc' hcsource e U hU hcover φ =
       t.chartTestSection c hc' hct φ := (rfl)
 
-/-- On the chart target, the inverse of `chartTestSectionEquiv` evaluates the bundle frame on the
-section at the inverse-chart point. -/
+/-- On the chart target, the inverse of {name}`chartTestSectionEquiv` evaluates the bundle frame on
+the section at the inverse-chart point. -/
 theorem chartTestSectionEquiv_symm_apply_of_mem (s : compactlySupported I F n V)
     {y : E} (hy : y ∈ c.target) :
     letI := compactlySupportedTopology (I := I) (n := n) e U hU
@@ -449,7 +452,7 @@ theorem chartTestSectionEquiv_symm_apply_of_mem (s : compactlySupported I F n V)
   simp [chartTestSectionEquiv_symm_eq, chartTestSectionLinearEquiv_symm_apply,
     chartReadback_apply_of_mem t c hc hct hcsource s hy]
 
-/-- Outside the chart target, the inverse of `chartTestSectionEquiv` vanishes. -/
+/-- Outside the chart target, the inverse of {name}`chartTestSectionEquiv` vanishes. -/
 @[simp]
 theorem chartTestSectionEquiv_symm_apply_of_notMem (s : compactlySupported I F n V)
     {y : E} (hy : y ∉ c.target) :

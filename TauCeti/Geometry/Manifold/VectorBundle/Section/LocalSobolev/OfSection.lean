@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.ChartComponent
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local `H^{s,p}` regularity of distributional sections, read in a chart
+# Local $`H^{s,p}` regularity of distributional sections, read in a chart
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, and `u` a locally integrable section of a vector bundle `W` with fibre `G`. Read in a
-restriction of the preferred chart at `α` and the preferred frame of the dual-density bundle, the
-distributional section `TauCeti.BundleDistribution.ofSection I G u` is the regular distribution of
-the reading of `u` (`TauCeti.BundleDistribution.chartComponent_ofSection`). Hence, for
-`1 < p < ∞`, it is `H^{s,p}` near `x` exactly when every real component of the reading of `u` is
-`H^{s,p}` near the image of `x` (`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_iff`).
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, and $`u` a locally integrable section of a vector bundle $`W` with fibre $`G`. Read in a
+restriction of the preferred chart at $`\alpha` and the preferred frame of the dual-density bundle,
+the distributional section {name}`TauCeti.BundleDistribution.ofSection` applied to $`I`, $`G` and
+$`u` is the regular distribution of the reading of $`u`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection.ChartComponent")}`TauCeti.BundleDistribution.chartComponent_ofSection`).
+Hence, for $`1 < p < \infty`, it is $`H^{s,p}` near $`x` exactly when every real component of the
+reading of $`u` is $`H^{s,p}` near the image of $`x`
+({forward}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_iff`).
 -/
 
 public section
@@ -40,11 +45,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace G W)]
   [FiberBundle G W] [VectorBundle ℝ G W] [ContMDiffVectorBundle ∞ G W I]
 
-/-- **Local `H^{s,p}` regularity of a section, read in a chart.** Let `1 < p < ∞`, `u` a locally
-integrable section of `W` and `c` a restriction of the preferred chart at `α` to the base set of
-the preferred frame of the dual-density bundle. At a point `x` of the source of `c`, the
-distributional section of `u` is `H^{s,p}` near `x` exactly when every real component
-`y ↦ ℓ (u read at y)` of the reading of `u` at `α` is `H^{s,p}` near `c x`. -/
+/-- *Local $`H^{s,p}` regularity of a section, read in a chart.* Let $`1 < p < \infty`, {lean}`u` a
+locally integrable section of {lean}`W` and {lean}`c` a restriction of the preferred chart at
+{lean}`α` to the base set of the preferred frame of the dual-density bundle. At a point {lean}`x` of
+the source of {lean}`c`, the distributional section of {lean}`u` is $`H^{s,p}` near {lean}`x`
+exactly when every real component $`y \mapsto \ell(u \text{ read at } y)` of the reading of
+{lean}`u` at {lean}`α` is $`H^{s,p}` near {lean}`c x`. -/
 theorem isLocallyMemSobolevAt_ofSection_iff {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {s : ℝ} {u : (x : M) → W x} (hu : LocallyIntegrableSection I G u)
     {α : M} {c : OpenPartialHomeomorph M E} (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)

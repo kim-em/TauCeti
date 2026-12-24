@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalRegularity.BundleMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth bundle maps preserve local `H^{s,p}` regularity
+# Smooth bundle maps preserve local $`H^{s,p}` regularity
 
-Let `1 < p < ∞`, and let `ϕ x : V₁ x → V₂ x` be a smooth family of fibrewise linear maps between
-smooth real vector bundles over a boundaryless manifold. For a real functional `T` on the bundle
-tests of `V₂`, its transpose `T ∘ ϕ` (`TauCeti.BundleTest.localOperatorDualCLM`) on the tests of
-`V₁` is `H^{s,p}` near every point where `T` is
-(`TauCeti.BundleTest.IsLocallyMemSobolevAt.localOperatorDualCLM_mapLinearMap`). If `ϕ` has a
-smooth fibrewise right inverse, for instance if `ϕ` is a smooth bundle isomorphism, the transpose
-does not change local `H^{s,p}` regularity
-(`TauCeti.BundleTest.isLocallyMemSobolevAt_localOperatorDualCLM_mapLinearMap_iff`).
+Let $`1 < p < \infty`, and let $`\phi x : V_1 x \to V_2 x` be a smooth family of fibrewise linear
+maps between smooth real vector bundles over a boundaryless manifold. For a real functional $`T` on
+the bundle tests of $`V_2`, its transpose $`T \circ \phi`
+({name}`TauCeti.BundleTest.localOperatorDualCLM`) on the tests of $`V_1` is $`H^{s,p}` near every
+point where $`T` is
+({forward}`TauCeti.BundleTest.IsLocallyMemSobolevAt.localOperatorDualCLM_mapLinearMap`). If $`\phi`
+has a smooth fibrewise right inverse, for instance if $`\phi` is a smooth bundle isomorphism, the
+transpose does not change local $`H^{s,p}` regularity
+({forward}`TauCeti.BundleTest.isLocallyMemSobolevAt_localOperatorDualCLM_mapLinearMap_iff`).
 
-These are the `H^{s,p}` cases of `TauCeti.BundleTest.IsLocallyAt.localOperatorDualCLM_mapLinearMap`
-and `TauCeti.BundleTest.isLocallyAt_localOperatorDualCLM_mapLinearMap_iff`, since local `H^{s,p}`
+These are the $`H^{s,p}` cases of
+{name}`TauCeti.BundleTest.IsLocallyAt.localOperatorDualCLM_mapLinearMap` and
+{name}`TauCeti.BundleTest.isLocallyAt_localOperatorDualCLM_mapLinearMap_iff`, since local $`H^{s,p}`
 regularity is an invariant notion of local regularity
-(`Distribution.isInvariantLocalRegularity_isLocallyMemSobolevAt`).
+({name}`Distribution.isInvariantLocalRegularity_isLocallyMemSobolevAt`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions with values in vector bundles, and their multiplication by
   smooth bundle maps).
 -/
@@ -64,8 +69,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {T : BundleTest I F₂ V₂ →L_c[ℝ] ℝ}
 
 include hϕ in
-/-- Let `1 < p < ∞`. If a functional `T` on the bundle tests of `V₂` is `H^{s,p}` near `x`, so is
-its transpose `T ∘ ϕ` by a smooth bundle map `ϕ`. -/
+/-- Let $`1 < p < \infty`. If a functional {lean}`T` on the bundle tests of {lean}`V₂` is $`H^{s,p}`
+near {lean}`x`, so is its transpose $`T \circ \phi` by a smooth bundle map {lean}`ϕ`. -/
 theorem IsLocallyMemSobolevAt.localOperatorDualCLM_mapLinearMap (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {x : M} (h : IsLocallyMemSobolevAt s p T x) :
     IsLocallyMemSobolevAt s p (localOperatorDualCLM (ContMDiffSection.mapLinearMap ϕ hϕ)
@@ -75,9 +80,9 @@ theorem IsLocallyMemSobolevAt.localOperatorDualCLM_mapLinearMap (hp : 1 < p)
     (isLocallyMemSobolevAt_def.1 h)
 
 include hψ hϕψ in
-/-- Let `1 < p < ∞`. If the smooth bundle map `ϕ` has a smooth fibrewise right inverse, for
-instance if `ϕ` is a smooth bundle isomorphism, the transpose `T ∘ ϕ` is `H^{s,p}` near `x` exactly
-when `T` is. -/
+/-- Let $`1 < p < \infty`. If the smooth bundle map {lean}`ϕ` has a smooth fibrewise right inverse,
+for instance if {lean}`ϕ` is a smooth bundle isomorphism, the transpose $`T \circ \phi` is
+$`H^{s,p}` near {lean}`x` exactly when {lean}`T` is. -/
 theorem isLocallyMemSobolevAt_localOperatorDualCLM_mapLinearMap_iff (hp : 1 < p)
     (hp_top : p ≠ (∞ : ℝ≥0∞)) {x : M} :
     IsLocallyMemSobolevAt s p (localOperatorDualCLM (ContMDiffSection.mapLinearMap ϕ hϕ)

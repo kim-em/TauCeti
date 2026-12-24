@@ -10,36 +10,40 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.EulerNumber
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 import TauCeti.LinearAlgebra.Orientation.Basic
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler number of a complex bundle as a count of complex transverse zeros
 
-Let `Y` be a compact complex manifold of complex dimension `r + 1`, with its canonical orientation
-(`TauCeti.complexManifoldOrientation`), and `E → Y` a complex vector bundle of complex rank
-`r + 1`, whose underlying real bundle carries the canonical complex orientation. For a section `s`
-with finitely many zeros, each transverse, the Euler number `⟨e(E), [Y]⟩` is the signed count of
-the zeros (`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sign`): a zero
-counts `+1` when the linearization `T_y Y → E_y` carries the orientation of `Y` to the complex
-orientation of `E_y`, and `-1` otherwise.
+Let $`Y` be a compact complex manifold of complex dimension $`r + 1`, with its canonical orientation
+({name}`TauCeti.complexManifoldOrientation`), and $`E \to Y` a complex vector bundle of complex rank
+$`r + 1`, whose underlying real bundle carries the canonical complex orientation. For a section $`s`
+with finitely many zeros, each transverse, the Euler number $`\langle e(E), [Y]\rangle` is the
+signed count of the zeros
+({name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sign`): a zero counts
+$`+1` when the linearization $`T_y Y \to E_y` carries the orientation of $`Y` to the complex
+orientation of $`E_y`, and $`-1` otherwise.
 
-If the linearization is complex linear, as at a zero of a holomorphic section, it is an
-isomorphism of complex vector spaces, and a complex-linear isomorphism carries the canonical
-orientation of its source to that of its target (`LinearEquiv.map_complexOrientation`). Since the
-orientation of `Y` at `y`, read in the tangent space `T_y Y = G` of the model, is the canonical
-orientation of `G` (`TauCeti.orientationAt_complexManifoldOrientation_eq_complexOrientation`),
-every such zero counts `+1`, and the Euler number is the number of zeros
-(`TauCeti.evalFundamentalClass_complexEulerClass_eq_card`). This is the positivity of complex
-zero counts: no cancellation between zeros of opposite signs can occur.
+If the linearization is complex linear, as at a zero of a holomorphic section, it is an isomorphism
+of complex vector spaces, and a complex-linear isomorphism carries the canonical orientation of its
+source to that of its target ({name}`LinearEquiv.map_complexOrientation`). Since the orientation of
+$`Y` at $`y`, read in the tangent space $`T_y Y = G` of the model, is the canonical orientation of
+$`G` ({name}`TauCeti.orientationAt_complexManifoldOrientation_eq_complexOrientation`), every such
+zero counts $`+1`, and the Euler number is the number of zeros
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_eq_card`). This is the positivity of
+complex zero counts: no cancellation between zeros of opposite signs can occur.
 
 ## Main results
 
-* `TauCeti.evalFundamentalClass_complexEulerClass_eq_card`: the Euler number of a complex vector
-  bundle over a compact complex manifold is the number of zeros of a section whose zeros are all
-  transverse, with complex-linear linearization.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_eq_card`: the Euler number of a complex
+  vector bundle over a compact complex manifold is the number of zeros of a section whose zeros are
+  all transverse, with complex-linear linearization.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11 and §14 (the Euler class through the zeros of a section, and the canonical
   orientation of a complex vector bundle).
 -/
@@ -68,12 +72,12 @@ variable {G : Type} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [FiniteDime
 local instance instVectorBundleRealEulerNumberComplex : VectorBundle ℝ F E :=
   VectorBundle.restrictScalars ℝ ℂ F E
 
-/-- **The Euler number counts the complex transverse zeros of a section.** Let `Y` be a compact
-complex manifold of complex dimension `r + 1`, with its canonical orientation, and `E → Y` a complex
-vector bundle of complex rank `r + 1`. Let `s` be a continuous section with finitely many zeros, at
-each of which `s` is differentiable with surjective and complex-linear linearization
-`T_y Y → E_y`. Then the Euler class of `E`, evaluated on the fundamental class of `Y`, is the number
-of zeros of `s`: every zero counts `+1`. -/
+/-- *The Euler number counts the complex transverse zeros of a section.* Let {lean}`Y` be a compact
+complex manifold of complex dimension $`r + 1`, with its canonical orientation, and $`E \to Y` a
+complex vector bundle of complex rank $`r + 1`. Let {lean}`s` be a continuous section with finitely
+many zeros, at each of which {lean}`s` is differentiable with surjective and complex-linear
+linearization $`T_y Y \to E_y`. Then the Euler class of {lean}`E`, evaluated on the fundamental
+class of {lean}`Y`, is the number of zeros of {lean}`s`: every zero counts $`+1`. -/
 theorem evalFundamentalClass_complexEulerClass_eq_card [CompactSpace Y] {r : ℕ}
     (hG : finrank ℂ G = r + 1) (hF : finrank ℂ F = r + 1) {s : ∀ y, E y}
     (hs : Continuous fun y ↦ TotalSpace.mk' F y (s y))

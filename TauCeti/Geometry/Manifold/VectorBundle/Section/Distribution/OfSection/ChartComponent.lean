@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartComponent
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart components of the distributional section of a section
 
-Let `u` be a locally integrable section of a smooth vector bundle `W → M` with model fibre `G`
-(`TauCeti.LocallyIntegrableSection`), and `TauCeti.BundleDistribution.ofSection I G u` its
-distributional section. In a restriction `c` of the preferred chart at `α` and the preferred frame
-of the dual-density bundle `W →L |Λ|`, the component of `ofSection I G u` along a covector
-`v : G →L[ℝ] ℝ` (`Bundle.Trivialization.chartComponent`) is the regular distribution of
-`y ↦ v (u read at y)`, Mathlib's `Distribution.ofFun`, for the Haar measure of the fixed basis of
-the model (`TauCeti.chartComponent_ofSection`). This is the form in which local regularity of
-`ofSection I G u` (`TauCeti.BundleTest.IsLocallySobolevAt`) is read off from the readings of `u`.
+Let $`u` be a locally integrable section of a smooth vector bundle $`W \to M` with model fibre $`G`
+({name}`TauCeti.LocallyIntegrableSection`), and $`\operatorname{ofSection}(I, G, u)` its
+distributional section. In a restriction $`c` of the preferred chart at $`\alpha` and the preferred
+frame of the dual-density bundle $`W \to L |\Lambda|`, the component of
+$`\operatorname{ofSection}(I, G, u)` along a covector $`v`, a continuous $`\mathbb{R}`-linear map
+from $`G` to $`\mathbb{R}`, ({name}`Bundle.Trivialization.chartComponent`) is the regular
+distribution of $`y \mapsto v(u \text{ read at } y)`, Mathlib's {name}`Distribution.ofFun`, for the
+Haar measure of the fixed basis of the model ({forward}`TauCeti.chartComponent_ofSection`). This is
+the form in which local regularity of $`\operatorname{ofSection}(I, G, u)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev")}`TauCeti.BundleTest.IsLocallySobolevAt`)
+is read off from the readings of $`u`.
 
-As a consequence, `ofSection` determines a locally integrable section almost everywhere: two
-locally integrable sections with the same distributional section have readings agreeing almost
-everywhere in every preferred chart
-(`TauCeti.BundleDistribution.localRep_ae_eq_of_ofSection_eq`,
-`TauCeti.BundleDistribution.ofSection_eq_ofSection_iff`), since `Distribution.ofFun` is injective
-on locally integrable functions modulo null sets. On continuous sections `ofSection` is injective
-(`TauCeti.BundleDistribution.ofSection_injective_of_continuous`): the chart readings of a
-continuous section are continuous on their domain (`Continuous.continuousOn_localRep`), which
-is precisely the chart target (`TauCeti.baseSetChart_target_dualDensity`).
+As a consequence, {name (full := TauCeti.BundleDistribution.ofSection)}`ofSection` determines a
+locally integrable section almost everywhere: two locally integrable sections with the same
+distributional section have readings agreeing almost everywhere in every preferred chart
+({forward}`TauCeti.BundleDistribution.localRep_ae_eq_of_ofSection_eq`,
+{forward}`TauCeti.BundleDistribution.ofSection_eq_ofSection_iff`), since {name}`Distribution.ofFun`
+is injective on locally integrable functions modulo null sets. On continuous sections
+{name (full := TauCeti.BundleDistribution.ofSection)}`ofSection` is injective
+({forward}`TauCeti.BundleDistribution.ofSection_injective_of_continuous`): the chart readings of a
+continuous section are continuous on their domain ({name}`Continuous.continuousOn_localRep`), which
+is precisely the chart target ({name}`TauCeti.baseSetChart_target_dualDensity`).
 -/
 
 public section
@@ -53,10 +60,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   (hct : c.source ⊆ (trivializationAt (G →L[ℝ] ℝ)
     (fun x ↦ W x →L[ℝ] DensityBundle I M x) α).baseSet)
 
-/-- **Chart components of `ofSection`.** In a restriction `c` of the preferred chart at `α` and the
-preferred frame of the dual-density bundle, the component along `v` of the distributional section
-of a locally integrable section `u` is the regular distribution of `y ↦ v (u read at y)`, for the
-Haar measure of the fixed basis of the model. -/
+/-- *Chart components of {name (full := TauCeti.BundleDistribution.ofSection)}`ofSection`.* In a
+restriction {lean}`c` of the preferred chart at {lean}`α` and the preferred frame of the
+dual-density bundle, the component along {lean}`v` of the distributional section of a locally
+integrable section {lean}`u` is the regular distribution of $`y \mapsto v(u \text{ read at } y)`,
+for the Haar measure of the fixed basis of the model. -/
 theorem chartComponent_ofSection (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
     (hu : LocallyIntegrableSection I G u) (v : G →L[ℝ] ℝ) :
     (trivializationAt (G →L[ℝ] ℝ) (fun x ↦ W x →L[ℝ] DensityBundle I M x) α).chartComponent
@@ -75,12 +83,12 @@ theorem chartComponent_ofSection (hcα : ∀ x ∈ c.source, c x = extChartAt I 
     ← integral_complex_ofReal]
   simp [Complex.real_smul]
 
-/-- **A locally integrable section is determined almost everywhere by its distributional
-section.** If two locally integrable sections `u` and `v` have the same distributional section,
-their readings in the preferred chart and trivialization at every point `α` agree almost
-everywhere where they are defined. This is the converse of
-`TauCeti.BundleDistribution.ofSection_congr_ae`, and the bundle analogue of Mathlib's
-`Distribution.ofFun_injective`. -/
+/-- *A locally integrable section is determined almost everywhere by its distributional section.* If
+two locally integrable sections {lean}`u` and {lean}`v` have the same distributional section, their
+readings in the preferred chart and trivialization at every point {lean}`α` agree almost everywhere
+where they are defined. This is the converse of
+{name}`TauCeti.BundleDistribution.ofSection_congr_ae`, and the bundle analogue of Mathlib's
+{name}`Distribution.ofFun_injective`. -/
 theorem BundleDistribution.localRep_ae_eq_of_ofSection_eq {v : (x : M) → W x}
     (hu : LocallyIntegrableSection I G u) (hv : LocallyIntegrableSection I G v)
     (h : BundleDistribution.ofSection I G u = BundleDistribution.ofSection I G v) (α : M) :
@@ -140,7 +148,7 @@ theorem BundleDistribution.ofSection_injective_of_continuous {v : (x : M) → W 
     (FiberBundle.mem_baseSet_trivializationAt' x)).injective
     (by simpa only [Trivialization.continuousLinearEquivAt_apply] using hy)
 
-/-- **Distributional sections of locally integrable sections.** Two locally integrable sections
+/-- *Distributional sections of locally integrable sections.* Two locally integrable sections
 have the same distributional section exactly when their readings in every preferred chart and
 trivialization agree almost everywhere where they are defined. -/
 theorem BundleDistribution.ofSection_eq_ofSection_iff {v : (x : M) → W x}

@@ -10,6 +10,9 @@ public import Mathlib.Topology.VectorBundle.FiniteDimensional
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Analysis.InnerProductSpace.Dual
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the fibrewise Riesz dual
@@ -24,34 +27,35 @@ Koszul functional: the Koszul formula first produces a covector in the last argu
 fibrewise Riesz dual turns it into the value of the connection.
 
 The coordinate formula and smoothness argument are adapted from stages 6–7 of the Apache-2.0
-Poincare-Conjecture source file
-`DoCarmoLib/Riemannian/TensorBundle/MusicalIso.lean`, revision
-`24f32e4d600878bfaac6bc2f2f9324175571c321`. The source uses an explicit metric and manually
-trivializes the resulting section. Here Mathlib's fibrewise `InnerProductSpace.toDual` and local
-frame smoothness API replace those constructions.
+Poincare-Conjecture source file DoCarmoLib/Riemannian/TensorBundle/MusicalIso.lean, revision
+24f32e4d600878bfaac6bc2f2f9324175571c321. The source uses an explicit metric and manually
+trivializes the resulting section. Here Mathlib's fibrewise {name}`InnerProductSpace.toDual` and
+local frame smoothness API replace those constructions.
 
 ## Main results
 
-* `Riemannian.Tensor.rieszDual` is the fibrewise Riesz equivalence supplied by the canonical
-  metric.
-* `Riemannian.Tensor.rieszDual_eq_sum` expands the Riesz dual in an orthonormal basis.
-* `Riemannian.Tensor.rieszDual_eq_sum_chartLocalFrame` gives the inverse-Gram-matrix coordinate
-  formula for the Riesz dual.
-* `Riemannian.Tensor.norm_sq_eq_apply_rieszDual` and
-  `Riemannian.Tensor.norm_sq_eq_dotProduct_chartInvGramMatrix_mulVec` express the squared norm of
-  a covector as its value on its Riesz dual, and in coordinates through the inverse Gram matrix.
-* `Riemannian.Tensor.contMDiffOn_rieszDual` proves smoothness on a chart domain from smoothness
-  of the covector's evaluations on the chart-local frame.
-* `Riemannian.Tensor.contMDiffAt_rieszDual` is the corresponding pointwise criterion.
+* {forward}`Riemannian.Tensor.rieszDual` is the fibrewise Riesz equivalence supplied by the
+  canonical metric.
+* {forward}`Riemannian.Tensor.rieszDual_eq_sum` expands the Riesz dual in an orthonormal basis.
+* {forward}`Riemannian.Tensor.rieszDual_eq_sum_chartLocalFrame` gives the inverse-Gram-matrix
+  coordinate formula for the Riesz dual.
+* {forward}`Riemannian.Tensor.norm_sq_eq_apply_rieszDual` and
+  {forward}`Riemannian.Tensor.norm_sq_eq_dotProduct_chartInvGramMatrix_mulVec` express the squared
+  norm of a covector as its value on its Riesz dual, and in coordinates through the inverse Gram
+  matrix.
+* {forward}`Riemannian.Tensor.contMDiffOn_rieszDual` proves smoothness on a chart domain from
+  smoothness of the covector's evaluations on the chart-local frame.
+* {forward}`Riemannian.Tensor.contMDiffAt_rieszDual` is the corresponding pointwise criterion.
 
-Since `rieszDual` is the fibrewise equivalence itself, its linearity in the functional is
-Mathlib's `LinearIsometryEquiv` API (`map_add`, `map_smul`, `LinearIsometryEquiv.map_zero`).
+Since {forward (full := Riemannian.Tensor.rieszDual)}`rieszDual` is the fibrewise equivalence
+itself, its linearity in the functional is Mathlib's {name}`LinearIsometryEquiv` API
+({name}`map_add`, {name}`map_smul`, {name}`LinearIsometryEquiv.map_zero`).
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Chapter 2.
-* Poincare-Conjecture, `DoCarmoLib/Riemannian/TensorBundle/MusicalIso.lean`, stages 6–7,
-  revision `24f32e4d600878bfaac6bc2f2f9324175571c321` (Apache-2.0).
+* M. P. do Carmo, _Riemannian Geometry_, Chapter 2.
+* Poincare-Conjecture, DoCarmoLib/Riemannian/TensorBundle/MusicalIso.lean, stages 6–7,
+  revision 24f32e4d600878bfaac6bc2f2f9324175571c321 (Apache-2.0).
 
 -/
 
@@ -71,9 +75,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- The fibrewise Fréchet–Riesz equivalence of a tangent fibre: it sends a continuous linear
 functional to the vector representing it for the inner product supplied by the canonical
-Riemannian bundle instance. This packages `InnerProductSpace.toDual` together with the
+Riemannian bundle instance. This packages {name}`InnerProductSpace.toDual` together with the
 finite-dimensionality and completeness of the fibre, neither of which is available to instance
-search on `TangentSpace I x`. -/
+search on {lean}`TangentSpace I x`. -/
 def rieszDual (x : M) : (TangentSpace I x →L[ℝ] ℝ) ≃ₗᵢ[ℝ] TangentSpace I x := by
   let _ : FiniteDimensional ℝ (TangentSpace I x) :=
     VectorBundle.finiteDimensional ℝ E (TangentSpace I) x
@@ -89,24 +93,24 @@ theorem inner_rieszDual {x : M} (φ : TangentSpace I x →L[ℝ] ℝ)
   let _ := FiniteDimensional.completeSpace ℝ (TangentSpace I x)
   exact InnerProductSpace.toDual_symm_apply
 
-/-- The inverse of the Riesz dual is the metric dual: it sends a tangent vector `v` to the
-covector `⟪v, ·⟫`. -/
+/-- The inverse of the Riesz dual is the metric dual: it sends a tangent vector {lean}`v` to the
+covector $`\langle v, \cdot \rangle`. -/
 @[simp]
 theorem rieszDual_symm_apply {x : M} (v : TangentSpace I x) :
     (rieszDual (I := I) x).symm v = innerSL ℝ v := by
   ext w
   rw [innerSL_apply_apply, ← inner_rieszDual, LinearIsometryEquiv.apply_symm_apply]
 
-/-- A tangent vector is the Riesz dual of `φ` exactly when its inner product against every
-vector is the value of `φ` there. -/
+/-- A tangent vector is the Riesz dual of {lean}`φ` exactly when its inner product against every
+vector is the value of {lean}`φ` there. -/
 theorem eq_rieszDual_iff_inner_eq {x : M} {v : TangentSpace I x}
     {φ : TangentSpace I x →L[ℝ] ℝ} :
     v = rieszDual (I := I) x φ ↔ ∀ w, inner ℝ v w = φ w := by
   refine ⟨fun h w ↦ h ▸ inner_rieszDual φ w, fun h ↦ ?_⟩
   exact ext_inner_right ℝ fun w ↦ (h w).trans (inner_rieszDual φ w).symm
 
-/-- The Riesz dual in an orthonormal basis `eᵢ` of the tangent space:
-`φ♯ = ∑ᵢ φ(eᵢ) eᵢ`. -/
+/-- The Riesz dual in an orthonormal basis $`e_i` of the tangent space:
+$`\varphi^\sharp = \sum_i \varphi(e_i) e_i`. -/
 theorem rieszDual_eq_sum {x : M} (φ : TangentSpace I x →L[ℝ] ℝ) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     rieszDual (I := I) x φ = ∑ i, φ (b i) • b i := by
@@ -163,7 +167,7 @@ theorem norm_sq_eq_apply_rieszDual {x : M} (φ : TangentSpace I x →L[ℝ] ℝ)
   rw [← (rieszDual (I := I) x).norm_map φ, ← real_inner_self_eq_norm_sq, inner_rieszDual]
 
 /-- The coordinate formula for the squared norm of a covector: in a chart-local frame it is the
-quadratic form of the inverse Gram matrix on the components `φ (eⱼ)` of the covector. -/
+quadratic form of the inverse Gram matrix on the components $`\varphi (e_j)` of the covector. -/
 theorem norm_sq_eq_dotProduct_chartInvGramMatrix_mulVec (a : M) {x : M}
     (hx : x ∈ (chartAt H a).source) (φ : TangentSpace I x →L[ℝ] ℝ) :
     ‖φ‖ ^ 2 = (fun j ↦ φ (chartLocalFrame (I := I) a j x)) ⬝ᵥ
@@ -217,7 +221,7 @@ theorem contMDiffOn_rieszDual (a : M)
   simpa only [c, Matrix.mulVec, dotProduct] using congrArg (TotalSpace.mk' E y)
     (rieszDual_eq_sum_chartLocalFrame (I := I) a hy (Φ y))
 
-/-- Pointwise version of `contMDiffOn_rieszDual`: smoothness of the frame evaluations at a
+/-- Pointwise version of {name}`contMDiffOn_rieszDual`: smoothness of the frame evaluations at a
 point in a chart source implies smoothness of the fibrewise Riesz-dual section there. -/
 theorem contMDiffAt_rieszDual (a : M) {x : M} (hx : x ∈ (chartAt H a).source)
     {Φ : (y : M) → TangentSpace I y →L[ℝ] ℝ}

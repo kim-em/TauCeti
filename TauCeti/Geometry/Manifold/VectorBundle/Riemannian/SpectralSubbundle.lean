@@ -17,71 +17,76 @@ import TauCeti.Analysis.InnerProductSpace.Symmetric.Basic
 import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Synthesis
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral subbundles of a field of nondegenerate symmetric forms
 
-Let `V` be a finite-rank `C^n` vector bundle with a `C^n` Riemannian metric, and let `Q` be a
-`C^n` field of symmetric bilinear forms on `V` which is nondegenerate at every point. At each
-point `x` the metric turns `Q x` into a self-adjoint invertible operator, its Riesz operator
-`continuousLinearMapOfBilin (Q x)`, and the fibre `V x` splits orthogonally into the sum of the
-eigenspaces with negative eigenvalues and the sum of those with positive eigenvalues. This file
-shows that near every point these two families of subspaces are spanned by `C^n` local frames
-(`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Iio` and
-`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi`). If their ranks are the same at
-every point of the base (for instance over a connected base), they therefore satisfy the local
-frame criterion `TauCeti.HasLocalContMDiffSubbundleFrames` for a `C^n` subbundle
-(`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio` and
-`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi`).
+Let $`V` be a finite-rank $`C^n` vector bundle with a $`C^n` Riemannian metric, and let $`Q` be a
+$`C^n` field of symmetric bilinear forms on $`V` which is nondegenerate at every point. At each
+point $`x` the metric turns $`Q(x)` into a self-adjoint invertible operator, its Riesz operator
+$`\operatorname{continuousLinearMapOfBilin}(Q(x))`, and the fibre $`V(x)` splits orthogonally into
+the sum of the eigenspaces with negative eigenvalues and the sum of those with positive eigenvalues.
+This file shows that near every point these two families of subspaces are spanned by $`C^n` local
+frames ({forward}`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Iio` and
+{forward}`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi`). If their ranks are the same
+at every point of the base (for instance over a connected base), they therefore satisfy the local
+frame criterion {name}`TauCeti.HasLocalContMDiffSubbundleFrames` for a $`C^n` subbundle
+({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio` and
+{forward}`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi`).
 
-The ranks of the negative and positive parts at `x` are the negative and positive indices of
-inertia of `Q x` (`InnerProductSpace.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin`
-and `InnerProductSpace.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`), so they do
+The ranks of the negative and positive parts at $`x` are the negative and positive indices of
+inertia of $`Q(x)`
+({name}`InnerProductSpace.finrank_pointSpectralSubspace_Iio_continuousLinearMapOfBilin` and
+{name}`InnerProductSpace.finrank_pointSpectralSubspace_Ioi_continuousLinearMapOfBilin`), so they do
 not depend on the metric, and they are locally constant
-(`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_eq` and
-`TauCeti.eventually_finrank_pointSpectralSubspace_Ioi_eq`). The subspaces themselves do depend on
-the metric. The positive case is the negative case for `-Q`
-(`InnerProductSpace.pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg`).
+({forward}`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_eq` and
+{forward}`TauCeti.eventually_finrank_pointSpectralSubspace_Ioi_eq`). The subspaces themselves do
+depend on the metric. The positive case is the negative case for $`-Q`
+({name}`InnerProductSpace.pointSpectralSubspace_Iio_continuousLinearMapOfBilin_neg`).
 
 No smooth choice of eigenvectors is made. Over the base set of a trivialization, the normalized
-Gram–Schmidt orthonormal basis `Bundle.Trivialization.orthonormalBasis` is a smooth orthonormal
-frame (`Bundle.Trivialization.contMDiffOn_orthonormalBasis`). Read in this frame, `Q` becomes a
-smooth family of self-adjoint invertible operators on a fixed Euclidean space
-(`TauCeti.contMDiffOn_continuousLinearMapOfBilin_bilinearComp_synthesisMap`), whose spectral
-subspaces are those of `Q` in coordinates
-(`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap`) and whose
-negative spectral projections are smooth
-(`ContinuousLinearMap.starProjection_pointSpectralSubspace_Iio_zero_eq`, which writes them as
-`(1 - A (A²)^(-1/2)) / 2`). Projecting a basis of the negative space at the base point and
+Gram–Schmidt orthonormal basis {name}`Bundle.Trivialization.orthonormalBasis` is a smooth
+orthonormal frame ({name}`Bundle.Trivialization.contMDiffOn_orthonormalBasis`). Read in this frame,
+$`Q` becomes a smooth family of self-adjoint invertible operators on a fixed Euclidean space
+({name}`TauCeti.contMDiffOn_continuousLinearMapOfBilin_bilinearComp_synthesisMap`), whose spectral
+subspaces are those of $`Q` in coordinates
+({name}`InnerProductSpace.pointSpectralSubspace_continuousLinearMapOfBilin_eq_map_synthesisMap`) and
+whose negative spectral projections are smooth
+({name}`ContinuousLinearMap.starProjection_pointSpectralSubspace_Iio_zero_eq`, which writes them as
+$`(1 - A (A^2)^{-1/2}) / 2`). Projecting a basis of the negative space at the base point and
 synthesizing the result against the frame gives the local frame of the negative subspaces
-(`TauCeti.exists_isSubbundleFrameOn_map_synthesisMap`).
+({name}`TauCeti.exists_isSubbundleFrameOn_map_synthesisMap`).
 
 The motivating example is the normal Hessian of a Morse–Bott critical submanifold, whose negative
 and positive parts are the negative and positive normal bundles.
 
-The same holds for a `C^n` family `A x : V x →L[ℝ] V x` of fibrewise symmetric, injective
-operators given as a section of the bundle of fibrewise continuous linear maps, on an open set `W`
-where it has these properties: near every point of `W` their negative and positive spectral
-subspaces have `C^n` local frames
-(`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Iio_zero` and
-`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi_zero`), their ranks are locally
-constant (`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_zero_eq`), and with constant rank
-on all of `B` they are `C^n` subbundles
-(`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio_zero`,
-`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi_zero`). Here a `C^n`
-orthonormal frame `u` near `x₀` (`TauCeti.exists_isLocalFrameOn_orthonormal`) turns `A` into the
-`C^n` family of matrices `⟪u i x, A x (u j x)⟫` on a fixed Euclidean space, whose spectral
-projections are `C^n` (`ContMDiffOn.starProjection_pointSpectralSubspace_Iio_zero`); a projected
-basis of the negative spectral subspace at `x₀` stays a basis nearby because the negative and
-positive spectral subspaces have complementary dimensions
-(`TauCeti.eventually_linearIndependent_and_span_starProjection`).
+The same holds for a $`C^n` family $`A(x)`, continuous $`\mathbb{R}`-linear maps from $`V(x)` to
+$`V(x)`, of fibrewise symmetric, injective operators given as a section of the bundle of fibrewise
+continuous linear maps, on an open set $`W` where it has these properties: near every point of $`W`
+their negative and positive spectral subspaces have $`C^n` local frames
+({forward}`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Iio_zero` and
+{forward}`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi_zero`), their ranks are
+locally constant ({forward}`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_zero_eq`), and with
+constant rank on all of $`B` they are $`C^n` subbundles
+({forward}`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio_zero`,
+{forward}`TauCeti.hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi_zero`). Here a $`C^n`
+orthonormal frame $`u` near $`x_0` ({name}`TauCeti.exists_isLocalFrameOn_orthonormal`) turns $`A`
+into the $`C^n` family of matrices $`\langle u_i(x), A(x)(u_j(x)) \rangle` on a fixed Euclidean
+space, whose spectral projections are $`C^n`
+({forward}`ContMDiffOn.starProjection_pointSpectralSubspace_Iio_zero`); a projected basis of the
+negative spectral subspace at $`x_0` stays a basis nearby because the negative and positive spectral
+subspaces have complementary dimensions
+({name}`TauCeti.eventually_linearIndependent_and_span_starProjection`).
 
 ## References
 
-* R. Bott, *Nondegenerate critical manifolds*, Annals of Mathematics 60 (1954), 248–261.
-* A. Banyaga and D. Hurtubise, *Lectures on Morse Homology*, Kluwer Texts in the Mathematical
+* R. Bott, _Nondegenerate critical manifolds_, Annals of Mathematics 60 (1954), 248–261.
+* A. Banyaga and D. Hurtubise, _Lectures on Morse Homology_, Kluwer Texts in the Mathematical
   Sciences 29, Springer, 2004, Section 3.5.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Lemma 10.32
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Lemma 10.32
   (the local frame criterion for smooth subbundles).
 -/
 
@@ -108,8 +113,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 omit [FiniteDimensional ℝ F] [∀ x, CompleteSpace (V x)] [ContMDiffVectorBundle n F V IB]
   [IsContMDiffRiemannianBundle IB n F V] in
-/-- Read through the synthesis maps of a `C^n` family of orthonormal bases, the negative spectral
-projections of a `C^n` field of nondegenerate symmetric forms are `C^n`. -/
+/-- Read through the synthesis maps of a $`C^n` family of orthonormal bases, the negative spectral
+projections of a $`C^n` field of nondegenerate symmetric forms are $`C^n`. -/
 private theorem contMDiffOn_starProjection_synthesisMap {d : ℕ}
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -130,12 +135,12 @@ private theorem contMDiffOn_starProjection_synthesisMap {d : ℕ}
         isUnit_continuousLinearMapOfBilin (ContinuousLinearMap.injective_bilinearComp (hnd y)
           (by simpa using bijective_synthesisMap (hon y hy).linearIndependent (hsp y hy)))⟩
 
-/-- **The negative spectral subspaces of a smooth field of nondegenerate symmetric forms have smooth
-local frames.** Let `Q` be a `C^n` field of symmetric bilinear forms on a finite-rank `C^n`
-Riemannian bundle `V`, nondegenerate at every point. If at `x₀` the negative spectral subspace of
-the Riesz operator of `Q x₀` has dimension `r`, then on an open neighbourhood of `x₀` the negative
-spectral subspaces of the Riesz operators of `Q x` are spanned by `r` sections of class `C^n`
-forming a basis at each point. -/
+/-- *The negative spectral subspaces of a smooth field of nondegenerate symmetric forms have smooth
+local frames.* Let {lean}`Q` be a $`C^n` field of symmetric bilinear forms on a finite-rank $`C^n`
+Riemannian bundle {lean}`V`, nondegenerate at every point. If at {lean}`x₀` the negative spectral
+subspace of the Riesz operator of {lean}`Q x₀` has dimension {lean}`r`, then on an open
+neighbourhood of {lean}`x₀` the negative spectral subspaces of the Riesz operators of $`Q(x)` are
+spanned by {lean}`r` sections of class $`C^n` forming a basis at each point. -/
 theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Iio
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -176,10 +181,10 @@ theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Iio
   exact ⟨U, hU, hxU, X, ⟨hX.continuousOn, hX.linearIndependent, fun hy ↦
     (hX.span_eq hy).trans (hspec _ (hUe hy)).symm⟩, hXn⟩
 
-/-- If the negative spectral subspaces of a `C^n` field `Q` of nondegenerate symmetric forms have
-dimension `r` at every point of `B` (for instance when `B` is connected, by
-`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_eq`), they satisfy the local frame criterion
-for a `C^n` subbundle of rank `r`, the negative spectral subbundle of `Q`. -/
+/-- If the negative spectral subspaces of a $`C^n` field {lean}`Q` of nondegenerate symmetric forms
+have dimension {lean}`r` at every point of {lean}`B` (for instance when {lean}`B` is connected, by
+{forward}`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_eq`), they satisfy the local frame
+criterion for a $`C^n` subbundle of rank {lean}`r`, the negative spectral subbundle of {lean}`Q`. -/
 theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -191,8 +196,8 @@ theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio
   hasLocalContMDiffSubbundleFrames_iff.mpr fun x₀ ↦
     exists_isSubbundleFrameOn_pointSpectralSubspace_Iio hQ hsymm hnd x₀ (hr x₀)
 
-/-- The dimension of the negative spectral subspace of a `C^n` field of nondegenerate symmetric
-forms, which is its negative index of inertia, is locally constant; `n = 0` is allowed. -/
+/-- The dimension of the negative spectral subspace of a $`C^n` field of nondegenerate symmetric
+forms, which is its negative index of inertia, is locally constant; $`n = 0` is allowed. -/
 theorem eventually_finrank_pointSpectralSubspace_Iio_eq
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -206,8 +211,9 @@ theorem eventually_finrank_pointSpectralSubspace_Iio_eq
   filter_upwards [hU.mem_nhds hx₀] with x hx
   rw [← hX.span_eq hx, finrank_span_eq_card (hX.linearIndependent hx), Fintype.card_fin]
 
-/-- **The positive spectral subspaces of a smooth field of nondegenerate symmetric forms have smooth
-local frames.** This is `TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Iio` for `-Q`. -/
+/-- *The positive spectral subspaces of a smooth field of nondegenerate symmetric forms have smooth
+local frames.* This is {name}`TauCeti.exists_isSubbundleFrameOn_pointSpectralSubspace_Iio` for
+$`-Q`. -/
 theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -224,10 +230,10 @@ theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi
     (fun x ↦ (hQ x).neg_section)
     (fun x v w ↦ by simp [hsymm x v w]) (fun x ↦ neg_injective.comp (hnd x)) x₀ hr
 
-/-- If the positive spectral subspaces of a `C^n` field `Q` of nondegenerate symmetric forms have
-dimension `r` at every point of `B` (for instance when `B` is connected, by
-`TauCeti.eventually_finrank_pointSpectralSubspace_Ioi_eq`), they satisfy the local frame criterion
-for a `C^n` subbundle of rank `r`, the positive spectral subbundle of `Q`. -/
+/-- If the positive spectral subspaces of a $`C^n` field {lean}`Q` of nondegenerate symmetric forms
+have dimension {lean}`r` at every point of {lean}`B` (for instance when {lean}`B` is connected, by
+{forward}`TauCeti.eventually_finrank_pointSpectralSubspace_Ioi_eq`), they satisfy the local frame
+criterion for a $`C^n` subbundle of rank {lean}`r`, the positive spectral subbundle of {lean}`Q`. -/
 theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -239,9 +245,9 @@ theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi
   hasLocalContMDiffSubbundleFrames_iff.mpr fun x₀ ↦
     exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi hQ hsymm hnd x₀ (hr x₀)
 
-/-- The dimension of the positive spectral subspace of a `C^n` field of nondegenerate symmetric
-forms, which is its positive index of inertia, is locally constant; `n = 0` is allowed. This is
-`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_eq` for `-Q`. -/
+/-- The dimension of the positive spectral subspace of a $`C^n` field of nondegenerate symmetric
+forms, which is its positive index of inertia, is locally constant; $`n = 0` is allowed. This is
+{name}`TauCeti.eventually_finrank_pointSpectralSubspace_Iio_eq` for $`-Q`. -/
 theorem eventually_finrank_pointSpectralSubspace_Ioi_eq
     (hQ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) x (Q x)))
@@ -272,8 +278,8 @@ section SmoothProjection
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {S : B → E →L[ℝ] E} {W : Set B}
 
-/-- The negative spectral projections of a `C^n` family of invertible self-adjoint operators on a
-finite-dimensional space form a `C^n` family, also over a manifold. -/
+/-- The negative spectral projections of a $`C^n` family of invertible self-adjoint operators on a
+finite-dimensional space form a $`C^n` family, also over a manifold. -/
 theorem _root_.ContMDiffOn.starProjection_pointSpectralSubspace_Iio_zero (hS : CMDiff[W] n S)
     (hself : ∀ x ∈ W, IsSelfAdjoint (S x)) (hunit : ∀ x ∈ W, IsUnit (S x)) :
     CMDiff[W] n fun x ↦
@@ -282,8 +288,8 @@ theorem _root_.ContMDiffOn.starProjection_pointSpectralSubspace_Iio_zero (hS : C
     (s := {T : E →L[ℝ] E | IsSelfAdjoint T ∧ IsUnit T}) (fun _ hT ↦ hT.1) (fun _ hT ↦ hT.2) (S x)
     ⟨hself x hx, hunit x hx⟩).comp_contMDiffWithinAt (hS x hx) fun y hy ↦ ⟨hself y hy, hunit y hy⟩
 
-/-- The positive spectral projections of a `C^n` family of invertible self-adjoint operators on a
-finite-dimensional space form a `C^n` family, also over a manifold. -/
+/-- The positive spectral projections of a $`C^n` family of invertible self-adjoint operators on a
+finite-dimensional space form a $`C^n` family, also over a manifold. -/
 theorem _root_.ContMDiffOn.starProjection_pointSpectralSubspace_Ioi_zero (hS : CMDiff[W] n S)
     (hself : ∀ x ∈ W, IsSelfAdjoint (S x)) (hunit : ∀ x ∈ W, IsUnit (S x)) :
     CMDiff[W] n fun x ↦
@@ -304,8 +310,8 @@ section FrameMatrix
 
 variable {d : ℕ}
 
-/-- The matrix of the operators `A x` in a family of sections `u`, as a family of operators on
-Euclidean space: its `(i, j)` entry is `⟪u i x, A x (u j x)⟫`. -/
+/-- The matrix of the operators {lean}`A x` in a family of sections {lean}`u`, as a family of
+operators on Euclidean space: its $`(i, j)` entry is $`\langle u_i(x), A(x)(u_j(x)) \rangle`. -/
 private def frameMatrix (A : Π x, V x →L[ℝ] V x) (u : Fin d → Π x, V x) (x : B) :
     EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d) :=
   ∑ i, ∑ j, ⟪u i x, A x (u j x)⟫_ℝ •
@@ -315,8 +321,8 @@ private def frameMatrix (A : Π x, V x →L[ℝ] V x) (u : Fin d → Π x, V x) 
 variable {u : Fin d → Π x, V x} {x : B} {b : OrthonormalBasis (Fin d) ℝ (V x)}
 
 omit [TopologicalSpace B] in
-/-- In an orthonormal basis given by the sections `u`, the frame matrix is the operator `A x`
-read in coordinates. -/
+/-- In an orthonormal basis given by the sections {lean}`u`, the frame matrix is the operator
+{lean}`A x` read in coordinates. -/
 private theorem repr_symm_frameMatrix_apply (hb : ⇑b = (u · x)) (c : EuclideanSpace ℝ (Fin d)) :
     b.repr.symm (frameMatrix A u x c) = A x (b.repr.symm c) := by
   apply b.repr.injective
@@ -327,8 +333,8 @@ private theorem repr_symm_frameMatrix_apply (hb : ⇑b = (u · x)) (c : Euclidea
   simp [inner_smul_right, Pi.single_apply, mul_comm]
 
 omit [TopologicalSpace B] in
-/-- In an orthonormal basis given by the sections `u`, the coordinate map carries the
-point-spectral subspaces of the frame matrix onto those of `A x`. -/
+/-- In an orthonormal basis given by the sections {lean}`u`, the coordinate map carries the
+point-spectral subspaces of the frame matrix onto those of {lean}`A x`. -/
 private theorem map_pointSpectralSubspace_frameMatrix (hb : ⇑b = (u · x)) (Ω : Set ℝ) :
     (Module.End.pointSpectralSubspace (frameMatrix A u x).toLinearMap Ω).map
         (b.repr.symm.toLinearEquiv : EuclideanSpace ℝ (Fin d) →ₗ[ℝ] V x) =
@@ -354,9 +360,9 @@ private theorem isUnit_frameMatrix (hb : ⇑b = (u · x)) (hA : Function.Injecti
   exact ContinuousLinearMap.isUnit_iff_bijective.mpr ⟨h, LinearMap.injective_iff_surjective.mp h⟩
 
 omit [TopologicalSpace B] in
-/-- Coefficient vectors forming a basis of a point-spectral subspace of the frame matrix, read in
-an orthonormal basis given by the sections `u`, form a basis of the same point-spectral subspace
-of `A x`. -/
+/-- Coefficient vectors forming a basis of a point-spectral subspace of the frame matrix, read in an
+orthonormal basis given by the sections {lean}`u`, form a basis of the same point-spectral subspace
+of {lean}`A x`. -/
 private theorem linearIndependent_and_span_sum_smul (hb : ⇑b = (u · x)) {Ω : Set ℝ} {k : ℕ}
     {c : Fin k → EuclideanSpace ℝ (Fin d)}
     (hc : LinearIndependent ℝ c ∧ Submodule.span ℝ (range c) =
@@ -374,7 +380,7 @@ private theorem linearIndependent_and_span_sum_smul (hb : ⇑b = (u · x)) {Ω :
 
 variable [IsContMDiffRiemannianBundle IB n F V]
 
-/-- The frame matrix of a `C^n` family of operators in `C^n` sections is `C^n`. -/
+/-- The frame matrix of a $`C^n` family of operators in $`C^n` sections is $`C^n`. -/
 private theorem contMDiffAt_frameMatrix {x₀ : B}
     (hA : CMDiffAt n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)) x₀)
@@ -385,7 +391,7 @@ private theorem contMDiffAt_frameMatrix {x₀ : B}
 
 end FrameMatrix
 
-/-- `C^n` coefficients read in `C^n` sections give a `C^n` section. -/
+/-- $`C^n` coefficients read in $`C^n` sections give a $`C^n` section. -/
 private theorem contMDiffAt_sum_smul {d : ℕ} {u : Fin d → Π x, V x}
     {c : B → EuclideanSpace ℝ (Fin d)} {x : B} (hc : CMDiffAt n c x)
     (hu : ∀ j, CMDiffAt n (T% (u j)) x) :
@@ -396,11 +402,11 @@ private theorem contMDiffAt_sum_smul {d : ℕ} {u : Fin d → Π x, V x}
 variable [ContMDiffVectorBundle n F V IB] [IsContMDiffRiemannianBundle IB n F V]
   [FiniteDimensional ℝ F] {W : Set B}
 
-/-- **Smooth local frames of the negative spectral subspaces.** Let `A` be a `C^n` family of
-symmetric injective operators on the fibres of a `C^n` Riemannian vector bundle over an open set
-`W`. Near every point `x₀` of `W`, the negative spectral subspaces of the operators `A x` have a
-`C^n` local frame with as many members as the dimension of the negative spectral subspace of
-`A x₀`. -/
+/-- *Smooth local frames of the negative spectral subspaces.* Let {lean}`A` be a $`C^n` family of
+symmetric injective operators on the fibres of a $`C^n` Riemannian vector bundle over an open set
+{lean}`W`. Near every point {lean}`x₀` of {lean}`W`, the negative spectral subspaces of the
+operators $`A(x)` have a $`C^n` local frame with as many members as the dimension of the negative
+spectral subspace of {lean}`A x₀`. -/
 theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Iio_zero (hW : IsOpen W)
     (hA : CMDiff[W] n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)))
@@ -455,11 +461,11 @@ theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Iio_zero (hW : IsOpen W)
   exact ⟨U, fun x hx ↦ (hUsub hx).2.1, hU, hx₀U, fun i x ↦ ∑ j, PN x (bN i) j • u j x,
     ⟨fun i ↦ (hXs i).continuousOn, fun hx ↦ (hX hx).1, fun hx ↦ (hX hx).2⟩, hXs⟩
 
-/-- **Smooth local frames of the positive spectral subspaces.** Let `A` be a `C^n` family of
-symmetric injective operators on the fibres of a `C^n` Riemannian vector bundle over an open set
-`W`. Near every point `x₀` of `W`, the positive spectral subspaces of the operators `A x` have a
-`C^n` local frame with as many members as the dimension of the positive spectral subspace of
-`A x₀`. -/
+/-- *Smooth local frames of the positive spectral subspaces.* Let {lean}`A` be a $`C^n` family of
+symmetric injective operators on the fibres of a $`C^n` Riemannian vector bundle over an open set
+{lean}`W`. Near every point {lean}`x₀` of {lean}`W`, the positive spectral subspaces of the
+operators $`A(x)` have a $`C^n` local frame with as many members as the dimension of the positive
+spectral subspace of {lean}`A x₀`. -/
 theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi_zero (hW : IsOpen W)
     (hA : CMDiff[W] n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)))
@@ -477,10 +483,10 @@ theorem exists_isSubbundleFrameOn_pointSpectralSubspace_Ioi_zero (hW : IsOpen W)
     (A := -A) hW hA.neg_section (fun x hx ↦ by simpa using (hsymm x hx).neg)
     (fun x hx _ _ hab ↦ hinj x hx (neg_injective hab)) hx₀ (by rw [Pi.neg_apply, h x₀, hk])
 
-/-- **The rank of the negative spectral subspaces is locally constant.** Let `A` be a `C^n` family
-of symmetric injective operators on the fibres of a `C^n` Riemannian vector bundle over an open set
-`W`. Near every point `x₀` of `W`, the negative spectral subspaces of the operators `A x` have the
-same dimension as that of `A x₀`. -/
+/-- *The rank of the negative spectral subspaces is locally constant.* Let {lean}`A` be a $`C^n`
+family of symmetric injective operators on the fibres of a $`C^n` Riemannian vector bundle over an
+open set {lean}`W`. Near every point {lean}`x₀` of {lean}`W`, the negative spectral subspaces of the
+operators $`A(x)` have the same dimension as that of {lean}`A x₀`. -/
 theorem eventually_finrank_pointSpectralSubspace_Iio_zero_eq (hW : IsOpen W)
     (hA : CMDiff[W] n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)))
@@ -493,10 +499,10 @@ theorem eventually_finrank_pointSpectralSubspace_Iio_zero_eq (hW : IsOpen W)
   filter_upwards [hU.mem_nhds hx₀U] with x hx
   rw [hX.finrank_eq hx, Fintype.card_fin]
 
-/-- **The rank of the positive spectral subspaces is locally constant.** Let `A` be a `C^n` family
-of symmetric injective operators on the fibres of a `C^n` Riemannian vector bundle over an open set
-`W`. Near every point `x₀` of `W`, the positive spectral subspaces of the operators `A x` have the
-same dimension as that of `A x₀`. -/
+/-- *The rank of the positive spectral subspaces is locally constant.* Let {lean}`A` be a $`C^n`
+family of symmetric injective operators on the fibres of a $`C^n` Riemannian vector bundle over an
+open set {lean}`W`. Near every point {lean}`x₀` of {lean}`W`, the positive spectral subspaces of the
+operators $`A(x)` have the same dimension as that of {lean}`A x₀`. -/
 theorem eventually_finrank_pointSpectralSubspace_Ioi_zero_eq (hW : IsOpen W)
     (hA : CMDiff[W] n
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)))
@@ -509,10 +515,10 @@ theorem eventually_finrank_pointSpectralSubspace_Ioi_zero_eq (hW : IsOpen W)
   filter_upwards [hU.mem_nhds hx₀U] with x hx
   rw [hX.finrank_eq hx, Fintype.card_fin]
 
-/-- **The negative spectral subbundle.** For a `C^n` family of symmetric injective operators on
-the fibres of a `C^n` Riemannian vector bundle whose negative spectral subspaces all have
-dimension `k`, these subspaces have `C^n` local frames of size `k` near every point, so they form a
-`C^n` subbundle (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
+/-- *The negative spectral subbundle.* For a $`C^n` family of symmetric injective operators on the
+fibres of a $`C^n` Riemannian vector bundle whose negative spectral subspaces all have dimension
+{lean}`k`, these subspaces have $`C^n` local frames of size {lean}`k` near every point, so they form
+a $`C^n` subbundle ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
 theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio_zero
     (hA : CMDiff n (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)))
     (hsymm : ∀ x, (A x).toLinearMap.IsSymmetric) (hinj : ∀ x, Function.Injective (A x)) {k : ℕ}
@@ -524,10 +530,10 @@ theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Iio_zero
       isOpen_univ hA.contMDiffOn (fun x _ ↦ hsymm x) (fun x _ ↦ hinj x) (mem_univ x₀) (hk x₀)
     exact ⟨U, hU, hx₀U, hX⟩
 
-/-- **The positive spectral subbundle.** For a `C^n` family of symmetric injective operators on
-the fibres of a `C^n` Riemannian vector bundle whose positive spectral subspaces all have
-dimension `k`, these subspaces have `C^n` local frames of size `k` near every point, so they form a
-`C^n` subbundle (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
+/-- *The positive spectral subbundle.* For a $`C^n` family of symmetric injective operators on the
+fibres of a $`C^n` Riemannian vector bundle whose positive spectral subspaces all have dimension
+{lean}`k`, these subspaces have $`C^n` local frames of size {lean}`k` near every point, so they form
+a $`C^n` subbundle ({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
 theorem hasLocalContMDiffSubbundleFrames_pointSpectralSubspace_Ioi_zero
     (hA : CMDiff n (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun x ↦ V x →L[ℝ] V x) x (A x)))
     (hsymm : ∀ x, (A x).toLinearMap.IsSymmetric) (hinj : ∀ x, Function.Injective (A x)) {k : ℕ}

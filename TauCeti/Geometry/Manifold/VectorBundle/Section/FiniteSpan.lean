@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 
+set_option doc.verso true
+
 /-!
 # Finite differentiable spanning families
 
-For `n ≤ ∞`, a finite-rank `C^n` real vector bundle over a compact Hausdorff
-finite-dimensional `C^n` manifold
-has finitely many global `C^n` sections spanning every fiber. The base may have corners.
+For $`n \le \infty`, a finite-rank $`C^n` real vector bundle over a compact Hausdorff
+finite-dimensional $`C^n` manifold
+has finitely many global $`C^n` sections spanning every fiber. The base may have corners.
 The construction cuts off local frames and takes a finite subcover. It does not require a
 metric, orientability, connectedness, a nonempty base, or positive rank.
 
@@ -21,7 +23,7 @@ This is the finite-dimensional perturbation space for generic differentiable sec
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 2, for smooth local frames and partitions
+* M. W. Hirsch, _Differential Topology_, Chapter 2, for smooth local frames and partitions
   of unity; Chapter 3, for finite-dimensional perturbations of sections.
 -/
 
@@ -40,8 +42,8 @@ variable {X H M F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V I]
 
-/-- For `n ≤ ∞`, a compact `C^n` real vector bundle admits a finite family of global `C^n` sections
-spanning each fiber. This includes rank zero and the empty base. -/
+/-- For $`n \le \infty`, a compact $`C^n` real vector bundle admits a finite family of global $`C^n`
+sections spanning each fiber. This includes rank zero and the empty base. -/
 theorem exists_fin_spanning_contMDiffSection [ENat.LEInfty n] :
     ∃ (m : ℕ) (s : Fin m → ContMDiffSection I F n V),
       ∀ x, Submodule.span ℝ (range fun i ↦ s i x) = ⊤ := by

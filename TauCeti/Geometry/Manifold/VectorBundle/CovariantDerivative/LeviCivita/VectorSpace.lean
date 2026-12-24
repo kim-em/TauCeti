@@ -25,14 +25,16 @@ set_option doc.verso true
 # The Levi-Civita connection in global linear coordinates
 
 A finite-dimensional real normed space $`F` is a manifold with a single chart, and its tangent space
-at every point is $`F`. A Riemannian metric on $`F` is then a field `g : F → F →L[ℝ] F →L[ℝ] ℝ` of
-inner products, as for the left-invariant metrics of the model geometries Nil, Sol and `SL₂ℝ~` on
-$`\mathbb{R}^3`. This file computes the Levi-Civita connection of such a metric from the derivative
-of $`g`, by the Christoffel formula of the first kind:
+at every point is $`F`. A Riemannian metric on $`F` is then a field
+{forward_lean (ns := TauCeti.Manifold)}`(g : F → F →L[ℝ] F →L[ℝ] ℝ)` of inner products, as for
+the left-invariant metrics of the model geometries Nil, Sol and
+$`\widetilde{\mathrm{SL}_2\mathbb{R}}` on $`\mathbb{R}^3`. This file computes the Levi-Civita
+connection of such a metric from the derivative of $`g`, by the Christoffel formula of the first
+kind:
 
-`2 g(∇_u V, w) = 2 g(DV(u), w) + (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)`.
+$`2\,g(\nabla_u V, w) = 2\,g(DV(u), w) + (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)`.
 
-The derivative `Dg(u)` of the metric differentiates its coefficients only, with the two arguments
+The derivative $`Dg(u)` of the metric differentiates its coefficients only, with the two arguments
 held fixed. For a constant field $`V` the first term vanishes, so the remaining terms are the
 Christoffel symbols of the first kind of $`g`. A candidate vector satisfying the right-hand side is
 then the value of the connection. Together with {name}`TauCeti.Manifold.christoffelMap_model_space`,
@@ -86,7 +88,7 @@ namespace TauCeti.Manifold
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-! ### The Christoffel formula of the first kind -/
+/-! ## The Christoffel formula of the first kind -/
 
 section Christoffel
 
@@ -98,7 +100,7 @@ variable [FiniteDimensional ℝ F]
 /-- *The Christoffel formula of the first kind.* If the Riemannian metric of the model space
 {lean}`F` is the field of bilinear forms {lean}`g`, then the Levi-Civita derivative of
 a vector field {lean}`V` differentiable at {lean}`x` satisfies
-`2 g(∇_u V, w) = 2 g(DV(u), w) + (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)`.
+$`2\,g(\nabla_u V, w) = 2\,g(DV(u), w) + (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)`.
 Tangent vectors are read in the model space through {name}`tangentSpaceCastModel`. -/
 theorem two_mul_leviCivitaConnection_model_space
     (hg : ∀ y (v w : TangentSpace 𝓘(ℝ, F) y), inner ℝ v w =
@@ -160,10 +162,10 @@ theorem two_mul_leviCivitaConnection_model_space
   rw [h, hcomm u]
   ring
 
-/-- The Levi-Civita derivative `∇_u V` of a vector field {lean}`V` on the model space {lean}`F`, for
-a metric given by the field of bilinear forms {lean}`g`, is the flat derivative `DV(u)` plus any
-vector {lean}`γ` solving the Christoffel formula of the first kind
-`2 g(γ, w) = (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)` for all $`w`. -/
+/-- The Levi-Civita derivative $`\nabla_u V` of a vector field {lean}`V` on the model space
+{lean}`F`, for a metric given by the field of bilinear forms {lean}`g`, is the flat derivative
+$`DV(u)` plus any vector {lean}`γ` solving the Christoffel formula of the first kind
+$`2\,g(\gamma, w) = (Dg(u))(V, w) + (Dg(V))(w, u) - (Dg(w))(u, V)` for all $`w`. -/
 theorem leviCivitaConnection_model_space_eq_fderiv_add
     (hg : ∀ y (v w : TangentSpace 𝓘(ℝ, F) y), inner ℝ v w =
       g y (tangentSpaceCastModel 𝓘(ℝ, F) y v) (tangentSpaceCastModel 𝓘(ℝ, F) y w))
@@ -187,11 +189,11 @@ theorem leviCivitaConnection_model_space_eq_fderiv_add
   simp only [map_sub, map_add, sub_apply, add_apply]
   linarith
 
-/-- The Levi-Civita derivative `∇_u V` of a vector field {lean}`V` on the model space {lean}`F`, for
-a metric given by the field of bilinear forms {lean}`g`, is the flat derivative `DV(u)` plus the
-Christoffel symbols of the second kind of {lean}`g`: `∇_u V = DV(u) + Γ(u, V)`. Thus the Christoffel
-symbols of a general nondegenerate metric specialize, for a positive-definite one, to those of
-Mathlib's Levi-Civita connection. -/
+/-- The Levi-Civita derivative $`\nabla_u V` of a vector field {lean}`V` on the model space
+{lean}`F`, for a metric given by the field of bilinear forms {lean}`g`, is the flat derivative
+$`DV(u)` plus the Christoffel symbols of the second kind of {lean}`g`:
+$`\nabla_u V = DV(u) + \Gamma(u, V)`. Thus the Christoffel symbols of a general nondegenerate metric
+specialize, for a positive-definite one, to those of Mathlib's Levi-Civita connection. -/
 theorem leviCivitaConnection_model_space_eq_fderiv_add_christoffelSecondKind
     (hg : ∀ y (v w : TangentSpace 𝓘(ℝ, F) y), inner ℝ v w =
       g y (tangentSpaceCastModel 𝓘(ℝ, F) y v) (tangentSpaceCastModel 𝓘(ℝ, F) y w))
@@ -236,7 +238,7 @@ theorem leviCivitaConnection_eq_fderiv_model_space
 
 end Christoffel
 
-/-! ### Fields along a map into the model space -/
+/-! ## Fields along a map into the model space -/
 
 section SectionCoord
 
@@ -252,7 +254,7 @@ theorem sectionCoord_model_space {M : Type*} (f : M → F)
 
 end SectionCoord
 
-/-! ### The standard inner-product metric -/
+/-! ## The standard inner-product metric -/
 
 section InnerProductSpace
 

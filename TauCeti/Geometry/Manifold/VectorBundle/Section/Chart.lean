@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ZeroChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts on regular zero sets of sections over Banach manifolds
@@ -15,20 +18,22 @@ regular zeros of a bundle section. The charts are on the actual zero set. Their 
 restricted to the bundle trivialization's base set and the neighbourhood where the implicit
 coordinate map has invertible derivative. The derivatives at the zeros are surjective with
 complemented kernels, and the charts read each kernel through a chosen identification with a
-common model space `Y`. The kernels may be infinite-dimensional, as for the universal sections of
-parametric transversality. For a surjective Fredholm derivative of constant index `n`, the model
-is `Fin n → 𝕜`, through `ContinuousLinearMap.kerModelEquiv`.
+common model space $`Y`. The kernels may be infinite-dimensional, as for the universal sections of
+parametric transversality. For a surjective Fredholm derivative of constant index $`n`, the model
+is {forward_lean}`Fin n → 𝕜`, through {name}`ContinuousLinearMap.kerModelEquiv`.
 
-`sectionZeroChartedSpace` assembles this atlas. Smoothness of transitions and the inclusion are
-proved in `Section.Manifold`. The source is modelled on a Banach space without boundary.
+{forward (full := TauCeti.sectionZeroChartedSpace)}`sectionZeroChartedSpace` assembles this atlas.
+Smoothness of transitions and the inclusion are proved in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.Manifold`. The source is modelled
+on a Banach space without boundary.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.3.
 
 The construction uses Mathlib's complemented-kernel implicit function theorem and
-`OpenPartialHomeomorph.subtypeCoord`.
+{name}`OpenPartialHomeomorph.subtypeCoord`.
 -/
 
 public section
@@ -103,7 +108,7 @@ private theorem sectionZeroAmbientChart_mk_snd (z : ↥{y | s y = 0}) {y : M}
 
 /-- The preferred chart at a regular zero, in source-manifold coordinates. Its source is
 restricted to the bundle trivialization and the regular implicit-coordinate neighbourhood, and
-its kernel coordinates are read in the model `Y` through `K z`. -/
+its kernel coordinates are read in the model {lean}`Y` through {lean}`K z`. -/
 noncomputable def sectionZeroChartAt (z : ↥{y | s y = 0}) :
     OpenPartialHomeomorph ↥{y | s y = 0} Y :=
   let Ψ := sectionZeroAmbientChart hf hsurj hker z
@@ -240,7 +245,7 @@ noncomputable def sectionZeroChartedSpace : ChartedSpace Y ↥{y | s y = 0} wher
   mem_chart_source z := mem_sectionZeroChartAt_source hf hsurj hker K hb he z
   chart_mem_atlas z := Set.mem_range_self z
 
-/-- The installed preferred charts are `sectionZeroChartAt`. -/
+/-- The installed preferred charts are {name}`sectionZeroChartAt`. -/
 @[simp]
 theorem sectionZeroChartedSpace_chartAt (z : ↥{y | s y = 0}) :
     @chartAt Y _ ↥{y | s y = 0} _

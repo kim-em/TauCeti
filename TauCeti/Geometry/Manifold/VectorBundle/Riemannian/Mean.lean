@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import TauCeti.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Finite means of smooth bundle metrics
 
@@ -19,9 +21,9 @@ the bounded-unit-set condition follows from convexity, without a finite-dimensio
 Reindexing does not change the mean. In particular, one can average the pullbacks of a metric by
 a finite group of diffeomorphisms to obtain an invariant metric.
 
-The construction uses `TauCeti.convex_setOfPred_symm_pos_isVonNBounded` and
-`Convex.centerMass_mem` for the fibrewise metric conditions, and Mathlib's finite sums of smooth
-sections for regularity.
+The construction uses {name}`TauCeti.convex_setOfPred_symm_pos_isVonNBounded` and
+{name}`Convex.centerMass_mem` for the fibrewise metric conditions, and Mathlib's finite sums of
+smooth sections for regularity.
 -/
 
 public noncomputable section
@@ -41,7 +43,7 @@ variable
   [∀ b, ContinuousConstSMul ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
   {ι κ : Type*} [Fintype ι] [Nonempty ι]
 
-/-- The arithmetic mean of a nonempty finite family of `C^n` Riemannian metrics. -/
+/-- The arithmetic mean of a nonempty finite family of $`C^n` Riemannian metrics. -/
 def meanRiemannianMetric (g : ι → ContMDiffRiemannianMetric IB n F E) :
     ContMDiffRiemannianMetric IB n F E := by
   have hc (b : B) : Convex ℝ {q : E b →L[ℝ] E b →L[ℝ] ℝ |

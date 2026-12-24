@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Nondegenerate.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Rough Laplacian on covariant bilinear tensors
 
@@ -39,8 +41,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-- The topology on the tangent dual makes addition continuous. -/
 local instance (y : M) : ContinuousAdd (TangentSpace I y →L[ℝ] ℝ) := inferInstance
 
-/-- Subtracting `f • g` from a smooth bilinear field adds `(Δ f) • g` to its positive rough
-Laplacian, because the metric is parallel. -/
+/-- Subtracting $`f \cdot g` from a smooth bilinear field adds $`(\Delta f) \cdot g` to its positive
+rough Laplacian, because the metric is parallel. -/
 theorem roughLaplacian_bilinear_sub_smul_metric
     (hcov : g.IsLeviCivitaConnection cov)
     (hg : ∀ y (u v : TangentSpace I y), g y u v = inner ℝ u v)

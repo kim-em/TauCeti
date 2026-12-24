@@ -11,19 +11,22 @@ public import Mathlib.Analysis.Analytic.Order
 import TauCeti.Order.Directed
 import TauCeti.Topology.Connected.Basic
 import Mathlib.RingTheory.Artinian.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vanishing of holomorphic sections to prescribed orders
 
-For a complex vector bundle on a curve and a multiplicity function `D : X → ℕ`,
-`ContMDiffSection.vanishingSubmodule F V D` consists of the global analytic sections
-whose preferred chart readings vanish to order at least `D x` at each `x`.
+For a complex vector bundle on a curve and a multiplicity function $`D : X \to \mathbb{N}`,
+{forward}`ContMDiffSection.vanishingSubmodule` applied to $`F`, $`V` and $`D` consists of the global
+analytic sections whose preferred chart readings vanish to order at least $`D(x)` at each $`x`.
 
-The intersection of the submodules for `n • D` consists exactly of the sections that vanish
-on every connected component meeting the support of `D`. If the global section space is
+The intersection of the submodules for $`n \cdot D` consists exactly of the sections that vanish
+on every connected component meeting the support of $`D`. If the global section space is
 finite-dimensional, the submodules reach that intersection at a single finite stage.
 In particular, on a compact Hausdorff complex curve with a finite-rank holomorphic bundle,
-`ContMDiffSection.eventually_vanishingSubmodule_eq_bot` applies whenever the support meets
+{forward}`ContMDiffSection.eventually_vanishingSubmodule_eq_bot` applies whenever the support meets
 every component. This is the section-space step in the high-twist vanishing argument.
 
 The proofs use only the preferred charts, so no compatibility of distinct charts is required.
@@ -31,7 +34,7 @@ The multiplicities need no finite-support hypothesis.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §§14–16, 29.
+* O. Forster, _Lectures on Riemann Surfaces_, §§14–16, 29.
 -/
 
 public noncomputable section
@@ -78,7 +81,7 @@ theorem analyticOrderAt_preferredChartReading_eq_top_iff
 variable [∀ x, AddCommGroup (V x)] [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V]
 
 variable (F V) in
-/-- Global analytic sections vanishing to order at least `D x` at every `x`, measured in the
+/-- Global analytic sections vanishing to order at least $`D(x)` at every $`x`, measured in the
 preferred chart and the preferred bundle trivialization. -/
 def vanishingSubmodule (D : X → ℕ) : Submodule ℂ Cₛ^ω⟮𝓘(ℂ); F, V⟯ where
   carrier := {s | ∀ x, D x ≤ analyticOrderAt (preferredChartReading ℂ F s x) (chartAt ℂ x x)}
@@ -117,8 +120,8 @@ theorem vanishingSubmodule_antitone : Antitone (vanishingSubmodule F V) :=
   fun _ _ h _ hs ↦ mem_vanishingSubmodule.mpr fun x ↦
     (Nat.cast_le.mpr (h x)).trans (mem_vanishingSubmodule.mp hs x)
 
-/-- The sections surviving every multiple of `D` are exactly those vanishing on all connected
-components that meet the support of `D`. -/
+/-- The sections surviving every multiple of {lean}`D` are exactly those vanishing on all connected
+components that meet the support of {lean}`D`. -/
 theorem mem_iInf_vanishingSubmodule_iff {s : Cₛ^ω⟮𝓘(ℂ); F, V⟯} {D : X → ℕ} :
     s ∈ ⨅ n : ℕ, vanishingSubmodule F V (n • D) ↔
       ∀ x, D x ≠ 0 → ∀ y ∈ connectedComponent x, s y = 0 := by
@@ -136,7 +139,7 @@ variable [FiniteDimensional ℂ Cₛ^ω⟮𝓘(ℂ); F, V⟯]
 
 variable (F V) in
 /-- In finite dimension there is a uniform threshold for all sections. Beyond it, imposing
-orders `n • D` amounts to vanishing on the components meeting the support of `D`. -/
+orders $`n \cdot D` amounts to vanishing on the components meeting the support of {lean}`D`. -/
 theorem eventually_mem_vanishingSubmodule_iff (D : X → ℕ) :
     ∀ᶠ n : ℕ in atTop, ∀ s : Cₛ^ω⟮𝓘(ℂ); F, V⟯, s ∈ vanishingSubmodule F V (n • D) ↔
       ∀ x, D x ≠ 0 → ∀ y ∈ connectedComponent x, s y = 0 := by
@@ -152,7 +155,7 @@ theorem eventually_mem_vanishingSubmodule_iff (D : X → ℕ) :
 
 variable (F V) in
 /-- If the multiplicities are positive somewhere on every component, then for all sufficiently
-large `n` only the zero section vanishes to the prescribed orders `n • D`. -/
+large $`n` only the zero section vanishes to the prescribed orders $`n \cdot D`. -/
 theorem eventually_vanishingSubmodule_eq_bot
     {D : X → ℕ} (hD : ∀ x, ∃ y ∈ connectedComponent x, D y ≠ 0) :
     ∀ᶠ n : ℕ in atTop, vanishingSubmodule F V (n • D) = ⊥ := by

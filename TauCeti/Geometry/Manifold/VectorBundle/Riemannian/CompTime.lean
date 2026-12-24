@@ -10,27 +10,35 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composing a metric on `M × ℝ` with a map of the time coordinate
+# Composing a metric on $`M \times \mathbb{R}` with a map of the time coordinate
 
-For a smooth metric `G` on `M × ℝ` and a smooth `φ : ℝ → ℝ`, this file constructs the metric whose
-value at `(x, t)` is the value of `G` at `(x, φ t)`, on the same tangent vectors. For the cylinder
-metric `g t + dt²` of a smooth path `t ↦ g t` of metrics on `M`, this is the cylinder metric of the
-reparametrised path `t ↦ g (φ t)`. Unlike a pullback along `(x, t) ↦ (x, φ t)`, it does not
-multiply the `ℝ`-components of tangent vectors by `φ'`. It is smooth because the tangent-bundle
-trivializations of `M × ℝ` do not depend on the `ℝ`-coordinate
-(`TauCeti.Manifold.symmL_trivializationAt_prod_model_space`).
+For a smooth metric $`G` on $`M \times \mathbb{R}` and a smooth
+$`\varphi : \mathbb{R} \to \mathbb{R}`, this file constructs the metric whose value at $`(x, t)` is
+the value of $`G` at $`(x, \varphi t)`, on the same tangent vectors. For the cylinder metric
+$`g t + dt^2` of a smooth path $`t \mapsto g t` of metrics on $`M`, this is the cylinder metric of
+the reparametrised path $`t \mapsto g(\varphi(t))`. Unlike a pullback along
+$`(x, t) \mapsto (x, \varphi t)`, it does not multiply the $`\mathbb{R}`-components of tangent
+vectors by $`\varphi'`. It is smooth because the tangent-bundle trivializations of
+$`M \times \mathbb{R}` do not depend on the $`\mathbb{R}`-coordinate
+({name}`TauCeti.Manifold.symmL_trivializationAt_prod_model_space`).
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.compTime`: the metric `(x, t) ↦ G (x, φ t)` on `M × ℝ`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.compTime`: the metric
+  $`(x, t) \mapsto G(x, \varphi(t))` on $`M \times \mathbb{R}`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.compTime_inner`: the value of `compTime` at `(x, t)`.
-* `Bundle.ContMDiffRiemannianMetric.chartMetric_compTime`: in charts, `compTime` reads the chart
-  metric of `G` along `(z, τ) ↦ (z, φ τ)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.compTime_inner`: the value of
+  {forward (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime` at $`(x, t)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartMetric_compTime`: in charts,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.compTime)}`compTime` reads the chart metric of
+  $`G` along $`(z, \tau) \mapsto (z, \varphi \tau)`.
 -/
 
 public section
@@ -50,11 +58,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable (G : ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
     (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p)) {φ : ℝ → ℝ}
 
-/-- The metric on `M × ℝ` whose value at `(x, t)` is the value of `G` at `(x, φ t)`, on the same
-tangent vectors. For a cylinder metric `G = g t + dt²` of a path `g` of metrics, this is the
-cylinder metric `g (φ t) + dt²` of the reparametrised path. Unlike
-`Bundle.ContMDiffRiemannianMetric.reparamTime`, the `ℝ`-components of tangent vectors are not
-multiplied by `φ'`. -/
+/-- The metric on $`M \times \mathbb{R}` whose value at $`(x, t)` is the value of {lean}`G` at
+$`(x, \varphi t)`, on the same tangent vectors. For a cylinder metric $`G = g t + dt^2` of a path
+$`g` of metrics, this is the cylinder metric $`g(\varphi(t)) + dt^2` of the reparametrised path.
+Unlike
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.PositiveScalarCurvature.Concordance")}`Bundle.ContMDiffRiemannianMetric.reparamTime`,
+the $`\mathbb{R}`-components of tangent vectors are not multiplied by $`\varphi'`. -/
 def compTime (hφ : ContDiff ℝ ∞ φ) :
     ContMDiffRiemannianMetric (I.prod 𝓘(ℝ)) ∞ (E × ℝ)
       (fun p : M × ℝ ↦ TangentSpace (I.prod 𝓘(ℝ)) p) where
@@ -101,14 +110,15 @@ def compTime (hφ : ContDiff ℝ ∞ φ) :
 
 variable {G}
 
-/-- The metric `compTime` at `(x, t)` is `G` at `(x, φ t)`. -/
+/-- The metric {name}`compTime` at $`(x, t)` is {lean}`G` at $`(x, \varphi t)`. -/
 @[simp]
 theorem compTime_inner (hφ : ContDiff ℝ ∞ φ) (p : M × ℝ) :
     (G.compTime hφ).inner p = G.inner (p.1, φ p.2) :=
   (rfl)
 
-/-- In the chart at `(x₀, t₀)`, the metric `compTime` reads as the chart metric of `G` at
-`(x₀, s)`, for any `s`, along the map `(z, τ) ↦ (z, φ τ)`. -/
+/-- In the chart at $`(x_0, t_0)`, the metric {name}`compTime` reads as the chart metric of
+{lean}`G` at $`(x_0, s)`, for any {lean}`s`, along the map $`(z, \tau) \mapsto (z, \varphi \tau)`.
+-/
 theorem chartMetric_compTime (hφ : ContDiff ℝ ∞ φ) (x₀ : M) (t₀ s : ℝ) {z : E}
     (hz : z ∈ (extChartAt I x₀).target) (τ : ℝ) :
     (G.compTime hφ).toNondegenerateMetric.chartMetric (x₀, t₀) (z, τ) =

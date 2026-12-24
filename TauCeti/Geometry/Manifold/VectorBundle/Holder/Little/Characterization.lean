@@ -11,48 +11,53 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Holder.Little.Cutoff
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.ChartSection
 import TauCeti.Geometry.Manifold.VectorBundle.Holder.ExtendByZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The little Hölder space of sections is characterized chartwise
 
-Let `V → M` be a smooth real vector bundle with Banach model fibre `F` over a Hausdorff smooth
-manifold without boundary modelled on a finite-dimensional real normed space `E`, and let `A` be a
-finite bundle atlas. For `α < 1`, an element of the Hölder space `C^{k,α}(V)` lies in the little
-Hölder space `h^{k,α}(V)`, the closure of the smooth sections, exactly when each of its chart
-readings lies in the little Hölder space `h^{k,α}(A.image i)` of the chart image: when the `k`-th
-derivative of every chart reading has `α`-Hölder difference quotients tending to zero at small
-scales (`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`). By the
-independence of `h^{k,α}(V)` from the atlas (`TauCeti.HolderSection.littleHolder_map_atlasEquiv`),
-the vanishing of the small-scale modulus in the charts of one atlas forces it in the charts of
-every other.
+Let $`V \to M` be a smooth real vector bundle with Banach model fibre $`F` over a Hausdorff smooth
+manifold without boundary modelled on a finite-dimensional real normed space $`E`, and let $`A` be a
+finite bundle atlas. For $`\alpha < 1`, an element of the Hölder space $`C^{k,\alpha}(V)` lies in
+the little Hölder space $`h^{k,\alpha}(V)`, the closure of the smooth sections, exactly when each of
+its chart readings lies in the little Hölder space $`h^{k,\alpha}(\operatorname{image}_A(i))` of the
+chart image: when the $`k`-th derivative of every chart reading has $`\alpha`-Hölder difference
+quotients tending to zero at small scales
+({forward}`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`). By the
+independence of $`h^{k,\alpha}(V)` from the atlas
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holder.Little.Atlas")}`TauCeti.HolderSection.littleHolder_map_atlasEquiv`),
+the vanishing of the small-scale modulus in the charts of one atlas forces it in the charts of every
+other.
 
 ## The argument
 
 Membership implies the chart condition by
-`TauCeti.HolderSection.mem_littleHolder_component_of_mem_littleHolder`. For the converse, write
-`w = ∑ᵢ ρᵢ w` for a smooth partition of unity `ρ` subordinate to the chart domains. The chart-`i`
-reading of `ρᵢ w` is `χ wᵢ`, where `χ` is `ρᵢ` read in chart `i` and extended by zero, a smooth
-function with compact support in the chart image
-(`TauCeti.FiniteBundleAtlas.exists_contDiff_eqOn_comp_chart_symm`). Multiplication by `χ` maps
-the little Hölder space of the chart image into the whole-space little Hölder space
-(`TauCeti.CkHolderSpaceOn.cutoffSMulL_mem_littleHolder`), whose compactly supported elements are
-limits of smooth maps supported in any neighbourhood of their support
-(`CkHolderSpace.exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt`).
-These smooth maps are the chart-`i` readings of smooth sections supported in a fixed compact
-subset `L` of the chart domain. Extension by zero from chart `i`
-(`TauCeti.HolderSection.extendByZeroL`) is continuous, so these smooth sections converge to
-`ρᵢ w` in `C^{k,α}(V)`.
+{name}`TauCeti.HolderSection.mem_littleHolder_component_of_mem_littleHolder`. For the converse,
+write $`w = \sum_i \rho_i w` for a smooth partition of unity $`\rho` subordinate to the chart
+domains. The chart-$`i` reading of $`\rho_i w` is $`\chi w_i`, where $`\chi` is $`\rho_i` read in
+chart $`i` and extended by zero, a smooth function with compact support in the chart image
+({name}`TauCeti.FiniteBundleAtlas.exists_contDiff_eqOn_comp_chart_symm`). Multiplication by $`\chi`
+maps the little Hölder space of the chart image into the whole-space little Hölder space
+({name}`TauCeti.CkHolderSpaceOn.cutoffSMulL_mem_littleHolder`), whose compactly supported elements
+are limits of smooth maps supported in any neighbourhood of their support
+({name (full := TauCeti.CkHolderSpace.exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt)}`CkHolderSpace.exists_mem_smoothBoundedDerivatives_hasCompactSupport_tsupport_subset_norm_sub_lt`).
+These smooth maps are the chart-$`i` readings of smooth sections supported in a fixed compact subset
+$`L` of the chart domain. Extension by zero from chart $`i`
+({name}`TauCeti.HolderSection.extendByZeroL`) is continuous, so these smooth sections converge to
+$`\rho_i w` in $`C^{k,\alpha}(V)`.
 
 ## Main results
 
-* `TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`: for `α < 1`,
-  an element of `C^{k,α}(V)` lies in `h^{k,α}(V)` exactly when its chart readings have vanishing
-  small-scale `α`-Hölder modulus of their `k`-th derivatives.
+* {forward}`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`: for
+  $`\alpha < 1`, an element of $`C^{k,\alpha}(V)` lies in $`h^{k,\alpha}(V)` exactly when its chart
+  readings have vanishing small-scale $`\alpha`-Hölder modulus of their $`k`-th derivatives.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13.
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13.
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0, for little Hölder spaces as closures of smooth functions.
 -/
 
@@ -76,11 +81,12 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] {A : FiniteBundleAtlas E M F V} {k : ℕ} {α : ℝ≥0}
 
-/-- **Little Hölder functions in one chart extend to little Hölder sections.** For `α < 1`, let
-`K'` be a compact subset of the image of chart `i`, and let `g` be a compactly supported element of
-the whole-space little Hölder space `h^{k,α}(E)` supported in the interior of `K'`. The extension by
-zero from chart `i` of the restriction of `g` to the chart image lies in `h^{k,α}(V)`: it is the
-limit of the extensions by zero of smooth approximants of `g`, which are smooth sections. -/
+/-- *Little Hölder functions in one chart extend to little Hölder sections.* For $`\alpha < 1`, let
+{lean}`K'` be a compact subset of the image of chart {lean}`i`, and let {lean}`g` be a compactly
+supported element of the whole-space little Hölder space $`h^{k,\alpha}(E)` supported in the
+interior of {lean}`K'`. The extension by zero from chart {lean}`i` of the restriction of {lean}`g`
+to the chart image lies in $`h^{k,\alpha}(V)`: it is the limit of the extensions by zero of smooth
+approximants of {lean}`g`, which are smooth sections. -/
 private theorem extendByZeroL_restrictOnL_mem_littleHolder (hα : α < 1) {i : Fin A.n}
     {K' : Set E} (hK'i : K' ⊆ A.image i) (hL : IsClosed ((A.chart i).symm '' K'))
     (hLi : (A.chart i).symm '' K' ⊆ A.dom i)
@@ -118,9 +124,10 @@ private theorem extendByZeroL_restrictOnL_mem_littleHolder (hα : α < 1) {i : F
   rw [← SetLike.mem_coe, coe_littleHolder]
   exact map_mem_closure S.continuous hT (mapsTo_preimage _ _)
 
-/-- **Pieces of a little Hölder section.** For `α < 1`, let `w ∈ C^{k,α}(V)` have chart-`i`
-reading in the little Hölder space of the chart image, and let `ρ` be a smooth function supported in
-the domain of chart `i`. Then `ρ w` is an element of the little Hölder space `h^{k,α}(V)`. -/
+/-- *Pieces of a little Hölder section.* For $`\alpha < 1`, let $`w \in C^{k,\alpha}(V)` have
+chart-{lean}`i` reading in the little Hölder space of the chart image, and let {lean}`ρ` be a smooth
+function supported in the domain of chart {lean}`i`. Then $`\rho w` is an element of the little
+Hölder space $`h^{k,\alpha}(V)`. -/
 private theorem exists_mem_littleHolder_toSection_eq_smul (hα : α < 1) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ ρ) {i : Fin A.n} (hρi : tsupport ρ ⊆ A.dom i)
     (w : HolderSection A k α)
@@ -166,11 +173,11 @@ private theorem exists_mem_littleHolder_toSection_eq_smul (hα : α < 1) {ρ : M
   · rw [CkHolderSpace.restrictOnL_apply, CkHolderSpaceOn.cutoffSMulL_apply_coe,
       hχi y.property, A.coord_fun_smul i _ _ y.property, coord_toSection]
 
-/-- **The little Hölder space of sections is characterized by vanishing small-scale modulus in the
-charts.** For `α < 1`, an element of `C^{k,α}(V)` lies in the little Hölder space `h^{k,α}(V)`,
-the closure of the smooth sections, exactly when each of its chart readings lies in the little
-Hölder space of the chart image: the `k`-th derivative of every chart reading has `α`-Hölder
-difference quotients tending to zero at small scales. -/
+/-- *The little Hölder space of sections is characterized by vanishing small-scale modulus in the
+charts.* For $`\alpha < 1`, an element of $`C^{k,\alpha}(V)` lies in the little Hölder space
+$`h^{k,\alpha}(V)`, the closure of the smooth sections, exactly when each of its chart readings lies
+in the little Hölder space of the chart image: the {lean}`k`-th derivative of every chart reading
+has {lean}`α`-Hölder difference quotients tending to zero at small scales. -/
 theorem mem_littleHolder_iff_forall_mem_littleHolder_component (hα : α < 1)
     {w : HolderSection A k α} :
     w ∈ littleHolder A k α ↔ ∀ i, (w : ∀ i : Fin A.n, CkHolderSpaceOn k α (A.image i) F) i ∈

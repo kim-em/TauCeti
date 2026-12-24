@@ -12,30 +12,34 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.Riemannian.Section
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Riemannian metrics
 
-Every `C^n` real vector bundle with finite-dimensional fibres over a σ-compact Hausdorff smooth
-manifold modelled on a finite-dimensional space carries a `C^n` Riemannian metric
-(`TauCeti.nonempty_contMDiffRiemannianMetric`). In particular, such a manifold carries a `C^n`
-Riemannian metric on its tangent bundle. Here `n` ranges over `ℕ∞`: the metric is built with smooth
-partitions of unity, so the analytic case is not covered.
+Every $`C^n` real vector bundle with finite-dimensional fibres over a σ-compact Hausdorff smooth
+manifold modelled on a finite-dimensional space carries a $`C^n` Riemannian metric
+({forward}`TauCeti.nonempty_contMDiffRiemannianMetric`). In particular, such a manifold carries a
+$`C^n` Riemannian metric on its tangent bundle. Here $`n` ranges over {lean}`ℕ∞`: the metric is
+built with smooth partitions of unity, so the analytic case is not covered.
 
-The proof is the classical one. Over the base set of a trivialization `e`, pulling back a fixed
-inner product on the model fibre along `e` gives a local metric. The fibrewise conditions on a
+The proof is the classical one. Over the base set of a trivialization $`e`, pulling back a fixed
+inner product on the model fibre along $`e` gives a local metric. The fibrewise conditions on a
 metric (symmetry, positive definiteness and a von Neumann bounded unit set) cut out a convex set of
-continuous bilinear forms on each fibre (`TauCeti.convex_setOfPred_symm_pos_isVonNBounded`), so the
-local metrics glue along a smooth partition of unity, by Mathlib's
-`exists_contMDiffSection_forall_mem_convex_of_local`.
+continuous bilinear forms on each fibre ({name}`TauCeti.convex_setOfPred_symm_pos_isVonNBounded`),
+so the local metrics glue along a smooth partition of unity, by Mathlib's
+{name}`exists_contMDiffSection_forall_mem_convex_of_local`.
 
-The same gluing extends metrics given near closed sets. If `A i` is a locally finite family of
-pairwise disjoint closed sets, and `β i` is a smooth field of positive definite symmetric bilinear
-forms on a neighbourhood of `A i`, then some metric equals `β i` over `A i` for every `i`
-(`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`). For instance, a metric can
-be prescribed to be Euclidean in given coordinates near finitely many points. More generally, the
-metric can also be required to satisfy a convex fibrewise condition, given local metrics satisfying
-it (`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite`).
+The same gluing extends metrics given near closed sets. If $`A(i)` is a locally finite family of
+pairwise disjoint closed sets, and $`\beta i` is a smooth field of positive definite symmetric
+bilinear forms on a neighbourhood of $`A(i)`, then some metric equals $`\beta i` over $`A(i)` for
+every $`i` ({forward}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`). For
+instance, a metric can be prescribed to be Euclidean in given coordinates near finitely many points.
+More generally, the metric can also be required to satisfy a convex fibrewise condition, given local
+metrics satisfying it
+({forward}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite`).
 
 A Riemannian metric is the input of the metric constructions of differential geometry: it splits
 the restriction of the tangent bundle of a manifold along a submanifold into tangent and normal
@@ -43,20 +47,21 @@ parts, and it gives the exponential maps, distances and volumes built from a met
 
 ## Main results
 
-* `TauCeti.nonempty_contMDiffRiemannianMetric`: a `C^n` vector bundle with finite-dimensional
-  fibres over a σ-compact Hausdorff smooth manifold modelled on a finite-dimensional space has a
-  `C^n` Riemannian metric.
-* `TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`: there is a `C^n` Riemannian
-  metric with prescribed values over each set of a locally finite family of pairwise disjoint
-  closed sets.
-* `TauCeti.exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite`: the same,
-  for a metric which moreover satisfies a given convex fibrewise condition.
-* `TauCeti.of_forall_riemannianBundle`: to prove a statement about a σ-compact Hausdorff smooth
-  manifold, it suffices to prove it for an arbitrary smooth Riemannian metric on its tangent bundle.
+* {forward}`TauCeti.nonempty_contMDiffRiemannianMetric`: a $`C^n` vector bundle with
+  finite-dimensional fibres over a σ-compact Hausdorff smooth manifold modelled on a
+  finite-dimensional space has a $`C^n` Riemannian metric.
+* {forward}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`: there is a $`C^n`
+  Riemannian metric with prescribed values over each set of a locally finite family of pairwise
+  disjoint closed sets.
+* {forward}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite`: the
+  same, for a metric which moreover satisfies a given convex fibrewise condition.
+* {forward}`TauCeti.of_forall_riemannianBundle`: to prove a statement about a σ-compact Hausdorff
+  smooth manifold, it suffices to prove it for an arbitrary smooth Riemannian metric on its tangent
+  bundle.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Proposition 13.3
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Proposition 13.3
   (existence of Riemannian metrics, by partitions of unity); the same argument applies verbatim to
   an arbitrary vector bundle.
 -/
@@ -79,8 +84,8 @@ variable
   [∀ b, TopologicalSpace (E b)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- **Existence of Riemannian metrics.** A `C^n` real vector bundle with finite-dimensional fibres
-over a σ-compact Hausdorff smooth manifold modelled on a finite-dimensional space carries a `C^n`
+/-- *Existence of Riemannian metrics.* A $`C^n` real vector bundle with finite-dimensional fibres
+over a σ-compact Hausdorff smooth manifold modelled on a finite-dimensional space carries a $`C^n`
 Riemannian metric. -/
 theorem nonempty_contMDiffRiemannianMetric [∀ b, ContinuousConstSMul ℝ (E b)]
     [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B] [IsManifold IB ∞ B]
@@ -113,14 +118,15 @@ theorem nonempty_contMDiffRiemannianMetric [∀ b, ContinuousConstSMul ℝ (E b)
       simp [g, φ, L, Trivialization.coe_continuousLinearEquivAt_eq _ hb]
   exact ⟨⟨s, fun b ↦ (hs b).1, fun b ↦ (hs b).2.1, fun b ↦ (hs b).2.2, s.contMDiff⟩⟩
 
-/-- **Riemannian metrics with prescribed values on closed sets and a convex fibrewise condition.**
-Let `A i` be a locally finite family of pairwise disjoint closed subsets of a σ-compact Hausdorff
-smooth manifold modelled on a finite-dimensional space. For each `i` let `β i` be a field of
+/-- *Riemannian metrics with prescribed values on closed sets and a convex fibrewise condition.* Let
+$`A(i)` be a locally finite family of pairwise disjoint closed subsets of a σ-compact Hausdorff
+smooth manifold modelled on a finite-dimensional space. For each $`i` let $`\beta i` be a field of
 bilinear forms on the fibres of a vector bundle with finite-dimensional fibres, which on an open
-neighbourhood `U i` of `A i` is `C^n`, symmetric, positive definite and lies in a convex set
-`c b` of forms over each point `b`. Suppose also that near each point outside `⋃ i, A i` there is a
-local `C^n` field of symmetric positive definite forms lying in `c`. Then there is a `C^n`
-Riemannian metric equal to `β i` over `A i`, for every `i`, and lying in `c b` over every `b`. -/
+neighbourhood $`U(i)` of $`A(i)` is $`C^n`, symmetric, positive definite and lies in a convex set
+$`c(b)` of forms over each point $`b`. Suppose also that near each point outside {lean}`⋃ i, A i`
+there is a local $`C^n` field of symmetric positive definite forms lying in {lean}`c`. Then there is
+a $`C^n` Riemannian metric equal to $`\beta i` over $`A(i)`, for every $`i`, and lying in $`c(b)`
+over every $`b`. -/
 theorem exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite
     [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B] [IsManifold IB ∞ B]
     [FiniteDimensional ℝ F]
@@ -185,12 +191,12 @@ theorem exists_contMDiffRiemannianMetric_inner_eq_and_inner_mem_of_locallyFinite
     exact ContMDiffRiemannianMetric.ofPositiveDefiniteSection_inner _ _ b v w
   exact ⟨G, fun i b hb ↦ by rw [hG, ← (hσ b).2 i hb], fun b ↦ hG b ▸ (hσ b).1.2⟩
 
-/-- **Riemannian metrics with prescribed values on closed sets.** Let `A i` be a locally finite
+/-- *Riemannian metrics with prescribed values on closed sets.* Let $`A(i)` be a locally finite
 family of pairwise disjoint closed subsets of a σ-compact Hausdorff smooth manifold modelled on a
-finite-dimensional space. For each `i` let `β i` be a field of bilinear forms on the fibres of a
-`C^n` vector bundle with finite-dimensional fibres, which on an open neighbourhood `U i` of `A i`
-is `C^n`, symmetric and positive definite. Then there is a `C^n` Riemannian metric equal to `β i`
-over `A i`, for every `i`. -/
+finite-dimensional space. For each $`i` let $`\beta i` be a field of bilinear forms on the fibres of
+a $`C^n` vector bundle with finite-dimensional fibres, which on an open neighbourhood $`U(i)` of
+$`A(i)` is $`C^n`, symmetric and positive definite. Then there is a $`C^n` Riemannian metric equal
+to $`\beta i` over $`A(i)`, for every $`i`. -/
 theorem exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite
     [∀ b, ContinuousConstSMul ℝ (E b)] [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B]
     [IsManifold IB ∞ B] [FiniteDimensional ℝ F] [ContMDiffVectorBundle n F E IB]
@@ -210,7 +216,7 @@ theorem exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite
       g₀.contMDiff.contMDiffOn, fun y _ ↦ ⟨⟨g₀.symm y, g₀.pos y⟩, mem_univ _⟩⟩
   exact ⟨g, hg⟩
 
-/-- **Reduction to an arbitrary smooth metric.** A σ-compact Hausdorff smooth manifold modelled on
+/-- *Reduction to an arbitrary smooth metric.* A σ-compact Hausdorff smooth manifold modelled on
 a finite-dimensional space carries a smooth Riemannian metric, so to prove a statement it suffices
 to prove it for an arbitrary smooth Riemannian metric on the tangent bundle. -/
 theorem of_forall_riemannianBundle {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

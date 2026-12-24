@@ -11,56 +11,61 @@ public import TauCeti.Topology.VectorBundle.Riemannian.MetricChange.Between
 import TauCeti.Analysis.InnerProductSpace.Positive.MetricChange.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth canonical transport between bundle metrics
 
-Two positive metrics `h` and `k` on a finite-dimensional real vector bundle `E` determine in each
-fibre the canonical transport `(h b).metricChangeBetween (k b)`: the inverse square root of the
-Riesz operator of `k` relative to `h`, read back on the original fibre. It is positive and
-self-adjoint for `h b` and carries `h b` to `k b`, and it is chosen without any eigenbasis. Over a
-topological base it is continuous on the total space
-(`Bundle.ContinuousRiemannianMetric.metricChangeBetweenHomeomorph`).
+Two positive metrics $`h` and $`k` on a finite-dimensional real vector bundle $`E` determine in each
+fibre the canonical transport $`\operatorname{metricChangeBetween}(h(b), k(b))`: the inverse square
+root of the Riesz operator of $`k` relative to $`h`, read back on the original fibre. It is positive
+and self-adjoint for $`h(b)` and carries $`h(b)` to $`k(b)`, and it is chosen without any
+eigenbasis. Over a topological base it is continuous on the total space
+({name}`Bundle.ContinuousRiemannianMetric.metricChangeBetweenHomeomorph`).
 
-This file shows that the transport is as smooth as the metrics. If `h` and `k` are `C^n` sections
+This file shows that the transport is as smooth as the metrics. If $`h` and $`k` are $`C^n` sections
 of the bundle of bilinear forms near a point and their Riesz operators are strictly positive, the
-transports form a section of the endomorphism bundle which is `C^n` at that point
-(`ContMDiffAt.clm_bundle_metricChangeBetween`), for every `n`, including real analyticity. In a
-trivialization the two metrics become families of forms on a fixed fibre, where the transport is a
-`C^n` function of the pair of forms (`ContDiffOn.metricChangeBetween`, built from the square root of
-the continuous functional calculus); the coordinate change is absorbed by the naturality of the
-transport under linear changes of coordinates
-(`ContinuousLinearMap.metricChangeBetween_bilinearComp`). So no smoothly varying eigenbasis of one
-metric relative to the other is needed; such an eigenbasis need not exist.
+transports form a section of the endomorphism bundle which is $`C^n` at that point
+({forward}`ContMDiffAt.clm_bundle_metricChangeBetween`), for every $`n`, including real analyticity.
+In a trivialization the two metrics become families of forms on a fixed fibre, where the transport
+is a $`C^n` function of the pair of forms ({name}`ContDiffOn.metricChangeBetween`, built from the
+square root of the continuous functional calculus); the coordinate change is absorbed by the
+naturality of the transport under linear changes of coordinates
+({name}`ContinuousLinearMap.metricChangeBetween_bilinearComp`). So no smoothly varying eigenbasis of
+one metric relative to the other is needed; such an eigenbasis need not exist.
 
-For two `C^n` Riemannian metrics `h` and `k` on `E`, the transport is therefore a `C^n`
+For two $`C^n` Riemannian metrics $`h` and $`k` on $`E`, the transport is therefore a $`C^n`
 diffeomorphism of the total space over the identity of the base
-(`Bundle.ContMDiffRiemannianMetric.metricChangeBetweenDiffeomorph`), whose inverse is the transport
-from `k` to `h`, and which is a fibrewise isometry from `h` to `k`
-(`Bundle.ContinuousRiemannianMetric.inner_metricChangeBetween_metricChangeBetween`). When the
-given inner products on the fibres vary `C^n` as well, the transport from them to `h` is the `C^n`
-diffeomorphism `Bundle.ContMDiffRiemannianMetric.metricChangeDiffeomorph`, whose inverse
-applies the square root of the Riesz operator of `h` in each fibre.
+({forward}`Bundle.ContMDiffRiemannianMetric.metricChangeBetweenDiffeomorph`), whose inverse is the
+transport from $`k` to $`h`, and which is a fibrewise isometry from $`h` to $`k`
+({name}`Bundle.ContinuousRiemannianMetric.inner_metricChangeBetween_metricChangeBetween`). When the
+given inner products on the fibres vary $`C^n` as well, the transport from them to $`h` is the
+$`C^n` diffeomorphism {forward}`Bundle.ContMDiffRiemannianMetric.metricChangeDiffeomorph`, whose
+inverse applies the square root of the Riesz operator of $`h` in each fibre.
 
 ## Main results
 
-* `ContMDiffAt.metricChangeBetween`: the canonical transport between two `C^n` families of positive
-  bilinear forms on a fixed finite-dimensional space, parametrized by a manifold, is `C^n`.
-* `ContMDiffAt.clm_bundle_metricChangeBetween`, `ContMDiff.clm_bundle_metricChangeBetween`: the
-  canonical transports between two `C^n` families of positive bilinear forms form a `C^n` section of
-  the endomorphism bundle.
-* `Bundle.ContMDiffRiemannianMetric.metricChangeBetweenDiffeomorph`: the canonical transport between
-  two `C^n` Riemannian metrics, as a `C^n` diffeomorphism of the total space; its underlying
-  homeomorphism is `Bundle.ContinuousRiemannianMetric.metricChangeBetweenHomeomorph`.
-* `Bundle.ContMDiffRiemannianMetric.metricChangeDiffeomorph`: the canonical transport from the given
-  `C^n` fibre inner products to a `C^n` Riemannian metric, as a `C^n` diffeomorphism; its underlying
-  homeomorphism is `Bundle.ContinuousRiemannianMetric.metricChangeHomeomorph`.
+* {forward}`ContMDiffAt.metricChangeBetween`: the canonical transport between two $`C^n` families of
+  positive bilinear forms on a fixed finite-dimensional space, parametrized by a manifold, is
+  $`C^n`.
+* {forward}`ContMDiffAt.clm_bundle_metricChangeBetween`,
+  {forward}`ContMDiff.clm_bundle_metricChangeBetween`: the canonical transports between two $`C^n`
+  families of positive bilinear forms form a $`C^n` section of the endomorphism bundle.
+* {forward}`Bundle.ContMDiffRiemannianMetric.metricChangeBetweenDiffeomorph`: the canonical
+  transport between two $`C^n` Riemannian metrics, as a $`C^n` diffeomorphism of the total space;
+  its underlying homeomorphism is
+  {name}`Bundle.ContinuousRiemannianMetric.metricChangeBetweenHomeomorph`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.metricChangeDiffeomorph`: the canonical transport from
+  the given $`C^n` fibre inner products to a $`C^n` Riemannian metric, as a $`C^n` diffeomorphism;
+  its underlying homeomorphism is {name}`Bundle.ContinuousRiemannianMetric.metricChangeHomeomorph`.
 
 ## References
 
-* R. Bhatia, *Positive Definite Matrices*, Princeton University Press, 2007, Chapter 1
+* R. Bhatia, _Positive Definite Matrices_, Princeton University Press, 2007, Chapter 1
   (positive square roots and congruences of inner products).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, Princeton University Press, 1974, §2
+* J. Milnor and J. Stasheff, _Characteristic Classes_, Princeton University Press, 1974, §2
   (Euclidean vector bundles).
 -/
 
@@ -83,10 +88,11 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, InnerProductSpace ℝ (E b)] [∀ b, FiniteDimensional ℝ (E b)] [FiberBundle F E]
   [VectorBundle ℝ F E]
 
-/-- **The canonical transport between two smoothly varying metrics on a fixed space is smooth.**
-Let `β` and `γ` be families of bilinear forms on a finite-dimensional real inner product space `W`,
-parametrized by a manifold and `C^n` at `x`, with strictly positive Riesz operators near `x`. Then
-the canonical transports `(β y).metricChangeBetween (γ y)` are `C^n` at `x`. -/
+/-- *The canonical transport between two smoothly varying metrics on a fixed space is smooth.* Let
+{lean}`β` and {lean}`γ` be families of bilinear forms on a finite-dimensional real inner product
+space {lean}`W`, parametrized by a manifold and $`C^n` at {lean}`x`, with strictly positive Riesz
+operators near {lean}`x`. Then the canonical transports
+{lean}`fun y => (β y).metricChangeBetween (γ y)` are $`C^n` at {lean}`x`. -/
 theorem ContMDiffAt.metricChangeBetween {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
     {HM : Type*} [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
     {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
@@ -108,11 +114,11 @@ theorem ContMDiffAt.metricChangeBetween {EM : Type*} [NormedAddCommGroup EM] [No
     (hP.contDiffWithinAt hU.self_of_nhds) (hβ.prodMk_space hγ).contMDiffWithinAt
       fun _ hy ↦ hy).contMDiffAt hU
 
-/-- **The canonical transport between two smooth bundle metrics is smooth.** Let `β` and `γ` be
-families of bilinear forms on the fibres of `E` which are `C^n` at `x₀` as sections of the bundle
-of bilinear forms, with strictly positive Riesz operators near `x₀`. Then the canonical transports
-`(β b).metricChangeBetween (γ b)` form a section of the endomorphism bundle which is `C^n` at
-`x₀`. -/
+/-- *The canonical transport between two smooth bundle metrics is smooth.* Let {lean}`β` and
+{lean}`γ` be families of bilinear forms on the fibres of {lean}`E` which are $`C^n` at {lean}`x₀` as
+sections of the bundle of bilinear forms, with strictly positive Riesz operators near {lean}`x₀`.
+Then the canonical transports {lean}`fun b => (β b).metricChangeBetween (γ b)` form a section of the
+endomorphism bundle which is $`C^n` at {lean}`x₀`. -/
 theorem ContMDiffAt.clm_bundle_metricChangeBetween {β γ : ∀ b, E b →L[ℝ] E b →L[ℝ] ℝ} {x₀ : B}
     (hβ : ContMDiffAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) (E := fun b ↦ E b →L[ℝ] E b →L[ℝ] ℝ) b
@@ -175,10 +181,11 @@ theorem ContMDiffAt.clm_bundle_metricChangeBetween {β γ : ∀ b, E b →L[ℝ]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, hnat]
   simp [T, K, Trivialization.apply_mk_symm, hx₀]
 
-/-- **The canonical transport between two smooth bundle metrics is smooth.** If `β` and `γ` are
-`C^n` sections of the bundle of bilinear forms on the fibres of `E` with strictly positive Riesz
-operators, the canonical transports `(β b).metricChangeBetween (γ b)` form a `C^n` section of the
-endomorphism bundle. -/
+/-- *The canonical transport between two smooth bundle metrics is smooth.* If {lean}`β` and
+{lean}`γ` are $`C^n` sections of the bundle of bilinear forms on the fibres of {lean}`E` with
+strictly positive Riesz operators, the canonical transports
+{lean}`fun b => (β b).metricChangeBetween (γ b)` form a $`C^n` section of the endomorphism bundle.
+-/
 theorem ContMDiff.clm_bundle_metricChangeBetween {β γ : ∀ b, E b →L[ℝ] E b →L[ℝ] ℝ}
     (hβ : ContMDiff IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) (E := fun b ↦ E b →L[ℝ] E b →L[ℝ] ℝ) b (β b)))
@@ -194,7 +201,7 @@ namespace Bundle.ContMDiffRiemannianMetric
 
 variable (h k : ContMDiffRiemannianMetric IB n F E)
 
-/-- The canonical transport between two `C^n` Riemannian metrics acts as a `C^n` map of the
+/-- The canonical transport between two $`C^n` Riemannian metrics acts as a $`C^n` map of the
 total space. -/
 theorem contMDiff_metricChangeBetween :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) n fun p : TotalSpace F E ↦
@@ -204,12 +211,13 @@ theorem contMDiff_metricChangeBetween :
     k.toContinuousRiemannianMetric.isStrictlyPositive_continuousLinearMapOfBilin_inner).comp
       (contMDiff_proj E)).clm_bundle_apply contMDiff_id
 
-/-- **The canonical transport between two `C^n` Riemannian metrics**, as a `C^n` diffeomorphism
-of the total space over the identity of the base. It applies the canonical transport
-`(h b).metricChangeBetween (k b)` in each fibre, a fibrewise isometry from `h` to `k`
-(`Bundle.ContinuousRiemannianMetric.inner_metricChangeBetween_metricChangeBetween`), and its
-inverse is the canonical transport from `k` to
-`h` (`metricChangeBetweenDiffeomorph_symm`). -/
+/-- *The canonical transport between two $`C^n` Riemannian metrics*, as a $`C^n` diffeomorphism of
+the total space over the identity of the base. It applies the canonical transport
+$`\operatorname{metricChangeBetween}(h(b), k(b))` in each fibre, a fibrewise isometry from {lean}`h`
+to {lean}`k`
+({name}`Bundle.ContinuousRiemannianMetric.inner_metricChangeBetween_metricChangeBetween`), and its
+inverse is the canonical transport from {lean}`k` to {lean}`h`
+({forward}`metricChangeBetweenDiffeomorph_symm`). -/
 def metricChangeBetweenDiffeomorph :
     TotalSpace F E ≃ₘ^n⟮IB.prod 𝓘(ℝ, F), IB.prod 𝓘(ℝ, F)⟯ TotalSpace F E where
   toFun p := ⟨p.proj, (h.inner p.proj).metricChangeBetween (k.inner p.proj) p.snd⟩
@@ -280,9 +288,9 @@ section Reference
 
 variable [IsContMDiffRiemannianBundle IB n F E]
 
-/-- If the given fibre inner products vary `C^n`, the canonical transport from them to a `C^n`
-Riemannian metric `h`, the inverse square root of the Riesz operator of `h`, acts as a `C^n` map of
-the total space. -/
+/-- If the given fibre inner products vary $`C^n`, the canonical transport from them to a $`C^n`
+Riemannian metric {lean}`h`, the inverse square root of the Riesz operator of {lean}`h`, acts as a
+$`C^n` map of the total space. -/
 theorem contMDiff_metricChangeTransport :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) n fun p : TotalSpace F E ↦
       (⟨p.proj, (h.inner p.proj).metricChangeTransport p.snd⟩ : TotalSpace F E) := by
@@ -293,8 +301,8 @@ theorem contMDiff_metricChangeTransport :
         (contMDiff_proj E)).clm_bundle_apply contMDiff_id).congr fun p ↦ ?_
   simp
 
-/-- If the given fibre inner products vary `C^n`, the square root of the Riesz operator of a `C^n`
-Riemannian metric `h` acts as a `C^n` map of the total space. -/
+/-- If the given fibre inner products vary $`C^n`, the square root of the Riesz operator of a $`C^n`
+Riemannian metric {lean}`h` acts as a $`C^n` map of the total space. -/
 theorem contMDiff_sqrt_continuousLinearMapOfBilin_inner :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) n fun p : TotalSpace F E ↦
       (⟨p.proj, CFC.sqrt (h.inner p.proj)♯ p.snd⟩ : TotalSpace F E) := by
@@ -316,11 +324,11 @@ theorem contMDiff_sqrt_continuousLinearMapOfBilin_inner :
       ContinuousLinearMap.metricChangeBetweenEquiv_apply]
   simp [hsqrt]
 
-/-- **The canonical transport from the given fibre inner products to a `C^n` Riemannian metric**
-`h`, as a `C^n` diffeomorphism of the total space over the identity of the base, when the given
-inner products vary `C^n`. It applies the inverse square root of the Riesz operator of `h` in each
-fibre, a fibrewise isometry from the given inner product to `h`, and its inverse applies the square
-root. -/
+/-- *The canonical transport from the given fibre inner products to a $`C^n` Riemannian metric*
+{lean}`h`, as a $`C^n` diffeomorphism of the total space over the identity of the base, when the
+given inner products vary $`C^n`. It applies the inverse square root of the Riesz operator of
+{lean}`h` in each fibre, a fibrewise isometry from the given inner product to {lean}`h`, and its
+inverse applies the square root. -/
 def metricChangeDiffeomorph :
     TotalSpace F E ≃ₘ^n⟮IB.prod 𝓘(ℝ, F), IB.prod 𝓘(ℝ, F)⟯ TotalSpace F E where
   toFun p := ⟨p.proj, (h.inner p.proj).metricChangeTransport p.snd⟩
@@ -336,13 +344,13 @@ def metricChangeDiffeomorph :
   contMDiff_toFun := h.contMDiff_metricChangeTransport
   contMDiff_invFun := h.contMDiff_sqrt_continuousLinearMapOfBilin_inner
 
-/-- The smooth metric change applies the metric change transport of `h` in each fibre. -/
+/-- The smooth metric change applies the metric change transport of {lean}`h` in each fibre. -/
 @[simp]
 theorem metricChangeDiffeomorph_apply (p : TotalSpace F E) :
     h.metricChangeDiffeomorph p = ⟨p.proj, (h.inner p.proj).metricChangeTransport p.snd⟩ := (rfl)
 
-/-- The inverse of the smooth metric change applies the square root of the Riesz operator of `h`
-in each fibre. -/
+/-- The inverse of the smooth metric change applies the square root of the Riesz operator of
+{lean}`h` in each fibre. -/
 @[simp]
 theorem metricChangeDiffeomorph_symm_apply (p : TotalSpace F E) :
     h.metricChangeDiffeomorph.symm p = ⟨p.proj, CFC.sqrt (h.inner p.proj)♯ p.snd⟩ := (rfl)
@@ -356,10 +364,10 @@ theorem proj_metricChangeDiffeomorph_symm (p : TotalSpace F E) :
     (h.metricChangeDiffeomorph.symm p).proj = p.proj := (rfl)
 
 /-- The underlying homeomorphism of the smooth metric change is the continuous one. The instance
-`IsContinuousRiemannianBundle F E` that the continuous one is stated with follows from
-`IsContMDiffRiemannianBundle IB n F E`
-(`IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle`), which is not an instance
-because `IB` and `n` do not appear in its conclusion. -/
+{lean}`IsContinuousRiemannianBundle F E` that the continuous one is stated with follows from
+{lean}`IsContMDiffRiemannianBundle IB n F E`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Basic")}`IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle`),
+which is not an instance because {lean}`IB` and {lean}`n` do not appear in its conclusion. -/
 @[simp]
 theorem toHomeomorph_metricChangeDiffeomorph [IsContinuousRiemannianBundle F E] :
     h.metricChangeDiffeomorph.toHomeomorph =

@@ -9,84 +9,96 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Connector
 public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Splitting
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan form in the connection splitting
 
-Let `V → M` be a vector bundle of finite rank with first-jet bundle `J¹V`, and let `∇` be a smooth
-covariant derivative on `V`. The connection splitting
-(`TauCeti.FirstJetBundle.connectionDiffeomorph`) is a diffeomorphism
+Let $`V \to M` be a vector bundle of finite rank with first-jet bundle $`J^1V`, and let $`\nabla` be
+a smooth covariant derivative on $`V`. The connection splitting
+({name}`TauCeti.FirstJetBundle.connectionDiffeomorph`) is a diffeomorphism
 
-`Φ_∇ : J¹V ≃ V ⊕ Hom(TM, V)`, `j ↦ (z j, ∇ j)`,
+$`\Phi_\nabla : J^1V \simeq V \oplus \operatorname{Hom}(TM, V)`, $`j \mapsto (z j, \nabla j)`,
 
-over the identity of `M`, recording a first jet by its value and its covariant derivative. This
-file transports the `V`-valued Cartan form of `J¹V` (`TauCeti.FirstJetBundle.cartanForm`) to the
-direct sum, where it is the one-form
+over the identity of $`M`, recording a first jet by its value and its covariant derivative. This
+file transports the $`V`-valued Cartan form of $`J^1V` ({name}`TauCeti.FirstJetBundle.cartanForm`)
+to the direct sum, where it is the one-form
 
-`θ_∇ = ∇z - p`
+$`\theta_\nabla = \nabla z - p`
 
-(`TauCeti.FirstJetBundle.splitCartanForm`): at a point `(v, A)` over `x`, with `z` and `p` the
-tautological fibre coordinates, it sends a tangent vector `ζ` to `K (dz ζ) - A (dπ ζ)`, where `K`
-is the connector of `∇` (`IsCovariantDerivativeOn.connector`), so that `K (dz ζ)` is the covariant
-derivative of `z` along `ζ`, and `π` is the projection to `M`. It takes values in the fibre `Vₓ`,
-so for a real line bundle `V` it is a one-form with values in a line bundle which may be
-nontrivial: this is the twisted one-jet model of a neighbourhood of a Legendrian submanifold whose
-contact line is `V`.
+({forward}`TauCeti.FirstJetBundle.splitCartanForm`): at a point $`(v, A)` over $`x`, with $`z` and
+$`p` the tautological fibre coordinates, it sends a tangent vector $`\zeta` to
+$`K(dz(\zeta)) - A(d\pi(\zeta))`, where $`K` is the connector of $`\nabla`
+({name}`IsCovariantDerivativeOn.connector`), so that $`K(dz(\zeta))` is the covariant derivative of
+$`z` along $`\zeta`, and $`\pi` is the projection to $`M`. It takes values in the fibre $`V_x`, so
+for a real line bundle $`V` it is a one-form with values in a line bundle which may be nontrivial:
+this is the twisted one-jet model of a neighbourhood of a Legendrian submanifold whose contact line
+is $`V`.
 
-* **The splitting pulls `θ_∇` back to the Cartan form.** `θ_∇ (dΦ_∇ ζ) = θ ζ` for every tangent
-  vector `ζ` of `J¹V` (`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`).
-  Indeed `z ∘ Φ_∇` is the value map of `J¹V`, `π ∘ Φ_∇` is its projection and the homomorphism
-  component of `Φ_∇ j` is `∇ j`, so this is the identity `θ = ∇z - p` of the Cartan form
-  (`TauCeti.FirstJetBundle.cartanForm_apply_eq_connector_sub`). Hence the differential of `Φ_∇`
-  carries the Cartan distribution of `J¹V` onto the kernel of `θ_∇`
-  (`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`).
-* **Along the zero section.** In the canonical splitting `TₓM × (Vₓ × Hom(TₓM, Vₓ))` of the
-  tangent space at the zero vector over `x` (`TauCeti.Bundle.zeroSectionTangentEquiv`), `θ_∇` sends
-  `(a, (v, B))` to `v`, whatever the connection
-  (`TauCeti.FirstJetBundle.splitCartanForm_zeroSection`), so its kernel there consists of the
-  vectors `(a, (0, B))`. The splitting `Φ_∇` fixes the zero section, and its differential there
-  sends `(a, J)` to `(a, (z J, ∇ J))`
-  (`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph`).
-* **Change of connection.** For a second smooth covariant derivative `∇'`, the composite
-  `Φ_∇' ∘ Φ_∇⁻¹` is the fibre shift `(v, A) ↦ (v, A - (∇ - ∇') v)`
-  (`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`), and it pulls `θ_∇'` back to
-  `θ_∇` (`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans`). So
-  the models of two connections are identified by a fibre shift preserving the forms themselves,
-  not only their kernels (`TauCeti.FirstJetBundle.`
-  `splitCartanDistribution_eq_comap_mfderiv_connectionDiffeomorph_symm_trans`).
+* *The splitting pulls $`\theta_\nabla` back to the Cartan form.*
+  $`\theta_\nabla(d\Phi_\nabla(\zeta)) = \theta(\zeta)` for every tangent vector $`\zeta` of $`J^1V`
+  ({forward}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`). Indeed
+  $`z \circ \Phi_\nabla` is the value map of $`J^1V`, $`\pi \circ \Phi_\nabla` is its projection and
+  the homomorphism component of $`\Phi_\nabla(j)` is $`\nabla j`, so this is the identity
+  $`\theta = \nabla z - p` of the Cartan form
+  ({name}`TauCeti.FirstJetBundle.cartanForm_apply_eq_connector_sub`). Hence the differential of
+  $`\Phi_\nabla` carries the Cartan distribution of $`J^1V` onto the kernel of $`\theta_\nabla`
+  ({forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`).
+* *Along the zero section.* In the canonical splitting
+  $`T_xM \times (V_x \times \operatorname{Hom}(T_xM, V_x))` of the tangent space at the zero vector
+  over $`x` ({name}`TauCeti.Bundle.zeroSectionTangentEquiv`), $`\theta_\nabla` sends $`(a, (v, B))`
+  to $`v`, whatever the connection ({forward}`TauCeti.FirstJetBundle.splitCartanForm_zeroSection`),
+  so its kernel there consists of the vectors $`(a, (0, B))`. The splitting $`\Phi_\nabla` fixes the
+  zero section, and its differential there sends $`(a, J)` to $`(a, (z J, \nabla J))`
+  ({forward}`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph`).
+* *Change of connection.* For a second smooth covariant derivative $`\nabla'`, the composite
+  $`\Phi_{\nabla'} \circ \Phi_\nabla^{-1}` is the fibre shift
+  $`(v, A) \mapsto (v, A - (\nabla - \nabla') v)`
+  ({name}`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`), and it pulls
+  $`\theta_{\nabla'}` back to $`\theta_\nabla`
+  ({forward}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans`). So
+  the models of two connections are identified by a fibre shift preserving the forms themselves, not
+  only their kernels ({name}`TauCeti.FirstJetBundle`.
+  {forward (full := TauCeti.FirstJetBundle.splitCartanDistribution_eq_comap_mfderiv_connectionDiffeomorph_symm_trans)}`splitCartanDistribution_eq_comap_mfderiv_connectionDiffeomorph_symm_trans`).
 
-For the trivial line bundle `M × ℝ` with the connection `d + a`, the direct sum is `T*M × ℝ`, and
-the splitting pulls the form `dz + z a - λ` of `TauCeti.CotangentBundle.connectionOneJetForm` back
-to the Cartan form; for the flat connection this form is `dz - Σ pᵢ dqᵢ` in coordinates. That case
-is treated in coordinates in `TauCeti.Geometry.Contact.OneJet.TrivialLine`.
+For the trivial line bundle $`M \times \mathbb{R}` with the connection $`d + a`, the direct sum is
+$`T\cdot M \times \mathbb{R}`, and the splitting pulls the form $`dz + z a - \lambda` of
+{name (scope := "TauCeti.Geometry.Contact.OneJet.Connection")}`TauCeti.CotangentBundle.connectionOneJetForm`
+back to the Cartan form; for the flat connection this form is $`dz - \Sigma p_i dq_i` in
+coordinates. That case is treated in coordinates in
+{module -checked}`TauCeti.Geometry.Contact.OneJet.TrivialLine`.
 
 ## Main definitions
 
-* `TauCeti.FirstJetBundle.splitCartanForm hcov`: the `V`-valued one-form `∇z - p` on the total
-  space of `V ⊕ Hom(TM, V)`.
-* `TauCeti.FirstJetBundle.splitCartanDistribution hcov`: its kernel.
+* {forward}`TauCeti.FirstJetBundle.splitCartanForm` hcov: the $`V`-valued one-form $`\nabla z - p`
+  on the total space of $`V \oplus \operatorname{Hom}(TM, V)`.
+* {forward}`TauCeti.FirstJetBundle.splitCartanDistribution` hcov: its kernel.
 
 ## Main results
 
-* `TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`: the connection splitting
-  pulls `∇z - p` back to the Cartan form.
-* `TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`: the
-  Cartan distribution is the preimage of the kernel of `∇z - p` under the splitting.
-* `TauCeti.FirstJetBundle.splitCartanForm_surjective`: `∇z - p` is onto the fibres of `V`.
-* `TauCeti.FirstJetBundle.splitCartanForm_zeroSection`: along the zero section, `∇z - p` is the
-  `V`-component of the canonical splitting.
-* `TauCeti.FirstJetBundle.zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph`: the differential
-  of the splitting along the zero section.
-* `TauCeti.FirstJetBundle.mfderiv_connectionDiffeomorph_zeroSectionTangentEquiv_symm_ofDeriv`: it
-  sends the Cartan vector `(a, j¹B)` at the zero jet to `(a, (0, B))`.
-* `TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans`: the fibre
-  shift between the splittings of two connections pulls one form `∇'z - p` back to the other.
+* {forward}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`: the connection
+  splitting pulls $`\nabla z - p` back to the Cartan form.
+* {forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`: the
+  Cartan distribution is the preimage of the kernel of $`\nabla z - p` under the splitting.
+* {forward}`TauCeti.FirstJetBundle.splitCartanForm_surjective`: $`\nabla z - p` is onto the fibres
+  of $`V`.
+* {forward}`TauCeti.FirstJetBundle.splitCartanForm_zeroSection`: along the zero section,
+  $`\nabla z - p` is the $`V`-component of the canonical splitting.
+* {forward}`TauCeti.FirstJetBundle.zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph`: the
+  differential of the splitting along the zero section.
+* {forward}`TauCeti.FirstJetBundle.mfderiv_connectionDiffeomorph_zeroSectionTangentEquiv_symm_ofDeriv`:
+  it sends the Cartan vector $`(a, j^1B)` at the zero jet to $`(a, (0, B))`.
+* {forward}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans`: the
+  fibre shift between the splittings of two connections pulls one form $`\nabla'z - p` back to the
+  other.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §11.11 (the connector) and §17 (connections and first jets).
-* S. Courte and S. Guillermou, *Introduction to symplectic and contact geometry*, course notes,
+* S. Courte and S. Guillermou, _Introduction to symplectic and contact geometry_, course notes,
   Université Grenoble Alpes (2018), Section 3 (the one-jet model of a Legendrian submanifold with
   values in its contact line).
 -/
@@ -118,12 +130,13 @@ section Form
 
 variable (hcov : IsCovariantDerivativeOn F cov)
 
-/-- **The one-form `∇z - p` of the connection splitting.** On the total space of the direct sum
-`V ⊕ Hom(TM, V)`, at a point `(v, A)` over `x`, the `Vₓ`-valued covector which sends a tangent
-vector `ζ` to `K (dz ζ) - A (dπ ζ)`. Here `z` is the projection onto the summand `V`, `π` the
-projection to `M` and `K` the connector of `∇` at `v`, so `K (dz ζ)` is the covariant derivative of
-the tautological section `z` along `ζ`. The connection splitting pulls it back to the Cartan form of
-`J¹V` (`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`). -/
+/-- *The one-form $`\nabla z - p` of the connection splitting.* On the total space of the direct sum
+$`V \oplus \operatorname{Hom}(TM, V)`, at a point $`(v, A)` over $`x`, the $`V_x`-valued covector
+which sends a tangent vector $`\zeta` to $`K(dz(\zeta)) - A(d\pi(\zeta))`. Here $`z` is the
+projection onto the summand {lean}`V`, $`\pi` the projection to {lean}`M` and $`K` the connector of
+$`\nabla` at $`v`, so $`K(dz(\zeta))` is the covariant derivative of the tautological section $`z`
+along $`\zeta`. The connection splitting pulls it back to the Cartan form of $`J^1V`
+({forward}`TauCeti.FirstJetBundle.splitCartanForm_mfderiv_connectionDiffeomorph`). -/
 def splitCartanForm
     (q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) :
     TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) q →L[𝕜] V q.proj :=
@@ -134,8 +147,9 @@ def splitCartanForm
     q.snd.2 ∘L mfderiv (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) I
       (π (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) q
 
-/-- The form `∇z - p` at `(v, A)` sends `ζ` to the connector of `∇` applied to the derivative of
-the value component along `ζ`, minus `A` applied to the derivative of the base point. -/
+/-- The form $`\nabla z - p` at $`(v, A)` sends {lean}`ζ` to the connector of $`\nabla` applied to
+the derivative of the value component along {lean}`ζ`, minus $`A` applied to the derivative of the
+base point. -/
 @[simp]
 theorem splitCartanForm_apply
     (q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x))
@@ -149,16 +163,17 @@ theorem splitCartanForm_apply
           (π (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) q ζ) :=
   (rfl)
 
-/-- The kernel of the one-form `∇z - p` on the total space of `V ⊕ Hom(TM, V)`. The connection
-splitting carries the Cartan distribution of `J¹V` onto it
-(`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`). -/
+/-- The kernel of the one-form $`\nabla z - p` on the total space of
+$`V \oplus \operatorname{Hom}(TM, V)`. The connection splitting carries the Cartan distribution of
+$`J^1V` onto it
+({forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph`). -/
 def splitCartanDistribution
     (q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) :
     Submodule 𝕜 (TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) q) :=
   LinearMap.ker (splitCartanForm hcov q :
     TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) q →ₗ[𝕜] V q.proj)
 
-/-- The kernel of `∇z - p` at `q` is the kernel of the form at `q`. -/
+/-- The kernel of $`\nabla z - p` at {lean}`q` is the kernel of the form at {lean}`q`. -/
 theorem splitCartanDistribution_def
     (q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) :
     splitCartanDistribution hcov q =
@@ -166,17 +181,18 @@ theorem splitCartanDistribution_def
         TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) q →ₗ[𝕜] V q.proj) :=
   (rfl)
 
-/-- A tangent vector lies in the kernel of `∇z - p` exactly when the form vanishes on it. -/
+/-- A tangent vector lies in the kernel of $`\nabla z - p` exactly when the form vanishes on it. -/
 theorem mem_splitCartanDistribution_iff_splitCartanForm_eq_zero
     {q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)}
     {ζ : TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) q} :
     ζ ∈ splitCartanDistribution hcov q ↔ splitCartanForm hcov q ζ = 0 :=
   LinearMap.mem_ker
 
-/-- **The form `∇z - p` along a map.** For a map `f` into the total space of `V ⊕ Hom(TM, V)`,
-differentiable at `y`, the form `∇z - p` at `f y` sends `df_y ζ` to the connector of `∇` applied
-to the derivative of the value component `z ∘ f` along `ζ`, minus the homomorphism component of
-`f y` applied to the derivative of the base point `π ∘ f`. -/
+/-- *The form $`\nabla z - p` along a map.* For a map {lean}`f` into the total space of
+$`V \oplus \operatorname{Hom}(TM, V)`, differentiable at {lean}`y`, the form $`\nabla z - p` at
+{lean}`f y` sends $`df_y \zeta` to the connector of $`\nabla` applied to the derivative of the value
+component $`z \circ f` along {lean}`ζ`, minus the homomorphism component of {lean}`f y` applied to
+the derivative of the base point $`\pi \circ f`. -/
 theorem splitCartanForm_mfderiv_comp
     {f : N → TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)} {y : N}
     (hf : MDiffAt f y) (ζ : TangentSpace I' y) :
@@ -194,9 +210,9 @@ theorem splitCartanForm_mfderiv_comp
       (n := 1) one_ne_zero) hf ζ
   rw [hz, hπ, splitCartanForm_apply]
 
-/-- The form `∇z - p` at a point `q` over `x` is onto `Vₓ`: it sends the velocity of the vertical
-line `r ↦ q + r • (w, 0)` to `w`. So it identifies the quotient of the tangent space at `q` by the
-kernel of `∇z - p` with `Vₓ`. -/
+/-- The form $`\nabla z - p` at a point {lean}`q` over $`x` is onto $`V_x`: it sends the velocity of
+the vertical line $`r \mapsto q + r \cdot (w, 0)` to $`w`. So it identifies the quotient of the
+tangent space at {lean}`q` by the kernel of $`\nabla z - p` with $`V_x`. -/
 theorem splitCartanForm_surjective
     (q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) :
     Function.Surjective (splitCartanForm hcov q) := fun w ↦ by
@@ -232,10 +248,10 @@ theorem splitCartanForm_surjective
   -- The connector's base point `⟨⟨x, (v, A)⟩.proj, ⟨x, (v, A)⟩.snd.1⟩` is `⟨x, v⟩` by projection.
   exact hcov.connector_mfderiv_add_smul x v w
 
-/-- **The form `∇z - p` along the zero section.** At the zero vector over `x`, in the canonical
-splitting `TₓM × (Vₓ × Hom(TₓM, Vₓ))` of the tangent space along the zero section
-(`TauCeti.Bundle.zeroSectionTangentEquiv`), the form `∇z - p` sends `(a, (v, B))` to `v`. It does
-not depend on the connection there. -/
+/-- *The form $`\nabla z - p` along the zero section.* At the zero vector over {lean}`x`, in the
+canonical splitting $`T_xM \times (V_x \times \operatorname{Hom}(T_xM, V_x))` of the tangent space
+along the zero section ({name}`TauCeti.Bundle.zeroSectionTangentEquiv`), the form $`\nabla z - p`
+sends $`(a, (v, B))` to {lean}`v`. It does not depend on the connection there. -/
 theorem splitCartanForm_zeroSection (x : M) (a : TangentSpace I x) (v : V x)
     (B : TangentSpace I x →L[𝕜] V x) :
     splitCartanForm hcov
@@ -253,9 +269,10 @@ theorem splitCartanForm_zeroSection (x : M) (a : TangentSpace I x) (v : V x)
   -- component of the canonical splitting (`IsCovariantDerivativeOn.connector_zeroSection`).
   exact (sub_zero _).trans ((hcov.connector_zeroSection x _).trans (congrArg Prod.snd hz))
 
-/-- **The kernel of `∇z - p` along the zero section.** At the zero vector over `x`, a tangent
-vector `(a, (v, B))` in the canonical splitting `TₓM × (Vₓ × Hom(TₓM, Vₓ))` lies in the kernel of
-`∇z - p` exactly when `v = 0`. -/
+/-- *The kernel of $`\nabla z - p` along the zero section.* At the zero vector over {lean}`x`, a
+tangent vector $`(a, (v, B))` in the canonical splitting
+$`T_xM \times (V_x \times \operatorname{Hom}(T_xM, V_x))` lies in the kernel of $`\nabla z - p`
+exactly when $`v = 0`. -/
 theorem zeroSectionTangentEquiv_symm_mem_splitCartanDistribution_iff (x : M)
     (a : TangentSpace I x) (v : V x) (B : TangentSpace I x →L[𝕜] V x) :
     (Bundle.zeroSectionTangentEquiv (I := I) x).symm (a, (v, B)) ∈
@@ -274,11 +291,13 @@ variable [FiniteDimensional 𝕜 E] {n : ℕ∞ω}
   (hcov : IsCovariantDerivativeOn F cov)
   (hsm : ∀ x, ContMDiffCovariantDerivativeOn F n cov (trivializationAt F V x).baseSet)
 
-/-- **The connection splitting pulls `∇z - p` back to the Cartan form.** For a `C^n` covariant
-derivative `∇` with `1 ≤ n`, the splitting `Φ_∇ : J¹V ≃ V ⊕ Hom(TM, V)` sends a first jet `j` to
-`Φ_∇ j = (z j, ∇ j)` (`TauCeti.FirstJetBundle.connectionDiffeomorph_apply`), and there
-`θ_∇ (dΦ_∇ ζ) = θ ζ` for every tangent vector `ζ` of `J¹V` at `j`, where `θ` is the Cartan form of
-`J¹V` and `θ_∇ = ∇z - p`. -/
+/-- *The connection splitting pulls $`\nabla z - p` back to the Cartan form.* For a $`C^n` covariant
+derivative $`\nabla` with $`1 \le n`, the splitting
+$`\Phi_\nabla : J^1V \simeq V \oplus \operatorname{Hom}(TM, V)` sends a first jet {lean}`j` to
+$`\Phi_\nabla(j) = (z(j), \nabla j)` ({name}`TauCeti.FirstJetBundle.connectionDiffeomorph_apply`),
+and there $`\theta_\nabla(d\Phi_\nabla(\zeta)) = \theta(\zeta)` for every tangent vector {lean}`ζ`
+of $`J^1V` at {lean}`j`, where $`\theta` is the Cartan form of $`J^1V` and
+$`\theta_\nabla = \nabla z - p`. -/
 theorem splitCartanForm_mfderiv_connectionDiffeomorph (hn : 1 ≤ n)
     (j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V))
     (ζ : TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) j) :
@@ -307,9 +326,9 @@ theorem splitCartanForm_mfderiv_connectionDiffeomorph (hn : 1 ≤ n)
   refine h.trans ?_
   rw [cartanForm_apply_eq_connector_sub hcov j ζ]
 
-/-- **The Cartan distribution in the connection splitting.** For a `C^n` covariant derivative `∇`
-with `1 ≤ n`, the Cartan distribution of `J¹V` is the preimage, under the differential of the
-splitting `Φ_∇`, of the kernel of `∇z - p`. -/
+/-- *The Cartan distribution in the connection splitting.* For a $`C^n` covariant derivative
+$`\nabla` with $`1 \le n`, the Cartan distribution of $`J^1V` is the preimage, under the
+differential of the splitting $`\Phi_\nabla`, of the kernel of $`\nabla z - p`. -/
 theorem cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph (hn : 1 ≤ n)
     (j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     cartanDistribution I F V j =
@@ -323,7 +342,7 @@ theorem cartanDistribution_eq_comap_mfderiv_connectionDiffeomorph (hn : 1 ≤ n)
   exact iff_of_eq
     (congrArg (· = 0) (splitCartanForm_mfderiv_connectionDiffeomorph hcov hsm hn j ζ).symm)
 
-/-- The connection splitting sends the zero jet over `x` to the zero vector over `x`. -/
+/-- The connection splitting sends the zero jet over {lean}`x` to the zero vector over {lean}`x`. -/
 theorem connectionDiffeomorph_zeroSection (x : M) :
     connectionDiffeomorph hcov hsm (zeroSection (F × (E →L[𝕜] F)) (FirstJetBundle I F V) x) =
       zeroSection (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x) x := by
@@ -332,10 +351,10 @@ theorem connectionDiffeomorph_zeroSection (x : M) :
   rw [connectionDiffeomorph_apply]
   exact congrArg (TotalSpace.mk x) h
 
-/-- **The differential of the connection splitting along the zero section.** For a `C^n`
-covariant derivative `∇` with `1 ≤ n`, in the canonical splittings of the tangent spaces along the
-zero sections, the differential of `Φ_∇` at the zero jet over `x` sends `(a, J)`, for `a ∈ TₓM`
-and a vertical first jet `J ∈ J¹Vₓ`, to `(a, (z J, ∇ J))`. -/
+/-- *The differential of the connection splitting along the zero section.* For a $`C^n` covariant
+derivative $`\nabla` with $`1 \le n`, in the canonical splittings of the tangent spaces along the
+zero sections, the differential of $`\Phi_\nabla` at the zero jet over {lean}`x` sends $`(a, J)`,
+for $`a \in T_xM` and a vertical first jet $`J \in J^1V_x`, to $`(a, (z J, \nabla J))`. -/
 theorem zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph (hn : 1 ≤ n) (x : M)
     (a : TangentSpace I x) (J : FirstJetBundle I F V x) :
     Bundle.zeroSectionTangentEquiv (I := I) (V := V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x) x
@@ -357,9 +376,9 @@ theorem zeroSectionTangentEquiv_mfderiv_connectionDiffeomorph (hn : 1 ≤ n) (x 
       connectionEquiv_apply]
   · rw [ContinuousLinearMap.coe_coe, ContinuousLinearEquiv.coe_coe, connectionEquiv_apply]
 
-/-- The differential of the connection splitting at the zero jet over `x` sends the vector
-`(a, j¹B)` of the Cartan distribution, in the canonical splitting `TₓM × J¹Vₓ` along the zero
-section, to the vector `(a, (0, B))` of the kernel of `∇z - p`. -/
+/-- The differential of the connection splitting at the zero jet over {lean}`x` sends the vector
+$`(a, j^1B)` of the Cartan distribution, in the canonical splitting $`T_xM \times J^1V_x` along the
+zero section, to the vector $`(a, (0, B))` of the kernel of $`\nabla z - p`. -/
 theorem mfderiv_connectionDiffeomorph_zeroSectionTangentEquiv_symm_ofDeriv (hn : 1 ≤ n) (x : M)
     (a : TangentSpace I x) (B : TangentSpace I x →L[𝕜] V x) :
     mfderiv (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) (I.prod 𝓘(𝕜, F × (E →L[𝕜] F)))
@@ -373,11 +392,11 @@ theorem mfderiv_connectionDiffeomorph_zeroSectionTangentEquiv_symm_ofDeriv (hn :
     covariantDerivative_ofDeriv]
 
 variable {hcov} in
-/-- **Change of connection.** For two `C^n` covariant derivatives `∇` and `∇'` with `1 ≤ n`, the
-composite `Φ_∇' ∘ Φ_∇⁻¹` of the two splittings is the fibre shift
-`(v, A) ↦ (v, A - (∇ - ∇') v)` of `V ⊕ Hom(TM, V)`
-(`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`), and it pulls the form
-`∇'z - p` back to `∇z - p`. -/
+/-- *Change of connection.* For two $`C^n` covariant derivatives $`\nabla` and $`\nabla'` with
+$`1 \le n`, the composite $`\Phi_{\nabla'} \circ \Phi_\nabla^{-1}` of the two splittings is the
+fibre shift $`(v, A) \mapsto (v, A - (\nabla - \nabla') v)` of $`V \oplus \operatorname{Hom}(TM, V)`
+({name}`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`), and it pulls the form
+$`\nabla'z - p` back to $`\nabla z - p`. -/
 theorem splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans (hn : 1 ≤ n)
     (hcov' : IsCovariantDerivativeOn F cov')
     (hsm' : ∀ x, ContMDiffCovariantDerivativeOn F n cov' (trivializationAt F V x).baseSet)
@@ -415,9 +434,9 @@ theorem splitCartanForm_mfderiv_connectionDiffeomorph_symm_trans (hn : 1 ≤ n)
     (splitCartanForm_mfderiv_connectionDiffeomorph hcov hsm hn j ξ).symm
 
 variable {hcov} in
-/-- **Change of connection on the kernels.** The fibre shift `Φ_∇' ∘ Φ_∇⁻¹` between the splittings
-of two `C^n` covariant derivatives, `1 ≤ n`, carries the kernel of `∇z - p` onto the kernel of
-`∇'z - p`. -/
+/-- *Change of connection on the kernels.* The fibre shift $`\Phi_{\nabla'} \circ \Phi_\nabla^{-1}`
+between the splittings of two $`C^n` covariant derivatives, $`1 \le n`, carries the kernel of
+$`\nabla z - p` onto the kernel of $`\nabla'z - p`. -/
 theorem splitCartanDistribution_eq_comap_mfderiv_connectionDiffeomorph_symm_trans (hn : 1 ≤ n)
     (hcov' : IsCovariantDerivativeOn F cov')
     (hsm' : ∀ x, ContMDiffCovariantDerivativeOn F n cov' (trivializationAt F V x).baseSet)

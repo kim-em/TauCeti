@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Sphere
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth closed disc bundles
 
@@ -17,16 +19,16 @@ length equals the radius, and its manifold interior consists of the shorter vect
 This supplies the intrinsic manifold-with-boundary structure on normal discs used in
 removing tubular neighbourhoods.
 
-The atlas is transported from the regular sublevel of `sphereBundleEquation`, using the
-original topology and smooth structure of the total space. No orthonormal frame,
-compactness, or triviality of the bundle is required. The total dimension is written as
-`d + 1` to specify the half-space model; zero-dimensional total spaces are not covered.
+The atlas is transported from the regular sublevel of {name}`TauCeti.sphereBundleEquation`, using
+the original topology and smooth structure of the total space. No orthonormal frame, compactness, or
+triviality of the bundle is required. The total dimension is written as $`d + 1` to specify the
+half-space model; zero-dimensional total spaces are not covered.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 5.47
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 5.47
   (regular domains) and Theorem 6.24 (tubular neighbourhoods).
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -57,7 +59,7 @@ private def discSublevelHomeomorph (hrpos : ∀ b, 0 < r b) :
     (t := {p : TotalSpace F V | sphereBundleEquation r p ≤ 0})
     (Set.ext fun p => (sphereBundleEquation_le_zero_iff r p (hrpos p.proj).le).symm)
 
-/-- The closed disc bundle with positive `C^n` radius, endowed with its regular-sublevel atlas.
+/-- The closed disc bundle with positive $`C^n` radius, endowed with its regular-sublevel atlas.
 Install this atlas locally. The half-space model has the same dimension as the total space. -/
 @[instance_reducible]
 def discBundleChartedSpace (hr : ContMDiff I 𝓘(ℝ) n r) (hn : 1 ≤ n)
@@ -72,9 +74,9 @@ def discBundleChartedSpace (hr : ContMDiff I 𝓘(ℝ) n r) (hn : 1 ≤ n)
   exact (discSublevelHomeomorph (F := F) (V := V) hrpos).pullbackChartedSpace
 
 omit [IsManifold I n B] [ContMDiffVectorBundle n F V I] in
-/-- Preferred disc-bundle charts are the regular-sublevel charts, with the norm inequality
-replaced by the equivalent squared-norm inequality. The set congruence preserves points.
-Use this with `rw`: the general pullback-chart simp lemma rewrites the left-hand side first. -/
+/-- Preferred disc-bundle charts are the regular-sublevel charts, with the norm inequality replaced
+by the equivalent squared-norm inequality. The set congruence preserves points. Use this with
+{tactic}`rw`: the general pullback-chart simp lemma rewrites the left-hand side first. -/
 theorem discBundleChartedSpace_chartAt (hr : ContMDiff I 𝓘(ℝ) n r) (hn : 1 ≤ n)
     (hrpos : ∀ b, 0 < r b) (hdim : Module.finrank ℝ (E × F) = d + 1)
     (p : {p : TotalSpace F V // ‖p.snd‖ ≤ r p.proj}) :

@@ -8,27 +8,36 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Glue
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Geometry.Manifold.ContMDiff.ContinuousLinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real `C^n` regularity of glued finite-rank cores
+# Real $`C^n` regularity of glued finite-rank cores
 
-Let `D : GluingData Φ` glue `P` near `K` to `Q` along `Φ : P ⟶ Q`, over a real manifold `M`, with
-scalars in a normed `ℝ`-algebra `𝕜` such as `ℂ`. If the transitions of `Q` and the chart operators
-of `Φ` are real `C^n` on their chart overlaps, and those of `P` inside `V`, then so are the
-transitions of the glued core (`GluingData.contMDiffOn_coordChange_glue`) and the chart operators
-of the isomorphism `D.glueIso` with `Q` in both directions
-(`GluingData.contMDiffOn_inChartCoordinates_glueIso_hom`,
-`GluingData.contMDiffOn_inChartCoordinates_glueIso_inv`). Every transition and chart operator is
-built from these by composing with the fixed reindexing equivalence and by inverting operators,
-and inversion is `C^n` where it is applied (`ContMDiffOn.clm_inverse`).
+Let $`D` of type {name (full := TauCeti.FiniteRankBundleCore.GluingData)}`GluingData` $`\Phi` glue
+$`P` near $`K` to $`Q` along $`\Phi : P \longrightarrow Q`, over a real manifold $`M`, with scalars
+in a normed $`\mathbb{R}`-algebra $`\mathbb{k}` such as $`\mathbb{C}`. If the transitions of $`Q`
+and the chart operators of $`\Phi` are real $`C^n` on their chart overlaps, and those of $`P` inside
+$`V`, then so are the transitions of the glued core
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.contMDiffOn_coordChange_glue)}`GluingData.contMDiffOn_coordChange_glue`)
+and the chart operators of the isomorphism
+{name (full := TauCeti.FiniteRankBundleCore.GluingData.glueIso)}`GluingData.glueIso` of $`D` with
+$`Q` in both directions
+({forward (full := TauCeti.FiniteRankBundleCore.GluingData.contMDiffOn_inChartCoordinates_glueIso_hom)}`GluingData.contMDiffOn_inChartCoordinates_glueIso_hom`,
+{forward (full := TauCeti.FiniteRankBundleCore.GluingData.contMDiffOn_inChartCoordinates_glueIso_inv)}`GluingData.contMDiffOn_inChartCoordinates_glueIso_inv`).
+Every transition and chart operator is built from these by composing with the fixed reindexing
+equivalence and by inverting operators, and inversion is $`C^n` where it is applied
+({name}`ContMDiffOn.clm_inverse`).
 
-The transitions of `Q` are assumed real `C^n` on chart overlaps, as in
-`SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`, and those of `P` only on the parts of
-chart overlaps inside `V`, since charts of `P` are used only there; this covers a pullback of `Q`
-along a map which is smooth only near `K`. The morphism `Φ` is assumed real `C^n`
-in charts: for all labels `i` and `j`, its fibre maps read in the chart `i` of `P` and the chart `j`
-of `Q`, `x ↦ P.core.inChartCoordinates Q.core i j x (Φ.fiberMap x)`, are real `C^n` on the overlap
-of the two charts.
+The transitions of $`Q` are assumed real $`C^n` on chart overlaps, as in
+{name (scope := "TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle")}`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`,
+and those of $`P` only on the parts of chart overlaps inside $`V`, since charts of $`P` are used
+only there; this covers a pullback of $`Q` along a map which is smooth only near $`K`. The morphism
+$`\Phi` is assumed real $`C^n` in charts: for all labels $`i` and $`j`, its fibre maps read in the
+chart $`i` of $`P` and the chart $`j` of $`Q`,
+$`x \mapsto \operatorname{inChartCoordinates}(P, Q, i, j, x, \Phi(x))`, are real $`C^n` on the
+overlap of the two charts.
 -/
 
 public section
@@ -43,13 +52,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
   {P Q : FiniteRankBundleCore 𝕜 M} {Φ : P ⟶ Q} (D : GluingData Φ)
 
-/-- Precomposing operators with the reindexing back to the coordinates of `P` is real `C^n`. -/
+/-- Precomposing operators with the reindexing back to the coordinates of {lean}`P` is real $`C^n`.
+-/
 theorem contDiff_comp_rankEquiv_symm {m : ℕ} :
     ContDiff ℝ n fun f : (Fin P.rank → 𝕜) →L[𝕜] (Fin m → 𝕜) ↦
       f.comp D.rankEquiv.symm.toContinuousLinearMap :=
   (contDiff_id.clm_comp contDiff_const).restrict_scalars ℝ
 
-/-- Postcomposing operators with the reindexing to the coordinates of `Q` is real `C^n`. -/
+/-- Postcomposing operators with the reindexing to the coordinates of {lean}`Q` is real $`C^n`. -/
 theorem contDiff_rankEquiv_comp {m : ℕ} :
     ContDiff ℝ n fun f : (Fin m → 𝕜) →L[𝕜] (Fin P.rank → 𝕜) ↦
       D.rankEquiv.toContinuousLinearMap.comp f :=
@@ -66,8 +76,8 @@ variable
 
 include hQ hΦ
 
-/-- Reading a chart of the glued core in a chart of `Q` is real `C^n` when the transitions of `Q`
-and the chart operators of `Φ` are. -/
+/-- Reading a chart of the glued core in a chart of {lean}`Q` is real $`C^n` when the transitions of
+{lean}`Q` and the chart operators of {lean}`Φ` are. -/
 theorem contMDiffOn_chartToQ (i k : M) :
     ContMDiffOn I 𝓘(ℝ, (Fin Q.rank → 𝕜) →L[𝕜] (Fin Q.rank → 𝕜)) n (D.chartToQ i k)
       (D.baseSet i ∩ Q.core.baseSet k) := by
@@ -78,8 +88,8 @@ theorem contMDiffOn_chartToQ (i k : M) :
   · exact ((hQ i k).mono (inter_subset_inter_left _ (D.baseSet_subset_of_notMem hi))).congr
       fun x _ ↦ D.chartToQ_of_notMem hi
 
-/-- In charts, the comparison of the glued core with `Q` is real `C^n` when the transitions of `Q`
-and the chart operators of `Φ` are. -/
+/-- In charts, the comparison of the glued core with {lean}`Q` is real $`C^n` when the transitions
+of {lean}`Q` and the chart operators of {lean}`Φ` are. -/
 theorem contMDiffOn_inChartCoordinates_glueIso_hom (i k : M) :
     ContMDiffOn I 𝓘(ℝ, (Fin D.glue.rank → 𝕜) →L[𝕜] (Fin Q.rank → 𝕜)) n
       (fun x ↦ D.glue.core.inChartCoordinates Q.core i k x (D.glueIso.hom.fiberMap x))
@@ -90,8 +100,8 @@ theorem contMDiffOn_inChartCoordinates_glueIso_hom (i k : M) :
 
 variable [CompleteSpace 𝕜]
 
-/-- In charts, the inverse comparison of `Q` with the glued core is real `C^n` when the transitions
-of `Q` and the chart operators of `Φ` are. -/
+/-- In charts, the inverse comparison of {lean}`Q` with the glued core is real $`C^n` when the
+transitions of {lean}`Q` and the chart operators of {lean}`Φ` are. -/
 theorem contMDiffOn_inChartCoordinates_glueIso_inv (k i : M) :
     ContMDiffOn I 𝓘(ℝ, (Fin Q.rank → 𝕜) →L[𝕜] (Fin D.glue.rank → 𝕜)) n
       (fun x ↦ Q.core.inChartCoordinates D.glue.core k i x (D.glueIso.inv.fiberMap x))
@@ -102,8 +112,9 @@ theorem contMDiffOn_inChartCoordinates_glueIso_inv (k i : M) :
     D.isInvertible_chartToQ (hs hx).1 (hs hx).2).congr fun _ hx ↦
       D.inChartCoordinates_glueIso_inv hx.1 hx.2
 
-/-- The transitions of the glued core are real `C^n` when those of `Q` and the chart operators of
-`Φ` are, and those of `P` are inside `V`, the only place where charts of `P` are used. -/
+/-- The transitions of the glued core are real $`C^n` when those of {lean}`Q` and the chart
+operators of {lean}`Φ` are, and those of {lean}`P` are inside {name}`V`, the only place where charts
+of {lean}`P` are used. -/
 theorem contMDiffOn_coordChange_glue
     (hP : ∀ i j, ContMDiffOn I 𝓘(ℝ, (Fin P.rank → 𝕜) →L[𝕜] (Fin P.rank → 𝕜)) n
       (P.core.coordChange i j) (P.core.baseSet i ∩ P.core.baseSet j ∩ D.V)) (i j : M) :

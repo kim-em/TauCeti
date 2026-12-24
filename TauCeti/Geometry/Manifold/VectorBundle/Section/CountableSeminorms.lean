@@ -8,23 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CountableSeminorms
 
+set_option doc.verso true
+
 /-!
 # Countable compact frame seminorms
 
 For a countable specified frame system, countable covering chart systems and compact
 exhaustions give a countable family of native section seminorms generating exactly
-`ContMDiffSection.frameTopology`. If the frames cover, this topology is Hausdorff and
+{name}`ContMDiffSection.frameTopology`. If the frames cover, this topology is Hausdorff and
 metrizable. The family retains every finite derivative order allowed by the section
 regularity, including order zero. Empty domains and empty covering systems are allowed.
 
 The finite-cover coordinate estimate is proved for vector-valued maps in
-`ContMDiffMap.Chart.CountableSeminorms`. Here it is pulled back through the existing
-frame-coordinate map, using Mathlib's induced and product `WithSeminorms` theorems.
-There is no assertion of completeness or comparison with another frame system.
+{module}`TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CountableSeminorms`. Here it is pulled back
+through the existing frame-coordinate map, using Mathlib's induced and product {name}`WithSeminorms`
+theorems. There is no assertion of completeness or comparison with another frame system.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Chapter 2, §1.
+* M. Hirsch, _Differential Topology_, Chapter 2, §1.
 -/
 
 public section

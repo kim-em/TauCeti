@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant rescaling in families of Riemannian metrics
@@ -16,13 +19,13 @@ Cᵏ topology, including C² and C∞. The scale may vary continuously with the 
 it is constant only in the spatial variable. In coordinates, every derivative of the rescaled
 metric is the same scalar multiple of the original derivative.
 
-For a fixed positive scale, `Bundle.ContMDiffRiemannianMetric.rescaleHomeomorph` is the resulting
-homeomorphism of the native smooth metric space, with inverse given by reciprocal scaling.
+For a fixed positive scale, {forward}`Bundle.ContMDiffRiemannianMetric.rescaleHomeomorph` is the
+resulting homeomorphism of the native smooth metric space, with inverse given by reciprocal scaling.
 These results concern boundaryless manifolds, as do the chart Cᵏ topologies. They require neither
-compactness of the manifold nor a bound on the order `k`.
+compactness of the manifold nor a bound on the order $`k`.
 
 The topology and coordinate-derivative argument follow
-`Bundle.ContMDiffRiemannianMetric.continuous_convexCombination`.
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Interpolation")}`Bundle.ContMDiffRiemannianMetric.continuous_convexCombination`.
 -/
 
 public section
@@ -79,7 +82,7 @@ theorem iteratedFDeriv_chartMetric_rescale_const
       ((isOpen_extChartAt_target x).mem_nhds hz) |>.of_le (by simp))]
 
 /-- Constant rescaling of a Cᵏ-continuous family by a continuous positive scale remains
-Cᵏ-continuous. The scale may depend on the family parameter, and `k = ⊤` gives C∞ continuity. -/
+Cᵏ-continuous. The scale may depend on the family parameter, and $`k = \top` gives C∞ continuity. -/
 @[fun_prop]
 theorem continuous_rescale_const_chartCk (k : ℕ∞)
     {P : Type*} [TopologicalSpace P]

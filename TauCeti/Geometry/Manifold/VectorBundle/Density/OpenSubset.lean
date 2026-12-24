@@ -12,20 +12,25 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic densities on open subsets
 
-On an open submanifold `U` of `M`, the intrinsic density line of `U` is identified with the
-ambient density line pulled back along the inclusion: `TauCeti.DensityBundle.openEquiv` fibrewise
-and `TauCeti.DensityBundle.openDiffeomorph` on total spaces, with target
-`TauCeti.DensityBundle.pullbackAmbientDensity`. The same comparison identifies real bundle-dual
-densities `openHomBundle` with `pullbackAmbientHomBundle`, for arbitrary normed model fibres
-(`TauCeti.DensityBundle.openHomEquiv`, `TauCeti.DensityBundle.openHomDiffeomorph`), obtained by
-post-composing with the density comparison and applying `Bundle.Pullback.homEquiv`. These
-identifications let density-valued test data, and hence native bundle distributions, be
-restricted to open subsets intrinsically. On smooth sections the comparison is the linear
-equivalence `TauCeti.DensityBundle.openHomSectionEquiv`.
+On an open submanifold $`U` of $`M`, the intrinsic density line of $`U` is identified with the
+ambient density line pulled back along the inclusion: {forward}`TauCeti.DensityBundle.openEquiv`
+fibrewise and {forward}`TauCeti.DensityBundle.openDiffeomorph` on total spaces, with target
+{forward}`TauCeti.DensityBundle.pullbackAmbientDensity`. The same comparison identifies real
+bundle-dual densities {forward (full := TauCeti.DensityBundle.openHomBundle)}`openHomBundle` with
+{forward (full := TauCeti.DensityBundle.pullbackAmbientHomBundle)}`pullbackAmbientHomBundle`, for
+arbitrary normed model fibres ({forward}`TauCeti.DensityBundle.openHomEquiv`,
+{forward}`TauCeti.DensityBundle.openHomDiffeomorph`), obtained by post-composing with the density
+comparison and applying {name}`Bundle.Pullback.homEquiv`. These identifications let density-valued
+test data, and hence native bundle distributions, be restricted to open subsets intrinsically. On
+smooth sections the comparison is the linear equivalence
+{forward}`TauCeti.DensityBundle.openHomSectionEquiv`.
 -/
 
 public noncomputable section
@@ -292,17 +297,18 @@ theorem contMDiff_openHomEquiv_symm :
   (openHomDiffeomorph (I := I) (F := F) (V := V)).symm.contMDiff.congr
     fun p ↦ (openHomDiffeomorph_symm_apply p).symm
 
-/-- Smooth sections of the intrinsic bundle-dual densities `Hom(V|_U, |Λ|_U)` of an open subset `U`
-are the smooth sections over `U` of the pulled-back ambient bundle-dual densities `Hom(V, |Λ|_M)`,
-through the fibrewise comparison `TauCeti.DensityBundle.openHomEquiv`. -/
+/-- Smooth sections of the intrinsic bundle-dual densities $`\operatorname{Hom}(V|_U, |\Lambda|_U)`
+of an open subset {lean}`U` are the smooth sections over {lean}`U` of the pulled-back ambient
+bundle-dual densities $`\operatorname{Hom}(V, |\Lambda|_M)`, through the fibrewise comparison
+{name}`TauCeti.DensityBundle.openHomEquiv`. -/
 @[expose] def openHomSectionEquiv :
     Cₛ^∞⟮I; F →L[ℝ] ℝ, openHomBundle (I := I) (V := V) (U := U)⟯ ≃ₗ[ℝ]
       Cₛ^∞⟮I; F →L[ℝ] ℝ, pullbackAmbientHomBundle (I := I) (V := V) (U := U)⟯ :=
   ContMDiffSection.mapEquiv (fun x ↦ (openHomEquiv x).toLinearEquiv) contMDiff_openHomEquiv
     contMDiff_openHomEquiv_symm
 
-/-- The section comparison keeps the underlying fibrewise functionals: at `x ∈ U` the dual
-densities of `U` and of `M` are the same functionals on `V x`. -/
+/-- The section comparison keeps the underlying fibrewise functionals: at $`x \in U` the dual
+densities of {lean}`U` and of {lean}`M` are the same functionals on {lean}`V x`. -/
 @[simp]
 theorem openHomSectionEquiv_apply
     (σ : Cₛ^∞⟮I; F →L[ℝ] ℝ, openHomBundle (I := I) (V := V) (U := U)⟯) (x : U) :

@@ -9,61 +9,69 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSect
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Support
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar distributions and distribution densities
 
-On a manifold `M` there are two kinds of scalar generalized functions. The **scalar
-distributions** `TauCeti.BundleDistribution I M ℝ (Trivial M ℝ)` are the functionals on the tests
-with values in the dual densities `ℝ →L |Λ|`: a locally integrable function `u` acts on such a test
-`σ` by integrating the density `x ↦ σ x (u x)`, with no choice of measure
-(`TauCeti.BundleDistribution.ofSection`). The **distribution densities** are the functionals on the
-scalar tests `TauCeti.BundleTest I ℝ (Trivial M ℝ)`, the compactly supported smooth functions: a
-smooth density `u μ` acts on a scalar test `s` by `∫ s u μ`. Pullbacks and products of
-distributions are taken in the first convention, pushforwards and external tensor products in the
-second.
+On a manifold $`M` there are two kinds of scalar generalized functions. The *scalar distributions*
+$`\operatorname{BundleDistribution}(I, M, \mathbb{R}, \operatorname{Trivial}(M, \mathbb{R}))` are
+the functionals on the tests with values in the dual densities $`\mathbb{R} \to L |\Lambda|`: a
+locally integrable function $`u` acts on such a test $`\sigma` by integrating the density
+$`x \mapsto \sigma(x)(u(x))`, with no choice of measure
+({name}`TauCeti.BundleDistribution.ofSection`). The *distribution densities* are the functionals on
+the scalar tests $`\operatorname{BundleTest}(I, \mathbb{R}, \operatorname{Trivial}(M, \mathbb{R}))`,
+the compactly supported smooth functions: a smooth density $`u \mu` acts on a scalar test $`s` by
+$`\int s u \mu`. Pullbacks and products of distributions are taken in the first convention,
+pushforwards and external tensor products in the second.
 
-A smooth density `μ` without zeros, for instance a positive one such as a Riemannian density,
-identifies the two. The scalar test `s` gives the dual-density test `r ↦ r s μ`, and this is an
-isomorphism of the test spaces (`TauCeti.BundleTest.smulDensityCLE μ hμ`), with inverse
-`σ ↦ σ(1) / μ`. Its transpose identifies scalar distributions with distribution densities
-(`TauCeti.BundleDistribution.smulDensityCLE μ hμ`), sending `T` to `s ↦ T (s μ)`. Under this
-identification:
+A smooth density $`\mu` without zeros, for instance a positive one such as a Riemannian density,
+identifies the two. The scalar test $`s` gives the dual-density test $`r \mapsto r s \mu`, and this
+is an isomorphism of the test spaces ({forward}`TauCeti.BundleTest.smulDensityCLE`), with inverse
+$`\sigma \mapsto \sigma(1) / \mu`. Its transpose identifies scalar distributions with distribution
+densities ({forward}`TauCeti.BundleDistribution.smulDensityCLE`), sending $`T` to
+$`s \mapsto T(s \mu)`.
+Under this identification:
 
-* a locally integrable function `u` goes to the distribution density `s ↦ ∫ u s μ`
-  (`TauCeti.BundleDistribution.smulDensityCLE_ofSection`);
-* the support does not change (`TauCeti.BundleDistribution.dsupport_smulDensityCLE`);
-* a point mass `δ_x ℓ` goes to the point mass `δ_x (ℓ ∘ φ_x)`, where `φ_x t = (r ↦ r t μ_x)`
-  (`TauCeti.BundleDistribution.smulDensityCLE_delta`);
-* another density `ν = f μ`, with `f` a smooth function (which exists by
-  `TauCeti.VectorBundle.exists_contMDiffMap_forall_eq_smul`), changes the identification by
-  multiplication by `f` (`TauCeti.BundleDistribution.smulDensityCLE_eq_smulLeftDualCLM`).
+* a locally integrable function $`u` goes to the distribution density $`s \mapsto \int u s \mu`
+  ({forward}`TauCeti.BundleDistribution.smulDensityCLE_ofSection`);
+* the support does not change ({forward}`TauCeti.BundleDistribution.dsupport_smulDensityCLE`);
+* a point mass $`\delta_x \mathcal{l}` goes to the point mass
+  $`\delta_x (\mathcal{l} \circ \varphi_x)`, where $`\varphi_x t = (r \mapsto r t \mu_x)`
+  ({forward}`TauCeti.BundleDistribution.smulDensityCLE_delta`);
+* another density $`\nu = f \mu`, with $`f` a smooth function (which exists by
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.LineTrivialization")}`TauCeti.VectorBundle.exists_contMDiffMap_forall_eq_smul`),
+  changes the identification by multiplication by $`f`
+  ({forward}`TauCeti.BundleDistribution.smulDensityCLE_eq_smulLeftDualCLM`).
 
 ## Construction
 
-The fibre isomorphism `ℝ ≃ (ℝ →L |Λ|ₓ)`, `t ↦ (r ↦ r t μ_x)`
-(`TauCeti.scalarDualDensityEquiv μ hμ x`), is read in the preferred frames of the trivial line and
-of the dual densities at `a` as multiplication by the coefficient of `μ` in the preferred frame of
-the density line at `a`, a smooth function without zeros on the base set. So it is a smooth bundle
-isomorphism, and native transport of bundle tests (`TauCeti.BundleTest.mapCLE`) makes it an
-isomorphism of the test spaces.
+The fibre isomorphism between $`\mathbb{R}` and the continuous linear maps from $`\mathbb{R}` to
+$`|\Lambda|_x`, $`t \mapsto (r \mapsto r t \mu_x)` ({forward}`TauCeti.scalarDualDensityEquiv`), is
+read in the preferred frames of the trivial line and of the dual densities at $`a` as multiplication
+by the coefficient of $`\mu` in the preferred frame of the density line at $`a`, a smooth function
+without zeros on the base set. So it is a smooth bundle isomorphism, and native transport of bundle
+tests ({name}`TauCeti.BundleTest.mapCLE`) makes it an isomorphism of the test spaces.
 
 ## Main declarations
 
-* `TauCeti.scalarDualDensityEquiv μ hμ x`: the fibre isomorphism `t ↦ (r ↦ r t μ_x)`, smooth on
-  total spaces (`TauCeti.contMDiff_scalarDualDensityEquiv`).
-* `TauCeti.BundleTest.smulDensityCLE μ hμ`: the scalar tests are the dual-density tests of the
-  trivial line, `s ↦ (r ↦ r s μ)`, with the inverse characterized by
-  `TauCeti.BundleTest.smulDensityCLE_symm_apply_smul`; it preserves supports exactly
-  (`TauCeti.BundleTest.tsupport_smulDensityCLE`).
-* `TauCeti.BundleDistribution.smulDensityCLE μ hμ`: scalar distributions are distribution
-  densities, `T ↦ (s ↦ T (s μ))`.
+* {forward}`TauCeti.scalarDualDensityEquiv`: the fibre isomorphism
+  $`t \mapsto (r \mapsto r t \mu_x)`, smooth on total spaces
+  ({forward}`TauCeti.contMDiff_scalarDualDensityEquiv`).
+* {forward}`TauCeti.BundleTest.smulDensityCLE`: the scalar tests are the dual-density tests of the
+  trivial line, $`s \mapsto (r \mapsto r s \mu)`, with the inverse characterized by
+  {forward}`TauCeti.BundleTest.smulDensityCLE_symm_apply_smul`; it preserves supports exactly
+  ({forward}`TauCeti.BundleTest.tsupport_smulDensityCLE`).
+* {forward}`TauCeti.BundleDistribution.smulDensityCLE`: scalar distributions are distribution
+  densities, $`T \mapsto (s \mapsto T(s \mu))`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and distribution densities on manifolds).
-* J. J. Duistermaat, J. A. C. Kolk, *Distributions: Theory and Applications*, Birkhäuser, 2010,
+* J. J. Duistermaat, J. A. C. Kolk, _Distributions: Theory and Applications_, Birkhäuser, 2010,
   §§16, 19 (densities and distributional sections on manifolds).
 -/
 
@@ -80,8 +88,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {μ : Cₛ^∞⟮I; ℝ, DensityBundle I M⟯}
 
 variable (μ) in
-/-- A density `μ` without zeros identifies the fibre of the trivial line with the dual densities
-`ℝ →L |Λ|ₓ`: a scalar `t` goes to `r ↦ r t μ_x`. -/
+/-- A density {lean}`μ` without zeros identifies the fibre of the trivial line with the dual
+densities (the continuous linear maps from $`\mathbb{R}` to $`|\Lambda|_x`): a scalar $`t` goes to
+$`r \mapsto r t \mu_x`. -/
 def scalarDualDensityEquiv (hμ : ∀ x, μ x ≠ 0) (x : M) :
     Trivial M ℝ x ≃L[ℝ] (Trivial M ℝ x →L[ℝ] DensityBundle I M x) :=
   (VectorBundle.lineCoord (F := ℝ) (Module.finrank_self ℝ) (hμ x)).symm.trans
@@ -92,7 +101,8 @@ theorem scalarDualDensityEquiv_apply_apply (hμ : ∀ x, μ x ≠ 0) (x : M) (t 
     scalarDualDensityEquiv μ hμ x t r = (r * t) • μ x := by
   simp [scalarDualDensityEquiv, mul_smul, smul_comm t r]
 
-/-- The inverse fibre isomorphism sends a dual density `L` to the scalar `t` with `t μ_x = L 1`. -/
+/-- The inverse fibre isomorphism sends a dual density {lean}`L` to the scalar $`t` with
+$`t \mu_x = L 1`. -/
 @[simp]
 theorem scalarDualDensityEquiv_symm_apply_smul (hμ : ∀ x, μ x ≠ 0) (x : M)
     (L : Trivial M ℝ x →L[ℝ] DensityBundle I M x) :
@@ -111,8 +121,9 @@ private theorem baseSet_trivializationAt_scalarDualDensity_subset (a : M) :
   rw [hom_trivializationAt_baseSet]
   exact inter_subset_right
 
-/-- In the preferred frames at `a`, a dual density `L : ℝ →L |Λ|ₓ` reads as multiplication by the
-coefficient of `L 1` in the preferred frame of the density line. -/
+/-- In the preferred frames at {lean}`a`, a dual density $`L`, a continuous linear map from
+$`\mathbb{R}` to $`|\Lambda|_x`, reads as multiplication by the coefficient of {lean}`L 1` in the
+preferred frame of the density line. -/
 private theorem trivializationAt_scalarDualDensity_apply {a x : M} (hx : x ∈ (𝒯 a).baseSet)
     (L : Trivial M ℝ x →L[ℝ] DensityBundle I M x) :
     (𝒯 a ⟨x, L⟩).2 = ContinuousLinearMap.toSpanSingleton ℝ (𝒟 a ⟨x, L 1⟩).2 := by
@@ -122,8 +133,8 @@ private theorem trivializationAt_scalarDualDensity_apply {a x : M} (hx : x ∈ (
   ext
   simpa using trivializationAt_scalarDensity_apply_one hx' L
 
-/-- In the preferred frames at `a`, the fibre isomorphism is multiplication by the coefficient of
-`μ` in the preferred frame of the density line. -/
+/-- In the preferred frames at {lean}`a`, the fibre isomorphism is multiplication by the coefficient
+of {lean}`μ` in the preferred frame of the density line. -/
 private theorem trivializationAt_scalarDualDensityEquiv_apply (hμ : ∀ x, μ x ≠ 0) {a x : M}
     (hx : x ∈ (𝒯 a).baseSet) (t : Trivial M ℝ x) :
     (𝒯 a ⟨x, scalarDualDensityEquiv μ hμ x t⟩).2 =
@@ -133,8 +144,8 @@ private theorem trivializationAt_scalarDualDensityEquiv_apply (hμ : ∀ x, μ x
   ext
   simp [mul_comm]
 
-/-- In the preferred frames at `a`, the inverse fibre isomorphism evaluates at `1` and divides by
-the coefficient of `μ` in the preferred frame of the density line. -/
+/-- In the preferred frames at {lean}`a`, the inverse fibre isomorphism evaluates at $`1` and
+divides by the coefficient of {lean}`μ` in the preferred frame of the density line. -/
 private theorem trivializationAt_scalarDualDensityEquiv_symm_apply (hμ : ∀ x, μ x ≠ 0) {a x : M}
     (hx : x ∈ (𝒯 a).baseSet) (L : Trivial M ℝ x →L[ℝ] DensityBundle I M x) :
     (𝒯₁ a ⟨x, (scalarDualDensityEquiv μ hμ x).symm L⟩).2 =
@@ -148,7 +159,7 @@ private theorem trivializationAt_scalarDualDensityEquiv_symm_apply (hμ : ∀ x,
   rw [h]
   simp [hρ]
 
-/-- The fibre isomorphism `t ↦ (r ↦ r t μ_x)` is smooth on total spaces. -/
+/-- The fibre isomorphism $`t \mapsto (r \mapsto r t \mu_x)` is smooth on total spaces. -/
 theorem contMDiff_scalarDualDensityEquiv (hμ : ∀ x, μ x ≠ 0) :
     ContMDiff (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) ∞
       (fun p : TotalSpace ℝ (Trivial M ℝ) ↦
@@ -166,8 +177,8 @@ theorem contMDiff_scalarDualDensityEquiv (hμ : ∀ x, μ x ≠ 0) :
   exact (h.mono fun x (hx : x ∈ (𝒯₁ a).baseSet ∩ (𝒯 a).baseSet) ↦
     baseSet_trivializationAt_scalarDualDensity_subset a hx.2).smul contMDiffOn_const
 
-/-- The inverse fibre isomorphism `L ↦ L(1) / μ_x` is smooth on total spaces. It is stated through
-`toLinearEquiv`, the form `BundleTest.mapCLE` expects. -/
+/-- The inverse fibre isomorphism $`L \mapsto L(1) / \mu_x` is smooth on total spaces. It is stated
+through {name}`ContinuousLinearEquiv.toLinearEquiv`, the form {name}`BundleTest.mapCLE` expects. -/
 theorem contMDiff_scalarDualDensityEquiv_symm (hμ : ∀ x, μ x ≠ 0) :
     ContMDiff (I.prod 𝓘(ℝ, ℝ →L[ℝ] ℝ)) (I.prod 𝓘(ℝ, ℝ)) ∞
       (fun p : TotalSpace (ℝ →L[ℝ] ℝ) (fun x : M ↦ Trivial M ℝ x →L[ℝ] DensityBundle I M x) ↦
@@ -176,11 +187,11 @@ theorem contMDiff_scalarDualDensityEquiv_symm (hμ : ∀ x, μ x ≠ 0) :
   contMDiff_bundle_symm (scalarDualDensityEquiv μ hμ) (contMDiff_scalarDualDensityEquiv hμ)
 
 variable (μ) in
-/-- **Scalar tests are dual-density tests.** A density `μ` without zeros identifies the scalar
+/-- *Scalar tests are dual-density tests.* A density {lean}`μ` without zeros identifies the scalar
 tests with the tests of the dual densities of the trivial line, as topological vector spaces: a
-scalar test `s` goes to `r ↦ r s μ` (`TauCeti.BundleTest.smulDensityCLE_apply_apply`), and a
-dual-density test `σ` goes back to `σ(1) / μ`
-(`TauCeti.BundleTest.smulDensityCLE_symm_apply_smul`). -/
+scalar test $`s` goes to $`r \mapsto r s \mu`
+({forward}`TauCeti.BundleTest.smulDensityCLE_apply_apply`), and a dual-density test $`\sigma` goes
+back to $`\sigma(1) / \mu` ({forward}`TauCeti.BundleTest.smulDensityCLE_symm_apply_smul`). -/
 def BundleTest.smulDensityCLE (hμ : ∀ x, μ x ≠ 0) :
     BundleTest I ℝ (Trivial M ℝ) ≃L[ℝ] DualDensityTest I M ℝ (Trivial M ℝ) := by
   let U : M → TopologicalSpace.Opens M := fun a ↦
@@ -222,12 +233,13 @@ namespace BundleTest
 
 variable (hμ : ∀ x, μ x ≠ 0)
 
-/-- The dual-density test of a scalar test `s` is the fibre isomorphism applied to its values. -/
+/-- The dual-density test of a scalar test {lean}`s` is the fibre isomorphism applied to its values.
+-/
 theorem smulDensityCLE_apply (s : BundleTest I ℝ (Trivial M ℝ)) (x : M) :
     smulDensityCLE μ hμ s x = scalarDualDensityEquiv μ hμ x (s x) :=
   mapCLE_apply ..
 
-/-- The dual-density test of a scalar test `s` is `r ↦ r s μ`. -/
+/-- The dual-density test of a scalar test {lean}`s` is $`r \mapsto r s \mu`. -/
 @[simp]
 theorem smulDensityCLE_apply_apply (s : BundleTest I ℝ (Trivial M ℝ)) (x : M)
     (r : Trivial M ℝ x) : smulDensityCLE μ hμ s x r = (r * s x) • μ x := by
@@ -239,7 +251,7 @@ theorem smulDensityCLE_symm_apply (σ : DualDensityTest I M ℝ (Trivial M ℝ))
     (smulDensityCLE μ hμ).symm σ x = (scalarDualDensityEquiv μ hμ x).symm (σ x) :=
   mapCLE_symm_apply ..
 
-/-- The scalar test of a dual-density test `σ` is `σ(1) / μ`. -/
+/-- The scalar test of a dual-density test {lean}`σ` is $`\sigma(1) / \mu`. -/
 @[simp]
 theorem smulDensityCLE_symm_apply_smul (σ : DualDensityTest I M ℝ (Trivial M ℝ)) (x : M) :
     (smulDensityCLE μ hμ).symm σ x • μ x = σ x 1 := by
@@ -265,8 +277,8 @@ theorem tsupport_smulDensityCLE_symm (σ : DualDensityTest I M ℝ (Trivial M �
     closure {x | (smulDensityCLE μ hμ).symm σ x ≠ 0} = closure {x | σ x ≠ 0} := by
   simp only [ne_eq, smulDensityCLE_symm_apply_eq_zero_iff]
 
-/-- **Change of density.** If `ν = f μ` for a smooth function `f`, the dual-density test of `s`
-for `ν` is that of `f s` for `μ`. -/
+/-- *Change of density.* If $`\nu = f \mu` for a smooth function {lean}`f`, the dual-density test of
+{lean}`s` for {lean}`ν` is that of $`f s` for {lean}`μ`. -/
 theorem smulDensityCLE_eq_smulDensityCLE_smulLeftCLM {ν : Cₛ^∞⟮I; ℝ, DensityBundle I M⟯}
     (hν : ∀ x, ν x ≠ 0) {f : C^∞⟮I, M; ℝ⟯} (hf : ∀ x, ν x = f x • μ x)
     (s : BundleTest I ℝ (Trivial M ℝ)) :
@@ -281,9 +293,10 @@ end BundleTest
 namespace BundleDistribution
 
 variable (μ) in
-/-- **Scalar distributions are distribution densities.** A density `μ` without zeros identifies the
-scalar distributions, the functionals on the dual-density tests, with the distribution densities,
-the functionals on the scalar tests, as topological vector spaces: `T` goes to `s ↦ T (s μ)`. -/
+/-- *Scalar distributions are distribution densities.* A density {lean}`μ` without zeros identifies
+the scalar distributions, the functionals on the dual-density tests, with the distribution
+densities, the functionals on the scalar tests, as topological vector spaces: $`T` goes to
+$`s \mapsto T(s \mu)`. -/
 def smulDensityCLE (hμ : ∀ x, μ x ≠ 0) :
     BundleDistribution I M ℝ (Trivial M ℝ) ≃L[ℝ] (BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] ℝ) :=
   (BundleTest.smulDensityCLE μ hμ).symm.compactConvergenceCLMCongr (.refl ℝ ℝ)
@@ -302,8 +315,8 @@ theorem smulDensityCLE_symm_apply (S : BundleTest I ℝ (Trivial M ℝ) →L_c[�
     (smulDensityCLE μ hμ).symm S σ = S ((BundleTest.smulDensityCLE μ hμ).symm σ) := by
   simp [smulDensityCLE, ContinuousLinearEquiv.compactConvergenceCLMCongr_symm_apply]
 
-/-- A locally integrable function `u`, as a scalar distribution, is the distribution density
-`s ↦ ∫ u s μ`. -/
+/-- A locally integrable function {lean}`u`, as a scalar distribution, is the distribution density
+$`s \mapsto \int u s \mu`. -/
 theorem smulDensityCLE_ofSection [T2Space M] [I.Boundaryless] [SigmaCompactSpace M]
     [MeasurableSpace E] [BorelSpace E] {u : M → ℝ}
     (hu : LocallyIntegrableSection I ℝ (W := Trivial M ℝ) u) (s : BundleTest I ℝ (Trivial M ℝ)) :
@@ -331,7 +344,8 @@ theorem dsupport_smulDensityCLE (T : BundleDistribution I M ℝ (Trivial M ℝ))
   rw [← not_iff_not, BundleTest.notMem_dsupport_iff, BundleTest.notMem_dsupport_iff]
   simp only [isVanishingOn_smulDensityCLE_iff]
 
-/-- The point mass `δ_x ℓ` goes to the point mass at `x` of `t ↦ ℓ (r ↦ r t μ_x)`. -/
+/-- The point mass $`\delta_x \mathcal{l}` goes to the point mass at {lean}`x` of
+$`t \mapsto \ell(r \mapsto r t \mu_x)`. -/
 @[simp]
 theorem smulDensityCLE_delta (x : M) (ℓ : (Trivial M ℝ x →L[ℝ] DensityBundle I M x) →L[ℝ] ℝ) :
     smulDensityCLE μ hμ (BundleTest.delta x ℓ) =
@@ -339,8 +353,8 @@ theorem smulDensityCLE_delta (x : M) (ℓ : (Trivial M ℝ x →L[ℝ] DensityBu
   ext s
   simp [BundleTest.delta_apply, BundleTest.smulDensityCLE_apply]
 
-/-- **Change of density.** If `ν = f μ` for a smooth function `f`, the distribution density of `T`
-for `ν` is `f` times its distribution density for `μ`. -/
+/-- *Change of density.* If $`\nu = f \mu` for a smooth function {lean}`f`, the distribution density
+of {lean}`T` for {lean}`ν` is {lean}`f` times its distribution density for {lean}`μ`. -/
 theorem smulDensityCLE_eq_smulLeftDualCLM {ν : Cₛ^∞⟮I; ℝ, DensityBundle I M⟯}
     (hν : ∀ x, ν x ≠ 0) {f : C^∞⟮I, M; ℝ⟯} (hf : ∀ x, ν x = f x • μ x)
     (T : BundleDistribution I M ℝ (Trivial M ℝ)) :

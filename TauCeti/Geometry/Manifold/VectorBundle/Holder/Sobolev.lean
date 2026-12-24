@@ -8,39 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Basic
 import TauCeti.Analysis.Holder.OpenSet.Sobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hölder sections are `W^{k,∞}` sections
+# Hölder sections are $`W^{k,\infty}` sections
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, let `V → M` be a real vector bundle with finite-dimensional model fibre `F`, and let `A` be a
-finite bundle atlas. This file shows that the Hölder space `C^{k,α}(V)` of
-`TauCeti.HolderSection A k α` embeds into the Sobolev space `W^{k,∞}(V)` of
-`TauCeti.SobolevSection A μ ∞ k`, both read in the charts of `A`.
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, let $`V \to M` be a real vector bundle with finite-dimensional model fibre $`F`, and let $`A`
+be a finite bundle atlas. This file shows that the Hölder space $`C^{k,\alpha}(V)` of
+{name}`TauCeti.HolderSection` (atlas $`A`, order $`k`, exponent $`\alpha`) embeds into the Sobolev
+space $`W^{k,\infty}(V)` of {name}`TauCeti.SobolevSection` (atlas $`A`, measure $`\mu`,
+exponent $`\infty`, order $`k`), both read in the charts of $`A`.
 
-In chart `i` the reading of the section of an element of `C^{k,α}(V)` agrees on the chart image
-with an element of `C^{k,α}(A.image i, F)`, so its components in the basis `Module.finBasis ℝ F`
-lie in `W^{k,∞}(A.image i)` with norms controlled by the `C^{k,α}` norm
-(`TauCeti.Wkp.exists_value_ae_eq_of_ckHolderSpaceOn`,
-`TauCeti.Wkp.norm_le_of_value_ae_eq_ckHolderSpaceOn`). This gives an injective bounded operator
-`C^{k,α}(V) → W^{k,∞}(V)` that keeps the underlying section. For `α = 0` it is the inclusion of the
-space of `Cᵏ` sections into `W^{k,∞}(V)`, through which the critical Sobolev embedding of
-`W^{n+k,1}(V)` into `Cᵏ` sections becomes an embedding into `W^{k,∞}(V)`.
+In chart $`i` the reading of the section of an element of $`C^{k,\alpha}(V)` agrees on the chart
+image with an element of $`C^{k,\alpha}(\operatorname{image}_A(i), F)`, so its components in the
+basis {name}`Module.finBasis` of $`F` lie in $`W^{k,\infty}(\operatorname{image}_A(i))` with norms
+controlled by the $`C^{k,\alpha}` norm ({name}`TauCeti.Wkp.exists_value_ae_eq_of_ckHolderSpaceOn`,
+{name}`TauCeti.Wkp.norm_le_of_value_ae_eq_ckHolderSpaceOn`). This gives an injective bounded
+operator $`C^{k,\alpha}(V) \to W^{k,\infty}(V)` that keeps the underlying section. For $`\alpha = 0`
+it is the inclusion of the space of $`C^k` sections into $`W^{k,\infty}(V)`, through which the
+critical Sobolev embedding of $`W^{n+k,1}(V)` into $`C^k` sections becomes an embedding into
+$`W^{k,\infty}(V)`.
 
 ## Main definitions
 
-* `TauCeti.HolderSection.toSobolevSectionL`: the bounded operator `C^{k,α}(V) → W^{k,∞}(V)`.
+* {forward}`TauCeti.HolderSection.toSobolevSectionL`: the bounded operator
+  $`C^{k,\alpha}(V) \to W^{k,\infty}(V)`.
 
 ## Main results
 
-* `TauCeti.HolderSection.chartValueL_toSobolevSectionL_ae`: the chart data of the image are the
-  readings of the section.
-* `TauCeti.HolderSection.toSobolevSectionL_injective`: the operator is injective.
+* {forward}`TauCeti.HolderSection.chartValueL_toSobolevSectionL_ae`: the chart data of the image are
+  the readings of the section.
+* {forward}`TauCeti.HolderSection.toSobolevSectionL_injective`: the operator is injective.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003), §1.29
-  (the spaces `Cᵐ_B(Ω)`) and Theorem 4.12 (embeddings into `W^{j,∞}`).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003), §1.29
+  (the spaces $`C^m_B(\Omega)`) and Theorem 4.12 (embeddings into $`W^{j,\infty}`).
 -/
 
 public section
@@ -65,16 +71,16 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 namespace HolderSection
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ F] in
-/-- The reading of the section of an element of `C^{k,α}(V)` in the chart data of `A` agrees on the
-image of chart `i` with its chart component. -/
+/-- The reading of the section of an element of $`C^{k,\alpha}(V)` in the chart data of {lean}`A`
+agrees on the image of chart {lean}`i` with its chart component. -/
 private theorem sectionChartData_coord_toSection (w : HolderSection A k α) (i : Fin A.n)
     (y : A.image i) :
     A.sectionChartData.coord i (toSection w) y =
       (w : ∀ i : Fin A.n, CkHolderSpaceOn k α (A.image i) F) i y := by
   rw [A.sectionChartData_coord_of_mem _ y.property, coord_toSection]
 
-/-- The `j`th component of the reading of the section of an element of `C^{k,α}(V)` in chart `i` is
-a `W^{k,∞}` function on the image of the chart. -/
+/-- The {lean}`j`th component of the reading of the section of an element of $`C^{k,\alpha}(V)` in
+chart {lean}`i` is a $`W^{k,\infty}` function on the image of the chart. -/
 private theorem exists_value_ae_eq_coord (w : HolderSection A k α) (i : Fin A.n)
     (j : Fin (finrank ℝ F)) :
     ∃ u : Wkp μ (A.image i) ∞ k, (Wkp.value k u : E → ℝ) =ᵐ[μ.restrict (A.image i)]
@@ -82,13 +88,14 @@ private theorem exists_value_ae_eq_coord (w : HolderSection A k α) (i : Fin A.n
   Wkp.exists_value_ae_eq_of_ckHolderSpaceOn _ (sectionChartData_coord_toSection w i)
     (LinearMap.toContinuousLinearMap ((finBasis ℝ F).coord j))
 
-/-- The linear map `C^{k,α}(V) → W^{k,∞}(V)` keeping the underlying section. -/
+/-- The linear map $`C^{k,\alpha}(V) \to W^{k,\infty}(V)` keeping the underlying section. -/
 private def toSobolevSectionₗ : HolderSection A k α →ₗ[ℝ] SobolevSection A μ ∞ k :=
   A.sectionChartData.ofComponents μ ∞ k toSection (exists_value_ae_eq_coord μ)
 
-/-- **Hölder sections are `W^{k,∞}` sections.** The bounded operator `C^{k,α}(V) → W^{k,∞}(V)`
-sending an element of `C^{k,α}(V)` to the element of `W^{k,∞}(V)` whose chart data are the readings
-of its section (`TauCeti.HolderSection.chartValueL_toSobolevSectionL_ae`). -/
+/-- *Hölder sections are $`W^{k,\infty}` sections.* The bounded operator
+$`C^{k,\alpha}(V) \to W^{k,\infty}(V)` sending an element of $`C^{k,\alpha}(V)` to the element of
+$`W^{k,\infty}(V)` whose chart data are the readings of its section
+({forward}`TauCeti.HolderSection.chartValueL_toSobolevSectionL_ae`). -/
 def toSobolevSectionL : HolderSection A k α →L[ℝ] SobolevSection A μ ∞ k :=
   (toSobolevSectionₗ μ).mkContinuous (∑ _i : Fin A.n, ∑ j : Fin (finrank ℝ F),
       ‖LinearMap.toContinuousLinearMap ((finBasis ℝ F).coord j)‖) fun w ↦ by
@@ -98,16 +105,16 @@ def toSobolevSectionL : HolderSection A k α →L[ℝ] SobolevSection A μ ∞ k
       _ (A.sectionChartData.value_ofComponents_ae μ ∞ k _ _ w i j)).trans
       (mul_le_mul_of_nonneg_left (norm_component_le w i) (norm_nonneg _))
 
-/-- The chart data in chart `i` of the image of an element of `C^{k,α}(V)` in `W^{k,∞}(V)` are the
-readings of its section, almost everywhere on the image of the chart. -/
+/-- The chart data in chart {lean}`i` of the image of an element of $`C^{k,\alpha}(V)` in
+$`W^{k,\infty}(V)` are the readings of its section, almost everywhere on the image of the chart. -/
 theorem chartValueL_toSobolevSectionL_ae (w : HolderSection A k α) (i : Fin A.n) :
     A.sectionChartData.chartValueL μ ∞ k i (toSobolevSectionL μ w)
       =ᵐ[μ.restrict (A.image i)] A.coord i (toSection w) :=
   (A.sectionChartData.chartValueL_ofComponents_ae μ ∞ k _ _ w i).trans
     (A.sectionChartData_coord_ae_eq μ i _)
 
-/-- **Injectivity.** An element of `C^{k,α}(V)` whose image in `W^{k,∞}(V)` vanishes is zero: its
-chart components are continuous and vanish almost everywhere on the open chart images. -/
+/-- *Injectivity.* An element of $`C^{k,\alpha}(V)` whose image in $`W^{k,\infty}(V)` vanishes is
+zero: its chart components are continuous and vanish almost everywhere on the open chart images. -/
 theorem toSobolevSectionL_injective :
     Function.Injective (toSobolevSectionL μ : HolderSection A k α → SobolevSection A μ ∞ k) := by
   refine (injective_iff_map_eq_zero _).2 fun w hw ↦ Subtype.ext <| funext fun i ↦

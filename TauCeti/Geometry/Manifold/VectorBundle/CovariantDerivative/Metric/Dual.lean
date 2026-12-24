@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 
+set_option doc.verso true
+
 /-!
 # Metric duality and the induced covector connection
 
@@ -19,7 +21,7 @@ trivial real line. Thus the duals of sections parallel at a point are parallel t
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4
   (induced connections and metric duality).
 -/
 

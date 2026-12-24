@@ -9,48 +9,53 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFr
 public import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Basic
 import TauCeti.Geometry.Manifold.VectorField.Parametric
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant derivatives of one-parameter families of vector fields
 
-Let `∇` be a covariant derivative on the tangent bundle of a finite-dimensional manifold `M`, and
-let `W_s` be a one-parameter family of vector fields which is jointly `C²` in `(s, y)` at
-`(t, x)`, as a map into the tangent bundle. This file proves that the parameter derivative
-commutes with `∇` at `x`:
+Let $`\nabla` be a covariant derivative on the tangent bundle of a finite-dimensional manifold $`M`,
+and let $`W_s` be a one-parameter family of vector fields which is jointly $`C^2` in $`(s, y)` at
+$`(t, x)`, as a map into the tangent bundle. This file proves that the parameter derivative commutes
+with $`\nabla` at $`x`:
 
-`∂ₛ (∇_v W_s)(x) = ∇_v (∂ₛ W_s)(x)` at `s = t`.
+$`\partial_s (\nabla_v W_s)(x) = \nabla_v (\partial_s W_s)(x)` at $`s = t`.
 
-No regularity of `∇` is needed: in the trivialization at `x`, `∇_v W_s` is the differential of the
-coordinates of `W_s` plus the Christoffel map applied to the value of `W_s` at `x`
-(`TauCeti.Manifold.covariantDerivative_symm_comp_apply_symm`). The parameter derivative of the
-first term is the differential of the parameter derivative, by the symmetry of mixed partial
-derivatives `TauCeti.Manifold.hasDerivAt_mvfderiv_apply`, and the second term is linear in the
-value of `W_s`.
+No regularity of $`\nabla` is needed: in the trivialization at $`x`, $`\nabla_v W_s` is the
+differential of the coordinates of $`W_s` plus the Christoffel map applied to the value of $`W_s` at
+$`x` ({name}`TauCeti.Manifold.covariantDerivative_symm_comp_apply_symm`). The parameter derivative
+of the first term is the differential of the parameter derivative, by the symmetry of mixed partial
+derivatives {name}`TauCeti.Manifold.hasDerivAt_mvfderiv_apply`, and the second term is linear in the
+value of $`W_s`.
 
 This is the step that commutes a time derivative with a fixed connection in the variation
 formulas of geometric quantities along a family of metrics.
 
-For a one-parameter family of connections `∇ˢ` whose difference tensors `∇ˢ - ∇ᵗ` (Mathlib's
-`CovariantDerivative.difference`) have derivative `Γ'` at `s = t`, the file also computes the
-parameter derivatives of `∇ˢ_v σ` and of the iterated covariant derivative `∇ˢ_v (∇ˢ_Y Z)`, and
-shows that `Γ'` is a differentiable section of `Hom(TM, Hom(TM, TM))`: on a local frame it is the
-parameter derivative of `∇ˢ_X Z`.
+For a one-parameter family of connections $`\nabla^s` whose difference tensors
+$`\nabla^s - \nabla^t` (Mathlib's {name}`CovariantDerivative.difference`) have derivative $`\Gamma'`
+at $`s = t`, the file also computes the parameter derivatives of $`\nabla^s_v \sigma` and of the
+iterated covariant derivative $`\nabla^s_v (\nabla^s_Y Z)`, and shows that $`\Gamma'` is a
+differentiable section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`: on a local frame it
+is the parameter derivative of $`\nabla^s_X Z`.
 
 ## Main results
 
-* `CovariantDerivative.hasDerivAt_apply_of_contMDiffAt`: the parameter derivative of `∇_v W_s` is
-  `∇_v` of the parameter derivative of `W_s`.
-* `TauCeti.Manifold.hasDerivAt_covariantDerivative_apply_of_hasDerivAt_difference`: the parameter
-  derivative of `∇ˢ_v σ` is `Γ'(σ, v)`.
-* `TauCeti.Manifold.hasDerivAt_covariantDerivative_covariantDerivative_of_hasDerivAt_difference`:
-  the parameter derivative of `∇ˢ_v (∇ˢ_Y Z)` is `∇ᵗ_v (Γ'(Z, Y)) + Γ'(∇ᵗ_Y Z, v)`.
-* `TauCeti.Manifold.mdifferentiableAt_deriv_difference_of_hasDerivAt_difference`: `Γ'` is a
-  differentiable section of `Hom(TM, Hom(TM, TM))` when the vector fields `∇ˢ_X Z` are jointly
-  `C²` for smooth `X` and `Z`.
+* {forward}`CovariantDerivative.hasDerivAt_apply_of_contMDiffAt`: the parameter derivative of
+  $`\nabla_v W_s` is $`\nabla_v` of the parameter derivative of $`W_s`.
+* {forward}`TauCeti.Manifold.hasDerivAt_covariantDerivative_apply_of_hasDerivAt_difference`: the
+  parameter derivative of $`\nabla^s_v \sigma` is $`\Gamma'(\sigma, v)`.
+* {forward}`TauCeti.Manifold.hasDerivAt_covariantDerivative_covariantDerivative_of_hasDerivAt_difference`:
+  the parameter derivative of $`\nabla^s_v (\nabla^s_Y Z)` is
+  $`\nabla^t_v (\Gamma'(Z, Y)) + \Gamma'(\nabla^t_Y Z, v)`.
+* {forward}`TauCeti.Manifold.mdifferentiableAt_deriv_difference_of_hasDerivAt_difference`:
+  $`\Gamma'` is a differentiable section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`
+  when the vector fields $`\nabla^s_X Z` are jointly $`C^2` for smooth $`X` and $`Z`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 4:
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 4:
   the coordinate formula for a connection.
 -/
 
@@ -70,10 +75,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 2 M]
   {W : ℝ → Π y : M, TangentSpace I y} {t : ℝ} {x : M}
 
-/-- **Parameter derivatives commute with a covariant derivative.** Let `W_s` be a family of vector
-fields on `M`, jointly `C²` in `(s, y)` at `(t, x)` as a map into the tangent bundle. Then for
-every covariant derivative `∇` on `TM` and every `v ∈ T_x M`, the curve `s ↦ ∇_v W_s` in `T_x M`
-has derivative `∇_v W'` at `t`, where `W' y = ∂ₛ W_s(y)` at `s = t`. -/
+/-- *Parameter derivatives commute with a covariant derivative.* Let $`W_s` be a family of vector
+fields on {lean}`M`, jointly $`C^2` in $`(s, y)` at $`(t, x)` as a map into the tangent bundle. Then
+for every covariant derivative $`\nabla` on $`TM` and every $`v \in T_x M`, the curve
+$`s \mapsto \nabla_v W_s` in $`T_x M` has derivative $`\nabla_v W'` at {lean}`t`, where
+$`W'(y) = \partial_s W_s(y)` at $`s = t`. -/
 theorem hasDerivAt_apply_of_contMDiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hW : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E)) 2
@@ -150,17 +156,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {C : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x}
   {t : ℝ} {x : M}
 
-/-- A covariant derivative of the family is the one at `t` plus the difference tensor. -/
+/-- A covariant derivative of the family is the one at {lean}`t` plus the difference tensor. -/
 private theorem apply_eq_apply_add_difference {σ : Π y : M, TangentSpace I y} {y : M}
     (hσ : MDiffAt (T% σ) y) (s : ℝ) (v : TangentSpace I y) :
     cov s σ y v = cov t σ y v + (cov s).difference (cov t) y (σ y) v := by
   rw [CovariantDerivative.difference_apply _ _ hσ]
   simp
 
-/-- **The parameter derivative of a family of connections.** Let `∇ˢ` be a family of covariant
-derivatives on `TM` whose difference tensors `(∇ˢ - ∇ᵗ)_y` have derivative `Γ'_y` at `s = t`. Then
-for every vector field `σ` differentiable at `y` and every `v ∈ T_y M`, the curve `s ↦ ∇ˢ_v σ` in
-`T_y M` has derivative `Γ'_y(σ y, v)` at `t`. -/
+/-- *The parameter derivative of a family of connections.* Let $`\nabla^s` be a family of covariant
+derivatives on $`TM` whose difference tensors $`(\nabla^s - \nabla^t)_y` have derivative
+$`\Gamma'_y` at $`s = t`. Then for every vector field {lean}`σ` differentiable at {lean}`y` and
+every $`v \in T_y M`, the curve $`s \mapsto \nabla^s_v \sigma` in $`T_y M` has derivative
+$`\Gamma'_y(\sigma y, v)` at {lean}`t`. -/
 theorem hasDerivAt_covariantDerivative_apply_of_hasDerivAt_difference
     {σ : Π y : M, TangentSpace I y} {y : M}
     (hC : HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t) (hσ : MDiffAt (T% σ) y)
@@ -173,11 +180,12 @@ theorem hasDerivAt_covariantDerivative_apply_of_hasDerivAt_difference
   exact (HasDerivAt.const_add (F := E) (cov t σ y v) h).congr_of_eventuallyEq
     (Eventually.of_forall fun s ↦ apply_eq_apply_add_difference hσ s v)
 
-/-- **The parameter derivative of an iterated covariant derivative.** Let `∇ˢ` be a family of
-covariant derivatives on `TM` whose difference tensors `(∇ˢ - ∇ᵗ)_y` have derivative `Γ'_y` at
-`s = t` for `y` near `x`. Let `Z` be differentiable near `x`, and let the vector fields `∇ˢ_Y Z` be
-jointly `C²` in `(s, y)` at `(t, x)`. Then for every `v ∈ T_x M` the curve `s ↦ ∇ˢ_v (∇ˢ_Y Z)` in
-`T_x M` has derivative `∇ᵗ_v (Γ'(Z, Y)) + Γ'_x(∇ᵗ_Y Z, v)` at `t`. -/
+/-- *The parameter derivative of an iterated covariant derivative.* Let $`\nabla^s` be a family of
+covariant derivatives on $`TM` whose difference tensors $`(\nabla^s - \nabla^t)_y` have derivative
+$`\Gamma'_y` at $`s = t` for $`y` near {lean}`x`. Let {lean}`Z` be differentiable near {lean}`x`,
+and let the vector fields $`\nabla^s_Y Z` be jointly $`C^2` in $`(s, y)` at $`(t, x)`. Then for
+every $`v \in T_x M` the curve $`s \mapsto \nabla^s_v (\nabla^s_Y Z)` in $`T_x M` has derivative
+$`\nabla^t_v (\Gamma'(Z, Y)) + \Gamma'_x(\nabla^t_Y Z, v)` at {lean}`t`. -/
 theorem hasDerivAt_covariantDerivative_covariantDerivative_of_hasDerivAt_difference
     (hC : ∀ᶠ y in 𝓝 x, HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t)
     {Y Z : Π y : M, TangentSpace I y} (hZ : ∀ᶠ y in 𝓝 x, MDiffAt (T% Z) y)
@@ -231,10 +239,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {C : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x}
   {t : ℝ} {x : M}
 
-/-- The derivative `Γ'` of the difference tensors of a family of connections is a differentiable
-section of `Hom(TM, Hom(TM, TM))` at `x` when the vector fields `∇ˢ_X Z` are jointly `C²` in
-`(s, y)` at `(t, x)` for smooth `X` and `Z`: on a local frame near `x`, which agrees with smooth
-global sections, `Γ'` is the `C¹` parameter derivative of `∇ˢ_X Z`. -/
+/-- The derivative $`\Gamma'` of the difference tensors of a family of connections is a
+differentiable section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))` at {lean}`x` when
+the vector fields $`\nabla^s_X Z` are jointly $`C^2` in $`(s, y)` at $`(t, x)` for smooth $`X` and
+$`Z`: on a local frame near {lean}`x`, which agrees with smooth global sections, $`\Gamma'` is the
+$`C^1` parameter derivative of $`\nabla^s_X Z`.
+-/
 theorem mdifferentiableAt_deriv_difference_of_hasDerivAt_difference
     (hC : ∀ᶠ y in 𝓝 x, HasDerivAt (fun s ↦ (cov s).difference (cov t) y) (C y) t)
     (hreg : ∀ X Z : Π y : M, TangentSpace I y, CMDiff ∞ (T% X) → CMDiff ∞ (T% Z) →

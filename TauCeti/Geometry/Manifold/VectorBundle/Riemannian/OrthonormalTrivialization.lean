@@ -12,55 +12,65 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orthonormal trivializations of Riemannian vector bundles
 
-Given a `C^n` Riemannian vector bundle `E → B` (whose model fibre `F` need only be a real normed
-space) and a pointwise orthonormal basis `d b` of each fibre `E b` whose basis vectors are `C^n`
-sections, reading coordinates in `d` defines a `C^n` diffeomorphism
-`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` between `TotalSpace F E` and
-`B × EuclideanSpace ℝ ι` that is a linear isometry on every fibre. Unlike general frame
-trivializations (`IsLocalFrameOn.trivialization`), no operator inversion is needed: the forward map
-takes Riemannian inner products `⟪d b i, v⟫_ℝ`, and the inverse reconstructs vectors by finite
-linear combinations `∑ i, y i • d b i`. Both directions work without change in rank zero (`ι`
-empty).
+Given a $`C^n` Riemannian vector bundle $`E \to B` (whose model fibre $`F` need only be a real
+normed space) and a pointwise orthonormal basis $`d(b)` of each fibre $`E(b)` whose basis vectors
+are $`C^n` sections, reading coordinates in $`d` defines a $`C^n` diffeomorphism
+{forward}`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` between
+{forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E` and
+{forward_lean}`B × EuclideanSpace ℝ ι` that is a linear isometry on every fibre. Unlike general
+frame trivializations ({name}`IsLocalFrameOn.trivialization`), no operator inversion is needed: the
+forward map takes Riemannian inner products $`\langle d(b, i), v \rangle_{\mathbb{R}}`, and the
+inverse reconstructs vectors by finite linear combinations $`\sum_i y(i) \cdot d(b, i)`. Both
+directions work without change in rank zero ($`\iota` empty).
 
-When the model fibre `F` is a real inner product space carrying a fixed orthonormal basis `c`,
-composing with `c.repr.symm` gives a `C^n` diffeomorphism `OrthonormalBasis.totalSpaceDiffeomorph`
-onto `B × F` agreeing everywhere with the global topological chart
-`OrthonormalBasis.bundleTrivialization`. Locally over an open set `U`,
-`OrthonormalBasis.bundleTrivialization` agrees on `U` with the frame trivialization of the
-underlying `C^n` local frame, and therefore belongs to the maximal atlas of `C^n` fiberwise linear
-trivializations (`OrthonormalBasis.bundleTrivialization_mem_maximalAtlas`). In particular, the
-Gram–Schmidt orthogonalization `Bundle.Trivialization.orthonormal` of any compatible linear local
-trivialization in the `C^n` maximal atlas lies in the `C^n` maximal atlas
-(`Bundle.Trivialization.orthonormal_mem_maximalAtlas`).
+When the model fibre $`F` is a real inner product space carrying a fixed orthonormal basis $`c`,
+composing with {name}`LinearIsometryEquiv.symm` of {name}`OrthonormalBasis.repr` of $`c` (written
+c.repr.symm) gives a $`C^n` diffeomorphism {forward}`OrthonormalBasis.totalSpaceDiffeomorph` onto
+$`B \times F` agreeing everywhere with the global topological chart
+{name}`OrthonormalBasis.bundleTrivialization`. Locally over an open set $`U`,
+{name}`OrthonormalBasis.bundleTrivialization` agrees on $`U` with the frame trivialization of the
+underlying $`C^n` local frame, and therefore belongs to the maximal atlas of $`C^n` fiberwise linear
+trivializations ({forward}`OrthonormalBasis.bundleTrivialization_mem_maximalAtlas`). In particular,
+the Gram–Schmidt orthogonalization {name}`Bundle.Trivialization.orthonormal` of any compatible
+linear local trivialization in the $`C^n` maximal atlas lies in the $`C^n` maximal atlas
+({forward}`Bundle.Trivialization.orthonormal_mem_maximalAtlas`).
 
 ## Main definitions
 
-* `TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph`: `C^n` diffeomorphism
-  `TotalSpace F E ≃ₘ^n B × EuclideanSpace ℝ ι` induced by a `C^n` global orthonormal basis `d`.
-* `TauCeti.orthonormalFrameDiffeomorph`: `C^n` diffeomorphism
-  `TotalSpace F E ≃ₘ^n B × EuclideanSpace ℝ ι` built directly from a `C^n` orthonormal frame.
-* `OrthonormalBasis.totalSpaceDiffeomorph`: `C^n` diffeomorphism `TotalSpace F E ≃ₘ^n B × F`
-  sending `d b` to a model orthonormal basis `c`.
+* {forward}`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph`: $`C^n` diffeomorphism
+  $`\operatorname{TotalSpace}(F, E) \simeq_{m}^{n} B \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`
+  induced by a $`C^n` global orthonormal basis $`d`.
+* {forward}`TauCeti.orthonormalFrameDiffeomorph`: $`C^n` diffeomorphism
+  $`\operatorname{TotalSpace}(F, E) \simeq_{m}^{n} B \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`
+  built directly from a $`C^n` orthonormal frame.
+* {forward}`OrthonormalBasis.totalSpaceDiffeomorph`: $`C^n` diffeomorphism
+  $`\operatorname{TotalSpace}(F, E) \simeq_{m}^{n} B \times F` sending $`d(b)` to a model
+  orthonormal basis $`c`.
 
 ## Main results
 
-* `OrthonormalBasis.bundleTrivialization_mem_maximalAtlas`,
-  `OrthonormalBasis.bundleTrivialization_univ_mem_maximalAtlas`: the local or global chart of a
-  `C^n` orthonormal basis lies in
-  `(contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E)`.
-* `Bundle.Trivialization.orthonormal_mem_maximalAtlas`: Gram–Schmidt orthogonalization of any linear
-  trivialization in `(contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E)` also lies in
-  that maximal atlas.
+* {forward}`OrthonormalBasis.bundleTrivialization_mem_maximalAtlas`,
+  {forward}`OrthonormalBasis.bundleTrivialization_univ_mem_maximalAtlas`: the local or global chart
+  of a $`C^n` orthonormal basis lies in the
+  {name (full := StructureGroupoid.maximalAtlas)}`maximalAtlas` of {name}`contMDiffFiberwiseLinear`
+  (for $`B`, $`F`, $`IB`, $`n`) on {name (full := Bundle.TotalSpace)}`TotalSpace` of $`F` and $`E`.
+* {forward}`Bundle.Trivialization.orthonormal_mem_maximalAtlas`: Gram–Schmidt orthogonalization of
+  any linear trivialization in the {name (full := StructureGroupoid.maximalAtlas)}`maximalAtlas` of
+  {name}`contMDiffFiberwiseLinear` (for $`B`, $`F`, $`IB`, $`n`) on
+  {name (full := Bundle.TotalSpace)}`TotalSpace` of $`F` and $`E` also lies in that maximal atlas.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, §2.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 10.
 -/
 
@@ -85,8 +95,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [FiberBundle F E] {n : ℕ∞ω} {ι : Type*} [Fintype ι]
 
 open scoped Classical in
-/-- A family of orthonormal bases over `U` whose zero-extended sections are `C^n` on `U` forms a
-`C^n` local frame on `U`. -/
+/-- A family of orthonormal bases over {lean}`U` whose zero-extended sections are $`C^n` on
+{lean}`U` forms a $`C^n` local frame on {lean}`U`. -/
 theorem isLocalFrameOn_of_orthonormalBasis {U : Set B}
     (d : ∀ b : U, OrthonormalBasis ι 𝕜 (E b))
     (hd : ∀ i, ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n
@@ -108,8 +118,8 @@ theorem isLocalFrameOn_of_orthonormalBasis {U : Set B}
       contMDiffOn := hd }
 
 open scoped Classical in
-/-- Restricting `C^n` zero-extended orthonormal-basis sections to `U` gives the continuous subtype
-sections consumed by `OrthonormalBasis.bundleTrivialization`. -/
+/-- Restricting $`C^n` zero-extended orthonormal-basis sections to {lean}`U` gives the continuous
+subtype sections consumed by {name}`OrthonormalBasis.bundleTrivialization`. -/
 theorem continuous_of_contMDiffOn_orthonormalBasis {U : Set B}
     (d : ∀ b : U, OrthonormalBasis ι 𝕜 (E b))
     (hd : ∀ i, ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n
@@ -135,8 +145,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 namespace TauCeti
 
-/-- Reading coordinates in a `C^n` global orthonormal basis defines a `C^n` map from
-`TotalSpace F E` to `EuclideanSpace ℝ ι`. -/
+/-- Reading coordinates in a $`C^n` global orthonormal basis defines a $`C^n` map from
+{lean}`TotalSpace F E` to {lean}`EuclideanSpace ℝ ι`. -/
 theorem contMDiff_orthonormalBasis_repr_totalSpace [IsContMDiffRiemannianBundle IB n F E]
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i))) :
@@ -150,8 +160,8 @@ theorem contMDiff_orthonormalBasis_repr_totalSpace [IsContMDiffRiemannianBundle 
   ext i
   exact (d p.proj).repr_apply_apply p.snd i
 
-/-- Reconstructing fibre vectors from `EuclideanSpace ℝ ι` coordinates in a `C^n` global
-orthonormal basis defines a `C^n` map into `TotalSpace F E`. -/
+/-- Reconstructing fibre vectors from {lean}`EuclideanSpace ℝ ι` coordinates in a $`C^n` global
+orthonormal basis defines a $`C^n` map into {lean}`TotalSpace F E`. -/
 theorem contMDiff_orthonormalBasis_repr_symm_totalSpace
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i))) :
@@ -169,9 +179,9 @@ section EuclideanDiffeomorph
 
 variable [IsContMDiffRiemannianBundle IB n F E]
 
-/-- A `C^n` global orthonormal basis `d` of a `C^n` Riemannian vector bundle induces a `C^n`
-diffeomorphism between `TotalSpace F E` and `B × EuclideanSpace ℝ ι` acting as `(d b).repr` on
-each fibre. -/
+/-- A $`C^n` global orthonormal basis {lean}`d` of a $`C^n` Riemannian vector bundle induces a
+$`C^n` diffeomorphism between {lean}`TotalSpace F E` and {lean}`B × EuclideanSpace ℝ ι` acting as
+{name}`OrthonormalBasis.repr` of {lean}`d` at $`b` on each fibre. -/
 def orthonormalBasisTotalSpaceEuclideanDiffeomorph
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i))) :
@@ -201,8 +211,8 @@ theorem orthonormalBasisTotalSpaceEuclideanDiffeomorph_fst
     (orthonormalBasisTotalSpaceEuclideanDiffeomorph d hd p).1 = p.proj :=
   (rfl)
 
-/-- Each coordinate of `TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` is the Riemannian
-inner product with the corresponding frame vector. -/
+/-- Each coordinate of {name}`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` is the
+Riemannian inner product with the corresponding frame vector. -/
 theorem orthonormalBasisTotalSpaceEuclideanDiffeomorph_snd_apply
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i)))
@@ -218,8 +228,8 @@ theorem orthonormalBasisTotalSpaceEuclideanDiffeomorph_symm_apply
     (orthonormalBasisTotalSpaceEuclideanDiffeomorph d hd).symm (b, y) = ⟨b, (d b).repr.symm y⟩ :=
   (rfl)
 
-/-- The inverse of `TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` expands coordinates as
-a finite linear combination in `d b`. -/
+/-- The inverse of {name}`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` expands
+coordinates as a finite linear combination in {lean}`d b`. -/
 theorem orthonormalBasisTotalSpaceEuclideanDiffeomorph_symm_eq_sum
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i)))
@@ -235,8 +245,8 @@ theorem norm_orthonormalBasisTotalSpaceEuclideanDiffeomorph_snd
     ‖(orthonormalBasisTotalSpaceEuclideanDiffeomorph d hd p).2‖ = ‖p.snd‖ :=
   (d p.proj).repr.norm_map p.snd
 
-/-- `TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` preserves the inner product on each
-fibre. -/
+/-- {name}`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` preserves the inner product on
+each fibre. -/
 theorem inner_orthonormalBasisTotalSpaceEuclideanDiffeomorph_snd
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i)))
@@ -251,8 +261,10 @@ section OrthonormalFrame
 
 variable [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle IB n F E]
 
-/-- A `C^n` global orthonormal frame of a `C^n` Riemannian vector bundle with cardinality
-`finrank ℝ F` induces a `C^n` diffeomorphism `TotalSpace F E ≃ₘ^n B × EuclideanSpace ℝ ι`. -/
+/-- A $`C^n` global orthonormal frame of a $`C^n` Riemannian vector bundle with cardinality
+$`\operatorname{finrank}(\mathbb{R}, F)` induces a $`C^n` diffeomorphism
+$`\operatorname{TotalSpace}(F, E) \simeq_{m}^{n} B \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`.
+-/
 def orthonormalFrameDiffeomorph
     {v : ι → ∀ b : B, E b}
     (hv : ∀ b, Orthonormal ℝ (fun i ↦ v i b))
@@ -264,9 +276,9 @@ def orthonormalFrameDiffeomorph
     (orthonormalBasisOfOrthonormalSections hv hrank) fun i ↦ by
       simpa only [orthonormalBasisOfOrthonormalSections_apply] using hsmooth i
 
-/-- `TauCeti.orthonormalFrameDiffeomorph` unfolds to
-`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` applied to
-`TauCeti.orthonormalBasisOfOrthonormalSections`. -/
+/-- {name}`TauCeti.orthonormalFrameDiffeomorph` unfolds to
+{name}`TauCeti.orthonormalBasisTotalSpaceEuclideanDiffeomorph` applied to
+{name}`TauCeti.orthonormalBasisOfOrthonormalSections`. -/
 theorem orthonormalFrameDiffeomorph_def
     {v : ι → ∀ b : B, E b}
     (hv : ∀ b, Orthonormal ℝ (fun i ↦ v i b))
@@ -299,8 +311,8 @@ theorem orthonormalFrameDiffeomorph_snd_apply
   rw [orthonormalFrameDiffeomorph_def, orthonormalBasisTotalSpaceEuclideanDiffeomorph_snd_apply,
     orthonormalBasisOfOrthonormalSections_apply]
 
-/-- The inverse of `TauCeti.orthonormalFrameDiffeomorph` expands coordinates as a finite linear
-combination in the frame sections. -/
+/-- The inverse of {name}`TauCeti.orthonormalFrameDiffeomorph` expands coordinates as a finite
+linear combination in the frame sections. -/
 @[simp]
 theorem orthonormalFrameDiffeomorph_symm_eq_sum
     {v : ι → ∀ b : B, E b}
@@ -322,7 +334,7 @@ theorem norm_orthonormalFrameDiffeomorph_snd
     ‖(orthonormalFrameDiffeomorph hv hrank hsmooth p).2‖ = ‖p.snd‖ :=
   norm_orthonormalBasisTotalSpaceEuclideanDiffeomorph_snd _ _ p
 
-/-- `TauCeti.orthonormalFrameDiffeomorph` preserves the inner product on each fibre. -/
+/-- {name}`TauCeti.orthonormalFrameDiffeomorph` preserves the inner product on each fibre. -/
 theorem inner_orthonormalFrameDiffeomorph_snd
     {v : ι → ∀ b : B, E b}
     (hv : ∀ b, Orthonormal ℝ (fun i ↦ v i b))
@@ -343,8 +355,8 @@ variable [LinearOrder ι] [LocallyFiniteOrderBot ι]
   [IsContMDiffRiemannianBundle IB n F E] [ContMDiffVectorBundle n F E IB]
 
 open scoped Classical in
-/-- The Gram–Schmidt orthonormal basis vectors of any linear trivialization in the `C^n` maximal
-atlas are `C^n` on its base set (extended by `0` outside it). -/
+/-- The Gram–Schmidt orthonormal basis vectors of any linear trivialization in the $`C^n` maximal
+atlas are $`C^n` on its base set (extended by $`0` outside it). -/
 theorem contMDiffOn_orthonormalBasis_of_mem_maximalAtlas
     (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     (he : e.toOpenPartialHomeomorph ∈
@@ -389,9 +401,9 @@ section Global
 
 variable [IsContMDiffRiemannianBundle IB n F E]
 
-/-- Given a model orthonormal basis `c : OrthonormalBasis ι ℝ F` and a `C^n` global orthonormal
-basis `d` of `E`, the induced `C^n` diffeomorphism `TotalSpace F E ≃ₘ^n B × F` is a linear
-isometry on every fibre. -/
+/-- Given a model orthonormal basis {lean}`c : OrthonormalBasis ι ℝ F` and a $`C^n` global
+orthonormal basis {lean}`d` of {lean}`E`, the induced $`C^n` diffeomorphism
+$`\operatorname{TotalSpace}(F, E) \simeq_{m}^{n} B \times F` is a linear isometry on every fibre. -/
 def totalSpaceDiffeomorph (c : OrthonormalBasis ι ℝ F)
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i))) :
@@ -439,7 +451,7 @@ theorem norm_totalSpaceDiffeomorph_snd (c : OrthonormalBasis ι ℝ F)
   cases p
   exact (c.repr.symm.norm_map _).trans ((d _).repr.norm_map _)
 
-/-- `OrthonormalBasis.totalSpaceDiffeomorph` preserves the inner product on each fibre. -/
+/-- {name}`OrthonormalBasis.totalSpaceDiffeomorph` preserves the inner product on each fibre. -/
 theorem inner_totalSpaceDiffeomorph_snd (c : OrthonormalBasis ι ℝ F)
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
     (hd : ∀ i, ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun b ↦ TotalSpace.mk' F b (d b i)))
@@ -448,8 +460,9 @@ theorem inner_totalSpaceDiffeomorph_snd (c : OrthonormalBasis ι ℝ F)
       (c.totalSpaceDiffeomorph d hd ⟨b, w⟩).2⟫_ℝ = ⟪v, w⟫_ℝ :=
   (c.repr.symm.inner_map_map _ _).trans ((d b).repr.inner_map_map v w)
 
-/-- Over `U = univ`, the topological trivialization `OrthonormalBasis.bundleTrivialization` agrees
-everywhere with `OrthonormalBasis.totalSpaceDiffeomorph`. -/
+/-- Over {forward_lean}`U = univ`, the topological trivialization
+{name}`OrthonormalBasis.bundleTrivialization` agrees everywhere with
+{name}`OrthonormalBasis.totalSpaceDiffeomorph`. -/
 theorem bundleTrivialization_univ_apply [IsContinuousRiemannianBundle F E]
     (c : OrthonormalBasis ι ℝ F)
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
@@ -468,8 +481,8 @@ section MaximalAtlas
 variable [IsContinuousRiemannianBundle F E] [ContMDiffVectorBundle n F E IB]
 
 open scoped Classical in
-/-- The local trivialization associated to a `C^n` orthonormal basis on an open set `U` belongs to
-the maximal atlas of `C^n` fiberwise linear trivializations. -/
+/-- The local trivialization associated to a $`C^n` orthonormal basis on an open set {lean}`U`
+belongs to the maximal atlas of $`C^n` fiberwise linear trivializations. -/
 theorem bundleTrivialization_mem_maximalAtlas
     (c : OrthonormalBasis ι ℝ F) {U : Set B} (hU : IsOpen U)
     (d : ∀ b : U, OrthonormalBasis ι ℝ (E b))
@@ -492,8 +505,8 @@ theorem bundleTrivialization_mem_maximalAtlas
     hbasis hbU, toBasis_equiv_refl]
   simp
 
-/-- Over `U = univ`, the global trivialization associated to a `C^n` orthonormal basis belongs to
-the maximal atlas of `C^n` fiberwise linear trivializations. -/
+/-- Over {forward_lean}`U = univ`, the global trivialization associated to a $`C^n` orthonormal
+basis belongs to the maximal atlas of $`C^n` fiberwise linear trivializations. -/
 theorem bundleTrivialization_univ_mem_maximalAtlas
     (c : OrthonormalBasis ι ℝ F)
     (d : ∀ b : B, OrthonormalBasis ι ℝ (E b))
@@ -515,8 +528,8 @@ variable [LinearOrder ι] [LocallyFiniteOrderBot ι]
   [IsContMDiffRiemannianBundle IB n F E] [IsContinuousRiemannianBundle F E]
   [ContMDiffVectorBundle n F E IB]
 
-/-- Gram–Schmidt orthogonalization of any linear trivialization in the `C^n` maximal atlas of a
-`C^n` Riemannian vector bundle also belongs to the `C^n` maximal atlas. -/
+/-- Gram–Schmidt orthogonalization of any linear trivialization in the $`C^n` maximal atlas of a
+$`C^n` Riemannian vector bundle also belongs to the $`C^n` maximal atlas. -/
 theorem orthonormal_mem_maximalAtlas
     (e : Trivialization F (π F E)) [e.IsLinear ℝ]
     (he : e.toOpenPartialHomeomorph ∈

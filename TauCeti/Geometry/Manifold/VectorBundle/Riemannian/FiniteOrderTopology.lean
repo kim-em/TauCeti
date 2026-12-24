@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.SectionTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-order section topologies on smooth metrics
 
 The space of smooth metrics can carry a finite-order topology without changing its carrier.
-`Bundle.ContMDiffRiemannianMetric.frameCkTopology` is the topology induced by forgetting
-regularity to `C^k` and using the compact derivative topology on symmetric tensor sections.
-Thus only derivatives through order `k` are controlled, although every metric remains smooth.
+{forward}`Bundle.ContMDiffRiemannianMetric.frameCkTopology` is the topology induced by forgetting
+regularity to $`C^k` and using the compact derivative topology on symmetric tensor sections.
+Thus only derivatives through order $`k` are controlled, although every metric remains smooth.
 
-This construction allows models with corners, in particular half-space models for compact
-manifolds with boundary. Completeness of the underlying section spaces, with boundary or
-corners, is `ContMDiffSection.completeSpace_frameTopology`. The continuity and convergence
-criteria use the existing frame-coordinate jets and their compact derivative seminorms,
-including at boundary points.
-Covering smooth frames give the same topology. Convex interpolation is continuous, and the
-smooth section topology is finer than each finite-order topology.
+This construction allows models with corners, in particular half-space models for compact manifolds
+with boundary. Completeness of the underlying section spaces, with boundary or corners, is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Complete")}`ContMDiffSection.completeSpace_frameTopology`.
+The continuity and convergence criteria use the existing frame-coordinate jets and their compact
+derivative seminorms, including at boundary points. Covering smooth frames give the same topology.
+Convex interpolation is continuous, and the smooth section topology is finer than each finite-order
+topology.
 
 These topologies provide the finite-order neighbourhoods needed to measure perturbations of
 metrics on collared cylinders and bordisms. They concern the metric tensor, not its scalar
@@ -30,8 +33,8 @@ curvature.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for compact derivative topologies.
-* R. Hamilton, *The inverse function theorem of Nash and Moser*, Part I, Example 1.1.5,
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for compact derivative topologies.
+* R. Hamilton, _The inverse function theorem of Nash and Moser_, Part I, Example 1.1.5,
   for the section-space description of spaces of metrics.
 -/
 
@@ -57,8 +60,8 @@ variable
   (U : ι → Opens B) (hU : ∀ i, (U i : Set B) ⊆ (e i).baseSet)
 
 variable (IB) in
-/-- The compact `C^k` topology on the fixed smooth-metric carrier, induced by the
-section-space topology on `C^k` metrics. Models with corners are allowed. -/
+/-- The compact $`C^k` topology on the fixed smooth-metric carrier, induced by the
+section-space topology on $`C^k` metrics. Models with corners are allowed. -/
 @[instance_reducible]
 def frameCkTopology (k : ℕ) : TopologicalSpace (ContMDiffRiemannianMetric IB ∞ F V) :=
   .induced (fun g : ContMDiffRiemannianMetric IB ∞ F V ↦ g.ofLE (n := ∞) (m := k) (by simp))
@@ -71,7 +74,7 @@ theorem frameCkTopology_def (k : ℕ) :
       .induced (fun g : ContMDiffRiemannianMetric IB ∞ F V ↦
         g.ofLE (n := ∞) (m := k) (by simp)) (frameTopology IB k e U hU) := (rfl)
 
-/-- Forgetting regularity embeds smooth metrics with their `C^k` topology into `C^k` metrics
+/-- Forgetting regularity embeds smooth metrics with their $`C^k` topology into $`C^k` metrics
 with the section-space topology. -/
 theorem isEmbedding_ofLE_frameCkTopology (k : ℕ) :
     let _ := frameTopology IB k e U hU
@@ -101,8 +104,8 @@ private theorem frameCoordinateJet_ofLE (k : ℕ)
   ext z
   simp only [ContMDiffMap.chartIteratedFDeriv_self_target_apply, hc]
 
-/-- A smooth metric family is `C^k`-continuous exactly when the frame-coordinate derivatives
-of its symmetric tensor through order `k` are continuous in the compact-open topology. -/
+/-- A smooth metric family is $`C^k`-continuous exactly when the frame-coordinate derivatives
+of its symmetric tensor through order {lean}`k` are continuous in the compact-open topology. -/
 theorem continuous_frameCkTopology_iff (k : ℕ) {P : Type*} [TopologicalSpace P]
     {g : P → ContMDiffRiemannianMetric IB ∞ F V} :
     let _ := frameCkTopology IB e U hU k
@@ -119,8 +122,8 @@ theorem continuous_frameCkTopology_iff (k : ℕ) {P : Type*} [TopologicalSpace P
       (ContMDiffSection.continuous_frameTopology_iff e U hU))
   simpa only [Function.comp_apply, frameCoordinateJet_ofLE] using hc
 
-/-- Convergence in the `C^k` topology means that every compact frame derivative seminorm,
-of order at most `k`, of the difference of the symmetric tensors tends to zero. -/
+/-- Convergence in the $`C^k` topology means that every compact frame derivative seminorm,
+of order at most {lean}`k`, of the difference of the symmetric tensors tends to zero. -/
 theorem tendsto_frameCkTopology_iff (k : ℕ) {P : Type*} {l : Filter P}
     {g : P → ContMDiffRiemannianMetric IB ∞ F V}
     {g₀ : ContMDiffRiemannianMetric IB ∞ F V} :

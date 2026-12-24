@@ -13,34 +13,38 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt.Integral
 import TauCeti.Geometry.Manifold.Measure.Atlas
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local integrability of sections in preferred charts
 
-A section is **locally integrable** (`TauCeti.LocallyIntegrableSection`) when its local
-representatives `TauCeti.FirstJetBundle.localRep I G u α` in the preferred chart and trivialization
-at every point `α` are locally integrable where they are defined, for the Haar measure of the fixed
-basis of the model.
+A section is *locally integrable* ({forward}`TauCeti.LocallyIntegrableSection`) when its local
+representatives {name}`TauCeti.FirstJetBundle.localRep` applied to $`I`, $`G`, $`u` and α in the preferred chart and trivialization
+at every point $`\alpha` are locally integrable where they are defined, for the Haar measure of the
+fixed basis of the model.
 
-For a real vector bundle with normed model fibre over a `C¹` manifold, even with boundary or
-corners, it suffices to check local integrability on any open cover subordinate to preferred
-charts and trivializations (`TauCeti.locallyIntegrableSection_iff_of_iUnion_eq_univ`). On compact
+For a real vector bundle with normed model fibre over a $`C^1` manifold, even with boundary or
+corners, it suffices to check local integrability on any open cover subordinate to preferred charts
+and trivializations ({forward}`TauCeti.locallyIntegrableSection_iff_of_iUnion_eq_univ`). On compact
 subsets of each overlap, the inverse Jacobian is continuous and the frame changes are continuous
 linear maps varying continuously with the base point. This transfers integrability between
-representatives (`IsCompact.integrableOn_localRep_of_locallyIntegrableOn`).
+representatives ({forward}`IsCompact.integrableOn_localRep_of_locallyIntegrableOn`).
 
 Almost everywhere equality of local representatives can also be checked on an arbitrary open cover
-(`TauCeti.localRep_ae_eq_of_iUnion_eq_univ`). This works for any fibre bundle because each
+({forward}`TauCeti.localRep_ae_eq_of_iUnion_eq_univ`). This works for any fibre bundle because each
 trivialization is injective on its source and nullity is local.
 
-The model fibre needs only a continuous extended norm for the definition, so the representatives
-can take values in `ℝ≥0∞`. For operator spaces, `ContinuousLinearMap.instContinuousENorm`
-selects the extended operator norm, including for duals of spaces of alternating forms.
-Restricting the preferred chart to a smaller domain preserves local
-integrability of the representative (`TauCeti.LocallyIntegrableSection.locallyIntegrableOn_target`).
-For normed additive groups, continuous sections are locally integrable
-(`Continuous.locallyIntegrableSection`). For vector bundles the locally integrable sections are
-closed under finite sums and scalar multiplication.
+The model fibre needs only a continuous extended norm for the definition, so the representatives can
+take values in $`\mathbb{R}\ge0\infty`. For operator spaces,
+{name}`ContinuousLinearMap.instContinuousENorm` selects the extended operator norm, including for
+duals of spaces of alternating forms. Restricting the preferred chart to a smaller domain preserves
+local integrability of the representative
+({forward}`TauCeti.LocallyIntegrableSection.locallyIntegrableOn_target`). For normed additive
+groups, continuous sections are locally integrable ({forward}`Continuous.locallyIntegrableSection`).
+For vector bundles the locally integrable sections are closed under finite sums and scalar
+multiplication.
 -/
 
 public section
@@ -56,7 +60,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-! ### Almost everywhere equality on a chart cover -/
+/-! ## Almost everywhere equality on a chart cover -/
 
 section AlmostEverywhere
 
@@ -114,7 +118,7 @@ variable {G : Type*} [TopologicalSpace G] [ContinuousENorm G] {W : M → Type*}
 
 variable (I G) in
 /-- A section is locally integrable when its readings in the preferred charts and trivializations
-are locally integrable where they are defined. This uses `MeasureTheory.LocallyIntegrableOn`
+are locally integrable where they are defined. This uses {name}`MeasureTheory.LocallyIntegrableOn`
 chart by chart with the continuous extended norm of the model fibre. -/
 def LocallyIntegrableSection (u : (x : M) → W x) : Prop :=
   ∀ α : M, LocallyIntegrableOn (FirstJetBundle.localRep I G u α)
@@ -129,7 +133,7 @@ theorem locallyIntegrableSection_def {u : (x : M) → W x} :
       (Module.finBasis ℝ E).addHaar :=
   Iff.rfl
 
-/-- The reading of a locally integrable section at `α` is locally integrable where it is
+/-- The reading of a locally integrable section at {lean}`α` is locally integrable where it is
 defined. -/
 theorem LocallyIntegrableSection.locallyIntegrableOn {u : (x : M) → W x}
     (hu : LocallyIntegrableSection I G u) (α : M) :
@@ -147,8 +151,8 @@ theorem LocallyIntegrableSection.locallyIntegrableOn_target {α : M}
     LocallyIntegrableOn (FirstJetBundle.localRep I G u α) c.target (Module.finBasis ℝ E).addHaar :=
   (hu.locallyIntegrableOn α).mono_set (c.target_subset_inter_preimage_baseSet hs hcα)
 
-/-- A section is locally integrable when, at every `α`, its reading agrees with a locally integrable
-function wherever the reading is defined. -/
+/-- A section is locally integrable when, at every {lean}`α`, its reading agrees with a locally
+integrable function wherever the reading is defined. -/
 private theorem LocallyIntegrableSection.of_eq {u : (x : M) → W x} {f : M → E → G}
     (hf : ∀ α, LocallyIntegrableOn (f α)
       ((extChartAt I α).target ∩ (extChartAt I α).symm ⁻¹' (trivializationAt G W α).baseSet)
@@ -178,7 +182,7 @@ theorem _root_.Continuous.locallyIntegrableSection {u : (x : M) → W x}
       ((trivializationAt G W α).open_baseSet.isChartMeasurable (I := I)) α)
 
 variable (I) in
-/-- A continuous function `g : M → G` is a locally integrable section of the trivial bundle. -/
+/-- A continuous function $`g : M \to G` is a locally integrable section of the trivial bundle. -/
 theorem _root_.Continuous.locallyIntegrableSection_trivial {g : M → G} (hg : Continuous g) :
     LocallyIntegrableSection I G (W := Trivial M G) g :=
   Continuous.locallyIntegrableSection I
@@ -229,8 +233,9 @@ open FirstJetBundle (mem_extChartAt_source_of_mem_baseSet)
 variable [IsManifold I 1 M] {α β : M} {D : Set M}
 
 /-- For a real vector bundle with normed model fibre, local integrability in the coordinates at
-`β` implies integrability in those at `α` on a compact subset of the common chart and frame domain.
-The frame changes are continuous linear maps varying continuously up to the boundary. -/
+{lean}`β` implies integrability in those at {lean}`α` on a compact subset of the common chart and
+frame domain. The frame changes are continuous linear maps varying continuously up to the boundary.
+-/
 theorem _root_.IsCompact.integrableOn_localRep_of_locallyIntegrableOn {μ : Measure E}
     [μ.IsAddHaarMeasure] {u : (x : M) → W x} (hD : IsCompact D)
     (hDα : D ⊆ FirstJetBundle.baseSet (H := H) G W α)
@@ -256,10 +261,10 @@ theorem _root_.IsCompact.integrableOn_localRep_of_locallyIntegrableOn {μ : Meas
     (hDα hx)).eq_of_nhds.symm
 
 variable (I G) in
-/-- For a real vector bundle with normed model fibre on a `C¹` manifold, a section is locally
+/-- For a real vector bundle with normed model fibre on a $`C^1` manifold, a section is locally
 integrable if and only if its representatives on an open cover are locally integrable for one
-additive Haar measure on the model. Each `D j` must lie in the common domain of the chart and
-trivialization at `β j`. The frame changes on overlaps are continuous linear maps. -/
+additive Haar measure on the model. Each {lean}`D j` must lie in the common domain of the chart and
+trivialization at $`\beta j`. The frame changes on overlaps are continuous linear maps. -/
 theorem locallyIntegrableSection_iff_of_iUnion_eq_univ {ι : Type*} (β : ι → M) (D : ι → Set M)
     (hD : ∀ j, IsOpen (D j)) (hDβ : ∀ j, D j ⊆ FirstJetBundle.baseSet (H := H) G W (β j))
     (hcover : ⋃ j, D j = univ) (μ : Measure E) [μ.IsAddHaarMeasure] {u : (x : M) → W x} :

@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Alternating
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back alternating sections along smooth bundle maps
 
-A `C^n` section `φ` of the hom bundle `fun x ↦ V₁ x →L[𝕜] V₂ x` is a `C^n` bundle map from `V₁` to
-`V₂` over the identity of the base. It acts covariantly on sections of `V₁` by
-`ContMDiffSection.clmApply`. This file records its contravariant action on alternating sections:
-`ContMDiffSection.compContinuousLinearMap α φ` pulls a section `α` of
-`fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x` back to the section `x ↦ (α x).compContinuousLinearMap (φ x)` of
-`fun x ↦ V₁ x [⋀^ι]→L[𝕜] V₃ x`, and `ContMDiffSection.compContinuousLinearMapLinearMap` bundles
-this as a map that is linear over the `C^n` functions.
+A $`C^n` section $`\varphi` of the hom bundle $`x \mapsto` (continuous $`\Bbbk`-linear maps from
+$`V_1(x)` to $`V_2(x)`) is a $`C^n` bundle map from $`V_1` to $`V_2` over the identity of the base.
+It acts covariantly on sections of $`V_1` by {name}`ContMDiffSection.clmApply`. This file records
+its contravariant action on alternating sections:
+{forward}`ContMDiffSection.compContinuousLinearMap` applied to α and φ pulls a section $`\alpha` of
+$`x \mapsto` (continuous alternating $`\Bbbk`-multilinear maps from $`V_2(x)` to $`V_3(x)` indexed
+by $`\iota`) back to the section $`x \mapsto \alpha(x) \circ \varphi(x)` of $`x \mapsto` (continuous
+alternating $`\Bbbk`-multilinear maps from $`V_1(x)` to $`V_3(x)` indexed by $`\iota`), and
+{forward}`ContMDiffSection.compContinuousLinearMapLinearMap` bundles this as a map that is linear
+over the $`C^n` functions.
 
 The two actions are compatible: evaluating the pulled-back form on sections evaluates the original
-form on their images (`ContMDiffSection.evalAlternating_compContinuousLinearMap`). The pullback is
-functorial for the composition `ContMDiffSection.clmComp` of bundle maps. Pulling back forms along
-bundle maps is how a morphism of vector bundles, for instance a morphism of Lie algebroids, acts
-on cochains.
+form on their images ({forward}`ContMDiffSection.evalAlternating_compContinuousLinearMap`). The
+pullback is functorial for the composition {name}`ContMDiffSection.clmComp` of bundle maps. Pulling
+back forms along bundle maps is how a morphism of vector bundles, for instance a morphism of Lie
+algebroids, acts on cochains.
 -/
 
 public section
@@ -55,9 +61,9 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 
 variable [CharZero 𝕜]
 
-/-- The pullback `x ↦ (α x).compContinuousLinearMap (φ x)` of a `C^n` section `α` of the bundle of
-alternating maps `fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x` along a `C^n` bundle map `φ : V₁ → V₂` over the
-identity. -/
+/-- The pullback {lean}`fun x ↦ (α x).compContinuousLinearMap (φ x)` of a $`C^n` section {lean}`α`
+of the bundle of alternating maps {lean}`fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x` along a $`C^n` bundle map
+$`\varphi : V_1 \to V_2` over the identity. -/
 def compContinuousLinearMap {ι : Type*} [Fintype ι]
     (α : Cₛ^n⟮I; F₂ [⋀^ι]→L[𝕜] F₃, fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x⟯)
     (φ : Cₛ^n⟮I; F₁ →L[𝕜] F₂, fun x ↦ V₁ x →L[𝕜] V₂ x⟯) :
@@ -130,8 +136,8 @@ theorem compContinuousLinearMap_clmId [∀ x, IsTopologicalAddGroup (V₁ x)]
   ext x v
   simp
 
-/-- The `C^n`-linear pullback of `C^n` sections of `fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x` along a `C^n`
-bundle map `φ : V₁ → V₂` over the identity. -/
+/-- The $`C^n`-linear pullback of $`C^n` sections of {lean}`fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x` along a
+$`C^n` bundle map $`\varphi : V_1 \to V_2` over the identity. -/
 def compContinuousLinearMapLinearMap (ι : Type*) [Fintype ι]
     (φ : Cₛ^n⟮I; F₁ →L[𝕜] F₂, fun x ↦ V₁ x →L[𝕜] V₂ x⟯) :
     Cₛ^n⟮I; F₂ [⋀^ι]→L[𝕜] F₃, fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x⟯ →ₗ[C^n⟮I, M; 𝕜⟯]
@@ -146,7 +152,7 @@ theorem compContinuousLinearMapLinearMap_apply {ι : Type*} [Fintype ι]
     (α : Cₛ^n⟮I; F₂ [⋀^ι]→L[𝕜] F₃, fun x ↦ V₂ x [⋀^ι]→L[𝕜] V₃ x⟯) :
     compContinuousLinearMapLinearMap ι φ α = α.compContinuousLinearMap φ := (rfl)
 
-/-- The `C^n`-linear pullback along the identity bundle map is the identity. -/
+/-- The $`C^n`-linear pullback along the identity bundle map is the identity. -/
 @[simp]
 theorem compContinuousLinearMapLinearMap_clmId [∀ x, IsTopologicalAddGroup (V₁ x)]
     [∀ x, ContinuousSMul 𝕜 (V₁ x)] (ι : Type*) [Fintype ι] :
@@ -155,7 +161,7 @@ theorem compContinuousLinearMapLinearMap_clmId [∀ x, IsTopologicalAddGroup (V�
   ext α : 1
   simp
 
-/-- The `C^n`-linear pullback along a composite of bundle maps is the composite of the
+/-- The $`C^n`-linear pullback along a composite of bundle maps is the composite of the
 pullbacks, in the opposite order. -/
 @[simp]
 theorem compContinuousLinearMapLinearMap_clmComp (ι : Type*) [Fintype ι]

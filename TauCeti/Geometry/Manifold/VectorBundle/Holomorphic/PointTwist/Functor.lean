@@ -8,73 +8,80 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.RealSmooth
 public import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and cancellation of point twists
 
-Let `X` be a Riemann surface and `E → X` a complex vector bundle with model fibre `F`. The signed
-point twist `E(±x)` (`TauCeti.signedPointTwistCore`) is glued from the preferred trivializations
-of `E` and the centred chart coordinate at `x`. Its fibre at `z` is the model fibre `F`, read as the
-coordinates of `E z` in the preferred trivialization of `E` at `z`, and its chart `i` differs from
-the chart `i.1` of `E` only by the nowhere-zero scalar `TauCeti.signedPointTwistFactor`.
+Let $`X` be a Riemann surface and $`E \to X` a complex vector bundle with model fibre $`F`. The
+signed point twist $`E(\pm x)` ({name}`TauCeti.signedPointTwistCore`) is glued from the preferred
+trivializations of $`E` and the centred chart coordinate at $`x`. Its fibre at $`z` is the model
+fibre $`F`, read as the coordinates of $`E(z)` in the preferred trivialization of $`E` at $`z`, and
+its chart $`i` differs from the chart $`i_1` of $`E`, where $`i_1 \in X` is the first component
+of $`i`, only by the nowhere-zero scalar {name}`TauCeti.signedPointTwistFactor`.
 
-This file shows that twisting is functorial and that the two opposite twists at `x` cancel.
+This file shows that twisting is functorial and that the two opposite twists at $`x` cancel.
 
-* A family `e z : E z →L[ℂ] E' z` of complex linear fibre maps induces the family
-  `TauCeti.signedPointTwistHom x s e` between the fibres of the twists: `e z` read in the
-  preferred charts of `E` and `E'` at `z`. In every chart `i` of the twists it reads as `e` in the
-  charts `i.1` of `E` and `E'`, because the scalars of the twist commute with the complex linear
-  maps `e z` (`TauCeti.signedPointTwistCore_localTriv_signedPointTwistHom`). In particular its
-  reading in the preferred charts at any point agrees with that of `e` nearby
-  (`TauCeti.inCoordinates_signedPointTwistHom_eventuallyEq`), so it is `C^n` on total spaces when
-  `e` is (`TauCeti.contMDiff_signedPointTwistHom`), for any model of `X` over a subfield `𝕜` of `ℂ`:
-  the real structure of `TauCeti.signedPointTwistCore.contMDiffVectorBundle_real` (`𝓘(ℝ, ℂ)`) and
-  the holomorphic one (`𝓘(ℂ)`).
-* For fibre isomorphisms the twisted maps are isomorphisms `TauCeti.signedPointTwistEquiv`, which
-  respect identities, composition and inverses (`TauCeti.signedPointTwistEquiv_refl`,
-  `TauCeti.signedPointTwistEquiv_trans`, `TauCeti.signedPointTwistEquiv_symm`). A family whose
-  total-space map is `C^n` induces a `C^n` diffeomorphism `E(±x) ≅ E'(±x)`
-  (`TauCeti.signedPointTwistDiffeomorph`).
-* The twist of `E(±x)` with the opposite sign is `E` again: the fibre isomorphism
-  `TauCeti.signedPointTwistCancelEquiv` reads a coordinate of the double twist as a vector of `E`
-  through the preferred chart of `E`. In the preferred charts at any point it is the identity, since
-  the two scalars of the double twist are inverse to each other
-  (`TauCeti.trivializationAt_signedPointTwistCancelEquiv`), so it is a `C^n` diffeomorphism for
-  any model of `X` over any field for which `E` is a `C^n` bundle structure, real or holomorphic
-  (`TauCeti.signedPointTwistCancelDiffeomorph`). The two signs give `E(x)(-x) ≅ E` and
-  `E(-x)(x) ≅ E`.
+* A family $`e(z)`, a continuous $`\mathbb{C}`-linear map from $`E(z)` to $`E'(z)`, of complex
+  linear fibre maps induces the family {forward}`TauCeti.signedPointTwistHom` applied to $`x`, $`s`
+  and $`e` between the fibres of the twists: $`e(z)` read in the preferred charts of $`E` and $`E'`
+  at $`z`. In every chart $`i` of the twists it reads as $`e` in the charts $`i_1` of $`E` and
+  $`E'`, because the scalars of the twist commute with the complex linear maps $`e(z)`
+  ({forward}`TauCeti.signedPointTwistCore_localTriv_signedPointTwistHom`). In particular its reading
+  in the preferred charts at any point agrees with that of $`e` nearby
+  ({forward}`TauCeti.inCoordinates_signedPointTwistHom_eventuallyEq`), so it is $`C^n` on total
+  spaces when $`e` is ({forward}`TauCeti.contMDiff_signedPointTwistHom`), for any model of $`X` over
+  a subfield $`\mathbb{k}` of $`\mathbb{C}`: the real structure of
+  {name}`TauCeti.signedPointTwistCore.contMDiffVectorBundle_real`
+  ($`\mathcal{I}(\mathbb{R}, \mathbb{C})`) and the holomorphic one ($`\mathcal{I}(\mathbb{C})`).
+* For fibre isomorphisms the twisted maps are isomorphisms {forward}`TauCeti.signedPointTwistEquiv`,
+  which respect identities, composition and inverses ({forward}`TauCeti.signedPointTwistEquiv_refl`,
+  {forward}`TauCeti.signedPointTwistEquiv_trans`, {forward}`TauCeti.signedPointTwistEquiv_symm`). A
+  family whose total-space map is $`C^n` induces a $`C^n` diffeomorphism $`E(\pm x) \cong E'(\pm x)`
+  ({forward}`TauCeti.signedPointTwistDiffeomorph`).
+* The twist of $`E(\pm x)` with the opposite sign is $`E` again: the fibre isomorphism
+  {forward}`TauCeti.signedPointTwistCancelEquiv` reads a coordinate of the double twist as a vector
+  of $`E` through the preferred chart of $`E`. In the preferred charts at any point it is the
+  identity, since the two scalars of the double twist are inverse to each other
+  ({forward}`TauCeti.trivializationAt_signedPointTwistCancelEquiv`), so it is a $`C^n`
+  diffeomorphism for any model of $`X` over any field for which $`E` is a $`C^n` bundle structure,
+  real or holomorphic ({forward}`TauCeti.signedPointTwistCancelDiffeomorph`). The two signs give
+  $`E(x)(-x) \cong E` and $`E(-x)(x) \cong E`.
 
 In the proof of the Riemann–Roch formula for real Cauchy–Riemann operators (McDuff–Salamon,
-Theorem C.1.10), a smooth complex line bundle `L` is identified with a twist of the trivial bundle
+Theorem C.1.10), a smooth complex line bundle $`L` is identified with a twist of the trivial bundle
 at the signed zeros of a generic section. Functoriality transports the identification along the
 twists, and cancellation undoes a twist.
 
 ## Main definitions
 
-* `TauCeti.signedPointTwistHom`, `TauCeti.signedPointTwistEquiv`: the fibre maps of the twists
-  induced by fibre maps of the bundles.
-* `TauCeti.signedPointTwistDiffeomorph`: `E ≅ E'` implies `E(±x) ≅ E'(±x)`, as `C^n`
-  diffeomorphisms of total spaces with complex linear fibre maps, for any model `I` of `X` over a
-  subfield `𝕜` of `ℂ` (real for `𝓘(ℝ, ℂ)`, holomorphic for `𝓘(ℂ)`).
-* `TauCeti.signedPointTwistCancelEquiv` and `TauCeti.signedPointTwistCancelDiffeomorph`:
-  `E(x)(-x) ≅ E` and `E(-x)(x) ≅ E`.
+* {forward}`TauCeti.signedPointTwistHom`, {forward}`TauCeti.signedPointTwistEquiv`: the fibre maps
+  of the twists induced by fibre maps of the bundles.
+* {forward}`TauCeti.signedPointTwistDiffeomorph`: $`E \cong E'` implies $`E(\pm x) \cong E'(\pm x)`,
+  as $`C^n` diffeomorphisms of total spaces with complex linear fibre maps, for any model $`I` of
+  $`X` over a subfield $`\mathbb{k}` of $`\mathbb{C}` (real for
+  $`\mathcal{I}(\mathbb{R}, \mathbb{C})`, holomorphic for $`\mathcal{I}(\mathbb{C})`).
+* {forward}`TauCeti.signedPointTwistCancelEquiv` and
+  {forward}`TauCeti.signedPointTwistCancelDiffeomorph`: $`E(x)(-x) \cong E` and $`E(-x)(x) \cong E`.
 
 ## Main results
 
-* `TauCeti.signedPointTwistCore_localTriv_signedPointTwistHom`: in every chart, the twisted map
-  reads as the original one.
-* `TauCeti.contMDiff_signedPointTwistHom`, `TauCeti.contMDiff_signedPointTwistEquiv`: the twisted
-  maps are `C^n` on total spaces.
-* `TauCeti.signedPointTwistEquiv_refl`, `TauCeti.signedPointTwistEquiv_trans`,
-  `TauCeti.signedPointTwistEquiv_symm`: the functor laws.
-* `TauCeti.trivializationAt_signedPointTwistCancelEquiv`: in the preferred charts at any point, the
-  cancellation isomorphism is the identity.
+* {forward}`TauCeti.signedPointTwistCore_localTriv_signedPointTwistHom`: in every chart, the twisted
+  map reads as the original one.
+* {forward}`TauCeti.contMDiff_signedPointTwistHom`,
+  {forward}`TauCeti.contMDiff_signedPointTwistEquiv`: the twisted maps are $`C^n` on total spaces.
+* {forward}`TauCeti.signedPointTwistEquiv_refl`, {forward}`TauCeti.signedPointTwistEquiv_trans`,
+  {forward}`TauCeti.signedPointTwistEquiv_symm`: the functor laws.
+* {forward}`TauCeti.trivializationAt_signedPointTwistCancelEquiv`: in the preferred charts at any
+  point, the cancellation isomorphism is the identity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 1, Section 1
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 1, Section 1
   (divisors and line bundles).
 -/
 
@@ -107,10 +114,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 /-! ### Twisting fibre maps -/
 
 variable (F F') in
-/-- The fibre map of the signed point twists induced by a complex linear fibre map `e z` from `E`
-to `E'`: the fibres of the twists at `z` are, by definition, the model fibres `F` and `F'`, read as
-the coordinates of `E z` and `E' z` in the preferred charts at `z`, and `e z` is read in these
-charts. -/
+/-- The fibre map of the signed point twists induced by a complex linear fibre map {lean}`e z` from
+{lean}`E` to {lean}`E'`: the fibres of the twists at {lean}`z` are, by definition, the model fibres
+{lean}`F` and {lean}`F'`, read as the coordinates of {lean}`E z` and {lean}`E' z` in the preferred
+charts at {lean}`z`, and {lean}`e z` is read in these charts. -/
 def signedPointTwistHom (x : X) (s : Bool) (e : ∀ z, E z →L[ℂ] E' z) (z : X) :
     (signedPointTwistCore F E x s).Fiber z →L[ℂ] (signedPointTwistCore F' E' x s).Fiber z :=
   ContinuousLinearMap.inCoordinates F E F' E' z z z z (e z)
@@ -126,9 +133,9 @@ def signedPointTwistHom (x : X) (s : Bool) (e : ∀ z, E z →L[ℂ] E' z) (z : 
     Trivialization.symmL_apply _ (mem_baseSet_trivializationAt F E z),
     Trivialization.continuousLinearMapAt_apply_of_mem _ _ (mem_baseSet_trivializationAt F' E' z)]
 
-/-- **The twisted map in every chart.** In every chart `i` of the twists, the twisted map reads as
-`e` in the charts `i.1` of `E` and `E'`: both charts of the twists carry the same scalar, which
-commutes with the complex linear map `e z`. -/
+/-- *The twisted map in every chart.* In every chart {lean}`i` of the twists, the twisted map reads
+as {lean}`e` in the charts {lean}`i.1` of {lean}`E` and {lean}`E'`: both charts of the twists carry
+the same scalar, which commutes with the complex linear map {lean}`e z`. -/
 theorem signedPointTwistCore_localTriv_signedPointTwistHom {x : X} {s : Bool} {i : X × Bool}
     {z : X} (hz : z ∈ (trivializationAt F E i.1).baseSet)
     (hz' : z ∈ (trivializationAt F' E' i.1).baseSet) (e : ∀ z, E z →L[ℂ] E' z) (v : F) :
@@ -152,9 +159,9 @@ theorem signedPointTwistCore_localTriv_signedPointTwistHom {x : X} {s : Bool} {i
 /-! ### Twisting fibre isomorphisms -/
 
 variable (F F') in
-/-- The fibre isomorphism of the signed point twists induced by a fibre isomorphism `e z` of `E`
-and `E'`, read in the preferred charts at `z`; its underlying map is `signedPointTwistHom`
-(`TauCeti.coe_signedPointTwistEquiv`). -/
+/-- The fibre isomorphism of the signed point twists induced by a fibre isomorphism {lean}`e z` of
+{lean}`E` and {lean}`E'`, read in the preferred charts at {lean}`z`; its underlying map is
+{name}`signedPointTwistHom` ({forward}`TauCeti.coe_signedPointTwistEquiv`). -/
 def signedPointTwistEquiv (x : X) (s : Bool) (e : ∀ z, E z ≃L[ℂ] E' z) (z : X) :
     (signedPointTwistCore F E x s).Fiber z ≃L[ℂ] (signedPointTwistCore F' E' x s).Fiber z :=
   ((trivializationAt F E z).continuousLinearEquivAt ℂ z
@@ -226,7 +233,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra 𝕜 ℂ]
   {EB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {I : ModelWithCorners 𝕜 EB ℂ}
   {n : ℕ∞ω}
 
-/-- The underlying `𝕜`-vector bundle of a complex vector bundle. -/
+/-- The underlying {lean}`𝕜`-vector bundle of a complex vector bundle. -/
 local instance instVectorBundlePointTwistFunctor {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℂ F] [NormedSpace 𝕜 F] [IsScalarTower 𝕜 ℂ F] {E : X → Type*}
     [∀ z, AddCommGroup (E z)] [∀ z, Module ℂ (E z)] [∀ z, Module 𝕜 (E z)]
@@ -235,10 +242,12 @@ local instance instVectorBundlePointTwistFunctor {F : Type*} [NormedAddCommGroup
     VectorBundle 𝕜 F E :=
   VectorBundle.restrictScalars 𝕜 ℂ F E
 
-/-- **The twisted map in the preferred charts.** Near every point `z₀`, the twisted map read in the
-preferred charts of the twists at `z₀` is `e` read in the preferred charts of `E` and `E'` at `z₀`,
-as `𝕜`-linear maps. This is the chart `(z₀, decide (z₀ = x))` case of
-`TauCeti.signedPointTwistCore_localTriv_signedPointTwistHom`. -/
+/-- *The twisted map in the preferred charts.* Near every point {lean}`z₀`, the twisted map read in
+the preferred charts of the twists at {lean}`z₀` is {lean}`e` read in the preferred charts of
+{lean}`E` and {lean}`E'` at {lean}`z₀`, as {lean}`𝕜`-linear maps. This is the chart
+$`(z_0, \operatorname{decide}(z_0 = x))` case of
+{name}`TauCeti.signedPointTwistCore_localTriv_signedPointTwistHom`.
+-/
 theorem inCoordinates_signedPointTwistHom_eventuallyEq (x : X) (s : Bool) (e : ∀ z, E z →L[ℂ] E' z)
     (z₀ : X) :
     ∀ᶠ z in 𝓝 z₀,
@@ -269,10 +278,11 @@ theorem inCoordinates_signedPointTwistHom_eventuallyEq (x : X) (s : Bool) (e : �
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
 
-/-- **Twisting preserves `C^n` bundle maps.** If a family of complex linear fibre maps
-`e z : E z →L[ℂ] E' z` is `C^n` on total spaces, for a model `I` of `X` over a subfield `𝕜` of `ℂ`
-(`𝓘(ℝ, ℂ)` for the real structure, `𝓘(ℂ)` for the holomorphic one), so is the induced family of
-maps of the signed point twists. -/
+/-- *Twisting preserves $`C^n` bundle maps.* If a family of complex linear fibre maps $`e(z)`, a
+continuous $`\mathbb{C}`-linear map from $`E(z)` to $`E'(z)`, is $`C^n` on total spaces, for a model
+{lean}`I` of {lean}`X` over a subfield {lean}`𝕜` of $`\mathbb{C}`
+($`\mathcal{I}(\mathbb{R}, \mathbb{C})` for the real structure, $`\mathcal{I}(\mathbb{C})` for the
+holomorphic one), so is the induced family of maps of the signed point twists. -/
 theorem contMDiff_signedPointTwistHom (x : X) (s : Bool) {e : ∀ z, E z →L[ℂ] E' z}
     (he : ContMDiff (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F')) n
       fun p : TotalSpace F E ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd)) :
@@ -295,9 +305,9 @@ theorem contMDiff_signedPointTwistHom (x : X) (s : Bool) {e : ∀ z, E z →L[�
   exact ⟨contMDiffAt_id, ((contMDiffAt_hom_bundle _).1 (h z₀)).2.congr_of_eventuallyEq
     (inCoordinates_signedPointTwistHom_eventuallyEq x s e z₀)⟩
 
-/-- **Twisting preserves `C^n` bundle isomorphisms.** If a family of complex fibre isomorphisms is
-`C^n` on total spaces for a model `I` over `𝕜`, so is the induced family of isomorphisms of the
-signed point twists. -/
+/-- *Twisting preserves $`C^n` bundle isomorphisms.* If a family of complex fibre isomorphisms is
+$`C^n` on total spaces for a model {lean}`I` over {lean}`𝕜`, so is the induced family of
+isomorphisms of the signed point twists. -/
 theorem contMDiff_signedPointTwistEquiv (x : X) (s : Bool) {e : ∀ z, E z ≃L[ℂ] E' z}
     (he : ContMDiff (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F')) n
       fun p : TotalSpace F E ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd)) :
@@ -308,11 +318,11 @@ theorem contMDiff_signedPointTwistEquiv (x : X) (s : Bool) {e : ∀ z, E z ≃L[
     contMDiff_signedPointTwistHom x s (e := fun z ↦ (e z : E z →L[ℂ] E' z)) he
 
 variable (F F') in
-/-- **Functoriality of point twists.** A family of complex fibre isomorphisms
-`e z : E z ≃L[ℂ] E' z` whose total-space map is `C^n` for a model `I` over `𝕜` induces a `C^n`
-diffeomorphism `E(±x) ≅ E'(±x)` of the signed point twists, with fibre maps
-`signedPointTwistEquiv`. The inverse is `C^n` because the model fibre has finite dimension over
-`𝕜`. -/
+/-- *Functoriality of point twists.* A family of complex fibre isomorphisms
+{lean}`(e : ∀ z, E z ≃L[ℂ] E' z)` whose total-space map is $`C^n` for a model {lean}`I` over
+{lean}`𝕜` induces a $`C^n` diffeomorphism $`E(\pm x) \cong E'(\pm x)` of the signed point twists,
+with fibre maps {name}`signedPointTwistEquiv`. The inverse is $`C^n` because the model fibre has
+finite dimension over {lean}`𝕜`. -/
 def signedPointTwistDiffeomorph (x : X) (s : Bool) (e : ∀ z, E z ≃L[ℂ] E' z)
     (he : ContMDiff (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F')) n
       fun p : TotalSpace F E ↦ TotalSpace.mk' F' p.proj (e p.proj p.snd)) :
@@ -355,10 +365,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiberBundle F E] [VectorBundle ℂ F E]
 
 variable (F E) in
-/-- The twist of the signed point twist `E(±x)` with the opposite sign is `E` again: the fibre
-isomorphism reads a coordinate of the double twist at `z` as a vector of `E z` through the
-preferred chart of `E` at `z`. For `s = true` this is `E(x)(-x) ≅ E`, for `s = false` it is
-`E(-x)(x) ≅ E`. -/
+/-- The twist of the signed point twist $`E(\pm x)` with the opposite sign is {lean}`E` again: the
+fibre isomorphism reads a coordinate of the double twist at {lean}`z` as a vector of {lean}`E z`
+through the preferred chart of {lean}`E` at {lean}`z`. For {lean}`s = true` this is
+$`E(x)(-x) \cong E`, for {lean}`s = false` it is $`E(-x)(x) \cong E`. -/
 def signedPointTwistCancelEquiv (x : X) (s : Bool) (z : X) :
     (signedPointTwistCore F (signedPointTwistCore F E x s).Fiber x (!s)).Fiber z ≃L[ℂ] E z :=
   ((trivializationAt F E z).continuousLinearEquivAt ℂ z
@@ -373,9 +383,9 @@ def signedPointTwistCancelEquiv (x : X) (s : Bool) (z : X) :
   (rfl)
 
 open Classical in
-/-- The chart `(a, decide (a = x))` of the double twist `E(±x)(∓x)` reads a coordinate `v` at `z`
-as the vector `(trivializationAt F E z).symm z v` read in the chart of `E` at `a`: the scalars
-of the two opposite twists are inverse to each other. -/
+/-- The chart {lean}`(a, decide (a = x))` of the double twist $`E(\pm x)(\mp x)` reads a coordinate
+{lean}`v` at {lean}`z` as the vector {lean}`(trivializationAt F E z).symm z v` read in the chart of
+{lean}`E` at {lean}`a`: the scalars of the two opposite twists are inverse to each other. -/
 theorem signedPointTwistCore_not_localTriv_apply {x a z : X} {s : Bool}
     (hz : z ∈ (signedPointTwistCore F (signedPointTwistCore F E x s).Fiber x (!s)).baseSet
       (a, decide (a = x))) (v : F) :
@@ -398,8 +408,8 @@ theorem signedPointTwistCore_not_localTriv_apply {x a z : X} {s : Bool}
   exact Trivialization.coordChangeL_apply (R := ℂ) _ _ ⟨mem_baseSet_trivializationAt F E z,
     (mem_signedPointTwistCore_baseSet.1 hza).1⟩ v
 
-/-- **The cancellation isomorphism in coordinates.** In the preferred charts of the double twist
-and of `E` at any point `a`, the cancellation isomorphism is the identity. -/
+/-- *The cancellation isomorphism in coordinates.* In the preferred charts of the double twist
+and of {lean}`E` at any point {lean}`a`, the cancellation isomorphism is the identity. -/
 theorem trivializationAt_signedPointTwistCancelEquiv {x a z : X} {s : Bool}
     (hz : z ∈ (trivializationAt F
       (signedPointTwistCore F (signedPointTwistCore F E x s).Fiber x (!s)).Fiber a).baseSet)
@@ -415,12 +425,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 F]
   {n : ℕ∞ω}
 
 variable (F E) in
-/-- **Cancellation of opposite point twists.** The twist of `E(±x)` with the opposite sign is
-isomorphic to `E`, by a `C^n` diffeomorphism of total spaces for any model `I` of `X` over any field
-`𝕜` (for instance `𝓘(ℝ, ℂ)` for the real structure and `𝓘(ℂ)` for the holomorphic one), whose
-fibre maps are the complex linear isomorphisms `signedPointTwistCancelEquiv`: in the preferred
-charts it is the identity. This is `E(x)(-x) ≅ E` for `s = true` and `E(-x)(x) ≅ E` for
-`s = false`. -/
+/-- *Cancellation of opposite point twists.* The twist of $`E(\pm x)` with the opposite sign is
+isomorphic to {lean}`E`, by a $`C^n` diffeomorphism of total spaces for any model {lean}`I` of
+{lean}`X` over any field {lean}`𝕜` (for instance $`\mathcal{I}(\mathbb{R}, \mathbb{C})` for the real
+structure and $`\mathcal{I}(\mathbb{C})` for the holomorphic one), whose fibre maps are the complex
+linear isomorphisms {name}`signedPointTwistCancelEquiv`: in the preferred charts it is the identity.
+This is $`E(x)(-x) \cong E` for {lean}`s = true` and $`E(-x)(x) \cong E` for {lean}`s = false`. -/
 def signedPointTwistCancelDiffeomorph (x : X) (s : Bool) :
     TotalSpace F (signedPointTwistCore F (signedPointTwistCore F E x s).Fiber x (!s)).Fiber
       ≃ₘ^n⟮I.prod 𝓘(𝕜, F), I.prod 𝓘(𝕜, F)⟯ TotalSpace F E where

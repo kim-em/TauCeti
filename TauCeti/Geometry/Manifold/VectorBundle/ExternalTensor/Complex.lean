@@ -8,32 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct.Complex
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth complex external tensor products over real bases
 
-Let `V → M` and `W → N` be finite-rank complex vector bundles over real manifolds whose
-underlying real bundles are `C^n`, for instance Hermitian bundles on which complex elliptic
-operators act. Their complex external tensor product `V ⊠ W` over `M × N`, with fibre
-`V x ⊗[ℂ] W y` over `(x, y)` (`TauCeti.ExternalTensor ℂ V W`), with its real structure obtained by
-restricting scalars, is a `C^n` vector bundle
-(`ContMDiffVectorBundle.externalTensor_restrictScalars`), and the section `(x, y) ↦ s x ⊗ t y` of
-`C^n` sections `s` of `V` and `t` of `W` is `C^n`
-(`TauCeti.ExternalTensor.contMDiff_totalSpace_tmul_complex`), so it is a `C^n` section of `V ⊠ W`
-(`ContMDiffSection.externalTensorComplex`).
+Let $`V \to M` and $`W \to N` be finite-rank complex vector bundles over real manifolds whose
+underlying real bundles are $`C^n`, for instance Hermitian bundles on which complex elliptic
+operators act. Their complex external tensor product $`V \boxtimes W` over $`M \times N`, with fibre
+$`V x \otimes_{\mathbb{C}} W y` over $`(x, y)` ({name}`TauCeti.ExternalTensor` applied to ℂ, $`V`
+and $`W`), with its real structure obtained by restricting scalars, is a $`C^n` vector bundle
+({forward}`ContMDiffVectorBundle.externalTensor_restrictScalars`), and the section
+$`(x, y) \mapsto s x \otimes t y` of $`C^n` sections $`s` of $`V` and $`t` of $`W` is $`C^n`
+({forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_tmul_complex`), so it is a $`C^n` section of
+$`V \boxtimes W` ({forward}`ContMDiffSection.externalTensorComplex`).
 
-The `C^n` structure of `TauCeti.ExternalTensor 𝕜 V W` requires the fibres to be vector spaces
-over the field of the base models, so over real bases it covers only real external tensor
-products. The complex external tensor product is the complex tensor product of the pullbacks of `V`
-and `W` along the two projections, so both statements follow from those for complex tensor products
-over a real base (`ContMDiffVectorBundle.tensorProduct_restrictScalars`,
-`ContMDiff.tmul_section_complex`). They make `V ⊠ W` a smooth complex bundle over the real manifold
-`M × N`, on which the external product of two complex elliptic operators acts.
+The $`C^n` structure of {name}`TauCeti.ExternalTensor` applied to 𝕜, $`V` and $`W` requires the
+fibres to be vector spaces over the field of the base models, so over real bases it covers only real
+external tensor products. The complex external tensor product is the complex tensor product of the
+pullbacks of $`V` and $`W` along the two projections, so both statements follow from those for
+complex tensor products over a real base
+({name}`ContMDiffVectorBundle.tensorProduct_restrictScalars`,
+{name}`ContMDiff.tmul_section_complex`). They make $`V \boxtimes W` a smooth complex bundle over the
+real manifold $`M \times N`, on which the external product of two complex elliptic operators acts.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
-  (the external product of elliptic operators on `V ⊠ W`).
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
+  (the external product of elliptic operators on $`V \boxtimes W`).
 -/
 
 public section
@@ -59,10 +63,11 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [∀ y, TopologicalSpace (W y)] [TopologicalSpace (TotalSpace G W)] [FiberBundle G W]
   [VectorBundle ℂ G W]
 
-/-- **The complex external tensor product of `C^n` complex bundles over real bases is `C^n`.** For
-finite-rank complex vector bundles `V` over `M` and `W` over `N` whose underlying real bundles are
-`C^n`, the complex external tensor product `V ⊠ W` over `M × N`, with its real structure obtained by
-restricting scalars, is a `C^n` vector bundle. -/
+/-- *The complex external tensor product of $`C^n` complex bundles over real bases is $`C^n`.* For
+finite-rank complex vector bundles {lean}`V` over {lean}`M` and {lean}`W` over {lean}`N` whose
+underlying real bundles are $`C^n`, the complex external tensor product $`V \boxtimes W` over
+$`M \times N`, with its real structure obtained by restricting scalars, is a $`C^n` vector bundle.
+-/
 theorem ContMDiffVectorBundle.externalTensor_restrictScalars [∀ x, Module ℝ (V x)]
     [VectorBundle ℝ F V] [∀ y, Module ℝ (W y)] [VectorBundle ℝ G W] [ContMDiffVectorBundle n F V I]
     [ContMDiffVectorBundle n G W J] [∀ p, Module ℝ (ExternalTensor ℂ V W p)]
@@ -74,9 +79,10 @@ theorem ContMDiffVectorBundle.externalTensor_restrictScalars [∀ x, Module ℝ 
   -- which are `C^n` complex bundles over the real manifold `M × N`.
   ContMDiffVectorBundle.tensorProduct_restrictScalars
 
-/-- **External tensor products of `C^n` sections of complex bundles are `C^n`.** For `C^n`
-sections `s` of `V` and `t` of `W`, the section `q ↦ s q.1 ⊗ t q.2` of the complex external
-tensor product `V ⊠ W` is `C^n` as a map into its total space. -/
+/-- *External tensor products of $`C^n` sections of complex bundles are $`C^n`.* For $`C^n` sections
+{lean}`s` of {lean}`V` and {lean}`t` of {lean}`W`, the section
+{lean}`fun q : M × N ↦ s q.1 ⊗ₜ[ℂ] t q.2` of the complex external tensor product $`V \boxtimes W` is
+$`C^n` as a map into its total space. -/
 theorem TauCeti.ExternalTensor.contMDiff_totalSpace_tmul_complex {s : Π x : M, V x}
     {t : Π y : N, W y} (hs : CMDiff n (T% s)) (ht : CMDiff n (T% t)) :
     ContMDiff (I.prod J) ((I.prod J).prod 𝓘(ℝ, ProjectiveTensor ℂ F G)) n
@@ -91,16 +97,17 @@ theorem TauCeti.ExternalTensor.contMDiff_totalSpace_tmul_complex {s : Π x : M, 
     ((Bundle.Pullback.contMDiff_iff _ contMDiff_fst).2 ⟨contMDiff_id, hs.comp contMDiff_fst⟩)
     ((Bundle.Pullback.contMDiff_iff _ contMDiff_snd).2 ⟨contMDiff_id, ht.comp contMDiff_snd⟩)
 
-/-- The **external tensor product** `(x, y) ↦ s x ⊗ t y` of a `C^n` section `s` of the complex
-bundle `V` over `M` and a `C^n` section `t` of the complex bundle `W` over `N`, a `C^n` section of
-the complex external tensor product `V ⊠ W` over `M × N`. It is the complex counterpart, over real
-bases, of `ContMDiffSection.externalTensor`. -/
+/-- The *external tensor product* $`(x, y) \mapsto s x \otimes t y` of a $`C^n` section {lean}`s` of
+the complex bundle {lean}`V` over {lean}`M` and a $`C^n` section {lean}`t` of the complex bundle
+{lean}`W` over {lean}`N`, a $`C^n` section of the complex external tensor product $`V \boxtimes W`
+over $`M \times N`. It is the complex counterpart, over real bases, of
+{name}`ContMDiffSection.externalTensor`. -/
 def ContMDiffSection.externalTensorComplex (s : Cₛ^n⟮I; F, V⟯) (t : Cₛ^n⟮J; G, W⟯) :
     Cₛ^n⟮I.prod J; ProjectiveTensor ℂ F G, ExternalTensor ℂ V W⟯ where
   toFun p := s p.1 ⊗ₜ[ℂ] t p.2
   contMDiff_toFun := ExternalTensor.contMDiff_totalSpace_tmul_complex s.contMDiff t.contMDiff
 
-/-- The complex external tensor product of sections is `(x, y) ↦ s x ⊗ t y`. -/
+/-- The complex external tensor product of sections is $`(x, y) \mapsto s x \otimes t y`. -/
 @[simp]
 theorem ContMDiffSection.externalTensorComplex_apply (s : Cₛ^n⟮I; F, V⟯) (t : Cₛ^n⟮J; G, W⟯)
     (p : M × N) :

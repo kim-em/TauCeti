@@ -11,51 +11,56 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.ContinuousAlternatingMap
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian of a closed two-form
 
-Let `∇` be a smooth torsion-free connection on the tangent bundle, inducing a connection on the
-bundle of two-forms with values in a fixed space `F`. A two-form `φ` is closed exactly when the
-alternation of its covariant derivative vanishes,
-`(∇_u φ)(v, w) - (∇_v φ)(u, w) + (∇_w φ)(u, v) = 0`
-(`CovariantDerivative.mextDeriv_apply_two_of_torsion_eq_zero`). If this holds everywhere,
-it can be differentiated once more: the second covariant derivative satisfies
+Let $`\nabla` be a smooth torsion-free connection on the tangent bundle, inducing a connection on
+the bundle of two-forms with values in a fixed space $`F`. A two-form $`\varphi` is closed exactly
+when the alternation of its covariant derivative vanishes,
+$`(\nabla_u \varphi)(v, w) - (\nabla_v \varphi)(u, w) + (\nabla_w \varphi)(u, v) = 0`
+({name}`CovariantDerivative.mextDeriv_apply_two_of_torsion_eq_zero`). If this holds everywhere, it
+can be differentiated once more: the second covariant derivative satisfies
 
-`∇²φ(a, u)(v, w) - ∇²φ(a, v)(u, w) + ∇²φ(a, w)(u, v) = 0`
+$`\nabla^2\varphi(a, u)(v, w) - \nabla^2\varphi(a, v)(u, w) + \nabla^2\varphi(a, w)(u, v) = 0`
 
-(`CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_apply_alternate_eq_zero`).
-Taking `a = u = eᵢ` in an orthonormal basis and summing, and then commuting the two derivatives
-with the Ricci identity for forms
-(`CovariantDerivative.`
-`secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree`),
-expresses the rough Laplacian `∇*∇φ = -∑ᵢ ∇²φ(eᵢ, eᵢ)` through the derivative of the divergence
-`∑ᵢ (∇_{eᵢ} φ)(eᵢ, ·)` and the curvature `R` of `∇`:
+({forward}`CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_apply_alternate_eq_zero`).
+Taking $`a = u = e_i` in an orthonormal basis and summing, and then commuting the two derivatives
+with the Ricci identity for forms (in {name}`CovariantDerivative`,
+{name (full := CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree)}`secondCovariantDerivative_continuousAlternatingMap_sub_swap_apply_of_isTorsionFree`),
+expresses the rough Laplacian $`\nabla^*\nabla\varphi = -\sum_i \nabla^2\varphi(e_i, e_i)` through
+the derivative of the divergence $`\sum_i (\nabla_{e_i} \varphi)(e_i, \cdot)` and the curvature $`R`
+of $`\nabla`:
 
-`(∇*∇φ)(u, v) = -∑ᵢ (∇²φ(u, eᵢ)(eᵢ, v) - ∇²φ(v, eᵢ)(eᵢ, u))`
-`  + ∑ᵢ (φ(R(eᵢ, u) eᵢ, v) + φ(eᵢ, R(eᵢ, u) v) - φ(R(eᵢ, v) eᵢ, u) - φ(eᵢ, R(eᵢ, v) u))`
+$`(\nabla^*\nabla\varphi)(u, v) = -\sum_i (\nabla^2\varphi(u, e_i)(e_i, v) - \nabla^2\varphi(v, e_i)(e_i, u))`
+$`\quad + \sum_i (\varphi(R(e_i, u) e_i, v) + \varphi(e_i, R(e_i, u) v) - \varphi(R(e_i, v) e_i, u) - \varphi(e_i, R(e_i, v) u))`
 
-(`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`). For the
-Levi-Civita connection of an oriented Riemannian manifold and a real two-form, the first sum is
-`d d* φ` (`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`), so this
-is the Weitzenböck formula `Δ φ = ∇*∇φ + ℛ φ` for closed two-forms, on which the Hodge Laplacian
-`Δ = d d* + d* d` reduces to `d d*`. It applies for instance to the curvature form of a
-connection on a line bundle, which is closed by the Bianchi identity, and whose codifferential is
-prescribed by a curvature equation.
+({forward}`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`).
+For the Levi-Civita connection of an oriented Riemannian manifold and a real two-form, the first sum
+is $`d d^* \varphi`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Codifferential.Weitzenbock")}`TauCeti.SmoothForm.mextDerivₗ_codifferential_apply_eq_roughLaplacian_sub`),
+so this is the Weitzenböck formula
+$`\Delta(\varphi) = \nabla\cdot\nabla\varphi + \mathcal{R}(\varphi)` for closed two-forms, on which
+the Hodge Laplacian $`\Delta = d d^* + d^* d` reduces to $`d d^*`. It applies for instance to the
+curvature form of a connection on a line bundle, which is closed by the Bianchi identity, and whose
+codifferential is prescribed by a curvature equation.
 
 ## Main results
 
-* `CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_apply_alternate_eq_zero`:
+* {forward}`CovariantDerivative.secondCovariantDerivative_continuousAlternatingMap_apply_alternate_eq_zero`:
   the alternation of the second covariant derivative of a closed two-form vanishes.
-* `CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`: the
-  Weitzenböck identity for a closed two-form.
+* {forward}`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`:
+  the Weitzenböck identity for a closed two-form.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, third edition, GTM 171, Springer, 2016 (the Bochner
+* P. Petersen, _Riemannian Geometry_, third edition, GTM 171, Springer, 2016 (the Bochner
   technique and the Weitzenböck formula for forms).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
-  Chapter II (the Weitzenböck formula `Δ = ∇*∇ + ℛ` on the exterior bundle).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989, Chapter II
+  (the Weitzenböck formula $`\Delta = \nabla\cdot\nabla + \mathcal{R}` on the exterior bundle).
 -/
 
 public noncomputable section
@@ -73,10 +78,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ContMDiffCovariantDerivative covT ∞] {φ : TauCeti.RoughForm I M F 2}
 
 omit [FiniteDimensional ℝ F] in
-/-- **The second covariant derivative of a closed two-form is closed in its last three slots.**
-For a smooth torsion-free connection `∇` on the tangent bundle and a smooth two-form `φ` with
-values in `F` which is closed everywhere, the second covariant derivative for the induced
-connection satisfies `∇²φ(a, u)(v, w) - ∇²φ(a, v)(u, w) + ∇²φ(a, w)(u, v) = 0`. -/
+/-- *The second covariant derivative of a closed two-form is closed in its last three slots.* For a
+smooth torsion-free connection $`\nabla` on the tangent bundle and a smooth two-form {lean}`φ` with
+values in {lean}`F` which is closed everywhere, the second covariant derivative for the induced
+connection satisfies
+$`\nabla^2\varphi(a, u)(v, w) - \nabla^2\varphi(a, v)(u, w) + \nabla^2\varphi(a, w)(u, v) = 0`. -/
 theorem secondCovariantDerivative_continuousAlternatingMap_apply_alternate_eq_zero
     (ht : covT.IsTorsionFree)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F)) ∞
@@ -136,16 +142,18 @@ theorem secondCovariantDerivative_continuousAlternatingMap_apply_alternate_eq_ze
   have h₃ := hc x (U x) (V x) (covT W x a)
   linear_combination (norm := module) h0 - h₁ - h₂ - h₃
 
-/-- **The Weitzenböck identity for a closed two-form.** Let `∇` be a smooth torsion-free connection
-on the tangent bundle of a Riemannian manifold, with curvature `R`, and let `φ` be a smooth
-two-form with values in `F` which is closed everywhere. In every orthonormal basis `(eᵢ)` of the
-tangent space at `x`, the rough Laplacian of `φ` for the induced connection on two-forms is
+/-- *The Weitzenböck identity for a closed two-form.* Let $`\nabla` be a smooth torsion-free
+connection on the tangent bundle of a Riemannian manifold, with curvature $`R`, and let {lean}`φ` be
+a smooth two-form with values in {lean}`F` which is closed everywhere. In every orthonormal basis
+$`(e_i)` of the tangent space at {lean}`x`, the rough Laplacian of {lean}`φ` for the induced
+connection on two-forms is
 
-`(∇*∇φ)(u, v) = -∑ᵢ (∇²φ(u, eᵢ)(eᵢ, v) - ∇²φ(v, eᵢ)(eᵢ, u))`
-`  + ∑ᵢ (φ(R(eᵢ, u) eᵢ, v) + φ(eᵢ, R(eᵢ, u) v) - φ(R(eᵢ, v) eᵢ, u) - φ(eᵢ, R(eᵢ, v) u))`.
+$`(\nabla^*\nabla\varphi)(u, v) = -\sum_i (\nabla^2\varphi(u, e_i)(e_i, v) - \nabla^2\varphi(v, e_i)(e_i, u))`
+$`\quad + \sum_i (\varphi(R(e_i, u) e_i, v) + \varphi(e_i, R(e_i, u) v) - \varphi(R(e_i, v) e_i, u) - \varphi(e_i, R(e_i, v) u))`.
 
 The first sum is minus the alternation of the covariant derivative of the divergence
-`∑ᵢ (∇_{eᵢ} φ)(eᵢ, ·)`, so for the Levi-Civita connection it is `d d* φ`. -/
+$`\sum_i (\nabla_{e_i} \varphi)(e_i, \cdot)`, so for the Levi-Civita connection it is
+$`d d^* \varphi`. -/
 theorem roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)] (ht : covT.IsTorsionFree)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F)) ∞

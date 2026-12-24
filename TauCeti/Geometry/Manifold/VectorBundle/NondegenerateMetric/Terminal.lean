@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 public import TauCeti.Analysis.Calculus.IteratedFDeriv.Terminal
 import TauCeti.Analysis.Calculus.IteratedFDeriv.PointwiseConvergence
 
+set_option doc.verso true
+
 /-!
 # Smooth limits of nondegenerate metric coefficients
 
@@ -19,7 +21,7 @@ the limit. This does not assert nondegeneracy of the limiting field.
 
 ## References
 
-* John Morgan and Gang Tian, *Ricci Flow and the Poincaré Conjecture*,
+* John Morgan and Gang Tian, _Ricci Flow and the Poincaré Conjecture_,
   Clay Mathematics Monographs 3, 2007.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

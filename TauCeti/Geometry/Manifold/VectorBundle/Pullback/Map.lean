@@ -8,39 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 
 import TauCeti.Topology.FiberBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback bundles along a diffeomorphism of the new base
 
-Let `E` be a fibre bundle over `B`, let `g : B' → B` be a `C^n` map, and let `Φ : B'' ≃ B'` be a
-`C^n` diffeomorphism. Any map `f : B'' → B` with `g ∘ Φ = f` gives two pullback bundles,
-`f *ᵖ E` over `B''` and `g *ᵖ E` over `B'`, with the same fibres `E (f x) = E (g (Φ x))`. The map
-`⟨x, v⟩ ↦ ⟨Φ x, v⟩` of total spaces is a `C^n` diffeomorphism
-(`Bundle.Pullback.mapDiffeomorph`). It lies over `Φ`
-(`Bundle.Pullback.proj_mapDiffeomorph`) and commutes with the canonical maps to the total space
-of `E` (`Bundle.Pullback.lift_mapDiffeomorph`); these two properties determine it, by
-`Bundle.Pullback.totalSpace_ext`.
+Let $`E` be a fibre bundle over $`B`, let $`g : B' \to B` be a $`C^n` map, and let
+$`\Phi : B'' \simeq B'` be a $`C^n` diffeomorphism. Any map $`f : B'' \to B` with
+$`g \circ \Phi = f` gives two pullback bundles, {forward_lean}`f *ᵖ E` over $`B''` and
+{forward_lean}`g *ᵖ E` over $`B'`, with the same fibres $`E(f(x)) = E(g(\Phi(x)))`. The map
+$`\langle x, v\rangle \mapsto \langle\Phi x, v\rangle` of total spaces is a $`C^n` diffeomorphism
+({forward}`Bundle.Pullback.mapDiffeomorph`). It lies over $`\Phi`
+({forward}`Bundle.Pullback.proj_mapDiffeomorph`) and commutes with the canonical maps to the total
+space of $`E` ({forward}`Bundle.Pullback.lift_mapDiffeomorph`); these two properties determine it,
+by {name}`Bundle.Pullback.totalSpace_ext`.
 
-The equation `g ∘ Φ = f` is a hypothesis, not a definitional equality. This lets a bundle pulled
-back along one natural projection be compared with a bundle pulled back along another one that
-agrees with it only up to a diffeomorphism of the bases. An example is the projection of an
-associated bundle `M ×_G (G ⧸ K) → M ⧸ G` and the projection `M ⧸ K → M ⧸ G` of orbit spaces.
+The equation $`g \circ \Phi = f` is a hypothesis, not a definitional equality. This lets a bundle
+pulled back along one natural projection be compared with a bundle pulled back along another one
+that agrees with it only up to a diffeomorphism of the bases. An example is the projection of an
+associated bundle $`M \times_G (G / K) \to M / G` and the projection $`M / K \to M / G` of orbit
+spaces.
 
 ## Main definitions
 
-* `Bundle.Pullback.mapDiffeomorph`: the diffeomorphism `f *ᵖ E ≃ g *ᵖ E` of total spaces over a
-  diffeomorphism `Φ` of the bases, when `g ∘ Φ = f`.
+* {forward}`Bundle.Pullback.mapDiffeomorph`: the diffeomorphism
+  $`f \mathbin{{*}^{\mathrm{p}}} E \simeq g \mathbin{{*}^{\mathrm{p}}} E` of total spaces over a
+  diffeomorphism $`\Phi` of the bases, when $`g \circ \Phi = f`.
 
 ## Main results
 
-* `Bundle.Pullback.proj_mapDiffeomorph`, `Bundle.Pullback.lift_mapDiffeomorph`,
-  `Bundle.Pullback.proj_mapDiffeomorph_symm`, `Bundle.Pullback.lift_mapDiffeomorph_symm`: the
-  diffeomorphism and its inverse lie over `Φ` and `Φ⁻¹` and commute with the canonical maps to the
-  total space of `E`.
+* {forward}`Bundle.Pullback.proj_mapDiffeomorph`, {forward}`Bundle.Pullback.lift_mapDiffeomorph`,
+  {forward}`Bundle.Pullback.proj_mapDiffeomorph_symm`,
+  {forward}`Bundle.Pullback.lift_mapDiffeomorph_symm`: the diffeomorphism and its inverse lie over
+  $`\Phi` and $`\Phi^{-1}` and commute with the canonical maps to the total space of $`E`.
 
 ## References
 
-* D. Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+* D. Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 2 (induced bundles).
 -/
 
@@ -55,8 +61,9 @@ section Aux
 
 variable {F B B' B'' : Type*} {E : B → Type*}
 
-/-- The map `⟨x, v⟩ ↦ ⟨φ x, v⟩` from `f *ᵖ E` to `g *ᵖ E` over a map `φ` with `g ∘ φ = f`, the
-fibre `E (f x)` being identified with `E (g (φ x))` along this equation. -/
+/-- The map $`\langle x, v\rangle \mapsto \langle\varphi x, v\rangle` from {lean}`f *ᵖ E` to
+{lean}`g *ᵖ E` over a map {lean}`φ` with $`g \circ \varphi = f`, the fibre $`E(f(x))` being
+identified with $`E(g(\varphi(x)))` along this equation. -/
 private def mapAux (φ : B'' → B') (f : B'' → B) (g : B' → B) (h : ∀ x, g (φ x) = f x)
     (p : TotalSpace F (f *ᵖ E)) : TotalSpace F (g *ᵖ E) :=
   ⟨φ p.proj, cast (congrArg E (h p.proj).symm) p.snd⟩
@@ -89,12 +96,13 @@ private theorem contMDiff_mapAux {φ : B'' → B'} (hφ : ContMDiff IB'' IB' n �
   exact (contMDiff_lift f hf).congr fun p ↦ lift_mapAux φ f g h p
 
 variable (E) in
-/-- **Pulling back along a diffeomorphism of the new base.** For a diffeomorphism
-`Φ : B'' ≃ B'`, a `C^n` map `g : B' → B` and a map `f : B'' → B` with `g ∘ Φ = f`, the map
-`⟨x, v⟩ ↦ ⟨Φ x, v⟩` is a `C^n` diffeomorphism from the total space of `f *ᵖ E` onto that of
-`g *ᵖ E`, the fibre `E (f x)` being identified with `E (g (Φ x))` along the equation. It lies over
-`Φ` (`Bundle.Pullback.proj_mapDiffeomorph`) and commutes with the canonical maps to the total
-space of `E` (`Bundle.Pullback.lift_mapDiffeomorph`). -/
+/-- *Pulling back along a diffeomorphism of the new base.* For a diffeomorphism
+$`\Phi : B'' \simeq B'`, a $`C^n` map $`g : B' \to B` and a map $`f : B'' \to B` with
+$`g \circ \Phi = f`, the map $`\langle x, v\rangle \mapsto \langle\Phi x, v\rangle` is a $`C^n`
+diffeomorphism from the total space of {lean}`f *ᵖ E` onto that of {lean}`g *ᵖ E`, the fibre
+$`E(f(x))` being identified with $`E(g(\Phi(x)))` along the equation. It lies over {lean}`Φ`
+({forward}`Bundle.Pullback.proj_mapDiffeomorph`) and commutes with the canonical maps to the total
+space of {lean}`E` ({forward}`Bundle.Pullback.lift_mapDiffeomorph`). -/
 def mapDiffeomorph (Φ : B'' ≃ₘ^n⟮IB'', IB'⟯ B') {f : L} {g : K} (hg : ContMDiff IB' IB n g)
     (h : ∀ x, g (Φ x) = f x) :
     TotalSpace F ((f : B'' → B) *ᵖ E) ≃ₘ^n⟮IB''.prod 𝓘(𝕜, F), IB'.prod 𝓘(𝕜, F)⟯
@@ -110,27 +118,30 @@ def mapDiffeomorph (Φ : B'' ≃ₘ^n⟮IB'', IB'⟯ B') {f : L} {g : K} (hg : C
 variable (Φ : B'' ≃ₘ^n⟮IB'', IB'⟯ B') {f : L} {g : K} (hg : ContMDiff IB' IB n g)
   (h : ∀ x, g (Φ x) = f x)
 
-/-- The diffeomorphism `f *ᵖ E ≃ g *ᵖ E` lies over `Φ`. -/
+/-- The diffeomorphism $`f \mathbin{{*}^{\mathrm{p}}} E \simeq g \mathbin{{*}^{\mathrm{p}}} E` lies
+over {lean}`Φ`. -/
 @[simp]
 theorem proj_mapDiffeomorph (p : TotalSpace F ((f : B'' → B) *ᵖ E)) :
     (mapDiffeomorph E Φ hg h p).proj = Φ p.proj :=
   (rfl)
 
-/-- The diffeomorphism `f *ᵖ E ≃ g *ᵖ E` commutes with the canonical maps to the total space
-of `E`. -/
+/-- The diffeomorphism $`f \mathbin{{*}^{\mathrm{p}}} E \simeq g \mathbin{{*}^{\mathrm{p}}} E`
+commutes with the canonical maps to the total space of {lean}`E`. -/
 @[simp]
 theorem lift_mapDiffeomorph (p : TotalSpace F ((f : B'' → B) *ᵖ E)) :
     Pullback.lift g (mapDiffeomorph E Φ hg h p) = Pullback.lift f p :=
   lift_mapAux Φ f g h p
 
-/-- The inverse diffeomorphism `g *ᵖ E ≃ f *ᵖ E` lies over `Φ⁻¹`. -/
+/-- The inverse diffeomorphism
+$`g \mathbin{{*}^{\mathrm{p}}} E \simeq f \mathbin{{*}^{\mathrm{p}}} E` lies over $`\Phi^{-1}`. -/
 @[simp]
 theorem proj_mapDiffeomorph_symm (q : TotalSpace F ((g : B' → B) *ᵖ E)) :
     ((mapDiffeomorph E Φ hg h).symm q).proj = Φ.symm q.proj :=
   (rfl)
 
-/-- The inverse diffeomorphism `g *ᵖ E ≃ f *ᵖ E` commutes with the canonical maps to the total
-space of `E`. -/
+/-- The inverse diffeomorphism
+$`g \mathbin{{*}^{\mathrm{p}}} E \simeq f \mathbin{{*}^{\mathrm{p}}} E` commutes with the canonical
+maps to the total space of {lean}`E`. -/
 @[simp]
 theorem lift_mapDiffeomorph_symm (q : TotalSpace F ((g : B' → B) *ᵖ E)) :
     Pullback.lift f ((mapDiffeomorph E Φ hg h).symm q) = Pullback.lift g q :=

@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # The smooth constant metric on a trivial bundle
 
@@ -27,7 +29,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   (M : Type*) [TopologicalSpace M] [ChartedSpace H M]
   (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The constant real inner product on a trivial bundle, as a bundled `C^n` Riemannian metric. -/
+/-- The constant real inner product on a trivial bundle, as a bundled $`C^n` Riemannian metric. -/
 def contMDiffRiemannianMetric : ContMDiffRiemannianMetric I n F (Trivial M F) :=
   let h := (ContinuousLinearEquiv.refl ℝ F).mem_setOfPred_symm_pos_isVonNBounded_of_inner
     (g := innerSL ℝ) (fun _ _ ↦ rfl)

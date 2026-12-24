@@ -9,86 +9,101 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a holomorphic vector bundle at a point
 
-Let `X` be a complex curve, that is a manifold modelled on `𝓘(ℂ)`, let `E → X` be a vector bundle
-with model fibre `F` whose transition functions are `C^n` over `𝓘(ℂ)`, and let `x : X`. The point
-twist `E(x)` is glued from two pieces: over `X \ {x}` it is `E`, and over the source of the chart
-`chartAt ℂ x` its local frames are those of `E` divided by the centred chart coordinate
-`z ↦ φ z - φ x`, where `φ = chartAt ℂ x`. Its local sections are the sections of `E` with at most a
-simple pole at `x`. For `n = ∞`, or `n = ω`, it is a holomorphic bundle; for a holomorphic line
-bundle `L` it is the line bundle `L(x) = L ⊗ 𝒪(x)`.
+Let $`X` be a complex curve, that is a manifold modelled on $`\mathcal{I}(\mathbb{C})`, let
+$`E \to X` be a vector bundle with model fibre $`F` whose transition functions are $`C^n` over
+$`\mathcal{I}(\mathbb{C})`, and let $`x : X`. The point twist $`E(x)` is glued from two pieces: over
+$`X \setminus \{x\}` it is $`E`, and over the source of the chart
+$`\operatorname{chartAt}(\mathbb{C}, x)` its local frames are those of $`E` divided by the centred
+chart coordinate $`z \mapsto \varphi z - \varphi x`, where
+$`\varphi = \operatorname{chartAt}(\mathbb{C}, x)`. Its local sections are the sections of $`E` with
+at most a simple pole at $`x`. For $`n = \infty`, or $`n = \omega`, it is a holomorphic bundle; for
+a holomorphic line bundle $`L` it is the line bundle $`L(x) = L \otimes \mathcal{O}(x)`.
 
-The construction is Mathlib's `VectorBundleCore` gluing. The charts are indexed by `X × Bool`:
-the chart `(y, b)` is the preferred trivialization of `E` at `y`, restricted to the complement
-of `x` if `b = false` and to the source of `φ` if `b = true`. The coordinate changes are those of
-the preferred trivializations of `E`, multiplied by the scalar `TauCeti.pointTwistFactor`, which
-is `φ z - φ x` from the outer piece to the chart disc and its inverse in the other direction. No
-second line-bundle carrier is introduced, and the model fibre may have any rank. The same gluing
-with the reversed scalar, `TauCeti.signedPointTwistFactor x false`, gives the negative point twist
-`E(-x)`, so both twists are the two cases of the signed core `TauCeti.signedPointTwistCore`.
+The construction is Mathlib's {name}`VectorBundleCore` gluing. The charts are indexed by
+{forward_lean}`X × Bool`: the chart $`(y, b)` is the preferred trivialization of $`E` at $`y`,
+restricted to the complement of $`x` if {forward_lean}`b = false` and to the source of $`\varphi` if
+{forward_lean}`b = true`. The coordinate changes are those of the preferred trivializations of $`E`,
+multiplied by the scalar {forward}`TauCeti.pointTwistFactor`, which is $`\varphi z - \varphi x` from
+the outer piece to the chart disc and its inverse in the other direction. No second line-bundle
+carrier is introduced, and the model fibre may have any rank. The same gluing with the reversed
+scalar, {forward}`TauCeti.signedPointTwistFactor` applied to $`x` and {lean}`false`, gives the
+negative point twist $`E(-x)`, so both twists are the two cases of the signed core
+{forward}`TauCeti.signedPointTwistCore`.
 
-Multiplication by the canonical section of `𝒪(x)` is the fibre map `TauCeti.pointTwistMul` from
-the fibre of `E` at `z` to the fibre of `E(x)` at `z`. It is an isomorphism off `x`, with inverse
-`TauCeti.pointTwistDiv`, and zero at `x` (`TauCeti.pointTwistMul_eq_zero_iff`); it sends
-continuous sections to continuous sections and `C^n` sections to `C^n` sections. The canonical
-section `TauCeti.pointTwistSection` of `𝒪(x)`, the twist of the trivial line bundle, is its value
-on the constant section `1`. It vanishes exactly at `x`, and in the chart of `𝒪(x)` at `x` it is
-the centred chart coordinate, so its zero is simple.
+Multiplication by the canonical section of $`\mathcal{O}(x)` is the fibre map
+{forward}`TauCeti.pointTwistMul` from the fibre of $`E` at $`z` to the fibre of $`E(x)` at $`z`. It
+is an isomorphism off $`x`, with inverse {forward}`TauCeti.pointTwistDiv`, and zero at $`x`
+({forward}`TauCeti.pointTwistMul_eq_zero_iff`); it sends continuous sections to continuous sections
+and $`C^n` sections to $`C^n` sections. The canonical section {forward}`TauCeti.pointTwistSection`
+of $`\mathcal{O}(x)`, the twist of the trivial line bundle, is its value on the constant section
+$`1`. It vanishes exactly at $`x`, and in the chart of $`\mathcal{O}(x)` at $`x` it is the centred
+chart coordinate, so its zero is simple.
 
-A section `τ` of `E(x)` is read as the section `z ↦ pointTwistDiv F E x z (τ z)` of `E`; as for the
-divisor sheaves `TauCeti.RiemannSurface.divisorSections`, this section is normalized to zero at the
-allowed pole. Its leading coefficient `z ↦ pointTwistPoleMul F E x z (τ z)` is that section
-multiplied by `φ z - φ x` off `x`, and reads `τ x` in the chart of `E` at `x`. The section `τ` is
-`C^n` exactly when the first is `C^n` off `x` and the second is `C^n` at `x`
-(`TauCeti.contMDiff_pointTwist_section_iff`). Conversely, `TauCeti.pointTwistOfPole` builds a
-`C^n` section of `E(x)` from every section of `E` that is `C^n` off `x` and whose product with
-`φ z - φ x` extends to a section `C^n` at `x`. The regularity proof appears in
-`PointTwist.Iterate` as the simple-pole case of the iterated lift
-(`TauCeti.contMDiff_pointTwistOfPole`). Thus the holomorphic sections of `L(x)` are the
-sections of `L` with at most a simple pole at `x`.
+A section $`\tau` of $`E(x)` is read as the section
+$`z \mapsto \operatorname{pointTwistDiv}(F, E, x, z, \tau(z))` of $`E`; as for the divisor sheaves
+{name (scope := "TauCeti.Analysis.Complex.RiemannSurface.Divisor.Sheaf")}`TauCeti.RiemannSurface.divisorSections`,
+this section is normalized to zero at the allowed pole. Its leading coefficient
+$`z \mapsto \operatorname{pointTwistPoleMul}(F, E, x, z, \tau(z))` is that section multiplied by
+$`\varphi z - \varphi x` off $`x`, and reads $`\tau x` in the chart of $`E` at $`x`. The section
+$`\tau` is $`C^n` exactly when the first is $`C^n` off $`x` and the second is $`C^n` at $`x`
+({forward}`TauCeti.contMDiff_pointTwist_section_iff`). Conversely,
+{forward}`TauCeti.pointTwistOfPole` builds a $`C^n` section of $`E(x)` from every section of $`E`
+that is $`C^n` off $`x` and whose product with $`\varphi z - \varphi x` extends to a section $`C^n`
+at $`x`. The regularity proof appears in the companion PointTwist.Iterate module as the simple-pole
+case of the iterated lift
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Iterate")}`TauCeti.contMDiff_pointTwistOfPole`).
+Thus the holomorphic sections of $`L(x)` are the sections of $`L` with at most a simple pole at
+$`x`.
 
 In the proof of the Riemann–Roch theorem for holomorphic line bundles over a closed Riemann
 surface (McDuff–Salamon, Theorem C.1.10), twisting at a point raises the degree by one, so the
 theorem for every degree follows from the theorem for one degree once the Cauchy–Riemann
-operators of `L` and `L(x)` are compared. The canonical section and the section comparison of
+operators of $`L` and $`L(x)` are compared. The canonical section and the section comparison of
 this file are the bundle-level input to that comparison.
 
 ## Main definitions
 
-* `TauCeti.pointTwistCoord`: the chart coordinate at `x`, centred at `x`.
-* `TauCeti.pointTwistFactor`: the scalar transition function of the two-set cover.
-* `TauCeti.signedPointTwistFactor`: the scalar transition function or its reverse, by sign.
-* `TauCeti.signedPointTwistCore`: the coordinate core of the point twist `E(x)` or, for the
-  negative sign, of `E(-x)`.
-* `TauCeti.pointTwistCore`: the coordinate core of the point twist `E(x)`.
-* `TauCeti.pointTwistMul`, `TauCeti.pointTwistDiv` and `TauCeti.pointTwistPoleMul`: fibrewise
-  multiplication by the canonical section, its inverse off `x`, and the leading coefficient.
-* `TauCeti.pointTwistOfPole`: the section of the point twist defined by a section of `E` with at
-  most a simple pole at `x`.
-* `TauCeti.pointTwistSection`: the canonical section of `𝒪(x)`.
+* {forward}`TauCeti.pointTwistCoord`: the chart coordinate at $`x`, centred at $`x`.
+* {forward}`TauCeti.pointTwistFactor`: the scalar transition function of the two-set cover.
+* {forward}`TauCeti.signedPointTwistFactor`: the scalar transition function or its reverse, by sign.
+* {forward}`TauCeti.signedPointTwistCore`: the coordinate core of the point twist $`E(x)` or, for
+  the negative sign, of $`E(-x)`.
+* {forward}`TauCeti.pointTwistCore`: the coordinate core of the point twist $`E(x)`.
+* {forward}`TauCeti.pointTwistMul`, {forward}`TauCeti.pointTwistDiv` and
+  {forward}`TauCeti.pointTwistPoleMul`: fibrewise multiplication by the canonical section, its
+  inverse off $`x`, and the leading coefficient.
+* {forward}`TauCeti.pointTwistOfPole`: the section of the point twist defined by a section of $`E`
+  with at most a simple pole at $`x`.
+* {forward}`TauCeti.pointTwistSection`: the canonical section of $`\mathcal{O}(x)`.
 
 ## Main results
 
-* `TauCeti.pointTwistMul_eq_zero_iff` and `TauCeti.pointTwistDiv_eq_zero_iff`: the zeros of the
-  fibre maps.
-* `TauCeti.signedPointTwistCore.isContMDiff`: the point twist of a `C^n` bundle, of either sign, is
-  a `C^n` bundle; for `n = ∞` over `𝓘(ℂ)` this is its holomorphic structure.
-* `TauCeti.continuous_pointTwistMul_section` and `TauCeti.contMDiff_pointTwistMul_section`:
-  multiplication by the canonical section preserves continuous and `C^n` sections.
-* `TauCeti.contMDiff_pointTwist_section_iff`: the `C^n`
-  sections of the twist are the sections of `E` with at most a simple pole at `x`.
-* `TauCeti.contMDiff_pointTwistSection`, `TauCeti.pointTwistSection_eq_zero_iff` and
-  `TauCeti.pointTwistCore_localTriv_pointTwistSection`: the canonical section of `𝒪(x)` is
-  holomorphic and vanishes exactly at `x`, to first order.
+* {forward}`TauCeti.pointTwistMul_eq_zero_iff` and {forward}`TauCeti.pointTwistDiv_eq_zero_iff`: the
+  zeros of the fibre maps.
+* {forward}`TauCeti.signedPointTwistCore.isContMDiff`: the point twist of a $`C^n` bundle, of either
+  sign, is a $`C^n` bundle; for $`n = \infty` over $`\mathcal{I}(\mathbb{C})` this is its
+  holomorphic structure.
+* {forward}`TauCeti.continuous_pointTwistMul_section` and
+  {forward}`TauCeti.contMDiff_pointTwistMul_section`: multiplication by the canonical section
+  preserves continuous and $`C^n` sections.
+* {forward}`TauCeti.contMDiff_pointTwist_section_iff`: the $`C^n`
+  sections of the twist are the sections of $`E` with at most a simple pole at $`x`.
+* {forward}`TauCeti.contMDiff_pointTwistSection`, {forward}`TauCeti.pointTwistSection_eq_zero_iff`
+  and {forward}`TauCeti.pointTwistCore_localTriv_pointTwistSection`: the canonical section of
+  $`\mathcal{O}(x)` is holomorphic and vanishes exactly at $`x`, to first order.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 1, Section 1
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 1, Section 1
   (divisors and line bundles).
 -/
 
@@ -105,7 +120,7 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X]
 
 /-! ### The two-set cover and its scalar cocycle -/
 
-/-- The chart coordinate at `x`, centred so that it vanishes at `x`. -/
+/-- The chart coordinate at {lean}`x`, centred so that it vanishes at {lean}`x`. -/
 def pointTwistCoord (x z : X) : ℂ := chartAt ℂ x z - chartAt ℂ x x
 
 theorem pointTwistCoord_apply (x z : X) : pointTwistCoord x z = chartAt ℂ x z - chartAt ℂ x x :=
@@ -114,7 +129,7 @@ theorem pointTwistCoord_apply (x z : X) : pointTwistCoord x z = chartAt ℂ x z 
 @[simp] theorem pointTwistCoord_self (x : X) : pointTwistCoord x x = 0 :=
   sub_self (chartAt ℂ x x)
 
-/-- On the source of the chart at `x`, the centred coordinate vanishes only at `x`. -/
+/-- On the source of the chart at {lean}`x`, the centred coordinate vanishes only at {lean}`x`. -/
 theorem pointTwistCoord_eq_zero_iff {x z : X} (hz : z ∈ (chartAt ℂ x).source) :
     pointTwistCoord x z = 0 ↔ z = x := by
   refine ⟨fun h ↦ (chartAt ℂ x).injOn hz (mem_chart_source ℂ x) (sub_eq_zero.1 h), ?_⟩
@@ -125,8 +140,8 @@ theorem pointTwistCoord_ne_zero {x z : X} (hz : z ∈ (chartAt ℂ x).source) (h
     pointTwistCoord x z ≠ 0 :=
   (pointTwistCoord_eq_zero_iff hz).not.2 hzx
 
-/-- The two open sets covering `X` used to twist at `x`: the complement of `x` for `false`, and
-the source of the chart at `x` for `true`. -/
+/-- The two open sets covering {lean}`X` used to twist at {lean}`x`: the complement of {lean}`x` for
+{name}`false`, and the source of the chart at {lean}`x` for {name}`true`. -/
 def pointTwistBaseSet (x : X) : Bool → Set X
   | false => {x}ᶜ
   | true => (chartAt ℂ x).source
@@ -137,8 +152,8 @@ def pointTwistBaseSet (x : X) : Bool → Set X
     pointTwistBaseSet x true = (chartAt ℂ x).source := (rfl)
 
 open Classical in
-/-- Every point lies in the piece of the cover that it selects: the chart disc for `x` itself, and
-the complement of `x` for every other point. -/
+/-- Every point lies in the piece of the cover that it selects: the chart disc for {lean}`x` itself,
+and the complement of {lean}`x` for every other point. -/
 theorem mem_pointTwistBaseSet_decide (x z : X) : z ∈ pointTwistBaseSet x (decide (z = x)) := by
   by_cases hzx : z = x
   · subst hzx
@@ -151,9 +166,9 @@ theorem isOpen_pointTwistBaseSet (x : X) (b : Bool) : IsOpen (pointTwistBaseSet 
   · exact isOpen_compl_singleton
   · exact (chartAt ℂ x).open_source
 
-/-- The scalar transition function of the point twist at `x`, from the piece `b` to the piece
-`b'`: the centred chart coordinate from the complement of `x` to the chart disc, its inverse in
-the other direction, and `1` within a piece. -/
+/-- The scalar transition function of the point twist at {lean}`x`, from the piece $`b` to the piece
+$`b'`: the centred chart coordinate from the complement of {lean}`x` to the chart disc, its inverse
+in the other direction, and $`1` within a piece. -/
 def pointTwistFactor (x : X) : Bool → Bool → X → ℂ
   | false, true, z => pointTwistCoord x z
   | true, false, z => (pointTwistCoord x z)⁻¹
@@ -179,7 +194,7 @@ theorem pointTwistFactor_mul {x z : X} {b b' b'' : Bool} (hb : z ∈ pointTwistB
       at hb hb' hb'' <;>
     simp [pointTwistCoord_ne_zero, *]
 
-/-- The cocycle identity with the outer piece as source, which also holds at `x` itself. -/
+/-- The cocycle identity with the outer piece as source, which also holds at {lean}`x` itself. -/
 theorem pointTwistFactor_mul_false {x z : X} {b b' : Bool} (hb : z ∈ pointTwistBaseSet x b)
     (hb' : z ∈ pointTwistBaseSet x b') :
     pointTwistFactor x b b' z * pointTwistFactor x false b z = pointTwistFactor x false b' z := by
@@ -196,7 +211,7 @@ theorem contMDiffOn_pointTwistCoord (x : X) :
     ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) n (pointTwistCoord x) (chartAt ℂ x).source :=
   (contMDiffOn_chart (I := 𝓘(ℂ))).sub contMDiffOn_const
 
-/-- The scalar transition functions of the point twist are `C^n` on the overlaps. -/
+/-- The scalar transition functions of the point twist are $`C^n` on the overlaps. -/
 theorem contMDiffOn_pointTwistFactor (x : X) (b b' : Bool) :
     ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) n (pointTwistFactor x b b')
       (pointTwistBaseSet x b ∩ pointTwistBaseSet x b') := by
@@ -208,8 +223,8 @@ theorem contMDiffOn_pointTwistFactor (x : X) (b b' : Bool) :
     exact pointTwistCoord_ne_zero hz hzx
   · exact contMDiffOn_const
 
-/-- From the complement of `x`, the scalar transition functions are `C^n` on the whole target
-piece, including at `x`. -/
+/-- From the complement of {lean}`x`, the scalar transition functions are $`C^n` on the whole target
+piece, including at {lean}`x`. -/
 theorem contMDiffOn_pointTwistFactor_false (x : X) (b : Bool) :
     ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) n (pointTwistFactor x false b) (pointTwistBaseSet x b) := by
   cases b
@@ -218,7 +233,8 @@ theorem contMDiffOn_pointTwistFactor_false (x : X) (b : Bool) :
 
 end SmoothFactor
 
-/-- Read in the chart at `x`, the centred coordinate is the translation `w ↦ w - φ x`. -/
+/-- Read in the chart at {lean}`x`, the centred coordinate is the translation
+$`w \mapsto w - \varphi x`. -/
 theorem pointTwistCoord_chartAt_symm {x : X} {w : ℂ} (hw : w ∈ (chartAt ℂ x).target) :
     pointTwistCoord x ((chartAt ℂ x).symm w) = w - chartAt ℂ x x := by
   rw [pointTwistCoord, (chartAt ℂ x).right_inv hw]
@@ -227,8 +243,9 @@ theorem continuousOn_pointTwistFactor (x : X) (b b' : Bool) :
     ContinuousOn (pointTwistFactor x b b') (pointTwistBaseSet x b ∩ pointTwistBaseSet x b') :=
   (contMDiffOn_pointTwistFactor (n := 0) x b b').continuousOn
 
-/-- The scalar transition function of the point twist at `x` with sign `s`: `pointTwistFactor` for
-`s = true`, which glues `E(x)`, and the reversed function for `s = false`, which glues `E(-x)`. -/
+/-- The scalar transition function of the point twist at {lean}`x` with sign $`s`:
+{name}`pointTwistFactor` for {forward_lean}`s = true`, which glues $`E(x)`, and the reversed
+function for {forward_lean}`s = false`, which glues $`E(-x)`. -/
 def signedPointTwistFactor (x : X) : Bool → Bool → Bool → X → ℂ
   | true, b, b' => pointTwistFactor x b b'
   | false, b, b' => pointTwistFactor x b' b
@@ -260,7 +277,7 @@ theorem signedPointTwistFactor_mul {x z : X} {s b b' b'' : Bool} (hb : z ∈ poi
     signedPointTwistFactor_false]
 
 /-- The signed scalar transition functions in the two directions between two pieces containing
-`z` are inverse to each other. -/
+{lean}`z` are inverse to each other. -/
 theorem signedPointTwistFactor_mul_swap {x z : X} {s b b' : Bool}
     (hb : z ∈ pointTwistBaseSet x b) (hb' : z ∈ pointTwistBaseSet x b') :
     signedPointTwistFactor x s b' b z * signedPointTwistFactor x s b b' z = 1 := by
@@ -289,10 +306,11 @@ variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℂ F]
   [FiberBundle F E] [VectorBundle ℂ F E]
 
 open Classical in
-/-- The coordinate core of the signed point twist at `x`: the point twist `E(x)` for `s = true`
-and the negative point twist `E(-x)` for `s = false`. The chart `(y, b)` is the preferred
-trivialization of `E` at `y` over `pointTwistBaseSet x b`, and the coordinate changes are those of
-`E` multiplied by `signedPointTwistFactor x s`. -/
+/-- The coordinate core of the signed point twist at {lean}`x`: the point twist $`E(x)` for
+{lean}`s = true` and the negative point twist $`E(-x)` for {lean}`s = false`. The chart $`(y, b)` is
+the preferred trivialization of {lean}`E` at $`y` over {lean}`pointTwistBaseSet x`
+applied to $`b`, and the coordinate changes are those of {lean}`E` multiplied by
+{lean}`signedPointTwistFactor x s`. -/
 def signedPointTwistCore (x : X) (s : Bool) : VectorBundleCore ℂ X F (X × Bool) where
   baseSet i := (trivializationAt F E i.1).baseSet ∩ pointTwistBaseSet x i.2
   isOpen_baseSet i := (trivializationAt F E i.1).open_baseSet.inter (isOpen_pointTwistBaseSet x _)
@@ -318,7 +336,8 @@ def signedPointTwistCore (x : X) (s : Bool) : VectorBundleCore ℂ X F (X × Boo
       mul_comm, signedPointTwistFactor_mul hz.1.1.2 hz.1.2.2 hz.2.2]
     simp only [LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply]
 
-/-- The coordinate core of the point twist `E(x)`, the signed point twist with sign `true`. -/
+/-- The coordinate core of the point twist $`E(x)`, the signed point twist with sign {name}`true`.
+-/
 abbrev pointTwistCore (x : X) : VectorBundleCore ℂ X F (X × Bool) :=
   signedPointTwistCore F E x true
 
@@ -347,7 +366,7 @@ theorem signedPointTwistCore_coordChange (x : X) (s : Bool) (i j : X × Bool) (z
         ((trivializationAt F E i.1).coordChangeL ℂ (trivializationAt F E j.1) z : F →L[ℂ] F) :=
   (rfl)
 
-/-- The coordinates of the preferred chart of the signed point twist at `z₀`. -/
+/-- The coordinates of the preferred chart of the signed point twist at {lean}`z₀`. -/
 theorem signedPointTwistCore_trivializationAt_apply (x : X) (s : Bool) (z₀ : X)
     (p : TotalSpace F (signedPointTwistCore F E x s).Fiber) :
     (trivializationAt F (signedPointTwistCore F E x s).Fiber z₀ p).2 =
@@ -364,27 +383,28 @@ theorem mem_signedPointTwistCore_trivializationAt_baseSet {x : X} {s : Bool} {z�
 
 variable (F E) in
 open Classical in
-/-- Multiplication by the canonical section of `𝒪(x)`, from the fibre of `E` at `z` to the fibre
-of the point twist `E(x)`. In the preferred chart at `z` it is the scalar `1` off `x` and `0` at
-`x`. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)`, from the fibre of {lean}`E` at
+{lean}`z` to the fibre of the point twist $`E(x)`. In the preferred chart at {lean}`z` it is the
+scalar $`1` off {lean}`x` and $`0` at {lean}`x`. -/
 def pointTwistMul (x z : X) : E z →L[ℂ] F :=
   pointTwistFactor x false (decide (z = x)) z • (trivializationAt F E z).continuousLinearMapAt ℂ z
 
 variable (F E) in
 open Classical in
-/-- The inverse of `pointTwistMul` away from `x`, extended by `0` at `x`: it reads a vector of the
-point twist as a vector of `E`, normalized to zero at the allowed pole. Its scalar is `0` at `x`
-and `1` elsewhere, hence its own inverse, so the same map is also the inclusion of the negative
-point twist `E(-x)` into `E`, which is multiplication by the canonical section of `𝒪(x)`. -/
+/-- The inverse of {name}`pointTwistMul` away from {lean}`x`, extended by $`0` at {lean}`x`: it
+reads a vector of the point twist as a vector of {lean}`E`, normalized to zero at the allowed pole.
+Its scalar is $`0` at {lean}`x` and $`1` elsewhere, hence its own inverse, so the same map is also
+the inclusion of the negative point twist $`E(-x)` into {lean}`E`, which is multiplication by the
+canonical section of $`\mathcal{O}(x)`. -/
 def pointTwistDiv (x z : X) : F →L[ℂ] E z :=
   (trivializationAt F E z).symmL ℂ z ∘L
     ((pointTwistFactor x false (decide (z = x)) z)⁻¹ • ContinuousLinearMap.id ℂ F)
 
 variable (F E) in
 open Classical in
-/-- The leading coefficient of a vector of the point twist, as a vector of `E`: away from `x` it
-is `pointTwistDiv` multiplied by the centred chart coordinate, and at `x` it reads the chart of
-the point twist at `x` in the chart of `E` at `x`. -/
+/-- The leading coefficient of a vector of the point twist, as a vector of {lean}`E`: away from
+{lean}`x` it is {name}`pointTwistDiv` multiplied by the centred chart coordinate, and at {lean}`x`
+it reads the chart of the point twist at {lean}`x` in the chart of {lean}`E` at {lean}`x`. -/
 def pointTwistPoleMul (x z : X) : F →L[ℂ] E z :=
   (trivializationAt F E z).symmL ℂ z ∘L
     (pointTwistFactor x (decide (z = x)) true z • ContinuousLinearMap.id ℂ F)
@@ -430,8 +450,8 @@ theorem pointTwistDiv_apply_of_ne {x z : X} (h : z ≠ x) (w : F) :
   rw [pointTwistDiv_apply, decide_eq_false h, pointTwistFactor_self, inv_one, one_smul]
 
 open Classical in
-/-- The scalar of `pointTwistMul` and `pointTwistDiv` is `0` at `x` and `1` elsewhere, so it is its
-own inverse. -/
+/-- The scalar of {name}`pointTwistMul` and {name}`pointTwistDiv` is $`0` at {lean}`x` and $`1`
+elsewhere, so it is its own inverse. -/
 theorem inv_pointTwistFactor_false_decide (x z : X) :
     (pointTwistFactor x false (decide (z = x)) z)⁻¹ =
       pointTwistFactor x false (decide (z = x)) z := by
@@ -451,14 +471,15 @@ theorem inv_pointTwistFactor_false_decide (x z : X) :
   exact congrArg Prod.snd
     ((trivializationAt F E z).apply_mk_symm (mem_baseSet_trivializationAt F E z) w)
 
-/-- Away from `x`, `pointTwistDiv` is an isomorphism, with inverse `pointTwistMul`. -/
+/-- Away from {lean}`x`, {name}`pointTwistDiv` is an isomorphism, with inverse
+{name}`pointTwistMul`. -/
 theorem pointTwistDiv_bijective_of_ne {x z : X} (h : z ≠ x) :
     Function.Bijective (pointTwistDiv F E x z) :=
   Function.bijective_iff_has_inverse.2
     ⟨pointTwistMul F E x z, pointTwistMul_pointTwistDiv h, pointTwistDiv_pointTwistMul h⟩
 
-/-- Away from `x`, the leading coefficient is `pointTwistDiv` multiplied by the centred chart
-coordinate. -/
+/-- Away from {lean}`x`, the leading coefficient is {name}`pointTwistDiv` multiplied by the centred
+chart coordinate. -/
 theorem pointTwistPoleMul_eq_smul_pointTwistDiv {x z : X} (h : z ≠ x)
     (w : F) :
     pointTwistPoleMul F E x z w = pointTwistCoord x z • pointTwistDiv F E x z w := by
@@ -470,9 +491,9 @@ theorem pointTwistPoleMul_eq_smul_pointTwistDiv {x z : X} (h : z ≠ x)
     ← (trivializationAt F E z).symmL_apply (R := ℂ) h₀, map_smul]
 
 open Classical in
-/-- The coordinates of a vector of the signed point twist at `z` in the chart `i`: its coordinates
-in the preferred chart of `E` at `z`, changed to the chart of `E` at `i.1` and multiplied by the
-signed scalar transition function. -/
+/-- The coordinates of a vector of the signed point twist at {lean}`z` in the chart {lean}`i`: its
+coordinates in the preferred chart of {lean}`E` at {lean}`z`, changed to the chart of {lean}`E` at
+{lean}`i.1` and multiplied by the signed scalar transition function. -/
 theorem signedPointTwistCore_localTriv_apply (x : X) (s : Bool) (i : X × Bool) (z : X) (w : F) :
     ((signedPointTwistCore F E x s).localTriv i ⟨z, w⟩).2 =
       signedPointTwistFactor x s (decide (z = x)) i.2 z •
@@ -482,7 +503,7 @@ theorem signedPointTwistCore_localTriv_apply (x : X) (s : Bool) (i : X × Bool) 
 
 open Classical in
 /-- In every chart of the point twist, multiplication by the canonical section is the scalar
-`pointTwistFactor x false b` in the corresponding chart of `E`. -/
+{lean}`pointTwistFactor x false` at the chart index $`b` in the corresponding chart of {lean}`E`. -/
 theorem pointTwistCore_localTriv_pointTwistMul {x z : X} {i : X × Bool}
     (hz : z ∈ (pointTwistCore F E x).baseSet i) (v : E z) :
     ((pointTwistCore F E x).localTriv i ⟨z, pointTwistMul F E x z v⟩).2 =
@@ -496,8 +517,8 @@ theorem pointTwistCore_localTriv_pointTwistMul {x z : X} {i : X × Bool}
   rw [(trivializationAt F E z).symm_apply_apply_mk h₀ v]
 
 open Classical in
-/-- In every chart of the point twist over the chart disc of `x`, the leading coefficient is the
-coordinate in the corresponding chart of `E`. -/
+/-- In every chart of the point twist over the chart disc of {lean}`x`, the leading coefficient is
+the coordinate in the corresponding chart of {lean}`E`. -/
 theorem trivializationAt_pointTwistPoleMul {x z : X} {y : X}
     (hz : z ∈ (pointTwistCore F E x).baseSet (y, true)) (w : F) :
     (trivializationAt F E y ⟨z, pointTwistPoleMul F E x z w⟩).2 =
@@ -506,7 +527,8 @@ theorem trivializationAt_pointTwistPoleMul {x z : X} {y : X}
   rw [signedPointTwistCore_localTriv_apply, signedPointTwistFactor_true, pointTwistPoleMul_apply,
     ← map_smul, Trivialization.coordChangeL_apply _ _ ⟨h₀, hz.1⟩]
 
-/-- In the chart of `E` at `x`, the leading coefficient at `x` reads the vector itself. -/
+/-- In the chart of {lean}`E` at {lean}`x`, the leading coefficient at {lean}`x` reads the vector
+itself. -/
 theorem trivializationAt_pointTwistPoleMul_self (x : X) (w : F) :
     (trivializationAt F E x ⟨x, pointTwistPoleMul F E x x w⟩).2 = w := by
   classical
@@ -515,7 +537,7 @@ theorem trivializationAt_pointTwistPoleMul_self (x : X) (w : F) :
     ((trivializationAt F E x).apply_mk_symm (mem_baseSet_trivializationAt F E x) w)
 
 variable (F E) in
-/-- The leading coefficient at `x` is injective. -/
+/-- The leading coefficient at {lean}`x` is injective. -/
 theorem pointTwistPoleMul_self_injective (x : X) :
     Function.Injective (pointTwistPoleMul F E x x) := fun w w' h ↦ by
   rw [← trivializationAt_pointTwistPoleMul_self (E := E) x w, h,
@@ -525,8 +547,8 @@ theorem pointTwistPoleMul_self_injective (x : X) :
     pointTwistPoleMul F E x x w = 0 ↔ w = 0 :=
   map_eq_zero_iff _ (pointTwistPoleMul_self_injective F E x)
 
-/-- Away from `x`, in any chart of `E` around `z`, the leading coefficient reads the centred chart
-coordinate times `pointTwistDiv`. -/
+/-- Away from {lean}`x`, in any chart of {lean}`E` around {lean}`z`, the leading coefficient reads
+the centred chart coordinate times {name}`pointTwistDiv`. -/
 theorem trivializationAt_pointTwistPoleMul_of_ne {x z y : X} (hzx : z ≠ x)
     (hz : z ∈ (trivializationAt F E y).baseSet) (w : F) :
     (trivializationAt F E y ⟨z, pointTwistPoleMul F E x z w⟩).2 =
@@ -535,8 +557,9 @@ theorem trivializationAt_pointTwistPoleMul_of_ne {x z y : X} (hzx : z ≠ x)
     ← (trivializationAt F E y).continuousLinearMapAt_apply_of_mem ℂ hz, map_smul,
     (trivializationAt F E y).continuousLinearMapAt_apply_of_mem ℂ hz]
 
-/-- Away from `x`, in the chart `(y, false)` of either signed point twist, a vector reads as its
-image under `pointTwistDiv` in the chart of `E` at `y`: the scalar of that chart is `1`. -/
+/-- Away from {lean}`x`, in the chart {lean}`(y, false)` of either signed point twist, a vector
+reads as its image under {name}`pointTwistDiv` in the chart of {lean}`E` at {lean}`y`: the scalar of
+that chart is $`1`. -/
 theorem trivializationAt_pointTwistDiv {x z : X} {y : X} {s : Bool}
     (hz : z ∈ (signedPointTwistCore F E x s).baseSet (y, false)) (w : F) :
     (trivializationAt F E y ⟨z, pointTwistDiv F E x z w⟩).2 =
@@ -547,9 +570,10 @@ theorem trivializationAt_pointTwistDiv {x z : X} {y : X} {s : Bool}
   rw [signedPointTwistCore_localTriv_apply, pointTwistDiv_apply_of_ne hzx, decide_eq_false hzx,
     signedPointTwistFactor_self, one_smul, Trivialization.coordChangeL_apply _ _ ⟨h₀, hz.1⟩]
 
-/-- Away from `x`, in the chart of the signed point twist at `x`, a vector given by its coordinates
-in the preferred chart of `E` reads as its coordinates in the chart of `E` at `x`, multiplied by the
-signed scalar transition function from the complement of `x` to the chart disc. -/
+/-- Away from {lean}`x`, in the chart of the signed point twist at {lean}`x`, a vector given by its
+coordinates in the preferred chart of {lean}`E` reads as its coordinates in the chart of {lean}`E`
+at {lean}`x`, multiplied by the signed scalar transition function from the complement of {lean}`x`
+to the chart disc. -/
 theorem signedPointTwistCore_localTriv_trivializationAt_of_ne {x z : X} {s : Bool}
     (hz : z ∈ (signedPointTwistCore F E x s).baseSet (x, true)) (hzx : z ≠ x) (v : E z) :
     ((signedPointTwistCore F E x s).localTriv (x, true) ⟨z, (trivializationAt F E z ⟨z, v⟩).2⟩).2 =
@@ -579,16 +603,17 @@ theorem signedPointTwistCore_trivializationAt_of_ne {x z : X} {s : Bool} (h : z 
   classical
   rw [signedPointTwistCore_trivializationAt, decide_eq_false h]
 
-/-- The preferred chart of the signed point twist at `x` lies over the chart disc of `x`. -/
+/-- The preferred chart of the signed point twist at {lean}`x` lies over the chart disc of
+{lean}`x`. -/
 theorem mem_chart_source_of_mem_signedPointTwistCore_trivializationAt_baseSet {x z : X} {s : Bool}
     (hz : z ∈ (trivializationAt F (signedPointTwistCore F E x s).Fiber x).baseSet) :
     z ∈ (chartAt ℂ x).source := by
   rw [signedPointTwistCore_trivializationAt_self] at hz
   exact hz.2
 
-/-- Away from `x`, in the charts at `x`, a vector of the point twist reads as the centred chart
-coordinate times its image under `TauCeti.pointTwistDiv`: reading a vector of `E(x)` as a vector of
-`E` divides its coordinate by the centred chart coordinate. -/
+/-- Away from {lean}`x`, in the charts at {lean}`x`, a vector of the point twist reads as the
+centred chart coordinate times its image under {name}`TauCeti.pointTwistDiv`: reading a vector of
+$`E(x)` as a vector of {lean}`E` divides its coordinate by the centred chart coordinate. -/
 theorem pointTwistCoord_smul_trivializationAt_pointTwistDiv {x z : X}
     (hz : z ∈ (trivializationAt F E x).baseSet) (hzx : z ≠ x) (w : F) :
     pointTwistCoord x z • (trivializationAt F E x ⟨z, pointTwistDiv F E x z w⟩).2 =
@@ -599,13 +624,13 @@ theorem pointTwistCoord_smul_trivializationAt_pointTwistDiv {x z : X}
     Trivialization.coordChangeL_apply _ _ ⟨mem_baseSet_trivializationAt F E z, hz⟩,
     pointTwistDiv_apply_of_ne hzx]
 
-/-- Away from `x`, the twisted vector vanishes exactly when the vector does. -/
+/-- Away from {lean}`x`, the twisted vector vanishes exactly when the vector does. -/
 theorem pointTwistMul_eq_zero_iff_of_ne {x z : X} (h : z ≠ x) (v : E z) :
     pointTwistMul F E x z v = 0 ↔ v = 0 := by
   refine ⟨fun hv ↦ ?_, fun hv ↦ by rw [hv, map_zero]⟩
   rw [← pointTwistDiv_pointTwistMul (F := F) h v, hv, map_zero]
 
-/-- The twisted vector vanishes exactly at `x` and where the vector does. -/
+/-- The twisted vector vanishes exactly at {lean}`x` and where the vector does. -/
 @[simp] theorem pointTwistMul_eq_zero_iff {x z : X} (v : E z) :
     pointTwistMul F E x z v = 0 ↔ z = x ∨ v = 0 := by
   by_cases h : z = x
@@ -614,8 +639,9 @@ theorem pointTwistMul_eq_zero_iff_of_ne {x z : X} (h : z ≠ x) (v : E z) :
   · rw [pointTwistMul_eq_zero_iff_of_ne h]
     simp [h]
 
-/-- The vector `pointTwistDiv F E x z w` of `E` vanishes exactly at `x` and where `w` does: off `x`
-`pointTwistDiv` is an isomorphism, and at `x` it is zero. -/
+/-- The vector {lean}`pointTwistDiv F E x z w` of {lean}`E` vanishes exactly at {lean}`x` and where
+{lean}`w` does: off {lean}`x` {name}`pointTwistDiv` is an isomorphism, and at {lean}`x` it is zero.
+-/
 @[simp] theorem pointTwistDiv_eq_zero_iff {x z : X} (w : F) :
     pointTwistDiv F E x z w = 0 ↔ z = x ∨ w = 0 := by
   by_cases h : z = x
@@ -624,22 +650,24 @@ theorem pointTwistMul_eq_zero_iff_of_ne {x z : X} (h : z ≠ x) (v : E z) :
   · simp only [h, false_or]
     exact map_eq_zero_iff _ (pointTwistDiv_bijective_of_ne h).1
 
-/-- The fibres of the signed point twist are vector spaces over every normed field `𝕜` acting on
-the model fibre, for instance `ℝ`, through the model fibre. The low priority keeps the core's own
-complex structure first when `𝕜 = ℂ`. -/
+/-- The fibres of the signed point twist are vector spaces over every normed field {lean}`𝕜` acting
+on the model fibre, for instance $`\mathbb{R}`, through the model fibre. The low priority keeps the
+core's own complex structure first when $`\mathbb{k} = \mathbb{C}`. -/
 instance (priority := 50) signedPointTwistCore.moduleScalarFiber {𝕜 : Type*} [NormedField 𝕜]
     [NormedSpace 𝕜 F] (x : X) (s : Bool) (z : X) :
     Module 𝕜 ((signedPointTwistCore F E x s).Fiber z) :=
   inferInstanceAs (Module 𝕜 F)
 
-/-- The `𝕜`- and complex scalar actions on the fibres of the signed point twist are compatible. -/
+/-- The {lean}`𝕜`- and complex scalar actions on the fibres of the signed point twist are
+compatible. -/
 instance (priority := 50) signedPointTwistCore.isScalarTowerFiber {𝕜 : Type*} [NormedField 𝕜]
     [NormedAlgebra 𝕜 ℂ] [NormedSpace 𝕜 F] [IsScalarTower 𝕜 ℂ F] (x : X) (s : Bool) (z : X) :
     IsScalarTower 𝕜 ℂ ((signedPointTwistCore F E x s).Fiber z) :=
   inferInstanceAs (IsScalarTower 𝕜 ℂ F)
 
-/-- Multiplication by the canonical section of `𝒪(x)` sends a section of `E` that is continuous
-at `z₀` to a section of the point twist `E(x)` that is continuous at `z₀`. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)` sends a section of {lean}`E` that
+is continuous at {lean}`z₀` to a section of the point twist $`E(x)` that is continuous at
+{lean}`z₀`. -/
 theorem continuousAt_pointTwistMul_section {x z₀ : X} {σ : ∀ z, E z}
     (hσ : ContinuousAt (fun z ↦ TotalSpace.mk' F z (σ z)) z₀) :
     ContinuousAt (fun z ↦ TotalSpace.mk' F (E := (pointTwistCore F E x).Fiber) z
@@ -657,8 +685,8 @@ theorem continuousAt_pointTwistMul_section {x z₀ : X} {σ : ∀ z, E z}
   rw [signedPointTwistCore_trivializationAt]
   exact pointTwistCore_localTriv_pointTwistMul hz (σ z)
 
-/-- Multiplication by the canonical section of `𝒪(x)` sends continuous sections of `E` to
-continuous sections of the point twist `E(x)`. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)` sends continuous sections of
+{lean}`E` to continuous sections of the point twist $`E(x)`. -/
 theorem continuous_pointTwistMul_section {x : X} {σ : ∀ z, E z}
     (hσ : Continuous fun z ↦ TotalSpace.mk' F z (σ z)) :
     Continuous fun z ↦ TotalSpace.mk' F (E := (pointTwistCore F E x).Fiber) z
@@ -669,9 +697,10 @@ theorem continuous_pointTwistMul_section {x : X} {σ : ∀ z, E z}
 
 open Classical in
 variable (F) in
-/-- The section of the point twist determined by a section `σ` of `E` with at most a simple pole
-at `x`, given a section `ρ` of `E` that agrees with `σ` multiplied by the centred chart coordinate
-off `x`. Off `x` it is `pointTwistMul` of `σ`, and at `x` it is the leading coefficient `ρ x`. -/
+/-- The section of the point twist determined by a section {lean}`σ` of {lean}`E` with at most a
+simple pole at {lean}`x`, given a section {lean}`ρ` of {lean}`E` that agrees with {lean}`σ`
+multiplied by the centred chart coordinate off {lean}`x`. Off {lean}`x` it is {name}`pointTwistMul`
+of {lean}`σ`, and at {lean}`x` it is the leading coefficient {lean}`ρ x`. -/
 def pointTwistOfPole (x : X) (σ ρ : ∀ z, E z) (z : X) : (pointTwistCore F E x).Fiber z :=
   if z = x then (trivializationAt F E z ⟨z, ρ z⟩).2 else pointTwistMul F E x z (σ z)
 
@@ -685,8 +714,8 @@ variable (F) in
     pointTwistOfPole F x σ ρ z = pointTwistMul F E x z (σ z) :=
   ite_eq_right h
 
-/-- Every section of the point twist is recovered by `pointTwistOfPole` from its reading as a
-section of `E` and its leading coefficient. -/
+/-- Every section of the point twist is recovered by {name}`pointTwistOfPole` from its reading as a
+section of {lean}`E` and its leading coefficient. -/
 @[simp] theorem pointTwistOfPole_pointTwistDiv_pointTwistPoleMul {x : X}
     (τ : ∀ z, (pointTwistCore F E x).Fiber z) :
     pointTwistOfPole F x (fun z ↦ pointTwistDiv F E x z (τ z))
@@ -758,8 +787,9 @@ variable {n : ℕ∞ω} [IsManifold 𝓘(ℂ) n X]
   [∀ z, TopologicalSpace (E z)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle ℂ F E] [ContMDiffVectorBundle n F E 𝓘(ℂ)]
 
-/-- The signed point twist of a `C^n` vector bundle is a `C^n` vector bundle. Over `𝓘(ℂ)` with
-`n = ∞` this is the holomorphic structure of `E(x)` and of `E(-x)`. -/
+/-- The signed point twist of a $`C^n` vector bundle is a $`C^n` vector bundle. Over
+$`\mathcal{I}(\mathbb{C})` with $`n = \infty` this is the holomorphic structure of $`E(x)` and of
+$`E(-x)`. -/
 instance signedPointTwistCore.isContMDiff (x : X) (s : Bool) :
     (signedPointTwistCore F E x s).IsContMDiff 𝓘(ℂ) n where
   contMDiffOn_coordChange i j := by
@@ -769,8 +799,8 @@ instance signedPointTwistCore.isContMDiff (x : X) (s : Bool) :
     · exact fun _ hz ↦ ⟨hz.1.2, hz.2.2⟩
     · exact fun _ hz ↦ ⟨hz.1.1, hz.2.1⟩
 
-/-- Multiplication by the canonical section of `𝒪(x)` sends a section of `E` that is `C^n` at
-`z₀` to a section of the point twist that is `C^n` at `z₀`. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)` sends a section of {lean}`E` that
+is $`C^n` at {lean}`z₀` to a section of the point twist that is $`C^n` at {lean}`z₀`. -/
 theorem contMDiffAt_pointTwistMul_section {x z₀ : X} {σ : ∀ z, E z}
     (hσ : ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (σ z)) z₀) :
     ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n
@@ -790,8 +820,8 @@ theorem contMDiffAt_pointTwistMul_section {x z₀ : X} {σ : ∀ z, E z}
   filter_upwards [((pointTwistCore F E x).isOpen_baseSet _).mem_nhds hz₀] with z hz
   exact pointTwistCore_localTriv_pointTwistMul hz (σ z)
 
-/-- Multiplication by the canonical section of `𝒪(x)` sends `C^n` sections of `E` to `C^n`
-sections of the point twist. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)` sends $`C^n` sections of {lean}`E`
+to $`C^n` sections of the point twist. -/
 theorem contMDiff_pointTwistMul_section {x : X} {σ : ∀ z, E z}
     (hσ : ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (σ z))) :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n
@@ -800,8 +830,8 @@ theorem contMDiff_pointTwistMul_section {x : X} {σ : ∀ z, E z}
   fun z₀ ↦ contMDiffAt_pointTwistMul_section (hσ z₀)
 
 omit [IsManifold 𝓘(ℂ) n X] [ContMDiffVectorBundle n F E 𝓘(ℂ)] in
-/-- Away from `x`, a section of the point twist is `C^n` exactly when it is `C^n` as a section of
-`E`. -/
+/-- Away from {lean}`x`, a section of the point twist is $`C^n` exactly when it is $`C^n` as a
+section of {lean}`E`. -/
 theorem contMDiffAt_pointTwist_section_iff_of_ne {x z₀ : X} (h : z₀ ≠ x)
     {τ : ∀ z, (pointTwistCore F E x).Fiber z} :
     ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z)) z₀ ↔
@@ -815,8 +845,8 @@ theorem contMDiffAt_pointTwist_section_iff_of_ne {x z₀ : X} (h : z₀ ≠ x)
   filter_upwards [((pointTwistCore F E x).isOpen_baseSet _).mem_nhds hz₀] with z hz
   exact (trivializationAt_pointTwistDiv hz (τ z)).symm
 
-/-- At `x`, a section of the point twist is `C^n` exactly when its leading coefficient is `C^n` as
-a section of `E`. -/
+/-- At {lean}`x`, a section of the point twist is $`C^n` exactly when its leading coefficient is
+$`C^n` as a section of {lean}`E`. -/
 theorem contMDiffAt_pointTwist_section_iff_self {x : X}
     {τ : ∀ z, (pointTwistCore F E x).Fiber z} :
     ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z)) x ↔
@@ -832,10 +862,10 @@ theorem contMDiffAt_pointTwist_section_iff_self {x : X}
   filter_upwards [((pointTwistCore F E x).isOpen_baseSet _).mem_nhds hx] with z hz
   exact (trivializationAt_pointTwistPoleMul hz (τ z)).symm
 
-/-- The `C^n` sections of the point twist `E(x)` are the sections of `E` with at most a simple
-pole at `x`: a section `τ` of `E(x)` is `C^n` exactly when, read as a section of `E`, it is `C^n`
-off `x`, and its product with the centred chart coordinate extends to a section of `E` that is
-`C^n` at `x`, namely its leading coefficient. -/
+/-- The $`C^n` sections of the point twist $`E(x)` are the sections of {lean}`E` with at most a
+simple pole at {lean}`x`: a section {lean}`τ` of $`E(x)` is $`C^n` exactly when, read as a section
+of {lean}`E`, it is $`C^n` off {lean}`x`, and its product with the centred chart coordinate extends
+to a section of {lean}`E` that is $`C^n` at {lean}`x`, namely its leading coefficient. -/
 theorem contMDiff_pointTwist_section_iff {x : X} {τ : ∀ z, (pointTwistCore F E x).Fiber z} :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z)) ↔
       ContMDiffOn 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n
@@ -854,10 +884,10 @@ theorem contMDiff_pointTwist_section_iff {x : X} {τ : ∀ z, (pointTwistCore F 
 
 end ContMDiffBundle
 
-/-! ### The canonical section of `𝒪(x)` -/
+/-! ### The canonical section of $`\mathcal{O}(x)` -/
 
-/-- The canonical section of `𝒪(x)`, the point twist of the trivial line bundle: the image of the
-constant function `1` under multiplication by the canonical section. -/
+/-- The canonical section of $`\mathcal{O}(x)`, the point twist of the trivial line bundle: the
+image of the constant function $`1` under multiplication by the canonical section. -/
 def pointTwistSection (x z : X) : (pointTwistCore ℂ (Bundle.Trivial X ℂ) x).Fiber z :=
   pointTwistMul ℂ (Bundle.Trivial X ℂ) x z (1 : ℂ)
 
@@ -867,7 +897,7 @@ theorem pointTwistSection_apply (x z : X) :
   rw [pointTwistSection, pointTwistMul_apply]
   exact mul_one (pointTwistFactor x false (decide (z = x)) z)
 
-/-- The canonical section of `𝒪(x)` vanishes exactly at `x`. -/
+/-- The canonical section of $`\mathcal{O}(x)` vanishes exactly at {lean}`x`. -/
 @[simp] theorem pointTwistSection_eq_zero_iff {x z : X} : pointTwistSection x z = 0 ↔ z = x := by
   classical
   rw [pointTwistSection_apply]
@@ -878,8 +908,8 @@ theorem pointTwistSection_apply (x z : X) :
   · simp only [h, decide_false, pointTwistFactor_self, iff_false]
     exact one_ne_zero (α := ℂ)
 
-/-- In the chart of `𝒪(x)` at `x`, the canonical section is the centred chart coordinate, so its
-zero at `x` is simple. -/
+/-- In the chart of $`\mathcal{O}(x)` at {lean}`x`, the canonical section is the centred chart
+coordinate, so its zero at {lean}`x` is simple. -/
 theorem pointTwistCore_localTriv_pointTwistSection {x z : X} (hz : z ∈ (chartAt ℂ x).source) :
     ((pointTwistCore ℂ (Bundle.Trivial X ℂ) x).localTriv (x, true)
       ⟨z, pointTwistSection x z⟩).2 = pointTwistCoord x z := by
@@ -887,7 +917,8 @@ theorem pointTwistCore_localTriv_pointTwistSection {x z : X} (hz : z ∈ (chartA
   exact mul_one (pointTwistCoord x z)
 
 variable {n : ℕ∞ω} [IsManifold 𝓘(ℂ) n X] in
-/-- The canonical section of `𝒪(x)` is `C^n`; for `n = ∞`, or `n = ω`, it is holomorphic. -/
+/-- The canonical section of $`\mathcal{O}(x)` is $`C^n`; for $`n = \infty`, or $`n = \omega`, it is
+holomorphic. -/
 theorem contMDiff_pointTwistSection (x : X) :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ)) n
       (fun z ↦ TotalSpace.mk' ℂ z (pointTwistSection x z)) := by

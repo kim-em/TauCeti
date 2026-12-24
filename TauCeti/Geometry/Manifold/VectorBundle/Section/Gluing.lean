@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Seminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth sections as closed compatible tuples of frame coordinates
 
 For any open cover subordinate to a family of smooth bundle trivializations, a section is
-determined by its coefficient functions on the chosen open domains. A tuple of `C^n` coefficient
+determined by its coefficient functions on the chosen open domains. A tuple of $`C^n` coefficient
 functions comes from a section exactly when it obeys the bundle transition law on every overlap.
 In the product
 of weak Whitney map spaces these equations define a closed subspace. Thus gluing smooth
 coefficient limits requires no additional derivative compatibility equations: equality of
 smooth functions on the overlaps already supplies them.
 
-`sectionFrameCoordinates` uses the existing `Bundle.Trivialization.frameCoordinates` maps.
-`mem_range_sectionFrameCoordinates_iff` reconstructs the section from compatible local data;
-`isClosed_range_sectionFrameCoordinates` proves closedness in the native weak Whitney topology.
-These are the gluing and closed-image inputs for constructing complete smooth-section spaces.
-No topology on global sections, or completeness of the coefficient spaces, is assumed here.
-The results allow arbitrary regularity, boundary charts, and normed model fibres.
+{forward (full := TauCeti.Manifold.sectionFrameCoordinates)}`sectionFrameCoordinates` uses the
+existing {name}`Bundle.Trivialization.frameCoordinates` maps.
+{forward (full := TauCeti.Manifold.mem_range_sectionFrameCoordinates_iff)}`mem_range_sectionFrameCoordinates_iff`
+reconstructs the section from compatible local data;
+{forward (full := TauCeti.Manifold.isClosed_range_sectionFrameCoordinates)}`isClosed_range_sectionFrameCoordinates`
+proves closedness in the native weak Whitney topology. These are the gluing and closed-image inputs
+for constructing complete smooth-section spaces. No topology on global sections, or completeness of
+the coefficient spaces, is assumed here. The results allow arbitrary regularity, boundary charts,
+and normed model fibres.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for the compact derivative
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for the compact derivative
   topology on coefficient functions.
 -/
 
@@ -53,7 +59,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- The coefficient functions of a `C^n` section on open subsets of smooth frame domains. -/
+/-- The coefficient functions of a $`C^n` section on open subsets of smooth frame domains. -/
 def sectionFrameCoordinates : Cₛ^n⟮I; F, V⟯ →ₗ[𝕜]
     ∀ i, C^n⟮I, U i; 𝓘(𝕜, F), F⟯ :=
   LinearMap.pi fun i ↦ (e i).frameCoordinates (hU i)

@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tests of pullbacks along the identity and along composites
 
-The fibres of the pullback `id*V` of a vector bundle `V → Y` along the identity are those of `V`,
-and for smooth maps `f : X → Y` and `g : Y → Z` the fibres of the iterated pullback `f*(g*V')` are
-those of the pullback `(g ∘ f)*V'` along the composite. These identifications are smooth maps of
-total spaces, the diffeomorphisms `Bundle.Pullback.idDiffeomorph` and
-`Bundle.Pullback.compDiffeomorph`, so they identify the tests, the compactly supported smooth
-sections, as continuous linear equivalences of the test spaces which keep supports: each direction
-is the action `TauCeti.BundleTest.mapCLM` of identity fibre maps between fibres which are equal by
-definition.
+The fibres of the pullback $`\operatorname{id}\cdot V` of a vector bundle $`V \to Y` along the
+identity are those of $`V`, and for smooth maps $`f : X \to Y` and $`g : Y \to Z` the fibres of the
+iterated pullback $`f\cdot(g\cdot V')` are those of the pullback $`(g \circ f)\cdot V'` along the
+composite. These identifications are smooth maps of total spaces, the diffeomorphisms
+{name}`Bundle.Pullback.idDiffeomorph` and {name}`Bundle.Pullback.compDiffeomorph`, so they identify
+the tests, the compactly supported smooth sections, as continuous linear equivalences of the test
+spaces which keep supports: each direction is the action {name}`TauCeti.BundleTest.mapCLM` of
+identity fibre maps between fibres which are equal by definition.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.Pullback.idTestCLE`: the tests of `V` as tests of `id*V`.
-* `TauCeti.BundleTest.Pullback.compTestCLE`: the tests of `(g ∘ f)*V'` as tests of `f*(g*V')`.
-* `TauCeti.BundleTest.Pullback.support_idTestCLE`,
-  `TauCeti.BundleTest.Pullback.support_compTestCLE`: both identifications keep supports.
+* {forward}`TauCeti.BundleTest.Pullback.idTestCLE`: the tests of $`V` as tests of
+  $`\operatorname{id}\cdot V`.
+* {forward}`TauCeti.BundleTest.Pullback.compTestCLE`: the tests of $`(g \circ f)\cdot V'` as tests
+  of $`f\cdot(g\cdot V')`.
+* {forward}`TauCeti.BundleTest.Pullback.support_idTestCLE`,
+  {forward}`TauCeti.BundleTest.Pullback.support_compTestCLE`: both identifications keep supports.
 -/
 
 public noncomputable section
@@ -54,10 +59,11 @@ variable {E'' H'' Z : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [Loc
   [TopologicalSpace (TotalSpace F V')] [FiberBundle F V'] [VectorBundle ℝ F V']
   [ContMDiffVectorBundle ∞ F V' K]
 
-/-- The **tests of `V` as tests of its pullback `id*V` along the identity**: the fibre `(id*V) y`
-is `V y`, and a test `s` of `V` is the test `y ↦ s y` of `id*V`. Both directions are the action
-`TauCeti.BundleTest.mapCLM` of the identity fibre maps, smooth by
-`Bundle.Pullback.idDiffeomorph`. -/
+/-- The *tests of {lean}`V` as tests of its pullback $`\operatorname{id}\cdot V` along the
+identity*: the fibre $`(\operatorname{id}\cdot V)(y)` is `V y`, and a test $`s` of {lean}`V` is the
+test $`y \mapsto s y` of $`\operatorname{id}\cdot V`. Both directions are the action
+{name}`TauCeti.BundleTest.mapCLM` of the identity fibre maps, smooth by
+{name}`Bundle.Pullback.idDiffeomorph`. -/
 def idTestCLE :
     BundleTest J F V ≃L[ℝ]
       BundleTest J F ((ContinuousMap.ofClass (ContMDiffMap.id : C^∞⟮J, Y; J, Y⟯)) *ᵖ V) :=
@@ -78,14 +84,16 @@ def idTestCLE :
 
 -- Not `@[simp]`: `ContinuousMap.coe_ofClass` rewrites the pullback bundle `ofClass id *ᵖ V` in
 -- the type of the left-hand side, so tagging this theorem is a `simpNF` violation.
-/-- The test `idTestCLE s` of `id*V` has the values of the test `s` of `V`. -/
+/-- The test {lean}`idTestCLE s` of $`\operatorname{id}\cdot V` has the values of the test {lean}`s`
+of {lean}`V`. -/
 theorem idTestCLE_apply (s : BundleTest J F V) (y : Y) : idTestCLE s y = s y := by
   rw [idTestCLE, ContinuousLinearEquiv.coe_ofContinuousLinearMap]
   -- `LinearMap.id (s y)` is `s y` by definition.
   exact mapCLM_apply _ _ s y
 
 -- Not `@[simp]`, for the same reason as `TauCeti.BundleTest.Pullback.idTestCLE_apply`.
-/-- The test `idTestCLE.symm s` of `V` has the values of the test `s` of `id*V`. -/
+/-- The test {lean}`idTestCLE.symm s` of {lean}`V` has the values of the test {lean}`s` of
+$`\operatorname{id}\cdot V`. -/
 theorem idTestCLE_symm_apply
     (s : BundleTest J F ((ContinuousMap.ofClass (ContMDiffMap.id : C^∞⟮J, Y; J, Y⟯)) *ᵖ V))
     (y : Y) : idTestCLE.symm s y = s y := by
@@ -95,16 +103,17 @@ theorem idTestCLE_symm_apply
   exact mapCLM_apply _ _ s y
 
 -- Not `@[simp]`, for the same reason as `TauCeti.BundleTest.Pullback.idTestCLE_apply`.
-/-- The identification `idTestCLE` keeps supports: `idTestCLE s` vanishes exactly where `s` does. -/
+/-- The identification {name}`idTestCLE` keeps supports: {lean}`idTestCLE s` vanishes exactly where
+{lean}`s` does. -/
 theorem support_idTestCLE (s : BundleTest J F V) : {y | idTestCLE s y ≠ 0} = {y | s y ≠ 0} := by
   rw [idTestCLE, ContinuousLinearEquiv.coe_ofContinuousLinearMap]
   exact support_mapCLM _ _ (fun _ ↦ Function.injective_id) s
 
-/-- The **tests of `(g ∘ f)*V'` as tests of the iterated pullback `f*(g*V')`**, for smooth maps
-`f : X → Y` and `g : Y → Z`: both fibres over `x` are `V' (g (f x))`, and a test `s` of
-`(g ∘ f)*V'` is the test `x ↦ s x` of `f*(g*V')`. Both directions are the action
-`TauCeti.BundleTest.mapCLM` of the identity fibre maps, smooth by
-`Bundle.Pullback.compDiffeomorph`. -/
+/-- The *tests of $`(g \circ f)\cdot V'` as tests of the iterated pullback $`f\cdot(g\cdot V')`*,
+for smooth maps $`f : X \to Y` and $`g : Y \to Z`: both fibres over $`x` are `V' (g (f x))`, and a
+test $`s` of $`(g \circ f)\cdot V'` is the test $`x \mapsto s x` of $`f\cdot(g\cdot V')`. Both
+directions are the action {name}`TauCeti.BundleTest.mapCLM` of the identity fibre maps, smooth by
+{name}`Bundle.Pullback.compDiffeomorph`. -/
 def compTestCLE (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯) :
     BundleTest I F ((ContinuousMap.ofClass (g.comp f)) *ᵖ V') ≃L[ℝ]
       BundleTest I F ((ContinuousMap.ofClass f) *ᵖ ((ContinuousMap.ofClass g) *ᵖ V')) :=
@@ -133,7 +142,8 @@ def compTestCLE (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯) :
 
 omit [LocallyCompactSpace E'] [IsManifold J ∞ Y] [LocallyCompactSpace E''] [IsManifold K ∞ Z] in
 -- Not `@[simp]`, for the same reason as `TauCeti.BundleTest.Pullback.idTestCLE_apply`.
-/-- The test `compTestCLE g f s` of `f*(g*V')` has the values of the test `s` of `(g ∘ f)*V'`. -/
+/-- The test {lean}`compTestCLE g f s` of $`f\cdot(g\cdot V')` has the values of the test {lean}`s`
+of $`(g \circ f)\cdot V'`. -/
 theorem compTestCLE_apply (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯)
     (s : BundleTest I F ((ContinuousMap.ofClass (g.comp f)) *ᵖ V')) (x : X) :
     compTestCLE g f s x = s x := by
@@ -143,8 +153,8 @@ theorem compTestCLE_apply (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯
 
 omit [LocallyCompactSpace E'] [IsManifold J ∞ Y] [LocallyCompactSpace E''] [IsManifold K ∞ Z] in
 -- Not `@[simp]`, for the same reason as `TauCeti.BundleTest.Pullback.idTestCLE_apply`.
-/-- The test `(compTestCLE g f).symm s` of `(g ∘ f)*V'` has the values of the test `s` of
-`f*(g*V')`. -/
+/-- The test {lean}`(compTestCLE g f).symm s` of $`(g \circ f)\cdot V'` has the values of the test
+{lean}`s` of $`f\cdot(g\cdot V')`. -/
 theorem compTestCLE_symm_apply (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯)
     (s : BundleTest I F ((ContinuousMap.ofClass f) *ᵖ ((ContinuousMap.ofClass g) *ᵖ V')))
     (x : X) : (compTestCLE g f).symm s x = s x := by
@@ -155,8 +165,8 @@ theorem compTestCLE_symm_apply (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J,
 
 omit [LocallyCompactSpace E'] [IsManifold J ∞ Y] [LocallyCompactSpace E''] [IsManifold K ∞ Z] in
 -- Not `@[simp]`, for the same reason as `TauCeti.BundleTest.Pullback.idTestCLE_apply`.
-/-- The identification `compTestCLE g f` keeps supports: `compTestCLE g f s` vanishes exactly
-where `s` does. -/
+/-- The identification `compTestCLE g f` keeps supports: {lean}`compTestCLE g f s` vanishes exactly
+where {lean}`s` does. -/
 theorem support_compTestCLE (g : C^∞⟮J, Y; K, Z⟯) (f : C^∞⟮I, X; J, Y⟯)
     (s : BundleTest I F ((ContinuousMap.ofClass (g.comp f)) *ᵖ V')) :
     {x | compTestCLE g f s x ≠ 0} = {x | s x ≠ 0} := by

@@ -20,28 +20,29 @@ isomorphisms $`\Phi g y : E (g^{-1} \cdot y) \simeq L E y` covering this action
 ({name}`TauCeti.LinearBundleAction`), so that $`g` moves a section $`\sigma` to
 $`y \mapsto \Phi g y (\sigma (g^{-1} \cdot y))`, and $`g^{-1}` acts on the total space by
 
-`a_g : v ↦ (Φ g (π v))⁻¹ v`, a vector over $`y` going to a vector over $`g^{-1} \cdot y`.
+$`a_g : v \mapsto (\Phi g (\pi v))^{-1} v`, a vector over $`y` going to a vector over
+$`g^{-1} \cdot y`.
 
-Let `∇` be a covariant derivative on $`E` invariant under $`g`:
+Let $`\nabla` be a covariant derivative on $`E` invariant under $`g`:
 $`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
 for sections $`\sigma` differentiable at $`g^{-1} \cdot y`. This is the invariance of the Haar
 averages of connections over a compact group
-(`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`).
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.HaarAverage")}`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`).
 
-The connector $`K` of `∇` ({name}`IsCovariantDerivativeOn.connector`) is then equivariant
+The connector $`K` of $`\nabla` ({name}`IsCovariantDerivativeOn.connector`) is then equivariant
 ({forward}`TauCeti.LinearBundleAction.connector_mfderiv_inv_smul`): for a tangent vector $`\xi` of
 the total space at $`w`,
 
-`K_(a_g w) (d(a_g)_w ξ) = (Φ g (π w))⁻¹ (K_w ξ)`.
+$`K_{a_g w} (d(a_g)_w \xi) = (\Phi g (\pi w))^{-1} (K_w \xi)`.
 
 Both sides are continuous linear maps of $`\xi`, and the connector is characterized by its values on
 derivatives of sections and on vertical vectors ({name}`IsCovariantDerivativeOn.eq_connector_iff`).
-On the derivative `dσ u` of a section through $`w`, the map $`a_g` carries $`\sigma` to the section
-$`g^{-1} \cdot \sigma` read at $`g^{-1} \cdot y`, so by the chain rule the left side is the
+On the derivative $`d\sigma\, u` of a section through $`w`, the map $`a_g` carries $`\sigma` to the
+section $`g^{-1} \cdot \sigma` read at $`g^{-1} \cdot y`, so by the chain rule the left side is the
 covariant derivative of $`g^{-1} \cdot \sigma`, which invariance identifies with
-`(Φ g y)⁻¹ (∇_u σ)`. On a vertical line $`r \mapsto w + r \cdot b`, the map $`a_g` is linear on
-fibres, so it carries the line to the vertical line $`r \mapsto a_g w + r \cdot (\Phi g y)^{-1} b`,
-on which the connector is $`(\Phi g y)^{-1} b`.
+$`(\Phi g y)^{-1} (\nabla_u \sigma)`. On a vertical line $`r \mapsto w + r \cdot b`, the map $`a_g`
+is linear on fibres, so it carries the line to the vertical line
+$`r \mapsto a_g w + r \cdot (\Phi g y)^{-1} b`, on which the connector is $`(\Phi g y)^{-1} b`.
 
 Thus the horizontal spaces of an invariant connection, the kernels of its connector, are carried to
 each other by the action, and every construction from the connector alone, such as the minimal
@@ -90,10 +91,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 omit [CompleteSpace 𝕜] [IsManifold IB 1 B] [∀ x, IsTopologicalAddGroup (E x)]
   [∀ x, ContinuousSMul 𝕜 (E x)] [FiniteDimensional 𝕜 F] [ContMDiffVectorBundle 1 F E IB] in
 /-- *The action maps vertical vectors to vertical vectors.* If $`g^{-1}` acts on the total space by
-`a_g : v ↦ (Φ g (π v))⁻¹ v`, differentiably at a vector {lean}`b` over {lean}`x`, then $`a_g`
-carries the velocity of the vertical line $`r \mapsto b + r \cdot c` at $`r = 0` to the velocity of
-the vertical line $`r \mapsto (\Phi g x)^{-1} b + r \cdot (\Phi g x)^{-1} c`, since $`a_g` is linear
-on the fibres. -/
+$`a_g : v \mapsto (\Phi g (\pi v))^{-1} v`, differentiably at a vector {lean}`b` over {lean}`x`,
+then $`a_g` carries the velocity of the vertical line $`r \mapsto b + r \cdot c` at $`r = 0` to the
+velocity of the vertical line $`r \mapsto (\Phi g x)^{-1} b + r \cdot (\Phi g x)^{-1} c`, since
+$`a_g` is linear on the fibres. -/
 theorem mfderiv_inv_smul_mfderiv_totalSpaceMk_add_smul {g : G} {x : B} {b : E x}
     (hΦ : MDifferentiableAt (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F))
       (fun v : TotalSpace F E ↦ TotalSpace.mk' F (g⁻¹ • v.proj) ((Φ g v.proj).symm v.snd))
@@ -119,7 +120,7 @@ theorem mfderiv_inv_smul_mfderiv_totalSpaceMk_add_smul {g : G} {x : B} {b : E x}
     (congrArg (fun f ↦ mfderiv 𝓘(𝕜) (IB.prod 𝓘(𝕜, F)) f 0 (1 : 𝕜)) hline)
 
 /-- The connector of a connection invariant under {lean}`g`, on the image under $`a_g` of the
-derivative of a section {lean}`σ` at {lean}`x`: it is `(Φ g x)⁻¹ (∇_u σ)`. -/
+derivative of a section {lean}`σ` at {lean}`x`: it is $`(\Phi g x)^{-1} (\nabla_u \sigma)`. -/
 private theorem connector_mfderiv_inv_smul_mfderiv_section
     (hΦ : ∀ g : G, MDifferentiable (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F))
       fun v : TotalSpace F E ↦ TotalSpace.mk' F (g⁻¹ • v.proj) ((Φ g v.proj).symm v.snd))
@@ -159,12 +160,13 @@ private theorem connector_mfderiv_inv_smul_mfderiv_section
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe]
 
 /-- *The connector of an invariant connection is equivariant.* Let every element {lean}`g` of
-{lean}`G` act differentiably on the total space, through `a_g : v ↦ (Φ g (π v))⁻¹ v`, and let `∇` be
-invariant under one such {lean}`g`:
+{lean}`G` act differentiably on the total space, through $`a_g : v \mapsto (\Phi g (\pi v))^{-1} v`,
+and let $`\nabla` be invariant under one such {lean}`g`:
 $`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
 for every section $`\sigma` differentiable at $`g^{-1} \cdot y`. Then at a point {lean}`w` of the
-total space over $`y`, with $`y` and $`g^{-1} \cdot y` in the set where `∇` is a covariant
-derivative, the connector $`K` of `∇` satisfies `K_(a_g w) (d(a_g)_w ξ) = (Φ g y)⁻¹ (K_w ξ)`. -/
+total space over $`y`, with $`y` and $`g^{-1} \cdot y` in the set where $`\nabla` is a covariant
+derivative, the connector $`K` of $`\nabla` satisfies
+$`K_{a_g w} (d(a_g)_w \xi) = (\Phi g y)^{-1} (K_w \xi)`. -/
 theorem connector_mfderiv_inv_smul
     (hΦ : ∀ g : G, MDifferentiable (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F))
       fun v : TotalSpace F E ↦ TotalSpace.mk' F (g⁻¹ • v.proj) ((Φ g v.proj).symm v.snd))

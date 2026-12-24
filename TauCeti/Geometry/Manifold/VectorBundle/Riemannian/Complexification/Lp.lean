@@ -8,44 +8,53 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.WithFiberMetric.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Real `Lᵖ` sections as complex `Lᵖ` sections of the complexification
+# Real $`L^p` sections as complex $`L^p` sections of the complexification
 
-Let `E` be a real `C^n` vector bundle with a `C^n` Riemannian metric `g`, and `ℂ ⊗ E` its
-complexification with the Hermitian metric of `g`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`), whose norm is
-`‖s + i t‖² = g(s, s) + g(t, t)`. A real section `u` of `E` is the complex section
-`x ↦ 1 ⊗ u x` of `ℂ ⊗ E`, of the same pointwise norm
-(`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup_norm_one_tmul`). This file
-shows that this is a real-linear isometry
+Let $`E` be a real $`C^n` vector bundle with a $`C^n` Riemannian metric $`g`, and
+$`\mathbb{C} \otimes E` its complexification with the Hermitian metric of $`g`
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`), whose norm is
+$`\|s + i t\|^2 = g(s, s) + g(t, t)`. A real section $`u` of $`E` is the complex section
+$`x \mapsto 1 \otimes u x` of $`\mathbb{C} \otimes E`, of the same pointwise norm
+({forward}`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup_norm_one_tmul`). This
+file shows that this is a real-linear isometry
 
-`ι : Lᵖ(E, μ) → Lᵖ(ℂ ⊗ E, μ)`, `(ι u)(x) = 1 ⊗ u(x)`
+$`\iota : L^p(E, \mu) \to L^p(\mathbb{C} \otimes E, \mu)`, $`(\iota u)(x) = 1 \otimes u(x)`
 
-from the real `Lᵖ` space of `E` with the metric `g` (the sections of `TauCeti.WithFiberMetric g`)
-to the complex `Lᵖ` space of `ℂ ⊗ E` (`Bundle.ContMDiffRiemannianMetric.oneTmulLp`). In the
-complexified trivializations the coordinates of `1 ⊗ v` are the real coordinates of `v`, so `ι`
-preserves measurability (`Bundle.ContMDiffRiemannianMetric.aestronglyMeasurableSection_one_tmul`).
-For `p = 2` the Hermitian inner product of two real sections is their real inner product,
-`⟪ι u, ι v⟫_ℂ = ⟪u, v⟫_ℝ` (`Bundle.ContMDiffRiemannianMetric.inner_oneTmulLp`), and on a compact
-manifold `ι` sends the class of a smooth section `s` to the class of the smooth section `1 ⊗ s`
-(`Bundle.ContMDiffRiemannianMetric.oneTmulLp_toLp`).
+from the real $`L^p` space of $`E` with the metric $`g` (the sections of
+{name}`TauCeti.WithFiberMetric` for $`g`) to the complex $`L^p` space of $`\mathbb{C} \otimes E`
+({forward}`Bundle.ContMDiffRiemannianMetric.oneTmulLp`). In the complexified trivializations the
+coordinates of $`1 \otimes v` are the real coordinates of $`v`, so $`\iota` preserves measurability
+({forward}`Bundle.ContMDiffRiemannianMetric.aestronglyMeasurableSection_one_tmul`). For $`p = 2` the
+Hermitian inner product of two real sections is their real inner product,
+$`\langle \iota u, \iota v\rangle_{\mathbb{C}} = \langle u, v\rangle_{\mathbb{R}}`
+({forward}`Bundle.ContMDiffRiemannianMetric.inner_oneTmulLp`), and on a compact manifold $`\iota`
+sends the class of a smooth section $`s` to the class of the smooth section $`1 \otimes s`
+({forward}`Bundle.ContMDiffRiemannianMetric.oneTmulLp_toLp`).
 
-This is how a real operator on the `L²` sections of `E`, such as an operator built from real
-differential forms, is compared with a complex-linear operator on the `L²` sections of `ℂ ⊗ E`,
-such as the realization of the complexification of a real elliptic operator.
+This is how a real operator on the $`L^2` sections of $`E`, such as an operator built from real
+differential forms, is compared with a complex-linear operator on the $`L^2` sections of
+$`\mathbb{C} \otimes E`, such as the realization of the complexification of a real elliptic
+operator.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.oneTmulLp`: the real-linear isometry `u ↦ 1 ⊗ u` from the real
-  `Lᵖ` sections of `E` to the complex `Lᵖ` sections of `ℂ ⊗ E`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.oneTmulLp`: the real-linear isometry
+  $`u \mapsto 1 \otimes u` from the real $`L^p` sections of $`E` to the complex $`L^p` sections of
+  $`\mathbb{C} \otimes E`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.coeFn_oneTmulLp`: `(ι u)(x) = 1 ⊗ u(x)` almost everywhere.
-* `Bundle.ContMDiffRiemannianMetric.inner_oneTmulLp`: `⟪ι u, ι v⟫_ℂ = ⟪u, v⟫_ℝ`.
-* `Bundle.ContMDiffRiemannianMetric.oneTmulLp_toLp`: `ι` sends the class of a smooth section `s`
-  to the class of `1 ⊗ s`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.coeFn_oneTmulLp`: $`(\iota u)(x) = 1 \otimes u(x)`
+  almost everywhere.
+* {forward}`Bundle.ContMDiffRiemannianMetric.inner_oneTmulLp`:
+  $`\langle \iota u, \iota v\rangle_{\mathbb{C}} = \langle u, v\rangle_{\mathbb{R}}`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.oneTmulLp_toLp`: $`\iota` sends the class of a smooth
+  section $`s` to the class of $`1 \otimes s`.
 -/
 
 public noncomputable section
@@ -65,7 +74,8 @@ namespace Bundle.ContMDiffRiemannianMetric
 variable [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
   (g : ContMDiffRiemannianMetric IB n F E)
 
-/-- The norm of a real vector `1 ⊗ v` of the complexification is the norm of `v` for `g`. -/
+/-- The norm of a real vector $`1 \otimes v` of the complexification is the norm of {lean}`v` for
+{lean}`g`. -/
 theorem complexificationNormedAddCommGroup_norm_one_tmul (x : B) (v : E x) :
     letI := g.complexificationNormedAddCommGroup x
     ‖(1 : ℂ) ⊗ₜ[ℝ] v‖ =
@@ -78,9 +88,9 @@ theorem complexificationNormedAddCommGroup_norm_one_tmul (x : B) (v : E x) :
 
 variable [MeasurableSpace B] [OpensMeasurableSpace B] {μ : Measure B}
 
-/-- **Real sections are measurable as complex sections.** If a section `u` of `E` is
-a.e.-strongly measurable, so is the section `x ↦ 1 ⊗ u x` of the complexification: in the
-complexified trivializations its coordinates are the real coordinates of `u`. -/
+/-- *Real sections are measurable as complex sections.* If a section {lean}`u` of {lean}`E` is
+a.e.-strongly measurable, so is the section $`x \mapsto 1 \otimes u x` of the complexification: in
+the complexified trivializations its coordinates are the real coordinates of {lean}`u`. -/
 theorem aestronglyMeasurableSection_one_tmul
     {u : ∀ x, WithFiberMetric g.toContinuousRiemannianMetric x}
     (hu : AEStronglyMeasurableSection ℝ F μ u) :
@@ -114,8 +124,8 @@ theorem aestronglyMeasurableSection_one_tmul
 
 variable [SecondCountableTopology B] {p : ℝ≥0∞}
 
-/-- The section `x ↦ 1 ⊗ u x` of the complexification has the pointwise norm of `u`, so it is
-`p`-integrable with `u`. -/
+/-- The section $`x \mapsto 1 \otimes u x` of the complexification has the pointwise norm of
+{lean}`u`, so it is {lean}`p`-integrable with {lean}`u`. -/
 private theorem memLp_norm_one_tmul
     (u : LpSection ℝ F (WithFiberMetric g.toContinuousRiemannianMetric) p μ) :
     letI := fun x ↦ g.complexificationNormedAddCommGroup x
@@ -128,9 +138,10 @@ private theorem memLp_norm_one_tmul
 variable [Fact (1 ≤ p)]
 
 variable (μ p) in
-/-- **Real sections as complex sections of the complexification.** The real-linear isometry
-`u ↦ (x ↦ 1 ⊗ u x)` from the real `Lᵖ` sections of a real bundle `E` with the metric `g` to the
-complex `Lᵖ` sections of its complexification `ℂ ⊗ E` with the Hermitian metric of `g`. -/
+/-- *Real sections as complex sections of the complexification.* The real-linear isometry
+$`u \mapsto (x \mapsto 1 \otimes u x)` from the real $`L^p` sections of a real bundle {lean}`E` with
+the metric {lean}`g` to the complex $`L^p` sections of its complexification $`\mathbb{C} \otimes E`
+with the Hermitian metric of {lean}`g`. -/
 def oneTmulLp :
     letI := fun x ↦ g.complexificationNormedAddCommGroup x
     letI := fun x ↦ g.complexificationInnerProductSpace x
@@ -160,7 +171,7 @@ def oneTmulLp :
       simp only [complexificationNormedAddCommGroup_norm_one_tmul,
         ContinuousLinearEquiv.apply_symm_apply] }
 
-/-- The section `ι u` is `x ↦ 1 ⊗ u x` almost everywhere. -/
+/-- The section $`\iota u` is $`x \mapsto 1 \otimes u x` almost everywhere. -/
 theorem coeFn_oneTmulLp
     (u : LpSection ℝ F (WithFiberMetric g.toContinuousRiemannianMetric) p μ) :
     letI := fun x ↦ g.complexificationNormedAddCommGroup x
@@ -174,9 +185,9 @@ theorem coeFn_oneTmulLp
   letI := g.continuousFiberNorm_complexification
   LpSection.coeFn_mk _ _
 
-/-- **The inclusion of real sections preserves inner products.** The Hermitian `L²` inner
-product of the complex sections `1 ⊗ u` and `1 ⊗ v` is the real `L²` inner product of `u` and
-`v`. -/
+/-- *The inclusion of real sections preserves inner products.* The Hermitian $`L^2` inner product of
+the complex sections $`1 \otimes u` and $`1 \otimes v` is the real $`L^2` inner product of {lean}`u`
+and {lean}`v`. -/
 @[simp]
 theorem inner_oneTmulLp
     (u v : LpSection ℝ F (WithFiberMetric g.toContinuousRiemannianMetric) 2 μ) :
@@ -194,8 +205,8 @@ theorem inner_oneTmulLp
   simp only [map_one, one_mul, WithFiberMetric.toWithFiberMetric_symm_apply,
     ContMDiffRiemannianMetric.toContinuousRiemannianMetric_inner]
 
-/-- **Smooth sections.** On a compact manifold, the inclusion sends the class of a smooth section
-`s` of `E` to the class of the smooth section `1 ⊗ s` of the complexification. -/
+/-- *Smooth sections.* On a compact manifold, the inclusion sends the class of a smooth section
+{lean}`s` of {lean}`E` to the class of the smooth section $`1 \otimes s` of the complexification. -/
 @[simp]
 theorem oneTmulLp_toLp [T2Space B] [CompactSpace B] [BorelSpace B] [IsFiniteMeasure μ]
     (s : Cₛ^∞⟮IB; F, E⟯) :

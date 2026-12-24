@@ -11,41 +11,48 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Tensoriality
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second covariant derivative of a section
 
-Let `∇` be a smooth connection on a vector bundle `V` and `∇ᵀ` a connection on the tangent
-bundle. The second covariant derivative of a smooth section `σ` of `V` is the tensor
+Let $`\nabla` be a smooth connection on a vector bundle $`V` and $`\nabla^T` a connection on the
+tangent bundle. The second covariant derivative of a smooth section $`\sigma` of $`V` is the tensor
 
-`∇²σ(X, Y) = ∇_X (∇_Y σ) - ∇_{∇ᵀ_X Y} σ`.
+$`\nabla^2\sigma(X, Y) = \nabla_X (\nabla_Y \sigma) - \nabla_{\nabla^T_X Y} \sigma`.
 
-It is linear over functions in both `X` and `Y`, so at each point it is a bilinear map from pairs
+It is linear over functions in both $`X` and $`Y`, so at each point it is a bilinear map from pairs
 of tangent vectors to the fibre. This file constructs it with globally smooth extensions of the
-tangent vectors and the tensoriality criterion `TauCeti.Manifold.eq_of_contMDiff_tensorial`.
-The Ricci identity, which expresses the antisymmetric part of `∇²σ` through curvature and
-torsion, is `CovariantDerivative.secondCovariantDerivative_sub_swap`, in the curvature module
-`Curvature/SecondCovariantDerivative.lean`.
+tangent vectors and the tensoriality criterion {name}`TauCeti.Manifold.eq_of_contMDiff_tensorial`.
+The Ricci identity, which expresses the antisymmetric part of $`\nabla^2\sigma` through curvature
+and torsion, is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.SecondCovariantDerivative")}`CovariantDerivative.secondCovariantDerivative_sub_swap`,
+in the curvature module
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.SecondCovariantDerivative`.
 
 ## Main definitions and results
 
-* `CovariantDerivative.secondCovariantDerivative`: the second covariant derivative `∇²σ` at a
-  point, as a bilinear map. It is zero when `σ` is not smooth.
-* `CovariantDerivative.secondCovariantDerivative_apply`: its value on a smooth vector field in
-  the second slot, `∇²σ(u, Y) = ∇_u (∇_Y σ) - ∇_{∇ᵀ_u Y} σ`.
-* `CovariantDerivative.eq_secondCovariantDerivative_iff`: this value characterizes `∇²σ`.
-* `CovariantDerivative.covariantDerivative_covariantDerivative_smul_section`: the Leibniz rule for
-  the iterated covariant derivative of a function multiple of a section, for a `C^k` connection
-  with `1 ≤ k`.
-* `CovariantDerivative.secondCovariantDerivative_smul_apply`: the Leibniz rule for the second
-  covariant derivative of a function multiple of a section.
-* `CovariantDerivative.secondCovariantDerivative_smul_smul_sub`: the double commutator of `∇²` with
-  multiplication by two functions `f`, `g` is `(df ⊗ dg + dg ⊗ df) σ`, independently of the
-  connections.
+* {forward}`CovariantDerivative.secondCovariantDerivative`: the second covariant derivative
+  $`\nabla^2\sigma` at a point, as a bilinear map. It is zero when $`\sigma` is not smooth.
+* {forward}`CovariantDerivative.secondCovariantDerivative_apply`: its value on a smooth vector field
+  in the second slot,
+  $`\nabla^2\sigma(u, Y) = \nabla_u (\nabla_Y \sigma) - \nabla_{\nabla^T_u Y} \sigma`.
+* {forward}`CovariantDerivative.eq_secondCovariantDerivative_iff`: this value characterizes
+  $`\nabla^2\sigma`.
+* {forward}`CovariantDerivative.covariantDerivative_covariantDerivative_smul_section`: the Leibniz
+  rule for the iterated covariant derivative of a function multiple of a section, for a $`C^k`
+  connection with $`1 \le k`.
+* {forward}`CovariantDerivative.secondCovariantDerivative_smul_apply`: the Leibniz rule for the
+  second covariant derivative of a function multiple of a section.
+* {forward}`CovariantDerivative.secondCovariantDerivative_smul_smul_sub`: the double commutator of
+  $`\nabla^2` with multiplication by two functions $`f`, $`g` is
+  $`(df \otimes dg + dg \otimes df) \sigma`, independently of the connections.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 4 (the total covariant derivative and the second covariant derivative).
 -/
 
@@ -71,10 +78,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, ContinuousSMul 𝕜 (V x)]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- **Second covariant derivative of a function multiple.** For a `C^k` connection with `1 ≤ k`,
-a vector field `X`, a `C^k` vector field `Y`, a `C^(k + 1)` function `f` and a `C^(k + 1)` section
-`σ`,
-`∇_X ∇_Y (f σ) = f ∇_X ∇_Y σ + (X f) ∇_Y σ + (Y f) ∇_X σ + (X (Y f)) σ`. -/
+/-- *Second covariant derivative of a function multiple.* For a $`C^k` connection with $`1 \le k`, a
+vector field {lean}`X`, a $`C^k` vector field {lean}`Y`, a $`C^{k + 1}` function {lean}`f` and a
+$`C^{k + 1}` section {lean}`σ`,
+$`\nabla_X \nabla_Y (f \sigma) = f \nabla_X \nabla_Y \sigma + X(f) \nabla_Y \sigma + Y(f) \nabla_X \sigma + X(Y(f)) \sigma`.
+-/
 theorem covariantDerivative_covariantDerivative_smul_section {k : ℕ∞ω} (hk : 1 ≤ k)
     (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov k]
     {f : M → 𝕜} {X Y : Π y : M, TangentSpace I y} {σ : Π y : M, V y}
@@ -117,8 +125,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
   {σ : Π y : M, V y}
 
-/-- The expression `∇_u (∇_Y σ) - ∇_{∇ᵀ_u Y} σ`, for a vector field `Y` and a tangent vector `u`
-at `x`. -/
+/-- The expression $`\nabla_u (\nabla_Y \sigma) - \nabla_{\nabla^T_u Y} \sigma`, for a vector field
+{lean}`Y` and a tangent vector {lean}`u` at {lean}`x`. -/
 private def secondDerivAux (σ : Π y : M, V y) (x : M) (Y : Π y : M, TangentSpace I y)
     (u : TangentSpace I x) : V x :=
   cov (fun y ↦ cov σ y (Y y)) x u - cov σ x (covT Y x u)
@@ -157,8 +165,8 @@ private theorem secondDerivAux_smul (hσ : CMDiff ∞ (T% σ)) (x : M) {f : M �
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- The expression `∇_u (∇_Y σ) - ∇_{∇ᵀ_u Y} σ` depends on the smooth field `Y` only through its
-value at the base point. -/
+/-- The expression $`\nabla_u (\nabla_Y \sigma) - \nabla_{\nabla^T_u Y} \sigma` depends on the
+smooth field {lean}`Y` only through its value at the base point. -/
 private theorem secondDerivAux_congr (hσ : CMDiff ∞ (T% σ)) (x : M)
     {Y Y' : Π y : M, TangentSpace I y} (hY : CMDiff ∞ (T% Y)) (hY' : CMDiff ∞ (T% Y'))
     (hYY' : Y x = Y' x) (u : TangentSpace I x) :
@@ -168,7 +176,8 @@ private theorem secondDerivAux_congr (hσ : CMDiff ∞ (T% σ)) (x : M)
     (fun hZ hZ' ↦ secondDerivAux_add cov covT hσ x hZ hZ' u)
     (fun hf hZ ↦ secondDerivAux_smul cov covT hσ x hf hZ u) hY hY' hYY'
 
-/-- The value of `∇²σ` at `(u, v)`, computed with a chosen smooth extension of `v`. -/
+/-- The value of $`\nabla^2\sigma` at $`(u, v)`, computed with a chosen smooth extension of
+{lean}`v`. -/
 private def secondDerivValue (σ : Π y : M, V y) (x : M) (u v : TangentSpace I x) : V x :=
   secondDerivAux cov covT σ x (contMDiffExtend I E v) u
 
@@ -200,15 +209,16 @@ private def secondCovariantDerivativeOfContMDiff (hσ : CMDiff ∞ (T% σ)) (x :
       simpa only [Pi.smul_apply'] using h)
 
 open scoped Classical in
-/-- The second covariant derivative `∇²σ(u, v) = ∇_u (∇_Y σ) - ∇_{∇ᵀ_u Y} σ` of a smooth section
-`σ` at `x`, where `Y` is any smooth vector field with `Y x = v`. It is bilinear in `(u, v)`, and
-is defined to be zero when `σ` is not smooth. -/
+/-- The second covariant derivative
+$`\nabla^2\sigma(u, v) = \nabla_u (\nabla_Y \sigma) - \nabla_{\nabla^T_u Y} \sigma` of a smooth
+section {lean}`σ` at {lean}`x`, where $`Y` is any smooth vector field with $`Y(x) = v`. It is
+bilinear in $`(u, v)`, and is defined to be zero when {lean}`σ` is not smooth. -/
 def secondCovariantDerivative (σ : Π y : M, V y) (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] V x :=
   if hσ : CMDiff ∞ (T% σ) then secondCovariantDerivativeOfContMDiff cov covT hσ x else 0
 
-/-- The second covariant derivative of a smooth section, evaluated on a smooth vector field in
-its second slot: `∇²σ(u, Y) = ∇_u (∇_Y σ) - ∇_{∇ᵀ_u Y} σ`. -/
+/-- The second covariant derivative of a smooth section, evaluated on a smooth vector field in its
+second slot: $`\nabla^2\sigma(u, Y) = \nabla_u (\nabla_Y \sigma) - \nabla_{\nabla^T_u Y} \sigma`. -/
 theorem secondCovariantDerivative_apply (hσ : CMDiff ∞ (T% σ)) (x : M)
     {Y : Π y : M, TangentSpace I y} (hY : CMDiff ∞ (T% Y)) (u : TangentSpace I x) :
     cov.secondCovariantDerivative covT σ x u (Y x) =
@@ -307,10 +317,10 @@ theorem secondCovariantDerivative_const_smul (c : ℝ) (x : M) :
     cov.isCovariantDerivativeOnUniv.smul_const c (hσ.mdifferentiable (by simp) x)]
   simp only [smul_apply, smul_sub]
 
-/-- **Leibniz rule for the second covariant derivative.** For smooth `f` and `σ` and a smooth
-vector field `Y`,
-`∇²(f σ)(u, Y) = f ∇²σ(u, Y) + df(u) ∇_Y σ + df(Y) ∇_u σ + (u (Y f) - (∇ᵀ_u Y) f) σ`.
-The last coefficient is the second covariant derivative of `f` for `∇ᵀ`. -/
+/-- *Leibniz rule for the second covariant derivative.* For smooth {lean}`f` and {lean}`σ` and a
+smooth vector field {lean}`Y`,
+$`\nabla^2(f \sigma)(u, Y) = f \nabla^2\sigma(u, Y) + df(u) \nabla_Y \sigma + df(Y) \nabla_u \sigma + (u(Y(f)) - (\nabla^T_u Y)(f)) \sigma`.
+The last coefficient is the second covariant derivative of {lean}`f` for $`\nabla^T`. -/
 theorem secondCovariantDerivative_smul_apply {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hσ : CMDiff ∞ (T% σ)) (x : M) {Y : Π y : M, TangentSpace I y} (hY : CMDiff ∞ (T% Y))
     (u : TangentSpace I x) :
@@ -329,9 +339,10 @@ theorem secondCovariantDerivative_smul_apply {f : M → ℝ} (hf : ContMDiff I �
       (hf.mdifferentiable (by simp) x)]
   module
 
-/-- **The double commutator of the second covariant derivative with multiplication.** For smooth
-functions `f`, `g` and a smooth section `σ`,
-`∇²(f g σ) - f ∇²(g σ) - g ∇²(f σ) + f g ∇²σ = (df ⊗ dg + dg ⊗ df) σ`. -/
+/-- *The double commutator of the second covariant derivative with multiplication.* For smooth
+functions {lean}`f`, {lean}`g` and a smooth section {lean}`σ`,
+$`\nabla^2(f g \sigma) - f \nabla^2(g \sigma) - g \nabla^2(f \sigma) + f g \nabla^2\sigma = (df \otimes dg + dg \otimes df) \sigma`.
+-/
 theorem secondCovariantDerivative_smul_smul_sub {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hσ : CMDiff ∞ (T% σ)) (x : M) (u v : TangentSpace I x) :
     cov.secondCovariantDerivative covT (f • g • σ) x u v -

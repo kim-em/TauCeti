@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Analytic.Order
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Basic
 
+set_option doc.verso true
+
 /-!
 # Vanishing orders under a negative point twist
 
@@ -22,7 +24,7 @@ argument for Cauchy–Riemann operators.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
 -/
 

@@ -10,44 +10,48 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting scalars of smooth vector bundles
 
-Let `𝕜'` be a normed algebra over `𝕜`. A `C^n` vector bundle over `𝕜'` on a manifold
-modelled on a boundaryless model `IB` over `𝕜'` is a `C^n` vector bundle over `𝕜` on the
-same manifold modelled on `IB.restrictScalars 𝕜`, with the same fibres and trivialization
-atlas. In particular, a holomorphic vector bundle is a smooth real vector bundle on the
-underlying real manifold. The result does not require finite rank.
+Let $`\mathbb{k}'` be a normed algebra over $`\mathbb{k}`. A $`C^n` vector bundle over
+$`\mathbb{k}'` on a manifold modelled on a boundaryless model $`\mathit{IB}` over $`\mathbb{k}'` is
+a $`C^n` vector bundle over $`\mathbb{k}` on the same manifold modelled on $`\mathit{IB}` restricted
+to $`\mathbb{k}` ({name}`ModelWithCorners.restrictScalars`), with the same fibres and trivialization
+atlas. In particular, a holomorphic vector bundle is a smooth real vector bundle on the underlying
+real manifold. The result does not require finite rank.
 
-`ContMDiffVectorBundle.restrictScalars` supplies this forgetful operation on Mathlib's
-existing mixin, using `VectorBundle.restrictScalars` for its topological vector bundle,
-and `ContMDiffVectorBundle.restrictScalars_modelWithCornersSelf` specialises it to the
-self-modelled base `𝓘(𝕜', EB)`, whose restriction is `𝓘(𝕜, EB)`.
-The coordinate changes are identified by
-`Bundle.Trivialization.restrictScalars_coordChangeL`. Smoothness follows by composing
-the scalar-restricted operator-valued transition function with the continuous linear
-map `ContinuousLinearMap.restrictScalarsL`. Correspondingly, `ContMDiffSection.restrictScalars`
-regards a `C^n` section over `𝕜'` as a `C^n` section over `𝕜`; for instance, a holomorphic
-section is smooth.
-For a vector-bundle core whose transitions are `C^n` over the smaller field, the scalar-restricted
-bundle `VectorBundleCore.vectorBundleRestrictScalars` is a `C^n` vector bundle
-(`VectorBundleCore.contMDiffVectorBundle_restrictScalars_of_contMDiffOn_coordChange`).
+{forward}`ContMDiffVectorBundle.restrictScalars` supplies this forgetful operation on Mathlib's
+existing mixin, using {name}`VectorBundle.restrictScalars` for its topological vector bundle, and
+{forward}`ContMDiffVectorBundle.restrictScalars_modelWithCornersSelf` specialises it to the
+self-modelled base $`\mathcal{I}(\mathbb{k}', EB)`, whose restriction is
+$`\mathcal{I}(\mathbb{k}, EB)`. The coordinate changes are identified by
+{name}`Bundle.Trivialization.restrictScalars_coordChangeL`. Smoothness follows by composing the
+scalar-restricted operator-valued transition function with the continuous linear map
+{name}`ContinuousLinearMap.restrictScalarsL`. Correspondingly,
+{forward}`ContMDiffSection.restrictScalars` regards a $`C^n` section over $`\mathbb{k}'` as a $`C^n`
+section over $`\mathbb{k}`; for instance, a holomorphic section is smooth. For a vector-bundle core
+whose transitions are $`C^n` over the smaller field, the scalar-restricted bundle
+{name}`VectorBundleCore.vectorBundleRestrictScalars` is a $`C^n` vector bundle
+({forward}`VectorBundleCore.contMDiffVectorBundle_restrictScalars_of_contMDiffOn_coordChange`).
 
-The groupoid inclusion `TauCeti.contMDiffFiberwiseLinear_le_restrictScalars` also shows
+The groupoid inclusion {forward}`TauCeti.contMDiffFiberwiseLinear_le_restrictScalars` also shows
 that every compatible complex-linear bundle chart remains compatible over the smaller
 field. It applies to the maximal atlas, rather than only the designated trivializations.
 
-Conversely, a complex vector bundle over a real manifold whose underlying real bundle is `C^n`
-has `C^n` complex coordinate changes, as maps into the complex-linear operators of the model fibre
-(`contMDiffOn_coordChangeL_complex`): each is the complex-linear part
-(`ContinuousLinearMap.complexLinearPartL`) of the real coordinate change.
+Conversely, a complex vector bundle over a real manifold whose underlying real bundle is $`C^n`
+has $`C^n` complex coordinate changes, as maps into the complex-linear operators of the model fibre
+({forward}`contMDiffOn_coordChangeL_complex`): each is the complex-linear part
+({name}`ContinuousLinearMap.complexLinearPartL`) of the real coordinate change.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Section 2.2, for holomorphic
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Section 2.2, for holomorphic
   vector bundles and their underlying smooth bundles.
-* Norman Steenrod, *The Topology of Fibre Bundles*, Part I, §§2–3, for linear
+* Norman Steenrod, _The Topology of Fibre Bundles_, Part I, §§2–3, for linear
   coordinate changes.
 -/
 
@@ -65,7 +69,7 @@ variable {𝕜 𝕜' B EB F : Type*} [NontriviallyNormedField 𝕜]
 
 namespace TauCeti
 
-/-- Bi-`C^n` fibrewise linear coordinate changes over a field extension remain bi-`C^n`
+/-- Bi-$`C^n` fibrewise linear coordinate changes over a field extension remain bi-$`C^n`
 and fibrewise linear after restricting scalars. -/
 theorem contMDiffFiberwiseLinear_le_restrictScalars :
     contMDiffFiberwiseLinear B F 𝓘(𝕜', EB) n ≤
@@ -87,10 +91,10 @@ end TauCeti
 namespace ContMDiffVectorBundle
 
 variable (𝕜) in
-/-- A `C^n` vector bundle over `𝕜'` on a manifold modelled on a boundaryless model `IB` over
-`𝕜'` is a `C^n` vector bundle over `𝕜`, for the scalar-restricted bundle structure
-`VectorBundle.restrictScalars 𝕜 𝕜' F E`, on the same manifold modelled on
-`IB.restrictScalars 𝕜`. -/
+/-- A $`C^n` vector bundle over {lean}`𝕜'` on a manifold modelled on a boundaryless model {lean}`IB`
+over {lean}`𝕜'` is a $`C^n` vector bundle over {lean}`𝕜`, for the scalar-restricted bundle structure
+{lean}`VectorBundle.restrictScalars 𝕜 𝕜' F E`, on the same manifold modelled on
+{lean}`IB.restrictScalars 𝕜`. -/
 theorem restrictScalars {HB B' : Type*} [TopologicalSpace HB] [TopologicalSpace B']
     [ChartedSpace HB B'] {IB : ModelWithCorners 𝕜' EB HB} [IB.Boundaryless] {E : B' → Type*}
     [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b)] [∀ b, Module 𝕜' (E b)]
@@ -113,8 +117,8 @@ variable {E : B → Type*} [∀ b, AddCommMonoid (E b)] [∀ b, Module 𝕜 (E b
   [VectorBundle 𝕜' F E]
 
 variable (𝕜) in
-/-- A `C^n` vector bundle over a field extension, on a manifold modelled on `𝓘(𝕜', EB)`, is a
-`C^n` vector bundle over the smaller field on the same manifold modelled on `𝓘(𝕜, EB)`, with
+/-- A $`C^n` vector bundle over a field extension, on a manifold modelled on {lean}`𝓘(𝕜', EB)`, is a
+$`C^n` vector bundle over the smaller field on the same manifold modelled on {lean}`𝓘(𝕜, EB)`, with
 the same fibre bundle. In particular, a holomorphic vector bundle has an underlying smooth real
 vector bundle. -/
 theorem restrictScalars_modelWithCornersSelf
@@ -135,8 +139,8 @@ attribute [local instance low] moduleFiberRestrictScalars vectorBundleRestrictSc
 attribute [local instance] scalarTowerFiberRestrictScalars
 
 variable (𝕜) in
-/-- If the core transitions are `C^n` over the smaller field, the native bundle with restricted
-scalars is a `C^n` vector bundle. -/
+/-- If the core transitions are $`C^n` over the smaller field, the native bundle with restricted
+scalars is a $`C^n` vector bundle. -/
 theorem contMDiffVectorBundle_restrictScalars_of_contMDiffOn_coordChange
     (hZ : ∀ i j, ContMDiffOn I 𝓘(𝕜, F →L[𝕜'] F) n (Z.coordChange i j)
       (Z.baseSet i ∩ Z.baseSet j)) :
@@ -160,8 +164,9 @@ variable {HB B' : Type*} [TopologicalSpace HB] [TopologicalSpace B'] [ChartedSpa
   [TopologicalSpace (TotalSpace F E')] [∀ b, TopologicalSpace (E' b)] [FiberBundle F E']
 
 variable (𝕜) in
-/-- A `C^n` section over `𝕜'`, for a boundaryless base model `IB`, is a `C^n` section for the
-scalar restriction `IB.restrictScalars 𝕜`. For instance, a holomorphic section is smooth. -/
+/-- A $`C^n` section over {lean}`𝕜'`, for a boundaryless base model {lean}`IB`, is a $`C^n` section
+for the scalar restriction {lean}`IB.restrictScalars 𝕜`. For instance, a holomorphic section is
+smooth. -/
 def restrictScalars (s : ContMDiffSection IB F n E') :
     ContMDiffSection (IB.restrictScalars 𝕜) F n E' where
   toFun := s
@@ -177,9 +182,9 @@ end ContMDiffSection
 
 section ComplexOverReal
 
-/-- **The complex coordinate changes of a complex bundle over a real base are `C^n`.** If the
-underlying real bundle of a complex vector bundle over a real manifold is `C^n`, then its
-coordinate changes are `C^n` as maps into the complex-linear operators of the model fibre: each is
+/-- *The complex coordinate changes of a complex bundle over a real base are $`C^n`.* If the
+underlying real bundle of a complex vector bundle over a real manifold is $`C^n`, then its
+coordinate changes are $`C^n` as maps into the complex-linear operators of the model fibre: each is
 the complex-linear part of the corresponding real coordinate change. -/
 theorem contMDiffOn_coordChangeL_complex {B EB HB : Type*} [TopologicalSpace B]
     [TopologicalSpace HB] [ChartedSpace HB B] [NormedAddCommGroup EB] [NormedSpace ℝ EB]

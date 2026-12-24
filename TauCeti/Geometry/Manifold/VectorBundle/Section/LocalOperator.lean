@@ -9,41 +9,46 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution
 import TauCeti.Geometry.Manifold.DifferentialOperator.Peetre.Continuity
 import TauCeti.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local operators on bundle tests and their transposes
 
-Let `V` and `W` be smooth real vector bundles over a finite-dimensional Hausdorff boundaryless
-Lindelöf manifold `M`, with `V` of finite rank. A linear map `P : Γ(V) → Γ(W)` between smooth
-sections is *local* when `(P s) x = 0` whenever `s` vanishes near `x`; every differential operator
-in Grothendieck's sense is local
-(`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`). A local operator does not
-enlarge closed supports, so it sends bundle tests to bundle tests, and it is continuous for the
-test topologies (`TauCeti.BundleTest.localOperatorCLM`): on each fixed-compact support stage this
-is the continuity of local operators for the compact derivative topologies
-(`LinearMap.continuous_of_apply_eq_zero_of_eventuallyEq`), which needs no continuity assumption on
-`P`.
+Let $`V` and $`W` be smooth real vector bundles over a finite-dimensional Hausdorff boundaryless
+Lindelöf manifold $`M`, with $`V` of finite rank. A linear map $`P : \Gamma(V) \to \Gamma(W)`
+between smooth sections is _local_ when $`(P(s))(x) = 0` whenever $`s` vanishes near $`x`; every
+differential operator in Grothendieck's sense is local
+({name}`TauCeti.differentialOperators_section_apply_eq_zero_of_eventuallyEq`). A local operator does
+not enlarge closed supports, so it sends bundle tests to bundle tests, and it is continuous for the
+test topologies ({forward}`TauCeti.BundleTest.localOperatorCLM`): on each fixed-compact support
+stage this is the continuity of local operators for the compact derivative topologies
+({name}`LinearMap.continuous_of_apply_eq_zero_of_eventuallyEq`), which needs no continuity
+assumption on $`P`.
 
-Its transpose `T ↦ T ∘ P` (`TauCeti.BundleTest.localOperatorDualCLM`) acts on continuous linear
-functionals on the bundle tests of `W`, for instance on the distributional sections of a bundle.
-This is how differential operators act on distributions on manifolds: for a distributional section
-`u` of a bundle, paired with tests through densities, `T ∘ P` is the action of the formal transpose
-of `P` on `u`.
+Its transpose $`T \mapsto T \circ P` ({forward}`TauCeti.BundleTest.localOperatorDualCLM`) acts on
+continuous linear functionals on the bundle tests of $`W`, for instance on the distributional
+sections of a bundle. This is how differential operators act on distributions on manifolds: for a
+distributional section $`u` of a bundle, paired with tests through densities, $`T \circ P` is the
+action of the formal transpose of $`P` on $`u`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.localOperatorCLM`: a local operator acting on bundle tests, as a continuous
-  linear map, with `TauCeti.BundleTest.localOperatorCLM_apply`. It sends the identity to the
-  identity, composites to composites and sums to sums (`TauCeti.BundleTest.localOperatorCLM_id`,
-  `TauCeti.BundleTest.localOperatorCLM_comp`, `TauCeti.BundleTest.localOperatorCLM_add`).
-* `TauCeti.BundleTest.localOperatorDualCLM`: its transpose on functionals on bundle tests, with
-  the same algebraic API, composites in the reverse order.
+* {forward}`TauCeti.BundleTest.localOperatorCLM`: a local operator acting on bundle tests, as a
+  continuous linear map, with {forward}`TauCeti.BundleTest.localOperatorCLM_apply`. It sends the
+  identity to the identity, composites to composites and sums to sums
+  ({forward}`TauCeti.BundleTest.localOperatorCLM_id`,
+  {forward}`TauCeti.BundleTest.localOperatorCLM_comp`,
+  {forward}`TauCeti.BundleTest.localOperatorCLM_add`).
+* {forward}`TauCeti.BundleTest.localOperatorDualCLM`: its transpose on functionals on bundle tests,
+  with the same algebraic API, composites in the reverse order.
 
 ## References
 
 * J. Peetre, *Réctification à l'article « Une caractérisation abstraite des opérateurs
   différentiels »*, Math. Scand. 8 (1960), 116–120.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions on manifolds).
 -/
 
@@ -74,9 +79,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace BundleTest
 
-/-- A **local operator acting on bundle tests.** A linear map `P : Γ(V) → Γ(W)` which is local,
-that is `(P s) x = 0` whenever `s` vanishes near `x`, sends compactly supported sections to
-compactly supported sections, and is continuous for the test topologies. -/
+/-- A *local operator acting on bundle tests.* A linear map $`P : \Gamma(V) \to \Gamma(W)` which is
+local, that is $`(P(s))(x) = 0` whenever $`s` vanishes near $`x`, sends compactly supported sections
+to compactly supported sections, and is continuous for the test topologies. -/
 def localOperatorCLM (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (hP : ∀ (s : Cₛ^∞⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0) :
     BundleTest I F V →L[ℝ] BundleTest I F' W where
@@ -140,10 +145,10 @@ section Dual
 variable {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [ContinuousConstSMul ℝ G]
 
-/-- The **transpose of a local operator** on functionals on bundle tests: a continuous linear
-functional `T` on the bundle tests of `W` is sent to `T ∘ P`, a functional on the bundle tests of
-`V`, as a continuous linear map for the topologies of uniform convergence on compact sets of
-tests. -/
+/-- The *transpose of a local operator* on functionals on bundle tests: a continuous linear
+functional $`T` on the bundle tests of {lean}`W` is sent to $`T \circ P`, a functional on the bundle
+tests of {lean}`V`, as a continuous linear map for the topologies of uniform convergence on compact
+sets of tests. -/
 def localOperatorDualCLM (P : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F', W⟯)
     (hP : ∀ (s : Cₛ^∞⟮I; F, V⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) → P s x = 0) :
     (BundleTest I F' W →L_c[ℝ] G) →L[ℝ] BundleTest I F V →L_c[ℝ] G :=

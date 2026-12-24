@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import TauCeti.Topology.VectorBundle.Ball
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
+set_option doc.verso true
+
 /-!
 # Radial compression of Riemannian vector bundles
 
@@ -20,14 +22,15 @@ preserves the base point and fixes the zero section. Composing with positive smo
 rescaling gives variable-radius coordinates, as used in whole-normal-bundle parametrizations
 of tubular neighbourhoods.
 
-The fibre maps are Mathlib's `OpenPartialHomeomorph.univUnitBall`, by Yury Kudryashov and
-Oliver Nash. Smoothness on the total space uses the smooth fibre inner product; no
-orthonormal trivialization or global frame is needed. The rescaling assembly follows
-`normalBundleRadialPartialDiffeomorphOfRadius`, now for arbitrary Riemannian vector bundles.
+The fibre maps are Mathlib's {name}`OpenPartialHomeomorph.univUnitBall`, by Yury Kudryashov and
+Oliver Nash. Smoothness on the total space uses the smooth fibre inner product; no orthonormal
+trivialization or global frame is needed. The rescaling assembly follows
+{forward}`normalBundleRadialPartialDiffeomorphOfRadius`, now for arbitrary Riemannian vector
+bundles.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3 (tubular neighbourhoods).
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3 (tubular neighbourhoods).
 -/
 
 public noncomputable section

@@ -12,10 +12,12 @@ import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.VectorBundle.Trivialization
 import TauCeti.Topology.VectorBundle.ZeroSection
 
+set_option doc.verso true
+
 /-!
 # Section extensions along collar cylinders
 
-A section of class `C^r` along an injective local diffeomorphism from a product extends near a
+A section of class $`C^r` along an injective local diffeomorphism from a product extends near a
 compact cross section. The extension has compact support in a prescribed neighbourhood of that
 cross section within the product image. When the prescribed section is nowhere zero on the cross
 section, the extension agrees with it and remains nonzero on a common smaller product.
@@ -47,7 +49,7 @@ variable {EN HN N ET HT T EM HM M F : Type*}
   [FiberBundle F V] [VectorBundle ℝ F V]
   {r : ℕ∞ω} [ENat.LEInfty r]
 
-/-- A section of class `C^r` along a collar cylinder, nonzero on the compact cross section, has
+/-- A section of class $`C^r` along a collar cylinder, nonzero on the compact cross section, has
 a global compactly supported extension that agrees with it and is nonzero throughout a uniform
 smaller cylinder. One can prescribe any neighbourhood of the seam for the support. -/
 theorem _root_.IsLocalDiffeomorph.exists_contMDiffSection_extension_along_collar {f : N × T → M}

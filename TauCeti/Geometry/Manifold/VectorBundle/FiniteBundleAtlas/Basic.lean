@@ -14,95 +14,108 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Analysis.Calculus.ContDiff.Indicator
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite atlases of bundle charts
 
-Let `M` be a manifold modelled on `E` and `V → M` a fibre bundle with model fibre `F`. A
-`TauCeti.FiniteBundleAtlas E M F V` is a finite cover of `M` by open sets `dom i`, each with compact
-closure inside the source of the preferred manifold chart and the base set of the preferred bundle
-trivialization at a point `center i`. Every compact Hausdorff manifold has one
-(`TauCeti.FiniteBundleAtlas.nonempty`), even one whose chart domains have
-closures inside any prescribed open neighbourhoods of their centres
-(`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset`), or, for a model space in which closed
-balls are compact, one whose chart images are open balls
-(`TauCeti.FiniteBundleAtlas.exists_image_eq_ball`), and the chart domains of a finite bundle
-atlas of a Hausdorff manifold, or of any family of its charts still covering it, have a shrinking
-(`TauCeti.FiniteBundleAtlas.exists_isOpen_closure_subset_dom`). Such atlases are the finite chart
-data from which function spaces of sections, such as Sobolev spaces, are built chartwise.
+Let $`M` be a manifold modelled on $`E` and $`V \to M` a fibre bundle with model fibre $`F`. A
+{forward}`TauCeti.FiniteBundleAtlas` $`E`, $`M`, $`F`, $`V` is a finite cover of $`M` by open sets
+$`\operatorname{dom}(i)`, each with compact closure inside the source of the preferred manifold
+chart and the base set of the preferred bundle trivialization at a point
+$`\operatorname{center}(i)`. Every compact Hausdorff manifold has one
+({forward}`TauCeti.FiniteBundleAtlas.nonempty`), even one whose chart domains have closures inside
+any prescribed open neighbourhoods of their centres
+({forward}`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset`), or, for a model space in which
+closed balls are compact, one whose chart images are open balls
+({forward}`TauCeti.FiniteBundleAtlas.exists_image_eq_ball`), and the chart domains of a finite
+bundle atlas of a Hausdorff manifold, or of any family of its charts still covering it, have a
+shrinking ({forward}`TauCeti.FiniteBundleAtlas.exists_isOpen_closure_subset_dom`). Such atlases are
+the finite chart data from which function spaces of sections, such as Sobolev spaces, are built
+chartwise.
 
-The same chart domains serve as a finite bundle atlas of any other fibre bundle `V'` over `M` as
-soon as their closures also lie in the base sets of the preferred trivializations of `V'`
-(`TauCeti.FiniteBundleAtlas.ofBaseSet`); such joint atlases exist on every compact Hausdorff
-manifold (`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset_baseSet`).
+The same chart domains serve as a finite bundle atlas of any other fibre bundle $`V'` over $`M` as
+soon as their closures also lie in the base sets of the preferred trivializations of $`V'`
+({forward}`TauCeti.FiniteBundleAtlas.ofBaseSet`); such joint atlases exist on every compact
+Hausdorff manifold ({forward}`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset_baseSet`).
 
-In chart `i` a section `s` is read as the `F`-valued function `A.coord i s` on the open set
-`A.image i = chart i '' dom i` of the model space. On the overlap `A.overlap i i'` of two charts,
-read in chart `i'`, the coordinates in chart `i'` are the coordinate change of the bundle applied
-to the coordinates in chart `i` composed with the chart transition `A.transition i i'`
-(`TauCeti.FiniteBundleAtlas.coord_eq_coordChange`). For a `Cⁿ` manifold without boundary modelled
-on a real normed space, chart transitions are `Cⁿ` on the overlaps
-(`TauCeti.FiniteBundleAtlas.contDiffOn_transition`); for a `C¹` manifold they are differentiable
-(`TauCeti.FiniteBundleAtlas.differentiableOn_transition`). Charts of manifolds modelled on the
-closed upper half-plane are read in `ℂ` in
-`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.HalfPlane`.
+In chart $`i` a section $`s` is read as the $`F`-valued function
+{forward}`TauCeti.FiniteBundleAtlas.coord` of $`A` at $`i` and $`s` on the open set
+$`\operatorname{image}_A(i) = \operatorname{chart}(i)(\operatorname{dom}(i))` of the model space. On
+the overlap $`\operatorname{overlap}_A(i, i')` of two charts, read in chart $`i'`, the coordinates
+in chart $`i'` are the coordinate change of the bundle applied to the coordinates in chart $`i`
+composed with the chart transition {forward}`TauCeti.FiniteBundleAtlas.transition` of $`A` at
+$`i, i'` ({forward}`TauCeti.FiniteBundleAtlas.coord_eq_coordChange`). For a $`C^n` manifold without
+boundary modelled on a real normed space, chart transitions are $`C^n` on the overlaps
+({forward}`TauCeti.FiniteBundleAtlas.contDiffOn_transition`); for a $`C^1` manifold they are
+differentiable ({forward}`TauCeti.FiniteBundleAtlas.differentiableOn_transition`). Charts of
+manifolds modelled on the closed upper half-plane are read in $`\mathbb{C}` in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.HalfPlane`.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas E M F V`: a finite cover of `M` by relatively compact open sets inside
-  preferred manifold and bundle charts.
-* `TauCeti.FiniteBundleAtlas.image`, `TauCeti.FiniteBundleAtlas.overlap`: chart images of the chart
-  domains and of their pairwise intersections.
-* `TauCeti.FiniteBundleAtlas.transition`: the chart transition between two charts.
-* `TauCeti.FiniteBundleAtlas.coord`: a section read in a chart.
-* `TauCeti.FiniteBundleAtlas.preferredChartReading_center`: the reading of a section in the
+* {forward}`TauCeti.FiniteBundleAtlas` $`E`, $`M`, $`F`, $`V`: a finite cover of $`M` by relatively
+  compact open sets inside preferred manifold and bundle charts.
+* {forward}`TauCeti.FiniteBundleAtlas.image`, {forward}`TauCeti.FiniteBundleAtlas.overlap`: chart
+  images of the chart domains and of their pairwise intersections.
+* {forward}`TauCeti.FiniteBundleAtlas.transition`: the chart transition between two charts.
+* {forward}`TauCeti.FiniteBundleAtlas.coord`: a section read in a chart.
+* {forward}`TauCeti.FiniteBundleAtlas.preferredChartReading_center`: the reading of a section in the
   preferred charts at the centre of a chart is its reading in that chart.
-* `TauCeti.FiniteBundleAtlas.chartSection`: the section with prescribed coordinates on the domain
-  of one chart, extended by zero.
-* `TauCeti.FiniteBundleAtlas.ofBaseSet`: the charts of an atlas of `V` as an atlas of `V'`.
-* `TauCeti.FiniteBundleAtlas.enlarge`: the same charts with larger chart domains.
-* `TauCeti.FiniteBundleAtlas.append`: the union of two finite bundle atlases of `V`.
-* `TauCeti.FiniteBundleAtlas.focus`: the same charts, with a closed set inside the domain of one
-  chart removed from the domains of the others.
+* {forward}`TauCeti.FiniteBundleAtlas.chartSection`: the section with prescribed coordinates on the
+  domain of one chart, extended by zero.
+* {forward}`TauCeti.FiniteBundleAtlas.ofBaseSet`: the charts of an atlas of $`V` as an atlas of
+  $`V'`.
+* {forward}`TauCeti.FiniteBundleAtlas.enlarge`: the same charts with larger chart domains.
+* {forward}`TauCeti.FiniteBundleAtlas.append`: the union of two finite bundle atlases of $`V`.
+* {forward}`TauCeti.FiniteBundleAtlas.focus`: the same charts, with a closed set inside the domain
+  of one chart removed from the domains of the others.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.nonempty`: compact Hausdorff manifolds have finite bundle atlases.
-* `TauCeti.FiniteBundleAtlas.exists_dom_eq`: on a compact manifold, finitely many of any family of
-  admissible neighbourhoods of the points are the chart domains of a finite bundle atlas.
-* `TauCeti.FiniteBundleAtlas.exists_closure_dom_subset`,
-  `TauCeti.FiniteBundleAtlas.exists_closure_dom_subset_baseSet`: existence of atlases subordinate
-  to given neighbourhoods, and of joint atlases.
-* `TauCeti.FiniteBundleAtlas.compactSpace`: a manifold with a finite bundle atlas is compact.
-* `TauCeti.FiniteBundleAtlas.t2Space`: if the model is Hausdorff, so is the manifold.
-* `TauCeti.FiniteBundleAtlas.exists_isOpen_closure_subset_dom`: the chart domains of a finite
-  bundle atlas of a Hausdorff manifold, or of any family of its charts still covering it, have a
-  shrinking.
-* `TauCeti.FiniteBundleAtlas.eq_of_forall_eqOn_coord`: a section is determined by its chart
+* {forward}`TauCeti.FiniteBundleAtlas.nonempty`: compact Hausdorff manifolds have finite bundle
+  atlases.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_dom_eq`: on a compact manifold, finitely many of any
+  family of admissible neighbourhoods of the points are the chart domains of a finite bundle atlas.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset`,
+  {forward}`TauCeti.FiniteBundleAtlas.exists_closure_dom_subset_baseSet`: existence of atlases
+  subordinate to given neighbourhoods, and of joint atlases.
+* {forward}`TauCeti.FiniteBundleAtlas.compactSpace`: a manifold with a finite bundle atlas is
+  compact.
+* {forward}`TauCeti.FiniteBundleAtlas.t2Space`: if the model is Hausdorff, so is the manifold.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_isOpen_closure_subset_dom`: the chart domains of a
+  finite bundle atlas of a Hausdorff manifold, or of any family of its charts still covering it,
+  have a shrinking.
+* {forward}`TauCeti.FiniteBundleAtlas.eq_of_forall_eqOn_coord`: a section is determined by its chart
   expressions on the chart images.
-* `TauCeti.FiniteBundleAtlas.coord_eq_coordChange`: coordinates in two charts differ by the
-  coordinate change of the bundle; `TauCeti.FiniteBundleAtlas.coord_eq_coordChangeL_coord` and
-  `TauCeti.FiniteBundleAtlas.coord_chart_eq_coordChangeL_coord_chart` are the same for charts of
-  two different atlases.
-* `TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn`: functions continuous on the chart
-  images and related by these coordinate changes are the chart expressions of a continuous section.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_transition`: chart transitions of a `Cⁿ` manifold are `Cⁿ`.
-* `TauCeti.FiniteBundleAtlas.differentiableOn_transition`: chart transitions are differentiable
-  for a `C¹` manifold.
-* `TauCeti.FiniteBundleAtlas.exists_bound_comp_chart_symm`: a `C¹` function read in a chart is
-  bounded, with bounded derivative, on the chart image.
-* `TauCeti.FiniteBundleAtlas.exists_contDiff_eqOn_comp_chart_symm`: a `Cⁿ` function supported in
-  a chart domain, read in the chart and extended by zero, is `Cⁿ` on the model space.
-* `TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection`: a `Cⁿ` cutoff supported in a chart
-  domain times a section that is `Cⁿ` in that chart is a `Cⁿ` section.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_coord`: the chart coordinates of a `Cᵏ` section of a `Cᵏ`
-  vector bundle are `Cᵏ`, on an open set containing the compact image of the closure of the chart
-  domain (`TauCeti.FiniteBundleAtlas.chart_image_closure_dom_subset`), in particular on the chart
-  image (`TauCeti.FiniteBundleAtlas.contDiffOn_coord_image`). More generally, the
-  expression of such a section in any chart of the maximal atlas and any trivialization of the
-  trivialization atlas is `Cᵏ` (`TauCeti.contDiffOn_trivialization_comp_chart_symm_of_contMDiff`).
-* `TauCeti.FiniteBundleAtlas.contMDiff_of_forall_contDiffOn_coord`: conversely, a section whose
-  chart expressions are `Cⁿ` on the chart images is `Cⁿ`.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_eq_coordChange`: coordinates in two charts differ by the
+  coordinate change of the bundle; {forward}`TauCeti.FiniteBundleAtlas.coord_eq_coordChangeL_coord`
+  and {forward}`TauCeti.FiniteBundleAtlas.coord_chart_eq_coordChangeL_coord_chart` are the same for
+  charts of two different atlases.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_continuous_coord_eqOn`: functions continuous on the
+  chart images and related by these coordinate changes are the chart expressions of a continuous
+  section.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_transition`: chart transitions of a $`C^n` manifold
+  are $`C^n`.
+* {forward}`TauCeti.FiniteBundleAtlas.differentiableOn_transition`: chart transitions are
+  differentiable for a $`C^1` manifold.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_bound_comp_chart_symm`: a $`C^1` function read in a
+  chart is bounded, with bounded derivative, on the chart image.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_contDiff_eqOn_comp_chart_symm`: a $`C^n` function
+  supported in a chart domain, read in the chart and extended by zero, is $`C^n` on the model space.
+* {forward}`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection`: a $`C^n` cutoff supported in a
+  chart domain times a section that is $`C^n` in that chart is a $`C^n` section.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_coord`: the chart coordinates of a $`C^k` section
+  of a $`C^k` vector bundle are $`C^k`, on an open set containing the compact image of the closure
+  of the chart domain ({forward}`TauCeti.FiniteBundleAtlas.chart_image_closure_dom_subset`), in
+  particular on the chart image ({forward}`TauCeti.FiniteBundleAtlas.contDiffOn_coord_image`). More
+  generally, the expression of such a section in any chart of the maximal atlas and any
+  trivialization of the trivialization atlas is $`C^k`
+  ({name}`TauCeti.contDiffOn_trivialization_comp_chart_symm_of_contMDiff`).
+* {forward}`TauCeti.FiniteBundleAtlas.contMDiff_of_forall_contDiffOn_coord`: conversely, a section
+  whose chart expressions are $`C^n` on the chart images is $`C^n`.
 -/
 
 public section
@@ -122,17 +135,18 @@ variable (E : Type u) [TopologicalSpace E] (M : Type*) [TopologicalSpace M] [Cha
   (F : Type*) [TopologicalSpace F] (V : M → Type*) [TopologicalSpace (TotalSpace F V)]
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
 
-/-- A finite atlas of bundle charts: finitely many open sets `dom i` covering `M`, each with compact
-closure contained in the source of the preferred manifold chart `chartAt E (center i)` and in the
-base set of the preferred trivialization `trivializationAt F V (center i)`. Relative compactness
-makes continuous functions on these chart sources and base sets, such as the coordinate changes of
-the bundle, bounded on the chart domains. -/
+/-- A finite atlas of bundle charts: finitely many open sets $`\operatorname{dom}(i)` covering
+{lean}`M`, each with compact closure contained in the source of the preferred manifold chart
+$`\operatorname{chartAt}(E, \operatorname{center}(i))` and in the base set of the preferred
+trivialization $`\operatorname{trivializationAt}(F, V, \operatorname{center}(i))`. Relative
+compactness makes continuous functions on these chart sources and base sets, such as the coordinate
+changes of the bundle, bounded on the chart domains. -/
 structure FiniteBundleAtlas where
   /-- The number of charts. -/
   n : ℕ
-  /-- The point whose preferred charts are used for the `i`th chart. -/
+  /-- The point whose preferred charts are used for the $`i`th chart. -/
   center : Fin n → M
-  /-- The domain of the `i`th chart. -/
+  /-- The domain of the $`i`th chart. -/
   dom : Fin n → Set M
   isOpen_dom : ∀ i, IsOpen (dom i)
   isCompact_closure_dom : ∀ i, IsCompact (closure (dom i))
@@ -146,10 +160,11 @@ variable {E M F V}
 
 namespace FiniteBundleAtlas
 
-/-- **Atlases with prescribed chart domains.** On a compact manifold, let `D x` be an open
-neighbourhood of each point `x` whose closure is compact and lies in the source of the preferred
-manifold chart and the base set of the preferred bundle trivialization at `x`. Then finitely many
-of the sets `D x` are the chart domains of a finite bundle atlas, `A.dom i = D (A.center i)`. -/
+/-- *Atlases with prescribed chart domains.* On a compact manifold, let $`D(x)` be an open
+neighbourhood of each point $`x` whose closure is compact and lies in the source of the preferred
+manifold chart and the base set of the preferred bundle trivialization at $`x`. Then finitely many
+of the sets $`D(x)` are the chart domains of a finite bundle atlas,
+$`\operatorname{dom}_A(i) = D(\operatorname{center}_A(i))`. -/
 theorem exists_dom_eq [CompactSpace M] (D : M → Set M) (hD : ∀ x, IsOpen (D x))
     (hxD : ∀ x, x ∈ D x) (hDc : ∀ x, IsCompact (closure (D x)))
     (hDs : ∀ x, closure (D x) ⊆ (chartAt E x).source)
@@ -162,8 +177,8 @@ theorem exists_dom_eq [CompactSpace M] (D : M → Set M) (hD : ∀ x, IsOpen (D 
   obtain ⟨y, hy, hxy⟩ := mem_iUnion₂.1 (ht (mem_univ x))
   exact mem_iUnion.2 ⟨t.equivFin ⟨y, hy⟩, by simpa [c] using hxy⟩
 
-/-- **Atlases subordinate to given neighbourhoods.** On a compact Hausdorff manifold, for every
-family of open neighbourhoods `U x ∋ x` there is a finite bundle atlas whose chart domains have
+/-- *Atlases subordinate to given neighbourhoods.* On a compact Hausdorff manifold, for every
+family of open neighbourhoods $`U x \ni x` there is a finite bundle atlas whose chart domains have
 closures inside the neighbourhood of their centre. -/
 theorem exists_closure_dom_subset [CompactSpace M] [T2Space M]
     (U : M → Set M) (hU : ∀ x, IsOpen (U x)) (hxU : ∀ x, x ∈ U x) :
@@ -190,10 +205,10 @@ theorem nonempty [CompactSpace M] [T2Space M] :
     fun A _ ↦ ⟨A⟩
 
 variable (F' V') in
-/-- **Joint atlases.** A compact Hausdorff manifold has a
-finite bundle atlas of `V` whose chart domains have closures inside the base sets of the preferred
-trivializations of a second fibre bundle `V'`, so that the same charts form an atlas of `V'`
-(`TauCeti.FiniteBundleAtlas.ofBaseSet`). -/
+/-- *Joint atlases.* A compact Hausdorff manifold has a finite bundle atlas of {lean}`V` whose chart
+domains have closures inside the base sets of the preferred trivializations of a second fibre bundle
+{lean}`V'`, so that the same charts form an atlas of {lean}`V'`
+({forward}`TauCeti.FiniteBundleAtlas.ofBaseSet`). -/
 theorem exists_closure_dom_subset_baseSet [CompactSpace M] [T2Space M] :
     ∃ A : FiniteBundleAtlas E M F V,
       ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet :=
@@ -212,8 +227,9 @@ theorem compactSpace : CompactSpace M := by
   exact isCompact_iUnion fun i ↦ A.isCompact_closure_dom i
 
 /-- The chart domains of a finite bundle atlas of a Hausdorff manifold have a shrinking: for any
-family `σ` of charts whose domains cover `M`, open sets `D l` with
-`closure (D l) ⊆ A.dom (σ l)` still covering `M`. -/
+family {lean}`σ` of charts whose domains cover {lean}`M`, open sets $`D(l)` with
+$`\operatorname{closure}(D(l)) \subseteq \operatorname{dom}_A(\sigma(l))` still covering {lean}`M`.
+-/
 theorem exists_isOpen_closure_subset_dom [T2Space M] {ι : Type*} (σ : ι → Fin A.n)
     (hσ : ⋃ l, A.dom (σ l) = univ) :
     ∃ D : ι → Set M, (∀ l, IsOpen (D l)) ∧ (∀ l, closure (D l) ⊆ A.dom (σ l)) ∧
@@ -232,11 +248,11 @@ theorem exists_isOpen_closure_subset_dom [T2Space M] {ι : Type*} (σ : ι → F
   obtain ⟨l, rfl⟩ := Set.rangeFactorization_surjective i
   exact ⟨l, hi⟩
 
-/-- The manifold chart of the `i`th bundle chart. -/
+/-- The manifold chart of the {lean}`i`th bundle chart. -/
 abbrev chart (i : Fin A.n) : OpenPartialHomeomorph M E :=
   chartAt E (A.center i)
 
-/-- The bundle trivialization of the `i`th bundle chart. -/
+/-- The bundle trivialization of the {lean}`i`th bundle chart. -/
 abbrev triv (i : Fin A.n) : Trivialization F (π F V) :=
   trivializationAt F V (A.center i)
 
@@ -263,7 +279,8 @@ theorem t2Space [T2Space E] : T2Space M := by
   · exact Filter.disjoint_of_disjoint_of_mem (disjoint_compl_right.mono_left subset_closure)
       ((A.isOpen_dom i).mem_nhds hx) (isClosed_closure.isOpen_compl.mem_nhds hy)
 
-/-- The open set `chart i '' dom i` of the model space on which sections are read in chart `i`. -/
+/-- The open set $`\operatorname{chart}(i)(\operatorname{dom}(i))` of the model space on which
+sections are read in chart {lean}`i`. -/
 def image (i : Fin A.n) : Opens E :=
   ⟨A.chart i '' A.dom i, (A.chart i).isOpen_image_of_subset_source (A.isOpen_dom i)
     (A.dom_subset_chart_source i)⟩
@@ -271,7 +288,8 @@ def image (i : Fin A.n) : Opens E :=
 theorem mem_image {i : Fin A.n} {y : E} : y ∈ A.image i ↔ y ∈ A.chart i '' A.dom i :=
   Iff.rfl
 
-/-- The overlap of the domains of charts `i` and `i'`, in the coordinates of chart `i'`. -/
+/-- The overlap of the domains of charts {lean}`i` and {lean}`i'`, in the coordinates of chart
+{lean}`i'`. -/
 def overlap (i i' : Fin A.n) : Set E :=
   A.chart i' '' (A.dom i ∩ A.dom i')
 
@@ -290,12 +308,12 @@ theorem isOpen_overlap (i i' : Fin A.n) : IsOpen (A.overlap i i') :=
 theorem overlap_subset_image (i i' : Fin A.n) : A.overlap i i' ⊆ A.image i' :=
   image_mono inter_subset_right
 
-/-- The chart transition from chart `i'` to chart `i`. -/
+/-- The chart transition from chart {lean}`i'` to chart {lean}`i`. -/
 def transition (i i' : Fin A.n) (y : E) : E :=
   A.chart i ((A.chart i').symm y)
 
-/-- The chart transition from chart `i'` to chart `i` is the inverse of chart `i'` followed by
-chart `i`. -/
+/-- The chart transition from chart {lean}`i'` to chart {lean}`i` is the inverse of chart {lean}`i'`
+followed by chart {lean}`i`. -/
 theorem transition_eq_symm_trans (i i' : Fin A.n) :
     A.transition i i' = (A.chart i').symm ≫ₕ A.chart i :=
   (OpenPartialHomeomorph.coe_trans _ _).symm
@@ -315,14 +333,15 @@ theorem transition_transition {i i' : Fin A.n} {y : E} (hy : y ∈ A.overlap i i
   obtain ⟨x, hx, rfl⟩ := hy
   rw [transition_chart A hx.2, transition_chart A hx.1]
 
-/-- The inverse of chart `i'` carries the overlap of charts `i` and `i'` into both chart domains. -/
+/-- The inverse of chart {lean}`i'` carries the overlap of charts {lean}`i` and {lean}`i'` into both
+chart domains. -/
 theorem symm_mem_dom_of_mem_overlap {i i' : Fin A.n} {y : E} (hy : y ∈ A.overlap i i') :
     (A.chart i').symm y ∈ A.dom i ∩ A.dom i' := by
   obtain ⟨x, hx, rfl⟩ := hy
   rwa [(A.chart i').left_inv (A.dom_subset_chart_source i' hx.2)]
 
-/-- A section read in chart `i`: its coordinates in the trivialization of chart `i`, as a function
-on the model space of `M`. -/
+/-- A section read in chart {lean}`i`: its coordinates in the trivialization of chart {lean}`i`, as
+a function on the model space of {lean}`M`. -/
 def coord (i : Fin A.n) (s : ∀ x, V x) (y : E) : F :=
   (A.triv i ⟨(A.chart i).symm y, s ((A.chart i).symm y)⟩).2
 
@@ -330,8 +349,8 @@ theorem coord_def (i : Fin A.n) (s : ∀ x, V x) (y : E) :
     A.coord i s y = (A.triv i ⟨(A.chart i).symm y, s ((A.chart i).symm y)⟩).2 :=
   (rfl)
 
-/-- The reading of a section in the preferred charts at the centre of chart `i` is its reading in
-chart `i`. -/
+/-- The reading of a section in the preferred charts at the centre of chart {lean}`i` is its reading
+in chart {lean}`i`. -/
 theorem preferredChartReading_center (i : Fin A.n) (s : ∀ x, V x) :
     preferredChartReading E F s (A.center i) = A.coord i s :=
   (rfl)
@@ -340,8 +359,8 @@ theorem coord_chart {i : Fin A.n} (s : ∀ x, V x) {x : M} (hx : x ∈ A.dom i) 
     A.coord i s (A.chart i x) = (A.triv i ⟨x, s x⟩).2 := by
   rw [coord, (A.chart i).left_inv (A.dom_subset_chart_source i hx)]
 
-/-- Two sections agree at a point of the domain of chart `i` if their chart expressions in chart
-`i` agree at the image of the point. -/
+/-- Two sections agree at a point of the domain of chart {lean}`i` if their chart expressions in
+chart {lean}`i` agree at the image of the point. -/
 theorem eq_of_coord_chart_eq {i : Fin A.n} {s t : ∀ x, V x} {x : M} (hx : x ∈ A.dom i)
     (h : A.coord i s (A.chart i x) = A.coord i t (A.chart i x)) : s x = t x := by
   rw [A.coord_chart s hx, A.coord_chart t hx] at h
@@ -352,7 +371,7 @@ theorem eq_of_coord_chart_eq {i : Fin A.n} {s t : ∀ x, V x} {x : M} (hx : x �
   exact TotalSpace.mk_inj.1 ((A.triv i).injOn ((A.triv i).mem_source.2 hb)
     ((A.triv i).mem_source.2 hb) himage)
 
-/-- **Sections are determined by their chart expressions.** Two sections whose chart expressions
+/-- *Sections are determined by their chart expressions.* Two sections whose chart expressions
 agree on the image of every chart are equal. -/
 theorem eq_of_forall_eqOn_coord {s t : ∀ x, V x}
     (h : ∀ i, EqOn (A.coord i s) (A.coord i t) (A.image i)) : s = t :=
@@ -364,8 +383,9 @@ theorem symm_mem_dom {i : Fin A.n} {y : E} (hy : y ∈ A.image i) : (A.chart i).
   obtain ⟨x, hx, rfl⟩ := hy
   rwa [(A.chart i).left_inv (A.dom_subset_chart_source i hx)]
 
-/-- On the chart image `A.image i`, two sections have the same reading in chart `i` exactly when
-they agree at the corresponding point of `M`: the trivialization is injective on its source. -/
+/-- On the chart image {lean}`A.image i`, two sections have the same reading in chart {lean}`i`
+exactly when they agree at the corresponding point of {lean}`M`: the trivialization is injective on
+its source. -/
 theorem coord_eq_coord_iff {i : Fin A.n} {s t : ∀ x, V x} {y : E} (hy : y ∈ A.image i) :
     A.coord i s y = A.coord i t y ↔ s ((A.chart i).symm y) = t ((A.chart i).symm y) := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [coord_def, coord_def, h]⟩
@@ -373,13 +393,13 @@ theorem coord_eq_coord_iff {i : Fin A.n} {s t : ∀ x, V x} {y : E} (hy : y ∈ 
   rw [(A.chart i).left_inv (A.dom_subset_chart_source i hx)]
   exact A.eq_of_coord_chart_eq hx h
 
-/-- The section reading as the constant `v` in the trivialization of chart `i` reads as `v` on the
-image of chart `i`. -/
+/-- The section reading as the constant {lean}`v` in the trivialization of chart {lean}`i` reads as
+{lean}`v` on the image of chart {lean}`i`. -/
 theorem coord_triv_symm [∀ x, Zero (V x)] {i : Fin A.n} (v : F) {z : E} (hz : z ∈ A.image i) :
     A.coord i (fun x ↦ (A.triv i).symm x v) z = v := by
   rw [coord_def, (A.triv i).apply_mk_symm (A.dom_subset_baseSet i (A.symm_mem_dom hz))]
 
-/-- The inverse of chart `i` is continuous on the chart image `A.image i`. -/
+/-- The inverse of chart {lean}`i` is continuous on the chart image {lean}`A.image i`. -/
 theorem continuousOn_chart_symm (i : Fin A.n) : ContinuousOn (A.chart i).symm (A.image i) :=
   (A.chart i).continuousOn_symm.mono fun y hy ↦ by
     obtain ⟨x, hx, rfl⟩ := A.mem_image.1 hy
@@ -392,7 +412,8 @@ theorem continuousOn_transition (i i' : Fin A.n) :
     (A.overlap_subset_image i i')) fun _ hy ↦
       A.dom_subset_chart_source i (A.symm_mem_dom_of_mem_overlap hy).1
 
-/-- The chart expression in chart `i` of a continuous section is continuous on `A.image i`. -/
+/-- The chart expression in chart {lean}`i` of a continuous section is continuous on
+{lean}`A.image i`. -/
 theorem continuousOn_coord {s : ∀ x, V x} (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
     (i : Fin A.n) : ContinuousOn (A.coord i s) (A.image i) := by
   refine (continuous_snd.comp_continuousOn ((A.triv i).continuousOn.comp
@@ -400,28 +421,28 @@ theorem continuousOn_coord {s : ∀ x, V x} (hs : Continuous fun x ↦ TotalSpac
       A.coord_def i s y
   exact (A.triv i).mem_source.2 (A.dom_subset_baseSet i (A.symm_mem_dom hy))
 
-/-- The image under chart `i` of the closure of its domain is a compact set. -/
+/-- The image under chart {lean}`i` of the closure of its domain is a compact set. -/
 theorem isCompact_chart_image_closure_dom (i : Fin A.n) :
     IsCompact (A.chart i '' closure (A.dom i)) :=
   (A.isCompact_closure_dom i).image_of_continuousOn
     ((A.chart i).continuousOn.mono (A.closure_dom_subset_source i))
 
-/-- The image under chart `i` of a closed subset of its domain is a compact set. -/
+/-- The image under chart {lean}`i` of a closed subset of its domain is a compact set. -/
 theorem isCompact_chart_image_of_isClosed {i : Fin A.n} {L : Set M} (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) : IsCompact (A.chart i '' L) :=
   ((A.isCompact_closure_dom i).of_isClosed_subset hL
     (hLi.trans subset_closure)).image_of_continuousOn
       ((A.chart i).continuousOn.mono (hLi.trans (A.dom_subset_chart_source i)))
 
-/-- The points of the closure of the domain of chart `i` that chart `i` reads in a closed set `K`
-form a closed set. -/
+/-- The points of the closure of the domain of chart {lean}`i` that chart {lean}`i` reads in a
+closed set {lean}`K` form a closed set. -/
 theorem isClosed_closure_dom_inter_preimage (i : Fin A.n) {K : Set E} (hK : IsClosed K) :
     IsClosed (closure (A.dom i) ∩ A.chart i ⁻¹' K) :=
   ((A.chart i).continuousOn.mono (A.closure_dom_subset_source i)).preimage_isClosed_of_isClosed
     isClosed_closure hK
 
-/-- For `K` inside the image of chart `i`, the points of the closure of the domain read in `K` lie
-in the domain itself, since the chart is injective on its source. -/
+/-- For {lean}`K` inside the image of chart {lean}`i`, the points of the closure of the domain read
+in {lean}`K` lie in the domain itself, since the chart is injective on its source. -/
 theorem closure_dom_inter_preimage_subset_dom {i : Fin A.n} {K : Set E}
     (hKi : K ⊆ A.image i) : closure (A.dom i) ∩ A.chart i ⁻¹' K ⊆ A.dom i := by
   rintro x ⟨hx, hxK⟩
@@ -429,8 +450,8 @@ theorem closure_dom_inter_preimage_subset_dom {i : Fin A.n} {K : Set E}
   rwa [← (A.chart i).injOn (A.dom_subset_chart_source i hx') (A.closure_dom_subset_source i hx)
     hxx']
 
-/-- The inverse chart takes the points of `K ⊆ A.image i` to points of the closure of the domain
-read in `K`. -/
+/-- The inverse chart takes the points of {lean}`K ⊆ A.image i` to points of the closure of the
+domain read in {lean}`K`. -/
 theorem symm_mem_closure_dom_inter_preimage {i : Fin A.n} {K : Set E}
     (hKi : K ⊆ A.image i) {y : E} (hy : y ∈ K) :
     (A.chart i).symm y ∈ closure (A.dom i) ∩ A.chart i ⁻¹' K := by
@@ -438,13 +459,13 @@ theorem symm_mem_closure_dom_inter_preimage {i : Fin A.n} {K : Set E}
   rw [mem_inter_iff, mem_preimage, (A.chart i).left_inv (A.dom_subset_chart_source i hx)]
   exact ⟨subset_closure hx, hy⟩
 
-/-- The image of chart `i` lies in the image of the closure of the chart domain. -/
+/-- The image of chart {lean}`i` lies in the image of the closure of the chart domain. -/
 theorem image_subset_chart_image_closure_dom (i : Fin A.n) :
     (A.image i : Set E) ⊆ A.chart i '' closure (A.dom i) := fun _ hy ↦
   image_mono subset_closure (A.mem_image.1 hy)
 
-/-- The image under chart `i` of the closure of its domain consists of points of the chart target
-whose preimage lies in the base set of the bundle chart. -/
+/-- The image under chart {lean}`i` of the closure of its domain consists of points of the chart
+target whose preimage lies in the base set of the bundle chart. -/
 theorem chart_image_closure_dom_subset (i : Fin A.n) :
     A.chart i '' closure (A.dom i) ⊆
       (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.triv i).baseSet := by
@@ -454,50 +475,54 @@ theorem chart_image_closure_dom_subset (i : Fin A.n) :
   rw [mem_preimage, (A.chart i).left_inv hs]
   exact A.closure_dom_subset_baseSet i hx
 
-/-- The image of chart `i` consists of points of the chart target whose preimage lies in the base
-set of the bundle chart. -/
+/-- The image of chart {lean}`i` consists of points of the chart target whose preimage lies in the
+base set of the bundle chart. -/
 theorem image_subset_target_inter_preimage_baseSet (i : Fin A.n) :
     (A.image i : Set E) ⊆ (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.triv i).baseSet :=
   (A.image_subset_chart_image_closure_dom i).trans (A.chart_image_closure_dom_subset i)
 
-/-- Every point of the domain of chart `i` is read in chart `i` inside the chart image. -/
+/-- Every point of the domain of chart {lean}`i` is read in chart {lean}`i` inside the chart image.
+-/
 theorem dom_subset_dom_inter_preimage_image (i : Fin A.n) :
     A.dom i ⊆ A.dom i ∩ A.chart i ⁻¹' A.image i :=
   fun x hx ↦ ⟨hx, A.mem_image.2 ⟨x, hx, rfl⟩⟩
 
-/-- The points of the domain of chart `i` read in chart `i` inside an open set form an open set. -/
+/-- The points of the domain of chart {lean}`i` read in chart {lean}`i` inside an open set form an
+open set. -/
 theorem isOpen_dom_inter_preimage (i : Fin A.n) {W : Set E} (hW : IsOpen W) :
     IsOpen (A.dom i ∩ A.chart i ⁻¹' W) :=
   ((A.chart i).continuousOn.mono (A.dom_subset_chart_source i)).isOpen_inter_preimage
     (A.isOpen_dom i) hW
 
-/-- The closure of the image of chart `i` lies in the image of the closure of the chart domain. -/
+/-- The closure of the image of chart {lean}`i` lies in the image of the closure of the chart
+domain. -/
 theorem closure_image_subset_chart_image_closure_dom [T2Space E] (i : Fin A.n) :
     closure (A.image i : Set E) ⊆ A.chart i '' closure (A.dom i) :=
   closure_minimal (A.image_subset_chart_image_closure_dom i)
     (A.isCompact_chart_image_closure_dom i).isClosed
 
-/-- The closure of the image of chart `i` consists of points of the chart target whose preimage
-lies in the base set of the bundle chart. -/
+/-- The closure of the image of chart {lean}`i` consists of points of the chart target whose
+preimage lies in the base set of the bundle chart. -/
 theorem closure_image_subset_target_inter_preimage_baseSet [T2Space E] (i : Fin A.n) :
     closure (A.image i : Set E) ⊆
       (A.chart i).target ∩ (A.chart i).symm ⁻¹' (A.triv i).baseSet :=
   (A.closure_image_subset_chart_image_closure_dom i).trans (A.chart_image_closure_dom_subset i)
 
-/-- The image of chart `i` has compact closure. -/
+/-- The image of chart {lean}`i` has compact closure. -/
 theorem isCompact_closure_image [T2Space E] (i : Fin A.n) :
     IsCompact (closure (A.image i : Set E)) :=
   (A.isCompact_chart_image_closure_dom i).closure_of_subset
     (A.image_subset_chart_image_closure_dom i)
 
-/-- The closure of the image of chart `i` lies in the chart target. -/
+/-- The closure of the image of chart {lean}`i` lies in the chart target. -/
 theorem closure_image_subset_target [T2Space E] (i : Fin A.n) :
     closure (A.image i : Set E) ⊆ (A.chart i).target :=
   (A.closure_image_subset_target_inter_preimage_baseSet i).trans inter_subset_left
 
-/-- The charts of a finite bundle atlas of `V` as a finite bundle atlas of a second fibre bundle
-`V'`, when the closures of the chart domains lie in the base sets of the preferred trivializations
-of `V'`: the number of charts, the centres and the chart domains are unchanged. -/
+/-- The charts of a finite bundle atlas of {lean}`V` as a finite bundle atlas of a second fibre
+bundle {lean}`V'`, when the closures of the chart domains lie in the base sets of the preferred
+trivializations of {lean}`V'`: the number of charts, the centres and the chart domains are
+unchanged. -/
 @[expose, simps n center dom]
 def ofBaseSet (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet) :
     FiniteBundleAtlas E M F' V' where
@@ -523,7 +548,7 @@ theorem image_ofBaseSet (i : Fin A.n) : (A.ofBaseSet h).image i = A.image i :=
   SetLike.ext fun _ ↦ (mem_image (A := A.ofBaseSet h) (i := i)).trans (mem_image (A := A)).symm
 
 variable (A h) in
-/-- The chart images of `A`, as an atlas of another bundle, lie in those of `A`. -/
+/-- The chart images of {lean}`A`, as an atlas of another bundle, lie in those of {lean}`A`. -/
 theorem image_ofBaseSet_subset (i : Fin A.n) :
     ((A.ofBaseSet h).image i : Set E) ⊆ A.image i :=
   SetLike.coe_subset_coe.2 (image_ofBaseSet i).le
@@ -539,15 +564,15 @@ theorem transition_ofBaseSet (i i' : Fin A.n) :
   funext y
   rfl
 
-/-- The charts of `A` taken as an atlas of the same bundle are `A`. -/
+/-- The charts of {lean}`A` taken as an atlas of the same bundle are {lean}`A`. -/
 @[simp]
 theorem ofBaseSet_self
     (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F V (A.center i)).baseSet) :
     A.ofBaseSet h = A :=
   (rfl)
 
-/-- The charts of `A.ofBaseSet h`, taken as an atlas of a third bundle `V''`, are the charts of
-`A` taken as an atlas of `V''`. -/
+/-- The charts of {lean}`A.ofBaseSet h`, taken as an atlas of a third bundle {lean}`V''`, are the
+charts of {lean}`A` taken as an atlas of {lean}`V''`. -/
 @[simp]
 theorem ofBaseSet_ofBaseSet {F'' : Type*} [TopologicalSpace F''] {V'' : M → Type*}
     [TopologicalSpace (TotalSpace F'' V'')] [∀ x, TopologicalSpace (V'' x)] [FiberBundle F'' V'']
@@ -558,15 +583,16 @@ theorem ofBaseSet_ofBaseSet {F'' : Type*} [TopologicalSpace F''] {V'' : M → Ty
 
 variable (A) in
 /-- The chart domains of a finite bundle atlas lie in the base sets of the trivial bundle with any
-fibre, so its charts are also an atlas of that bundle (`TauCeti.FiniteBundleAtlas.ofBaseSet`). -/
+fibre, so its charts are also an atlas of that bundle ({name}`TauCeti.FiniteBundleAtlas.ofBaseSet`).
+-/
 theorem closure_dom_subset_baseSet_trivial (G : Type*) [TopologicalSpace G] (i : Fin A.n) :
     closure (A.dom i) ⊆ (trivializationAt G (Bundle.Trivial M G) (A.center i)).baseSet := by
   simp [Bundle.Trivial.fiberBundle_trivializationAt']
 
 end OfBaseSet
 
-/-- The finite bundle atlas with the centers of `A` and larger chart domains `U j`, open with
-compact closure inside the source of the chart and the base set of the bundle chart. -/
+/-- The finite bundle atlas with the centers of {lean}`A` and larger chart domains $`U(j)`, open
+with compact closure inside the source of the chart and the base set of the bundle chart. -/
 @[expose, simps n center dom]
 def enlarge (U : Fin A.n → Set M) (hU : ∀ j, IsOpen (U j))
     (hAU : ∀ j, A.dom j ⊆ U j) (hUc : ∀ j, IsCompact (closure (U j)))
@@ -589,30 +615,31 @@ variable {A} {U : Fin A.n → Set M} {hU : ∀ j, IsOpen (U j)} {hAU : ∀ j, A.
   {hUc : ∀ j, IsCompact (closure (U j))}
   {hUs : ∀ j, closure (U j) ⊆ (A.chart j).source ∩ (A.triv j).baseSet}
 
-/-- The charts of `A.enlarge U hU hAU hUc hUs` are those of `A`. -/
+/-- The charts of {lean}`A.enlarge U hU hAU hUc hUs` are those of {lean}`A`. -/
 @[simp]
 theorem chart_enlarge (j : Fin A.n) : (A.enlarge U hU hAU hUc hUs).chart j = A.chart j :=
   (rfl)
 
-/-- The bundle charts of `A.enlarge U hU hAU hUc hUs` are those of `A`. -/
+/-- The bundle charts of {lean}`A.enlarge U hU hAU hUc hUs` are those of {lean}`A`. -/
 @[simp]
 theorem triv_enlarge (j : Fin A.n) : (A.enlarge U hU hAU hUc hUs).triv j = A.triv j :=
   (rfl)
 
-/-- Sections are read in the charts of `A.enlarge U hU hAU hUc hUs` as in those of `A`. -/
+/-- Sections are read in the charts of {lean}`A.enlarge U hU hAU hUc hUs` as in those of {lean}`A`.
+-/
 @[simp]
 theorem coord_enlarge (j : Fin A.n) : (A.enlarge U hU hAU hUc hUs).coord j = A.coord j :=
   (rfl)
 
-/-- The chart images of `A` lie in those of `A.enlarge U hU hAU hUc hUs`. -/
+/-- The chart images of {lean}`A` lie in those of {lean}`A.enlarge U hU hAU hUc hUs`. -/
 theorem image_le_image_enlarge (j : Fin A.n) : A.image j ≤ (A.enlarge U hU hAU hUc hUs).image j :=
   fun _ ⟨x, hx, hxy⟩ ↦ ⟨x, hAU j hx, hxy⟩
 
 end Enlarge
 
-/-- **Larger chart domains.** On a Hausdorff base there are
-open sets `U j` containing the closures of the chart domains of `A`, with compact closure inside
-the source of the chart and the base set of the bundle chart. -/
+/-- *Larger chart domains.* On a Hausdorff base there are open sets $`U(j)` containing the closures
+of the chart domains of {lean}`A`, with compact closure inside the source of the chart and the base
+set of the bundle chart. -/
 theorem exists_open_between_closure_dom_and_isCompact_closure [T2Space M] :
     ∃ U : Fin A.n → Set M, (∀ j, IsOpen (U j)) ∧ (∀ j, closure (A.dom j) ⊆ U j) ∧
       (∀ j, IsCompact (closure (U j))) ∧
@@ -623,10 +650,11 @@ theorem exists_open_between_closure_dom_and_isCompact_closure [T2Space M] :
     (subset_inter (A.closure_dom_subset_source j) (A.closure_dom_subset_baseSet j))
   exact ⟨U, hU, hAU, hUc, hUs⟩
 
-/-- The union of two finite bundle atlases of the same bundle: the charts of `A` followed by those
-of `B`. Charts of the two atlases are thereby charts of a single atlas, so that chart data can be
-compared between them. It is reducible, so that the charts `Fin.castAdd B.n i` of `A` and
-`Fin.natAdd A.n j` of `B` are charts of the union for every transparency. -/
+/-- The union of two finite bundle atlases of the same bundle: the charts of {lean}`A` followed by
+those of {lean}`B`. Charts of the two atlases are thereby charts of a single atlas, so that chart
+data can be compared between them. It is reducible, so that the charts {name}`Fin.castAdd`
+{lean}`B.n` $`i` of {lean}`A` and {name}`Fin.natAdd` {lean}`A.n` $`j` of {lean}`B` are charts of the
+union for every transparency. -/
 @[expose, reducible, simps n center dom]
 def append (B : FiniteBundleAtlas E M F V) : FiniteBundleAtlas E M F V where
   n := A.n + B.n
@@ -695,9 +723,10 @@ theorem coord_append_natAdd (j : Fin B.n) :
 end Append
 
 open Classical in
-/-- The atlas with the charts of `A` in which a closed set `L` inside the domain of chart `i` is
-removed from the domains of all other charts: chart `i` keeps its domain, and chart `j ≠ i` has
-domain `A.dom j \ L`. A section vanishing off `L` is then zero in every chart other than `i`. -/
+/-- The atlas with the charts of {lean}`A` in which a closed set {lean}`L` inside the domain of
+chart {lean}`i` is removed from the domains of all other charts: chart {lean}`i` keeps its domain,
+and chart $`j \ne i` has domain $`\operatorname{dom}_A(j) \setminus L`. A section vanishing off
+{lean}`L` is then zero in every chart other than {lean}`i`. -/
 @[expose, simps n center dom]
 def focus (i : Fin A.n) {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i) :
     FiniteBundleAtlas E M F V where
@@ -741,20 +770,22 @@ theorem chart_focus (j : Fin A.n) : (A.focus i hL hLi).chart j = A.chart j :=
 theorem triv_focus (j : Fin A.n) : (A.focus i hL hLi).triv j = A.triv j :=
   (rfl)
 
-/-- The readings of a section in the charts of `A.focus i hL hLi` are its readings in `A`. -/
+/-- The readings of a section in the charts of {lean}`A.focus i hL hLi` are its readings in
+{lean}`A`. -/
 @[simp]
 theorem coord_focus (j : Fin A.n) : (A.focus i hL hLi).coord j = A.coord j :=
   (rfl)
 
-/-- Chart `i` of `A.focus i hL hLi` keeps its domain. -/
+/-- Chart {lean}`i` of {lean}`A.focus i hL hLi` keeps its domain. -/
 theorem focus_dom_self : (A.focus i hL hLi).dom i = A.dom i := by
   simp
 
-/-- A chart of `A.focus i hL hLi` other than `i` has the domain of `A` minus `L`. -/
+/-- A chart of {lean}`A.focus i hL hLi` other than {lean}`i` has the domain of {lean}`A` minus
+{lean}`L`. -/
 theorem focus_dom_of_ne {j : Fin A.n} (hj : j ≠ i) : (A.focus i hL hLi).dom j = A.dom j \ L := by
   simp [hj]
 
-/-- The chart domains of `A.focus i hL hLi` lie in those of `A`. -/
+/-- The chart domains of {lean}`A.focus i hL hLi` lie in those of {lean}`A`. -/
 theorem focus_dom_subset (j : Fin A.n) : (A.focus i hL hLi).dom j ⊆ A.dom j := by
   by_cases hj : j = i
   · subst hj
@@ -762,7 +793,8 @@ theorem focus_dom_subset (j : Fin A.n) : (A.focus i hL hLi).dom j ⊆ A.dom j :=
   · rw [A.focus_dom_of_ne hL hLi hj]
     exact sdiff_subset
 
-/-- The chart domains of `A.focus i hL hLi` other than that of chart `i` do not meet `L`. -/
+/-- The chart domains of {lean}`A.focus i hL hLi` other than that of chart {lean}`i` do not meet
+{lean}`L`. -/
 theorem focus_dom_inter {j : Fin A.n} (hj : j ≠ i) : (A.focus i hL hLi).dom j ∩ L = ∅ := by
   rw [A.focus_dom_of_ne hL hLi hj, sdiff_inter_self]
 
@@ -781,9 +813,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [To
 namespace FiniteBundleAtlas
 
 omit [NormedSpace ℝ E] in
-/-- **Atlases with round chart images.** A compact Hausdorff manifold modelled on a proper normed
+/-- *Atlases with round chart images.* A compact Hausdorff manifold modelled on a proper normed
 space, such as a finite-dimensional one, has a finite bundle atlas whose chart images
-`chart i '' dom i` are open balls around the images of the centres, so in particular convex. -/
+$`\operatorname{chart}(i)(\operatorname{dom}(i))` are open balls around the images of the centres,
+so in particular convex. -/
 theorem exists_image_eq_ball [ProperSpace E] [CompactSpace M] [T2Space M] :
     ∃ A : FiniteBundleAtlas E M F V,
       ∀ i, ∃ r, (A.image i : Set E) = Metric.ball (A.chart i (A.center i)) r := by
@@ -831,7 +864,7 @@ theorem exists_image_eq_ball [ProperSpace E] [CompactSpace M] [T2Space M] :
 
 variable (A : FiniteBundleAtlas E M F V)
 
-/-- Chart transitions of a `Cⁿ` manifold are `Cⁿ` on the overlap of the chart domains. -/
+/-- Chart transitions of a $`C^n` manifold are $`C^n` on the overlap of the chart domains. -/
 theorem contDiffOn_transition {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, E) n M] (i i' : Fin A.n) :
     ContDiffOn ℝ n (A.transition i i') (A.overlap i i') := by
   refine (contDiffOn_ext_coord_change (I := 𝓘(ℝ, E)) (n := n) (A.center i)
@@ -850,7 +883,7 @@ theorem differentiableOn_transition [IsManifold 𝓘(ℝ, E) 1 M] (i i' : Fin A.
     DifferentiableOn ℝ (A.transition i i') (A.overlap i i') :=
   (A.contDiffOn_transition (n := 1) i i').differentiableOn one_ne_zero
 
-/-- A `Cⁿ` function on `M`, read in chart `i`, is `Cⁿ` on the chart target. -/
+/-- A $`C^n` function on {lean}`M`, read in chart {lean}`i`, is $`C^n` on the chart target. -/
 theorem contDiffOn_comp_chart_symm {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, E) n M] {φ : M → G} (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) n φ)
     (i : Fin A.n) :
@@ -858,8 +891,8 @@ theorem contDiffOn_comp_chart_symm {G : Type*} [NormedAddCommGroup G] [NormedSpa
   rw [← contMDiffOn_iff_contDiffOn]
   exact hφ.contMDiffOn.comp (t := univ) contMDiffOn_chart_symm fun _ _ ↦ mem_univ _
 
-/-- A `C¹` function on `M`, read in chart `i`, is bounded and has bounded derivative on the image
-of the chart, whose closure is a compact subset of the chart target. -/
+/-- A $`C^1` function on {lean}`M`, read in chart {lean}`i`, is bounded and has bounded derivative
+on the image of the chart, whose closure is a compact subset of the chart target. -/
 theorem exists_bound_comp_chart_symm {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [IsManifold 𝓘(ℝ, E) 1 M] {φ : M → G} (hφ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) 1 φ) (i : Fin A.n) :
     ∃ B L : NNReal, ∀ z ∈ (A.image i : Set E), ‖φ ((A.chart i).symm z)‖ ≤ B ∧
@@ -874,9 +907,9 @@ theorem exists_bound_comp_chart_symm {G : Type*} [NormedAddCommGroup G] [NormedS
     ⟨(hB z (subset_closure hz)).trans (Real.le_coe_toNNReal _),
       (hL z (subset_closure hz)).trans (Real.le_coe_toNNReal _)⟩⟩
 
-/-- **Chart cutoffs.** A `Cⁿ` function `ρ` on `M` whose support lies in the domain of chart `i`,
-read in chart `i` and extended by zero, is a `Cⁿ` function on `E` vanishing off the chart image of
-the support of `ρ`. -/
+/-- *Chart cutoffs.* A $`C^n` function {lean}`ρ` on {lean}`M` whose support lies in the domain of
+chart {lean}`i`, read in chart {lean}`i` and extended by zero, is a $`C^n` function on {lean}`E`
+vanishing off the chart image of the support of {lean}`ρ`. -/
 theorem exists_contDiff_eqOn_comp_chart_symm {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, E) n M] {ρ : M → G}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, G) n ρ) {i : Fin A.n} (hρi : tsupport ρ ⊆ A.dom i) :
@@ -912,8 +945,9 @@ namespace FiniteBundleAtlas
 
 variable (A : FiniteBundleAtlas E M F V)
 
-/-- The trivializations of a `𝕜`-vector bundle are `𝕜`-linear: on the image of chart `i`, the
-reading of `c • s` is `c` times the reading of `s`, for every scalar `c : 𝕜`. -/
+/-- The trivializations of a {lean}`𝕜`-vector bundle are {lean}`𝕜`-linear: on the image of chart
+{lean}`i`, the reading of $`c \cdot s` is {lean}`c` times the reading of {lean}`s`, for every scalar
+$`c : \mathbb{k}`. -/
 theorem coord_smul (i : Fin A.n) (c : 𝕜) (s : ∀ x, V x) {y : E} (hy : y ∈ A.image i) :
     A.coord i (c • s) y = c • A.coord i s y := by
   have h := A.dom_subset_baseSet i (A.symm_mem_dom hy)
@@ -941,16 +975,16 @@ theorem coord_add (i : Fin A.n) (s t : ∀ x, V x) {y : E} (hy : y ∈ A.image i
   simp only [coord, Pi.add_apply, ← (A.triv i).continuousLinearMapAt_apply_of_mem (R := ℝ) h,
     map_add]
 
-/-- On the image of chart `i`, the reading of `s - t` is the difference of the readings of `s` and
-`t`, because the bundle chart is fibrewise linear. -/
+/-- On the image of chart {lean}`i`, the reading of $`s - t` is the difference of the readings of
+{lean}`s` and {lean}`t`, because the bundle chart is fibrewise linear. -/
 theorem coord_sub (i : Fin A.n) (s t : ∀ x, V x) {y : E} (hy : y ∈ A.image i) :
     A.coord i (s - t) y = A.coord i s y - A.coord i t y := by
   have h := A.dom_subset_baseSet i (A.symm_mem_dom hy)
   simp only [coord, Pi.sub_apply, ← (A.triv i).continuousLinearMapAt_apply_of_mem (R := ℝ) h,
     map_sub]
 
-/-- The chart coordinates of `x ↦ φ x • s x` are those of `s` multiplied by `φ` read in the
-chart, because the bundle chart is fibrewise linear. -/
+/-- The chart coordinates of $`x \mapsto \varphi x \cdot s x` are those of {lean}`s` multiplied by
+{lean}`φ` read in the chart, because the bundle chart is fibrewise linear. -/
 theorem coord_fun_smul (i : Fin A.n) (φ : M → ℝ) (s : ∀ x, V x) {y : E} (hy : y ∈ A.image i) :
     A.coord i (fun x ↦ φ x • s x) y = φ ((A.chart i).symm y) • A.coord i s y := by
   have h := A.dom_subset_baseSet i (A.symm_mem_dom hy)
@@ -959,15 +993,15 @@ theorem coord_fun_smul (i : Fin A.n) (φ : M → ℝ) (s : ∀ x, V x) {y : E} (
 theorem coord_zero (i : Fin A.n) {y : E} (hy : y ∈ A.image i) : A.coord i (0 : ∀ x, V x) y = 0 := by
   simpa using A.coord_smul i (0 : ℝ) 0 hy
 
-/-- At a point of the base set of bundle chart `i`, a section is recovered from its reading in
-chart `i` by the inverse of the trivialization. -/
+/-- At a point of the base set of bundle chart {lean}`i`, a section is recovered from its reading in
+chart {lean}`i` by the inverse of the trivialization. -/
 theorem symmL_coord {i : Fin A.n} {y : E} (hb : (A.chart i).symm y ∈ (A.triv i).baseSet)
     (s : ∀ x, V x) :
     (A.triv i).symmL ℝ ((A.chart i).symm y) (A.coord i s y) = s ((A.chart i).symm y) := by
   rw [coord_def, Trivialization.symmL_apply _ hb, Trivialization.symm_apply_apply_mk _ hb]
 
-/-- At a point of the chart source and the base set of bundle chart `i`, a section is recovered
-from its reading at the chart point by the inverse of the trivialization. -/
+/-- At a point of the chart source and the base set of bundle chart {lean}`i`, a section is
+recovered from its reading at the chart point by the inverse of the trivialization. -/
 theorem symmL_coord_chart {i : Fin A.n} {x : M} (hx : x ∈ (A.chart i).source)
     (hb : x ∈ (A.triv i).baseSet) (s : ∀ x, V x) :
     (A.triv i).symmL ℝ x (A.coord i s (A.chart i x)) = s x := by
@@ -975,7 +1009,7 @@ theorem symmL_coord_chart {i : Fin A.n} {x : M} (hx : x ∈ (A.chart i).source)
   have h := A.symmL_coord (i := i) (hxy.symm ▸ hb) s
   rwa [hxy] at h
 
-/-- At the points read from the base set of bundle chart `i`, the reading of a section is the
+/-- At the points read from the base set of bundle chart {lean}`i`, the reading of a section is the
 trivialization at the point applied to its value. -/
 theorem coord_eq_continuousLinearMapAt {i : Fin A.n} {y : E}
     (hb : (A.chart i).symm y ∈ (A.triv i).baseSet) (s : ∀ x, V x) :
@@ -983,15 +1017,15 @@ theorem coord_eq_continuousLinearMapAt {i : Fin A.n} {y : E}
       (s ((A.chart i).symm y)) := by
   rw [coord_def, (A.triv i).continuousLinearMapAt_apply_of_mem (R := ℝ) hb]
 
-/-- At the points read from the base set of bundle chart `i`, the section given by a constant
+/-- At the points read from the base set of bundle chart {lean}`i`, the section given by a constant
 vector in the trivialization reads as that vector. -/
 theorem coord_symmL {i : Fin A.n} {y : E} (hb : (A.chart i).symm y ∈ (A.triv i).baseSet)
     (v : F) : A.coord i (fun x ↦ (A.triv i).symmL ℝ x v) y = v := by
   rw [coord_def, Trivialization.symmL_apply _ hb, Trivialization.apply_mk_symm _ hb]
 
-/-- At a point over the domain of chart `i` of `A` and the base set of bundle chart `i'` of another
-atlas `A'`, the reading of a section in chart `i'` of `A'` is the coordinate change of the bundle
-applied to its reading in chart `i` of `A`. -/
+/-- At a point over the domain of chart {lean}`i` of {lean}`A` and the base set of bundle chart
+{lean}`i'` of another atlas {lean}`A'`, the reading of a section in chart {lean}`i'` of {lean}`A'`
+is the coordinate change of the bundle applied to its reading in chart {lean}`i` of {lean}`A`. -/
 theorem coord_eq_coordChangeL_coord (A' : FiniteBundleAtlas E M F V) {i : Fin A.n}
     {i' : Fin A'.n} (s : ∀ x, V x) {y : E} (hj : (A'.chart i').symm y ∈ (A'.triv i').baseSet)
     (hi : (A'.chart i').symm y ∈ A.dom i) :
@@ -1001,9 +1035,9 @@ theorem coord_eq_coordChangeL_coord (A' : FiniteBundleAtlas E M F V) {i : Fin A.
   exact (Trivialization.coordChangeL_apply_snd ℝ (A.triv i) (A'.triv i') (p := ⟨_, s _⟩)
     (A.dom_subset_baseSet i hi) hj).symm
 
-/-- At a point of the domains of chart `i` of `A` and chart `i'` of another atlas `A'`, the
-reading of a section in chart `i'` of `A'` is the coordinate change of the bundle applied to its
-reading in chart `i` of `A`. -/
+/-- At a point of the domains of chart {lean}`i` of {lean}`A` and chart {lean}`i'` of another atlas
+{lean}`A'`, the reading of a section in chart {lean}`i'` of {lean}`A'` is the coordinate change of
+the bundle applied to its reading in chart {lean}`i` of {lean}`A`. -/
 theorem coord_chart_eq_coordChangeL_coord_chart (A' : FiniteBundleAtlas E M F V) {i : Fin A.n}
     {i' : Fin A'.n} (s : ∀ x, V x) {x : M} (hi : x ∈ A.dom i) (hi' : x ∈ A'.dom i') :
     A'.coord i' s (A'.chart i' x) =
@@ -1014,8 +1048,8 @@ theorem coord_chart_eq_coordChangeL_coord_chart (A' : FiniteBundleAtlas E M F V)
     (by rw [hx]; exact A'.dom_subset_baseSet i' hi') (by rw [hx]; exact hi)
   rwa [hx] at h
 
-/-- On the overlap of two charts, the coordinates of a section in chart `i'` are the coordinate
-change applied to its coordinates in chart `i` at the transition point. -/
+/-- On the overlap of two charts, the coordinates of a section in chart {lean}`i'` are the
+coordinate change applied to its coordinates in chart {lean}`i` at the transition point. -/
 theorem coord_eq_coordChange {i i' : Fin A.n} (s : ∀ x, V x) {y : E} (hy : y ∈ A.overlap i i') :
     A.coord i' s y = (A.triv i).coordChangeL ℝ (A.triv i') ((A.chart i').symm y)
       (A.coord i s (A.transition i i' y)) := by
@@ -1025,8 +1059,8 @@ theorem coord_eq_coordChange {i i' : Fin A.n} (s : ∀ x, V x) {y : E} (hy : y �
   rw [(A.chart i').left_inv (A.dom_subset_chart_source i' hx.2)]
   exact hx.1
 
-/-- A function continuous on the image of chart `i`, transported to chart `i'` by the chart
-transition and the coordinate change of the bundle, is continuous on the overlap. -/
+/-- A function continuous on the image of chart {lean}`i`, transported to chart {lean}`i'` by the
+chart transition and the coordinate change of the bundle, is continuous on the overlap. -/
 theorem continuousOn_coordChange_transition {i i' : Fin A.n} {g : E → F}
     (hg : ContinuousOn g (A.image i)) :
     ContinuousOn (fun y ↦ (A.triv i).coordChangeL ℝ (A.triv i') ((A.chart i').symm y)
@@ -1038,9 +1072,9 @@ theorem continuousOn_coordChange_transition {i i' : Fin A.n} {g : E → F}
     (hg.comp (A.continuousOn_transition i i') fun _ hy ↦
       A.overlap_subset_image i' i (A.transition_mem_overlap hy))
 
-/-- **Gluing chart expressions.** Functions `g i`, continuous on the chart images `A.image i` and
-related on every overlap by the coordinate changes of the bundle, are the chart expressions of a
-continuous section. -/
+/-- *Gluing chart expressions.* Functions $`g(i)`, continuous on the chart images {lean}`A.image`
+$`i` and related on every overlap by the coordinate changes of the bundle, are the chart expressions
+of a continuous section. -/
 theorem exists_continuous_coord_eqOn {g : Fin A.n → E → F}
     (hg : ∀ i, ContinuousOn (g i) (A.image i))
     (hcompat : ∀ i i', EqOn (g i')
@@ -1088,7 +1122,7 @@ theorem coord_eq_zero {s : ∀ x, V x} {i : Fin A.n} {y : E} (hy : y ∈ A.image
   rw [A.coord_def, h]
   simpa only [A.coord_def, Pi.zero_apply] using A.coord_zero i hy
 
-/-- On the image of chart `i`, the reading of a section vanishes exactly where the section
+/-- On the image of chart {lean}`i`, the reading of a section vanishes exactly where the section
 vanishes. -/
 theorem coord_eq_zero_iff {s : ∀ x, V x} {i : Fin A.n} {y : E} (hy : y ∈ A.image i) :
     A.coord i s y = 0 ↔ s ((A.chart i).symm y) = 0 := by
@@ -1098,8 +1132,8 @@ theorem coord_eq_zero_iff {s : ∀ x, V x} {i : Fin A.n} {y : E} (hy : y ∈ A.i
   exact A.eq_of_coord_chart_eq (t := 0) hx (h.trans (A.coord_zero i hy).symm)
 
 open Classical in
-/-- The section whose coordinates in chart `i` are `G` on the domain of the chart, and which
-vanishes off it. -/
+/-- The section whose coordinates in chart {lean}`i` are {lean}`G` on the domain of the chart, and
+which vanishes off it. -/
 def chartSection (i : Fin A.n) (G : E → F) : ∀ x, V x := fun x ↦
   if x ∈ A.dom i then (A.triv i).symmₗ ℝ x (G (A.chart i x)) else 0
 
@@ -1111,7 +1145,8 @@ theorem triv_chartSection {i : Fin A.n} (G : E → F) {x : M} (hx : x ∈ A.dom 
   simp only [chartSection, ite_eq_left hx, Trivialization.symmₗ_apply _ hb,
     Trivialization.apply_mk_symm _ hb]
 
-/-- The coordinates in chart `i` of `A.chartSection i G` are `G` on the chart image. -/
+/-- The coordinates in chart {lean}`i` of {lean}`A.chartSection i G` are {lean}`G` on the chart
+image. -/
 theorem coord_chartSection {i : Fin A.n} (G : E → F) {y : E} (hy : y ∈ A.image i) :
     A.coord i (A.chartSection i G) y = G y := by
   obtain ⟨x, hx, rfl⟩ := A.mem_image.1 hy
@@ -1139,10 +1174,10 @@ namespace FiniteBundleAtlas
 
 variable (A : FiniteBundleAtlas E M F V)
 
-/-- **The chart coordinates of a `Cᵏ` section are `Cᵏ`** on the open set of points of the chart
+/-- *The chart coordinates of a $`C^k` section are $`C^k`* on the open set of points of the chart
 target whose preimage lies in the base set of the bundle chart. This is
-`TauCeti.contDiffOn_trivialization_comp_chart_symm_of_contMDiff` for the charts and trivializations
-of `A`. -/
+{name}`TauCeti.contDiffOn_trivialization_comp_chart_symm_of_contMDiff` for the charts and
+trivializations of {lean}`A`. -/
 theorem contDiffOn_coord {s : ∀ x, V x}
     (hs : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) k fun x ↦ TotalSpace.mk' F x (s x))
     (i : Fin A.n) :
@@ -1151,7 +1186,7 @@ theorem contDiffOn_coord {s : ∀ x, V x}
   (contDiffOn_trivialization_comp_chart_symm_of_contMDiff hs
     (IsManifold.chart_mem_maximalAtlas _) (A.triv i)).congr fun y _ ↦ A.coord_def i s y
 
-/-- **The chart coordinates of a `Cᵏ` section are `Cᵏ` on the chart image.** -/
+/-- *The chart coordinates of a $`C^k` section are $`C^k` on the chart image.* -/
 theorem contDiffOn_coord_image {s : ∀ x, V x}
     (hs : ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) k fun x ↦ TotalSpace.mk' F x (s x))
     (i : Fin A.n) : ContDiffOn ℝ k (A.coord i s) (A.image i) :=
@@ -1173,10 +1208,11 @@ namespace FiniteBundleAtlas
 
 variable {A : FiniteBundleAtlas E M F V}
 
-/-- **Cut-off chart sections.** The product of a `Cⁿ` function `ψ` with the section equal in
-chart `i` to a function `G` is a `Cⁿ` section, if `G` is `Cⁿ` on an open set `W` and the support of
-`ψ` consists of points of the domain of chart `i` read in chart `i` inside `W`, for instance
-`W = A.image i` and `ψ` supported in the domain of chart `i`. -/
+/-- *Cut-off chart sections.* The product of a $`C^n` function {lean}`ψ` with the section equal in
+chart {lean}`i` to a function {lean}`G` is a $`C^n` section, if {lean}`G` is $`C^n` on an open set
+{lean}`W` and the support of {lean}`ψ` consists of points of the domain of chart {lean}`i` read in
+chart {lean}`i` inside {lean}`W`, for instance {lean}`W = A.image i` and {lean}`ψ` supported in the
+domain of chart {lean}`i`. -/
 theorem contMDiff_smul_chartSection {i : Fin A.n} {ψ : M → ℝ}
     (hψ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n ψ) {W : Set E} (hW : IsOpen W)
     (hψi : tsupport ψ ⊆ A.dom i ∩ A.chart i ⁻¹' W) {G : E → F} (hG : ContDiffOn ℝ n G W) :
@@ -1189,9 +1225,10 @@ theorem contMDiff_smul_chartSection {i : Fin A.n} {ψ : M → ℝ}
         (inter_subset_left.trans (A.dom_subset_chart_source i))) fun _ hx ↦ hx.2).congr
           fun _ hx ↦ triv_chartSection G hx.1
 
-/-- **A section with `Cⁿ` chart expressions is `Cⁿ`.** If the chart expression `A.coord i s` of a
-section `s` is `Cⁿ` on the chart image `A.image i` for every chart `i`, then `s` is a `Cⁿ` section.
-This is the converse of `TauCeti.FiniteBundleAtlas.contDiffOn_coord`. -/
+/-- *A section with $`C^n` chart expressions is $`C^n`.* If the chart expression
+$`\operatorname{coord}_A(i, s)` of a section {lean}`s` is $`C^n` on the chart image {lean}`A.image`
+$`i` for every chart $`i`, then {lean}`s` is a $`C^n` section. This is the converse of
+{name}`TauCeti.FiniteBundleAtlas.contDiffOn_coord`. -/
 theorem contMDiff_of_forall_contDiffOn_coord {s : ∀ x, V x}
     (hs : ∀ i, ContDiffOn ℝ n (A.coord i s) (A.image i)) :
     ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) n fun x ↦ TotalSpace.mk' F x (s x) := by

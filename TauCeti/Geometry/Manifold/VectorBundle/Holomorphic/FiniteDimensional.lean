@@ -11,6 +11,8 @@ import TauCeti.Analysis.Complex.Schwarz
 import Mathlib.Topology.ContinuousMap.Compact
 import TauCeti.Geometry.Manifold.CoordinateBall
 
+set_option doc.verso true
+
 /-!
 # Finite determination of holomorphic sections
 
@@ -25,7 +27,7 @@ nonemptiness of the base nor positive rank of the bundle is required.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, §§14–16.
+* O. Forster, _Lectures on Riemann Surfaces_, §§14–16.
 -/
 
 public noncomputable section

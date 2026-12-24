@@ -9,24 +9,27 @@ public import Mathlib.MeasureTheory.Group.Measure
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null sets and finite bundle atlases
 
-Let `M` be a `C¹` manifold without boundary modelled on a finite-dimensional real normed space
-`E` with a Haar measure `μ`, and let `A`, `A'` be two finite bundle atlases of fibre bundles over
-`M`, possibly of different bundles. The chart transitions between the two atlases are `C¹`
-diffeomorphisms between open sets of `E`, so they carry null sets to null sets: a property holding
-almost everywhere on the image of a chart of `A` holds, at the reading in that chart, almost
-everywhere on the part of the image of a chart of `A'` lying over its domain
-(`TauCeti.FiniteBundleAtlas.ae_restrict_image_chart_symm`). This is the input to the change of
-atlas for Sobolev spaces of sections in
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv`.
+Let $`M` be a $`C^1` manifold without boundary modelled on a finite-dimensional real normed space
+$`E` with a Haar measure $`\mu`, and let $`A`, $`A'` be two finite bundle atlases of fibre bundles
+over $`M`, possibly of different bundles. The chart transitions between the two atlases are $`C^1`
+diffeomorphisms between open sets of $`E`, so they carry null sets to null sets: a property holding
+almost everywhere on the image of a chart of $`A` holds, at the reading in that chart, almost
+everywhere on the part of the image of a chart of $`A'` lying over its domain
+({forward}`TauCeti.FiniteBundleAtlas.ae_restrict_image_chart_symm`). This is the input to the change
+of atlas for Sobolev spaces of sections in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.ae_restrict_image_chart_symm`: change of atlas preserves null sets,
-  chartwise.
+* {forward}`TauCeti.FiniteBundleAtlas.ae_restrict_image_chart_symm`: change of atlas preserves null
+  sets, chartwise.
 -/
 
 public section
@@ -49,11 +52,12 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V']
   (A : FiniteBundleAtlas E M F V) {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **Change of atlas preserves null sets, chartwise.** If a property `P` of points of `E` holds
-almost everywhere on the image of chart `i` of `A`, then almost everywhere on the image of chart
-`i'` of `A'` it holds at the reading in chart `i` of the corresponding point of `M`, wherever that
-point lies in the domain of chart `i`. The chart transition from `A'` to `A` is a `C¹`
-diffeomorphism between open sets, whose inverse carries null sets to null sets. -/
+/-- *Change of atlas preserves null sets, chartwise.* If a property {lean}`P` of points of {lean}`E`
+holds almost everywhere on the image of chart {lean}`i` of {lean}`A`, then almost everywhere on the
+image of chart {lean}`i'` of {lean}`A'` it holds at the reading in chart {lean}`i` of the
+corresponding point of {lean}`M`, wherever that point lies in the domain of chart {lean}`i`. The
+chart transition from {lean}`A'` to {lean}`A` is a $`C^1` diffeomorphism between open sets, whose
+inverse carries null sets to null sets. -/
 theorem ae_restrict_image_chart_symm (A' : FiniteBundleAtlas E M F' V') {i : Fin A.n}
     (i' : Fin A'.n) {P : E → Prop}
     (h : ∀ᵐ z ∂μ.restrict (A.image i), P z) :

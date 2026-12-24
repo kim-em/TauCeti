@@ -12,48 +12,56 @@ public import TauCeti.Geometry.Manifold.Flow.Complete
 public import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 public import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler vector field of a vector bundle
 
-The fibres of a vector bundle `V → B` are vector spaces, so every vector `z` in the total space
-lies on the line `t ↦ t • z` through the origin of its fibre. The velocity of that line at
-`t = 1` is the **Euler vector field** (or radial vector field) of the bundle
-(`TauCeti.vectorBundleEulerField`). In a bundle chart with coordinates `(x, ξ)` it is
-`ξ ∂_ξ`: at `z` its coordinates are `(0, ξ)`, where `ξ` is the fibre coordinate of `z`
-(`TauCeti.vectorBundleEulerField_eq_trivializationAt`). It is vertical, that is, killed by the
-derivative of the projection (`TauCeti.mfderiv_proj_vectorBundleEulerField`), it vanishes along
-the zero section (`TauCeti.vectorBundleEulerField_zero`), and it is smooth
-(`TauCeti.contMDiff_vectorBundleEulerField`). The differential of a map sends it to the velocity of
-the image of the line `t ↦ t • z` (`TauCeti.mfderiv_vectorBundleEulerField`), so maps between
-vector bundles which are linear on fibres preserve Euler vector fields
-(`TauCeti.mfderiv_vectorBundleEulerField_of_linear`).
+The fibres of a vector bundle $`V \to B` are vector spaces, so every vector $`z` in the total space
+lies on the line $`t \mapsto t \cdot z` through the origin of its fibre. The velocity of that line
+at $`t = 1` is the *Euler vector field* (or radial vector field) of the bundle
+({forward}`TauCeti.vectorBundleEulerField`). In a bundle chart with coordinates $`(x, \xi)` it is
+$`\xi \, \partial_\xi`: at $`z` its coordinates are $`(0, \xi)`, where $`\xi` is the fibre
+coordinate of $`z` ({forward}`TauCeti.vectorBundleEulerField_eq_trivializationAt`). It is vertical,
+that is, killed by the derivative of the projection
+({forward}`TauCeti.mfderiv_proj_vectorBundleEulerField`), it vanishes along the zero section
+({forward}`TauCeti.vectorBundleEulerField_zero`), and it is smooth
+({forward}`TauCeti.contMDiff_vectorBundleEulerField`). The differential of a map sends it to the
+velocity of the image of the line $`t \mapsto t \cdot z`
+({forward}`TauCeti.mfderiv_vectorBundleEulerField`), so maps between vector bundles which are linear
+on fibres preserve Euler vector fields
+({forward}`TauCeti.mfderiv_vectorBundleEulerField_of_linear`).
 
-It is the infinitesimal generator of the fibre dilations `z ↦ c • z`
-(`TauCeti.vectorBundleScalarDiffeomorph`): on a real vector bundle, the curve `t ↦ e^t • z` is an
-integral curve of the Euler vector field (`TauCeti.isMIntegralCurve_vectorBundleEulerField`). These
-curves are defined for all time, so the Euler vector field is complete
-(`TauCeti.isCompleteVectorField_vectorBundleEulerField`). On a cotangent bundle it is the field
-`p ∂_p`, the Liouville vector field of the canonical symplectic structure.
+It is the infinitesimal generator of the fibre dilations $`z \mapsto c \cdot z`
+({name}`TauCeti.vectorBundleScalarDiffeomorph`): on a real vector bundle, the curve
+$`t \mapsto e^t \cdot z` is an integral curve of the Euler vector field
+({forward}`TauCeti.isMIntegralCurve_vectorBundleEulerField`). These curves are defined for all time,
+so the Euler vector field is complete
+({forward}`TauCeti.isCompleteVectorField_vectorBundleEulerField`). On a cotangent bundle it is the
+field $`p \, \partial_p`, the Liouville vector field of the canonical symplectic structure.
 
 ## Main declarations
 
-* `TauCeti.vectorBundleEulerField`: the Euler vector field.
-* `TauCeti.hasMFDerivAt_vectorBundleEulerField`: it is the velocity at `t = 1` of `t ↦ t • z`.
-* `TauCeti.mfderiv_vectorBundleEulerField`: its image under a differential is the velocity of the
-  image of the line `t ↦ t • z`.
-* `TauCeti.mfderiv_vectorBundleEulerField_of_linear`: fibrewise linear maps preserve it.
-* `TauCeti.vectorBundleEulerField_eq_trivializationAt`: its coordinates in the chart at `z`.
-* `TauCeti.mfderiv_proj_vectorBundleEulerField`: it is vertical.
-* `TauCeti.contMDiff_vectorBundleEulerField`: it is a smooth section of the tangent bundle of the
-  total space.
-* `TauCeti.isMIntegralCurve_vectorBundleEulerField`: on a real vector bundle, the curves
-  `t ↦ e^t • z` are integral curves of it.
-* `TauCeti.isCompleteVectorField_vectorBundleEulerField`: it is complete.
+* {forward}`TauCeti.vectorBundleEulerField`: the Euler vector field.
+* {forward}`TauCeti.hasMFDerivAt_vectorBundleEulerField`: it is the velocity at $`t = 1` of
+  $`t \mapsto t \cdot z`.
+* {forward}`TauCeti.mfderiv_vectorBundleEulerField`: its image under a differential is the velocity
+  of the image of the line $`t \mapsto t \cdot z`.
+* {forward}`TauCeti.mfderiv_vectorBundleEulerField_of_linear`: fibrewise linear maps preserve it.
+* {forward}`TauCeti.vectorBundleEulerField_eq_trivializationAt`: its coordinates in the chart at
+  $`z`.
+* {forward}`TauCeti.mfderiv_proj_vectorBundleEulerField`: it is vertical.
+* {forward}`TauCeti.contMDiff_vectorBundleEulerField`: it is a smooth section of the tangent bundle
+  of the total space.
+* {forward}`TauCeti.isMIntegralCurve_vectorBundleEulerField`: on a real vector bundle, the curves
+  $`t \mapsto e^t \cdot z` are integral curves of it.
+* {forward}`TauCeti.isCompleteVectorField_vectorBundleEulerField`: it is complete.
 
 ## References
 
-* S. Lang, *Fundamentals of Differential Geometry*, Graduate Texts in Mathematics 191, Springer,
+* S. Lang, _Fundamentals of Differential Geometry_, Graduate Texts in Mathematics 191, Springer,
   1999, Chapter IV (sprays, and the dilations of the fibres of a vector bundle).
 -/
 
@@ -78,38 +86,41 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
 
 variable (I) in
-/-- The **Euler vector field** of a vector bundle: at a vector `z` of the total space, the velocity
-at `t = 1` of the line `t ↦ t • z` in the fibre of `z`. In a bundle chart with coordinates `(x, ξ)`
-it is `ξ ∂_ξ` (`TauCeti.vectorBundleEulerField_eq_trivializationAt`). -/
+/-- The *Euler vector field* of a vector bundle: at a vector {lean}`z` of the total space, the
+velocity at $`t = 1` of the line $`t \mapsto t \cdot z` in the fibre of {lean}`z`. In a bundle chart
+with coordinates $`(x, \xi)` it is $`\xi \, \partial_\xi`
+({forward}`TauCeti.vectorBundleEulerField_eq_trivializationAt`). -/
 def vectorBundleEulerField (z : TotalSpace F V) : TangentSpace (I.prod 𝓘(𝕜, F)) z :=
   mfderiv 𝓘(𝕜) (I.prod 𝓘(𝕜, F)) (fun t : 𝕜 ↦ (⟨z.proj, t • z.snd⟩ : TotalSpace F V)) 1 (1 : 𝕜)
 
-/-- The line `t ↦ t • z` has velocity `(0, ξ)` at `t = 1`, read in the chart at `z`, where `ξ` is
-the fibre coordinate of `z`. -/
+/-- The line $`t \mapsto t \cdot z` has velocity $`(0, \xi)` at $`t = 1`, read in the chart at
+{lean}`z`, where $`\xi` is the fibre coordinate of {lean}`z`. -/
 private theorem hasMFDerivAt_smul_aux (z : TotalSpace F V) :
     HasMFDerivAt 𝓘(𝕜) (I.prod 𝓘(𝕜, F)) (fun t : 𝕜 ↦ (⟨z.proj, t • z.snd⟩ : TotalSpace F V)) 1
       ((1 : 𝕜 →L[𝕜] 𝕜).smulRight ((0 : E), (trivializationAt F V z.proj z).2)) := by
   simpa only [one_smul] using
     z.hasMFDerivAt_smul_curve (IB := I) (hasDerivAt_id' (1 : 𝕜))
 
-/-- **Chart formula for the Euler vector field.** Read in the chart at `z`, where tangent vectors
-at `z` are their own coordinates, the Euler vector field at `z` is `(0, ξ)`, with `ξ` the fibre
-coordinate of `z` in the trivialization at its base point. -/
+/-- *Chart formula for the Euler vector field.* Read in the chart at {lean}`z`, where tangent
+vectors at {lean}`z` are their own coordinates, the Euler vector field at {lean}`z` is $`(0, \xi)`,
+with $`\xi` the fibre coordinate of {lean}`z` in the trivialization at its base point. -/
 theorem vectorBundleEulerField_eq_trivializationAt (z : TotalSpace F V) :
     vectorBundleEulerField I z = ((0 : E), (trivializationAt F V z.proj z).2) := by
   rw [vectorBundleEulerField, (hasMFDerivAt_smul_aux z).mfderiv]
   -- `smulRight 1 v` sends `1` to `1 • v`.
   exact one_smul 𝕜 _
 
-/-- The Euler vector field at `z` is the velocity at `t = 1` of the line `t ↦ t • z`. -/
+/-- The Euler vector field at {lean}`z` is the velocity at $`t = 1` of the line
+$`t \mapsto t \cdot z`. -/
 theorem hasMFDerivAt_vectorBundleEulerField (z : TotalSpace F V) :
     HasMFDerivAt 𝓘(𝕜) (I.prod 𝓘(𝕜, F)) (fun t : 𝕜 ↦ (⟨z.proj, t • z.snd⟩ : TotalSpace F V)) 1
       ((1 : 𝕜 →L[𝕜] 𝕜).smulRight (vectorBundleEulerField I z)) := by
   rw [vectorBundleEulerField_eq_trivializationAt]
   exact hasMFDerivAt_smul_aux z
 
-/-- **The Euler vector field along a map.** The differential at `z` of a map `f` sends the Euler
-vector field to the velocity at `t = 1` of the image under `f` of the line `t ↦ t • z`. -/
+/-- *The Euler vector field along a map.* The differential at {lean}`z` of a map {lean}`f` sends the
+Euler vector field to the velocity at $`t = 1` of the image under {lean}`f` of the line
+$`t \mapsto t \cdot z`. -/
 theorem mfderiv_vectorBundleEulerField {E' H' M' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace M']
     [ChartedSpace H' M'] {f : TotalSpace F V → M'} {z : TotalSpace F V}
@@ -119,8 +130,8 @@ theorem mfderiv_vectorBundleEulerField {E' H' M' : Type*} [NormedAddCommGroup E'
   (mfderiv_comp_apply_of_eq (1 : 𝕜) hf (hasMFDerivAt_vectorBundleEulerField z).mdifferentiableAt
     (by simp) (1 : 𝕜)).symm
 
-/-- **Fibrewise linear maps preserve Euler vector fields.** A map between the total spaces of two
-vector bundles which covers a map `g` of the bases and is linear on each fibre sends the Euler
+/-- *Fibrewise linear maps preserve Euler vector fields.* A map between the total spaces of two
+vector bundles which covers a map {lean}`g` of the bases and is linear on each fibre sends the Euler
 vector field to the Euler vector field, at every point where it is differentiable. -/
 theorem mfderiv_vectorBundleEulerField_of_linear {E' H' B' F' : Type*} [NormedAddCommGroup E']
     [NormedSpace 𝕜 E'] [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace B']
@@ -153,7 +164,7 @@ theorem vectorBundleEulerField_zero (b : B) :
   -- `TangentSpace` is a type synonym, so the generic `zero_apply` instance does not fire.
   rfl
 
-/-- The Euler vector field is **vertical**: the derivative of the bundle projection kills it. -/
+/-- The Euler vector field is *vertical*: the derivative of the bundle projection kills it. -/
 @[simp]
 theorem mfderiv_proj_vectorBundleEulerField (z : TotalSpace F V) :
     mfderiv (I.prod 𝓘(𝕜, F)) I (π F V) z (vectorBundleEulerField I z) = 0 := by
@@ -165,8 +176,8 @@ theorem mfderiv_proj_vectorBundleEulerField (z : TotalSpace F V) :
     mfderiv_const] at h
   exact h.symm
 
-/-- **Smoothness of the Euler vector field.** The Euler vector field is a `C^m` section of the
-tangent bundle of the total space, for every `m`. -/
+/-- *Smoothness of the Euler vector field.* The Euler vector field is a $`C^m` section of the
+tangent bundle of the total space, for every {lean}`m`. -/
 theorem contMDiff_vectorBundleEulerField {m : ℕ∞ω}
     [IsManifold (I.prod 𝓘(𝕜, F)) 1 (TotalSpace F V)] :
     ContMDiff (I.prod 𝓘(𝕜, F)) (I.prod 𝓘(𝕜, F)).tangent m
@@ -218,8 +229,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ b, TopologicalSpace (V b)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **The flow of the Euler vector field is fibre dilation.** For every vector `z` of a real vector
-bundle, the curve `t ↦ e^t • z` is an integral curve of the Euler vector field. -/
+/-- *The flow of the Euler vector field is fibre dilation.* For every vector {lean}`z` of a real
+vector bundle, the curve $`t \mapsto e^t \cdot z` is an integral curve of the Euler vector field. -/
 theorem isMIntegralCurve_vectorBundleEulerField (z : TotalSpace F V) :
     IsMIntegralCurve (fun t : ℝ ↦ (⟨z.proj, Real.exp t • z.snd⟩ : TotalSpace F V))
       (vectorBundleEulerField I) := by
@@ -228,15 +239,15 @@ theorem isMIntegralCurve_vectorBundleEulerField (z : TotalSpace F V) :
   have h := z.hasMFDerivAt_smul_curve (IB := I) (Real.hasDerivAt_exp t)
   rwa [← TotalSpace.trivializationAt_smul_snd] at h
 
-/-- **The Euler vector field is complete**: through every vector `z` of a real vector bundle, the
-fibre dilation `t ↦ e^t • z` is an integral curve defined for all time. -/
+/-- *The Euler vector field is complete*: through every vector $`z` of a real vector bundle, the
+fibre dilation $`t \mapsto e^t \cdot z` is an integral curve defined for all time. -/
 theorem isCompleteVectorField_vectorBundleEulerField :
     IsCompleteVectorField (vectorBundleEulerField (F := F) (V := V) I) :=
   isCompleteVectorField_of_forall_exists_isMIntegralCurve fun z ↦
     ⟨_, by simp, isMIntegralCurve_vectorBundleEulerField z⟩
 
-/-- **The flow of the Euler vector field is fibre dilation.** At time `t` the flow of the Euler
-vector field of a real vector bundle is `z ↦ e^t • z`. -/
+/-- *The flow of the Euler vector field is fibre dilation.* At time {lean}`t` the flow of the Euler
+vector field of a real vector bundle is $`z \mapsto e^t \cdot z`. -/
 @[simp high]
 theorem flowOf_vectorBundleEulerField [IsManifold (I.prod 𝓘(ℝ, F)) 1 (TotalSpace F V)]
     [T2Space (TotalSpace F V)] [BoundarylessManifold (I.prod 𝓘(ℝ, F)) (TotalSpace F V)] (t : ℝ)

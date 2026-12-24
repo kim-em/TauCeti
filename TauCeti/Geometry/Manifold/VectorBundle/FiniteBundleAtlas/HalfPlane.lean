@@ -16,78 +16,93 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.Analysis.Sobolev.Local.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bundle atlases over the closed upper half-plane
 
-Let `M` be a manifold modelled on the closed upper half-plane `ClosedUpperHalfPlane`, for instance
-a surface with boundary, and let `A : TauCeti.FiniteBundleAtlas ClosedUpperHalfPlane M F V` be a
-finite bundle atlas of a fibre bundle `V → M`. This file reads the charts of `A` in `ℂ`.
+Let $`M` be a manifold modelled on the closed upper half-plane
+{forward_lean (ns := TauCeti.FiniteBundleAtlas)}`ClosedUpperHalfPlane`, for instance a surface with
+boundary, and let $`A` be a finite bundle atlas ({name}`TauCeti.FiniteBundleAtlas`, with model
+{forward_lean (ns := TauCeti.FiniteBundleAtlas)}`ClosedUpperHalfPlane`, base $`M` and fibre $`F`)
+of a fibre bundle $`V \to M`. This file reads the charts of $`A` in $`\mathbb{C}`.
 
-The image of chart `i` is a relatively open subset of the closed upper half-plane; in `ℂ` it is
-`A.halfClosedImage i = Ω ∩ {0 ≤ im}` for an open set `Ω`, and its interior is the open set
-`A.halfImage i = Ω ∩ {0 < im}` (`TauCeti.FiniteBundleAtlas.interior_halfClosedImage`). The two
-differ by a subset of the real axis, a Lebesgue null set
-(`TauCeti.FiniteBundleAtlas.halfClosedImage_ae_le_halfImage`), and every point of the image is a
-limit of interior points (`TauCeti.FiniteBundleAtlas.halfClosedImage_subset_closure_halfImage`).
+The image of chart $`i` is a relatively open subset of the closed upper half-plane; in $`\mathbb{C}`
+it is $`\operatorname{halfClosedImage}(A, i) = \Omega \cap \{0 \le \operatorname{im}\}` for an open
+set $`\Omega`, and its interior is the open set
+$`\operatorname{halfImage}(A, i) = \Omega \cap \{0 < \operatorname{im}\}`
+({forward}`TauCeti.FiniteBundleAtlas.interior_halfClosedImage`). The two differ by a subset of the
+real axis, a Lebesgue null set
+({forward}`TauCeti.FiniteBundleAtlas.halfClosedImage_ae_le_halfImage`), and every point of the image
+is a limit of interior points
+({forward}`TauCeti.FiniteBundleAtlas.halfClosedImage_subset_closure_halfImage`).
 
-Chart transitions `A.halfTransition i i'` carry interior points to interior points
-(`TauCeti.ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid`), and are differentiable on the
-interiors `A.halfOverlap i i'` of the overlaps for a `C¹` manifold. The same holds for transitions
-between the charts of two atlases `A` and `A'`: they keep interior points interior, are
-differentiable there, and pull back null sets, and the readings of a section in the two atlases
-differ by the coordinate changes of the bundle; this is the input to the change of atlas for
-Sobolev sections over bases with boundary. In chart `i` a section `s` is
-read as the function `A.halfCoord i s` on `ℂ`; for a `Cᵏ` section of a `Cᵏ` vector bundle it is
-`Cᵏ` up to the real axis (`TauCeti.FiniteBundleAtlas.contDiffOn_halfCoord`).
+Chart transitions {forward}`TauCeti.FiniteBundleAtlas.halfTransition` of $`A`, $`i` and $`i'` carry
+interior points to interior points
+({name}`TauCeti.ClosedUpperHalfPlane.im_pos_iff_of_mem_contDiffGroupoid`), and are differentiable on
+the interiors $`\operatorname{halfOverlap}(A, i, i')` of the overlaps for a $`C^1` manifold. The
+same holds for transitions between the charts of two atlases $`A` and $`A'`: they keep interior
+points interior, are differentiable there, and pull back null sets, and the readings of a section in
+the two atlases differ by the coordinate changes of the bundle; this is the input to the change of
+atlas for Sobolev sections over bases with boundary. In chart $`i` a section $`s` is read as the
+function {forward}`TauCeti.FiniteBundleAtlas.halfCoord` of $`A`, $`i` and $`s` on $`\mathbb{C}`; for
+a $`C^k` section of a $`C^k` vector bundle it is $`C^k` up to the real axis
+({forward}`TauCeti.FiniteBundleAtlas.contDiffOn_halfCoord`).
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.halfImage`, `TauCeti.FiniteBundleAtlas.halfClosedImage`: the
-  interior in `ℂ` of the image of a chart, and the image itself.
-* `TauCeti.FiniteBundleAtlas.halfOpen`: an open subset of `ℂ` whose trace on the closed upper
-  half-plane is the image of a chart.
-* `TauCeti.FiniteBundleAtlas.halfOverlap`, `TauCeti.FiniteBundleAtlas.halfTransition`: the
-  interiors of the overlaps and the chart transitions, in `ℂ`.
-* `TauCeti.FiniteBundleAtlas.halfCoord`: a section read in a chart, as a function on `ℂ`.
+* {forward}`TauCeti.FiniteBundleAtlas.halfImage`,
+  {forward}`TauCeti.FiniteBundleAtlas.halfClosedImage`: the interior in $`\mathbb{C}` of the image
+  of a chart, and the image itself.
+* {forward}`TauCeti.FiniteBundleAtlas.halfOpen`: an open subset of $`\mathbb{C}` whose trace on the
+  closed upper half-plane is the image of a chart.
+* {forward}`TauCeti.FiniteBundleAtlas.halfOverlap`,
+  {forward}`TauCeti.FiniteBundleAtlas.halfTransition`: the interiors of the overlaps and the chart
+  transitions, in $`\mathbb{C}`.
+* {forward}`TauCeti.FiniteBundleAtlas.halfCoord`: a section read in a chart, as a function on
+  $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.coe_chart_mem_halfImage`,
-  `TauCeti.FiniteBundleAtlas.differentiableOn_coe_chart_chart_symm`: transitions between the charts
-  of two atlases keep interior points interior and are differentiable there.
-* `TauCeti.FiniteBundleAtlas.ae_restrict_halfImage_chart_symm`: transitions between two atlases
-  pull back null sets.
-* `TauCeti.FiniteBundleAtlas.halfCoord_eq_coordChangeL_halfCoord`: readings of a section in charts
-  of two atlases differ by the coordinate change of the bundle.
-* `TauCeti.FiniteBundleAtlas.halfTransition_mem_halfOverlap`,
-  `TauCeti.FiniteBundleAtlas.differentiableOn_halfTransition`: chart transitions keep interior
-  points interior and are differentiable there.
-* `TauCeti.FiniteBundleAtlas.halfCoord_eq_coordChange`: coordinates in two charts differ by the
-  coordinate change of the bundle.
-* `TauCeti.FiniteBundleAtlas.exists_continuous_halfCoord_eqOn`: functions continuous on the chart
-  images and related by the coordinate changes on the interiors of the overlaps are the chart
+* {forward}`TauCeti.FiniteBundleAtlas.coe_chart_mem_halfImage`,
+  {forward}`TauCeti.FiniteBundleAtlas.differentiableOn_coe_chart_chart_symm`: transitions between
+  the charts of two atlases keep interior points interior and are differentiable there.
+* {forward}`TauCeti.FiniteBundleAtlas.ae_restrict_halfImage_chart_symm`: transitions between two
+  atlases pull back null sets.
+* {forward}`TauCeti.FiniteBundleAtlas.halfCoord_eq_coordChangeL_halfCoord`: readings of a section in
+  charts of two atlases differ by the coordinate change of the bundle.
+* {forward}`TauCeti.FiniteBundleAtlas.halfTransition_mem_halfOverlap`,
+  {forward}`TauCeti.FiniteBundleAtlas.differentiableOn_halfTransition`: chart transitions keep
+  interior points interior and are differentiable there.
+* {forward}`TauCeti.FiniteBundleAtlas.halfCoord_eq_coordChange`: coordinates in two charts differ by
+  the coordinate change of the bundle.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_continuous_halfCoord_eqOn`: functions continuous on the
+  chart images and related by the coordinate changes on the interiors of the overlaps are the chart
   expressions of a continuous section.
-* `TauCeti.FiniteBundleAtlas.eqOn_halfClosedImage_of_ae_eq`: functions continuous on a chart
-  image that agree almost everywhere on its interior agree on the whole image.
-* `TauCeti.FiniteBundleAtlas.eq_of_continuous_of_halfCoord_ae_eq`: continuous sections are
+* {forward}`TauCeti.FiniteBundleAtlas.eqOn_halfClosedImage_of_ae_eq`: functions continuous on a
+  chart image that agree almost everywhere on its interior agree on the whole image.
+* {forward}`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_halfCoord_ae_eq`: continuous sections are
   determined by their chart expressions almost everywhere.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_halfCoord`: the chart coordinates of a `Cᵏ` section are
-  `Cᵏ` up to the boundary.
-* `TauCeti.FiniteBundleAtlas.isCompact_closure_halfImage`,
-  `TauCeti.FiniteBundleAtlas.closure_halfImage_subset_extChartAt_target`: the interior of a chart
-  image has compact closure inside the target of the extended chart.
-* `TauCeti.FiniteBundleAtlas.continuousOn_halfCoord_closure_halfImage`: the chart expression of a
-  continuous section is continuous on that closure.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_comp_chart_symm_closedUpperHalfPlaneModel_symm`: the
-  chart readings of a `Cⁿ` function are `Cⁿ` up to the boundary.
-* `TauCeti.FiniteBundleAtlas.halfCoord_fun_smul`: chart readings of sections are linear over
-  functions on `M`.
-* `TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection_coe`,
-  `TauCeti.FiniteBundleAtlas.halfCoord_smul_chartSection_coe`: the section equal in one chart to
-  `ψ • G`, for a cutoff `ψ` and `G` smooth up to the real axis, is smooth, with that reading.
-* `TauCeti.FiniteBundleAtlas.halfCoord_focus`, `TauCeti.FiniteBundleAtlas.halfCoord_focus_eq_zero`:
-  readings in `TauCeti.FiniteBundleAtlas.focus`.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_halfCoord`: the chart coordinates of a $`C^k`
+  section are $`C^k` up to the boundary.
+* {forward}`TauCeti.FiniteBundleAtlas.isCompact_closure_halfImage`,
+  {forward}`TauCeti.FiniteBundleAtlas.closure_halfImage_subset_extChartAt_target`: the interior of a
+  chart image has compact closure inside the target of the extended chart.
+* {forward}`TauCeti.FiniteBundleAtlas.continuousOn_halfCoord_closure_halfImage`: the chart
+  expression of a continuous section is continuous on that closure.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_comp_chart_symm_closedUpperHalfPlaneModel_symm`:
+  the chart readings of a $`C^n` function are $`C^n` up to the boundary.
+* {forward}`TauCeti.FiniteBundleAtlas.halfCoord_fun_smul`: chart readings of sections are linear
+  over functions on $`M`.
+* {forward}`TauCeti.FiniteBundleAtlas.contMDiff_smul_chartSection_coe`,
+  {forward}`TauCeti.FiniteBundleAtlas.halfCoord_smul_chartSection_coe`: the section equal in one
+  chart to $`\psi \cdot G`, for a cutoff $`\psi` and $`G` smooth up to the real axis, is smooth,
+  with that reading.
+* {forward}`TauCeti.FiniteBundleAtlas.halfCoord_focus`,
+  {forward}`TauCeti.FiniteBundleAtlas.halfCoord_focus_eq_zero`: readings in
+  {name}`TauCeti.FiniteBundleAtlas.focus`.
 -/
 
 public section
@@ -109,8 +124,8 @@ namespace FiniteBundleAtlas
 
 variable (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V)
 
-/-- The interior in `ℂ` of the image of chart `i`: the points of positive imaginary part lying in
-the image of the chart. -/
+/-- The interior in $`\mathbb{C}` of the image of chart {lean}`i`: the points of positive imaginary
+part lying in the image of the chart. -/
 def halfImage (i : Fin A.n) : Opens ℂ :=
   ⟨closedUpperHalfPlaneModel.symm ⁻¹' (A.image i : Set ClosedUpperHalfPlane) ∩
     {z : ℂ | 0 < z.im},
@@ -121,7 +136,8 @@ theorem mem_halfImage {i : Fin A.n} {z : ℂ} :
     z ∈ A.halfImage i ↔ closedUpperHalfPlaneModel.symm z ∈ A.image i ∧ 0 < z.im :=
   Iff.rfl
 
-/-- The image of chart `i` in `ℂ`: a relatively open subset of the closed upper half-plane. -/
+/-- The image of chart {lean}`i` in $`\mathbb{C}`: a relatively open subset of the closed upper
+half-plane. -/
 def halfClosedImage (i : Fin A.n) : Set ℂ :=
   closedUpperHalfPlaneModel.symm ⁻¹' (A.image i : Set ClosedUpperHalfPlane) ∩ {z : ℂ | 0 ≤ z.im}
 
@@ -135,7 +151,8 @@ theorem coe_mem_halfClosedImage {i : Fin A.n} {y : ClosedUpperHalfPlane} :
   rw [mem_halfClosedImage, closedUpperHalfPlaneModel_symm_coe]
   exact and_iff_left y.property
 
-/-- The open subset of `ℂ` whose trace on the closed upper half-plane is the image of chart `i`. -/
+/-- The open subset of $`\mathbb{C}` whose trace on the closed upper half-plane is the image of
+chart {lean}`i`. -/
 def halfOpen (i : Fin A.n) : Opens ℂ :=
   ⟨closedUpperHalfPlaneModel.symm ⁻¹' (A.image i : Set ClosedUpperHalfPlane),
     (A.image i).isOpen.preimage closedUpperHalfPlaneModel.continuous_symm⟩
@@ -144,14 +161,14 @@ theorem mem_halfOpen {i : Fin A.n} {z : ℂ} :
     z ∈ A.halfOpen i ↔ closedUpperHalfPlaneModel.symm z ∈ A.image i :=
   Iff.rfl
 
-/-- The interior `A.halfImage i` of the image of chart `i` in `ℂ` is the upper half of the open
-set `A.halfOpen i`. -/
+/-- The interior {lean}`A.halfImage i` of the image of chart {lean}`i` in $`\mathbb{C}` is the upper
+half of the open set {lean}`A.halfOpen i`. -/
 theorem upperHalf_halfOpen (i : Fin A.n) : (A.halfOpen i).upperHalf = A.halfImage i :=
   Opens.ext <| Set.ext fun _ ↦ by
     rw [SetLike.mem_coe, SetLike.mem_coe, Opens.mem_upperHalf, mem_halfImage, mem_halfOpen]
 
-/-- The image of chart `i` in `ℂ` is the trace of the open set `A.halfOpen i` on the closed upper
-half-plane. -/
+/-- The image of chart {lean}`i` in $`\mathbb{C}` is the trace of the open set {lean}`A.halfOpen i`
+on the closed upper half-plane. -/
 theorem halfClosedImage_eq_inter (i : Fin A.n) :
     A.halfClosedImage i = (A.halfOpen i : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im} :=
   Set.ext fun _ ↦ A.mem_halfClosedImage
@@ -167,31 +184,31 @@ theorem halfImage_subset_halfClosedImage (i : Fin A.n) :
     (A.halfImage i : Set ℂ) ⊆ A.halfClosedImage i :=
   fun _ hz ↦ ⟨hz.1, (A.mem_halfImage.1 hz).2.le⟩
 
-/-- The interior of the image of chart `i` in `ℂ` is `A.halfImage i`. -/
+/-- The interior of the image of chart {lean}`i` in $`\mathbb{C}` is {lean}`A.halfImage i`. -/
 theorem interior_halfClosedImage (i : Fin A.n) :
     Opens.interior (A.halfClosedImage i) = A.halfImage i :=
   Opens.ext <| interior_inter_setOf_im_nonneg
     ((A.image i).isOpen.preimage closedUpperHalfPlaneModel.continuous_symm)
 
-/-- The points of the image of chart `i` in `ℂ` that are not in its interior lie on the real
-axis, so the image and its interior differ by a null set. -/
+/-- The points of the image of chart {lean}`i` in $`\mathbb{C}` that are not in its interior lie on
+the real axis, so the image and its interior differ by a null set. -/
 theorem halfClosedImage_ae_le_halfImage (i : Fin A.n) :
     A.halfClosedImage i ≤ᵐ[volume] (A.halfImage i : Set ℂ) := by
   rw [← A.interior_halfClosedImage]
   exact (inter_setOf_im_nonneg_ae_eq_interior
     ⟨_, (A.image i).isOpen.preimage closedUpperHalfPlaneModel.continuous_symm⟩).subset
 
-/-- Every point of the image of chart `i` in `ℂ`, including the points on the real axis, is a
-limit of points of its interior. -/
+/-- Every point of the image of chart {lean}`i` in $`\mathbb{C}`, including the points on the real
+axis, is a limit of points of its interior. -/
 theorem halfClosedImage_subset_closure_halfImage (i : Fin A.n) :
     A.halfClosedImage i ⊆ closure (A.halfImage i : Set ℂ) := by
   have hO := (A.image i).isOpen.preimage closedUpperHalfPlaneModel.continuous_symm
   have h := subset_closure_interior_inter_setOf_im_nonneg hO
   rwa [interior_inter_setOf_im_nonneg hO] at h
 
-/-- Two functions continuous on the image of chart `i` in `ℂ` that agree almost everywhere on its
-interior, for a measure charging nonempty open sets, agree on the whole image, including its points
-on the real axis. -/
+/-- Two functions continuous on the image of chart {lean}`i` in $`\mathbb{C}` that agree almost
+everywhere on its interior, for a measure charging nonempty open sets, agree on the whole image,
+including its points on the real axis. -/
 theorem eqOn_halfClosedImage_of_ae_eq {X : Type*} [TopologicalSpace X] [T2Space X]
     {μ : Measure ℂ} [μ.IsOpenPosMeasure] {i : Fin A.n} {f g : ℂ → X}
     (h : f =ᵐ[μ.restrict (A.halfImage i : Set ℂ)] g) (hf : ContinuousOn f (A.halfClosedImage i))
@@ -200,8 +217,8 @@ theorem eqOn_halfClosedImage_of_ae_eq {X : Type*} [TopologicalSpace X] [T2Space 
   exact (Measure.eqOn_open_of_ae_eq h (A.halfImage i).isOpen (hf.mono hsub)
     (hg.mono hsub)).of_subset_closure hf hg hsub (A.halfClosedImage_subset_closure_halfImage i)
 
-/-- The overlap of the domains of charts `i` and `i'`, read in chart `i'`, at points of positive
-imaginary part. -/
+/-- The overlap of the domains of charts {lean}`i` and {lean}`i'`, read in chart {lean}`i'`, at
+points of positive imaginary part. -/
 def halfOverlap (i i' : Fin A.n) : Set ℂ :=
   closedUpperHalfPlaneModel.symm ⁻¹' A.overlap i i' ∩ {z : ℂ | 0 < z.im}
 
@@ -213,8 +230,8 @@ theorem isOpen_halfOverlap (i i' : Fin A.n) : IsOpen (A.halfOverlap i i') :=
   ((A.isOpen_overlap i i').preimage closedUpperHalfPlaneModel.continuous_symm).inter
     (isOpen_lt continuous_const Complex.continuous_im)
 
-/-- Every point of the overlap of two charts read in `ℂ`, including its points on the real axis,
-is a limit of points of the interior of the overlap. -/
+/-- Every point of the overlap of two charts read in $`\mathbb{C}`, including its points on the real
+axis, is a limit of points of the interior of the overlap. -/
 theorem subset_closure_halfOverlap (i i' : Fin A.n) :
     closedUpperHalfPlaneModel.symm ⁻¹' A.overlap i i' ∩ {z : ℂ | 0 ≤ z.im} ⊆
       closure (A.halfOverlap i i') := by
@@ -227,7 +244,8 @@ theorem halfOverlap_subset_halfImage (i i' : Fin A.n) :
     A.halfOverlap i i' ⊆ A.halfImage i' :=
   fun _ hz ↦ ⟨A.overlap_subset_image i i' hz.1, hz.2⟩
 
-/-- The chart transition from chart `i'` to chart `i`, as a function on `ℂ`. -/
+/-- The chart transition from chart {lean}`i'` to chart {lean}`i`, as a function on $`\mathbb{C}`.
+-/
 def halfTransition (i i' : Fin A.n) (z : ℂ) : ℂ :=
   A.transition i i' (closedUpperHalfPlaneModel.symm z)
 
@@ -240,20 +258,20 @@ theorem symm_halfTransition (i i' : Fin A.n) (z : ℂ) :
       A.transition i i' (closedUpperHalfPlaneModel.symm z) :=
   closedUpperHalfPlaneModel_symm_coe _
 
-/-- A point of the closed upper half-plane, read in `ℂ` and transported by a chart transition,
-is the chart transition of the point. -/
+/-- A point of the closed upper half-plane, read in $`\mathbb{C}` and transported by a chart
+transition, is the chart transition of the point. -/
 theorem halfTransition_coe_chart {i i' : Fin A.n} {x : M} (hx : x ∈ A.dom i') :
     A.halfTransition i i' (A.chart i' x : ℂ) = A.chart i x := by
   rw [halfTransition, closedUpperHalfPlaneModel_symm_coe, A.transition_chart hx]
 
-/-- Chart transitions are continuous on the overlaps, read in `ℂ`, including their points on the
-real axis. -/
+/-- Chart transitions are continuous on the overlaps, read in $`\mathbb{C}`, including their points
+on the real axis. -/
 theorem continuousOn_halfTransition (i i' : Fin A.n) :
     ContinuousOn (A.halfTransition i i') (closedUpperHalfPlaneModel.symm ⁻¹' A.overlap i i') :=
   continuous_subtypeVal.comp_continuousOn ((A.continuousOn_transition i i').comp
     closedUpperHalfPlaneModel.continuous_symm.continuousOn fun _ hz ↦ hz)
 
-/-- A section read in chart `i`, as a function on `ℂ`. -/
+/-- A section read in chart {lean}`i`, as a function on $`\mathbb{C}`. -/
 def halfCoord (i : Fin A.n) (s : ∀ x, V x) (z : ℂ) : F :=
   A.coord i s (closedUpperHalfPlaneModel.symm z)
 
@@ -265,16 +283,16 @@ theorem halfCoord_coe_chart {i : Fin A.n} (s : ∀ x, V x) {x : M} (hx : x ∈ A
     A.halfCoord i s (A.chart i x : ℂ) = (A.triv i ⟨x, s x⟩).2 := by
   rw [halfCoord, closedUpperHalfPlaneModel_symm_coe, A.coord_chart s hx]
 
-/-- The chart expression in chart `i` of a continuous section is continuous on the image of the
-chart in `ℂ`, including its points on the real axis. -/
+/-- The chart expression in chart {lean}`i` of a continuous section is continuous on the image of
+the chart in $`\mathbb{C}`, including its points on the real axis. -/
 theorem continuousOn_halfCoord {s : ∀ x, V x} (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
     (i : Fin A.n) : ContinuousOn (A.halfCoord i s) (A.halfClosedImage i) :=
   ((A.continuousOn_coord hs i).comp closedUpperHalfPlaneModel.continuous_symm.continuousOn
     fun _ hz ↦ (A.mem_halfClosedImage.1 hz).1).congr fun z _ ↦ A.halfCoord_def i s z
 
-/-- **Continuous sections are determined by their chart expressions almost everywhere.** Two
-continuous sections whose chart expressions in every chart `i` agree almost everywhere on the
-interior `A.halfImage i` of the chart image, for a measure charging nonempty open sets, are
+/-- *Continuous sections are determined by their chart expressions almost everywhere.* Two
+continuous sections whose chart expressions in every chart $`i` agree almost everywhere on the
+interior {lean}`A.halfImage` $`i` of the chart image, for a measure charging nonempty open sets, are
 equal. -/
 theorem eq_of_continuous_of_halfCoord_ae_eq [T2Space F] {μ : Measure ℂ} [μ.IsOpenPosMeasure]
     {s t : ∀ x, V x} (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
@@ -288,14 +306,15 @@ theorem eq_of_continuous_of_halfCoord_ae_eq [T2Space F] {μ : Measure ℂ} [μ.I
   rw [halfCoord_def, halfCoord_def, closedUpperHalfPlaneModel_symm_coe] at hxz
   exact A.eq_of_coord_chart_eq hx hxz
 
-/-- The readings of a section in the charts of `A.focus i hL hLi` are its readings in `A`. -/
+/-- The readings of a section in the charts of {lean}`A.focus i hL hLi` are its readings in
+{lean}`A`. -/
 @[simp]
 theorem halfCoord_focus {i : Fin A.n} {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i)
     (j : Fin A.n) (s : ∀ x, V x) : (A.focus i hL hLi).halfCoord j s = A.halfCoord j s := by
   ext z
   rw [(A.focus i hL hLi).halfCoord_def j s z, A.halfCoord_def j s z, coord_focus]
 
-/-- The interior of the image of a chart of `A.focus i hL hLi` lies in that of `A`. -/
+/-- The interior of the image of a chart of {lean}`A.focus i hL hLi` lies in that of {lean}`A`. -/
 theorem halfImage_focus_le {i : Fin A.n} {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i)
     (j : Fin A.n) : (A.focus i hL hLi).halfImage j ≤ A.halfImage j := by
   intro z hz
@@ -304,8 +323,8 @@ theorem halfImage_focus_le {i : Fin A.n} {L : Set M} (hL : IsClosed L) (hLi : L 
   rw [chart_focus] at hxz
   exact A.mem_halfImage.2 ⟨A.mem_image.2 ⟨x, A.focus_dom_subset hL hLi j hx, hxz⟩, hz0⟩
 
-/-- The readings of a section in the charts of `A.enlarge U hU hAU hUc hUs` are its readings in
-`A`. -/
+/-- The readings of a section in the charts of {lean}`A.enlarge U hU hAU hUc hUs` are its readings
+in {lean}`A`. -/
 @[simp]
 theorem halfCoord_enlarge {U : Fin A.n → Set M} {hU : ∀ j, IsOpen (U j)}
     {hAU : ∀ j, A.dom j ⊆ U j} {hUc : ∀ j, IsCompact (closure (U j))}
@@ -314,7 +333,8 @@ theorem halfCoord_enlarge {U : Fin A.n → Set M} {hU : ∀ j, IsOpen (U j)}
   ext z
   rw [(A.enlarge U hU hAU hUc hUs).halfCoord_def j s z, A.halfCoord_def j s z, coord_enlarge]
 
-/-- The interiors of the chart images of `A` lie in those of `A.enlarge U hU hAU hUc hUs`. -/
+/-- The interiors of the chart images of {lean}`A` lie in those of
+{lean}`A.enlarge U hU hAU hUc hUs`. -/
 theorem halfImage_le_halfImage_enlarge {U : Fin A.n → Set M} {hU : ∀ j, IsOpen (U j)}
     {hAU : ∀ j, A.dom j ⊆ U j} {hUc : ∀ j, IsCompact (closure (U j))}
     {hUs : ∀ j, closure (U j) ⊆ (A.chart j).source ∩ (A.triv j).baseSet} (j : Fin A.n) :
@@ -322,7 +342,8 @@ theorem halfImage_le_halfImage_enlarge {U : Fin A.n → Set M} {hU : ∀ j, IsOp
   (A.enlarge U hU hAU hUc hUs).mem_halfImage.2
     ⟨image_le_image_enlarge j (A.mem_halfImage.1 hz).1, (A.mem_halfImage.1 hz).2⟩
 
-/-- The charts of `A`, as an atlas of another bundle, have the same interiors of chart images. -/
+/-- The charts of {lean}`A`, as an atlas of another bundle, have the same interiors of chart images.
+-/
 @[simp]
 theorem halfImage_ofBaseSet {F' : Type*} [TopologicalSpace F'] {V' : M → Type*}
     [TopologicalSpace (TotalSpace F' V')] [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V']
@@ -332,20 +353,21 @@ theorem halfImage_ofBaseSet {F' : Type*} [TopologicalSpace F'] {V' : M → Type*
     rw [image_ofBaseSet]
     exact (mem_halfImage (A := A)).symm
 
-/-- The chart images of `A`, as an atlas of another bundle, lie in those of `A`. -/
+/-- The chart images of {lean}`A`, as an atlas of another bundle, lie in those of {lean}`A`. -/
 theorem halfImage_ofBaseSet_subset {F' : Type*} [TopologicalSpace F'] {V' : M → Type*}
     [TopologicalSpace (TotalSpace F' V')] [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V']
     {h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F' V' (A.center i)).baseSet} (i : Fin A.n) :
     ((A.ofBaseSet h).halfImage i : Set ℂ) ⊆ A.halfImage i :=
   SetLike.coe_subset_coe.2 (A.halfImage_ofBaseSet i).le
 
-/-- The extended chart `i` sends a point to its image under the manifold chart, read in `ℂ`. -/
+/-- The extended chart {lean}`i` sends a point to its image under the manifold chart, read in
+$`\mathbb{C}`. -/
 theorem extChartAt_center_apply (i : Fin A.n) (x : M) :
     extChartAt closedUpperHalfPlaneModel (A.center i) x = (A.chart i x : ℂ) := by
   rw [extChartAt_coe, Function.comp_apply, closedUpperHalfPlaneModel_apply]
 
-/-- The points of the target of the extended chart `i`, a relatively open subset of the closed
-upper half-plane in `ℂ`, whose preimage lies in the base set of the bundle chart. -/
+/-- The points of the target of the extended chart {lean}`i`, a relatively open subset of the closed
+upper half-plane in $`\mathbb{C}`, whose preimage lies in the base set of the bundle chart. -/
 def halfChartSet (i : Fin A.n) : Set ℂ :=
   (extChartAt closedUpperHalfPlaneModel (A.center i)).target ∩
     (extChartAt closedUpperHalfPlaneModel (A.center i)).symm ⁻¹' (A.triv i).baseSet
@@ -356,7 +378,7 @@ theorem uniqueDiffOn_halfChartSet (i : Fin A.n) : UniqueDiffOn ℝ (A.halfChartS
       (continuousOn_extChartAt_symm (A.center i) z hz.1).preimage_mem_nhdsWithin
         ((A.triv i).open_baseSet.mem_nhds hz.2)
 
-/-- The image of the closure of the domain of chart `i` in `ℂ`, a compact set. -/
+/-- The image of the closure of the domain of chart {lean}`i` in $`\mathbb{C}`, a compact set. -/
 theorem isCompact_extChartAt_image_closure_dom (i : Fin A.n) :
     IsCompact (extChartAt closedUpperHalfPlaneModel (A.center i) '' closure (A.dom i)) :=
   (A.isCompact_closure_dom i).image_of_continuousOn
@@ -386,22 +408,22 @@ theorem halfImage_subset_halfChartSet (i : Fin A.n) :
   (A.halfImage_subset_extChartAt_image_closure_dom i).trans
     (A.extChartAt_image_closure_dom_subset_halfChartSet i)
 
-/-- The closure of the interior of the image of chart `i` in `ℂ` lies in the compact image of the
-closure of the chart domain. -/
+/-- The closure of the interior of the image of chart {lean}`i` in $`\mathbb{C}` lies in the compact
+image of the closure of the chart domain. -/
 private theorem closure_halfImage_subset_extChartAt_image_closure_dom (i : Fin A.n) :
     closure (A.halfImage i : Set ℂ) ⊆
       extChartAt closedUpperHalfPlaneModel (A.center i) '' closure (A.dom i) :=
   closure_minimal (A.halfImage_subset_extChartAt_image_closure_dom i)
     (A.isCompact_extChartAt_image_closure_dom i).isClosed
 
-/-- The interior of the image of chart `i` in `ℂ` has compact closure. -/
+/-- The interior of the image of chart {lean}`i` in $`\mathbb{C}` has compact closure. -/
 theorem isCompact_closure_halfImage (i : Fin A.n) : IsCompact (closure (A.halfImage i : Set ℂ)) :=
   (A.isCompact_extChartAt_image_closure_dom i).of_isClosed_subset isClosed_closure
     (A.closure_halfImage_subset_extChartAt_image_closure_dom i)
 
-/-- The closure of the interior of the image of chart `i` in `ℂ`, including its points on the real
-axis, lies in the target of the extended chart `i`, a relatively open subset of the closed upper
-half-plane. -/
+/-- The closure of the interior of the image of chart {lean}`i` in $`\mathbb{C}`, including its
+points on the real axis, lies in the target of the extended chart {lean}`i`, a relatively open
+subset of the closed upper half-plane. -/
 theorem closure_halfImage_subset_extChartAt_target (i : Fin A.n) :
     closure (A.halfImage i : Set ℂ) ⊆ (extChartAt closedUpperHalfPlaneModel (A.center i)).target :=
   (A.closure_halfImage_subset_extChartAt_image_closure_dom i).trans <| by
@@ -409,16 +431,16 @@ theorem closure_halfImage_subset_extChartAt_target (i : Fin A.n) :
     exact (extChartAt closedUpperHalfPlaneModel (A.center i)).map_source (by
       rw [extChartAt_source]; exact A.closure_dom_subset_source i hx)
 
-/-- A point of the closure of the interior of the image of chart `i` in `ℂ` comes from a point of
-the closure of the chart domain. -/
+/-- A point of the closure of the interior of the image of chart {lean}`i` in $`\mathbb{C}` comes
+from a point of the closure of the chart domain. -/
 theorem exists_mem_closure_dom_of_mem_closure_halfImage {i : Fin A.n} {z : ℂ}
     (hz : z ∈ closure (A.halfImage i : Set ℂ)) :
     ∃ x ∈ closure (A.dom i), closedUpperHalfPlaneModel.symm z = A.chart i x := by
   obtain ⟨x, hx, rfl⟩ := A.closure_halfImage_subset_extChartAt_image_closure_dom i hz
   exact ⟨x, hx, by rw [extChartAt_coe, Function.comp_apply, ModelWithCorners.left_inv]⟩
 
-/-- A point of the closure of the interior of the image of chart `i` in `ℂ`, read back in `M`,
-lies in the base set of the bundle chart `i`. -/
+/-- A point of the closure of the interior of the image of chart {lean}`i` in $`\mathbb{C}`, read
+back in {lean}`M`, lies in the base set of the bundle chart {lean}`i`. -/
 theorem chart_symm_mem_baseSet_of_mem_closure_halfImage {i : Fin A.n} {z : ℂ}
     (hz : z ∈ closure (A.halfImage i : Set ℂ)) :
     (A.chart i).symm (closedUpperHalfPlaneModel.symm z) ∈ (A.triv i).baseSet := by
@@ -426,9 +448,9 @@ theorem chart_symm_mem_baseSet_of_mem_closure_halfImage {i : Fin A.n} {z : ℂ}
   rw [hxz, (A.chart i).left_inv (A.closure_dom_subset_source i hx)]
   exact A.closure_dom_subset_baseSet i hx
 
-/-- The chart expression in chart `i` of a continuous section is continuous on the closure of the
-interior of the image of the chart in `ℂ`, which contains the points of the image on the real
-axis and lies in the image of the closure of the chart domain. -/
+/-- The chart expression in chart {lean}`i` of a continuous section is continuous on the closure of
+the interior of the image of the chart in $`\mathbb{C}`, which contains the points of the image on
+the real axis and lies in the image of the closure of the chart domain. -/
 theorem continuousOn_halfCoord_closure_halfImage {s : ∀ x, V x}
     (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x)) (i : Fin A.n) :
     ContinuousOn (A.halfCoord i s) (closure (A.halfImage i : Set ℂ)) := by
@@ -446,7 +468,7 @@ theorem continuousOn_halfCoord_closure_halfImage {s : ∀ x, V x}
       (A.chart_symm_mem_baseSet_of_mem_closure_halfImage hz))).congr fun z _ ↦ by
       rw [A.halfCoord_def i s z, coord_def]; rfl
 
-/-- **The chart readings of a `Cⁿ` function are `Cⁿ` up to the boundary**, on the target of the
+/-- *The chart readings of a $`C^n` function are $`C^n` up to the boundary*, on the target of the
 extended chart, a relatively open subset of the closed upper half-plane. -/
 theorem contDiffOn_comp_chart_symm_closedUpperHalfPlaneModel_symm {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -463,9 +485,10 @@ variable [IsManifold closedUpperHalfPlaneModel 1 M]
   {F' : Type*} [TopologicalSpace F'] {V' : M → Type*} [TopologicalSpace (TotalSpace F' V')]
   [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V']
 
-/-- **Chart transitions keep interior points interior.** A point of `M` lying in the domain of chart
-`i` of `A`, and read in chart `i'` of a second atlas `A'` at a point of the interior of the image of
-that chart, is read in chart `i` at a point of the interior of the image of chart `i`. -/
+/-- *Chart transitions keep interior points interior.* A point of {lean}`M` lying in the domain of
+chart {lean}`i` of {lean}`A`, and read in chart {lean}`i'` of a second atlas {lean}`A'` at a point
+of the interior of the image of that chart, is read in chart {lean}`i` at a point of the interior of
+the image of chart {lean}`i`. -/
 theorem coe_chart_mem_halfImage (A' : FiniteBundleAtlas ClosedUpperHalfPlane M F' V')
     {i : Fin A.n} {i' : Fin A'.n} {y : ℂ} (hy : y ∈ A'.halfImage i')
     (hi : (A'.chart i').symm (closedUpperHalfPlaneModel.symm y) ∈ A.dom i) :
@@ -482,8 +505,8 @@ theorem coe_chart_mem_halfImage (A' : FiniteBundleAtlas ClosedUpperHalfPlane M F
   rw [coe_closedUpperHalfPlaneModel_symm_of_im_nonneg hy0.le] at hpos
   exact hpos.1 hy0
 
-/-- **Chart transitions between two atlases are differentiable** at the interior points of the
-image of chart `i` of `A` lying over the domain of chart `i'` of `A'`. -/
+/-- *Chart transitions between two atlases are differentiable* at the interior points of the
+image of chart {lean}`i` of {lean}`A` lying over the domain of chart {lean}`i'` of {lean}`A'`. -/
 theorem differentiableOn_coe_chart_chart_symm (A' : FiniteBundleAtlas ClosedUpperHalfPlane M F' V')
     (i : Fin A.n) (i' : Fin A'.n) :
     DifferentiableOn ℝ
@@ -505,7 +528,7 @@ theorem differentiableOn_coe_chart_chart_symm (A' : FiniteBundleAtlas ClosedUppe
     A'.dom_subset_chart_source i' hz'⟩
 
 omit [IsManifold closedUpperHalfPlaneModel 1 M] in
-/-- The chart transition from chart `i'` to chart `i`, read in `ℂ`. -/
+/-- The chart transition from chart {lean}`i'` to chart {lean}`i`, read in $`\mathbb{C}`. -/
 private theorem halfTransition_eq (i i' : Fin A.n) :
     A.halfTransition i i' =
       fun z ↦ (A.chart i ((A.chart i').symm (closedUpperHalfPlaneModel.symm z)) : ℂ) := by
@@ -514,8 +537,8 @@ private theorem halfTransition_eq (i i' : Fin A.n) :
     Function.comp_apply]
 
 omit [IsManifold closedUpperHalfPlaneModel 1 M] in
-/-- A point of the interior of the overlap of two charts, read in chart `i'`, lies in the interior
-of the image of chart `i'` and over the domain of chart `i`. -/
+/-- A point of the interior of the overlap of two charts, read in chart {lean}`i'`, lies in the
+interior of the image of chart {lean}`i'` and over the domain of chart {lean}`i`. -/
 private theorem halfOverlap_subset (i i' : Fin A.n) :
     A.halfOverlap i i' ⊆ (A.halfImage i' : Set ℂ) ∩
       {z | (A.chart i').symm (closedUpperHalfPlaneModel.symm z) ∈ A.dom i} :=
@@ -544,19 +567,20 @@ theorem differentiableOn_halfTransition (i i' : Fin A.n) :
   exact (A.differentiableOn_coe_chart_chart_symm A i' i).mono (A.halfOverlap_subset i i')
 
 omit [IsManifold closedUpperHalfPlaneModel 1 M] in
-/-- The interior points of the image of chart `i` lying over an open set of `M` form an open set. -/
+/-- The interior points of the image of chart {lean}`i` lying over an open set of {lean}`M` form an
+open set. -/
 private theorem isOpen_halfImage_inter_preimage (i : Fin A.n) {D : Set M} (hD : IsOpen D) :
     IsOpen ((A.halfImage i : Set ℂ) ∩
       {y | (A.chart i).symm (closedUpperHalfPlaneModel.symm y) ∈ D}) :=
   ((A.continuousOn_chart_symm i).comp closedUpperHalfPlaneModel.continuous_symm.continuousOn
     fun _ hy ↦ (A.mem_halfImage.1 hy).1).isOpen_inter_preimage (A.halfImage i).isOpen hD
 
-/-- **Change of atlas preserves null sets, chartwise.** If a property `P` of points of `ℂ` holds
-almost everywhere on the interior of the image of chart `i` of `A`, then almost everywhere on the
-interior of the image of chart `i'` of `A'` it holds at the reading in chart `i` of the
-corresponding point of `M`, wherever that point lies in the domain of chart `i`. The chart
-transition from `A` to `A'` is differentiable on the interiors of the chart images, so it carries
-null sets to null sets. -/
+/-- *Change of atlas preserves null sets, chartwise.* If a property {lean}`P` of points of
+$`\mathbb{C}` holds almost everywhere on the interior of the image of chart {lean}`i` of {lean}`A`,
+then almost everywhere on the interior of the image of chart {lean}`i'` of {lean}`A'` it holds at
+the reading in chart {lean}`i` of the corresponding point of {lean}`M`, wherever that point lies in
+the domain of chart {lean}`i`. The chart transition from {lean}`A` to {lean}`A'` is differentiable
+on the interiors of the chart images, so it carries null sets to null sets. -/
 theorem ae_restrict_halfImage_chart_symm (A' : FiniteBundleAtlas ClosedUpperHalfPlane M F' V')
     {i : Fin A.n} (i' : Fin A'.n) {P : ℂ → Prop}
     (h : ∀ᵐ z ∂volume.restrict (A.halfImage i : Set ℂ), P z) :
@@ -602,8 +626,8 @@ namespace FiniteBundleAtlas
 
 variable (A : FiniteBundleAtlas ClosedUpperHalfPlane M F V)
 
-/-- **The chart coordinates of a `Cᵏ` section are `Cᵏ` up to the boundary**, on the relatively open
-subset `A.halfChartSet i` of the closed upper half-plane. -/
+/-- *The chart coordinates of a $`C^k` section are $`C^k` up to the boundary*, on the relatively
+open subset {lean}`A.halfChartSet i` of the closed upper half-plane. -/
 theorem contDiffOn_halfCoord {k : ℕ} [IsManifold closedUpperHalfPlaneModel k M]
     [ContMDiffVectorBundle k F V closedUpperHalfPlaneModel] {s : ∀ x, V x}
     (hs : ContMDiff closedUpperHalfPlaneModel (closedUpperHalfPlaneModel.prod 𝓘(ℝ, F)) k
@@ -615,8 +639,9 @@ theorem contDiffOn_halfCoord {k : ℕ} [IsManifold closedUpperHalfPlaneModel k M
       fun y _ ↦ ?_
   rw [halfCoord, coord_def, Function.comp_apply, extChartAt_coe_symm, Function.comp_apply]
 
-/-- On the closure of the interior of the image of chart `i` in `ℂ`, the chart expression of a
-section is the image of its value under the trivialization of chart `i`, a linear map. -/
+/-- On the closure of the interior of the image of chart {lean}`i` in $`\mathbb{C}`, the chart
+expression of a section is the image of its value under the trivialization of chart {lean}`i`, a
+linear map. -/
 theorem halfCoord_eq_continuousLinearMapAt {i : Fin A.n} {z : ℂ}
     (hz : z ∈ closure (A.halfImage i : Set ℂ)) (s : ∀ x, V x) :
     A.halfCoord i s z = (A.triv i).continuousLinearMapAt ℝ
@@ -625,8 +650,8 @@ theorem halfCoord_eq_continuousLinearMapAt {i : Fin A.n} {z : ℂ}
   rw [halfCoord_def, coord_def, Trivialization.continuousLinearMapAt_apply_of_mem ℝ (A.triv i)
     (A.chart_symm_mem_baseSet_of_mem_closure_halfImage hz)]
 
-/-- On the interior of the overlap of two charts, the coordinates of a section in chart `i'` are
-the coordinate change applied to its coordinates in chart `i` at the transition point. -/
+/-- On the interior of the overlap of two charts, the coordinates of a section in chart {lean}`i'`
+are the coordinate change applied to its coordinates in chart {lean}`i` at the transition point. -/
 theorem halfCoord_eq_coordChange {i i' : Fin A.n} (s : ∀ x, V x) {z : ℂ}
     (hz : z ∈ A.halfOverlap i i') :
     A.halfCoord i' s z = (A.triv i).coordChangeL ℝ (A.triv i')
@@ -635,9 +660,9 @@ theorem halfCoord_eq_coordChange {i i' : Fin A.n} (s : ∀ x, V x) {z : ℂ}
   rw [halfCoord, halfCoord, symm_halfTransition]
   exact A.coord_eq_coordChange s hz.1
 
-/-- Wherever chart `i'` of `A'` and chart `i` of `A` overlap, the reading of a section in chart
-`i'` is the coordinate change of the bundle applied to its reading in chart `i` at the
-corresponding point. -/
+/-- Wherever chart {lean}`i'` of {lean}`A'` and chart {lean}`i` of {lean}`A` overlap, the reading of
+a section in chart {lean}`i'` is the coordinate change of the bundle applied to its reading in chart
+{lean}`i` at the corresponding point. -/
 theorem halfCoord_eq_coordChangeL_halfCoord (A' : FiniteBundleAtlas ClosedUpperHalfPlane M F V)
     {i : Fin A.n} {i' : Fin A'.n} (s : ∀ x, V x) {y : ℂ}
     (hj : (A'.chart i').symm (closedUpperHalfPlaneModel.symm y) ∈ (A'.triv i').baseSet)
@@ -648,8 +673,8 @@ theorem halfCoord_eq_coordChangeL_halfCoord (A' : FiniteBundleAtlas ClosedUpperH
   rw [halfCoord_def, halfCoord_def, closedUpperHalfPlaneModel_symm_coe]
   exact A.coord_eq_coordChangeL_coord A' s hj hi
 
-/-- On the image of chart `i`, including its points on the real axis, the chart reading of
-`x ↦ φ x • s x` is the chart reading of `φ` times that of `s`. -/
+/-- On the image of chart {lean}`i`, including its points on the real axis, the chart reading of
+$`x \mapsto \varphi x \cdot s x` is the chart reading of {lean}`φ` times that of {lean}`s`. -/
 theorem halfCoord_fun_smul (i : Fin A.n) (φ : M → ℝ) (s : ∀ x, V x) {z : ℂ}
     (hz : closedUpperHalfPlaneModel.symm z ∈ A.image i) :
     A.halfCoord i (fun x ↦ φ x • s x) z =
@@ -657,8 +682,8 @@ theorem halfCoord_fun_smul (i : Fin A.n) (φ : M → ℝ) (s : ∀ x, V x) {z : 
   rw [halfCoord_def, halfCoord_def]
   exact A.coord_fun_smul i φ s hz
 
-/-- A section vanishing off `L` reads as zero in every chart of `A.focus i hL hLi` other than `i`,
-on the interior of its image. -/
+/-- A section vanishing off {lean}`L` reads as zero in every chart of {lean}`A.focus i hL hLi` other
+than {lean}`i`, on the interior of its image. -/
 theorem halfCoord_focus_eq_zero {i : Fin A.n} {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i)
     {j : Fin A.n} (hj : j ≠ i) {s : ∀ x, V x} (hs : ∀ x ∉ L, s x = 0) {z : ℂ}
     (hz : z ∈ (A.focus i hL hLi).halfImage j) : A.halfCoord j s z = 0 := by
@@ -671,8 +696,8 @@ theorem halfCoord_focus_eq_zero {i : Fin A.n} {L : Set M} (hL : IsClosed L) (hLi
   rw [halfCoord_def, ← hxz, A.coord_chart s hxj, hs x hxL]
   exact (A.triv j).linear ℝ (A.dom_subset_baseSet j hxj) |>.map_zero
 
-/-- In chart `i`, the section equal to `ψ • G` there reads as `ψ • G` on the chart image, up to the
-real axis. -/
+/-- In chart {lean}`i`, the section equal to $`\psi \cdot G` there reads as $`\psi \cdot G` on the
+chart image, up to the real axis. -/
 theorem halfCoord_smul_chartSection_coe {i : Fin A.n} (ψ : M → ℝ) (G : ℂ → F) {z : ℂ}
     (hz : z ∈ A.halfClosedImage i) :
     A.halfCoord i (fun x ↦ ψ x • A.chartSection i (fun y : ClosedUpperHalfPlane ↦ G y) x) z =
@@ -681,9 +706,10 @@ theorem halfCoord_smul_chartSection_coe {i : Fin A.n} (ψ : M → ℝ) (G : ℂ 
   rw [A.halfCoord_fun_smul i ψ _ hzi, halfCoord_def, coord_chartSection _ hzi,
     coe_closedUpperHalfPlaneModel_symm_of_im_nonneg hz0]
 
-/-- **Smooth sections read off one chart.** For a `Cⁿ` function `ψ` on `M` supported in the domain
-of chart `i` and a function `G` that is `Cⁿ` on the image `A.halfClosedImage i` of the chart, up to
-the real axis, the section equal in chart `i` to `ψ • G` is a `Cⁿ` section, up to the boundary. -/
+/-- *Smooth sections read off one chart.* For a $`C^n` function {lean}`ψ` on {lean}`M` supported in
+the domain of chart {lean}`i` and a function {lean}`G` that is $`C^n` on the image
+{lean}`A.halfClosedImage i` of the chart, up to the real axis, the section equal in chart {lean}`i`
+to $`\psi \cdot G` is a $`C^n` section, up to the boundary. -/
 theorem contMDiff_smul_chartSection_coe {n : WithTop ℕ∞} [IsManifold closedUpperHalfPlaneModel n M]
     [ContMDiffVectorBundle n F V closedUpperHalfPlaneModel] {i : Fin A.n} {ψ : M → ℝ}
     (hψ : ContMDiff closedUpperHalfPlaneModel 𝓘(ℝ) n ψ) (hψi : tsupport ψ ⊆ A.dom i)
@@ -699,9 +725,9 @@ theorem contMDiff_smul_chartSection_coe {n : WithTop ℕ∞} [IsManifold closedU
           exact A.mem_image.2 ⟨x, hx, rfl⟩).congr fun x hx ↦ by
             rw [triv_chartSection _ hx, Function.comp_apply, extChartAt_center_apply]
 
-/-- A function continuous on the image of chart `i`, transported to chart `i'` by the chart
-transition and the coordinate change of the bundle, is continuous on the overlap read in `ℂ`,
-including its points on the real axis. -/
+/-- A function continuous on the image of chart {lean}`i`, transported to chart {lean}`i'` by the
+chart transition and the coordinate change of the bundle, is continuous on the overlap read in
+$`\mathbb{C}`, including its points on the real axis. -/
 theorem continuousOn_coordChange_halfTransition {i i' : Fin A.n} {g : ℂ → F}
     (hg : ContinuousOn g (A.halfClosedImage i)) :
     ContinuousOn (fun z ↦ (A.triv i).coordChangeL ℝ (A.triv i')
@@ -711,10 +737,11 @@ theorem continuousOn_coordChange_halfTransition {i i' : Fin A.n} {g : ℂ → F}
     (hg.comp continuous_subtypeVal.continuousOn fun _ hy ↦ A.coe_mem_halfClosedImage.2 hy)).comp
       closedUpperHalfPlaneModel.continuous_symm.continuousOn fun _ hz ↦ hz
 
-/-- **Gluing chart expressions up to the boundary.** Functions `g i`, continuous on the chart
-images `A.halfClosedImage i` and related by the coordinate changes of the bundle on the interiors
-`A.halfOverlap i i'` of the overlaps, are the chart expressions of a continuous section. The
-relations extend by continuity to the points of the overlaps on the real axis. -/
+/-- *Gluing chart expressions up to the boundary.* Functions {lean}`g` $`i`, continuous on the chart
+images {lean}`A.halfClosedImage` $`i` and related by the coordinate changes of the bundle on the
+interiors $`\operatorname{halfOverlap}(A, i, i')` of the overlaps, are the chart expressions of a
+continuous section. The relations extend by continuity to the points of the overlaps on the real
+axis. -/
 theorem exists_continuous_halfCoord_eqOn {g : Fin A.n → ℂ → F}
     (hg : ∀ i, ContinuousOn (g i) (A.halfClosedImage i))
     (hcompat : ∀ i i', EqOn (g i')

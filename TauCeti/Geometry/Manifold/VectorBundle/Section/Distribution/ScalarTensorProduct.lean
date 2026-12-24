@@ -11,70 +11,82 @@ public import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.LinearE
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.ChartFamily
 import TauCeti.Analysis.Normed.Lp.ProdLp.Topology
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of scalar distributions on manifolds
 
-Let `M` and `N` be manifolds without boundary modelled on finite-dimensional real inner product
-spaces `E` and `E'`, and let `S` and `T` be scalar distributions on `M` and `N`
-(`TauCeti.BundleDistribution I M ℝ (Bundle.Trivial M ℝ)`): continuous linear functionals on the
-test densities. Their **tensor product** `S ⊗ T` is a scalar distribution on `M × N`, which carries
-the Euclidean product model `I.prodWithLp J` on `WithLp 2 (E × E')`
-(`TauCeti.BundleDistribution.tensorProduct`). It is the tensor product of distributions on a
-manifold of Hörmander (Hörmander I, §6.3 and Theorem 5.1.1), and it is what the product of
-distributions on a manifold is a pullback of, along the diagonal.
+Let $`M` and $`N` be manifolds without boundary modelled on finite-dimensional real inner product
+spaces $`E` and $`E'`, and let $`S` and $`T` be scalar distributions on $`M` and $`N`
+({name}`TauCeti.BundleDistribution` I M ℝ ({name}`Bundle.Trivial` M ℝ)): continuous linear
+functionals on the test densities. Their *tensor product* $`S \otimes T` is a scalar distribution on
+$`M \times N`, which carries the Euclidean product model {name}`ModelWithCorners.prodWithLp` of $`I`
+and $`J` on {forward_lean}`WithLp 2 (E × E')` ({forward}`TauCeti.BundleDistribution.tensorProduct`).
+It is the tensor product of distributions on a manifold of Hörmander (Hörmander I, §6.3 and Theorem
+5.1.1), and it is what the product of distributions on a manifold is a pullback of, along the
+diagonal.
 
 The tensor product is defined chart by chart. A scalar distribution is a compatible family of chart
-distributions (`TauCeti.BundleDistribution.ofChartReadings`): its readings
-(`TauCeti.BundleDistribution.chartReading`) in the preferred charts transform like functions under
-the chart transitions. The preferred chart of `M × N` at `α` agrees on its source with the product
-`c_{α.1} × c_{α.2}` of the preferred charts of `M` and `N`
-(`TauCeti.scalarDensityChart_prodWithLp_eqOnSource`), so its target is the product of their
-targets, read in `WithLp 2 (E × E')`. The reading of `S ⊗ T` at `α` is the Euclidean tensor product
-`S_{α.1} ⊗ T_{α.2}` of the readings (`Distribution.tensorProduct`), moved to `WithLp 2 (E × E')`
-and multiplied by the constant `c_W / (c_E c_{E'})`
-(`TauCeti.BundleDistribution.tensorProductScale`,
-`TauCeti.BundleDistribution.chartReading_tensorProduct`). Here `c_X` is the constant with
-`μ_X = c_X • volume` for the Haar measure `μ_X` of the basis `Module.finBasis ℝ X`, in which the
-readings pair with functions (`TauCeti.BundleDistribution.chartReading_ofSection`), and
-`W = WithLp 2 (E × E')`. Three facts make these a compatible family of real distributions.
+distributions ({name}`TauCeti.BundleDistribution.ofChartReadings`): its readings
+({name}`TauCeti.BundleDistribution.chartReading`) in the preferred charts transform like functions
+under the chart transitions. The preferred chart of $`M \times N` at $`\alpha` agrees on its source
+with the product $`c_{\alpha_1} \times c_{\alpha_2}` of the preferred charts of $`M` and $`N`
+({forward}`TauCeti.scalarDensityChart_prodWithLp_eqOnSource`), so its target is the product of their
+targets, read in {forward_lean}`WithLp 2 (E × E')`. The reading of $`S \otimes T` at $`\alpha` is
+the Euclidean tensor product $`S_{\alpha_1} \otimes T_{\alpha_2}` of the readings
+({name}`Distribution.tensorProduct`), moved to {forward_lean}`WithLp 2 (E × E')` and multiplied by
+the constant $`c_W / (c_E c_{E'})` ({forward}`TauCeti.BundleDistribution.tensorProductScale`,
+{forward}`TauCeti.BundleDistribution.chartReading_tensorProduct`). Here $`c_X` is the constant with
+$`\mu_X = c_X \cdot \operatorname{volume}` for the Haar measure $`\mu_X` of the basis
+{name}`Module.finBasis` of $`X` over ℝ, in which the readings pair with functions
+({name}`TauCeti.BundleDistribution.chartReading_ofSection`), and
+{forward_lean}`W = WithLp 2 (E × E')`. Three facts make these a compatible family of real
+distributions.
 
-* On a box `U₁ × U₂` of the overlap of two preferred charts of `M × N`, the chart transition is the
-  product `σ × τ` of chart transitions of `M` and `N`. The Euclidean tensor product commutes with
-  pullback along products of submersions
-  (`Distribution.compCLMOfSubmersion_transportCLM_tensorProduct`) and is local
-  (`Distribution.restrictCLM_tensorProduct`), so on the box
-  `S_β ⊗ T_β = σ^* S_α ⊗ τ^* T_α = (σ × τ)^* (S_α ⊗ T_α)`. Distributions which agree near every
-  point agree (`Distribution.eq_of_forall_restrictCLM_eq`).
+* On a box $`U_1 \times U_2` of the overlap of two preferred charts of $`M \times N`, the chart
+  transition is the product $`\sigma \times \tau` of chart transitions of $`M` and $`N`. The
+  Euclidean tensor product commutes with pullback along products of submersions
+  ({name}`Distribution.compCLMOfSubmersion_transportCLM_tensorProduct`) and is local
+  ({name}`Distribution.restrictCLM_tensorProduct`), so on the box
+  $`S_\beta \otimes T_\beta = \sigma^* S_\alpha \otimes \tau^* T_\alpha = (\sigma \times \tau)^* (S_\alpha \otimes T_\alpha)`.
+  Distributions which agree near every point agree
+  ({name}`Distribution.eq_of_forall_restrictCLM_eq`).
 * The readings are real, and the tensor product of real distributions is real
-  (`Distribution.mapCLM_conj_tensorProduct`).
-* The preferred chart at `α` sends `α` into the product of the targets.
+  ({name}`Distribution.mapCLM_conj_tensorProduct`).
+* The preferred chart at $`\alpha` sends $`\alpha` into the product of the targets.
 
-The tensor product is bilinear. Its normalization is the one for which the pullback of `S ⊗ T`
-along the diagonal of `M` is the product `S T` of scalar distributions
-(`TauCeti.BundleDistribution.pullback_diagonalWithLp_tensorProduct_eq_product`).
+The tensor product is bilinear. Its normalization is the one for which the pullback of
+$`S \otimes T` along the diagonal of $`M` is the product $`S T` of scalar distributions
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Product.Diagonal")}`TauCeti.BundleDistribution.pullback_diagonalWithLp_tensorProduct_eq_product`).
 
 ## Main declarations
 
-* `TauCeti.scalarDensityChart_prodWithLp_eqOnSource`: the preferred chart of `M × N` is the product
-  of the preferred charts of `M` and `N`, with `TauCeti.scalarDensityChart_prodWithLp_apply`,
-  `TauCeti.scalarDensityChart_prodWithLp_target` and
-  `TauCeti.scalarDensityChart_prodWithLp_symm_apply`.
-* `TauCeti.BundleDistribution.tensorProduct`: the tensor product `S ⊗ T`.
-* `TauCeti.BundleDistribution.chartReading_tensorProduct`,
-  `TauCeti.BundleDistribution.eq_tensorProduct_iff`: `S ⊗ T` is the scalar distribution whose
-  readings are the scaled Euclidean tensor products of the readings of `S` and `T`.
-* `TauCeti.BundleDistribution.add_tensorProduct`, `TauCeti.BundleDistribution.tensorProduct_add`,
-  `TauCeti.BundleDistribution.smul_tensorProduct`, `TauCeti.BundleDistribution.tensorProduct_smul`,
-  `TauCeti.BundleDistribution.zero_tensorProduct`, `TauCeti.BundleDistribution.tensorProduct_zero`,
-  `TauCeti.BundleDistribution.sum_tensorProduct`, `TauCeti.BundleDistribution.tensorProduct_sum`:
-  bilinearity.
-* `TauCeti.BundleDistribution.smulLeftDualCLM_tensorProduct`: multiplying `S ⊗ T` by
-  `(x, y) ↦ f x g y` gives `f S ⊗ g T`.
+* {forward}`TauCeti.scalarDensityChart_prodWithLp_eqOnSource`: the preferred chart of $`M \times N`
+  is the product of the preferred charts of $`M` and $`N`, with
+  {forward}`TauCeti.scalarDensityChart_prodWithLp_apply`,
+  {forward}`TauCeti.scalarDensityChart_prodWithLp_target` and
+  {forward}`TauCeti.scalarDensityChart_prodWithLp_symm_apply`.
+* {forward}`TauCeti.BundleDistribution.tensorProduct`: the tensor product $`S \otimes T`.
+* {forward}`TauCeti.BundleDistribution.chartReading_tensorProduct`,
+  {forward}`TauCeti.BundleDistribution.eq_tensorProduct_iff`: $`S \otimes T` is the scalar
+  distribution whose readings are the scaled Euclidean tensor products of the readings of $`S` and
+  $`T`.
+* {forward}`TauCeti.BundleDistribution.add_tensorProduct`,
+  {forward}`TauCeti.BundleDistribution.tensorProduct_add`,
+  {forward}`TauCeti.BundleDistribution.smul_tensorProduct`,
+  {forward}`TauCeti.BundleDistribution.tensorProduct_smul`,
+  {forward}`TauCeti.BundleDistribution.zero_tensorProduct`,
+  {forward}`TauCeti.BundleDistribution.tensorProduct_zero`,
+  {forward}`TauCeti.BundleDistribution.sum_tensorProduct`,
+  {forward}`TauCeti.BundleDistribution.tensorProduct_sum`: bilinearity.
+* {forward}`TauCeti.BundleDistribution.smulLeftDualCLM_tensorProduct`: multiplying $`S \otimes T` by
+  $`(x, y) \mapsto f x g y` gives $`f S \otimes g T`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.1.1 (the tensor product of distributions) and §6.3 (distributions on
   manifolds as compatible families of chart distributions).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -100,31 +112,32 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
 
 /-! ### The preferred charts of a product -/
 
-/-- The preferred chart of `M × N` at `α`, for the Euclidean product model, agrees on its source
-with the product of the preferred charts of `M` at `α.1` and of `N` at `α.2`. -/
+/-- The preferred chart of $`M \times N` at {lean}`α`, for the Euclidean product model, agrees on
+its source with the product of the preferred charts of {lean}`M` at {lean}`α.1` and of {lean}`N` at
+{lean}`α.2`. -/
 theorem scalarDensityChart_prodWithLp_eqOnSource (α : M × N) :
     scalarDensityChart (I.prodWithLp J) α ≈
       (scalarDensityChart I α.1).prodWithLp (scalarDensityChart J α.2) :=
   ⟨by simp [baseSetChart_source], fun q _ ↦ by simp⟩
 
-/-- The preferred chart of `M × N` at `α` reads `(x, y)` as the pair of the readings of `x` and `y`
-in the preferred charts at `α.1` and `α.2`. -/
+/-- The preferred chart of $`M \times N` at {lean}`α` reads $`(x, y)` as the pair of the readings of
+$`x` and $`y` in the preferred charts at {lean}`α.1` and {lean}`α.2`. -/
 @[simp]
 theorem scalarDensityChart_prodWithLp_apply (α q : M × N) :
     scalarDensityChart (I.prodWithLp J) α q =
       toLp 2 (scalarDensityChart I α.1 q.1, scalarDensityChart J α.2 q.2) := by
   simp
 
-/-- The target of the preferred chart of `M × N` at `α` is the product of the targets of the
-preferred charts at `α.1` and `α.2`, read in `WithLp 2 (E × E')`. -/
+/-- The target of the preferred chart of $`M \times N` at {lean}`α` is the product of the targets of
+the preferred charts at {lean}`α.1` and {lean}`α.2`, read in {lean}`WithLp 2 (E × E')`. -/
 theorem scalarDensityChart_prodWithLp_target (α : M × N) :
     (scalarDensityChart (I.prodWithLp J) α).target =
       ofLp ⁻¹' ((scalarDensityChart I α.1).target ×ˢ (scalarDensityChart J α.2).target) :=
   (scalarDensityChart_prodWithLp_eqOnSource (I := I) (J := J) α).target_eq.trans
     (prodWithLp_target _ _)
 
-/-- On its target, the inverse of the preferred chart of `M × N` at `α` is the product of the
-inverses of the preferred charts at `α.1` and `α.2`. -/
+/-- On its target, the inverse of the preferred chart of $`M \times N` at {lean}`α` is the product
+of the inverses of the preferred charts at {lean}`α.1` and {lean}`α.2`. -/
 theorem scalarDensityChart_prodWithLp_symm_apply (α : M × N) {z : WithLp 2 (E × E')}
     (hz : z ∈ (scalarDensityChart (I.prodWithLp J) α).target) :
     (scalarDensityChart (I.prodWithLp J) α).symm z =
@@ -132,8 +145,9 @@ theorem scalarDensityChart_prodWithLp_symm_apply (α : M × N) {z : WithLp 2 (E 
   ((scalarDensityChart_prodWithLp_eqOnSource (I := I) (J := J) α).symm_eqOn_target hz).trans
     (prodWithLp_symm_apply _ _ z)
 
-/-- The identification `WithLp 2 (E × E') ≃ E × E'` maps the target of the preferred chart of
-`M × N` at `α` into the product of the targets of the preferred charts at `α.1` and `α.2`. -/
+/-- The identification {lean}`WithLp 2 (E × E') ≃ E × E'` maps the target of the preferred chart of
+$`M \times N` at {lean}`α` into the product of the targets of the preferred charts at {lean}`α.1`
+and {lean}`α.2`. -/
 theorem mapsTo_scalarDensityChart_prodWithLp_target (α : M × N) :
     MapsTo (prodContinuousLinearEquiv 2 ℝ E E') (scalarDensityChart (I.prodWithLp J) α).target
       (((⟨(scalarDensityChart I α.1).target, (scalarDensityChart I α.1).open_target⟩ : Opens E) ×ˢ
@@ -151,17 +165,18 @@ variable [T2Space M] [T2Space N] [MeasurableSpace E] [BorelSpace E] [MeasurableS
 /-! ### The readings of the tensor product -/
 
 variable (E E') in
-/-- The constant `c_W / (c_E c_{E'})` by which the reading of a tensor product of scalar
+/-- The constant $`c_W / (c_E c_{E'})` by which the reading of a tensor product of scalar
 distributions differs from the Euclidean tensor product of the readings
-(`TauCeti.BundleDistribution.chartReading_tensorProduct`). Here `μ_X = c_X • volume` for the Haar
-measure `μ_X` of `Module.finBasis ℝ X`, and `W = WithLp 2 (E × E')`. -/
+({forward}`TauCeti.BundleDistribution.chartReading_tensorProduct`). Here
+$`\mu_X = c_X \cdot \operatorname{volume}` for the Haar measure $`\mu_X` of
+$`\operatorname{finBasis}(\mathbb{R}, X)`, and {forward_lean}`W = WithLp 2 (E × E')`. -/
 def tensorProductScale : ℝ :=
   (Measure.addHaarScalarFactor (Module.finBasis ℝ (WithLp 2 (E × E'))).addHaar volume : ℝ) /
     (Measure.addHaarScalarFactor (Module.finBasis ℝ E).addHaar volume *
       Measure.addHaarScalarFactor (Module.finBasis ℝ E').addHaar volume)
 
 variable (E E') in
-/-- The defining formula of `TauCeti.BundleDistribution.tensorProductScale`. -/
+/-- The defining formula of {name}`TauCeti.BundleDistribution.tensorProductScale`. -/
 theorem tensorProductScale_def : tensorProductScale E E' =
     (Measure.addHaarScalarFactor (Module.finBasis ℝ (WithLp 2 (E × E'))).addHaar volume : ℝ) /
       (Measure.addHaarScalarFactor (Module.finBasis ℝ E).addHaar volume *
@@ -169,15 +184,15 @@ theorem tensorProductScale_def : tensorProductScale E E' =
   rw [tensorProductScale]
 
 variable (E E') in
-/-- The constant `TauCeti.BundleDistribution.tensorProductScale E E'` is nonzero. -/
+/-- The constant {lean}`TauCeti.BundleDistribution.tensorProductScale E E'` is nonzero. -/
 theorem tensorProductScale_ne_zero : tensorProductScale E E' ≠ 0 :=
   tensorProductScale_def E E' ▸ div_ne_zero (Measure.coe_addHaarScalarFactor_ne_zero _ _)
     (mul_ne_zero (Measure.coe_addHaarScalarFactor_ne_zero _ _)
       (Measure.coe_addHaarScalarFactor_ne_zero _ _))
 
-/-- The Euclidean tensor product of the readings of `S` at `α.1` and of `T` at `α.2`, moved to the
-Euclidean product and multiplied by `c_W / (c_E c_{E'})`
-(`TauCeti.BundleDistribution.tensorProductScale`). -/
+/-- The Euclidean tensor product of the readings of {lean}`S` at {lean}`α.1` and of {lean}`T` at
+{lean}`α.2`, moved to the Euclidean product and multiplied by $`c_W / (c_E c_{E'})`
+({name}`TauCeti.BundleDistribution.tensorProductScale`). -/
 private def tensorReading (S : BundleDistribution I M ℝ (Trivial M ℝ))
     (T : BundleDistribution J N ℝ (Trivial N ℝ)) (α : M × N) :
     𝓓'(⟨(scalarDensityChart (I.prodWithLp J) α).target,
@@ -194,10 +209,10 @@ private theorem mapCLM_conj_tensorReading (S : BundleDistribution I M ℝ (Trivi
   rw [tensorReading, map_smul, mapCLM_transportCLM, mapCLM_conj_tensorProduct,
     mapCLM_conj_chartReading, mapCLM_conj_chartReading]
 
-/-- On a box `U₁ × U₂` of the overlap of the preferred charts of `M × N` at `β` and `α`, whose
-factors lie in the domains of the chart transitions `σ` of `M` and `τ` of `N`, the scaled tensor
-product of the readings at `β` is the pullback of that at `α` along the chart transition, which is
-`σ × τ` there. -/
+/-- On a box $`U_1 \times U_2` of the overlap of the preferred charts of $`M \times N` at {lean}`β`
+and {lean}`α`, whose factors lie in the domains of the chart transitions $`\sigma` of {lean}`M` and
+$`\tau` of {lean}`N`, the scaled tensor product of the readings at {lean}`β` is the pullback of that
+at {lean}`α` along the chart transition, which is $`\sigma \times \tau` there. -/
 private theorem restrictCLM_tensorReading_eq (S : BundleDistribution I M ℝ (Trivial M ℝ))
     (T : BundleDistribution J N ℝ (Trivial N ℝ)) (α β : M × N) {U₁ : Opens E} {U₂ : Opens E'}
     (hU₁ : (U₁ : Set E) ⊆
@@ -308,22 +323,24 @@ private theorem isCompatibleChartFamily_tensorReading
 
 variable (S : BundleDistribution I M ℝ (Trivial M ℝ)) (T : BundleDistribution J N ℝ (Trivial N ℝ))
 
-/-- **The tensor product of scalar distributions** on a product of manifolds (Hörmander I, §6.3).
-For scalar distributions `S` on `M` and `T` on `N`, `S ⊗ T` is the scalar distribution on `M × N`,
-with the Euclidean product model, whose reading in the preferred chart at each point `α` is the
-Euclidean tensor product `S_{α.1} ⊗ T_{α.2}` of the readings of `S` and `T`, moved to
-`WithLp 2 (E × E')` and multiplied by the constant `c_W / (c_E c_{E'})` relating the Haar measures
-in which the readings of `M`, `N` and `M × N` pair with functions
-(`TauCeti.BundleDistribution.chartReading_tensorProduct`). -/
+/-- *The tensor product of scalar distributions* on a product of manifolds (Hörmander I, §6.3). For
+scalar distributions {lean}`S` on {lean}`M` and {lean}`T` on {lean}`N`, $`S \otimes T` is the scalar
+distribution on $`M \times N`, with the Euclidean product model, whose reading in the preferred
+chart at each point $`\alpha` is the Euclidean tensor product $`S_{\alpha_1} \otimes T_{\alpha_2}`
+of the readings of {lean}`S` and {lean}`T`, moved to {lean}`WithLp 2 (E × E')` and multiplied by the
+constant $`c_W / (c_E c_{E'})` relating the Haar measures in which the readings of {lean}`M`,
+{lean}`N` and $`M \times N` pair with functions
+({forward}`TauCeti.BundleDistribution.chartReading_tensorProduct`). -/
 def tensorProduct : BundleDistribution (I.prodWithLp J) (M × N) ℝ (Trivial (M × N) ℝ) :=
   ofChartReadings (fun _ ↦ le_rfl) extChartAt_mem_scalarDensityChart_target
     (mapCLM_conj_tensorReading S T) (isCompatibleChartFamily_tensorReading S T)
 
-/-- **The tensor product in charts.** The reading of `S ⊗ T` in the preferred chart at `α` is the
-Euclidean tensor product of the readings of `S` at `α.1` and of `T` at `α.2`, moved to
-`WithLp 2 (E × E')` and multiplied by `c_W / (c_E c_{E'})`
-(`TauCeti.BundleDistribution.tensorProductScale`), where `μ_X = c_X • volume` for the Haar measure
-`μ_X` of `Module.finBasis ℝ X` and `W = WithLp 2 (E × E')`. -/
+/-- *The tensor product in charts.* The reading of $`S \otimes T` in the preferred chart at
+{lean}`α` is the Euclidean tensor product of the readings of {lean}`S` at {lean}`α.1` and of
+{lean}`T` at {lean}`α.2`, moved to {lean}`WithLp 2 (E × E')` and multiplied by $`c_W / (c_E c_{E'})`
+({name}`TauCeti.BundleDistribution.tensorProductScale`), where
+$`\mu_X = c_X \cdot \operatorname{volume}` for the Haar measure $`\mu_X` of
+$`\operatorname{finBasis}(\mathbb{R}, X)` and {forward_lean}`W = WithLp 2 (E × E')`. -/
 @[simp]
 theorem chartReading_tensorProduct (α : M × N) :
     (S.tensorProduct T).chartReading α =
@@ -338,9 +355,10 @@ theorem chartReading_tensorProduct (α : M × N) :
   rwa [Distribution.restrictCLM_self] at hα
 
 variable {S T} in
-/-- **Characterization of the tensor product.** A scalar distribution on `M × N` is `S ⊗ T` exactly
-when its reading in every preferred chart is the scaled Euclidean tensor product of the readings of
-`S` and `T` of `TauCeti.BundleDistribution.chartReading_tensorProduct`. -/
+/-- *Characterization of the tensor product.* A scalar distribution on $`M \times N` is
+$`S \otimes T` exactly when its reading in every preferred chart is the scaled Euclidean tensor
+product of the readings of {lean}`S` and {lean}`T` of
+{name}`TauCeti.BundleDistribution.chartReading_tensorProduct`. -/
 theorem eq_tensorProduct_iff
     {P : BundleDistribution (I.prodWithLp J) (M × N) ℝ (Trivial (M × N) ℝ)} :
     P = S.tensorProduct T ↔ ∀ α, P.chartReading α =
@@ -415,8 +433,9 @@ theorem tensorProduct_sum {ι : Type*} (s : Finset ι)
 
 /-! ### Products with smooth functions -/
 
-/-- **Products of a tensor product with smooth functions.** If `h (x, y) = f x * g y` for smooth
-functions `f` on `M` and `g` on `N`, then `h (S ⊗ T) = f S ⊗ g T`. -/
+/-- *Products of a tensor product with smooth functions.* If $`h(x, y) = f(x) \cdot g(y)` for smooth
+functions {lean}`f` on {lean}`M` and {lean}`g` on {lean}`N`, then
+$`h (S \otimes T) = f S \otimes g T`. -/
 theorem smulLeftDualCLM_tensorProduct (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯)
     (h : C^∞⟮I.prodWithLp J, M × N; ℝ⟯) (hfg : ∀ p, h p = f p.1 * g p.2) :
     BundleTest.smulLeftDualCLM h (S.tensorProduct T) =

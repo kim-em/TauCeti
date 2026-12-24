@@ -10,18 +10,21 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Geometry.Manifold.Riemannian.Section
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 
+set_option doc.verso true
+
 /-!
 # Smooth metric families on time sets
 
-`TauCeti.IsSmoothMetricFamilyOn g s` expresses joint smoothness in time and space of a family
-of native smooth Riemannian metrics on a real vector bundle. Its coefficient field takes values
-in the bilinear-form bundle, and is smooth within `s × M`. In particular, this condition is stronger
-than smoothness of each individual metric. The time set may be an interval, including its
-endpoints, without choosing an extension of the family as part of the data.
+{forward}`TauCeti.IsSmoothMetricFamilyOn` applied to $`g` and $`s` expresses joint smoothness in
+time and space of a family of native smooth Riemannian metrics on a real vector bundle. Its
+coefficient field takes values in the bilinear-form bundle, and is smooth within $`s \times M`. In
+particular, this condition is stronger than smoothness of each individual metric. The time set may
+be an interval, including its endpoints, without choosing an extension of the family as part of the
+data.
 
 The API supplies restriction, equality on the time set, smooth changes of time, and positive
-rescaling in time and space using `Bundle.ContMDiffRiemannianMetric.rescale`. Pairing the metric
-with smooth bundle-valued fields gives a jointly smooth scalar function.
+rescaling in time and space using {name}`Bundle.ContMDiffRiemannianMetric.rescale`. Pairing the
+metric with smooth bundle-valued fields gives a jointly smooth scalar function.
 -/
 
 public section
@@ -79,7 +82,7 @@ theorem isSmoothMetricFamilyOn_iff_toSymmetricSection :
         ((g q.1).toSymmetricSection q.2))).symm
 
 /-- A smooth change of time whose image lies in the coefficient domain gives a jointly
-`C^n` family on the whole product. -/
+$`C^n` family on the whole product. -/
 theorem contMDiff_inner_comp_time (g : ℝ → ContMDiffRiemannianMetric I ∞ F V)
     {f : ℝ → ℝ} {n : ℕ∞ω}
     (hg : ContMDiffOn (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
@@ -102,8 +105,8 @@ theorem contMDiffOn (hg : IsSmoothMetricFamilyOn g s) :
         q.2 ((g q.1).inner q.2)) (s ×ˢ univ) :=
   isSmoothMetricFamilyOn_iff.mp hg
 
-/-- The coefficient field is smooth at `(t, x)` whenever the time set is a neighborhood
-of `t`, so the within-set condition can be removed there. -/
+/-- The coefficient field is smooth at $`(t, x)` whenever the time set is a neighborhood
+of {lean}`t`, so the within-set condition can be removed there. -/
 theorem contMDiffAt (hg : IsSmoothMetricFamilyOn g s) {t : ℝ} (hs : s ∈ 𝓝 t) (x : M) :
     ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ)
@@ -153,10 +156,10 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
   {n : ℕ∞ω} {c : N → ℝ} {b : N → M} {u : Set N} {y : N}
   {v w : (z : N) → V (b z)}
 
-/-- Evaluating a smooth metric family along `C^n` time and bundle-valued maps is `C^n`
-within `u` at `y`, for `n ≤ ∞`. The time `c y` must belong to `s`, and nearby points of `u`
-must eventually map into `s`; membership of `y` in `u` is not required. The base map's
-regularity follows from either vector field. -/
+/-- Evaluating a smooth metric family along $`C^n` time and bundle-valued maps is $`C^n` within
+{lean}`u` at {lean}`y`, for $`n \le \infty`. The time {lean}`c y` must belong to {lean}`s`, and
+nearby points of {lean}`u` must eventually map into {lean}`s`; membership of {lean}`y` in {lean}`u`
+is not required. The base map's regularity follows from either vector field. -/
 theorem contMDiffWithinAt_inner_comp (hg : IsSmoothMetricFamilyOn g s) (hn : n ≤ ∞)
     (hc : ContMDiffWithinAt J 𝓘(ℝ) n c u y) (hcy : c y ∈ s)
     (hcs : ∀ᶠ z in 𝓝[u] y, c z ∈ s)
@@ -173,9 +176,9 @@ theorem contMDiffWithinAt_inner_comp (hg : IsSmoothMetricFamilyOn g s) (hn : n �
   exact (contMDiffWithinAt_totalSpace_iff.mp
     (hcoeff.clm_bundle_apply₂ (F₃ := ℝ) (E₃ := Bundle.Trivial M ℝ) hv hw)).2
 
-/-- Evaluating a smooth metric family along `C^n` time and bundle-valued maps is `C^n`
-at `y`, for `n ≤ ∞`, if the time map eventually takes values in `s` near `y`. The base
-map's regularity follows from either vector field. -/
+/-- Evaluating a smooth metric family along $`C^n` time and bundle-valued maps is $`C^n` at
+{lean}`y`, for $`n \le \infty`, if the time map eventually takes values in {lean}`s` near {lean}`y`.
+The base map's regularity follows from either vector field. -/
 theorem contMDiffAt_inner_comp (hg : IsSmoothMetricFamilyOn g s) (hn : n ≤ ∞)
     (hc : ContMDiffAt J 𝓘(ℝ) n c y) (hcs : ∀ᶠ z in 𝓝 y, c z ∈ s)
     (hv : ContMDiffAt J (I.prod 𝓘(ℝ, F)) n
@@ -187,9 +190,9 @@ theorem contMDiffAt_inner_comp (hg : IsSmoothMetricFamilyOn g s) (hn : n ≤ ∞
   exact hg.contMDiffWithinAt_inner_comp hn hc.contMDiffWithinAt hcs.self_of_nhds
     (by simpa only [nhdsWithin_univ] using hcs) hv.contMDiffWithinAt hw.contMDiffWithinAt
 
-/-- Evaluating a smooth metric family along `C^n` time and bundle-valued maps is `C^n`
-on `u`, for `n ≤ ∞`, when the time map sends all of `u` into `s`. The base map's regularity
-follows from either vector field. -/
+/-- Evaluating a smooth metric family along $`C^n` time and bundle-valued maps is $`C^n` on
+{lean}`u`, for $`n \le \infty`, when the time map sends all of {lean}`u` into {lean}`s`. The base
+map's regularity follows from either vector field. -/
 theorem contMDiffOn_inner_comp (hg : IsSmoothMetricFamilyOn g s) (hn : n ≤ ∞)
     (hc : ContMDiffOn J 𝓘(ℝ) n c u) (hcs : MapsTo c u s)
     (hv : ContMDiffOn J (I.prod 𝓘(ℝ, F)) n
@@ -202,9 +205,9 @@ theorem contMDiffOn_inner_comp (hg : IsSmoothMetricFamilyOn g s) (hn : n ≤ ∞
 
 end Evaluation
 
-/-- Pairing a smooth metric family with two jointly `C^n` bundle-valued fields gives a jointly
-`C^n` real-valued function on `u`, for `n ≤ ∞`, provided `u` lies in the family's time-space
-domain `s ×ˢ univ`. -/
+/-- Pairing a smooth metric family with two jointly $`C^n` bundle-valued fields gives a jointly
+$`C^n` real-valued function on {lean}`u`, for $`n \le \infty`, provided {lean}`u` lies in the
+family's time-space domain {lean}`s ×ˢ univ`. -/
 theorem contMDiffOn_inner (hg : IsSmoothMetricFamilyOn g s) {n : ℕ∞ω} (hn : n ≤ ∞)
     {u : Set (ℝ × M)} (hu : u ⊆ s ×ˢ univ) {v w : (q : ℝ × M) → V q.2}
     (hv : ContMDiffOn (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, F)) n

@@ -12,46 +12,54 @@ import TauCeti.Analysis.Normed.Operator.Compact.Domination
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rellich–Kondrachov theorem for sections of a vector bundle
 
-Let `V` be a smooth real vector bundle of finite rank with a smooth fibre metric over a compact
-manifold `M` without boundary with a smooth Riemannian metric, and let `∇` be a smooth connection
-on `V` compatible with the metric, with its Sobolev space `H¹(V)` (`CovariantDerivative.SobolevH1`).
-This file proves that the value map `J : H¹(V) → L²(V)` is a compact operator
-(`CovariantDerivative.SobolevH1.isCompactOperator_toLp`): a bounded sequence in `H¹(V)` has a
-subsequence converging in `L²(V)`. It is the bundle version of the scalar theorem
-`TauCeti.Manifold.SobolevH1.isCompactOperator_toLp`, from which it is deduced.
+Let $`V` be a smooth real vector bundle of finite rank with a smooth fibre metric over a compact
+manifold $`M` without boundary with a smooth Riemannian metric, and let $`\nabla` be a smooth
+connection on $`V` compatible with the metric, with its Sobolev space $`H^1(V)`
+({name}`CovariantDerivative.SobolevH1`). This file proves that the value map
+$`J : H^1(V) \to L^2(V)` is a compact operator
+({forward}`CovariantDerivative.SobolevH1.isCompactOperator_toLp`): a bounded sequence in $`H^1(V)`
+has a subsequence converging in $`L^2(V)`. It is the bundle version of the scalar theorem
+{name}`TauCeti.Manifold.SobolevH1.isCompactOperator_toLp`, from which it is deduced.
 
-Compactness of `J` is what makes the operators built on `H¹(V)` by Lax–Milgram, such as the rough
-Laplacian `∇*∇` of `CovariantDerivative.SobolevH1.roughLaplacian`, have compact resolvent, and so
-gives their eigensection expansions.
+Compactness of $`J` is what makes the operators built on $`H^1(V)` by Lax–Milgram, such as the rough
+Laplacian $`\nabla^*\nabla` of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.SelfAdjoint")}`CovariantDerivative.SobolevH1.roughLaplacian`,
+have compact resolvent, and so gives their eigensection expansions.
 
 ## The argument
 
-Pairing a section with a fixed smooth section `s` reduces the bundle to functions. For smooth `σ`,
-metric compatibility gives `d⟪σ, s⟫ = ⟪∇σ, s⟫ + ⟪σ, ∇s⟫`, so the `H¹` norm of the function
-`⟪σ, s⟫` is bounded by a multiple of the `H¹` norm of `σ`; the pointwise estimate is
-`CovariantDerivative.IsMetricCompatible.norm_sq_mgradient_inner_le`. Hence
-`σ ↦ ⟪σ, s⟫` extends to a continuous linear map `H¹(V) → H¹(M)`, and its composite with the
-compact value map `H¹(M) → L²(M)` is compact.
+Pairing a section with a fixed smooth section $`s` reduces the bundle to functions. For smooth
+$`\sigma`, metric compatibility gives
+$`d\langle \sigma, s \rangle = \langle \nabla\sigma, s \rangle + \langle \sigma, \nabla s \rangle`,
+so the $`H^1` norm of the function $`\langle \sigma, s \rangle` is bounded by a multiple of the
+$`H^1` norm of $`\sigma`; the pointwise estimate is
+{name}`CovariantDerivative.IsMetricCompatible.norm_sq_mgradient_inner_le`. Hence
+$`\sigma \mapsto \langle \sigma, s \rangle` extends to a continuous linear map $`H^1(V) \to H^1(M)`,
+and its composite with the compact value map $`H^1(M) \to L^2(M)` is compact.
 
-A finite Parseval frame of smooth sections `s_k` (`IsCompact.exists_sum_inner_smul_apply_eq`)
-sees the whole fibre: `‖v‖² = ∑ₖ ⟪v, s_k(x)⟫²` for every `v ∈ V_x`. So the `L²` norm of a
-section is dominated by the `L²` norms of the functions `⟪σ, s_k⟫`, first for smooth sections and
-then on all of `H¹(V)` by density, and an operator dominated by finitely many compact operators is
-compact (`IsCompactOperator.of_norm_le_mul_sum`).
+A finite Parseval frame of smooth sections $`s_k` ({name}`IsCompact.exists_sum_inner_smul_apply_eq`)
+sees the whole fibre: $`\|v\|^2 = \sum_k \langle v, s_k(x) \rangle^2` for every $`v \in V_x`. So the
+$`L^2` norm of a section is dominated by the $`L^2` norms of the functions
+$`\langle \sigma, s_k \rangle`, first for smooth sections and then on all of $`H^1(V)` by density,
+and an operator dominated by finitely many compact operators is compact
+({name}`IsCompactOperator.of_norm_le_mul_sum`).
 
 ## Main results
 
-* `CovariantDerivative.SobolevH1.isCompactOperator_toLp`: **Rellich–Kondrachov**, the value map
-  `H¹(V) → L²(V)` is compact.
+* {forward}`CovariantDerivative.SobolevH1.isCompactOperator_toLp`: *Rellich–Kondrachov*, the value
+  map $`H^1(V) \to L^2(V)` is compact.
 
 ## References
 
-* T. Aubin, *Some Nonlinear Problems in Riemannian Geometry*, Springer (1998), Theorem 2.34.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* T. Aubin, _Some Nonlinear Problems in Riemannian Geometry_, Springer (1998), Theorem 2.34.
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, §2 (Rellich's lemma for sections of vector bundles).
 -/
 
@@ -76,7 +84,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### Pairing with a fixed smooth section -/
 
-/-- The fibre inner product `x ↦ ⟪σ x, s x⟫` of two smooth sections, as a smooth function. -/
+/-- The fibre inner product {lean}`fun x ↦ ⟪σ x, s x⟫_ℝ` of two smooth sections, as a smooth
+function. -/
 private def innerSmooth (s σ : Cₛ^∞⟮I; F, V⟯) : C^∞⟮I, M; ℝ⟯ :=
   ⟨fun x ↦ ⟪σ x, s x⟫_ℝ, σ.contMDiff.inner_bundle s.contMDiff⟩
 
@@ -96,7 +105,7 @@ local instance instIsContinuousRiemannianBundleTangentSpaceRellich :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- Pairing with a fixed smooth section `s`, from smooth sections to `H¹(M)`. -/
+/-- Pairing with a fixed smooth section {lean}`s`, from smooth sections to $`H^1(M)`. -/
 private def innerSmoothL (s : Cₛ^∞⟮I; F, V⟯) :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] TauCeti.Manifold.SobolevH1 I M where
   toFun σ := TauCeti.Manifold.SobolevH1.ofSmooth (innerSmooth s σ)
@@ -118,8 +127,10 @@ private theorem innerSmoothL_apply (s σ : Cₛ^∞⟮I; F, V⟯) :
   (rfl)
 
 omit [SecondCountableTopology M] in
-/-- **The `H¹` bound for pairing with a smooth section.** If `|s|² ≤ C` and `|∇s|² ≤ C`
-everywhere, then `‖⟪σ, s⟫‖²_{H¹(M)} ≤ 5 C ‖σ‖²_{H¹(V)}` for every smooth section `σ`. -/
+/-- *The $`H^1` bound for pairing with a smooth section.* If $`|s|^2 \le C` and
+$`|\nabla s|^2 \le C` everywhere, then
+$`\|\langle \sigma, s \rangle\|^2_{H^1(M)} \le 5 C \|\sigma\|^2_{H^1(V)}` for every smooth section
+{lean}`σ`. -/
 private theorem norm_innerSmoothL_sq_le (hcov : cov.IsMetricCompatible)
     {s : Cₛ^∞⟮I; F, V⟯} {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ x, ‖s x‖ ^ 2 ≤ C ∧ cov.innerCovariantDerivative s s x ≤ C) (σ : Cₛ^∞⟮I; F, V⟯) :
@@ -151,9 +162,9 @@ private theorem norm_innerSmoothL_sq_le (hcov : cov.IsMetricCompatible)
     (cov.contMDiff_innerCovariantDerivative σ.contMDiff σ.contMDiff).continuous hpt
 
 omit [SecondCountableTopology M] in
-/-- **Pairing with a smooth section is bounded in `H¹`.** For a metric connection and a fixed
-smooth section `s`, the `H¹(M)` norm of `⟪σ, s⟫` is bounded by a multiple of the `H¹(V)` norm of
-`σ`. -/
+/-- *Pairing with a smooth section is bounded in $`H^1`.* For a metric connection and a fixed smooth
+section {lean}`s`, the $`H^1(M)` norm of $`\langle \sigma, s \rangle` is bounded by a multiple of
+the $`H^1(V)` norm of $`\sigma`. -/
 private theorem exists_norm_innerSmoothL_le (hcov : cov.IsMetricCompatible)
     (s : Cₛ^∞⟮I; F, V⟯) :
     ∃ C, ∀ σ : Cₛ^∞⟮I; F, V⟯, ‖innerSmoothL s σ‖ ≤ C * ‖ofSmooth cov σ‖ := by
@@ -163,7 +174,7 @@ private theorem exists_norm_innerSmoothL_le (hcov : cov.IsMetricCompatible)
   rw [mul_pow, Real.sq_sqrt (by positivity)]
   exact norm_innerSmoothL_sq_le hcov hC0 hC σ
 
-/-- Pairing with a fixed smooth section `s`, extended to `H¹(V) → H¹(M)`. -/
+/-- Pairing with a fixed smooth section {lean}`s`, extended to $`H^1(V) \to H^1(M)`. -/
 private def innerL (s : Cₛ^∞⟮I; F, V⟯) : cov.SobolevH1 →L[ℝ] TauCeti.Manifold.SobolevH1 I M :=
   (innerSmoothL s).extendOfNorm (ofSmooth cov)
 
@@ -176,10 +187,10 @@ private theorem innerL_ofSmooth (hcov : cov.IsMetricCompatible)
 
 /-! ### Rellich–Kondrachov -/
 
-/-- **The Rellich–Kondrachov theorem for sections.** For a smooth metric connection `∇` on a
-smooth vector bundle `V` with a smooth fibre metric over a compact manifold without boundary with a
-smooth Riemannian metric, the value map `H¹(V) → L²(V)` is a compact operator: every bounded
-sequence in `H¹(V)` has a subsequence converging in `L²(V)`. -/
+/-- *The Rellich–Kondrachov theorem for sections.* For a smooth metric connection $`\nabla` on a
+smooth vector bundle {lean}`V` with a smooth fibre metric over a compact manifold without boundary
+with a smooth Riemannian metric, the value map $`H^1(V) \to L^2(V)` is a compact operator: every
+bounded sequence in $`H^1(V)` has a subsequence converging in $`L^2(V)`. -/
 theorem isCompactOperator_toLp [I.Boundaryless] [T2Space M] (hcov : cov.IsMetricCompatible) :
     IsCompactOperator (toLp cov) := by
   -- A finite Parseval frame `sₖ`: `v = ∑ₖ ⟪sₖ(y), v⟫ sₖ(y)`, so `‖v‖² = ∑ₖ ⟪v, sₖ(y)⟫²`.

@@ -9,44 +9,52 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Pushforward
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of distribution densities on manifolds
 
-Let `M` and `N` be boundaryless Hausdorff `σ`-compact smooth manifolds with finite-dimensional
-models. The continuous linear functionals on the scalar tests on `M`, the compactly supported
-smooth real functions, are the distribution densities on `M`; we take their values in a complete
-normed `ℝ`-algebra `A`, for instance `ℝ` or `ℂ`. The **external tensor product** of a functional
-`S` on `M` and a functional `T` on `N` is the functional `S ⊠ T` on the scalar tests on `M × N`
-determined by its values on tensor products of tests,
+Let $`M` and $`N` be boundaryless Hausdorff $`\sigma`-compact smooth manifolds with
+finite-dimensional models. The continuous linear functionals on the scalar tests on $`M`, the
+compactly supported smooth real functions, are the distribution densities on $`M`; we take their
+values in a complete normed $`\mathbb{R}`-algebra $`A`, for instance $`\mathbb{R}` or $`\mathbb{C}`.
+The *external tensor product* of a functional $`S` on $`M` and a functional $`T` on $`N` is the
+functional $`S \boxtimes T` on the scalar tests on $`M \times N` determined by its values on tensor
+products of tests,
 
-`(S ⊠ T) (φ ⊗ ψ) = S φ * T ψ`
+$`(S \boxtimes T)(\varphi \otimes \psi) = S(\varphi) \cdot T(\psi)`
 
-(`TauCeti.BundleTest.tensorProduct`, `TauCeti.BundleTest.tensorProduct_tensor`). It exists and is
-unique by the Schwartz kernel theorem on manifolds
-(`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`), applied to the separately
-continuous bilinear map `(φ, ψ) ↦ S φ * T ψ`, and uniqueness gives the characterization
-`TauCeti.BundleTest.eq_tensorProduct_iff`. This is the manifold form of the Euclidean tensor
-product of distributions (`Distribution.tensorProduct`).
+({forward}`TauCeti.BundleTest.tensorProduct`, {forward}`TauCeti.BundleTest.tensorProduct_tensor`).
+It exists and is unique by the Schwartz kernel theorem on manifolds
+({name}`LinearMap.existsUnique_schwartzKernel_tensor_of_continuous`), applied to the separately
+continuous bilinear map $`(\varphi, \psi) \mapsto S(\varphi) \cdot T(\psi)`, and uniqueness gives
+the characterization {forward}`TauCeti.BundleTest.eq_tensorProduct_iff`. This is the manifold form
+of the Euclidean tensor product of distributions
+({name (scope := "TauCeti.Analysis.Distribution.TensorProduct")}`Distribution.tensorProduct`).
 
 From the characterization:
 
-* the tensor product is bilinear (`TauCeti.BundleTest.add_tensorProduct`,
-  `TauCeti.BundleTest.smul_tensorProduct`, …);
-* multiplying `S ⊠ T` by `(x, y) ↦ f x * g y` multiplies `S` by `f` and `T` by `g`
-  (`TauCeti.BundleTest.smulLeftDualCLM_mulProd_tensorProduct`);
+* the tensor product is bilinear ({forward}`TauCeti.BundleTest.add_tensorProduct`,
+  {forward}`TauCeti.BundleTest.smul_tensorProduct`, …);
+* multiplying $`S \boxtimes T` by $`(x, y) \mapsto f(x) \cdot g(y)` multiplies $`S` by $`f` and $`T`
+  by $`g` ({forward}`TauCeti.BundleTest.smulLeftDualCLM_mulProd_tensorProduct`);
 * the tensor product of point masses is the point mass at the pair of points,
-  `δ_x ℓ ⊠ δ_y ℓ' = δ_(x, y) (ℓ 1 * ℓ' 1)` (`TauCeti.BundleTest.tensorProduct_delta`);
-* the support of `S ⊠ T` lies in `supp S × supp T`
-  (`TauCeti.BundleTest.dsupport_tensorProduct_subset`), with equality when `A` has no zero
-  divisors (`TauCeti.BundleTest.dsupport_tensorProduct`);
-* pushforward commutes with the tensor product: if `f` is proper on the support of `S` and `g` on
-  that of `T`, then `f × g` is proper on the support of `S ⊠ T`
-  (`TauCeti.BundleTest.IsProperOnSupport.tensorProduct`) and
-  `(f × g)_* (S ⊠ T) = f_* S ⊠ g_* T` (`TauCeti.BundleTest.pushforward_tensorProduct`), and
-  likewise for pushforward along proper maps (`TauCeti.BundleTest.pushforwardCLM_tensorProduct`);
-* **Fubini's theorem**: for values in a commutative algebra, `S ⊠ T` evaluated on a swapped test
-  `Φ ∘ swap` is `T ⊠ S` evaluated on `Φ` (`TauCeti.BundleTest.tensorProduct_swapCLM`).
+  $`\delta_x(\mathcal{l}) \boxtimes \delta_y(\mathcal{l}') = \delta_{x, y}(\mathcal{l}(1) \cdot \mathcal{l}'(1))`
+  ({forward}`TauCeti.BundleTest.tensorProduct_delta`);
+* the support of $`S \boxtimes T` lies in $`\operatorname{supp}(S) \times \operatorname{supp}(T)`
+  ({forward}`TauCeti.BundleTest.dsupport_tensorProduct_subset`), with equality when $`A` has no zero
+  divisors ({forward}`TauCeti.BundleTest.dsupport_tensorProduct`);
+* pushforward commutes with the tensor product: if $`f` is proper on the support of $`S` and $`g` on
+  that of $`T`, then $`f \times g` is proper on the support of $`S \boxtimes T`
+  ({forward}`TauCeti.BundleTest.IsProperOnSupport.tensorProduct`) and
+  $`(f \times g)_* (S \boxtimes T) = f_* S \boxtimes g_* T`
+  ({forward}`TauCeti.BundleTest.pushforward_tensorProduct`), and likewise for pushforward along
+  proper maps ({forward}`TauCeti.BundleTest.pushforwardCLM_tensorProduct`);
+* *Fubini's theorem*: for values in a commutative algebra, $`S \boxtimes T` evaluated on a swapped
+  test $`\Phi \circ \operatorname{swap}` is $`T \boxtimes S` evaluated on $`\Phi`
+  ({forward}`TauCeti.BundleTest.tensorProduct_swapCLM`).
 
 The support bound is the localization step behind the wave front set bound for tensor products,
 and the product of two distributions on a manifold is the pullback of their external tensor
@@ -54,18 +62,19 @@ product along the diagonal.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.tensorProduct`: the external tensor product `S ⊠ T`.
-* `TauCeti.BundleTest.tensorProduct_tensor`: `(S ⊠ T) (φ ⊗ ψ) = S φ * T ψ`.
-* `TauCeti.BundleTest.eq_tensorProduct_iff`: the tensor product is the only functional with these
-  values.
-* `TauCeti.BundleTest.dsupport_tensorProduct_subset`, `TauCeti.BundleTest.dsupport_tensorProduct`:
-  its support.
-* `TauCeti.BundleTest.pushforward_tensorProduct`: compatibility with pushforward.
-* `TauCeti.BundleTest.tensorProduct_swapCLM`: Fubini's theorem, swapping the factors.
+* {forward}`TauCeti.BundleTest.tensorProduct`: the external tensor product $`S \boxtimes T`.
+* {forward}`TauCeti.BundleTest.tensorProduct_tensor`:
+  $`(S \boxtimes T)(\varphi \otimes \psi) = S(\varphi) \cdot T(\psi)`.
+* {forward}`TauCeti.BundleTest.eq_tensorProduct_iff`: the tensor product is the only functional with
+  these values.
+* {forward}`TauCeti.BundleTest.dsupport_tensorProduct_subset`,
+  {forward}`TauCeti.BundleTest.dsupport_tensorProduct`: its support.
+* {forward}`TauCeti.BundleTest.pushforward_tensorProduct`: compatibility with pushforward.
+* {forward}`TauCeti.BundleTest.tensorProduct_swapCLM`: Fubini's theorem, swapping the factors.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.1.1 (the tensor product of distributions) and §6.3 (distributions and
   densities on manifolds).
 * C. Brouder, N. V. Dang and F. Hélein, *Continuity of the fundamental operations on
@@ -93,7 +102,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### Definition and characterization -/
 
-/-- The bilinear map `(φ, ψ) ↦ S φ * T ψ` on scalar tests. -/
+/-- The bilinear map $`(\varphi, \psi) \mapsto S(\varphi) \cdot T(\psi)` on scalar tests. -/
 private def mulPairing (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     BundleTest I ℝ (Trivial M ℝ) →ₗ[ℝ] BundleTest J ℝ (Trivial N ℝ) →ₗ[ℝ] A :=
@@ -107,18 +116,19 @@ private theorem existsUnique_tensorProduct (S : BundleTest I ℝ (Trivial M ℝ)
   LinearMap.existsUnique_schwartzKernel_tensor_of_continuous (mulPairing S T)
     (fun _ ↦ S.continuous.mul continuous_const) fun _ ↦ continuous_const.mul T.continuous
 
-/-- The **external tensor product** `S ⊠ T` of a distribution density `S` on `M` and a distribution
-density `T` on `N`, continuous linear functionals on the scalar tests with values in a complete
-normed algebra `A`: the functional on the scalar tests on `M × N` with
-`(S ⊠ T) (φ ⊗ ψ) = S φ * T ψ` (`TauCeti.BundleTest.tensorProduct_tensor`), which determines it
-(`TauCeti.BundleTest.eq_tensorProduct_iff`). -/
+/-- The *external tensor product* $`S \boxtimes T` of a distribution density {lean}`S` on {lean}`M`
+and a distribution density {lean}`T` on {lean}`N`, continuous linear functionals on the scalar tests
+with values in a complete normed algebra {lean}`A`: the functional on the scalar tests on
+$`M \times N` with $`(S \boxtimes T)(\varphi \otimes \psi) = S(\varphi) \cdot T(\psi)`
+({forward}`TauCeti.BundleTest.tensorProduct_tensor`), which determines it
+({forward}`TauCeti.BundleTest.eq_tensorProduct_iff`). -/
 def tensorProduct (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     BundleTest (I.prod J) ℝ (Trivial (M × N) ℝ) →L_c[ℝ] A :=
   (existsUnique_tensorProduct S T).exists.choose
 
-/-- The tensor product `S ⊠ T` pairs with a tensor product of scalar tests as
-`(S ⊠ T) (φ ⊗ ψ) = S φ * T ψ`. -/
+/-- The tensor product $`S \boxtimes T` pairs with a tensor product of scalar tests as
+$`(S \boxtimes T)(\varphi \otimes \psi) = S(\varphi) \cdot T(\psi)`. -/
 @[simp]
 theorem tensorProduct_tensor (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) (φ : BundleTest I ℝ (Trivial M ℝ))
@@ -126,8 +136,9 @@ theorem tensorProduct_tensor (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A
     tensorProduct S T (φ.tensor ψ) = S φ * T ψ :=
   (existsUnique_tensorProduct S T).exists.choose_spec φ ψ
 
-/-- **Uniqueness of the tensor product.** A functional on the scalar tests on `M × N` is `S ⊠ T`
-exactly when it pairs with every tensor product `φ ⊗ ψ` as `S φ * T ψ`. -/
+/-- *Uniqueness of the tensor product.* A functional on the scalar tests on $`M \times N` is
+$`S \boxtimes T` exactly when it pairs with every tensor product $`\varphi \otimes \psi` as
+$`S(\varphi) \cdot T(\psi)`. -/
 theorem eq_tensorProduct_iff {S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A}
     {T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A}
     {K : BundleTest (I.prod J) ℝ (Trivial (M × N) ℝ) →L_c[ℝ] A} :
@@ -178,8 +189,8 @@ end Bilinear
 
 /-! ### Products with smooth functions and point masses -/
 
-/-- Multiplying `S ⊠ T` by the smooth function `(x, y) ↦ f x * g y` multiplies `S` by `f` and `T`
-by `g`. -/
+/-- Multiplying $`S \boxtimes T` by the smooth function $`(x, y) \mapsto f(x) \cdot g(y)` multiplies
+{lean}`S` by {lean}`f` and {lean}`T` by {lean}`g`. -/
 theorem smulLeftDualCLM_mulProd_tensorProduct (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯)
     (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A) (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     smulLeftDualCLM (f.mulProd g) (tensorProduct S T) =
@@ -188,8 +199,9 @@ theorem smulLeftDualCLM_mulProd_tensorProduct (f : C^∞⟮I, M; ℝ⟯) (g : C^
     rw [smulLeftDualCLM_apply, smulLeftCLM_mulProd_tensor, tensorProduct_tensor,
       smulLeftDualCLM_apply, smulLeftDualCLM_apply]
 
-/-- **The tensor product of point masses** is the point mass at the pair of points:
-`δ_x ℓ ⊠ δ_y ℓ' = δ_(x, y) (ℓ 1 * ℓ' 1)`. -/
+/-- *The tensor product of point masses* is the point mass at the pair of points:
+$`\delta_x(\mathcal{l}) \boxtimes \delta_y(\mathcal{l}') = \delta_{x, y}(\mathcal{l}(1) \cdot \mathcal{l}'(1))`.
+-/
 @[simp]
 theorem tensorProduct_delta (x : M) (y : N) (ℓ ℓ' : ℝ →L[ℝ] A) :
     tensorProduct (delta (I := I) (F := ℝ) (V := Trivial M ℝ) x ℓ)
@@ -203,7 +215,8 @@ theorem tensorProduct_delta (x : M) (y : N) (ℓ ℓ' : ℝ →L[ℝ] A) :
 
 /-! ### Supports -/
 
-/-- `S ⊠ T` agrees with `ρ S ⊠ σ T` on the tests on whose support `ρ x * σ y = 1`. -/
+/-- $`S \boxtimes T` agrees with $`\rho S \boxtimes \sigma T` on the tests on whose support
+$`\rho(x) \cdot \sigma(y) = 1`. -/
 private theorem tensorProduct_apply_eq_of_eqOn (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) {ρ : C^∞⟮I, M; ℝ⟯} {σ : C^∞⟮J, N; ℝ⟯}
     {Φ : BundleTest (I.prod J) ℝ (Trivial (M × N) ℝ)}
@@ -217,7 +230,7 @@ private theorem tensorProduct_apply_eq_of_eqOn (S : BundleTest I ℝ (Trivial M 
   · rw [h z hz, one_smul]
   · simp [Bundle.apply_eq_zero_of_notMem_closure hz]
 
-/-- `S ⊠ T` vanishes on the tests supported off `supp S × N`. -/
+/-- $`S \boxtimes T` vanishes on the tests supported off $`\operatorname{supp}(S) \times N`. -/
 private theorem isVanishingOn_tensorProduct_of_left (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     IsVanishingOn (tensorProduct S T) ((dsupport S)ᶜ ×ˢ univ) := by
@@ -228,7 +241,7 @@ private theorem isVanishingOn_tensorProduct_of_left (S : BundleTest I ℝ (Trivi
     simp [hρ1.self_of_nhdsSet _ (mem_image_of_mem _ hz)]]
   simp [hρS]
 
-/-- `S ⊠ T` vanishes on the tests supported off `M × supp T`. -/
+/-- $`S \boxtimes T` vanishes on the tests supported off $`M \times \operatorname{supp}(T)`. -/
 private theorem isVanishingOn_tensorProduct_of_right (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     IsVanishingOn (tensorProduct S T) (univ ×ˢ (dsupport T)ᶜ) := by
@@ -239,8 +252,9 @@ private theorem isVanishingOn_tensorProduct_of_right (S : BundleTest I ℝ (Triv
     simp [hσ1.self_of_nhdsSet _ (mem_image_of_mem _ hz)]]
   simp [hσT]
 
-/-- **The support of a tensor product** lies in the product of the supports:
-`supp (S ⊠ T) ⊆ supp S × supp T`. -/
+/-- *The support of a tensor product* lies in the product of the supports:
+$`\operatorname{supp}(S \boxtimes T) \subseteq \operatorname{supp}(S) \times \operatorname{supp}(T)`.
+-/
 theorem dsupport_tensorProduct_subset (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     dsupport (tensorProduct S T) ⊆ dsupport S ×ˢ dsupport T := by
@@ -252,8 +266,9 @@ theorem dsupport_tensorProduct_subset (S : BundleTest I ℝ (Trivial M ℝ) →L
   · exact notMem_dsupport_iff.2 ⟨_, isOpen_univ.prod (isClosed_dsupport T).isOpen_compl,
       ⟨mem_univ _, h⟩, isVanishingOn_tensorProduct_of_right S T⟩ hz
 
-/-- **The support of a tensor product** is the product of the supports,
-`supp (S ⊠ T) = supp S × supp T`, when `A` has no zero divisors. -/
+/-- *The support of a tensor product* is the product of the supports,
+$`\operatorname{supp}(S \boxtimes T) = \operatorname{supp}(S) \times \operatorname{supp}(T)`, when
+{lean}`A` has no zero divisors. -/
 theorem dsupport_tensorProduct [NoZeroDivisors A] (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A)
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     dsupport (tensorProduct S T) = dsupport S ×ˢ dsupport T := by
@@ -292,16 +307,17 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
 
 omit [FiniteDimensional ℝ F] [K.Boundaryless] [IsManifold K ∞ X] [SigmaCompactSpace X]
   [FiniteDimensional ℝ F'] [K'.Boundaryless] [IsManifold K' ∞ Y] [SigmaCompactSpace Y] in
-/-- If `f` is proper on the support of `S` and `g` on that of `T`, then `f × g` is proper on the
-support of `S ⊠ T`. -/
+/-- If {lean}`f` is proper on the support of {lean}`S` and {lean}`g` on that of {lean}`T`, then
+$`f \times g` is proper on the support of $`S \boxtimes T`. -/
 theorem IsProperOnSupport.tensorProduct (hS : IsProperOnSupport ⇑S f)
     (hT : IsProperOnSupport ⇑T g) : IsProperOnSupport ⇑(tensorProduct S T) (f.prodMap g) := by
   rw [ContMDiffMap.coe_prodMap]
   exact hS.prodMap hT (dsupport_tensorProduct_subset S T) f.contMDiff.continuous
     g.contMDiff.continuous
 
-/-- **Pushforward commutes with the tensor product.** If `f` is proper on the support of `S` and
-`g` on that of `T`, then `(f × g)_* (S ⊠ T) = f_* S ⊠ g_* T`. -/
+/-- *Pushforward commutes with the tensor product.* If {lean}`f` is proper on the support of
+{lean}`S` and {lean}`g` on that of {lean}`T`, then
+$`(f \times g)_* (S \boxtimes T) = f_* S \boxtimes g_* T`. -/
 theorem pushforward_tensorProduct (hS : IsProperOnSupport ⇑S f) (hT : IsProperOnSupport ⇑T g) :
     pushforward (tensorProduct S T) (f.prodMap g) (hS.tensorProduct hT) =
       tensorProduct (pushforward S f hS) (pushforward T g hT) := by
@@ -318,7 +334,7 @@ theorem pushforward_tensorProduct (hS : IsProperOnSupport ⇑S f) (hT : IsProper
   exact congrArg₂ (· * ·) hw₁ hw₂
 
 /-- Pushforward along proper maps commutes with the tensor product:
-`(f × g)_* (S ⊠ T) = f_* S ⊠ g_* T`. -/
+$`(f \times g)_* (S \boxtimes T) = f_* S \boxtimes g_* T`. -/
 theorem pushforwardCLM_tensorProduct (hf : IsProperMap f) (hg : IsProperMap g)
     (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A) (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A) :
     pushforwardCLM (f.prodMap g) (by simpa using hf.prodMap hg) (tensorProduct S T) =
@@ -334,10 +350,10 @@ end Pushforward
 
 /-! ### Swapping the factors -/
 
-/-- **Fubini's theorem for distribution densities on manifolds.** The tensor product `S ⊠ T`
-evaluated on a swapped test `Φ ∘ swap` is `T ⊠ S` evaluated on `Φ`, where `swap (x, y) = (y, x)`
-(`TauCeti.BundleTest.swapCLM`), for functionals with values in a commutative algebra `A'` such as
-`ℝ` or `ℂ`. -/
+/-- *Fubini's theorem for distribution densities on manifolds.* The tensor product $`S \boxtimes T`
+evaluated on a swapped test {forward_lean}`Φ ∘ swap` is $`T \boxtimes S` evaluated on {lean}`Φ`,
+where $`\operatorname{swap}(x, y) = (y, x)` ({name}`TauCeti.BundleTest.swapCLM`), for functionals
+with values in a commutative algebra {lean}`A'` such as $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem tensorProduct_swapCLM {A' : Type*} [NormedCommRing A'] [NormedAlgebra ℝ A']
     [CompleteSpace A'] (S : BundleTest I ℝ (Trivial M ℝ) →L_c[ℝ] A')
     (T : BundleTest J ℝ (Trivial N ℝ) →L_c[ℝ] A')

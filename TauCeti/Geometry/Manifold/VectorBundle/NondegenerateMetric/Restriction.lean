@@ -8,56 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.LocalIsometry
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate metrics on open submanifolds
 
-This file restricts a symmetric nondegenerate metric `g` of class `C^k` on `M`, of any signature,
-to an open submanifold `U`. Mathlib models every tangent space on the model vector space, so at
-`x ∈ U` the restricted metric `g|_U` is the ambient form read through the canonical
-identification `T_x U ≃ T_x M`; the content is that this field is again of class `C^k`, symmetric
-and nondegenerate.
+This file restricts a symmetric nondegenerate metric $`g` of class $`C^k` on $`M`, of any signature,
+to an open submanifold $`U`. Mathlib models every tangent space on the model vector space, so at
+$`x \in U` the restricted metric $`g|_U` is the ambient form read through the canonical
+identification $`T_x U \simeq T_x M`; the content is that this field is again of class $`C^k`,
+symmetric and nondegenerate.
 
-For a smooth metric, the inclusion `U → M` is then a local isometry from `g|_U` to `g`, so the
+For a smooth metric, the inclusion $`U \to M` is then a local isometry from $`g|_U` to $`g`, so the
 naturality of Levi-Civita connections under local isometries applies to it: a Levi-Civita
-connection of `g|_U` differentiates the restriction of a vector field on `M` as a Levi-Civita
-connection of `g` differentiates the field itself. Since the Koszul formula can be read through
-the inclusion, the same argument shows, with no connection on all of `M`, that Levi-Civita
-connections of the restrictions of `g` to two open sets differentiate the restrictions of a vector
-field on `M` in the same way at every point of their intersection.
+connection of $`g|_U` differentiates the restriction of a vector field on $`M` as a Levi-Civita
+connection of $`g` differentiates the field itself. Since the Koszul formula can be read through
+the inclusion, the same argument shows, with no connection on all of $`M`, that Levi-Civita
+connections of the restrictions of $`g` to two open sets differentiate the restrictions of a vector
+field on $`M` in the same way at every point of their intersection.
 
 For the metric of a smooth Riemannian bundle, restriction agrees with the restriction of the
-Riemannian bundle to `U`.
+Riemannian bundle to $`U`.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`:
 
-* `restrictOpenTangentSpace`: the restriction of a nondegenerate metric of class `C^k` to an open
-  submanifold, with `restrictOpenTangentSpace_apply`.
-* `restrictOpenTangentSpace_eq_of_apply_eq`: metrics that agree on an open set have equal
-  restrictions to it.
-* `signature_restrictOpenTangentSpace`: restriction keeps the signature.
-* `apply_mfderiv_subtype_val`: the inclusion of an open submanifold pulls the metric back to its
-  restriction.
-* `isLocalIsometry_subtype_val`: the inclusion of an open submanifold is a local isometry.
-* `ofRiemannianBundle_restrictOpenTangentSpace`: the positive-definite comparison with the
-  restricted Riemannian bundle.
-* `IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback`: Levi-Civita connections of `g`
-  and of `g|_U` differentiate restrictions of ambient vector fields in the same way at points
-  of `U`.
-* `IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback_eq`: Levi-Civita connections of
-  `g|_U` and `g|_V` differentiate restrictions of ambient vector fields in the same way at points
-  of `U ∩ V`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.restrictOpenTangentSpace)}`restrictOpenTangentSpace`:
+  the restriction of a nondegenerate metric of class $`C^k` to an open submanifold, with
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.restrictOpenTangentSpace_apply)}`restrictOpenTangentSpace_apply`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.restrictOpenTangentSpace_eq_of_apply_eq)}`restrictOpenTangentSpace_eq_of_apply_eq`:
+  metrics that agree on an open set have equal restrictions to it.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_restrictOpenTangentSpace)}`signature_restrictOpenTangentSpace`:
+  restriction keeps the signature.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.apply_mfderiv_subtype_val)}`apply_mfderiv_subtype_val`:
+  the inclusion of an open submanifold pulls the metric back to its restriction.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isLocalIsometry_subtype_val)}`isLocalIsometry_subtype_val`:
+  the inclusion of an open submanifold is a local isometry.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.ofRiemannianBundle_restrictOpenTangentSpace)}`ofRiemannianBundle_restrictOpenTangentSpace`:
+  the positive-definite comparison with the restricted Riemannian bundle.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback)}`IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback`:
+  Levi-Civita connections of $`g` and of $`g|_U` differentiate restrictions of ambient vector fields
+  in the same way at points of $`U`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback_eq)}`IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback_eq`:
+  Levi-Civita connections of $`g|_U` and $`g|_V` differentiate restrictions of ambient vector fields
+  in the same way at points of $`U \cap V`.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press, 1983,
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press, 1983,
   Ch. 3 (the Levi-Civita connection is local and natural under isometries).
-* `TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction`: its locality and restriction
-  argument is generalized here to nondegenerate metrics.
-* `TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic`: the positive-definite restriction of a
-  Riemannian metric to an open submanifold, which this file parallels.
+* {module -checked}`TauCeti.Geometry.Manifold.Riemannian.Isometry.Restriction`: its locality and
+  restriction argument is generalized here to nondegenerate metrics.
+* {module}`TauCeti.Geometry.Manifold.Riemannian.Restriction.Basic`: the positive-definite
+  restriction of a Riemannian metric to an open submanifold, which this file parallels.
 -/
 
 public section
@@ -73,9 +79,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {k : ℕ∞ω}
 
-/-- The restriction of a nondegenerate metric of class `C^k` to an open submanifold `U`, again of
-class `C^k`: at `x ∈ U` it pairs tangent vectors as the ambient metric does, through the canonical
-identification of `T_x U` with `T_x M`. -/
+/-- The restriction of a nondegenerate metric of class $`C^k` to an open submanifold {lean}`U`,
+again of class $`C^k`: at $`x \in U` it pairs tangent vectors as the ambient metric does, through
+the canonical identification of $`T_x U` with $`T_x M`. -/
 def restrictOpenTangentSpace (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     (U : Opens M) : ContMDiffNondegenerateMetric (I := I) (M := U) k where
   toContMDiffSection := ⟨restrictOpenTangentSpaceBilinear g U,
@@ -108,16 +114,16 @@ theorem restrictOpenTangentSpace_apply (g : ContMDiffNondegenerateMetric (I := I
       g x (tangentSpaceOpenEquiv (I := I) x v) (tangentSpaceOpenEquiv (I := I) x w) :=
   restrictOpenTangentSpaceBilinear_apply _ U x v w
 
-/-- Two nondegenerate metrics of class `C^k` that agree on an open set `U` have equal restrictions
-to `U`. -/
+/-- Two nondegenerate metrics of class $`C^k` that agree on an open set {lean}`U` have equal
+restrictions to {lean}`U`. -/
 theorem restrictOpenTangentSpace_eq_of_apply_eq (U : Opens M)
     {g₁ g₂ : ContMDiffNondegenerateMetric (I := I) (M := M) k} (h : ∀ x ∈ U, g₁ x = g₂ x) :
     g₁.restrictOpenTangentSpace U = g₂.restrictOpenTangentSpace U := by
   ext x v w
   simp only [restrictOpenTangentSpace_apply, h x x.property]
 
-/-- Restricting a nondegenerate metric of class `C^k` to an open submanifold keeps its signature:
-at `x ∈ U` the restricted form is the ambient form read through `tangentSpaceOpenEquiv`. -/
+/-- Restricting a nondegenerate metric of class $`C^k` to an open submanifold keeps its signature:
+at $`x \in U` the restricted form is the ambient form read through {name}`tangentSpaceOpenEquiv`. -/
 @[simp]
 theorem signature_restrictOpenTangentSpace (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     (U : Opens M) (x : U) : (g.restrictOpenTangentSpace U).signature x = g.signature x := by
@@ -132,8 +138,8 @@ theorem signature_restrictOpenTangentSpace (g : ContMDiffNondegenerateMetric (I 
   exact Prod.ext (by rw [signature_fst, signature_fst, hequiv.sigPos_eq])
     (by rw [signature_snd, signature_snd, hequiv.sigNeg_eq])
 
-/-- The inclusion of an open submanifold `U` pulls a nondegenerate metric of class `C^k` back to
-its restriction to `U`. -/
+/-- The inclusion of an open submanifold {lean}`U` pulls a nondegenerate metric of class $`C^k` back
+to its restriction to {lean}`U`. -/
 theorem apply_mfderiv_subtype_val (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     (U : Opens M) (x : U) (v w : TangentSpace I x) :
     g x (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) =
@@ -170,10 +176,10 @@ variable [FiniteDimensional ℝ E] {U}
   {covU : CovariantDerivative I E (fun x : U ↦ TangentSpace I x)}
   {Y : Π x : M, TangentSpace I x}
 
-/-- **Restriction of Levi-Civita connections to an open submanifold.** If `∇` is a Levi-Civita
-connection of `g` and `∇ᵁ` one of its restriction to `U`, then `∇ᵁ` differentiates the restriction
-`Y|_U` of a vector field `Y` differentiable at `x ∈ U` as `∇` differentiates `Y`, under the
-canonical tangent-space identification. -/
+/-- *Restriction of Levi-Civita connections to an open submanifold.* If $`\nabla` is a Levi-Civita
+connection of {lean}`g` and $`\nabla^U` one of its restriction to {lean}`U`, then $`\nabla^U`
+differentiates the restriction $`Y|_U` of a vector field {lean}`Y` differentiable at $`x \in U` as
+$`\nabla` differentiates {lean}`Y`, under the canonical tangent-space identification. -/
 theorem IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback
     (hU : (g.restrictOpenTangentSpace U).IsLeviCivitaConnection covU)
     (h : g.IsLeviCivitaConnection cov) {x : U} (hY : MDiffAt (T% Y) (x : M))
@@ -184,11 +190,11 @@ theorem IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback
     hU h hY v
   simpa only [mfderiv_subtype_val, ContinuousLinearEquiv.coe_coe] using this
 
-/-- **Levi-Civita connections of restrictions agree on overlaps.** Let `∇ᵁ` and `∇ⱽ` be
-Levi-Civita connections of the restrictions of `g` to open sets `U` and `V`. At a point
-`x ∈ U ∩ V` they differentiate the restrictions of a vector field `Y` differentiable at `x` in
-the same way, under the canonical tangent-space identifications. No Levi-Civita connection of `g`
-on all of `M` is needed. -/
+/-- *Levi-Civita connections of restrictions agree on overlaps.* Let $`\nabla^U` and $`\nabla^V` be
+Levi-Civita connections of the restrictions of {lean}`g` to open sets {lean}`U` and {lean}`V`. At a
+point $`x \in U \cap V` they differentiate the restrictions of a vector field {lean}`Y`
+differentiable at {lean}`x` in the same way, under the canonical tangent-space identifications. No
+Levi-Civita connection of {lean}`g` on all of {lean}`M` is needed. -/
 theorem IsLeviCivitaConnection.tangentSpaceOpenEquiv_apply_mpullback_eq {V : Opens M}
     {covV : CovariantDerivative I E (fun x : V ↦ TangentSpace I x)}
     (hU : (g.restrictOpenTangentSpace U).IsLeviCivitaConnection covU)

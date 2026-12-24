@@ -11,42 +11,49 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Inner
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.RankOne
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induced Hom connections of metric connections
 
-For connections on bundles `V` and `W`, this module records consequences of metric
-compatibility for the induced connection on `Hom(V, W)`.
+For connections on bundles $`V` and $`W`, this module records consequences of metric
+compatibility for the induced connection on $`\operatorname{Hom}(V, W)`.
 
-* If the connection on the Riemannian bundle `W` is metric and the sections `σ` of `W` and `τ`
-  of `V` are parallel at `x`, then the matrix entry `⟪σ, (∇_v A) τ⟫` at `x` is the ordinary
-  derivative of `y ↦ ⟪σ y, A y (τ y)⟫`
-  (`CovariantDerivative.IsMetricCompatible.inner_hom_apply_eq_mvfderiv_inner`).
-* If the connection on the Riemannian bundle `W` is metric, then covariant differentiation
+* If the connection on the Riemannian bundle $`W` is metric and the sections $`\sigma` of $`W` and
+  $`\tau` of $`V` are parallel at $`x`, then the matrix entry
+  $`\langle \sigma, (\nabla_v A)\tau \rangle` at $`x` is the ordinary derivative of
+  $`y \mapsto \langle \sigma(y), A(y)(\tau(y)) \rangle`
+  ({forward}`CovariantDerivative.IsMetricCompatible.inner_hom_apply_eq_mvfderiv_inner`).
+* If the connection on the Riemannian bundle $`W` is metric, then covariant differentiation
   preserves adjointness of pairs of differentiable endomorphism sections
-  (`CovariantDerivative.IsMetricCompatible.inner_hom_eq_inner_hom`), so in particular
+  ({forward}`CovariantDerivative.IsMetricCompatible.inner_hom_eq_inner_hom`), so in particular
   skew-adjointness and self-adjointness
-  (`CovariantDerivative.IsMetricCompatible.inner_hom_eq_neg`,
-  `CovariantDerivative.IsMetricCompatible.inner_hom_eq`), and skew-adjointness in the last two
-  slots of differentiable bilinear sections `V →L[ℝ] W →L[ℝ] W`
-  (`CovariantDerivative.IsMetricCompatible.inner_hom_hom_eq_neg`).
-* If the connection on the Riemannian bundle `V` is metric, then the rank-one homomorphisms
-  `v ↦ ⟪τ, v⟫ • σ` satisfy the Leibniz rule
-  `∇(rankOne σ τ) = rankOne (∇σ) τ + rankOne σ (∇τ)`
-  (`CovariantDerivative.IsMetricCompatible.hom_rankOne_apply`).
-  In particular they are parallel wherever `σ` and `τ` are.
+  ({forward}`CovariantDerivative.IsMetricCompatible.inner_hom_eq_neg`,
+  {forward}`CovariantDerivative.IsMetricCompatible.inner_hom_eq`), and skew-adjointness in the last
+  two slots of differentiable bilinear sections $`V \to W \to W` (continuous $`\mathbb{R}`-linear
+  maps from $`V` to continuous $`\mathbb{R}`-linear maps from $`W` to $`W`)
+  ({forward}`CovariantDerivative.IsMetricCompatible.inner_hom_hom_eq_neg`).
+* If the connection on the Riemannian bundle $`V` is metric, then the rank-one homomorphisms
+  $`v \mapsto \langle \tau, v \rangle \cdot \sigma` satisfy the Leibniz rule
+  $`\nabla(\operatorname{rankOne}(\sigma, \tau)) = \operatorname{rankOne}(\nabla\sigma, \tau) + \operatorname{rankOne}(\sigma, \nabla\tau)`
+  ({forward}`CovariantDerivative.IsMetricCompatible.hom_rankOne_apply`). In particular they are
+  parallel wherever $`\sigma` and $`\tau` are.
 * If the connections on the tangent bundle of a Riemannian manifold and on the Riemannian bundle
-  `V` are metric, then the Hilbert–Schmidt pairing `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` of sections of
-  `Hom(TM, V)` is parallel for the induced connection:
-  `d⟪A, B⟫(v) = ⟪∇_v A, B⟫ + ⟪A, ∇_v B⟫`
-  (`CovariantDerivative.IsMetricCompatible.mvfderiv_hilbertSchmidtInner`). In the chart frame `Fᵢ`
-  and its metric-dual frame `Dᵢ`, `⟪A, B⟫ = ∑ᵢ ⟪A Fᵢ, B Dᵢ⟫` near the point, and the terms
-  carrying `∇Fᵢ` and `∇Dᵢ` cancel
-  (`CovariantDerivative.IsMetricCompatible.sum_apply_chartDualFrame_cancel`).
+  $`V` are metric, then the Hilbert–Schmidt pairing
+  $`\langle A, B \rangle = \sum_i \langle A e_i, B e_i \rangle` of sections of
+  $`\operatorname{Hom}(TM, V)` is parallel for the induced connection:
+  $`d\langle A, B \rangle(v) = \langle \nabla_v A, B \rangle + \langle A, \nabla_v B \rangle`
+  ({forward}`CovariantDerivative.IsMetricCompatible.mvfderiv_hilbertSchmidtInner`). In the chart
+  frame $`F_i` and its metric-dual frame $`D_i`,
+  $`\langle A, B \rangle = \sum_i \langle A F_i, B D_i \rangle` near the point, and the terms
+  carrying $`\nabla F_i` and $`\nabla D_i` cancel
+  ({name}`CovariantDerivative.IsMetricCompatible.sum_apply_chartDualFrame_cancel`).
 
-The first three items are the comparisons for the frames induced on `Hom(V, W)` by frames
-parallel at a point; the last uses the chart frame and its metric-dual frame instead. The module
-follows J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapters 4–5.
+The first three items are the comparisons for the frames induced on $`\operatorname{Hom}(V, W)` by
+frames parallel at a point; the last uses the chart frame and its metric-dual frame instead. The
+module follows J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapters 4–5.
 -/
 
 public section
@@ -69,9 +76,9 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 G W]
   {covW : CovariantDerivative I G W}
 
-/-- If differentiable endomorphism sections `A` and `B` are adjoint to each other near `x`, then so
-are their covariant derivatives under the induced Hom connection of a metric-compatible
-connection. -/
+/-- If differentiable endomorphism sections {lean}`A` and {lean}`B` are adjoint to each other near
+{lean}`x`, then so are their covariant derivatives under the induced Hom connection of a
+metric-compatible connection. -/
 theorem IsMetricCompatible.inner_hom_eq_inner_hom (hcov : covW.IsMetricCompatible)
     {A B : Π x : M, W x →L[ℝ] W x} {x : M}
     (hA : MDiffAt
@@ -99,7 +106,7 @@ theorem IsMetricCompatible.inner_hom_eq_inner_hom (hcov : covW.IsMetricCompatibl
   simp only [inner_sub_left, inner_sub_right, hABx]
   linarith
 
-/-- Skew-adjointness of a differentiable endomorphism section near `x` passes to its covariant
+/-- Skew-adjointness of a differentiable endomorphism section near {lean}`x` passes to its covariant
 derivative under the induced Hom connection of a metric-compatible connection. -/
 theorem IsMetricCompatible.inner_hom_eq_neg (hcov : covW.IsMetricCompatible)
     {A : Π x : M, W x →L[ℝ] W x} {x : M}
@@ -115,7 +122,7 @@ theorem IsMetricCompatible.inner_hom_eq_neg (hcov : covW.IsMetricCompatible)
   rw [(covW.hom covW).isCovariantDerivativeOnUniv.smul_const (-1) hA] at h
   simpa using h
 
-/-- Self-adjointness of a differentiable endomorphism section near `x` passes to its covariant
+/-- Self-adjointness of a differentiable endomorphism section near {lean}`x` passes to its covariant
 derivative under the induced Hom connection of a metric-compatible connection. -/
 theorem IsMetricCompatible.inner_hom_eq (hcov : covW.IsMetricCompatible)
     {A : Π x : M, W x →L[ℝ] W x} {x : M}
@@ -144,7 +151,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {covV : CovariantDerivative I F V} {covW : CovariantDerivative I G W}
 
 /-- For a metric connection on the target, the matrix entries of the induced Hom connection
-against sections parallel at `x` are the ordinary derivatives of the matrix entries. -/
+against sections parallel at {lean}`x` are the ordinary derivatives of the matrix entries. -/
 theorem IsMetricCompatible.inner_hom_apply_eq_mvfderiv_inner (hcov : covW.IsMetricCompatible)
     {A : Π x : M, V x →L[ℝ] W x} {σ : Π x : M, W x} {τ : Π x : M, V x} {x : M}
     (hA : MDiffAt
@@ -158,9 +165,9 @@ theorem IsMetricCompatible.inner_hom_apply_eq_mvfderiv_inner (hcov : covW.IsMetr
   rw [hom_apply covV covW hA hτ, hτ₀, zero_apply, map_zero, sub_zero]
   exact hp.symm
 
-/-- Skew-adjointness of a differentiable bilinear bundle section in its last two slots near `x`
-passes to its covariant derivative under the iterated induced Hom connection when the target
-connection is metric-compatible. The connection on the first slot is arbitrary. -/
+/-- Skew-adjointness of a differentiable bilinear bundle section in its last two slots near
+{lean}`x` passes to its covariant derivative under the iterated induced Hom connection when the
+target connection is metric-compatible. The connection on the first slot is arbitrary. -/
 theorem IsMetricCompatible.inner_hom_hom_eq_neg (hcov : covW.IsMetricCompatible)
     {S : Π x : M, V x →L[ℝ] W x →L[ℝ] W x} {x : M}
     (hS : MDiffAt
@@ -192,8 +199,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   [FiberBundle G W] [VectorBundle ℝ G W]
   {covV : CovariantDerivative I F V} {covW : CovariantDerivative I G W}
 
-/-- For a metric connection on the source, the induced Hom connection satisfies the Leibniz
-rule on rank-one homomorphisms `v ↦ ⟪τ, v⟫ • σ` formed from `C¹` sections. -/
+/-- For a metric connection on the source, the induced Hom connection satisfies the Leibniz rule on
+rank-one homomorphisms $`v \mapsto \langle \tau, v \rangle \cdot \sigma` formed from $`C^1`
+sections. -/
 theorem IsMetricCompatible.hom_rankOne_apply (hcov : covV.IsMetricCompatible)
     {σ : Π x : M, W x} {τ : Π x : M, V x} {x : M}
     (hσ : CMDiffAt 1 (T% σ) x) (hτ : CMDiffAt 1 (T% τ) x) (v : TangentSpace I x) :
@@ -216,8 +224,8 @@ theorem IsMetricCompatible.hom_rankOne_apply (hcov : covV.IsMetricCompatible)
     extend_apply_self, rankOne_apply, hp]
   module
 
-/-- Rank-one homomorphisms formed from `C¹` sections parallel at `x` are parallel at `x` for
-the induced Hom connection of a metric connection on the source. -/
+/-- Rank-one homomorphisms formed from $`C^1` sections parallel at {lean}`x` are parallel at
+{lean}`x` for the induced Hom connection of a metric connection on the source. -/
 theorem IsMetricCompatible.hom_rankOne_eq_zero (hcov : covV.IsMetricCompatible)
     {σ : Π x : M, W x} {τ : Π x : M, V x} {x : M}
     (hσ : CMDiffAt 1 (T% σ) x) (hτ : CMDiffAt 1 (T% τ) x)
@@ -244,10 +252,11 @@ variable [IsManifold I 2 M] [FiniteDimensional ℝ E]
   {cov : CovariantDerivative I F V}
   {covT : CovariantDerivative I E (TangentSpace I : M → Type _)}
 
-/-- **The Hilbert–Schmidt metric is parallel.** For metric connections `∇ᵀ` on the tangent bundle
-and `∇` on `V`, and sections `A`, `B` of `Hom(TM, V)` differentiable at `x`, the derivative of their
-Hilbert–Schmidt pairing is `d⟪A, B⟫(v) = ⟪∇_v A, B⟫ + ⟪A, ∇_v B⟫`, for the connection on
-`Hom(TM, V)` induced by `∇ᵀ` and `∇`. -/
+/-- *The Hilbert–Schmidt metric is parallel.* For metric connections $`\nabla^T` on the tangent
+bundle and $`\nabla` on {lean}`V`, and sections {lean}`A`, {lean}`B` of $`\operatorname{Hom}(TM, V)`
+differentiable at {lean}`x`, the derivative of their Hilbert–Schmidt pairing is
+$`d\langle A, B \rangle(v) = \langle \nabla_v A, B \rangle + \langle A, \nabla_v B \rangle`, for the
+connection on $`\operatorname{Hom}(TM, V)` induced by $`\nabla^T` and $`\nabla`. -/
 theorem IsMetricCompatible.mvfderiv_hilbertSchmidtInner
     (hcovT : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) covT)
     (hcov : cov.IsMetricCompatible) {A B : Π y : M, TangentSpace I y →L[ℝ] V y} {x : M}

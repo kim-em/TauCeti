@@ -9,6 +9,9 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.VectorBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth maps into direct-sum bundles
@@ -19,17 +22,18 @@ smooth (or differentiable), with the same base projection. This criterion needs 
 completeness or manifold hypothesis.
 In particular the projections of a direct-sum bundle onto its summands, and the inclusions of the
 summands, are smooth maps of total spaces, and the total space of the direct sum of a bundle with a
-trivial bundle `B × F` is diffeomorphic to the product of the total space of the first summand
-with `F` (`Bundle.Prod.diffeomorphProdTrivial`).
+trivial bundle $`B \times F` is diffeomorphic to the product of the total space of the first summand
+with $`F` ({forward}`Bundle.Prod.diffeomorphProdTrivial`).
 
 Families of linear maps between the fibres of Whitney sums that act componentwise,
-`(A p).prodMap (B p) : (V₁ ×ᵇ V₂) (a p) → (W₁ ×ᵇ W₂) (c p)`, parametrized by the points `p` of a
-manifold, are smooth in the trivializations of the Whitney sums when `A` and `B` are smooth in the
-trivializations of the summands (`Bundle.Prod.contMDiffOn_continuousLinearMapAt_prodMap_symmL`):
-the chart expression of the product map is the pair of the chart expressions of `A` and `B`. This
-is the form in which a group action on a Whitney sum, such as the componentwise action
-`TauCeti.IsometricBundleAction.prod`, is asked to be smooth when operators between Whitney sums
-are averaged over the group.
+$`\operatorname{prodMap}(A(p), B(p)) : (V_1 \times^b V_2)(a(p)) \to (W_1 \times^b W_2)(c(p))`,
+parametrized by the points $`p` of a manifold, are smooth in the trivializations of the Whitney sums
+when $`A` and $`B` are smooth in the trivializations of the summands
+({forward}`Bundle.Prod.contMDiffOn_continuousLinearMapAt_prodMap_symmL`): the chart expression of
+the product map is the pair of the chart expressions of $`A` and $`B`. This is the form in which a
+group action on a Whitney sum, such as the componentwise action
+{name (scope := "TauCeti.Topology.VectorBundle.IsometricAction.Prod")}`TauCeti.IsometricBundleAction.prod`,
+is asked to be smooth when operators between Whitney sums are averaged over the group.
 -/
 
 public section
@@ -143,9 +147,9 @@ namespace Bundle.Prod
 
 variable (I E₁ F₂ n)
 
-/-- The total space of the direct sum of a bundle `E₁` with the trivial bundle `B × F₂` is
-`C^n`-diffeomorphic to the product of the total space of `E₁` with `F₂`, by
-`⟨x, (v, c)⟩ ↦ (⟨x, v⟩, c)`. -/
+/-- The total space of the direct sum of a bundle {lean}`E₁` with the trivial bundle $`B \times F_2`
+is $`C^n`-diffeomorphic to the product of the total space of {lean}`E₁` with {lean}`F₂`, by
+$`\langle x, (v, c)\rangle \mapsto (\langle x, v\rangle, c)`. -/
 def diffeomorphProdTrivial :
     TotalSpace (F₁ × F₂) (E₁ ×ᵇ Trivial B F₂)
       ≃ₘ^n⟮I.prod 𝓘(𝕜, F₁ × F₂), (I.prod 𝓘(𝕜, F₁)).prod 𝓘(𝕜, F₂)⟯ TotalSpace F₁ E₁ × F₂ where
@@ -161,13 +165,13 @@ def diffeomorphProdTrivial :
         ⟨(contMDiff_proj E₁).comp _root_.contMDiff_fst, _root_.contMDiff_snd⟩
     exact fun q ↦ contMDiffAt_totalSpace_prod_iff.2 ⟨contMDiffAt_fst, h q⟩
 
-/-- Forward formula for `Bundle.Prod.diffeomorphProdTrivial`. -/
+/-- Forward formula for {name}`Bundle.Prod.diffeomorphProdTrivial`. -/
 @[simp]
 theorem diffeomorphProdTrivial_apply (p : TotalSpace (F₁ × F₂) (E₁ ×ᵇ Trivial B F₂)) :
     diffeomorphProdTrivial I F₂ E₁ n p = (⟨p.proj, p.snd.1⟩, p.snd.2) :=
   (rfl)
 
-/-- Inverse formula for `Bundle.Prod.diffeomorphProdTrivial`. -/
+/-- Inverse formula for {name}`Bundle.Prod.diffeomorphProdTrivial`. -/
 @[simp]
 theorem diffeomorphProdTrivial_symm_apply (q : TotalSpace F₁ E₁ × F₂) :
     (diffeomorphProdTrivial I F₂ E₁ n).symm q =
@@ -227,7 +231,7 @@ theorem Bundle.mdifferentiableAt_section_prod_iff {σ : Π x, E₁ x × E₂ x} 
 
 namespace Bundle.Prod
 
-/-! ### Smooth families of componentwise fibre maps -/
+/-! ## Smooth families of componentwise fibre maps -/
 
 section FibreMap
 
@@ -248,13 +252,13 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
   {IP : ModelWithCorners 𝕜' EP HP} {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
   {k : ℕ∞ω}
 
-/-- **Componentwise products of smooth families of fibre maps.** Let `A p : V₁ (a p) → W₁ (c p)`
-and `B p : V₂ (a p) → W₂ (c p)` be families of linear maps between fibres, parametrized by a
-manifold `P` and smooth in trivializations: for atlas trivializations `t`, `t'` and a vector `v`
-of the model fibre, `p ↦ t' (A p (t⁻¹ v))` is `C^k` where `a p` and `c p` lie in the base sets,
-and likewise for `B`. Then the componentwise maps
-`(A p).prodMap (B p) : (V₁ ×ᵇ V₂) (a p) → (W₁ ×ᵇ W₂) (c p)` are smooth in the trivializations of
-the Whitney sums in the same sense. -/
+/-- *Componentwise products of smooth families of fibre maps.* Let $`A(p) : V_1(a(p)) \to W_1(c(p))`
+and $`B(p) : V_2(a(p)) \to W_2(c(p))` be families of linear maps between fibres, parametrized by a
+manifold {lean}`P` and smooth in trivializations: for atlas trivializations $`t`, $`t'` and a vector
+{lean}`v` of the model fibre, $`p \mapsto t'(A(p)(t^{-1}(v)))` is $`C^k` where $`a(p)` and $`c(p)`
+lie in the base sets, and likewise for {lean}`B`. Then the componentwise maps
+$`\operatorname{prodMap}(A(p), B(p)) : (V_1 \times^b V_2)(a(p)) \to (W_1 \times^b W_2)(c(p))` are
+smooth in the trivializations of the Whitney sums in the same sense. -/
 theorem contMDiffOn_continuousLinearMapAt_prodMap_symmL {a : P → X} {c : P → Y}
     {A : ∀ p, V₁ (a p) →L[𝕜] W₁ (c p)} {B : ∀ p, V₂ (a p) →L[𝕜] W₂ (c p)}
     (hA : ∀ (t : Trivialization G₁ (π G₁ V₁)) [MemTrivializationAtlas t]

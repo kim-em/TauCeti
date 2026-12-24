@@ -7,16 +7,19 @@ module
 
 public import Mathlib.MeasureTheory.Measure.OpenPos
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous sections with almost everywhere equal chart expressions
 
-Let `A` be a finite bundle atlas of a fibre bundle `V → M` whose model space carries a measure
-charging every nonempty open set, such as Lebesgue measure. Two continuous sections of `V` whose
-chart expressions in every chart of `A` agree almost everywhere on the chart image are equal
-(`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_coord_ae_eq`): the chart expressions are continuous
-on the open chart images (`TauCeti.FiniteBundleAtlas.continuousOn_coord`), hence agree everywhere
-there, and the trivializations are injective.
+Let $`A` be a finite bundle atlas of a fibre bundle $`V \to M` whose model space carries a measure
+charging every nonempty open set, such as Lebesgue measure. Two continuous sections of $`V` whose
+chart expressions in every chart of $`A` agree almost everywhere on the chart image are equal
+({forward}`TauCeti.FiniteBundleAtlas.eq_of_continuous_of_coord_ae_eq`): the chart expressions are
+continuous on the open chart images ({name}`TauCeti.FiniteBundleAtlas.continuousOn_coord`), hence
+agree everywhere there, and the trivializations are injective.
 -/
 
 public section
@@ -33,9 +36,10 @@ namespace FiniteBundleAtlas
 
 variable (A : FiniteBundleAtlas E M F V)
 
-/-- **Continuous sections are determined by their chart expressions almost everywhere.** Two
-continuous sections whose chart expressions in every chart `i` agree almost everywhere on
-`A.image i`, for a measure charging nonempty open sets, are equal. -/
+/-- *Continuous sections are determined by their chart expressions almost everywhere.* Two
+continuous sections whose chart expressions in every chart $`i` agree almost everywhere on
+{name}`TauCeti.FiniteBundleAtlas.image` of $`A` at the chart $`i`, for a measure charging nonempty
+open sets, are equal. -/
 theorem eq_of_continuous_of_coord_ae_eq [T2Space F] [MeasurableSpace E] {μ : Measure E}
     [μ.IsOpenPosMeasure] {s t : ∀ x, V x} (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
     (ht : Continuous fun x ↦ TotalSpace.mk' F x (t x))

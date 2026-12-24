@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.ModelChange
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundle tests under a linear change of model
 
-Let `I` be a model with corners on a normed space `E` over a nontrivially normed field `𝕜` and
-`e : E ≃L[𝕜] E'` a continuous linear equivalence. The model `I.transContinuousLinearEquiv e` reads
-the same charts of a manifold `M` in `E'` instead of `E`, so the identity of `M` is a
-diffeomorphism between the two models
-(`ContinuousLinearEquiv.toTransContinuousLinearEquiv`). This is how a product `M × N` of
+Let $`I` be a model with corners on a normed space $`E` over a nontrivially normed field
+$`\mathbb{k}` and `e : E ≃L[𝕜] E'` a continuous linear equivalence. The model
+`I.transContinuousLinearEquiv e` reads the same charts of a manifold $`M` in $`E'` instead of $`E`,
+so the identity of $`M` is a diffeomorphism between the two models
+({name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`). This is how a product $`M \times N` of
 manifolds modelled on inner product spaces is given a model on the Euclidean product
-`WithLp 2 (E × E')` (`ModelWithCorners.prodWithLp`), whose cotangent vectors are read through an
-inner product.
+{forward_lean}`WithLp 2 (E × E')` (`ModelWithCorners.prodWithLp`), whose cotangent vectors are read
+through an inner product.
 
-A `C^n` vector bundle for `I` is a `C^n` vector bundle for `I.transContinuousLinearEquiv e`
-(`ContMDiffVectorBundle.transContinuousLinearEquiv`, in
-`TauCeti.Geometry.Manifold.VectorBundle.ModelChange`). This file transports sections and tests
-along this change of model:
+A $`C^n` vector bundle for $`I` is a $`C^n` vector bundle for `I.transContinuousLinearEquiv e`
+({name}`ContMDiffVectorBundle.transContinuousLinearEquiv`, in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.ModelChange`). This file transports sections and
+tests along this change of model:
 
-* a `C^n` section for the new model is a `C^n` section for `I`
-  (`ContMDiffSection.ofTransContinuousLinearEquiv`), and conversely
-  (`ContMDiffSection.toTransContinuousLinearEquiv`). Over `ℝ`, `ofTransContinuousLinearEquiv` is
+* a $`C^n` section for the new model is a $`C^n` section for $`I`
+  ({forward}`ContMDiffSection.ofTransContinuousLinearEquiv`), and conversely
+  ({forward}`ContMDiffSection.toTransContinuousLinearEquiv`). Over $`\mathbb{R}`,
+  {forward (full := ContMDiffSection.ofTransContinuousLinearEquiv)}`ofTransContinuousLinearEquiv` is
   continuous for the frame topologies
-  (`ContMDiffSection.continuous_ofTransContinuousLinearEquiv_frameTopology`): its frame
-  coefficients for `I` are those for the new model composed with the identity of the frame domain,
+  ({forward}`ContMDiffSection.continuous_ofTransContinuousLinearEquiv_frameTopology`): its frame
+  coefficients for $`I` are those for the new model composed with the identity of the frame domain,
   a smooth map between the two models;
-* consequently, over `ℝ`, a bundle test for the new model is a bundle test for `I`, as a continuous
-  linear map for the test topologies (`TauCeti.BundleTest.ofTransContinuousLinearEquivCLM`).
-  Functionals on the bundle tests for `I` thereby become functionals on the bundle tests for the
-  new model.
+* consequently, over $`\mathbb{R}`, a bundle test for the new model is a bundle test for $`I`, as a
+  continuous linear map for the test topologies
+  ({forward}`TauCeti.BundleTest.ofTransContinuousLinearEquivCLM`). Functionals on the bundle tests
+  for $`I` thereby become functionals on the bundle tests for the new model.
 -/
 
 public noncomputable section
@@ -55,8 +59,8 @@ variable {𝕜 E E' H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGrou
 
 namespace ContMDiffSection
 
-/-- A `C^n` section for the model `I.transContinuousLinearEquiv e` is a `C^n` section for `I`,
-with the same values. -/
+/-- A $`C^n` section for the model {lean}`I.transContinuousLinearEquiv e` is a $`C^n` section for
+{lean}`I`, with the same values. -/
 def ofTransContinuousLinearEquiv :
     Cₛ^n⟮I.transContinuousLinearEquiv e; F, V⟯ →ₗ[𝕜] Cₛ^n⟮I; F, V⟯ where
   toFun s := ⟨s, fun x ↦ (Bundle.contMDiffAt_section_iff x).2 <|
@@ -75,8 +79,8 @@ theorem tsupport_ofTransContinuousLinearEquiv (s : Cₛ^n⟮I.transContinuousLin
     (ofTransContinuousLinearEquiv e s).tsupport = s.tsupport := by
   simp only [tsupport_def, ofTransContinuousLinearEquiv_apply]
 
-/-- A `C^n` section for `I` is a `C^n` section for the model `I.transContinuousLinearEquiv e`, with
-the same values. -/
+/-- A $`C^n` section for {lean}`I` is a $`C^n` section for the model
+{lean}`I.transContinuousLinearEquiv e`, with the same values. -/
 def toTransContinuousLinearEquiv :
     Cₛ^n⟮I; F, V⟯ →ₗ[𝕜] Cₛ^n⟮I.transContinuousLinearEquiv e; F, V⟯ where
   toFun s := ⟨s, fun x ↦ (Bundle.contMDiffAt_section_iff x).2 <|
@@ -109,10 +113,10 @@ variable [ContMDiffVectorBundle n F V I] [IsManifold I n M] [LocallyCompactSpace
   {ι : Type*} (t : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (t i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (t i).baseSet)
 
-/-- Reading sections for the model `I.transContinuousLinearEquiv e` as sections for `I` is
-continuous for the frame topologies of the same frames: in each frame, the coefficients for `I`
-are those for the new model composed with the identity of the frame domain, a smooth map from the
-model `I` to the new model. -/
+/-- Reading sections for the model {lean}`I.transContinuousLinearEquiv e` as sections for {lean}`I`
+is continuous for the frame topologies of the same frames: in each frame, the coefficients for
+{lean}`I` are those for the new model composed with the identity of the frame domain, a smooth map
+from the model {lean}`I` to the new model. -/
 theorem continuous_ofTransContinuousLinearEquiv_frameTopology :
     let _ := frameTopology (I := I.transContinuousLinearEquiv e) (n := n) t U hU
     let _ := frameTopology (I := I) (n := n) t U hU
@@ -139,7 +143,7 @@ open ContMDiffSection
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [ContMDiffVectorBundle ∞ F V I]
   [IsManifold I ∞ M]
 
-/-- The linear map underlying `TauCeti.BundleTest.ofTransContinuousLinearEquivCLM`. -/
+/-- The linear map underlying {forward}`TauCeti.BundleTest.ofTransContinuousLinearEquivCLM`. -/
 private def ofTransContinuousLinearEquivₗ :
     BundleTest (I.transContinuousLinearEquiv e) F V →ₗ[ℝ] BundleTest I F V :=
   (ofCompactlySupported I F V).toLinearMap ∘ₗ
@@ -148,8 +152,8 @@ private def ofTransContinuousLinearEquivₗ :
       exact ContMDiffSection.mem_compactlySupported.1 hs) ∘ₗ
       (ofCompactlySupported (I.transContinuousLinearEquiv e) F V).symm.toLinearMap
 
-/-- A bundle test for the model `I.transContinuousLinearEquiv e` is a bundle test for `I`, with the
-same values, as a continuous linear map for the test topologies. -/
+/-- A bundle test for the model {lean}`I.transContinuousLinearEquiv e` is a bundle test for
+{lean}`I`, with the same values, as a continuous linear map for the test topologies. -/
 def ofTransContinuousLinearEquivCLM :
     BundleTest (I.transContinuousLinearEquiv e) F V →L[ℝ] BundleTest I F V where
   toLinearMap := ofTransContinuousLinearEquivₗ e

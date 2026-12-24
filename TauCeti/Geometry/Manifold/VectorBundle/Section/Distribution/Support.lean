@@ -8,55 +8,62 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SmulLeft
 public import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of a functional on bundle tests
 
-Let `V → M` be a smooth real vector bundle over a manifold modelled on a finite-dimensional space.
-A map `T` on the bundle tests `TauCeti.BundleTest I F V`, for instance a distributional section
-(`TauCeti.BundleDistribution`), *vanishes on* a set `U` (`TauCeti.BundleTest.IsVanishingOn`) if
-`T s = 0` for every test `s` whose closed support lies in `U`. Its **support**
-`TauCeti.BundleTest.dsupport T` is the complement of the union of the open sets on which it
-vanishes, a closed subset of `M`. This is the manifold counterpart of Mathlib's
-`Distribution.dsupport` for distributions on open subsets of a normed space.
+Let $`V \to M` be a smooth real vector bundle over a manifold modelled on a finite-dimensional
+space. A map $`T` on the bundle tests {name}`TauCeti.BundleTest` over $`I`, $`F`, $`V`, for instance
+a distributional section ({name}`TauCeti.BundleDistribution`), _vanishes on_ a set $`U`
+({forward}`TauCeti.BundleTest.IsVanishingOn`) if $`T(s) = 0` for every test $`s` whose closed
+support lies in $`U`. Its *support* {forward}`TauCeti.BundleTest.dsupport` $`T` is the complement of
+the union of the open sets on which it vanishes, a closed subset of $`M`. This is the manifold
+counterpart of Mathlib's {name}`Distribution.dsupport` for distributions on open subsets of a normed
+space.
 
-For an additive map on bundle tests the *localization principle* holds: `T` vanishes on the
-complement of its support (`TauCeti.BundleTest.isVanishingOn_compl_dsupport`). A test supported in
-a union of open sets on which `T` vanishes is the finite sum of its products with a smooth partition
-of unity on its compact support subordinate to these sets, and `T` vanishes on each product.
-Consequently `T s` only depends on the germ of `s` along the support of `T`
-(`TauCeti.BundleTest.map_eq_map_of_eventuallyEq`), `T` vanishes exactly when its support is empty
-(`TauCeti.BundleTest.dsupport_eq_empty_iff`), and the support of a sum lies in the union of the
-supports (`TauCeti.BundleTest.dsupport_add_subset`). The point mass `δ_x ℓ` with `ℓ ≠ 0` is
-supported exactly at `x` (`TauCeti.BundleTest.dsupport_delta`).
+For an additive map on bundle tests the _localization principle_ holds: $`T` vanishes on the
+complement of its support ({forward}`TauCeti.BundleTest.isVanishingOn_compl_dsupport`). A test
+supported in a union of open sets on which $`T` vanishes is the finite sum of its products with a
+smooth partition of unity on its compact support subordinate to these sets, and $`T` vanishes on
+each product. Consequently $`T(s)` only depends on the germ of $`s` along the support of $`T`
+({forward}`TauCeti.BundleTest.map_eq_map_of_eventuallyEq`), $`T` vanishes exactly when its support
+is empty ({forward}`TauCeti.BundleTest.dsupport_eq_empty_iff`), and the support of a sum lies in the
+union of the supports ({forward}`TauCeti.BundleTest.dsupport_add_subset`). The point mass
+$`\delta_x \mathcal{l}` with $`\mathcal{l} \ne 0` is supported exactly at $`x`
+({forward}`TauCeti.BundleTest.dsupport_delta`).
 
 ## Main declarations
 
-* `TauCeti.BundleTest.IsVanishingOn`: a map on bundle tests vanishes on a set.
-* `TauCeti.BundleTest.dsupport`: the support of a map on bundle tests, a closed set
-  (`TauCeti.BundleTest.isClosed_dsupport`), characterized by
-  `TauCeti.BundleTest.notMem_dsupport_iff`.
-* `TauCeti.BundleTest.dsupport_inter_eq_of_forall_tsupport_subset`: maps agreeing on the tests
-  supported in an open set have the same support there.
-* `TauCeti.BundleTest.dsupport_comp_of_surjective`: precomposing with a surjection between test
-  spaces that preserves closed supports does not change the support.
-* `TauCeti.BundleTest.isVanishingOn_compl_dsupport`: the localization principle, with
-  `TauCeti.BundleTest.map_eq_zero_of_disjoint_dsupport` and
-  `TauCeti.BundleTest.map_eq_map_of_eventuallyEq`.
-* `TauCeti.BundleTest.dsupport_eq_empty_iff`, `TauCeti.BundleTest.dsupport_add_subset`,
-  `TauCeti.BundleTest.dsupport_neg`, `TauCeti.BundleTest.dsupport_smul_subset`,
-  `TauCeti.BundleTest.dsupport_smul_of_ne_zero`,
-  `TauCeti.BundleTest.dsupport_comp_smulLeftCLM_subset`,
-  `TauCeti.BundleTest.dsupport_smulLeftDualCLM_subset`, `TauCeti.BundleTest.dsupport_delta_subset`
-  and `TauCeti.BundleTest.dsupport_delta`.
-* `TauCeti.BundleTest.isCompact_dsupport_smulLeftDualCLM`: the product `ρ T` has compact support
-  when `ρ` has.
-* `TauCeti.BundleTest.exists_eventually_eq_one_smulLeftDualCLM_eq_zero`: a smooth cutoff equal to
-  one near a compact set off the support of a functional kills the functional.
+* {forward}`TauCeti.BundleTest.IsVanishingOn`: a map on bundle tests vanishes on a set.
+* {forward}`TauCeti.BundleTest.dsupport`: the support of a map on bundle tests, a closed set
+  ({forward}`TauCeti.BundleTest.isClosed_dsupport`), characterized by
+  {forward}`TauCeti.BundleTest.notMem_dsupport_iff`.
+* {forward}`TauCeti.BundleTest.dsupport_inter_eq_of_forall_tsupport_subset`: maps agreeing on the
+  tests supported in an open set have the same support there.
+* {forward}`TauCeti.BundleTest.dsupport_comp_of_surjective`: precomposing with a surjection between
+  test spaces that preserves closed supports does not change the support.
+* {forward}`TauCeti.BundleTest.isVanishingOn_compl_dsupport`: the localization principle, with
+  {forward}`TauCeti.BundleTest.map_eq_zero_of_disjoint_dsupport` and
+  {forward}`TauCeti.BundleTest.map_eq_map_of_eventuallyEq`.
+* {forward}`TauCeti.BundleTest.dsupport_eq_empty_iff`,
+  {forward}`TauCeti.BundleTest.dsupport_add_subset`, {forward}`TauCeti.BundleTest.dsupport_neg`,
+  {forward}`TauCeti.BundleTest.dsupport_smul_subset`,
+  {forward}`TauCeti.BundleTest.dsupport_smul_of_ne_zero`,
+  {forward}`TauCeti.BundleTest.dsupport_comp_smulLeftCLM_subset`,
+  {forward}`TauCeti.BundleTest.dsupport_smulLeftDualCLM_subset`,
+  {forward}`TauCeti.BundleTest.dsupport_delta_subset` and
+  {forward}`TauCeti.BundleTest.dsupport_delta`.
+* {forward}`TauCeti.BundleTest.isCompact_dsupport_smulLeftDualCLM`: the product $`\rho T` has
+  compact support when $`\rho` has.
+* {forward}`TauCeti.BundleTest.exists_eventually_eq_one_smulLeftDualCLM_eq_zero`: a smooth cutoff
+  equal to one near a compact set off the support of a functional kills the functional.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §2.2 (localization and support) and §6.3 (distributions on manifolds).
 -/
 
@@ -81,12 +88,12 @@ section Zero
 
 variable [Zero W] {T T' : BundleTest I F V → W} {U U' : Set M}
 
-/-- A map `T` on bundle tests **vanishes on** a set `U` if `T s = 0` for every test `s` whose
-closed support lies in `U`. -/
+/-- A map {lean}`T` on bundle tests *vanishes on* a set {lean}`U` if $`T(s) = 0` for every test $`s`
+whose closed support lies in {lean}`U`. -/
 def IsVanishingOn (T : BundleTest I F V → W) (U : Set M) : Prop :=
   ∀ s : BundleTest I F V, closure {x | s x ≠ 0} ⊆ U → T s = 0
 
-/-- Unfolds `TauCeti.BundleTest.IsVanishingOn`. -/
+/-- Unfolds {name}`TauCeti.BundleTest.IsVanishingOn`. -/
 theorem isVanishingOn_iff :
     IsVanishingOn T U ↔ ∀ s : BundleTest I F V, closure {x | s x ≠ 0} ⊆ U → T s = 0 :=
   Iff.rfl
@@ -95,8 +102,8 @@ theorem isVanishingOn_iff :
 theorem IsVanishingOn.mono (hT : IsVanishingOn T U) (hU' : U' ⊆ U) : IsVanishingOn T U' :=
   fun s hs ↦ hT s (hs.trans hU')
 
-/-- The **support** of a map `T` on bundle tests: the complement of the union of the open sets on
-which `T` vanishes. -/
+/-- The *support* of a map {lean}`T` on bundle tests: the complement of the union of the open sets
+on which {lean}`T` vanishes. -/
 def dsupport (T : BundleTest I F V → W) : Set M :=
   (⋃₀ {U | IsOpen U ∧ IsVanishingOn T U})ᶜ
 
@@ -104,14 +111,14 @@ def dsupport (T : BundleTest I F V → W) : Set M :=
 theorem isClosed_dsupport (T : BundleTest I F V → W) : IsClosed (dsupport T) :=
   (isOpen_sUnion fun _ (hU : _ ∈ {U | IsOpen U ∧ IsVanishingOn T U}) ↦ hU.1).isClosed_compl
 
-/-- A point lies outside the support of `T` exactly when `T` vanishes on an open set containing
-it. -/
+/-- A point lies outside the support of {lean}`T` exactly when {lean}`T` vanishes on an open set
+containing it. -/
 theorem notMem_dsupport_iff {x : M} :
     x ∉ dsupport T ↔ ∃ U, IsOpen U ∧ x ∈ U ∧ IsVanishingOn T U := by
   simp only [dsupport, mem_compl_iff, not_not, mem_sUnion]
   exact ⟨fun ⟨U, ⟨hU, hTU⟩, hx⟩ ↦ ⟨U, hU, hx, hTU⟩, fun ⟨U, hU, hx, hTU⟩ ↦ ⟨U, ⟨hU, hTU⟩, hx⟩⟩
 
-/-- An open set on which `T` vanishes misses the support of `T`. -/
+/-- An open set on which {lean}`T` vanishes misses the support of {lean}`T`. -/
 theorem IsVanishingOn.disjoint_dsupport (hT : IsVanishingOn T U) (hU : IsOpen U) :
     Disjoint U (dsupport T) :=
   disjoint_compl_right_iff_subset.2 (subset_sUnion_of_mem ⟨hU, hT⟩)
@@ -122,14 +129,15 @@ theorem dsupport_zero : dsupport (0 : BundleTest I F V → W) = ∅ :=
   eq_empty_of_forall_notMem fun _ ↦ notMem_dsupport_iff.2 ⟨univ, isOpen_univ, mem_univ _,
     fun _ _ ↦ rfl⟩
 
-/-- If `T'` vanishes on every open set on which `T` vanishes, the support of `T'` lies in that of
-`T`. -/
+/-- If {lean}`T'` vanishes on every open set on which {lean}`T` vanishes, the support of {lean}`T'`
+lies in that of {lean}`T`. -/
 theorem dsupport_subset_dsupport (h : ∀ U, IsOpen U → IsVanishingOn T U → IsVanishingOn T' U) :
     dsupport T' ⊆ dsupport T :=
   compl_subset_compl.2 <| sUnion_subset_sUnion fun U hU ↦ ⟨hU.1, h U hU.1 hU.2⟩
 
-/-- Precomposing a map on bundle tests with a map `L` from the tests of another bundle over the same
-base, which does not enlarge supports, does not enlarge the support: `supp (T ∘ L) ⊆ supp T`. -/
+/-- Precomposing a map on bundle tests with a map {lean}`L` from the tests of another bundle over
+the same base, which does not enlarge supports, does not enlarge the support:
+$`\operatorname{supp}(T \circ L) \subseteq \operatorname{supp}(T)`. -/
 theorem dsupport_comp_subset_dsupport {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {V' : M → Type*} [∀ x, AddCommGroup (V' x)] [∀ x, Module ℝ (V' x)]
     [∀ x, TopologicalSpace (V' x)] [TopologicalSpace (TotalSpace F' V')]
@@ -140,8 +148,8 @@ theorem dsupport_comp_subset_dsupport {F' : Type*} [NormedAddCommGroup F'] [Norm
   compl_subset_compl.2 <| sUnion_subset_sUnion fun _ hU ↦
     ⟨hU.1, fun s hs ↦ hU.2 (L s) ((hL s).trans hs)⟩
 
-/-- If two maps on bundle tests agree on the tests supported in an open set `U`, their supports
-agree over `U`. -/
+/-- If two maps on bundle tests agree on the tests supported in an open set {lean}`U`, their
+supports agree over {lean}`U`. -/
 theorem dsupport_inter_eq_of_forall_tsupport_subset (hU : IsOpen U)
     (h : ∀ s : BundleTest I F V, closure {x | s x ≠ 0} ⊆ U → T s = T' s) :
     dsupport T ∩ U = dsupport T' ∩ U := by
@@ -158,8 +166,8 @@ theorem dsupport_inter_eq_of_forall_tsupport_subset (hU : IsOpen U)
     exact hBN s (hs.trans inter_subset_left)
   exact (key h).antisymm (key fun s hs ↦ (h s hs).symm)
 
-/-- Precomposing a map on bundle tests with a surjection `τ` from the tests of another bundle that
-preserves closed supports, such as the transport of tests along a fibrewise linear equivalence,
+/-- Precomposing a map on bundle tests with a surjection {lean}`τ` from the tests of another bundle
+that preserves closed supports, such as the transport of tests along a fibrewise linear equivalence,
 does not change its support. -/
 theorem dsupport_comp_of_surjective {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {V' : M → Type*} [∀ x, AddCommGroup (V' x)] [∀ x, Module ℝ (V' x)]
@@ -211,7 +219,7 @@ variable [FiniteDimensional ℝ E] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
   [AddCommMonoid W] {𝓕 : Type*} [FunLike 𝓕 (BundleTest I F V) W]
   [AddMonoidHomClass 𝓕 (BundleTest I F V) W] (T : 𝓕)
 
-/-- **Localization principle.** An additive map on bundle tests vanishes on the complement of its
+/-- *Localization principle.* An additive map on bundle tests vanishes on the complement of its
 support. -/
 theorem isVanishingOn_compl_dsupport : IsVanishingOn T (dsupport T)ᶜ := by
   -- By a smooth partition of unity on its compact support, a test supported off the support is a
@@ -253,8 +261,8 @@ theorem dsupport_eq_empty_iff : dsupport T = ∅ ↔ ⇑T = 0 :=
   ⟨fun h ↦ funext fun s ↦ map_eq_zero_of_disjoint_dsupport T (by simp [h]),
     fun h ↦ by rw [h, dsupport_zero]⟩
 
-/-- **The value of an additive map on bundle tests only depends on the germ of the test along
-its support.** -/
+/-- *The value of an additive map on bundle tests only depends on the germ of the test along
+its support.* -/
 theorem map_eq_map_of_eventuallyEq {W : Type*} [AddCommGroup W] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest I F V) W] [AddMonoidHomClass 𝓕 (BundleTest I F V) W] (T : 𝓕)
     {s t : BundleTest I F V} (h : ∀ᶠ x in 𝓝ˢ (dsupport T), s x = t x) : T s = T t := by
@@ -276,8 +284,8 @@ variable [FiniteDimensional ℝ E] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [Module ℝ W] [TopologicalSpace W]
   [IsTopologicalAddGroup W] [ContinuousConstSMul ℝ W] in
-/-- The support of `s ↦ T (ρ s)`, for a map `T` on bundle tests vanishing at zero and a smooth
-function `ρ`, lies in the support of `ρ` and in that of `T`. -/
+/-- The support of $`s \mapsto T(\rho s)`, for a map {lean}`T` on bundle tests vanishing at zero and
+a smooth function {lean}`ρ`, lies in the support of {lean}`ρ` and in that of {lean}`T`. -/
 theorem dsupport_comp_smulLeftCLM_subset {𝓕 : Type*} [FunLike 𝓕 (BundleTest I F V) W]
     [ZeroHomClass 𝓕 (BundleTest I F V) W] (T : 𝓕) (ρ : C^∞⟮I, M; ℝ⟯) :
     dsupport (T ∘ smulLeftCLM ρ) ⊆ tsupport ρ ∩ dsupport T := by
@@ -296,16 +304,17 @@ theorem dsupport_comp_smulLeftCLM_subset {𝓕 : Type*} [FunLike 𝓕 (BundleTes
   · rw [image_eq_zero_of_notMem_tsupport hy, zero_smul]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The support of the product `ρ T` of a functional with a smooth function lies in the support
-of `T` and in that of `ρ`. -/
+/-- The support of the product $`\rho T` of a functional with a smooth function lies in the support
+of {lean}`T` and in that of {lean}`ρ`. -/
 theorem dsupport_smulLeftDualCLM_subset (ρ : C^∞⟮I, M; ℝ⟯) (T : BundleTest I F V →L_c[ℝ] W) :
     dsupport (smulLeftDualCLM ρ T) ⊆ dsupport T ∩ tsupport ρ := by
   have h : ⇑(smulLeftDualCLM ρ T) = T ∘ smulLeftCLM ρ := funext (smulLeftDualCLM_apply ρ T)
   rw [h, inter_comm]
   exact dsupport_comp_smulLeftCLM_subset T ρ
 
-/-- **A cutoff killing a functional.** For a compact set `L` off the support of `T`, there is a
-smooth function `ρ` equal to one near `L` whose product `ρ T` with `T` vanishes. -/
+/-- *A cutoff killing a functional.* For a compact set {lean}`L` off the support of {lean}`T`, there
+is a smooth function $`\rho` equal to one near {lean}`L` whose product $`\rho T` with {lean}`T`
+vanishes. -/
 theorem exists_eventually_eq_one_smulLeftDualCLM_eq_zero (T : BundleTest I F V →L_c[ℝ] W)
     {L : Set M} (hL : IsCompact L) (hLT : L ⊆ (dsupport T)ᶜ) :
     ∃ ρ : C^∞⟮I, M; ℝ⟯, (∀ᶠ x in 𝓝ˢ L, ρ x = 1) ∧ smulLeftDualCLM ρ T = 0 := by
@@ -315,7 +324,7 @@ theorem exists_eventually_eq_one_smulLeftDualCLM_eq_zero (T : BundleTest I F V �
   exact subset_empty_iff.1 ((dsupport_smulLeftDualCLM_subset _ T).trans fun x hx ↦ hρT hx.2 hx.1)
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- The product `ρ T` of a functional with a compactly supported smooth function has compact
+/-- The product $`\rho T` of a functional with a compactly supported smooth function has compact
 support. -/
 theorem isCompact_dsupport_smulLeftDualCLM (ρ : C^∞⟮I, M; ℝ⟯) (T : BundleTest I F V →L_c[ℝ] W)
     (hρ : HasCompactSupport ρ) : IsCompact (dsupport (smulLeftDualCLM ρ T)) :=
@@ -323,7 +332,7 @@ theorem isCompact_dsupport_smulLeftDualCLM (ρ : C^∞⟮I, M; ℝ⟯) (T : Bund
     ((dsupport_smulLeftDualCLM_subset ρ T).trans inter_subset_right)
 
 omit [FiniteDimensional ℝ E] [IsTopologicalAddGroup W] [ContinuousConstSMul ℝ W] in
-/-- A point mass `δ_x ℓ` is supported in `{x}`. -/
+/-- A point mass $`\delta_x \mathcal{l}` is supported in {lean}`({x} : Set M)`. -/
 theorem dsupport_delta_subset (x : M) (ℓ : V x →L[ℝ] W) :
     dsupport (delta (I := I) (F := F) x ℓ) ⊆ {x} := fun y hy ↦ by
   by_contra hyx
@@ -331,8 +340,8 @@ theorem dsupport_delta_subset (x : M) (ℓ : V x →L[ℝ] W) :
   rw [delta_apply, Bundle.apply_eq_zero_of_notMem_closure fun h ↦ hs h rfl, map_zero]
 
 omit [IsTopologicalAddGroup W] [ContinuousConstSMul ℝ W] in
-/-- **The support of a point mass.** For a nonzero map `ℓ` on the fibre over `x`, the point mass
-`δ_x ℓ` is supported exactly at `x`. -/
+/-- *The support of a point mass.* For a nonzero map {lean}`ℓ` on the fibre over {lean}`x`, the
+point mass $`\delta_x \mathcal{l}` is supported exactly at {lean}`x`. -/
 theorem dsupport_delta {x : M} {ℓ : V x →L[ℝ] W} (hℓ : ℓ ≠ 0) :
     dsupport (delta (I := I) (F := F) x ℓ) = {x} := by
   refine Subset.antisymm (dsupport_delta_subset x ℓ) (singleton_subset_iff.2 ?_)

@@ -10,77 +10,88 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Suppor
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ExtendByZero.Topology
 public import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.ContMDiffMap.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing functionals on bundle tests
 
-Let `V → M` be a smooth real vector bundle over a Hausdorff manifold modelled on a
-finite-dimensional space, and let the open sets `U i` cover `M`. Suppose that for every `i` a
-continuous linear map `T i : TauCeti.BundleTest I F V →L_c[ℝ] W` is given on *all* bundle tests on
-`M`, with values in a locally convex space `W`, and that these maps are compatible: `T i` and `T j`
-agree on the tests supported in `U i ∩ U j`. Then there is a unique continuous linear map `S` on
-the bundle tests that agrees with `T i` on the tests supported in `U i`, for every `i`
-(`TauCeti.BundleTest.existsUnique_gluing`). Only the behaviour of `T i` on the tests supported in
-`U i` matters, so maps on all of `M` that agree on tests supported in overlaps are determined by,
-and recovered from, their local behaviour. In the language of restrictions, `S` and `T i` have the
-same restriction to `U i` (`TauCeti.BundleTest.restrictDualCLM_glue`), and a functional is
-determined by its restrictions to the members of an open cover
-(`TauCeti.BundleTest.ext_restrictDualCLM`). The cover is arbitrary: it need not be locally finite
-or countable, and `M` need not be σ-compact.
+Let $`V \to M` be a smooth real vector bundle over a Hausdorff manifold modelled on a
+finite-dimensional space, and let the open sets $`U(i)` cover $`M`. Suppose that for every $`i` a
+continuous linear map $`T(i)` (from the bundle tests {name}`TauCeti.BundleTest` with parameters
+$`I`, $`F`, $`V` to $`W`, with the topology of compact convergence) is given on _all_ bundle tests
+on $`M`, with values in a locally convex space $`W`, and that these maps are compatible: $`T(i)` and
+$`T(j)` agree on the tests supported in $`U i \cap U j`. Then there is a unique continuous linear
+map $`S` on the bundle tests that agrees with $`T(i)` on the tests supported in $`U(i)`, for every
+$`i` ({forward}`TauCeti.BundleTest.existsUnique_gluing`). Only the behaviour of $`T(i)` on the tests
+supported in $`U(i)` matters, so maps on all of $`M` that agree on tests supported in overlaps are
+determined by, and recovered from, their local behaviour. In the language of restrictions, $`S` and
+$`T(i)` have the same restriction to $`U(i)` ({forward}`TauCeti.BundleTest.restrictDualCLM_glue`),
+and a functional is determined by its restrictions to the members of an open cover
+({forward}`TauCeti.BundleTest.ext_restrictDualCLM`). The cover is arbitrary: it need not be locally
+finite or countable, and $`M` need not be σ-compact.
 
-The proof follows the Euclidean `Distribution.existsUnique_gluing`. There the maps `T i` are given
-on the tests on `U i`; here they are global maps, compared on the tests supported in `U i`.
-The glued map is
+The proof follows the Euclidean
+{name (scope := "TauCeti.Analysis.Distribution.Gluing")}`TauCeti.Distribution.existsUnique_gluing`.
+There the maps $`T(i)` are given on the tests on $`U(i)`; here they are global maps, compared on the
+tests supported in $`U(i)`. The glued map is
 
-`S s = ∑ k, T (j k) (χ k • s)`
+$`S(s) = \sum_k T(j(k))(\chi(k) \cdot s)`
 
-for finitely many smooth functions `χ k`, each supported in a member `U (j k)` of the cover, whose
-sum is one on the support of `s` (`IsCompact.exists_finite_smooth_sum_eq_one_subordinate`).
-Compatibility shows that this value does not depend on the functions `χ k`: for a second family
-`χ'`, both sums equal `∑ k, ∑ l, T (χ' l • χ k • s)`, computed on `U (j k)` or on `U (j' l)`.
-Using one family for all tests supported in a fixed compact set gives continuity for the test
-topology, through its universal property (`TauCeti.BundleTest.continuous_iff_continuous_comp`).
-Uniqueness is the localization principle (`TauCeti.BundleTest.isVanishingOn_compl_dsupport`): a
-functional vanishing on the tests supported in each `U i` has empty support
-(`TauCeti.BundleTest.eq_of_forall_tsupport_subset`).
+for finitely many smooth functions $`\chi k`, each supported in a member $`U(j(k))` of the cover,
+whose sum is one on the support of $`s`
+({name}`IsCompact.exists_finite_smooth_sum_eq_one_subordinate`). Compatibility shows that this value
+does not depend on the functions $`\chi k`: for a second family $`\chi'`, both sums equal
+$`\sum_k \sum_l T(\chi'(l) \cdot \chi(k) \cdot s)`, computed on $`U(j(k))` or on $`U(j'(l))`. Using
+one family for all tests supported in a fixed compact set gives continuity for the test topology,
+through its universal property ({name}`TauCeti.BundleTest.continuous_iff_continuous_comp`).
+Uniqueness is the localization principle ({name}`TauCeti.BundleTest.isVanishingOn_compl_dsupport`):
+a functional vanishing on the tests supported in each $`U(i)` has empty support
+({forward}`TauCeti.BundleTest.eq_of_forall_tsupport_subset`).
 
-The same gluing holds for functionals `T i` given only on the tests of `V|_{U i}`. They are
-compatible when `T i s = T j s'` whenever the tests `s` on `U i` and `s'` on `U j` extend by zero
-to the same test of `M`, or equivalently when the restrictions of `T i` and `T j` to every overlap
-`U i ⊓ U j` agree. Then they are the restrictions `TauCeti.BundleTest.restrictDualCLM` of a unique
-functional on the tests of `M` (`TauCeti.BundleTest.existsUnique_restrictDualCLM_eq`,
-`TauCeti.BundleTest.existsUnique_restrictDualCLM_eq_of_restrictDualToOpenCLM_eq`). Here the
-pieces are localized by cutoffs: `s ↦ (χ s)|_U` is a continuous linear map
-(`TauCeti.BundleTest.cutoffRestrictCLM`) for a smooth `χ` supported in `U`, and the glued value is
-`∑ k, T (i k) ((ρ k s)|_{U (i k)})` for a finite smooth partition of unity `ρ` on the support of
-`s`. For distributional sections (`TauCeti.BundleDistribution`), whose restriction
-`TauCeti.BundleDistribution.restrictCLM` also identifies the dual densities of `U i` with those of
-`M`, the same holds (`TauCeti.BundleDistribution.eq_of_forall_restrictCLM_eq`,
-`TauCeti.BundleDistribution.existsUnique_restrictCLM_eq`). This is how distributions on a
+The same gluing holds for functionals $`T(i)` given only on the tests of $`V|_{U i}`. They are
+compatible when $`T(i)(s) = T(j)(s')` whenever the tests $`s` on $`U(i)` and $`s'` on $`U(j)` extend
+by zero to the same test of $`M`, or equivalently when the restrictions of $`T(i)` and $`T(j)` to
+every overlap $`U i \sqcap U j` agree. Then they are the restrictions
+{name}`TauCeti.BundleTest.restrictDualCLM` of a unique functional on the tests of $`M`
+({forward}`TauCeti.BundleTest.existsUnique_restrictDualCLM_eq`,
+{forward}`TauCeti.BundleTest.existsUnique_restrictDualCLM_eq_of_restrictDualToOpenCLM_eq`). Here the
+pieces are localized by cutoffs: $`s \mapsto (\chi s)|_U` is a continuous linear map
+({name}`TauCeti.BundleTest.cutoffRestrictCLM`) for a smooth $`\chi` supported in $`U`, and the glued
+value is $`\sum_k T(i(k))((\rho(k)\, s)|_{U(i(k))})` for a finite smooth partition of unity $`\rho`
+on the support of $`s`. For distributional sections ({name}`TauCeti.BundleDistribution`), whose
+restriction {name}`TauCeti.BundleDistribution.restrictCLM` also identifies the dual densities of
+$`U(i)` with those of $`M`, the same holds
+({forward}`TauCeti.BundleDistribution.eq_of_forall_restrictCLM_eq`,
+{forward}`TauCeti.BundleDistribution.existsUnique_restrictCLM_eq`). This is how distributions on a
 manifold are built from local pieces, for instance from distributions defined chart by chart.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.eq_of_forall_tsupport_subset`: additive maps on bundle tests which agree on
-  the tests supported in each member of an open cover are equal.
-* `TauCeti.BundleTest.existsUnique_gluing`: compatible continuous linear maps glue to a unique
-  continuous linear map.
-* `TauCeti.BundleTest.glue`: the glued map, characterized by
-  `TauCeti.BundleTest.glue_apply_of_tsupport_subset` and `TauCeti.BundleTest.eq_glue_iff`.
-* `TauCeti.BundleTest.dsupport_glue_inter`: over `U i`, the support of the glued map is that of
-  `T i`.
-* `TauCeti.BundleTest.ext_restrictDualCLM`, `TauCeti.BundleTest.restrictDualCLM_glue`: the same
-  statements for the restrictions `TauCeti.BundleTest.restrictDualCLM` to the open sets `U i`.
-* `TauCeti.BundleTest.existsUnique_restrictDualCLM_eq`,
-  `TauCeti.BundleTest.existsUnique_restrictDualCLM_eq_of_restrictDualToOpenCLM_eq`: compatible
-  functionals on the tests of the open sets `U i` are the restrictions of a unique functional.
-* `TauCeti.BundleDistribution.eq_of_forall_restrictCLM_eq`,
-  `TauCeti.BundleDistribution.existsUnique_restrictCLM_eq`: locality and gluing of distributional
-  sections.
+* {forward}`TauCeti.BundleTest.eq_of_forall_tsupport_subset`: additive maps on bundle tests which
+  agree on the tests supported in each member of an open cover are equal.
+* {forward}`TauCeti.BundleTest.existsUnique_gluing`: compatible continuous linear maps glue to a
+  unique continuous linear map.
+* {forward}`TauCeti.BundleTest.glue`: the glued map, characterized by
+  {forward}`TauCeti.BundleTest.glue_apply_of_tsupport_subset` and
+  {forward}`TauCeti.BundleTest.eq_glue_iff`.
+* {forward}`TauCeti.BundleTest.dsupport_glue_inter`: over $`U(i)`, the support of the glued map is
+  that of $`T(i)`.
+* {forward}`TauCeti.BundleTest.ext_restrictDualCLM`,
+  {forward}`TauCeti.BundleTest.restrictDualCLM_glue`: the same statements for the restrictions
+  {name}`TauCeti.BundleTest.restrictDualCLM` to the open sets $`U(i)`.
+* {forward}`TauCeti.BundleTest.existsUnique_restrictDualCLM_eq`,
+  {forward}`TauCeti.BundleTest.existsUnique_restrictDualCLM_eq_of_restrictDualToOpenCLM_eq`:
+  compatible functionals on the tests of the open sets $`U(i)` are the restrictions of a unique
+  functional.
+* {forward}`TauCeti.BundleDistribution.eq_of_forall_restrictCLM_eq`,
+  {forward}`TauCeti.BundleDistribution.existsUnique_restrictCLM_eq`: locality and gluing of
+  distributional sections.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §2.2, Theorem 2.2.4 (gluing distributions), and §6.3 (distributions on
   manifolds).
 -/
@@ -103,7 +114,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Locality -/
 
-/-- **Locality.** Two additive maps on bundle tests are equal if they agree on the tests supported
+/-- *Locality.* Two additive maps on bundle tests are equal if they agree on the tests supported
 in each member of an open cover. -/
 theorem eq_of_forall_tsupport_subset {W : Type*} [AddCommGroup W] {𝓕 : Type*}
     [FunLike 𝓕 (BundleTest I F V) W] [AddMonoidHomClass 𝓕 (BundleTest I F V) W]
@@ -127,8 +138,9 @@ variable {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
   {T : ι → BundleTest I F V →L_c[ℝ] W}
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- For compatible maps `T i`, the value `∑ k, T (j k) (χ k • s)` does not depend on the functions
-`χ k`, supported in `U (j k)`, as long as their sum is one on the support of `s`. -/
+/-- For compatible maps $`T(i)`, the value $`\sum_k T(j(k))(\chi(k) \cdot s)` does not depend on the
+functions $`\chi k`, supported in $`U(j(k))`, as long as their sum is one on the support of
+{lean}`s`. -/
 private theorem sum_eq_sum_of_compatible
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     {n n' : ℕ} {χ : Fin n → C^∞⟮I, M; ℝ⟯} {χ' : Fin n' → C^∞⟮I, M; ℝ⟯} {j : Fin n → ι}
@@ -163,9 +175,9 @@ private theorem sum_eq_sum_of_compatible
 
 variable [IsTopologicalAddGroup W] [ContinuousSMul ℝ W] [LocallyConvexSpace ℝ W]
 
-/-- **Gluing.** Let the open sets `U i` cover `M`. Continuous linear maps `T i` on bundle tests
-which agree on the tests supported in every overlap `U i ∩ U j` are, on the tests supported in each
-`U i`, the restrictions of a unique continuous linear map on bundle tests. -/
+/-- *Gluing.* Let the open sets $`U(i)` cover {lean}`M`. Continuous linear maps $`T(i)` on bundle
+tests which agree on the tests supported in every overlap $`U i \cap U j` are, on the tests
+supported in each $`U(i)`, the restrictions of a unique continuous linear map on bundle tests. -/
 theorem existsUnique_gluing (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s) :
     ∃! S : BundleTest I F V →L_c[ℝ] W,
@@ -219,23 +231,24 @@ theorem existsUnique_gluing (hU : ⨆ i, U i = ⊤)
   exact ⟨S, hglue, fun S' hS' ↦
     eq_of_forall_tsupport_subset hU fun i s hs ↦ (hS' i s hs).trans (hglue i s hs).symm⟩
 
-/-- The continuous linear map on bundle tests glued from continuous linear maps `T i` on all bundle
-tests that agree on the tests supported in each overlap `U i ∩ U j` of an open cover `U`
-(`TauCeti.BundleTest.existsUnique_gluing`): it agrees with `T i` on the tests supported in `U i`. -/
+/-- The continuous linear map on bundle tests glued from continuous linear maps $`T(i)` on all
+bundle tests that agree on the tests supported in each overlap $`U i \cap U j` of an open cover
+{lean}`U` ({name}`TauCeti.BundleTest.existsUnique_gluing`): it agrees with $`T(i)` on the tests
+supported in $`U(i)`. -/
 def glue (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s) :
     BundleTest I F V →L_c[ℝ] W :=
   (existsUnique_gluing hU hT).exists.choose
 
-/-- The glued map agrees with `T i` on the tests supported in `U i`. -/
+/-- The glued map agrees with {lean}`T i` on the tests supported in {lean}`U i`. -/
 theorem glue_apply_of_tsupport_subset (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     (i : ι) {s : BundleTest I F V} (hs : closure {x | s x ≠ 0} ⊆ U i) :
     glue hU hT s = T i s :=
   (existsUnique_gluing hU hT).exists.choose_spec i s hs
 
-/-- A continuous linear map is the glued map exactly when it agrees with every `T i` on the tests
-supported in `U i`. -/
+/-- A continuous linear map is the glued map exactly when it agrees with every $`T(i)` on the tests
+supported in $`U(i)`. -/
 theorem eq_glue_iff (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     {S : BundleTest I F V →L_c[ℝ] W} :
@@ -244,15 +257,15 @@ theorem eq_glue_iff (hU : ⨆ i, U i = ⊤)
     fun h ↦ (existsUnique_gluing hU hT).unique h fun i _ hs ↦
       glue_apply_of_tsupport_subset hU hT i hs⟩
 
-/-- Over `U i`, the support of the glued map is the support of `T i`. -/
+/-- Over {lean}`U i`, the support of the glued map is the support of {lean}`T i`. -/
 theorem dsupport_glue_inter (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     (i : ι) : dsupport (glue hU hT) ∩ U i = dsupport (T i) ∩ U i :=
   dsupport_inter_eq_of_forall_tsupport_subset (U i).isOpen fun _ hs ↦
     glue_apply_of_tsupport_subset hU hT i hs
 
-/-- Multiplied by a smooth function supported in `U i`, the glued map is `T i` multiplied by that
-function. -/
+/-- Multiplied by a smooth function supported in {lean}`U i`, the glued map is {lean}`T i`
+multiplied by that function. -/
 theorem smulLeftDualCLM_glue (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     (i : ι) {χ : C^∞⟮I, M; ℝ⟯} (hχ : tsupport χ ⊆ U i) :
@@ -279,7 +292,7 @@ theorem ext_restrictDualCLM (hU : ⨆ i, U i = ⊤) {S S' : BundleTest I F V →
     erw [restrictDualCLM_apply, restrictDualCLM_apply] at h'
     exact h'
 
-/-- The glued map and `T i` have the same restriction to `U i`. -/
+/-- The glued map and {lean}`T i` have the same restriction to {lean}`U i`. -/
 theorem restrictDualCLM_glue (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F V), closure {x | s x ≠ 0} ⊆ U i ∩ U j → T i s = T j s)
     (i : ι) :
@@ -315,7 +328,8 @@ private theorem apply_cutoffRestrictCLM_eq
     dsimp only [ContinuousMap.coe_mk]
     rw [extendByZeroCLM_cutoffRestrictCLM, extendByZeroCLM_cutoffRestrictCLM, h])
 
-/-- Splitting a localized test along a family `σ` summing to one on the support of the test. -/
+/-- Splitting a localized test along a family {lean}`σ` summing to one on the support of the test.
+-/
 private theorem apply_cutoffRestrictCLM_eq_sum
     (hT : ∀ i j (s : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, M)) *ᵖ V))
       (s' : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, M)) *ᵖ V)),
@@ -334,9 +348,9 @@ private theorem apply_cutoffRestrictCLM_eq_sum
   exact (sum_smulLeftCLM_eq_self _ (χ := σ) fun x hx ↦
     hσ x (tsupport_smulLeftCLM_subset g s hx).2).symm
 
-/-- **Independence of the cutoffs.** For compatible functionals `T i`, the sum
-`∑ k, T (j k) ((ρ k s)|_{U (j k)})` does not depend on the family `ρ` summing to one on the
-support of `s`. -/
+/-- *Independence of the cutoffs.* For compatible functionals $`T(i)`, the sum
+$`\sum_k T(j(k))((\rho(k)\, s)|_{U(j(k))})` does not depend on the family {lean}`ρ` summing to one
+on the support of {lean}`s`. -/
 private theorem sum_cutoffRestrictCLM_eq
     (hT : ∀ i j (s : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, M)) *ᵖ V))
       (s' : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, M)) *ᵖ V)),
@@ -360,7 +374,7 @@ private theorem sum_cutoffRestrictCLM_eq
     _ = ∑ l, T (j' l) (cutoffRestrictCLM (hρ' l) s) :=
         Finset.sum_congr rfl fun l _ ↦ (apply_cutoffRestrictCLM_eq_sum hT ρ s hs (hρ' l)).symm
 
-/-- On the extension of a test `ψ` on `U i`, the glued value is `T i ψ`. -/
+/-- On the extension of a test {lean}`ψ` on {lean}`U i`, the glued value is {lean}`T i ψ`. -/
 private theorem sum_cutoffRestrictCLM_extendByZeroCLM_eq
     (hT : ∀ i j (s : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, M)) *ᵖ V))
       (s' : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U j, M)) *ᵖ V)),
@@ -387,8 +401,8 @@ private theorem sum_cutoffRestrictCLM_extendByZeroCLM_eq
 
 variable [IsTopologicalAddGroup W] [ContinuousConstSMul ℝ W]
 
-/-- Functionals agreeing on every overlap `U i ⊓ U j` agree on tests of `U i` and of `U j` that
-extend by zero to the same test of `M`. -/
+/-- Functionals agreeing on every overlap {lean}`U i ⊓ U j` agree on tests of {lean}`U i` and of
+{lean}`U j` that extend by zero to the same test of {lean}`M`. -/
 private theorem apply_eq_of_restrictDualToOpenCLM_eq
     (hT : ∀ i j, restrictDualToOpenCLM (I := I) (F := F) (V := V)
       (inf_le_left : U i ⊓ U j ≤ U i) (T i) =
@@ -410,10 +424,10 @@ private theorem apply_eq_of_restrictDualToOpenCLM_eq
   have h' := DFunLike.congr_fun (hT i j) r
   rwa [restrictDualToOpenCLM_apply, restrictDualToOpenCLM_apply, hrs, hrs'] at h'
 
-/-- **Gluing.** Let the open sets `U i` cover `M`. Continuous linear functionals `T i` on the
-bundle tests of `V|_{U i}` that agree on tests of `U i` and of `U j` extending by zero to the same
-test of `M` are the restrictions of a unique continuous linear functional on the bundle tests of
-`M`. -/
+/-- *Gluing.* Let the open sets $`U(i)` cover {lean}`M`. Continuous linear functionals $`T(i)` on
+the bundle tests of $`V|_{U i}` that agree on tests of $`U(i)` and of $`U(j)` extending by zero to
+the same test of {lean}`M` are the restrictions of a unique continuous linear functional on the
+bundle tests of {lean}`M`. -/
 theorem existsUnique_restrictDualCLM_eq [ContinuousSMul ℝ W] [LocallyConvexSpace ℝ W]
     (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j (s : BundleTest I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, M)) *ᵖ V))
@@ -469,9 +483,10 @@ theorem existsUnique_restrictDualCLM_eq [ContinuousSMul ℝ W] [LocallyConvexSpa
   exact ⟨S, hglue, fun S' hS' ↦
     ext_restrictDualCLM hU fun i ↦ (hS' i).trans (hglue i).symm⟩
 
-/-- **Gluing**, overlap form. Let the open sets `U i` cover `M`. Continuous linear functionals
-`T i` on the bundle tests of `V|_{U i}` whose restrictions to every overlap `U i ⊓ U j` agree are
-the restrictions of a unique continuous linear functional on the bundle tests of `M`. -/
+/-- *Gluing*, overlap form. Let the open sets $`U(i)` cover {lean}`M`. Continuous linear functionals
+$`T(i)` on the bundle tests of $`V|_{U i}` whose restrictions to every overlap $`U i \sqcap U j`
+agree are the restrictions of a unique continuous linear functional on the bundle tests of
+{lean}`M`. -/
 theorem existsUnique_restrictDualCLM_eq_of_restrictDualToOpenCLM_eq [ContinuousSMul ℝ W]
     [LocallyConvexSpace ℝ W] (hU : ⨆ i, U i = ⊤)
     (hT : ∀ i j, restrictDualToOpenCLM (I := I) (F := F) (V := V)
@@ -501,8 +516,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   {ι : Type*} {U : ι → Opens M}
 
-/-- **Locality of distributional sections.** Two distributional sections of `V` with the same
-restrictions to every member of an open cover of `M` are equal. -/
+/-- *Locality of distributional sections.* Two distributional sections of {lean}`V` with the same
+restrictions to every member of an open cover of {lean}`M` are equal. -/
 theorem eq_of_forall_restrictCLM_eq (hU : ⨆ i, U i = ⊤) {T T' : BundleDistribution I M F V}
     (h : ∀ i, restrictCLM (I := I) (F := F) (V := V) (U := U i) T =
       restrictCLM (I := I) (F := F) (V := V) (U := U i) T') :
@@ -514,9 +529,10 @@ theorem eq_of_forall_restrictCLM_eq (hU : ⨆ i, U i = ⊤) {T T' : BundleDistri
   have hs := DFunLike.congr_fun (h i) s
   rwa [restrictCLM_apply_eq_restrictDualCLM, restrictCLM_apply_eq_restrictDualCLM] at hs
 
-/-- **Gluing of distributional sections.** Let the open sets `U i` cover `M`. Distributional
-sections `T i` of `V|_{U i}` that agree on dual-density tests of `U i` and of `U j` extending by
-zero to the same test of `M` are the restrictions of a unique distributional section of `V`. -/
+/-- *Gluing of distributional sections.* Let the open sets $`U(i)` cover {lean}`M`. Distributional
+sections $`T(i)` of $`V|_{U i}` that agree on dual-density tests of $`U(i)` and of $`U(j)` extending
+by zero to the same test of {lean}`M` are the restrictions of a unique distributional section of
+{lean}`V`. -/
 theorem existsUnique_restrictCLM_eq (hU : ⨆ i, U i = ⊤)
     {T : ∀ i,
       BundleDistribution I (U i) F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U i, M)) *ᵖ V)}

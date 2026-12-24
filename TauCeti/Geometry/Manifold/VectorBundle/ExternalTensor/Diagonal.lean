@@ -12,36 +12,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The external tensor product along the diagonal
 
-Let `V` and `W` be finite-rank vector bundles over a manifold `M`, and let
-`Δ : M → M × M`, `x ↦ (x, x)`, be the diagonal, smooth for the Euclidean product model
-`I.prodWithLp I` (`TauCeti.diagonalWithLp`). The pullback `Δ*(V ⊠ W)` of the external tensor
-product and the tensor product bundle `V ⊗ W` are bundles over `M` with the same fibre
-`V x ⊗ W x` over `x`. This file shows that the identity of these fibres
-(`TauCeti.ExternalTensor.diagonalEquiv`) is a `C^n` section of the Hom bundle from `Δ*(V ⊠ W)`
-to `V ⊗ W` (`TauCeti.ExternalTensor.contMDiff_diagonalEquiv`), and so is its inverse. In the
-trivializations induced by trivializations `t` of `V` and `t'` of `W`, both bundles read a pure
-tensor `v ⊗ w` as `t v ⊗ t' w`, so the identification has identity coordinates.
+Let $`V` and $`W` be finite-rank vector bundles over a manifold $`M`, and let
+$`\Delta : M \to M \times M`, $`x \mapsto (x, x)`, be the diagonal, smooth for the Euclidean product
+model {name}`ModelWithCorners.prodWithLp` of $`I` with $`I` ({name}`TauCeti.diagonalWithLp`). The
+pullback $`\Delta\cdot(V \boxtimes W)` of the external tensor product and the tensor product bundle
+$`V \otimes W` are bundles over $`M` with the same fibre $`V x \otimes W x` over $`x`. This file
+shows that the identity of these fibres ({forward}`TauCeti.ExternalTensor.diagonalEquiv`) is a
+$`C^n` section of the Hom bundle from $`\Delta\cdot(V \boxtimes W)` to $`V \otimes W`
+({forward}`TauCeti.ExternalTensor.contMDiff_diagonalEquiv`), and so is its inverse. In the
+trivializations induced by trivializations $`t` of $`V` and $`t'` of $`W`, both bundles read a pure
+tensor $`v \otimes w` as $`t v \otimes t' w`, so the identification has identity coordinates.
 
 A smooth section of a Hom bundle acts on distributional sections
-(`TauCeti.BundleDistribution.mapCLM`). Through this identification, the pullback along the
-diagonal of the external tensor product `S ⊠ T` of distributional sections of `V` and `W`, a
-distributional section of `Δ*(V ⊠ W)`, is compared with their product, a distributional section of
-`V ⊗ W` (`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Product.BundleDiagonal`).
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundleMap")}`TauCeti.BundleDistribution.mapCLM`).
+Through this identification, the pullback along the diagonal of the external tensor product
+$`S \boxtimes T` of distributional sections of $`V` and $`W`, a distributional section of
+$`\Delta\cdot(V \boxtimes W)`, is compared with their product, a distributional section of
+$`V \otimes W`
+({module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.Product.BundleDiagonal`).
 
 ## Main declarations
 
-* `TauCeti.ExternalTensor.diagonalEquiv`: the identification `(Δ*(V ⊠ W))_x ≃ V x ⊗ W x`.
-* `TauCeti.ExternalTensor.contMDiff_diagonalEquiv`,
-  `TauCeti.ExternalTensor.contMDiff_diagonalEquiv_symm`: it and its inverse are `C^n` sections of
-  the Hom bundles.
+* {forward}`TauCeti.ExternalTensor.diagonalEquiv`: the identification
+  $`(\Delta\cdot(V \boxtimes W))_x \simeq V x \otimes W x`.
+* {forward}`TauCeti.ExternalTensor.contMDiff_diagonalEquiv`,
+  {forward}`TauCeti.ExternalTensor.contMDiff_diagonalEquiv_symm`: it and its inverse are $`C^n`
+  sections of the Hom bundles.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds* (2nd ed.), Chapter 10 (pullbacks and tensor
+* J. M. Lee, _Introduction to Smooth Manifolds_ (2nd ed.), Chapter 10 (pullbacks and tensor
   products of vector bundles).
 -/
 
@@ -67,10 +74,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {n :
 
 omit [CompleteSpace 𝕜] [∀ x, TopologicalSpace (V x)] [∀ x, TopologicalSpace (W x)] in
 variable (I V W) in
-/-- **The external tensor product restricted to the diagonal.** The fibre at `x` of the pullback
-`Δ*(V ⊠ W)` of the external tensor product along the diagonal `Δ : x ↦ (x, x)` is
-`(V ⊠ W)_{(x, x)} = V x ⊗ W x`, the fibre at `x` of the tensor product bundle `V ⊗ W`. Both carry
-their module topology, so the identity is a continuous linear equivalence. -/
+/-- *The external tensor product restricted to the diagonal.* The fibre at {lean}`x` of the pullback
+$`\Delta\cdot(V \boxtimes W)` of the external tensor product along the diagonal
+$`\Delta : x \mapsto (x, x)` is $`(V \boxtimes W)_{(x, x)} = V x \otimes W x`, the fibre at
+{lean}`x` of the tensor product bundle $`V \otimes W`. Both carry their module topology, so the
+identity is a continuous linear equivalence. -/
 def diagonalEquiv (x : M) :
     ((ContinuousMap.ofClass (diagonalWithLp I M)) *ᵖ (ExternalTensor 𝕜 V W)) x ≃L[𝕜]
       V x ⊗[𝕜] W x where
@@ -80,7 +88,8 @@ def diagonalEquiv (x : M) :
 
 omit [CompleteSpace 𝕜] [∀ x, TopologicalSpace (V x)] [∀ x, TopologicalSpace (W x)] in
 variable (I V W) in
-/-- The identification of the fibres of `Δ*(V ⊠ W)` and of `V ⊗ W` keeps every vector. -/
+/-- The identification of the fibres of $`\Delta\cdot(V \boxtimes W)` and of $`V \otimes W` keeps
+every vector. -/
 theorem diagonalEquiv_apply (x : M)
     (z : ((ContinuousMap.ofClass (diagonalWithLp I M)) *ᵖ (ExternalTensor 𝕜 V W)) x) :
     diagonalEquiv I V W x z = z :=
@@ -88,14 +97,15 @@ theorem diagonalEquiv_apply (x : M)
 
 omit [CompleteSpace 𝕜] [∀ x, TopologicalSpace (V x)] [∀ x, TopologicalSpace (W x)] in
 variable (I V W) in
-/-- The inverse identification of the fibres of `V ⊗ W` and of `Δ*(V ⊠ W)` keeps every vector. -/
+/-- The inverse identification of the fibres of $`V \otimes W` and of $`\Delta\cdot(V \boxtimes W)`
+keeps every vector. -/
 theorem diagonalEquiv_symm_apply (x : M) (z : V x ⊗[𝕜] W x) :
     (diagonalEquiv I V W x).symm z = z :=
   (rfl)
 
-/-- Over the base sets of the preferred trivializations of `V` and `W` at `a`, the preferred
-trivializations at `a` of `V ⊗ W` and of `Δ*(V ⊠ W)` give a vector the same coordinates: both
-read a pure tensor `v ⊗ w` as `t v ⊗ t' w`. -/
+/-- Over the base sets of the preferred trivializations of {lean}`V` and {lean}`W` at {lean}`a`, the
+preferred trivializations at {lean}`a` of $`V \otimes W` and of $`\Delta\cdot(V \boxtimes W)` give a
+vector the same coordinates: both read a pure tensor $`v \otimes w` as $`t v \otimes t' w`. -/
 private theorem snd_trivializationAt_tensorProduct_eq (a : M) {x : M}
     (hx : x ∈ (trivializationAt F V a).baseSet ∩ (trivializationAt F' W a).baseSet)
     (z : ((ContinuousMap.ofClass (diagonalWithLp I M)) *ᵖ (ExternalTensor 𝕜 V W)) x) :
@@ -150,11 +160,12 @@ private theorem snd_trivializationAt_tensorProduct_eq (a : M) {x : M}
   exact LinearMap.congr_fun (TensorProduct.ext' fun v w ↦ ((congrFun hT _).trans
     ((hL v w).trans ((hR v w).symm.trans (congrFun hS _).symm)))) z
 
-/-- **The identification of `Δ*(V ⊠ W)` with `V ⊗ W` is `C^n`**: the identities
-`(Δ*(V ⊠ W))_x = V x ⊗ W x` form a `C^n` section of the Hom bundle from `Δ*(V ⊠ W)` to `V ⊗ W`,
-for every `n` and with no smoothness assumption on `V` and `W`. In the trivializations induced by
-trivializations `t` of `V` and `t'` of `W`, both bundles read a pure tensor `v ⊗ w` as
-`t v ⊗ t' w`, so the identification has identity coordinates. -/
+/-- *The identification of $`\Delta\cdot(V \boxtimes W)` with $`V \otimes W` is $`C^n`*: the
+identities $`(\Delta\cdot(V \boxtimes W))_x = V x \otimes W x` form a $`C^n` section of the Hom
+bundle from $`\Delta\cdot(V \boxtimes W)` to $`V \otimes W`, for every {lean}`n` and with no
+smoothness assumption on {lean}`V` and {lean}`W`. In the trivializations induced by trivializations
+$`t` of {lean}`V` and $`t'` of {lean}`W`, both bundles read a pure tensor $`v \otimes w` as
+$`t v \otimes t' w`, so the identification has identity coordinates. -/
 theorem contMDiff_diagonalEquiv :
     ContMDiff I (I.prod 𝓘(𝕜, ProjectiveTensor 𝕜 F F' →L[𝕜] ProjectiveTensor 𝕜 F F')) n
       (fun x ↦ TotalSpace.mk' (ProjectiveTensor 𝕜 F F' →L[𝕜] ProjectiveTensor 𝕜 F F')
@@ -172,8 +183,9 @@ theorem contMDiff_diagonalEquiv :
     Trivialization.symmL_apply _ hx₁, Trivialization.apply_mk_symm _ hx₁,
     ContinuousLinearMap.id_apply]
 
-/-- The inverse identification of `V ⊗ W` with `Δ*(V ⊠ W)`
-(`TauCeti.ExternalTensor.contMDiff_diagonalEquiv`) is a `C^n` section of the Hom bundle as well. -/
+/-- The inverse identification of $`V \otimes W` with $`\Delta\cdot(V \boxtimes W)`
+({name}`TauCeti.ExternalTensor.contMDiff_diagonalEquiv`) is a $`C^n` section of the Hom bundle as
+well. -/
 theorem contMDiff_diagonalEquiv_symm :
     ContMDiff I (I.prod 𝓘(𝕜, ProjectiveTensor 𝕜 F F' →L[𝕜] ProjectiveTensor 𝕜 F F')) n
       (fun x ↦ TotalSpace.mk' (ProjectiveTensor 𝕜 F F' →L[𝕜] ProjectiveTensor 𝕜 F F')

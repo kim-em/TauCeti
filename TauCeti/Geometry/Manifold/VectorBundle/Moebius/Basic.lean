@@ -10,13 +10,17 @@ public import TauCeti.Topology.VectorBundle.Coordinates
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth Möbius line bundle
 
-The locally constant transitions of `moebiusCore` define a smooth vector bundle
-(`instIsContMDiffMoebiusCore`). The chart angles from the topological bundle API are smooth
-on their chart domains (`contMDiffAt_moebiusAngle`).
+The locally constant transitions of {forward_lean (ns := TauCeti)}`moebiusCore` define a smooth
+vector bundle ({forward (full := TauCeti.instIsContMDiffMoebiusCore)}`instIsContMDiffMoebiusCore`).
+The chart angles from the topological bundle API are smooth on their chart domains
+({forward (full := TauCeti.contMDiffAt_moebiusAngle)}`contMDiffAt_moebiusAngle`).
 -/
 
 public noncomputable section

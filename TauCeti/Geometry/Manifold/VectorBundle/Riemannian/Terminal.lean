@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Topology
 import TauCeti.Topology.UniformSpace.UniformConvergence.Terminal
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Terminal convergence of evolving Riemannian metrics
 
@@ -16,7 +18,7 @@ Compact convergence of the actual coordinate derivatives of evolving smooth Riem
 before a terminal time extends through that time if the limit metric curve is left-continuous
 and the time derivatives of the coordinate jets have eventual compact-local bounds. The mean
 value theorem supplies the time-Lipschitz estimates, and the same filter converges at every time
-in the native chart `C^k` topology. In particular `k = ⊤` controls every spatial derivative.
+in the native chart $`C^k` topology. In particular $`k = \top` controls every spatial derivative.
 
 These are the terminal coordinate-jet conclusions used after selecting an interior limit in
 pointed compactness of ancient flows. The metrics are native tangent-bundle metrics on a common
@@ -25,7 +27,7 @@ from the Ricci-flow equation are separate steps.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.64.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.64.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -95,7 +97,7 @@ theorem tendstoUniformlyOn_iteratedFDeriv_chartMetric_Iic_prod (x : M) (m : ℕ)
   exact (convex_Icc a b).lipschitzOnWith_of_nnNorm_derivWithin_le (hi z hz).1 (hi z hz).2
 
 /-- Interior convergence of metric jets, left-continuity of the limiting metric curve, and
-compact-local time derivative bounds imply convergence in the native chart `C^k` topology at
+compact-local time derivative bounds imply convergence in the native chart $`C^k` topology at
 every time up to the terminal time. The filter, and hence a selected subsequence, is preserved. -/
 theorem tendsto_chartCk_of_interior_of_bound_timeDeriv (k : ℕ∞) :
     withMetricOperatorNorms E in

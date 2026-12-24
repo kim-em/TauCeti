@@ -13,53 +13,60 @@ import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.VectorBundle.Section.FrameCover
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.WeakWhitney.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart and section topologies on smooth metrics
 
-A native smooth metric `g` on a manifold without boundary is a smooth section
-`g.toSymmetricSection` of `Sym²(T*M)`. There are two descriptions of its Cᵏ topology:
-compact convergence of chart Gram matrices and their derivatives through order `k`, and the
-subspace topology obtained by regarding its symmetric tensor as a Cᵏ section with the compact
+A native smooth metric $`g` on a manifold without boundary is a smooth section
+{name (full := Bundle.ContMDiffRiemannianMetric.toSymmetricSection)}`toSymmetricSection` $`g` of
+$`\operatorname{Sym}^2(T\cdot M)`. There are two descriptions of its Cᵏ topology: compact
+convergence of chart Gram matrices and their derivatives through order $`k`, and
+the subspace topology obtained by regarding its symmetric tensor as a Cᵏ section with the compact
 derivative topology of any covering system of smooth frames.
 
-These agree for every finite `k`, and for `k = ∞`
-(`Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced_ofLE`). In finite order this
-identifies `chartCkTopology` with `frameCkTopology`. Thus, in particular, C² continuity and
-openness statements about scalar curvature in chart coordinates apply to the finite-order
-section topology on the same smooth-metric carrier. The comparison needs no compactness or
-countability assumption on the manifold.
+These agree for every finite $`k`, and for $`k = \infty`
+({forward}`Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced_ofLE`). In finite order this
+identifies {name (full := Bundle.ContMDiffRiemannianMetric.chartCkTopology)}`chartCkTopology` with
+{name (full := Bundle.ContMDiffRiemannianMetric.frameCkTopology)}`frameCkTopology`. Thus, in
+particular, C² continuity and openness statements about scalar curvature in chart coordinates apply
+to the finite-order section topology on the same smooth-metric carrier. The comparison needs no
+compactness or countability assumption on the manifold.
 
-In the trivialization of `Sym²(T*M)` induced by a chart, the section coordinates are the
-chart metric composed with that chart. Composition by the chart and its inverse is continuous
-in each compact derivative topology, giving the comparison without choosing a basis.
+In the trivialization of $`\operatorname{Sym}^2(T\cdot M)` induced by a chart, the section
+coordinates are the chart metric composed with that chart. Composition by the chart and its inverse
+is continuous in each compact derivative topology, giving the comparison without choosing a basis.
 
-In smooth regularity, `toSymmetricSection` embeds the metrics into smooth symmetric tensor
-sections. On a compact manifold its image, the metric cone, is open, giving an open embedding.
-In finite regularity the comparison is only with the subspace of smooth metrics inside Cᵏ
-metrics; it does not assert that smooth sections are open among Cᵏ sections.
+In smooth regularity,
+{name (full := Bundle.ContMDiffRiemannianMetric.toSymmetricSection)}`toSymmetricSection` embeds the
+metrics into smooth symmetric tensor sections. On a compact manifold its image, the metric cone, is
+open, giving an open embedding. In finite regularity the comparison is only with the subspace of
+smooth metrics inside Cᵏ metrics; it does not assert that smooth sections are open among Cᵏ
+sections.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced_ofLE`: the chart Cᵏ topology is
-  induced from the section topology on Cᵏ metrics, for `k : ℕ∞`.
-* `Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_frameCkTopology`: the finite-order chart
-  and section topologies on the fixed smooth-metric carrier coincide.
-* `Bundle.ContMDiffRiemannianMetric.chartC2Topology_eq_frameCkTopology`: the C² comparison
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_induced_ofLE`: the chart Cᵏ topology
+  is induced from the section topology on Cᵏ metrics, for $`k` in {name}`ENat`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_frameCkTopology`: the finite-order
+  chart and section topologies on the fixed smooth-metric carrier coincide.
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartC2Topology_eq_frameCkTopology`: the C² comparison
   directly in terms of the chart C² topology.
-* `Bundle.ContMDiffRiemannianMetric.chartCInftyTopology_eq_frameTopology`: the smooth chart
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartCInftyTopology_eq_frameTopology`: the smooth chart
   and section topologies coincide without forgetting regularity.
-* `Bundle.ContMDiffRiemannianMetric.isEmbedding_toSymmetricSection_chartCInfty`: the smooth
+* {forward}`Bundle.ContMDiffRiemannianMetric.isEmbedding_toSymmetricSection_chartCInfty`: the smooth
   section map is an embedding.
-* `Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_chartCInfty`: on a compact
-  manifold it is an open embedding.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_chartCInfty`: on a
+  compact manifold it is an open embedding.
 
 ## References
 
-* R. Hamilton, *The inverse function theorem of Nash and Moser*, Bull. Amer. Math. Soc. 7 (1982),
+* R. Hamilton, _The inverse function theorem of Nash and Moser_, Bull. Amer. Math. Soc. 7 (1982),
   Part I, Example 1.1.5, for the space of metrics as an open subset of the Fréchet space of smooth
   symmetric sections.
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for compact derivative topologies.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for compact derivative topologies.
 -/
 
 open Bundle Set Topology TopologicalSpace TauCeti TauCeti.Manifold
@@ -86,8 +93,8 @@ private local instance : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- In the trivialization of `Sym²(T*M)` at `x₀`, the section of a metric has the coordinates of
-the metric in the tangent trivialization at `x₀`. -/
+/-- In the trivialization of $`\operatorname{Sym}^2(T\cdot M)` at {lean}`x₀`, the section of a
+metric has the coordinates of the metric in the tangent trivialization at {lean}`x₀`. -/
 theorem coe_trivializationAt_toSymmetricSection_snd
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) {x₀ x : M}
     (hx : x ∈ (chartAt H x₀).source) :
@@ -101,9 +108,9 @@ theorem coe_trivializationAt_toSymmetricSection_snd
   rw [g.toNondegenerateMetric.inCoordinates_apply x₀ hx' v w]
   simp [trivializationAt_symmetricBilinearMaps_apply, Trivialization.symmL_apply _ hx']
 
-/-! ### The chart cover of `Sym²(T*M)` -/
+/-! ### The chart cover of $`\operatorname{Sym}^2(T\cdot M)` -/
 
-/-- The trivialization of `Sym²(T*M)` at `x₀`. -/
+/-- The trivialization of $`\operatorname{Sym}^2(T\cdot M)` at {lean}`x₀`. -/
 private abbrev symTriv (x₀ : M) :
     Trivialization (symmetricBilinearMaps ℝ E ℝ)
       (π (symmetricBilinearMaps ℝ E ℝ)
@@ -133,7 +140,7 @@ private theorem coe_chartTargetHomeomorph_apply (x₀ : M) (z : (extChartAt I x�
     (chartTargetHomeomorph x₀ z : E) = z :=
   (rfl)
 
-/-- The frame coordinates of the section of a metric in the trivialization at `x₀`. -/
+/-- The frame coordinates of the section of a metric in the trivialization at {lean}`x₀`. -/
 private def symFrameCoordinates (k : ℕ∞)
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (x₀ : M) :
     C^((k : ℕ∞ω))⟮I, chartSourceOpens H x₀; 𝓘(ℝ, symmetricBilinearMaps ℝ E ℝ),
@@ -141,7 +148,7 @@ private def symFrameCoordinates (k : ℕ∞)
   (symTriv (I := I) x₀).frameCoordinates (chartSourceOpens_subset_baseSet x₀)
     (g.ofLE (m := (k : ℕ∞ω)) (by exact_mod_cast le_top)).toSymmetricSection
 
-/-- The chart metric at `x₀`, as a Cᵏ map on the chart target with symmetric values. -/
+/-- The chart metric at {lean}`x₀`, as a Cᵏ map on the chart target with symmetric values. -/
 private def symChartMetric (k : ℕ∞)
     (g : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)) (x₀ : M) :
     C^((k : ℕ∞ω))⟮𝓘(ℝ, E), extChartTargetOpens I x₀; 𝓘(ℝ, symmetricBilinearMaps ℝ E ℝ),
@@ -342,7 +349,8 @@ theorem chartCInftyTopology_eq_frameTopology [LocallyCompactSpace E]
     chartCkTopology_eq_induced_ofLE (I := I) ⊤ e U hU hcover
 
 /-- The section of a metric embeds the smooth metrics with the chart C∞ topology into the smooth
-sections of `Sym²(T*M)` with the compact derivative topology of any covering frame system. -/
+sections of $`\operatorname{Sym}^2(T\cdot M)` with the compact derivative topology of any covering
+frame system. -/
 theorem isEmbedding_toSymmetricSection_chartCInfty [LocallyCompactSpace E]
     {ι : Type*}
     (e : ι → Trivialization (symmetricBilinearMaps ℝ E ℝ)
@@ -361,9 +369,9 @@ theorem isEmbedding_toSymmetricSection_chartCInfty [LocallyCompactSpace E]
     (frameTopology_eq_induced_toSymmetricSection (IB := I) (n := ∞) e U hU)⟩,
     toSymmetricSection_injective⟩
 
-/-- On a compact manifold the smooth metrics with the chart C∞ topology form an open subspace of
-the smooth sections of `Sym²(T*M)`, with the compact derivative topology of any covering frame
-system. -/
+/-- On a compact manifold the smooth metrics with the chart C∞ topology form an open subspace of the
+smooth sections of $`\operatorname{Sym}^2(T\cdot M)`, with the compact derivative topology of any
+covering frame system. -/
 theorem isOpenEmbedding_toSymmetricSection_chartCInfty [FiniteDimensional ℝ E] [CompactSpace M]
     {ι : Type*}
     (e : ι → Trivialization (symmetricBilinearMaps ℝ E ℝ)

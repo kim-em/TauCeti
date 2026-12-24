@@ -16,86 +16,97 @@ import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.MaximumPrinciple
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Topology.VectorBundle.DiscSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian of a homomorphism and Hamilton's maximum principle
 
-Let `∇'` and `∇` be smooth connections on vector bundles `V'` and `V` over a Riemannian manifold,
-with `V'` of finite rank, and give `Hom(V', V)` the induced connection
-(`CovariantDerivative.hom`). For a smooth homomorphism `A : V' → V` and a smooth section `s` of
-`V'`, tracing the Leibniz rule for the second covariant derivative
-(`CovariantDerivative.secondCovariantDerivative_clm_apply`) gives
+Let $`\nabla'` and $`\nabla` be smooth connections on vector bundles $`V'` and $`V` over a
+Riemannian manifold, with $`V'` of finite rank, and give $`\operatorname{Hom}(V', V)` the induced
+connection ({name}`CovariantDerivative.hom`). For a smooth homomorphism $`A : V' \to V` and a smooth
+section $`s` of $`V'`, tracing the Leibniz rule for the second covariant derivative
+({name}`CovariantDerivative.secondCovariantDerivative_clm_apply`) gives
 
-`∇*∇(A s) = (∇*∇A) s - 2 ∑ᵢ (∇_{eᵢ} A)(∇'_{eᵢ} s) + A (∇'*∇' s)`
+$`\nabla^*\nabla(A(s)) = (\nabla^*\nabla A)(s) - 2 \sum_i (\nabla_{e_i} A)(\nabla'_{e_i} s) + A(\nabla'^*\nabla' s)`
 
-for every orthonormal basis `eᵢ` of the tangent space
-(`CovariantDerivative.roughLaplacian_clm_apply`). The same rule for a composition of
-homomorphisms `C : V'' → V'` and `B : V' → V` reads
-`∇*∇(B ∘ C) = (∇*∇B) ∘ C - 2 ∑ᵢ (∇_{eᵢ} B) ∘ (∇_{eᵢ} C) + B ∘ (∇*∇C)`
-(`CovariantDerivative.roughLaplacian_clm_comp`). So the commutator of the rough Laplacian with a
-bundle map is a first-order operator whose coefficients are the first two covariant derivatives of
-the map. For normed fibres this bounds it pointwise
-(`CovariantDerivative.norm_roughLaplacian_clm_apply_sub_le`):
+for every orthonormal basis $`e_i` of the tangent space
+({forward}`CovariantDerivative.roughLaplacian_clm_apply`). The same rule for a composition of
+homomorphisms $`C : V'' \to V'` and $`B : V' \to V` reads
+$`\nabla^*\nabla(B \circ C) = (\nabla^*\nabla B) \circ C - 2 \sum_i (\nabla_{e_i} B) \circ (\nabla_{e_i} C) + B \circ (\nabla^*\nabla C)`
+({forward}`CovariantDerivative.roughLaplacian_clm_comp`). So the commutator of the rough Laplacian
+with a bundle map is a first-order operator whose coefficients are the first two covariant
+derivatives of the map. For normed fibres this bounds it pointwise
+({forward}`CovariantDerivative.norm_roughLaplacian_clm_apply_sub_le`):
 
-`|∇*∇(A s) - A (∇'*∇' s)| ≤ |∇*∇A| |s| + 2 n |∇A| |∇'s|`,  `n = dim M`.
+$`|\nabla^*\nabla(A(s)) - A(\nabla'^*\nabla' s)| \le |\nabla^*\nabla A|\,|s| + 2 n\,|\nabla A|\,|\nabla' s|`,
+$`n = \dim M`.
 
-For instance, if `A` is a field of projections that is not parallel, the rough Laplacian of a
-section of its image need not lie in the image; this estimate controls the defect by `|s|` and
-`|∇'s|` alone.
+For instance, if $`A` is a field of projections that is not parallel, the rough Laplacian of a
+section of its image need not lie in the image; this estimate controls the defect by $`|s|` and
+$`|\nabla's|` alone.
 
-For an endomorphism field `A` of a Riemannian bundle `V` with a metric connection, and a section
-`s` with `∇s (x) = 0`, the Laplace–Beltrami operator `Δ = div ∘ grad` of `⟪A s, s⟫` at `x` is
+For an endomorphism field $`A` of a Riemannian bundle $`V` with a metric connection, and a section
+$`s` with $`\nabla s (x) = 0`, the Laplace–Beltrami operator
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` of $`\langle A(s), s \rangle` at $`x` is
 
-`Δ ⟪A s, s⟫ = -⟪(∇*∇A) s, s⟫ - ⟪A ∇*∇s, s⟫ - ⟪A s, ∇*∇s⟫`
+$`\Delta \langle A(s), s \rangle = -\langle (\nabla^*\nabla A)(s), s \rangle - \langle A(\nabla^*\nabla s), s \rangle - \langle A(s), \nabla^*\nabla s \rangle`
 
-(`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_inner_clm_apply_of_cov_eq_zero`). If
-moreover `A x` is symmetric with eigenvector `s x` of eigenvalue `c`, and `⟪A s, s⟫ ≥ c |s|²`
-near `x` with equality at `x`, then `Δ (c |s|²) ≤ Δ ⟪A s, s⟫` at `x`, and the two terms in
-`∇*∇s` cancel against `c Δ |s|²`. What remains is the sign `⟪(∇*∇A) s, s⟫ ≤ 0` at `x`
-(`CovariantDerivative.IsMetricCompatible.inner_roughLaplacian_hom_apply_nonpos`).
+({forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_inner_clm_apply_of_cov_eq_zero`).
+If moreover $`A(x)` is symmetric with eigenvector $`s(x)` of eigenvalue $`c`, and
+$`\langle A(s), s \rangle \ge c |s|^2` near $`x` with equality at $`x`, then
+$`\Delta (c |s|^2) \le \Delta \langle A(s), s \rangle` at $`x`, and the two terms in
+$`\nabla\cdot\nabla s` cancel against $`c \Delta |s|^2`. What remains is the sign
+$`\langle (\nabla^*\nabla A)(s), s \rangle \le 0` at $`x`
+({forward}`CovariantDerivative.IsMetricCompatible.inner_roughLaplacian_hom_apply_nonpos`).
 
-This is the key step of **Hamilton's maximum principle for symmetric tensors**. On a compact
-boundaryless Riemannian manifold, let `A` be a smooth field of symmetric endomorphisms of the
-tangent bundle. The quadratic form `⟪A v, v⟫` attains its minimum `m` on the compact unit tangent
-bundle at some unit vector `v ∈ T_x M`, which is then an eigenvector of `A x` for its least
-eigenvalue `m`; by `TauCeti.Manifold.exists_contMDiff_apply_eq_and_leviCivitaConnection_eq_zero`
-it extends to a smooth vector field parallel at `x`. Hence, if `⟪(∇*∇A) v, v⟫ > 0` at every such
-minimizing unit vector whose value is below `-C`, then `A ≥ -C`, that is
-`-C |u|² ≤ ⟪A u, u⟫` for every tangent vector `u`
-(`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`). The least eigenvalue
-of `A` is never differentiated, so crossings of eigenvalues cause no difficulty.
+This is the key step of *Hamilton's maximum principle for symmetric tensors*. On a compact
+boundaryless Riemannian manifold, let $`A` be a smooth field of symmetric endomorphisms of the
+tangent bundle. The quadratic form $`\langle A(v), v \rangle` attains its minimum $`m` on the
+compact unit tangent bundle at some unit vector $`v \in T_x M`, which is then an eigenvector of
+$`A(x)` for its least eigenvalue $`m`; by
+{name}`TauCeti.Manifold.exists_contMDiff_apply_eq_and_leviCivitaConnection_eq_zero` it extends to a
+smooth vector field parallel at $`x`. Hence, if $`\langle (\nabla^*\nabla A)(v), v \rangle > 0` at
+every such minimizing unit vector whose value is below $`-C`, then $`A \ge -C`, that is
+$`-C |u|^2 \le \langle A(u), u \rangle` for every tangent vector $`u`
+({forward}`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`). The least
+eigenvalue of $`A` is never differentiated, so crossings of eigenvalues cause no difficulty.
 
-`TauCeti.Manifold.forall_le_apply_self_of_laplaceBeltrami_neg` is the version for a family of
-bilinear forms on one fixed vector space, where `Δ` acts on the coefficients. The version here
-is intrinsic: the hypothesis is stated with the rough Laplacian of `A` for the connection induced
-by the Levi-Civita connection, as it is computed from Weitzenböck formulas. In Taubes's analysis
-of the large-parameter Seiberg–Witten equations on a symplectic four-manifold, `A` is the
-Hermitian part of the curvature of the connection on the twisting line, viewed as an endomorphism
-through the metric, and the lower bound `A ≥ -C` gives the refined bound on the anti-self-dual
-curvature (`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le`).
+{name}`TauCeti.Manifold.forall_le_apply_self_of_laplaceBeltrami_neg` is the version for a family of
+bilinear forms on one fixed vector space, where $`\Delta` acts on the coefficients. The version here
+is intrinsic: the hypothesis is stated with the rough Laplacian of $`A` for the connection induced
+by the Levi-Civita connection, as it is computed from Weitzenböck formulas. In Taubes's analysis of
+the large-parameter Seiberg–Witten equations on a symplectic four-manifold, $`A` is the Hermitian
+part of the curvature of the connection on the twisting line, viewed as an endomorphism through the
+metric, and the lower bound $`A \ge -C` gives the refined bound on the anti-self-dual curvature
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature")}`TauCeti.SeibergWitten.norm_smul_sub_hodgeStar_le`).
 
 ## Main results
 
-* `CovariantDerivative.roughLaplacian_clm_apply`: the Leibniz rule for `∇*∇(A s)`.
-* `CovariantDerivative.roughLaplacian_clm_comp`: the Leibniz rule for `∇*∇(B ∘ C)`.
-* `CovariantDerivative.IsMetricCompatible.laplaceBeltrami_inner_clm_apply_of_cov_eq_zero`:
-  `Δ ⟪A s, s⟫` at a point where `s` is parallel.
-* `CovariantDerivative.IsMetricCompatible.inner_roughLaplacian_hom_apply_nonpos`:
-  `⟪(∇*∇A) s, s⟫ ≤ 0` where `s` is parallel and minimizes the quadratic form of `A`.
-* `CovariantDerivative.IsMetricCompatible.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`:
-* `CovariantDerivative.norm_roughLaplacian_clm_apply_sub_le`: the pointwise commutator bound.
-  Hamilton's maximum principle `A ≥ -C` for a bundle whose vectors extend to sections parallel
-  at their base point.
-* `TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`: Hamilton's maximum
-  principle `A ≥ -C` for a field of symmetric endomorphisms of the tangent bundle.
+* {forward}`CovariantDerivative.roughLaplacian_clm_apply`: the Leibniz rule for
+  $`\nabla\cdot\nabla(A(s))`.
+* {forward}`CovariantDerivative.roughLaplacian_clm_comp`: the Leibniz rule for
+  $`\nabla\cdot\nabla(B \circ C)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_inner_clm_apply_of_cov_eq_zero`:
+  $`\Delta \langle A(s), s \rangle` at a point where $`s` is parallel.
+* {forward}`CovariantDerivative.IsMetricCompatible.inner_roughLaplacian_hom_apply_nonpos`:
+  $`\langle (\nabla^*\nabla A)(s), s \rangle \le 0` where $`s` is parallel and minimizes the
+  quadratic form of $`A`.
+* {forward}`CovariantDerivative.IsMetricCompatible.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`:
+* {forward}`CovariantDerivative.norm_roughLaplacian_clm_apply_sub_le`: the pointwise commutator
+  bound. Hamilton's maximum principle $`A \ge -C` for a bundle whose vectors extend to sections
+  parallel at their base point.
+* {forward}`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`: Hamilton's
+  maximum principle $`A \ge -C` for a field of symmetric endomorphisms of the tangent bundle.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 4 (the maximum principle for symmetric tensors).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 4
   (induced connections and second covariant derivatives).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -132,11 +143,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (cov' : _root_.CovariantDerivative I F' V') [ContMDiffCovariantDerivative cov' ∞]
   {A : Π x : M, V' x →L[ℝ] V x} {s : Π x : M, V' x}
 
-/-- **Leibniz rule for the rough Laplacian of a homomorphism applied to a section.** For a smooth
-homomorphism `A : V' → V`, a smooth section `s` of `V'` and an orthonormal basis `eᵢ` of the
-tangent space at `x`,
-`∇*∇(A s) = (∇*∇A) s - 2 ∑ᵢ (∇_{eᵢ} A)(∇'_{eᵢ} s) + A (∇'*∇' s)`, where `∇*∇A` is the rough
-Laplacian for the induced connection on `Hom(V', V)`. -/
+/-- *Leibniz rule for the rough Laplacian of a homomorphism applied to a section.* For a smooth
+homomorphism $`A : V' \to V`, a smooth section {lean}`s` of {lean}`V'` and an orthonormal basis
+$`e_i` of the tangent space at {lean}`x`,
+$`\nabla^*\nabla(A(s)) = (\nabla^*\nabla A)(s) - 2 \sum_i (\nabla_{e_i} A)(\nabla'_{e_i} s) + A(\nabla'^*\nabla' s)`,
+where $`\nabla\cdot\nabla A` is the rough Laplacian for the induced connection on
+$`\operatorname{Hom}(V', V)`. -/
 theorem roughLaplacian_clm_apply
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F' →L[ℝ] F) (E := fun z ↦ V' z →L[ℝ] V z) y (A y)))
@@ -161,10 +173,12 @@ variable {F'' : Type*} [NormedAddCommGroup F''] [NormedSpace ℝ F''] [FiniteDim
   (cov'' : _root_.CovariantDerivative I F'' V'') [ContMDiffCovariantDerivative cov'' ∞]
   {B : Π x : M, V' x →L[ℝ] V x} {C : Π x : M, V'' x →L[ℝ] V' x}
 
-/-- **Leibniz rule for the rough Laplacian of a composition of homomorphisms.** For smooth
-homomorphisms `C : V'' → V'` and `B : V' → V` and an orthonormal basis `eᵢ` of the tangent space
-at `x`, `∇*∇(B ∘ C) = (∇*∇B) ∘ C - 2 ∑ᵢ (∇_{eᵢ} B) ∘ (∇_{eᵢ} C) + B ∘ (∇*∇C)`, each rough
-Laplacian taken for the connection induced on the relevant `Hom` bundle. -/
+/-- *Leibniz rule for the rough Laplacian of a composition of homomorphisms.* For smooth
+homomorphisms $`C : V'' \to V'` and $`B : V' \to V` and an orthonormal basis $`e_i` of the tangent
+space at {lean}`x`,
+$`\nabla^*\nabla(B \circ C) = (\nabla^*\nabla B) \circ C - 2 \sum_i (\nabla_{e_i} B) \circ (\nabla_{e_i} C) + B \circ (\nabla^*\nabla C)`,
+each rough Laplacian taken for the connection induced on the relevant $`\operatorname{Hom}` bundle.
+-/
 theorem roughLaplacian_clm_comp
     (hB : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F' →L[ℝ] F) (E := fun z ↦ V' z →L[ℝ] V z) y (B y)))
@@ -199,9 +213,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (cov' : _root_.CovariantDerivative I F' V') [ContMDiffCovariantDerivative cov' ∞]
   {A : Π x : M, V' x →L[ℝ] V x} {s : Π x : M, V' x}
 
-/-- **The commutator of the rough Laplacian with a homomorphism.** For a smooth homomorphism
-`A : V' → V` and a smooth section `s` of `V'` over a Riemannian manifold of dimension `n`,
-`|∇*∇(A s) - A (∇'*∇' s)| ≤ |∇*∇A| |s| + 2 n |∇A| |∇'s|`, with operator norms on the right. -/
+/-- *The commutator of the rough Laplacian with a homomorphism.* For a smooth homomorphism
+$`A : V' \to V` and a smooth section {lean}`s` of {lean}`V'` over a Riemannian manifold of dimension
+$`n`,
+$`|\nabla^*\nabla(A(s)) - A(\nabla'^*\nabla' s)| \le |\nabla^*\nabla A|\,|s| + 2 n\,|\nabla A|\,|\nabla' s|`,
+with operator norms on the right. -/
 theorem norm_roughLaplacian_clm_apply_sub_le
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F' →L[ℝ] F) (E := fun z ↦ V' z →L[ℝ] V z) y (A y)))
@@ -249,11 +265,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {A : Π x : M, V x →L[ℝ] V x} {s : Π x : M, V x}
 
-/-- **The Laplacian of the quadratic form of an endomorphism field at a parallel point.** For a
-metric connection on a Riemannian bundle `V`, a smooth endomorphism field `A` and a smooth section
-`s` with `∇s (x) = 0`, the Laplace–Beltrami operator of `⟪A s, s⟫` at `x` is
-`-⟪(∇*∇A) s, s⟫ - ⟪A ∇*∇s, s⟫ - ⟪A s, ∇*∇s⟫`, where `∇*∇` is the rough Laplacian built with the
-Levi-Civita connection and `A` is differentiated with the induced connection on `Hom(V, V)`. -/
+/-- *The Laplacian of the quadratic form of an endomorphism field at a parallel point.* For a metric
+connection on a Riemannian bundle {lean}`V`, a smooth endomorphism field {lean}`A` and a smooth
+section {lean}`s` with $`\nabla s (x) = 0`, the Laplace–Beltrami operator of
+$`\langle A(s), s \rangle` at {lean}`x` is
+$`-\langle (\nabla^*\nabla A)(s), s \rangle - \langle A(\nabla^*\nabla s), s \rangle - \langle A(s), \nabla^*\nabla s \rangle`,
+where $`\nabla^*\nabla` is the rough Laplacian built with the Levi-Civita connection and {lean}`A`
+is differentiated with the induced connection on $`\operatorname{Hom}(V, V)`. -/
 theorem laplaceBeltrami_inner_clm_apply_of_cov_eq_zero (hcov : cov.IsMetricCompatible)
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) x (A x)))
@@ -303,13 +321,14 @@ theorem laplaceBeltrami_inner_clm_apply_of_cov_eq_zero (hcov : cov.IsMetricCompa
 
 variable [I.Boundaryless]
 
-/-- **The rough Laplacian of an endomorphism field at a minimizing parallel vector.** On a
-boundaryless manifold, let `A` be a smooth endomorphism field of a Riemannian bundle with a metric
-connection, and `s` a smooth section with `∇s (x) = 0`. If `A x` is symmetric with eigenvector
-`s x` of eigenvalue `c`, and `c ‖s y‖² ≤ ⟪A y (s y), s y⟫` for `y` near `x`, then
-`⟪(∇*∇A) (s x), s x⟫ ≤ 0`. This is the pointwise step of Hamilton's maximum principle: the
-function `⟪A s, s⟫ - c ‖s‖²` has a local minimum `0` at `x`, and its Laplacian there is
-`-⟪(∇*∇A) s, s⟫`. -/
+/-- *The rough Laplacian of an endomorphism field at a minimizing parallel vector.* On a
+boundaryless manifold, let {lean}`A` be a smooth endomorphism field of a Riemannian bundle with a
+metric connection, and {lean}`s` a smooth section with $`\nabla s (x) = 0`. If {lean}`A x` is
+symmetric with eigenvector {lean}`s x` of eigenvalue {lean}`c`, and
+$`c \|s(y)\|^2 \le \langle A(y)(s(y)), s(y) \rangle` for $`y` near {lean}`x`, then
+$`\langle (\nabla^*\nabla A)(s(x)), s(x) \rangle \le 0`. This is the pointwise step of Hamilton's
+maximum principle: the function $`\langle A(s), s \rangle - c \|s\|^2` has a local minimum $`0` at
+{lean}`x`, and its Laplacian there is $`-\langle (\nabla^*\nabla A)(s), s \rangle`. -/
 theorem inner_roughLaplacian_hom_apply_nonpos (hcov : cov.IsMetricCompatible)
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun y ↦ V y →L[ℝ] V y) x (A x)))
@@ -339,17 +358,18 @@ theorem inner_roughLaplacian_hom_apply_nonpos (hcov : cov.IsMetricCompatible)
   rw [h1, heig, real_inner_smul_left, real_inner_comm R (s x)] at hlap
   linarith
 
-/-- **Hamilton's maximum principle for a field of symmetric endomorphisms of a bundle.** On a
-compact boundaryless Riemannian manifold, let `V` be a Riemannian bundle with a metric connection
-in which every vector `v ∈ V x` is the value at `x` of a smooth section parallel at `x`, and let
-`A` be a smooth field of symmetric endomorphisms of `V`. Suppose that at every point `x` and every
-unit vector `v ∈ V x` minimizing `⟪A y w, w⟫` over all unit vectors `w ∈ V y` of the bundle, with
-`⟪A x v, v⟫ < -C`, the rough Laplacian satisfies `⟪(∇*∇A) v, v⟫ > 0`. Then `A ≥ -C`:
-`-C ‖u‖² ≤ ⟪A x u, u⟫` for every `u ∈ V x`.
+/-- *Hamilton's maximum principle for a field of symmetric endomorphisms of a bundle.* On a compact
+boundaryless Riemannian manifold, let {lean}`V` be a Riemannian bundle with a metric connection in
+which every vector $`v \in V x` is the value at {lean}`x` of a smooth section parallel at {lean}`x`,
+and let {lean}`A` be a smooth field of symmetric endomorphisms of {lean}`V`. Suppose that at every
+point {lean}`x` and every unit vector $`v \in V x` minimizing $`\langle A(y)(w), w \rangle` over all
+unit vectors $`w \in V y` of the bundle, with $`\langle A(x)(v), v \rangle < -C`, the rough
+Laplacian satisfies $`\langle (\nabla^*\nabla A)(v), v \rangle > 0`. Then $`A \ge -C`:
+$`-C \|u\|^2 \le \langle A(x)(u), u \rangle` for every $`u \in V x`.
 
 The tangent bundle with its Levi-Civita connection has the required parallel extensions
-(`TauCeti.Manifold.exists_contMDiff_apply_eq_and_leviCivitaConnection_eq_zero`), which gives
-`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`. -/
+({name}`TauCeti.Manifold.exists_contMDiff_apply_eq_and_leviCivitaConnection_eq_zero`), which gives
+{forward}`TauCeti.Manifold.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`. -/
 theorem forall_le_inner_apply_self_of_inner_roughLaplacian_pos [CompactSpace M]
     (hcov : cov.IsMetricCompatible)
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
@@ -423,18 +443,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Hamilton's maximum principle for a field of symmetric endomorphisms.** On a compact
-boundaryless Riemannian manifold `M`, let `A` be a smooth field of symmetric endomorphisms of the
-tangent bundle, and let `∇*∇A` be its rough Laplacian for the connection induced by the
-Levi-Civita connection. Suppose that at every point `y` and every unit vector `v ∈ T_y M` which
-minimizes `⟪A z w, w⟫` over all unit tangent vectors `w ∈ T_z M` of `M`, with
-`⟪A y v, v⟫ < -C`, the rough Laplacian satisfies `⟪(∇*∇A) v, v⟫ > 0`. Then `A ≥ -C`:
-`-C ‖v‖² ≤ ⟪A y v, v⟫` for every tangent vector `v`. This is the general bundle version
-`CovariantDerivative.IsMetricCompatible.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`
+/-- *Hamilton's maximum principle for a field of symmetric endomorphisms.* On a compact boundaryless
+Riemannian manifold {lean}`M`, let {lean}`A` be a smooth field of symmetric endomorphisms of the
+tangent bundle, and let $`\nabla\cdot\nabla A` be its rough Laplacian for the connection induced by
+the Levi-Civita connection. Suppose that at every point {lean}`y` and every unit vector
+$`v \in T_y M` which minimizes $`\langle A(z)(w), w \rangle` over all unit tangent vectors
+$`w \in T_z M` of {lean}`M`, with {lean}`⟪A y v, v⟫ < -C`, the rough Laplacian satisfies
+$`\langle (\nabla^*\nabla A)(v), v \rangle > 0`. Then $`A \ge -C`:
+$`-C \|v\|^2 \le \langle A(y)(v), v \rangle` for every tangent vector {lean}`v`. This is the general
+bundle version
+{name}`CovariantDerivative.IsMetricCompatible.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`
 for the tangent bundle.
 
-The minimizing unit vectors are the unit eigenvectors of the least eigenvalue of `A` at the points
-where that eigenvalue is smallest, so the hypothesis is only needed there. -/
+The minimizing unit vectors are the unit eigenvectors of the least eigenvalue of {lean}`A` at the
+points where that eigenvalue is smallest, so the hypothesis is only needed there. -/
 theorem forall_le_inner_apply_self_of_inner_roughLaplacian_pos
     {A : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞

@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions of unity subordinate to a finite bundle atlas
 
-Let `A` be a finite bundle atlas of a vector bundle over a Hausdorff manifold modelled on a
-finite-dimensional real normed space `E`. There is a smooth partition of unity `χ` indexed by the
-charts, and in every chart `i` a chain of open sets `Q₀ ⋐ Q₁ ⋐ Q₂ ⋐ Q₃ ⋐ Aᵢ` of the chart image
-`Aᵢ` with the support of `χᵢ` read in chart `i` inside `Q₀`
-(`TauCeti.FiniteBundleAtlas.exists_nested_chart_sets`). Localization arguments use it to cut a
-global object into pieces, each read in one chart with room for interior estimates.
+Let $`A` be a finite bundle atlas of a vector bundle over a Hausdorff manifold modelled on a
+finite-dimensional real normed space $`E`. There is a smooth partition of unity $`\chi` indexed by
+the charts, and in every chart $`i` a chain of open sets
+$`Q_0 \Subset Q_1 \Subset Q_2 \Subset Q_3 \Subset A_i` of the chart image $`A_i` with the support of
+$`\chi_i` read in chart $`i` inside $`Q_0`
+({forward}`TauCeti.FiniteBundleAtlas.exists_nested_chart_sets`). Localization arguments use it to
+cut a global object into pieces, each read in one chart with room for interior estimates.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.exists_nested_chart_sets`: a partition of unity with nested chart
-  sets.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_nested_chart_sets`: a partition of unity with nested
+  chart sets.
 -/
 
 public section
@@ -41,9 +45,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {F : Type*} [TopologicalSpace F] {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] (A : FiniteBundleAtlas E M F V)
 
-/-- **Nested chart sets.** There are a smooth partition of unity `χ` indexed by the charts and, in
-every chart `i`, open sets `Q₀ ⋐ Q₁ ⋐ Q₂ ⋐ Q₃ ⋐ Aᵢ` of the chart image `Aᵢ`, the first two with
-compact closure, with the support of `χᵢ` read in chart `i` inside `Q₀`. -/
+/-- *Nested chart sets.* There are a smooth partition of unity $`\chi` indexed by the charts and, in
+every chart $`i`, open sets $`Q_0 \Subset Q_1 \Subset Q_2 \Subset Q_3 \Subset A_i` of the chart
+image $`A_i`, the first two with compact closure, with the support of $`\chi_i` read in chart $`i`
+inside $`Q_0`. -/
 theorem exists_nested_chart_sets :
     ∃ (χ : SmoothPartitionOfUnity (Fin A.n) 𝓘(ℝ, E) M univ) (Q₀ Q₁ Q₂ Q₃ : Fin A.n → Opens E),
       (∀ i, tsupport (χ i) ⊆ (A.chart i).symm '' Q₀ i) ∧

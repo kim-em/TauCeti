@@ -18,72 +18,82 @@ import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wave front set of a submanifold delta
 
-Let `V → M` be a smooth real vector bundle over a smooth manifold, let `ι : N → M` be a proper
-continuous map, `μ` a measure on `N` finite on compact sets, and `ℓ` a continuous family of
-covectors `ℓ y` on the fibres `V (ι y)`. The functional
+Let $`V \to M` be a smooth real vector bundle over a smooth manifold, let $`\iota : N \to M` be a
+proper continuous map, $`\mu` a measure on $`N` finite on compact sets, and $`\mathcal{l}` a
+continuous family of covectors $`\mathcal{l} y` on the fibres $`V(\iota(y))`. The functional
 
-`δ_{ι, μ, ℓ} : s ↦ ∫ ℓ y (s (ι y)) dμ(y)`
+$`\delta_{\iota, \mu, \ell} : s \mapsto \int \ell(y)(s(\iota(y)))\, d\mu(y)`
 
-on the bundle tests `TauCeti.BundleTest I F V` (`TauCeti.BundleTest.deltaAlong`) is a continuous
-linear functional. Along the point mass at `y` it is the point mass
-`TauCeti.BundleTest.delta (ι y) (ℓ y)` (`TauCeti.BundleTest.deltaAlong_dirac`). When `ι` is the
-inclusion of a closed embedded submanifold `S` and `μ` a smooth positive density on `S`, it is the
-**delta distribution of `S`**. Taking for
-`V` the bundle `V' →L[ℝ] |Λ|` of `V'`-dual densities, whose bundle tests are the tests of the
-distributional sections of `V'` (`TauCeti.BundleDistribution`), it is a distributional section of
-`V'` supported on `S`, paired with the density-valued tests.
+on the bundle tests {name}`TauCeti.BundleTest` $`I` $`F` $`V`
+({forward}`TauCeti.BundleTest.deltaAlong`) is a continuous linear functional. Along the point mass
+at $`y` it is the point mass $`\operatorname{delta}(\iota(y), \ell(y))`
+({forward}`TauCeti.BundleTest.deltaAlong_dirac`). When $`\iota` is the inclusion of a closed
+embedded submanifold $`S` and $`\mu` a smooth positive density on $`S`, it is the *delta
+distribution of $`S`*. Taking for $`V` the bundle $`V' \to_{L[\mathbb{R}]} |\Lambda|` of
+$`V'`-dual densities, whose bundle tests are the tests of the distributional sections of $`V'`
+({name}`TauCeti.BundleDistribution`), it is a distributional section of $`V'` supported on $`S`,
+paired with the density-valued tests.
 
 The main theorem computes its wave front set
-(`TauCeti.BundleTest.waveFrontSet_deltaAlong`): if `ι` is a closed embedding and an immersion, `μ`
-has a smooth positive density with respect to Lebesgue measure in every chart
-(`TauCeti.HasSmoothPositiveDensity`) and `ℓ` is smooth and vanishes nowhere, then
+({forward}`TauCeti.BundleTest.waveFrontSet_deltaAlong`): if $`\iota` is a closed embedding and an
+immersion, $`\mu` has a smooth positive density with respect to Lebesgue measure in every chart
+({name}`TauCeti.HasSmoothPositiveDensity`) and $`\mathcal{l}` is smooth and vanishes nowhere, then
 
-`WF(δ_{ι, μ, ℓ}) = {(ι y, ξ) | ξ ≠ 0, ξ ∘ dι_y = 0}`,
+$`\operatorname{WF}(\delta_{\iota, \mu, \ell}) = \{(\iota(y), \xi) \mid \xi \ne 0,\ \xi \circ d\iota_y = 0\}`,
 
-the **conormal bundle** `TauCeti.CotangentBundle.conormal` of the submanifold `ι(N)` with its zero
-section removed.
+the *conormal bundle* {name}`TauCeti.CotangentBundle.conormal` of the submanifold $`\iota(N)` with
+its zero section removed.
 
 ## The argument
 
-Away from the closed set `ι(N)` the functional vanishes. Near a point `x = ι y`, Mathlib's
-definition of an immersion (`Manifold.IsImmersionAt`) supplies charts `φ` of `N` at `y` and `ψ` of
-`M` at `x` in which `ι` reads `u ↦ L u`, for an injective linear map `L = A ∘ (·, 0)`. In a chart
-`c` of `M` agreeing with `ψ`, a test function `θ v` supported close to `c x` only sees the part of
-`N` inside the source of `φ`, since `ι` is an embedding. There `μ` has a smooth positive density
-`w` in the chart `φ` (`TauCeti.HasSmoothPositiveDensity`), so the component
-along `v` of the local representative of `δ_{ι, μ, ℓ}` is
+Away from the closed set $`\iota(N)` the functional vanishes. Near a point $`x = \iota y`, Mathlib's
+definition of an immersion ({name}`Manifold.IsImmersionAt`) supplies charts $`\varphi` of $`N` at
+$`y` and $`\psi` of $`M` at $`x` in which $`\iota` reads $`u \mapsto L u`, for an injective linear
+map $`L = A \circ (\cdot, 0)`. In a chart $`c` of $`M` agreeing with $`\psi`, a test function
+$`\theta v` supported close to $`c(x)` only sees the part of $`N` inside the source of $`\varphi`,
+since $`\iota` is an embedding. There $`\mu` has a smooth positive density $`w` in the chart
+$`\varphi` ({name}`TauCeti.HasSmoothPositiveDensity`), so the component along $`v` of the local
+representative of $`\delta_{\iota, \mu, \mathcal{l}}` is
 
-`θ ↦ ∫ θ (L u) w(u) ℓ (φ⁻¹ u) (t⁻¹ v) du`,
+$`\theta \mapsto \int \theta(L(u))\, w(u)\, \ell(\varphi^{-1}(u))(t^{-1}(v))\, du`,
 
-a smooth multiple `ρ` of Haar measure carried by the subspace `range L`, with `ρ (c x)` a nonzero
-multiple of `ℓ y (t⁻¹ v)`. The wave front set of that measure is the conormal set of `range L`
-(`Distribution.waveFrontSet_ofFun_one_map_of_injective`), and multiplying by `ρ` does not change it
-where `ρ ≠ 0`. Finally `ι = c⁻¹ ∘ L ∘ φ` near `y`, so by the chain rule a covector `ξ` at `x`
-annihilates the image of `dι_y` exactly when, read in the chart `c`, it is orthogonal to `range L`
-(`TauCeti.comp_mfderiv_eq_zero_iff_of_eq_linearMap`).
+a smooth multiple $`\rho` of Haar measure carried by the subspace $`\operatorname{range}(L)`, with
+$`\rho(c(x))` a nonzero multiple of $`\ell(y)(t^{-1}(v))`. The wave front set of that measure is the
+conormal set of $`\operatorname{range}(L)`
+({name}`Distribution.waveFrontSet_ofFun_one_map_of_injective`), and multiplying by $`\rho` does not
+change it where $`\rho \ne 0`. Finally $`\iota = c^{-1} \circ L \circ \varphi` near $`y`, so by the
+chain rule a covector $`\xi` at $`x` annihilates the image of $`d\iota_y` exactly when, read in the
+chart $`c`, it is orthogonal to $`\operatorname{range}(L)`
+({name}`TauCeti.comp_mfderiv_eq_zero_iff_of_eq_linearMap`).
 
 ## Main definitions
 
-* `TauCeti.BundleTest.deltaAlong`: the functional `s ↦ ∫ ℓ y (s (ι y)) dμ(y)` on bundle tests.
+* {forward}`TauCeti.BundleTest.deltaAlong`: the functional
+  $`s \mapsto \int \ell(y)(s(\iota(y)))\, d\mu(y)` on bundle tests.
 
 ## Main results
 
-* `TauCeti.BundleTest.deltaAlong_apply`: its values.
-* `TauCeti.BundleTest.deltaAlong_dirac`: along a point mass it is a point mass.
-* `TauCeti.BundleTest.dsupport_deltaAlong_subset`: it is supported in the range of `ι`.
-* `TauCeti.BundleTest.waveFrontSet_deltaAlong`: the wave front set of the delta distribution of a
-  closed embedded submanifold with a smooth positive density is its conormal bundle.
+* {forward}`TauCeti.BundleTest.deltaAlong_apply`: its values.
+* {forward}`TauCeti.BundleTest.deltaAlong_dirac`: along a point mass it is a point mass.
+* {forward}`TauCeti.BundleTest.dsupport_deltaAlong_subset`: it is supported in the range of
+  $`\iota`.
+* {forward}`TauCeti.BundleTest.waveFrontSet_deltaAlong`: the wave front set of the delta
+  distribution of a closed embedded submanifold with a smooth positive density is its conormal
+  bundle.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Example 8.2.5 (the wave front set of a smooth density on a submanifold is its
   conormal bundle) and §8.2 (the wave front set on a manifold).
-* J. J. Duistermaat, J. A. C. Kolk, *Distributions: Theory and Applications*, Birkhäuser, 2010,
+* J. J. Duistermaat, J. A. C. Kolk, _Distributions: Theory and Applications_, Birkhäuser, 2010,
   §16 (distributions on manifolds and densities).
 -/
 
@@ -107,8 +117,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {N : Type*} {ι : N → M}
 
-/-- The pairing `y ↦ ℓ y (s (ι y))` vanishes outside the preimage under `ι` of a closed set `K`
-containing the support of `s`. -/
+/-- The pairing $`y \mapsto \ell(y)(s(\iota(y)))` vanishes outside the preimage under {lean}`ι` of a
+closed set {lean}`K` containing the support of {lean}`s`. -/
 private theorem apply_apply_eq_zero_of_notMem {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ}
     {s : BundleTest I F V} {K : Set M} (hK : closure {x | s x ≠ 0} ⊆ K) {y : N} (hy : ι y ∉ K) :
     ℓ y (s (ι y)) = 0 := by
@@ -119,8 +129,8 @@ variable [FiniteDimensional ℝ E] [ContMDiffVectorBundle ∞ F V I] [IsManifold
 
 /-! ### The functional -/
 
-/-- Evaluating a bundle test at `ι y` and pairing with a covector `ℓ y` that depends continuously
-on `y` in the frames is jointly continuous in the test and the point. -/
+/-- Evaluating a bundle test at $`\iota y` and pairing with a covector $`\mathcal{l} y` that depends
+continuously on $`y` in the frames is jointly continuous in the test and the point. -/
 private theorem continuous_apply_apply {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ} (hι : Continuous ι)
     (hℓ : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀) :
     Continuous fun p : BundleTest I F V × N ↦ ℓ p.2 (p.1 (ι p.2)) := by
@@ -148,7 +158,8 @@ private theorem continuous_apply_apply {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ
   simp only [comp_apply, ContinuousLinearMap.coe_comp]
   rw [← t.continuousLinearMapAt_apply_of_mem (R := ℝ) hp, t.symmL_continuousLinearMapAt hp]
 
-/-- For a fixed bundle test `s`, the pairing `y ↦ ℓ y (s (ι y))` is continuous. -/
+/-- For a fixed bundle test {lean}`s`, the pairing $`y \mapsto \ell(y)(s(\iota(y)))` is continuous.
+-/
 private theorem continuous_apply_apply_right {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ} (hι : Continuous ι)
     (hℓ : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀)
     (s : BundleTest I F V) : Continuous fun y ↦ ℓ y (s (ι y)) :=
@@ -156,7 +167,7 @@ private theorem continuous_apply_apply_right {ℓ : (y : N) → V (ι y) →L[�
 
 variable [MeasurableSpace N] [OpensMeasurableSpace N]
 
-/-- The linear functional underlying `TauCeti.BundleTest.deltaAlong`. -/
+/-- The linear functional underlying {forward}`TauCeti.BundleTest.deltaAlong`. -/
 private def deltaAlongₗ (hι : IsProperMap ι) (μ : Measure N) [IsFiniteMeasureOnCompacts μ]
     (ℓ : (y : N) → V (ι y) →L[ℝ] ℝ)
     (hℓ : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀) :
@@ -175,10 +186,11 @@ private def deltaAlongₗ (hι : IsProperMap ι) (μ : Measure N) [IsFiniteMeasu
     refine (integral_congr_ae (Eventually.of_forall fun y ↦ ?_)).trans (integral_const_mul a _)
     rw [smul_apply, map_smul, smul_eq_mul]
 
-/-- The **delta distribution along a proper map** `ι : N → M`, with a measure `μ` on `N` finite on
-compact sets and a family of covectors `ℓ y` on the fibres `V (ι y)` depending continuously on `y`
-in the frames: the functional `s ↦ ∫ ℓ y (s (ι y)) dμ(y)` on the bundle tests of `V`. For the
-inclusion of a closed embedded submanifold and a smooth positive density `μ` it is the delta
+/-- The *delta distribution along a proper map* $`\iota : N \to M`, with a measure {lean}`μ` on
+{lean}`N` finite on compact sets and a family of covectors $`\mathcal{l} y` on the fibres
+$`V(\iota(y))` depending continuously on $`y` in the frames: the functional
+$`s \mapsto \int \ell(y)(s(\iota(y)))\, d\mu(y)` on the bundle tests of {lean}`V`. For the inclusion
+of a closed embedded submanifold and a smooth positive density {lean}`μ` it is the delta
 distribution of the submanifold. -/
 def deltaAlong (hι : IsProperMap ι) (μ : Measure N) [IsFiniteMeasureOnCompacts μ]
     (ℓ : (y : N) → V (ι y) →L[ℝ] ℝ)
@@ -210,7 +222,8 @@ theorem deltaAlong_apply (hι : IsProperMap ι) (μ : Measure N) [IsFiniteMeasur
     deltaAlong (I := I) hι μ ℓ hℓ s = ∫ y, ℓ y (s (ι y)) ∂μ :=
   (rfl)
 
-/-- Along the point mass at `y`, the delta along `ι` is the point mass `δ_{ι y} (ℓ y)`. -/
+/-- Along the point mass at {lean}`y`, the delta along {lean}`ι` is the point mass
+$`\delta_{\iota y} (\mathcal{l} y)`. -/
 theorem deltaAlong_dirac (hι : IsProperMap ι) (y : N) (ℓ : (y : N) → V (ι y) →L[ℝ] ℝ)
     (hℓ : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀) :
     deltaAlong (I := I) hι (Measure.dirac y) ℓ hℓ = delta (ι y) (ℓ y) := by
@@ -218,8 +231,8 @@ theorem deltaAlong_dirac (hι : IsProperMap ι) (y : N) (ℓ : (y : N) → V (ι
   rw [deltaAlong_apply, delta_apply,
     integral_dirac' _ _ (continuous_apply_apply_right hι.continuous hℓ s).stronglyMeasurable]
 
-/-- **The support of the delta along `ι`.** The delta along a proper map `ι` is supported in the
-range of `ι`, a closed set. -/
+/-- *The support of the delta along {lean}`ι`.* The delta along a proper map {lean}`ι` is supported
+in the range of {lean}`ι`, a closed set. -/
 theorem dsupport_deltaAlong_subset (hι : IsProperMap ι) (μ : Measure N)
     [IsFiniteMeasureOnCompacts μ] (ℓ : (y : N) → V (ι y) →L[ℝ] ℝ)
     (hℓ : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀) :
@@ -240,11 +253,12 @@ section Cutoff
 variable {E M N E' : Type*} [TopologicalSpace E] [TopologicalSpace M] [TopologicalSpace N]
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] {ι : N → M}
 
-/-- **A cutoff and a neighbourhood seeing only the chart.** Let `ι` be an embedding with
-`ι y₀` in the source of `c`, and let `O ⊆ φ.source` be an open neighbourhood of `y₀`. There are a
-smooth cutoff `χ` equal to `1` at `φ y₀` and supported in `φ '' O`, and an open neighbourhood `B`
-of `c (ι y₀)` in the target of `c` such that every `y` with `ι y` in the source of `c` and
-`c (ι y) ∈ B` lies in `O` and has `χ (φ y) = 1`. -/
+/-- *A cutoff and a neighbourhood seeing only the chart.* Let {lean}`ι` be an embedding with
+{lean}`ι y₀` in the source of {lean}`c`, and let {lean}`O ⊆ φ.source` be an open neighbourhood of
+{lean}`y₀`. There are a smooth cutoff $`\chi` equal to $`1` at {lean}`φ y₀` and supported in
+$`\varphi '' O`, and an open neighbourhood $`B` of {lean}`c (ι y₀)` in the target of {lean}`c` such
+that every $`y` with $`\iota y` in the source of {lean}`c` and $`c(\iota(y)) \in B` lies in
+{lean}`O` and has $`\chi(\varphi(y)) = 1`. -/
 private theorem exists_cutoff_and_nhds (hι : Topology.IsEmbedding ι) {c : OpenPartialHomeomorph M E}
     {φ : OpenPartialHomeomorph N E'} {y₀ : N} (hy₀c : ι y₀ ∈ c.source) {O : Set N}
     (hO : IsOpen O) (hy₀O : y₀ ∈ O) (hOφ : O ⊆ φ.source) :
@@ -297,8 +311,8 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
 variable [MeasurableSpace N] [BorelSpace N] [MeasureSpace E'] [BorelSpace E']
 
 omit [I.Boundaryless] [FiniteDimensional ℝ F] in
-/-- On the source of a chart `c`, a covector `ℓ` at `x` pairs with a test function `ψ v` extended
-through `c` and a frame `t` as `ψ (c x) ℓ (t⁻¹ v)`. -/
+/-- On the source of a chart {lean}`c`, a covector {lean}`ℓ` at {lean}`x` pairs with a test function
+$`\psi v` extended through {lean}`c` and a frame {lean}`t` as $`\psi(c(x))\, \ell(t^{-1}(v))`. -/
 private theorem apply_chartTestCLM_postcompCLM_of_mem {t : Trivialization F (π F V)}
     [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
     (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
@@ -309,8 +323,9 @@ private theorem apply_chartTestCLM_postcompCLM_of_mem {t : Trivialization F (π 
   simp [t.chartTestCLM_apply_of_mem _ _ _ _ hx, map_smul]
 
 omit [I.Boundaryless] [FiniteDimensional ℝ F] in
-/-- A covector `ℓ` at `x` pairs nontrivially with a test function `ψ v` extended through a chart
-`c` and a frame `t` only if `x` lies in the source of `c` and `c x` in the support of `ψ`. -/
+/-- A covector {lean}`ℓ` at {lean}`x` pairs nontrivially with a test function $`\psi v` extended
+through a chart {lean}`c` and a frame {lean}`t` only if {lean}`x` lies in the source of {lean}`c`
+and {lean}`c x` in the support of {lean}`ψ`. -/
 private theorem mem_source_and_mem_tsupport_of_apply_chartTestCLM_postcompCLM_ne_zero
     {t : Trivialization F (π F V)} [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
     (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
@@ -324,9 +339,10 @@ private theorem mem_source_and_mem_tsupport_of_apply_chartTestCLM_postcompCLM_ne
 
 omit [I.Boundaryless] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E'] [ChartedSpace E' N]
   [MeasurableSpace N] [BorelSpace N] [MeasureSpace E'] [BorelSpace E'] in
-/-- For a proper map `ι`, the pairing `y ↦ ℓ y (s (ι y))` with a test function `ψ v` extended
-through a chart `c` and a frame `t` has compact support, contained in `O` when every point `y` with
-`c (ι y)` in a set `B` containing the support of `ψ` lies in `O`. -/
+/-- For a proper map {lean}`ι`, the pairing $`y \mapsto \ell(y)(s(\iota(y)))` with a test function
+$`\psi v` extended through a chart {lean}`c` and a frame {lean}`t` has compact support, contained in
+{lean}`O` when every point $`y` with $`c(\iota(y))` in a set {lean}`B` containing the support of
+{lean}`ψ` lies in {lean}`O`. -/
 private theorem hasCompactSupport_apply_chartTestCLM (hι : IsProperMap ι)
     {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ} {t : Trivialization F (π F V)} [MemTrivializationAtlas t]
     {c : OpenPartialHomeomorph M E} (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
@@ -362,13 +378,14 @@ private theorem hasCompactSupport_apply_chartTestCLM (hι : IsProperMap ι)
 
 omit [I.Boundaryless] [FiniteDimensional ℝ F] [FiniteDimensional ℝ E'] [ChartedSpace E' N]
   [BorelSpace N] in
-/-- **The delta along `ι` read in a chart.** In the setting of
-`Manifold.IsImmersionAt.exists_chart_eq_linearMap`, let integrals against `μ` of continuous
-compactly supported functions with support in `O ⊆ φ.source` be integrals over `φ '' O` against
-`w ν`, and let `χ` be a cutoff supported in `φ '' O`. If every point `y` with `c (ι y) ∈ B` lies
-in `O` and has `χ (φ y) = 1`, then pairing the delta along `ι` with a test function `ψ v`
-supported in `B`, read in `c` and the frame `t`, gives
-`∫ χ(u) w(u) ℓ (φ⁻¹ u) (t⁻¹ v) ψ (L u) dν(u)`. -/
+/-- *The delta along {lean}`ι` read in a chart.* In the setting of
+{name}`Manifold.IsImmersionAt.exists_chart_eq_linearMap`, let integrals against {lean}`μ` of
+continuous compactly supported functions with support in {lean}`O ⊆ φ.source` be integrals over
+$`\varphi '' O` against $`w \nu`, and let {lean}`χ` be a cutoff supported in $`\varphi '' O`. If
+every point $`y` with $`c(\iota(y)) \in B` lies in {lean}`O` and has $`\chi(\varphi(y)) = 1`, then
+pairing the delta along {lean}`ι` with a test function $`\psi v` supported in {lean}`B`, read in
+{lean}`c` and the frame {lean}`t`, gives
+$`\int \chi(u)\, w(u)\, \ell(\varphi^{-1}(u))(t^{-1}(v))\, \psi(L(u))\, d\nu(u)`. -/
 private theorem integral_apply_chartTestCLM_eq (hι : IsProperMap ι) {μ : Measure N}
     {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ}
     (hℓ : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀)
@@ -414,11 +431,11 @@ section LocalModel
 variable [MeasurableSpace E] [BorelSpace E] [(volume : Measure E').IsAddHaarMeasure]
 
 omit [I.Boundaryless] in
-/-- **The local model of the delta along an immersion.** In the charts of
-`Manifold.IsImmersionAt.exists_chart_eq_linearMap`, near `c (ι y₀)` every component of the local
-representative of the delta along `ι` is a smooth multiple `ρ` of the pushforward along `L` of the
-Lebesgue measure `volume` of `E'`, with `ρ (c (ι y₀))` vanishing exactly when `ℓ y₀ (t⁻¹ v)`
-does. -/
+/-- *The local model of the delta along an immersion.* In the charts of
+{name}`Manifold.IsImmersionAt.exists_chart_eq_linearMap`, near {lean}`c (ι y₀)` every component of
+the local representative of the delta along {lean}`ι` is a smooth multiple $`\rho` of the
+pushforward along {lean}`L` of the Lebesgue measure {name}`volume` of {lean}`E'`, with
+$`\rho(c(\iota(y_0)))` vanishing exactly when $`\ell(y_0)(t^{-1}(v))` does. -/
 private theorem exists_restrictCLM_chartComponent_deltaAlong_eq
     (hι : Topology.IsClosedEmbedding ι)
     {μ : Measure N} [IsFiniteMeasureOnCompacts μ] (hμ : HasSmoothPositiveDensity E' μ)
@@ -488,11 +505,11 @@ private theorem exists_restrictCLM_chartComponent_deltaAlong_eq
     · fun_prop
 
 omit [I.Boundaryless] in
-/-- **Microlocal smoothness of the components.** In the charts of
-`Manifold.IsImmersionAt.exists_chart_eq_linearMap`, the component along `v` of the local
-representative of the delta along `ι` is microlocally smooth at `c (ι y₀)` in every direction `ξ`
-not orthogonal to the range of `L`, and it is not microlocally smooth in the nonzero directions
-orthogonal to it when `ℓ y₀ (t⁻¹ v) ≠ 0`. -/
+/-- *Microlocal smoothness of the components.* In the charts of
+{name}`Manifold.IsImmersionAt.exists_chart_eq_linearMap`, the component along {lean}`v` of the local
+representative of the delta along {lean}`ι` is microlocally smooth at {lean}`c (ι y₀)` in every
+direction {lean}`ξ` not orthogonal to the range of {lean}`L`, and it is not microlocally smooth in
+the nonzero directions orthogonal to it when $`\ell(y_0)(t^{-1}(v)) \ne 0`. -/
 private theorem isMicrolocallySmoothAt_chartComponent_deltaAlong
     (hι : Topology.IsClosedEmbedding ι)
     {μ : Measure N} [IsFiniteMeasureOnCompacts μ] (hμ : HasSmoothPositiveDensity E' μ)
@@ -534,8 +551,8 @@ private theorem isMicrolocallySmoothAt_chartComponent_deltaAlong
 
 end LocalModel
 
-/-- Away from the closed set `ι(N)`, the delta along `ι` is microlocally smooth in every
-direction: it vanishes near every point outside `ι(N)`. -/
+/-- Away from the closed set $`\iota(N)`, the delta along {lean}`ι` is microlocally smooth in every
+direction: it vanishes near every point outside $`\iota(N)`. -/
 private theorem isMicrolocallySmoothAt_deltaAlong_of_notMem (hι : Topology.IsClosedEmbedding ι)
     {μ : Measure N} [IsFiniteMeasureOnCompacts μ] {ℓ : (y : N) → V (ι y) →L[ℝ] ℝ}
     (hℓc : ∀ y₀, ContinuousAt (fun y ↦ ℓ y ∘L (trivializationAt F V (ι y₀)).symmL ℝ (ι y)) y₀)
@@ -565,15 +582,15 @@ private theorem isMicrolocallySmoothAt_deltaAlong_of_notMem (hι : Topology.IsCl
     simp only [TestFunction.postcompCLM_apply, comp_apply, this, map_zero, Pi.zero_apply]
   · rw [Bundle.Trivialization.chartTestCLM_apply_of_notMem _ _ _ _ _ hy, map_zero, Pi.zero_apply]
 
-/-- **The wave front set of a submanifold delta.** Let `ι : N → M` be a closed embedding and an
-immersion of a smooth manifold `N` modelled on `E'`, let `μ` be a measure on `N` with a smooth
-positive density with respect to Lebesgue measure in every chart, and let `ℓ y` be covectors on
-the fibres `V (ι y)` that are smooth in `y` in the frames and vanish nowhere (hence continuous in
-the frames, as the definition of the delta needs:
-`TauCeti.continuousAt_comp_symmL_of_contMDiffOn`). The delta distribution
-`s ↦ ∫ ℓ y (s (ι y)) dμ(y)` of the submanifold `ι(N)` has wave front set the conormal bundle of
-`ι(N)` (`TauCeti.CotangentBundle.conormal`) without its zero section: the nonzero covectors `ξ` at
-points `ι y` with `ξ ∘ dι_y = 0`. -/
+/-- *The wave front set of a submanifold delta.* Let $`\iota : N \to M` be a closed embedding and an
+immersion of a smooth manifold {lean}`N` modelled on {lean}`E'`, let {lean}`μ` be a measure on
+{lean}`N` with a smooth positive density with respect to Lebesgue measure in every chart, and let
+$`\mathcal{l} y` be covectors on the fibres $`V(\iota(y))` that are smooth in $`y` in the frames and
+vanish nowhere (hence continuous in the frames, as the definition of the delta needs:
+{name}`TauCeti.continuousAt_comp_symmL_of_contMDiffOn`). The delta distribution
+$`s \mapsto \int \ell(y)(s(\iota(y)))\, d\mu(y)` of the submanifold $`\iota(N)` has wave front set
+the conormal bundle of $`\iota(N)` ({name}`TauCeti.CotangentBundle.conormal`) without its zero
+section: the nonzero covectors $`\xi` at points $`\iota y` with $`\xi \circ d\iota_y = 0`. -/
 theorem waveFrontSet_deltaAlong (hι : Topology.IsClosedEmbedding ι)
     (hιi : ∀ y, Manifold.IsImmersionAt 𝓘(ℝ, E') I ∞ ι y) {μ : Measure N}
     [IsFiniteMeasureOnCompacts μ] [(volume : Measure E').IsAddHaarMeasure]

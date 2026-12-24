@@ -16,43 +16,52 @@ import TauCeti.Analysis.Complex.NondegenerateZeroDegree
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric pairing of a section at a zero
 
-Let `V` be a real vector bundle over a manifold `M` with a continuous Riemannian metric, and let
-`σ` be a section of `V`. This file proves a product rule at a zero
-(`MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero`): if `σ` is differentiable at `x` and
-vanishes there, and `τ` is a section continuous at `x`, then `y ↦ ⟪σ y, τ y⟫` is differentiable at
-`x` with derivative `v ↦ ⟪τ x, D v⟫`, where `D = TauCeti.sectionLinearization IM id σ x` is the
-linearization of `σ` at its zero. Since `σ x = 0`, the variation of the metric and of `τ` does not
-contribute, so only the continuity of the metric and of `τ` is needed. Near `x`, the pairing is a
-continuous family of linear maps applied to the fibre coordinate of `σ` in the trivialization at
-`x`, so both results follow from the zero-value derivative rule
-`TauCeti.mvfderiv_eq_comp_of_eventuallyEq_clm_apply` and its differentiability companion
-`TauCeti.mdifferentiableAt_of_eventuallyEq_clm_apply`.
+Let $`V` be a real vector bundle over a manifold $`M` with a continuous Riemannian metric, and let
+$`\sigma` be a section of $`V`. This file proves a product rule at a zero
+({forward}`MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero`): if $`\sigma` is
+differentiable at $`x` and vanishes there, and $`\tau` is a section continuous at $`x`, then
+$`y \mapsto \langle \sigma(y), \tau(y) \rangle` is differentiable at $`x` with derivative
+$`v \mapsto \langle \tau(x), D(v) \rangle`, where $`D`, given by
+{name}`TauCeti.sectionLinearization` applied to $`IM`, $`\operatorname{id}`, $`\sigma` and $`x`, is
+the linearization of $`\sigma` at its zero. Since $`\sigma x = 0`, the variation of the metric and
+of $`\tau` does not contribute, so only the continuity of the metric and of $`\tau` is needed. Near
+$`x`, the pairing is a continuous family of linear maps applied to the fibre coordinate of $`\sigma`
+in the trivialization at $`x`, so both results follow from the zero-value derivative rule
+{name}`TauCeti.mvfderiv_eq_comp_of_eventuallyEq_clm_apply` and its differentiability companion
+{name}`TauCeti.mdifferentiableAt_of_eventuallyEq_clm_apply`.
 
 For a vector field, read as a section of the tangent bundle, the linearization at a point is the
-chart derivative (`TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative`).
+chart derivative
+({name (scope := "TauCeti.Geometry.Manifold.VectorField.Chart.Linearization")}`TauCeti.sectionLinearization_apply_eq_vectorFieldChartDerivative`).
 
-For a pair of sections `(t₀, t₁)`, continuous at a zero `x` of `σ`, the frame coordinates
-`⟪t₀, σ⟫ + ⟪t₁, σ⟫ i` of `σ`, read along a map `γ` of the complex plane with `γ 0 = x`, therefore
-have derivative `A ∘ D ∘ dγ` at `0`, where `A v = ⟪t₀ x, v⟫ + ⟪t₁ x, v⟫ i` is the frame coordinate
-at `x` (`MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`). This is the map of
-the plane whose direction loops around `0` measure the winding number of `σ` around its zero.
+For a pair of sections $`(t_0, t_1)`, continuous at a zero $`x` of $`\sigma`, the frame coordinates
+$`\langle t_0, \sigma \rangle + \langle t_1, \sigma \rangle i` of $`\sigma`, read along a map
+$`\gamma` of the complex plane with $`\gamma 0 = x`, therefore have derivative
+$`A \circ D \circ d\gamma` at $`0`, where
+$`A(v) = \langle t_0(x), v \rangle + \langle t_1(x), v \rangle i` is the frame coordinate at $`x`
+({forward}`MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`). This is the map of
+the plane whose direction loops around $`0` measure the winding number of $`\sigma` around its zero.
 When this derivative has nonzero determinant, the planar theorem
-`HasFDerivAt.eventually_degree_toBasedLoop_eq_sign_det` computes that winding number as the sign
-of the determinant (`MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`).
+{name}`HasFDerivAt.eventually_degree_toBasedLoop_eq_sign_det` computes that winding number as the
+sign of the determinant
+({forward}`MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`).
 
 ## Main results
 
-* `MDifferentiableAt.inner_bundle_of_eq_zero`,
-  `MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero`: the derivative of the metric
+* {forward}`MDifferentiableAt.inner_bundle_of_eq_zero`,
+  {forward}`MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero`: the derivative of the metric
   pairing of a section with another at a zero of the first.
-* `MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`: the derivative at a zero
-  of the frame coordinates of a section, read along a map of the complex plane.
-* `MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`: around a zero with
-  invertible frame-coordinate derivative, the loops of directions of a section have degree the
+* {forward}`MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`: the derivative at
+  a zero of the frame coordinates of a section, read along a map of the complex plane.
+* {forward}`MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`: around a zero
+  with invertible frame-coordinate derivative, the loops of directions of a section have degree the
   sign of its determinant.
 -/
 
@@ -70,11 +79,12 @@ variable {EM HM M F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topol
   [∀ x, InnerProductSpace ℝ (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   [IsContinuousRiemannianBundle F V] {σ τ : Π x, V x} {x : M}
 
-/-- Near a zero `x` of `σ`, the metric pairing of `σ` with a section `τ` continuous at `x` is
-`y ↦ c y (u y)`, where `u` is the fibre coordinate of `σ` in the trivialization at `x` and
-`c y = ⟪τ y, ·⟫` is read through the inverse trivialization. Here `u` is differentiable and
-vanishes at `x`, `c` is continuous at `x`, and `c x` applied to the derivative of `u` is
-`⟪τ x, D ·⟫`, where `D` is the linearization of `σ` at `x`. -/
+/-- Near a zero {lean}`x` of {lean}`σ`, the metric pairing of {lean}`σ` with a section {lean}`τ`
+continuous at {lean}`x` is $`y \mapsto c(y)(u(y))`, where $`u` is the fibre coordinate of {lean}`σ`
+in the trivialization at {lean}`x` and $`c(y) = \langle \tau(y), \cdot \rangle` is read through the
+inverse trivialization. Here $`u` is differentiable and vanishes at {lean}`x`, $`c` is continuous at
+{lean}`x`, and $`c(x)` applied to the derivative of $`u` is $`\langle \tau(x), D(\cdot) \rangle`,
+where $`D` is the linearization of {lean}`σ` at {lean}`x`. -/
 private theorem exists_eventuallyEq_clm_apply_inner_of_eq_zero
     (hσ : MDifferentiableAt IM (IM.prod 𝓘(ℝ, F)) (fun y ↦ TotalSpace.mk' F y (σ y)) x)
     (hσ₀ : σ x = 0) (hτ : ContinuousAt (fun y ↦ TotalSpace.mk' F y (τ y)) x) :
@@ -98,9 +108,9 @@ private theorem exists_eventuallyEq_clm_apply_inner_of_eq_zero
     -- The linearization is read in the trivialization at `id x`, which is `e`.
     rfl
 
-/-- **The metric pairing at a zero is differentiable.** If a section `σ` of a continuous
-Riemannian bundle is differentiable at a zero `x` and `τ` is continuous at `x`, then the pairing
-`y ↦ ⟪σ y, τ y⟫` is differentiable at `x`. -/
+/-- *The metric pairing at a zero is differentiable.* If a section {lean}`σ` of a continuous
+Riemannian bundle is differentiable at a zero {lean}`x` and {lean}`τ` is continuous at {lean}`x`,
+then the pairing $`y \mapsto \langle \sigma(y), \tau(y) \rangle` is differentiable at {lean}`x`. -/
 theorem _root_.MDifferentiableAt.inner_bundle_of_eq_zero
     (hσ : MDifferentiableAt IM (IM.prod 𝓘(ℝ, F)) (fun y ↦ TotalSpace.mk' F y (σ y)) x)
     (hσ₀ : σ x = 0) (hτ : ContinuousAt (fun y ↦ TotalSpace.mk' F y (τ y)) x) :
@@ -108,10 +118,11 @@ theorem _root_.MDifferentiableAt.inner_bundle_of_eq_zero
   obtain ⟨c, u, hf, hc, hu, hu₀, -⟩ := exists_eventuallyEq_clm_apply_inner_of_eq_zero hσ hσ₀ hτ
   exact mdifferentiableAt_of_eventuallyEq_clm_apply hf hc hu hu₀
 
-/-- **The product rule at a zero.** If a section `σ` of a continuous Riemannian bundle is
-differentiable at a zero `x` and `τ` is continuous at `x`, then the derivative at `x` of the
-pairing `y ↦ ⟪σ y, τ y⟫` in the direction `v` is `⟪τ x, D v⟫`, where `D` is the linearization of
-`σ` at `x`. Neither the metric nor `τ` needs to be differentiable. -/
+/-- *The product rule at a zero.* If a section {lean}`σ` of a continuous Riemannian bundle is
+differentiable at a zero {lean}`x` and {lean}`τ` is continuous at {lean}`x`, then the derivative at
+{lean}`x` of the pairing $`y \mapsto \langle \sigma(y), \tau(y) \rangle` in the direction {lean}`v`
+is $`\langle \tau(x), D(v) \rangle`, where $`D` is the linearization of {lean}`σ` at {lean}`x`.
+Neither the metric nor {lean}`τ` needs to be differentiable. -/
 theorem _root_.MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero
     (hσ : MDifferentiableAt IM (IM.prod 𝓘(ℝ, F)) (fun y ↦ TotalSpace.mk' F y (σ y)) x)
     (hσ₀ : σ x = 0) (hτ : ContinuousAt (fun y ↦ TotalSpace.mk' F y (τ y)) x)
@@ -121,11 +132,12 @@ theorem _root_.MDifferentiableAt.mvfderiv_inner_bundle_apply_of_eq_zero
   rw [mvfderiv_eq_comp_of_eventuallyEq_clm_apply hf hc hu hu₀]
   exact hcu v
 
-/-- **The frame coordinates of a section at a zero.** Let `σ` be a section of a continuous
-Riemannian bundle, differentiable at a zero `x`, and let `t₀, t₁` be sections continuous at `x`.
-Along a map `γ` of the complex plane with `γ 0 = x`, differentiable at `0`, the frame coordinates
-`w ↦ ⟪t₀, σ⟫ + ⟪t₁, σ⟫ i` at `γ w` have derivative `A ∘ D ∘ dγ` at `0`, where `D` is the
-linearization of `σ` at `x` and `A v = ⟪t₀ x, v⟫ + ⟪t₁ x, v⟫ i`. -/
+/-- *The frame coordinates of a section at a zero.* Let {lean}`σ` be a section of a continuous
+Riemannian bundle, differentiable at a zero {lean}`x`, and let $`t_0, t_1` be sections continuous at
+{lean}`x`. Along a map {lean}`γ` of the complex plane with {lean}`γ 0 = x`, differentiable at $`0`,
+the frame coordinates $`w \mapsto \langle t_0, \sigma \rangle + \langle t_1, \sigma \rangle i` at
+$`\gamma w` have derivative $`A \circ D \circ d\gamma` at $`0`, where $`D` is the linearization of
+{lean}`σ` at {lean}`x` and $`A(v) = \langle t_0(x), v \rangle + \langle t_1(x), v \rangle i`. -/
 theorem _root_.MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero
     (hσ : MDifferentiableAt IM (IM.prod 𝓘(ℝ, F)) (fun y ↦ TotalSpace.mk' F y (σ y)) x)
     (hσ₀ : σ x = 0) {t : Fin 2 → Π x, V x}
@@ -157,13 +169,17 @@ theorem _root_.MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_ze
     ring
   · simp only [Pi.add_apply, Function.comp_apply, Complex.ofRealCLM_apply, real_inner_comm]
 
-/-- **The winding number of a section around a zero.** Let `σ` be a section of a continuous
-Riemannian bundle, differentiable at a zero `p`, let `t₀, t₁` be sections continuous at `p`, and
-let `g : ℝ² → M` be differentiable at `0` with `g 0 = p`. Let `L` be the real-linear map
-`w ↦ ⟪t₀ p, D (dg (e w))⟫ + ⟪t₁ p, D (dg (e w))⟫ i` of `ℂ`, where `D` is the linearization of `σ`
-at `p` and `e` identifies `ℂ` with `ℝ²` by `Complex.orthonormalBasisOneI`. If `det L ≠ 0`, then
-for every small `r > 0`, every loop `d` of directions of `σ` in the frame `t` along the circle of
-radius `r`, `d ζ = ⟪t₀, σ / ‖σ‖⟫ + ⟪t₁, σ / ‖σ‖⟫ i` at `g (e (r ζ))`, has degree `sign (det L)`. -/
+/-- *The winding number of a section around a zero.* Let {lean}`σ` be a section of a continuous
+Riemannian bundle, differentiable at a zero {lean}`p`, let $`t_0, t_1` be sections continuous at
+{lean}`p`, and let $`g : \mathbb{R}^2 \to M` be differentiable at $`0` with {lean}`g 0 = p`. Let
+{lean}`L` be the real-linear map
+$`w \mapsto \langle t_0(p), D(dg(e(w))) \rangle + \langle t_1(p), D(dg(e(w))) \rangle i` of
+$`\mathbb{C}`, where $`D` is the linearization of {lean}`σ` at {lean}`p` and $`e` identifies
+$`\mathbb{C}` with $`\mathbb{R}^2` by {name}`Complex.orthonormalBasisOneI`. If $`\det L \ne 0`, then
+for every small $`r > 0`, every loop $`d` of directions of {lean}`σ` in the frame {lean}`t` along
+the circle of radius $`r`,
+$`d(\zeta) = \langle t_0, \sigma / \|\sigma\| \rangle + \langle t_1, \sigma / \|\sigma\| \rangle i`
+at $`g(e(r \zeta))`, has degree $`\operatorname{sign}(\det L)`. -/
 theorem _root_.MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero {p : M}
     (hσ : MDifferentiableAt IM (IM.prod 𝓘(ℝ, F)) (fun y ↦ TotalSpace.mk' F y (σ y)) p)
     (hσ₀ : σ p = 0) {t : Fin 2 → Π x, V x}

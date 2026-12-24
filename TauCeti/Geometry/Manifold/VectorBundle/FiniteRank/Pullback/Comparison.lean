@@ -9,40 +9,49 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing a finite-rank core with its pullback along a map fixing a closed set
 
-Let `C` be a finite-rank core over a real manifold `M`, with scalars in a normed field `𝕜` which is
-a normed `ℝ`-algebra (such as `ℝ` or `ℂ`), whose transitions are real `C^n`. Let `f : M → M` be
-continuous, `C^n` on an open set `U`, and the identity on a closed set `A ⊆ U`. Near `A` the map
-`f` stays close to the identity, so a fibre of `C` at `x` and the fibre at `f x` lie in common
-charts, and reading coordinates of one chart at `f x` as coordinates of the same chart at `x`
-compares them. Averaging these chart identities over a smooth partition of unity gives a morphism
-`C.pullback f ⟶ C` with `C^n` chart operators, equal to the identity over `A`, hence invertible on
-a neighbourhood of `A` (`TauCeti.FiniteRankBundleCore.exists_pullbackComparison`).
+Let $`C` be a finite-rank core over a real manifold $`M`, with scalars in a normed field
+$`\mathbb{k}` which is a normed $`\mathbb{R}`-algebra (such as $`\mathbb{R}` or $`\mathbb{C}`),
+whose transitions are real $`C^n`. Let $`f : M \to M` be continuous, $`C^n` on an open set $`U`, and
+the identity on a closed set $`A \subseteq U`. Near $`A` the map $`f` stays close to the identity,
+so a fibre of $`C` at $`x` and the fibre at $`f(x)` lie in common charts, and reading coordinates of
+one chart at $`f(x)` as coordinates of the same chart at $`x` compares them. Averaging these chart
+identities over a smooth partition of unity gives a morphism from the
+{name (full := TauCeti.FiniteRankBundleCore.pullback)}`pullback` of $`C` along $`f` to $`C` with
+$`C^n` chart operators, equal to the identity over $`A`, hence invertible on a neighbourhood of $`A`
+({forward}`TauCeti.FiniteRankBundleCore.exists_pullbackComparison`).
 
 This is the smooth counterpart, near the fixed set, of homotopy invariance of pullbacks: no
-homotopy, flow or connection is used, only that `f` fixes `A`. For a collar projection `ρ` of a
-surface with boundary `A` it compares a bundle pair with one constant along the fibres of `ρ`, the
-form in which `TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore` makes the doubled
-bundle smooth.
+homotopy, flow or connection is used, only that $`f` fixes $`A`. For a collar projection $`\rho` of
+a surface with boundary $`A` it compares a bundle pair with one constant along the fibres of
+$`\rho`, the form in which
+{name (scope := "TauCeti.Geometry.Manifold.Complex.BorderedHolomorphic.DoubledBundle")}`TauCeti.SchottkyDouble.contMDiffOn_coordChange_doubledBundleCore`
+makes the doubled bundle smooth.
 
 ## Main definitions and results
 
-* `TauCeti.FiniteRankBundleCore.chartAverage`: the average over a partition of unity `χ` of the
-  chart identities, as an operator from the chart `i` at `f x` to the chart `j` at `x`.
-* `TauCeti.FiniteRankBundleCore.pullbackChartAverage`: these operators form a morphism
-  `C.pullback f ⟶ C`.
-* `TauCeti.FiniteRankBundleCore.contMDiffOn_inChartCoordinates_pullbackChartAverage`: its chart
-  operators are real `C^n` when the transitions of `C` are and `f` is `C^n` on the supports of `χ`.
-* `TauCeti.FiniteRankBundleCore.fiberMap_pullbackChartAverage_of_eq`: it is the identity at the
-  fixed points of `f` where `χ` sums to one, and
-  `TauCeti.FiniteRankBundleCore.exists_isOpen_isInvertible_fiberMap_pullbackChartAverage`: if `f`
-  fixes every point of the set `s` on which `χ` sums to one, it is invertible on an open
-  neighbourhood of `s`.
-* `TauCeti.FiniteRankBundleCore.exists_pullbackComparison`: a `C^n` comparison `C.pullback f ⟶ C`
-  which is the identity over `A` and invertible on an open neighbourhood of `A`.
+* {forward}`TauCeti.FiniteRankBundleCore.chartAverage`: the average over a partition of unity
+  $`\chi` of the chart identities, as an operator from the chart $`i` at $`f(x)` to the chart $`j`
+  at $`x`.
+* {forward}`TauCeti.FiniteRankBundleCore.pullbackChartAverage`: these operators form a morphism from
+  the {name (full := TauCeti.FiniteRankBundleCore.pullback)}`pullback` of $`C` along $`f` to $`C`.
+* {forward}`TauCeti.FiniteRankBundleCore.contMDiffOn_inChartCoordinates_pullbackChartAverage`: its
+  chart operators are real $`C^n` when the transitions of $`C` are and $`f` is $`C^n` on the
+  supports of $`\chi`.
+* {forward}`TauCeti.FiniteRankBundleCore.fiberMap_pullbackChartAverage_of_eq`: it is the identity at
+  the fixed points of $`f` where $`\chi` sums to one, and
+  {forward}`TauCeti.FiniteRankBundleCore.exists_isOpen_isInvertible_fiberMap_pullbackChartAverage`:
+  if $`f` fixes every point of the set $`s` on which $`\chi` sums to one, it is invertible on an
+  open neighbourhood of $`s`.
+* {forward}`TauCeti.FiniteRankBundleCore.exists_pullbackComparison`: a $`C^n` comparison from the
+  {name (full := TauCeti.FiniteRankBundleCore.pullback)}`pullback` of $`C` along $`f` to $`C` which
+  is the identity over $`A` and invertible on an open neighbourhood of $`A`.
 -/
 
 public section
@@ -61,10 +70,10 @@ section ChartAverage
 variable (C : FiniteRankBundleCore 𝕜 M) (f : M → M) {s : Set M}
   (χ : SmoothPartitionOfUnity M I M s)
 
-/-- The average over the partition of unity `χ` of the chart identities: the operator from the
-chart `i` at `f x` to the chart `j` at `x` which, weighted by `χ k x`, passes from the chart `i` to
-the chart `k` at `f x`, reads the result as coordinates in the chart `k` at `x`, and passes to the
-chart `j` at `x`. -/
+/-- The average over the partition of unity {lean}`χ` of the chart identities: the operator from the
+chart {lean}`i` at {lean}`f x` to the chart {lean}`j` at {lean}`x` which, weighted by $`\chi k x`,
+passes from the chart {lean}`i` to the chart $`k` at {lean}`f x`, reads the result as coordinates in
+the chart $`k` at {lean}`x`, and passes to the chart {lean}`j` at {lean}`x`. -/
 noncomputable def chartAverage (i j x : M) : (Fin C.rank → 𝕜) →L[𝕜] (Fin C.rank → 𝕜) :=
   ∑ᶠ k, χ k x • (C.core.coordChange k j x).comp (C.core.coordChange i k (f x))
 
@@ -76,14 +85,15 @@ theorem chartAverage_eq_sum (i j x : M) :
     (fun k y ↦ (C.core.coordChange k j y).comp (C.core.coordChange i k (f y)))).symm
 
 omit [NormedAlgebra ℝ 𝕜] in
-/-- A fixed point `a` of `f` lies in the chart `a` of `C` at `f a`. -/
+/-- A fixed point {lean}`a` of {lean}`f` lies in the chart {lean}`a` of {lean}`C` at {lean}`f a`. -/
 private theorem mem_baseSet_apply_of_eq {a : M} (ha : f a = a) : f a ∈ C.core.baseSet a := by
   rw [ha]
   exact C.mem_baseSet_self a
 
 variable {C f χ}
 
-/-- The chart averages intertwine the transitions of `C` at `f x` with those at `x`. -/
+/-- The chart averages intertwine the transitions of {lean}`C` at {lean}`f x` with those at
+{lean}`x`. -/
 theorem coordChange_comp_chartAverage
     (hχ : χ.IsSubordinate fun k ↦ C.core.baseSet k ∩ f ⁻¹' C.core.baseSet k) {i i' j j' x : M}
     (hi : f x ∈ C.core.baseSet i) (hi' : f x ∈ C.core.baseSet i') (hj : x ∈ C.core.baseSet j)
@@ -99,7 +109,8 @@ theorem coordChange_comp_chartAverage
     ContinuousLinearMap.comp_assoc,
     C.core.coordChange_linear_comp i i' k (f x) ⟨⟨hi, hi'⟩, hfxk⟩]
 
-/-- At a fixed point of `f` where `χ` sums to one, the chart average is the transition of `C`. -/
+/-- At a fixed point of {lean}`f` where {lean}`χ` sums to one, the chart average is the transition
+of {lean}`C`. -/
 theorem chartAverage_of_eq
     (hχ : χ.IsSubordinate fun k ↦ C.core.baseSet k ∩ f ⁻¹' C.core.baseSet k) {i j x : M}
     (hfx : f x = x) (hxs : x ∈ s) (hi : x ∈ C.core.baseSet i) (hj : x ∈ C.core.baseSet j) :
@@ -108,9 +119,9 @@ theorem chartAverage_of_eq
   exact χ.sum_finsupport_smul_eq_of_forall_eq hxs fun k hk ↦
     C.core.coordChange_linear_comp i k j x ⟨⟨hi, (hχ.mem_of_mem_finsupport hk).1⟩, hj⟩
 
-/-- The chart averages are real `C^n` near every point of the chart `j` whose image under `f` lies
-in the chart `i`, when the transitions of `C` are real `C^n` and `f` is `C^n` on the supports of
-the partition of unity. -/
+/-- The chart averages are real $`C^n` near every point of the chart {lean}`j` whose image under
+{lean}`f` lies in the chart {lean}`i`, when the transitions of {lean}`C` are real $`C^n` and
+{lean}`f` is $`C^n` on the supports of the partition of unity. -/
 theorem contMDiffAt_chartAverage {n : ℕ∞}
     (hχ : χ.IsSubordinate fun k ↦ C.core.baseSet k ∩ f ⁻¹' C.core.baseSet k)
     (hg : ∀ i j, ContMDiffOn I 𝓘(ℝ, (Fin C.rank → 𝕜) →L[𝕜] (Fin C.rank → 𝕜)) n
@@ -140,8 +151,8 @@ variable {s : Set M} (C : FiniteRankBundleCore 𝕜 M) (f : C(M, M))
   (hχ : χ.IsSubordinate fun k ↦ C.core.baseSet k ∩ f ⁻¹' C.core.baseSet k)
 
 include hχ in
-/-- The chart averages are continuous on the overlap of the chart `i` at `f x` and the chart `j`
-at `x`. -/
+/-- The chart averages are continuous on the overlap of the chart {lean}`i` at {lean}`f x` and the
+chart {lean}`j` at {lean}`x`. -/
 theorem continuousOn_chartAverage (i j : M) :
     ContinuousOn (chartAverage C f χ i j) (f ⁻¹' C.core.baseSet i ∩ C.core.baseSet j) :=
   fun _ hx ↦ (contMDiffAt_chartAverage (n := 0) hχ
@@ -150,8 +161,8 @@ theorem continuousOn_chartAverage (i j : M) :
     |>.continuousWithinAt
 
 include hχ in
-/-- On the overlap of the chart `i` of the pullback and the chart `j` of `C`, the chart average from
-the chart `f i` is continuous. -/
+/-- On the overlap of the chart {lean}`i` of the pullback and the chart {lean}`j` of {lean}`C`, the
+chart average from the chart {lean}`f i` is continuous. -/
 theorem continuous_chartAverage_pullback (i j : M) :
     Continuous fun x : ↥((C.pullback f).core.baseSet i ∩ C.core.baseSet j) ↦
       chartAverage C f χ (f i) j x.val :=
@@ -159,9 +170,10 @@ theorem continuous_chartAverage_pullback (i j : M) :
     fun _ (hx : _ ∈ (C.pullback f).core.baseSet i ∩ C.core.baseSet j) ↦
       ⟨mem_baseSet_pullback.1 hx.1, hx.2⟩
 
-/-- The comparison of `C.pullback f` with `C` obtained by averaging the chart identities over a
-partition of unity `χ` subordinate to the charts and their preimages under `f`. Its operator from
-the chart `i` of the pullback to the chart `j` of `C` is the chart average from the chart `f i`. -/
+/-- The comparison of {lean}`C.pullback f` with {lean}`C` obtained by averaging the chart identities
+over a partition of unity {lean}`χ` subordinate to the charts and their preimages under {lean}`f`.
+Its operator from the chart $`i` of the pullback to the chart $`j` of {lean}`C` is the chart average
+from the chart $`f(i)`. -/
 noncomputable def pullbackChartAverage : C.pullback f ⟶ C where
   operator i j := ⟨fun x ↦ chartAverage C f χ (f i) j x.val,
     continuous_chartAverage_pullback C f χ hχ i j⟩
@@ -169,20 +181,20 @@ noncomputable def pullbackChartAverage : C.pullback f ⟶ C where
     congrArg (fun T ↦ T v) (coordChange_comp_chartAverage hχ (mem_baseSet_pullback.1 hi)
       (mem_baseSet_pullback.1 hi') hj hj')
 
-/-- The operator of the comparison from the chart `i` of the pullback to the chart `j` of `C` is the
-chart average from the chart `f i`. -/
+/-- The operator of the comparison from the chart {lean}`i` of the pullback to the chart {lean}`j`
+of {lean}`C` is the chart average from the chart {lean}`f i`. -/
 @[simp] theorem operator_pullbackChartAverage (i j : M) :
     (pullbackChartAverage C f χ hχ).operator i j =
       ⟨fun x ↦ chartAverage C f χ (f i) j x.val, continuous_chartAverage_pullback C f χ hχ i j⟩ :=
   (rfl)
 
-/-- Pointwise form of `operator_pullbackChartAverage`. -/
+/-- Pointwise form of {name}`operator_pullbackChartAverage`. -/
 theorem operator_pullbackChartAverage_apply (i j : M)
     (x : ↥((C.pullback f).core.baseSet i ∩ C.core.baseSet j)) :
     (pullbackChartAverage C f χ hχ).operator i j x = chartAverage C f χ (f i) j x.val := (rfl)
 
-/-- In the charts `i` of the pullback and `j` of `C`, the comparison is the chart average from the
-chart `f i`. -/
+/-- In the charts {lean}`i` of the pullback and {lean}`j` of {lean}`C`, the comparison is the chart
+average from the chart {lean}`f i`. -/
 theorem inChartCoordinates_pullbackChartAverage {i j x : M}
     (hx : x ∈ (C.pullback f).core.baseSet i ∩ C.core.baseSet j) :
     (C.pullback f).core.inChartCoordinates C.core i j x
@@ -190,8 +202,8 @@ theorem inChartCoordinates_pullbackChartAverage {i j x : M}
       chartAverage C f χ (f i) j x :=
   ((pullbackChartAverage C f χ hχ).operator_eq i j ⟨x, hx⟩).symm
 
-/-- The chart operators of the comparison are real `C^n` when the transitions of `C` are, and `f`
-is `C^n` on the supports of the partition of unity. -/
+/-- The chart operators of the comparison are real $`C^n` when the transitions of {lean}`C` are, and
+{lean}`f` is $`C^n` on the supports of the partition of unity. -/
 theorem contMDiffOn_inChartCoordinates_pullbackChartAverage {n : ℕ∞}
     (hg : ∀ i j, ContMDiffOn I 𝓘(ℝ, (Fin C.rank → 𝕜) →L[𝕜] (Fin C.rank → 𝕜)) n
       (C.core.coordChange i j) (C.core.baseSet i ∩ C.core.baseSet j))
@@ -205,14 +217,14 @@ theorem contMDiffOn_inChartCoordinates_pullbackChartAverage {n : ℕ∞}
       (C.core.isOpen_baseSet j) |>.mem_nhds hx) fun _ hy ↦
         inChartCoordinates_pullbackChartAverage C f χ hχ hy)).contMDiffWithinAt
 
-/-- The fibre map of the comparison at `x` is the chart average from the chart `f x` at `f x` to the
-chart `x` at `x`. -/
+/-- The fibre map of the comparison at {lean}`x` is the chart average from the chart {lean}`f x` at
+{lean}`f x` to the chart {lean}`x` at {lean}`x`. -/
 @[simp] theorem fiberMap_pullbackChartAverage (x : M) :
     (pullbackChartAverage C f χ hχ).fiberMap x = chartAverage C f χ (f x) x x := by
   rw [← operator_self, operator_pullbackChartAverage_apply]
 
-/-- At a fixed point of `f` where the partition of unity sums to one, the comparison is the
-identity: the fibre of the pullback there is the fibre of `C`. -/
+/-- At a fixed point of {lean}`f` where the partition of unity sums to one, the comparison is the
+identity: the fibre of the pullback there is the fibre of {lean}`C`. -/
 theorem fiberMap_pullbackChartAverage_of_eq {x : M} (hfx : f x = x) (hxs : x ∈ s) :
     (pullbackChartAverage C f χ hχ).fiberMap x = ContinuousLinearMap.id 𝕜 (Fin C.rank → 𝕜) := by
   have hx : x ∈ C.core.baseSet (f x) := by
@@ -222,8 +234,8 @@ theorem fiberMap_pullbackChartAverage_of_eq {x : M} (hfx : f x = x) (hxs : x ∈
     coordChange_self]
 
 include hχ in
-/-- If `f` fixes every point of `s`, the comparison is invertible on an open neighbourhood of
-`s`. -/
+/-- If {lean}`f` fixes every point of {lean}`s`, the comparison is invertible on an open
+neighbourhood of {lean}`s`. -/
 theorem exists_isOpen_isInvertible_fiberMap_pullbackChartAverage [CompleteSpace 𝕜]
     (hfs : ∀ a ∈ s, f a = a) :
     ∃ V, IsOpen V ∧ s ⊆ V ∧ ∀ x ∈ V, ((pullbackChartAverage C f χ hχ).fiberMap x).IsInvertible := by
@@ -245,11 +257,12 @@ theorem exists_isOpen_isInvertible_fiberMap_pullbackChartAverage [CompleteSpace 
 
 end Morphism
 
-/-- **Comparing a core with its pullback near a fixed set.** Let `C` be a finite-rank core over a
-Hausdorff, `σ`-compact, finite-dimensional real manifold `M` whose transitions are real `C^n`, and
-let `f : M → M` be continuous, `C^n` on an open set `U`, and the identity on a closed set `A ⊆ U`.
-Then there is a morphism `C.pullback f ⟶ C` whose chart operators are real `C^n`, which is the
-identity over `A`, and which is invertible on an open neighbourhood of `A` inside `U`. -/
+/-- *Comparing a core with its pullback near a fixed set.* Let {lean}`C` be a finite-rank core over
+a Hausdorff, $`\sigma`-compact, finite-dimensional real manifold {lean}`M` whose transitions are
+real $`C^n`, and let $`f : M \to M` be continuous, $`C^n` on an open set {lean}`U`, and the identity
+on a closed set $`A \subseteq U`. Then there is a morphism {lean}`C.pullback f ⟶ C` whose chart
+operators are real $`C^n`, which is the identity over {lean}`A`, and which is invertible on an open
+neighbourhood of {lean}`A` inside {lean}`U`. -/
 theorem exists_pullbackComparison [CompleteSpace 𝕜] [FiniteDimensional ℝ E] [IsManifold I ∞ M]
     [T2Space M] [SigmaCompactSpace M] (C : FiniteRankBundleCore 𝕜 M) {n : ℕ∞}
     (hg : ∀ i j, ContMDiffOn I 𝓘(ℝ, (Fin C.rank → 𝕜) →L[𝕜] (Fin C.rank → 𝕜)) n

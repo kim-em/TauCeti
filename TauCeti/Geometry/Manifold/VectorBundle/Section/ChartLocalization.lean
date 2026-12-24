@@ -12,6 +12,9 @@ public import TauCeti.Geometry.Manifold.PartitionOfUnity.ChartCutoffs
 import TauCeti.Analysis.Distribution.TestFunction.WeakWhitney
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart localization of smooth bundle sections
@@ -22,55 +25,60 @@ the chart localization map and proves continuity of the unweighted chart-coeffic
 localizations, and fixed-support chart-coefficient readbacks for the compact derivative frame
 topology.
 
-Let `c` be a chart with `C^n` inverse, `t` a bundle trivialization over its source, and `ψ` a
-`C^n` scalar function whose closed support is mapped by `c` into a compact subset `L` of the chart
-target. The *chart localization* `Bundle.Trivialization.chartLocalization` reads `ψ • s` through
-the unweighted chart-coefficient map `Bundle.Trivialization.chartCoeffLinearMap` as a native test
-function supported in `L`. Continuity of `Bundle.Trivialization.chartCoeffLinearMap` on the
-submodule `ContMDiffSection.zeroOffInChart` (`Bundle.Trivialization.continuous_chartCoeffLinearMap`)
-immediately yields continuity of both `Bundle.Trivialization.chartLocalization` and the
-fixed-support coefficient map `Bundle.Trivialization.chartTestCoeff`
-(`Bundle.Trivialization.continuous_chartLocalization`,
-`Bundle.Trivialization.continuous_chartTestCoeff`). Extending the localization back through the
-chart recovers `ψ • s` when `tsupport ψ ⊆ c.source`
-(`Bundle.Trivialization.chartTestSection_chartLocalization`).
+Let $`c` be a chart with $`C^n` inverse, $`t` a bundle trivialization over its source, and $`\psi` a
+$`C^n` scalar function whose closed support is mapped by $`c` into a compact subset $`L` of the
+chart target. The _chart localization_ {forward}`Bundle.Trivialization.chartLocalization` reads
+$`\psi \cdot s` through the unweighted chart-coefficient map
+{name}`Bundle.Trivialization.chartCoeffLinearMap` as a native test function supported in $`L`.
+Continuity of {name}`Bundle.Trivialization.chartCoeffLinearMap` on the submodule
+{name}`ContMDiffSection.zeroOffInChart`
+({forward}`Bundle.Trivialization.continuous_chartCoeffLinearMap`) immediately yields continuity of
+both {forward}`Bundle.Trivialization.chartLocalization` and the fixed-support coefficient map
+{name}`Bundle.Trivialization.chartTestCoeff`
+({forward}`Bundle.Trivialization.continuous_chartLocalization`,
+{forward}`Bundle.Trivialization.continuous_chartTestCoeff`). Extending the localization back through
+the chart recovers $`\psi \cdot s` when $`\operatorname{tsupport}(\psi)` is contained in the source
+of $`c` ({forward}`Bundle.Trivialization.chartTestSection_chartLocalization`).
 
-For chart cutoffs (`TauCeti.ChartCutoffs`) every section agrees on a compact set `K` with the sum
-of these pieces over the cutoffs meeting `K`
-(`TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization_apply_of_mem`), and is that sum
-when it is supported in `K` (`TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization`).
+For chart cutoffs ({name}`TauCeti.ChartCutoffs`) every section agrees on a compact set $`K` with the
+sum of these pieces over the cutoffs meeting $`K`
+({forward}`TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization_apply_of_mem`), and is that
+sum when it is supported in $`K`
+({forward}`TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization`).
 
 ## Main declarations
 
-* `Bundle.Trivialization.chartLocalization`: the chart localization of sections, a linear map into
-  the test functions supported in a fixed compact set.
-* `Bundle.Trivialization.continuous_chartCoeffLinearMap`: continuity of the unweighted chart
-  coefficient map on `ContMDiffSection.zeroOffInChart` for the subspace frame topology.
-* `Bundle.Trivialization.continuous_chartLocalization` and
-  `Bundle.Trivialization.continuous_chartTestCoeff`: continuity of chart localizations and
+* {forward}`Bundle.Trivialization.chartLocalization`: the chart localization of sections, a linear
+  map into the test functions supported in a fixed compact set.
+* {forward}`Bundle.Trivialization.continuous_chartCoeffLinearMap`: continuity of the unweighted
+  chart coefficient map on {name}`ContMDiffSection.zeroOffInChart` for the subspace frame topology.
+* {forward}`Bundle.Trivialization.continuous_chartLocalization` and
+  {forward}`Bundle.Trivialization.continuous_chartTestCoeff`: continuity of chart localizations and
   fixed-support chart coefficients for the frame topology.
-* `Bundle.Trivialization.chartTestSection_chartLocalization`: extending the localization through
-  the chart recovers `ψ • s`.
-* `TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization_apply_of_mem`: on a compact set, a
-  section agrees with the sum of the chart extensions of its localizations along the chart
+* {forward}`Bundle.Trivialization.chartTestSection_chartLocalization`: extending the localization
+  through the chart recovers $`\psi \cdot s`.
+* {forward}`TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization_apply_of_mem`: on a compact
+  set, a section agrees with the sum of the chart extensions of its localizations along the chart
   cutoffs meeting it.
-* `TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization`: a section supported in a compact
-  set is the sum of the chart extensions of its localizations along chart cutoffs.
-* `TauCeti.exists_chart_source_subset_baseSet`: on a boundaryless manifold, every point lies in a
-  smooth chart into the model space with smooth inverse, inside the base set of the trivialization
-  at that point.
-* `TauCeti.ChartCutoffs.exists_source_subset_baseSet`: on a boundaryless Hausdorff `σ`-compact
-  manifold, chart cutoffs whose charts lie inside the base sets of the trivializations.
-* `ContMDiffSection.ChartTestData`: a trivialization together with a chart smooth on its source
-  inside the base set, indexing the chart extensions `ChartTestData.chartTestSection`.
+* {forward}`TauCeti.ChartCutoffs.sum_chartTestSection_chartLocalization`: a section supported in a
+  compact set is the sum of the chart extensions of its localizations along chart cutoffs.
+* {forward}`TauCeti.exists_chart_source_subset_baseSet`: on a boundaryless manifold, every point
+  lies in a smooth chart into the model space with smooth inverse, inside the base set of the
+  trivialization at that point.
+* {forward}`TauCeti.ChartCutoffs.exists_source_subset_baseSet`: on a boundaryless Hausdorff
+  $`\sigma`-compact manifold, chart cutoffs whose charts lie inside the base sets of the
+  trivializations.
+* {forward}`ContMDiffSection.ChartTestData`: a trivialization together with a chart smooth on its
+  source inside the base set, indexing the chart extensions
+  {forward (full := ContMDiffSection.ChartTestData.chartTestSection)}`ChartTestData.chartTestSection`.
 
 The fixed-support part rests on
-`ContDiffMapSupportedIn.continuous_iff_continuous_toContMDiffMap`: on a fixed compact support, the
-topology of test functions is the weak Whitney topology.
+{name}`ContDiffMapSupportedIn.continuous_iff_continuous_toContMDiffMap`: on a fixed compact support,
+the topology of test functions is the weak Whitney topology.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, 2nd ed., §6.3, for test
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, 2nd ed., §6.3, for test
   functions and distributions on manifolds through partitions of unity subordinate to charts.
 -/
 
@@ -95,7 +103,7 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (c : OpenPartialHomeomorph M E)
   (hc : ContMDiffOn 𝓘(ℝ, E) I n c.symm c.target) (hct : c.source ⊆ t.baseSet)
 
-/-- The chart source, as an open subset of `M` contained in the base set of `t`. -/
+/-- The chart source, as an open subset of {lean}`M` contained in the base set of $`t`. -/
 private abbrev chartSource : Opens M := ⟨c.source, c.open_source⟩
 
 section Localization
@@ -110,9 +118,9 @@ private theorem smul_apply_symm_eq_zero (s : Cₛ^n⟮I; F, V⟯) {y : E} (hyc :
   rw [ContMDiffSection.smul_apply, image_eq_zero_of_notMem_tsupport
     (fun h ↦ hyL (c.right_inv hyc ▸ hψ h)), zero_smul]
 
-/-- The **chart localization** of sections: a section `s` goes to the native test function
-`y ↦ ψ (c⁻¹ y) • (t (s (c⁻¹ y))).2` on the chart target, extended by zero, which is supported in
-the compact set `L`. -/
+/-- The *chart localization* of sections: a section $`s` goes to the native test function
+$`y \mapsto \psi(c^{-1}(y)) \cdot \operatorname{pr}_2(t(s(c^{-1}(y))))` on the chart target,
+extended by zero, which is supported in the compact set {lean}`L`. -/
 def chartLocalization : Cₛ^n⟮I; F, V⟯ →ₗ[ℝ] 𝓓^{n}_{L}(E, F) :=
   (t.chartCoeffLinearMap c hc hct hL Subset.rfl).comp
     ((smulLinearMap (I := I) (F := F) (V := V) (n := n) ψ).codRestrict
@@ -127,7 +135,7 @@ private theorem chartLocalization_apply (s : Cₛ^n⟮I; F, V⟯) :
     LinearMap.codRestrict_apply]
   exact t.chartCoeffLinearMap_apply c hc hct hL Subset.rfl _
 
-/-- On the chart target the chart localization is `ψ` times the frame coefficients. -/
+/-- On the chart target the chart localization is {lean}`ψ` times the frame coefficients. -/
 theorem chartLocalization_apply_of_mem (s : Cₛ^n⟮I; F, V⟯) {y : E} (hy : y ∈ c.target) :
     t.chartLocalization c hc hct ψ L hL hψ s y = ψ (c.symm y) • (t ⟨c.symm y, s (c.symm y)⟩).2 := by
   rw [chartLocalization_apply, chartCoeff_apply_of_mem t c hc hct hL Subset.rfl (ψ • s) _ hy,
@@ -140,8 +148,8 @@ theorem chartLocalization_apply_of_notMem (s : Cₛ^n⟮I; F, V⟯) {y : E} (hy 
     t.chartLocalization c hc hct ψ L hL hψ s y = 0 := by
   rw [chartLocalization_apply, chartCoeff_apply_of_notMem t c hc hct hL Subset.rfl (ψ • s) _ hy]
 
-/-- Extending the chart localization back through the chart and frame recovers `ψ • s`, as soon as
-the closed support of `ψ` lies in the chart source. -/
+/-- Extending the chart localization back through the chart and frame recovers $`\psi \cdot s`, as
+soon as the closed support of {lean}`ψ` lies in the chart source. -/
 theorem chartTestSection_chartLocalization [T2Space M]
     (hc' : ContMDiffOn I 𝓘(ℝ, E) n c c.source) (hψc : tsupport ψ ⊆ c.source)
     (s : Cₛ^n⟮I; F, V⟯) :
@@ -162,9 +170,9 @@ variable [IsManifold I n M] [LocallyCompactSpace E] {ι : Type*}
   (e : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **Unweighted chart coefficients are continuous** on the submodule of sections vanishing
-outside `L₀` on the chart target, equipped with the subspace topology of the compact derivative
-frame topology. -/
+/-- *Unweighted chart coefficients are continuous* on the submodule of sections vanishing outside
+{lean}`L₀` on the chart target, equipped with the subspace topology of the compact derivative frame
+topology. -/
 theorem continuous_chartCoeffLinearMap (hcover : ∀ x : M, ∃ i, x ∈ U i)
     {L₀ L : Compacts E} (hL₀ : (L₀ : Set E) ⊆ c.target) (hL₀L : (L₀ : Set E) ⊆ L) :
     letI := frameTopology (I := I) (n := n) e U hU
@@ -219,8 +227,8 @@ theorem continuous_chartCoeffLinearMap (hcover : ∀ x : M, ∃ i, x ∈ U i)
     -- Both sides equal `(t ⟨c.symm y, s.val (c.symm y)⟩).2` after unfolding `j`.
     rfl
 
-/-- **Chart localizations are continuous** from the compact derivative topology of a covering
-frame system to the topology of test functions supported in `L`. -/
+/-- *Chart localizations are continuous* from the compact derivative topology of a covering
+frame system to the topology of test functions supported in {lean}`L`. -/
 theorem continuous_chartLocalization
     (ψ : C^n⟮I, M; ℝ⟯) (L : Compacts E) (hL : (L : Set E) ⊆ c.target)
     (hψ : MapsTo c (tsupport ψ) L)
@@ -235,9 +243,9 @@ theorem continuous_chartLocalization
 
 end Continuity
 
-/-- **Chart localization of supported sections is continuous.** On a fixed compact subset of a
+/-- *Chart localization of supported sections is continuous.* On a fixed compact subset of a
 chart source, reading sections in the chart and frame depends continuously on the section from the
-compact derivative frame topology to `𝓓^{n}_{L}(E, F)`. -/
+compact derivative frame topology to $`\mathcal{D}^n_L(E, F)`. -/
 theorem continuous_chartTestCoeff [IsManifold I n M] [LocallyCompactSpace E]
     {K : Compacts M} (hK : (K : Set M) ⊆ c.source)
     {L : Compacts E} (hKL : c '' (K : Set M) ⊆ L)
@@ -266,9 +274,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞} [ContMDiffVectorBundle n F V I] {ι : Type*}
 
-/-- **Decomposition along chart cutoffs on a compact set.** At every point of a compact set `K`, a
-section `s` agrees with the sum, over the cutoffs `ρᵢ` meeting `K`, of the chart extensions of its
-chart localizations along `ρᵢ`, read in trivializations `tᵢ` of the atlas over the chart sources. -/
+/-- *Decomposition along chart cutoffs on a compact set.* At every point of a compact set {lean}`K`,
+a section {lean}`s` agrees with the sum, over the cutoffs $`\rho_i` meeting {lean}`K`, of the chart
+extensions of its chart localizations along $`\rho_i`, read in trivializations $`t_i` of the atlas
+over the chart sources. -/
 theorem sum_chartTestSection_chartLocalization_apply_of_mem (A : ChartCutoffs I M n ι)
     (t : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (t i)]
     (ht : ∀ i, (A.chart i).source ⊆ (t i).baseSet) {K : Set M} (hK : IsCompact K)
@@ -283,9 +292,10 @@ theorem sum_chartTestSection_chartLocalization_apply_of_mem (A : ChartCutoffs I 
   rw [ContMDiffSection.smul_apply, ContMDiffMap.coe_sum]
   simp [A.sum_meeting_eq_one hK hy]
 
-/-- **Decomposition along chart cutoffs.** A section `s` supported in a compact set `K` is the
-sum, over the cutoffs `ρᵢ` meeting `K`, of the chart extensions of its chart localizations along
-`ρᵢ`, read in trivializations `tᵢ` of the atlas over the chart sources. -/
+/-- *Decomposition along chart cutoffs.* A section {lean}`s` supported in a compact set {lean}`K` is
+the sum, over the cutoffs $`\rho_i` meeting {lean}`K`, of the chart extensions of its chart
+localizations along $`\rho_i`, read in trivializations $`t_i` of the atlas over the chart sources.
+-/
 theorem sum_chartTestSection_chartLocalization (A : ChartCutoffs I M n ι)
     (t : ι → Trivialization F (π F V)) [∀ i, MemTrivializationAtlas (t i)]
     (ht : ∀ i, (A.chart i).source ⊆ (t i).baseSet) {K : Set M} (hK : IsCompact K)
@@ -314,9 +324,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V]
 
 variable (I F) [I.Boundaryless] in
-/-- On a boundaryless Hausdorff `σ`-compact manifold with finite-dimensional model, there are chart
-cutoffs whose chart at each point `x` has its source in the base set of the trivialization at
-`x`. -/
+/-- On a boundaryless Hausdorff $`\sigma`-compact manifold with finite-dimensional model, there are
+chart cutoffs whose chart at each point $`x` has its source in the base set of the trivialization at
+$`x`. -/
 theorem ChartCutoffs.exists_source_subset_baseSet {n : ℕ∞} [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] :
     ∃ A : ChartCutoffs I M n M,
@@ -325,8 +335,9 @@ theorem ChartCutoffs.exists_source_subset_baseSet {n : ℕ∞} [FiniteDimensiona
     (FiberBundle.mem_baseSet_trivializationAt' ·)
 
 variable (I F) in
-/-- On a boundaryless manifold, every point `x` lies in the source of a smooth chart into the
-model space with smooth inverse, whose source lies in the base set of the trivialization at `x`. -/
+/-- On a boundaryless manifold, every point {lean}`x` lies in the source of a smooth chart into the
+model space with smooth inverse, whose source lies in the base set of the trivialization at
+{lean}`x`. -/
 theorem exists_chart_source_subset_baseSet {n : ℕ∞ω} [IsManifold I n M]
     [BoundarylessManifold I M] (x : M) :
     ∃ c : OpenPartialHomeomorph M E, ContMDiffOn I 𝓘(ℝ, E) n c c.source ∧
@@ -352,7 +363,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] (n : ℕ∞)
 
 /-- The data of a chart extension of native test functions: a trivialization of the atlas
-together with a chart that is `C^n` on its source and whose source lies in the base set. -/
+together with a chart that is $`C^n` on its source and whose source lies in the base set. -/
 structure ChartTestData where
   /-- The trivialization giving the bundle frame. -/
   trivialization : Trivialization F (π F V)
@@ -360,7 +371,7 @@ structure ChartTestData where
   [memTrivializationAtlas : MemTrivializationAtlas trivialization]
   /-- The coordinate chart. -/
   chart : OpenPartialHomeomorph M E
-  /-- The chart is `C^n` on its source. -/
+  /-- The chart is $`C^n` on its source. -/
   contMDiffOn_chart : ContMDiffOn I 𝓘(ℝ, E) n chart chart.source
   /-- The chart source lies in the base set of the trivialization. -/
   source_subset : chart.source ⊆ trivialization.baseSet

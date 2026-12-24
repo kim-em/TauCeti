@@ -8,26 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.FrameCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous transport of compactly supported sections and native bundle tests
 
 A smooth fibrewise linear equivalence whose expressions in common frame domains are smooth families
 of continuous linear maps in both directions is continuous on every fixed-support stage
-(`ContMDiffSection.mapSupportedInCLE`). It therefore transports the final locally convex
-compact-support topologies (`ContMDiffSection.mapCompactlySupportedCLE`) and native smooth bundle
-tests (`TauCeti.BundleTest.mapCLE`). The frames and domains are arbitrary. Only the comparison
-with native bundle tests needs a covering family and a locally compact base model. No
+({name}`ContMDiffSection.mapSupportedInCLE`). It therefore transports the final locally convex
+compact-support topologies ({forward}`ContMDiffSection.mapCompactlySupportedCLE`) and native smooth
+bundle tests ({forward}`TauCeti.BundleTest.mapCLE`). The frames and domains are arbitrary. Only the
+comparison with native bundle tests needs a covering family and a locally compact base model. No
 completeness or finite-dimensionality of the fibre models is required.
 
-More generally, let `g : X → M` be a smooth map and `ϕ x : V (g x) → V' x` fibre maps forming a
-smooth map from the pullback bundle `g*V` to a bundle `V'` over `X`. A linear map of bundle tests
-given by `s ↦ (x ↦ ϕ x (s (g x)))` is continuous as soon as it sends the tests supported in each
-compact set to tests supported in a fixed compact set
-(`TauCeti.BundleTest.continuous_of_apply_eq_pullback`): on sections it is the pullback along `g`
-followed by the fibre maps, both continuous for the compact derivative topologies. In
-particular a smooth family of fibrewise linear maps `ϕ x : V x → W x` acts on bundle tests as the
-continuous linear map `s ↦ (x ↦ ϕ x (s x))` (`TauCeti.BundleTest.mapCLM`).
+More generally, let $`g : X \to M` be a smooth map and `ϕ x : V (g x) → V' x` fibre maps forming a
+smooth map from the pullback bundle $`g\cdot V` to a bundle $`V'` over $`X`. A linear map of bundle
+tests given by `s ↦ (x ↦ ϕ x (s (g x)))` is continuous as soon as it sends the tests supported in
+each compact set to tests supported in a fixed compact set
+({forward}`TauCeti.BundleTest.continuous_of_apply_eq_pullback`): on sections it is the pullback
+along $`g` followed by the fibre maps, both continuous for the compact derivative topologies. In
+particular a smooth family of fibrewise linear maps $`\phi x : V x \to W x` acts on bundle tests as
+the continuous linear map `s ↦ (x ↦ ϕ x (s x))` ({forward}`TauCeti.BundleTest.mapCLM`).
 -/
 
 public noncomputable section
@@ -239,7 +242,7 @@ theorem tsupport_mapCLE (s : BundleTest I F V) :
   ext x
   simp only [Set.mem_ofPred_eq, mapCLE_apply, LinearEquiv.map_ne_zero_iff]
 
-/-! ### Pointwise operations along a smooth map -/
+/-! ## Pointwise operations along a smooth map -/
 
 section Pullback
 
@@ -258,11 +261,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyComp
   [∀ x, TopologicalSpace (V' x)] [TopologicalSpace (TotalSpace F' V')] [FiberBundle F' V']
   [VectorBundle ℝ F' V'] [ContMDiffVectorBundle ∞ F' V' IX]
 
-/-- **Continuity of pointwise operations along a smooth map.** Let `g : X → M` be a smooth map and
-`ϕ x : V (g x) → V' x` fibre maps which form a smooth map from the pullback bundle `g*V` to `V'`.
-A linear map `T` from the bundle tests of `V` to those of `V'` given by `(T s)(x) = ϕ x (s (g x))`
-is continuous for the test topologies, provided it sends the tests supported in each compact set
-to tests supported in a fixed compact set. -/
+/-- *Continuity of pointwise operations along a smooth map.* Let $`g : X \to M` be a smooth map and
+`ϕ x : V (g x) → V' x` fibre maps which form a smooth map from the pullback bundle $`g\cdot V` to
+{lean}`V'`. A linear map {lean}`T` from the bundle tests of {lean}`V` to those of {lean}`V'` given
+by `(T s)(x) = ϕ x (s (g x))` is continuous for the test topologies, provided it sends the tests
+supported in each compact set to tests supported in a fixed compact set. -/
 theorem continuous_of_apply_eq_pullback (g : C^∞⟮IX, X; I, M⟯)
     (ϕ : ∀ x, ((ContinuousMap.ofClass g) *ᵖ V) x → V' x)
     (hϕ : ContMDiff (IX.prod 𝓘(ℝ, F)) (IX.prod 𝓘(ℝ, F')) ∞
@@ -326,7 +329,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyComp
   (hϕ : ContMDiff (I.prod 𝓘(ℝ, F)) (I.prod 𝓘(ℝ, G)) ∞
     (fun p : TotalSpace F V ↦ (⟨p.proj, ϕ p.proj p.snd⟩ : TotalSpace G W)))
 
-/-- The linear map underlying `TauCeti.BundleTest.mapCLM`. -/
+/-- The linear map underlying {forward}`TauCeti.BundleTest.mapCLM`. -/
 private def mapLinearMap : BundleTest I F V →ₗ[ℝ] BundleTest I G W :=
   (ofCompactlySupported I G W).toLinearMap ∘ₗ
     ContMDiffSection.mapCompactlySupported ϕ hϕ ∘ₗ (ofCompactlySupported I F V).symm.toLinearMap
@@ -340,10 +343,10 @@ private theorem mapLinearMap_apply (s : BundleTest I F V) (x : M) :
   exact (DFunLike.congr_fun (ContMDiffSection.coe_mapCompactlySupported _ _ _) _).trans
     (ContMDiffSection.mapLinearMap_apply _ _ _ _)
 
-/-- A **smooth bundle map acting on bundle tests**: a smooth family of fibrewise linear maps
-`ϕ x : V x → W x` sends a test `s` of `V` to the test `x ↦ ϕ x (s x)` of `W`. It is a continuous
-linear map for the test topologies, as the case `g = id` of
-`TauCeti.BundleTest.continuous_of_apply_eq_pullback`. -/
+/-- A *smooth bundle map acting on bundle tests*: a smooth family of fibrewise linear maps
+$`\phi x : V x \to W x` sends a test $`s` of {lean}`V` to the test `x ↦ ϕ x (s x)` of {lean}`W`. It
+is a continuous linear map for the test topologies, as the case $`g = \operatorname{id}` of
+{name}`TauCeti.BundleTest.continuous_of_apply_eq_pullback`. -/
 def mapCLM : BundleTest I F V →L[ℝ] BundleTest I G W where
   toLinearMap := mapLinearMap ϕ hϕ
   cont := by
@@ -359,8 +362,8 @@ def mapCLM : BundleTest I F V →L[ℝ] BundleTest I G W where
 theorem mapCLM_apply (s : BundleTest I F V) (x : M) : mapCLM ϕ hϕ s x = ϕ x (s x) :=
   mapLinearMap_apply ϕ hϕ s x
 
-/-- A smooth bundle map with injective fibre maps keeps supports: `mapCLM ϕ hϕ s` vanishes exactly
-where `s` does. -/
+/-- A smooth bundle map with injective fibre maps keeps supports: {lean}`mapCLM ϕ hϕ s` vanishes
+exactly where {lean}`s` does. -/
 theorem support_mapCLM (hinj : ∀ x, Function.Injective (ϕ x)) (s : BundleTest I F V) :
     {x | mapCLM ϕ hϕ s x ≠ 0} = {x | s x ≠ 0} :=
   Set.ext fun x ↦ by simp only [Set.mem_ofPred_eq, mapCLM_apply, map_ne_zero_iff _ (hinj x)]

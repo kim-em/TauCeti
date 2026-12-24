@@ -8,44 +8,49 @@ module
 public import TauCeti.Algebra.GroupAction.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Hermitian
 public import TauCeti.Topology.VectorBundle.IsometricAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of isometric actions on external tensor products
 
-Let a group `G` act on a space `M` and isometrically on a Hermitian (or Riemannian) vector bundle
-`V → M`, and a group `H` act on `N` and isometrically on `W → N`
-(`TauCeti.IsometricBundleAction`). Then `G × H` acts on `M × N` coordinatewise (the independent
-product action of `TauCeti.IndependentProd`), and isometrically on the external tensor product
-`V ⊠ W`: the pair `(g, h)` maps the fibre `V x ⊗ W y` to the fibre `V (g • x) ⊗ W (h • y)` by the
-tensor product of the two fibre isometries
-(`TauCeti.IsometricBundleAction.externalTensor`). This is the action of `G × H` on the sections of
-`V ⊠ W` under which the product of a `G`-equivariant operator on `V` and an `H`-equivariant
-operator on `W` is equivariant.
+Let a group $`G` act on a space $`M` and isometrically on a Hermitian (or Riemannian) vector bundle
+$`V \to M`, and a group $`H` act on $`N` and isometrically on $`W \to N`
+({name}`TauCeti.IsometricBundleAction`). Then $`G \times H` acts on $`M \times N` coordinatewise
+(the independent product action of the scoped namespace TauCeti.IndependentProd), and isometrically
+on the external tensor product $`V \boxtimes W`: the pair $`(g, h)` maps the fibre
+$`V x \otimes W y` to the fibre $`V (g \cdot x) \otimes W (h \cdot y)` by the tensor product of the
+two fibre isometries ({forward}`TauCeti.IsometricBundleAction.externalTensor`). This is the action
+of $`G \times H` on the sections of $`V \boxtimes W` under which the product of a $`G`-equivariant
+operator on $`V` and an $`H`-equivariant operator on $`W` is equivariant.
 
 The fibre maps of the product action are continuous in charts because, in the trivializations of
-`V ⊠ W` induced by trivializations of `V` and `W`, they read as the tensor products of the chart
-expressions of the two factors (`TauCeti.IsContinuousBundleMap.externalTensor`).
+$`V \boxtimes W` induced by trivializations of $`V` and $`W`, they read as the tensor products of
+the chart expressions of the two factors ({forward}`TauCeti.IsContinuousBundleMap.externalTensor`).
 
 ## Main definitions
 
-* `TauCeti.IsometricBundleAction.externalTensor`: the action of `G × H` on `V ⊠ W`.
+* {forward}`TauCeti.IsometricBundleAction.externalTensor`: the action of $`G \times H` on
+  $`V \boxtimes W`.
 
 ## Main results
 
-* `TauCeti.ExternalTensor.continuousLinearMapAt_comp_mapL_comp_symmL`: in induced
-  trivializations, the chart expression of `f ⊗ g` is the tensor product of those of `f` and `g`.
-* `TauCeti.IsContinuousBundleMap.externalTensor`: the tensor product of two bundle maps continuous
-  in charts is continuous in charts.
-* `TauCeti.IsometricBundleAction.externalTensor_apply`: the pair `(g, h)` acts on a fibre by
-  `Φ g x ⊗ Ψ h y` (`TauCeti.ExternalTensor.mapIsometry`).
-* `TauCeti.IsometricBundleAction.externalTensor_apply_tmul`: the pair `(g, h)` acts on a pure
-  tensor `v ⊗ w` by `Φ g v ⊗ Ψ h w`.
+* {forward}`TauCeti.ExternalTensor.continuousLinearMapAt_comp_mapL_comp_symmL`: in induced
+  trivializations, the chart expression of $`f \otimes g` is the tensor product of those of $`f` and
+  $`g`.
+* {forward}`TauCeti.IsContinuousBundleMap.externalTensor`: the tensor product of two bundle maps
+  continuous in charts is continuous in charts.
+* {forward}`TauCeti.IsometricBundleAction.externalTensor_apply`: the pair $`(g, h)` acts on a fibre
+  by $`\Phi g x \otimes \Psi h y` ({name}`TauCeti.ExternalTensor.mapIsometry`).
+* {forward}`TauCeti.IsometricBundleAction.externalTensor_apply_tmul`: the pair $`(g, h)` acts on a
+  pure tensor $`v \otimes w` by $`\Phi g v \otimes \Psi h w`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9 (the action of `G × H` on the external tensor product of a `G`-bundle and an
-  `H`-bundle).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9 (the action of $`G \times H` on the external tensor product of a $`G`-bundle and an
+  $`H`-bundle).
 -/
 
 public section
@@ -81,9 +86,10 @@ variable {M' N' : Type*} [TopologicalSpace M'] [TopologicalSpace N']
 
 omit [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)]
   [∀ x, FiniteDimensional 𝕜 (V' x)] [∀ y, FiniteDimensional 𝕜 (W' y)] in
-/-- **Chart expressions of tensor products.** In the trivializations of `V ⊠ W` and `V' ⊠ W'`
-induced by trivializations of the factors, the chart expression of the tensor product `f ⊗ g` of
-maps between fibres is the tensor product of the chart expressions of `f` and `g`. -/
+/-- *Chart expressions of tensor products.* In the trivializations of $`V \boxtimes W` and
+$`V' \boxtimes W'` induced by trivializations of the factors, the chart expression of the tensor
+product $`f \otimes g` of maps between fibres is the tensor product of the chart expressions of
+{lean}`f` and {lean}`g`. -/
 theorem ExternalTensor.continuousLinearMapAt_comp_mapL_comp_symmL
     (t₁ : Trivialization F₁ (π F₁ V)) [MemTrivializationAtlas t₁]
     (t₁' : Trivialization F₂ (π F₂ V')) [MemTrivializationAtlas t₁']
@@ -107,9 +113,11 @@ theorem ExternalTensor.continuousLinearMapAt_comp_mapL_comp_symmL
     Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 _ hq.1,
     Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 _ hq.2]
 
-/-- **Tensor products of bundle maps.** If `A x : V (ψ x) →L V' x` and `B y : W (ψ' y) →L W' y`
-are bundle maps continuous in charts, covering `ψ : M' → M` and `ψ' : N' → N`, so is their tensor
-product `A x ⊗ B y : (V ⊠ W) (ψ x, ψ' y) →L (V' ⊠ W') (x, y)`, covering `Prod.map ψ ψ'`. -/
+/-- *Tensor products of bundle maps.* If $`A x`, a continuous linear map from $`V (\psi x)` to
+$`V' x`, and $`B y : W (\psi' y) \to L W' y` are bundle maps continuous in charts, covering
+$`\psi : M' \to M` and $`\psi' : N' \to N`, so is their tensor product
+$`A x \otimes B y : (V \boxtimes W) (\psi x, \psi' y) \to L (V' \boxtimes W') (x, y)`, covering
+{lean}`Prod.map ψ ψ'`. -/
 theorem IsContinuousBundleMap.externalTensor {ψ : M' → M} {ψ' : N' → N}
     {A : ∀ x, V (ψ x) →L[𝕜] V' x} {B : ∀ y, W (ψ' y) →L[𝕜] W' y}
     (hA : IsContinuousBundleMap 𝕜 F₁ F₂ ψ A) (hB : IsContinuousBundleMap 𝕜 G₁ G₂ ψ' B) :
@@ -156,10 +164,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensio
   [TopologicalSpace (TotalSpace F' W)] [FiberBundle F' W] [VectorBundle 𝕜 F' W]
   {G H : Type*} [Group G] [Group H] [MulAction G M] [MulAction H N]
 
-/-- **The product of isometric actions on an external tensor product.** Isometric actions `Φ` of
-`G` on `V → M` and `Ψ` of `H` on `W → N` give the isometric action of `G × H` on `V ⊠ W`, covering
-the coordinatewise action on `M × N`, in which `(g, h)` maps the fibre over `(g⁻¹ • x, h⁻¹ • y)` to
-the fibre over `(x, y)` by `Φ g x ⊗ Ψ h y`. -/
+/-- *The product of isometric actions on an external tensor product.* Isometric actions {lean}`Φ` of
+{lean}`G` on $`V \to M` and {lean}`Ψ` of {lean}`H` on $`W \to N` give the isometric action of
+$`G \times H` on $`V \boxtimes W`, covering the coordinatewise action on $`M \times N`, in which
+$`(g, h)` maps the fibre over $`(g^{-1} \cdot x, h^{-1} \cdot y)` to the fibre over $`(x, y)` by
+$`\Phi g x \otimes \Psi h y`. -/
 def externalTensor (Φ : IsometricBundleAction 𝕜 F V G) (Ψ : IsometricBundleAction 𝕜 F' W H) :
     IsometricBundleAction 𝕜 (ProjectiveTensor 𝕜 F F') (ExternalTensor 𝕜 V W) (G × H) where
   toFun g p := ExternalTensor.mapIsometry (Φ g.1 p.1) (Ψ g.2 p.2)
@@ -192,13 +201,14 @@ def externalTensor (Φ : IsometricBundleAction 𝕜 F V G) (Ψ : IsometricBundle
     simp only [← ExternalTensor.toContinuousLinearMap_mapIsometry] at h
     exact h
 
-/-- The pair `(g, h)` acts on the fibre over `(g⁻¹ • x, h⁻¹ • y)` by `Φ g x ⊗ Ψ h y`. -/
+/-- The pair $`(g, h)` acts on the fibre over $`(g^{-1} \cdot x, h^{-1} \cdot y)` by
+$`\Phi g x \otimes \Psi h y`. -/
 theorem externalTensor_apply (Φ : IsometricBundleAction 𝕜 F V G)
     (Ψ : IsometricBundleAction 𝕜 F' W H) (g : G × H) (p : M × N) :
     Φ.externalTensor Ψ g p = ExternalTensor.mapIsometry (Φ g.1 p.1) (Ψ g.2 p.2) :=
   (rfl)
 
-/-- The pair `(g, h)` acts on a pure tensor `v ⊗ w` by `Φ g v ⊗ Ψ h w`. -/
+/-- The pair $`(g, h)` acts on a pure tensor $`v \otimes w` by $`\Phi g v \otimes \Psi h w`. -/
 @[simp]
 theorem externalTensor_apply_tmul (Φ : IsometricBundleAction 𝕜 F V G)
     (Ψ : IsometricBundleAction 𝕜 F' W H) (g : G × H) (p : M × N) (v : V (g.1⁻¹ • p.1))

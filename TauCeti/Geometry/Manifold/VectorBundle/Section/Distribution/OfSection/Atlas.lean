@@ -12,37 +12,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSect
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BesselPotential
 public import TauCeti.Topology.Algebra.Module.PredualVector
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.LocalRep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distributional section of a section supported in one chart
 
-Let `A` be a finite bundle atlas of a smooth vector bundle `V → M` over a manifold without boundary
-modelled on a finite-dimensional real inner product space `E`, and let `s` be a locally integrable
-section of `V` vanishing off the domain of chart `i`. Its distributional section
-`TauCeti.BundleDistribution.ofSection` pairs a test `φ` of the dual-density bundle `V →L |Λ|` as a
-single integral over the chart image: the integral of the reading of `φ` in the preferred frame of
-the dual-density bundle at the centre of chart `i`, applied to the reading `A.coord i s` of `s`,
-for the Haar measure of the fixed basis of `E`
-(`TauCeti.FiniteBundleAtlas.ofSection_apply_of_forall_notMem_eq_zero`).
+Let $`A` be a finite bundle atlas of a smooth vector bundle $`V \to M` over a manifold without
+boundary modelled on a finite-dimensional real inner product space $`E`, and let $`s` be a locally
+integrable section of $`V` vanishing off the domain of chart $`i`. Its distributional section
+{name}`TauCeti.BundleDistribution.ofSection` pairs a test $`\varphi` of the dual-density bundle
+$`V \to L |\Lambda|` as a single integral over the chart image: the integral of the reading of
+$`\varphi` in the preferred frame of the dual-density bundle at the centre of chart $`i`, applied to
+the reading $`\operatorname{coord}_A(i, s)` of $`s`, for the Haar measure of the fixed basis of $`E`
+({forward}`TauCeti.FiniteBundleAtlas.ofSection_apply_of_forall_notMem_eq_zero`).
 
-Decomposing a test along chart cutoffs subordinate to the chart domains of `A`, the pairing of a
-test `φ` with the distributional section of a section whose readings in the charts of `A` are
-bounded by `K` is at most `C K`, for a constant `C` depending only on `φ`
-(`TauCeti.FiniteBundleAtlas.exists_abs_ofSection_apply_le`). This is how distributional sections
-depend continuously on sections in norms controlling the supremum of their readings, such as the
-Hölder norms.
+Decomposing a test along chart cutoffs subordinate to the chart domains of $`A`, the pairing of a
+test $`\varphi` with the distributional section of a section whose readings in the charts of $`A`
+are bounded by $`K` is at most $`C K`, for a constant $`C` depending only on $`\varphi`
+({forward}`TauCeti.FiniteBundleAtlas.exists_abs_ofSection_apply_le`). This is how distributional
+sections depend continuously on sections in norms controlling the supremum of their readings, such
+as the Hölder norms.
 
-This is how distributional sections assembled chart by chart, for instance from the localizations
-of a distribution over a partition of unity, are compared with the distributions they come from.
-For the square chart partition `TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition` built
-from `A` and a partition of unity, with cutoffs `χᵢ` and test localizations `φᵢⱼ`, a section
-supported in chart `i` reading almost everywhere as `χᵢ c⁻¹ ∑ⱼ Re gⱼ eⱼ` there, for `Lᵖ`
-functions `gⱼ`, the predual basis `eⱼ` of the model fibre and the factor `c` between the Haar
-measure of the fixed basis of `E` and `volume`, pairs `φ` as `∑ⱼ Re gⱼ(φᵢⱼ)`
-(`TauCeti.FiniteBundleAtlas.ofSection_apply_eq_sum_re_testLocalization`). The section
-`x ↦ ρᵢ(x)^{1/2} • A.chartSection i G x` built from the partition of unity `ρ` reads as `χᵢ • G` on
-the image of chart `i` (`TauCeti.FiniteBundleAtlas.coord_sqrtNormalized_smul_chartSection`), so it
-is such a section when `G` is `c⁻¹ ∑ⱼ Re gⱼ eⱼ`.
+This is how distributional sections assembled chart by chart, for instance from the localizations of
+a distribution over a partition of unity, are compared with the distributions they come from. For
+the square chart partition {name}`TauCeti.FiniteBundleAtlas.dualDensitySquareChartPartition` built
+from $`A` and a partition of unity, with cutoffs $`\chi_i` and test localizations $`\varphi_{ij}`, a
+section supported in chart $`i` reading almost everywhere as
+$`\chi_i c^{-1} \sum_j \operatorname{Re} g_j e_j` there, for $`L^p` functions $`g_j`, the predual
+basis $`e_j` of the model fibre and the factor $`c` between the Haar measure of the fixed basis of
+$`E` and {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, pairs $`\varphi` as
+$`\sum_j \operatorname{Re} g_j(\varphi_{ij})`
+({forward}`TauCeti.FiniteBundleAtlas.ofSection_apply_eq_sum_re_testLocalization`). The section
+$`x \mapsto \rho_i(x)^{1/2} \cdot \operatorname{chartSection}_A(i, G, x)` built from the partition
+of unity $`\rho` reads as $`\chi_i \cdot G` on the image of chart $`i`
+({forward}`TauCeti.FiniteBundleAtlas.coord_sqrtNormalized_smul_chartSection`), so it is such a
+section when $`G` is $`c^{-1} \sum_j \operatorname{Re} g_j e_j`.
 -/
 
 public section
@@ -64,11 +70,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] {A : FiniteBundleAtlas E M F V}
 
-/-- **The distributional section of a section supported in one chart.** For a locally integrable
-section `s` vanishing off the domain of chart `i`, the distributional section pairs a test `φ` of
-the dual-density bundle as the integral over the image of chart `i`, for the Haar measure of the
-fixed basis of `E`, of the reading of `φ` in the preferred frame at the centre of chart `i` applied
-to the reading of `s` in chart `i`. -/
+/-- *The distributional section of a section supported in one chart.* For a locally integrable
+section {lean}`s` vanishing off the domain of chart {lean}`i`, the distributional section pairs a
+test {lean}`φ` of the dual-density bundle as the integral over the image of chart {lean}`i`, for the
+Haar measure of the fixed basis of {lean}`E`, of the reading of {lean}`φ` in the preferred frame at
+the centre of chart {lean}`i` applied to the reading of {lean}`s` in chart {lean}`i`. -/
 theorem ofSection_apply_of_forall_notMem_eq_zero {i : Fin A.n} {s : ∀ x, V x}
     (hs : LocallyIntegrableSection 𝓘(ℝ, E) F s) (h0 : ∀ x ∉ A.dom i, s x = 0)
     (φ : DualDensityTest 𝓘(ℝ, E) M F V) :
@@ -106,12 +112,12 @@ theorem ofSection_apply_of_forall_notMem_eq_zero {i : Fin A.n} {s : ∀ x, V x}
   rw [RoughDensity.inChartAt_pairing φ s (A.center i) ht (by simpa using hb), A.coord_def]
   simp
 
-/-! ### Sections with bounded readings -/
+/-! ## Sections with bounded readings -/
 
-/-- **The distributional section of a section with bounded readings.** For every test `φ` of the
-dual-density bundle there is a constant `C` such that every locally integrable section whose
-readings in the charts of `A` are bounded by `K` on the chart images pairs with `φ` to at most
-`C * K` in absolute value. -/
+/-- *The distributional section of a section with bounded readings.* For every test {lean}`φ` of the
+dual-density bundle there is a constant $`C` such that every locally integrable section whose
+readings in the charts of {lean}`A` are bounded by $`K` on the chart images pairs with {lean}`φ` to
+at most $`C \cdot K` in absolute value. -/
 theorem exists_abs_ofSection_apply_le (φ : DualDensityTest 𝓘(ℝ, E) M F V) :
     ∃ C, ∀ {s : ∀ x, V x} {K : ℝ}, LocallyIntegrableSection 𝓘(ℝ, E) F s →
       (∀ i, ∀ y ∈ A.image i, ‖A.coord i s y‖ ≤ K) →
@@ -154,8 +160,8 @@ variable (ρ : SmoothPartitionOfUnity (Fin A.n) 𝓘(ℝ, E) M univ) (hρ : ρ.I
 local notation "𝒫" => A.dualDensitySquareChartPartition ρ hρ
 
 omit [MeasurableSpace E] [BorelSpace E] [T2Space M] [SigmaCompactSpace M] in
-/-- The localizations of a test along `A.dualDensitySquareChartPartition ρ hρ` in chart `i`
-vanish off the image of chart `i`. -/
+/-- The localizations of a test along {lean}`A.dualDensitySquareChartPartition ρ hρ` in chart
+{lean}`i` vanish off the image of chart {lean}`i`. -/
 theorem testLocalization_eq_zero_of_notMem_image (i : Fin A.n)
     (j : Fin (finrank ℝ (F →L[ℝ] ℝ))) (φ : DualDensityTest 𝓘(ℝ, E) M F V) {y : E}
     (hy : y ∉ A.image i) : (𝒫).testLocalization i j φ y = 0 :=
@@ -164,9 +170,10 @@ theorem testLocalization_eq_zero_of_notMem_image (i : Fin A.n)
 
 omit [MeasurableSpace E] [BorelSpace E] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] in
-/-- On the image of chart `i`, the section `x ↦ ρᵢ(x)^{1/2} • A.chartSection i G x`, supported in
-chart `i`, reads as `χᵢ • G`, for the chart cutoff `χᵢ` of
-`A.dualDensitySquareChartPartition ρ hρ`. -/
+/-- On the image of chart {lean}`i`, the section
+$`x \mapsto \rho_i(x)^{1/2} \cdot \operatorname{chartSection}_A(i, G, x)`, supported in chart
+{lean}`i`, reads as $`\chi_i \cdot G`, for the chart cutoff $`\chi_i` of
+{lean}`A.dualDensitySquareChartPartition ρ hρ`. -/
 theorem coord_sqrtNormalized_smul_chartSection {i : Fin A.n} (G : E → F) {y : E}
     (hy : y ∈ A.image i) :
     A.coord i (fun x ↦ ρ.sqrtNormalized i x • A.chartSection i G x) y =
@@ -177,9 +184,9 @@ theorem coord_sqrtNormalized_smul_chartSection {i : Fin A.n} (G : E → F) {y : 
   simp
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- The real part of the pairing of an `Lᵖ` function `g` with a localization of a test along
-`A.dualDensitySquareChartPartition ρ hρ` in chart `i` is an integral over the image of chart
-`i`. -/
+/-- The real part of the pairing of an $`L^p` function {lean}`g` with a localization of a test along
+{lean}`A.dualDensitySquareChartPartition ρ hρ` in chart {lean}`i` is an integral over the image of
+chart {lean}`i`. -/
 theorem eval_testLocalization_eq_setIntegral {p : ℝ≥0∞} [Fact (1 ≤ p)] (i : Fin A.n)
     (j : Fin (finrank ℝ (F →L[ℝ] ℝ))) (φ : DualDensityTest 𝓘(ℝ, E) M F V)
     (g : Lp ℂ p (volume : Measure E)) :
@@ -190,12 +197,13 @@ theorem eval_testLocalization_eq_setIntegral {p : ℝ≥0∞} [Fact (1 ≤ p)] (
   refine hre.symm.trans (setIntegral_eq_integral_of_forall_compl_eq_zero fun y hy ↦ ?_).symm
   rw [A.testLocalization_eq_zero_of_notMem_image ρ hρ i j φ hy, zero_smul, map_zero]
 
-/-- **Reconstruction in one chart.** Let `c` be the factor between the Haar measure of the fixed
-basis of `E` and `volume`, and let `gⱼ` be `Lᵖ` functions. A locally integrable section vanishing
-off the domain of chart `i` whose reading in chart `i` is almost everywhere
-`χᵢ • c⁻¹ • ∑ⱼ Re gⱼ • eⱼ` on the chart image, for the chart cutoff `χᵢ` of
-`A.dualDensitySquareChartPartition ρ hρ`, pairs a test `φ` as the sum over `j` of the real parts
-of the regular distributions of `gⱼ` at the localizations `φᵢⱼ`. -/
+/-- *Reconstruction in one chart.* Let $`c` be the factor between the Haar measure of the fixed
+basis of {lean}`E` and {name}`volume`, and let $`g_j` be $`L^p` functions. A locally integrable
+section vanishing off the domain of chart {lean}`i` whose reading in chart {lean}`i` is almost
+everywhere $`\chi_i \cdot c^{-1} \cdot \sum_j \operatorname{Re} g_j \cdot e_j` on the chart image,
+for the chart cutoff $`\chi_i` of {lean}`A.dualDensitySquareChartPartition ρ hρ`, pairs a test
+{lean}`φ` as the sum over $`j` of the real parts of the regular distributions of $`g_j` at the
+localizations $`\varphi_{ij}`. -/
 theorem ofSection_apply_eq_sum_re_testLocalization {p : ℝ≥0∞} [Fact (1 ≤ p)] {i : Fin A.n}
     {g : Fin (finrank ℝ (F →L[ℝ] ℝ)) → Lp ℂ p (volume : Measure E)} {s : ∀ x, V x}
     (hs : LocallyIntegrableSection 𝓘(ℝ, E) F s) (h0 : ∀ x ∉ A.dom i, s x = 0)

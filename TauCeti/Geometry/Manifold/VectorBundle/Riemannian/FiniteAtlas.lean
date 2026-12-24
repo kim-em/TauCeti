@@ -10,87 +10,105 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.FiniteAtlas
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.ExtChartAt.LocallyCompact
 import TauCeti.Topology.VectorBundle.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite-atlas `C^k` topologies and distances on Riemannian metrics
+# Finite-atlas $`C^k` topologies and distances on Riemannian metrics
 
-Let `V` be a smooth vector bundle over a manifold `B`, with symmetric bilinear bundle `Sym²(V*)`.
-Given a finite chart-frame atlas `(e, U, hU, c, K)` of `Sym²(V*)` with compact coordinate pieces
-`K i` in the inherited extended chart targets `(extChartAt IB (c i)).target`, the finite-atlas `C^k`
-distance `Bundle.ContMDiffRiemannianMetric.finiteAtlasDist` between two smooth metrics `g₁` and
-`g₂` is the finite-atlas `C^k` seminorm of `g₁.toSymmetricSection - g₂.toSymmetricSection`: the
-largest coordinate derivative of order at most `k` across the compact pieces `K i`. In particular,
-for `k = 2` it measures uniform coordinate derivatives of orders `0`, `1`, and `2` over the finite
-atlas.
+Let $`V` be a smooth vector bundle over a manifold $`B`, with symmetric bilinear bundle
+$`\operatorname{Sym}^2(V^*)`. Given a finite chart-frame atlas $`(e, U, hU, c, K)` of
+$`\operatorname{Sym}^2(V^*)` with compact coordinate pieces $`K(i)` in the inherited targets of
+the extended charts {name}`extChartAt` at the points $`c(i)`, the finite-atlas $`C^k` distance
+{forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasDist` between two smooth metrics $`g_1` and
+$`g_2` is the finite-atlas $`C^k` seminorm of the difference $`g_1 - g_2` of their symmetric
+sections (via
+{name (full := Bundle.ContMDiffRiemannianMetric.toSymmetricSection)}`toSymmetricSection`): the
+largest coordinate derivative of order at most $`k` across the compact pieces $`K(i)`. In
+particular, for $`k = 2` it measures uniform coordinate derivatives of orders $`0`, $`1`, and $`2`
+over the finite atlas.
 
 Derivatives are taken within extended chart targets and interiors are relative to them, so models
 with corners — in particular half-space models for compact manifolds with boundary — and boundary
 or corner charts are included throughout. None of the finite-atlas metric definitions, topology
 comparisons, or uniform margins uses completeness of section spaces on boundaryless manifolds.
 
-When the compact coordinate pieces have relative interiors covering `B`:
-* any two such finite chart-frame atlases give Lipschitz-equivalent `C^k` distances
-  (`Bundle.ContMDiffRiemannianMetric.exists_finiteAtlasDist_le`) and identical topologies
-  (`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_of_covers`);
-* `Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology` coincides with the finite-order section
-  topology `Bundle.ContMDiffRiemannianMetric.frameCkTopology`
-  (`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_frameCkTopology`), upgrading it to a
-  metric space (`Bundle.ContMDiffRiemannianMetric.finiteAtlasMetricSpace`) and yielding uniform
-  `δ`-margins around open and compact sets of smooth metrics;
-* the `C^∞` section topology `Bundle.ContMDiffRiemannianMetric.frameTopology IB ∞` is the infimum
-  of the finite-atlas `C^k` topologies over `k : ℕ`
-  (`Bundle.ContMDiffRiemannianMetric.frameTopology_infty_eq_iInf_finiteAtlasTopology`).
+When the compact coordinate pieces have relative interiors covering $`B`:
+* any two such finite chart-frame atlases give Lipschitz-equivalent $`C^k` distances
+  ({forward}`Bundle.ContMDiffRiemannianMetric.exists_finiteAtlasDist_le`) and identical topologies
+  ({forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_of_covers`);
+* {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology` coincides with the finite-order
+  section topology {name}`Bundle.ContMDiffRiemannianMetric.frameCkTopology`
+  ({forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_frameCkTopology`), upgrading it
+  to a metric space ({forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasMetricSpace`) and
+  yielding uniform $`\delta`-margins around open and compact sets of smooth metrics;
+* the $`C^{\infty}` section topology {name}`Bundle.ContMDiffRiemannianMetric.frameTopology` (for
+  $`IB` and $`\infty`) is the infimum of the finite-atlas $`C^k` topologies over $`k : \mathbb{N}`
+  ({forward}`Bundle.ContMDiffRiemannianMetric.frameTopology_infty_eq_iInf_finiteAtlasTopology`).
 
-On a boundaryless manifold, this identifies the chart `C^k` and `C²` topologies `chartCkTopology k`
-and `chartC2Topology` with the finite-atlas topologies, and `chartCInftyTopology` with their
-infimum over `k : ℕ` (with no separate local compactness assumption on the model space, since a
-covering finite atlas with compact pieces already forces it). When the model fibre `F` is
-finite-dimensional and a finite chart-frame atlas covers `B`, the positive-definite cone of `C^n`
-symmetric sections admits uniform finite-atlas `C^k` margins
-(`TauCeti.Manifold.exists_pos_mem_positiveDefiniteSymmetricSections_of_finiteAtlasSeminorm_lt`), is
-open in the finite-atlas `C^k` (in particular `C²`) normed space, and receives `toSymmetricSection`
-as an open embedding
-(`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_finiteAtlas`, complementing
-`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_frameTopology` on a compact
-base for any covering frame system).
+On a boundaryless manifold, this identifies the chart $`C^k` and $`C^2` topologies
+$`\operatorname{chartCkTopology}(k)` and
+{name (full := Bundle.ContMDiffRiemannianMetric.chartC2Topology)}`chartC2Topology` with the
+finite-atlas topologies, and
+{name (full := Bundle.ContMDiffRiemannianMetric.chartCInftyTopology)}`chartCInftyTopology` with
+their infimum over $`k : \mathbb{N}` (with no separate local compactness assumption on the model
+space, since a covering finite atlas with compact pieces already forces it). When the model fibre
+$`F` is finite-dimensional and a finite chart-frame atlas covers $`B`, the positive-definite cone of
+$`C^n` symmetric sections admits uniform finite-atlas $`C^k` margins
+({forward}`TauCeti.Manifold.exists_pos_mem_positiveDefiniteSymmetricSections_of_finiteAtlasSeminorm_lt`),
+is open in the finite-atlas $`C^k` (in particular $`C^2`) normed space, and receives
+{name (full := Bundle.ContMDiffRiemannianMetric.toSymmetricSection)}`toSymmetricSection` as an open
+embedding
+({forward}`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_finiteAtlas`,
+complementing
+{name}`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_frameTopology` on a
+compact base for any covering frame system).
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.finiteAtlasDist`: the finite-atlas `C^k` distance on smooth
-  Riemannian metrics.
-* `Bundle.ContMDiffRiemannianMetric.finiteAtlasPseudoMetricSpace` and
-  `Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology`: the pseudometric space and topology on
-  smooth metrics induced by `finiteAtlasDist`.
-* `Bundle.ContMDiffRiemannianMetric.finiteAtlasMetricSpace`: the metric space on smooth metrics for
-  a covering finite chart-frame atlas, carrying `frameCkTopology`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasDist`: the finite-atlas $`C^k` distance on
+  smooth Riemannian metrics.
+* {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasPseudoMetricSpace` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology`: the pseudometric space and
+  topology on smooth metrics induced by
+  {forward (full := Bundle.ContMDiffRiemannianMetric.finiteAtlasDist)}`finiteAtlasDist`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasMetricSpace`: the metric space on smooth
+  metrics for a covering finite chart-frame atlas, carrying
+  {name (full := Bundle.ContMDiffRiemannianMetric.frameCkTopology)}`frameCkTopology`.
 
 ## Main results
 
-* `TauCeti.Manifold.exists_pos_mem_positiveDefiniteSymmetricSections_of_finiteAtlasSeminorm_lt` and
-  `TauCeti.Manifold.isOpen_positiveDefiniteSymmetricSections_finiteAtlas`: uniform finite-atlas
-  margins and openness of the metric cone (in particular for `C²` and `C^∞` sections).
-* `Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_finiteAtlas`: open
-  embedding of native `C^k` metrics into the finite-atlas `C^k` normed space of symmetric tensor
+* {forward}`TauCeti.Manifold.exists_pos_mem_positiveDefiniteSymmetricSections_of_finiteAtlasSeminorm_lt`
+  and {forward}`TauCeti.Manifold.isOpen_positiveDefiniteSymmetricSections_finiteAtlas`: uniform
+  finite-atlas margins and openness of the metric cone (in particular for $`C^2` and $`C^{\infty}`
+  sections).
+* {forward}`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_finiteAtlas`: open
+  embedding of native $`C^k` metrics into the finite-atlas $`C^k` normed space of symmetric tensor
   sections.
-* `Bundle.ContMDiffRiemannianMetric.exists_finiteAtlasDist_le` and
-  `Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_of_covers`: Lipschitz equivalence and
-  atlas independence of the finite-atlas `C^k` topology on smooth metrics, including boundary
-  charts.
-* `Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_frameCkTopology`,
-  `Bundle.ContMDiffRiemannianMetric.isOpen_frameCkTopology_iff_finiteAtlasDist`, and
-  `IsCompact.exists_pos_forall_mem_of_isOpen_frameCkTopology`: identification with
-  `frameCkTopology` and uniform `C^k` margins.
-* `Bundle.ContMDiffRiemannianMetric.metrizableSpace_frameCkTopology_of_compactSpace`: metrizability
-  of `frameCkTopology` on compact manifolds (with or without boundary).
-* `Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_finiteAtlasTopology`,
-  `Bundle.ContMDiffRiemannianMetric.chartC2Topology_eq_finiteAtlasTopology`, and
-  `Bundle.ContMDiffRiemannianMetric.chartCInftyTopology_eq_iInf_finiteAtlasTopology`: comparison of
-  the boundaryless chart `C^k`, `C²`, and `C^∞` topologies with finite-atlas seminorms.
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_finiteAtlasDist_le` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_of_covers`: Lipschitz
+  equivalence and atlas independence of the finite-atlas $`C^k` topology on smooth metrics,
+  including boundary charts.
+* {forward}`Bundle.ContMDiffRiemannianMetric.finiteAtlasTopology_eq_frameCkTopology`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.isOpen_frameCkTopology_iff_finiteAtlasDist`, and
+  {forward}`IsCompact.exists_pos_forall_mem_of_isOpen_frameCkTopology`: identification with
+  {name (full := Bundle.ContMDiffRiemannianMetric.frameCkTopology)}`frameCkTopology` and uniform
+  $`C^k` margins.
+* {forward}`Bundle.ContMDiffRiemannianMetric.metrizableSpace_frameCkTopology_of_compactSpace`:
+  metrizability of
+  {name (full := Bundle.ContMDiffRiemannianMetric.frameCkTopology)}`frameCkTopology` on compact
+  manifolds (with or without boundary).
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartCkTopology_eq_finiteAtlasTopology`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.chartC2Topology_eq_finiteAtlasTopology`, and
+  {forward}`Bundle.ContMDiffRiemannianMetric.chartCInftyTopology_eq_iInf_finiteAtlasTopology`:
+  comparison of the boundaryless chart $`C^k`, $`C^2`, and $`C^{\infty}` topologies with
+  finite-atlas seminorms.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for finite-atlas `C^k` topologies.
-* R. Hamilton, *The inverse function theorem of Nash and Moser*, Bull. Amer. Math. Soc. 7 (1982),
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for finite-atlas $`C^k` topologies.
+* R. Hamilton, _The inverse function theorem of Nash and Moser_, Bull. Amer. Math. Soc. 7 (1982),
   Part I, Example 1.1.5, for the open metric cone in symmetric tensor sections.
 -/
 
@@ -112,11 +130,12 @@ variable
   [∀ x, TopologicalSpace (V x)] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V]
 
-/-- **Uniform finite-atlas margin in the metric cone.** When the compact pieces `K i` of a finite
-chart-frame atlas cover `B` (including boundary and corner charts) and the model fibre `F` is
-finite-dimensional, around any positive-definite `C^n` symmetric section `σ₀` there is a radius
-`δ > 0` in the finite-atlas `C^k` seminorm (`k ≤ n`, in particular `k = 0` or `k = 2`, and including
-`n = ∞`) within which every `C^n` symmetric section remains positive-definite. -/
+/-- *Uniform finite-atlas margin in the metric cone.* When the compact pieces $`K(i)` of a finite
+chart-frame atlas cover {lean}`B` (including boundary and corner charts) and the model fibre
+{lean}`F` is finite-dimensional, around any positive-definite $`C^n` symmetric section {lean}`σ₀`
+there is a radius $`\delta > 0` in the finite-atlas $`C^k` seminorm ($`k \le n`, in particular
+$`k = 0` or $`k = 2`, and including $`n = \infty`) within which every $`C^n` symmetric section
+remains positive-definite. -/
 theorem exists_pos_mem_positiveDefiniteSymmetricSections_of_finiteAtlasSeminorm_lt
     {n : ℕ∞ω} [IsManifold IB n B] [ContMDiffVectorBundle n F V IB]
     {ι : Type*} [Fintype ι]
@@ -145,11 +164,11 @@ theorem exists_pos_mem_positiveDefiniteSymmetricSections_of_finiteAtlasSeminorm_
     k hk hΩ fun y ↦ (mem_positiveDefiniteSymmetricSections σ₀).mp hσ₀ y
   exact ⟨δ, hδ, fun σ hlt ↦ (mem_positiveDefiniteSymmetricSections σ).mpr (hball σ hlt)⟩
 
-/-- **The metric cone is open in the finite-atlas `C^k` normed space.** When the compact pieces
-`K i` of a finite chart-frame atlas have relative interiors covering `B` (including boundary and
-corner charts) and `F` is finite-dimensional, the positive-definite `C^k` symmetric sections — in
-particular for `k = 2`, the `C²` metric cone — form an open cone in
-`ContMDiffSection.finiteAtlasNormedAddCommGroup k e U hU hK`. -/
+/-- *The metric cone is open in the finite-atlas $`C^k` normed space.* When the compact pieces
+$`K(i)` of a finite chart-frame atlas have relative interiors covering {lean}`B` (including boundary
+and corner charts) and {lean}`F` is finite-dimensional, the positive-definite $`C^k` symmetric
+sections — in particular for $`k = 2`, the $`C^2` metric cone — form an open cone in
+{lean}`ContMDiffSection.finiteAtlasNormedAddCommGroup k e U hU hK`. -/
 theorem isOpen_positiveDefiniteSymmetricSections_finiteAtlas
     (k : ℕ) [IsManifold IB k B] [ContMDiffVectorBundle k F V IB]
     {ι : Type*} [Fintype ι]
@@ -192,10 +211,10 @@ section OpenCone
 
 variable [FiniteDimensional ℝ F]
 
-/-- When a finite chart-frame atlas has compact pieces with relative interiors covering `B`
-(including boundary and corner charts) and `F` is finite-dimensional, `toSymmetricSection` is an
-open embedding of `C^k` metrics into the finite-atlas `C^k` normed space of symmetric sections (in
-particular for `k = 2`). -/
+/-- When a finite chart-frame atlas has compact pieces with relative interiors covering {lean}`B`
+(including boundary and corner charts) and {lean}`F` is finite-dimensional,
+{name}`toSymmetricSection` is an open embedding of $`C^k` metrics into the finite-atlas $`C^k`
+normed space of symmetric sections (in particular for $`k = 2`). -/
 theorem isOpenEmbedding_toSymmetricSection_finiteAtlas
     (k : ℕ) [IsManifold IB k B] [ContMDiffVectorBundle k F V IB]
     {ι : Type*} [Fintype ι]
@@ -221,7 +240,7 @@ theorem isOpenEmbedding_toSymmetricSection_finiteAtlas
 
 end OpenCone
 
-/-! ### Finite-atlas `C^k` distance and topology on smooth metrics -/
+/-! ### Finite-atlas $`C^k` distance and topology on smooth metrics -/
 
 section FiniteAtlasDist
 
@@ -233,15 +252,15 @@ variable [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB]
   (U : ι → Opens B) (hU : ∀ i, (U i : Set B) ⊆ (e i).baseSet)
   (c : ∀ i, U i) (K : ∀ i, Compacts (extChartAt IB (c i)).target)
 
-/-- The `C^k` distance on smooth Riemannian metrics associated to a finite chart-frame atlas with
-compact coordinate pieces `K i` in the inherited extended chart targets
-`(extChartAt IB (c i)).target`, including boundary and corner charts. For `k = 2` it measures
-uniform coordinate derivatives of orders `0`, `1`, and `2` over the finite atlas. -/
+/-- The $`C^k` distance on smooth Riemannian metrics associated to a finite chart-frame atlas with
+compact coordinate pieces $`K(i)` in the inherited extended chart targets the target of
+{name}`extChartAt` applied to $`IB` and $`c(i)`, including boundary and corner charts. For $`k = 2`
+it measures uniform coordinate derivatives of orders $`0`, $`1`, and $`2` over the finite atlas. -/
 def finiteAtlasDist (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) : ℝ :=
   ContMDiffSection.finiteAtlasSeminorm e U hU c K k (by simp)
     (g₁.toSymmetricSection - g₂.toSymmetricSection)
 
-/-- Defining formula for `Bundle.ContMDiffRiemannianMetric.finiteAtlasDist`. -/
+/-- Defining formula for {name}`Bundle.ContMDiffRiemannianMetric.finiteAtlasDist`. -/
 theorem finiteAtlasDist_def (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) :
     finiteAtlasDist e U hU c K k g₁ g₂ =
       ContMDiffSection.finiteAtlasSeminorm e U hU c K k (by simp)
@@ -254,17 +273,17 @@ theorem finiteAtlasDist_self (k : ℕ) (g : ContMDiffRiemannianMetric IB ∞ F V
     finiteAtlasDist e U hU c K k g g = 0 := by
   rw [finiteAtlasDist_def, sub_self, map_zero]
 
-/-- The finite-atlas `C^k` distance is symmetric. -/
+/-- The finite-atlas $`C^k` distance is symmetric. -/
 theorem finiteAtlasDist_comm (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) :
     finiteAtlasDist e U hU c K k g₁ g₂ = finiteAtlasDist e U hU c K k g₂ g₁ := by
   rw [finiteAtlasDist_def, finiteAtlasDist_def, ← neg_sub, map_neg_eq_map]
 
-/-- The finite-atlas `C^k` distance is nonnegative. -/
+/-- The finite-atlas $`C^k` distance is nonnegative. -/
 theorem finiteAtlasDist_nonneg (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) :
     0 ≤ finiteAtlasDist e U hU c K k g₁ g₂ :=
   apply_nonneg _ _
 
-/-- Triangle inequality for the finite-atlas `C^k` distance. -/
+/-- Triangle inequality for the finite-atlas $`C^k` distance. -/
 theorem finiteAtlasDist_triangle (k : ℕ) (g₁ g₂ g₃ : ContMDiffRiemannianMetric IB ∞ F V) :
     finiteAtlasDist e U hU c K k g₁ g₃ ≤
       finiteAtlasDist e U hU c K k g₁ g₂ + finiteAtlasDist e U hU c K k g₂ g₃ := by
@@ -275,8 +294,8 @@ theorem finiteAtlasDist_triangle (k : ℕ) (g₁ g₂ g₃ : ContMDiffRiemannian
   rw [finiteAtlasDist_def, finiteAtlasDist_def, finiteAtlasDist_def, hsub]
   exact map_add_le_add _ _ _
 
-/-- A nonnegative bound on `finiteAtlasDist` is simultaneous uniform control of all coordinate
-derivatives of orders `m ≤ k` on every compact piece `K i`. -/
+/-- A nonnegative bound on {name}`finiteAtlasDist` is simultaneous uniform control of all coordinate
+derivatives of orders $`m \le k` on every compact piece $`K(i)`. -/
 theorem finiteAtlasDist_le_iff (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V)
     {r : ℝ} (hr : 0 ≤ r) :
     finiteAtlasDist e U hU c K k g₁ g₂ ≤ r ↔
@@ -288,8 +307,8 @@ theorem finiteAtlasDist_le_iff (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric 
   ContMDiffSection.finiteAtlasSeminorm_sub_le_iff e U hU c K k (by simp)
     g₂.toSymmetricSection g₁.toSymmetricSection hr
 
-/-- A strict positive bound on `finiteAtlasDist` is simultaneous strict control of all coordinate
-derivatives of orders `m ≤ k` on every compact piece `K i`. -/
+/-- A strict positive bound on {name}`finiteAtlasDist` is simultaneous strict control of all
+coordinate derivatives of orders $`m \le k` on every compact piece $`K(i)`. -/
 theorem finiteAtlasDist_lt_iff (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V)
     {r : ℝ} (hr : 0 < r) :
     finiteAtlasDist e U hU c K k g₁ g₂ < r ↔
@@ -302,13 +321,13 @@ theorem finiteAtlasDist_lt_iff (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric 
   exact ContMDiffSection.mem_ball_finiteAtlasSeminorm_iff e U hU c K k (by simp)
     g₂.toSymmetricSection g₁.toSymmetricSection hr
 
-/-- Increasing the derivative order increases the finite-atlas `C^k` distance. -/
+/-- Increasing the derivative order increases the finite-atlas $`C^k` distance. -/
 theorem finiteAtlasDist_le_of_le {k l : ℕ} (hkl : k ≤ l)
     (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) :
     finiteAtlasDist e U hU c K k g₁ g₂ ≤ finiteAtlasDist e U hU c K l g₁ g₂ :=
   ContMDiffSection.finiteAtlasSeminorm_le_of_le e U hU c K hkl (by simp) _
 
-/-- The pseudometric space on smooth Riemannian metrics induced by `finiteAtlasDist`. -/
+/-- The pseudometric space on smooth Riemannian metrics induced by {name}`finiteAtlasDist`. -/
 @[instance_reducible]
 def finiteAtlasPseudoMetricSpace (k : ℕ) :
     PseudoMetricSpace (ContMDiffRiemannianMetric IB ∞ F V) :=
@@ -317,13 +336,13 @@ def finiteAtlasPseudoMetricSpace (k : ℕ) :
       |>.toSeminormedAddCommGroup.toPseudoMetricSpace)
 
 variable (IB) in
-/-- The `C^k` topology on smooth Riemannian metrics generated by the coordinate derivatives of
-order at most `k` over a finite chart-frame atlas, with boundary and corner charts allowed. -/
+/-- The $`C^k` topology on smooth Riemannian metrics generated by the coordinate derivatives of
+order at most {lean}`k` over a finite chart-frame atlas, with boundary and corner charts allowed. -/
 @[instance_reducible]
 def finiteAtlasTopology (k : ℕ) : TopologicalSpace (ContMDiffRiemannianMetric IB ∞ F V) :=
   (finiteAtlasPseudoMetricSpace e U hU c K k).toUniformSpace.toTopologicalSpace
 
-/-- The distance of `finiteAtlasPseudoMetricSpace` is `finiteAtlasDist`. -/
+/-- The distance of {name}`finiteAtlasPseudoMetricSpace` is {name}`finiteAtlasDist`. -/
 theorem dist_finiteAtlasPseudoMetricSpace (k : ℕ)
     (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) :
     letI := finiteAtlasPseudoMetricSpace e U hU c K k
@@ -335,15 +354,15 @@ theorem dist_finiteAtlasPseudoMetricSpace (k : ℕ)
   rw [finiteAtlasDist_def]
   exact dist_eq_norm g₁.toSymmetricSection g₂.toSymmetricSection
 
-/-- The topology underlying `finiteAtlasPseudoMetricSpace` is `finiteAtlasTopology`. -/
+/-- The topology underlying {name}`finiteAtlasPseudoMetricSpace` is {name}`finiteAtlasTopology`. -/
 @[simp]
 theorem topologicalSpace_finiteAtlasPseudoMetricSpace (k : ℕ) :
     (finiteAtlasPseudoMetricSpace e U hU c K k).toUniformSpace.toTopologicalSpace =
       finiteAtlasTopology IB e U hU c K k :=
   (rfl)
 
-/-- `finiteAtlasTopology` is the topology induced by `toSymmetricSection` from the
-pseudometric topology of the smooth `C^k` finite-atlas seminorm. -/
+/-- {name}`finiteAtlasTopology` is the topology induced by {name}`toSymmetricSection` from the
+pseudometric topology of the smooth $`C^k` finite-atlas seminorm. -/
 theorem finiteAtlasTopology_eq_induced_toSymmetricSection (k : ℕ) :
     finiteAtlasTopology IB e U hU c K k =
       .induced toSymmetricSection
@@ -354,7 +373,7 @@ theorem finiteAtlasTopology_eq_induced_toSymmetricSection (k : ℕ) :
   -- seminorm's uniformity.
   UniformSpace.toTopologicalSpace_comap
 
-/-- Convergence in `finiteAtlasTopology` is convergence to zero of `finiteAtlasDist`. -/
+/-- Convergence in {name}`finiteAtlasTopology` is convergence to zero of {name}`finiteAtlasDist`. -/
 theorem tendsto_finiteAtlasTopology_iff (k : ℕ) {P : Type*} {l : Filter P}
     {g : P → ContMDiffRiemannianMetric IB ∞ F V} {g₀ : ContMDiffRiemannianMetric IB ∞ F V} :
     letI := finiteAtlasTopology IB e U hU c K k
@@ -364,7 +383,8 @@ theorem tendsto_finiteAtlasTopology_iff (k : ℕ) {P : Type*} {l : Filter P}
   rw [← topologicalSpace_finiteAtlasPseudoMetricSpace, tendsto_iff_dist_tendsto_zero]
   simp only [dist_finiteAtlasPseudoMetricSpace]
 
-/-- Open sets in `finiteAtlasTopology` are characterized by positive `finiteAtlasDist` balls. -/
+/-- Open sets in {name}`finiteAtlasTopology` are characterized by positive {name}`finiteAtlasDist`
+balls. -/
 theorem isOpen_finiteAtlasTopology_iff (k : ℕ)
     {S : Set (ContMDiffRiemannianMetric IB ∞ F V)} :
     letI := finiteAtlasTopology IB e U hU c K k
@@ -374,7 +394,7 @@ theorem isOpen_finiteAtlasTopology_iff (k : ℕ)
   rw [← topologicalSpace_finiteAtlasPseudoMetricSpace]
   simp only [Metric.isOpen_iff, subset_def, Metric.mem_ball, dist_finiteAtlasPseudoMetricSpace]
 
-/-- Increasing `k` refines the finite-atlas `C^k` topology on smooth metrics. -/
+/-- Increasing $`k` refines the finite-atlas $`C^k` topology on smooth metrics. -/
 theorem antitone_finiteAtlasTopology : Antitone (finiteAtlasTopology IB e U hU c K) := by
   intro k l hkl
   rw [TopologicalSpace.le_def]
@@ -420,7 +440,7 @@ private theorem finiteAtlasSeminorm_ofLE_sub (k : ℕ)
 
 variable {c K}
 
-/-- When the compact pieces cover `B`, `finiteAtlasDist` separates smooth metrics. -/
+/-- When the compact pieces cover {lean}`B`, {name}`finiteAtlasDist` separates smooth metrics. -/
 theorem finiteAtlasDist_eq_zero_iff
     (hK : ∀ y : B, ∃ i, ∃ hyU : y ∈ U i,
       ∃ hy : (⟨y, hyU⟩ : U i) ∈ (extChartAt IB (c i)).source,
@@ -440,10 +460,10 @@ variable (hK : ∀ y : B, ∃ i, ∃ hyU : y ∈ U i,
 
 include hK
 
-/-- **Lipschitz equivalence across finite chart-frame atlases.** If the compact pieces `K i` have
-relative interiors covering `B` (boundary and corner charts included), the `C^k` distance of any
-other finite chart-frame atlas is bounded by a positive multiple of
-`finiteAtlasDist e U hU c K k`. -/
+/-- *Lipschitz equivalence across finite chart-frame atlases.* If the compact pieces $`K(i)` have
+relative interiors covering {lean}`B` (boundary and corner charts included), the $`C^k` distance of
+any other finite chart-frame atlas is bounded by a positive multiple of
+{lean}`finiteAtlasDist e U hU c K k`. -/
 theorem exists_finiteAtlasDist_le
     {ι' : Type*} [Fintype ι']
     (e' : ι' → Trivialization (symmetricBilinearMaps ℝ F ℝ)
@@ -474,10 +494,10 @@ private theorem finiteAtlasTopology_le_of_cover
   refine ⟨δ / C, div_pos hδ hC, fun g hg ↦ hball g ?_⟩
   exact (hbound g g₀).trans_lt ((lt_div_iff₀' hC).mp hg)
 
-/-- **Atlas independence of the finite-atlas `C^k` topology on smooth metrics.** Any two finite
-chart-frame atlases whose compact coordinate pieces have relative interiors covering `B` define the
-same `C^k` topology on smooth metrics, with boundary and corner charts included and without any
-local compactness or boundarylessness assumption. -/
+/-- *Atlas independence of the finite-atlas $`C^k` topology on smooth metrics.* Any two finite
+chart-frame atlases whose compact coordinate pieces have relative interiors covering {lean}`B`
+define the same $`C^k` topology on smooth metrics, with boundary and corner charts included and
+without any local compactness or boundarylessness assumption. -/
 theorem finiteAtlasTopology_eq_of_covers
     {ι' : Type*} [Fintype ι']
     (e' : ι' → Trivialization (symmetricBilinearMaps ℝ F ℝ)
@@ -494,9 +514,9 @@ theorem finiteAtlasTopology_eq_of_covers
   le_antisymm (finiteAtlasTopology_le_of_cover e U hU hK e' U' hU' c' K' k)
     (finiteAtlasTopology_le_of_cover e' U' hU' hK' e U hU c K k)
 
-/-- **The finite-atlas `C^k` topology coincides with `frameCkTopology`.** Whenever the compact
-coordinate pieces have relative interiors covering `B` (boundary and corner charts included),
-`finiteAtlasTopology` equals the finite-order section topology `frameCkTopology`. -/
+/-- *The finite-atlas $`C^k` topology coincides with {name}`frameCkTopology`.* Whenever the compact
+coordinate pieces have relative interiors covering {lean}`B` (boundary and corner charts included),
+{name}`finiteAtlasTopology` equals the finite-order section topology {name}`frameCkTopology`. -/
 theorem finiteAtlasTopology_eq_frameCkTopology (k : ℕ) :
     finiteAtlasTopology IB e U hU c K k = frameCkTopology IB e U hU k := by
   let φ : ContMDiffRiemannianMetric IB ∞ F V →
@@ -525,9 +545,9 @@ theorem finiteAtlasTopology_eq_frameCkTopology (k : ℕ) :
         rw [frameCkTopology_def, frameTopology_eq_induced_toSymmetricSection, induced_compose]
 
 omit [Fintype ι] in
-/-- When a family of compact coordinate pieces in smooth frames `(e, U)` has relative interiors
-covering `B`, `frameCkTopology` agrees with that of any other covering smooth frame system, with no
-separate local compactness assumption on the model space. -/
+/-- When a family of compact coordinate pieces in smooth frames $`(e, U)` has relative interiors
+covering {lean}`B`, {name}`frameCkTopology` agrees with that of any other covering smooth frame
+system, with no separate local compactness assumption on the model space. -/
 theorem frameCkTopology_eq_of_extChartAt_interior_cover
     {κ : Type*}
     (e' : κ → Trivialization (symmetricBilinearMaps ℝ F ℝ)
@@ -540,8 +560,8 @@ theorem frameCkTopology_eq_of_extChartAt_interior_cover
     frameTopology_eq_induced_toSymmetricSection,
     ContMDiffSection.frameTopology_eq_of_extChartAt_interior_cover e U hU hK e' U' hU' hcover']
 
-/-- Any finite chart-frame atlas with covering relative interiors generates `frameCkTopology` for
-*any* covering smooth frame system (boundary and corner charts included). -/
+/-- Any finite chart-frame atlas with covering relative interiors generates {name}`frameCkTopology`
+for _any_ covering smooth frame system (boundary and corner charts included). -/
 theorem finiteAtlasTopology_eq_frameCkTopology_of_cover
     {κ : Type*}
     (e' : κ → Trivialization (symmetricBilinearMaps ℝ F ℝ)
@@ -554,8 +574,8 @@ theorem finiteAtlasTopology_eq_frameCkTopology_of_cover
     frameCkTopology_eq_of_extChartAt_interior_cover e U hU hK e' U' hU' hcover' k]
 
 /-- The metric space structure on smooth Riemannian metrics for a finite chart-frame atlas with
-covering relative interiors, carrying `frameCkTopology` as its underlying topology and
-`finiteAtlasDist` as its distance. -/
+covering relative interiors, carrying {name}`frameCkTopology` as its underlying topology and
+{name}`finiteAtlasDist` as its distance. -/
 @[instance_reducible]
 def finiteAtlasMetricSpace (k : ℕ) : MetricSpace (ContMDiffRiemannianMetric IB ∞ F V) :=
   letI := frameCkTopology IB e U hU k
@@ -566,20 +586,20 @@ def finiteAtlasMetricSpace (k : ℕ) : MetricSpace (ContMDiffRiemannianMetric IB
           g₁ g₂).mp ((dist_finiteAtlasPseudoMetricSpace e U hU c K k g₁ g₂).symm.trans h) }
     (finiteAtlasTopology_eq_frameCkTopology e U hU hK k).symm
 
-/-- The distance in `finiteAtlasMetricSpace` is `finiteAtlasDist`. -/
+/-- The distance in {name}`finiteAtlasMetricSpace` is {name}`finiteAtlasDist`. -/
 theorem dist_finiteAtlasMetricSpace (k : ℕ) (g₁ g₂ : ContMDiffRiemannianMetric IB ∞ F V) :
     letI := finiteAtlasMetricSpace e U hU hK k
     dist g₁ g₂ = finiteAtlasDist e U hU c K k g₁ g₂ :=
   dist_finiteAtlasPseudoMetricSpace e U hU c K k g₁ g₂
 
-/-- The topology underlying `finiteAtlasMetricSpace` is `frameCkTopology`. -/
+/-- The topology underlying {name}`finiteAtlasMetricSpace` is {name}`frameCkTopology`. -/
 @[simp]
 theorem topologicalSpace_finiteAtlasMetricSpace (k : ℕ) :
     (finiteAtlasMetricSpace e U hU hK k).toUniformSpace.toTopologicalSpace =
       frameCkTopology IB e U hU k :=
   (rfl)
 
-/-- Convergence in `frameCkTopology` is convergence in `finiteAtlasDist`. -/
+/-- Convergence in {name}`frameCkTopology` is convergence in {name}`finiteAtlasDist`. -/
 theorem tendsto_frameCkTopology_iff_finiteAtlasDist (k : ℕ) {P : Type*} {l : Filter P}
     {g : P → ContMDiffRiemannianMetric IB ∞ F V} {g₀ : ContMDiffRiemannianMetric IB ∞ F V} :
     letI := frameCkTopology IB e U hU k
@@ -588,7 +608,8 @@ theorem tendsto_frameCkTopology_iff_finiteAtlasDist (k : ℕ) {P : Type*} {l : F
   rw [← finiteAtlasTopology_eq_frameCkTopology e U hU hK k]
   exact tendsto_finiteAtlasTopology_iff e U hU c K k
 
-/-- Openness in `frameCkTopology` is characterized by positive `finiteAtlasDist` margins. -/
+/-- Openness in {name}`frameCkTopology` is characterized by positive {name}`finiteAtlasDist`
+margins. -/
 theorem isOpen_frameCkTopology_iff_finiteAtlasDist
     (k : ℕ) {S : Set (ContMDiffRiemannianMetric IB ∞ F V)} :
     letI := frameCkTopology IB e U hU k
@@ -598,10 +619,11 @@ theorem isOpen_frameCkTopology_iff_finiteAtlasDist
   exact isOpen_finiteAtlasTopology_iff e U hU c K k
 
 variable {e U hU} in
-/-- **Uniform `C^k` margin around a compact set of metrics.** If `L` is compact in
-`frameCkTopology` and contained in a `frameCkTopology`-open set `S` of smooth metrics (for instance
-on a compact manifold with boundary on the half-space model), there is a uniform `δ > 0` such that
-every smooth metric within `finiteAtlasDist ... k < δ` of any metric in `L` belongs to `S`. -/
+/-- *Uniform $`C^k` margin around a compact set of metrics.* If {lean}`L` is compact in
+{name}`frameCkTopology` and contained in a {name}`frameCkTopology`-open set {lean}`S` of smooth
+metrics (for instance on a compact manifold with boundary on the half-space model), there is a
+uniform $`\delta > 0` such that every smooth metric at order-$`k` {name}`finiteAtlasDist` distance
+less than $`\delta` from any metric in {lean}`L` belongs to {lean}`S`. -/
 theorem _root_.IsCompact.exists_pos_forall_mem_of_isOpen_frameCkTopology
     {k : ℕ} {L S : Set (ContMDiffRiemannianMetric IB ∞ F V)}
     (hL : @IsCompact _ (frameCkTopology IB e U hU k) L)
@@ -613,10 +635,10 @@ theorem _root_.IsCompact.exists_pos_forall_mem_of_isOpen_frameCkTopology
   exact Metric.mem_thickening_iff.mpr
     ⟨g₀, hg₀, (dist_finiteAtlasMetricSpace e U hU hK k g g₀).trans_lt hdist⟩
 
-/-! ### Comparison of the `C^∞` topology with finite-atlas `C^k` distances -/
+/-! ### Comparison of the $`C^{\infty}` topology with finite-atlas $`C^k` distances -/
 
-/-- **The `C^∞` section topology on smooth metrics is the infimum of the finite-atlas `C^k`
-topologies.** -/
+/-- *The $`C^{\infty}` section topology on smooth metrics is the infimum of the finite-atlas $`C^k`
+topologies.* -/
 theorem frameTopology_infty_eq_iInf_finiteAtlasTopology :
     frameTopology IB ∞ e U hU = ⨅ k : ℕ, finiteAtlasTopology IB e U hU c K k := by
   let _ := ContMDiffSection.frameTopology (I := IB) (n := ∞) e U hU
@@ -624,8 +646,8 @@ theorem frameTopology_infty_eq_iInf_finiteAtlasTopology :
   simp_rw [finiteAtlasTopology_eq_induced_toSymmetricSection]
   rw [frameTopology_eq_induced_toSymmetricSection, hp.topologicalSpace_eq_iInf, induced_iInf]
 
-/-- Convergence of smooth metrics in `frameTopology IB ∞` is convergence in `finiteAtlasDist ... k`
-for every finite derivative order `k : ℕ`. -/
+/-- Convergence of smooth metrics in {name}`frameTopology` for $`IB` and $`\infty` is convergence in
+{name}`finiteAtlasDist` at order $`k` for every finite derivative order $`k : \mathbb{N}`. -/
 theorem tendsto_frameTopology_infty_iff_finiteAtlasDist {P : Type*} {l : Filter P}
     {g : P → ContMDiffRiemannianMetric IB ∞ F V} {g₀ : ContMDiffRiemannianMetric IB ∞ F V} :
     letI := frameTopology IB ∞ e U hU
@@ -634,7 +656,8 @@ theorem tendsto_frameTopology_infty_iff_finiteAtlasDist {P : Type*} {l : Filter 
   rw [frameTopology_infty_eq_iInf_finiteAtlasTopology e U hU hK, nhds_iInf, tendsto_iInf]
   exact forall_congr' fun k ↦ tendsto_finiteAtlasTopology_iff e U hU c K k
 
-/-- Open sets in `frameTopology IB ∞` are characterized by finite-order `finiteAtlasDist` balls. -/
+/-- Open sets in {name}`frameTopology` for $`IB` and $`\infty` are characterized by finite-order
+{name}`finiteAtlasDist` balls. -/
 theorem isOpen_frameTopology_infty_iff_finiteAtlasDist
     {S : Set (ContMDiffRiemannianMetric IB ∞ F V)} :
     letI := frameTopology IB ∞ e U hU
@@ -661,9 +684,9 @@ end FiniteAtlasDist
 
 section CompactBase
 
-/-- **Metrizability of `frameCkTopology` on a compact manifold.** On a compact manifold modelled on
-a locally compact space (including compact manifolds with boundary on the half-space model),
-`frameCkTopology` is metrizable for every covering smooth frame system. -/
+/-- *Metrizability of {name}`frameCkTopology` on a compact manifold.* On a compact manifold modelled
+on a locally compact space (including compact manifolds with boundary on the half-space model),
+{name}`frameCkTopology` is metrizable for every covering smooth frame system. -/
 theorem metrizableSpace_frameCkTopology_of_compactSpace
     [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB]
     [CompactSpace B] [LocallyCompactSpace EB]
@@ -690,7 +713,7 @@ end CompactBase
 
 end Bundle
 
-/-! ### Comparison with the boundaryless chart `C^k`, `C²`, and `C^∞` topologies -/
+/-! ### Comparison with the boundaryless chart $`C^k`, $`C^2`, and $`C^{\infty}` topologies -/
 
 section BoundarylessChartComparison
 
@@ -711,9 +734,10 @@ variable
 
 include hK
 
-/-- **The boundaryless chart `C^k` topology agrees with `finiteAtlasTopology`.** On a manifold
-without boundary, `chartCkTopology k` equals the finite-atlas `C^k` topology of any finite
-chart-frame atlas of `Sym²(T*M)` whose compact pieces have relative interiors covering `M`. -/
+/-- *The boundaryless chart $`C^k` topology agrees with {name}`finiteAtlasTopology`.* On a manifold
+without boundary, $`\operatorname{chartCkTopology}(k)` equals the finite-atlas $`C^k` topology of
+any finite chart-frame atlas of $`\operatorname{Sym}^2(T\cdot M)` whose compact pieces have relative
+interiors covering {lean}`M`. -/
 theorem chartCkTopology_eq_finiteAtlasTopology (k : ℕ) :
     chartCkTopology (I := I) (M := M) k = finiteAtlasTopology I e U hU c K k := by
   rcases isEmpty_or_nonempty M with _ | _
@@ -722,13 +746,13 @@ theorem chartCkTopology_eq_finiteAtlasTopology (k : ℕ) :
     rw [chartCkTopology_eq_frameCkTopology k e U hU (TauCeti.cover_of_extChartAt_cover hK),
       finiteAtlasTopology_eq_frameCkTopology e U hU hK k]
 
-/-- **The boundaryless chart `C²` topology agrees with the finite-atlas `C²` topology.** -/
+/-- *The boundaryless chart $`C^2` topology agrees with the finite-atlas $`C^2` topology.* -/
 theorem chartC2Topology_eq_finiteAtlasTopology :
     chartC2Topology (I := I) (M := M) = finiteAtlasTopology I e U hU c K 2 :=
   chartCkTopology_eq_finiteAtlasTopology e U hU hK 2
 
-/-- **The boundaryless chart `C^∞` topology is the infimum of the finite-atlas `C^k`
-topologies.** -/
+/-- *The boundaryless chart $`C^{\infty}` topology is the infimum of the finite-atlas $`C^k`
+topologies.* -/
 theorem chartCInftyTopology_eq_iInf_finiteAtlasTopology :
     chartCInftyTopology (I := I) (M := M) = ⨅ k : ℕ, finiteAtlasTopology I e U hU c K k := by
   rcases isEmpty_or_nonempty M with _ | _
@@ -737,8 +761,8 @@ theorem chartCInftyTopology_eq_iInf_finiteAtlasTopology :
     rw [chartCInftyTopology_eq_frameTopology e U hU (TauCeti.cover_of_extChartAt_cover hK),
       frameTopology_infty_eq_iInf_finiteAtlasTopology e U hU hK]
 
-/-- Convergence of smooth metrics in `chartCInftyTopology` is convergence in `finiteAtlasDist ... k`
-for every `k : ℕ`. -/
+/-- Convergence of smooth metrics in {name}`chartCInftyTopology` is convergence in
+{name}`finiteAtlasDist` at order $`k` for every $`k : \mathbb{N}`. -/
 theorem tendsto_chartCInftyTopology_iff_finiteAtlasDist {P : Type*} {l : Filter P}
     {g : P → ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)}
     {g₀ : ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x)} :
@@ -749,7 +773,8 @@ theorem tendsto_chartCInftyTopology_iff_finiteAtlasDist {P : Type*} {l : Filter 
     ← frameTopology_infty_eq_iInf_finiteAtlasTopology e U hU hK]
   exact tendsto_frameTopology_infty_iff_finiteAtlasDist e U hU hK
 
-/-- Open sets in `chartCInftyTopology` are characterized by finite-order `finiteAtlasDist` balls. -/
+/-- Open sets in {name}`chartCInftyTopology` are characterized by finite-order
+{name}`finiteAtlasDist` balls. -/
 theorem isOpen_chartCInftyTopology_iff_finiteAtlasDist
     {S : Set (ContMDiffRiemannianMetric I ∞ E (fun x : M ↦ TangentSpace I x))} :
     letI := chartCInftyTopology (I := I) (M := M)

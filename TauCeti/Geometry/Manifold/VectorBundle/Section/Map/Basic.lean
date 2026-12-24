@@ -9,33 +9,36 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ExtendByZero
 import Mathlib.Algebra.Module.Submodule.Equiv
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of supported smooth bundle sections
 
 A smooth family of fibre maps over the identity acts on smooth sections pointwise
-(`ContMDiffSection.map`); the fibre maps need not be linear.
+({forward}`ContMDiffSection.map`); the fibre maps need not be linear.
 
 A smooth fibrewise linear map over the identity induces a linear map on native
-`ContMDiffSection`s. It cannot enlarge closed support and therefore acts on fixed-support
+{name}`ContMDiffSection`s. It cannot enlarge closed support and therefore acts on fixed-support
 stages and compactly supported sections. If the fibre maps are injective, closed support is
 preserved exactly. A smooth fibrewise linear equivalence with smooth inverse consequently
 identifies both fixed-support stages and compactly supported sections.
 
 These are algebraic equivalences on the existing section carriers, not assertions about a
-section-space topology. In particular, they provide support-preserving transport of tests
-when a bundle is replaced by a smoothly isomorphic bundle. Smoothness is stated on total
-spaces; no norms on individual fibres, finite-rank assumption, compactness of the base,
-or choice of frames is needed. Transport commutes with smooth scalar localization and with
-extension by zero from an open subset (`ContMDiffSection.extendByZero_mapCompactlySupported`).
+section-space topology. In particular, they provide support-preserving transport of tests when a
+bundle is replaced by a smoothly isomorphic bundle. Smoothness is stated on total spaces; no norms
+on individual fibres, finite-rank assumption, compactness of the base, or choice of frames is
+needed. Transport commutes with smooth scalar localization and with extension by zero from an open
+subset ({forward}`ContMDiffSection.extendByZero_mapCompactlySupported`).
 
-On a real `C^n` vector bundle, `n ≤ ∞`, over a finite-dimensional Hausdorff `C^n` manifold, every
-fibre vector is the value of a global `C^n` section, so a bundle map is determined by its action on
-sections (`ContMDiffSection.mapLinearMap_inj`).
+On a real $`C^n` vector bundle, $`n \le \infty`, over a finite-dimensional Hausdorff $`C^n`
+manifold, every fibre vector is the value of a global $`C^n` section, so a bundle map is determined
+by its action on sections ({forward}`ContMDiffSection.mapLinearMap_inj`).
 
-For a source bundle of finite rank, the action of a `C^n` section of the hom bundle on sections,
-`ContMDiffSection.clmApplyLinearMap`, is the transport along its fibre maps
-(`ContMDiffSection.clmApplyLinearMap_eq_mapFunctionLinearMap`).
+For a source bundle of finite rank, the action of a $`C^n` section of the hom bundle on sections,
+{name}`ContMDiffSection.clmApplyLinearMap`, is the transport along its fibre maps
+({forward}`ContMDiffSection.clmApplyLinearMap_eq_mapFunctionLinearMap`).
 -/
 
 public section
@@ -242,9 +245,9 @@ section HomBundle
 variable [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)] [CompleteSpace 𝕜]
   [FiniteDimensional 𝕜 F]
 
-/-- For a source bundle of finite rank, the action `ContMDiffSection.clmApplyLinearMap` of a `C^n`
-section of the hom bundle on sections is transport along its fibrewise linear maps, whose total
-space map is `C^n` by `TauCeti.contMDiff_hom_bundle_iff`. -/
+/-- For a source bundle of finite rank, the action {name}`ContMDiffSection.clmApplyLinearMap` of a
+$`C^n` section of the hom bundle on sections is transport along its fibrewise linear maps, whose
+total space map is $`C^n` by {name}`TauCeti.contMDiff_hom_bundle_iff`. -/
 theorem clmApplyLinearMap_eq_mapFunctionLinearMap
     (φ : Cₛ^n⟮I; F →L[𝕜] G, fun x ↦ V x →L[𝕜] W x⟯) :
     φ.clmApplyLinearMap = mapFunctionLinearMap (fun x ↦ (φ x).toLinearMap)
@@ -437,9 +440,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [∀ x, AddCommGroup (W x)] [∀ x, Module ℝ (W x)] [∀ x, TopologicalSpace (W x)]
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle ℝ G W]
 
-/-- On a real `C^n` vector bundle, `n ≤ ∞`, over a finite-dimensional Hausdorff `C^n` manifold, a
-bundle map is determined by its action on `C^n` sections, since every fibre vector is the value of
-a global `C^n` section. -/
+/-- On a real $`C^n` vector bundle, $`n \le \infty`, over a finite-dimensional Hausdorff $`C^n`
+manifold, a bundle map is determined by its action on $`C^n` sections, since every fibre vector is
+the value of a global $`C^n` section. -/
 @[simp]
 theorem mapLinearMap_inj [ENat.LEInfty n] [IsManifold I n M] [ContMDiffVectorBundle n F V I]
     {ϕ ψ : ∀ x, V x →ₗ[ℝ] W x}

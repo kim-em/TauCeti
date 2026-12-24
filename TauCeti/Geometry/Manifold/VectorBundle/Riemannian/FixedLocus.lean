@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.SectionTopology
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.FixedLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian metrics with prescribed values on a set
@@ -19,57 +22,62 @@ given model on a prescribed region and perturbed only elsewhere. In Morse homolo
 the metric is kept Euclidean in Morse coordinates on closed balls around the critical points, or
 fixed on closed collars of the boundary of a cobordism, while transversality is achieved by
 perturbing it in the regular region. The parameter space of such an argument is the set
-`Bundle.ContMDiffRiemannianMetric.fixedOn g₀ S` of the `C^n` metrics equal to a given metric
-`g₀` at every point of a set `S`.
+$`\operatorname{fixedOn}(g_0, S)` of the $`C^n` metrics equal to a given metric
+$`g_0` at every point of a set $`S`.
 
 As a set of symmetric sections, this is the intersection of the closed affine subspace of the
-sections equal to `g₀` on `S` (`ContMDiffSection.fixedOn`) with the cone of positive-definite
-sections (`Bundle.ContMDiffRiemannianMetric.image_toSymmetricSection_fixedOn`). It is closed in
-the space of metrics for the compact derivative topology
-(`Bundle.ContMDiffRiemannianMetric.isClosed_fixedOn`) and stable under convex combinations.
-When the prescribed values are models `β i` given near pairwise disjoint closed sets `A i`, such
-as Euclidean metrics in Morse charts on disjoint closed balls, the metrics realizing all of them
-form `fixedOn g₁ (⋃ i, A i)` for any one of them `g₁`, and such a `g₁` exists by the patching
-theorem `TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`
-(`Bundle.ContMDiffRiemannianMetric.exists_fixedOn_iUnion_eq_setOf`).
+sections equal to $`g_0` on $`S` ({name}`ContMDiffSection.fixedOn`) with the cone of
+positive-definite sections
+({forward}`Bundle.ContMDiffRiemannianMetric.image_toSymmetricSection_fixedOn`). It is closed in the
+space of metrics for the compact derivative topology
+({forward}`Bundle.ContMDiffRiemannianMetric.isClosed_fixedOn`) and stable under convex combinations.
+When the prescribed values are models $`\beta i` given near pairwise disjoint closed sets $`A(i)`,
+such as Euclidean metrics in Morse charts on disjoint closed balls, the metrics realizing all of
+them form $`\operatorname{fixedOn}(g_1, \bigcup_i A(i))` for any one of them $`g_1`, and such a
+$`g_1` exists by the patching theorem
+{name}`TauCeti.exists_contMDiffRiemannianMetric_inner_eq_of_locallyFinite`
+({forward}`Bundle.ContMDiffRiemannianMetric.exists_fixedOn_iUnion_eq_setOf`).
 
-On a compact base modelled on a locally compact space, for a finite-rank bundle
-and finite or smooth regularity `n`, the cone is open in the section space, which is completely
-metrizable, so the space of metrics is completely metrizable
-(`Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_frameTopology`), and so is its
-closed subset `fixedOn g₀ S`
-(`Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_fixedOn`). In particular both are
-Baire spaces (`Bundle.ContMDiffRiemannianMetric.baireSpace_frameTopology`,
-`Bundle.ContMDiffRiemannianMetric.baireSpace_fixedOn`): a countable intersection of open dense
-sets of metrics, each obtained by perturbing away from `S`, is dense.
+On a compact base modelled on a locally compact space, for a finite-rank bundle and finite or smooth
+regularity $`n`, the cone is open in the section space, which is completely metrizable, so the space
+of metrics is completely metrizable
+({forward}`Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_frameTopology`), and so is
+its closed subset $`\operatorname{fixedOn}(g_0, S)`
+({forward}`Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_fixedOn`). In particular
+both are Baire spaces ({forward}`Bundle.ContMDiffRiemannianMetric.baireSpace_frameTopology`,
+{forward}`Bundle.ContMDiffRiemannianMetric.baireSpace_fixedOn`): a countable intersection of open
+dense sets of metrics, each obtained by perturbing away from $`S`, is dense.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.fixedOn g₀ S`: the `C^n` metrics equal to `g₀` on `S`.
+* $`\operatorname{fixedOn}(g_0, S)`: the $`C^n` metrics equal to $`g_0` on $`S`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.image_toSymmetricSection_fixedOn`: as symmetric sections,
-  these metrics are the positive-definite sections equal to `g₀` on `S`.
-* `Bundle.ContMDiffRiemannianMetric.exists_fixedOn_iUnion_eq_setOf`: the metrics equal to
-  prescribed models on disjoint closed sets form a nonempty `fixedOn g₁ (⋃ i, A i)`.
-* `Bundle.ContMDiffRiemannianMetric.rescale_mem_fixedOn_iff`: a conformal rescaling `f • g` lies
-  in `fixedOn g S` exactly when `f = 1` on `S`, if the fibres over `S` are nonzero.
-* `Bundle.ContMDiffRiemannianMetric.convexCombination_mem_fixedOn`: `fixedOn g₀ S` is stable
-  under convex combinations.
-* `Bundle.ContMDiffRiemannianMetric.isClosed_fixedOn`: it is closed for the compact derivative
-  topology.
-* `Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_frameTopology`,
-  `Bundle.ContMDiffRiemannianMetric.baireSpace_frameTopology`: on a compact base
-  modelled on a locally compact space, for finite or smooth regularity `n`, the space of `C^n`
+* {forward}`Bundle.ContMDiffRiemannianMetric.image_toSymmetricSection_fixedOn`: as symmetric
+  sections, these metrics are the positive-definite sections equal to $`g_0` on $`S`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_fixedOn_iUnion_eq_setOf`: the metrics equal to
+  prescribed models on disjoint closed sets form a nonempty
+  $`\operatorname{fixedOn}(g_1, \bigcup_i A(i))`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.rescale_mem_fixedOn_iff`: a conformal rescaling
+  $`f \cdot g` lies in $`\operatorname{fixedOn}(g, S)` exactly when $`f = 1` on $`S`, if the fibres
+  over $`S` are nonzero.
+* {forward}`Bundle.ContMDiffRiemannianMetric.convexCombination_mem_fixedOn`:
+  $`\operatorname{fixedOn}(g_0, S)` is stable under convex combinations.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isClosed_fixedOn`: it is closed for the compact
+  derivative topology.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_frameTopology`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.baireSpace_frameTopology`: on a compact base
+  modelled on a locally compact space, for finite or smooth regularity $`n`, the space of $`C^n`
   metrics on a finite-rank bundle is completely metrizable, hence Baire.
-* `Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_fixedOn`,
-  `Bundle.ContMDiffRiemannianMetric.baireSpace_fixedOn`: so is `fixedOn g₀ S`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isCompletelyMetrizableSpace_fixedOn`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.baireSpace_fixedOn`: so is
+  $`\operatorname{fixedOn}(g_0, S)`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §4, for the Baire property of spaces of
-  `C^r` maps.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §4, for the Baire property of spaces of
+  $`C^r` maps.
 -/
 
 public section
@@ -90,7 +98,8 @@ variable
 
 /-! ### Metrics with prescribed values on a set -/
 
-/-- The `C^n` Riemannian metrics equal to the metric `g₀` at every point of the set `S`. -/
+/-- The $`C^n` Riemannian metrics equal to the metric {lean}`g₀` at every point of the set
+{lean}`S`. -/
 def fixedOn (g₀ : ContMDiffRiemannianMetric IB n F V) (S : Set B) :
     Set (ContMDiffRiemannianMetric IB n F V) :=
   {g | ∀ x ∈ S, g.inner x = g₀.inner x}
@@ -104,8 +113,8 @@ theorem self_mem_fixedOn (g₀ : ContMDiffRiemannianMetric IB n F V) (S : Set B)
     g₀ ∈ fixedOn g₀ S :=
   fun _ _ ↦ rfl
 
-/-- A metric is equal to `g₀` on `S` exactly when its symmetric section is equal to that of `g₀`
-on `S`. -/
+/-- A metric is equal to {lean}`g₀` on {lean}`S` exactly when its symmetric section is equal to that
+of {lean}`g₀` on {lean}`S`. -/
 theorem toSymmetricSection_mem_fixedOn_iff {g₀ g : ContMDiffRiemannianMetric IB n F V}
     {S : Set B} :
     g.toSymmetricSection ∈ ContMDiffSection.fixedOn g₀.toSymmetricSection S ↔
@@ -142,8 +151,8 @@ theorem fixedOn_eq_of_mem {g₀ g₁ : ContMDiffRiemannianMetric IB n F V} {S : 
   rw [fixedOn_eq_preimage, fixedOn_eq_preimage,
     ContMDiffSection.fixedOn_eq_of_mem (toSymmetricSection_mem_fixedOn_iff.2 h)]
 
-/-- **A conformal rescaling is equal to the metric on `S` exactly when its factor is `1` there**,
-when the fibres over `S` are nonzero. -/
+/-- *A conformal rescaling is equal to the metric on {lean}`S` exactly when its factor is $`1`
+there*, when the fibres over {lean}`S` are nonzero. -/
 theorem rescale_mem_fixedOn_iff [∀ x, ContinuousConstSMul ℝ (V x)]
     (g : ContMDiffRiemannianMetric IB n F V) {f : B → ℝ} {hf : ContMDiff IB 𝓘(ℝ) n f}
     {hf_pos : ∀ x, 0 < f x} {S : Set B} (hS : ∀ x ∈ S, Nontrivial (V x)) :
@@ -157,11 +166,12 @@ theorem rescale_mem_fixedOn_iff [∀ x, ContinuousConstSMul ℝ (V x)]
   · ext v w
     simp [h x hx]
 
-/-- **Metrics with prescribed models on closed sets.** Let `A i` be a locally finite family of
+/-- *Metrics with prescribed models on closed sets.* Let $`A(i)` be a locally finite family of
 pairwise disjoint closed subsets of a σ-compact Hausdorff smooth manifold modelled on a
-finite-dimensional space, and `β i` a field of bilinear forms which is `C^n`, symmetric and
-positive definite on an open neighbourhood of `A i`. The `C^n` metrics equal to `β i` over `A i`
-for every `i` are the metrics equal to one of them on `⋃ i, A i`; in particular there is one. -/
+finite-dimensional space, and $`\beta i` a field of bilinear forms which is $`C^n`, symmetric and
+positive definite on an open neighbourhood of $`A(i)`. The $`C^n` metrics equal to $`\beta i` over
+$`A(i)` for every $`i` are the metrics equal to one of them on {lean}`⋃ i, A i`; in particular there
+is one. -/
 theorem exists_fixedOn_iUnion_eq_setOf {n : ℕ∞} [∀ b, ContinuousConstSMul ℝ (V b)]
     [FiniteDimensional ℝ EB] [T2Space B] [SigmaCompactSpace B] [IsManifold IB ∞ B]
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle n F V IB]
@@ -182,7 +192,8 @@ theorem exists_fixedOn_iUnion_eq_setOf {n : ℕ∞} [∀ b, ContinuousConstSMul 
   exact ⟨fun h i b hb ↦ (h b ⟨i, hb⟩).trans (hg₁ i b hb),
     fun h b ⟨i, hb⟩ ↦ (h i b hb).trans (hg₁ i b hb).symm⟩
 
-/-- A convex combination of two metrics equal to `g₀` on `S` is equal to `g₀` on `S`. -/
+/-- A convex combination of two metrics equal to {lean}`g₀` on {lean}`S` is equal to {lean}`g₀` on
+{lean}`S`. -/
 theorem convexCombination_mem_fixedOn [FiniteDimensional ℝ F]
     {g₀ g h : ContMDiffRiemannianMetric IB n F V} {S : Set B}
     (hg : g ∈ fixedOn g₀ S) (hh : h ∈ fixedOn g₀ S) (t : unitInterval) :
@@ -190,8 +201,8 @@ theorem convexCombination_mem_fixedOn [FiniteDimensional ℝ F]
   fun x hx ↦ (convexCombination_inner_eq_of_eq g h t ((hg x hx).trans (hh x hx).symm)).trans
     (hg x hx)
 
-/-- As symmetric sections, the metrics equal to `g₀` on `S` are the positive-definite sections
-equal to the section of `g₀` on `S`. -/
+/-- As symmetric sections, the metrics equal to {lean}`g₀` on {lean}`S` are the positive-definite
+sections equal to the section of {lean}`g₀` on {lean}`S`. -/
 theorem image_toSymmetricSection_fixedOn [FiniteDimensional ℝ F]
     (g₀ : ContMDiffRiemannianMetric IB n F V) (S : Set B) :
     toSymmetricSection '' fixedOn g₀ S =
@@ -208,7 +219,7 @@ variable [ContMDiffVectorBundle n F V IB] [IsManifold IB n B]
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens B) (hU : ∀ i, (U i : Set B) ⊆ (e i).baseSet)
 
-/-- The metrics equal to `g₀` on a set form a closed subset of the space of metrics, for the
+/-- The metrics equal to {lean}`g₀` on a set form a closed subset of the space of metrics, for the
 compact derivative topology of any covering frame system of the symmetric bilinear bundle. -/
 theorem isClosed_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (g₀ : ContMDiffRiemannianMetric IB n F V)
     (S : Set B) :
@@ -223,9 +234,9 @@ theorem isClosed_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (g₀ : ContMDiffRie
 variable [LocallyCompactSpace EB] [ENat.LEInfty n] [FiniteDimensional ℝ F]
   [CompactSpace B]
 
-/-- On a compact base modelled on a locally compact space, for finite or smooth
-regularity `n`, the `C^n` metrics on a finite-rank bundle form a completely metrizable space for
-the compact derivative topology of any covering frame system: they are homeomorphic to the
+/-- On a compact base modelled on a locally compact space, for finite or smooth regularity
+{lean}`n`, the $`C^n` metrics on a finite-rank bundle form a completely metrizable space for the
+compact derivative topology of any covering frame system: they are homeomorphic to the
 positive-definite cone, an open subset of the completely metrizable section space. -/
 theorem isCompletelyMetrizableSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology IB n e U hU
@@ -239,9 +250,9 @@ theorem isCompletelyMetrizableSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ 
   exact (positiveDefiniteSymmetricSectionHomeomorph e U hU).isClosedEmbedding
     |>.IsCompletelyMetrizableSpace
 
-/-- **Metrics form a Baire space.** On a compact base modelled on a locally compact
-space, for finite or smooth regularity `n`, the `C^n` metrics on a finite-rank bundle form a Baire
-space for the compact derivative topology of any covering frame system. -/
+/-- *Metrics form a Baire space.* On a compact base modelled on a locally compact space, for finite
+or smooth regularity {lean}`n`, the $`C^n` metrics on a finite-rank bundle form a Baire space for
+the compact derivative topology of any covering frame system. -/
 theorem baireSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology IB n e U hU
     BaireSpace (ContMDiffRiemannianMetric IB n F V) := by
@@ -250,7 +261,7 @@ theorem baireSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
   infer_instance
 
 /-- On a compact base modelled on a locally compact space, for finite or smooth
-regularity `n`, the `C^n` metrics on a finite-rank bundle equal to `g₀` on a set form a
+regularity {lean}`n`, the $`C^n` metrics on a finite-rank bundle equal to {lean}`g₀` on a set form a
 completely metrizable space for the compact derivative topology of any covering frame system. -/
 theorem isCompletelyMetrizableSpace_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (g₀ : ContMDiffRiemannianMetric IB n F V) (S : Set B) :
@@ -260,11 +271,10 @@ theorem isCompletelyMetrizableSpace_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
   have := isCompletelyMetrizableSpace_frameTopology (IB := IB) (n := n) e U hU hcover
   exact (isClosed_fixedOn e U hU hcover g₀ S).isCompletelyMetrizableSpace
 
-/-- **Metrics with prescribed values form a Baire space.** On a compact base
-modelled on a locally compact space, for finite or smooth regularity `n`, the `C^n` metrics on a
-finite-rank bundle equal to `g₀` on a set form a Baire space for the compact derivative topology
-of any covering frame system: a countable intersection of relatively open dense sets of such
-metrics is dense. -/
+/-- *Metrics with prescribed values form a Baire space.* On a compact base modelled on a locally
+compact space, for finite or smooth regularity {lean}`n`, the $`C^n` metrics on a finite-rank bundle
+equal to {lean}`g₀` on a set form a Baire space for the compact derivative topology of any covering
+frame system: a countable intersection of relatively open dense sets of such metrics is dense. -/
 theorem baireSpace_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (g₀ : ContMDiffRiemannianMetric IB n F V) (S : Set B) :
     let _ := frameTopology IB n e U hU

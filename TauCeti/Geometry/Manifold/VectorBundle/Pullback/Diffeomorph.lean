@@ -13,18 +13,22 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of sections and tangent forms along a diffeomorphism
 
-An equivalence `e : M ≃ N` identifies dependent sections of a family `V` over `N` with those of
-its pullback `e *ᵖ V` (`Equiv.sectionPullbackEquiv`), linearly over any scalar ring. Along any
-map `f : M → N`, tangent forms pull back by precomposition with the derivative
-(`TauCeti.formPullback`). Along a smooth diffeomorphism these identifications preserve `Cⁿ`
-regularity of sections on a set (`Diffeomorph.contMDiffOn_sectionPullbackEquiv_iff`) and of
-tangent forms at a point and everywhere (`Diffeomorph.contMDiffAt_formPullback_iff`,
-`Diffeomorph.contMDiff_formPullback_iff`); differentiability of a pulled-back section at a point
-gives differentiability of the original section at the image point. They give real-linear
+An equivalence $`e : M \simeq N` identifies dependent sections of a family $`V` over $`N` with those
+of its pullback {forward_lean}`e *ᵖ V` ({forward}`Equiv.sectionPullbackEquiv`), linearly over any
+scalar ring. Along any map $`f : M \to N`, tangent forms pull back by precomposition with the
+derivative ({forward}`TauCeti.formPullback`). Along a smooth diffeomorphism these identifications
+preserve $`C^n` regularity of sections on a set
+({forward}`Diffeomorph.contMDiffOn_sectionPullbackEquiv_iff`) and of tangent forms at a point and
+everywhere ({forward}`Diffeomorph.contMDiffAt_formPullback_iff`,
+{forward}`Diffeomorph.contMDiff_formPullback_iff`); differentiability of a pulled-back section at a
+point gives differentiability of the original section at the image point. They give real-linear
 equivalences of tangent form fields and of their smooth sections.
 -/
 
@@ -84,7 +88,7 @@ theorem sectionPullbackEquiv_symm_const_smul {R : Type*} [Semiring R] [∀ y, Ad
     e.sectionPullbackEquiv.symm (c • σ) = c • e.sectionPullbackEquiv.symm σ :=
   (e.sectionPullbackLinearEquiv R).symm.map_smul c σ
 
-/-- The inverse section pullback transports a scalar function along `e.symm`. -/
+/-- The inverse section pullback transports a scalar function along {lean}`e.symm`. -/
 @[simp]
 theorem sectionPullbackEquiv_symm_smul {R : Type*} [Semiring R] [∀ y, AddCommMonoid (V y)]
     [∀ y, Module R (V y)] (g : M → R) (σ : ∀ x, ((e : M → N) *ᵖ V) x) :
@@ -110,7 +114,7 @@ variable {E E' H H' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (f : M → N)
 
 /-- The field of tangent forms pulls back along any map by composing at each point with its
-differential. The coefficient fibre of the pullback family at `x` is `V (f x)`. -/
+differential. The coefficient fibre of the pullback family at {lean}`x` is {lean}`V (f x)`. -/
 def formPullback (η : ∀ y, TangentSpace J y →L[ℝ] V y) (x : M) :
     TangentSpace I x →L[ℝ] (f *ᵖ V) x :=
   (η (f x)).comp (mfderiv I J f x)
@@ -123,7 +127,7 @@ theorem formPullback_apply (η : ∀ y, TangentSpace J y →L[ℝ] V y) (x : M)
     formPullback I J f η x v = η (f x) (mfderiv I J f x v) :=
   (rfl)
 
-/-- The pullback of a tangent form field at `x` depends only on the form at `f x`. -/
+/-- The pullback of a tangent form field at {lean}`x` depends only on the form at {lean}`f x`. -/
 theorem formPullback_congr_apply {η θ : ∀ y, TangentSpace J y →L[ℝ] V y} {x : M}
     (h : η (f x) = θ (f x)) : formPullback I J f η x = formPullback I J f θ x :=
   congrArg (fun A ↦ A.comp (mfderiv I J f x)) h
@@ -180,7 +184,7 @@ variable {n : ℕ∞ω}
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] [∀ y, AddCommGroup (V y)]
   [∀ y, Module ℝ (V y)] [NormedAddCommGroup F] [NormedSpace ℝ F] [∀ y, Nonempty (V y)]
   [∀ y, TopologicalSpace (V y)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] in
-/-- The total-space lift of a pulled-back section is the original section read through `φ`. -/
+/-- The total-space lift of a pulled-back section is the original section read through {lean}`φ`. -/
 theorem lift_comp_sectionPullbackEquiv (σ : ∀ y, V y) :
     Pullback.lift φ ∘ (fun x ↦ TotalSpace.mk' F (E := PB) x (φ.toEquiv.sectionPullbackEquiv σ x)) =
       T% σ ∘ φ :=
@@ -188,8 +192,8 @@ theorem lift_comp_sectionPullbackEquiv (σ : ∀ y, V y) :
 
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] [∀ y, AddCommGroup (V y)]
   [∀ y, Module ℝ (V y)] in
-/-- A section is of class `Cⁿ` on a set exactly when its pullback is of class `Cⁿ` on the preimage
-of that set. -/
+/-- A section is of class $`C^n` on a set exactly when its pullback is of class $`C^n` on the
+preimage of that set. -/
 theorem contMDiffOn_sectionPullbackEquiv_iff (hn : n ≤ ∞) (σ : ∀ y, V y) {s : Set N} :
     ContMDiffOn I (I.prod 𝓘(ℝ, F)) n
         (fun x ↦ TotalSpace.mk' F (E := PB) x (φ.toEquiv.sectionPullbackEquiv σ x)) (φ ⁻¹' s) ↔
@@ -206,7 +210,8 @@ theorem contMDiffOn_sectionPullbackEquiv_iff (hn : n ≤ ∞) (σ : ∀ y, V y) 
 
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] [∀ y, AddCommGroup (V y)]
   [∀ y, Module ℝ (V y)] in
-/-- If a pulled-back section is differentiable at `x`, the original is differentiable at `φ x`. -/
+/-- If a pulled-back section is differentiable at {lean}`x`, the original is differentiable at
+{lean}`φ x`. -/
 theorem mdifferentiableAt_of_sectionPullbackEquiv {σ : ∀ y, V y} {x : M}
     (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F))
       (fun y ↦ TotalSpace.mk' F (E := PB) y (φ.toEquiv.sectionPullbackEquiv σ y)) x) :
@@ -281,8 +286,8 @@ section SmoothForms
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] {n : ℕ∞ω}
 
-/-- A tangent form field is of class `Cⁿ` at `φ x` exactly when its pullback is of class `Cⁿ` at
-`x`, for any `n` with `n + 1 ≤ ∞`. -/
+/-- A tangent form field is of class $`C^n` at {lean}`φ x` exactly when its pullback is of class
+$`C^n` at {lean}`x`, for any {lean}`n` with $`n + 1 \le \infty`. -/
 theorem contMDiffAt_formPullback_iff (hn : n + 1 ≤ ∞)
     (η : ∀ y, TangentSpace J y →L[ℝ] V y) (x : M) :
     ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] F)) n
@@ -322,8 +327,8 @@ theorem contMDiffAt_formPullback_iff (hn : n + 1 ≤ ∞)
   obtain ⟨v, rfl⟩ := (φ.isInvertible_mfderiv (x := x) (by simp)).surjective w
   exact (key ⟨x, v⟩).1 (h v)
 
-/-- A tangent form field is of class `Cⁿ` exactly when its pullback is, for any `n` with
-`n + 1 ≤ ∞`. -/
+/-- A tangent form field is of class $`C^n` exactly when its pullback is, for any {lean}`n` with
+$`n + 1 \le \infty`. -/
 theorem contMDiff_formPullback_iff (hn : n + 1 ≤ ∞)
     (η : ∀ y, TangentSpace J y →L[ℝ] V y) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) n

@@ -7,29 +7,34 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A section read in base charts and bundle trivializations
 
-For a section `s`, a base chart `φ` and a bundle trivialization `e`, the function
-`y ↦ (e (s (φ⁻¹ y))).2` gives its fibre coordinate. On a chart overlap the base transition
-changes the argument and the fibre transition changes the value. The preferred reading at
-a point `c` takes `φ = chartAt E c` and `e = trivializationAt F V c`.
+For a section $`s`, a base chart $`\varphi` and a bundle trivialization $`e`, the function
+$`y \mapsto (e(s(\varphi^{-1}(y))))_2` gives its fibre coordinate. On a chart overlap the base
+transition changes the argument and the fibre transition changes the value. The preferred reading at
+a point $`c` takes $`\varphi = \operatorname{chartAt}(E, c)` and
+$`e = \operatorname{trivializationAt}(F, V, c)`.
 
 ## Main definitions and results
 
-* `OpenPartialHomeomorph.vectorSectionChartReading`: the fibre coordinate in a base chart and
-  bundle trivialization.
-* `OpenPartialHomeomorph.vectorSectionChartReading_eventuallyEq_coordChangeL_apply`: on an
+* {forward}`OpenPartialHomeomorph.vectorSectionChartReading`: the fibre coordinate in a base chart
+  and bundle trivialization.
+* {forward}`OpenPartialHomeomorph.vectorSectionChartReading_eventuallyEq_coordChangeL_apply`: on an
   overlap, the readings are related by the base chart transition and the fibre coordinate change
-  `coordChangeL`.
-* `TauCeti.preferredChartReading`: the reading of a section in the preferred charts at a point.
-* `TauCeti.preferredChartReading_chartAt`: at the chart coordinate of a point `z` of the chart
-  source, the reading is `s z` read in the preferred trivialization.
-* `TauCeti.contMDiffAt_section_iff_contDiffAt_preferredChartReading`: over a normed model space,
-  local regularity of a section is equivalent to regularity of its chart reading.
-* `TauCeti.preferredChartReading_chartAt_self`: for a vector bundle, the reading of a section
-  vanishing at `c` vanishes at the chart coordinate of `c`.
+  {name}`Bundle.Trivialization.coordChangeL`.
+* {forward}`TauCeti.preferredChartReading`: the reading of a section in the preferred charts at a
+  point.
+* {forward}`TauCeti.preferredChartReading_chartAt`: at the chart coordinate of a point $`z` of the
+  chart source, the reading is $`s(z)` read in the preferred trivialization.
+* {forward}`TauCeti.contMDiffAt_section_iff_contDiffAt_preferredChartReading`: over a normed model
+  space, local regularity of a section is equivalent to regularity of its chart reading.
+* {forward}`TauCeti.preferredChartReading_chartAt_self`: for a vector bundle, the reading of a
+  section vanishing at $`c` vanishes at the chart coordinate of $`c`.
 -/
 
 @[expose] public section
@@ -95,9 +100,11 @@ variable {E M F : Type*} [TopologicalSpace E] [TopologicalSpace M] [ChartedSpace
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
 
 variable (E F) in
-/-- The reading of a section `s` in the preferred manifold chart and the preferred trivialization
-at `c`: the function `y ↦ (e_c (s (φ_c⁻¹ y))).2` on the model space, where `φ_c = chartAt E c` and
-`e_c = trivializationAt F V c`. -/
+/-- The reading of a section {lean}`s` in the preferred manifold chart and the preferred
+trivialization at {lean}`c`: the function $`y \mapsto (e_c(s(\varphi_c^{-1}(y))))_2` on the model
+space, where $`\varphi_c = \operatorname{chartAt}(E, c)` and
+$`e_c = \operatorname{trivializationAt}(F, V, c)`.
+-/
 def preferredChartReading (s : ∀ x, V x) (c : M) (y : E) : F :=
   (chartAt E c).vectorSectionChartReading (trivializationAt F V c) s y
 
@@ -116,16 +123,16 @@ theorem preferredChartReading_apply (s : ∀ x, V x) (c : M) (y : E) :
   (rfl)
 
 variable (E F) in
-/-- The reading of `s` at `c` is the reading of `s` in the preferred trivialization at `c`,
-composed with the inverse of the preferred chart at `c`. -/
+/-- The reading of {lean}`s` at {lean}`c` is the reading of {lean}`s` in the preferred
+trivialization at {lean}`c`, composed with the inverse of the preferred chart at {lean}`c`. -/
 theorem preferredChartReading_eq_comp (s : ∀ x, V x) (c : M) :
     preferredChartReading E F s c =
       (fun z ↦ (trivializationAt F V c ⟨z, s z⟩).2) ∘ (chartAt E c).symm :=
   funext (preferredChartReading_apply E F s c)
 
 variable (E F) in
-/-- At the chart coordinate of a point `z` of the chart source, the reading of `s` at `c` is `s z`
-read in the preferred trivialization at `c`. -/
+/-- At the chart coordinate of a point {lean}`z` of the chart source, the reading of {lean}`s` at
+{lean}`c` is {lean}`s z` read in the preferred trivialization at {lean}`c`. -/
 theorem preferredChartReading_chartAt (s : ∀ x, V x) {c z : M} (hz : z ∈ (chartAt E c).source) :
     preferredChartReading E F s c (chartAt E c z) = (trivializationAt F V c ⟨z, s z⟩).2 := by
   rw [preferredChartReading_apply, (chartAt E c).left_inv hz]
@@ -139,7 +146,7 @@ variable {𝕜 E F M : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace M] [ChartedSpace E M] {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
 
-/-- A section is `C^n` at a point exactly when its preferred chart reading is `C^n` at the
+/-- A section is $`C^n` at a point exactly when its preferred chart reading is $`C^n` at the
 corresponding chart coordinate. -/
 theorem contMDiffAt_section_iff_contDiffAt_preferredChartReading {n : ℕ∞ω} {s : ∀ y, V y} {x : M} :
     ContMDiffAt 𝓘(𝕜, E) (𝓘(𝕜, E).prod 𝓘(𝕜, F)) n (fun y ↦ TotalSpace.mk' F y (s y)) x ↔
@@ -157,7 +164,8 @@ variable {R E M F : Type*} [NontriviallyNormedField R] [TopologicalSpace E] [Top
 
 variable (R E F) in
 include R in
-/-- The reading at `c` of a section vanishing at `c` vanishes at the chart coordinate of `c`. -/
+/-- The reading at {lean}`c` of a section vanishing at {lean}`c` vanishes at the chart coordinate of
+{lean}`c`. -/
 theorem preferredChartReading_chartAt_self {s : ∀ x, V x} {c : M} (hs : s c = 0) :
     preferredChartReading E F s c (chartAt E c c) = 0 := by
   rw [preferredChartReading_chartAt E F s (mem_chart_source E c), hs]

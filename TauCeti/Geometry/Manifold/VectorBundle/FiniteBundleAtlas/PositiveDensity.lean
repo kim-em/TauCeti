@@ -9,35 +9,39 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import TauCeti.Geometry.Manifold.ExtChartAt.SelfModel
 public import TauCeti.Geometry.Manifold.Measure.PositiveDensity
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive density measures read in a finite bundle atlas
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real normed space `E`
-with an additive Haar measure `μ`, let `ν` be a positive continuous density measure on `M`
-(`TauCeti.IsPositiveDensityMeasure`), such as a Riemannian volume, and let `A` be a finite bundle
-atlas of a fibre bundle over `M`. The chart domains of `A` cover `M`, and in each chart `ν` reads
-as `μ` weighted by a positive continuous density. So questions about `ν` reduce to the chart
-images of `A` with the measure `μ`:
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real normed space $`E` with
+an additive Haar measure $`\mu`, let $`\nu` be a positive continuous density measure on $`M`
+({name}`TauCeti.IsPositiveDensityMeasure`), such as a Riemannian volume, and let $`A` be a finite
+bundle atlas of a fibre bundle over $`M`. The chart domains of $`A` cover $`M`, and in each chart
+$`\nu` reads as $`\mu` weighted by a positive continuous density. So questions about $`\nu` reduce
+to the chart images of $`A` with the measure $`\mu`:
 
-* a property holding `μ`-almost everywhere on every chart image, at the point of `M` read there,
-  holds `ν`-almost everywhere (`TauCeti.FiniteBundleAtlas.ae_of_forall_ae_restrict_image`);
+* a property holding $`\mu`-almost everywhere on every chart image, at the point of $`M` read there,
+  holds $`\nu`-almost everywhere
+  ({forward}`TauCeti.FiniteBundleAtlas.ae_of_forall_ae_restrict_image`);
 * a function whose readings in all charts are almost everywhere strongly measurable on the chart
-  images is almost everywhere strongly measurable for `ν`
-  (`TauCeti.FiniteBundleAtlas.aestronglyMeasurable_of_forall`);
-* lower integrals against `ν` are at most a constant times the sum of the lower integrals of the
-  chart readings over the chart images (`TauCeti.FiniteBundleAtlas.exists_lintegral_le`). The
-  constant bounds the chart densities on the compact chart images of the closures of the chart
+  images is almost everywhere strongly measurable for $`\nu`
+  ({forward}`TauCeti.FiniteBundleAtlas.aestronglyMeasurable_of_forall`);
+* lower integrals against $`\nu` are at most a constant times the sum of the lower integrals of the
+  chart readings over the chart images ({forward}`TauCeti.FiniteBundleAtlas.exists_lintegral_le`).
+  The constant bounds the chart densities on the compact chart images of the closures of the chart
   domains.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.ae_of_forall_ae_restrict_image`: chartwise almost everywhere
-  implies `ν`-almost everywhere.
-* `TauCeti.FiniteBundleAtlas.aestronglyMeasurable_of_forall`: chartwise measurability implies
-  measurability for `ν`.
-* `TauCeti.FiniteBundleAtlas.exists_lintegral_le`: lower integrals against `ν` are controlled by
-  the chart integrals.
+* {forward}`TauCeti.FiniteBundleAtlas.ae_of_forall_ae_restrict_image`: chartwise almost everywhere
+  implies $`\nu`-almost everywhere.
+* {forward}`TauCeti.FiniteBundleAtlas.aestronglyMeasurable_of_forall`: chartwise measurability
+  implies measurability for $`\nu`.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_lintegral_le`: lower integrals against $`\nu` are
+  controlled by the chart integrals.
 -/
 
 public section
@@ -58,7 +62,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable {A}
 
-/-- A subset of the domain of chart `i` is `ν`-null when its image in chart `i` is `μ`-null. -/
+/-- A subset of the domain of chart {lean}`i` is {lean}`ν`-null when its image in chart {lean}`i` is
+{lean}`μ`-null. -/
 private theorem measure_eq_zero_of_image (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν) {i : Fin A.n}
     {s : Set M} (hs : s ⊆ A.dom i) (h : μ (A.chart i '' s) = 0) : ν s = 0 := by
   have hsub : s ⊆ (extChartAt 𝓘(ℝ, E) (A.center i)).source := by
@@ -67,9 +72,9 @@ private theorem measure_eq_zero_of_image (hν : IsPositiveDensityMeasure 𝓘(�
   rw [hν.measure_eq_zero_iff_image_of_subset hsub μ, extChartAt_modelWithCornersSelf_eq]
   exact h
 
-/-- **Chartwise almost everywhere implies almost everywhere.** If, for every chart `i` of `A`,
-a property `P` holds at the point read at `y` for `μ`-almost every `y` of the chart image, then
-`P` holds `ν`-almost everywhere. -/
+/-- *Chartwise almost everywhere implies almost everywhere.* If, for every chart $`i` of {lean}`A`,
+a property {lean}`P` holds at the point read at $`y` for {lean}`μ`-almost every $`y` of the chart
+image, then {lean}`P` holds {lean}`ν`-almost everywhere. -/
 theorem ae_of_forall_ae_restrict_image (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν) {P : M → Prop}
     (h : ∀ i, ∀ᵐ y ∂μ.restrict (A.image i), P ((A.chart i).symm y)) : ∀ᵐ x ∂ν, P x := by
   rw [ae_iff]
@@ -86,9 +91,9 @@ theorem ae_of_forall_ae_restrict_image (hν : IsPositiveDensityMeasure 𝓘(ℝ,
     refine ⟨A.mem_image.2 ⟨x, hdom, rfl⟩, ?_⟩
     rwa [(A.chart i).left_inv (A.dom_subset_chart_source i hdom)]
 
-/-- **Chartwise measurability implies measurability.** A function on `M` whose reading in every
-chart of `A` is almost everywhere strongly measurable on the chart image is almost everywhere
-strongly measurable for `ν`. -/
+/-- *Chartwise measurability implies measurability.* A function on {lean}`M` whose reading in every
+chart of {lean}`A` is almost everywhere strongly measurable on the chart image is almost everywhere
+strongly measurable for {lean}`ν`. -/
 theorem aestronglyMeasurable_of_forall (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν) {G : Type*}
     [TopologicalSpace G] [TopologicalSpace.PseudoMetrizableSpace G] {g : M → G}
     (h : ∀ i, AEStronglyMeasurable (fun y ↦ g ((A.chart i).symm y)) (μ.restrict (A.image i))) :
@@ -110,8 +115,8 @@ theorem aestronglyMeasurable_of_forall (hν : IsPositiveDensityMeasure 𝓘(ℝ,
   filter_upwards [ae_restrict_mem hdom] with x hx
   simp only [Function.comp_apply, (A.chart i).left_inv (A.dom_subset_chart_source i hx)]
 
-/-- On the domain of chart `i`, `ν` reads as `μ` with a continuous density, which is bounded on the
-chart image by some `K`. -/
+/-- On the domain of chart {lean}`i`, {lean}`ν` reads as {lean}`μ` with a continuous density, which
+is bounded on the chart image by some $`K`. -/
 private theorem exists_setLIntegral_dom_le (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν) (i : Fin A.n) :
     ∃ K : ℝ, ∀ φ : M → ℝ≥0∞, ∫⁻ x in A.dom i, φ x ∂ν ≤
       ENNReal.ofReal K * ∫⁻ y in A.image i, φ ((A.chart i).symm y) ∂μ := by
@@ -145,9 +150,9 @@ private theorem exists_setLIntegral_dom_le (hν : IsPositiveDensityMeasure 𝓘(
   gcongr
   exact (Real.le_norm_self _).trans (hK y (A.image_subset_chart_image_closure_dom i hy))
 
-/-- **Lower integrals in the charts.** There is a finite constant `C` such that every lower
-integral against `ν` is at most `C` times the sum over the charts of `A` of the lower integrals of
-the chart readings over the chart images. -/
+/-- *Lower integrals in the charts.* There is a finite constant $`C` such that every lower integral
+against {lean}`ν` is at most $`C` times the sum over the charts of {lean}`A` of the lower integrals
+of the chart readings over the chart images. -/
 theorem exists_lintegral_le (hν : IsPositiveDensityMeasure 𝓘(ℝ, E) ν) :
     ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ φ : M → ℝ≥0∞,
       ∫⁻ x, φ x ∂ν ≤ C * ∑ i, ∫⁻ y in A.image i, φ ((A.chart i).symm y) ∂μ := by

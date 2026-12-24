@@ -13,48 +13,56 @@ import TauCeti.Geometry.Manifold.ChartedSpace
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Complex.Chart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections of a point twist
 
-Let `X` be a complex curve, `E → X` a `C^n` vector bundle over `𝓘(ℂ)` with model fibre `F`, and
-`x : X`. This file compares the `C^n` sections of `E` with those of its point twist `E(x)`
-(`TauCeti.pointTwistCore`), as Mathlib's spaces of sections `Cₛ^n⟮𝓘(ℂ); F, E⟯`. For `n = ∞`, or
-`n = ω`, these are the holomorphic sections, and for a holomorphic line bundle `L` the comparison
-is the kernel half of the sequence
-`0 → ker D_L → ker D_{L(x)} → L(x)_x → coker D_L → coker D_{L(x)} → 0`,
-with `D` the Cauchy–Riemann operator, of the point-twisting step in the proof of the Riemann–Roch
+Let $`X` be a complex curve, $`E \to X` a $`C^n` vector bundle over $`\mathcal{I}(\mathbb{C})` with
+model fibre $`F`, and $`x : X`. This file compares the $`C^n` sections of $`E` with those of its
+point twist $`E(x)` ({name}`TauCeti.pointTwistCore`), as Mathlib's spaces of sections
+$`C^n_s\langle \mathcal{I}(\mathbb{C}); F, E \rangle`. For $`n = \infty`, or $`n = \omega`, these
+are the holomorphic sections, and for a holomorphic line bundle $`L` the comparison is the kernel
+half of the sequence
+$`0 \to \ker D_L \to \ker D_{L(x)} \to L(x)_x \to \operatorname{coker} D_L \to \operatorname{coker} D_{L(x)} \to 0`,
+with $`D` the Cauchy–Riemann operator, of the point-twisting step in the proof of the Riemann–Roch
 theorem (McDuff–Salamon, Theorem C.1.10).
 
-Multiplication by the canonical section of `𝒪(x)` is a linear map `TauCeti.pointTwistMulₗ` from
-the sections of `E` to those of `E(x)`. It is injective, since `X` has no isolated points. The
-evaluation `TauCeti.pointTwistEvalₗ` sends a section `τ` of `E(x)` to its leading coefficient at
-`x`, a vector of `E x`. For `n ≠ 0` and a complete model fibre, the range of the first map is the
-kernel of the second (`TauCeti.range_pointTwistMulₗ`): a section of `E(x)` whose leading
-coefficient vanishes at `x` is, in the chart of `E` at `x`, its reading divided by the centred
-chart coordinate, and a `C^n` function vanishing at `x` is the centred chart coordinate times a
-`C^n` function (`TauCeti.exists_contMDiffAt_eventually_eq_pointTwistCoord_smul`, by the divided
-slope `dslope`). Hence the space of sections grows by at most the rank of `E`
-(`TauCeti.finrank_contMDiffSection_pointTwistCore_le`).
+Multiplication by the canonical section of $`\mathcal{O}(x)` is a linear map
+{forward}`TauCeti.pointTwistMulₗ` from the sections of $`E` to those of $`E(x)`. It is injective,
+since $`X` has no isolated points. The evaluation {forward}`TauCeti.pointTwistEvalₗ` sends a section
+$`\tau` of $`E(x)` to its leading coefficient at $`x`, a vector of $`E_x`. For $`n \ne 0` and a
+complete model fibre, the range of the first map is the kernel of the second
+({forward}`TauCeti.range_pointTwistMulₗ`): a section of $`E(x)` whose leading coefficient vanishes
+at $`x` is, in the chart of $`E` at $`x`, its reading divided by the centred chart coordinate, and a
+$`C^n` function vanishing at $`x` is the centred chart coordinate times a $`C^n` function
+({forward}`TauCeti.exists_contMDiffAt_eventually_eq_pointTwistCoord_smul`, by the divided slope
+{name}`dslope`). Hence the space of sections grows by at most the rank of $`E`
+({forward}`TauCeti.finrank_contMDiffSection_pointTwistCore_le`).
 
 ## Main definitions
 
-* `TauCeti.pointTwistMulₗ`: multiplication by the canonical section of `𝒪(x)` on sections.
-* `TauCeti.pointTwistEvalₗ`: the leading coefficient at `x` of a section of the point twist.
+* {forward}`TauCeti.pointTwistMulₗ`: multiplication by the canonical section of $`\mathcal{O}(x)` on
+  sections.
+* {forward}`TauCeti.pointTwistEvalₗ`: the leading coefficient at $`x` of a section of the point
+  twist.
 
 ## Main results
 
-* `TauCeti.pointTwistMulₗ_injective` and `TauCeti.range_pointTwistMulₗ`: for `n ≠ 0` and a
-  complete model fibre, the sequence `0 → H⁰(E) → H⁰(E(x)) → E x` is exact.
-* `TauCeti.finiteDimensional_contMDiffSection_pointTwistCore` and
-  `TauCeti.finrank_contMDiffSection_pointTwistCore_le`: for `n ≠ 0` and finite rank,
-  `dim H⁰(E(x)) ≤ dim H⁰(E) + rank E`.
+* {forward}`TauCeti.pointTwistMulₗ_injective` and {forward}`TauCeti.range_pointTwistMulₗ`: for
+  $`n \ne 0` and a complete model fibre, the sequence $`0 \to H^0(E) \to H^0(E(x)) \to E x` is
+  exact.
+* {forward}`TauCeti.finiteDimensional_contMDiffSection_pointTwistCore` and
+  {forward}`TauCeti.finrank_contMDiffSection_pointTwistCore_le`: for $`n \ne 0` and finite rank,
+  $`\dim H^0(E(x)) \le \dim H^0(E) + \operatorname{rank} E`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public section
@@ -70,8 +78,9 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] {n : ℕ∞ω}
 
 /-! ### Division by the centred chart coordinate -/
 
-/-- For `n ≠ 0`, a function to a complete space that is `C^n` at `x` and vanishes at `x` is, near
-`x`, the centred chart coordinate at `x` times a function that is `C^n` at `x`. -/
+/-- For $`n \ne 0`, a function to a complete space that is $`C^n` at {lean}`x` and vanishes at
+{lean}`x` is, near {lean}`x`, the centred chart coordinate at {lean}`x` times a function that is
+$`C^n` at {lean}`x`. -/
 theorem exists_contMDiffAt_eventually_eq_pointTwistCoord_smul [IsManifold 𝓘(ℂ) n X]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] (hn : n ≠ 0)
     {h : X → F} {x : X} (hh : ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, F) n h x) (hx : h x = 0) :
@@ -100,16 +109,17 @@ variable [IsManifold 𝓘(ℂ) n X]
 
 /-! ### Multiplication by the canonical section and evaluation -/
 
-/-- Multiplication by the canonical section of `𝒪(x)`, from the `C^n` sections of `E` to the `C^n`
-sections of the point twist `E(x)`. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)`, from the $`C^n` sections of
+{lean}`E` to the $`C^n` sections of the point twist $`E(x)`. -/
 def pointTwistMulₗ (x : X) :
     Cₛ^n⟮𝓘(ℂ); F, E⟯ →ₗ[ℂ] Cₛ^n⟮𝓘(ℂ); F, (pointTwistCore F E x).Fiber⟯ where
   toFun s := ⟨fun z ↦ pointTwistMul F E x z (s z), contMDiff_pointTwistMul_section s.contMDiff⟩
   map_add' s t := ContMDiffSection.ext fun z ↦ map_add (pointTwistMul F E x z) (s z) (t z)
   map_smul' c s := ContMDiffSection.ext fun z ↦ map_smul (pointTwistMul F E x z) c (s z)
 
-/-- The leading coefficient at `x` of a `C^n` section of the point twist `E(x)`, a vector of the
-fibre `E x`; it is the value of the section at `x` in the chart of `E` at `x`. -/
+/-- The leading coefficient at {lean}`x` of a $`C^n` section of the point twist $`E(x)`, a vector of
+the fibre {lean}`E x`; it is the value of the section at {lean}`x` in the chart of {lean}`E` at
+{lean}`x`. -/
 def pointTwistEvalₗ (x : X) :
     Cₛ^n⟮𝓘(ℂ); F, (pointTwistCore F E x).Fiber⟯ →ₗ[ℂ] E x where
   toFun τ := pointTwistPoleMul F E x x (τ x)
@@ -129,7 +139,7 @@ omit [IsManifold 𝓘(ℂ) n X] [ContMDiffVectorBundle n F E 𝓘(ℂ)] in
 
 omit [IsManifold 𝓘(ℂ) n X] [ContMDiffVectorBundle n F E 𝓘(ℂ)] in
 /-- The leading coefficient of a section of the point twist vanishes exactly when the section
-vanishes at `x`. -/
+vanishes at {lean}`x`. -/
 theorem pointTwistEvalₗ_eq_zero_iff {x : X} {τ : Cₛ^n⟮𝓘(ℂ); F, (pointTwistCore F E x).Fiber⟯} :
     pointTwistEvalₗ F E x τ = 0 ↔ τ x = 0 :=
   pointTwistPoleMul_self_eq_zero_iff
@@ -139,7 +149,7 @@ theorem mem_ker_pointTwistEvalₗ {x : X} {τ : Cₛ^n⟮𝓘(ℂ); F, (pointTwi
     τ ∈ LinearMap.ker (pointTwistEvalₗ F E x) ↔ τ x = 0 :=
   pointTwistEvalₗ_eq_zero_iff
 
-/-- Multiplication by the canonical section of `𝒪(x)` is injective on `C^n` sections. -/
+/-- Multiplication by the canonical section of $`\mathcal{O}(x)` is injective on $`C^n` sections. -/
 theorem pointTwistMulₗ_injective (x : X) :
     Function.Injective (pointTwistMulₗ (n := n) F E x) := by
   have : PerfectSpace X := ChartedSpace.perfectSpace (H := ℂ)
@@ -148,16 +158,17 @@ theorem pointTwistMulₗ_injective (x : X) :
   rw [pointTwistMulₗ_apply, pointTwistMulₗ_apply] at h
   rw [← pointTwistDiv_pointTwistMul (F := F) hz (s z), h, pointTwistDiv_pointTwistMul hz]
 
-/-- The leading coefficient of the product of a section with the canonical section of `𝒪(x)`
-vanishes at `x`. -/
+/-- The leading coefficient of the product of a section with the canonical section of
+$`\mathcal{O}(x)` vanishes at {lean}`x`. -/
 theorem pointTwistEvalₗ_comp_pointTwistMulₗ (x : X) :
     pointTwistEvalₗ F E x ∘ₗ pointTwistMulₗ (n := n) F E x = 0 := by
   ext s
   simp
 
 omit [IsManifold 𝓘(ℂ) n X] [ContMDiffVectorBundle n F E 𝓘(ℂ)] in
-/-- Away from the twist point, a section of `E` whose product with the canonical section of
-`𝒪(x)` agrees near `z₀` with a section of `E(x)` that is `C^n` at `z₀` is itself `C^n` at `z₀`. -/
+/-- Away from the twist point, a section of {lean}`E` whose product with the canonical section of
+$`\mathcal{O}(x)` agrees near {lean}`z₀` with a section of $`E(x)` that is $`C^n` at {lean}`z₀` is
+itself $`C^n` at {lean}`z₀`. -/
 theorem contMDiffAt_of_eventually_pointTwistMul_eq {x z₀ : X} (hz₀ : z₀ ≠ x) {σ : ∀ z, E z}
     {τ : ∀ z, (pointTwistCore F E x).Fiber z}
     (hτ : ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z)) z₀)
@@ -168,10 +179,10 @@ theorem contMDiffAt_of_eventually_pointTwistMul_eq {x z₀ : X} (hz₀ : z₀ �
   filter_upwards [hστ, isOpen_compl_singleton.mem_nhds hz₀] with z hz hzx
   rw [← hz, pointTwistDiv_pointTwistMul hzx]
 
-/-- **Local division by the canonical section.** For `n ≠ 0` and a complete model fibre, if a
-section of `E(x)` is `C^n` at `x` and its leading coefficient vanishes, it is the product of a
-section `C^n` at `x` with the canonical section of `𝒪(x)`. The equality holds on the whole
-underlying section; no regularity away from `x` is required. -/
+/-- *Local division by the canonical section.* For $`n \ne 0` and a complete model fibre, if a
+section of $`E(x)` is $`C^n` at {lean}`x` and its leading coefficient vanishes, it is the product of
+a section $`C^n` at {lean}`x` with the canonical section of $`\mathcal{O}(x)`. The equality holds on
+the whole underlying section; no regularity away from {lean}`x` is required. -/
 theorem exists_contMDiffAt_pointTwistMul_eq [CompleteSpace F] (hn : n ≠ 0) {x : X}
     {τ : ∀ z, (pointTwistCore F E x).Fiber z}
     (hτ : ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n
@@ -215,9 +226,9 @@ theorem exists_contMDiffAt_pointTwistMul_eq [CompleteSpace F] (hn : n ≠ 0) {x 
     · rw [hσne z hzx]
       exact pointTwistMul_pointTwistDiv (F := F) hzx (τ z)
 
-/-- **Division by the canonical section.** For `n ≠ 0` and a complete model fibre, a `C^n` section
-`τ` of the point twist whose leading coefficient vanishes at `x` is the product of a `C^n` section
-of `E` with the canonical section of `𝒪(x)`. -/
+/-- *Division by the canonical section.* For $`n \ne 0` and a complete model fibre, a $`C^n` section
+{lean}`τ` of the point twist whose leading coefficient vanishes at {lean}`x` is the product of a
+$`C^n` section of {lean}`E` with the canonical section of $`\mathcal{O}(x)`. -/
 theorem exists_pointTwistMul_eq [CompleteSpace F] (hn : n ≠ 0) {x : X}
     {τ : ∀ z, (pointTwistCore F E x).Fiber z}
     (hτ : ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z)))
@@ -230,9 +241,9 @@ theorem exists_pointTwistMul_eq [CompleteSpace F] (hn : n ≠ 0) {x : X}
   · exact hz₀ ▸ hσ
   · exact contMDiffAt_of_eventually_pointTwistMul_eq hz₀ (hτ z₀) (.of_forall hστ)
 
-/-- **Exactness at the sections of the point twist.** For `n ≠ 0` and a complete model fibre,
-a `C^n` section of `E(x)` is the product of a section of `E` with the canonical section of `𝒪(x)`
-exactly when its leading coefficient vanishes at `x`. -/
+/-- *Exactness at the sections of the point twist.* For $`n \ne 0` and a complete model fibre, a
+$`C^n` section of $`E(x)` is the product of a section of {lean}`E` with the canonical section of
+$`\mathcal{O}(x)` exactly when its leading coefficient vanishes at {lean}`x`. -/
 theorem range_pointTwistMulₗ [CompleteSpace F] (hn : n ≠ 0) (x : X) :
     LinearMap.range (pointTwistMulₗ (n := n) F E x) = LinearMap.ker (pointTwistEvalₗ F E x) := by
   refine le_antisymm ?_ fun τ hτ ↦ ?_
@@ -241,8 +252,8 @@ theorem range_pointTwistMulₗ [CompleteSpace F] (hn : n ≠ 0) (x : X) :
   · obtain ⟨σ, hσ, hστ⟩ := exists_pointTwistMul_eq hn τ.contMDiff hτ
     exact ⟨⟨σ, hσ⟩, ContMDiffSection.ext hστ⟩
 
-/-- For `n ≠ 0`, if `E` has finite rank and its space of `C^n` sections is finite-dimensional, so
-is that of its point twist. -/
+/-- For $`n \ne 0`, if {lean}`E` has finite rank and its space of $`C^n` sections is
+finite-dimensional, so is that of its point twist. -/
 theorem finiteDimensional_contMDiffSection_pointTwistCore [FiniteDimensional ℂ F] (hn : n ≠ 0)
     (x : X) [FiniteDimensional ℂ Cₛ^n⟮𝓘(ℂ); F, E⟯] :
     FiniteDimensional ℂ Cₛ^n⟮𝓘(ℂ); F, (pointTwistCore F E x).Fiber⟯ := by
@@ -253,7 +264,8 @@ theorem finiteDimensional_contMDiffSection_pointTwistCore [FiniteDimensional ℂ
   rw [top_inf_eq, ← range_pointTwistMulₗ hn, LinearMap.range_eq_map]
   exact Module.Finite.fg_top.map _
 
-/-- **Twisting at a point adds at most the rank.** `dim H⁰(E(x)) ≤ dim H⁰(E) + rank E`. -/
+/-- *Twisting at a point adds at most the rank.*
+$`\dim H^0(E(x)) \le \dim H^0(E) + \operatorname{rank} E`. -/
 theorem finrank_contMDiffSection_pointTwistCore_le [FiniteDimensional ℂ F] (hn : n ≠ 0)
     (x : X) [FiniteDimensional ℂ Cₛ^n⟮𝓘(ℂ); F, E⟯] :
     Module.finrank ℂ Cₛ^n⟮𝓘(ℂ); F, (pointTwistCore F E x).Fiber⟯ ≤

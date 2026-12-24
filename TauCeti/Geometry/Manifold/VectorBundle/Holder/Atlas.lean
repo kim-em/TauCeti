@@ -12,88 +12,99 @@ import TauCeti.Analysis.Holder.OpenSet.Comp.Basic
 import TauCeti.Analysis.Holder.OpenSet.Zero
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of the Hölder regularity of sections, and independence from the atlas
 
-Let `V → M` be a `Cⁿ` real vector bundle with normed model fibre `F` over a `Cⁿ` manifold without
-boundary modelled on a real normed space `E`, and let `A` and `B` be two finite bundle atlases.
-A finite bundle atlas fixes both the manifold charts and the local frames (bundle charts) in
-which sections are read, so `A` and `B` may differ in both. This file shows that for `k + 1 ≤ n`
-and `α ≤ 1` the Hölder spaces `C^{k,α}(V)` of `TauCeti.HolderSection A k α` and
-`TauCeti.HolderSection B k α` consist of the same sections
-(`TauCeti.FiniteBundleAtlas.memHolderSection_iff_of_atlas`), and that the identity on underlying
-sections is an isomorphism of Banach spaces when `F` is complete
-(`TauCeti.HolderSection.atlasEquiv`). Hence the two `C^{k,α}` norms are equivalent
-(`TauCeti.HolderSection.exists_norm_atlasEquiv_le`).
+Let $`V \to M` be a $`C^n` real vector bundle with normed model fibre $`F` over a $`C^n` manifold
+without boundary modelled on a real normed space $`E`, and let $`A` and $`B` be two finite bundle
+atlases. A finite bundle atlas fixes both the manifold charts and the local frames (bundle charts)
+in which sections are read, so $`A` and $`B` may differ in both. This file shows that for
+$`k + 1 \le n` and $`\alpha \le 1` the Hölder spaces $`C^{k,\alpha}(V)` of
+{forward_lean (ns := TauCeti)}`TauCeti.HolderSection A k α` and
+{forward_lean (ns := TauCeti)}`TauCeti.HolderSection B k α` consist of the same sections
+({forward}`TauCeti.FiniteBundleAtlas.memHolderSection_iff_of_atlas`), and that the identity on
+underlying sections is an isomorphism of Banach spaces when $`F` is complete
+({forward}`TauCeti.HolderSection.atlasEquiv`). Hence the two $`C^{k,\alpha}` norms are equivalent
+({forward}`TauCeti.HolderSection.exists_norm_atlasEquiv_le`).
 
-More generally, `C^{k,α}` regularity of a section is local: it has `C^{k,α}` readings in the
-charts of `B` as soon as near every point its reading in some chart of `A` is `C^{k,α}` on an open
-neighbourhood (`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_exists_opens`). For `k = 0`
-and a model space in which closed balls are compact, it suffices that the readings in the charts
-of `A` are `α`-Hölder on the compact subsets of the chart images
-(`TauCeti.FiniteBundleAtlas.memHolderSection_zero_of_forall_isCompact`); this is the form in which
-interior estimates, such as Morrey's embedding for Sobolev sections, give sections of class
-`C^{0,α}`. For `α = 0` and the same model spaces, it suffices that the readings in the charts of `A`
-are `Cᵏ` on the chart images (`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_contDiffOn`):
-the space `C^{k,0}(V)` is the space of `Cᵏ` sections, with a norm equivalent to the `Cᵏ` norm.
+More generally, $`C^{k,\alpha}` regularity of a section is local: it has $`C^{k,\alpha}` readings in
+the charts of $`B` as soon as near every point its reading in some chart of $`A` is $`C^{k,\alpha}`
+on an open neighbourhood
+({forward}`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_exists_opens`). For $`k = 0` and a
+model space in which closed balls are compact, it suffices that the readings in the charts of $`A`
+are $`\alpha`-Hölder on the compact subsets of the chart images
+({forward}`TauCeti.FiniteBundleAtlas.memHolderSection_zero_of_forall_isCompact`); this is the form
+in which interior estimates, such as Morrey's embedding for Sobolev sections, give sections of class
+$`C^{0,\alpha}`. For $`\alpha = 0` and the same model spaces, it suffices that the readings in the
+charts of $`A` are $`C^k` on the chart images
+({forward}`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_contDiffOn`): the space
+$`C^{k,0}(V)` is the space of $`C^k` sections, with a norm equivalent to the $`C^k` norm.
 
 ## The argument
 
-Let `s` have `C^{k,α}` readings in the charts of `A`, and fix a chart `j` of `B`. Every point `y`
-of the compact closure of the image of chart `j` is the image of a point `x` of the closure of the
-chart domain, and `x` lies in the domain of some chart `i` of `A`. On an open neighbourhood of `y`
-the reading of `s` in chart `j` is `Φ(z) (wᵢ (τ z))`
-(`TauCeti.FiniteBundleAtlas.coord_eq_coordChangeL_coord`), where `wᵢ` is the reading in
-chart `i`, `τ` is the chart transition and `Φ` is the coordinate change of the bundle (the change
-of frame) read in chart `j`. Both `τ` and `Φ` are `Cⁿ`, so the `k`-th derivative of this reading
-is `α`-Hölder near `y` by
-`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_clm_apply_comp`. These local Hölder
-bounds combine over the compact closure of the chart image by a Lebesgue number argument
-(`IsCompact.exists_holderOnWith_thickening_and_norm_le`), and the derivatives of lower order are
-continuous near the compact closure, hence bounded on it.
+Let $`s` have $`C^{k,\alpha}` readings in the charts of $`A`, and fix a chart $`j` of $`B`. Every
+point $`y` of the compact closure of the image of chart $`j` is the image of a point $`x` of the
+closure of the chart domain, and $`x` lies in the domain of some chart $`i` of $`A`. On an open
+neighbourhood of $`y` the reading of $`s` in chart $`j` is $`\Phi(z)(w_i(\tau(z)))`
+({name}`TauCeti.FiniteBundleAtlas.coord_eq_coordChangeL_coord`), where $`w_i` is the reading in
+chart $`i`, $`\tau` is the chart transition and $`\Phi` is the coordinate change of the bundle (the
+change of frame) read in chart $`j`. Both $`\tau` and $`\Phi` are $`C^n`, so the $`k`-th derivative
+of this reading is $`\alpha`-Hölder near $`y` by
+{name}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_clm_apply_comp`. These local
+Hölder bounds combine over the compact closure of the chart image by a Lebesgue number argument
+({name}`IsCompact.exists_holderOnWith_thickening_and_norm_le`), and the derivatives of lower order
+are continuous near the compact closure, hence bounded on it.
 
-The argument only uses the reading in chart `i` on an open neighbourhood of `A.chart i x`, which
-gives the locality of `C^{k,α}` regularity. For `k = 0` such a neighbourhood is a small open ball
-whose closure lies in the chart image, on which a reading that is `α`-Hölder on compact subsets is
-bounded and `α`-Hölder, so that it is an element of `C^{0,α}` of the ball
-(`TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace`).
+The argument only uses the reading in chart $`i` on an open neighbourhood of
+{forward_lean (ns := TauCeti)}`A.chart i x`, which gives the locality of $`C^{k,\alpha}`
+regularity. For $`k = 0` such a neighbourhood is a small open ball whose closure lies in the
+chart image, on which a reading that is $`\alpha`-Hölder on compact subsets is bounded and
+$`\alpha`-Hölder, so that it is an element of $`C^{0,\alpha}` of the ball
+({name}`TauCeti.CkHolderSpaceOn.zeroEquivHolderSpace`).
 
-The same local argument applies to a section vanishing off a closed subset `L` of the domain of
-a single chart `i` of `A`, whose reading in chart `i` alone is `C^{k,α}`: near a point `x` of the
-domain of chart `i` it is the argument above, and near a point outside that domain, hence outside
-`L`, the reading in chart `j` vanishes.
+The same local argument applies to a section vanishing off a closed subset $`L` of the domain of a
+single chart $`i` of $`A`, whose reading in chart $`i` alone is $`C^{k,\alpha}`: near a point $`x`
+of the domain of chart $`i` it is the argument above, and near a point outside that domain, hence
+outside $`L`, the reading in chart $`j` vanishes.
 
 The identity on underlying sections has closed graph, since the readings of an element at a point
-depend continuously on it, and two readings of the same point in charts of `A` and `B` differ by
+depend continuously on it, and two readings of the same point in charts of $`A` and $`B` differ by
 an invertible linear map. Both spaces are complete, so the closed graph theorem makes it
 continuous.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.MemHolderSection.of_atlas` and
-  `TauCeti.FiniteBundleAtlas.memHolderSection_iff_of_atlas`: having `C^{k,α}` readings does not
-  depend on the atlas.
-* `TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_exists_opens`: `C^{k,α}` regularity of a
-  section is local.
-* `TauCeti.FiniteBundleAtlas.memHolderSection_zero_of_forall_isCompact`: a section whose readings
-  are `α`-Hölder on the compact subsets of the chart images is of class `C^{0,α}`.
-* `TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_contDiffOn`: a section whose readings are
-  `Cᵏ` on the chart images is of class `C^{k,0}`.
-* `TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_notMem_eq_zero`: a section vanishing off
-  a closed subset of the domain of one chart, with `C^{k,α}` reading in that chart, has `C^{k,α}`
-  readings in the charts of every atlas.
-* `TauCeti.HolderSection.atlasLinearEquiv` and `TauCeti.HolderSection.atlasEquiv`: the identity on
-  underlying sections, as a linear equivalence and as an isomorphism of Banach spaces, compatible
-  with inversion and composition (`TauCeti.HolderSection.atlasEquiv_symm`,
-  `TauCeti.HolderSection.atlasEquiv_trans`).
-* `TauCeti.HolderSection.exists_norm_atlasEquiv_le`: the norms of the two atlases are equivalent.
-* `TauCeti.FiniteBundleAtlas.exists_eq_coord_of_forall_mem_closure`: local `C^k` and Hölder bounds
-  of a reading near every point of the closure of a chart image glue into a `C^{k,α}` reading.
+* {forward}`TauCeti.FiniteBundleAtlas.MemHolderSection.of_atlas` and
+  {forward}`TauCeti.FiniteBundleAtlas.memHolderSection_iff_of_atlas`: having $`C^{k,\alpha}`
+  readings does not depend on the atlas.
+* {forward}`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_exists_opens`: $`C^{k,\alpha}`
+  regularity of a section is local.
+* {forward}`TauCeti.FiniteBundleAtlas.memHolderSection_zero_of_forall_isCompact`: a section whose
+  readings are $`\alpha`-Hölder on the compact subsets of the chart images is of class
+  $`C^{0,\alpha}`.
+* {forward}`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_contDiffOn`: a section whose
+  readings are $`C^k` on the chart images is of class $`C^{k,0}`.
+* {forward}`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_notMem_eq_zero`: a section
+  vanishing off a closed subset of the domain of one chart, with $`C^{k,\alpha}` reading in that
+  chart, has $`C^{k,\alpha}` readings in the charts of every atlas.
+* {forward}`TauCeti.HolderSection.atlasLinearEquiv` and {forward}`TauCeti.HolderSection.atlasEquiv`:
+  the identity on underlying sections, as a linear equivalence and as an isomorphism of Banach
+  spaces, compatible with inversion and composition
+  ({forward}`TauCeti.HolderSection.atlasEquiv_symm`,
+  {forward}`TauCeti.HolderSection.atlasEquiv_trans`).
+* {forward}`TauCeti.HolderSection.exists_norm_atlasEquiv_le`: the norms of the two atlases are
+  equivalent.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_eq_coord_of_forall_mem_closure`: local $`C^k` and
+  Hölder bounds of a reading near every point of the closure of a chart image glue into a
+  $`C^{k,\alpha}` reading.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13, for Hölder spaces on compact
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13, for Hölder spaces on compact
   manifolds defined through finitely many charts.
 -/
 
@@ -119,10 +130,11 @@ namespace FiniteBundleAtlas
 variable {A B} {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, E) n M] [ContMDiffVectorBundle n F V 𝓘(ℝ, E)]
   {k : ℕ} {α : ℝ≥0}
 
-/-- Near a point `x` of the closure of the domain of chart `j` of `B` lying in the domain of
-chart `i` of `A`, the reading in chart `j` of a section whose reading in chart `i` is `C^{k,α}` on
-an open neighbourhood `U` of `A.chart i x` is `C^k` on an open neighbourhood of `B.chart j x`, and
-its `k`-th derivative is `α`-Hölder on a ball around it. -/
+/-- Near a point {lean}`x` of the closure of the domain of chart {lean}`j` of {lean}`B` lying in the
+domain of chart {lean}`i` of {lean}`A`, the reading in chart {lean}`j` of a section whose reading in
+chart {lean}`i` is $`C^{k,\alpha}` on an open neighbourhood {lean}`U` of {lean}`A.chart i x` is
+$`C^k` on an open neighbourhood of {lean}`B.chart j x`, and its {lean}`k`-th derivative is
+{lean}`α`-Hölder on a ball around it. -/
 private theorem exists_contDiffOn_and_holderOnWith (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     {s : ∀ x, V x} {i : Fin A.n} {U : Opens E}
     (hs : ∃ f : CkHolderSpaceOn k α U F, ∀ y : U, f y = A.coord i s y)
@@ -179,9 +191,9 @@ private theorem exists_contDiffOn_and_holderOnWith (hα : α ≤ 1) (hn : (k : W
   exact hL a ha b hb
 
 omit [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
-/-- **Gluing local Hölder bounds.** If near every point of the compact closure of the image of
-chart `j` the reading of a section is `C^k` on an open neighbourhood with `k`-th derivative
-`α`-Hölder on a ball, then this reading is `C^{k,α}` on the image of chart `j`. -/
+/-- *Gluing local Hölder bounds.* If near every point of the compact closure of the image of chart
+{lean}`j` the reading of a section is $`C^k` on an open neighbourhood with {lean}`k`-th derivative
+{lean}`α`-Hölder on a ball, then this reading is $`C^{k,\alpha}` on the image of chart {lean}`j`. -/
 theorem exists_eq_coord_of_forall_mem_closure {s : ∀ x, V x} (j : Fin B.n)
     (h : ∀ y ∈ closure (B.image j : Set E), ∃ N : Set E, IsOpen N ∧ y ∈ N ∧
       ContDiffOn ℝ k (B.coord j s) N ∧ ∃ r > 0, ∃ L : ℝ≥0,
@@ -210,10 +222,11 @@ theorem exists_eq_coord_of_forall_mem_closure {s : ∀ x, V x} (j : Fin B.n)
     CkHolderSpaceOn.ofContDiffOn_apply _ _ hbdd hholder⟩
 
 variable (B) in
-/-- **`C^{k,α}` regularity of sections is local.** For `k + 1 ≤ n` and `α ≤ 1`, a section of a
-`Cⁿ` vector bundle has `C^{k,α}` readings in the charts of every finite bundle atlas `B` as soon as
-every point `x` lies in the domain of a chart `i` of `A` in which the reading of the section is
-`C^{k,α}` on some open neighbourhood of `A.chart i x`. -/
+/-- *$`C^{k,\alpha}` regularity of sections is local.* For $`k + 1 \le n` and $`\alpha \le 1`, a
+section of a $`C^n` vector bundle has $`C^{k,\alpha}` readings in the charts of every finite bundle
+atlas {lean}`B` as soon as every point $`x` lies in the domain of a chart {lean}`i` of {lean}`A` in
+which the reading of the section is $`C^{k,\alpha}` on some open neighbourhood of
+$`A.\operatorname{chart}_i(x)`. -/
 theorem memHolderSection_of_forall_exists_opens (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     {s : ∀ x, V x}
     (h : ∀ x, ∃ i, x ∈ A.dom i ∧ ∃ U : Opens E, A.chart i x ∈ U ∧
@@ -225,9 +238,10 @@ theorem memHolderSection_of_forall_exists_opens (hα : α ≤ 1) (hn : (k : With
   exact exists_contDiffOn_and_holderOnWith hα hn hs j hxcl hi hxU
 
 variable (B) in
-/-- **Independence of `C^{k,α}` sections from the atlas.** For `k + 1 ≤ n` and `α ≤ 1`, a section
-of a `Cⁿ` vector bundle with `C^{k,α}` readings in the charts of one finite bundle atlas has
-`C^{k,α}` readings in the charts of every other finite bundle atlas. -/
+/-- *Independence of $`C^{k,\alpha}` sections from the atlas.* For $`k + 1 \le n` and
+$`\alpha \le 1`, a section of a $`C^n` vector bundle with $`C^{k,\alpha}` readings in the charts of
+one finite bundle atlas has $`C^{k,\alpha}` readings in the charts of every other finite bundle
+atlas. -/
 theorem MemHolderSection.of_atlas (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     {s : ∀ x, V x} (hs : A.MemHolderSection k α s) : B.MemHolderSection k α s :=
   memHolderSection_of_forall_exists_opens B hα hn fun x ↦
@@ -235,11 +249,11 @@ theorem MemHolderSection.of_atlas (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 
     ⟨i, hi, A.image i, A.mem_image.2 ⟨x, hi, rfl⟩, memHolderSection_iff.1 hs i⟩
 
 variable (B) in
-/-- **Sections Hölder on the compact subsets of the chart images.** For `0 < α ≤ 1`, a section of
-a `C¹` vector bundle over a manifold modelled on a proper space, whose reading in every chart `i` of
-`A` is `α`-Hölder on every compact subset of the chart image, has `C^{0,α}` readings in the charts
-of every finite bundle atlas `B`: its readings are bounded and `α`-Hölder on the whole chart
-images. -/
+/-- *Sections Hölder on the compact subsets of the chart images.* For $`0 < \alpha \le 1`, a section
+of a $`C^1` vector bundle over a manifold modelled on a proper space, whose reading in every chart
+{lean}`i` of {lean}`A` is {lean}`α`-Hölder on every compact subset of the chart image, has
+$`C^{0,\alpha}` readings in the charts of every finite bundle atlas {lean}`B`: its readings are
+bounded and {lean}`α`-Hölder on the whole chart images. -/
 theorem memHolderSection_zero_of_forall_isCompact [ProperSpace E] (hα₀ : 0 < α) (hα : α ≤ 1)
     (hn : 1 ≤ n) {s : ∀ x, V x}
     (h : ∀ i K, IsCompact K → K ⊆ A.image i → ∃ L : ℝ≥0, HolderOnWith L α (A.coord i s) K) :
@@ -259,12 +273,13 @@ theorem memHolderSection_zero_of_forall_isCompact [ProperSpace E] (hα₀ : 0 < 
       rw [CkHolderSpaceOn.zeroEquivHolderSpace_symm_apply, HolderSpace.ofHolderOnWith_apply]⟩
 
 variable (B) in
-/-- **Sections with `Cᵏ` readings are of class `C^{k,0}`.** For `k + 1 ≤ n`, a section of a `Cⁿ`
-vector bundle over a manifold modelled on a proper space, whose reading in every chart `i` of `A`
-is `Cᵏ` on the chart image, has `C^{k,0}` readings in the charts of every finite bundle atlas `B`:
-its readings and their derivatives through order `k` are bounded on the whole chart images. The
-Hölder seminorm of exponent `0` is at most twice the supremum norm, so `C^{k,0}(V)` is the space of
-`Cᵏ` sections with a norm equivalent to the `Cᵏ` norm. -/
+/-- *Sections with $`C^k` readings are of class $`C^{k,0}`.* For $`k + 1 \le n`, a section of a
+$`C^n` vector bundle over a manifold modelled on a proper space, whose reading in every chart
+{lean}`i` of {lean}`A` is $`C^k` on the chart image, has $`C^{k,0}` readings in the charts of every
+finite bundle atlas {lean}`B`: its readings and their derivatives through order {lean}`k` are
+bounded on the whole chart images. The Hölder seminorm of exponent $`0` is at most twice the
+supremum norm, so $`C^{k,0}(V)` is the space of $`C^k` sections with a norm equivalent to the $`C^k`
+norm. -/
 theorem memHolderSection_of_forall_contDiffOn [ProperSpace E] (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     {s : ∀ x, V x} (h : ∀ i, ContDiffOn ℝ k (A.coord i s) (A.image i)) :
     B.MemHolderSection k 0 s := by
@@ -281,10 +296,10 @@ theorem memHolderSection_of_forall_contDiffOn [ProperSpace E] (hn : (k : WithTop
       Metric.ball_subset_closedBall⟩
 
 variable (B) in
-/-- **Sections localized in one chart.** For `k + 1 ≤ n` and `α ≤ 1`, a section of a `Cⁿ` vector
-bundle that vanishes off a closed subset `L` of the domain of chart `i` of `A`, and whose reading in
-chart `i` is `C^{k,α}` on the image of that chart, has `C^{k,α}` readings in the charts of every
-finite bundle atlas. -/
+/-- *Sections localized in one chart.* For $`k + 1 \le n` and $`\alpha \le 1`, a section of a $`C^n`
+vector bundle that vanishes off a closed subset {lean}`L` of the domain of chart {lean}`i` of
+{lean}`A`, and whose reading in chart {lean}`i` is $`C^{k,\alpha}` on the image of that chart, has
+$`C^{k,\alpha}` readings in the charts of every finite bundle atlas. -/
 theorem memHolderSection_of_forall_notMem_eq_zero (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     {s : ∀ x, V x} {i : Fin A.n} {L : Set M} (hL : IsClosed L) (hLi : L ⊆ A.dom i)
     (hsL : ∀ x ∉ L, s x = 0)
@@ -315,8 +330,9 @@ theorem memHolderSection_of_forall_notMem_eq_zero (hα : α ≤ 1) (hn : (k : Wi
   exact zero_le
 
 variable (A B) in
-/-- For `k + 1 ≤ n` and `α ≤ 1`, a section of a `Cⁿ` vector bundle has `C^{k,α}` readings in the
-charts of one finite bundle atlas exactly when it has them in the charts of another. -/
+/-- For $`k + 1 \le n` and $`\alpha \le 1`, a section of a $`C^n` vector bundle has $`C^{k,\alpha}`
+readings in the charts of one finite bundle atlas exactly when it has them in the charts of another.
+-/
 theorem memHolderSection_iff_of_atlas (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     {s : ∀ x, V x} : A.MemHolderSection k α s ↔ B.MemHolderSection k α s :=
   ⟨fun h ↦ h.of_atlas B hα hn, fun h ↦ h.of_atlas A hα hn⟩
@@ -329,8 +345,9 @@ variable {A B} {k : ℕ} {α : ℝ≥0} {n : WithTop ℕ∞} [IsManifold 𝓘(�
   [ContMDiffVectorBundle n F V 𝓘(ℝ, E)]
 
 variable (A B k α) in
-/-- For `k + 1 ≤ n` and `α ≤ 1`, the Hölder spaces `C^{k,α}(V)` of two finite bundle atlases of a
-`Cⁿ` vector bundle are linearly equivalent by the identity on underlying sections. -/
+/-- For $`k + 1 \le n` and $`\alpha \le 1`, the Hölder spaces $`C^{k,\alpha}(V)` of two finite
+bundle atlases of a $`C^n` vector bundle are linearly equivalent by the identity on underlying
+sections. -/
 def atlasLinearEquiv (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) :
     HolderSection A k α ≃ₗ[ℝ] HolderSection B k α where
   toFun w := ofSection (toSection w) ((A.memHolderSection_toSection w).of_atlas B hα hn)
@@ -352,8 +369,8 @@ theorem toSection_atlasLinearEquiv_symm (hα : α ≤ 1) (hn : (k : WithTop ℕ�
     toSection ((atlasLinearEquiv A B k α hα hn).symm w) = toSection w :=
   toSection_ofSection _ _
 
-/-- The inverse of the identification of the Hölder spaces of `A` and `B` is the identification
-of those of `B` and `A`. -/
+/-- The inverse of the identification of the Hölder spaces of {lean}`A` and {lean}`B` is the
+identification of those of {lean}`B` and {lean}`A`. -/
 theorem atlasLinearEquiv_symm (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) :
     (atlasLinearEquiv A B k α hα hn).symm = atlasLinearEquiv B A k α hα hn :=
   LinearEquiv.ext fun w ↦ ext (by simp)
@@ -387,9 +404,10 @@ theorem continuous_atlasLinearEquiv (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) 
         (continuous_coord_toSection (A.mem_image.2 ⟨x, hi, rfl⟩))
 
 variable (A B k α) in
-/-- **Independence of the Hölder space of sections from the atlas and the frames.** For a `Cⁿ`
-vector bundle with complete model fibre, `k + 1 ≤ n` and `α ≤ 1`, the Hölder spaces `C^{k,α}(V)`
-of two finite bundle atlases are isomorphic Banach spaces by the identity on underlying sections.
+/-- *Independence of the Hölder space of sections from the atlas and the frames.* For a $`C^n`
+vector bundle with complete model fibre, $`k + 1 \le n` and $`\alpha \le 1`, the Hölder spaces
+$`C^{k,\alpha}(V)` of two finite bundle atlases are isomorphic Banach spaces by the identity on
+underlying sections.
 -/
 def atlasEquiv (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) :
     HolderSection A k α ≃L[ℝ] HolderSection B k α :=
@@ -411,8 +429,8 @@ theorem toSection_atlasEquiv_symm (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 
     (w : HolderSection B k α) : toSection ((atlasEquiv A B k α hα hn).symm w) = toSection w :=
   toSection_atlasLinearEquiv_symm hα hn w
 
-/-- The inverse of the continuous identification of the Hölder spaces of `A` and `B` is that of
-`B` and `A`. -/
+/-- The inverse of the continuous identification of the Hölder spaces of {lean}`A` and {lean}`B` is
+that of {lean}`B` and {lean}`A`. -/
 theorem atlasEquiv_symm (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) :
     (atlasEquiv A B k α hα hn).symm = atlasEquiv B A k α hα hn :=
   ContinuousLinearEquiv.ext <| funext fun w ↦ ext (by simp)
@@ -430,8 +448,8 @@ theorem atlasEquiv_trans (C : FiniteBundleAtlas E M F V) (hα : α ≤ 1)
     (atlasEquiv A B k α hα hn).trans (atlasEquiv B C k α hα hn) = atlasEquiv A C k α hα hn :=
   ContinuousLinearEquiv.ext <| funext fun w ↦ ext (by simp)
 
-/-- **Equivalence of the `C^{k,α}` norms of two atlases.** There is a constant `C` such that each
-of the two norms of an element is at most `C` times the other. -/
+/-- *Equivalence of the $`C^{k,\alpha}` norms of two atlases.* There is a constant $`C` such that
+each of the two norms of an element is at most $`C` times the other. -/
 theorem exists_norm_atlasEquiv_le (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) :
     ∃ C : ℝ, ∀ w : HolderSection A k α,
       ‖atlasEquiv A B k α hα hn w‖ ≤ C * ‖w‖ ∧ ‖w‖ ≤ C * ‖atlasEquiv A B k α hα hn w‖ := by

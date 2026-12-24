@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
 import TauCeti.Topology.VectorBundle.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Linearization of a section under a fibre map
 
@@ -40,7 +42,7 @@ variable {X Y Z M N P F G : Type*}
 /-- At a zero, the linearization of a section transformed by a continuous family of
 fibrewise linear maps is the original linearization followed by the fibre map at that
 point. The two bundles can be over different bases. Continuity refers to the actual map
-on the pullback total space and is needed only over `z`. -/
+on the pullback total space and is needed only over {lean}`z`. -/
 theorem sectionLinearization_fiberMap_of_eq_zero (b : C(P, M)) (c : C(P, N))
     (A : ∀ x, E (b x) →L[ℝ] W (c x))
     {z : P} (hA : ∀ v : E (b z), ContMDiffAt (𝓘(ℝ, Z).prod 𝓘(ℝ, F)) (𝓘(ℝ, Y).prod 𝓘(ℝ, G)) 0

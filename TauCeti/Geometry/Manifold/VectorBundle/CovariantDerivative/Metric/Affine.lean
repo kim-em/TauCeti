@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine operations on metric connections
@@ -17,27 +20,27 @@ Equivalently, the difference of two metric connections is skew-adjoint in each t
 direction. These statements describe the affine freedom in choosing a metric connection;
 no torsion condition is imposed, even when the bundle is the tangent bundle.
 
-We use Mathlib's `CovariantDerivative.addOneForm`, `CovariantDerivative.difference` and
-`CovariantDerivative.derivMetricTensor`. Their argument order puts the section vector before
-the tangent vector: the endomorphism in direction `X` is `(A x).flip X`.
-Skew-adjointness is expressed by the real inner-product identity, without choosing a frame.
-The metric defect is affine in the connection, so arbitrary point-dependent affine
-combinations of metric connections are metric. No regularity of the weights is needed for
-metric compatibility; regularity of the resulting connection is a separate question.
+We use Mathlib's {name}`CovariantDerivative.addOneForm`, {name}`CovariantDerivative.difference` and
+{name}`CovariantDerivative.derivMetricTensor`. Their argument order puts the section vector before
+the tangent vector: the endomorphism in direction $`X` is {name}`ContinuousLinearMap.flip` of
+$`A(x)`, applied to $`X`. Skew-adjointness is expressed by the real inner-product identity, without
+choosing a frame. The metric defect is affine in the connection, so arbitrary point-dependent affine
+combinations of metric connections are metric. No regularity of the weights is needed for metric
+compatibility; regularity of the resulting connection is a separate question.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.addOneForm_iff`: the skew-adjoint criterion.
-* `CovariantDerivative.isMetricCompatible_iff_inner_difference_add_inner_difference_eq_zero`:
+* {forward}`CovariantDerivative.IsMetricCompatible.addOneForm_iff`: the skew-adjoint criterion.
+* {forward}`CovariantDerivative.isMetricCompatible_iff_inner_difference_add_inner_difference_eq_zero`:
   the difference criterion relative to a fixed metric connection.
-* `CovariantDerivative.IsMetricCompatible.inner_difference_add_inner_difference_eq_zero`:
+* {forward}`CovariantDerivative.IsMetricCompatible.inner_difference_add_inner_difference_eq_zero`:
   the difference of metric connections is skew-adjoint.
-* `CovariantDerivative.IsMetricCompatible.affineCombination`: affine combinations preserve
+* {forward}`CovariantDerivative.IsMetricCompatible.affineCombination`: affine combinations preserve
   metric compatibility.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Chapter II
   (differences of connections and metric connections).
 -/
 
@@ -61,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {cov cov' : CovariantDerivative I F V}
 
 /-- Adding an endomorphism-valued one-form changes the metric defect by the negative of
-twice its symmetric part. The tangent direction is the last argument of `A`. -/
+twice its symmetric part. The tangent direction is the last argument of {lean}`A`. -/
 @[simp]
 theorem derivMetricTensor_addOneForm (cov : CovariantDerivative I F V)
     (A : Π x : M, V x →L[ℝ] TangentSpace I x →L[ℝ] V x)

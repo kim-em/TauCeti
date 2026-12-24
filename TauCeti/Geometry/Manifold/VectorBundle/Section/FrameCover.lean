@@ -12,21 +12,23 @@ public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Restriction
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CLMApply
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.WithSeminorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the frame cover for the native section topology
 
-The compact derivative topology on native sections is independent of the covering smooth
-frame system. Changes of frame act by the actual smooth transition matrix, including its
-higher derivatives, so the compact chart-frame `C^k` seminorms of every smooth trivialization
-are continuous (`ContMDiffSection.continuous_chartCkSeminorm_of_cover`). Open-cover locality is
-taken in the existing weak Whitney topology.
-Pullback along a smooth map (for the pulled-back frames), restriction to an open subset and
-multiplication by a smooth scalar function are continuous
-(`ContMDiffSection.continuous_pullback_frameTopology`,
-`ContMDiffSection.continuous_restrict_frameTopology`,
-`ContMDiffSection.continuous_smul_function_frameTopology`). The trivialization atlas of a
-bundle is always a covering frame system (`ContMDiffSection.exists_covering_frames`).
+The compact derivative topology on native sections is independent of the covering smooth frame
+system. Changes of frame act by the actual smooth transition matrix, including its higher
+derivatives, so the compact chart-frame $`C^k` seminorms of every smooth trivialization are
+continuous ({forward}`ContMDiffSection.continuous_chartCkSeminorm_of_cover`). Open-cover locality is
+taken in the existing weak Whitney topology. Pullback along a smooth map (for the pulled-back
+frames), restriction to an open subset and multiplication by a smooth scalar function are continuous
+({forward}`ContMDiffSection.continuous_pullback_frameTopology`,
+{forward}`ContMDiffSection.continuous_restrict_frameTopology`,
+{forward}`ContMDiffSection.continuous_smul_function_frameTopology`). The trivialization atlas of a
+bundle is always a covering frame system ({forward}`ContMDiffSection.exists_covering_frames`).
 -/
 
 public noncomputable section
@@ -117,7 +119,7 @@ theorem continuous_frameCoordinates_of_cover (hcover : ∀ x : M, ∃ i, x ∈ U
       (congrArg (fun v ↦ (e' ⟨((x : U') : M), v⟩).2)
         ((e i).symm_apply_apply_mk (hU i x.property) (s ((x : U') : M)))) |>.symm
 
-/-- In the topology of a covering frame system, every compact chart-frame `C^k` seminorm of
+/-- In the topology of a covering frame system, every compact chart-frame $`C^k` seminorm of
 sections, in any smooth trivialization, is continuous. -/
 theorem continuous_chartCkSeminorm_of_cover (hcover : ∀ x : M, ∃ i, x ∈ U i)
     (e' : Trivialization F (π F V)) [MemTrivializationAtlas e']
@@ -155,8 +157,8 @@ theorem frameTopology_eq_of_covers (hcover : ∀ x : M, ∃ i, x ∈ U i)
 
 omit [∀ x, AddCommGroup (V x)] in
 variable (F V) in
-/-- Every fiber bundle has a covering frame system: the trivializations `trivializationAt F V x`
-of its atlas, on their base sets. -/
+/-- Every fiber bundle has a covering frame system: the trivializations
+$`\operatorname{trivializationAt}(F, V, x)` of its atlas, on their base sets. -/
 theorem exists_covering_frames :
     ∃ (e : M → Trivialization F (π F V)) (_ : ∀ x, MemTrivializationAtlas (e x))
       (U : M → Opens M) (_ : ∀ x, (U x : Set M) ⊆ (e x).baseSet), ∀ x, ∃ y, x ∈ U y :=
@@ -187,10 +189,10 @@ theorem frameTopology_le_of_refinement {κ : Type*}
     Bundle.Trivialization.frameCoordinates_apply]
   rfl
 
-/-- Pulling native sections back along a `C^n` map `g : N → M` is continuous into the topology
+/-- Pulling native sections back along a $`C^n` map $`g : N \to M` is continuous into the topology
 induced by the pulled-back frames over the preimages of the frame domains. No covering hypothesis
 is needed. In each frame the coefficients of the pullback are those of the section composed
-with `g`. -/
+with {lean}`g`. -/
 theorem continuous_pullback_frameTopology {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     [LocallyCompactSpace E'] {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold I' n N]
@@ -225,7 +227,7 @@ theorem continuous_pullback_frameTopology {E' : Type*} [NormedAddCommGroup E'] [
 
 /-- Restriction of native sections is continuous into the topology induced by the pulled-back
 frames and the restricted frame domains. No global covering hypothesis is needed. This is the
-pullback along the inclusion (`ContMDiffSection.continuous_pullback_frameTopology`). -/
+pullback along the inclusion ({name}`ContMDiffSection.continuous_pullback_frameTopology`). -/
 theorem continuous_restrict_frameTopology (W : Opens M) :
     let c : C(W, M) := ⟨Subtype.val, continuous_subtypeVal⟩
     let eW := fun i ↦ (e i).pullback c

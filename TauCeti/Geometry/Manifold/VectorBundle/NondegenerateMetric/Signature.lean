@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Matrix.Hermitian.Signature.Continuity
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 public import Mathlib.Topology.Connected.Basic
 import Mathlib.Geometry.Manifold.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signature of a nondegenerate metric
@@ -16,7 +19,7 @@ import Mathlib.Geometry.Manifold.VectorBundle.Hom
 The positive and negative inertia indices of a continuous family of symmetric nondegenerate
 tangent bilinear forms are locally constant.  The family is any continuous map into the total
 space of the tangent bilinear-form bundle, so this covers a nondegenerate metric of any class
-`C^k`, continuous metrics included, as well as a family of metrics depending on a parameter.  The
+$`C^k`, continuous metrics included, as well as a family of metrics depending on a parameter.  The
 proof reads the forms in a tangent-bundle trivialization and applies stability of the signature
 for continuous families of forms on the fixed model space.  The coordinate form is isometric to
 the original form, so its inertia indices are intrinsic.
@@ -27,23 +30,25 @@ pseudo-Riemannian metric.
 
 ## Main results
 
-* `TauCeti.Manifold.isLocallyConstant_sigPos_sigNeg_of_continuous` proves that the inertia
+* {forward}`TauCeti.Manifold.isLocallyConstant_sigPos_sigNeg_of_continuous` proves that the inertia
   indices of a continuous family of symmetric nondegenerate tangent bilinear forms are locally
   constant.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.signature` is the pair consisting of the positive
-  and negative inertia indices; `signature_ofLE` says it does not depend on the regularity class
-  the metric is read in.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.isLocallyConstant_signature` proves that this pair
-  is locally constant.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_eq_of_mem_connectedComponent` and
-  `signature_eq` give the connected-component and preconnected-space consequences.
-* `Bundle.ContMDiffRiemannianMetric.signature_toNondegenerateMetric`: a Riemannian metric has
-  signature `(dim M, 0)`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.signature` is the pair consisting of the
+  positive and negative inertia indices;
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_ofLE)}`signature_ofLE`
+  says it does not depend on the regularity class the metric is read in.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.isLocallyConstant_signature` proves that
+  this pair is locally constant.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_eq_of_mem_connectedComponent`
+  and {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_eq)}`signature_eq`
+  give the connected-component and preconnected-space consequences.
+* {forward}`Bundle.ContMDiffRiemannianMetric.signature_toNondegenerateMetric`: a Riemannian metric
+  has signature $`(\dim M, 0)`.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Springer, 2018, Chapter 2.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Springer, 2018, Chapter 2.
 -/
 
 public section
@@ -152,7 +157,7 @@ theorem isLocallyConstant_sigPos_sigNeg_of_continuous {X : Type*} [TopologicalSp
 
 namespace ContMDiffNondegenerateMetric
 
-/-- The signature of a nondegenerate metric of any class `C^k` is locally constant. -/
+/-- The signature of a nondegenerate metric of any class $`C^k` is locally constant. -/
 theorem isLocallyConstant_signature
     (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) :
     IsLocallyConstant g.signature :=
@@ -183,7 +188,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-/-- A Riemannian metric, viewed as a nondegenerate metric, has signature `(dim M, 0)` at every
+/-- A Riemannian metric, viewed as a nondegenerate metric, has signature $`(\dim M, 0)` at every
 point. -/
 @[simp]
 theorem signature_toNondegenerateMetric

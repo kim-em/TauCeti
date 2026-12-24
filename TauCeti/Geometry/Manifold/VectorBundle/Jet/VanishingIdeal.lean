@@ -11,43 +11,51 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Mul
 import TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.Pow
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jets of smooth sections and powers of the vanishing ideal
 
-Let `V` be a smooth real vector bundle over a finite-dimensional Hausdorff boundaryless smooth
-manifold `M`, and let `I_x` be the ideal of smooth real functions on `M` vanishing at `x`. The
-smooth sections `Γ(V)` form a module over `C^∞(M)`, and `I_x ^ (r + 1) Γ(V)` is its submodule of
-finite sums `∑ fᵢ sᵢ` with each `fᵢ` a finite sum of products of `r + 1` functions vanishing
-at `x`. For `V` of finite rank, a smooth section lies in `I_x ^ (r + 1) Γ(V)` exactly when its
-`r`-jet `jʳs(x)` (`TauCeti.JetBundle.jet`) vanishes. Every `r`-jet at `x` is the jet of a global
-smooth section, so the `r`-jet at `x` is a surjective linear map from `Γ(V)` onto the fibre of the
-jet bundle `JᵣV` at `x` with kernel `I_x ^ (r + 1) Γ(V)`, identifying `Γ(V) / I_x ^ (r + 1) Γ(V)`
-with that fibre (`TauCeti.JetBundle.smoothSectionJetEquiv`). This is the analogue for `r`-jets of
-the identification of `Γ(V) / I_x Γ(V)` with the fibre `V_x` (`TauCeti.smoothSectionFiberEquiv`).
+Let $`V` be a smooth real vector bundle over a finite-dimensional Hausdorff boundaryless smooth
+manifold $`M`, and let $`I_x` be the ideal of smooth real functions on $`M` vanishing at $`x`. The
+smooth sections $`\Gamma(V)` form a module over $`C^{\infty}(M)`, and $`I_x^{r + 1} \Gamma(V)` is
+its submodule of finite sums $`\sum f_i s_i` with each $`f_i` a finite sum of products of $`r + 1`
+functions vanishing at $`x`. For $`V` of finite rank, a smooth section lies in
+$`I_x^{r + 1} \Gamma(V)` exactly when its $`r`-jet $`j^rs(x)` ({name}`TauCeti.JetBundle.jet`)
+vanishes. Every $`r`-jet at $`x` is the jet of a global smooth section, so the $`r`-jet at $`x` is a
+surjective linear map from $`\Gamma(V)` onto the fibre of the jet bundle $`J_rV` at $`x` with kernel
+$`I_x^{r + 1} \Gamma(V)`, identifying $`\Gamma(V) / I_x^{r + 1} \Gamma(V)` with that fibre
+({forward}`TauCeti.JetBundle.smoothSectionJetEquiv`). This is the analogue for $`r`-jets of the
+identification of $`\Gamma(V) / I_x \Gamma(V)` with the fibre $`V_x`
+({name}`TauCeti.smoothSectionFiberEquiv`).
 
 This is the bridge between the algebraic, Grothendieck description of differential operators
 between modules of sections, through iterated commutators with multiplication operators, and the
-geometric one through jets: an operator of order at most `r` kills `I_x ^ (r + 1) Γ(V)` modulo
-`I_x Γ(W)`, so its value at `x` only depends on the `r`-jet at `x`.
+geometric one through jets: an operator of order at most $`r` kills $`I_x^{r + 1} \Gamma(V)` modulo
+$`I_x \Gamma(W)`, so its value at $`x` only depends on the $`r`-jet at $`x`.
 
 ## Main definitions and results
 
-* `TauCeti.JetBundle.jet_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`: a smooth section in
-  `I_x ^ (r + 1) Γ(V)` has vanishing `r`-jet at `x`; orders of vanishing add under multiplication.
-* `TauCeti.JetBundle.jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top`: for `V` of finite
-  rank, the converse holds as well.
-* `TauCeti.JetBundle.jetLinearMap`: the `r`-jet at `x` as a real-linear map on smooth sections.
-* `TauCeti.JetBundle.ker_jetLinearMap`, `TauCeti.JetBundle.jetLinearMap_surjective`: its kernel is
-  `I_x ^ (r + 1) Γ(V)`, and it is onto the fibre of `JᵣV` at `x`.
-* `TauCeti.JetBundle.smoothSectionJetEquiv`: the induced real-linear equivalence
-  `Γ(V) / I_x ^ (r + 1) Γ(V) ≃ (JᵣV)_x`.
+* {forward}`TauCeti.JetBundle.jet_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top`: a smooth
+  section in $`I_x^{r + 1} \Gamma(V)` has vanishing $`r`-jet at $`x`; orders of vanishing add under
+  multiplication.
+* {forward}`TauCeti.JetBundle.jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top`: for $`V` of
+  finite rank, the converse holds as well.
+* {forward}`TauCeti.JetBundle.jetLinearMap`: the $`r`-jet at $`x` as a real-linear map on smooth
+  sections.
+* {forward}`TauCeti.JetBundle.ker_jetLinearMap`,
+  {forward}`TauCeti.JetBundle.jetLinearMap_surjective`: its kernel is $`I_x^{r + 1} \Gamma(V)`, and
+  it is onto the fibre of $`J_rV` at $`x`.
+* {forward}`TauCeti.JetBundle.smoothSectionJetEquiv`: the induced real-linear equivalence
+  $`\Gamma(V) / I_x^{r + 1} \Gamma(V) \simeq (J_rV)_x`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.2–12.5.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Quatrième partie, §16.7.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Quatrième partie, §16.7.
 -/
 
 public section
@@ -71,13 +79,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [I.Boundaryless] [IsManifold I ∞ M] [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I] in
-/-- A smooth section is `C^r` at every point. -/
+/-- A smooth section is $`C^r` at every point. -/
 private theorem contMDiffAt_section (s : Cₛ^∞⟮I; F, V⟯) (x : M) :
     ContMDiffAt I (I.prod 𝓘(ℝ, F)) r (fun x ↦ TotalSpace.mk' F x (s x)) x :=
   (s.contMDiff x).of_le (by exact_mod_cast le_top)
 
-/-- The product of a smooth section with a function vanishing to order `r + 1` at `x` has
-vanishing `r`-jet at `x`. -/
+/-- The product of a smooth section with a function vanishing to order $`r + 1` at {lean}`x` has
+vanishing {lean}`r`-jet at {lean}`x`. -/
 private theorem jet_smul_eq_zero {x : M} {f : C^∞⟮I, M; ℝ⟯}
     (hf : f ∈ smoothVanishingIdeal I x ^ (r + 1)) (t : Cₛ^∞⟮I; F, V⟯) :
     jet I F r (f • t : Cₛ^∞⟮I; F, V⟯) x = 0 := by
@@ -108,9 +116,9 @@ private theorem jet_smul_eq_zero {x : M} {f : C^∞⟮I, M; ℝ⟯}
   ext v
   simp [ContinuousLinearMap.compContinuousMultilinearMap_coe]
 
-/-- **Sections in a power of the vanishing ideal have vanishing jets.** A smooth section in
-`I_x ^ (r + 1) Γ(V)`, a finite sum of sections times products of `r + 1` smooth functions
-vanishing at `x`, has vanishing `r`-jet at `x`. -/
+/-- *Sections in a power of the vanishing ideal have vanishing jets.* A smooth section in
+$`I_x^{r + 1} \Gamma(V)`, a finite sum of sections times products of $`r + 1` smooth functions
+vanishing at {lean}`x`, has vanishing {lean}`r`-jet at {lean}`x`. -/
 theorem jet_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top {x : M} {s : Cₛ^∞⟮I; F, V⟯}
     (hs : s ∈ smoothVanishingIdeal I x ^ (r + 1) •
       (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯)) :
@@ -120,8 +128,8 @@ theorem jet_eq_zero_of_mem_smoothVanishingIdeal_pow_smul_top {x : M} {s : Cₛ^�
     hb, add_zero]
 
 variable (I F V r) in
-/-- The `r`-jet at `x` of smooth sections, as a real-linear map
-`Γ(V) → (JᵣV)_x`, `s ↦ jʳs(x)`. -/
+/-- The {lean}`r`-jet at {lean}`x` of smooth sections, as a real-linear map
+$`\Gamma(V) \to (J_rV)_x`, $`s \mapsto j^rs(x)`. -/
 def jetLinearMap (x : M) : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] JetBundle I F V r x where
   toFun s := jet I F r s x
   map_add' s t := by
@@ -131,17 +139,18 @@ def jetLinearMap (x : M) : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] JetBundle I F V r x
     rw [ContMDiffSection.coe_smul]
     exact jet_const_smul c (contMDiffAt_section s x)
 
-/-- `TauCeti.JetBundle.jetLinearMap I F V r x` sends a smooth section to its `r`-jet at `x`. -/
+/-- {lean}`TauCeti.JetBundle.jetLinearMap I F V r x` sends a smooth section to its {lean}`r`-jet at
+{lean}`x`. -/
 @[simp]
 theorem jetLinearMap_apply (x : M) (s : Cₛ^∞⟮I; F, V⟯) :
     jetLinearMap I F V r x s = jet I F r s x := (rfl)
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
-/-- **Jets and powers of the vanishing ideal.** For a smooth real vector bundle `V` of finite
-rank, a smooth section has vanishing `r`-jet at `x` if and only if it lies in
-`I_x ^ (r + 1) Γ(V)`: it is a finite sum of sections times products of `r + 1` smooth functions
-vanishing at `x`. -/
+/-- *Jets and powers of the vanishing ideal.* For a smooth real vector bundle {lean}`V` of finite
+rank, a smooth section has vanishing {lean}`r`-jet at {lean}`x` if and only if it lies in
+$`I_x^{r + 1} \Gamma(V)`: it is a finite sum of sections times products of $`r + 1` smooth functions
+vanishing at {lean}`x`. -/
 theorem jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top [FiniteDimensional ℝ F] {x : M}
     (s : Cₛ^∞⟮I; F, V⟯) :
     jet I F r s x = 0 ↔
@@ -158,8 +167,9 @@ theorem jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top [FiniteDimensional
   exact (jet_eq_zero_iff_forall_iteratedFDeriv_localRep_eq_zero (contMDiffAt_section s x)).1
     h k hk
 
-/-- **Equal jets.** For a smooth real vector bundle `V` of finite rank, two smooth sections have
-the same `r`-jet at `x` if and only if their difference lies in `I_x ^ (r + 1) Γ(V)`. -/
+/-- *Equal jets.* For a smooth real vector bundle {lean}`V` of finite rank, two smooth sections have
+the same {lean}`r`-jet at {lean}`x` if and only if their difference lies in
+$`I_x^{r + 1} \Gamma(V)`. -/
 theorem jet_eq_jet_iff_sub_mem_smoothVanishingIdeal_pow_smul_top [FiniteDimensional ℝ F]
     {x : M} (s t : Cₛ^∞⟮I; F, V⟯) :
     jet I F r s x = jet I F r t x ↔
@@ -168,8 +178,8 @@ theorem jet_eq_jet_iff_sub_mem_smoothVanishingIdeal_pow_smul_top [FiniteDimensio
   rw [← jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top, ← jetLinearMap_apply,
     ← jetLinearMap_apply, ← jetLinearMap_apply, map_sub, sub_eq_zero]
 
-/-- The kernel of the `r`-jet at `x` on smooth sections of a finite-rank bundle is
-`I_x ^ (r + 1) Γ(V)`. -/
+/-- The kernel of the {lean}`r`-jet at {lean}`x` on smooth sections of a finite-rank bundle is
+$`I_x^{r + 1} \Gamma(V)`. -/
 theorem ker_jetLinearMap [FiniteDimensional ℝ F] (x : M) :
     LinearMap.ker (jetLinearMap I F V r x) =
       (smoothVanishingIdeal I x ^ (r + 1) •
@@ -177,7 +187,7 @@ theorem ker_jetLinearMap [FiniteDimensional ℝ F] (x : M) :
   ext s
   simp [jet_eq_zero_iff_mem_smoothVanishingIdeal_pow_smul_top]
 
-/-- **Every `r`-jet is the jet of a global smooth section.** -/
+/-- *Every {lean}`r`-jet is the jet of a global smooth section.* -/
 theorem jetLinearMap_surjective (x : M) : Function.Surjective (jetLinearMap I F V r x) := by
   intro A
   obtain ⟨s, hs, hsA⟩ := exists_contMDiffOn_jet_eq (n := ∞) x A
@@ -189,11 +199,11 @@ theorem jetLinearMap_surjective (x : M) : Function.Surjective (jetLinearMap I F 
   exact ⟨t, (jet_congr_of_eventuallyEq hts).trans hsA⟩
 
 variable (I F V r) in
-/-- **The fibre of the jet bundle is the module of sections modulo a power of the vanishing
-ideal.** For a smooth real vector bundle `V` of finite rank over a finite-dimensional Hausdorff
-manifold, the `r`-jet at `x` induces a real-linear equivalence
-`Γ(V) / I_x ^ (r + 1) Γ(V) ≃ (JᵣV)_x`, the analogue for `r`-jets of
-`TauCeti.smoothSectionFiberEquiv`. -/
+/-- *The fibre of the jet bundle is the module of sections modulo a power of the vanishing
+ideal.* For a smooth real vector bundle {lean}`V` of finite rank over a finite-dimensional Hausdorff
+manifold, the {lean}`r`-jet at {lean}`x` induces a real-linear equivalence
+$`\Gamma(V) / I_x^{r + 1} \Gamma(V) \simeq (J_rV)_x`, the analogue for {lean}`r`-jets of
+{name}`TauCeti.smoothSectionFiberEquiv`. -/
 def smoothSectionJetEquiv [FiniteDimensional ℝ F] (x : M) :
     (Cₛ^∞⟮I; F, V⟯ ⧸ smoothVanishingIdeal I x ^ (r + 1) •
       (⊤ : Submodule C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯)) ≃ₗ[ℝ] JetBundle I F V r x :=
@@ -201,15 +211,15 @@ def smoothSectionJetEquiv [FiniteDimensional ℝ F] (x : M) :
     Submodule.quotEquivOfEq _ _ (ker_jetLinearMap x).symm ≪≫ₗ
     (jetLinearMap I F V r x).quotKerEquivOfSurjective (jetLinearMap_surjective x)
 
-/-- The equivalence `Γ(V) / I_x ^ (r + 1) Γ(V) ≃ (JᵣV)_x` sends the class of a section to its
-`r`-jet at `x`. -/
+/-- The equivalence $`\Gamma(V) / I_x^{r + 1} \Gamma(V) \simeq (J_rV)_x` sends the class of a
+section to its {lean}`r`-jet at {lean}`x`. -/
 @[simp]
 theorem smoothSectionJetEquiv_mk [FiniteDimensional ℝ F] (x : M) (s : Cₛ^∞⟮I; F, V⟯) :
     smoothSectionJetEquiv I F V r x (Submodule.Quotient.mk s) = jet I F r s x := by
   simp [smoothSectionJetEquiv]
 
-/-- The inverse of `Γ(V) / I_x ^ (r + 1) Γ(V) ≃ (JᵣV)_x` sends the `r`-jet of a section at `x` to
-its class. -/
+/-- The inverse of $`\Gamma(V) / I_x^{r + 1} \Gamma(V) \simeq (J_rV)_x` sends the {lean}`r`-jet of a
+section at {lean}`x` to its class. -/
 @[simp]
 theorem smoothSectionJetEquiv_symm_apply [FiniteDimensional ℝ F] (x : M) (s : Cₛ^∞⟮I; F, V⟯) :
     (smoothSectionJetEquiv I F V r x).symm (jet I F r s x) = Submodule.Quotient.mk s := by

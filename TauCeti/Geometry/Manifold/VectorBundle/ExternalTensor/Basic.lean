@@ -10,44 +10,51 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
 public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of vector bundles
 
-Let `V → M` and `W → N` be finite-rank vector bundles over a complete nontrivially normed field
-`𝕜`. Their **external tensor product** `V ⊠ W` is the vector bundle over `M × N` with fibre
-`V x ⊗[𝕜] W y` over `(x, y)` (`TauCeti.ExternalTensor 𝕜 V W`). It is the tensor product of the
-pullbacks of `V` and `W` along the two projections of `M × N`, so it is a topological vector bundle
-modelled on the projective tensor product of the model fibres, and a `C^n` vector bundle on
-`M × N` when `V` and `W` are `C^n` vector bundles.
+Let $`V \to M` and $`W \to N` be finite-rank vector bundles over a complete nontrivially normed
+field $`\mathbb{k}`. Their *external tensor product* $`V \boxtimes W` is the vector bundle over
+$`M \times N` with fibre $`V x \otimes_{\mathbb{k}} W y` over $`(x, y)`
+({forward_lean}`TauCeti.ExternalTensor 𝕜 V W`). It is the tensor product of the pullbacks of
+$`V` and $`W` along the two projections of $`M \times N`, so it is a topological vector bundle
+modelled on the projective tensor product of the model fibres, and a $`C^n` vector bundle on
+$`M \times N` when $`V` and $`W` are $`C^n` vector bundles.
 
-For sections `s` of `V` and `t` of `W`, the section `(x, y) ↦ s x ⊗ t y` of `V ⊠ W`
-(`ContMDiffSection.externalTensor`, and `TauCeti.ExternalTensor.contMDiff_totalSpace_tmul` for
-its total-space form) is `C^n` when `s` and `t` are, and differentiable at `(x, y)` when `s` is at
-`x` and `t` at `y` (`TauCeti.ExternalTensor.mdifferentiableAt_totalSpace_tmul`), and it is
-supported in the product of their supports (`ContMDiffSection.tsupport_externalTensor_subset`).
-Its regularity is
-read at each point in the trivialization of `V ⊠ W` induced by those of `V` and `W` there, where its
-coordinates are the pure tensors of those of `s` and `t`, so it needs no regularity of the
-transition maps of `V` and `W`. Likewise the local frame of that trivialization consists of the
-pure tensors of the local frames of `V` and `W` (`Bundle.Trivialization.localFrame_externalTensor`).
-Scalar functions on the factors pass through the external tensor product of sections:
-`(f s) ⊗ (g t) = (f(x) g(y)) (s ⊗ t)` (`ContMDiffSection.smul_externalTensor_smul`).
+For sections $`s` of $`V` and $`t` of $`W`, the section $`(x, y) \mapsto s x \otimes t y` of
+$`V \boxtimes W` ({forward}`ContMDiffSection.externalTensor`, and
+{forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_tmul` for its total-space form) is $`C^n` when
+$`s` and $`t` are, and differentiable at $`(x, y)` when $`s` is at $`x` and $`t` at $`y`
+({forward}`TauCeti.ExternalTensor.mdifferentiableAt_totalSpace_tmul`), and it is supported in the
+product of their supports ({forward}`ContMDiffSection.tsupport_externalTensor_subset`). Its
+regularity is read at each point in the trivialization of $`V \boxtimes W` induced by those of $`V`
+and $`W` there, where its coordinates are the pure tensors of those of $`s` and $`t`, so it needs no
+regularity of the transition maps of $`V` and $`W`. Likewise the local frame of that trivialization
+consists of the pure tensors of the local frames of $`V` and $`W`
+({forward}`Bundle.Trivialization.localFrame_externalTensor`). Scalar functions on the factors pass
+through the external tensor product of sections: $`(f s) \otimes (g t) = (f(x) g(y)) (s \otimes t)`
+({forward}`ContMDiffSection.smul_externalTensor_smul`).
 
 External tensor products are the coefficient bundles of distributional kernels: an operator from
-sections of `W` to distributional sections of a bundle over `M` has a kernel on `M × N` whose
-tests are the sections of an external tensor product.
+sections of $`W` to distributional sections of a bundle over $`M` has a kernel on $`M \times N`
+whose tests are the sections of an external tensor product.
 
 ## Main definitions
 
-* `TauCeti.ExternalTensor 𝕜 V W`: the external tensor product of `V` and `W`.
-* `ContMDiffSection.externalTensor s t`: the section `(x, y) ↦ s x ⊗ t y`.
-* `TauCeti.ExternalTensor.rTensor φ`: the fibrewise isomorphism `φ ⊗ id : V ⊠ W ≅ V' ⊠ W` induced
-  by fibrewise linear equivalences `φ x : V x ≃ V' x`.
+* {forward_lean}`TauCeti.ExternalTensor 𝕜 V W`: the external tensor product of $`V` and $`W`.
+* {forward}`ContMDiffSection.externalTensor` of $`s` and $`t`: the section
+  $`(x, y) \mapsto s(x) \otimes t(y)`.
+* {forward}`TauCeti.ExternalTensor.rTensor` of $`\varphi`: the fibrewise isomorphism
+  $`\varphi \otimes id : V \boxtimes W \cong V' \boxtimes W` induced by fibrewise linear
+  equivalences $`\varphi x : V x \simeq V' x`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds* (2nd ed.), Chapter 10 (constructions of vector
+* J. M. Lee, _Introduction to Smooth Manifolds_ (2nd ed.), Chapter 10 (constructions of vector
   bundles from pullbacks and tensor products).
 -/
 
@@ -65,9 +72,10 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {M N : Type*} [Topologica
   (V : M → Type*) [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   (W : N → Type*) [∀ y, AddCommGroup (W y)] [∀ y, Module 𝕜 (W y)]
 
-/-- The **external tensor product** `V ⊠ W` of bundles `V` over `M` and `W` over `N`: the bundle
-over `M × N` whose fibre over `(x, y)` is `V x ⊗[𝕜] W y`. It is the tensor product of the
-pullbacks of `V` and `W` along the two projections. -/
+/-- The *external tensor product* $`V \boxtimes W` of bundles {lean}`V` over {lean}`M` and {lean}`W`
+over {lean}`N`: the bundle over $`M \times N` whose fibre over $`(x, y)` is
+$`V x \otimes_{\mathbb{k}} W y`. It is the tensor product of the pullbacks of {lean}`V` and
+{lean}`W` along the two projections. -/
 abbrev ExternalTensor (p : M × N) : Type _ :=
   ((ContinuousMap.fst : C(M × N, M)) *ᵖ V) p ⊗[𝕜] ((ContinuousMap.snd : C(M × N, N)) *ᵖ W) p
 
@@ -80,11 +88,11 @@ instance (p : M × N) : IsModuleTopology 𝕜 (ExternalTensor 𝕜 V W p) :=
   ⟨rfl⟩
 
 variable {𝕜 V W} in
-/-- Scalars pull out of both factors of a pure tensor in a fibre of `V ⊠ W`:
-`(a • v) ⊗ (b • w) = (a * b) • (v ⊗ w)` for `v ∈ V x` and `w ∈ W y`. The fibres of `V ⊠ W` are
-tensor products of fibres of pullback bundles, so this form applies directly to vectors of `V x`
-and `W y`, where `TensorProduct.smul_tmul_smul` would need the scalar actions on the pullback
-fibres. -/
+/-- Scalars pull out of both factors of a pure tensor in a fibre of $`V \boxtimes W`:
+$`(a \cdot v) \otimes (b \cdot w) = (a \cdot b) \cdot (v \otimes w)` for $`v \in V x` and
+$`w \in W y`. The fibres of $`V \boxtimes W` are tensor products of fibres of pullback bundles, so
+this form applies directly to vectors of $`V x` and $`W y`, where
+{name}`TensorProduct.smul_tmul_smul` would need the scalar actions on the pullback fibres. -/
 theorem ExternalTensor.smul_tmul_smul {p : M × N} (a b : 𝕜) (v : V p.1) (w : W p.2) :
     ((a • v) ⊗ₜ[𝕜] (b • w) : ExternalTensor 𝕜 V W p) =
       (a * b) • (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) := by
@@ -95,86 +103,96 @@ theorem ExternalTensor.smul_tmul_smul {p : M × N} (a b : 𝕜) (v : V p.1) (w :
     _ = a • b • m v w := congrArg (a • ·) (map_smul (m v) b w)
     _ = (a * b) • (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) := smul_smul a b _
 
-/-! The following forms of `TensorProduct.tmul_zero`, `TensorProduct.sub_tmul` and the like are
-stated for vectors of `V p.1` and `W p.2`, as `ExternalTensor.smul_tmul_smul` is, so that they
-rewrite pure tensors in a fibre of `V ⊠ W` whose factors are not syntactically in the pullback
-fibres. -/
+/-! The following forms of {name}`TensorProduct.tmul_zero`, {name}`TensorProduct.sub_tmul` and the
+like are stated for vectors of $`V(p_1)` and $`W(p_2)`, as {forward}`ExternalTensor.smul_tmul_smul`
+is, so that they rewrite pure tensors in a fibre of $`V \boxtimes W` whose factors are not
+syntactically in the pullback fibres. -/
 
 variable {𝕜 V W} {p : M × N}
 
-/-- `v ⊗ 0 = 0` in a fibre of `V ⊠ W`, for `v ∈ V x`. -/
+/-- $`v \otimes 0 = 0` in a fibre of $`V \boxtimes W`, for $`v \in V x`. -/
 @[simp]
 theorem ExternalTensor.tmul_zero (v : V p.1) :
     (v ⊗ₜ[𝕜] (0 : W p.2) : ExternalTensor 𝕜 V W p) = 0 :=
   TensorProduct.tmul_zero _ _
 
-/-- `0 ⊗ w = 0` in a fibre of `V ⊠ W`, for `w ∈ W y`. -/
+/-- $`0 \otimes w = 0` in a fibre of $`V \boxtimes W`, for $`w \in W y`. -/
 @[simp]
 theorem ExternalTensor.zero_tmul (w : W p.2) :
     ((0 : V p.1) ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) = 0 :=
   TensorProduct.zero_tmul _ _
 
-/-- `(-v) ⊗ w = -(v ⊗ w)` in a fibre of `V ⊠ W`, for `v ∈ V x` and `w ∈ W y`. -/
+/-- $`(-v) \otimes w = -(v \otimes w)` in a fibre of $`V \boxtimes W`, for $`v \in V x` and
+$`w \in W y`. -/
 theorem ExternalTensor.neg_tmul (v : V p.1) (w : W p.2) :
     ((-v) ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) = -(v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.neg_tmul _ _
 
-/-- `v ⊗ (-w) = -(v ⊗ w)` in a fibre of `V ⊠ W`, for `v ∈ V x` and `w ∈ W y`. -/
+/-- $`v \otimes (-w) = -(v \otimes w)` in a fibre of $`V \boxtimes W`, for $`v \in V x` and
+$`w \in W y`. -/
 theorem ExternalTensor.tmul_neg (v : V p.1) (w : W p.2) :
     (v ⊗ₜ[𝕜] (-w) : ExternalTensor 𝕜 V W p) = -(v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.tmul_neg _ _
 
-/-- `(v₁ + v₂) ⊗ w = v₁ ⊗ w + v₂ ⊗ w` in a fibre of `V ⊠ W`, for `vᵢ ∈ V x` and `w ∈ W y`. -/
+/-- $`(v_1 + v_2) \otimes w = v_1 \otimes w + v_2 \otimes w` in a fibre of $`V \boxtimes W`, for
+$`v_i \in V x` and $`w \in W y`. -/
 theorem ExternalTensor.add_tmul (v₁ v₂ : V p.1) (w : W p.2) :
     ((v₁ + v₂) ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) =
       (v₁ ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) + (v₂ ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.add_tmul _ _ _
 
-/-- `v ⊗ (w₁ + w₂) = v ⊗ w₁ + v ⊗ w₂` in a fibre of `V ⊠ W`, for `v ∈ V x` and `wᵢ ∈ W y`. -/
+/-- $`v \otimes (w_1 + w_2) = v \otimes w_1 + v \otimes w_2` in a fibre of $`V \boxtimes W`, for
+$`v \in V x` and $`w_i \in W y`. -/
 theorem ExternalTensor.tmul_add (v : V p.1) (w₁ w₂ : W p.2) :
     (v ⊗ₜ[𝕜] (w₁ + w₂) : ExternalTensor 𝕜 V W p) =
       (v ⊗ₜ[𝕜] w₁ : ExternalTensor 𝕜 V W p) + (v ⊗ₜ[𝕜] w₂ : ExternalTensor 𝕜 V W p) :=
   TensorProduct.tmul_add _ _ _
 
-/-- `(v₁ - v₂) ⊗ w = v₁ ⊗ w - v₂ ⊗ w` in a fibre of `V ⊠ W`, for `vᵢ ∈ V x` and `w ∈ W y`. -/
+/-- $`(v_1 - v_2) \otimes w = v_1 \otimes w - v_2 \otimes w` in a fibre of $`V \boxtimes W`, for
+$`v_i \in V x` and $`w \in W y`. -/
 theorem ExternalTensor.sub_tmul (v₁ v₂ : V p.1) (w : W p.2) :
     ((v₁ - v₂) ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) =
       (v₁ ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) - (v₂ ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.sub_tmul _ _ _
 
-/-- `v ⊗ (w₁ - w₂) = v ⊗ w₁ - v ⊗ w₂` in a fibre of `V ⊠ W`, for `v ∈ V x` and `wᵢ ∈ W y`. -/
+/-- $`v \otimes (w_1 - w_2) = v \otimes w_1 - v \otimes w_2` in a fibre of $`V \boxtimes W`, for
+$`v \in V x` and $`w_i \in W y`. -/
 theorem ExternalTensor.tmul_sub (v : V p.1) (w₁ w₂ : W p.2) :
     (v ⊗ₜ[𝕜] (w₁ - w₂) : ExternalTensor 𝕜 V W p) =
       (v ⊗ₜ[𝕜] w₁ : ExternalTensor 𝕜 V W p) - (v ⊗ₜ[𝕜] w₂ : ExternalTensor 𝕜 V W p) :=
   TensorProduct.tmul_sub _ _ _
 
-/-- `(∑ vᵢ) ⊗ w = ∑ vᵢ ⊗ w` in a fibre of `V ⊠ W`, for `vᵢ ∈ V x` and `w ∈ W y`. -/
+/-- $`(\sum_i v_i) \otimes w = \sum_i v_i \otimes w` in a fibre of $`V \boxtimes W`, for
+$`v_i \in V x` and $`w \in W y`. -/
 theorem ExternalTensor.sum_tmul {ι : Type*} (s : Finset ι) (v : ι → V p.1) (w : W p.2) :
     ((∑ i ∈ s, v i : V p.1) ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) =
       ∑ i ∈ s, (v i ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.sum_tmul _ _ _
 
-/-- `v ⊗ (∑ wᵢ) = ∑ v ⊗ wᵢ` in a fibre of `V ⊠ W`, for `v ∈ V x` and `wᵢ ∈ W y`. -/
+/-- $`v \otimes (\sum_i w_i) = \sum_i v \otimes w_i` in a fibre of $`V \boxtimes W`, for
+$`v \in V x` and $`w_i \in W y`. -/
 theorem ExternalTensor.tmul_sum {ι : Type*} (s : Finset ι) (v : V p.1) (w : ι → W p.2) :
     (v ⊗ₜ[𝕜] (∑ i ∈ s, w i : W p.2) : ExternalTensor 𝕜 V W p) =
       ∑ i ∈ s, (v ⊗ₜ[𝕜] w i : ExternalTensor 𝕜 V W p) :=
   TensorProduct.tmul_sum _ _ _
 
-/-- `a • (v ⊗ w) = (a • v) ⊗ w` in a fibre of `V ⊠ W`, for `v ∈ V x` and `w ∈ W y`. -/
+/-- $`a \cdot (v \otimes w) = (a \cdot v) \otimes w` in a fibre of $`V \boxtimes W`, for
+$`v \in V x` and $`w \in W y`. -/
 theorem ExternalTensor.smul_tmul' (a : 𝕜) (v : V p.1) (w : W p.2) :
     a • (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) = ((a • v) ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.smul_tmul' _ _ _
 
-/-- `v ⊗ (a • w) = a • (v ⊗ w)` in a fibre of `V ⊠ W`, for `v ∈ V x` and `w ∈ W y`. -/
+/-- $`v \otimes (a \cdot w) = a \cdot (v \otimes w)` in a fibre of $`V \boxtimes W`, for
+$`v \in V x` and $`w \in W y`. -/
 @[simp]
 theorem ExternalTensor.tmul_smul (a : 𝕜) (v : V p.1) (w : W p.2) :
     (v ⊗ₜ[𝕜] (a • w) : ExternalTensor 𝕜 V W p) = a • (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) :=
   map_smul (TensorProduct.mk 𝕜 (((ContinuousMap.fst : C(M × N, M)) *ᵖ V) p)
     (((ContinuousMap.snd : C(M × N, N)) *ᵖ W) p) v) a w
 
-/-- Two linear maps out of a fibre of `V ⊠ W` agree when they agree on the pure tensors `v ⊗ w` of
-vectors `v ∈ V x` and `w ∈ W y`. This is `TensorProduct.ext'` stated for vectors of `V p.1` and
-`W p.2` rather than of the pullback fibres. -/
+/-- Two linear maps out of a fibre of $`V \boxtimes W` agree when they agree on the pure tensors
+$`v \otimes w` of vectors $`v \in V x` and $`w \in W y`. This is {name}`TensorProduct.ext'` stated
+for vectors of {lean}`V p.1` and {lean}`W p.2` rather than of the pullback fibres. -/
 @[ext]
 theorem ExternalTensor.linearMap_ext {P : Type*} [AddCommMonoid P] [Module 𝕜 P]
     {f g : ExternalTensor 𝕜 V W p →ₗ[𝕜] P}
@@ -187,9 +205,10 @@ variable [∀ x, TopologicalSpace (V x)] [∀ y, TopologicalSpace (W y)]
   {A : Type*} [Semiring A] [Algebra 𝕜 A] [TopologicalSpace A] [ContinuousAdd A]
   [ContinuousSMul 𝕜 A]
 
-/-- The map `v ⊗ w ↦ ℓ v * ℓ' w` on the fibre `V x ⊗ W y` of `V ⊠ W` over `(x, y)`, for continuous
-linear maps `ℓ` on `V x` and `ℓ'` on `W y` with values in a topological algebra `A`. It is
-continuous because the fibres of `V ⊠ W` carry their module topology. -/
+/-- The map $`v \otimes w \mapsto \ell(v) \cdot \ell'(w)` on the fibre $`V x \otimes W y` of
+$`V \boxtimes W` over $`(x, y)`, for continuous linear maps {lean}`ℓ` on {lean}`V x` and {lean}`ℓ'`
+on {lean}`W y` with values in a topological algebra {lean}`A`. It is continuous because the fibres
+of $`V \boxtimes W` carry their module topology. -/
 def ExternalTensor.liftMul {x : M} {y : N} (ℓ : V x →L[𝕜] A) (ℓ' : W y →L[𝕜] A) :
     ExternalTensor 𝕜 V W (x, y) →L[𝕜] A where
   toLinearMap := TensorProduct.lift ((LinearMap.mul 𝕜 A).compl₁₂
@@ -213,24 +232,26 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {M N : Type*} [Topologica
   {W : N → Type*} [∀ y, AddCommGroup (W y)] [∀ y, Module 𝕜 (W y)] (φ : ∀ x, V x ≃ₗ[𝕜] V' x)
 
 variable (W) in
-/-- The fibre over `p` of the isomorphism `φ ⊗ id : V ⊠ W ≅ V' ⊠ W` of external tensor products
-induced by fibrewise linear equivalences `φ x : V x ≃ V' x` (`LinearEquiv.rTensor`). -/
+/-- The fibre over {lean}`p` of the isomorphism
+$`\varphi \otimes id : V \boxtimes W \cong V' \boxtimes W` of external tensor products induced by
+fibrewise linear equivalences $`\varphi x : V x \simeq V' x` ({name}`LinearEquiv.rTensor`). -/
 def ExternalTensor.rTensor (p : M × N) : ExternalTensor 𝕜 V W p ≃ₗ[𝕜] ExternalTensor 𝕜 V' W p :=
   LinearEquiv.rTensor _ (φ p.1)
 
-/-- `φ ⊗ id` sends a pure tensor `v ⊗ w` to `φ v ⊗ w`. -/
+/-- $`\varphi \otimes id` sends a pure tensor $`v \otimes w` to $`\varphi v \otimes w`. -/
 @[simp]
 theorem ExternalTensor.rTensor_tmul {p : M × N} (v : V p.1) (w : W p.2) :
     ExternalTensor.rTensor W φ p (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) =
       (φ p.1 v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V' W p) :=
   LinearEquiv.rTensor_tmul ..
 
-/-- The inverse of `φ ⊗ id` is `φ⁻¹ ⊗ id`. -/
+/-- The inverse of $`\varphi \otimes id` is $`\varphi^{-1} \otimes id`. -/
 theorem ExternalTensor.rTensor_symm (p : M × N) :
     (ExternalTensor.rTensor W φ p).symm = ExternalTensor.rTensor W (fun x ↦ (φ x).symm) p :=
   (rfl)
 
-/-- The inverse of `φ ⊗ id` sends a pure tensor `v' ⊗ w` to `φ⁻¹ v' ⊗ w`. -/
+/-- The inverse of $`\varphi \otimes id` sends a pure tensor $`v' \otimes w` to
+$`\varphi^{-1} v' \otimes w`. -/
 @[simp]
 theorem ExternalTensor.rTensor_symm_tmul {p : M × N} (v' : V' p.1) (w : W p.2) :
     (ExternalTensor.rTensor W φ p).symm (v' ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V' W p) =
@@ -256,8 +277,9 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {M N
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t]
   (t' : Trivialization G (π G W)) [MemTrivializationAtlas t']
 
-/-- The trivialization of the external tensor product `V ⊠ W` over `U × U'` induced by
-trivializations of `V` over `U` and of `W` over `U'`: it reads `v ⊗ w` as `t v ⊗ t' w`. -/
+/-- The trivialization of the external tensor product $`V \boxtimes W` over $`U \times U'` induced
+by trivializations of {lean}`V` over $`U` and of {lean}`W` over $`U'`: it reads $`v \otimes w` as
+$`t v \otimes t' w`. -/
 def externalTensor :
     Trivialization (ProjectiveTensor 𝕜 F G) (π (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W)) :=
   (t.pullback (ContinuousMap.fst : C(M × N, M))).tensorProduct 𝕜
@@ -270,14 +292,15 @@ instance : MemTrivializationAtlas (t.externalTensor 𝕜 t') :=
 
 variable {𝕜 t t'}
 
-/-- The base set of the trivialization of `V ⊠ W` induced by `t` and `t'` is the product of their
-base sets. -/
+/-- The base set of the trivialization of $`V \boxtimes W` induced by {lean}`t` and {lean}`t'` is
+the product of their base sets. -/
 @[simp]
 theorem baseSet_externalTensor : (t.externalTensor 𝕜 t').baseSet = t.baseSet ×ˢ t'.baseSet := by
   rw [externalTensor, baseSet_tensorProduct, prod_baseSet_eq_inter_pullback]
 
-/-- Over the product of the base sets, the trivialization of `V ⊠ W` induced by `t` and `t'`
-reads the pure tensor `v ⊗ w` of vectors `v ∈ V x` and `w ∈ W y` as `t v ⊗ t' w`. -/
+/-- Over the product of the base sets, the trivialization of $`V \boxtimes W` induced by {lean}`t`
+and {lean}`t'` reads the pure tensor $`v \otimes w` of vectors $`v \in V x` and $`w \in W y` as
+$`t v \otimes t' w`. -/
 @[simp]
 theorem externalTensor_apply_mk_tmul {p : M × N} (hp : p ∈ t.baseSet ×ˢ t'.baseSet) (v : V p.1)
     (w : W p.2) :
@@ -291,9 +314,9 @@ theorem externalTensor_apply_mk_tmul {p : M × N} (hp : p ∈ t.baseSet ×ˢ t'.
   simp only [pullback_apply]
   rfl
 
-/-- Over the product of the base sets, the trivialization of `V ⊠ W` induced by `t` and `t'`
-reads the pure tensor `v ⊗ w` as the pure tensor of the readings of `v` by `t` and of `w` by
-`t'`. -/
+/-- Over the product of the base sets, the trivialization of $`V \boxtimes W` induced by {lean}`t`
+and {lean}`t'` reads the pure tensor $`v \otimes w` as the pure tensor of the readings of {lean}`v`
+by {lean}`t` and of {lean}`w` by {lean}`t'`. -/
 theorem continuousLinearMapAt_externalTensor_tmul {p : M × N}
     (hp : p ∈ t.baseSet ×ˢ t'.baseSet) (v : V p.1) (w : W p.2) :
     (t.externalTensor 𝕜 t').continuousLinearMapAt 𝕜 p (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) =
@@ -304,8 +327,9 @@ theorem continuousLinearMapAt_externalTensor_tmul {p : M × N}
     externalTensor_apply_mk_tmul hp, continuousLinearMapAt_apply_of_mem (R := 𝕜) t hp.1,
     continuousLinearMapAt_apply_of_mem (R := 𝕜) t' hp.2]
 
-/-- Over the product of the base sets, the trivialization of `V ⊠ W` induced by `t` and `t'`
-reads the pure tensor `v ⊗ w` of model vectors back as `t⁻¹ v ⊗ t'⁻¹ w`. -/
+/-- Over the product of the base sets, the trivialization of $`V \boxtimes W` induced by {lean}`t`
+and {lean}`t'` reads the pure tensor $`v \otimes w` of model vectors back as
+$`t^{-1} v \otimes t'^{-1} w`. -/
 theorem externalTensor_symm_apply_tmul {p : M × N} (hp : p ∈ t.baseSet ×ˢ t'.baseSet) (v : F)
     (w : G) :
     (t.externalTensor 𝕜 t').symm p (ProjectiveTensor.mk (v ⊗ₜ[𝕜] w)) =
@@ -319,9 +343,10 @@ theorem externalTensor_symm_apply_tmul {p : M × N} (hp : p ∈ t.baseSet ×ˢ t
   rfl
 
 variable (t t') in
-/-- Over the product of the base sets of trivializations `t` of `V` and `t'` of `W`, the local
-frame of `V ⊠ W` induced by `t.externalTensor 𝕜 t'` and the basis `bᵢ ⊗ b'ⱼ` of the model fibre
-consists of the pure tensors `tᵢ ⊠ t'ⱼ` of the local frames of `t` and `t'`. -/
+/-- Over the product of the base sets of trivializations {lean}`t` of {lean}`V` and {lean}`t'` of
+{lean}`W`, the local frame of $`V \boxtimes W` induced by {lean}`t.externalTensor 𝕜 t'` and the
+basis $`b_i \otimes b'_j` of the model fibre consists of the pure tensors $`t_i \boxtimes t'_j` of
+the local frames of {lean}`t` and {lean}`t'`. -/
 theorem localFrame_externalTensor {ι κ : Type*} (b : Module.Basis ι 𝕜 F)
     (b' : Module.Basis κ 𝕜 G) {p : M × N} (hp : p ∈ t.baseSet ×ˢ t'.baseSet) (k : ι × κ) :
     (t.externalTensor 𝕜 t').localFrame (ProjectiveTensor.basis b b') k p =
@@ -347,8 +372,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {M N
   {W : N → Type*} [∀ y, AddCommGroup (W y)] [∀ y, Module 𝕜 (W y)] [∀ y, TopologicalSpace (W y)]
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle 𝕜 G W]
 
-/-- The preferred trivialization of `V ⊠ W` at `p` is the one induced by the preferred
-trivializations of `V` at `p.1` and of `W` at `p.2`. -/
+/-- The preferred trivialization of $`V \boxtimes W` at {lean}`p` is the one induced by the
+preferred trivializations of {lean}`V` at {lean}`p.1` and of {lean}`W` at {lean}`p.2`. -/
 theorem trivializationAt_eq (p : M × N) :
     trivializationAt (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W) p =
       (trivializationAt F V p.1).externalTensor 𝕜 (trivializationAt G W p.2) := by
@@ -360,8 +385,8 @@ theorem trivializationAt_eq (p : M × N) :
   -- on the trivializations being rewritten.
   rfl
 
-/-- **The atlas of `V ⊠ W`.** Every atlas trivialization of `V ⊠ W` is induced by atlas
-trivializations of `V` and `W`. -/
+/-- *The atlas of $`V \boxtimes W`.* Every atlas trivialization of $`V \boxtimes W` is induced by
+atlas trivializations of {lean}`V` and {lean}`W`. -/
 theorem exists_eq_externalTensor
     (e : Trivialization (ProjectiveTensor 𝕜 F G)
       (π (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W))) [MemTrivializationAtlas e] :
@@ -374,10 +399,11 @@ theorem exists_eq_externalTensor
     Bundle.TensorProduct.exists_eq_tensorProduct 𝕜 e
   exact ⟨t, ht, t', ht', by rw [Trivialization.externalTensor]⟩
 
-/-- **Vectors in frames.** Over the base set of the trivialization of `V ⊠ W` induced by atlas
-trivializations `t` of `V` and `t'` of `W`, a vector `z` of `V ⊠ W` is the combination of the pure
-tensors `t⁻¹ bᵢ ⊗ t'⁻¹ cⱼ` of frame vectors, with coefficients the coordinates of `z` in the basis
-`(bᵢ ⊗ cⱼ)` of the model fibre. -/
+/-- *Vectors in frames.* Over the base set of the trivialization of $`V \boxtimes W` induced by
+atlas trivializations {lean}`t` of {lean}`V` and {lean}`t'` of {lean}`W`, a vector {lean}`z` of
+$`V \boxtimes W` is the combination of the pure tensors $`t^{-1} b_i \otimes t'^{-1} c_j` of frame
+vectors, with coefficients the coordinates of {lean}`z` in the basis $`(b_i \otimes c_j)` of the
+model fibre. -/
 theorem snd_eq_sum_smul_tmul {ι κ : Type*} [Fintype ι] [Fintype κ]
     (t : Trivialization F (π F V)) [MemTrivializationAtlas t]
     (t' : Trivialization G (π G W)) [MemTrivializationAtlas t']
@@ -394,8 +420,9 @@ theorem snd_eq_sum_smul_tmul {ι κ : Type*} [Fintype ι] [Fintype κ]
   rw [map_smul, e.symmL_apply (R := 𝕜) he, ProjectiveTensor.basis_apply,
     Trivialization.externalTensor_symm_apply_tmul hz]
 
-/-- The preferred frames at `p₀` of `V ⊠ W` read a pure tensor `v ⊗ w` as the pure tensor of the
-readings of `v` and `w` in the preferred frames of `V` at `p₀.1` and of `W` at `p₀.2`. -/
+/-- The preferred frames at {lean}`p₀` of $`V \boxtimes W` read a pure tensor $`v \otimes w` as the
+pure tensor of the readings of {lean}`v` and {lean}`w` in the preferred frames of {lean}`V` at
+{lean}`p₀.1` and of {lean}`W` at {lean}`p₀.2`. -/
 theorem trivializationAt_apply_mk_tmul {p₀ p : M × N}
     (hp : p ∈ (trivializationAt (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W) p₀).baseSet)
     (v : V p.1) (w : W p.2) :
@@ -428,8 +455,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
   [∀ y, IsTopologicalAddGroup (W y)] [∀ y, ContinuousSMul 𝕜 (W y)]
 
-/-- The **external tensor product** `(x, y) ↦ s x ⊗ t y` of a `C^n` section `s` of `V` over `M`
-and a `C^n` section `t` of `W` over `N`, a `C^n` section of `V ⊠ W` over `M × N`. -/
+/-- The *external tensor product* $`(x, y) \mapsto s x \otimes t y` of a $`C^n` section {lean}`s` of
+{lean}`V` over {lean}`M` and a $`C^n` section {lean}`t` of {lean}`W` over {lean}`N`, a $`C^n`
+section of $`V \boxtimes W` over $`M \times N`. -/
 def externalTensor (s : Cₛ^n⟮I; F, V⟯) (t : Cₛ^n⟮J; G, W⟯) :
     Cₛ^n⟮I.prod J; ProjectiveTensor 𝕜 F G, ExternalTensor 𝕜 V W⟯ where
   toFun p := s p.1 ⊗ₜ[𝕜] t p.2
@@ -442,15 +470,15 @@ def externalTensor (s : Cₛ^n⟮I; F, V⟯) (t : Cₛ^n⟮J; G, W⟯) :
     ((t.pullback (ContMDiffMap.snd : C^n⟮I.prod J, M × N; J, N⟯)).contMDiff.congr fun p ↦ by
       erw [pullback_apply]; rfl)
 
-/-- The external tensor product of sections is `(x, y) ↦ s x ⊗ t y`. -/
+/-- The external tensor product of sections is $`(x, y) \mapsto s x \otimes t y`. -/
 @[simp]
 theorem externalTensor_apply (s : Cₛ^n⟮I; F, V⟯) (t : Cₛ^n⟮J; G, W⟯) (p : M × N) :
     s.externalTensor t p = (s p.1 ⊗ₜ[𝕜] t p.2 : ExternalTensor 𝕜 V W p) :=
   (rfl)
 
-/-- **Scalar functions pass through the external tensor product of sections.** For `C^n`
-functions `f` on `M` and `g` on `N`, `(f s) ⊗ (g t)` is the product `(x, y) ↦ f x * g y` times
-`s ⊗ t`. -/
+/-- *Scalar functions pass through the external tensor product of sections.* For $`C^n` functions
+{lean}`f` on {lean}`M` and {lean}`g` on {lean}`N`, $`(f s) \otimes (g t)` is the product
+$`(x, y) \mapsto f(x) \cdot g(y)` times $`s \otimes t`. -/
 theorem smul_externalTensor_smul (f : C^n⟮I, M; 𝕜⟯) (s : Cₛ^n⟮I; F, V⟯) (g : C^n⟮J, N; 𝕜⟯)
     (t : Cₛ^n⟮J; G, W⟯) :
     (f • s).externalTensor (g • t) =
@@ -473,8 +501,9 @@ theorem tsupport_externalTensor_subset (s : Cₛ^n⟮I; F, V⟯) (t : Cₛ^n⟮J
   · rw [externalTensor_apply, h]
     exact TensorProduct.tmul_zero _ _
 
-/-- For `C^n` sections `s` of `V` and `t` of `W`, the section `q ↦ s q.1 ⊗ t q.2` of `V ⊠ W` is
-`C^n` as a map into the total space: the total-space form of `ContMDiffSection.externalTensor`. -/
+/-- For $`C^n` sections {lean}`s` of {lean}`V` and {lean}`t` of {lean}`W`, the section
+$`q \mapsto s(q_1) \otimes t(q_2)` of $`V \boxtimes W` is $`C^n` as a map into the total space: the
+total-space form of {name}`ContMDiffSection.externalTensor`. -/
 theorem _root_.TauCeti.ExternalTensor.contMDiff_totalSpace_tmul {s : Π x : M, V x}
     {t : Π y : N, W y} (hs : CMDiff n (T% s)) (ht : CMDiff n (T% t)) :
     ContMDiff (I.prod J) ((I.prod J).prod 𝓘(𝕜, ProjectiveTensor 𝕜 F G)) n
@@ -482,8 +511,9 @@ theorem _root_.TauCeti.ExternalTensor.contMDiff_totalSpace_tmul {s : Π x : M, V
         (s q.1 ⊗ₜ[𝕜] t q.2)) := by
   simpa using (externalTensor ⟨s, hs⟩ ⟨t, ht⟩).contMDiff
 
-/-- For a section `s` of `V` differentiable at `p.1` and a section `t` of `W` differentiable at
-`p.2`, the section `q ↦ s q.1 ⊗ t q.2` of `V ⊠ W` is differentiable at `p`. -/
+/-- For a section {lean}`s` of {lean}`V` differentiable at {lean}`p.1` and a section {lean}`t` of
+{lean}`W` differentiable at {lean}`p.2`, the section $`q \mapsto s(q_1) \otimes t(q_2)` of
+$`V \boxtimes W` is differentiable at {lean}`p`. -/
 theorem _root_.TauCeti.ExternalTensor.mdifferentiableAt_totalSpace_tmul {s : Π x : M, V x}
     {t : Π y : N, W y} {p : M × N} (hs : MDiffAt (T% s) p.1) (ht : MDiffAt (T% t) p.2) :
     MDifferentiableAt (I.prod J) ((I.prod J).prod 𝓘(𝕜, ProjectiveTensor 𝕜 F G))

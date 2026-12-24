@@ -7,65 +7,74 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Hom
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rough Laplacian of the Hermitian part of a two-form for a non-parallel `J`
+# The rough Laplacian of the Hermitian part of a two-form for a non-parallel $`J`
 
-Let `V` be a Riemannian vector bundle over a Riemannian manifold `M` with a metric connection
-`∇`, and let `J` and `K` be skew-adjoint endomorphism fields of `V`. On the tangent bundle of an
-almost Hermitian manifold, `J` is the almost complex structure and `K` the skew endomorphism of a
-two-form `F`, `F(v, w) = ⟪K v, w⟫`; then the Hermitian part `B(v, w) = (F(v, J w) + F(w, J v)) / 2`
-of `F` is the symmetric endomorphism field
+Let $`V` be a Riemannian vector bundle over a Riemannian manifold $`M` with a metric connection
+$`\nabla`, and let $`J` and $`K` be skew-adjoint endomorphism fields of $`V`. On the tangent bundle
+of an almost Hermitian manifold, $`J` is the almost complex structure and $`K` the skew endomorphism
+of a two-form $`F`, $`F(v, w) = \langle K v, w \rangle`; then the Hermitian part
+$`B(v, w) = (F(v, J w) + F(w, J v)) / 2` of $`F` is the symmetric endomorphism field
 
-`B = -(J ∘ K + K ∘ J) / 2`,
+$`B = -(J \circ K + K \circ J) / 2`,
 
-since `F(v, J v) = ⟪K v, J v⟫ = -⟪J K v, v⟫ = -⟪(J K + K J) v, v⟫ / 2`. In Taubes's analysis of the
-large-parameter Seiberg–Witten equations on a symplectic four-manifold, `F` is the real curvature
-form of the connection on the twisting line, and the lower bound `B ≥ -C g` is the Hermitian
-curvature theorem: through the least eigenvalue `⟪ω, F⟫ / 2 - |F⁻| / √2` of `B`, it gives the
-refined bound on the anti-self-dual curvature. Hamilton's maximum principle for symmetric tensors
-(`CovariantDerivative.IsMetricCompatible.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`)
-proves `B ≥ -C g` from the sign of `⟪(∇*∇B) v, v⟫` at the minimizing unit eigenvectors.
+since
+$`F(v, J v) = \langle K v, J v \rangle = -\langle J K v, v \rangle = -\langle (J K + K J) v, v \rangle / 2`.
+In Taubes's analysis of the large-parameter Seiberg–Witten equations on a symplectic four-manifold,
+$`F` is the real curvature form of the connection on the twisting line, and the lower bound
+$`B \ge -C g` is the Hermitian curvature theorem: through the least eigenvalue
+$`\langle \omega, F \rangle / 2 - |F^-| / \sqrt{2}` of $`B`, it gives the refined bound on the
+anti-self-dual curvature. Hamilton's maximum principle for symmetric tensors
+({name}`CovariantDerivative.IsMetricCompatible.forall_le_inner_apply_self_of_inner_roughLaplacian_pos`)
+proves $`B \ge -C g` from the sign of $`\langle (\nabla^*\nabla B) v, v \rangle` at the minimizing
+unit eigenvectors.
 
-When `J` is parallel, `∇*∇B` is the Hermitian part `-(J ∘ ∇*∇K + ∇*∇K ∘ J) / 2` of the rough
-Laplacian of `F`, which the curvature equation computes. On an almost Kähler manifold that is not
-Kähler, `J` is not parallel for the Levi-Civita connection, and the Leibniz rule for the rough
-Laplacian of a composition (`CovariantDerivative.roughLaplacian_clm_comp`) gives
+When $`J` is parallel, $`\nabla\cdot\nabla B` is the Hermitian part
+$`-(J \circ \nabla\cdot\nabla K + \nabla\cdot\nabla K \circ J) / 2` of the rough Laplacian of $`F`,
+which the curvature equation computes. On an almost Kähler manifold that is not Kähler, $`J` is not
+parallel for the Levi-Civita connection, and the Leibniz rule for the rough Laplacian of a
+composition ({name}`CovariantDerivative.roughLaplacian_clm_comp`) gives
 
-`∇*∇(J K + K J) = (J ∇*∇K + ∇*∇K J) + ((∇*∇J) K + K (∇*∇J)) - 2 ∑ᵢ ((∇ᵢJ)(∇ᵢK) + (∇ᵢK)(∇ᵢJ))`
+$`\nabla^*\nabla(J K + K J) = (J \nabla^*\nabla K + \nabla^*\nabla K \, J) + ((\nabla^*\nabla J) K + K (\nabla^*\nabla J)) - 2 \sum_i ((\nabla_i J)(\nabla_i K) + (\nabla_i K)(\nabla_i J))`
 
-for every orthonormal basis `eᵢ` of the tangent space
-(`CovariantDerivative.roughLaplacian_comp_add_comp`). So the derivatives of `J` enter only through
-terms of order zero and one in `K`, bounded in dimension `n` by
-(`CovariantDerivative.norm_roughLaplacian_comp_add_comp_sub_le`)
+for every orthonormal basis $`e_i` of the tangent space
+({forward}`CovariantDerivative.roughLaplacian_comp_add_comp`). So the derivatives of $`J` enter only
+through terms of order zero and one in $`K`, bounded in dimension $`n` by
+({forward}`CovariantDerivative.norm_roughLaplacian_comp_add_comp_sub_le`)
 
-`|∇*∇(J K + K J) - (J ∇*∇K + ∇*∇K J)| ≤ 2 |∇*∇J| |K| + 4 n |∇J| |∇K|`.
+$`|\nabla^*\nabla(J K + K J) - (J \nabla^*\nabla K + \nabla^*\nabla K \, J)| \le 2 |\nabla^*\nabla J| |K| + 4 n |\nabla J| |\nabla K|`.
 
-Hamilton's maximum principle then needs the differential inequality only for the Hermitian part
-of `∇*∇K`, with this error added. On a compact boundaryless manifold, if at every unit vector `v`
-minimizing `-⟪(J K + K J) w, w⟫ / 2` over the unit sphere bundle, with value below `-C`,
+Hamilton's maximum principle then needs the differential inequality only for the Hermitian part of
+$`\nabla\cdot\nabla K`, with this error added. On a compact boundaryless manifold, if at every unit
+vector $`v` minimizing $`-\langle (J K + K J) w, w \rangle / 2` over the unit sphere bundle, with
+value below $`-C`,
 
-`|∇*∇J| |K| + 2 n |∇J| |∇K| < -⟪(J ∇*∇K + ∇*∇K J) v, v⟫ / 2`,
+$`|\nabla^*\nabla J| |K| + 2 n |\nabla J| |\nabla K| < -\langle (J \nabla^*\nabla K + \nabla^*\nabla K \, J) v, v \rangle / 2`,
 
-then `-⟪(J K + K J) u, u⟫ / 2 ≥ -C |u|²` everywhere
-(`CovariantDerivative.IsMetricCompatible.forall_le_neg_inner_comp_add_comp_apply_self_div_two`).
+then $`-\langle (J K + K J) u, u \rangle / 2 \ge -C |u|^2` everywhere
+({forward}`CovariantDerivative.IsMetricCompatible.forall_le_neg_inner_comp_add_comp_apply_self_div_two`).
 For the tangent bundle with the Levi-Civita connection the parallel extensions it asks for are
-`TauCeti.Manifold.exists_contMDiff_apply_eq_and_leviCivitaConnection_eq_zero`. The computation of
-the Hermitian part of `∇*∇K` from the curvature, Dirac and Weitzenböck equations is separate.
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Extension")}`TauCeti.Manifold.exists_contMDiff_apply_eq_and_leviCivitaConnection_eq_zero`.
+The computation of the Hermitian part of $`\nabla\cdot\nabla K` from the curvature, Dirac and
+Weitzenböck equations is separate.
 
 ## Main results
 
-* `CovariantDerivative.roughLaplacian_comp_add_comp`: the rough Laplacian of `J K + K J`.
-* `CovariantDerivative.norm_roughLaplacian_comp_add_comp_sub_le`: the bound on the terms with
-  derivatives of `J`.
-* `CovariantDerivative.IsMetricCompatible.forall_le_neg_inner_comp_add_comp_apply_self_div_two`:
-  Hamilton's maximum principle for the Hermitian part `-(J K + K J) / 2` with a non-parallel `J`.
+* {forward}`CovariantDerivative.roughLaplacian_comp_add_comp`: the rough Laplacian of $`J K + K J`.
+* {forward}`CovariantDerivative.norm_roughLaplacian_comp_add_comp_sub_le`: the bound on the terms
+  with derivatives of $`J`.
+* {forward}`CovariantDerivative.IsMetricCompatible.forall_le_neg_inner_comp_add_comp_apply_self_div_two`:
+  Hamilton's maximum principle for the Hermitian part $`-(J K + K J) / 2` with a non-parallel $`J`.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 4 (the maximum principle for symmetric tensors).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 3.4.
 -/
 
@@ -95,10 +104,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   {J K : Π x : M, V x →L[ℝ] V x}
 
-/-- **The rough Laplacian of `J K + K J`.** For smooth endomorphism fields `J` and `K` and an
-orthonormal basis `eᵢ` of the tangent space at `x`,
-`∇*∇(J K + K J) = (J ∇*∇K + ∇*∇K J) + ((∇*∇J) K + K (∇*∇J)) - 2 ∑ᵢ ((∇ᵢJ)(∇ᵢK) + (∇ᵢK)(∇ᵢJ))`.
-The first group is the term for a parallel `J`. -/
+/-- *The rough Laplacian of $`J K + K J`.* For smooth endomorphism fields {lean}`J` and {lean}`K`
+and an orthonormal basis $`e_i` of the tangent space at {lean}`x`,
+$`\nabla^*\nabla(J K + K J) = (J \nabla^*\nabla K + \nabla^*\nabla K \, J) + ((\nabla^*\nabla J) K + K (\nabla^*\nabla J)) - 2 \sum_i ((\nabla_i J)(\nabla_i K) + (\nabla_i K)(\nabla_i J))`.
+The first group is the term for a parallel {lean}`J`. -/
 theorem roughLaplacian_comp_add_comp
     (hJ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)))
@@ -130,10 +139,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   (cov : _root_.CovariantDerivative I F V) [ContMDiffCovariantDerivative cov ∞]
   {J K : Π x : M, V x →L[ℝ] V x}
 
-/-- **The terms of `∇*∇(J K + K J)` with derivatives of `J`.** For smooth endomorphism fields `J`
-and `K` over a Riemannian manifold of dimension `n`,
-`|∇*∇(J K + K J) - (J ∇*∇K + ∇*∇K J)| ≤ 2 |∇*∇J| |K| + 4 n |∇J| |∇K|`, with operator norms on the
-right. In particular the difference vanishes where `J` is parallel to second order. -/
+/-- *The terms of $`\nabla\cdot\nabla(J(K) + K(J))` with derivatives of {lean}`J`.* For smooth
+endomorphism fields {lean}`J` and {lean}`K` over a Riemannian manifold of dimension $`n`,
+$`|\nabla^*\nabla(J K + K J) - (J \nabla^*\nabla K + \nabla^*\nabla K \, J)| \le 2 |\nabla^*\nabla J| |K| + 4 n |\nabla J| |\nabla K|`,
+with operator norms on the right. In particular the difference vanishes where {lean}`J` is parallel
+to second order. -/
 theorem norm_roughLaplacian_comp_add_comp_sub_le
     (hJ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)))
@@ -193,16 +203,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {J K : Π x : M, V x →L[ℝ] V x}
 
-/-- **Hamilton's maximum principle for the Hermitian part with a non-parallel `J`.** On a compact
-boundaryless Riemannian manifold of dimension `n`, let `V` be a Riemannian bundle with a metric
-connection in which every vector extends to a smooth section parallel at its base point, such as
-the tangent bundle with the Levi-Civita connection, and let `J` and `K` be smooth skew-adjoint
-endomorphism fields of `V`. Suppose that at every unit vector `v ∈ V x` minimizing
-`-⟪(J K + K J) w, w⟫ / 2` over all unit vectors `w` of the bundle, with value below `-C`, the
-Hermitian part of `∇*∇K` dominates the terms with derivatives of `J`:
-`|∇*∇J| |K| + 2 n |∇J| |∇K| < -⟪(J ∇*∇K + ∇*∇K J) v, v⟫ / 2`. Then
-`-C |u|² ≤ -⟪(J K + K J) u, u⟫ / 2` for every `u`, that is, the Hermitian part is at least `-C`.
-When `J` is parallel the left side of the hypothesis vanishes. -/
+/-- *Hamilton's maximum principle for the Hermitian part with a non-parallel {lean}`J`.* On a
+compact boundaryless Riemannian manifold of dimension $`n`, let {lean}`V` be a Riemannian bundle
+with a metric connection in which every vector extends to a smooth section parallel at its base
+point, such as the tangent bundle with the Levi-Civita connection, and let {lean}`J` and {lean}`K`
+be smooth skew-adjoint endomorphism fields of {lean}`V`. Suppose that at every unit vector
+$`v \in V x` minimizing $`-\langle (J K + K J) w, w \rangle / 2` over all unit vectors $`w` of the
+bundle, with value below $`-C`, the Hermitian part of $`\nabla\cdot\nabla K` dominates the terms
+with derivatives of {lean}`J`:
+$`|\nabla^*\nabla J| |K| + 2 n |\nabla J| |\nabla K| < -\langle (J \nabla^*\nabla K + \nabla^*\nabla K \, J) v, v \rangle / 2`.
+Then $`-C |u|^2 \le -\langle (J K + K J) u, u \rangle / 2` for every {lean}`u`, that is, the
+Hermitian part is at least $`-C`. When {lean}`J` is parallel the left side of the hypothesis
+vanishes. -/
 theorem forall_le_neg_inner_comp_add_comp_apply_self_div_two (hcov : cov.IsMetricCompatible)
     (hJ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (J y)))

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 
+set_option doc.verso true
+
 /-!
 # Chart Gram matrices of nondegenerate metrics induced by Riemannian metrics
 

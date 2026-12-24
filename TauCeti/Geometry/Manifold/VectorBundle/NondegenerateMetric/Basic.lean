@@ -15,56 +15,63 @@ public import Mathlib.Topology.VectorBundle.FiniteDimensional
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
 import TauCeti.Topology.VectorBundle.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate metrics on a manifold
 
-This file bundles a field of symmetric nondegenerate real bilinear forms on the tangent bundle of
-a smooth manifold, of a regularity class `C^k` with `k : ℕ∞ω`; omitting `k` gives smooth metrics.
-Positivity is not required, the model space is an arbitrary normed space, and the manifold may
-have boundary or corners.
+This file bundles a field of symmetric nondegenerate real bilinear forms on the tangent bundle of a
+smooth manifold, of a regularity class $`C^k` with $`k \in \mathbb{N}_\infty^\omega`; omitting $`k`
+gives smooth metrics. Positivity is not required, the model space is an arbitrary normed space, and
+the manifold may have boundary or corners.
 
-The metric is stored as a native `ContMDiffSection` of the bundle of continuous bilinear forms.
-A metric of class `C^k` is also one of every class `C^l` with `l ≤ k`. When the model space is
-finite-dimensional, its pointwise nondegeneracy produces flat and sharp musical isomorphisms
-through `LinearMap.BilinForm.toDual`. Every Riemannian metric of class `C^k` gives such a
-nondegenerate metric, which connects this general carrier to Mathlib's positive-definite
-Riemannian carrier.
+The metric is stored as a native {name}`ContMDiffSection` of the bundle of continuous bilinear
+forms. A metric of class $`C^k` is also one of every class $`C^l` with $`l \le k`. When the model
+space is finite-dimensional, its pointwise nondegeneracy produces flat and sharp musical
+isomorphisms through {name}`LinearMap.BilinForm.toDual`. Every Riemannian metric of class $`C^k`
+gives such a nondegenerate metric, which connects this general carrier to Mathlib's
+positive-definite Riemannian carrier.
 
 These objects are the algebraic and differentiable carrier needed to state the Koszul
 construction of the Levi-Civita connection for an indefinite metric.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric`: a symmetric nondegenerate tangent bilinear
-  form of class `C^k`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.toContMDiffSection_apply`: evaluation of the
-  underlying smooth section agrees with evaluation of the metric.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.ofLE`: the same metric read at a lower
-  regularity, with `ofLE_refl` and `ofLE_ofLE`.
-* `TauCeti.Manifold.tangentBilinFormInCoordinates`: a tangent bilinear form read in a
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric`: a symmetric nondegenerate tangent
+  bilinear form of class $`C^k`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.toContMDiffSection_apply`: evaluation of
+  the underlying smooth section agrees with evaluation of the metric.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.ofLE`: the same metric read at a lower
+  regularity, with
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.ofLE_refl)}`ofLE_refl` and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.ofLE_ofLE)}`ofLE_ofLE`.
+* {forward}`TauCeti.Manifold.tangentBilinFormInCoordinates`: a tangent bilinear form read in a
   tangent-bundle trivialization, with its symmetry and nondegeneracy on the base set.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.inCoordinates`: the metric read in a
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.inCoordinates`: the metric read in a
   tangent-bundle trivialization, with its symmetry, nondegeneracy and regularity on the base set.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric`: the metric read in the chart at a
-  point, a field of symmetric nondegenerate bilinear forms on the chart target, of class `C^k`
-  there for `k ≤ ∞`, with `apply_eq_chartMetric_continuousLinearMapAt` (the metric in terms of
-  the chart metric) and `contDiffWithinAt_chartMetric` (its regularity within `range I` at any
-  point of the chart domain).
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.flat`: its fibrewise flat musical equivalence,
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric`: the metric read in the chart
+  at a point, a field of symmetric nondegenerate bilinear forms on the chart target, of class $`C^k`
+  there for $`k \le \infty`, with
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.apply_eq_chartMetric_continuousLinearMapAt)}`apply_eq_chartMetric_continuousLinearMapAt`
+  (the metric in terms of the chart metric) and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.contDiffWithinAt_chartMetric)}`contDiffWithinAt_chartMetric`
+  (its regularity within {forward_lean}`Set.range I` at any point of the chart domain).
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.flat`: its fibrewise flat musical
+  equivalence, for a finite-dimensional model space.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.sharp`: the inverse musical equivalence,
   for a finite-dimensional model space.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.sharp`: the inverse musical equivalence, for a
-  finite-dimensional model space.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.ofRiemannianBundle`: the metric of a smooth
-  Riemannian bundle instance on the tangent bundle, as a smooth nondegenerate metric.
-* `Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric`: the positive-definite specialization,
-  at every regularity, compatible with lowering the regularity.
-* `Bundle.ContMDiffRiemannianMetric.chartMetric_opens_model_space`: on an open subset of a normed
-  space, the chart metric of a Riemannian metric is the metric itself.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.ofRiemannianBundle`: the metric of a
+  smooth Riemannian bundle instance on the tangent bundle, as a smooth nondegenerate metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric`: the positive-definite
+  specialization, at every regularity, compatible with lowering the regularity.
+* {forward}`Bundle.ContMDiffRiemannianMetric.chartMetric_opens_model_space`: on an open subset of a
+  normed space, the chart metric of a Riemannian metric is the metric itself.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapters 2 and 5.
 -/
 
@@ -81,15 +88,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A field of symmetric nondegenerate real bilinear forms on the tangent bundle, of class `C^k`.
-Omitting `k` gives a smooth metric.
+/-- A field of symmetric nondegenerate real bilinear forms on the tangent bundle, of class $`C^k`.
+Omitting {lean}`k` gives a smooth metric.
 
-The form is a native `C^k` section of the continuous-bilinear-form bundle. Nondegeneracy is the
-native algebraic predicate on its underlying `LinearMap.BilinForm`, injectivity of the form into
-the algebraic dual; it does not impose positivity or choose any signature, and in infinite
+The form is a native $`C^k` section of the continuous-bilinear-form bundle. Nondegeneracy is the
+native algebraic predicate on its underlying {name}`LinearMap.BilinForm`, injectivity of the form
+into the algebraic dual; it does not impose positivity or choose any signature, and in infinite
 dimensions it does not make the form a continuous linear isomorphism onto the continuous dual. -/
 structure ContMDiffNondegenerateMetric (k : ℕ∞ω := ∞) where
-  /-- The `C^k` section of continuous bilinear forms. -/
+  /-- The $`C^k` section of continuous bilinear forms. -/
   toContMDiffSection :
     Cₛ^k⟮I; E →L[ℝ] E →L[ℝ] ℝ,
       fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ⟯
@@ -112,14 +119,14 @@ theorem toContMDiffSection_apply (g : ContMDiffNondegenerateMetric (I := I) (M :
     (x : M) : g.toContMDiffSection x = g x := by
   rfl
 
-/-- The underlying field of bilinear forms is of class `C^k`. -/
+/-- The underlying field of bilinear forms is of class $`C^k`. -/
 theorem contMDiff (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) k
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) x (g x)) :=
   g.toContMDiffSection.contMDiff
 
-/-- Pairing two differentiable vector fields with a nondegenerate metric of class `C^k`, `k ≠ 0`,
-is differentiable. -/
+/-- Pairing two differentiable vector fields with a nondegenerate metric of class $`C^k`,
+$`k \ne 0`, is differentiable. -/
 theorem mdifferentiableAt_apply (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     (hk : k ≠ 0) {Y Z : Π x : M, TangentSpace I x} {x : M}
     (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
@@ -128,7 +135,7 @@ theorem mdifferentiableAt_apply (g : ContMDiffNondegenerateMetric (I := I) (M :=
   simpa [mdifferentiableAt_section_iff] using h
 
 /-- Pairing two vector fields continuous at a point with a nondegenerate metric of any class
-`C^k`, continuous metrics included, gives a function continuous at that point. -/
+$`C^k`, continuous metrics included, gives a function continuous at that point. -/
 protected theorem continuousAt_apply (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     {Y Z : Π x : M, TangentSpace I x} {x : M}
     (hY : ContinuousAt (fun x ↦ TotalSpace.mk' E (E := TangentSpace I) x (Y x)) x)
@@ -140,7 +147,7 @@ protected theorem continuousAt_apply (g : ContMDiffNondegenerateMetric (I := I) 
   simpa only [Function.comp_def, Trivial.homeomorphProd_apply] using
     continuous_snd.continuousAt.comp h
 
-/-- Pairing two continuous vector fields with a nondegenerate metric of any class `C^k`,
+/-- Pairing two continuous vector fields with a nondegenerate metric of any class $`C^k`,
 continuous metrics included, gives a continuous function. -/
 protected theorem continuous_apply (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     {Y Z : Π x : M, TangentSpace I x}
@@ -170,8 +177,8 @@ theorem ext {g h : ContMDiffNondegenerateMetric (I := I) (M := M) k}
 
 /-! ### Lowering the regularity -/
 
-/-- A nondegenerate metric of class `C^k`, read as one of class `C^l` for `l ≤ k`: the same field
-of symmetric nondegenerate forms with the weaker regularity. -/
+/-- A nondegenerate metric of class $`C^k`, read as one of class $`C^l` for $`l \le k`: the same
+field of symmetric nondegenerate forms with the weaker regularity. -/
 def ofLE (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) {l : ℕ∞ω} (hlk : l ≤ k) :
     ContMDiffNondegenerateMetric (I := I) (M := M) l where
   toContMDiffSection := ⟨fun x ↦ g x, g.contMDiff.of_le hlk⟩
@@ -184,7 +191,7 @@ theorem ofLE_apply (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) {l : �
     (hlk : l ≤ k) (x : M) : g.ofLE hlk x = g x :=
   (rfl)
 
-/-- Lowering the regularity of a metric of class `C^k` to `C^k` gives the same metric. -/
+/-- Lowering the regularity of a metric of class $`C^k` to $`C^k` gives the same metric. -/
 @[simp]
 theorem ofLE_refl (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (hkk : k ≤ k) :
     g.ofLE hkk = g :=
@@ -200,9 +207,9 @@ end ContMDiffNondegenerateMetric
 
 /-! ### Tangent bilinear forms read in a trivialization -/
 
-/-- A bilinear form `ϕ` on the tangent space at `x`, read in the trivialization of the tangent
-bundle at `a`: a continuous bilinear form on the model space. It is meaningful for `x` in the base
-set of that trivialization. -/
+/-- A bilinear form {lean}`ϕ` on the tangent space at {lean}`x`, read in the trivialization of the
+tangent bundle at {lean}`a`: a continuous bilinear form on the model space. It is meaningful for
+{lean}`x` in the base set of that trivialization. -/
 def tangentBilinFormInCoordinates (a x : M)
     (ϕ : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) : E →L[ℝ] E →L[ℝ] ℝ :=
   ContinuousLinearMap.inCoordinates E (fun y : M ↦ TangentSpace I y)
@@ -216,7 +223,7 @@ theorem tangentBilinFormInCoordinates_def (a x : M)
         (fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) a x a x ϕ := by
   rfl
 
-/-- On the base set of the trivialization at `a`, a tangent bilinear form read in that
+/-- On the base set of the trivialization at {lean}`a`, a tangent bilinear form read in that
 trivialization pairs two vectors of the model space as the form pairs the tangent vectors with
 these coordinates. -/
 theorem tangentBilinFormInCoordinates_apply (a : M) {x : M}
@@ -232,7 +239,7 @@ theorem tangentBilinFormInCoordinates_apply (a : M) {x : M}
       (E₃ := Bundle.Trivial M ℝ) (x₀ := a) (x := x)
       (ϕ := ϕ) hx hx (by simp) (v := v) (w := w))
 
-/-- On the base set of the trivialization at `a`, a tangent bilinear form read in that
+/-- On the base set of the trivialization at {lean}`a`, a tangent bilinear form read in that
 trivialization is the congruence of the form by the trivialization's linear equivalence. -/
 theorem tangentBilinFormInCoordinates_toBilinForm (a : M) {x : M}
     (hx : x ∈ (trivializationAt E (fun y : M ↦ TangentSpace I y) a).baseSet)
@@ -266,9 +273,9 @@ theorem nondegenerate_tangentBilinFormInCoordinates (a : M) {x : M}
   rw [tangentBilinFormInCoordinates_toBilinForm a hx]
   exact hϕ.congr _
 
-/-- A family of tangent bilinear forms that is continuous at `y₀`, as a map into the total space
-of the tangent bilinear-form bundle, is continuous at `y₀` when read in the trivialization at its
-base point at `y₀`. -/
+/-- A family of tangent bilinear forms that is continuous at {lean}`y₀`, as a map into the total
+space of the tangent bilinear-form bundle, is continuous at {lean}`y₀` when read in the
+trivialization at its base point at {lean}`y₀`. -/
 theorem continuousAt_tangentBilinFormInCoordinates {X : Type*} [TopologicalSpace X]
     {q : X → TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
       fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
@@ -281,9 +288,9 @@ namespace ContMDiffNondegenerateMetric
 
 /-! ### The metric read in a trivialization -/
 
-/-- The metric `g` at `x`, read in the trivialization of the tangent bundle at `a`: a continuous
-bilinear form on the model space. It is meaningful for `x` in the base set of that
-trivialization. -/
+/-- The metric {lean}`g` at {lean}`x`, read in the trivialization of the tangent bundle at
+{lean}`a`: a continuous bilinear form on the model space. It is meaningful for {lean}`x` in the base
+set of that trivialization. -/
 def inCoordinates (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (a x : M) :
     E →L[ℝ] E →L[ℝ] ℝ :=
   tangentBilinFormInCoordinates a x (g x)
@@ -295,8 +302,8 @@ theorem inCoordinates_eq_tangentBilinFormInCoordinates
     g.inCoordinates a x = tangentBilinFormInCoordinates a x (g x) :=
   (rfl)
 
-/-- On the base set of the trivialization at `a`, the metric read in that trivialization pairs two
-vectors of the model space as `g` pairs the tangent vectors with these coordinates. -/
+/-- On the base set of the trivialization at {lean}`a`, the metric read in that trivialization pairs
+two vectors of the model space as {lean}`g` pairs the tangent vectors with these coordinates. -/
 theorem inCoordinates_apply
     (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (a : M) {x : M}
     (hx : x ∈ (trivializationAt E (fun y : M ↦ TangentSpace I y) a).baseSet) (v w : E) :
@@ -305,8 +312,8 @@ theorem inCoordinates_apply
         ((trivializationAt E (fun y : M ↦ TangentSpace I y) a).symm x w) :=
   tangentBilinFormInCoordinates_apply a hx (g x) v w
 
-/-- On the base set of the trivialization at `a`, the metric read in that trivialization is the
-congruence of the metric by the trivialization's linear equivalence. -/
+/-- On the base set of the trivialization at {lean}`a`, the metric read in that trivialization is
+the congruence of the metric by the trivialization's linear equivalence. -/
 theorem inCoordinates_toBilinForm
     (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (a : M) {x : M}
     (hx : x ∈ (trivializationAt E (fun y : M ↦ TangentSpace I y) a).baseSet) :
@@ -330,8 +337,8 @@ theorem nondegenerate_inCoordinates
     (g.inCoordinates a x).toBilinForm.Nondegenerate :=
   nondegenerate_tangentBilinFormInCoordinates a hx (g.nondegenerate x)
 
-/-- The metric read in the trivialization at `a` is of class `C^k` at every point of its base
-set, for `k ≤ ∞`: the tangent-bundle trivializations of a smooth manifold are only smoothly
+/-- The metric read in the trivialization at {lean}`a` is of class $`C^k` at every point of its base
+set, for $`k \le \infty`: the tangent-bundle trivializations of a smooth manifold are only smoothly
 compatible. -/
 theorem contMDiffAt_inCoordinates [ENat.LEInfty k]
     (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (a : M) {x : M}
@@ -349,9 +356,10 @@ section Chart
 
 variable (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) {x₀ y : M}
 
-/-- The metric `g` read in the chart at `x₀`: at a point `z` of the model space, the bilinear form
-on `E` obtained by reading `g` at `(extChartAt I x₀).symm z` in the trivialization of the tangent
-bundle at `x₀`. It is meaningful on the chart target `(extChartAt I x₀).target`. -/
+/-- The metric {lean}`g` read in the chart at {lean}`x₀`: at a point {lean}`z` of the model space,
+the bilinear form on {lean}`E` obtained by reading {lean}`g` at {lean}`(extChartAt I x₀).symm z` in
+the trivialization of the tangent bundle at {lean}`x₀`. It is meaningful on the chart target
+{lean}`(extChartAt I x₀).target`. -/
 def chartMetric (x₀ : M) (z : E) : E →L[ℝ] E →L[ℝ] ℝ :=
   g.inCoordinates x₀ ((extChartAt I x₀).symm z)
 
@@ -360,8 +368,9 @@ theorem chartMetric_def (x₀ : M) (z : E) :
     g.chartMetric x₀ z = g.inCoordinates x₀ ((extChartAt I x₀).symm z) := by
   rfl
 
-/-- At a point `z` of the chart target, the chart metric pairs two vectors of the model space as
-`g` pairs the tangent vectors at `(extChartAt I x₀).symm z` with these coordinates. -/
+/-- At a point {lean}`z` of the chart target, the chart metric pairs two vectors of the model space
+as {lean}`g` pairs the tangent vectors at {lean}`(extChartAt I x₀).symm z` with these coordinates.
+-/
 theorem chartMetric_apply {z : E} (hz : z ∈ (extChartAt I x₀).target) (u w : E) :
     g.chartMetric x₀ z u w =
       g ((extChartAt I x₀).symm z)
@@ -369,8 +378,8 @@ theorem chartMetric_apply {z : E} (hz : z ∈ (extChartAt I x₀).target) (u w :
         ((trivializationAt E (TangentSpace I) x₀).symm ((extChartAt I x₀).symm z) w) :=
   g.inCoordinates_apply x₀ (by simpa using (extChartAt I x₀).map_target hz) u w
 
-/-- At the chart image of a point `y` of the chart domain, the chart metric pairs two vectors of
-the model space as `g` pairs the tangent vectors at `y` with these coordinates. -/
+/-- At the chart image of a point {lean}`y` of the chart domain, the chart metric pairs two vectors
+of the model space as {lean}`g` pairs the tangent vectors at {lean}`y` with these coordinates. -/
 theorem chartMetric_extChartAt_apply (hy : y ∈ (extChartAt I x₀).source) (u w : E) :
     g.chartMetric x₀ (extChartAt I x₀ y) u w =
       g y ((trivializationAt E (TangentSpace I) x₀).symm y u)
@@ -378,9 +387,9 @@ theorem chartMetric_extChartAt_apply (hy : y ∈ (extChartAt I x₀).source) (u 
   rw [chartMetric, (extChartAt I x₀).left_inv hy]
   exact g.inCoordinates_apply x₀ (by simpa using hy) u w
 
-/-- At a point `y` of the chart domain, the metric is the chart metric at `x₀` on the coordinates
-of the vectors in the trivialization of the tangent bundle at `x₀`. This is the inverse form of
-`chartMetric_extChartAt_apply`. -/
+/-- At a point {lean}`y` of the chart domain, the metric is the chart metric at {lean}`x₀` on the
+coordinates of the vectors in the trivialization of the tangent bundle at {lean}`x₀`. This is the
+inverse form of {name}`chartMetric_extChartAt_apply`. -/
 theorem apply_eq_chartMetric_continuousLinearMapAt (hy : y ∈ (extChartAt I x₀).source)
     (p q : TangentSpace I y) :
     g y p q = g.chartMetric x₀ (extChartAt I x₀ y)
@@ -391,9 +400,9 @@ theorem apply_eq_chartMetric_continuousLinearMapAt (hy : y ∈ (extChartAt I x�
     ← Trivialization.symmL_apply (R := ℝ) _ hyb, Trivialization.symmL_continuousLinearMapAt _ hyb,
     Trivialization.symmL_continuousLinearMapAt _ hyb]
 
-/-- At the chart image of a point `y` of the chart domain, the chart metric pairs two vectors of a
-basis `b` of the model space as `g` pairs the corresponding vectors at `y` of the coordinate frame
-of `b`. -/
+/-- At the chart image of a point {lean}`y` of the chart domain, the chart metric pairs two vectors
+of a basis {lean}`b` of the model space as {lean}`g` pairs the corresponding vectors at {lean}`y` of
+the coordinate frame of {lean}`b`. -/
 theorem chartMetric_extChartAt_apply_basis {ι : Type*} (b : Module.Basis ι ℝ E)
     (hy : y ∈ (extChartAt I x₀).source) (i j : ι) :
     g.chartMetric x₀ (extChartAt I x₀ y) (b i) (b j) =
@@ -425,8 +434,8 @@ theorem chartMetric_ofLE {l : ℕ∞ω} (hlk : l ≤ k) (x₀ : M) :
   funext z
   simp only [chartMetric_def, inCoordinates_eq_tangentBilinFormInCoordinates, ofLE_apply]
 
-/-- At the centre of its chart, the Gram matrix of the chart metric in a basis `b` of the model
-space is the Gram matrix of the metric. -/
+/-- At the centre of its chart, the Gram matrix of the chart metric in a basis {lean}`b` of the
+model space is the Gram matrix of the metric. -/
 theorem toMatrix₂_chartMetric_extChartAt_self {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℝ E) (x₀ : M) :
     LinearMap.toMatrix₂ b b (g.chartMetric x₀ (extChartAt I x₀ x₀)).toBilinForm =
@@ -441,8 +450,8 @@ theorem isSymm_chartMetric {z : E} (hz : z ∈ (extChartAt I x₀).target) :
   LinearMap.BilinForm.isSymm_iff.1 <|
     g.isSymm_inCoordinates x₀ (by simpa using (extChartAt I x₀).map_target hz)
 
-/-- Near the chart image of any point of the chart domain, within `range I`, the chart metric is
-symmetric. -/
+/-- Near the chart image of any point of the chart domain, within {forward_lean}`Set.range I`, the
+chart metric is symmetric. -/
 theorem eventually_isSymm_chartMetric (hy : y ∈ (extChartAt I x₀).source) :
     ∀ᶠ z in 𝓝[Set.range I] extChartAt I x₀ y, (g.chartMetric x₀ z).toBilinForm.IsSymm :=
   Filter.eventually_of_mem (extChartAt_target_mem_nhdsWithin' hy) fun _ hz ↦
@@ -468,7 +477,7 @@ theorem det_toMatrix₂_chartMetric_ne_zero {ι : Type*} [Fintype ι] [Decidable
     (LinearMap.toMatrix₂ b b (g.chartMetric x₀ z).toBilinForm).det ≠ 0 :=
   (LinearMap.nondegenerate_iff_det_ne_zero b).1 (g.nondegenerate_chartMetric hz)
 
-/-- The chart metric is of class `C^k` on the chart target, for `k ≤ ∞`. -/
+/-- The chart metric is of class $`C^k` on the chart target, for $`k \le \infty`. -/
 theorem contDiffOn_chartMetric [ENat.LEInfty k] (x₀ : M) :
     ContDiffOn ℝ k (g.chartMetric x₀) (extChartAt I x₀).target := by
   rw [← contMDiffOn_iff_contDiffOn]
@@ -476,13 +485,13 @@ theorem contDiffOn_chartMetric [ENat.LEInfty k] (x₀ : M) :
   exact (g.contMDiffAt_inCoordinates x₀ (by simpa using (extChartAt I x₀).map_target hz))
     |>.comp_contMDiffWithinAt z (contMDiffOn_extChartAt_symm x₀ z hz)
 
-/-- The chart metric is of class `C^n` on the chart target for `n ≤ k` and `n ≤ ∞`. -/
+/-- The chart metric is of class $`C^n` on the chart target for $`n \le k` and $`n \le \infty`. -/
 theorem contDiffOn_chartMetric_of_le {n : ℕ∞ω} [ENat.LEInfty n] (hnk : n ≤ k) (x₀ : M) :
     ContDiffOn ℝ n (g.chartMetric x₀) (extChartAt I x₀).target :=
   g.chartMetric_ofLE hnk x₀ ▸ (g.ofLE hnk).contDiffOn_chartMetric x₀
 
-/-- The chart metric at `x₀` is of class `C^n`, for `n ≤ k` and `n ≤ ∞`, within `range I` at the
-chart image of any point of the chart domain. -/
+/-- The chart metric at {lean}`x₀` is of class $`C^n`, for $`n \le k` and $`n \le \infty`, within
+{forward_lean}`Set.range I` at the chart image of any point of the chart domain. -/
 theorem contDiffWithinAt_chartMetric {n : ℕ∞ω} [ENat.LEInfty n] (hnk : n ≤ k)
     (hy : y ∈ (extChartAt I x₀).source) :
     ContDiffWithinAt ℝ n (g.chartMetric x₀) (Set.range I) (extChartAt I x₀ y) :=
@@ -490,16 +499,16 @@ theorem contDiffWithinAt_chartMetric {n : ℕ∞ω} [ENat.LEInfty n] (hnk : n �
     ((extChartAt I x₀).map_source hy)).mono_of_mem_nhdsWithin
       (extChartAt_target_mem_nhdsWithin' hy)
 
-/-- The chart metric is of class `C^n`, for `n ≤ k` and `n ≤ ∞`, at interior points of the
-chart target. -/
+/-- The chart metric is of class $`C^n`, for $`n \le k` and $`n \le \infty`, at interior points of
+the chart target. -/
 theorem contDiffAt_chartMetric_of_le {n : ℕ∞ω} [ENat.LEInfty n] (hnk : n ≤ k)
     (hy : y ∈ (extChartAt I x₀).source) (hint : extChartAt I x₀ y ∈ interior (Set.range I)) :
     ContDiffAt ℝ n (g.chartMetric x₀) (extChartAt I x₀ y) :=
   (g.contDiffOn_chartMetric_of_le hnk x₀).contDiffAt
     (TauCeti.extChartAt_target_mem_nhds_of_mem_interior ((extChartAt I x₀).map_source hy) hint)
 
-/-- The chart metric is of class `C^k`, for `k ≤ ∞`, at the chart image of every point of the
-chart domain lying in the interior of the model. -/
+/-- The chart metric is of class $`C^k`, for $`k \le \infty`, at the chart image of every point of
+the chart domain lying in the interior of the model. -/
 theorem contDiffAt_chartMetric [ENat.LEInfty k] (hy : y ∈ (extChartAt I x₀).source)
     (hint : extChartAt I x₀ y ∈ interior (Set.range I)) :
     ContDiffAt ℝ k (g.chartMetric x₀) (extChartAt I x₀ y) :=
@@ -511,7 +520,7 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- The flat musical isomorphism induced by a nondegenerate metric at `x`. Its inverse is
+/-- The flat musical isomorphism induced by a nondegenerate metric at {lean}`x`. Its inverse is
 the sharp musical isomorphism. -/
 noncomputable def flat (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (x : M) :
     TangentSpace I x ≃ₗ[ℝ] Module.Dual ℝ (TangentSpace I x) :=
@@ -522,7 +531,7 @@ theorem flat_eq_toDual (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (x
     g.flat x = (g x).toBilinForm.toDual (g.nondegenerate x) := by
   rw [flat]
 
-/-- The sharp musical isomorphism induced by a nondegenerate metric at `x`. -/
+/-- The sharp musical isomorphism induced by a nondegenerate metric at {lean}`x`. -/
 noncomputable def sharp (g : ContMDiffNondegenerateMetric (I := I) (M := M) k) (x : M) :
     Module.Dual ℝ (TangentSpace I x) ≃ₗ[ℝ] TangentSpace I x :=
   (g.flat x).symm
@@ -592,8 +601,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ∞ω}
 
-/-- A positive-definite Riemannian metric of class `C^n`, viewed as a symmetric nondegenerate
-metric of class `C^n` without forgetting its fibrewise values. -/
+/-- A positive-definite Riemannian metric of class $`C^n`, viewed as a symmetric nondegenerate
+metric of class $`C^n` without forgetting its fibrewise values. -/
 def toNondegenerateMetric
     (g : ContMDiffRiemannianMetric I n E (fun x : M ↦ TangentSpace I x)) :
     Manifold.ContMDiffNondegenerateMetric (I := I) (M := M) n where

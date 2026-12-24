@@ -20,107 +20,119 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
 import TauCeti.Topology.Algebra.Support.EqOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut-off frames of a vector bundle
 
-A trivialization `t` of a smooth vector bundle `V → M` gives a frame of `V` only over its base set.
-Multiplying by a smooth function `ψ` supported in the base set turns it into global data:
+A trivialization $`t` of a smooth vector bundle $`V \to M` gives a frame of $`V` only over its base
+set. Multiplying by a smooth function $`\psi` supported in the base set turns it into global data:
 
-* the **cut-off frame section** `x ↦ ψ(x) t⁻¹ₓ v` of `V`, for a vector `v` of the model fibre
-  (`Bundle.Trivialization.cutoffFrameSection`), is a smooth section of `V` on all of `M`;
-* for a complex bundle over a real manifold, the **cut-off frame coefficient**
-  `x ↦ χ(x) ℓ(tₓ (h x))` of a smooth section `h`, for a complex-linear functional `ℓ` on the model
-  fibre (`Bundle.Trivialization.cutoffFrameCoeff`), is a smooth complex-valued function on `M`,
-  complex-linear in `h`;
-* for a real bundle, the **cut-off dual frame** `x ↦ ψ(x) ℓ ∘ tₓ`, for a linear functional `ℓ` on
-  the model fibre (`Bundle.Trivialization.cutoffDualFrame`), is a smooth section of the dual
-  bundle `V* = Hom(V, ℝ)` (`Bundle.Trivialization.contMDiff_cutoffDualFrame`). With the cut-off
-  frame sections of a basis `(bⱼ)` it reproduces vectors up to the factor `ψ²`:
-  `∑ⱼ ψ bⱼ*(t v) · ψ t⁻¹ bⱼ = ψ² v`
-  (`Bundle.Trivialization.sum_cutoffDualFrame_smul_cutoffFrameSection`).
+* the *cut-off frame section* $`x \mapsto \psi(x) t^{-1}_x v` of $`V`, for a vector $`v` of the
+  model fibre ({forward}`Bundle.Trivialization.cutoffFrameSection`), is a smooth section of $`V` on
+  all of $`M`;
+* for a complex bundle over a real manifold, the *cut-off frame coefficient*
+  $`x \mapsto \chi(x) \ell(t_x(h(x)))` of a smooth section $`h`, for a complex-linear functional
+  $`\mathcal{l}` on the model fibre ({forward}`Bundle.Trivialization.cutoffFrameCoeff`), is a smooth
+  complex-valued function on $`M`, complex-linear in $`h`;
+* for a real bundle, the *cut-off dual frame* $`x \mapsto \psi(x) \mathcal{l} \circ t_x`, for a
+  linear functional $`\mathcal{l}` on the model fibre
+  ({forward}`Bundle.Trivialization.cutoffDualFrame`), is a smooth section of the dual bundle
+  $`V^* = \operatorname{Hom}(V, \mathbb{R})`
+  ({forward}`Bundle.Trivialization.contMDiff_cutoffDualFrame`). With the cut-off frame sections of a
+  basis $`(b_j)` it reproduces vectors up to the factor $`\psi^2`:
+  $`\sum_j \psi b_j^*(t(v)) \cdot \psi t^{-1} b_j = \psi^2 v`
+  ({forward}`Bundle.Trivialization.sum_cutoffDualFrame_smul_cutoffFrameSection`).
 
-For a basis `(bᵢ)` of the model fibre and `ψ = 1` on the support of `ρ`, the cut-off frame sections
-`ψ t⁻¹ bᵢ` with the coefficients `ρ bᵢ*(t h)` add up to `ρ h`
-(`Bundle.Trivialization.sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`). Over a compact set
-`K` finitely many trivializations and a partition of unity then write every section as a finite
-sum of cut-off frame sections with cut-off frame coefficients
-(`IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`). This is how an
-operator out of the sections of a bundle is split into its matrix entries near `K`.
+For a basis $`(b_i)` of the model fibre and $`\psi = 1` on the support of $`\rho`, the cut-off frame
+sections $`\psi t^{-1} b_i` with the coefficients $`\rho(b_i)\cdot(t(h))` add up to $`\rho h`
+({forward}`Bundle.Trivialization.sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`). Over a
+compact set $`K` finitely many trivializations and a partition of unity then write every section as
+a finite sum of cut-off frame sections with cut-off frame coefficients
+({forward}`IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`). This is how an
+operator out of the sections of a bundle is split into its matrix entries near $`K`.
 
 These read operators between sections of bundles as matrices of operators on functions, without
-restricting to the base set of a trivialization: the entries of an operator `P` are the operators
-`f ↦ χ ℓ(t' (P (f ψ t⁻¹ v)))` on functions on `M`.
+restricting to the base set of a trivialization: the entries of an operator $`P` are the operators
+$`f \mapsto \chi \ell(t'(P(f \psi t^{-1} v)))` on functions on $`M`.
 
-Conversely, cut-off frames recover sections: if `tᵢ` are finitely many trivializations, `gᵢ`
-functions supported in their base sets with `∑ᵢ gᵢ² = 1` wherever a section `h` does not vanish,
-and `(bⱼ)` a basis of the model fibre, then `h = ∑ᵢ ∑ⱼ gᵢ bⱼ*(tᵢ h) · gᵢ tᵢ⁻¹ bⱼ`
-(`ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`). This is what composes the
-matrices of two operators. A single vector `v` of the fibre over `x` has the same expansion
-(`Bundle.Trivialization.eq_sum_sum_smul_coord_smul_cutoffFrameSection_apply`); in one
-trivialization alone it gives `gᵢ(x)² v`
-(`Bundle.Trivialization.sum_smul_coord_smul_cutoffFrameSection_apply`).
+Conversely, cut-off frames recover sections: if $`t_i` are finitely many trivializations, $`g_i`
+functions supported in their base sets with $`\sum_i g_i^2 = 1` wherever a section $`h` does not
+vanish, and $`(b_j)` a basis of the model fibre, then
+$`h = \sum_i \sum_j g_i b_j^*(t_i(h)) \cdot g_i t_i^{-1} b_j`
+({forward}`ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`). This is what composes
+the matrices of two operators. A single vector $`v` of the fibre over $`x` has the same expansion
+({forward}`Bundle.Trivialization.eq_sum_sum_smul_coord_smul_cutoffFrameSection_apply`); in one
+trivialization alone it gives $`g_i(x)^2 v`
+({forward}`Bundle.Trivialization.sum_smul_coord_smul_cutoffFrameSection_apply`).
 
-Cut-off frames also change frames. Where a cutoff `ρ` equals `1` inside the base set of a second
-trivialization `t₀`, a cut-off frame coefficient is a combination of the coefficients in `t₀`
-(`Bundle.Trivialization.cutoffFrameCoeff_apply_eq_sum`). For a cutoff `θ` supported where `ρ = 1`,
-every section `s` is `∑ᵢ θ ρ bᵢ*(t₀ s) ρ t₀⁻¹ bᵢ + (1 - θ) s`
-(`Bundle.Trivialization.smul_eq_sum_smul_cutoffFrameSection_add`). Applied with `θ = 1` near a
-point `x`, this shows that an operator between sections of complex bundles which is linear over the
-complex-valued smooth functions, from a bundle of finite rank, is pointwise: `(P s)(x)` only depends
-on `s(x)` (`TauCeti.apply_eq_apply_of_map_smul`). Read in a second trivialization
-`t'`, a frame vector `t_b⁻¹ w` is smooth in `b` on the overlap of the base sets, as the coordinate
-change from `t` to `t'` applied to `w`
-(`Bundle.Trivialization.contMDiffOn_continuousLinearMapAt_symmL`), and a complex-linear functional
-`φ` on a fibre takes the value `g(x) φ(tₓ⁻¹ w)` on the cut-off frame section `g t⁻¹ w`
-(`Bundle.Trivialization.apply_cutoffFrameSection`).
+Cut-off frames also change frames. Where a cutoff $`\rho` equals $`1` inside the base set of a
+second trivialization $`t_0`, a cut-off frame coefficient is a combination of the coefficients in
+$`t_0` ({forward}`Bundle.Trivialization.cutoffFrameCoeff_apply_eq_sum`). For a cutoff $`\theta`
+supported where $`\rho = 1`, every section $`s` is
+$`\sum_i \theta \rho b_i^*(t_0(s)) \rho t_0^{-1} b_i + (1 - \theta) s`
+({forward}`Bundle.Trivialization.smul_eq_sum_smul_cutoffFrameSection_add`). Applied with
+$`\theta = 1` near a point $`x`, this shows that an operator between sections of complex bundles
+which is linear over the complex-valued smooth functions, from a bundle of finite rank, is
+pointwise: $`(P(s))(x)` only depends on $`s(x)` ({forward}`TauCeti.apply_eq_apply_of_map_smul`).
+Read in a second trivialization $`t'`, a frame vector $`t_b^{-1} w` is smooth in $`b` on the overlap
+of the base sets, as the coordinate change from $`t` to $`t'` applied to $`w`
+({forward}`Bundle.Trivialization.contMDiffOn_continuousLinearMapAt_symmL`), and a complex-linear
+functional $`\varphi` on a fibre takes the value $`g(x) \varphi(t_x^{-1} w)` on the cut-off frame
+section $`g t^{-1} w` ({forward}`Bundle.Trivialization.apply_cutoffFrameSection`).
 
-In a chart `e` whose source lies in the base set of `t`, a Schwartz function `u` on the model space
-and a cutoff `ψ` with compact support in the chart target give the **chart cut-off section**
-`x ↦ t⁻¹ₓ (ψ(e x) u(e x))` (`Bundle.Trivialization.chartCutoffSection`), on which chart
-compressions of operators between bundles are evaluated. It is complex-linear in `u`
-(`Bundle.Trivialization.chartCutoffSection_add`, `Bundle.Trivialization.chartCutoffSection_smul`
-and the companion lemmas for `0`, `-u` and `u - v`). In terms of cut-off frames, it is the sum
-of the cut-off frame sections `ρ t⁻¹ bᵢ` with the pulled back coefficients `(ψ bᵢ*(u)) ∘ e`
-(`Bundle.Trivialization.chartCutoffSection_eq_sum`). A cutoff `τ` read on `M` absorbs the chart
-cut-off section by a cutoff equal to `1` on the support of `τ`
-(`Bundle.Trivialization.complexCutoffPullback_smul_chartCutoffSection`). The extension of a real
-test function `φ` times a vector `v` is the chart cut-off section, by a cutoff equal to `1` on
-the support of `φ`, of any Schwartz function agreeing with `φ v` on the chart target
-(`Bundle.Trivialization.chartCutoffSection_eq_val_chartTestSection`), and it is the complex
-pullback of `φ` times the cut-off frame section `ρ t⁻¹ v`
-(`Bundle.Trivialization.chartTestSection_postcompCLM_toSpanSingleton`). Likewise, a section `u`
-multiplied by a function `Ψ` is the sum of the cut-off frame sections `ρ t⁻¹ bᵢ` with the
-coefficients `Ψ · ρ bᵢ*(t u)`, when `ρ = 1` wherever `Ψ ≠ 0`
-(`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`).
+In a chart $`e` whose source lies in the base set of $`t`, a Schwartz function $`u` on the model
+space and a cutoff $`\psi` with compact support in the chart target give the *chart cut-off section*
+$`x \mapsto t^{-1}_x (\psi(e x) u(e x))` ({forward}`Bundle.Trivialization.chartCutoffSection`), on
+which chart compressions of operators between bundles are evaluated. It is complex-linear in $`u`
+({forward}`Bundle.Trivialization.chartCutoffSection_add`,
+{forward}`Bundle.Trivialization.chartCutoffSection_smul` and the companion lemmas for $`0`, $`-u`
+and $`u - v`). In terms of cut-off frames, it is the sum of the cut-off frame sections
+$`\rho t^{-1} b_i` with the pulled back coefficients $`(\psi(b_i)\cdot(u)) \circ e`
+({forward}`Bundle.Trivialization.chartCutoffSection_eq_sum`). A cutoff $`\tau` read on $`M` absorbs
+the chart cut-off section by a cutoff equal to $`1` on the support of $`\tau`
+({forward}`Bundle.Trivialization.complexCutoffPullback_smul_chartCutoffSection`). The extension of a
+real test function $`\varphi` times a vector $`v` is the chart cut-off section, by a cutoff equal to
+$`1` on the support of $`\varphi`, of any Schwartz function agreeing with $`\varphi v` on the chart
+target ({forward}`Bundle.Trivialization.chartCutoffSection_eq_val_chartTestSection`), and it is the
+complex pullback of $`\varphi` times the cut-off frame section $`\rho t^{-1} v`
+({forward}`Bundle.Trivialization.chartTestSection_postcompCLM_toSpanSingleton`). Likewise, a section
+$`u` multiplied by a function $`\Psi` is the sum of the cut-off frame sections $`\rho t^{-1} b_i`
+with the coefficients $`\Psi \cdot \rho(b_i)\cdot(t(u))`, when $`\rho = 1` wherever $`\Psi \ne 0`
+({forward}`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`).
 
-On a compact manifold, finitely many chart cutoffs `ψᵢ` whose pullbacks add up to `1` can be
-chosen with each `(chartAt cᵢ)⁻¹(supp ψᵢ)` inside the base set of the trivialization at `cᵢ`,
-together with smooth functions `ρᵢ` supported in these base sets and equal to `1` on
-`(chartAt cᵢ)⁻¹(supp ψᵢ)` (`TauCeti.exists_sum_cutoffPullback_eq_one_and_baseSet_cutoff`). These
-are the data through which sections of a bundle are read in charts and frames, as in Sobolev
-norms of sections on a compact manifold. A smooth section all of whose readings
-`ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)` vanish, for cutoffs whose pullbacks add up to `1` and a basis
-`(b_k)` of the model fibre, is zero
-(`TauCeti.eq_zero_of_forall_cutoffPushforwardSchwartz_cutoffFrameCoeff_eq_zero`), as for the
-readings of functions (`OpenPartialHomeomorph.eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero`).
+On a compact manifold, finitely many chart cutoffs $`\psi_i` whose pullbacks add up to $`1` can be
+chosen with each $`(\operatorname{chartAt}(c_i))^{-1}(\operatorname{supp}(\psi_i))` inside the base
+set of the trivialization at $`c_i`, together with smooth functions $`\rho_i` supported in these
+base sets and equal to $`1` on $`(\operatorname{chartAt}(c_i))^{-1}(\operatorname{supp}(\psi_i))`
+({forward}`TauCeti.exists_sum_cutoffPullback_eq_one_and_baseSet_cutoff`). These are the data through
+which sections of a bundle are read in charts and frames, as in Sobolev norms of sections on a
+compact manifold. A smooth section all of whose readings
+$`\psi_i \cdot (\rho_i b_k^*(t_i(u)) \circ e_i'^{-1})` vanish, for cutoffs whose pullbacks add up to
+$`1` and a basis $`(b_k)` of the model fibre, is zero
+({forward}`TauCeti.eq_zero_of_forall_cutoffPushforwardSchwartz_cutoffFrameCoeff_eq_zero`), as for
+the readings of functions
+({name}`OpenPartialHomeomorph.eq_zero_of_forall_cutoffPushforwardSchwartz_eq_zero`).
 
-When the fibres carry norms varying continuously (`TauCeti.ContinuousFiberNorm`), cut-off frame
-coefficients and fibre norms are comparable. Over the compact support of `ρ`, the coefficient
-`ρ ℓ(t u)` is bounded by a constant times the fibre norm of `u`, pointwise
-(`Bundle.Trivialization.exists_norm_cutoffFrameCoeff_apply_le`, from the same bound for cut-off
-coordinates over any `RCLike` field in `TauCeti.Topology.VectorBundle.Riemannian.Hermitian`) and
-in `Lᵖ(μ)`
-(`Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le`). Conversely, on a compact manifold
-the `Lᵖ(μ)` norm of the fibre norm of a section is bounded by those of finitely many of its cut-off
-frame coefficients (`TauCeti.exists_eLpNorm_le_sum_eLpNorm_cutoffFrameCoeff`).
+When the fibres carry norms varying continuously ({name}`TauCeti.ContinuousFiberNorm`), cut-off
+frame coefficients and fibre norms are comparable. Over the compact support of $`\rho`, the
+coefficient $`\rho \mathcal{l}(t u)` is bounded by a constant times the fibre norm of $`u`,
+pointwise ({forward}`Bundle.Trivialization.exists_norm_cutoffFrameCoeff_apply_le`, from the same
+bound for cut-off coordinates over any {name}`RCLike` field in
+{module}`TauCeti.Topology.VectorBundle.Riemannian.Hermitian`) and in $`L^p(\mu)`
+({forward}`Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le`). Conversely, on a compact
+manifold the $`L^p(\mu)` norm of the fibre norm of a section is bounded by those of finitely many of
+its cut-off frame coefficients ({forward}`TauCeti.exists_eLpNorm_le_sum_eLpNorm_cutoffFrameCoeff`).
 
 Constructions made with one cut-off frame near each point are glued along frame cutoffs. A frame
-cutoff (`TauCeti.FrameCutoff`) packages a point with a smooth cutoff supported in the base set of
-the preferred trivialization of `V` there, and the sets where these cutoffs equal `1` cover `M`
-(`TauCeti.FrameCutoff.exists_mem_interior`). Each frame cutoff has its cut-off frame
-(`TauCeti.FrameCutoff.frame`) and dual frame (`TauCeti.FrameCutoff.dualFrame`), which reproduce
-vectors up to the square of the cutoff (`TauCeti.FrameCutoff.sum_dualFrame_smul_frame`).
+cutoff ({forward}`TauCeti.FrameCutoff`) packages a point with a smooth cutoff supported in the base
+set of the preferred trivialization of $`V` there, and the sets where these cutoffs equal $`1` cover
+$`M` ({forward}`TauCeti.FrameCutoff.exists_mem_interior`). Each frame cutoff has its cut-off frame
+({forward}`TauCeti.FrameCutoff.frame`) and dual frame ({forward}`TauCeti.FrameCutoff.dualFrame`),
+which reproduce vectors up to the square of the cutoff
+({forward}`TauCeti.FrameCutoff.sum_dualFrame_smul_frame`).
 -/
 
 public section
@@ -145,9 +157,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {EM : Type*} [NormedAddCo
   [ContMDiffVectorBundle n F V I]
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t]
 
-/-- The **cut-off frame section** `x ↦ ψ(x) t⁻¹ₓ v` of `V`, for a trivialization `t` of `V` in its
-atlas, a `C^n` function `ψ` whose support lies in the base set of `t` and a vector `v` of the model
-fibre. It is a `C^n` section of `V` on all of `M`, vanishing outside the support of `ψ`. -/
+/-- The *cut-off frame section* $`x \mapsto \psi(x) t^{-1}_x v` of {lean}`V`, for a trivialization
+{lean}`t` of {lean}`V` in its atlas, a $`C^n` function {lean}`ψ` whose support lies in the base set
+of {lean}`t` and a vector {lean}`v` of the model fibre. It is a $`C^n` section of {lean}`V` on all
+of {lean}`M`, vanishing outside the support of {lean}`ψ`. -/
 def cutoffFrameSection (ψ : C^n⟮I, M; 𝕜⟯) (hψ : tsupport ψ ⊆ t.baseSet) (v : F) :
     Cₛ^n⟮I; F, V⟯ where
   toFun x := ψ x • t.symm x v
@@ -172,10 +185,11 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} 
   [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t]
 
-/-- The **cut-off dual frame** `x ↦ ψ(x) ℓ ∘ tₓ` of the dual bundle `V* = Hom(V, ℝ)`, for a
-trivialization `t` of `V`, a function `ψ` and a continuous linear functional `ℓ` on the model fibre.
-It is a smooth section of `V*` when `ψ` is smooth and supported in the base set of `t`
-(`Bundle.Trivialization.contMDiff_cutoffDualFrame`). -/
+/-- The *cut-off dual frame* $`x \mapsto \psi(x) \mathcal{l} \circ t_x` of the dual bundle
+$`V^* = \operatorname{Hom}(V, \mathbb{R})`, for a trivialization {lean}`t` of {lean}`V`, a function
+{lean}`ψ` and a continuous linear functional {lean}`ℓ` on the model fibre. It is a smooth section of
+$`V^*` when {lean}`ψ` is smooth and supported in the base set of {lean}`t`
+({forward}`Bundle.Trivialization.contMDiff_cutoffDualFrame`). -/
 def cutoffDualFrame (ψ : C^∞⟮I, M; ℝ⟯) (ℓ : F →L[ℝ] ℝ) (x : M) : V x →L[ℝ] Trivial M ℝ x :=
   ψ x • ℓ.comp (t.continuousLinearMapAt ℝ x)
 
@@ -201,9 +215,9 @@ theorem contMDiff_cutoffDualFrame [FiniteDimensional ℝ EM] [IsManifold I ∞ M
       ψ.contMDiff.contMDiffOn hψ
   exact h.congr fun x ↦ by simp
 
-/-- Over the support of a cutoff `ψ`, the cut-off frame sections and the cut-off dual frame of a
-basis `(bⱼ)` of the model fibre reproduce a vector up to the factor `ψ²`:
-`∑ⱼ ψ bⱼ*(t v) · ψ t⁻¹ bⱼ = ψ² v`. -/
+/-- Over the support of a cutoff {lean}`ψ`, the cut-off frame sections and the cut-off dual frame of
+a basis $`(b_j)` of the model fibre reproduce a vector up to the factor $`\psi^2`:
+$`\sum_j \psi b_j^*(t(v)) \cdot \psi t^{-1} b_j = \psi^2 v`. -/
 theorem sum_cutoffDualFrame_smul_cutoffFrameSection [FiniteDimensional ℝ F]
     [ContMDiffVectorBundle ∞ F V I] {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ F)
     {ψ : C^∞⟮I, M; ℝ⟯} (hψ : tsupport ψ ⊆ t.baseSet) (x : M) (v : V x) :
@@ -233,7 +247,8 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} 
   [VectorBundle ℝ W F] [VectorBundle ℂ W F] [ContMDiffVectorBundle n W F I]
   (t : Trivialization W (π W F)) [MemTrivializationAtlas t]
 
-/-- The cut-off frame coefficients `χ(x) ℓ(tₓ (h x))` of a `C^n` section `h` are `C^n`. -/
+/-- The cut-off frame coefficients $`\chi(x) \ell(t_x(h(x)))` of a $`C^n` section {lean}`h` are
+$`C^n`. -/
 private theorem contMDiff_cutoffFrameCoeffFun (χ : C^n⟮I, M; ℝ⟯) (hχ : tsupport χ ⊆ t.baseSet)
     (ℓ : W →L[ℂ] ℂ) (h : Cₛ^n⟮I; W, F⟯) :
     ContMDiff I 𝓘(ℝ, ℂ) n fun x ↦ χ x • ℓ (t.continuousLinearMapAt ℂ x (h x)) := by
@@ -243,8 +258,8 @@ private theorem contMDiff_cutoffFrameCoeffFun (χ : C^n⟮I, M; ℝ⟯) (hχ : t
   refine ((ℓ.restrictScalars ℝ).contMDiff.comp_contMDiffOn hs).congr fun x hx ↦ ?_
   simp [continuousLinearMapAt_apply_of_mem ℂ t hx]
 
-/-- The cut-off frame coefficients `χ(x) ℓ(tₓ (h x))` of a `C^n` section `h`, as a `C^n`
-function. -/
+/-- The cut-off frame coefficients $`\chi(x) \ell(t_x(h(x)))` of a $`C^n` section {lean}`h`, as a
+$`C^n` function. -/
 private def cutoffFrameCoeffFun (χ : C^n⟮I, M; ℝ⟯) (hχ : tsupport χ ⊆ t.baseSet) (ℓ : W →L[ℂ] ℂ)
     (h : Cₛ^n⟮I; W, F⟯) : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ :=
   ⟨_, contMDiff_cutoffFrameCoeffFun t χ hχ ℓ h⟩
@@ -254,11 +269,11 @@ private theorem cutoffFrameCoeffFun_apply (χ : C^n⟮I, M; ℝ⟯) (hχ : tsupp
     cutoffFrameCoeffFun t χ hχ ℓ h x = χ x • ℓ (t.continuousLinearMapAt ℂ x (h x)) :=
   (rfl)
 
-/-- The **cut-off frame coefficient** `x ↦ χ(x) ℓ(tₓ (h x))` of a section `h` of a complex vector
-bundle `F` over a real manifold, for a trivialization `t` of `F` in its atlas, a real `C^n`
-function `χ` whose support lies in the base set of `t` and a complex-linear functional `ℓ` on the
-model fibre, as a complex-linear map from the `C^n` sections of `F` to the complex-valued `C^n`
-functions. -/
+/-- The *cut-off frame coefficient* $`x \mapsto \chi(x) \ell(t_x(h(x)))` of a section $`h` of a
+complex vector bundle {lean}`F` over a real manifold, for a trivialization {lean}`t` of {lean}`F` in
+its atlas, a real $`C^n` function {lean}`χ` whose support lies in the base set of {lean}`t` and a
+complex-linear functional {lean}`ℓ` on the model fibre, as a complex-linear map from the $`C^n`
+sections of {lean}`F` to the complex-valued $`C^n` functions. -/
 def cutoffFrameCoeff (χ : C^n⟮I, M; ℝ⟯) (hχ : tsupport χ ⊆ t.baseSet) (ℓ : W →L[ℂ] ℂ) :
     Cₛ^n⟮I; W, F⟯ →ₗ[ℂ] C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ where
   toFun := cutoffFrameCoeffFun t χ hχ ℓ
@@ -278,8 +293,8 @@ theorem cutoffFrameCoeff_apply (χ : C^n⟮I, M; ℝ⟯) (hχ : tsupport χ ⊆ 
     t.cutoffFrameCoeff χ hχ ℓ h x = χ x • ℓ (t.continuousLinearMapAt ℂ x (h x)) :=
   (rfl)
 
-/-- Cut-off frame coefficients are linear over the complex-valued `C^n` functions: the coefficient
-of `g h` is `g` times the coefficient of `h`. -/
+/-- Cut-off frame coefficients are linear over the complex-valued $`C^n` functions: the coefficient
+of {lean}`g • h` is {lean}`g` times the coefficient of {lean}`h`. -/
 @[simp]
 theorem cutoffFrameCoeff_smul_of_normedAlgebra (χ : C^n⟮I, M; ℝ⟯) (hχ : tsupport χ ⊆ t.baseSet)
     (ℓ : W →L[ℂ] ℂ) (g : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (h : Cₛ^n⟮I; W, F⟯) :
@@ -290,8 +305,9 @@ theorem cutoffFrameCoeff_smul_of_normedAlgebra (χ : C^n⟮I, M; ℝ⟯) (hχ : 
   rw [Complex.real_smul, Complex.real_smul]
   ring
 
-/-- **Changing the cutoff of a cut-off frame coefficient.** If `ψ = 1` on the support of `Ψ`, then
-`Ψ` times the cut-off frame coefficient `ψ ℓ(t h)` is the cut-off frame coefficient `Ψ ℓ(t h)`. -/
+/-- *Changing the cutoff of a cut-off frame coefficient.* If $`\psi = 1` on the support of
+{lean}`Ψ`, then {lean}`Ψ` times the cut-off frame coefficient $`\psi \mathcal{l}(t h)` is the
+cut-off frame coefficient $`\Psi \mathcal{l}(t h)`. -/
 theorem ofReal_mul_cutoffFrameCoeff_of_eq_one (Ψ : C^n⟮I, M; ℝ⟯) (hΨ : tsupport Ψ ⊆ t.baseSet)
     (ψ : C^n⟮I, M; ℝ⟯) (hψ : tsupport ψ ⊆ t.baseSet) (hψΨ : ∀ x ∈ tsupport Ψ, ψ x = 1)
     (ℓ : W →L[ℂ] ℂ) (h : Cₛ^n⟮I; W, F⟯) :
@@ -303,15 +319,16 @@ theorem ofReal_mul_cutoffFrameCoeff_of_eq_one (Ψ : C^n⟮I, M; ℝ⟯) (hΨ : t
   · simp [hx]
   · rw [hψΨ x (subset_tsupport _ hx), Complex.ofReal_one, one_mul]
 
-/-- On the base set of `t`, a real cut-off frame section `g t⁻¹ v` is the complex-linear inverse
-`t⁻¹ₓ` applied to `(g x : ℂ) • v`. -/
+/-- On the base set of {lean}`t`, a real cut-off frame section $`g t^{-1} v` is the complex-linear
+inverse $`t^{-1}_x` applied to {lean}`(g x : ℂ) • v`. -/
 theorem cutoffFrameSection_apply_eq_symmL (g : C^n⟮I, M; ℝ⟯) (hg : tsupport g ⊆ t.baseSet) (v : W)
     {x : M} (hx : x ∈ t.baseSet) :
     t.cutoffFrameSection g hg v x = t.symmL ℂ x ((g x : ℂ) • v) := by
   rw [cutoffFrameSection_apply, Complex.coe_smul, t.symmL_apply_smul hx, t.symmL_apply (R := ℂ) hx]
 
-/-- A complex-linear functional `φ` on a fibre takes the value `g(x) φ(tₓ⁻¹ v)` on the real cut-off
-frame section `g t⁻¹ v`, also off the base set of `t`, where both sides vanish. -/
+/-- A complex-linear functional {lean}`φ` on a fibre takes the value $`g(x) \varphi(t_x^{-1} v)` on
+the real cut-off frame section $`g t^{-1} v`, also off the base set of {lean}`t`, where both sides
+vanish. -/
 theorem apply_cutoffFrameSection (g : C^n⟮I, M; ℝ⟯) (hg : tsupport g ⊆ t.baseSet) (v : W) {x : M}
     (φ : F x →L[ℂ] ℂ) : φ (t.cutoffFrameSection g hg v x) = (g x : ℂ) * φ (t.symmL ℂ x v) := by
   by_cases hx : x ∈ t.baseSet
@@ -319,9 +336,9 @@ theorem apply_cutoffFrameSection (g : C^n⟮I, M; ℝ⟯) (hg : tsupport g ⊆ t
   · have h0 : g x = 0 := image_eq_zero_of_notMem_tsupport fun h ↦ hx (hg h)
     simp [h0]
 
-/-- **Frame vectors in another trivialization.** Read in a second trivialization `t'` of the atlas,
-the frame vector `t_b⁻¹ w` is `C^n` in `b` on the overlap of the base sets: it is the coordinate
-change from `t` to `t'` applied to `w`. -/
+/-- *Frame vectors in another trivialization.* Read in a second trivialization {lean}`t'` of the
+atlas, the frame vector $`t_b^{-1} w` is $`C^n` in $`b` on the overlap of the base sets: it is the
+coordinate change from {lean}`t` to {lean}`t'` applied to {lean}`w`. -/
 theorem contMDiffOn_continuousLinearMapAt_symmL (t' : Trivialization W (π W F))
     [MemTrivializationAtlas t'] (w : W) :
     ContMDiffOn I 𝓘(ℝ, W) n (fun b ↦ t'.continuousLinearMapAt ℂ b (t.symmL ℂ b w))
@@ -331,9 +348,10 @@ theorem contMDiffOn_continuousLinearMapAt_symmL (t' : Trivialization W (π W F))
   rw [t'.continuousLinearMapAt_apply_of_mem ℂ hb.2, t.symmL_apply (R := ℂ) hb.1,
     ContinuousLinearEquiv.coe_coe, t.coordChangeL_apply (R := ℝ) t' hb w]
 
-/-- **A vector in a cut-off frame.** In one trivialization `t`, with the same function `g` cutting
-off the frame and the coefficients, the cut-off frame vectors `g(x) tₓ⁻¹ bⱼ` multiplied by the
-coefficients `g(x) bⱼ*(tₓ v)` of a vector `v` of the fibre over `x` add up to `g(x)² v`. -/
+/-- *A vector in a cut-off frame.* In one trivialization {lean}`t`, with the same function {lean}`g`
+cutting off the frame and the coefficients, the cut-off frame vectors $`g(x) t_x^{-1} b_j`
+multiplied by the coefficients $`g(x) b_j^*(t_x(v))` of a vector {lean}`v` of the fibre over
+{lean}`x` add up to $`g(x)^2 v`. -/
 theorem sum_smul_coord_smul_cutoffFrameSection_apply [FiniteDimensional ℂ W]
     (g : C^n⟮I, M; ℝ⟯) (hg : tsupport g ⊆ t.baseSet) {κ : Type*} [Fintype κ]
     (b : Module.Basis κ ℂ W) {x : M} (v : F x) :
@@ -357,11 +375,11 @@ theorem sum_smul_coord_smul_cutoffFrameSection_apply [FiniteDimensional ℂ W]
     simp [hgx]
 
 
-/-- **A section in a cut-off frame.** Let `ρ` be a real `C^n` function supported in the base set of
-`t`, `ψ` one supported there and equal to `1` on the support of `ρ`, and `(bᵢ)` a basis of the
-model fibre `W` with coordinate functionals `bᵢ*`. For every `C^n` section `h` of `F`, the cut-off
-frame sections `ψ t⁻¹ bᵢ` multiplied by the cut-off frame coefficients `ρ bᵢ*(t h)` add up to
-`ρ h`. -/
+/-- *A section in a cut-off frame.* Let {lean}`ρ` be a real $`C^n` function supported in the base
+set of {lean}`t`, {lean}`ψ` one supported there and equal to $`1` on the support of {lean}`ρ`, and
+$`(b_i)` a basis of the model fibre {lean}`W` with coordinate functionals $`b_i^*`. For every $`C^n`
+section {lean}`h` of {lean}`F`, the cut-off frame sections $`\psi t^{-1} b_i` multiplied by the
+cut-off frame coefficients $`\rho(b_i)\cdot(t(h))` add up to $`\rho h`. -/
 theorem sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply [FiniteDimensional ℂ W]
     (ρ : C^n⟮I, M; ℝ⟯) (hρ : tsupport ρ ⊆ t.baseSet) (ψ : C^n⟮I, M; ℝ⟯)
     (hψ : tsupport ψ ⊆ t.baseSet) (hψρ : ∀ x ∈ tsupport ρ, ψ x = 1) {ι : Type*} [Fintype ι]
@@ -377,11 +395,12 @@ theorem sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply [FiniteDimensional �
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [hψρ x (subset_tsupport _ hx), ← t.symmL_apply (R := ℂ) hxt, mul_smul, Complex.real_smul]
 
-/-- **A cut-off frame coefficient in another frame.** Let `(bⱼ)` be a basis of the model fibre
-with coordinate functionals `bⱼ*`, and `ρ` a cutoff supported in the base set of a trivialization
-`t₀`. At a point `y` of the base set of `t₀` where `ρ y = 1`, the cut-off frame coefficient
-`χ ℓ(t h)` of a section `h` is the combination of its coefficients `ρ bⱼ*(t₀ h)` in `t₀` with the
-coefficients `χ ℓ(t ρ t₀⁻¹ bⱼ)` of the cut-off frame sections of `t₀`. -/
+/-- *A cut-off frame coefficient in another frame.* Let $`(b_j)` be a basis of the model fibre with
+coordinate functionals $`b_j^*`, and {lean}`ρ` a cutoff supported in the base set of a
+trivialization {lean}`t₀`. At a point {lean}`y` of the base set of {lean}`t₀` where {lean}`ρ y = 1`,
+the cut-off frame coefficient $`\chi \mathcal{l}(t h)` of a section {lean}`h` is the combination of
+its coefficients $`\rho(b_j)\cdot(t_0(h))` in {lean}`t₀` with the coefficients
+$`\chi \mathcal{l}(t \rho t_0^{-1} b_j)` of the cut-off frame sections of {lean}`t₀`. -/
 theorem cutoffFrameCoeff_apply_eq_sum [FiniteDimensional ℂ W] (χ : C^n⟮I, M; ℝ⟯)
     (hχ : tsupport χ ⊆ t.baseSet) (ℓ : W →L[ℂ] ℂ) (t₀ : Trivialization W (π W F))
     [MemTrivializationAtlas t₀] (ρ : C^n⟮I, M; ℝ⟯) (hρ : tsupport ρ ⊆ t₀.baseSet) {ι : Type*}
@@ -397,11 +416,11 @@ theorem cutoffFrameCoeff_apply_eq_sum [FiniteDimensional ℂ W] (χ : C^n⟮I, M
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- **A section split along a cut-off frame.** Let `(bᵢ)` be a basis of the model fibre with
-coordinate functionals `bᵢ*`, `ρ` a cutoff supported in the base set of `t`, and `θ` a cutoff
-supported where `ρ = 1` inside that base set. Every section `s` splits as
-`∑ᵢ θ kᵢ ρ t⁻¹ bᵢ + (1 - θ) s` with the coefficients `kᵢ = ρ bᵢ*(t s)`, also after multiplication
-by any complex function `f`. -/
+/-- *A section split along a cut-off frame.* Let $`(b_i)` be a basis of the model fibre with
+coordinate functionals $`b_i^*`, {lean}`ρ` a cutoff supported in the base set of {lean}`t`, and
+{lean}`θ` a cutoff supported where $`\rho = 1` inside that base set. Every section {lean}`s` splits
+as $`\sum_i \theta k_i \rho t^{-1} b_i + (1 - \theta) s` with the coefficients
+$`k_i = \rho(b_i)\cdot(t(s))`, also after multiplication by any complex function {lean}`f`. -/
 theorem smul_eq_sum_smul_cutoffFrameSection_add [FiniteDimensional ℂ W] (ρ : C^n⟮I, M; ℝ⟯)
     (hρ : tsupport ρ ⊆ t.baseSet) {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ W)
     (θ : C^n⟮I, M; ℝ⟯) (hθ : tsupport θ ⊆ {y | ρ y = 1} ∩ t.baseSet) (s : Cₛ^n⟮I; W, F⟯)
@@ -439,11 +458,12 @@ theorem smul_eq_sum_smul_cutoffFrameSection_add [FiniteDimensional ℂ W] (ρ : 
 
 end Coeff
 
-/-- **Expansion of a vector in cut-off frames.** Let `tᵢ` be finitely many trivializations of a
-complex vector bundle `F` in its atlas and `gᵢ` real `C^n` functions supported in their base sets,
-and let `(bⱼ)` be a basis of the model fibre with coordinate functionals `bⱼ*`. If `∑ᵢ gᵢ(x)² = 1`
-unless the vector `v` of the fibre over `x` vanishes, then `v` is the sum of the cut-off frame
-vectors `gᵢ(x) tᵢ,ₓ⁻¹ bⱼ` multiplied by the coefficients `gᵢ(x) bⱼ*(tᵢ,ₓ v)`. -/
+/-- *Expansion of a vector in cut-off frames.* Let $`t_i` be finitely many trivializations of a
+complex vector bundle {lean}`F` in its atlas and $`g_i` real $`C^n` functions supported in their
+base sets, and let $`(b_j)` be a basis of the model fibre with coordinate functionals $`b_j^*`. If
+$`\sum_i g_i(x)^2 = 1` unless the vector {lean}`v` of the fibre over {lean}`x` vanishes, then
+{lean}`v` is the sum of the cut-off frame vectors $`g_i(x) t_{i,x}^{-1} b_j` multiplied by the
+coefficients $`g_i(x) b_j^*(t_{i,x}(v))`. -/
 theorem eq_sum_sum_smul_coord_smul_cutoffFrameSection_apply
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} [TopologicalSpace HM]
     {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] {n : ℕ∞ω}
@@ -462,11 +482,12 @@ theorem eq_sum_sum_smul_coord_smul_cutoffFrameSection_apply
   · simp [hx]
   rw [← Complex.ofReal_sum, hv hx, Complex.ofReal_one, one_smul]
 
-/-- **Expansion of a section in cut-off frames.** Let `tᵢ` be finitely many trivializations of a
-complex vector bundle `F` in its atlas and `gᵢ` real `C^n` functions supported in their base sets,
-and let `(bⱼ)` be a basis of the model fibre with coordinate functionals `bⱼ*`. If `∑ᵢ gᵢ² = 1` at
-every point where the section `h` does not vanish, then `h` is the sum of the cut-off frame
-sections `gᵢ tᵢ⁻¹ bⱼ` multiplied by the cut-off frame coefficients `gᵢ bⱼ*(tᵢ h)`. -/
+/-- *Expansion of a section in cut-off frames.* Let $`t_i` be finitely many trivializations of a
+complex vector bundle {lean}`F` in its atlas and $`g_i` real $`C^n` functions supported in their
+base sets, and let $`(b_j)` be a basis of the model fibre with coordinate functionals $`b_j^*`. If
+$`\sum_i g_i^2 = 1` at every point where the section {lean}`h` does not vanish, then {lean}`h` is
+the sum of the cut-off frame sections $`g_i t_i^{-1} b_j` multiplied by the cut-off frame
+coefficients $`g_i(b_j)\cdot(t_i(h))`. -/
 theorem _root_.ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection
     {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} [TopologicalSpace HM]
     {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] {n : ℕ∞ω}
@@ -495,11 +516,12 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimens
   [∀ x, Module ℝ (F x)] [∀ x, Module ℂ (F x)] [∀ x, TopologicalSpace (F x)] [FiberBundle W F]
   [VectorBundle ℝ W F] [VectorBundle ℂ W F] [ContMDiffVectorBundle ∞ W F I]
 
-/-- **Cut-off frames over a compact set.** Let `K` be a compact subset of `M` and `(bⱼ)` a basis of
-the model fibre `W` with coordinate functionals `bⱼ*`. There are finitely many points `cᵢ` and
-smooth real functions `ρᵢ`, `ψᵢ` supported in the base sets of the trivializations `tᵢ` of `F` at
-`cᵢ`, such that every smooth section `h` of `F` agrees on `K` with the finite sum of the cut-off
-frame sections `ψᵢ tᵢ⁻¹ bⱼ` multiplied by the cut-off frame coefficients `ρᵢ bⱼ*(tᵢ h)`. -/
+/-- *Cut-off frames over a compact set.* Let {lean}`K` be a compact subset of {lean}`M` and $`(b_j)`
+a basis of the model fibre {lean}`W` with coordinate functionals $`b_j^*`. There are finitely many
+points $`c_i` and smooth real functions $`\rho_i`, $`\psi_i` supported in the base sets of the
+trivializations $`t_i` of {lean}`F` at $`c_i`, such that every smooth section $`h` of {lean}`F`
+agrees on {lean}`K` with the finite sum of the cut-off frame sections $`\psi_i t_i^{-1} b_j`
+multiplied by the cut-off frame coefficients $`\rho_i(b_j)\cdot(t_i(h))`. -/
 theorem _root_.IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply
     {K : Set M} (hK : IsCompact K) {ι' : Type*} [Fintype ι'] (b : Module.Basis ι' ℂ W) :
     ∃ (ι : Type u) (_ : Fintype ι) (c : ι → M) (ρ ψ : ι → C^∞⟮I, M; ℝ⟯)
@@ -544,10 +566,11 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {M : Type*} [
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t] {e : OpenPartialHomeomorph M EM}
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, EM) ∞ M) (hE : e.source ⊆ t.baseSet)
 
-/-- The **chart cut-off section** of a Schwartz function `u : EM → F`: for a chart `e` whose
-source lies in the base set of the trivialization `t` and a cutoff `ψ` with compact support in the
-chart target, the smooth section `x ↦ t⁻¹ₓ (ψ(e x) u(e x))` of `V` on the chart source, extended
-by zero. Its frame coefficients in `t`, read in the chart, are `ψ u`. -/
+/-- The *chart cut-off section* of a Schwartz function {lean}`u : EM → F`: for a chart {lean}`e`
+whose source lies in the base set of the trivialization {lean}`t` and a cutoff {lean}`ψ` with
+compact support in the chart target, the smooth section $`x \mapsto t^{-1}_x (\psi(e x) u(e x))` of
+{lean}`V` on the chart source, extended by zero. Its frame coefficients in {lean}`t`, read in the
+chart, are $`\psi u`. -/
 def chartCutoffSection (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (u : 𝓢(EM, F)) :
     Cₛ^∞⟮𝓘(ℝ, EM); F, V⟯ :=
   (t.chartTestSection (n := ⊤) e (contMDiffOn_of_mem_maximalAtlas he) hE
@@ -567,7 +590,7 @@ theorem chartCutoffSection_apply_of_notMem (ψ : 𝓓(⟨e.target, e.open_target
   t.chartTestSection_apply_of_notMem (n := ⊤) e _ hE _ hx
 
 omit [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V] in
-/-- The chart cut-off section of `0` is `0`. -/
+/-- The chart cut-off section of $`0` is $`0`. -/
 @[simp]
 theorem chartCutoffSection_zero (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
     t.chartCutoffSection he hE ψ 0 = 0 := by
@@ -621,9 +644,10 @@ theorem chartCutoffSection_smul (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) 
   · simp [t.chartCutoffSection_apply_of_notMem he hE _ _ hx]
 
 omit [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V] in
-/-- **A chart test along a vector as a chart cut-off section.** The chart cut-off section by `χ`
-of a Schwartz function `u` agreeing with `φ v` on the chart target is the extension of the test
-function `φ v` through `e` and `t`, for a cutoff `χ` equal to `1` on the support of `φ`. -/
+/-- *A chart test along a vector as a chart cut-off section.* The chart cut-off section by {lean}`χ`
+of a Schwartz function {lean}`u` agreeing with $`\varphi v` on the chart target is the extension of
+the test function $`\varphi v` through {lean}`e` and {lean}`t`, for a cutoff {lean}`χ` equal to $`1`
+on the support of {lean}`φ`. -/
 theorem chartCutoffSection_eq_val_chartTestSection {χ φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hχφ : ∀ y ∈ tsupport φ, χ y = 1) (v : F) {u : 𝓢(EM, F)}
     (hu : ∀ y ∈ e.target, u y = φ y • v) :
@@ -643,8 +667,9 @@ theorem chartCutoffSection_eq_val_chartTestSection {χ φ : 𝓓(⟨e.target, e.
       t.chartTestSection_apply_of_notMem (n := ⊤) e _ hE _ hx]
 
 omit [∀ x, Module ℂ (V x)] [VectorBundle ℂ F V] in
-/-- **Changing the cutoff of a chart cut-off section.** If `χ = 1` on the support of `φ`, the chart
-cut-off section by `χ` of `φ u` is the chart cut-off section by `φ` of `u`. -/
+/-- *Changing the cutoff of a chart cut-off section.* If $`\chi = 1` on the support of {lean}`φ`,
+the chart cut-off section by {lean}`χ` of $`\varphi u` is the chart cut-off section by {lean}`φ` of
+{lean}`u`. -/
 theorem chartCutoffSection_smulLeftCLM {χ φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
     (hχφ : ∀ y ∈ tsupport φ, χ y = 1) (u : 𝓢(EM, F)) :
     t.chartCutoffSection he hE χ (SchwartzMap.smulLeftCLM F ⇑φ u) =
@@ -659,9 +684,10 @@ theorem chartCutoffSection_smulLeftCLM {χ φ : 𝓓(⟨e.target, e.open_target�
     · rw [hχφ _ (subset_tsupport _ hφ), one_smul]
   · simp [t.chartCutoffSection_apply_of_notMem he hE _ _ hx]
 
-/-- **Absorbing a cutoff into a chart cut-off section.** A cutoff `τ₀` equal to `1` on the support
-of `τ` is absorbed by `τ`: `τ · t⁻¹ ((τ₀ u) ∘ e) = t⁻¹ ((τ u) ∘ e)`, with `τ` read on `M` through
-the chart. -/
+/-- *Absorbing a cutoff into a chart cut-off section.* A cutoff {lean}`τ₀` equal to $`1` on the
+support of {lean}`τ` is absorbed by {lean}`τ`:
+$`\tau \cdot t^{-1} ((\tau_0 u) \circ e) = t^{-1} ((\tau u) \circ e)`, with {lean}`τ` read on
+{lean}`M` through the chart. -/
 theorem complexCutoffPullback_smul_chartCutoffSection
     {τ τ₀ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hτ₀ : ∀ y ∈ tsupport τ, τ₀ y = 1)
     (u : 𝓢(EM, F)) :
@@ -680,10 +706,11 @@ theorem complexCutoffPullback_smul_chartCutoffSection
     simp
   · simp [t.chartCutoffSection_apply_of_notMem he hE _ _ hp]
 
-/-- **A chart cut-off section in a frame.** Let `ρ` be a real smooth function on `M`, supported in
-the base set of `t`, which equals `1` on `e⁻¹(supp ψ)`, and `(bᵢ)` a basis of the model fibre `F`
-with coordinate functionals `bᵢ*`. Then the chart cut-off section of `u` is the sum over `i` of the
-cut-off frame sections `ρ t⁻¹ bᵢ` multiplied by the complex pullbacks `(ψ bᵢ*(u)) ∘ e`. -/
+/-- *A chart cut-off section in a frame.* Let {lean}`ρ` be a real smooth function on {lean}`M`,
+supported in the base set of {lean}`t`, which equals $`1` on $`e^{-1}(\operatorname{supp}(\psi))`,
+and $`(b_i)` a basis of the model fibre {lean}`F` with coordinate functionals $`b_i^*`. Then the
+chart cut-off section of {lean}`u` is the sum over $`i` of the cut-off frame sections
+$`\rho t^{-1} b_i` multiplied by the complex pullbacks $`(\psi(b_i)\cdot(u)) \circ e`. -/
 theorem chartCutoffSection_eq_sum [FiniteDimensional ℂ F]
     (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) (u : 𝓢(EM, F))
     (ρ : C^∞⟮𝓘(ℝ, EM), M; ℝ⟯) (hρ : tsupport ρ ⊆ t.baseSet)
@@ -711,10 +738,11 @@ theorem chartCutoffSection_eq_sum [FiniteDimensional ℂ F]
   · simp [t.chartCutoffSection_apply_of_notMem he hE _ _ hx,
       e.complexCutoffPullback_apply_of_notMem he _ _ hx]
 
-/-- **A chart cut-off section along a vector.** Let `ρ` be a real smooth function on `M`,
-supported in the base set of `t`, which equals `1` on `e⁻¹(supp ψ)`. Then the chart cut-off
-section of `u v`, for a scalar Schwartz function `u` and a vector `v` of the model fibre, is the
-complex pullback `(ψ u) ∘ e` times the cut-off frame section `ρ t⁻¹ v`. -/
+/-- *A chart cut-off section along a vector.* Let {lean}`ρ` be a real smooth function on {lean}`M`,
+supported in the base set of {lean}`t`, which equals $`1` on $`e^{-1}(\operatorname{supp}(\psi))`.
+Then the chart cut-off section of $`u v`, for a scalar Schwartz function {lean}`u` and a vector
+{lean}`v` of the model fibre, is the complex pullback $`(\psi u) \circ e` times the cut-off frame
+section $`\rho t^{-1} v`. -/
 theorem chartCutoffSection_postcompCLM_toSpanSingleton (ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     (u : 𝓢(EM, ℂ)) (v : F) (ρ : C^∞⟮𝓘(ℝ, EM), M; ℝ⟯) (hρ : tsupport ρ ⊆ t.baseSet)
     (hρψ : ∀ y ∈ tsupport ψ, ρ (e.symm y) = 1) :
@@ -738,11 +766,13 @@ theorem chartCutoffSection_postcompCLM_toSpanSingleton (ψ : 𝓓(⟨e.target, e
   · simp [t.chartCutoffSection_apply_of_notMem he hE _ _ hx,
       e.complexCutoffPullback_apply_of_notMem he _ _ hx]
 
-/-- **A chart test along a vector as a section with a complex coefficient.** Let `χ` be a cutoff
-on the chart target equal to `1` on the support of a real test function `φ`, `u` a Schwartz
-function equal to `φ` on the chart target, and `ρ` a real smooth function on `M`, supported in the
-base set of `t`, which equals `1` on `e⁻¹(supp χ)`. Then the extension of `φ v` through `e` and `t`
-is the complex pullback `(χ u) ∘ e` times the cut-off frame section `ρ t⁻¹ v`. -/
+/-- *A chart test along a vector as a section with a complex coefficient.* Let {lean}`χ` be a cutoff
+on the chart target equal to $`1` on the support of a real test function {lean}`φ`, {lean}`u` a
+Schwartz function equal to {lean}`φ` on the chart target, and {lean}`ρ` a real smooth function on
+{lean}`M`, supported in the base set of {lean}`t`, which equals $`1` on
+$`e^{-1}(\operatorname{supp}(\chi))`. Then the extension of $`\varphi v` through {lean}`e` and
+{lean}`t` is the complex pullback $`(\chi u) \circ e` times the cut-off frame section
+$`\rho t^{-1} v`. -/
 theorem chartTestSection_postcompCLM_toSpanSingleton (χ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     {φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hχφ : ∀ y ∈ tsupport φ, χ y = 1) {u : 𝓢(EM, ℂ)}
     (hu : ∀ z ∈ e.target, u z = φ z) (v : F) (ρ : C^∞⟮𝓘(ℝ, EM), M; ℝ⟯)
@@ -769,10 +799,11 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} 
   [VectorBundle ℝ W F] [VectorBundle ℂ W F] [ContMDiffVectorBundle n W F I]
   (t : Trivialization W (π W F)) [MemTrivializationAtlas t]
 
-/-- **A cut-off section in a frame.** Let `ρ` be a real `C^n` function on `M`, supported in the
-base set of `t`, and `Ψ` a real `C^n` function with `ρ = 1` wherever `Ψ ≠ 0`. For a basis `(b_k)`
-of the model fibre with coordinate functionals `b_k*`, the section `Ψ u` is the sum over `k` of the
-cut-off frame sections `ρ t⁻¹ b_k` multiplied by the coefficients `Ψ · ρ b_k*(t u)`. -/
+/-- *A cut-off section in a frame.* Let {lean}`ρ` be a real $`C^n` function on {lean}`M`, supported
+in the base set of {lean}`t`, and {lean}`Ψ` a real $`C^n` function with $`\rho = 1` wherever
+$`\Psi \ne 0`. For a basis $`(b_k)` of the model fibre with coordinate functionals $`b_k^*`, the
+section $`\Psi u` is the sum over $`k` of the cut-off frame sections $`\rho t^{-1} b_k` multiplied
+by the coefficients $`\Psi \cdot \rho(b_k)\cdot(t(u))`. -/
 theorem smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection (ρ : C^n⟮I, M; ℝ⟯)
     (hρ : tsupport ρ ⊆ t.baseSet) (Ψ : C^n⟮I, M; ℝ⟯) (hΨρ : ∀ x, Ψ x ≠ 0 → ρ x = 1)
     {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ W) (u : Cₛ^n⟮I; W, F⟯) :
@@ -804,14 +835,15 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimens
   [IsManifold 𝓘(ℝ, EM) ∞ M] {F : Type*} [TopologicalSpace F] {V : M → Type*}
   [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
 
-/-- **Chart cutoffs adapted to a vector bundle.** On a compact Hausdorff manifold, a fibre bundle
-`V` has finitely many points `cᵢ` and cutoffs `ψᵢ` with compact supports in the targets of the
-preferred charts at the `cᵢ`, whose pullbacks `ψᵢ ∘ chartAt cᵢ`, extended by `0`, add up to `1`,
-together with smooth functions `ρᵢ` supported in the base set of the trivialization of `V` at `cᵢ`
-and equal to `1` on `(chartAt cᵢ)⁻¹(supp ψᵢ)`. So `ρᵢ` cuts off frame sections and frame
-coefficients of `V` in that trivialization (`Bundle.Trivialization.cutoffFrameSection`,
-`Bundle.Trivialization.cutoffFrameCoeff`) without changing them over the support of the `i`-th
-cutoff. -/
+/-- *Chart cutoffs adapted to a vector bundle.* On a compact Hausdorff manifold, a fibre bundle
+{lean}`V` has finitely many points $`c_i` and cutoffs $`\psi_i` with compact supports in the targets
+of the preferred charts at the $`c_i`, whose pullbacks $`\psi_i \circ \operatorname{chartAt}(c_i)`,
+extended by $`0`, add up to $`1`, together with smooth functions $`\rho_i` supported in the base set
+of the trivialization of {lean}`V` at $`c_i` and equal to $`1` on
+$`(\operatorname{chartAt}(c_i))^{-1}(\operatorname{supp}(\psi_i))`. So $`\rho_i` cuts off frame
+sections and frame coefficients of {lean}`V` in that trivialization
+({name}`Bundle.Trivialization.cutoffFrameSection`, {name}`Bundle.Trivialization.cutoffFrameCoeff`)
+without changing them over the support of the $`i`-th cutoff. -/
 theorem exists_sum_cutoffPullback_eq_one_and_baseSet_cutoff :
     ∃ (N : ℕ) (c : Fin N → M)
       (ψ : ∀ i, 𝓓(⟨(chartAt EM (c i)).target, (chartAt EM (c i)).open_target⟩, ℝ))
@@ -848,9 +880,10 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimens
   [∀ x, Module ℝ (F x)] [∀ x, Module ℂ (F x)] [∀ x, TopologicalSpace (F x)] [FiberBundle W F]
   [VectorBundle ℝ W F] [VectorBundle ℂ W F]
 
-/-- **Operators linear over functions are pointwise.** Let `P : Γ(E) → Γ(F)` be an operator between
-the smooth sections of complex vector bundles which is linear over the complex-valued smooth
-functions, with `E` of finite rank. Then `(P s)(x)` only depends on `s(x)`. -/
+/-- *Operators linear over functions are pointwise.* Let $`P : \Gamma(E) \to \Gamma(F)` be an
+operator between the smooth sections of complex vector bundles which is linear over the
+complex-valued smooth functions, with {lean}`E` of finite rank. Then $`(P(s))(x)` only depends on
+$`s(x)`. -/
 theorem apply_eq_apply_of_map_smul {P : Cₛ^∞⟮I; V, E⟯ →ₗ[ℂ] Cₛ^∞⟮I; W, F⟯}
     (hP : ∀ (f : C^∞⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) s, P (f • s) = f • P s) {s s' : Cₛ^∞⟮I; V, E⟯} {x : M}
     (h : s x = s' x) : P s x = P s' x := by
@@ -893,11 +926,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 open OpenPartialHomeomorph
 
-/-- **A section is determined by its frame readings.** Let `ψᵢ` be finitely many cutoffs in charts
-`e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`, with trivializations `tᵢ` of `E` and smooth
-functions `ρᵢ` supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`, and let `(b_k)`
-be a basis of `V`. A smooth section `u` of `E` all of whose readings
-`ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)` vanish is zero. -/
+/-- *A section is determined by its frame readings.* Let $`\psi_i` be finitely many cutoffs in
+charts $`e'_i` whose readings $`\psi_i \circ e'_i` on {lean}`M` add up to $`1`, with trivializations
+$`t_i` of {lean}`E` and smooth functions $`\rho_i` supported in their base sets and equal to $`1` on
+$`e_i'^{-1}(\operatorname{supp}(\psi_i))`, and let $`(b_k)` be a basis of {lean}`V`. A smooth
+section {lean}`u` of {lean}`E` all of whose readings
+$`\psi_i \cdot (\rho_i b_k^*(t_i(u)) \circ e_i'^{-1})` vanish is zero. -/
 theorem eq_zero_of_forall_cutoffPushforwardSchwartz_cutoffFrameCoeff_eq_zero
     {e' : κ → OpenPartialHomeomorph M (CoordinateSpace n)}
     (he' : ∀ i, e' i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -935,7 +969,7 @@ end Readings
 
 section FiberNorm
 
-/-! ### Cut-off frame coefficients and fibre norms -/
+/-! ## Cut-off frame coefficients and fibre norms -/
 
 open MeasureTheory
 open scoped ENNReal NNReal
@@ -946,8 +980,9 @@ variable {n : ℕ} {M : Type u} [TopologicalSpace M] [ChartedSpace (CoordinateSp
   [∀ x, NormedSpace ℂ (E x)] [FiberBundle V E] [VectorBundle ℝ V E] [VectorBundle ℂ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [ContinuousFiberNorm V E]
 
-/-- Over the support of `ρ`, assumed compact, the cut-off frame coefficient `ρ ℓ(t u)` of a
-section `u` is bounded by a constant times the fibre norm of `u`, uniformly in `u`. -/
+/-- Over the support of {lean}`ρ`, assumed compact, the cut-off frame coefficient
+$`\rho \mathcal{l}(t u)` of a section $`u` is bounded by a constant times the fibre norm of $`u`,
+uniformly in $`u`. -/
 theorem _root_.Bundle.Trivialization.exists_norm_cutoffFrameCoeff_apply_le
     (t : Trivialization V (π V E))
     [MemTrivializationAtlas t] (ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
@@ -960,9 +995,9 @@ theorem _root_.Bundle.Trivialization.exists_norm_cutoffFrameCoeff_apply_le
   rw [Trivialization.cutoffFrameCoeff_apply, norm_smul]
   exact hD x (u x)
 
-/-- Over the support of `ρ`, assumed compact, the `Lᵖ(μ)` norm of the cut-off frame coefficient
-`ρ ℓ(t u)` of a section `u` is bounded by a constant times the `Lᵖ(μ)` norm of the fibre norm of
-`u`, uniformly in `u`. -/
+/-- Over the support of {lean}`ρ`, assumed compact, the $`L^p(\mu)` norm of the cut-off frame
+coefficient $`\rho \mathcal{l}(t u)` of a section $`u` is bounded by a constant times the
+$`L^p(\mu)` norm of the fibre norm of $`u`, uniformly in $`u`. -/
 theorem _root_.Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le [MeasurableSpace M]
     [OpensMeasurableSpace M] (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
     (ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : tsupport ρ ⊆ t.baseSet)
@@ -975,11 +1010,12 @@ theorem _root_.Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le [Measura
     (.of_forall fun x ↦ (hD u x).trans_eq (by rw [norm_norm])) p).trans_eq ?_⟩
   rw [ENNReal.ofReal_coe_nnreal]
 
-/-- On a compact manifold, the `Lᵖ(μ)` norm of the fibre norm of every smooth section `h` of `E` is
-controlled by the `Lᵖ(μ)` norms of finitely many cut-off frame coefficients `ρᵢ b_l*(tᵢ h)`, for
-the basis `(b_l)` of the model fibre given by `Module.finBasis ℂ V`, since `h` is a finite sum of
-these coefficients times cut-off frame sections of bounded fibre norm. This is a converse of
-`Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le`. -/
+/-- On a compact manifold, the $`L^p(\mu)` norm of the fibre norm of every smooth section $`h` of
+{lean}`E` is controlled by the $`L^p(\mu)` norms of finitely many cut-off frame coefficients
+$`\rho_i(b_l)\cdot(t_i(h))`, for the basis $`(b_l)` of the model fibre given by
+{lean}`Module.finBasis ℂ V`, since $`h` is a finite sum of these coefficients times cut-off frame
+sections of bounded fibre norm. This is a converse of
+{name}`Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le`. -/
 theorem exists_eLpNorm_le_sum_eLpNorm_cutoffFrameCoeff [T2Space M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [MeasurableSpace M]
     [OpensMeasurableSpace M]
@@ -1041,14 +1077,15 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} 
   [FiberBundle F V]
 
 variable (F V I) in
-/-- A **frame cutoff** of a vector bundle `V`: a smooth cutoff `ψ` supported in the base set of the
-preferred trivialization `t` of `V` at a point. For a basis `(bᵢ)` of the model fibre it gives the
-cut-off frame sections `ψ t⁻¹ bᵢ` (`Bundle.Trivialization.cutoffFrameSection`) and the cut-off
-dual frame `ψ bᵢ* ∘ t` (`Bundle.Trivialization.cutoffDualFrame`) on all of `M`, which reproduce
-the vectors of `V` up to the factor `ψ²`
-(`Bundle.Trivialization.sum_cutoffDualFrame_smul_cutoffFrameSection`). The sets where these
-cutoffs are `1` cover `M` (`TauCeti.FrameCutoff.exists_mem_interior`), so constructions made with
-one frame near each point can be glued. -/
+/-- A *frame cutoff* of a vector bundle {lean}`V`: a smooth cutoff $`\psi` supported in the base set
+of the preferred trivialization $`t` of {lean}`V` at a point. For a basis $`(b_i)` of the model
+fibre it gives the cut-off frame sections $`\psi t^{-1} b_i`
+({name}`Bundle.Trivialization.cutoffFrameSection`) and the cut-off dual frame $`\psi b_i^* \circ t`
+({name}`Bundle.Trivialization.cutoffDualFrame`) on all of {lean}`M`, which reproduce the vectors of
+{lean}`V` up to the factor $`\psi^2`
+({name}`Bundle.Trivialization.sum_cutoffDualFrame_smul_cutoffFrameSection`). The sets where these
+cutoffs are $`1` cover {lean}`M` ({forward}`TauCeti.FrameCutoff.exists_mem_interior`), so
+constructions made with one frame near each point can be glued. -/
 structure FrameCutoff where
   /-- The point at whose preferred trivialization the frame is taken. -/
   base : M
@@ -1058,7 +1095,7 @@ structure FrameCutoff where
   tsupport_subset : tsupport cutoff ⊆ (trivializationAt F V base).baseSet
 
 variable (F V) in
-/-- Every point lies in the interior of the set where the cutoff of some frame cutoff is `1`. -/
+/-- Every point lies in the interior of the set where the cutoff of some frame cutoff is $`1`. -/
 theorem FrameCutoff.exists_mem_interior [FiniteDimensional ℝ EM] [IsManifold I ∞ M] [T2Space M]
     (x : M) : ∃ d : FrameCutoff I F V, x ∈ interior {y | d.cutoff y = 1} := by
   have ht : (trivializationAt F V x).baseSet ∈ 𝓝 x :=
@@ -1074,8 +1111,8 @@ namespace FrameCutoff
 variable [NormedSpace ℝ F] [FiniteDimensional ℝ F] [∀ x, AddCommGroup (V x)]
   [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-/-- The cut-off frame `eᵢ = ψ t⁻¹ bᵢ` of a frame cutoff, for the basis `(bᵢ)` of the model fibre
-given by `Module.finBasis`. -/
+/-- The cut-off frame $`e_i = \psi t^{-1} b_i` of a frame cutoff, for the basis $`(b_i)` of the
+model fibre given by {name}`Module.finBasis`. -/
 def frame (d : FrameCutoff I F V) (i : Fin (Module.finrank ℝ F)) : Cₛ^∞⟮I; F, V⟯ :=
   (trivializationAt F V d.base).cutoffFrameSection d.cutoff d.tsupport_subset
     (Module.finBasis ℝ F i)
@@ -1086,8 +1123,8 @@ theorem frame_def (d : FrameCutoff I F V) (i : Fin (Module.finrank ℝ F)) :
       (Module.finBasis ℝ F i) :=
   (rfl)
 
-/-- The cut-off dual frame `εⁱ = ψ bᵢ* ∘ t` of a frame cutoff, for the basis `(bᵢ)` of the model
-fibre given by `Module.finBasis`. -/
+/-- The cut-off dual frame $`\varepsilon^i = \psi b_i^* \circ t` of a frame cutoff, for the basis
+$`(b_i)` of the model fibre given by {name}`Module.finBasis`. -/
 def dualFrame (d : FrameCutoff I F V) (i : Fin (Module.finrank ℝ F)) (x : M) :
     V x →L[ℝ] Trivial M ℝ x :=
   (trivializationAt F V d.base).cutoffDualFrame d.cutoff
@@ -1108,8 +1145,8 @@ theorem contMDiff_dualFrame [FiniteDimensional ℝ EM] [IsManifold I ∞ M] [T2S
         (d.dualFrame i x)) :=
   (trivializationAt F V d.base).contMDiff_cutoffDualFrame d.tsupport_subset _
 
-/-- The cut-off frame and dual frame of a frame cutoff `ψ` reproduce a vector up to the factor
-`ψ²`: `∑ᵢ εⁱ(v) eᵢ = ψ² v`. -/
+/-- The cut-off frame and dual frame of a frame cutoff $`\psi` reproduce a vector up to the factor
+$`\psi^2`: $`\sum_i \varepsilon^i(v) e_i = \psi^2 v`. -/
 theorem sum_dualFrame_smul_frame (d : FrameCutoff I F V) (x : M) (v : V x) :
     ∑ i, d.dualFrame i x v • d.frame i x = d.cutoff x ^ 2 • v :=
   (trivializationAt F V d.base).sum_cutoffDualFrame_smul_cutoffFrameSection

@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
 public import TauCeti.Topology.VectorBundle.ContinuousMultilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite bundle atlases of bundles of continuous multilinear maps
 
-Let `A` be a finite bundle atlas of a vector bundle `V₁` over a nontrivially normed field `𝕜`,
-let `V₂` be a second vector bundle such that the closures of the chart domains of `A` lie in the
-base sets of the preferred trivializations of `V₂`, and let `ι` be a finite index type. The charts
-of `A` then form a finite bundle atlas of the bundle
-`x ↦ ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V₁ x) (V₂ x)` of continuous multilinear maps
-(`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`), since its preferred trivialization at a
-point has the intersection of the base sets of those of `V₁` and `V₂` as its base set. In each
-chart a section of this bundle reads through `ContinuousMultilinearMap.inCoordinates`
-(`TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap`), so that applying a section of the
-bundle to `ι` sections of `V₁` is applying the chart readings pointwise
-(`TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap_apply`). This is the multilinear
-counterpart of the atlas `TauCeti.FiniteBundleAtlas.hom` of the hom bundle, and lets function
-spaces of multilinear coefficient sections be built on the same charts as those of `V₁` and `V₂`.
+Let $`A` be a finite bundle atlas of a vector bundle $`V_1` over a nontrivially normed field
+$`\mathbb{k}`, let $`V_2` be a second vector bundle such that the closures of the chart domains of
+$`A` lie in the base sets of the preferred trivializations of $`V_2`, and let $`\iota` be a finite
+index type. The charts of $`A` then form a finite bundle atlas of the bundle
+$`x \mapsto \operatorname{ContinuousMultilinearMap}(\mathbb{k}, (\_ : \iota) \mapsto V_1(x), V_2(x))`
+of continuous multilinear maps ({forward}`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`),
+since its preferred trivialization at a point has the intersection of the base sets of those of
+$`V_1` and $`V_2` as its base set. In each chart a section of this bundle reads through
+{name}`ContinuousMultilinearMap.inCoordinates`
+({forward}`TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap`), so that applying a section of
+the bundle to $`\iota` sections of $`V_1` is applying the chart readings pointwise
+({forward}`TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap_apply`). This is the multilinear
+counterpart of the atlas
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Hom")}`TauCeti.FiniteBundleAtlas.hom`
+of the hom bundle, and lets function spaces of multilinear coefficient sections be built on the same
+charts as those of $`V_1` and $`V_2`.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.continuousMultilinearMap`: the finite bundle atlas of the bundle of
-  continuous multilinear maps on the charts of `A`.
+* {forward}`TauCeti.FiniteBundleAtlas.continuousMultilinearMap`: the finite bundle atlas of the
+  bundle of continuous multilinear maps on the charts of $`A`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap`: the chart reading of a section of
-  the bundle of continuous multilinear maps.
-* `TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap_apply`: multilinear sections act
-  chartwise.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap`: the chart reading of a
+  section of the bundle of continuous multilinear maps.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_continuousMultilinearMap_apply`: multilinear sections
+  act chartwise.
 -/
 
 public section
@@ -63,12 +69,13 @@ variable {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [Fintype ι]
 variable (A : FiniteBundleAtlas E M F₁ V₁)
 
 variable (𝕜 ι) in
-/-- The finite bundle atlas of the bundle `x ↦ ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V₁ x) (V₂ x)`
-of continuous multilinear maps on the charts of a finite bundle atlas of `V₁`, when the closures of
-the chart domains also lie in the base sets of the preferred trivializations of `V₂`. The preferred
-trivialization of the bundle of multilinear maps is built from those of `V₁` and `V₂`, with the
-intersection of their base sets as its base set
-(`FiberBundle.trivializationAt_continuousMultilinearMap_baseSet`). -/
+/-- The finite bundle atlas of the bundle
+$`x \mapsto \operatorname{ContinuousMultilinearMap}(\mathbb{k}, (\_ : \iota) \mapsto V_1(x), V_2(x))`
+of continuous multilinear maps on the charts of a finite bundle atlas of {lean}`V₁`, when the
+closures of the chart domains also lie in the base sets of the preferred trivializations of
+{lean}`V₂`. The preferred trivialization of the bundle of multilinear maps is built from those of
+{lean}`V₁` and {lean}`V₂`, with the intersection of their base sets as its base set
+({name}`FiberBundle.trivializationAt_continuousMultilinearMap_baseSet`). -/
 @[expose, simps! n center dom]
 def continuousMultilinearMap
     (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet) :
@@ -102,8 +109,9 @@ end Image
 variable (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt F₂ V₂ (A.center i)).baseSet)
 
 /-- A section of the bundle of continuous multilinear maps read in a chart of
-`A.continuousMultilinearMap 𝕜 ι h` is its value at the corresponding point of `M` expressed in the
-preferred trivializations of `V₁` and `V₂` at the centre of the chart. -/
+{lean}`A.continuousMultilinearMap 𝕜 ι h` is its value at the corresponding point of {lean}`M`
+expressed in the preferred trivializations of {lean}`V₁` and {lean}`V₂` at the centre of the chart.
+-/
 theorem coord_continuousMultilinearMap (i : Fin A.n)
     (φ : ∀ x, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V₁ x) (V₂ x)) (y : E) :
     (A.continuousMultilinearMap 𝕜 ι h).coord i φ y =
@@ -114,9 +122,11 @@ theorem coord_continuousMultilinearMap (i : Fin A.n)
   -- The chart of `A.continuousMultilinearMap 𝕜 ι h` is that of `A` by definition.
   rfl
 
-/-- **Multilinear sections act chartwise.** On the image of a chart, applying the chart reading of
-a section `φ` of the bundle of continuous multilinear maps to the chart readings of sections `s l`
-of `V₁` gives the chart reading of the section `x ↦ φ x (fun l ↦ s l x)` of `V₂`. -/
+/-- *Multilinear sections act chartwise.* On the image of a chart, applying the chart reading of a
+section {lean}`φ` of the bundle of continuous multilinear maps to the chart readings of sections
+$`s(l)` of {lean}`V₁` gives the chart reading of the section {lean}`fun x ↦ φ x (fun l ↦ s l x)` of
+{lean}`V₂`.
+-/
 theorem coord_continuousMultilinearMap_apply (i : Fin A.n)
     (φ : ∀ x, ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V₁ x) (V₂ x)) (s : ι → ∀ x, V₁ x) {y : E}
     (hy : y ∈ A.image i) :

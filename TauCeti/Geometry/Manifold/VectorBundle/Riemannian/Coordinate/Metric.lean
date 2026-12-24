@@ -12,12 +12,14 @@ import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Riemannian metrics on open coordinate domains
 
 Symmetric positive-definite coefficient functions on an open subset of a
 finite-dimensional normed space define bundled Riemannian metrics of the same regularity.
-For regularity at most `∞`, a bundled metric also determines coefficient functions of
+For regularity at most $`\infty`, a bundled metric also determines coefficient functions of
 that regularity on the coordinate domain.
 -/
 

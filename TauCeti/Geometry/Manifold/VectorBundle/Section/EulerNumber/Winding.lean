@@ -16,53 +16,61 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.InnerProductSpace.TwoDim
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization.Inner
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The winding number of a section of a plane bundle around a transverse zero
 
-Let `V → M` be a real plane bundle with a continuous Riemannian metric and an orientation `o`, over
-a surface `M` oriented by `oM`, and let `σ` be a section of `V` with a transverse zero `p`. Read
-`σ` in a frame `(t₀, t₁)` of `V` which is continuous at `p` and a positively oriented orthonormal
-basis of the fibre at `p`, along a circle of small radius `r` about `p` in an orientation-preserving
-parametrization `g` of `M` with `g 0 = p`. The loop of directions of `σ` in that frame,
+Let $`V \to M` be a real plane bundle with a continuous Riemannian metric and an orientation $`o`,
+over a surface $`M` oriented by $`oM`, and let $`\sigma` be a section of $`V` with a transverse zero
+$`p`. Read $`\sigma` in a frame $`(t_0, t_1)` of $`V` which is continuous at $`p` and a positively
+oriented orthonormal basis of the fibre at $`p`, along a circle of small radius $`r` about $`p` in
+an orientation-preserving parametrization $`g` of $`M` with $`g(0) = p`. The loop of directions of
+$`\sigma` in that frame,
 
-`ζ ↦ ⟪t₀, σ / ‖σ‖⟫ + ⟪t₁, σ / ‖σ‖⟫ i` at `g (r ζ)`,
+$`\zeta \mapsto \langle t_0, \sigma / \|\sigma\| \rangle + \langle t_1, \sigma / \|\sigma\| \rangle i`
+at $`g(r \zeta)`,
 
-has degree the local index of `σ` at `p`
-(`TauCeti.VectorBundleOrientation.eventually_degree_toBasedLoop_eq_sectionIndex`): the winding
-number of a section around a transverse zero, measured in a positive frame, is the index with which
-the zero enters the Euler number
-(`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sign`).
+has degree the local index of $`\sigma` at $`p`
+({forward}`TauCeti.VectorBundleOrientation.eventually_degree_toBasedLoop_eq_sectionIndex`): the
+winding number of a section around a transverse zero, measured in a positive frame, is the index
+with which the zero enters the Euler number
+({name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sign`).
 
 Chern's computation of the curvature integral of a Hermitian line over a closed surface expresses
-that integral through these winding numbers, read in the unit frames `(e, J e)`
-(`CovariantDerivative.IsHermitianLine.`
-`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`);
+that integral through these winding numbers, read in the unit frames $`(e, J e)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.Degree")}`CovariantDerivative.IsHermitianLine`
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.Degree") (full := CovariantDerivative.IsHermitianLine.integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree)}`integralTopForm_lineCurvatureForm_eq_neg_two_pi_mul_sum_degree`);
 at transverse zeros this identifies them with the local indices whose sum is the Euler number
-`⟨e(V), [M]⟩`.
+$`\langle e(V), [M]\rangle`.
 
 The proof follows the case of vector fields
-(`TauCeti.eventually_degree_toBasedLoop_eq_zeroSign`). The frame coordinates
-`c = ⟪t₀, σ⟫ + ⟪t₁, σ⟫ i` of `σ`, composed with `g`, form a map of the plane vanishing at `0`. By
-the product rule at a zero (`MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`)
-its derivative there is `A ∘ D ∘ dg`, where `D : T_p M ≃ V_p` is the linearization of `σ` at `p` and
-`A` is the complex coordinate of `V_p` in the frame. Since `dg` and `A` preserve orientations, the
-determinant of `A ∘ D ∘ dg` is positive exactly when `D` carries the orientation of `T_p M` to
-`o p`, that is (`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_one`)
-exactly when the local index of `σ` at `p` is `1`. The planar theorem
-`HasFDerivAt.eventually_degree_toBasedLoop_eq_sign_det`, in its form for sections
-(`MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`), then computes the
-degree of the direction loops of `c ∘ g`.
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.GaussBonnet.ZeroDegree")}`TauCeti.eventually_degree_toBasedLoop_eq_zeroSign`).
+The frame coordinates $`c = \langle t_0, \sigma \rangle + \langle t_1, \sigma \rangle i` of
+$`\sigma`, composed with $`g`, form a map of the plane vanishing at $`0`. By the product rule at a
+zero ({name}`MDifferentiableAt.hasFDerivAt_inner_add_inner_mul_I_comp_of_eq_zero`) its derivative
+there is $`A \circ D \circ dg`, where $`D : T_p M \simeq V_p` is the linearization of $`\sigma` at
+$`p` and $`A` is the complex coordinate of $`V_p` in the frame. Since $`dg` and $`A` preserve
+orientations, the determinant of $`A \circ D \circ dg` is positive exactly when $`D` carries the
+orientation of $`T_p M` to $`o(p)`, that is
+({name}`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_one`) exactly when
+the local index of $`\sigma` at $`p` is $`1`. The planar theorem
+{name (scope := "TauCeti.Analysis.Complex.NondegenerateZeroDegree")}`HasFDerivAt.eventually_degree_toBasedLoop_eq_sign_det`,
+in its form for sections
+({name}`MDifferentiableAt.eventually_degree_toBasedLoop_eq_sign_det_of_eq_zero`), then computes the
+degree of the direction loops of $`c \circ g`.
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.eventually_degree_toBasedLoop_eq_sectionIndex`: around a
+* {forward}`TauCeti.VectorBundleOrientation.eventually_degree_toBasedLoop_eq_sectionIndex`: around a
   transverse zero, the loops of directions of a section in a positively oriented frame have degree
   the local index of the section.
 
 ## References
 
-* J. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §6 (the index of a nondegenerate zero is the sign of the determinant).
 * S.-S. Chern, *A simple intrinsic proof of the Gauss–Bonnet formula for closed Riemannian
   manifolds*, Ann. of Math. 45 (1944), 747–752.
@@ -85,11 +93,12 @@ variable {X M : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
   [IsContinuousRiemannianBundle F V] {σ : Π x, V x} {t : Fin 2 → Π x, V x} {p : M}
 
 omit [IsContinuousRiemannianBundle F V] in
-/-- **The sign of the derivative of the frame coordinates.** At a zero `p = g 0` of `σ` with
-invertible linearization `D`, let `g : ℝ² → M` preserve orientation at `0` and let `b` be an
-orthonormal basis of `V p` inducing `o p`. A real-linear map `L` of `ℂ` which is `D ∘ dg`, read
-through `Complex.orthonormalBasisOneI` on the source and the complex coordinate of `b` on the
-target, has nonzero determinant, of the sign of the local index of `σ` at `p`. -/
+/-- *The sign of the derivative of the frame coordinates.* At a zero {lean}`p = g 0` of {lean}`σ`
+with invertible linearization {lean}`D`, let $`g : \mathbb{R}^2 \to M` preserve orientation at $`0`
+and let {lean}`b` be an orthonormal basis of {lean}`V p` inducing {lean}`o p`. A real-linear map
+{lean}`L` of $`\mathbb{C}` which is $`D \circ dg`, read through {name}`Complex.orthonormalBasisOneI`
+on the source and the complex coordinate of {lean}`b` on the target, has nonzero determinant, of the
+sign of the local index of {lean}`σ` at {lean}`p`. -/
 private theorem sign_det_eq_sectionIndex [FiniteDimensional ℝ X] [T2Space M]
     [IsManifold 𝓘(ℝ, X) 1 M] (hX : finrank ℝ X = 2)
     (o : VectorBundleOrientation F V (Fin 2)) (hF : finrank ℝ F = 2)
@@ -155,18 +164,20 @@ private theorem sign_det_eq_sectionIndex [FiniteDimensional ℝ X] [T2Space M]
       sectionIndex_toHomologicalOrientation_eq_neg_one hX o hF oM hσ hσp hσd D hD ho]
     exact ⟨hneg.ne, rfl⟩
 
-/-- **The winding number of a section around a transverse zero is its local index.** Let `V` be
+/-- *The winding number of a section around a transverse zero is its local index.* Let {lean}`V` be
 an oriented real plane bundle with a continuous Riemannian metric over a surface oriented by
-`oM`, and let `σ` be a continuous section of `V` vanishing at `p`, differentiable there with
-surjective linearization. Let `(t₀, t₁)` be a frame continuous at `p` which at `p` is an
-orthonormal basis `b` of `V p` inducing the orientation `o p`, and let `g : ℝ² → M` preserve
-orientation at `0` with `g 0 = p`. Then for every small `r > 0`, every loop `d` of directions of
-`σ` in the frame `t` along the circle of radius `r`,
+{lean}`oM`, and let {lean}`σ` be a continuous section of {lean}`V` vanishing at {lean}`p`,
+differentiable there with surjective linearization. Let $`(t_0, t_1)` be a frame continuous at
+{lean}`p` which at {lean}`p` is an orthonormal basis {lean}`b` of {lean}`V p` inducing the
+orientation {lean}`o p`, and let $`g : \mathbb{R}^2 \to M` preserve orientation at $`0` with
+{lean}`g 0 = p`. Then for every small $`r > 0`, every loop $`d` of directions of {lean}`σ` in the
+frame {lean}`t` along the circle of radius $`r`,
 
-`d ζ = ⟪t₀, σ / ‖σ‖⟫ + ⟪t₁, σ / ‖σ‖⟫ i` at `g (r ζ)`,
+$`d(\zeta) = \langle t_0, \sigma / \|\sigma\| \rangle + \langle t_1, \sigma / \|\sigma\| \rangle i`
+at $`g(r \zeta)`,
 
-where `ℂ` is identified with `ℝ²` by `Complex.orthonormalBasisOneI`, has degree the local index of
-`σ` at `p`. -/
+where $`\mathbb{C}` is identified with $`\mathbb{R}^2` by {name}`Complex.orthonormalBasisOneI`, has
+degree the local index of {lean}`σ` at {lean}`p`. -/
 theorem eventually_degree_toBasedLoop_eq_sectionIndex [FiniteDimensional ℝ X] [T2Space M]
     [IsManifold 𝓘(ℝ, X) 1 M] (hX : finrank ℝ X = 2)
     (o : VectorBundleOrientation F V (Fin 2)) (hF : finrank ℝ F = 2)

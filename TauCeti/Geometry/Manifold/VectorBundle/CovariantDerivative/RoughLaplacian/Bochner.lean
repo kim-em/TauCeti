@@ -12,67 +12,79 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bochner formula for the covariant derivative of a section
 
-Let `∇` be a metric connection on a Riemannian vector bundle `V` over a Riemannian manifold `M`.
-The covariant derivative `∇σ` of a smooth section `σ` is a section of `Hom(TM, V)`, the bundle of
-`V`-valued one-forms, which carries the connection induced by the Levi-Civita connection and `∇`,
-and the pointwise Hilbert–Schmidt inner product `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫`
-(`ContinuousLinearMap.hilbertSchmidtInner`). This file computes the Laplacian of
-`|∇σ|² = ⟪∇σ, ∇σ⟫` (`CovariantDerivative.innerCovariantDerivative`): for every orthonormal basis
-`eᵢ` of the tangent space at `x`,
+Let $`\nabla` be a metric connection on a Riemannian vector bundle $`V` over a Riemannian manifold
+$`M`. The covariant derivative $`\nabla\sigma` of a smooth section $`\sigma` is a section of
+$`\operatorname{Hom}(TM, V)`, the bundle of $`V`-valued one-forms, which carries the connection
+induced by the Levi-Civita connection and $`\nabla`, and the pointwise Hilbert–Schmidt inner product
+$`\langle A, B\rangle = \sum_i \langle A e_i, B e_i\rangle`
+({name}`ContinuousLinearMap.hilbertSchmidtInner`). This file computes the Laplacian of
+$`|\nabla\sigma|^2 = \langle \nabla\sigma, \nabla\sigma\rangle`
+({name}`CovariantDerivative.innerCovariantDerivative`): for every orthonormal basis $`e_i` of the
+tangent space at $`x`,
 
-`Δ |∇σ|² = 2 |∇²σ|² - 2 ⟪∇(∇*∇σ), ∇σ⟫ - 2 ∑ⱼ ⟪Kⱼ, ∇_{eⱼ} σ⟫`,
+$`\Delta |\nabla\sigma|^2 = 2 |\nabla^2\sigma|^2 - 2 \langle \nabla(\nabla^*\nabla\sigma), \nabla\sigma\rangle - 2 \sum_j \langle K_j, \nabla_{e_j} \sigma\rangle`,
 
-`Kⱼ = ∑ᵢ (2 R(eⱼ, eᵢ) ∇_{eᵢ}σ + (∇_{eᵢ}R)(eⱼ, eᵢ) σ - ∇_{Rᵀ(eⱼ, eᵢ) eᵢ} σ)`
+$`K_j = \sum_i \left(2 R(e_j, e_i) \nabla_{e_i}\sigma + (\nabla_{e_i}R)(e_j, e_i) \sigma - \nabla_{R^T(e_j, e_i) e_i} \sigma\right)`
 
-(`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_innerCovariantDerivative_self`), where
-`Δ = div ∘ grad` is `TauCeti.Manifold.laplaceBeltrami`, `|∇²σ|² = ∑ᵢⱼ |∇²σ(eᵢ, eⱼ)|²`, `R` is the
-curvature of `∇`, `∇R` its covariant derivative and `Rᵀ` the Riemann curvature. This is the
-Bochner formula for the gradient of a section. If `σ` solves an equation of Laplace type
-`∇*∇σ = Φ`, it expresses `-Δ |∇σ|² / 2 + |∇²σ|²` through `∇Φ` and terms of order zero in `σ` and
-`∇σ`, which is the differential inequality behind maximum-principle bounds on the gradient, such as
-Taubes's gradient bound for the large-parameter Seiberg–Witten equations
-(`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`). For `σ = f` a function, a section of the
-trivial line bundle, it is the classical Bochner formula
-`Δ |df|² / 2 = |∇²f|² + ⟪d Δf, df⟫ + Ric(df, df)`
-(`TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient`).
+({forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_innerCovariantDerivative_self`),
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami`,
+$`|\nabla^2\sigma|^2 = \sum_{i,j} |\nabla^2\sigma(e_i, e_j)|^2`, $`R` is the curvature of $`\nabla`,
+$`\nabla R` its covariant derivative and $`R^T` the Riemann curvature. This is the Bochner formula
+for the gradient of a section. If $`\sigma` solves an equation of Laplace type
+$`\nabla\cdot\nabla\sigma = \Phi`, it expresses $`-\Delta |\nabla\sigma|^2 / 2 + |\nabla^2\sigma|^2`
+through $`\nabla\Phi` and terms of order zero in $`\sigma` and $`\nabla\sigma`, which is the
+differential inequality behind maximum-principle bounds on the gradient, such as Taubes's gradient
+bound for the large-parameter Seiberg–Witten equations
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.GradientBound")}`TauCeti.SeibergWitten.norm_sq_add_mul_norm_sq_le`).
+For $`\sigma = f` a function, a section of the trivial line bundle, it is the classical Bochner
+formula
+$`\Delta |df|^2 / 2 = |\nabla^2 f|^2 + \langle d \Delta f, df\rangle + \operatorname{Ric}(df, df)`
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Bochner.Basic")}`TauCeti.Manifold.laplaceBeltrami_norm_sq_mgradient`).
 
 The formula is assembled from three facts.
 
-* **The Hilbert–Schmidt metric is parallel.** For differentiable sections `A`, `B` of
-  `Hom(TM, V)`, `d⟪A, B⟫(v) = ⟪∇_v A, B⟫ + ⟪A, ∇_v B⟫`
-  (`CovariantDerivative.IsMetricCompatible.mvfderiv_hilbertSchmidtInner`).
-* **The Hessian and Laplacian of `|A|²`.** Differentiating once more, as for the squared norm of a
-  section of a Riemannian bundle (`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`),
-  `Hess |A|²(u, w) = 2 ⟪∇²A(u, w), A⟫ + 2 ⟪∇_u A, ∇_w A⟫`
-  (`CovariantDerivative.IsMetricCompatible.hessian_hilbertSchmidtInner_self`), and tracing,
-  `Δ |A|² = 2 ∑ᵢ |∇_{eᵢ} A|² - 2 ⟪∇*∇A, A⟫`
-  (`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_hilbertSchmidtInner_self`). The bundle
-  `Hom(TM, V)` is not given a Riemannian bundle structure, since its fibres already carry the
-  operator norm, so these are proved for the Hilbert–Schmidt pairing directly.
-* **The commutator of `∇*∇` with `∇`.** For `A = ∇σ`, the rough Laplacian `∇*∇(∇σ)` differs from
-  `∇(∇*∇σ)` by the curvature terms `Kⱼ`, by
-  `roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian`.
+* *The Hilbert–Schmidt metric is parallel.* For differentiable sections $`A`, $`B` of
+  $`\operatorname{Hom}(TM, V)`,
+  $`d\langle A, B\rangle(v) = \langle \nabla_v A, B\rangle + \langle A, \nabla_v B\rangle`
+  ({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_hilbertSchmidtInner`).
+* *The Hessian and Laplacian of $`|A|^2`.* Differentiating once more, as for the squared norm of a
+  section of a Riemannian bundle ({name}`CovariantDerivative.IsMetricCompatible.hessian_norm_sq`),
+  $`\operatorname{Hess} |A|^2(u, w) = 2 \langle \nabla^2 A(u, w), A\rangle + 2 \langle \nabla_u A, \nabla_w A\rangle`
+  ({forward}`CovariantDerivative.IsMetricCompatible.hessian_hilbertSchmidtInner_self`), and tracing,
+  $`\Delta |A|^2 = 2 \sum_i |\nabla_{e_i} A|^2 - 2 \langle \nabla^*\nabla A, A\rangle`
+  ({forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_hilbertSchmidtInner_self`). The
+  bundle $`\operatorname{Hom}(TM, V)` is not given a Riemannian bundle structure, since its fibres
+  already carry the operator norm, so these are proved for the Hilbert–Schmidt pairing directly.
+* *The commutator of $`\nabla^*\nabla` with $`\nabla`.* For $`A = \nabla\sigma`, the rough Laplacian
+  $`\nabla\cdot\nabla(\nabla\sigma)` differs from $`\nabla(\nabla\cdot\nabla\sigma)` by the
+  curvature terms $`K_j`, by
+  {name (full := CovariantDerivative.roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian)}`roughLaplacian_covariantDerivative_apply_sub_covariantDerivative_roughLaplacian`.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.hessian_hilbertSchmidtInner_self`: the Hessian of `|A|²`.
-* `CovariantDerivative.IsMetricCompatible.laplaceBeltrami_hilbertSchmidtInner_self`: the Laplacian
-  of `|A|²`.
-* `CovariantDerivative.IsMetricCompatible.laplaceBeltrami_innerCovariantDerivative_self`: the
-  Bochner formula for `|∇σ|²`.
-* `IsMetricCompatible.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le` (in the
-  namespace `CovariantDerivative`): the resulting inequality under bounds on `R`, on the Riemann
-  curvature and on the divergence `∑ᵢ (∇_{eᵢ}R)(·, eᵢ) σ`.
+* {forward}`CovariantDerivative.IsMetricCompatible.hessian_hilbertSchmidtInner_self`: the Hessian of
+  $`|A|^2`.
+* {forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_hilbertSchmidtInner_self`: the
+  Laplacian of $`|A|^2`.
+* {forward}`CovariantDerivative.IsMetricCompatible.laplaceBeltrami_innerCovariantDerivative_self`:
+  the Bochner formula for $`|\nabla\sigma|^2`.
+* {forward (full := CovariantDerivative.IsMetricCompatible.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le)}`IsMetricCompatible.neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le`
+  (in the namespace {name}`CovariantDerivative`): the resulting inequality under bounds on $`R`, on
+  the Riemann curvature and on the divergence $`\sum_i (\nabla_{e_i}R)(\cdot, e_i) \sigma`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Springer GTM 171 (2016), Chapter 9 (the Bochner
   technique).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapters 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapters 4
   and 7 (induced connections on tensor bundles and the Ricci identities).
 -/
 
@@ -95,7 +107,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V]
   {cov : _root_.CovariantDerivative I F V}
 
-/-! ### The Hessian and the Laplacian of `|A|²` -/
+/-! ### The Hessian and the Laplacian of $`|A|^2` -/
 
 section Hessian
 
@@ -106,10 +118,11 @@ variable [T2Space M] [IsManifold I ∞ M]
 
 local notation "∇ᵀ" => CovariantDerivative.leviCivitaConnection I M
 
-/-- **The Hessian of the squared Hilbert–Schmidt norm.** For a metric connection `∇` on `V` and a
-smooth section `A` of `Hom(TM, V)`, with the connection on `Hom(TM, V)` induced by the
-Levi-Civita connection and `∇`,
-`Hess |A|²(u, w) = 2 ⟪∇²A(u, w), A⟫ + 2 ⟪∇_u A, ∇_w A⟫` for the Hilbert–Schmidt pairing. -/
+/-- *The Hessian of the squared Hilbert–Schmidt norm.* For a metric connection $`\nabla` on
+{lean}`V` and a smooth section {lean}`A` of $`\operatorname{Hom}(TM, V)`, with the connection on
+$`\operatorname{Hom}(TM, V)` induced by the Levi-Civita connection and $`\nabla`,
+$`\operatorname{Hess} |A|^2(u, w) = 2 \langle \nabla^2 A(u, w), A\rangle + 2 \langle \nabla_u A, \nabla_w A\rangle`
+for the Hilbert–Schmidt pairing. -/
 theorem hessian_hilbertSchmidtInner_self (hcov : cov.IsMetricCompatible)
     {A : Π y : M, TangentSpace I y →L[ℝ] V y}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
@@ -154,11 +167,13 @@ theorem hessian_hilbertSchmidtInner_self (hcov : cov.IsMetricCompatible)
     ContinuousLinearMap.hilbertSchmidtInner_comm (((∇ᵀ).hom cov) A x (W x))]
   ring
 
-/-- **The Laplacian of the squared Hilbert–Schmidt norm.** For a metric connection `∇` on `V`, a
-smooth section `A` of `Hom(TM, V)` and an orthonormal basis `eᵢ` of the tangent space at `x`,
-`Δ |A|² = 2 ∑ᵢ |∇_{eᵢ} A|² - 2 ⟪∇*∇A, A⟫` for the Hilbert–Schmidt pairing, where `Δ = div ∘ grad`
-is the Laplace–Beltrami operator and `∇*∇` is the rough Laplacian of the connection on `Hom(TM, V)`
-induced by the Levi-Civita connection and `∇`. -/
+/-- *The Laplacian of the squared Hilbert–Schmidt norm.* For a metric connection $`\nabla` on
+{lean}`V`, a smooth section {lean}`A` of $`\operatorname{Hom}(TM, V)` and an orthonormal basis
+$`e_i` of the tangent space at {lean}`x`,
+$`\Delta |A|^2 = 2 \sum_i |\nabla_{e_i} A|^2 - 2 \langle \nabla^*\nabla A, A\rangle` for the
+Hilbert–Schmidt pairing, where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is the
+Laplace–Beltrami operator and $`\nabla^*\nabla` is the rough Laplacian of the connection on
+$`\operatorname{Hom}(TM, V)` induced by the Levi-Civita connection and $`\nabla`. -/
 theorem laplaceBeltrami_hilbertSchmidtInner_self (hcov : cov.IsMetricCompatible)
     {A : Π y : M, TangentSpace I y →L[ℝ] V y}
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
@@ -176,18 +191,19 @@ theorem laplaceBeltrami_hilbertSchmidtInner_self (hcov : cov.IsMetricCompatible)
   rw [Finset.sum_comm]
   ring
 
-/-! ### The Bochner formula for `|∇σ|²` -/
+/-! ### The Bochner formula for $`|\nabla\sigma|^2` -/
 
-/-- **The Bochner formula for the covariant derivative of a section.** For a metric connection `∇`
-on `V`, a smooth section `σ` and an orthonormal basis `eᵢ` of the tangent space at `x`, the
-Laplacian of `|∇σ|² = ∑ᵢ |∇_{eᵢ} σ|²` is
+/-- *The Bochner formula for the covariant derivative of a section.* For a metric connection
+$`\nabla` on {lean}`V`, a smooth section {lean}`σ` and an orthonormal basis $`e_i` of the tangent
+space at {lean}`x`, the Laplacian of $`|\nabla\sigma|^2 = \sum_i |\nabla_{e_i} \sigma|^2` is
 
-`Δ |∇σ|² = 2 ∑ᵢⱼ |∇²σ(eᵢ, eⱼ)|² - 2 ∑ⱼ ⟪∇_{eⱼ}(∇*∇σ), ∇_{eⱼ}σ⟫ - 2 ∑ⱼ ⟪Kⱼ, ∇_{eⱼ}σ⟫`,
+$`\Delta |\nabla\sigma|^2 = 2 \sum_{i,j} |\nabla^2\sigma(e_i, e_j)|^2 - 2 \sum_j \langle \nabla_{e_j}(\nabla^*\nabla\sigma), \nabla_{e_j}\sigma\rangle - 2 \sum_j \langle K_j, \nabla_{e_j}\sigma\rangle`,
 
-`Kⱼ = ∑ᵢ (2 R(eⱼ, eᵢ) ∇_{eᵢ}σ + (∇_{eᵢ}R)(eⱼ, eᵢ) σ - ∇_{Rᵀ(eⱼ, eᵢ) eᵢ} σ)`,
+$`K_j = \sum_i \left(2 R(e_j, e_i) \nabla_{e_i}\sigma + (\nabla_{e_i}R)(e_j, e_i) \sigma - \nabla_{R^T(e_j, e_i) e_i} \sigma\right)`,
 
-where `Δ = div ∘ grad`, `∇*∇` is the rough Laplacian, `R` the curvature of `∇`, `∇R` its covariant
-derivative and `Rᵀ` the Riemann curvature. -/
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}`, $`\nabla^*\nabla` is the rough
+Laplacian, $`R` the curvature of $`\nabla`, $`\nabla R` its covariant derivative and $`R^T` the
+Riemann curvature. -/
 theorem laplaceBeltrami_innerCovariantDerivative_self (hcov : cov.IsMetricCompatible)
     {σ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ)) (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
@@ -215,7 +231,8 @@ theorem laplaceBeltrami_innerCovariantDerivative_self (hcov : cov.IsMetricCompat
   ring
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
-/-- The curvature term `Kⱼ` of the Bochner formula has norm at most `n (2 c_R + c_T) |∇σ| + D`. -/
+/-- The curvature term $`K_j` of the Bochner formula has norm at most
+$`n (2 c_R + c_T) |\nabla\sigma| + D`. -/
 private theorem norm_sum_curvature_le {σ : Π y : M, V y} (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) {cR cT D : ℝ}
     (hR : ∀ u v s, ‖cov.curvatureTensor x u v s‖ ≤ cR * ‖u‖ * ‖v‖ * ‖s‖)
@@ -271,18 +288,20 @@ private theorem norm_sum_curvature_le {σ : Π y : M, V y} (x : M) {ι : Type*} 
     norm_add_le (∑ i, (2 : ℝ) • cov.curvatureTensor x (b j) (b i) (cov σ x (b i)))
       (∑ i, cov.derivCurvatureTensor (∇ᵀ) x (b i) (b j) (b i) (σ x)), hD j]
 
-/-- **The Bochner inequality for an equation of Laplace type.** Under curvature bounds at `x`,
-the Bochner formula bounds `-Δ |∇σ|² / 2 + |∇²σ|²` by the pairing of `∇(∇*∇σ)` with `∇σ` plus
-terms of order at most two in `|∇σ|`. Suppose that, for an orthonormal basis `eᵢ` of the tangent
-space at `x` with `n` elements, `|R(u, v) s| ≤ c_R |u| |v| |s|` for the curvature `R` of `∇`,
-`|Rᵀ(u, v) w| ≤ c_T |u| |v| |w|` for the Riemann curvature `Rᵀ`, and the divergence of `R`
-applied to `σ` satisfies `|∑ᵢ (∇_{eᵢ}R)(eⱼ, eᵢ) σ| ≤ D` for every `j`. Then, with
-`|∇σ| = √⟪∇σ, ∇σ⟫` the Hilbert–Schmidt norm,
+/-- *The Bochner inequality for an equation of Laplace type.* Under curvature bounds at {lean}`x`,
+the Bochner formula bounds $`-\Delta |\nabla\sigma|^2 / 2 + |\nabla^2\sigma|^2` by the pairing of
+$`\nabla(\nabla\cdot\nabla\sigma)` with $`\nabla\sigma` plus terms of order at most two in
+$`|\nabla\sigma|`. Suppose that, for an orthonormal basis $`e_i` of the tangent space at {lean}`x`
+with $`n` elements, $`|R(u, v) s| \le c_R |u| |v| |s|` for the curvature $`R` of $`\nabla`,
+$`|R^T(u, v) w| \le c_T |u| |v| |w|` for the Riemann curvature $`R^T`, and the divergence of $`R`
+applied to {lean}`σ` satisfies $`\left|\sum_i (\nabla_{e_i}R)(e_j, e_i) \sigma\right| \le D` for
+every $`j`. Then, with $`|\nabla\sigma| = \sqrt{\langle \nabla\sigma, \nabla\sigma\rangle}` the
+Hilbert–Schmidt norm,
 
-`-Δ |∇σ|² / 2 + ∑ᵢⱼ |∇²σ(eᵢ, eⱼ)|² ≤`
-`  ∑ⱼ ⟪∇_{eⱼ}(∇*∇σ), ∇_{eⱼ}σ⟫ + n (n (2 c_R + c_T) |∇σ| + D) |∇σ|`.
+$`-\Delta |\nabla\sigma|^2 / 2 + \sum_{i,j} |\nabla^2\sigma(e_i, e_j)|^2 \le`
+$`\sum_j \langle \nabla_{e_j}(\nabla^*\nabla\sigma), \nabla_{e_j}\sigma\rangle + n (n (2 c_R + c_T) |\nabla\sigma| + D) |\nabla\sigma|`.
 
-Only the divergence of `R`, not all of `∇R`, enters. -/
+Only the divergence of $`R`, not all of $`\nabla R`, enters. -/
 theorem neg_laplaceBeltrami_innerCovariantDerivative_self_div_two_add_le
     (hcov : cov.IsMetricCompatible) {σ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ)) (x : M)
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ (TangentSpace I x)) {cR cT D : ℝ}

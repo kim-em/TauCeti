@@ -8,45 +8,52 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame.Orthonormal
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ConnectionForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric connections in orthonormal local frames
 
-In an orthonormal local frame `s`, the coefficient of `∇_v sⱼ` along `sᵢ` is `⟪sᵢ, ∇_v sⱼ⟫`
-(`IsLocalFrameOn.coeff_eq_inner`). For a metric-compatible connection these coefficients form a
-skew-symmetric matrix, because the inner products `⟪sᵢ, sⱼ⟫` are constant
-(`IsLocalFrameOn.coeff_covariantDerivative_add_eq_zero`); in particular the diagonal entries vanish
-(`IsLocalFrameOn.coeff_covariantDerivative_self_eq_zero`). The frame and its orthonormality are
-required only on an open set containing the point, and the direction `v` is an arbitrary tangent
-vector there. The coefficients are zero off the domain, so the identities hold globally.
+In an orthonormal local frame $`s`, the coefficient of $`\nabla_v s_j` along $`s_i` is
+$`\langle s_i, \nabla_v s_j \rangle` ({name}`IsLocalFrameOn.coeff_eq_inner`). For a
+metric-compatible connection these coefficients form a skew-symmetric matrix, because the inner
+products $`\langle s_i, s_j \rangle` are constant
+({forward}`IsLocalFrameOn.coeff_covariantDerivative_add_eq_zero`); in particular the diagonal
+entries vanish ({forward}`IsLocalFrameOn.coeff_covariantDerivative_self_eq_zero`). The frame and its
+orthonormality are required only on an open set containing the point, and the direction $`v` is an
+arbitrary tangent vector there. The coefficients are zero off the domain, so the identities hold
+globally.
 
-These coefficients are the values of the connection one-forms `IsLocalFrameOn.connectionForm`,
-which are therefore skew-symmetric too (`IsLocalFrameOn.connectionForm_add_connectionForm_swap`)
-with vanishing diagonal (`IsLocalFrameOn.connectionForm_self_eq_zero`).
-For an orthonormal frame `(e₁, e₂)` of a surface they reduce to a single one-form `ω` with
-`∇e₁ = ω ⊗ e₂` and `∇e₂ = -ω ⊗ e₁`.
+These coefficients are the values of the connection one-forms {name}`IsLocalFrameOn.connectionForm`,
+which are therefore skew-symmetric too
+({forward}`IsLocalFrameOn.connectionForm_add_connectionForm_swap`) with vanishing diagonal
+({forward}`IsLocalFrameOn.connectionForm_self_eq_zero`). For an orthonormal frame $`(e_1, e_2)` of a
+surface they reduce to a single one-form $`\omega` with $`\nabla e_1 = \omega \otimes e_2` and
+$`\nabla e_2 = -\omega \otimes e_1`.
 
-The same skew-symmetry, read at a single point `x`, says that a metric-compatible connection
-differentiates a frame `(eₖ)` whose inner products are constant near `x` by a skew-adjoint
-endomorphism: if `e` takes the values of a basis `(bₖ)` at `x`, then the endomorphism
-`A` of the fibre with `A bₖ = ∇_v eₖ` satisfies `⟪A p, q⟫ = -⟪p, A q⟫`
-(`CovariantDerivative.IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const`).
+The same skew-symmetry, read at a single point $`x`, says that a metric-compatible connection
+differentiates a frame $`(e_k)` whose inner products are constant near $`x` by a skew-adjoint
+endomorphism: if $`e` takes the values of a basis $`(b_k)` at $`x`, then the endomorphism $`A` of
+the fibre with $`A(b_k) = \nabla_v e_k` satisfies
+$`\langle A(p), q \rangle = -\langle p, A(q) \rangle`
+({forward}`CovariantDerivative.IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const`).
 
 ## Main results
 
-* `IsLocalFrameOn.coeff_covariantDerivative_add_eq_zero`: the connection matrix of a metric
+* {forward}`IsLocalFrameOn.coeff_covariantDerivative_add_eq_zero`: the connection matrix of a metric
   connection in an orthonormal local frame is skew-symmetric.
-* `IsLocalFrameOn.coeff_covariantDerivative_self_eq_zero`: its diagonal entries vanish.
-* `IsLocalFrameOn.connectionForm_add_connectionForm_swap`: the connection one-forms of such a
-  frame are skew-symmetric.
-* `IsLocalFrameOn.connectionForm_self_eq_zero`: the diagonal connection one-forms vanish.
-* `CovariantDerivative.IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const`:
+* {forward}`IsLocalFrameOn.coeff_covariantDerivative_self_eq_zero`: its diagonal entries vanish.
+* {forward}`IsLocalFrameOn.connectionForm_add_connectionForm_swap`: the connection one-forms of such
+  a frame are skew-symmetric.
+* {forward}`IsLocalFrameOn.connectionForm_self_eq_zero`: the diagonal connection one-forms vanish.
+* {forward}`CovariantDerivative.IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const`:
   a metric-compatible connection differentiates a frame with constant inner products by a
   skew-adjoint endomorphism.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
 -/
 
 public section
@@ -70,9 +77,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible)
 
 include hn hu ho hcov in
-/-- **The connection matrix in an orthonormal frame is skew-symmetric.** For a metric-compatible
-connection and a `C¹` local frame orthonormal on its open domain, the coefficient of `∇_v sⱼ`
-along `sᵢ` is minus the coefficient of `∇_v sᵢ` along `sⱼ`, for every tangent vector `v`. -/
+/-- *The connection matrix in an orthonormal frame is skew-symmetric.* For a metric-compatible
+connection and a $`C^1` local frame orthonormal on its open domain, the coefficient of
+$`\nabla_v s_j` along $`s_i` is minus the coefficient of $`\nabla_v s_i` along $`s_j`, for every
+tangent vector {lean}`v`.
+-/
 theorem coeff_covariantDerivative_add_eq_zero (x : M) (i j : ι)
     (v : TangentSpace I x) :
     hs.coeff i x (cov (s j) x v) + hs.coeff j x (cov (s i) x v) = 0 := by
@@ -100,7 +109,7 @@ theorem coeff_covariantDerivative_swap (x : M) (i j : ι) (v : TangentSpace I x)
 
 include hn hu ho hcov in
 /-- The diagonal entries of the connection matrix of a metric connection in an orthonormal local
-frame vanish: `∇_v sᵢ` has no component along `sᵢ`. -/
+frame vanish: $`\nabla_v s_i` has no component along $`s_i`. -/
 @[simp]
 theorem coeff_covariantDerivative_self_eq_zero (x : M) (i : ι)
     (v : TangentSpace I x) : hs.coeff i x (cov (s i) x v) = 0 := by
@@ -108,9 +117,9 @@ theorem coeff_covariantDerivative_self_eq_zero (x : M) (i : ι)
   linarith
 
 include hn hu ho hcov in
-/-- **The connection forms of an orthonormal frame are skew-symmetric.** For a metric-compatible
-connection and a `C¹` local frame orthonormal on its open domain, the totalized connection
-one-forms satisfy `Aˡⱼ + Aʲₗ = 0`. -/
+/-- *The connection forms of an orthonormal frame are skew-symmetric.* For a metric-compatible
+connection and a $`C^1` local frame orthonormal on its open domain, the totalized connection
+one-forms satisfy $`A^l_j + A^j_l = 0`. -/
 theorem connectionForm_add_connectionForm_swap [FiniteDimensional ℝ E] (j l : ι) :
     hs.connectionForm cov j l + hs.connectionForm cov l j = 0 := by
   ext x v
@@ -123,8 +132,8 @@ theorem connectionForm_swap [FiniteDimensional ℝ E] (j l : ι) :
   eq_neg_of_add_eq_zero_left (hs.connectionForm_add_connectionForm_swap hn hu ho hcov j l)
 
 include hn hu ho hcov in
-/-- The diagonal connection forms of a metric connection in a `C¹` orthonormal local frame
-vanish: `Aⁱᵢ = 0` as a totalized one-form. -/
+/-- The diagonal connection forms of a metric connection in a $`C^1` orthonormal local frame
+vanish: $`A^i_i = 0` as a totalized one-form. -/
 @[simp]
 theorem connectionForm_self_eq_zero [FiniteDimensional ℝ E] (i : ι) :
     hs.connectionForm cov i i = 0 := by
@@ -145,10 +154,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V]
   {cov : CovariantDerivative I F V}
 
-/-- **A metric-compatible connection differentiates a frame with constant inner products by a
-skew-adjoint endomorphism.** Let `(eₖ)` be sections differentiable at `x` whose inner products are
-constant near `x` and whose values at `x` form a basis `(bₖ)` of the fibre. Then an
-endomorphism `A` of the fibre with `A bₖ = ∇_v eₖ` satisfies `⟪A p, q⟫ = -⟪p, A q⟫`. -/
+/-- *A metric-compatible connection differentiates a frame with constant inner products by a
+skew-adjoint endomorphism.* Let $`(e_k)` be sections differentiable at {lean}`x` whose inner
+products are constant near {lean}`x` and whose values at {lean}`x` form a basis $`(b_k)` of the
+fibre. Then an endomorphism {lean}`A` of the fibre with $`A(b_k) = \nabla_v e_k` satisfies
+$`\langle A(p), q \rangle = -\langle p, A(q) \rangle`. -/
 theorem IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const
     (hcov : cov.IsMetricCompatible) {x : M} {ι : Type*}
     (b : Module.Basis ι ℝ (V x)) {e : ι → Π y : M, V y} (he : ∀ i, MDiffAt (T% (e i)) x)

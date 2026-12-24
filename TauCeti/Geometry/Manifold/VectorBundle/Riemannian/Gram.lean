@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 
+set_option doc.verso true
+
 /-! # Gram matrices of Riemannian bundle metrics
 
 The Gram matrix of a family in a fibre evaluates to the matrix of metric pairings. Its

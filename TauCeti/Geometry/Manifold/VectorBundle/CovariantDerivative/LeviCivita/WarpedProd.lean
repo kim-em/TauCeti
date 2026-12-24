@@ -16,41 +16,47 @@ set_option doc.verso true
 /-!
 # The Levi-Civita connection of a warped product
 
-Let `M × N` carry the warped product `⟪(u₁, u₂), (v₁, v₂)⟫ = ⟪u₁, v₁⟫ + f(x)² ⟪u₂, v₂⟫` of the
-Riemannian metrics of `M` and `N` (`TauCeti.Manifold.IsWarpedProduct`). Its Levi-Civita connection
-on a product vector field `(Y₁, Y₂)`, in the direction `(u₁, u₂)` at `(x, y)`, is
+Let $`M \times N` carry the warped product
+$`\langle (u_1, u_2), (v_1, v_2) \rangle = \langle u_1, v_1 \rangle + f(x)^2 \langle u_2, v_2 \rangle`
+of the Riemannian metrics of $`M` and $`N` ({name}`TauCeti.Manifold.IsWarpedProduct`). Its
+Levi-Civita connection on a product vector field $`(Y_1, Y_2)`, in the direction $`(u_1, u_2)` at
+$`(x, y)`, is
 
-`∇_(u₁, u₂) (Y₁, Y₂) = (∇_u₁ Y₁ - f ⟪u₂, Y₂⟫ grad f, ∇_u₂ Y₂ + (df(u₁) / f) Y₂ + (df(Y₁) / f) u₂)`,
+$$`\nabla_{(u_1, u_2)} (Y_1, Y_2) = \left(\nabla_{u_1} Y_1 - f \langle u_2, Y_2 \rangle \operatorname{grad} f,\ \nabla_{u_2} Y_2 + \frac{df(u_1)}{f} Y_2 + \frac{df(Y_1)}{f} u_2\right),`
 
-where `f`, `df` and `grad f` are evaluated at `x`, and `⟪u₂, Y₂⟫` is the inner product of `N`.
-Splitting into horizontal fields `X, Y` (tangent to `M`) and vertical fields `V, W` (tangent to
-`N`), this is the classical description of Bishop and O'Neill:
+where $`f`, $`df` and $`\operatorname{grad} f` are evaluated at $`x`, and
+$`\langle u_2, Y_2 \rangle` is the inner product of $`N`. Splitting into horizontal fields
+$`X, Y` (tangent to $`M`) and vertical fields $`V, W` (tangent to $`N`), this is the classical
+description of Bishop and O'Neill:
 
-* `∇_X Y` is the horizontal lift of the Levi-Civita connection of `M`;
-* `∇_X V = ∇_V X = (X f / f) V`;
-* `∇_V W` is the Levi-Civita connection of `N` minus `(⟪V, W⟫_warped / f) grad f`.
+* $`\nabla_X Y` is the horizontal lift of the Levi-Civita connection of $`M`;
+* $`\nabla_X V = \nabla_V X = \frac{X f}{f} V`;
+* $`\nabla_V W` is the Levi-Civita connection of $`N` minus
+  $`\frac{\langle V, W \rangle_{\mathrm{warped}}}{f} \operatorname{grad} f`.
 
-Read off from these formulas, the slices `M × {y}` are totally geodesic, while the fibres
-`{x} × N` are totally umbilic, with second fundamental form `-(⟪V, W⟫_warped / f) grad f`; these
-consequences are not stated separately here. For `f = 1` the formula is the Levi-Civita
-connection of the product metric (`TauCeti.Manifold.leviCivitaConnection_prodVectorField`).
+Read off from these formulas, the slices $`M \times \{y\}` are totally geodesic, while the fibres
+$`\{x\} \times N` are totally umbilic, with second fundamental form
+$`-\frac{\langle V, W \rangle_{\mathrm{warped}}}{f} \operatorname{grad} f`; these consequences are
+not stated separately here. For $`f = 1` the formula is the Levi-Civita connection of the product
+metric
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Prod")}`TauCeti.Manifold.leviCivitaConnection_prodVectorField`).
 
 As for products, the proof evaluates the Koszul formula on product fields. The inner product of
-two product fields is now `a(x) + f(x)² b(y)`, whose derivative contributes the extra terms
-`2 f df(·) b`.
+two product fields is now $`a(x) + f(x)^2 b(y)`, whose derivative contributes the extra terms
+$`2 f \, df(\cdot) \, b`.
 
-The formula needs no nonvanishing hypothesis on `f` at the point considered: where `f(x) = 0`
-the warped metric can only be nondegenerate if `N` is zero-dimensional, and the correction terms
-with `1 / f` vanish with the convention `a / 0 = 0`.
+The formula needs no nonvanishing hypothesis on $`f` at the point considered: where
+$`f(x) = 0` the warped metric can only be nondegenerate if $`N` is zero-dimensional, and the
+correction terms with $`1 / f` vanish with the convention $`a / 0 = 0`.
 
 ## Main results
 
-* `TauCeti.Manifold.IsWarpedProduct.koszul_prodVectorField`: the Koszul expression of a warped
-  product on product fields.
-* `TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField`:
+* {forward}`TauCeti.Manifold.IsWarpedProduct.koszul_prodVectorField`: the Koszul expression of a
+  warped product on product fields.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField`:
   the Levi-Civita connection of a warped product on product fields, in any direction.
-* `TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField_zero`
-  : its restriction to horizontal fields.
+* {forward}`TauCeti.Manifold.IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField_zero`:
+  its restriction to horizontal fields.
 
 ## References
 
@@ -122,8 +128,8 @@ private theorem IsWarpedProduct.mvfderiv_inner_prodVectorField (h : IsWarpedProd
   ring
 
 /-- On product fields, the Koszul expression of a warped product with warping function {lean}`f` is
-`K₁ + f² K₂ + 2 f (df(X₁) ⟪Y₂, Z₂⟫ + df(Y₁) ⟪Z₂, X₂⟫ - df(Z₁) ⟪X₂, Y₂⟫)`, where $`K_1` and $`K_2`
-are the Koszul expressions of the factors. -/
+$`K_1 + f^2 K_2 + 2 f (df(X_1) \langle Y_2, Z_2\rangle + df(Y_1) \langle Z_2, X_2\rangle - df(Z_1) \langle X_2, Y_2\rangle)`,
+where $`K_1` and $`K_2` are the Koszul expressions of the factors. -/
 theorem IsWarpedProduct.koszul_prodVectorField (h : IsWarpedProduct I J N f)
     (hf : MDiffAt f p.1) (hX₁ : MDiffAt (T% X₁) p.1) (hY₁ : MDiffAt (T% Y₁) p.1)
     (hZ₁ : MDiffAt (T% Z₁) p.1) (hX₂ : MDiffAt (T% X₂) p.2) (hY₂ : MDiffAt (T% Y₂) p.2)
@@ -149,8 +155,8 @@ theorem IsWarpedProduct.koszul_prodVectorField (h : IsWarpedProduct I J N f)
 /-- *The Levi-Civita connection of a warped product* with warping function {lean}`f`, on a product
 field $`(Y_1, Y_2)` in the direction $`v = (u_1, u_2)` at $`p = (x, y)`:
 
-`∇_v (Y₁, Y₂) = (∇_u₁ Y₁ - f(x) ⟪u₂, Y₂ y⟫ grad f(x),`
-`  ∇_u₂ Y₂ + (df_x(u₁) / f(x)) Y₂ y + (df_x(Y₁ x) / f(x)) u₂)`. -/
+$`\nabla_v (Y_1, Y_2) = (\nabla_{u_1} Y_1 - f(x) \langle u_2, Y_2(y)\rangle \operatorname{grad} f(x),`
+$`\nabla_{u_2} Y_2 + (df_x(u_1) / f(x)) Y_2(y) + (df_x(Y_1(x)) / f(x)) u_2)`. -/
 theorem IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField
     [IsContMDiffRiemannianBundle (I.prod J) 1 (E × F) (fun p : M × N ↦ TangentSpace (I.prod J) p)]
     (h : IsWarpedProduct I J N f) (hf : MDiffAt f p.1) (hY₁ : MDiffAt (T% Y₁) p.1)
@@ -200,7 +206,7 @@ theorem IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorFie
   linear_combination hkoszul / 2
 
 /-- On a horizontal section {lean}`W`, the Levi-Civita connection of the warped product differs from
-the base connection only by the factor `W f / f` on the vertical component. -/
+the base connection only by the factor $`W f / f` on the vertical component. -/
 theorem IsWarpedProduct.tangentSpaceProdEquiv_leviCivitaConnection_prodVectorField_zero
     [IsContMDiffRiemannianBundle (I.prod J) 1 (E × F) (fun p : M × N ↦ TangentSpace (I.prod J) p)]
     (h : IsWarpedProduct I J N f) {W : Π x : M, TangentSpace I x}

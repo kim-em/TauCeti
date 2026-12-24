@@ -11,24 +11,30 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm estimates for sections of a metric vector bundle
 
 Metric compatibility expresses the differential of the squared norm of a section through its
 covariant derivative. Cauchy--Schwarz then gives
-`|grad |σ|²|² ≤ 4 |σ|² |∇σ|²`, with the Hilbert--Schmidt norm on `∇σ`. Away from the zero locus,
-the same calculation gives Kato's inequality `|grad |σ||² ≤ |∇σ|²`. For the inner product of two
-sections it gives `|grad ⟪σ, τ⟫|² ≤ 2 |τ|² |∇σ|² + 2 |σ|² |∇τ|²`.
-Without metric compatibility, the Leibniz rule `∇(f σ) = f ∇σ + df ⊗ σ` gives
-`|∇(f σ)|² ≤ 2 f² |∇σ|² + 2 ‖grad f‖² |σ|²`
-(`CovariantDerivative.innerCovariantDerivative_smul_self_le`).
+$`|\operatorname{grad} |\sigma|^2|^2 \le 4 |\sigma|^2 |\nabla\sigma|^2`, with the Hilbert--Schmidt
+norm on $`\nabla\sigma`. Away from the zero locus, the same calculation gives Kato's inequality
+$`|\operatorname{grad} |\sigma||^2 \le |\nabla\sigma|^2`. For the inner product of two sections it
+gives
+$`|\operatorname{grad} \langle\sigma, \tau\rangle|^2 \le 2 |\tau|^2 |\nabla\sigma|^2 + 2 |\sigma|^2 |\nabla\tau|^2`.
+Without metric compatibility, the Leibniz rule
+$`\nabla(f \sigma) = f \nabla\sigma + df \otimes \sigma` gives
+$`|\nabla(f \sigma)|^2 \le 2 f^2 |\nabla\sigma|^2 + 2 \|\operatorname{grad} f\|^2 |\sigma|^2`
+({forward}`CovariantDerivative.innerCovariantDerivative_smul_self_le`).
 
 These estimates control gradient cross terms in localized tensor-energy arguments.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Chapter 9.
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Chapter 9.
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -52,7 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V]
   {cov : CovariantDerivative I F V} {σ : Π x : M, V x} {x : M}
 
-/-- The differential of the squared norm of a section: `d|σ|²(v) = 2 ⟪∇_v σ, σ⟫`. -/
+/-- The differential of the squared norm of a section:
+$`d|\sigma|^2(v) = 2 \langle\nabla_v \sigma, \sigma\rangle`. -/
 theorem mvfderiv_norm_sq (hcov : cov.IsMetricCompatible) (hσ : MDiffAt (T% σ) x)
     (v : TangentSpace I x) :
     mvfderiv I (fun y ↦ ‖σ y‖ ^ 2) x v = 2 * ⟪cov σ x v, σ x⟫ := by
@@ -114,9 +121,10 @@ theorem norm_sq_mgradient_norm_sq_le (hcov : cov.IsMetricCompatible)
   simp only [real_inner_self_eq_norm_sq] at h
   nlinarith only [h]
 
-/-- **The gradient of the inner product of two sections.** For a metric connection and sections
-`σ` and `τ` differentiable at `x`, `|grad ⟪σ, τ⟫|² ≤ 2 |τ|² |∇σ|² + 2 |σ|² |∇τ|²` at `x`, with the
-squared Hilbert--Schmidt norms of the covariant derivatives. -/
+/-- *The gradient of the inner product of two sections.* For a metric connection and sections
+{lean}`σ` and {lean}`τ` differentiable at {lean}`x`,
+$`|\operatorname{grad} \langle\sigma, \tau\rangle|^2 \le 2 |\tau|^2 |\nabla\sigma|^2 + 2 |\sigma|^2 |\nabla\tau|^2`
+at {lean}`x`, with the squared Hilbert--Schmidt norms of the covariant derivatives. -/
 theorem norm_sq_mgradient_inner_le (hcov : cov.IsMetricCompatible) {τ : Π x : M, V x}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x) :
     ‖TauCeti.Manifold.mgradient I (fun y ↦ ⟪σ y, τ y⟫) x‖ ^ 2 ≤
@@ -151,8 +159,9 @@ theorem norm_sq_mgradient_norm_le (hcov : cov.IsMetricCompatible)
   rw [div_pow, div_le_iff₀ (sq_pos_of_ne_zero (norm_ne_zero_iff.2 hσx))]
   simpa only [pow_two] using h
 
-/-- Kato's inequality for the positive regularization `sqrt (|σ|² + ε)`, including zeros of the
-section. The right side is the squared Hilbert--Schmidt norm of its covariant derivative. -/
+/-- Kato's inequality for the positive regularization $`\sqrt{|\sigma|^2 + \varepsilon}`, including
+zeros of the section. The right side is the squared Hilbert--Schmidt norm of its covariant
+derivative. -/
 theorem norm_sq_mgradient_sqrt_norm_sq_add_le (hcov : cov.IsMetricCompatible)
     (hσ : MDiffAt (T% σ) x) {ε : ℝ} (hε : 0 < ε) :
     ‖TauCeti.Manifold.mgradient I (fun y ↦ Real.sqrt (‖σ y‖ ^ 2 + ε)) x‖ ^ 2 ≤
@@ -181,8 +190,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)] [FiberBundle F V]
   {cov : CovariantDerivative I F V}
 
-/-- **The Leibniz estimate for `|∇(f σ)|²`.** For a function `f` and a section `σ`, both
-differentiable at `x`, `|∇(f σ)|² ≤ 2 f² |∇σ|² + 2 ‖grad f‖² |σ|²` at `x`. -/
+/-- *The Leibniz estimate for $`|\nabla(f \sigma)|^2`.* For a function {lean}`f` and a section
+{lean}`σ`, both differentiable at {lean}`x`,
+$`|\nabla(f \sigma)|^2 \le 2 f^2 |\nabla\sigma|^2 + 2 \|\operatorname{grad} f\|^2 |\sigma|^2` at
+{lean}`x`. -/
 theorem innerCovariantDerivative_smul_self_le {f : M → ℝ} {σ : Π x : M, V x} {x : M}
     (hf : MDiffAt f x) (hσ : MDiffAt (T% σ) x) :
     cov.innerCovariantDerivative (f • σ) (f • σ) x ≤

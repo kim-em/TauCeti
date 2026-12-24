@@ -9,58 +9,68 @@ public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.MeasureTheory.Group.Integral
 public import TauCeti.Topology.VectorBundle.IsometricAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar averages of operators between sections of bundles with group actions
 
-Let a group `G` act on a manifold `M`, and on vector bundles `E` and `F` over `M` by linear
-isometries of the fibres covering this action (`TauCeti.IsometricBundleAction`), written
-`Φ g y : E_{g⁻¹ y} → E_y` and `Ψ g y : F_{g⁻¹ y} → F_y`, so that `g` moves a section `s` of `E` to
-`y ↦ Φ g y (s (g⁻¹ y))`. Suppose that the elements `g⁻¹` move `C^n` sections of `E` to `C^n`
-sections, by maps `σ g`. An operator `P : Γ(E) → Γ(F)` on the `C^n` sections is moved by `g` to
-`g • P = g ∘ P ∘ g⁻¹`, that is
+Let a group $`G` act on a manifold $`M`, and on vector bundles $`E` and $`F` over $`M` by linear
+isometries of the fibres covering this action ({name}`TauCeti.IsometricBundleAction`), written
+$`\Phi g y : E_{g^{-1} y} \to E_y` and $`\Psi g y : F_{g^{-1} y} \to F_y`, so that $`g` moves a
+section $`s` of $`E` to $`y \mapsto \Phi(g, y)(s(g^{-1} y))`. Suppose that the elements $`g^{-1}`
+move $`C^n` sections of $`E` to $`C^n` sections, by maps $`\sigma g`. An operator
+$`P : \Gamma(E) \to \Gamma(F)` on the $`C^n` sections is moved by $`g` to
+$`g \cdot P = g \circ P \circ g^{-1}`, that is
 
-`(g • P) s (x) = Ψ g x (P (σ g s) (g⁻¹ x))`.
+$`(g \cdot P)(s)(x) = \Psi(g, x)(P(\sigma(g, s))(g^{-1} x))`.
 
-For a measure `ν` on `G`, such as a Haar measure, the **Haar average** of `P` is the operator `Q`
-with `Q s (x) = ∫ (g • P) s (x) dν(g)`. The fibres of `F` are only normed spaces, not necessarily
-complete, so this identity is read through every continuous linear functional `φ` on `F_x`:
+For a measure $`\nu` on $`G`, such as a Haar measure, the *Haar average* of $`P` is the operator
+$`Q` with $`Q(s)(x) = \int (g \cdot P)(s)(x) \, d\nu(g)`. The fibres of $`F` are only normed spaces,
+not necessarily complete, so this identity is read through every continuous linear functional
+$`\varphi` on $`F_x`:
 
-`φ (Q s x) = ∫ φ ((g • P) s x) dν(g)`.
+$`\varphi(Q(s, x)) = \int \varphi((g \cdot P)(s, x)) \, d\nu(g)`.
 
 Averages of pseudodifferential operators between bundles are constructed in this form, with the
-action on `M` written through diffeomorphisms `ρ g`, for instance for operators of order `-∞` in
-`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`. This
-file proves the basic properties of such averages, the bundle forms of
-`TauCeti.pushforwardOperator_eq_of_forall_apply_eq_integral` and
-`TauCeti.integral_pushforwardOperator_apply_of_forall_eq` for operators on functions:
+action on $`M` written through diffeomorphisms $`\rho g`, for instance for operators of order
+$`-\infty` in
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage")}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`.
+This file proves the basic properties of such averages, the bundle forms of
+{name (scope := "TauCeti.Geometry.Diffeomorphism.HaarAverage")}`TauCeti.pushforwardOperator_eq_of_forall_apply_eq_integral`
+and
+{name (scope := "TauCeti.Geometry.Diffeomorphism.HaarAverage")}`TauCeti.integral_pushforwardOperator_apply_of_forall_eq`
+for operators on functions:
 
-* `TauCeti.IsometricBundleAction.eq_of_forall_apply_eq_integral`: the identity determines `Q`,
-  since continuous linear functionals separate the points of a normed space over `ℝ` or `ℂ`;
-* `TauCeti.IsometricBundleAction.apply_eq_apply_inv_smul_of_forall_apply_eq_integral`: **the Haar
-  average is equivariant.** For a left-invariant `ν`, `Q` commutes with the actions:
-  if `v y = Φ h y (u (h⁻¹ y))` for all `y`, then `Q v y = Ψ h y (Q u (h⁻¹ y))`. This is the form of
-  equivariance from which the realizations of equivariant elliptic operators in `L²` commute with
-  the unitary representations of `G`
-  (`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`);
-* `TauCeti.IsometricBundleAction.apply_eq_measureReal_smul_of_forall_apply_eq_integral`,
-  `TauCeti.IsometricBundleAction.eq_of_forall_apply_eq_integral_of_isProbabilityMeasure`:
-  **averaging fixes equivariant operators**, up to the total mass `ν(G)`; for a probability
+* {forward}`TauCeti.IsometricBundleAction.eq_of_forall_apply_eq_integral`: the identity determines
+  $`Q`, since continuous linear functionals separate the points of a normed space over $`\mathbb{R}`
+  or $`\mathbb{C}`;
+* {forward}`TauCeti.IsometricBundleAction.apply_eq_apply_inv_smul_of_forall_apply_eq_integral`: *the
+  Haar average is equivariant.* For a left-invariant $`\nu`, $`Q` commutes with the actions: if
+  $`v(y) = \Phi(h, y)(u(h^{-1} y))` for all $`y`, then $`Q(v, y) = \Psi(h, y)(Q(u, h^{-1} y))`. This
+  is the form of equivariance from which the realizations of equivariant elliptic operators in
+  $`L^2` commute with the unitary representations of $`G`
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex")}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`);
+* {forward}`TauCeti.IsometricBundleAction.apply_eq_measureReal_smul_of_forall_apply_eq_integral`,
+  {forward}`TauCeti.IsometricBundleAction.eq_of_forall_apply_eq_integral_of_isProbabilityMeasure`:
+  *averaging fixes equivariant operators*, up to the total mass $`\nu(G)`; for a probability
   measure the average of an equivariant operator is the operator itself, and in particular
   averaging over the trivial group does nothing.
 
 For bundle maps, the operators of order zero, the corresponding average is
-`TauCeti.LinearBundleAction.averageHom`, with the same two properties
-(`TauCeti.LinearBundleAction.averageHom_equivariant`,
-`TauCeti.LinearBundleAction.averageHom_of_forall`).
+{name (scope := "TauCeti.Topology.VectorBundle.LinearAction.HomAverage")}`TauCeti.LinearBundleAction.averageHom`,
+with the same two properties
+({name (scope := "TauCeti.Topology.VectorBundle.LinearAction.HomAverage")}`TauCeti.LinearBundleAction.averageHom_equivariant`,
+{name (scope := "TauCeti.Topology.VectorBundle.LinearAction.HomAverage")}`TauCeti.LinearBundleAction.averageHom_of_forall`).
 
-Equivariance is the left invariance of `ν`, through `h • (g • P) = (h g) • P`, and needs neither
-measurability nor integrability of the integrands: both sides of
-`∫ f (h g) dν(g) = ∫ f g dν(g)` vanish together when `f` is not integrable.
+Equivariance is the left invariance of $`\nu`, through $`h \cdot (g \cdot P) = (h g) \cdot P`, and
+needs neither measurability nor integrability of the integrands: both sides of
+$`\int f(h g) \, d\nu(g) = \int f(g) \, d\nu(g)` vanish together when $`f` is not integrable.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging operators over a compact group).
 -/
 
@@ -87,7 +97,8 @@ variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] {EM : Type*} [NormedAdd
   {Φ : IsometricBundleAction 𝕜 V E G} {Ψ : IsometricBundleAction 𝕜 W F G}
   {σ : G → Cₛ^n⟮I; V, E⟯ → Cₛ^n⟮I; V, E⟯} {P Q : Cₛ^n⟮I; V, E⟯ → Cₛ^n⟮I; W, F⟯}
 
-/-- Moving the section `u` by `h` and then by `g⁻¹` is moving it by `(h⁻¹ g)⁻¹ = g⁻¹ h`. -/
+/-- Moving the section {lean}`u` by {lean}`h` and then by $`g^{-1}` is moving it by
+$`(h^{-1} g)^{-1} = g^{-1} h`. -/
 private theorem inv_mul_apply_eq_of_forall_apply_eq
     (hσ : ∀ g s y, σ g s y = Φ g⁻¹ y (s (g⁻¹⁻¹ • y)))
     {h : G} {u v : Cₛ^n⟮I; V, E⟯} (hv : ∀ y, v y = Φ h y (u (h⁻¹ • y))) (g : G) :
@@ -100,7 +111,7 @@ private theorem inv_mul_apply_eq_of_forall_apply_eq
     rfl
   rw [hσ, hσ, hv, key _ (g⁻¹ * h) (by rw [mul_inv_rev, inv_inv]), Φ.map_mul]
 
-/-- Moving an equivariant operator by any `g` gives it back. -/
+/-- Moving an equivariant operator by any {lean}`g` gives it back. -/
 private theorem apply_apply_inv_smul_eq (hσ : ∀ g s y, σ g s y = Φ g⁻¹ y (s (g⁻¹⁻¹ • y)))
     (hP : ∀ (h : G) (u v : Cₛ^n⟮I; V, E⟯),
       (∀ y, v y = Φ h y (u (h⁻¹ • y))) → ∀ y, P v y = Ψ h y (P u (h⁻¹ • y)))
@@ -111,9 +122,10 @@ private theorem apply_apply_inv_smul_eq (hσ : ∀ g s y, σ g s y = Φ g⁻¹ y
 variable [MeasurableSpace G] {ν : Measure G}
 
 omit [NormedSpace 𝕜 V] [∀ x, NormedSpace 𝕜 (E x)] [VectorBundle 𝕜 V E] in
-/-- **The Haar average is unique.** Two operators `Q₁` and `Q₂` whose values, read through every
-continuous linear functional, are the averages `∫ φ (Ψ g x (P (σ g s) (g⁻¹ • x))) dν(g)` of the
-moved operators are equal. -/
+/-- *The Haar average is unique.* Two operators {lean}`Q₁` and {lean}`Q₂` whose values, read through
+every continuous linear functional, are the averages
+$`\int \varphi(\Psi(g, x)(P(\sigma(g, s))(g^{-1} \cdot x))) \, d\nu(g)` of the moved operators are
+equal. -/
 theorem eq_of_forall_apply_eq_integral {Q₁ Q₂ : Cₛ^n⟮I; V, E⟯ → Cₛ^n⟮I; W, F⟯}
     (hQ₁ : ∀ s x (φ : F x →L[𝕜] 𝕜), φ (Q₁ s x) = ∫ g, φ (Ψ g x (P (σ g s) (g⁻¹ • x))) ∂ν)
     (hQ₂ : ∀ s x (φ : F x →L[𝕜] 𝕜), φ (Q₂ s x) = ∫ g, φ (Ψ g x (P (σ g s) (g⁻¹ • x))) ∂ν) :
@@ -121,12 +133,13 @@ theorem eq_of_forall_apply_eq_integral {Q₁ Q₂ : Cₛ^n⟮I; V, E⟯ → Cₛ
   ext s x
   exact (SeparatingDual.eq_iff_forall_dual_eq (R := 𝕜)).2 fun φ ↦ (hQ₁ s x φ).trans (hQ₂ s x φ).symm
 
-/-- **The Haar average is equivariant.** Let `ν` be a left-invariant measure on `G`, such as a
-Haar measure, and let `Q` be the Haar average of an operator `P` between the `C^n` sections of `E`
-and `F`: `φ (Q s x) = ∫ φ (Ψ g x (P (σ g s) (g⁻¹ • x))) dν(g)` for every continuous linear
-functional `φ` on `F_x`, where `σ g` moves sections by `g⁻¹`. Then `Q` commutes with the actions
-of `G`: if `v` is `u` moved by `h`, that is `v y = Φ h y (u (h⁻¹ • y))`, then
-`Q v y = Ψ h y (Q u (h⁻¹ • y))`. -/
+/-- *The Haar average is equivariant.* Let {lean}`ν` be a left-invariant measure on {lean}`G`, such
+as a Haar measure, and let {lean}`Q` be the Haar average of an operator {lean}`P` between the $`C^n`
+sections of {lean}`E` and {lean}`F`:
+$`\varphi(Q(s, x)) = \int \varphi(\Psi(g, x)(P(\sigma(g, s))(g^{-1} \cdot x))) \, d\nu(g)` for every
+continuous linear functional $`\varphi` on $`F_x`, where $`\sigma g` moves sections by $`g^{-1}`.
+Then {lean}`Q` commutes with the actions of {lean}`G`: if {lean}`v` is {lean}`u` moved by {lean}`h`,
+that is {lean}`v y = Φ h y (u (h⁻¹ • y))`, then {lean}`Q v y = Ψ h y (Q u (h⁻¹ • y))`. -/
 theorem apply_eq_apply_inv_smul_of_forall_apply_eq_integral [MeasurableMul G]
     [ν.IsMulLeftInvariant] (hσ : ∀ g s y, σ g s y = Φ g⁻¹ y (s (g⁻¹⁻¹ • y)))
     (hQ : ∀ s x (φ : F x →L[𝕜] 𝕜), φ (Q s x) = ∫ g, φ (Ψ g x (P (σ g s) (g⁻¹ • x))) ∂ν)
@@ -143,8 +156,9 @@ theorem apply_eq_apply_inv_smul_of_forall_apply_eq_integral [MeasurableMul G]
   rw [integral_mul_left_eq_self (fun k ↦ φ (Ψ k y (P (σ (h⁻¹ * k) u) (k⁻¹ • y)))) h]
   simp only [inv_mul_apply_eq_of_forall_apply_eq hσ hv]
 
-/-- **Averaging fixes equivariant operators, up to the total mass.** If `P` commutes with the
-actions of `G` and `Q` is its average for a measure `ν`, then `Q s x = ν(G) • P s x`. -/
+/-- *Averaging fixes equivariant operators, up to the total mass.* If {lean}`P` commutes with the
+actions of {lean}`G` and {lean}`Q` is its average for a measure {lean}`ν`, then
+$`Q s x = \nu(G) \cdot P s x`. -/
 theorem apply_eq_measureReal_smul_of_forall_apply_eq_integral
     (hσ : ∀ g s y, σ g s y = Φ g⁻¹ y (s (g⁻¹⁻¹ • y)))
     (hP : ∀ (h : G) (u v : Cₛ^n⟮I; V, E⟯),
@@ -156,10 +170,10 @@ theorem apply_eq_measureReal_smul_of_forall_apply_eq_integral
   simp only [hQ, apply_apply_inv_smul_eq hσ hP, integral_const, map_smul,
     RCLike.real_smul_eq_coe_mul, smul_eq_mul]
 
-/-- **Averaging over a probability measure fixes equivariant operators.** If `P` commutes with
-the actions of `G` and `ν` is a probability measure, such as the normalized Haar measure of a
-compact group, the average of `P` is `P`. In particular averaging over the trivial group does
-nothing. -/
+/-- *Averaging over a probability measure fixes equivariant operators.* If {lean}`P` commutes with
+the actions of {lean}`G` and {lean}`ν` is a probability measure, such as the normalized Haar measure
+of a compact group, the average of {lean}`P` is {lean}`P`. In particular averaging over the trivial
+group does nothing. -/
 theorem eq_of_forall_apply_eq_integral_of_isProbabilityMeasure [IsProbabilityMeasure ν]
     (hσ : ∀ g s y, σ g s y = Φ g⁻¹ y (s (g⁻¹⁻¹ • y)))
     (hP : ∀ (h : G) (u v : Cₛ^n⟮I; V, E⟯),

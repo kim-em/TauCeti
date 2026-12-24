@@ -12,91 +12,110 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant derivatives read in a local frame
 
-Let `V → M` be a finite-rank smooth vector bundle and let `e` be a trivialization of `V` with
-`b` a basis of the model fibre, so that `e.localFrame b` is a smooth frame of `V` over
-`e.baseSet`. This file reads a covariant derivative on `V` in that frame.
+Let $`V \to M` be a finite-rank smooth vector bundle and let $`e` be a trivialization of $`V` with
+$`b` a basis of the model fibre, so that {name}`Bundle.Trivialization.localFrame` of $`e` and $`b`
+is a smooth frame of $`V` over the base set ({name}`Bundle.Pretrivialization.baseSet`) of $`e`. This
+file reads a covariant derivative on $`V` in that frame.
 
-Writing `σ = ∑ i, σⁱ • eᵢ` over `e.baseSet`, any covariant derivative `∇` satisfies
+Writing $`\sigma = \sum_i \sigma^i e_i` over the base set ({name}`Bundle.Pretrivialization.baseSet`)
+of $`e`, any covariant derivative $`\nabla` satisfies
 
-`∇ σ = ∑ i, dσⁱ ⊗ eᵢ + ∑ i, σⁱ • ∇ eᵢ`
+$`\nabla \sigma = \sum_i d\sigma^i \otimes e_i + \sum_i \sigma^i \nabla e_i`
 
-on `e.baseSet`. The first summand is itself a covariant derivative over `e.baseSet`, the *flat*
-one attached to the frame; it is `frameCovariantDerivative`, and it witnesses that covariant
-derivatives always exist locally. The second summand is tensorial in `σ`, and is the Christoffel
-form `christoffelForm` of `∇` in the frame: `∇` is the flat derivative plus `christoffelForm`.
+on the base set of $`e`. The first summand is itself a covariant derivative over that base set,
+the _flat_ one attached to the frame; it is
+{forward (full := TauCeti.Manifold.frameCovariantDerivative)}`frameCovariantDerivative`, and it
+witnesses that covariant derivatives always exist locally. The second summand is tensorial in
+$`\sigma`, and is the Christoffel form
+{forward (full := TauCeti.Manifold.christoffelForm)}`christoffelForm` of $`\nabla` in the frame:
+$`\nabla` is the flat derivative plus
+{forward (full := TauCeti.Manifold.christoffelForm)}`christoffelForm`.
 
-For an arbitrary local frame, `IsLocalFrameOn.covariantDerivative_eq_sum` gives the same product
-rule directly in its native coefficients, and
-`CovariantDerivative.exists_isLocalFrameOn_parallel_of_forall_exists` packages a family of `C^n`
-sections extending a basis of `V x₀` and parallel near `x₀` into a `C^n` local parallel frame on
-an open neighbourhood of `x₀`.
+For an arbitrary local frame, {forward}`IsLocalFrameOn.covariantDerivative_eq_sum` gives the same
+product rule directly in its native coefficients, and
+{forward}`CovariantDerivative.exists_isLocalFrameOn_parallel_of_forall_exists` packages a family of
+$`C^n` sections extending a basis of $`V x_0` and parallel near $`x_0` into a $`C^n` local parallel
+frame on an open neighbourhood of $`x_0`.
 
-Pairing `e` with a trivialization `eT` of the tangent bundle transports `christoffelForm` to a
-model-space continuous bilinear map `bundleChristoffelMap`, which gives the coordinate formula
-`dg + Γ(g, ·)` for differentiating a section of `V` along a coordinate tangent vector.
-Specializing to the tangent bundle (`eT = e`) yields `christoffelMap` and the scalar Christoffel
-symbols `christoffelSymbol`; they are `C^∞` on `e.baseSet` for a `C^∞` covariant derivative, and
-they give the classical coordinate formula for `∇ σ` along a frame direction.
+Pairing $`e` with a trivialization $`eT` of the tangent bundle transports
+{forward (full := TauCeti.Manifold.christoffelForm)}`christoffelForm` to a model-space continuous
+bilinear map {forward (full := TauCeti.Manifold.bundleChristoffelMap)}`bundleChristoffelMap`, which
+gives the coordinate formula $`dg + \Gamma(g, \cdot)` for differentiating a section of $`V` along a
+coordinate tangent vector. Specializing to the tangent bundle ($`eT = e`) yields
+{forward (full := TauCeti.Manifold.christoffelMap)}`christoffelMap` and the scalar Christoffel
+symbols {forward (full := TauCeti.Manifold.christoffelSymbol)}`christoffelSymbol`; they are
+$`C^{\infty}` on the base set ({name}`Bundle.Pretrivialization.baseSet`) of $`e` for a $`C^{\infty}`
+covariant derivative, and they give the classical coordinate formula for $`\nabla \sigma` along a
+frame direction.
 
 ## Main definitions and results
 
-* `CovariantDerivative.exists_isLocalFrameOn_parallel_of_forall_exists`: if every vector of a
-  basis of `V x₀` extends to a `C^n` section parallel near `x₀`, those sections form a `C^n` local
-  parallel frame on an open neighbourhood of `x₀`.
-* `TauCeti.Manifold.frameCovariantDerivative`: the flat covariant derivative attached to a local
-  frame, and `TauCeti.Manifold.isCovariantDerivativeOn_frameCovariantDerivative`, the proof that
-  it is a covariant derivative over the trivialization base set, and
-  `TauCeti.Manifold.contMDiffCovariantDerivativeOn_frameCovariantDerivative`, its regularity
+* {forward}`CovariantDerivative.exists_isLocalFrameOn_parallel_of_forall_exists`: if every vector of
+  a basis of $`V x_0` extends to a $`C^n` section parallel near $`x_0`, those sections form a $`C^n`
+  local parallel frame on an open neighbourhood of $`x_0`.
+* {forward}`TauCeti.Manifold.frameCovariantDerivative`: the flat covariant derivative attached to a
+  local frame, and {forward}`TauCeti.Manifold.isCovariantDerivativeOn_frameCovariantDerivative`, the
+  proof that it is a covariant derivative over the trivialization base set, and
+  {forward}`TauCeti.Manifold.contMDiffCovariantDerivativeOn_frameCovariantDerivative`, its
+  regularity there.
+* {forward}`TauCeti.Manifold.frameCovariantDerivative_eq_symmL_comp`: the flat derivative of a
+  section whose frame coefficients are the coordinates of a model-valued map, and
+  {forward}`TauCeti.Manifold.frameCovariantDerivative_symmL_const` and
+  {forward}`TauCeti.Manifold.frameCovariantDerivative_symm_const`, its vanishing on constant
+  coordinates.
+* {forward}`TauCeti.Manifold.covariantDerivative_eq_frameCovariantDerivative_add_sum`: the local
+  frame formula for an arbitrary covariant derivative.
+* {forward}`CovariantDerivative.ContMDiffCovariantDerivative.of_le`: on a $`C^{n+1}` finite-rank
+  real vector bundle over a finite-dimensional Hausdorff smooth manifold, a $`C^n` connection is
+  $`C^m` for $`m \le n \le \infty`.
+  {forward}`CovariantDerivative.ContMDiffCovariantDerivative.one_of_contMDiff` gives the
+  continuously differentiable case for a smooth connection on a smooth bundle.
+* {forward}`TauCeti.Manifold.covariantDerivative_eq_of_localFrame_eq`: two covariant derivatives
+  which agree on the frame sections at a point agree at that point on every section differentiable
   there.
-* `TauCeti.Manifold.frameCovariantDerivative_eq_symmL_comp`: the flat derivative of a section whose
-  frame coefficients are the coordinates of a model-valued map, and
-  `TauCeti.Manifold.frameCovariantDerivative_symmL_const` and
-  `TauCeti.Manifold.frameCovariantDerivative_symm_const`, its vanishing on constant coordinates.
-* `TauCeti.Manifold.covariantDerivative_eq_frameCovariantDerivative_add_sum`: the local frame
-  formula for an arbitrary covariant derivative.
-* `CovariantDerivative.ContMDiffCovariantDerivative.of_le`: on a `C^(n+1)` finite-rank real
-  vector bundle over a finite-dimensional Hausdorff smooth manifold, a `C^n` connection is
-  `C^m` for `m ≤ n ≤ ∞`. `CovariantDerivative.ContMDiffCovariantDerivative.one_of_contMDiff`
-  gives the continuously differentiable case for a smooth connection on a smooth bundle.
-* `TauCeti.Manifold.covariantDerivative_eq_of_localFrame_eq`: two covariant derivatives which
-  agree on the frame sections at a point agree at that point on every section differentiable
-  there.
-* `TauCeti.Manifold.christoffelForm`: the Christoffel form of a covariant derivative in a local
-  frame, with `TauCeti.Manifold.christoffelForm_apply` computing it and
-  `TauCeti.Manifold.covariantDerivative_eq_add_christoffelForm` expressing the covariant
+* {forward}`TauCeti.Manifold.christoffelForm`: the Christoffel form of a covariant derivative in a
+  local frame, with {forward}`TauCeti.Manifold.christoffelForm_apply` computing it and
+  {forward}`TauCeti.Manifold.covariantDerivative_eq_add_christoffelForm` expressing the covariant
   derivative as the flat one plus it.
-* `TauCeti.Manifold.bundleChristoffelMap` and `TauCeti.Manifold.christoffelMap`: the Christoffel
-  form transported to a continuous bilinear map on the model spaces (for a general vector bundle
-  and for the tangent bundle), with `TauCeti.Manifold.bundleChristoffelMap_apply`,
-  `TauCeti.Manifold.christoffelMap_apply`, `TauCeti.Manifold.contMDiffOn_bundleChristoffelMap`,
-  `CovariantDerivative.contMDiffOn_bundleChristoffelMap`, and
-  `TauCeti.Manifold.contMDiffOn_christoffelMap`, and `TauCeti.Manifold.christoffelMap_congr`.
-* `TauCeti.Manifold.covariantDerivative_symm_eq_christoffelForm`,
-  `TauCeti.Manifold.covariantDerivative_symm_apply_symm_bundle`, and
-  `TauCeti.Manifold.covariantDerivative_symm_apply_symm`: a covariant derivative differentiates a
-  section with constant coordinates in the trivialization by the Christoffel form / map.
-* `TauCeti.Manifold.covariantDerivative_symm_comp_apply_symm_bundle` and
-  `TauCeti.Manifold.covariantDerivative_symm_comp_apply_symm`: the covariant derivative of a
-  section with coordinates `g` in the trivialization has coordinates `dg + Γ(g, ·)`.
-* `TauCeti.Manifold.symmL_christoffelMap_sub_christoffelMap`: the Christoffel maps of two
+* {forward}`TauCeti.Manifold.bundleChristoffelMap` and {forward}`TauCeti.Manifold.christoffelMap`:
+  the Christoffel form transported to a continuous bilinear map on the model spaces (for a general
+  vector bundle and for the tangent bundle), with
+  {forward}`TauCeti.Manifold.bundleChristoffelMap_apply`,
+  {forward}`TauCeti.Manifold.christoffelMap_apply`,
+  {forward}`TauCeti.Manifold.contMDiffOn_bundleChristoffelMap`,
+  {forward}`CovariantDerivative.contMDiffOn_bundleChristoffelMap`, and
+  {forward}`TauCeti.Manifold.contMDiffOn_christoffelMap`, and
+  {forward}`TauCeti.Manifold.christoffelMap_congr`.
+* {forward}`TauCeti.Manifold.covariantDerivative_symm_eq_christoffelForm`,
+  {forward}`TauCeti.Manifold.covariantDerivative_symm_apply_symm_bundle`, and
+  {forward}`TauCeti.Manifold.covariantDerivative_symm_apply_symm`: a covariant derivative
+  differentiates a section with constant coordinates in the trivialization by the Christoffel form /
+  map.
+* {forward}`TauCeti.Manifold.covariantDerivative_symm_comp_apply_symm_bundle` and
+  {forward}`TauCeti.Manifold.covariantDerivative_symm_comp_apply_symm`: the covariant derivative of
+  a section with coordinates $`g` in the trivialization has coordinates $`dg + \Gamma(g, \cdot)`.
+* {forward}`TauCeti.Manifold.symmL_christoffelMap_sub_christoffelMap`: the Christoffel maps of two
   connections on the tangent bundle differ by their difference tensor.
-* `TauCeti.Manifold.christoffelSymbol`: the scalar Christoffel symbols of a covariant derivative
-  on the tangent bundle in a local frame, with
-  `TauCeti.Manifold.covariantDerivative_localFrame_eq_sum_christoffelSymbol` expanding
-  `∇_{eᵢ} eⱼ`, `TauCeti.Manifold.contMDiffOn_christoffelSymbol` their smoothness, and
-  `TauCeti.Manifold.christoffelForm_localFrame_apply` identifying them with the frame components
-  of the Christoffel form.
-* `TauCeti.Manifold.covariantDerivative_apply_localFrame_eq_sum`: the classical coordinate
-  formula `(∇_{eᵢ} σ)ᵏ = dσᵏ(eᵢ) + ∑ j, σʲ Γᵏᵢⱼ`.
+* {forward}`TauCeti.Manifold.christoffelSymbol`: the scalar Christoffel symbols of a covariant
+  derivative on the tangent bundle in a local frame, with
+  {forward}`TauCeti.Manifold.covariantDerivative_localFrame_eq_sum_christoffelSymbol` expanding
+  $`\nabla_{e_i} e_j`, {forward}`TauCeti.Manifold.contMDiffOn_christoffelSymbol` their smoothness,
+  and {forward}`TauCeti.Manifold.christoffelForm_localFrame_apply` identifying them with the frame
+  components of the Christoffel form.
+* {forward}`TauCeti.Manifold.covariantDerivative_apply_localFrame_eq_sum`: the classical coordinate
+  formula $`(\nabla_{e_i} \sigma)^k = d\sigma^k(e_i) + \sum_j \sigma^j \Gamma^k_{ij}`.
 
 ## References
 
-* M. P. do Carmo, *Riemannian Geometry*, Birkhäuser, 1992, Ch. 2, §2.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, GTM 176, 2018, Ch. 4.
+* M. P. do Carmo, _Riemannian Geometry_, Birkhäuser, 1992, Ch. 2, §2.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, GTM 176, 2018, Ch. 4.
 -/
 
 public section
@@ -159,8 +178,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
   [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- If every vector of a basis `b₀` of `V x₀` extends to a `C^n` section parallel near `x₀`,
-those sections form a `C^n` local parallel frame on an open neighbourhood of `x₀`. -/
+/-- If every vector of a basis {lean}`b₀` of {lean}`V x₀` extends to a $`C^n` section parallel near
+{lean}`x₀`, those sections form a $`C^n` local parallel frame on an open neighbourhood of
+{lean}`x₀`. -/
 theorem exists_isLocalFrameOn_parallel_of_forall_exists (cov : CovariantDerivative I F V)
     {n : ℕ∞ω} [ContMDiffVectorBundle n F V I] {ι : Type*}
     {x₀ : M} {U : Set M} (hU : U ∈ 𝓝 x₀) (b₀ : Basis ι 𝕜 (V x₀))
@@ -240,10 +260,11 @@ variable [ContMDiffVectorBundle 1 F V I]
 /-! ### The flat covariant derivative of a local frame -/
 
 variable (I) in
-/-- The flat covariant derivative attached to the local frame induced by a trivialization `e` of
-`V` and a basis `b` of the model fibre: it differentiates the coefficient functions of a section
-and keeps the frame fixed. It is a covariant derivative over `e.baseSet`, by
-`isCovariantDerivativeOn_frameCovariantDerivative`; outside that set it carries a junk value. -/
+/-- The flat covariant derivative attached to the local frame induced by a trivialization {lean}`e`
+of {lean}`V` and a basis {lean}`b` of the model fibre: it differentiates the coefficient functions
+of a section and keeps the frame fixed. It is a covariant derivative over {lean}`e.baseSet`, by
+{forward}`isCovariantDerivativeOn_frameCovariantDerivative`; outside that set it carries a junk
+value. -/
 def frameCovariantDerivative (b : Basis ι 𝕜 F)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M)) [MemTrivializationAtlas e]
     (σ : Π x : M, V x) (x : M) : TangentSpace I x →L[𝕜] V x :=
@@ -260,9 +281,9 @@ theorem frameCovariantDerivative_apply (v : TangentSpace I x) :
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
 
 omit [FiniteDimensional 𝕜 F] in
-/-- If the coefficients of a section in the frame of `e` agree near `x` with the coordinates of a
-model-valued map `g` that has derivative `A` at `x`, then its flat frame derivative at `x` is
-`e.symmL x ∘ A`. -/
+/-- If the coefficients of a section in the frame of {lean}`e` agree near {lean}`x` with the
+coordinates of a model-valued map {lean}`g` that has derivative {lean}`A` at {lean}`x`, then its
+flat frame derivative at {lean}`x` is {lean}`(e.symmL 𝕜 x).comp A`. -/
 theorem frameCovariantDerivative_eq_symmL_comp {g : M → F}
     {A : TangentSpace I x →L[𝕜] F} (hg : HasMFDerivAt I 𝓘(𝕜, F) g x A)
     (hcoeff : ∀ i, (fun z ↦ e.localFrameCoeff I b i z (σ z)) =ᶠ[𝓝 x] fun z ↦ b.coord i (g z)) :
@@ -290,8 +311,8 @@ theorem frameCovariantDerivative_eq_symmL_comp {g : M → F}
   exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, symmL_basis_eq_localFrame b i]
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] in
-/-- The flat frame derivative of the section `z ↦ e.symm z v` with constant coordinates `v`
-vanishes at every point. -/
+/-- The flat frame derivative of the section {lean}`fun z ↦ e.symm z v` with constant coordinates
+{lean}`v` vanishes at every point. -/
 @[simp]
 theorem frameCovariantDerivative_symm_const (v : F) :
     frameCovariantDerivative I b e (fun z ↦ e.symm z v) x = 0 := by
@@ -312,7 +333,7 @@ theorem frameCovariantDerivative_symm_const (v : F) :
     exact Finset.sum_eq_zero fun i _ ↦ by rw [e.localFrame_apply_of_notMem b hx, smul_zero]
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] in
-/-- The flat frame derivative of the section `z ↦ e.symmL 𝕜 z v` vanishes everywhere. -/
+/-- The flat frame derivative of the section {lean}`fun z ↦ e.symmL 𝕜 z v` vanishes everywhere. -/
 @[simp]
 theorem frameCovariantDerivative_symmL_const (v : F) :
     frameCovariantDerivative I b e (fun z ↦ e.symmL 𝕜 z v) x = 0 := by
@@ -407,7 +428,7 @@ theorem covariantDerivative_eq_of_localFrame_eq [Finite ι]
 
 /-- The Christoffel form of a covariant derivative in a local frame: the endomorphism-valued
 one-form by which the covariant derivative differs from the flat derivative
-`frameCovariantDerivative` of the frame. -/
+{name}`frameCovariantDerivative` of the frame. -/
 def christoffelForm (hcov : IsCovariantDerivativeOn F cov e.baseSet) :
     Π x : M, V x →L[𝕜] TangentSpace I x →L[𝕜] V x :=
   hcov.difference (isCovariantDerivativeOn_frameCovariantDerivative b)
@@ -431,8 +452,8 @@ theorem christoffelForm_apply (hcov : IsCovariantDerivativeOn F cov e.baseSet)
   rw [covariantDerivative_eq_add_christoffelForm b hcov hx hext, hv] at h
   exact add_right_injective _ h
 
-/-- A covariant derivative differentiates the section with constant coordinates `v` in the
-trivialization `e` by its Christoffel form: the flat derivative of such a section vanishes. -/
+/-- A covariant derivative differentiates the section with constant coordinates {lean}`v` in the
+trivialization {lean}`e` by its Christoffel form: the flat derivative of such a section vanishes. -/
 theorem covariantDerivative_symm_eq_christoffelForm
     (hcov : IsCovariantDerivativeOn F cov e.baseSet) (hx : x ∈ e.baseSet) (v : F) :
     cov (fun y ↦ e.symm y v) x = christoffelForm b hcov x (e.symm x v) := by
@@ -445,9 +466,10 @@ theorem covariantDerivative_symm_eq_christoffelForm
 /-! ### Regularity of the flat covariant derivative of a local frame -/
 
 omit [FiniteDimensional 𝕜 F] in
-/-- The flat covariant derivative of a local frame is `C^n` on the base set of the trivialization
-defining the frame, on a `C^m` manifold and a `C^k` bundle with `n + 1 ≤ m` and `n + 1 ≤ k`: it
-sends a section which is `C^(n + 1)` there to a `C^n` section of `Hom(TM, V)` there. -/
+/-- The flat covariant derivative of a local frame is $`C^n` on the base set of the trivialization
+defining the frame, on a $`C^m` manifold and a $`C^k` bundle with $`n + 1 \le m` and $`n + 1 \le k`:
+it sends a section which is $`C^{n + 1}` there to a $`C^n` section of $`\operatorname{Hom}(TM, V)`
+there. -/
 theorem contMDiffCovariantDerivativeOn_frameCovariantDerivative
     [FiniteDimensional 𝕜 E] {m k n : ℕ∞ω} [IsManifold I m M]
     [ContMDiffVectorBundle k F V I] (hm : n + 1 ≤ m) (hk : n + 1 ≤ k) :
@@ -483,17 +505,17 @@ section BundleChristoffelMap
 variable [IsManifold I 1 M]
   (eT : Trivialization E (TotalSpace.proj : TangentBundle I M → M)) [MemTrivializationAtlas eT]
 
-/-- The Christoffel form of a covariant derivative on `V`, transported through the bundle
-trivialization `e` and a tangent-bundle trivialization `eT` to a continuous bilinear map
-`F →L[𝕜] E →L[𝕜] F`. -/
+/-- The Christoffel form of a covariant derivative on {lean}`V`, transported through the bundle
+trivialization {lean}`e` and a tangent-bundle trivialization {lean}`eT` to a continuous bilinear map
+{lean}`F →L[𝕜] E →L[𝕜] F`. -/
 def bundleChristoffelMap (hcov : IsCovariantDerivativeOn F cov e.baseSet) (x : M) :
     F →L[𝕜] E →L[𝕜] F :=
   ((e.continuousLinearMap (RingHom.id 𝕜) (eT.continuousLinearMap (RingHom.id 𝕜) e))
     ⟨x, christoffelForm b hcov x⟩).2
 
-/-- The bundle Christoffel map is the Christoffel form read in the trivializations `e` and `eT`:
-it acts on the coordinates of a fibre vector and of a tangent direction, returning the coordinates
-of the value of the Christoffel form on them. -/
+/-- The bundle Christoffel map is the Christoffel form read in the trivializations {lean}`e` and
+{lean}`eT`: it acts on the coordinates of a fibre vector and of a tangent direction, returning the
+coordinates of the value of the Christoffel form on them. -/
 theorem bundleChristoffelMap_apply (hcov : IsCovariantDerivativeOn F cov e.baseSet)
     (v : F) (u : E) :
     bundleChristoffelMap b eT hcov x v u =
@@ -515,8 +537,9 @@ theorem bundleChristoffelMap_apply (hcov : IsCovariantDerivativeOn F cov e.baseS
     (R := 𝕜) (eT.continuousLinearMap (RingHom.id 𝕜) e) hxe]
   simp only [Bundle.Trivialization.continuousLinearMap_apply, ContinuousLinearMap.comp_apply]
 
-/-- A covariant derivative on `V` differentiates the section with constant coordinates `v` in `e`,
-along the tangent vector with coordinates `u` in `eT`, by `bundleChristoffelMap`. -/
+/-- A covariant derivative on {lean}`V` differentiates the section with constant coordinates
+{lean}`v` in {lean}`e`, along the tangent vector with coordinates {lean}`u` in {lean}`eT`, by
+{name}`bundleChristoffelMap`. -/
 theorem covariantDerivative_symm_apply_symm_bundle
     (hcov : IsCovariantDerivativeOn F cov e.baseSet) (hx : x ∈ e.baseSet) (hxT : x ∈ eT.baseSet)
     (v : F) (u : E) :
@@ -527,9 +550,10 @@ theorem covariantDerivative_symm_apply_symm_bundle
     Bundle.Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 e hx]
   exact (e.symm_apply_apply_mk hx _).symm
 
-/-- **The coordinate formula for a covariant derivative on a vector bundle.** The covariant
-derivative of the section with coordinates `g` in `e`, along the tangent vector with coordinates
-`u` in `eT`, has coordinates `dg(u) + Γ(g, u)`, where `Γ = bundleChristoffelMap b eT hcov`. -/
+/-- *The coordinate formula for a covariant derivative on a vector bundle.* The covariant derivative
+of the section with coordinates {lean}`g` in {lean}`e`, along the tangent vector with coordinates
+{lean}`u` in {lean}`eT`, has coordinates $`dg(u) + \Gamma(g, u)`, where
+$`\Gamma` = {lean}`bundleChristoffelMap b eT hcov`. -/
 theorem covariantDerivative_symm_comp_apply_symm_bundle
     (hcov : IsCovariantDerivativeOn F cov e.baseSet) (hx : x ∈ e.baseSet) (hxT : x ∈ eT.baseSet)
     {g : M → F} (hg : MDifferentiableAt I 𝓘(𝕜, F) g x) (u : E) :
@@ -560,8 +584,8 @@ theorem covariantDerivative_symm_comp_apply_symm_bundle
     ← e.symmL_apply (R := 𝕜) hx, ← e.symmL_apply (R := 𝕜) hx, ← e.symmL_apply (R := 𝕜) hx,
     map_add]
 
-/-- The bundle Christoffel map of a `C^n` covariant derivative is `C^n` on the intersection of the
-base sets of `e` and `eT`. -/
+/-- The bundle Christoffel map of a $`C^n` covariant derivative is $`C^n` on the intersection of the
+base sets of {lean}`e` and {lean}`eT`. -/
 theorem contMDiffOn_bundleChristoffelMap {n : ℕ∞ω}
     (hcov : IsCovariantDerivativeOn F cov e.baseSet)
     [ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I]
@@ -597,8 +621,8 @@ end BundleChristoffelMap
 
 end GeneralFibre
 
-/-- On a `C^(n+1)` finite-rank real vector bundle over a Hausdorff smooth manifold, a `C^n`
-connection is `C^m` for every `m ≤ n ≤ ∞`. -/
+/-- On a $`C^{n+1}` finite-rank real vector bundle over a Hausdorff smooth manifold, a $`C^n`
+connection is $`C^m` for every $`m \le n \le \infty`. -/
 theorem _root_.CovariantDerivative.ContMDiffCovariantDerivative.of_le
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -661,10 +685,10 @@ theorem _root_.CovariantDerivative.ContMDiffCovariantDerivative.one_of_contMDiff
     simpa using (inferInstance : ContMDiffVectorBundle ∞ F V I)
   exact h.of_le (by simp)
 
-/-- For a `C^∞` connection `cov` on a `C^∞` real vector bundle over a `C^∞` manifold, the
-model-space Christoffel map
-`bundleChristoffelMap b eT (cov.isCovariantDerivativeOn (s := e.baseSet))` is `C^∞` on
-`e.baseSet ∩ eT.baseSet`. -/
+/-- For a $`C^{\infty}` connection {lean}`cov` on a $`C^{\infty}` real vector bundle over a
+$`C^{\infty}` manifold, the model-space Christoffel map
+{lean}`bundleChristoffelMap b eT (cov.isCovariantDerivativeOn (s := e.baseSet))` is $`C^{\infty}` on
+{lean}`e.baseSet ∩ eT.baseSet`. -/
 theorem _root_.CovariantDerivative.contMDiffOn_bundleChristoffelMap
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -712,9 +736,9 @@ variable
 
 variable (I) in
 /-- The Christoffel symbols of a covariant derivative on the tangent bundle, in the local frame
-induced by a trivialization `e` and a basis `b` of the model space: `christoffelSymbol I b e cov
-i j k x` is the `k`-th coefficient of `∇_{eᵢ} eⱼ` at `x`. Outside `e.baseSet` it carries a junk
-value. -/
+induced by a trivialization {lean}`e` and a basis {lean}`b` of the model space:
+{lean}`christoffelSymbol I b e cov i j k x` is the {lean}`k`-th coefficient of $`\nabla_{e_i} e_j`
+at {lean}`x`. Outside {lean}`e.baseSet` it carries a junk value. -/
 def christoffelSymbol (b : Basis ι 𝕜 E)
     (e : Trivialization E (TotalSpace.proj : TangentBundle I M → M)) [MemTrivializationAtlas e]
     (cov : (Π x : M, TangentSpace I x) → (Π x : M, TangentSpace I x →L[𝕜] TangentSpace I x))
@@ -751,7 +775,7 @@ def christoffelMap [Fintype ι] (hcov : IsCovariantDerivativeOn E cov e.baseSet)
     E →L[𝕜] E →L[𝕜] E :=
   bundleChristoffelMap b e hcov x
 
-/-- On the tangent bundle, `christoffelMap` is `bundleChristoffelMap` with `eT = e`. -/
+/-- On the tangent bundle, {name}`christoffelMap` is {name}`bundleChristoffelMap` with $`eT = e`. -/
 theorem christoffelMap_eq_bundleChristoffelMap [Fintype ι]
     (hcov : IsCovariantDerivativeOn E cov e.baseSet) :
     christoffelMap b hcov = bundleChristoffelMap b e hcov :=
@@ -790,16 +814,16 @@ theorem symmL_christoffelMap_eq_sum [Fintype ι]
   rw [Module.Basis.coord_apply]
 
 /-- A covariant derivative on the tangent bundle differentiates the vector field with constant
-coordinates `v` in the trivialization `e`, in the direction with coordinates `u`, by the Christoffel
-map: the result has coordinates `christoffelMap b hcov x v u`. -/
+coordinates {lean}`v` in the trivialization {lean}`e`, in the direction with coordinates {lean}`u`,
+by the Christoffel map: the result has coordinates {lean}`christoffelMap b hcov x v u`. -/
 theorem covariantDerivative_symm_apply_symm [Fintype ι]
     (hcov : IsCovariantDerivativeOn E cov e.baseSet) (hx : x ∈ e.baseSet) (v u : E) :
     cov (fun y ↦ e.symm y v) x (e.symm x u) = e.symm x (christoffelMap b hcov x v u) :=
   covariantDerivative_symm_apply_symm_bundle b e hcov hx hx v u
 
-/-- **Christoffel maps of two connections differ by their difference tensor.** Read in the
-trivialization `e`, the Christoffel maps of two covariant derivatives on the tangent bundle differ
-by the coordinates of their difference tensor `CovariantDerivative.difference`. -/
+/-- *Christoffel maps of two connections differ by their difference tensor.* Read in the
+trivialization {lean}`e`, the Christoffel maps of two covariant derivatives on the tangent bundle
+differ by the coordinates of their difference tensor {name}`CovariantDerivative.difference`. -/
 theorem symmL_christoffelMap_sub_christoffelMap [Fintype ι]
     (cov cov' : CovariantDerivative I E (TangentSpace I : M → Type _)) (hx : x ∈ e.baseSet)
     (v w : E) :
@@ -815,9 +839,10 @@ theorem symmL_christoffelMap_sub_christoffelMap [Fintype ι]
   rw [← covariantDerivative_symm_apply_symm b _ hx, ← covariantDerivative_symm_apply_symm b _ hx,
     hΔ, sub_apply]
 
-/-- **The coordinate formula for a covariant derivative on the tangent bundle.**  The covariant
-derivative of the vector field with coordinates `g` in the trivialization `e`, in the direction
-with coordinates `u`, has coordinates `dg(u) + Γ(g, u)`, where `Γ` is the Christoffel map. -/
+/-- *The coordinate formula for a covariant derivative on the tangent bundle.* The covariant
+derivative of the vector field with coordinates {lean}`g` in the trivialization {lean}`e`, in the
+direction with coordinates {lean}`u`, has coordinates $`dg(u) + \Gamma(g, u)`, where $`\Gamma` is
+the Christoffel map. -/
 theorem covariantDerivative_symm_comp_apply_symm [Fintype ι]
     (hcov : IsCovariantDerivativeOn E cov e.baseSet) (hx : x ∈ e.baseSet) {g : M → E}
     (hg : MDifferentiableAt I 𝓘(𝕜, E) g x) (u : E) :
@@ -825,7 +850,7 @@ theorem covariantDerivative_symm_comp_apply_symm [Fintype ι]
       e.symm x (mvfderiv I g x (e.symm x u) + christoffelMap b hcov x (g x) u) :=
   covariantDerivative_symm_comp_apply_symm_bundle b e hcov hx hx hg u
 
-/-- The Christoffel symbols of a `C^n` covariant derivative are `C^n` on the base set of the
+/-- The Christoffel symbols of a $`C^n` covariant derivative are $`C^n` on the base set of the
 trivialization defining the frame. -/
 theorem contMDiffOn_christoffelSymbol {n : ℕ∞ω}
     [ContMDiffVectorBundle (n + 1) E (TangentSpace I : M → Type _) I]
@@ -890,7 +915,7 @@ theorem coord_christoffelMap_apply_basis [Fintype ι]
   rw [christoffelMap_apply_basis b hcov hx i j]
   simp [Basis.coord_apply, Finsupp.single_apply]
 
-/-- The model-space Christoffel map of a `C^n` covariant derivative is `C^n` on the base set of
+/-- The model-space Christoffel map of a $`C^n` covariant derivative is $`C^n` on the base set of
 the trivialization defining its coordinates. -/
 theorem contMDiffOn_christoffelMap [Fintype ι] {n : ℕ∞ω}
     (hcov : IsCovariantDerivativeOn E cov e.baseSet)
@@ -903,8 +928,8 @@ theorem contMDiffOn_christoffelMap [Fintype ι] {n : ℕ∞ω}
 
 omit [FiniteDimensional 𝕜 E] in
 /-- The classical coordinate formula for a covariant derivative on the tangent bundle: along the
-frame direction `eᵢ`, the `k`-th component of `∇ σ` is the derivative of the `k`-th coefficient of
-`σ` plus the Christoffel contraction `∑ j, σʲ Γᵏᵢⱼ`. -/
+frame direction $`e_i`, the $`k`-th component of $`\nabla \sigma` is the derivative of the $`k`-th
+coefficient of {lean}`σ` plus the Christoffel contraction $`\sum_j \sigma^j \Gamma^k_{ij}`. -/
 theorem covariantDerivative_apply_localFrame_eq_sum [Fintype ι]
     (hcov : IsCovariantDerivativeOn E cov e.baseSet) (hx : x ∈ e.baseSet)
     (hσ : MDiffAt (T% σ) x) (i : ι) :
@@ -931,8 +956,8 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
 
-/-- Two connections on the tangent bundle that agree on vector fields differentiable at `x` have
-the same model-space Christoffel map at `x` in any trivialization. -/
+/-- Two connections on the tangent bundle that agree on vector fields differentiable at {lean}`x`
+have the same model-space Christoffel map at {lean}`x` in any trivialization. -/
 theorem christoffelMap_congr
     {ι : Type*} [Fintype ι] (b : Basis ι 𝕜 E)
     {e : Trivialization E (TotalSpace.proj : TangentBundle I M → M)} [MemTrivializationAtlas e]

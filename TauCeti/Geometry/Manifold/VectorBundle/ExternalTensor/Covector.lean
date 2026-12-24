@@ -9,24 +9,32 @@ public import TauCeti.Geometry.Manifold.ModelWithCorners.ProdWithLp
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.ModelChange
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of covector fields
 
-Let `V` over `M` and `W` over `N` be real vector bundles of finite rank. Covector fields `α` of `V`
-and `β` of `W`, that is sections of `V* = Hom(V, ℝ)` and `W*`, give the covector field `α ⊠ β` of
-the external tensor product bundle `V ⊠ W` over `M × N` (`TauCeti.ExternalTensor`), sending
-`v ⊗ w ∈ V x ⊗ W y` to `α x v * β y w` (`TauCeti.externalTensorCovector`,
-`TauCeti.externalTensorCovector_tmul`). At each point it is the map of
-`TauCeti.ExternalTensor.liftMul` (`TauCeti.externalTensorCovector_eq_liftMul`). It is the tensor
-product of covector fields `TauCeti.bundleTensorCovector` of the pullbacks of `V` and `W` to
-`M × N`, so it is smooth when `α` and `β` are, for the Euclidean product model `I.prodWithLp J` of
-`M × N` (`TauCeti.contMDiff_externalTensorCovector`).
+Let $`V` over $`M` and $`W` over $`N` be real vector bundles of finite rank. Covector fields
+$`\alpha` of $`V` and $`\beta` of $`W`, that is sections of
+$`V^* = \operatorname{Hom}(V, \mathbb{R})` and $`W^*`, give the covector field
+$`\alpha \boxtimes \beta` of the external tensor product bundle $`V \boxtimes W` over $`M \times N`
+({name}`TauCeti.ExternalTensor`), sending $`v \otimes w \in V x \otimes W y` to
+$`\alpha(x, v) \cdot \beta(y, w)` ({forward}`TauCeti.externalTensorCovector`,
+{forward}`TauCeti.externalTensorCovector_tmul`). At each point it is the map of
+{name}`TauCeti.ExternalTensor.liftMul` ({forward}`TauCeti.externalTensorCovector_eq_liftMul`). It is
+the tensor product of covector fields {name}`TauCeti.bundleTensorCovector` of the pullbacks of $`V`
+and $`W` to $`M \times N`, so it is smooth when $`\alpha` and $`\beta` are, for the Euclidean
+product model built from $`I` and $`J` of $`M \times N`
+({forward}`TauCeti.contMDiff_externalTensorCovector`).
 
 ## Main declarations
 
-* `TauCeti.externalTensorCovector`: the covector field `α ⊠ β` of `V ⊠ W`.
-* `TauCeti.contMDiff_externalTensorCovector`: `α ⊠ β` is smooth when `α` and `β` are.
+* {forward}`TauCeti.externalTensorCovector`: the covector field $`\alpha \boxtimes \beta` of
+  $`V \boxtimes W`.
+* {forward}`TauCeti.contMDiff_externalTensorCovector`: $`\alpha \boxtimes \beta` is smooth when
+  $`\alpha` and $`\beta` are.
 -/
 
 public section
@@ -48,15 +56,17 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [∀ y, AddCommGroup (W y)] [∀ y, Module ℝ (W y)] [∀ y, TopologicalSpace (W y)]
   [FiberBundle F' W] [VectorBundle ℝ F' W]
 
-/-- The **external tensor product of covector fields** `α` of `V` and `β` of `W`: the covector
-field of `V ⊠ W` sending `v ⊗ w ∈ V x ⊗ W y` to `α x v * β y w`. -/
+/-- The *external tensor product of covector fields* {lean}`α` of {lean}`V` and {lean}`β` of
+{lean}`W`: the covector field of $`V \boxtimes W` sending $`v \otimes w \in V x \otimes W y` to
+$`\alpha(x, v) \cdot \beta(y, w)`. -/
 def externalTensorCovector (α : ∀ x, V x →L[ℝ] Trivial M ℝ x)
     (β : ∀ y, W y →L[ℝ] Trivial N ℝ y) (p : M × N) :
     ExternalTensor ℝ V W p →L[ℝ] Trivial (M × N) ℝ p :=
   bundleTensorCovector (V := (ContinuousMap.fst : C(M × N, M)) *ᵖ V)
     (W := (ContinuousMap.snd : C(M × N, N)) *ᵖ W) (fun p ↦ α p.1) (fun p ↦ β p.2) p
 
-/-- `α ⊠ β` sends the pure tensor `v ⊗ w ∈ V x ⊗ W y` to `α x v * β y w`. -/
+/-- $`\alpha \boxtimes \beta` sends the pure tensor $`v \otimes w \in V x \otimes W y` to
+$`\alpha(x, v) \cdot \beta(y, w)`. -/
 @[simp]
 theorem externalTensorCovector_tmul (α : ∀ x, V x →L[ℝ] Trivial M ℝ x)
     (β : ∀ y, W y →L[ℝ] Trivial N ℝ y) (p : M × N) (v : V p.1) (w : W p.2) :
@@ -65,7 +75,7 @@ theorem externalTensorCovector_tmul (α : ∀ x, V x →L[ℝ] Trivial M ℝ x)
     (W := (ContinuousMap.snd : C(M × N, N)) *ᵖ W) _ _ p v w
 
 /-- At each point, the external tensor product of covector fields is the map
-`v ⊗ w ↦ α x v * β y w` of `TauCeti.ExternalTensor.liftMul`. -/
+$`v \otimes w \mapsto \alpha(x, v) \cdot \beta(y, w)` of {name}`TauCeti.ExternalTensor.liftMul`. -/
 theorem externalTensorCovector_eq_liftMul (α : ∀ x, V x →L[ℝ] Trivial M ℝ x)
     (β : ∀ y, W y →L[ℝ] Trivial N ℝ y) (p : M × N) :
     externalTensorCovector α β p = ExternalTensor.liftMul (A := ℝ) (α p.1) (β p.2) := by
@@ -84,8 +94,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [ChartedSpace H' N] [T2Space N] [IsManifold J ∞ N]
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' W J]
 
-/-- The external tensor product of smooth covector fields is a smooth covector field of `V ⊠ W`,
-for the Euclidean product model of `M × N`. -/
+/-- The external tensor product of smooth covector fields is a smooth covector field of
+$`V \boxtimes W`, for the Euclidean product model of $`M \times N`. -/
 theorem contMDiff_externalTensorCovector {α : ∀ x, V x →L[ℝ] Trivial M ℝ x}
     {β : ∀ y, W y →L[ℝ] Trivial N ℝ y}
     (hα : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞

@@ -8,20 +8,26 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion-free covariant derivatives
 
 This file names the pointwise torsion-free condition for a covariant derivative on the tangent
-bundle.  When the bundled torsion tensor is available, `isTorsionFree_iff_torsion_eq_zero`
+bundle. When the bundled torsion tensor is available,
+{forward (full := CovariantDerivative.isTorsionFree_iff_torsion_eq_zero)}`isTorsionFree_iff_torsion_eq_zero`
 identifies this condition with its vanishing. The condition is available without finite
 dimensionality or completeness, shows that vector fields whose covariant derivatives vanish at a
-point have vanishing Lie bracket there (`IsTorsionFree.mlieBracket_eq_zero_of_cov_eq_zero`), and
-supplies the torsion hypothesis for curvature identities such as the first Bianchi identity.
-`isTorsionFree_addOneForm` shows that adding a symmetric endomorphism-valued one-form to a
-torsion-free connection keeps it torsion-free, as used for the conformally changed Levi-Civita
-connection. Conversely, the difference of two torsion-free connections is symmetric
-(`IsTorsionFree.difference_apply_comm`).
+point have vanishing Lie bracket there
+({forward (full := CovariantDerivative.IsTorsionFree.mlieBracket_eq_zero_of_cov_eq_zero)}`IsTorsionFree.mlieBracket_eq_zero_of_cov_eq_zero`),
+and supplies the torsion hypothesis for curvature identities such as the first Bianchi identity.
+{forward (full := CovariantDerivative.isTorsionFree_addOneForm)}`isTorsionFree_addOneForm` shows
+that adding a symmetric endomorphism-valued one-form to a torsion-free connection keeps it
+torsion-free, as used for the conformally changed Levi-Civita connection. Conversely, the difference
+of two torsion-free connections is symmetric
+({forward (full := CovariantDerivative.IsTorsionFree.difference_apply_comm)}`IsTorsionFree.difference_apply_comm`).
 -/
 
 public section
@@ -65,7 +71,7 @@ theorem isTorsionFree_addOneForm
   abel
 
 /-- For a torsion-free connection, two differentiable vector fields whose covariant derivatives
-vanish at `x` have vanishing Lie bracket at `x`. -/
+vanish at {lean}`x` have vanishing Lie bracket at {lean}`x`. -/
 theorem IsTorsionFree.mlieBracket_eq_zero_of_cov_eq_zero
     {cov : _root_.CovariantDerivative I E (TangentSpace I : M → Type _)} (ht : cov.IsTorsionFree)
     {X Y : Π y : M, TangentSpace I y} {x : M}
@@ -104,9 +110,9 @@ end TorsionFree
 variable [CompleteSpace 𝕜] [CompleteSpace E] [FiniteDimensional 𝕜 E] [IsManifold I 2 M]
 
 omit [CompleteSpace E] in
-/-- **The difference of two torsion-free connections is symmetric.** If `cov` and `cov'` are
-torsion-free, their difference tensor `CovariantDerivative.difference` satisfies
-`Δ(v, w) = Δ(w, v)`: both connections evaluate the same Lie bracket. -/
+/-- *The difference of two torsion-free connections is symmetric.* If {lean}`cov` and {lean}`cov'`
+are torsion-free, their difference tensor {name}`CovariantDerivative.difference` satisfies
+$`\Delta(v, w) = \Delta(w, v)`: both connections evaluate the same Lie bracket. -/
 theorem IsTorsionFree.difference_apply_comm
     {cov cov' : _root_.CovariantDerivative I E (TangentSpace I : M → Type _)}
     (ht : cov.IsTorsionFree) (ht' : cov'.IsTorsionFree) (x : M) (v w : TangentSpace I x) :

@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Family
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Coordinates of smooth Riemannian metric families
 
@@ -17,8 +19,9 @@ to the chart metric obtained by composing with the inverse base chart.
 
 ## References
 
-* The reduced-action development in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* The reduced-action development in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section

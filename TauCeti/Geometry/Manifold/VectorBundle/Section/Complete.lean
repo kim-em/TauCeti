@@ -8,24 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Complete
 
+set_option doc.verso true
+
 /-!
 # Completeness of the compact derivative topology on bundle sections
 
 For a smooth bundle over a manifold, possibly with boundary or corners, with locally compact
 model and complete model fibre, the native finite-order and smooth section spaces are complete
-in the compact derivative frame topology. Use `ContMDiffSection.frameUniformSpace` for its
+in the compact derivative frame topology. Use {name}`ContMDiffSection.frameUniformSpace` for its
 compatible additive uniformity. No compactness or countability assumption is needed for
 completeness.
 
 The coefficient map into the product of native weak Whitney map spaces has closed image,
-characterized by the actual bundle transition equations. Completeness of those coefficient
-spaces therefore gives completeness of sections. Together with the locally convex structure
-and the countable seminorms in `Section.CountableSeminorms`, this supplies the Fréchet
-structure whenever countable covering frames and chart exhaustions are available.
+characterized by the actual bundle transition equations. Completeness of those coefficient spaces
+therefore gives completeness of sections. Together with the locally convex structure and the
+countable seminorms in the sibling module on countable seminorms of sections, this supplies the
+Fréchet structure whenever countable covering frames and chart exhaustions are available.
 
 ## References
 
-* R. Hamilton, *The inverse function theorem of Nash and Moser*, Part I, Example 1.1.5,
+* R. Hamilton, _The inverse function theorem of Nash and Moser_, Part I, Example 1.1.5,
   for the Fréchet space of smooth sections.
 -/
 

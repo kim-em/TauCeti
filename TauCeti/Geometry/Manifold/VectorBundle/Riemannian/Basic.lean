@@ -9,40 +9,49 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Basic API for `C^n` Riemannian metrics on vector bundles
+# Basic API for $`C^n` Riemannian metrics on vector bundles
 
-A `C^n` Riemannian metric on a vector bundle is in particular a `C^m` Riemannian metric for every
-`m ≤ n`. This lets a metric built with more regularity than needed, such as an analytic model
+A $`C^n` Riemannian metric on a vector bundle is in particular a $`C^m` Riemannian metric for every
+$`m \le n`. This lets a metric built with more regularity than needed, such as an analytic model
 metric, be used by results stated for smooth metrics. The file also evaluates the fibre inner
-product space structure that `RiemannianBundle` installs from a `C^n` metric `g`: its inner
-product is `g.inner` (`Bundle.ContMDiffRiemannianMetric.inner_eq`) and its squared norm is the
-diagonal value `g.inner x v v` (`Bundle.ContMDiffRiemannianMetric.norm_sq`). Over the base set of
-an atlas trivialization of a `C^n` vector bundle with finite-dimensional model fibre, a `C^n`
-metric reads as a `C^n` family of bilinear forms on the model fibre
-(`Bundle.ContMDiffRiemannianMetric.exists_contMDiffOn_apply_eq_inner_symm`).
+product space structure that
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` installs from a $`C^n`
+metric $`g`: its inner product is {name}`Bundle.RiemannianMetric.inner` of $`g`
+({forward}`Bundle.ContMDiffRiemannianMetric.inner_eq`) and its squared norm is the diagonal value
+{name}`Bundle.RiemannianMetric.inner` of $`g` at $`x` applied to $`v` and $`v`
+({forward}`Bundle.ContMDiffRiemannianMetric.norm_sq`). Over the base set of an atlas trivialization
+of a $`C^n` vector bundle with finite-dimensional model fibre, a $`C^n` metric reads as a $`C^n`
+family of bilinear forms on the model fibre
+({forward}`Bundle.ContMDiffRiemannianMetric.exists_contMDiffOn_apply_eq_inner_symm`).
 
-For a `C^n` metric `g`, the inner product `y ↦ g y (a y, b y)` of two `C^n` sections is a `C^n`
-function, within a set, at a point, on a set and globally
-(`Bundle.ContMDiffRiemannianMetric.contMDiffWithinAt_inner` and its variants). Mathlib states this
-for the metric of an `IsContMDiffRiemannianBundle` instance (`ContMDiffWithinAt.inner_bundle`);
-here the metric is a term, so several metrics on the same bundle can be compared.
+For a $`C^n` metric $`g`, the inner product $`y \mapsto g_y(a(y), b(y))` of two $`C^n` sections is a
+$`C^n` function, within a set, at a point, on a set and globally
+({forward}`Bundle.ContMDiffRiemannianMetric.contMDiffWithinAt_inner` and its variants). Mathlib
+states this for the metric of an {name}`IsContMDiffRiemannianBundle` instance
+({name}`ContMDiffWithinAt.inner_bundle`); here the metric is a term, so several metrics on the same
+bundle can be compared.
 
-In a `C^n` Riemannian bundle the squared fibre norm is a `C^n` function on the total space, the
-smooth counterpart of `TauCeti.continuous_norm_bundle`.
+In a $`C^n` Riemannian bundle the squared fibre norm is a $`C^n` function on the total space, the
+smooth counterpart of
+{name (scope := "TauCeti.Topology.VectorBundle.Riemannian.Basic")}`TauCeti.continuous_norm_bundle`.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.ofLE`: a `C^n` metric regarded as a `C^m` metric, `m ≤ n`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.ofLE`: a $`C^n` metric regarded as a $`C^m` metric,
+  $`m \le n`.
 
 ## Main results
 
-* `TauCeti.contMDiff_norm_sq_bundle`: the squared fibre norm `z ↦ ‖z.snd‖²` is `C^n` on the total
-  space of a `C^n` Riemannian bundle.
-* `TauCeti.contDiffAt_sum_inner_bundle_smul`: finite sums of fixed vectors weighted by
+* {forward}`TauCeti.contMDiff_norm_sq_bundle`: the squared fibre norm $`z = (x, v) \mapsto \|v\|^2`
+  is $`C^n` on the total space of a $`C^n` Riemannian bundle.
+* {forward}`TauCeti.contDiffAt_sum_inner_bundle_smul`: finite sums of fixed vectors weighted by
   fibrewise inner products of regular maps are regular on a normed parameter space.
-* `TauCeti.contDiffAt_sum_inner_tangent_smul`: the corresponding result for tangent vectors
+* {forward}`TauCeti.contDiffAt_sum_inner_tangent_smul`: the corresponding result for tangent vectors
   along a map, using the Riemannian fibre norm.
 -/
 
@@ -64,7 +73,7 @@ variable
   [∀ b, TopologicalSpace (E b)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- A `C^n` Riemannian metric regarded as a `C^m` Riemannian metric, for `m ≤ n`. -/
+/-- A $`C^n` Riemannian metric regarded as a $`C^m` Riemannian metric, for $`m \le n`. -/
 def ofLE (g : ContMDiffRiemannianMetric IB n F E) (h : m ≤ n) :
     ContMDiffRiemannianMetric IB m F E :=
   { g with contMDiff := g.contMDiff.of_le h }
@@ -81,13 +90,13 @@ theorem toRiemannianMetric_ofLE (g : ContMDiffRiemannianMetric IB n F E) (h : m 
     (g.ofLE h).toRiemannianMetric = g.toRiemannianMetric :=
   (rfl)
 
-/-- The continuous metric underlying a `C^n` metric has the same inner products. -/
+/-- The continuous metric underlying a $`C^n` metric has the same inner products. -/
 @[simp]
 theorem toContinuousRiemannianMetric_inner (g : ContMDiffRiemannianMetric IB n F E) :
     g.toContinuousRiemannianMetric.inner = g.inner :=
   (rfl)
 
-/-- The Riemannian metric underlying a `C^n` metric has the same inner products. -/
+/-- The Riemannian metric underlying a $`C^n` metric has the same inner products. -/
 @[simp]
 theorem toRiemannianMetric_inner (g : ContMDiffRiemannianMetric IB n F E) :
     g.toRiemannianMetric.inner = g.inner :=
@@ -104,7 +113,7 @@ theorem toContinuousRiemannianMetric_ofLE (g : ContMDiffRiemannianMetric IB n F 
 theorem ofLE_refl (g : ContMDiffRiemannianMetric IB n F E) (h : n ≤ n) :
     g.ofLE h = g := (rfl)
 
-/-- On an empty base manifold, `C^n` Riemannian metrics form a subsingleton. -/
+/-- On an empty base manifold, $`C^n` Riemannian metrics form a subsingleton. -/
 instance subsingleton_of_isEmpty [IsEmpty B] : Subsingleton (ContMDiffRiemannianMetric IB n F E) :=
   ⟨fun g₁ g₂ ↦ by cases g₁; cases g₂; congr; exact funext isEmptyElim⟩
 
@@ -125,10 +134,12 @@ theorem norm_sq [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousConstSMul
   let : RiemannianBundle E := ⟨g.toRiemannianMetric⟩
   exact (real_inner_self_eq_norm_sq v).symm.trans (g.inner_eq x v v)
 
-/-- **A `C^n` metric read in a trivialization.** Over the base set of a trivialization `e` in the
-atlas of a `C^n` vector bundle with finite-dimensional model fibre `F`, a `C^n` metric `g` reads as
-a `C^n` family `G` of bilinear forms on `F`, `G x u v = g (e.symm x u, e.symm x v)`. This is
-`Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ` for the field of inner products of `g`. -/
+/-- *A $`C^n` metric read in a trivialization.* Over the base set of a trivialization {lean}`e` in
+the atlas of a $`C^n` vector bundle with finite-dimensional model fibre {lean}`F`, a $`C^n` metric
+{lean}`g` reads as a $`C^n` family $`G` of bilinear forms on {lean}`F`,
+$`G(x, u, v) = g(e^{-1}(x, u), e^{-1}(x, v))`. This is
+{name}`Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ` for the field of inner products of
+{lean}`g`. -/
 theorem exists_contMDiffOn_apply_eq_inner_symm [FiniteDimensional ℝ F]
     [ContMDiffVectorBundle n F E IB] (g : ContMDiffRiemannianMetric IB n F E)
     (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
@@ -145,7 +156,7 @@ section Inner
 
 variable (g : ContMDiffRiemannianMetric IB n F E) {a b : ∀ y, E y} {s : Set B} {x : B}
 
-/-- The inner product of two `C^n` sections for a `C^n` metric is `C^n` within a set at a
+/-- The inner product of two $`C^n` sections for a $`C^n` metric is $`C^n` within a set at a
 point. -/
 theorem contMDiffWithinAt_inner
     (ha : ContMDiffWithinAt IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (a y)) s x)
@@ -153,21 +164,21 @@ theorem contMDiffWithinAt_inner
     ContMDiffWithinAt IB 𝓘(ℝ) n (fun y ↦ g.inner y (a y) (b y)) s x :=
   (g.contMDiff x).contMDiffWithinAt.clm_bundle_apply₂_trivial ha hb
 
-/-- The inner product of two `C^n` sections for a `C^n` metric is `C^n` at a point. -/
+/-- The inner product of two $`C^n` sections for a $`C^n` metric is $`C^n` at a point. -/
 theorem contMDiffAt_inner
     (ha : ContMDiffAt IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (a y)) x)
     (hb : ContMDiffAt IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (b y)) x) :
     ContMDiffAt IB 𝓘(ℝ) n (fun y ↦ g.inner y (a y) (b y)) x :=
   g.contMDiffWithinAt_inner ha hb
 
-/-- The inner product of two `C^n` sections for a `C^n` metric is `C^n` on a set. -/
+/-- The inner product of two $`C^n` sections for a $`C^n` metric is $`C^n` on a set. -/
 theorem contMDiffOn_inner
     (ha : ContMDiffOn IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (a y)) s)
     (hb : ContMDiffOn IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (b y)) s) :
     ContMDiffOn IB 𝓘(ℝ) n (fun y ↦ g.inner y (a y) (b y)) s :=
   fun y hy ↦ g.contMDiffWithinAt_inner (ha y hy) (hb y hy)
 
-/-- The inner product of two `C^n` sections for a `C^n` metric is `C^n`. -/
+/-- The inner product of two $`C^n` sections for a $`C^n` metric is $`C^n`. -/
 theorem contMDiff_inner
     (ha : ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (a y)))
     (hb : ContMDiff IB (IB.prod 𝓘(ℝ, F)) n (fun y ↦ TotalSpace.mk' F y (b y))) :
@@ -190,7 +201,7 @@ variable
   [IsContMDiffRiemannianBundle IB n F E]
 
 variable (IB n F E) in
-/-- In a `C^n` Riemannian bundle, the squared fibre norm is a `C^n` function on the total
+/-- In a $`C^n` Riemannian bundle, the squared fibre norm is a $`C^n` function on the total
 space. -/
 theorem contMDiff_norm_sq_bundle :
     ContMDiff (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ) n fun z : TotalSpace F E ↦ ‖z.snd‖ ^ 2 := by

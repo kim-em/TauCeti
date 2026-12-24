@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Extend
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Little.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending operators on smooth sections to the little Hölder spaces
 
-Let `V → M` and `V' → M` be smooth real vector bundles over a smooth manifold without boundary,
-with finite bundle atlases `A` and `A'`, and let `T : Γ(V) → Γ(V')` be a linear map between their
-smooth sections, such as a differential or pseudodifferential operator. The little Hölder space
-`h^{k,α}(V)` (`TauCeti.HolderSection.littleHolder`) is the closure of the smooth sections in the
-Hölder space `C^{k,α}(V)`, so `T` has at most one continuous extension
-`h^{k,α}(V) → h^{k',α'}(V')`. It has one exactly when it satisfies an a priori estimate
+Let $`V \to M` and $`V' \to M` be smooth real vector bundles over a smooth manifold without
+boundary, with finite bundle atlases $`A` and $`A'`, and let $`T : \Gamma(V) \to \Gamma(V')` be a
+linear map between their smooth sections, such as a differential or pseudodifferential operator. The
+little Hölder space $`h^{k,\alpha}(V)` ({name}`TauCeti.HolderSection.littleHolder`) is the closure
+of the smooth sections in the Hölder space $`C^{k,\alpha}(V)`, so $`T` has at most one continuous
+extension $`h^{k,\alpha}(V) \to h^{k',\alpha'}(V')`. It has one exactly when it satisfies an a
+priori estimate
 
-`‖T s‖_{C^{k',α'}} ≤ C ‖s‖_{C^{k,α}}`
+$`\|T s\|_{C^{k',\alpha'}} \le C \|s\|_{C^{k,\alpha}}`
 
 on smooth sections. Given the estimate, this file constructs the extension
-(`TauCeti.HolderSection.littleHolderExtension`): it agrees with `T` on smooth sections
-(`TauCeti.HolderSection.littleHolderExtension_ofContMDiffSection`), it satisfies the same estimate
-(`TauCeti.HolderSection.norm_littleHolderExtension_apply_le`), and it is the only continuous
-operator agreeing with `T` on smooth sections
-(`TauCeti.HolderSection.littleHolderExtension_unique`).
+({forward}`TauCeti.HolderSection.littleHolderExtension`): it agrees with $`T` on smooth sections
+({forward}`TauCeti.HolderSection.littleHolderExtension_ofContMDiffSection`), it satisfies the same
+estimate ({forward}`TauCeti.HolderSection.norm_littleHolderExtension_apply_le`), and it is the only
+continuous operator agreeing with $`T` on smooth sections
+({forward}`TauCeti.HolderSection.littleHolderExtension_unique`).
 
-The extension is Tau Ceti's `LinearMap.extendOfBound`, along the map from the smooth sections of
-`V` to `h^{k,α}(V)`, which has dense range
-(`TauCeti.HolderSection.denseRange_ofContMDiffSection_codRestrict_littleHolder`).
+The extension is Tau Ceti's {name}`LinearMap.extendOfBound`, along the map from the smooth sections
+of $`V` to $`h^{k,\alpha}(V)`, which has dense range
+({name}`TauCeti.HolderSection.denseRange_ofContMDiffSection_codRestrict_littleHolder`).
 
 This is how bounded operators on the Hölder scale restrict to the little Hölder spaces using only
 their action on smooth sections: the little Hölder spaces are the completions of the smooth
@@ -37,19 +41,20 @@ sections in the Hölder norms.
 
 ## Main definitions
 
-* `TauCeti.HolderSection.littleHolderExtension`: the continuous extension of `T` to
-  `h^{k,α}(V) → h^{k',α'}(V')`, for `T` satisfying an a priori estimate.
+* {forward}`TauCeti.HolderSection.littleHolderExtension`: the continuous extension of $`T` to
+  $`h^{k,\alpha}(V) \to h^{k',\alpha'}(V')`, for $`T` satisfying an a priori estimate.
 
 ## Main results
 
-* `TauCeti.HolderSection.littleHolderExtension_ofContMDiffSection`: it agrees with `T` on smooth
-  sections.
-* `TauCeti.HolderSection.norm_littleHolderExtension_apply_le`: it satisfies the estimate of `T`.
-* `TauCeti.HolderSection.littleHolderExtension_unique`: uniqueness.
+* {forward}`TauCeti.HolderSection.littleHolderExtension_ofContMDiffSection`: it agrees with $`T` on
+  smooth sections.
+* {forward}`TauCeti.HolderSection.norm_littleHolderExtension_apply_le`: it satisfies the estimate of
+  $`T`.
+* {forward}`TauCeti.HolderSection.littleHolderExtension_unique`: uniqueness.
 
 ## References
 
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0, for little Hölder spaces as closures of smooth functions.
 -/
 
@@ -78,11 +83,12 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [To
   [ContMDiffVectorBundle ∞ F' V' 𝓘(ℝ, E)]
   (A : FiniteBundleAtlas E M F V) (A' : FiniteBundleAtlas E M F' V') {k k' : ℕ} {α α' : ℝ≥0}
 
-/-- **The extension of an operator on smooth sections to the little Hölder spaces.** A linear map
-`T` between the smooth sections of `V` and `V'` satisfying an a priori estimate
-`‖T s‖_{C^{k',α'}} ≤ C ‖s‖_{C^{k,α}}` extends by continuity from the smooth sections, which are
-dense in `h^{k,α}(V)`, to a continuous linear map `h^{k,α}(V) → h^{k',α'}(V')`
-(`TauCeti.HolderSection.littleHolderExtension_ofContMDiffSection`). -/
+/-- *The extension of an operator on smooth sections to the little Hölder spaces.* A linear map
+{lean}`T` between the smooth sections of {lean}`V` and {lean}`V'` satisfying an a priori estimate
+$`\|T s\|_{C^{k',\alpha'}} \le C \|s\|_{C^{k,\alpha}}` extends by continuity from the smooth
+sections, which are dense in $`h^{k,\alpha}(V)`, to a continuous linear map
+$`h^{k,\alpha}(V) \to h^{k',\alpha'}(V')`
+({forward}`TauCeti.HolderSection.littleHolderExtension_ofContMDiffSection`). -/
 def littleHolderExtension (k k' : ℕ) (hα : α ≤ 1) (hα' : α' ≤ 1)
     (T : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', V'⟯)
     (hT : ∃ C, ∀ s, ‖ofContMDiffSection A' (k := k') (by simp) hα' (T s)‖ ≤
@@ -98,7 +104,7 @@ def littleHolderExtension (k k' : ℕ) (hα : α ≤ 1) (hα' : α' ≤ 1)
 
 variable {A A'} {T : Cₛ^∞⟮𝓘(ℝ, E); F, V⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, E); F', V'⟯}
 
-/-- **The extension agrees with the operator on smooth sections.** -/
+/-- *The extension agrees with the operator on smooth sections.* -/
 @[simp]
 theorem littleHolderExtension_ofContMDiffSection (hα : α ≤ 1) (hα' : α' ≤ 1)
     (hT : ∃ C, ∀ s, ‖ofContMDiffSection A' (k := k') (by simp) hα' (T s)‖ ≤
@@ -110,9 +116,10 @@ theorem littleHolderExtension_ofContMDiffSection (hα : α ≤ 1) (hα' : α' �
     (F := littleHolder A' k' α') _ _ _ _
     (denseRange_ofContMDiffSection_codRestrict_littleHolder hα) s)
 
-/-- **The extension preserves the estimate.** If `‖T s‖_{C^{k',α'}} ≤ C ‖s‖_{C^{k,α}}` on smooth
-sections, then the extension of `T` satisfies the same bound on `h^{k,α}(V)`. By proof
-irrelevance this applies to the extension built from any proof of the estimate. -/
+/-- *The extension preserves the estimate.* If
+$`\|T s\|_{C^{k',\alpha'}} \le C \|s\|_{C^{k,\alpha}}` on smooth sections, then the extension of
+{lean}`T` satisfies the same bound on $`h^{k,\alpha}(V)`. By proof irrelevance this applies to the
+extension built from any proof of the estimate. -/
 theorem norm_littleHolderExtension_apply_le (hα : α ≤ 1) (hα' : α' ≤ 1) {C : ℝ}
     (hC : ∀ s, ‖ofContMDiffSection A' (k := k') (by simp) hα' (T s)‖ ≤
       C * ‖ofContMDiffSection A (k := k) (by simp) hα s‖) (w : littleHolder A k α) :
@@ -126,8 +133,8 @@ theorem norm_littleHolderExtension_apply_le (hα : α ≤ 1) (hα' : α' ≤ 1) 
   -- The extension is built from a chosen bound, which need not be `C` itself.
   rwa [← LinearMap.extendOfBound_eq_of_bound _ _ hT.choose C hT.choose_spec hC] at h
 
-/-- **Uniqueness of the extension.** A continuous operator `h^{k,α}(V) → h^{k',α'}(V')` agreeing
-with `T` on smooth sections is the extension of `T`. -/
+/-- *Uniqueness of the extension.* A continuous operator $`h^{k,\alpha}(V) \to h^{k',\alpha'}(V')`
+agreeing with {lean}`T` on smooth sections is the extension of {lean}`T`. -/
 theorem littleHolderExtension_unique (hα : α ≤ 1) (hα' : α' ≤ 1)
     (hT : ∃ C, ∀ s, ‖ofContMDiffSection A' (k := k') (by simp) hα' (T s)‖ ≤
       C * ‖ofContMDiffSection A (k := k) (by simp) hα s‖)

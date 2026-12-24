@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.SmoothExtension
 
+set_option doc.verso true
+
 /-!
 # Realizing the leading coefficient of a positive point twist
 
@@ -15,9 +17,9 @@ In the preferred pole chart of the twist a compactly supported smooth section ca
 any constant leading coefficient. Canonical division gives the simple-pole reading on a
 punctured neighbourhood in the original bundle.
 
-This section is the smooth cutoff lift of a prescribed leading coefficient at `x`. It supplies
+This section is the smooth cutoff lift of a prescribed leading coefficient at $`x`. It supplies
 the global lift used by the connecting map of the point-twist exact sequence
-`0 → E → E(x) → E_x → 0`.
+$`0 \to E \to E(x) \to E_x \to 0`.
 -/
 
 public noncomputable section

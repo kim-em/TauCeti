@@ -11,38 +11,41 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Local.Product
 import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev.OfSection
 import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Map
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of locally `H^{s,p}` sections
+# Products of locally $`H^{s,p}` sections
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E` of dimension `n`. This file carries the product rules of
-`TauCeti/Analysis/Sobolev/BesselPotential/Local/Product.lean` over to the local `H^{s,p}`
-regularity of functionals on bundle tests (`TauCeti.BundleTest.IsLocallyMemSobolevAt`), chart by
-chart.
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E` of dimension $`n`. This file carries the product rules of
+{module}`TauCeti.Analysis.Sobolev.BesselPotential.Local.Product` over to the local $`H^{s,p}`
+regularity of functionals on bundle tests ({name}`TauCeti.BundleTest.IsLocallyMemSobolevAt`), chart
+by chart.
 
-Let `Q : W × W' → W₂` be a smooth fibrewise bilinear map of vector bundles, a smooth section of
-`Hom(W, Hom(W', W₂))`, and `u`, `v` locally integrable sections of `W` and `W'`. If the
-distributional sections of `u` and `v` (`TauCeti.BundleDistribution.ofSection`) are `H^{s,p}` near
-`x`, with `1 < p` and `s p > n`, then so is the distributional section of
-`y ↦ Q y (u y) (v y)`
-(`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_mul`). The same
-holds on the `L²` scale for every real order `s` with `n < 2 s`
-(`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_two_mul`). If
-they are `L^p` and `L^q` near `x` with `p, q < ∞`, then it is `L^r` near `x` for
-`1 / r = 1 / p + 1 / q`, provided `1 < r`
-(`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_zero`).
+Let $`Q : W \times W' \to W_2` be a smooth fibrewise bilinear map of vector bundles, a smooth
+section of $`\operatorname{Hom}(W, \operatorname{Hom}(W', W_2))`, and $`u`, $`v` locally integrable
+sections of $`W` and $`W'`. If the distributional sections of $`u` and $`v`
+({name}`TauCeti.BundleDistribution.ofSection`) are $`H^{s,p}` near $`x`, with $`1 < p` and
+$`s p > n`, then so is the distributional section of $`y \mapsto Q(y)(u(y))(v(y))`
+({forward}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_mul`). The
+same holds on the $`L^2` scale for every real order $`s` with $`n < 2 s`
+({forward}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_two_mul`).
+If they are $`L^p` and $`L^q` near $`x` with $`p, q < \infty`, then it is $`L^r` near $`x` for
+$`1 / r = 1 / p + 1 / q`, provided $`1 < r`
+({forward}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_bilin_zero`).
 
-The products are read in a restriction of the preferred chart at `x` and the preferred frames of
-the dual-density bundles. There the local `H^{s,p}` regularity of `ofSection I G u` is that of
-the real components of the reading of `u`
-(`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_iff`), and the reading of
-`y ↦ Q y (u y) (v y)` is the reading of `Q`, a smooth family of bilinear maps, applied to the
-readings of `u` and `v` (`TauCeti.FirstJetBundle.localRep_apply_localRep`).
+The products are read in a restriction of the preferred chart at $`x` and the preferred frames of
+the dual-density bundles. There the local $`H^{s,p}` regularity of
+$`\operatorname{ofSection}(I, G, u)` is that of the real components of the reading of $`u`
+({name}`TauCeti.BundleDistribution.isLocallyMemSobolevAt_ofSection_iff`), and the reading of
+$`y \mapsto Q(y)(u(y))(v(y))` is the reading of $`Q`, a smooth family of bilinear maps, applied to
+the readings of $`u` and $`v` ({name}`TauCeti.FirstJetBundle.localRep_apply_localRep`).
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.39 (products).
 -/
 
@@ -80,8 +83,8 @@ omit [MeasurableSpace E] [BorelSpace E] [T2Space M] [SigmaCompactSpace M] [Finit
   [ContMDiffVectorBundle ∞ G W I] [FiniteDimensional ℝ G'] [ContMDiffVectorBundle ∞ G' W' I]
   [FiniteDimensional ℝ G₂] [ContMDiffVectorBundle ∞ G₂ W₂ I] [∀ x, IsTopologicalAddGroup (W₂ x)]
   [∀ x, ContinuousSMul ℝ (W₂ x)] in
-/-- A restriction of the preferred chart at `x` over which the preferred frames of the dual-density
-bundles of `W`, `W'` and `W₂` at `x` are all defined. -/
+/-- A restriction of the preferred chart at {lean}`x` over which the preferred frames of the
+dual-density bundles of {lean}`W`, {lean}`W'` and {lean}`W₂` at {lean}`x` are all defined. -/
 private theorem exists_chart_subset_baseSet (x : M) :
     ∃ c : OpenPartialHomeomorph M E, ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source ∧
       ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target ∧
@@ -120,11 +123,13 @@ private theorem exists_chart_subset_baseSet (x : M) :
     FiberBundle.mem_baseSet_trivializationAt' x, FiberBundle.mem_baseSet_trivializationAt' x⟩
   exact ⟨c, hc, hcs, hct, hct', hct₂, hcα, hx⟩
 
-/-- **Products of sections from products of their readings.** Assume that, on open subsets of
-`E`, the real components of `y ↦ g y (a y) (b y)` are `H^{s'',r}` near a point whenever those of
-`a` are `H^{s,p}` and those of `b` are `H^{s',q}` near it, for a family `g` of bilinear forms
-smooth there. Then the distributional section of `y ↦ Q y (u y) (v y)` is `H^{s'',r}` near `x`
-whenever those of `u` and `v` are `H^{s,p}` and `H^{s',q}` near `x`. -/
+/-- *Products of sections from products of their readings.* Assume that, on open subsets of
+{lean}`E`, the real components of $`y \mapsto g(y)(a(y))(b(y))` are $`H^{s'',r}` near a point
+whenever those of $`a` are $`H^{s,p}` and those of $`b` are $`H^{s',q}` near it, for a family $`g`
+of bilinear forms smooth there. Then the distributional section of $`y \mapsto Q(y)(u(y))(v(y))` is
+$`H^{s'',r}` near {lean}`x` whenever those of {lean}`u` and {lean}`v` are $`H^{s,p}` and $`H^{s',q}`
+near {lean}`x`.
+-/
 private theorem isLocallyMemSobolevAt_ofSection_bilin_of {p q r : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] [Fact (1 ≤ r)] (hp : 1 < p) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hq : 1 < q)
     (hq_top : q ≠ (∞ : ℝ≥0∞)) (hr : 1 < r) (hr_top : r ≠ (∞ : ℝ≥0∞)) {s s' s'' : ℝ}
@@ -185,11 +190,11 @@ private theorem isLocallyMemSobolevAt_ofSection_bilin_of {p q r : ℝ≥0∞} [F
   exact hmul _ _ _ g (c x) (((hu.locallyIntegrableOn x).mono_set ht).of_isAddHaarMeasure volume)
     (((hv.locallyIntegrableOn x).mono_set ht').of_isAddHaarMeasure volume) hg hux hvx
 
-/-- **Products of locally `Lᵖ` sections** (Hölder's inequality). Let `Q : W × W' → W₂` be a smooth
-fibrewise bilinear map, and let `1 < r`, `p, q < ∞` with `1 / r = 1 / p + 1 / q`. If the
-distributional sections of the locally integrable sections `u` of `W` and `v` of `W'` are `L^p`
-and `L^q` near `x`, then the distributional section of `y ↦ Q y (u y) (v y)` is `L^r` near
-`x`. -/
+/-- *Products of locally $`L^p` sections* (Hölder's inequality). Let $`Q : W \times W' \to W_2` be a
+smooth fibrewise bilinear map, and let $`1 < r`, $`p, q < \infty` with $`1 / r = 1 / p + 1 / q`. If
+the distributional sections of the locally integrable sections {lean}`u` of {lean}`W` and {lean}`v`
+of {lean}`W'` are $`L^p` and $`L^q` near {lean}`x`, then the distributional section of
+$`y \mapsto Q(y)(u(y))(v(y))` is $`L^r` near {lean}`x`. -/
 theorem isLocallyMemSobolevAt_ofSection_bilin_zero {p q r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [Fact (1 ≤ r)] [p.HolderTriple q r] (hr : 1 < r) (hp_top : p ≠ (∞ : ℝ≥0∞))
     (hq_top : q ≠ (∞ : ℝ≥0∞))
@@ -205,11 +210,11 @@ theorem isLocallyMemSobolevAt_ofSection_bilin_zero {p q r : ℝ≥0∞} [Fact (1
     (fun _ _ _ _ _ ha hb hg ha' hb' ↦
       Distribution.isLocallyMemSobolevAt_ofFun_bilin_zero ha hb hg ha' hb') Q hu hv hux hvx
 
-/-- **Products of locally `H^{s,p}` sections of real order above the critical exponent.** Let
-`Q : W × W' → W₂` be a smooth fibrewise bilinear map, `1 < p < ∞` and `s` a real order with
-`s p > n`, where `n` is the dimension of `M`. If the distributional sections of the locally
-integrable sections `u` of `W` and `v` of `W'` are `H^{s,p}` near `x`, then so is the
-distributional section of `y ↦ Q y (u y) (v y)`. -/
+/-- *Products of locally $`H^{s,p}` sections of real order above the critical exponent.* Let
+$`Q : W \times W' \to W_2` be a smooth fibrewise bilinear map, $`1 < p < \infty` and {lean}`s` a
+real order with $`s p > n`, where $`n` is the dimension of {lean}`M`. If the distributional sections
+of the locally integrable sections {lean}`u` of {lean}`W` and {lean}`v` of {lean}`W'` are $`H^{s,p}`
+near {lean}`x`, then so is the distributional section of $`y \mapsto Q(y)(u(y))(v(y))`. -/
 theorem isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_mul {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] (hp : 1 < p) {s : ℝ} (hsp : (finrank ℝ E : ℝ) < s * p)
     (Q : Cₛ^∞⟮I; G →L[ℝ] G' →L[ℝ] G₂, fun x ↦ W x →L[ℝ] W' x →L[ℝ] W₂ x⟯)
@@ -224,10 +229,11 @@ theorem isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_mul {p : ℝ≥0}
       Distribution.isLocallyMemSobolevAt_ofFun_bilin_of_finrank_lt_mul hp hsp ha hb hg ha' hb')
     Q hu hv hux hvx
 
-/-- **Products of locally `H^s` sections above half the dimension.** Let `Q : W × W' → W₂` be a
-smooth fibrewise bilinear map and `n < 2 s`, where `n` is the dimension of `M`, for a real order
-`s`. If the distributional sections of the locally integrable sections `u` of `W` and `v` of `W'`
-are `H^s` near `x`, then so is the distributional section of `y ↦ Q y (u y) (v y)`. -/
+/-- *Products of locally $`H^s` sections above half the dimension.* Let $`Q : W \times W' \to W_2`
+be a smooth fibrewise bilinear map and $`n < 2 s`, where $`n` is the dimension of {lean}`M`, for a
+real order {lean}`s`. If the distributional sections of the locally integrable sections {lean}`u` of
+{lean}`W` and {lean}`v` of {lean}`W'` are $`H^s` near {lean}`x`, then so is the distributional
+section of $`y \mapsto Q(y)(u(y))(v(y))`. -/
 theorem isLocallyMemSobolevAt_ofSection_bilin_of_finrank_lt_two_mul {s : ℝ}
     (hs : finrank ℝ E < 2 * s)
     (Q : Cₛ^∞⟮I; G →L[ℝ] G' →L[ℝ] G₂, fun x ↦ W x →L[ℝ] W' x →L[ℝ] W₂ x⟯)

@@ -10,35 +10,44 @@ public import TauCeti.Geometry.Manifold.ContMDiff.Kronecker
 public import TauCeti.Geometry.Manifold.VectorBundle.CoordinateHom
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and holomorphic tensor-product cores
 
-The tensor product of two finite-rank `C^n` bundle cores is `C^n`, on the existing
-`FiniteRankBundleCore.tensor` carrier. Its transitions are Kronecker products of the original
-transitions in the fixed coordinates `Fin (a * b) → 𝕜`, indexed by `finProdFinEquiv`.
-In particular, over a complex manifold at regularity `∞`, this gives the holomorphic tensor
-product without changing the underlying continuous bundle.
+The tensor product of two finite-rank $`C^n` bundle cores is $`C^n`, on the existing
+{name (full := TauCeti.FiniteRankBundleCore.tensor)}`FiniteRankBundleCore.tensor` carrier. Its
+transitions are Kronecker products of the original transitions in the fixed coordinates
+{forward_lean}`Fin (a * b) → 𝕜`, indexed by {name}`finProdFinEquiv`. In particular, over a complex
+manifold at regularity $`\infty`, this gives the holomorphic tensor product without changing the
+underlying continuous bundle.
 
 Tensor products of bundle maps also preserve regularity, both in chart operators and on total
 spaces. The chart-operator statement needs no completeness; the total-space statement uses the
-finite-dimensional criterion for recovering smooth chart operators from smooth bundle maps.
-Identity and composition laws are those of the existing `tensorHom` bifunctor.
+finite-dimensional criterion for recovering smooth chart operators from smooth bundle maps. Identity
+and composition laws are those of the existing
+{name (full := TauCeti.FiniteRankBundleCore.tensorHom)}`tensorHom` bifunctor.
 
-Over a complete scalar field, `FiniteRankBundleCore.tensorTotalSpaceDiffeomorph` identifies the
-total space of `tensor A D` with the tensor-product bundle
-`fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x` (`ContMDiffVectorBundle.tensorProduct`), for every
-regularity `n` and without regularity of `A` or `D`. Its underlying homeomorphism is
-`FiniteRankBundleCore.tensorTotalSpaceHomeomorph`, given on every fibre by
-`FiniteRankBundleCore.tensorFiberEquiv`; in the charts induced by the charts of `A` and `D` it is a
-fixed linear isomorphism of model fibres. So when `A` and `D` are `C^n` (for `𝕜 = ℂ` and `n = ∞`,
-holomorphic), the `C^n` structure of the tensor core is that of the tensor-product bundle of
-their fibres.
+Over a complete scalar field,
+{forward (full := TauCeti.FiniteRankBundleCore.tensorTotalSpaceDiffeomorph)}`FiniteRankBundleCore.tensorTotalSpaceDiffeomorph`
+identifies the total space of $`\operatorname{tensor}(A, D)` with the tensor-product bundle
+$`x \mapsto \operatorname{Fiber}_A(x) \otimes_{\mathbb{k}} \operatorname{Fiber}_D(x)`
+({name}`ContMDiffVectorBundle.tensorProduct`), for every regularity $`n` and without regularity of
+$`A` or $`D`. Its underlying homeomorphism is
+{name (full := TauCeti.FiniteRankBundleCore.tensorTotalSpaceHomeomorph)}`FiniteRankBundleCore.tensorTotalSpaceHomeomorph`,
+given on every fibre by
+{name (full := TauCeti.FiniteRankBundleCore.tensorFiberEquiv)}`FiniteRankBundleCore.tensorFiberEquiv`;
+in the charts induced by the charts of $`A` and $`D` it is a fixed linear isomorphism of model
+fibres. So when $`A` and $`D` are $`C^n` (for $`\mathbb{k} = \mathbb{C}` and $`n = \infty`,
+holomorphic), the $`C^n` structure of the tensor core is that of the tensor-product bundle of their
+fibres.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, §3.
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, §3.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
 -/
 
 public section
@@ -52,7 +61,7 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   [TopologicalSpace HB] [ChartedSpace HB B] {I : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
 
-/-- Tensor products of finite-rank `C^n` cores are `C^n`. For complex scalars and `n = ∞`,
+/-- Tensor products of finite-rank $`C^n` cores are $`C^n`. For complex scalars and $`n = \infty`,
 this equips the shared tensor core with its holomorphic structure. -/
 instance isContMDiff_tensor (A D : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff I n] [D.core.IsContMDiff I n] :
@@ -66,7 +75,7 @@ instance isContMDiff_tensor (A D : FiniteRankBundleCore 𝕜 B)
 
 variable {A A' D D' : FiniteRankBundleCore 𝕜 B}
 
-/-- Tensoring bundle maps whose chart operators are `C^n` gives `C^n` chart operators on
+/-- Tensoring bundle maps whose chart operators are $`C^n` gives $`C^n` chart operators on
 all tensor chart intersections. Neither regularity of the cores nor completeness is needed. -/
 theorem contMDiffOn_inChartCoordinates_tensorHom (f : A ⟶ A') (g : D ⟶ D')
     (hf : ∀ i j, ContMDiffOn I 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin A'.rank → 𝕜)) n
@@ -84,7 +93,7 @@ theorem contMDiffOn_inChartCoordinates_tensorHom (f : A ⟶ A') (g : D ⟶ D')
   exact ((hf i j).mono (inter_subset_inter inter_subset_left inter_subset_left)).clm_kronecker
     ((hg i j).mono (inter_subset_inter inter_subset_right inter_subset_right))
 
-/-- Tensor products of `C^n` bundle maps between finite-rank `C^n` cores are `C^n` on total
+/-- Tensor products of $`C^n` bundle maps between finite-rank $`C^n` cores are $`C^n` on total
 spaces. In particular, tensor products of holomorphic bundle maps are holomorphic. -/
 theorem contMDiff_totalSpaceMap_tensorHom [CompleteSpace 𝕜]
     [A.core.IsContMDiff I n] [A'.core.IsContMDiff I n]
@@ -108,9 +117,9 @@ variable [CompleteSpace 𝕜] (A D : FiniteRankBundleCore 𝕜 B)
   [∀ x, TopologicalSpace (A.core.Fiber x ⊗[𝕜] D.core.Fiber x)]
   [∀ x, IsModuleTopology 𝕜 (A.core.Fiber x ⊗[𝕜] D.core.Fiber x)]
 
-/-- Reading the coordinates of the tensor core as tensors is `C^n` on total spaces, for every `n`
-and with no regularity assumption on `A` or `D`: in the induced charts it is a fixed linear
-isomorphism of model fibres. -/
+/-- Reading the coordinates of the tensor core as tensors is $`C^n` on total spaces, for every
+{lean}`n` and with no regularity assumption on {lean}`A` or {lean}`D`: in the induced charts it is a
+fixed linear isomorphism of model fibres. -/
 theorem contMDiff_tensorFiberEquiv :
     ContMDiff (I.prod 𝓘(𝕜, Fin (tensor A D).rank → 𝕜))
       (I.prod 𝓘(𝕜, ProjectiveTensor 𝕜 (Fin A.rank → 𝕜) (Fin D.rank → 𝕜))) n
@@ -128,11 +137,12 @@ theorem contMDiff_tensorFiberEquiv :
   filter_upwards [tensorFiberEquiv_inCoordinates_eventuallyEq A D p] with q hq
   exact hq.trans (congrFun (LinearMap.coe_toContinuousLinearMap' L) _).symm
 
-/-- The tensor core `tensor A D` and the tensor-product bundle
-`fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x` are `C^n` diffeomorphic over the identity of the
-base, by `tensorFiberEquiv` on every fibre, for every `n` and with no regularity assumption on `A`
-or `D`. Over a complex manifold with `n = ∞`, this identifies the holomorphic tensor product of
-holomorphic cores with the tensor-product bundle of their fibres. -/
+/-- The tensor core {lean}`tensor A D` and the tensor-product bundle
+{lean}`fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x` are $`C^n` diffeomorphic over the identity of the
+base, by {name}`tensorFiberEquiv` on every fibre, for every {lean}`n` and with no regularity
+assumption on {lean}`A` or {lean}`D`. Over a complex manifold with $`n = \infty`, this identifies
+the holomorphic tensor product of holomorphic cores with the tensor-product bundle of their fibres.
+-/
 noncomputable def tensorTotalSpaceDiffeomorph (I : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) :
     (tensor A D).core.TotalSpace ≃ₘ^n⟮I.prod 𝓘(𝕜, Fin (tensor A D).rank → 𝕜),
       I.prod 𝓘(𝕜, ProjectiveTensor 𝕜 (Fin A.rank → 𝕜) (Fin D.rank → 𝕜))⟯
@@ -140,7 +150,7 @@ noncomputable def tensorTotalSpaceDiffeomorph (I : ModelWithCorners 𝕜 EB HB) 
           (fun x ↦ A.core.Fiber x ⊗[𝕜] D.core.Fiber x) :=
   bundleDiffeomorph (tensorFiberEquiv A D) (contMDiff_tensorFiberEquiv (I := I) (n := n) A D)
 
-/-- The diffeomorphism has `tensorTotalSpaceHomeomorph` as underlying homeomorphism. -/
+/-- The diffeomorphism has {name}`tensorTotalSpaceHomeomorph` as underlying homeomorphism. -/
 @[simp]
 theorem tensorTotalSpaceDiffeomorph_toHomeomorph :
     (tensorTotalSpaceDiffeomorph A D I n).toHomeomorph = tensorTotalSpaceHomeomorph A D :=

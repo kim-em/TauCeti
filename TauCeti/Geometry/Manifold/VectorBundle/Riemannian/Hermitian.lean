@@ -11,17 +11,19 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Pullback.Average
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
 public import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # Smooth Hermitian metrics on complex bundles over real manifolds
 
-A real bundle metric becomes invariant under multiplication by `i` after averaging with its
-pullback by `i`. The original real and complex scalar actions and fibre topology are retained.
+A real bundle metric becomes invariant under multiplication by $`i` after averaging with its
+pullback by $`i`. The original real and complex scalar actions and fibre topology are retained.
 The invariant metric gives the native complex inner product with that same real norm.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §2.6.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §2.6.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   AMS (2012), Appendix C.
 -/
 
@@ -46,12 +48,12 @@ variable {X H B F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 local instance : VectorBundle ℝ F V := VectorBundle.restrictScalars ℝ ℂ F V
 
-/-- Average a real metric with its pullback by multiplication by `i`. -/
+/-- Average a real metric with its pullback by multiplication by $`i`. -/
 def hermitianAverage (g : ContMDiffRiemannianMetric IB n F V) :
     ContMDiffRiemannianMetric IB n F V :=
   g.pullbackAverage (fun x ↦ Complex.smulIEquiv (V x)) TauCeti.contMDiff_smulIEquiv_bundle
 
-/-- The averaged metric is the half-sum of the original metric and its `i`-translate. -/
+/-- The averaged metric is the half-sum of the original metric and its $`i`-translate. -/
 @[simp]
 theorem hermitianAverage_inner (g : ContMDiffRiemannianMetric IB n F V)
     (x : B) (v w : V x) :
@@ -59,7 +61,7 @@ theorem hermitianAverage_inner (g : ContMDiffRiemannianMetric IB n F V)
       2⁻¹ * (g.inner x v w + g.inner x (Complex.I • v) (Complex.I • w)) := by
   simp [hermitianAverage]
 
-/-- Multiplication by `i` preserves the averaged real metric. -/
+/-- Multiplication by $`i` preserves the averaged real metric. -/
 theorem hermitianAverage_inner_smul_I (g : ContMDiffRiemannianMetric IB n F V)
     (x : B) (v w : V x) :
     g.hermitianAverage.inner x (Complex.I • v) (Complex.I • w) =
@@ -67,7 +69,7 @@ theorem hermitianAverage_inner_smul_I (g : ContMDiffRiemannianMetric IB n F V)
   simpa [hermitianAverage] using g.pullbackAverage_inner_apply_apply _
     TauCeti.contMDiff_smulIEquiv_bundle (fun x v ↦ by simp [smul_smul]) x v w
 
-/-- A real metric is unchanged by Hermitian averaging exactly when it is already `i`-invariant. -/
+/-- A real metric is unchanged by Hermitian averaging exactly when it is already $`i`-invariant. -/
 theorem hermitianAverage_eq_self_iff (g : ContMDiffRiemannianMetric IB n F V) :
     g.hermitianAverage = g ↔
       ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w := by
@@ -80,7 +82,7 @@ theorem hermitianAverage_idempotent (g : ContMDiffRiemannianMetric IB n F V) :
     g.hermitianAverage.hermitianAverage = g.hermitianAverage :=
   g.pullbackAverage_pullbackAverage _ _ fun x v ↦ by simp [smul_smul]
 
-/-- The native complex inner product of an `i`-invariant real metric. Its norm and topology
+/-- The native complex inner product of an $`i`-invariant real metric. Its norm and topology
 are those of the original real metric, and its complex module is the caller's given module. -/
 -- Typeclass parents must reduce to the caller's module when native Submodule operators are used.
 @[expose, implicit_reducible]
@@ -128,7 +130,7 @@ theorem complexInnerProductSpace_toModule (g : ContMDiffRiemannianMetric IB n F 
   rfl
 
 omit [∀ x, ContinuousSMul ℝ (V x)] in
-/-- The Hermitian pairing has real part the real metric and imaginary part its `i`-rotation. -/
+/-- The Hermitian pairing has real part the real metric and imaginary part its $`i`-rotation. -/
 @[simp]
 theorem complexInnerProductSpace_inner (g : ContMDiffRiemannianMetric IB n F V)
     (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)
@@ -186,7 +188,7 @@ variable {X H B F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 local instance : VectorBundle ℝ F V := VectorBundle.restrictScalars ℝ ℂ F V
 
 /-- A finite-rank smooth complex bundle over a real σ-compact Hausdorff manifold admits a smooth
-real metric invariant under multiplication by `i`, hence a compatible Hermitian metric. -/
+real metric invariant under multiplication by $`i`, hence a compatible Hermitian metric. -/
 theorem exists_contMDiffRiemannianMetric_inner_smul_I {n : ℕ∞}
     [ContMDiffVectorBundle n F V IB] :
     ∃ g : ContMDiffRiemannianMetric IB n F V,

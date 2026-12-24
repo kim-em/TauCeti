@@ -15,32 +15,39 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Dual
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical connection on a trivial bundle
 
-Ordinary differentiation gives a connection on the trivial bundle `M × F`. It commutes with
-constant continuous linear maps `L : F → G` (`CovariantDerivative.trivial_comp_apply`), so, for
-instance, multiplication by `i` is parallel on `M × ℂ`. Combining it with a tangent connection
-through `CovariantDerivative.hom` gives the induced connection on fixed-coefficient covector
-fields. This allows comparison of covariant differentiation with the ordinary exterior
-derivative, without choosing a frame for the tangent bundle.
+Ordinary differentiation gives a connection on the trivial bundle $`M \times F`. It commutes with
+constant continuous linear maps $`L : F \to G` ({forward}`CovariantDerivative.trivial_comp_apply`),
+so, for instance, multiplication by $`i` is parallel on $`M \times \mathbb{C}`. Combining it with a
+tangent connection through
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom")}`CovariantDerivative.hom`
+gives the induced connection on fixed-coefficient covector fields. This allows comparison of
+covariant differentiation with the ordinary exterior derivative, without choosing a frame for the
+tangent bundle.
 
-On the trivial line bundle, every connection is `d + ω` for the connection form `ω = ∇ 1`
-(`CovariantDerivative.apply_eq_mvfderiv_add_smul_one`). On a Riemannian manifold, the connection
-`d + ⟪Y, ·⟫` (`CovariantDerivative.trivialAddInner`) has connection form metric-dual to a vector
-field `Y`; it is compatible with the standard fibre metric only for `Y = 0`
-(`CovariantDerivative.isMetricCompatible_trivialAddInner_iff`), where it is the flat connection
-`d`, which is metric for any inner product on the fibre
-(`CovariantDerivative.isMetricCompatible_trivial`). On the trivial complex line, a connection
-compatible with the real fibre metric commutes with multiplication by `i`
-(`CovariantDerivative.IsMetricCompatible.apply_I_smul`), and is therefore compatible with the
-standard Hermitian metric, `d⟪σ, τ⟫_ℂ = ⟪∇σ, τ⟫_ℂ + ⟪σ, ∇τ⟫_ℂ`
-(`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_complex`).
+On the trivial line bundle, every connection is $`d + \omega` for the connection form
+$`\omega = \nabla 1` ({forward}`CovariantDerivative.apply_eq_mvfderiv_add_smul_one`). On a
+Riemannian manifold, the connection $`d + \langle Y, \cdot \rangle`
+({forward}`CovariantDerivative.trivialAddInner`) has connection form metric-dual to a vector field
+$`Y`; it is compatible with the standard fibre metric only for $`Y = 0`
+({forward}`CovariantDerivative.isMetricCompatible_trivialAddInner_iff`), where it is the flat
+connection $`d`, which is metric for any inner product on the fibre
+({forward}`CovariantDerivative.isMetricCompatible_trivial`). On the trivial complex line, a
+connection compatible with the real fibre metric commutes with multiplication by $`i`
+({forward}`CovariantDerivative.IsMetricCompatible.apply_I_smul`), and is therefore compatible with
+the standard Hermitian metric,
+$`d\langle \sigma, \tau \rangle_{\mathbb{C}} = \langle \nabla\sigma, \tau \rangle_{\mathbb{C}} + \langle \sigma, \nabla\tau \rangle_{\mathbb{C}}`
+({forward}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_complex`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4
   (connections on trivial bundles and induced connections).
 -/
 
@@ -77,10 +84,11 @@ theorem trivial_apply (σ : M → F) (x : M) :
     trivial (I := I) F σ x = mvfderiv I σ x := (rfl)
 
 variable {F} in
-/-- **The flat connection commutes with constant linear maps.** For a section `t : M → F` of
-`M × F` differentiable at `x` and a fixed continuous linear map `L : F → G`, the flat connections
-`d` of `M × F` and `M × G` satisfy `d (L ∘ t) = L (d t)` at `x`. For `F = G = ℂ` over `ℝ` and `L`
-multiplication by `i`, this says that the complex structure of `M × ℂ` is parallel. -/
+/-- *The flat connection commutes with constant linear maps.* For a section $`t : M \to F` of
+$`M \times F` differentiable at {lean}`x` and a fixed continuous linear map $`L : F \to G`, the flat
+connections $`d` of $`M \times F` and $`M \times G` satisfy $`d(L \circ t) = L(d(t))` at {lean}`x`.
+For $`F = G = \mathbb{C}` over $`\mathbb{R}` and {lean}`L` multiplication by $`i`, this says that
+the complex structure of $`M \times \mathbb{C}` is parallel. -/
 theorem trivial_comp_apply {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {t : Π x : M, Bundle.Trivial M F x} {x : M}
     (ht : MDifferentiableAt I (I.prod 𝓘(𝕜, F))
@@ -99,10 +107,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ∞ω}
 
-/-- The canonical connection on a real trivial bundle is `C^n` on every open set: it sends
-sections which are `C^(n + 1)` there to derivatives which are `C^n` there. Unlike
-`CovariantDerivative.contMDiffCovariantDerivativeOn_of_isOpen`, this needs no Hausdorff
-hypothesis, since the derivative of a section at a point only depends on the section near it. -/
+/-- The canonical connection on a real trivial bundle is $`C^n` on every open set: it sends sections
+which are $`C^{n + 1}` there to derivatives which are $`C^n` there. Unlike
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity")}`CovariantDerivative.contMDiffCovariantDerivativeOn_of_isOpen`,
+this needs no Hausdorff hypothesis, since the derivative of a section at a point only depends on the
+section near it. -/
 theorem contMDiffCovariantDerivativeOn_trivial {u : Set M} (hu : IsOpen u) :
     ContMDiffCovariantDerivativeOn F n (trivial (I := I) (M := M) F).toFun u where
   contMDiff {σ} hσ x hx := by
@@ -111,7 +120,7 @@ theorem contMDiffCovariantDerivativeOn_trivial {u : Set M} (hu : IsOpen u) :
         Trivial.trivialization_apply] using hσ.contMDiffAt (hu.mem_nhds hx)
     exact hf.contMDiffAt_totalSpaceMk_mvfderiv.contMDiffWithinAt
 
-/-- The canonical connection on a real trivial bundle is `C^n` at every regularity order. -/
+/-- The canonical connection on a real trivial bundle is $`C^n` at every regularity order. -/
 instance : ContMDiffCovariantDerivative (trivial (I := I) (M := M) F) n where
   contMDiff := contMDiffCovariantDerivativeOn_trivial isOpen_univ
 
@@ -127,9 +136,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Connections on the trivial line.** Every connection on the trivial line bundle is
-`d + ω` with the connection form `ω = ∇ 1`: on a section `σ` differentiable at `x`,
-`∇ σ x = dσ_x + σ x ∇ 1 x`. -/
+/-- *Connections on the trivial line.* Every connection on the trivial line bundle is $`d + \omega`
+with the connection form $`\omega = \nabla 1`: on a section {lean}`σ` differentiable at {lean}`x`,
+$`\nabla \sigma(x) = d\sigma_x + \sigma(x) \nabla 1(x)`. -/
 theorem apply_eq_mvfderiv_add_smul_one (cov : CovariantDerivative I ℝ (Bundle.Trivial M ℝ))
     {σ : M → ℝ} {x : M} (hσ : MDifferentiableAt I 𝓘(ℝ) σ x) :
     cov σ x = mvfderiv I σ x + σ x • cov (1 : M → ℝ) x := by
@@ -143,9 +152,9 @@ theorem apply_eq_mvfderiv_add_smul_one (cov : CovariantDerivative I ℝ (Bundle.
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply]
   exact mul_one _
 
-/-- The canonical connection `d` on a trivial bundle whose fibre is a finite-dimensional real
+/-- The canonical connection $`d` on a trivial bundle whose fibre is a finite-dimensional real
 inner product space is compatible with the constant fibre metric:
-`d⟪σ, τ⟫ = ⟪dσ, τ⟫ + ⟪σ, dτ⟫`. -/
+$`d\langle \sigma, \tau \rangle = \langle d\sigma, \tau \rangle + \langle \sigma, d\tau \rangle`. -/
 theorem isMetricCompatible_trivial [IsManifold I 1 M] {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] :
     (trivial (I := I) (M := M) F).IsMetricCompatible := by
@@ -154,11 +163,12 @@ theorem isMetricCompatible_trivial [IsManifold I 1 M] {F : Type*} [NormedAddComm
   simpa only [trivial_apply] using TauCeti.mvfderiv_inner_apply (𝕜 := ℝ)
     (Trivial.mdifferentiableAt_section_iff.1 hσ) (Trivial.mdifferentiableAt_section_iff.1 hτ) (X x)
 
-/-- **Metric connections on the trivial complex line commute with `i`.** A connection on the
-trivial line `M × ℂ` which is compatible with the standard real fibre metric `Re (conj z w)`
-satisfies `∇ (i σ) = i ∇ σ` on sections differentiable at the point: its connection form, the
-value of `∇` on constant sections, is skew-adjoint on the real plane `ℂ`, hence multiplication by
-an imaginary number. -/
+/-- *Metric connections on the trivial complex line commute with $`i`.* A connection on the trivial
+line $`M \times \mathbb{C}` which is compatible with the standard real fibre metric
+$`\operatorname{Re}(\operatorname{conj}(z, w))` satisfies $`\nabla (i \sigma) = i \nabla \sigma` on
+sections differentiable at the point: its connection form, the value of $`\nabla` on constant
+sections, is skew-adjoint on the real plane $`\mathbb{C}`, hence multiplication by an imaginary
+number. -/
 theorem IsMetricCompatible.apply_I_smul
     {cov : CovariantDerivative I ℂ (Bundle.Trivial M ℂ)} (hcov : cov.IsMetricCompatible)
     {σ : M → ℂ} {x : M} (hσ : MDifferentiableAt I 𝓘(ℝ, ℂ) σ x) (v : TangentSpace I x) :
@@ -205,11 +215,14 @@ theorem IsMetricCompatible.apply_I_smul
   linear_combination
     (-((σ x).im * cov (fun _ ↦ 1) x v + mvfderiv I (fun y ↦ (σ y).im) x v)) * Complex.I_sq
 
-/-- **Hermitian connections on the trivial complex line.** A connection on the trivial line
-`M × ℂ` which is compatible with the standard real fibre metric `Re (conj z w)` is compatible with
-the standard Hermitian metric `conj z w`: `d⟪σ, τ⟫_ℂ = ⟪∇σ, τ⟫_ℂ + ⟪σ, ∇τ⟫_ℂ`. The real part of
-this identity is metric compatibility, and its imaginary part is metric compatibility for the pair
-`(i σ, τ)`, since `∇` commutes with `i` (`CovariantDerivative.IsMetricCompatible.apply_I_smul`). -/
+/-- *Hermitian connections on the trivial complex line.* A connection on the trivial line
+$`M \times \mathbb{C}` which is compatible with the standard real fibre metric
+$`\operatorname{Re}(\operatorname{conj}(z, w))` is compatible with the standard Hermitian metric
+$`\operatorname{conj}(z, w)`:
+$`d\langle \sigma, \tau \rangle_{\mathbb{C}} = \langle \nabla\sigma, \tau \rangle_{\mathbb{C}} + \langle \sigma, \nabla\tau \rangle_{\mathbb{C}}`.
+The real part of this identity is metric compatibility, and its imaginary part is metric
+compatibility for the pair $`(i \sigma, \tau)`, since $`\nabla` commutes with $`i`
+({name}`CovariantDerivative.IsMetricCompatible.apply_I_smul`). -/
 theorem IsMetricCompatible.mvfderiv_inner_complex
     {cov : CovariantDerivative I ℂ (Bundle.Trivial M ℂ)} (hcov : cov.IsMetricCompatible)
     {σ τ : M → ℂ} {x : M}
@@ -239,10 +252,12 @@ theorem IsMetricCompatible.mvfderiv_inner_complex
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The connection `d + ⟪Y, ·⟫` on the trivial line bundle, whose connection form is the one-form
-metric-dual to the vector field `Y`: `∇ σ = dσ + σ ⟪Y, ·⟫`
-(`CovariantDerivative.trivialAddInner_apply`). Every connection on the trivial line agrees with
-one of these on differentiable sections (`CovariantDerivative.apply_eq_mvfderiv_add_smul_one`). -/
+/-- The connection $`d + \langle Y, \cdot \rangle` on the trivial line bundle, whose connection form
+is the one-form metric-dual to the vector field {lean}`Y`:
+$`\nabla \sigma = d\sigma + \sigma \langle Y, \cdot \rangle`
+({forward}`CovariantDerivative.trivialAddInner_apply`). Every connection on the trivial line agrees
+with one of these on differentiable sections
+({name}`CovariantDerivative.apply_eq_mvfderiv_add_smul_one`). -/
 def trivialAddInner (Y : Π x : M, TangentSpace I x) :
     CovariantDerivative I ℝ (Bundle.Trivial M ℝ) :=
   (trivial ℝ).addOneForm fun x ↦ ContinuousLinearMap.toSpanSingleton ℝ (innerSL ℝ (Y x))
@@ -253,13 +268,13 @@ theorem trivialAddInner_apply (Y : Π x : M, TangentSpace I x) (σ : M → ℝ) 
   rw [trivialAddInner, addOneForm_apply, trivial_apply,
     ContinuousLinearMap.toSpanSingleton_apply]
 
-/-- For `Y = 0`, `d + ⟪Y, ·⟫` is the flat connection `d`. -/
+/-- For $`Y = 0`, $`d + \langle Y, \cdot \rangle` is the flat connection $`d`. -/
 @[simp]
 theorem trivialAddInner_zero : trivialAddInner (0 : Π x : M, TangentSpace I x) = trivial ℝ := by
   ext σ x : 3
   rw [trivialAddInner_apply, trivial_apply, Pi.zero_apply, map_zero, smul_zero, add_zero]
 
-/-- The connection form of `d + ⟪Y, ·⟫` is `⟪Y, ·⟫`. -/
+/-- The connection form of $`d + \langle Y, \cdot \rangle` is $`\langle Y, \cdot \rangle`. -/
 theorem trivialAddInner_one (Y : Π x : M, TangentSpace I x) (x : M) :
     trivialAddInner Y (1 : M → ℝ) x = innerSL ℝ (Y x) := by
   rw [trivialAddInner_apply, Pi.one_def, mvfderiv_const, zero_add]
@@ -267,8 +282,9 @@ theorem trivialAddInner_one (Y : Π x : M, TangentSpace I x) (x : M) :
 
 variable [IsManifold I ∞ M]
 
-/-- The connection `d + ⟪Y, ·⟫` is compatible with the standard fibre metric of the trivial line
-bundle exactly when `Y = 0`: on a line, the only skew-adjoint connection form is zero. -/
+/-- The connection $`d + \langle Y, \cdot \rangle` is compatible with the standard fibre metric of
+the trivial line bundle exactly when $`Y = 0`: on a line, the only skew-adjoint connection form is
+zero. -/
 theorem isMetricCompatible_trivialAddInner_iff (Y : Π x : M, TangentSpace I x) :
     (trivialAddInner Y).IsMetricCompatible ↔ Y = 0 := by
   rw [isMetricCompatible_iff]
@@ -291,7 +307,7 @@ theorem isMetricCompatible_trivialAddInner_iff (Y : Π x : M, TangentSpace I x) 
 variable [FiniteDimensional ℝ E]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The connection `d + ⟪Y, ·⟫` is smooth for a smooth vector field `Y`. -/
+/-- The connection $`d + \langle Y, \cdot \rangle` is smooth for a smooth vector field {lean}`Y`. -/
 instance (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContMDiffCovariantDerivative (trivialAddInner (Y : Π x : M, TangentSpace I x)) ∞ where
   contMDiff.contMDiff {σ} hσ := by

@@ -11,59 +11,63 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Degree
 import TauCeti.LinearAlgebra.Orientation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler number as a signed count of transverse zeros
 
-Let `M` be a boundaryless manifold of dimension `n + 1`, modelled on a real inner product space
-`X` and oriented by a smooth orientation `oM`, and let `E → M` be a real vector bundle of rank
-`n + 1` with orientation `o`. At a zero `z` of a section `s` which is differentiable at `z` and
-whose linearization `Dₛ(z) : T_z M → E_z` (`TauCeti.sectionLinearization`) is invertible, the local
-index of `s` (`TauCeti.VectorBundleOrientation.sectionIndex`, with respect to the homological
-orientation of `oM`) is the orientation sign of `Dₛ(z)`: it is `1` if `Dₛ(z)` carries the
-orientation of `T_z M` to that of `E_z`, and `-1` otherwise.
+Let $`M` be a boundaryless manifold of dimension $`n + 1`, modelled on a real inner product space
+$`X` and oriented by a smooth orientation $`oM`, and let $`E \to M` be a real vector bundle of rank
+$`n + 1` with orientation $`o`. At a zero $`z` of a section $`s` which is differentiable at $`z` and
+whose linearization $`D_s(z) : T_z M \to E_z` ({name}`TauCeti.sectionLinearization`) is invertible,
+the local index of $`s` ({name}`TauCeti.VectorBundleOrientation.sectionIndex`, with respect to the
+homological orientation of $`oM`) is the orientation sign of $`D_s(z)`: it is $`1` if $`D_s(z)`
+carries the orientation of $`T_z M` to that of $`E_z`, and $`-1` otherwise.
 
 Combined with the sum-of-local-indices formula
-`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`, this
-evaluates the Euler class of `E` on the fundamental class of a compact `M` as the signed count of
+{name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`, this
+evaluates the Euler class of $`E` on the fundamental class of a compact $`M` as the signed count of
 the zeros of a continuous section with finitely many zeros, all transverse. Such sections
 exist when the bundle is smooth
-(`TauCeti.exists_contMDiffSection_regular_finite_zero_of_finrank_eq`).
+({name}`TauCeti.exists_contMDiffSection_regular_finite_zero_of_finrank_eq`).
 
-The proof reads the section in the preferred chart `φ` at `z`, composed with the linear
-equivalence `Λ = e_z ∘ Dₛ(z) : X ≃ F` given by the linearization followed by the preferred
-trivialization `e` at `z`. In these coordinates the section has derivative the identity at the
-image of `z`, so `TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt`
-computes the local index as `1`, once the coordinate chart `Λ ∘ φ` is known to carry the local
-orientation of `oM` at `z` to the local orientation of `F` selected by the orientation that `e`
-reads on the fibres near `z`. That follows from the description of the homological orientation of
-`oM` by oriented charts (`TauCeti.localOrientationOfManifoldOrientation_eq`) and from the
+The proof reads the section in the preferred chart $`\varphi` at $`z`, composed with the linear
+equivalence $`\Lambda = e_z \circ D_s(z) : X \simeq F` given by the linearization followed by the
+preferred trivialization $`e` at $`z`. In these coordinates the section has derivative the identity
+at the image of $`z`, so
+{name}`TauCeti.VectorBundleOrientation.sectionIndex_eq_sign_det_of_hasFDerivAt` computes the local
+index as $`1`, once the coordinate chart $`\Lambda \circ \varphi` is known to carry the local
+orientation of $`oM` at $`z` to the local orientation of $`F` selected by the orientation that $`e`
+reads on the fibres near $`z`. That follows from the description of the homological orientation of
+$`oM` by oriented charts ({name}`TauCeti.localOrientationOfManifoldOrientation_eq`) and from the
 transport of the local orientation selected by an oriented chart along a linear equivalence
-(`OpenPartialHomeomorph.localHomologyMap_chart_localOrientationOfOrientedChart`).
+({name}`OpenPartialHomeomorph.localHomologyMap_chart_localOrientationOfOrientedChart`).
 
 ## Main results
 
-* `TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_one` and
-  `TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_neg_one`: at a zero
-  with invertible linearization, the local index is `1` or `-1` according as the linearization
-  preserves or reverses the orientations;
-  `TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_ite` combines them at
-  a zero with surjective linearization.
-* `TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sign`: on a compact
-  manifold, the Euler class evaluated on the fundamental class is the signed count of the zeros of
-  a continuous section with finitely many zeros, all transverse.
-* `TauCeti.VectorBundleOrientation.exists_contMDiffSection_eulerClass_eq_sum_sign`:
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_one` and
+  {forward}`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_neg_one`: at a
+  zero with invertible linearization, the local index is $`1` or $`-1` according as the
+  linearization preserves or reverses the orientations;
+  {forward}`TauCeti.VectorBundleOrientation.sectionIndex_toHomologicalOrientation_eq_ite` combines
+  them at a zero with surjective linearization.
+* {forward}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sign`: on a
+  compact manifold, the Euler class evaluated on the fundamental class is the signed count of the
+  zeros of a continuous section with finitely many zeros, all transverse.
+* {forward}`TauCeti.VectorBundleOrientation.exists_contMDiffSection_eulerClass_eq_sum_sign`:
   a smooth oriented bundle of rank the dimension of a compact oriented manifold has a smooth section
   with finitely many zeros, all transverse, whose signed count is the Euler number.
-* `TauCeti.VectorBundleOrientation.sectionIndex_eq_of_linearization_comp_eq`: transverse zeros
-  whose linearizations are intertwined by orientation-preserving tangent and fibre equivalences
-  have equal local index.
+* {forward}`TauCeti.VectorBundleOrientation.sectionIndex_eq_of_linearization_comp_eq`: transverse
+  zeros whose linearizations are intertwined by orientation-preserving tangent and fibre
+  equivalences have equal local index.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11 and Problem 11-C.
-* G. E. Bredon, *Topology and Geometry*, Graduate Texts in Mathematics 139, Springer (1993),
+* G. E. Bredon, _Topology and Geometry_, Graduate Texts in Mathematics 139, Springer (1993),
   Chapter VI, §12.
 -/
 
@@ -90,11 +94,12 @@ variable {X M : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDi
   (oM : Manifold.Orientation 𝓘(ℝ, X) M (Fin (n + 1))) {s : ∀ x, E x}
   (hs : Continuous fun x ↦ TotalSpace.mk' F x (s x))
 
-/-- **The local index at an orientation-preserving transverse zero is `1`.** Let `z` be a zero of
-a section `s` of an oriented bundle `E` of rank `n + 1` over a manifold oriented by `oM`, at which
-`s` is differentiable with invertible linearization `D : T_z M ≃ E_z`. If `D` carries the
-orientation of `T_z M` to that of the fibre `E_z`, then the local index of `s` at `z`, with
-respect to the homological orientation of `oM`, is `1`. -/
+/-- *The local index at an orientation-preserving transverse zero is $`1`.* Let {lean}`z` be a zero
+of a section {lean}`s` of an oriented bundle {lean}`E` of rank $`n + 1` over a manifold oriented by
+{lean}`oM`, at which {lean}`s` is differentiable with invertible linearization
+$`D : T_z M \simeq E_z`. If {lean}`D` carries the orientation of $`T_z M` to that of the fibre
+$`E_z`, then the local index of {lean}`s` at {lean}`z`, with respect to the homological orientation
+of {lean}`oM`, is $`1`. -/
 theorem sectionIndex_toHomologicalOrientation_eq_one {z : M} (hz : s z = 0)
     (hsd : MDifferentiableAt 𝓘(ℝ, X) (𝓘(ℝ, X).prod 𝓘(ℝ, F))
       (fun x ↦ TotalSpace.mk' F x (s x)) z)
@@ -161,10 +166,10 @@ theorem sectionIndex_toHomologicalOrientation_eq_one {z : M} (hz : s z = 0)
   rw [sectionIndex_eq_sign_det_of_hasFDerivAt o hF _ hs e φ hUo hzU hUz hz hUe hUφ ho' hφ hA
     (by rw [hdet]; exact one_ne_zero), hdet, sign_one, SignType.coe_one]
 
-/-- **The local index at an orientation-reversing transverse zero is `-1`.** At a zero `z` of `s`
-where `s` is differentiable with invertible linearization `D : T_z M ≃ E_z` carrying the
-orientation of `T_z M` to the opposite of that of `E_z`, the local index of `s` at `z`, with respect
-to the homological orientation of `oM`, is `-1`. -/
+/-- *The local index at an orientation-reversing transverse zero is $`-1`.* At a zero {lean}`z` of
+{lean}`s` where {lean}`s` is differentiable with invertible linearization $`D : T_z M \simeq E_z`
+carrying the orientation of $`T_z M` to the opposite of that of $`E_z`, the local index of {lean}`s`
+at {lean}`z`, with respect to the homological orientation of {lean}`oM`, is $`-1`. -/
 theorem sectionIndex_toHomologicalOrientation_eq_neg_one {z : M} (hz : s z = 0)
     (hsd : MDifferentiableAt 𝓘(ℝ, X) (𝓘(ℝ, X).prod 𝓘(ℝ, F))
       (fun x ↦ TotalSpace.mk' F x (s x)) z)
@@ -179,10 +184,11 @@ theorem sectionIndex_toHomologicalOrientation_eq_neg_one {z : M} (hz : s z = 0)
   omega
 
 open Classical in
-/-- **The local index at a transverse zero is the orientation sign of the linearization.** At a
-zero `z` of `s` where `s` is differentiable with surjective linearization `T_z M → E_z` (hence an
-isomorphism, the dimensions being equal), the local index of `s` at `z` is `1` if the linearization
-carries the orientation of `T_z M` to that of `E_z`, and `-1` otherwise. -/
+/-- *The local index at a transverse zero is the orientation sign of the linearization.* At a zero
+{lean}`z` of {lean}`s` where {lean}`s` is differentiable with surjective linearization
+$`T_z M \to E_z` (hence an isomorphism, the dimensions being equal), the local index of {lean}`s` at
+{lean}`z` is $`1` if the linearization carries the orientation of $`T_z M` to that of $`E_z`, and
+$`-1` otherwise. -/
 theorem sectionIndex_toHomologicalOrientation_eq_ite {z : M} (hz : s z = 0)
     (hsd : MDifferentiableAt 𝓘(ℝ, X) (𝓘(ℝ, X).prod 𝓘(ℝ, F))
       (fun x ↦ TotalSpace.mk' F x (s x)) z)
@@ -209,12 +215,12 @@ theorem sectionIndex_toHomologicalOrientation_eq_ite {z : M} (hz : s z = 0)
 
 include hs in
 open Classical in
-/-- **The Euler number is the signed count of transverse zeros.** Let `M` be a compact boundaryless
-manifold of dimension `n + 1` oriented by `oM`, and `E → M` a real vector bundle of rank `n + 1`
-oriented by `o`. For a section `s` with finitely many zeros, differentiable at each of them with
-surjective linearization, the Euler class of `E` evaluated on the fundamental class of `M` is the
-number of zeros at which the linearization `T_z M → E_z` preserves the orientations minus the
-number at which it reverses them. -/
+/-- *The Euler number is the signed count of transverse zeros.* Let {lean}`M` be a compact
+boundaryless manifold of dimension $`n + 1` oriented by {lean}`oM`, and $`E \to M` a real vector
+bundle of rank $`n + 1` oriented by {lean}`o`. For a section {lean}`s` with finitely many zeros,
+differentiable at each of them with surjective linearization, the Euler class of {lean}`E` evaluated
+on the fundamental class of {lean}`M` is the number of zeros at which the linearization
+$`T_z M \to E_z` preserves the orientations minus the number at which it reverses them. -/
 theorem evalFundamentalClass_eulerClass_eq_sum_sign [CompactSpace M]
     (hsd : ∀ z, s z = 0 → MDifferentiableAt 𝓘(ℝ, X) (𝓘(ℝ, X).prod 𝓘(ℝ, F))
       (fun x ↦ TotalSpace.mk' F x (s x)) z)
@@ -232,12 +238,12 @@ theorem evalFundamentalClass_eulerClass_eq_sum_sign [CompactSpace M]
   exact sectionIndex_toHomologicalOrientation_eq_ite hX o hF oM hs hz0 (hsd z hz0) (hreg z hz0)
 
 open Classical in
-/-- **The Euler number is a signed count of zeros of a smooth section.** Let `M` be a compact
-boundaryless smooth manifold of dimension `n + 1` oriented by `oM`, and `E → M` a smooth real vector
-bundle of rank `n + 1` oriented by `o`. Then `E` has a smooth section with finitely many zeros, at
-each of which the linearization `T_z M → E_z` is an isomorphism, and the Euler class of `E`
-evaluated on the fundamental class of `M` is the number of zeros at which the linearization
-preserves the orientations minus the number at which it reverses them. -/
+/-- *The Euler number is a signed count of zeros of a smooth section.* Let {lean}`M` be a compact
+boundaryless smooth manifold of dimension $`n + 1` oriented by {lean}`oM`, and $`E \to M` a smooth
+real vector bundle of rank $`n + 1` oriented by {lean}`o`. Then {lean}`E` has a smooth section with
+finitely many zeros, at each of which the linearization $`T_z M \to E_z` is an isomorphism, and the
+Euler class of {lean}`E` evaluated on the fundamental class of {lean}`M` is the number of zeros at
+which the linearization preserves the orientations minus the number at which it reverses them. -/
 theorem exists_contMDiffSection_eulerClass_eq_sum_sign [CompactSpace M] [IsManifold 𝓘(ℝ, X) ∞ M]
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F E 𝓘(ℝ, X)] :
     ∃ (s : ContMDiffSection 𝓘(ℝ, X) F ∞ E) (hZ : {x | s x = 0}.Finite),

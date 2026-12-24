@@ -11,48 +11,62 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Externa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Pairing
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Riemannian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The external tensor product of metric connections is metric
 
-Let `∇¹` be a connection on a real vector bundle `V` over `M` and `∇²` one on a real vector bundle
-`W` over `N`, whose fibres are finite-dimensional inner product spaces with `C¹` fibre metrics.
-Give the fibres `V x ⊗ W y` of the external tensor product `V ⊠ W` over `M × N` the tensor product
-metric `⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫` (`TauCeti.ExternalTensor.instInnerProductSpace`). If
-`∇¹` and `∇²` are metric, then so is their external tensor product `∇¹ ⊠ ∇²`
-(`CovariantDerivative.IsMetricCompatible.externalTensor`). This supplies the metric compatibility
-hypothesis of `CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian` for
-`V ⊠ W`. Applying that theorem also needs a boundaryless, sigma-compact base `M × N` carrying a
-smooth Riemannian metric, for example `Bundle.ContMDiffRiemannianMetric.prodTangentSpace`, and
-its Levi-Civita connection.
+Let $`\nabla^1` be a connection on a real vector bundle $`V` over $`M` and $`\nabla^2` one on a real
+vector bundle $`W` over $`N`, whose fibres are finite-dimensional inner product spaces with $`C^1`
+fibre metrics. Give the fibres $`V x \otimes W y` of the external tensor product $`V \boxtimes W`
+over $`M \times N` the tensor product metric
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle`
+({name}`TauCeti.ExternalTensor.instInnerProductSpace`). If $`\nabla^1` and $`\nabla^2` are metric,
+then so is their external tensor product $`\nabla^1 \boxtimes \nabla^2`
+({forward}`CovariantDerivative.IsMetricCompatible.externalTensor`). This supplies the metric
+compatibility hypothesis of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.DifferentialOperator")}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothRoughLaplacian`
+for $`V \boxtimes W`. Applying that theorem also needs a boundaryless, sigma-compact base
+$`M \times N` carrying a smooth Riemannian metric, for example
+{name}`Bundle.ContMDiffRiemannianMetric.prodTangentSpace`, and its Levi-Civita connection.
 
-The defect `(X, σ, τ) ↦ X⟪σ, τ⟫ - ⟪∇_X σ, τ⟫ - ⟪σ, ∇_X τ⟫` of metric compatibility is tensorial
-(`CovariantDerivative.derivMetricTensor`), so it is determined by its values on the pure tensors
-`v ⊗ w` and `v' ⊗ w'` of each fibre. For arbitrary connections these values are
-`D¹(v, v', X₁) ⟪w, w'⟫ + ⟪v, v'⟫ D²(w, w', X₂)` at `X = (X₁, X₂)`, where `D¹` and `D²` are the
-defects of `∇¹` and `∇²` (`CovariantDerivative.derivMetricTensor_externalTensor_tmul`). Indeed,
-evaluate the defects on the sections `σ(x, y) = s(x) ⊗ t(y)` and `τ(x, y) = s'(x) ⊗ t'(y)` built
-from sections `s`, `s'` of `V` and `t`, `t'` of `W` through the given vectors. The function
-`⟪σ, τ⟫(x, y) = ⟪s, s'⟫(x) ⟪t, t'⟫(y)` has derivative `X₁⟪s, s'⟫ ⟪t, t'⟫ + ⟪s, s'⟫ X₂⟪t, t'⟫`
-along `X`, and the Leibniz rule `(∇¹ ⊠ ∇²)_X σ = ∇¹_{X₁} s ⊗ t + s ⊗ ∇²_{X₂} t`
-(`CovariantDerivative.externalTensor_tmul_apply`) expands `⟪∇_X σ, τ⟫ + ⟪σ, ∇_X τ⟫` into the same
-expression with the derivatives of `⟪s, s'⟫` and `⟪t, t'⟫` replaced by the corresponding terms for
-`∇¹` and `∇²`.
+The defect
+$`(X, \sigma, \tau) \mapsto X\langle \sigma, \tau \rangle - \langle \nabla_X \sigma, \tau \rangle - \langle \sigma, \nabla_X \tau \rangle`
+of metric compatibility is tensorial ({name}`CovariantDerivative.derivMetricTensor`), so it is
+determined by its values on the pure tensors $`v \otimes w` and $`v' \otimes w'` of each fibre. For
+arbitrary connections these values are
+$`D^1(v, v', X_1) \langle w, w' \rangle + \langle v, v' \rangle D^2(w, w', X_2)` at
+$`X = (X_1, X_2)`, where $`D^1` and $`D^2` are the defects of $`\nabla^1` and $`\nabla^2`
+({forward}`CovariantDerivative.derivMetricTensor_externalTensor_tmul`). Indeed, evaluate the defects
+on the sections $`\sigma(x, y) = s(x) \otimes t(y)` and $`\tau(x, y) = s'(x) \otimes t'(y)` built
+from sections $`s`, $`s'` of $`V` and $`t`, $`t'` of $`W` through the given vectors. The function
+$`\langle \sigma, \tau \rangle(x, y) = \langle s, s' \rangle(x) \langle t, t' \rangle(y)` has
+derivative
+$`X_1\langle s, s' \rangle \langle t, t' \rangle + \langle s, s' \rangle X_2\langle t, t' \rangle`
+along $`X`, and the Leibniz rule
+$`(\nabla^1 \boxtimes \nabla^2)_X \sigma = \nabla^1_{X_1} s \otimes t + s \otimes \nabla^2_{X_2} t`
+({name}`CovariantDerivative.externalTensor_tmul_apply`) expands
+$`\langle \nabla_X \sigma, \tau \rangle + \langle \sigma, \nabla_X \tau \rangle` into the same
+expression with the derivatives of $`\langle s, s' \rangle` and $`\langle t, t' \rangle` replaced by
+the corresponding terms for $`\nabla^1` and $`\nabla^2`.
 
 ## Main results
 
-* `CovariantDerivative.derivMetricTensor_externalTensor_tmul`: the defect of metric compatibility
-  of `∇¹ ⊠ ∇²` on pure tensors, in terms of the defects of `∇¹` and `∇²`.
-* `CovariantDerivative.IsMetricCompatible.externalTensor`: the external tensor product of metric
-  connections is metric for the tensor product metric.
-* `CovariantDerivative.innerCovariantDerivative_externalTensor_tmul`: for the product metric on
-  `M × N`, the pointwise energy of pure tensors is
-  `⟪∇(s ⊗ t), ∇(s' ⊗ t')⟫ = ⟪∇s, ∇s'⟫ ⟪t, t'⟫ + ⟪s, s'⟫ ⟪∇t, ∇t'⟫`, computed in an orthonormal basis
-  of `T(M × N)` made of orthonormal bases of the two factors.
+* {forward}`CovariantDerivative.derivMetricTensor_externalTensor_tmul`: the defect of metric
+  compatibility of $`\nabla^1 \boxtimes \nabla^2` on pure tensors, in terms of the defects of
+  $`\nabla^1` and $`\nabla^2`.
+* {forward}`CovariantDerivative.IsMetricCompatible.externalTensor`: the external tensor product of
+  metric connections is metric for the tensor product metric.
+* {forward}`CovariantDerivative.innerCovariantDerivative_externalTensor_tmul`: for the product
+  metric on $`M \times N`, the pointwise energy of pure tensors is
+  $`\langle \nabla(s \otimes t), \nabla(s' \otimes t') \rangle = \langle \nabla s, \nabla s' \rangle \langle t, t' \rangle + \langle s, s' \rangle \langle \nabla t, \nabla t' \rangle`,
+  computed in an orthonormal basis of $`T(M \times N)` made of orthonormal bases of the two factors.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 5
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 5
   (metric connections, and the connections they induce on tensor bundles).
 -/
 
@@ -79,10 +93,13 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [ContMDiffVectorBundle 1 G W J] [IsContMDiffRiemannianBundle J 1 G W]
   (cov₁ : CovariantDerivative I F V) (cov₂ : CovariantDerivative J G W)
 
-/-- **The defect of metric compatibility of `∇¹ ⊠ ∇²` on pure tensors.** The tensor
-`(X, σ, τ) ↦ X⟪σ, τ⟫ - ⟪∇_X σ, τ⟫ - ⟪σ, ∇_X τ⟫` of the external tensor product connection, at
-`v ⊗ w`, `v' ⊗ w'` and `X = (X₁, X₂)`, is `D¹(v, v', X₁) ⟪w, w'⟫ + ⟪v, v'⟫ D²(w, w', X₂)`, where
-`D¹` and `D²` are the corresponding tensors of `∇¹` and `∇²`. -/
+/-- *The defect of metric compatibility of $`\nabla^1 \boxtimes \nabla^2` on pure tensors.* The
+tensor
+$`(X, \sigma, \tau) \mapsto X\langle \sigma, \tau \rangle - \langle \nabla_X \sigma, \tau \rangle - \langle \sigma, \nabla_X \tau \rangle`
+of the external tensor product connection, at $`v \otimes w`, $`v' \otimes w'` and
+$`X = (X_1, X_2)`, is
+$`D^1(v, v', X_1) \langle w, w' \rangle + \langle v, v' \rangle D^2(w, w', X_2)`, where $`D^1` and
+$`D^2` are the corresponding tensors of $`\nabla^1` and $`\nabla^2`. -/
 @[simp]
 theorem derivMetricTensor_externalTensor_tmul (p : M × N) (v v' : V p.1) (w w' : W p.2)
     (X : TangentSpace (I.prod J) p) :
@@ -129,9 +146,10 @@ theorem derivMetricTensor_externalTensor_tmul (p : M × N) (v v' : V p.1) (w w' 
   ring!
 
 variable {cov₁ cov₂} in
-/-- **The external tensor product of metric connections is metric.** If `∇¹` is metric on `V`
-and `∇²` is metric on `W`, then `∇¹ ⊠ ∇²` is metric on `V ⊠ W` for the tensor product metric
-`⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫`. -/
+/-- *The external tensor product of metric connections is metric.* If $`\nabla^1` is metric on
+{lean}`V` and $`\nabla^2` is metric on {lean}`W`, then $`\nabla^1 \boxtimes \nabla^2` is metric on
+$`V \boxtimes W` for the tensor product metric
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle`. -/
 theorem IsMetricCompatible.externalTensor (h₁ : cov₁.IsMetricCompatible)
     (h₂ : cov₂.IsMetricCompatible) : (cov₁.externalTensor cov₂).IsMetricCompatible := by
   refine isMetricCompatible_iff_derivMetricTensor_eq_zero.2 (funext fun p ↦ ?_)
@@ -154,8 +172,10 @@ variable [FiniteDimensional ℝ EM] [RiemannianBundle (fun x : M ↦ TangentSpac
   [FiniteDimensional ℝ EN] [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
 omit [IsContMDiffRiemannianBundle I 1 F V] [IsContMDiffRiemannianBundle J 1 G W] in
-/-- **The pointwise energy of pure tensors.** For the external tensor product connection and the
-product metric, `⟪∇(s ⊗ t), ∇(s' ⊗ t')⟫ = ⟪∇s, ∇s'⟫ ⟪t, t'⟫ + ⟪s, s'⟫ ⟪∇t, ∇t'⟫`. -/
+/-- *The pointwise energy of pure tensors.* For the external tensor product connection and the
+product metric,
+$`\langle \nabla(s \otimes t), \nabla(s' \otimes t') \rangle = \langle \nabla s, \nabla s' \rangle \langle t, t' \rangle + \langle s, s' \rangle \langle \nabla t, \nabla t' \rangle`.
+-/
 theorem innerCovariantDerivative_externalTensor_tmul {s s' : Π x : M, V x}
     {t t' : Π y : N, W y} {p : M × N} (hs : MDiffAt (T% s) p.1) (hs' : MDiffAt (T% s') p.1)
     (ht : MDiffAt (T% t) p.2) (ht' : MDiffAt (T% t') p.2) :

@@ -10,24 +10,29 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint regularity of finite-dimensional linear families of bundle sections
 
-A family of sections of a `𝕜`-vector bundle `V` along a map `b : X → B` that depends `𝕜`-linearly
-on a finite-dimensional parameter space `D` at every point of `s : Set X` is jointly `C^n` in the
-parameter and base variable as soon as each individual section has `C^n` total-space lift on `s`.
-This establishes joint regularity in initial data and parameter for finite-dimensional linear
-solution spaces of geometric equations along curves — in particular Jacobi fields and their
-covariant derivatives in `TauCeti.Geometry.Manifold.Riemannian.Jacobi.Existence`. `C^n` regularity
-of `b` on `s` need not be assumed separately, as it follows from the `0`-parameter section.
+A family of sections of a $`\mathbb{k}`-vector bundle $`V` along a map $`b : X \to B` that depends
+$`\mathbb{k}`-linearly on a finite-dimensional parameter space $`D` at every point of
+$`s : \operatorname{Set}(X)` is jointly $`C^n` in the parameter and base variable as soon as each
+individual section has $`C^n` total-space lift on $`s`. This establishes joint regularity in initial
+data and parameter for finite-dimensional linear solution spaces of geometric equations along curves
+— in particular Jacobi fields and their covariant derivatives in
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Existence`. $`C^n` regularity of $`b`
+on $`s` need not be assumed separately, as it follows from the $`0`-parameter section.
 
 ## Main results
 
-* `TauCeti.contMDiffOn_totalSpaceMk_comp_of_linear`: joint `C^n` regularity along `C^n` maps into
-  the finite-dimensional parameter space and the base domain.
-* `TauCeti.contMDiffOn_totalSpaceMk_of_linear`: specialization to `univ ×ˢ s ⊆ D × EX` for
-  sections along a map from a normed space `EX` (in particular, curves `𝕜 → B` or `ℝ → B`).
+* {forward}`TauCeti.contMDiffOn_totalSpaceMk_comp_of_linear`: joint $`C^n` regularity along $`C^n`
+  maps into the finite-dimensional parameter space and the base domain.
+* {forward}`TauCeti.contMDiffOn_totalSpaceMk_of_linear`: specialization to
+  $`\operatorname{univ} \times s \subseteq D \times EX` for sections along a map from a normed space
+  $`EX` (in particular, curves $`\mathbb{k} \to B` or $`\mathbb{R} \to B`).
 -/
 
 public section
@@ -47,11 +52,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {D : Type*} [NormedAddCommGroup D] [NormedSpace 𝕜 D] [FiniteDimensional 𝕜 D]
   {n : ℕ∞ω}
 
-/-- If a family `W : D → ∀ x, V (b x)` of sections of `V` along `b : X → B` depends linearly on a
-finite-dimensional parameter space `D` at every point of `s` and has `C^n` total-space lift on `s`
-for each fixed `d : D`, then composing with `C^n` maps `f : Y → D` and `g : Y → X` taking `u` into
-`s` gives a `C^n` map into the total space on `u`. `C^n` regularity of `b` on `s` follows
-automatically from `W 0`. -/
+/-- If a family {lean}`W : D → ∀ x, V (b x)` of sections of {lean}`V` along $`b : X \to B` depends
+linearly on a finite-dimensional parameter space {lean}`D` at every point of {lean}`s` and has
+$`C^n` total-space lift on {lean}`s` for each fixed $`d : D`, then composing with $`C^n` maps
+$`f : Y \to D` and $`g : Y \to X` taking {lean}`u` into {lean}`s` gives a $`C^n` map into the total
+space on {lean}`u`. $`C^n` regularity of {lean}`b` on {lean}`s` follows automatically from
+{lean}`W 0`. -/
 theorem contMDiffOn_totalSpaceMk_comp_of_linear
     {EX HX X EY HY Y : Type*}
     [NormedAddCommGroup EX] [NormedSpace 𝕜 EX] [TopologicalSpace HX]
@@ -89,10 +95,12 @@ theorem contMDiffOn_totalSpaceMk_comp_of_linear
         rw [map_sum]
         exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, hL (basis i)]
 
-/-- If a family `W : D → ∀ x, V (b x)` of sections of `V` along `b : EX → B` depends linearly on a
-finite-dimensional parameter space `D` at every point of `s` and has `C^n` total-space lift on `s`
-for each fixed `d : D`, then `(d, x) ↦ ⟨b x, W d x⟩` is jointly `C^n` on `univ ×ˢ s`. In
-particular, for `EX = 𝕜` (or `ℝ`), this applies to families of sections along any `C^n` curve. -/
+/-- If a family {lean}`W : D → ∀ x, V (b x)` of sections of {lean}`V` along {lean}`b : EX → B`
+depends linearly on a finite-dimensional parameter space {lean}`D` at every point of {lean}`s` and
+has $`C^n` total-space lift on {lean}`s` for each fixed $`d : D`, then
+$`(d, x) \mapsto \langle b x, W d x\rangle` is jointly $`C^n` on {lean}`univ ×ˢ s`. In particular,
+for $`EX = \mathbb{k}` (or $`\mathbb{R}`), this applies to families of sections along any $`C^n`
+curve. -/
 theorem contMDiffOn_totalSpaceMk_of_linear
     {EX : Type*} [NormedAddCommGroup EX] [NormedSpace 𝕜 EX]
     {b : EX → B} {s : Set EX}

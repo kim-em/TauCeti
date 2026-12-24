@@ -10,58 +10,66 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.LocalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric-compatible connections commute with the Hodge star of two-forms
 
-Let `M` be a Riemannian manifold with a metric-compatible connection `∇ᵀ` on its tangent bundle,
-such as the Levi-Civita connection, and let `W` be a vector bundle with a connection `∇`. A field
-`Θ` of `W`-valued bilinear forms on the tangent spaces, `Θ y : T_y M × T_y M → W y`, is a section
-of the iterated `Hom` bundle `Hom(TM, Hom(TM, W))`, and the connection induced there
-(`CovariantDerivative.hom`) differentiates it by
+Let $`M` be a Riemannian manifold with a metric-compatible connection $`\nabla^T` on its tangent
+bundle, such as the Levi-Civita connection, and let $`W` be a vector bundle with a connection
+$`\nabla`. A field $`\Theta` of $`W`-valued bilinear forms on the tangent spaces,
+$`\Theta y : T_y M \times T_y M \to W y`, is a section of the iterated $`\operatorname{Hom}` bundle
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, W))`, and the connection induced there
+({name}`CovariantDerivative.hom`) differentiates it by
 
-`(∇_v Θ)(u, w) = ∇_v (Θ(X, Y)) - Θ(∇ᵀ_v X, w) - Θ(u, ∇ᵀ_v Y)`
+$`(\nabla_v \Theta)(u, w) = \nabla_v (\Theta(X, Y)) - \Theta(\nabla^T_v X, w) - \Theta(u, \nabla^T_v Y)`
 
-for any fields `X`, `Y` with values `u`, `w` at the base point
-(`CovariantDerivative.hom_hom_apply`).
+for any fields $`X`, $`Y` with values $`u`, $`w` at the base point
+({name}`CovariantDerivative.hom_hom_apply`).
 
-In dimension four, the Hodge dual of a two-form is given in an orthonormal frame `(eₖ)` by
-`(⋆Θ)(u, w) = ½ ∑ₖ ∑ₗ vol(u, w, eₖ, eₗ) Θ(eₖ, eₗ)`
-(`Orientation.vectorFormHodgeStar_apply_ιMulti_two`). This file shows that the covariant derivative
-commutes with the Hodge star: if, near a point `x`, a field `Θ'` is the Hodge dual of `Θ` in a local
-frame `(eₖ)` whose inner products are constant, then at `x`
+In dimension four, the Hodge dual of a two-form is given in an orthonormal frame $`(e_k)` by
+$`(\star\Theta)(u, w) = \tfrac{1}{2} \sum_k \sum_l \operatorname{vol}(u, w, e_k, e_l) \Theta(e_k, e_l)`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeStar.Bianchi")}`Orientation.vectorFormHodgeStar_apply_ιMulti_two`).
+This file shows that the covariant derivative commutes with the Hodge star: if, near a point $`x`, a
+field $`\Theta'` is the Hodge dual of $`\Theta` in a local frame $`(e_k)` whose inner products are
+constant, then at $`x`
 
-`(∇_v Θ')(u, w) = ½ ∑ₖ ∑ₗ vol(u, w, eₖ, eₗ) (∇_v Θ)(eₖ, eₗ)`,
+$`(\nabla_v \Theta')(u, w) = \tfrac{1}{2} \sum_k \sum_l \operatorname{vol}(u, w, e_k, e_l) (\nabla_v \Theta)(e_k, e_l)`,
 
-that is, `∇_v (⋆Θ) = ⋆(∇_v Θ)`
-(`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul`).
+that is, $`\nabla_v (\star\Theta) = \star(\nabla_v \Theta)`
+({forward}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul`).
 
-The proof differentiates the frame expression of `Θ'`. Differentiating `Θ(eₖ, eₗ)` produces
-`(∇_v Θ)(eₖ, eₗ)` together with the terms `Θ(∇ᵀ_v eₖ, eₗ) + Θ(eₖ, ∇ᵀ_v eₗ)`, in which `∇ᵀ_v`
-differentiates the frame. Since the inner products of the frame are constant and `∇ᵀ` is
-metric-compatible, `∇ᵀ_v` acts on the frame at `x` by a skew-adjoint endomorphism `A`, by
-`CovariantDerivative.IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const`,
-and these terms cancel against `Θ'(A u, w) + Θ'(u, A w)` because the frame expression of the Hodge
-dual commutes with skew-adjoint derivations
-(`Orientation.sum_sum_volumeForm_smul_add_eq_sum_sum_add_smul`).
+The proof differentiates the frame expression of $`\Theta'`. Differentiating $`\Theta(e_k, e_l)`
+produces $`(\nabla_v \Theta)(e_k, e_l)` together with the terms
+$`\Theta(\nabla^T_v e_k, e_l) + \Theta(e_k, \nabla^T_v e_l)`, in which $`\nabla^T_v` differentiates
+the frame. Since the inner products of the frame are constant and $`\nabla^T` is metric-compatible,
+$`\nabla^T_v` acts on the frame at $`x` by a skew-adjoint endomorphism $`A`, by
+{name}`CovariantDerivative.IsMetricCompatible.inner_apply_eq_neg_inner_apply_of_eventuallyEq_const`,
+and these terms cancel against $`\Theta'(A u, w) + \Theta'(u, A w)` because the frame expression of
+the Hodge dual commutes with skew-adjoint derivations
+({name}`Orientation.sum_sum_volumeForm_smul_add_eq_sum_sum_add_smul`).
 
-More generally, if `Θ'` is `a Θ + c ⋆Θ` in the frame, then `∇_v Θ' = a ∇_v Θ + c ⋆(∇_v Θ)`
-(`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul`).
-With `a = c = 1 / 2` this identifies the covariant derivative of the self-dual part of a two-form
+More generally, if $`\Theta'` is $`a \Theta + c \star\Theta` in the frame, then
+$`\nabla_v \Theta' = a \nabla_v \Theta + c \star(\nabla_v \Theta)`
+({forward}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul`).
+With $`a = c = 1 / 2` this identifies the covariant derivative of the self-dual part of a two-form
 with the self-dual part of its covariant derivative; for the curvature of a connection this is
-`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_vectorFormSelfDualPart`.
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Derivative.SelfDual")}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_vectorFormSelfDualPart`.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul`: for a
-  metric-compatible `∇ᵀ`, the covariant derivative of the Hodge dual of a field of two-forms is the
-  Hodge dual of its covariant derivative.
-* `CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul`:
-  the same for combinations `a Θ + c ⋆Θ`, such as the self-dual and anti-self-dual parts.
+* {forward}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul`: for a
+  metric-compatible $`\nabla^T`, the covariant derivative of the Hodge dual of a field of two-forms
+  is the Hodge dual of its covariant derivative.
+* {forward}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul`:
+  the same for combinations $`a \Theta + c \star\Theta`, such as the self-dual and anti-self-dual
+  parts.
 
 ## References
 
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 2.1.
 -/
 
@@ -90,8 +98,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- The covariant derivative of a section whose values near `x` are a fixed combination of the
-frame components `Θ(eₖ, eₗ)` of a field `Θ` is the same combination of their covariant
+/-- The covariant derivative of a section whose values near {lean}`x` are a fixed combination of the
+frame components $`\Theta(e_k, e_l)` of a field {lean}`Θ` is the same combination of their covariant
 derivatives. -/
 private theorem apply_eq_sum_sum_smul_of_eventually {x : M} {ι : Type*} [Fintype ι]
     {e : ι → Π y : M, TangentSpace I y} (he : ∀ i, MDiffAt (T% (e i)) x)
@@ -114,14 +122,16 @@ private theorem apply_eq_sum_sum_smul_of_eventually {x : M} {ι : Type*} [Fintyp
     covW.isCovariantDerivativeOnUniv.sum_smul_const _ hτ, Fintype.sum_prod_type]
   simp only [τ, FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply]
 
-/-- **A metric-compatible connection commutes with the Hodge star of two-forms.** Let `∇ᵀ` be a
-metric-compatible connection on the tangent bundle, `(eₖ)` a local frame near `x`, differentiable at
-`x`, whose inner products are constant near `x` and whose value at `x` is an orthonormal basis
-`(bₖ)` of `T_x M`, and `o` an orientation of the four-dimensional space `T_x M`. If, near `x`, the
-field `Θ'` of `W`-valued bilinear forms is the Hodge dual of `Θ` in the frame `(eₖ)`,
-`Θ'(eᵢ, eⱼ) = ½ ∑ₖ ∑ₗ vol(bᵢ, bⱼ, bₖ, bₗ) Θ(eₖ, eₗ)`, then at `x` the covariant derivative of `Θ'`
-is the Hodge dual of that of `Θ`:
-`(∇_v Θ')(u, w) = ½ ∑ₖ ∑ₗ vol(u, w, bₖ, bₗ) (∇_v Θ)(bₖ, bₗ)`. -/
+/-- *A metric-compatible connection commutes with the Hodge star of two-forms.* Let $`\nabla^T` be a
+metric-compatible connection on the tangent bundle, $`(e_k)` a local frame near {lean}`x`,
+differentiable at {lean}`x`, whose inner products are constant near {lean}`x` and whose value at
+{lean}`x` is an orthonormal basis $`(b_k)` of $`T_x M`, and {lean}`o` an orientation of the
+four-dimensional space $`T_x M`. If, near {lean}`x`, the field {lean}`Θ'` of {lean}`W`-valued
+bilinear forms is the Hodge dual of {lean}`Θ` in the frame $`(e_k)`,
+$`\Theta'(e_i, e_j) = \tfrac{1}{2} \sum_k \sum_l \operatorname{vol}(b_i, b_j, b_k, b_l) \Theta(e_k, e_l)`,
+then at {lean}`x` the covariant derivative of {lean}`Θ'` is the Hodge dual of that of {lean}`Θ`:
+$`(\nabla_v \Theta')(u, w) = \tfrac{1}{2} \sum_k \sum_l \operatorname{vol}(u, w, b_k, b_l) (\nabla_v \Theta)(b_k, b_l)`.
+-/
 theorem IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul
     (hT : IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) covT) {x : M}
     [Fact (finrank ℝ (TangentSpace I x) = 4)]
@@ -193,13 +203,14 @@ theorem IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul
   rw [h]
   simp only [Finset.smul_sum, smul_comm (2⁻¹ : ℝ)]
 
-/-- **A metric-compatible connection commutes with combinations of the identity and the Hodge
-star.** In the setting of
-`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul`, if near `x` the
-field `Θ'` is `a Θ + c ⋆Θ` in the frame `(eₖ)`, then at `x` its covariant derivative is
-`a ∇_v Θ + c ⋆(∇_v Θ)`. For `a = c = 1 / 2` this says that the covariant derivative of the
-self-dual part of `Θ` is the self-dual part of `∇_v Θ`, and for `a = -c = 1 / 2` the same holds for
-the anti-self-dual parts. -/
+/-- *A metric-compatible connection commutes with combinations of the identity and the Hodge star.*
+In the setting of
+{name}`CovariantDerivative.IsMetricCompatible.hom_hom_apply_eq_sum_sum_volumeForm_smul`, if near
+{lean}`x` the field {lean}`Θ'` is $`a \Theta + c \star\Theta` in the frame $`(e_k)`, then at
+{lean}`x` its covariant derivative is $`a \nabla_v \Theta + c \star(\nabla_v \Theta)`. For
+$`a = c = 1 / 2` this says that the covariant derivative of the self-dual part of {lean}`Θ` is the
+self-dual part of $`\nabla_v \Theta`, and for $`a = -c = 1 / 2` the same holds for the
+anti-self-dual parts. -/
 theorem IsMetricCompatible.hom_hom_apply_eq_smul_add_smul_sum_sum_volumeForm_smul
     (hT : IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) covT) {x : M}
     [Fact (finrank ℝ (TangentSpace I x) = 4)]

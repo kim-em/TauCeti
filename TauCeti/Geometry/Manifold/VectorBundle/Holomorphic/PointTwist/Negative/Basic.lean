@@ -11,73 +11,86 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.PreferredChartReading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a holomorphic vector bundle by the dual of a point
 
-Let `X` be a complex curve, that is a manifold modelled on `𝓘(ℂ)`, let `E → X` be a vector bundle
-with model fibre `F` whose transition functions are `C^n` over `𝓘(ℂ)`, and let `x : X`. The point
-twist `E(x)` of `TauCeti.pointTwistCore` has local frames divided by the centred chart coordinate
-`z ↦ φ z - φ x` near `x`, where `φ = chartAt ℂ x`. The negative point twist `E(-x)` has them
-multiplied by it instead. It is glued from the same two pieces, `X \ {x}` and the source of `φ`,
-with the reversed scalar transition function `TauCeti.pointTwistFactor x j i`: it is the case
-`s = false` of the signed point twist `TauCeti.signedPointTwistCore`, whose case `s = true` is
-`E(x)`. Its local sections are the sections of `E` vanishing at `x`. For a holomorphic line bundle
-`L` it is the line bundle `L(-x) = L ⊗ 𝒪(-x)`.
+Let $`X` be a complex curve, that is a manifold modelled on $`\mathcal{I}(\mathbb{C})`, let
+$`E \to X` be a vector bundle with model fibre $`F` whose transition functions are $`C^n` over
+$`\mathcal{I}(\mathbb{C})`, and let $`x : X`. The point twist $`E(x)` of
+{name}`TauCeti.pointTwistCore` has local frames divided by the centred chart coordinate
+$`z \mapsto \varphi z - \varphi x` near $`x`, where
+$`\varphi = \operatorname{chartAt}(\mathbb{C}, x)`. The negative point twist $`E(-x)` has them
+multiplied by it instead. It is glued from the same two pieces, $`X \setminus \{x\}` and the source
+of $`\varphi`, with the reversed scalar transition function {name}`TauCeti.pointTwistFactor` $`x`
+$`j` $`i` (indices $`j`, $`i` in that order): it is the case {forward_lean}`s = false` of the signed
+point twist {name}`TauCeti.signedPointTwistCore`, whose case {forward_lean}`s = true` is $`E(x)`.
+Its local sections are the sections of $`E` vanishing at $`x`. For a holomorphic line bundle $`L` it
+is the line bundle $`L(-x) = L \otimes \mathcal{O}(-x)`.
 
-The fibre map `TauCeti.pointTwistDiv` of `E(x)`, whose scalar is `0` at `x` and `1` elsewhere and
-hence its own inverse, is also the fibre map from `E(-x)` to `E` including the sections vanishing
-at `x`: it is an isomorphism off `x`, zero at `x`, and sends `C^n` sections of `E(-x)` to `C^n`
-sections of `E`. Conversely, `TauCeti.negPointTwistOfZero` builds a section of `E(-x)` from a
-section of `E` vanishing at `x`. Off `x` it is that section, and at `x` it is the derivative of its
-chart reading in the centred coordinate, so that in the chart at `x` it is the chart reading divided
-by the centred coordinate, extended by Mathlib's `dslope`. It recovers every section of `E(-x)`
-continuous at `x` from its image in `E`. When the model fibre `F` is complete, the removable
-singularity theorem makes it holomorphic when the section of `E` is. Thus, for complete `F`, the
-holomorphic sections of `E(-x)` are the holomorphic sections of `E` vanishing at `x`.
+The fibre map {name}`TauCeti.pointTwistDiv` of $`E(x)`, whose scalar is $`0` at $`x` and $`1`
+elsewhere and hence its own inverse, is also the fibre map from $`E(-x)` to $`E` including the
+sections vanishing at $`x`: it is an isomorphism off $`x`, zero at $`x`, and sends $`C^n` sections
+of $`E(-x)` to $`C^n` sections of $`E`. Conversely, {forward}`TauCeti.negPointTwistOfZero` builds a
+section of $`E(-x)` from a section of $`E` vanishing at $`x`. Off $`x` it is that section, and at
+$`x` it is the derivative of its chart reading in the centred coordinate, so that in the chart at
+$`x` it is the chart reading divided by the centred coordinate, extended by Mathlib's
+{name}`dslope`. It recovers every section of $`E(-x)` continuous at $`x` from its image in $`E`.
+When the model fibre $`F` is complete, the removable singularity theorem makes it holomorphic when
+the section of $`E` is. Thus, for complete $`F`, the holomorphic sections of $`E(-x)` are the
+holomorphic sections of $`E` vanishing at $`x`.
 
-For the trivial line bundle, `TauCeti.negPointTwistPairing` is the fibrewise pairing
-`𝒪(-x) × 𝒪(x) → 𝒪`. In the preferred charts it is the product of the coordinates; it is
-nondegenerate on every fibre, and it takes holomorphic sections to holomorphic functions. Paired
-with the canonical section `TauCeti.pointTwistSection` of `𝒪(x)` it is `pointTwistDiv`. On a
-compact connected curve the trivial `𝒪(-x)` has no nonzero holomorphic sections: they are
-holomorphic functions vanishing at `x`. On the Riemann sphere this is `H⁰(𝒪(-1)) = 0`.
+For the trivial line bundle, {forward}`TauCeti.negPointTwistPairing` is the fibrewise pairing
+$`\mathcal{O}(-x) \times \mathcal{O}(x) \to \mathcal{O}`. In the preferred charts it is the product
+of the coordinates; it is nondegenerate on every fibre, and it takes holomorphic sections to
+holomorphic functions. Paired with the canonical section {name}`TauCeti.pointTwistSection` of
+$`\mathcal{O}(x)` it is {name (full := TauCeti.pointTwistDiv)}`pointTwistDiv`. On a compact
+connected curve the trivial $`\mathcal{O}(-x)` has no nonzero holomorphic sections: they are
+holomorphic functions vanishing at $`x`. On the Riemann sphere this is $`H^0(\mathcal{O}(-1)) = 0`.
 
 In the proof of the Riemann–Roch theorem for line bundles over a closed Riemann surface
 (McDuff–Salamon, Theorem C.1.10), the trivial bundle is twisted at the zeros of a generic section,
-by `𝒪(xᵢ)` at the positive zeros and by its dual at the negative ones. This file provides the
-second of these twists.
+by $`\mathcal{O}(x_i)` at the positive zeros and by its dual at the negative ones. This file
+provides the second of these twists.
 
 ## Main definitions
 
-* `TauCeti.negPointTwistCore`: the coordinate core of the negative point twist `E(-x)`; its `C^n`
-  (for `n = ∞`, holomorphic) structure is `TauCeti.signedPointTwistCore.isContMDiff`.
-* `TauCeti.negPointTwistOfZero`: the section of `E(-x)` defined by a section of `E` vanishing at
-  `x`.
-* `TauCeti.negPointTwistPairing`: the fibrewise pairing `𝒪(-x) × 𝒪(x) → 𝒪`.
-* `TauCeti.IsSignedTransverseZero`: the derivative estimate on the chart reading
-  (`TauCeti.preferredChartReading`) making a zero of a section of a line bundle positive or
-  negative, the condition under which the zero is untwisted in `L(-x)` or `L(x)`.
+* {forward}`TauCeti.negPointTwistCore`: the coordinate core of the negative point twist $`E(-x)`;
+  its $`C^n` (for $`n = \infty`, holomorphic) structure is
+  {name}`TauCeti.signedPointTwistCore.isContMDiff`.
+* {forward}`TauCeti.negPointTwistOfZero`: the section of $`E(-x)` defined by a section of $`E`
+  vanishing at $`x`.
+* {forward}`TauCeti.negPointTwistPairing`: the fibrewise pairing
+  $`\mathcal{O}(-x) \times \mathcal{O}(x) \to \mathcal{O}`.
+* {forward}`TauCeti.IsSignedTransverseZero`: the derivative estimate on the chart reading
+  ({name}`TauCeti.preferredChartReading`) making a zero of a section of a line bundle positive or
+  negative, the condition under which the zero is untwisted in $`L(-x)` or $`L(x)`.
 
 ## Main results
 
-* `TauCeti.contMDiff_negPointTwist_pointTwistDiv_section`,
-  `TauCeti.continuous_negPointTwist_pointTwistDiv_section` and
-  `TauCeti.mdifferentiable_negPointTwist_pointTwistDiv_section`: the inclusion `pointTwistDiv` of
-  `E(-x)` into `E` preserves `C^n`, continuous and holomorphic sections.
-* `TauCeti.mdifferentiable_negPointTwistOfZero`, `TauCeti.pointTwistDiv_negPointTwistOfZero` and
-  `TauCeti.negPointTwistOfZero_pointTwistDiv`: the holomorphic sections of `E(-x)` correspond to
-  the holomorphic sections of `E` vanishing at `x`.
-* `TauCeti.negPointTwistPairing_nondegenerate` and `TauCeti.contMDiff_negPointTwistPairing`: the
-  pairing with `𝒪(x)` is nondegenerate and holomorphic.
-* `TauCeti.negPointTwist_trivial_section_eq_zero`: on a compact connected curve, the trivial
-  `𝒪(-x)` has no nonzero holomorphic sections.
+* {forward}`TauCeti.contMDiff_negPointTwist_pointTwistDiv_section`,
+  {forward}`TauCeti.continuous_negPointTwist_pointTwistDiv_section` and
+  {forward}`TauCeti.mdifferentiable_negPointTwist_pointTwistDiv_section`: the inclusion
+  {name (full := TauCeti.pointTwistDiv)}`pointTwistDiv` of $`E(-x)` into $`E` preserves $`C^n`,
+  continuous and holomorphic sections.
+* {forward}`TauCeti.mdifferentiable_negPointTwistOfZero`,
+  {forward}`TauCeti.pointTwistDiv_negPointTwistOfZero` and
+  {forward}`TauCeti.negPointTwistOfZero_pointTwistDiv`: the holomorphic sections of $`E(-x)`
+  correspond to the holomorphic sections of $`E` vanishing at $`x`.
+* {forward}`TauCeti.negPointTwistPairing_nondegenerate` and
+  {forward}`TauCeti.contMDiff_negPointTwistPairing`: the pairing with $`\mathcal{O}(x)` is
+  nondegenerate and holomorphic.
+* {forward}`TauCeti.negPointTwist_trivial_section_eq_zero`: on a compact connected curve, the
+  trivial $`\mathcal{O}(-x)` has no nonzero holomorphic sections.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 1, Section 1
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 1, Section 1
   (divisors and line bundles).
 -/
 
@@ -99,9 +112,9 @@ variable (F : Type*) [NormedAddCommGroup F] [NormedSpace ℂ F]
   [∀ z, TopologicalSpace (E z)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- The coordinate core of the negative point twist `E(-x)`, the signed point twist with sign
-`false`: its coordinate changes are those of `E` multiplied by the reversed scalar transition
-function of the point twist. -/
+/-- The coordinate core of the negative point twist $`E(-x)`, the signed point twist with sign
+{name}`false`: its coordinate changes are those of {lean}`E` multiplied by the reversed scalar
+transition function of the point twist. -/
 abbrev negPointTwistCore (x : X) : VectorBundleCore ℂ X F (X × Bool) :=
   signedPointTwistCore F E x false
 
@@ -109,16 +122,18 @@ variable {F E}
 
 variable {n : ℕ∞ω}
 
-/-! ### The inclusion into `E` -/
+/-! ### The inclusion into $`E` -/
 
-/-! The inclusion of the fibre of `E(-x)` at `z` into the fibre of `E`, multiplication by the
-canonical section of `𝒪(x)`, is `TauCeti.pointTwistDiv`. In the preferred chart at `z` it is the
-scalar `1` off `x` and `0` at `x`, so it is an isomorphism off `x`
-(`TauCeti.pointTwistDiv_bijective_of_ne`) and zero at `x` (`TauCeti.pointTwistDiv_self`). -/
+/-! The inclusion of the fibre of $`E(-x)` at $`z` into the fibre of $`E`, multiplication by the
+canonical section of $`\mathcal{O}(x)`, is {name}`TauCeti.pointTwistDiv`. In the preferred chart at
+$`z` it is the scalar $`1` off $`x` and $`0` at $`x`, so it is an isomorphism off $`x`
+({name}`TauCeti.pointTwistDiv_bijective_of_ne`) and zero at $`x`
+({name}`TauCeti.pointTwistDiv_self`). -/
 
 open Classical in
-/-- In every chart of the negative point twist, the inclusion `pointTwistDiv` into `E` is the
-scalar `pointTwistFactor x false b` in the corresponding chart of `E`. -/
+/-- In every chart of the negative point twist, the inclusion {name}`pointTwistDiv` into {lean}`E`
+is the scalar {name}`pointTwistFactor` $`x` {lean}`false` $`b` in the corresponding chart of
+{lean}`E`. -/
 theorem trivializationAt_pointTwistDiv_negPointTwistCore {x z : X} {i : X × Bool}
     (hz : z ∈ (negPointTwistCore F E x).baseSet i) (w : F) :
     (trivializationAt F E i.1 ⟨z, pointTwistDiv F E x z w⟩).2 =
@@ -129,8 +144,8 @@ theorem trivializationAt_pointTwistDiv_negPointTwistCore {x z : X} {i : X × Boo
     pointTwistFactor_mul_false hz.2 (mem_pointTwistBaseSet_decide x z), pointTwistDiv_apply,
     inv_pointTwistFactor_false_decide, ← map_smul, Trivialization.coordChangeL_apply _ _ ⟨h₀, hz.1⟩]
 
-/-- The inclusion of the negative point twist into `E` sends a section that is `C^n` at `z₀` to a
-section of `E` that is `C^n` at `z₀`. -/
+/-- The inclusion of the negative point twist into {lean}`E` sends a section that is $`C^n` at
+{lean}`z₀` to a section of {lean}`E` that is $`C^n` at {lean}`z₀`. -/
 theorem contMDiffAt_negPointTwist_pointTwistDiv_section {x z₀ : X}
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : ContMDiffAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z)) z₀) :
@@ -155,7 +170,8 @@ theorem contMDiffAt_negPointTwist_pointTwistDiv_section {x z₀ : X}
   filter_upwards [((negPointTwistCore F E x).isOpen_baseSet _).mem_nhds hz₀] with z hz
   exact trivializationAt_pointTwistDiv_negPointTwistCore hz (τ z)
 
-/-- The inclusion of the negative point twist into `E` sends `C^n` sections to `C^n` sections. -/
+/-- The inclusion of the negative point twist into {lean}`E` sends $`C^n` sections to $`C^n`
+sections. -/
 theorem contMDiff_negPointTwist_pointTwistDiv_section {x : X}
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) n (fun z ↦ TotalSpace.mk' F z (τ z))) :
@@ -163,8 +179,8 @@ theorem contMDiff_negPointTwist_pointTwistDiv_section {x : X}
       (fun z ↦ TotalSpace.mk' F z (pointTwistDiv F E x z (τ z))) :=
   fun z₀ ↦ contMDiffAt_negPointTwist_pointTwistDiv_section (hτ z₀)
 
-/-- The inclusion of the negative point twist into `E` sends continuous sections to continuous
-sections: the case `n = 0` of `TauCeti.contMDiff_negPointTwist_pointTwistDiv_section`. -/
+/-- The inclusion of the negative point twist into {lean}`E` sends continuous sections to continuous
+sections: the case $`n = 0` of {name}`TauCeti.contMDiff_negPointTwist_pointTwistDiv_section`. -/
 theorem continuous_negPointTwist_pointTwistDiv_section {x : X}
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : Continuous fun z ↦ TotalSpace.mk' F z (τ z)) :
@@ -176,11 +192,12 @@ theorem continuous_negPointTwist_pointTwistDiv_section {x : X}
 
 section Holomorphic
 
-/-- The derivative condition making a zero `x` of a section `σ` of a complex line bundle with fibre
-`ℂ` *transverse of sign `s`*: the real derivative `D` of the chart reading of `σ` at `x` is within
-`‖c‖` of `u ↦ u c` (`s = false`, a positive zero) or of `u ↦ conj u c` (`s = true`, a negative
-zero), for some `c`. The predicate constrains only the derivative at `x`; that `σ` vanishes at `x`
-is a separate hypothesis wherever it is needed. -/
+/-- The derivative condition making a zero {lean}`x` of a section {lean}`σ` of a complex line bundle
+with fibre $`\mathbb{C}` _transverse of sign {lean}`s`_: the real derivative $`D` of the chart
+reading of {lean}`σ` at {lean}`x` is within $`\|c\|` of $`u \mapsto u c` ({lean}`s = false`, a
+positive zero) or of $`u \mapsto \overline{u}\, c` ({lean}`s = true`, a negative zero), for some
+$`c`. The predicate constrains only the derivative at {lean}`x`; that {lean}`σ` vanishes at
+{lean}`x` is a separate hypothesis wherever it is needed. -/
 def IsSignedTransverseZero {L : X → Type*} [∀ z, TopologicalSpace (L z)]
     [TopologicalSpace (TotalSpace ℂ L)] [FiberBundle ℂ L] (σ : ∀ z, L z) (x : X) (s : Bool) :
     Prop :=
@@ -196,7 +213,8 @@ theorem isSignedTransverseZero_iff {L : X → Type*} [∀ z, TopologicalSpace (L
           else ContinuousLinearMap.id ℝ ℂ).smulRight c‖ < ‖c‖ :=
   Iff.rfl
 
-/-- The sign condition at `x` depends only on the chart reading of the section near `x`. -/
+/-- The sign condition at {lean}`x` depends only on the chart reading of the section near {lean}`x`.
+-/
 theorem IsSignedTransverseZero.congr {L L' : X → Type*} [∀ z, TopologicalSpace (L z)]
     [TopologicalSpace (TotalSpace ℂ L)] [FiberBundle ℂ L] [∀ z, TopologicalSpace (L' z)]
     [TopologicalSpace (TotalSpace ℂ L')] [FiberBundle ℂ L'] {σ : ∀ z, L z} {σ' : ∀ z, L' z}
@@ -209,10 +227,11 @@ theorem IsSignedTransverseZero.congr {L L' : X → Type*} [∀ z, TopologicalSpa
 
 variable (F) in
 open Classical in
-/-- The section of the negative point twist `E(-x)` determined by a section `σ` of `E` vanishing at
-`x`. Off `x` it is `σ`, read in the preferred chart of `E`; at `x` it is the derivative of the
-chart reading of `σ` at the chart coordinate of `x`, so that in the chart of `E(-x)` at `x` it is
-the chart reading of `σ` divided by the centred coordinate. -/
+/-- The section of the negative point twist $`E(-x)` determined by a section {lean}`σ` of {lean}`E`
+vanishing at {lean}`x`. Off {lean}`x` it is {lean}`σ`, read in the preferred chart of {lean}`E`; at
+{lean}`x` it is the derivative of the chart reading of {lean}`σ` at the chart coordinate of
+{lean}`x`, so that in the chart of $`E(-x)` at {lean}`x` it is the chart reading of {lean}`σ`
+divided by the centred coordinate. -/
 def negPointTwistOfZero (x : X) (σ : ∀ z, E z) (z : X) : (negPointTwistCore F E x).Fiber z :=
   if z = x then deriv (preferredChartReading ℂ F σ x) (chartAt ℂ x x)
   else (trivializationAt F E z ⟨z, σ z⟩).2
@@ -227,7 +246,7 @@ variable (F) in
     negPointTwistOfZero F x σ z = (trivializationAt F E z ⟨z, σ z⟩).2 :=
   ite_eq_right h
 
-/-- The zero section of `E` defines the zero section of `E(-x)`. -/
+/-- The zero section of {lean}`E` defines the zero section of $`E(-x)`. -/
 @[simp] theorem negPointTwistOfZero_zero (x : X) :
     negPointTwistOfZero F x (fun z ↦ (0 : E z)) = 0 := by
   funext z
@@ -245,7 +264,8 @@ variable (F) in
     exact congrArg Prod.snd
       ((trivializationAt F E z).zeroSection ℂ (mem_baseSet_trivializationAt F E z))
 
-/-- The inclusion into `E` recovers a section vanishing at `x` from its section of `E(-x)`. -/
+/-- The inclusion into {lean}`E` recovers a section vanishing at {lean}`x` from its section of
+$`E(-x)`. -/
 @[simp] theorem pointTwistDiv_negPointTwistOfZero {x : X} {σ : ∀ z, E z} (hσx : σ x = 0)
     (z : X) : pointTwistDiv F E x z (negPointTwistOfZero F x σ z) = σ z := by
   by_cases h : z = x
@@ -255,8 +275,9 @@ variable (F) in
   · rw [negPointTwistOfZero_of_ne F h, pointTwistDiv_apply_of_ne h]
     exact (trivializationAt F E z).symm_apply_apply_mk (mem_baseSet_trivializationAt F E z) _
 
-/-- In the chart of `E(-x)` at `x`, the section `negPointTwistOfZero F x σ` is the chart reading of
-`σ` divided by the centred chart coordinate, extended at `x` by the derivative. -/
+/-- In the chart of $`E(-x)` at {lean}`x`, the section {lean}`negPointTwistOfZero F x σ` is the
+chart reading of {lean}`σ` divided by the centred chart coordinate, extended at {lean}`x` by the
+derivative. -/
 theorem negPointTwistCore_localTriv_negPointTwistOfZero {x z : X} {σ : ∀ z, E z} (hσx : σ x = 0)
     (hz : z ∈ (negPointTwistCore F E x).baseSet (x, true)) :
     ((negPointTwistCore F E x).localTriv (x, true) ⟨z, negPointTwistOfZero F x σ z⟩).2 =
@@ -285,8 +306,8 @@ theorem negPointTwistCore_localTriv_negPointTwistOfZero {x z : X} {σ : ∀ z, E
       preferredChartReading_chartAt_self ℂ ℂ F hσx, sub_zero,
       ← pointTwistCoord_chartAt_symm ((chartAt ℂ x).map_source hzs), (chartAt ℂ x).left_inv hzs]
 
-/-- Off `x`, in the chart of `E(-x)` at `y`, the section `negPointTwistOfZero F x σ` is `σ` read in
-the chart of `E` at `y`. -/
+/-- Off {lean}`x`, in the chart of $`E(-x)` at {lean}`y`, the section
+{lean}`negPointTwistOfZero F x σ` is {lean}`σ` read in the chart of {lean}`E` at {lean}`y`. -/
 theorem negPointTwistCore_localTriv_negPointTwistOfZero_of_ne {x y z : X} {σ : ∀ z, E z}
     (hz : z ∈ (negPointTwistCore F E x).baseSet (y, false)) :
     ((negPointTwistCore F E x).localTriv (y, false) ⟨z, negPointTwistOfZero F x σ z⟩).2 =
@@ -303,8 +324,8 @@ theorem negPointTwistCore_localTriv_negPointTwistOfZero_of_ne {x y z : X} {σ : 
 
 variable [IsManifold 𝓘(ℂ) 1 X] [ContMDiffVectorBundle 1 F E 𝓘(ℂ)]
 
-/-- The inclusion of the negative point twist into `E` sends a section that is holomorphic at `z₀`
-to a section of `E` that is holomorphic at `z₀`. -/
+/-- The inclusion of the negative point twist into {lean}`E` sends a section that is holomorphic at
+{lean}`z₀` to a section of {lean}`E` that is holomorphic at {lean}`z₀`. -/
 theorem mdifferentiableAt_negPointTwist_pointTwistDiv_section {x z₀ : X}
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : MDifferentiableAt 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) (fun z ↦ TotalSpace.mk' F z (τ z)) z₀) :
@@ -326,8 +347,8 @@ theorem mdifferentiableAt_negPointTwist_pointTwistDiv_section {x z₀ : X}
   filter_upwards [((negPointTwistCore F E x).isOpen_baseSet _).mem_nhds hz₀] with z hz
   exact trivializationAt_pointTwistDiv_negPointTwistCore hz (τ z)
 
-/-- The inclusion of the negative point twist into `E` sends holomorphic sections to holomorphic
-sections. -/
+/-- The inclusion of the negative point twist into {lean}`E` sends holomorphic sections to
+holomorphic sections. -/
 theorem mdifferentiable_negPointTwist_pointTwistDiv_section {x : X}
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : MDifferentiable 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) (fun z ↦ TotalSpace.mk' F z (τ z))) :
@@ -335,9 +356,9 @@ theorem mdifferentiable_negPointTwist_pointTwistDiv_section {x : X}
       (fun z ↦ TotalSpace.mk' F z (pointTwistDiv F E x z (τ z))) :=
   fun z₀ ↦ mdifferentiableAt_negPointTwist_pointTwistDiv_section (hτ z₀)
 
-/-- A holomorphic section of `E` vanishing at `x` defines a holomorphic section of the negative
-point twist `E(-x)`: the chart reading divided by the centred coordinate is holomorphic by the
-removable singularity theorem. -/
+/-- A holomorphic section of {lean}`E` vanishing at {lean}`x` defines a holomorphic section of the
+negative point twist $`E(-x)`: the chart reading divided by the centred coordinate is holomorphic by
+the removable singularity theorem. -/
 theorem mdifferentiable_negPointTwistOfZero [CompleteSpace F] {x : X} {σ : ∀ z, E z}
     (hσ : MDifferentiable 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) (fun z ↦ TotalSpace.mk' F z (σ z)))
     (hσx : σ x = 0) :
@@ -381,11 +402,11 @@ theorem mdifferentiable_negPointTwistOfZero [CompleteSpace F] {x : X} {σ : ∀ 
     exact negPointTwistCore_localTriv_negPointTwistOfZero_of_ne hz
 
 omit [IsManifold 𝓘(ℂ) 1 X] [ContMDiffVectorBundle 1 F E 𝓘(ℂ)] in
-/-- Every section of the negative point twist `E(-x)` that is continuous at `x`, in particular
-every holomorphic section, is recovered by `negPointTwistOfZero` from its image in `E`, which
-vanishes at `x`. Together with `pointTwistDiv_negPointTwistOfZero` and
-`mdifferentiable_negPointTwistOfZero`, for complete `F` the holomorphic sections of `E(-x)`
-correspond to the holomorphic sections of `E` vanishing at `x`. -/
+/-- Every section of the negative point twist $`E(-x)` that is continuous at {lean}`x`, in
+particular every holomorphic section, is recovered by {name}`negPointTwistOfZero` from its image in
+{lean}`E`, which vanishes at {lean}`x`. Together with {name}`pointTwistDiv_negPointTwistOfZero` and
+{name}`mdifferentiable_negPointTwistOfZero`, for complete {lean}`F` the holomorphic sections of
+$`E(-x)` correspond to the holomorphic sections of {lean}`E` vanishing at {lean}`x`. -/
 theorem negPointTwistOfZero_pointTwistDiv {x : X}
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : ContinuousAt (fun z ↦ TotalSpace.mk' F (E := (negPointTwistCore F E x).Fiber) z (τ z))
@@ -439,9 +460,10 @@ end Holomorphic
 
 section Pairing
 
-/-- The fibrewise pairing `𝒪(-x) × 𝒪(x) → 𝒪` at `z`: the product of the coordinates of the two
-vectors in their preferred charts at `z`. The coordinate changes of `𝒪(-x)` and `𝒪(x)` are inverse
-scalars, so the product is the same in every chart. -/
+/-- The fibrewise pairing $`\mathcal{O}(-x) \times \mathcal{O}(x) \to \mathcal{O}` at {lean}`z`: the
+product of the coordinates of the two vectors in their preferred charts at {lean}`z`. The coordinate
+changes of $`\mathcal{O}(-x)` and $`\mathcal{O}(x)` are inverse scalars, so the product is the same
+in every chart. -/
 def negPointTwistPairing (x z : X) :
     (negPointTwistCore ℂ (Bundle.Trivial X ℂ) x).Fiber z →ₗ[ℂ]
       (pointTwistCore ℂ (Bundle.Trivial X ℂ) x).Fiber z →ₗ[ℂ] ℂ :=
@@ -451,7 +473,7 @@ def negPointTwistPairing (x z : X) :
     negPointTwistPairing x z u v = u * v :=
   (rfl)
 
-/-- The pairing of `𝒪(-x)` with `𝒪(x)` is nondegenerate in every fibre. -/
+/-- The pairing of $`\mathcal{O}(-x)` with $`\mathcal{O}(x)` is nondegenerate in every fibre. -/
 theorem negPointTwistPairing_nondegenerate (x z : X) :
     (negPointTwistPairing x z).Nondegenerate := by
   refine ⟨fun u hu ↦ ?_, fun v hv ↦ ?_⟩
@@ -460,8 +482,8 @@ theorem negPointTwistPairing_nondegenerate (x z : X) :
   · exact (one_mul (M := ℂ) v).symm.trans
       ((negPointTwistPairing_apply x z 1 v).symm.trans (hv (1 : ℂ)))
 
-/-- Paired with the canonical section of `𝒪(x)`, a vector of `𝒪(-x)` gives its image under the
-inclusion into the trivial bundle. -/
+/-- Paired with the canonical section of $`\mathcal{O}(x)`, a vector of $`\mathcal{O}(-x)` gives its
+image under the inclusion into the trivial bundle. -/
 theorem negPointTwistPairing_pointTwistSection (x z : X)
     (u : ℂ) :
     negPointTwistPairing x z u (pointTwistSection x z) =
@@ -473,8 +495,8 @@ theorem negPointTwistPairing_pointTwistSection (x z : X)
   exact (congrArg Prod.snd
     ((trivializationAt ℂ (Bundle.Trivial X ℂ) z).apply_mk_symm (mem_univ z) _)).symm
 
-/-- In the chart `(y, b)`, the coordinates of vectors of `𝒪(-x)` and `𝒪(x)` multiply to their
-pairing. -/
+/-- In the chart $`(y, b)`, the coordinates of vectors of $`\mathcal{O}(-x)` and $`\mathcal{O}(x)`
+multiply to their pairing. -/
 theorem negPointTwistCore_localTriv_mul_pointTwistCore_localTriv {x z : X} {i : X × Bool}
     (hz : z ∈ (negPointTwistCore ℂ (Bundle.Trivial X ℂ) x).baseSet i)
     (u v : ℂ) :
@@ -499,8 +521,8 @@ theorem negPointTwistCore_localTriv_mul_pointTwistCore_localTriv {x z : X} {i : 
 
 variable [IsManifold 𝓘(ℂ) n X]
 
-/-- The pairing of `C^n` sections of `𝒪(-x)` and `𝒪(x)` is a `C^n` function; for `n = ∞`, or
-`n = ω`, the pairing of holomorphic sections is holomorphic. -/
+/-- The pairing of $`C^n` sections of $`\mathcal{O}(-x)` and $`\mathcal{O}(x)` is a $`C^n` function;
+for $`n = \infty`, or $`n = \omega`, the pairing of holomorphic sections is holomorphic. -/
 theorem contMDiff_negPointTwistPairing {x : X}
     {τ : ∀ z, (negPointTwistCore ℂ (Bundle.Trivial X ℂ) x).Fiber z}
     {τ' : ∀ z, (pointTwistCore ℂ (Bundle.Trivial X ℂ) x).Fiber z}
@@ -521,9 +543,9 @@ theorem contMDiff_negPointTwistPairing {x : X}
     with z hz
   exact (negPointTwistCore_localTriv_mul_pointTwistCore_localTriv hz (τ z) (τ' z)).symm
 
-/-- On a compact connected curve, the trivial negative point twist `𝒪(-x)` has no nonzero
-holomorphic sections: a holomorphic section is a holomorphic function vanishing at `x`, so it is
-zero. On the Riemann sphere this is `H⁰(𝒪(-1)) = 0`. -/
+/-- On a compact connected curve, the trivial negative point twist $`\mathcal{O}(-x)` has no nonzero
+holomorphic sections: a holomorphic section is a holomorphic function vanishing at {lean}`x`, so it
+is zero. On the Riemann sphere this is $`H^0(\mathcal{O}(-1)) = 0`. -/
 theorem negPointTwist_trivial_section_eq_zero [CompactSpace X] [PreconnectedSpace X]
     [IsManifold 𝓘(ℂ) 1 X] {x : X}
     {τ : ∀ z, (negPointTwistCore ℂ (Bundle.Trivial X ℂ) x).Fiber z}

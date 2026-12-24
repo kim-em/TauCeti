@@ -6,70 +6,79 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal atlas of compatible trivializations of a `C^n` vector bundle
+# The maximal atlas of compatible trivializations of a $`C^n` vector bundle
 
-Mathlib makes the total space of a vector bundle `E` with fibre `F` over `B` a charted space
-modelled on `B × F`, whose charts are the trivializations of the bundle's atlas, and shows that
-for a `C^n` vector bundle these charts are compatible for the groupoid
-`contMDiffFiberwiseLinear B F IB n` of bi-`C^n` fiberwise linear maps. The maximal atlas of that
-groupoid is the set of all trivializations compatible with the bundle's `C^n` structure. Over
-`𝓘(ℂ, EB)` and for positive regularity `n ≠ 0` it is the maximal atlas of holomorphic
-trivializations of a holomorphic vector bundle; for `n = 0` it only records continuity.
+Mathlib makes the total space of a vector bundle $`E` with fibre $`F` over $`B` a charted space
+modelled on $`B \times F`, whose charts are the trivializations of the bundle's atlas, and shows
+that for a $`C^n` vector bundle these charts are compatible for the groupoid
+{name}`contMDiffFiberwiseLinear` (for $`B`, $`F`, $`IB` and $`n`) of bi-$`C^n` fiberwise linear
+maps. The maximal atlas of that groupoid is the set of all trivializations compatible with the
+bundle's $`C^n` structure. Over $`\mathcal{I}(\mathbb{C}, EB)` and for positive regularity
+$`n \ne 0` it is the maximal atlas of holomorphic trivializations of a holomorphic vector bundle;
+for $`n = 0` it only records continuity.
 
-This file characterizes that maximal atlas by gauges. For two linear trivializations `e` and
-`e'`, the coordinate change `e.symm ≫ₕ e'` lies in the groupoid exactly when the fibrewise
-coordinate changes `e.coordChangeL 𝕜 e'` and `e'.coordChangeL 𝕜 e` are `C^n` on the overlap of
-the base sets. Hence a linear trivialization lies in the maximal atlas exactly when its
-coordinate changes with every trivialization of the bundle's atlas are `C^n` gauges, and the
-coordinate changes between any two members of the maximal atlas are `C^n`.
+This file characterizes that maximal atlas by gauges. For two linear trivializations $`e` and $`e'`,
+the coordinate change $`e' \circ e^{-1}` lies in the groupoid exactly when the fibrewise coordinate
+changes {name}`Bundle.Trivialization.coordChangeL` over 𝕜 from $`e` to $`e'` and
+{name}`Bundle.Trivialization.coordChangeL` over 𝕜 from $`e'` to $`e` are $`C^n` on the overlap of
+the base sets. Hence a linear trivialization lies in the maximal atlas exactly when its coordinate
+changes with every trivialization of the bundle's atlas are $`C^n` gauges, and the coordinate
+changes between any two members of the maximal atlas are $`C^n`.
 
-Changes of frame are gauge transforms. `Bundle.Trivialization.transFiberwiseLinear` modifies a
-trivialization `e` by a family `φ : B → F ≃L[𝕜] F`, and a gauge transform of a member of the
-maximal atlas is again a member exactly when `φ` and its fibrewise inverse are `C^n` on the base
-set. Finally, the smoothness criteria for maps into the total space and for sections, which
-Mathlib states for trivializations of the bundle's atlas, hold verbatim for every member of the
-maximal atlas.
+Changes of frame are gauge transforms. {forward}`Bundle.Trivialization.transFiberwiseLinear`
+modifies a trivialization $`e` by a family $`\varphi`, assigning to each point of $`B` a continuous
+𝕜-linear equivalence of $`F` with itself, and a gauge transform of a member of the maximal atlas is
+again a member exactly when $`\varphi` and its fibrewise inverse are $`C^n` on the base set.
+Finally, the smoothness criteria for maps into the total space and for sections, which Mathlib
+states for trivializations of the bundle's atlas, hold verbatim for every member of the maximal
+atlas.
 
 ## Main results
 
-* `Bundle.Trivialization.symm_trans_mem_contMDiffFiberwiseLinear_iff`: the coordinate change
-  between two linear trivializations is bi-`C^n` fiberwise linear exactly when both fibrewise
-  coordinate changes are `C^n` on the overlap.
-* `Bundle.Trivialization.mem_maximalAtlas_contMDiffFiberwiseLinear_iff`: a linear trivialization
-  lies in the maximal atlas exactly when its coordinate changes with the atlas are `C^n`.
-* `Bundle.Trivialization.contMDiffOn_coordChangeL_of_mem_maximalAtlas`: coordinate changes
-  between members of the maximal atlas are `C^n`.
-* `Bundle.Trivialization.transFiberwiseLinear`: the gauge transform of a trivialization, with
-  coordinate changes `Bundle.Trivialization.coordChangeL_transFiberwiseLinear_left` and
-  `Bundle.Trivialization.coordChangeL_transFiberwiseLinear_right`.
-* `Bundle.Trivialization.transFiberwiseLinear_mem_maximalAtlas_iff`: a gauge transform of a
-  member of the maximal atlas is a member exactly when the gauge is bi-`C^n`.
-* `Bundle.Trivialization.mem_maximalAtlas_of_eq_on_baseSet`: a trivialization agreeing on its base
-  set with a member of `G.maximalAtlas` also belongs to `G.maximalAtlas`.
-* `Bundle.Trivialization.contMDiffOn_of_mem_maximalAtlas`: members of the maximal atlas are
+* {forward}`Bundle.Trivialization.symm_trans_mem_contMDiffFiberwiseLinear_iff`: the coordinate
+  change between two linear trivializations is bi-$`C^n` fiberwise linear exactly when both
+  fibrewise coordinate changes are $`C^n` on the overlap.
+* {forward}`Bundle.Trivialization.mem_maximalAtlas_contMDiffFiberwiseLinear_iff`: a linear
+  trivialization lies in the maximal atlas exactly when its coordinate changes with the atlas are
+  $`C^n`.
+* {forward}`Bundle.Trivialization.contMDiffOn_coordChangeL_of_mem_maximalAtlas`: coordinate changes
+  between members of the maximal atlas are $`C^n`.
+* {forward}`Bundle.Trivialization.transFiberwiseLinear`: the gauge transform of a trivialization,
+  with coordinate changes {forward}`Bundle.Trivialization.coordChangeL_transFiberwiseLinear_left`
+  and {forward}`Bundle.Trivialization.coordChangeL_transFiberwiseLinear_right`.
+* {forward}`Bundle.Trivialization.transFiberwiseLinear_mem_maximalAtlas_iff`: a gauge transform of a
+  member of the maximal atlas is a member exactly when the gauge is bi-$`C^n`.
+* {forward}`Bundle.Trivialization.mem_maximalAtlas_of_eq_on_baseSet`: a trivialization agreeing on
+  its base set with a member of the maximal atlas {name}`StructureGroupoid.maximalAtlas` of a
+  structure groupoid $`G` also belongs to that maximal atlas.
+* {forward}`Bundle.Trivialization.contMDiffOn_of_mem_maximalAtlas`: members of the maximal atlas are
   smooth on their source.
-* `Bundle.Trivialization.contMDiffWithinAt_iff_of_mem_maximalAtlas`,
-  `Bundle.Trivialization.contMDiffAt_section_iff_of_mem_maximalAtlas`: smoothness of maps into
-  the total space and of sections can be read off in any member of the maximal atlas.
+* {forward}`Bundle.Trivialization.contMDiffWithinAt_iff_of_mem_maximalAtlas`,
+  {forward}`Bundle.Trivialization.contMDiffAt_section_iff_of_mem_maximalAtlas`: smoothness of maps
+  into the total space and of sections can be read off in any member of the maximal atlas.
 
 ## Provenance
 
 No formal source is vendored. The proofs follow Mathlib's
-`Mathlib/Geometry/Manifold/VectorBundle/Basic.lean` and
-`Mathlib/Geometry/Manifold/VectorBundle/FiberwiseLinear.lean`, by Floris van Doorn and Heather
-Macbeth: the proof of `ContMDiffFiberwiseLinear.hasGroupoid` and the characterization
-`mem_contMDiffFiberwiseLinear_iff` drive the groupoid criterion, the gauge transform is built from
-`FiberwiseLinear.openPartialHomeomorph`, and the section criteria extend
-`Bundle.Trivialization.contMDiffWithinAt_iff` and `Bundle.Trivialization.contMDiffAt_section_iff`
-from trivializations of the bundle's atlas to the maximal atlas.
+{module}`Mathlib.Geometry.Manifold.VectorBundle.Basic` and
+{module}`Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear`, by Floris van Doorn and Heather
+Macbeth: the proof of {name}`ContMDiffFiberwiseLinear.hasGroupoid` and the characterization
+{name}`mem_contMDiffFiberwiseLinear_iff` drive the groupoid criterion, the gauge transform is built
+from {name}`FiberwiseLinear.openPartialHomeomorph`, and the section criteria extend
+{name}`Bundle.Trivialization.contMDiffWithinAt_iff` and
+{name}`Bundle.Trivialization.contMDiffAt_section_iff` from trivializations of the bundle's atlas to
+the maximal atlas.
 
 ## References
 
-* Norman Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951,
+* Norman Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951,
   Part I, §§2–3 (coordinate bundles, coordinate transformations and equivalent atlases).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2
   (holomorphic vector bundles and their holomorphic trivializations).
 -/
 
@@ -81,7 +90,7 @@ open scoped Manifold Topology ContDiff
 namespace Bundle.Trivialization
 
 /-- If two bundle trivializations have the same base set and agree on every fibre over that base
-set, and the second belongs to the maximal atlas of a structure groupoid `G`, then so does the
+set, and the second belongs to the maximal atlas of a structure groupoid {lean}`G`, then so does the
 first. -/
 theorem mem_maximalAtlas_of_eq_on_baseSet {B F : Type*} [TopologicalSpace B] [TopologicalSpace F]
     {E : B → Type*} [TopologicalSpace (TotalSpace F E)] [ChartedSpace (B × F) (TotalSpace F E)]
@@ -108,9 +117,9 @@ variable {Z : Type*} [TopologicalSpace Z] {proj : Z → B} (e : Trivialization F
   (φ : B → F ≃L[𝕜] F) (hφ : ContinuousOn (fun x ↦ (φ x : F →L[𝕜] F)) e.baseSet)
   (h2φ : ContinuousOn (fun x ↦ ((φ x).symm : F →L[𝕜] F)) e.baseSet)
 
-/-- The gauge transform of a trivialization `e` by a family `φ` of continuous linear
-automorphisms of the fibre, continuous with continuous inverse on `e.baseSet`: it sends `p` to
-`((e p).1, φ (e p).1 (e p).2)`, and has the same base set as `e`. -/
+/-- The gauge transform of a trivialization {lean}`e` by a family {lean}`φ` of continuous linear
+automorphisms of the fibre, continuous with continuous inverse on {lean}`e.baseSet`: it sends $`p`
+to $`(\pi_1(e(p)), \varphi(\pi_1(e(p)))(\pi_2(e(p))))`, and has the same base set as {lean}`e`. -/
 def transFiberwiseLinear : Trivialization F proj where
   toOpenPartialHomeomorph := e.toOpenPartialHomeomorph.trans'
     (FiberwiseLinear.openPartialHomeomorph φ e.open_baseSet hφ h2φ) e.target_eq
@@ -181,8 +190,8 @@ end Gauge
 variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] [TopologicalSpace HB]
   [ChartedSpace HB B] {IB : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
 
-/-- The coordinate change `e.symm ≫ₕ e'` between two linear trivializations is a bi-`C^n`
-fiberwise linear map exactly when the fibrewise coordinate changes in both directions are `C^n`
+/-- The coordinate change $`e' \circ e^{-1}` between two linear trivializations is a bi-$`C^n`
+fiberwise linear map exactly when the fibrewise coordinate changes in both directions are $`C^n`
 on the overlap of the base sets. -/
 theorem symm_trans_mem_contMDiffFiberwiseLinear_iff (e e' : Trivialization F (π F E))
     [e.IsLinear 𝕜] [e'.IsLinear 𝕜] :
@@ -230,8 +239,8 @@ variable [∀ x, TopologicalSpace (E x)] [FiberBundle F E]
 
 variable {e e' : Trivialization F (π F E)} [e.IsLinear 𝕜] [e'.IsLinear 𝕜]
 
-/-- The fibrewise coordinate change between two members of the maximal atlas of `C^n`
-trivializations is `C^n` on the overlap of their base sets. -/
+/-- The fibrewise coordinate change between two members of the maximal atlas of $`C^n`
+trivializations is $`C^n` on the overlap of their base sets. -/
 theorem contMDiffOn_coordChangeL_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E))
@@ -242,8 +251,8 @@ theorem contMDiffOn_coordChangeL_of_mem_maximalAtlas
   ((symm_trans_mem_contMDiffFiberwiseLinear_iff e e').1
     (StructureGroupoid.compatible_of_mem_maximalAtlas he he')).1
 
-/-- The fibrewise coordinate change between two members of the maximal atlas of `C^n`
-trivializations is `C^n` at every point of the overlap of their base sets. -/
+/-- The fibrewise coordinate change between two members of the maximal atlas of $`C^n`
+trivializations is $`C^n` at every point of the overlap of their base sets. -/
 theorem contMDiffAt_coordChangeL_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E))
@@ -267,8 +276,8 @@ variable {E : B → Type*} [TopologicalSpace (TotalSpace F E)]
   {IM : ModelWithCorners 𝕜 EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
 
-/-- A map into the total space whose base map is `C^n` and whose fibre coordinate in one member
-of the maximal atlas of `C^n` trivializations is `C^n` has `C^n` fibre coordinate in every other
+/-- A map into the total space whose base map is $`C^n` and whose fibre coordinate in one member
+of the maximal atlas of $`C^n` trivializations is $`C^n` has $`C^n` fibre coordinate in every other
 member whose source contains the point. -/
 theorem _root_.ContMDiffWithinAt.change_section_trivialization_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
@@ -326,9 +335,9 @@ section Atlas
 variable [VectorBundle 𝕜 F E]
 
 variable (IB n) in
-/-- A linear trivialization lies in the maximal atlas of `C^n` trivializations exactly when its
+/-- A linear trivialization lies in the maximal atlas of $`C^n` trivializations exactly when its
 fibrewise coordinate changes with every trivialization of the bundle's atlas, in both directions,
-are `C^n` on the overlaps of the base sets. -/
+are $`C^n` on the overlaps of the base sets. -/
 theorem mem_maximalAtlas_contMDiffFiberwiseLinear_iff (e : Trivialization F (π F E))
     [e.IsLinear 𝕜] :
     e.toOpenPartialHomeomorph ∈
@@ -351,9 +360,9 @@ theorem mem_maximalAtlas_contMDiffFiberwiseLinear_iff (e : Trivialization F (π 
     exact ⟨⟨h₁, h₂⟩, h₂, h₁⟩
 
 variable (IB n) in
-/-- Every trivialization of the atlas of a `C^n` vector bundle lies in the maximal atlas of `C^n`
-trivializations. Unlike `StructureGroupoid.subset_maximalAtlas`, this needs no manifold structure
-on the base. -/
+/-- Every trivialization of the atlas of a $`C^n` vector bundle lies in the maximal atlas of $`C^n`
+trivializations. Unlike {name}`StructureGroupoid.subset_maximalAtlas`, this needs no manifold
+structure on the base. -/
 theorem mem_maximalAtlas_of_memTrivializationAtlas [ContMDiffVectorBundle n F E IB]
     (e : Trivialization F (π F E)) [MemTrivializationAtlas e] :
     e.toOpenPartialHomeomorph ∈
@@ -367,8 +376,8 @@ section GaugeMaximalAtlas
 
 variable {e : Trivialization F (π F E)} [e.IsLinear 𝕜] [VectorBundle 𝕜 F E]
 
-/-- A gauge transform of a member of the maximal atlas of `C^n` trivializations is again a member
-exactly when the gauge and its fibrewise inverse are `C^n` on the base set. -/
+/-- A gauge transform of a member of the maximal atlas of $`C^n` trivializations is again a member
+exactly when the gauge and its fibrewise inverse are $`C^n` on the base set. -/
 theorem transFiberwiseLinear_mem_maximalAtlas_iff
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E))
@@ -423,8 +432,8 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] [Topologi
   {f : M → TotalSpace F E} {s : Set M} {x₀ : M}
   [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB]
 
-/-- A map into the total space of a `C^n` vector bundle is `C^n` within a set at a point exactly
-when its base map and its fibre coordinate in a member of the maximal atlas of `C^n`
+/-- A map into the total space of a $`C^n` vector bundle is $`C^n` within a set at a point exactly
+when its base map and its fibre coordinate in a member of the maximal atlas of $`C^n`
 trivializations, whose source contains the point, are. -/
 theorem contMDiffWithinAt_iff_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
@@ -441,8 +450,8 @@ theorem contMDiffWithinAt_iff_of_mem_maximalAtlas
     ⟨(hp.change_section_trivialization_of_mem_maximalAtlas he₀ he · hx₀ hx),
       (hp.change_section_trivialization_of_mem_maximalAtlas he he₀ · hx hx₀)⟩
 
-/-- A map into the total space of a `C^n` vector bundle is `C^n` at a point exactly when its base
-map and its fibre coordinate in a member of the maximal atlas of `C^n` trivializations, whose
+/-- A map into the total space of a $`C^n` vector bundle is $`C^n` at a point exactly when its base
+map and its fibre coordinate in a member of the maximal atlas of $`C^n` trivializations, whose
 source contains the point, are. -/
 theorem contMDiffAt_iff_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
@@ -470,8 +479,9 @@ theorem contMDiffOn_of_mem_maximalAtlas
   · exact Prod.ext (e.coe_fst hq) rfl
   · exact Prod.ext (e.coe_fst hp) rfl
 
-/-- A section of a `C^n` vector bundle is `C^n` within a set at a point of the base set of a member
-of the maximal atlas of `C^n` trivializations exactly when its coordinate in that member is. -/
+/-- A section of a $`C^n` vector bundle is $`C^n` within a set at a point of the base set of a
+member of the maximal atlas of $`C^n` trivializations exactly when its coordinate in that member is.
+-/
 theorem contMDiffWithinAt_section_iff_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E))
@@ -483,8 +493,8 @@ theorem contMDiffWithinAt_section_iff_of_mem_maximalAtlas
     ((e.mem_source (x := TotalSpace.mk' F b₀ (σ b₀))).2 hb₀)]
   exact and_iff_right contMDiffWithinAt_id
 
-/-- A section of a `C^n` vector bundle is `C^n` at a point of the base set of a member of the
-maximal atlas of `C^n` trivializations exactly when its coordinate in that member is. -/
+/-- A section of a $`C^n` vector bundle is $`C^n` at a point of the base set of a member of the
+maximal atlas of $`C^n` trivializations exactly when its coordinate in that member is. -/
 theorem contMDiffAt_section_iff_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E))
@@ -493,8 +503,8 @@ theorem contMDiffAt_section_iff_of_mem_maximalAtlas
       ContMDiffAt IB 𝓘(𝕜, F) n (fun x ↦ (e ⟨x, σ x⟩).2) b₀ :=
   contMDiffWithinAt_section_iff_of_mem_maximalAtlas he hb₀
 
-/-- A section of a `C^n` vector bundle is `C^n` on a subset of the base set of a member of the
-maximal atlas of `C^n` trivializations exactly when its coordinate in that member is. -/
+/-- A section of a $`C^n` vector bundle is $`C^n` on a subset of the base set of a member of the
+maximal atlas of $`C^n` trivializations exactly when its coordinate in that member is. -/
 theorem contMDiffOn_section_iff_of_mem_maximalAtlas
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F E))

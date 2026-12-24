@@ -15,73 +15,83 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of a functional on bundle tests in a chart and a frame
 
-Let `V → M` be a smooth real vector bundle over a smooth manifold modelled on a
-finite-dimensional real inner product space `E`, and let `T` be a real continuous linear functional
-on the bundle tests `TauCeti.BundleTest I F V`. In a smooth chart `c` and a bundle frame `t` over
-its source, `T` has a local representative on the chart target
-(`Bundle.Trivialization.chartDistributionCLM`). Its **component along** `v : F`
-(`Bundle.Trivialization.chartComponent`) is the complex distribution `φ ↦ T (φ • v)` on the chart
-target, the test function `φ • v` being extended to a bundle test through the chart and the frame.
+Let $`V \to M` be a smooth real vector bundle over a smooth manifold modelled on a
+finite-dimensional real inner product space $`E`, and let $`T` be a real continuous linear
+functional on the bundle tests {name}`TauCeti.BundleTest` $`I F V`. In a smooth chart $`c` and a
+bundle frame $`t` over its source, $`T` has a local representative on the chart target
+({name}`Bundle.Trivialization.chartDistributionCLM`). Its *component along* $`v : F`
+({forward}`Bundle.Trivialization.chartComponent`) is the complex distribution
+$`\varphi \mapsto T (\varphi \cdot v)` on the chart target, the test function $`\varphi \cdot v`
+being extended to a bundle test through the chart and the frame.
 
-This file computes how the components change with the chart and the frame. For two charts `c`,
-`c'` with smooth inverses and frames `t`, `t'`, near a point of the source of the chart transition
-`κ = c ∘ c'⁻¹`, the component along `v` in `(t', c')` is
+This file computes how the components change with the chart and the frame. For two charts $`c`,
+$`c'` with smooth inverses and frames $`t`, $`t'`, near a point of the source of the chart
+transition $`\kappa = c \circ c'^{-1}`, the component along $`v` in $`(t', c')` is
 
-`S'_v = ∑ⱼ gⱼ κ^* S_{bⱼ}`, with `gⱼ = |det Dκ| · bⱼ*(G(c'⁻¹ ·) v)`,
+$`S'_v = \sum_j g_j \kappa^* S_{b_j}`, with
+$`g_j = |\det D\kappa| \cdot b_j^*(G(c'^{-1} \cdot)\, v)`,
 
-where `S_{bⱼ}` are the components in `(t, c)` along the basis `(bⱼ) = Module.finBasis ℝ F`,
-`G = t ∘ t'⁻¹` is the change of frame and `κ^*` is the pullback of distributions
-(`Distribution.compCLMOfOpenPartialHomeomorph`)
-(`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`). The transition `κ` is smooth with
-smooth inverse (`OpenPartialHomeomorph.contDiffOn_symm_trans_and_symm_of_contMDiffOn`), and the
-coefficients `gⱼ` are smooth on the source of `κ`
-(`Bundle.Trivialization.contDiffOn_abs_det_fderiv_mul_coord_coordChangeL`), so near every point
-of the source of `κ` the formula holds with globally smooth coefficients
-(`Bundle.Trivialization.exists_restrictCLM_chartComponent_eq_sum`). Any property of distributions
-at a point that is preserved by pullback, smooth multiples and finite sums, such as local Sobolev
-regularity, is therefore independent of the chart and the frame. Microlocal smoothness transfers
-in the same way once covectors are transformed by the transpose of `Dκ`.
+where $`S_{b_j}` are the components in $`(t, c)` along the basis $`(b_j)`, given by
+{name}`Module.finBasis` for $`\mathbb{R}` and $`F`, $`G = t \circ t'^{-1}` is the change of frame
+and $`\kappa^*` is the pullback of distributions
+({name}`Distribution.compCLMOfOpenPartialHomeomorph`)
+({forward}`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`). The transition $`\kappa` is
+smooth with smooth inverse
+({name}`OpenPartialHomeomorph.contDiffOn_symm_trans_and_symm_of_contMDiffOn`), and the coefficients
+$`g_j` are smooth on the source of $`\kappa`
+({forward}`Bundle.Trivialization.contDiffOn_abs_det_fderiv_mul_coord_coordChangeL`), so near every
+point of the source of $`\kappa` the formula holds with globally smooth coefficients
+({forward}`Bundle.Trivialization.exists_restrictCLM_chartComponent_eq_sum`). Any property of
+distributions at a point that is preserved by pullback, smooth multiples and finite sums, such as
+local Sobolev regularity, is therefore independent of the chart and the frame. Microlocal smoothness
+transfers in the same way once covectors are transformed by the transpose of $`D\kappa`.
 
 ## The argument
 
-Near `y`, a test function `φ • v` read in the chart `c'` and the frame `t'` is the bundle test
-`x ↦ φ(c' x) t'⁻¹(v)`. Over the overlap of the two charts this is `t⁻¹(φ(c' x) G(x) v)`, that is,
-the test function `z ↦ φ(κ⁻¹ z) G(c⁻¹ z) v` read in the chart `c` and the frame `t`. Writing `G v`
-in the basis `(bⱼ)` and the composition with `κ⁻¹` as the pushforward of test densities along `κ`,
-which carries the Jacobian `|det Dκ⁻¹|` (`TestFunction.pushforwardCLM`), gives the formula above.
+Near $`y`, a test function $`\varphi \cdot v` read in the chart $`c'` and the frame $`t'` is the
+bundle test $`x \mapsto \varphi(c' x) t'^{-1}(v)`. Over the overlap of the two charts this is
+$`t^{-1}(\varphi(c' x) G(x) v)`, that is, the test function
+$`z \mapsto \varphi(\kappa^{-1} z) G(c^{-1} z) v` read in the chart $`c` and the frame $`t`. Writing
+$`G v` in the basis $`(b_j)` and the composition with $`\kappa^{-1}` as the pushforward of test
+densities along $`\kappa`, which carries the Jacobian $`|\det D\kappa^{-1}|`
+({name}`TestFunction.pushforwardCLM`), gives the formula above.
 
 ## Main declarations
 
-* `Bundle.Trivialization.chartComponent`: the component along `v` of the local representative of
-  `T` in a chart and a frame, as a complex distribution on the chart target. It is a real
-  distribution, fixed by complex conjugation (`Bundle.Trivialization.mapCLM_conj_chartComponent`).
-* `Bundle.Trivialization.isVanishingOn_chartComponent`,
-  `Bundle.Trivialization.dsupport_chartComponent_inter_target_subset`: the components of `T`
-  vanish where `T` does, so over the chart target they are supported in the chart image of the
+* {forward}`Bundle.Trivialization.chartComponent`: the component along $`v` of the local
+  representative of $`T` in a chart and a frame, as a complex distribution on the chart target. It
+  is a real distribution, fixed by complex conjugation
+  ({forward}`Bundle.Trivialization.mapCLM_conj_chartComponent`).
+* {forward}`Bundle.Trivialization.isVanishingOn_chartComponent`,
+  {forward}`Bundle.Trivialization.dsupport_chartComponent_inter_target_subset`: the components of
+  $`T` vanish where $`T` does, so over the chart target they are supported in the chart image of the
   support of the functional.
-* `Bundle.Trivialization.isVanishingOn_of_isVanishingOn_chartDistributionCLM`: conversely, a
-  functional on bundle tests vanishes over the part of a chart where its local representative
-  vanishes; so a point of the support of `T` in the chart source is read in the support of the
+* {forward}`Bundle.Trivialization.isVanishingOn_of_isVanishingOn_chartDistributionCLM`: conversely,
+  a functional on bundle tests vanishes over the part of a chart where its local representative
+  vanishes; so a point of the support of $`T` in the chart source is read in the support of the
   component along some vector of a basis of the model fibre
-  (`Bundle.Trivialization.exists_mem_dsupport_chartComponent`).
-* `Bundle.Trivialization.chartTestCLM_eq_sum_chartTestCLM`: the change of chart and frame for test
-  functions.
-* `Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`: the change of chart and frame for the
-  components.
-* `Bundle.Trivialization.contDiffOn_abs_det_fderiv_mul_coord_coordChangeL`: the smoothness of the
-  coefficients.
-* `Bundle.Trivialization.exists_restrictCLM_chartComponent_eq_sum`: the change of chart and frame
-  near a point, with globally smooth coefficients.
-* `Bundle.Trivialization.complexChartComponent`: for a bundle with fibre `ℂ`, the complex
-  distribution `S₁ - i Sᵢ` assembled from the components along `1` and `i`. On the extension of a
-  complex test function `f`, `T` is the real part of its pairing with `f`
-  (`Bundle.Trivialization.re_complexPairing_complexChartComponent`), and every component is the
-  real part of a complex multiple of it
-  (`Bundle.Trivialization.chartComponent_eq_mapCLM_smul_complexChartComponent`).
+  ({forward}`Bundle.Trivialization.exists_mem_dsupport_chartComponent`).
+* {forward}`Bundle.Trivialization.chartTestCLM_eq_sum_chartTestCLM`: the change of chart and frame
+  for test functions.
+* {forward}`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`: the change of chart and frame
+  for the components.
+* {forward}`Bundle.Trivialization.contDiffOn_abs_det_fderiv_mul_coord_coordChangeL`: the smoothness
+  of the coefficients.
+* {forward}`Bundle.Trivialization.exists_restrictCLM_chartComponent_eq_sum`: the change of chart and
+  frame near a point, with globally smooth coefficients.
+* {forward}`Bundle.Trivialization.complexChartComponent`: for a bundle with fibre $`\mathbb{C}`, the
+  complex distribution $`S_1 - i S_i` assembled from the components along $`1` and $`i`. On the
+  extension of a complex test function $`f`, $`T` is the real part of its pairing with $`f`
+  ({forward}`Bundle.Trivialization.re_complexPairing_complexChartComponent`), and every component is
+  the real part of a complex multiple of it
+  ({forward}`Bundle.Trivialization.chartComponent_eq_mapCLM_smul_complexChartComponent`).
 -/
 
 public section
@@ -110,12 +120,14 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {t' : Trivialization F (π F V)} [MemTrivializationAtlas t'] {c' : OpenPartialHomeomorph M E}
   {hc' : ContMDiffOn I 𝓘(ℝ, E) ∞ c' c'.source} {hct' : c'.source ⊆ t'.baseSet}
 
-/-- **Change of chart and frame for test functions.** Let `φ` be a test function supported in an
-open set `B` of the source of the chart transition `κ = c ∘ c'⁻¹`, and let `gⱼ` be smooth functions
-and `wⱼ` vectors of `F` with `|det Dκ| G(c'⁻¹ ·) v = ∑ⱼ gⱼ wⱼ` on `B`, where `G = t ∘ t'⁻¹` is the
-change of frame. Then the bundle test `φ • v` read in `(t', c')` is the sum of the bundle tests
-`(κ_* (gⱼ φ)) • wⱼ` read in `(t, c)`, where `κ_*` is the pushforward of test densities
-(`TestFunction.pushforwardCLM`). -/
+/-- *Change of chart and frame for test functions.* Let {lean}`φ` be a test function supported in an
+open set {lean}`B` of the source of the chart transition $`\kappa = c \circ c'^{-1}`, and let $`g_j`
+be smooth functions and $`w_j` vectors of {lean}`F` with
+$`|\det D\kappa|\, G(c'^{-1} \cdot)\, v = \sum_j g_j w_j` on {lean}`B`, where $`G = t \circ t'^{-1}`
+is the change of frame. Then the bundle test $`\varphi \cdot v` read in $`(t', c')` is the sum of
+the bundle tests $`(\kappa_*(g_j \varphi)) \cdot w_j` read in $`(t, c)`, where $`\kappa_*` is the
+pushforward of test densities ({name}`TestFunction.pushforwardCLM`).
+-/
 theorem chartTestCLM_eq_sum_chartTestCLM {ι : Type*} [Fintype ι] (v : F) (w : ι → F)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c) (c'.symm.trans c).source)
     (he' : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c).symm (c'.symm.trans c).target)
@@ -191,10 +203,10 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   (c : OpenPartialHomeomorph M E)
   (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
 
-/-- The **component along `v`** of the local representative of a real functional `T` on bundle
-tests in the chart `c` and the frame `t`: the complex distribution `φ ↦ T (φ • v)` on the chart
-target, the test function `φ • v` being extended to a bundle test through the chart and the
-frame. -/
+/-- The *component along {lean}`v`* of the local representative of a real functional {lean}`T` on
+bundle tests in the chart {lean}`c` and the frame {lean}`t`: the complex distribution
+$`\varphi \mapsto T (\varphi \cdot v)` on the chart target, the test function $`\varphi \cdot v`
+being extended to a bundle test through the chart and the frame. -/
 def chartComponent (T : BundleTest I F V →L_c[ℝ] ℝ) (v : F) :
     𝓓'(⟨c.target, c.open_target⟩, ℂ) :=
   mapCLM (ofRealCLM ∘L ContinuousLinearMap.apply ℝ ℝ v) (t.chartDistributionCLM c hc hct T)
@@ -253,8 +265,9 @@ theorem mapCLM_conj_chartComponent (T : BundleTest I F V →L_c[ℝ] ℝ) (v : F
   ext φ
   simp
 
-/-- The component along `v` of the local representative of the point mass `δ_x ℓ`, in a chart
-whose source contains `x`, is the Euclidean point mass at `c x` times `ℓ (t⁻¹ v)`. -/
+/-- The component along {lean}`v` of the local representative of the point mass
+$`\delta_x \mathcal{l}`, in a chart whose source contains {lean}`x`, is the Euclidean point mass at
+{lean}`c x` times $`\ell(t^{-1}(v))`. -/
 theorem chartComponent_delta_of_mem {x : M} (hx : x ∈ c.source) (ℓ : V x →L[ℝ] ℝ) (v : F) :
     t.chartComponent c hc hct (BundleTest.delta x ℓ) v =
       ((ℓ (t.symmL ℝ x v) : ℝ) : ℂ) •
@@ -263,14 +276,14 @@ theorem chartComponent_delta_of_mem {x : M} (hx : x ∈ c.source) (ℓ : V x →
   ext φ
   simp [mul_comm]
 
-/-- In a chart whose source does not contain `x`, every component of the local representative of a
-point mass at `x` vanishes. -/
+/-- In a chart whose source does not contain {lean}`x`, every component of the local representative
+of a point mass at {lean}`x` vanishes. -/
 theorem chartComponent_delta_of_notMem {x : M} (hx : x ∉ c.source) (ℓ : V x →L[ℝ] ℝ) (v : F) :
     t.chartComponent c hc hct (BundleTest.delta x ℓ) v = 0 := by
   rw [chartComponent_def, chartDistributionCLM_delta_of_notMem _ _ _ _ hx, map_zero]
 
 /-- The components along a basis of the model fibre determine all components: the component along
-`v` is the combination of those along `b i` with the coordinates of `v`. -/
+{lean}`v` is the combination of those along $`b(i)` with the coordinates of {lean}`v`. -/
 theorem chartComponent_eq_sum {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ F)
     (T : BundleTest I F V →L_c[ℝ] ℝ) (v : F) :
     t.chartComponent c hc hct T v = ∑ i, (b.repr v i : ℂ) • t.chartComponent c hc hct T (b i) := by
@@ -281,8 +294,8 @@ theorem chartComponent_eq_sum {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ
   simp only [map_sum, map_smul, smul_eq_mul, ofReal_sum, ofReal_mul]
 
 variable {t c hc hct} in
-/-- If over an open set `B` the local representative of `S` is `g` times that of `T`, then so are
-its components. -/
+/-- If over an open set {lean}`B` the local representative of {lean}`S` is {lean}`g` times that of
+{lean}`T`, then so are its components. -/
 theorem restrictCLM_chartComponent_eq_smulLeftCLM {S T : BundleTest I F V →L_c[ℝ] ℝ} {B : Opens E}
     {g : E → ℝ} (_hg : ContDiff ℝ ∞ g)
     (h : (restrictCLM (t.chartDistributionCLM c hc hct S) : 𝓓'(B, F →L[ℝ] ℝ)) =
@@ -295,8 +308,9 @@ theorem restrictCLM_chartComponent_eq_smulLeftCLM {S T : BundleTest I F V →L_c
     Distribution.smulLeftCLM_apply_apply] at h
   simp [h]
 
-/-- If a functional `T` on bundle tests vanishes on a set `U`, then its components in a chart `c`
-and a frame `t` vanish on the part `c.target ∩ c⁻¹ ⁻¹' U` of the chart target read from `U`. -/
+/-- If a functional {lean}`T` on bundle tests vanishes on a set {lean}`U`, then its components in a
+chart {lean}`c` and a frame {lean}`t` vanish on the part
+$`\operatorname{target}(c) \cap (c^{-1})^{-1}(U)` of the chart target read from {lean}`U`. -/
 theorem isVanishingOn_chartComponent {T : BundleTest I F V →L_c[ℝ] ℝ} {U : Set M}
     (hTU : BundleTest.IsVanishingOn ⇑T U) (v : F) :
     IsVanishingOn (t.chartComponent c hc hct T v) (c.target ∩ c.symm ⁻¹' U) := by
@@ -309,8 +323,8 @@ theorem isVanishingOn_chartComponent {T : BundleTest I F V →L_c[ℝ] ℝ} {U :
   rintro _ ⟨z, hz, rfl⟩
   exact (hφ (TestFunction.tsupport_postcompCLM_subset _ φ hz)).2
 
-/-- Over the chart target, the support of a component of `T` lies in the image under the chart of
-the support of `T`. -/
+/-- Over the chart target, the support of a component of {lean}`T` lies in the image under the chart
+of the support of {lean}`T`. -/
 theorem dsupport_chartComponent_inter_target_subset (T : BundleTest I F V →L_c[ℝ] ℝ) (v : F) :
     Distribution.dsupport (t.chartComponent c hc hct T v) ∩ c.target ⊆
       c.symm ⁻¹' BundleTest.dsupport T := by
@@ -329,11 +343,12 @@ variable {t' : Trivialization F (π F V)} [MemTrivializationAtlas t']
   {c' : OpenPartialHomeomorph M E}
   {hc' : ContMDiffOn I 𝓘(ℝ, E) ∞ c' c'.source} {hct' : c'.source ⊆ t'.baseSet}
 
-/-- **Change of chart and frame for the components.** Let `B` be an open set in the source of the
-chart transition `κ = c ∘ c'⁻¹`, and `gⱼ` smooth functions equal on `B` to
-`|det Dκ| · bⱼ*(G(c'⁻¹ ·) v)`, where `G = t ∘ t'⁻¹` is the change of frame and `(bⱼ)` the basis
-`Module.finBasis ℝ F`. Then on `B` the component along `v` in `(t', c')` is `∑ⱼ gⱼ κ^* S_{bⱼ}`,
-where `S_{bⱼ}` are the components in `(t, c)` and `κ^*` is the pullback of distributions. -/
+/-- *Change of chart and frame for the components.* Let {lean}`B` be an open set in the source of
+the chart transition $`\kappa = c \circ c'^{-1}`, and $`g_j` smooth functions equal on {lean}`B` to
+$`|\det D\kappa| \cdot b_j^*(G(c'^{-1} \cdot)\, v)`, where $`G = t \circ t'^{-1}` is the change of
+frame and $`(b_j)` the basis {lean}`Module.finBasis ℝ F`. Then on {lean}`B` the component along
+{lean}`v` in $`(t', c')` is $`\sum_j g_j \kappa^* S_{b_j}`, where $`S_{b_j}` are the components in
+$`(t, c)` and $`\kappa^*` is the pullback of distributions. -/
 theorem restrictCLM_chartComponent_eq_sum (T : BundleTest I F V →L_c[ℝ] ℝ) (v : F)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c) (c'.symm.trans c).source)
     (he' : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c).symm (c'.symm.trans c).target)
@@ -356,8 +371,9 @@ theorem restrictCLM_chartComponent_eq_sum (T : BundleTest I F V →L_c[ℝ] ℝ)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
 include hct hct' in
-/-- The coefficient `z ↦ |det Dκ(z)| bⱼ*(G(c'⁻¹ z) v)` of the change of chart and frame is smooth
-on the source of the transition `κ = c ∘ c'⁻¹`, where `G = t ∘ t'⁻¹` is the change of frame. -/
+/-- The coefficient $`z \mapsto |\det D\kappa(z)|\, b_j^*(G(c'^{-1} z)\, v)` of the change of chart
+and frame is smooth on the source of the transition $`\kappa = c \circ c'^{-1}`, where
+$`G = t \circ t'^{-1}` is the change of frame. -/
 theorem contDiffOn_abs_det_fderiv_mul_coord_coordChangeL
     (he : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c) (c'.symm.trans c).source)
     (he' : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c).symm (c'.symm.trans c).target)
@@ -376,12 +392,13 @@ theorem contDiffOn_abs_det_fderiv_mul_coord_coordChangeL
     (n := (⊤ : ℕ∞))
   exact hdet.mul (hcoord.comp_contDiffOn (hG.clm_apply contDiffOn_const))
 
-/-- **Change of chart and frame near a point.** Every point `y` of the source of the chart
-transition `κ = c ∘ c'⁻¹` has an open neighbourhood `B` in the source of `κ` and smooth functions
-`gⱼ` on `E` such that on `B` the component along `v` in `(t', c')` is `∑ⱼ gⱼ κ^* S_{bⱼ}`, where
-`S_{bⱼ}` are the components in `(t, c)` along the basis `(bⱼ) = Module.finBasis ℝ F` and `κ^*` is
-the pullback of distributions. On `B`, `gⱼ = |det Dκ| · bⱼ*(G(c'⁻¹ ·) v)` for the change of frame
-`G = t ∘ t'⁻¹` (`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`). -/
+/-- *Change of chart and frame near a point.* Every point {lean}`y` of the source of the chart
+transition $`\kappa = c \circ c'^{-1}` has an open neighbourhood $`B` in the source of $`\kappa` and
+smooth functions $`g_j` on {lean}`E` such that on $`B` the component along {lean}`v` in $`(t', c')`
+is $`\sum_j g_j \kappa^* S_{b_j}`, where $`S_{b_j}` are the components in $`(t, c)` along the basis
+$`(b_j)` given by {lean}`Module.finBasis ℝ F` and $`\kappa^*` is the pullback of distributions.
+On $`B`, $`g_j = |\det D\kappa| \cdot b_j^*(G(c'^{-1} \cdot)\, v)` for the change of frame
+$`G = t \circ t'^{-1}` ({name}`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`). -/
 theorem exists_restrictCLM_chartComponent_eq_sum
     (hcs' : ContMDiffOn 𝓘(ℝ, E) I ∞ c'.symm c'.target)
     (he : ContDiffOn ℝ (⊤ : ℕ∞) (c'.symm.trans c) (c'.symm.trans c).source)
@@ -426,10 +443,11 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
   (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
 
-/-- **Vanishing is read in a chart.** If the local representative of a functional `T` on bundle
-tests in a smooth chart `c` with smooth inverse and a frame `t` vanishes on an open subset `B` of
-the chart target, then `T` vanishes on the part `c.source ∩ c ⁻¹' B` of the chart source. This is
-the converse of `Bundle.Trivialization.isVanishingOn_chartComponent`. -/
+/-- *Vanishing is read in a chart.* If the local representative of a functional {lean}`T` on bundle
+tests in a smooth chart {lean}`c` with smooth inverse and a frame {lean}`t` vanishes on an open
+subset {lean}`B` of the chart target, then {lean}`T` vanishes on the part {lean}`c.source ∩ c ⁻¹' B`
+of the chart source. This is the converse of
+{name}`Bundle.Trivialization.isVanishingOn_chartComponent`. -/
 theorem isVanishingOn_of_isVanishingOn_chartDistributionCLM
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target) {T : BundleTest I F V →L_c[ℝ] W}
     {B : Set E} (hB : IsOpen B)
@@ -469,10 +487,12 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
   (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
 
-/-- A point `x` of the chart source lies in the support of `T` only if `c x` lies in the support of
-the component of `T` along some vector `b i` of a basis of the model fibre. This is the converse of
-`Bundle.Trivialization.dsupport_chartComponent_inter_target_subset`: over the chart target, the
-union of the supports of the components along a basis is the chart image of the support of `T`. -/
+/-- A point {lean}`x` of the chart source lies in the support of {lean}`T` only if {lean}`c x` lies
+in the support of the component of {lean}`T` along some vector $`b(i)` of a basis of the model
+fibre. This is the converse of
+{name}`Bundle.Trivialization.dsupport_chartComponent_inter_target_subset`: over the chart target,
+the union of the supports of the components along a basis is the chart image of the support of
+{lean}`T`. -/
 theorem exists_mem_dsupport_chartComponent {ι : Type*} [Finite ι] (b : Module.Basis ι ℝ F)
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target) {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M}
     (hx : x ∈ c.source) (hT : x ∈ BundleTest.dsupport T) :
@@ -492,7 +512,7 @@ theorem exists_mem_dsupport_chartComponent {ι : Type*} [Finite ι] (b : Module.
 
 end Bundle.Trivialization
 
-/-! ### The complex component of a functional on a bundle with fibre `ℂ` -/
+/-! ### The complex component of a functional on a bundle with fibre $`\mathbb{C}` -/
 
 namespace Bundle.Trivialization
 
@@ -509,13 +529,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   (c : OpenPartialHomeomorph M E)
   (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
 
-/-- The **complex component** of the local representative of a real functional `T` on bundle
-tests of a bundle with fibre `ℂ`, in the chart `c` and the frame `t`: the complex distribution
-`S₁ - i Sᵢ` on the chart target assembled from the components `S₁`, `Sᵢ` of `T` along `1` and `i`.
-On the extension of a complex test function `f`, `T` is the real part of its pairing with `f`
-(`Bundle.Trivialization.re_complexPairing_complexChartComponent`), and the component of `T` along
-`v` is the real part of `v (S₁ - i Sᵢ)`
-(`Bundle.Trivialization.chartComponent_eq_mapCLM_smul_complexChartComponent`). -/
+/-- The *complex component* of the local representative of a real functional {lean}`T` on bundle
+tests of a bundle with fibre $`\mathbb{C}`, in the chart {lean}`c` and the frame {lean}`t`: the
+complex distribution $`S_1 - i S_i` on the chart target assembled from the components $`S_1`, $`S_i`
+of {lean}`T` along $`1` and $`i`. On the extension of a complex test function $`f`, {lean}`T` is the
+real part of its pairing with $`f`
+({forward}`Bundle.Trivialization.re_complexPairing_complexChartComponent`), and the component of
+{lean}`T` along $`v` is the real part of $`v (S_1 - i S_i)`
+({forward}`Bundle.Trivialization.chartComponent_eq_mapCLM_smul_complexChartComponent`). -/
 def complexChartComponent (T : BundleTest I ℂ V →L_c[ℝ] ℝ) : 𝓓'(⟨c.target, c.open_target⟩, ℂ) :=
   t.chartComponent c hc hct T 1 + (-Complex.I) • t.chartComponent c hc hct T Complex.I
 
@@ -531,8 +552,9 @@ theorem complexChartComponent_apply (T : BundleTest I ℂ V →L_c[ℝ] ℝ)
       t.chartComponent c hc hct T 1 φ - Complex.I * t.chartComponent c hc hct T Complex.I φ := by
   simp only [complexChartComponent, add_apply, smul_apply, smul_eq_mul, neg_mul, sub_eq_add_neg]
 
-/-- A real functional `T` on the extension of a complex test function `f` through the chart and
-the frame is the real part of the pairing of `f` with the complex component of `T`. -/
+/-- A real functional {lean}`T` on the extension of a complex test function {lean}`f` through the
+chart and the frame is the real part of the pairing of {lean}`f` with the complex component of
+{lean}`T`. -/
 theorem re_complexPairing_complexChartComponent (T : BundleTest I ℂ V →L_c[ℝ] ℝ)
     (f : 𝓓(⟨c.target, c.open_target⟩, ℂ)) :
     ((t.complexChartComponent c hc hct T).complexPairing f).re = T (t.chartTestCLM c hc hct f) := by
@@ -546,8 +568,8 @@ theorem re_complexPairing_complexChartComponent (T : BundleTest I ℂ V →L_c[�
   conv_rhs => rw [hf]
   simp [complexPairing_apply]
 
-/-- Every component of a real functional `T` is the real part of a complex multiple of its complex
-component: the component along `v` is `Re (v (S₁ - i Sᵢ))`. -/
+/-- Every component of a real functional {lean}`T` is the real part of a complex multiple of its
+complex component: the component along {lean}`v` is $`\operatorname{Re}(v(S_1 - i(S_i)))`. -/
 theorem chartComponent_eq_mapCLM_smul_complexChartComponent (T : BundleTest I ℂ V →L_c[ℝ] ℝ)
     (v : ℂ) :
     t.chartComponent c hc hct T v =
@@ -578,8 +600,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   (t : Trivialization ℝ (π ℝ V)) [MemTrivializationAtlas t] {c : OpenPartialHomeomorph M E}
   (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source) (hct : c.source ⊆ t.baseSet)
 
-/-- For a bundle with model fibre `ℝ`, the component of `T` along `v` is `v` times its component
-along `1`: `Bundle.Trivialization.chartComponent_eq_sum` for the basis `1` of `ℝ`. -/
+/-- For a bundle with model fibre $`\mathbb{R}`, the component of {lean}`T` along {lean}`v` is
+{lean}`v` times its component along $`1`: {name}`Bundle.Trivialization.chartComponent_eq_sum` for
+the basis $`1` of $`\mathbb{R}`. -/
 theorem chartComponent_eq_smul_chartComponent_one (T : BundleTest I ℝ V →L_c[ℝ] ℝ) (v : ℝ) :
     t.chartComponent c hc hct T v = (v : ℂ) • t.chartComponent c hc hct T 1 := by
   simpa using t.chartComponent_eq_sum c hc hct (Module.Basis.singleton (Fin 1) ℝ) T v

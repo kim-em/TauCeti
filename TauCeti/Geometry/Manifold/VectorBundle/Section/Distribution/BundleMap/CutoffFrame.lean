@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracting distributional sections in a cut-off frame
 
-Let `V → M` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
-boundaryless Lindelöf manifold, `t` a trivialization of `V` and `ψ` a smooth cutoff supported in
-its base set, with cut-off frame `eⱼ = ψ t⁻¹ bⱼ` (`Bundle.Trivialization.cutoffFrameSection`) and
-cut-off dual frame `εʲ = ψ bⱼ* ∘ t` (`Bundle.Trivialization.cutoffDualFrame`). A smooth section
-`ε` of the dual bundle `V* = Hom(V, ℝ)` contracts a distributional section `T` of `V` to the scalar
-distribution `⟨T, ε⟩` (`TauCeti.BundleDistribution.mapCLM`). Since `∑ⱼ ε(eⱼ) εʲ = ψ² ε`,
+Let $`V \to M` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
+boundaryless Lindelöf manifold, $`t` a trivialization of $`V` and $`\psi` a smooth cutoff supported
+in its base set, with cut-off frame $`e_j = \psi t^{-1} b_j`
+({name}`Bundle.Trivialization.cutoffFrameSection`) and cut-off dual frame
+$`\varepsilon^j = \psi b_j^* \circ t` ({name}`Bundle.Trivialization.cutoffDualFrame`). A smooth
+section $`\varepsilon` of the dual bundle $`V^* = \operatorname{Hom}(V, \mathbb{R})` contracts a
+distributional section $`T` of $`V` to the scalar distribution $`\langle T, \varepsilon\rangle`
+({name}`TauCeti.BundleDistribution.mapCLM`). Since
+$`\sum_j \varepsilon(e_j) \varepsilon^j = \psi^2 \varepsilon`,
 
-`∑ⱼ ε(eⱼ) ⟨T, εʲ⟩ = ψ² ⟨T, ε⟩`
+$`\sum_j \varepsilon(e_j) \langle T, \varepsilon^j\rangle = \psi^2 \langle T, \varepsilon\rangle`
 
-(`Bundle.Trivialization.sum_smulLeftDualCLM_mapCLM_cutoffDualFrame`), and likewise for the frame of
-a frame cutoff (`TauCeti.FrameCutoff.sum_smulLeftDualCLM_mapCLM_dualFrame`). Constructions on
-distributional sections made in a cut-off frame, such as pullbacks and products, are characterized
-through this identity.
+({forward}`Bundle.Trivialization.sum_smulLeftDualCLM_mapCLM_cutoffDualFrame`), and likewise for the
+frame of a frame cutoff ({forward}`TauCeti.FrameCutoff.sum_smulLeftDualCLM_mapCLM_dualFrame`).
+Constructions on distributional sections made in a cut-off frame, such as pullbacks and products,
+are characterized through this identity.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions on manifolds, with values in vector bundles).
 -/
 
@@ -47,10 +53,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
 open TauCeti TauCeti.BundleDistribution in
-/-- **Contraction in a cut-off frame.** For a cutoff `ψ` supported in the base set of a
-trivialization `t` of `V`, summing the contractions of `T` with the cut-off dual frame of `ψ`,
-weighted by the contractions of a covector field `ε` with the cut-off frame, gives `ψ²` times the
-contraction of `T` with `ε`. -/
+/-- *Contraction in a cut-off frame.* For a cutoff {lean}`ψ` supported in the base set of a
+trivialization {lean}`t` of {lean}`V`, summing the contractions of {lean}`T` with the cut-off dual
+frame of {lean}`ψ`, weighted by the contractions of a covector field {lean}`ε` with the cut-off
+frame, gives $`\psi^2` times the contraction of {lean}`T` with {lean}`ε`. -/
 theorem Bundle.Trivialization.sum_smulLeftDualCLM_mapCLM_cutoffDualFrame
     (t : Trivialization F (π F V)) [MemTrivializationAtlas t] {ψ : C^∞⟮I, M; ℝ⟯}
     (hψ : tsupport ψ ⊆ t.baseSet) {ε : ∀ x, V x →L[ℝ] Trivial M ℝ x}
@@ -82,9 +88,10 @@ namespace TauCeti.FrameCutoff
 
 open BundleDistribution
 
-/-- **Contraction in the cut-off frame of a frame cutoff.** Summing the contractions of `T` with the
-dual frame `εʲ` of a frame cutoff `ψ`, weighted by the contractions of a covector field `ε` with the
-frame `eⱼ`, gives `ψ²` times the contraction of `T` with `ε`. -/
+/-- *Contraction in the cut-off frame of a frame cutoff.* Summing the contractions of {lean}`T` with
+the dual frame $`\varepsilon^j` of a frame cutoff $`\psi`, weighted by the contractions of a
+covector field {lean}`ε` with the frame $`e_j`, gives $`\psi^2` times the contraction of {lean}`T`
+with {lean}`ε`. -/
 theorem sum_smulLeftDualCLM_mapCLM_dualFrame (d : FrameCutoff I F V)
     {ε : ∀ x, V x →L[ℝ] Trivial M ℝ x}
     (hε : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞

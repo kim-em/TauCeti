@@ -9,6 +9,8 @@ public import TauCeti.Topology.VectorBundle.ModelFiber
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth changes of the model fibre of a vector bundle
 

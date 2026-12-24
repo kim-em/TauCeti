@@ -8,30 +8,34 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Interpolation
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.FrameCover
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The section-space topology on Riemannian metrics
 
-The native finite-rank `C^n` Riemannian metrics carry the subspace topology of the
-positive-definite cone in the `C^n` sections of the bundle of symmetric bilinear forms.
-`Bundle.ContMDiffRiemannianMetric.frameTopology` supplies this topology explicitly, using
-`ContMDiffSection.frameTopology` on the section space. For smooth metrics this controls
-all finite derivatives on compact coordinate sets. Covering smooth frames give the same
-topology, and the algebraic identification with positive-definite sections is a homeomorphism.
-On a compact base modelled on a locally compact space, the positive-definite cone is open, so
-`toSymmetricSection` is an open embedding
-(`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_frameTopology`).
+The native finite-rank $`C^n` Riemannian metrics carry the subspace topology of the
+positive-definite cone in the $`C^n` sections of the bundle of symmetric bilinear forms.
+{forward}`Bundle.ContMDiffRiemannianMetric.frameTopology` supplies this topology explicitly, using
+{name}`ContMDiffSection.frameTopology` on the section space. For smooth metrics this controls all
+finite derivatives on compact coordinate sets. Covering smooth frames give the same topology, and
+the algebraic identification with positive-definite sections is a homeomorphism. On a compact base
+modelled on a locally compact space, the positive-definite cone is open, so
+{name (full := Bundle.ContMDiffRiemannianMetric.toSymmetricSection)}`toSymmetricSection` is an open
+embedding
+({forward}`Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_frameTopology`).
 
-Convex interpolation is jointly continuous in the two metrics and the interval parameter.
-This concerns positive definiteness, not positivity of scalar curvature. All results allow
-models with corners and require no choice of background metric; compactness of the base is
-assumed only for `isOpenEmbedding_toSymmetricSection_frameTopology`. No completeness assertion
-for the section space, or comparison with the separate tangent-metric chart C² topology, is
-made here.
+Convex interpolation is jointly continuous in the two metrics and the interval parameter. This
+concerns positive definiteness, not positivity of scalar curvature. All results allow models with
+corners and require no choice of background metric; compactness of the base is assumed only for
+{forward (full := Bundle.ContMDiffRiemannianMetric.isOpenEmbedding_toSymmetricSection_frameTopology)}`isOpenEmbedding_toSymmetricSection_frameTopology`.
+No completeness assertion for the section space, or comparison with the separate tangent-metric
+chart C² topology, is made here.
 
 ## References
 
-* R. Hamilton, *The inverse function theorem of Nash and Moser*, Part I, Example 1.1.5,
+* R. Hamilton, _The inverse function theorem of Nash and Moser_, Part I, Example 1.1.5,
   for the section-space viewpoint on spaces of smooth metrics.
 -/
 
@@ -64,8 +68,8 @@ sections of the symmetric bilinear bundle, in the specified smooth frames. -/
 def frameTopology : TopologicalSpace (ContMDiffRiemannianMetric IB n F V) :=
   .induced toSymmetricSection (ContMDiffSection.frameTopology (I := IB) (n := n) e U hU)
 
-/-- `frameTopology` is induced from `ContMDiffSection.frameTopology` along
-`toSymmetricSection`. -/
+/-- {name}`frameTopology` is induced from {name}`ContMDiffSection.frameTopology` along
+{name}`toSymmetricSection`. -/
 theorem frameTopology_eq_induced_toSymmetricSection :
     frameTopology IB n e U hU =
       .induced toSymmetricSection (ContMDiffSection.frameTopology (I := IB) (n := n) e U hU) :=
@@ -185,9 +189,9 @@ theorem continuous_convexCombination_frameTopology :
         (hs.comp (continuous_snd.comp continuous_fst)))
 
 /-- On a compact base (possibly with boundary or corners) modelled on a locally compact space,
-`toSymmetricSection` is an open embedding of `C^n` metrics with `frameTopology` into `C^n`
-symmetric sections with `ContMDiffSection.frameTopology`, for every regularity `n` (in particular
-`n = 2` and `n = ∞`). -/
+{name}`toSymmetricSection` is an open embedding of $`C^n` metrics with {name}`frameTopology` into
+$`C^n` symmetric sections with {name}`ContMDiffSection.frameTopology`, for every regularity
+{lean}`n` (in particular $`n = 2` and $`n = \infty`). -/
 theorem isOpenEmbedding_toSymmetricSection_frameTopology [LocallyCompactSpace EB] [CompactSpace B]
     (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := IB) (n := n) e U hU

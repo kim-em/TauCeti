@@ -13,62 +13,82 @@ import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.Parametric.Mixed
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Family
 import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first variation of a smooth family of nondegenerate metrics
 
-Let `g` be a smooth family of nondegenerate metrics on `M` parametrized by a manifold `P`, as
-bundled by `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`. At every point `y : M` the
-forms `g (p, y)` all live on the single tangent space `T_y M`, so `p ↦ g (p, y)` is a smooth map
-from `P` to a fixed space of bilinear forms. Its differential at `p` in the direction of a
-parameter tangent vector `u ∈ T_p P` is the first variation `δ_u g` of the family, a field of
-symmetric bilinear forms on `M`.
+Let $`g` be a smooth family of nondegenerate metrics on $`M` parametrized by a manifold $`P`, as
+bundled by {name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`. At every point $`y : M` the
+forms $`g(p, y)` all live on the single tangent space $`T_y M`, so $`p \mapsto g (p, y)` is a smooth
+map from $`P` to a fixed space of bilinear forms. Its differential at $`p` in the direction of a
+parameter tangent vector $`u \in T_p P` is the first variation $`\delta_u g` of the family, a field
+of symmetric bilinear forms on $`M`.
 
-Along a parameter curve `c : ℝ → P`, the parameter derivative `∂ₜ g_{c t}` of the restricted
-family is the variation of `g` at `c t` in the direction of the velocity `c'(t)`. This is the
-symmetric field `h = ∂ₜ g_t` entering the first variation formula of the Levi-Civita connection.
+Along a parameter curve $`c : \mathbb{R} \to P`, the parameter derivative $`\partial_t g_{c(t)}` of
+the restricted family is the variation of $`g` at $`c(t)` in the direction of the velocity $`c'(t)`.
+This is the symmetric field $`h = \partial_t g_t` entering the first variation formula of the
+Levi-Civita connection.
 
-The inverse metric varies by `∂ₜ g⁻¹ = -g⁻¹ h g⁻¹`. Here `g⁻¹` at `y` is the inverse of the flat
-map `T_y M → T_y^* M`, which is the sharp musical isomorphism
-(`TauCeti.Manifold.ContMDiffNondegenerateMetric.inverse_apply`). Paired with two covectors this is
-the index formula `∂ₜ g^{ij} = -g^{ik} h_{kl} g^{lj}`. It only needs the metrics at the single
-point `y` to be differentiable in the parameter, and holds for every signature.
+The inverse metric varies by $`\partial_t g^{-1} = -g^{-1} h g^{-1}`. Here $`g^{-1}` at $`y` is the
+inverse of the flat map $`T_y M \to T_y^* M`, which is the sharp musical isomorphism
+({name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.inverse_apply`). Paired with two covectors
+this is the index formula $`\partial_t g^{ij} = -g^{ik} h_{kl} g^{lj}`. It only needs the metrics at
+the single point $`y` to be differentiable in the parameter, and holds for every signature.
 
 ## Main definitions and results
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`:
 
-* `variation`: the first variation `δ_u g` of a family at a parameter `p` in the direction
-  `u ∈ T_p P`.
-* `variation_eq_mfderiv`: the variation at `y` is the differential of `p ↦ g (p, y)`.
-* `variation_zero`, `variation_add`, `variation_smul`: the variation is linear in the parameter
-  direction.
-* `variation_apply_comm`: the variation is a field of symmetric bilinear forms.
-* `contMDiff_variation`: in any parameter tangent direction, it is a smooth tensor field.
-* `mdifferentiable_variation`: the variation in any parameter tangent direction is a
-  differentiable section, using only the charted structure of the parameter space.
-* `hasDerivAt_mvfderiv_metric_apply_apply_comp`: the parameter derivative of the spatial
-  differential of a metric pairing is the spatial differential of the pairing with the variation.
-* `hasDerivAt_apply_apply_comp`: along a differentiable parameter curve `c`, the derivative at `t`
-  of `s ↦ g (c s, y) (v, w)` is `δ_{c'(t)} g (v, w)`.
-* `variation_comp` and `variation_const`: the variation of a restricted family is given by the
-  chain rule, and the variation of a constant family vanishes.
-* `hasDerivAt_inverse_comp`, `hasDerivAt_inverse_apply_comp` and
-  `hasDerivAt_apply_inverse_apply_comp`: along a differentiable parameter curve, the inverse
-  metric has derivative `-g⁻¹ h g⁻¹`, with `h = δ_{c'(t)} g`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation)}`variation`: the
+  first variation $`\delta_u g` of a family at a parameter $`p` in the direction $`u \in T_p P`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_eq_mfderiv)}`variation_eq_mfderiv`:
+  the variation at $`y` is the differential of $`p \mapsto g (p, y)`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_zero)}`variation_zero`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_add)}`variation_add`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_smul)}`variation_smul`:
+  the variation is linear in the parameter direction.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_apply_comm)}`variation_apply_comm`:
+  the variation is a field of symmetric bilinear forms.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiff_variation)}`contMDiff_variation`:
+  in any parameter tangent direction, it is a smooth tensor field.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.mdifferentiable_variation)}`mdifferentiable_variation`:
+  the variation in any parameter tangent direction is a differentiable section, using only the
+  charted structure of the parameter space.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_mvfderiv_metric_apply_apply_comp)}`hasDerivAt_mvfderiv_metric_apply_apply_comp`:
+  the parameter derivative of the spatial differential of a metric pairing is the spatial
+  differential of the pairing with the variation.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_apply_apply_comp)}`hasDerivAt_apply_apply_comp`:
+  along a differentiable parameter curve $`c`, the derivative at $`t` of
+  $`s \mapsto g(c(s), y)(v, w)` is $`\delta_{c'(t)} g (v, w)`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_comp)}`variation_comp`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.variation_const)}`variation_const`:
+  the variation of a restricted family is given by the chain rule, and the variation of a constant
+  family vanishes.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_inverse_comp)}`hasDerivAt_inverse_comp`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_inverse_apply_comp)}`hasDerivAt_inverse_apply_comp`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_apply_inverse_apply_comp)}`hasDerivAt_apply_inverse_apply_comp`:
+  along a differentiable parameter curve, the inverse metric has derivative $`-g^{-1} h g^{-1}`,
+  with $`h = \delta_{c'(t)} g`.
 
-In the namespace `TauCeti.Manifold.ContMDiffNondegenerateMetric`, for a one-parameter family `g_s`
-of nondegenerate metrics whose pairings at `y` have parameter derivative `h` at `t`:
+In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric`, for a one-parameter family
+$`g_s` of nondegenerate metrics whose pairings at $`y` have parameter derivative $`h` at $`t`:
 
-* `hasDerivAt_inverse`: the inverse metric at `y` has derivative `-g⁻¹ h g⁻¹`.
-* `hasDerivAt_inverse_apply`: its value on a covector `φ` has derivative `-g⁻¹ (h (g⁻¹ φ))`.
-* `hasDerivAt_apply_inverse_apply`: the dual pairing `φ (g⁻¹ ψ)` has derivative
-  `-h (g⁻¹ φ, g⁻¹ ψ)`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.hasDerivAt_inverse)}`hasDerivAt_inverse`:
+  the inverse metric at $`y` has derivative $`-g^{-1} h g^{-1}`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.hasDerivAt_inverse_apply)}`hasDerivAt_inverse_apply`:
+  its value on a covector $`\varphi` has derivative $`-g^{-1}(h(g^{-1} \varphi))`.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.hasDerivAt_apply_inverse_apply)}`hasDerivAt_apply_inverse_apply`:
+  the dual pairing $`\varphi(g^{-1} \psi)` has derivative $`-h(g^{-1} \varphi, g^{-1} \psi)`.
 
 ## References
 
-* A. L. Besse, *Einstein Manifolds*, Springer (1987), Section 1.K: variations of metrics.
-* P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325, Cambridge University
+* A. L. Besse, _Einstein Manifolds_, Springer (1987), Section 1.K: variations of metrics.
+* P. Topping, _Lectures on the Ricci Flow_, LMS Lecture Note Series 325, Cambridge University
   Press (2006), Proposition 2.3.1: the variation of the inverse metric.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
@@ -97,9 +117,10 @@ namespace ContMDiffNondegenerateMetric
 variable [FiniteDimensional ℝ E] {g : ℝ → ContMDiffNondegenerateMetric (I := I) (M := M)} {y : M}
   {h : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ} {t : ℝ}
 
-/-- **The variation of the inverse metric.** If the pairings of a one-parameter family `g_s` of
-nondegenerate metrics at `y` have parameter derivative `h` at `t`, then the inverses
-`g_s⁻¹ : T_y^* M → T_y M` of the flat maps have derivative `-g_t⁻¹ ∘ h ∘ g_t⁻¹` at `t`. -/
+/-- *The variation of the inverse metric.* If the pairings of a one-parameter family $`g_s` of
+nondegenerate metrics at {lean}`y` have parameter derivative {lean}`h` at {lean}`t`, then the
+inverses $`g_s^{-1} : T_y^* M \to T_y M` of the flat maps have derivative
+$`-g_t^{-1} \circ h \circ g_t^{-1}` at {lean}`t`. -/
 theorem hasDerivAt_inverse (hh : ∀ v w, HasDerivAt (fun s ↦ g s y v w) (h v w) t) :
     HasDerivAt (fun s ↦ ((g s y).inverse : (E →L[ℝ] ℝ) →L[ℝ] E))
       (-((g t y).inverse ∘L (h ∘L (g t y).inverse))) t := by
@@ -108,9 +129,10 @@ theorem hasDerivAt_inverse (hh : ∀ v w, HasDerivAt (fun s ↦ g s y v w) (h v 
   have hG : HasDerivAt G h t := hasDerivAt_clm_apply₂.mpr hh
   exact hG.clm_inverse_of_completeSpace ((g t).isStrong.isInvertible y)
 
-/-- **The variation of the sharp of a covector.** If the pairings of a one-parameter family `g_s`
-of nondegenerate metrics at `y` have parameter derivative `h` at `t`, then for every covector `φ`
-the vectors `g_s⁻¹ φ` have derivative `-g_t⁻¹ (h (g_t⁻¹ φ, ·))` at `t`. -/
+/-- *The variation of the sharp of a covector.* If the pairings of a one-parameter family $`g_s` of
+nondegenerate metrics at {lean}`y` have parameter derivative {lean}`h` at {lean}`t`, then for every
+covector {lean}`φ` the vectors $`g_s^{-1} \varphi` have derivative
+$`-g_t^{-1}(h(g_t^{-1} \varphi, \cdot))` at {lean}`t`. -/
 theorem hasDerivAt_inverse_apply (hh : ∀ v w, HasDerivAt (fun s ↦ g s y v w) (h v w) t)
     (φ : TangentSpace I y →L[ℝ] ℝ) :
     HasDerivAt (fun s ↦ ((g s y).inverse φ : E)) (-(g t y).inverse (h ((g t y).inverse φ))) t := by
@@ -123,10 +145,11 @@ theorem hasDerivAt_inverse_apply (hh : ∀ v w, HasDerivAt (fun s ↦ g s y v w)
   simp only [map_zero, add_zero, neg_apply, ContinuousLinearMap.comp_apply] at this
   exact this
 
-/-- **The variation of the inverse metric on covectors.** If the pairings of a one-parameter family
-`g_s` of nondegenerate metrics at `y` have parameter derivative `h` at `t`, then for all covectors
-`φ, ψ` the pairings `g_s⁻¹(φ, ψ) = φ (g_s⁻¹ ψ)` have derivative `-h (g_t⁻¹ φ, g_t⁻¹ ψ)` at `t`.
-In index notation, `∂ₜ g^{ij} = -g^{ik} h_{kl} g^{lj}`. -/
+/-- *The variation of the inverse metric on covectors.* If the pairings of a one-parameter family
+$`g_s` of nondegenerate metrics at {lean}`y` have parameter derivative {lean}`h` at {lean}`t`, then
+for all covectors $`\varphi, \psi` the pairings $`g_s^{-1}(\varphi, \psi) = \varphi(g_s^{-1} \psi)`
+have derivative $`-h(g_t^{-1} \varphi, g_t^{-1} \psi)` at {lean}`t`. In index notation,
+$`\partial_t g^{ij} = -g^{ik} h_{kl} g^{lj}`. -/
 theorem hasDerivAt_apply_inverse_apply (hh : ∀ v w, HasDerivAt (fun s ↦ g s y v w) (h v w) t)
     (φ ψ : TangentSpace I y →L[ℝ] ℝ) :
     HasDerivAt (fun s ↦ φ ((g s y).inverse ψ)) (-h ((g t y).inverse φ) ((g t y).inverse ψ)) t := by
@@ -153,14 +176,14 @@ namespace ContMDiffNondegenerateMetricFamily
 
 variable (g : ContMDiffNondegenerateMetricFamily I M IP P)
 
-/-- The family at a fixed point `y`, as a function of the parameter. Its values are typed as
-bilinear forms on the model space `E`, so that its derivatives are continuous linear maps into
+/-- The family at a fixed point {lean}`y`, as a function of the parameter. Its values are typed as
+bilinear forms on the model space {lean}`E`, so that its derivatives are continuous linear maps into
 that normed space. -/
 private def atPoint (y : M) : P → E →L[ℝ] E →L[ℝ] ℝ := fun p ↦ g (p, y)
 
 /-- At a fixed point, a smooth nondegenerate metric family is smooth in the parameter. The fibre
-coordinate of the trivialization at `y` is smooth, and its inverse at `y` is a fixed continuous
-linear map. -/
+coordinate of the trivialization at {lean}`y` is smooth, and its inverse at {lean}`y` is a fixed
+continuous linear map. -/
 private theorem contMDiff_atPoint (y : M) :
     ContMDiff IP 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) ∞ (g.atPoint y) := by
   intro p
@@ -186,19 +209,21 @@ private theorem contMDiff_atPoint (y : M) :
       (E := fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) e hy] at h
   rwa [heq] at hL
 
-/-- The derivative of `atPoint`, typed with values in the bilinear forms on the model space. -/
+/-- The derivative of {name}`atPoint`, typed with values in the bilinear forms on the model space.
+-/
 private def atPointDeriv (y : M) (p : P) : TangentSpace IP p →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
   mfderiv IP 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ) (g.atPoint y) p
 
-/-- The first variation `δ_u g` of a smooth nondegenerate metric family at the parameter `p` in
-the direction `u ∈ T_p P`. Its value at `y : M` is the differential at `p` of the smooth map
-`p' ↦ g (p', y)` into the bilinear forms on `T_y M`, applied to `u`. -/
+/-- The first variation $`\delta_u g` of a smooth nondegenerate metric family at the parameter
+{lean}`p` in the direction $`u \in T_p P`. Its value at $`y : M` is the differential at {lean}`p` of
+the smooth map $`p' \mapsto g (p', y)` into the bilinear forms on $`T_y M`, applied to {lean}`u`. -/
 def variation (p : P) (u : TangentSpace IP p) (y : M) :
     TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ :=
   g.atPointDeriv y p u
 
-/-- The first variation at `y` is the differential at `p` of the smooth map `p' ↦ g_{p'} y`,
-with values typed as bilinear forms on the model space, applied to `u`. -/
+/-- The first variation at {lean}`y` is the differential at {lean}`p` of the smooth map
+$`p' \mapsto g_{p'} y`, with values typed as bilinear forms on the model space, applied to
+{lean}`u`. -/
 theorem variation_eq_mfderiv (p : P) (u : TangentSpace IP p) (y : M) :
     g.variation p u y = mfderiv (M' := E →L[ℝ] E →L[ℝ] ℝ) IP 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)
       (fun p' ↦ g.metric p' y) p u := by
@@ -376,9 +401,9 @@ theorem variation_apply_comm (p : P) (u : TangentSpace IP p) (y : M) (v w : Tang
     congr($(hf.mfderiv.symm.trans hΦ.mfderiv) u)
   exact congr($h v w)
 
-/-- **The variation along a parameter curve.** For a parameter curve `c` differentiable at `t`,
-the derivative at `t` of `s ↦ g (c s, y) (v, w)` is the first variation of `g` at `c t` in the
-direction of the velocity `c'(t)`, evaluated at `(v, w)`. -/
+/-- *The variation along a parameter curve.* For a parameter curve {lean}`c` differentiable at
+{lean}`t`, the derivative at {lean}`t` of $`s \mapsto g(c(s), y)(v, w)` is the first variation of
+{lean}`g` at {lean}`c t` in the direction of the velocity $`c'(t)`, evaluated at $`(v, w)`. -/
 theorem hasDerivAt_apply_apply_comp {c : ℝ → P} {t : ℝ} (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (y : M) (v w : TangentSpace I y) :
     HasDerivAt (fun s ↦ g (c s, y) v w) (g.variation (c t) (mfderiv 𝓘(ℝ) IP c t 1) y v w) t := by
@@ -444,8 +469,8 @@ variable {EP' : Type*} [NormedAddCommGroup EP'] [NormedSpace ℝ EP']
   {HP' : Type*} [TopologicalSpace HP'] {IP' : ModelWithCorners ℝ EP' HP'}
   {P' : Type*} [TopologicalSpace P'] [ChartedSpace HP' P']
 
-/-- **Chain rule.** The first variation of a family restricted along a smooth parameter map `c`
-is the variation of the original family in the direction of the image of `u` under `dc`. -/
+/-- *Chain rule.* The first variation of a family restricted along a smooth parameter map {lean}`c`
+is the variation of the original family in the direction of the image of {lean}`u` under $`dc`. -/
 @[simp]
 theorem variation_comp (c : C^∞⟮IP', P'; IP, P⟯) (p' : P') (u : TangentSpace IP' p') :
     (g.comp c).variation p' u = g.variation (c p') (mfderiv IP' IP c p' u) := by
@@ -477,10 +502,11 @@ section Inverse
 
 variable [FiniteDimensional ℝ E] {c : ℝ → P} {t : ℝ}
 
-/-- **The variation of the inverse metric along a parameter curve.** Along a parameter curve `c`
-differentiable at `t`, the inverses `g_{c s}⁻¹ : T_y^* M → T_y M` of the flat maps have derivative
-`-g⁻¹ ∘ h ∘ g⁻¹` at `t`, where `g = g_{c t}` and `h = δ_{c'(t)} g` is the first variation of the
-family in the direction of the velocity of `c`. -/
+/-- *The variation of the inverse metric along a parameter curve.* Along a parameter curve {lean}`c`
+differentiable at {lean}`t`, the inverses $`g_{c(s)}^{-1} : T_y^* M \to T_y M` of the flat maps have
+derivative $`-g^{-1} \circ h \circ g^{-1}` at {lean}`t`, where $`g = g_{c t}` and
+$`h = \delta_{c'(t)} g` is the first variation of the family in the direction of the velocity of
+{lean}`c`. -/
 theorem hasDerivAt_inverse_comp (hc : MDifferentiableAt 𝓘(ℝ) IP c t) (y : M) :
     HasDerivAt (fun s ↦ ((g (c s, y)).inverse : (E →L[ℝ] ℝ) →L[ℝ] E))
       (-((g (c t, y)).inverse ∘L
@@ -489,9 +515,10 @@ theorem hasDerivAt_inverse_comp (hc : MDifferentiableAt 𝓘(ℝ) IP c t) (y : M
     (g := fun s ↦ g.metric (c s)) (fun v w ↦ by
       simpa only [metric_apply] using g.hasDerivAt_apply_apply_comp hc y v w)
 
-/-- **The variation of the sharp of a covector along a parameter curve.** Along a parameter curve
-`c` differentiable at `t`, the vectors `g_{c s}⁻¹ φ` have derivative `-g⁻¹ (h (g⁻¹ φ, ·))` at `t`,
-where `g = g_{c t}` and `h = δ_{c'(t)} g`. -/
+/-- *The variation of the sharp of a covector along a parameter curve.* Along a parameter curve
+{lean}`c` differentiable at {lean}`t`, the vectors $`g_{c s}^{-1} \varphi` have derivative
+$`-g^{-1}(h(g^{-1} \varphi, \cdot))` at {lean}`t`, where $`g = g_{c t}` and $`h = \delta_{c'(t)} g`.
+-/
 theorem hasDerivAt_inverse_apply_comp (hc : MDifferentiableAt 𝓘(ℝ) IP c t) (y : M)
     (φ : TangentSpace I y →L[ℝ] ℝ) :
     HasDerivAt (fun s ↦ ((g (c s, y)).inverse φ : E))
@@ -504,9 +531,10 @@ theorem hasDerivAt_inverse_apply_comp (hc : MDifferentiableAt 𝓘(ℝ) IP c t) 
   -- Elaborated with the goal's model-space codomain `E`.
   exact h
 
-/-- **The variation of the inverse metric on covectors along a parameter curve.** Along a
-parameter curve `c` differentiable at `t`, the pairings `φ (g_{c s}⁻¹ ψ)` have derivative
-`-h (g⁻¹ φ, g⁻¹ ψ)` at `t`, where `g = g_{c t}` and `h = δ_{c'(t)} g`. -/
+/-- *The variation of the inverse metric on covectors along a parameter curve.* Along a parameter
+curve {lean}`c` differentiable at {lean}`t`, the pairings $`\varphi(g_{c(s)}^{-1} \psi)` have
+derivative $`-h(g^{-1} \varphi, g^{-1} \psi)` at {lean}`t`, where $`g = g_{c t}` and
+$`h = \delta_{c'(t)} g`. -/
 theorem hasDerivAt_apply_inverse_apply_comp (hc : MDifferentiableAt 𝓘(ℝ) IP c t) (y : M)
     (φ ψ : TangentSpace I y →L[ℝ] ℝ) :
     HasDerivAt (fun s ↦ φ ((g (c s, y)).inverse ψ))

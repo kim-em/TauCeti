@@ -8,13 +8,16 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Topology.VectorBundle.DoubleDual
 
+set_option doc.verso true
+
 /-!
 # Smooth double-dual evaluation in vector bundles
 
-The canonical evaluation map `bundleDoubleDual` is smooth in the induced hom-bundle charts,
-because its expression in every frame is the constant map `NormedSpace.inclusionInDoubleDual`.
-In finite dimensions over a complete field, the inverse of `bundleDoubleDualEquiv` is smooth too.
-Neither identification requires a metric or an orientation, or excludes rank zero.
+The canonical evaluation map {forward}`TauCeti.bundleDoubleDual` is smooth in the induced hom-bundle
+charts, because its expression in every frame is the constant map
+{name}`NormedSpace.inclusionInDoubleDual`. In finite dimensions over a complete field, the inverse
+of {forward}`TauCeti.bundleDoubleDualEquiv` is smooth too. Neither identification requires a metric
+or an orientation, or excludes rank zero.
 -/
 
 public section

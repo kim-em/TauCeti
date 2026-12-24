@@ -8,36 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.LeviCivita
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the second covariant derivative under local isometries
 
-Let `f : M → N` be a local Riemannian isometry, `V'` a vector bundle over `N` with a smooth
-connection `∇'` and `V` a vector bundle over `M` with a smooth connection `∇`. Let
-`A x : V' (f x) → V x` be fibrewise linear maps that intertwine the connections: for every smooth
-section `τ` of `V'`, the section `f^* τ = (x ↦ A x (τ (f x)))` satisfies
+Let $`f : M \to N` be a local Riemannian isometry, $`V'` a vector bundle over $`N` with a smooth
+connection $`\nabla'` and $`V` a vector bundle over $`M` with a smooth connection $`\nabla`. Let
+$`A(x) : V'(f(x)) \to V(x)` be fibrewise linear maps that intertwine the connections: for every
+smooth section $`\tau` of $`V'`, the section $`f^* \tau = (x \mapsto A(x)(\tau(f(x))))` satisfies
 
-`∇ (f^* τ) x = A x ∘ ∇' τ (f x) ∘ df_x`.
+$`\nabla(f^* \tau)(x) = A(x) \circ \nabla' \tau(f(x)) \circ df_x`.
 
-Then the second covariant derivatives built with the Levi-Civita connections of `M` and `N` are
-intertwined as well (`TauCeti.IsLocalRiemannianIsometry.secondCovariantDerivative_comp`):
+Then the second covariant derivatives built with the Levi-Civita connections of $`M` and $`N` are
+intertwined as well ({forward}`TauCeti.IsLocalRiemannianIsometry.secondCovariantDerivative_comp`):
 
-`∇²(f^* σ)(u, v) = A x (∇'²σ(df_x u, df_x v))`.
+$`\nabla^2(f^* \sigma)(u, v) = A(x)(\nabla'^2 \sigma(df_x u, df_x v))`.
 
 The typical case is a group acting on a Riemannian manifold by isometries and on a bundle by
-fibrewise linear maps, with an invariant connection: for `f = (g⁻¹ • ·)` and `A = Φ g`, the
-section `f^* σ` is the section `σ` moved by `g`. The scalar case, a function `u` on `N` with the
-trivial connections, is the naturality of the Hessian
-(`TauCeti.IsLocalRiemannianIsometry.hessian_comp`).
+fibrewise linear maps, with an invariant connection: for $`f = (g^{-1} \cdot \cdot)` and
+$`A = \Phi g`, the section $`f^* \sigma` is the section $`\sigma` moved by $`g`. The scalar case, a
+function $`u` on $`N` with the trivial connections, is the naturality of the Hessian
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Hessian.Isometry")}`TauCeti.IsLocalRiemannianIsometry.hessian_comp`).
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.secondCovariantDerivative_comp`: the second covariant
+* {forward}`TauCeti.IsLocalRiemannianIsometry.secondCovariantDerivative_comp`: the second covariant
   derivative of a pulled-back section is the pullback of the second covariant derivative.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 5.13 (naturality of the Levi-Civita connection) and Chapter 4 (the second covariant
   derivative).
 -/
@@ -75,12 +78,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov' : _root_.CovariantDerivative J F' V') [ContMDiffCovariantDerivative cov' ∞]
   {f : M → N}
 
-/-- **The second covariant derivative is natural under local Riemannian isometries.** Let
-`f : M → N` be a local Riemannian isometry and `A x : V' (f x) → V x` fibrewise linear maps
-intertwining smooth connections `∇` on `V` and `∇'` on `V'`: on every smooth section `τ` of `V'`,
-`∇ (x ↦ A x (τ (f x))) x = A x ∘ ∇' τ (f x) ∘ df_x`. Then for a smooth section `σ` of `V'` whose
-pullback `f^* σ = (x ↦ A x (σ (f x)))` is smooth, the second covariant derivatives built with the
-Levi-Civita connections satisfy `∇²(f^* σ)(u, v) = A x (∇'²σ(df_x u, df_x v))`. -/
+/-- *The second covariant derivative is natural under local Riemannian isometries.* Let
+$`f : M \to N` be a local Riemannian isometry and {lean}`A x : V' (f x) → V x` fibrewise linear maps
+intertwining smooth connections $`\nabla` on {lean}`V` and $`\nabla'` on {lean}`V'`: on every smooth
+section $`\tau` of {lean}`V'`,
+$`\nabla(x \mapsto A(x)(\tau(f(x))))(x) = A(x) \circ \nabla' \tau(f(x)) \circ df_x`. Then for a
+smooth section {lean}`σ` of {lean}`V'` whose pullback $`f^* \sigma = (x \mapsto A(x)(\sigma(f(x))))`
+is smooth, the second covariant derivatives built with the Levi-Civita connections satisfy
+$`\nabla^2(f^* \sigma)(u, v) = A(x)(\nabla'^2 \sigma(df_x u, df_x v))`. -/
 theorem secondCovariantDerivative_comp (hf : IsLocalRiemannianIsometry I J f)
     (A : ∀ x, V' (f x) →L[ℝ] V x)
     (hA : ∀ τ : Π y : N, V' y, CMDiff ∞ (T% τ) → ∀ x,

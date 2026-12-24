@@ -12,38 +12,43 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalBesov
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LittleBesov
 import TauCeti.Analysis.Holder.Little.Distribution
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Besov and Hölder–Zygmund regularity of distributional sections, read in a chart
 
-Let `M` be a manifold without boundary modelled on a finite-dimensional real inner product space
-`E`, and `u` a locally integrable section of a vector bundle `W` with fibre `G`. Read in a
-restriction `c` of the preferred chart at `α` and the preferred frame of the dual-density bundle,
-the distributional section `TauCeti.BundleDistribution.ofSection I G u` is the regular
-distribution of the reading of `u` (`TauCeti.chartComponent_ofSection`). Hence it is `B^s_{p,q}`
-near `x` exactly when every real component of the reading of `u` is `B^s_{p,q}` near `c x`
-(`TauCeti.BundleDistribution.isLocallyMemBesovAt_ofSection_iff`).
+Let $`M` be a manifold without boundary modelled on a finite-dimensional real inner product space
+$`E`, and $`u` a locally integrable section of a vector bundle $`W` with fibre $`G`. Read in a
+restriction $`c` of the preferred chart at $`\alpha` and the preferred frame of the dual-density
+bundle, the distributional section {name}`TauCeti.BundleDistribution.ofSection` applied to $`I`,
+$`G` and $`u` is the regular distribution of the reading of $`u`
+({name}`TauCeti.chartComponent_ofSection`). Hence it is $`B^s_{p,q}` near $`x` exactly when every
+real component of the reading of $`u` is $`B^s_{p,q}` near $`c(x)`
+({forward}`TauCeti.BundleDistribution.isLocallyMemBesovAt_ofSection_iff`).
 
-For `p = q = ∞` and `s = k + α'` with `0 < α' < 1` this is local membership in the Hölder–Zygmund
-space `𝒞^{k+α'}`, which is local `C^{k,α'}` regularity
-(`Distribution.isLocallyMemBesovAt_iff_isLocallyCkHolderAt`). For a continuous section `u` this
-reads: `ofSection I G u` is `𝒞^{k+α'}` near `x` exactly when the reading of `u` itself is `C^k`
-on a neighbourhood of `c x` on which its `k`-th derivative is `α'`-Hölder
-(`TauCeti.BundleDistribution.isLocallyMemBesovAt_ofSection_iff_contDiffOn`). Continuity is what
-makes the reading, and not only its class almost everywhere, regular.
+For $`p = q = \infty` and $`s = k + \alpha'` with $`0 < \alpha' < 1` this is local membership in the
+Hölder–Zygmund space $`\mathcal{C}^{k+\alpha'}`, which is local $`C^{k,\alpha'}` regularity
+({name}`Distribution.isLocallyMemBesovAt_iff_isLocallyCkHolderAt`). For a continuous section $`u`
+this reads: $`\operatorname{ofSection}(I, G, u)` is $`\mathcal{C}^{k+\alpha'}` near $`x` exactly
+when the reading of $`u` itself is $`C^k` on a neighbourhood of $`c(x)` on which its $`k`-th
+derivative is $`\alpha'`-Hölder
+({forward}`TauCeti.BundleDistribution.isLocallyMemBesovAt_ofSection_iff_contDiffOn`). Continuity is
+what makes the reading, and not only its class almost everywhere, regular.
 
-The same holds for the little Besov spaces `b^s_{p,∞}`, the closures of the Schwartz functions
-(`TauCeti.BundleDistribution.isLocallyMemLittleBesovAt_ofSection_iff`). For a continuous section
-`u`, `ofSection I G u` is locally in the little Hölder–Zygmund space `c^{k+α'}` near `x` exactly
-when the reading of `u` is `C^k` on a neighbourhood of `c x` on which its `k`-th derivative has
-`α'`-Hölder quotients tending to zero at small scales
-(`TauCeti.BundleDistribution.isLocallyMemLittleBesovAt_ofSection_iff_contDiffOn`).
+The same holds for the little Besov spaces $`b^s_{p,\infty}`, the closures of the Schwartz functions
+({forward}`TauCeti.BundleDistribution.isLocallyMemLittleBesovAt_ofSection_iff`). For a continuous
+section $`u`, $`\operatorname{ofSection}(I, G, u)` is locally in the little Hölder–Zygmund space
+$`c^{k+\alpha'}` near $`x` exactly when the reading of $`u` is $`C^k` on a neighbourhood of $`c(x)`
+on which its $`k`-th derivative has $`\alpha'`-Hölder quotients tending to zero at small scales
+({forward}`TauCeti.BundleDistribution.isLocallyMemLittleBesovAt_ofSection_iff_contDiffOn`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (3.32)–(3.34) (the Zygmund spaces and the Hölder spaces).
-* H. Triebel, *Theory of Function Spaces*, Birkhäuser, 1983, §3.2.2 (Besov spaces on manifolds,
+* H. Triebel, _Theory of Function Spaces_, Birkhäuser, 1983, §3.2.2 (Besov spaces on manifolds,
   defined chart by chart).
 -/
 
@@ -73,11 +78,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   (hcα : ∀ x ∈ c.source, c x = extChartAt I α x) {x : M}
 
 include hc hcs hct hcα in
-/-- **Local Besov regularity of a section, read in a chart.** Let `u` be a locally integrable
-section of `W` and `c` a restriction of the preferred chart at `α` to the base set of the preferred
-frame of the dual-density bundle. At a point `x` of the source of `c`, the distributional section
-of `u` is `B^s_{p,q}` near `x` exactly when every real component `y ↦ ℓ (u read at y)` of the
-reading of `u` at `α` is `B^s_{p,q}` near `c x`. -/
+/-- *Local Besov regularity of a section, read in a chart.* Let {lean}`u` be a locally integrable
+section of {lean}`W` and {lean}`c` a restriction of the preferred chart at {lean}`α` to the base set
+of the preferred frame of the dual-density bundle. At a point {lean}`x` of the source of {lean}`c`,
+the distributional section of {lean}`u` is $`B^s_{p,q}` near {lean}`x` exactly when every real
+component $`y \mapsto \ell(u \text{ read at } y)` of the reading of {lean}`u` at {lean}`α` is
+$`B^s_{p,q}` near {lean}`c x`. -/
 theorem isLocallyMemBesovAt_ofSection_iff {s : ℝ} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hu : LocallyIntegrableSection I G u) (hx : x ∈ c.source) :
     IsLocallyMemBesovAt φ s p q (ofSection I G u) x ↔ ∀ ℓ : G →L[ℝ] ℝ,
@@ -89,12 +95,13 @@ theorem isLocallyMemBesovAt_ofSection_iff {s : ℝ} {p q : ℝ≥0∞} [Fact (1 
     Distribution.isLocallyMemBesovAt_ofFun_iff_volume]
 
 include hc hcs hct hcα in
-/-- **Local Hölder–Zygmund regularity of a continuous section, read in a chart.** Let `u` be a
-continuous section of `W`, `c` a restriction of the preferred chart at `α` to the base set of the
-preferred frame of the dual-density bundle, and `0 < α' < 1`. At a point `x` of the source of `c`,
-the distributional section of `u` is `B^{k+α'}_{∞,∞}` near `x`, that is locally in the
-Hölder–Zygmund space `𝒞^{k+α'}`, exactly when the reading of `u` at `α` is `C^k` on a
-neighbourhood of `c x` on which its `k`-th derivative is `α'`-Hölder. -/
+/-- *Local Hölder–Zygmund regularity of a continuous section, read in a chart.* Let {lean}`u` be a
+continuous section of {lean}`W`, {lean}`c` a restriction of the preferred chart at {lean}`α` to the
+base set of the preferred frame of the dual-density bundle, and $`0 < \alpha' < 1`. At a point
+{lean}`x` of the source of {lean}`c`, the distributional section of {lean}`u` is
+$`B^{k+\alpha'}_{\infty,\infty}` near {lean}`x`, that is locally in the Hölder–Zygmund space
+$`\mathcal{C}^{k+\alpha'}`, exactly when the reading of {lean}`u` at {lean}`α` is $`C^k` on a
+neighbourhood of {lean}`c x` on which its {lean}`k`-th derivative is {lean}`α'`-Hölder. -/
 theorem isLocallyMemBesovAt_ofSection_iff_contDiffOn {k : ℕ} {α' : ℝ≥0} (hα0 : 0 < α')
     (hα1 : α' < 1) (hu : Continuous fun x ↦ TotalSpace.mk' G x (u x)) (hx : x ∈ c.source) :
     IsLocallyMemBesovAt φ (k + α') ∞ ∞ (ofSection I G u) x ↔
@@ -111,11 +118,12 @@ theorem isLocallyMemBesovAt_ofSection_iff_contDiffOn {k : ℕ} {α' : ℝ≥0} (
     (c.map_source hx) hα1.le
 
 include hc hcs hct hcα in
-/-- **Local little Besov regularity of a section, read in a chart.** Let `u` be a locally
-integrable section of `W` and `c` a restriction of the preferred chart at `α` to the base set of
-the preferred frame of the dual-density bundle. At a point `x` of the source of `c`, the
-distributional section of `u` is `b^s_{p,∞}` near `x` exactly when every real component
-`y ↦ ℓ (u read at y)` of the reading of `u` at `α` is `b^s_{p,∞}` near `c x`. -/
+/-- *Local little Besov regularity of a section, read in a chart.* Let {lean}`u` be a locally
+integrable section of {lean}`W` and {lean}`c` a restriction of the preferred chart at {lean}`α` to
+the base set of the preferred frame of the dual-density bundle. At a point {lean}`x` of the source
+of {lean}`c`, the distributional section of {lean}`u` is $`b^s_{p,\infty}` near {lean}`x` exactly
+when every real component $`y \mapsto \ell(u \text{ read at } y)` of the reading of {lean}`u` at
+{lean}`α` is $`b^s_{p,\infty}` near {lean}`c x`. -/
 theorem isLocallyMemLittleBesovAt_ofSection_iff {s : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hu : LocallyIntegrableSection I G u) (hx : x ∈ c.source) :
     IsLocallyMemLittleBesovAt φ s p (ofSection I G u) x ↔ ∀ ℓ : G →L[ℝ] ℝ,
@@ -127,13 +135,14 @@ theorem isLocallyMemLittleBesovAt_ofSection_iff {s : ℝ} {p : ℝ≥0∞} [Fact
     Distribution.isLocallyMemLittleBesovAt_ofFun_iff_volume]
 
 include hc hcs hct hcα in
-/-- **Local little Hölder–Zygmund regularity of a continuous section, read in a chart.** Let `u`
-be a continuous section of `W`, `c` a restriction of the preferred chart at `α` to the base set of
-the preferred frame of the dual-density bundle, and `0 < α' < 1`. At a point `x` of the source of
-`c`, the distributional section of `u` is `b^{k+α'}_{∞,∞}` near `x`, that is locally in the little
-Hölder–Zygmund space `c^{k+α'}`, exactly when the reading of `u` at `α` is `C^k` on a
-neighbourhood of `c x` on which its `k`-th derivative has `α'`-Hölder quotients tending to zero
-at small scales. -/
+/-- *Local little Hölder–Zygmund regularity of a continuous section, read in a chart.* Let {lean}`u`
+be a continuous section of {lean}`W`, {lean}`c` a restriction of the preferred chart at {lean}`α` to
+the base set of the preferred frame of the dual-density bundle, and $`0 < \alpha' < 1`. At a point
+{lean}`x` of the source of {lean}`c`, the distributional section of {lean}`u` is
+$`b^{k+\alpha'}_{\infty,\infty}` near {lean}`x`, that is locally in the little Hölder–Zygmund space
+$`c^{k+\alpha'}`, exactly when the reading of {lean}`u` at {lean}`α` is $`C^k` on a neighbourhood of
+{lean}`c x` on which its {lean}`k`-th derivative has {lean}`α'`-Hölder quotients tending to zero at
+small scales. -/
 theorem isLocallyMemLittleBesovAt_ofSection_iff_contDiffOn {k : ℕ} {α' : ℝ≥0} (hα0 : 0 < α')
     (hα1 : α' < 1) (hu : Continuous fun x ↦ TotalSpace.mk' G x (u x)) (hx : x ∈ c.source) :
     IsLocallyMemLittleBesovAt φ (k + α') ∞ (ofSection I G u) x ↔

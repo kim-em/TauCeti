@@ -20,6 +20,9 @@ import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing smooth bundle homomorphisms on sections
@@ -27,81 +30,85 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 A section of a hom bundle with finite-dimensional source fibres is smooth if and only if
 it sends every globally smooth section to a smooth section. This turns smoothness of
 tensorial operations on sections into smoothness of the associated tensor field, by
-applying the criterion once for each argument. Its sufficient direction also holds for `C^n`
-smoothness on a set (`TauCeti.Manifold.contMDiffOn_hom_of_forall_contMDiff`).
+applying the criterion once for each argument. Its sufficient direction also holds for $`C^n`
+smoothness on a set ({forward}`TauCeti.Manifold.contMDiffOn_hom_of_forall_contMDiff`).
 
 The criterion applies over arbitrary smooth finite-dimensional manifolds, including
 noncompact manifolds and manifolds with boundary, and places no finite-dimensionality
 assumption on the target fibres.
 
 Composition of differentiable Hom-bundle sections is differentiable, including within
-parameter sets (`MDifferentiableWithinAt.clm_bundle_comp`).
+parameter sets ({forward}`MDifferentiableWithinAt.clm_bundle_comp`).
 
-The file also records that pulling back a fixed continuous bilinear form on the model fibre
-along a trivialization gives a `C^n` field of bilinear forms over its base set
-(`TauCeti.Manifold.contMDiffOn_trivializationAt_pullbackForm`), conversely that a field of
-bilinear forms which is `C^n` at a point reads in the trivialization at that point as a family of
-bilinear forms on the model fibre which is `C^n` there
-(`TauCeti.Manifold.exists_contMDiffAt_apply_eq_apply_symm`). Over the whole base set of an atlas
-trivialization of a `C^n` vector bundle, a `C^n` field of bilinear forms reads as a `C^n` family of
-bilinear forms on the model fibre (`Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ`). Fibrewise
-inversion preserves smoothness of a hom-bundle section at every point where the section is
-invertible (`ContMDiffWithinAt.clm_bundle_inverse` and its variants). The latter is the bundle
-form of the smoothness of inversion of continuous linear maps between Banach spaces; in
-particular the inverses of a `C^n` family of equivalences are `C^n`
-(`ContMDiff.clm_bundle_equiv_symm`). A constant
-bilinear pairing between trivial bundles is a smooth hom-bundle section
-(`TauCeti.contMDiff_const_bundlePairing`). A hom-bundle section whose coordinate expressions are
-constant on the common frame domains is smooth
-(`TauCeti.contMDiff_hom_bundle_of_inCoordinates_eq_const`); in particular so is a constant linear
-map between trivial bundles (`TauCeti.contMDiff_const_trivialHom`), and a constant linear map
-between the model fibres of two vector bundle cores over `M` with the same chart domains and
-preferred charts which intertwines their coordinate changes
-(`VectorBundleCore.contMDiff_hom_const_of_coordChange`). A fibrewise map whose
-expressions in the preferred trivializations are `C^n` families of continuous linear maps of the
-model fibres is `C^n` on total spaces (`TauCeti.contMDiff_bundleMap_of_contMDiffOn_coordinates`, and
-`TauCeti.contMDiff_bundleMap_of_contMDiffOn_symm` with the expressions read through the inverse
-trivializations).
+The file also records that pulling back a fixed continuous bilinear form on the model fibre along a
+trivialization gives a $`C^n` field of bilinear forms over its base set
+({forward}`TauCeti.Manifold.contMDiffOn_trivializationAt_pullbackForm`), conversely that a field of
+bilinear forms which is $`C^n` at a point reads in the trivialization at that point as a family of
+bilinear forms on the model fibre which is $`C^n` there
+({forward}`TauCeti.Manifold.exists_contMDiffAt_apply_eq_apply_symm`). Over the whole base set of an
+atlas trivialization of a $`C^n` vector bundle, a $`C^n` field of bilinear forms reads as a $`C^n`
+family of bilinear forms on the model fibre
+({forward}`Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ`). Fibrewise inversion preserves
+smoothness of a hom-bundle section at every point where the section is invertible
+({forward}`ContMDiffWithinAt.clm_bundle_inverse` and its variants). The latter is the bundle form of
+the smoothness of inversion of continuous linear maps between Banach spaces; in particular the
+inverses of a $`C^n` family of equivalences are $`C^n` ({forward}`ContMDiff.clm_bundle_equiv_symm`).
+A constant bilinear pairing between trivial bundles is a smooth hom-bundle section
+({forward}`TauCeti.contMDiff_const_bundlePairing`). A hom-bundle section whose coordinate
+expressions are constant on the common frame domains is smooth
+({forward}`TauCeti.contMDiff_hom_bundle_of_inCoordinates_eq_const`); in particular so is a constant
+linear map between trivial bundles ({forward}`TauCeti.contMDiff_const_trivialHom`), and a constant
+linear map between the model fibres of two vector bundle cores over $`M` with the same chart domains
+and preferred charts which intertwines their coordinate changes
+({forward}`VectorBundleCore.contMDiff_hom_const_of_coordChange`). A fibrewise map whose expressions
+in the preferred trivializations are $`C^n` families of continuous linear maps of the model fibres
+is $`C^n` on total spaces ({forward}`TauCeti.contMDiff_bundleMap_of_contMDiffOn_coordinates`, and
+{forward}`TauCeti.contMDiff_bundleMap_of_contMDiffOn_symm` with the expressions read through the
+inverse trivializations).
 
-Fibrewise composition preserves joint `Cⁿ` regularity along any common base map
-(`ContMDiff.clm_bundle_comp`, and `ContMDiffWithinAt.clm_bundle_comp` within a set). The
-corresponding native section operation is `ContMDiffSection.clmComp`; it requires no finite rank
-or completeness assumption. It is associative (`ContMDiffSection.clmComp_assoc`) with unit the
-identity bundle map `ContMDiffSection.clmId`, and a `C^n` bundle map `φ` over the identity sends a
-`C^n` section `s` to the `C^n` section `x ↦ φ x (s x)` (`ContMDiffSection.clmApply`).
-Multiplying a `C^n` hom-bundle section by a constant scalar acting on the target fibres gives a
-`C^n` section (`TauCeti.Manifold.contMDiffOn_hom_const_smul`), with no finiteness or regularity
+Fibrewise composition preserves joint $`C^n` regularity along any common base map
+({forward}`ContMDiff.clm_bundle_comp`, and {forward}`ContMDiffWithinAt.clm_bundle_comp` within a
+set). The corresponding native section operation is {forward}`ContMDiffSection.clmComp`; it requires
+no finite rank or completeness assumption. It is associative
+({forward}`ContMDiffSection.clmComp_assoc`) with unit the identity bundle map
+{forward}`ContMDiffSection.clmId`, and a $`C^n` bundle map $`\varphi` over the identity sends a
+$`C^n` section $`s` to the $`C^n` section $`x \mapsto \varphi(x)(s(x))`
+({forward}`ContMDiffSection.clmApply`). Multiplying a $`C^n` hom-bundle section by a constant scalar
+acting on the target fibres gives a $`C^n` section
+({forward}`TauCeti.Manifold.contMDiffOn_hom_const_smul`), with no finiteness or regularity
 assumption on the bundles.
 
 Negation of a hom-bundle section along any base map preserves its regularity
-(`ContMDiff.clm_bundle_neg`). Taking the ordinary trace of an endomorphism family along a
+({forward}`ContMDiff.clm_bundle_neg`). Taking the ordinary trace of an endomorphism family along a
 base map preserves its regularity, including within sets
-(`ContMDiffWithinAt.trace_clm_bundle` and `MDifferentiableWithinAt.trace_clm_bundle`), without any
-differentiability assumption on the bundle transition maps and no finite-dimensionality
-assumption on the model fibre (the trace of an endomorphism of a fibre without a finite basis is
-`0`).
+({forward}`ContMDiffWithinAt.trace_clm_bundle` and
+{forward}`MDifferentiableWithinAt.trace_clm_bundle`), without any differentiability assumption on
+the bundle transition maps and no finite-dimensionality assumption on the model fibre (the trace of
+an endomorphism of a fibre without a finite basis is $`0`).
 
-Finally, a family of fibrewise linear maps with finite-dimensional model source is a `C^n`
-section of the hom bundle exactly when the map of total spaces it induces is `C^n`
-(`TauCeti.contMDiff_hom_bundle_iff`, with a pointwise version
-`TauCeti.contMDiffAt_hom_bundle_iff`); this needs neither bundle to be a `C^n` vector bundle.
-The same holds for families depending on a parameter in a manifold `P`, as sections along the
-projection `P × B → B` and maps `P × TotalSpace F₁ E₁ → TotalSpace F₂ E₂`
-(`TauCeti.contMDiff_hom_bundle_prod_iff`, `TauCeti.contMDiffAt_hom_bundle_prod_iff`).
-Combined with fibrewise inversion, a `C^n` family of fibrewise linear equivalences therefore
-induces a `C^n` diffeomorphism of total spaces (`TauCeti.bundleDiffeomorph`, or
-`TauCeti.bundleDiffeomorphOfHom` from a `C^n` Hom-bundle section), whose inverse is
-automatically `C^n`. Over the model `𝓘(ℂ, EB)` with `n = ∞`, these are the holomorphic bundle
-morphisms and equivalences of holomorphic vector bundles. They are the `C^n` counterparts of
-`TauCeti.continuous_hom_bundle_iff`, `TauCeti.bundleHomeomorph`, and
-`TauCeti.bundleHomeomorphOfHom`. A family of fibrewise linear
-maps is realized by a `C^n` diffeomorphism of total spaces exactly when its total-space map is
-`C^n` and its fibre maps are bijective (`TauCeti.exists_bundleDiffeomorph_iff`).
+Finally, a family of fibrewise linear maps with finite-dimensional model source is a $`C^n` section
+of the hom bundle exactly when the map of total spaces it induces is $`C^n`
+({forward}`TauCeti.contMDiff_hom_bundle_iff`, with a pointwise version
+{forward}`TauCeti.contMDiffAt_hom_bundle_iff`); this needs neither bundle to be a $`C^n` vector
+bundle. The same holds for families depending on a parameter in a manifold $`P`, as sections along
+the projection $`P \times B \to B` and maps
+{forward_lean (ns := Bundle.Trivialization)}`P × TotalSpace F₁ E₁ → TotalSpace F₂ E₂`
+({forward}`TauCeti.contMDiff_hom_bundle_prod_iff`,
+{forward}`TauCeti.contMDiffAt_hom_bundle_prod_iff`). Combined with fibrewise inversion, a $`C^n`
+family of fibrewise linear equivalences therefore induces a $`C^n` diffeomorphism of total spaces
+({forward}`TauCeti.bundleDiffeomorph`, or {forward}`TauCeti.bundleDiffeomorphOfHom` from a $`C^n`
+Hom-bundle section), whose inverse is automatically $`C^n`. Over the model
+$`\mathcal{I}(\mathbb{C}, EB)` with $`n = \infty`, these are the holomorphic bundle morphisms and
+equivalences of holomorphic vector bundles. They are the $`C^n` counterparts of
+{name}`TauCeti.continuous_hom_bundle_iff`, {name}`TauCeti.bundleHomeomorph`, and
+{name}`TauCeti.bundleHomeomorphOfHom`. A family of fibrewise linear maps is realized by a $`C^n`
+diffeomorphism of total spaces exactly when its total-space map is $`C^n` and its fibre maps are
+bijective ({forward}`TauCeti.exists_bundleDiffeomorph_iff`).
 
 For the tangent bundle, a parametrized family of endomorphisms of the tangent spaces that is a
-`C^n` Hom-bundle section along `P × M → M`, read at a fixed base point `x`, is a `C^n` family of
-endomorphisms of `T_x M`, which is the model space `E` by definition
-(`TauCeti.contMDiff_apply_prodMk_const_of_contMDiff_hom_bundle`).
+$`C^n` Hom-bundle section along $`P \times M \to M`, read at a fixed base point $`x`, is a $`C^n`
+family of endomorphisms of $`T_x M`, which is the model space $`E` by definition
+({forward}`TauCeti.contMDiff_apply_prodMk_const_of_contMDiff_hom_bundle`).
 -/
 
 public section
@@ -159,8 +166,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle G W] [VectorBundle ℝ G W] [ContMDiffVectorBundle ∞ G W I]
 
 omit [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ G W I] in
-/-- A hom-bundle section with finite-dimensional source fibres is `C^n` on a set as soon as its
-evaluation on every globally `C^m` section, for `n ≤ m ≤ ∞`, is `C^n` there. -/
+/-- A hom-bundle section with finite-dimensional source fibres is $`C^n` on a set as soon as its
+evaluation on every globally $`C^m` section, for $`n \le m \le \infty`, is $`C^n` there. -/
 theorem contMDiffOn_hom_of_forall_contMDiff {n m : ℕ∞ω} (hn : n ≤ m) (hm : m ≤ ∞)
     [ContMDiffVectorBundle m F V I]
     [ContMDiffVectorBundle n G W I] {u : Set M} {A : Π x : M, V x →L[ℝ] W x}
@@ -208,9 +215,9 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, TopologicalSpace (E b)] [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- The field of bilinear forms `b ↦ φ (e b ·) (e b ·)` obtained by pulling back a fixed bilinear
-form `φ` on the model fibre along the preferred trivialization `e` at `x` is `C^n` on the base set
-of `e`. -/
+/-- The field of bilinear forms $`b \mapsto \varphi(e(b)(\cdot), e(b)(\cdot))` obtained by pulling
+back a fixed bilinear form {lean}`φ` on the model fibre along the preferred trivialization $`e` at
+{lean}`x` is $`C^n` on the base set of $`e`. -/
 theorem contMDiffOn_trivializationAt_pullbackForm [ContMDiffVectorBundle n F E IB]
     (φ : F →L[ℝ] F →L[ℝ] ℝ) (x : B) :
     ContMDiffOn IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
@@ -230,9 +237,10 @@ theorem contMDiffOn_trivializationAt_pullbackForm [ContMDiffVectorBundle n F E I
   ext v w
   simp [hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates, hb]
 
-/-- Conversely, a field `β` of bilinear forms which is `C^n` at `x`, read in the preferred
-trivialization `e` at `x` as `b ↦ β b (e.symm b ·) (e.symm b ·)`, is a family of bilinear forms on
-the model fibre which is `C^n` at `x`. -/
+/-- Conversely, a field {lean}`β` of bilinear forms which is $`C^n` at {lean}`x`, read in the
+preferred trivialization $`e` at {lean}`x` as
+$`b \mapsto \beta(b)(e^{-1}(b)(\cdot), e^{-1}(b)(\cdot))`, is a family of bilinear forms on the
+model fibre which is $`C^n` at {lean}`x`. -/
 theorem exists_contMDiffAt_apply_eq_apply_symm {β : (b : B) → E b →L[ℝ] E b →L[ℝ] ℝ} {x : B}
     (hβ : ContMDiffAt IB (IB.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) n
       (fun b ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) (E := fun b ↦ E b →L[ℝ] E b →L[ℝ] ℝ) b (β b))
@@ -262,12 +270,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {n : WithTop ℕ∞} [ContMDiffVectorBundle n F V IB]
 
-/-- **A `C^n` field of bilinear forms read in a trivialization.** Over the base set of a
-trivialization `e` in the atlas of `V`, a field `β` of bilinear forms on the fibres which is `C^n`
-there reads as the `C^n` family `y ↦ β y (e.symm y ·) (e.symm y ·)` of bilinear forms on the model
-fibre. Unlike `TauCeti.Manifold.exists_contMDiffAt_apply_eq_apply_symm`, which reads `β` only at
-the centre of the preferred trivialization and needs no smoothness of `V`, this holds on the whole
-base set, which requires `V` to be a `C^n` vector bundle. -/
+/-- *A $`C^n` field of bilinear forms read in a trivialization.* Over the base set of a
+trivialization {lean}`e` in the atlas of {lean}`V`, a field {lean}`β` of bilinear forms on the
+fibres which is $`C^n` there reads as the $`C^n` family
+$`y \mapsto \beta(y)(e^{-1}(y)(\cdot), e^{-1}(y)(\cdot))` of bilinear forms on the model fibre.
+Unlike {name}`TauCeti.Manifold.exists_contMDiffAt_apply_eq_apply_symm`, which reads {lean}`β` only
+at the centre of the preferred trivialization and needs no smoothness of {lean}`V`, this holds on
+the whole base set, which requires {lean}`V` to be a $`C^n` vector bundle. -/
 theorem _root_.Bundle.Trivialization.contMDiffOn_compl₁₂_symmₗ
     {β : ∀ x, V x →L[𝕜] V x →L[𝕜] G}
     (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
@@ -325,7 +334,7 @@ theorem contMDiff_hom_bundle_of_inCoordinates_eq_const
     (mem_baseSet_trivializationAt F₂ W a)] with x hx₁ hx₂
   exact hϕ a x hx₁ hx₂
 
-/-- The fibrewise identity is a `C^n` endomorphism section of any vector bundle.
+/-- The fibrewise identity is a $`C^n` endomorphism section of any vector bundle.
 No regularity assumption on the bundle's transition functions is needed. -/
 theorem contMDiff_id_endomorphism
     [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)] :
@@ -346,10 +355,10 @@ theorem contMDiff_const_trivialHom (L : F₁ →L[𝕜] F₂) :
       Trivial.continuousLinearMapAt_trivialization, Trivial.symmL_trivialization,
       ContinuousLinearMap.comp_id, ContinuousLinearMap.id_comp]
 
-/-- A constant fibre map `φ` between two vector bundle cores over `M`, which have the same chart
-domains and the same preferred chart at each point, is a `C^n` section of the hom bundle as soon
-as it intertwines the coordinate changes: in the preferred trivializations at `x₀` it is `φ` near
-`x₀`. -/
+/-- A constant fibre map {lean}`φ` between two vector bundle cores over {lean}`M`, which have the
+same chart domains and the same preferred chart at each point, is a $`C^n` section of the hom bundle
+as soon as it intertwines the coordinate changes: in the preferred trivializations at $`x_0` it is
+{lean}`φ` near $`x_0`. -/
 theorem _root_.VectorBundleCore.contMDiff_hom_const_of_coordChange {ι : Type*}
     (Z₁ : VectorBundleCore 𝕜 M F₁ ι) (Z₂ : VectorBundleCore 𝕜 M F₂ ι)
     (hidx : Z₂.indexAt = Z₁.indexAt) (hbase : Z₂.baseSet = Z₁.baseSet)
@@ -438,7 +447,7 @@ theorem ContMDiff.clm_bundle_comp
         (E := fun z ↦ V₁ z →L[𝕜] V₃ z) (b y) ((A y).comp (C y))) :=
   fun x ↦ (hA x).clm_bundle_comp (hC x)
 
-/-- Composition of native `Cⁿ` hom-bundle sections. -/
+/-- Composition of native $`C^n` hom-bundle sections. -/
 def ContMDiffSection.clmComp
     (A : Cₛ^n⟮IB; F₂ →L[𝕜] F₃, fun x ↦ V₂ x →L[𝕜] V₃ x⟯)
     (C : Cₛ^n⟮IB; F₁ →L[𝕜] F₂, fun x ↦ V₁ x →L[𝕜] V₂ x⟯) :
@@ -455,7 +464,7 @@ end Composition
 
 namespace ContMDiffSection
 
-/-! ### Identity bundle maps and bundle maps acting on sections -/
+/-! ## Identity bundle maps and bundle maps acting on sections -/
 
 variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -476,8 +485,8 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [TopologicalSpace (TotalSpace F₄ V₄)] [FiberBundle F₄ V₄] [VectorBundle 𝕜 F₄ V₄]
 
 variable (I F₁ n V₁) in
-/-- The identity bundle map `x ↦ ContinuousLinearMap.id 𝕜 (V₁ x)`, as a `C^n` section of the
-endomorphism bundle of `V₁`. -/
+/-- The identity bundle map {lean}`fun x ↦ ContinuousLinearMap.id 𝕜 (V₁ x)`, as a $`C^n` section of
+the endomorphism bundle of {lean}`V₁`. -/
 def clmId [∀ x, IsTopologicalAddGroup (V₁ x)] [∀ x, ContinuousSMul 𝕜 (V₁ x)] :
     Cₛ^n⟮I; F₁ →L[𝕜] F₁, fun x ↦ V₁ x →L[𝕜] V₁ x⟯ :=
   ⟨fun x ↦ ContinuousLinearMap.id 𝕜 (V₁ x), TauCeti.contMDiff_id_endomorphism⟩
@@ -508,8 +517,8 @@ theorem clmComp_assoc (χ : Cₛ^n⟮I; F₃ →L[𝕜] F₄, fun x ↦ V₃ x �
   ext x v
   simp
 
-/-- The image `x ↦ φ x (s x)` of a `C^n` section `s` of `V₁` under a `C^n` bundle map
-`φ : V₁ → V₂` over the identity. -/
+/-- The image $`x \mapsto \varphi(x)(s(x))` of a $`C^n` section {lean}`s` of {lean}`V₁` under a
+$`C^n` bundle map $`\varphi : V_1 \to V_2` over the identity. -/
 def clmApply (φ : Cₛ^n⟮I; F₁ →L[𝕜] F₂, fun x ↦ V₁ x →L[𝕜] V₂ x⟯) (s : Cₛ^n⟮I; F₁, V₁⟯) :
     Cₛ^n⟮I; F₂, V₂⟯ :=
   ⟨fun x ↦ φ x (s x), φ.contMDiff.clm_bundle_apply s.contMDiff⟩
@@ -561,9 +570,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul ℝ (W x)]
   [FiberBundle G W] [VectorBundle ℝ G W]
 
-/-- Multiplying a `C^n` hom-bundle section by a constant of a normed field extension `𝕜` of `ℝ`
-acting on the target fibres gives a `C^n` section. No finiteness of the source fibres and no
-regularity of the bundles is needed. -/
+/-- Multiplying a $`C^n` hom-bundle section by a constant of a normed field extension {lean}`𝕜` of
+$`\mathbb{R}` acting on the target fibres gives a $`C^n` section. No finiteness of the source fibres
+and no regularity of the bundles is needed. -/
 theorem contMDiffOn_hom_const_smul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 G] [IsScalarTower ℝ 𝕜 G] [∀ x, Module 𝕜 (W x)]
     [∀ x, IsScalarTower ℝ 𝕜 (W x)] [∀ x, ContinuousConstSMul 𝕜 (W x)] [VectorBundle 𝕜 G W]
@@ -638,9 +647,9 @@ variable {𝕜 B F₁ F₂ M : Type*} {n : WithTop ℕ∞}
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
   {b : M → B} {ϕ : ∀ m, E₁ (b m) →L[𝕜] E₂ (b m)} {s : Set M} {x : M}
 
-/-- Consider linear maps `ϕ m : E₁ (b m) → E₂ (b m)` depending `C^n` on `m`, over a base map
-`b : M → B`, with `ϕ x` invertible. Then the fibrewise inverses `(ϕ m).inverse` depend `C^n` on
-`m` at `x`.
+/-- Consider linear maps $`\phi(m) : E_1(b(m)) \to E_2(b(m))` depending $`C^n` on $`m`, over a base
+map $`b : M \to B`, with {lean}`ϕ x` invertible. Then the fibrewise inverses
+{lean}`fun m ↦ (ϕ m).inverse` depend $`C^n` on $`m` at {lean}`x`.
 
 We give here a version of this statement within a set at a point. -/
 theorem ContMDiffWithinAt.clm_bundle_inverse
@@ -667,9 +676,9 @@ theorem ContMDiffWithinAt.clm_bundle_inverse
     (Filter.Eventually.of_forall fun m ↦ ContinuousLinearMap.inCoordinates_inverse (ϕ m))
     (ContinuousLinearMap.inCoordinates_inverse (ϕ x))
 
-/-- Consider linear maps `ϕ m : E₁ (b m) → E₂ (b m)` depending `C^n` on `m`, over a base map
-`b : M → B`, with `ϕ x` invertible. Then the fibrewise inverses `(ϕ m).inverse` depend `C^n` on
-`m` at `x`.
+/-- Consider linear maps $`\phi(m) : E_1(b(m)) \to E_2(b(m))` depending $`C^n` on $`m`, over a base
+map $`b : M \to B`, with {lean}`ϕ x` invertible. Then the fibrewise inverses
+{lean}`fun m ↦ (ϕ m).inverse` depend $`C^n` on $`m` at {lean}`x`.
 
 We give here a version of this statement at a point. -/
 theorem ContMDiffAt.clm_bundle_inverse
@@ -681,9 +690,9 @@ theorem ContMDiffAt.clm_bundle_inverse
         (ϕ m).inverse) x :=
   ContMDiffWithinAt.clm_bundle_inverse hϕ hx
 
-/-- Consider linear maps `ϕ m : E₁ (b m) → E₂ (b m)` depending `C^n` on `m`, over a base map
-`b : M → B`, and invertible on `s`. Then the fibrewise inverses `(ϕ m).inverse` depend `C^n` on
-`m` on `s`. -/
+/-- Consider linear maps $`\phi(m) : E_1(b(m)) \to E_2(b(m))` depending $`C^n` on $`m`, over a base
+map $`b : M \to B`, and invertible on {lean}`s`. Then the fibrewise inverses
+{lean}`fun m ↦ (ϕ m).inverse` depend $`C^n` on $`m` on {lean}`s`. -/
 theorem ContMDiffOn.clm_bundle_inverse
     (hϕ : CMDiff[s] n
       (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x →L[𝕜] E₂ x)) (b m) (ϕ m)))
@@ -693,9 +702,9 @@ theorem ContMDiffOn.clm_bundle_inverse
         (ϕ m).inverse) :=
   fun x hx ↦ (hϕ x hx).clm_bundle_inverse (hs x hx)
 
-/-- Consider linear maps `ϕ m : E₁ (b m) → E₂ (b m)` depending `C^n` on `m`, over a base map
-`b : M → B`, and all invertible. Then the fibrewise inverses `(ϕ m).inverse` depend `C^n` on
-`m`. -/
+/-- Consider linear maps $`\phi(m) : E_1(b(m)) \to E_2(b(m))` depending $`C^n` on $`m`, over a base
+map $`b : M \to B`, and all invertible. Then the fibrewise inverses {lean}`fun m ↦ (ϕ m).inverse`
+depend $`C^n` on $`m`. -/
 theorem ContMDiff.clm_bundle_inverse
     (hϕ : CMDiff n
       (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x →L[𝕜] E₂ x)) (b m) (ϕ m)))
@@ -705,8 +714,8 @@ theorem ContMDiff.clm_bundle_inverse
         (ϕ m).inverse) :=
   fun x ↦ (hϕ x).clm_bundle_inverse (hinv x)
 
-/-- Consider continuous linear equivalences `Φ m : E₁ (b m) ≃L[𝕜] E₂ (b m)` depending `C^n` on
-`m`, over a base map `b : M → B`. Then their inverses depend `C^n` on `m`. -/
+/-- Consider continuous linear equivalences $`\Phi(m)` from $`E_1(b(m))` to $`E_2(b(m))` depending
+$`C^n` on $`m`, over a base map $`b : M \to B`. Then their inverses depend $`C^n` on $`m`. -/
 theorem ContMDiff.clm_bundle_equiv_symm {Φ : ∀ m, E₁ (b m) ≃L[𝕜] E₂ (b m)}
     (hΦ : CMDiff n (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun (x : B) ↦ (E₁ x →L[𝕜] E₂ x))
       (b m) (Φ m : E₁ (b m) →L[𝕜] E₂ (b m)))) :
@@ -736,9 +745,10 @@ variable {𝕜 B F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] {n : WithTop 
   {IP : ModelWithCorners 𝕜 EP HP} {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
 
 /-- For a finite-dimensional model source, a family of fibrewise linear maps depending on a
-parameter in a manifold `P`, that is a Hom-bundle section along the projection `P × B → B`, is
-`C^n` at `(p, x)` exactly when the induced map `P × TotalSpace F₁ E₁ → TotalSpace F₂ E₂` is `C^n`
-at every point `(p, v)` with `v` in the fibre over `x`. The target need not have finite rank. -/
+parameter in a manifold {lean}`P`, that is a Hom-bundle section along the projection
+$`P \times B \to B`, is $`C^n` at $`(p, x)` exactly when the induced map
+{lean}`P × TotalSpace F₁ E₁ → TotalSpace F₂ E₂` is $`C^n` at every point $`(p, v)` with $`v` in the
+fibre over $`x`. The target need not have finite rank. -/
 theorem contMDiffAt_hom_bundle_prod_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     (ϕ : ∀ q : P × B, E₁ q.2 →L[𝕜] E₂ q.2) (q : P × B) :
     ContMDiffAt (IP.prod IB) (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
@@ -784,8 +794,9 @@ theorem contMDiffAt_hom_bundle_prod_iff [CompleteSpace 𝕜] [FiniteDimensional 
     rfl
 
 /-- For a finite-dimensional model source, a family of fibrewise linear maps depending on a
-parameter in a manifold `P` is a `C^n` Hom-bundle section along the projection `P × B → B`
-exactly when the induced map `P × TotalSpace F₁ E₁ → TotalSpace F₂ E₂` is `C^n`. -/
+parameter in a manifold {lean}`P` is a $`C^n` Hom-bundle section along the projection
+$`P \times B \to B` exactly when the induced map {lean}`P × TotalSpace F₁ E₁ → TotalSpace F₂ E₂` is
+$`C^n`. -/
 theorem contMDiff_hom_bundle_prod_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     (ϕ : ∀ q : P × B, E₁ q.2 →L[𝕜] E₂ q.2) :
     ContMDiff (IP.prod IB) (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
@@ -797,8 +808,8 @@ theorem contMDiff_hom_bundle_prod_iff [CompleteSpace 𝕜] [FiniteDimensional �
     fun hϕ q ↦ (contMDiffAt_hom_bundle_prod_iff ϕ q).2 fun v ↦ hϕ (q.1, ⟨q.2, v⟩)⟩
 
 /-- For a finite-dimensional model source, a family of fibrewise linear maps is a Hom-bundle
-section which is `C^n` at `x` exactly when the induced map of total spaces is `C^n` at every
-point of the fibre over `x`. The target need not have finite rank. -/
+section which is $`C^n` at {lean}`x` exactly when the induced map of total spaces is $`C^n` at every
+point of the fibre over {lean}`x`. The target need not have finite rank. -/
 theorem contMDiffAt_hom_bundle_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     (ϕ : ∀ x, E₁ x →L[𝕜] E₂ x) (x : B) :
     ContMDiffAt IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
@@ -814,9 +825,9 @@ theorem contMDiffAt_hom_bundle_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 
   · exact (h.2 fun v ↦ (hϕ v).comp (x := ((x, ⟨x, v⟩) : B × TotalSpace F₁ E₁)) contMDiffAt_snd).comp
       x (contMDiffAt_const.prodMk contMDiffAt_id)
 
-/-- For a finite-dimensional model source, a family of fibrewise linear maps is a `C^n` section
-of the Hom bundle exactly when the induced map of total spaces is `C^n`. This is the `C^n`
-counterpart of `TauCeti.continuous_hom_bundle_iff`; the target need not have finite rank. -/
+/-- For a finite-dimensional model source, a family of fibrewise linear maps is a $`C^n` section
+of the Hom bundle exactly when the induced map of total spaces is $`C^n`. This is the $`C^n`
+counterpart of {name}`TauCeti.continuous_hom_bundle_iff`; the target need not have finite rank. -/
 theorem contMDiff_hom_bundle_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     (ϕ : ∀ x, E₁ x →L[𝕜] E₂ x) :
     ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
@@ -827,9 +838,9 @@ theorem contMDiff_hom_bundle_iff [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F�
     fun hϕ x ↦ (contMDiffAt_hom_bundle_iff ϕ x).2 fun v ↦ hϕ ⟨x, v⟩⟩
 
 omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
-/-- For a finite-dimensional model source, post-composition with a `C^n` family of fibrewise
-linear maps `ϕ x : E₁ x →L E₂ x` is `C^n` on the total spaces of the Hom bundles out of any
-vector bundle `W`. -/
+/-- For a finite-dimensional model source, post-composition with a $`C^n` family of fibrewise linear
+maps $`\phi x : E_1 x \to L E_2 x` is $`C^n` on the total spaces of the Hom bundles out of any
+vector bundle {lean}`W`. -/
 theorem contMDiff_clm_bundle_postcomp [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
     [∀ x, IsTopologicalAddGroup (E₁ x)] [∀ x, ContinuousSMul 𝕜 (E₁ x)]
     [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
@@ -861,7 +872,7 @@ section
 
 omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 
-/-- A `C^n` fibrewise linear equivalence with finite-dimensional model source has a `C^n`
+/-- A $`C^n` fibrewise linear equivalence with finite-dimensional model source has a $`C^n`
 inverse on total spaces. -/
 theorem contMDiff_bundle_symm (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
     (he : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n
@@ -878,7 +889,7 @@ theorem contMDiff_bundle_symm (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
   have ha := (hi.comp (contMDiff_proj E₂)).clm_bundle_apply contMDiff_id
   simpa only [ContinuousLinearMap.inverse_equiv, ContinuousLinearEquiv.coe_coe] using ha
 
-/-- The `C^n` diffeomorphism of total spaces induced by a `C^n` family of fibrewise linear
+/-- The $`C^n` diffeomorphism of total spaces induced by a $`C^n` family of fibrewise linear
 equivalences, with finite-dimensional model source. Smoothness of the inverse is automatic. -/
 def bundleDiffeomorph (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
     (he : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n
@@ -907,7 +918,7 @@ theorem bundleDiffeomorph_symm_apply (p : TotalSpace F₂ E₂) :
     (bundleDiffeomorph e he).symm p = ⟨p.proj, (e p.proj).symm p.snd⟩ :=
   (rfl)
 
-/-- The underlying homeomorphism of `bundleDiffeomorph` is `bundleHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`bundleDiffeomorph` is {name}`bundleHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_bundleDiffeomorph :
     (bundleDiffeomorph e he).toHomeomorph = bundleHomeomorph e he.continuous :=
@@ -923,8 +934,8 @@ variable (e : ∀ x, E₁ x ≃L[𝕜] E₂ x)
   (he : ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n (fun x ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂)
     (E := fun y ↦ E₁ y →L[𝕜] E₂ y) x (e x).toContinuousLinearMap))
 
-/-- The `C^n` diffeomorphism of total spaces induced by a family of fibrewise continuous linear
-equivalences whose underlying continuous linear maps form a `C^n` Hom-bundle section. -/
+/-- The $`C^n` diffeomorphism of total spaces induced by a family of fibrewise continuous linear
+equivalences whose underlying continuous linear maps form a $`C^n` Hom-bundle section. -/
 def bundleDiffeomorphOfHom :
     TotalSpace F₁ E₁ ≃ₘ^n⟮IB.prod 𝓘(𝕜, F₁), IB.prod 𝓘(𝕜, F₂)⟯ TotalSpace F₂ E₂ :=
   bundleDiffeomorph e
@@ -937,7 +948,8 @@ def bundleDiffeomorphOfHom :
 @[simp] theorem bundleDiffeomorphOfHom_symm_apply (p : TotalSpace F₂ E₂) :
     (bundleDiffeomorphOfHom e he).symm p = ⟨p.proj, (e p.proj).symm p.snd⟩ := (rfl)
 
-/-- The underlying homeomorphism of `bundleDiffeomorphOfHom` is `bundleHomeomorphOfHom`. -/
+/-- The underlying homeomorphism of {name}`bundleDiffeomorphOfHom` is {name}`bundleHomeomorphOfHom`.
+-/
 @[simp] theorem toHomeomorph_bundleDiffeomorphOfHom :
     (bundleDiffeomorphOfHom e he).toHomeomorph = bundleHomeomorphOfHom e he.continuous :=
   Homeomorph.ext fun p ↦ by simp
@@ -946,7 +958,7 @@ end
 
 omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
 /-- For a finite-dimensional model source, a family of fibrewise linear maps is realized by a
-`C^n` diffeomorphism of total spaces exactly when the induced map of total spaces is `C^n` and
+$`C^n` diffeomorphism of total spaces exactly when the induced map of total spaces is $`C^n` and
 every fibre map is bijective. -/
 theorem exists_bundleDiffeomorph_iff (ϕ : ∀ x, E₁ x →L[𝕜] E₂ x) :
     (∃ Φ : TotalSpace F₁ E₁ ≃ₘ^n⟮IB.prod 𝓘(𝕜, F₁), IB.prod 𝓘(𝕜, F₂)⟯ TotalSpace F₂ E₂,
@@ -981,11 +993,12 @@ variable {𝕜 E H M EP HP P EN HN N : Type*} [NontriviallyNormedField 𝕜] {n 
   [NormedAddCommGroup EN] [NormedSpace 𝕜 EN] [TopologicalSpace HN]
   {IN : ModelWithCorners 𝕜 EN HN} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **A family of tangent endomorphisms read at a fixed base point.** Let `A` be a family of
-endomorphisms of the tangent spaces of `M`, depending on a parameter in a manifold `P`, which is a
-`C^n` section of the endomorphism bundle of `T M` along the projection `P × M → M`. Then for a
-`C^n` map `c : N → P` and a fixed base point `x`, the endomorphisms `A (c u, x)` of `T_x M`, which
-is the model space `E` by definition, depend `C^n` on `u`. -/
+/-- *A family of tangent endomorphisms read at a fixed base point.* Let {lean}`A` be a family of
+endomorphisms of the tangent spaces of {lean}`M`, depending on a parameter in a manifold {lean}`P`,
+which is a $`C^n` section of the endomorphism bundle of $`T M` along the projection
+$`P \times M \to M`. Then for a $`C^n` map $`c : N \to P` and a fixed base point {lean}`x`, the
+endomorphisms $`A(c(u), x)` of $`T_x M`, which is the model space {lean}`E` by definition, depend
+$`C^n` on $`u`. -/
 theorem contMDiff_apply_prodMk_const_of_contMDiff_hom_bundle
     (A : ∀ q : P × M, TangentSpace I q.2 →L[𝕜] TangentSpace I q.2)
     (hA : ContMDiff (IP.prod I) (I.prod 𝓘(𝕜, E →L[𝕜] E)) n
@@ -1082,8 +1095,8 @@ variable {𝕜 B EB HB F₁ F₂ : Type*} [NontriviallyNormedField 𝕜] [Topolo
   [TopologicalSpace (TotalSpace F₁ E₁)] [TopologicalSpace (TotalSpace F₂ E₂)]
   [FiberBundle F₁ E₁] [FiberBundle F₂ E₂] {n : ℕ∞ω}
 
-/-- A fibrewise map whose expression in the preferred trivializations at every point `a` is a
-family of continuous linear maps of the model fibres, `C^n` at `a`, is `C^n` on total spaces. -/
+/-- A fibrewise map whose expression in the preferred trivializations at every point $`a` is a
+family of continuous linear maps of the model fibres, $`C^n` at $`a`, is $`C^n` on total spaces. -/
 theorem contMDiff_bundleMap_of_contMDiffAt_coordinates (φ : ∀ x, E₁ x → E₂ x)
     (hφ : ∀ a, ∃ Ψ : B → F₁ →L[𝕜] F₂, ContMDiffAt IB 𝓘(𝕜, F₁ →L[𝕜] F₂) n Ψ a ∧
       ∀ x ∈ (trivializationAt F₁ E₁ a).baseSet ∩ (trivializationAt F₂ E₂ a).baseSet, ∀ v,
@@ -1105,9 +1118,9 @@ theorem contMDiff_bundleMap_of_contMDiffAt_coordinates (φ : ∀ x, E₁ x → E
   filter_upwards [(FiberBundle.continuous_proj F₁ E₁).continuousAt.preimage_mem_nhds hU] with q hq
   exact hΨφ q.proj hq q.snd
 
-/-- A fibrewise map whose expression in the preferred trivializations at every point `a` is a
-family of continuous linear maps of the model fibres, `C^n` on the common base set at `a`, is
-`C^n` on total spaces. -/
+/-- A fibrewise map whose expression in the preferred trivializations at every point $`a` is a
+family of continuous linear maps of the model fibres, $`C^n` on the common base set at $`a`, is
+$`C^n` on total spaces. -/
 theorem contMDiff_bundleMap_of_contMDiffOn_coordinates (φ : ∀ x, E₁ x → E₂ x)
     (hφ : ∀ a, ∃ Ψ : B → F₁ →L[𝕜] F₂, ContMDiffOn IB 𝓘(𝕜, F₁ →L[𝕜] F₂) n Ψ
         ((trivializationAt F₁ E₁ a).baseSet ∩ (trivializationAt F₂ E₂ a).baseSet) ∧
@@ -1133,11 +1146,11 @@ theorem contMDiff_bundleMap_of_constant_coordinates
       (fun p : TotalSpace F₁ E₁ ↦ TotalSpace.mk' F₂ (E := E₂) p.proj (φ p.proj p.snd)) :=
   contMDiff_bundleMap_of_contMDiffOn_coordinates φ fun a ↦ ⟨fun _ ↦ A, contMDiffOn_const, hφ a⟩
 
-/-- A fibrewise map which, in the preferred trivializations at every point `a`, reads as
-`e₂.symm x (Ψ x u) = φ x (e₁.symm x u)` for a family `Ψ` of continuous linear maps of the model
-fibres which is `C^n` on the common base set at `a`, is `C^n` on total spaces. This is
-`contMDiff_bundleMap_of_contMDiffOn_coordinates` with the expression read through the inverses of
-the trivializations. -/
+/-- A fibrewise map which, in the preferred trivializations at every point $`a`, reads as
+$`e_2^{-1}(x)(\Psi(x)(u)) = \varphi(x)(e_1^{-1}(x)(u))` for a family $`\Psi` of continuous linear
+maps of the model fibres which is $`C^n` on the common base set at $`a`, is $`C^n` on total spaces.
+This is {name}`contMDiff_bundleMap_of_contMDiffOn_coordinates` with the expression read through the
+inverses of the trivializations. -/
 theorem contMDiff_bundleMap_of_contMDiffOn_symm [∀ x, Zero (E₁ x)] [∀ x, Zero (E₂ x)]
     (φ : ∀ x, E₁ x → E₂ x)
     (hφ : ∀ a, ∃ Ψ : B → F₁ →L[𝕜] F₂, ContMDiffOn IB 𝓘(𝕜, F₁ →L[𝕜] F₂) n Ψ
@@ -1175,7 +1188,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 /-- Taking the ordinary trace preserves the regularity of an endomorphism family within a
 set, along a base map. No differentiability of the bundle transition maps is needed, and the model
-fibre need not be finite-dimensional: if it is not, every fibre trace is `0` by convention. -/
+fibre need not be finite-dimensional: if it is not, every fibre trace is $`0` by convention. -/
 theorem ContMDiffWithinAt.trace_clm_bundle
     (hA : ContMDiffWithinAt I (IB.prod 𝓘(𝕜, F →L[𝕜] F)) n
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] F) (E := fun z ↦ V z →L[𝕜] V z)

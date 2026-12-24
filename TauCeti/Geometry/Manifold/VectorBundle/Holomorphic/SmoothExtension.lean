@@ -9,11 +9,13 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # Smooth cutoff extensions of holomorphic trivialization coordinates
 
 A holomorphic coordinate function in a bundle trivialization, given on an open neighbourhood of a
-compact set `K`, is realized near `K` by a globally real-smooth section with compact support in
+compact set $`K`, is realized near $`K` by a globally real-smooth section with compact support in
 that neighbourhood. This is how holomorphic germs, such as the leading coefficient of a positive
 point twist, are lifted to global smooth sections.
 -/
@@ -32,10 +34,10 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X]
   [∀ z, IsScalarTower ℝ ℂ (E z)] [∀ z, TopologicalSpace (E z)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle ℂ F E] [ContMDiffVectorBundle ∞ F E 𝓘(ℂ)]
 
-/-- A holomorphic coordinate function on an open neighbourhood `U` of a compact set `K` in a
-bundle trivialization is realized near `K` by a real-smooth global section whose closed support
-is compact and contained in `U`. This is the holomorphic case of
-`Bundle.Trivialization.exists_contMDiffSection_snd_eventuallyEq`. -/
+/-- A holomorphic coordinate function on an open neighbourhood {lean}`U` of a compact set {lean}`K`
+in a bundle trivialization is realized near {lean}`K` by a real-smooth global section whose closed
+support is compact and contained in {lean}`U`. This is the holomorphic case of
+{name}`Bundle.Trivialization.exists_contMDiffSection_snd_eventuallyEq`. -/
 theorem _root_.Bundle.Trivialization.exists_contMDiffSection_snd_eventuallyEq_complex
     (t : Trivialization F (π F E)) [MemTrivializationAtlas t]
     {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hUt : U ⊆ t.baseSet)

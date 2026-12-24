@@ -9,75 +9,82 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Subbundle
 public import TauCeti.Topology.VectorBundle.Quotient
 import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.ContMDiff.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of vector bundles by subbundles
 
-Let `E` be a `C^n` vector bundle over `B` with finite-dimensional model fibre `F`, over a complete
-nontrivially normed field `𝕜`, and let `V` assign to every point `x` a subspace `V x` of the fibre
-`E x`, with `C^n` local frames indexed by `ι` near every point
-(`TauCeti.HasLocalContMDiffSubbundleFrames`), so that `V` is a `C^n` subbundle of `E`. This file
-constructs the quotient bundle `E ⧸ V`, whose fibre at `x` is the quotient space `E x ⧸ V x` with
-its quotient topology, as a `C^n` vector bundle with model fibre `κ → 𝕜`, where
-`card ι + card κ = dim F`.
+Let $`E` be a $`C^n` vector bundle over $`B` with finite-dimensional model fibre $`F`, over a
+complete nontrivially normed field $`\mathbb{k}`, and let $`V` assign to every point $`x` a subspace
+$`V(x)` of the fibre $`E(x)`, with $`C^n` local frames indexed by $`\iota` near every point
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames`), so that $`V` is a $`C^n` subbundle of $`E`. This
+file constructs the quotient bundle $`E / V`, whose fibre at $`x` is the quotient space $`E x / V x`
+with its quotient topology, as a $`C^n` vector bundle with model fibre $`\kappa \to \mathbb{k}`,
+where $`\operatorname{card} \iota + \operatorname{card} \kappa = \dim F`.
 
-A local frame of `E ⧸ V` on a set `U` (`TauCeti.IsQuotientFrameOn V Y U`) is a family of sections
-`Y j` of `E` whose classes modulo `V` form a basis of every fibre `E x ⧸ V x`, `x ∈ U`. When `X` is
-a local frame of `V` on `U`, this holds exactly when `X` and `Y` together form a frame of `E`
-(`TauCeti.IsSubbundleFrameOn.isQuotientFrameOn_iff`), and such completions exist near every point
-(`TauCeti.HasLocalContMDiffSubbundleFrames.exists_isQuotientFrameOn`): read the frame of `V` in a
-trivialization of `E` and add constant sections spanning a complement in `F`. A frame `Y` of `E ⧸ V`
-on an open set gives the pretrivialization `TauCeti.IsQuotientFrameOn.pretrivialization`, sending a
-class to its coordinates in the frame. These frames and their pretrivializations need no manifold
-structure and are set up in `TauCeti.Topology.VectorBundle.Quotient`.
+A local frame of $`E / V` on a set $`U` ({name}`TauCeti.IsQuotientFrameOn` of $`V`, $`Y` and $`U`)
+is a family of sections $`Y_j` of $`E` whose classes modulo $`V` form a basis of every fibre
+$`E x / V x`, $`x \in U`. When $`X` is a local frame of $`V` on $`U`, this holds exactly when $`X`
+and $`Y` together form a frame of $`E` ({name}`TauCeti.IsSubbundleFrameOn.isQuotientFrameOn_iff`),
+and such completions exist near every point
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_isQuotientFrameOn`): read the frame of
+$`V` in a trivialization of $`E` and add constant sections spanning a complement in $`F`. A frame
+$`Y` of $`E / V` on an open set gives the pretrivialization
+{name}`TauCeti.IsQuotientFrameOn.pretrivialization`, sending a class to its coordinates in the
+frame. These frames and their pretrivializations need no manifold structure and are set up in
+{module}`TauCeti.Topology.VectorBundle.Quotient`.
 
-The substance is that these coordinates are `C^n`. Read in a trivialization of `E` near `y₀`, the
-frames `X` and `Y` together form a `C^n` family of invertible operators `𝕜^(ι ⊕ κ) → F`, which has
-`C^n` left inverses near `y₀`; the coordinates of the class of `v` in the frame `Y` are the
-`κ`-components of the left inverse applied to `v`. Hence the coordinate changes between frames of
-`E ⧸ V` are `C^n`, and the quotient map `E → E ⧸ V`, `(x, v) ↦ (x, [v])`, is `C^n`.
+The substance is that these coordinates are $`C^n`. Read in a trivialization of $`E` near $`y_0`,
+the frames $`X` and $`Y` together form a $`C^n` family of invertible operators
+$`\mathbb{k}^{\iota \oplus \kappa} \to F`, which has $`C^n` left inverses near $`y_0`; the
+coordinates of the class of $`v` in the frame $`Y` are the $`\kappa`-components of the left inverse
+applied to $`v`. Hence the coordinate changes between frames of $`E / V` are $`C^n`, and the
+quotient map $`E \to E / V`, $`(x, v) \mapsto (x, [v])`, is $`C^n`.
 
-Quotient bundles are functorial: fibrewise linear maps `ϕ x : E x → E' (f x)` over a base map `f`
-that carry `V` into a `C^n` subbundle `V'` of `E'`, and whose map of total spaces is `C^n`, induce a
-`C^n` map `E ⧸ V → E' ⧸ V'`, `(x, [v]) ↦ (f x, [ϕ x v])`
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`). Near a point, a class is
-the class of its lift `∑ⱼ cⱼ Yⱼ` along a `C^n` frame `Y` of `E ⧸ V`, with `C^n` coordinates `cⱼ`,
-so the induced map factors through `ϕ` and the `C^n` quotient map of `E'`. The same lifts show that
-a map into `E ⧸ V` is `C^n` exactly when it is locally the class of a `C^n` map into `E`.
+Quotient bundles are functorial: fibrewise linear maps $`\phi(x) : E(x) \to E'(f(x))` over a base
+map $`f` that carry $`V` into a $`C^n` subbundle $`V'` of $`E'`, and whose map of total spaces is
+$`C^n`, induce a $`C^n` map $`E / V \to E' / V'`, $`(x, [v]) \mapsto (f x, [\phi x v])`
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`). Near a point, a
+class is the class of its lift $`\sum_j c_j Y_j` along a $`C^n` frame $`Y` of $`E / V`, with $`C^n`
+coordinates $`c_j`, so the induced map factors through $`\phi` and the $`C^n` quotient map of $`E'`.
+The same lifts show that a map into $`E / V` is $`C^n` exactly when it is locally the class of a
+$`C^n` map into $`E`.
 
-The bundle is built with Mathlib's `VectorPrebundle`: its pretrivializations are those of all
-`C^n` local frames of `E ⧸ V` on open sets, and the topology on the total space is the one these
-pretrivializations generate. On each fibre it induces the quotient topology of `E x ⧸ V x`, because
+The bundle is built with Mathlib's {name}`VectorPrebundle`: its pretrivializations are those of all
+$`C^n` local frames of $`E / V` on open sets, and the topology on the total space is the one these
+pretrivializations generate. On each fibre it induces the quotient topology of $`E x / V x`, because
 a linear isomorphism between finite-dimensional spaces is a homeomorphism.
 
 ## Main definitions
 
-* `TauCeti.HasLocalContMDiffSubbundleFrames.quotientPrebundle`: the quotient bundle `E ⧸ V`, as a
-  vector prebundle with model fibre `κ → 𝕜`.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.quotientPrebundle`: the quotient bundle
+  $`E / V`, as a vector prebundle with model fibre $`\kappa \to \mathbb{k}`.
 
 ## Main results
 
-* `TauCeti.HasLocalContMDiffSubbundleFrames.exists_isQuotientFrameOn`: `E ⧸ V` has `C^n` local
-  frames near every point.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle_quotientPrebundle`: `E ⧸ V` is a
-  `C^n` vector bundle.
-* `trivializationOfMemPretrivializationAtlas_quotientPrebundle_apply`, in the namespace
-  `TauCeti.HasLocalContMDiffSubbundleFrames`: the trivializations of `E ⧸ V` send a class to its
-  coordinates in the corresponding frame.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mkQ`: the quotient map
-  `E → E ⧸ V` is `C^n`.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffOn_mk_eq`: a `C^n` section of `E ⧸ V`
-  is locally the class of a `C^n` section of `E`.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffAt_mk_eq`: near every point of
-  `E ⧸ V`, classes have representatives in `E` depending `C^n` on the class.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffAt_totalSpace_iff_exists_mk_eq`: a map into
-  `E ⧸ V` is `C^n` exactly when it is locally the class of a `C^n` map into `E`.
-* `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`: a `C^n` bundle map carrying
-  `V` into `V'` induces a `C^n` map `E ⧸ V → E' ⧸ V'`.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_isQuotientFrameOn`: $`E / V` has $`C^n`
+  local frames near every point.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle_quotientPrebundle`:
+  $`E / V` is a $`C^n` vector bundle.
+* {forward (full := TauCeti.HasLocalContMDiffSubbundleFrames.trivializationOfMemPretrivializationAtlas_quotientPrebundle_apply)}`trivializationOfMemPretrivializationAtlas_quotientPrebundle_apply`,
+  in the namespace {name}`TauCeti.HasLocalContMDiffSubbundleFrames`: the trivializations of $`E / V`
+  send a class to its coordinates in the corresponding frame.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mkQ`: the quotient map
+  $`E \to E / V` is $`C^n`.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffOn_mk_eq`: a $`C^n` section of
+  $`E / V` is locally the class of a $`C^n` section of $`E`.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.exists_contMDiffAt_mk_eq`: near every point of
+  $`E / V`, classes have representatives in $`E` depending $`C^n` on the class.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffAt_totalSpace_iff_exists_mk_eq`: a map
+  into $`E / V` is $`C^n` exactly when it is locally the class of a $`C^n` map into $`E`.
+* {forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mapQ`: a $`C^n` bundle map
+  carrying $`V` into $`V'` induces a $`C^n` map $`E / V \to E' / V'`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 10
   (local frame criteria for vector bundles and subbundles).
 -/
 
@@ -105,8 +112,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 omit [CompleteSpace 𝕜] [ChartedSpace HB B] [Fintype κ] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E] in
-/-- At a point where `X` frames `V` and `Y` frames `E ⧸ V`, the coordinates of the class of a
-vector in the frame `Y` are its coordinates along `Y` in the basis of `E` formed by `X` and `Y`. -/
+/-- At a point where {lean}`X` frames {lean}`V` and {lean}`Y` frames $`E / V`, the coordinates of
+the class of a vector in the frame {lean}`Y` are its coordinates along {lean}`Y` in the basis of
+{lean}`E` formed by {lean}`X` and {lean}`Y`. -/
 private theorem basis_equivFun_mk_eq [Fintype κ] (hX : IsSubbundleFrameOn F V X U)
     (hY : IsQuotientFrameOn V Y U') {y : B} (hy : y ∈ U) (hy' : y ∈ U') (d : ι ⊕ κ → 𝕜) :
     (hY.basis hy').equivFun (Submodule.Quotient.mk (∑ k, d k • Sum.elim X Y k y)) =
@@ -119,9 +127,9 @@ private theorem basis_equivFun_mk_eq [Fintype κ] (hX : IsSubbundleFrameOn F V X
 variable [ContMDiffVectorBundle n F E IB]
 
 omit [Fintype κ] in
-/-- If the sections `X` and `Y` are `C^n` at `y₀` and together, read in the trivialization of `E`
-at `y₀`, are bijective on coefficients at `y₀`, then this family of operators has `C^n` left
-inverses near `y₀`. -/
+/-- If the sections {lean}`X` and {lean}`Y` are $`C^n` at {lean}`y₀` and together, read in the
+trivialization of {lean}`E` at {lean}`y₀`, are bijective on coefficients at {lean}`y₀`, then this
+family of operators has $`C^n` left inverses near {lean}`y₀`. -/
 private theorem exists_contMDiffAt_leftInverse_trivOperator_sumElim [Fintype κ] {y₀ : B}
     (hX : ∀ i, CMDiffAt n (T% (X i)) y₀) (hY : ∀ j, CMDiffAt n (T% (Y j)) y₀)
     (hbij : Bijective (IsSubbundleFrameOn.trivOperator 𝕜 F (Sum.elim X Y) y₀ y₀)) :
@@ -136,9 +144,9 @@ private theorem exists_contMDiffAt_leftInverse_trivOperator_sumElim [Fintype κ]
     ⟨A₀.symm, fun d ↦ A₀.symm_apply_apply d⟩
 
 omit [Fintype ι] in
-/-- Near a point `y₀` where `X` is a `C^n` frame of `V` and `Y` a `C^n` frame of `E ⧸ V`, the
-coordinates of a class in the frame `Y` are a `C^n` family of operators applied to a representative
-read in the trivialization of `E` at `y₀`. -/
+/-- Near a point {lean}`y₀` where {lean}`X` is a $`C^n` frame of {lean}`V` and {lean}`Y` a $`C^n`
+frame of $`E / V`, the coordinates of a class in the frame {lean}`Y` are a $`C^n` family of
+operators applied to a representative read in the trivialization of {lean}`E` at {lean}`y₀`. -/
 private theorem exists_basis_equivFun_mk_eq [Finite ι] (hX : IsSubbundleFrameOn F V X U)
     (hU : IsOpen U) (hXn : ∀ i, CMDiff[U] n (T% (X i))) (hY : IsQuotientFrameOn V Y U')
     (hU' : IsOpen U') (hYn : ∀ j, CMDiff[U'] n (T% (Y j))) {y₀ : B} (hy₀ : y₀ ∈ U)
@@ -177,8 +185,8 @@ private theorem exists_basis_equivFun_mk_eq [Finite ι] (hX : IsSubbundleFrameOn
 
 
 omit [Fintype ι] in
-/-- The coordinate changes between the pretrivializations of two `C^n` frames of `E ⧸ V` are
-`C^n` on the overlap of their domains, provided `V` has `C^n` local frames. -/
+/-- The coordinate changes between the pretrivializations of two $`C^n` frames of $`E / V` are
+$`C^n` on the overlap of their domains, provided {lean}`V` has $`C^n` local frames. -/
 private theorem exists_contMDiffOn_coordChange [Finite ι]
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
     (hY : IsQuotientFrameOn V Y U) (hU : IsOpen U) (hYn : ∀ j, CMDiff[U] n (T% (Y j)))
@@ -218,7 +226,7 @@ private theorem exists_contMDiffOn_coordChange [Finite ι]
     exact congrArg Prod.snd (hY'.pretrivialization_apply hU' (p := ⟨b, _⟩) hb.2).symm
 
 omit [CompleteSpace 𝕜] [ChartedSpace HB B] [ContMDiffVectorBundle n F E IB] [Fintype κ] in
-/-- Over a frame of `E ⧸ V`, the frame pretrivialization restricts on each fibre to a
+/-- Over a frame of $`E / V`, the frame pretrivialization restricts on each fibre to a
 homeomorphism onto its image, for the quotient topology of the fibre. -/
 private theorem isInducing_pretrivialization_comp_mk [Finite κ] [FiniteDimensional 𝕜 F]
     [CompleteSpace 𝕜] (hY : IsQuotientFrameOn V Y U) (hU : IsOpen U) {b : B} (hb : b ∈ U) :
@@ -260,8 +268,9 @@ private theorem isInducing_pretrivialization_comp_mk [Finite κ] [FiniteDimensio
 
 
 omit [CompleteSpace 𝕜] in
-/-- A frame of `V` at `x₀` can be completed, by `C^n` sections of `E` that are constant in the
-trivialization of `E` at `x₀`, to vectors forming a basis of `E x₀`. -/
+/-- A frame of {lean}`V` at {lean}`x₀` can be completed, by $`C^n` sections of {lean}`E` that are
+constant in the trivialization of {lean}`E` at {lean}`x₀`, to vectors forming a basis of
+{lean}`E x₀`. -/
 private theorem exists_contMDiffOn_injective_trivOperator_sumElim [FiniteDimensional 𝕜 F]
     (hX : IsSubbundleFrameOn F V X U) {x₀ : B} (hx₀ : x₀ ∈ U)
     (hκ : Fintype.card ι + Fintype.card κ = finrank 𝕜 F) :
@@ -300,9 +309,10 @@ private theorem exists_contMDiffOn_injective_trivOperator_sumElim [FiniteDimensi
 
 variable [FiniteDimensional 𝕜 F]
 
-/-- **Quotients by subbundles have local frames.** If `V` has `C^n` local frames of size `card ι`
-and the model fibre of `E` has dimension `card ι + card κ`, then every point has an open
-neighbourhood carrying a `C^n` local frame of `E ⧸ V` indexed by `κ`. -/
+/-- *Quotients by subbundles have local frames.* If {lean}`V` has $`C^n` local frames of size
+$`\operatorname{card} \iota` and the model fibre of {lean}`E` has dimension
+$`\operatorname{card} \iota + \operatorname{card} \kappa`, then every point has an open
+neighbourhood carrying a $`C^n` local frame of $`E / V` indexed by {lean}`κ`. -/
 theorem HasLocalContMDiffSubbundleFrames.exists_isQuotientFrameOn
     (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
     (hκ : Fintype.card ι + Fintype.card κ = finrank 𝕜 F) (x₀ : B) :
@@ -332,11 +342,11 @@ namespace HasLocalContMDiffSubbundleFrames
 variable (hV : HasLocalContMDiffSubbundleFrames IB n F ι V)
   (hκ : Fintype.card ι + Fintype.card κ = finrank 𝕜 F)
 
-/-- The domain of the `C^n` local frame of `E ⧸ V` chosen near `x`. -/
+/-- The domain of the $`C^n` local frame of $`E / V` chosen near {lean}`x`. -/
 private def frameDomain (x : B) : Set B :=
   (hV.exists_isQuotientFrameOn hκ x).choose
 
-/-- The `C^n` local frame of `E ⧸ V` chosen near `x`. -/
+/-- The $`C^n` local frame of $`E / V` chosen near {lean}`x`. -/
 private def frame (x : B) : κ → Π y, E y :=
   (hV.exists_isQuotientFrameOn hκ x).choose_spec.2.2.choose
 
@@ -347,15 +357,17 @@ private theorem frame_spec (x : B) :
   have h := (hV.exists_isQuotientFrameOn hκ x).choose_spec
   ⟨h.1, h.2.1, h.2.2.choose_spec⟩
 
-/-- **The quotient bundle `E ⧸ V`.** Let `V` be a family of subspaces of the fibres of a `C^n`
-vector bundle `E`, with `C^n` local frames of size `card ι` near every point, and let the model
-fibre of `E` have dimension `card ι + card κ`. The quotients `E x ⧸ V x`, each with its quotient
-topology, form a vector prebundle with model fibre `κ → 𝕜`, whose pretrivializations are those of
-the `C^n` local frames of `E ⧸ V` (`TauCeti.IsQuotientFrameOn.pretrivialization`). With the
-total-space topology `(hV.quotientPrebundle hκ).totalSpaceTopology`, it is a `C^n` vector bundle
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle_quotientPrebundle`), and the
-quotient map from `E` is `C^n`
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mkQ`). -/
+/-- *The quotient bundle $`E / V`.* Let {lean}`V` be a family of subspaces of the fibres of a $`C^n`
+vector bundle {lean}`E`, with $`C^n` local frames of size $`\operatorname{card} \iota` near every
+point, and let the model fibre of {lean}`E` have dimension
+$`\operatorname{card} \iota + \operatorname{card} \kappa`. The quotients $`E x / V x`, each with its
+quotient topology, form a vector prebundle with model fibre $`\kappa \to \mathbb{k}`, whose
+pretrivializations are those of the $`C^n` local frames of $`E / V`
+({name}`TauCeti.IsQuotientFrameOn.pretrivialization`). With the total-space topology
+{lean}`(hV.quotientPrebundle hκ).totalSpaceTopology`, it is a $`C^n` vector bundle
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle_quotientPrebundle`), and
+the quotient map from {lean}`E` is $`C^n`
+({forward}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiff_totalSpace_mkQ`). -/
 def quotientPrebundle : VectorPrebundle 𝕜 (κ → 𝕜) fun x ↦ E x ⧸ V x where
   pretrivializationAtlas :=
     {e | ∃ (U : Set B) (hU : IsOpen U) (Y : κ → Π x, E x) (hY : IsQuotientFrameOn V Y U),
@@ -376,7 +388,7 @@ def quotientPrebundle : VectorPrebundle 𝕜 (κ → 𝕜) fun x ↦ E x ⧸ V x
     isInducing_pretrivialization_comp_mk (F := F) (hV.frame_spec hκ x).2.2.1
       (hV.frame_spec hκ x).1 (hV.frame_spec hκ x).2.1
 
-/-- The pretrivializations of the quotient bundle are those of the `C^n` local frames of `E ⧸ V`
+/-- The pretrivializations of the quotient bundle are those of the $`C^n` local frames of $`E / V`
 on open sets. -/
 theorem mem_pretrivializationAtlas_quotientPrebundle_iff
     (e : Pretrivialization (κ → 𝕜) (π (κ → 𝕜) fun x ↦ E x ⧸ V x)) :
@@ -385,13 +397,13 @@ theorem mem_pretrivializationAtlas_quotientPrebundle_iff
         (∀ j, CMDiff[U] n (T% (Y j))) ∧ hY.pretrivialization hU = e :=
   Iff.rfl
 
-/-- The coordinate changes of the quotient bundle are `C^n`. -/
+/-- The coordinate changes of the quotient bundle are $`C^n`. -/
 theorem isContMDiff_quotientPrebundle : (hV.quotientPrebundle hκ).IsContMDiff IB n where
   exists_contMDiffCoordChange := by
     rintro _ ⟨U, hU, Y, hY, hYn, rfl⟩ _ ⟨U', hU', Y', hY', hY'n, rfl⟩
     exact exists_contMDiffOn_coordChange hV hY hU hYn hY' hU' hY'n
 
-/-- **The quotient of a `C^n` vector bundle by a `C^n` subbundle is a `C^n` vector bundle.** -/
+/-- *The quotient of a $`C^n` vector bundle by a $`C^n` subbundle is a $`C^n` vector bundle.* -/
 theorem contMDiffVectorBundle_quotientPrebundle :
     letI := (hV.quotientPrebundle hκ).totalSpaceTopology
     letI := (hV.quotientPrebundle hκ).toFiberBundle
@@ -400,9 +412,9 @@ theorem contMDiffVectorBundle_quotientPrebundle :
   have := hV.isContMDiff_quotientPrebundle hκ
   VectorPrebundle.contMDiffVectorBundle IB (hV.quotientPrebundle hκ)
 
-/-- In the quotient bundle, the trivialization given by a local frame `Y` of `E ⧸ V` on an open set
-`U` whose pretrivialization lies in the atlas sends a class over a point of `U` to its coordinates
-in the frame. -/
+/-- In the quotient bundle, the trivialization given by a local frame {lean}`Y` of $`E / V` on an
+open set {lean}`U` whose pretrivialization lies in the atlas sends a class over a point of {lean}`U`
+to its coordinates in the frame. -/
 theorem trivializationOfMemPretrivializationAtlas_quotientPrebundle_apply
     {Y : κ → Π x, E x} {U : Set B} {hY : IsQuotientFrameOn V Y U} {hU : IsOpen U}
     (he : hY.pretrivialization hU ∈ (hV.quotientPrebundle hκ).pretrivializationAtlas)
@@ -413,8 +425,8 @@ theorem trivializationOfMemPretrivializationAtlas_quotientPrebundle_apply
   -- The trivialization built from a pretrivialization has the same underlying function.
   hY.pretrivialization_apply hU hp
 
-/-- In the quotient bundle, the trivialization at `x` sends a class over a point of the domain of
-the chosen frame to its coordinates in that frame. -/
+/-- In the quotient bundle, the trivialization at {lean}`x` sends a class over a point of the domain
+of the chosen frame to its coordinates in that frame. -/
 private theorem trivializationAt_quotientPrebundle_apply {x : B}
     {p : TotalSpace (κ → 𝕜) fun x ↦ E x ⧸ V x} (hp : p.proj ∈ hV.frameDomain hκ x) :
     letI := (hV.quotientPrebundle hκ).totalSpaceTopology
@@ -424,7 +436,7 @@ private theorem trivializationAt_quotientPrebundle_apply {x : B}
   hV.trivializationOfMemPretrivializationAtlas_quotientPrebundle_apply hκ
     ((hV.quotientPrebundle hκ).pretrivialization_mem_atlas x) hp
 
-/-- **The quotient map `E → E ⧸ V` is `C^n`.** -/
+/-- *The quotient map $`E \to E / V` is $`C^n`.* -/
 theorem contMDiff_totalSpace_mkQ :
     letI := (hV.quotientPrebundle hκ).totalSpaceTopology
     letI := (hV.quotientPrebundle hκ).toFiberBundle
@@ -449,8 +461,8 @@ theorem contMDiff_totalSpace_mkQ :
   rw [trivializationAt_quotientPrebundle_apply hV hκ hqU]
   exact hqL q.snd
 
-/-- **Local lifts of sections.** A `C^n` section of the quotient bundle `E ⧸ V` on an open set
-`W` is, near every point of `W`, the class of a `C^n` section of `E`. -/
+/-- *Local lifts of sections.* A $`C^n` section of the quotient bundle $`E / V` on an open set
+{lean}`W` is, near every point of {lean}`W`, the class of a $`C^n` section of {lean}`E`. -/
 theorem exists_contMDiffOn_mk_eq {W : Set B} (hW : IsOpen W) {s : Π x, E x ⧸ V x}
     (hs : letI := (hV.quotientPrebundle hκ).totalSpaceTopology
       letI := (hV.quotientPrebundle hκ).toFiberBundle
@@ -482,10 +494,11 @@ theorem exists_contMDiffOn_mk_eq {W : Set B} (hW : IsOpen W) {s : Π x, E x ⧸ 
     rw [trivializationAt_quotientPrebundle_apply hV hκ (p := ⟨x, s x⟩) hx.1,
       ← hY.basis_equivFun_symm hx.1, LinearEquiv.symm_apply_apply]
 
-/-- **Local lifts of classes.** Near every point `p₀` of the quotient bundle `E ⧸ V`, every class
-`p` is the class of a vector `σ p` of `E` over the same base point, and `p ↦ σ p` is `C^n` at `p₀`
-as a map into the total space of `E`. Over the domain of a `C^n` frame `Y` of `E ⧸ V`, take
-`σ p = ∑ⱼ cⱼ Yⱼ` for the coordinates `cⱼ` of `p` in `Y`. -/
+/-- *Local lifts of classes.* Near every point {lean}`p₀` of the quotient bundle $`E / V`, every
+class $`p` is the class of a vector $`\sigma p` of {lean}`E` over the same base point, and
+$`p \mapsto \sigma p` is $`C^n` at {lean}`p₀` as a map into the total space of {lean}`E`. Over the
+domain of a $`C^n` frame $`Y` of $`E / V`, take $`\sigma(p) = \sum_j c_j Y_j` for the coordinates
+$`c_j` of $`p` in $`Y`. -/
 theorem exists_contMDiffAt_mk_eq (p₀ : TotalSpace (κ → 𝕜) fun x ↦ E x ⧸ V x) :
     letI := (hV.quotientPrebundle hκ).totalSpaceTopology
     letI := (hV.quotientPrebundle hκ).toFiberBundle
@@ -529,9 +542,9 @@ variable {EN : Type*} [NormedAddCommGroup EN] [NormedSpace 𝕜 EN]
   {HN : Type*} [TopologicalSpace HN] {J : ModelWithCorners 𝕜 EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **`C^n` maps into a quotient bundle.** A map `f` into the quotient bundle `E ⧸ V` is `C^n` at
-`q` exactly when, near `q`, it is the class of a map into `E` over the same base points which is
-`C^n` at `q`. -/
+/-- *$`C^n` maps into a quotient bundle.* A map {lean}`f` into the quotient bundle $`E / V` is
+$`C^n` at {lean}`q` exactly when, near {lean}`q`, it is the class of a map into {lean}`E` over the
+same base points which is $`C^n` at {lean}`q`. -/
 theorem contMDiffAt_totalSpace_iff_exists_mk_eq
     {f : N → TotalSpace (κ → 𝕜) fun x ↦ E x ⧸ V x} {q : N} :
     letI := (hV.quotientPrebundle hκ).totalSpaceTopology
@@ -562,10 +575,10 @@ variable {EB' : Type*} [NormedAddCommGroup EB'] [NormedSpace 𝕜 EB']
   [VectorBundle 𝕜 F' E'] [ContMDiffVectorBundle n F' E' IB']
   {ι' κ' : Type*} [Fintype ι'] [Fintype κ'] {V' : Π x, Submodule 𝕜 (E' x)}
 
-/-- **Maps of quotient bundles.** Let `ϕ x : E x → E' (f x)` be fibrewise linear maps over a base
-map `f`, sending each `V x` into `V' (f x)`, whose map of total spaces `(x, v) ↦ (f x, ϕ x v)` is
-`C^n`. Then the induced map of quotient bundles `E ⧸ V → E' ⧸ V'`, `(x, [v]) ↦ (f x, [ϕ x v])`, is
-`C^n`. -/
+/-- *Maps of quotient bundles.* Let $`\phi(x) : E(x) \to E'(f(x))` be fibrewise linear maps over a
+base map {lean}`f`, sending each $`V(x)` into $`V'(f(x))`, whose map of total spaces
+$`(x, v) \mapsto (f x, \phi x v)` is $`C^n`. Then the induced map of quotient bundles
+$`E / V \to E' / V'`, $`(x, [v]) \mapsto (f x, [\phi x v])`, is $`C^n`. -/
 theorem contMDiff_totalSpace_mapQ
     (hV' : HasLocalContMDiffSubbundleFrames IB' n F' ι' V')
     (hκ' : Fintype.card ι' + Fintype.card κ' = finrank 𝕜 F')

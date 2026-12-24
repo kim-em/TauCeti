@@ -21,15 +21,18 @@ set_option doc.verso true
 
 On a $`C^m` manifold carrying a $`C^k` Riemannian metric, Mathlib's Levi-Civita connection
 {name}`CovariantDerivative.leviCivitaConnection` is $`C^n` once $`n + 2 \le m` and $`n + 1 \le k`:
-it sends a $`C^{n+1}` section of the tangent bundle to a $`C^n` section of `Hom(TM, TM)`. This file
-proves that, in the class form `ContMDiffCovariantDerivative` which Mathlib's covariant-derivative
-API consumes — a class which already carries that one-derivative loss, asking a $`C^{n+1}` section
-to produce a $`C^n` one — together with the set-local form on an arbitrary open set. Taking
-$`n = m = k = \infty` the loss is invisible and *the Levi-Civita connection of a $`C^{\infty}`
-metric on a $`C^{\infty}` manifold is $`C^{\infty}`*, which is the instance
+it sends a $`C^{n+1}` section of the tangent bundle to a $`C^n` section of
+$`\operatorname{Hom}(TM, TM)`. This file proves that, in the class form
+{name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative`
+which Mathlib's covariant-derivative API consumes — a class which already carries that
+one-derivative loss, asking a $`C^{n+1}` section to produce a $`C^n` one — together with the
+set-local form on an arbitrary open set. Taking $`n = m = k = \infty` the loss is invisible and *the
+Levi-Civita connection of a $`C^{\infty}` metric on a $`C^{\infty}` manifold is $`C^{\infty}`*,
+which is the instance
 {forward}`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`.
 
-The proof follows the Koszul formula `2 ⟪∇_X Y, Z⟫ = koszul I X Y Z`. The right-hand side is built
+The proof follows the Koszul formula
+$`2 \langle \nabla_X Y, Z \rangle = \operatorname{koszul}(I, X, Y, Z)`. The right-hand side is built
 from derivatives of pointwise inner products and from Lie brackets, so it loses exactly one degree
 of smoothness; that is where $`n + 1 \le k` comes from, and the extra degree in $`n + 2 \le m` is
 the one Mathlib's Lie-bracket regularity asks of the manifold. Concretely:
@@ -38,8 +41,8 @@ the one Mathlib's Lie-bracket regularity asks of the manifold. Concretely:
   derivatives of inner products ({name}`ContMDiffOn.contMDiffOn_mvfderiv_apply`) and of inner
   products with Lie brackets ({name}`ContMDiffWithinAt.mlieBracketWithin_vectorField`);
 * the fibrewise Riesz dual of {name}`Riemannian.Tensor.contMDiffAt_rieszDual` turns smoothness of
-  the numbers `⟪∇_{e_j} σ, e_k⟫` into smoothness of the vector fields `∇_{e_j} σ`, for $`e` the
-  chart-local frame;
+  the numbers $`\langle \nabla_{e_j} \sigma, e_k \rangle` into smoothness of the vector fields
+  $`\nabla_{e_j} \sigma`, for $`e` the chart-local frame;
 * {name}`TauCeti.Manifold.contMDiffOn_hom_of_localFrame` assembles those directions into the
   hom-bundle section $`\nabla\sigma` demanded by {name}`ContMDiffCovariantDerivativeOn`.
 
@@ -51,10 +54,12 @@ Christoffel map are $`C^n` on the base set of every trivialization in the atlas.
 The ambient orders $`m` and $`k` are carried as instance arguments and compared to the conclusion by
 the hypotheses $`n + 2 \le m` and $`n + 1 \le k`, rather than being spelled $`n + 2` and $`n + 1`
 outright, so that the $`C^{\infty}` case remains an instantiation: Mathlib's instance search derives
-`IsManifold I m M` from `IsManifold I ∞ M` for $`m = \infty`, but not `IsManifold I (n + 2) M` for a
-variable $`n`. The low-order hypotheses `[IsManifold I 2 M]` and
-`[IsContMDiffRiemannianBundle I 1 E _]`, which {name}`CovariantDerivative.leviCivitaConnection`
-needs merely to be written down, are carried for the same reason.
+{name}`IsManifold` with arguments $`I`, $`m`, $`M` from {name}`IsManifold` with arguments $`I`,
+$`\infty`, $`M` for $`m = \infty`, but not {name}`IsManifold` with arguments $`I`, $`n + 2`, $`M`
+for a variable $`n`. The low-order hypotheses {name}`IsManifold` with arguments $`I`, $`2`, $`M` and
+{name}`IsContMDiffRiemannianBundle` with arguments $`I`, $`1`, $`E`, which
+{name}`CovariantDerivative.leviCivitaConnection` needs merely to be written down, are carried for
+the same reason.
 
 ## Main results
 
@@ -66,8 +71,9 @@ needs merely to be written down, are carried for the same reason.
   is $`C^n`.
 * {forward}`CovariantDerivative.contMDiffOn_leviCivitaConnection` and
   {forward}`CovariantDerivative.contMDiffOn_leviCivitaConnection_apply`: on an open set, the
-  Levi-Civita connection carries a $`C^{n+1}` section to a $`C^n` section of `Hom(TM, TM)`, and
-  evaluating along a $`C^n` vector field gives a $`C^n` vector field.
+  Levi-Civita connection carries a $`C^{n+1}` section to a $`C^n` section of
+  $`\operatorname{Hom}(TM, TM)`, and evaluating along a $`C^n` vector field gives a $`C^n` vector
+  field.
 * {forward}`CovariantDerivative.contMDiffCovariantDerivativeOn_leviCivitaConnection` and the
   instance {forward}`CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`: *the
   Levi-Civita connection is of class $`C^n`*, and in particular $`C^{\infty}` for a $`C^{\infty}`
@@ -284,7 +290,7 @@ private theorem contMDiffOn_leviCivitaConnection_apply_of_subset_source [IsManif
 
 /-- *The Levi-Civita connection differentiates with one derivative lost.* On an open set {lean}`u`,
 a section of the tangent bundle which is $`C^{n+1}` on {lean}`u` has a covariant derivative which is
-$`C^n` on {lean}`u` as a section of `Hom(TM, TM)`. -/
+$`C^n` on {lean}`u` as a section of $`\operatorname{Hom}(TM, TM)`. -/
 theorem contMDiffOn_leviCivitaConnection {u : Set M} (hu : IsOpen u) (hm : n + 2 ≤ m)
     (hk : n + 1 ≤ k) {σ : Π x : M, TangentSpace I x}
     (hσ : ContMDiffOn I (I.prod 𝓘(ℝ, E)) (n + 1) (fun y ↦ TotalSpace.mk' E y (σ y)) u) :

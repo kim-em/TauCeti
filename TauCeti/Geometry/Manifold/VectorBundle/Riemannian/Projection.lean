@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
 public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 
+set_option doc.verso true
+
 /-!
 # Smooth orthogonal projection onto a nowhere-zero complex section
 
@@ -22,8 +24,8 @@ bundle and its total-space splitting are not constructed here.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §2.6.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Chapter 10.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §2.6.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Chapter 10.
 -/
 
 public noncomputable section

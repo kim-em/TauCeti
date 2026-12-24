@@ -8,40 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.LocalFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connection forms of orthonormal frames of rank two
 
-Let `(s₀, s₁)` be an orthonormal local frame of a rank-two bundle with a metric connection. Its
-diagonal connection one-forms vanish (`IsLocalFrameOn.connectionForm_self_eq_zero`), so the
+Let $`(s_0, s_1)` be an orthonormal local frame of a rank-two bundle with a metric connection. Its
+diagonal connection one-forms vanish ({name}`IsLocalFrameOn.connectionForm_self_eq_zero`), so the
 quadratic terms of Cartan's second structure equation vanish too: the exterior derivative of the
-connection one-form `Aˡⱼ`, the coefficient of `∇sⱼ` along `sₗ`, is the corresponding curvature
-coefficient.
+connection one-form $`A^l_j`, the coefficient of $`\nabla s_j` along $`s_l`, is the corresponding
+curvature coefficient.
 
-For the tangent bundle of a surface with an orthonormal frame `(e₀, e₁)`, the one-form
-`ω = A¹₀`, `ω(X) = ⟪e₁, ∇_X e₀⟫`, therefore satisfies `dω(e₀, e₁) = -K`, where `K` is the
-sectional curvature, with the curvature convention
-`R(X, Y)Z = ∇_X∇_Y Z - ∇_Y∇_X Z - ∇_[X,Y] Z`. All frame hypotheses are local to an open subset
-of the manifold.
+For the tangent bundle of a surface with an orthonormal frame $`(e_0, e_1)`, the one-form
+$`\omega = A^1_0`, $`\omega(X) = \langle e_1, \nabla_X e_0 \rangle`, therefore satisfies
+$`d\omega(e_0, e_1) = -K`, where $`K` is the sectional curvature, with the curvature convention
+$`R(X, Y)Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X,Y]} Z`. All frame hypotheses are
+local to an open subset of the manifold.
 
-If a second frame `(t₀, t₁)` is orthonormal, `s₀` is a unit vector `z₀ t₀ + z₁ t₁` and the
-matrix of `s` in `t` has determinant one (for instance if `s₁ = -z₁ t₀ + z₀ t₁`, so that `s` is
-the rotation of `t` by `z`), the change of frame formula `A(s) = P⁻¹ dP + P⁻¹ A(t) P` reduces to
-`A¹₀(s) = A¹₀(t) + z₀ dz₁ - z₁ dz₀`: the connection forms differ by the pullback of the angle
-form of the circle, locally `dθ` for `z = (cos θ, sin θ)`.
+If a second frame $`(t_0, t_1)` is orthonormal, $`s_0` is a unit vector $`z_0 t_0 + z_1 t_1` and the
+matrix of $`s` in $`t` has determinant one (for instance if $`s_1 = -z_1 t_0 + z_0 t_1`, so that
+$`s` is the rotation of $`t` by $`z`), the change of frame formula
+$`A(s) = P^{-1} dP + P^{-1} A(t) P` reduces to $`A^1_0(s) = A^1_0(t) + z_0 dz_1 - z_1 dz_0`: the
+connection forms differ by the pullback of the angle form of the circle, locally $`d\theta` for
+$`z = (\cos \theta, \sin \theta)`.
 
 ## Main results
 
-* `IsLocalFrameOn.mextDeriv_connectionForm_eq_coeff_curvatureOperator`: `dAˡⱼ = Fˡⱼ` in an
-  orthonormal frame of rank two.
-* `IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul`: the connection forms of two
-  frames of rank two related by a rotation differ by `z₀ dz₁ - z₁ dz₀`.
-* `IsLocalFrameOn.mextDeriv_connectionForm_eq_neg_sectionalCurvature`: `dA¹₀(e₀, e₁) = -K` for an
-  orthonormal tangent frame of a surface.
+* {forward}`IsLocalFrameOn.mextDeriv_connectionForm_eq_coeff_curvatureOperator`: $`dA^l_j = F^l_j`
+  in an orthonormal frame of rank two.
+* {forward}`IsLocalFrameOn.connectionForm_zero_one_eq_add_smul_sub_smul`: the connection forms of
+  two frames of rank two related by a rotation differ by $`z_0 dz_1 - z_1 dz_0`.
+* {forward}`IsLocalFrameOn.mextDeriv_connectionForm_eq_neg_sectionalCurvature`:
+  $`dA^1_0(e_0, e_1) = -K` for an orthonormal tangent frame of a surface.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Springer, 2018, Chapters 7
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Springer, 2018, Chapters 7
   and 9.
 -/
 
@@ -67,9 +71,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ∞ω} {s : Fin 2 → Π x, V x} {u : Set M}
   {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivativeOn F 1 cov.toFun u]
 
-/-- **Cartan's structure equation in rank two.** For a metric connection and a `C²` local frame
+/-- *Cartan's structure equation in rank two.* For a metric connection and a $`C^2` local frame
 of rank two, orthonormal on its open domain, the exterior derivative of an off-diagonal
-connection one-form is the corresponding curvature coefficient: `dAˡⱼ(X, Y) = Fˡⱼ(X, Y)`. -/
+connection one-form is the corresponding curvature coefficient: $`dA^l_j(X, Y) = F^l_j(X, Y)`. -/
 theorem mextDeriv_connectionForm_eq_coeff_curvatureOperator (hs : IsLocalFrameOn I F n s u)
     (hn : 2 ≤ n) (hu : IsOpen u) (ho : ∀ y ∈ u, Orthonormal ℝ (fun i ↦ s i y))
     (hcov : cov.IsMetricCompatible) {x : M} (hx : x ∈ u) {X Y : Π y : M, TangentSpace I y}
@@ -104,18 +108,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 F V]
   {n n' : ℕ∞ω} {s t : Fin 2 → Π x, V x} {u u' : Set M} {cov : CovariantDerivative I F V}
 
-/-- **The connection forms of two frames of rank two related by a rotation.** Let `(t₀, t₁)` be a
-`C¹` local frame orthonormal on its open domain, and `(s₀, s₁)` a local frame. At a point `x` of
-both domains write `zₖ = ⟪tₖ, s₀⟫`, and assume that `s₀` is a unit vector and that the matrix of
-`s` in `t` has determinant one, `z₀ ⟪t₁, s₁⟫ - z₁ ⟪t₀, s₁⟫ = 1`; for instance `s` may be the
-rotation `s₁ = -z₁ t₀ + z₀ t₁` of `t` by the unit vector `z = (z₀, z₁)`. If `s₀` is
-differentiable at `x`, then for a metric connection the connection forms `A¹₀`,
-`ω(X) = ⟪s₁, ∇_X s₀⟫` for orthonormal `s`, differ at `x` by the pullback `z₀ dz₁ - z₁ dz₀` of the
-angle form of the circle:
+/-- *The connection forms of two frames of rank two related by a rotation.* Let $`(t_0, t_1)` be a
+$`C^1` local frame orthonormal on its open domain, and $`(s_0, s_1)` a local frame. At a point
+{lean}`x` of both domains write $`z_k = \langle t_k, s_0 \rangle`, and assume that $`s_0` is a unit
+vector and that the matrix of {lean}`s` in {lean}`t` has determinant one,
+$`z_0 \langle t_1, s_1 \rangle - z_1 \langle t_0, s_1 \rangle = 1`; for instance {lean}`s` may be
+the rotation $`s_1 = -z_1 t_0 + z_0 t_1` of {lean}`t` by the unit vector $`z = (z_0, z_1)`. If
+$`s_0` is differentiable at {lean}`x`, then for a metric connection the connection forms $`A^1_0`,
+$`\omega(X) = \langle s_1, \nabla_X s_0 \rangle` for orthonormal {lean}`s`, differ at {lean}`x` by
+the pullback $`z_0 dz_1 - z_1 dz_0` of the angle form of the circle:
 
-`A¹₀(s) = A¹₀(t) + z₀ dz₁ - z₁ dz₀`.
+$`A^1_0(s) = A^1_0(t) + z_0 dz_1 - z_1 dz_0`.
 
-Writing `z = (cos θ, sin θ)` locally, this is the classical `ω(s) = ω(t) + dθ`. -/
+Writing $`z = (\cos \theta, \sin \theta)` locally, this is the classical
+$`\omega(s) = \omega(t) + d\theta`. -/
 theorem connectionForm_zero_one_eq_add_smul_sub_smul (hs : IsLocalFrameOn I F n s u)
     (ht : IsLocalFrameOn I F n' t u') (hn' : 1 ≤ n') (hu' : IsOpen u')
     (hot : ∀ y ∈ u', Orthonormal ℝ (fun i ↦ t i y)) (hcov : cov.IsMetricCompatible) {x : M}
@@ -186,10 +192,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
   [ContMDiffCovariantDerivative cov 1] [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The structure equation of a surface.** For a metric connection on the tangent bundle and a
-smooth local frame `(e₀, e₁)`, orthonormal on its open domain, the connection one-form
-`ω = A¹₀`, `ω(X) = ⟪e₁, ∇_X e₀⟫`, satisfies `dω(e₀, e₁) = -K`, where `K` is the sectional
-curvature of the plane `span (e₀, e₁)`. -/
+/-- *The structure equation of a surface.* For a metric connection on the tangent bundle and a
+smooth local frame $`(e_0, e_1)`, orthonormal on its open domain, the connection one-form
+$`\omega = A^1_0`, $`\omega(X) = \langle e_1, \nabla_X e_0 \rangle`, satisfies
+$`d\omega(e_0, e_1) = -K`, where $`K` is the sectional curvature of the plane
+$`\operatorname{span}(e_0, e_1)`. -/
 theorem mextDeriv_connectionForm_eq_neg_sectionalCurvature (hs : IsLocalFrameOn I E ∞ s u)
     (hu : IsOpen u) (ho : ∀ y ∈ u, Orthonormal ℝ (fun i ↦ s i y))
     (hcov : IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov) {x : M} (hx : x ∈ u) :

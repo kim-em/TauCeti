@@ -12,31 +12,35 @@ public import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre scaling on a vector bundle
 
-Fibre scaling `H : V × [0, 1] → V`, `(v, t) ↦ t • v` (`TauCeti.vectorBundleFiberScaling`), is a
-homotopy from the retraction `v ↦ 0_(π v)` of a real vector bundle onto its zero section to the
-identity. It fixes the zero section at all times and is smooth on the cylinder `V × [0, 1]`
-(`TauCeti.contMDiff_vectorBundleFiberScaling`). Since it is constant in time along the zero
+Fibre scaling $`H : V \times [0, 1] \to V`, $`(v, t) \mapsto t \cdot v`
+({forward}`TauCeti.vectorBundleFiberScaling`), is a homotopy from the retraction
+$`v \mapsto 0_{\pi v}` of a real vector bundle onto its zero section to the identity. It fixes the
+zero section at all times and is smooth on the cylinder $`V \times [0, 1]`
+({forward}`TauCeti.contMDiff_vectorBundleFiberScaling`). Since it is constant in time along the zero
 section, its derivative kills the time direction there
-(`TauCeti.mfderiv_vectorBundleFiberScaling_zeroSection_time`).
-Read in a preferred chart of the total space, which is linear in the fibre, fibre scaling by `t`
-multiplies the fibre coordinate by `t` (`TauCeti.vectorBundleFiberScaling_extChartAt_symm`).
+({forward}`TauCeti.mfderiv_vectorBundleFiberScaling_zeroSection_time`). Read in a preferred chart of
+the total space, which is linear in the fibre, fibre scaling by $`t` multiplies the fibre coordinate
+by $`t` ({forward}`TauCeti.vectorBundleFiberScaling_extChartAt_symm`).
 
-The time is the last factor, as in the cylinder `M × [0, 1]` of the homotopy operator on
+The time is the last factor, as in the cylinder $`M \times [0, 1]` of the homotopy operator on
 differential forms.
 
-Fibre scaling by a fixed real number `s`, of any sign, is the `C^n` self-map
-`TauCeti.vectorBundleFiberSMul s` of the total space. These maps compose by multiplying the
-scalars (`TauCeti.vectorBundleFiberSMul_mul`), the scalar one gives the identity
-(`TauCeti.vectorBundleFiberSMul_one`), and the scalar zero retracts onto the zero section
-(`TauCeti.vectorBundleFiberSMul_zero_apply`). Composed with the graph of a section, fibre scaling
-by `s` gives the graph of the multiple by `s`
-(`TauCeti.vectorBundleFiberSMul_comp_toContMDiffMap`). For the weak Whitney topologies, rescaling
-maps into the total space is jointly continuous in the map and the scalar
-(`TauCeti.continuous_vectorBundleFiberSMul_comp`).
+Fibre scaling by a fixed real number $`s`, of any sign, is the $`C^n` self-map
+{forward}`TauCeti.vectorBundleFiberSMul` applied to $`s` of the total space. These maps compose by
+multiplying the scalars ({forward}`TauCeti.vectorBundleFiberSMul_mul`), the scalar one gives the
+identity ({forward}`TauCeti.vectorBundleFiberSMul_one`), and the scalar zero retracts onto the zero
+section ({forward}`TauCeti.vectorBundleFiberSMul_zero_apply`). Composed with the graph of a section,
+fibre scaling by $`s` gives the graph of the multiple by $`s`
+({forward}`TauCeti.vectorBundleFiberSMul_comp_toContMDiffMap`). For the weak Whitney topologies,
+rescaling maps into the total space is jointly continuous in the map and the scalar
+({forward}`TauCeti.continuous_vectorBundleFiberSMul_comp`).
 -/
 
 public section
@@ -51,10 +55,13 @@ namespace TauCeti
 variable {B FV : Type*} {V : B → Type*} [∀ b, AddCommMonoid (V b)] [∀ b, Module ℝ (V b)]
 
 variable (FV V) in
-/-- **Fibre scaling** `(v, t) ↦ t • v` on the total space of a vector bundle, a homotopy from the
-retraction `v ↦ 0_(π v)` onto the zero section to the identity. This is the whole-bundle radial
-contraction `TauCeti.IsTubularNeighborhood.radialContraction`, with the time last as in the
-cylinder `V × [0, 1]` of `TauCeti.homotopyOperator`. -/
+/-- *Fibre scaling* $`(v, t) \mapsto t \cdot v` on the total space of a vector bundle, a homotopy
+from the retraction $`v \mapsto 0_{\pi v}` onto the zero section to the identity. This is the
+whole-bundle radial contraction
+{name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.Basic")}`TauCeti.IsTubularNeighborhood.radialContraction`,
+with the time last as in the cylinder $`V \times [0, 1]` of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.HomotopyOperator")}`TauCeti.homotopyOperator`.
+-/
 def vectorBundleFiberScaling (p : TotalSpace FV V × Icc (0 : ℝ) 1) : TotalSpace FV V :=
   ⟨p.1.proj, (p.2 : ℝ) • p.1.snd⟩
 
@@ -85,7 +92,7 @@ variable {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [Topologic
   [∀ b, TopologicalSpace (V b)] [TopologicalSpace (TotalSpace FV V)] [FiberBundle FV V]
   [VectorBundle ℝ FV V]
 
-/-- Fibre scaling is smooth on the cylinder `V × [0, 1]`. Only the vector bundle structure is
+/-- Fibre scaling is smooth on the cylinder $`V \times [0, 1]`. Only the vector bundle structure is
 used: the total space need not be a smooth manifold. -/
 theorem contMDiff_vectorBundleFiberScaling {n : ℕ∞ω} :
     ContMDiff ((IB.prod 𝓘(ℝ, FV)).prod (𝓡∂ 1)) (IB.prod 𝓘(ℝ, FV)) n
@@ -93,7 +100,7 @@ theorem contMDiff_vectorBundleFiberScaling {n : ℕ∞ω} :
   (contMDiff_subtypeVal_Icc.comp contMDiff_snd).smul_totalSpace contMDiff_fst
 
 /-- Along the zero section, fibre scaling has zero derivative in the time direction: it maps
-`∂ₜ = (0, 1)` to `0`. -/
+$`\partial_t = (0, 1)` to $`0`. -/
 theorem mfderiv_vectorBundleFiberScaling_zeroSection_time (b : B) (t : Icc (0 : ℝ) 1)
     (τ : EuclideanSpace ℝ (Fin 1)) :
     mfderiv ((IB.prod 𝓘(ℝ, FV)).prod (𝓡∂ 1)) (IB.prod 𝓘(ℝ, FV))
@@ -106,8 +113,8 @@ theorem mfderiv_vectorBundleFiberScaling_zeroSection_time (b : B) (t : Icc (0 : 
   rw [hconst, mfderiv_const]
   exact (add_zero _).trans (ContinuousLinearMap.map_zero _)
 
-/-- **Fibre scaling in a preferred chart of the total space.** Read through the inverse of a
-preferred chart of the total space, fibre scaling by `t` multiplies the fibre coordinate by `t`
+/-- *Fibre scaling in a preferred chart of the total space.* Read through the inverse of a preferred
+chart of the total space, fibre scaling by {lean}`t` multiplies the fibre coordinate by {lean}`t`
 and keeps the base coordinate. -/
 theorem vectorBundleFiberScaling_extChartAt_symm (p : TotalSpace FV V) {y : EB × FV}
     (hy : y ∈ (extChartAt (IB.prod 𝓘(ℝ, FV)) p).target) (t : Icc (0 : ℝ) 1) :
@@ -121,20 +128,20 @@ theorem vectorBundleFiberScaling_extChartAt_symm (p : TotalSpace FV V) {y : EB �
   -- The inverse of a linear trivialization is linear on each fibre over its base set.
   simp only [← Trivialization.symmₗ_apply (R := ℝ) _ hb, map_smul]
 
-/-! ### Fibre scaling by a fixed scalar -/
+/-! ## Fibre scaling by a fixed scalar -/
 
 section FixedScalar
 
 variable {n : ℕ∞ω}
 
-/-- **Fibre scaling by a fixed scalar** `v ↦ s • v` on the total space of a vector bundle, as a
-`C^n` self-map. For `s ∈ [0, 1]` it is the time-`s` map of `TauCeti.vectorBundleFiberScaling`;
-here `s` is any real number. -/
+/-- *Fibre scaling by a fixed scalar* $`v \mapsto s \cdot v` on the total space of a vector bundle,
+as a $`C^n` self-map. For $`s \in [0, 1]` it is the time-{lean}`s` map of
+{name}`TauCeti.vectorBundleFiberScaling`; here {lean}`s` is any real number. -/
 def vectorBundleFiberSMul (s : ℝ) :
     C^n⟮IB.prod 𝓘(ℝ, FV), TotalSpace FV V; IB.prod 𝓘(ℝ, FV), TotalSpace FV V⟯ :=
   ⟨fun v ↦ ⟨v.proj, s • v.snd⟩, contMDiff_const.smul_totalSpace contMDiff_id⟩
 
-/-- Fibre scaling by `s` multiplies the vector by `s` and keeps its base point. -/
+/-- Fibre scaling by {lean}`s` multiplies the vector by {lean}`s` and keeps its base point. -/
 @[simp]
 theorem vectorBundleFiberSMul_apply (s : ℝ) (v : TotalSpace FV V) :
     vectorBundleFiberSMul (IB := IB) (n := n) s v = ⟨v.proj, s • v.snd⟩ :=
@@ -159,7 +166,7 @@ theorem vectorBundleFiberSMul_mul (r s : ℝ) :
       (vectorBundleFiberSMul r).comp (vectorBundleFiberSMul s) :=
   ContMDiffMap.ext fun v ↦ by simp [mul_smul]
 
-/-- **Fibre scaling of maps is continuous.** Rescaling `C^n` maps from a manifold `M` into the
+/-- *Fibre scaling of maps is continuous.* Rescaling $`C^n` maps from a manifold {lean}`M` into the
 total space by a real scalar is jointly continuous in the map and the scalar, for the weak Whitney
 topology on the maps. -/
 theorem continuous_vectorBundleFiberSMul_comp
@@ -178,7 +185,8 @@ variable {W : B → Type*} [∀ b, AddCommGroup (W b)] [∀ b, Module ℝ (W b)]
   [∀ b, TopologicalSpace (W b)] [TopologicalSpace (TotalSpace FV W)] [FiberBundle FV W]
   [VectorBundle ℝ FV W]
 
-/-- Fibre scaling by `s` carries the graph of a section to the graph of its multiple by `s`. -/
+/-- Fibre scaling by {lean}`s` carries the graph of a section to the graph of its multiple by
+{lean}`s`. -/
 @[simp]
 theorem vectorBundleFiberSMul_comp_toContMDiffMap (s : ℝ) (σ : Cₛ^n⟮IB; FV, W⟯) :
     (vectorBundleFiberSMul s).comp σ.toContMDiffMap = (s • σ).toContMDiffMap :=

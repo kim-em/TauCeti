@@ -7,42 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Jet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncations of jet bundles are smooth
 
-Let `V → M` be a vector bundle with bundles of jets `JᵣV`. Forgetting the derivatives of order
-greater than `r'` is the truncation `JᵣV → Jᵣ'V` for `r' ≤ r`, and keeping only the value is the
-projection `JᵣV → V`. For `r' = r - 1` they fit in the truncation sequence
+Let $`V \to M` be a vector bundle with bundles of jets $`J_rV`. Forgetting the derivatives of order
+greater than $`r'` is the truncation $`J_rV \to J_r'V` for $`r' \le r`, and keeping only the value
+is the projection $`J_rV \to V`. For $`r' = r - 1` they fit in the truncation sequence
 
-`0 → Sym^r T*M ⊗ V → JᵣV → Jᵣ₋₁V → 0`,
+$`0 \to \operatorname{Sym}^r T^*M \otimes V \to J_r V \to J_{r-1} V \to 0`,
 
-which is exact in each fibre (`TauCeti.JetBundle.range_ofTop`,
-`TauCeti.JetBundle.truncate_surjective`). This file shows that the truncations and the projection
-are smooth bundle maps, with no regularity beyond the order that the jet bundles need:
+which is exact in each fibre
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Jet.Symbol")}`TauCeti.JetBundle.range_ofTop`,
+{name}`TauCeti.JetBundle.truncate_surjective`). This file shows that the truncations and the
+projection are smooth bundle maps, with no regularity beyond the order that the jet bundles need:
 
-* the truncation `JᵣV → Jᵣ'V` is a `C^n` section of `Hom(JᵣV, Jᵣ'V)` for every `n`
-  (`TauCeti.JetBundle.contMDiff_truncate`), hence a `C^n` map of total spaces
-  (`TauCeti.JetBundle.contMDiff_totalSpace_truncate`);
-* the projection `JᵣV → V` is a `C^n` map of total spaces for every `n`
-  (`TauCeti.JetBundle.contMDiff_totalSpace_value`).
+* the truncation $`J_rV \to J_r'V` is a $`C^n` section of $`\operatorname{Hom}(J_rV, J_r'V)` for
+  every $`n` ({forward}`TauCeti.JetBundle.contMDiff_truncate`), hence a $`C^n` map of total spaces
+  ({forward}`TauCeti.JetBundle.contMDiff_totalSpace_truncate`);
+* the projection $`J_rV \to V` is a $`C^n` map of total spaces for every $`n`
+  ({forward}`TauCeti.JetBundle.contMDiff_totalSpace_value`).
 
 No connection is needed. The coordinate changes of jets commute with the truncation of symmetric
-jets (`TauCeti.JetBundle.coordChange_truncate`), so in the preferred trivializations of `JᵣV` and
-`Jᵣ'V` at any point the truncation is the constant map `TauCeti.SymmetricJet.truncate`. The value
-of a jet transforms by the coordinate change of `V`
-(`TauCeti.JetBundle.toJets_coordChange_zero`), since the component of order zero of a transformed
-Taylor polynomial is its value; so in the trivializations of `JᵣV` and `V` at any point, the
-projection reads `A ↦ A₀`, the component of order zero `TauCeti.SymmetricJet.valueL`
-(`TauCeti.JetBundle.trivializationAt_value`).
+jets ({name}`TauCeti.JetBundle.coordChange_truncate`), so in the preferred trivializations of
+$`J_rV` and $`J_r'V` at any point the truncation is the constant map
+{name}`TauCeti.SymmetricJet.truncate`. The value of a jet transforms by the coordinate change of
+$`V` ({name}`TauCeti.JetBundle.toJets_coordChange_zero`), since the component of order zero of a
+transformed Taylor polynomial is its value; so in the trivializations of $`J_rV` and $`V` at any
+point, the projection reads $`A \mapsto A_0`, the component of order zero
+{name}`TauCeti.SymmetricJet.valueL` ({forward}`TauCeti.JetBundle.trivializationAt_value`).
 
-For `r = 1` the projection is the projection of the first-jet bundle
-(`TauCeti.JetBundle.value_firstJetBundleEquiv`), whose smoothness is
-`TauCeti.FirstJetBundle.contMDiff_totalSpace_value`.
+For $`r = 1` the projection is the projection of the first-jet bundle
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Jet.FirstJet")}`TauCeti.JetBundle.value_firstJetBundleEquiv`),
+whose smoothness is {forward}`TauCeti.FirstJetBundle.contMDiff_totalSpace_value`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.2–12.5 and 12.16–12.17.
 -/
 
@@ -69,9 +73,9 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 /-! ### The truncation -/
 
-/-- **The truncation `JᵣV → Jᵣ'V` is a `C^n` bundle morphism.** For every `n`, the truncations
-form a `C^n` section of `Hom(JᵣV, Jᵣ'V)`: in the preferred trivializations at any point they are
-the constant map `SymmetricJet.truncate`. -/
+/-- *The truncation $`J_rV \to J_r'V` is a $`C^n` bundle morphism.* For every {lean}`n`, the
+truncations form a $`C^n` section of $`\operatorname{Hom}(J_rV, J_r'V)`: in the preferred
+trivializations at any point they are the constant map {name}`SymmetricJet.truncate`. -/
 theorem contMDiff_truncate (hr : r' ≤ r) :
     ContMDiff I (I.prod 𝓘(𝕜, SymmetricJet 𝕜 E F r →L[𝕜] SymmetricJet 𝕜 E F r')) n
       (fun x ↦ TotalSpace.mk' (SymmetricJet 𝕜 E F r →L[𝕜] SymmetricJet 𝕜 E F r')
@@ -88,8 +92,8 @@ theorem contMDiff_truncate (hr : r' ≤ r) :
   rw [jetBundleCore_coordChange, jetBundleCore_coordChange]
   exact coordChange_truncate hr hi hj A
 
-/-- In the preferred trivializations at `x₀`, the truncation of a jet over a point `y` of the jet
-chart domain at `x₀` is the truncation of its coordinates. -/
+/-- In the preferred trivializations at {lean}`x₀`, the truncation of a jet over a point {lean}`y`
+of the jet chart domain at {lean}`x₀` is the truncation of its coordinates. -/
 theorem trivializationAt_truncate (hr : r' ≤ r) {x₀ y : M}
     (hy : y ∈ FirstJetBundle.baseSet (H := H) F V x₀) (j : JetBundle I F V r y) :
     (trivializationAt (SymmetricJet 𝕜 E F r') (JetBundle I F V r') x₀ ⟨y, truncate hr y j⟩).2 =
@@ -98,8 +102,8 @@ theorem trivializationAt_truncate (hr : r' ≤ r) {x₀ y : M}
   rw [trivializationAt_apply_snd, trivializationAt_apply_snd, truncate_apply]
   exact coordChange_truncate (I := I) hr (FirstJetBundle.mem_baseSet_self F V y) hy j
 
-/-- **The truncation `JᵣV → Jᵣ'V` is smooth**: it is a `C^n` map of total spaces, for every
-`n`. -/
+/-- *The truncation $`J_rV \to J_r'V` is smooth*: it is a $`C^n` map of total spaces, for every
+{lean}`n`. -/
 theorem contMDiff_totalSpace_truncate (hr : r' ≤ r) :
     ContMDiff (I.prod 𝓘(𝕜, SymmetricJet 𝕜 E F r)) (I.prod 𝓘(𝕜, SymmetricJet 𝕜 E F r')) n
       (fun p : TotalSpace (SymmetricJet 𝕜 E F r) (JetBundle I F V r) ↦
@@ -110,11 +114,11 @@ theorem contMDiff_totalSpace_truncate (hr : r' ≤ r) :
       trivializationAt_truncate hr
         ((baseSet_trivializationAt (I := I) (V := V) (r := r) a).subset hx.1)
 
-/-! ### The projection to `V` -/
+/-! ### The projection to $`V` -/
 
-/-- In the trivialization of `V` at `x₀`, the value of an `r`-jet over a point `y` of the jet chart
-domain at `x₀` is the value `SymmetricJet.valueL`, the component of order zero, of the jet in the
-jet chart at `x₀`. -/
+/-- In the trivialization of {lean}`V` at {lean}`x₀`, the value of an {lean}`r`-jet over a point
+{lean}`y` of the jet chart domain at {lean}`x₀` is the value {name}`SymmetricJet.valueL`, the
+component of order zero, of the jet in the jet chart at {lean}`x₀`. -/
 theorem trivializationAt_value {x₀ y : M} (hy : y ∈ FirstJetBundle.baseSet (H := H) F V x₀)
     (j : JetBundle I F V r y) :
     (trivializationAt F V x₀ ⟨y, value y j⟩).2 =
@@ -124,8 +128,8 @@ theorem trivializationAt_value {x₀ y : M} (hy : y ∈ FirstJetBundle.baseSet (
   rw [value_apply, Trivialization.coordChangeL_apply _ _
     ⟨mem_baseSet_trivializationAt F V y, ((mem_baseSet_iff F V).1 hy).1⟩]
 
-/-- **The projection `JᵣV → V` is smooth**: the value of `r`-jets is a `C^n` map of total spaces,
-for every `n`. -/
+/-- *The projection $`J_rV \to V` is smooth*: the value of {lean}`r`-jets is a $`C^n` map of total
+spaces, for every {lean}`n`. -/
 theorem contMDiff_totalSpace_value :
     ContMDiff (I.prod 𝓘(𝕜, SymmetricJet 𝕜 E F r)) (I.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace (SymmetricJet 𝕜 E F r) (JetBundle I F V r) ↦

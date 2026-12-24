@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Family
 public import TauCeti.Geometry.Manifold.Riemannian.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemannian slices of a positive smooth metric family
@@ -18,9 +21,12 @@ space only needs its charted-space structure.
 
 ## Main results
 
-* `ContMDiffNondegenerateMetricFamily.riemannianMetric`: the positive Riemannian slice.
-* `ContMDiffNondegenerateMetricFamily.riemannianMetric_inner`: identification of its coefficients.
-* `ContMDiffNondegenerateMetricFamily.contMDiff_riemannianMetric_inner`: joint smoothness.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.riemannianMetric)}`ContMDiffNondegenerateMetricFamily.riemannianMetric`:
+  the positive Riemannian slice.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.riemannianMetric_inner)}`ContMDiffNondegenerateMetricFamily.riemannianMetric_inner`:
+  identification of its coefficients.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiff_riemannianMetric_inner)}`ContMDiffNondegenerateMetricFamily.contMDiff_riemannianMetric_inner`:
+  joint smoothness.
 -/
 
 public noncomputable section
@@ -40,7 +46,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (hpos : ∀ q : P × M, ∀ v : TangentSpace I q.2, v ≠ 0 → 0 < g q v v)
 
 /-- The positive Riemannian slice of the native family.
-Its inner product is the original family coefficient; see `riemannianMetric_inner`. -/
+Its inner product is the original family coefficient; see {forward}`riemannianMetric_inner`. -/
 def riemannianMetric (p : P) :
     ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _) :=
   ContMDiffRiemannianMetric.ofPositiveDefiniteSection (g.metric p).toContMDiffSection

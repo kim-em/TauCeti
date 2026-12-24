@@ -9,23 +9,27 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Divi
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.EulerClass
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chern number of a signed point divisor
 
-For a compact Riemann surface `X` and an arbitrary list `D` of signed points, the Euler
-number and the first Chern number of the native divisor line `divisorCore D` are both
-`divisorDegree D`. Repeated points contribute once for each occurrence of their sign.
+For a compact Riemann surface $`X` and an arbitrary list $`D` of signed points, the Euler number and
+the first Chern number of the native divisor line $`\operatorname{divisorCore}(D)` are both
+{forward_lean (ns := TauCeti)}`divisorDegree D`. Repeated points contribute once for each occurrence
+of their sign.
 
-This is the degree side `deg 𝒪(D) = deg D` of the comparison between the complex index
-formula `deg L + 1 − g` for the Dolbeault operator of a line `L` and divisor Riemann–Roch for an
-arbitrary divisor `D` (McDuff–Salamon, Theorem C.1.10).
+This is the degree side $`\deg \mathcal{O}(D) = \deg D` of the comparison between the complex index
+formula $`\deg L + 1 - g` for the Dolbeault operator of a line $`L` and divisor Riemann–Roch for an
+arbitrary divisor $`D` (McDuff–Salamon, Theorem C.1.10).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 1, Section 1
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 1, Section 1
   (divisors and line bundles).
 -/
 

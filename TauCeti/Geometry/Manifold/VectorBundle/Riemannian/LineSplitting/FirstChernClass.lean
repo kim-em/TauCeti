@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.LineSplitting
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of the line summand of a smooth splitting
 
-Let `V` be a smooth complex vector bundle with an `i`-invariant smooth metric `g` and a pointwise
-orthonormal family `s` of smooth sections. The splitting `V ≅ (B × ℂ^ι) ⊕ s^⊥`
-(`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph`) is complex linear
-on fibres, so the orthogonal complement `s^⊥` has the first Chern class of `V`
-(`Bundle.ContMDiffRiemannianMetric.firstChernClass_orthogonalSpanFamily`). When `s^⊥` is a line,
-as for the splitting of `TauCeti.exists_trivialProdLineSubbundle_diffeomorph` over a closed
-surface, this reads `c₁(L) = c₁(V)` for the line bundle `L = s^⊥`
-(`Bundle.ContMDiffRiemannianMetric.lineFirstChernClass_orthogonalSpanFamily`).
+Let $`V` be a smooth complex vector bundle with an $`i`-invariant smooth metric $`g` and a pointwise
+orthonormal family $`s` of smooth sections. The splitting
+$`V \cong (B \times \mathbb{C}^\iota) \oplus s^\perp`
+({name}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph`) is complex
+linear on fibres, so the orthogonal complement $`s^\perp` has the first Chern class of $`V`
+({forward}`Bundle.ContMDiffRiemannianMetric.firstChernClass_orthogonalSpanFamily`). When $`s^\perp`
+is a line, as for the splitting of {name}`TauCeti.exists_trivialProdLineSubbundle_diffeomorph` over
+a closed surface, this reads $`c_1(L) = c_1(V)` for the line bundle $`L = s^\perp`
+({forward}`Bundle.ContMDiffRiemannianMetric.lineFirstChernClass_orthogonalSpanFamily`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   proof of Theorem C.1.10 (the reduction of the Riemann–Roch formula to line bundles).
 -/
 
@@ -58,10 +62,11 @@ variable [ContMDiffVectorBundle n F V IB] (g : ContMDiffRiemannianMetric IB n F 
   (hV : HasLocalContMDiffSubbundleFrames IB n F (Fin r) (g.orthogonalSpanFamily hI s))
 
 include hs in
-/-- **The orthogonal complement of an orthonormal family has the first Chern class of the bundle.**
-For a pointwise orthonormal family `s` of smooth sections of a smooth Hermitian bundle `V`,
-`c₁(s^⊥) = c₁(V)`: the splitting `V ≅ (B × ℂ^ι) ⊕ s^⊥` is complex linear on fibres and the trivial
-summand does not change `c₁`. -/
+/-- *The orthogonal complement of an orthonormal family has the first Chern class of the bundle.*
+For a pointwise orthonormal family {lean}`s` of smooth sections of a smooth Hermitian bundle
+{lean}`V`, $`c_1(s^\perp) = c_1(V)`: the splitting
+$`V \cong (B \times \mathbb{C}^\iota) \oplus s^\perp` is complex linear on fibres and the trivial
+summand does not change $`c_1`. -/
 theorem firstChernClass_orthogonalSpanFamily
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
       letI : ∀ x, InnerProductSpace ℂ (V x) := g.complexInnerProductSpace hI
@@ -102,10 +107,11 @@ theorem firstChernClass_orthogonalSpanFamily
   exact hD v.proj v.snd
 
 include hs in
-/-- **The line summand of a smooth splitting has the first Chern class of the bundle.** If the
-orthogonal complement `L = s^⊥` of a pointwise orthonormal family `s` of smooth sections of a
-smooth Hermitian bundle `V` is a line bundle, then `c₁(L) = c₁(V)`. This applies to the splitting
-`V ≅ (B × ℂⁿ) ⊕ L` of `TauCeti.exists_trivialProdLineSubbundle_diffeomorph`. -/
+/-- *The line summand of a smooth splitting has the first Chern class of the bundle.* If the
+orthogonal complement $`L = s^\perp` of a pointwise orthonormal family {lean}`s` of smooth sections
+of a smooth Hermitian bundle {lean}`V` is a line bundle, then $`c_1(L) = c_1(V)`. This applies to
+the splitting $`V \cong (B \times \mathbb{C}^n) \oplus L` of
+{name}`TauCeti.exists_trivialProdLineSubbundle_diffeomorph`. -/
 theorem lineFirstChernClass_orthogonalSpanFamily
     (hV : HasLocalContMDiffSubbundleFrames IB n F (Fin 1) (g.orthogonalSpanFamily hI s))
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩

@@ -8,64 +8,73 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Basic
 public import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First jets of vector bundle morphisms
 
-A family `Φ y : V y →L[𝕜] W y` of fibre maps between two vector bundles over the same base, which
-is differentiable as a section of the bundle `Hom(V, W)`, acts on first jets of sections
-differentiable at `x`:
+A family $`\Phi(y) \colon V(y) \to W(y)` (continuous and $`\Bbbk`-linear) of fibre maps between two
+vector bundles over the same base, which is differentiable as a section of the bundle
+$`\operatorname{Hom}(V, W)`, acts on first jets of sections differentiable at $`x`:
 
-`J¹Φ (j¹s(x)) = j¹(Φ s)(x)`.
+$`J^1\Phi (j^1s(x)) = j^1(\Phi s)(x)`.
 
-In the chart and trivializations at `x`, where the local representative of `Φ` as a section of
-`Hom(V, W)` is the operator valued function `φ(z) = e^W ∘ Φ(z) ∘ (e^V)⁻¹`, the product rule gives
+In the chart and trivializations at $`x`, where the local representative of $`\Phi` as a section of
+$`\operatorname{Hom}(V, W)` is the operator valued function
+$`\varphi(z) = e^W \circ \Phi(z) \circ (e^V)^{-1}`, the product rule gives
 
-`J¹Φ (v, A) = (φ(z₀) v, φ(z₀) ∘ A + dφ(z₀)(·) v)`,
+$`J^1\Phi(v, A) = (\varphi(z_0)(v), \varphi(z_0) \circ A + d\varphi(z_0)(\cdot)(v))`,
 
-which is `ContinuousLinearMap.firstJetPullback` with the identity change of base coordinates. This
-file defines this prolongation `TauCeti.FirstJetBundle.map` and proves that it is natural: it
-sends first jets of sections to first jets of their images, it covers `Φ` on values and on the
-kernel `Hom(TₓM, Vₓ)` of the value map, so it is a morphism of the first-jet exact sequences
-`0 → Hom(TM, V) → J¹V → V → 0`, it is functorial, and it is a `C^n` bundle morphism when `Φ` is
-`C^(n+1)`. In particular, by functoriality, a vector bundle isomorphism `Φ` that is
-differentiable in both directions induces isomorphisms `J¹Vₓ ≃ J¹Wₓ` of the fibres. Acting
-fibrewise, `J¹Φ` is also a map `J¹V → J¹W` of total spaces over the identity of `M`, which is `C^n`
-when `Φ` is `C^(n+1)`, and a smooth bundle isomorphism induces a diffeomorphism of the total
-spaces.
+which is {name}`ContinuousLinearMap.firstJetPullback` with the identity change of base coordinates.
+This file defines this prolongation {forward}`TauCeti.FirstJetBundle.map` and proves that it is
+natural: it sends first jets of sections to first jets of their images, it covers $`\Phi` on values
+and on the kernel $`\operatorname{Hom}(T_xM, V_x)` of the value map, so it is a morphism of the
+first-jet exact sequences $`0 \to \operatorname{Hom}(TM, V) \to J^1V \to V \to 0`, it is functorial,
+and it is a $`C^n` bundle morphism when $`\Phi` is $`C^{n+1}`. In particular, by functoriality, a
+vector bundle isomorphism $`\Phi` that is differentiable in both directions induces isomorphisms
+$`J^1V_x \simeq J^1W_x` of the fibres. Acting fibrewise, $`J^1\Phi` is also a map $`J^1V \to J^1W`
+of total spaces over the identity of $`M`, which is $`C^n` when $`\Phi` is $`C^{n+1}`, and a smooth
+bundle isomorphism induces a diffeomorphism of the total spaces.
 
 ## Main definitions and results
 
-* `TauCeti.FirstJetBundle.fderivWithin_localRep_apply`: the product rule for the local
+* {forward}`TauCeti.FirstJetBundle.fderivWithin_localRep_apply`: the product rule for the local
   representatives of a bundle morphism and a section.
-* `TauCeti.FirstJetBundle.map`: the first-jet prolongation `J¹Φ : J¹V → J¹W`.
-* `TauCeti.FirstJetBundle.map_jet`: `J¹Φ (j¹s(x)) = j¹(Φ s)(x)` for sections `s` differentiable at
-  `x`; by `TauCeti.FirstJetBundle.eq_map_of_forall_jet` this characterizes `J¹Φ`.
-* `TauCeti.FirstJetBundle.value_map` and `TauCeti.FirstJetBundle.map_ofDeriv`: `J¹Φ` covers `Φ` on
-  values and sends the jet of `L : TₓM → Vₓ` to the jet of `Φₓ ∘ L`.
-* `TauCeti.FirstJetBundle.map_id` and `TauCeti.FirstJetBundle.map_comp`: functoriality.
-* `TauCeti.FirstJetBundle.coordChange_map` and `TauCeti.FirstJetBundle.inCoordinates_map`: in
-  every first-jet chart, `J¹Φ` is the first-jet transformation of the local representative of `Φ`
-  in that chart.
-* `TauCeti.FirstJetBundle.mapEquiv`: a vector bundle isomorphism induces isomorphisms of the
-  fibres of the first-jet bundles.
-* `TauCeti.FirstJetBundle.contMDiffAt_map`, `TauCeti.FirstJetBundle.contMDiffOn_map` and
-  `TauCeti.FirstJetBundle.contMDiff_map`: the prolongation of a `C^(n+1)` bundle morphism (at a
-  point, on an open set, or everywhere) is a `C^n` section of `Hom(J¹V, J¹W)` there.
-* `TauCeti.FirstJetBundle.totalSpaceMap`: the prolongation `J¹Φ` as a map of total spaces, with
-  functoriality `TauCeti.FirstJetBundle.totalSpaceMap_id` and
-  `TauCeti.FirstJetBundle.totalSpaceMap_comp`.
-* `TauCeti.FirstJetBundle.contMDiffAt_totalSpaceMap` and
-  `TauCeti.FirstJetBundle.contMDiff_totalSpaceMap`: the prolongation of a `C^(n+1)` bundle
-  morphism is `C^n` on total spaces.
-* `TauCeti.FirstJetBundle.totalSpaceDiffeomorph`: the diffeomorphism of total spaces induced by a
-  smooth bundle isomorphism.
-* `TauCeti.FirstJetBundle.map_trivial`: for trivial bundles over a model space,
-  `J¹φ (v, A) = (φ x v, φ x ∘ A + dφ(x)(·) v)`.
+* {forward}`TauCeti.FirstJetBundle.map`: the first-jet prolongation $`J^1\Phi : J^1V \to J^1W`.
+* {forward}`TauCeti.FirstJetBundle.map_jet`: $`J^1\Phi (j^1s(x)) = j^1(\Phi s)(x)` for sections $`s`
+  differentiable at $`x`; by {forward}`TauCeti.FirstJetBundle.eq_map_of_forall_jet` this
+  characterizes $`J^1\Phi`.
+* {forward}`TauCeti.FirstJetBundle.value_map` and {forward}`TauCeti.FirstJetBundle.map_ofDeriv`:
+  $`J^1\Phi` covers $`\Phi` on values and sends the jet of $`L : T_xM \to V_x` to the jet of
+  $`\Phi_x \circ L`.
+* {forward}`TauCeti.FirstJetBundle.map_id` and {forward}`TauCeti.FirstJetBundle.map_comp`:
+  functoriality.
+* {forward}`TauCeti.FirstJetBundle.coordChange_map` and
+  {forward}`TauCeti.FirstJetBundle.inCoordinates_map`: in every first-jet chart, $`J^1\Phi` is the
+  first-jet transformation of the local representative of $`\Phi` in that chart.
+* {forward}`TauCeti.FirstJetBundle.mapEquiv`: a vector bundle isomorphism induces isomorphisms of
+  the fibres of the first-jet bundles.
+* {forward}`TauCeti.FirstJetBundle.contMDiffAt_map`,
+  {forward}`TauCeti.FirstJetBundle.contMDiffOn_map` and
+  {forward}`TauCeti.FirstJetBundle.contMDiff_map`: the prolongation of a $`C^{n+1}` bundle morphism
+  (at a point, on an open set, or everywhere) is a $`C^n` section of
+  $`\operatorname{Hom}(J^1V, J^1W)` there.
+* {forward}`TauCeti.FirstJetBundle.totalSpaceMap`: the prolongation $`J^1\Phi` as a map of total
+  spaces, with functoriality {forward}`TauCeti.FirstJetBundle.totalSpaceMap_id` and
+  {forward}`TauCeti.FirstJetBundle.totalSpaceMap_comp`.
+* {forward}`TauCeti.FirstJetBundle.contMDiffAt_totalSpaceMap` and
+  {forward}`TauCeti.FirstJetBundle.contMDiff_totalSpaceMap`: the prolongation of a $`C^{n+1}` bundle
+  morphism is $`C^n` on total spaces.
+* {forward}`TauCeti.FirstJetBundle.totalSpaceDiffeomorph`: the diffeomorphism of total spaces
+  induced by a smooth bundle isomorphism.
+* {forward}`TauCeti.FirstJetBundle.map_trivial`: for trivial bundles over a model space,
+  $`J^1\varphi(v, A) = (\varphi(x)(v), \varphi(x) \circ A + d\varphi(x)(\cdot)(v))`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17.
 -/
 
@@ -98,17 +107,19 @@ variable [∀ x, IsTopologicalAddGroup (W x)] [∀ x, ContinuousSMul 𝕜 (W x)]
 
 /-! ### The local representative of a bundle morphism
 
-A family `Φ y : V y →L[𝕜] W y` of fibre maps is a section of the bundle `Hom(V, W)`. Its local
-representative `localRep I (F →L[𝕜] G) Φ i` in the chart at `i` and the trivialization of
-`Hom(V, W)` at `i` is the operator valued function `z ↦ eᵢ^W ∘ Φ(φᵢ⁻¹ z) ∘ (eᵢ^V)⁻¹`
-(`Bundle.hom_trivializationAt_apply`). -/
+A family $`\Phi(y) \colon V(y) \to W(y)` (continuous and $`\Bbbk`-linear) of fibre maps is a section
+of the bundle $`\operatorname{Hom}(V, W)`. Its local representative
+$`\operatorname{localRep}_I(\Phi, i)` in the chart at $`i` and the trivialization of
+$`\operatorname{Hom}(V, W)` at $`i` is the operator valued function
+$`z \mapsto e_i^W \circ \Phi(\varphi_i^{-1} z) \circ (e_i^V)^{-1}`
+({name (scope := "Mathlib.Topology.VectorBundle.Hom")}`Bundle.hom_trivializationAt_apply`). -/
 
 variable {I F G}
 
 omit [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V] in
-/-- The chart derivative at `extChartAt I i y` of the local representative of `s` is the
-derivative `g'` of any function `g` that agrees with it at every chart coordinate whose inverse
-chart image lies in an open neighbourhood `S` of `y`. -/
+/-- The chart derivative at {lean}`extChartAt I i y` of the local representative of {lean}`s` is the
+derivative {lean}`g'` of any function {lean}`g` that agrees with it at every chart coordinate whose
+inverse chart image lies in an open neighbourhood {lean}`S` of {lean}`y`. -/
 private theorem fderivWithin_localRep_eq {s : ∀ y, V y} {i y : M} {S : Set M}
     (hy : y ∈ (extChartAt I i).source) (hS : IsOpen S) (hyS : y ∈ S) {g : E → F}
     {g' : E →L[𝕜] F} (hg : HasFDerivWithinAt g g' (range I) (extChartAt I i y))
@@ -119,16 +130,17 @@ private theorem fderivWithin_localRep_eq {s : ∀ y, V y} {i y : M} {S : Set M}
   filter_upwards [mem_nhdsWithin_of_mem_nhds (extChartAt_preimage_mem_nhds' hy (hS.mem_nhds hyS))]
     with z hz using heq z hz
 
-/-- A point of the first-jet chart domain of `V` at `i` where the trivialization of `W` at `i` is
-defined lies in the first-jet chart domain of `Hom(V, W)` at `i`. -/
+/-- A point of the first-jet chart domain of {lean}`V` at {lean}`i` where the trivialization of
+{lean}`W` at {lean}`i` is defined lies in the first-jet chart domain of $`\operatorname{Hom}(V, W)`
+at {lean}`i`. -/
 private theorem mem_baseSet_hom {i y : M} (hV : y ∈ baseSet (H := H) F V i)
     (hW : y ∈ (trivializationAt G W i).baseSet) :
     y ∈ baseSet (H := H) (F →L[𝕜] G) (fun y ↦ V y →L[𝕜] W y) i :=
   have hV' := (mem_baseSet_iff _ _).1 hV
   (mem_baseSet_iff _ _).2 ⟨by rw [hom_trivializationAt_baseSet]; exact ⟨hV'.1, hW⟩, hV'.2⟩
 
-/-- The local representative of `Φ s` is the local representative of `Φ` applied to that of `s`,
-at points whose inverse chart image lies in the domains of both trivializations. -/
+/-- The local representative of $`\Phi s` is the local representative of {lean}`Φ` applied to that
+of {lean}`s`, at points whose inverse chart image lies in the domains of both trivializations. -/
 theorem localRep_apply_localRep (Φ : ∀ y, V y →L[𝕜] W y) (s : ∀ y, V y) {i : M} {z : E}
     (hV : (extChartAt I i).symm z ∈ (trivializationAt F V i).baseSet)
     (hW : (extChartAt I i).symm z ∈ (trivializationAt G W i).baseSet) :
@@ -138,9 +150,9 @@ theorem localRep_apply_localRep (Φ : ∀ y, V y →L[𝕜] W y) (s : ∀ y, V y
     Trivialization.symm_apply_apply_mk _ hV,
     Trivialization.continuousLinearMapAt_apply_of_mem (R := 𝕜) _ hW]
 
-/-- At the chart coordinate of a point `y` of the first-jet chart domain of `V` at `i` where the
-trivialization of `W` at `i` is defined, the local representative of `Φ s` is the local
-representative of `Φ` applied to that of `s`. -/
+/-- At the chart coordinate of a point {lean}`y` of the first-jet chart domain of {lean}`V` at
+{lean}`i` where the trivialization of {lean}`W` at {lean}`i` is defined, the local representative of
+$`\Phi s` is the local representative of {lean}`Φ` applied to that of {lean}`s`. -/
 theorem localRep_apply_localRep_extChartAt (Φ : ∀ y, V y →L[𝕜] W y) (s : ∀ y, V y) {i y : M}
     (hV : y ∈ baseSet (H := H) F V i) (hW : y ∈ (trivializationAt G W i).baseSet) :
     localRep I (F →L[𝕜] G) Φ i (extChartAt I i y) (localRep I F s i (extChartAt I i y)) =
@@ -149,8 +161,8 @@ theorem localRep_apply_localRep_extChartAt (Φ : ∀ y, V y →L[𝕜] W y) (s :
   exact localRep_apply_localRep Φ s (by rw [hy]; exact ((mem_baseSet_iff _ _).1 hV).1)
     (by rw [hy]; exact hW)
 
-/-- At the base point, the local representative of `Φ` is `Φ` read in the trivializations, so
-on values it is `Φ` itself. -/
+/-- At the base point, the local representative of {lean}`Φ` is {lean}`Φ` read in the
+trivializations, so on values it is {lean}`Φ` itself. -/
 theorem symm_localRep_extChartAt_apply (Φ : ∀ y, V y →L[𝕜] W y) {x : M} (v : F) :
     (trivializationAt G W x).symm x (localRep I (F →L[𝕜] G) Φ x (extChartAt I x x) v) =
       Φ x ((trivializationAt F V x).symm x v) := by
@@ -175,10 +187,10 @@ section
 
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I] [ContMDiffVectorBundle 1 G W I]
 
-/-- **Product rule for local representatives.** In the chart and trivializations at `i`, the
-chart derivative of the local representative of `Φ s` is
-`φ(z₀) ∘ ds(z₀) + dφ(z₀)(·)(s(z₀))`, where `φ` and `s` are the local representatives of `Φ` and
-of `s`. -/
+/-- *Product rule for local representatives.* In the chart and trivializations at {lean}`i`, the
+chart derivative of the local representative of $`\Phi s` is
+$`\varphi(z_0) \circ ds(z_0) + d\varphi(z_0)(\cdot)(s(z_0))`, where $`\varphi` and {lean}`s` are the
+local representatives of {lean}`Φ` and of {lean}`s`. -/
 theorem fderivWithin_localRep_apply {Φ : ∀ y, V y →L[𝕜] W y} {s : ∀ y, V y} {i y : M}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y (Φ y)) y)
@@ -199,24 +211,26 @@ theorem fderivWithin_localRep_apply {Φ : ∀ y, V y →L[𝕜] W y} {s : ∀ y,
 /-! ### The prolongation of a bundle morphism -/
 
 variable (I F G) in
-/-- The first-jet prolongation `J¹Φ : J¹Vₓ → J¹Wₓ` of a family of fibre maps
-`Φ y : V y →L[𝕜] W y`. In the chart and trivializations at `x`, with `φ` the local representative
-of `Φ`, it sends `(v, A)` to `(φ(z₀) v, φ(z₀) ∘ A + dφ(z₀)(·) v)`: the transformation of first
-jets by the product rule. When `Φ` and `s` are differentiable at `x` it sends `j¹s(x)` to
-`j¹(Φ s)(x)` (`TauCeti.FirstJetBundle.map_jet`). -/
+/-- The first-jet prolongation $`J^1\Phi : J^1V_x \to J^1W_x` of a family of fibre maps
+$`\Phi(y) \colon V(y) \to W(y)` (continuous and $`\Bbbk`-linear). In the chart and trivializations
+at {lean}`x`, with $`\varphi` the local representative of {lean}`Φ`, it sends $`(v, A)` to
+$`(\varphi(z_0)(v), \varphi(z_0) \circ A + d\varphi(z_0)(\cdot)(v))`: the transformation of first
+jets by the product rule. When {lean}`Φ` and $`s` are differentiable at {lean}`x` it sends
+$`j^1s(x)` to $`j^1(\Phi s)(x)` ({forward}`TauCeti.FirstJetBundle.map_jet`). -/
 def map (Φ : ∀ y, V y →L[𝕜] W y) (x : M) :
     FirstJetBundle I F V x →L[𝕜] FirstJetBundle I G W x :=
   ContinuousLinearMap.firstJetPullback (localRep I (F →L[𝕜] G) Φ x (extChartAt I x x))
     (fderivWithin 𝕜 (localRep I (F →L[𝕜] G) Φ x) (range I) (extChartAt I x x))
     (ContinuousLinearMap.id 𝕜 E)
 
-/-- The value coordinate of `J¹Φ (v, A)` is `φ(z₀) v`. -/
+/-- The value coordinate of $`J^1\Phi (v, A)` is $`\varphi(z_0) v`. -/
 @[simp]
 theorem map_fst (Φ : ∀ y, V y →L[𝕜] W y) (x : M) (j : FirstJetBundle I F V x) :
     (map I F G Φ x j).1 = localRep I (F →L[𝕜] G) Φ x (extChartAt I x x) j.1 :=
   congrArg Prod.fst (ContinuousLinearMap.firstJetPullback_apply _ _ _ _)
 
-/-- The derivative coordinate of `J¹Φ (v, A)` is `φ(z₀) ∘ A + dφ(z₀)(·) v`. -/
+/-- The derivative coordinate of $`J^1\Phi (v, A)` is
+$`\varphi(z_0) \circ A + d\varphi(z_0)(\cdot)(v)`. -/
 @[simp]
 theorem map_snd (Φ : ∀ y, V y →L[𝕜] W y) (x : M) (j : FirstJetBundle I F V x) :
     (map I F G Φ x j).2 = (localRep I (F →L[𝕜] G) Φ x (extChartAt I x x)).comp j.2 +
@@ -224,23 +238,24 @@ theorem map_snd (Φ : ∀ y, V y →L[𝕜] W y) (x : M) (j : FirstJetBundle I F
   refine (congrArg Prod.snd (ContinuousLinearMap.firstJetPullback_apply _ _ _ _)).trans ?_
   rw [ContinuousLinearMap.comp_id, add_comm]
 
-/-- **The prolongation covers `Φ` on values**: the value of `J¹Φ j` is `Φ` applied to the value
-of `j`. -/
+/-- *The prolongation covers {lean}`Φ` on values*: the value of $`J^1\Phi j` is {lean}`Φ` applied to
+the value of {lean}`j`. -/
 @[simp]
 theorem value_map (Φ : ∀ y, V y →L[𝕜] W y) (x : M) (j : FirstJetBundle I F V x) :
     value I G x (map I F G Φ x j) = Φ x (value I F x j) := by
   rw [value_apply, value_apply, map_fst, symm_localRep_extChartAt_apply]
 
-/-- The value map intertwines `J¹Φ` and `Φ`. -/
+/-- The value map intertwines $`J^1\Phi` and {lean}`Φ`. -/
 @[simp]
 theorem value_comp_map (Φ : ∀ y, V y →L[𝕜] W y) (x : M) :
     value I G x ∘L map I F G Φ x = Φ x ∘L value I F x :=
   ContinuousLinearMap.ext (value_map Φ x)
 
-/-- **The prolongation covers `Φ` on the kernel of the value map**: it sends the jet of a
-homomorphism `L : TₓM → Vₓ` to the jet of `Φₓ ∘ L`. Together with
-`TauCeti.FirstJetBundle.value_map`, this makes `J¹Φ` a morphism of the first-jet sequences
-`0 → Hom(TₓM, Vₓ) → J¹Vₓ → Vₓ → 0` and `0 → Hom(TₓM, Wₓ) → J¹Wₓ → Wₓ → 0`. -/
+/-- *The prolongation covers {lean}`Φ` on the kernel of the value map*: it sends the jet of a
+homomorphism $`L : T_xM \to V_x` to the jet of $`\Phi_x \circ L`. Together with
+{name}`TauCeti.FirstJetBundle.value_map`, this makes $`J^1\Phi` a morphism of the first-jet
+sequences $`0 \to \operatorname{Hom}(T_xM, V_x) \to J^1V_x \to V_x \to 0` and
+$`0 \to \operatorname{Hom}(T_xM, W_x) \to J^1W_x \to W_x \to 0`. -/
 @[simp]
 theorem map_ofDeriv [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
     (Φ : ∀ y, V y →L[𝕜] W y) (x : M) (L : TangentSpace I x →L[𝕜] V x) :
@@ -253,8 +268,9 @@ theorem map_ofDeriv [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 
   exact congrArg (fun w ↦ (trivializationAt G W x).continuousLinearMapAt 𝕜 x (Φ x w))
     (Trivialization.symmL_continuousLinearMapAt _ (mem_baseSet_trivializationAt F V x) (L v))
 
-/-- **Naturality of first jets.** The prolongation of a bundle morphism `Φ` differentiable at `x`
-sends the first jet at `x` of a section `s` differentiable at `x` to the first jet of `Φ s`. -/
+/-- *Naturality of first jets.* The prolongation of a bundle morphism {lean}`Φ` differentiable at
+{lean}`x` sends the first jet at {lean}`x` of a section {lean}`s` differentiable at {lean}`x` to the
+first jet of $`\Phi s`. -/
 theorem map_jet {Φ : ∀ y, V y →L[𝕜] W y} {s : ∀ y, V y} {x : M}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y (Φ y)) x)
@@ -269,9 +285,9 @@ theorem map_jet {Φ : ∀ y, V y →L[𝕜] W y} {s : ∀ y, V y} {x : M}
   · rw [map_snd, jet_snd, jet_snd, fderivWithin_localRep_apply hΦ hs hV hW, jet_fst,
       localRep_extChartAt I F s hx]
 
-/-- **The prolongation is characterized by naturality of jet extension.** A continuous linear map
-of first jets at `x` that sends the first jet of every section `C^1` at `x` to the first jet of its
-image under `Φ` is the prolongation `J¹Φ`. -/
+/-- *The prolongation is characterized by naturality of jet extension.* A continuous linear map of
+first jets at {lean}`x` that sends the first jet of every section $`C^1` at {lean}`x` to the first
+jet of its image under {lean}`Φ` is the prolongation $`J^1\Phi`. -/
 theorem eq_map_of_forall_jet {Φ : ∀ y, V y →L[𝕜] W y} {x : M}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y (Φ y)) x)
@@ -284,9 +300,10 @@ theorem eq_map_of_forall_jet {Φ : ∀ y, V y →L[𝕜] W y} {x : M}
   obtain ⟨s, hs, rfl⟩ := exists_contMDiffAt_jet_eq (n := 1) I F x j
   rw [hT s hs, map_jet hΦ (hs.mdifferentiableAt one_ne_zero)]
 
-/-- **Change of chart for the prolongation.** In the first-jet chart at `i`, the prolongation of
-a bundle morphism `Φ` differentiable at `y` is the first-jet transformation of the local
-representative `φ` of `Φ` in that chart: `(v, A) ↦ (φ(z) v, φ(z) ∘ A + dφ(z)(·) v)`. -/
+/-- *Change of chart for the prolongation.* In the first-jet chart at {lean}`i`, the prolongation of
+a bundle morphism {lean}`Φ` differentiable at {lean}`y` is the first-jet transformation of the local
+representative $`\varphi` of {lean}`Φ` in that chart:
+$`(v, A) \mapsto (\varphi(z)(v), \varphi(z) \circ A + d\varphi(z)(\cdot)(v))`. -/
 theorem coordChange_map {Φ : ∀ y, V y →L[𝕜] W y} {i y : M}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y (Φ y)) y)
@@ -335,7 +352,7 @@ section Comp
 variable [ContMDiffVectorBundle 1 G' W' I]
   [∀ x, IsTopologicalAddGroup (W' x)] [∀ x, ContinuousSMul 𝕜 (W' x)]
 
-/-- **Functoriality of the prolongation**: the prolongation of a composite of differentiable
+/-- *Functoriality of the prolongation*: the prolongation of a composite of differentiable
 bundle morphisms is the composite of their prolongations. -/
 theorem map_comp {Φ : ∀ y, V y →L[𝕜] W y} {Ψ : ∀ y, W y →L[𝕜] W' y} {x : M}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -371,10 +388,10 @@ section Equiv
 variable [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
 
 variable (I F G) in
-/-- **Bundle isomorphisms induce isomorphisms of first jets.** If the fibre maps
-`Φ y : V y ≃L[𝕜] W y` and their inverses are differentiable at `x` as sections of `Hom(V, W)` and
-`Hom(W, V)`, the prolongations of `Φ` and of its inverse are mutually inverse isomorphisms
-`J¹Vₓ ≃ J¹Wₓ`. -/
+/-- *Bundle isomorphisms induce isomorphisms of first jets.* If the fibre maps
+{lean}`fun y ↦ (Φ y : V y ≃L[𝕜] W y)` and their inverses are differentiable at {lean}`x` as sections
+of $`\operatorname{Hom}(V, W)` and $`\operatorname{Hom}(W, V)`, the prolongations of {lean}`Φ` and
+of its inverse are mutually inverse isomorphisms $`J^1V_x \simeq J^1W_x`. -/
 def mapEquiv (Φ : ∀ y, V y ≃L[𝕜] W y) (x : M)
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y
@@ -392,7 +409,7 @@ def mapEquiv (Φ : ∀ y, V y ≃L[𝕜] W y) (x : M)
       rw [← map_comp hΦ hΦ']
       simp only [ContinuousLinearEquiv.coe_symm_comp_coe, map_id])
 
-/-- The isomorphism of first jets induced by `Φ` acts as the prolongation of `Φ`. -/
+/-- The isomorphism of first jets induced by {lean}`Φ` acts as the prolongation of {lean}`Φ`. -/
 @[simp]
 theorem mapEquiv_apply (Φ : ∀ y, V y ≃L[𝕜] W y) (x : M) (hΦ hΦ') (j : FirstJetBundle I F V x) :
     mapEquiv I F G Φ x hΦ hΦ' j = map I F G (fun y ↦ (Φ y : V y →L[𝕜] W y)) x j :=
@@ -415,10 +432,11 @@ end Equiv
 
 /-! ### Smoothness of the prolongation -/
 
-/-- **The prolongation in the first-jet charts.** Read in the preferred trivializations of `J¹V`
-and `J¹W` at `x₀`, the prolongation at a point `y` of their domains, where `Φ` is differentiable,
-is the first-jet transformation of the local representative `φ` of `Φ` at `x₀`:
-`(v, A) ↦ (φ(z) v, φ(z) ∘ A + dφ(z)(·) v)` with `z` the chart coordinate of `y`. -/
+/-- *The prolongation in the first-jet charts.* Read in the preferred trivializations of $`J^1V` and
+$`J^1W` at {lean}`x₀`, the prolongation at a point {lean}`y` of their domains, where {lean}`Φ` is
+differentiable, is the first-jet transformation of the local representative $`\varphi` of {lean}`Φ`
+at {lean}`x₀`: $`(v, A) \mapsto (\varphi(z)(v), \varphi(z) \circ A + d\varphi(z)(\cdot)(v))` with
+$`z` the chart coordinate of {lean}`y`. -/
 theorem inCoordinates_map {Φ : ∀ y, V y →L[𝕜] W y} {x₀ y : M}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y (Φ y)) y)
@@ -441,9 +459,9 @@ theorem inCoordinates_map {Φ : ∀ y, V y →L[𝕜] W y} {x₀ y : M}
 
 end
 
-/-- **The prolongation of a `C^(n+1)` bundle morphism is a `C^n` bundle morphism** of first-jet
-bundles: if `Φ` is a `C^(n+1)` section of `Hom(V, W)` at `x₀`, then `J¹Φ` is a `C^n` section of
-`Hom(J¹V, J¹W)` at `x₀`. -/
+/-- *The prolongation of a $`C^{n+1}` bundle morphism is a $`C^n` bundle morphism* of first-jet
+bundles: if {lean}`Φ` is a $`C^{n+1}` section of $`\operatorname{Hom}(V, W)` at {lean}`x₀`, then
+$`J^1\Phi` is a $`C^n` section of $`\operatorname{Hom}(J^1V, J^1W)` at {lean}`x₀`. -/
 theorem contMDiffAt_map {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVectorBundle (n + 1) F V I]
     [ContMDiffVectorBundle (n + 1) G W I] {Φ : ∀ y, V y →L[𝕜] W y} {x₀ : M}
     (hΦ : ContMDiffAt I (I.prod 𝓘(𝕜, F →L[𝕜] G)) (n + 1)
@@ -486,9 +504,9 @@ theorem contMDiffAt_map {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVector
     (isOpen_baseSet G W x₀).mem_nhds hW] with y hyu hyV hyW
   exact inCoordinates_map ((hΦu.contMDiffAt hyu).mdifferentiableAt (by simp)) hyV hyW
 
-/-- **The prolongation of a `C^(n+1)` bundle morphism is a `C^n` bundle morphism** of first-jet
-bundles: if `Φ` is a `C^(n+1)` section of `Hom(V, W)` on an open set `U`, then `J¹Φ` is a `C^n`
-section of `Hom(J¹V, J¹W)` on `U`. -/
+/-- *The prolongation of a $`C^{n+1}` bundle morphism is a $`C^n` bundle morphism* of first-jet
+bundles: if {lean}`Φ` is a $`C^{n+1}` section of $`\operatorname{Hom}(V, W)` on an open set
+{lean}`U`, then $`J^1\Phi` is a $`C^n` section of $`\operatorname{Hom}(J^1V, J^1W)` on {lean}`U`. -/
 theorem contMDiffOn_map {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVectorBundle (n + 1) F V I]
     [ContMDiffVectorBundle (n + 1) G W I] {Φ : ∀ y, V y →L[𝕜] W y} {U : Set M} (hU : IsOpen U)
     (hΦ : ContMDiffOn I (I.prod 𝓘(𝕜, F →L[𝕜] G)) (n + 1)
@@ -502,9 +520,9 @@ theorem contMDiffOn_map {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVector
         (map I F G Φ y)) U := fun _ hx ↦
   (contMDiffAt_map (hΦ.contMDiffAt (hU.mem_nhds hx))).contMDiffWithinAt
 
-/-- **The prolongation of a `C^(n+1)` bundle morphism is a `C^n` bundle morphism** of first-jet
-bundles: if `Φ` is a `C^(n+1)` section of `Hom(V, W)`, then `J¹Φ` is a `C^n` section of
-`Hom(J¹V, J¹W)`. -/
+/-- *The prolongation of a $`C^{n+1}` bundle morphism is a $`C^n` bundle morphism* of first-jet
+bundles: if {lean}`Φ` is a $`C^{n+1}` section of $`\operatorname{Hom}(V, W)`, then $`J^1\Phi` is a
+$`C^n` section of $`\operatorname{Hom}(J^1V, J^1W)`. -/
 theorem contMDiff_map {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVectorBundle (n + 1) F V I]
     [ContMDiffVectorBundle (n + 1) G W I] {Φ : ∀ y, V y →L[𝕜] W y}
     (hΦ : ContMDiff I (I.prod 𝓘(𝕜, F →L[𝕜] G)) (n + 1)
@@ -528,9 +546,9 @@ variable (I F G) in
 -- The body is exposed so that the base point of `J¹Φ j` is `j.proj` by definition: statements such
 -- as the naturality of the Cartan form (`Cartan/Map.lean`) compare a value in `W (J¹Φ j).proj`
 -- with one in `W j.proj`.
-/-- The first-jet prolongation `J¹Φ` of a family of fibre maps `Φ y : V y →L[𝕜] W y`, as a map of
-the total spaces of the first-jet bundles: it sends a first jet `j` over `x` to `J¹Φₓ j`, again
-over `x`. -/
+/-- The first-jet prolongation $`J^1\Phi` of a family of fibre maps $`\Phi(y) \colon V(y) \to W(y)`
+(continuous and $`\Bbbk`-linear), as a map of the total spaces of the first-jet bundles: it sends a
+first jet {lean}`j` over $`x` to $`J^1\Phi_x j`, again over $`x`. -/
 @[expose] def totalSpaceMap (Φ : ∀ y, V y →L[𝕜] W y)
     (j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     TotalSpace (G × (E →L[𝕜] G)) (FirstJetBundle I G W) :=
@@ -543,14 +561,14 @@ theorem proj_totalSpaceMap (Φ : ∀ y, V y →L[𝕜] W y)
     (totalSpaceMap I F G Φ j).proj = j.proj :=
   (rfl)
 
-/-- On the fibre over `x`, the prolongation is `J¹Φₓ`. -/
+/-- On the fibre over $`x`, the prolongation is $`J^1\Phi_x`. -/
 @[simp]
 theorem snd_totalSpaceMap (Φ : ∀ y, V y →L[𝕜] W y)
     (j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     (totalSpaceMap I F G Φ j).snd = map I F G Φ j.proj j.snd :=
   (rfl)
 
-/-- The prolongation sends `⟨x, j⟩` to `⟨x, J¹Φₓ j⟩`. -/
+/-- The prolongation sends $`\langle x, j\rangle` to $`\langle x, J^1\Phi_x j\rangle`. -/
 @[simp]
 theorem totalSpaceMap_mk (Φ : ∀ y, V y →L[𝕜] W y) (x : M) (j : FirstJetBundle I F V x) :
     totalSpaceMap I F G Φ ⟨x, j⟩ = ⟨x, map I F G Φ x j⟩ :=
@@ -563,7 +581,7 @@ theorem totalSpaceMap_id [∀ x, IsTopologicalAddGroup (V x)] [∀ x, Continuous
   funext j
   simp only [totalSpaceMap, map_id, ContinuousLinearMap.id_apply, id_eq]
 
-/-- **Functoriality of the prolongation on total spaces**: the prolongation of a composite of
+/-- *Functoriality of the prolongation on total spaces*: the prolongation of a composite of
 differentiable bundle morphisms is the composite of their prolongations. -/
 theorem totalSpaceMap_comp [ContMDiffVectorBundle 1 G' W' I]
     [∀ x, IsTopologicalAddGroup (W' x)] [∀ x, ContinuousSMul 𝕜 (W' x)]
@@ -582,9 +600,9 @@ theorem totalSpaceMap_comp [ContMDiffVectorBundle 1 G' W' I]
 
 end
 
-/-- **The prolongation of a bundle morphism that is `C^(n+1)` at a point is `C^n` over it**: if
-`Φ` is a `C^(n+1)` section of `Hom(V, W)` at `x₀`, then `J¹Φ : J¹V → J¹W` is `C^n` at every first
-jet over `x₀`. -/
+/-- *The prolongation of a bundle morphism that is $`C^{n+1}` at a point is $`C^n` over it*: if
+{lean}`Φ` is a $`C^{n+1}` section of $`\operatorname{Hom}(V, W)` at {lean}`x₀`, then
+$`J^1\Phi : J^1V \to J^1W` is $`C^n` at every first jet over {lean}`x₀`. -/
 theorem contMDiffAt_totalSpaceMap {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [ContMDiffVectorBundle (n + 1) F V I] [ContMDiffVectorBundle (n + 1) G W I]
     {Φ : ∀ y, V y →L[𝕜] W y} {x₀ : M}
@@ -602,8 +620,8 @@ theorem contMDiffAt_totalSpaceMap {n : ℕ∞ω} [IsManifold I (n + 1) M]
   rintro j rfl
   exact ((contMDiffAt_map hΦ).comp j (contMDiffAt_proj _)).clm_bundle_apply contMDiffAt_id
 
-/-- **The prolongation of a `C^(n+1)` bundle morphism is `C^n` on total spaces**: if `Φ` is a
-`C^(n+1)` section of `Hom(V, W)`, then `J¹Φ : J¹V → J¹W` is `C^n`. -/
+/-- *The prolongation of a $`C^{n+1}` bundle morphism is $`C^n` on total spaces*: if {lean}`Φ` is a
+$`C^{n+1}` section of $`\operatorname{Hom}(V, W)`, then $`J^1\Phi : J^1V \to J^1W` is $`C^n`. -/
 theorem contMDiff_totalSpaceMap {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [ContMDiffVectorBundle (n + 1) F V I] [ContMDiffVectorBundle (n + 1) G W I]
     {Φ : ∀ y, V y →L[𝕜] W y}
@@ -638,10 +656,10 @@ private theorem contMDiff_totalSpaceMap_of_smooth {Φ : ∀ y, V y →L[𝕜] W 
   exact contMDiff_totalSpaceMap (n := ∞) (by simpa using hΦ)
 
 variable (I F G) in
-/-- **A smooth bundle isomorphism induces a diffeomorphism of first-jet bundles.** If the fibre
-maps `Φ y : V y ≃L[𝕜] W y` and their inverses are smooth sections of `Hom(V, W)` and `Hom(W, V)`,
-the prolongations of `Φ` and of its inverse are mutually inverse smooth maps between the total
-spaces of `J¹V` and `J¹W`. -/
+/-- *A smooth bundle isomorphism induces a diffeomorphism of first-jet bundles.* If the fibre maps
+{lean}`fun y ↦ (Φ y : V y ≃L[𝕜] W y)` and their inverses are smooth sections of
+$`\operatorname{Hom}(V, W)` and $`\operatorname{Hom}(W, V)`, the prolongations of {lean}`Φ` and of
+its inverse are mutually inverse smooth maps between the total spaces of $`J^1V` and $`J^1W`. -/
 def totalSpaceDiffeomorph (Φ : ∀ y, V y ≃L[𝕜] W y)
     (hΦ : ContMDiff I (I.prod 𝓘(𝕜, F →L[𝕜] G)) ∞
       (fun y ↦ TotalSpace.mk' (F →L[𝕜] G) (E := fun y ↦ V y →L[𝕜] W y) y
@@ -685,7 +703,7 @@ end Diffeomorph
 section Trivial
 
 /-- For trivial bundles over a model space, the local representative of a family of fibre maps
-`φ y : F →L[𝕜] G` is `φ` itself. -/
+{lean}`fun y ↦ (φ y : F →L[𝕜] G)` is {lean}`φ` itself. -/
 @[simp]
 theorem localRep_hom_trivial (φ : E → F →L[𝕜] G) (x : E) :
     localRep 𝓘(𝕜, E) (F →L[𝕜] G)
@@ -694,10 +712,11 @@ theorem localRep_hom_trivial (φ : E → F →L[𝕜] G) (x : E) :
   ext v
   simp [localRep_apply, hom_trivializationAt_apply, ContinuousLinearMap.inCoordinates]
 
-/-- For trivial bundles over a model space, the prolongation of `φ : E → F →L[𝕜] G` sends the
-first jet `(v, A)` to `(φ x v, φ x ∘ A + dφ(x)(·) v)`. The second term records the derivative of
-the bundle morphism: for instance multiplication by `φ y = y` on the trivial line bundle over `𝕜`
-sends the jet `(1, 0)` of the constant section `1` at `x` to `(x, 1)`. -/
+/-- For trivial bundles over a model space, the prolongation of {lean}`φ : E → F →L[𝕜] G` sends the
+first jet $`(v, A)` to $`(\varphi(x)(v), \varphi(x) \circ A + d\varphi(x)(\cdot)(v))`. The second
+term records the derivative of the bundle morphism: for instance multiplication by $`\varphi y = y`
+on the trivial line bundle over {lean}`𝕜` sends the jet $`(1, 0)` of the constant section $`1` at
+{lean}`x` to $`(x, 1)`. -/
 theorem map_trivial (φ : E → F →L[𝕜] G) (x : E)
     (j : FirstJetBundle 𝓘(𝕜, E) F (Bundle.Trivial E F) x) :
     map 𝓘(𝕜, E) F G (V := Bundle.Trivial E F) (W := Bundle.Trivial E G) φ x j =

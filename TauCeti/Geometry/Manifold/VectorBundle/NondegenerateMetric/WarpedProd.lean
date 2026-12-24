@@ -8,49 +8,53 @@ module
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Warped and orthogonal products of nondegenerate metrics
 
-Given nondegenerate metrics `g₁` on `M` and `g₂` on `N` of class `C^k`, of any signatures, and a
-nowhere vanishing function `f : M → ℝ` of class `C^k`, the *warped product* `M ×_f N` carries the
-nondegenerate metric of class `C^k` which pairs tangent vectors `(v₁, v₂)` and `(w₁, w₂)` at
-`(x, y)` as
+Given nondegenerate metrics $`g_1` on $`M` and $`g_2` on $`N` of class $`C^k`, of any signatures,
+and a nowhere vanishing function $`f : M \to \mathbb{R}` of class $`C^k`, the _warped product_
+$`M \times_f N` carries the nondegenerate metric of class $`C^k` which pairs tangent vectors
+$`(v_1, v_2)` and $`(w_1, w_2)` at $`(x, y)` as
 
-`g₁ x v₁ w₁ + f(x)² g₂ y v₂ w₂`,
+$`g_1 x v_1 w_1 + f(x)^2 g_2 y v_2 w_2`,
 
-that is `π₁^* g₁ + (f ∘ π₁)² π₂^* g₂`. With `f = 1` this is the orthogonal product metric. Warped
-products with a semi-Riemannian base or fibre include the Robertson–Walker spacetimes
-`-dt² + a(t)² h`, de Sitter space `-dt² + cosh² t dx²`, the Milne universe `-dt² + t² dx²` and
-anti-de Sitter space `dx² - cosh² x dt²`.
+that is $`\pi_1^* g_1 + (f \circ \pi_1)^2 \pi_2^* g_2`. With $`f = 1` this is the orthogonal product
+metric. Warped products with a semi-Riemannian base or fibre include the Robertson–Walker spacetimes
+$`-dt^2 + a(t)^2 h`, de Sitter space $`-dt^2 + \cosh^2 t \, dx^2`, the Milne universe
+$`-dt^2 + t^2 dx^2` and anti-de Sitter space $`dx^2 - \cosh^2 x \, dt^2`.
 
-The warped product of strong metrics is strong, and in finite dimensions its signature at `(x, y)`
-is the sum of the signatures of `g₁` at `x` and `g₂` at `y`. For Riemannian metrics the
-construction is `Bundle.ContMDiffRiemannianMetric.warpedProdTangentSpace`, and for constant
-warping function `1` it is `Bundle.ContMDiffRiemannianMetric.prodTangentSpace`.
+The warped product of strong metrics is strong, and in finite dimensions its signature at $`(x, y)`
+is the sum of the signatures of $`g_1` at $`x` and $`g_2` at $`y`. For Riemannian metrics the
+construction is {name}`Bundle.ContMDiffRiemannianMetric.warpedProdTangentSpace`, and for constant
+warping function $`1` it is {name}`Bundle.ContMDiffRiemannianMetric.prodTangentSpace`.
 
 ## Main definitions
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.warpedProdTangentSpace`: the warped product of two
-  nondegenerate metrics of class `C^k` with a nowhere vanishing warping function of class `C^k`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.prodTangentSpace`: the orthogonal product of two
-  nondegenerate metrics of class `C^k`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.warpedProdTangentSpace`: the warped
+  product of two nondegenerate metrics of class $`C^k` with a nowhere vanishing warping function of
+  class $`C^k`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.prodTangentSpace`: the orthogonal product
+  of two nondegenerate metrics of class $`C^k`.
 
 ## Main results
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.warpedProdTangentSpace` and
-  `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.prodTangentSpace`: warped and orthogonal
-  products of strong metrics are strong.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_warpedProdTangentSpace` and
-  `TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_prodTangentSpace`: in finite dimensions
-  the signatures of the factors add.
-* `Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric_warpedProdTangentSpace` and
-  `Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric_prodTangentSpace`: for Riemannian
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.warpedProdTangentSpace` and
+  {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.prodTangentSpace`: warped and
+  orthogonal products of strong metrics are strong.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_warpedProdTangentSpace` and
+  {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_prodTangentSpace`: in finite
+  dimensions the signatures of the factors add.
+* {forward}`Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric_warpedProdTangentSpace` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric_prodTangentSpace`: for Riemannian
   metrics these are the Riemannian warped and orthogonal products.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press (1983),
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press (1983),
   Chapter 7, Definition 33.
 -/
 
@@ -73,10 +77,10 @@ variable
 
 /-! ### Warped products -/
 
-/-- The warped product of nondegenerate metrics `g₁` on `M` and `g₂` on `N` of class `C^k` with a
-nowhere vanishing warping function `f : M → ℝ` of class `C^k`: the nondegenerate metric of class
-`C^k` on `M × N` pairing tangent vectors `(v₁, v₂)` and `(w₁, w₂)` at `(x, y)` as
-`g₁ x v₁ w₁ + f(x)² g₂ y v₂ w₂`. -/
+/-- The warped product of nondegenerate metrics {lean}`g₁` on {lean}`M` and {lean}`g₂` on {lean}`N`
+of class $`C^k` with a nowhere vanishing warping function $`f : M \to \mathbb{R}` of class $`C^k`:
+the nondegenerate metric of class $`C^k` on $`M \times N` pairing tangent vectors $`(v_1, v_2)` and
+$`(w_1, w_2)` at $`(x, y)` as $`g_1 x v_1 w_1 + f(x)^2 g_2 y v_2 w_2`. -/
 def warpedProdTangentSpace (g₁ : ContMDiffNondegenerateMetric (I := I) (M := M) k) (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ) k f) (hf₀ : ∀ x, f x ≠ 0)
     (g₂ : ContMDiffNondegenerateMetric (I := J) (M := N) k) :
@@ -124,8 +128,8 @@ theorem IsStrong.warpedProdTangentSpace (h₁ : g₁.IsStrong) (h₂ : g₂.IsSt
     exact isInvertible_warpedProdTangentSpaceBilinear (hf₀ p.1) (h₁.isInvertible p.1)
       (h₂.isInvertible p.2)
 
-/-- In finite dimensions, the signature of a warped product at `(x, y)` is the sum of the
-signatures of the factors at `x` and at `y`. -/
+/-- In finite dimensions, the signature of a warped product at $`(x, y)` is the sum of the
+signatures of the factors at $`x` and at $`y`. -/
 @[simp]
 theorem signature_warpedProdTangentSpace [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (p : M × N) :
@@ -137,16 +141,16 @@ theorem signature_warpedProdTangentSpace [FiniteDimensional ℝ E] [FiniteDimens
 
 /-! ### Orthogonal products -/
 
-/-- The orthogonal product of nondegenerate metrics `g₁` on `M` and `g₂` on `N` of class `C^k`:
-the nondegenerate metric of class `C^k` on `M × N` pairing tangent vectors `(v₁, v₂)` and
-`(w₁, w₂)` at `(x, y)` as `g₁ x v₁ w₁ + g₂ y v₂ w₂`. It is the warped product with warping
-function `1`. -/
+/-- The orthogonal product of nondegenerate metrics {lean}`g₁` on {lean}`M` and {lean}`g₂` on
+{lean}`N` of class $`C^k`: the nondegenerate metric of class $`C^k` on $`M \times N` pairing tangent
+vectors $`(v_1, v_2)` and $`(w_1, w_2)` at $`(x, y)` as $`g_1 x v_1 w_1 + g_2 y v_2 w_2`. It is the
+warped product with warping function $`1`. -/
 def prodTangentSpace (g₁ : ContMDiffNondegenerateMetric (I := I) (M := M) k)
     (g₂ : ContMDiffNondegenerateMetric (I := J) (M := N) k) :
     ContMDiffNondegenerateMetric (I := I.prod J) (M := M × N) k :=
   g₁.warpedProdTangentSpace (fun _ ↦ 1) contMDiff_const (fun _ ↦ one_ne_zero) g₂
 
-/-- The orthogonal product is the warped product with warping function `1`. -/
+/-- The orthogonal product is the warped product with warping function $`1`. -/
 theorem prodTangentSpace_eq_warpedProdTangentSpace :
     g₁.prodTangentSpace g₂ =
       g₁.warpedProdTangentSpace (fun _ ↦ 1) contMDiff_const (fun _ ↦ one_ne_zero) g₂ :=
@@ -172,8 +176,8 @@ theorem IsStrong.prodTangentSpace (h₁ : g₁.IsStrong) (h₂ : g₂.IsStrong) 
     (g₁.prodTangentSpace g₂).IsStrong :=
   h₁.warpedProdTangentSpace contMDiff_const (fun _ ↦ one_ne_zero) h₂
 
-/-- In finite dimensions, the signature of an orthogonal product at `(x, y)` is the sum of the
-signatures of the factors at `x` and at `y`. -/
+/-- In finite dimensions, the signature of an orthogonal product at $`(x, y)` is the sum of the
+signatures of the factors at $`x` and at $`y`. -/
 @[simp]
 theorem signature_prodTangentSpace [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] (p : M × N) :
     (g₁.prodTangentSpace g₂).signature p = g₁.signature p.1 + g₂.signature p.2 :=

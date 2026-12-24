@@ -7,52 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompletelyMetrizable
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections with prescribed values on a set
 
-Let `V` be a smooth vector bundle over a manifold `M` and `S` any subset of `M`. The `C^n`
-sections of `V` vanishing at every point of `S` form a submodule
-(`ContMDiffSection.vanishingOn`), and the sections equal to a given section `s₀` at every point
-of `S` form the affine subspace through `s₀` with this direction
-(`ContMDiffSection.fixedOn`). These are the parameter spaces of perturbation arguments in which
-some data are fixed on a prescribed region, for instance a Riemannian metric kept Euclidean on
-closed balls around the critical points of a Morse function, or kept fixed on closed collars of
-the boundary, while it is perturbed elsewhere.
+Let $`V` be a smooth vector bundle over a manifold $`M` and $`S` any subset of $`M`. The $`C^n`
+sections of $`V` vanishing at every point of $`S` form a submodule
+({forward}`ContMDiffSection.vanishingOn`), and the sections equal to a given section $`s_0` at every
+point of $`S` form the affine subspace through $`s_0` with this direction
+({forward}`ContMDiffSection.fixedOn`). These are the parameter spaces of perturbation arguments in
+which some data are fixed on a prescribed region, for instance a Riemannian metric kept Euclidean on
+closed balls around the critical points of a Morse function, or kept fixed on closed collars of the
+boundary, while it is perturbed elsewhere.
 
 Evaluation at a point is continuous for the compact derivative topology
-`ContMDiffSection.frameTopology` of any covering system of smooth frames, so both are closed
-(`ContMDiffSection.isClosed_vanishingOn`, `ContMDiffSection.isClosed_fixedOn`); no hypothesis
-on `S` is needed, since the conditions are imposed pointwise. Over a Lindelöf base
-modelled on a locally compact space, with complete model fibre and finite or smooth regularity
-`n`, the section space is completely metrizable, and so is each of these closed subsets
-(`ContMDiffSection.isCompletelyMetrizableSpace_fixedOn`); in particular they are Baire spaces
-(`ContMDiffSection.baireSpace_fixedOn`), in which countable intersections of open dense subsets
-are dense.
+{name}`ContMDiffSection.frameTopology` of any covering system of smooth frames, so both are closed
+({forward}`ContMDiffSection.isClosed_vanishingOn`, {forward}`ContMDiffSection.isClosed_fixedOn`); no
+hypothesis on $`S` is needed, since the conditions are imposed pointwise. Over a Lindelöf base
+modelled on a locally compact space, with complete model fibre and finite or smooth regularity $`n`,
+the section space is completely metrizable, and so is each of these closed subsets
+({forward}`ContMDiffSection.isCompletelyMetrizableSpace_fixedOn`); in particular they are Baire
+spaces ({forward}`ContMDiffSection.baireSpace_fixedOn`), in which countable intersections of open
+dense subsets are dense.
 
 ## Main definitions
 
-* `ContMDiffSection.vanishingOn S`: the submodule of sections vanishing on `S`.
-* `ContMDiffSection.fixedOn s₀ S`: the affine subspace of sections equal to `s₀` on `S`.
+* {forward}`ContMDiffSection.vanishingOn` $`S`: the submodule of sections vanishing on $`S`.
+* {forward}`ContMDiffSection.fixedOn` s₀ $`S`: the affine subspace of sections equal to $`s_0` on
+  $`S`.
 
 ## Main results
 
-* `ContMDiffSection.direction_fixedOn`: the direction of `fixedOn s₀ S` is `vanishingOn S`.
-* `ContMDiffSection.isClosed_vanishingOn`, `ContMDiffSection.isClosed_fixedOn`: both are
-  closed in the compact derivative topology.
-* `ContMDiffSection.isClosed_supportedIn`: for closed `K`, the sections supported in `K`,
-  which are those vanishing on `Kᶜ`, form a closed subspace.
-* `ContMDiffSection.isComplete_fixedOn`: `fixedOn s₀ S` is complete for the uniform structure
-  of the section space, over a base modelled on a locally compact space, with
-  complete model fibre and finite or smooth regularity `n`.
-* `ContMDiffSection.isCompletelyMetrizableSpace_fixedOn`,
-  `ContMDiffSection.baireSpace_fixedOn`: if moreover the base is Lindelöf, `fixedOn s₀ S` is
-  completely metrizable, hence a Baire space.
+* {forward}`ContMDiffSection.direction_fixedOn`: the direction of
+  {forward}`ContMDiffSection.fixedOn` s₀ $`S` is {forward}`ContMDiffSection.vanishingOn` $`S`.
+* {forward}`ContMDiffSection.isClosed_vanishingOn`, {forward}`ContMDiffSection.isClosed_fixedOn`:
+  both are closed in the compact derivative topology.
+* {forward}`ContMDiffSection.isClosed_supportedIn`: for closed $`K`, the sections supported in $`K`,
+  which are those vanishing on $`K^c`, form a closed subspace.
+* {forward}`ContMDiffSection.isComplete_fixedOn`: {forward}`ContMDiffSection.fixedOn` s₀ $`S` is
+  complete for the uniform structure of the section space, over a base modelled on a locally compact
+  space, with complete model fibre and finite or smooth regularity $`n`.
+* {forward}`ContMDiffSection.isCompletelyMetrizableSpace_fixedOn`,
+  {forward}`ContMDiffSection.baireSpace_fixedOn`: if moreover the base is Lindelöf,
+  {forward}`ContMDiffSection.fixedOn` s₀ $`S` is completely metrizable, hence a Baire space.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §4, for the Baire property of spaces of
-  `C^r` maps.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §4, for the Baire property of spaces of
+  $`C^r` maps.
 -/
 
 public section
@@ -76,8 +81,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 section Algebra
 
 variable (I F n V) in
-/-- The `C^n` sections of `V` vanishing at every point of the set `S`: the intersection of the
-kernels of evaluation at the points of `S`. -/
+/-- The $`C^n` sections of {lean}`V` vanishing at every point of the set {lean}`S`: the intersection
+of the kernels of evaluation at the points of {lean}`S`. -/
 def vanishingOn (S : Set M) : Submodule 𝕜 Cₛ^n⟮I; F, V⟯ :=
   ⨅ x ∈ S, LinearMap.ker (evalLinearMap I F n V x)
 
@@ -99,8 +104,8 @@ theorem vanishingOn_union (S T : Set M) :
 
 /-! ### The affine subspace of sections with prescribed values on a set -/
 
-/-- The `C^n` sections of `V` equal to the section `s₀` at every point of the set `S`, an affine
-subspace with direction `vanishingOn S`. -/
+/-- The $`C^n` sections of {lean}`V` equal to the section {lean}`s₀` at every point of the set
+{lean}`S`, an affine subspace with direction {forward}`ContMDiffSection.vanishingOn` $`S`. -/
 def fixedOn (s₀ : Cₛ^n⟮I; F, V⟯) (S : Set M) : AffineSubspace 𝕜 Cₛ^n⟮I; F, V⟯ :=
   AffineSubspace.mk' s₀ (vanishingOn I F n V S)
 
@@ -174,9 +179,9 @@ theorem isClosed_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (s₀ : Cₛ^n⟮I; 
   rw [direction_fixedOn]
   exact isClosed_vanishingOn e U hU hcover S
 
-/-- **The fixed-support stages are closed.** For the compact derivative topology of a covering
-frame system, the `C^n` sections whose closed support lies in a closed set `K` form a closed
-subspace: they are the sections vanishing at every point off `K`, and point evaluations are
+/-- *The fixed-support stages are closed.* For the compact derivative topology of a covering
+frame system, the $`C^n` sections whose closed support lies in a closed set {lean}`K` form a closed
+subspace: they are the sections vanishing at every point off {lean}`K`, and point evaluations are
 continuous. -/
 theorem isClosed_supportedIn (hcover : ∀ x, ∃ i, x ∈ U i) {K : Set M} (hK : IsClosed K) :
     let _ := frameTopology (I := I) (n := n) e U hU
@@ -193,9 +198,9 @@ section Complete
 variable [IsRCLikeNormedField 𝕜] [LocallyCompactSpace E] [CompleteSpace F]
   [ENat.LEInfty n]
 
-/-- Over a base modelled on a locally compact space, with complete model fibre and
-finite or smooth regularity `n`, the sections equal to a given section on a set form a complete
-subset of the section space. -/
+/-- Over a base modelled on a locally compact space, with complete model fibre and finite or smooth
+regularity {lean}`n`, the sections equal to a given section on a set form a complete subset of the
+section space. -/
 theorem isComplete_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (s₀ : Cₛ^n⟮I; F, V⟯) (S : Set M) :
     let _ := frameUniformSpace (I := I) (n := n) e U hU
     IsComplete (fixedOn s₀ S : Set Cₛ^n⟮I; F, V⟯) := by
@@ -205,9 +210,9 @@ theorem isComplete_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (s₀ : Cₛ^n⟮I
   rw [← frameUniformSpace_toTopologicalSpace (I := I) (n := n) e U hU] at h
   exact h.isComplete
 
-/-- Over a Lindelöf base modelled on a locally compact space, with complete model
-fibre and finite or smooth regularity `n`, the sections equal to a given section on a set form a
-completely metrizable space for the compact derivative topology. -/
+/-- Over a Lindelöf base modelled on a locally compact space, with complete model fibre and finite
+or smooth regularity {lean}`n`, the sections equal to a given section on a set form a completely
+metrizable space for the compact derivative topology. -/
 theorem isCompletelyMetrizableSpace_fixedOn [LindelofSpace M] (hcover : ∀ x, ∃ i, x ∈ U i)
     (s₀ : Cₛ^n⟮I; F, V⟯) (S : Set M) :
     let _ := frameTopology (I := I) (n := n) e U hU
@@ -216,10 +221,10 @@ theorem isCompletelyMetrizableSpace_fixedOn [LindelofSpace M] (hcover : ∀ x, �
   have := isCompletelyMetrizableSpace_frameTopology (I := I) (n := n) e U hU hcover
   exact (isClosed_fixedOn (I := I) (n := n) e U hU hcover s₀ S).isCompletelyMetrizableSpace
 
-/-- **Sections with prescribed values form a Baire space.** Over a Lindelöf base
-modelled on a locally compact space, with complete model fibre and finite or smooth regularity
-`n`, the sections equal to a given section on a set form a Baire space for the compact derivative
-topology: a countable intersection of relatively open dense subsets is dense. -/
+/-- *Sections with prescribed values form a Baire space.* Over a Lindelöf base modelled on a locally
+compact space, with complete model fibre and finite or smooth regularity {lean}`n`, the sections
+equal to a given section on a set form a Baire space for the compact derivative topology: a
+countable intersection of relatively open dense subsets is dense. -/
 theorem baireSpace_fixedOn [LindelofSpace M] (hcover : ∀ x, ∃ i, x ∈ U i)
     (s₀ : Cₛ^n⟮I; F, V⟯) (S : Set M) :
     let _ := frameTopology (I := I) (n := n) e U hU

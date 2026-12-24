@@ -9,27 +9,32 @@ public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.ContinuousAlternatingMap
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariant derivative of the two-form of an endomorphism
 
-Let `V` be a Riemannian vector bundle with a metric connection `∇`, and let `A` be a section of
-`End(V)`. The bilinear form `(a, b) ↦ ⟪A a, b⟫` is a two-form on `V` exactly when `A` is
-skew-adjoint, as for an orthogonal almost complex structure `J`, whose form is the Kähler form
-`ω(a, b) = ⟪J a, b⟫`. Metric compatibility says that the covariant derivative of such a form is
-the form of the covariant derivative of `A`:
+Let $`V` be a Riemannian vector bundle with a metric connection $`\nabla`, and let $`A` be a section
+of $`\operatorname{End}(V)`. The bilinear form $`(a, b) \mapsto \langle A(a), b \rangle` is a
+two-form on $`V` exactly when $`A` is skew-adjoint, as for an orthogonal almost complex structure
+$`J`, whose form is the Kähler form $`\omega(a, b) = \langle J(a), b \rangle`. Metric compatibility
+says that the covariant derivative of such a form is the form of the covariant derivative of $`A`:
 
-`(∇_w φ)(a, b) = ⟪(∇_w A) a, b⟫`  when `φ(a, b) = ⟪A a, b⟫` near the point
+$`(\nabla_w \varphi)(a, b) = \langle (\nabla_w A)(a), b \rangle` when
+$`\varphi(a, b) = \langle A(a), b \rangle` near the point
 
-(`CovariantDerivative.IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply`), for
-the connection induced on two-forms with the flat connection on the trivial line
-(`CovariantDerivative.continuousAlternatingMap`) and the connection induced on `End(V)`
-(`CovariantDerivative.hom`). For the Kähler form of an almost Hermitian manifold and the
-Levi-Civita connection, this identifies `∇ω` with `∇J`, the intrinsic torsion of the structure.
+({forward}`CovariantDerivative.IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply`),
+for the connection induced on two-forms with the flat connection on the trivial line
+({name}`CovariantDerivative.continuousAlternatingMap`) and the connection induced on
+$`\operatorname{End}(V)` ({name}`CovariantDerivative.hom`). For the Kähler form of an almost
+Hermitian manifold and the Levi-Civita connection, this identifies $`\nabla\omega` with $`\nabla J`,
+the intrinsic torsion of the structure.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, GTM 176, Springer, 2018,
   Chapter 4 (induced connections on tensor bundles and compatibility with the metric).
 -/
 
@@ -50,9 +55,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContMDiffRiemannianBundle I 1 F V]
   {cov : CovariantDerivative I F V}
 
-/-- **The covariant derivative of the two-form of an endomorphism.** For a metric connection `∇`,
-if the two-form `φ` is `φ(a, b) = ⟪A a, b⟫` near `x` for a section `A` of `End(V)`, then at `x`
-`(∇_w φ)(a, b) = ⟪(∇_w A) a, b⟫`. -/
+/-- *The covariant derivative of the two-form of an endomorphism.* For a metric connection
+$`\nabla`, if the two-form {lean}`φ` is $`\varphi(a, b) = \langle A(a), b \rangle` near {lean}`x`
+for a section {lean}`A` of $`\operatorname{End}(V)`, then at {lean}`x`
+$`(\nabla_w \varphi)(a, b) = \langle (\nabla_w A)(a), b \rangle`. -/
 theorem IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply
     (hcov : cov.IsMetricCompatible) {A : Π x : M, V x →L[ℝ] V x} {x : M}
     (hA : MDiffAt (fun y ↦ TotalSpace.mk' (F →L[ℝ] F) (E := fun z ↦ V z →L[ℝ] V z) y (A y)) x)

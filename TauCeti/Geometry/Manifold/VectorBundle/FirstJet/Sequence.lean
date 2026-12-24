@@ -11,26 +11,30 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-jet exact sequence is smooth
 
-Let `V → M` be a vector bundle with first-jet bundle `J¹V`, which sits in the exact sequence
+Let $`V \to M` be a vector bundle with first-jet bundle $`J^1V`, which sits in the exact sequence
 
-`0 → Hom(TM, V) → J¹V → V → 0`.
+$`0 \to \operatorname{Hom}(TM, V) \to J^1V \to V \to 0`.
 
-This file shows that the projection `J¹V → V` and the inclusion `Hom(TM, V) → J¹V` are smooth maps
-of total spaces (`TauCeti.FirstJetBundle.contMDiff_totalSpace_value`,
-`TauCeti.FirstJetBundle.contMDiff_totalSpace_ofDeriv`). No connection is needed: in the first-jet
-chart at `x₀` they read `(w, A) ↦ w` and `L ↦ (0, L)`
-(`TauCeti.FirstJetBundle.trivializationAt_value`,
-`TauCeti.FirstJetBundle.trivializationAt_ofDeriv`). In particular the derivative of the projection,
-read in these charts, is `(u, w, B) ↦ (u, w)`
-(`TauCeti.FirstJetBundle.mfderiv_totalSpace_value_apply`).
+This file shows that the projection $`J^1V \to V` and the inclusion
+$`\operatorname{Hom}(TM, V) \to J^1V` are smooth maps of total spaces
+({forward}`TauCeti.FirstJetBundle.contMDiff_totalSpace_value`,
+{forward}`TauCeti.FirstJetBundle.contMDiff_totalSpace_ofDeriv`). No connection is needed: in the
+first-jet chart at $`x_0` they read $`(w, A) \mapsto w` and $`L \mapsto (0, L)`
+({forward}`TauCeti.FirstJetBundle.trivializationAt_value`,
+{forward}`TauCeti.FirstJetBundle.trivializationAt_ofDeriv`). In particular the derivative of the
+projection, read in these charts, is $`(u, w, B) \mapsto (u, w)`
+({forward}`TauCeti.FirstJetBundle.mfderiv_totalSpace_value_apply`).
 
 ## References
 
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Cambridge University Press (1989), Chapter 4.
 -/
 
@@ -52,9 +56,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle 𝕜 F V]
   [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
 
-/-- In the trivialization of `V` at `x₀`, the value of a first jet over a point `y` of the
-first-jet chart domain at `x₀` is the value coordinate of the jet in the first-jet chart at
-`x₀`. -/
+/-- In the trivialization of {lean}`V` at {lean}`x₀`, the value of a first jet over a point
+{lean}`y` of the first-jet chart domain at {lean}`x₀` is the value coordinate of the jet in the
+first-jet chart at {lean}`x₀`. -/
 theorem trivializationAt_value {x₀ y : M} (hy : y ∈ baseSet (H := H) F V x₀)
     (j : FirstJetBundle I F V y) :
     (trivializationAt F V x₀ ⟨y, value I F y j⟩).2 =
@@ -63,9 +67,10 @@ theorem trivializationAt_value {x₀ y : M} (hy : y ∈ baseSet (H := H) F V x�
     value_apply, Trivialization.coordChangeL_apply _ _
       ⟨mem_baseSet_trivializationAt F V y, ((mem_baseSet_iff F V).1 hy).1⟩]
 
-/-- In the first-jet chart at `x₀`, the first jet `ofDeriv L` of a homomorphism
-`L : T_y M → V_y`, over a point `y` of the first-jet chart domain at `x₀`, has value coordinate
-zero and derivative coordinate `L` read in the trivializations of `TM` and `V` at `x₀`. -/
+/-- In the first-jet chart at {lean}`x₀`, the first jet $`\operatorname{ofDeriv}(L)` of a
+homomorphism $`L : T_y M \to V_y`, over a point {lean}`y` of the first-jet chart domain at
+{lean}`x₀`, has value coordinate zero and derivative coordinate {lean}`L` read in the
+trivializations of $`TM` and {lean}`V` at {lean}`x₀`. -/
 theorem trivializationAt_ofDeriv [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
     {x₀ y : M} (hy : y ∈ baseSet (H := H) F V x₀)
     (L : TangentSpace I y →L[𝕜] V y) :
@@ -76,8 +81,8 @@ theorem trivializationAt_ofDeriv [∀ x, IsTopologicalAddGroup (V x)] [∀ x, Co
 
 variable {n : ℕ∞ω}
 
-/-- **The projection `J¹V → V` is smooth**: the value of first jets is a `C^n` map of total
-spaces, for every `n`. -/
+/-- *The projection $`J^1V \to V` is smooth*: the value of first jets is a $`C^n` map of total
+spaces, for every {lean}`n`. -/
 theorem contMDiff_totalSpace_value :
     ContMDiff (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) (I.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V) ↦
@@ -91,9 +96,9 @@ theorem contMDiff_totalSpace_value :
   filter_upwards [eventually_proj_mem_baseSet (H := H) F V p₀] with p hp
   exact trivializationAt_value hp p.snd
 
-/-- **The derivative of the projection `J¹V → V`.** Read in the chart of `J¹V` at a first jet `j`
-and in the chart of `V` at its value, the derivative of the value map `J¹V → V` sends a tangent
-vector `(u, w, B)` to `(u, w)`. -/
+/-- *The derivative of the projection $`J^1V \to V`.* Read in the chart of $`J^1V` at a first jet
+{lean}`j` and in the chart of {lean}`V` at its value, the derivative of the value map $`J^1V \to V`
+sends a tangent vector $`(u, w, B)` to $`(u, w)`. -/
 @[simp]
 theorem mfderiv_totalSpace_value_apply (j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V))
     (ζ : TangentSpace (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) j) :
@@ -128,8 +133,9 @@ theorem mfderiv_totalSpace_value_apply (j : TotalSpace (F × (E →L[𝕜] F)) (
     NormedSpace.fromTangentSpace_symm_apply] at h₂'
   exact Prod.ext h₁.symm h₂'.symm
 
-/-- **The inclusion `Hom(TM, V) → J¹V` is smooth**: the first jets `ofDeriv L` of homomorphisms
-form a `C^n` map of total spaces, for every `n`. -/
+/-- *The inclusion $`\operatorname{Hom}(TM, V) \to J^1V` is smooth*: the first jets
+$`\operatorname{ofDeriv}(L)` of homomorphisms form a $`C^n` map of total spaces, for every
+{lean}`n`. -/
 theorem contMDiff_totalSpace_ofDeriv [∀ x, IsTopologicalAddGroup (V x)]
     [∀ x, ContinuousSMul 𝕜 (V x)] :
     ContMDiff (I.prod 𝓘(𝕜, E →L[𝕜] F)) (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) n

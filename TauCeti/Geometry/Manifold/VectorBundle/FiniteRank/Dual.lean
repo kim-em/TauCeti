@@ -8,6 +8,9 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Dual
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and holomorphic dual cores
@@ -16,13 +19,15 @@ Dualizing a finite-rank bundle core preserves its regularity: dual transitions a
 transposes of reverse transitions, and transposition is continuous linear. Over a complex
 manifold this constructs the holomorphic dual on the existing dual-core carrier.
 
-`dualTotalSpaceDiffeomorph` identifies that construction with Mathlib's dual bundle, the
-bundle of continuous linear maps to the trivial line. Its underlying homeomorphism is
-`dualTotalSpaceHomeomorph`; in a frame it reads a dual coordinate vector as the functional
-with those coefficients. It is `𝕜`-linear on fibres (complex-linear, not conjugate-linear,
-when `𝕜 = ℂ`).
-The naturality formula `dualFiberEquiv_fiberMap_dualMap` for the underlying identification
-also describes this diffeomorphism.
+{forward (full := TauCeti.FiniteRankBundleCore.dualTotalSpaceDiffeomorph)}`dualTotalSpaceDiffeomorph`
+identifies that construction with Mathlib's dual bundle, the bundle of continuous linear maps to the
+trivial line. Its underlying homeomorphism is
+{forward (full := TauCeti.FiniteRankBundleCore.dualTotalSpaceHomeomorph)}`dualTotalSpaceHomeomorph`;
+in a frame it reads a dual coordinate vector as the functional with those coefficients. It is
+$`\mathbb{k}`-linear on fibres (complex-linear, not conjugate-linear, when
+$`\mathbb{k} = \mathbb{C}`). The naturality formula
+{name (full := TauCeti.FiniteRankBundleCore.dualFiberEquiv_fiberMap_dualMap)}`dualFiberEquiv_fiberMap_dualMap`
+for the underlying identification also describes this diffeomorphism.
 
 No regularity of the base atlas or transitions is needed for the comparison itself: its
 expression in the corresponding bundle charts is a fixed continuous linear equivalence.
@@ -30,8 +35,8 @@ The regularity instance supplies the smooth bundle structure when the original c
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, §3.
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, §3.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
 -/
 
 public section
@@ -45,7 +50,7 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [TopologicalSpace B] {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   [TopologicalSpace HB] [ChartedSpace HB B] {I : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
 
-/-- The dual of a `C^n` finite-rank core is `C^n`. For complex scalars at regularity `∞`,
+/-- The dual of a $`C^n` finite-rank core is $`C^n`. For complex scalars at regularity $`\infty`,
 this is the holomorphic dual structure on the shared dual core. -/
 instance isContMDiff_dual (A : FiniteRankBundleCore 𝕜 B) [A.core.IsContMDiff I n] :
     A.dual.core.IsContMDiff I n where
@@ -58,7 +63,7 @@ instance isContMDiff_dual (A : FiniteRankBundleCore 𝕜 B) [A.core.IsContMDiff 
         (fun _ (hx : _ ∈ A.core.baseSet i ∩ A.core.baseSet j) ↦ ⟨hx.2, hx.1⟩))
     simpa only [Function.comp_def, ContinuousLinearMap.piTransposeL_apply] using ht
 
-/-- Reading the vectors of the dual core as functionals is `C^n` on total spaces, in the
+/-- Reading the vectors of the dual core as functionals is $`C^n` on total spaces, in the
 induced dual-bundle charts. -/
 theorem contMDiff_dualFiberEquiv (A : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (I.prod 𝓘(𝕜, Fin A.dual.rank → 𝕜))
@@ -85,8 +90,8 @@ theorem contMDiff_dualFiberEquiv (A : FiniteRankBundleCore 𝕜 B) :
   exact (A.dualFiberEquiv_inCoordinates p.proj q.proj
     ((A.dual.core.mem_localTriv_source p.proj q).1 hq) q.snd)
 
-/-- The dual core and Mathlib's dual bundle are `C^n` diffeomorphic by the canonical
-`𝕜`-linear identification of each coordinate vector with a functional. -/
+/-- The dual core and Mathlib's dual bundle are $`C^n` diffeomorphic by the canonical
+{lean}`𝕜`-linear identification of each coordinate vector with a functional. -/
 noncomputable def dualTotalSpaceDiffeomorph (A : FiniteRankBundleCore 𝕜 B)
     (I : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) :
     A.dual.core.TotalSpace ≃ₘ^n⟮I.prod 𝓘(𝕜, Fin A.dual.rank → 𝕜),

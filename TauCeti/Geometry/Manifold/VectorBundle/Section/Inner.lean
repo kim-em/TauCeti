@@ -17,69 +17,80 @@ import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise inner products of sections of Riemannian bundles
 
-Let `V` be a real vector bundle over a manifold `M` whose fibres carry inner products. Two sections
-`s` and `t` of `V` have a pointwise inner product `x ↦ ⟪s x, t x⟫`. If one of them has compact
-support, so does this function, and for a continuous Riemannian bundle it is continuous, hence
-integrable for every measure that is finite on compact sets. For a `C^n` Riemannian bundle, pairing
-with a fixed `C^n` section `τ` is a map `t ↦ ⟪t, τ⟫` from `C^n` sections to `C^n` functions, linear
-over `C^n(M)` (`ContMDiffSection.innerSection`). If `V` is a complex bundle, the complex-linear
-extension `⟪s x, r x⟫_ℂ = ⟪s x, r x⟫ - i ⟪s x, i r x⟫` of `⟪s x, ·⟫` is a complex-valued `C^n`
-function (`ContMDiffSection.complexInner`, and `ContMDiffOn.extendRCLike_innerₗ_bundle` on a set),
-complex-linear in `r`
-(`ContMDiffSection.complexInnerSection`); when multiplication by `i` preserves the inner products,
-it is the Hermitian metric whose real part they are.
+Let $`V` be a real vector bundle over a manifold $`M` whose fibres carry inner products. Two
+sections $`s` and $`t` of $`V` have a pointwise inner product
+$`x \mapsto \langle s(x), t(x) \rangle`. If one of them has compact support, so does this function,
+and for a continuous Riemannian bundle it is continuous, hence integrable for every measure that is
+finite on compact sets. For a $`C^n` Riemannian bundle, pairing with a fixed $`C^n` section $`\tau`
+is a map $`t \mapsto \langle t, \tau \rangle` from $`C^n` sections to $`C^n` functions, linear over
+$`C^n(M)` ({forward}`ContMDiffSection.innerSection`). If $`V` is a complex bundle, the
+complex-linear extension
+$`\langle s(x), r(x) \rangle_{\mathbb{C}} = \langle s(x), r(x) \rangle - i \langle s(x), i r(x) \rangle`
+of $`\langle s(x), \cdot \rangle` is a complex-valued $`C^n` function
+({forward}`ContMDiffSection.complexInner`, and {forward}`ContMDiffOn.extendRCLike_innerₗ_bundle` on
+a set), complex-linear in $`r` ({forward}`ContMDiffSection.complexInnerSection`); when
+multiplication by $`i` preserves the inner products, it is the Hermitian metric whose real part they
+are.
 
-If sections `s k` form a *Parseval frame* over a set `K`, with `y = ∑ₖ ⟪s k x, y⟫_ℂ • s k x` for
-every vector `y` of every fibre over `K`, then every section `u` supported in `K` is the finite sum
-`∑ₖ ⟪s k, u⟫_ℂ • s k` of the frame sections with smooth coefficients
-(`ContMDiffSection.sum_complexInnerSection_smul_eq_of_tsupport_subset`). Finite Parseval frames
-exist over every compact set (`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame`); over a compact manifold, take
-`K = univ`.
+If sections $`s(k)` form a _Parseval frame_ over a set $`K`, with
+$`y = \sum_k \langle s(k)(x), y \rangle_{\mathbb{C}} \cdot s(k)(x)` for every vector $`y` of every
+fibre over $`K`, then every section $`u` supported in $`K` is the finite sum
+$`\sum_k \langle s(k), u \rangle_{\mathbb{C}} \cdot s(k)` of the frame sections with smooth
+coefficients ({forward}`ContMDiffSection.sum_complexInnerSection_smul_eq_of_tsupport_subset`).
+Finite Parseval frames exist over every compact set
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame")}`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`,
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame`); over a compact
+manifold, take $`K = \operatorname{univ}`.
 
 For a locally finite measure that is positive on open sets of a Hausdorff σ-compact manifold, the
-pairing `∫ ⟪s, u⟫ dμ` with compactly supported smooth sections `s` separates smooth sections
-(`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`): pairing `u` with `φ u` for compactly
-supported smooth functions `φ` shows that the continuous function `⟪u, u⟫` vanishes.
+pairing $`\int \langle s, u \rangle \, d\mu` with compactly supported smooth sections $`s` separates
+smooth sections ({forward}`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`): pairing $`u`
+with $`\varphi u` for compactly supported smooth functions $`\varphi` shows that the continuous
+function $`\langle u, u \rangle` vanishes.
 
 ## Main results
 
-* `ContMDiffSection.innerSection`: pairing with a fixed section, linear over the smooth functions.
-* `ContMDiffSection.complexInnerSection`: the complex pairing with a fixed section of a complex
-  bundle, complex-linear.
-* `ContMDiffOn.extendRCLike_innerₗ_bundle`: the complex pairing of two maps into the total space
-  that are `C^n` on a set is `C^n` on that set.
-* `Bundle.Trivialization.contMDiffOn_inner_symm_symm`: for a `C^n` Hermitian metric, the
-  Hermitian pairing `x ↦ ⟪tₓ⁻¹ v, tₓ⁻¹ v'⟫` of two frame vectors of a trivialization is `C^n` on
-  its base set.
-* `ContMDiffSection.complexInnerSection_smul_function_of_normedAlgebra`: it is linear over the
-  complex-valued `C^n` functions.
-* `ContMDiffSection.integrable_inner`: the pointwise inner product of two sections, one of which
-  has compact support, is integrable; `ContMDiff.integrable_inner_bundle` is its form for sections
-  given as functions; `ContMDiffSection.integrable_complexInnerSection` is its form for the complex
-  pairing, which then has compact support
-  (`ContMDiffSection.hasCompactSupport_complexInnerSection`).
-* `ContMDiffSection.integrable_inner_complex`: the Hermitian inner product of two sections of a
-  Hermitian bundle, one of which has compact support, is integrable.
-* `ContMDiffSection.re_integral_complexInnerSection`: the real part of `∫ ⟪s, r⟫_ℂ dμ` is
-  `∫ ⟪s, r⟫ dμ`.
-* `ContMDiffSection.eq_zero_of_integral_inner_self_eq_zero`: a compactly supported section with
-  `∫ ‖s‖² dμ = 0` vanishes.
-* `ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`: the fundamental lemma for sections,
-  a smooth section pairing to zero with every compactly supported smooth section vanishes.
-* `ContMDiffSection.eq_zero_of_integral_complexInnerSection_self_eq_zero`: a compactly supported
-  section `s` with `∫ ⟪s, s⟫_ℂ dμ = 0` vanishes, for a measure positive on nonempty open sets.
-* `ContMDiffSection.forall_integral_complexInnerSection_eq_zero_iff`: for Hermitian fibres,
+* {forward}`ContMDiffSection.innerSection`: pairing with a fixed section, linear over the smooth
+  functions.
+* {forward}`ContMDiffSection.complexInnerSection`: the complex pairing with a fixed section of a
+  complex bundle, complex-linear.
+* {forward}`ContMDiffOn.extendRCLike_innerₗ_bundle`: the complex pairing of two maps into the total
+  space that are $`C^n` on a set is $`C^n` on that set.
+* {forward}`Bundle.Trivialization.contMDiffOn_inner_symm_symm`: for a $`C^n` Hermitian metric, the
+  Hermitian pairing $`x \mapsto \langle t_x^{-1} v, t_x^{-1} v' \rangle` of two frame vectors of a
+  trivialization is $`C^n` on its base set.
+* {forward}`ContMDiffSection.complexInnerSection_smul_function_of_normedAlgebra`: it is linear over
+  the complex-valued $`C^n` functions.
+* {forward}`ContMDiffSection.integrable_inner`: the pointwise inner product of two sections, one of
+  which has compact support, is integrable; {forward}`ContMDiff.integrable_inner_bundle` is its form
+  for sections given as functions; {forward}`ContMDiffSection.integrable_complexInnerSection` is its
+  form for the complex pairing, which then has compact support
+  ({forward}`ContMDiffSection.hasCompactSupport_complexInnerSection`).
+* {forward}`ContMDiffSection.integrable_inner_complex`: the Hermitian inner product of two sections
+  of a Hermitian bundle, one of which has compact support, is integrable.
+* {forward}`ContMDiffSection.re_integral_complexInnerSection`: the real part of
+  $`\int \langle s, r \rangle_{\mathbb{C}} \, d\mu` is $`\int \langle s, r \rangle \, d\mu`.
+* {forward}`ContMDiffSection.eq_zero_of_integral_inner_self_eq_zero`: a compactly supported section
+  with $`\int \|s\|^2 \, d\mu = 0` vanishes.
+* {forward}`ContMDiffSection.eq_zero_of_forall_integral_inner_eq_zero`: the fundamental lemma for
+  sections, a smooth section pairing to zero with every compactly supported smooth section vanishes.
+* {forward}`ContMDiffSection.eq_zero_of_integral_complexInnerSection_self_eq_zero`: a compactly
+  supported section $`s` with $`\int \langle s, s \rangle_{\mathbb{C}} \, d\mu = 0` vanishes, for a
+  measure positive on nonempty open sets.
+* {forward}`ContMDiffSection.forall_integral_complexInnerSection_eq_zero_iff`: for Hermitian fibres,
   orthogonality to a complex space of sections for the complex and for the real pairing agree.
-* `ContMDiffSection.real_inner_smul_function_left_eq_real_inner_smul_function_right`: multiplication
-  by a real-valued function is symmetric for the fibre inner products.
-* `ContMDiffSection.sum_complexInnerSection_smul_eq_of_tsupport_subset`: the expansion
-  `u = ∑ₖ ⟪s k, u⟫_ℂ • s k` of a section supported in a set over which the `s k` form a Parseval
-  frame.
+* {forward}`ContMDiffSection.real_inner_smul_function_left_eq_real_inner_smul_function_right`:
+  multiplication by a real-valued function is symmetric for the fibre inner products.
+* {forward}`ContMDiffSection.sum_complexInnerSection_smul_eq_of_tsupport_subset`: the expansion
+  $`u = \sum_k \langle s(k), u \rangle_{\mathbb{C}} \cdot s(k)` of a section supported in a set over
+  which the $`s(k)` form a Parseval frame.
 -/
 
 public section
@@ -111,8 +122,9 @@ section InnerSection
 
 variable [IsContMDiffRiemannianBundle I n F V]
 
-/-- Pairing with a fixed `C^n` section `τ` of a `C^n` Riemannian bundle, `t ↦ ⟪t, τ⟫`, as a map
-from `C^n` sections to `C^n` functions, linear over the `C^n` functions. -/
+/-- Pairing with a fixed $`C^n` section {lean}`τ` of a $`C^n` Riemannian bundle,
+$`t \mapsto \langle t, \tau \rangle`, as a map from $`C^n` sections to $`C^n` functions, linear over
+the $`C^n` functions. -/
 def innerSection (τ : Cₛ^n⟮I; F, V⟯) : Cₛ^n⟮I; F, V⟯ →ₗ[C^n⟮I, M; ℝ⟯] C^n⟮I, M; ℝ⟯ where
   toFun t := ⟨fun x ↦ ⟪t x, τ x⟫, t.contMDiff.inner_bundle τ.contMDiff⟩
   -- On the right, the functions built by the anonymous constructor elaborate as subtype elements,
@@ -148,8 +160,9 @@ theorem integrable_inner [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Meas
     Integrable (fun x ↦ ⟪s x, t x⟫) μ :=
   (continuous_inner s t).integrable_of_hasCompactSupport (hasCompactSupport_inner h)
 
-/-- A compactly supported section `s` of a continuous Riemannian bundle with `∫ ‖s‖² dμ = 0`, for
-a measure that is finite on compact sets and positive on nonempty open sets, vanishes. -/
+/-- A compactly supported section {lean}`s` of a continuous Riemannian bundle with
+$`\int \|s\|^2 \, d\mu = 0`, for a measure that is finite on compact sets and positive on nonempty
+open sets, vanishes. -/
 theorem eq_zero_of_integral_inner_self_eq_zero [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure] {s : Cₛ^n⟮I; F, V⟯}
     (hs : IsCompact s.tsupport) (h : ∫ x, ⟪s x, s x⟫ ∂μ = 0) : s = 0 := by
@@ -159,9 +172,9 @@ theorem eq_zero_of_integral_inner_self_eq_zero [MeasurableSpace M] [OpensMeasura
     (hasCompactSupport_inner (.inl hs)) (fun _ ↦ real_inner_self_nonneg)
     (by simpa using hx)).ne' h
 
-/-- The pointwise inner product of two `C^n` sections of a continuous Riemannian bundle, given as
+/-- The pointwise inner product of two $`C^n` sections of a continuous Riemannian bundle, given as
 functions, one of which has compact support, is integrable for a measure that is finite on compact
-sets. This is `ContMDiffSection.integrable_inner` for sections that are not bundled. -/
+sets. This is {name}`ContMDiffSection.integrable_inner` for sections that are not bundled. -/
 theorem _root_.ContMDiff.integrable_inner_bundle [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ] {s t : Π x, V x} (hs : CMDiff n (T% s))
     (ht : CMDiff n (T% t))
@@ -170,7 +183,7 @@ theorem _root_.ContMDiff.integrable_inner_bundle [MeasurableSpace M] [OpensMeasu
   integrable_inner (s := ⟨s, hs⟩) (t := ⟨t, ht⟩)
     (by simpa only [tsupport_def, coeFn_mk] using h)
 
-/-- **The fundamental lemma for sections.** For a locally finite measure that is positive on open
+/-- *The fundamental lemma for sections.* For a locally finite measure that is positive on open
 sets of a Hausdorff σ-compact manifold, a smooth section of a continuous Riemannian bundle that
 pairs to zero with every compactly supported smooth section vanishes. -/
 theorem eq_zero_of_forall_integral_inner_eq_zero [MeasurableSpace M] [FiniteDimensional ℝ E]
@@ -207,10 +220,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, IsScalarTower ℝ ℂ (V x)] [FiberBundle F V] [VectorBundle ℝ F V] [VectorBundle ℂ F V]
   {n : ℕ∞ω} [IsContMDiffRiemannianBundle I n F V]
 
-/-- The complex pairing `x ↦ ⟪s x, r x⟫ - i ⟪s x, i r x⟫` of two maps `s` and `r` into the
-fibres of a complex bundle whose fibres carry real inner products, the complex-linear extension of
-`⟪s x, ·⟫` (`Module.Dual.extendRCLike`), is `C^n` on every set on which `s` and `r` are `C^n` as
-maps into the total space. -/
+/-- The complex pairing $`x \mapsto \langle s(x), r(x) \rangle - i \langle s(x), i r(x) \rangle` of
+two maps {lean}`s` and {lean}`r` into the fibres of a complex bundle whose fibres carry real inner
+products, the complex-linear extension of $`\langle s(x), \cdot \rangle`
+({name}`Module.Dual.extendRCLike`), is $`C^n` on every set on which {lean}`s` and {lean}`r` are
+$`C^n` as maps into the total space. -/
 theorem _root_.ContMDiffOn.extendRCLike_innerₗ_bundle {s r : Π x, V x} {U : Set M}
     (hs : ContMDiffOn I (I.prod 𝓘(ℝ, F)) n (fun x ↦ (s x : TotalSpace F V)) U)
     (hr : ContMDiffOn I (I.prod 𝓘(ℝ, F)) n (fun x ↦ (r x : TotalSpace F V)) U) :
@@ -223,11 +237,13 @@ theorem _root_.ContMDiffOn.extendRCLike_innerₗ_bundle {s r : Π x, V x} {U : S
       (Complex.ofRealCLM.contMDiff.comp_contMDiffOn h₂))).congr fun x _ ↦ ?_
   simp [TauCeti.extendRCLike_innerₗ_apply]
 
-/-- The complex pairing `x ↦ ⟪s x, r x⟫_ℂ = ⟪s x, r x⟫ - i ⟪s x, i r x⟫` of two `C^n` sections of
-a complex bundle whose fibres carry real inner products, the complex-linear extension of
-`⟪s x, ·⟫` (`Module.Dual.extendRCLike`), as a complex-valued `C^n` function. When multiplication
-by `i` preserves the inner products, it is the Hermitian metric whose real part they are
-(`TauCeti.extendRCLike_innerₗ_smul_left`, `TauCeti.conj_extendRCLike_innerₗ`). -/
+/-- The complex pairing
+$`x \mapsto \langle s(x), r(x) \rangle_{\mathbb{C}} = \langle s(x), r(x) \rangle - i \langle s(x), i r(x) \rangle`
+of two $`C^n` sections of a complex bundle whose fibres carry real inner products, the
+complex-linear extension of $`\langle s(x), \cdot \rangle` ({name}`Module.Dual.extendRCLike`), as a
+complex-valued $`C^n` function. When multiplication by $`i` preserves the inner products, it is the
+Hermitian metric whose real part they are ({name}`TauCeti.extendRCLike_innerₗ_smul_left`,
+{name}`TauCeti.conj_extendRCLike_innerₗ`). -/
 noncomputable def complexInner (s r : Cₛ^n⟮I; F, V⟯) : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ :=
   ⟨fun x ↦ Module.Dual.extendRCLike (𝕜 := ℂ) (innerₗ _ (s x)) (r x),
     contMDiffOn_univ.1 (s.contMDiff.contMDiffOn.extendRCLike_innerₗ_bundle r.contMDiff.contMDiffOn)⟩
@@ -237,9 +253,10 @@ theorem complexInner_apply (s r : Cₛ^n⟮I; F, V⟯) (x : M) :
     complexInner s r x = Module.Dual.extendRCLike (𝕜 := ℂ) (innerₗ _ (s x)) (r x) :=
   (rfl)
 
-/-- Pairing with a fixed `C^n` section `s` of a complex bundle, `r ↦ (x ↦ ⟪s x, r x⟫_ℂ)`
-(`ContMDiffSection.complexInner`), as a complex-linear map from `C^n` sections to complex-valued
-`C^n` functions. -/
+/-- Pairing with a fixed $`C^n` section {lean}`s` of a complex bundle,
+$`r \mapsto (x \mapsto \langle s(x), r(x) \rangle_{\mathbb{C}})`
+({name}`ContMDiffSection.complexInner`), as a complex-linear map from $`C^n` sections to
+complex-valued $`C^n` functions. -/
 noncomputable def complexInnerSection (s : Cₛ^n⟮I; F, V⟯) :
     Cₛ^n⟮I; F, V⟯ →ₗ[ℂ] C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯ where
   toFun := complexInner s
@@ -255,16 +272,16 @@ theorem complexInnerSection_apply (s r : Cₛ^n⟮I; F, V⟯) (x : M) :
     complexInnerSection s r x = Module.Dual.extendRCLike (𝕜 := ℂ) (innerₗ _ (s x)) (r x) :=
   (rfl)
 
-/-- The complex pairing with a fixed section is linear over the complex-valued `C^n` functions:
-`⟪s, f r⟫_ℂ = f ⟪s, r⟫_ℂ`. -/
+/-- The complex pairing with a fixed section is linear over the complex-valued $`C^n` functions:
+$`\langle s, f r \rangle_{\mathbb{C}} = f \langle s, r \rangle_{\mathbb{C}}`. -/
 theorem complexInnerSection_smul_function_of_normedAlgebra (s : Cₛ^n⟮I; F, V⟯)
     (f : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯) (r : Cₛ^n⟮I; F, V⟯) :
     complexInnerSection s (f • r) = f * complexInnerSection s r := by
   ext x
   simp [smul_apply_of_normedAlgebra]
 
-/-- The complex pairing `x ↦ ⟪s x, r x⟫_ℂ` of two sections of a complex bundle, one of which has
-compact support, has compact support. -/
+/-- The complex pairing $`x \mapsto \langle s(x), r(x) \rangle_{\mathbb{C}}` of two sections of a
+complex bundle, one of which has compact support, has compact support. -/
 theorem hasCompactSupport_complexInnerSection {s r : Cₛ^n⟮I; F, V⟯}
     (h : IsCompact s.tsupport ∨ IsCompact r.tsupport) :
     HasCompactSupport (complexInnerSection s r) := by
@@ -273,8 +290,9 @@ theorem hasCompactSupport_complexInnerSection {s r : Cₛ^n⟮I; F, V⟯}
       simp [Module.Dual.extendRCLike_apply, s.eq_zero_of_notMem_tsupport hx]
   · exact .intro' h r.isClosed_tsupport fun x hx ↦ by simp [r.eq_zero_of_notMem_tsupport hx]
 
-/-- The complex pairing `x ↦ ⟪s x, r x⟫_ℂ` of two sections of a complex bundle, one of which has
-compact support, is integrable for a measure that is finite on compact sets. -/
+/-- The complex pairing $`x \mapsto \langle s(x), r(x) \rangle_{\mathbb{C}}` of two sections of a
+complex bundle, one of which has compact support, is integrable for a measure that is finite on
+compact sets. -/
 theorem integrable_complexInnerSection [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ] {s r : Cₛ^n⟮I; F, V⟯}
     (h : IsCompact s.tsupport ∨ IsCompact r.tsupport) :
@@ -282,9 +300,9 @@ theorem integrable_complexInnerSection [MeasurableSpace M] [OpensMeasurableSpace
   (complexInnerSection s r).contMDiff.continuous.integrable_of_hasCompactSupport
     (hasCompactSupport_complexInnerSection h)
 
-/-- The real part of the integral of the complex pairing `⟪s, r⟫_ℂ`
-(`ContMDiffSection.complexInnerSection`) of two sections, one of which has compact support, is
-the integral `∫ ⟪s x, r x⟫ dμ` of the real inner products. -/
+/-- The real part of the integral of the complex pairing $`\langle s, r \rangle_{\mathbb{C}}`
+({name}`ContMDiffSection.complexInnerSection`) of two sections, one of which has compact support, is
+the integral $`\int \langle s(x), r(x) \rangle \, d\mu` of the real inner products. -/
 theorem re_integral_complexInnerSection [MeasurableSpace M] [OpensMeasurableSpace M]
     {μ : Measure M} [IsFiniteMeasureOnCompacts μ] {s r : Cₛ^n⟮I; F, V⟯}
     (h : IsCompact s.tsupport ∨ IsCompact r.tsupport) :
@@ -292,9 +310,10 @@ theorem re_integral_complexInnerSection [MeasurableSpace M] [OpensMeasurableSpac
   rw [← RCLike.re_to_complex, ← integral_re (integrable_complexInnerSection h)]
   simp [TauCeti.extendRCLike_innerₗ_apply]
 
-/-- A compactly supported section `s` with `∫ ⟪s, s⟫_ℂ dμ = 0` for the complex pairing
-(`ContMDiffSection.complexInnerSection`), for a measure that is finite on compact sets and positive
-on nonempty open sets, vanishes. -/
+/-- A compactly supported section {lean}`s` with
+$`\int \langle s, s \rangle_{\mathbb{C}} \, d\mu = 0` for the complex pairing
+({name}`ContMDiffSection.complexInnerSection`), for a measure that is finite on compact sets and
+positive on nonempty open sets, vanishes. -/
 theorem eq_zero_of_integral_complexInnerSection_self_eq_zero [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure]
     {s : Cₛ^n⟮I; F, V⟯} (hs : IsCompact s.tsupport)
@@ -304,9 +323,11 @@ theorem eq_zero_of_integral_complexInnerSection_self_eq_zero [MeasurableSpace M]
   exact eq_zero_of_integral_inner_self_eq_zero (μ := μ) hs
     (by rw [← re_integral_complexInnerSection (.inl hs), h, Complex.zero_re])
 
-/-- When multiplication by `i` preserves the inner products of the fibres, the complex pairing
-`⟪s, r⟫_ℂ` (`ContMDiffSection.complexInnerSection`) is conjugate-linear in `s`:
-`⟪c s, r⟫_ℂ = conj c ⟪s, r⟫_ℂ`. -/
+/-- When multiplication by $`i` preserves the inner products of the fibres, the complex pairing
+$`\langle s, r \rangle_{\mathbb{C}}` ({name}`ContMDiffSection.complexInnerSection`) is
+conjugate-linear in {lean}`s`:
+$`\langle c s, r \rangle_{\mathbb{C}} = \operatorname{conj}(c) \langle s, r \rangle_{\mathbb{C}}`.
+-/
 theorem complexInnerSection_smul_left
     (hV : ∀ x (v w : V x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫) (c : ℂ)
     (s r : Cₛ^n⟮I; F, V⟯) (x : M) :
@@ -314,10 +335,11 @@ theorem complexInnerSection_smul_left
   rw [complexInnerSection_apply, complexInnerSection_apply, coe_smul_of_normedAlgebra,
     Pi.smul_apply, TauCeti.extendRCLike_innerₗ_smul_left (hV x)]
 
-/-- **Real and Hermitian orthogonality to a complex space of sections.** When multiplication by `i`
-preserves the inner products of the fibres, a compactly supported section `r` satisfies
-`∫ ⟪s, r⟫_ℂ dμ = 0` for every `s` in a complex space `K` of sections exactly when it satisfies
-`∫ ⟪s x, r x⟫ dμ = 0` for every `s ∈ K`. -/
+/-- *Real and Hermitian orthogonality to a complex space of sections.* When multiplication by $`i`
+preserves the inner products of the fibres, a compactly supported section {lean}`r` satisfies
+$`\int \langle s, r \rangle_{\mathbb{C}} \, d\mu = 0` for every $`s` in a complex space {lean}`K` of
+sections exactly when it satisfies $`\int \langle s(x), r(x) \rangle \, d\mu = 0` for every
+$`s \in K`. -/
 theorem forall_integral_complexInnerSection_eq_zero_iff [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     (hV : ∀ x (v w : V x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -336,19 +358,21 @@ theorem forall_integral_complexInnerSection_eq_zero_iff [MeasurableSpace M]
   · simpa using him
 
 omit [IsContMDiffRiemannianBundle I n F V] in
-/-- Multiplication by a complex-valued function `f` with real values is symmetric for the fibre
-inner products: `⟪(f • s) x, r x⟫ = ⟪s x, (f • r) x⟫`. -/
+/-- Multiplication by a complex-valued function {lean}`f` with real values is symmetric for the
+fibre inner products: {lean}`⟪(f • s) x, r x⟫ = ⟪s x, (f • r) x⟫`. -/
 theorem real_inner_smul_function_left_eq_real_inner_smul_function_right
     {f : C^n⟮I, M; 𝓘(ℝ, ℂ), ℂ⟯} (hf : ∀ x, starRingEnd ℂ (f x) = f x) (s r : Cₛ^n⟮I; F, V⟯)
     (x : M) : ⟪(f • s) x, r x⟫ = ⟪s x, (f • r) x⟫ := by
   simp only [smul_apply_of_normedAlgebra]
   exact TauCeti.real_inner_smul_left_eq_real_inner_smul_right (hf x) _ _
 
-/-- **Expansion of sections in a local Parseval frame.** If sections `s k` satisfy
-`y = ∑ₖ ⟪s k x, y⟫_ℂ • s k x` for every vector `y` of every fibre over a set `K`, then every
-section `u` supported in `K` is the finite sum `∑ₖ ⟪s k, u⟫_ℂ • s k` of the `s k` with
-complex-valued `C^n` coefficients. Such frames exist over every compact set
-(`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`). -/
+/-- *Expansion of sections in a local Parseval frame.* If sections $`s(k)` satisfy
+$`y = \sum_k \langle s(k)(x), y \rangle_{\mathbb{C}} \cdot s(k)(x)` for every vector $`y` of every
+fibre over a set {lean}`K`, then every section {lean}`u` supported in {lean}`K` is the finite sum
+$`\sum_k \langle s(k), u \rangle_{\mathbb{C}} \cdot s(k)` of the $`s(k)` with complex-valued $`C^n`
+coefficients. Such frames exist over every compact set
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame")}`IsCompact.exists_sum_extendRCLike_innerₗ_smul_eq`).
+-/
 theorem sum_complexInnerSection_smul_eq_of_tsupport_subset {ι : Type*} [Fintype ι]
     {s : ι → Cₛ^n⟮I; F, V⟯} {K : Set M}
     (hs : ∀ x ∈ K, ∀ y : V x,
@@ -373,10 +397,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℂ (V x)] [FiberBundle F V]
   [VectorBundle ℝ F V] [VectorBundle ℂ F V] {n : ℕ∞ω}
 
-/-- The pointwise Hermitian inner product `x ↦ ⟪s x, t x⟫_ℂ` of two sections of a complex bundle
-with Hermitian fibres whose real parts form a continuous Riemannian metric, one of which has compact
-support, is integrable for a measure that is finite on compact sets. This is the Hermitian
-counterpart of `ContMDiffSection.integrable_inner`. -/
+/-- The pointwise Hermitian inner product $`x \mapsto \langle s(x), t(x) \rangle_{\mathbb{C}}` of
+two sections of a complex bundle with Hermitian fibres whose real parts form a continuous Riemannian
+metric, one of which has compact support, is integrable for a measure that is finite on compact
+sets. This is the Hermitian counterpart of {name}`ContMDiffSection.integrable_inner`. -/
 theorem integrable_inner_complex [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M}
     [IsFiniteMeasureOnCompacts μ]
     (hV : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (V x)
@@ -410,10 +434,10 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ x, InnerProductSpace ℂ (E x)] [FiberBundle F E] [VectorBundle ℂ F E] [VectorBundle ℝ F E]
   {n : WithTop ℕ∞} [ContMDiffVectorBundle n F E I]
 
-/-- **Hermitian pairings of frame vectors are `C^n`.** For a complex vector bundle `E` whose
-Hermitian metric is `C^n`, in the sense that its real part is a `C^n` Riemannian metric, the
-Hermitian pairing `x ↦ ⟪tₓ⁻¹ v, tₓ⁻¹ v'⟫` of two frame vectors of an atlas trivialization `t` is
-`C^n` on the base set of `t`. -/
+/-- *Hermitian pairings of frame vectors are $`C^n`.* For a complex vector bundle {lean}`E` whose
+Hermitian metric is $`C^n`, in the sense that its real part is a $`C^n` Riemannian metric, the
+Hermitian pairing $`x \mapsto \langle t_x^{-1} v, t_x^{-1} v' \rangle` of two frame vectors of an
+atlas trivialization {lean}`t` is $`C^n` on the base set of {lean}`t`. -/
 theorem contMDiffOn_inner_symm_symm
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle I n F E)

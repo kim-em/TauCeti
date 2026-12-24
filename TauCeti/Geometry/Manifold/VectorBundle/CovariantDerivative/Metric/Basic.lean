@@ -14,37 +14,43 @@ import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric compatibility and higher metric product rules
 
-This module characterizes metric compatibility as the vanishing of `derivMetricTensor`, without
-assuming manifold regularity
-(`CovariantDerivative.isMetricCompatible_iff_derivMetricTensor_eq_zero`).
+This module characterizes metric compatibility as the vanishing of
+{name}`CovariantDerivative.derivMetricTensor`, without assuming manifold regularity
+({forward}`CovariantDerivative.isMetricCompatible_iff_derivMetricTensor_eq_zero`).
 
 For differentiable sections with locally constant inner product, metric compatibility gives
 the skew-symmetry identity for their covariant derivatives, including orthogonality to a
 section of locally constant length.
 
 For sections whose covariant derivatives vanish, metric compatibility implies that their inner
-product has vanishing differential (`IsMetricCompatible.hasMFDerivAt_inner_of_eq_zero`,
-`IsMetricCompatible.mvfderiv_inner_eq_zero_of_cov_eq_zero`), is locally constant on open sets
-(`IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero`), and is constant on preconnected open
-sets (`IsMetricCompatible.inner_eq_of_isPreconnected_of_cov_eq_zero`).
+product has vanishing differential
+({forward (full := CovariantDerivative.IsMetricCompatible.hasMFDerivAt_inner_of_eq_zero)}`IsMetricCompatible.hasMFDerivAt_inner_of_eq_zero`,
+{forward (full := CovariantDerivative.IsMetricCompatible.mvfderiv_inner_eq_zero_of_cov_eq_zero)}`IsMetricCompatible.mvfderiv_inner_eq_zero_of_cov_eq_zero`),
+is locally constant on open sets
+({forward (full := CovariantDerivative.IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero)}`IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero`),
+and is constant on preconnected open sets
+({forward (full := CovariantDerivative.IsMetricCompatible.inner_eq_of_isPreconnected_of_cov_eq_zero)}`IsMetricCompatible.inner_eq_of_isPreconnected_of_cov_eq_zero`).
 
 It also records the twice-differentiated product rule for a metric-compatible covariant
 derivative. It supplies the second-derivative calculation used to establish curvature
 skew-adjointness and can be reused in other calculations with metric-compatible connections.
 
-It also restates metric compatibility with a bundled metric `g`, installed as the
-`RiemannianBundle` instance, in terms of the inner products of `g`
-(`Bundle.ContMDiffRiemannianMetric.isMetricCompatible_iff_inner`). This is the form in which
-connections are compared across different metrics on the same bundle.
+It also restates metric compatibility with a bundled metric $`g`, installed as the
+{forward_lean (ns := Bundle.ContMDiffRiemannianMetric)}`RiemannianBundle` instance, in terms of the
+inner products of $`g` ({forward}`Bundle.ContMDiffRiemannianMetric.isMetricCompatible_iff_inner`).
+This is the form in which connections are compared across different metrics on the same bundle.
 
-For a metric-compatible torsion-free connection `∇` on the tangent bundle, it expresses the Lie
-derivative of the metric through `∇`:
-`(𝓛_X g)(Y, Z) = ⟪∇_Y X, Z⟫ + ⟪Y, ∇_Z X⟫`
-(`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_sub_inner_mlieBracket`).
+For a metric-compatible torsion-free connection $`\nabla` on the tangent bundle, it expresses the
+Lie derivative of the metric through $`\nabla`:
+$`(\mathcal{L}_X g)(Y, Z) = \langle \nabla_Y X, Z \rangle + \langle Y, \nabla_Z X \rangle`
+({forward}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_sub_inner_mlieBracket`).
 -/
 
 public section
@@ -112,8 +118,8 @@ theorem IsMetricCompatible.inner_apply_self_eq_zero_of_eventuallyEq_const
   rw [real_inner_comm (cov σ x v) (σ x)] at h
   linarith
 
-/-- The covariant derivative of a section of unit vectors near `x` is orthogonal to that section
-for a metric-compatible connection. -/
+/-- The covariant derivative of a section of unit vectors near {lean}`x` is orthogonal to that
+section for a metric-compatible connection. -/
 theorem IsMetricCompatible.inner_apply_self_eq_zero_of_eventually_norm_eq_one
     (hcov : cov.IsMetricCompatible) {σ : Π x : M, V x} {x : M}
     (hσ : MDiffAt (T% σ) x) (hσ₁ : ∀ᶠ y in 𝓝 x, ‖σ y‖ = 1)
@@ -122,7 +128,7 @@ theorem IsMetricCompatible.inner_apply_self_eq_zero_of_eventually_norm_eq_one
     (hσ₁.mono fun y hy ↦ by simp [hy]) v
 
 /-- For a metric-compatible connection, the inner product of two sections that are differentiable
-and parallel at `x` has vanishing differential at `x`. -/
+and parallel at {lean}`x` has vanishing differential at {lean}`x`. -/
 theorem IsMetricCompatible.mvfderiv_inner_eq_zero_of_cov_eq_zero
     (hcov : cov.IsMetricCompatible) {σ τ : Π y : M, V y} {x : M}
     (hσ : MDiffAt (T% σ) x) (hτ : MDiffAt (T% τ) x)
@@ -133,7 +139,7 @@ theorem IsMetricCompatible.mvfderiv_inner_eq_zero_of_cov_eq_zero
 variable [IsManifold I 1 M]
 
 /-- For a metric-compatible connection, the inner product of two sections that are differentiable
-and parallel on an open set `U` is locally constant on `U`. -/
+and parallel on an open set {lean}`U` is locally constant on {lean}`U`. -/
 theorem IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero
     (hcov : cov.IsMetricCompatible) {σ τ : Π y : M, V y} {U : Set M} (hU : IsOpen U)
     (hσ : MDiff[U] (T% σ)) (hτ : MDiff[U] (T% τ))
@@ -148,8 +154,9 @@ theorem IsMetricCompatible.eventuallyEq_inner_const_of_cov_eq_zero
     ((hτ y hy).mdifferentiableAt (hU.mem_nhds hy))
     (hσ0 y hy) (hτ0 y hy)).mfderiv
 
-/-- **Parallel sections of a metric-compatible connection have constant inner products** on any
-preconnected open set. Neither boundarylessness nor finite dimensionality of `M` is required. -/
+/-- *Parallel sections of a metric-compatible connection have constant inner products* on any
+preconnected open set. Neither boundarylessness nor finite dimensionality of {lean}`M` is required.
+-/
 theorem IsMetricCompatible.inner_eq_of_isPreconnected_of_cov_eq_zero
     (hcov : cov.IsMetricCompatible) {σ τ : Π y : M, V y} {U : Set M}
     (hU : IsOpen U) (hUconn : IsPreconnected U)
@@ -168,7 +175,7 @@ theorem IsMetricCompatible.inner_eq_of_isPreconnected_of_cov_eq_zero
 
 variable {n : ℕ∞ω} [ContMDiffCovariantDerivative cov n]
 
-/-- The twice-differentiated metric product rule for a `C^n` metric-compatible connection. -/
+/-- The twice-differentiated metric product rule for a $`C^n` metric-compatible connection. -/
 theorem IsMetricCompatible.mvfderiv_mvfderiv_inner
     (hcov : cov.IsMetricCompatible)
     {X Y : Π x : M, TangentSpace I x} {σ τ : Π x : M, V x}
@@ -206,8 +213,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {cov : CovariantDerivative I E (fun x : M ↦ TangentSpace I x)}
 
-/-- For a metric-compatible torsion-free connection, the Lie derivative of the metric along `X`
-is `(𝓛_X g)(Y, Z) = ⟪∇_Y X, Z⟫ + ⟪Y, ∇_Z X⟫`. -/
+/-- For a metric-compatible torsion-free connection, the Lie derivative of the metric along
+{lean}`X` is
+$`(\mathcal{L}_X g)(Y, Z) = \langle \nabla_Y X, Z \rangle + \langle Y, \nabla_Z X \rangle`. -/
 theorem IsMetricCompatible.mvfderiv_inner_sub_inner_mlieBracket
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun y : M ↦ TangentSpace I y) cov)
     (ht : cov.torsion = 0) {X Y Z : Π x : M, TangentSpace I x} {x : M}
@@ -236,8 +244,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I] {n : ℕ∞ω}
 
-/-- Metric compatibility with a `C¹` bundled metric `g`, installed as the `RiemannianBundle`
-instance, written with the inner products of `g`. -/
+/-- Metric compatibility with a $`C^1` bundled metric {lean}`g`, installed as the
+{name}`RiemannianBundle` instance, written with the inner products of {lean}`g`. -/
 theorem isMetricCompatible_iff_inner (g : ContMDiffRiemannianMetric I n F V) (hn : 1 ≤ n)
     (cov : CovariantDerivative I F V) :
     (letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩;

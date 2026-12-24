@@ -13,6 +13,8 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 
+set_option doc.verso true
+
 /-!
 # Sphere bundles as smooth hypersurfaces
 
@@ -24,9 +26,9 @@ These sphere bundles describe the boundaries of normal disc neighbourhoods in su
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Corollary 5.14
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Corollary 5.14
   (regular level sets) and Theorem 6.24 (tubular neighbourhoods).
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 -/
 
 public noncomputable section
@@ -140,7 +142,7 @@ theorem contMDiff_sphereBundleEquation {n : ℕ∞ω}
       (contMDiff_id (I := I.prod 𝓘(ℝ, F)) (n := n)).inner_bundle contMDiff_id
   exact hsq.sub ((hr.comp (Bundle.contMDiff_proj (IB := I) (F := F) V)).pow 2)
 
-/-- Zero is a regular value of the sphere-bundle equation for a nowhere-zero `C¹` radius. -/
+/-- Zero is a regular value of the sphere-bundle equation for a nowhere-zero $`C^1` radius. -/
 theorem isRegularValue_sphereBundleEquation
     [IsContMDiffRiemannianBundle I 1 F V] {r : B → ℝ}
     (hr : ContMDiff I 𝓘(ℝ) 1 r) (hr0 : ∀ b, r b ≠ 0) :
@@ -157,8 +159,8 @@ variable [I.Boundaryless] [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   {n : ℕ∞ω} [IsManifold I n B] [ContMDiffVectorBundle n F V I]
   [IsContMDiffRiemannianBundle I n F V]
 
-/-- The sphere bundle with positive `C^n` radius, endowed with the regular-level atlas.
-The model has dimension `dim B + rank V - 1` (natural subtraction). Install this atlas
+/-- The sphere bundle with positive $`C^n` radius, endowed with the regular-level atlas. The model
+has dimension $`\dim B + \operatorname{rank} V - 1` (natural subtraction). Install this atlas
 locally to use the manifold and smooth embedding theorems. -/
 @[instance_reducible]
 def sphereBundleChartedSpace {r : B → ℝ} (hr : ContMDiff I 𝓘(ℝ) n r)

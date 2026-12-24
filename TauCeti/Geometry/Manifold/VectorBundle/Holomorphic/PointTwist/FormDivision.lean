@@ -13,13 +13,15 @@ import TauCeti.Geometry.Manifold.VectorBundle.CauchyRiemann.Constructions
 import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Dividing forms that vanish near a positive point twist
 
 On the complement of the twisting point the canonical section of the positive point twist
-identifies the twisted and original coefficient fibres. A `C^n` twisted form that vanishes
+identifies the twisted and original coefficient fibres. A $`C^n` twisted form that vanishes
 near the point can be divided by that canonical section, extending the quotient by zero.
-The unique `C^n` quotient preserves type `(0,1)` and has the same closed support.
+The unique $`C^n` quotient preserves type $`(0,1)` and has the same closed support.
 -/
 
 public noncomputable section
@@ -95,7 +97,7 @@ theorem pointTwistDivForm_eq_zero_iff {x z : X}
   rfl
 
 variable [IsManifold 𝓘(ℝ, ℂ) ∞ X] in
-/-- Fibrewise division preserves type `(0,1)`. -/
+/-- Fibrewise division preserves type $`(0,1)`. -/
 theorem isZeroOneForm_pointTwistDivForm {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) X}
     {x z : X} {η : TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] (pointTwistCore F E x).Fiber z}
     (hη : j.IsZeroOneForm η) : j.IsZeroOneForm (pointTwistDivForm F E x η) := by
@@ -156,7 +158,7 @@ private theorem contMDiffAt_pointTwistDivForm_of_ne {x y : X} (hy : y ≠ x)
     signedPointTwistCore_trivializationAt_of_ne hy]
   exact trivializationAt_pointTwistDiv (F := F) (E := E) (s := true) hz _
 
-/-- A `C^n` twisted form vanishing near the centre has a `C^n` canonical quotient. -/
+/-- A $`C^n` twisted form vanishing near the centre has a $`C^n` canonical quotient. -/
 def pointTwistDivSmoothForm {x : X}
     (η : Cₛ^n⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F,
       fun z : X ↦ TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] (pointTwistCore F E x).Fiber z⟯)
@@ -205,7 +207,7 @@ theorem tsupport_pointTwistDivSmoothForm {x : X}
   simp only [Set.mem_ofPred_eq, pointTwistDivSmoothForm_apply]
   exact not_congr (pointTwistDivForm_eq_zero_iff F E fun h ↦ h ▸ hη.self_of_nhds)
 
-/-- A `C^n` twisted form vanishing near the twisting point has a unique `C^n` form which
+/-- A $`C^n` twisted form vanishing near the twisting point has a unique $`C^n` form which
 multiplies by the canonical section to the input at every point. -/
 theorem existsUnique_pointTwistMul_apply_eq_of_eventually_eq_zero {x : X}
     (η : Cₛ^n⟮𝓘(ℝ, ℂ); ℂ →L[ℝ] F,

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing sections in a vector-bundle frame
 
-A field of model vectors determines a section through the inverse of an atlas trivialization.
-The section has the regularity of that field on the frame domain. For Hom bundles, this is
-the inverse coordinate conjugation, with no algebraic condition on the field. Conversely, the
-coordinates of a section in the preferred trivialization at a point have the regularity of the
-section there (`ContMDiffAt.contMDiffAt_continuousLinearMapAt_trivializationAt`), and a section
-`C^n` near the point has `C^n` coordinates near it
-(`Bundle.eventually_contMDiffAt_trivializationAt`).
+A field of model vectors determines a section through the inverse of an atlas trivialization. The
+section has the regularity of that field on the frame domain. For Hom bundles, this is the inverse
+coordinate conjugation, with no algebraic condition on the field. Conversely, the coordinates of a
+section in the preferred trivialization at a point have the regularity of the section there
+({forward}`ContMDiffAt.contMDiffAt_continuousLinearMapAt_trivializationAt`), and a section $`C^n`
+near the point has $`C^n` coordinates near it
+({forward}`Bundle.eventually_contMDiffAt_trivializationAt`).
 -/
 
 public noncomputable section
@@ -60,9 +63,10 @@ theorem contMDiff_sectionFromCoordinates (he : e.baseSet = univ) (A : M → F)
 
 end Bundle.Trivialization
 
-/-- **The coordinates of a `C^n` section are `C^n`.** If a section `s` is `C^n` at `x₀`, then its
-coordinates `x ↦ tₓ (s x)` in the preferred trivialization `t` at `x₀`, read through the linear
-maps of `t` over any field `R`, are `C^n` at `x₀`. -/
+/-- *The coordinates of a $`C^n` section are $`C^n`.* If a section {lean}`s` is $`C^n` at
+{lean}`x₀`, then its coordinates $`x \mapsto t_x(s(x))` in the preferred trivialization $`t` at
+{lean}`x₀`, read through the linear maps of $`t` over any field {lean}`R`, are $`C^n` at {lean}`x₀`.
+-/
 theorem ContMDiffAt.contMDiffAt_continuousLinearMapAt_trivializationAt {𝕜 M F : Type*}
     [NontriviallyNormedField 𝕜] [TopologicalSpace M] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, TopologicalSpace (V x)]
@@ -78,7 +82,8 @@ theorem ContMDiffAt.contMDiffAt_continuousLinearMapAt_trivializationAt {𝕜 M F
     (FiberBundle.mem_baseSet_trivializationAt' x₀)] with x hx
   exact (trivializationAt F V x₀).continuousLinearMapAt_apply_of_mem R hx _
 
-/-- A section `C^n` near `x` has a `C^n` coordinate near `x` in the trivialization at `x`. -/
+/-- A section $`C^n` near {lean}`x` has a $`C^n` coordinate near {lean}`x` in the trivialization at
+{lean}`x`. -/
 theorem Bundle.eventually_contMDiffAt_trivializationAt {𝕜 B F : Type*} [NontriviallyNormedField 𝕜]
     [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {E : B → Type*}
     [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)] [∀ x, TopologicalSpace (E x)]

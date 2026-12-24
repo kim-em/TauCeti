@@ -13,27 +13,32 @@ import Mathlib.Topology.Baire.CompleteMetrizable
 import TauCeti.Topology.VectorBundle.Trivialization
 
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic sections from finite differentiable spanning families
 
-A finite family spanning every fiber gives an actual finite-dimensional affine perturbation
-of any `C^n` section (forcing the model fiber to be finite-dimensional whenever the base is
-nonempty). Its parameter derivative is evaluation of the spanning family, so its universal
-linearization is surjective. On a finite-dimensional base manifold, native parametric
-transversality then supplies regular parameters without a topology on the space of all sections,
-provided `n ≥ max(dim(base) - rank(fiber), 0) + 1`. The global constructions use `n ≤ ∞`;
-equal-rank regular sections and negative-index zero-free sections need only `n ≥ 1`.
+A finite family spanning every fiber gives an actual finite-dimensional affine perturbation of any
+$`C^n` section (forcing the model fiber to be finite-dimensional whenever the base is nonempty). Its
+parameter derivative is evaluation of the spanning family, so its universal linearization is
+surjective. On a finite-dimensional base manifold, native parametric transversality then supplies
+regular parameters without a topology on the space of all sections, provided
+$`n \ge \max(\dim(\mathrm{base}) - \operatorname{rank}(\mathrm{fiber}), 0) + 1`. The global
+constructions use $`n \le \infty`; equal-rank regular sections and negative-index zero-free sections
+need only $`n \ge 1`.
 
-For each point where some perturbing section is nonzero, the parameters giving a nonzero value
-form an open dense set. Countable intersections give sections avoiding any prescribed countable
-set, while retaining regular, finitely many zeros when the base and fiber dimensions agree.
-On a complex base, the real theorem applies to the underlying real structure via
-`IsManifold.restrictScalars_of_ne_zero`, retaining both smoothness and regularity of the zeros.
-The examples check this on compact complex manifolds and native complex line subbundles.
+For each point where some perturbing section is nonzero, the parameters giving a nonzero value form
+an open dense set. Countable intersections give sections avoiding any prescribed countable set,
+while retaining regular, finitely many zeros when the base and fiber dimensions agree. On a complex
+base, the real theorem applies to the underlying real structure via
+{name (scope := "TauCeti.Geometry.Manifold.Complex.Analytic")}`IsManifold.restrictScalars_of_ne_zero`,
+retaining both smoothness and regularity of the zeros. The examples check this on compact complex
+manifolds and native complex line subbundles.
 
 Restriction to an open subset commutes with the affine family
-(`ContMDiffSection.affineFamily_restrict`).
+({forward}`ContMDiffSection.affineFamily_restrict`).
 
 The density and residual avoidance lemmas require only a nonzero perturbation direction at each
 avoided point. The existence results require a nontrivial model fiber, since every section of a
@@ -41,8 +46,8 @@ rank-zero bundle vanishes everywhere.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Chapter 3.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix A.3.
+* M. W. Hirsch, _Differential Topology_, Chapter 3.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix A.3.
 -/
 
 public section
@@ -65,7 +70,7 @@ variable {X H M F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {ι : Type*} [Fintype ι]
 
-/-- The affine finite-parameter perturbation of a `C^n` section by a finite `C^n` family. -/
+/-- The affine finite-parameter perturbation of a $`C^n` section by a finite $`C^n` family. -/
 noncomputable def affineFamily (s₀ : ContMDiffSection I F n V)
     (s : ι → ContMDiffSection I F n V) (a : ι → ℝ) : ContMDiffSection I F n V :=
   s₀ + ∑ i, a i • s i
@@ -87,7 +92,7 @@ theorem affineFamily_zero (s₀ : ContMDiffSection I F n V)
   ext x
   simp
 
-/-- The universal perturbation is `C^n` jointly in its base point and finite parameters. -/
+/-- The universal perturbation is $`C^n` jointly in its base point and finite parameters. -/
 theorem contMDiff_affineFamily (s₀ : ContMDiffSection I F n V)
     (s : ι → ContMDiffSection I F n V) :
     ContMDiff (I.prod 𝓘(ℝ, ι → ℝ)) (I.prod 𝓘(ℝ, F)) n
@@ -183,7 +188,7 @@ private theorem finiteDimensional_of_span [Finite ι] [Nonempty M]
 variable [Fintype ι] [FiniteDimensional ℝ X] [SecondCountableTopology M] [IsManifold 𝓘(ℝ, X) n M]
 
 /-- Over a finite-dimensional base, a finite spanning perturbation has residual regular parameters
-when its `C^n` order exceeds the positive part of the base dimension minus the fibre rank. -/
+when its $`C^n` order exceeds the positive part of the base dimension minus the fibre rank. -/
 theorem mem_residual_setOf_isRegular_affineFamily
     (s₀ : ContMDiffSection 𝓘(ℝ, X) F n V)
     (s : ι → ContMDiffSection 𝓘(ℝ, X) F n V)
@@ -214,7 +219,7 @@ theorem mem_residual_setOf_isRegular_affineFamily
     exact hn
 
 /-- Over a finite-dimensional base, a finite spanning perturbation has dense regular parameters
-when its `C^n` order exceeds the positive part of the base dimension minus the fibre rank. -/
+when its $`C^n` order exceeds the positive part of the base dimension minus the fibre rank. -/
 theorem dense_setOf_isRegular_affineFamily
     (s₀ : ContMDiffSection 𝓘(ℝ, X) F n V)
     (s : ι → ContMDiffSection 𝓘(ℝ, X) F n V)
@@ -225,9 +230,9 @@ theorem dense_setOf_isRegular_affineFamily
       (fun z ↦ affineFamily s₀ s z.2 z.1) a} :=
   dense_of_mem_residual (mem_residual_setOf_isRegular_affineFamily s₀ s hspan hn)
 
-/-- When `F` has finite dimension exceeding the finite dimension of the base `X`, zero-free
-parameters of the actual affine perturbation form a residual set: the slice index is the negative
-difference of the two dimensions. -/
+/-- When {lean}`F` has finite dimension exceeding the finite dimension of the base {lean}`X`,
+zero-free parameters of the actual affine perturbation form a residual set: the slice index is the
+negative difference of the two dimensions. -/
 theorem mem_residual_setOf_affineFamily_ne_zero
     (s₀ : ContMDiffSection 𝓘(ℝ, X) F n V)
     (s : ι → ContMDiffSection 𝓘(ℝ, X) F n V)
@@ -256,9 +261,9 @@ theorem dense_setOf_affineFamily_ne_zero
     Dense {a | ∀ x, affineFamily s₀ s a x ≠ 0} :=
   dense_of_mem_residual (mem_residual_setOf_affineFamily_ne_zero s₀ s hspan hdim hn)
 
-/-- At equal base and fiber `finrank` (hence equal finite dimensions whenever `M` is nonempty, as
-`hspan` forces `F` to be finite-dimensional), regular parameters have an actual discrete zero
-manifold, hence finitely many zeros on a compact source. -/
+/-- At equal base and fiber {name}`finrank` (hence equal finite dimensions whenever {lean}`M` is
+nonempty, as {lean}`hspan` forces {lean}`F` to be finite-dimensional), regular parameters have an
+actual discrete zero manifold, hence finitely many zeros on a compact source. -/
 theorem mem_residual_setOf_regular_and_finite_zero_affineFamily
     [CompactSpace M] [ContMDiffVectorBundle n F V 𝓘(ℝ, X)]
     (s₀ : ContMDiffSection 𝓘(ℝ, X) F n V)
@@ -299,9 +304,9 @@ variable {X M F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V 𝓘(ℝ, X)]
 
-/-- A `C^n` real vector bundle, `1 ≤ n ≤ ∞`, of finite rank exceeding the dimension of its
-compact Hausdorff base has a `C^n` nowhere-zero section. The base model `X` need not be assumed
-finite-dimensional: compactness forces this whenever the base is nonempty. -/
+/-- A $`C^n` real vector bundle, $`1 \le n \le \infty`, of finite rank exceeding the dimension of
+its compact Hausdorff base has a $`C^n` nowhere-zero section. The base model {lean}`X` need not be
+assumed finite-dimensional: compactness forces this whenever the base is nonempty. -/
 theorem exists_contMDiffSection_forall_ne_zero_of_finrank_lt [ENat.LEInfty n]
     (hdim : finrank ℝ X < finrank ℝ F)
     (hn : 1 ≤ n := by norm_num) :
@@ -316,10 +321,10 @@ theorem exists_contMDiffSection_forall_ne_zero_of_finrank_lt [ENat.LEInfty n]
   obtain ⟨a, ha⟩ := (dense_setOf_affineFamily_ne_zero 0 s hspan hdim hn).nonempty
   exact ⟨affineFamily 0 s a, ha⟩
 
-/-- A `C^n` bundle, `1 ≤ n ≤ ∞`, over a compact Hausdorff base, of rank equal to the `finrank`
-of the base model `X`, has a `C^n` section with surjective intrinsic linearization at every zero
-and finitely many zeros. The base model need not be assumed finite-dimensional: compactness
-forces this whenever the base is nonempty. -/
+/-- A $`C^n` bundle, $`1 \le n \le \infty`, over a compact Hausdorff base, of rank equal to the
+{name}`finrank` of the base model {lean}`X`, has a $`C^n` section with surjective intrinsic
+linearization at every zero and finitely many zeros. The base model need not be assumed
+finite-dimensional: compactness forces this whenever the base is nonempty. -/
 theorem exists_contMDiffSection_regular_finite_zero_of_finrank_eq [FiniteDimensional ℝ F]
     [ENat.LEInfty n]
     (hdim : finrank ℝ X = finrank ℝ F)
@@ -368,8 +373,8 @@ theorem isOpen_setOf_affineFamily_apply_ne_zero (s₀ : ContMDiffSection I F n V
   rw [hset]
   exact hc.isOpen_preimage _ isOpen_compl_singleton
 
-/-- If one perturbing section is nonzero at `x`, the parameters whose perturbed section does not
-vanish at `x` are dense: the others form a proper affine subspace. -/
+/-- If one perturbing section is nonzero at {lean}`x`, the parameters whose perturbed section does
+not vanish at {lean}`x` are dense: the others form a proper affine subspace. -/
 theorem dense_setOf_affineFamily_apply_ne_zero (s₀ : ContMDiffSection I F n V)
     (s : ι → ContMDiffSection I F n V) {x : M} (hdir : ∃ i, s i x ≠ 0) :
     Dense {a | affineFamily s₀ s a x ≠ 0} := by
@@ -420,9 +425,9 @@ variable {X M F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V 𝓘(ℝ, X)]
 
-/-- A compact `C^n` bundle, `1 ≤ n ≤ ∞`, of equal base and fibre dimensions and nontrivial
-model fibre has a `C^n` section with surjective intrinsic linearization at every zero and
-finitely many zeros, none in a prescribed countable set. -/
+/-- A compact $`C^n` bundle, $`1 \le n \le \infty`, of equal base and fibre dimensions and
+nontrivial model fibre has a $`C^n` section with surjective intrinsic linearization at every zero
+and finitely many zeros, none in a prescribed countable set. -/
 theorem exists_contMDiffSection_regular_finite_zero_forall_mem_ne_zero [ENat.LEInfty n]
     (hdim : finrank ℝ X = finrank ℝ F) {S : Set M} (hS : S.Countable)
     (hn : 1 ≤ n := by norm_num) :

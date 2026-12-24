@@ -11,64 +11,72 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Untw
 public import TauCeti.Topology.VectorBundle.Trivialization
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth line bundle is the bundle of a divisor
 
-Let `X` be a Riemann surface. For a finite list `D` of signed points `(xᵢ, sᵢ)` of `X`, the line
-bundle `𝒪(D)` (`TauCeti.divisorCore`) is the trivial bundle `X × ℂ` twisted at each `xᵢ`, by `xᵢ`
-when `sᵢ = true` and by `-xᵢ` when `sᵢ = false`; it is the line bundle of the divisor
-`Σ ±xᵢ`, of degree `TauCeti.divisorDegree D = Σ ±1`. It is a holomorphic line bundle
-(`TauCeti.divisorCore.isContMDiff`), and its underlying real bundle is smooth
-(`TauCeti.divisorCore.contMDiffVectorBundle_real`).
+Let $`X` be a Riemann surface. For a finite list $`D` of signed points $`(x_i, s_i)` of $`X`, the
+line bundle $`\mathcal{O}(D)` ({forward}`TauCeti.divisorCore`) is the trivial bundle
+$`X \times \mathbb{C}` twisted at each $`x_i`, by $`x_i` when {forward_lean}`sᵢ = true` and by
+$`-x_i` when {forward_lean}`sᵢ = false`; it is the line bundle of the divisor $`\Sigma \pm x_i`, of
+degree $`\operatorname{divisorDegree}(D) = \Sigma \pm 1`. It is a holomorphic line bundle
+({forward}`TauCeti.divisorCore.isContMDiff`), and its underlying real bundle is smooth
+({forward}`TauCeti.divisorCore.contMDiffVectorBundle_real`).
 
-This file shows that every complex line bundle `L` over a compact Riemann surface whose underlying
-real bundle is smooth is smoothly isomorphic to some `𝒪(D)`, with `deg D = c₁(L)[X]`
-(`TauCeti.exists_contMDiff_divisorCore_equiv`). The route is that of McDuff–Salamon, Theorem
-C.1.10, step 5:
+This file shows that every complex line bundle $`L` over a compact Riemann surface whose underlying
+real bundle is smooth is smoothly isomorphic to some $`\mathcal{O}(D)`, with $`\deg D = c_1(L)[X]`
+({forward}`TauCeti.exists_contMDiff_divisorCore_equiv`). The route is that of McDuff–Salamon,
+Theorem C.1.10, step 5:
 
-* `L` has a smooth section `σ` whose finitely many zeros `xᵢ` are transverse, each positive
-  (`εᵢ = false`) or negative (`εᵢ = true`) in the sense of `TauCeti.IsSignedTransverseZero`,
-  with `c₁(L)[X] = Σ (if εᵢ then -1 else 1)`
-  (`TauCeti.exists_contMDiffSection_complexEulerClass_eq_sum_sign`).
-* Twisting at a zero `x` of sign `ε` by `-x` (positive) or `x` (negative) removes that zero
-  without changing `σ` near the other zeros (`TauCeti.exists_untwist_section_of_finset`, built
-  on `TauCeti.exists_untwist_section_of_isSignedTransverseZero`), so their chart readings,
-  hence their signs, are unchanged
-  (`TauCeti.preferredChartReading_eventuallyEq_of_pointTwistDiv`).
+* $`L` has a smooth section $`\sigma` whose finitely many zeros $`x_i` are transverse, each positive
+  ({forward_lean}`εᵢ = false`) or negative ({forward_lean}`εᵢ = true`) in the sense of
+  {name}`TauCeti.IsSignedTransverseZero`, with
+  $`c_1(L)[X] = \Sigma (\text{if } \varepsilon_i \text{ then } -1 \text{ else } 1)`
+  ({name}`TauCeti.exists_contMDiffSection_complexEulerClass_eq_sum_sign`).
+* Twisting at a zero $`x` of sign $`\varepsilon` by $`-x` (positive) or $`x` (negative) removes that
+  zero without changing $`\sigma` near the other zeros
+  ({forward}`TauCeti.exists_untwist_section_of_finset`, built on
+  {name}`TauCeti.exists_untwist_section_of_isSignedTransverseZero`), so their chart readings, hence
+  their signs, are unchanged ({name}`TauCeti.preferredChartReading_eventuallyEq_of_pointTwistDiv`).
 * After all zeros are removed the section vanishes nowhere, and a line bundle with a nowhere-zero
-  smooth section is isomorphic to the trivial bundle (`TauCeti.contMDiff_lineCoord`).
-* Twisting back with the opposite signs, cancellation (`TauCeti.signedPointTwistCancelEquiv`) and
-  functoriality (`TauCeti.signedPointTwistEquiv`) of point twists give `L ≅ 𝒪(Σ ±xᵢ)`
-  (`TauCeti.exists_contMDiff_divisorCore_equiv_of_section`).
+  smooth section is isomorphic to the trivial bundle ({forward}`TauCeti.contMDiff_lineCoord`).
+* Twisting back with the opposite signs, cancellation ({name}`TauCeti.signedPointTwistCancelEquiv`)
+  and functoriality ({name}`TauCeti.signedPointTwistEquiv`) of point twists give
+  $`L \cong \mathcal{O}(\Sigma \pm x_i)`
+  ({forward}`TauCeti.exists_contMDiff_divisorCore_equiv_of_section`).
 
-The isomorphisms are families of complex linear fibre isomorphisms whose total-space maps are
-smooth for the real structures; by `TauCeti.bundleDiffeomorph` (after restricting scalars to `ℝ`)
-they are diffeomorphisms of total spaces with smooth inverses.
+The isomorphisms are families of complex linear fibre isomorphisms whose total-space maps are smooth
+for the real structures; by {name}`TauCeti.bundleDiffeomorph` (after restricting scalars to
+$`\mathbb{R}`) they are diffeomorphisms of total spaces with smooth inverses.
 
 ## Main definitions
 
-* `TauCeti.divisorCore`: the coordinate core of the line bundle `𝒪(D)` of a list of signed points.
-* `TauCeti.divisorDegree`: the degree `Σ ±1` of a list of signed points.
+* {forward}`TauCeti.divisorCore`: the coordinate core of the line bundle $`\mathcal{O}(D)` of a list
+  of signed points.
+* {forward}`TauCeti.divisorDegree`: the degree $`\Sigma \pm1` of a list of signed points.
 
 ## Main results
 
-* `TauCeti.divisorCore.isContMDiff` and `TauCeti.divisorCore.contMDiffVectorBundle_real`: `𝒪(D)`
-  is a holomorphic line bundle whose underlying real bundle is smooth.
-* `TauCeti.contMDiff_lineCoord`: a line bundle with a nowhere-zero smooth section is
+* {forward}`TauCeti.divisorCore.isContMDiff` and
+  {forward}`TauCeti.divisorCore.contMDiffVectorBundle_real`: $`\mathcal{O}(D)` is a holomorphic line
+  bundle whose underlying real bundle is smooth.
+* {forward}`TauCeti.contMDiff_lineCoord`: a line bundle with a nowhere-zero smooth section is
   isomorphic to the trivial bundle.
-* `TauCeti.exists_untwist_section_of_finset`: untwisting one of finitely many zeros.
-* `TauCeti.exists_contMDiff_divisorCore_equiv_of_section`: a smooth section whose zeros are
-  transverse, listed with their signs, gives `L ≅ 𝒪(D)`.
-* `TauCeti.exists_contMDiff_divisorCore_equiv`: every smooth complex line bundle over a compact
-  Riemann surface is isomorphic to `𝒪(D)` for a list `D` of distinct points with
-  `deg D = c₁(L)[X]`.
+* {forward}`TauCeti.exists_untwist_section_of_finset`: untwisting one of finitely many zeros.
+* {forward}`TauCeti.exists_contMDiff_divisorCore_equiv_of_section`: a smooth section whose zeros are
+  transverse, listed with their signs, gives $`L \cong \mathcal{O}(D)`.
+* {forward}`TauCeti.exists_contMDiff_divisorCore_equiv`: every smooth complex line bundle over a
+  compact Riemann surface is isomorphic to $`\mathcal{O}(D)` for a list $`D` of distinct points with
+  $`\deg D = c_1(L)[X]`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 1, Section 1
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 1, Section 1
   (divisors and line bundles).
 -/
 
@@ -85,10 +93,11 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace ℂ X]
 
 /-! ### The line bundle of a divisor -/
 
-/-- The coordinate core of the line bundle `𝒪(D)` of a list `D` of signed points: the trivial
-bundle for the empty list, and the point twist `𝒪(D)(x)` (`s = true`) or `𝒪(D)(-x)` (`s = false`)
-for `(x, s) :: D`. The trivial bundle is indexed by `X × Bool`, like the point twists, with the
-whole of `X` as every base set and identity coordinate changes. -/
+/-- The coordinate core of the line bundle $`\mathcal{O}(D)` of a list $`D` of signed points: the
+trivial bundle for the empty list, and the point twist $`\mathcal{O}(D)(x)`
+({forward_lean}`s = true`) or $`\mathcal{O}(D)(-x)` ({forward_lean}`s = false`) for $`(x, s) :: D`.
+The trivial bundle is indexed by {lean}`X × Bool`, like the point twists, with the whole of
+{lean}`X` as every base set and identity coordinate changes. -/
 def divisorCore : List (X × Bool) → VectorBundleCore ℂ X ℂ (X × Bool)
   | [] =>
     { baseSet := fun _ ↦ univ
@@ -105,8 +114,8 @@ theorem divisorCore_cons (x : X) (s : Bool) (D : List (X × Bool)) :
     divisorCore ((x, s) :: D) = signedPointTwistCore ℂ (divisorCore D).Fiber x s :=
   (rfl)
 
-/-- The degree of a list of signed points: the number of points with sign `true` minus the number
-with sign `false`. -/
+/-- The degree of a list of signed points: the number of points with sign {name}`true` minus the
+number with sign {name}`false`. -/
 def divisorDegree (D : List (X × Bool)) : ℤ :=
   (D.map fun p ↦ if p.2 then 1 else -1).sum
 
@@ -120,10 +129,10 @@ omit [TopologicalSpace X] [ChartedSpace ℂ X] in
 
 variable {n : ℕ∞ω} [IsManifold 𝓘(ℂ) n X]
 
-/-- **The line bundle of a divisor is holomorphic.** The coordinate changes of `𝒪(D)` are `C^n`
-over `𝓘(ℂ)`: those of the trivial bundle are constant, and point twists of `C^n` bundles are `C^n`
-(`TauCeti.signedPointTwistCore.isContMDiff`). For `n = ∞` this is the holomorphic structure of
-`𝒪(D)`. -/
+/-- *The line bundle of a divisor is holomorphic.* The coordinate changes of $`\mathcal{O}(D)` are
+$`C^n` over $`\mathcal{I}(\mathbb{C})`: those of the trivial bundle are constant, and point twists
+of $`C^n` bundles are $`C^n` ({name}`TauCeti.signedPointTwistCore.isContMDiff`). For $`n = \infty`
+this is the holomorphic structure of $`\mathcal{O}(D)`. -/
 instance divisorCore.isContMDiff (D : List (X × Bool)) : (divisorCore D).IsContMDiff 𝓘(ℂ) n := by
   induction D with
   | nil => exact ⟨fun _ _ ↦ contMDiffOn_const⟩
@@ -132,7 +141,8 @@ instance divisorCore.isContMDiff (D : List (X × Bool)) : (divisorCore D).IsCont
     rw [divisorCore_cons]
     exact signedPointTwistCore.isContMDiff (E := (divisorCore D).Fiber) x s
 
-/-- The fibres of `𝒪(D)` are real vector spaces, through the model fibre `ℂ`. -/
+/-- The fibres of $`\mathcal{O}(D)` are real vector spaces, through the model fibre $`\mathbb{C}`.
+-/
 instance divisorCore.moduleRealFiber (D : List (X × Bool)) (z : X) :
     Module ℝ ((divisorCore D).Fiber z) :=
   (divisorCore D).moduleFiberRestrictScalars ℝ z
@@ -145,10 +155,10 @@ local instance instVectorBundleRealDivisorCore (D : List (X × Bool)) :
     VectorBundle ℝ ℂ (divisorCore D).Fiber :=
   (divisorCore D).vectorBundleRestrictScalars ℝ
 
-/-- **The line bundle of a divisor is real smooth.** The underlying real bundle of `𝒪(D)` is a
-`C^n` vector bundle over the real manifold underlying `X`: the trivial bundle has identity
-coordinate changes, and point twists of real-`C^n` bundles are real `C^n`
-(`TauCeti.signedPointTwistCore.contMDiffVectorBundle_real`). -/
+/-- *The line bundle of a divisor is real smooth.* The underlying real bundle of $`\mathcal{O}(D)`
+is a $`C^n` vector bundle over the real manifold underlying {lean}`X`: the trivial bundle has
+identity coordinate changes, and point twists of real-$`C^n` bundles are real $`C^n`
+({name}`TauCeti.signedPointTwistCore.contMDiffVectorBundle_real`). -/
 instance divisorCore.contMDiffVectorBundle_real (D : List (X × Bool)) :
     ContMDiffVectorBundle n ℂ (divisorCore D).Fiber 𝓘(ℝ, ℂ) := by
   induction D with
@@ -172,18 +182,20 @@ local instance instVectorBundleRealDivisor : VectorBundle ℝ ℂ L :=
   VectorBundle.restrictScalars ℝ ℂ ℂ L
 
 omit [IsManifold 𝓘(ℂ) n X] in
-/-- The fibre of `𝒪(0)` at `z` is `ℂ` by definition (`VectorBundleCore.Fiber`), and every chart of
-`𝒪(0)` is the identity on it: the coordinate changes of `divisorCore []` are the identity. -/
+/-- The fibre of $`\mathcal{O}(0)` at $`z` is $`\mathbb{C}` by definition
+({name}`VectorBundleCore.Fiber`), and every chart of $`\mathcal{O}(0)` is the identity on it: the
+coordinate changes of {lean}`divisorCore (X := X) []` are the identity. -/
 theorem divisorCore_nil_trivializationAt_snd (z₀ : X) (q : TotalSpace ℂ (divisorCore []).Fiber) :
     (trivializationAt ℂ (divisorCore []).Fiber z₀ q).2 = q.snd :=
   (rfl)
 
 variable [ContMDiffVectorBundle n ℂ L 𝓘(ℝ, ℂ)]
 
-/-- **A line bundle with a nowhere-zero section is trivial.** If `σ` is a real-`C^n` section of a
-real-`C^n` complex line bundle `L` without zeros, the coordinates
-`VectorBundle.lineCoord (Module.finrank_self ℂ) (hσ₀ z)` along `σ`, as fiber isomorphisms of `L`
-with the trivial bundle `𝒪(0)`, are real `C^n` on total spaces. -/
+/-- *A line bundle with a nowhere-zero section is trivial.* If {lean}`σ` is a real-$`C^n` section of
+a real-$`C^n` complex line bundle {lean}`L` without zeros, the coordinates
+{lean}`fun z ↦ VectorBundle.lineCoord (Module.finrank_self ℂ) (hσ₀ z)` along {lean}`σ`, as fiber
+isomorphisms of {lean}`L` with the trivial bundle $`\mathcal{O}(0)`, are real $`C^n` on total
+spaces. -/
 theorem contMDiff_lineCoord {σ : ∀ z, L z}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) n fun z ↦ TotalSpace.mk' ℂ z (σ z))
     (hσ₀ : ∀ z, σ z ≠ 0) :
@@ -247,11 +259,11 @@ local instance instVectorBundleRealSignedPointTwistCoreDivisor (x : X) (s : Bool
 
 variable [T2Space X] [IsManifold 𝓘(ℂ) ∞ X] [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)]
 
-/-- **Untwisting one zero among finitely many.** Let `σ` be a smooth section of `L` whose zeros
-are `x` and the points of a finite set `S ∌ x`, with `x` transverse of sign `s`. Then the signed
-point twist `L(-x)` (`s = false`) or `L(x)` (`s = true`) has a smooth section `τ` whose zeros are
-exactly the points of `S`, and which near every point of `S` is `σ`, read in `L` through
-`pointTwistDiv`. -/
+/-- *Untwisting one zero among finitely many.* Let {lean}`σ` be a smooth section of {lean}`L` whose
+zeros are {lean}`x` and the points of a finite set {lean}`x ∉ S`, with {lean}`x` transverse of sign
+{lean}`s`. Then the signed point twist $`L(-x)` ({lean}`s = false`) or $`L(x)` ({lean}`s = true`)
+has a smooth section $`\tau` whose zeros are exactly the points of {lean}`S`, and which near every
+point of {lean}`S` is {lean}`σ`, read in {lean}`L` through {name}`pointTwistDiv`. -/
 theorem exists_untwist_section_of_finset {x : X} {S : Finset X} (hxS : x ∉ S) {σ : ∀ z, L z}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ fun z ↦ TotalSpace.mk' ℂ z (σ z))
     (hZ : ∀ z, σ z = 0 ↔ z = x ∨ z ∈ S) {s : Bool} (hx : IsSignedTransverseZero σ x s) :
@@ -276,11 +288,12 @@ theorem exists_untwist_section_of_finset {x : X} {S : Finset X} (hxS : x ∉ S) 
   · filter_upwards [hW.mem_nhds (hSW hy)] with z hz
     exact hτσ z fun hzU ↦ hUW.notMem_of_mem_left hzU hz
 
-/-- **A section with signed transverse zeros identifies a line bundle with `𝒪(D)`.** Let `σ` be a
-smooth section of `L` whose zeros are the distinct points `xᵢ` of a list `l` of pairs `(xᵢ, εᵢ)`,
-each transverse of sign `εᵢ`. Then `L` is isomorphic to `𝒪(Σ ±xᵢ)`, with `+xᵢ` at the positive
-zeros (`εᵢ = false`) and `-xᵢ` at the negative ones, by complex linear fibre isomorphisms which are
-smooth on total spaces. -/
+/-- *A section with signed transverse zeros identifies a line bundle with $`\mathcal{O}(D)`.* Let
+{lean}`σ` be a smooth section of {lean}`L` whose zeros are the distinct points $`x_i` of a list
+{lean}`l` of pairs $`(x_i, \varepsilon_i)`, each transverse of sign $`\varepsilon_i`. Then {lean}`L`
+is isomorphic to $`\mathcal{O}(\Sigma \pm x_i)`, with $`+x_i` at the positive zeros
+({forward_lean}`εᵢ = false`) and $`-x_i` at the negative ones, by complex linear fibre isomorphisms
+which are smooth on total spaces. -/
 theorem exists_contMDiff_divisorCore_equiv_of_section (l : List (X × Bool))
     (hl : (l.map Prod.fst).Nodup) {σ : ∀ z, L z}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ fun z ↦ TotalSpace.mk' ℂ z (σ z))
@@ -317,11 +330,11 @@ theorem exists_contMDiff_divisorCore_equiv_of_section (l : List (X × Bool))
     exact congrArg (TotalSpace.mk' ℂ p.proj) (ContinuousLinearEquiv.trans_apply _ _ _)
 
 open Classical in
-/-- **Every smooth line bundle is the bundle of a divisor.** Let `L` be a complex line bundle with
-fibre `ℂ` over a compact Riemann surface `X`, whose underlying real bundle is smooth. Then there is
-a list `D` of signed points of `X`, with distinct points, and complex linear fibre isomorphisms
-`L z ≃ 𝒪(D) z` which are smooth on total spaces, such that the degree of `D` is the Euler number
-`c₁(L)[X]` of `L` with its complex orientation. -/
+/-- *Every smooth line bundle is the bundle of a divisor.* Let {lean}`L` be a complex line bundle
+with fibre $`\mathbb{C}` over a compact Riemann surface {lean}`X`, whose underlying real bundle is
+smooth. Then there is a list $`D` of signed points of {lean}`X`, with distinct points, and complex
+linear fibre isomorphisms $`L z \simeq \mathcal{O}(D) z` which are smooth on total spaces, such that
+the degree of $`D` is the Euler number $`c_1(L)[X]` of {lean}`L` with its complex orientation. -/
 theorem exists_contMDiff_divisorCore_equiv [CompactSpace X] :
     ∃ (D : List (X × Bool)) (e : ∀ z, L z ≃L[ℂ] (divisorCore D).Fiber z),
       (D.map Prod.fst).Nodup ∧

@@ -8,71 +8,77 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ConnectionLaplacian
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1
 public import TauCeti.MeasureTheory.Function.LpSection.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev space `H¹` of a connection is the chart Sobolev space `H¹`
+# The Sobolev space $`H^1` of a connection is the chart Sobolev space $`H^1`
 
-Let `M` be a closed manifold modelled on `ℝⁿ` with a smooth Riemannian metric and its Riemannian
-volume `dV`, let `E` be a smooth complex vector bundle over `M` with a Hermitian metric whose real
-part is a smooth Riemannian metric, and let `∇` be a complex-linear connection on `E` which is
-metric for that real part. There are two Sobolev spaces of sections of `E` of order one:
+Let $`M` be a closed manifold modelled on $`\mathbb{R}^n` with a smooth Riemannian metric and its
+Riemannian volume $`dV`, let $`E` be a smooth complex vector bundle over $`M` with a Hermitian
+metric whose real part is a smooth Riemannian metric, and let $`\nabla` be a complex-linear
+connection on $`E` which is metric for that real part. There are two Sobolev spaces of sections of
+$`E` of order one:
 
-* the **connection space** `H¹(E)` (`CovariantDerivative.SobolevH1 ∇`), the completion of the
-  smooth sections for the norm `‖σ‖²_{H¹} = ∫ |σ|² dV + ∫ |∇σ|² dV`, a real Hilbert space with an
-  injective value map into the real space `L²(E)`;
-* the **chart space** `H¹(M; E)` (`TauCeti.sectionChartSobolevSpace`), the closure of the chart
-  and frame readings of the smooth sections in a finite sum of Bessel potential spaces `H¹(ℝⁿ)`,
-  on which the pseudodifferential operators of the bundle act.
+* the *connection space* $`H^1(E)` ({name}`CovariantDerivative.SobolevH1` of ∇), the completion of
+  the smooth sections for the norm
+  $`\|\sigma\|^2_{H^1} = \int |\sigma|^2 \, dV + \int |\nabla\sigma|^2 \, dV`, a real Hilbert space
+  with an injective value map into the real space $`L^2(E)`;
+* the *chart space* $`H^1(M; E)` ({name}`TauCeti.sectionChartSobolevSpace`), the closure of the
+  chart and frame readings of the smooth sections in a finite sum of Bessel potential spaces
+  $`H^1(\mathbb{R}^n)`, on which the pseudodifferential operators of the bundle act.
 
 This file shows that they are the same space with equivalent norms: there is a real-linear
-isomorphism of Banach spaces `H¹(E) ≃ H¹(M; E)` (`toSectionChartSobolevSpaceEquiv`, in the
-namespace `CovariantDerivative.SobolevH1`) which is the identity on smooth sections and commutes
-with the inclusions of both spaces into `L²(E)`. In particular an `L²` section is the value of an
-element of `H¹(E)` exactly when it lies in `H¹(M; E)`
-(`exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq` in the same
-namespace). This is the first-order counterpart of the identification of the domain of the form
-realization of `∇*∇` with `H²(M; E)`
-(`mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq`).
+isomorphism of Banach spaces $`H^1(E) \simeq H^1(M; E)`
+({forward (full := CovariantDerivative.SobolevH1.toSectionChartSobolevSpaceEquiv)}`toSectionChartSobolevSpaceEquiv`,
+in the namespace {name}`CovariantDerivative.SobolevH1`) which is the identity on smooth sections and
+commutes with the inclusions of both spaces into $`L^2(E)`. In particular an $`L^2` section is the
+value of an element of $`H^1(E)` exactly when it lies in $`H^1(M; E)`
+({forward (full := CovariantDerivative.SobolevH1.exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq)}`exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq`
+in the same namespace). This is the first-order counterpart of the identification of the domain of
+the form realization of $`\nabla^*\nabla` with $`H^2(M; E)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.H2")}`CovariantDerivative.mem_domain_roughLaplacian_iff_exists_sectionChartSobolevToLpSection_eq`).
 
 ## The argument
 
-Let `A` be the realization of `L = 1 + ∇*∇` in `L²(E, dV)` with domain `H²(M; E)`, a strictly
-positive self-adjoint operator with compact resolvent. On a smooth section `u`, Green's identity
-(`CovariantDerivative.SobolevH1.inner_ofSmooth_right`) gives
+Let $`A` be the realization of $`L = 1 + \nabla\cdot\nabla` in $`L^2(E, dV)` with domain
+$`H^2(M; E)`, a strictly positive self-adjoint operator with compact resolvent. On a smooth section
+$`u`, Green's identity ({name}`CovariantDerivative.SobolevH1.inner_ofSmooth_right`) gives
 
-`‖u‖²_{H¹} = ⟪u, u + ∇*∇ u⟫_{L²} = re ⟪A u, u⟫ = ‖A^{1/2} u‖²`,
+$`\|u\|^2_{H^1} = \langle u, u + \nabla^*\nabla u\rangle_{L^2} = \operatorname{re} \langle A u, u\rangle = \|A^{1/2} u\|^2`,
 
-the last step by the spectral calculus (`LinearPMap.re_inner_apply_eq_norm_posPow_half_sq`). The
-norm `‖A^{1/2} ·‖` is equivalent to the norm of `H¹(M; E)`, since the spectral power `A^{-1/2}`
-is an isomorphism of `L²(E, dV)` onto `H¹(M; E)`
-(`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow`). So the two norms are
+the last step by the spectral calculus ({name}`LinearPMap.re_inner_apply_eq_norm_posPow_half_sq`).
+The norm $`\|A^{1/2} \cdot\|` is equivalent to the norm of $`H^1(M; E)`, since the spectral power
+$`A^{-1/2}` is an isomorphism of $`L^2(E, dV)` onto $`H^1(M; E)`
+({name}`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow`). So the two norms are
 equivalent on smooth sections, which are dense in both spaces, and the identity of the smooth
-sections extends to an isomorphism (`LinearEquiv.extend`).
+sections extends to an isomorphism ({name}`LinearEquiv.extend`).
 
 ## Main definitions
 
-* `CovariantDerivative.SobolevH1.toSectionChartSobolevSpaceEquiv`: the isomorphism
-  `H¹(E) ≃ H¹(M; E)`.
+* {forward}`CovariantDerivative.SobolevH1.toSectionChartSobolevSpaceEquiv`: the isomorphism
+  $`H^1(E) \simeq H^1(M; E)`.
 
 ## Main results
 
-All in the namespace `CovariantDerivative.SobolevH1`:
+All in the namespace {name}`CovariantDerivative.SobolevH1`:
 
-* `toSectionChartSobolevSpaceEquiv_ofSmooth`,
-  `toSectionChartSobolevSpaceEquiv_symm_toSectionChartSobolevSpace`: the isomorphism and its
-  inverse are the identity on smooth sections.
-* `complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceEquiv`,
-  `toLp_toSectionChartSobolevSpaceEquiv_symm`: the isomorphism and its inverse commute with the
-  values in `L²(E)`.
-* `exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq`: the values of
-  `H¹(E)` in `L²(E)` are the elements of `H¹(M; E)`.
+* {forward (full := CovariantDerivative.SobolevH1.toSectionChartSobolevSpaceEquiv_ofSmooth)}`toSectionChartSobolevSpaceEquiv_ofSmooth`,
+  {forward (full := CovariantDerivative.SobolevH1.toSectionChartSobolevSpaceEquiv_symm_toSectionChartSobolevSpace)}`toSectionChartSobolevSpaceEquiv_symm_toSectionChartSobolevSpace`:
+  the isomorphism and its inverse are the identity on smooth sections.
+* {forward (full := CovariantDerivative.SobolevH1.complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceEquiv)}`complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceEquiv`,
+  {forward (full := CovariantDerivative.SobolevH1.toLp_toSectionChartSobolevSpaceEquiv_symm)}`toLp_toSectionChartSobolevSpaceEquiv_symm`:
+  the isomorphism and its inverse commute with the values in $`L^2(E)`.
+* {forward (full := CovariantDerivative.SobolevH1.exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq)}`exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq`:
+  the values of $`H^1(E)` in $`L^2(E)` are the elements of $`H^1(M; E)`.
 
 ## References
 
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
-  Notes **5**, AMS, 1999, Chapter 2 (Sobolev spaces of a compact manifold defined by covariant
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
+  Notes *5*, AMS, 1999, Chapter 2 (Sobolev spaces of a compact manifold defined by covariant
   derivatives, and their description in charts).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter I, §7 (Sobolev spaces on a compact manifold) and Chapter II, §10 (powers of positive
   elliptic operators and their Sobolev domains).
 -/
@@ -127,9 +133,11 @@ local instance instIsContMDiffRiemannianBundleOneTangentSpaceSectionChartSobolev
 /-! ### Smooth sections -/
 
 include hE hcov in
-/-- **The `H¹` norm of a smooth section is the quadratic form of `1 + ∇*∇`.** For a smooth section
-`u`, `‖u‖²_{H¹} = re ⟪A u, u⟫`, where `A` is the realization of `1 + ∇*∇` in `L²(E, dV)`. This is
-Green's identity `‖u‖²_{H¹} = ⟪u, u + ∇*∇ u⟫_{L²}`. -/
+/-- *The $`H^1` norm of a smooth section is the quadratic form of $`1 + \nabla\cdot\nabla`.* For a
+smooth section {lean}`u`, $`\|u\|^2_{H^1} = \operatorname{re} \langle A u, u\rangle`, where $`A` is
+the realization of $`1 + \nabla\cdot\nabla` in $`L^2(E, dV)`. This is Green's identity
+$`\|u\|^2_{H^1} = \langle u, u + \nabla^*\nabla u\rangle_{L^2}`.
+-/
 private theorem norm_ofSmooth_sq_eq_re_inner (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
     haveI := hE
@@ -159,9 +167,10 @@ private theorem norm_ofSmooth_sq_eq_re_inner (u : Cₛ^∞⟮𝓘(ℝ, Coordinat
     LinearMap.id_apply]
 
 include hJ hE hcov hψ hρψ in
-/-- **The two `H¹` norms are equivalent on smooth sections**: there is `C` with
-`‖u‖_{H¹(M; E)} ≤ C ‖u‖_{H¹(E)}` and `‖u‖_{H¹(E)} ≤ C ‖u‖_{H¹(M; E)}` for every smooth section
-`u`. Both are equivalent to `‖A^{1/2} u‖`, for the realization `A` of `1 + ∇*∇`. -/
+/-- *The two $`H^1` norms are equivalent on smooth sections*: there is $`C` with
+$`\|u\|_{H^1(M; E)} \le C \|u\|_{H^1(E)}` and $`\|u\|_{H^1(E)} \le C \|u\|_{H^1(M; E)}` for every
+smooth section $`u`. Both are equivalent to $`\|A^{1/2} u\|`, for the realization $`A` of
+$`1 + \nabla\cdot\nabla`. -/
 private theorem exists_norm_toSectionChartSobolevSpace_le_and_norm_ofSmooth_le :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
     haveI := hE
@@ -215,17 +224,19 @@ private theorem exists_norm_toSectionChartSobolevSpace_le_and_norm_ofSmooth_le :
   rw [hx, ← hnorm, hx'] at h₁ h₂
   exact ⟨h₁, h₂⟩
 
-/-! ### The isomorphism `H¹(E) ≃ H¹(M; E)` -/
+/-! ### The isomorphism $`H^1(E) \simeq H^1(M; E)` -/
 
-/-- **`H¹(E)` is the chart Sobolev space `H¹(M; E)`.** On a closed manifold modelled on `ℝⁿ` with
-a smooth Riemannian metric, let `∇` be a complex-linear connection on a Hermitian bundle `E`,
-metric for the real part of the Hermitian metric. This is the real-linear isomorphism of Banach
-spaces `H¹(E) ≃ H¹(M; E)` from the Sobolev space of `∇` onto the Sobolev space of chart and frame
-data which is the identity on smooth sections (`toSectionChartSobolevSpaceEquiv_ofSmooth`): the
-continuous extension (`LinearEquiv.extend`) of the identity of the smooth sections, dense in both
-spaces. It commutes with the inclusions of both spaces into `L²(E)`
-(`complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceEquiv`). In particular
-the norms `(∫ |σ|² dV + ∫ |∇σ|² dV)^{1/2}` and `‖σ‖_{H¹(M; E)}` are equivalent. -/
+/-- *$`H^1(E)` is the chart Sobolev space $`H^1(M; E)`.* On a closed manifold modelled on
+$`\mathbb{R}^n` with a smooth Riemannian metric, let $`\nabla` be a complex-linear connection on a
+Hermitian bundle {lean}`E`, metric for the real part of the Hermitian metric. This is the
+real-linear isomorphism of Banach spaces $`H^1(E) \simeq H^1(M; E)` from the Sobolev space of
+$`\nabla` onto the Sobolev space of chart and frame data which is the identity on smooth sections
+({forward}`toSectionChartSobolevSpaceEquiv_ofSmooth`): the continuous extension
+({name}`LinearEquiv.extend`) of the identity of the smooth sections, dense in both spaces. It
+commutes with the inclusions of both spaces into $`L^2(E)`
+({forward}`complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceEquiv`). In
+particular the norms $`\left(\int |\sigma|^2 \, dV + \int |\nabla\sigma|^2 \, dV\right)^{1/2}` and
+$`\|\sigma\|_{H^1(M; E)}` are equivalent. -/
 def toSectionChartSobolevSpaceEquiv :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
     haveI := hE
@@ -244,7 +255,7 @@ def toSectionChartSobolevSpaceEquiv :
     (sectionChartReading he ψ t ρ hρ b 1).denseRange_toRangeClosure
     ⟨hC.choose, fun u ↦ (hC.choose_spec u).2⟩
 
-/-- The isomorphism `H¹(E) ≃ H¹(M; E)` is the identity on smooth sections. -/
+/-- The isomorphism $`H^1(E) \simeq H^1(M; E)` is the identity on smooth sections. -/
 @[simp]
 theorem toSectionChartSobolevSpaceEquiv_ofSmooth (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -260,7 +271,7 @@ theorem toSectionChartSobolevSpaceEquiv_ofSmooth (u : Cₛ^∞⟮𝓘(ℝ, Coord
   unfold toSectionChartSobolevSpaceEquiv
   exact LinearEquiv.extend_eq _ _ _ _ _ _ _ u
 
-/-- The inverse of the isomorphism `H¹(E) ≃ H¹(M; E)` is the identity on smooth sections. -/
+/-- The inverse of the isomorphism $`H^1(E) \simeq H^1(M; E)` is the identity on smooth sections. -/
 @[simp]
 theorem toSectionChartSobolevSpaceEquiv_symm_toSectionChartSobolevSpace
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -276,9 +287,9 @@ theorem toSectionChartSobolevSpaceEquiv_symm_toSectionChartSobolevSpace
     (IB := 𝓘(ℝ, CoordinateSpace n)) (n := ∞) (F := V) (V := E)
   rw [ContinuousLinearEquiv.symm_apply_eq, toSectionChartSobolevSpaceEquiv_ofSmooth]
 
-/-- **The isomorphism `H¹(E) ≃ H¹(M; E)` commutes with the values in `L²(E)`**: the value in the
-real space `L²(E)` of `w ∈ H¹(E)` is the image in the complex space `L²(E)` of the corresponding
-element of `H¹(M; E)`. -/
+/-- *The isomorphism $`H^1(E) \simeq H^1(M; E)` commutes with the values in $`L^2(E)`*: the value in
+the real space $`L^2(E)` of $`w \in H^1(E)` is the image in the complex space $`L^2(E)` of the
+corresponding element of $`H^1(M; E)`. -/
 @[simp]
 theorem complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceEquiv :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -297,9 +308,9 @@ theorem complexToReal_sectionChartSobolevToLpSection_toSectionChartSobolevSpaceE
   rw [toSectionChartSobolevSpaceEquiv_ofSmooth,
     sectionChartSobolevToLpSection_toSectionChartSobolevSpace, toLp_ofSmooth_eq_complexToReal hE]
 
-/-- **The inverse of the isomorphism `H¹(E) ≃ H¹(M; E)` commutes with the values in `L²(E)`**:
-the value in the real space `L²(E)` of the element of `H¹(E)` corresponding to `x ∈ H¹(M; E)` is
-the image of `x` in the complex space `L²(E)`. -/
+/-- *The inverse of the isomorphism $`H^1(E) \simeq H^1(M; E)` commutes with the values in
+$`L^2(E)`*: the value in the real space $`L^2(E)` of the element of $`H^1(E)` corresponding to
+$`x \in H^1(M; E)` is the image of {lean}`x` in the complex space $`L^2(E)`. -/
 @[simp]
 theorem toLp_toSectionChartSobolevSpaceEquiv_symm :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -320,11 +331,11 @@ theorem toLp_toSectionChartSobolevSpaceEquiv_symm :
     t ρ hρ b hψ hρψ, ContinuousLinearEquiv.apply_symm_apply]
 
 include hJ hE hcov in
-/-- **The values of `H¹(E)` in `L²(E)` are the elements of `H¹(M; E)`.** On a closed manifold
-modelled on `ℝⁿ` with a smooth Riemannian metric, for a complex-linear connection `∇` on a
-Hermitian bundle `E`, metric for the real part of the Hermitian metric, an `L²` section is the
-value of an element of the Sobolev space `H¹(E)` of `∇` exactly when it lies in the Sobolev space
-`H¹(M; E)` of chart and frame data. -/
+/-- *The values of $`H^1(E)` in $`L^2(E)` are the elements of $`H^1(M; E)`.* On a closed manifold
+modelled on $`\mathbb{R}^n` with a smooth Riemannian metric, for a complex-linear connection
+$`\nabla` on a Hermitian bundle {lean}`E`, metric for the real part of the Hermitian metric, an
+$`L^2` section is the value of an element of the Sobolev space $`H^1(E)` of $`\nabla` exactly when
+it lies in the Sobolev space $`H^1(M; E)` of chart and frame data. -/
 theorem exists_toLp_eq_complexToReal_iff_exists_sectionChartSobolevToLpSection_eq
     {f : LpSection ℂ V E 2 (riemannianVolume 𝓘(ℝ, CoordinateSpace n) M)} :
     letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)

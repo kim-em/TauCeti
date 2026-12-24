@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Riemannian.Basic
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # Continuous chart Gram coefficients for metric families
 
@@ -19,7 +21,7 @@ both the Riesz representation of differentials and the contraction of Hessians.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, Chapter 3.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

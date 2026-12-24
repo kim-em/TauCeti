@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.WithSeminorms
 
+set_option doc.verso true
+
 /-!
 # Continuous linear maps on smooth sections have compact support
 
 All compact frame-coordinate derivative seminorms generate
-`ContMDiffSection.frameTopology` (`ContMDiffSection.withSeminorms_frameSeminormFamily`).
-Consequently Mathlib's `WithSeminorms` continuity criteria bound every continuous linear map
+{name}`ContMDiffSection.frameTopology` ({name}`ContMDiffSection.withSeminorms_frameSeminormFamily`).
+Consequently Mathlib's {name}`WithSeminorms` continuity criteria bound every continuous linear map
 from sections to a normed space by finitely many of these seminorms. Since each seminorm only
 sees a section near a compact subset of the base, such a map vanishes on every section which is
 zero near one fixed compact subset of the base. This is the support part of the
@@ -21,7 +23,7 @@ distributions.
 
 ## References
 
-* L. Schwartz, *Théorie des distributions*, Chapter III, §7, Theorem XXV.
+* L. Schwartz, _Théorie des distributions_, Chapter III, §7, Theorem XXV.
 -/
 
 public section
@@ -71,7 +73,7 @@ private theorem frameSeminormFamily_eq_zero
   rw [frameSeminormFamily_apply]
   exact (e i).chartDerivativeSeminorm_eq_zero_of_eventuallyEq_zero (hU i) x K m hm hs
 
-/-- **Continuous linear maps on smooth sections have compact support.** A linear map from
+/-- *Continuous linear maps on smooth sections have compact support.* A linear map from
 sections to a normed space which is continuous for the compact derivative frame topology
 vanishes on every section which is zero near one fixed compact subset of the base. Neither a
 covering nor countability of the frame system is needed. -/

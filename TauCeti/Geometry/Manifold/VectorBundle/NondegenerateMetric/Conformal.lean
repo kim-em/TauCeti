@@ -11,13 +11,16 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signatu
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Conformal
 public import TauCeti.LinearAlgebra.QuadraticForm.Signature
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal change of a nondegenerate metric
 
-Multiplying a nondegenerate metric `g` of class `C^k` by a nowhere vanishing function `f` of
-class `C^k` gives another nondegenerate metric `f • g` of class `C^k`. For the factor `e^{2u}`
-with `u` of class `C^k` this is the conformal change `e^{2u} g`.
+Multiplying a nondegenerate metric $`g` of class $`C^k` by a nowhere vanishing function $`f` of
+class $`C^k` gives another nondegenerate metric $`f \cdot g` of class $`C^k`. For the factor
+$`e^{2u}` with $`u` of class $`C^k` this is the conformal change $`e^{2u} g`.
 
 A positive factor keeps the signature at every point, and a negative factor exchanges the
 positive and negative inertia indices. Every nonzero factor keeps strongness. Rescaling is
@@ -27,20 +30,35 @@ rescaling of the nondegenerate metric.
 
 ## Main definitions
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.rescale`: the metric `f • g` for a nowhere
-  vanishing function `f` of class `C^k`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.conformal`: the conformal change `e^{2u} g`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.rescale`: the metric $`f \cdot g` for a
+  nowhere vanishing function $`f` of class $`C^k`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.conformal`: the conformal change
+  $`e^{2u} g`.
 
 ## Main results
 
-* `rescale_one`, `rescale_rescale`, `rescale_inv_rescale`, `rescale_rescale_inv`: the action laws
-  of rescaling.
-* `conformal_zero`, `conformal_conformal`: the action laws of the conformal change.
-* `ofLE_rescale`, `ofLE_conformal`: compatibility with lowering the regularity.
-* `signature_rescale_apply_of_pos`, `signature_rescale_apply_of_neg`: signatures at a point.
-* `signature_rescale_of_pos`, `signature_rescale_of_neg`, `signature_conformal`: signatures.
-* `isStrong_rescale_iff`, `isStrong_conformal_iff`: strongness.
-* `Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric_rescale`: compatibility with the
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.rescale_one)}`rescale_one`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.rescale_rescale)}`rescale_rescale`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.rescale_inv_rescale)}`rescale_inv_rescale`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.rescale_rescale_inv)}`rescale_rescale_inv`:
+  the action laws of rescaling.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.conformal_zero)}`conformal_zero`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.conformal_conformal)}`conformal_conformal`:
+  the action laws of the conformal change.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.ofLE_rescale)}`ofLE_rescale`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.ofLE_conformal)}`ofLE_conformal`:
+  compatibility with lowering the regularity.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_rescale_apply_of_pos)}`signature_rescale_apply_of_pos`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_rescale_apply_of_neg)}`signature_rescale_apply_of_neg`:
+  signatures at a point.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_rescale_of_pos)}`signature_rescale_of_pos`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_rescale_of_neg)}`signature_rescale_of_neg`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_conformal)}`signature_conformal`:
+  signatures.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isStrong_rescale_iff)}`isStrong_rescale_iff`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isStrong_conformal_iff)}`isStrong_conformal_iff`:
+  strongness.
+* {forward}`Bundle.ContMDiffRiemannianMetric.toNondegenerateMetric_rescale`: compatibility with the
   rescaling of Riemannian metrics.
 -/
 
@@ -61,8 +79,8 @@ namespace ContMDiffNondegenerateMetric
 
 variable (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
 
-/-- The nondegenerate metric `f • g` obtained by multiplying a nondegenerate metric `g` of class
-`C^k` by a nowhere vanishing function `f` of class `C^k`. -/
+/-- The nondegenerate metric $`f \cdot g` obtained by multiplying a nondegenerate metric {lean}`g`
+of class $`C^k` by a nowhere vanishing function {lean}`f` of class $`C^k`. -/
 def rescale (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0) :
     ContMDiffNondegenerateMetric (I := I) (M := M) k where
   toContMDiffSection := ⟨fun x ↦ f x • g x, hf.smul_section g.contMDiff⟩
@@ -76,23 +94,26 @@ def rescale (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x �
     · simpa using hv w
     · simpa [g.apply_comm x w v] using hw v
 
-/-- The rescaled metric `f • g` is `f x` times `g` in the tangent space at `x`. -/
+/-- The rescaled metric $`f \cdot g` is {lean}`f x` times {lean}`g` in the tangent space at
+{lean}`x`. -/
 @[simp]
 theorem rescale_apply (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0) (x : M)
     (v w : TangentSpace I x) : g.rescale f hf hf0 x v w = f x * g x v w :=
   (rfl)
 
-/-- The bilinear form of the rescaled metric `f • g` at `x` is `f x` times that of `g`. -/
+/-- The bilinear form of the rescaled metric $`f \cdot g` at {lean}`x` is {lean}`f x` times that of
+{lean}`g`. -/
 theorem rescale_apply_eq_smul (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0)
     (x : M) : g.rescale f hf hf0 x = f x • g x :=
   (rfl)
 
-/-- Rescaling by the constant function `1` does not change the metric. -/
+/-- Rescaling by the constant function $`1` does not change the metric. -/
 @[simp]
 theorem rescale_one : g.rescale (fun _ ↦ 1) contMDiff_const (fun _ ↦ one_ne_zero) = g :=
   ext fun x v w ↦ by simp
 
-/-- Rescaling `f • g` by `h` is rescaling `g` by the product `h f`. -/
+/-- Rescaling $`f \cdot g` by {lean}`h` is rescaling {lean}`g` by the product
+{lean}`fun x ↦ h x * f x`. -/
 @[simp]
 theorem rescale_rescale {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0)
     {h : M → ℝ} (hh : ContMDiff I 𝓘(ℝ) k h) (hh0 : ∀ x, h x ≠ 0) :
@@ -100,13 +121,13 @@ theorem rescale_rescale {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : 
       g.rescale (fun x ↦ h x * f x) (hh.mul hf) (fun x ↦ mul_ne_zero (hh0 x) (hf0 x)) :=
   ext fun x v w ↦ by simp [mul_assoc]
 
-/-- Rescaling `f • g` by `f⁻¹` gives back `g`. -/
+/-- Rescaling $`f \cdot g` by $`f^{-1}` gives back {lean}`g`. -/
 theorem rescale_inv_rescale {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0) :
     (g.rescale f hf hf0).rescale (fun x ↦ (f x)⁻¹) (hf.inv₀ hf0)
       (fun x ↦ inv_ne_zero (hf0 x)) = g :=
   ext fun x v w ↦ by simp [inv_mul_cancel₀ (hf0 x)]
 
-/-- Rescaling `f⁻¹ • g` by `f` gives back `g`. -/
+/-- Rescaling $`f^{-1} \cdot g` by {lean}`f` gives back {lean}`g`. -/
 theorem rescale_rescale_inv {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0) :
     (g.rescale (fun x ↦ (f x)⁻¹) (hf.inv₀ hf0) (fun x ↦ inv_ne_zero (hf0 x))).rescale f hf
       hf0 = g :=
@@ -118,7 +139,8 @@ theorem ofLE_rescale {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀
     (g.rescale f hf hf0).ofLE hlk = (g.ofLE hlk).rescale f (hf.of_le hlk) hf0 :=
   ext fun _ _ _ ↦ by simp
 
-/-- The quadratic form of the rescaled metric at `x` is `f x` times that of `g`. -/
+/-- The quadratic form of the rescaled metric at {lean}`x` is {lean}`f x` times that of {lean}`g`.
+-/
 theorem toQuadraticMap_rescale {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0)
     (x : M) :
     (g.rescale f hf hf0 x).toBilinForm.toQuadraticMap =
@@ -160,30 +182,31 @@ theorem signature_rescale_of_neg {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f
     (g.rescale f hf fun x ↦ (hf_neg x).ne).signature = fun x ↦ (g.signature x).swap :=
   funext fun x ↦ g.signature_rescale_apply_of_neg hf _ (hf_neg x)
 
-/-- Rescaling by a nowhere vanishing function keeps strongness: `f • g` is strong exactly when
-`g` is. -/
+/-- Rescaling by a nowhere vanishing function keeps strongness: $`f \cdot g` is strong exactly when
+{lean}`g` is. -/
 @[simp]
 theorem isStrong_rescale_iff {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) k f) (hf0 : ∀ x, f x ≠ 0) :
     (g.rescale f hf hf0).IsStrong ↔ g.IsStrong := by
   simp only [isStrong_iff, rescale_apply_eq_smul]
   exact forall_congr' fun x ↦ ContinuousLinearMap.isInvertible_smul_iff (hf0 x)
 
-/-- The conformal change `e^{2u} g` of a nondegenerate metric `g` of class `C^k` by a function `u`
-of class `C^k`. -/
+/-- The conformal change $`e^{2u} g` of a nondegenerate metric {lean}`g` of class $`C^k` by a
+function {lean}`u` of class $`C^k`. -/
 def conformal (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) k u) :
     ContMDiffNondegenerateMetric (I := I) (M := M) k :=
   g.rescale (fun x ↦ Real.exp (2 * u x))
     (Real.contDiff_exp.comp_contMDiff (contMDiff_const.mul hu))
     (fun _ ↦ (Real.exp_pos _).ne')
 
-/-- The conformal change `e^{2u} g` is the rescaling by `e^{2u}`. -/
+/-- The conformal change $`e^{2u} g` is the rescaling by $`e^{2u}`. -/
 theorem conformal_eq_rescale (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) k u) :
     g.conformal u hu = g.rescale (fun x ↦ Real.exp (2 * u x))
       (Real.contDiff_exp.comp_contMDiff (contMDiff_const.mul hu))
       (fun _ ↦ (Real.exp_pos _).ne') :=
   (rfl)
 
-/-- The conformal change `e^{2u} g` is `e^{2u(x)}` times `g` in the tangent space at `x`. -/
+/-- The conformal change $`e^{2u} g` is $`e^{2u(x)}` times {lean}`g` in the tangent space at
+{lean}`x`. -/
 @[simp]
 theorem conformal_apply (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) k u) (x : M)
     (v w : TangentSpace I x) : g.conformal u hu x v w = Real.exp (2 * u x) * g x v w := by
@@ -194,8 +217,8 @@ theorem conformal_apply (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) k u) (x : M)
 theorem conformal_zero : g.conformal (fun _ ↦ 0) contMDiff_const = g :=
   ext fun x v w ↦ by simp
 
-/-- Two successive conformal changes, by `u` and then by `v`, are the conformal change by
-`u + v`. -/
+/-- Two successive conformal changes, by {lean}`u` and then by {lean}`v`, are the conformal change
+by $`u + v`. -/
 @[simp]
 theorem conformal_conformal {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ) k u) {v : M → ℝ}
     (hv : ContMDiff I 𝓘(ℝ) k v) :

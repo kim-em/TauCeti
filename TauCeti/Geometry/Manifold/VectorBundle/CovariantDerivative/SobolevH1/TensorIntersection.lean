@@ -10,80 +10,92 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.ExternalTensor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H¹(V ⊠ W)` is the intersection of `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)`
+# $`H^1(V \boxtimes W)` is the intersection of $`H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+$`L^2(V) \mathbin{\hat{\otimes}} H^1(W)`
 
-Let `M` and `N` be closed manifolds with smooth Riemannian metrics, give `M × N` the product
-metric, and let `∇¹` and `∇²` be smooth metric connections on vector bundles `V → M` and `W → N`
-with smooth fibre metrics. The space `L²(V ⊠ W)` of the external tensor product is the completed
-Hilbert tensor product `L²(V) ⊗̂ L²(W)`, through the unitary `U` sending `s ⊗ t` to
-`(x, y) ↦ s x ⊗ t y` (`TauCeti.LpSection.completedTensorProdEquiv`, transported to the Riemannian
-volume of `M × N` along `TauCeti.riemannianVolume_prod`). Inside `L²(V) ⊗̂ L²(W)` lie the images
-of the amplifications `J₁ ⊗ 1` and `1 ⊗ J₂` of the value maps `J : H¹ → L²` of the factors
-(`ContinuousLinearMap.rTensorCompletion`, `ContinuousLinearMap.lTensorCompletion`): the sections
-with one covariant derivative along `M`, respectively along `N`.
+Let $`M` and $`N` be closed manifolds with smooth Riemannian metrics, give $`M \times N` the product
+metric, and let $`\nabla^1` and $`\nabla^2` be smooth metric connections on vector bundles
+$`V \to M` and $`W \to N` with smooth fibre metrics. The space $`L^2(V \boxtimes W)` of the external
+tensor product is the completed Hilbert tensor product $`L^2(V) \mathbin{\hat{\otimes}} L^2(W)`,
+through the unitary $`U` sending $`s \otimes t` to $`(x, y) \mapsto s x \otimes t y`
+({name}`TauCeti.LpSection.completedTensorProdEquiv`, transported to the Riemannian volume of
+$`M \times N` along {name}`TauCeti.riemannianVolume_prod`). Inside
+$`L^2(V) \mathbin{\hat{\otimes}} L^2(W)` lie the images of the amplifications $`J_1 \otimes 1` and
+$`1 \otimes J_2` of the value maps $`J : H^1 \to L^2` of the factors
+({name}`ContinuousLinearMap.rTensorCompletion`, {name}`ContinuousLinearMap.lTensorCompletion`): the
+sections with one covariant derivative along $`M`, respectively along $`N`.
 
-This file shows that the Sobolev space `H¹(V ⊠ W)` of the external tensor product connection
-`∇¹ ⊠ ∇²` is the intersection of these two images,
+This file shows that the Sobolev space $`H^1(V \boxtimes W)` of the external tensor product
+connection $`\nabla^1 \boxtimes \nabla^2` is the intersection of these two images,
 
-`U f ∈ H¹(V ⊠ W) ↔ f ∈ H¹(V) ⊗̂ L²(W) ∧ f ∈ L²(V) ⊗̂ H¹(W)`
+$`U(f) \in H^1(V \boxtimes W) \iff f \in H^1(V) \mathbin{\hat{\otimes}} L^2(W) \land f \in L^2(V) \mathbin{\hat{\otimes}} H^1(W)`
 
-(`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`), with the norm
-identity
+({forward}`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`), with
+the norm identity
 
-`‖w‖²_{H¹(V ⊠ W)} + ‖w‖²_{L²} = ‖x‖²_{H¹(V) ⊗̂ L²(W)} + ‖y‖²_{L²(V) ⊗̂ H¹(W)}`
+$`\|w\|^2_{H^1(V \boxtimes W)} + \|w\|^2_{L^2} = \|x\|^2_{H^1(V) \mathbin{\hat{\otimes}} L^2(W)} + \|y\|^2_{L^2(V) \mathbin{\hat{\otimes}} H^1(W)}`
 
-for the representatives `x` and `y` of `w` in the two tensor products
-(`CovariantDerivative.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`). Since
-`‖[w]‖_{L²} ≤ ‖w‖_{H¹}` (`CovariantDerivative.SobolevH1.norm_toLp_le`), the norm of `H¹(V ⊠ W)`
-and the norm `(‖x‖² + ‖y‖²)^{1/2}` of the intersection are equivalent, within a factor of `√2`.
-For amplifications `D_P ⊗ 1` and `1 ⊗ D_Q` of first order elliptic operators on the two factors,
-whose graph spaces are `H¹`, the intersection is their common domain, the domain of the external
-product `D_P ⊗ 1 + Γ ⊗ D_Q`. This is the bundle form of
-`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff` and
-`TauCeti.Manifold.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq` for functions.
+for the representatives $`x` and $`y` of $`w` in the two tensor products
+({forward}`CovariantDerivative.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`). Since
+$`\|[w]\|_{L^2} \le \|w\|_{H^1}` ({name}`CovariantDerivative.SobolevH1.norm_toLp_le`), the norm of
+$`H^1(V \boxtimes W)` and the norm $`(\|x\|^2 + \|y\|^2)^{1/2}` of the intersection are equivalent,
+within a factor of $`\sqrt{2}`. For amplifications $`D_P \otimes 1` and $`1 \otimes D_Q` of first
+order elliptic operators on the two factors, whose graph spaces are $`H^1`, the intersection is
+their common domain, the domain of the external product $`D_P \otimes 1 + \Gamma \otimes D_Q`. This
+is the bundle form of
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Sobolev")}`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Sobolev")}`TauCeti.Manifold.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`
+for functions.
 
-The inclusion of `H¹(V ⊠ W)` in the intersection is
-`CovariantDerivative.SobolevH1.mem_range_rTensorCompletion_of_mem_range_toLp` and
-`CovariantDerivative.SobolevH1.mem_range_lTensorCompletion_of_mem_range_toLp`. This file proves the
-converse, with the norm identity
-(`CovariantDerivative.SobolevH1.exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq`), and the norm
-identity then holds for every `w`, since the value map of `H¹(V ⊠ W)` is injective for the metric
-connection `∇¹ ⊠ ∇²`.
+The inclusion of $`H^1(V \boxtimes W)` in the intersection is
+{name}`CovariantDerivative.SobolevH1.mem_range_rTensorCompletion_of_mem_range_toLp` and
+{name}`CovariantDerivative.SobolevH1.mem_range_lTensorCompletion_of_mem_range_toLp`. This file
+proves the converse, with the norm identity
+({forward}`CovariantDerivative.SobolevH1.exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq`), and the
+norm identity then holds for every $`w`, since the value map of $`H^1(V \boxtimes W)` is injective
+for the metric connection $`\nabla^1 \boxtimes \nabla^2`.
 
 ## The argument
 
-Choose weak eigensections `u i ∈ H¹(V)` and `v j ∈ H¹(W)` of the rough Laplacians, with
-eigenvalues `μ i, ν j ≥ 0`, whose values form Hilbert bases `b` of `L²(V)` and `b'` of `L²(W)`
-(`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`). In the
-coordinates `a i j = ⟪b i ⊗ b' j, f⟫`, the hypotheses on `f` say that `∑ (μ i + 1) (a i j)²` and
-`∑ (ν j + 1) (a i j)²` are finite, with sums `‖x‖²` and `‖y‖²`
-(`ContinuousLinearMap.hasSum_mul_inner_sq_rTensorCompletion`,
-`ContinuousLinearMap.hasSum_mul_inner_sq_lTensorCompletion`). The external tensor products
-`u i ⊗ v j ∈ H¹(V ⊠ W)` (`CovariantDerivative.SobolevH1.externalTensor`) have the values
-`U (b i ⊗ b' j)`, and by the inner product identity for pure tensors
-(`CovariantDerivative.SobolevH1.inner_externalTensor_add_inner_toLp`) they are orthogonal in
-`H¹(V ⊠ W)`, with squared norms `μ i + ν j + 1`. So the expansion `w = ∑ a i j (u i ⊗ v j)`
-converges in `H¹(V ⊠ W)` exactly because `∑ (μ i + ν j + 1) (a i j)²` is finite, its value is
-`U f`, and its squared norm is that sum, which is `‖x‖² + ‖y‖² - ‖f‖²`.
+Choose weak eigensections $`u i \in H^1(V)` and $`v j \in H^1(W)` of the rough Laplacians, with
+eigenvalues $`\mu i, \nu j \ge 0`, whose values form Hilbert bases $`b` of $`L^2(V)` and $`b'` of
+$`L^2(W)` ({name}`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`).
+In the coordinates $`a(i, j) = \langle b(i) \otimes b'(j), f \rangle`, the hypotheses on $`f` say
+that $`\sum (\mu(i) + 1)\, a(i, j)^2` and $`\sum (\nu(j) + 1)\, a(i, j)^2` are finite, with sums
+$`\|x\|^2` and $`\|y\|^2` ({name}`ContinuousLinearMap.hasSum_mul_inner_sq_rTensorCompletion`,
+{name}`ContinuousLinearMap.hasSum_mul_inner_sq_lTensorCompletion`). The external tensor products
+$`u i \otimes v j \in H^1(V \boxtimes W)` ({name}`CovariantDerivative.SobolevH1.externalTensor`)
+have the values $`U(b(i) \otimes b'(j))`, and by the inner product identity for pure tensors
+({name}`CovariantDerivative.SobolevH1.inner_externalTensor_add_inner_toLp`) they are orthogonal in
+$`H^1(V \boxtimes W)`, with squared norms $`\mu i + \nu j + 1`. So the expansion
+$`w = \sum a(i, j)\, (u(i) \otimes v(j))` converges in $`H^1(V \boxtimes W)` exactly because
+$`\sum (\mu(i) + \nu(j) + 1)\, a(i, j)^2` is finite, its value is $`U(f)`, and its squared norm is
+that sum, which is $`\|x\|^2 + \|y\|^2 - \|f\|^2`.
 
 ## Main results
 
-* `CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`: `H¹(V ⊠ W)`
-  is the intersection of `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)` inside
-  `L²(V ⊠ W) = L²(V) ⊗̂ L²(W)`.
-* `CovariantDerivative.SobolevH1.exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq`: a common element
-  of the two tensor products is the value of an element of `H¹(V ⊠ W)`, with the norm identity.
-* `CovariantDerivative.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`: the norm of
-  `H¹(V ⊠ W)` in terms of the norms of the two tensor products.
+* {forward}`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`:
+  $`H^1(V \boxtimes W)` is the intersection of $`H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+  $`L^2(V) \mathbin{\hat{\otimes}} H^1(W)` inside
+  $`L^2(V \boxtimes W) = L^2(V) \mathbin{\hat{\otimes}} L^2(W)`.
+* {forward}`CovariantDerivative.SobolevH1.exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq`: a common
+  element of the two tensor products is the value of an element of $`H^1(V \boxtimes W)`, with the
+  norm identity.
+* {forward}`CovariantDerivative.SobolevH1.norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq`: the norm
+  of $`H^1(V \boxtimes W)` in terms of the norms of the two tensor products.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 (tensor products of Hilbert spaces), and §VIII.10 (tensor products of
   operators).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (the external product of elliptic operators).
 -/
 
@@ -125,13 +137,13 @@ variable [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [MeasurableSpace M] [
   [IsContinuousRiemannianBundle (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)]
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- A smooth metric on the tangent bundle of `M` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`M` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTensorIntersectionLeft :
     IsContinuousRiemannianBundle EM (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
     (F := EM) (V := fun x : M ↦ TangentSpace I x)
 
-/-- A smooth metric on the tangent bundle of `N` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`N` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTensorIntersectionRight :
     IsContinuousRiemannianBundle EN (fun y : N ↦ TangentSpace J y) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := J) (n := ∞)
@@ -148,8 +160,8 @@ variable {ι κ : Type*} (b : HilbertBasis ι ℝ (LpSection ℝ F V 2 (riemanni
 include hJu hJv hu hv
 
 omit [I.Boundaryless] [J.Boundaryless] in
-/-- External tensor products of eigensections `u i ⊗ v j` whose values form Hilbert bases are
-orthogonal in `H¹(V ⊠ W)`, with squared norms `μ i + ν j + 1`. -/
+/-- External tensor products of eigensections $`u i \otimes v j` whose values form Hilbert bases are
+orthogonal in $`H^1(V \boxtimes W)`, with squared norms $`\mu i + \nu j + 1`. -/
 private theorem inner_externalTensor_eq_ite [DecidableEq ι] [DecidableEq κ] (p q : ι × κ) :
     ⟪externalTensor cov₁ cov₂ (u p.1) (v p.2), externalTensor cov₁ cov₂ (u q.1) (v q.2)⟫_ℝ =
       if p = q then μ p.1 + ν p.2 + 1 else 0 := by
@@ -168,9 +180,10 @@ private theorem inner_externalTensor_eq_ite [DecidableEq ι] [DecidableEq κ] (p
     · simp [h]
 
 omit [I.Boundaryless] [J.Boundaryless] in
-/-- If `∑ (μ i + ν j + 1) c (i, j)² < ∞`, the expansion `∑ c (i, j) (u i ⊗ v j)` in external tensor
-products of eigensections whose values form Hilbert bases converges in `H¹(V ⊠ W)`, to an element
-of squared norm `∑ (μ i + ν j + 1) c (i, j)²`. -/
+/-- If $`\sum (\mu(i) + \nu(j) + 1)\, c(i, j)^2 < \infty`, the expansion
+$`\sum c(i, j)\, (u(i) \otimes v(j))` in external tensor products of eigensections whose values form
+Hilbert bases converges in $`H^1(V \boxtimes W)`, to an element of squared norm
+$`\sum (\mu(i) + \nu(j) + 1)\, c(i, j)^2`. -/
 private theorem exists_hasSum_smul_externalTensor (hμ : ∀ i, 0 ≤ μ i) (hν : ∀ j, 0 ≤ ν j)
     {c : ι × κ → ℝ} (hc : Summable fun p ↦ (μ p.1 + ν p.2 + 1) * c p ^ 2) :
     ∃ w, HasSum (fun p ↦ c p • externalTensor cov₁ cov₂ (u p.1) (v p.2)) w ∧
@@ -215,13 +228,15 @@ private theorem exists_hasSum_smul_externalTensor (hμ : ∀ i, 0 ≤ μ i) (hν
 
 end Eigenbasis
 
-/-- **`H¹(V ⊠ W)` contains the intersection of `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)`, with the
-norm identity.** Let `∇¹` and `∇²` be metric connections on bundles over closed manifolds, and
-identify `L²(V ⊠ W)` with `L²(V) ⊗̂ L²(W)` through the unitary `U` sending `s ⊗ t` to
-`(x, y) ↦ s x ⊗ t y`. If `x ∈ H¹(V) ⊗̂ L²(W)` and `y ∈ L²(V) ⊗̂ H¹(W)` have the same image `f` in
-`L²(V) ⊗̂ L²(W)` under the amplifications of the value maps, then `U f` is the value of some
-`w ∈ H¹(V ⊠ W)`, for the external tensor product connection, and
-`‖w‖²_{H¹} + ‖w‖²_{L²} = ‖x‖² + ‖y‖²`. -/
+/-- *$`H^1(V \boxtimes W)` contains the intersection of $`H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+$`L^2(V) \mathbin{\hat{\otimes}} H^1(W)`, with the norm identity.* Let $`\nabla^1` and $`\nabla^2`
+be metric connections on bundles over closed manifolds, and identify $`L^2(V \boxtimes W)` with
+$`L^2(V) \mathbin{\hat{\otimes}} L^2(W)` through the unitary $`U` sending $`s \otimes t` to
+$`(x, y) \mapsto s x \otimes t y`. If $`x \in H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+$`y \in L^2(V) \mathbin{\hat{\otimes}} H^1(W)` have the same image $`f` in
+$`L^2(V) \mathbin{\hat{\otimes}} L^2(W)` under the amplifications of the value maps, then $`U(f)` is
+the value of some $`w \in H^1(V \boxtimes W)`, for the external tensor product connection, and
+$`\|w\|^2_{H^1} + \|w\|^2_{L^2} = \|x\|^2 + \|y\|^2`. -/
 theorem exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible)
     (x : Completion (cov₁.SobolevH1 ⊗[ℝ] LpSection ℝ G W 2 (riemannianVolume J N)))
@@ -274,13 +289,15 @@ theorem exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq (hcov₁ : cov₁.IsMetri
   rw [hnorm.unique hkf, hwf, U.norm_map]
   ring
 
-/-- **`H¹(V ⊠ W)` is the intersection of `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)`.** Let `∇¹`
-and `∇²` be smooth metric connections on vector bundles `V → M` and `W → N` with smooth fibre
-metrics over closed Riemannian manifolds, and identify `L²(V ⊠ W)` with `L²(V) ⊗̂ L²(W)` through
-the unitary `U` sending `s ⊗ t` to `(x, y) ↦ s x ⊗ t y`. Then `U f` is the value of an element of
-`H¹(V ⊠ W)`, for the external tensor product connection, if and only if `f` lies both in the range
-of the amplification `J₁ ⊗ 1` of the value map of `H¹(V)` and in that of the amplification
-`1 ⊗ J₂` of the value map of `H¹(W)`. -/
+/-- *$`H^1(V \boxtimes W)` is the intersection of $`H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+$`L^2(V) \mathbin{\hat{\otimes}} H^1(W)`.* Let $`\nabla^1` and $`\nabla^2` be smooth metric
+connections on vector bundles $`V \to M` and $`W \to N` with smooth fibre metrics over closed
+Riemannian manifolds, and identify $`L^2(V \boxtimes W)` with
+$`L^2(V) \mathbin{\hat{\otimes}} L^2(W)` through the unitary $`U` sending $`s \otimes t` to
+$`(x, y) \mapsto s x \otimes t y`. Then $`U(f)` is the value of an element of $`H^1(V \boxtimes W)`,
+for the external tensor product connection, if and only if {lean}`f` lies both in the range of the
+amplification $`J_1 \otimes 1` of the value map of $`H^1(V)` and in that of the amplification
+$`1 \otimes J_2` of the value map of $`H^1(W)`. -/
 theorem castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible)
     {f : Completion (LpSection ℝ F V 2 (riemannianVolume I M) ⊗[ℝ]
@@ -296,13 +313,15 @@ theorem castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff (hcov₁ : cov₁
   obtain ⟨w, hw, -⟩ := exists_toLp_eq_and_norm_sq_add_norm_toLp_sq_eq hcov₁ hcov₂ x y hy.symm
   exact ⟨w, hw⟩
 
-/-- **The norm of `H¹(V ⊠ W)`.** Let `∇¹` and `∇²` be smooth metric connections on vector bundles
-`V → M` and `W → N` with smooth fibre metrics over closed Riemannian manifolds, and identify
-`L²(V ⊠ W)` with `L²(V) ⊗̂ L²(W)` through the unitary `U` sending `s ⊗ t` to
-`(x, y) ↦ s x ⊗ t y`. If `w ∈ H¹(V ⊠ W)`, for the external tensor product connection, has the
-representatives `x ∈ H¹(V) ⊗̂ L²(W)` and `y ∈ L²(V) ⊗̂ H¹(W)`, that is, the value of `w` is the
-image under `U` of the amplified values of `x` and of `y`, then
-`‖w‖²_{H¹} + ‖w‖²_{L²} = ‖x‖² + ‖y‖²`. -/
+/-- *The norm of $`H^1(V \boxtimes W)`.* Let $`\nabla^1` and $`\nabla^2` be smooth metric
+connections on vector bundles $`V \to M` and $`W \to N` with smooth fibre metrics over closed
+Riemannian manifolds, and identify $`L^2(V \boxtimes W)` with
+$`L^2(V) \mathbin{\hat{\otimes}} L^2(W)` through the unitary $`U` sending $`s \otimes t` to
+$`(x, y) \mapsto s x \otimes t y`. If $`w \in H^1(V \boxtimes W)`, for the external tensor product
+connection, has the representatives $`x \in H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+$`y \in L^2(V) \mathbin{\hat{\otimes}} H^1(W)`, that is, the value of {lean}`w` is the image under
+$`U` of the amplified values of {lean}`x` and of {lean}`y`, then
+$`\|w\|^2_{H^1} + \|w\|^2_{L^2} = \|x\|^2 + \|y\|^2`. -/
 theorem norm_sq_add_norm_toLp_sq_eq_norm_sq_add_norm_sq (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) (w : (cov₁.externalTensor cov₂).SobolevH1)
     {x : Completion (cov₁.SobolevH1 ⊗[ℝ] LpSection ℝ G W 2 (riemannianVolume J N))}

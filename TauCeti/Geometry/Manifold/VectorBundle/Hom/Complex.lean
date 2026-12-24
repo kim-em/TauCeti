@@ -10,14 +10,18 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth complex Hom bundles over a real base
 
-Let `V₁` and `V₂` be complex vector bundles over a real manifold whose real structures (with
-compatible scalar towers) are `C^n` vector bundles. Then the bundle `x ↦ V₁ x →L[ℂ] V₂ x` of
-complex-linear maps, with its real structure obtained by restricting scalars, is a `C^n` vector
-bundle in its usual Hom atlas (`ContMDiffVectorBundle.continuousLinearMap_restrictScalars`).
+Let $`V_1` and $`V_2` be complex vector bundles over a real manifold whose real structures (with
+compatible scalar towers) are $`C^n` vector bundles. Then the bundle with fiber at $`x` the
+continuous $`\mathbb{C}`-linear maps from $`V_1(x)` to $`V_2(x)`, of complex-linear maps, with its
+real structure obtained by restricting scalars, is a $`C^n` vector bundle in its usual Hom atlas
+({forward}`ContMDiffVectorBundle.continuousLinearMap_restrictScalars`).
 
 Mathlib's smooth Hom bundle requires the fibre maps to be linear over the base field, so it only
 covers real-linear maps here. This file handles complex-linear maps over a real base, with no
@@ -26,11 +30,11 @@ smooth complex bundle a smooth vector bundle over the real base.
 
 ## Main results
 
-* `ContMDiffVectorBundle.continuousLinearMap_restrictScalars`: the complex Hom bundle over a real
-  base has `C^n` real coordinate changes.
+* {forward}`ContMDiffVectorBundle.continuousLinearMap_restrictScalars`: the complex Hom bundle over
+  a real base has $`C^n` real coordinate changes.
 
 The proof writes each complex Hom transition as the complex-linear part
-(`ContinuousLinearMap.complexLinearPartL`) of the real Hom transition applied to the scalar
+({name}`ContinuousLinearMap.complexLinearPartL`) of the real Hom transition applied to the scalar
 restriction of its argument.
 -/
 

@@ -11,47 +11,56 @@ public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth frame bundle of a smooth vector bundle
 
-Let `E → B` be a `C^k` vector bundle over a complete nontrivially normed field `𝕜`, with model fibre
-`F` isomorphic to `𝕜ⁿ` by `σ : F ≃ 𝕜ⁿ`. Its frame bundle `TauCeti.FrameBundle 𝕜 n F E` is an open
-subset of the total space of the `C^k` vector bundle `Hom(B × 𝕜ⁿ, E)`, so it carries the manifold
-structure of an open subset of that total space, modelled on `IB.prod 𝓘(𝕜, 𝕜ⁿ →L[𝕜] F)`. No other
-smooth structure is put on frames.
+Let $`E \to B` be a $`C^k` vector bundle over a complete nontrivially normed field $`\mathbb{k}`,
+with model fibre $`F` isomorphic to $`\mathbb{k}^n` by $`\sigma : F \simeq \mathbb{k}^n`. Its frame
+bundle $`\operatorname{FrameBundle}(\mathbb{k}, n, F, E)` is an open subset of the total space of
+the $`C^k` vector bundle $`\operatorname{Hom}(B \times \mathbb{k}^n, E)`, so it carries the manifold
+structure of an open subset of that total space, modelled on the product of the model $`I_B` of $`B`
+with the model with corners of the space of continuous $`\mathbb{k}`-linear maps from
+$`\mathbb{k}^n` to $`F`. No other smooth structure is put on frames.
 
-The general linear group `GL n 𝕜 = Matrix.GeneralLinearGroup (Fin n) 𝕜` carries the Lie group
-structure of the units of the matrix algebra with the `L∞` operator norm. The trivializations of
-the frame bundle induced by those of `E` (`Bundle.Trivialization.frameBundle`) are `C^k`
-diffeomorphisms from their sources onto open subsets of `B × GL n 𝕜`
-(`Bundle.Trivialization.contMDiffOn_frameBundle`,
-`Bundle.Trivialization.contMDiffOn_frameBundle_symm`): read in the trivialization of the Hom bundle
-induced by the same trivialization of `E`, a frame and its matrix differ by a fixed continuous
-linear isomorphism. So the atlas of these trivializations is `C^k`
-(`TauCeti.FrameBundle.isContMDiff_atlas`), and Tau Ceti's presentation of bundles by their total
-space makes the fibres of the frame bundle a `C^k` fibre bundle
-(`TauCeti.FrameBundle.contMDiffFiberBundle`), principal for `GL n 𝕜`
-(`TauCeti.FrameBundle.principalBundle`). Its charted total space is `C^k` diffeomorphic to the frame
-bundle itself by `⟨b, v⟩ ↦ v`, over `B` and equivariantly
-(`TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph`). The right action of `GL n 𝕜` on frames is `C^k`
-(`TauCeti.FrameBundle.contMDiff_smul`).
+The general linear group $`\operatorname{GL} n \mathbb{k}`, that is
+{name}`Matrix.GeneralLinearGroup` of $`\operatorname{Fin} n` and $`\mathbb{k}`, carries the Lie
+group structure of the units of the matrix algebra with the $`L^\infty` operator norm. The
+trivializations of the frame bundle induced by those of $`E`
+({name}`Bundle.Trivialization.frameBundle`) are $`C^k` diffeomorphisms from their sources onto open
+subsets of $`B \times \operatorname{GL} n \mathbb{k}`
+({forward}`Bundle.Trivialization.contMDiffOn_frameBundle`,
+{forward}`Bundle.Trivialization.contMDiffOn_frameBundle_symm`): read in the trivialization of the
+Hom bundle induced by the same trivialization of $`E`, a frame and its matrix differ by a fixed
+continuous linear isomorphism. So the atlas of these trivializations is $`C^k`
+({forward}`TauCeti.FrameBundle.isContMDiff_atlas`), and Tau Ceti's presentation of bundles by their
+total space makes the fibres of the frame bundle a $`C^k` fibre bundle
+({forward}`TauCeti.FrameBundle.contMDiffFiberBundle`), principal for
+$`\operatorname{GL} n \mathbb{k}` ({name}`TauCeti.FrameBundle.principalBundle`). Its charted total
+space is $`C^k` diffeomorphic to the frame bundle itself by $`\langle b, v\rangle \mapsto v`, over
+$`B` and equivariantly ({name}`TauCeti.MapFiber.Atlas.totalSpaceDiffeomorph`). The right action of
+$`\operatorname{GL} n \mathbb{k}` on frames is $`C^k`
+({forward}`TauCeti.FrameBundle.contMDiff_smul`).
 
 ## Main results
 
-* `Bundle.Trivialization.contMDiffOn_frameBundle`,
-  `Bundle.Trivialization.contMDiffOn_frameBundle_symm`: the trivializations of the frame bundle are
-  `C^k` with `C^k` inverses.
-* `TauCeti.FrameBundle.isContMDiff_atlas`: the atlas of the frame bundle is `C^k`.
-* `TauCeti.FrameBundle.contMDiffFiberBundle`: the frame bundle is a `C^k` fibre bundle with fibre
-  `GL n 𝕜`.
-* `TauCeti.FrameBundle.contMDiff_smul`: the right action of `GL n 𝕜` on frames is `C^k`.
+* {forward}`Bundle.Trivialization.contMDiffOn_frameBundle`,
+  {forward}`Bundle.Trivialization.contMDiffOn_frameBundle_symm`: the trivializations of the frame
+  bundle are $`C^k` with $`C^k` inverses.
+* {forward}`TauCeti.FrameBundle.isContMDiff_atlas`: the atlas of the frame bundle is $`C^k`.
+* {forward}`TauCeti.FrameBundle.contMDiffFiberBundle`: the frame bundle is a $`C^k` fibre bundle
+  with fibre $`\operatorname{GL} n \mathbb{k}`.
+* {forward}`TauCeti.FrameBundle.contMDiff_smul`: the right action of
+  $`\operatorname{GL} n \mathbb{k}` on frames is $`C^k`.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry I*, Interscience, 1963,
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry I_, Interscience, 1963,
   Ch. I, §5, Example 5.2 (the bundle of linear frames).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §10.11 (the frame bundle of a vector bundle).
 -/
 
@@ -79,8 +88,8 @@ namespace Bundle.Trivialization
 
 variable (e : Trivialization F (π F E)) [MemTrivializationAtlas e] (σ : F ≃L[𝕜] (Fin n → 𝕜))
 
-/-- The matrix of a frame in the local frame of a trivialization `e` of `E` is `C^k` on the
-frames over the base set of `e`. -/
+/-- The matrix of a frame in the local frame of a trivialization {lean}`e` of {lean}`E` is $`C^k` on
+the frames over the base set of {lean}`e`. -/
 theorem contMDiffOn_matrixIn :
     ContMDiffOn (IB.prod 𝓘(𝕜, (Fin n → 𝕜) →L[𝕜] F)) 𝓘(𝕜, Matrix (Fin n) (Fin n) 𝕜) k
       (e.matrixIn σ : FrameBundle 𝕜 n F E → _) (FrameBundle.proj ⁻¹' e.baseSet) :=
@@ -88,7 +97,8 @@ theorem contMDiffOn_matrixIn :
     ((Trivialization.contMDiffOn _).comp contMDiff_subtypeVal.contMDiffOn
       e.mapsTo_coe_source_continuousLinearMap)).congr fun v _ ↦ e.matrixIn_eq σ v
 
-/-- The trivializations of the frame bundle induced by those of `E` are `C^k` on their sources. -/
+/-- The trivializations of the frame bundle induced by those of {lean}`E` are $`C^k` on their
+sources. -/
 theorem contMDiffOn_frameBundle :
     ContMDiffOn (IB.prod 𝓘(𝕜, (Fin n → 𝕜) →L[𝕜] F)) (IB.prod 𝓘(𝕜, Matrix (Fin n) (Fin n) 𝕜)) k
       (e.frameBundle σ : FrameBundle 𝕜 n F E → B × GL (Fin n) 𝕜) (e.frameBundle σ).source := by
@@ -105,8 +115,8 @@ theorem contMDiffOn_frameBundle :
     Units.isOpenEmbedding_val).comp hval fun v _ ↦ mem_range_self _).congr fun v _ ↦ ?_
   exact (Units.isOpenEmbedding_val.toOpenPartialHomeomorph_left_inv _).symm
 
-/-- The inverses of the trivializations of the frame bundle induced by those of `E` are `C^k` on
-their targets. -/
+/-- The inverses of the trivializations of the frame bundle induced by those of {lean}`E` are $`C^k`
+on their targets. -/
 theorem contMDiffOn_frameBundle_symm :
     ContMDiffOn (IB.prod 𝓘(𝕜, Matrix (Fin n) (Fin n) 𝕜)) (IB.prod 𝓘(𝕜, (Fin n → 𝕜) →L[𝕜] F)) k
       (e.frameBundle σ : Trivialization (GL (Fin n) 𝕜)
@@ -132,8 +142,9 @@ end Bundle.Trivialization
 namespace TauCeti.FrameBundle
 
 variable (E) in
-/-- The atlas of the frame bundle induced by the trivializations of `E` is `C^k`: its
-trivializations are `C^k` diffeomorphisms onto open subsets of `B × GL n 𝕜`. -/
+/-- The atlas of the frame bundle induced by the trivializations of {lean}`E` is $`C^k`: its
+trivializations are $`C^k` diffeomorphisms onto open subsets of
+$`B \times \operatorname{GL} n \mathbb{k}`. -/
 theorem isContMDiff_atlas (σ : F ≃L[𝕜] (Fin n → 𝕜)) :
     (atlas E σ).IsContMDiff k IB 𝓘(𝕜, Matrix (Fin n) (Fin n) 𝕜)
       (IB.prod 𝓘(𝕜, (Fin n → 𝕜) →L[𝕜] F)) := by
@@ -142,17 +153,18 @@ theorem isContMDiff_atlas (σ : F ≃L[𝕜] (Fin n → 𝕜)) :
   · exact (trivializationAt F E b).contMDiffOn_frameBundle_symm σ
 
 variable (E) in
-/-- **The frame bundle is a smooth fibre bundle.** For an isomorphism `σ : F ≃ 𝕜ⁿ`, the fibres of
-the frame bundle of a `C^k` vector bundle form a `C^k` fibre bundle with fibre `GL n 𝕜`, principal
-by `TauCeti.FrameBundle.principalBundle`. -/
+/-- *The frame bundle is a smooth fibre bundle.* For an isomorphism
+$`\sigma : F \simeq \mathbb{k}^n`, the fibres of the frame bundle of a $`C^k` vector bundle form a
+$`C^k` fibre bundle with fibre $`\operatorname{GL} n \mathbb{k}`, principal by
+{name}`TauCeti.FrameBundle.principalBundle`. -/
 theorem contMDiffFiberBundle (σ : F ≃L[𝕜] (Fin n → 𝕜)) :
     letI := (atlas E σ).fiberBundle
     ContMDiffFiberBundle k (GL (Fin n) 𝕜) (MapFiber (proj : FrameBundle 𝕜 n F E → B)) IB
       𝓘(𝕜, Matrix (Fin n) (Fin n) 𝕜) :=
   (atlas E σ).contMDiffFiberBundle (isContMDiff_atlas E σ)
 
-/-- **The right action on frames is smooth.** The action `(v, g) ↦ v • g` of `GL n 𝕜` on the frames
-of a `C^k` vector bundle is `C^k`. -/
+/-- *The right action on frames is smooth.* The action $`(v, g) \mapsto v \cdot g` of
+$`\operatorname{GL} n \mathbb{k}` on the frames of a $`C^k` vector bundle is $`C^k`. -/
 theorem contMDiff_smul :
     ContMDiff ((IB.prod 𝓘(𝕜, (Fin n → 𝕜) →L[𝕜] F)).prod 𝓘(𝕜, Matrix (Fin n) (Fin n) 𝕜))
       (IB.prod 𝓘(𝕜, (Fin n → 𝕜) →L[𝕜] F)) k

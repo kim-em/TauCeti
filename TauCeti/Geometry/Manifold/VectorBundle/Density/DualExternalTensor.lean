@@ -8,38 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Density.Prod
 public import TauCeti.Analysis.Normed.Module.TensorProduct.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual densities of an external tensor product
 
-Let `V → M` and `W → N` be finite-rank smooth real vector bundles. Write `|Λ|_M`, `|Λ|_N` and
-`|Λ|_{M × N}` for the density lines (`TauCeti.DensityBundle`). This file constructs, over
-`M × N`, the smooth isomorphism of vector bundles
+Let $`V \to M` and $`W \to N` be finite-rank smooth real vector bundles. Write $`|\Lambda|_M`,
+$`|\Lambda|_N` and $`|\Lambda|_{M \times N}` for the density lines ({name}`TauCeti.DensityBundle`).
+This file constructs, over $`M \times N`, the smooth isomorphism of vector bundles
 
-`Hom(V, |Λ|_M) ⊠ W ≅ Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})`
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W \cong \operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})`
 
-(`TauCeti.DensityBundle.dualExternalTensorEquiv`), which sends `φ ⊗ w`, for `φ : V x → |Λ|_M x`
-and `w ∈ W y`, to the map `v ⊗ ℓ ↦ φ v ⊗ ℓ w`, the product of densities
-`TauCeti.DensityBundle.externalTensorEquiv` of `φ v ∈ |Λ|_M x` and `ℓ w ∈ |Λ|_N y`
-(`TauCeti.DensityBundle.dualExternalTensorEquiv_tmul_tmul`).
+({forward}`TauCeti.DensityBundle.dualExternalTensorEquiv`), which sends $`\varphi \otimes w`, for
+$`\varphi : V x \to |\Lambda|_M x` and $`w \in W y`, to the map
+$`v \otimes \mathcal{l} \mapsto \varphi v \otimes \mathcal{l} w`, the product of densities
+{name}`TauCeti.DensityBundle.externalTensorEquiv` of $`\varphi v \in |\Lambda|_M x` and
+$`\mathcal{l} w \in |\Lambda|_N y`
+({forward}`TauCeti.DensityBundle.dualExternalTensorEquiv_tmul_tmul`).
 
-The bundle on the right is the bundle of `V ⊠ Hom(W, |Λ|_N)`-dual densities on `M × N`: its tests
-are what the distributional sections of `V ⊠ Hom(W, |Λ|_N)` act on. The bundle on the left is the
-one whose tests are paired with the Schwartz kernels of operators from the sections of `W` to the
-distributional sections of `V`. So this isomorphism identifies such a kernel with a distributional
-section of `V ⊠ (W* ⊗ |Λ|_N)`, as in Hörmander, §6.3.
+The bundle on the right is the bundle of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)`-dual
+densities on $`M \times N`: its tests are what the distributional sections of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` act on. The bundle on the left is the one whose
+tests are paired with the Schwartz kernels of operators from the sections of $`W` to the
+distributional sections of $`V`. So this isomorphism identifies such a kernel with a distributional
+section of $`V \boxtimes (W^* \otimes |\Lambda|_N)`, as in Hörmander, §6.3.
 
-In the preferred frames at a point `p₀`, the isomorphism is the constant map
-`c • TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`, where `c` is the constant
-`TauCeti.DensityBundle.prodFrameConstant` of the product of densities
-(`TauCeti.DensityBundle.dualExternalTensorEquiv_inFrame`). Hence it is bijective on each fibre,
-and it and its inverse are smooth maps of total spaces
-(`TauCeti.DensityBundle.contMDiff_dualExternalTensorEquiv`,
-`TauCeti.DensityBundle.contMDiff_dualExternalTensorEquiv_symm`).
+In the preferred frames at a point $`p_0`, the isomorphism is the constant map $`c` times
+{name}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`, where $`c` is the constant
+{name}`TauCeti.DensityBundle.prodFrameConstant` of the product of densities
+({forward}`TauCeti.DensityBundle.dualExternalTensorEquiv_inFrame`). Hence it is bijective on each
+fibre, and it and its inverse are smooth maps of total spaces
+({forward}`TauCeti.DensityBundle.contMDiff_dualExternalTensorEquiv`,
+{forward}`TauCeti.DensityBundle.contMDiff_dualExternalTensorEquiv_symm`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions with values in vector bundles and their kernels).
 -/
 
@@ -64,13 +70,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle ℝ G W]
 
 variable (I J V W) in
-/-- The bundle `V ⊠ Hom(W, |Λ|_N)` over `M × N`, the coefficient bundle of the distributional
-kernels of operators from the sections of `W` to the distributional sections of `V`. -/
+/-- The bundle $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over $`M \times N`, the coefficient
+bundle of the distributional kernels of operators from the sections of {lean}`W` to the
+distributional sections of {lean}`V`. -/
 abbrev KernelCoeff : M × N → Type _ :=
   ExternalTensor ℝ V fun y ↦ W y →L[ℝ] DensityBundle J N y
 
-/-- The map `v ⊗ ℓ ↦ φ v ⊗ ℓ w` on the fibre of `V ⊠ Hom(W, |Λ|_N)` over `p`, for
-`φ : V p.1 → |Λ|_M p.1` and `w ∈ W p.2`, with values in the densities `|Λ|_{M × N} p`. -/
+/-- The map $`v \otimes \mathcal{l} \mapsto \varphi v \otimes \mathcal{l} w` on the fibre of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` over {lean}`p`, for
+$`\varphi : V(p_1) \to |\Lambda|_M(p_1)` and $`w \in W(p_2)`, with values in the densities
+$`|\Lambda|_{M \times N} p`. -/
 private def dualExternalTensorPairing {p : M × N} (φ : V p.1 →L[ℝ] DensityBundle I M p.1)
     (w : W p.2) :
     KernelCoeff J V W p →L[ℝ] DensityBundle (I.prod J) (M × N) p where
@@ -87,8 +96,8 @@ private theorem dualExternalTensorPairing_tmul {p : M × N} (φ : V p.1 →L[ℝ
   (rfl)
 
 omit [FiniteDimensional ℝ E'] [∀ x, TopologicalSpace (V x)] in
-/-- Continuous linear maps on a fibre of `V ⊠ Hom(W, |Λ|_N)` agree once they agree on pure
-tensors. -/
+/-- Continuous linear maps on a fibre of $`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` agree
+once they agree on pure tensors. -/
 private theorem ext_kernelCoeff {p : M × N} {A : Type*} [AddCommGroup A] [Module ℝ A]
     [TopologicalSpace A] {f g : KernelCoeff J V W p →L[ℝ] A}
     (h : ∀ (v : V p.1) (ℓ : W p.2 →L[ℝ] DensityBundle J N p.2),
@@ -96,7 +105,9 @@ private theorem ext_kernelCoeff {p : M × N} {A : Type*} [AddCommGroup A] [Modul
   ContinuousLinearMap.coe_injective (TensorProduct.ext' h)
 
 variable (I J V W) in
-/-- The pairing `(φ, w) ↦ (v ⊗ ℓ ↦ φ v ⊗ ℓ w)` as a bilinear map. -/
+/-- The pairing
+$`(\varphi, w) \mapsto (v \otimes \mathcal{l} \mapsto \varphi v \otimes \mathcal{l} w)` as a
+bilinear map. -/
 private def dualExternalTensorPairingₗ (p : M × N) :
     (V p.1 →L[ℝ] DensityBundle I M p.1) →ₗ[ℝ] W p.2 →ₗ[ℝ]
       (KernelCoeff J V W p →L[ℝ] DensityBundle (I.prod J) (M × N) p) :=
@@ -111,9 +122,10 @@ private def dualExternalTensorPairingₗ (p : M × N) :
       simp)
 
 variable (I J V W) in
-/-- The fibre over `p` of the identification
-`Hom(V, |Λ|_M) ⊠ W ≅ Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})`, as a linear map: `φ ⊗ w` goes to
-`v ⊗ ℓ ↦ φ v ⊗ ℓ w`. -/
+/-- The fibre over {lean}`p` of the identification
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W \cong \operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})`,
+as a linear map: $`\varphi \otimes w` goes to
+$`v \otimes \mathcal{l} \mapsto \varphi v \otimes \mathcal{l} w`. -/
 private def dualExternalTensorMap (p : M × N) :
     ExternalTensor ℝ (fun x ↦ V x →L[ℝ] DensityBundle I M x) W p →ₗ[ℝ]
       (KernelCoeff J V W p →L[ℝ] DensityBundle (I.prod J) (M × N) p) :=
@@ -137,7 +149,8 @@ local notation "SrcB" => ExternalTensor ℝ (fun x ↦ V x →L[ℝ] DensityBund
 local notation "TgtB" =>
   fun q : M × N ↦ KernelCoeff J V W q →L[ℝ] DensityBundle (I.prod J) (M × N) q
 
-/-- The base set of the preferred trivialization of `Hom(V, |Λ|_M) ⊠ W` at `p₀`. -/
+/-- The base set of the preferred trivialization of
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W` at {lean}`p₀`. -/
 private theorem baseSet_trivializationAt_src (p₀ : M × N) :
     (trivializationAt PS SrcB p₀).baseSet =
       ((trivializationAt F V p₀.1).baseSet ∩
@@ -146,7 +159,8 @@ private theorem baseSet_trivializationAt_src (p₀ : M × N) :
   rw [ExternalTensor.trivializationAt_eq, Trivialization.baseSet_externalTensor,
     hom_trivializationAt_baseSet]
 
-/-- The base set of the preferred trivialization of `V ⊠ Hom(W, |Λ|_N)` at `p₀`. -/
+/-- The base set of the preferred trivialization of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` at {lean}`p₀`. -/
 private theorem baseSet_trivializationAt_kernelCoeff (p₀ : M × N) :
     (trivializationAt PK (KernelCoeff J V W) p₀).baseSet =
       (trivializationAt F V p₀.1).baseSet ×ˢ ((trivializationAt G W p₀.2).baseSet ∩
@@ -154,16 +168,18 @@ private theorem baseSet_trivializationAt_kernelCoeff (p₀ : M × N) :
   rw [ExternalTensor.trivializationAt_eq, Trivialization.baseSet_externalTensor,
     hom_trivializationAt_baseSet]
 
-/-- The base set of the preferred trivialization of `Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})` at
-`p₀`. -/
+/-- The base set of the preferred trivialization of
+$`\operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})` at
+{lean}`p₀`. -/
 private theorem baseSet_trivializationAt_tgt (p₀ : M × N) :
     (trivializationAt (PK →L[ℝ] ℝ) TgtB p₀).baseSet =
       (trivializationAt PK (KernelCoeff J V W) p₀).baseSet ∩
         (trivializationAt ℝ (DensityBundle (I.prod J) (M × N)) p₀).baseSet :=
   hom_trivializationAt_baseSet ..
 
-/-- The inverse of the preferred frames at `p₀` of `V ⊠ Hom(W, |Λ|_N)` sends the pure tensor
-`f ⊗ ℓ` of model vectors to the pure tensor of their inverse readings. -/
+/-- The inverse of the preferred frames at {lean}`p₀` of
+$`V \boxtimes \operatorname{Hom}(W, |\Lambda|_N)` sends the pure tensor $`f \otimes \mathcal{l}` of
+model vectors to the pure tensor of their inverse readings. -/
 private theorem continuousLinearEquivAt_symm_kernelCoeff {p₀ p : M × N}
     (hK : p ∈ (trivializationAt PK (KernelCoeff J V W) p₀).baseSet) (f : F) (ℓ : G →L[ℝ] ℝ) :
     ((trivializationAt PK (KernelCoeff J V W) p₀).continuousLinearEquivAt ℝ p hK).symm
@@ -175,9 +191,9 @@ private theorem continuousLinearEquivAt_symm_kernelCoeff {p₀ p : M × N}
   rw [Trivialization.continuousLinearEquivAt_symm_apply, ExternalTensor.trivializationAt_eq,
     Trivialization.externalTensor_symm_apply_tmul hK']
 
-/-- The fibre maps in the preferred frames at `p₀`, as linear maps: reading
-`dualExternalTensorMap` in these frames gives the constant map
-`c • TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`. -/
+/-- The fibre maps in the preferred frames at {lean}`p₀`, as linear maps: reading
+{name}`dualExternalTensorMap` in these frames gives the constant map
+$`c` times {name}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`. -/
 private theorem linearMapAt_comp_dualExternalTensorMap {p₀ p : M × N}
     (hp : p ∈ (trivializationAt PS SrcB p₀).baseSet ∩
       (trivializationAt (PK →L[ℝ] ℝ) TgtB p₀).baseSet) :
@@ -207,8 +223,8 @@ private theorem linearMapAt_comp_dualExternalTensorMap {p₀ p : M × N}
     ContinuousLinearMap.inCoordinates_eq h₁.1.1 h₁.1.2]
   simp
 
-/-- The fibre maps in the preferred frames at `p₀`: the constant map
-`c • TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`. -/
+/-- The fibre maps in the preferred frames at {lean}`p₀`: the constant map
+$`c` times {name}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`. -/
 private theorem dualExternalTensorMap_inFrame {p₀ p : M × N}
     (hp : p ∈ (trivializationAt PS SrcB p₀).baseSet ∩
       (trivializationAt (PK →L[ℝ] ℝ) TgtB p₀).baseSet)
@@ -220,8 +236,9 @@ private theorem dualExternalTensorMap_inFrame {p₀ p : M × N}
     using LinearMap.congr_fun (linearMapAt_comp_dualExternalTensorMap hp) u
 
 include F G in
-/-- The fibre maps `dualExternalTensorMap` are bijective: in the preferred frames at `p` they read
-as the bijection `c • TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`, with `c ≠ 0`. -/
+/-- The fibre maps {name}`dualExternalTensorMap` are bijective: in the preferred frames at {lean}`p`
+they read as the bijection $`c` times
+{name}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`, with $`c \ne 0`. -/
 private theorem bijective_dualExternalTensorMap (p : M × N) :
     Function.Bijective (dualExternalTensorMap I J V W p) := by
   have hs := mem_baseSet_trivializationAt PS SrcB p
@@ -237,9 +254,13 @@ private theorem bijective_dualExternalTensorMap (p : M × N) :
     ((trivializationAt PS SrcB p).linearEquivAt ℝ p hs).bijective
 
 variable (I J F G V W) in
-/-- The identification `Hom(V, |Λ|_M) ⊠ W ≅ Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})` over `p`:
-`φ ⊗ w` goes to `v ⊗ ℓ ↦ φ v ⊗ ℓ w` (`TauCeti.DensityBundle.dualExternalTensorEquiv_tmul_tmul`),
-where `φ v ⊗ ℓ w` is the product of the densities `φ v` on `M` and `ℓ w` on `N`. -/
+/-- The identification
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W \cong \operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})`
+over {lean}`p`: $`\varphi \otimes w` goes to
+$`v \otimes \mathcal{l} \mapsto \varphi v \otimes \mathcal{l} w`
+({forward}`TauCeti.DensityBundle.dualExternalTensorEquiv_tmul_tmul`), where
+$`\varphi v \otimes \mathcal{l} w` is the product of the densities $`\varphi v` on {lean}`M` and
+$`\mathcal{l} w` on {lean}`N`. -/
 def dualExternalTensorEquiv (p : M × N) : SrcB p ≃ₗ[ℝ] TgtB p :=
   LinearEquiv.ofBijective (dualExternalTensorMap I J V W p)
     (bijective_dualExternalTensorMap (F := F) (G := G) p)
@@ -251,9 +272,10 @@ theorem dualExternalTensorEquiv_tmul_tmul {p : M × N} (φ : V p.1 →L[ℝ] Den
       externalTensorEquiv p (φ v ⊗ₜ[ℝ] ℓ w) :=
   dualExternalTensorMap_tmul_tmul φ w v ℓ
 
-/-- **The identification in frames.** In the preferred frames at `p₀`, the identification
-`Hom(V, |Λ|_M) ⊠ W ≅ Hom(V ⊠ Hom(W, |Λ|_N), |Λ|_{M × N})` is the constant map
-`c • TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`, with `c = prodFrameConstant E E'`. -/
+/-- *The identification in frames.* In the preferred frames at {lean}`p₀`, the identification
+$`\operatorname{Hom}(V, |\Lambda|_M) \boxtimes W \cong \operatorname{Hom}(V \boxtimes \operatorname{Hom}(W, |\Lambda|_N), |\Lambda|_{M \times N})`
+is the constant map $`c` times {name}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`, with
+$`c = \operatorname{prodFrameConstant}(E, E')`. -/
 theorem dualExternalTensorEquiv_inFrame {p₀ p : M × N}
     (hp : p ∈ (trivializationAt PS SrcB p₀).baseSet ∩
       (trivializationAt (PK →L[ℝ] ℝ) TgtB p₀).baseSet)
@@ -263,9 +285,9 @@ theorem dualExternalTensorEquiv_inFrame {p₀ p : M × N}
         PS →L[ℝ] (PK →L[ℝ] ℝ))) (trivializationAt PS SrcB p₀ ⟨p, u⟩).2 :=
   dualExternalTensorMap_inFrame hp u
 
-/-- **The inverse identification in frames.** In the preferred frames at `p₀`, the inverse of
-`TauCeti.DensityBundle.dualExternalTensorEquiv` is the constant map
-`c⁻¹ • (TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual)⁻¹`. -/
+/-- *The inverse identification in frames.* In the preferred frames at {lean}`p₀`, the inverse of
+{name}`TauCeti.DensityBundle.dualExternalTensorEquiv` is the constant map
+$`c^{-1}` times the inverse of {name}`TauCeti.ProjectiveTensor.dualTensorEquivDualTensorDual`. -/
 theorem dualExternalTensorEquiv_symm_inFrame {p₀ p : M × N}
     (hp : p ∈ (trivializationAt PS SrcB p₀).baseSet ∩
       (trivializationAt (PK →L[ℝ] ℝ) TgtB p₀).baseSet)
@@ -281,8 +303,8 @@ theorem dualExternalTensorEquiv_symm_inFrame {p₀ p : M × N}
 
 variable {n : WithTop ℕ∞}
 
-/-- **The identification is smooth.** `TauCeti.DensityBundle.dualExternalTensorEquiv` is a smooth
-map of total spaces. -/
+/-- *The identification is smooth.* {name}`TauCeti.DensityBundle.dualExternalTensorEquiv` is a
+smooth map of total spaces. -/
 theorem contMDiff_dualExternalTensorEquiv :
     ContMDiff ((I.prod J).prod 𝓘(ℝ, PS)) ((I.prod J).prod 𝓘(ℝ, PK →L[ℝ] ℝ)) n
       (fun q : TotalSpace PS SrcB ↦ TotalSpace.mk' (PK →L[ℝ] ℝ) (E := TgtB) q.proj
@@ -291,8 +313,8 @@ theorem contMDiff_dualExternalTensorEquiv :
     (prodFrameConstant E E' • (ProjectiveTensor.dualTensorEquivDualTensorDual ℝ F G :
       PS →L[ℝ] (PK →L[ℝ] ℝ))) fun _ _ hp u ↦ dualExternalTensorEquiv_inFrame hp u
 
-/-- **The inverse identification is smooth.** The inverse of
-`TauCeti.DensityBundle.dualExternalTensorEquiv` is a smooth map of total spaces. -/
+/-- *The inverse identification is smooth.* The inverse of
+{name}`TauCeti.DensityBundle.dualExternalTensorEquiv` is a smooth map of total spaces. -/
 theorem contMDiff_dualExternalTensorEquiv_symm :
     ContMDiff ((I.prod J).prod 𝓘(ℝ, PK →L[ℝ] ℝ)) ((I.prod J).prod 𝓘(ℝ, PS)) n
       (fun q : TotalSpace (PK →L[ℝ] ℝ) TgtB ↦ TotalSpace.mk' PS (E := SrcB) q.proj

@@ -8,30 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Riemannian
 import TauCeti.Analysis.InnerProductSpace.TensorProduct
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ParsevalFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames of pure tensors in an external tensor product
 
-Let `V → M` and `W → N` be real vector bundles with fibre metrics, and give the fibres of the
-external tensor product `V ⊠ W` over `M × N` the tensor product metric
-`⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫`. If `sᵢ` and `tⱼ` are Parseval frames of the fibres `V x` and
-`W y`, so that `v = ∑ᵢ ⟪sᵢ, v⟫ sᵢ` and `w = ∑ⱼ ⟪tⱼ, w⟫ tⱼ`, then the pure tensors `sᵢ ⊗ tⱼ` are a
-Parseval frame of the fibre of `V ⊠ W` over `(x, y)` (`TensorProduct.sum_inner_tmul_smul_tmul`).
+Let $`V \to M` and $`W \to N` be real vector bundles with fibre metrics, and give the fibres of the
+external tensor product $`V \boxtimes W` over $`M \times N` the tensor product metric
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle`. If
+$`s_i` and $`t_j` are Parseval frames of the fibres $`V(x)` and $`W(y)`, so that
+$`v = \sum_i \langle s_i, v \rangle s_i` and $`w = \sum_j \langle t_j, w \rangle t_j`, then the pure
+tensors $`s_i \otimes t_j` are a Parseval frame of the fibre of $`V \boxtimes W` over $`(x, y)`
+({name}`TensorProduct.sum_inner_tmul_smul_tmul`).
 
 Over compact bases, finite Parseval frames of smooth sections exist
-(`IsCompact.exists_sum_inner_smul_apply_eq`), so there are finitely many smooth sections `sₖ` of
-`V` and `tₗ` of `W` such that every smooth section of `V ⊠ W` is a finite sum
-`ζ = ∑ₖₗ fₖₗ • (sₖ ⊗ tₗ)` for some smooth coefficients `fₖₗ` on `M × N`
-(`TauCeti.exists_forall_eq_sum_smul_externalTensor`; the proof takes
-`fₖₗ = ⟪sₖ ⊗ tₗ, ζ⟫`). Together with
-`ContMDiffSection.smul_externalTensor_smul`, `(f s) ⊗ (g t) = (f(x) g(y)) (s ⊗ t)`, this reduces
-approximation questions for sections of `V ⊠ W` to functions on `M × N`.
+({name}`IsCompact.exists_sum_inner_smul_apply_eq`), so there are finitely many smooth sections
+$`s_k` of $`V` and $`t_l` of $`W` such that every smooth section of $`V \boxtimes W` is a finite sum
+$`\zeta = \sum_{k,l} f_{kl} \cdot (s_k \otimes t_l)` for some smooth coefficients $`f_{kl}` on
+$`M \times N` ({forward}`TauCeti.exists_forall_eq_sum_smul_externalTensor`; the proof takes
+$`f_{kl} = \langle s_k \otimes t_l, \zeta \rangle`). Together with
+{name}`ContMDiffSection.smul_externalTensor_smul`,
+$`(f s) \otimes (g t) = (f(x) g(y)) (s \otimes t)`, this reduces approximation questions for
+sections of $`V \boxtimes W` to functions on $`M \times N`.
 
 ## Main results
 
-* `TauCeti.exists_forall_eq_sum_smul_externalTensor`: over compact bases, every smooth section of
-  `V ⊠ W` is a combination of finitely many fixed pure tensors of smooth sections, with smooth
-  coefficients.
+* {forward}`TauCeti.exists_forall_eq_sum_smul_externalTensor`: over compact bases, every smooth
+  section of $`V \boxtimes W` is a combination of finitely many fixed pure tensors of smooth
+  sections, with smooth coefficients.
 -/
 
 public section
@@ -62,9 +68,10 @@ variable [∀ x, FiniteDimensional ℝ (V x)] [∀ y, FiniteDimensional ℝ (W y
   [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V]
   [ContMDiffVectorBundle ∞ G W J] [IsContMDiffRiemannianBundle J ∞ G W]
 
-/-- **Expansion in a frame of pure tensors.** Over compact bases there are finitely many smooth
-sections `sₖ` of `V` and `tₗ` of `W` such that every smooth section of `V ⊠ W` is
-`∑ₖₗ fₖₗ • (sₖ ⊗ tₗ)` for smooth functions `fₖₗ` on `M × N`. -/
+/-- *Expansion in a frame of pure tensors.* Over compact bases there are finitely many smooth
+sections $`s_k` of {lean}`V` and $`t_l` of {lean}`W` such that every smooth section of
+$`V \boxtimes W` is $`\sum_{k,l} f_{kl} \cdot (s_k \otimes t_l)` for smooth functions $`f_{kl}` on
+$`M \times N`. -/
 theorem exists_forall_eq_sum_smul_externalTensor :
     ∃ (n₁ n₂ : ℕ) (s : Fin n₁ → Cₛ^∞⟮I; F, V⟯) (t : Fin n₂ → Cₛ^∞⟮J; G, W⟯),
       ∀ ζ : Cₛ^∞⟮I.prod J; ProjectiveTensor ℝ F G, ExternalTensor ℝ V W⟯,

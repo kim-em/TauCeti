@@ -15,102 +15,111 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal regularity of distributions on manifolds, chart by chart
 
-Let `V → M` be a smooth real vector bundle over a smooth manifold modelled on a
-finite-dimensional real inner product space `E`, and let `T` be a real continuous linear functional
-on the bundle tests `TauCeti.BundleTest I F V`, for instance a distributional section of a bundle
-(`TauCeti.BundleDistribution`). In a smooth chart `c` with smooth inverse and a bundle frame `t`
-over its source, `T` has components along the vectors `v` of the model fibre `F`
-(`Bundle.Trivialization.chartComponent`), complex distributions on the chart target.
+Let $`V \to M` be a smooth real vector bundle over a smooth manifold modelled on a
+finite-dimensional real inner product space $`E`, and let $`T` be a real continuous linear
+functional on the bundle tests `TauCeti.BundleTest I F V`, for instance a distributional section of
+a bundle ({name}`TauCeti.BundleDistribution`). In a smooth chart $`c` with smooth inverse and a
+bundle frame $`t` over its source, $`T` has components along the vectors $`v` of the model fibre
+$`F` ({name}`Bundle.Trivialization.chartComponent`), complex distributions on the chart target.
 
-Let `P` be an invariant notion of microlocal regularity of distributions on open subsets of `E`
-(`Distribution.IsInvariantMicrolocalRegularity`), such as microlocal smoothness or microlocal
-`H^s` regularity. The functional `T` **satisfies `P` at a covector `ξ` at `x`**
-(`TauCeti.BundleTest.IsMicrolocallyAt`) when, in some such chart at `x` and frame, all its
-components satisfy `P` at `c x` in the direction of the covector `ξ ∘ D(c⁻¹)(c x)` read in the
-chart, identified with a vector of `E` through the inner product. The chart and the frame do not
-matter: for two charts `c`, `c'` with frames `t`, `t'`, and a point `y = c' x` with `x` in both
-chart sources,
+Let $`P` be an invariant notion of microlocal regularity of distributions on open subsets of $`E`
+({name}`Distribution.IsInvariantMicrolocalRegularity`), such as microlocal smoothness or microlocal
+$`H^s` regularity. The functional $`T` *satisfies $`P` at a covector $`\xi` at $`x`*
+({forward}`TauCeti.BundleTest.IsMicrolocallyAt`) when, in some such chart at $`x` and frame, all its
+components satisfy $`P` at `c x` in the direction of the covector $`\xi \circ D(c^{-1})(c x)` read
+in the chart, identified with a vector of $`E` through the inner product. The chart and the frame do
+not matter: for two charts $`c`, $`c'` with frames $`t`, $`t'`, and a point `y = c' x` with $`x` in
+both chart sources,
 
-`S'_v` satisfies `P` at `(y, Dκ(y)ᵀ η)` for all `v` if and only if
-`S_v` satisfies `P` at `(κ y, η)` for all `v`,
+$`S'_v` satisfies $`P` at `(y, Dκ(y)ᵀ η)` for all $`v` if and only if
+$`S_v` satisfies $`P` at $`(\kappa y, \eta)` for all $`v`,
 
-where `S_v` and `S'_v` are the components in `(t, c)` and in `(t', c')`, and `κ = c ∘ c'⁻¹` is the
-chart transition (`Bundle.Trivialization.forall_chartComponent_microlocal_iff`). Hence `T`
-satisfies `P` at `ξ` exactly when its components do in any chart and frame
-(`TauCeti.BundleTest.isMicrolocallyAt_iff`).
+where $`S_v` and $`S'_v` are the components in $`(t, c)` and in $`(t', c')`, and
+$`\kappa = c \circ c'^{-1}` is the chart transition
+({forward}`Bundle.Trivialization.forall_chartComponent_microlocal_iff`). Hence $`T` satisfies $`P`
+at $`\xi` exactly when its components do in any chart and frame
+({forward}`TauCeti.BundleTest.isMicrolocallyAt_iff`).
 
-The nonzero covectors at which `T` does not satisfy `P` form its singular set for `P`
-(`TauCeti.BundleTest.microlocalSingularSet`). This is the common construction behind the wave
-front set (`TauCeti.BundleTest.waveFrontSet`) and the `H^s` wave front set
+The nonzero covectors at which $`T` does not satisfy $`P` form its singular set for $`P`
+({forward}`TauCeti.BundleTest.microlocalSingularSet`). This is the common construction behind the
+wave front set (`TauCeti.BundleTest.waveFrontSet`) and the $`H^s` wave front set
 (`TauCeti.BundleTest.sobolevWaveFrontSet`) of functionals on bundle tests, and the microlocal
-analogue of `TauCeti.BundleTest.IsLocallyAt`: a notion of local regularity, read as one which
+analogue of {name}`TauCeti.BundleTest.IsLocallyAt`: a notion of local regularity, read as one which
 ignores the covector, holds at a covector exactly when it holds near its base point
-(`TauCeti.BundleTest.isMicrolocallyAt_iff_isLocallyAt`).
+({forward}`TauCeti.BundleTest.isMicrolocallyAt_iff_isLocallyAt`).
 
 ## The argument
 
-Near `y`, the component along `v` in `(t', c')` is
+Near $`y`, the component along $`v` in $`(t', c')` is
 
 `S'_v = ∑ⱼ gⱼ κ^* S_{bⱼ}`, with `gⱼ = |det Dκ| · bⱼ*(G(c'⁻¹ ·) v)`,
 
-for the change of frame `G = t ∘ t'⁻¹` and a basis `(bⱼ)` of `F`
-(`Bundle.Trivialization.exists_restrictCLM_chartComponent_eq_sum`), where `κ^*` is the pullback of
-distributions (`Distribution.compCLMOfOpenPartialHomeomorph`). The pullback transforms `P` by the
-transpose of `Dκ`, and restriction, smooth multiples and finite sums preserve it. Exchanging the
-roles of the two charts gives the converse. On the manifold, the chain rule
-`D(c⁻¹)(c x) = D(c₀⁻¹)(c₀ x) ∘ Dκ(c x)` for `κ = c₀ ∘ c⁻¹`
-(`OpenPartialHomeomorph.mfderiv_symm_eq_mfderiv_symm_comp_fderiv_symm_trans`) identifies the
+for the change of frame $`G = t \circ t'^{-1}` and a basis $`(b_j)` of $`F`
+({name}`Bundle.Trivialization.exists_restrictCLM_chartComponent_eq_sum`), where `κ^*` is the
+pullback of distributions ({name}`Distribution.compCLMOfOpenPartialHomeomorph`). The pullback
+transforms $`P` by the transpose of `Dκ`, and restriction, smooth multiples and finite sums preserve
+it. Exchanging the roles of the two charts gives the converse. On the manifold, the chain rule
+`D(c⁻¹)(c x) = D(c₀⁻¹)(c₀ x) ∘ Dκ(c x)` for $`\kappa = c_0 \circ c^{-1}`
+({name}`OpenPartialHomeomorph.mfderiv_symm_eq_mfderiv_symm_comp_fderiv_symm_trans`) identifies the
 covectors read in two charts.
 
 ## Main declarations
 
-* `Bundle.Trivialization.forall_chartComponent_microlocal_iff`: for an invariant notion of
+* {forward}`Bundle.Trivialization.forall_chartComponent_microlocal_iff`: for an invariant notion of
   microlocal regularity, the regularity of all components does not depend on the chart and the
   frame, covectors transforming by the transpose of the derivative of the chart transition.
-* `Bundle.Trivialization.forall_chartComponent_microlocal_iff_of_chart`: in one chart, it does not
-  depend on the frame.
-* `TauCeti.BundleTest.IsMicrolocallyAt`: the functional `T` satisfies `P` at a covector of `M`, and
-  `TauCeti.BundleTest.isMicrolocallyAt_iff`, its characterization in every chart and frame.
-* `TauCeti.BundleTest.forall_chartComponent_iff_forall_isMicrolocallyAt`: in a chart and frame,
-  `T` satisfies `P` at every nonzero covector at `x` exactly when all its components satisfy `P` at
-  `c x` in every nonzero direction.
-* `TauCeti.BundleTest.isMicrolocallyAt_smul_iff`, `TauCeti.BundleTest.IsMicrolocallyAt.add`,
-  `TauCeti.BundleTest.IsMicrolocallyAt.smul`: it depends only on the ray through the covector and
-  is preserved by sums and real multiples.
-* `TauCeti.BundleTest.isMicrolocallyAt_neg_iff`,
-  `TauCeti.BundleTest.mk_neg_mem_microlocalSingularSet_iff`: if complex conjugation reflects `P`
-  in the frequency variable, it does not distinguish `ξ` from `-ξ`, since the components of a real
-  functional are fixed by conjugation (`Bundle.Trivialization.mapCLM_conj_chartComponent`).
-* `TauCeti.BundleTest.isOpen_setOf_isMicrolocallyAt`: it is an open condition on the cotangent
-  bundle.
-* `TauCeti.BundleTest.IsMicrolocallyAt.smulLeftDualCLM`,
-  `TauCeti.BundleTest.isMicrolocallyAt_smulLeftDualCLM_iff`,
-  `TauCeti.BundleTest.isMicrolocallyAt_smulLeftDualCLM_of_notMem_tsupport`: it is preserved by
-  smooth multiples `f T` (`TauCeti.BundleTest.smulLeftDualCLM`), unchanged by them where `f` does
-  not vanish, and on a manifold without boundary `f T` satisfies it at every covector over a point
-  outside the support of `f`.
-* `TauCeti.BundleTest.microlocalSingularSet`: the nonzero covectors at which `T` does not satisfy
-  `P`. It is conic (`TauCeti.BundleTest.mk_smul_mem_microlocalSingularSet_iff`), closed in the
-  complement of the zero section (`TauCeti.BundleTest.isOpen_diff_microlocalSingularSet`), the
-  singular set of a sum lies in the union (`TauCeti.BundleTest.microlocalSingularSet_add_subset`),
-  and that of a smooth multiple `f T` lies in that of `T` over the support of `f`
-  (`TauCeti.BundleTest.microlocalSingularSet_smulLeftDualCLM_subset`) and agrees with it where
-  `f` does not vanish (`TauCeti.BundleTest.mem_microlocalSingularSet_smulLeftDualCLM_iff`,
-  `TauCeti.BundleTest.microlocalSingularSet_smulLeftDualCLM_of_forall_mem_ne_zero`). A set of
-  points of `M` at which `T` fails `P` at some nonzero covector is its projection
-  (`TauCeti.BundleTest.proj_image_microlocalSingularSet`).
+* {forward}`Bundle.Trivialization.forall_chartComponent_microlocal_iff_of_chart`: in one chart, it
+  does not depend on the frame.
+* {forward}`TauCeti.BundleTest.IsMicrolocallyAt`: the functional $`T` satisfies $`P` at a covector
+  of $`M`, and {forward}`TauCeti.BundleTest.isMicrolocallyAt_iff`, its characterization in every
+  chart and frame.
+* {forward}`TauCeti.BundleTest.forall_chartComponent_iff_forall_isMicrolocallyAt`: in a chart and
+  frame, $`T` satisfies $`P` at every nonzero covector at $`x` exactly when all its components
+  satisfy $`P` at `c x` in every nonzero direction.
+* {forward}`TauCeti.BundleTest.isMicrolocallyAt_smul_iff`,
+  {forward}`TauCeti.BundleTest.IsMicrolocallyAt.add`,
+  {forward}`TauCeti.BundleTest.IsMicrolocallyAt.smul`: it depends only on the ray through the
+  covector and is preserved by sums and real multiples.
+* {forward}`TauCeti.BundleTest.isMicrolocallyAt_neg_iff`,
+  {forward}`TauCeti.BundleTest.mk_neg_mem_microlocalSingularSet_iff`: if complex conjugation
+  reflects $`P` in the frequency variable, it does not distinguish $`\xi` from $`-\xi`, since the
+  components of a real functional are fixed by conjugation
+  ({name}`Bundle.Trivialization.mapCLM_conj_chartComponent`).
+* {forward}`TauCeti.BundleTest.isOpen_setOf_isMicrolocallyAt`: it is an open condition on the
+  cotangent bundle.
+* {forward}`TauCeti.BundleTest.IsMicrolocallyAt.smulLeftDualCLM`,
+  {forward}`TauCeti.BundleTest.isMicrolocallyAt_smulLeftDualCLM_iff`,
+  {forward}`TauCeti.BundleTest.isMicrolocallyAt_smulLeftDualCLM_of_notMem_tsupport`: it is preserved
+  by smooth multiples `f T` ({name}`TauCeti.BundleTest.smulLeftDualCLM`), unchanged by them where
+  $`f` does not vanish, and on a manifold without boundary `f T` satisfies it at every covector over
+  a point outside the support of $`f`.
+* {forward}`TauCeti.BundleTest.microlocalSingularSet`: the nonzero covectors at which $`T` does not
+  satisfy $`P`. It is conic ({forward}`TauCeti.BundleTest.mk_smul_mem_microlocalSingularSet_iff`),
+  closed in the complement of the zero section
+  ({forward}`TauCeti.BundleTest.isOpen_diff_microlocalSingularSet`), the singular set of a sum lies
+  in the union ({forward}`TauCeti.BundleTest.microlocalSingularSet_add_subset`), and that of a
+  smooth multiple `f T` lies in that of $`T` over the support of $`f`
+  ({forward}`TauCeti.BundleTest.microlocalSingularSet_smulLeftDualCLM_subset`) and agrees with it
+  where $`f` does not vanish
+  ({forward}`TauCeti.BundleTest.mem_microlocalSingularSet_smulLeftDualCLM_iff`,
+  {forward}`TauCeti.BundleTest.microlocalSingularSet_smulLeftDualCLM_of_forall_mem_ne_zero`). A set
+  of points of $`M` at which $`T` fails $`P` at some nonzero covector is its projection
+  ({forward}`TauCeti.BundleTest.proj_image_microlocalSingularSet`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.2 (the wave front set on a manifold, after Theorem 8.2.4) and §8.1 (the
   wave front set of a vector-valued distribution).
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997, §11.1
-  (the `H^s` wave front set, and its invariance under diffeomorphisms).
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997, §11.1
+  (the $`H^s` wave front set, and its invariance under diffeomorphisms).
 -/
 
 public section
@@ -138,8 +147,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   {hc' : ContMDiffOn I 𝓘(ℝ, E) ∞ c' c'.source} {hct' : c'.source ⊆ t'.baseSet}
   {P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop}
 
-/-- If every component in `(t, c)` satisfies `P` at `(κ y, (Dκ⁻¹(κ y))ᵀ ξ)`, for the transition
-`κ = c ∘ c'⁻¹`, then every component in `(t', c')` satisfies `P` at `(y, ξ)`. -/
+/-- If every component in $`(t, c)` satisfies {lean}`P` at `(κ y, (Dκ⁻¹(κ y))ᵀ ξ)`, for the
+transition $`\kappa = c \circ c'^{-1}`, then every component in $`(t', c')` satisfies {lean}`P` at
+$`(y, \xi)`. -/
 private theorem chartComponent_of_forall_microlocal (hP : IsInvariantMicrolocalRegularity P)
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
     (hcs' : ContMDiffOn 𝓘(ℝ, E) I ∞ c'.symm c'.target) (T : BundleTest I F V →L_c[ℝ] ℝ)
@@ -155,11 +165,12 @@ private theorem chartComponent_of_forall_microlocal (hP : IsInvariantMicrolocalR
   exact hP.sum hyB fun j _ ↦
     hP.smulLeftCLM (hg j) (hP.compCLMOfOpenPartialHomeomorph he he' hB hBc hyB (h _))
 
-/-- **Independence of the chart and the frame.** Let `P` be an invariant notion of microlocal
-regularity, let `c` and `c'` be smooth charts with smooth inverses, with frames `t` and `t'` over
-their sources, and let `y = c' x` for a point `x` of both chart sources. All components of the
-local representative of `T` in `(t', c')` satisfy `P` at `(y, Dκ(y)ᵀ η)`, for the chart transition
-`κ = c ∘ c'⁻¹`, exactly when all components in `(t, c)` satisfy `P` at `(κ y, η)`. -/
+/-- *Independence of the chart and the frame.* Let {lean}`P` be an invariant notion of microlocal
+regularity, let {lean}`c` and {lean}`c'` be smooth charts with smooth inverses, with frames
+{lean}`t` and {lean}`t'` over their sources, and let `y = c' x` for a point $`x` of both chart
+sources. All components of the local representative of {lean}`T` in $`(t', c')` satisfy {lean}`P` at
+`(y, Dκ(y)ᵀ η)`, for the chart transition $`\kappa = c \circ c'^{-1}`, exactly when all components
+in $`(t, c)` satisfy {lean}`P` at $`(\kappa y, \eta)`. -/
 theorem forall_chartComponent_microlocal_iff (hP : IsInvariantMicrolocalRegularity P)
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
     (hcs' : ContMDiffOn 𝓘(ℝ, E) I ∞ c'.symm c'.target) (T : BundleTest I F V →L_c[ℝ] ℝ)
@@ -188,9 +199,10 @@ theorem forall_chartComponent_microlocal_iff (hP : IsInvariantMicrolocalRegulari
     rw [hη]
     exact h w
 
-/-- **Independence of the frame.** In a smooth chart `c` with smooth inverse, for an invariant
-notion of microlocal regularity `P`, all components of the local representative of `T` in the
-frame `t'` satisfy `P` at `(y, η)` exactly when all components in the frame `t` do. -/
+/-- *Independence of the frame.* In a smooth chart {lean}`c` with smooth inverse, for an invariant
+notion of microlocal regularity {lean}`P`, all components of the local representative of {lean}`T`
+in the frame {lean}`t'` satisfy {lean}`P` at $`(y, \eta)` exactly when all components in the frame
+{lean}`t` do. -/
 theorem forall_chartComponent_microlocal_iff_of_chart (hP : IsInvariantMicrolocalRegularity P)
     (hcs : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target) (hct' : c.source ⊆ t'.baseSet)
     (T : BundleTest I F V →L_c[ℝ] ℝ) {y : E} (hy : y ∈ c.target) (η : E) :
@@ -220,16 +232,17 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V I] [IsManifold I ∞ M]
 
-/-- A real functional `T` on bundle tests **satisfies the notion of microlocal regularity `P` at a
-covector `ξ` at `x`** if, in some smooth chart `c` at `x` with smooth inverse and some frame `t`
-over its source, every component of the local representative of `T` satisfies `P` at `c x` in the
-direction of the covector `ξ ∘ D(c⁻¹)(c x)` read in the chart, identified with a vector of `E`
-through the inner product. For an invariant notion of microlocal regularity `P`, the chart and the
-frame do not matter (`TauCeti.BundleTest.isMicrolocallyAt_iff`).
+/-- A real functional {lean}`T` on bundle tests *satisfies the notion of microlocal regularity
+{lean}`P` at a covector {lean}`ξ` at {lean}`x`* if, in some smooth chart $`c` at {lean}`x` with
+smooth inverse and some frame $`t` over its source, every component of the local representative of
+{lean}`T` satisfies {lean}`P` at `c x` in the direction of the covector $`\xi \circ D(c^{-1})(c x)`
+read in the chart, identified with a vector of {lean}`E` through the inner product. For an invariant
+notion of microlocal regularity {lean}`P`, the chart and the frame do not matter
+({forward}`TauCeti.BundleTest.isMicrolocallyAt_iff`).
 
-The notion is meant for a boundaryless model `I`, where such charts exist at every point. At a
-boundary point of a manifold with boundary there is no chart into `E`, and `T` never satisfies `P`
-there. -/
+The notion is meant for a boundaryless model {name}`I`, where such charts exist at every point. At a
+boundary point of a manifold with boundary there is no chart into {lean}`E`, and {lean}`T` never
+satisfies {lean}`P` there. -/
 def IsMicrolocallyAt (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop)
     (T : BundleTest I F V →L_c[ℝ] ℝ) (x : M) (ξ : TangentSpace I x →L[ℝ] ℝ) : Prop :=
   ∃ (t : Trivialization F (π F V)) (_ : MemTrivializationAtlas t) (c : OpenPartialHomeomorph M E)
@@ -241,10 +254,10 @@ def IsMicrolocallyAt (P : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop
 variable {P Q : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → E → Prop} {S T : BundleTest I F V →L_c[ℝ] ℝ}
   {x : M} {ξ : TangentSpace I x →L[ℝ] ℝ}
 
-/-- Unfolding `TauCeti.BundleTest.IsMicrolocallyAt`: `T` satisfies `P` at `ξ` exactly when, in some
-smooth chart `c` at `x` with smooth inverse and some frame `t` over its source, every component of
-the local representative of `T` satisfies `P` at `c x` in the direction of `ξ` read in the chart. No
-property of `P` is needed. -/
+/-- Unfolding {name}`TauCeti.BundleTest.IsMicrolocallyAt`: {lean}`T` satisfies {lean}`P` at
+{lean}`ξ` exactly when, in some smooth chart $`c` at {lean}`x` with smooth inverse and some frame
+$`t` over its source, every component of the local representative of {lean}`T` satisfies {lean}`P`
+at `c x` in the direction of {lean}`ξ` read in the chart. No property of {lean}`P` is needed. -/
 theorem isMicrolocallyAt_def :
     IsMicrolocallyAt P T x ξ ↔ ∃ (t : Trivialization F (π F V)) (_ : MemTrivializationAtlas t)
       (c : OpenPartialHomeomorph M E) (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
@@ -253,18 +266,19 @@ theorem isMicrolocallyAt_def :
         ((toDual ℝ E).symm (ξ ∘L mfderiv 𝓘(ℝ, E) I c.symm (c x))) :=
   Iff.rfl
 
-/-- **Local regularity as microlocal regularity.** A notion of local regularity `P`, read as a
-notion of microlocal regularity which ignores the covector, holds at every covector `ξ` at `x`
-exactly when `T` satisfies `P` near `x`. Both sides unfold to the same chart condition, since the
-covector read in the chart is discarded. -/
+/-- *Local regularity as microlocal regularity.* A notion of local regularity $`P`, read as a notion
+of microlocal regularity which ignores the covector, holds at every covector {lean}`ξ` at {lean}`x`
+exactly when {lean}`T` satisfies $`P` near {lean}`x`. Both sides unfold to the same chart condition,
+since the covector read in the chart is discarded. -/
 theorem isMicrolocallyAt_iff_isLocallyAt {P₀ : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop} :
     IsMicrolocallyAt (fun Ω S y _ ↦ P₀ Ω S y) T x ξ ↔ IsLocallyAt P₀ T x :=
   isMicrolocallyAt_def.trans isLocallyAt_def.symm
 
-/-- **Microlocal regularity in any chart and frame.** Let `P` be an invariant notion of microlocal
-regularity. For a smooth chart `c` at `x` with smooth inverse and a frame `t` over its source, `T`
-satisfies `P` at the covector `ξ` at `x` exactly when every component of its local representative
-in `(t, c)` satisfies `P` at `c x` in the direction of `ξ` read in the chart. -/
+/-- *Microlocal regularity in any chart and frame.* Let {lean}`P` be an invariant notion of
+microlocal regularity. For a smooth chart {lean}`c` at {lean}`x` with smooth inverse and a frame
+{lean}`t` over its source, {lean}`T` satisfies {lean}`P` at the covector {lean}`ξ` at {lean}`x`
+exactly when every component of its local representative in $`(t, c)` satisfies {lean}`P` at
+{lean}`c x` in the direction of {lean}`ξ` read in the chart. -/
 theorem isMicrolocallyAt_iff (hP : IsInvariantMicrolocalRegularity P)
     (T : BundleTest I F V →L_c[ℝ] ℝ) {t : Trivialization F (π F V)} [MemTrivializationAtlas t]
     {c : OpenPartialHomeomorph M E} (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
@@ -303,12 +317,13 @@ theorem isMicrolocallyAt_iff (hP : IsInvariantMicrolocalRegularity P)
   rw [hD, hwx, OpenPartialHomeomorph.coe_trans]
   exact ContinuousLinearMap.comp_apply _ _ _
 
-/-- **Nonzero covectors read in a chart.** Let `P` be an invariant notion of microlocal regularity.
-For a smooth chart `c` at `x` with smooth inverse and a frame `t` over its source, every component
-of the local representative of `T` in `(t, c)` satisfies `P` at `c x` in every nonzero direction of
-`E` exactly when `T` satisfies `P` at every nonzero covector at `x`. Reading covectors at `x` in the
-chart is a bijection onto the covectors of `E`
-(`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`) that sends only the zero
+/-- *Nonzero covectors read in a chart.* Let {lean}`P` be an invariant notion of microlocal
+regularity. For a smooth chart {lean}`c` at {lean}`x` with smooth inverse and a frame {lean}`t` over
+its source, every component of the local representative of {lean}`T` in $`(t, c)` satisfies
+{lean}`P` at {lean}`c x` in every nonzero direction of {lean}`E` exactly when {lean}`T` satisfies
+{lean}`P` at every nonzero covector at {lean}`x`. Reading covectors at {lean}`x` in the chart is a
+bijection onto the covectors of {lean}`E`
+({name}`OpenPartialHomeomorph.MDifferentiable.comp_mfderiv_symm_bijective`) that sends only the zero
 covector to zero. -/
 theorem forall_chartComponent_iff_forall_isMicrolocallyAt (hP : IsInvariantMicrolocalRegularity P)
     (T : BundleTest I F V →L_c[ℝ] ℝ) {t : Trivialization F (π F V)} [MemTrivializationAtlas t]
@@ -327,16 +342,16 @@ theorem forall_chartComponent_iff_forall_isMicrolocallyAt (hP : IsInvariantMicro
   have hξ : ξ ≠ 0 := mt (c.toDual_symm_comp_mfderiv_symm_eq_zero_iff hc hcs hx).2 hη
   exact (isMicrolocallyAt_iff hP T hc hcs hct hx ξ).1 (h ξ hξ) v
 
-/-- **Monotonicity in the notion.** If `P` implies `Q`, then satisfying `P` at a covector implies
-satisfying `Q` there. -/
+/-- *Monotonicity in the notion.* If {lean}`P` implies {lean}`Q`, then satisfying {lean}`P` at a
+covector implies satisfying {lean}`Q` there. -/
 theorem IsMicrolocallyAt.mono (h : IsMicrolocallyAt P T x ξ)
     (hPQ : ∀ (Ω : Opens E) (S : 𝓓'(Ω, ℂ)) (y η : E), P Ω S y η → Q Ω S y η) :
     IsMicrolocallyAt Q T x ξ :=
   let ⟨t, ht, c, hc, hcs, hct, hx, h⟩ := h
   ⟨t, ht, c, hc, hcs, hct, hx, fun v ↦ hPQ _ _ _ _ (h v)⟩
 
-/-- For an invariant notion of microlocal regularity `P`, satisfying `P` on the manifold depends
-only on the ray through the covector. -/
+/-- For an invariant notion of microlocal regularity {lean}`P`, satisfying {lean}`P` on the manifold
+depends only on the ray through the covector. -/
 theorem isMicrolocallyAt_smul_iff (hP : IsInvariantMicrolocalRegularity P) {r : ℝ} (hr : 0 < r) :
     IsMicrolocallyAt P T x (r • ξ) ↔ IsMicrolocallyAt P T x ξ := by
   have key {a : ℝ} (ha : 0 < a) {ζ : TangentSpace I x →L[ℝ] ℝ} :
@@ -351,10 +366,10 @@ theorem isMicrolocallyAt_smul_iff (hP : IsInvariantMicrolocalRegularity P) {r : 
   refine ⟨fun h ↦ ?_, key hr⟩
   simpa [smul_smul, inv_mul_cancel₀ hr.ne'] using key (inv_pos.2 hr) h
 
-/-- **Symmetry under `ξ ↦ -ξ`.** If complex conjugation reflects the notion `P` in the frequency
-variable, as it does for microlocal smoothness and microlocal `H^s` regularity, then a real
-functional on bundle tests satisfies `P` at `-ξ` exactly when it satisfies `P` at `ξ`: its
-components are real distributions, fixed by conjugation. -/
+/-- *Symmetry under $`\xi \mapsto -\xi`.* If complex conjugation reflects the notion {lean}`P` in
+the frequency variable, as it does for microlocal smoothness and microlocal $`H^s` regularity, then
+a real functional on bundle tests satisfies {lean}`P` at $`-\xi` exactly when it satisfies {lean}`P`
+at {lean}`ξ`: its components are real distributions, fixed by conjugation. -/
 theorem isMicrolocallyAt_neg_iff
     (hconj : ∀ (Ω : Opens E) (S : 𝓓'(Ω, ℂ)) (y η : E),
       P Ω (mapCLM conjCLE.toContinuousLinearMap S) y η ↔ P Ω S y (-η)) :
@@ -370,8 +385,8 @@ theorem isMicrolocallyAt_neg_iff
     exact h v
   exact ⟨fun h ↦ by simpa using key h, key⟩
 
-/-- For an invariant notion of microlocal regularity `P`, the sum of two functionals satisfying
-`P` at a covector satisfies `P` there. -/
+/-- For an invariant notion of microlocal regularity {lean}`P`, the sum of two functionals
+satisfying {lean}`P` at a covector satisfies {lean}`P` there. -/
 theorem IsMicrolocallyAt.add (hP : IsInvariantMicrolocalRegularity P)
     (hS : IsMicrolocallyAt P S x ξ) (hT : IsMicrolocallyAt P T x ξ) :
     IsMicrolocallyAt P (S + T) x ξ := by
@@ -381,8 +396,8 @@ theorem IsMicrolocallyAt.add (hP : IsInvariantMicrolocalRegularity P)
   rw [chartComponent_add]
   exact hP.add (hS v) (hT' v)
 
-/-- For an invariant notion of microlocal regularity `P`, a real multiple of a functional
-satisfying `P` at a covector satisfies `P` there. -/
+/-- For an invariant notion of microlocal regularity {lean}`P`, a real multiple of a functional
+satisfying {lean}`P` at a covector satisfies {lean}`P` there. -/
 theorem IsMicrolocallyAt.smul (hP : IsInvariantMicrolocalRegularity P)
     (h : IsMicrolocallyAt P T x ξ) (a : ℝ) : IsMicrolocallyAt P (a • T) x ξ := by
   obtain ⟨t, ht, c, hc, hcs, hct, hx, h⟩ := h
@@ -400,9 +415,9 @@ theorem isMicrolocallyAt_zero [I.Boundaryless] (hP : IsInvariantMicrolocalRegula
   rw [chartComponent_zero]
   exact hP.zero (c.map_source hx) _
 
-/-- **Microlocal regularity is an open condition.** For an invariant notion of microlocal
-regularity `P`, the covectors at which a real functional on bundle tests satisfies `P` form an
-open subset of the cotangent bundle. -/
+/-- *Microlocal regularity is an open condition.* For an invariant notion of microlocal regularity
+{lean}`P`, the covectors at which a real functional on bundle tests satisfies {lean}`P` form an open
+subset of the cotangent bundle. -/
 theorem isOpen_setOf_isMicrolocallyAt (hP : IsInvariantMicrolocalRegularity P)
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
     IsOpen {p : CotangentBundle I M | IsMicrolocallyAt P T p.proj p.snd} := by
@@ -445,8 +460,8 @@ theorem isOpen_setOf_isMicrolocallyAt (hP : IsInvariantMicrolocalRegularity P)
 
 /-! ### Multiplication by smooth functions -/
 
-/-- For an invariant notion of microlocal regularity `P`, a smooth multiple `f T` of a functional
-satisfying `P` at a covector satisfies `P` there. -/
+/-- For an invariant notion of microlocal regularity {lean}`P`, a smooth multiple `f T` of a
+functional satisfying {lean}`P` at a covector satisfies {lean}`P` there. -/
 theorem IsMicrolocallyAt.smulLeftDualCLM (hP : IsInvariantMicrolocalRegularity P)
     (h : IsMicrolocallyAt P T x ξ) (f : C^∞⟮I, M; ℝ⟯) :
     IsMicrolocallyAt P (smulLeftDualCLM f T) x ξ := by
@@ -458,8 +473,8 @@ theorem IsMicrolocallyAt.smulLeftDualCLM (hP : IsInvariantMicrolocalRegularity P
   rw [← hP.restrictCLM_iff hBt hyB, restrictCLM_chartComponent_eq_smulLeftCLM hg (hB T)]
   exact hP.smulLeftCLM hg ((hP.restrictCLM_iff hBt hyB _).2 (h v))
 
-/-- For an invariant notion of microlocal regularity `P`, where `f` does not vanish, a smooth
-multiple `f T` satisfies `P` exactly where `T` does. -/
+/-- For an invariant notion of microlocal regularity {lean}`P`, where {lean}`f` does not vanish, a
+smooth multiple `f T` satisfies {lean}`P` exactly where {lean}`T` does. -/
 theorem isMicrolocallyAt_smulLeftDualCLM_iff (hP : IsInvariantMicrolocalRegularity P)
     {f : C^∞⟮I, M; ℝ⟯} (hfx : f x ≠ 0) :
     IsMicrolocallyAt P (smulLeftDualCLM f T) x ξ ↔ IsMicrolocallyAt P T x ξ := by
@@ -475,8 +490,9 @@ theorem isMicrolocallyAt_smulLeftDualCLM_iff (hP : IsInvariantMicrolocalRegulari
   exact h v
 
 variable (P) in
-/-- For an invariant notion of microlocal regularity `P`, on a manifold without boundary, a smooth
-multiple `f T` satisfies `P` at every covector at a point outside the support of `f`. -/
+/-- For an invariant notion of microlocal regularity {lean}`P`, on a manifold without boundary, a
+smooth multiple `f T` satisfies {lean}`P` at every covector at a point outside the support of
+{lean}`f`. -/
 theorem isMicrolocallyAt_smulLeftDualCLM_of_notMem_tsupport [I.Boundaryless]
     (hP : IsInvariantMicrolocalRegularity P) (T : BundleTest I F V →L_c[ℝ] ℝ)
     {f : C^∞⟮I, M; ℝ⟯} (hx : x ∉ tsupport f) (ξ : TangentSpace I x →L[ℝ] ℝ) :
@@ -500,10 +516,11 @@ theorem isMicrolocallyAt_smulLeftDualCLM_of_notMem_tsupport [I.Boundaryless]
 /-! ### The singular set -/
 
 variable (I P) in
-/-- The **singular set** of a real functional `T` on bundle tests for a notion of microlocal
-regularity `P`: the nonzero covectors of `M` at which `T` does not satisfy `P`. For microlocal
-smoothness this is the wave front set (`TauCeti.BundleTest.waveFrontSet`), and for microlocal `H^s`
-regularity the `H^s` wave front set (`TauCeti.BundleTest.sobolevWaveFrontSet`). -/
+/-- The *singular set* of a real functional {lean}`T` on bundle tests for a notion of microlocal
+regularity {lean}`P`: the nonzero covectors of {lean}`M` at which {lean}`T` does not satisfy
+{lean}`P`. For microlocal smoothness this is the wave front set (`TauCeti.BundleTest.waveFrontSet`),
+and for microlocal $`H^s` regularity the $`H^s` wave front set
+(`TauCeti.BundleTest.sobolevWaveFrontSet`). -/
 def microlocalSingularSet (T : BundleTest I F V →L_c[ℝ] ℝ) : Set (CotangentBundle I M) :=
   {p | p.snd ≠ 0 ∧ ¬ IsMicrolocallyAt P T p.proj p.snd}
 
@@ -512,10 +529,11 @@ theorem mem_microlocalSingularSet_iff {p : CotangentBundle I M} :
     p ∈ microlocalSingularSet I P T ↔ p.snd ≠ 0 ∧ ¬ IsMicrolocallyAt P T p.proj p.snd :=
   Iff.rfl
 
-/-- **The projection of the singular set.** If a set `S` of points of `M` is the set of points at
-which `T` fails `P` at some nonzero covector, then `S` is the projection of the singular set of `T`
-for `P` to `M`. This is how the singular support and the `H^s` singular support are the
-projections of the wave front set and of the `H^s` wave front set. -/
+/-- *The projection of the singular set.* If a set {lean}`S` of points of {lean}`M` is the set of
+points at which {lean}`T` fails {lean}`P` at some nonzero covector, then {lean}`S` is the projection
+of the singular set of {lean}`T` for {lean}`P` to {lean}`M`. This is how the singular support and
+the $`H^s` singular support are the projections of the wave front set and of the $`H^s` wave front
+set. -/
 theorem proj_image_microlocalSingularSet {S : Set M}
     (h : ∀ x, x ∉ S ↔ ∀ ξ : TangentSpace I x →L[ℝ] ℝ, ξ ≠ 0 → IsMicrolocallyAt P T x ξ) :
     TotalSpace.proj '' microlocalSingularSet I P T = S := by
@@ -535,8 +553,8 @@ theorem mk_smul_mem_microlocalSingularSet_iff (hP : IsInvariantMicrolocalRegular
       TotalSpace.mk x ξ ∈ microlocalSingularSet I P T := by
   simp [isMicrolocallyAt_smul_iff hP hr, hr.ne']
 
-/-- If complex conjugation reflects `P` in the frequency variable, the singular set of a real
-functional is symmetric: it contains `-ξ` exactly when it contains `ξ`. -/
+/-- If complex conjugation reflects {lean}`P` in the frequency variable, the singular set of a real
+functional is symmetric: it contains $`-\xi` exactly when it contains {lean}`ξ`. -/
 theorem mk_neg_mem_microlocalSingularSet_iff
     (hconj : ∀ (Ω : Opens E) (S : 𝓓'(Ω, ℂ)) (y η : E),
       P Ω (mapCLM conjCLE.toContinuousLinearMap S) y η ↔ P Ω S y (-η)) :
@@ -544,7 +562,7 @@ theorem mk_neg_mem_microlocalSingularSet_iff
       TotalSpace.mk x ξ ∈ microlocalSingularSet I P T := by
   simp [isMicrolocallyAt_neg_iff hconj]
 
-/-- For an invariant notion of microlocal regularity, **the singular set is closed** in the
+/-- For an invariant notion of microlocal regularity, *the singular set is closed* in the
 complement of the zero section of the cotangent bundle. -/
 theorem isOpen_diff_microlocalSingularSet (hP : IsInvariantMicrolocalRegularity P)
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
@@ -571,23 +589,23 @@ theorem microlocalSingularSet_add_subset (hP : IsInvariantMicrolocalRegularity P
   simp only [mem_union, mem_microlocalSingularSet_iff, not_or, not_and, not_not] at hST
   exact (hST.1 hp).add hP (hST.2 hp)
 
-/-- For an invariant notion of microlocal regularity, a real multiple of `T` has singular set
-contained in that of `T`. -/
+/-- For an invariant notion of microlocal regularity, a real multiple of {lean}`T` has singular set
+contained in that of {lean}`T`. -/
 theorem microlocalSingularSet_smul_subset (hP : IsInvariantMicrolocalRegularity P) (a : ℝ)
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
     microlocalSingularSet I P (a • T) ⊆ microlocalSingularSet I P T :=
   fun _ ⟨hp, h⟩ ↦ ⟨hp, fun hT ↦ h (hT.smul hP a)⟩
 
-/-- For an invariant notion of microlocal regularity, a nonzero real multiple of `T` has the same
-singular set as `T`. -/
+/-- For an invariant notion of microlocal regularity, a nonzero real multiple of {lean}`T` has the
+same singular set as {lean}`T`. -/
 theorem microlocalSingularSet_smul (hP : IsInvariantMicrolocalRegularity P) {a : ℝ} (ha : a ≠ 0)
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
     microlocalSingularSet I P (a • T) = microlocalSingularSet I P T := by
   refine (microlocalSingularSet_smul_subset hP a T).antisymm ?_
   simpa [smul_smul, inv_mul_cancel₀ ha] using microlocalSingularSet_smul_subset hP a⁻¹ (a • T)
 
-/-- For an invariant notion of microlocal regularity, the negative of `T` has the same singular
-set as `T`. -/
+/-- For an invariant notion of microlocal regularity, the negative of {lean}`T` has the same
+singular set as {lean}`T`. -/
 theorem microlocalSingularSet_neg (hP : IsInvariantMicrolocalRegularity P)
     (T : BundleTest I F V →L_c[ℝ] ℝ) :
     microlocalSingularSet I P (-T) = microlocalSingularSet I P T := by
@@ -608,9 +626,9 @@ theorem microlocalSingularSet_zero [I.Boundaryless] (hP : IsInvariantMicrolocalR
     microlocalSingularSet I P (0 : BundleTest I F V →L_c[ℝ] ℝ) = ∅ :=
   eq_empty_iff_forall_notMem.2 fun p hp ↦ hp.2 <| isMicrolocallyAt_zero P hP p.proj p.snd
 
-/-- **Smooth multiplication.** For an invariant notion of microlocal regularity, on a manifold
-without boundary, the singular set of a smooth multiple `f T` lies in the singular set of `T`, over
-the support of `f`. -/
+/-- *Smooth multiplication.* For an invariant notion of microlocal regularity, on a manifold without
+boundary, the singular set of a smooth multiple `f T` lies in the singular set of {lean}`T`, over
+the support of {lean}`f`. -/
 theorem microlocalSingularSet_smulLeftDualCLM_subset [I.Boundaryless]
     (hP : IsInvariantMicrolocalRegularity P) (f : C^∞⟮I, M; ℝ⟯) (T : BundleTest I F V →L_c[ℝ] ℝ) :
     microlocalSingularSet I P (smulLeftDualCLM f T) ⊆
@@ -618,8 +636,8 @@ theorem microlocalSingularSet_smulLeftDualCLM_subset [I.Boundaryless]
   fun p ⟨hp, hT⟩ ↦ ⟨⟨hp, fun h ↦ hT (h.smulLeftDualCLM hP f)⟩, by_contra fun hx ↦
     hT (isMicrolocallyAt_smulLeftDualCLM_of_notMem_tsupport P hP T hx p.snd)⟩
 
-/-- For an invariant notion of microlocal regularity, over the points where `f` does not vanish, a
-smooth multiple `f T` has the same singular set as `T`. -/
+/-- For an invariant notion of microlocal regularity, over the points where {lean}`f` does not
+vanish, a smooth multiple `f T` has the same singular set as {lean}`T`. -/
 theorem mem_microlocalSingularSet_smulLeftDualCLM_iff (hP : IsInvariantMicrolocalRegularity P)
     {f : C^∞⟮I, M; ℝ⟯} {p : CotangentBundle I M} (hf : f p.proj ≠ 0) :
     p ∈ microlocalSingularSet I P (smulLeftDualCLM f T) ↔ p ∈ microlocalSingularSet I P T := by

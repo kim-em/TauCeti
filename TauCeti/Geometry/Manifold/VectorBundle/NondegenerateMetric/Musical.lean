@@ -8,56 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Basic
 public import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong nondegenerate metrics and the regularity of their musical isomorphisms
 
-A nondegenerate metric `g` of class `C^k` is, read as a section of `Hom(TM, T*M)` with `T*M` the
-continuous dual, its own flat musical map. Nondegeneracy only makes `g x` injective; the metric is
-*strong* when every `g x` is a continuous linear isomorphism onto the continuous dual. Every
-nondegenerate metric with finite-dimensional model space is strong, while on an
-infinite-dimensional Hilbert space a continuous positive-definite form, such as a weighted
-`ℓ²` pairing with weights tending to zero, need not be.
+A nondegenerate metric $`g` of class $`C^k` is, read as a section of $`\operatorname{Hom}(TM, T^*M)`
+with $`T\cdot M` the continuous dual, its own flat musical map. Nondegeneracy only makes $`g(x)`
+injective; the metric is _strong_ when every $`g(x)` is a continuous linear isomorphism onto the
+continuous dual. Every nondegenerate metric with finite-dimensional model space is strong, while on
+an infinite-dimensional Hilbert space a continuous positive-definite form, such as a weighted
+$`\mathcal{l}^2` pairing with weights tending to zero, need not be.
 
-For a strong metric the flat maps are continuous linear equivalences, and on a manifold modelled
-on a Banach space their fibrewise inverses form a section of `Hom(T*M, TM)` of the same class
-`C^k` as the metric. In a bundle chart this is the regularity of the inverse of the metric
-operator, obtained from smoothness of inversion of continuous linear maps. Consequently the sharp
-of a `C^n` covector field is a `C^n` vector field for `n ≤ k`. No positivity is assumed. This is
-the regularity input needed to turn the Koszul functional of an indefinite metric into a
+For a strong metric the flat maps are continuous linear equivalences, and on a manifold modelled on
+a Banach space their fibrewise inverses form a section of $`\operatorname{Hom}(T^*M, TM)` of the
+same class $`C^k` as the metric. In a bundle chart this is the regularity of the inverse of the
+metric operator, obtained from smoothness of inversion of continuous linear maps. Consequently the
+sharp of a $`C^n` covector field is a $`C^n` vector field for $`n \le k`. No positivity is assumed.
+This is the regularity input needed to turn the Koszul functional of an indefinite metric into a
 covariant derivative.
 
 For a Riemannian metric, the corresponding statement for the Riesz dual is
-`Riemannian.Tensor.contMDiffOn_rieszDual`.
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz")}`TauCeti.Manifold.Riemannian.Tensor.contMDiffOn_rieszDual`.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong`: every fibre map `g x` is a continuous
-  linear isomorphism onto the continuous dual.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.isOpen_setOf_isInvertible`: on a Banach model
-  space, the points where the metric is strong form an open set.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.isInvertible_chartMetric`: the metric read in a
-  chart is invertible wherever the metric is.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.flatEquiv`: the flat musical
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong`: every fibre map $`g(x)` is a
+  continuous linear isomorphism onto the continuous dual.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.isOpen_setOf_isInvertible`: on a Banach
+  model space, the points where the metric is strong form an open set.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.isInvertible_chartMetric`: the metric read
+  in a chart is invertible wherever the metric is.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.flatEquiv`: the flat musical
   isomorphism of a strong metric, as a continuous linear equivalence.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.contMDiff_inverse`: on a Banach model
-  space, the fibrewise inverses of a strong metric of class `C^k` form a `C^k` section of
-  `Hom(T*M, TM)`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.contMDiff_inverse_apply` and its
-  variants: the sharp of a `C^n` covector field is a `C^n` vector field, for `n ≤ k`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.isStrong`: with a finite-dimensional model space,
-  every nondegenerate metric is strong.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.inverse_apply`: with a finite-dimensional model
-  space, the inverse of `g x` is the sharp map.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.contMDiffWithinAt_sharp` and its variants: with a
-  finite-dimensional model space, the sharp of a `C^n` covector field is a `C^n` vector field.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.contMDiff_inverse`: on a Banach
+  model space, the fibrewise inverses of a strong metric of class $`C^k` form a $`C^k` section of
+  $`\operatorname{Hom}(T^*M, TM)`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsStrong.contMDiff_inverse_apply` and its
+  variants: the sharp of a $`C^n` covector field is a $`C^n` vector field, for $`n \le k`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.isStrong`: with a finite-dimensional model
+  space, every nondegenerate metric is strong.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.inverse_apply`: with a finite-dimensional
+  model space, the inverse of $`g(x)` is the sharp map.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.contMDiffWithinAt_sharp` and its variants:
+  with a finite-dimensional model space, the sharp of a $`C^n` covector field is a $`C^n` vector
+  field.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 3.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 3.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2.
-* M. Bruveris, *Riemannian geometry for shape analysis and computational anatomy*,
+* M. Bruveris, _Riemannian geometry for shape analysis and computational anatomy_,
   arXiv:1807.11290, §2.1 (strong and weak metrics).
 -/
 
@@ -75,13 +79,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {k : ℕ∞ω} (g : ContMDiffNondegenerateMetric (I := I) (M := M) k)
 
-/-- A nondegenerate metric is *strong* when its flat map at every point, the metric itself read as
+/-- A nondegenerate metric is _strong_ when its flat map at every point, the metric itself read as
 a continuous linear map into the continuous dual, is a continuous linear isomorphism.
 Nondegeneracy alone only makes these maps injective. -/
 def IsStrong : Prop :=
   ∀ x, (g x).IsInvertible
 
-/-- A metric is strong exactly when every fibre map `g x` is invertible. -/
+/-- A metric is strong exactly when every fibre map $`g(x)` is invertible. -/
 theorem isStrong_iff : g.IsStrong ↔ ∀ x, (g x).IsInvertible :=
   Iff.rfl
 
@@ -96,7 +100,7 @@ theorem isStrong_ofLE_iff {l : ℕ∞ω} (hlk : l ≤ k) : (g.ofLE hlk).IsStrong
   simp only [isStrong_iff, ofLE_apply]
 
 /-- On a manifold modelled on a Banach space, the points where a nondegenerate metric of any class
-`C^k`, continuous metrics included, is strong form an open set: invertibility of the flat map is
+$`C^k`, continuous metrics included, is strong form an open set: invertibility of the flat map is
 an open condition in the operator norm. -/
 theorem isOpen_setOf_isInvertible [CompleteSpace E] : IsOpen {x | (g x).IsInvertible} :=
   Continuous.isOpen_setOf_clm_bundle_isInvertible (𝕜 := ℝ) (F₁ := E) (F₂ := E →L[ℝ] ℝ)
@@ -109,7 +113,7 @@ theorem eventually_isInvertible [CompleteSpace E] {x : M} (hx : (g x).IsInvertib
     ∀ᶠ y in nhds x, (g y).IsInvertible :=
   g.isOpen_setOf_isInvertible.mem_nhds hx
 
-/-- The chart metric at a point `z` of the chart target is invertible when the metric is
+/-- The chart metric at a point {lean}`z` of the chart target is invertible when the metric is
 invertible at the corresponding point of the manifold: it is that metric value read through the
 linear isomorphism of the tangent-bundle trivialization. -/
 theorem isInvertible_chartMetric {a : M} {z : E} (hz : z ∈ (extChartAt I a).target)
@@ -125,8 +129,8 @@ namespace IsStrong
 variable {g} (hg : g.IsStrong)
 include hg
 
-/-- The flat musical isomorphism of a strong metric at `x`: the metric read as a continuous linear
-equivalence between the tangent space and its continuous dual. -/
+/-- The flat musical isomorphism of a strong metric at {lean}`x`: the metric read as a continuous
+linear equivalence between the tangent space and its continuous dual. -/
 def flatEquiv (x : M) : TangentSpace I x ≃L[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   .ofContinuousLinearMap (g x) (g x).inverse (hg.isInvertible x).self_comp_inverse
     (hg.isInvertible x).inverse_comp_self
@@ -175,9 +179,9 @@ section Regularity
 
 variable [CompleteSpace E]
 
-/-- On a Banach model space, the fibrewise inverses of a strong metric of class `C^k` form a
-`C^k` section of the bundle `Hom(T*M, TM)`: the sharp musical isomorphism has the regularity of
-the metric. -/
+/-- On a Banach model space, the fibrewise inverses of a strong metric of class $`C^k` form a $`C^k`
+section of the bundle $`\operatorname{Hom}(T^*M, TM)`: the sharp musical isomorphism has the
+regularity of the metric. -/
 theorem contMDiff_inverse :
     ContMDiff I (I.prod 𝓘(ℝ, (E →L[ℝ] ℝ) →L[ℝ] E)) k
       (fun x ↦ TotalSpace.mk' ((E →L[ℝ] ℝ) →L[ℝ] E)
@@ -186,8 +190,8 @@ theorem contMDiff_inverse :
 
 variable {n : ℕ∞ω} {Φ : (x : M) → TangentSpace I x →L[ℝ] ℝ} {s : Set M} {x : M}
 
-/-- On a Banach model space, the sharp of a `C^n` covector field for a strong metric of class
-`C^k` is a `C^n` vector field, for `n ≤ k`.
+/-- On a Banach model space, the sharp of a $`C^n` covector field for a strong metric of class
+$`C^k` is a $`C^n` vector field, for $`n \le k`.
 
 We give here a version of this statement within a set at a point. -/
 theorem contMDiffWithinAt_inverse_apply (hn : n ≤ k)
@@ -198,8 +202,8 @@ theorem contMDiffWithinAt_inverse_apply (hn : n ≤ k)
       (fun y ↦ TotalSpace.mk' E y ((g y).inverse (Φ y))) s x :=
   ((hg.contMDiff_inverse.of_le hn).contMDiffAt.contMDiffWithinAt).clm_bundle_apply hΦ
 
-/-- On a Banach model space, the sharp of a `C^n` covector field for a strong metric of class
-`C^k` is a `C^n` vector field, for `n ≤ k`.
+/-- On a Banach model space, the sharp of a $`C^n` covector field for a strong metric of class
+$`C^k` is a $`C^n` vector field, for $`n \le k`.
 
 We give here a version of this statement at a point. -/
 theorem contMDiffAt_inverse_apply (hn : n ≤ k)
@@ -209,8 +213,8 @@ theorem contMDiffAt_inverse_apply (hn : n ≤ k)
     ContMDiffAt I (I.prod 𝓘(ℝ, E)) n (fun y ↦ TotalSpace.mk' E y ((g y).inverse (Φ y))) x :=
   hg.contMDiffWithinAt_inverse_apply hn hΦ
 
-/-- On a Banach model space, the sharp of a `C^n` covector field for a strong metric of class
-`C^k` is a `C^n` vector field, for `n ≤ k`.
+/-- On a Banach model space, the sharp of a $`C^n` covector field for a strong metric of class
+$`C^k` is a $`C^n` vector field, for $`n \le k`.
 
 We give here a version of this statement on a set. -/
 theorem contMDiffOn_inverse_apply (hn : n ≤ k)
@@ -220,8 +224,8 @@ theorem contMDiffOn_inverse_apply (hn : n ≤ k)
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) n (fun y ↦ TotalSpace.mk' E y ((g y).inverse (Φ y))) s :=
   fun x hx ↦ hg.contMDiffWithinAt_inverse_apply hn (hΦ x hx)
 
-/-- On a Banach model space, the sharp of a `C^n` covector field for a strong metric of class
-`C^k` is a `C^n` vector field, for `n ≤ k`. -/
+/-- On a Banach model space, the sharp of a $`C^n` covector field for a strong metric of class
+$`C^k` is a $`C^n` vector field, for $`n \le k`. -/
 theorem contMDiff_inverse_apply (hn : n ≤ k)
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) n
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] ℝ) (E := fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) y (Φ y))) :
@@ -237,11 +241,12 @@ section FiniteDimensional
 variable [FiniteDimensional ℝ E]
 
 /-- With a finite-dimensional model space every nondegenerate metric is strong: each flat map
-`g x : T_x M →L[ℝ] T_x^* M` is invertible. -/
+{lean}`(g x : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)`, from {lean}`TangentSpace I x`
+to its dual, is invertible. -/
 theorem isStrong : g.IsStrong :=
   fun x ↦ ContinuousLinearMap.isInvertible_of_separatingLeft (g.nondegenerate x).1
 
-/-- The inverse of the flat map `g x` is the sharp musical isomorphism. -/
+/-- The inverse of the flat map {lean}`g x` is the sharp musical isomorphism. -/
 @[simp]
 theorem inverse_apply (x : M) (φ : TangentSpace I x →L[ℝ] ℝ) :
     (g x).inverse φ = g.sharp x φ := by
@@ -250,8 +255,8 @@ theorem inverse_apply (x : M) (φ : TangentSpace I x →L[ℝ] ℝ) :
 
 variable {n : ℕ∞ω} {Φ : (x : M) → TangentSpace I x →L[ℝ] ℝ} {s : Set M} {x : M}
 
-/-- The sharp of a `C^n` covector field is a `C^n` vector field, for a metric of class `C^k` and
-`n ≤ k`.
+/-- The sharp of a $`C^n` covector field is a $`C^n` vector field, for a metric of class $`C^k` and
+$`n \le k`.
 
 We give here a version of this statement within a set at a point. -/
 theorem contMDiffWithinAt_sharp (hn : n ≤ k)
@@ -263,8 +268,8 @@ theorem contMDiffWithinAt_sharp (hn : n ≤ k)
   simp_rw [← g.inverse_apply]
   exact g.isStrong.contMDiffWithinAt_inverse_apply hn hΦ
 
-/-- The sharp of a `C^n` covector field is a `C^n` vector field, for a metric of class `C^k` and
-`n ≤ k`.
+/-- The sharp of a $`C^n` covector field is a $`C^n` vector field, for a metric of class $`C^k` and
+$`n \le k`.
 
 We give here a version of this statement at a point. -/
 theorem contMDiffAt_sharp (hn : n ≤ k)
@@ -274,8 +279,8 @@ theorem contMDiffAt_sharp (hn : n ≤ k)
     ContMDiffAt I (I.prod 𝓘(ℝ, E)) n (fun y ↦ TotalSpace.mk' E y (g.sharp y (Φ y))) x :=
   g.contMDiffWithinAt_sharp hn hΦ
 
-/-- The sharp of a `C^n` covector field is a `C^n` vector field, for a metric of class `C^k` and
-`n ≤ k`.
+/-- The sharp of a $`C^n` covector field is a $`C^n` vector field, for a metric of class $`C^k` and
+$`n \le k`.
 
 We give here a version of this statement on a set. -/
 theorem contMDiffOn_sharp (hn : n ≤ k)
@@ -285,8 +290,8 @@ theorem contMDiffOn_sharp (hn : n ≤ k)
     ContMDiffOn I (I.prod 𝓘(ℝ, E)) n (fun y ↦ TotalSpace.mk' E y (g.sharp y (Φ y))) s :=
   fun x hx ↦ g.contMDiffWithinAt_sharp hn (hΦ x hx)
 
-/-- The sharp of a `C^n` covector field is a `C^n` vector field, for a metric of class `C^k` and
-`n ≤ k`. -/
+/-- The sharp of a $`C^n` covector field is a $`C^n` vector field, for a metric of class $`C^k` and
+$`n \le k`. -/
 theorem contMDiff_sharp (hn : n ≤ k)
     (hΦ : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) n
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] ℝ) (E := fun y : M ↦ TangentSpace I y →L[ℝ] ℝ) y (Φ y))) :

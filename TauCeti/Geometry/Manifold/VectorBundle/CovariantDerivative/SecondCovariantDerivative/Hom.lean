@@ -10,45 +10,51 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 public import TauCeti.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second covariant derivative as an induced Hom derivative
 
-For a smooth section `σ`, the second covariant derivative `∇²σ` equals the covariant derivative
-of `∇σ`, regarded as a section of `Hom(TM, V)` with the connection induced by `∇ᵀ` and `∇`. This
-identification connects the tensor `∇²σ` with the product rule for a bundle map acting on a
-field along a curve. The bundle `V` need not have finite rank or a norm.
+For a smooth section $`\sigma`, the second covariant derivative $`\nabla^2\sigma` equals the
+covariant derivative of $`\nabla\sigma`, regarded as a section of $`\operatorname{Hom}(TM, V)` with
+the connection induced by $`\nabla^{T}` and $`\nabla`. This identification connects the tensor
+$`\nabla^2\sigma` with the product rule for a bundle map acting on a field along a curve. The bundle
+$`V` need not have finite rank or a norm.
 
-Through this identification, the covariant derivative of `∇σ` is additive and homogeneous on
-smooth sections (`CovariantDerivative.hom_covariantDerivative_add`,
-`CovariantDerivative.hom_covariantDerivative_const_smul`), and its double commutator with
-multiplication by smooth functions `f` and `g` is `(df ⊗ dg + dg ⊗ df) σ`
-(`CovariantDerivative.hom_covariantDerivative_smul_smul_sub`).
+Through this identification, the covariant derivative of $`\nabla\sigma` is additive and homogeneous
+on smooth sections ({forward}`CovariantDerivative.hom_covariantDerivative_add`,
+{forward}`CovariantDerivative.hom_covariantDerivative_const_smul`), and its double commutator with
+multiplication by smooth functions $`f` and $`g` is $`(df \otimes dg + dg \otimes df) \sigma`
+({forward}`CovariantDerivative.hom_covariantDerivative_smul_smul_sub`).
 
-Applied to the section `∇σ` of `Hom(TM, V)`, the identification gives `∇²(∇σ) = ∇³σ`, the
-covariant derivative of `∇²σ` (`CovariantDerivative.secondCovariantDerivative_covariantDerivative`).
+Applied to the section $`\nabla\sigma` of $`\operatorname{Hom}(TM, V)`, the identification gives
+$`\nabla^2(\nabla\sigma) = \nabla^3\sigma`, the covariant derivative of $`\nabla^2\sigma`
+({forward}`CovariantDerivative.secondCovariantDerivative_covariantDerivative`).
 
-For a smooth homomorphism `A` from a finite-rank bundle `V'` to `V` and a smooth section `s` of
-`V'`, the second covariant derivative of `A s` obeys the Leibniz rule
-(`CovariantDerivative.secondCovariantDerivative_clm_apply`)
+For a smooth homomorphism $`A` from a finite-rank bundle $`V'` to $`V` and a smooth section $`s` of
+$`V'`, the second covariant derivative of $`A s` obeys the Leibniz rule
+({forward}`CovariantDerivative.secondCovariantDerivative_clm_apply`)
 
-`∇²(A s)(u, v) = (∇²A)(u, v) s + (∇_v A)(∇_u s) + (∇_u A)(∇_v s) + A (∇²s(u, v))`,
+$`\nabla^2(A s)(u, v) = (\nabla^2 A)(u, v) s + (\nabla_v A)(\nabla_u s) + (\nabla_u A)(\nabla_v s) + A(\nabla^2 s(u, v))`,
 
-where `∇²A` is the second covariant derivative for the induced connection on `Hom(V', V)`.
+where $`\nabla^2 A` is the second covariant derivative for the induced connection on
+$`\operatorname{Hom}(V', V)`.
 
 The evaluation formula for the induced Hom connection is
-`CovariantDerivative.secondCovariantDerivative_hom_apply`. For a Codazzi tangent endomorphism,
-the second covariant derivative is symmetric in its last two inputs
-(`CovariantDerivative.secondCovariantDerivative_apply_comm_of_codazzi`).
+{forward}`CovariantDerivative.secondCovariantDerivative_hom_apply`. For a Codazzi tangent
+endomorphism, the second covariant derivative is symmetric in its last two inputs
+({forward}`CovariantDerivative.secondCovariantDerivative_apply_comm_of_codazzi`).
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4.
 * The evaluation formula generalizes the endomorphism case in Giada Franz's formalization
-  in ColdingMinicozziTheory at commit `2452523ae507`.
+  in ColdingMinicozziTheory at commit 2452523ae507.
   https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/2452523ae507
 * The Codazzi slot symmetry follows Otis Chodosh's Simons formalization in
-  ColdingMinicozziTheory at commit `201b2155b739`.
+  ColdingMinicozziTheory at commit 201b2155b739.
   https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/201b2155b739
 -/
 
@@ -73,7 +79,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : Π y : M, V y}
 
 /-- The second covariant derivative of a smooth section is the covariant derivative of its first
-covariant derivative, regarded as a section of `Hom(TM, V)` with the induced connection. -/
+covariant derivative, regarded as a section of $`\operatorname{Hom}(TM, V)` with the induced
+connection. -/
 theorem secondCovariantDerivative_eq_hom_apply (hσ : CMDiff ∞ (T% σ))
     (x : M) (u v : TangentSpace I x) :
     cov.secondCovariantDerivative covT σ x u v = covT.hom cov (cov σ) x u v := by
@@ -91,8 +98,8 @@ theorem secondCovariantDerivative_eq_toLinearMap₁₂_hom (hσ : CMDiff ∞ (T%
     rw [ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply,
       secondCovariantDerivative_eq_hom_apply cov covT hσ x u v]
 
-/-- The covariant derivative of `∇σ` for the induced connection on `Hom(TM, V)` is additive on
-smooth sections. -/
+/-- The covariant derivative of $`\nabla\sigma` for the induced connection on
+$`\operatorname{Hom}(TM, V)` is additive on smooth sections. -/
 theorem hom_covariantDerivative_add {τ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ))
     (hτ : CMDiff ∞ (T% τ)) (x : M) :
     covT.hom cov (cov (σ + τ)) x = covT.hom cov (cov σ) x + covT.hom cov (cov τ) x := by
@@ -102,8 +109,8 @@ theorem hom_covariantDerivative_add {τ : Π y : M, V y} (hσ : CMDiff ∞ (T% �
     ← secondCovariantDerivative_eq_hom_apply cov covT hτ,
     secondCovariantDerivative_add cov covT hσ hτ, LinearMap.add_apply, LinearMap.add_apply]
 
-/-- The covariant derivative of `∇σ` for the induced connection on `Hom(TM, V)` commutes with
-multiplication of a smooth section by a constant. -/
+/-- The covariant derivative of $`\nabla\sigma` for the induced connection on
+$`\operatorname{Hom}(TM, V)` commutes with multiplication of a smooth section by a constant. -/
 theorem hom_covariantDerivative_const_smul (c : ℝ) (hσ : CMDiff ∞ (T% σ)) (x : M) :
     covT.hom cov (cov (c • σ)) x = c • covT.hom cov (cov σ) x := by
   ext u v
@@ -112,8 +119,9 @@ theorem hom_covariantDerivative_const_smul (c : ℝ) (hσ : CMDiff ∞ (T% σ)) 
     ← secondCovariantDerivative_eq_hom_apply cov covT hσ,
     secondCovariantDerivative_const_smul, LinearMap.smul_apply, LinearMap.smul_apply]
 
-/-- The double commutator of the covariant derivative of `∇σ`, for the induced connection on
-`Hom(TM, V)`, with multiplication by smooth functions `f` and `g` is `(df ⊗ dg + dg ⊗ df) σ`. -/
+/-- The double commutator of the covariant derivative of $`\nabla\sigma`, for the induced connection
+on $`\operatorname{Hom}(TM, V)`, with multiplication by smooth functions {lean}`f` and {lean}`g` is
+$`(df \otimes dg + dg \otimes df) \sigma`. -/
 theorem hom_covariantDerivative_smul_smul_sub {f g : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hg : ContMDiff I 𝓘(ℝ) ∞ g) (hσ : CMDiff ∞ (T% σ)) (x : M) :
     covT.hom cov (cov (f • g • σ)) x - f x • covT.hom cov (cov (g • σ)) x -
@@ -133,9 +141,11 @@ section Third
 
 variable [ContMDiffVectorBundle ∞ F V I] [ContMDiffCovariantDerivative covT ∞] {covT}
 
-/-- The second covariant derivative of the section `∇σ` of `Hom(TM, V)` is the third covariant
-derivative of `σ`: `∇²(∇σ)(u, w) = ∇³σ(u, w, ·)`, where `∇³σ` is the covariant derivative of the
-section `∇²σ` of `Hom(TM, Hom(TM, V))`. -/
+/-- The second covariant derivative of the section $`\nabla\sigma` of $`\operatorname{Hom}(TM, V)`
+is the third covariant derivative of {lean}`σ`:
+$`\nabla^2(\nabla\sigma)(u, w) = \nabla^3\sigma(u, w, \cdot)`, where $`\nabla^3\sigma` is the
+covariant derivative of the section $`\nabla^2\sigma` of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`. -/
 theorem secondCovariantDerivative_covariantDerivative (hσ : CMDiff ∞ (T% σ)) (x : M)
     (u w : TangentSpace I x) :
     (covT.hom cov).secondCovariantDerivative covT (cov σ) x u w =
@@ -143,8 +153,9 @@ theorem secondCovariantDerivative_covariantDerivative (hσ : CMDiff ∞ (T% σ))
   secondCovariantDerivative_eq_hom_apply (covT.hom cov) covT
     (cov.contMDiff_covariantDerivative (n := ∞) (by simpa using hσ)) x u w
 
-/-- The second covariant derivative `∇²σ` of a smooth section, read as the covariant derivative of
-`∇σ`, is a smooth section of `Hom(TM, Hom(TM, V))`. -/
+/-- The second covariant derivative $`\nabla^2\sigma` of a smooth section, read as the covariant
+derivative of $`\nabla\sigma`, is a smooth section of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`. -/
 theorem contMDiff_hom_covariantDerivative (hσ : CMDiff ∞ (T% σ)) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] F)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] F)
@@ -166,10 +177,11 @@ variable
   (cov' : _root_.CovariantDerivative I F' V') [ContMDiffCovariantDerivative cov' ∞]
   {A : Π x : M, V' x →L[ℝ] V x} {s : Π x : M, V' x}
 
-/-- **Leibniz rule for the second covariant derivative of a homomorphism applied to a section.**
-For a smooth homomorphism `A : V' → V` and a smooth section `s` of `V'`,
-`∇²(A s)(u, v) = (∇²A)(u, v) s + (∇_v A)(∇_u s) + (∇_u A)(∇_v s) + A (∇²s(u, v))`, where `∇²A`
-is the second covariant derivative for the induced connection on `Hom(V', V)`. -/
+/-- *Leibniz rule for the second covariant derivative of a homomorphism applied to a section.* For a
+smooth homomorphism $`A : V' \to V` and a smooth section {lean}`s` of {lean}`V'`,
+$`\nabla^2(A s)(u, v) = (\nabla^2 A)(u, v) s + (\nabla_v A)(\nabla_u s) + (\nabla_u A)(\nabla_v s) + A(\nabla^2 s(u, v))`,
+where $`\nabla^2 A` is the second covariant derivative for the induced connection on
+$`\operatorname{Hom}(V', V)`. -/
 theorem secondCovariantDerivative_clm_apply
     (hA : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (F' →L[ℝ] F) (E := fun z ↦ V' z →L[ℝ] V z) y (A y)))

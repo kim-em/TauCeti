@@ -9,44 +9,51 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holder.CovariantDerivative
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Little.Characterization
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Holder.Little.OpenSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Little Hölder sections are detected by a covariant derivative
 
-Let `V → M` be a smooth real vector bundle with finite-dimensional model fibre over a compact
-manifold without boundary, with a finite bundle atlas `A` whose chart images are convex, and let
-`∇` be a `C^{k+1}` covariant derivative on `V`. For `α < 1`, an element `u` of the Hölder space
-`C^{k+1,α}(V)` lies in the little Hölder space `h^{k+1,α}(V)`, the closure of the smooth sections,
-exactly when its covariant derivative `∇u` lies in the little Hölder space `h^{k,α}(T*M ⊗ V)` of
-`V`-valued one-forms (`IsCovariantDerivativeOn.holderL_mem_littleHolder_iff`). So the vanishing of
-the small-scale `α`-Hölder modulus of the top derivative may be measured through `∇` instead of
-the charts. This is the little Hölder counterpart of the equivalence of the finite-chart and
+Let $`V \to M` be a smooth real vector bundle with finite-dimensional model fibre over a compact
+manifold without boundary, with a finite bundle atlas $`A` whose chart images are convex, and let
+$`\nabla` be a $`C^{k+1}` covariant derivative on $`V`. For $`\alpha < 1`, an element $`u` of the
+Hölder space $`C^{k+1,\alpha}(V)` lies in the little Hölder space $`h^{k+1,\alpha}(V)`, the closure
+of the smooth sections, exactly when its covariant derivative $`\nabla u` lies in the little Hölder
+space $`h^{k,\alpha}(T\cdot M \otimes V)` of $`V`-valued one-forms
+({forward}`IsCovariantDerivativeOn.holderL_mem_littleHolder_iff`). So the vanishing of the
+small-scale $`\alpha`-Hölder modulus of the top derivative may be measured through $`\nabla` instead
+of the charts. This is the little Hölder counterpart of the equivalence of the finite-chart and
 connection norms
-(`IsCovariantDerivativeOn.exists_norm_le_mul_norm_inclusionSuccL_add_norm_holderL`). Since the
-condition on `u` does not involve `∇`, it is the same for every `C^{k+1}` covariant derivative.
+({name}`IsCovariantDerivativeOn.exists_norm_le_mul_norm_inclusionSuccL_add_norm_holderL`). Since the
+condition on $`u` does not involve $`\nabla`, it is the same for every $`C^{k+1}` covariant
+derivative.
 
 ## The argument
 
 Both little Hölder spaces are characterized in the charts
-(`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`). In chart `i` the
-covariant derivative of a section with reading `uᵢ` reads `d uᵢ + Zᵢ uᵢ`, for the connection form
-`Zᵢ` (`IsCovariantDerivativeOn.coord_toSection_holderL`). The derivative `d uᵢ` lies in
-`h^{k,α}` exactly when `uᵢ` lies in `h^{k+1,α}`
-(`TauCeti.CkHolderSpaceOn.fderivL_mem_littleHolder_iff`). The term `Zᵢ uᵢ` always lies in `h^{k,α}`
-(`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_apply_eq_clm_apply`): `Zᵢ` is `C^{k+1}` on a
-neighbourhood of the compact closure of the chart image and `uᵢ` has bounded derivatives through
-order `k + 1`, so the `k`-th derivative of `Zᵢ uᵢ` is Lipschitz on the convex chart image.
+({name}`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`). In chart
+$`i` the covariant derivative of a section with reading $`u_i` reads $`d u_i + Z_i u_i`, for the
+connection form $`Z_i` ({name}`IsCovariantDerivativeOn.coord_toSection_holderL`). The derivative
+$`d u_i` lies in $`h^{k,\alpha}` exactly when $`u_i` lies in $`h^{k+1,\alpha}`
+({name}`TauCeti.CkHolderSpaceOn.fderivL_mem_littleHolder_iff`). The term $`Z_i u_i` always lies in
+$`h^{k,\alpha}` ({name}`TauCeti.CkHolderSpaceOn.mem_littleHolder_of_apply_eq_clm_apply`): $`Z_i` is
+$`C^{k+1}` on a neighbourhood of the compact closure of the chart image and $`u_i` has bounded
+derivatives through order $`k + 1`, so the $`k`-th derivative of $`Z_i u_i` is Lipschitz on the
+convex chart image.
 
 ## Main results
 
-* `IsCovariantDerivativeOn.holderL_mem_littleHolder_iff`: for `α < 1` and `u ∈ C^{k+1,α}(V)`,
-  `∇u ∈ h^{k,α}(T*M ⊗ V)` if and only if `u ∈ h^{k+1,α}(V)`.
+* {forward}`IsCovariantDerivativeOn.holderL_mem_littleHolder_iff`: for $`\alpha < 1` and
+  $`u \in C^{k+1,\alpha}(V)`, $`\nabla u \in h^{k,\alpha}(T\cdot M \otimes V)` if and only if
+  $`u \in h^{k+1,\alpha}(V)`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13, for Hölder spaces on compact
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13, for Hölder spaces on compact
   manifolds defined through finitely many charts.
-* A. Lunardi, *Analytic Semigroups and Optimal Regularity in Parabolic Problems*, Birkhäuser
+* A. Lunardi, _Analytic Semigroups and Optimal Regularity in Parabolic Problems_, Birkhäuser
   (1995), Chapter 0, for little Hölder spaces as closures of smooth functions.
 -/
 
@@ -72,8 +79,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {α : ℝ≥0}
 
 include hcov hs in
-/-- In chart `i`, the chart component of the covariant derivative of `u ∈ C^{k+1,α}(V)` lies in
-`h^{k,α}` exactly when the chart component of `u` lies in `h^{k+1,α}`. -/
+/-- In chart {lean}`i`, the chart component of the covariant derivative of
+$`u \in C^{k+1,\alpha}(V)` lies in $`h^{k,\alpha}` exactly when the chart component of $`u` lies in
+$`h^{k+1,\alpha}`. -/
 private theorem component_holderL_mem_littleHolder_iff (hα : α < 1)
     (w : HolderSection A (k + 1) α) (i : Fin A.n) :
     (hcov.holderL hs A hconv hα.le w :
@@ -120,10 +128,11 @@ private theorem component_holderL_mem_littleHolder_iff (hα : α < 1)
   exact CkHolderSpaceOn.restrictL_mem_littleHolder hle (hkey.2 h)
 
 include hcov hs in
-/-- **Little Hölder sections are detected by a covariant derivative.** For a `C^{k+1}` covariant
-derivative `∇` on a vector bundle with a finite bundle atlas whose chart images are convex, and
-`α < 1`, the covariant derivative `∇u ∈ C^{k,α}(T*M ⊗ V)` of an element `u` of `C^{k+1,α}(V)` lies
-in the little Hölder space `h^{k,α}(T*M ⊗ V)` if and only if `u` lies in `h^{k+1,α}(V)`. -/
+/-- *Little Hölder sections are detected by a covariant derivative.* For a $`C^{k+1}` covariant
+derivative $`\nabla` on a vector bundle with a finite bundle atlas whose chart images are convex,
+and $`\alpha < 1`, the covariant derivative $`\nabla u \in C^{k,\alpha}(T\cdot M \otimes V)` of an
+element $`u` of $`C^{k+1,\alpha}(V)` lies in the little Hölder space
+$`h^{k,\alpha}(T\cdot M \otimes V)` if and only if $`u` lies in $`h^{k+1,\alpha}(V)`. -/
 theorem holderL_mem_littleHolder_iff (hα : α < 1) {w : HolderSection A (k + 1) α} :
     hcov.holderL hs A hconv hα.le w ∈ HolderSection.littleHolder A.tangentHom k α ↔
       w ∈ HolderSection.littleHolder A (k + 1) α := by

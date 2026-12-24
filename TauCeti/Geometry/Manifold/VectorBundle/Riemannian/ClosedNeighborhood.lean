@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Neighborhood
 public import TauCeti.Topology.OpenPartialHomeomorph.Basic
 public import TauCeti.Topology.VectorBundle.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed disc neighbourhoods in bundle coordinates
 
@@ -24,10 +26,10 @@ form of tubular coordinates without a proper ambient metric.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 6.24.
-* M. W. Hirsch, *Differential Topology*, Chapter 4, Theorem 6.3.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 6.24.
+* M. W. Hirsch, _Differential Topology_, Chapter 4, Theorem 6.3.
 
-The radius selection is `IsOpen.exists_contMDiffMap_norm_le_subset_bundle`.
+The radius selection is {name}`IsOpen.exists_contMDiffMap_norm_le_subset_bundle`.
 -/
 
 public section

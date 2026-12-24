@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import Mathlib.Analysis.LocallyConvex.WithSeminorms
 
+set_option doc.verso true
+
 /-!
 # Pulling back a smooth bundle metric by a fibre isomorphism
 
@@ -19,7 +21,7 @@ is transported using the continuous inverse, without any finite-dimensionality a
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Chapter 13.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Chapter 13.
 -/
 
 public noncomputable section

@@ -13,6 +13,8 @@ import TauCeti.Geometry.Manifold.ContMDiff.Analytic
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
 
+set_option doc.verso true
+
 /-!
 # Vanishing order in analytic vector-bundle coordinates
 
@@ -23,7 +25,7 @@ line frame multiplies the scalar reading of a section by a nonvanishing analytic
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public noncomputable section
@@ -101,8 +103,8 @@ theorem scalarSectionChartReading_apply (c : OpenPartialHomeomorph X ℂ)
     scalarSectionChartReading c t q σ z =
       q (t (TotalSpace.mk' F (c.symm z) (σ (c.symm z)))).2 := (rfl)
 
-/-- At the chart coordinate of a point `y` of the chart source, the scalar chart reading is the
-section at `y` read in the trivialization. -/
+/-- At the chart coordinate of a point {lean}`y` of the chart source, the scalar chart reading is
+the section at {lean}`y` read in the trivialization. -/
 @[simp]
 theorem scalarSectionChartReading_apply_chart {c : OpenPartialHomeomorph X ℂ}
     (t : Trivialization F (π F E)) (q : F ≃L[ℂ] ℂ) (σ : ∀ z, E z) {y : X} (hy : y ∈ c.source) :
@@ -148,7 +150,8 @@ theorem scalarSectionChartReading_eventuallyEq_scalarCoordChange_mul {x : X}
     t.apply_coordChangeL_eq_scalarCoordChange_mul t' q q']
 
 /-- Changing the holomorphic base chart and the holomorphic line frame preserves the extended
-analytic order of a section. The model identifications with `ℂ` may also be chosen separately. -/
+analytic order of a section. The model identifications with $`\mathbb{C}` may also be chosen
+separately. -/
 theorem analyticOrderAt_scalarSectionChartReading_eq {x : X}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     (hc' : c' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)

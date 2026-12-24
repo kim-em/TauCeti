@@ -9,28 +9,35 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.OfSect
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Support
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of the distributional section of a section
 
-Let `u` be a section of a smooth vector bundle `W → M`, and
-`TauCeti.BundleDistribution.ofSection I G u` its distributional section, the functional
-`φ ↦ ∫ φ (u)` on the dual-density tests. Its support (`TauCeti.BundleTest.dsupport`) lies in the
-closed support of `u`
-(`TauCeti.BundleDistribution.dsupport_ofSection_subset_tsupport`): a test supported where `u`
-vanishes pairs with `u` to a zero density. For a continuous section the two supports agree
-(`TauCeti.BundleDistribution.dsupport_ofSection`), so `u` vanishes at every point outside the
-support of its distributional section
-(`TauCeti.BundleDistribution.eq_zero_of_notMem_dsupport_ofSection`). Indeed, if `ofSection u`
-vanishes on an open set `U` containing `x`, then for a cutoff `ρ` supported in `U` and equal to
-`1` near `x` the distributional section of `ρ u` is zero, since `∫ φ (ρ u) = ∫ (ρ φ) (u)`. As
-`ofSection` is injective on continuous sections
-(`TauCeti.BundleDistribution.ofSection_injective_of_continuous`), `ρ u = 0`, so `u x = 0`.
+Let $`u` be a section of a smooth vector bundle $`W \to M`, and
+{name}`TauCeti.BundleDistribution.ofSection` $`I`, $`G`, $`u` its distributional section, the
+functional $`\varphi \mapsto \int \varphi(u)` on the dual-density tests. Its support
+({name}`TauCeti.BundleTest.dsupport`) lies in the closed support of $`u`
+({forward}`TauCeti.BundleDistribution.dsupport_ofSection_subset_tsupport`): a test supported where
+$`u` vanishes pairs with $`u` to a zero density. For a continuous section the two supports agree
+({forward}`TauCeti.BundleDistribution.dsupport_ofSection`), so $`u` vanishes at every point outside
+the support of its distributional section
+({forward}`TauCeti.BundleDistribution.eq_zero_of_notMem_dsupport_ofSection`). Indeed, if
+$`\operatorname{ofSection}(u)` vanishes on an open set $`U` containing $`x`, then for a cutoff
+$`\rho` supported in $`U` and equal to $`1` near $`x` the distributional section of $`\rho u` is
+zero, since $`\int \varphi(\rho u) = \int (\rho \varphi)(u)`. As
+{name}`TauCeti.BundleDistribution.ofSection` is injective on continuous sections
+({name}`TauCeti.BundleDistribution.ofSection_injective_of_continuous`), $`\rho u = 0`, so
+$`u(x) = 0`.
 
-This is the bundle form of the scalar statements `Distribution.dsupport_ofFun_subset_tsupport`
-and `Distribution.ae_eq_zero_of_notMem_dsupport_ofFun`. It turns statements about the support of a
-distributional section into pointwise statements about a continuous section, for instance for the
-outputs of an operator described by its Schwartz kernel.
+This is the bundle form of the scalar statements
+{name (scope := "TauCeti.Analysis.Distribution.Support")}`Distribution.dsupport_ofFun_subset_tsupport`
+and
+{name (scope := "TauCeti.Analysis.Distribution.Support")}`Distribution.ae_eq_zero_of_notMem_dsupport_ofFun`.
+It turns statements about the support of a distributional section into pointwise statements about a
+continuous section, for instance for the outputs of an operator described by its Schwartz kernel.
 -/
 
 public section
@@ -55,7 +62,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {u : (x : M) → W x}
 
 omit [FiniteDimensional ℝ G] in
-/-- The distributional section of a section `u` is supported in the closed support of `u`. -/
+/-- The distributional section of a section {lean}`u` is supported in the closed support of
+{lean}`u`. -/
 theorem dsupport_ofSection_subset_tsupport (u : (x : M) → W x) :
     BundleTest.dsupport (ofSection I G u) ⊆ closure {x | u x ≠ 0} := by
   by_cases hu : LocallyIntegrableSection I G u
@@ -114,7 +122,7 @@ theorem eq_zero_of_notMem_dsupport_ofSection (hu : Continuous fun x ↦ TotalSpa
     (Trivialization.continuous_zeroSection ℝ) h0) x
   simpa [hρ1.self_of_nhdsSet x rfl] using h
 
-/-- **The support of the distributional section of a continuous section** is the closed support of
+/-- *The support of the distributional section of a continuous section* is the closed support of
 the section. -/
 theorem dsupport_ofSection (hu : Continuous fun x ↦ TotalSpace.mk' G x (u x)) :
     BundleTest.dsupport (ofSection I G u) = closure {x | u x ≠ 0} :=

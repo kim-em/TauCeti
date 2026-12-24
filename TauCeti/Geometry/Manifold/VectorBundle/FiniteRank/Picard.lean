@@ -11,46 +11,64 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Dual
 public import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import Mathlib.CategoryTheory.Monoidal.Transport
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symmetric monoidal category of `C^n` finite-rank cores and its Picard group
+# The symmetric monoidal category of $`C^n` finite-rank cores and its Picard group
 
-`ContMDiffFiniteRankBundleCore I n B` bundles a point-indexed finite-rank vector-bundle core
-`A : FiniteRankBundleCore 𝕜 B` with `C^n` regularity of its transition functions for a model with
-corners `I` on `B`. Its morphisms are coordinate bundle maps `A.toCore ⟶ D.toCore` whose glued
-maps of total spaces are `C^n`. Over a complex manifold (`I = 𝓘(ℂ, EB)` and `n = ∞`), this is the
+{forward}`TauCeti.ContMDiffFiniteRankBundleCore` $`I`, $`n`, $`B` bundles a point-indexed
+finite-rank vector-bundle core $`A` (a {name}`TauCeti.FiniteRankBundleCore` over $`\mathbb{k}`
+and $`B`) with $`C^n` regularity of its transition functions for a model with corners $`I` on
+$`B`. Its morphisms are coordinate bundle maps from the underlying core of $`A` to the underlying
+core of $`D` whose glued maps of total spaces are $`C^n`. Over a complex manifold
+($`I = \mathcal{I}(\mathbb{C}, EB)` and $`n = \infty`), this is the
 category of holomorphic finite-rank vector-bundle cores and holomorphic bundle morphisms.
 
-Because `FiniteRankBundleCore.contMDiff_totalSpaceMap_monoidalTensorHom` and the monoidal coherence
-regularity theorems of `TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Monoidal` require no
-completeness of `𝕜`, transporting the monoidal, braided, and symmetric axioms along the faithful
-forgetful functor `forgetToCore` equips `ContMDiffFiniteRankBundleCore I n B` with a symmetric
-monoidal structure, whose generic tensor powers `TauCeti.tensorPow` match powers in
-`CategoryTheory.Skeleton` (`TauCeti.toSkeleton_tensorPow`).
+Because
+{name (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_monoidalTensorHom)}`FiniteRankBundleCore.contMDiff_totalSpaceMap_monoidalTensorHom`
+and the monoidal coherence regularity theorems of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Monoidal` require no completeness of
+$`\mathbb{k}`, transporting the monoidal, braided, and symmetric axioms along the faithful forgetful
+functor {forward (full := TauCeti.ContMDiffFiniteRankBundleCore.forgetToCore)}`forgetToCore` equips
+{forward}`TauCeti.ContMDiffFiniteRankBundleCore` $`I`, $`n`, $`B` with a symmetric monoidal
+structure, whose generic tensor powers {name}`TauCeti.tensorPow` match powers in
+{name}`CategoryTheory.Skeleton` ({name}`TauCeti.toSkeleton_tensorPow`).
 
-The commutative group `ContMDiffPicardGroup I n B` is the group of units
-`(Skeleton (ContMDiffFiniteRankBundleCore I n B))ˣ` of isomorphism classes of tensor-invertible
-`C^n` cores; for `I = 𝓘(ℂ, EB)` and `n = ∞`, this is the holomorphic Picard group of `B`. Over a
-nonempty base every invertible `C^n` core has rank one, and without completeness of `𝕜` a
-nowhere-vanishing `C^n` section of a rank-one `C^n` core makes `homFromTensorUnitOfSection` an
-isomorphism with explicit inverse `homToTensorUnitOfSectionNeZero`
-(`isoTensorUnitOfSectionNeZero`, `isIso_homFromTensorUnitOfSection_iff`), so a rank-one `C^n` core
-is isomorphic to `𝟙_` if and only if it admits a nowhere-vanishing `C^n` section
-(`nonempty_iso_tensorUnit_iff_exists_section_ne_zero`). Over a complete scalar field:
+The commutative group {forward}`TauCeti.ContMDiffPicardGroup` $`I`, $`n`, $`B` is the group of units
+({name}`Units`) of {name}`CategoryTheory.Skeleton` of
+{forward}`TauCeti.ContMDiffFiniteRankBundleCore` $`I`, $`n`, $`B`, that is, of isomorphism classes
+of tensor-invertible $`C^n` cores; for $`I = \mathcal{I}(\mathbb{C}, EB)` and $`n = \infty`, this is
+the holomorphic Picard group of $`B`. Over a nonempty base every invertible $`C^n` core has rank
+one, and without completeness of $`\mathbb{k}` a nowhere-vanishing $`C^n` section of a rank-one
+$`C^n` core makes
+{forward (full := TauCeti.ContMDiffFiniteRankBundleCore.homFromTensorUnitOfSection)}`homFromTensorUnitOfSection`
+an isomorphism with explicit inverse
+{forward (full := TauCeti.ContMDiffFiniteRankBundleCore.homToTensorUnitOfSectionNeZero)}`homToTensorUnitOfSectionNeZero`
+({forward (full := TauCeti.ContMDiffFiniteRankBundleCore.isoTensorUnitOfSectionNeZero)}`isoTensorUnitOfSectionNeZero`,
+{forward (full := TauCeti.ContMDiffFiniteRankBundleCore.isIso_homFromTensorUnitOfSection_iff)}`isIso_homFromTensorUnitOfSection_iff`),
+so a rank-one $`C^n` core is isomorphic to $`\mathbb{1}` if and only if it admits a
+nowhere-vanishing $`C^n` section
+({forward (full := TauCeti.ContMDiffFiniteRankBundleCore.nonempty_iso_tensorUnit_iff_exists_section_ne_zero)}`nonempty_iso_tensorUnit_iff_exists_section_ne_zero`).
+Over a complete scalar field:
 
-* every `C^n` morphism with bijective fibre maps is an isomorphism (`isIso_iff_bijective`);
-* every rank-one `C^n` core `A` satisfies `A.dual ⊗ A ≅ 𝟙_` (`dualTensorIsoUnit`), hence defines a
-  class `ContMDiffPicardGroup.ofRankOne A` compatible with tensor products, duals, and tensor
-  powers;
-* a rank-one `C^n` core represents `1` in `ContMDiffPicardGroup I n B` if and only if it admits a
-  nowhere-vanishing `C^n` section, equivalently a global linear trivialization in the maximal `C^n`
-  atlas (`ofRankOne_eq_one_iff_exists_section_ne_zero`,
-  `ofRankOne_eq_one_iff_exists_trivialization_baseSet_eq_univ`).
+* every $`C^n` morphism with bijective fibre maps is an isomorphism
+  ({forward (full := TauCeti.ContMDiffFiniteRankBundleCore.isIso_iff_bijective)}`isIso_iff_bijective`);
+* every rank-one $`C^n` core $`A` satisfies $`\operatorname{dual}(A) \otimes A \cong \mathbb{1}`
+  ({forward (full := TauCeti.ContMDiffFiniteRankBundleCore.dualTensorIsoUnit)}`dualTensorIsoUnit`),
+  hence defines a class {forward}`TauCeti.ContMDiffPicardGroup.ofRankOne` $`A` compatible with
+  tensor products, duals, and tensor powers;
+* a rank-one $`C^n` core represents $`1` in {forward}`TauCeti.ContMDiffPicardGroup` $`I`, $`n`, $`B`
+  if and only if it admits a nowhere-vanishing $`C^n` section, equivalently a global linear
+  trivialization in the maximal $`C^n` atlas
+  ({forward (full := TauCeti.ContMDiffPicardGroup.ofRankOne_eq_one_iff_exists_section_ne_zero)}`ofRankOne_eq_one_iff_exists_section_ne_zero`,
+  {forward (full := TauCeti.ContMDiffPicardGroup.ofRankOne_eq_one_iff_exists_trivialization_baseSet_eq_univ)}`ofRankOne_eq_one_iff_exists_trivialization_baseSet_eq_univ`).
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, §1.1.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, §1.1.
 -/
 
 public section
@@ -70,13 +88,13 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜]
   (I : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω)
   (B : Type u) [TopologicalSpace B] [ChartedSpace HB B]
 
-/-- A point-indexed finite-rank vector-bundle core over `B` whose transition functions are `C^n`
-with respect to `I`. Over `𝓘(ℂ, EB)` at regularity `∞`, these are holomorphic vector-bundle
-cores. -/
+/-- A point-indexed finite-rank vector-bundle core over {lean}`B` whose transition functions are
+$`C^n` with respect to {lean}`I`. Over $`\mathcal{I}(\mathbb{C}, EB)` at regularity $`\infty`, these
+are holomorphic vector-bundle cores. -/
 structure ContMDiffFiniteRankBundleCore where
   /-- The underlying topological finite-rank point-indexed core. -/
   toCore : FiniteRankBundleCore 𝕜 B
-  /-- `C^n` regularity of all chart transition functions. -/
+  /-- $`C^n` regularity of all chart transition functions. -/
   isContMDiff : toCore.core.IsContMDiff I n := by infer_instance
 
 namespace ContMDiffFiniteRankBundleCore
@@ -91,12 +109,12 @@ instance instIsContMDiff (A : ContMDiffFiniteRankBundleCore I n B) :
     (h : A.toCore = D.toCore) : A = D := by
   cases A; cases D; cases h; rfl
 
-/-- A `C^n` bundle morphism between `C^n` finite-rank cores: a coordinate bundle morphism whose
-glued map of total spaces is `C^n`. -/
+/-- A $`C^n` bundle morphism between $`C^n` finite-rank cores: a coordinate bundle morphism whose
+glued map of total spaces is $`C^n`. -/
 structure Hom (A D : ContMDiffFiniteRankBundleCore I n B) where
   /-- The underlying coordinate bundle morphism. -/
   toHom : A.toCore ⟶ D.toCore
-  /-- `C^n` regularity of the glued map of total spaces. -/
+  /-- $`C^n` regularity of the glued map of total spaces. -/
   contMDiff_totalSpaceMap : ContMDiff
     (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜))
     (I.prod 𝓘(𝕜, Fin D.toCore.rank → 𝕜)) n toHom.totalSpaceMap
@@ -125,7 +143,7 @@ instance : Category (ContMDiffFiniteRankBundleCore I n B) where
     (f ≫ g).toHom = f.toHom ≫ g.toHom := (rfl)
 
 variable (I n B) in
-/-- The faithful functor forgetting `C^n` regularity of transitions and morphisms. -/
+/-- The faithful functor forgetting $`C^n` regularity of transitions and morphisms. -/
 abbrev forgetToCore : ContMDiffFiniteRankBundleCore I n B ⥤ FiniteRankBundleCore 𝕜 B where
   obj A := A.toCore
   map f := f.toHom
@@ -140,7 +158,7 @@ instance : (forgetToCore I n B).Faithful where
   map_injective h := hom_ext h
 
 /-- Lift an isomorphism of underlying finite-rank cores whose forward and inverse total-space maps
-are `C^n` to an isomorphism in `ContMDiffFiniteRankBundleCore I n B`. -/
+are $`C^n` to an isomorphism in {lean}`ContMDiffFiniteRankBundleCore I n B`. -/
 def isoMk {A D : ContMDiffFiniteRankBundleCore I n B} (e : A.toCore ≅ D.toCore)
     (he_hom : ContMDiff (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜))
       (I.prod 𝓘(𝕜, Fin D.toCore.rank → 𝕜)) n e.hom.totalSpaceMap)
@@ -168,8 +186,8 @@ def isoMk {A D : ContMDiffFiniteRankBundleCore I n B} (e : A.toCore ≅ D.toCore
       (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜)) n e.inv.totalSpaceMap) :
     (isoMk e he_hom he_inv).inv.toHom = e.inv := (rfl)
 
-/-- Every categorical isomorphism in `ContMDiffFiniteRankBundleCore I n B` glues to a `C^n`
-diffeomorphism of total spaces covering the identity of `B`. -/
+/-- Every categorical isomorphism in {lean}`ContMDiffFiniteRankBundleCore I n B` glues to a $`C^n`
+diffeomorphism of total spaces covering the identity of {lean}`B`. -/
 def isoToDiffeomorph {A D : ContMDiffFiniteRankBundleCore I n B} (e : A ≅ D) :
     A.toCore.core.TotalSpace ≃ₘ^n⟮I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜),
       I.prod 𝓘(𝕜, Fin D.toCore.rank → 𝕜)⟯ D.toCore.core.TotalSpace :=
@@ -185,7 +203,7 @@ def isoToDiffeomorph {A D : ContMDiffFiniteRankBundleCore I n B} (e : A ≅ D) :
   FiniteRankBundleCore.coe_isoToDiffeomorph_symm _ _ _
 
 variable (I n B) in
-/-- The trivial `C^n` finite-rank core of rank `r` over `B`. -/
+/-- The trivial $`C^n` finite-rank core of rank {lean}`r` over {lean}`B`. -/
 -- Expose the underlying core so the dependent fibre model reduces to `Fin r → 𝕜`.
 @[expose]
 def trivial (r : ℕ) : ContMDiffFiniteRankBundleCore I n B :=
@@ -194,8 +212,8 @@ def trivial (r : ℕ) : ContMDiffFiniteRankBundleCore I n B :=
 @[simp] theorem toCore_trivial (r : ℕ) :
     (trivial I n B r).toCore = FiniteRankBundleCore.trivial 𝕜 B r := (rfl)
 
-/-- A fixed continuous linear equivalence intertwining two `C^n` cores with equal chart domains
-induces an isomorphism in `ContMDiffFiniteRankBundleCore I n B`. -/
+/-- A fixed continuous linear equivalence intertwining two $`C^n` cores with equal chart domains
+induces an isomorphism in {lean}`ContMDiffFiniteRankBundleCore I n B`. -/
 noncomputable def constIso {A D : ContMDiffFiniteRankBundleCore I n B}
     (hbase : ∀ i, A.toCore.core.baseSet i = D.toCore.core.baseSet i)
     (e : (Fin A.toCore.rank → 𝕜) ≃L[𝕜] (Fin D.toCore.rank → 𝕜))
@@ -378,9 +396,9 @@ instance : (forgetToCore I n B).Braided where
 noncomputable instance : SymmetricCategory (ContMDiffFiniteRankBundleCore I n B) :=
   SymmetricCategory.ofFaithful (forgetToCore I n B)
 
-/-- A `C^n` core whose transition maps on chart overlaps are all the identity, equipped with a
-continuous linear equivalence of its model fibre with `Fin r → 𝕜`, is isomorphic in
-`ContMDiffFiniteRankBundleCore I n B` to the trivial core of rank `r`. -/
+/-- A $`C^n` core whose transition maps on chart overlaps are all the identity, equipped with a
+continuous linear equivalence of its model fibre with {lean}`Fin r → 𝕜`, is isomorphic in
+{lean}`ContMDiffFiniteRankBundleCore I n B` to the trivial core of rank {lean}`r`. -/
 def isoTrivialOfCoordChangeEqId (A : ContMDiffFiniteRankBundleCore I n B) {r : ℕ}
     (e : (Fin A.toCore.rank → 𝕜) ≃L[𝕜] (Fin r → 𝕜))
     (h : ∀ i j x, x ∈ A.toCore.core.baseSet i → x ∈ A.toCore.core.baseSet j →
@@ -406,18 +424,18 @@ def isoTrivialOfCoordChangeEqId (A : ContMDiffFiniteRankBundleCore I n B) {r : �
     (isoTrivialOfCoordChangeEqId A e h).inv.toHom =
       (FiniteRankBundleCore.isoTrivialOfCoordChangeEqId A.toCore e h).inv := (rfl)
 
-/-- The underlying topological core of `tensorPow A m` is `tensorPow A.toCore m`. -/
+/-- The underlying topological core of {lean}`tensorPow A m` is {lean}`tensorPow A.toCore m`. -/
 @[simp] theorem toCore_tensorPow (A : ContMDiffFiniteRankBundleCore I n B) :
     ∀ m : ℕ, (tensorPow A m).toCore = tensorPow A.toCore m
   | 0 => rfl
   | m + 1 => by rw [tensorPow_succ, tensorPow_succ, tensorObj_toCore, toCore_tensorPow A m]
 
-/-- Isomorphic `C^n` cores over a nonempty base have the same rank. -/
+/-- Isomorphic $`C^n` cores over a nonempty base have the same rank. -/
 theorem rank_eq_of_iso [Nonempty B] {A D : ContMDiffFiniteRankBundleCore I n B} (e : A ≅ D) :
     A.toCore.rank = D.toCore.rank :=
   FiniteRankBundleCore.rank_eq_of_iso ((forgetToCore I n B).mapIso e)
 
-/-- Over a nonempty base, any left factor in a `C^n` tensor-product isomorphism with the monoidal
+/-- Over a nonempty base, any left factor in a $`C^n` tensor-product isomorphism with the monoidal
 unit has rank one. -/
 theorem rank_eq_one_of_tensor_iso_tensorUnit [Nonempty B]
     {A D : ContMDiffFiniteRankBundleCore I n B}
@@ -426,17 +444,18 @@ theorem rank_eq_one_of_tensor_iso_tensorUnit [Nonempty B]
 
 end ContMDiffFiniteRankBundleCore
 
-/-! ### The `C^n` and holomorphic Picard group -/
+/-! ### The $`C^n` and holomorphic Picard group -/
 
-/-- The `C^n` Picard group of `B` with respect to `I`: the commutative group of isomorphism classes
-of tensor-invertible `C^n` finite-rank vector-bundle cores over `B`. For `I = 𝓘(ℂ, EB)` and
-`n = ∞`, this is the holomorphic Picard group of `B`. -/
+/-- The $`C^n` Picard group of {lean}`B` with respect to {lean}`I`: the commutative group of
+isomorphism classes of tensor-invertible $`C^n` finite-rank vector-bundle cores over {lean}`B`. For
+$`I = \mathcal{I}(\mathbb{C}, EB)` and $`n = \infty`, this is the holomorphic Picard group of
+{lean}`B`. -/
 abbrev ContMDiffPicardGroup : Type (max u v) :=
   (Skeleton (ContMDiffFiniteRankBundleCore I n B))ˣ
 
 namespace ContMDiffPicardGroup
 
-/-- The forgetful homomorphism from the `C^n` Picard group to the topological Picard group of
+/-- The forgetful homomorphism from the $`C^n` Picard group to the topological Picard group of
 continuous finite-rank cores. -/
 noncomputable def forgetToCoreHom :
     ContMDiffPicardGroup I n B →* (Skeleton (FiniteRankBundleCore 𝕜 B))ˣ :=
@@ -449,8 +468,9 @@ noncomputable def forgetToCoreHom :
 
 variable {I n B}
 
-/-- Construct an element of `ContMDiffPicardGroup I n B` from a `C^n` core `A`, a tensor-inverse
-`D`, and an isomorphism `A ⊗ D ≅ 𝟙_`. -/
+/-- Construct an element of {lean}`ContMDiffPicardGroup I n B` from a $`C^n` core {lean}`A`, a
+tensor-inverse {lean}`D`, and an isomorphism
+{lean}`A ⊗ D ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)`. -/
 noncomputable def mkOfTensorIsoUnit {A D : ContMDiffFiniteRankBundleCore I n B}
     (e : A ⊗ D ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) :
     ContMDiffPicardGroup I n B :=
@@ -481,8 +501,8 @@ theorem val_inv_mkOfTensorIsoUnit {A D : ContMDiffFiniteRankBundleCore I n B}
     rw [val_forgetToCoreHom_apply, val_mkOfTensorIsoUnit, Units.val_mkOfMulEqOne]
     exact (ContMDiffFiniteRankBundleCore.forgetToCore I n B).mapSkeleton_obj_toSkeleton A
 
-/-- Two tensor-invertible `C^n` cores define the same class in `ContMDiffPicardGroup I n B` if and
-only if they are isomorphic in `ContMDiffFiniteRankBundleCore I n B`. -/
+/-- Two tensor-invertible $`C^n` cores define the same class in {lean}`ContMDiffPicardGroup I n B`
+if and only if they are isomorphic in {lean}`ContMDiffFiniteRankBundleCore I n B`. -/
 theorem mkOfTensorIsoUnit_eq_mkOfTensorIsoUnit_iff
     {A D A' D' : ContMDiffFiniteRankBundleCore I n B}
     (e : A ⊗ D ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B))
@@ -491,16 +511,16 @@ theorem mkOfTensorIsoUnit_eq_mkOfTensorIsoUnit_iff
   rw [Units.ext_iff, val_mkOfTensorIsoUnit, val_mkOfTensorIsoUnit]
   exact Quotient.eq
 
-/-- A tensor-invertible `C^n` core represents `1` in `ContMDiffPicardGroup I n B` if and only if it
-is isomorphic to the monoidal unit `𝟙_`. -/
+/-- A tensor-invertible $`C^n` core represents $`1` in {lean}`ContMDiffPicardGroup I n B` if and
+only if it is isomorphic to the monoidal unit $`\mathbb{1}`. -/
 theorem mkOfTensorIsoUnit_eq_one_iff {A D : ContMDiffFiniteRankBundleCore I n B}
     (e : A ⊗ D ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) :
     mkOfTensorIsoUnit e = 1 ↔ Nonempty (A ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) := by
   rw [Units.ext_iff, val_mkOfTensorIsoUnit, Units.val_one, Skeleton.one_eq]
   exact Quotient.eq
 
-/-- The `m`-th power of a class in `ContMDiffPicardGroup I n B` is trivial if and only if the `m`-th
-tensor power of its representative core is isomorphic to `𝟙_`. -/
+/-- The {lean}`m`-th power of a class in {lean}`ContMDiffPicardGroup I n B` is trivial if and only
+if the {lean}`m`-th tensor power of its representative core is isomorphic to $`\mathbb{1}`. -/
 theorem pow_mkOfTensorIsoUnit_eq_one_iff {A D : ContMDiffFiniteRankBundleCore I n B}
     (e : A ⊗ D ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) (m : ℕ) :
     mkOfTensorIsoUnit e ^ m = 1 ↔
@@ -509,8 +529,8 @@ theorem pow_mkOfTensorIsoUnit_eq_one_iff {A D : ContMDiffFiniteRankBundleCore I 
     ← toSkeleton_tensorPow A m, Units.val_one, Skeleton.one_eq]
   exact Quotient.eq
 
-/-- Over a nonempty base, any representative of a class in `ContMDiffPicardGroup I n B` has rank
-one. -/
+/-- Over a nonempty base, any representative of a class in {lean}`ContMDiffPicardGroup I n B` has
+rank one. -/
 theorem rank_out_eq_one [Nonempty B] (L : ContMDiffPicardGroup I n B) :
     (L : Skeleton (ContMDiffFiniteRankBundleCore I n B)).out.toCore.rank = 1 := by
   have hmul : toSkeleton
@@ -527,8 +547,9 @@ namespace ContMDiffFiniteRankBundleCore
 
 variable {I n B}
 
-/-- Every `C^n` section `σ` of `A` defines a `C^n` bundle morphism `𝟙_ ⟶ A` sending the unit basis
-vector `1` over `x` to `σ x`. -/
+/-- Every $`C^n` section {lean}`σ` of {lean}`A` defines a $`C^n` bundle morphism
+{lean}`𝟙_ (ContMDiffFiniteRankBundleCore I n B) ⟶ A` sending the unit basis vector $`1` over $`x` to
+$`\sigma x`. -/
 noncomputable def homFromTensorUnitOfSection (A : ContMDiffFiniteRankBundleCore I n B)
     (σ : Π x, A.toCore.core.Fiber x)
     (hσ : ContMDiff I (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜)) n
@@ -575,9 +596,10 @@ theorem fiberMap_homFromTensorUnitOfSection_apply (A : ContMDiffFiniteRankBundle
   exact congrArg (c ⟨0, by simp⟩ • ·)
     (A.toCore.core.coordChange_self _ x (A.toCore.core.mem_baseSet_at x) v)
 
-/-- For a rank-one `C^n` core `A` and a nowhere-vanishing `C^n` section `σ`, the `C^n` bundle
-morphism `A ⟶ 𝟙_` dividing fibrewise by `σ`, sending `σ x` to the unit basis vector `1` over
-every `x` (without assuming completeness of `𝕜`). -/
+/-- For a rank-one $`C^n` core {lean}`A` and a nowhere-vanishing $`C^n` section {lean}`σ`, the
+$`C^n` bundle morphism {lean}`A ⟶ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)` dividing fibrewise by
+{lean}`σ`, sending $`\sigma x` to the unit basis vector $`1` over every $`x` (without assuming
+completeness of {lean}`𝕜`). -/
 noncomputable def homToTensorUnitOfSectionNeZero (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) (σ : Π x, A.toCore.core.Fiber x)
     (hσ : ContMDiff I (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜)) n
@@ -709,9 +731,10 @@ theorem homFromTensorUnitOfSection_comp_homToTensorUnitOfSectionNeZero
     ContinuousLinearMap.id_apply, hf, hb, Pi.smul_apply, smul_eq_mul]
   rw [mul_comm (c ⟨0, by simp⟩), inv_mul_cancel_left₀ hσk₀]
 
-/-- A nowhere-vanishing `C^n` section `σ` of a rank-one `C^n` core `A` induces an isomorphism
-`A ≅ 𝟙_` in `ContMDiffFiniteRankBundleCore I n B` (without completeness of `𝕜`), whose inverse is
-`A.homFromTensorUnitOfSection σ hσ`. -/
+/-- A nowhere-vanishing $`C^n` section {lean}`σ` of a rank-one $`C^n` core {lean}`A` induces an
+isomorphism {lean}`A ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)` in
+{lean}`ContMDiffFiniteRankBundleCore I n B` (without completeness of {lean}`𝕜`), whose inverse is
+{lean}`A.homFromTensorUnitOfSection σ hσ`. -/
 noncomputable def isoTensorUnitOfSectionNeZero (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) (σ : Π x, A.toCore.core.Fiber x)
     (hσ : ContMDiff I (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜)) n
@@ -741,9 +764,10 @@ theorem isoTensorUnitOfSectionNeZero_inv (A : ContMDiffFiniteRankBundleCore I n 
     (A.isoTensorUnitOfSectionNeZero hA σ hσ hσ₀).inv =
       A.homFromTensorUnitOfSection σ hσ := (rfl)
 
-/-- For a rank-one `C^n` core `A`, `A.homFromTensorUnitOfSection σ hσ : 𝟙_ ⟶ A` is an isomorphism
-in `ContMDiffFiniteRankBundleCore I n B` if and only if `σ` is nowhere-vanishing (without
-completeness of `𝕜`). -/
+/-- For a rank-one $`C^n` core {lean}`A`,
+{lean}`(A.homFromTensorUnitOfSection σ hσ : 𝟙_ (ContMDiffFiniteRankBundleCore I n B) ⟶ A)` is an
+isomorphism in {lean}`ContMDiffFiniteRankBundleCore I n B` if and only if {lean}`σ` is
+nowhere-vanishing (without completeness of {lean}`𝕜`). -/
 theorem isIso_homFromTensorUnitOfSection_iff (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) (σ : Π x, A.toCore.core.Fiber x)
     (hσ : ContMDiff I (I.prod 𝓘(𝕜, Fin A.toCore.rank → 𝕜)) n
@@ -764,8 +788,9 @@ theorem isIso_homFromTensorUnitOfSection_iff (A : ContMDiffFiniteRankBundleCore 
     ContinuousLinearMap.id_apply, hzero, map_zero, Pi.zero_apply] at h1
   exact zero_ne_one h1
 
-/-- A rank-one `C^n` core is isomorphic to `𝟙_` in `ContMDiffFiniteRankBundleCore I n B` if and
-only if it admits a nowhere-vanishing `C^n` section. -/
+/-- A rank-one $`C^n` core is isomorphic to $`\mathbb{1}` in
+{lean}`ContMDiffFiniteRankBundleCore I n B` if and only if it admits a nowhere-vanishing $`C^n`
+section. -/
 theorem nonempty_iso_tensorUnit_iff_exists_section_ne_zero
     (A : ContMDiffFiniteRankBundleCore I n B) (hA : A.toCore.rank = 1) :
     Nonempty (A ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) ↔
@@ -818,7 +843,7 @@ variable {𝕜 : Type v} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 namespace ContMDiffFiniteRankBundleCore
 
-/-- Over a complete scalar field, a `C^n` morphism between `C^n` finite-rank cores is an
+/-- Over a complete scalar field, a $`C^n` morphism between $`C^n` finite-rank cores is an
 isomorphism if and only if it is bijective on every fibre. -/
 theorem isIso_iff_bijective {A D : ContMDiffFiniteRankBundleCore I n B} (f : A ⟶ D) :
     IsIso f ↔ ∀ x, Function.Bijective (f.toHom.fiberMap x) := by
@@ -840,7 +865,7 @@ theorem isIso_iff_bijective {A D : ContMDiffFiniteRankBundleCore I n B} (f : A �
     refine ⟨⟨⟨inv f.toHom, hinv_eq ▸ Φ.symm.contMDiff⟩,
       hom_ext (IsIso.hom_inv_id f.toHom), hom_ext (IsIso.inv_hom_id f.toHom)⟩⟩
 
-/-- The `C^n` dual of a `C^n` finite-rank core. -/
+/-- The $`C^n` dual of a $`C^n` finite-rank core. -/
 -- Expose the underlying core so the dependent fibre model reduces to `A.toCore.dual`.
 @[expose]
 noncomputable def dual (A : ContMDiffFiniteRankBundleCore I n B) :
@@ -850,8 +875,8 @@ noncomputable def dual (A : ContMDiffFiniteRankBundleCore I n B) :
 @[simp] theorem toCore_dual (A : ContMDiffFiniteRankBundleCore I n B) :
     A.dual.toCore = A.toCore.dual := (rfl)
 
-/-- For a rank-one `C^n` core `A`, `A.dual ⊗ A` is canonically isomorphic in
-`ContMDiffFiniteRankBundleCore I n B` to the monoidal unit. -/
+/-- For a rank-one $`C^n` core {lean}`A`, {lean}`A.dual ⊗ A` is canonically isomorphic in
+{lean}`ContMDiffFiniteRankBundleCore I n B` to the monoidal unit. -/
 noncomputable def dualTensorIsoUnit (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) :
     A.dual ⊗ A ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B) :=
@@ -873,8 +898,9 @@ noncomputable def dualTensorIsoUnit (A : ContMDiffFiniteRankBundleCore I n B)
     (FiniteRankBundleCore.fiberMap_isoTrivialOfCoordChangeEqId_inv _ _ _ x).trans
       (FiniteRankBundleCore.fiberMap_dualTensorIsoUnit_inv A.toCore hA x).symm
 
-/-- A rank-one `C^n` core is isomorphic to `𝟙_` in `ContMDiffFiniteRankBundleCore I n B` if and
-only if its total space admits a global linear trivialization in the maximal `C^n` atlas. -/
+/-- A rank-one $`C^n` core is isomorphic to $`\mathbb{1}` in
+{lean}`ContMDiffFiniteRankBundleCore I n B` if and only if its total space admits a global linear
+trivialization in the maximal $`C^n` atlas. -/
 theorem nonempty_iso_tensorUnit_iff_exists_trivialization_baseSet_eq_univ
     (A : ContMDiffFiniteRankBundleCore I n B) (hA : A.toCore.rank = 1) :
     Nonempty (A ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) ↔
@@ -893,7 +919,7 @@ end ContMDiffFiniteRankBundleCore
 
 namespace ContMDiffPicardGroup
 
-/-- The Picard-group class of a rank-one `C^n` core `A`, with inverse `A.dual`. -/
+/-- The Picard-group class of a rank-one $`C^n` core {lean}`A`, with inverse {lean}`A.dual`. -/
 noncomputable def ofRankOne (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) : ContMDiffPicardGroup I n B :=
   mkOfTensorIsoUnit ((β_ A A.dual) ≪≫ A.dualTensorIsoUnit hA)
@@ -934,22 +960,22 @@ noncomputable def ofRankOne (A : ContMDiffFiniteRankBundleCore I n B)
     rw [val_ofRankOne, Units.val_pow_eq_pow_val, val_ofRankOne]
     exact toSkeleton_tensorPow A m
 
-/-- Two rank-one `C^n` cores define the same class in `ContMDiffPicardGroup I n B` if and only if
-they are isomorphic in `ContMDiffFiniteRankBundleCore I n B`. -/
+/-- Two rank-one $`C^n` cores define the same class in {lean}`ContMDiffPicardGroup I n B` if and
+only if they are isomorphic in {lean}`ContMDiffFiniteRankBundleCore I n B`. -/
 theorem ofRankOne_eq_ofRankOne_iff (A D : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) (hD : D.toCore.rank = 1) :
     ofRankOne A hA = ofRankOne D hD ↔ Nonempty (A ≅ D) :=
   mkOfTensorIsoUnit_eq_mkOfTensorIsoUnit_iff _ _
 
-/-- A rank-one `C^n` core represents `1` in `ContMDiffPicardGroup I n B` if and only if it is
-isomorphic to the monoidal unit `𝟙_`. -/
+/-- A rank-one $`C^n` core represents $`1` in {lean}`ContMDiffPicardGroup I n B` if and only if it
+is isomorphic to the monoidal unit $`\mathbb{1}`. -/
 theorem ofRankOne_eq_one_iff (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) :
     ofRankOne A hA = 1 ↔ Nonempty (A ≅ 𝟙_ (ContMDiffFiniteRankBundleCore I n B)) :=
   mkOfTensorIsoUnit_eq_one_iff _
 
-/-- A rank-one `C^n` core represents `1` in `ContMDiffPicardGroup I n B` if and only if it admits a
-nowhere-vanishing `C^n` section. -/
+/-- A rank-one $`C^n` core represents $`1` in {lean}`ContMDiffPicardGroup I n B` if and only if it
+admits a nowhere-vanishing $`C^n` section. -/
 theorem ofRankOne_eq_one_iff_exists_section_ne_zero (A : ContMDiffFiniteRankBundleCore I n B)
     (hA : A.toCore.rank = 1) :
     ofRankOne A hA = 1 ↔
@@ -959,8 +985,8 @@ theorem ofRankOne_eq_one_iff_exists_section_ne_zero (A : ContMDiffFiniteRankBund
         ∀ x, σ x ≠ 0 :=
   (ofRankOne_eq_one_iff A hA).trans (A.nonempty_iso_tensorUnit_iff_exists_section_ne_zero hA)
 
-/-- A rank-one `C^n` core represents `1` in `ContMDiffPicardGroup I n B` if and only if its total
-space admits a global linear trivialization in the maximal `C^n` atlas. -/
+/-- A rank-one $`C^n` core represents $`1` in {lean}`ContMDiffPicardGroup I n B` if and only if its
+total space admits a global linear trivialization in the maximal $`C^n` atlas. -/
 theorem ofRankOne_eq_one_iff_exists_trivialization_baseSet_eq_univ
     (A : ContMDiffFiniteRankBundleCore I n B) (hA : A.toCore.rank = 1) :
     ofRankOne A hA = 1 ↔

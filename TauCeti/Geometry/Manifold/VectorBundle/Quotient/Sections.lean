@@ -10,14 +10,16 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Basic
 public import Mathlib.Algebra.Exact.Basic
 
+set_option doc.verso true
+
 /-!
 # Sections of smooth quotient bundles
 
-The section maps induced by the inclusion of a `C^n` subbundle and the quotient map are
-exact, over `ℝ` or `ℂ` and for every `n : ℕ∞ω`, so in particular for holomorphic sections. Over
-`ℝ` and for `n : ℕ∞`, that is for finite or smooth classes but not real-analytic ones, the
-quotient map is surjective on `C^n` sections over a finite-dimensional sigma-compact Hausdorff
-smooth base, which admits smooth partitions of unity.
+The section maps induced by the inclusion of a $`C^n` subbundle and the quotient map are exact, over
+$`\mathbb{R}` or $`\mathbb{C}` and for every $`n \in \mathbb{N}_\infty^\omega`, so in particular for
+holomorphic sections. Over $`\mathbb{R}` and for {forward_lean}`(n : ℕ∞)`, that is for finite or
+smooth classes but not real-analytic ones, the quotient map is surjective on $`C^n` sections over a
+finite-dimensional sigma-compact Hausdorff smooth base, which admits smooth partitions of unity.
 -/
 
 public noncomputable section

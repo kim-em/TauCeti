@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing bundle sections over binary covers
 
-Sections over two open sets glue uniquely along open subsets covering the base when they agree
-on the overlap (`ContMDiffSection.existsUnique_of_open_cover`). In particular, sections over open
-neighbourhoods of two closed sets covering the base can be glued when they agree on one common
-open neighbourhood of the overlap (`ContMDiffSection.existsUnique_of_closed_cover`). Both
+Sections over two open sets glue uniquely along open subsets covering the base when they agree on
+the overlap ({forward}`ContMDiffSection.existsUnique_of_open_cover`). In particular, sections over
+open neighbourhoods of two closed sets covering the base can be glued when they agree on one common
+open neighbourhood of the overlap ({forward}`ContMDiffSection.existsUnique_of_closed_cover`). Both
 statements use the native restriction bundles along the open inclusions.
 -/
 
@@ -31,9 +34,9 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V]
   [∀ x, Nonempty (V x)]
 
-/-- Sections over two open sets `U` and `V'` glue uniquely along open sets `O₁ ⊆ U` and `O₂ ⊆ V'`
-covering the base when they agree on `O₁ ∩ O₂`. Taking `O₁ = U` and `O₂ = V'` gives gluing over a
-binary open cover. -/
+/-- Sections over two open sets {lean}`U` and {lean}`V'` glue uniquely along open sets
+$`O_1 \subseteq U` and $`O_2 \subseteq V'` covering the base when they agree on $`O_1 \cap O_2`.
+Taking $`O_1 = U` and $`O_2 = V'` gives gluing over a binary open cover. -/
 theorem existsUnique_of_open_cover {O₁ O₂ : Set M} {U V' : Opens M}
     (ho₁ : IsOpen O₁) (ho₂ : IsOpen O₂) (hCover : O₁ ∪ O₂ = univ) (h₁ : O₁ ⊆ U) (h₂ : O₂ ⊆ V')
     (s₁ : Cₛ^n⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯)

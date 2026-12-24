@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth sections from compactly supported chart functions
 
-Let `A` be a finite bundle atlas of a smooth vector bundle `V → M` over a Hausdorff manifold
-modelled on a finite-dimensional real normed space `E`. A smooth function `φ : E → F` with compact
-support inside the image of chart `i` is the reading in chart `i` of a smooth section of `V`,
-supported over the image of the support of `φ` under the inverse chart
-(`TauCeti.FiniteBundleAtlas.exists_contMDiff_eqOn_coord`). The section is `ψ • A.chartSection i φ`
-for a smooth cutoff `ψ` equal to `1` over the support of `φ` and supported in the domain of
-chart `i`.
+Let $`A` be a finite bundle atlas of a smooth vector bundle $`V \to M` over a Hausdorff manifold
+modelled on a finite-dimensional real normed space $`E`. A smooth function $`\varphi : E \to F` with
+compact support inside the image of chart $`i` is the reading in chart $`i` of a smooth section of
+$`V`, supported over the image of the support of $`\varphi` under the inverse chart
+({forward}`TauCeti.FiniteBundleAtlas.exists_contMDiff_eqOn_coord`). The section is
+$`\psi \cdot \operatorname{chartSection}(A, i, \varphi)` for a smooth cutoff $`\psi` equal to $`1`
+over the support of $`\varphi` and supported in the domain of chart $`i`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.exists_contMDiff_eqOn_coord`: a smooth function with compact support
-  in a chart image is the reading of a smooth section, supported over its support.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_contMDiff_eqOn_coord`: a smooth function with compact
+  support in a chart image is the reading of a smooth section, supported over its support.
 -/
 
 public section
@@ -43,9 +46,9 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] (A : FiniteBundleAtlas E M F V)
 
-/-- **Smooth sections from chart functions.** A smooth function `φ` with compact support inside
-the image of chart `i` is the reading in chart `i` of a smooth section, supported over the image
-of the support of `φ` under the inverse chart. -/
+/-- *Smooth sections from chart functions.* A smooth function {lean}`φ` with compact support inside
+the image of chart {lean}`i` is the reading in chart {lean}`i` of a smooth section, supported over
+the image of the support of {lean}`φ` under the inverse chart. -/
 theorem exists_contMDiff_eqOn_coord {i : Fin A.n} {φ : E → F} (hφ : ContDiff ℝ ∞ φ)
     (hφc : HasCompactSupport φ) (hφi : tsupport φ ⊆ A.image i) :
     ∃ ξ : Π x, V x, ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F)) ∞ (T% ξ) ∧

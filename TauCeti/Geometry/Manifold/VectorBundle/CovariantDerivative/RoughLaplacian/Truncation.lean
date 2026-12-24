@@ -9,78 +9,92 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Projection
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.ExternalTensor
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Spectrum
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectral truncation of the rough Laplacian on `H¹`
+# Spectral truncation of the rough Laplacian on $`H^1`
 
-Let `V` be a vector bundle with a smooth fibre metric over a closed manifold `M` with a smooth
-Riemannian metric, and `∇` a smooth metric connection on `V`. Let `b` be a Hilbert basis of
-`L²(V)` whose vectors are the values `bᵢ = J uᵢ` of weak eigensections `uᵢ ∈ H¹(V)` of the rough
-Laplacian `∇*∇`, with eigenvalues `μᵢ`, as provided by
-`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`; here
-`J : H¹(V) → L²(V)` is the value map. The shifted Laplacian `L = 1 + ∇*∇` has the eigenvalues
-`μᵢ + 1` in this basis, and its *spectral truncation* at `R²` is the coordinate projection
+Let $`V` be a vector bundle with a smooth fibre metric over a closed manifold $`M` with a smooth
+Riemannian metric, and $`\nabla` a smooth metric connection on $`V`. Let $`b` be a Hilbert basis of
+$`L^2(V)` whose vectors are the values $`b_i = J u_i` of weak eigensections $`u_i \in H^1(V)` of the
+rough Laplacian $`\nabla^*\nabla`, with eigenvalues $`\mu_i`, as provided by
+{name}`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`; here
+$`J : H^1(V) \to L^2(V)` is the value map. The shifted Laplacian $`L = 1 + \nabla\cdot\nabla` has
+the eigenvalues $`\mu_i + 1` in this basis, and its _spectral truncation_ at $`R^2` is the
+coordinate projection
 
-`Π_R = b.projection {i | μᵢ + 1 ≤ R²}`.
+$`\Pi_R = \operatorname{projection}_b(\{i \mid \mu_i + 1 \le R^2\})`.
 
-This file shows that `Π_R` has finite rank and that every bounded operator `T` on `L²(V)` is
-approximated by the finite-rank operators `T ∘ Π_R` in the operator norm from `H¹(V)`:
+This file shows that $`\Pi_R` has finite rank and that every bounded operator $`T` on $`L^2(V)` is
+approximated by the finite-rank operators $`T \circ \Pi_R` in the operator norm from $`H^1(V)`:
 
-`‖T ∘ J - T ∘ Π_R ∘ J‖_{H¹ → X} ≤ ‖T‖ / R`
+$`\|T \circ J - T \circ \Pi_R \circ J\|_{H^1 \to X} \le \|T\| / R`
 
-(`CovariantDerivative.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`). In the
-eigenbasis `‖w‖²_{H¹} = ∑ (μᵢ + 1) ⟪bᵢ, J w⟫²`
-(`CovariantDerivative.SobolevH1.hasSum_norm_sq`), and the coordinates of `J w - Π_R (J w)` live on
-the indices with `μᵢ + 1 > R²`.
+({forward}`CovariantDerivative.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`). In the
+eigenbasis $`\|w\|_{H^1}^2 = \sum_i (\mu_i + 1) \langle b_i, J(w) \rangle^2`
+({name}`CovariantDerivative.SobolevH1.hasSum_norm_sq`), and the coordinates of $`J(w) - \Pi_R(J(w))`
+live on the indices with $`\mu_i + 1 > R^2`.
 
 ## Products
 
-Let `W → N` be a second such bundle with metric connection `∇²`, and give the external tensor
-product `V ⊠ W` over `M × N` the product metric and the connection `∇¹ ⊠ ∇²`. The space
-`L²(V ⊠ W)` is the completed tensor product `L²(V) ⊗̂ L²(W)` through the unitary `U` sending
-`f ⊗ g` to `(x, y) ↦ f x ⊗ g y` (`TauCeti.LpSection.completedTensorProdEquiv`, transported to the
-Riemannian volume of `M × N` along `TauCeti.riemannianVolume_prod`), so Hilbert bases `b` of
-`L²(V)` and `b'` of `L²(W)` give the product basis `B = U ∘ (b ⊗ b')` of `L²(V ⊠ W)`.
+Let $`W \to N` be a second such bundle with metric connection $`\nabla^2`, and give the external
+tensor product $`V \boxtimes W` over $`M \times N` the product metric and the connection
+$`\nabla^1 \boxtimes \nabla^2`. The space $`L^2(V \boxtimes W)` is the completed tensor product
+$`L^2(V) \mathbin{\widehat{\otimes}} L^2(W)` through the unitary $`U` sending $`f \otimes g` to
+$`(x, y) \mapsto f x \otimes g y` ({name}`TauCeti.LpSection.completedTensorProdEquiv`, transported
+to the Riemannian volume of $`M \times N` along {name}`TauCeti.riemannianVolume_prod`), so Hilbert
+bases $`b` of $`L^2(V)` and $`b'` of $`L^2(W)` give the product basis $`B = U \circ (b \otimes b')`
+of $`L^2(V \boxtimes W)`.
 
-* If `b` and `b'` consist of values of weak eigensections with eigenvalues `μᵢ` and `νⱼ`, only
-  finitely many pairs satisfy `μᵢ + νⱼ + 1 ≤ C`
-  (`CovariantDerivative.SobolevH1.finite_setOf_add_add_one_le`), because `μᵢ, νⱼ ≥ 0` and each
-  factor has finitely many eigenvalues below `C`. So the product truncation
-  `Π_R = B.projection {(i, j) | μᵢ + νⱼ + 1 ≤ R²}` has finite rank
-  (`CovariantDerivative.SobolevH1.hasFiniteRange_projection_setOf_add_add_one_le`).
-* If the eigensections are smooth sections `sᵢ` and `tⱼ`, with `∇*∇ sᵢ = μᵢ sᵢ` and
-  `∇*∇ tⱼ = νⱼ tⱼ`, then `sᵢ ⊗ tⱼ` is a smooth eigensection of the rough Laplacian of `V ⊠ W` with
-  eigenvalue `μᵢ + νⱼ` (`CovariantDerivative.smoothRoughLaplacian_externalTensor_of_eq_smul`), and
-  hence, by Green's identity, a weak eigensection in `H¹(V ⊠ W)`
-  (`SobolevH1.energyForm_ofSmooth_eq_mul_inner_of_smoothRoughLaplacian_eq_smul`, in the namespace
-  `CovariantDerivative`). Its value is `B (i, j)`
-  (`CovariantDerivative.SobolevH1.toLp_externalTensor_eq_mapₗᵢ_tensorProduct`). So `B` is an
-  eigenbasis of the rough Laplacian of `V ⊠ W`, `Π_R` is its spectral truncation at `R²`, and the
-  truncation estimate holds on `H¹(V ⊠ W)`
-  (`CovariantDerivative.SobolevH1.norm_comp_toLp_sub_comp_projection_tensorProduct_comp_toLp_le`).
-  For the amplification `T = U (S ⊗ 1) U⁻¹` of a bounded operator `S` on `L²(V)`
-  (`ContinuousLinearMap.rTensorCompletion`), `‖T‖ ≤ ‖S‖`
-  (`ContinuousLinearMap.norm_rTensorCompletion_le`), so the error is at most `‖S‖ / R`, and
-  likewise for `1 ⊗ S'` with `S'` on `L²(W)` (`ContinuousLinearMap.norm_lTensorCompletion_le`).
+* If $`b` and $`b'` consist of values of weak eigensections with eigenvalues $`\mu_i` and $`\nu_j`,
+  only finitely many pairs satisfy $`\mu_i + \nu_j + 1 \le C`
+  ({forward}`CovariantDerivative.SobolevH1.finite_setOf_add_add_one_le`), because
+  $`\mu_i, \nu_j \ge 0` and each factor has finitely many eigenvalues below $`C`. So the product
+  truncation $`\Pi_R = \operatorname{projection}_B(\{(i, j) \mid \mu_i + \nu_j + 1 \le R^2\})` has
+  finite rank
+  ({forward}`CovariantDerivative.SobolevH1.hasFiniteRange_projection_setOf_add_add_one_le`).
+* If the eigensections are smooth sections $`s_i` and $`t_j`, with
+  $`\nabla\cdot\nabla s_i = \mu_i(s_i)` and $`\nabla\cdot\nabla t_j = \nu_j(t_j)`, then
+  $`s_i \otimes t_j` is a smooth eigensection of the rough Laplacian of $`V \boxtimes W` with
+  eigenvalue $`\mu_i + \nu_j`
+  ({name}`CovariantDerivative.smoothRoughLaplacian_externalTensor_of_eq_smul`), and hence, by
+  Green's identity, a weak eigensection in $`H^1(V \boxtimes W)`
+  ({name (full := CovariantDerivative.SobolevH1.energyForm_ofSmooth_eq_mul_inner_of_smoothRoughLaplacian_eq_smul)}`SobolevH1.energyForm_ofSmooth_eq_mul_inner_of_smoothRoughLaplacian_eq_smul`,
+  in the namespace {name}`CovariantDerivative`). Its value is $`B(i, j)`
+  ({name}`CovariantDerivative.SobolevH1.toLp_externalTensor_eq_mapₗᵢ_tensorProduct`). So $`B` is an
+  eigenbasis of the rough Laplacian of $`V \boxtimes W`, $`\Pi_R` is its spectral truncation at
+  $`R^2`, and the truncation estimate holds on $`H^1(V \boxtimes W)`
+  ({forward}`CovariantDerivative.SobolevH1.norm_comp_toLp_sub_comp_projection_tensorProduct_comp_toLp_le`).
+  For the amplification $`T = U (S \otimes 1) U^{-1}` of a bounded operator $`S` on $`L^2(V)`
+  ({name}`ContinuousLinearMap.rTensorCompletion`), $`\|T\| \le \|S\|`
+  ({name}`ContinuousLinearMap.norm_rTensorCompletion_le`), so the error is at most $`\|S\| / R`, and
+  likewise for $`1 \otimes S'` with $`S'` on $`L^2(W)`
+  ({name}`ContinuousLinearMap.norm_lTensorCompletion_le`).
 
-So the bounded amplified terms `S ⊗ 1` and `1 ⊗ S'` of an operator on `M × N`, such as the
-smoothing remainders of the factors of an external product of two elliptic operators, are
-approximated in the norm of `H¹(V ⊠ W) → L²(V ⊠ W)` by the finite-rank operators
-`(S ⊗ 1) ∘ Π_R`, whose range is spanned by the images of finitely many products `sᵢ ⊗ tⱼ`.
-Eigensections are smooth by elliptic regularity: for a Hermitian bundle over a manifold modelled on
-`ℝⁿ`, the realization of `∇*∇` used here is its `H²` realization
-(`SobolevH1.mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization`, in the namespace
-`CovariantDerivative`), whose eigenvectors are classes of smooth eigensections
-(`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`).
+So the bounded amplified terms $`S \otimes 1` and $`1 \otimes S'` of an operator on $`M \times N`,
+such as the smoothing remainders of the factors of an external product of two elliptic operators,
+are approximated in the norm of $`H^1(V \boxtimes W) \to L^2(V \boxtimes W)` by the finite-rank
+operators $`(S \otimes 1) \circ \Pi_R`, whose range is spanned by the images of finitely many
+products $`s_i \otimes t_j`. Eigensections are smooth by elliptic regularity: for a Hermitian bundle
+over a manifold modelled on $`\mathbb{R}^n`, the realization of $`\nabla^*\nabla` used here is its
+$`H^2` realization
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.H2")}`CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_iff_mem_graph_sectionChartSobolevRealization`,
+in the namespace {name}`CovariantDerivative`), whose eigenvectors are classes of smooth
+eigensections
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum")}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`).
 These are the bundle versions of
-`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le` and
-`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_prod_comp_toLp_le` for functions.
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sobolev.Truncation")}`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`
+and
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Truncation")}`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_prod_comp_toLp_le`
+for functions.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9 (approximation of the product of two elliptic operators).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VI.5 (compact operators as norm limits of finite-rank operators).
 -/
 
@@ -119,18 +133,19 @@ local instance instIsContinuousRiemannianBundleTangentSpaceRoughLaplacianTruncat
 variable {ι : Type*} {b : HilbertBasis ι ℝ (LpSection ℝ F V 2 (riemannianVolume I M))}
   {u : ι → cov.SobolevH1} {μ : ι → ℝ}
 
-/-- **Finiteness of the spectral truncation indices.** For a metric connection, if a Hilbert basis
-`b` of `L²(V)` consists of the values of weak eigensections `uᵢ` of `∇*∇` with eigenvalues `μᵢ`,
-then only finitely many indices satisfy `μᵢ + 1 ≤ C`. -/
+/-- *Finiteness of the spectral truncation indices.* For a metric connection, if a Hilbert basis
+{lean}`b` of $`L^2(V)` consists of the values of weak eigensections $`u_i` of $`\nabla^*\nabla` with
+eigenvalues $`\mu_i`, then only finitely many indices satisfy $`\mu_i + 1 \le C`. -/
 theorem finite_setOf_add_one_le (hcov : cov.IsMetricCompatible) (hu : ∀ i, toLp cov (u i) = b i)
     (hμ : ∀ i v, energyForm (u i) v = μ i * ⟪toLp cov (u i), toLp cov v⟫_ℝ) (C : ℝ) :
     {i | μ i + 1 ≤ C}.Finite :=
   (finite_setOf_le_of_orthonormal hcov (by simpa only [Function.comp_def, hu] using b.orthonormal)
     hμ (C - 1)).subset fun i (hi : μ i + 1 ≤ C) ↦ (by linarith : μ i ≤ C - 1)
 
-/-- **The spectral truncation has finite rank.** For a metric connection, if a Hilbert basis `b`
-of `L²(V)` consists of the values of weak eigensections `uᵢ` of `∇*∇` with eigenvalues `μᵢ`, then
-the projection onto the `bᵢ` with `μᵢ + 1 ≤ C` has finite rank. -/
+/-- *The spectral truncation has finite rank.* For a metric connection, if a Hilbert basis {lean}`b`
+of $`L^2(V)` consists of the values of weak eigensections $`u_i` of $`\nabla^*\nabla` with
+eigenvalues $`\mu_i`, then the projection onto the $`b_i` with $`\mu_i + 1 \le C` has finite rank.
+-/
 theorem hasFiniteRange_projection_setOf_add_one_le (hcov : cov.IsMetricCompatible)
     (hu : ∀ i, toLp cov (u i) = b i)
     (hμ : ∀ i v, energyForm (u i) v = μ i * ⟪toLp cov (u i), toLp cov v⟫_ℝ) (C : ℝ) :
@@ -139,10 +154,11 @@ theorem hasFiniteRange_projection_setOf_add_one_le (hcov : cov.IsMetricCompatibl
         LpSection ℝ F V 2 (riemannianVolume I M)).HasFiniteRange :=
   HilbertBasis.hasFiniteRange_projection _ _ (finite_setOf_add_one_le hcov hu hμ C)
 
-/-- **The spectral truncation estimate in `H¹(V)`.** For a metric connection, let a Hilbert basis
-`b` of `L²(V)` consist of the values of weak eigensections `uᵢ` of `∇*∇` with eigenvalues `μᵢ`, and
-let `Π_R = b.projection {i | μᵢ + 1 ≤ R²}`. For every bounded operator `T` on `L²(V)`, every
-`R ≥ 0` and every `w ∈ H¹(V)`, `R ‖T (J w) - T (Π_R (J w))‖ ≤ ‖T‖ ‖w‖_{H¹}`. -/
+/-- *The spectral truncation estimate in $`H^1(V)`.* For a metric connection, let a Hilbert basis
+{lean}`b` of $`L^2(V)` consist of the values of weak eigensections $`u_i` of $`\nabla^*\nabla` with
+eigenvalues $`\mu_i`, and let $`\Pi_R = \operatorname{projection}_b(\{i \mid \mu_i + 1 \le R^2\})`.
+For every bounded operator {lean}`T` on $`L^2(V)`, every $`R \ge 0` and every $`w \in H^1(V)`,
+$`R \|T (J w) - T (\Pi_R (J w))\| \le \|T\| \|w\|_{H^1}`. -/
 theorem mul_norm_apply_sub_apply_projection_le (hcov : cov.IsMetricCompatible)
     (hu : ∀ i, toLp cov (u i) = b i)
     (hμ : ∀ i v, energyForm (u i) v = μ i * ⟪toLp cov (u i), toLp cov v⟫_ℝ)
@@ -155,11 +171,13 @@ theorem mul_norm_apply_sub_apply_projection_le (hcov : cov.IsMetricCompatible)
   · linarith [nonneg_of_forall_energyForm_eq (hμ i) (by rw [hu]; exact b.orthonormal.ne_zero i)]
   · simpa only [Real.norm_eq_abs, sq_abs] using hasSum_norm_sq hcov hu hμ v
 
-/-- **The spectral truncation estimate in the operator norm of `H¹(V) → X`.** For a metric
-connection, let a Hilbert basis `b` of `L²(V)` consist of the values of weak eigensections `uᵢ`
-of `∇*∇` with eigenvalues `μᵢ`, and let `Π_R = b.projection {i | μᵢ + 1 ≤ R²}`. For every bounded
-operator `T` on `L²(V)` and `R > 0`, the finite-rank operator `T ∘ Π_R ∘ J` approximates `T ∘ J`,
-where `J : H¹(V) → L²(V)` is the value map: `‖T ∘ J - T ∘ Π_R ∘ J‖ ≤ ‖T‖ / R`. -/
+/-- *The spectral truncation estimate in the operator norm of $`H^1(V) \to X`.* For a metric
+connection, let a Hilbert basis {lean}`b` of $`L^2(V)` consist of the values of weak eigensections
+$`u_i` of $`\nabla^*\nabla` with eigenvalues $`\mu_i`, and let
+$`\Pi_R = \operatorname{projection}_b(\{i \mid \mu_i + 1 \le R^2\})`. For every bounded operator
+{lean}`T` on $`L^2(V)` and $`R > 0`, the finite-rank operator $`T \circ \Pi_R \circ J` approximates
+$`T \circ J`, where $`J : H^1(V) \to L^2(V)` is the value map:
+$`\|T \circ J - T \circ \Pi_R \circ J\| \le \|T\| / R`. -/
 theorem norm_comp_toLp_sub_comp_projection_comp_toLp_le (hcov : cov.IsMetricCompatible)
     (hu : ∀ i, toLp cov (u i) = b i)
     (hμ : ∀ i v, energyForm (u i) v = μ i * ⟪toLp cov (u i), toLp cov v⟫_ℝ)
@@ -170,11 +188,11 @@ theorem norm_comp_toLp_sub_comp_projection_comp_toLp_le (hcov : cov.IsMetricComp
   · linarith [nonneg_of_forall_energyForm_eq (hμ i) (by rw [hu]; exact b.orthonormal.ne_zero i)]
   · simpa only [Real.norm_eq_abs, sq_abs] using hasSum_norm_sq hcov hu hμ v
 
-/-- **Norm convergence of the spectral truncations.** For a metric connection, let a Hilbert basis
-`b` of `L²(V)` consist of the values of weak eigensections `uᵢ` of `∇*∇` with eigenvalues `μᵢ`. For
-every bounded operator `T` on `L²(V)`, the finite-rank operators
-`T ∘ b.projection {i | μᵢ + 1 ≤ R²} ∘ J` converge to `T ∘ J` in the operator norm of `H¹(V) → X`
-as `R → ∞`. -/
+/-- *Norm convergence of the spectral truncations.* For a metric connection, let a Hilbert basis
+{lean}`b` of $`L^2(V)` consist of the values of weak eigensections $`u_i` of $`\nabla^*\nabla` with
+eigenvalues $`\mu_i`. For every bounded operator {lean}`T` on $`L^2(V)`, the finite-rank operators
+$`T \circ \operatorname{projection}_b(\{i \mid \mu_i + 1 \le R^2\}) \circ J` converge to
+$`T \circ J` in the operator norm of $`H^1(V) \to X` as $`R \to \infty`. -/
 theorem tendsto_norm_comp_toLp_sub_comp_projection_comp_toLp (hcov : cov.IsMetricCompatible)
     (hu : ∀ i, toLp cov (u i) = b i)
     (hμ : ∀ i v, energyForm (u i) v = μ i * ⟪toLp cov (u i), toLp cov v⟫_ℝ)
@@ -212,13 +230,13 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDim
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ G W J]
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- A smooth metric on the tangent bundle of `M` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`M` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTruncationLeft :
     IsContinuousRiemannianBundle EM (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
     (F := EM) (V := fun x : M ↦ TangentSpace I x)
 
-/-- A smooth metric on the tangent bundle of `N` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`N` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTruncationRight :
     IsContinuousRiemannianBundle EN (fun y : N ↦ TangentSpace J y) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := J) (n := ∞)
@@ -239,10 +257,10 @@ variable {ι κ : Type*} {b : HilbertBasis ι ℝ (LpSection ℝ F V 2 (riemanni
 
 omit [∀ x, FiniteDimensional ℝ (V x)] [∀ y, FiniteDimensional ℝ (W y)]
   [IsContinuousRiemannianBundle (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)] in
-/-- **Finiteness of the product spectral truncation indices.** For metric connections, if Hilbert
-bases `b` of `L²(V)` and `b'` of `L²(W)` consist of the values of weak eigensections `uᵢ` and `vⱼ`
-of the rough Laplacians, with eigenvalues `μᵢ` and `νⱼ`, then only finitely many pairs `(i, j)`
-satisfy `μᵢ + νⱼ + 1 ≤ C`. -/
+/-- *Finiteness of the product spectral truncation indices.* For metric connections, if Hilbert
+bases {lean}`b` of $`L^2(V)` and {lean}`b'` of $`L^2(W)` consist of the values of weak eigensections
+$`u_i` and $`v_j` of the rough Laplacians, with eigenvalues $`\mu_i` and $`\nu_j`, then only
+finitely many pairs $`(i, j)` satisfy $`\mu_i + \nu_j + 1 \le C`. -/
 theorem finite_setOf_add_add_one_le (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) {u : ι → cov₁.SobolevH1} {v : κ → cov₂.SobolevH1}
     (hu : ∀ i, toLp cov₁ (u i) = b i)
@@ -263,10 +281,11 @@ theorem finite_setOf_add_add_one_le (hcov₁ : cov₁.IsMetricCompatible)
   exact ⟨(by linarith [hν₀ p.2] : μ p.1 ≤ C), (by linarith [hμ₀ p.1] : ν p.2 ≤ C)⟩
 
 omit [IsContinuousRiemannianBundle (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)] in
-/-- **The product spectral truncation has finite rank.** For metric connections, if Hilbert bases
-`b` of `L²(V)` and `b'` of `L²(W)` consist of the values of weak eigensections `uᵢ` and `vⱼ` of the
-rough Laplacians, with eigenvalues `μᵢ` and `νⱼ`, then in the product basis `U ∘ (b ⊗ b')` of
-`L²(V ⊠ W)` the projection onto the vectors `(i, j)` with `μᵢ + νⱼ + 1 ≤ C` has finite rank. -/
+/-- *The product spectral truncation has finite rank.* For metric connections, if Hilbert bases
+{lean}`b` of $`L^2(V)` and {lean}`b'` of $`L^2(W)` consist of the values of weak eigensections
+$`u_i` and $`v_j` of the rough Laplacians, with eigenvalues $`\mu_i` and $`\nu_j`, then in the
+product basis $`U \circ (b \otimes b')` of $`L^2(V \boxtimes W)` the projection onto the vectors
+$`(i, j)` with $`\mu_i + \nu_j + 1 \le C` has finite rank. -/
 theorem hasFiniteRange_projection_setOf_add_add_one_le (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) {u : ι → cov₁.SobolevH1} {v : κ → cov₂.SobolevH1}
     (hu : ∀ i, toLp cov₁ (u i) = b i)
@@ -283,16 +302,19 @@ theorem hasFiniteRange_projection_setOf_add_add_one_le (hcov₁ : cov₁.IsMetri
   HilbertBasis.hasFiniteRange_projection _ _
     (finite_setOf_add_add_one_le hcov₁ hcov₂ hu hμ hv hν C)
 
-/-- **The spectral truncation estimate on an external tensor product.** For metric connections,
-let smooth eigensections `sᵢ` of `V` and `tⱼ` of `W`, `∇*∇ sᵢ = μᵢ sᵢ` and `∇*∇ tⱼ = νⱼ tⱼ`, have
-values forming Hilbert bases `b` of `L²(V)` and `b'` of `L²(W)`, and let
-`Π_R = B.projection {(i, j) | μᵢ + νⱼ + 1 ≤ R²}` in the product basis `B = U ∘ (b ⊗ b')` of
-`L²(V ⊠ W)`, the spectral truncation at `R²` of `1 + ∇*∇` for the connection `∇¹ ⊠ ∇²`. For every
-bounded operator `T` on `L²(V ⊠ W)` and `R > 0`,
+/-- *The spectral truncation estimate on an external tensor product.* For metric connections, let
+smooth eigensections $`s_i` of {lean}`V` and $`t_j` of {lean}`W`,
+$`\nabla\cdot\nabla s_i = \mu_i(s_i)` and $`\nabla\cdot\nabla t_j = \nu_j(t_j)`, have values forming
+Hilbert bases {lean}`b` of $`L^2(V)` and {lean}`b'` of $`L^2(W)`, and let
+$`\Pi_R = \operatorname{projection}_B(\{(i, j) \mid \mu_i + \nu_j + 1 \le R^2\})` in the product
+basis $`B = U \circ (b \otimes b')` of $`L^2(V \boxtimes W)`, the spectral truncation at $`R^2` of
+$`1 + \nabla\cdot\nabla` for the connection $`\nabla^1 \boxtimes \nabla^2`. For every bounded
+operator {lean}`T` on $`L^2(V \boxtimes W)` and $`R > 0`,
 
-`‖T ∘ J - T ∘ Π_R ∘ J‖ ≤ ‖T‖ / R`
+$`\|T \circ J - T \circ \Pi_R \circ J\| \le \|T\| / R`
 
-in the operator norm from `H¹(V ⊠ W)`, where `J : H¹(V ⊠ W) → L²(V ⊠ W)` is the value map. -/
+in the operator norm from $`H^1(V \boxtimes W)`, where
+$`J : H^1(V \boxtimes W) \to L^2(V \boxtimes W)` is the value map. -/
 theorem norm_comp_toLp_sub_comp_projection_tensorProduct_comp_toLp_le
     (hcov₁ : cov₁.IsMetricCompatible) (hcov₂ : cov₂.IsMetricCompatible)
     {s : ι → Cₛ^∞⟮I; F, V⟯} {t : κ → Cₛ^∞⟮J; G, W⟯}

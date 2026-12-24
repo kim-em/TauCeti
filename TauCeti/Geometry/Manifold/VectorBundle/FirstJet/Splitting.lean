@@ -10,51 +10,62 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Sequence
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Add
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The connection splitting of the first-jet bundle is smooth
 
-Let `V → M` be a vector bundle with first-jet bundle `J¹V`, which sits in the exact sequence
+Let $`V \to M` be a vector bundle with first-jet bundle $`J^1V`, which sits in the exact sequence
 
-`0 → Hom(TM, V) → J¹V → V → 0`.
+$`0 \to \operatorname{Hom}(TM, V) \to J^1V \to V \to 0`.
 
-At each point, a covariant derivative `∇` on `V` splits it by the linear isomorphism
-`J¹Vₓ ≃ Vₓ × Hom(TₓM, Vₓ)`, `j ↦ (value j, ∇ j)` (`TauCeti.FirstJetBundle.connectionEquiv`). This
-file shows that these isomorphisms vary smoothly, so that a smooth connection splits the sequence
-as a sequence of smooth vector bundles. This is what allows one to transport differential forms
-and maps between the first-jet bundle and the direct sum `V ⊕ Hom(TM, V)`, where a first jet is
-the pair of a value and a covariant derivative.
+At each point, a covariant derivative $`\nabla` on $`V` splits it by the linear isomorphism
+$`J^1V_x \simeq V_x \times \operatorname{Hom}(T_xM, V_x)`,
+$`j \mapsto (\operatorname{value}(j), \nabla j)` ({name}`TauCeti.FirstJetBundle.connectionEquiv`).
+This file shows that these isomorphisms vary smoothly, so that a smooth connection splits the
+sequence as a sequence of smooth vector bundles. This is what allows one to transport differential
+forms and maps between the first-jet bundle and the direct sum
+$`V \oplus \operatorname{Hom}(TM, V)`, where a first jet is the pair of a value and a covariant
+derivative.
 
-* **Coordinates.** In the first-jet chart at `x₀`, a first jet over `y` is a pair `(w, A)`: a value
-  and a chart derivative. Read in the trivializations of `TM` and `V` at `x₀`, its covariant
-  derivative is `A + Γ_y w` (`TauCeti.FirstJetBundle.inCoordinates_covariantDerivative`), with `Γ`
-  the Christoffel map of `∇` in these trivializations (`TauCeti.Manifold.bundleChristoffelMap`).
-  The jet is the first jet of the section which reads `z ↦ w + A (z - φ y)` in the chart `φ` and
-  the trivialization at `x₀` (`TauCeti.FirstJetBundle.jet_affineSection`), and the coordinate
-  formula for `∇` on such sections gives `A + Γ_y w`.
-* **Smoothness.** The projection `J¹V → V` and the inclusion `Hom(TM, V) → J¹V` are smooth with no
-  connection (`TauCeti.FirstJetBundle.contMDiff_totalSpace_value`,
-  `TauCeti.FirstJetBundle.contMDiff_totalSpace_ofDeriv`). For a covariant derivative `∇` which is
-  `C^n` over the base set of every preferred trivialization of `V`, the map `J¹V → Hom(TM, V)`,
-  `j ↦ ∇ j`, is `C^n` (`TauCeti.FirstJetBundle.contMDiff_totalSpace_covariantDerivative`),
-  since `Γ` is `C^n` (`TauCeti.Manifold.contMDiffOn_bundleChristoffelMap`). For a `C^n`
-  connection `cov : CovariantDerivative I F V` on a real manifold, the smoothness hypothesis is
-  `CovariantDerivative.contMDiffCovariantDerivativeOn_of_isOpen` applied to the base sets.
-* **The splitting.** Together they give the `C^n` diffeomorphism of total spaces
-  `J¹V ≃ V ⊕ Hom(TM, V)` over the identity of `M`
-  (`TauCeti.FirstJetBundle.connectionDiffeomorph`), whose inverse sends `(v, A)` to the sum of the
-  horizontal lift of `v` and the first jet of `A`. It sends the first jet of a section `s` to
-  `(s, ∇ s)` (`TauCeti.FirstJetBundle.connectionDiffeomorph_jet`).
-* **Change of connection.** Passing from the splitting of `∇` to that of `∇'` is the fibre shift
-  `(v, A) ↦ (v, A - (∇ - ∇') v)` (`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`),
-  by the difference-of-connections law of the fibrewise splittings
-  (`TauCeti.FirstJetBundle.covariantDerivative_sub_covariantDerivative`).
+* *Coordinates.* In the first-jet chart at $`x_0`, a first jet over $`y` is a pair $`(w, A)`: a
+  value and a chart derivative. Read in the trivializations of $`TM` and $`V` at $`x_0`, its
+  covariant derivative is $`A + \Gamma_y w`
+  ({forward}`TauCeti.FirstJetBundle.inCoordinates_covariantDerivative`), with $`\Gamma` the
+  Christoffel map of $`\nabla` in these trivializations
+  ({name}`TauCeti.Manifold.bundleChristoffelMap`). The jet is the first jet of the section which
+  reads $`z \mapsto w + A(z - \varphi(y))` in the chart $`\varphi` and the trivialization at $`x_0`
+  ({name}`TauCeti.FirstJetBundle.jet_affineSection`), and the coordinate formula for $`\nabla` on
+  such sections gives $`A + \Gamma_y w`.
+* *Smoothness.* The projection $`J^1V \to V` and the inclusion $`\operatorname{Hom}(TM, V) \to J^1V`
+  are smooth with no connection ({name}`TauCeti.FirstJetBundle.contMDiff_totalSpace_value`,
+  {name}`TauCeti.FirstJetBundle.contMDiff_totalSpace_ofDeriv`). For a covariant derivative $`\nabla`
+  which is $`C^n` over the base set of every preferred trivialization of $`V`, the map
+  $`J^1V \to \operatorname{Hom}(TM, V)`, $`j \mapsto \nabla j`, is $`C^n`
+  ({forward}`TauCeti.FirstJetBundle.contMDiff_totalSpace_covariantDerivative`), since $`\Gamma` is
+  $`C^n` ({name}`TauCeti.Manifold.contMDiffOn_bundleChristoffelMap`). For a $`C^n` connection
+  $`\operatorname{cov}` of type {name}`CovariantDerivative` for $`I`, $`F` and $`V` on a real
+  manifold, the smoothness hypothesis is
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity")}`CovariantDerivative.contMDiffCovariantDerivativeOn_of_isOpen`
+  applied to the base sets.
+* *The splitting.* Together they give the $`C^n` diffeomorphism of total spaces
+  $`J^1V \simeq V \oplus \operatorname{Hom}(TM, V)` over the identity of $`M`
+  ({forward}`TauCeti.FirstJetBundle.connectionDiffeomorph`), whose inverse sends $`(v, A)` to the
+  sum of the horizontal lift of $`v` and the first jet of $`A`. It sends the first jet of a section
+  $`s` to $`(s, \nabla s)` ({forward}`TauCeti.FirstJetBundle.connectionDiffeomorph_jet`).
+* *Change of connection.* Passing from the splitting of $`\nabla` to that of $`\nabla'` is the fibre
+  shift $`(v, A) \mapsto (v, A - (\nabla - \nabla') v)`
+  ({forward}`TauCeti.FirstJetBundle.connectionDiffeomorph_symm_trans_apply`), by the
+  difference-of-connections law of the fibrewise splittings
+  ({name}`TauCeti.FirstJetBundle.covariantDerivative_sub_covariantDerivative`).
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §17 (connections and first jets).
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Cambridge University Press (1989), Chapter 4.
 -/
 
@@ -82,10 +93,11 @@ variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
   [∀ x, ContinuousSMul 𝕜 (V x)]
   {cov : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)}
 
-/-- **The covariant derivative of a first jet in coordinates.** Let `y` lie in the first-jet chart
-domain at `x₀`, and let `(w, A)` be the coordinates there of a first jet `j` over `y`. Read in the
-trivializations of `TM` and `V` at `x₀`, its covariant derivative is `A + Γ_y w`, where
-`Γ = Manifold.bundleChristoffelMap` is the Christoffel map of `∇` in these trivializations. -/
+/-- *The covariant derivative of a first jet in coordinates.* Let {lean}`y` lie in the first-jet
+chart domain at {lean}`x₀`, and let $`(w, A)` be the coordinates there of a first jet {lean}`j` over
+{lean}`y`. Read in the trivializations of $`TM` and {lean}`V` at {lean}`x₀`, its covariant
+derivative is $`A + \Gamma_y w`, where $`\Gamma` = {name}`Manifold.bundleChristoffelMap` is the
+Christoffel map of $`\nabla` in these trivializations. -/
 theorem inCoordinates_covariantDerivative (hcov : IsCovariantDerivativeOn F cov) {x₀ y : M}
     (hy : y ∈ baseSet (H := H) F V x₀) (j : FirstJetBundle I F V y) :
     ContinuousLinearMap.inCoordinates E (TangentSpace I) F V x₀ y x₀ y
@@ -146,9 +158,9 @@ variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I] {n : ℕ∞ω}
   [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] [∀ x, IsTopologicalAddGroup (V x)]
   [∀ x, ContinuousSMul 𝕜 (V x)]
 
-/-- **The covariant derivative of first jets is smooth.** For a covariant derivative `∇` on `V`
-which is `C^n` over the base set of every preferred trivialization of `V`, the map
-`J¹V → Hom(TM, V)`, `j ↦ ∇ j`, is a `C^n` map of total spaces. -/
+/-- *The covariant derivative of first jets is smooth.* For a covariant derivative $`\nabla` on
+{lean}`V` which is $`C^n` over the base set of every preferred trivialization of {lean}`V`, the map
+$`J^1V \to \operatorname{Hom}(TM, V)`, $`j \mapsto \nabla j`, is a $`C^n` map of total spaces. -/
 theorem contMDiff_totalSpace_covariantDerivative (hcov : IsCovariantDerivativeOn F cov)
     [ContMDiffVectorBundle n E (TangentSpace I : M → Type _) I]
     [ContMDiffVectorBundle (n + 1) F V I]
@@ -191,7 +203,7 @@ variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜
   {cov cov' : (Π x : M, V x) → (Π x : M, TangentSpace I x →L[𝕜] V x)}
 
 omit [FiniteDimensional 𝕜 E] in
-/-- The fibrewise connection splitting is a `C^n` map of total spaces. -/
+/-- The fibrewise connection splitting is a $`C^n` map of total spaces. -/
 private theorem contMDiff_totalSpace_connectionEquiv (hcov : IsCovariantDerivativeOn F cov)
     (hsm : ∀ x, ContMDiffCovariantDerivativeOn F n cov (trivializationAt F V x).baseSet) :
     ContMDiff (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) n
@@ -201,11 +213,12 @@ private theorem contMDiff_totalSpace_connectionEquiv (hcov : IsCovariantDerivati
   refine Bundle.contMDiffAt_totalSpace_prod_iff.2 ⟨?_, ?_⟩ <;> simp only [connectionEquiv_apply]
   exacts [contMDiff_totalSpace_value p, contMDiff_totalSpace_covariantDerivative hcov hsm p]
 
-/-- **The connection splitting of the first-jet bundle.** A covariant derivative `∇` on `V` which
-is `C^n` over the base set of every preferred trivialization of `V` splits the exact sequence
-`0 → Hom(TM, V) → J¹V → V → 0` of vector bundles: the fibrewise isomorphisms
-`j ↦ (value j, ∇ j)` of `TauCeti.FirstJetBundle.connectionEquiv` form a `C^n` diffeomorphism of
-total spaces `J¹V ≃ V ⊕ Hom(TM, V)` over the identity of `M`. -/
+/-- *The connection splitting of the first-jet bundle.* A covariant derivative $`\nabla` on
+{lean}`V` which is $`C^n` over the base set of every preferred trivialization of {lean}`V` splits
+the exact sequence $`0 \to \operatorname{Hom}(TM, V) \to J^1V \to V \to 0` of vector bundles: the
+fibrewise isomorphisms $`j \mapsto (\operatorname{value}(j), \nabla j)` of
+{name}`TauCeti.FirstJetBundle.connectionEquiv` form a $`C^n` diffeomorphism of total spaces
+$`J^1V \simeq V \oplus \operatorname{Hom}(TM, V)` over the identity of {lean}`M`. -/
 def connectionDiffeomorph (hcov : IsCovariantDerivativeOn F cov)
     (hsm : ∀ x, ContMDiffCovariantDerivativeOn F n cov (trivializationAt F V x).baseSet) :
     TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V) ≃ₘ^n⟮I.prod 𝓘(𝕜, F × (E →L[𝕜] F)),
@@ -232,16 +245,16 @@ theorem connectionDiffeomorph_symm_apply
       ⟨q.proj, horizontalLift hcov q.proj q.snd.1 + ofDeriv I F q.proj q.snd.2⟩ := by
   rw [connectionDiffeomorph, bundleDiffeomorph_symm_apply, connectionEquiv_symm_apply]
 
-/-- The connection splitting sends the first jet of a section differentiable at `x` to its value
-and its covariant derivative at `x`. -/
+/-- The connection splitting sends the first jet of a section differentiable at {lean}`x` to its
+value and its covariant derivative at {lean}`x`. -/
 theorem connectionDiffeomorph_jet {s : Π x : M, V x} {x : M} (hs : MDiffAt (T% s) x) :
     connectionDiffeomorph hcov hsm ⟨x, jet I F s x⟩ =
       ⟨x, ((s x, cov s x) : V x × (TangentSpace I x →L[𝕜] V x))⟩ := by
   rw [connectionDiffeomorph_apply, value_jet, covariantDerivative_jet hcov (mem_univ x) hs]
 
-/-- **Change of connection.** Passing from the splitting of `∇` to the splitting of `∇'` fixes
-the value and adds to the homomorphism the difference `∇' - ∇` applied to the value:
-`(v, A) ↦ (v, A - (∇ - ∇') v)`. -/
+/-- *Change of connection.* Passing from the splitting of $`\nabla` to the splitting of $`\nabla'`
+fixes the value and adds to the homomorphism the difference $`\nabla' - \nabla` applied to the
+value: $`(v, A) \mapsto (v, A - (\nabla - \nabla') v)`. -/
 theorem connectionDiffeomorph_symm_trans_apply (hcov' : IsCovariantDerivativeOn F cov')
     (hsm' : ∀ x, ContMDiffCovariantDerivativeOn F n cov' (trivializationAt F V x).baseSet)
     (q : TotalSpace (F × (E →L[𝕜] F)) (V ×ᵇ fun x ↦ TangentSpace I x →L[𝕜] V x)) :

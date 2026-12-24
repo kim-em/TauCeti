@@ -10,43 +10,50 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Pairing
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual-density tests from a pairing and a density
 
-Let `V` and `V'` be smooth real vector bundles over a manifold `M`, let `b` be a smooth field of
-bilinear forms pairing their fibres, `b x : V' x → V x → ℝ`, and let `ρ` be a smooth density. Then
-`v ↦ (w ↦ b(v, w) ρ)` maps `V'` into the dual-density bundle `Hom(V, |Λ|)` of `V`
-(`TauCeti.pairingDensityMap ρ b x`), smoothly on total spaces
-(`TauCeti.contMDiff_pairingDensityMap`), so it sends the tests of `V'` to dual-density tests of `V`
-(`TauCeti.BundleTest.pairingDensityCLM`). The distributional sections of `V` are the functionals on
-the dual-density tests, so this is how a measure-dependent pairing of the sections of `V` with
-those of `V'` is read in the measure-free language of densities: if `μ` is the measure of the
-density `ρ`, in the sense that `∫ f dμ` is the integral of the density `f ρ` for every continuous
-compactly supported function `f`, then the pairing of the dual-density test of `v` with a smooth
-section `u` of `V` integrates to `∫ b(v, u) dμ`
-(`TauCeti.BundleTest.integralDensity_pairingDensityCLM_apply`). For a complex pairing `β` of
-complex bundles, read through its real part `(v, w) ↦ Re β(w, v)` (`TauCeti.rePairingCLM`), the
-pairing of the dual-density test of `v` with `u` is the real part of `∫ β(u, v) dμ`
-(`TauCeti.BundleTest.integralDensity_pairingDensityCLM_rePairingCLM_apply`).
+Let $`V` and $`V'` be smooth real vector bundles over a manifold $`M`, let $`b` be a smooth field of
+bilinear forms pairing their fibres, $`b x : V' x \to V x \to \mathbb{R}`, and let $`\rho` be a
+smooth density. Then $`v \mapsto (w \mapsto b(v, w) \rho)` maps $`V'` into the dual-density bundle
+$`\operatorname{Hom}(V, |\Lambda|)` of $`V` ({forward}`TauCeti.pairingDensityMap`), smoothly on
+total spaces ({forward}`TauCeti.contMDiff_pairingDensityMap`), so it sends the tests of $`V'` to
+dual-density tests of $`V` ({forward}`TauCeti.BundleTest.pairingDensityCLM`). The distributional
+sections of $`V` are the functionals on the dual-density tests, so this is how a measure-dependent
+pairing of the sections of $`V` with those of $`V'` is read in the measure-free language of
+densities: if $`\mu` is the measure of the density $`\rho`, in the sense that $`\int f \, d\mu` is
+the integral of the density $`f \rho` for every continuous compactly supported function $`f`, then
+the pairing of the dual-density test of $`v` with a smooth section $`u` of $`V` integrates to
+$`\int b(v, u) \, d\mu` ({forward}`TauCeti.BundleTest.integralDensity_pairingDensityCLM_apply`). For
+a complex pairing $`\beta` of complex bundles, read through its real part
+$`(v, w) \mapsto \operatorname{Re} \beta(w, v)` ({name}`TauCeti.rePairingCLM`), the pairing of the
+dual-density test of $`v` with $`u` is the real part of $`\int \beta(u, v) \, d\mu`
+({forward}`TauCeti.BundleTest.integralDensity_pairingDensityCLM_rePairingCLM_apply`).
 
-For a fibre metric `g` this map is the identification `TauCeti.dualDensityEquiv g` of a bundle with
-its dual-density bundle, when `ρ` has no zeros.
+For a fibre metric $`g` this map is the identification
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.DualDensity")}`TauCeti.dualDensityEquiv`
+of a bundle with its dual-density bundle given by $`g`, when $`\rho` has no zeros.
 
 ## Main declarations
 
-* `TauCeti.pairingDensityMap ρ b x`: the fibre map `v ↦ (w ↦ b(v, w) ρ_x)`, smooth on total
-  spaces (`TauCeti.contMDiff_pairingDensityMap`).
-* `TauCeti.BundleTest.pairingDensityCLM ρ b hb`: the induced continuous linear map from the tests
-  of `V'` to the dual-density tests of `V`.
-* `TauCeti.BundleTest.integralDensity_pairingDensityCLM_apply`: its pairings with smooth sections
-  are integrals of `b` against the measure of `ρ`.
-* `TauCeti.BundleTest.integralDensity_pairingDensityCLM_rePairingCLM_apply`: for a complex pairing
-  `β`, the dual-density test of `Re β` pairs with `u` to `Re ∫ β(u, v) dμ`.
+* {forward}`TauCeti.pairingDensityMap`: at $`x`, the fibre map
+  $`v \mapsto (w \mapsto b(v, w) \rho_x)`, smooth on total spaces
+  ({forward}`TauCeti.contMDiff_pairingDensityMap`).
+* {forward}`TauCeti.BundleTest.pairingDensityCLM`: for a smooth $`b`, the induced continuous linear
+  map from the tests of $`V'` to the dual-density tests of $`V`.
+* {forward}`TauCeti.BundleTest.integralDensity_pairingDensityCLM_apply`: its pairings with smooth
+  sections are integrals of $`b` against the measure of $`\rho`.
+* {forward}`TauCeti.BundleTest.integralDensity_pairingDensityCLM_rePairingCLM_apply`: for a complex
+  pairing $`\beta`, the dual-density test of $`\operatorname{Re} \beta` pairs with $`u` to
+  $`\operatorname{Re} \int \beta(u, v) \, d\mu`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distribution densities on manifolds, and the identification of densities
   with functions through a positive density).
 -/
@@ -72,8 +79,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [FiberBundle F' V'] [VectorBundle ℝ F' V']
 
 variable (ρ) in
-/-- A field `b` of bilinear forms pairing `V'` with `V` and a density `ρ` send a vector
-`v ∈ V' x` to the dual density `w ↦ b(v, w) ρ_x` of `V`. -/
+/-- A field {lean}`b` of bilinear forms pairing {lean}`V'` with {lean}`V` and a density {lean}`ρ`
+send a vector $`v \in V' x` to the dual density $`w \mapsto b(v, w) \rho_x` of {lean}`V`. -/
 def pairingDensityMap (b : ∀ x, V' x →L[ℝ] V x →L[ℝ] ℝ) (x : M) :
     V' x →ₗ[ℝ] (V x →L[ℝ] DensityBundle I M x) where
   toFun v := (b x v).smulRight (ρ x)
@@ -86,8 +93,8 @@ theorem pairingDensityMap_apply_apply (b : ∀ x, V' x →L[ℝ] V x →L[ℝ] �
     (w : V x) : pairingDensityMap ρ b x v w = b x v w • ρ x := by
   simp [pairingDensityMap]
 
-/-- The map `v ↦ (w ↦ b(v, w) ρ)` from `V'` to the dual-density bundle of `V` is smooth on total
-spaces when the field of bilinear forms `b` is smooth. -/
+/-- The map $`v \mapsto (w \mapsto b(v, w) \rho)` from {lean}`V'` to the dual-density bundle of
+{lean}`V` is smooth on total spaces when the field of bilinear forms {lean}`b` is smooth. -/
 theorem contMDiff_pairingDensityMap {b : ∀ x, V' x →L[ℝ] V x →L[ℝ] ℝ}
     (hb : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F →L[ℝ] ℝ)) ∞ fun x ↦
       TotalSpace.mk' (F' →L[ℝ] F →L[ℝ] ℝ) (E := fun y ↦ V' y →L[ℝ] V y →L[ℝ] ℝ) x (b x)) :
@@ -107,9 +114,10 @@ variable [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' V' I]
   {b : ∀ x, V' x →L[ℝ] V x →L[ℝ] ℝ}
 
 variable (ρ b) in
-/-- **Dual-density tests from a pairing.** A smooth field `b` of bilinear forms pairing `V'` with
-`V` and a density `ρ` send a test `v` of `V'` to the dual-density test
-`x ↦ (w ↦ b(v x, w) ρ x)` of `V`, continuously for the test topologies. -/
+/-- *Dual-density tests from a pairing.* A smooth field {lean}`b` of bilinear forms pairing
+{lean}`V'` with {lean}`V` and a density {lean}`ρ` send a test $`v` of {lean}`V'` to the dual-density
+test $`x \mapsto (w \mapsto b(v x, w) \rho x)` of {lean}`V`, continuously for the test topologies.
+-/
 def pairingDensityCLM
     (hb : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F →L[ℝ] ℝ)) ∞ fun x ↦
       TotalSpace.mk' (F' →L[ℝ] F →L[ℝ] ℝ) (E := fun y ↦ V' y →L[ℝ] V y →L[ℝ] ℝ) x (b x)) :
@@ -119,7 +127,7 @@ def pairingDensityCLM
 variable {hb : ContMDiff I (I.prod 𝓘(ℝ, F' →L[ℝ] F →L[ℝ] ℝ)) ∞ fun x ↦
     TotalSpace.mk' (F' →L[ℝ] F →L[ℝ] ℝ) (E := fun y ↦ V' y →L[ℝ] V y →L[ℝ] ℝ) x (b x)}
 
-/-- The dual-density test of a test `v` is `w ↦ b(v x, w) ρ x` at `x`. -/
+/-- The dual-density test of a test {lean}`v` is $`w \mapsto b(v x, w) \rho x` at {lean}`x`. -/
 @[simp]
 theorem pairingDensityCLM_apply_apply (v : BundleTest I F' V') (x : M) (w : V x) :
     pairingDensityCLM ρ b hb v x w = b x (v x) w • ρ x := by
@@ -128,8 +136,8 @@ theorem pairingDensityCLM_apply_apply (v : BundleTest I F' V') (x : M) (w : V x)
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [FiniteDimensional ℝ F']
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' V' I] in
 include hb in
-/-- The pairing `x ↦ b(v x, u x)` of a test `v` of `V'` with a smooth section `u` of `V` is a
-continuous function with compact support. -/
+/-- The pairing $`x \mapsto b(v x, u x)` of a test {lean}`v` of {lean}`V'` with a smooth section
+{lean}`u` of {lean}`V` is a continuous function with compact support. -/
 private theorem continuous_apply_apply_and_hasCompactSupport (v : BundleTest I F' V')
     (u : Cₛ^∞⟮I; F, V⟯) :
     Continuous (fun x ↦ b x (v x) (u x)) ∧ HasCompactSupport fun x ↦ b x (v x) (u x) := by
@@ -138,10 +146,11 @@ private theorem continuous_apply_apply_and_hasCompactSupport (v : BundleTest I F
   refine .intro' v.isCompact_tsupport isClosed_closure fun x hx ↦ ?_
   simp [show v x = 0 by simpa using fun h ↦ hx (subset_closure h)]
 
-/-- **Pairings of dual-density tests from a pairing are integrals.** Let `μ` be the measure of the
-density `ρ`: `∫ f dμ` is the integral of the density `f ρ` for every continuous compactly
-supported function `f`. Then the pairing of the dual-density test of a test `v` of `V'` with a
-smooth section `u` of `V` integrates to `∫ b(v, u) dμ`. -/
+/-- *Pairings of dual-density tests from a pairing are integrals.* Let {lean}`μ` be the measure of
+the density {lean}`ρ`: $`\int f \, d\mu` is the integral of the density $`f \rho` for every
+continuous compactly supported function $`f`. Then the pairing of the dual-density test of a test
+{lean}`v` of {lean}`V'` with a smooth section {lean}`u` of {lean}`V` integrates to
+$`\int b(v, u) \, d\mu`. -/
 theorem integralDensity_pairingDensityCLM_apply [MeasurableSpace M] {μ : Measure M}
     (hμ : ∀ f : M → ℝ, Continuous f → HasCompactSupport f →
       ∫ x, f x ∂μ = integralDensity fun x ↦ f x • ρ x)
@@ -175,11 +184,12 @@ variable [T2Space M]
     ContMDiff I 𝓘(ℝ, ℂ) ∞ fun x ↦ β x (s x) (s' x))
 
 include hβ in
-/-- **Dual-density tests from a complex pairing.** Let `β` be a complex-bilinear pairing of `Y` with
-`Y'`, smooth on smooth sections, and let `μ` be the measure of the density `ρ`, finite on compact
-sets. The pairing of the dual-density test `w ↦ Re β(w, v) ρ` of a test `v` of `Y'`
-(`TauCeti.BundleTest.pairingDensityCLM` of `TauCeti.rePairingCLM β`) with a smooth section `u` of
-`Y` integrates to the real part of `∫ β(u, v) dμ`. -/
+/-- *Dual-density tests from a complex pairing.* Let {lean}`β` be a complex-bilinear pairing of
+{lean}`Y` with {lean}`Y'`, smooth on smooth sections, and let {lean}`μ` be the measure of the
+density {lean}`ρ`, finite on compact sets. The pairing of the dual-density test
+$`w \mapsto \operatorname{Re} \beta(w, v) \rho` of a test {lean}`v` of {lean}`Y'`
+({name}`TauCeti.BundleTest.pairingDensityCLM` of {lean}`TauCeti.rePairingCLM G G' β`) with a smooth
+section {lean}`u` of {lean}`Y` integrates to the real part of $`\int \beta(u, v) \, d\mu`. -/
 theorem BundleTest.integralDensity_pairingDensityCLM_rePairingCLM_apply [MeasurableSpace M]
     [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
     (hμ : ∀ f : M → ℝ, Continuous f → HasCompactSupport f →

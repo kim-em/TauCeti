@@ -9,22 +9,27 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Sc
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 import TauCeti.Analysis.Distribution.SchwartzSpace.SupportedIn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart readings of chart extensions and chart localizations
 
-Let `c` be a chart of the maximal atlas of a manifold modelled on `ℝⁿ` whose source lies in the
-base set of a trivialization `t` of a complex vector bundle. This file reads, in charts, the
-sections built from test functions by `c` and `t` and the test functions built from sections:
+Let $`c` be a chart of the maximal atlas of a manifold modelled on $`\mathbb{R}^n` whose source lies
+in the base set of a trivialization $`t` of a complex vector bundle. This file reads, in charts, the
+sections built from test functions by $`c` and $`t` and the test functions built from sections:
 
-* `Bundle.Trivialization.ofReal_cutoffPullback_smul_chartTestSection`: multiplying the extension
-  `Bundle.Trivialization.chartTestSection` of a test function supported in `L` by a cutoff equal
-  to `1` on `L`, read on the manifold, does not change it;
-* `Bundle.Trivialization.cutoffPushforwardSchwartz_cutoffFrameCoeff_chartTestSection`: read in
-  `c`, a cut-off frame coefficient `ρ ℓ(t ·)` of the extension of a test function `φ` is `ℓ ∘ φ`;
-* `Bundle.Trivialization.apply_chartLocalization_eq_cutoffPushforwardSchwartz`: a coordinate
-  `ℓ` of the chart localization `Bundle.Trivialization.chartLocalization` of a section is the
-  chart reading `OpenPartialHomeomorph.cutoffPushforwardSchwartz` of a cut-off frame coefficient.
+* {forward}`Bundle.Trivialization.ofReal_cutoffPullback_smul_chartTestSection`: multiplying the
+  extension {name}`Bundle.Trivialization.chartTestSection` of a test function supported in $`L` by a
+  cutoff equal to $`1` on $`L`, read on the manifold, does not change it;
+* {forward}`Bundle.Trivialization.cutoffPushforwardSchwartz_cutoffFrameCoeff_chartTestSection`: read
+  in $`c`, a cut-off frame coefficient $`\rho \mathcal{l}(t \cdot)` of the extension of a test
+  function $`\varphi` is $`\mathcal{l} \circ \varphi`;
+* {forward}`Bundle.Trivialization.apply_chartLocalization_eq_cutoffPushforwardSchwartz`: a
+  coordinate $`\mathcal{l}` of the chart localization
+  {name}`Bundle.Trivialization.chartLocalization` of a section is the chart reading
+  {name}`OpenPartialHomeomorph.cutoffPushforwardSchwartz` of a cut-off frame coefficient.
 
 These turn estimates on chart readings of cut-off frame coefficients into estimates on chart
 localizations of sections.
@@ -55,8 +60,9 @@ variable {c : OpenPartialHomeomorph M (CoordinateSpace n)}
   {ψ : 𝓓(⟨c.target, c.open_target⟩, ℝ)} (hψ : ∀ y ∈ (L : Set (CoordinateSpace n)), ψ y = 1)
 
 include hψ in
-/-- Multiplying the extension through `c` and `t` of a test function supported in `L` by a cutoff
-in the chart equal to `1` on `L`, read on `M`, does not change it. -/
+/-- Multiplying the extension through {lean}`c` and {lean}`t` of a test function supported in
+{lean}`L` by a cutoff in the chart equal to $`1` on {lean}`L`, read on {lean}`M`, does not change
+it. -/
 theorem ofReal_cutoffPullback_smul_chartTestSection (φ : 𝓓_{L}(CoordinateSpace n, V)) :
     ContMDiffMap.ofReal (c.cutoffPullback hc ψ 1) •
         (t.chartTestSection c (contMDiffOn_of_mem_maximalAtlas hc) hct
@@ -73,9 +79,10 @@ theorem ofReal_cutoffPullback_smul_chartTestSection (φ : 𝓓_{L}(CoordinateSpa
   · simp [t.chartTestSection_apply_of_notMem c _ hct _ hx]
 
 include hψ in
-/-- Read in the chart `c` through a cutoff equal to `1` on `L`, a cut-off frame coefficient
-`ρ ℓ(t ·)` of the extension of a test function `φ` supported in `L` is `ℓ ∘ φ`, when `ρ` is `1` on
-the chart preimage of the support of the cutoff. -/
+/-- Read in the chart {lean}`c` through a cutoff equal to $`1` on {lean}`L`, a cut-off frame
+coefficient $`\rho \mathcal{l}(t \cdot)` of the extension of a test function {lean}`φ` supported in
+{lean}`L` is $`\mathcal{l} \circ \varphi`, when {lean}`ρ` is $`1` on the chart preimage of the
+support of the cutoff. -/
 theorem cutoffPushforwardSchwartz_cutoffFrameCoeff_chartTestSection
     (ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hρ : tsupport ρ ⊆ t.baseSet)
     (hρψ : ∀ y ∈ tsupport ψ, ρ (c.symm y) = 1) (ℓ : V →L[ℂ] ℂ)
@@ -103,9 +110,9 @@ theorem cutoffPushforwardSchwartz_cutoffFrameCoeff_chartTestSection
 end ChartTestSection
 
 omit [T2Space M] in
-/-- Read in a chart `c` through a cutoff `ψ`, the coordinate `ℓ` of the chart localization of a
-section `s` is the chart reading of its cut-off frame coefficient `χ ℓ(t s)`, when `χ` is `1` on
-the support of `ψ`. -/
+/-- Read in a chart {lean}`c` through a cutoff {lean}`ψ`, the coordinate {lean}`ℓ` of the chart
+localization of a section {lean}`s` is the chart reading of its cut-off frame coefficient
+$`\chi \mathcal{l}(t s)`, when {lean}`χ` is $`1` on the support of {lean}`ψ`. -/
 theorem apply_chartLocalization_eq_cutoffPushforwardSchwartz
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

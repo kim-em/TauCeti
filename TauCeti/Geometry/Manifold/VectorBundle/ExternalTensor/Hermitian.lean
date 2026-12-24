@@ -9,50 +9,56 @@ public import Mathlib.Analysis.InnerProductSpace.TensorProduct
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibre metric of an external tensor product
 
-Let `V → M` and `W → N` be vector bundles over `𝕜 = ℝ` or `ℂ` whose fibres are
-finite-dimensional inner product spaces, for instance Hermitian vector bundles. Each fibre
-`V x ⊗[𝕜] W y` of the external tensor product `V ⊠ W` (`TauCeti.ExternalTensor 𝕜 V W`) carries
-the tensor product inner product of Mathlib,
+Let $`V \to M` and $`W \to N` be vector bundles over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`
+whose fibres are finite-dimensional inner product spaces, for instance Hermitian vector bundles.
+Each fibre $`V x \otimes_{\mathbb{k}} W y` of the external tensor product $`V \boxtimes W`
+({name}`TauCeti.ExternalTensor` 𝕜 V W, that is $`\operatorname{ExternalTensor}(\mathbb{k}, V, W)`)
+carries the tensor product inner product of Mathlib,
 
-`⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ * ⟪w, w'⟫`
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \cdot \langle w, w' \rangle`
 
-(`TauCeti.ExternalTensor.inner_tmul`), so `‖v ⊗ w‖ = ‖v‖ * ‖w‖`
-(`TauCeti.ExternalTensor.norm_tmul`). This is the fibre metric of `V ⊠ W` used for its `L²`
-sections, the space on which products of elliptic operators on the two factors act.
+({forward}`TauCeti.ExternalTensor.inner_tmul`), so $`\|v \otimes w\| = \|v\| \cdot \|w\|`
+({forward}`TauCeti.ExternalTensor.norm_tmul`). This is the fibre metric of $`V \boxtimes W` used for
+its $`L^2` sections, the space on which products of elliptic operators on the two factors act.
 
-The fibres of `V ⊠ W` already carry their module topology, through which `V ⊠ W` is a vector
-bundle. The norm installed here has this topology definitionally: the topology of the tensor
-product norm is the module topology because the fibres are finite-dimensional, and the norm
-structure is built with `MetricSpace.replaceTopology`. So the normed fibres and the vector bundle
-structure of `V ⊠ W` are compatible, and `V ⊠ W` is a vector bundle with normed fibres in the
-sense used by the spaces of `Lᵖ` sections.
+The fibres of $`V \boxtimes W` already carry their module topology, through which $`V \boxtimes W`
+is a vector bundle. The norm installed here has this topology definitionally: the topology of the
+tensor product norm is the module topology because the fibres are finite-dimensional, and the norm
+structure is built with {name}`MetricSpace.replaceTopology`. So the normed fibres and the vector
+bundle structure of $`V \boxtimes W` are compatible, and $`V \boxtimes W` is a vector bundle with
+normed fibres in the sense used by the spaces of $`L^p` sections.
 
-If the fibre norms of `V` and `W` are continuous on their total spaces
-(`TauCeti.ContinuousFiberNorm`), so is the fibre norm of `V ⊠ W`
-(`TauCeti.ExternalTensor.instContinuousFiberNorm`). Over the base set of a product
-trivialization, a vector of `V ⊠ W` is the combination of the pure tensors of frame vectors of `V`
-and `W` with coefficients its coordinates (`TauCeti.ExternalTensor.snd_eq_sum_smul_tmul`), so its
-squared norm is a finite sum of products of these coordinates and of the inner products of frame
-vectors, which vary continuously.
+If the fibre norms of $`V` and $`W` are continuous on their total spaces
+({name}`TauCeti.ContinuousFiberNorm`), so is the fibre norm of $`V \boxtimes W`
+({forward}`TauCeti.ExternalTensor.instContinuousFiberNorm`). Over the base set of a product
+trivialization, a vector of $`V \boxtimes W` is the combination of the pure tensors of frame vectors
+of $`V` and $`W` with coefficients its coordinates
+({name}`TauCeti.ExternalTensor.snd_eq_sum_smul_tmul`), so its squared norm is a finite sum of
+products of these coordinates and of the inner products of frame vectors, which vary continuously.
 
 ## Main declarations
 
-* `TauCeti.ExternalTensor.instNormedAddCommGroup`, `TauCeti.ExternalTensor.instInnerProductSpace`:
-  the tensor product inner product on the fibres of `V ⊠ W`.
-* `TauCeti.ExternalTensor.inner_tmul`, `TauCeti.ExternalTensor.norm_tmul`: its values on pure
-  tensors.
-* `TauCeti.ExternalTensor.mapL`, `TauCeti.ExternalTensor.mapIsometry`: the tensor product
-  `f ⊗ g` of continuous linear maps, resp. linear isometries, between fibres, a map between
-  fibres of external tensor products.
-* `TauCeti.ExternalTensor.instContinuousFiberNorm`: continuity of the fibre norm of `V ⊠ W`.
+* {forward}`TauCeti.ExternalTensor.instNormedAddCommGroup`,
+  {forward}`TauCeti.ExternalTensor.instInnerProductSpace`: the tensor product inner product on the
+  fibres of $`V \boxtimes W`.
+* {forward}`TauCeti.ExternalTensor.inner_tmul`, {forward}`TauCeti.ExternalTensor.norm_tmul`: its
+  values on pure tensors.
+* {forward}`TauCeti.ExternalTensor.mapL`, {forward}`TauCeti.ExternalTensor.mapIsometry`: the tensor
+  product $`f \otimes g` of continuous linear maps, resp. linear isometries, between fibres, a map
+  between fibres of external tensor products.
+* {forward}`TauCeti.ExternalTensor.instContinuousFiberNorm`: continuity of the fibre norm of
+  $`V \boxtimes W`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 (the inner product of a tensor product of Hilbert spaces).
 -/
 
@@ -73,8 +79,8 @@ section Fibre
 
 variable [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)]
 
-/-- The fibres of `V ⊠ W` carry the tensor product norm, with the module topology of the fibres
-as its topology, definitionally. -/
+/-- The fibres of $`V \boxtimes W` carry the tensor product norm, with the module topology of the
+fibres as its topology, definitionally. -/
 instance instNormedAddCommGroup (p : M × N) :
     NormedAddCommGroup (ExternalTensor 𝕜 V W p) where
   toNorm := TensorProduct.instNormedAddCommGroup.toNorm
@@ -96,8 +102,9 @@ instance instNormedAddCommGroup (p : M × N) :
         (E := ExternalTensor 𝕜 V W p)).eq_moduleTopology'.symm
   dist_eq := TensorProduct.instNormedAddCommGroup.dist_eq
 
-/-- The fibres of `V ⊠ W` carry the tensor product inner product
-`⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ * ⟪w, w'⟫`. -/
+/-- The fibres of $`V \boxtimes W` carry the tensor product inner product
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \cdot \langle w, w' \rangle`.
+-/
 instance instInnerProductSpace (p : M × N) :
     InnerProductSpace 𝕜 (ExternalTensor 𝕜 V W p) :=
   let I := TensorProduct.instInnerProductSpace (𝕜 := 𝕜)
@@ -112,14 +119,14 @@ instance instInnerProductSpace (p : M × N) :
     smul_left := I.smul_left }
 
 omit [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)] in
-/-- The inner product of pure tensors in a fibre of `V ⊠ W` is the product of the inner products
-of their factors. -/
+/-- The inner product of pure tensors in a fibre of $`V \boxtimes W` is the product of the inner
+products of their factors. -/
 @[simp]
 theorem inner_tmul {p : M × N} (v v' : V p.1) (w w' : W p.2) :
     ⟪(v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p), v' ⊗ₜ[𝕜] w'⟫_𝕜 = ⟪v, v'⟫_𝕜 * ⟪w, w'⟫_𝕜 :=
   TensorProduct.inner_tmul ..
 
-/-- The norm of a pure tensor in a fibre of `V ⊠ W` is the product of the norms of its
+/-- The norm of a pure tensor in a fibre of $`V \boxtimes W` is the product of the norms of its
 factors. -/
 @[simp]
 theorem norm_tmul {p : M × N} (v : V p.1) (w : W p.2) :
@@ -129,24 +136,26 @@ theorem norm_tmul {p : M × N} (v : V p.1) (w : W p.2) :
 variable {V₀ W₀ : Type*} [NormedAddCommGroup V₀] [InnerProductSpace 𝕜 V₀] [NormedAddCommGroup W₀]
   [InnerProductSpace 𝕜 W₀]
 
-/-- The fibrewise tensor product `Φ x ⊗ Ψ y` of two families of linear isometries onto the fibres
-of `V` and `W`, a family of linear isometries onto the fibres of `V ⊠ W`. For orthonormal frames
-of `V` and `W`, it is the orthonormal frame of `V ⊠ W` made of the pure tensors of frame
-vectors. Its maps are those of `TensorProduct.congrIsometry`, whose target carries Mathlib's
-tensor product norm structure rather than the one of the fibres of `V ⊠ W`. -/
+/-- The fibrewise tensor product $`\Phi x \otimes \Psi y` of two families of linear isometries onto
+the fibres of {lean}`V` and {lean}`W`, a family of linear isometries onto the fibres of
+$`V \boxtimes W`. For orthonormal frames of {lean}`V` and {lean}`W`, it is the orthonormal frame of
+$`V \boxtimes W` made of the pure tensors of frame vectors. Its maps are those of
+{name}`TensorProduct.congrIsometry`, whose target carries Mathlib's tensor product norm structure
+rather than the one of the fibres of $`V \boxtimes W`. -/
 def tensorFrame (Φ : ∀ x, V₀ ≃ₗᵢ[𝕜] V x) (Ψ : ∀ y, W₀ ≃ₗᵢ[𝕜] W y) (p : M × N) :
     V₀ ⊗[𝕜] W₀ ≃ₗᵢ[𝕜] ExternalTensor 𝕜 V W p :=
   { TensorProduct.congr (Φ p.1).toLinearEquiv (Ψ p.2).toLinearEquiv with
     norm_map' := (TensorProduct.congrIsometry (Φ p.1) (Ψ p.2)).norm_map }
 
-/-- The tensor product of two isometric frames sends `v ⊗ w` to `Φ x v ⊗ Ψ y w`. -/
+/-- The tensor product of two isometric frames sends $`v \otimes w` to $`\Phi x v \otimes \Psi y w`.
+-/
 @[simp]
 theorem tensorFrame_tmul (Φ : ∀ x, V₀ ≃ₗᵢ[𝕜] V x) (Ψ : ∀ y, W₀ ≃ₗᵢ[𝕜] W y) (p : M × N) (v : V₀)
     (w : W₀) : tensorFrame Φ Ψ p (v ⊗ₜ[𝕜] w) = (Φ p.1 v ⊗ₜ[𝕜] Ψ p.2 w : ExternalTensor 𝕜 V W p) :=
   TensorProduct.congr_tmul ..
 
-/-- The inverse of the tensor product of two isometric frames sends `v ⊗ w` to
-`(Φ x).symm v ⊗ (Ψ y).symm w`. -/
+/-- The inverse of the tensor product of two isometric frames sends $`v \otimes w` to
+$`\Phi(x)^{-1}(v) \otimes \Psi(y)^{-1}(w)`. -/
 @[simp]
 theorem tensorFrame_symm_tmul (Φ : ∀ x, V₀ ≃ₗᵢ[𝕜] V x) (Ψ : ∀ y, W₀ ≃ₗᵢ[𝕜] W y) (p : M × N)
     (v : V p.1) (w : W p.2) :
@@ -160,10 +169,10 @@ variable {M' N' : Type*} [TopologicalSpace M'] [TopologicalSpace N']
   {W' : N' → Type*} [∀ y, NormedAddCommGroup (W' y)] [∀ y, InnerProductSpace 𝕜 (W' y)]
   [∀ y, FiniteDimensional 𝕜 (W' y)]
 
-/-- The tensor product `f ⊗ g` of continuous linear maps `f : V x → V' x'` and `g : W y → W' y'`
-between fibres, a continuous linear map from the fibre of `V ⊠ W` over `(x, y)` to the fibre of
-`V' ⊠ W'` over `(x', y')`. It is continuous because the fibres of external tensor products carry
-their module topology. -/
+/-- The tensor product $`f \otimes g` of continuous linear maps $`f : V x \to V' x'` and
+$`g : W y \to W' y'` between fibres, a continuous linear map from the fibre of $`V \boxtimes W` over
+$`(x, y)` to the fibre of $`V' \boxtimes W'` over $`(x', y')`. It is continuous because the fibres
+of external tensor products carry their module topology. -/
 def mapL {p : M × N} {q : M' × N'} (f : V p.1 →L[𝕜] V' q.1) (g : W p.2 →L[𝕜] W' q.2) :
     ExternalTensor 𝕜 V W p →L[𝕜] ExternalTensor 𝕜 V' W' q where
   toLinearMap := TensorProduct.map (f : V p.1 →ₗ[𝕜] V' q.1) (g : W p.2 →ₗ[𝕜] W' q.2)
@@ -171,7 +180,7 @@ def mapL {p : M × N} {q : M' × N'} (f : V p.1 →L[𝕜] V' q.1) (g : W p.2 �
 
 omit [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)]
   [∀ x, FiniteDimensional 𝕜 (V' x)] [∀ y, FiniteDimensional 𝕜 (W' y)] in
-/-- As a linear map, `f ⊗ g` is `TensorProduct.map` of the underlying linear maps. -/
+/-- As a linear map, $`f \otimes g` is {name}`TensorProduct.map` of the underlying linear maps. -/
 theorem mapL_apply {p : M × N} {q : M' × N'} (f : V p.1 →L[𝕜] V' q.1) (g : W p.2 →L[𝕜] W' q.2)
     (z : ExternalTensor 𝕜 V W p) :
     mapL f g z = (TensorProduct.map (f : V p.1 →ₗ[𝕜] V' q.1) (g : W p.2 →ₗ[𝕜] W' q.2) z :
@@ -180,29 +189,29 @@ theorem mapL_apply {p : M × N} {q : M' × N'} (f : V p.1 →L[𝕜] V' q.1) (g 
 
 omit [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)]
   [∀ x, FiniteDimensional 𝕜 (V' x)] [∀ y, FiniteDimensional 𝕜 (W' y)] in
-/-- `f ⊗ g` maps `v ⊗ w` to `f v ⊗ g w`. -/
+/-- $`f \otimes g` maps $`v \otimes w` to $`f v \otimes g w`. -/
 @[simp]
 theorem mapL_tmul {p : M × N} {q : M' × N'} (f : V p.1 →L[𝕜] V' q.1) (g : W p.2 →L[𝕜] W' q.2)
     (v : V p.1) (w : W p.2) :
     mapL f g (v ⊗ₜ[𝕜] w : ExternalTensor 𝕜 V W p) = (f v ⊗ₜ[𝕜] g w : ExternalTensor 𝕜 V' W' q) :=
   TensorProduct.map_tmul ..
 
-/-- The tensor product `f ⊗ g` of linear isometries `f : V x → V' x'` and `g : W y → W' y'`
-between fibres, a linear isometry between the fibres of `V ⊠ W` and `V' ⊠ W'` for their tensor
-product metrics. -/
+/-- The tensor product $`f \otimes g` of linear isometries $`f : V x \to V' x'` and
+$`g : W y \to W' y'` between fibres, a linear isometry between the fibres of $`V \boxtimes W` and
+$`V' \boxtimes W'` for their tensor product metrics. -/
 def mapIsometry {p : M × N} {q : M' × N'} (f : V p.1 →ₗᵢ[𝕜] V' q.1) (g : W p.2 →ₗᵢ[𝕜] W' q.2) :
     ExternalTensor 𝕜 V W p →ₗᵢ[𝕜] ExternalTensor 𝕜 V' W' q :=
   { TensorProduct.map f.toLinearMap g.toLinearMap with
     norm_map' := TensorProduct.norm_map f g }
 
-/-- As a linear map, `f ⊗ g` is `TensorProduct.map` of the underlying linear maps. -/
+/-- As a linear map, $`f \otimes g` is {name}`TensorProduct.map` of the underlying linear maps. -/
 theorem mapIsometry_apply {p : M × N} {q : M' × N'} (f : V p.1 →ₗᵢ[𝕜] V' q.1)
     (g : W p.2 →ₗᵢ[𝕜] W' q.2) (z : ExternalTensor 𝕜 V W p) :
     mapIsometry f g z = (TensorProduct.map f.toLinearMap g.toLinearMap z :
       ExternalTensor 𝕜 V' W' q) :=
   (rfl)
 
-/-- `f ⊗ g` maps `v ⊗ w` to `f v ⊗ g w`. -/
+/-- $`f \otimes g` maps $`v \otimes w` to $`f v \otimes g w`. -/
 @[simp]
 theorem mapIsometry_tmul {p : M × N} {q : M' × N'} (f : V p.1 →ₗᵢ[𝕜] V' q.1)
     (g : W p.2 →ₗᵢ[𝕜] W' q.2) (v : V p.1) (w : W p.2) :
@@ -220,10 +229,11 @@ theorem toContinuousLinearMap_mapIsometry {p : M × N} {q : M' × N'} (f : V p.1
   ContinuousLinearMap.coe_injective (TensorProduct.ext' fun _ _ ↦ rfl)
 
 omit [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)] in
-/-- **Tensor products of maps between equal fibres.** For linear maps `f` and `f'` into `V x` from
-the fibres over two equal points `p.1 = p'.1`, which agree on vectors that are equal up to the
-equality of the points, and likewise `g` and `g'` into `W y`, the tensor products `f ⊗ g` and
-`f' ⊗ g'` agree on tensors that are equal up to the equality `p = p'`. -/
+/-- *Tensor products of maps between equal fibres.* For linear maps {lean}`f` and {lean}`f'` into
+$`V(x)` from the fibres over two equal points {lean}`p.1 = p'.1`, which agree on vectors that are
+equal up to the equality of the points, and likewise {lean}`g` and {lean}`g'` into $`W(y)`, the
+tensor products $`f \otimes g` and $`f' \otimes g'` agree on tensors that are equal up to the
+equality $`p = p'`. -/
 theorem map_eq_map_of_heq {p p' q : M × N} (hp : p = p') {f : V p.1 →ₗ[𝕜] V q.1}
     {f' : V p'.1 →ₗ[𝕜] V q.1} {g : W p.2 →ₗ[𝕜] W q.2} {g' : W p'.2 →ₗ[𝕜] W q.2}
     (hf : ∀ v v', HEq v v' → f v = f' v') (hg : ∀ w w', HEq w w' → g w = g' w')
@@ -246,8 +256,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensio
 variable [∀ x, FiniteDimensional 𝕜 (V x)] [∀ y, FiniteDimensional 𝕜 (W y)]
   [ContinuousFiberNorm F V] [ContinuousFiberNorm G W]
 
-/-- **Continuity of the fibre metric.** If the fibre norms of `V` and `W` are continuous on their
-total spaces, so is the fibre norm of `V ⊠ W`. -/
+/-- *Continuity of the fibre metric.* If the fibre norms of {lean}`V` and {lean}`W` are continuous
+on their total spaces, so is the fibre norm of $`V \boxtimes W`. -/
 instance instContinuousFiberNorm :
     ContinuousFiberNorm (ProjectiveTensor 𝕜 F G) (ExternalTensor 𝕜 V W) := by
   refine ⟨continuous_iff_continuousAt.2 fun z₀ ↦ ?_⟩

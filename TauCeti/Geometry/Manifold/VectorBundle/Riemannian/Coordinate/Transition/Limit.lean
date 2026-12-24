@@ -13,6 +13,8 @@ import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Coordinate metric compatibility under smooth transition limits
 
@@ -22,7 +24,7 @@ open coordinate domains that pulls back the bundled target metric to the source 
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorems 5.6 and 5.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorems 5.6 and 5.11.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

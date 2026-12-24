@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullbacks of external tensor products along product maps
 
-Let `V → B` and `W → B'` be finite-rank vector bundles and `f : M → B`, `g : N → B'` be
-`C^n` maps. The pullback `(f × g)*(V ⊠ W)` of the external tensor product along the product map
-and the external tensor product `f*V ⊠ g*W` of the pullbacks are bundles over `M × N` with the same
-fibre `V (f x) ⊗ W (g y)` over `(x, y)`. This file shows that the identity of these fibres is a
-`C^n` map of total spaces, in both directions
-(`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`,
-`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap_symm`), so the two total spaces are
-the same `C^n` manifold. In the trivializations induced by trivializations of `V` and `W`, both
-read a pure tensor `v ⊗ w` as `t v ⊗ t' w`, so the identity has identity coordinates.
+Let $`V \to B` and $`W \to B'` be finite-rank vector bundles and $`f : M \to B`, $`g : N \to B'` be
+$`C^n` maps. The pullback $`(f \times g)\cdot(V \boxtimes W)` of the external tensor product along
+the product map and the external tensor product $`f\cdot V \boxtimes g\cdot W` of the pullbacks are
+bundles over $`M \times N` with the same fibre $`V(f(x)) \otimes W(g(y))` over $`(x, y)`. This file
+shows that the identity of these fibres is a $`C^n` map of total spaces, in both directions
+({forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`,
+{forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap_symm`), so the two total
+spaces are the same $`C^n` manifold. In the trivializations induced by trivializations of $`V` and
+$`W`, both read a pure tensor $`v \otimes w` as $`t v \otimes t' w`, so the identity has identity
+coordinates.
 
-This identification is what lets an operation on the pullbacks `f*V` and `g*W`, such as the external
-tensor product of functionals on their tests, be compared with the corresponding operation on
-`V ⊠ W` pulled back along `f × g`.
+This identification is what lets an operation on the pullbacks $`f\cdot V` and $`g\cdot W`, such as
+the external tensor product of functionals on their tests, be compared with the corresponding
+operation on $`V \boxtimes W` pulled back along $`f \times g`.
 
 ## Main results
 
-* `TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`: the identity
-  `(f × g)*(V ⊠ W) → f*V ⊠ g*W` is `C^n` on total spaces.
-* `TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap_symm`: so is its inverse.
+* {forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`: the identity
+  $`(f \times g)\cdot(V \boxtimes W) \to f\cdot V \boxtimes g\cdot W` is $`C^n` on total spaces.
+* {forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap_symm`: so is its inverse.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds* (2nd ed.), Chapter 10 (pullbacks and tensor
+* J. M. Lee, _Introduction to Smooth Manifolds_ (2nd ed.), Chapter 10 (pullbacks and tensor
   products of vector bundles).
 -/
 
@@ -61,10 +65,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {n :
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle 𝕜 G W]
   (f : C^n⟮IM, M; IB, B⟯) (g : C^n⟮IN, N; IB', B'⟯)
 
-/-- Over the product of the preimages of the base sets of atlas trivializations `t` of `V` and
-`t'` of `W`, the trivialization of `(f × g)*(V ⊠ W)` pulled back from `t ⊠ t'` and the
-trivialization of `f*V ⊠ g*W` induced by the pullbacks of `t` and `t'` give a vector the same
-coordinates. -/
+/-- Over the product of the preimages of the base sets of atlas trivializations {lean}`t` of
+{lean}`V` and {lean}`t'` of {lean}`W`, the trivialization of $`(f \times g)\cdot(V \boxtimes W)`
+pulled back from $`t \boxtimes t'` and the trivialization of $`f\cdot V \boxtimes g\cdot W` induced
+by the pullbacks of {lean}`t` and {lean}`t'` give a vector the same coordinates. -/
 private theorem snd_pullback_externalTensor_eq (t : Trivialization F (π F V))
     [MemTrivializationAtlas t] (t' : Trivialization G (π G W)) [MemTrivializationAtlas t']
     (t₁ : Trivialization F (π F (ContinuousMap.ofClass f *ᵖ V))) [MemTrivializationAtlas t₁]
@@ -113,8 +117,8 @@ private theorem snd_pullback_externalTensor_eq (t : Trivialization F (π F V))
   | add z z' hz hz' => exact (map_add _ z z').trans ((congrArg₂ (· + ·) hz hz').trans
       (map_add _ z z').symm)
 
-/-- Near the base point `q₀`, the preferred trivializations of `f*V ⊠ g*W` and of
-`(f × g)*(V ⊠ W)` at `q₀` give a vector the same coordinates. -/
+/-- Near the base point {lean}`q₀`, the preferred trivializations of $`f\cdot V \boxtimes g\cdot W`
+and of $`(f \times g)\cdot(V \boxtimes W)` at {lean}`q₀` give a vector the same coordinates. -/
 private theorem eventually_snd_trivializationAt_eq (q₀ : M × N) :
     ∀ᶠ q in 𝓝 q₀, ∀ z : ((ContinuousMap.ofClass f).prodMap (ContinuousMap.ofClass g) *ᵖ
         (ExternalTensor 𝕜 V W)) q,
@@ -143,10 +147,11 @@ private theorem eventually_snd_trivializationAt_eq (q₀ : M × N) :
     (FiberBundle.pullback_trivializationAt' _ q₀.1)
     (FiberBundle.pullback_trivializationAt' _ q₀.2) hq z
 
-/-- **The pullback of an external tensor product along a product map** is the external tensor
-product of the pullbacks: the identity of the fibres `V (f x) ⊗ W (g y)` is a `C^n` map from the
-total space of `(f × g)*(V ⊠ W)` to that of `f*V ⊠ g*W`. Its inverse is `C^n` as well
-(`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap_symm`). -/
+/-- *The pullback of an external tensor product along a product map* is the external tensor product
+of the pullbacks: the identity of the fibres $`V(f(x)) \otimes W(g(y))` is a $`C^n` map from the
+total space of $`(f \times g)\cdot(V \boxtimes W)` to that of $`f\cdot V \boxtimes g\cdot W`. Its
+inverse is $`C^n` as well
+({forward}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap_symm`). -/
 theorem contMDiff_totalSpace_pullbackProdMap :
     ContMDiff ((IM.prod IN).prod 𝓘(𝕜, ProjectiveTensor 𝕜 F G))
       ((IM.prod IN).prod 𝓘(𝕜, ProjectiveTensor 𝕜 F G)) n
@@ -162,8 +167,9 @@ theorem contMDiff_totalSpace_pullbackProdMap :
       p.proj)] with q hq
   exact hq q.snd
 
-/-- The inverse of the identification of `(f × g)*(V ⊠ W)` with `f*V ⊠ g*W`
-(`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`) is `C^n` on total spaces. -/
+/-- The inverse of the identification of $`(f \times g)\cdot(V \boxtimes W)` with
+$`f\cdot V \boxtimes g\cdot W` ({name}`TauCeti.ExternalTensor.contMDiff_totalSpace_pullbackProdMap`)
+is $`C^n` on total spaces. -/
 theorem contMDiff_totalSpace_pullbackProdMap_symm :
     ContMDiff ((IM.prod IN).prod 𝓘(𝕜, ProjectiveTensor 𝕜 F G))
       ((IM.prod IN).prod 𝓘(𝕜, ProjectiveTensor 𝕜 F G)) n

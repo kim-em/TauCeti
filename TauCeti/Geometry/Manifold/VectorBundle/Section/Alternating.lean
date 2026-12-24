@@ -20,48 +20,57 @@ import TauCeti.LinearAlgebra.Alternating.RestrictScalars
 import TauCeti.Topology.Algebra.Module.Alternating.Curry
 import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Assoc
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of bundles of continuous alternating maps
 
-For a vector bundle `V → M` with model fibre `F`, the continuous alternating maps
-`V x [⋀^ι]→L[𝕜] 𝕜` form a vector bundle over `M` (viewing the scalar codomain as the trivial
-bundle `Bundle.Trivial M 𝕜`). This file provides the algebraic and calculus operations on
-`ContMDiffSection` needed to treat these sections as intrinsic cochains on `V`:
+For a vector bundle $`V \to M` with model fibre $`F`, the continuous alternating maps
+$`\iota`-indexed ones on $`V(x)` with values in $`\Bbbk` form a vector bundle over $`M` (viewing the
+scalar codomain as the trivial bundle {forward_lean}`Bundle.Trivial M 𝕜`). This file provides the
+algebraic and calculus operations on {name}`ContMDiffSection` needed to treat these sections as
+intrinsic cochains on $`V`:
 
-* evaluation `ContMDiffSection.evalAlternating` on tuples of `C^n` sections of `V`, bundled as a
-  `C^n(M)`-multilinear alternating map (and evaluation extensionality
-  `ContMDiffSection.eq_of_evalAlternating_eq`, contraction extensionality
-  `ContMDiffSection.eq_of_interior_eq` and the separation of fibre vectors by `1`-forms
-  `ContMDiffSection.eq_of_forall_oneForm_apply_eq` for `n ≤ ∞`);
-* the degree-zero `C^n(M)`-linear equivalence `ContMDiffSection.constOfIsEmptyEquiv` between scalar
-  functions `C^n⟮I, M; 𝕜⟯` and sections of `fun x ↦ V x [⋀^ι]→L[𝕜] 𝕜` for `[IsEmpty ι]`;
-* the interior product `ContMDiffSection.interior` contracting the first slot of a
-  bundle-valued alternating section with a section of `V`, intertwining evaluation with
-  `AlternatingMap.curryLeft`, together with `ContMDiffSection.apply_eq_interior_tail` and
-  `ContMDiffSection.interior_interior_anticomm`;
-* the canonical `C^n` paired wedge product `ContMDiffSection.wedgeWith` for arbitrary target bundles
-  and smooth fibrewise bilinear pairings (with its graded antiderivation law
-  `ContMDiffSection.interior_wedgeWith_succ`), and its scalar specialization
-  `ContMDiffSection.wedge` together with graded commutativity, associativity, and
-  interior-product antiderivation laws on sections via `LinearEquiv.cast`;
-* the tensoriality equivalence `ContMDiffSection.evalAlternatingEquiv` identifying `C^n` sections
-  of `fun x ↦ V x [⋀^ι]→L[ℝ] ℝ` on a finite-rank `C^n` real vector bundle over a
-  finite-dimensional Hausdorff `C^n` manifold (`n ≤ ∞`) with `C^n(M)`-multilinear alternating maps
-  `Cₛ^n⟮I; F, V⟯ [⋀^ι]→ₗ[C^n⟮I, M; ℝ⟯] C^n⟮I, M; ℝ⟯`.
+* evaluation {forward}`ContMDiffSection.evalAlternating` on tuples of $`C^n` sections of $`V`,
+  bundled as a $`C^n(M)`-multilinear alternating map (and evaluation extensionality
+  {forward}`ContMDiffSection.eq_of_evalAlternating_eq`, contraction extensionality
+  {forward}`ContMDiffSection.eq_of_interior_eq` and the separation of fibre vectors by $`1`-forms
+  {forward}`ContMDiffSection.eq_of_forall_oneForm_apply_eq` for $`n \le \infty`);
+* the degree-zero $`C^n(M)`-linear equivalence {forward}`ContMDiffSection.constOfIsEmptyEquiv`
+  between scalar functions $`C^n\langle I, M; \Bbbk \rangle` and sections of the bundle of
+  $`\iota`-indexed continuous alternating maps on $`V(x)` with values in $`\Bbbk` for
+  {forward_lean}`[IsEmpty ι]`;
+* the interior product {forward}`ContMDiffSection.interior` contracting the first slot of a
+  bundle-valued alternating section with a section of $`V`, intertwining evaluation with
+  {name}`AlternatingMap.curryLeft`, together with {forward}`ContMDiffSection.apply_eq_interior_tail`
+  and {forward}`ContMDiffSection.interior_interior_anticomm`;
+* the canonical $`C^n` paired wedge product {forward}`ContMDiffSection.wedgeWith` for arbitrary
+  target bundles and smooth fibrewise bilinear pairings (with its graded antiderivation law
+  {forward}`ContMDiffSection.interior_wedgeWith_succ`), and its scalar specialization
+  {forward}`ContMDiffSection.wedge` together with graded commutativity, associativity, and
+  interior-product antiderivation laws on sections via {name}`LinearEquiv.cast`;
+* the tensoriality equivalence {forward}`ContMDiffSection.evalAlternatingEquiv` identifying $`C^n`
+  sections of the bundle of $`\iota`-indexed continuous alternating maps on $`V(x)` with values in
+  $`\mathbb{R}` on a finite-rank $`C^n` real vector bundle over a
+  finite-dimensional Hausdorff $`C^n` manifold ($`n \le \infty`) with $`C^n(M)`-multilinear
+  alternating maps (over the ring $`C^n\langle I, M; \mathbb{R} \rangle`) on $`\iota`-tuples of
+  sections in $`C_s^n\langle I; F, V \rangle` with values in $`C^n\langle I, M; \mathbb{R} \rangle`.
 
-The coordinate-smoothness proof for `ContMDiffSection.wedgeWith` delegates directly to
-`ContMDiffAt.pairedWedge_bundle` from
-`TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`, `ContMDiffSection.wedge`
-specializes it via `TauCeti.contMDiff_const_bundlePairing`, and `ContMDiffSection.ofAlternating`
-combines `TauCeti.Manifold.eq_of_contMDiff_tensorial` with `ContMDiffSection.liftModel` from
-`TauCeti.Geometry.Manifold.VectorBundle.Section.Extension`.
+The coordinate-smoothness proof for {forward}`ContMDiffSection.wedgeWith` delegates directly to
+{name}`ContMDiffAt.pairedWedge_bundle` from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap`,
+{forward}`ContMDiffSection.wedge` specializes it via {name}`TauCeti.contMDiff_const_bundlePairing`,
+and {forward}`ContMDiffSection.ofAlternating` combines
+{name}`TauCeti.Manifold.eq_of_contMDiff_tensorial` with {name}`ContMDiffSection.liftModel` from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.Extension`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer (2013), Chapters 12 and 14.
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3 and §7.1.
 -/
 
@@ -96,9 +105,9 @@ private theorem evalSectionFun_apply {ι : Type*} [Fintype ι] (φ : Ω[ι])
     (s : ι → Cₛ^n⟮I; F, V⟯) (x : M) :
     evalSectionFun φ s x = φ x (fun i ↦ s i x) := (rfl)
 
-/-- Evaluate a `C^n` section of the scalar alternating-map bundle `fun x ↦ V x [⋀^ι]→L[𝕜] 𝕜` on
-tuples of `C^n` sections of `V`, as a `C^n(M)`-multilinear alternating map to `C^n` scalar
-functions. -/
+/-- Evaluate a $`C^n` section of the scalar alternating-map bundle {lean}`fun x ↦ V x [⋀^ι]→L[𝕜] 𝕜`
+on tuples of $`C^n` sections of {lean}`V`, as a $`C^n(M)`-multilinear alternating map to $`C^n`
+scalar functions. -/
 def evalAlternating {ι : Type*} [Fintype ι] (φ : Ω[ι]) :
     Cₛ^n⟮I; F, V⟯ [⋀^ι]→ₗ[C^n⟮I, M; 𝕜⟯] C^n⟮I, M; 𝕜⟯ where
   toFun := evalSectionFun φ
@@ -146,7 +155,7 @@ theorem evalAlternating_sub {ι : Type*} [Fintype ι] (φ ψ : Ω[ι]) :
     (φ - ψ).evalAlternating = φ.evalAlternating - ψ.evalAlternating := by ext s x; simp
 
 variable (I F n V) in
-/-- `ContMDiffSection.evalAlternating` bundled as a `C^n(M)`-linear map. -/
+/-- {name}`ContMDiffSection.evalAlternating` bundled as a $`C^n(M)`-linear map. -/
 def evalAlternatingLinear (ι : Type*) [Fintype ι] :
     Ω[ι] →ₗ[C^n⟮I, M; 𝕜⟯] (Cₛ^n⟮I; F, V⟯ [⋀^ι]→ₗ[C^n⟮I, M; 𝕜⟯] C^n⟮I, M; 𝕜⟯) where
   toFun := evalAlternating
@@ -163,7 +172,8 @@ noncomputable section DegreeZero
 
 variable (I F n V)
 
-/-- Package `x ↦ constOfIsEmpty 𝕜 (V x) ι (f x)` as a `C^n` section. -/
+/-- Package {lean}`fun x ↦ ContinuousAlternatingMap.constOfIsEmpty 𝕜 (V x) ι (f x)` as a $`C^n`
+section. -/
 private def constOfIsEmptySection (ι : Type*) [Fintype ι] [IsEmpty ι]
     (f : C^n⟮I, M; 𝕜⟯) : Ω[ι] where
   toFun x := ContinuousAlternatingMap.constOfIsEmpty 𝕜 (V x) ι (f x)
@@ -187,8 +197,8 @@ private theorem constOfIsEmptySection_apply {ι : Type*} [Fintype ι] [IsEmpty �
     (f : C^n⟮I, M; 𝕜⟯) (x : M) (v : ι → V x) :
     constOfIsEmptySection I F n V ι f x v = f x := (rfl)
 
-/-- In degree zero (`[IsEmpty ι]`), `C^n` scalar functions identify `C^n(M)`-linearly with `C^n`
-sections of `fun x ↦ V x [⋀^ι]→L[𝕜] 𝕜`. -/
+/-- In degree zero ({lean}`[IsEmpty ι]`), $`C^n` scalar functions identify $`C^n(M)`-linearly with
+$`C^n` sections of {lean}`fun x ↦ V x [⋀^ι]→L[𝕜] 𝕜`. -/
 def constOfIsEmptyEquiv (ι : Type*) [Fintype ι] [IsEmpty ι] :
     C^n⟮I, M; 𝕜⟯ ≃ₗ[C^n⟮I, M; 𝕜⟯] Ω[ι] where
   toFun := constOfIsEmptySection I F n V ι
@@ -239,14 +249,15 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
 
 local notation "Ω₂[" k "]" => Cₛ^n⟮I; F [⋀^Fin k]→L[𝕜] F₂, fun x ↦ V x [⋀^Fin k]→L[𝕜] V₂ x⟯
 
-/-- Evaluating a degree-transported `C^n` alternating section on a tuple transports the tuple by
-`Fin.cast h`. -/
+/-- Evaluating a degree-transported $`C^n` alternating section on a tuple transports the tuple by
+{lean}`Fin.cast h`. -/
 theorem cast_apply {k l : ℕ} (h : k = l) (φ : Ω₂[k]) (x : M) (v : Fin l → V x) :
     LinearEquiv.cast (R := C^n⟮I, M; 𝕜⟯) (M := fun q : ℕ ↦ Ω₂[q]) h φ x v =
       φ x (v ∘ Fin.cast h) := by
   subst h; rfl
 
-/-- Pointwise evaluation of `LinearEquiv.cast h φ + c • ψ`. -/
+/-- Pointwise evaluation of $`\operatorname{cast}_h \varphi + c \cdot \psi`, where
+$`\operatorname{cast}_h` is {name}`LinearEquiv.cast` along $`h : k = l`. -/
 theorem add_cast_smul_apply {k l : ℕ} (h : k = l) (φ : Ω₂[k]) (c : 𝕜) (ψ : Ω₂[l])
     (x : M) (v : Fin l → V x) :
     (LinearEquiv.cast (R := C^n⟮I, M; 𝕜⟯) (M := fun q : ℕ ↦ Ω₂[q]) h φ + c • ψ) x v =
@@ -254,8 +265,8 @@ theorem add_cast_smul_apply {k l : ℕ} (h : k = l) (φ : Ω₂[k]) (c : 𝕜) (
   simp only [coe_add, Pi.add_apply, _root_.add_apply, cast_apply,
     coe_smul, Pi.smul_apply, _root_.smul_apply]
 
-/-- Contract the first argument of a `C^n` section of `fun x ↦ V x [⋀^Fin (k + 1)]→L[𝕜] V₂ x`
-with a `C^n` section `a` of `V`. -/
+/-- Contract the first argument of a $`C^n` section of {lean}`fun x ↦ V x [⋀^Fin (k + 1)]→L[𝕜] V₂ x`
+with a $`C^n` section {lean}`a` of {lean}`V`. -/
 def interior {k : ℕ} (φ : Ω₂[k + 1]) (a : Cₛ^n⟮I; F, V⟯) : Ω₂[k] where
   toFun x := (φ x).curryLeftTopological (a x)
   contMDiff_toFun x₀ := by
@@ -284,12 +295,13 @@ theorem interior_apply {k : ℕ} (φ : Ω₂[k + 1]) (a : Cₛ^n⟮I; F, V⟯) (
     φ.interior a x v = φ x (Matrix.vecCons (a x) v) :=
   ContinuousAlternatingMap.curryLeftTopological_apply_apply (φ x) (a x) v
 
-/-- Pointwise fibre value of `ContMDiffSection.interior`. -/
+/-- Pointwise fibre value of {name}`ContMDiffSection.interior`. -/
 theorem interior_apply' {k : ℕ} (φ : Ω₂[k + 1]) (a : Cₛ^n⟮I; F, V⟯) (x : M) :
     φ.interior a x = (φ x).curryLeftTopological (a x) := (rfl)
 
-/-- Evaluating a `C^n` alternating section at `x` on `v : Fin (k + 1) → V x` equals contracting
-first with any `C^n` section `a` satisfying `a x = v 0` and evaluating on `Fin.tail v`. -/
+/-- Evaluating a $`C^n` alternating section at {lean}`x` on {lean}`v : Fin (k + 1) → V x` equals
+contracting first with any $`C^n` section {lean}`a` satisfying {lean}`a x = v 0` and evaluating on
+{lean}`Fin.tail v`. -/
 theorem apply_eq_interior_tail {k : ℕ} (φ : Ω₂[k + 1]) {a : Cₛ^n⟮I; F, V⟯}
     {x : M} {v : Fin (k + 1) → V x} (ha : a x = v 0) :
     φ x v = φ.interior a x (Fin.tail v) := by
@@ -366,7 +378,7 @@ theorem interior_interior_self {k : ℕ} (φ : Ω₂[k + 2]) (a : Cₛ^n⟮I; F,
     (φ.interior a).interior a = 0 := by
   ext x v; exact congr($((φ x).curryLeftTopological_curryLeftTopological (a x)) v)
 
-/-- Interior products anticommute: `ι_b (ι_a φ) = -ι_a (ι_b φ)`. -/
+/-- Interior products anticommute: $`\iota_b(\iota_a \varphi) = -\iota_a(\iota_b \varphi)`. -/
 theorem interior_interior_anticomm {k : ℕ} (φ : Ω₂[k + 2]) (a b : Cₛ^n⟮I; F, V⟯) :
     (φ.interior a).interior b = -(φ.interior b).interior a := by
   have h := interior_interior_self φ (a + b)
@@ -374,7 +386,8 @@ theorem interior_interior_anticomm {k : ℕ} (φ : Ω₂[k + 2]) (a b : Cₛ^n�
     zero_add, add_zero] at h
   exact eq_neg_of_add_eq_zero_right h
 
-/-- Evaluation intertwines `ContMDiffSection.interior` with `AlternatingMap.curryLeft`. -/
+/-- Evaluation intertwines {name}`ContMDiffSection.interior` with {name}`AlternatingMap.curryLeft`.
+-/
 @[simp]
 theorem evalAlternating_interior {k : ℕ}
     (φ : Cₛ^n⟮I; F [⋀^Fin (k + 1)]→L[𝕜] 𝕜, fun x ↦ V x [⋀^Fin (k + 1)]→L[𝕜] 𝕜⟯)
@@ -395,8 +408,8 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (TotalSpace F V)] [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- Evaluating a degree-transported `C^n` scalar alternating section on a tuple of `C^n`
-sections transports the tuple by `Fin.cast h`. -/
+/-- Evaluating a degree-transported $`C^n` scalar alternating section on a tuple of $`C^n`
+sections transports the tuple by {lean}`Fin.cast h`. -/
 theorem evalAlternating_cast {k l : ℕ} (h : k = l)
     (φ : Cₛ^n⟮I; F [⋀^Fin k]→L[𝕜] 𝕜, fun x ↦ V x [⋀^Fin k]→L[𝕜] 𝕜⟯)
     (s : Fin l → Cₛ^n⟮I; F, V⟯) :
@@ -431,9 +444,9 @@ variable {E H M F₀ F₁ F₂ F₃ : Type*} [NormedAddCommGroup E] [NormedSpace
   [∀ x, IsTopologicalAddGroup (V₂ x)] [∀ x, ContinuousSMul ℝ (V₂ x)]
   [∀ x, IsTopologicalAddGroup (V₃ x)] [∀ x, ContinuousSMul ℝ (V₃ x)]
 
-/-- The canonical `C^n` fibrewise paired wedge product of two `C^n` alternating-bundle sections
-with values in `V₁` and `V₂`, paired along a `C^n` bundle bilinear map `μ` into `V₃`, bundled as
-an `ℝ`-bilinear map. -/
+/-- The canonical $`C^n` fibrewise paired wedge product of two $`C^n` alternating-bundle sections
+with values in {lean}`V₁` and {lean}`V₂`, paired along a $`C^n` bundle bilinear map {lean}`μ` into
+{lean}`V₃`, bundled as an $`\mathbb{R}`-bilinear map. -/
 def wedgeWith {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -456,7 +469,7 @@ def wedgeWith {k l : ℕ}
     (fun c φ ψ ↦ ext fun x ↦
       ContinuousAlternatingMap.pairedWedge_smul_right (μ x) (hμ x) c (φ x) (ψ x))
 
-/-- Pointwise fibre value of `ContMDiffSection.wedgeWith`. -/
+/-- Pointwise fibre value of {name}`ContMDiffSection.wedgeWith`. -/
 theorem wedgeWith_apply {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -467,7 +480,7 @@ theorem wedgeWith_apply {k l : ℕ}
     wedgeWith μ hμ hpair φ ψ x =
       ContinuousAlternatingMap.pairedWedge (μ x) (hμ x) (φ x) (ψ x) := (rfl)
 
-/-- Pointwise signed-permutation expansion of `ContMDiffSection.wedgeWith`. -/
+/-- Pointwise signed-permutation expansion of {name}`ContMDiffSection.wedgeWith`. -/
 theorem wedgeWith_apply_sum {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -484,7 +497,7 @@ theorem wedgeWith_apply_sum {k l : ℕ}
   rw [wedgeWith_apply]
   exact ContinuousAlternatingMap.pairedWedge_apply (μ x) (hμ x) (φ x) (ψ x) v
 
-/-- `ContMDiffSection.wedgeWith` is `C^n(M)`-linear in the left factor. -/
+/-- {name}`ContMDiffSection.wedgeWith` is $`C^n(M)`-linear in the left factor. -/
 @[simp]
 theorem wedgeWith_smul_left {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
@@ -497,7 +510,7 @@ theorem wedgeWith_smul_left {k l : ℕ}
     wedgeWith μ hμ hpair (f • φ) ψ = f • wedgeWith μ hμ hpair φ ψ := by
   ext x v; simp [wedgeWith_apply]
 
-/-- `ContMDiffSection.wedgeWith` is `C^n(M)`-linear in the right factor. -/
+/-- {name}`ContMDiffSection.wedgeWith` is $`C^n(M)`-linear in the right factor. -/
 @[simp]
 theorem wedgeWith_smul_right {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
@@ -510,10 +523,10 @@ theorem wedgeWith_smul_right {k l : ℕ}
     wedgeWith μ hμ hpair φ (f • ψ) = f • wedgeWith μ hμ hpair φ ψ := by
   ext x v; simp [wedgeWith_apply]
 
-/-- Pointwise graded antiderivation law for `ContMDiffSection.interior` across `wedgeWith` of two
-sections of positive degree:
-`ι_a (wedgeWith μ φ ψ) = wedgeWith μ (ι_a φ) ψ + (-1)^(k + 1) wedgeWith μ φ (ι_a ψ)` up to
-`Fin.cast (Nat.add_right_comm k 1 l).symm`. -/
+/-- Pointwise graded antiderivation law for {name}`ContMDiffSection.interior` across
+{name}`wedgeWith` of two sections of positive degree:
+$`\iota_a(\operatorname{wedgeWith}(\mu, \varphi, \psi)) = \operatorname{wedgeWith}(\mu, \iota_a \varphi, \psi) + (-1)^{k + 1} \operatorname{wedgeWith}(\mu, \varphi, \iota_a \psi)`
+up to {lean}`Fin.cast (Nat.add_right_comm k 1 l).symm`. -/
 theorem interior_wedgeWith_succ_apply {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -529,10 +542,12 @@ theorem interior_wedgeWith_succ_apply {k l : ℕ}
     interior_apply']
   exact ContinuousAlternatingMap.curryLeftTopological_pairedWedge (μ x) (hμ x) (φ x) (ψ x) (a x) w
 
-/-- Graded antiderivation law for `ContMDiffSection.interior` across `wedgeWith` of two sections of
-positive degree:
-`ι_a (wedgeWith μ φ ψ) = LinearEquiv.cast ... (Nat.add_right_comm k 1 l).symm`
-`  (wedgeWith μ (ι_a φ) ψ) + (-1)^(k + 1) • wedgeWith μ φ (ι_a ψ)`. -/
+/-- Graded antiderivation law for {name}`ContMDiffSection.interior` across {name}`wedgeWith` of two
+sections of positive degree:
+$`\iota_a (\operatorname{wedgeWith}(\mu, \varphi, \psi)) = \operatorname{cast}(\operatorname{wedgeWith}(\mu, \iota_a \varphi, \psi)) + (-1)^{k + 1} \cdot \operatorname{wedgeWith}(\mu, \varphi, \iota_a \psi)`,
+where $`\operatorname{cast}` is {name}`LinearEquiv.cast` along
+{lean}`(Nat.add_right_comm k 1 l).symm`.
+-/
 theorem interior_wedgeWith_succ {k l : ℕ}
     (μ : (y : M) → V₁ y →L[ℝ] V₂ y →L[ℝ] V₃ y)
     (hμ : ∀ y, Continuous (Function.uncurry fun a b ↦ μ y a b))
@@ -563,17 +578,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 local notation "Ω[" k "]" => Cₛ^n⟮I; F [⋀^Fin k]→L[ℝ] ℝ, fun x ↦ V x [⋀^Fin k]→L[ℝ] ℝ⟯
 
-/-- The `C^n` fibrewise wedge product of two `C^n` scalar alternating sections on a real vector
-bundle `V`, normalized by `1 / (k! l!)` so that the wedge of two `1`-cochains is their two-term
-determinant. It specializes `ContMDiffSection.wedgeWith` to real multiplication on
-`Bundle.Trivial M ℝ`. -/
+/-- The $`C^n` fibrewise wedge product of two $`C^n` scalar alternating sections on a real vector
+bundle {lean}`V`, normalized by $`1 / (k!\, l!)` so that the wedge of two $`1`-cochains is their
+two-term determinant. It specializes {name}`ContMDiffSection.wedgeWith` to real multiplication on
+{lean}`Bundle.Trivial M ℝ`. -/
 def wedge {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) : Ω[k + l] :=
   wedgeWith (F₀ := F) (V₀ := V) (F₁ := ℝ) (F₂ := ℝ) (F₃ := ℝ)
     (V₁ := Bundle.Trivial M ℝ) (V₂ := Bundle.Trivial M ℝ) (V₃ := Bundle.Trivial M ℝ)
     (fun _ ↦ ContinuousLinearMap.mul ℝ ℝ) (fun _ ↦ (ContinuousLinearMap.mul ℝ ℝ).continuous₂)
     (TauCeti.contMDiff_const_bundlePairing (ContinuousLinearMap.mul ℝ ℝ)) φ ψ
 
-/-- Pointwise fibre value of `ContMDiffSection.wedge`. -/
+/-- Pointwise fibre value of {name}`ContMDiffSection.wedge`. -/
 theorem wedge_apply {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (x : M) :
     φ.wedge ψ x =
       ContinuousAlternatingMap.pairedWedge (ContinuousLinearMap.mul ℝ ℝ)
@@ -593,8 +608,8 @@ theorem wedge_apply_sum {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (x : M) (v : Fin (
       (fun _ ↦ ContinuousLinearMap.mul ℝ ℝ) (fun _ ↦ (ContinuousLinearMap.mul ℝ ℝ).continuous₂)
       (TauCeti.contMDiff_const_bundlePairing (ContinuousLinearMap.mul ℝ ℝ)) φ ψ x v
 
-/-- Evaluation of `φ.wedge ψ` on a tuple of `C^n` sections as a signed sum of products in
-`C^n⟮I, M; ℝ⟯`. -/
+/-- Evaluation of {lean}`φ.wedge ψ` on a tuple of $`C^n` sections as a signed sum of products in
+{lean}`C^n⟮I, M; ℝ⟯`. -/
 theorem evalAlternating_wedge_apply {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l])
     (s : Fin (k + l) → Cₛ^n⟮I; F, V⟯) :
     (φ.wedge ψ).evalAlternating s =
@@ -685,7 +700,7 @@ theorem wedge_apply_zero_left {l : ℕ} (φ : Ω[0]) (ψ : Ω[l]) (x : M) (v : F
     (ContinuousLinearMap.mul ℝ ℝ).continuous₂ (φ x) (ψ x) v
 
 /-- Left degree-zero multiplication of the fibrewise wedge product on sections, transported across
-`0 + l = l`. -/
+$`0 + l = l`. -/
 @[simp]
 theorem wedge_eq_cast_smul_left {l : ℕ} (φ : Ω[0]) (ψ : Ω[l]) :
     φ.wedge ψ =
@@ -712,14 +727,16 @@ theorem wedge_apply_one_one (φ ψ : Ω[1]) (x : M) (u v : V x) :
     (φ x) (ψ x) u v
 
 /-- Pointwise graded commutativity of the fibrewise wedge product:
-`(φ ∧ ψ)_x = (-1)^(k * l) (ψ ∧ φ)_x` up to `Fin.cast (Nat.add_comm l k)`. -/
+$`(\varphi \land \psi)_x = (-1)^{k \cdot l} (\psi \land \varphi)_x` up to
+{lean}`Fin.cast (Nat.add_comm l k)`. -/
 theorem wedge_comm_apply {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (x : M) (v : Fin (k + l) → V x) :
     φ.wedge ψ x v = (-1 : ℝ) ^ (k * l) • ψ.wedge φ x (v ∘ Fin.cast (Nat.add_comm l k)) :=
   ContinuousAlternatingMap.pairedWedge_comm (ContinuousLinearMap.mul ℝ ℝ).continuous₂
     (fun a b : ℝ ↦ mul_comm a b) (φ x) (ψ x) v
 
 /-- Graded commutativity of the fibrewise wedge product on sections:
-`φ ∧ ψ = (-1)^(k * l) • LinearEquiv.cast ... (Nat.add_comm l k) (ψ ∧ φ)`. -/
+$`\varphi \land \psi = (-1)^{k l} \cdot \operatorname{cast}(\psi \land \varphi)`,
+where $`\operatorname{cast}` is {name}`LinearEquiv.cast` along {lean}`Nat.add_comm l k`. -/
 theorem wedge_comm {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) :
     φ.wedge ψ =
       (-1 : ℝ) ^ (k * l) •
@@ -729,7 +746,7 @@ theorem wedge_comm {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) :
   simpa [-LinearEquiv.cast_apply, cast_apply] using wedge_comm_apply φ ψ x v
 
 /-- Pointwise associativity of the fibrewise wedge product up to
-`Fin.cast (Nat.add_assoc k l m).symm`. -/
+{lean}`Fin.cast (Nat.add_assoc k l m).symm`. -/
 theorem wedge_assoc_apply {k l m : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (θ : Ω[m])
     (x : M) (v : Fin (k + l + m) → V x) :
     (φ.wedge ψ).wedge θ x v =
@@ -740,7 +757,8 @@ theorem wedge_assoc_apply {k l m : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (θ : Ω[m])
     (fun a b c : ℝ ↦ mul_assoc a b c) (φ x) (ψ x) (θ x) v
 
 /-- Associativity of the fibrewise wedge product on sections:
-`(φ ∧ ψ) ∧ θ = LinearEquiv.cast ... (Nat.add_assoc k l m).symm (φ ∧ (ψ ∧ θ))`. -/
+$`(\varphi \land \psi) \land \theta = \operatorname{cast}(\varphi \land (\psi \land \theta))`, where
+$`\operatorname{cast}` is {name}`LinearEquiv.cast` along {lean}`(Nat.add_assoc k l m).symm`. -/
 theorem wedge_assoc {k l m : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (θ : Ω[m]) :
     (φ.wedge ψ).wedge θ =
       LinearEquiv.cast (R := C^n⟮I, M; ℝ⟯) (M := fun q : ℕ ↦ Ω[q]) (Nat.add_assoc k l m).symm
@@ -749,7 +767,7 @@ theorem wedge_assoc {k l m : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (θ : Ω[m]) :
   simpa only [cast_apply] using wedge_assoc_apply φ ψ θ x v
 
 /-- Contracting a wedge whose left factor has degree zero multiplies by that scalar function:
-`ι_a (φ ∧ ψ) = φ ∧ (ι_a ψ)`. -/
+$`\iota_a (\varphi \land \psi) = \varphi \land (\iota_a \psi)`. -/
 theorem interior_wedge_zero_left {l : ℕ}
     (φ : Ω[0]) (ψ : Ω[l + 1]) (a : Cₛ^n⟮I; F, V⟯) :
     (φ.wedge ψ).interior a = φ.wedge (ψ.interior a) := by
@@ -758,16 +776,16 @@ theorem interior_wedge_zero_left {l : ℕ}
   exact congrArg (_ * ψ x ·) (funext fun j ↦ Fin.cases (by simp) (fun i ↦ by simp) j)
 
 /-- Contracting a wedge whose right factor has degree zero multiplies by that scalar function:
-`ι_a (φ ∧ ψ) = (ι_a φ) ∧ ψ`. -/
+$`\iota_a (\varphi \land \psi) = (\iota_a \varphi) \land \psi`. -/
 theorem interior_wedge_zero_right {k : ℕ}
     (φ : Ω[k + 1]) (ψ : Ω[0]) (a : Cₛ^n⟮I; F, V⟯) :
     (φ.wedge ψ).interior a = (φ.interior a).wedge ψ := by
   rw [wedge_eq_smul_right, wedge_eq_smul_right, interior_smul_left]
 
-/-- Pointwise graded antiderivation law for `ContMDiffSection.interior` across a fibrewise
+/-- Pointwise graded antiderivation law for {name}`ContMDiffSection.interior` across a fibrewise
 wedge of two sections of positive degree:
-`ι_a (φ ∧ ψ) = ι_a φ ∧ ψ + (-1)^(k + 1) φ ∧ ι_a ψ` up to
-`Fin.cast (Nat.add_right_comm k 1 l).symm`. -/
+$`\iota_a (\varphi \land \psi) = \iota_a \varphi \land \psi + (-1)^{k + 1} \varphi \land \iota_a \psi`
+up to {lean}`Fin.cast (Nat.add_right_comm k 1 l).symm`. -/
 theorem interior_wedge_succ_apply {k l : ℕ}
     (φ : Ω[k + 1]) (ψ : Ω[l + 1]) (a : Cₛ^n⟮I; F, V⟯) (x : M) (w : Fin (k + 1 + l) → V x) :
     (φ.wedge ψ).interior a x w =
@@ -778,10 +796,11 @@ theorem interior_wedge_succ_apply {k l : ℕ}
     (fun _ ↦ ContinuousLinearMap.mul ℝ ℝ) (fun _ ↦ (ContinuousLinearMap.mul ℝ ℝ).continuous₂)
     (TauCeti.contMDiff_const_bundlePairing (ContinuousLinearMap.mul ℝ ℝ)) φ ψ a x w
 
-/-- Graded antiderivation law for `ContMDiffSection.interior` across a fibrewise wedge of two
+/-- Graded antiderivation law for {name}`ContMDiffSection.interior` across a fibrewise wedge of two
 sections of positive degree:
-`ι_a (φ ∧ ψ) = LinearEquiv.cast ... (Nat.add_right_comm k 1 l).symm (ι_a φ ∧ ψ)`
-`  + (-1)^(k + 1) • (φ ∧ ι_a ψ)`. -/
+$`\iota_a (\varphi \land \psi) = \operatorname{cast}(\iota_a \varphi \land \psi) + (-1)^{k + 1} \cdot (\varphi \land \iota_a \psi)`,
+where $`\operatorname{cast}` is {name}`LinearEquiv.cast` along
+{lean}`(Nat.add_right_comm k 1 l).symm`. -/
 theorem interior_wedge_succ {k l : ℕ}
     (φ : Ω[k + 1]) (ψ : Ω[l + 1]) (a : Cₛ^n⟮I; F, V⟯) :
     (φ.wedge ψ).interior a =
@@ -806,9 +825,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle n F V I]
 
-/-- Two `C^n` alternating sections (`n ≤ ∞`) on a `C^n` real vector bundle over a
-finite-dimensional Hausdorff `C^n` manifold are equal whenever they agree on all tuples of
-global `C^n` sections. -/
+/-- Two $`C^n` alternating sections ($`n \le \infty`) on a $`C^n` real vector bundle over a
+finite-dimensional Hausdorff $`C^n` manifold are equal whenever they agree on all tuples of
+global $`C^n` sections. -/
 theorem eq_of_evalAlternating_eq {ι : Type*} [Fintype ι]
     {φ ψ : Cₛ^n⟮I; F [⋀^ι]→L[ℝ] ℝ, fun x ↦ V x [⋀^ι]→L[ℝ] ℝ⟯}
     (h : φ.evalAlternating = ψ.evalAlternating) : φ = ψ := by
@@ -817,9 +836,9 @@ theorem eq_of_evalAlternating_eq {ι : Type*} [Fintype ι]
   have hs' : (fun i ↦ s i x) = v := funext fun i ↦ by simpa using hs i
   simpa only [evalAlternating_apply, hs'] using congr($h s x)
 
-/-- Two positive-degree `C^n` bundle-valued alternating sections (`n ≤ ∞`) on a `C^n` real vector
-bundle over a finite-dimensional Hausdorff `C^n` manifold are equal whenever all their interior
-products agree. -/
+/-- Two positive-degree $`C^n` bundle-valued alternating sections ($`n \le \infty`) on a $`C^n` real
+vector bundle over a finite-dimensional Hausdorff $`C^n` manifold are equal whenever all their
+interior products agree. -/
 theorem eq_of_interior_eq
     {F₂ : Type*} [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] {V₂ : M → Type*}
     [TopologicalSpace (TotalSpace F₂ V₂)] [∀ x, AddCommGroup (V₂ x)] [∀ x, Module ℝ (V₂ x)]
@@ -833,8 +852,8 @@ theorem eq_of_interior_eq
   have hax : a x = v 0 := by simpa using ha
   rw [apply_eq_interior_tail _ hax, apply_eq_interior_tail _ hax, h a]
 
-/-- `C^n` scalar `1`-forms (`n ≤ ∞`) on a `C^n` real vector bundle over a finite-dimensional
-Hausdorff `C^n` manifold separate the vectors of each fibre. -/
+/-- $`C^n` scalar $`1`-forms ($`n \le \infty`) on a $`C^n` real vector bundle over a
+finite-dimensional Hausdorff $`C^n` manifold separate the vectors of each fibre. -/
 theorem eq_of_forall_oneForm_apply_eq {x : M} {v w : V x}
     (h : ∀ φ : Cₛ^n⟮I; F [⋀^Fin 1]→L[ℝ] ℝ, fun x ↦ V x [⋀^Fin 1]→L[ℝ] ℝ⟯,
       φ x ![v] = φ x ![w]) :
@@ -875,8 +894,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 local notation "Ω[" ι "]" => Cₛ^n⟮I; F [⋀^ι]→L[ℝ] ℝ, fun x ↦ V x [⋀^ι]→L[ℝ] ℝ⟯
 local notation "Alt[" ι "]" => Cₛ^n⟮I; F, V⟯ [⋀^ι]→ₗ[C^n⟮I, M; ℝ⟯] C^n⟮I, M; ℝ⟯
 
-/-- A `C^n(M)`-multilinear alternating map on `C^n` sections of `V` (`n ≤ ∞`) is pointwise
-tensorial: its value at `x` depends only on the values of the input sections at `x`. -/
+/-- A $`C^n(M)`-multilinear alternating map on $`C^n` sections of {lean}`V` ($`n \le \infty`) is
+pointwise tensorial: its value at {lean}`x` depends only on the values of the input sections at
+{lean}`x`. -/
 theorem alternatingMap_apply_eq_of_forall_apply_eq {ι : Type*} [Finite ι] (Φ : Alt[ι])
     {s s' : ι → Cₛ^n⟮I; F, V⟯} {x : M} (h : ∀ i, s i x = s' i x) : Φ s x = Φ s' x := by
   classical
@@ -914,10 +934,10 @@ theorem alternatingMap_apply_eq_of_forall_apply_eq {ι : Type*} [Finite ι] (Φ 
         exact congr($(Φ.map_update_smul w j gf ⟨u, hu⟩) x)
     rw [hw, hstep, hself, ih]
 
-/-- The continuous alternating map on the fibre `V x` induced by a `C^n(M)`-multilinear
-alternating map `Φ` on global `C^n` sections: read `Φ` on the model space `F` via
-`ContMDiffSection.liftModel` (where continuity is automatic by finite-dimensionality of `F`), and
-pull back to `V x`. -/
+/-- The continuous alternating map on the fibre {lean}`V x` induced by a $`C^n(M)`-multilinear
+alternating map {lean}`Φ` on global $`C^n` sections: read {lean}`Φ` on the model space {lean}`F` via
+{name}`ContMDiffSection.liftModel` (where continuity is automatic by finite-dimensionality of
+{lean}`F`), and pull back to {lean}`V x`. -/
 private def fibreAlternatingAt {ι : Type*} [Fintype ι] (Φ : Alt[ι]) (x : M) :
     V x [⋀^ι]→L[ℝ] ℝ :=
   let fModel : F [⋀^ι]→ₗ[ℝ] ℝ :=
@@ -938,8 +958,8 @@ private theorem fibreAlternatingAt_apply_sections {ι : Type*} [Fintype ι] (Φ 
       exact (FiberBundle.trivializationAt F V x).symmL_continuousLinearMapAt hx (s i x)
   simpa [fibreAlternatingAt, Function.comp_def] using hsec
 
-/-- Reconstruct a `C^n` section of `fun x ↦ V x [⋀^ι]→L[ℝ] ℝ` from a `C^n(M)`-multilinear
-alternating map on `C^n` sections of `V` (`n ≤ ∞`). -/
+/-- Reconstruct a $`C^n` section of {lean}`fun x ↦ V x [⋀^ι]→L[ℝ] ℝ` from a $`C^n(M)`-multilinear
+alternating map on $`C^n` sections of {lean}`V` ($`n \le \infty`). -/
 def ofAlternating {ι : Type*} [Fintype ι] (Φ : Alt[ι]) : Ω[ι] where
   toFun := fibreAlternatingAt Φ
   contMDiff_toFun x₀ := by
@@ -954,30 +974,30 @@ def ofAlternating {ι : Type*} [Fintype ι] (Φ : Alt[ι]) : Ω[ι] where
     simp [ContinuousAlternatingMap.inCoordinates, Function.comp_def, hsw',
       fibreAlternatingAt_apply_sections Φ]
 
-/-- Evaluating `ofAlternating Φ` on a tuple of sections recovers `Φ`. -/
+/-- Evaluating {lean}`ofAlternating Φ` on a tuple of sections recovers {lean}`Φ`. -/
 @[simp]
 theorem ofAlternating_apply_sections {ι : Type*} [Fintype ι] (Φ : Alt[ι])
     (s : ι → Cₛ^n⟮I; F, V⟯) (x : M) :
     ofAlternating Φ x (fun i ↦ s i x) = Φ s x :=
   fibreAlternatingAt_apply_sections Φ s x
 
-/-- Evaluating `ofAlternating Φ` via `evalAlternating` recovers `Φ`. -/
+/-- Evaluating {lean}`ofAlternating Φ` via {name}`evalAlternating` recovers {lean}`Φ`. -/
 @[simp]
 theorem evalAlternating_ofAlternating {ι : Type*} [Fintype ι] (Φ : Alt[ι]) :
     (ofAlternating Φ).evalAlternating = Φ := by
   ext s x; exact ofAlternating_apply_sections Φ s x
 
-/-- Reconstructing a section from `φ.evalAlternating` recovers `φ`. -/
+/-- Reconstructing a section from {lean}`φ.evalAlternating` recovers {lean}`φ`. -/
 @[simp]
 theorem ofAlternating_evalAlternating {ι : Type*} [Fintype ι] (φ : Ω[ι]) :
     ofAlternating φ.evalAlternating = φ :=
   eq_of_evalAlternating_eq (evalAlternating_ofAlternating φ.evalAlternating)
 
 variable (I F n V) in
-/-- **Tensoriality of alternating bundle cochains**: `C^n` sections of
-`fun x ↦ V x [⋀^ι]→L[ℝ] ℝ` on a finite-rank `C^n` real vector bundle over a
-finite-dimensional Hausdorff `C^n` manifold (`n ≤ ∞`) are `C^n(M)`-linearly equivalent to
-`C^n(M)`-multilinear alternating maps `Cₛ^n⟮I; F, V⟯ [⋀^ι]→ₗ[C^n⟮I, M; ℝ⟯] C^n⟮I, M; ℝ⟯`. -/
+/-- *Tensoriality of alternating bundle cochains*: $`C^n` sections of
+{lean}`fun x ↦ V x [⋀^ι]→L[ℝ] ℝ` on a finite-rank $`C^n` real vector bundle over a
+finite-dimensional Hausdorff $`C^n` manifold ($`n \le \infty`) are $`C^n(M)`-linearly equivalent to
+$`C^n(M)`-multilinear alternating maps {lean}`Cₛ^n⟮I; F, V⟯ [⋀^ι]→ₗ[C^n⟮I, M; ℝ⟯] C^n⟮I, M; ℝ⟯`. -/
 def evalAlternatingEquiv (ι : Type*) [Fintype ι] :
     Ω[ι] ≃ₗ[C^n⟮I, M; ℝ⟯] Alt[ι] where
   __ := evalAlternatingLinear I F n V ι
@@ -985,17 +1005,17 @@ def evalAlternatingEquiv (ι : Type*) [Fintype ι] :
   left_inv := ofAlternating_evalAlternating
   right_inv := evalAlternating_ofAlternating
 
-/-- Applying `evalAlternatingEquiv` gives `evalAlternating`. -/
+/-- Applying {name}`evalAlternatingEquiv` gives {name}`evalAlternating`. -/
 @[simp]
 theorem evalAlternatingEquiv_apply {ι : Type*} [Fintype ι] (φ : Ω[ι]) :
     evalAlternatingEquiv I F n V ι φ = φ.evalAlternating := (rfl)
 
-/-- Applying the inverse of `evalAlternatingEquiv` gives `ofAlternating`. -/
+/-- Applying the inverse of {name}`evalAlternatingEquiv` gives {name}`ofAlternating`. -/
 @[simp]
 theorem evalAlternatingEquiv_symm_apply {ι : Type*} [Fintype ι] (Φ : Alt[ι]) :
     (evalAlternatingEquiv I F n V ι).symm Φ = ofAlternating Φ := (rfl)
 
-/-- Interior product commutes with `ofAlternating` and `AlternatingMap.curryLeft`. -/
+/-- Interior product commutes with {name}`ofAlternating` and {name}`AlternatingMap.curryLeft`. -/
 @[simp]
 theorem interior_ofAlternating {k : ℕ} (Φ : Alt[Fin (k + 1)]) (a : Cₛ^n⟮I; F, V⟯) :
     (ofAlternating Φ).interior a = ofAlternating (Φ.curryLeft a) :=

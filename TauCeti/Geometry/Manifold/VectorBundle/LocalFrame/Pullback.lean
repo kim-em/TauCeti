@@ -8,10 +8,12 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import TauCeti.Topology.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Pulling back local frames
 
-A local frame of a vector bundle over `U` pulls back to a local frame over the preimage of `U`.
+A local frame of a vector bundle over $`U` pulls back to a local frame over the preimage of $`U`.
 The sections are evaluated at the image point, with values in the native pullback bundle. This
 uses the same fibre coordinates in the original and pulled-back trivializations, so the
 regularity assertion only needs smoothness of the base map on that preimage.
@@ -33,8 +35,8 @@ variable {𝕜 E E' H H' M M' F : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω} {ι : Type*} {s : ι → ∀ x, V x} {U : Set M}
   {K : Type*} [FunLike K M' M] [ContinuousMapClass K M' M]
 
-/-- Evaluating a `C^n` local frame at the image points of a continuous map gives a `C^n` local
-frame of the pullback bundle over the preimage of its domain, if the map is `C^n` there. -/
+/-- Evaluating a $`C^n` local frame at the image points of a continuous map gives a $`C^n` local
+frame of the pullback bundle over the preimage of its domain, if the map is $`C^n` there. -/
 theorem IsLocalFrameOn.pullback (hs : IsLocalFrameOn I F n s U) (f : K)
     (hf : ContMDiffOn I' I n f (f ⁻¹' U)) :
     IsLocalFrameOn I' F n (V := (f : M' → M) *ᵖ V) (fun i x ↦ s i (f x)) (f ⁻¹' U) where

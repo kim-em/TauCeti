@@ -10,18 +10,22 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second covariant derivative of a two-form on three vector fields
 
-Let `∇` be a smooth connection on the tangent bundle, inducing a connection on the bundle of
-two-forms with values in a fixed space `F`. For a smooth two-form `φ` and vector fields `P`, `Q`,
-`R`, the function `y ↦ (∇_{P y} φ)(Q y, R y)` is differentiable wherever the vector fields are
-(`CovariantDerivative.mdifferentiableAt_continuousAlternatingMap_apply_apply`). Its derivative
-along `a` is the second covariant derivative `∇²φ(a, P)(Q, R)` plus the three terms in which `a`
-differentiates one of the vector fields
-(`CovariantDerivative.mvfderiv_continuousAlternatingMap_apply_apply`). This is the form in which
-an identity between the covariant derivatives of a two-form, holding at every point, is
+Let $`\nabla` be a smooth connection on the tangent bundle, inducing a connection on the bundle of
+two-forms with values in a fixed space $`F`. For a smooth two-form $`\varphi` and vector fields
+$`P`, $`Q`, $`R`, the function $`y \mapsto (\nabla_{P(y)} \varphi)(Q(y), R(y))` is differentiable
+wherever the vector fields are
+({forward}`CovariantDerivative.mdifferentiableAt_continuousAlternatingMap_apply_apply`). Its
+derivative along $`a` is the second covariant derivative $`\nabla^2 \varphi(a, P)(Q, R)` plus the
+three terms in which $`a` differentiates one of the vector fields
+({forward}`CovariantDerivative.mvfderiv_continuousAlternatingMap_apply_apply`). This is the form in
+which an identity between the covariant derivatives of a two-form, holding at every point, is
 differentiated once more.
 -/
 
@@ -39,8 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (covT : CovariantDerivative I E (TangentSpace I : M → Type _))
   [ContMDiffCovariantDerivative covT ∞] {φ : TauCeti.RoughForm I M F 2}
 
-/-- For a smooth two-form `φ` and vector fields `P`, `Q`, `R` differentiable at `x`, the function
-`y ↦ (∇_{P y} φ)(Q y, R y)` is differentiable at `x`. -/
+/-- For a smooth two-form {lean}`φ` and vector fields {lean}`P`, {lean}`Q`, {lean}`R` differentiable
+at {lean}`x`, the function $`y \mapsto (\nabla_{P(y)} \varphi)(Q(y), R(y))` is differentiable at
+{lean}`x`. -/
 theorem mdifferentiableAt_continuousAlternatingMap_apply_apply
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] F) y (φ y)))
@@ -56,10 +61,12 @@ theorem mdifferentiableAt_continuousAlternatingMap_apply_apply
     exacts [hQ, hR]
   simpa only [Matrix.vec2_apply_apply] using Trivial.mdifferentiableAt_section_iff.1 h
 
-/-- **The derivative of a two-form's covariant derivative on three vector fields.** For smooth
-vector fields `P`, `Q`, `R` and a smooth two-form `φ`, the derivative along `a` of the function
-`y ↦ (∇_{P y} φ)(Q y, R y)` is the second covariant derivative `∇²φ(a, P)(Q, R)` plus the three
-terms in which `a` differentiates one of the vector fields. -/
+/-- *The derivative of a two-form's covariant derivative on three vector fields.* For smooth vector
+fields {lean}`P`, {lean}`Q`, {lean}`R` and a smooth two-form {lean}`φ`, the derivative along
+{lean}`a` of the function $`y \mapsto (\nabla_{P(y)} \varphi)(Q(y), R(y))` is the second covariant
+derivative $`\nabla^2 \varphi(a, P)(Q, R)` plus the three terms in which {lean}`a` differentiates
+one of the vector fields.
+-/
 theorem mvfderiv_continuousAlternatingMap_apply_apply
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] F)) ∞
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] F) y (φ y)))

@@ -12,58 +12,66 @@ import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant derivatives read in the charts of a finite bundle atlas
 
-Let `A` be a finite bundle atlas of a real vector bundle `V → M`. An operator `D` from sections of
-`V` to `V`-valued one-forms is read in chart `i` through the preferred trivializations of the
-tangent bundle and of `V` at the centre of the chart. Its **zeroth-order term**
-`A.chartZeroOrder D i`, an `F →L[ℝ] E →L[ℝ] F`-valued function on the chart target, records the
-readings of `D` on the frame of chart `i`.
+Let $`A` be a finite bundle atlas of a real vector bundle $`V \to M`. An operator $`D` from sections
+of $`V` to $`V`-valued one-forms is read in chart $`i` through the preferred trivializations of the
+tangent bundle and of $`V` at the centre of the chart. Its *zeroth-order term*
+{forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder` of $`A`, $`D` and $`i`, an (continuous
+$`\mathbb{R}`-linear maps from $`F` to continuous $`\mathbb{R}`-linear maps from $`E` to
+$`F`)-valued function on the chart target, records the readings of $`D` on the frame of chart $`i`.
 
-The flat covariant derivative `Manifold.frameCovariantDerivative` of a local frame over the
-trivialization of chart `i` is the covariant derivative for which that frame is parallel. Read in
-chart `i` it is the ordinary derivative of the reading `A.coord i s` of the section. A covariant
-derivative `∇` differs from it by a tensor, so in chart `i` it reads as
+The flat covariant derivative
+{name (full := TauCeti.Manifold.frameCovariantDerivative)}`Manifold.frameCovariantDerivative` of a
+local frame over the trivialization of chart $`i` is the covariant derivative for which that frame
+is parallel. Read in chart $`i` it is the ordinary derivative of the reading
+$`\operatorname{coord}_A(i, s)` of the section. A covariant derivative $`\nabla` differs from it by
+a tensor, so in chart $`i` it reads as
 
-`(∇ s)ᵢ = d sᵢ + Zᵢ sᵢ`,
+$`(\nabla s)_i = d s_i + Z_i s_i`,
 
-where `sᵢ = A.coord i s` and `Zᵢ = A.chartZeroOrder ∇ i` is the connection form of `∇` in the
-frame of chart `i`. On the overlap of two charts the zeroth-order terms are related through the
-coordinate change `g` of `V` and the derivative of the chart transition `τ`, up to the derivative
-of `g`: `d (g v) + Z' (g v) = g ∘ Z v ∘ dτ`. This is the chart calculus behind the realization of a
-smooth covariant derivative on Sobolev sections, whose chart data are `d uᵢ + Zᵢ uᵢ` for the chart
-data `uᵢ` of a Sobolev section.
+where $`s_i = \operatorname{coord}_A(i, s)` and $`Z_i = \operatorname{chartZeroOrder}_A(\nabla, i)`
+is the connection form of $`\nabla` in the frame of chart $`i`. On the overlap of two charts the
+zeroth-order terms are related through the coordinate change $`g` of $`V` and the derivative of the
+chart transition $`\tau`, up to the derivative of $`g`:
+$`d(g(v)) + Z'(g(v)) = g \circ Z(v) \circ d\tau`. This is the chart calculus behind the realization
+of a smooth covariant derivative on Sobolev sections, whose chart data are $`d u_i + Z_i u_i` for
+the chart data $`u_i` of a Sobolev section.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.chartZeroOrder`: the zeroth-order term of an operator from sections
-  of `V` to `V`-valued one-forms in chart `i`.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder`: the zeroth-order term of an operator from
+  sections of $`V` to $`V`-valued one-forms in chart $`i`.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.inCoordinates_frameCovariantDerivative`: the flat covariant derivative
-  of the frame of chart `i` reads in chart `i` as the derivative of the reading of the section.
-* `TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOrder_of_contMDiffCovariantDerivativeOn`: the
-  zeroth-order term of an operator sending smooth sections to smooth one-forms is smooth.
-* `TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le_of_continuousOn`: a continuous
-  zeroth-order term is bounded on the closure of the chart image.
-* `TauCeti.FiniteBundleAtlas.chartZeroOrder_apply_eq_coord_tangentHom_of_coord_tangentHom_eq`,
-  `TauCeti.FiniteBundleAtlas.map_fderiv_coordChangeL_add_chartZeroOrder`: for an operator reading
-  in the charts as `L (d sᵢ) + Zᵢ sᵢ` with a continuous linear leading part `L`, `Zᵢ v` is the
-  reading of the operator on the section reading as the constant `v`, and the zeroth-order terms of
-  two charts on their overlap satisfy `L (d (g v)) + Z' (g v) = g ∘ Z v ∘ dτ`. Covariant
-  derivatives (`L` the identity) and real Cauchy–Riemann operators (`L` the complex antilinear
-  part) both read this way.
-* `IsCovariantDerivativeOn.coord_tangentHom_eq_fderiv_add_chartZeroOrder`: the chart formula
-  `(∇ s)ᵢ = d sᵢ + Zᵢ sᵢ` of a covariant derivative.
-* `IsCovariantDerivativeOn.chartZeroOrder_apply_eq_coord_tangentHom`: on the image of chart `i`,
-  `Zᵢ v` is the reading of `∇` on the section reading as the constant `v`.
-* `IsCovariantDerivativeOn.fderiv_coordChangeL_add_chartZeroOrder`: the zeroth-order terms of two
-  charts on their overlap.
-* `IsCovariantDerivativeOn.contDiffOn_chartZeroOrder`: the zeroth-order terms of a smooth covariant
-  derivative are smooth.
+* {forward}`TauCeti.FiniteBundleAtlas.inCoordinates_frameCovariantDerivative`: the flat covariant
+  derivative of the frame of chart $`i` reads in chart $`i` as the derivative of the reading of the
+  section.
+* {forward}`TauCeti.FiniteBundleAtlas.contDiffOn_chartZeroOrder_of_contMDiffCovariantDerivativeOn`:
+  the zeroth-order term of an operator sending smooth sections to smooth one-forms is smooth.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_norm_chartZeroOrder_apply_le_of_continuousOn`: a
+  continuous zeroth-order term is bounded on the closure of the chart image.
+* {forward}`TauCeti.FiniteBundleAtlas.chartZeroOrder_apply_eq_coord_tangentHom_of_coord_tangentHom_eq`,
+  {forward}`TauCeti.FiniteBundleAtlas.map_fderiv_coordChangeL_add_chartZeroOrder`: for an operator
+  reading in the charts as $`L(d s_i) + Z_i s_i` with a continuous linear leading part $`L`,
+  $`Z_i v` is the reading of the operator on the section reading as the constant $`v`, and the
+  zeroth-order terms of two charts on their overlap satisfy
+  $`L(d(g(v))) + Z'(g(v)) = g \circ Z(v) \circ d\tau`. Covariant derivatives ($`L` the identity) and
+  real Cauchy–Riemann operators ($`L` the complex antilinear part) both read this way.
+* {forward}`IsCovariantDerivativeOn.coord_tangentHom_eq_fderiv_add_chartZeroOrder`: the chart
+  formula $`(\nabla s)_i = d s_i + Z_i s_i` of a covariant derivative.
+* {forward}`IsCovariantDerivativeOn.chartZeroOrder_apply_eq_coord_tangentHom`: on the image of chart
+  $`i`, $`Z_i v` is the reading of $`\nabla` on the section reading as the constant $`v`.
+* {forward}`IsCovariantDerivativeOn.fderiv_coordChangeL_add_chartZeroOrder`: the zeroth-order terms
+  of two charts on their overlap.
+* {forward}`IsCovariantDerivativeOn.contDiffOn_chartZeroOrder`: the zeroth-order terms of a smooth
+  covariant derivative are smooth.
 -/
 public section
 
@@ -87,8 +95,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V]
   (A : FiniteBundleAtlas E M F V)
 
-/-- The reading in chart `i` of the flat covariant derivative of the frame of chart `i` is the
-derivative of the reading of the section. -/
+/-- The reading in chart {lean}`i` of the flat covariant derivative of the frame of chart {lean}`i`
+is the derivative of the reading of the section. -/
 theorem inCoordinates_frameCovariantDerivative [ContMDiffVectorBundle 1 F V 𝓘(ℝ, E)]
     {ι : Type*} [Fintype ι] (b : Basis ι ℝ F) (i : Fin A.n) {z : E} (hz : z ∈ A.image i)
     {s : Π x, V x} (hs : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F))
@@ -152,12 +160,12 @@ section ZeroOrder
 
 variable [FiniteDimensional ℝ F]
 
-/-- The zeroth-order term of an operator `D` from sections of `V` to `V`-valued one-forms in chart
-`i` of `A`: at `z`, the map sending `v = ∑ k, vᵏ bₖ` to `∑ k, vᵏ • (D eₖ)ᵢ z`, where `b` is the
-basis `Module.finBasis ℝ F`, `eₖ` is the frame section of chart `i` reading as `bₖ`, and
-`(D eₖ)ᵢ` is the reading of `D eₖ` in chart `i`. For a covariant derivative, its values on the
-image of chart `i` do not depend on the basis
-(`IsCovariantDerivativeOn.chartZeroOrder_apply_eq_coord_tangentHom`). -/
+/-- The zeroth-order term of an operator {lean}`D` from sections of {lean}`V` to {lean}`V`-valued
+one-forms in chart {lean}`i` of {lean}`A`: at {lean}`z`, the map sending $`v = \sum_k v^k b_k` to
+$`\sum_k v^k (D e_k)_i(z)`, where $`b` is the basis {lean}`Module.finBasis ℝ F`, $`e_k` is the frame
+section of chart {lean}`i` reading as $`b_k`, and $`(D e_k)_i` is the reading of $`D e_k` in chart
+{lean}`i`. For a covariant derivative, its values on the image of chart {lean}`i` do not depend on
+the basis ({forward}`IsCovariantDerivativeOn.chartZeroOrder_apply_eq_coord_tangentHom`). -/
 def chartZeroOrder (D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x)
     (i : Fin A.n) (z : E) : F →L[ℝ] E →L[ℝ] F :=
   ∑ k, (LinearMap.toContinuousLinearMap ((finBasis ℝ F).coord k)).smulRight
@@ -170,9 +178,10 @@ theorem chartZeroOrder_apply (D : (Π x : M, V x) → Π x : M, TangentSpace �
         A.tangentHom.coord i (D ((A.triv i).localFrame (finBasis ℝ F) k)) z := by
   simp [chartZeroOrder]
 
-/-- **Boundedness of the zeroth-order term.** If the zeroth-order term of `D` in chart `i` is
-continuous on the points of the chart target lying over the base set of the trivialization of chart
-`i`, it is bounded on the closure of the image of chart `i`, a compact subset of that set. -/
+/-- *Boundedness of the zeroth-order term.* If the zeroth-order term of {lean}`D` in chart {lean}`i`
+is continuous on the points of the chart target lying over the base set of the trivialization of
+chart {lean}`i`, it is bounded on the closure of the image of chart {lean}`i`, a compact subset of
+that set. -/
 theorem exists_norm_chartZeroOrder_apply_le_of_continuousOn
     {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x} {i : Fin A.n}
     (hc : ContinuousOn (A.chartZeroOrder D i)
@@ -193,10 +202,11 @@ variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V 𝓘(ℝ, E)]
   {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x}
   (L : (E →L[ℝ] F) →L[ℝ] E →L[ℝ] F)
 
-/-- Let `D` read in chart `i` at `z` as `L (d sᵢ) + Zᵢ sᵢ` for a continuous linear leading part `L`.
-On the image of chart `i`, the zeroth-order term of chart `i` applied to `v` is then the reading of
-`D` on the section reading as the constant `v` in the trivialization of chart `i`. In particular it
-does not depend on the basis of `F` used to define it. -/
+/-- Let {lean}`D` read in chart {lean}`i` at {lean}`z` as $`L(d s_i) + Z_i s_i` for a continuous
+linear leading part {lean}`L`. On the image of chart {lean}`i`, the zeroth-order term of chart
+{lean}`i` applied to {lean}`v` is then the reading of {lean}`D` on the section reading as the
+constant {lean}`v` in the trivialization of chart {lean}`i`. In particular it does not depend on the
+basis of {lean}`F` used to define it. -/
 theorem chartZeroOrder_apply_eq_coord_tangentHom_of_coord_tangentHom_eq {i : Fin A.n} {z : E}
     (hz : z ∈ A.image i)
     (hD : ∀ s : Π x, V x, MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, F))
@@ -211,11 +221,12 @@ theorem chartZeroOrder_apply_eq_coord_tangentHom_of_coord_tangentHom_eq {i : Fin
       (A.dom_subset_baseSet i (A.symm_mem_dom hz))),
     hc.fderiv_eq, fderiv_const_apply, map_zero, zero_add, A.coord_triv_symm v hz]
 
-/-- **Change of chart.** Let `D` read in charts `i` and `i'` as `L (d sᵢ) + Zᵢ sᵢ` for a continuous
-linear leading part `L`. On the overlap of the two charts, let `g` be the coordinate change of `V`
-from the trivialization of chart `i` to that of chart `i'`, read in chart `i'`, and let `τ` be the
-chart transition. The zeroth-order terms of `D` in the two charts are related by
-`L (d (g v)) + Z' (g v) = g ∘ Z v ∘ dτ`. -/
+/-- *Change of chart.* Let {lean}`D` read in charts {lean}`i` and {lean}`i'` as
+$`L(d s_i) + Z_i s_i` for a continuous linear leading part {lean}`L`. On the overlap of the two
+charts, let $`g` be the coordinate change of {lean}`V` from the trivialization of chart {lean}`i` to
+that of chart {lean}`i'`, read in chart {lean}`i'`, and let $`\tau` be the chart transition. The
+zeroth-order terms of {lean}`D` in the two charts are related by
+$`L(d(g(v))) + Z'(g(v)) = g \circ Z(v) \circ d\tau`. -/
 theorem map_fderiv_coordChangeL_add_chartZeroOrder {i i' : Fin A.n}
     (hD : ∀ ⦃z : E⦄, z ∈ A.image i → ∀ s : Π x, V x, MDifferentiableAt 𝓘(ℝ, E)
       (𝓘(ℝ, E).prod 𝓘(ℝ, F)) (fun x ↦ TotalSpace.mk' F x (s x)) ((A.chart i).symm z) →
@@ -258,11 +269,12 @@ variable [IsManifold 𝓘(ℝ, E) ∞ M] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)]
   {D : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x} {n : ℕ∞ω} [ENat.LEInfty n]
 
-/-- **Smoothness of the zeroth-order term.** Let `D` send sections of `V` to `V`-valued one-forms
-and let `u` be an open set such that `D` is `C^n` on the points of `u` in the chart source and the
-base set of the trivialization of chart `i`, sending sections which are `C^(n + 1)` there to `C^n`
-one-forms. Then the zeroth-order term of `D` in chart `i` is `C^n` on the points of the chart
-target lying over `u` and that base set. -/
+/-- *Smoothness of the zeroth-order term.* Let {lean}`D` send sections of {lean}`V` to
+{lean}`V`-valued one-forms and let {lean}`u` be an open set such that {lean}`D` is $`C^n` on the
+points of {lean}`u` in the chart source and the base set of the trivialization of chart {lean}`i`,
+sending sections which are $`C^{n + 1}` there to $`C^n` one-forms. Then the zeroth-order term of
+{lean}`D` in chart {lean}`i` is $`C^n` on the points of the chart target lying over {lean}`u` and
+that base set. -/
 theorem contDiffOn_chartZeroOrder_of_contMDiffCovariantDerivativeOn {u : Set M} (hu : IsOpen u)
     (i : Fin A.n)
     (hD : ContMDiffCovariantDerivativeOn F n D ((A.chart i).source ∩ ((A.triv i).baseSet ∩ u))) :
@@ -307,10 +319,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V 𝓘(ℝ, E)]
   {cov : (Π x : M, V x) → Π x : M, TangentSpace 𝓘(ℝ, E) x →L[ℝ] V x}
 
-/-- **The chart formula of a covariant derivative.** In chart `i` of a finite bundle atlas, a
-covariant derivative `∇` over the base set of the trivialization of chart `i` reads as the
-derivative of the reading of the section plus the zeroth-order term `chartZeroOrder`:
-`(∇ s)ᵢ = d sᵢ + Zᵢ sᵢ`. -/
+/-- *The chart formula of a covariant derivative.* In chart {lean}`i` of a finite bundle atlas, a
+covariant derivative $`\nabla` over the base set of the trivialization of chart {lean}`i` reads as
+the derivative of the reading of the section plus the zeroth-order term {name}`chartZeroOrder`:
+$`(\nabla s)_i = d s_i + Z_i s_i`. -/
 theorem coord_tangentHom_eq_fderiv_add_chartZeroOrder {A : FiniteBundleAtlas E M F V}
     {i : Fin A.n} (hcov : IsCovariantDerivativeOn F cov (A.triv i).baseSet) {z : E}
     (hz : z ∈ A.image i) {s : Π x, V x}
@@ -329,10 +341,10 @@ theorem coord_tangentHom_eq_fderiv_add_chartZeroOrder {A : FiniteBundleAtlas E M
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [(A.triv i).localFrameCoeff_eq_coeff hx, Basis.coord_apply, coord_def]
 
-/-- On the image of chart `i`, the zeroth-order term of a covariant derivative in chart `i` applied
-to `v` is the reading of the covariant derivative of the section reading as the constant `v` in the
-trivialization of chart `i`. In particular it does not depend on the basis of `F` used to define
-it. -/
+/-- On the image of chart {lean}`i`, the zeroth-order term of a covariant derivative in chart
+{lean}`i` applied to {lean}`v` is the reading of the covariant derivative of the section reading as
+the constant {lean}`v` in the trivialization of chart {lean}`i`. In particular it does not depend on
+the basis of {lean}`F` used to define it. -/
 theorem chartZeroOrder_apply_eq_coord_tangentHom {A : FiniteBundleAtlas E M F V} {i : Fin A.n}
     (hcov : IsCovariantDerivativeOn F cov (A.triv i).baseSet) {z : E} (hz : z ∈ A.image i)
     (v : F) :
@@ -341,10 +353,10 @@ theorem chartZeroOrder_apply_eq_coord_tangentHom {A : FiniteBundleAtlas E M F V}
     (ContinuousLinearMap.id ℝ (E →L[ℝ] F)) hz
     (fun _ hs ↦ hcov.coord_tangentHom_eq_fderiv_add_chartZeroOrder hz hs) v
 
-/-- **Change of chart.** On the overlap of charts `i` and `i'`, let `g` be the coordinate change of
-`V` from the trivialization of chart `i` to that of chart `i'`, read in chart `i'`, and let `τ` be
-the chart transition. The zeroth-order terms of a covariant derivative in the two charts are related
-by `d (g v) + Z' (g v) = g ∘ Z v ∘ dτ`. -/
+/-- *Change of chart.* On the overlap of charts {lean}`i` and {lean}`i'`, let $`g` be the coordinate
+change of {lean}`V` from the trivialization of chart {lean}`i` to that of chart {lean}`i'`, read in
+chart {lean}`i'`, and let $`\tau` be the chart transition. The zeroth-order terms of a covariant
+derivative in the two charts are related by $`d(g(v)) + Z'(g(v)) = g \circ Z(v) \circ d\tau`. -/
 theorem fderiv_coordChangeL_add_chartZeroOrder {A : FiniteBundleAtlas E M F V} {i i' : Fin A.n}
     (hcov : IsCovariantDerivativeOn F cov ((A.triv i).baseSet ∪ (A.triv i').baseSet)) {z : E}
     (hz : z ∈ A.overlap i i') (v : F) :
@@ -359,9 +371,10 @@ theorem fderiv_coordChangeL_add_chartZeroOrder {A : FiniteBundleAtlas E M F V} {
       hz hs) hz v
 
 omit [ContMDiffVectorBundle 1 F V 𝓘(ℝ, E)] in
-/-- **Smoothness of the zeroth-order term.** If a covariant derivative over the base set of the
-trivialization of chart `i` is `C^n` on `M`, its zeroth-order term in chart `i` is `C^n` on the open
-set of points of the chart target lying over that base set, which contains the chart image. -/
+/-- *Smoothness of the zeroth-order term.* If a covariant derivative over the base set of the
+trivialization of chart {lean}`i` is $`C^n` on {lean}`M`, its zeroth-order term in chart {lean}`i`
+is $`C^n` on the open set of points of the chart target lying over that base set, which contains the
+chart image. -/
 theorem contDiffOn_chartZeroOrder [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
     [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, E)] {n : ℕ∞ω} [ENat.LEInfty n]
     {A : FiniteBundleAtlas E M F V} {i : Fin A.n}

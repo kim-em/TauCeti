@@ -9,79 +9,86 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Topology.VectorBundle.FiniteDimensional
 public import TauCeti.Geometry.Manifold.VectorBundle.MaximalAtlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivializations from local frames, and trivial line bundles
 
-Let `V → B` be a `C^n` vector bundle whose model fibre `F` has a finite basis `b`. A `C^n` local
-frame `s` of `V` on an open set `U` (in the sense of Mathlib's `IsLocalFrameOn`) determines a
-linear trivialization over `U`: a vector `v ∈ V x` is sent to the vector of `F` having the same
-coordinates in `b` as `v` has in the frame `s · x`. This file constructs that trivialization and
-shows that it belongs to the maximal atlas of trivializations compatible with the `C^n` structure
-of `V`. Conversely, for a member `e` of that maximal atlas, the sections `x ↦ e.symm x (b i)` form a
-`C^n` local frame on its base set. So `V` admits a compatible trivialization over `U` exactly when
-it admits a `C^n` local frame on `U`.
+Let $`V \to B` be a $`C^n` vector bundle whose model fibre $`F` has a finite basis $`b`. A $`C^n`
+local frame $`s` of $`V` on an open set $`U` (in the sense of Mathlib's {name}`IsLocalFrameOn`)
+determines a linear trivialization over $`U`: a vector $`v \in V x` is sent to the vector of $`F`
+having the same coordinates in $`b` as $`v` has in the frame $`s \cdot x`. This file constructs that
+trivialization and shows that it belongs to the maximal atlas of trivializations compatible with the
+$`C^n` structure of $`V`. Conversely, for a member $`e` of that maximal atlas, the sections
+$`x \mapsto e_x^{-1}(b(i))` form a $`C^n` local frame on its base set. So $`V` admits a compatible
+trivialization over $`U` exactly when it admits a $`C^n` local frame on $`U`.
 
-Read in a trivialization `e'` of the bundle's atlas, the frame becomes a family of invertible
-operators of `F`, the coordinate change from the frame trivialization to `e'`. Its entries are the
-coordinates of the frame sections in `e'`, hence `C^n`, and its inverse is `C^n` because operator
+Read in a trivialization $`e'` of the bundle's atlas, the frame becomes a family of invertible
+operators of $`F`, the coordinate change from the frame trivialization to $`e'`. Its entries are the
+coordinates of the frame sections in $`e'`, hence $`C^n`, and its inverse is $`C^n` because operator
 inversion is smooth. This gives both the continuity needed to define the trivialization and its
-`C^n` compatibility with the atlas. The same construction for continuous local frames of a family
+$`C^n` compatibility with the atlas. The same construction for continuous local frames of a family
 of subspaces of a topological vector bundle, with the subspace topology, is
-`TauCeti.IsSubbundleFrameOn.trivialization`. Mathlib's `Bundle.Trivialization.localFrame`
-gives the converse direction for trivializations of the bundle's own atlas.
+{name (scope := "TauCeti.Topology.VectorBundle.Subbundle")}`TauCeti.IsSubbundleFrameOn.trivialization`.
+Mathlib's {name}`Bundle.Trivialization.localFrame` gives the converse direction for trivializations
+of the bundle's own atlas.
 
-The same operator detects local frames: `C^n` sections whose values at a point `x` form a basis of
-the fibre are, read in the trivialization at `x`, an operator family equal to the identity at `x`.
-It stays invertible near `x`, where the sections therefore still form a basis, so they are a `C^n`
-local frame on a neighbourhood of `x`.
+The same operator detects local frames: $`C^n` sections whose values at a point $`x` form a basis of
+the fibre are, read in the trivialization at $`x`, an operator family equal to the identity at $`x`.
+It stays invertible near $`x`, where the sections therefore still form a basis, so they are a $`C^n`
+local frame on a neighbourhood of $`x`.
 
-For a bundle of rank one a single section that vanishes nowhere on `U` is a local frame on `U`.
-Hence a line bundle admits a compatible trivialization over `U` exactly when it has a `C^n`
-section without zeros on `U`; with `U = univ`, it is trivial exactly when it has a nowhere-zero
-`C^n` section. Over the model `𝓘(ℂ, EB)` with `n = ∞`, the maximal atlas consists of the
-holomorphic trivializations of a holomorphic vector bundle, and this is the criterion that a
-holomorphic line bundle is holomorphically trivial exactly when it has a nowhere-vanishing
-holomorphic section.
+For a bundle of rank one a single section that vanishes nowhere on $`U` is a local frame on $`U`.
+Hence a line bundle admits a compatible trivialization over $`U` exactly when it has a $`C^n`
+section without zeros on $`U`; with $`U = \operatorname{univ}`, it is trivial exactly when it has a
+nowhere-zero $`C^n` section. Over the model $`\mathcal{I}(\mathbb{C}, EB)` with $`n = \infty`, the
+maximal atlas consists of the holomorphic trivializations of a holomorphic vector bundle, and this
+is the criterion that a holomorphic line bundle is holomorphically trivial exactly when it has a
+nowhere-vanishing holomorphic section.
 
 ## Main definitions
 
-* `IsLocalFrameOn.trivialization`: the trivialization over `U` defined by a local frame on an
-  open set `U` and a basis of the model fibre.
+* {forward}`IsLocalFrameOn.trivialization`: the trivialization over $`U` defined by a local frame on
+  an open set $`U` and a basis of the model fibre.
 
 ## Main results
 
-* `IsLocalFrameOn.contMDiffOn_coeff`: a Cᵐ section has Cᵐ coefficients in a Cⁿ frame, for m ≤ n.
-* `IsLocalFrameOn.exists_of_linearIndependent`: Cⁿ sections whose values at a point form a basis
-  of the fibre form a Cⁿ local frame on a neighbourhood of that point.
-* `IsLocalFrameOn.continuousOn_coeff_totalSpace`: the coefficients of a vector in a frame depend
-  continuously on the vector, as a point of the total space.
-* `IsLocalFrameOn.coeff_sum_smul`: the coefficients of a combination of frame vectors are its
-  coefficients.
-* `IsLocalFrameOn.trace_eq_sum_coeff`: for any local frame `s`, the trace of a fibre endomorphism
-  is the sum of its diagonal coefficients.
-* `IsLocalFrameOn.card_eq_finrank`: a frame has as many members as the dimension of the fibre.
-* `IsLocalFrameOn.of_linearIndependent_of_card_eq_finrank`: conversely, `C^n` sections which are
-  linearly independent at every point of `U` and as many as the dimension of the fibre form a
-  `C^n` local frame on `U`.
-* `IsLocalFrameOn.trivialization_mem_maximalAtlas`: the trivialization of a `C^n` local frame lies
-  in the maximal atlas of `C^n` trivializations.
-* `Bundle.Trivialization.isLocalFrameOn_symm_of_mem_maximalAtlas`: a member of the maximal atlas
-  carries the basis of the model fibre to a `C^n` local frame on its base set.
-* `ContMDiffVectorBundle.exists_trivialization_baseSet_eq_iff_exists_isLocalFrameOn`: a compatible
-  trivialization over an open set exists exactly when a `C^n` local frame on it does.
-* `IsLocalFrameOn.of_finrank_eq_one`: in a bundle of rank one, a section without zeros is a frame.
-* `ContMDiffVectorBundle.exists_trivialization_baseSet_eq_univ_iff_exists_ne_zero`: a line bundle
-  has a global compatible trivialization exactly when it has a nowhere-zero `C^n` section.
-* `ContMDiffVectorBundle.exists_trivialization_symm_apply_smul_eq_smul`: the trivialization given by
-  a section `σ` without zeros can be chosen so that its inverse sends `t • v` to `t • σ x`, for a
-  prescribed nonzero vector `v` of the model fibre.
+* {forward}`IsLocalFrameOn.contMDiffOn_coeff`: a Cᵐ section has Cᵐ coefficients in a Cⁿ frame, for m
+  ≤ n.
+* {forward}`IsLocalFrameOn.exists_of_linearIndependent`: Cⁿ sections whose values at a point form a
+  basis of the fibre form a Cⁿ local frame on a neighbourhood of that point.
+* {forward}`IsLocalFrameOn.continuousOn_coeff_totalSpace`: the coefficients of a vector in a frame
+  depend continuously on the vector, as a point of the total space.
+* {forward}`IsLocalFrameOn.coeff_sum_smul`: the coefficients of a combination of frame vectors are
+  its coefficients.
+* {forward}`IsLocalFrameOn.trace_eq_sum_coeff`: for any local frame $`s`, the trace of a fibre
+  endomorphism is the sum of its diagonal coefficients.
+* {forward}`IsLocalFrameOn.card_eq_finrank`: a frame has as many members as the dimension of the
+  fibre.
+* {forward}`IsLocalFrameOn.of_linearIndependent_of_card_eq_finrank`: conversely, $`C^n` sections
+  which are linearly independent at every point of $`U` and as many as the dimension of the fibre
+  form a $`C^n` local frame on $`U`.
+* {forward}`IsLocalFrameOn.trivialization_mem_maximalAtlas`: the trivialization of a $`C^n` local
+  frame lies in the maximal atlas of $`C^n` trivializations.
+* {forward}`Bundle.Trivialization.isLocalFrameOn_symm_of_mem_maximalAtlas`: a member of the maximal
+  atlas carries the basis of the model fibre to a $`C^n` local frame on its base set.
+* {forward}`ContMDiffVectorBundle.exists_trivialization_baseSet_eq_iff_exists_isLocalFrameOn`: a
+  compatible trivialization over an open set exists exactly when a $`C^n` local frame on it does.
+* {forward}`IsLocalFrameOn.of_finrank_eq_one`: in a bundle of rank one, a section without zeros is a
+  frame.
+* {forward}`ContMDiffVectorBundle.exists_trivialization_baseSet_eq_univ_iff_exists_ne_zero`: a line
+  bundle has a global compatible trivialization exactly when it has a nowhere-zero $`C^n` section.
+* {forward}`ContMDiffVectorBundle.exists_trivialization_symm_apply_smul_eq_smul`: the trivialization
+  given by a section $`\sigma` without zeros can be chosen so that its inverse sends $`t \cdot v` to
+  $`t \cdot \sigma x`, for a prescribed nonzero vector $`v` of the model fibre.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2
   (holomorphic vector bundles, local frames and trivializations).
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 10 (local frames and the local trivializations
   associated with them).
 -/
@@ -112,14 +119,14 @@ section Coordinates
 variable (hs : IsLocalFrameOn IB F n s U) (b : Basis ι 𝕜 F)
 
 open scoped Classical in
-/-- Over `U`, the linear map sending a vector of `V x` to the vector of `F` with the same
-coordinates in `b`; zero off `U`. -/
+/-- Over {lean}`U`, the linear map sending a vector of {lean}`V x` to the vector of {lean}`F` with
+the same coordinates in {lean}`b`; zero off {lean}`U`. -/
 private def coords (x : B) : V x →ₗ[𝕜] F :=
   if hx : x ∈ U then ((hs.toBasisAt hx).equiv b (Equiv.refl ι)).toLinearMap else 0
 
 open scoped Classical in
-/-- Over `U`, the linear map sending a vector of `F` to the vector of `V x` with the same
-coordinates in the frame; zero off `U`. -/
+/-- Over {lean}`U`, the linear map sending a vector of {lean}`F` to the vector of {lean}`V x` with
+the same coordinates in the frame; zero off {lean}`U`. -/
 private def vec (x : B) : F →ₗ[𝕜] V x :=
   if hx : x ∈ U then ((hs.toBasisAt hx).equiv b (Equiv.refl ι)).symm.toLinearMap else 0
 
@@ -140,8 +147,8 @@ private theorem coords_vec (hx : x ∈ U) (w : F) : hs.coords b x (hs.vec b x w)
   rw [vec_of_mem hs b hx, coords_of_mem hs b hx, LinearEquiv.apply_symm_apply]
 
 variable [Fintype ι] in
-/-- Over `U`, the vector with coordinates `b.repr w` in the frame is the corresponding linear
-combination of the frame sections. -/
+/-- Over {lean}`U`, the vector with coordinates {lean}`b.repr w` in the frame is the corresponding
+linear combination of the frame sections. -/
 private theorem vec_apply (hx : x ∈ U) (w : F) : hs.vec b x w = ∑ i, b.repr w i • s i x := by
   rw [vec_of_mem hs b hx, Basis.equiv_symm]
   conv_lhs => rw [← b.sum_repr w]
@@ -158,8 +165,9 @@ section Operator
 
 variable [Fintype ι] (s) (b : Basis ι 𝕜 F)
 
-/-- The frame `s` at `x`, read in a trivialization `e'`, as the operator of `F` sending `w` to the
-coordinates in `e'` of the combination of the frame with coefficients `b.repr w`. -/
+/-- The frame {lean}`s` at {lean}`x`, read in a trivialization {lean}`e'`, as the operator of
+{lean}`F` sending $`w` to the coordinates in {lean}`e'` of the combination of the frame with
+coefficients {lean}`b.repr` $`w`. -/
 private def frameOperator (e' : Trivialization F (π F V)) (x : B) : F →L[𝕜] F :=
   ∑ i, ContinuousLinearMap.smulRightL 𝕜 𝕜 𝕜 F F
     ((ContinuousLinearMap.proj i).comp (b.equivFunL : F →L[𝕜] ι → 𝕜)) (e' ⟨x, s i x⟩).2
@@ -179,8 +187,9 @@ private theorem frameOperator_vec (hx : x ∈ U) (hx' : x ∈ e'.baseSet) (w : F
     frameOperator s b e' x w = (e' ⟨x, hs.vec b x w⟩).2 := by
   rw [frameOperator_apply b e' hx', vec_apply hs b hx]
 
-/-- Over `U ∩ e'.baseSet`, the frame read in `e'` is invertible: it is the composite of the
-isomorphism of `F` onto `V x` given by the frame with the isomorphism `e'` of `V x` onto `F`. -/
+/-- Over {lean}`U ∩ e'.baseSet`, the frame read in {lean}`e'` is invertible: it is the composite of
+the isomorphism of {lean}`F` onto {lean}`V x` given by the frame with the isomorphism {lean}`e'` of
+{lean}`V x` onto {lean}`F`. -/
 private def frameEquiv (hx : x ∈ U) (hx' : x ∈ e'.baseSet) : F ≃L[𝕜] F :=
   have : FiniteDimensional 𝕜 F := .of_basis b
   (((hs.toBasisAt hx).equiv b (Equiv.refl ι)).symm.trans
@@ -201,8 +210,8 @@ private theorem frameOperator_coords (hx : x ∈ U) (hx' : x ∈ e'.baseSet) (v 
     frameOperator s b e' x (hs.coords b x v) = (e' ⟨x, v⟩).2 := by
   rw [frameOperator_vec b e' hs hx hx', vec_coords hs b hx]
 
-/-- Over `U ∩ e'.baseSet`, the coordinates of a vector in the frame are obtained from its
-coordinates in `e'` by inverting the frame read in `e'`. -/
+/-- Over {lean}`U ∩ e'.baseSet`, the coordinates of a vector in the frame are obtained from its
+coordinates in {lean}`e'` by inverting the frame read in {lean}`e'`. -/
 private theorem coords_eq_inverse (hx : x ∈ U) (hx' : x ∈ e'.baseSet) (v : V x) :
     hs.coords b x v = (frameOperator s b e' x).inverse (e' ⟨x, v⟩).2 := by
   rw [← frameOperator_coords b e' hs hx hx', ← coe_frameEquiv b e' hs hx hx',
@@ -264,9 +273,10 @@ private theorem continuousAt_vec {q : B × F} (hq : q.1 ∈ U) :
     ((hU.inter e'.open_baseSet).mem_nhds ⟨hq, hq'⟩)] with r hr
   exact frameOperator_vec b e' hs hr.1 hr.2 r.2
 
-/-- The trivialization of `V` over an open set `U` defined by a local frame `s` on `U` and a basis
-`b` of the model fibre: over `U`, a vector of `V x` is sent to the vector of `F` with the same
-coordinates in `b` as it has in the frame `s · x`. -/
+/-- The trivialization of {lean}`V` over an open set {lean}`U` defined by a local frame {lean}`s` on
+{lean}`U` and a basis {lean}`b` of the model fibre: over {lean}`U`, a vector of $`V x` is sent to
+the vector of {lean}`F` with the same coordinates in {lean}`b` as it has in the frame $`s \cdot x`.
+-/
 def trivialization : Trivialization F (π F V) where
   toFun p := (p.proj, hs.coords b p.proj p.snd)
   invFun q := TotalSpace.mk' F q.1 (hs.vec b q.1 q.2)
@@ -305,13 +315,14 @@ private theorem trivialization_symm_apply_eq (q : B × F) :
       TotalSpace.mk' F q.1 (hs.vec b q.1 q.2) :=
   (rfl)
 
-/-- Over `U`, the frame trivialization sends a vector to the vector of `F` with the same
-coordinates in `b` as it has in the frame. -/
+/-- Over {lean}`U`, the frame trivialization sends a vector to the vector of {lean}`F` with the same
+coordinates in {lean}`b` as it has in the frame. -/
 theorem trivialization_apply {x : B} (hx : x ∈ U) (v : V x) :
     hs.trivialization hU b ⟨x, v⟩ = (x, (hs.toBasisAt hx).equiv b (Equiv.refl ι) v) := by
   rw [trivialization_apply_eq, coords_of_mem hs b hx]
 
-/-- Over `U`, the frame trivialization sends the frame vector `s i x` to the basis vector `b i`. -/
+/-- Over {lean}`U`, the frame trivialization sends the frame vector {lean}`s i x` to the basis
+vector {lean}`b i`. -/
 @[simp]
 theorem trivialization_apply_frame {x : B} (hx : x ∈ U) (i : ι) :
     hs.trivialization hU b ⟨x, s i x⟩ = (x, b i) := by
@@ -319,8 +330,8 @@ theorem trivialization_apply_frame {x : B} (hx : x ∈ U) (i : ι) :
     Equiv.refl_apply]
 
 variable [Fintype ι] in
-/-- Over `U`, the inverse of the frame trivialization sends `w` to the combination of the frame
-with coefficients `b.repr w`. -/
+/-- Over {lean}`U`, the inverse of the frame trivialization sends {lean}`w` to the combination of
+the frame with coefficients {lean}`b.repr w`. -/
 @[simp]
 theorem trivialization_symm_apply {x : B} (hx : x ∈ U) (w : F) :
     (hs.trivialization hU b).symm x w = ∑ i, b.repr w i • s i x := by
@@ -332,8 +343,8 @@ instance isLinear_trivialization : (hs.trivialization hU b).IsLinear 𝕜 where
   linear x _ := (hs.coords b x).isLinear
 
 variable [Fintype ι] in
-/-- The coordinate change from the frame trivialization to a linear trivialization `e'` is the
-frame read in `e'`. -/
+/-- The coordinate change from the frame trivialization to a linear trivialization {lean}`e'` is the
+frame read in {lean}`e'`. -/
 private theorem coordChangeL_trivialization (e' : Trivialization F (π F V)) [e'.IsLinear 𝕜]
     {x : B} (hx : x ∈ U ∩ e'.baseSet) :
     ((hs.trivialization hU b).coordChangeL 𝕜 e' x : F →L[𝕜] F) = frameOperator s b e' x := by
@@ -341,8 +352,8 @@ private theorem coordChangeL_trivialization (e' : Trivialization F (π F V)) [e'
   rw [ContinuousLinearEquiv.coe_coe, Trivialization.coordChangeL_apply' _ _ hx,
     trivialization_symm_apply_eq, frameOperator_vec b e' hs hx.1 hx.2]
 
-/-- **Local frames give compatible trivializations.** The trivialization defined by a `C^n` local
-frame lies in the maximal atlas of trivializations compatible with the `C^n` structure of the
+/-- *Local frames give compatible trivializations.* The trivialization defined by a $`C^n` local
+frame lies in the maximal atlas of trivializations compatible with the $`C^n` structure of the
 bundle. -/
 theorem trivialization_mem_maximalAtlas [ContMDiffVectorBundle n F V IB] :
     (hs.trivialization hU b).toOpenPartialHomeomorph ∈
@@ -372,10 +383,10 @@ end Trivialization
 
 /-! ### Frames near a point -/
 
-/-- **Sections forming a basis at a point form a local frame near it.** Let `s` be a family of
-sections of a vector bundle with finite-dimensional model fibre, `C^n` on an open set `U`. If
-the values `s i x` form a basis of the fibre at a point `x ∈ U`, then `s` is a `C^n` local frame
-on an open neighbourhood of `x` contained in `U`. -/
+/-- *Sections forming a basis at a point form a local frame near it.* Let {lean}`s` be a family of
+sections of a vector bundle with finite-dimensional model fibre, $`C^n` on an open set {lean}`U`. If
+the values {lean}`fun i ↦ s i x` form a basis of the fibre at a point $`x \in U`, then {lean}`s` is
+a $`C^n` local frame on an open neighbourhood of {lean}`x` contained in {lean}`U`. -/
 theorem exists_of_linearIndependent [VectorBundle 𝕜 F V] [FiniteDimensional 𝕜 F] (hU : IsOpen U)
     (hs : ∀ i, ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s i x)) U)
     {x : B} (hx : x ∈ U) (hli : LinearIndependent 𝕜 (s · x))
@@ -420,8 +431,8 @@ theorem exists_of_linearIndependent [VectorBundle 𝕜 F V] [FiniteDimensional �
   · obtain ⟨c, hc⟩ := hbasis hy
     exact hc ▸ c.span_eq.ge
 
-/-- The coefficients of a `C^m` section in a `C^n` local frame on an open set are `C^m`,
-provided `m ≤ n`. -/
+/-- The coefficients of a $`C^m` section in a $`C^n` local frame on an open set are $`C^m`,
+provided $`m \le n`. -/
 theorem contMDiffOn_coeff [VectorBundle 𝕜 F V] [FiniteDimensional 𝕜 F]
     {m : ℕ∞ω} [ContMDiffVectorBundle m F V IB]
     (hs : IsLocalFrameOn IB F n s U) (hU : IsOpen U) (hm : m ≤ n) {σ : Π x, V x}
@@ -447,8 +458,8 @@ theorem contMDiffOn_coeff [VectorBundle 𝕜 F V] [FiniteDimensional 𝕜 F]
     rfl
   exact hcoord.congr heq (heq x hx)
 
-/-- The coefficients of a vector in a local frame on an open set `U` depend continuously on the
-vector, as a point of the total space over `U`. -/
+/-- The coefficients of a vector in a local frame on an open set {lean}`U` depend continuously on
+the vector, as a point of the total space over {lean}`U`. -/
 theorem continuousOn_coeff_totalSpace [VectorBundle 𝕜 F V] [FiniteDimensional 𝕜 F]
     (hs : IsLocalFrameOn IB F n s U) (hU : IsOpen U) (i : ι) :
     ContinuousOn (fun p : TotalSpace F V ↦ hs.coeff i p.proj p.snd) (π F V ⁻¹' U) := by
@@ -469,14 +480,15 @@ theorem continuousOn_coeff_totalSpace [VectorBundle 𝕜 F V] [FiniteDimensional
     heq (heq p hp)
 
 omit [CompleteSpace 𝕜] in
-/-- The coefficient `i` of the frame vector `s j x` is `1` if `j = i` and `0` otherwise. -/
+/-- The coefficient {lean}`i` of the frame vector {lean}`s j x` is $`1` if $`j = i` and $`0`
+otherwise. -/
 theorem coeff_apply_self [DecidableEq ι] (hs : IsLocalFrameOn IB F n s U) {x : B} (hx : x ∈ U)
     (i j : ι) : hs.coeff i x (s j x) = if j = i then 1 else 0 := by
   rw [hs.coeff_apply_of_mem hx (s j), ← hs.toBasisAt_coe hx, Basis.repr_self, Finsupp.single_apply,
     if_congr eq_comm rfl rfl]
 
 omit [CompleteSpace 𝕜] in
-/-- The coefficients of a combination `∑ j, c j • s j x` of frame vectors are `c`. -/
+/-- The coefficients of a combination {lean}`∑ j, c j • s j x` of frame vectors are {lean}`c`. -/
 theorem coeff_sum_smul [Fintype ι] (hs : IsLocalFrameOn IB F n s U) {x : B} (hx : x ∈ U)
     (c : ι → 𝕜) (i : ι) : hs.coeff i x (∑ j, c j • s j x) = c i := by
   classical
@@ -497,16 +509,16 @@ theorem trace_eq_sum_coeff [Fintype ι] (hs : IsLocalFrameOn IB F n s U) {x : B}
     (hs.coeff_apply_of_mem hx (FiberBundle.extend F (A (s i x))) i).symm
 
 omit [CompleteSpace 𝕜] in
-/-- A frame of a bundle with fibre `F` has as many members as the dimension of `F`. -/
+/-- A frame of a bundle with fibre {lean}`F` has as many members as the dimension of {lean}`F`. -/
 theorem card_eq_finrank [Fintype ι] [VectorBundle 𝕜 F V] (hs : IsLocalFrameOn IB F n s U)
     {x : B} (hx : x ∈ U) : Fintype.card ι = finrank 𝕜 F :=
   (finrank_eq_card_basis (hs.toBasisAt hx)).symm.trans (VectorBundle.finrank_eq 𝕜 F V x)
 
 omit [CompleteSpace 𝕜] in
-/-- **Pointwise independent sections of the right number form a frame.** Sections of a vector
-bundle with finite-dimensional model fibre `F`, `C^n` on `U` and linearly independent at every
-point of `U`, form a `C^n` local frame on `U` when there are `finrank F` of them. This is a
-converse of `IsLocalFrameOn.card_eq_finrank`. -/
+/-- *Pointwise independent sections of the right number form a frame.* Sections of a vector bundle
+with finite-dimensional model fibre {lean}`F`, $`C^n` on {lean}`U` and linearly independent at every
+point of {lean}`U`, form a $`C^n` local frame on {lean}`U` when there are {lean}`finrank F` of them.
+This is a converse of {name}`IsLocalFrameOn.card_eq_finrank`. -/
 theorem of_linearIndependent_of_card_eq_finrank [Fintype ι] [VectorBundle 𝕜 F V]
     [FiniteDimensional 𝕜 F] (hι : Fintype.card ι = finrank 𝕜 F)
     (hs : ∀ i, ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s i x)) U)
@@ -525,9 +537,9 @@ namespace Bundle.Trivialization
 
 variable [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V IB]
 
-/-- **Compatible trivializations give local frames.** A member `e` of the maximal atlas of `C^n`
-trivializations carries a basis `b` of the model fibre to the `C^n` local frame
-`x ↦ e.symm x (b i)` on its base set. -/
+/-- *Compatible trivializations give local frames.* A member {lean}`e` of the maximal atlas of
+$`C^n` trivializations carries a basis {lean}`b` of the model fibre to the $`C^n` local frame
+$`x \mapsto e_x^{-1}(b(i))` on its base set. -/
 theorem isLocalFrameOn_symm_of_mem_maximalAtlas (e : Trivialization F (π F V)) [e.IsLinear 𝕜]
     (he : e.toOpenPartialHomeomorph ∈
       (contMDiffFiberwiseLinear B F IB n).maximalAtlas (TotalSpace F V))
@@ -549,9 +561,9 @@ namespace ContMDiffVectorBundle
 
 variable [CompleteSpace 𝕜] [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V IB]
 
-/-- A `C^n` vector bundle whose model fibre has a finite basis indexed by `ι` admits a
-trivialization over an open set `U` in the maximal atlas of `C^n` trivializations exactly when it
-admits a `C^n` local frame on `U` indexed by `ι`. -/
+/-- A $`C^n` vector bundle whose model fibre has a finite basis indexed by {lean}`ι` admits a
+trivialization over an open set {lean}`U` in the maximal atlas of $`C^n` trivializations exactly
+when it admits a $`C^n` local frame on {lean}`U` indexed by {lean}`ι`. -/
 theorem exists_trivialization_baseSet_eq_iff_exists_isLocalFrameOn [Finite ι] (hU : IsOpen U)
     (b : Basis ι 𝕜 F) :
     (∃ (e : Trivialization F (π F V)) (_ : e.IsLinear 𝕜),
@@ -570,8 +582,8 @@ end ContMDiffVectorBundle
 
 variable [VectorBundle 𝕜 F V]
 
-/-- In a vector bundle of rank one, a `C^n` section without zeros on `U` is a `C^n` local frame
-on `U`, indexed by any type with a single element. -/
+/-- In a vector bundle of rank one, a $`C^n` section without zeros on {lean}`U` is a $`C^n` local
+frame on {lean}`U`, indexed by any type with a single element. -/
 theorem IsLocalFrameOn.of_finrank_eq_one [Unique ι] (hF : finrank 𝕜 F = 1) {σ : Π x, V x}
     (hσ : ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (σ x)) U)
     (hσ₀ : ∀ x ∈ U, σ x ≠ 0) :
@@ -590,8 +602,8 @@ namespace ContMDiffVectorBundle
 
 variable [CompleteSpace 𝕜] [ContMDiffVectorBundle n F V IB]
 
-/-- A `C^n` line bundle admits a trivialization over an open set `U` in the maximal atlas of `C^n`
-trivializations exactly when it has a `C^n` section without zeros on `U`. -/
+/-- A $`C^n` line bundle admits a trivialization over an open set {lean}`U` in the maximal atlas of
+$`C^n` trivializations exactly when it has a $`C^n` section without zeros on {lean}`U`. -/
 theorem exists_trivialization_baseSet_eq_iff_exists_ne_zero (hF : finrank 𝕜 F = 1)
     (hU : IsOpen U) :
     (∃ (e : Trivialization F (π F V)) (_ : e.IsLinear 𝕜),
@@ -606,9 +618,9 @@ theorem exists_trivialization_baseSet_eq_iff_exists_ne_zero (hF : finrank 𝕜 F
   · rintro ⟨σ, hσ, hσ₀⟩
     exact ⟨_, .of_finrank_eq_one hF hσ hσ₀⟩
 
-/-- A `C^n` section `σ` of a line bundle without zeros on an open set `U` and a nonzero vector `v`
-of the model fibre determine a linear trivialization over `U` in the maximal atlas of `C^n`
-trivializations, whose inverse sends `t • v` to `t • σ x`. -/
+/-- A $`C^n` section {lean}`σ` of a line bundle without zeros on an open set {lean}`U` and a nonzero
+vector {lean}`v` of the model fibre determine a linear trivialization over {lean}`U` in the maximal
+atlas of $`C^n` trivializations, whose inverse sends $`t \cdot v` to $`t \cdot \sigma x`. -/
 theorem exists_trivialization_symm_apply_smul_eq_smul (hF : finrank 𝕜 F = 1) (hU : IsOpen U)
     {v : F} (hv : v ≠ 0) {σ : Π x, V x}
     (hσ : ContMDiffOn IB (IB.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (σ x)) U)
@@ -624,11 +636,11 @@ theorem exists_trivialization_symm_apply_smul_eq_smul (hF : finrank 𝕜 F = 1) 
     hs.baseSet_trivialization hU b, fun x hx t ↦ ?_⟩
   simp [hs.trivialization_symm_apply hU b hx, ← hb]
 
-/-- **The trivial line bundle criterion.** A `C^n` line bundle has a trivialization over the whole
-base in the maximal atlas of `C^n` trivializations, that is, it is trivial as a `C^n` vector
-bundle, exactly when it has a `C^n` section that vanishes nowhere. For a holomorphic line bundle,
-over `𝓘(ℂ, EB)` with `n = ∞`, this says that it is holomorphically trivial exactly when it has a
-nowhere-vanishing holomorphic section. -/
+/-- *The trivial line bundle criterion.* A $`C^n` line bundle has a trivialization over the whole
+base in the maximal atlas of $`C^n` trivializations, that is, it is trivial as a $`C^n` vector
+bundle, exactly when it has a $`C^n` section that vanishes nowhere. For a holomorphic line bundle,
+over $`\mathcal{I}(\mathbb{C}, EB)` with $`n = \infty`, this says that it is holomorphically trivial
+exactly when it has a nowhere-vanishing holomorphic section. -/
 theorem exists_trivialization_baseSet_eq_univ_iff_exists_ne_zero (hF : finrank 𝕜 F = 1) :
     (∃ (e : Trivialization F (π F V)) (_ : e.IsLinear 𝕜),
         e.toOpenPartialHomeomorph ∈

@@ -9,26 +9,31 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 import Mathlib.Geometry.Manifold.Notation
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth scalar rescaling of vector bundles
 
-Multiplying a vector in a bundle by a smooth scalar preserves smoothness even when its base
-point varies. A nowhere-zero scalar function on the base therefore defines a diffeomorphism
-of the total space, with inverse given by reciprocal multiplication. This construction fixes
-the zero section and preserves the projection, without a choice of global trivialization.
-More generally, over a `𝕜`-charted base, scalar multiplication by `𝕜'`-valued maps along a normed
-field extension `𝕜 ⊆ 𝕜'` preserves `C^n` regularity and equips `C^n` sections with compatible
-`Module 𝕜'` and `IsScalarTower 𝕜 𝕜'` instances (`ContMDiffSection.instModuleOfNormedAlgebra`);
-multiplication by a differentiable `𝕜'`-valued map preserves differentiability
-(`MDifferentiableAt.smul_totalSpace`), in particular multiplication by a constant of `𝕜'`
-preserves differentiability of sections (`MDifferentiableAt.const_smul_section`); and multiplying
-the trivial line bundle by a `C^n` section `s`, `r ↦ r • s x`, is a `C^n` bundle map
-(`ContMDiffSection.contMDiff_toSpanSingleton_totalSpace`).
+Multiplying a vector in a bundle by a smooth scalar preserves smoothness even when its base point
+varies. A nowhere-zero scalar function on the base therefore defines a diffeomorphism of the total
+space, with inverse given by reciprocal multiplication. This construction fixes the zero section and
+preserves the projection, without a choice of global trivialization. More generally, over a
+$`\mathbb{k}`-charted base, scalar multiplication by $`\mathbb{k}'`-valued maps along a normed field
+extension $`\mathbb{k} \subseteq \mathbb{k}'` preserves $`C^n` regularity and equips $`C^n` sections
+with compatible {forward_lean}`Module 𝕜'` and {forward_lean}`IsScalarTower 𝕜 𝕜'` instances
+({forward}`ContMDiffSection.instModuleOfNormedAlgebra`); multiplication by a differentiable
+$`\mathbb{k}'`-valued map preserves differentiability
+({forward}`MDifferentiableAt.smul_totalSpace`), in particular multiplication by a constant of
+$`\mathbb{k}'` preserves differentiability of sections
+({forward}`MDifferentiableAt.const_smul_section`); and multiplying the trivial line bundle by a
+$`C^n` section $`s`, $`r \mapsto r \cdot s x`, is a $`C^n` bundle map
+({forward}`ContMDiffSection.contMDiff_toSpanSingleton_totalSpace`).
 
 For normal bundles, positive rescaling converts unit-radius fibre coordinates to a radius
 varying over the submanifold. It is the rescaling step in the variable-radius tubular
-neighbourhood construction of J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+neighbourhood construction of J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Theorem 6.24.
 -/
 
@@ -50,7 +55,7 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormed
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H' M]
 
-/-- Multiplying a bundle-valued map by a scalar-valued map preserves `C^n` regularity within
+/-- Multiplying a bundle-valued map by a scalar-valued map preserves $`C^n` regularity within
 a set at a point. The base point of the bundle-valued map may vary. -/
 theorem ContMDiffWithinAt.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace F V}
     {s : Set M} {x : M} (ha : ContMDiffWithinAt J 𝓘(𝕜, 𝕜') n a s x)
@@ -69,7 +74,7 @@ theorem ContMDiffWithinAt.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpac
   · exact (e.linear 𝕜' (mem_baseSet_trivializationAt F V (g x).proj)).map_smul
       (a x) (g x).snd
 
-/-- Multiplying a bundle-valued map by a scalar-valued map preserves `C^n` regularity at
+/-- Multiplying a bundle-valued map by a scalar-valued map preserves $`C^n` regularity at
 a point, with the base point of the vector allowed to vary. -/
 theorem ContMDiffAt.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace F V} {x : M}
     (ha : ContMDiffAt J 𝓘(𝕜, 𝕜') n a x)
@@ -78,7 +83,7 @@ theorem ContMDiffAt.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace F V}
       (fun y => (⟨(g y).proj, a y • (g y).snd⟩ : TotalSpace F V)) x :=
   contMDiffWithinAt_univ.mp (ha.contMDiffWithinAt.smul_totalSpace hg.contMDiffWithinAt)
 
-/-- Multiplying a bundle-valued map by a scalar-valued map preserves `C^n` regularity
+/-- Multiplying a bundle-valued map by a scalar-valued map preserves $`C^n` regularity
 on a set. -/
 theorem ContMDiffOn.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace F V} {s : Set M}
     (ha : ContMDiffOn J 𝓘(𝕜, 𝕜') n a s) (hg : ContMDiffOn J (I.prod 𝓘(𝕜, F)) n g s) :
@@ -86,7 +91,7 @@ theorem ContMDiffOn.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace F V}
       (fun y => (⟨(g y).proj, a y • (g y).snd⟩ : TotalSpace F V)) s :=
   fun x hx => (ha x hx).smul_totalSpace (hg x hx)
 
-/-- Multiplying a bundle-valued map by a scalar-valued map preserves `C^n` regularity. -/
+/-- Multiplying a bundle-valued map by a scalar-valued map preserves $`C^n` regularity. -/
 theorem ContMDiff.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace F V}
     (ha : ContMDiff J 𝓘(𝕜, 𝕜') n a) (hg : ContMDiff J (I.prod 𝓘(𝕜, F)) n g) :
     ContMDiff J (I.prod 𝓘(𝕜, F)) n
@@ -139,15 +144,15 @@ theorem MDifferentiable.smul_totalSpace {a : M → 𝕜'} {g : M → TotalSpace 
       (fun y => (⟨(g y).proj, a y • (g y).snd⟩ : TotalSpace F V)) :=
   fun x => (ha x).smul_totalSpace (hg x)
 
-/-- Multiplying a section of a `𝕜'`-linear vector bundle by a constant of `𝕜'` preserves
-differentiability at a point, where differentiability is taken over `𝕜`. -/
+/-- Multiplying a section of a {lean}`𝕜'`-linear vector bundle by a constant of {lean}`𝕜'` preserves
+differentiability at a point, where differentiability is taken over {lean}`𝕜`. -/
 theorem MDifferentiableAt.const_smul_section {σ : Π b, V b} {x : B} (hσ : MDiffAt (T% σ) x)
     (c : 𝕜') : MDiffAt (T% (c • σ)) x :=
   mdifferentiableAt_const.smul_totalSpace hσ
 
 namespace TauCeti
 
-/-- A nowhere-zero `C^n` scalar function on the base rescales each fibre by a `C^n`
+/-- A nowhere-zero $`C^n` scalar function on the base rescales each fibre by a $`C^n`
 diffeomorphism of the total space. Its inverse multiplies by the reciprocal scalar. -/
 def vectorBundleScalarDiffeomorph (a : B → 𝕜') (ha : ContMDiff I 𝓘(𝕜, 𝕜') n a)
     (ha0 : ∀ b, a b ≠ 0) :
@@ -251,17 +256,18 @@ end TauCeti
 
 namespace ContMDiffSection
 
-/-- Low-priority `SMul 𝕜'` instance on `C^n` sections of a `𝕜'`-linear vector bundle over a
-`𝕜`-charted base; when `𝕜' = 𝕜`, `ContMDiffSection.instSMul` takes precedence and is definitionally
-equal to this action. -/
+/-- Low-priority {lean}`SMul 𝕜'` instance on $`C^n` sections of a {lean}`𝕜'`-linear vector bundle
+over a {lean}`𝕜`-charted base; when $`\mathbb{k}' = \mathbb{k}`, {name}`ContMDiffSection.instSMul`
+takes precedence and is definitionally equal to this action. -/
 noncomputable instance (priority := low) instSMulOfNormedAlgebra : SMul 𝕜' Cₛ^n⟮I; F, V⟯ :=
   ⟨fun c s => ⟨c • ⇑s, (contMDiff_const (c := c)).smul_totalSpace s.contMDiff⟩⟩
 
 @[simp] theorem coe_smul_of_normedAlgebra (c : 𝕜') (s : Cₛ^n⟮I; F, V⟯) :
     ⇑(c • s : Cₛ^n⟮I; F, V⟯) = c • ⇑s := (rfl)
 
-/-- **Multiplying by a section is a bundle map.** For a `C^n` section `s` of `V`, the fibre maps
-`r ↦ r • s x` form a `C^n` bundle map from the trivial line bundle to `V`. -/
+/-- *Multiplying by a section is a bundle map.* For a $`C^n` section {lean}`s` of {lean}`V`, the
+fibre maps $`r \mapsto r \cdot s x` form a $`C^n` bundle map from the trivial line bundle to
+{lean}`V`. -/
 theorem contMDiff_toSpanSingleton_totalSpace (s : Cₛ^n⟮I; F, V⟯) :
     ContMDiff (I.prod 𝓘(𝕜, 𝕜')) (I.prod 𝓘(𝕜, F)) n
       (fun p : TotalSpace 𝕜' (Trivial B 𝕜') ↦
@@ -273,8 +279,9 @@ variable {W : B → Type*} [∀ x, TopologicalSpace (W x)] [TopologicalSpace (To
   [FiberBundle F W] [∀ x, AddCommGroup (W x)] [∀ x, Module 𝕜 (W x)] [∀ x, Module 𝕜' (W x)]
   [VectorBundle 𝕜 F W] [VectorBundle 𝕜' F W]
 
-/-- Low-priority `Module 𝕜'` instance on `C^n` sections of a vector bundle carrying compatible `𝕜`-
-and `𝕜'`-vector-bundle structures (in particular `𝕜 = ℝ`, `𝕜' = ℂ`). -/
+/-- Low-priority {lean}`Module 𝕜'` instance on $`C^n` sections of a vector bundle carrying
+compatible {lean}`𝕜`- and {lean}`𝕜'`-vector-bundle structures (in particular
+$`\mathbb{k} = \mathbb{R}`, $`\mathbb{k}' = \mathbb{C}`). -/
 noncomputable instance (priority := low) instModuleOfNormedAlgebra : Module 𝕜' Cₛ^n⟮I; F, W⟯ :=
   coe_injective.module 𝕜' (coeAddHom I F n W) coe_smul_of_normedAlgebra
 

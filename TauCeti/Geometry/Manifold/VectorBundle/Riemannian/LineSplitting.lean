@@ -9,33 +9,38 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.OrthogonalComple
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 import TauCeti.Geometry.Manifold.ContMDiff.Sqrt
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting a complex bundle into a trivial bundle and a line bundle
 
-Over a compact Hausdorff boundaryless manifold of real dimension less than four, a smooth
-complex bundle `V` of finite complex rank `n + 1` with a smooth Hermitian metric has `n` pointwise
+Over a compact Hausdorff boundaryless manifold of real dimension less than four, a smooth complex
+bundle $`V` of finite complex rank $`n + 1` with a smooth Hermitian metric has $`n` pointwise
 orthonormal smooth sections
-(`Bundle.ContMDiffRiemannianMetric.exists_orthonormal_contMDiffSection_of_finrank_lt`): the
+({forward}`Bundle.ContMDiffRiemannianMetric.exists_orthonormal_contMDiffSection_of_finrank_lt`): the
 complement of the sections chosen so far is a smooth complex bundle of real rank at least four, so
 it has a nowhere-zero smooth section
-(`TauCeti.exists_contMDiffSection_forall_ne_zero_of_finrank_lt`), which is normalized and appended.
-Their orthogonal complement `L`
-(`Bundle.ContMDiffRiemannianMetric.orthogonalSpanFamily`) is a smooth complex line subbundle and
-`V ≅ (B × ℂⁿ) ⊕ L` (`TauCeti.exists_trivialProdLineSubbundle_diffeomorph`), by the splitting
-`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph` of
-`Riemannian/OrthogonalComplement.lean`. This is the splitting step of the proof of the Riemann–Roch
-theorem for Cauchy–Riemann operators over a closed surface.
+({name}`TauCeti.exists_contMDiffSection_forall_ne_zero_of_finrank_lt`), which is normalized and
+appended. Their orthogonal complement $`L`
+({name}`Bundle.ContMDiffRiemannianMetric.orthogonalSpanFamily`) is a smooth complex line subbundle
+and $`V \cong (B \times \mathbb{C}^n) \oplus L`
+({forward}`TauCeti.exists_trivialProdLineSubbundle_diffeomorph`), by the splitting
+{name}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph` of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.OrthogonalComplement`. This is the
+splitting step of the proof of the Riemann–Roch theorem for Cauchy–Riemann operators over a closed
+surface.
 
-The model space `X` of the base is not assumed finite-dimensional: a nonempty compact Hausdorff
+The model space $`X` of the base is not assumed finite-dimensional: a nonempty compact Hausdorff
 manifold is locally compact, which forces this, and over the empty base the statements are vacuous.
-The dimension bounds are stated with `finrank ℝ X`.
+The dimension bounds are stated with $`\operatorname{finrank}(\mathbb{R}, X)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   proof of Theorem C.1.10.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Lemma 10.32.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Lemma 10.32.
 -/
 
 public noncomputable section
@@ -61,10 +66,10 @@ variable [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, X)]
 namespace Bundle.ContMDiffRiemannianMetric
 
 omit [∀ x, ContinuousSMul ℝ (V x)] in
-/-- **Orthonormal smooth sections.** Let `V` be a smooth Hermitian bundle with
-`finrank ℂ F = k + r` (hence of finite complex rank `k + r` whenever `k > 0`) over a compact
-Hausdorff boundaryless manifold of real dimension less than `2 (r + 1)`. Then `V` has `k`
-smooth sections that are orthonormal at every point. -/
+/-- *Orthonormal smooth sections.* Let {lean}`V` be a smooth Hermitian bundle with
+{lean}`finrank ℂ F = k + r` (hence of finite complex rank $`k + r` whenever $`k > 0`) over a compact
+Hausdorff boundaryless manifold of real dimension less than $`2 (r + 1)`. Then {lean}`V` has
+{lean}`k` smooth sections that are orthonormal at every point. -/
 theorem exists_orthonormal_contMDiffSection_of_finrank_lt [∀ x, ContinuousConstSMul ℂ (V x)]
     (g : ContMDiffRiemannianMetric 𝓘(ℝ, X) ∞ F V)
     (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)
@@ -129,12 +134,13 @@ end Bundle.ContMDiffRiemannianMetric
 
 namespace TauCeti
 
-/-- **Splitting off a trivial bundle.** A smooth complex vector bundle `V` of finite complex rank
-`n + 1` over a compact Hausdorff boundaryless manifold of real dimension less than four, in
-particular over a closed surface, has a smooth Hermitian metric `g` and `n` pointwise orthonormal
-smooth sections `s` whose orthogonal complement `L = s^⊥` is a smooth complex line subbundle, and
-`V ≅ (B × ℂⁿ) ⊕ L` as smooth bundles, by `(x, c, w) ↦ ∑ i, c i • s i x + w`
-(`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph`). -/
+/-- *Splitting off a trivial bundle.* A smooth complex vector bundle {lean}`V` of finite complex
+rank $`n + 1` over a compact Hausdorff boundaryless manifold of real dimension less than four, in
+particular over a closed surface, has a smooth Hermitian metric $`g` and {lean}`n` pointwise
+orthonormal smooth sections $`s` whose orthogonal complement $`L = s^{\perp}` is a smooth complex
+line subbundle, and $`V \cong (B \times \mathbb{C}^n) \oplus L` as smooth bundles, by
+$`(x, c, w) \mapsto \sum_i c_i \cdot s_i(x) + w`
+({name}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph`). -/
 theorem exists_trivialProdLineSubbundle_diffeomorph [∀ x, ContinuousConstSMul ℂ (V x)] {n : ℕ}
     (hn : finrank ℂ F = n + 1) (hdim : finrank ℝ X < 4) :
     ∃ (g : ContMDiffRiemannianMetric 𝓘(ℝ, X) ∞ F V)

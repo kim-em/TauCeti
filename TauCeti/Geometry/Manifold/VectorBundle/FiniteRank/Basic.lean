@@ -10,45 +10,57 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CoordinateHom
 public import TauCeti.Geometry.Manifold.VectorBundle.Core.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth local fibre coordinates and intertwining maps of finite-rank bundle cores
 
-For a point-indexed finite-rank vector-bundle core `E : FiniteRankBundleCore 𝕜 B` over a charted
-space `B`, the preferred trivialization at a base point `x` is the chart `E.core.localTriv x`
-(`FiniteRankBundleCore.trivializationAt_core`). Consequently, the fibre coordinate in
-`E.core.localTriv p₀.proj` is `C^n` at every total-space point `p₀`
-(`FiniteRankBundleCore.contMDiffAt_localTriv_snd`), without any smoothness hypothesis on the base
-atlas or on the transition functions of `E`.
+For a point-indexed finite-rank vector-bundle core $`E`
+({name (full := TauCeti.FiniteRankBundleCore)}`FiniteRankBundleCore`) over a field $`\mathbb{k}`
+and a charted space $`B`, the preferred trivialization at a base point $`x` is the chart
+{name}`VectorBundleCore.localTriv` of the underlying core of $`E` at $`x`
+({name (full := TauCeti.FiniteRankBundleCore.trivializationAt_core)}`FiniteRankBundleCore.trivializationAt_core`).
+Consequently, the fibre coordinate in the chart {name}`VectorBundleCore.localTriv` of the
+underlying core of $`E` at the projection of $`p_0` is $`C^n` at every total-space point $`p_0`
+({forward (full := TauCeti.FiniteRankBundleCore.contMDiffAt_localTriv_snd)}`FiniteRankBundleCore.contMDiffAt_localTriv_snd`),
+without any smoothness hypothesis on the base atlas or on the transition functions of $`E`.
 
-This file provides general `C^n` criteria for morphisms and bundle maps whose local coordinates are
+This file provides general $`C^n` criteria for morphisms and bundle maps whose local coordinates are
 intertwined by a fixed continuous linear map:
 
-* `FiniteRankBundleCore.contMDiff_of_localTriv_snd`,
-  `FiniteRankBundleCore.contMDiff_of_trivializationAt_snd`, and
-  `FiniteRankBundleCore.contMDiff_totalSpaceMap_of_coordChange` establish `C^n` regularity on total
-  spaces without `C^n` assumptions on the cores;
-* `FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_coordChange_comp` and
-  `FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_comp_coordChange` establish `C^n`
-  regularity of chart operators when the target or source core is `C^n`;
-* `FiniteRankBundleCore.contMDiff_totalSpaceMap_iff_inChartCoordinates` shows that a bundle map
-  between `C^n` cores has a `C^n` total-space map if and only if every chart operator is `C^n`,
-  without completeness of `𝕜`, and `FiniteRankBundleCore.isoToDiffeomorph` turns an isomorphism
-  with `C^n` forward and inverse total-space maps into a `C^n` diffeomorphism;
-* `FiniteRankBundleCore.isContMDiff_trivial`,
-  `FiniteRankBundleCore.contMDiff_totalSpaceMap_constHom`,
-  `FiniteRankBundleCore.constIsoDiffeomorph`, and
-  `FiniteRankBundleCore.contMDiff_totalSpaceMap_isoTrivialOfCoordChangeEqId_hom` show that trivial
-  cores are `C^n` and that constant intertwining maps and identity-transition trivializations
-  induce `C^n` maps and diffeomorphisms of total spaces without completeness assumptions on the
-  scalar field;
-* `FiniteRankBundleCore.isContMDiff_ofBundle` shows that the point-indexed coordinate core
-  `FiniteRankBundleCore.ofBundle 𝕜 r E` of a `C^n` vector bundle with model fibre `Fin r → 𝕜` is
-  `C^n`.
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_of_localTriv_snd)}`FiniteRankBundleCore.contMDiff_of_localTriv_snd`,
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_of_trivializationAt_snd)}`FiniteRankBundleCore.contMDiff_of_trivializationAt_snd`,
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_of_coordChange)}`FiniteRankBundleCore.contMDiff_totalSpaceMap_of_coordChange`
+  establish $`C^n` regularity on total spaces without $`C^n` assumptions on the cores;
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_coordChange_comp)}`FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_coordChange_comp`
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_comp_coordChange)}`FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_comp_coordChange`
+  establish $`C^n` regularity of chart operators when the target or source core is $`C^n`;
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_iff_inChartCoordinates)}`FiniteRankBundleCore.contMDiff_totalSpaceMap_iff_inChartCoordinates`
+  shows that a bundle map between $`C^n` cores has a $`C^n` total-space map if and only if every
+  chart operator is $`C^n`, without completeness of $`\mathbb{k}`, and
+  {forward (full := TauCeti.FiniteRankBundleCore.isoToDiffeomorph)}`FiniteRankBundleCore.isoToDiffeomorph`
+  turns an isomorphism with $`C^n` forward and inverse total-space maps into a $`C^n`
+  diffeomorphism;
+* {forward (full := TauCeti.FiniteRankBundleCore.isContMDiff_trivial)}`FiniteRankBundleCore.isContMDiff_trivial`,
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_constHom)}`FiniteRankBundleCore.contMDiff_totalSpaceMap_constHom`,
+  {forward (full := TauCeti.FiniteRankBundleCore.constIsoDiffeomorph)}`FiniteRankBundleCore.constIsoDiffeomorph`,
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_isoTrivialOfCoordChangeEqId_hom)}`FiniteRankBundleCore.contMDiff_totalSpaceMap_isoTrivialOfCoordChangeEqId_hom`
+  show that trivial cores are $`C^n` and that constant intertwining maps and identity-transition
+  trivializations induce $`C^n` maps and diffeomorphisms of total spaces without completeness
+  assumptions on the scalar field;
+* {forward (full := TauCeti.FiniteRankBundleCore.isContMDiff_ofBundle)}`FiniteRankBundleCore.isContMDiff_ofBundle`
+  shows that the point-indexed coordinate core
+  {name (full := TauCeti.FiniteRankBundleCore.ofBundle)}`FiniteRankBundleCore.ofBundle` of a $`C^n`
+  vector bundle $`E` with model fibre {forward_lean}`Fin r → 𝕜` is $`C^n`.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
 -/
 
 public section
@@ -62,18 +74,18 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   [TopologicalSpace HB] [ChartedSpace HB B] {I : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
 
-/-- For any point-indexed finite-rank core `E`, the fibre coordinate in the chart at `p₀.proj` is
-`C^n` at `p₀`. -/
+/-- For any point-indexed finite-rank core {lean}`E`, the fibre coordinate in the chart at
+{lean}`p₀.proj` is $`C^n` at {lean}`p₀`. -/
 theorem contMDiffAt_localTriv_snd (E : FiniteRankBundleCore 𝕜 B) (p₀ : E.core.TotalSpace) :
     ContMDiffAt (I.prod 𝓘(𝕜, Fin E.rank → 𝕜)) 𝓘(𝕜, Fin E.rank → 𝕜) n
       (fun p : E.core.TotalSpace ↦ (E.core.localTriv p₀.proj p).2) p₀ := by
   simpa only [E.trivializationAt_core] using
     p₀.contMDiffAt_trivializationAt_snd (IB := I) (n := n)
 
-/-- A map from `E.core.TotalSpace` into the total space of a fibre bundle `V` covering the
-identity of `B` whose fibre coordinate in every preferred trivialization is a fixed continuous
-linear map `L` of the chart coordinate in `E` is `C^n`, without any smoothness hypothesis on the
-base or transition functions. -/
+/-- A map from {lean}`E.core.TotalSpace` into the total space of a fibre bundle {lean}`V` covering
+the identity of {lean}`B` whose fibre coordinate in every preferred trivialization is a fixed
+continuous linear map {lean}`L` of the chart coordinate in {lean}`E` is $`C^n`, without any
+smoothness hypothesis on the base or transition functions. -/
 theorem contMDiff_of_localTriv_snd {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {V : B → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
     [FiberBundle F V] (E : FiniteRankBundleCore 𝕜 B) (f : E.core.TotalSpace → TotalSpace F V)
@@ -87,10 +99,10 @@ theorem contMDiff_of_localTriv_snd {F : Type*} [NormedAddCommGroup F] [NormedSpa
   exact (L.contDiff.comp_contMDiffAt (E.contMDiffAt_localTriv_snd p₀)).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun p ↦ hL p₀.proj p)
 
-/-- A map from the total space of a fibre bundle `V` into `E.core.TotalSpace` covering the
-identity of `B` whose chart coordinate in `E` at every base point is a fixed continuous linear
-map `L` of the fibre coordinate in the preferred trivialization of `V` is `C^n`, without any
-smoothness hypothesis on the base or transition functions. -/
+/-- A map from the total space of a fibre bundle {lean}`V` into {lean}`E.core.TotalSpace` covering
+the identity of {lean}`B` whose chart coordinate in {lean}`E` at every base point is a fixed
+continuous linear map {lean}`L` of the fibre coordinate in the preferred trivialization of {lean}`V`
+is $`C^n`, without any smoothness hypothesis on the base or transition functions. -/
 theorem contMDiff_of_trivializationAt_snd {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {V : B → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
     [FiberBundle F V] (E : FiniteRankBundleCore 𝕜 B) (f : TotalSpace F V → E.core.TotalSpace)
@@ -105,9 +117,9 @@ theorem contMDiff_of_trivializationAt_snd {F : Type*} [NormedAddCommGroup F] [No
     (p₀.contMDiffAt_trivializationAt_snd (IB := I) (n := n))).congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun p ↦ hL p₀.proj p)
 
-/-- A morphism `a : E ⟶ E'` of point-indexed finite-rank cores whose fibre maps intertwine the
-point-to-chart transitions with a fixed continuous linear map `L` glues to a `C^n` map of total
-spaces, without any smoothness assumption on the base or on the cores. -/
+/-- A morphism $`a : E \longrightarrow E'` of point-indexed finite-rank cores whose fibre maps
+intertwine the point-to-chart transitions with a fixed continuous linear map {lean}`L` glues to a
+$`C^n` map of total spaces, without any smoothness assumption on the base or on the cores. -/
 theorem contMDiff_totalSpaceMap_of_coordChange {E E' : FiniteRankBundleCore 𝕜 B} (a : E ⟶ E')
     (L : (Fin E.rank → 𝕜) →L[𝕜] (Fin E'.rank → 𝕜))
     (hL : ∀ x b v, E'.core.coordChange x b x (a.fiberMap x v) = L (E.core.coordChange x b x v)) :
@@ -118,9 +130,10 @@ theorem contMDiff_totalSpaceMap_of_coordChange {E E' : FiniteRankBundleCore 𝕜
   simp only [CoordinateHom.totalSpaceMap_mk, localTriv_apply, E.indexAt_eq, E'.indexAt_eq]
   exact hL x b v
 
-/-- If `E.core.baseSet i ⊆ E'.core.baseSet i`, `E'` is a `C^n` core, and `a : E ⟶ E'` intertwines
-the transitions from `i` to each point `x` with a fixed continuous linear map `L`, then the
-`(i, j)` chart operator of `a` is `C^n` on `E.core.baseSet i ∩ E'.core.baseSet j`. -/
+/-- If {lean}`E.core.baseSet i ⊆ E'.core.baseSet i`, {lean}`E'` is a $`C^n` core, and
+$`a : E \longrightarrow E'` intertwines the transitions from {lean}`i` to each point {lean}`x` with
+a fixed continuous linear map {lean}`L`, then the $`(i, j)` chart operator of {lean}`a` is $`C^n` on
+{lean}`E.core.baseSet i ∩ E'.core.baseSet j`. -/
 theorem contMDiffOn_inChartCoordinates_of_coordChange_comp {E E' : FiniteRankBundleCore 𝕜 B}
     [E'.core.IsContMDiff I n] (a : E ⟶ E') {i j : B}
     (hbase : E.core.baseSet i ⊆ E'.core.baseSet i)
@@ -139,9 +152,10 @@ theorem contMDiffOn_inChartCoordinates_of_coordChange_comp {E E' : FiniteRankBun
   rw [inChartCoordinates_core_apply, hL x hx v, ContinuousLinearMap.comp_apply]
   exact E'.core.coordChange_comp i x j x ⟨⟨hbase hx.1, E'.mem_baseSet_self x⟩, hx.2⟩ (L v)
 
-/-- If `E'.core.baseSet j ⊆ E.core.baseSet j`, `E` is a `C^n` core, and `a : E ⟶ E'` intertwines
-the transitions from each point `x` to `j` with a fixed continuous linear map `L`, then the
-`(i, j)` chart operator of `a` is `C^n` on `E.core.baseSet i ∩ E'.core.baseSet j`. -/
+/-- If {lean}`E'.core.baseSet j ⊆ E.core.baseSet j`, {lean}`E` is a $`C^n` core, and
+$`a : E \longrightarrow E'` intertwines the transitions from each point {lean}`x` to {lean}`j` with
+a fixed continuous linear map {lean}`L`, then the $`(i, j)` chart operator of {lean}`a` is $`C^n` on
+{lean}`E.core.baseSet i ∩ E'.core.baseSet j`. -/
 theorem contMDiffOn_inChartCoordinates_of_comp_coordChange {E E' : FiniteRankBundleCore 𝕜 B}
     [E.core.IsContMDiff I n] (a : E ⟶ E') {i j : B}
     (hbase : E'.core.baseSet j ⊆ E.core.baseSet j)
@@ -164,10 +178,11 @@ theorem contMDiffOn_inChartCoordinates_of_comp_coordChange {E E' : FiniteRankBun
 instance isContMDiff_trivial (r : ℕ) : (trivial 𝕜 B r).core.IsContMDiff I n where
   contMDiffOn_coordChange _ _ := contMDiffOn_const
 
-/-- **The finite-rank coordinate core of a `C^n` vector bundle is `C^n`.** For a bundle with model
-fibre `Fin r → 𝕜`, this is `TauCeti.isContMDiff_pointIndexedCore` for its presentation
-`FiniteRankBundleCore.ofBundle 𝕜 r E`; it makes the operations on finite-rank cores, such as
-`FiniteRankBundleCore.det`, available as `C^n` cores. -/
+/-- *The finite-rank coordinate core of a $`C^n` vector bundle is $`C^n`.* For a bundle with model
+fibre {lean}`Fin r → 𝕜`, this is {name}`TauCeti.isContMDiff_pointIndexedCore` for its presentation
+{lean}`FiniteRankBundleCore.ofBundle 𝕜 r E`; it makes the operations on finite-rank cores, such as
+{name (scope := "TauCeti.Topology.VectorBundle.FiniteRank.ExteriorPower")}`TauCeti.FiniteRankBundleCore.det`,
+available as $`C^n` cores. -/
 instance isContMDiff_ofBundle {r : ℕ} {E : B → Type*}
     [∀ x, AddCommMonoid (E x)] [∀ x, Module 𝕜 (E x)] [∀ x, TopologicalSpace (E x)]
     [TopologicalSpace (TotalSpace (Fin r → 𝕜) E)] [FiberBundle (Fin r → 𝕜) E]
@@ -254,8 +269,8 @@ theorem coe_constIsoDiffeomorph_symm
     ⇑(constIsoDiffeomorph (I := I) (n := n) hbase e he).symm =
       (constIso (fun i ↦ (hbase i).le) e he).inv.totalSpaceMap := (rfl)
 
-/-- For a morphism between `C^n` finite-rank cores, `C^n` regularity of the glued total-space map
-implies `C^n` regularity of every chart operator, without completeness of the scalar field. -/
+/-- For a morphism between $`C^n` finite-rank cores, $`C^n` regularity of the glued total-space map
+implies $`C^n` regularity of every chart operator, without completeness of the scalar field. -/
 theorem contMDiffOn_inChartCoordinates_of_contMDiff_totalSpaceMap (f : A ⟶ D)
     (hf : ContMDiff (I.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (I.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
       f.totalSpaceMap) (i j : B) :
@@ -301,8 +316,8 @@ theorem contMDiffOn_inChartCoordinates_of_contMDiff_totalSpaceMap (f : A ⟶ D)
           ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply, _root_.map_smul]
     _ = A.core.inChartCoordinates D.core i j x (f.fiberMap x) v m := by rw [← map_sum, hv]
 
-/-- For a morphism between `C^n` finite-rank cores, the glued map of total spaces is `C^n`
-if and only if every chart operator is `C^n` on its domain, without completeness of `𝕜`. -/
+/-- For a morphism between $`C^n` finite-rank cores, the glued map of total spaces is $`C^n`
+if and only if every chart operator is $`C^n` on its domain, without completeness of {lean}`𝕜`. -/
 theorem contMDiff_totalSpaceMap_iff_inChartCoordinates (f : A ⟶ D) :
     ContMDiff (I.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (I.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n f.totalSpaceMap ↔
       ∀ i j, ContMDiffOn I 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) n
@@ -312,8 +327,8 @@ theorem contMDiff_totalSpaceMap_iff_inChartCoordinates (f : A ⟶ D) :
 
 end IsContMDiff
 
-/-- An isomorphism of finite-rank cores whose forward and inverse maps are `C^n` on total spaces
-induces a `C^n` diffeomorphism of total spaces, without completeness or smoothness of
+/-- An isomorphism of finite-rank cores whose forward and inverse maps are $`C^n` on total spaces
+induces a $`C^n` diffeomorphism of total spaces, without completeness or smoothness of
 transitions. -/
 def isoToDiffeomorph {A D : FiniteRankBundleCore 𝕜 B} (e : A ≅ D)
     (he_hom : ContMDiff (I.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (I.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
@@ -340,7 +355,8 @@ def isoToDiffeomorph {A D : FiniteRankBundleCore 𝕜 B} (e : A ≅ D)
     ⇑(isoToDiffeomorph e he_hom he_inv).symm = e.inv.totalSpaceMap :=
   CoordinateHom.coe_toDiffeomorphOfInv_symm _ _ _ _ _ _
 
-/-- The forward total-space map of `isoTrivialOfCoordChangeEqId` is `C^n` at every regularity. -/
+/-- The forward total-space map of {name}`isoTrivialOfCoordChangeEqId` is $`C^n` at every
+regularity. -/
 theorem contMDiff_totalSpaceMap_isoTrivialOfCoordChangeEqId_hom
     (A : FiniteRankBundleCore 𝕜 B) {r : ℕ}
     (e : (Fin A.rank → 𝕜) ≃L[𝕜] (Fin r → 𝕜))
@@ -356,7 +372,8 @@ theorem contMDiff_totalSpaceMap_isoTrivialOfCoordChangeEqId_hom
       (CoordinateHom.operator_eq (isoTrivialOfCoordChangeEqId A e h).hom i j ⟨x, hx⟩).symm.trans
         (operator_isoTrivialOfCoordChangeEqId_hom A e h i j ⟨x, hx⟩)
 
-/-- The inverse total-space map of `isoTrivialOfCoordChangeEqId` is `C^n` at every regularity. -/
+/-- The inverse total-space map of {name}`isoTrivialOfCoordChangeEqId` is $`C^n` at every
+regularity. -/
 theorem contMDiff_totalSpaceMap_isoTrivialOfCoordChangeEqId_inv
     (A : FiniteRankBundleCore 𝕜 B) {r : ℕ}
     (e : (Fin A.rank → 𝕜) ≃L[𝕜] (Fin r → 𝕜))

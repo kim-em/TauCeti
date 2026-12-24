@@ -11,52 +11,61 @@ public import TauCeti.Topology.VectorBundle.Riemannian.DirectSum
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orthogonal direct sums of Hermitian vector bundles
 
-Let `E₁`, `E₂` be smooth complex vector bundles over a manifold `B` whose fibres are complex inner
-product spaces, and `TauCeti.HermitianSum ℂ E₁ E₂` the copy of `E₁ ×ᵇ E₂` whose fibres carry the
-orthogonal sum of the metrics (`TauCeti.Topology.VectorBundle.Riemannian.DirectSum`). This file
-gives the copy the smooth vector-bundle structure of `E₁ ×ᵇ E₂`, so that a section of the copy is
-smooth exactly when both of its components are (`TauCeti.HermitianSum.contMDiffAt_section_iff`),
-and proves that the real fibre metric `Re ⟪·, ·⟫` of the copy is smooth when those of `E₁` and
-`E₂` are (`TauCeti.HermitianSum.isContMDiffRiemannianBundle`).
+Let $`E_1`, $`E_2` be smooth complex vector bundles over a manifold $`B` whose fibres are complex
+inner product spaces, and {forward_lean}`TauCeti.HermitianSum ℂ E₁ E₂` the copy of
+$`E_1 \times^{b} E_2` whose fibres carry the orthogonal sum of the metrics
+({module}`TauCeti.Topology.VectorBundle.Riemannian.DirectSum`). This file gives the copy the smooth
+vector-bundle structure of $`E_1 \times^{b} E_2`, so that a section of the copy is smooth exactly
+when both of its components are ({forward}`TauCeti.HermitianSum.contMDiffAt_section_iff`), and
+proves that the real fibre metric $`\operatorname{Re} \langle \cdot, \cdot \rangle` of the copy is
+smooth when those of $`E_1` and $`E_2` are
+({forward}`TauCeti.HermitianSum.isContMDiffRiemannianBundle`).
 
-The fibres of the copy are defined over any `RCLike` field; this file takes the field to be `ℂ`.
-Smoothness over the real manifold `B` uses the real structure of the fibres, which for complex
-fibres is the restriction of the complex structure (`NormedSpace.complexToReal`); a real structure
-on the copy built as the product of those of the summands would not be reducibly the restriction of
-its complex structure, since the copy does not unfold to the product during instance search.
+The fibres of the copy are defined over any {name}`RCLike` field; this file takes the field to be
+$`\mathbb{C}`. Smoothness over the real manifold $`B` uses the real structure of the fibres, which
+for complex fibres is the restriction of the complex structure ({name}`NormedSpace.complexToReal`);
+a real structure on the copy built as the product of those of the summands would not be reducibly
+the restriction of its complex structure, since the copy does not unfold to the product during
+instance search.
 
-The smooth sections of the copy are by definition those of `E₁ ×ᵇ E₂`: the components and the
-inclusions `(s, 0)`, `(0, s)` are the maps `ContMDiffSection.fstLinearMap` and its analogues
-(`TauCeti.HermitianSum.fstLinearMap` and its analogues), with the identities of the biproduct.
+The smooth sections of the copy are by definition those of $`E_1 \times^{b} E_2`: the components and
+the inclusions $`(s, 0)`, $`(0, s)` are the maps {name}`ContMDiffSection.fstLinearMap` and its
+analogues ({forward}`TauCeti.HermitianSum.fstLinearMap` and its analogues), with the identities of
+the biproduct.
 
-The copy is the bundle on which the folded operator `d + d*` of an elliptic complex acts: the sum
+The copy is the bundle on which the folded operator $`d + d^*` of an elliptic complex acts: the sum
 of the bundles of even degree with the sum of their Hermitian metrics, so that formal adjoints for
-the sum metric are computed componentwise. If `d'` is a formal adjoint of `d : Γ(E₁) → Γ(F)`, then
-`inl ∘ d'` is a formal adjoint of `d ∘ fst`
-(`TauCeti.HermitianSum.integral_inner_comp_fstLinearMap`); if `d'` is a formal adjoint of
-`d : Γ(F) → Γ(E₂)`, then `d' ∘ snd` is a formal adjoint of `inr ∘ d`
-(`TauCeti.HermitianSum.integral_inner_inrLinearMap_comp`). The same holds with the two summands
-exchanged (`TauCeti.HermitianSum.integral_inner_comp_sndLinearMap`,
-`TauCeti.HermitianSum.integral_inner_inlLinearMap_comp`).
+the sum metric are computed componentwise. If $`d'` is a formal adjoint of
+$`d : \Gamma(E_1) \to \Gamma(F)`, then $`\operatorname{inl} \circ d'` is a formal adjoint of
+$`d \circ \operatorname{fst}` ({forward}`TauCeti.HermitianSum.integral_inner_comp_fstLinearMap`); if
+$`d'` is a formal adjoint of $`d : \Gamma(F) \to \Gamma(E_2)`, then $`d' \circ \operatorname{snd}`
+is a formal adjoint of $`\operatorname{inr} \circ d`
+({forward}`TauCeti.HermitianSum.integral_inner_inrLinearMap_comp`). The same holds with the two
+summands exchanged ({forward}`TauCeti.HermitianSum.integral_inner_comp_sndLinearMap`,
+{forward}`TauCeti.HermitianSum.integral_inner_inlLinearMap_comp`).
 
 ## Main definitions
 
-* `TauCeti.HermitianSum.fstLinearMap`, `TauCeti.HermitianSum.sndLinearMap`,
-  `TauCeti.HermitianSum.inlLinearMap`, `TauCeti.HermitianSum.inrLinearMap`: the projections and
-  inclusions of smooth sections.
+* {forward}`TauCeti.HermitianSum.fstLinearMap`, {forward}`TauCeti.HermitianSum.sndLinearMap`,
+  {forward}`TauCeti.HermitianSum.inlLinearMap`, {forward}`TauCeti.HermitianSum.inrLinearMap`: the
+  projections and inclusions of smooth sections.
 
 ## Main results
 
-* `TauCeti.HermitianSum.isContMDiffRiemannianBundle`: the sum of two smooth Hermitian metrics is
-  smooth.
-* `TauCeti.HermitianSum.integral_inner_comp_fstLinearMap`,
-  `TauCeti.HermitianSum.integral_inner_comp_sndLinearMap`,
-  `TauCeti.HermitianSum.integral_inner_inlLinearMap_comp`,
-  `TauCeti.HermitianSum.integral_inner_inrLinearMap_comp`: formal adjoints for the orthogonal sum.
+* {forward}`TauCeti.HermitianSum.isContMDiffRiemannianBundle`: the sum of two smooth Hermitian
+  metrics is smooth.
+* {forward}`TauCeti.HermitianSum.integral_inner_comp_fstLinearMap`,
+  {forward}`TauCeti.HermitianSum.integral_inner_comp_sndLinearMap`,
+  {forward}`TauCeti.HermitianSum.integral_inner_inlLinearMap_comp`,
+  {forward}`TauCeti.HermitianSum.integral_inner_inrLinearMap_comp`: formal adjoints for the
+  orthogonal sum.
 -/
 
 public section
@@ -92,8 +101,8 @@ instance [ContMDiffVectorBundle k V₁ E₁ IB] [ContMDiffVectorBundle k V₂ E�
   inferInstanceAs (ContMDiffVectorBundle k (V₁ × V₂) (E₁ ×ᵇ E₂) IB)
 
 omit [VectorBundle ℝ V₁ E₁] [VectorBundle ℝ V₂ E₂] in
-/-- A section of `HermitianSum ℂ E₁ E₂` is smooth at a point exactly when both of its components
-are, as for `E₁ ×ᵇ E₂`. -/
+/-- A section of {lean}`HermitianSum ℂ E₁ E₂` is smooth at a point exactly when both of its
+components are, as for {lean}`E₁ ×ᵇ E₂`. -/
 theorem contMDiffAt_section_iff {s : Π x, HermitianSum ℂ E₁ E₂ x} {x : B} :
     ContMDiffAt IB (IB.prod 𝓘(ℝ, V₁ × V₂)) k
         (fun y ↦ TotalSpace.mk' (V₁ × V₂) (E := HermitianSum ℂ E₁ E₂) y (s y)) x ↔
@@ -101,8 +110,9 @@ theorem contMDiffAt_section_iff {s : Π x, HermitianSum ℂ E₁ E₂ x} {x : B}
       ContMDiffAt IB (IB.prod 𝓘(ℝ, V₂)) k (fun y ↦ TotalSpace.mk' V₂ y (toProd y (s y)).2) x :=
   Bundle.contMDiffAt_section_prod_iff
 
-/-- **The orthogonal sum of two smooth Hermitian metrics is smooth.** If the real fibre metrics
-`Re ⟪·, ·⟫` of `E₁` and `E₂` are smooth, so is that of `HermitianSum ℂ E₁ E₂`. -/
+/-- *The orthogonal sum of two smooth Hermitian metrics is smooth.* If the real fibre metrics
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` of {lean}`E₁` and {lean}`E₂` are smooth, so is
+that of {lean}`HermitianSum ℂ E₁ E₂`. -/
 theorem isContMDiffRiemannianBundle [T2Space B] [FiniteDimensional ℝ EB] [IsManifold IB ∞ B]
     [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₂] [ContMDiffVectorBundle ∞ V₁ E₁ IB]
     [ContMDiffVectorBundle ∞ V₂ E₂ IB]
@@ -150,23 +160,25 @@ variable (E₁ E₂)
 -- The sections of `HermitianSum ℂ E₁ E₂` are by definition those of `E₁ ×ᵇ E₂`, so the projections
 -- and inclusions are those of the product. The names fix the bundle `HermitianSum ℂ E₁ E₂`, which
 -- `simp` and `rw` do not identify with `E₁ ×ᵇ E₂`.
-/-- The first component `x ↦ v₁(x)` of a section `x ↦ (v₁(x), v₂(x))` of `HermitianSum ℂ E₁ E₂`, as
-a linear map: `ContMDiffSection.fstLinearMap` for the copy. -/
+/-- The first component $`x \mapsto v_1(x)` of a section $`x \mapsto (v_1(x), v_2(x))` of
+{lean}`HermitianSum ℂ E₁ E₂`, as a linear map: {name}`ContMDiffSection.fstLinearMap` for the copy.
+-/
 @[expose] def fstLinearMap : Cₛ^k⟮IB; V₁ × V₂, HermitianSum ℂ E₁ E₂⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₁, E₁⟯ :=
   ContMDiffSection.fstLinearMap ℂ IB V₁ V₂ k E₁ E₂
 
-/-- The second component `x ↦ v₂(x)` of a section `x ↦ (v₁(x), v₂(x))` of `HermitianSum ℂ E₁ E₂`,
-as a linear map: `ContMDiffSection.sndLinearMap` for the copy. -/
+/-- The second component $`x \mapsto v_2(x)` of a section $`x \mapsto (v_1(x), v_2(x))` of
+{lean}`HermitianSum ℂ E₁ E₂`, as a linear map: {name}`ContMDiffSection.sndLinearMap` for the copy.
+-/
 @[expose] def sndLinearMap : Cₛ^k⟮IB; V₁ × V₂, HermitianSum ℂ E₁ E₂⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₂, E₂⟯ :=
   ContMDiffSection.sndLinearMap ℂ IB V₁ V₂ k E₁ E₂
 
-/-- The section `x ↦ (s(x), 0)` of `HermitianSum ℂ E₁ E₂`, for a section `s` of `E₁`, as a linear
-map: `ContMDiffSection.inlLinearMap` for the copy. -/
+/-- The section $`x \mapsto (s(x), 0)` of {lean}`HermitianSum ℂ E₁ E₂`, for a section $`s` of
+{lean}`E₁`, as a linear map: {name}`ContMDiffSection.inlLinearMap` for the copy. -/
 @[expose] def inlLinearMap : Cₛ^k⟮IB; V₁, E₁⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₁ × V₂, HermitianSum ℂ E₁ E₂⟯ :=
   ContMDiffSection.inlLinearMap ℂ IB V₁ V₂ k E₁ E₂
 
-/-- The section `x ↦ (0, s(x))` of `HermitianSum ℂ E₁ E₂`, for a section `s` of `E₂`, as a linear
-map: `ContMDiffSection.inrLinearMap` for the copy. -/
+/-- The section $`x \mapsto (0, s(x))` of {lean}`HermitianSum ℂ E₁ E₂`, for a section $`s` of
+{lean}`E₂`, as a linear map: {name}`ContMDiffSection.inrLinearMap` for the copy. -/
 @[expose] def inrLinearMap : Cₛ^k⟮IB; V₂, E₂⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₁ × V₂, HermitianSum ℂ E₁ E₂⟯ :=
   ContMDiffSection.inrLinearMap ℂ IB V₁ V₂ k E₁ E₂
 
@@ -232,13 +244,14 @@ theorem sndLinearMap_comp_inlLinearMap :
     sndLinearMap E₁ E₂ V₁ V₂ IB k ∘ₗ inlLinearMap E₁ E₂ V₁ V₂ IB k = 0 :=
   ContMDiffSection.sndLinearMap_comp_inlLinearMap
 
-/-- A section of `HermitianSum ℂ E₁ E₂` is the sum of the inclusions of its two components. -/
+/-- A section of {lean}`HermitianSum ℂ E₁ E₂` is the sum of the inclusions of its two components. -/
 theorem inlLinearMap_comp_fstLinearMap_add_inrLinearMap_comp_sndLinearMap :
     inlLinearMap E₁ E₂ V₁ V₂ IB k ∘ₗ fstLinearMap E₁ E₂ V₁ V₂ IB k +
         inrLinearMap E₁ E₂ V₁ V₂ IB k ∘ₗ sndLinearMap E₁ E₂ V₁ V₂ IB k = LinearMap.id :=
   ContMDiffSection.inlLinearMap_comp_fstLinearMap_add_inrLinearMap_comp_sndLinearMap
 
-/-- A section `s` of `HermitianSum ℂ E₁ E₂` is `inl (fst s) + inr (snd s)`. -/
+/-- A section {lean}`s` of {lean}`HermitianSum ℂ E₁ E₂` is
+$`\operatorname{inl}(\operatorname{fst}(s)) + \operatorname{inr}(\operatorname{snd}(s))`. -/
 @[simp]
 theorem inlLinearMap_fstLinearMap_add_inrLinearMap_sndLinearMap
     (s : Cₛ^k⟮IB; V₁ × V₂, HermitianSum ℂ E₁ E₂⟯) :
@@ -257,9 +270,10 @@ variable [MeasurableSpace B] {μ : Measure B}
   [TopologicalSpace (TotalSpace W F)] [∀ x, NormedAddCommGroup (F x)]
   [∀ x, InnerProductSpace ℂ (F x)] [FiberBundle W F] [VectorBundle ℝ W F] [VectorBundle ℂ W F]
 
-/-- **Formal adjoints for the orthogonal sum, first summand.** If `d'` is a formal adjoint of
-`d : Γ(E₁) → Γ(F)` for `μ`, then `inl ∘ d'` is a formal adjoint of `d ∘ fst : Γ(E₁ ⊕ E₂) → Γ(F)`
-for the orthogonal sum of the metrics. -/
+/-- *Formal adjoints for the orthogonal sum, first summand.* If {lean}`d'` is a formal adjoint of
+$`d : \Gamma(E_1) \to \Gamma(F)` for {lean}`μ`, then $`\operatorname{inl} \circ d'` is a formal
+adjoint of $`d \circ \operatorname{fst} : \Gamma(E_1 \oplus E_2) \to \Gamma(F)` for the orthogonal
+sum of the metrics. -/
 theorem integral_inner_comp_fstLinearMap
     {d : Cₛ^k⟮IB; V₁, E₁⟯ →ₗ[ℂ] Cₛ^k⟮IB; W, F⟯} {d' : Cₛ^k⟮IB; W, F⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₁, E₁⟯}
     (h : ∀ u v, ∫ x, ⟪d u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d' v x⟫_ℂ ∂μ)
@@ -269,9 +283,10 @@ theorem integral_inner_comp_fstLinearMap
   refine (h _ v).trans (integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_))
   simp [inner_apply]
 
-/-- **Formal adjoints for the orthogonal sum, second summand.** If `d'` is a formal adjoint of
-`d : Γ(E₂) → Γ(F)` for `μ`, then `inr ∘ d'` is a formal adjoint of `d ∘ snd : Γ(E₁ ⊕ E₂) → Γ(F)`
-for the orthogonal sum of the metrics. -/
+/-- *Formal adjoints for the orthogonal sum, second summand.* If {lean}`d'` is a formal adjoint of
+$`d : \Gamma(E_2) \to \Gamma(F)` for {lean}`μ`, then $`\operatorname{inr} \circ d'` is a formal
+adjoint of $`d \circ \operatorname{snd} : \Gamma(E_1 \oplus E_2) \to \Gamma(F)` for the orthogonal
+sum of the metrics. -/
 theorem integral_inner_comp_sndLinearMap
     {d : Cₛ^k⟮IB; V₂, E₂⟯ →ₗ[ℂ] Cₛ^k⟮IB; W, F⟯} {d' : Cₛ^k⟮IB; W, F⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₂, E₂⟯}
     (h : ∀ u v, ∫ x, ⟪d u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d' v x⟫_ℂ ∂μ)
@@ -281,9 +296,10 @@ theorem integral_inner_comp_sndLinearMap
   refine (h _ v).trans (integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_))
   simp [inner_apply]
 
-/-- **Formal adjoints for the orthogonal sum, first summand.** If `d'` is a formal adjoint of
-`d : Γ(F) → Γ(E₁)` for `μ`, then `d' ∘ fst` is a formal adjoint of `inl ∘ d : Γ(F) → Γ(E₁ ⊕ E₂)`
-for the orthogonal sum of the metrics. -/
+/-- *Formal adjoints for the orthogonal sum, first summand.* If {lean}`d'` is a formal adjoint of
+$`d : \Gamma(F) \to \Gamma(E_1)` for {lean}`μ`, then $`d' \circ \operatorname{fst}` is a formal
+adjoint of $`\operatorname{inl} \circ d : \Gamma(F) \to \Gamma(E_1 \oplus E_2)` for the orthogonal
+sum of the metrics. -/
 theorem integral_inner_inlLinearMap_comp
     {d : Cₛ^k⟮IB; W, F⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₁, E₁⟯} {d' : Cₛ^k⟮IB; V₁, E₁⟯ →ₗ[ℂ] Cₛ^k⟮IB; W, F⟯}
     (h : ∀ u v, ∫ x, ⟪d u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d' v x⟫_ℂ ∂μ)
@@ -293,9 +309,10 @@ theorem integral_inner_inlLinearMap_comp
   refine (integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)).trans (h u _)
   simp [inner_apply]
 
-/-- **Formal adjoints for the orthogonal sum, second summand.** If `d'` is a formal adjoint of
-`d : Γ(F) → Γ(E₂)` for `μ`, then `d' ∘ snd` is a formal adjoint of `inr ∘ d : Γ(F) → Γ(E₁ ⊕ E₂)`
-for the orthogonal sum of the metrics. -/
+/-- *Formal adjoints for the orthogonal sum, second summand.* If {lean}`d'` is a formal adjoint of
+$`d : \Gamma(F) \to \Gamma(E_2)` for {lean}`μ`, then $`d' \circ \operatorname{snd}` is a formal
+adjoint of $`\operatorname{inr} \circ d : \Gamma(F) \to \Gamma(E_1 \oplus E_2)` for the orthogonal
+sum of the metrics. -/
 theorem integral_inner_inrLinearMap_comp
     {d : Cₛ^k⟮IB; W, F⟯ →ₗ[ℂ] Cₛ^k⟮IB; V₂, E₂⟯} {d' : Cₛ^k⟮IB; V₂, E₂⟯ →ₗ[ℂ] Cₛ^k⟮IB; W, F⟯}
     (h : ∀ u v, ∫ x, ⟪d u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d' v x⟫_ℂ ∂μ)

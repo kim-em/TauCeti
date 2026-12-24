@@ -10,33 +10,39 @@ public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.TestFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoffs read in the charts of a finite bundle atlas
 
-Let `A` be a finite bundle atlas of a fibre bundle over a Hausdorff manifold modelled on a
-finite-dimensional real normed space `E`. Readings of sections in the charts of `A` enter
+Let $`A` be a finite bundle atlas of a fibre bundle over a Hausdorff manifold modelled on a
+finite-dimensional real normed space $`E`. Readings of sections in the charts of $`A` enter
 estimates through cutoffs on the chart targets and smooth functions on the base supported in the
 base sets of the trivializations. This file provides two families of them.
 
-* Cutoffs `ψᵢ` supported in the chart images whose pullbacks to `M` add up to `1`, coming from a
-  partition of unity subordinate to `A`, with smooth functions `ρᵢ` supported in the base sets and
-  equal to `1` on the chart domains (`TauCeti.FiniteBundleAtlas.exists_cutoffs`).
-* In each chart `i`, a cutoff `φ` on the chart target equal to `1` on the chart image, with a
-  smooth function `χ` supported in the base set and equal to `1` on the chart domain
-  (`TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one`).
+* Cutoffs $`\psi_i` supported in the chart images whose pullbacks to $`M` add up to $`1`, coming
+  from a partition of unity subordinate to $`A`, with smooth functions $`\rho_i` supported in the
+  base sets and equal to $`1` on the chart domains
+  ({forward}`TauCeti.FiniteBundleAtlas.exists_cutoffs`).
+* In each chart $`i`, a cutoff $`\varphi` on the chart target equal to $`1` on the chart image, with
+  a smooth function $`\chi` supported in the base set and equal to $`1` on the chart domain
+  ({forward}`TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one`).
 
-For a complex vector bundle over a manifold modelled on `ℝⁿ`, where the smooth function `ρ` equals
-`1` the reading `ψ · (ρ ℓ(t s) ∘ e⁻¹)` of a section `s` in a chart of `A` is `ψ` times `ℓ` of the
-chart coordinates of `s`
-(`TauCeti.FiniteBundleAtlas.cutoffPushforwardSchwartz_cutoffFrameCoeff_apply`).
+For a complex vector bundle over a manifold modelled on $`\mathbb{R}^n`, where the smooth function
+$`\rho` equals $`1` the reading $`\psi \cdot (\rho \mathcal{l}(t s) \circ e^{-1})` of a section $`s`
+in a chart of $`A` is $`\psi` times $`\mathcal{l}` of the chart coordinates of $`s`
+({forward}`TauCeti.FiniteBundleAtlas.cutoffPushforwardSchwartz_cutoffFrameCoeff_apply`).
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.exists_cutoffs`: cutoffs adding up to `1`, from a partition of unity.
-* `TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one`: a cutoff equal to `1` on a chart image.
-* `TauCeti.FiniteBundleAtlas.cutoffPushforwardSchwartz_cutoffFrameCoeff_apply`: a cut-off chart
-  reading of a section, where the cutoff on the base equals `1`.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_cutoffs`: cutoffs adding up to $`1`, from a partition
+  of unity.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one`: a cutoff equal to $`1` on a chart
+  image.
+* {forward}`TauCeti.FiniteBundleAtlas.cutoffPushforwardSchwartz_cutoffFrameCoeff_apply`: a cut-off
+  chart reading of a section, where the cutoff on the base equals $`1`.
 -/
 
 public section
@@ -53,10 +59,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {G : Type*} [TopologicalSpace G] {X : M → Type*} [TopologicalSpace (TotalSpace G X)]
   [∀ x, TopologicalSpace (X x)] [FiberBundle G X] (A : FiniteBundleAtlas E M G X)
 
-/-- **Cutoffs adding up to `1`.** Cutoffs read in the charts of a finite bundle atlas `A`, from a
-partition of unity subordinate to it: they are supported in the chart images and their pullbacks
-to `M` add up to `1`; and smooth functions supported in the base sets of the trivializations,
-equal to `1` on the chart domains. -/
+/-- *Cutoffs adding up to $`1`.* Cutoffs read in the charts of a finite bundle atlas {lean}`A`, from
+a partition of unity subordinate to it: they are supported in the chart images and their pullbacks
+to {lean}`M` add up to $`1`; and smooth functions supported in the base sets of the trivializations,
+equal to $`1` on the chart domains. -/
 theorem exists_cutoffs :
     ∃ (ψ : ∀ i, 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ))
       (ρ : Fin A.n → C^∞⟮𝓘(ℝ, E), M; ℝ⟯),
@@ -86,9 +92,9 @@ theorem exists_cutoffs :
         image_eq_zero_of_notMem_tsupport fun h ↦ hx (A.dom_subset_chart_source i (hσ i h))]
   simp only [h, ← finsum_eq_sum_of_fintype, σ.sum_eq_one (mem_univ x)]
 
-/-- **A cutoff equal to `1` on a chart image.** A cutoff in the target of chart `i` of a finite
-bundle atlas `A`, equal to `1` on the chart image, and a smooth function supported in the base set
-of the trivialization of chart `i`, equal to `1` on the chart domain. -/
+/-- *A cutoff equal to $`1` on a chart image.* A cutoff in the target of chart {lean}`i` of a finite
+bundle atlas {lean}`A`, equal to $`1` on the chart image, and a smooth function supported in the
+base set of the trivialization of chart {lean}`i`, equal to $`1` on the chart domain. -/
 theorem exists_cutoff_eq_one (i : Fin A.n) :
     ∃ (φ : 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ))
       (χ : C^∞⟮𝓘(ℝ, E), M; ℝ⟯),
@@ -119,8 +125,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [VectorBundle ℝ V E] [VectorBundle ℂ V E] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   (A : FiniteBundleAtlas (CoordinateSpace n) M V E)
 
-/-- Where the smooth function `ρ` equals `1`, the reading `ψ · (ρ ℓ(t s) ∘ e⁻¹)` of a section `s`
-in chart `i` of `A` is `ψ` times `ℓ` of the chart coordinates of `s`. -/
+/-- Where the smooth function {lean}`ρ` equals $`1`, the reading
+$`\psi \cdot (\rho \mathcal{l}(t s) \circ e^{-1})` of a section $`s` in chart {lean}`i` of {lean}`A`
+is {lean}`ψ` times {lean}`ℓ` of the chart coordinates of $`s`. -/
 theorem cutoffPushforwardSchwartz_cutoffFrameCoeff_apply (i : Fin A.n)
     (ψ : 𝓓(⟨(A.chart i).target, (A.chart i).open_target⟩, ℝ))
     {ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯} (hρ : tsupport ρ ⊆ (A.triv i).baseSet)

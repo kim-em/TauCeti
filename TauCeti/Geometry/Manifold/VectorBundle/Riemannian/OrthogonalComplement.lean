@@ -17,63 +17,75 @@ import TauCeti.Analysis.InnerProductSpace.OrthonormalSplitting
 import TauCeti.Geometry.Manifold.ContMDiff.InnerProductSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal complement of a nowhere-zero section or an orthonormal family
 
-Let `V` be a smooth complex vector bundle of complex rank `k + 1` over a real manifold, with a
-smooth Hermitian metric `g`, and let `s` be a nowhere-zero smooth section. The Hermitian
-orthogonal complements `(ℂ ∙ s x)ᗮ` (`Bundle.ContMDiffRiemannianMetric.orthogonalSpan`) have smooth
-complex local frames with `k` members
-(`Bundle.ContMDiffRiemannianMetric.hasLocalContMDiffSubbundleFrames_orthogonalSpan`), so the smooth
-local frame criterion `TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` makes them a
-smooth complex subbundle `s^⊥` of `V`, with the given fibrewise complex structure. Moreover
+Let $`V` be a smooth complex vector bundle of complex rank $`k + 1` over a real manifold, with a
+smooth Hermitian metric $`g`, and let $`s` be a nowhere-zero smooth section. The Hermitian
+orthogonal complements $`(\mathbb{C} \mathbin{\bullet} s(x))^{\perp}`
+({forward}`Bundle.ContMDiffRiemannianMetric.orthogonalSpan`) have smooth complex local frames with
+$`k` members
+({forward}`Bundle.ContMDiffRiemannianMetric.hasLocalContMDiffSubbundleFrames_orthogonalSpan`), so
+the smooth local frame criterion
+{name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle` makes them a smooth complex
+subbundle $`s^{\perp}` of $`V`, with the given fibrewise complex structure. Moreover
 
-  `V ≅ (B × ℂ) ⊕ s^⊥`, `(x, c, w) ↦ c • s x + w`,
+  $`V \cong (B \times \mathbb{C}) \oplus s^{\perp}`, $`(x, c, w) \mapsto c \cdot s x + w`,
 
-as smooth bundles (`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanDiffeomorph`). The
-inverse sends a vector to its coefficient along `s` and its orthogonal projection onto `s^⊥`.
+as smooth bundles
+({forward}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanDiffeomorph`). The inverse
+sends a vector to its coefficient along $`s` and its orthogonal projection onto $`s^{\perp}`.
 
-The orthogonal projections onto the fibres of `s^⊥` form a smooth fibrewise operator on `V` of
-constant rank `k`, so its ranges have smooth local frames
-(`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`). For a nowhere-zero
-`C^k` map `s : B → E` into an `(n + 1)`-dimensional real inner product space `E`,
-`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalSpan` similarly gives `C^k` local subbundle
-frames for `(ℝ ∙ s b)ᗮ` inside `Bundle.Trivial B E`.
+The orthogonal projections onto the fibres of $`s^{\perp}` form a smooth fibrewise operator on $`V`
+of constant rank $`k`, so its ranges have smooth local frames
+({name}`TauCeti.hasLocalContMDiffSubbundleFrames_of_contMDiff_totalSpace_range`). For a nowhere-zero
+$`C^k` map $`s : B \to E` into an $`(n + 1)`-dimensional real inner product space $`E`,
+{forward}`TauCeti.hasLocalContMDiffSubbundleFrames_orthogonalSpan` similarly gives $`C^k` local
+subbundle frames for $`(\mathbb{R} \mathbin{\bullet} s(b))^{\perp}` inside
+{forward_lean}`Bundle.Trivial B E`.
 
 A smooth Hermitian metric exists on a σ-compact base
-(`TauCeti.exists_contMDiffRiemannianMetric_inner_smul_I`), and a nowhere-zero smooth section exists
-on a compact boundaryless base whose dimension is less than the real rank of `V`
-(`TauCeti.exists_contMDiffSection_forall_ne_zero_of_finrank_lt`). Together with
-`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanDiffeomorph` they split a trivial complex
-line off every smooth complex bundle of complex rank at least two over a compact surface.
+({name}`TauCeti.exists_contMDiffRiemannianMetric_inner_smul_I`), and a nowhere-zero smooth section
+exists on a compact boundaryless base whose dimension is less than the real rank of $`V`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Generic")}`TauCeti.exists_contMDiffSection_forall_ne_zero_of_finrank_lt`).
+Together with {forward}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanDiffeomorph` they
+split a trivial complex line off every smooth complex bundle of complex rank at least two over a
+compact surface.
 
-More generally, let `s₁, …, s_k` be smooth sections of `V` that are orthonormal at every point. The
-Hermitian orthogonal complements `{s₁ x, …, s_k x}ᗮ`
-(`Bundle.ContMDiffRiemannianMetric.orthogonalSpanFamily`) have smooth complex local frames
-(`Bundle.ContMDiffRiemannianMetric.hasLocalContMDiffSubbundleFrames_orthogonalSpanFamily`), so they
-form a smooth complex subbundle `s^⊥` of `V`, and
+More generally, let $`s_1, \ldots, s_k` be smooth sections of $`V` that are orthonormal at every
+point. The Hermitian orthogonal complements $`\{s_1(x), \ldots, s_k(x)\}^{\perp}`
+({forward}`Bundle.ContMDiffRiemannianMetric.orthogonalSpanFamily`) have smooth complex local frames
+({forward}`Bundle.ContMDiffRiemannianMetric.hasLocalContMDiffSubbundleFrames_orthogonalSpanFamily`),
+so they form a smooth complex subbundle $`s^{\perp}` of $`V`, and
 
-  `V ≅ (B × ℂᵏ) ⊕ s^⊥`, `(x, c, w) ↦ ∑ i, c i • s i x + w`,
+  $`V \cong (B \times \mathbb{C}^k) \oplus s^{\perp}`,
+  $`(x, c, w) \mapsto \sum_i c_i \cdot s_i(x) + w`,
 
-as smooth bundles (`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph`).
-The inverse sends `v` to its coefficients `⟪s i x, v⟫` and to `v - ∑ i, ⟪s i x, v⟫ • s i x`.
-The map `v ↦ v - ∑ i, ⟪s i x, v⟫ • s i x` is a smooth fibrewise operator on `V` with range the
-complement, so the complement has smooth local frames in the same way.
-The fibres of the splitting, `(c, w) ↦ ∑ i, c i • s i x + w`, are complex linear isomorphisms
-`ℂᵏ × s^⊥ ≃ V x` (`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyEquiv`, from
-`Orthonormal.prodOrthogonalEquiv`), and they form smooth sections of the bundles of real linear maps
-in both directions
-(`Bundle.ContMDiffRiemannianMetric.contMDiff_trivialProdOrthogonalSpanFamilyEquiv`,
-`Bundle.ContMDiffRiemannianMetric.contMDiff_trivialProdOrthogonalSpanFamilyEquiv_symm`); the
-diffeomorphism above is the map of total spaces they induce. This is the form in which bundle
+as smooth bundles
+({forward}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyDiffeomorph`). The
+inverse sends $`v` to its coefficients $`\langle s_i(x), v \rangle` and to
+$`v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)`. The map
+$`v \mapsto v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)` is a smooth fibrewise operator on
+$`V` with range the complement, so the complement has smooth local frames in the same way. The
+fibres of the splitting, $`(c, w) \mapsto \sum_i c_i \cdot s_i(x) + w`, are complex linear
+isomorphisms $`\mathbb{C}^k \times s^{\perp} \simeq V(x)`
+({forward}`Bundle.ContMDiffRiemannianMetric.trivialProdOrthogonalSpanFamilyEquiv`, from
+{name}`Orthonormal.prodOrthogonalEquiv`), and they form smooth sections of the bundles of real
+linear maps in both directions
+({forward}`Bundle.ContMDiffRiemannianMetric.contMDiff_trivialProdOrthogonalSpanFamilyEquiv`,
+{forward}`Bundle.ContMDiffRiemannianMetric.contMDiff_trivialProdOrthogonalSpanFamilyEquiv_symm`);
+the diffeomorphism above is the map of total spaces they induce. This is the form in which bundle
 isomorphisms act on Cauchy–Riemann operators.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   proof of Theorem C.1.10.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer (2013), Lemma 10.32.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer (2013), Lemma 10.32.
 -/
 
 public noncomputable section
@@ -97,8 +109,9 @@ variable {X H B F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 local instance instVectorBundleRealOrthogonalSpan : VectorBundle ℝ F V :=
   VectorBundle.restrictScalars ℝ ℂ F V
 
-/-- The Hermitian orthogonal complement `(ℂ ∙ s x)ᗮ` of a section `s`, for the complex inner
-product of an `i`-invariant smooth metric `g` (`orthogonalSpan_eq`). -/
+/-- The Hermitian orthogonal complement $`(\mathbb{C} \mathbin{\bullet} s(x))^{\perp}` of a section
+{lean}`s`, for the complex inner product of an $`i`-invariant smooth metric {lean}`g`
+({forward}`orthogonalSpan_eq`). -/
 def orthogonalSpan (g : ContMDiffRiemannianMetric IB n F V)
     (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)
     (s : ∀ x, V x) (x : B) : Submodule ℂ (V x) :=
@@ -110,15 +123,15 @@ variable (g : ContMDiffRiemannianMetric IB n F V)
   (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)
   (s : ∀ x, V x)
 
-/-- `g.orthogonalSpan hI s x` is the orthogonal complement of `s x` for the Hermitian inner
-product of `g`. -/
+/-- {lean}`g.orthogonalSpan hI s x` is the orthogonal complement of {lean}`s x` for the Hermitian
+inner product of {lean}`g`. -/
 theorem orthogonalSpan_eq (x : B) :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     letI := g.complexInnerProductSpace hI x
     g.orthogonalSpan hI s x = (ℂ ∙ s x)ᗮ :=
   (rfl)
 
-/-- The orthogonal complement of `s` is the kernel of the Hermitian pairing with `s`. -/
+/-- The orthogonal complement of {lean}`s` is the kernel of the Hermitian pairing with {lean}`s`. -/
 theorem mem_orthogonalSpan_iff {x : B} {w : V x} :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     letI := g.complexInnerProductSpace hI x
@@ -128,7 +141,8 @@ theorem mem_orthogonalSpan_iff {x : B} {w : V x} :
   rw [orthogonalSpan_eq]
   exact Submodule.mem_orthogonal_singleton_iff_inner_right
 
-/-- The orthogonal projection onto `(ℂ ∙ s x)ᗮ` takes values in `g.orthogonalSpan hI s x`. -/
+/-- The orthogonal projection onto $`(\mathbb{C} \mathbin{\bullet} s(x))^{\perp}` takes values in
+{lean}`g.orthogonalSpan hI s x`. -/
 theorem starProjection_mem_orthogonalSpan (x : B) (v : V x) :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     letI := g.complexInnerProductSpace hI x
@@ -138,13 +152,14 @@ theorem starProjection_mem_orthogonalSpan (x : B) (v : V x) :
   rw [orthogonalSpan_eq]
   exact Submodule.starProjection_apply_mem _ _
 
-/-- The total space of `s^⊥` carries the subspace topology of the total space of `V`. -/
+/-- The total space of $`s^{\perp}` carries the subspace topology of the total space of {lean}`V`.
+-/
 instance instTopologicalSpaceTotalSpaceOrthogonalSpan {F' : Type*} :
     TopologicalSpace (TotalSpace F' fun x ↦ g.orthogonalSpan hI s x) :=
   subbundleTopology F (g.orthogonalSpan hI s)
 
-/-- In a bundle of complex rank `k + 1`, the orthogonal complement of a nonzero vector `s x` has
-complex dimension `k`. -/
+/-- In a bundle of complex rank $`k + 1`, the orthogonal complement of a nonzero vector {lean}`s x`
+has complex dimension {lean}`k`. -/
 theorem finrank_orthogonalSpan {x : B} (hx : s x ≠ 0) (hk : finrank ℂ F = k + 1) :
     finrank ℂ (g.orthogonalSpan hI s x) = k := by
   let : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
@@ -158,10 +173,10 @@ variable [ContMDiffVectorBundle n F V IB]
   (hne : ∀ x, s x ≠ 0)
 
 include hs hne in
-/-- **Smooth frames of the orthogonal complement.** Near every point, the orthogonal complement of
-a nowhere-zero smooth section of a bundle of complex rank `k + 1` has a smooth complex local frame
-with `k` members. Hence it is a smooth complex subbundle
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
+/-- *Smooth frames of the orthogonal complement.* Near every point, the orthogonal complement of
+a nowhere-zero smooth section of a bundle of complex rank $`k + 1` has a smooth complex local frame
+with {lean}`k` members. Hence it is a smooth complex subbundle
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
 theorem hasLocalContMDiffSubbundleFrames_orthogonalSpan [FiniteDimensional ℂ F]
     (hk : finrank ℂ F = k + 1) :
     HasLocalContMDiffSubbundleFrames IB n F (Fin k) (g.orthogonalSpan hI s) := by
@@ -177,8 +192,8 @@ theorem hasLocalContMDiffSubbundleFrames_orthogonalSpan [FiniteDimensional ℂ F
 variable (hV : HasLocalContMDiffSubbundleFrames IB n F (Fin k) (g.orthogonalSpan hI s))
 
 include hs in
-/-- The map `(x, c, w) ↦ c • s x + w` from the sum of the trivial complex line bundle and `s^⊥`
-to `V` is smooth. -/
+/-- The map $`(x, c, w) \mapsto c \cdot s x + w` from the sum of the trivial complex line bundle and
+$`s^{\perp}` to {lean}`V` is smooth. -/
 theorem contMDiff_trivialProdOrthogonalSpan_sum :
     letI := hV.fiberBundle
     ContMDiff (IB.prod 𝓘(ℝ, ℂ × (Fin k → ℂ))) (IB.prod 𝓘(ℝ, F)) n
@@ -207,8 +222,8 @@ theorem contMDiff_trivialProdOrthogonalSpan_sum :
     (s := fun y ↦ (y.snd.1 : ℂ) • s y.proj) (t := fun y ↦ (y.snd.2 : V y.proj)) h₁ h₂
 
 include hs hne in
-/-- The decomposition of `v ∈ V x` into its coefficient `‖s x‖⁻² ⟪s x, v⟫` along `s x` and its
-orthogonal projection onto `s^⊥` is smooth. -/
+/-- The decomposition of $`v \in V x` into its coefficient $`\|s(x)\|^{-2} \langle s(x), v \rangle`
+along $`s(x)` and its orthogonal projection onto $`s^{\perp}` is smooth. -/
 theorem contMDiff_orthogonalSpan_decompose :
     letI := hV.fiberBundle
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
@@ -238,12 +253,13 @@ theorem contMDiff_orthogonalSpan_decompose :
   · exact hV.contMDiffAt_totalSpace_mk le_rfl
       (g.contMDiff_starProjection_orthogonal_span_singleton hI s hs hne p) _
 
-/-- **Splitting off the line of a nowhere-zero section.** For a nowhere-zero smooth section `s`
-of a smooth Hermitian bundle `V`, the map `(x, c, w) ↦ c • s x + w` is a smooth bundle isomorphism
-from the sum of the trivial complex line bundle and the orthogonal complement `s^⊥` onto `V`
-(`trivialProdOrthogonalSpanDiffeomorph_apply`). Its inverse sends `v ∈ V x` to its coefficient
-`‖s x‖⁻² ⟪s x, v⟫` along `s x` and to its orthogonal projection onto `s^⊥`
-(`trivialProdOrthogonalSpanDiffeomorph_symm_apply`). -/
+/-- *Splitting off the line of a nowhere-zero section.* For a nowhere-zero smooth section {lean}`s`
+of a smooth Hermitian bundle {lean}`V`, the map $`(x, c, w) \mapsto c \cdot s x + w` is a smooth
+bundle isomorphism from the sum of the trivial complex line bundle and the orthogonal complement
+$`s^{\perp}` onto {lean}`V` ({forward}`trivialProdOrthogonalSpanDiffeomorph_apply`). Its inverse
+sends $`v \in V x` to its coefficient $`\|s(x)\|^{-2} \langle s(x), v \rangle` along $`s(x)` and to
+its orthogonal projection onto $`s^{\perp}`
+({forward}`trivialProdOrthogonalSpanDiffeomorph_symm_apply`). -/
 def trivialProdOrthogonalSpanDiffeomorph :
     letI := hV.fiberBundle
     Diffeomorph (IB.prod 𝓘(ℝ, ℂ × (Fin k → ℂ))) (IB.prod 𝓘(ℝ, F))
@@ -282,7 +298,7 @@ def trivialProdOrthogonalSpanDiffeomorph :
     simp only [Complex.real_smul, Complex.ofReal_inv, Complex.ofReal_pow, div_eq_inv_mul]
     norm_cast
 
-/-- The smooth splitting sends `(x, c, w)` to `c • s x + w`. -/
+/-- The smooth splitting sends $`(x, c, w)` to $`c \cdot s x + w`. -/
 @[simp]
 theorem trivialProdOrthogonalSpanDiffeomorph_apply
     (v : TotalSpace (ℂ × (Fin k → ℂ)) (Bundle.Trivial B ℂ ×ᵇ fun x ↦ g.orthogonalSpan hI s x)) :
@@ -291,8 +307,9 @@ theorem trivialProdOrthogonalSpanDiffeomorph_apply
       ⟨v.proj, (v.snd.1 : ℂ) • s v.proj + (v.snd.2 : V v.proj)⟩ :=
   (rfl)
 
-/-- The inverse smooth splitting sends `v ∈ V x` to its coefficient `‖s x‖⁻² ⟪s x, v⟫` along
-`s x` and its orthogonal projection onto `s^⊥`. -/
+/-- The inverse smooth splitting sends $`v \in V x` to its coefficient
+$`\|s(x)\|^{-2} \langle s(x), v \rangle` along $`s(x)` and its orthogonal projection onto
+$`s^{\perp}`. -/
 @[simp]
 theorem trivialProdOrthogonalSpanDiffeomorph_symm_apply (p : TotalSpace F V) :
     letI := hV.fiberBundle
@@ -307,9 +324,10 @@ end Bundle.ContMDiffRiemannianMetric
 
 namespace TauCeti
 
-/-- For any nowhere-zero `C^k` map `s : B → E` into an `(n + 1)`-dimensional real inner product
-space, the orthogonal hyperplanes `(ℝ ∙ s b)ᗮ` admit `C^k` local subbundle frames of rank `n`
-inside the ambient trivial bundle `Bundle.Trivial B E` at every regularity `k : ℕ∞ω`. -/
+/-- For any nowhere-zero $`C^k` map $`s : B \to E` into an $`(n + 1)`-dimensional real inner product
+space, the orthogonal hyperplanes $`(\mathbb{R} \mathbin{\bullet} s(b))^{\perp}` admit $`C^k` local
+subbundle frames of rank {lean}`n` inside the ambient trivial bundle {lean}`Bundle.Trivial B E` at
+every regularity {lean}`k : ℕ∞ω`. -/
 theorem hasLocalContMDiffSubbundleFrames_orthogonalSpan
     {X H B E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [TopologicalSpace H] {IB : ModelWithCorners ℝ X H}
@@ -350,8 +368,9 @@ variable {X H B F : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 local instance instVectorBundleRealOrthogonalSpanFamily : VectorBundle ℝ F V :=
   VectorBundle.restrictScalars ℝ ℂ F V
 
-/-- The Hermitian orthogonal complement `{s i x | i}ᗮ` of a family of sections, for the complex
-inner product of an `i`-invariant smooth metric `g` (`orthogonalSpanFamily_eq`). -/
+/-- The Hermitian orthogonal complement $`\{s_i(x) \mid i\}^{\perp}` of a family of sections, for
+the complex inner product of an $`i`-invariant smooth metric {lean}`g`
+({forward}`orthogonalSpanFamily_eq`). -/
 def orthogonalSpanFamily (g : ContMDiffRiemannianMetric IB n F V)
     (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)
     (s : ι → ∀ x, V x) (x : B) : Submodule ℂ (V x) :=
@@ -363,15 +382,15 @@ variable (g : ContMDiffRiemannianMetric IB n F V)
   (hI : ∀ x (v w : V x), g.inner x (Complex.I • v) (Complex.I • w) = g.inner x v w)
   (s : ι → ∀ x, V x)
 
-/-- `g.orthogonalSpanFamily hI s x` is the orthogonal complement of the span of the `s i x` for
-the Hermitian inner product of `g`. -/
+/-- {lean}`g.orthogonalSpanFamily hI s x` is the orthogonal complement of the span of the $`s_i(x)`
+for the Hermitian inner product of {lean}`g`. -/
 theorem orthogonalSpanFamily_eq (x : B) :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     letI := g.complexInnerProductSpace hI x
     g.orthogonalSpanFamily hI s x = (Submodule.span ℂ (range fun i ↦ s i x))ᗮ :=
   (rfl)
 
-/-- A vector lies in the orthogonal complement of the family `s` iff it is orthogonal to every
+/-- A vector lies in the orthogonal complement of the family {lean}`s` iff it is orthogonal to every
 member of the family. -/
 @[simp]
 theorem mem_orthogonalSpanFamily_iff {x : B} {w : V x} :
@@ -383,15 +402,16 @@ theorem mem_orthogonalSpanFamily_iff {x : B} {w : V x} :
   rw [orthogonalSpanFamily_eq]
   exact Submodule.mem_orthogonal_span_range_iff
 
-/-- The total space of `s^⊥` carries the subspace topology of the total space of `V`. -/
+/-- The total space of $`s^{\perp}` carries the subspace topology of the total space of {lean}`V`.
+-/
 instance instTopologicalSpaceTotalSpaceOrthogonalSpanFamily {F' : Type*} :
     TopologicalSpace (TotalSpace F' fun x ↦ g.orthogonalSpanFamily hI s x) :=
   subbundleTopology F (g.orthogonalSpanFamily hI s)
 
 variable [Fintype ι]
 
-/-- In a bundle of complex rank `card ι + r`, the orthogonal complement of an orthonormal family
-indexed by `ι` has complex dimension `r`. -/
+/-- In a bundle of complex rank $`\operatorname{card} \iota + r`, the orthogonal complement of an
+orthonormal family indexed by {lean}`ι` has complex dimension {lean}`r`. -/
 theorem finrank_orthogonalSpanFamily [FiniteDimensional ℂ F] {x : B}
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
       letI := g.complexInnerProductSpace hI x
@@ -406,8 +426,8 @@ theorem finrank_orthogonalSpanFamily [FiniteDimensional ℂ F] {x : B}
   rw [orthogonalSpanFamily_eq]
   omega
 
-/-- Removing from `v` its components `⟪s i x, v⟫ • s i x` along an orthonormal family leaves a
-vector orthogonal to the family. -/
+/-- Removing from {lean}`v` its components $`\langle s_i(x), v \rangle \cdot s_i(x)` along an
+orthonormal family leaves a vector orthogonal to the family. -/
 theorem sub_sum_inner_smul_mem_orthogonalSpanFamily {x : B}
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
       letI := g.complexInnerProductSpace hI x
@@ -437,9 +457,9 @@ variable [ContMDiffVectorBundle n F V IB]
 
 omit [ContMDiffVectorBundle n F V IB] in
 include hs in
-/-- Removing the components along a family of smooth sections, `v ↦ v - ∑ i, ⟪s i x, v⟫ • s i x`,
-is smooth on the total space. For an orthonormal family it is the orthogonal projection onto the
-complement of the family. -/
+/-- Removing the components along a family of smooth sections,
+$`v \mapsto v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)`, is smooth on the total space. For an
+orthonormal family it is the orthogonal projection onto the complement of the family. -/
 theorem contMDiff_sub_sum_inner_smul :
     letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
     letI : ∀ x, InnerProductSpace ℂ (V x) := g.complexInnerProductSpace hI
@@ -461,10 +481,11 @@ theorem contMDiff_sub_sum_inner_smul :
   simp only [neg_smul, Finset.sum_neg_distrib, sub_eq_add_neg]
 
 include hs in
-/-- **Smooth frames of the orthogonal complement of an orthonormal family.** Near every point, the
-orthogonal complement of a pointwise orthonormal family of smooth sections, indexed by `ι`, of a
-bundle of complex rank `card ι + r` has a smooth complex local frame with `r` members. Hence it is
-a smooth complex subbundle (`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
+/-- *Smooth frames of the orthogonal complement of an orthonormal family.* Near every point, the
+orthogonal complement of a pointwise orthonormal family of smooth sections, indexed by {lean}`ι`, of
+a bundle of complex rank $`\operatorname{card} \iota + r` has a smooth complex local frame with
+{lean}`r` members. Hence it is a smooth complex subbundle
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
 theorem hasLocalContMDiffSubbundleFrames_orthogonalSpanFamily [FiniteDimensional ℂ F]
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
       letI : ∀ x, InnerProductSpace ℂ (V x) := g.complexInnerProductSpace hI
@@ -491,8 +512,8 @@ theorem hasLocalContMDiffSubbundleFrames_orthogonalSpanFamily [FiniteDimensional
 variable (hV : HasLocalContMDiffSubbundleFrames IB n F (Fin r) (g.orthogonalSpanFamily hI s))
 
 include hs in
-/-- The map `(x, c, w) ↦ ∑ i, c i • s i x + w` from the sum of the trivial bundle with fibre
-`ι → ℂ` and `s^⊥` to `V` is smooth. -/
+/-- The map $`(x, c, w) \mapsto \sum_i c_i \cdot s_i(x) + w` from the sum of the trivial bundle with
+fibre $`\iota \to \mathbb{C}` and $`s^{\perp}` to {lean}`V` is smooth. -/
 theorem contMDiff_trivialProdOrthogonalSpanFamily_sum :
     letI := hV.fiberBundle
     ContMDiff (IB.prod 𝓘(ℝ, (ι → ℂ) × (Fin r → ℂ))) (IB.prod 𝓘(ℝ, F)) n
@@ -527,10 +548,12 @@ theorem contMDiff_trivialProdOrthogonalSpanFamily_sum :
       (Bundle.Trivial B (ι → ℂ) ×ᵇ fun x ↦ g.orthogonalSpanFamily hI s x) ↦ y.proj)
     (s := fun y ↦ ∑ i, (y.snd.1 : ι → ℂ) i • s i y.proj) (t := fun y ↦ (y.snd.2 : V y.proj)) h₁ h₂
 
-/-- The fibres of the smooth splitting `V ≅ (B × ℂ^ι) ⊕ s^⊥`: for an orthonormal family `s`, the
-complex linear isomorphism `(c, w) ↦ ∑ i, c i • s i x + w` from `ℂ^ι × s^⊥` onto `V x`
-(`Orthonormal.prodOrthogonalEquiv`, transported along `orthogonalSpanFamily_eq`). Its inverse sends
-`v` to its coefficients `⟪s i x, v⟫` and to `v - ∑ i, ⟪s i x, v⟫ • s i x`. -/
+/-- The fibres of the smooth splitting $`V \cong (B \times \mathbb{C}^{\iota}) \oplus s^{\perp}`:
+for an orthonormal family {lean}`s`, the complex linear isomorphism
+$`(c, w) \mapsto \sum_i c_i \cdot s_i(x) + w` from $`\mathbb{C}^{\iota} \times s^{\perp}` onto
+{lean}`V x` ({name}`Orthonormal.prodOrthogonalEquiv`, transported along
+{name}`orthogonalSpanFamily_eq`). Its inverse sends $`v` to its coefficients
+$`\langle s_i(x), v \rangle` and to $`v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)`. -/
 def trivialProdOrthogonalSpanFamilyEquiv
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
       letI : ∀ x, InnerProductSpace ℂ (V x) := g.complexInnerProductSpace hI
@@ -543,7 +566,7 @@ def trivialProdOrthogonalSpanFamilyEquiv
       (hon x).prodOrthogonalEquiv
 
 omit [ContMDiffVectorBundle n F V IB] in
-/-- The fibre isomorphism of the splitting sends `(c, w)` to `∑ i, c i • s i x + w`. -/
+/-- The fibre isomorphism of the splitting sends $`(c, w)` to $`\sum_i c_i \cdot s_i(x) + w`. -/
 @[simp]
 theorem trivialProdOrthogonalSpanFamilyEquiv_apply
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
@@ -559,8 +582,8 @@ theorem trivialProdOrthogonalSpanFamilyEquiv_apply
     LinearEquiv.coe_ofEq_apply]
 
 omit [ContMDiffVectorBundle n F V IB] in
-/-- The inverse fibre isomorphism of the splitting sends `v ∈ V x` to its coefficients
-`⟪s i x, v⟫` and to `v - ∑ i, ⟪s i x, v⟫ • s i x`. -/
+/-- The inverse fibre isomorphism of the splitting sends $`v \in V x` to its coefficients
+$`\langle s_i(x), v \rangle` and to $`v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)`. -/
 @[simp]
 theorem trivialProdOrthogonalSpanFamilyEquiv_symm_apply
     (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
@@ -585,7 +608,7 @@ variable (hon : letI : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
 
 include hs in
 /-- The fibre isomorphisms of the splitting form a smooth section of the bundle of real linear
-maps from `ℂ^ι ⊕ s^⊥` to `V`. -/
+maps from $`\mathbb{C}^{\iota} \oplus s^{\perp}` to {lean}`V`. -/
 theorem contMDiff_trivialProdOrthogonalSpanFamilyEquiv :
     letI := hV.fiberBundle
     letI := hV.vectorBundle
@@ -604,7 +627,7 @@ theorem contMDiff_trivialProdOrthogonalSpanFamilyEquiv :
 
 include hs in
 /-- The inverse fibre isomorphisms of the splitting form a smooth section of the bundle of real
-linear maps from `V` to `ℂ^ι ⊕ s^⊥`. -/
+linear maps from {lean}`V` to $`\mathbb{C}^{\iota} \oplus s^{\perp}`. -/
 theorem contMDiff_trivialProdOrthogonalSpanFamilyEquiv_symm :
     letI := hV.fiberBundle
     letI := hV.vectorBundle
@@ -624,13 +647,15 @@ theorem contMDiff_trivialProdOrthogonalSpanFamilyEquiv_symm :
     (g.contMDiff_trivialProdOrthogonalSpanFamilyEquiv hI s hs hV hon)
   simpa only [ContinuousLinearEquiv.restrictScalars'_symm] using h
 
-/-- **Splitting off the span of an orthonormal family.** For a pointwise orthonormal family `s` of
-smooth sections of a smooth Hermitian bundle `V`, the map `(x, c, w) ↦ ∑ i, c i • s i x + w` is a
-smooth bundle isomorphism from the sum of the trivial bundle with fibre `ι → ℂ` and the orthogonal
-complement `s^⊥` onto `V` (`trivialProdOrthogonalSpanFamilyDiffeomorph_apply`): the diffeomorphism
-of total spaces of the fibre isomorphisms `trivialProdOrthogonalSpanFamilyEquiv`. Its inverse sends
-`v ∈ V x` to its coefficients `⟪s i x, v⟫` and to `v - ∑ i, ⟪s i x, v⟫ • s i x`
-(`trivialProdOrthogonalSpanFamilyDiffeomorph_symm_apply`). -/
+/-- *Splitting off the span of an orthonormal family.* For a pointwise orthonormal family {lean}`s`
+of smooth sections of a smooth Hermitian bundle {lean}`V`, the map
+$`(x, c, w) \mapsto \sum_i c_i \cdot s_i(x) + w` is a smooth bundle isomorphism from the sum of the
+trivial bundle with fibre $`\iota \to \mathbb{C}` and the orthogonal complement $`s^{\perp}` onto
+{lean}`V` ({forward}`trivialProdOrthogonalSpanFamilyDiffeomorph_apply`): the diffeomorphism of total
+spaces of the fibre isomorphisms {name}`trivialProdOrthogonalSpanFamilyEquiv`. Its inverse sends
+$`v \in V x` to its coefficients $`\langle s_i(x), v \rangle` and to
+$`v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)`
+({forward}`trivialProdOrthogonalSpanFamilyDiffeomorph_symm_apply`). -/
 def trivialProdOrthogonalSpanFamilyDiffeomorph :
     letI := hV.fiberBundle
     Diffeomorph (IB.prod 𝓘(ℝ, (ι → ℂ) × (Fin r → ℂ))) (IB.prod 𝓘(ℝ, F))
@@ -645,7 +670,7 @@ def trivialProdOrthogonalSpanFamilyDiffeomorph :
     (fun x ↦ (g.trivialProdOrthogonalSpanFamilyEquiv hI s hon x).restrictScalars' ℝ)
     (g.contMDiff_trivialProdOrthogonalSpanFamilyEquiv hI s hs hV hon)
 
-/-- The smooth splitting sends `(x, c, w)` to `∑ i, c i • s i x + w`. -/
+/-- The smooth splitting sends $`(x, c, w)` to $`\sum_i c_i \cdot s_i(x) + w`. -/
 @[simp]
 theorem trivialProdOrthogonalSpanFamilyDiffeomorph_apply
     (v : TotalSpace ((ι → ℂ) × (Fin r → ℂ))
@@ -655,8 +680,8 @@ theorem trivialProdOrthogonalSpanFamilyDiffeomorph_apply
       ⟨v.proj, ∑ i, (v.snd.1 : ι → ℂ) i • s i v.proj + (v.snd.2 : V v.proj)⟩ := by
   simp [trivialProdOrthogonalSpanFamilyDiffeomorph]
 
-/-- The inverse smooth splitting sends `v ∈ V x` to its coefficients `⟪s i x, v⟫` and to
-`v - ∑ i, ⟪s i x, v⟫ • s i x`. -/
+/-- The inverse smooth splitting sends $`v \in V x` to its coefficients $`\langle s_i(x), v \rangle`
+and to $`v - \sum_i \langle s_i(x), v \rangle \cdot s_i(x)`. -/
 @[simp]
 theorem trivialProdOrthogonalSpanFamilyDiffeomorph_symm_apply (p : TotalSpace F V) :
     letI := hV.fiberBundle

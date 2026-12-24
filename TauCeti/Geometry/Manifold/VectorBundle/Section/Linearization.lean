@@ -13,6 +13,9 @@ public import Mathlib.Topology.VectorBundle.FiniteDimensional
 
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearization of a section at a zero
@@ -22,21 +25,22 @@ back to the fiber gives a linear map from the tangent space of the source to the
 independent of the trivialization. Away from a zero, the derivative of the transition function
 contributes an additional term, so no such independence is asserted.
 
-We work with a section along a map from a manifold `M` to the base of the bundle. This includes
+We work with a section along a map from a manifold $`M` to the base of the bundle. This includes
 sections over Banach manifolds, and sections over Banach spaces with their canonical manifold
-structure `𝓘(𝕜, X)`, for which `mvfderiv_eq_fderiv` recovers the Fréchet derivative. The
-coordinate-change formula shows that Fredholmness, the index, and regularity (surjectivity) at
-zeros can be checked in any bundle trivialization, and the chain rule
-`sectionLinearization_comp` passes between a manifold source and its source charts.
+structure $`\mathcal{I}(\mathbb{k}, X)`, for which {name}`mvfderiv_eq_fderiv` recovers the Fréchet
+derivative. The coordinate-change formula shows that Fredholmness, the index, and regularity
+(surjectivity) at zeros can be checked in any bundle trivialization, and the chain rule
+{forward (full := TauCeti.sectionLinearization_comp)}`sectionLinearization_comp` passes between a
+manifold source and its source charts.
 
-The linearization of a pulled-back section is the linearization of the original section along
-the pulling-back map (`TauCeti.sectionLinearization_pullback`). In particular, restricting a
+The linearization of a pulled-back section is the linearization of the original section along the
+pulling-back map ({forward}`TauCeti.sectionLinearization_pullback`). In particular, restricting a
 section to an open subset precomposes its linearization with the derivative of the inclusion
-(`TauCeti.sectionLinearization_restrict`).
+({forward}`TauCeti.sectionLinearization_restrict`).
 
-The convention is that of McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The convention is that of McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 2nd ed., Appendix A.3. The calculation uses Mathlib's bundle coordinate changes and the
-zero-value derivative rule `TauCeti.mvfderiv_eq_comp_of_eventuallyEq_clm_apply`.
+zero-value derivative rule {name}`TauCeti.mvfderiv_eq_comp_of_eventuallyEq_clm_apply`.
 -/
 
 public section
@@ -62,11 +66,11 @@ variable {e e' : Trivialization F (π F E)}
   [MemTrivializationAtlas e] [MemTrivializationAtlas e']
 
 variable (IM) in
-/-- Differentiate a section along `b` in the preferred trivialization at `b x`, then transport
-the derivative back to that fiber. At a zero of a differentiable section this is independent
-of the trivialization, as expressed by `sectionLinearization_eq_symmL_comp`.
+/-- Differentiate a section along {lean}`b` in the preferred trivialization at {lean}`b x`, then
+transport the derivative back to that fiber. At a zero of a differentiable section this is
+independent of the trivialization, as expressed by {forward}`sectionLinearization_eq_symmL_comp`.
 
-As with `mfderiv`, this expression is defined even where differentiability fails. -/
+As with {name}`mfderiv`, this expression is defined even where differentiability fails. -/
 noncomputable def sectionLinearization (b : M → B) (s : ∀ y, E (b y)) (x : M) :
     TangentSpace IM x →L[𝕜] E (b x) :=
   ((trivializationAt F E (b x)).symmL 𝕜 (b x)).comp
@@ -365,10 +369,11 @@ variable {𝕜 X M F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [∀ x, TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
   {s : ∀ x, E x}
 
-/-- **A section has derivative the identity in the chart given by its linearization.** Let `z` be
-a zero of `s` whose fibre coordinate in a trivialization `e` is differentiable at `z`, and let
-`Λ : X ≃ F` agree with the linearization of `s` at `z` read in `e`. Then in the chart
-`Λ ∘ chartAt X z` the fibre coordinate of `s` has derivative the identity at the image of `z`. -/
+/-- *A section has derivative the identity in the chart given by its linearization.* Let {lean}`z`
+be a zero of {lean}`s` whose fibre coordinate in a trivialization {lean}`e` is differentiable at
+{lean}`z`, and let $`\Lambda : X \simeq F` agree with the linearization of {lean}`s` at {lean}`z`
+read in {lean}`e`. Then in the chart {lean}`Λ ∘ chartAt X z` the fibre coordinate of {lean}`s` has
+derivative the identity at the image of {lean}`z`. -/
 theorem
   _root_.Bundle.Trivialization.hasFDerivAt_comp_chartAt_transHomeomorph_symm_sectionLinearization_id
     (e : Trivialization F (π F E))
@@ -421,9 +426,9 @@ variable {𝕜 EM HM M EN HN N F : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace (TotalSpace F V)] [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle 𝕜 F V] {n : ℕ∞ω}
 
-/-- The linearization of the pullback of a section along a `C^n` map `g` is the linearization of
-the section along `g`: the pullback trivialization reads the section in the trivialization at
-`g y`. -/
+/-- The linearization of the pullback of a section along a $`C^n` map {lean}`g` is the linearization
+of the section along {lean}`g`: the pullback trivialization reads the section in the trivialization
+at {lean}`g y`. -/
 theorem sectionLinearization_pullback (s : Cₛ^n⟮IM; F, V⟯) (g : C^n⟮IN, N; IM, M⟯) (y : N) :
     sectionLinearization (F := F) IN id (s.pullback g) y =
       sectionLinearization (F := F) IN g (fun z ↦ s (g z)) y := by
@@ -437,7 +442,7 @@ theorem sectionLinearization_pullback (s : Cₛ^n⟮IM; F, V⟯) (g : C^n⟮IN, 
   -- and the fibre `V (g y)` are written, which agree by definition of the pullback bundle.
   rfl
 
-/-- The linearization of the restriction of a `C^n` section, `n ≠ 0`, to an open subset is
+/-- The linearization of the restriction of a $`C^n` section, $`n \ne 0`, to an open subset is
 the linearization of the section composed with the derivative of the inclusion. -/
 theorem sectionLinearization_restrict (hn : n ≠ 0) (U : TopologicalSpace.Opens M)
     (s : Cₛ^n⟮IM; F, V⟯) (x : U) :

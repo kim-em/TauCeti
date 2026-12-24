@@ -9,45 +9,51 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signature
 import TauCeti.Geometry.Manifold.ExtChartAt
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of nondegenerate metrics
 
-Let `P` be a parameter manifold. A smooth family of nondegenerate metrics on `M` parametrized by
-`P` assigns to each `(p, x) : P × M` a symmetric nondegenerate bilinear form on `T_x M`, smoothly
-in `(p, x)` jointly. This file realizes such a family as a native smooth section over `P × M` of
-the pullback, along the projection `P × M → M`, of the tangent bilinear-form bundle of `M`.
+Let $`P` be a parameter manifold. A smooth family of nondegenerate metrics on $`M` parametrized by
+$`P` assigns to each $`(p, x) : P \times M` a symmetric nondegenerate bilinear form on $`T_x M`,
+smoothly in $`(p, x)` jointly. This file realizes such a family as a native smooth section over
+$`P \times M` of the pullback, along the projection $`P \times M \to M`, of the tangent
+bilinear-form bundle of $`M`.
 
-Freezing the parameter gives a smooth nondegenerate metric on `M` for every `p : P`. Every single
+Freezing the parameter gives a smooth nondegenerate metric on $`M` for every $`p : P`. Every single
 metric is a constant family, and a family can be restricted along a smooth map of parameter
-manifolds, for example along a smooth curve `t ↦ p t`. The signature of the frozen metrics is
+manifolds, for example along a smooth curve $`t \mapsto p t`. The signature of the frozen metrics is
 locally constant jointly in the parameter and the point, so it is fixed on each connected
-component of `P × M`.
+component of $`P \times M`.
 
 These families are the carrier for the parameter dependence of the Levi-Civita connection of a
 varying, possibly indefinite, metric and for its first variation.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`: a smooth family of symmetric
-  nondegenerate tangent bilinear forms on `M`, parametrized by `P`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiff`: joint smoothness of the
-  family as a map into the tangent bilinear-form bundle of `M`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.ofContMDiff`: the converse construction.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.metric`: the metric at a fixed parameter.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.exists_metric_eq_toNondegenerateMetric`:
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`: a smooth family of symmetric
+  nondegenerate tangent bilinear forms on $`M`, parametrized by $`P`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiff`: joint smoothness of the
+  family as a map into the tangent bilinear-form bundle of $`M`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.ofContMDiff`: the converse
+  construction.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.metric`: the metric at a fixed
+  parameter.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.exists_metric_eq_toNondegenerateMetric`:
   construction of a nondegenerate metric family from jointly smooth Riemannian coefficients.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.const` and
-  `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.comp`: constant families and restriction
-  along a smooth parameter map.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiffAt_comp`: a family restricted
-  along a `C^n` parameter map is jointly `C^n`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.isLocallyConstant_signature_metric`: the
-  signature is locally constant on `P × M`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.const` and
+  {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.comp`: constant families and
+  restriction along a smooth parameter map.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiffAt_comp`: a family
+  restricted along a $`C^n` parameter map is jointly $`C^n`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.isLocallyConstant_signature_metric`:
+  the signature is locally constant on $`P \times M`.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 3.
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 3.
 -/
 
 public section
@@ -67,12 +73,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
 
 variable (I M IP P) in
-/-- A smooth family, parametrized by `P`, of symmetric nondegenerate real bilinear forms on the
-tangent bundle of `M`.
+/-- A smooth family, parametrized by {lean}`P`, of symmetric nondegenerate real bilinear forms on
+the tangent bundle of {lean}`M`.
 
-The family is a native smooth section over `P × M` of the pullback of the tangent
-bilinear-form bundle of `M` along the projection `P × M → M`; its value at `(p, x)` is a bilinear
-form on `T_x M`. As for a single metric, no positivity or signature is imposed. -/
+The family is a native smooth section over $`P \times M` of the pullback of the tangent
+bilinear-form bundle of {lean}`M` along the projection $`P \times M \to M`; its value at $`(p, x)`
+is a bilinear form on $`T_x M`. As for a single metric, no positivity or signature is imposed. -/
 structure ContMDiffNondegenerateMetricFamily where
   /-- The smooth section of the pulled-back bundle of continuous bilinear forms. -/
   toContMDiffSection :
@@ -127,7 +133,7 @@ theorem ext {g h : ContMDiffNondegenerateMetricFamily I M IP P}
       exact ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun w ↦ heq q v w
 
 /-- A smooth nondegenerate metric family is jointly smooth in the parameter and the point, as a
-map into the tangent bilinear-form bundle of `M`. -/
+map into the tangent bilinear-form bundle of {lean}`M`. -/
 theorem contMDiff :
     ContMDiff (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : P × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -135,8 +141,8 @@ theorem contMDiff :
   ((Pullback.contMDiff_iff (ContMDiffMap.snd : C^∞⟮IP.prod I, P × M; I, M⟯)
     contMDiff_snd).mp g.toContMDiffSection.contMDiff).2
 
-/-- A jointly smooth field of symmetric nondegenerate tangent bilinear forms on `M`,
-parametrized by `P`, as a smooth nondegenerate metric family. -/
+/-- A jointly smooth field of symmetric nondegenerate tangent bilinear forms on {lean}`M`,
+parametrized by {lean}`P`, as a smooth nondegenerate metric family. -/
 def ofContMDiff (φ : (q : P × M) → TangentSpace I q.2 →L[ℝ] TangentSpace I q.2 →L[ℝ] ℝ)
     (hφ : ContMDiff (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : P × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -161,7 +167,7 @@ theorem ofContMDiff_apply
     ofContMDiff φ hφ hsymm hnd q = φ q :=
   (rfl)
 
-/-- The smooth nondegenerate metric on `M` obtained by freezing the parameter at `p`. -/
+/-- The smooth nondegenerate metric on {lean}`M` obtained by freezing the parameter at {lean}`p`. -/
 def metric (p : P) : ContMDiffNondegenerateMetric (I := I) (M := M) where
   toContMDiffSection :=
     ⟨fun x ↦ g (p, x), g.contMDiff.comp (contMDiff_const.prodMk contMDiff_id)⟩
@@ -173,8 +179,8 @@ def metric (p : P) : ContMDiffNondegenerateMetric (I := I) (M := M) where
 theorem metric_apply (p : P) (x : M) : g.metric p x = g (p, x) :=
   (rfl)
 
-/-- If the metric at parameter `p` is induced by a Riemannian metric, the family evaluates
-at `p` as the inner product of that Riemannian metric. -/
+/-- If the metric at parameter {lean}`p` is induced by a Riemannian metric, the family evaluates
+at {lean}`p` as the inner product of that Riemannian metric. -/
 theorem apply_eq_inner_of_metric_eq {p : P}
     {r : ContMDiffRiemannianMetric I ∞ E (TangentSpace I : M → Type _)}
     (hr : g.metric p = r.toNondegenerateMetric) :
@@ -188,8 +194,8 @@ section RiemannianBundle
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)] {p : P}
 
-/-- If a smooth metric family evaluates at the parameter `p` to the installed inner product, so does
-its member `g.metric p`. -/
+/-- If a smooth metric family evaluates at the parameter {lean}`p` to the installed inner product,
+so does its member {lean}`g.metric p`. -/
 theorem metric_apply_eq_inner_of_apply_eq_inner
     (hg : ∀ y (u v : TangentSpace I y), g (p, y) u v = inner ℝ u v) (y : M)
     (u v : TangentSpace I y) : g.metric p y u v = inner ℝ u v := by
@@ -261,7 +267,7 @@ variable {EP' : Type*} [NormedAddCommGroup EP'] [NormedSpace ℝ EP']
   {P' : Type*} [TopologicalSpace P'] [ChartedSpace HP' P']
 
 /-- The restriction of a smooth nondegenerate metric family along a smooth map of parameter
-manifolds `c : P' → P`; its value at `(p', x)` is the value of the family at `(c p', x)`. -/
+manifolds $`c : P' \to P`; its value at $`(p', x)` is the value of the family at $`(c(p'), x)`. -/
 def comp (c : C^∞⟮IP', P'; IP, P⟯) : ContMDiffNondegenerateMetricFamily I M IP' P' :=
   ofContMDiff (fun q ↦ g (c q.1, q.2))
     (g.contMDiff.comp ((c.contMDiff.comp contMDiff_fst).prodMk contMDiff_snd))
@@ -272,9 +278,9 @@ def comp (c : C^∞⟮IP', P'; IP, P⟯) : ContMDiffNondegenerateMetricFamily I 
 theorem comp_apply (c : C^∞⟮IP', P'; IP, P⟯) (q : P' × M) : g.comp c q = g (c q.1, q.2) :=
   (rfl)
 
-/-- Restricted along a parameter map `c` which is `C^n` at `p'`, for `n ≤ ∞`, a smooth
-nondegenerate metric family is jointly `C^n` at `(p', x)`, as a map into the tangent
-bilinear-form bundle of `M`. -/
+/-- Restricted along a parameter map {lean}`c` which is $`C^n` at {lean}`p'`, for $`n \le \infty`, a
+smooth nondegenerate metric family is jointly $`C^n` at $`(p', x)`, as a map into the tangent
+bilinear-form bundle of {lean}`M`. -/
 theorem contMDiffAt_comp {n : WithTop ℕ∞} (hn : n ≤ ∞) {c : P' → P} {p' : P'}
     (hc : ContMDiffAt IP' IP n c p') (x : M) :
     ContMDiffAt (IP'.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) n
@@ -379,7 +385,7 @@ theorem isLocallyConstant_signature_metric :
     (fun q ↦ g.symm q) (fun q ↦ g.nondegenerate q)
 
 /-- A smooth nondegenerate metric family has one fixed signature on each connected component of
-`P × M`. -/
+$`P \times M`. -/
 theorem signature_metric_eq_of_mem_connectedComponent {q q' : P × M}
     (hq' : q' ∈ connectedComponent q) :
     (g.metric q'.1).signature q'.2 = (g.metric q.1).signature q.2 :=

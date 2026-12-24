@@ -8,27 +8,30 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pullback of a Riemannian bundle
 
-Let `V → B` be a real vector bundle whose fibres carry inner products depending `C^n` on the base
-point (`IsContMDiffRiemannianBundle`), and let `f : X → B` be a `C^n` map. The fibre of the
-pullback bundle `f*V` over `x` is the fibre `V (f x)`, with its inner product, and these inner
-products again depend `C^n` on `x`: `f*V` is a `C^n` Riemannian bundle
-(`Bundle.Pullback.isContMDiffRiemannianBundle`). The bundle is taken along the continuous map
-`ContinuousMap.ofClass f` underlying `f`.
+Let $`V \to B` be a real vector bundle whose fibres carry inner products depending $`C^n` on the
+base point ({name}`IsContMDiffRiemannianBundle`), and let $`f : X \to B` be a $`C^n` map. The fibre
+of the pullback bundle $`f\cdot V` over $`x` is the fibre $`V(f(x))`, with its inner product, and
+these inner products again depend $`C^n` on $`x`: $`f\cdot V` is a $`C^n` Riemannian bundle
+({forward}`Bundle.Pullback.isContMDiffRiemannianBundle`). The bundle is taken along the continuous
+map {name}`ContinuousMap.ofClass` applied to $`f` underlying $`f`.
 
-A `C^n` family `g` of bilinear forms defining the inner products of `V` pulls back to the family
-`x ↦ g (f x)`. In the pulled-back chart at `x₀` it reads, near `x₀`, as `g` does in the chart of
-`V` at `f x₀` (`ContinuousLinearMap.inCoordinates_pullback_of_mem₂`), so it is `C^n` as `g ∘ f`
-is. This is the argument for the continuous sibling
-`Bundle.Pullback.instIsContinuousRiemannianBundle`.
+A $`C^n` family $`g` of bilinear forms defining the inner products of $`V` pulls back to the family
+$`x \mapsto g(f(x))`. In the pulled-back chart at $`x_0` it reads, near $`x_0`, as $`g` does in the
+chart of $`V` at $`f x_0` ({name}`ContinuousLinearMap.inCoordinates_pullback_of_mem₂`), so it is
+$`C^n` as $`g \circ f` is. This is the argument for the continuous sibling
+{name (scope := "TauCeti.Topology.VectorBundle.Riemannian.Pullback")}`Bundle.Pullback.instIsContinuousRiemannianBundle`.
 
 ## Main results
 
-* `Bundle.Pullback.isContMDiffRiemannianBundle`: the pullback of a `C^n` Riemannian bundle along a
-  `C^n` map is a `C^n` Riemannian bundle.
+* {forward}`Bundle.Pullback.isContMDiffRiemannianBundle`: the pullback of a $`C^n` Riemannian bundle
+  along a $`C^n` map is a $`C^n` Riemannian bundle.
 -/
 
 public section
@@ -51,8 +54,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
   [FiberBundle F V] [VectorBundle ℝ F V] {n : WithTop ℕ∞}
 
-/-- **The pullback of a `C^n` Riemannian bundle along a `C^n` map is a `C^n` Riemannian
-bundle**: the inner products of the fibres `V (f x)` of `f*V` depend `C^n` on `x`. -/
+/-- *The pullback of a $`C^n` Riemannian bundle along a $`C^n` map is a $`C^n` Riemannian
+bundle*: the inner products of the fibres $`V(f(x))` of $`f\cdot V` depend $`C^n` on $`x`. -/
 instance isContMDiffRiemannianBundle [h : IsContMDiffRiemannianBundle IB n F V]
     (f : C^n⟮IX, X; IB, B⟯) :
     IsContMDiffRiemannianBundle IX n F (ContinuousMap.ofClass f *ᵖ V) := by

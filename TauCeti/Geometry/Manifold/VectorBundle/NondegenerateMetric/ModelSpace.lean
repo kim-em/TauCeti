@@ -8,23 +8,31 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signature
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.OpensModelSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate metrics on a normed space
 
-On a real normed space `E`, viewed as a manifold modelled on itself, every tangent space is `E`
-and the tangent-bundle trivializations are the identity. A field `b : E → (E →L[ℝ] E →L[ℝ] ℝ)` of
-symmetric nondegenerate bilinear forms of class `C^k` is therefore a nondegenerate metric of
-class `C^k` on `E`, and a single symmetric nondegenerate form `B` gives the constant metric.
+On a real normed space $`E`, viewed as a manifold modelled on itself, every tangent space is $`E`
+and the tangent-bundle trivializations are the identity. A field
+$`b \colon E \to \mathcal{L}_{\mathbb{R}}(E, \mathcal{L}_{\mathbb{R}}(E, \mathbb{R}))` of continuous
+symmetric nondegenerate bilinear forms of class $`C^k` is therefore a nondegenerate metric of
+class $`C^k` on $`E`, and a single symmetric nondegenerate form $`B` gives the constant metric.
 These are the metrics written in global linear coordinates, such as the Minkowski metric
-`−dt² + Σ dxᵢ²` and the constant weak metrics on Hilbert spaces.
+$`-dt^2 + \Sigma dx_i^2` and the constant weak metrics on Hilbert spaces.
 
 ## Main definitions and results
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.ofContDiff`: the metric on `E` with coefficient
-  field `b`, with `ofContDiff_apply`, `chartMetric_ofContDiff`, `signature_ofContDiff` and
-  `isStrong_ofContDiff_iff`.
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.const`: the constant metric `B`, with the
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.ofContDiff`: the metric on $`E` with
+  coefficient field $`b`, with
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.ofContDiff_apply)}`ofContDiff_apply`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.chartMetric_ofContDiff)}`chartMetric_ofContDiff`,
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_ofContDiff)}`signature_ofContDiff`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isStrong_ofContDiff_iff)}`isStrong_ofContDiff_iff`.
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.const`: the constant metric $`B`, with the
   analogous lemmas.
 -/
 
@@ -41,8 +49,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ∞ω}
 
 namespace ContMDiffNondegenerateMetric
 
-/-- The nondegenerate metric of class `C^k` on a normed space `E` whose value at `x` is `b x`, for
-a `C^k` field `b` of symmetric nondegenerate continuous bilinear forms on `E`. -/
+/-- The nondegenerate metric of class $`C^k` on a normed space {lean}`E` whose value at $`x` is
+$`b(x)`, for a $`C^k` field {lean}`b` of symmetric nondegenerate continuous bilinear forms on
+{lean}`E`. -/
 def ofContDiff (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ k b)
     (hsymm : ∀ x, (b x).toBilinForm.IsSymm) (hnd : ∀ x, (b x).toBilinForm.Nondegenerate) :
     ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := E) k where
@@ -53,13 +62,13 @@ def ofContDiff (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ k b)
 variable (b : E → E →L[ℝ] E →L[ℝ] ℝ) (hb : ContDiff ℝ k b)
   (hsymm : ∀ x, (b x).toBilinForm.IsSymm) (hnd : ∀ x, (b x).toBilinForm.Nondegenerate)
 
-/-- The metric `ofContDiff b` pairs tangent vectors at `x` by `b x`. -/
+/-- The metric {lean}`ofContDiff b` pairs tangent vectors at {lean}`x` by {lean}`b x`. -/
 @[simp]
 theorem ofContDiff_apply (x : E) (v w : TangentSpace 𝓘(ℝ, E) x) :
     ofContDiff b hb hsymm hnd x v w = b x v w :=
   (rfl)
 
-/-- In the chart at any point, the metric `ofContDiff b` is the field `b` itself. -/
+/-- In the chart at any point, the metric {lean}`ofContDiff b` is the field {lean}`b` itself. -/
 @[simp]
 theorem chartMetric_ofContDiff (x₀ z : E) :
     (ofContDiff b hb hsymm hnd).chartMetric x₀ z = b z := by
@@ -71,20 +80,21 @@ theorem chartMetric_ofContDiff (x₀ z : E) :
   change b ((extChartAt 𝓘(ℝ, E) x₀).symm z) u w = b z u w
   simp
 
-/-- The signature of `ofContDiff b` at `x` is the pair of inertia indices of `b x`. -/
+/-- The signature of {lean}`ofContDiff b` at {lean}`x` is the pair of inertia indices of
+{lean}`b x`. -/
 theorem signature_ofContDiff (x : E) :
     (ofContDiff b hb hsymm hnd).signature x =
       (sigPos (b x).toBilinForm.toQuadraticMap, sigNeg (b x).toBilinForm.toQuadraticMap) :=
   Prod.ext (signature_fst _ x) (signature_snd _ x)
 
-/-- The metric `ofContDiff b` is strong exactly when every form `b x` is invertible as a map into
-the continuous dual. -/
+/-- The metric {lean}`ofContDiff b` is strong exactly when every form $`b(x)` is invertible as a map
+into the continuous dual. -/
 theorem isStrong_ofContDiff_iff :
     (ofContDiff b hb hsymm hnd).IsStrong ↔ ∀ x, (b x).IsInvertible :=
   isStrong_iff _
 
-/-- The constant nondegenerate metric on a normed space `E` given by a symmetric nondegenerate
-continuous bilinear form `B` on `E`. It has every regularity class `C^k`. -/
+/-- The constant nondegenerate metric on a normed space {lean}`E` given by a symmetric nondegenerate
+continuous bilinear form {lean}`B` on {lean}`E`. It has every regularity class $`C^k`. -/
 def const (B : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : B.toBilinForm.IsSymm)
     (hnd : B.toBilinForm.Nondegenerate) :
     ContMDiffNondegenerateMetric (I := 𝓘(ℝ, E)) (M := E) k :=
@@ -93,27 +103,27 @@ def const (B : E →L[ℝ] E →L[ℝ] ℝ) (hsymm : B.toBilinForm.IsSymm)
 variable (B : E →L[ℝ] E →L[ℝ] ℝ) (hBsymm : B.toBilinForm.IsSymm)
   (hBnd : B.toBilinForm.Nondegenerate)
 
-/-- The constant metric `B` pairs tangent vectors at every point by `B`. -/
+/-- The constant metric {lean}`B` pairs tangent vectors at every point by {lean}`B`. -/
 @[simp]
 theorem const_apply (x : E) (v w : TangentSpace 𝓘(ℝ, E) x) :
     (const B hBsymm hBnd : ContMDiffNondegenerateMetric (M := E) k) x v w = B v w :=
   (rfl)
 
-/-- In the chart at any point, the constant metric `B` is constantly `B`. -/
+/-- In the chart at any point, the constant metric {lean}`B` is constantly {lean}`B`. -/
 @[simp]
 theorem chartMetric_const (x₀ z : E) :
     (const B hBsymm hBnd : ContMDiffNondegenerateMetric (M := E) k).chartMetric x₀ z = B :=
   chartMetric_ofContDiff _ _ _ _ x₀ z
 
-/-- The signature of the constant metric `B` at every point is the pair of inertia indices
-of `B`. -/
+/-- The signature of the constant metric {lean}`B` at every point is the pair of inertia indices
+of {lean}`B`. -/
 theorem signature_const (x : E) :
     (const B hBsymm hBnd : ContMDiffNondegenerateMetric (M := E) k).signature x =
       (sigPos B.toBilinForm.toQuadraticMap, sigNeg B.toBilinForm.toQuadraticMap) :=
   signature_ofContDiff _ _ _ _ x
 
-/-- The constant metric `B` is strong exactly when `B` is invertible as a map into the continuous
-dual. -/
+/-- The constant metric {lean}`B` is strong exactly when {lean}`B` is invertible as a map into the
+continuous dual. -/
 theorem isStrong_const_iff :
     (const B hBsymm hBnd : ContMDiffNondegenerateMetric (M := E) k).IsStrong ↔ B.IsInvertible :=
   (isStrong_ofContDiff_iff _ _ _ _).trans ⟨fun h ↦ h 0, fun h _ ↦ h⟩

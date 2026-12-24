@@ -14,53 +14,60 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.FrameTrivialization
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local frames: duality with the coefficient functionals, and testing hom-bundle sections
 
-Let `e` be an atlas trivialization of a smooth vector bundle `V → M` and `b` a basis of its model
-fibre. Over `e.baseSet`, the functionals `e.localFrameCoeff I b` are dual to the frame
-`e.localFrame b`. Applying `IsLocalFrameOn.trace_eq_sum_coeff` to this frame expresses the trace
-of a fibre endomorphism as the sum of its diagonal coefficients.
+Let $`e` be an atlas trivialization of a smooth vector bundle $`V \to M` and $`b` a basis of its
+model fibre. Over {name}`Bundle.Trivialization.baseSet` of $`e`, the functionals
+{name}`Bundle.Trivialization.localFrameCoeff` of $`e`, $`I` and $`b` are dual to the frame
+{name}`Bundle.Trivialization.localFrame` of $`e` and $`b`. Applying
+{name}`IsLocalFrameOn.trace_eq_sum_coeff` to this frame expresses the trace of a fibre endomorphism
+as the sum of its diagonal coefficients.
 
-This file then uses a local frame of the *source* bundle to test smoothness of a section of a
-bundle of continuous linear maps: such a section is `C^n` on a subset of the two base sets as soon
-as its evaluations on the frame sections are. Read through a trivialization, a continuous linear
-map out of a finite-dimensional space is recovered from its values on a basis by
-`T = ∑ j, (b.coord j).smulRight (T (b j))`, and each summand depends continuously linearly on
-`T (b j)`. This is the criterion through which a covariant derivative is proved to be `C^n`:
-`ContMDiffCovariantDerivativeOn` asks for smoothness of the hom-bundle section `∇σ`, while the
-constructions of connections produce smoothness of the vector fields `∇_X σ` one direction `X` at
-a time. Applied twice, the same criterion tests a section of the bundle of bilinear maps into any
-normed space on pairs of frame vectors, as for a fibre metric or a fibrewise symplectic form.
+This file then uses a local frame of the _source_ bundle to test smoothness of a section of a bundle
+of continuous linear maps: such a section is $`C^n` on a subset of the two base sets as soon as its
+evaluations on the frame sections are. Read through a trivialization, a continuous linear map out of
+a finite-dimensional space is recovered from its values on a basis by
+$`T = \sum_j \operatorname{smulRight}(\operatorname{coord}_b(j), T(b(j)))`, and each summand depends
+continuously linearly on $`T(b(j))`. This is the criterion through which a covariant derivative is
+proved to be $`C^n`: the smoothness predicate for covariant derivatives on a set asks for smoothness
+of the hom-bundle section $`\nabla\sigma`, while the constructions of connections produce smoothness
+of the vector fields $`\nabla_X \sigma` one direction $`X` at a time. Applied twice, the same
+criterion tests a section of the bundle of bilinear maps into any normed space on pairs of frame
+vectors, as for a fibre metric or a fibrewise symplectic form.
 
 ## Main results
 
-* `TauCeti.Manifold.localFrameCoeff_localFrame`, `TauCeti.Manifold.localFrameCoeff_basisAt`, and
-  `TauCeti.Manifold.trace_eq_sum_localFrameCoeff`: duality and trace identities for a
-  trivialization frame `e.localFrame b`.
-* `TauCeti.Manifold.basisAt_apply`, `TauCeti.Manifold.symmL_basis_eq_localFrame`, and
-  `TauCeti.Manifold.continuousLinearMapAt_localFrame`: a trivialization transports basis vectors
-  to its local frame and reads those frame vectors back as basis vectors.
-* `Module.Basis.eq_sum_repr_continuousLinearMapAt_smul_localFrame`: a fibre vector is the sum of
-  the local-frame vectors weighted by the coordinates of its reading in `e`.
-* `Bundle.Trivialization.span_range_localFrame_map`: the image of a local frame under a linear
-  map spans the range of that map at every point of the base set.
-* `Bundle.Trivialization.contMDiffOn_localFrame_baseSet_of_basis`: a local frame formed over
-  another scalar field is still `C^n` on the base set for the given smooth bundle structure.
-* `TauCeti.Manifold.coordChangeL_toMatrix`: a trivialization coordinate change has the
+* {forward}`TauCeti.Manifold.localFrameCoeff_localFrame`,
+  {forward}`TauCeti.Manifold.localFrameCoeff_basisAt`, and
+  {forward}`TauCeti.Manifold.trace_eq_sum_localFrameCoeff`: duality and trace identities for a
+  trivialization frame {name}`Bundle.Trivialization.localFrame` of $`e` and $`b`.
+* {forward}`TauCeti.Manifold.basisAt_apply`, {forward}`TauCeti.Manifold.symmL_basis_eq_localFrame`,
+  and {forward}`TauCeti.Manifold.continuousLinearMapAt_localFrame`: a trivialization transports
+  basis vectors to its local frame and reads those frame vectors back as basis vectors.
+* {forward}`Module.Basis.eq_sum_repr_continuousLinearMapAt_smul_localFrame`: a fibre vector is the
+  sum of the local-frame vectors weighted by the coordinates of its reading in $`e`.
+* {forward}`Bundle.Trivialization.span_range_localFrame_map`: the image of a local frame under a
+  linear map spans the range of that map at every point of the base set.
+* {forward}`Bundle.Trivialization.contMDiffOn_localFrame_baseSet_of_basis`: a local frame formed
+  over another scalar field is still $`C^n` on the base set for the given smooth bundle structure.
+* {forward}`TauCeti.Manifold.coordChangeL_toMatrix`: a trivialization coordinate change has the
   change-of-basis matrix between the corresponding local frames.
-* `TauCeti.Manifold.contMDiffOn_hom_of_localFrame`: a section of the bundle of continuous linear
-  maps, possibly along a base map, is `C^n` once its evaluations on a local frame of the source
-  bundle are.
-* `TauCeti.Manifold.contMDiffOn_bilinear_of_localFrame`: a field of bilinear maps into a normed
-  space, possibly along a base map, is `C^n` once its evaluations on pairs of local-frame vectors
-  are.
-* `Bundle.Trivialization.exists_contMDiff_eventuallyEq_localFrame`: near a point of its base set,
-  the local frame of a `C^n` trivialization agrees uniformly with a family of globally `C^n`
-  sections.
-* `Bundle.Trivialization.contMDiff_mul_localFrameCoeff`: the local-frame coefficients of a `C^n`
-  section, multiplied by a `C^n` function supported in the base set, are globally `C^n`.
+* {forward}`TauCeti.Manifold.contMDiffOn_hom_of_localFrame`: a section of the bundle of continuous
+  linear maps, possibly along a base map, is $`C^n` once its evaluations on a local frame of the
+  source bundle are.
+* {forward}`TauCeti.Manifold.contMDiffOn_bilinear_of_localFrame`: a field of bilinear maps into a
+  normed space, possibly along a base map, is $`C^n` once its evaluations on pairs of local-frame
+  vectors are.
+* {forward}`Bundle.Trivialization.exists_contMDiff_eventuallyEq_localFrame`: near a point of its
+  base set, the local frame of a $`C^n` trivialization agrees uniformly with a family of globally
+  $`C^n` sections.
+* {forward}`Bundle.Trivialization.contMDiff_mul_localFrameCoeff`: the local-frame coefficients of a
+  $`C^n` section, multiplied by a $`C^n` function supported in the base set, are globally $`C^n`.
 -/
 
 public section
@@ -95,7 +102,7 @@ theorem localFrameCoeff_localFrame [DecidableEq ι] (hx : x ∈ e.baseSet) (i j 
   rw [hcoeff, IsLocalFrameOn.coeff_apply_self _ hx]
   simp [eq_comm]
 
-/-- A local frame is dual to its own coefficient functionals on the basis sections at `x`. -/
+/-- A local frame is dual to its own coefficient functionals on the basis sections at {lean}`x`. -/
 @[simp]
 theorem localFrameCoeff_basisAt [DecidableEq ι] (hx : x ∈ e.baseSet) (i j : ι) :
     e.localFrameCoeff I b i x (e.basisAt b hx j) = if i = j then 1 else 0 := by
@@ -140,8 +147,8 @@ theorem continuousLinearMapAt_localFrame (hx : x ∈ e.baseSet) (i : ι) :
     e.continuousLinearMapAt 𝕜 x (e.localFrame b i x) = b i := by
   rw [← symmL_basis_eq_localFrame b i, e.continuousLinearMapAt_symmL hx]
 
-/-- A vector of the fibre over a point of the base set of a trivialization `e` is the sum of the
-local-frame vectors weighted by the coordinates of its reading in `e`. -/
+/-- A vector of the fibre over a point of the base set of a trivialization {lean}`e` is the sum of
+the local-frame vectors weighted by the coordinates of its reading in {lean}`e`. -/
 theorem _root_.Module.Basis.eq_sum_repr_continuousLinearMapAt_smul_localFrame [Fintype ι]
     (hx : x ∈ e.baseSet) (v : V x) :
     v = ∑ i, b.repr (e.continuousLinearMapAt 𝕜 x v) i • e.localFrame b i x := by
@@ -195,11 +202,13 @@ variable [∀ x, IsTopologicalAddGroup (V' x)] [∀ x, ContinuousSMul 𝕜 (V' x
   {HN : Type*} [TopologicalSpace HN] {J : ModelWithCorners 𝕜 EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
-/-- **A hom-bundle section is tested on a local frame.** Let `A y : V (f y) →L V' (f y)` be
-continuous linear maps between fibres over a `C^n` base map `f : N → M` which sends `u` into
-`e.baseSet ∩ e'.baseSet`. Then `y ↦ A y` is `C^n` on `u` as soon as each of its evaluations
-`A y (e.localFrame b j (f y))` on the local frame of the source bundle is. For `f = id` this tests
-a section of the bundle of continuous linear maps from `V` to `V'`. -/
+/-- *A hom-bundle section is tested on a local frame.* Let
+{lean}`(A : Π y : N, V (f y) →L[𝕜] V' (f y))` be continuous linear maps between fibres over a $`C^n`
+base map $`f : N \to M` which sends {lean}`u` into {lean}`e.baseSet ∩ e'.baseSet`. Then
+$`y \mapsto A y` is $`C^n` on {lean}`u` as soon as each of its evaluations
+{lean}`fun j y => A y (e.localFrame b j (f y))` on the local frame of the source bundle is. For
+$`f = \operatorname{id}` this tests a section of the bundle of continuous linear maps from {lean}`V`
+to {lean}`V'`. -/
 theorem contMDiffOn_hom_of_localFrame {f : N → M} {u : Set N} (hf : ContMDiffOn J I n f u)
     (hu : MapsTo f u (e.baseSet ∩ e'.baseSet)) {A : Π y : N, V (f y) →L[𝕜] V' (f y)}
     (hA : ∀ j : ι, ContMDiffOn J (I.prod 𝓘(𝕜, F')) n
@@ -232,11 +241,12 @@ theorem contMDiffOn_hom_of_localFrame {f : N → M} {u : Set N} (hf : ContMDiffO
   refine ContinuousLinearMap.coe_injective (b.ext fun j ↦ ?_)
   simp [Basis.coord_apply, Finsupp.single_apply]
 
-/-- **A bilinear field along a base map is tested on pairs of local-frame vectors.**
-Let `f : N → M` be `C^n` on `u` and send `u` into `e.baseSet`. A field of continuous bilinear
-maps `A y : V (f y) →L[𝕜] V (f y) →L[𝕜] G` into a normed space `G` is `C^n` on `u` if its
-evaluations on pairs of local-frame vectors at `f y` are `C^n` there. Taking `f = id` gives the
-criterion for a section of the bundle of bilinear maps. -/
+/-- *A bilinear field along a base map is tested on pairs of local-frame vectors.* Let
+$`f : N \to M` be $`C^n` on {lean}`u` and send {lean}`u` into {lean}`e.baseSet`. A field of
+continuous bilinear maps {lean}`(A : Π y : N, V (f y) →L[𝕜] V (f y) →L[𝕜] G)` into a normed space
+{lean}`G` is $`C^n` on {lean}`u` if its evaluations on pairs of local-frame vectors at $`f(y)` are
+$`C^n` there. Taking $`f = \operatorname{id}` gives the criterion for a section of the bundle of
+bilinear maps. -/
 theorem contMDiffOn_bilinear_of_localFrame {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
     {f : N → M} {u : Set N} (hf : ContMDiffOn J I n f u) (hu : MapsTo f u e.baseSet)
     {A : Π y : N, V (f y) →L[𝕜] V (f y) →L[𝕜] G}
@@ -265,9 +275,10 @@ end TauCeti.Manifold
 
 namespace Bundle.Trivialization
 
-/-- Near a point `x` of the base set of a trivialization `e` of a `C^n` real vector bundle over a
-finite-dimensional Hausdorff `C^n` manifold, the local frame `e.localFrame b` agrees uniformly on a
-neighbourhood of `x` with a family of globally `C^n` sections, for `n ≤ ∞`. -/
+/-- Near a point {lean}`x` of the base set of a trivialization {lean}`e` of a $`C^n` real vector
+bundle over a finite-dimensional Hausdorff $`C^n` manifold, the local frame {lean}`e.localFrame b`
+agrees uniformly on a neighbourhood of {lean}`x` with a family of globally $`C^n` sections, for
+$`n \le \infty`. -/
 theorem exists_contMDiff_eventuallyEq_localFrame
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -292,9 +303,9 @@ theorem exists_contMDiff_eventuallyEq_localFrame
   filter_upwards [hρ1] with y hy i
   simp [hy]
 
-/-- The coefficients of a `C^n` section in the local frame of a trivialization `e`, multiplied by a
-`C^n` function `ρ` supported in `e.baseSet`, are globally `C^n`. Only regularity on `e.baseSet`
-is needed. -/
+/-- The coefficients of a $`C^n` section in the local frame of a trivialization {lean}`e`,
+multiplied by a $`C^n` function {lean}`ρ` supported in {lean}`e.baseSet`, are globally $`C^n`. Only
+regularity on {lean}`e.baseSet` is needed. -/
 theorem contMDiff_mul_localFrameCoeff
     {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

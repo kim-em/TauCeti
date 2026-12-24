@@ -11,57 +11,63 @@ public import TauCeti.Analysis.Convex.Segment
 public import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.RealSmooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Untwisting a transverse zero of a section
 
-Let `L → X` be a complex line bundle over a Riemann surface whose underlying real bundle is smooth,
-and let `σ` be a smooth section of `L` with a transverse zero at `x`. Read in the chart `φ` of `X`
-at `x` and the chart of `L` at `x`, the section is a function `g` of `w = φ z` vanishing at
-`p = φ x`. Its zero is positive when the real derivative of `g` at `p` is close to a complex linear
-map `u ↦ u c`, and negative when it is close to a conjugate linear map `u ↦ conj u c`, in the sense
-that `‖g w - c u‖ < ‖c‖ ‖u‖`, respectively `‖g w - c conj u‖ < ‖c‖ ‖u‖`, for `u = w - p ≠ 0`
-small.
+Let $`L \to X` be a complex line bundle over a Riemann surface whose underlying real bundle is
+smooth, and let $`\sigma` be a smooth section of $`L` with a transverse zero at $`x`. Read in the
+chart $`\varphi` of $`X` at $`x` and the chart of $`L` at $`x`, the section is a function $`g` of
+$`w = \varphi z` vanishing at $`p = \varphi x`. Its zero is positive when the real derivative of
+$`g` at $`p` is close to a complex linear map $`u \mapsto u c`, and negative when it is close to a
+conjugate linear map $`u \mapsto \operatorname{conj}(u) c`, in the sense that
+$`\|g w - c u\| < \|c\| \|u\|`, respectively $`\|g w - c \operatorname{conj}(u)\| < \|c\| \|u\|`,
+for $`u = w - p \ne 0` small.
 
-Twisting `L` at a positive zero by `-x`, and at a negative zero by `x`, removes the zero: this file
-constructs a smooth section of the twist `L(∓x)` with no zero near `x` which agrees with `σ` away
-from a small neighbourhood of `x` (`TauCeti.exists_untwist_section`).
+Twisting $`L` at a positive zero by $`-x`, and at a negative zero by $`x`, removes the zero: this
+file constructs a smooth section of the twist $`L(\mp x)` with no zero near $`x` which agrees with
+$`\sigma` away from a small neighbourhood of $`x` ({forward}`TauCeti.exists_untwist_section`).
 
-The twisted section reads `g / u` in the chart of `L(-x)` at `x`, and `u g` in that of `L(x)`.
-Near a positive zero, `g / u` lies in the open disc of radius `‖c‖` about `c`; near a negative
-zero, `u g` is `‖u‖²` times a point of that disc, because `u conj u = ‖u‖²`. In both cases the
-segment from the twisted reading to the constant `c` avoids `0`, so interpolating with a smooth
-bump function `f` that is `1` near `x` (`TauCeti.untwistSection`) gives a section which is the
-constant `c` near `x`, hence smooth there, and has no zero on the support of `f`. Off the support of
-`f` it is the twist of `σ`, whose only zero near `x` was `x` itself.
+The twisted section reads $`g / u` in the chart of $`L(-x)` at $`x`, and $`u g` in that of $`L(x)`.
+Near a positive zero, $`g / u` lies in the open disc of radius $`\|c\|` about $`c`; near a negative
+zero, $`u g` is $`\|u\|^2` times a point of that disc, because
+$`u \operatorname{conj}(u) = \|u\|^2`. In both cases the segment from the twisted reading to the
+constant $`c` avoids $`0`, so interpolating with a smooth bump function $`f` that is $`1` near $`x`
+({forward}`TauCeti.untwistSection`) gives a section which is the constant $`c` near $`x`, hence
+smooth there, and has no zero on the support of $`f`. Off the support of $`f` it is the twist of
+$`\sigma`, whose only zero near $`x` was $`x` itself.
 
-In the proof of the Riemann–Roch formula for real Cauchy–Riemann operators (McDuff–Salamon,
-Theorem C.1.10), a smooth line bundle `L` is twisted at the zeros of a generic section `σ`, by
-`-xᵢ` at the positive and by `xᵢ` at the negative zeros. Untwisting the zeros one at a time gives a
-nowhere-zero section of the resulting twist, which is therefore trivial.
+In the proof of the Riemann–Roch formula for real Cauchy–Riemann operators (McDuff–Salamon, Theorem
+C.1.10), a smooth line bundle $`L` is twisted at the zeros of a generic section $`\sigma`, by
+$`-x_i` at the positive and by $`x_i` at the negative zeros. Untwisting the zeros one at a time
+gives a nowhere-zero section of the resulting twist, which is therefore trivial.
 
 ## Main definitions
 
-* `TauCeti.untwistSection`: the interpolation, with weight `f`, between the twist of a section and
-  the section which is constant in the chart of the twist at `x`.
+* {forward}`TauCeti.untwistSection`: the interpolation, with weight $`f`, between the twist of a
+  section and the section which is constant in the chart of the twist at $`x`.
 
 ## Main results
 
-* `TauCeti.trivializationAt_untwistSection_ne_zero`: under the estimate, the interpolation has
-  no zero off `x` (by `TauCeti.zero_notMem_segment_of_norm_sub_smul_lt`).
-* `TauCeti.contMDiff_untwistSection`: the interpolation is smooth when `f` is a smooth function
-  equal to `1` near `x` and supported in the chart of the twist at `x`.
-* `TauCeti.exists_untwist_section`: untwisting a zero satisfying the estimate above.
-* `TauCeti.exists_untwist_section_of_isSignedTransverseZero`: untwisting a zero of sign `s`
-  (`TauCeti.IsSignedTransverseZero`), positive in `L(-x)` and negative in `L(x)`, from the
-  derivative of the chart reading.
-* `TauCeti.preferredChartReading_eventuallyEq_of_pointTwistDiv`: away from `x`, the chart
-  reading of a section of `E(±x)` is that of its image in `E` under `pointTwistDiv`, so
-  untwisting at `x` leaves the readings at other points unchanged.
+* {forward}`TauCeti.trivializationAt_untwistSection_ne_zero`: under the estimate, the interpolation
+  has no zero off $`x` (by {name}`TauCeti.zero_notMem_segment_of_norm_sub_smul_lt`).
+* {forward}`TauCeti.contMDiff_untwistSection`: the interpolation is smooth when $`f` is a smooth
+  function equal to $`1` near $`x` and supported in the chart of the twist at $`x`.
+* {forward}`TauCeti.exists_untwist_section`: untwisting a zero satisfying the estimate above.
+* {forward}`TauCeti.exists_untwist_section_of_isSignedTransverseZero`: untwisting a zero of sign
+  $`s` ({name}`TauCeti.IsSignedTransverseZero`), positive in $`L(-x)` and negative in $`L(x)`, from
+  the derivative of the chart reading.
+* {forward}`TauCeti.preferredChartReading_eventuallyEq_of_pointTwistDiv`: away from $`x`, the chart
+  reading of a section of $`E(\pm x)` is that of its image in $`E` under
+  {name (full := TauCeti.pointTwistDiv)}`pointTwistDiv`, so untwisting at $`x` leaves the readings
+  at other points unchanged.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
 -/
 
@@ -92,9 +98,10 @@ local instance instVectorBundleRealSignedPointTwistCoreUntwist (x : X) (s : Bool
 /-! ### The interpolating section -/
 
 variable (L) in
-/-- The section of the signed point twist `L(±x)` interpolating, with weight `1 - f z`, the section
-`σ` of `L` read in the preferred chart of `L` at `z`, which is the twist of `σ` off `x`, and, with
-weight `f z`, the section which is the constant `c` in the chart of the twist at `x`. -/
+/-- The section of the signed point twist $`L(\pm x)` interpolating, with weight {lean}`1 - f z`,
+the section {lean}`σ` of {lean}`L` read in the preferred chart of {lean}`L` at {lean}`z`, which is
+the twist of {lean}`σ` off {lean}`x`, and, with weight {lean}`f z`, the section which is the
+constant {lean}`c` in the chart of the twist at {lean}`x`. -/
 def untwistSection (x : X) (s : Bool) (σ : ∀ z, L z) (f : X → ℝ) (c : ℂ) (z : X) :
     (signedPointTwistCore ℂ L x s).Fiber z :=
   -- The fibre of a `VectorBundleCore` is its model fibre `ℂ` by definition, so the coordinate of
@@ -103,23 +110,23 @@ def untwistSection (x : X) (s : Bool) (σ : ∀ z, L z) (f : X → ℝ) (c : ℂ
       (trivializationAt ℂ L z ⟨z, σ z⟩).2) +
     f z • (trivializationAt ℂ (signedPointTwistCore ℂ L x s).Fiber x).symm z c
 
-/-- Where `f` vanishes, the interpolating section is the twist of `σ`. -/
+/-- Where {lean}`f` vanishes, the interpolating section is the twist of {lean}`σ`. -/
 theorem untwistSection_of_eq_zero {x z : X} {s : Bool} {σ : ∀ z, L z} {f : X → ℝ} {c : ℂ}
     (hf : f z = 0) :
     untwistSection L x s σ f c z = (trivializationAt ℂ L z ⟨z, σ z⟩).2 := by
   simp only [untwistSection, hf, sub_zero, zero_smul, add_zero]
   exact one_smul ℝ _
 
-/-- Away from `x`, where `f` vanishes, the interpolating section is `σ`, read in `L` through
-`pointTwistDiv`. -/
+/-- Away from {lean}`x`, where {lean}`f` vanishes, the interpolating section is {lean}`σ`, read in
+{lean}`L` through {name}`pointTwistDiv`. -/
 theorem pointTwistDiv_untwistSection_of_eq_zero {x z : X} {s : Bool} {σ : ∀ z, L z} {f : X → ℝ}
     {c : ℂ} (hf : f z = 0) (hzx : z ≠ x) :
     pointTwistDiv ℂ L x z (untwistSection L x s σ f c z) = σ z := by
   rw [untwistSection_of_eq_zero hf, pointTwistDiv_apply_of_ne hzx]
   exact (trivializationAt ℂ L z).symm_apply_apply_mk (mem_baseSet_trivializationAt ℂ L z) _
 
-/-- In the chart of the twist at `x`, the interpolating section reads as the interpolation of the
-reading of the twist of `σ` and the constant `c`. -/
+/-- In the chart of the twist at {lean}`x`, the interpolating section reads as the interpolation of
+the reading of the twist of {lean}`σ` and the constant {lean}`c`. -/
 theorem trivializationAt_untwistSection {x z : X} {s : Bool} {σ : ∀ z, L z} {f : X → ℝ} {c : ℂ}
     (hz : z ∈ (trivializationAt ℂ (signedPointTwistCore ℂ L x s).Fiber x).baseSet) :
     (trivializationAt ℂ (signedPointTwistCore ℂ L x s).Fiber x
@@ -137,10 +144,11 @@ section Smooth
 variable {n : ℕ∞ω} [∀ z, Module ℝ (L z)] [∀ z, IsScalarTower ℝ ℂ (L z)] [IsManifold 𝓘(ℂ) n X]
   [ContMDiffVectorBundle n ℂ L 𝓘(ℝ, ℂ)]
 
-/-- **The interpolating section is smooth.** If `σ` is a real-`C^n` section of `L` and `f` is a
-real-`C^n` function equal to `1` near `x` whose support has closure in the chart of the twist at
-`x`, then the interpolating section is a real-`C^n` section of the twist. Near `x` it is the
-constant `c` in the chart of the twist; away from `x` the twist of `σ` is `C^n`. -/
+/-- *The interpolating section is smooth.* If {lean}`σ` is a real-$`C^n` section of {lean}`L` and
+{lean}`f` is a real-$`C^n` function equal to $`1` near {lean}`x` whose support has closure in the
+chart of the twist at {lean}`x`, then the interpolating section is a real-$`C^n` section of the
+twist. Near {lean}`x` it is the constant {lean}`c` in the chart of the twist; away from {lean}`x`
+the twist of {lean}`σ` is $`C^n`. -/
 theorem contMDiff_untwistSection {x : X} {s : Bool} {σ : ∀ z, L z} {f : X → ℝ} {c : ℂ}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) n fun z ↦ TotalSpace.mk' ℂ z (σ z))
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ) n f) (hf₁ : f =ᶠ[𝓝 x] 1)
@@ -189,10 +197,11 @@ end Smooth
 
 /-! ### Untwisting -/
 
-/-- The reading `a g` of the twist of a section lies in the open disc of radius `μ ‖c‖` about
-`μ c` when `g` lies in the open disc of radius `‖c‖ ‖d‖` about `d c` and `a d = μ > 0`: this is
-`a (g - d c)` rescaled. For the twist `L(-x)` it is used with `a = u⁻¹`, `d = u`, `μ = 1`, and
-for `L(x)` with `a = u`, `d = conj u`, `μ = ‖u‖²`. -/
+/-- The reading $`a g` of the twist of a section lies in the open disc of radius $`\mu \|c\|` about
+$`\mu c` when {lean}`g` lies in the open disc of radius $`\|c\| \|d\|` about $`d c` and
+$`a d = \mu > 0`: this is $`a (g - d c)` rescaled. For the twist $`L(-x)` it is used with
+$`a = u^{-1}`, $`d = u`, $`\mu = 1`, and for $`L(x)` with $`a = u`, $`d = \operatorname{conj}(u)`,
+$`\mu = \|u\|^2`. -/
 private theorem norm_mul_sub_smul_lt {a d g c : ℂ} {μ : ℝ} (hμ : 0 < μ) (had : a * d = μ)
     (h : ‖g - d * c‖ < ‖c‖ * ‖d‖) : ‖a * g - μ • c‖ < μ * ‖c‖ := by
   have ha : 0 < ‖a‖ :=
@@ -207,10 +216,11 @@ private theorem norm_mul_sub_smul_lt {a d g c : ℂ} {μ : ℝ} (hμ : 0 < μ) (
 
 section Untwist
 
-/-- **The interpolating section has no zero off `x`.** At a point `z ≠ x` of the chart of the twist
-at `x`, with chart coordinate `w = φ z` and `u = w - φ x`, suppose the chart reading `g` of `σ`
-satisfies `‖g w - c u‖ < ‖c‖ ‖u‖` for the twist `L(-x)`, or `‖g w - c conj u‖ < ‖c‖ ‖u‖` for the
-twist `L(x)`. Then for every weight `f z ∈ [0, 1]` the interpolating section is nonzero at `z`. -/
+/-- *The interpolating section has no zero off {lean}`x`.* At a point $`z \ne x` of the chart of the
+twist at {lean}`x`, with chart coordinate $`w = \varphi z` and $`u = w - \varphi x`, suppose the
+chart reading $`g` of {lean}`σ` satisfies $`\|g w - c u\| < \|c\| \|u\|` for the twist $`L(-x)`, or
+$`\|g w - c \operatorname{conj}(u)\| < \|c\| \|u\|` for the twist $`L(x)`. Then for every weight
+{lean}`f z ∈ [0, 1]` the interpolating section is nonzero at {lean}`z`. -/
 theorem trivializationAt_untwistSection_ne_zero {x z : X} {s : Bool} {σ : ∀ z, L z}
     {f : X → ℝ} {c : ℂ}
     (hz : z ∈ (trivializationAt ℂ (signedPointTwistCore ℂ L x s).Fiber x).baseSet) (hzx : z ≠ x)
@@ -250,12 +260,14 @@ theorem trivializationAt_untwistSection_ne_zero {x z : X} {s : Bool} {σ : ∀ z
 variable [∀ z, Module ℝ (L z)] [∀ z, IsScalarTower ℝ ℂ (L z)] [T2Space X] [IsManifold 𝓘(ℂ) ∞ X]
   [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)]
 
-/-- **Untwisting a zero.** Let `σ` be a smooth section of a smooth complex line bundle `L` over a
-Riemann surface, and `V` a neighbourhood of `x` containing no zero of `σ` other than `x`. Suppose
-that, read in the charts at `x`, `‖g w - c u‖ < ‖c‖ ‖u‖` (for `s = false`) or
-`‖g w - c conj u‖ < ‖c‖ ‖u‖` (for `s = true`) for `u = w - φ x ≠ 0` small. Then the signed point
-twist `L(-x)` (for `s = false`), respectively `L(x)` (for `s = true`), has a smooth section with no
-zero in `V`, which outside `V` is `σ`, read in `L` through `pointTwistDiv`. -/
+/-- *Untwisting a zero.* Let {lean}`σ` be a smooth section of a smooth complex line bundle {lean}`L`
+over a Riemann surface, and {lean}`V` a neighbourhood of {lean}`x` containing no zero of {lean}`σ`
+other than {lean}`x`. Suppose that, read in the charts at {lean}`x`, $`\|g w - c u\| < \|c\| \|u\|`
+(for {lean}`s = false`) or $`\|g w - c \operatorname{conj}(u)\| < \|c\| \|u\|` (for
+{lean}`s = true`) for $`u = w - \varphi x \ne 0` small. Then the signed point twist $`L(-x)` (for
+{lean}`s = false`), respectively $`L(x)` (for {lean}`s = true`), has a smooth section with no zero
+in {lean}`V`, which outside {lean}`V` is {lean}`σ`, read in {lean}`L` through {name}`pointTwistDiv`.
+-/
 theorem exists_untwist_section {x : X} {σ : ∀ z, L z}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ fun z ↦ TotalSpace.mk' ℂ z (σ z))
     {V : Set X} (hV : V ∈ 𝓝 x) (hVσ : ∀ z ∈ V, σ z = 0 → z = x) (s : Bool) {c : ℂ}
@@ -304,12 +316,14 @@ theorem exists_untwist_section {x : X} {σ : ∀ z, L z}
   · have hfz : f z = 0 := image_eq_zero_of_notMem_tsupport fun h ↦ hz (hfS h).1.2
     exact pointTwistDiv_untwistSection_of_eq_zero hfz fun h ↦ hz (h ▸ hx)
 
-/-- **Untwisting a transverse zero.** Let `σ` be a smooth section of `L` vanishing at `x`, and `V`
-a neighbourhood of `x` containing no other zero of `σ`. If `x` is transverse of sign `s`, that is,
-the real derivative `D` of the chart reading of `σ` at `x` is within `‖c‖` of `u ↦ u c`
-(`s = false`, a positive zero) or of `u ↦ conj u c` (`s = true`, a negative zero), then the signed
-point twist `L(-x)` (`s = false`), respectively `L(x)` (`s = true`), has a smooth section with no
-zero in `V`, which outside `V` is `σ`, read in `L` through `pointTwistDiv`. -/
+/-- *Untwisting a transverse zero.* Let {lean}`σ` be a smooth section of {lean}`L` vanishing at
+{lean}`x`, and {lean}`V` a neighbourhood of {lean}`x` containing no other zero of {lean}`σ`. If
+{lean}`x` is transverse of sign {lean}`s`, that is, the real derivative $`D` of the chart reading of
+{lean}`σ` at {lean}`x` is within $`\|c\|` of $`u \mapsto u c` ({lean}`s = false`, a positive zero)
+or of $`u \mapsto \operatorname{conj}(u) c` ({lean}`s = true`, a negative zero), then the signed
+point twist $`L(-x)` ({lean}`s = false`), respectively $`L(x)` ({lean}`s = true`), has a smooth
+section with no zero in {lean}`V`, which outside {lean}`V` is {lean}`σ`, read in {lean}`L` through
+{name}`pointTwistDiv`. -/
 theorem exists_untwist_section_of_isSignedTransverseZero {x : X} {σ : ∀ z, L z}
     (hσ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ fun z ↦ TotalSpace.mk' ℂ z (σ z))
     (hσx : σ x = 0) {V : Set X} (hV : V ∈ 𝓝 x) (hVσ : ∀ z ∈ V, σ z = 0 → z = x) {s : Bool}
@@ -337,9 +351,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
   [∀ z, TopologicalSpace (E z)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- Away from `x`, the chart reading at `y` of a section `τ` of the signed point twist `E(±x)` is
-that of its image in `E` under `pointTwistDiv`: if this image is `σ` near `y`, the two readings
-agree near the chart coordinate of `y`. -/
+/-- Away from {lean}`x`, the chart reading at {lean}`y` of a section {lean}`τ` of the signed point
+twist $`E(\pm x)` is that of its image in {lean}`E` under {name}`pointTwistDiv`: if this image is
+{lean}`σ` near {lean}`y`, the two readings agree near the chart coordinate of {lean}`y`. -/
 theorem preferredChartReading_eventuallyEq_of_pointTwistDiv {x y : X} {s : Bool}
     (hyx : y ≠ x) {τ : ∀ z, (signedPointTwistCore F E x s).Fiber z} {σ : ∀ z, E z}
     (h : ∀ᶠ z in 𝓝 y, pointTwistDiv F E x z (τ z) = σ z) :

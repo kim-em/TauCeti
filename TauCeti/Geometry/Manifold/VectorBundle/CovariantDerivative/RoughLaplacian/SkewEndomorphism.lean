@@ -11,63 +11,70 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
 import TauCeti.Analysis.InnerProductSpace.AlternatingForm.SkewEndomorphism
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.EndomorphismForm
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian of a two-form and of its skew endomorphism
 
-Let `V` be a Riemannian vector bundle with a metric connection `∇`, let `φ` be a field of real
-two-forms on `V`, and let `K` be the field of endomorphisms metric-dual to it,
-`φ(u, w) = ⟪K u, w⟫`; then `K` is skew-adjoint
-(`ContinuousAlternatingMap.inner_apply_eq_neg_inner_apply_of_apply_vecCons_eq_inner`, in
-`TauCeti.Analysis.InnerProductSpace.AlternatingForm.SkewEndomorphism`). On an
-almost Hermitian manifold with `V` the tangent bundle and `φ = F` the real curvature form of a
-connection on a line bundle, `K` is the skew endomorphism of `F`, and the Hermitian part
-`B(v, w) = (F(v, J w) + F(w, J v)) / 2` of `F` is the symmetric endomorphism `-(J K + K J) / 2` of
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.HermitianPart`.
+Let $`V` be a Riemannian vector bundle with a metric connection $`\nabla`, let $`\varphi` be a field
+of real two-forms on $`V`, and let $`K` be the field of endomorphisms metric-dual to it,
+$`\varphi(u, w) = \langle K(u), w \rangle`; then $`K` is skew-adjoint
+({name}`ContinuousAlternatingMap.inner_apply_eq_neg_inner_apply_of_apply_vecCons_eq_inner`, in
+{module}`TauCeti.Analysis.InnerProductSpace.AlternatingForm.SkewEndomorphism`). On an almost
+Hermitian manifold with $`V` the tangent bundle and $`\varphi = F` the real curvature form of a
+connection on a line bundle, $`K` is the skew endomorphism of $`F`, and the Hermitian part
+$`B(v, w) = (F(v, J(w)) + F(w, J(v))) / 2` of $`F` is the symmetric endomorphism $`-(J K + K J) / 2`
+of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.HermitianPart`.
 
-Since the metric is parallel, the identification `φ ↔ K` commutes with covariant
-differentiation. For the connections induced on two-forms
-(`CovariantDerivative.continuousAlternatingMap`) and on endomorphisms (`CovariantDerivative.hom`):
+Since the metric is parallel, the identification $`\varphi \leftrightarrow K` commutes with
+covariant differentiation. For the connections induced on two-forms
+({name}`CovariantDerivative.continuousAlternatingMap`) and on endomorphisms
+({name}`CovariantDerivative.hom`):
 
-* `(∇_a φ)(u, w) = ⟪(∇_a K) u, w⟫`
-  (`CovariantDerivative.IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply`,
-  in `TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.EndomorphismForm`);
-* `∇²φ(a, v)(u, w) = ⟪∇²K(a, v) u, w⟫` for any connection on the tangent bundle
-  (`CovariantDerivative.IsMetricCompatible.`
-  `secondCovariantDerivative_continuousAlternatingMap_apply_eq_inner`);
-* `(∇*∇φ)(u, w) = ⟪(∇*∇K) u, w⟫`
-  (`CovariantDerivative.IsMetricCompatible.roughLaplacian_continuousAlternatingMap_apply_eq_inner`).
+* $`(\nabla_a \varphi)(u, w) = \langle (\nabla_a K)(u), w \rangle`
+  ({name}`CovariantDerivative.IsMetricCompatible.continuousAlternatingMap_apply_eq_inner_hom_apply`,
+  in {module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.EndomorphismForm`);
+* $`\nabla^2 \varphi(a, v)(u, w) = \langle \nabla^2 K(a, v)(u), w \rangle` for any connection on the
+  tangent bundle ({name}`CovariantDerivative.IsMetricCompatible`.
+  {forward (full := CovariantDerivative.IsMetricCompatible.secondCovariantDerivative_continuousAlternatingMap_apply_eq_inner)}`secondCovariantDerivative_continuousAlternatingMap_apply_eq_inner`);
+* $`(\nabla^*\nabla \varphi)(u, w) = \langle (\nabla^*\nabla K)(u), w \rangle`
+  ({forward}`CovariantDerivative.IsMetricCompatible.roughLaplacian_continuousAlternatingMap_apply_eq_inner`).
 
-For a skew-adjoint `J` the Hermitian part of `K` is read off `φ` along `J`,
-`-⟪(J K + K J) u, u⟫ / 2 = φ(u, J u)`
-(`ContinuousAlternatingMap.neg_inner_comp_add_comp_apply_self_div_two_eq_apply_vecCons`), and
-likewise for `∇*∇K` and `∇*∇φ`. So Hamilton's maximum
-principle for the Hermitian part with a non-parallel `J`
-(`CovariantDerivative.IsMetricCompatible.forall_le_neg_inner_comp_add_comp_apply_self_div_two`)
-can be stated with the rough Laplacian of the form itself: if at every unit vector `v` minimizing
-`φ(w, J w)` over all unit vectors `w` of the bundle, with value below `-C`,
+For a skew-adjoint $`J` the Hermitian part of $`K` is read off $`\varphi` along $`J`,
+$`-\langle (J K + K J)(u), u \rangle / 2 = \varphi(u, J(u))`
+({name}`ContinuousAlternatingMap.neg_inner_comp_add_comp_apply_self_div_two_eq_apply_vecCons`), and
+likewise for $`\nabla\cdot\nabla K` and $`\nabla\cdot\nabla\varphi`. So Hamilton's maximum principle
+for the Hermitian part with a non-parallel $`J`
+({name}`CovariantDerivative.IsMetricCompatible.forall_le_neg_inner_comp_add_comp_apply_self_div_two`)
+can be stated with the rough Laplacian of the form itself: if at every unit vector $`v` minimizing
+$`\varphi(w, J w)` over all unit vectors $`w` of the bundle, with value below $`-C`,
 
-`|∇*∇J| |K| + 2 n |∇J| |∇K| < (∇*∇φ)(v, J v)`,
+$`|\nabla^*\nabla J|\,|K| + 2 n\,|\nabla J|\,|\nabla K| < (\nabla^*\nabla \varphi)(v, J(v))`,
 
-then `φ(u, J u) ≥ -C |u|²` everywhere
-(`CovariantDerivative.IsMetricCompatible.forall_le_apply_vecCons_self_apply`). In Taubes's
+then $`\varphi(u, J(u)) \ge -C |u|^2` everywhere
+({forward}`CovariantDerivative.IsMetricCompatible.forall_le_apply_vecCons_self_apply`). In Taubes's
 analysis of the large-parameter Seiberg–Witten equations on a symplectic four-manifold, the
-curvature equation computes `(∇*∇F)(v, J v)` through the Weitzenböck formula for closed two-forms
-(`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`), and
-this lower bound on `F(u, J u)` is the Hermitian curvature theorem.
+curvature equation computes $`(\nabla\cdot\nabla F)(v, J(v))` through the Weitzenböck formula for
+closed two-forms
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.ClosedTwoForm")}`CovariantDerivative.roughLaplacian_continuousAlternatingMap_apply_of_mextDeriv_eq_zero`),
+and this lower bound on $`F(u, J(u))` is the Hermitian curvature theorem.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.roughLaplacian_continuousAlternatingMap_apply_eq_inner`:
+* {forward}`CovariantDerivative.IsMetricCompatible.roughLaplacian_continuousAlternatingMap_apply_eq_inner`:
   the rough Laplacian of a two-form is that of its skew endomorphism.
-* `CovariantDerivative.IsMetricCompatible.forall_le_apply_vecCons_self_apply`: Hamilton's maximum
-  principle for `φ(·, J ·)`, with hypothesis on `(∇*∇φ)(v, J v)`.
+* {forward}`CovariantDerivative.IsMetricCompatible.forall_le_apply_vecCons_self_apply`: Hamilton's
+  maximum principle for $`\varphi(\cdot, J \cdot)`, with hypothesis on
+  $`(\nabla\cdot\nabla\varphi)(v, J(v))`.
 
 ## References
 
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179, Section 4 (the maximum principle for symmetric tensors).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 3.4.
 -/
 
@@ -93,10 +100,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V}
   {φ : Π x : M, V x [⋀^Fin 2]→L[ℝ] ℝ} {K : Π x : M, V x →L[ℝ] V x}
 
-/-- **The second covariant derivative of a two-form is that of its skew endomorphism.** For a
-smooth metric connection `∇` on a Riemannian bundle `V`, any connection `∇ᵀ` on the tangent
-bundle, and smooth fields of two-forms `φ` and endomorphisms `K` with `φ(u, w) = ⟪K u, w⟫`, the
-second covariant derivatives satisfy `∇²φ(a, v)(u, w) = ⟪∇²K(a, v) u, w⟫`. -/
+/-- *The second covariant derivative of a two-form is that of its skew endomorphism.* For a smooth
+metric connection $`\nabla` on a Riemannian bundle {lean}`V`, any connection $`\nabla^T` on the
+tangent bundle, and smooth fields of two-forms {lean}`φ` and endomorphisms {lean}`K` with
+$`\varphi(u, w) = \langle K(u), w \rangle`, the second covariant derivatives satisfy
+$`\nabla^2 \varphi(a, v)(u, w) = \langle \nabla^2 K(a, v)(u), w \rangle`. -/
 theorem secondCovariantDerivative_continuousAlternatingMap_apply_eq_inner
     (hcov : cov.IsMetricCompatible) [ContMDiffCovariantDerivative cov ∞]
     (covT : _root_.CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -126,10 +134,11 @@ theorem secondCovariantDerivative_continuousAlternatingMap_apply_eq_inner
     hcov.continuousAlternatingMap_apply_eq_inner_hom_apply ((hK x).mdifferentiableAt (by simp))
       ((hφ x).mdifferentiableAt (by simp)) (.of_forall hrel) (covT Y x a) u w]
 
-/-- **The rough Laplacian of a two-form is that of its skew endomorphism.** For a smooth metric
-connection `∇` on a Riemannian bundle `V` over a Riemannian manifold, any connection `∇ᵀ` on the
-tangent bundle, and smooth fields of two-forms `φ` and endomorphisms `K` with
-`φ(u, w) = ⟪K u, w⟫`, the rough Laplacians satisfy `(∇*∇φ)(u, w) = ⟪(∇*∇K) u, w⟫`. -/
+/-- *The rough Laplacian of a two-form is that of its skew endomorphism.* For a smooth metric
+connection $`\nabla` on a Riemannian bundle {lean}`V` over a Riemannian manifold, any connection
+$`\nabla^T` on the tangent bundle, and smooth fields of two-forms {lean}`φ` and endomorphisms
+{lean}`K` with $`\varphi(u, w) = \langle K(u), w \rangle`, the rough Laplacians satisfy
+$`(\nabla^*\nabla \varphi)(u, w) = \langle (\nabla^*\nabla K)(u), w \rangle`. -/
 theorem roughLaplacian_continuousAlternatingMap_apply_eq_inner
     [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     (hcov : cov.IsMetricCompatible) [ContMDiffCovariantDerivative cov ∞]
@@ -166,15 +175,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
   {φ : Π x : M, V x [⋀^Fin 2]→L[ℝ] ℝ} {J K : Π x : M, V x →L[ℝ] V x}
 
-/-- **Hamilton's maximum principle for `φ(·, J ·)` with a non-parallel `J`.** On a compact
-boundaryless Riemannian manifold of dimension `n`, let `V` be a Riemannian bundle with a metric
-connection in which every vector extends to a smooth section parallel at its base point, such as
-the tangent bundle with the Levi-Civita connection. Let `J` be a smooth skew-adjoint endomorphism
-field and `φ` a smooth field of two-forms with smooth skew endomorphism `K`,
-`φ(u, w) = ⟪K u, w⟫`. Suppose that at every unit vector `v ∈ V x` minimizing `φ(w, J w)` over all
-unit vectors `w` of the bundle, with value below `-C`, the rough Laplacian of `φ` dominates the
-terms with derivatives of `J`: `|∇*∇J| |K| + 2 n |∇J| |∇K| < (∇*∇φ)(v, J v)`. Then
-`-C |u|² ≤ φ(u, J u)` for every `u`. -/
+/-- *Hamilton's maximum principle for $`\varphi(\cdot, J \cdot)` with a non-parallel {lean}`J`.* On
+a compact boundaryless Riemannian manifold of dimension $`n`, let {lean}`V` be a Riemannian bundle
+with a metric connection in which every vector extends to a smooth section parallel at its base
+point, such as the tangent bundle with the Levi-Civita connection. Let {lean}`J` be a smooth
+skew-adjoint endomorphism field and {lean}`φ` a smooth field of two-forms with smooth skew
+endomorphism {lean}`K`, $`\varphi(u, w) = \langle K(u), w \rangle`. Suppose that at every unit
+vector $`v \in V x` minimizing $`\varphi(w, J w)` over all unit vectors $`w` of the bundle, with
+value below $`-C`, the rough Laplacian of {lean}`φ` dominates the terms with derivatives of
+{lean}`J`:
+$`|\nabla^*\nabla J|\,|K| + 2 n\,|\nabla J|\,|\nabla K| < (\nabla^*\nabla \varphi)(v, J(v))`. Then
+$`-C |u|^2 \le \varphi(u, J(u))` for every {lean}`u`. -/
 theorem forall_le_apply_vecCons_self_apply (hcov : cov.IsMetricCompatible)
     (hrel : ∀ y (u w : V y), φ y ![u, w] = ⟪K y u, w⟫)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F [⋀^Fin 2]→L[ℝ] ℝ)) ∞

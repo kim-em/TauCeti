@@ -9,6 +9,8 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Monoidal
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Tensor
 
+set_option doc.verso true
+
 /-!
 # Smooth coherence equivalences and tensor powers for finite-rank bundle cores
 
@@ -16,19 +18,21 @@ The associator, unitors and symmetry of finite-rank bundle cores are smooth bund
 equivalences. Their underlying maps are exactly those of the existing symmetric monoidal
 category, not new identifications of its objects. In particular the naturality, pentagon,
 triangle and symmetry laws of that category remain the laws of these smooth comparisons.
-Over a complex manifold at regularity `∞` these are biholomorphic bundle equivalences.
+Over a complex manifold at regularity $`\infty` these are biholomorphic bundle equivalences.
 
-Using `FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_contMDiff_totalSpaceMap`,
-monoidal products and the generic monoidal tensor powers `TauCeti.tensorPow` /
-`TauCeti.tensorPowMap` preserve `C^n` cores and `C^n` bundle maps without completeness of `𝕜` or
-manifold assumptions on the base; `TauCeti.ContMDiffFiniteRankBundleCore` in
-`TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Picard` packages this into a symmetric monoidal
-category.
+Using
+{name (full := TauCeti.FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_contMDiff_totalSpaceMap)}`FiniteRankBundleCore.contMDiffOn_inChartCoordinates_of_contMDiff_totalSpaceMap`,
+monoidal products and the generic monoidal tensor powers {name}`TauCeti.tensorPow` /
+{name}`TauCeti.tensorPowMap` preserve $`C^n` cores and $`C^n` bundle maps without completeness of
+$`\mathbb{k}` or manifold assumptions on the base;
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Picard")}`TauCeti.ContMDiffFiniteRankBundleCore`
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Picard` packages this into a
+symmetric monoidal category.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, §3.
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, §3.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
 -/
 
 public section
@@ -204,12 +208,12 @@ end Coherence
 
 section MonoidalContMDiff
 
-/-- The monoidal unit of finite-rank cores is `C^n`. -/
+/-- The monoidal unit of finite-rank cores is $`C^n`. -/
 instance isContMDiff_tensorUnit :
     (𝟙_ (FiniteRankBundleCore 𝕜 B)).core.IsContMDiff I n :=
   isContMDiff_trivial 1
 
-/-- The monoidal product of `C^n` finite-rank cores is `C^n`. -/
+/-- The monoidal product of $`C^n` finite-rank cores is $`C^n`. -/
 instance isContMDiff_tensorObj (A D : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff I n] [D.core.IsContMDiff I n] :
     (A ⊗ D).core.IsContMDiff I n :=
@@ -219,7 +223,7 @@ variable {A A' D D' : FiniteRankBundleCore 𝕜 B}
   [A.core.IsContMDiff I n] [A'.core.IsContMDiff I n]
   [D.core.IsContMDiff I n] [D'.core.IsContMDiff I n]
 
-/-- Monoidal tensor products of `C^n` bundle maps between `C^n` finite-rank cores have `C^n`
+/-- Monoidal tensor products of $`C^n` bundle maps between $`C^n` finite-rank cores have $`C^n`
 total-space maps, without completeness of the scalar field. -/
 theorem contMDiff_totalSpaceMap_monoidalTensorHom (f : A ⟶ A') (g : D ⟶ D')
     (hf : ContMDiff (I.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (I.prod 𝓘(𝕜, Fin A'.rank → 𝕜)) n
@@ -252,7 +256,7 @@ theorem contMDiff_totalSpaceMap_whiskerRight (f : A ⟶ A')
   contMDiff_totalSpaceMap_monoidalTensorHom f (𝟙 D) hf
     (CoordinateHom.contMDiff_totalSpaceMap_id D.core)
 
-/-- Every tensor power of a `C^n` finite-rank core is `C^n`. -/
+/-- Every tensor power of a $`C^n` finite-rank core is $`C^n`. -/
 instance isContMDiff_tensorPow (A : FiniteRankBundleCore 𝕜 B) [A.core.IsContMDiff I n] :
     ∀ m : ℕ, (tensorPow A m).core.IsContMDiff I n
   | 0 => isContMDiff_tensorUnit
@@ -261,7 +265,7 @@ instance isContMDiff_tensorPow (A : FiniteRankBundleCore 𝕜 B) [A.core.IsContM
     isContMDiff_tensorObj A (tensorPow A m)
 
 omit [D.core.IsContMDiff I n] [D'.core.IsContMDiff I n] in
-/-- Taking the `m`-th tensor power preserves `C^n` regularity of glued total-space maps. -/
+/-- Taking the {lean}`m`-th tensor power preserves $`C^n` regularity of glued total-space maps. -/
 theorem contMDiff_totalSpaceMap_tensorPowMap (f : A ⟶ A')
     (hf : ContMDiff (I.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (I.prod 𝓘(𝕜, Fin A'.rank → 𝕜)) n
       f.totalSpaceMap) :

@@ -9,22 +9,28 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Angular coefficients of smooth sections of the Möbius line
 
-The transition between the two native trivializations agrees with the sign of the change in
-angular lift. Consequently a smooth section of the real Möbius line over the unit circle is
-represented by a smooth real function of the angle `t ∈ ℝ`, pulled back along `Circle.exp`
-and antiperiodic under `2π`. This gives a concrete section model for spectral computations.
-The smooth bundle structure is provided by `TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic`.
+The transition between the two native trivializations agrees with the sign of the change in angular
+lift. Consequently a smooth section of the real Möbius line over the unit circle is represented by a
+smooth real function of the angle $`t \in \mathbb{R}`, pulled back along {name}`Circle.exp` and
+antiperiodic under $`2\pi`. This gives a concrete section model for spectral computations. The
+smooth bundle structure is provided by
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Moebius.Basic`.
 
 ## Main definitions and results
 
-* `moebiusAngularLift`: the angular coefficient of a section.
-* `moebiusSectionOfAngularLift`: the inverse construction from an antiperiodic coefficient.
-* `moebiusSmoothSectionEquiv`: the ℝ-linear equivalence between smooth sections and smooth
-  `2π`-antiperiodic functions.
+* {forward (full := TauCeti.moebiusAngularLift)}`moebiusAngularLift`: the angular coefficient of a
+  section.
+* {forward (full := TauCeti.moebiusSectionOfAngularLift)}`moebiusSectionOfAngularLift`: the inverse
+  construction from an antiperiodic coefficient.
+* {forward (full := TauCeti.moebiusSmoothSectionEquiv)}`moebiusSmoothSectionEquiv`: the ℝ-linear
+  equivalence between smooth sections and smooth $`2\pi`-antiperiodic functions.
 -/
 
 public noncomputable section
@@ -34,8 +40,8 @@ open scoped ContDiff Manifold Real Topology
 
 namespace TauCeti
 
-/-- The coefficient `cos ((t - θ) / 2)`, which is ±1 when `t` and `θ` lift the same
-point of the circle. -/
+/-- The coefficient {lean}`cos ((t - θ) / 2)`, which is ±1 when {lean}`t` and {lean}`θ` lift the
+same point of the circle. -/
 def moebiusLiftSign (t θ : ℝ) : ℝ := cos ((t - θ) / 2)
 
 theorem moebiusLiftSign_apply (t θ : ℝ) : moebiusLiftSign t θ = cos ((t - θ) / 2) := (rfl)
@@ -83,14 +89,14 @@ theorem moebiusLiftSign_eq_one_or_eq_neg_one (t θ : ℝ) (h : Circle.exp t = Ci
   rw [moebiusLiftSign_comm θ t, moebiusLiftSign_self, ← sq] at hsq
   exact sq_eq_one_iff.1 hsq
 
-/-- In the frame of chart `i`, a section is represented by its second coordinate. -/
+/-- In the frame of chart {lean}`i`, a section is represented by its second coordinate. -/
 def moebiusCoordinate (i : Bool) (s : ∀ z, moebiusCore.Fiber z) (z : Circle) : ℝ :=
   (moebiusCore.localTriv i ⟨z, s z⟩).2
 
 theorem moebiusCoordinate_apply (i : Bool) (s : ∀ z, moebiusCore.Fiber z) (z : Circle) :
     moebiusCoordinate i s z = (moebiusCore.localTriv i ⟨z, s z⟩).2 := (rfl)
 
-/-- A section is Cⁿ at a point of chart `i` iff its chart-`i` coordinate is Cⁿ there. -/
+/-- A section is Cⁿ at a point of chart {lean}`i` iff its chart-{lean}`i` coordinate is Cⁿ there. -/
 theorem contMDiffAt_section_iff_contMDiffAt_moebiusCoordinate {n : ℕ∞ω} (i : Bool) {z : Circle}
     (hz : z ∈ moebiusBaseSet i) (s : ∀ z, moebiusCore.Fiber z) :
     ContMDiffAt (𝓡 1) ((𝓡 1).prod 𝓘(ℝ)) n (fun x ↦ TotalSpace.mk' ℝ x (s x)) z ↔
@@ -145,7 +151,7 @@ theorem moebiusAngularLift_eq_coordinate (s : ∀ z, moebiusCore.Fiber z) (i : B
     exact (moebiusCore.coordChange_comp j j i z ⟨⟨hj, hj⟩, hi⟩ (s z)).symm
   rw [hchange, moebiusCoordChange_eq_liftSign hj' ht, ← mul_assoc, hsgn]
 
-/-- The angular lift of any section is `2π`-antiperiodic. -/
+/-- The angular lift of any section is $`2\pi`-antiperiodic. -/
 theorem antiperiodic_moebiusAngularLift (s : ∀ z, moebiusCore.Fiber z) :
     Antiperiodic (moebiusAngularLift s) (2 * π) := fun t ↦ by
   simp only [moebiusAngularLift_apply, Circle.exp_add_two_pi,
@@ -174,7 +180,7 @@ theorem contDiff_moebiusAngularLift {n : ℕ∞ω} {s : ∀ z, moebiusCore.Fiber
 
 end TauCeti
 
-/-- A `2π`-antiperiodic function changes between lifts by the Möbius lift coefficient. -/
+/-- A $`2\pi`-antiperiodic function changes between lifts by the Möbius lift coefficient. -/
 theorem Function.Antiperiodic.eq_moebiusLiftSign_mul {f : ℝ → ℝ}
     (hf : Antiperiodic f (2 * π)) {t θ : ℝ} (h : Circle.exp t = Circle.exp θ) :
     f t = TauCeti.moebiusLiftSign t θ * f θ := by
@@ -185,8 +191,8 @@ theorem Function.Antiperiodic.eq_moebiusLiftSign_mul {f : ℝ → ℝ}
 
 namespace TauCeti
 
-/-- Recover a section from a real function of the angle `t ∈ ℝ`, pulled back along
-`Circle.exp`; antiperiodicity under `2π` ensures the chart coordinates agree. -/
+/-- Recover a section from a real function of the angle $`t \in \mathbb{R}`, pulled back along
+{name}`Circle.exp`; antiperiodicity under $`2\pi` ensures the chart coordinates agree. -/
 def moebiusSectionOfAngularLift (f : ℝ → ℝ) (z : Circle) : moebiusCore.Fiber z :=
   let i := moebiusCore.indexAt z
   (moebiusCore.localTriv i).symm z (f (moebiusAngle i z))
@@ -250,7 +256,7 @@ theorem moebiusAngularLift_moebiusSectionOfAngularLift {f : ℝ → ℝ}
   rw [moebiusCoordinate_moebiusSectionOfAngularLift hf i hi]
   exact (hf.eq_moebiusLiftSign_mul (by simp)).symm
 
-/-- Smooth real functions with antiperiod `2π` in the base-angle coordinate. -/
+/-- Smooth real functions with antiperiod $`2\pi` in the base-angle coordinate. -/
 def smoothTwoPiAntiperiodicFunctions : Submodule ℝ (ℝ → ℝ) where
   carrier := {f | ContDiff ℝ ∞ f ∧ Antiperiodic f (2 * π)}
   add_mem' := fun {f g} hf hg ↦ ⟨hf.1.add hg.1, fun t ↦ by
@@ -306,7 +312,7 @@ theorem moebiusSectionOfAngularLift_smul (r : ℝ) (f : ℝ → ℝ) (z : Circle
     ← Trivialization.symmₗ_apply (R := ℝ) _ hz, map_smul]
 
 /-- The ℝ-linear equivalence between smooth sections of the Möbius line bundle and smooth
-`2π`-antiperiodic functions ℝ → ℝ, sending a section to `moebiusAngularLift`. -/
+$`2\pi`-antiperiodic functions ℝ → ℝ, sending a section to {name}`moebiusAngularLift`. -/
 def moebiusSmoothSectionEquiv :
     Cₛ^∞⟮𝓡 1; ℝ, moebiusCore.Fiber⟯ ≃ₗ[ℝ] smoothTwoPiAntiperiodicFunctions where
   toFun s := ⟨moebiusAngularLift s, contDiff_moebiusAngularLift s.contMDiff,

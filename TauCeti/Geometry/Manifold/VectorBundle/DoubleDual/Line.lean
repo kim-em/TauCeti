@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 public import TauCeti.Topology.VectorBundle.DoubleDual.Line
 
+set_option doc.verso true
+
 /-!
 # Smooth double duality with values in a line bundle
 
-Fibrewise evaluation gives a diffeomorphism from a finite-rank vector bundle `V` to
-`Hom(Hom(V, L), L)` for a line bundle `L`. Its smoothness follows from the constant
-formula in the induced Hom frames. Taking `L` to be the density line gives the fibre
-identification used for testing distributional sections of a density-valued dual.
+Fibrewise evaluation gives a diffeomorphism from a finite-rank vector bundle $`V` to
+$`\operatorname{Hom}(\operatorname{Hom}(V, L), L)` for a line bundle $`L`. Its smoothness follows
+from the constant formula in the induced Hom frames. Taking $`L` to be the density line gives the
+fibre identification used for testing distributional sections of a density-valued dual.
 -/
 
 public noncomputable section

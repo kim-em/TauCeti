@@ -9,98 +9,117 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Support
 import TauCeti.Geometry.Manifold.ContMDiffMap.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of distribution densities along smooth maps
 
-Let `f : X → Y` be a smooth map of manifolds modelled on finite-dimensional spaces, and let `G` be a
-normed space. The tests `TauCeti.BundleTest I G (Bundle.Trivial X G)` on `X` are the compactly
-supported smooth maps `X → G`; for `G = ℝ` these are the scalar tests, and the continuous linear
-functionals on them are the distribution densities on `X`, which a smooth density `u μ` defines by
-`s ↦ ∫ s u dμ` without any choice of measure on `X`. Such functionals are pushed forward along `f`,
-as for distributions on open subsets of normed spaces (`Distribution.pushforward`), which this file
-follows.
+Let $`f : X \to Y` be a smooth map of manifolds modelled on finite-dimensional spaces, and let $`G`
+be a normed space. The tests ({name}`TauCeti.BundleTest`) of the trivial bundle
+({name}`Bundle.Trivial`) with fibre $`G` on $`X` are the compactly supported smooth maps
+$`X \to G`; for $`G = \mathbb{R}` these are the scalar tests, and the
+continuous linear functionals on them are the distribution densities on $`X`, which a smooth density
+$`u \mu` defines by $`s \mapsto \int s\, u \, d\mu` without any choice of measure on $`X`. Such
+functionals are pushed forward along $`f`, as for distributions on open subsets of normed spaces
+({name (scope := "TauCeti.Analysis.Distribution.Pushforward")}`TauCeti.Distribution.pushforward`),
+which this file follows.
 
-A test `s` on `Y` pulls back to the smooth map `s ∘ f` on `X`, which is not compactly supported in
-general. Cut off by a smooth compactly supported function `χ`, it is the test `χ (s ∘ f)`, and this
-is a continuous linear map of the test spaces (`TauCeti.BundleTest.cutoffCompCLM`). Its transpose is
-the pushforward `T ↦ T (χ (· ∘ f))` of functionals cut off by `χ`
-(`TauCeti.BundleTest.cutoffPushforwardCLM`). The cutoff pullback needs only locally compact models.
+A test $`s` on $`Y` pulls back to the smooth map $`s \circ f` on $`X`, which is not compactly
+supported in general. Cut off by a smooth compactly supported function $`\chi`, it is the test
+$`\chi (s \circ f)`, and this is a continuous linear map of the test spaces
+({forward}`TauCeti.BundleTest.cutoffCompCLM`). Its transpose is the pushforward
+$`T \mapsto T (\chi (\cdot \circ f))` of functionals cut off by $`\chi`
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM`). The cutoff pullback needs only locally compact
+models.
 
-The supports of functionals also enter through the sets `O` on which they vanish: `T` vanishes on
-`O` when `T s = 0` for every test `s` supported in `O`. For the cutoff pushforward `f_* (χ T)` this
-gives independence of the cutoff (`TauCeti.BundleTest.cutoffPushforwardCLM_congr`), the support
-bound `supp f_* (χ T) ⊆ f (supp χ ∩ supp T)`
-(`TauCeti.BundleTest.cutoffPushforwardCLM_apply_eq_zero_of_disjoint`), the identity law
-(`TauCeti.BundleTest.cutoffPushforwardCLM_id`), functoriality
-(`TauCeti.BundleTest.cutoffPushforwardCLM_cutoffPushforwardCLM` and
-`TauCeti.BundleTest.cutoffPushforwardCLM_cutoffPushforwardCLM_of_eventually_eq_one`), the
-projection formula `g · f_* (χ T) = f_* ((χ · (g ∘ f)) T)`
-(`TauCeti.BundleTest.smulLeftDualCLM_cutoffPushforwardCLM`) and
-`f_* (χ δ_x ℓ) = χ(x) δ_{f x} ℓ` (`TauCeti.BundleTest.cutoffPushforwardCLM_delta`). When `f` is
-proper, `s ∘ f` is itself a test (`TauCeti.BundleTest.compCLM`), and every functional has a
-pushforward `T ↦ T (· ∘ f)` (`TauCeti.BundleTest.pushforwardCLM`), with
-`(g ∘ f)_* = g_* ∘ f_*`, support in `f (supp T)` and `f_* δ_x ℓ = δ_{f x} ℓ`; the cutoff
-pushforward is this pushforward when `χ` is one near the support of `T`
-(`TauCeti.BundleTest.cutoffPushforwardCLM_eq_pushforwardCLM`). Composing a map on tests with
-`compCLM` along a diffeomorphism `e` moves its support by `e`
-(`TauCeti.BundleTest.dsupport_comp_compCLM_subset`); for the swap `(x, y) ↦ (y, x)` of the factors
-of a product this is the swap of tests `TauCeti.BundleTest.swapCLM`.
+The supports of functionals also enter through the sets $`O` on which they vanish: $`T` vanishes on
+$`O` when $`T(s) = 0` for every test $`s` supported in $`O`. For the cutoff pushforward
+$`f_*(\chi T)` this gives independence of the cutoff
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_congr`), the support bound
+$`\operatorname{supp}(f_*(\chi T)) \subseteq f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_apply_eq_zero_of_disjoint`), the identity law
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_id`), functoriality
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_cutoffPushforwardCLM` and
+{forward}`TauCeti.BundleTest.cutoffPushforwardCLM_cutoffPushforwardCLM_of_eventually_eq_one`), the
+projection formula $`g \cdot f_*(\chi T) = f_*((\chi \cdot (g \circ f)) T)`
+({forward}`TauCeti.BundleTest.smulLeftDualCLM_cutoffPushforwardCLM`) and
+$`f_*(\chi \delta_x \ell) = \chi(x) \delta_{f(x)} \ell`
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_delta`). When $`f` is proper, $`s \circ f` is
+itself a test ({forward}`TauCeti.BundleTest.compCLM`), and every functional has a pushforward
+$`T \mapsto T (\cdot \circ f)` ({forward}`TauCeti.BundleTest.pushforwardCLM`), with
+$`(g \circ f)_* = g_* \circ f_*`, support in $`f(\operatorname{supp}(T))` and
+$`f_* \delta_x \ell = \delta_{f(x)} \ell`; the cutoff pushforward is this pushforward when $`\chi`
+is one near the support of $`T`
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_eq_pushforwardCLM`). Composing a map on tests
+with {forward (full := TauCeti.BundleTest.compCLM)}`compCLM` along a diffeomorphism $`e` moves its
+support by $`e` ({forward}`TauCeti.BundleTest.dsupport_comp_compCLM_subset`); for the swap
+$`(x, y) \mapsto (y, x)` of the factors of a product this is the swap of tests
+{forward}`TauCeti.BundleTest.swapCLM`.
 
-The map `f` is *proper on the support* of `T` (`TauCeti.BundleTest.IsProperOnSupport`) if the part
-`supp T ∩ f⁻¹(K)` of the support of `T` (`TauCeti.BundleTest.dsupport`) over every compact
-`K ⊆ Y` is compact; this holds for every continuous `f` when `T` has compact support, and for every
-`T` when `f` is proper. Then `T` has a **pushforward** `f_* T` (`TauCeti.BundleTest.pushforward`),
-the functional on the tests on `Y` given by
+The map $`f` is _proper on the support_ of $`T` ({forward}`TauCeti.BundleTest.IsProperOnSupport`) if
+the part $`\operatorname{supp}(T) \cap f^{-1}(K)` of the support of $`T`
+({name}`TauCeti.BundleTest.dsupport`) over every compact $`K \subseteq Y` is compact; this holds for
+every continuous $`f` when $`T` has compact support, and for every $`T` when $`f` is proper. Then
+$`T` has a *pushforward* $`f_* T` ({forward}`TauCeti.BundleTest.pushforward`), the functional on the
+tests on $`Y` given by
 
-`(f_* T) s = T (χ (s ∘ f))`,
+$`(f_* T)(s) = T(\chi (s \circ f))`,
 
-where `χ` is equal to one near `supp T ∩ f⁻¹(supp s)`. It is characterized by `(f_* T) s = T t` for
-every test `t` on `X` which agrees with `s ∘ f` near each point of the support of `T`
-(`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq`), so it does not depend on the cutoffs. The
-cutoff depends on the support of `s`, so `f_* T` is defined test by test; it is continuous because
-one cutoff serves all the tests supported in a fixed compact set.
+where $`\chi` is equal to one near $`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. It
+is characterized by $`(f_* T)(s) = T(t)` for every test $`t` on $`X` which agrees with $`s \circ f`
+near each point of the support of $`T`
+({forward}`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq`), so it does not depend on the
+cutoffs. The cutoff depends on the support of $`s`, so $`f_* T` is defined test by test; it is
+continuous because one cutoff serves all the tests supported in a fixed compact set.
 
-The construction of the pushforward and its cutoff independence, support and linearity only use
-that `χ (s ∘ f)` is supported in `supp χ ∩ f⁻¹(supp s)` and changes only where the cutoff does.
-They are proved once for every family of cutoff pullbacks along `f` with these two properties
-(`TauCeti.BundleTest.IsCutoffPullback`), between tests of arbitrary bundles, and specialized here
-to `TauCeti.BundleTest.cutoffCompCLM` (`TauCeti.BundleTest.isCutoffPullback_cutoffCompCLM`) and in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward` to the cutoff
-pullbacks of tests into pullback bundles.
+The construction of the pushforward and its cutoff independence, support and linearity only use that
+$`\chi (s \circ f)` is supported in $`\operatorname{supp}(\chi) \cap f^{-1}(\operatorname{supp}(s))`
+and changes only where the cutoff does. They are proved once for every family of cutoff pullbacks
+along $`f` with these two properties ({forward}`TauCeti.BundleTest.IsCutoffPullback`), between tests
+of arbitrary bundles, and specialized here to {forward}`TauCeti.BundleTest.cutoffCompCLM`
+({forward}`TauCeti.BundleTest.isCutoffPullback_cutoffCompCLM`) and in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward` to
+the cutoff pullbacks of tests into pullback bundles.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.cutoffCompCLM`: the cutoff pullback `s ↦ χ (s ∘ f)` of tests.
-* `TauCeti.BundleTest.cutoffPushforwardCLM`: its transpose, the pushforward of functionals cut
-  off by `χ`.
-* `TauCeti.BundleTest.compCLM`, `TauCeti.BundleTest.pushforwardCLM`: the pullback of tests
-  along a proper smooth map and its transpose.
-* `TauCeti.BundleTest.swapCLM`: the swap `Φ ↦ Φ ∘ swap` of tests on a product.
-* `TauCeti.BundleTest.IsProperOnSupport`: `f` is proper on the support of `T`, with
-  `TauCeti.BundleTest.isProperOnSupport_of_isCompact_dsupport` and
-  `TauCeti.BundleTest.isProperOnSupport_of_isCompact_preimage`, and
-  `TauCeti.BundleTest.IsProperOnSupport.prodMap` for maps on products.
-* `TauCeti.BundleTest.IsCutoffPullback`: families of cutoff pullbacks along `f`, with their
-  pushforward `TauCeti.BundleTest.IsCutoffPullback.pushforward` and its values
-  `TauCeti.BundleTest.IsCutoffPullback.pushforward_apply_of_eventuallyEq`.
-* `TauCeti.BundleTest.pushforward`: the pushforward `f_* T`, with its values
-  `TauCeti.BundleTest.pushforward_apply_of_eventuallyEq` on tests supplied by
-  `TauCeti.BundleTest.IsProperOnSupport.exists_forall_eventually_eq`, and
-  `TauCeti.BundleTest.pushforward_apply_eq_cutoffCompCLM`, and
-  `TauCeti.BundleTest.pushforward_eq_cutoffPushforwardCLM` for compactly supported `T`.
-* `TauCeti.BundleTest.dsupport_cutoffPushforwardCLM_subset`: `supp f_* (χ T) ⊆ f (supp χ ∩ supp T)`.
-* `TauCeti.BundleTest.dsupport_pushforward_subset`: `supp (f_* T) ⊆ f (supp T)`, and
-  `TauCeti.BundleTest.IsProperOnSupport.pushforward`.
-* `TauCeti.BundleTest.pushforward_zero`, `TauCeti.BundleTest.pushforward_add`,
-  `TauCeti.BundleTest.pushforward_smul`: linearity in `T`.
-* `TauCeti.BundleTest.pushforward_id`, `TauCeti.BundleTest.pushforward_pushforward`:
-  functoriality, `g_* (f_* T) = (g ∘ f)_* T`.
-* `TauCeti.BundleTest.pushforward_delta`: `f_* δ_x ℓ = δ_{f x} ℓ`.
+* {forward}`TauCeti.BundleTest.cutoffCompCLM`: the cutoff pullback $`s \mapsto \chi (s \circ f)` of
+  tests.
+* {forward}`TauCeti.BundleTest.cutoffPushforwardCLM`: its transpose, the pushforward of functionals
+  cut off by $`\chi`.
+* {forward}`TauCeti.BundleTest.compCLM`, {forward}`TauCeti.BundleTest.pushforwardCLM`: the pullback
+  of tests along a proper smooth map and its transpose.
+* {forward}`TauCeti.BundleTest.swapCLM`: the swap $`\Phi \mapsto \Phi \circ \operatorname{swap}` of
+  tests on a product.
+* {forward}`TauCeti.BundleTest.IsProperOnSupport`: $`f` is proper on the support of $`T`, with
+  {forward}`TauCeti.BundleTest.isProperOnSupport_of_isCompact_dsupport` and
+  {forward}`TauCeti.BundleTest.isProperOnSupport_of_isCompact_preimage`, and
+  {forward}`TauCeti.BundleTest.IsProperOnSupport.prodMap` for maps on products.
+* {forward}`TauCeti.BundleTest.IsCutoffPullback`: families of cutoff pullbacks along $`f`, with
+  their pushforward {forward}`TauCeti.BundleTest.IsCutoffPullback.pushforward` and its values
+  {forward}`TauCeti.BundleTest.IsCutoffPullback.pushforward_apply_of_eventuallyEq`.
+* {forward}`TauCeti.BundleTest.pushforward`: the pushforward $`f_* T`, with its values
+  {forward}`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq` on tests supplied by
+  {forward}`TauCeti.BundleTest.IsProperOnSupport.exists_forall_eventually_eq`, and
+  {forward}`TauCeti.BundleTest.pushforward_apply_eq_cutoffCompCLM`, and
+  {forward}`TauCeti.BundleTest.pushforward_eq_cutoffPushforwardCLM` for compactly supported $`T`.
+* {forward}`TauCeti.BundleTest.dsupport_cutoffPushforwardCLM_subset`:
+  $`\operatorname{supp}(f_*(\chi T)) \subseteq f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`.
+* {forward}`TauCeti.BundleTest.dsupport_pushforward_subset`:
+  $`\operatorname{supp}(f_* T) \subseteq f(\operatorname{supp}(T))`, and
+  {forward}`TauCeti.BundleTest.IsProperOnSupport.pushforward`.
+* {forward}`TauCeti.BundleTest.pushforward_zero`, {forward}`TauCeti.BundleTest.pushforward_add`,
+  {forward}`TauCeti.BundleTest.pushforward_smul`: linearity in $`T`.
+* {forward}`TauCeti.BundleTest.pushforward_id`,
+  {forward}`TauCeti.BundleTest.pushforward_pushforward`: functoriality,
+  $`g_*(f_* T) = (g \circ f)_* T`.
+* {forward}`TauCeti.BundleTest.pushforward_delta`: $`f_* \delta_x \ell = \delta_{f(x)} \ell`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and densities on manifolds) and §8.2 (the pushforward of a
   distribution along a map proper on its support, before Theorem 8.2.13).
 * C. Brouder, N. V. Dang, F. Hélein, *Continuity of the fundamental operations on distributions
@@ -132,19 +151,20 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {T : BundleTest I F V → W} {f : X → Y}
 
 variable (T f) in
-/-- A map `f : X → Y` is **proper on the support** of a map `T` on bundle tests if the part
-`supp T ∩ f⁻¹(K)` of the support of `T` over every compact `K ⊆ Y` is compact. This is the
-condition for the pushforward `f_* T` (`TauCeti.BundleTest.pushforward`). -/
+/-- A map $`f : X \to Y` is *proper on the support* of a map {lean}`T` on bundle tests if the part
+$`\operatorname{supp}(T) \cap f^{-1}(K)` of the support of {lean}`T` over every compact
+$`K \subseteq Y` is compact. This is the condition for the pushforward $`f_* T`
+({forward}`TauCeti.BundleTest.pushforward`). -/
 def IsProperOnSupport : Prop :=
   ∀ K : Set Y, IsCompact K → IsCompact (dsupport T ∩ f ⁻¹' K)
 
-/-- Unfolds `TauCeti.BundleTest.IsProperOnSupport`. -/
+/-- Unfolds {name}`TauCeti.BundleTest.IsProperOnSupport`. -/
 theorem isProperOnSupport_iff :
     IsProperOnSupport T f ↔ ∀ K : Set Y, IsCompact K → IsCompact (dsupport T ∩ f ⁻¹' K) :=
   Iff.rfl
 
-/-- If `f` is proper on the support of `T`, the part of the support of `T` over a compact set is
-compact. -/
+/-- If {lean}`f` is proper on the support of {lean}`T`, the part of the support of {lean}`T` over a
+compact set is compact. -/
 theorem IsProperOnSupport.isCompact (hT : IsProperOnSupport T f) {K : Set Y} (hK : IsCompact K) :
     IsCompact (dsupport T ∩ f ⁻¹' K) :=
   hT K hK
@@ -154,21 +174,22 @@ theorem isProperOnSupport_of_isCompact_preimage (T : BundleTest I F V → W)
     (hf : ∀ K : Set Y, IsCompact K → IsCompact (f ⁻¹' K)) : IsProperOnSupport T f :=
   fun K hK ↦ (hf K hK).inter_left (isClosed_dsupport T)
 
-/-- **Compactly supported maps.** Every continuous map is proper on a support which is compact. -/
+/-- *Compactly supported maps.* Every continuous map is proper on a support which is compact. -/
 theorem isProperOnSupport_of_isCompact_dsupport [T2Space Y] (hT : IsCompact (dsupport T))
     (hf : Continuous f) : IsProperOnSupport T f :=
   fun _ hK ↦ hT.inter_right (hK.isClosed.preimage hf)
 
-/-- A map proper on a set `C`, in the sense that the part `C ∩ f⁻¹(K)` of `C` over every compact
-`K ⊆ Y` is compact, is proper on the support of every map on bundle tests supported in `C`. -/
+/-- A map proper on a set {lean}`C`, in the sense that the part $`C \cap f^{-1}(K)` of {lean}`C`
+over every compact $`K \subseteq Y` is compact, is proper on the support of every map on bundle
+tests supported in {lean}`C`. -/
 theorem isProperOnSupport_of_dsupport_subset {C : Set X}
     (hC : ∀ K : Set Y, IsCompact K → IsCompact (C ∩ f ⁻¹' K)) (hTC : dsupport T ⊆ C) :
     IsProperOnSupport T f := fun K hK ↦ by
   rw [← inter_eq_left.2 hTC, inter_assoc]
   exact (hC K hK).inter_left (isClosed_dsupport T)
 
-/-- If `f` is proper on the support of `T`, it is proper on the support of every map whose
-support lies in that of `T`, possibly a map on the tests of another bundle. -/
+/-- If {lean}`f` is proper on the support of {lean}`T`, it is proper on the support of every map
+whose support lies in that of {lean}`T`, possibly a map on the tests of another bundle. -/
 theorem IsProperOnSupport.mono {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     {V' : X → Type*} [∀ x, AddCommGroup (V' x)] [∀ x, Module ℝ (V' x)]
     [∀ x, TopologicalSpace (V' x)] [TopologicalSpace (TotalSpace F' V')] [FiberBundle F' V']
@@ -185,7 +206,8 @@ theorem IsProperOnSupport.mono {F' : Type*} [NormedAddCommGroup F'] [NormedSpace
 theorem isProperOnSupport_zero : IsProperOnSupport (0 : BundleTest I F V → W) f :=
   fun _ _ ↦ by simp
 
-/-- If `f` is proper on the supports of `T` and `T'`, it is proper on the support of `T + T'`. -/
+/-- If {lean}`f` is proper on the supports of {lean}`T` and {lean}`T'`, it is proper on the support
+of $`T + T'`. -/
 theorem IsProperOnSupport.add {W : Type*} [AddZeroClass W] {T T' : BundleTest I F V → W}
     (hT : IsProperOnSupport T f) (hT' : IsProperOnSupport T' f) :
     IsProperOnSupport (T + T') f := fun K hK ↦ by
@@ -198,7 +220,8 @@ theorem IsProperOnSupport.add {W : Type*} [AddZeroClass W] {T T' : BundleTest I 
   rw [h]
   exact ((hT K hK).union (hT' K hK)).inter_right (isClosed_dsupport _)
 
-/-- If `f` is proper on the support of `T`, it is proper on the support of `c • T`. -/
+/-- If {lean}`f` is proper on the support of {lean}`T`, it is proper on the support of $`c \cdot T`.
+-/
 theorem IsProperOnSupport.smul {R : Type*} [SMulZeroClass R W] (hT : IsProperOnSupport T f)
     (c : R) : IsProperOnSupport (c • T) f :=
   hT.mono (dsupport_smul_subset c T)
@@ -228,9 +251,10 @@ variable {F₁ F₂ F₃ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F�
   {X' Y' : Type*} [TopologicalSpace X'] [T2Space X'] [TopologicalSpace Y'] [T2Space Y']
   {f : X → X'} {g : Y → Y'}
 
-/-- **Products.** If `f` is proper on the support of `S` and `g` on that of `T`, then `f × g` is
-proper on the support of every map `U` on the bundle tests over `X × Y` whose support lies in
-`supp S × supp T`, such as a tensor product of `S` and `T`. -/
+/-- *Products.* If {lean}`f` is proper on the support of {lean}`S` and {lean}`g` on that of
+{lean}`T`, then $`f \times g` is proper on the support of every map {lean}`U` on the bundle tests
+over $`X \times Y` whose support lies in $`\operatorname{supp}(S) \times \operatorname{supp}(T)`,
+such as a tensor product of {lean}`S` and {lean}`T`. -/
 theorem IsProperOnSupport.prodMap (hS : IsProperOnSupport S f) (hT : IsProperOnSupport T g)
     (hU : dsupport U ⊆ dsupport S ×ˢ dsupport T) (hf : Continuous f) (hg : Continuous g) :
     IsProperOnSupport U (Prod.map f g) := by
@@ -270,8 +294,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiberBundle F V] [VectorBundle ℝ F V] [FiniteDimensional ℝ E] [IsManifold I ∞ X] [T2Space X]
   {W : Type*} [Zero W] {T : BundleTest I F V → W} {f : X → Y}
 
-/-- If `f` is proper on the support of `T`, there is a smooth compactly supported function equal
-to one near the part of the support of `T` over a compact set `K`. -/
+/-- If {lean}`f` is proper on the support of {lean}`T`, there is a smooth compactly supported
+function equal to one near the part of the support of {lean}`T` over a compact set {lean}`K`. -/
 theorem IsProperOnSupport.exists_eventually_eq_one (hT : IsProperOnSupport T f) {K : Set Y}
     (hK : IsCompact K) :
     ∃ χ : C^∞⟮I, X; ℝ⟯, HasCompactSupport χ ∧ ∀ᶠ x in 𝓝ˢ (dsupport T ∩ f ⁻¹' K), χ x = 1 :=
@@ -292,21 +316,25 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [∀ x, TopologicalSpace (V' x)] [TopologicalSpace (TotalSpace F' V')]
   [FiberBundle F' V'] [VectorBundle ℝ F' V'] [ContMDiffVectorBundle ∞ F' V' I] [IsManifold I ∞ X]
 
-/-- A family `P` of continuous linear maps from the tests of `V` over `Y` to the tests of `V'`
-over `X`, indexed by the smooth compactly supported functions `χ` on `X`, is a **family of cutoff
-pullbacks along `f : X → Y`** if `P χ s` is supported in `supp χ ∩ f⁻¹(supp s)` and `P χ s - P χ' s`
-is supported where `χ ≠ χ'`. The cutoff pullbacks `s ↦ χ (s ∘ f)` of tests of trivial bundles
-(`TauCeti.BundleTest.cutoffCompCLM`) and `s ↦ χ f^*s` of tests into the pullback bundle
-(`TauCeti.BundleTest.Pullback.cutoffCompCLM`) are such families. Transposing them gives the
-pushforward of functionals on the tests of `V'` (`TauCeti.BundleTest.IsCutoffPullback.pushforward`),
-whose properties are proved here once for all such families. -/
+/-- A family {lean}`P` of continuous linear maps from the tests of {lean}`V` over {lean}`Y` to the
+tests of {lean}`V'` over {lean}`X`, indexed by the smooth compactly supported functions $`\chi` on
+{lean}`X`, is a *family of cutoff pullbacks along $`f : X \to Y`* if $`P \chi s` is supported in
+$`\operatorname{supp}(\chi) \cap f^{-1}(\operatorname{supp}(s))` and $`P \chi s - P \chi' s` is
+supported where $`\chi \ne \chi'`. The cutoff pullbacks $`s \mapsto \chi (s \circ f)` of tests of
+trivial bundles ({forward}`TauCeti.BundleTest.cutoffCompCLM`) and $`s \mapsto \chi f^* s` of tests
+into the pullback bundle
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward")}`TauCeti.BundleTest.Pullback.cutoffCompCLM`)
+are such families. Transposing them gives the pushforward of functionals on the tests of {lean}`V'`
+({forward}`TauCeti.BundleTest.IsCutoffPullback.pushforward`), whose properties are proved here once
+for all such families. -/
 structure IsCutoffPullback (f : X → Y)
     (P : ∀ χ : C^∞⟮I, X; ℝ⟯, HasCompactSupport χ → BundleTest J F V →L[ℝ] BundleTest I F' V') :
     Prop where
-  /-- `P χ s` is supported in the part of the support of `χ` mapped into the support of `s`. -/
+  /-- $`P \chi s` is supported in the part of the support of {lean}`χ` mapped into the support of
+  {lean}`s`. -/
   closure_ne_zero_subset (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (s : BundleTest J F V) :
     closure {x | P χ hχ s x ≠ 0} ⊆ _root_.tsupport χ ∩ f ⁻¹' closure {y | s y ≠ 0}
-  /-- `P χ s - P χ' s` is supported where the cutoffs differ. -/
+  /-- $`P \chi s - P \chi' s` is supported where the cutoffs differ. -/
   closure_sub_ne_zero_subset {χ χ' : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (hχ' : HasCompactSupport χ') (s : BundleTest J F V) :
     closure {x | (P χ hχ s - P χ' hχ' s) x ≠ 0} ⊆ closure {x | χ x ≠ χ' x}
@@ -321,8 +349,9 @@ variable {f : X → Y}
 
 include hP
 
-/-- **Independence of the cutoff.** If `T` vanishes on the tests supported in a set `O`, then
-cutoffs `χ` and `χ'` that agree off a closed subset of `O` give the same pairing `T (P χ s)`. -/
+/-- *Independence of the cutoff.* If {lean}`T` vanishes on the tests supported in a set {lean}`O`,
+then cutoffs {lean}`χ` and {lean}`χ'` that agree off a closed subset of {lean}`O` give the same
+pairing $`T(P \chi s)`. -/
 theorem map_congr {χ χ' : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (hχ' : HasCompactSupport χ') {O : Set X}
     (hT : ∀ t : BundleTest I F' V', closure {x | t x ≠ 0} ⊆ O → T t = 0)
@@ -331,8 +360,9 @@ theorem map_congr {χ χ' : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
   rw [← sub_eq_zero, ← map_sub]
   exact hT _ ((hP.closure_sub_ne_zero_subset hχ hχ' s).trans hχχ')
 
-/-- If `T` vanishes on the tests supported in `O`, then `T (P χ s)` vanishes on the tests `s`
-whose support avoids the image under `f` of the part of the support of `χ` outside `O`. -/
+/-- If {lean}`T` vanishes on the tests supported in {lean}`O`, then $`T(P \chi s)` vanishes on the
+tests {lean}`s` whose support avoids the image under {lean}`f` of the part of the support of
+{lean}`χ` outside {lean}`O`. -/
 theorem map_eq_zero_of_disjoint {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) {O : Set X}
     (hT : ∀ t : BundleTest I F' V', closure {x | t x ≠ 0} ⊆ O → T t = 0)
     {s : BundleTest J F V} (hs : Disjoint (closure {y | s y ≠ 0}) (f '' (_root_.tsupport χ \ O))) :
@@ -343,8 +373,10 @@ theorem map_eq_zero_of_disjoint {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSup
 
 variable [FiniteDimensional ℝ E] [T2Space X]
 
-/-- **The support of a pushforward with a cutoff** lies in the image of the part of the support of
-`T` in the support of the cutoff: `supp (T ∘ P χ) ⊆ f (supp χ ∩ supp T)`. -/
+/-- *The support of a pushforward with a cutoff* lies in the image of the part of the support of
+{lean}`T` in the support of the cutoff:
+$`\operatorname{supp}(T \circ P(\chi)) \subseteq f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`.
+-/
 theorem dsupport_comp_subset [T2Space Y] (hf : Continuous f)
     {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) :
     dsupport (⇑T ∘ ⇑(P χ hχ)) ⊆ f '' (_root_.tsupport χ ∩ dsupport ⇑T) := by
@@ -358,8 +390,8 @@ theorem dsupport_comp_subset [T2Space Y] (hf : Continuous f)
   rw [sdiff_compl]
   exact disjoint_compl_left.mono_left hs
 
-/-- Two cutoffs equal to one near the part of the support of `T` over the support of `s` give the
-same pairing `T (P χ s)`. -/
+/-- Two cutoffs equal to one near the part of the support of {lean}`T` over the support of {lean}`s`
+give the same pairing $`T(P \chi s)`. -/
 theorem map_eq_map_of_eventually_eq_one {s : BundleTest J F V} {χ χ' : C^∞⟮I, X; ℝ⟯}
     (hχc : HasCompactSupport χ) (hχc' : HasCompactSupport χ')
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport ⇑T ∩ f ⁻¹' closure {y | s y ≠ 0}), χ x = 1)
@@ -384,8 +416,9 @@ theorem map_eq_map_of_eventually_eq_one {s : BundleTest J F V} {χ χ' : C^∞�
     mem_closure_iff_nhds.1 (hP.closure_sub_ne_zero_subset hχc hχc' s hx) N hN
   exact hz ((hN1 z hzN).1.trans (hN1 z hzN).2.symm)
 
-/-- The pairing defining `TauCeti.BundleTest.IsCutoffPullback.pushforward`, with the chosen
-cutoff, is the pairing with any cutoff equal to one near `supp T ∩ f⁻¹(supp s)`. -/
+/-- The pairing defining {forward}`TauCeti.BundleTest.IsCutoffPullback.pushforward`, with the chosen
+cutoff, is the pairing with any cutoff equal to one near
+$`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. -/
 private theorem map_choose_eq (hT : IsProperOnSupport ⇑T f) (s : BundleTest J F V)
     {χ : C^∞⟮I, X; ℝ⟯} (hχc : HasCompactSupport χ)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport ⇑T ∩ f ⁻¹' closure {y | s y ≠ 0}), χ x = 1) :
@@ -397,7 +430,7 @@ private theorem map_choose_eq (hT : IsProperOnSupport ⇑T f) (s : BundleTest J 
 variable [IsTopologicalAddGroup W] [ContinuousSMul ℝ W] [LocallyConvexSpace ℝ W]
 
 variable (T) in
-/-- The linear map underlying `TauCeti.BundleTest.IsCutoffPullback.pushforward`. -/
+/-- The linear map underlying {forward}`TauCeti.BundleTest.IsCutoffPullback.pushforward`. -/
 private def pushforwardLinearMap (hT : IsProperOnSupport ⇑T f) : BundleTest J F V →ₗ[ℝ] W where
   toFun s := T (P (hT.exists_eventually_eq_one s.isCompact_tsupport).choose
     (hT.exists_eventually_eq_one s.isCompact_tsupport).choose_spec.1 s)
@@ -420,12 +453,14 @@ private def pushforwardLinearMap (hT : IsProperOnSupport ⇑T f) : BundleTest J 
       map_smul, hP.map_choose_eq hT _ hχc hχ]
 
 variable (T) in
-/-- The **pushforward** `f_* T` of a continuous linear functional `T` on the tests of `V'` over
-`X` through a family `P` of cutoff pullbacks along `f : X → Y` proper on the support of `T`: the
-functional on the tests of `V` over `Y` pairing a test `s` with `T` through `T (P χ s)`, where `χ`
-is a smooth compactly supported function on `X` equal to one near `supp T ∩ f⁻¹(supp s)`. Its
-value does not depend on `χ` (`TauCeti.BundleTest.IsCutoffPullback.pushforward_apply_eq`). It is
-continuous because one cutoff serves all the tests supported in a fixed compact set. -/
+/-- The *pushforward* $`f_* T` of a continuous linear functional {lean}`T` on the tests of
+{lean}`V'` over {lean}`X` through a family {lean}`P` of cutoff pullbacks along $`f : X \to Y` proper
+on the support of {lean}`T`: the functional on the tests of {lean}`V` over {lean}`Y` pairing a test
+$`s` with {lean}`T` through $`T(P \chi s)`, where $`\chi` is a smooth compactly supported function
+on {lean}`X` equal to one near $`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. Its
+value does not depend on $`\chi`
+({forward}`TauCeti.BundleTest.IsCutoffPullback.pushforward_apply_eq`). It is continuous because one
+cutoff serves all the tests supported in a fixed compact set. -/
 def pushforward (hT : IsProperOnSupport ⇑T f) : BundleTest J F V →L_c[ℝ] W where
   toLinearMap := pushforwardLinearMap hP T hT
   cont := by
@@ -439,17 +474,17 @@ def pushforward (hT : IsProperOnSupport ⇑T f) : BundleTest J F V →L_c[ℝ] W
         (hχ.filter_mono (nhdsSet_mono (inter_subset_inter_right _
           (preimage_mono (tsupport_ofSupportedIn_subset K σ)))))).symm
 
-/-- **Values of the pushforward.** `(f_* T) s = T (P χ s)` for every smooth compactly supported
-`χ` equal to one near `supp T ∩ f⁻¹(supp s)`. -/
+/-- *Values of the pushforward.* $`(f_* T)(s) = T(P \chi s)` for every smooth compactly supported
+{lean}`χ` equal to one near $`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. -/
 theorem pushforward_apply_eq (hT : IsProperOnSupport ⇑T f) (s : BundleTest J F V)
     {χ : C^∞⟮I, X; ℝ⟯} (hχc : HasCompactSupport χ)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport ⇑T ∩ f ⁻¹' closure {y | s y ≠ 0}), χ x = 1) :
     hP.pushforward T hT s = T (P χ hχc s) :=
   hP.map_choose_eq hT s hχc hχ
 
-/-- **Values of the pushforward.** `(f_* T) s = T t` for every test `t` on `X` which agrees with
-`P χ s` near each point of the support of `T`, for every cutoff `χ` equal to one near
-`supp T ∩ f⁻¹(supp s)`. -/
+/-- *Values of the pushforward.* $`(f_* T)(s) = T(t)` for every test {lean}`t` on {lean}`X` which
+agrees with $`P \chi s` near each point of the support of {lean}`T`, for every cutoff $`\chi` equal
+to one near $`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. -/
 theorem pushforward_apply_of_eventuallyEq (hT : IsProperOnSupport ⇑T f) (s : BundleTest J F V)
     {t : BundleTest I F' V'}
     (ht : ∀ (χ : C^∞⟮I, X; ℝ⟯) (hχc : HasCompactSupport χ),
@@ -470,8 +505,8 @@ private theorem pushforward_apply_eq_zero (hT : IsProperOnSupport ⇑T f) {s : B
   rw [sdiff_compl]
   exact inter_subset_right
 
-/-- **The support of the pushforward** lies in the image of the support:
-`supp (f_* T) ⊆ f (supp T)`. -/
+/-- *The support of the pushforward* lies in the image of the support:
+$`\operatorname{supp}(f_* T) \subseteq f(\operatorname{supp}(T))`. -/
 theorem dsupport_pushforward_subset [T2Space Y] [LocallyCompactSpace E'] (hf : Continuous f)
     (hT : IsProperOnSupport ⇑T f) : dsupport ⇑(hP.pushforward T hT) ⊆ f '' dsupport ⇑T := by
   have := J.locallyCompactSpace
@@ -487,8 +522,8 @@ theorem dsupport_pushforward_subset [T2Space Y] [LocallyCompactSpace E'] (hf : C
   refine hP.pushforward_apply_eq_zero hT (disjoint_left.2 fun z hz ⟨x, hx, hxz⟩ ↦ (hs hz).2 ?_)
   exact ⟨x, ⟨hx, mem_preimage.2 (hxz ▸ interior_subset (hs hz).1)⟩, hxz⟩
 
-/-- If `f` is proper on the support of `T` and `g ∘ f` is too, then `g` is proper on the support of
-the pushforward `f_* T`. -/
+/-- If {lean}`f` is proper on the support of {lean}`T` and $`g \circ f` is too, then {lean}`g` is
+proper on the support of the pushforward $`f_* T`. -/
 theorem isProperOnSupport_pushforward [T2Space Y] [LocallyCompactSpace E'] (hf : Continuous f)
     {Z : Type*} [TopologicalSpace Z] {g : Y → Z} (hT : IsProperOnSupport ⇑T f)
     (hgfT : IsProperOnSupport ⇑T (g ∘ f)) : IsProperOnSupport ⇑(hP.pushforward T hT) g :=
@@ -560,7 +595,7 @@ section CutoffComp
 
 attribute [local instance] ContMDiffMap.manifoldWeakWhitneyTopology
 
-/-- The linear map underlying `TauCeti.BundleTest.cutoffCompCLM`. -/
+/-- The linear map underlying {forward}`TauCeti.BundleTest.cutoffCompCLM`. -/
 private def cutoffCompLinearMap (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) : BundleTest J G (Trivial Y G) →ₗ[ℝ] BundleTest I G (Trivial X G) where
   toFun s := ofCompactlySupported I G (Trivial X G)
@@ -574,11 +609,12 @@ private def cutoffCompLinearMap (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSup
     ext x
     simp [smul_comm (χ x) a]
 
-/-- The **pullback of tests along a smooth map `f : X → Y`, cut off by `χ`**: a test `s` on `Y`,
-a compactly supported smooth section of the trivial bundle with fibre `G`, is sent to the test
-`x ↦ χ x • s (f x)` on `X`, for a smooth compactly supported function `χ` on `X`. It is a
-continuous linear map for the test topologies. Its transpose is the pushforward of a functional
-cut off by `χ` (`TauCeti.BundleTest.cutoffPushforwardCLM`). -/
+/-- The *pullback of tests along a smooth map $`f : X \to Y`, cut off by {lean}`χ`*: a test $`s` on
+{lean}`Y`, a compactly supported smooth section of the trivial bundle with fibre {lean}`G`, is sent
+to the test $`x \mapsto \chi(x) \cdot s(f(x))` on {lean}`X`, for a smooth compactly supported
+function {lean}`χ` on {lean}`X`. It is a continuous linear map for the test topologies. Its
+transpose is the pushforward of a functional cut off by {lean}`χ`
+({forward}`TauCeti.BundleTest.cutoffPushforwardCLM`). -/
 def cutoffCompCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯) :
     BundleTest J G (Trivial Y G) →L[ℝ] BundleTest I G (Trivial X G) where
   toLinearMap := cutoffCompLinearMap χ hχ f
@@ -608,8 +644,9 @@ theorem cutoffCompCLM_apply (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport
     (s : BundleTest J G (Trivial Y G)) (x : X) : cutoffCompCLM χ hχ f s x = χ x • s (f x) := by
   simp [cutoffCompCLM, cutoffCompLinearMap, ContMDiffSection.smul_apply]
 
-/-- The cutoff pullback of a test `s` agrees with `s ∘ f` near every point of a set `S`, when the
-cutoff is one near the points of `S` mapped into the support of `s`. -/
+/-- The cutoff pullback of a test {lean}`s` agrees with $`s \circ f` near every point of a set
+{lean}`S`, when the cutoff is one near the points of {lean}`S` mapped into the support of {lean}`s`.
+-/
 theorem cutoffCompCLM_eventuallyEq {χ : C^∞⟮I, X; ℝ⟯} (hχc : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (s : BundleTest J G (Trivial Y G)) {S : Set X}
     (hχ : ∀ᶠ x in 𝓝ˢ (S ∩ f ⁻¹' closure {y | s y ≠ 0}), χ x = 1) {x : X} (hx : x ∈ S) :
@@ -629,8 +666,9 @@ theorem cutoffCompCLM_id (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ
   ext φ x
   simp
 
-/-- Compositions with cutoffs compose: composing with `g` and the cutoff `χ'` and then with `f`
-and the cutoff `χ` is composing with `g ∘ f` and the cutoff `χ · (χ' ∘ f)`. -/
+/-- Compositions with cutoffs compose: composing with {lean}`g` and the cutoff {lean}`χ'` and then
+with {lean}`f` and the cutoff {lean}`χ` is composing with $`g \circ f` and the cutoff
+$`\chi \cdot (\chi' \circ f)`. -/
 theorem cutoffCompCLM_cutoffCompCLM (χ' : C^∞⟮J, Y; ℝ⟯) (hχ' : HasCompactSupport χ')
     (g : C^∞⟮J, Y; K, Z⟯) (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (φ : BundleTest K G (Bundle.Trivial Z G)) :
@@ -639,8 +677,8 @@ theorem cutoffCompCLM_cutoffCompCLM (χ' : C^∞⟮J, Y; ℝ⟯) (hχ' : HasComp
   ext x
   simp [smul_smul]
 
-/-- The composition of `φ` with a cutoff is supported in the part of the support of `χ` that `f`
-maps into the support of `φ`. -/
+/-- The composition of {lean}`φ` with a cutoff is supported in the part of the support of {lean}`χ`
+that {lean}`f` maps into the support of {lean}`φ`. -/
 theorem closure_cutoffCompCLM_ne_zero_subset (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (φ : BundleTest J G (Bundle.Trivial Y G)) :
     closure {x | cutoffCompCLM χ hχ f φ x ≠ 0} ⊆
@@ -662,8 +700,9 @@ theorem closure_cutoffCompCLM_sub_ne_zero_subset {χ χ' : C^∞⟮I, X; ℝ⟯}
     exact sub_ne_zero.1 hx.1
 
 variable (f) in
-/-- The cutoff pullbacks `s ↦ χ (s ∘ f)` form a family of cutoff pullbacks along `f`, so the
-generic pushforward theory of `TauCeti.BundleTest.IsCutoffPullback` applies to them. -/
+/-- The cutoff pullbacks $`s \mapsto \chi (s \circ f)` form a family of cutoff pullbacks along
+{lean}`f`, so the generic pushforward theory of {name}`TauCeti.BundleTest.IsCutoffPullback` applies
+to them. -/
 theorem isCutoffPullback_cutoffCompCLM (f : C^∞⟮I, X; J, Y⟯) :
     IsCutoffPullback (I := I) (J := J) (F := G) (V := Trivial Y G) (F' := G) (V' := Trivial X G) f
       fun χ hχ ↦ cutoffCompCLM χ hχ f where
@@ -674,7 +713,8 @@ end CutoffComp
 
 /-! ### Composition of tests with a proper map -/
 
-/-- The composition `φ ↦ φ ∘ f` of tests with a proper smooth map, as a linear map. -/
+/-- The composition $`\varphi \mapsto \varphi \circ f` of tests with a proper smooth map, as a
+linear map. -/
 private def compLinearMap (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f) :
     BundleTest J G (Bundle.Trivial Y G) →ₗ[ℝ] BundleTest I G (Bundle.Trivial X G) where
   toFun φ := ofCompactlySupported I G _
@@ -685,9 +725,9 @@ private def compLinearMap (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f) :
   map_add' φ ψ := by ext x; simp
   map_smul' a φ := by ext x; simp
 
-/-- The **composition** `φ ↦ φ ∘ f` of tests on `Y` with a smooth map `f : X → Y` that is proper,
-so that `φ ∘ f` is again compactly supported. It is a continuous linear map for the test
-topologies. -/
+/-- The *composition* $`\varphi \mapsto \varphi \circ f` of tests on {lean}`Y` with a smooth map
+$`f : X \to Y` that is proper, so that $`\varphi \circ f` is again compactly supported. It is a
+continuous linear map for the test topologies. -/
 def compCLM (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f) :
     BundleTest J G (Bundle.Trivial Y G) →L[ℝ] BundleTest I G (Bundle.Trivial X G) where
   toLinearMap := compLinearMap f hf
@@ -730,8 +770,8 @@ theorem compCLM_compCLM (g : C^∞⟮J, Y; K, Z⟯) (hg : IsProperMap g) (f : C^
   ext x
   simp
 
-/-- The composition of `φ` with a proper map is supported in the preimage of the support
-of `φ`. -/
+/-- The composition of {lean}`φ` with a proper map is supported in the preimage of the support
+of {lean}`φ`. -/
 theorem closure_compCLM_ne_zero_subset (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f)
     (φ : BundleTest J G (Bundle.Trivial Y G)) :
     closure {x | compCLM f hf φ x ≠ 0} ⊆ f ⁻¹' closure {y | φ y ≠ 0} :=
@@ -748,8 +788,9 @@ theorem smulLeftCLM_compCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport
   ext x
   simp
 
-/-- Composing a map `K` on the tests on `X` with the pullback of tests along a diffeomorphism
-`e : X → Y` moves its support by `e`: the support of `s ↦ K (s ∘ e)` lies in `e (supp K)`. -/
+/-- Composing a map {lean}`K` on the tests on {lean}`X` with the pullback of tests along a
+diffeomorphism $`e : X \to Y` moves its support by {lean}`e`: the support of
+$`s \mapsto K (s \circ e)` lies in $`e(\operatorname{supp}(K))`. -/
 theorem dsupport_comp_compCLM_subset {W : Type*} [Zero W] (e : X ≃ₘ^∞⟮I, J⟯ Y)
     (K : BundleTest I G (Bundle.Trivial X G) → W) :
     dsupport (K ∘ compCLM e.toContMDiffMap e.toHomeomorph.isProperMap) ⊆ e '' dsupport K := by
@@ -765,16 +806,18 @@ theorem dsupport_comp_compCLM_subset {W : Type*} [Zero W] (e : X ≃ₘ^∞⟮I,
 
 /-! ### Swapping the factors of a product -/
 
-/-- The **swap of tests** `Φ ↦ Φ ∘ swap`, from the tests on `Y × X` to the tests on `X × Y`,
-where `swap (x, y) = (y, x)`: the composition with the diffeomorphism `Diffeomorph.prodComm`
-(`TauCeti.BundleTest.compCLM`). -/
+/-- The *swap of tests* $`\Phi \mapsto \Phi \circ \operatorname{swap}`, from the tests on
+$`Y \times X` to the tests on $`X \times Y`, where $`\operatorname{swap}(x, y) = (y, x)`: the
+composition with the diffeomorphism {name}`Diffeomorph.prodComm`
+({name}`TauCeti.BundleTest.compCLM`). -/
 def swapCLM :
     BundleTest (J.prod I) G (Bundle.Trivial (Y × X) G) →L[ℝ]
       BundleTest (I.prod J) G (Bundle.Trivial (X × Y) G) :=
   compCLM (Diffeomorph.prodComm I J X Y ∞).toContMDiffMap
     (Diffeomorph.prodComm I J X Y ∞).toHomeomorph.isProperMap
 
-/-- The swap of tests is the composition with the swap: `(swap Φ) (x, y) = Φ (y, x)`. -/
+/-- The swap of tests is the composition with the swap:
+$`(\operatorname{swap}(\Phi))(x, y) = \Phi(y, x)`. -/
 @[simp]
 theorem swapCLM_apply (Φ : BundleTest (J.prod I) G (Bundle.Trivial (Y × X) G)) (z : X × Y) :
     swapCLM Φ z = Φ z.swap :=
@@ -786,8 +829,9 @@ theorem swapCLM_swapCLM (Φ : BundleTest (I.prod J) G (Bundle.Trivial (X × Y) G
     swapCLM (swapCLM Φ) = Φ :=
   BundleTest.ext fun z ↦ by rw [swapCLM_apply, swapCLM_apply, Prod.swap_swap]
 
-/-- Composing a map `K` on the tests on `X × Y` with the swap moves its support by the swap:
-every point of the support of `Φ ↦ K (Φ ∘ swap)` on `Y × X` has its swap in `supp K`. -/
+/-- Composing a map {lean}`K` on the tests on $`X \times Y` with the swap moves its support by the
+swap: every point of the support of $`\Phi \mapsto K(\Phi \circ \operatorname{swap})` on
+$`Y \times X` has its swap in $`\operatorname{supp}(K)`. -/
 theorem dsupport_comp_swapCLM_subset {W : Type*} [Zero W]
     (K : BundleTest (I.prod J) G (Bundle.Trivial (X × Y) G) → W) :
     dsupport (K ∘ (swapCLM :
@@ -804,11 +848,12 @@ section Dual
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] [IsTopologicalAddGroup W]
   [ContinuousConstSMul ℝ W]
 
-/-- The **pushforward of a functional cut off by `χ`**: the transpose `T ↦ T ∘ (χ f^*)` of the
-cutoff pullback of tests (`TauCeti.BundleTest.cutoffCompCLM`), a continuous linear map for the
-topologies of uniform convergence on compact sets of tests. For `T` compactly supported and `χ`
-equal to one near its support, it is the pushforward `f_* T`
-(`TauCeti.BundleTest.pushforward_eq_cutoffPushforwardCLM`). -/
+/-- The *pushforward of a functional cut off by {lean}`χ`*: the transpose
+$`T \mapsto T \circ (\chi f^*)` of the cutoff pullback of tests
+({name}`TauCeti.BundleTest.cutoffCompCLM`), a continuous linear map for the topologies of uniform
+convergence on compact sets of tests. For $`T` compactly supported and {lean}`χ` equal to one near
+its support, it is the pushforward $`f_* T`
+({forward}`TauCeti.BundleTest.pushforward_eq_cutoffPushforwardCLM`). -/
 def cutoffPushforwardCLM (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯) :
     (BundleTest I G (Trivial X G) →L_c[ℝ] W) →L[ℝ] BundleTest J G (Trivial Y G) →L_c[ℝ] W :=
   (cutoffCompCLM χ hχ f).precompCompactConvergenceCLM W
@@ -820,9 +865,10 @@ theorem cutoffPushforwardCLM_apply (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompact
     cutoffPushforwardCLM χ hχ f T s = T (cutoffCompCLM χ hχ f s) :=
   (rfl)
 
-/-- **Independence of the cutoff.** If `T` vanishes on the tests supported in a set `O`, then
-cutoffs `χ` and `χ'` that agree off a closed subset of `O` give the same pushforward of `T`. In
-particular all cutoffs equal to `1` near the support of `T` give the same pushforward. -/
+/-- *Independence of the cutoff.* If {lean}`T` vanishes on the tests supported in a set {lean}`O`,
+then cutoffs {lean}`χ` and {lean}`χ'` that agree off a closed subset of {lean}`O` give the same
+pushforward of {lean}`T`. In particular all cutoffs equal to $`1` near the support of {lean}`T` give
+the same pushforward. -/
 theorem cutoffPushforwardCLM_congr {χ χ' : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (hχ' : HasCompactSupport χ') (f : C^∞⟮I, X; J, Y⟯)
     {T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W} {O : Set X}
@@ -832,10 +878,11 @@ theorem cutoffPushforwardCLM_congr {χ χ' : C^∞⟮I, X; ℝ⟯} (hχ : HasCom
   ext φ
   exact (isCutoffPullback_cutoffCompCLM f).map_congr hχ hχ' hT hχχ' φ
 
-/-- **The support of a pushforward.** If `T` vanishes on the tests supported in `O`, then
-`f_* (χ T)` vanishes on the tests whose support avoids the image under `f` of the part of the
-support of `χ` outside `O`. With `O` the complement of the support of `T`, this says that the
-support of `f_* (χ T)` lies in `f (supp χ ∩ supp T)`. -/
+/-- *The support of a pushforward.* If {lean}`T` vanishes on the tests supported in {lean}`O`, then
+$`f_*(\chi T)` vanishes on the tests whose support avoids the image under {lean}`f` of the part of
+the support of {lean}`χ` outside {lean}`O`. With {lean}`O` the complement of the support of
+{lean}`T`, this says that the support of $`f_*(\chi T)` lies in
+$`f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`. -/
 theorem cutoffPushforwardCLM_apply_eq_zero_of_disjoint {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     {T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W} {O : Set X}
@@ -845,7 +892,7 @@ theorem cutoffPushforwardCLM_apply_eq_zero_of_disjoint {χ : C^∞⟮I, X; ℝ�
     cutoffPushforwardCLM χ hχ f T φ = 0 :=
   (isCutoffPullback_cutoffCompCLM f).map_eq_zero_of_disjoint hχ hT hφ
 
-/-- Along the identity, the pushforward with a cutoff `χ` is the product `χ T`. -/
+/-- Along the identity, the pushforward with a cutoff {lean}`χ` is the product $`\chi T`. -/
 @[simp]
 theorem cutoffPushforwardCLM_id_eq_smulLeftDualCLM (χ : C^∞⟮I, X; ℝ⟯)
     (hχ : HasCompactSupport χ) :
@@ -853,9 +900,9 @@ theorem cutoffPushforwardCLM_id_eq_smulLeftDualCLM (χ : C^∞⟮I, X; ℝ⟯)
   ext T φ
   simp
 
-/-- **The pushforward along the identity.** If `T` vanishes on the tests supported in `O` and the
-cutoff `χ` is equal to `1` off a closed subset of `O`, for instance near the support of `T`, then
-the pushforward of `T` along the identity is `T`. -/
+/-- *The pushforward along the identity.* If {lean}`T` vanishes on the tests supported in {lean}`O`
+and the cutoff {lean}`χ` is equal to $`1` off a closed subset of {lean}`O`, for instance near the
+support of {lean}`T`, then the pushforward of {lean}`T` along the identity is {lean}`T`. -/
 theorem cutoffPushforwardCLM_id {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     {T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W} {O : Set X}
     (hT : ∀ s : BundleTest I G (Bundle.Trivial X G), closure {x | s x ≠ 0} ⊆ O → T s = 0)
@@ -869,9 +916,9 @@ theorem cutoffPushforwardCLM_id {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSup
   have h : (χ x - 1) • φ x ≠ 0 := by rwa [sub_smul, one_smul]
   exact sub_ne_zero.1 (smul_ne_zero_iff.1 h).1
 
-/-- **Functoriality of the pushforward**: pushing `T` forward with the cutoff `χ` along `f` and
-then with the cutoff `χ'` along `g` is pushing `T` forward with the cutoff `χ · (χ' ∘ f)` along
-`g ∘ f`. -/
+/-- *Functoriality of the pushforward*: pushing {lean}`T` forward with the cutoff {lean}`χ` along
+{lean}`f` and then with the cutoff {lean}`χ'` along {lean}`g` is pushing {lean}`T` forward with the
+cutoff $`\chi \cdot (\chi' \circ f)` along $`g \circ f`. -/
 theorem cutoffPushforwardCLM_cutoffPushforwardCLM (χ' : C^∞⟮J, Y; ℝ⟯) (hχ' : HasCompactSupport χ')
     (g : C^∞⟮J, Y; K, Z⟯) (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) :
@@ -882,8 +929,9 @@ theorem cutoffPushforwardCLM_cutoffPushforwardCLM (χ' : C^∞⟮J, Y; ℝ⟯) (
   rw [cutoffCompCLM_cutoffCompCLM]
 
 omit [LocallyCompactSpace E] [IsManifold I ∞ X] [LocallyCompactSpace E'] [IsManifold J ∞ Y] in
-/-- If `χ'` is equal to `1` near the image under `f` of the part of the support of `χ` outside
-`O`, then `χ · (χ' ∘ f)` agrees with `χ` off a closed subset of `O`. -/
+/-- If {lean}`χ'` is equal to $`1` near the image under {lean}`f` of the part of the support of
+{lean}`χ` outside {lean}`O`, then $`\chi \cdot (\chi' \circ f)` agrees with {lean}`χ` off a closed
+subset of {lean}`O`. -/
 private theorem closure_mul_comp_ne_subset {χ : C^∞⟮I, X; ℝ⟯} {χ' : C^∞⟮J, Y; ℝ⟯}
     (f : C^∞⟮I, X; J, Y⟯) {O : Set X}
     (hχ' : ∀ᶠ y in 𝓝ˢ (f '' (_root_.tsupport χ \ O)), χ' y = 1) :
@@ -899,9 +947,10 @@ private theorem closure_mul_comp_ne_subset {χ : C^∞⟮I, X; ℝ⟯} {χ' : C^
   obtain ⟨y, hy, hy'⟩ := (mem_closure_iff_frequently.1 hx).and_eventually h1 |>.exists
   exact hy (by simp [hy'])
 
-/-- **Functoriality of the pushforward**: `(g ∘ f)_* (χ T) = g_* (χ' f_* (χ T))` when `T` vanishes
-on `O` and `χ'` is equal to `1` near the image under `f` of the part of the support of `χ`
-outside `O`, for instance near `f (supp χ ∩ supp T)`. -/
+/-- *Functoriality of the pushforward*: $`(g \circ f)_*(\chi T) = g_*(\chi' f_*(\chi T))` when
+{lean}`T` vanishes on {lean}`O` and {lean}`χ'` is equal to $`1` near the image under {lean}`f` of
+the part of the support of {lean}`χ` outside {lean}`O`, for instance near
+$`f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`. -/
 theorem cutoffPushforwardCLM_cutoffPushforwardCLM_of_eventually_eq_one {χ' : C^∞⟮J, Y; ℝ⟯}
     (hχ' : HasCompactSupport χ') (g : C^∞⟮J, Y; K, Z⟯) {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
@@ -913,8 +962,8 @@ theorem cutoffPushforwardCLM_cutoffPushforwardCLM_of_eventually_eq_one {χ' : C^
   rw [cutoffPushforwardCLM_cutoffPushforwardCLM]
   exact cutoffPushforwardCLM_congr _ _ _ hT (closure_mul_comp_ne_subset f hχ'1)
 
-/-- Multiplying `T` by a smooth function `ψ` before pushing it forward with the cutoff `χ` is
-pushing `T` forward with the cutoff `ψ χ`. -/
+/-- Multiplying {lean}`T` by a smooth function {lean}`ψ` before pushing it forward with the cutoff
+{lean}`χ` is pushing {lean}`T` forward with the cutoff $`\psi \chi`. -/
 theorem cutoffPushforwardCLM_smulLeftDualCLM (ψ : C^∞⟮I, X; ℝ⟯) (χ : C^∞⟮I, X; ℝ⟯)
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) :
@@ -926,8 +975,9 @@ theorem cutoffPushforwardCLM_smulLeftDualCLM (ψ : C^∞⟮I, X; ℝ⟯) (χ : C
   ext x
   simp [smul_smul]
 
-/-- **The pushforward is additive in the cutoff**: pushing `T` forward with the cutoff
-`(ψ₁ + ψ₂) χ` is the sum of its pushforwards with the cutoffs `ψ₁ χ` and `ψ₂ χ`. -/
+/-- *The pushforward is additive in the cutoff*: pushing {lean}`T` forward with the cutoff
+$`(\psi_1 + \psi_2) \chi` is the sum of its pushforwards with the cutoffs $`\psi_1 \chi` and
+$`\psi_2 \chi`. -/
 theorem cutoffPushforwardCLM_add_mul (ψ₁ ψ₂ : C^∞⟮I, X; ℝ⟯) {χ : C^∞⟮I, X; ℝ⟯}
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) :
@@ -937,8 +987,8 @@ theorem cutoffPushforwardCLM_add_mul (ψ₁ ψ₂ : C^∞⟮I, X; ℝ⟯) {χ : 
   rw [← cutoffPushforwardCLM_smulLeftDualCLM _ _ hχ, smulLeftDualCLM_add, _root_.add_apply, map_add,
     cutoffPushforwardCLM_smulLeftDualCLM, cutoffPushforwardCLM_smulLeftDualCLM]
 
-/-- **The pushforward is additive in the cutoff**: pushing `T` forward with the cutoff
-`(∑ i ∈ s, ψ i) χ` is the sum of its pushforwards with the cutoffs `ψ i χ`. -/
+/-- *The pushforward is additive in the cutoff*: pushing {lean}`T` forward with the cutoff
+{lean}`(∑ i ∈ s, ψ i) * χ` is the sum of its pushforwards with the cutoffs $`\psi i \chi`. -/
 theorem cutoffPushforwardCLM_sum_mul {ι : Type*} (s : Finset ι) (ψ : ι → C^∞⟮I, X; ℝ⟯)
     {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) :
@@ -947,8 +997,8 @@ theorem cutoffPushforwardCLM_sum_mul {ι : Type*} (s : Finset ι) (ψ : ι → C
   rw [← cutoffPushforwardCLM_smulLeftDualCLM _ _ hχ, smulLeftDualCLM_sum, _root_.sum_apply, map_sum]
   simp only [cutoffPushforwardCLM_smulLeftDualCLM]
 
-/-- **The projection formula**: multiplying the pushforward `f_* (χ T)` by a smooth function `g`
-on `Y` is pushing `T` forward with the cutoff `χ · (g ∘ f)`. -/
+/-- *The projection formula*: multiplying the pushforward $`f_*(\chi T)` by a smooth function
+{lean}`g` on {lean}`Y` is pushing {lean}`T` forward with the cutoff $`\chi \cdot (g \circ f)`. -/
 theorem smulLeftDualCLM_cutoffPushforwardCLM (g : C^∞⟮J, Y; ℝ⟯) (χ : C^∞⟮I, X; ℝ⟯)
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) :
@@ -962,11 +1012,11 @@ theorem smulLeftDualCLM_cutoffPushforwardCLM (g : C^∞⟮J, Y; ℝ⟯) (χ : C^
 
 /-! ### Pushforward along proper maps -/
 
-/-- The **pushforward** `f_* T` of a continuous linear functional `T` on the tests on `X` along a
-proper smooth map `f : X → Y`: the functional `φ ↦ T (φ ∘ f)` on the tests on `Y`, the transpose
-of the composition with `f` (`TauCeti.BundleTest.compCLM`). It agrees with the pushforward with
-a cutoff equal to `1` near the support of `T`
-(`TauCeti.BundleTest.cutoffPushforwardCLM_eq_pushforwardCLM`). -/
+/-- The *pushforward* $`f_* T` of a continuous linear functional $`T` on the tests on {lean}`X`
+along a proper smooth map $`f : X \to Y`: the functional $`\varphi \mapsto T (\varphi \circ f)` on
+the tests on {lean}`Y`, the transpose of the composition with {lean}`f`
+({name}`TauCeti.BundleTest.compCLM`). It agrees with the pushforward with a cutoff equal to $`1`
+near the support of $`T` ({forward}`TauCeti.BundleTest.cutoffPushforwardCLM_eq_pushforwardCLM`). -/
 def pushforwardCLM (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f) :
     (BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) →L[ℝ]
       BundleTest J G (Bundle.Trivial Y G) →L_c[ℝ] W :=
@@ -986,7 +1036,7 @@ theorem pushforwardCLM_id
   ext T φ
   simp
 
-/-- **Functoriality of the pushforward along proper maps**: `(g ∘ f)_* T = g_* (f_* T)`. -/
+/-- *Functoriality of the pushforward along proper maps*: $`(g \circ f)_* T = g_*(f_* T)`. -/
 theorem pushforwardCLM_pushforwardCLM (g : C^∞⟮J, Y; K, Z⟯) (hg : IsProperMap g)
     (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f) (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W)
     (hgf : IsProperMap (g.comp f) := by exact hg.comp hf) :
@@ -995,10 +1045,10 @@ theorem pushforwardCLM_pushforwardCLM (g : C^∞⟮J, Y; K, Z⟯) (hg : IsProper
   simp only [pushforwardCLM_apply]
   rw [compCLM_compCLM g hg f hf]
 
-/-- **The support of a pushforward along a proper map.** If `T` vanishes on the tests supported
-in `O`, then `f_* T` vanishes on the tests whose support avoids the image under `f` of the
-complement of `O`. With `O` the complement of the support of `T`, this says that the support of
-`f_* T` lies in `f (supp T)`. -/
+/-- *The support of a pushforward along a proper map.* If {lean}`T` vanishes on the tests supported
+in {lean}`O`, then $`f_* T` vanishes on the tests whose support avoids the image under {lean}`f` of
+the complement of {lean}`O`. With {lean}`O` the complement of the support of {lean}`T`, this says
+that the support of $`f_* T` lies in $`f(\operatorname{supp}(T))`. -/
 theorem pushforwardCLM_apply_eq_zero_of_disjoint (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f)
     {T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W} {O : Set X}
     (hT : ∀ s : BundleTest I G (Bundle.Trivial X G), closure {x | s x ≠ 0} ⊆ O → T s = 0)
@@ -1007,7 +1057,7 @@ theorem pushforwardCLM_apply_eq_zero_of_disjoint (f : C^∞⟮I, X; J, Y⟯) (hf
   hT _ fun _ hx ↦ by_contra fun hxO ↦
     hφ.ne_of_mem (closure_compCLM_ne_zero_subset f hf φ hx) (mem_image_of_mem f hxO) rfl
 
-/-- Along a proper map, the pushforward with a cutoff `χ` is the pushforward of `χ T`. -/
+/-- Along a proper map, the pushforward with a cutoff {lean}`χ` is the pushforward of $`\chi T`. -/
 theorem cutoffPushforwardCLM_eq_pushforwardCLM_smulLeftDualCLM (χ : C^∞⟮I, X; ℝ⟯)
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f)
     (T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W) :
@@ -1016,10 +1066,10 @@ theorem cutoffPushforwardCLM_eq_pushforwardCLM_smulLeftDualCLM (χ : C^∞⟮I, 
   rw [cutoffPushforwardCLM_apply, pushforwardCLM_apply, smulLeftDualCLM_apply,
     smulLeftCLM_compCLM χ hχ]
 
-/-- **Agreement with the pushforward along a proper map.** If `T` vanishes on the tests supported
-in `O` and the cutoff `χ` is equal to `1` off a closed subset of `O`, for instance near the
-support of `T`, then the pushforward of `T` with the cutoff `χ` along a proper map `f` is the
-pushforward `f_* T`. -/
+/-- *Agreement with the pushforward along a proper map.* If {lean}`T` vanishes on the tests
+supported in {lean}`O` and the cutoff {lean}`χ` is equal to $`1` off a closed subset of {lean}`O`,
+for instance near the support of {lean}`T`, then the pushforward of {lean}`T` with the cutoff
+{lean}`χ` along a proper map {lean}`f` is the pushforward $`f_* T`. -/
 theorem cutoffPushforwardCLM_eq_pushforwardCLM {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f)
     {T : BundleTest I G (Bundle.Trivial X G) →L_c[ℝ] W} {O : Set X}
@@ -1030,7 +1080,7 @@ theorem cutoffPushforwardCLM_eq_pushforwardCLM {χ : C^∞⟮I, X; ℝ⟯} (hχ 
     ← cutoffPushforwardCLM_id_eq_smulLeftDualCLM χ hχ, cutoffPushforwardCLM_id hχ hT hχ1]
 
 /-- The pushforward of a point mass is a point mass at the image point:
-`f_* (χ δ_x ℓ) = χ(x) δ_{f x} ℓ`. -/
+$`f_*(\chi \delta_x \ell) = \chi(x) \delta_{f(x)} \ell`. -/
 @[simp]
 theorem cutoffPushforwardCLM_delta (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompactSupport χ)
     (f : C^∞⟮I, X; J, Y⟯) (x : X) (ℓ : G →L[ℝ] W) :
@@ -1040,7 +1090,7 @@ theorem cutoffPushforwardCLM_delta (χ : C^∞⟮I, X; ℝ⟯) (hχ : HasCompact
   simp
 
 /-- The pushforward of a point mass along a proper map is the point mass at the image point:
-`f_* δ_x ℓ = δ_{f x} ℓ`. -/
+$`f_* \delta_x \ell = \delta_{f(x)} \ell`. -/
 @[simp]
 theorem pushforwardCLM_delta (f : C^∞⟮I, X; J, Y⟯) (hf : IsProperMap f) (x : X)
     (ℓ : G →L[ℝ] W) :
@@ -1065,28 +1115,30 @@ variable [T2Space X] {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpa
   {T : BundleTest I G (Trivial X G) →L_c[ℝ] W} {f : C^∞⟮I, X; J, Y⟯}
 
 variable (T f) in
-/-- The **pushforward** `f_* T` of a continuous linear functional `T` on the tests of a trivial
-bundle over `X`, along a smooth map `f : X → Y` proper on the support of `T`: the functional on the
-tests of the trivial bundle over `Y` pairing a test `s` with `T` through `T (χ (s ∘ f))`, where `χ`
-is a smooth compactly supported function on `X` equal to one near `supp T ∩ f⁻¹(supp s)`. Its value
-does not depend on `χ` (`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq`). It is the
-pushforward through the family of cutoff pullbacks `TauCeti.BundleTest.cutoffCompCLM`
-(`TauCeti.BundleTest.IsCutoffPullback.pushforward`). For scalar tests these functionals are the
-distribution densities on `X`, and `f_* T` is the pushforward of densities: on a density `u μ` it
-is `s ↦ ∫ s (f x) u x dμ`. -/
+/-- The *pushforward* $`f_* T` of a continuous linear functional {lean}`T` on the tests of a trivial
+bundle over {lean}`X`, along a smooth map $`f : X \to Y` proper on the support of {lean}`T`: the
+functional on the tests of the trivial bundle over {lean}`Y` pairing a test $`s` with {lean}`T`
+through $`T (\chi (s \circ f))`, where $`\chi` is a smooth compactly supported function on {lean}`X`
+equal to one near $`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. Its value does not
+depend on $`\chi` ({forward}`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq`). It is the
+pushforward through the family of cutoff pullbacks {name}`TauCeti.BundleTest.cutoffCompCLM`
+({name}`TauCeti.BundleTest.IsCutoffPullback.pushforward`). For scalar tests these functionals are
+the distribution densities on {lean}`X`, and $`f_* T` is the pushforward of densities: on a density
+$`u \mu` it is $`s \mapsto \int s(f(x))\, u(x) \, d\mu`. -/
 def pushforward (hT : IsProperOnSupport ⇑T f) : BundleTest J G (Trivial Y G) →L_c[ℝ] W :=
   (isCutoffPullback_cutoffCompCLM f).pushforward T hT
 
-/-- **Values of the pushforward with a cutoff.** `(f_* T) s = T (χ (s ∘ f))` for every smooth
-compactly supported `χ` equal to one near `supp T ∩ f⁻¹(supp s)`. -/
+/-- *Values of the pushforward with a cutoff.* $`(f_* T)(s) = T(\chi (s \circ f))` for every smooth
+compactly supported {lean}`χ` equal to one near
+$`\operatorname{supp}(T) \cap f^{-1}(\operatorname{supp}(s))`. -/
 theorem pushforward_apply_eq_cutoffCompCLM (hT : IsProperOnSupport ⇑T f)
     (s : BundleTest J G (Trivial Y G)) {χ : C^∞⟮I, X; ℝ⟯} (hχc : HasCompactSupport χ)
     (hχ : ∀ᶠ x in 𝓝ˢ (dsupport ⇑T ∩ f ⁻¹' closure {y | s y ≠ 0}), χ x = 1) :
     pushforward T f hT s = T (cutoffCompCLM χ hχc f s) :=
   (isCutoffPullback_cutoffCompCLM f).pushforward_apply_eq hT s hχc hχ
 
-/-- **Values of the pushforward.** `(f_* T) s = T t` for every test `t` on `X` which agrees with
-`s ∘ f` near each point of the support of `T`. -/
+/-- *Values of the pushforward.* $`(f_* T)(s) = T(t)` for every test {lean}`t` on {lean}`X` which
+agrees with $`s \circ f` near each point of the support of {lean}`T`. -/
 theorem pushforward_apply_of_eventuallyEq (hT : IsProperOnSupport ⇑T f)
     (s : BundleTest J G (Trivial Y G)) {t : BundleTest I G (Trivial X G)}
     (ht : ∀ x ∈ dsupport ⇑T, ∀ᶠ z in 𝓝 x, t z = s (f z)) : pushforward T f hT s = T t :=
@@ -1094,17 +1146,17 @@ theorem pushforward_apply_of_eventuallyEq (hT : IsProperOnSupport ⇑T f)
     ((cutoffCompCLM_eventuallyEq hχc f s hχ hx).and (ht x hx)).mono fun _ h ↦ h.1.trans h.2.symm
 
 omit [IsTopologicalAddGroup W] [ContinuousSMul ℝ W] [LocallyConvexSpace ℝ W] in
-/-- If `f` is proper on the support of `T`, every test `s` on `Y` has a test on `X` agreeing with
-`s ∘ f` near each point of the support of `T`; by
-`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq`, `T` pairs it with the value of `f_* T`
-on `s`. -/
+/-- If {lean}`f` is proper on the support of {lean}`T`, every test {lean}`s` on {lean}`Y` has a test
+on {lean}`X` agreeing with $`s \circ f` near each point of the support of {lean}`T`; by
+{name}`TauCeti.BundleTest.pushforward_apply_of_eventuallyEq`, {lean}`T` pairs it with the value of
+$`f_* T` on {lean}`s`. -/
 theorem IsProperOnSupport.exists_forall_eventually_eq (hT : IsProperOnSupport ⇑T f)
     (s : BundleTest J G (Trivial Y G)) :
     ∃ t : BundleTest I G (Trivial X G), ∀ x ∈ dsupport ⇑T, ∀ᶠ z in 𝓝 x, t z = s (f z) :=
   have h := (hT.exists_eventually_eq_one s.isCompact_tsupport).choose_spec
   ⟨cutoffCompCLM _ h.1 f s, fun _ hx ↦ cutoffCompCLM_eventuallyEq h.1 f s h.2 hx⟩
 
-/-- **The pushforward of a compactly supported functional** is its pushforward cut off by any
+/-- *The pushforward of a compactly supported functional* is its pushforward cut off by any
 smooth compactly supported function equal to one near its support. -/
 theorem pushforward_eq_cutoffPushforwardCLM (hT : IsProperOnSupport ⇑T f) {χ : C^∞⟮I, X; ℝ⟯}
     (hχc : HasCompactSupport χ) (hχ : ∀ᶠ x in 𝓝ˢ (dsupport ⇑T), χ x = 1) :
@@ -1116,21 +1168,23 @@ theorem pushforward_eq_cutoffPushforwardCLM (hT : IsProperOnSupport ⇑T f) {χ 
 /-! ### The support of the pushforward -/
 
 omit [ContinuousSMul ℝ W] [LocallyConvexSpace ℝ W] in
-/-- **The support of a pushforward with a cutoff** lies in the image of the part of the support of
-`T` in the support of the cutoff: `supp f_* (χ T) ⊆ f (supp χ ∩ supp T)`. -/
+/-- *The support of a pushforward with a cutoff* lies in the image of the part of the support of
+{lean}`T` in the support of the cutoff:
+$`\operatorname{supp}(f_*(\chi T)) \subseteq f(\operatorname{supp}(\chi) \cap \operatorname{supp}(T))`.
+-/
 theorem dsupport_cutoffPushforwardCLM_subset [T2Space Y] [ContinuousConstSMul ℝ W]
     {χ : C^∞⟮I, X; ℝ⟯} (hχ : HasCompactSupport χ) :
     dsupport ⇑(cutoffPushforwardCLM χ hχ f T) ⊆ f '' (_root_.tsupport χ ∩ dsupport ⇑T) :=
   (isCutoffPullback_cutoffCompCLM f).dsupport_comp_subset f.contMDiff.continuous hχ
 
-/-- **The support of the pushforward** lies in the image of the support:
-`supp (f_* T) ⊆ f (supp T)`. -/
+/-- *The support of the pushforward* lies in the image of the support:
+$`\operatorname{supp}(f_* T) \subseteq f(\operatorname{supp}(T))`. -/
 theorem dsupport_pushforward_subset [T2Space Y] (hT : IsProperOnSupport ⇑T f) :
     dsupport ⇑(pushforward T f hT) ⊆ f '' dsupport ⇑T :=
   (isCutoffPullback_cutoffCompCLM f).dsupport_pushforward_subset f.contMDiff.continuous hT
 
-/-- If `f` is proper on the support of `T` and `g ∘ f` is too, then `g` is proper on the support of
-the pushforward `f_* T`. -/
+/-- If {lean}`f` is proper on the support of {lean}`T` and $`g \circ f` is too, then {lean}`g` is
+proper on the support of the pushforward $`f_* T`. -/
 theorem IsProperOnSupport.pushforward [T2Space Y] {Z : Type*} [TopologicalSpace Z] {g : Y → Z}
     (hT : IsProperOnSupport ⇑T f) (hgfT : IsProperOnSupport ⇑T (g ∘ f)) :
     IsProperOnSupport ⇑(pushforward T f hT) g :=
@@ -1161,15 +1215,15 @@ theorem pushforward_smul {R : Type*} [Monoid R] [DistribMulAction R W] [SMulComm
 /-! ### Functoriality -/
 
 omit [FiniteDimensional ℝ E'] [IsManifold J ∞ Y] in
-/-- **The pushforward along the identity** is the identity. -/
+/-- *The pushforward along the identity* is the identity. -/
 @[simp]
 theorem pushforward_id (hT : IsProperOnSupport ⇑T (ContMDiffMap.id : C^∞⟮I, X; I, X⟯)) :
     pushforward T ContMDiffMap.id hT = T := by
   ext s
   exact pushforward_apply_of_eventuallyEq hT s fun _ _ ↦ Eventually.of_forall fun _ ↦ rfl
 
-/-- **Functoriality of the pushforward**: pushing `T` forward along `f` and then along `g` is
-pushing it forward along `g ∘ f`. -/
+/-- *Functoriality of the pushforward*: pushing {lean}`T` forward along {lean}`f` and then along
+{lean}`g` is pushing it forward along $`g \circ f`. -/
 theorem pushforward_pushforward [T2Space Y] {E'' H'' Z : Type*} [NormedAddCommGroup E'']
     [NormedSpace ℝ E''] [FiniteDimensional ℝ E''] [TopologicalSpace H'']
     {K : ModelWithCorners ℝ E'' H''}
@@ -1202,8 +1256,8 @@ theorem pushforward_pushforward [T2Space Y] {E'' H'' Z : Type*} [NormedAddCommGr
 
 /-! ### Point masses -/
 
-/-- **The pushforward of a point mass** is the point mass at the image point:
-`f_* δ_x ℓ = δ_{f x} ℓ`. -/
+/-- *The pushforward of a point mass* is the point mass at the image point:
+$`f_* \delta_x \ell = \delta_{f(x)} \ell`. -/
 @[simp]
 theorem pushforward_delta (x : X) (ℓ : G →L[ℝ] W)
     (h : IsProperOnSupport ⇑(delta (I := I) (F := G) (V := Trivial X G) x ℓ) f) :

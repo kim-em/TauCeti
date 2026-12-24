@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Coordinate.Metric
 import TauCeti.Analysis.Calculus.ContDiff.Bilinear.Compactness
 
+set_option doc.verso true
+
 /-!
 # Compactness of smooth metric coefficients
 
@@ -18,7 +20,7 @@ uniformly on each compact subset.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.6.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.6.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

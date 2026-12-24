@@ -10,23 +10,26 @@ public import TauCeti.Topology.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivialization of a line bundle by a nowhere-zero section
 
-A nowhere-zero `C^n` section of a line bundle gives a fibre-linear `C^n` diffeomorphism
-from the trivial line bundle. Its forward map takes a scalar to that scalar times the
-chosen section. Its inverse is the coordinate along the chosen section, with the base
-point unchanged. Hence the coordinate of a `C^n` section along the chosen one is a `C^n` function
-(`TauCeti.VectorBundle.contMDiff_lineCoord_apply`): every `C^n` section is a `C^n` multiple of the
-chosen section (`TauCeti.VectorBundle.exists_contMDiffMap_forall_eq_smul`). The model field can
-be the line's scalar field or a subfield over which the latter is finite dimensional. In
-particular, the construction applies to a holomorphic section using the complex model and to a
-smooth complex line bundle using the real model.
+A nowhere-zero $`C^n` section of a line bundle gives a fibre-linear $`C^n` diffeomorphism from the
+trivial line bundle. Its forward map takes a scalar to that scalar times the chosen section. Its
+inverse is the coordinate along the chosen section, with the base point unchanged. Hence the
+coordinate of a $`C^n` section along the chosen one is a $`C^n` function
+({forward}`TauCeti.VectorBundle.contMDiff_lineCoord_apply`): every $`C^n` section is a $`C^n`
+multiple of the chosen section ({forward}`TauCeti.VectorBundle.exists_contMDiffMap_forall_eq_smul`).
+The model field can be the line's scalar field or a subfield over which the latter is finite
+dimensional. In particular, the construction applies to a holomorphic section using the complex
+model and to a smooth complex line bundle using the real model.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §2.2.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §2.2.
 -/
 
 public section
@@ -52,7 +55,7 @@ variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   (hs₀ : ∀ b, s b ≠ 0)
 
 /-- The trivial line bundle maps diffeomorphically onto a line bundle with a nowhere-zero
-`C^n` section. The fibre map is the scalar-linear map taking `1` to the section. -/
+$`C^n` section. The fibre map is the scalar-linear map taking $`1` to the section. -/
 def lineSectionDiffeomorph :
     TotalSpace 𝕜' (Trivial B 𝕜') ≃ₘ^n⟮I.prod 𝓘(𝕜, 𝕜'), I.prod 𝓘(𝕜, F)⟯ TotalSpace F V :=
   bundleDiffeomorph (fun b ↦ (lineCoord hF (hs₀ b)).symm.restrictScalars' 𝕜) <| by
@@ -81,7 +84,7 @@ theorem lineSectionDiffeomorph_symm_apply (p : TotalSpace F V) :
     ContinuousLinearEquiv.coe_restrictScalars'_symm, ContinuousLinearEquiv.symm_symm]
 
 include hs in
-/-- The coordinate of a `C^n` section along the chosen nowhere-zero section is a `C^n`
+/-- The coordinate of a $`C^n` section along the chosen nowhere-zero section is a $`C^n`
 function. -/
 theorem contMDiff_lineCoord_apply {t : ∀ b, V b}
     (ht : ContMDiff I (I.prod 𝓘(𝕜, F)) n fun b ↦ TotalSpace.mk' F b (t b)) :
@@ -91,7 +94,7 @@ theorem contMDiff_lineCoord_apply {t : ∀ b, V b}
   exact (Trivial.contMDiff_mk_iff.mp h).2
 
 include hF hs hs₀ in
-/-- Every `C^n` section of a line bundle is a `C^n` function times a nowhere-zero `C^n`
+/-- Every $`C^n` section of a line bundle is a $`C^n` function times a nowhere-zero $`C^n`
 section. -/
 theorem exists_contMDiffMap_forall_eq_smul {t : ∀ b, V b}
     (ht : ContMDiff I (I.prod 𝓘(𝕜, F)) n fun b ↦ TotalSpace.mk' F b (t b)) :

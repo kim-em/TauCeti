@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundleMap
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.BundlePushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of bundle-valued distribution densities commutes with contraction
 
-Let `f : X → Y` be a smooth map of manifolds modelled on finite-dimensional real normed spaces
-and `V → Y` a smooth real vector bundle. A functional `T` on the tests of the pullback
-bundle `f*V` over `X` is pushed forward to a functional on the tests of `V`, as
-`f_* (χ T) : s ↦ T (χ f^*s)` with a compactly supported smooth cutoff `χ`
-(`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`), and, when `f` is proper on the support of
-`T`, as `TauCeti.BundleTest.Pullback.pushforward`. The contraction of a functional `S` on the
-tests of `V` with a smooth section `s` of `V` is the scalar functional `⟨S, s⟩ : φ ↦ S (φ s)`
-(`TauCeti.BundleTest.smulSectionDualCLM`). Pulling back the test `φ s` along `f` gives
-`(φ ∘ f) f^*s`, so pushforward commutes with contraction:
+Let $`f : X \to Y` be a smooth map of manifolds modelled on finite-dimensional real normed spaces
+and $`V \to Y` a smooth real vector bundle. A functional $`T` on the tests of the pullback bundle
+$`f\cdot V` over $`X` is pushed forward to a functional on the tests of $`V`, as
+$`f_*(\chi T) : s \mapsto T(\chi f^*s)` with a compactly supported smooth cutoff $`\chi`
+({name}`TauCeti.BundleTest.Pullback.cutoffPushforwardCLM`), and, when $`f` is proper on the support
+of $`T`, as {name}`TauCeti.BundleTest.Pullback.pushforward`. The contraction of a functional $`S` on
+the tests of $`V` with a smooth section $`s` of $`V` is the scalar functional
+$`\langle S, s\rangle : \varphi \mapsto S(\varphi s)`
+({name}`TauCeti.BundleTest.smulSectionDualCLM`). Pulling back the test $`\varphi s` along $`f` gives
+$`(\varphi \circ f) f^*s`, so pushforward commutes with contraction:
 
-`⟨f_* (χ T), s⟩ = f_* (χ ⟨T, f^*s⟩)` and `⟨f_* T, s⟩ = f_* ⟨T, f^*s⟩`,
+$`\langle f_*(\chi T), s\rangle = f_*(\chi \langle T, f^*s\rangle)` and
+$`\langle f_* T, s\rangle = f_* \langle T, f^*s\rangle`,
 
-where the right-hand sides are the scalar pushforwards of the contraction of `T` with the
-pulled-back section `f^*s` of `f*V`.
+where the right-hand sides are the scalar pushforwards of the contraction of $`T` with the
+pulled-back section $`f^*s` of $`f\cdot V`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.Pullback.smulSectionDualCLM_cutoffPushforwardCLM`: contraction of the
-  pushforward cut off by `χ`.
-* `TauCeti.BundleTest.Pullback.smulSectionDualCLM_pushforward`: contraction of the pushforward
-  along a map proper on the support.
+* {forward}`TauCeti.BundleTest.Pullback.smulSectionDualCLM_cutoffPushforwardCLM`: contraction of the
+  pushforward cut off by $`\chi`.
+* {forward}`TauCeti.BundleTest.Pullback.smulSectionDualCLM_pushforward`: contraction of the
+  pushforward along a map proper on the support.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions and densities on manifolds, with values in vector bundles)
   and §8.2 (the pushforward of a distribution along a map proper on its support).
 -/
@@ -64,9 +69,10 @@ namespace TauCeti.BundleTest.Pullback
 variable {W : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] [IsTopologicalAddGroup W]
   [ContinuousConstSMul ℝ W]
 
-/-- **Contracting a pushforward with a section.** The contraction of the pushforward `f_* (χ T)`
-with a smooth section `s` of `V` is the scalar pushforward of the contraction of `T` with the
-pulled-back section `f^*s`: `⟨f_* (χ T), s⟩ = f_* (χ ⟨T, f^*s⟩)`. -/
+/-- *Contracting a pushforward with a section.* The contraction of the pushforward $`f_*(\chi T)`
+with a smooth section {lean}`s` of {lean}`V` is the scalar pushforward of the contraction of
+{lean}`T` with the pulled-back section $`f^*s`:
+$`\langle f_*(\chi T), s\rangle = f_*(\chi \langle T, f^*s\rangle)`. -/
 theorem smulSectionDualCLM_cutoffPushforwardCLM (s : Cₛ^∞⟮J; F, V⟯) (χ : C^∞⟮I, X; ℝ⟯)
     (hχ : HasCompactSupport χ) (f : C^∞⟮I, X; J, Y⟯)
     (T : BundleTest I F ((ContinuousMap.ofClass f) *ᵖ V) →L_c[ℝ] W) :
@@ -86,9 +92,10 @@ theorem smulSectionDualCLM_cutoffPushforwardCLM (s : Cₛ^∞⟮J; F, V⟯) (χ 
 
 variable [T2Space X] [ContinuousSMul ℝ W] [LocallyConvexSpace ℝ W]
 
-/-- **Contracting a pushforward along a map proper on the support with a section.** The
-contraction of the pushforward `f_* T` with a smooth section `s` of `V` is the scalar pushforward
-of the contraction of `T` with the pulled-back section `f^*s`: `⟨f_* T, s⟩ = f_* ⟨T, f^*s⟩`. -/
+/-- *Contracting a pushforward along a map proper on the support with a section.* The contraction of
+the pushforward $`f_* T` with a smooth section {lean}`s` of {lean}`V` is the scalar pushforward of
+the contraction of {lean}`T` with the pulled-back section $`f^*s`:
+$`\langle f_* T, s\rangle = f_* \langle T, f^*s\rangle`. -/
 theorem smulSectionDualCLM_pushforward (s : Cₛ^∞⟮J; F, V⟯) {f : C^∞⟮I, X; J, Y⟯}
     {T : BundleTest I F ((ContinuousMap.ofClass f) *ᵖ V) →L_c[ℝ] W} (hT : IsProperOnSupport ⇑T f) :
     smulSectionDualCLM s (pushforward T hT) =

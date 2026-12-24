@@ -8,56 +8,61 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartComponent
 public import TauCeti.Geometry.Manifold.VectorBundle.Density.PreferredFrames
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.CoordChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of chart for the components of distributional sections
 
-Let `W → M` be a smooth vector bundle with finite-dimensional model fibre `G`, and `T` a
-distributional section of `W` (`TauCeti.BundleDistribution`), a functional on the tests of the
-dual-density bundle `W* ⊗ |Λ|`. In a restriction `c` of the preferred chart at `α` and the
-preferred frame of the dual-density bundle at `α`, `T` has components `S_v`
-(`Bundle.Trivialization.chartComponent`), distributions on the chart target indexed by the
-covectors `v : G →L[ℝ] ℝ`.
+Let $`W \to M` be a smooth vector bundle with finite-dimensional model fibre $`G`, and $`T` a
+distributional section of $`W` ({name}`TauCeti.BundleDistribution`), a functional on the tests of
+the dual-density bundle $`W^* \otimes |\Lambda|`. In a restriction $`c` of the preferred chart at
+$`\alpha` and the preferred frame of the dual-density bundle at $`\alpha`, $`T` has components
+$`S_v` ({name}`Bundle.Trivialization.chartComponent`), distributions on the chart target indexed by
+the covectors $`v`, the continuous $`\mathbb{R}`-linear maps from $`G` to $`\mathbb{R}`.
 
-For a general bundle of tests the components change under a change of chart `κ = c ∘ c'⁻¹` with
-the Jacobian `|det Dκ|` (`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`): a test function
-read in `c'` is pushed forward along `κ` as a density. For the dual-density bundle the change of
-preferred frame is itself the density transition, which multiplies by the inverse Jacobian
-(`TauCeti.coordChangeL_trivializationAt_dualDensity`, from
-`TauCeti.DensityBundle.coordChangeL_trivializationAt`):
+For a general bundle of tests the components change under a change of chart
+$`\kappa = c \circ c'^{-1}` with the Jacobian $`|\det D\kappa|`
+({name}`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`): a test function read in $`c'` is
+pushed forward along $`\kappa` as a density. For the dual-density bundle the change of preferred
+frame is itself the density transition, which multiplies by the inverse Jacobian
+({name}`TauCeti.coordChangeL_trivializationAt_dualDensity`, from
+{name}`TauCeti.DensityBundle.coordChangeL_trivializationAt`):
 
-`G'(x) v = |det D(κ⁻¹)(κ y)| · v ∘ G_W(x)` at `x = c'⁻¹ y`,
+$`G'(x) v = |\det D(\kappa^{-1})(\kappa y)| \cdot v \circ G_W(x)` at $`x = c'^{-1} y`,
 
-where `G_W` is the change of the preferred frames of `W`. The two factors cancel
-(`TauCeti.abs_det_fderiv_mul_abs_det_tangentCoordChange`), so the components
+where $`G_W` is the change of the preferred frames of $`W`. The two factors cancel
+({name}`TauCeti.abs_det_fderiv_mul_abs_det_tangentCoordChange`), so the components
 of a distributional section transform like functions, with no Jacobian
-(`TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_sum`):
+({forward}`TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_sum`):
 
-`S'_v = ∑ⱼ gⱼ κ^* S_{bⱼ}`, with `gⱼ = bⱼ*(v ∘ G_W(c'⁻¹ ·))`
+$`S'_v = \sum_j g_j \kappa^* S_{b_j}`, with $`g_j = b_j\cdot(v \circ G_W(c'^{-1} \cdot))`
 
-over the basis `(bⱼ) = Module.finBasis ℝ (G →L[ℝ] ℝ)`. When the frames of `W` at `α` and `α'`
-agree over the overlap, for instance for the trivial line bundle, whose distributional sections
-are the scalar distributions on `M`, this is `S'_v = κ^* S_v`
-(`TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_of_coordChangeL_eq_id`,
-`TauCeti.BundleDistribution.restrictCLM_chartComponent_trivial`). This is the transformation law
-in Hörmander's description of distributions on a manifold as families of distributions on the
-chart images related by pullback along the chart transitions. It is the comparison of chart
-readings needed to show that operations on distributions defined chart by chart, such as the
-pullback along a smooth map, do not depend on the charts.
+over the basis $`(b_j)` of $`G \to_L[\mathbb{R}] \mathbb{R}` given by {name}`Module.finBasis`.
+When the frames of $`W` at $`\alpha` and $`\alpha'` agree over the overlap, for instance
+for the trivial line bundle, whose distributional sections are the scalar distributions on
+$`M`, this is $`S'_v = \kappa^* S_v`
+({forward}`TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_of_coordChangeL_eq_id`,
+{forward}`TauCeti.BundleDistribution.restrictCLM_chartComponent_trivial`). This is the
+transformation law in Hörmander's description of distributions on a manifold as families of
+distributions on the chart images related by pullback along the chart transitions. It is the
+comparison of chart readings needed to show that operations on distributions defined chart by chart,
+such as the pullback along a smooth map, do not depend on the charts.
 
 ## Main results
 
-* `TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_sum`: the change of chart for the
-  components of a distributional section.
-* `TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_of_coordChangeL_eq_id`,
-  `TauCeti.BundleDistribution.restrictCLM_chartComponent_trivial`: the components pull back along
-  the chart transition when the frames of `W` agree, in particular for scalar distributions.
+* {forward}`TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_sum`: the change of chart for
+  the components of a distributional section.
+* {forward}`TauCeti.BundleDistribution.restrictCLM_chartComponent_eq_of_coordChangeL_eq_id`,
+  {forward}`TauCeti.BundleDistribution.restrictCLM_chartComponent_trivial`: the components pull back
+  along the chart transition when the frames of $`W` agree, in particular for scalar distributions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions on a manifold, Definition 6.3.3).
-* J. J. Duistermaat, J. A. C. Kolk, *Distributions: Theory and Applications*, Birkhäuser, 2010,
+* J. J. Duistermaat, J. A. C. Kolk, _Distributions: Theory and Applications_, Birkhäuser, 2010,
   §§16, 19 (densities and distributional sections).
 -/
 
@@ -89,15 +94,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   {hct' : c'.source ⊆ (trivializationAt (G →L[ℝ] ℝ)
     (fun x ↦ W x →L[ℝ] DensityBundle I M x) α').baseSet}
 
-/-- **Change of chart for the components of a distributional section.** Let `c` and `c'` be
-restrictions of the preferred charts at `α` and at `α'`, read with the preferred frames of the
-dual-density bundle, and `κ = c ∘ c'⁻¹` the change of charts. Let `B` be an open set in the source
-of `κ`, and `gⱼ` smooth functions equal on `B` to `bⱼ*(v ∘ G_W(c'⁻¹ ·))`, where `G_W` is the change
-of preferred frame of `W` from `α` to `α'` and `(bⱼ)` the basis `Module.finBasis ℝ (G →L[ℝ] ℝ)`.
-Then on `B` the component of `T` along `v` in `c'` is `∑ⱼ gⱼ κ^* S_{bⱼ}`, where `S_{bⱼ}` are the
-components of `T` in `c`. Unlike for general bundle tests
-(`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`), no Jacobian of `κ` appears: it is
-absorbed by the density factor of the tests. -/
+/-- *Change of chart for the components of a distributional section.* Let {lean}`c` and {lean}`c'`
+be restrictions of the preferred charts at {lean}`α` and at {lean}`α'`, read with the preferred
+frames of the dual-density bundle, and $`\kappa = c \circ c'^{-1}` the change of charts. Let
+{lean}`B` be an open set in the source of $`\kappa`, and $`g_j` smooth functions equal on {lean}`B`
+to $`b_j\cdot(v \circ G_W(c'^{-1} \cdot))`, where $`G_W` is the change of preferred frame of
+{lean}`W` from {lean}`α` to {lean}`α'` and $`(b_j)` the basis {lean}`Module.finBasis ℝ (G →L[ℝ] ℝ)`.
+Then on {lean}`B` the component of {lean}`T` along {lean}`v` in {lean}`c'` is
+$`\sum_j g_j \kappa^* S_{b_j}`, where $`S_{b_j}` are the components of {lean}`T` in {lean}`c`.
+Unlike for general bundle tests ({name}`Bundle.Trivialization.restrictCLM_chartComponent_eq_sum`),
+no Jacobian of $`\kappa` appears: it is absorbed by the density factor of the tests. -/
 theorem restrictCLM_chartComponent_eq_sum (T : BundleDistribution I M G W) (v : G →L[ℝ] ℝ)
     (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
     (hcα' : ∀ x ∈ c'.source, c' x = extChartAt I α' x)
@@ -128,10 +134,10 @@ theorem restrictCLM_chartComponent_eq_sum (T : BundleDistribution I M G W) (v : 
     smul_eq_mul, ← mul_assoc, abs_det_fderiv_mul_abs_det_tangentCoordChange (hsub hct)
       (hsub hct') hcα hcα' hy', one_mul]
 
-/-- **Change of chart when the frames agree.** If the preferred frames of `W` at `α` and at `α'`
-agree over `c'⁻¹ B`, then on `B` the component of a distributional section `T` along `v` in `c'` is
-the pullback `κ^* S_v` of its component along `v` in `c`, along the change of charts
-`κ = c ∘ c'⁻¹`. -/
+/-- *Change of chart when the frames agree.* If the preferred frames of {lean}`W` at {lean}`α` and
+at {lean}`α'` agree over $`c'^{-1} B`, then on {lean}`B` the component of a distributional section
+{lean}`T` along {lean}`v` in {lean}`c'` is the pullback $`\kappa^* S_v` of its component along
+{lean}`v` in {lean}`c`, along the change of charts $`\kappa = c \circ c'^{-1}`. -/
 theorem restrictCLM_chartComponent_eq_of_coordChangeL_eq_id (T : BundleDistribution I M G W)
     (v : G →L[ℝ] ℝ) (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
     (hcα' : ∀ x ∈ c'.source, c' x = extChartAt I α' x)
@@ -173,11 +179,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   {hct' : c'.source ⊆ (trivializationAt (ℝ →L[ℝ] ℝ)
     (fun x ↦ Bundle.Trivial M ℝ x →L[ℝ] DensityBundle I M x) α').baseSet}
 
-/-- **Scalar distributions transform like functions.** The distributional sections of the trivial
-line bundle are the scalar distributions on `M`, paired with densities. Read in restrictions `c`
-and `c'` of the preferred charts at `α` and at `α'`, their components are related on every open
-set `B` of the source of the change of charts `κ = c ∘ c'⁻¹` by the pullback along `κ`, with no
-Jacobian factor: `S'_v = κ^* S_v`. -/
+/-- *Scalar distributions transform like functions.* The distributional sections of the trivial line
+bundle are the scalar distributions on {lean}`M`, paired with densities. Read in restrictions
+{lean}`c` and {lean}`c'` of the preferred charts at {lean}`α` and at {lean}`α'`, their components
+are related on every open set {lean}`B` of the source of the change of charts
+$`\kappa = c \circ c'^{-1}` by the pullback along $`\kappa`, with no Jacobian factor:
+$`S'_v = \kappa^* S_v`. -/
 theorem restrictCLM_chartComponent_trivial (T : BundleDistribution I M ℝ (Bundle.Trivial M ℝ))
     (v : ℝ →L[ℝ] ℝ) (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
     (hcα' : ∀ x ∈ c'.source, c' x = extChartAt I α' x)

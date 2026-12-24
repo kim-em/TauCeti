@@ -11,41 +11,49 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Inner
 public import TauCeti.Geometry.Manifold.Riemannian.Section
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert–Schmidt metric on vector-valued one-forms
 
-For a Riemannian manifold `M` and a Riemannian vector bundle `V` over it, the pointwise
-Hilbert–Schmidt inner product `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` of two sections `A`, `B` of the bundle
-`Hom(TM, V)` of `V`-valued one-forms, for any orthonormal basis `eᵢ` of the tangent space, is as
-regular as `A` and `B`. In a chart it is read off with the inverse Gram matrix of the chart frame.
+For a Riemannian manifold $`M` and a Riemannian vector bundle $`V` over it, the pointwise
+Hilbert–Schmidt inner product $`\langle A, B\rangle = \sum_i \langle A e_i, B e_i\rangle` of two
+sections $`A`, $`B` of the bundle $`\operatorname{Hom}(TM, V)` of $`V`-valued one-forms, for any
+orthonormal basis $`e_i` of the tangent space, is as regular as $`A` and $`B`. In a chart it is read
+off with the inverse Gram matrix of the chart frame.
 
-Hence the Hilbert–Schmidt inner product is a fibre metric on `Hom(TM, V) = T*M ⊗ V`, the metric
-induced by those of `TM` and `V`: a `C^n` Riemannian metric when the metrics of `TM` and `V` are
-`C^n`, and a continuous one when they are continuous. These are data, not instances, since the
-fibres of `Hom(TM, V)` already carry the operator norm; the copy `TauCeti.WithFiberMetric` of the
-bundle carries the metric. It is the metric for which the formal adjoint of a metric connection
-`∇ : Γ(V) → Γ(T*M ⊗ V)` on a manifold without boundary, for the Riemannian volume, is the negative
-metric trace `∇*` built with the Levi-Civita connection
-(`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothCovariantDerivative`).
+Hence the Hilbert–Schmidt inner product is a fibre metric on
+$`\operatorname{Hom}(TM, V) = T^*M \otimes V`, the metric induced by those of $`TM` and $`V`: a
+$`C^n` Riemannian metric when the metrics of $`TM` and $`V` are $`C^n`, and a continuous one when
+they are continuous. These are data, not instances, since the fibres of $`\operatorname{Hom}(TM, V)`
+already carry the operator norm; the copy
+{name (scope := "TauCeti.Topology.VectorBundle.Riemannian.WithFiberMetric")}`TauCeti.WithFiberMetric`
+of the bundle carries the metric. It is the metric for which the formal adjoint of a metric
+connection $`\nabla : \Gamma(V) \to \Gamma(T\cdot M \otimes V)` on a manifold without boundary, for
+the Riemannian volume, is the negative metric trace $`\nabla^*` built with the Levi-Civita
+connection
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.FormalAdjoint.DifferentialOperator")}`CovariantDerivative.IsMetricCompatible.isFormalAdjoint_smoothCovariantDerivative`).
 
 ## Main definitions
 
-* `TauCeti.hilbertSchmidtRiemannianMetric`: the Hilbert–Schmidt inner product as a `C^n`
-  Riemannian metric on `Hom(TM, V)`.
-* `TauCeti.hilbertSchmidtMetric`: the Hilbert–Schmidt inner product as a continuous fibre metric
-  on `Hom(TM, V)`, for continuous metrics on `TM` and `V`.
+* {forward}`TauCeti.hilbertSchmidtRiemannianMetric`: the Hilbert–Schmidt inner product as a $`C^n`
+  Riemannian metric on $`\operatorname{Hom}(TM, V)`.
+* {forward}`TauCeti.hilbertSchmidtMetric`: the Hilbert–Schmidt inner product as a continuous fibre
+  metric on $`\operatorname{Hom}(TM, V)`, for continuous metrics on $`TM` and $`V`.
 
 ## Main results
 
-* `ContMDiffAt.hilbertSchmidtInner_bundle`: the pairing of two `V`-valued one-forms that are `C^n`
-  at a point is `C^n` at that point.
-* `ContMDiff.hilbertSchmidtInner_bundle`: the pairing of two `C^n` `V`-valued one-forms is `C^n`.
-* `Bundle.Trivialization.continuousOn_hilbertSchmidtInnerL_comp_symmL`: for a continuous
-  `V`-valued one-form `A`, the covectors `⟪A x, ·⟫` read in a trivialization of `Hom(TM, V)`
-  depend continuously on `x`.
-* `TauCeti.hilbertSchmidtMetric_eq_toContinuousRiemannianMetric`: for `C^n` metrics the two
-  metrics agree.
+* {forward}`ContMDiffAt.hilbertSchmidtInner_bundle`: the pairing of two $`V`-valued one-forms that
+  are $`C^n` at a point is $`C^n` at that point.
+* {forward}`ContMDiff.hilbertSchmidtInner_bundle`: the pairing of two $`C^n` $`V`-valued one-forms
+  is $`C^n`.
+* {forward}`Bundle.Trivialization.continuousOn_hilbertSchmidtInnerL_comp_symmL`: for a continuous
+  $`V`-valued one-form $`A`, the covectors $`\langle A(x), \cdot\rangle` read in a trivialization of
+  $`\operatorname{Hom}(TM, V)` depend continuously on $`x`.
+* {forward}`TauCeti.hilbertSchmidtMetric_eq_toContinuousRiemannianMetric`: for $`C^n` metrics the
+  two metrics agree.
 -/
 
 public section
@@ -67,9 +75,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [IsContMDiffRiemannianBundle I n F V]
   {A B : Π x : M, TangentSpace I x →L[ℝ] V x}
 
-/-- The pointwise Hilbert–Schmidt inner product `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` of two sections `A`,
-`B` of the bundle `Hom(TM, V)` of `V`-valued one-forms that are `C^n` at `x`, for any orthonormal
-basis `eᵢ` of the tangent space, is `C^n` at `x`. -/
+/-- The pointwise Hilbert–Schmidt inner product
+$`\langle A, B\rangle = \sum_i \langle A e_i, B e_i\rangle` of two sections {lean}`A`, {lean}`B` of
+the bundle $`\operatorname{Hom}(TM, V)` of {lean}`V`-valued one-forms that are $`C^n` at {lean}`x`,
+for any orthonormal basis $`e_i` of the tangent space, is $`C^n` at {lean}`x`. -/
 theorem ContMDiffAt.hilbertSchmidtInner_bundle {x : M}
     (hA : ContMDiffAt I (I.prod 𝓘(ℝ, E →L[ℝ] F)) n
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun z ↦ TangentSpace I z →L[ℝ] V z) y (A y)) x)
@@ -93,9 +102,10 @@ theorem ContMDiffAt.hilbertSchmidtInner_bundle {x : M}
   exact ((contMDiffOn_chartInvGramMatrix_entry (I := I) (n := n) x i j).contMDiffAt hbase).mul
     ((hA.clm_bundle_apply (hframe i)).inner_bundle (hB.clm_bundle_apply (hframe j)))
 
-/-- The pointwise Hilbert–Schmidt inner product `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫` of two `C^n` sections
-`A`, `B` of the bundle `Hom(TM, V)` of `V`-valued one-forms, for any orthonormal basis `eᵢ` of the
-tangent space, is a `C^n` function. -/
+/-- The pointwise Hilbert–Schmidt inner product
+$`\langle A, B\rangle = \sum_i \langle A e_i, B e_i\rangle` of two $`C^n` sections {lean}`A`,
+{lean}`B` of the bundle $`\operatorname{Hom}(TM, V)` of {lean}`V`-valued one-forms, for any
+orthonormal basis $`e_i` of the tangent space, is a $`C^n` function. -/
 theorem ContMDiff.hilbertSchmidtInner_bundle
     (hA : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) n
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] F) (E := fun y ↦ TangentSpace I y →L[ℝ] V y) x (A x)))
@@ -104,11 +114,12 @@ theorem ContMDiff.hilbertSchmidtInner_bundle
     ContMDiff I 𝓘(ℝ) n fun x ↦ (A x).hilbertSchmidtInner (B x) :=
   fun x ↦ (hA x).hilbertSchmidtInner_bundle (hB x)
 
-/-- **Pairing with a continuous one-form in a trivialization.** For a `V`-valued one-form `A`
-continuous on an open subset `s` of the base set of a trivialization `e` of the bundle
-`Hom(TM, V)`, the Hilbert–Schmidt covectors `⟪A x, ·⟫` read in `e`,
-`x ↦ ⟪A x, ·⟫ ∘L e.symmL ℝ x`, depend continuously on `x ∈ s`. Here the metrics on `TM` and `V`
-need only be continuous. -/
+/-- *Pairing with a continuous one-form in a trivialization.* For a {lean}`V`-valued one-form
+{lean}`A` continuous on an open subset {lean}`s` of the base set of a trivialization {lean}`e` of
+the bundle $`\operatorname{Hom}(TM, V)`, the Hilbert–Schmidt covectors $`\langle A(x), \cdot\rangle`
+read in {lean}`e`, $`x \mapsto \langle A(x), \cdot\rangle \circ e_x^{-1}`, with $`e_x^{-1}` the
+continuous linear inverse {name}`Bundle.Trivialization.symmL` of {lean}`e` at $`x`, depend
+continuously on $`x \in s`. Here the metrics on $`TM` and {lean}`V` need only be continuous. -/
 theorem Bundle.Trivialization.continuousOn_hilbertSchmidtInnerL_comp_symmL
     [IsContMDiffRiemannianBundle I 0 E (fun x : M ↦ TangentSpace I x)]
     [IsContMDiffRiemannianBundle I 0 F V] [FiniteDimensional ℝ F]
@@ -134,15 +145,15 @@ theorem Bundle.Trivialization.continuousOn_hilbertSchmidtInnerL_comp_symmL
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.hilbertSchmidtInnerL_apply,
     e.symmL_apply hy]
 
-/-! ### The Hilbert–Schmidt metric on `V`-valued one-forms -/
+/-! ### The Hilbert–Schmidt metric on $`V`-valued one-forms -/
 
 namespace TauCeti
 
 variable [FiniteDimensional ℝ F]
 
 variable (I M n F V) in
-/-- The Hilbert–Schmidt pairing of `V`-valued one-forms, as a `C^n` bilinear section of the bundle
-`Hom(TM, V)`. -/
+/-- The Hilbert–Schmidt pairing of {lean}`V`-valued one-forms, as a $`C^n` bilinear section of the
+bundle $`\operatorname{Hom}(TM, V)`. -/
 private def hilbertSchmidtBilinearSection :
     Manifold.BilinearSection I (E →L[ℝ] F) (fun x : M ↦ TangentSpace I x →L[ℝ] V x) ℝ n :=
   ⟨fun _ ↦ ContinuousLinearMap.hilbertSchmidtInnerSL, fun _ ↦
@@ -161,11 +172,12 @@ private theorem hilbertSchmidtBilinearSection_apply (x : M) (A B : TangentSpace 
     ContinuousLinearMap.hilbertSchmidtInnerL_apply]
 
 variable (I M n F V) in
-/-- The **Hilbert–Schmidt metric** on the bundle `Hom(TM, V) = T*M ⊗ V` of `V`-valued one-forms:
-the pointwise Hilbert–Schmidt inner product `⟪A, B⟫ = ∑ᵢ ⟪A eᵢ, B eᵢ⟫`
-(`ContinuousLinearMap.hilbertSchmidtInner`), for any orthonormal basis `eᵢ` of the tangent space,
-as a `C^n` Riemannian metric. It is the metric that `TM` and `V` induce on `T*M ⊗ V`. It is data,
-not an instance, so the fibres keep their operator norm. -/
+/-- The *Hilbert–Schmidt metric* on the bundle $`\operatorname{Hom}(TM, V) = T^*M \otimes V` of
+{lean}`V`-valued one-forms: the pointwise Hilbert–Schmidt inner product
+$`\langle A, B\rangle = \sum_i \langle A e_i, B e_i\rangle`
+({name}`ContinuousLinearMap.hilbertSchmidtInner`), for any orthonormal basis $`e_i` of the tangent
+space, as a $`C^n` Riemannian metric. It is the metric that $`TM` and {lean}`V` induce on
+$`T\cdot M \otimes V`. It is data, not an instance, so the fibres keep their operator norm. -/
 def hilbertSchmidtRiemannianMetric :
     ContMDiffRiemannianMetric I n (E →L[ℝ] F) (fun x : M ↦ TangentSpace I x →L[ℝ] V x) :=
   ContMDiffRiemannianMetric.ofPositiveDefiniteSection (hilbertSchmidtBilinearSection I M n F V)
@@ -178,7 +190,7 @@ def hilbertSchmidtRiemannianMetric :
             (ContinuousLinearMap.hilbertSchmidtInner_self_nonneg A).lt_of_ne'
               (mt (ContinuousLinearMap.hilbertSchmidtInner_self_eq_zero_iff A).mp hA)⟩)
 
-/-- `TauCeti.hilbertSchmidtRiemannianMetric` is the Hilbert–Schmidt inner product. -/
+/-- {name}`TauCeti.hilbertSchmidtRiemannianMetric` is the Hilbert–Schmidt inner product. -/
 @[simp]
 theorem hilbertSchmidtRiemannianMetric_inner (x : M) (A B : TangentSpace I x →L[ℝ] V x) :
     (hilbertSchmidtRiemannianMetric I M n F V).inner x A B = A.hilbertSchmidtInner B := by
@@ -190,7 +202,7 @@ section Continuous
 variable [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle F V]
 
-/-! The continuous metric is the `n = 0` case of the `C^n` metric; these local instances supply
+/-! The continuous metric is the $`n = 0` case of the $`C^n` metric; these local instances supply
 that case's hypotheses from the continuous ones. -/
 
 local instance instIsManifoldZeroAddOneHilbertSchmidt : IsManifold I (0 + 1) M := by
@@ -205,24 +217,24 @@ local instance instIsContMDiffRiemannianBundleZeroHilbertSchmidt :
   IsContinuousRiemannianBundle.toIsContMDiffZero
 
 variable (I M F V) in
-/-- The Hilbert–Schmidt inner product of `V`-valued one-forms on a manifold with a continuous
-Riemannian metric and a continuous fibre metric on `V`, as a continuous fibre metric on the
-bundle `Hom(TM, V) = T*M ⊗ V`. For `C^n` metrics it is the underlying continuous metric of
-`TauCeti.hilbertSchmidtRiemannianMetric`
-(`TauCeti.hilbertSchmidtMetric_eq_toContinuousRiemannianMetric`). -/
+/-- The Hilbert–Schmidt inner product of {lean}`V`-valued one-forms on a manifold with a continuous
+Riemannian metric and a continuous fibre metric on {lean}`V`, as a continuous fibre metric on the
+bundle $`\operatorname{Hom}(TM, V) = T^*M \otimes V`. For $`C^n` metrics it is the underlying
+continuous metric of {name}`TauCeti.hilbertSchmidtRiemannianMetric`
+({forward}`TauCeti.hilbertSchmidtMetric_eq_toContinuousRiemannianMetric`). -/
 def hilbertSchmidtMetric :
     ContinuousRiemannianMetric (E →L[ℝ] F) (fun x : M ↦ TangentSpace I x →L[ℝ] V x) :=
   (hilbertSchmidtRiemannianMetric I M 0 F V).toContinuousRiemannianMetric
 
-/-- `TauCeti.hilbertSchmidtMetric` is the Hilbert–Schmidt inner product. -/
+/-- {name}`TauCeti.hilbertSchmidtMetric` is the Hilbert–Schmidt inner product. -/
 @[simp]
 theorem hilbertSchmidtMetric_inner (x : M) (A B : TangentSpace I x →L[ℝ] V x) :
     (hilbertSchmidtMetric I M F V).inner x A B = A.hilbertSchmidtInner B :=
   hilbertSchmidtRiemannianMetric_inner (n := 0) x A B
 
-/-- For `C^n` metrics, the continuous fibre metric `TauCeti.hilbertSchmidtMetric` on `V`-valued
-one-forms is the underlying continuous metric of the `C^n` Riemannian metric
-`TauCeti.hilbertSchmidtRiemannianMetric`: both are the Hilbert–Schmidt inner product. -/
+/-- For $`C^n` metrics, the continuous fibre metric {name}`TauCeti.hilbertSchmidtMetric` on
+{lean}`V`-valued one-forms is the underlying continuous metric of the $`C^n` Riemannian metric
+{name}`TauCeti.hilbertSchmidtRiemannianMetric`: both are the Hilbert–Schmidt inner product. -/
 theorem hilbertSchmidtMetric_eq_toContinuousRiemannianMetric :
     hilbertSchmidtMetric I M F V =
       (hilbertSchmidtRiemannianMetric I M n F V).toContinuousRiemannianMetric := by

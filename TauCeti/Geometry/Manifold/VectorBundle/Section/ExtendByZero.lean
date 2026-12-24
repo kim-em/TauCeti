@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero of compactly supported bundle sections
@@ -16,17 +19,16 @@ ambient manifold. Its closed support is exactly the image of the original closed
 In particular, compactness is required in the open subset, not just in its ambient closure:
 this ensures that extension by zero is smooth at the frontier.
 
-`ContMDiffSection.extendByZeroLinearMap` is the resulting linear map between the existing
+{forward}`ContMDiffSection.extendByZeroLinearMap` is the resulting linear map between the existing
 compactly supported section submodules. Restriction recovers the original section; conversely,
 extension recovers any ambient section whose closed support lies in the open subset. Extension
 also intertwines multiplication by ambient smooth scalar functions with their restrictions.
 
-`ContMDiffSection.extendByZeroToOpenLinearMap` extends compactly supported sections between
+{forward}`ContMDiffSection.extendByZeroToOpenLinearMap` extends compactly supported sections between
 nested open subsets, with its support, identity and composition laws, and
-`ContMDiffSection.restrictUnivLinearMap` restricts compactly supported sections to the universal
-open subset.
-These are algebraic operations on test sections; no topology on compactly supported sections is
-chosen here.
+{forward}`ContMDiffSection.restrictUnivLinearMap` restricts compactly supported sections to the
+universal open subset. These are algebraic operations on test sections; no topology on compactly
+supported sections is chosen here.
 -/
 
 public noncomputable section
@@ -217,8 +219,9 @@ theorem extendByZeroLinearMap_injective : Function.Injective
   exact extendByZero_injective (congrArg Subtype.val h)
 
 omit [T2Space M] in
-/-- A compactly supported ambient section supported inside `U` remains compactly supported
-when restricted to `U`. Compact support alone would not suffice at the frontier of `U`. -/
+/-- A compactly supported ambient section supported inside {lean}`U` remains compactly supported
+when restricted to {lean}`U`. Compact support alone would not suffice at the frontier of {lean}`U`.
+-/
 theorem restrict_mem_compactlySupported (s : compactlySupported I F n V)
     (hs : s.val.tsupport ⊆ U) : s.val.restrict U ∈ compactlySupported I F n
       ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) := by

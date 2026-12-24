@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Topology.VectorBundle.FiniteRank.ExteriorPower
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.CoordinateFunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and holomorphic exterior powers and determinant lines
 
-The transitions of the exterior power `⋀^j A` of a finite-rank core `A` are the compound matrices
-of the transitions of `A`. Their entries are minors, polynomials in the entries of the original
-transitions, so the compound matrix depends on the operator by an analytic map
-(`ContinuousLinearMap.contDiff_exteriorPowerCoords`). Hence exterior powers preserve
-regularity at every order `n`, including analytic regularity:
+The transitions of the exterior power $`\bigwedge^j A` of a finite-rank core $`A` are the compound
+matrices of the transitions of $`A`. Their entries are minors, polynomials in the entries of the
+original transitions, so the compound matrix depends on the operator by an analytic map
+({name}`ContinuousLinearMap.contDiff_exteriorPowerCoords`). Hence exterior powers preserve
+regularity at every order $`n`, including analytic regularity:
 
-* `TauCeti.FiniteRankBundleCore.isContMDiff_exteriorPower_obj`: the exterior powers of a `C^n`
-  core are `C^n` cores;
-* `TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_exteriorPower_map`: the exterior powers
-  of a bundle map with `C^n` map of total spaces again have `C^n` maps of total spaces.
+* {forward}`TauCeti.FiniteRankBundleCore.isContMDiff_exteriorPower_obj`: the exterior powers of a
+  $`C^n` core are $`C^n` cores;
+* {forward}`TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_exteriorPower_map`: the exterior
+  powers of a bundle map with $`C^n` map of total spaces again have $`C^n` maps of total spaces.
 
-In particular the determinant line `A.det = ⋀^r A` of a `C^n` core of rank `r` is a `C^n` line
-bundle (`TauCeti.FiniteRankBundleCore.isContMDiff_det`), whose transitions are the determinants
-of the transitions of `A` (`TauCeti.FiniteRankBundleCore.coordChange_det`). Over a complex
-manifold, with `𝕜 = ℂ` and `n = ∞`, these are the holomorphic exterior powers and the holomorphic
-determinant line bundle of a holomorphic vector bundle presented by holomorphic transition
-functions.
+In particular the determinant line $`\det A = \bigwedge^r A` of a $`C^n` core of rank $`r` is a
+$`C^n` line bundle ({forward}`TauCeti.FiniteRankBundleCore.isContMDiff_det`), whose transitions are
+the determinants of the transitions of $`A` ({name}`TauCeti.FiniteRankBundleCore.coordChange_det`).
+Over a complex manifold, with $`\mathbb{k} = \mathbb{C}` and $`n = \infty`, these are the
+holomorphic exterior powers and the holomorphic determinant line bundle of a holomorphic vector
+bundle presented by holomorphic transition functions.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
-* M. F. Atiyah, *K-Theory*, §1.2.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
+* M. F. Atiyah, _K-Theory_, §1.2.
 -/
 
 public section
@@ -46,21 +49,21 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] [TopologicalSpace HB]
   [ChartedSpace HB B] {I : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
 
-/-- The exterior powers of a `C^n` core are `C^n`. For complex scalars at regularity `∞`, this is
-the holomorphic structure on the exterior powers of a holomorphic core. -/
+/-- The exterior powers of a $`C^n` core are $`C^n`. For complex scalars at regularity $`\infty`,
+this is the holomorphic structure on the exterior powers of a holomorphic core. -/
 instance isContMDiff_exteriorPower_obj (j : ℕ) (A : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff I n] : ((exteriorPower 𝕜 B j).obj A).core.IsContMDiff I n :=
   (CoordinateFunctor.exteriorPower 𝕜 j).isContMDiff_mapCore A
     (ContinuousLinearMap.contDiff_exteriorPowerCoords j _ _)
 
-/-- The determinant line of a `C^n` core is a `C^n` line bundle. For complex scalars at
-regularity `∞`, this is the holomorphic determinant line bundle of a holomorphic core. -/
+/-- The determinant line of a $`C^n` core is a $`C^n` line bundle. For complex scalars at
+regularity $`\infty`, this is the holomorphic determinant line bundle of a holomorphic core. -/
 instance isContMDiff_det (A : FiniteRankBundleCore 𝕜 B) [A.core.IsContMDiff I n] :
     A.det.core.IsContMDiff I n :=
   det_def A ▸ isContMDiff_exteriorPower_obj A.rank A
 
-/-- The exterior powers of a bundle map between `C^n` cores with `C^n` map of total spaces have
-`C^n` maps of total spaces. -/
+/-- The exterior powers of a bundle map between $`C^n` cores with $`C^n` map of total spaces have
+$`C^n` maps of total spaces. -/
 theorem contMDiff_totalSpaceMap_exteriorPower_map [CompleteSpace 𝕜] (j : ℕ)
     {A D : FiniteRankBundleCore 𝕜 B} [A.core.IsContMDiff I n] [D.core.IsContMDiff I n]
     (f : A ⟶ D)

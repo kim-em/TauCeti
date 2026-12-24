@@ -8,19 +8,23 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Module
 public import TauCeti.Topology.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut-off frame coefficients of pulled-back sections
 
-Let `g : N → M` be a `C^n` map and `t` a trivialization of a complex vector bundle `F → M`. The
-pullback `g^* t` of `t` is a trivialization of the pullback bundle `g^* F`, with base set
-`g⁻¹(base set of t)`, and a cutoff `ρ` supported in the base set of `t` pulls back to a cutoff
-`ρ ∘ g` supported in that of `g^* t`
-(`Bundle.Trivialization.tsupport_comp_subset_pullback_baseSet`). The cut-off frame coefficients
-(`Bundle.Trivialization.cutoffFrameCoeff`) are natural for these pullbacks: the coefficient of the
-pullback `h ∘ g` of a section `h` of `F`, in `g^* t` and for `ρ ∘ g`, is the coefficient of `h`
-composed with `g` (`Bundle.Trivialization.cutoffFrameCoeff_pullback`). This is how readings of
-sections in charts and frames are transported along diffeomorphisms.
+Let $`g : N \to M` be a $`C^n` map and $`t` a trivialization of a complex vector bundle $`F \to M`.
+The pullback $`g^* t` of $`t` is a trivialization of the pullback bundle $`g^* F`, with base set
+$`g^{-1}(\text{base set of } t)`, and a cutoff $`\rho` supported in the base set of $`t` pulls back
+to a cutoff $`\rho \circ g` supported in that of $`g^* t`
+({forward}`Bundle.Trivialization.tsupport_comp_subset_pullback_baseSet`). The cut-off frame
+coefficients ({name}`Bundle.Trivialization.cutoffFrameCoeff`) are natural for these pullbacks: the
+coefficient of the pullback $`h \circ g` of a section $`h` of $`F`, in $`g^* t` and for
+$`\rho \circ g`, is the coefficient of $`h` composed with $`g`
+({forward}`Bundle.Trivialization.cutoffFrameCoeff_pullback`). This is how readings of sections in
+charts and frames are transported along diffeomorphisms.
 -/
 
 public section
@@ -39,8 +43,8 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*} 
   {W : Type*} [TopologicalSpace W] {F : M → Type*} [TopologicalSpace (TotalSpace W F)]
   {g : C^n⟮J, N; I, M⟯} {t : Trivialization W (π W F)} {ρ : C^n⟮I, M; ℝ⟯}
 
-/-- The cutoff `ρ ∘ g` is supported in the base set of the pullback of `t` along `g` when `ρ` is
-supported in the base set of `t`. -/
+/-- The cutoff $`\rho \circ g` is supported in the base set of the pullback of {lean}`t` along
+{lean}`g` when {lean}`ρ` is supported in the base set of {lean}`t`. -/
 theorem tsupport_comp_subset_pullback_baseSet [∀ x, Nonempty (F x)] (hρ : tsupport ρ ⊆ t.baseSet) :
     tsupport (ρ.comp g) ⊆ (t.pullback (ContinuousMap.ofClass g)).baseSet :=
   (tsupport_comp_subset_preimage ρ (map_continuous g)).trans (preimage_mono hρ)
@@ -51,9 +55,10 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
   [VectorBundle ℝ W F] [VectorBundle ℂ W F] [ContMDiffVectorBundle n W F I]
   {t : Trivialization W (π W F)} [MemTrivializationAtlas t]
 
-/-- **Frame coefficients of a pulled-back section.** The cut-off frame coefficient of the pullback
-`h ∘ g` of a `C^n` section `h` of `F`, in the pullback of a trivialization `t` along `g` and for the
-cutoff `ρ ∘ g`, is the coefficient `ρ ℓ(t h)` of `h` composed with `g`. -/
+/-- *Frame coefficients of a pulled-back section.* The cut-off frame coefficient of the pullback
+$`h \circ g` of a $`C^n` section {lean}`h` of {lean}`F`, in the pullback of a trivialization
+{lean}`t` along {lean}`g` and for the cutoff $`\rho \circ g`, is the coefficient
+$`\rho \mathcal{l}(t h)` of {lean}`h` composed with {lean}`g`. -/
 theorem cutoffFrameCoeff_pullback (hρ : tsupport ρ ⊆ t.baseSet) (ℓ : W →L[ℂ] ℂ)
     (h : Cₛ^n⟮I; W, F⟯) (x : N) :
     (t.pullback (ContinuousMap.ofClass g)).cutoffFrameCoeff (ρ.comp g)

@@ -8,22 +8,26 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Hom-bundle sections into a direct sum
 
-Let `E₁ → B` be a vector bundle and `E₂ ×ᵇ E₃ → B` a fibrewise product. The fibrewise `prod`
-`x ↦ (ϕ x).prod (ψ x)` of two `C^n` sections of the bundles of linear maps `E₁ → E₂` and
-`E₁ → E₃` is a `C^n` section of the bundle of linear maps `E₁ → E₂ ×ᵇ E₃`
-(`ContMDiffWithinAt.clm_bundle_prod`). Read in the trivializations, the section is the `prod` of
-the readings of its components (`ContinuousLinearMap.inCoordinates_prod`).
+Let $`E_1 \to B` be a vector bundle and $`E_2 \times^b E_3 \to B` a fibrewise product. The fibrewise
+{name}`ContinuousLinearMap.prod` $`x \mapsto \operatorname{prod}(\phi(x), \psi(x))` of two $`C^n`
+sections of the bundles of linear maps $`E_1 \to E_2` and $`E_1 \to E_3` is a $`C^n` section of the
+bundle of linear maps $`E_1 \to E_2 \times^b E_3` ({forward}`ContMDiffWithinAt.clm_bundle_prod`).
+Read in the trivializations, the section is the {name}`ContinuousLinearMap.prod` of the readings of
+its components ({name}`ContinuousLinearMap.inCoordinates_prod`).
 
 ## Main results
 
-* `ContMDiffWithinAt.clm_bundle_prod`, `ContMDiffOn.clm_bundle_prod`: the fibrewise `prod` of
-  two `C^n` Hom-bundle sections is `C^n`.
-* `TauCeti.contMDiff_const_trivialProdHom`: a constant linear map is a smooth section of the Hom
-  bundle from a trivial bundle to a sum of two trivial bundles.
+* {forward}`ContMDiffWithinAt.clm_bundle_prod`, {forward}`ContMDiffOn.clm_bundle_prod`: the
+  fibrewise {name}`ContinuousLinearMap.prod` of two $`C^n` Hom-bundle sections is $`C^n`.
+* {forward}`TauCeti.contMDiff_const_trivialProdHom`: a constant linear map is a smooth section of
+  the Hom bundle from a trivial bundle to a sum of two trivial bundles.
 -/
 
 public section
@@ -54,8 +58,8 @@ variable {𝕜 B F₁ F₂ F₃ M : Type*} {n : WithTop ℕ∞} [NontriviallyNor
   {b : M → B} {ϕ : ∀ m, E₁ (b m) →L[𝕜] E₂ (b m)} {ψ : ∀ m, E₁ (b m) →L[𝕜] E₃ (b m)}
   {s : Set M} {x₀ : M}
 
-/-- The fibrewise `prod` of two `C^n` Hom-bundle sections is a `C^n` section of the Hom bundle into
-the fibrewise product. -/
+/-- The fibrewise {name}`prod` of two $`C^n` Hom-bundle sections is a $`C^n` section of the Hom
+bundle into the fibrewise product. -/
 theorem ContMDiffWithinAt.clm_bundle_prod
     (hϕ : ContMDiffWithinAt IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) (b m) (ϕ m)) s x₀)
@@ -79,8 +83,8 @@ theorem ContMDiffWithinAt.clm_bundle_prod
   · exact ContinuousLinearMap.inCoordinates_prod (mem_baseSet_trivializationAt F₂ E₂ (b x₀))
       (mem_baseSet_trivializationAt F₃ E₃ (b x₀)) _ _
 
-/-- The fibrewise `prod` of two `C^n` Hom-bundle sections is a `C^n` section of the Hom bundle into
-the fibrewise product. -/
+/-- The fibrewise {name}`prod` of two $`C^n` Hom-bundle sections is a $`C^n` section of the Hom
+bundle into the fibrewise product. -/
 theorem ContMDiffOn.clm_bundle_prod
     (hϕ : ContMDiffOn IM (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun m ↦ TotalSpace.mk' (F₁ →L[𝕜] F₂) (E := fun x ↦ E₁ x →L[𝕜] E₂ x) (b m) (ϕ m)) s)
@@ -93,9 +97,9 @@ theorem ContMDiffOn.clm_bundle_prod
 
 omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)]
   [∀ x, IsTopologicalAddGroup (E₃ x)] [∀ x, ContinuousSMul 𝕜 (E₃ x)] in
-/-- A constant linear map from the model fibre `F₁` to `F₂ × F₃` is a smooth section of the hom
-bundle from the trivial bundle with fibre `F₁` to the sum of the trivial bundles with fibres `F₂`
-and `F₃`. -/
+/-- A constant linear map from the model fibre {lean}`F₁` to $`F_2 \times F_3` is a smooth section
+of the hom bundle from the trivial bundle with fibre {lean}`F₁` to the sum of the trivial bundles
+with fibres {lean}`F₂` and {lean}`F₃`. -/
 theorem TauCeti.contMDiff_const_trivialProdHom (L : F₁ →L[𝕜] F₂ × F₃) :
     ContMDiff IB (IB.prod 𝓘(𝕜, F₁ →L[𝕜] F₂ × F₃)) n fun x : B ↦
       TotalSpace.mk' (F₁ →L[𝕜] F₂ × F₃)

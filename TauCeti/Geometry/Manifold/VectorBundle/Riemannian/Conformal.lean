@@ -12,56 +12,59 @@ public import TauCeti.Analysis.SpecialFunctions.Pow.Real
 public import TauCeti.Geometry.Manifold.ContMDiff.RPow
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal rescaling of Riemannian metrics
 
-Multiplying a `C^n` Riemannian metric `g` on a vector bundle by a positive `C^n` function `f` on
-the base gives another `C^n` Riemannian metric `f • g`, conformal to `g`. Many model metrics are
-written this way: the upper half-space model of hyperbolic space is the Euclidean metric divided by
-the square of the height, and the Poincaré ball model is the Euclidean metric multiplied by
-`4 / (1 - ‖x‖²)²`.
+Multiplying a $`C^n` Riemannian metric $`g` on a vector bundle by a positive $`C^n` function $`f` on
+the base gives another $`C^n` Riemannian metric $`f \cdot g`, conformal to $`g`. Many model metrics
+are written this way: the upper half-space model of hyperbolic space is the Euclidean metric divided
+by the square of the height, and the Poincaré ball model is the Euclidean metric multiplied by
+$`4 / (1 - \|x\|^2)^2`.
 
-Rescaling is an action of the multiplicative group of positive `C^n` functions: rescaling by `1`
-does nothing, rescaling by `f` and then by `h` is rescaling by `h f`, and rescaling by `f⁻¹`
-undoes rescaling by `f`. The *conformal class* `[g]` of `g` is the orbit of `g` under this action.
-Conformality is therefore an equivalence relation, and two metrics have the same conformal class
-exactly when they are conformal. On a bundle with nonzero fibres the conformal factor of a metric
-in `[g]` is unique.
+Rescaling is an action of the multiplicative group of positive $`C^n` functions: rescaling by $`1`
+does nothing, rescaling by $`f` and then by $`h` is rescaling by $`h f`, and rescaling by $`f^{-1}`
+undoes rescaling by $`f`. The _conformal class_ $`[g]` of $`g` is the orbit of $`g` under this
+action. Conformality is therefore an equivalence relation, and two metrics have the same conformal
+class exactly when they are conformal. On a bundle with nonzero fibres the conformal factor of a
+metric in $`[g]` is unique.
 
-For every real `p ≠ 0`, the metrics in `[g]` are also exactly the metrics `u ^ p g` with `u` a
-positive `C^n` function, and `u` is again unique on nonzero fibres; multiplying `u` by a constant
-`c > 0` multiplies the metric by the constant `c ^ p`. On a manifold of dimension `N > 2` the
-exponent `p = 4 / (N - 2)` gives the parametrization of a conformal class used in the Yamabe
-problem, in which, classically, the scalar curvature of `u ^ p g` is expressed through the
-conformal Laplacian of `g` applied to `u`.
+For every real $`p \ne 0`, the metrics in $`[g]` are also exactly the metrics $`u^p g` with $`u` a
+positive $`C^n` function, and $`u` is again unique on nonzero fibres; multiplying $`u` by a constant
+$`c > 0` multiplies the metric by the constant $`c^p`. On a manifold of dimension $`N > 2` the
+exponent $`p = 4 / (N - 2)` gives the parametrization of a conformal class used in the Yamabe
+problem, in which, classically, the scalar curvature of $`u^p g` is expressed through the
+conformal Laplacian of $`g` applied to $`u`.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.rescale`: the rescaled metric `f • g`.
-* `Bundle.ContMDiffRiemannianMetric.conformalClass`: the conformal class `[g]`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.rescale`: the rescaled metric $`f \cdot g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.conformalClass`: the conformal class $`[g]`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.rescale_one`,
-  `Bundle.ContMDiffRiemannianMetric.rescale_rescale`,
-  `Bundle.ContMDiffRiemannianMetric.rescale_inv_rescale`: the action laws of rescaling.
-* `Bundle.ContMDiffRiemannianMetric.rescale_inj`: uniqueness of the conformal factor.
-* `Bundle.ContMDiffRiemannianMetric.mem_conformalClass_comm`,
-  `Bundle.ContMDiffRiemannianMetric.mem_conformalClass_trans`,
-  `Bundle.ContMDiffRiemannianMetric.conformalClass_eq_conformalClass_iff`: conformality is an
-  equivalence relation whose classes are the conformal classes.
-* `Bundle.ContMDiffRiemannianMetric.mem_conformalClass_iff_exists_rpow`,
-  `Bundle.ContMDiffRiemannianMetric.mem_conformalClass_iff_existsUnique_rpow`,
-  `Bundle.ContMDiffRiemannianMetric.rescale_rpow_inj`,
-  `Bundle.ContMDiffRiemannianMetric.rescale_const_mul_rpow`: the parametrization of `[g]` by real
-  powers of positive functions, and its redundancy under constant factors.
+* {forward}`Bundle.ContMDiffRiemannianMetric.rescale_one`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.rescale_rescale`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.rescale_inv_rescale`: the action laws of rescaling.
+* {forward}`Bundle.ContMDiffRiemannianMetric.rescale_inj`: uniqueness of the conformal factor.
+* {forward}`Bundle.ContMDiffRiemannianMetric.mem_conformalClass_comm`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.mem_conformalClass_trans`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.conformalClass_eq_conformalClass_iff`: conformality is
+  an equivalence relation whose classes are the conformal classes.
+* {forward}`Bundle.ContMDiffRiemannianMetric.mem_conformalClass_iff_exists_rpow`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.mem_conformalClass_iff_existsUnique_rpow`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.rescale_rpow_inj`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.rescale_const_mul_rpow`: the parametrization of $`[g]`
+  by real powers of positive functions, and its redundancy under constant factors.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (conformal metrics) and Chapter 3 (the models of hyperbolic space).
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 2.
 -/
 
@@ -84,8 +87,8 @@ variable
   [∀ b, ContinuousConstSMul ℝ (E b)]
   [FiberBundle F E] [VectorBundle ℝ F E]
 
-/-- The Riemannian metric `f • g` obtained by multiplying a `C^n` Riemannian metric `g` by a
-positive `C^n` function `f` on the base. -/
+/-- The Riemannian metric $`f \cdot g` obtained by multiplying a $`C^n` Riemannian metric {lean}`g`
+by a positive $`C^n` function {lean}`f` on the base. -/
 def rescale (g : ContMDiffRiemannianMetric IB n F E) (f : B → ℝ)
     (hf : ContMDiff IB 𝓘(ℝ) n f) (hf_pos : ∀ b, 0 < f b) :
     ContMDiffRiemannianMetric IB n F E where
@@ -108,15 +111,15 @@ def rescale (g : ContMDiffRiemannianMetric IB n F E) (f : B → ℝ)
       _ < 1 := hv
   contMDiff := hf.smul_section g.contMDiff
 
-/-- The rescaled metric `f • g` is `f b` times `g` on the fibre over `b`. -/
+/-- The rescaled metric $`f \cdot g` is {lean}`f b` times {lean}`g` on the fibre over {lean}`b`. -/
 @[simp]
 theorem rescale_inner (g : ContMDiffRiemannianMetric IB n F E) (f : B → ℝ)
     (hf : ContMDiff IB 𝓘(ℝ) n f) (hf_pos : ∀ b, 0 < f b) (b : B) (v w : E b) :
     (g.rescale f hf hf_pos).inner b v w = f b * g.inner b v w :=
   (rfl)
 
-/-- Rescaling a metric by a positive function `f` multiplies the norm of each vector over `b`
-by `√(f b)`. -/
+/-- Rescaling a metric by a positive function {lean}`f` multiplies the norm of each vector over
+{lean}`b` by {lean}`√(f b)`. -/
 theorem norm_rescale [∀ b, IsTopologicalAddGroup (E b)]
     (g : ContMDiffRiemannianMetric IB n F E) (f : B → ℝ)
     (hf : ContMDiff IB 𝓘(ℝ) n f) (hf_pos : ∀ b, 0 < f b) (b : B) (v : E b) :
@@ -130,8 +133,8 @@ theorem norm_rescale [∀ b, IsTopologicalAddGroup (E b)]
   let _ : RiemannianBundle E := ⟨g'.toRiemannianMetric⟩
   rw [← Real.sqrt_sq (norm_nonneg v), hsq, Real.sqrt_mul (hf_pos b).le, Real.sqrt_sq hv]
 
-/-- Rescaling a metric by a positive function `f` multiplies the extended norm of each vector
-over `b` by `√(f b)`. -/
+/-- Rescaling a metric by a positive function {lean}`f` multiplies the extended norm of each vector
+over {lean}`b` by {lean}`√(f b)`. -/
 theorem enorm_rescale [∀ b, IsTopologicalAddGroup (E b)]
     (g : ContMDiffRiemannianMetric IB n F E) (f : B → ℝ)
     (hf : ContMDiff IB 𝓘(ℝ) n f) (hf_pos : ∀ b, 0 < f b) (b : B) (v : E b) :
@@ -144,8 +147,8 @@ theorem enorm_rescale [∀ b, IsTopologicalAddGroup (E b)]
   rw [← ofReal_norm v, ← hv, g.norm_rescale f hf hf_pos b v,
     ENNReal.ofReal_mul (Real.sqrt_nonneg (f b))]
 
-/-- Dividing an orthonormal basis of the fibre over `x` for `g` by `√(f x)` gives an orthonormal
-basis of that fibre for the rescaled metric `f g`. -/
+/-- Dividing an orthonormal basis of the fibre over {lean}`x` for {lean}`g` by {lean}`√(f x)` gives
+an orthonormal basis of that fibre for the rescaled metric $`f g`. -/
 theorem exists_orthonormalBasis_rescale [∀ b, IsTopologicalAddGroup (E b)]
     (g : ContMDiffRiemannianMetric IB n F E) {f : B → ℝ} (hf : ContMDiff IB 𝓘(ℝ) n f)
     (hf_pos : ∀ b, 0 < f b) {x : B} {ι : Type*} [Fintype ι]
@@ -179,7 +182,7 @@ theorem exists_orthonormalBasis_rescale [∀ b, IsTopologicalAddGroup (E b)]
 variable (g : ContMDiffRiemannianMetric IB n F E)
   {f : B → ℝ} {hf : ContMDiff IB 𝓘(ℝ) n f} {hf_pos : ∀ b, 0 < f b}
 
-/-- Rescaling by the constant function `1` does not change the metric. -/
+/-- Rescaling by the constant function $`1` does not change the metric. -/
 @[simp]
 theorem rescale_one : g.rescale (fun _ ↦ 1) contMDiff_const (fun _ ↦ one_pos) = g := by
   ext b v w
@@ -194,7 +197,7 @@ theorem rescale_const_sqrt_sq {c : ℝ} (hc : 0 < c) :
   congr 1
   exact funext fun _ ↦ Real.sq_sqrt hc.le
 
-/-- Rescaling `f g` by `h` is rescaling `g` by the product `h f`. -/
+/-- Rescaling $`f g` by {lean}`h` is rescaling {lean}`g` by the product $`h f`. -/
 @[simp]
 theorem rescale_rescale (h : B → ℝ) (hh : ContMDiff IB 𝓘(ℝ) n h) (hh_pos : ∀ b, 0 < h b) :
     (g.rescale f hf hf_pos).rescale h hh hh_pos =
@@ -202,14 +205,14 @@ theorem rescale_rescale (h : B → ℝ) (hh : ContMDiff IB 𝓘(ℝ) n h) (hh_po
   ext b v w
   simp [mul_assoc]
 
-/-- Rescaling `f g` by `f⁻¹` gives back `g`. -/
+/-- Rescaling $`f g` by $`f^{-1}` gives back {lean}`g`. -/
 theorem rescale_inv_rescale :
     (g.rescale f hf hf_pos).rescale (fun b ↦ (f b)⁻¹) (hf.inv₀ fun b ↦ (hf_pos b).ne')
       (fun b ↦ inv_pos.2 (hf_pos b)) = g := by
   ext b v w
   simp [inv_mul_cancel₀ (hf_pos b).ne']
 
-/-- Rescaling `f⁻¹ g` by `f` gives back `g`. -/
+/-- Rescaling $`f^{-1} g` by {lean}`f` gives back {lean}`g`. -/
 theorem rescale_rescale_inv :
     (g.rescale (fun b ↦ (f b)⁻¹) (hf.inv₀ fun b ↦ (hf_pos b).ne')
       (fun b ↦ inv_pos.2 (hf_pos b))).rescale f hf hf_pos = g := by
@@ -217,7 +220,7 @@ theorem rescale_rescale_inv :
   simp [mul_inv_cancel₀ (hf_pos b).ne']
 
 /-- On a bundle with nonzero fibres, the conformal factor of a rescaled metric is determined by
-the metric: `f g = f' g` only if `f = f'`. -/
+the metric: $`f g = f' g` only if $`f = f'`. -/
 theorem rescale_inj [∀ b, Nontrivial (E b)] {f' : B → ℝ} {hf' : ContMDiff IB 𝓘(ℝ) n f'}
     {hf'_pos : ∀ b, 0 < f' b} :
     g.rescale f hf hf_pos = g.rescale f' hf' hf'_pos ↔ f = f' := by
@@ -227,7 +230,7 @@ theorem rescale_inj [∀ b, Nontrivial (E b)] {f' : B → ℝ} {hf' : ContMDiff 
   simp only [rescale_inner] at hb
   exact mul_right_cancel₀ (g.pos b v hv).ne' hb
 
-/-- Rescalings by real powers `u ^ p`, `p ≠ 0`, of positive functions agree only for equal
+/-- Rescalings by real powers $`u^p`, $`p \ne 0`, of positive functions agree only for equal
 functions, on a bundle with nonzero fibres. -/
 theorem rescale_rpow_inj [∀ b, Nontrivial (E b)] {p : ℝ} (hp : p ≠ 0) {u u' : B → ℝ}
     {hu : ContMDiff IB 𝓘(ℝ) n fun b ↦ u b ^ p} {hu_pos : ∀ b, 0 < u b ^ p}
@@ -238,8 +241,8 @@ theorem rescale_rpow_inj [∀ b, Nontrivial (E b)] {p : ℝ} (hp : p ≠ 0) {u u
   refine (g.rescale_inj).trans ⟨fun h ↦ funext fun b ↦ ?_, fun h ↦ by rw [h]⟩
   rw [← Real.rpow_rpow_inv (hu₀ b) hp, ← Real.rpow_rpow_inv (hu'₀ b) hp, congrFun h b]
 
-/-- **Constant-factor redundancy.** Multiplying a function `u` by a constant `c > 0`
-multiplies the rescaled metric `u ^ p g` by the constant `c ^ p`. -/
+/-- *Constant-factor redundancy.* Multiplying a function {lean}`u` by a constant $`c > 0`
+multiplies the rescaled metric $`u^p g` by the constant $`c^p`. -/
 theorem rescale_const_mul_rpow {p c : ℝ} (hc : 0 < c) {u : B → ℝ}
     {hcu : ContMDiff IB 𝓘(ℝ) n fun b ↦ (c * u b) ^ p} {hcu_pos : ∀ b, 0 < (c * u b) ^ p}
     {hu : ContMDiff IB 𝓘(ℝ) n fun b ↦ u b ^ p} {hu_pos : ∀ b, 0 < u b ^ p} :
@@ -251,22 +254,22 @@ theorem rescale_const_mul_rpow {p c : ℝ} (hc : 0 < c) {u : B → ℝ}
 
 /-! ### The conformal class -/
 
-/-- The conformal class `[g]` of a `C^n` Riemannian metric `g`: the set of metrics `f g`, for `f`
-a positive `C^n` function on the base. -/
+/-- The conformal class $`[g]` of a $`C^n` Riemannian metric {lean}`g`: the set of metrics $`f g`,
+for $`f` a positive $`C^n` function on the base. -/
 def conformalClass : Set (ContMDiffRiemannianMetric IB n F E) :=
   {g' | ∃ (f : B → ℝ) (hf : ContMDiff IB 𝓘(ℝ) n f) (hf_pos : ∀ b, 0 < f b),
     g' = g.rescale f hf hf_pos}
 
 variable {g} {g' : ContMDiffRiemannianMetric IB n F E}
 
-/-- Membership in the conformal class `[g]`: being `f g` for a positive `C^n` function `f`. -/
+/-- Membership in the conformal class $`[g]`: being $`f g` for a positive $`C^n` function $`f`. -/
 theorem mem_conformalClass_iff :
     g' ∈ g.conformalClass ↔ ∃ (f : B → ℝ) (hf : ContMDiff IB 𝓘(ℝ) n f) (hf_pos : ∀ b, 0 < f b),
       g' = g.rescale f hf hf_pos :=
   Iff.rfl
 
 variable (g) in
-/-- Every rescaling of `g` lies in the conformal class of `g`. -/
+/-- Every rescaling of {lean}`g` lies in the conformal class of {lean}`g`. -/
 @[simp]
 theorem rescale_mem_conformalClass : g.rescale f hf hf_pos ∈ g.conformalClass :=
   ⟨f, hf, hf_pos, rfl⟩
@@ -304,10 +307,10 @@ theorem conformalClass_eq_conformalClass_iff :
 theorem conformalClass_rescale : (g.rescale f hf hf_pos).conformalClass = g.conformalClass :=
   (conformalClass_eq_conformalClass_iff.2 (rescale_mem_conformalClass g)).symm
 
-/-- **Positive-function parametrization of the conformal class.** For every real `p ≠ 0`, the
-metrics conformal to `g` are exactly the metrics `u ^ p g` with `u` a positive `C^n` function.
-For a manifold of dimension `N > 2` and `p = 4 / (N - 2)` this is the parametrization of the
-conformal class used in the Yamabe problem. -/
+/-- *Positive-function parametrization of the conformal class.* For every real $`p \ne 0`, the
+metrics conformal to {lean}`g` are exactly the metrics $`u^p g` with $`u` a positive $`C^n`
+function. For a manifold of dimension $`N > 2` and $`p = 4 / (N - 2)` this is the parametrization of
+the conformal class used in the Yamabe problem. -/
 theorem mem_conformalClass_iff_exists_rpow {p : ℝ} (hp : p ≠ 0) :
     g' ∈ g.conformalClass ↔ ∃ (u : B → ℝ) (hu : ContMDiff IB 𝓘(ℝ) n u) (hu_pos : ∀ b, 0 < u b),
       g' = g.rescale (fun b ↦ u b ^ p) (hu.rpow_const_of_ne (fun b ↦ (hu_pos b).ne') p)
@@ -319,8 +322,8 @@ theorem mem_conformalClass_iff_exists_rpow {p : ℝ} (hp : p ≠ 0) :
   ext b v w
   simp [Real.rpow_inv_rpow (hf_pos b).le hp]
 
-/-- On a bundle with nonzero fibres, every metric conformal to `g` has a unique positive
-`C^n` factor `u` in the parametrization `u ^ p g`, for every real `p ≠ 0`. -/
+/-- On a bundle with nonzero fibres, every metric conformal to {lean}`g` has a unique positive
+$`C^n` factor $`u` in the parametrization $`u^p g`, for every real $`p \ne 0`. -/
 theorem mem_conformalClass_iff_existsUnique_rpow [∀ b, Nontrivial (E b)]
     {p : ℝ} (hp : p ≠ 0) :
     g' ∈ g.conformalClass ↔ ∃! u : B → ℝ,

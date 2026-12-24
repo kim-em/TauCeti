@@ -15,42 +15,50 @@ import TauCeti.Analysis.Normed.Module.TensorProduct.FiniteDimension
 import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the fibre metric of an external tensor product
 
-Let `V → M` and `W → N` be finite-rank real vector bundles whose fibres are inner product spaces.
-The fibres `V x ⊗ W y` of the external tensor product `V ⊠ W` over `M × N`
-(`TauCeti.ExternalTensor`) carry the tensor product inner product
-`⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫` (`TauCeti.ExternalTensor.instInnerProductSpace`). This file
-shows that this fibre metric is `C^n` when the metrics of `V` and `W` are
-(`TauCeti.ExternalTensor.instIsContMDiffRiemannianBundle`), so that `V ⊠ W` is a `C^n` Riemannian
-vector bundle. It is the metric for which the external tensor product of metric connections is
-metric (`CovariantDerivative.IsMetricCompatible.externalTensor`).
+Let $`V \to M` and $`W \to N` be finite-rank real vector bundles whose fibres are inner product
+spaces. The fibres $`V x \otimes W y` of the external tensor product $`V \boxtimes W` over
+$`M \times N` ({name}`TauCeti.ExternalTensor`) carry the tensor product inner product
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle`
+({name}`TauCeti.ExternalTensor.instInnerProductSpace`). This file shows that this fibre metric is
+$`C^n` when the metrics of $`V` and $`W` are
+({forward}`TauCeti.ExternalTensor.instIsContMDiffRiemannianBundle`), so that $`V \boxtimes W` is a
+$`C^n` Riemannian vector bundle. It is the metric for which the external tensor product of metric
+connections is metric
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.ExternalTensor")}`CovariantDerivative.IsMetricCompatible.externalTensor`).
 
-Over the base set of the trivialization of `V ⊠ W` induced by trivializations `t` of `V` and `t'`
-of `W`, the local frame of `V ⊠ W` in the basis `(bᵢ ⊗ cⱼ)` of the model fibre consists of the pure
-tensors `t⁻¹ bᵢ ⊗ t'⁻¹ cⱼ`. The inner product of two of them is
-`⟪t⁻¹ bᵢ, t⁻¹ bₖ⟫(x) ⟪t'⁻¹ cⱼ, t'⁻¹ cₗ⟫(y)`, a product of a `C^n` function of `x` and a `C^n`
-function of `y`, and a field of bilinear forms whose values on pairs of local-frame vectors are
-`C^n` is `C^n` (`TauCeti.isContMDiffRiemannianBundle_of_contMDiffOn_inner_localFrame`).
+Over the base set of the trivialization of $`V \boxtimes W` induced by trivializations $`t` of $`V`
+and $`t'` of $`W`, the local frame of $`V \boxtimes W` in the basis $`(b_i \otimes c_j)` of the
+model fibre consists of the pure tensors $`t^{-1} b_i \otimes t'^{-1} c_j`. The inner product of two
+of them is
+$`\langle t^{-1} b_i, t^{-1} b_k \rangle(x) \, \langle t'^{-1} c_j, t'^{-1} c_l \rangle(y)`, a
+product of a $`C^n` function of $`x` and a $`C^n` function of $`y`, and a field of bilinear forms
+whose values on pairs of local-frame vectors are $`C^n` is $`C^n`
+({name}`TauCeti.isContMDiffRiemannianBundle_of_contMDiffOn_inner_localFrame`).
 
-The same holds for the complex external tensor product of complex bundles over real manifolds,
-with its real structure obtained by restricting scalars: if the Hermitian metrics of `V` and `W`
-are `C^n`, in the sense that their real parts are `C^n` Riemannian metrics, so is the tensor
-product Hermitian metric of `V ⊠ W`
-(`TauCeti.ExternalTensor.isContMDiffRiemannianBundle_rclikeToReal`).
-In the real basis `a • (bᵢ ⊗ cⱼ)`, `a ∈ {1, i}`, of the model fibre, the frame vectors are
-`t⁻¹ (a • bᵢ) ⊗ t'⁻¹ cⱼ`, and the real part of the metric on two of them is the real part of a
-product of Hermitian pairings of frame vectors of `V` and of `W`
-(`Bundle.Trivialization.contMDiffOn_inner_symm_symm`).
+The same holds for the complex external tensor product of complex bundles over real manifolds, with
+its real structure obtained by restricting scalars: if the Hermitian metrics of $`V` and $`W` are
+$`C^n`, in the sense that their real parts are $`C^n` Riemannian metrics, so is the tensor product
+Hermitian metric of $`V \boxtimes W`
+({forward}`TauCeti.ExternalTensor.isContMDiffRiemannianBundle_rclikeToReal`). In the real basis
+$`a \cdot (b_i \otimes c_j)`, $`a \in \{1, i\}`, of the model fibre, the frame vectors are
+$`t^{-1} (a \cdot b_i) \otimes t'^{-1} c_j`, and the real part of the metric on two of them is the
+real part of a product of Hermitian pairings of frame vectors of $`V` and of $`W`
+({name}`Bundle.Trivialization.contMDiffOn_inner_symm_symm`).
 
 ## Main declarations
 
-* `TauCeti.ExternalTensor.instIsContMDiffRiemannianBundle`: the tensor product of `C^n` fibre
-  metrics is a `C^n` fibre metric on `V ⊠ W`.
-* `TauCeti.ExternalTensor.isContMDiffRiemannianBundle_rclikeToReal`: the tensor product of `C^n`
-  Hermitian metrics is a `C^n` Hermitian metric on the complex external tensor product `V ⊠ W`.
+* {forward}`TauCeti.ExternalTensor.instIsContMDiffRiemannianBundle`: the tensor product of $`C^n`
+  fibre metrics is a $`C^n` fibre metric on $`V \boxtimes W`.
+* {forward}`TauCeti.ExternalTensor.isContMDiffRiemannianBundle_rclikeToReal`: the tensor product of
+  $`C^n` Hermitian metrics is a $`C^n` Hermitian metric on the complex external tensor product
+  $`V \boxtimes W`.
 -/
 
 public section
@@ -78,9 +86,10 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle ℝ G W]
   [ContMDiffVectorBundle n G W J]
 
-/-- **The fibre metric of `V ⊠ W` is `C^n`.** If the fibre metrics of `V` and `W` are `C^n`, so is
-the tensor product metric `⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫` on the fibres of the external tensor
-product `V ⊠ W`. -/
+/-- *The fibre metric of $`V \boxtimes W` is $`C^n`.* If the fibre metrics of {lean}`V` and
+{lean}`W` are $`C^n`, so is the tensor product metric
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle` on the
+fibres of the external tensor product $`V \boxtimes W`. -/
 instance instIsContMDiffRiemannianBundle [IsContMDiffRiemannianBundle I n F V]
     [IsContMDiffRiemannianBundle J n G W] :
     IsContMDiffRiemannianBundle (I.prod J) n (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W) := by
@@ -142,11 +151,12 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [∀ y, FiniteDimensional ℂ (W y)] [TopologicalSpace (TotalSpace G W)] [FiberBundle G W]
   [VectorBundle ℝ G W] [VectorBundle ℂ G W] [ContMDiffVectorBundle n G W J]
 
-/-- **The Hermitian metric of a complex external tensor product is `C^n`.** If the Hermitian
-metrics of complex bundles `V` over `M` and `W` over `N` are `C^n`, in the sense that their real
-parts are `C^n` Riemannian metrics, then so is the tensor product metric
-`⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫` of the complex external tensor product `V ⊠ W` over `M × N`,
-with the real structure of `V ⊠ W` obtained by restricting scalars. -/
+/-- *The Hermitian metric of a complex external tensor product is $`C^n`.* If the Hermitian metrics
+of complex bundles {lean}`V` over {lean}`M` and {lean}`W` over {lean}`N` are $`C^n`, in the sense
+that their real parts are $`C^n` Riemannian metrics, then so is the tensor product metric
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle` of the
+complex external tensor product $`V \boxtimes W` over $`M \times N`, with the real structure of
+$`V \boxtimes W` obtained by restricting scalars. -/
 theorem isContMDiffRiemannianBundle_rclikeToReal
     (hV : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (V x)
       IsContMDiffRiemannianBundle I n F V)

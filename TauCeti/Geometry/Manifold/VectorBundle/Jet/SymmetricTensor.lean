@@ -9,66 +9,76 @@ public import TauCeti.Geometry.Manifold.VectorBundle.ConstantRank
 public import TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap.Symmetric
 public import TauCeti.Geometry.Manifold.VectorBundle.Jet.Sequence
 public import TauCeti.Geometry.Manifold.VectorBundle.Jet.Symbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Top-order jets are symmetric cotangent tensors
 
-Let `V` be a vector bundle over a manifold `M`, over `ℝ` or `ℂ`, and `J_{k+1}V` its bundle of
-`(k+1)`-jets. The kernel of the truncation `J_{k+1}V → J_kV` consists of the jets whose
-derivatives of order at most `k` vanish, the jets of top order. This file identifies it with the
-bundle `Sym^(k+1) T*M ⊗ V` of symmetric continuous multilinear maps
-`TₓM × ⋯ × TₓM → Vₓ` (`ContinuousMultilinearMap.symmetric`), as smooth vector bundles. This is
-the exact sequence
+Let $`V` be a vector bundle over a manifold $`M`, over $`\mathbb{R}` or $`\mathbb{C}`, and
+$`J_{k+1}V` its bundle of $`(k+1)`-jets. The kernel of the truncation $`J_{k+1}V \to J_kV` consists
+of the jets whose derivatives of order at most $`k` vanish, the jets of top order. This file
+identifies it with the bundle $`\operatorname{Sym}^{k+1} T\cdot M \otimes V` of symmetric continuous
+multilinear maps $`T_xM \times \cdots \times T_xM \to V_x`
+({name}`ContinuousMultilinearMap.symmetric`), as smooth vector bundles. This is the exact sequence
 
-`0 → Sym^(k+1) T*M ⊗ V → J_{k+1}V → J_kV → 0`
+$`0 \to \operatorname{Sym}^{k+1} T^*M \otimes V \to J_{k+1}V \to J_kV \to 0`
 
-with its first term an actual bundle of symmetric tensors, rather than the multilinear maps
-modulo those of vanishing symmetrization through which `TauCeti.JetBundle.ofTop` describes it.
-It is the bundle form of the identification of the top jet quotient `I_x ^ m / I_x ^ (m + 1)` of
-functions with `Sym^m T*ₓM` (`TauCeti.smoothTopJetEquiv`), and the principal symbol of a
-differential operator of order `k + 1` is its jet factor restricted to these jets
-(`TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`).
+with its first term an actual bundle of symmetric tensors, rather than the multilinear maps modulo
+those of vanishing symmetrization through which {name}`TauCeti.JetBundle.ofTop` describes it. It is
+the bundle form of the identification of the top jet quotient $`I_x^m / I_x^{m + 1}` of functions
+with $`\operatorname{Sym}^m T^*_xM`
+({name (scope := "TauCeti.Geometry.Manifold.Algebra.VanishingIdeal.TopJet")}`TauCeti.smoothTopJetEquiv`),
+and the principal symbol of a differential operator of order $`k + 1` is its jet factor restricted
+to these jets
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.PrincipalSymbol.Jet")}`TauCeti.sectionPrincipalSymbol_apply_eq_jetFactorOfMemDifferentialOperators`).
 
-* **In each fibre.** The inclusion `ofTop` of multilinear maps into jets only sees the
-  symmetrization (`TauCeti.JetBundle.ofTop_symmetrize`) and is injective on symmetric maps
-  (`TauCeti.JetBundle.ofTop_eq_zero_iff_of_mem_symmetric`); its range is the kernel of the
-  truncation (`TauCeti.JetBundle.range_ofTop`). So it restricts to a linear equivalence between
-  the symmetric maps and the top-order jets, whose inverse `TauCeti.JetBundle.topJetEquiv` takes
-  the derivative of order `k + 1` in the chart and trivialization at the base point, read back in
-  the fibre (`TauCeti.JetBundle.coe_topJetEquiv_apply`). On the jet of a product
-  `f₁ ⋯ f_{k+1} t` of functions vanishing at `x` with a section, it gives the symmetrized tensor
-  product of the differentials with `t(x)` (`TauCeti.JetBundle.coe_topJetEquiv_jet_prod_smul`).
-* **As bundles.** For a smooth bundle with finite-dimensional fibres over a smooth manifold with
-  finite-dimensional model, the top-order jets form a smooth subbundle of `J_{k+1}V`
-  (`TauCeti.JetBundle.hasLocalContMDiffSubbundleFrames_ker_truncate`), and the symmetric maps a
-  smooth subbundle of the bundle of multilinear maps
-  (`TauCeti.hasLocalContMDiffSubbundleFrames_symmetric`). In the jet chart at `x₀` the top
+* *In each fibre.* The inclusion {name (full := TauCeti.JetBundle.ofTop)}`ofTop` of multilinear maps
+  into jets only sees the symmetrization ({name}`TauCeti.JetBundle.ofTop_symmetrize`) and is
+  injective on symmetric maps ({name}`TauCeti.JetBundle.ofTop_eq_zero_iff_of_mem_symmetric`); its
+  range is the kernel of the truncation ({name}`TauCeti.JetBundle.range_ofTop`). So it restricts to
+  a linear equivalence between the symmetric maps and the top-order jets, whose inverse
+  {forward}`TauCeti.JetBundle.topJetEquiv` takes the derivative of order $`k + 1` in the chart and
+  trivialization at the base point, read back in the fibre
+  ({forward}`TauCeti.JetBundle.coe_topJetEquiv_apply`). On the jet of a product
+  $`f_1 \cdots f_{k+1} t` of functions vanishing at $`x` with a section, it gives the symmetrized
+  tensor product of the differentials with $`t(x)`
+  ({forward}`TauCeti.JetBundle.coe_topJetEquiv_jet_prod_smul`).
+* *As bundles.* For a smooth bundle with finite-dimensional fibres over a smooth manifold with
+  finite-dimensional model, the top-order jets form a smooth subbundle of $`J_{k+1}V`
+  ({forward}`TauCeti.JetBundle.hasLocalContMDiffSubbundleFrames_ker_truncate`), and the symmetric
+  maps a smooth subbundle of the bundle of multilinear maps
+  ({name}`TauCeti.hasLocalContMDiffSubbundleFrames_symmetric`). In the jet chart at $`x_0` the top
   component of a top-order jet is the top component of its coordinates
-  (`TauCeti.JetBundle.inCoordinates_topJetEquiv`), so `topJetEquiv` and its inverse are smooth
-  maps of total spaces (`TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv`,
-  `TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv_symm`): an isomorphism of smooth vector
-  bundles.
+  ({forward}`TauCeti.JetBundle.inCoordinates_topJetEquiv`), so
+  {forward (full := TauCeti.JetBundle.topJetEquiv)}`topJetEquiv` and its inverse are smooth maps of
+  total spaces ({forward}`TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv`,
+  {forward}`TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv_symm`): an isomorphism of smooth
+  vector bundles.
 
 ## Main definitions
 
-* `TauCeti.JetBundle.topJetEquiv`: the linear equivalence between the top-order `(k+1)`-jets at
-  `x` and the symmetric multilinear maps `TₓM × ⋯ × TₓM → Vₓ`.
+* {forward}`TauCeti.JetBundle.topJetEquiv`: the linear equivalence between the top-order
+  $`(k+1)`-jets at $`x` and the symmetric multilinear maps
+  $`T_xM \times \cdots \times T_xM \to V_x`.
 
 ## Main results
 
-* `TauCeti.JetBundle.coe_topJetEquiv_symm_apply`, `TauCeti.JetBundle.coe_topJetEquiv_ofTop`,
-  `TauCeti.JetBundle.coe_topJetEquiv_apply`: the equivalence and its inverse.
-* `TauCeti.JetBundle.hasLocalContMDiffSubbundleFrames_ker_truncate`: the top-order jets form a
-  smooth subbundle.
-* `TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv`,
-  `TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv_symm`: the equivalence is smooth in both
-  directions.
-* `TauCeti.JetBundle.coe_topJetEquiv_jet_prod_smul`: the top component of the jet of a product of
-  functions vanishing at a point with a section.
+* {forward}`TauCeti.JetBundle.coe_topJetEquiv_symm_apply`,
+  {forward}`TauCeti.JetBundle.coe_topJetEquiv_ofTop`,
+  {forward}`TauCeti.JetBundle.coe_topJetEquiv_apply`: the equivalence and its inverse.
+* {forward}`TauCeti.JetBundle.hasLocalContMDiffSubbundleFrames_ker_truncate`: the top-order jets
+  form a smooth subbundle.
+* {forward}`TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv`,
+  {forward}`TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv_symm`: the equivalence is smooth in
+  both directions.
+* {forward}`TauCeti.JetBundle.coe_topJetEquiv_jet_prod_smul`: the top component of the jet of a
+  product of functions vanishing at a point with a section.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.2–12.5 and 12.16–12.17 (the exact sequence of jet bundles of a vector bundle).
 -/
 
@@ -98,7 +108,7 @@ variable [IsManifold I (k + 1 : ℕ) M] [ContMDiffVectorBundle (k + 1 : ℕ) F V
 
 variable (I F V k) in
 /-- The inclusion of the symmetric multilinear maps into the kernel of the truncation, through
-`ofTop`. -/
+{name}`ofTop`. -/
 private def symmetricToKerTruncate (x : M) :
     ContinuousMultilinearMap.symmetric 𝕜 (TangentSpace I x) (V x) (Fin (k + 1)) →ₗ[𝕜]
       (truncate (I := I) (F := F) (V := V) (Nat.le_add_right k 1) x).ker :=
@@ -127,18 +137,19 @@ private theorem symmetricToKerTruncate_bijective (x : M) :
     exact (ofTop_symmetrize x B).trans hB
 
 variable (I F V k) in
-/-- **Top-order jets are symmetric cotangent tensors.** The kernel of the truncation
-`(J_{k+1}V)ₓ → (J_kV)ₓ`, the `(k+1)`-jets at `x` whose components of order at most `k` vanish, is
-linearly equivalent to the space `Sym^(k+1) T*ₓM ⊗ Vₓ` of symmetric continuous multilinear maps
-`TₓM × ⋯ × TₓM → Vₓ` in `k + 1` variables. The inverse is the inclusion `ofTop`
-(`TauCeti.JetBundle.coe_topJetEquiv_symm_apply`), and a jet goes to its top-order derivative,
-read back in the fibre (`TauCeti.JetBundle.coe_topJetEquiv_apply`). -/
+/-- *Top-order jets are symmetric cotangent tensors.* The kernel of the truncation
+$`(J_{k+1}V)_x \to (J_kV)_x`, the $`(k+1)`-jets at {lean}`x` whose components of order at most
+{lean}`k` vanish, is linearly equivalent to the space $`\operatorname{Sym}^{k+1} T^*_xM \otimes V_x`
+of symmetric continuous multilinear maps $`T_xM \times \cdots \times T_xM \to V_x` in $`k + 1`
+variables. The inverse is the inclusion {name}`ofTop`
+({forward}`TauCeti.JetBundle.coe_topJetEquiv_symm_apply`), and a jet goes to its top-order
+derivative, read back in the fibre ({forward}`TauCeti.JetBundle.coe_topJetEquiv_apply`). -/
 def topJetEquiv (x : M) :
     (truncate (I := I) (F := F) (V := V) (Nat.le_add_right k 1) x).ker ≃ₗ[𝕜]
       ContinuousMultilinearMap.symmetric 𝕜 (TangentSpace I x) (V x) (Fin (k + 1)) :=
   (LinearEquiv.ofBijective _ (symmetricToKerTruncate_bijective x)).symm
 
-/-- The inverse of `TauCeti.JetBundle.topJetEquiv` is the inclusion `ofTop`. -/
+/-- The inverse of {name}`TauCeti.JetBundle.topJetEquiv` is the inclusion {name}`ofTop`. -/
 @[simp]
 theorem coe_topJetEquiv_symm_apply (x : M)
     (A : ContinuousMultilinearMap.symmetric 𝕜 (TangentSpace I x) (V x) (Fin (k + 1))) :
@@ -146,14 +157,14 @@ theorem coe_topJetEquiv_symm_apply (x : M)
   rw [topJetEquiv, LinearEquiv.symm_symm, LinearEquiv.ofBijective_apply,
     coe_symmetricToKerTruncate_apply]
 
-/-- `ofTop` sends the top component of a top-order jet back to the jet. -/
+/-- {name}`ofTop` sends the top component of a top-order jet back to the jet. -/
 @[simp]
 theorem ofTop_topJetEquiv (x : M)
     (j : (truncate (I := I) (F := F) (V := V) (Nat.le_add_right k 1) x).ker) :
     ofTop I F V (k + 1) x (topJetEquiv I F V k x j) = j := by
   rw [← coe_topJetEquiv_symm_apply, LinearEquiv.symm_apply_apply]
 
-/-- The top component of `ofTop A` is the symmetrization of `A`. -/
+/-- The top component of $`\operatorname{ofTop}(A)` is the symmetrization of {lean}`A`. -/
 @[simp]
 theorem coe_topJetEquiv_ofTop (x : M)
     (A : ContinuousMultilinearMap 𝕜 (fun _ : Fin (k + 1) ↦ TangentSpace I x) (V x)) :
@@ -167,8 +178,8 @@ theorem coe_topJetEquiv_ofTop (x : M)
     Subtype.ext ((coe_topJetEquiv_symm_apply x _).trans (ofTop_symmetrize x A)).symm
   rw [h, LinearEquiv.apply_symm_apply]
 
-/-- The top component of a top-order jet `j` at `x` is its derivative of order `k + 1` in the chart
-and trivialization at `x`, read back in the fibre `Vₓ`. -/
+/-- The top component of a top-order jet {lean}`j` at {lean}`x` is its derivative of order $`k + 1`
+in the chart and trivialization at {lean}`x`, read back in the fibre $`V_x`. -/
 theorem coe_topJetEquiv_apply (x : M)
     (j : (truncate (I := I) (F := F) (V := V) (Nat.le_add_right k 1) x).ker) :
     (topJetEquiv I F V k x j : ContinuousMultilinearMap 𝕜 (fun _ : Fin (k + 1) ↦ TangentSpace I x)
@@ -187,9 +198,9 @@ theorem coe_topJetEquiv_apply (x : M)
   exact ((trivializationAt F V x).symmL_continuousLinearMapAt
     (mem_baseSet_trivializationAt F V x) _).symm
 
-/-- In the jet chart at `x₀`, the top component of a top-order jet over a point `y` of the jet
-chart domain, read in the trivializations of `TM` and `V` at `x₀`, is the top component of the
-jet. -/
+/-- In the jet chart at {lean}`x₀`, the top component of a top-order jet over a point {lean}`y` of
+the jet chart domain, read in the trivializations of $`TM` and {lean}`V` at {lean}`x₀`, is the top
+component of the jet. -/
 theorem inCoordinates_topJetEquiv [IsManifold I 1 M] {x₀ y : M}
     (hy : y ∈ FirstJetBundle.baseSet (H := H) F V x₀)
     (j : (truncate (I := I) (F := F) (V := V) (Nat.le_add_right k 1) y).ker) :
@@ -220,9 +231,9 @@ variable {𝕜 : Type*} [RCLike 𝕜]
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)] in
 variable (I F V k) in
-/-- **The top-order jets form a smooth subbundle.** The kernels of the truncation
-`J_{k+1}V → J_kV` have smooth local frames, so they form a smooth subbundle of `J_{k+1}V`
-(`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
+/-- *The top-order jets form a smooth subbundle.* The kernels of the truncation
+$`J_{k+1}V \to J_kV` have smooth local frames, so they form a smooth subbundle of $`J_{k+1}V`
+({name}`TauCeti.HasLocalContMDiffSubbundleFrames.contMDiffVectorBundle`). -/
 theorem hasLocalContMDiffSubbundleFrames_ker_truncate :
     HasLocalContMDiffSubbundleFrames I ∞ (SymmetricJet 𝕜 E F (k + 1))
       (Fin (finrank 𝕜 (SymmetricJet 𝕜 E F (k + 1)) - finrank 𝕜 (SymmetricJet 𝕜 E F k)))
@@ -230,11 +241,11 @@ theorem hasLocalContMDiffSubbundleFrames_ker_truncate :
   hasLocalContMDiffSubbundleFrames_ker_of_surjective (contMDiff_truncate _)
     (truncate_surjective _)
 
-/-- **The top component of top-order jets is smooth**: with the smooth subbundle structure of the
-top-order jets (`TauCeti.JetBundle.hasLocalContMDiffSubbundleFrames_ker_truncate`) and of the
-symmetric multilinear maps on `TM` with values in `V`
-(`TauCeti.hasLocalContMDiffSubbundleFrames_symmetric`), the identification
-`TauCeti.JetBundle.topJetEquiv` is a smooth map of total spaces. -/
+/-- *The top component of top-order jets is smooth*: with the smooth subbundle structure of the
+top-order jets ({name}`TauCeti.JetBundle.hasLocalContMDiffSubbundleFrames_ker_truncate`) and of the
+symmetric multilinear maps on $`TM` with values in {lean}`V`
+({name}`TauCeti.hasLocalContMDiffSubbundleFrames_symmetric`), the identification
+{name}`TauCeti.JetBundle.topJetEquiv` is a smooth map of total spaces. -/
 theorem contMDiff_totalSpace_topJetEquiv :
     letI := subbundleTopology (SymmetricJet 𝕜 E F (k + 1))
       (F' := Fin (finrank 𝕜 (SymmetricJet 𝕜 E F (k + 1)) - finrank 𝕜 (SymmetricJet 𝕜 E F k)) → 𝕜)
@@ -286,11 +297,11 @@ theorem contMDiff_totalSpace_topJetEquiv :
     exact inCoordinates_topJetEquiv hp p.snd
   exact hS.contMDiff_totalSpace_mk le_rfl hamb fun p ↦ (topJetEquiv I F V k p.proj p.snd).property
 
-/-- **The inclusion of the symmetric tensors as top-order jets is smooth**: with the smooth
-subbundle structures of `TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv`, the inverse of
-`TauCeti.JetBundle.topJetEquiv`, given by `ofTop`, is a smooth map of total spaces. Together these
-make `TauCeti.JetBundle.topJetEquiv` an isomorphism of smooth vector bundles between the top-order
-jets and `Sym^(k+1) T*M ⊗ V`. -/
+/-- *The inclusion of the symmetric tensors as top-order jets is smooth*: with the smooth subbundle
+structures of {name}`TauCeti.JetBundle.contMDiff_totalSpace_topJetEquiv`, the inverse of
+{name}`TauCeti.JetBundle.topJetEquiv`, given by {name}`ofTop`, is a smooth map of total spaces.
+Together these make {name}`TauCeti.JetBundle.topJetEquiv` an isomorphism of smooth vector bundles
+between the top-order jets and $`\operatorname{Sym}^{k+1} T\cdot M \otimes V`. -/
 theorem contMDiff_totalSpace_topJetEquiv_symm :
     letI := subbundleTopology (SymmetricJet 𝕜 E F (k + 1))
       (F' := Fin (finrank 𝕜 (SymmetricJet 𝕜 E F (k + 1)) - finrank 𝕜 (SymmetricJet 𝕜 E F k)) → 𝕜)
@@ -342,12 +353,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I] {k : ℕ}
 
-/-- **The top component of the jet of a product of functions vanishing at a point.** If
-`f₁, …, f_{k+1}` are smooth functions vanishing at `x` and `t` is a smooth section, the
-`(k+1)`-jet of `f₁ ⋯ f_{k+1} t` at `x` is a top-order jet
-(`TauCeti.JetBundle.jet_prod_smul_mem_ker_truncate`), and its top component is the symmetric
-tensor `(k+1)! • Sym(dₓf₁ ⊗ ⋯ ⊗ dₓf_{k+1}) ⊗ t(x)`, the sum over all permutations `σ` of the
-multilinear maps `(v₁, …, v_{k+1}) ↦ dₓf_{σ 1}(v₁) ⋯ dₓf_{σ (k+1)}(v_{k+1}) t(x)`. -/
+/-- *The top component of the jet of a product of functions vanishing at a point.* If
+$`f_1, \ldots, f_{k+1}` are smooth functions vanishing at {lean}`x` and {lean}`t` is a smooth
+section, the $`(k+1)`-jet of $`f_1 \cdots f_{k+1} t` at {lean}`x` is a top-order jet
+({name}`TauCeti.JetBundle.jet_prod_smul_mem_ker_truncate`), and its top component is the symmetric
+tensor $`(k+1)! \cdot \operatorname{Sym}(d_xf_1 \otimes \cdots \otimes d_xf_{k+1}) \otimes t(x)`,
+the sum over all permutations $`\sigma` of the multilinear maps
+$`(v_1, \ldots, v_{k+1}) \mapsto d_xf_{\sigma 1}(v_1) \cdots d_xf_{\sigma (k+1)}(v_{k+1}) t(x)`. -/
 theorem coe_topJetEquiv_jet_prod_smul {x : M} (f : Fin (k + 1) → C^∞⟮I, M; ℝ⟯)
     (hf : ∀ i, f i x = 0) (t : Cₛ^∞⟮I; F, V⟯) :
     (topJetEquiv I F V k x ⟨_, jet_prod_smul_mem_ker_truncate f hf t⟩ :

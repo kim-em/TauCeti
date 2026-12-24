@@ -10,67 +10,77 @@ public import TauCeti.Geometry.Manifold.VectorBundle.TensorProduct.LocalFrame
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.LinearAlgebra.TensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The induced connection on a tensor product bundle
 
-Covariant derivatives `∇¹` on `E₁` and `∇²` on `E₂`, finite-rank vector bundles over a manifold
-`M`, induce a covariant derivative `∇` on the tensor product bundle `E₁ ⊗ E₂`
-(`CovariantDerivative.tensorProduct`), characterized by the Leibniz rule on pure tensors:
+Covariant derivatives $`\nabla^1` on $`E_1` and $`\nabla^2` on $`E_2`, finite-rank vector bundles
+over a manifold $`M`, induce a covariant derivative $`\nabla` on the tensor product bundle
+$`E_1 \otimes E_2` ({forward}`CovariantDerivative.tensorProduct`), characterized by the Leibniz rule
+on pure tensors:
 
-`∇_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t`
+$`\nabla_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t`
 
-for sections `s` of `E₁` and `t` of `E₂` differentiable at the base point of `v`
-(`CovariantDerivative.tensorProduct_tmul_apply`). Every covariant derivative on `E₁ ⊗ E₂`
-satisfying this rule at a point agrees with `∇` there on every section differentiable at that point
-(`CovariantDerivative.eq_tensorProduct_apply`), since locally the pure tensors of frames of `E₁`
-and `E₂` form a frame of `E₁ ⊗ E₂`.
+for sections $`s` of $`E_1` and $`t` of $`E_2` differentiable at the base point of $`v`
+({forward}`CovariantDerivative.tensorProduct_tmul_apply`). Every covariant derivative on
+$`E_1 \otimes E_2` satisfying this rule at a point agrees with $`\nabla` there on every section
+differentiable at that point ({forward}`CovariantDerivative.eq_tensorProduct_apply`), since locally
+the pure tensors of frames of $`E_1` and $`E_2` form a frame of $`E_1 \otimes E_2`.
 
 ## The construction
 
-Let `e₁`, `e₂` be trivializations of `E₁`, `E₂` with local frames `(eᵢ)`, `(fⱼ)`. Over the
-intersection `U` of their base sets the tensor product trivialization has the frame `(eᵢ ⊗ fⱼ)`
-(`Bundle.Trivialization.localFrame_tensorProduct`), and the coefficient of `v ⊗ w` on `eᵢ ⊗ fⱼ`
-is the product of the coefficients of `v` on `eᵢ` and of `w` on `fⱼ`
-(`Bundle.Trivialization.localFrameCoeff_tensorProduct_tmul`). Writing `σ = ∑ σⁱʲ eᵢ ⊗ fⱼ`, the
-local derivative
+Let $`e_1`, $`e_2` be trivializations of $`E_1`, $`E_2` with local frames $`(e_i)`, $`(f_j)`. Over
+the intersection $`U` of their base sets the tensor product trivialization has the frame
+$`(e_i \otimes f_j)` ({name}`Bundle.Trivialization.localFrame_tensorProduct`), and the coefficient
+of $`v \otimes w` on $`e_i \otimes f_j` is the product of the coefficients of $`v` on $`e_i` and of
+$`w` on $`f_j` ({name}`Bundle.Trivialization.localFrameCoeff_tensorProduct_tmul`). Writing
+$`\sigma = \sum \sigma^{ij} e_i \otimes f_j`, the local derivative
 
-`∇^U σ = ∑ dσⁱʲ ⊗ eᵢ ⊗ fⱼ + ∑ σⁱʲ (∇¹eᵢ ⊗ fⱼ + eᵢ ⊗ ∇²fⱼ)`
+$`\nabla^U \sigma = \sum d\sigma^{ij} \otimes e_i \otimes f_j + \sum \sigma^{ij} (\nabla^1 e_i \otimes f_j + e_i \otimes \nabla^2 f_j)`
 
-is the flat derivative of the frame (`TauCeti.Manifold.frameCovariantDerivative`) plus a term
-linear in `σ`: the lift (`TauCeti.bundleTensorLift`) of `(u, w) ↦ Γ¹u ⊗ w + u ⊗ Γ²w`, where `Γ¹`
-and `Γ²` are the Christoffel forms of `∇¹` and `∇²` in the two frames
-(`TauCeti.Manifold.christoffelForm`). So it is a covariant derivative over `U`. On a pure tensor,
-the coefficients `σⁱʲ = sⁱ tʲ` are differentiated by the product rule, and the frame formula
-`∇¹s = ∑ dsⁱ ⊗ eᵢ + Γ¹s` for `∇¹` and its analogue for `∇²` give the Leibniz rule above.
-The covariant-derivative axioms concern one point at a time, so `∇ σ x` is defined as `∇^U σ x`
-for the trivializations at `x` when `σ` is differentiable at `x`, and as `0` otherwise. No
-partition of unity is needed, and the construction works over any complete nontrivially normed
-field. Over a smooth real manifold, the local frame formula
-`∇σ = ∑ dσⁱʲ ⊗ eᵢ ⊗ fⱼ + ∑ σⁱʲ (∇¹eᵢ ⊗ fⱼ + eᵢ ⊗ ∇²fⱼ)` near each point shows that smooth
-connections on `E₁` and `E₂` induce a smooth connection on `E₁ ⊗ E₂`.
+is the flat derivative of the frame ({name}`TauCeti.Manifold.frameCovariantDerivative`) plus a term
+linear in $`\sigma`: the lift ({name}`TauCeti.bundleTensorLift`) of
+$`(u, w) \mapsto \Gamma^1u \otimes w + u \otimes \Gamma^2w`, where $`\Gamma^1` and $`\Gamma^2` are
+the Christoffel forms of $`\nabla^1` and $`\nabla^2` in the two frames
+({name}`TauCeti.Manifold.christoffelForm`). So it is a covariant derivative over $`U`. On a pure
+tensor, the coefficients $`\sigma^{ij} = s^i t^j` are differentiated by the product rule, and the
+frame formula $`\nabla^1 s = \sum ds^i \otimes e_i + \Gamma^1 s` for $`\nabla^1` and its analogue
+for $`\nabla^2` give the Leibniz rule above. The covariant-derivative axioms concern one point at a
+time, so $`\nabla \sigma x` is defined as $`\nabla^U \sigma x` for the trivializations at $`x` when
+$`\sigma` is differentiable at $`x`, and as $`0` otherwise. No partition of unity is needed, and the
+construction works over any complete nontrivially normed field. Over a smooth real manifold, the
+local frame formula
+$`\nabla \sigma = \sum d\sigma^{ij} \otimes e_i \otimes f_j + \sum \sigma^{ij} (\nabla^1 e_i \otimes f_j + e_i \otimes \nabla^2 f_j)`
+near each point shows that smooth connections on $`E_1` and $`E_2` induce a smooth connection on
+$`E_1 \otimes E_2`.
 
-An external tensor product `E ⊠ F` of bundles over `M` and `N` (`TauCeti.ExternalTensor`) is
-the tensor product of the pullbacks of `E` and `F` to `M × N`, so applied to the pullback
-connections (`CovariantDerivative.pullback`) this construction gives the connection
-`∇^E ⊗ 1 + 1 ⊗ ∇^F` on `E ⊠ F`.
+An external tensor product $`E \boxtimes F` of bundles over $`M` and $`N`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic")}`TauCeti.ExternalTensor`)
+is the tensor product of the pullbacks of $`E` and $`F` to $`M \times N`, so applied to the pullback
+connections (the pullback construction) this construction gives the connection
+$`\nabla^E \otimes 1 + 1 \otimes \nabla^F` on $`E \boxtimes F`.
 
 ## Main definitions and results
 
-* `CovariantDerivative.tensorProduct`: the covariant derivative on `E₁ ⊗ E₂` induced by
-  covariant derivatives on `E₁` and `E₂`.
-* `CovariantDerivative.tensorProduct_tmul_apply`: the Leibniz rule
-  `∇_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t`.
-* `CovariantDerivative.eq_tensorProduct_apply`, `CovariantDerivative.eq_tensorProduct`: the
-  Leibniz rule characterizes it, at a point on differentiable sections, and globally among
-  covariant derivatives vanishing on nondifferentiable sections.
-* `CovariantDerivative.contMDiff_tensorProduct` and the accompanying
-  `ContMDiffCovariantDerivative` instance: over a smooth real manifold, smooth connections on `E₁`
-  and `E₂` induce a smooth connection on `E₁ ⊗ E₂`.
+* {forward}`CovariantDerivative.tensorProduct`: the covariant derivative on $`E_1 \otimes E_2`
+  induced by covariant derivatives on $`E_1` and $`E_2`.
+* {forward}`CovariantDerivative.tensorProduct_tmul_apply`: the Leibniz rule
+  $`\nabla_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t`.
+* {forward}`CovariantDerivative.eq_tensorProduct_apply`,
+  {forward}`CovariantDerivative.eq_tensorProduct`: the Leibniz rule characterizes it, at a point on
+  differentiable sections, and globally among covariant derivatives vanishing on nondifferentiable
+  sections.
+* {forward}`CovariantDerivative.contMDiff_tensorProduct` and the accompanying
+  {name (full := CovariantDerivative.ContMDiffCovariantDerivative)}`ContMDiffCovariantDerivative`
+  instance: over a smooth real manifold, smooth connections on $`E_1` and $`E_2` induce a smooth
+  connection on $`E_1 \otimes E_2`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, GTM 176, Springer, 2018,
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, GTM 176, Springer, 2018,
   Chapter 4 (induced connections on tensor bundles and the product rule).
 -/
 
@@ -121,8 +131,10 @@ variable (cov₁ : CovariantDerivative I F₁ E₁) (cov₂ : CovariantDerivativ
   {ι κ : Type*} [Fintype ι] [Fintype κ] (b₁ : Basis ι 𝕜 F₁) (b₂ : Basis κ 𝕜 F₂)
 
 /-- The bilinear form of the term of the local derivative linear in the section:
-`(u, w) ↦ (v ↦ Γ¹_v u ⊗ w + u ⊗ Γ²_v w)`, where `Γ¹` and `Γ²` are the Christoffel forms of `∇¹`
-and `∇²` in the frames of `e₁` and `e₂`. -/
+$`(u, w) \mapsto (v \mapsto \Gamma^1_v u \otimes w + u \otimes \Gamma^2_v w)`, where $`\Gamma^1` and
+$`\Gamma^2` are the Christoffel forms of $`\nabla^1` and $`\nabla^2` in the frames of {lean}`e₁` and
+{lean}`e₂`.
+-/
 private def christoffelTmul (x : M) :
     E₁ x →L[𝕜] E₂ x →L[𝕜] TangentSpace I x →L[𝕜] (E₁ x ⊗[𝕜] E₂ x) :=
   letI := FiberBundle.t2Space F₁ E₁ x
@@ -142,17 +154,18 @@ private def christoffelTmul (x : M) :
       map_add' _ _ := by ext; simp; abel
       map_smul' _ _ := by ext; simp [TensorProduct.smul_tmul'] }
 
-/-- The term of the local derivative linear in the section: the lift of `christoffelTmul` to the
-tensor product, so `u ⊗ w ↦ (v ↦ Γ¹_v u ⊗ w + u ⊗ Γ²_v w)`. -/
+/-- The term of the local derivative linear in the section: the lift of {name}`christoffelTmul` to
+the tensor product, so
+$`u \otimes w \mapsto (v \mapsto \Gamma^1_v u \otimes w + u \otimes \Gamma^2_v w)`. -/
 private def tensorProductCorrection (x : M) :
     (E₁ x ⊗[𝕜] E₂ x) →L[𝕜] TangentSpace I x →L[𝕜] (E₁ x ⊗[𝕜] E₂ x) :=
   TauCeti.bundleTensorLift (E₃ := fun y ↦ TangentSpace I y →L[𝕜] (E₁ y ⊗[𝕜] E₂ y))
     (christoffelTmul cov₁ cov₂ e₁ e₂ b₁ b₂) x
 
-/-- The covariant derivative on `E₁ ⊗ E₂` over the base set of the tensor product of
-trivializations `e₁` and `e₂`, with frames from the bases `b₁` and `b₂`:
-`σ ↦ ∑ dσⁱʲ ⊗ eᵢ ⊗ fⱼ + ∑ σⁱʲ (∇¹eᵢ ⊗ fⱼ + eᵢ ⊗ ∇²fⱼ)`. Outside that set it carries a junk
-value. -/
+/-- The covariant derivative on $`E_1 \otimes E_2` over the base set of the tensor product of
+trivializations {lean}`e₁` and {lean}`e₂`, with frames from the bases {lean}`b₁` and {lean}`b₂`:
+$`\sigma \mapsto \sum d\sigma^{ij} \otimes e_i \otimes f_j + \sum \sigma^{ij} (\nabla^1 e_i \otimes f_j + e_i \otimes \nabla^2 f_j)`.
+Outside that set it carries a junk value. -/
 private def tensorProductOn (σ : Π x : M, E₁ x ⊗[𝕜] E₂ x) (x : M) :
     TangentSpace I x →L[𝕜] (E₁ x ⊗[𝕜] E₂ x) :=
   TauCeti.Manifold.frameCovariantDerivative I (TauCeti.ProjectiveTensor.basis b₁ b₂)
@@ -169,8 +182,9 @@ private theorem isCovariantDerivativeOn_tensorProductOn :
     (tensorProductCorrection cov₁ cov₂ e₁ e₂ b₁ b₂)
   rwa [Bundle.Trivialization.baseSet_tensorProduct] at h
 
-/-- The flat derivative of the frame `eᵢ ⊗ fⱼ` satisfies the Leibniz rule on pure tensors: the
-coefficients of `s ⊗ t` are the products `sⁱ tʲ`, differentiated by the product rule. -/
+/-- The flat derivative of the frame $`e_i \otimes f_j` satisfies the Leibniz rule on pure tensors:
+the coefficients of $`s \otimes t` are the products $`s^i t^j`, differentiated by the product rule.
+-/
 private theorem frameCovariantDerivative_tensorProduct_tmul_apply {s : Π x : M, E₁ x}
     {t : Π x : M, E₂ x} {x : M} (hx : x ∈ e₁.baseSet ∩ e₂.baseSet) (hs : MDiffAt (T% s) x)
     (ht : MDiffAt (T% t) x) (v : TangentSpace I x) :
@@ -213,8 +227,8 @@ private theorem frameCovariantDerivative_tensorProduct_tmul_apply {s : Π x : M,
         TauCeti.Manifold.frameCovariantDerivative_apply]
 
 open TauCeti.Manifold in
-/-- The linear term of the local derivative on a pure tensor `u ⊗ w` is
-`v ↦ Γ¹_v u ⊗ w + u ⊗ Γ²_v w`. -/
+/-- The linear term of the local derivative on a pure tensor $`u \otimes w` is
+$`v \mapsto \Gamma^1_v u \otimes w + u \otimes \Gamma^2_v w`. -/
 private theorem tensorProductCorrection_tmul_apply {x : M} (u : E₁ x) (w : E₂ x)
     (v : TangentSpace I x) :
     tensorProductCorrection cov₁ cov₂ e₁ e₂ b₁ b₂ x (u ⊗ₜ[𝕜] w) v =
@@ -222,9 +236,9 @@ private theorem tensorProductCorrection_tmul_apply {x : M} (u : E₁ x) (w : E�
         u ⊗ₜ[𝕜] christoffelForm b₂ (cov₂.isCovariantDerivativeOn (s := e₂.baseSet)) x w v := by
   simp [tensorProductCorrection, christoffelTmul]
 
-/-- **The Leibniz rule for the local derivative.** Over the base set of a tensor product
-trivialization, `∇^U_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t` for sections `s` of `E₁` and `t` of `E₂`
-differentiable at the base point. -/
+/-- *The Leibniz rule for the local derivative.* Over the base set of a tensor product
+trivialization, $`\nabla^U_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t` for
+sections {lean}`s` of {lean}`E₁` and {lean}`t` of {lean}`E₂` differentiable at the base point. -/
 private theorem tensorProductOn_tmul_apply {s : Π x : M, E₁ x} {t : Π x : M, E₂ x} {x : M}
     (hx : x ∈ e₁.baseSet ∩ e₂.baseSet) (hs : MDiffAt (T% s) x) (ht : MDiffAt (T% t) x)
     (v : TangentSpace I x) :
@@ -247,12 +261,13 @@ end Local
 variable (cov₁ : CovariantDerivative I F₁ E₁) (cov₂ : CovariantDerivative I F₂ E₂)
 
 open scoped Classical in
-/-- The covariant derivative on the tensor product bundle `E₁ ⊗ E₂` induced by covariant
-derivatives `∇¹` on `E₁` and `∇²` on `E₂`. It is characterized by the Leibniz rule
-`∇_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t` on differentiable sections
-(`CovariantDerivative.tensorProduct_tmul_apply`, `CovariantDerivative.eq_tensorProduct_apply`), and
-it vanishes on sections that are not differentiable at the base point
-(`CovariantDerivative.tensorProduct_eq_zero_of_not_mdifferentiableAt`). -/
+/-- The covariant derivative on the tensor product bundle $`E_1 \otimes E_2` induced by covariant
+derivatives $`\nabla^1` on {lean}`E₁` and $`\nabla^2` on {lean}`E₂`. It is characterized by the
+Leibniz rule $`\nabla_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t` on
+differentiable sections ({forward}`CovariantDerivative.tensorProduct_tmul_apply`,
+{forward}`CovariantDerivative.eq_tensorProduct_apply`), and it vanishes on sections that are not
+differentiable at the base point
+({forward}`CovariantDerivative.tensorProduct_eq_zero_of_not_mdifferentiableAt`). -/
 def tensorProduct : CovariantDerivative I PF TE where
   toFun σ x :=
     if MDifferentiableAt I (I.prod 𝓘(𝕜, PF)) (fun y ↦ TotalSpace.mk' PF (E := TE) y (σ y)) x then
@@ -277,8 +292,8 @@ private theorem tensorProduct_apply_of_mdifferentiableAt {σ : Π x : M, E₁ x 
       (trivializationAt F₂ E₂ x) (Module.finBasis 𝕜 F₁) (Module.finBasis 𝕜 F₂) σ x :=
   ite_eq_left hσ
 
-/-- At a section that is not differentiable at `x`, the induced covariant derivative on
-`E₁ ⊗ E₂` vanishes. -/
+/-- At a section that is not differentiable at {lean}`x`, the induced covariant derivative on
+$`E_1 \otimes E_2` vanishes. -/
 @[simp] theorem tensorProduct_eq_zero_of_not_mdifferentiableAt {σ : Π x : M, E₁ x ⊗[𝕜] E₂ x}
     {x : M}
     (hσ : ¬ MDifferentiableAt I (I.prod 𝓘(𝕜, PF)) (fun y ↦ TotalSpace.mk' PF (E := TE) y (σ y))
@@ -286,8 +301,9 @@ private theorem tensorProduct_apply_of_mdifferentiableAt {σ : Π x : M, E₁ x 
     cov₁.tensorProduct cov₂ σ x = 0 := by
   simp [tensorProduct, hσ]
 
-/-- **The Leibniz rule.** The induced covariant derivative on `E₁ ⊗ E₂` differentiates a pure
-tensor `s ⊗ t` of differentiable sections by `∇_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t`. -/
+/-- *The Leibniz rule.* The induced covariant derivative on $`E_1 \otimes E_2` differentiates a pure
+tensor $`s \otimes t` of differentiable sections by
+$`\nabla_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t`. -/
 theorem tensorProduct_tmul_apply {s : Π x : M, E₁ x} {t : Π x : M, E₂ x} {x : M}
     (hs : MDiffAt (T% s) x) (ht : MDiffAt (T% t) x) (v : TangentSpace I x) :
     cov₁.tensorProduct cov₂ (fun y ↦ s y ⊗ₜ[𝕜] t y) x v =
@@ -304,9 +320,10 @@ variable (e₁ : Trivialization F₁ (π F₁ E₁)) [MemTrivializationAtlas e�
   {ι κ : Type*} [Fintype ι] [Fintype κ] (b₁ : Basis ι 𝕜 F₁) (b₂ : Basis κ 𝕜 F₂)
 
 omit [Fintype ι] [Fintype κ] in
-/-- Over the common base set of `e₁` and `e₂`, a covariant derivative on `E₁ ⊗ E₂` takes the same
-value on the frame section `eᵢ ⊗ fⱼ` of the tensor product trivialization as on the pure tensor of
-the frame sections `eᵢ` and `fⱼ`, since the two agree near the point. -/
+/-- Over the common base set of {lean}`e₁` and {lean}`e₂`, a covariant derivative on
+$`E_1 \otimes E_2` takes the same value on the frame section $`e_i \otimes f_j` of the tensor
+product trivialization as on the pure tensor of the frame sections $`e_i` and $`f_j`, since the two
+agree near the point. -/
 private theorem apply_localFrame_tensorProduct (cov : CovariantDerivative I PF TE) {x : M}
     (hx : x ∈ e₁.baseSet ∩ e₂.baseSet) (k : ι × κ) :
     cov ((e₁.tensorProduct 𝕜 e₂).localFrame (TauCeti.ProjectiveTensor.basis b₁ b₂) k) x =
@@ -329,8 +346,9 @@ private theorem apply_localFrame_tensorProduct (cov : CovariantDerivative I PF T
     heq
 
 omit [Fintype ι] [Fintype κ] in
-/-- The induced covariant derivative differentiates the frame section `eᵢ ⊗ fⱼ` of the tensor
-product trivialization by `∇_v (eᵢ ⊗ fⱼ) = ∇¹_v eᵢ ⊗ fⱼ + eᵢ ⊗ ∇²_v fⱼ`. -/
+/-- The induced covariant derivative differentiates the frame section $`e_i \otimes f_j` of the
+tensor product trivialization by
+$`\nabla_v (e_i \otimes f_j) = \nabla^1_v e_i \otimes f_j + e_i \otimes \nabla^2_v f_j`. -/
 private theorem tensorProduct_localFrame_apply {x : M} (hx : x ∈ e₁.baseSet ∩ e₂.baseSet)
     (k : ι × κ) (v : TangentSpace I x) :
     cov₁.tensorProduct cov₂
@@ -341,9 +359,11 @@ private theorem tensorProduct_localFrame_apply {x : M} (hx : x ∈ e₁.baseSet 
     ((contMDiffAt_localFrame_of_mem (n := 1) e₁ b₁ k.1 hx.1).mdifferentiableAt one_ne_zero)
     ((contMDiffAt_localFrame_of_mem (n := 1) e₂ b₂ k.2 hx.2).mdifferentiableAt one_ne_zero)]
 
-/-- **The local frame formula.** Over the common base set of `e₁` and `e₂`, the induced covariant
-derivative of a section `σ = ∑ σⁱʲ eᵢ ⊗ fⱼ` differentiable at the point is
-`∑ dσⁱʲ ⊗ eᵢ ⊗ fⱼ + ∑ σⁱʲ (∇¹eᵢ ⊗ fⱼ + eᵢ ⊗ ∇²fⱼ)`. -/
+/-- *The local frame formula.* Over the common base set of {lean}`e₁` and {lean}`e₂`, the induced
+covariant derivative of a section $`\sigma = \sum \sigma^{ij} e_i \otimes f_j` differentiable at the
+point is
+$`\sum d\sigma^{ij} \otimes e_i \otimes f_j + \sum \sigma^{ij} (\nabla^1 e_i \otimes f_j + e_i \otimes \nabla^2 f_j)`.
+-/
 private theorem tensorProduct_apply_eq_frameCovariantDerivative_add_sum
     {σ : Π x : M, E₁ x ⊗[𝕜] E₂ x} {x : M} (hx : x ∈ e₁.baseSet ∩ e₂.baseSet)
     (hσ : MDifferentiableAt I (I.prod 𝓘(𝕜, PF)) (fun y ↦ TotalSpace.mk' PF (E := TE) y (σ y)) x)
@@ -364,10 +384,11 @@ private theorem tensorProduct_apply_eq_frameCovariantDerivative_add_sum
 
 end Frame
 
-/-- **The Leibniz rule characterizes the induced covariant derivative.** If a covariant
-derivative on `E₁ ⊗ E₂` differentiates pure tensors of sections differentiable at `x` by
-`∇_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t`, then it agrees at `x` with
-`CovariantDerivative.tensorProduct` on every section differentiable at `x`. -/
+/-- *The Leibniz rule characterizes the induced covariant derivative.* If a covariant derivative on
+$`E_1 \otimes E_2` differentiates pure tensors of sections differentiable at {lean}`x` by
+$`\nabla_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t`, then it agrees at
+{lean}`x` with {name}`CovariantDerivative.tensorProduct` on every section differentiable at
+{lean}`x`. -/
 theorem eq_tensorProduct_apply {cov : CovariantDerivative I PF TE} {x : M}
     (h : ∀ (s : Π x : M, E₁ x) (t : Π x : M, E₂ x), MDiffAt (T% s) x → MDiffAt (T% t) x →
       ∀ v : TangentSpace I x, cov (fun y ↦ s y ⊗ₜ[𝕜] t y) x v =
@@ -395,10 +416,10 @@ theorem eq_tensorProduct_apply {cov : CovariantDerivative I PF TE} {x : M}
       ((contMDiffAt_localFrame_of_mem (n := 1) e₂ b₂ k.2 hx.2).mdifferentiableAt one_ne_zero) v,
     tensorProduct_localFrame_apply cov₁ cov₂ e₁ e₂ b₁ b₂ hx k v]
 
-/-- **The Leibniz rule characterizes the induced covariant derivative.** A covariant derivative on
-`E₁ ⊗ E₂` that differentiates pure tensors of differentiable sections by
-`∇_v (s ⊗ t) = ∇¹_v s ⊗ t + s ⊗ ∇²_v t` and vanishes on sections that are not differentiable at
-the base point is `CovariantDerivative.tensorProduct`. -/
+/-- *The Leibniz rule characterizes the induced covariant derivative.* A covariant derivative on
+$`E_1 \otimes E_2` that differentiates pure tensors of differentiable sections by
+$`\nabla_v (s \otimes t) = \nabla^1_v s \otimes t + s \otimes \nabla^2_v t` and vanishes on sections
+that are not differentiable at the base point is {name}`CovariantDerivative.tensorProduct`. -/
 theorem eq_tensorProduct {cov : CovariantDerivative I PF TE}
     (h : ∀ (x : M) (s : Π x : M, E₁ x) (t : Π x : M, E₂ x), MDiffAt (T% s) x → MDiffAt (T% t) x →
       ∀ v : TangentSpace I x, cov (fun y ↦ s y ⊗ₜ[𝕜] t y) x v =
@@ -441,8 +462,9 @@ namespace CovariantDerivative
 variable (cov₁ : CovariantDerivative I F₁ E₁) (cov₂ : CovariantDerivative I F₂ E₂)
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- The induced covariant derivative of a smooth section of `E₁ ⊗ E₂` is a smooth section of
-`Hom(TM, E₁ ⊗ E₂)`. Smoothness of the connections on `E₁` and `E₂` suffices. -/
+/-- The induced covariant derivative of a smooth section of $`E_1 \otimes E_2` is a smooth section
+of $`\operatorname{Hom}(TM, E_1 \otimes E_2)`. Smoothness of the connections on {lean}`E₁` and
+{lean}`E₂` suffices. -/
 theorem contMDiff_tensorProduct {σ : Π x : M, E₁ x ⊗[ℝ] E₂ x}
     (hσ : ContMDiff I (I.prod 𝓘(ℝ, TauCeti.ProjectiveTensor ℝ F₁ F₂)) ∞
       (fun x ↦ TotalSpace.mk' (TauCeti.ProjectiveTensor ℝ F₁ F₂)
@@ -494,7 +516,8 @@ theorem contMDiff_tensorProduct {σ : Π x : M, E₁ x ⊗[ℝ] E₂ x}
   simp only [tensorProduct_apply_eq_frameCovariantDerivative_add_sum cov₁ cov₂ e₁ e₂ b₁ b₂ hy
     ((hσ y).mdifferentiableAt (by simp)), Pi.add_apply]
 
-/-- Smooth connections on `E₁` and `E₂` induce a smooth connection on `E₁ ⊗ E₂`. -/
+/-- Smooth connections on {lean}`E₁` and {lean}`E₂` induce a smooth connection on
+$`E_1 \otimes E_2`. -/
 instance : ContMDiffCovariantDerivative (cov₁.tensorProduct cov₂) ∞ where
   contMDiff.contMDiff {σ} hσ := by
     rw [contMDiffOn_univ] at hσ ⊢

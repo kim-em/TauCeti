@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
 
+set_option doc.verso true
+
 /-!
 # Bilinear forms in the chart frame
 
@@ -30,8 +32,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
   {k : ℕ∞ω} [IsManifold I (k + 1) M]
 
-/-- A smooth family of bilinear forms along `b`, evaluated on the chart frame at `b p`, has
-smooth scalar coefficients within the parameter set. -/
+/-- A smooth family of bilinear forms along {lean}`b`, evaluated on the chart frame at {lean}`b p`,
+has smooth scalar coefficients within the parameter set. -/
 theorem contMDiffWithinAt_bilinearForm_chartLocalFrame
     {b : P → M} {s : Set P} {p : P}
     {B : ∀ q : P, TangentSpace I (b q) →L[ℝ] TangentSpace I (b q) →L[ℝ] ℝ}

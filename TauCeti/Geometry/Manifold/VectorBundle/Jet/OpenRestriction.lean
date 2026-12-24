@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Jet.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of higher jets to open subsets
 
-For an open subset `U` of a manifold `M` with a boundaryless model, the jets over `x ∈ U`
-of a vector bundle `V` are canonically identified with the jets of its restriction `V|_U`.
-`Opens.restrictJetEquiv` keeps the derivative tuple in the inherited chart and
-trivialization. This identifies the jets of a section and its restriction
-(`TopologicalSpace.Opens.restrictJetEquiv_jet`) and commutes with jet truncation
-(`TopologicalSpace.Opens.truncate_restrictJetEquiv`).
-`TopologicalSpace.Opens.coordChange_restrictJet_of_target_mem_nhds` identifies the coordinate
-changes whenever the inherited chart target is a neighborhood, even for models with boundary.
-`TopologicalSpace.Opens.coordChange_restrictJet` specializes this to boundaryless models, and
-`TopologicalSpace.Opens.trivializationAt_restrictJetEquiv_snd` identifies the fiber coordinates
-in inherited charts, including charts centered away from the base point. Using the coordinate
-formulas of `TauCeti.JetBundle`, these comparisons let one restrict fiberwise jet factorizations
-of differential operators to open subsets without changing their inherited coordinate formulas.
+For an open subset $`U` of a manifold $`M` with a boundaryless model, the jets over $`x \in U` of a
+vector bundle $`V` are canonically identified with the jets of its restriction $`V|_U`.
+{forward (full := TopologicalSpace.Opens.restrictJetEquiv)}`Opens.restrictJetEquiv` keeps the
+derivative tuple in the inherited chart and trivialization. This identifies the jets of a section
+and its restriction ({forward}`TopologicalSpace.Opens.restrictJetEquiv_jet`) and commutes with jet
+truncation ({forward}`TopologicalSpace.Opens.truncate_restrictJetEquiv`).
+{forward}`TopologicalSpace.Opens.coordChange_restrictJet_of_target_mem_nhds` identifies the
+coordinate changes whenever the inherited chart target is a neighborhood, even for models with
+boundary. {forward}`TopologicalSpace.Opens.coordChange_restrictJet` specializes this to boundaryless
+models, and {forward}`TopologicalSpace.Opens.trivializationAt_restrictJetEquiv_snd` identifies the
+fiber coordinates in inherited charts, including charts centered away from the base point. Using the
+coordinate formulas of {name}`TauCeti.JetBundle`, these comparisons let one restrict fiberwise jet
+factorizations of differential operators to open subsets without changing their inherited coordinate
+formulas.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.2–12.5 and 12.16–12.17, for jets of local sections.
 -/
 
@@ -50,8 +54,8 @@ variable {𝕜 : Type*} [RCLike 𝕜]
   [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle 𝕜 F V]
   {r : ℕ}
 
-/-- If the target of the inherited extended chart at `j` is a neighborhood of the coordinate
-of `y`, the restricted jet coordinate change equals the ambient one. -/
+/-- If the target of the inherited extended chart at {lean}`j` is a neighborhood of the coordinate
+of {lean}`y`, the restricted jet coordinate change equals the ambient one. -/
 theorem coordChange_restrictJet_of_target_mem_nhds (U : Opens M) {i j y : U}
     (htarget : (extChartAt I j).target ∈ 𝓝 (extChartAt I j y)) :
     coordChange I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) r i j y =
@@ -72,8 +76,8 @@ theorem coordChange_restrictJet_of_target_mem_nhds (U : Opens M) {i j y : U}
 
 variable [I.Boundaryless]
 
-/-- In the source of the inherited extended chart at `j` in a boundaryless model, the restricted
-jet coordinate change equals the ambient one. -/
+/-- In the source of the inherited extended chart at {lean}`j` in a boundaryless model, the
+restricted jet coordinate change equals the ambient one. -/
 theorem coordChange_restrictJet (U : Opens M) {i j y : U}
     (hy : y ∈ (extChartAt I j).source) :
     coordChange I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) r i j y =
@@ -84,8 +88,9 @@ theorem coordChange_restrictJet (U : Opens M) {i j y : U}
 variable [IsManifold I r M] [ContMDiffVectorBundle r F V I]
 
 variable (I F V r) in
-/-- Over a manifold with a boundaryless model, the `r`-jet of a vector bundle at `x ∈ U` is
-identified with the `r`-jet of its restriction to `U` by keeping the same derivative tuple. -/
+/-- Over a manifold with a boundaryless model, the {lean}`r`-jet of a vector bundle at $`x \in U` is
+identified with the {lean}`r`-jet of its restriction to {lean}`U` by keeping the same derivative
+tuple. -/
 def restrictJetEquiv (U : Opens M) (x : U) :
     JetBundle I F V r (x : M) ≃L[𝕜]
       JetBundle I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) r x :=

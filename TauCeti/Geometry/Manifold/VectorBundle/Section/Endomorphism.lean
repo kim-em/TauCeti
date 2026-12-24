@@ -17,66 +17,77 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Prod
 import TauCeti.Geometry.Manifold.IsManifold.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Coordinates
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of fibrewise operations on bundle endomorphisms
 
-Let `V` be a smooth real vector bundle with model fibre `F` over a manifold `M`, and let `g` be an
-operation on pairs of endomorphisms `F →L[ℝ] F` of the model fibre, depending on a parameter in a
-normed space `Y`, which is `Cⁿ` on an open set `O`. Algebraic expressions in endomorphisms commute
-with conjugation by linear automorphisms, and through any linear isomorphism `V x ≃L[ℝ] F` such
-an operation acts on the endomorphisms of each fibre `V x`. Applied in every fibre of the
-endomorphism bundle `End(V)`, it sends a parameter `c` and two `Cⁿ` sections `A` and `B` to the
-section `x ↦ g (c, A x, B x)`. This file proves that this section depends continuously on `c`,
-`A` and `B` for the compact derivative topology `ContMDiffSection.frameTopology` of any covering
-frame system, when the model space of `M` is locally compact
-(`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom_param`): the operation is a Nemytskii
-operator on sections. The parameter carries, for instance, the time along a path of operations.
-For the tangent bundle `V = TM` these are the fibrewise operations on tangent endomorphisms, such
-as the Cayley charts of almost complex structures.
+Let $`V` be a smooth real vector bundle with model fibre $`F` over a manifold $`M`, and let $`g` be
+an operation on pairs of endomorphisms (continuous $`\mathbb{R}`-linear maps from $`F` to $`F`) of
+the model fibre, depending on a parameter in a normed space $`Y`, which is $`C^n` on an open set
+$`O`. Algebraic expressions in endomorphisms commute with conjugation by linear automorphisms, and
+through any linear isomorphism from $`V(x)` to $`F`, continuous with continuous inverse, such an
+operation acts on the endomorphisms of each fibre $`V(x)`. Applied in every fibre of the
+endomorphism bundle $`\operatorname{End}(V)`, it sends a parameter $`c` and two $`C^n` sections $`A`
+and $`B` to the section $`x \mapsto g(c, A(x), B(x))`. This file proves that this section depends
+continuously on $`c`, $`A` and $`B` for the compact derivative topology
+{name}`ContMDiffSection.frameTopology` of any covering frame system, when the model space of $`M` is
+locally compact ({forward}`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom_param`): the
+operation is a Nemytskii operator on sections. The parameter carries, for instance, the time along a
+path of operations. For the tangent bundle $`V = TM` these are the fibrewise operations on tangent
+endomorphisms, such as the Cayley charts of almost complex structures.
 
-In the frames of the trivializations of `End(V)` at the points of `M`, the coefficients of a
-section are the conjugates of its values by the trivializations of `V`, so the coefficients of
-`x ↦ g (c, A x, B x)` are `g` applied to `c` and to those of `A` and `B`. The continuity then
-follows from the continuity of superposition operators in the weak Whitney topology
-(`ContMDiffMap.continuous_manifoldWeakWhitney_of_apply_eq_of_contDiffOn`), and the independence of
-the topology from the covering frames (`ContMDiffSection.frameTopology_eq_of_covers`).
+In the frames of the trivializations of $`\operatorname{End}(V)` at the points of $`M`, the
+coefficients of a section are the conjugates of its values by the trivializations of $`V`, so the
+coefficients of $`x \mapsto g(c, A(x), B(x))` are $`g` applied to $`c` and to those of $`A` and
+$`B`. The continuity then follows from the continuity of superposition operators in the weak Whitney
+topology ({name}`ContMDiffMap.continuous_manifoldWeakWhitney_of_apply_eq_of_contDiffOn`), and the
+independence of the topology from the covering frames
+({name}`ContMDiffSection.frameTopology_eq_of_covers`).
 
 Pointwise conditions invariant under conjugation are read in the same way on the total space of
-`End(V)`. Invertibility of `1 + A` is one: it is an open condition on the total space
-(`ContinuousLinearMap.isOpen_setOf_isUnit_one_add_snd`, from
-`TauCeti.Topology.VectorBundle.Coordinates`), so on a compact set of base points it
-is an open condition on sections, since evaluation is jointly continuous in the section and the
-base point (`ContMDiffSection.isOpen_setOf_forall_mem_isUnit_one_add_frameTopology`). This is
-the domain of the Cayley parametrization of almost complex structures.
+$`\operatorname{End}(V)`. Invertibility of $`1 + A` is one: it is an open condition on the total
+space ({name}`ContinuousLinearMap.isOpen_setOf_isUnit_one_add_snd`, from
+{module}`TauCeti.Topology.VectorBundle.Coordinates`), so on a compact set of base points it is an
+open condition on sections, since evaluation is jointly continuous in the section and the base point
+({forward}`ContMDiffSection.isOpen_setOf_forall_mem_isUnit_one_add_frameTopology`). This is the
+domain of the Cayley parametrization of almost complex structures.
 
-A `Cʳ` diffeomorphism `h : M → N` with `n + 1 ≤ r` conjugates `Cⁿ` sections `S` of `End(TN)` to
-`Cⁿ` sections `x ↦ (dh_x)⁻¹ ∘ S (h x) ∘ dh_x` of `End(TM)`, and this is continuous
-(`ContMDiffSection.continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp`). Read in the frame
-of `End(TM)` at `x` and the frame of `End(TN)` at `h x`, the coefficients of the conjugate at `y`
-are `C(y) ∘ c(h y) ∘ B(y)`, where `c` are the coefficients of `S` and `B(y)`, `C(y)` are the
-differentials of `h` at `y` and of `h⁻¹` at `h y` read in the tangent charts at `x` and `h x`
-(`Diffeomorph.inCoordinates_inverse_mfderiv_comp`). These form a `Cⁿ` family of linear maps on the
-overlap of the charts (`Diffeomorph.contMDiffOn_compL_inTangentCoordinates`), so the coefficients
-of the conjugate are obtained from those of `S` by composing with `h` and applying a fixed `Cⁿ`
-family of linear maps, two continuous operations on the weak Whitney spaces of coefficients
-(`ContMDiffMap.continuous_comp_manifoldWeakWhitney`, `ContMDiffMap.continuous_clmApplyLinearMap`).
+A $`C^r` diffeomorphism $`h : M \to N` with $`n + 1 \le r` conjugates $`C^n` sections $`S` of
+$`\operatorname{End}(TN)` to $`C^n` sections $`x \mapsto (dh_x)^{-1} \circ S(h(x)) \circ dh_x` of
+$`\operatorname{End}(TM)`, and this is continuous
+({forward}`ContMDiffSection.continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp`). Read in the
+frame of $`\operatorname{End}(TM)` at $`x` and the frame of $`\operatorname{End}(TN)` at $`h(x)`,
+the coefficients of the conjugate at $`y` are $`C(y) \circ c(h y) \circ B(y)`, where $`c` are the
+coefficients of $`S` and $`B(y)`, $`C(y)` are the differentials of $`h` at $`y` and of $`h^{-1}` at
+$`h(y)` read in the tangent charts at $`x` and $`h(x)`
+({name}`Diffeomorph.inCoordinates_inverse_mfderiv_comp`). These form a $`C^n` family of linear maps
+on the overlap of the charts ({name}`Diffeomorph.contMDiffOn_compL_inTangentCoordinates`), so the
+coefficients of the conjugate are obtained from those of $`S` by composing with $`h` and applying a
+fixed $`C^n` family of linear maps, two continuous operations on the weak Whitney spaces of
+coefficients ({name}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`,
+{name}`ContMDiffMap.continuous_clmApplyLinearMap`).
 
 ## Main results
 
-* `ContMDiffSection.continuous_frameTopology_of_apply_eq_hom_param`: a fibrewise operation with a
-  continuous parameter on two continuous families of `Cⁿ` sections of `End(V)` gives a continuous
-  family.
-* `ContMDiffSection.continuous_frameTopology_of_apply_eq_hom`: the same without a parameter.
-* `ContMDiffSection.isOpen_setOf_forall_mem_isUnit_one_add_frameTopology`: invertibility of
-  `1 + s` over a compact set is an open condition on `Cⁿ` sections `s` of `End(V)`.
-* `ContMDiffSection.continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp`: conjugating
-  `Cⁿ` sections of `End(TN)` by the differential of a `Cⁿ⁺¹` diffeomorphism is continuous.
+* {forward}`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom_param`: a fibrewise operation
+  with a continuous parameter on two continuous families of $`C^n` sections of
+  $`\operatorname{End}(V)` gives a continuous family.
+* {forward}`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom`: the same without a
+  parameter.
+* {forward}`ContMDiffSection.isOpen_setOf_forall_mem_isUnit_one_add_frameTopology`: invertibility of
+  $`1 + s` over a compact set is an open condition on $`C^n` sections $`s` of
+  $`\operatorname{End}(V)`.
+* {forward}`ContMDiffSection.continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp`: conjugating
+  $`C^n` sections of $`\operatorname{End}(TN)` by the differential of a $`C^{n+1}` diffeomorphism is
+  continuous.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1 (continuity of composition in the
-  compact-open `Cⁿ` topologies).
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1 (continuity of composition in the
+  compact-open $`C^n` topologies).
 -/
 
 public section
@@ -102,13 +113,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **Fibrewise operations on bundle endomorphisms are continuous, jointly in a parameter.** Let
-`g : Y × (F →L[ℝ] F) × (F →L[ℝ] F) → F →L[ℝ] F` be `Cⁿ` on an open set `O`, and let the model
-space of the base be locally compact. Let `c p` be parameters and `A p`, `B p` and `S p` families
-of `Cⁿ` sections of `End(V)` such that, read in the model fibre through any linear isomorphism
-`L : V x ≃L[ℝ] F`, the triple `(c p, A p x, B p x)` lies in `O` and `S p x` is `g` of that
-triple. If `c`, `A` and `B` are continuous, the sections for the compact derivative topology of a
-covering frame system, then so is `S`. -/
+/-- *Fibrewise operations on bundle endomorphisms are continuous, jointly in a parameter.* Let
+{lean}`g : Y × (F →L[ℝ] F) × (F →L[ℝ] F) → F →L[ℝ] F` be $`C^n` on an open set {lean}`O`, and let
+the model space of the base be locally compact. Let $`c(p)` be parameters and $`A(p)`, $`B(p)` and
+$`S(p)` families of $`C^n` sections of $`\operatorname{End}(V)` such that, read in the model fibre
+through any linear isomorphism $`L` from $`V(x)` to $`F`, continuous with continuous inverse,, the
+triple $`(c(p), A(p)(x), B(p)(x))` lies in {lean}`O` and $`S(p)(x)` is {lean}`g` of that triple. If
+{lean}`c`, {lean}`A` and {lean}`B` are continuous, the sections for the compact derivative topology
+of a covering frame system, then so is {lean}`S`. -/
 theorem continuous_frameTopology_of_apply_eq_hom_param [LocallyCompactSpace E]
     (hcover : ∀ x, ∃ i, x ∈ U i) {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {g : Y × (F →L[ℝ] F) × (F →L[ℝ] F) → F →L[ℝ] F}
@@ -161,12 +173,14 @@ theorem continuous_frameTopology_of_apply_eq_hom_param [LocallyCompactSpace E]
       Bundle.Trivialization.frameCoordinates_apply, T, hconj y]
     exact hS p y _
 
-/-- **Fibrewise operations on bundle endomorphisms are continuous.** Let
-`g : (F →L[ℝ] F) × (F →L[ℝ] F) → F →L[ℝ] F` be `Cⁿ` on an open set `O`, and let the model space of
-the base be locally compact. Let `A p`, `B p` and `S p` be families of `Cⁿ` sections of `End(V)`
-such that, read in the model fibre through any linear isomorphism `L : V x ≃L[ℝ] F`, the pair
-`(A p x, B p x)` lies in `O` and `S p x` is `g` of that pair. If `A` and `B` are continuous for the
-compact derivative topology of a covering frame system, then so is `S`. -/
+/-- *Fibrewise operations on bundle endomorphisms are continuous.* Let
+{lean}`g : (F →L[ℝ] F) × (F →L[ℝ] F) → F →L[ℝ] F` be $`C^n` on an open set {lean}`O`, and let the
+model space of the base be locally compact. Let $`A(p)`, $`B(p)` and $`S(p)` be families of $`C^n`
+sections of $`\operatorname{End}(V)` such that, read in the model fibre through any linear
+isomorphism $`L` from $`V(x)` to $`F`, continuous with continuous inverse,, the pair
+$`(A(p)(x), B(p)(x))` lies in {lean}`O` and $`S(p)(x)` is {lean}`g` of that pair. If {lean}`A` and
+{lean}`B` are continuous for the compact derivative topology of a covering frame system, then so is
+{lean}`S`. -/
 theorem continuous_frameTopology_of_apply_eq_hom [LocallyCompactSpace E]
     (hcover : ∀ x, ∃ i, x ∈ U i)
     {g : (F →L[ℝ] F) × (F →L[ℝ] F) → F →L[ℝ] F} {O : Set ((F →L[ℝ] F) × (F →L[ℝ] F))}
@@ -185,10 +199,10 @@ theorem continuous_frameTopology_of_apply_eq_hom [LocallyCompactSpace E]
     (hO.preimage continuous_snd) (hg.comp contDiff_snd.contDiffOn fun _ h ↦ h)
     continuous_const hA hB hAB hS
 
-/-- **Invertibility of `1 + s` over a compact set is an open condition.** For a covering frame
-system and a locally compact model space, the `Cⁿ` sections `s` of `End(V)` for which `1 + s x` is
-invertible at every point `x` of a compact set `K` form an open set in the compact derivative
-topology. -/
+/-- *Invertibility of $`1 + s` over a compact set is an open condition.* For a covering frame system
+and a locally compact model space, the $`C^n` sections $`s` of $`\operatorname{End}(V)` for which
+$`1 + s(x)` is invertible at every point $`x` of a compact set {lean}`K` form an open set in the
+compact derivative topology. -/
 theorem isOpen_setOf_forall_mem_isUnit_one_add_frameTopology [LocallyCompactSpace E]
     [CompleteSpace F] (hcover : ∀ x, ∃ i, x ∈ U i) {K : Set M} (hK : IsCompact K) :
     let _ := frameTopology (I := I) (n := n) e U hU
@@ -224,11 +238,12 @@ variable {E H M E' H' N : Type*}
 
 variable [LocallyCompactSpace E] [LocallyCompactSpace E']
 
-/-- **Conjugating endomorphism sections by a differential is continuous.** Let `h : M → N` be a
-`Cʳ` diffeomorphism with `n + 1 ≤ r`, on manifolds with locally compact models. If `t p` is the
-`Cⁿ` section `x ↦ (dh_x)⁻¹ ∘ S p (h x) ∘ dh_x` of `End(TM)` for a family `S p` of `Cⁿ` sections of
-`End(TN)` which is continuous for the compact derivative topology of a covering frame system, then
-`t` is continuous for that of any frame system of `End(TM)`. -/
+/-- *Conjugating endomorphism sections by a differential is continuous.* Let $`h : M \to N` be a
+$`C^r` diffeomorphism with $`n + 1 \le r`, on manifolds with locally compact models. If $`t(p)` is
+the $`C^n` section $`x \mapsto (dh_x)^{-1} \circ S(p)(h(x)) \circ dh_x` of $`\operatorname{End}(TM)`
+for a family $`S(p)` of $`C^n` sections of $`\operatorname{End}(TN)` which is continuous for the
+compact derivative topology of a covering frame system, then {lean}`t` is continuous for that of any
+frame system of $`\operatorname{End}(TM)`. -/
 theorem continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp
     (hcover' : ∀ y, ∃ j, y ∈ U' j) (h : M ≃ₘ^r⟮I, I'⟯ N) (hnr : n + 1 ≤ r)
     {P : Type*} [TopologicalSpace P]

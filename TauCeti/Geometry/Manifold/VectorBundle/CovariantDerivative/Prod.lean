@@ -8,38 +8,45 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.CliffordCompatible
 public import TauCeti.Geometry.Manifold.VectorBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The direct sum of two connections
 
-Let `V₁` and `V₂` be vector bundles over `M` with connections `∇¹` and `∇²`. Their direct sum
-`V₁ ⊕ V₂ = V₁ ×ᵇ V₂` carries the **direct-sum connection** `∇¹ ⊕ ∇²`
-(`CovariantDerivative.prod`), which differentiates the two components of a section separately:
+Let $`V_1` and $`V_2` be vector bundles over $`M` with connections $`\nabla^1` and $`\nabla^2`.
+Their direct sum $`V_1 \oplus V_2 = V_1 \times^{b} V_2` carries the *direct-sum connection*
+$`\nabla^1 \oplus \nabla^2` ({forward}`CovariantDerivative.prod`), which differentiates the two
+components of a section separately:
 
-`(∇¹ ⊕ ∇²)_v (σ₁, σ₂) = (∇¹_v σ₁, ∇²_v σ₂)`.
+$`(\nabla^1 \oplus \nabla^2)_v (\sigma_1, \sigma_2) = (\nabla^1_v \sigma_1, \nabla^2_v \sigma_2)`.
 
 It is a connection because a section of the direct sum is differentiable exactly when both of its
-components are (`Bundle.mdifferentiableAt_section_prod_iff`). The connection axioms are proved
-first for covariant derivatives on a set `s` (`IsCovariantDerivativeOn.prod`), as Mathlib does for
-its constructions of connections.
+components are ({name}`Bundle.mdifferentiableAt_section_prod_iff`). The connection axioms are proved
+first for covariant derivatives on a set $`s` ({forward}`IsCovariantDerivativeOn.prod`), as Mathlib
+does for its constructions of connections.
 
-* **Curvature.** The curvature of the direct sum is the direct sum of the curvatures,
-  `R^{∇¹ ⊕ ∇²}(X, Y) (σ₁, σ₂) = (R^{∇¹}(X, Y) σ₁, R^{∇²}(X, Y) σ₂)`
-  (`CovariantDerivative.curvatureOperator_prod_apply`).
-* **Gradings.** The direct-sum connection commutes with the grading `(σ₁, σ₂) ↦ (σ₁, -σ₂)` of
-  `V₁ ⊕ V₂` (`CovariantDerivative.prod_apply_neg_snd`): it preserves the summands.
-* **Odd Clifford multiplications.** Let `c` be a multiplication of `V₁ ⊕ V₂` by the vectors of a
-  bundle `W` that exchanges the summands, `c(w) (s₁, s₂) = (c₁(w) s₂, c₂(w) s₁)` with
-  `c₁(w) : V₂ → V₁` and `c₂(w) : V₁ → V₂`. If both pieces satisfy the Leibniz rule for a connection
-  `∇ᵂ` on `W`, `∇¹_v (c₁(Y) s) = c₁(∇ᵂ_v Y) s + c₁(Y) ∇²_v s` and symmetrically, then `∇¹ ⊕ ∇²` is
-  Clifford compatible with `c` (`CovariantDerivative.isCliffordCompatibleAt_prod`, with the global
-  form `CovariantDerivative.isCliffordCompatible_prod`). This is the
-  situation of the spinor bundle `W = W⁺ ⊕ W⁻` of an even-dimensional manifold, on which Clifford
-  multiplication by a vector exchanges the half-spinor bundles.
+* *Curvature.* The curvature of the direct sum is the direct sum of the curvatures,
+  $`R^{\nabla^1 \oplus \nabla^2}(X, Y) (\sigma_1, \sigma_2) = (R^{\nabla^1}(X, Y) \sigma_1, R^{\nabla^2}(X, Y) \sigma_2)`
+  ({forward}`CovariantDerivative.curvatureOperator_prod_apply`).
+* *Gradings.* The direct-sum connection commutes with the grading
+  $`(\sigma_1, \sigma_2) \mapsto (\sigma_1, -\sigma_2)` of $`V_1 \oplus V_2`
+  ({forward}`CovariantDerivative.prod_apply_neg_snd`): it preserves the summands.
+* *Odd Clifford multiplications.* Let $`c` be a multiplication of $`V_1 \oplus V_2` by the vectors
+  of a bundle $`W` that exchanges the summands, $`c(w) (s_1, s_2) = (c_1(w) s_2, c_2(w) s_1)` with
+  $`c_1(w) : V_2 \to V_1` and $`c_2(w) : V_1 \to V_2`. If both pieces satisfy the Leibniz rule for a
+  connection $`\nabla^W` on $`W`,
+  $`\nabla^1_v (c_1(Y) s) = c_1(\nabla^W_v Y) s + c_1(Y) \nabla^2_v s` and symmetrically, then
+  $`\nabla^1 \oplus \nabla^2` is Clifford compatible with $`c`
+  ({forward}`CovariantDerivative.isCliffordCompatibleAt_prod`, with the global form
+  {forward}`CovariantDerivative.isCliffordCompatible_prod`). This is the situation of the spinor
+  bundle $`W = W^+ \oplus W^-` of an even-dimensional manifold, on which Clifford multiplication by
+  a vector exchanges the half-spinor bundles.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter II, §5 (Dirac bundles and their gradings).
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
@@ -67,10 +74,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, TopologicalSpace (V₂ x)] [∀ x, IsTopologicalAddGroup (V₂ x)]
   [∀ x, ContinuousSMul 𝕜 (V₂ x)] [FiberBundle F₂ V₂]
 
-/-- **The direct sum of covariant derivatives on a set** `s` is a covariant derivative on `s`: the
-operator `σ ↦ (∇¹ σ₁, ∇² σ₂)` on sections of `V₁ ×ᵇ V₂` is additive and satisfies the Leibniz rule
-at the points of `s`, because a section of the direct sum is differentiable exactly when both of
-its components are. -/
+/-- *The direct sum of covariant derivatives on a set* {lean}`s` is a covariant derivative on
+{lean}`s`: the operator $`\sigma \mapsto (\nabla^1 \sigma_1, \nabla^2 \sigma_2)` on sections of
+{lean}`V₁ ×ᵇ V₂` is additive and satisfies the Leibniz rule at the points of {lean}`s`, because a
+section of the direct sum is differentiable exactly when both of its components are. -/
 theorem IsCovariantDerivativeOn.prod
     {cov₁ : (Π x : M, V₁ x) → Π x : M, TangentSpace I x →L[𝕜] V₁ x}
     {cov₂ : (Π x : M, V₂ x) → Π x : M, TangentSpace I x →L[𝕜] V₂ x} {s : Set M}
@@ -96,23 +103,25 @@ namespace CovariantDerivative
 
 variable (cov₁ : CovariantDerivative I F₁ V₁) (cov₂ : CovariantDerivative I F₂ V₂)
 
-/-- The **direct-sum connection** `∇¹ ⊕ ∇²` on `V₁ ×ᵇ V₂`, which differentiates the two
-components of a section separately: `(∇¹ ⊕ ∇²)_v σ = (∇¹_v σ₁, ∇²_v σ₂)`
-(`CovariantDerivative.prod_apply`). -/
+/-- The *direct-sum connection* $`\nabla^1 \oplus \nabla^2` on {lean}`V₁ ×ᵇ V₂`, which
+differentiates the two components of a section separately:
+$`(\nabla^1 \oplus \nabla^2)_v \sigma = (\nabla^1_v \sigma_1, \nabla^2_v \sigma_2)`
+({forward}`CovariantDerivative.prod_apply`). -/
 def prod : CovariantDerivative I (F₁ × F₂) (V₁ ×ᵇ V₂) where
   toFun σ x := (cov₁ (fun y ↦ (σ y).1) x).prod (cov₂ (fun y ↦ (σ y).2) x)
   isCovariantDerivativeOnUniv :=
     cov₁.isCovariantDerivativeOnUniv.prod cov₂.isCovariantDerivativeOnUniv
 
-/-- **The direct-sum connection in components**: `(∇¹ ⊕ ∇²)_v σ = (∇¹_v σ₁, ∇²_v σ₂)`. -/
+/-- *The direct-sum connection in components*:
+$`(\nabla^1 \oplus \nabla^2)_v \sigma = (\nabla^1_v \sigma_1, \nabla^2_v \sigma_2)`. -/
 @[simp]
 theorem prod_apply (σ : Π x, V₁ x × V₂ x) (x : M) (v : TangentSpace I x) :
     cov₁.prod cov₂ σ x v = (cov₁ (fun y ↦ (σ y).1) x v, cov₂ (fun y ↦ (σ y).2) x v) :=
   (rfl)
 
-/-- **The direct-sum connection preserves the summands.** It commutes with the grading
-`(σ₁, σ₂) ↦ (σ₁, -σ₂)` of `V₁ ⊕ V₂` on sections whose second component is differentiable at the
-base point. -/
+/-- *The direct-sum connection preserves the summands.* It commutes with the grading
+$`(\sigma_1, \sigma_2) \mapsto (\sigma_1, -\sigma_2)` of $`V_1 \oplus V_2` on sections whose second
+component is differentiable at the base point. -/
 theorem prod_apply_neg_snd {σ : Π x, V₁ x × V₂ x} {x : M}
     (hσ : MDiffAt (T% (fun y ↦ (σ y).2)) x) (v : TangentSpace I x) :
     cov₁.prod cov₂ (fun y ↦ ((σ y).1, -(σ y).2)) x v =
@@ -121,8 +130,9 @@ theorem prod_apply_neg_snd {σ : Π x, V₁ x × V₂ x} {x : M}
   simp only [prod_apply]
   exact Prod.ext rfl h
 
-/-- **The curvature of a direct sum** is the direct sum of the curvatures:
-`R^{∇¹ ⊕ ∇²}(X, Y) σ = (R^{∇¹}(X, Y) σ₁, R^{∇²}(X, Y) σ₂)`. -/
+/-- *The curvature of a direct sum* is the direct sum of the curvatures:
+$`R^{\nabla^1 \oplus \nabla^2}(X, Y) \sigma = (R^{\nabla^1}(X, Y) \sigma_1, R^{\nabla^2}(X, Y) \sigma_2)`.
+-/
 theorem curvatureOperator_prod_apply (X Y : Π x : M, TangentSpace I x) (σ : Π x, V₁ x × V₂ x)
     (x : M) :
     (cov₁.prod cov₂).curvatureOperator X Y σ x =
@@ -139,11 +149,12 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   [∀ x, ContinuousSMul 𝕜 (W x)] [FiberBundle G W]
   {cov₁ cov₂} {covW : CovariantDerivative I G W}
 
-/-- **The direct sum of connections is compatible with an odd Clifford multiplication.** Let
-`c(w) (s₁, s₂) = (c₁(w) s₂, c₂(w) s₁)` be a multiplication of `V₁ ⊕ V₂` by the vectors of `W` that
-exchanges the summands. If `c₁` and `c₂` satisfy the Leibniz rules
-`∇¹_v (c₁(Y) s) = c₁(∇ᵂ_v Y) s + c₁(Y) ∇²_v s` and `∇²_v (c₂(Y) s) = c₂(∇ᵂ_v Y) s + c₂(Y) ∇¹_v s`
-at `x`, then `∇¹ ⊕ ∇²` is Clifford compatible with `c` and `∇ᵂ` at `x`. -/
+/-- *The direct sum of connections is compatible with an odd Clifford multiplication.* Let
+$`c(w) (s_1, s_2) = (c_1(w) s_2, c_2(w) s_1)` be a multiplication of $`V_1 \oplus V_2` by the
+vectors of {lean}`W` that exchanges the summands. If {lean}`c₁` and {lean}`c₂` satisfy the Leibniz
+rules $`\nabla^1_v (c_1(Y) s) = c_1(\nabla^W_v Y) s + c_1(Y) \nabla^2_v s` and
+$`\nabla^2_v (c_2(Y) s) = c_2(\nabla^W_v Y) s + c_2(Y) \nabla^1_v s` at {lean}`x`, then
+$`\nabla^1 \oplus \nabla^2` is Clifford compatible with {lean}`c` and $`\nabla^W` at {lean}`x`. -/
 theorem isCliffordCompatibleAt_prod {c : Π x, W x →L[𝕜] V₁ x × V₂ x →L[𝕜] V₁ x × V₂ x}
     {c₁ : Π x, W x →L[𝕜] V₂ x →L[𝕜] V₁ x} {c₂ : Π x, W x →L[𝕜] V₁ x →L[𝕜] V₂ x}
     (hc : ∀ x w s, c x w s = (c₁ x w s.2, c₂ x w s.1)) {x : M}
@@ -160,10 +171,11 @@ theorem isCliffordCompatibleAt_prod {c : Π x, W x →L[𝕜] V₁ x × V₂ x �
     funext fun y ↦ hc y (Y y) (s y)
   rw [hcs, prod_apply, hc, hc, prod_apply, h₁ hY hs.2 v, h₂ hY hs.1 v, Prod.mk_add_mk]
 
-/-- **The direct sum of connections is compatible with an odd Clifford multiplication**, at every
-point: if `c(w) (s₁, s₂) = (c₁(w) s₂, c₂(w) s₁)` and the two pieces `c₁ : W → Hom (V₂, V₁)` and
-`c₂ : W → Hom (V₁, V₂)` satisfy the Leibniz rules for `∇ᵂ`, `∇¹` and `∇²` everywhere, then
-`∇¹ ⊕ ∇²` is Clifford compatible with `c` and `∇ᵂ`. -/
+/-- *The direct sum of connections is compatible with an odd Clifford multiplication*, at every
+point: if $`c(w) (s_1, s_2) = (c_1(w) s_2, c_2(w) s_1)` and the two pieces
+$`c_1 : W \to \operatorname{Hom} (V_2, V_1)` and $`c_2 : W \to \operatorname{Hom} (V_1, V_2)`
+satisfy the Leibniz rules for $`\nabla^W`, $`\nabla^1` and $`\nabla^2` everywhere, then
+$`\nabla^1 \oplus \nabla^2` is Clifford compatible with {lean}`c` and $`\nabla^W`. -/
 theorem isCliffordCompatible_prod {c : Π x, W x →L[𝕜] V₁ x × V₂ x →L[𝕜] V₁ x × V₂ x}
     {c₁ : Π x, W x →L[𝕜] V₂ x →L[𝕜] V₁ x} {c₂ : Π x, W x →L[𝕜] V₁ x →L[𝕜] V₂ x}
     (hc : ∀ x w s, c x w s = (c₁ x w s.2, c₂ x w s.1))

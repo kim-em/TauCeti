@@ -10,57 +10,66 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Support
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity for the rough Laplacian
 
-Let `∇` be a metric connection on a Riemannian vector bundle `V` over a Riemannian manifold `M`
-without boundary, and let `∇*∇ σ = -tr_g ∇²σ` be its rough Laplacian
-(`CovariantDerivative.roughLaplacian`), built with the Levi-Civita connection on the tangent
-bundle. This file proves the **energy identity**
+Let $`\nabla` be a metric connection on a Riemannian vector bundle $`V` over a Riemannian manifold
+$`M` without boundary, and let $`\nabla^*\nabla \sigma = -\operatorname{tr}_g \nabla^2\sigma` be its
+rough Laplacian ({name}`CovariantDerivative.roughLaplacian`), built with the Levi-Civita connection
+on the tangent bundle. This file proves the *energy identity*
 
-`∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪∇σ, ∇τ⟫ dV`
+$`\int \langle \nabla^*\nabla \sigma, \tau \rangle \, dV = \int \langle \nabla\sigma, \nabla\tau \rangle \, dV`
 
-for smooth sections `σ`, `τ` one of which has compact support, where
-`⟪∇σ, ∇τ⟫ = ∑ᵢ ⟪∇_{eᵢ} σ, ∇_{eᵢ} τ⟫` for any orthonormal basis `eᵢ` of the tangent space
-(`CovariantDerivative.innerCovariantDerivative`) is the pointwise inner product of the covariant
-derivatives, and `dV` is the Riemannian volume. Its consequences are that `∇*∇` is **formally
-self-adjoint** and **nonnegative**:
+for smooth sections $`\sigma`, $`\tau` one of which has compact support, where
+$`\langle \nabla\sigma, \nabla\tau \rangle = \sum_i \langle \nabla_{e_i} \sigma, \nabla_{e_i} \tau \rangle`
+for any orthonormal basis $`e_i` of the tangent space
+({name}`CovariantDerivative.innerCovariantDerivative`) is the pointwise inner product of the
+covariant derivatives, and $`dV` is the Riemannian volume. Its consequences are that
+$`\nabla^*\nabla` is *formally self-adjoint* and *nonnegative*:
 
-`∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪σ, ∇*∇ τ⟫ dV`,   `∫ ⟪∇*∇ σ, σ⟫ dV = ∫ |∇σ|² dV ≥ 0`,
+$`\int \langle \nabla^*\nabla \sigma, \tau \rangle \, dV = \int \langle \sigma, \nabla^*\nabla \tau \rangle \, dV`,
+$`\int \langle \nabla^*\nabla \sigma, \sigma \rangle \, dV = \int |\nabla\sigma|^2 \, dV \ge 0`,
 
-and that on a closed manifold the smooth sections with `∇*∇ σ = 0` are exactly the parallel ones.
-Together with the principal symbol `σ_F(∇*∇) = |ξ|²_g Id`
-(`CovariantDerivative.roughLaplacian_smul_smul_sub`), these are the properties of the rough
+and that on a closed manifold the smooth sections with $`\nabla\cdot\nabla \sigma = 0` are exactly
+the parallel ones. Together with the principal symbol
+$`\sigma_F(\nabla^*\nabla) = |\xi|^2_g \operatorname{Id}`
+({name}`CovariantDerivative.roughLaplacian_smul_smul_sub`), these are the properties of the rough
 Laplacian that make it the model Laplace-type operator on a bundle.
 
 ## The argument
 
-The rough Laplacian is the composite `∇*∇ σ = ∇*(∇σ)` of the connection and its formal adjoint
-(`CovariantDerivative.roughLaplacian_eq_formalAdjoint`), so the energy identity is the case
-`ω = ∇σ` of the integration by parts `∫ ⟪∇*ω, τ⟫ dV = ∫ ⟪ω, ∇τ⟫ dV` for `V`-valued one-forms
-(`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint`), which comes from the
-divergence theorem. The one-form `∇σ` has compact support as soon as `σ` has.
+The rough Laplacian is the composite $`\nabla\cdot\nabla \sigma = \nabla\cdot(\nabla\sigma)` of the
+connection and its formal adjoint ({name}`CovariantDerivative.roughLaplacian_eq_formalAdjoint`), so
+the energy identity is the case $`\omega = \nabla\sigma` of the integration by parts
+$`\int \langle \nabla^*\omega, \tau \rangle \, dV = \int \langle \omega, \nabla\tau \rangle \, dV`
+for $`V`-valued one-forms
+({name}`CovariantDerivative.IsMetricCompatible.integral_inner_formalAdjoint`), which comes from the
+divergence theorem. The one-form $`\nabla\sigma` has compact support as soon as $`\sigma` has.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian`,
-  `CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian_of_isCompact_left`:
-  **the energy identity**, when `τ`, respectively `σ`, has compact support.
-* `CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian_left_eq_right`: the rough
-  Laplacian is formally self-adjoint.
-* `CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian_self_nonneg`: it is
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian`,
+  {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian_of_isCompact_left`:
+  *the energy identity*, when $`\tau`, respectively $`\sigma`, has compact support.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian_left_eq_right`: the
+  rough Laplacian is formally self-adjoint.
+* {forward}`CovariantDerivative.IsMetricCompatible.integral_inner_roughLaplacian_self_nonneg`: it is
   nonnegative.
-* `CovariantDerivative.IsMetricCompatible.apply_eq_zero_of_roughLaplacian_eq_zero`: a
-  compactly supported smooth section with `∇*∇ σ = 0` is parallel.
-* `CovariantDerivative.IsMetricCompatible.roughLaplacian_eq_zero_iff_apply_eq_zero`: on a compact
-  manifold a smooth section satisfies `∇*∇ σ = 0` if and only if it is parallel.
+* {forward}`CovariantDerivative.IsMetricCompatible.apply_eq_zero_of_roughLaplacian_eq_zero`: a
+  compactly supported smooth section with $`\nabla\cdot\nabla \sigma = 0` is parallel.
+* {forward}`CovariantDerivative.IsMetricCompatible.roughLaplacian_eq_zero_iff_apply_eq_zero`: on a
+  compact manifold a smooth section satisfies $`\nabla\cdot\nabla \sigma = 0` if and only if it is
+  parallel.
 
 ## References
 
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press (1989),
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press (1989),
   Chapter II, §8 (the connection Laplacian is formally self-adjoint and nonnegative).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the divergence theorem) and Chapter 4 (the second covariant derivative).
 -/
 
@@ -83,8 +92,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
   [FiberBundle F V] {σ τ : Π x : M, V x}
 
-/-- The integral `∫ |∇σ|² dμ` of the squared Hilbert–Schmidt norm of the covariant derivative is
-nonnegative. -/
+/-- The integral $`\int |\nabla\sigma|^2 \, d\mu` of the squared Hilbert–Schmidt norm of the
+covariant derivative is nonnegative. -/
 theorem integral_innerCovariantDerivative_self_nonneg (cov : CovariantDerivative I F V)
     [MeasurableSpace M] (μ : Measure M) (σ : Π x : M, V x) :
     0 ≤ ∫ x, cov.innerCovariantDerivative σ σ x ∂μ :=
@@ -104,9 +113,11 @@ local instance : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- **The energy identity for the rough Laplacian.** For a metric connection `∇` on a Riemannian
-vector bundle over a manifold without boundary, and smooth sections `σ` and `τ` where `τ` has
-compact support, `∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪∇σ, ∇τ⟫ dV`. -/
+/-- *The energy identity for the rough Laplacian.* For a metric connection $`\nabla` on a Riemannian
+vector bundle over a manifold without boundary, and smooth sections {lean}`σ` and {lean}`τ` where
+{lean}`τ` has compact support,
+$`\int \langle \nabla^*\nabla \sigma, \tau \rangle \, dV = \int \langle \nabla\sigma, \nabla\tau \rangle \, dV`.
+-/
 theorem integral_inner_roughLaplacian (hcov : cov.IsMetricCompatible) (hσ : CMDiff ∞ (T% σ))
     (hτ : CMDiff ∞ (T% τ)) (hτc : IsCompact (closure {x | τ x ≠ 0})) :
     ∫ x, ⟪cov.roughLaplacian (leviCivitaConnection I M) σ x, τ x⟫ ∂riemannianVolume I M =
@@ -115,8 +126,9 @@ theorem integral_inner_roughLaplacian (hcov : cov.IsMetricCompatible) (hσ : CMD
   exact hcov.integral_inner_formalAdjoint
     (cov.contMDiff_covariantDerivative (n := ∞) (by simpa using hσ)) hτ hτc
 
-/-- **The energy identity for the rough Laplacian**, when the first section has compact
-support: `∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪∇σ, ∇τ⟫ dV`. -/
+/-- *The energy identity for the rough Laplacian*, when the first section has compact support:
+$`\int \langle \nabla^*\nabla \sigma, \tau \rangle \, dV = \int \langle \nabla\sigma, \nabla\tau \rangle \, dV`.
+-/
 theorem integral_inner_roughLaplacian_of_isCompact_left (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ)) (hτ : CMDiff ∞ (T% τ)) (hσc : IsCompact (closure {x | σ x ≠ 0})) :
     ∫ x, ⟪cov.roughLaplacian (leviCivitaConnection I M) σ x, τ x⟫ ∂riemannianVolume I M =
@@ -130,8 +142,10 @@ theorem integral_inner_roughLaplacian_of_isCompact_left (hcov : cov.IsMetricComp
     (cov.contMDiff_covariantDerivative (n := ∞) (by simpa using hσ)) hτ
     (hσc.of_isClosed_subset isClosed_closure hc)
 
-/-- **The rough Laplacian is formally self-adjoint.** For a metric connection and smooth sections
-`σ` and `τ` where `τ` has compact support, `∫ ⟪∇*∇ σ, τ⟫ dV = ∫ ⟪σ, ∇*∇ τ⟫ dV`. -/
+/-- *The rough Laplacian is formally self-adjoint.* For a metric connection and smooth sections
+{lean}`σ` and {lean}`τ` where {lean}`τ` has compact support,
+$`\int \langle \nabla^*\nabla \sigma, \tau \rangle \, dV = \int \langle \sigma, \nabla^*\nabla \tau \rangle \, dV`.
+-/
 theorem integral_inner_roughLaplacian_left_eq_right (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ)) (hτ : CMDiff ∞ (T% τ)) (hτc : IsCompact (closure {x | τ x ≠ 0})) :
     ∫ x, ⟪cov.roughLaplacian (leviCivitaConnection I M) σ x, τ x⟫ ∂riemannianVolume I M =
@@ -144,17 +158,18 @@ theorem integral_inner_roughLaplacian_left_eq_right (hcov : cov.IsMetricCompatib
         (hcov.integral_inner_roughLaplacian_of_isCompact_left hτ hσ hτc).symm
     _ = _ := integral_congr_ae (.of_forall fun x ↦ real_inner_comm _ _)
 
-/-- **The rough Laplacian is nonnegative.** For a metric connection and a compactly supported
-smooth section `σ`, `∫ ⟪∇*∇ σ, σ⟫ dV = ∫ |∇σ|² dV ≥ 0`. -/
+/-- *The rough Laplacian is nonnegative.* For a metric connection and a compactly supported smooth
+section {lean}`σ`,
+$`\int \langle \nabla^*\nabla \sigma, \sigma \rangle \, dV = \int |\nabla\sigma|^2 \, dV \ge 0`. -/
 theorem integral_inner_roughLaplacian_self_nonneg (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ)) (hσc : IsCompact (closure {x | σ x ≠ 0})) :
     0 ≤ ∫ x, ⟪cov.roughLaplacian (leviCivitaConnection I M) σ x, σ x⟫ ∂riemannianVolume I M := by
   rw [hcov.integral_inner_roughLaplacian hσ hσ hσc]
   exact cov.integral_innerCovariantDerivative_self_nonneg _ σ
 
-/-- **A compactly supported smooth section in the kernel of the rough Laplacian is parallel.**
-For a metric connection on a Riemannian vector bundle over a manifold without boundary, a smooth
-section `σ` with compact support and `∇*∇ σ = 0` satisfies `∇σ = 0`. -/
+/-- *A compactly supported smooth section in the kernel of the rough Laplacian is parallel.* For a
+metric connection on a Riemannian vector bundle over a manifold without boundary, a smooth section
+{lean}`σ` with compact support and $`\nabla\cdot\nabla \sigma = 0` satisfies $`\nabla\sigma = 0`. -/
 theorem apply_eq_zero_of_roughLaplacian_eq_zero (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ)) (hσc : IsCompact (closure {x | σ x ≠ 0}))
     (h : cov.roughLaplacian (leviCivitaConnection I M) σ = 0) : cov σ = 0 := by
@@ -171,9 +186,9 @@ theorem apply_eq_zero_of_roughLaplacian_eq_zero (hcov : cov.IsMetricCompatible)
   exact funext fun x ↦ (cov.innerCovariantDerivative_self_eq_zero_iff σ x).1 (congrFun hzero x)
 
 omit [SigmaCompactSpace M] in
-/-- **The kernel of the rough Laplacian on a closed manifold.** For a metric connection on a
+/-- *The kernel of the rough Laplacian on a closed manifold.* For a metric connection on a
 Riemannian vector bundle over a compact manifold without boundary, a smooth section satisfies
-`∇*∇ σ = 0` if and only if it is parallel, `∇σ = 0`. -/
+$`\nabla\cdot\nabla \sigma = 0` if and only if it is parallel, $`\nabla\sigma = 0`. -/
 theorem roughLaplacian_eq_zero_iff_apply_eq_zero [CompactSpace M]
     (hcov : cov.IsMetricCompatible) (hσ : CMDiff ∞ (T% σ)) :
     cov.roughLaplacian (leviCivitaConnection I M) σ = 0 ↔ cov σ = 0 :=

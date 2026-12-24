@@ -8,39 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Topology
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompletelyMetrizable
 import TauCeti.Geometry.Manifold.VectorBundle.Section.FixedLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported sections form a barrelled space
 
-Let `V` be a smooth vector bundle with Banach model fibre over a Hausdorff Lindelöf manifold `M`
+Let $`V` be a smooth vector bundle with Banach model fibre over a Hausdorff Lindelöf manifold $`M`
 modelled on a locally compact space, for instance a finite-rank bundle over a σ-compact manifold.
-Its compactly supported `C^n` sections carry the test topology
-`ContMDiffSection.compactlySupportedTopology`, the final locally convex topology of the
-fixed-support stages `supportedIn I F n V K`, `K` compact, each with the compact derivative
-topology. This file shows that the test topology is barrelled
-(`ContMDiffSection.barrelledSpace_compactlySupportedTopology`).
+Its compactly supported $`C^n` sections carry the test topology
+{name}`ContMDiffSection.compactlySupportedTopology`, the final locally convex topology of the
+fixed-support stages $`\operatorname{supportedIn}(I, F, n, V, K)`, $`K` compact, each with the
+compact derivative topology. This file shows that the test topology is barrelled
+({forward}`ContMDiffSection.barrelledSpace_compactlySupportedTopology`).
 
-A section supported in the closed set `K` is one that vanishes on `Kᶜ`, and the sections vanishing
-on a set form a closed subspace (`ContMDiffSection.isClosed_vanishingOn`). The space of all
-sections is completely metrizable (`ContMDiffSection.isCompletelyMetrizableSpace_frameTopology`),
-so each stage is completely metrizable, a Fréchet space, and hence barrelled
-(`BaireSpace.instBarrelledSpace`). A final locally convex topology of barrelled spaces is barrelled
-(`TauCeti.FinalLocallyConvexTopology.barrelledSpace`).
+A section supported in the closed set $`K` is one that vanishes on $`K^c`, and the sections
+vanishing on a set form a closed subspace ({name}`ContMDiffSection.isClosed_vanishingOn`). The space
+of all sections is completely metrizable
+({name}`ContMDiffSection.isCompletelyMetrizableSpace_frameTopology`), so each stage is completely
+metrizable, a Fréchet space, and hence barrelled ({name}`BaireSpace.instBarrelledSpace`). A final
+locally convex topology of barrelled spaces is barrelled
+({name}`TauCeti.FinalLocallyConvexTopology.barrelledSpace`).
 
-Consequently the Banach–Steinhaus theorem (`PolynormableSpace.banach_steinhaus`) applies to
+Consequently the Banach–Steinhaus theorem ({name}`PolynormableSpace.banach_steinhaus`) applies to
 continuous linear maps out of the compactly supported sections, and separately continuous bilinear
-maps on them are hypocontinuous (`LinearMap.continuous_of_barrelledSpace`).
+maps on them are hypocontinuous
+({name (scope := "TauCeti.Analysis.LocallyConvex.Barrelled")}`LinearMap.continuous_of_barrelledSpace`).
 
 ## Main results
 
-* `ContMDiffSection.barrelledSpace_compactlySupportedTopology`: the compactly supported sections
-  with their test topology form a barrelled space.
+* {forward}`ContMDiffSection.barrelledSpace_compactlySupportedTopology`: the compactly supported
+  sections with their test topology form a barrelled space.
 
 ## References
 
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Chapter 33 (barrelled spaces: Fréchet spaces and their inductive limits are barrelled).
-* N. Bourbaki, *Topological Vector Spaces*, Chapter III, §4, no. 1, Corollary 3 to
+* N. Bourbaki, _Topological Vector Spaces_, Chapter III, §4, no. 1, Corollary 3 to
   Proposition 2 (inductive limits of barrelled spaces are barrelled).
 -/
 
@@ -63,10 +68,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactS
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **Compactly supported sections form a barrelled space.** Over a Hausdorff Lindelöf manifold
-modelled on a locally compact space, the compactly supported `C^n` sections of a vector bundle with
-Banach model fibre, for finite or smooth regularity `n`, are barrelled for the test topology of any
-covering frame system. -/
+/-- *Compactly supported sections form a barrelled space.* Over a Hausdorff Lindelöf manifold
+modelled on a locally compact space, the compactly supported $`C^n` sections of a vector bundle with
+Banach model fibre, for finite or smooth regularity {lean}`n`, are barrelled for the test topology
+of any covering frame system. -/
 theorem barrelledSpace_compactlySupportedTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := compactlySupportedTopology (I := I) (n := n) e U hU
     BarrelledSpace ℝ (compactlySupported I F n V) := by

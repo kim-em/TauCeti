@@ -9,36 +9,40 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompletelyMetrizabl
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution
 import Mathlib.Analysis.LocallyConvex.Barrelled
 import TauCeti.Geometry.Manifold.VectorBundle.Section.FixedLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise limits of continuous functionals on bundle tests
 
-Let `V → M` be a smooth real vector bundle with complete model fibre over a Hausdorff Lindelöf
-manifold `M`, for instance a compact or σ-compact one, modelled on a finite-dimensional space.
-A linear map `f` on the bundle tests `TauCeti.BundleTest I F V`, the compactly supported smooth
-sections of `V`, which is the pointwise limit of continuous linear maps `Tₖ` into a Hausdorff
-locally convex space, along a countably generated filter (for instance a sequence), is itself
-continuous (`TauCeti.BundleTest.continuous_of_tendsto`). In particular a pointwise limit of
-distributional sections is a distributional section.
+Let $`V \to M` be a smooth real vector bundle with complete model fibre over a Hausdorff Lindelöf
+manifold $`M`, for instance a compact or σ-compact one, modelled on a finite-dimensional space. A
+linear map $`f` on the bundle tests {name}`TauCeti.BundleTest` applied to $`I`, $`F` and $`V`, the
+compactly supported smooth sections of $`V`, which is the pointwise limit of continuous linear maps
+$`T_k` into a Hausdorff locally convex space, along a countably generated filter (for instance a
+sequence), is itself continuous ({forward}`TauCeti.BundleTest.continuous_of_tendsto`). In particular
+a pointwise limit of distributional sections is a distributional section.
 
-This is the **Banach–Steinhaus theorem** for the test topology. That topology is the final locally
-convex topology of the fixed-compact support stages, so `f` is continuous as soon as it is on each
-stage. The stage of the sections supported in a compact set `K` is closed in the compact derivative
-topology of all smooth sections (`ContMDiffSection.isClosed_supportedIn`). That topology is
+This is the *Banach–Steinhaus theorem* for the test topology. That topology is the final locally
+convex topology of the fixed-compact support stages, so $`f` is continuous as soon as it is on each
+stage. The stage of the sections supported in a compact set $`K` is closed in the compact derivative
+topology of all smooth sections ({name}`ContMDiffSection.isClosed_supportedIn`). That topology is
 completely metrizable over a Lindelöf base
-(`ContMDiffSection.isCompletelyMetrizableSpace_frameTopology`), so the stage is completely
+({name}`ContMDiffSection.isCompletelyMetrizableSpace_frameTopology`), so the stage is completely
 metrizable, hence a Baire space, hence barrelled; and on a barrelled space a pointwise limit of
-continuous linear maps is continuous (`continuousLinearMapOfTendsto`).
+continuous linear maps is continuous ({name}`continuousLinearMapOfTendsto`).
 
 ## Main result
 
-* `TauCeti.BundleTest.continuous_of_tendsto`: the Banach–Steinhaus theorem for bundle tests.
+* {forward}`TauCeti.BundleTest.continuous_of_tendsto`: the Banach–Steinhaus theorem for bundle
+  tests.
 
 ## References
 
-* L. Schwartz, *Théorie des distributions*, Hermann, 1966, Chapter III, §3, Théorème XIII (a
+* L. Schwartz, _Théorie des distributions_, Hermann, 1966, Chapter III, §3, Théorème XIII (a
   pointwise limit of distributions is a distribution).
-* F. Trèves, *Topological Vector Spaces, Distributions and Kernels*, Academic Press, 1967,
+* F. Trèves, _Topological Vector Spaces, Distributions and Kernels_, Academic Press, 1967,
   Theorem 33.2 and its corollary (Banach–Steinhaus on barrelled spaces).
 -/
 
@@ -61,11 +65,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {G : Type*} [AddCommGroup G] [Module ℝ G] [UniformSpace G] [IsUniformAddGroup G]
   [PolynormableSpace ℝ G] [T2Space G]
 
-/-- **The Banach–Steinhaus theorem for bundle tests.** Over a Lindelöf manifold, a linear map `f`
-from the bundle tests of `V` to a Hausdorff locally convex space which is the pointwise limit of
-continuous linear maps `Tₖ` along a countably generated filter, for instance a sequence, is
-continuous. In particular a pointwise limit of distributional sections is a distributional
-section. -/
+/-- *The Banach–Steinhaus theorem for bundle tests.* Over a Lindelöf manifold, a linear map
+{lean}`f` from the bundle tests of {lean}`V` to a Hausdorff locally convex space which is the
+pointwise limit of continuous linear maps $`T_k` along a countably generated filter, for instance a
+sequence, is continuous. In particular a pointwise limit of distributional sections is a
+distributional section. -/
 theorem continuous_of_tendsto {α : Type*} {l : Filter α} [l.IsCountablyGenerated] [l.NeBot]
     (T : α → BundleTest I F V →L[ℝ] G) (f : BundleTest I F V →ₗ[ℝ] G)
     (h : ∀ φ, Tendsto (fun k ↦ T k φ) l (𝓝 (f φ))) : Continuous f := by

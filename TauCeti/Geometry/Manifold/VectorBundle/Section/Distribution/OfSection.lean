@@ -10,61 +10,71 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartCutoffs
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Pairing.Density
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributional sections of locally integrable sections
 
-Let `W → M` be a smooth real vector bundle with model fibre `G` over a manifold modelled on a
-finite-dimensional space `E`. Its distributional sections (`TauCeti.BundleDistribution`) act on the
-tests `φ` of the dual-density bundle `W →L |Λ|` (`TauCeti.DualDensityTest`). A section `u` of `W`
-pairs with such a test to the density `x ↦ φ x (u x)`, which can be integrated over `M` without a
-measure (`TauCeti.integralDensity`). When `M` is Hausdorff, σ-compact and boundaryless, this
-construction sends a locally integrable `u` to the distributional section
-`TauCeti.BundleDistribution.ofSection I G u`. This is the bundle
-analogue of Mathlib's `Distribution.ofFun`, and follows its convention: the functional is zero when
-`u` is not locally integrable, and `TauCeti.BundleDistribution.ofSection_apply` /
-`TauCeti.BundleDistribution.ofSection_eq_zero_of_not_locallyIntegrableSection` correspond to
-`Distribution.ofFun_apply` / `Distribution.ofFun_eq_zero`.
+Let $`W \to M` be a smooth real vector bundle with model fibre $`G` over a manifold modelled on a
+finite-dimensional space $`E`. Its distributional sections ({name}`TauCeti.BundleDistribution`) act
+on the tests $`\varphi` of the dual-density bundle $`W \to L |\Lambda|`
+({name}`TauCeti.DualDensityTest`). A section $`u` of $`W` pairs with such a test to the density
+$`x \mapsto \varphi(x)(u(x))`, which can be integrated over $`M` without a measure
+({name}`TauCeti.integralDensity`). When $`M` is Hausdorff, σ-compact and boundaryless, this
+construction sends a locally integrable $`u` to the distributional section
+{forward}`TauCeti.BundleDistribution.ofSection` applied to $`I`, $`G` and $`u`. This is the bundle
+analogue of Mathlib's {name}`Distribution.ofFun`, and follows its convention: the functional is zero
+when $`u` is not locally integrable, and {forward}`TauCeti.BundleDistribution.ofSection_apply` /
+{forward}`TauCeti.BundleDistribution.ofSection_eq_zero_of_not_locallyIntegrableSection` correspond
+to {name}`Distribution.ofFun_apply` / {name}`Distribution.ofFun_eq_zero`.
 
 Local integrability and almost everywhere equality are checked on chart covers in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.LocallyIntegrable`. The distributional section of
-a locally integrable section depends only on these representatives up to almost everywhere
-equality (`TauCeti.BundleDistribution.ofSection_congr_ae`).
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.LocallyIntegrable`. The distributional
+section of a locally integrable section depends only on these representatives up to almost
+everywhere equality ({forward}`TauCeti.BundleDistribution.ofSection_congr_ae`).
 
 In a preferred chart the paired density is the pointwise pairing of the local representatives
-(`TauCeti.RoughDensity.inChartAt_pairing`). On a compact subset of the common chart and frame
+({name}`TauCeti.RoughDensity.inChartAt_pairing`). On a compact subset of the common chart and frame
 domain, the test gives a continuous field of covectors and the section is integrable. The same
-argument works for any continuous dual-density section whose pairing has compact support on a
-`C¹` manifold with corners (`TauCeti.LocallyIntegrableSection.integrableDensity_of_continuous`).
-For tests the compact support is automatic (`TauCeti.LocallyIntegrableSection.integrableDensity`).
+argument works for any continuous dual-density section whose pairing has compact support on a $`C^1`
+manifold with corners ({name}`TauCeti.LocallyIntegrableSection.integrableDensity_of_continuous`).
+For tests the compact support is automatic
+({forward}`TauCeti.LocallyIntegrableSection.integrableDensity`).
 
-For a test function `ψ` extended through a restriction of a preferred chart, the pairing is the
-integral of `ψ` against the local representative of `u` (`TauCeti.integralDensity_chartTestCLM`).
-Every test supported in a fixed compact set is a finite sum of such extensions along chart cutoffs
-(`TauCeti.ChartCutoffs`). This proves continuity of the pairing on each fixed-compact support stage
-and hence on the test space. When `G` is finite-dimensional, the local formula holds componentwise.
-For each model covector `v : G →L[ℝ] ℝ`, the corresponding component acts on `ψ` by integrating
-`ψ y * v (FirstJetBundle.localRep I G u α y)` against the Haar measure of the fixed model basis
-(`TauCeti.chartDistributionCLM_ofSection_apply_apply`).
+For a test function $`\psi` extended through a restriction of a preferred chart, the pairing is the
+integral of $`\psi` against the local representative of $`u`
+({forward}`TauCeti.integralDensity_chartTestCLM`). Every test supported in a fixed compact set is a
+finite sum of such extensions along chart cutoffs ({name}`TauCeti.ChartCutoffs`). This proves
+continuity of the pairing on each fixed-compact support stage and hence on the test space. When $`G`
+is finite-dimensional, the local formula holds componentwise. For each model covector $`v`, a
+continuous $`\mathbb{R}`-linear map from $`G` to $`\mathbb{R}`,, the corresponding component acts on
+$`\psi` by integrating $`\psi(y) \cdot v(\operatorname{localRep}(I, G, u, \alpha, y))` against the
+Haar measure of the fixed model basis
+({forward}`TauCeti.chartDistributionCLM_ofSection_apply_apply`).
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.ofSection`: the distributional section of a section, zero unless
-  the section is locally integrable, with `TauCeti.BundleDistribution.ofSection_apply`,
-  `TauCeti.BundleDistribution.ofSection_zero`, `TauCeti.BundleDistribution.ofSection_add` (for
-  bundle tests `TauCeti.BundleDistribution.ofSection_coe_add`),
-  `TauCeti.BundleDistribution.ofSection_smul` and `TauCeti.BundleDistribution.ofSection_sum`; it
-  only depends on the readings almost everywhere (`TauCeti.BundleDistribution.ofSection_congr_ae`).
-* `TauCeti.integralDensity_chartTestCLM`: the pairing with a test extended through a restriction
-  of a preferred chart.
-* `TauCeti.chartDistributionCLM_ofSection_apply_apply`: the formula for each component when
-  `G` is finite-dimensional.
+* {forward}`TauCeti.BundleDistribution.ofSection`: the distributional section of a section, zero
+  unless the section is locally integrable, with
+  {forward}`TauCeti.BundleDistribution.ofSection_apply`,
+  {forward}`TauCeti.BundleDistribution.ofSection_zero`,
+  {forward}`TauCeti.BundleDistribution.ofSection_add` (for bundle tests
+  {forward}`TauCeti.BundleDistribution.ofSection_coe_add`),
+  {forward}`TauCeti.BundleDistribution.ofSection_smul` and
+  {forward}`TauCeti.BundleDistribution.ofSection_sum`; it only depends on the readings almost
+  everywhere ({forward}`TauCeti.BundleDistribution.ofSection_congr_ae`).
+* {forward}`TauCeti.integralDensity_chartTestCLM`: the pairing with a test extended through a
+  restriction of a preferred chart.
+* {forward}`TauCeti.chartDistributionCLM_ofSection_apply_apply`: the formula for each component when
+  $`G` is finite-dimensional.
 
 ## References
 
-* J. J. Duistermaat, J. A. C. Kolk, *Distributions: Theory and Applications*, Birkhäuser, 2010,
+* J. J. Duistermaat, J. A. C. Kolk, _Distributions: Theory and Applications_, Birkhäuser, 2010,
   §§16, 19 (densities and distributional sections on manifolds).
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16, Densities.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16, Densities.
 -/
 
 public section
@@ -172,9 +182,9 @@ variable (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
 include hcα
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- In a restriction `c` of the preferred chart at `α`, the density paired from a section `u` and
-the extension of a test function `ψ` through `c` and the preferred frame is read as
-`y ↦ ψ y (u read at y)`. -/
+/-- In a restriction {lean}`c` of the preferred chart at {lean}`α`, the density paired from a
+section {lean}`u` and the extension of a test function {lean}`ψ` through {lean}`c` and the preferred
+frame is read as $`y \mapsto \psi(y)(u \text{ read at } y)`. -/
 private theorem inChartAt_chartTestCLM (ψ : 𝓓(⟨c.target, c.open_target⟩, G →L[ℝ] ℝ)) (y : E) :
     RoughDensity.inChartAt
         (fun x ↦ ((𝒯 α).chartTestCLM c hc hct ψ) x (u x)) (Module.finBasis ℝ E) α y =
@@ -204,7 +214,7 @@ private theorem inChartAt_chartTestCLM (ψ : 𝓓(⟨c.target, c.open_target⟩,
     · exact RoughDensity.inChartAt_of_notMem_target _ _ _ hyt
 
 /-- The density paired from a section with locally integrable reading and a test extended through a
-restriction of the preferred chart at `α` and the preferred frame is integrable. -/
+restriction of the preferred chart at {lean}`α` and the preferred frame is integrable. -/
 private theorem integrableDensity_chartTestCLM
     (hu : LocallyIntegrableOn (FirstJetBundle.localRep I G u α) c.target
       (Module.finBasis ℝ E).addHaar)
@@ -218,8 +228,8 @@ private theorem integrableDensity_chartTestCLM
     (μ := (Module.finBasis ℝ E).addHaar)
   exact h.congr (ae_of_all _ fun y ↦ (inChartAt_chartTestCLM c hc hct hcα ψ y).symm)
 
-/-- The integral of the density paired from a locally integrable section and a test extended
-through a restriction of the preferred chart at `α` and the preferred frame is the integral of the
+/-- The integral of the density paired from a locally integrable section and a test extended through
+a restriction of the preferred chart at {lean}`α` and the preferred frame is the integral of the
 test against the reading of the section, provided that reading is locally integrable on the chart
 target. -/
 theorem integralDensity_chartTestCLM
@@ -246,8 +256,8 @@ end ChartPairing
 
 section Global
 
-/-- For a test supported in `K`, the pairing is the sum of its chart integrals over the
-cutoffs meeting `K`. -/
+/-- For a test supported in {lean}`K`, the pairing is the sum of its chart integrals over the
+cutoffs meeting {lean}`K`. -/
 private theorem integralDensity_eq_sum (hu : LocallyIntegrableSection I G u)
     (A : ChartCutoffs I M ⊤ M) (hA : ∀ α, (A.chart α).source ⊆ (𝒯 α).baseSet)
     (hAα : ∀ α, ∀ x ∈ (A.chart α).source, A.chart α x = extChartAt I α x)
@@ -300,10 +310,10 @@ private theorem continuous_ofSectionₗ (hu : LocallyIntegrableSection I G u) :
 
 variable (I G) in
 open scoped Classical in
-/-- The **distributional section of a locally integrable section** `u` of `W`: the functional
-`φ ↦ ∫ φ (u)` on the dual-density tests, integrating the density `x ↦ φ x (u x)`. This is the
-bundle analogue of Mathlib's `Distribution.ofFun`, and follows its convention of being zero when
-the input is not locally integrable. -/
+/-- The *distributional section of a locally integrable section* {lean}`u` of {lean}`W`: the
+functional $`\varphi \mapsto \int \varphi(u)` on the dual-density tests, integrating the density
+$`x \mapsto \varphi(x)(u(x))`. This is the bundle analogue of Mathlib's {name}`Distribution.ofFun`,
+and follows its convention of being zero when the input is not locally integrable. -/
 def ofSection (u : (x : M) → W x) : BundleDistribution I M G W :=
   if hu : LocallyIntegrableSection I G u then
     -- Keep the compact-convergence type on this branch so `rw` can reduce the conditional
@@ -326,7 +336,7 @@ theorem ofSection_eq_zero_of_not_locallyIntegrableSection
   dite_eq_right hu
 
 /-- The distributional section of a section only depends on its readings almost everywhere where
-they are defined: the analogue of Mathlib's `Distribution.ofFun_congr_ae`. -/
+they are defined: the analogue of Mathlib's {name}`Distribution.ofFun_congr_ae`. -/
 theorem ofSection_congr_ae {v : (x : M) → W x}
     (h : ∀ α, FirstJetBundle.localRep I G u α =ᵐ[(Module.finBasis ℝ E).addHaar.restrict
       ((extChartAt I α).target ∩ (extChartAt I α).symm ⁻¹' (trivializationAt G W α).baseSet)]

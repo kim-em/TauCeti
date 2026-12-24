@@ -7,22 +7,28 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections as maps into the total space
 
-A `C^n` section `s` of a vector bundle `V → M` is the same as its graph `x ↦ (x, s x)`, a `C^n`
-map `M → TotalSpace F V` (`ContMDiffSection.toContMDiffMap`). In this form sections are points of
-a space of `C^n` maps, so that topologies on maps, such as the weak Whitney topology, apply to
-them; the zero section of the bundle is `(0 : Cₛ^n⟮I; F, V⟯).toContMDiffMap`.
+A $`C^n` section $`s` of a vector bundle $`V \to M` is the same as its graph $`x \mapsto (x, s x)`,
+a $`C^n` map {forward_lean (ns := Bundle)}`M → TotalSpace F V`
+({forward}`ContMDiffSection.toContMDiffMap`). In this form sections are points of a space of $`C^n`
+maps, so that topologies on maps, such as the weak Whitney topology, apply to them; the zero section
+{name}`Bundle.zeroSection` of the bundle is the graph of the zero section $`0` of
+{name}`ContMDiffSection`.
 
 ## Main declarations
 
-* `ContMDiffSection.toContMDiffMap`: a `C^n` section as a `C^n` map into the total space.
-* `ContMDiffSection.toContMDiffMap_injective`: a section is determined by its graph.
-* `ContMDiffSection.toContMDiffMap_zero_apply`: the graph of the zero section is the zero section
-  of the bundle.
-* `ContMDiffMap.totalSpaceProj`: the bundle projection `TotalSpace F V → M`, as a `C^n` map.
+* {forward}`ContMDiffSection.toContMDiffMap`: a $`C^n` section as a $`C^n` map into the total space.
+* {forward}`ContMDiffSection.toContMDiffMap_injective`: a section is determined by its graph.
+* {forward}`ContMDiffSection.toContMDiffMap_zero_apply`: the graph of the zero section is the zero
+  section of the bundle.
+* {forward}`ContMDiffMap.totalSpaceProj`: the bundle projection
+  {forward_lean (ns := Bundle)}`TotalSpace F V → M`, as a $`C^n` map.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x : M, TopologicalSpace (V x)]
   [FiberBundle F V]
 
-/-- A `C^n` section `s` of a vector bundle, as the `C^n` map `x ↦ (x, s x)` into the total
-space. -/
+/-- A $`C^n` section {lean}`s` of a vector bundle, as the $`C^n` map $`x \mapsto (x, s x)` into the
+total space. -/
 def toContMDiffMap (s : Cₛ^n⟮I; F, V⟯) : C^n⟮I, M; I.prod 𝓘(𝕜, F), TotalSpace F V⟯ :=
   ⟨fun x ↦ TotalSpace.mk' F x (s x), s.contMDiff⟩
 
@@ -49,7 +55,7 @@ theorem toContMDiffMap_apply (s : Cₛ^n⟮I; F, V⟯) (x : M) :
     s.toContMDiffMap x = TotalSpace.mk' F x (s x) :=
   (rfl)
 
-/-- A `C^n` section is determined by its graph. -/
+/-- A $`C^n` section is determined by its graph. -/
 theorem toContMDiffMap_injective :
     Function.Injective (toContMDiffMap : Cₛ^n⟮I; F, V⟯ → _) :=
   fun _ _ h ↦ ContMDiffSection.ext fun x ↦ TotalSpace.mk_inj.1 (DFunLike.congr_fun h x)
@@ -58,7 +64,7 @@ theorem toContMDiffMap_injective :
 theorem toContMDiffMap_inj {s t : Cₛ^n⟮I; F, V⟯} : s.toContMDiffMap = t.toContMDiffMap ↔ s = t :=
   toContMDiffMap_injective.eq_iff
 
-/-- The graph of the zero section is the zero section `Bundle.zeroSection` of the bundle. -/
+/-- The graph of the zero section is the zero section {name}`Bundle.zeroSection` of the bundle. -/
 theorem toContMDiffMap_zero_apply [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)]
     [VectorBundle 𝕜 F V] (x : M) :
     (0 : Cₛ^n⟮I; F, V⟯).toContMDiffMap x = zeroSection F V x :=
@@ -75,7 +81,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x : M, TopologicalSpace (V x)]
   [FiberBundle F V]
 
-/-- The projection `TotalSpace F V → M` of a fibre bundle, as a `C^n` map. -/
+/-- The projection {lean}`TotalSpace F V → M` of a fibre bundle, as a $`C^n` map. -/
 def totalSpaceProj : C^n⟮I.prod 𝓘(𝕜, F), TotalSpace F V; I, M⟯ :=
   ⟨TotalSpace.proj, Bundle.contMDiff_proj V⟩
 

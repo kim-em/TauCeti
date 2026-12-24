@@ -10,107 +10,119 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Projected
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.UnitSection
 import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projected connection on the complex line of a unit section
 
-Let `V` be a real vector bundle with fibre inner products and a field `J` of skew-adjoint complex
-structures, so that `V` is a Hermitian bundle with multiplication by `i` given by `J`, and let `u`
-be a section of unit vectors. The orthogonal projection onto the complex line `ℂ u = ℝ u ⊕ ℝ J u`
-is
+Let $`V` be a real vector bundle with fibre inner products and a field $`J` of skew-adjoint complex
+structures, so that $`V` is a Hermitian bundle with multiplication by $`i` given by $`J`, and let
+$`u` be a section of unit vectors. The orthogonal projection onto the complex line
+$`\mathbb{C} u = \mathbb{R} u \oplus \mathbb{R} J u` is
 
-`P s = ⟪u, s⟫ u + ⟪J u, s⟫ J u`.
+$`P(s) = \langle u, s \rangle u + \langle J u, s \rangle J u`.
 
-For a connection `∇`, the projected connection `∇ᴾ` (`CovariantDerivative.projected`) restricts
-to a connection on this line. This file computes it in the frame `(u, J u)`. If `∇` is metric
-and `∇ (J u) = J ∇u`, then
+For a connection $`\nabla`, the projected connection $`\nabla^P`
+({name}`CovariantDerivative.projected`) restricts to a connection on this line. This file computes
+it in the frame $`(u, J u)`. If $`\nabla` is metric and $`\nabla (J u) = J \nabla u`, then
 
-`∇ᴾ u = θ ⊗ J u`,   `∇ᴾ (J u) = -θ ⊗ u`
+$`\nabla^P u = \theta \otimes J u`,   $`\nabla^P (J u) = -\theta \otimes u`
 
-(`CovariantDerivative.projected_apply_self_of_apply_eq_inner_smul_add`,
-`CovariantDerivative.projected_apply_apply_self_of_apply_eq_inner_smul_add`), where
-`θ(v) = ⟪J u, ∇_v u⟫` is the phase form of `u` (`CovariantDerivative.phaseForm`). Hence, writing a
-section of the line as `α u` with `α = f + i g`, that is `f u + g J u`,
+({forward}`CovariantDerivative.projected_apply_self_of_apply_eq_inner_smul_add`,
+{forward}`CovariantDerivative.projected_apply_apply_self_of_apply_eq_inner_smul_add`), where
+$`\theta(v) = \langle J u, \nabla_v u \rangle` is the phase form of $`u`
+({name}`CovariantDerivative.phaseForm`). Hence, writing a section of the line as $`\alpha u` with
+$`\alpha = f + i g`, that is $`f u + g J u`,
 
-`∇ᴾ_v (f u + g J u) = (df(v) - g θ(v)) u + (dg(v) + f θ(v)) J u`
+$`\nabla^P_v (f u + g J u) = (df(v) - g \theta(v)) u + (dg(v) + f \theta(v)) J u`
 
-(`CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`): in the frame `u`
-the line carries the connection `d + i θ`, and `∇ᴾ (α u) = (dα + i θ α) u`. In particular
-`|∇ᴾ_v (α u)| = |dα(v) + i θ(v) α|`
-(`CovariantDerivative.norm_projected_smul_add_smul_apply_sq_of_apply_eq_inner_smul_add`), and the
-Hilbert–Schmidt norm of `∇ᴾ (α u)` is that of `dα + i θ α`
-(`CovariantDerivative.innerCovariantDerivative_projected_smul_add_smul_of_apply_eq_inner_smul_add`).
+({forward}`CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`): in the
+frame $`u` the line carries the connection $`d + i \theta`, and
+$`\nabla^P (\alpha u) = (d\alpha + i \theta \alpha) u`. In particular
+$`|\nabla^P_v (\alpha u)| = |d\alpha(v) + i \theta(v) \alpha|`
+({forward}`CovariantDerivative.norm_projected_smul_add_smul_apply_sq_of_apply_eq_inner_smul_add`),
+and the Hilbert–Schmidt norm of $`\nabla^P (\alpha u)` is that of $`d\alpha + i \theta \alpha`
+({forward}`CovariantDerivative.innerCovariantDerivative_projected_smul_add_smul_of_apply_eq_inner_smul_add`).
 
-**Taubes's canonical connection.** In Taubes's analysis of the Seiberg–Witten equations on a
-symplectic four-manifold, `u = u₀` is the canonical spinor spanning the trivial summand of
-`W⁺ = ℂ ⊕ K⁻¹`, and a solution is written `ψ = α u₀ + β`; its two components satisfy a coupled
-system for the projected connection
-(`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`). The canonical connection
-`A₀` is the connection adapted to `u₀` (`CovariantDerivative.unitSectionConnection`), whose phase
-form vanishes. So the projected connection of the canonical connection makes `u₀` and `J u₀`
-parallel (`CovariantDerivative.projected_unitSectionConnection_apply_self_eq_zero`,
-`CovariantDerivative.projected_unitSectionConnection_apply_apply_self_eq_zero`): on the canonical
-line, `A₀` is the trivial connection in the frame `u₀`. For the spin connection of `A₀ + 2 i b`,
-the twist `∇' + b ⊗ J` of the adapted connection `∇'`, the phase form of `u₀` is `b`, so that
-`∇ᴾ u₀ = b ⊗ J u₀` and `∇ᴾ (J u₀) = -b ⊗ u₀`
-(`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_self`,
-`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_apply_self`), and
+*Taubes's canonical connection.* In Taubes's analysis of the Seiberg–Witten equations on a
+symplectic four-manifold, $`u = u_0` is the canonical spinor spanning the trivial summand of
+$`W^+ = \mathbb{C} \oplus K^{-1}`, and a solution is written $`\psi = \alpha u_0 + \beta`; its two
+components satisfy a coupled system for the projected connection
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.System")}`TauCeti.SeibergWitten.roughLaplacian_projected_sub_smul_eq_canonical`).
+The canonical connection $`A_0` is the connection adapted to $`u_0`
+({name}`CovariantDerivative.unitSectionConnection`), whose phase form vanishes. So the projected
+connection of the canonical connection makes $`u_0` and $`J u_0` parallel
+({forward}`CovariantDerivative.projected_unitSectionConnection_apply_self_eq_zero`,
+{forward}`CovariantDerivative.projected_unitSectionConnection_apply_apply_self_eq_zero`): on the
+canonical line, $`A_0` is the trivial connection in the frame $`u_0`. For the spin connection of
+$`A_0 + 2 i b`, the twist $`\nabla' + b \otimes J` of the adapted connection $`\nabla'`, the phase
+form of $`u_0` is $`b`, so that $`\nabla^P u_0 = b \otimes J u_0` and
+$`\nabla^P (J u_0) = -b \otimes u_0`
+({forward}`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_self`,
+{forward}`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_apply_self`), and
 
-`∇ᴾ (α u₀) = (dα + i b α) u₀ = (∇_b α) u₀`
+$`\nabla^P (\alpha u_0) = (d\alpha + i b \alpha) u_0 = (\nabla_b \alpha) u_0`
 
-(`CovariantDerivative.projected_addOneForm_unitSectionConnection_smul_add_smul_apply`): the
-canonical component of the projected connection is the covariant derivative `∇_a α` of the
-coefficient `α`, for the connection `a = i b` on the twisting line, the form in which Taubes
-states his bounds. For the canonical connection itself the projected rough Laplacian on the
+({forward}`CovariantDerivative.projected_addOneForm_unitSectionConnection_smul_add_smul_apply`): the
+canonical component of the projected connection is the covariant derivative $`\nabla_a \alpha` of
+the coefficient $`\alpha`, for the connection $`a = i b` on the twisting line, the form in which
+Taubes states his bounds. For the canonical connection itself the projected rough Laplacian on the
 canonical line is the scalar Laplacian of the coefficients,
-`∇ᴾ*∇ᴾ (f u₀ + g J u₀) = -(Δ f) u₀ - (Δ g) J u₀`
-(`CovariantDerivative.roughLaplacian_projected_unitSectionConnection_smul_add_smul`), with the
-Laplace–Beltrami operator `Δ = div ∘ grad`. For the spin connection of `A₀ + 2 i b` it is the
-magnetic Laplacian of the coefficient, which turns the equation of the canonical component of
-Taubes's projected system into a scalar equation for `α`.
+$`(\nabla^P)^* \nabla^P (f u_0 + g J u_0) = -(\Delta f) u_0 - (\Delta g) J u_0`
+({forward}`CovariantDerivative.roughLaplacian_projected_unitSectionConnection_smul_add_smul`), with
+the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}`. For the spin
+connection of $`A_0 + 2 i b` it is the magnetic Laplacian of the coefficient, which turns the
+equation of the canonical component of Taubes's projected system into a scalar equation for
+$`\alpha`.
 
-**The magnetic Laplacian.** For the twisted connection `∇'' = ∇' + b ⊗ J`, the frame rotates along
-the metric dual `b♯` of `b`: `∇''ᴾ_v u₀ = b(v) J u₀` and `∇''ᴾ_v (J u₀) = -b(v) u₀`. The rough
-Laplacian of such a rotating pair is `‖b♯‖² u₀ - (div b♯) J u₀`
-(`CovariantDerivative.roughLaplacian_eq_of_apply_eq_inner_smul`, a case of
-`CovariantDerivative.roughLaplacian_eq_neg_divergence_smul_sub_of_apply_eq_inner_smul`), and with
-the Leibniz rule this gives the projected rough Laplacian on the canonical line,
+*The magnetic Laplacian.* For the twisted connection $`\nabla'' = \nabla' + b \otimes J`, the frame
+rotates along the metric dual $`b^\sharp` of $`b`: $`{\nabla''}^P_v u_0 = b(v) J u_0` and
+$`{\nabla''}^P_v (J u_0) = -b(v) u_0`. The rough Laplacian of such a rotating pair is
+$`\|b^\sharp\|^2 u_0 - (\operatorname{div} b^\sharp) J u_0`
+({name}`CovariantDerivative.roughLaplacian_eq_of_apply_eq_inner_smul`, a case of
+{name}`CovariantDerivative.roughLaplacian_eq_neg_divergence_smul_sub_of_apply_eq_inner_smul`), and
+with the Leibniz rule this gives the projected rough Laplacian on the canonical line,
 
-`∇''ᴾ*∇''ᴾ (f u₀ + g J u₀) = (-Δ f + 2 dg(b♯) + (div b♯) g + |b♯|² f) u₀`
-`  + (-Δ g - 2 df(b♯) - (div b♯) f + |b♯|² g) J u₀`
+$`({\nabla''}^P)^* {\nabla''}^P (f u_0 + g J u_0) = (-\Delta f + 2\, dg(b^\sharp) + (\operatorname{div} b^\sharp) g + |b^\sharp|^2 f) u_0`
+$`{} + (-\Delta g - 2\, df(b^\sharp) - (\operatorname{div} b^\sharp) f + |b^\sharp|^2 g) J u_0`
 
-(`CovariantDerivative.roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul`,
-which needs only a `C¹` metric on the tangent bundle). In complex notation
-`∇''ᴾ*∇''ᴾ (α u₀) = (∇_b*∇_b α) u₀`, where
-`∇_b*∇_b α = -Δ α - 2 i dα(b♯) - i (div b♯) α + |b♯|² α` is the magnetic Laplacian of the
-connection `∇_b = d + i b` on the coefficient. So on the canonical line the projected rough
-Laplacian of the twisted connection is a scalar operator on the coefficient `α`, the form in which
-Taubes uses the canonical component of the projected equations.
+({forward}`CovariantDerivative.roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul`,
+which needs only a $`C^1` metric on the tangent bundle). In complex notation
+$`({\nabla''}^P)^* {\nabla''}^P (\alpha u_0) = (\nabla_b^* \nabla_b \alpha) u_0`, where
+$`\nabla_b^* \nabla_b \alpha = -\Delta \alpha - 2 i\, d\alpha(b^\sharp) - i (\operatorname{div} b^\sharp) \alpha + |b^\sharp|^2 \alpha`
+is the magnetic Laplacian of the connection $`\nabla_b = d + i b` on the coefficient. So on the
+canonical line the projected rough Laplacian of the twisted connection is a scalar operator on the
+coefficient $`\alpha`, the form in which Taubes uses the canonical component of the projected
+equations.
 
 ## Main results
 
-* `CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`: the projected
-  connection on `ℂ u` is `d + i θ` in the frame `u`.
-* `CovariantDerivative.innerCovariantDerivative_projected_smul_add_smul_of_apply_eq_inner_smul_add`:
+* {forward}`CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`: the
+  projected connection on $`\mathbb{C} u` is $`d + i \theta` in the frame $`u`.
+* {forward}`CovariantDerivative.innerCovariantDerivative_projected_smul_add_smul_of_apply_eq_inner_smul_add`:
   its Hilbert–Schmidt norm.
-* `CovariantDerivative.projected_unitSectionConnection_apply_self_eq_zero`: the projected
-  connection of the adapted connection makes `u` parallel.
-* `CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_self`,
-  `CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_apply_self`: for the
-  adapted connection twisted by `b ⊗ J`, `∇ᴾ u = b ⊗ J u` and `∇ᴾ (J u) = -b ⊗ u`.
-* `CovariantDerivative.projected_addOneForm_unitSectionConnection_smul_add_smul_apply`: for the
-  adapted connection twisted by `b ⊗ J`, the projected connection on `ℂ u` is `d + i b`.
-* `CovariantDerivative.roughLaplacian_projected_unitSectionConnection_smul_add_smul`: the projected
-  rough Laplacian of the adapted connection on `ℂ u` is the scalar Laplacian.
-* `CovariantDerivative.roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul`:
-  for the adapted connection twisted by `b ⊗ J`, the projected rough Laplacian on `ℂ u` is the
-  magnetic Laplacian of `d + i b` on the coefficients.
+* {forward}`CovariantDerivative.projected_unitSectionConnection_apply_self_eq_zero`: the projected
+  connection of the adapted connection makes $`u` parallel.
+* {forward}`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_self`,
+  {forward}`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_apply_self`: for
+  the adapted connection twisted by $`b \otimes J`, $`\nabla^P u = b \otimes J u` and
+  $`\nabla^P (J u) = -b \otimes u`.
+* {forward}`CovariantDerivative.projected_addOneForm_unitSectionConnection_smul_add_smul_apply`: for
+  the adapted connection twisted by $`b \otimes J`, the projected connection on $`\mathbb{C} u` is
+  $`d + i b`.
+* {forward}`CovariantDerivative.roughLaplacian_projected_unitSectionConnection_smul_add_smul`: the
+  projected rough Laplacian of the adapted connection on $`\mathbb{C} u` is the scalar Laplacian.
+* {forward}`CovariantDerivative.roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul`:
+  for the adapted connection twisted by $`b \otimes J`, the projected rough Laplacian on
+  $`\mathbb{C} u` is the magnetic Laplacian of $`d + i b` on the coefficients.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, §1(c)–(d) and §2.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Interscience,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Interscience,
   1969, Chapter VII, §1 (connections induced on subbundles).
 -/
 
@@ -133,23 +145,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J P : Π x : M, V x →L[ℝ] V x} {u : Π x : M, V x}
 
 omit [TopologicalSpace M] in
-/-- A skew-adjoint complex structure `J` keeps a section `u` of unit vectors of unit length. -/
+/-- A skew-adjoint complex structure {lean}`J` keeps a section {lean}`u` of unit vectors of unit
+length. -/
 private theorem norm_apply_self_eq_one
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1) (x : M) :
     ‖J x (u x)‖ = 1 := by
   rw [TauCeti.norm_apply_of_skew_of_sq_neg_id (hJ x) (hJJ x), hu₁]
 
-/-! ### The projected connection in the frame `(u, J u)` -/
+/-! ### The projected connection in the frame $`(u, J u)` -/
 
 section FirstOrder
 
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V]
   {cov : _root_.CovariantDerivative I F V} {x : M}
 
-/-- **The projected connection on a unit section.** If `∇` is metric and `P` is the projection
-onto the complex line `ℂ u` of a section `u` of unit vectors, then `∇ᴾ_v u = θ(v) J u`, where
-`θ(v) = ⟪J u, ∇_v u⟫` is the phase form of `u`. -/
+/-- *The projected connection on a unit section.* If $`\nabla` is metric and {lean}`P` is the
+projection onto the complex line $`\mathbb{C} u` of a section {lean}`u` of unit vectors, then
+$`\nabla^P_v u = \theta(v) J u`, where $`\theta(v) = \langle J u, \nabla_v u \rangle` is the phase
+form of {lean}`u`. -/
 theorem projected_apply_self_of_apply_eq_inner_smul_add (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b)) (hu₁ : ∀ y, ‖u y‖ = 1)
     (hP : ∀ y (s : V y), P y s = inner ℝ (u y) s • u y + inner ℝ (J y (u y)) s • J y (u y))
@@ -167,9 +181,10 @@ theorem projected_apply_self_of_apply_eq_inner_smul_add (hcov : cov.IsMetricComp
   rw [cov.projected_apply_of_apply_eq_self hPu hPd hu v, hP, h₀, phaseForm_apply, zero_smul,
     zero_add]
 
-/-- **The projected connection on `J u`.** If `∇` is metric, `∇ (J u) = J ∇u` at `x` and `P` is
-the projection onto the complex line `ℂ u` of a section `u` of unit vectors, then
-`∇ᴾ_v (J u) = -θ(v) u`, where `θ(v) = ⟪J u, ∇_v u⟫` is the phase form of `u`. -/
+/-- *The projected connection on $`J u`.* If $`\nabla` is metric, $`\nabla (J u) = J \nabla u` at
+{lean}`x` and {lean}`P` is the projection onto the complex line $`\mathbb{C} u` of a section
+{lean}`u` of unit vectors, then $`\nabla^P_v (J u) = -\theta(v) u`, where
+$`\theta(v) = \langle J u, \nabla_v u \rangle` is the phase form of {lean}`u`. -/
 theorem projected_apply_apply_self_of_apply_eq_inner_smul_add (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1)
@@ -192,15 +207,16 @@ theorem projected_apply_apply_self_of_apply_eq_inner_smul_add (hcov : cov.IsMetr
     hJ x (u x) (cov u x v)]
   simp
 
-/-- **The projected connection on the line of a unit section.** If `∇` is metric,
-`∇ (J u) = J ∇u` at `x` and `P` is the projection onto the complex line `ℂ u` of a section `u` of
-unit vectors, then for functions `f`, `g` differentiable at `x`,
+/-- *The projected connection on the line of a unit section.* If $`\nabla` is metric,
+$`\nabla (J u) = J \nabla u` at {lean}`x` and {lean}`P` is the projection onto the complex line
+$`\mathbb{C} u` of a section {lean}`u` of unit vectors, then for functions {lean}`f`, {lean}`g`
+differentiable at {lean}`x`,
 
-`∇ᴾ_v (f u + g J u) = (df(v) - g θ(v)) u + (dg(v) + f θ(v)) J u`,
+$`\nabla^P_v (f u + g J u) = (df(v) - g \theta(v)) u + (dg(v) + f \theta(v)) J u`,
 
-where `θ(v) = ⟪J u, ∇_v u⟫` is the phase form of `u`. In complex notation, with `α = f + i g`,
-this is `∇ᴾ (α u) = (dα + i θ α) u`: in the frame `u` the projected connection on `ℂ u` is
-`d + i θ`. -/
+where $`\theta(v) = \langle J u, \nabla_v u \rangle` is the phase form of {lean}`u`. In complex
+notation, with $`\alpha = f + i g`, this is $`\nabla^P (\alpha u) = (d\alpha + i \theta \alpha) u`:
+in the frame {lean}`u` the projected connection on $`\mathbb{C} u` is $`d + i \theta`. -/
 theorem projected_smul_add_smul_apply_of_apply_eq_inner_smul_add (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1)
@@ -221,10 +237,10 @@ theorem projected_smul_add_smul_apply_of_apply_eq_inner_smul_add (hcov : cov.IsM
     projected_apply_apply_self_of_apply_eq_inner_smul_add hcov hJ hJJ hu₁ hP hPd hu hJu hcomm]
   module
 
-/-- **The norm of the projected connection on the line of a unit section.** Under the
-hypotheses of `CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`,
-`|∇ᴾ_v (f u + g J u)|² = (df(v) - g θ(v))² + (dg(v) + f θ(v))²`, that is
-`|∇ᴾ_v (α u)| = |dα(v) + i θ(v) α|` for `α = f + i g`. -/
+/-- *The norm of the projected connection on the line of a unit section.* Under the
+hypotheses of {name}`CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`,
+$`|\nabla^P_v (f u + g J u)|^2 = (df(v) - g \theta(v))^2 + (dg(v) + f \theta(v))^2`, that is
+$`|\nabla^P_v (\alpha u)| = |d\alpha(v) + i \theta(v) \alpha|` for $`\alpha = f + i g`. -/
 theorem norm_projected_smul_add_smul_apply_sq_of_apply_eq_inner_smul_add
     (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
@@ -248,11 +264,11 @@ theorem norm_projected_smul_add_smul_apply_sq_of_apply_eq_inner_smul_add
     real_inner_comm (u x) (J x (u x)), hJu₁, hu₁']
   ring
 
-/-- **The Hilbert–Schmidt norm of the projected connection on the line of a unit section.** Under
-the hypotheses of `CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`,
-in every orthonormal basis `eᵢ` of the tangent space,
-`|∇ᴾ (f u + g J u)|² = ∑ᵢ ((df(eᵢ) - g θ(eᵢ))² + (dg(eᵢ) + f θ(eᵢ))²)`, the squared
-Hilbert–Schmidt norm of `dα + i θ α` for `α = f + i g`. -/
+/-- *The Hilbert–Schmidt norm of the projected connection on the line of a unit section.* Under the
+hypotheses of {name}`CovariantDerivative.projected_smul_add_smul_apply_of_apply_eq_inner_smul_add`,
+in every orthonormal basis $`e_i` of the tangent space,
+$`|\nabla^P (f u + g J u)|^2 = \sum_i ((df(e_i) - g \theta(e_i))^2 + (dg(e_i) + f \theta(e_i))^2)`,
+the squared Hilbert–Schmidt norm of $`d\alpha + i \theta \alpha` for $`\alpha = f + i g`. -/
 theorem innerCovariantDerivative_projected_smul_add_smul_of_apply_eq_inner_smul_add
     [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
     (hcov : cov.IsMetricCompatible)
@@ -284,11 +300,11 @@ section Adapted
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V]
   {cov : _root_.CovariantDerivative I F V} {x : M}
 
-/-- **The adapted connection makes `u` parallel on its line.** For the connection `∇'` adapted to
-a section `u` of unit vectors (`CovariantDerivative.unitSectionConnection`) of a metric connection
-`∇`, the projected connection of the projection onto `ℂ u` has `∇'ᴾ u = 0`. For Taubes's
-canonical spinor `u₀` this says that `u₀` is parallel on the canonical line for the canonical
-connection `A₀`. -/
+/-- *The adapted connection makes {lean}`u` parallel on its line.* For the connection $`\nabla'`
+adapted to a section {lean}`u` of unit vectors ({name}`CovariantDerivative.unitSectionConnection`)
+of a metric connection $`\nabla`, the projected connection of the projection onto $`\mathbb{C} u`
+has $`{\nabla'}^P u = 0`. For Taubes's canonical spinor $`u_0` this says that $`u_0` is parallel on
+the canonical line for the canonical connection $`A_0`. -/
 theorem projected_unitSectionConnection_apply_self_eq_zero (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1)
@@ -302,9 +318,10 @@ theorem projected_unitSectionConnection_apply_self_eq_zero (hcov : cov.IsMetricC
     hP hPd hu, cov.phaseForm_unitSectionConnection J u (norm_apply_self_eq_one hJ hJJ hu₁ x)]
   simp
 
-/-- **The adapted connection makes `J u` parallel on the line of `u`.** For the connection `∇'`
-adapted to a section `u` of unit vectors of a metric connection `∇` with `∇ (J u) = J ∇u` at `x`,
-the projected connection of the projection onto `ℂ u` has `∇'ᴾ (J u) = 0`. -/
+/-- *The adapted connection makes $`J u` parallel on the line of {lean}`u`.* For the connection
+$`\nabla'` adapted to a section {lean}`u` of unit vectors of a metric connection $`\nabla` with
+$`\nabla (J u) = J \nabla u` at {lean}`x`, the projected connection of the projection onto
+$`\mathbb{C} u` has $`{\nabla'}^P (J u) = 0`. -/
 theorem projected_unitSectionConnection_apply_apply_self_eq_zero (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1)
@@ -320,9 +337,10 @@ theorem projected_unitSectionConnection_apply_apply_self_eq_zero (hcov : cov.IsM
     cov.phaseForm_unitSectionConnection J u (norm_apply_self_eq_one hJ hJJ hu₁ x)]
   simp
 
-/-- **The twisted adapted connection on a unit section.** Let `∇'` be the connection adapted to a
-section `u` of unit vectors of a metric connection `∇`, and `∇'' = ∇' + b ⊗ J` its twist by a real
-one-form `b`. Then the projected connection of `∇''` on the line `ℂ u` has `∇''ᴾ_v u = b(v) J u`. -/
+/-- *The twisted adapted connection on a unit section.* Let $`\nabla'` be the connection adapted to
+a section {lean}`u` of unit vectors of a metric connection $`\nabla`, and
+$`\nabla'' = \nabla' + b \otimes J` its twist by a real one-form {lean}`b`. Then the projected
+connection of $`\nabla''` on the line $`\mathbb{C} u` has $`{\nabla''}^P_v u = b(v) J u`. -/
 theorem projected_addOneForm_unitSectionConnection_apply_self (hcov : cov.IsMetricCompatible)
     (b : SmoothForm I M ℝ 1) (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
     (hJJ : ∀ y (a : V y), J y (J y a) = -a) (hu₁ : ∀ y, ‖u y‖ = 1)
@@ -337,9 +355,9 @@ theorem projected_addOneForm_unitSectionConnection_apply_self (hcov : cov.IsMetr
     cov.phaseForm_addOneForm_smulRightOneForm_unitSectionConnection J u b
       (norm_apply_self_eq_one hJ hJJ hu₁ x)]
 
-/-- **The twisted adapted connection on `J u`.** Under the hypotheses of
-`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_self`, if moreover
-`∇ (J u) = J ∇u` at `x`, then `∇''ᴾ_v (J u) = -b(v) u`. -/
+/-- *The twisted adapted connection on $`J u`.* Under the hypotheses of
+{name}`CovariantDerivative.projected_addOneForm_unitSectionConnection_apply_self`, if moreover
+$`\nabla (J u) = J \nabla u` at {lean}`x`, then $`{\nabla''}^P_v (J u) = -b(v) u`. -/
 theorem projected_addOneForm_unitSectionConnection_apply_apply_self
     (hcov : cov.IsMetricCompatible) (b : SmoothForm I M ℝ 1)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
@@ -359,15 +377,17 @@ theorem projected_addOneForm_unitSectionConnection_apply_apply_self
     cov.phaseForm_addOneForm_smulRightOneForm_unitSectionConnection J u b
       (norm_apply_self_eq_one hJ hJJ hu₁ x)]
 
-/-- **Taubes's projected connection on the canonical line.** Let `∇'` be the connection adapted
-to a section `u` of unit vectors of a metric connection `∇` with `∇ (J u) = J ∇u` at `x`, and
-`∇'' = ∇' + b ⊗ J` its twist by a real one-form `b`, the spin connection of `A₀ + 2 i b` when `∇'`
-is that of Taubes's canonical connection `A₀`. Then the projected connection of `∇''` on the line
-`ℂ u` is `d + i b` in the frame `u`:
+/-- *Taubes's projected connection on the canonical line.* Let $`\nabla'` be the connection adapted
+to a section {lean}`u` of unit vectors of a metric connection $`\nabla` with
+$`\nabla (J u) = J \nabla u` at {lean}`x`, and $`\nabla'' = \nabla' + b \otimes J` its twist by a
+real one-form {lean}`b`, the spin connection of $`A_0 + 2 i b` when $`\nabla'` is that of Taubes's
+canonical connection $`A_0`. Then the projected connection of $`\nabla''` on the line
+$`\mathbb{C} u` is $`d + i b` in the frame {lean}`u`:
 
-`∇''ᴾ_v (f u + g J u) = (df(v) - g b(v)) u + (dg(v) + f b(v)) J u`,
+$`{\nabla''}^P_v (f u + g J u) = (df(v) - g b(v)) u + (dg(v) + f b(v)) J u`,
 
-that is `∇''ᴾ (α u) = (∇_b α) u` with `∇_b α = dα + i b α` and `α = f + i g`. -/
+that is $`{\nabla''}^P (\alpha u) = (\nabla_b \alpha) u` with
+$`\nabla_b \alpha = d\alpha + i b \alpha` and $`\alpha = f + i g`. -/
 theorem projected_addOneForm_unitSectionConnection_smul_add_smul_apply
     (hcov : cov.IsMetricCompatible) (b : SmoothForm I M ℝ 1)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
@@ -401,16 +421,18 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [ContMDiffVe
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   {cov : _root_.CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]
 
-/-- **The projected rough Laplacian of the adapted connection on the line of a unit section.** Let
-`∇'` be the connection adapted to a smooth section `u` of unit vectors of a smooth metric
-connection `∇` with `∇ (J u) = J ∇u`, and `P` the projection onto `ℂ u`. Since `∇'ᴾ` makes `u` and
-`J u` parallel, its rough Laplacian, for the Levi-Civita connection, on a section of `ℂ u` is the
-scalar Laplacian of the coefficients:
+/-- *The projected rough Laplacian of the adapted connection on the line of a unit section.* Let
+$`\nabla'` be the connection adapted to a smooth section {lean}`u` of unit vectors of a smooth
+metric connection $`\nabla` with $`\nabla (J u) = J \nabla u`, and {lean}`P` the projection onto
+$`\mathbb{C} u`. Since $`{\nabla'}^P` makes {lean}`u` and $`J u` parallel, its rough Laplacian, for
+the Levi-Civita connection, on a section of $`\mathbb{C} u` is the scalar Laplacian of the
+coefficients:
 
-`∇'ᴾ*∇'ᴾ (f u + g J u) = -(Δ f) u - (Δ g) J u`,
+$`({\nabla'}^P)^* {\nabla'}^P (f u + g J u) = -(\Delta f) u - (\Delta g) J u`,
 
-with the Laplace–Beltrami operator `Δ = div ∘ grad`. For Taubes's canonical spinor `u₀` and
-canonical connection `A₀`, this is `∇ᴾ*∇ᴾ (α u₀) = -(Δ α) u₀`. -/
+with the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}`. For
+Taubes's canonical spinor $`u_0` and canonical connection $`A_0`, this is
+$`(\nabla^P)^* \nabla^P (\alpha u_0) = -(\Delta \alpha) u_0`. -/
 theorem roughLaplacian_projected_unitSectionConnection_smul_add_smul
     (hcov : cov.IsMetricCompatible)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))
@@ -445,20 +467,24 @@ theorem roughLaplacian_projected_unitSectionConnection_smul_add_smul
   simp only [Pi.zero_apply, smul_zero, zero_apply, sub_zero, zero_sub]
   module
 
-/-- **Taubes's magnetic Laplacian on the canonical line.** Let `∇'` be the connection adapted to
-a smooth section `u` of unit vectors of a smooth metric connection `∇` with `∇ (J u) = J ∇u`,
-`∇'' = ∇' + b ⊗ J` its twist by a smooth real one-form `b`, the spin connection of `A₀ + 2 i b`
-when `∇'` is that of Taubes's canonical connection `A₀`, and `P` the projection onto `ℂ u`. With
-`b♯` the metric dual of `b`, the rough Laplacian of the projected connection, for the
-Levi-Civita connection of a `C¹` metric, is
+/-- *Taubes's magnetic Laplacian on the canonical line.* Let $`\nabla'` be the connection adapted to
+a smooth section {lean}`u` of unit vectors of a smooth metric connection $`\nabla` with
+$`\nabla (J u) = J \nabla u`, $`\nabla'' = \nabla' + b \otimes J` its twist by a smooth real
+one-form {lean}`b`, the spin connection of $`A_0 + 2 i b` when $`\nabla'` is that of Taubes's
+canonical connection $`A_0`, and {lean}`P` the projection onto $`\mathbb{C} u`. With $`b^\sharp` the
+metric dual of {lean}`b`, the rough Laplacian of the projected connection, for the Levi-Civita
+connection of a $`C^1` metric, is
 
-`∇''ᴾ*∇''ᴾ (f u + g J u) = (-Δ f + 2 dg(b♯) + (div b♯) g + |b♯|² f) u`
-`  + (-Δ g - 2 df(b♯) - (div b♯) f + |b♯|² g) J u`,
+$`({\nabla''}^P)^* {\nabla''}^P (f u + g J u) = (-\Delta f + 2\, dg(b^\sharp) + (\operatorname{div} b^\sharp) g + |b^\sharp|^2 f) u`
+$`{} + (-\Delta g - 2\, df(b^\sharp) - (\operatorname{div} b^\sharp) f + |b^\sharp|^2 g) J u`,
 
-with the Laplace–Beltrami operator `Δ = div ∘ grad`. In complex notation, with `α = f + i g`,
-this is `∇''ᴾ*∇''ᴾ (α u) = (∇_b*∇_b α) u` for the magnetic Laplacian
-`∇_b*∇_b α = -Δ α - 2 i dα(b♯) - i (div b♯) α + |b♯|² α` of the connection `∇_b = d + i b` on the
-coefficient, the operator of Taubes's equation for the coefficient `α` of a solution. -/
+with the Laplace–Beltrami operator $`\Delta = \operatorname{div} \circ \operatorname{grad}`. In
+complex notation, with $`\alpha = f + i g`, this is
+$`({\nabla''}^P)^* {\nabla''}^P (\alpha u) = (\nabla_b^* \nabla_b \alpha) u` for the magnetic
+Laplacian
+$`\nabla_b^* \nabla_b \alpha = -\Delta \alpha - 2 i\, d\alpha(b^\sharp) - i (\operatorname{div} b^\sharp) \alpha + |b^\sharp|^2 \alpha`
+of the connection $`\nabla_b = d + i b` on the coefficient, the operator of Taubes's equation for
+the coefficient $`\alpha` of a solution. -/
 theorem roughLaplacian_projected_addOneForm_unitSectionConnection_smul_add_smul
     (hcov : cov.IsMetricCompatible) (b : SmoothForm I M ℝ 1)
     (hJ : ∀ y (a b : V y), inner ℝ (J y a) b = -inner ℝ a (J y b))

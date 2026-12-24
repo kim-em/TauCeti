@@ -12,10 +12,12 @@ import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.Section.TestFunction
 
+set_option doc.verso true
+
 /-!
 # Local forcing in a holomorphic bundle frame
 
-A smooth local coefficient of a `(0,1)`-form on a complex curve has a local conjugate-Wirtinger
+A smooth local coefficient of a $`(0,1)`-form on a complex curve has a local conjugate-Wirtinger
 primitive. The primitive can be realized in any holomorphic bundle frame by a global smooth
 section with compact support in a prescribed neighbourhood. Its value at the centre can be
 specified independently of the forcing. This is the local correction used before dividing by
@@ -41,10 +43,10 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X]
   {U : Set X} (hU : IsOpen U) (hxU : x ∈ U)
 
 include hc hxc hxt hU hxU in
-/-- Given a smooth local forcing `f` in a holomorphic coordinate and frame, one can solve its
-conjugate-Wirtinger equation near `x` by a smooth section compactly supported in `U`. The fibre
-value `v` at `x` is arbitrary. The equation is stated for the actual section reading and for
-all complex tangent vectors of the coordinate plane. -/
+/-- Given a smooth local forcing {lean}`f` in a holomorphic coordinate and frame, one can solve its
+conjugate-Wirtinger equation near {lean}`x` by a smooth section compactly supported in {lean}`U`.
+The fibre value {lean}`v` at {lean}`x` is arbitrary. The equation is stated for the actual section
+reading and for all complex tangent vectors of the coordinate plane. -/
 theorem exists_contMDiffSection_eventually_conjWirtingerDeriv_chartReading_eq [CompleteSpace F]
     {W : Set ℂ} (hW : IsOpen W) (hxW : c x ∈ W) {f : ℂ → F} (hf : ContDiffOn ℝ ∞ f W)
     (v : V x) :

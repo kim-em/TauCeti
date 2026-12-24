@@ -18,82 +18,104 @@ import TauCeti.Geometry.Manifold.VectorBundle.GramSchmidt
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orthonormal frame principal bundles and associated-bundle reconstruction
 
-Let `E → B` be a `C^n` Riemannian vector bundle with finite-dimensional model fibre `F` over a
-manifold `B` modelled on `IB` (possibly with boundary or corners), and let `V` be a real inner
-product space of the same dimension as `F`. In
-`TauCeti.Topology.VectorBundle.OrthonormalFrame.Principal`, the orthonormal frames `V ≃ₗᵢ[ℝ] E b`
-form a principal bundle `TauCeti.OrthonormalFrameBundle.Fiber ℝ F E V` with structure group the
-orthogonal group `unitary (V →L[ℝ] V)`, whose native `C^∞` Lie-group atlas modelled on
-`Unitary.model (V →L[ℝ] V)` is constructed in `TauCeti.Geometry.Manifold.Instances.Unitary`.
+Let $`E \to B` be a $`C^n` Riemannian vector bundle with finite-dimensional model fibre $`F` over a
+manifold $`B` modelled on $`IB` (possibly with boundary or corners), and let $`V` be a real inner
+product space of the same dimension as $`F`. In
+{module}`TauCeti.Topology.VectorBundle.OrthonormalFrame.Principal`, the orthonormal frames (linear
+isometric equivalences from $`V` to $`E_b`) form a principal bundle
+{name}`TauCeti.OrthonormalFrameBundle.Fiber` of $`F`, $`E`, $`V` with structure group the orthogonal
+group {name}`unitary` of $`V \to_{L[\mathbb{R}]} V`, whose native $`C^{\infty}` Lie-group atlas
+modelled on {name}`Unitary.model` of $`V \to_{L[\mathbb{R}]} V` is constructed in
+{module}`TauCeti.Geometry.Manifold.Instances.Unitary`.
 
-This file equips the orthonormal frame principal bundle with its `C^n` fibre-bundle structure
-(for any `n : ℕ∞ω` with `[ENat.LEInfty n]`, excluding real-analytic regularity `ω` because the
-native unitary atlas is `C^∞`), connects smooth maps into the frame bundle to smooth sections of
-`E`, registers automatic `C^n` smoothness instances for associated bundles, upgrades the
-topological associated-bundle reconstruction of `E` to a `C^n` diffeomorphism, and establishes
-smooth naturality under Riemannian bundle isometries.
+This file equips the orthonormal frame principal bundle with its $`C^n` fibre-bundle structure (for
+any {forward_lean}`(n : WithTop ℕ∞)` with {forward_lean}`[ENat.LEInfty n]`, excluding real-analytic
+regularity $`\omega` because the native unitary atlas is $`C^{\infty}`), connects smooth maps into
+the frame bundle to smooth sections of $`E`, registers automatic $`C^n` smoothness instances for
+associated bundles, upgrades the topological associated-bundle reconstruction of $`E` to a $`C^n`
+diffeomorphism, and establishes smooth naturality under Riemannian bundle isometries.
 
-Note that `Fiber ℝ F E V` takes `[TauCeti.ContinuousFiberNorm F E]` for its topological bundle
-structure. This class is inferred automatically from `[Bundle.IsContinuousRiemannianBundle F E]`;
-when only `[IsContMDiffRiemannianBundle IB n F E]` is in scope, supply the continuous metric
-instance via `IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle`.
+Note that {name}`TauCeti.OrthonormalFrameBundle.Fiber` of $`F`, $`E`, $`V` takes an instance of
+{name}`TauCeti.ContinuousFiberNorm` for $`F` and $`E` for its topological bundle structure. This
+class is inferred automatically from an instance of {name}`IsContinuousRiemannianBundle` for $`F`
+and $`E`; when only an instance of {name}`IsContMDiffRiemannianBundle` for $`IB`, $`n`, $`F` and
+$`E` is in scope, supply the continuous metric instance via
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Basic")}`IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle`.
 
 ## Main definitions
 
-* `TauCeti.OrthonormalFrameBundle.instContMDiffFiberBundle`: `Fiber ℝ F E V` is a `C^n` principal
-  bundle (`ContMDiffFiberBundle n (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) IB
-  (Unitary.model (V →L[ℝ] V))`).
-* `TauCeti.OrthonormalFrameBundle.instContMDiffFiberBundleAssociatedBundle` and
-  `TauCeti.OrthonormalFrameBundle.instContMDiffVectorBundleAssociatedBundle`: any `C^n` action
-  (respectively finite-dimensional linear `C^n` action, real or complex viewed over `ℝ`) of
-  `unitary (V →L[ℝ] V)` yields a `C^n` associated fibre or vector bundle over `B`.
-* `TauCeti.OrthonormalFrameBundle.associatedBundleDiffeomorph`: canonical `C^n` diffeomorphism
-  identifying `TotalSpace V (AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V)` with
-  `TotalSpace F E`, acting on each fibre by the linear isometry `associatedLinearIsometryEquiv`.
-* `TauCeti.OrthonormalFrameBundle.manifoldTotalSpaceMapDiffeomorph`: `C^n` equivariant
-  diffeomorphism between charted orthonormal frame bundles induced by a `C^n` Riemannian bundle
+* {forward}`TauCeti.OrthonormalFrameBundle.instContMDiffFiberBundle`:
+  {name}`TauCeti.OrthonormalFrameBundle.Fiber` of $`F`, $`E`, $`V` is a $`C^n` principal bundle (an
+  instance of {name}`TauCeti.ContMDiffFiberBundle` at regularity $`n` with structure group
+  {name}`unitary` of $`V \to_{L[\mathbb{R}]} V`, base model $`IB` and fibre model
+  {name}`Unitary.model` of $`V \to_{L[\mathbb{R}]} V`).
+* {forward}`TauCeti.OrthonormalFrameBundle.instContMDiffFiberBundleAssociatedBundle` and
+  {forward}`TauCeti.OrthonormalFrameBundle.instContMDiffVectorBundleAssociatedBundle`: any $`C^n`
+  action (respectively finite-dimensional linear $`C^n` action, real or complex viewed over
+  $`\mathbb{R}`) of {name}`unitary` of $`V \to_{L[\mathbb{R}]} V` yields a $`C^n` associated fibre
+  or vector bundle over $`B`.
+* {forward}`TauCeti.OrthonormalFrameBundle.associatedBundleDiffeomorph`: canonical $`C^n`
+  diffeomorphism identifying the total space {name}`Bundle.TotalSpace` over $`V` of the associated
+  bundle {name}`TauCeti.AssociatedBundle` of {name}`unitary` (on $`V`) and
+  {name}`TauCeti.OrthonormalFrameBundle.Fiber` of $`F`, $`E`, $`V` with
+  {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E`, acting on each fibre by the linear
+  isometry {forward_lean (ns := TauCeti.OrthonormalFrameBundle)}`associatedLinearIsometryEquiv`.
+* {forward}`TauCeti.OrthonormalFrameBundle.manifoldTotalSpaceMapDiffeomorph`: $`C^n` equivariant
+  diffeomorphism between charted orthonormal frame bundles induced by a $`C^n` Riemannian bundle
   isometry.
 
 ## Main results
 
-* `Bundle.Trivialization.contMDiffOn_totalSpaceMk_orthonormalFrameAt`,
-  `Bundle.Trivialization.contMDiffOn_orthonormalFrameAt_symm`, and
-  `Bundle.Trivialization.contMDiffOn_orthonormalFrameAt`: `C^n` regularity of the local
+* {forward}`Bundle.Trivialization.contMDiffOn_totalSpaceMk_orthonormalFrameAt`,
+  {forward}`Bundle.Trivialization.contMDiffOn_orthonormalFrameAt_symm`, and
+  {forward}`Bundle.Trivialization.contMDiffOn_orthonormalFrameAt`: $`C^n` regularity of the local
   Gram–Schmidt orthonormal frame of a compatible trivialization and of its coordinate map.
-* `TauCeti.OrthonormalFrameBundle.contMDiffWithinAt_totalSpace_iff` (and `At`, `On`, global
-  variants): universal smoothness property of the charted orthonormal frame bundle — a map into
-  `ManifoldTotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)` is `C^n` if and only if applying the
-  frame to each fixed vector `v : V` gives a `C^n` map into `TotalSpace F E`.
-* `ContMDiffWithinAt.totalSpaceMk_frame_apply` and `ContMDiffWithinAt.frame_symm_apply` (and `At`,
-  `On`, global variants): joint `C^n` smoothness of evaluating frames on vectors and reading
-  vectors in frames.
-* `TauCeti.OrthonormalFrameBundle.mdifferentiableAt_associatedLinearIsometryEquiv_iff`: a section
-  of the associated bundle is differentiable at a point exactly when its image in `E` under
-  `associatedLinearIsometryEquiv` is.
-* `TauCeti.contMDiff_totalSpaceMk_apply_iff_orthonormalFrame`: a family of continuous linear
-  endomorphisms of `E` is `C^n` on `TotalSpace F E` if and only if its matrix representations in
-  local Gram–Schmidt orthonormal frames are `C^n`.
-* `TauCeti.OrthonormalFrameLift.contMDiff_fiberwiseMap_frameFiber_iff`: the frame map of a lift
-  of the orthonormal frame bundle (`TauCeti.OrthonormalFrameLift.frameFiber`) is `C^n` exactly when
-  its evaluations on fixed vectors are.
-* `TauCeti.OrthonormalFrameBundle.contMDiff_fiberwiseMap_map` and
-  `TauCeti.OrthonormalFrameBundle.contMDiff_fiberwiseMap_map_iff`: the induced map on charted
-  orthonormal frame bundles is `C^n` if and only if the underlying bundle isometry is `C^n` on
-  vector-bundle total spaces.
+* {forward}`TauCeti.OrthonormalFrameBundle.contMDiffWithinAt_totalSpace_iff` (and its
+  {forward}`TauCeti.OrthonormalFrameBundle.contMDiffAt_totalSpace_iff`,
+  {forward}`TauCeti.OrthonormalFrameBundle.contMDiffOn_totalSpace_iff` and global
+  {forward}`TauCeti.OrthonormalFrameBundle.contMDiff_totalSpace_iff` variants): universal
+  smoothness property of the charted orthonormal frame bundle — a map into the
+  {name}`TauCeti.ManifoldTotalSpace` of {name}`unitary` of $`V \to_{L[\mathbb{R}]} V` and
+  {name}`TauCeti.OrthonormalFrameBundle.Fiber` of $`F`, $`E`, $`V` is $`C^n` if and only if applying
+  the frame to each fixed vector $`v : V` gives a $`C^n` map into
+  {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E`.
+* {forward}`ContMDiffWithinAt.totalSpaceMk_frame_apply` and
+  {forward}`ContMDiffWithinAt.frame_symm_apply` (and their
+  {forward}`ContMDiffAt.totalSpaceMk_frame_apply`, {forward}`ContMDiffAt.frame_symm_apply`,
+  {forward}`ContMDiffOn.totalSpaceMk_frame_apply`, {forward}`ContMDiffOn.frame_symm_apply` and
+  global {forward}`ContMDiff.totalSpaceMk_frame_apply` and {forward}`ContMDiff.frame_symm_apply`
+  variants): joint $`C^n` smoothness of evaluating frames on vectors and reading vectors in frames.
+* {forward}`TauCeti.OrthonormalFrameBundle.mdifferentiableAt_associatedLinearIsometryEquiv_iff`: a
+  section of the associated bundle is differentiable at a point exactly when its image in $`E` under
+  {forward_lean (ns := TauCeti.OrthonormalFrameBundle)}`associatedLinearIsometryEquiv` is.
+* {forward}`TauCeti.contMDiff_totalSpaceMk_apply_iff_orthonormalFrame`: a family of continuous
+  linear endomorphisms of $`E` is $`C^n` on
+  {forward_lean (ns := Bundle.Trivialization)}`TotalSpace F E` if and only if its matrix
+  representations in local Gram–Schmidt orthonormal frames are $`C^n`.
+* {forward}`TauCeti.OrthonormalFrameLift.contMDiff_fiberwiseMap_frameFiber_iff`: the frame map of a
+  lift of the orthonormal frame bundle ({name}`TauCeti.OrthonormalFrameLift.frameFiber`) is $`C^n`
+  exactly when its evaluations on fixed vectors are.
+* {forward}`TauCeti.OrthonormalFrameBundle.contMDiff_fiberwiseMap_map` and
+  {forward}`TauCeti.OrthonormalFrameBundle.contMDiff_fiberwiseMap_map_iff`: the induced map on
+  charted orthonormal frame bundles is $`C^n` if and only if the underlying bundle isometry is
+  $`C^n` on vector-bundle total spaces.
 
 ## References
 
-* S. Kobayashi, K. Nomizu, *Foundations of Differential Geometry*, volume I, Interscience (1963),
+* S. Kobayashi, K. Nomizu, _Foundations of Differential Geometry_, volume I, Interscience (1963),
   Chapter I, §5.
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer
   (1993), §10.7.
-* D. Husemoller, *Fibre Bundles*, third edition, Graduate Texts in Mathematics 20, Springer (1994),
+* D. Husemoller, _Fibre Bundles_, third edition, Graduate Texts in Mathematics 20, Springer (1994),
   Chapter 4, §5 and Chapter 5, §§4–5.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press (1974), §2.
 -/
 
@@ -124,11 +146,11 @@ variable (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
   (c : Module.Basis ι ℝ F) (b : OrthonormalBasis ι ℝ V)
 
 open scoped Classical in
-/-- Over the base set of a compatible trivialization `e`, applying the local Gram–Schmidt
-orthonormal frame `e.orthonormalFrameAt c b` to a fixed vector `v : V` gives a `C^n` local section.
-This is the smooth counterpart of
-`Bundle.Trivialization.continuousOn_totalSpaceMk_orthonormalFrameAt`, and holds for every
-regularity `n : ℕ∞ω` (including `ω`). -/
+/-- Over the base set of a compatible trivialization {lean}`e`, applying the local Gram–Schmidt
+orthonormal frame {lean}`e.orthonormalFrameAt c b` to a fixed vector $`v : V` gives a $`C^n` local
+section. This is the smooth counterpart of
+{name}`Bundle.Trivialization.continuousOn_totalSpaceMk_orthonormalFrameAt`, and holds for every
+regularity {lean}`n : ℕ∞ω` (including $`\omega`). -/
 theorem contMDiffOn_totalSpaceMk_orthonormalFrameAt (v : V) :
     ContMDiffOn IB (IB.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F y (e.orthonormalFrameAt c b y v)) e.baseSet := by
@@ -144,10 +166,10 @@ theorem contMDiffOn_totalSpaceMk_orthonormalFrameAt (v : V) :
   exact Finset.sum_congr rfl fun i _ ↦ by simp only [s, dite_eq_left_of_eq_true (eq_true hy)]
 
 open scoped Classical in
-/-- Over `TotalSpace.proj ⁻¹' e.baseSet`, reading a vector of `TotalSpace F E` in the local
-Gram–Schmidt orthonormal frame `e.orthonormalFrameAt c b` is `C^n` into `V`. This is the smooth
-counterpart of `Bundle.Trivialization.continuousOn_orthonormalFrameAt_symm`, and holds for every
-regularity `n : ℕ∞ω` (including `ω`). -/
+/-- Over {lean}`TotalSpace.proj ⁻¹' e.baseSet`, reading a vector of {lean}`TotalSpace F E` in the
+local Gram–Schmidt orthonormal frame {lean}`e.orthonormalFrameAt c b` is $`C^n` into {lean}`V`. This
+is the smooth counterpart of {name}`Bundle.Trivialization.continuousOn_orthonormalFrameAt_symm`, and
+holds for every regularity {lean}`n : ℕ∞ω` (including $`\omega`). -/
 theorem contMDiffOn_orthonormalFrameAt_symm :
     ContMDiffOn (IB.prod 𝓘(ℝ, F)) 𝓘(ℝ, V) n
       (fun x : TotalSpace F E ↦ (e.orthonormalFrameAt c b x.proj).symm x.snd)
@@ -170,11 +192,11 @@ theorem contMDiffOn_orthonormalFrameAt_symm :
 
 end Bundle.Trivialization
 
-/-- A family of continuous linear endomorphisms `A b : E b →L[ℝ] E b` acts `C^n`-smoothly on
-`TotalSpace F E` if and only if, over the base set of every trivialization in the atlas of `E`, its
-conjugation by the local Gram–Schmidt orthonormal frame is `C^n`. This refines
-`TauCeti.continuous_totalSpaceMk_apply_of_orthonormalFrame` into a smooth equivalence and holds for
-all `n : ℕ∞ω`. -/
+/-- A family of continuous linear endomorphisms {lean}`(A : ∀ b, E b →L[ℝ] E b)` acts
+$`C^n`-smoothly on {lean}`TotalSpace F E` if and only if, over the base set of every trivialization
+in the atlas of {lean}`E`, its conjugation by the local Gram–Schmidt orthonormal frame is $`C^n`.
+This refines {name}`TauCeti.continuous_totalSpaceMk_apply_of_orthonormalFrame` into a smooth
+equivalence and holds for all {lean}`n : ℕ∞ω`. -/
 theorem TauCeti.contMDiff_totalSpaceMk_apply_iff_orthonormalFrame [FiniteDimensional ℝ F]
     {A : ∀ b, E b →L[ℝ] E b} :
     ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F)) n
@@ -255,10 +277,12 @@ variable {n : ℕ∞ω} [ENat.LEInfty n]
 
 namespace TauCeti.OrthonormalFrameBundle
 
-/-- **Universal smoothness property of the orthonormal frame bundle** (within a set at a point): a
-map `f` into `TotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)`, charted through the fibre via
-`ManifoldTotalSpace`, is `C^n` within `s` at `x₀` if and only if applying `(f x).2.frame` to each
-fixed model vector `v : V` yields a `C^n` map into `TotalSpace F E`. -/
+/-- *Universal smoothness property of the orthonormal frame bundle* (within a set at a point): a map
+{lean}`f` into {lean}`TotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)`, charted through the fibre
+via {name}`ManifoldTotalSpace`, is $`C^n` within {lean}`s` at {lean}`x₀` if and only if applying
+{lean}`fun x ↦ (f x).2.frame` to each fixed model vector $`v : V` yields a $`C^n` map into
+{lean}`TotalSpace F E`.
+-/
 theorem contMDiffWithinAt_totalSpace_iff
     {f : M → TotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)} {s : Set M} {x₀ : M} :
     ContMDiffWithinAt IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
@@ -330,7 +354,7 @@ theorem contMDiffOn_totalSpace_iff
   ⟨fun h v x hx ↦ contMDiffWithinAt_totalSpace_iff.1 (h x hx) v,
     fun h x hx ↦ contMDiffWithinAt_totalSpace_iff.2 fun v ↦ h v x hx⟩
 
-/-- Universal smoothness property of the orthonormal frame bundle for global `C^n` maps. -/
+/-- Universal smoothness property of the orthonormal frame bundle for global $`C^n` maps. -/
 theorem contMDiff_totalSpace_iff
     {f : M → TotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)} :
     ContMDiff IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
@@ -342,9 +366,9 @@ theorem contMDiff_totalSpace_iff
 
 end TauCeti.OrthonormalFrameBundle
 
-/-- Over the base set of a compatible trivialization `e`, the local Gram–Schmidt orthonormal frame
-`e.orthonormalFrameAt c b` is a `C^n` local section of the charted orthonormal frame bundle
-`ManifoldTotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)`. -/
+/-- Over the base set of a compatible trivialization {lean}`e`, the local Gram–Schmidt orthonormal
+frame {lean}`e.orthonormalFrameAt c b` is a $`C^n` local section of the charted orthonormal frame
+bundle {lean}`ManifoldTotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)`. -/
 theorem Bundle.Trivialization.contMDiffOn_orthonormalFrameAt
     (e : Trivialization F (π F E)) [MemTrivializationAtlas e]
     {ι : Type*} [Fintype ι] [LinearOrder ι] [LocallyFiniteOrderBot ι]
@@ -357,9 +381,9 @@ theorem Bundle.Trivialization.contMDiffOn_orthonormalFrameAt
 
 namespace TauCeti.OrthonormalFrameBundle
 
-/-- **The orthonormal frame bundle of a `C^n` Riemannian vector bundle is a `C^n` principal
-bundle.** Its transition functions between Gram–Schmidt trivializations are divisions of `C^n`
-local Gram–Schmidt frames in `ManifoldTotalSpace`. -/
+/-- *The orthonormal frame bundle of a $`C^n` Riemannian vector bundle is a $`C^n` principal
+bundle.* Its transition functions between Gram–Schmidt trivializations are divisions of $`C^n`
+local Gram–Schmidt frames in {name}`ManifoldTotalSpace`. -/
 instance instContMDiffFiberBundle :
     ContMDiffFiberBundle n (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)
       IB (Unitary.model (V →L[ℝ] V)) := by
@@ -405,8 +429,8 @@ section Evaluation
 variable {p : M → TotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)}
   {v : M → V} {w : ∀ x, E (p x).proj} {s : Set M} {x₀ : M}
 
-/-- Applying a `C^n` family of orthonormal frames to a `C^n` family of vectors in `V` yields a `C^n`
-map into `TotalSpace F E` (within a set at a point). -/
+/-- Applying a $`C^n` family of orthonormal frames to a $`C^n` family of vectors in {lean}`V` yields
+a $`C^n` map into {lean}`TotalSpace F E` (within a set at a point). -/
 theorem ContMDiffWithinAt.totalSpaceMk_frame_apply
     (hp : ContMDiffWithinAt IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)) s x₀)
@@ -432,8 +456,8 @@ theorem ContMDiffWithinAt.totalSpaceMk_frame_apply
   exact (ContMDiffWithinAt.sum_sectionAlong Finset.univ g hproj fun i _ ↦ hg i).congr
     (fun x _ ↦ hsum_eq x) (hsum_eq x₀)
 
-/-- Applying a `C^n` family of orthonormal frames to a `C^n` family of vectors in `V` is `C^n` at a
-point. -/
+/-- Applying a $`C^n` family of orthonormal frames to a $`C^n` family of vectors in {lean}`V` is
+$`C^n` at a point. -/
 theorem ContMDiffAt.totalSpaceMk_frame_apply
     (hp : ContMDiffAt IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)) x₀)
@@ -442,8 +466,8 @@ theorem ContMDiffAt.totalSpaceMk_frame_apply
       (fun x ↦ (⟨(p x).proj, (p x).snd.frame (v x)⟩ : TotalSpace F E)) x₀ :=
   ContMDiffWithinAt.totalSpaceMk_frame_apply hp hv
 
-/-- Applying a `C^n` family of orthonormal frames to a `C^n` family of vectors in `V` is `C^n` on a
-set. -/
+/-- Applying a $`C^n` family of orthonormal frames to a $`C^n` family of vectors in {lean}`V` is
+$`C^n` on a set. -/
 theorem ContMDiffOn.totalSpaceMk_frame_apply
     (hp : ContMDiffOn IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)) s)
@@ -452,7 +476,8 @@ theorem ContMDiffOn.totalSpaceMk_frame_apply
       (fun x ↦ (⟨(p x).proj, (p x).snd.frame (v x)⟩ : TotalSpace F E)) s :=
   fun x hx ↦ (hp x hx).totalSpaceMk_frame_apply (hv x hx)
 
-/-- Applying a `C^n` family of orthonormal frames to a `C^n` family of vectors in `V` is `C^n`. -/
+/-- Applying a $`C^n` family of orthonormal frames to a $`C^n` family of vectors in {lean}`V` is
+$`C^n`. -/
 theorem ContMDiff.totalSpaceMk_frame_apply
     (hp : ContMDiff IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)))
@@ -461,8 +486,8 @@ theorem ContMDiff.totalSpaceMk_frame_apply
       (fun x ↦ (⟨(p x).proj, (p x).snd.frame (v x)⟩ : TotalSpace F E)) :=
   fun x ↦ (hp x).totalSpaceMk_frame_apply (hv x)
 
-/-- Reading a `C^n` section along `(p ·).proj` in a `C^n` family of orthonormal frames `p` gives a
-`C^n` map into `V` (within a set at a point). -/
+/-- Reading a $`C^n` section along {lean}`fun x ↦ (p x).proj` in a $`C^n` family of orthonormal
+frames {lean}`p` gives a $`C^n` map into {lean}`V` (within a set at a point). -/
 theorem ContMDiffWithinAt.frame_symm_apply
     (hp : ContMDiffWithinAt IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)) s x₀)
@@ -477,8 +502,8 @@ theorem ContMDiffWithinAt.frame_symm_apply
     ((OrthonormalFrameBundle.contMDiffWithinAt_totalSpace_iff.1 hp (b_mod i)).inner_bundle
       hw).smul (contMDiffWithinAt_const (c := b_mod i))).congr (fun x _ ↦ hsum_eq x) (hsum_eq x₀)
 
-/-- Reading a `C^n` section along `(p ·).proj` in a `C^n` family of orthonormal frames is `C^n` at
-a point. -/
+/-- Reading a $`C^n` section along {lean}`fun x ↦ (p x).proj` in a $`C^n` family of orthonormal
+frames is $`C^n` at a point. -/
 theorem ContMDiffAt.frame_symm_apply
     (hp : ContMDiffAt IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)) x₀)
@@ -487,8 +512,8 @@ theorem ContMDiffAt.frame_symm_apply
     ContMDiffAt IM 𝓘(ℝ, V) n (fun x ↦ (p x).snd.frame.symm (w x)) x₀ :=
   ContMDiffWithinAt.frame_symm_apply hp hw
 
-/-- Reading a `C^n` section along `(p ·).proj` in a `C^n` family of orthonormal frames is `C^n` on
-a set. -/
+/-- Reading a $`C^n` section along {lean}`fun x ↦ (p x).proj` in a $`C^n` family of orthonormal
+frames is $`C^n` on a set. -/
 theorem ContMDiffOn.frame_symm_apply
     (hp : ContMDiffOn IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)) s)
@@ -497,7 +522,9 @@ theorem ContMDiffOn.frame_symm_apply
     ContMDiffOn IM 𝓘(ℝ, V) n (fun x ↦ (p x).snd.frame.symm (w x)) s :=
   fun x hx ↦ (hp x hx).frame_symm_apply (hw x hx)
 
-/-- Reading a `C^n` section along `(p ·).proj` in a `C^n` family of orthonormal frames is `C^n`. -/
+/-- Reading a $`C^n` section along {lean}`fun x ↦ (p x).proj` in a $`C^n` family of orthonormal
+frames is $`C^n`.
+-/
 theorem ContMDiff.frame_symm_apply
     (hp : ContMDiff IM (IB.prod (Unitary.model (V →L[ℝ] V))) n
       (fun x ↦ ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) (p x)))
@@ -510,8 +537,9 @@ end Evaluation
 
 namespace TauCeti.OrthonormalFrameBundle
 
-/-- **Jointly `C^n` evaluation map** from the product of the charted orthonormal frame bundle
-`ManifoldTotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)` and `V` onto `TotalSpace F E`. -/
+/-- *Jointly $`C^n` evaluation map* from the product of the charted orthonormal frame bundle
+{lean}`ManifoldTotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)` and {lean}`V` onto
+{lean}`TotalSpace F E`. -/
 theorem contMDiff_totalSpaceMk_frame_apply :
     ContMDiff ((IB.prod (Unitary.model (V →L[ℝ] V))).prod 𝓘(ℝ, V)) (IB.prod 𝓘(ℝ, F)) n
       (fun q : ManifoldTotalSpace (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) × V ↦
@@ -528,10 +556,11 @@ theorem contMDiff_totalSpaceMk_frame_apply :
 
 section Associated
 
-/-- Any manifold `W` carrying a `C^n` action of `unitary (V →L[ℝ] V)` defines a `C^n` associated
-fibre bundle `AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) W` over `B`. Unlike
-`TauCeti.AssociatedBundle.contMDiffFiberBundle` for an abstract group, this is a global instance
-because the model `Unitary.model (V →L[ℝ] V)` of the structure group is determined by `V`. -/
+/-- Any manifold {lean}`W` carrying a $`C^n` action of {lean}`unitary (V →L[ℝ] V)` defines a $`C^n`
+associated fibre bundle {lean}`AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) W` over
+{lean}`B`. Unlike {name}`TauCeti.AssociatedBundle.contMDiffFiberBundle` for an abstract group, this
+is a global instance because the model {lean}`Unitary.model (V →L[ℝ] V)` of the structure group is
+determined by {lean}`V`. -/
 instance instContMDiffFiberBundleAssociatedBundle
     {EW HW W : Type*} [NormedAddCommGroup EW] [NormedSpace ℝ EW]
     [TopologicalSpace HW] {IW : ModelWithCorners ℝ EW HW}
@@ -542,11 +571,12 @@ instance instContMDiffFiberBundleAssociatedBundle
       (AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) W) IB IW :=
   AssociatedBundle.contMDiffFiberBundle (Unitary.model (V →L[ℝ] V))
 
-/-- Any finite-dimensional real normed space `W` carrying a `C^n` linear action of
-`unitary (V →L[ℝ] V)` (including complex representations regarded over `ℝ`) defines a `C^n`
-associated vector bundle `AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) W` over `B`. When
-`W` carries an invariant inner product, `TauCeti.AssociatedBundle.instIsContMDiffRiemannianBundle`
-then automatically equips this associated bundle with a `C^n` Riemannian metric. -/
+/-- Any finite-dimensional real normed space {lean}`W` carrying a $`C^n` linear action of
+{lean}`unitary (V →L[ℝ] V)` (including complex representations regarded over $`\mathbb{R}`) defines
+a $`C^n` associated vector bundle {lean}`AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) W`
+over {lean}`B`. When {lean}`W` carries an invariant inner product,
+{name}`TauCeti.AssociatedBundle.instIsContMDiffRiemannianBundle` then automatically equips this
+associated bundle with a $`C^n` Riemannian metric. -/
 instance instContMDiffVectorBundleAssociatedBundle
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
     [DistribMulAction (unitary (V →L[ℝ] V)) W] [SMulCommClass (unitary (V →L[ℝ] V)) ℝ W]
@@ -557,12 +587,13 @@ instance instContMDiffVectorBundleAssociatedBundle
   AssociatedBundle.contMDiffVectorBundle (Unitary.model (V →L[ℝ] V))
 
 variable (n IB F E V) in
-/-- **Smooth associated-bundle reconstruction of a Riemannian vector bundle.** For any `C^n`
-Riemannian vector bundle `E` of rank `Module.finrank ℝ V`, the canonical homeomorphism
-`associatedBundleHomeomorph ℝ F E V` from the total space of the associated bundle
-`AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V` onto `TotalSpace F E` is a `C^n`
-diffeomorphism, acting on each fibre over `b` by the linear isometric equivalence
-`associatedLinearIsometryEquiv ℝ F E V b` sending `[φ, v]` to `φ v`. -/
+/-- *Smooth associated-bundle reconstruction of a Riemannian vector bundle.* For any $`C^n`
+Riemannian vector bundle {lean}`E` of rank {lean}`Module.finrank ℝ V`, the canonical homeomorphism
+{lean}`associatedBundleHomeomorph ℝ F E V` from the total space of the associated bundle
+{lean}`AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V` onto {lean}`TotalSpace F E` is a
+$`C^n` diffeomorphism, acting on each fibre over $`b` by the linear isometric equivalence
+$`\operatorname{associatedLinearIsometryEquiv}(\mathbb{R}, F, E, V, b)` sending $`[\varphi, v]` to
+$`\varphi v`. -/
 def associatedBundleDiffeomorph :
     TotalSpace V (AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V)
       ≃ₘ^n⟮IB.prod 𝓘(ℝ, V), IB.prod 𝓘(ℝ, F)⟯ TotalSpace F E :=
@@ -597,63 +628,66 @@ def associatedBundleDiffeomorph :
         congrArg (TotalSpace.mk' F u.proj)
           (associatedLinearIsometryEquiv_eq_orthonormalFrameAt_apply hu u.snd)
 
-/-- `associatedBundleDiffeomorph` acts on each fibre by the linear isometric equivalence
-`associatedLinearIsometryEquiv`. -/
+/-- {name}`associatedBundleDiffeomorph` acts on each fibre by the linear isometric equivalence
+{name}`associatedLinearIsometryEquiv`. -/
 theorem associatedBundleDiffeomorph_apply
     (u : TotalSpace V (AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V)) :
     associatedBundleDiffeomorph n IB F E V u =
       ⟨u.proj, associatedLinearIsometryEquiv ℝ F E V u.proj u.snd⟩ :=
   bundleDiffeomorph_apply _ _ u
 
-/-- `(associatedBundleDiffeomorph n IB F E V).symm` acts on each fibre by the inverse linear
-isometric equivalence `(associatedLinearIsometryEquiv ℝ F E V ·).symm`. -/
+/-- {lean}`(associatedBundleDiffeomorph n IB F E V).symm` acts on each fibre by the inverse linear
+isometric equivalence {lean}`fun b ↦ (associatedLinearIsometryEquiv ℝ F E V b).symm`. -/
 theorem associatedBundleDiffeomorph_symm_apply (x : TotalSpace F E) :
     (associatedBundleDiffeomorph n IB F E V).symm x =
       ⟨x.proj, (associatedLinearIsometryEquiv ℝ F E V x.proj).symm x.snd⟩ :=
   bundleDiffeomorph_symm_apply _ _ x
 
-/-- Coercion of `associatedBundleDiffeomorph` to a function agrees with
-`associatedBundleHomeomorph`. -/
+/-- Coercion of {name}`associatedBundleDiffeomorph` to a function agrees with
+{name}`associatedBundleHomeomorph`. -/
 @[simp]
 theorem coe_associatedBundleDiffeomorph :
     ⇑(associatedBundleDiffeomorph n IB F E V) = associatedBundleHomeomorph ℝ F E V :=
   funext fun u ↦
     (associatedBundleDiffeomorph_apply u).trans (associatedBundleHomeomorph_apply u).symm
 
-/-- Coercion of `(associatedBundleDiffeomorph n IB F E V).symm` to a function agrees with
-`(associatedBundleHomeomorph ℝ F E V).symm`. -/
+/-- Coercion of {lean}`(associatedBundleDiffeomorph n IB F E V).symm` to a function agrees with
+{lean}`(associatedBundleHomeomorph ℝ F E V).symm`. -/
 @[simp]
 theorem coe_associatedBundleDiffeomorph_symm :
     ⇑(associatedBundleDiffeomorph n IB F E V).symm = (associatedBundleHomeomorph ℝ F E V).symm :=
   funext fun x ↦
     (associatedBundleDiffeomorph_symm_apply x).trans (associatedBundleHomeomorph_symm_apply x).symm
 
-/-- The underlying homeomorphism of `associatedBundleDiffeomorph` is
-`associatedBundleHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`associatedBundleDiffeomorph` is
+{name}`associatedBundleHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_associatedBundleDiffeomorph :
     (associatedBundleDiffeomorph n IB F E V).toHomeomorph = associatedBundleHomeomorph ℝ F E V :=
   Homeomorph.ext fun u ↦
     (associatedBundleDiffeomorph_apply u).trans (associatedBundleHomeomorph_apply u).symm
 
-/-- Evaluating `associatedBundleDiffeomorph` on the class `[φ, v]` over `b` of an orthonormal
-frame `φ` and a model vector `v` applies `φ` to `v` in `E b`. -/
+/-- Evaluating {name}`associatedBundleDiffeomorph` on the class $`[\varphi, v]` over {lean}`b` of an
+orthonormal frame {lean}`φ` and a model vector {lean}`v` applies {lean}`φ` to {lean}`v` in
+{lean}`E b`. -/
 theorem associatedBundleDiffeomorph_mk {b : B} (φ : Fiber ℝ F E V b) (v : V) :
     associatedBundleDiffeomorph n IB F E V ⟨b, AssociatedBundle.mk (unitary (V →L[ℝ] V)) φ v⟩ =
       ⟨b, φ.frame v⟩ := by
   rw [coe_associatedBundleDiffeomorph, associatedBundleHomeomorph_mk]
 
-/-- Evaluating `(associatedBundleDiffeomorph n IB F E V).symm` on `⟨b, w⟩` expresses `w : E b` in
-any orthonormal frame `φ` of `E b` as the class `[φ, φ⁻¹ w]` over `b`. -/
+/-- Evaluating {lean}`(associatedBundleDiffeomorph n IB F E V).symm` on $`\langle b, w\rangle`
+expresses {lean}`w : E b` in any orthonormal frame {lean}`φ` of {lean}`E b` as the class
+$`[\varphi, \varphi^{-1} w]` over {lean}`b`. -/
 theorem associatedBundleDiffeomorph_symm_mk_apply {b : B} (φ : Fiber ℝ F E V b) (w : E b) :
     (associatedBundleDiffeomorph n IB F E V).symm ⟨b, w⟩ =
       ⟨b, AssociatedBundle.mk (unitary (V →L[ℝ] V)) φ (φ.frame.symm w)⟩ := by
   rw [coe_associatedBundleDiffeomorph_symm, associatedBundleHomeomorph_symm_mk_apply]
 
-/-- A section `σ` of the associated bundle
-`AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V` is differentiable at `x` exactly when
-the section `y ↦ associatedLinearIsometryEquiv ℝ F E V y (σ y)` of `E` is, since
-`associatedBundleDiffeomorph` is a `C^n` diffeomorphism of total spaces, `n ≠ 0`. -/
+/-- A section {lean}`σ` of the associated bundle
+{lean}`AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V` is differentiable at {lean}`x`
+exactly when the section {lean}`fun y ↦ associatedLinearIsometryEquiv ℝ F E V y (σ y)` of {lean}`E`
+is, since {name}`associatedBundleDiffeomorph` is a $`C^n` diffeomorphism of total spaces,
+$`n \ne 0`. -/
 theorem mdifferentiableAt_associatedLinearIsometryEquiv_iff (hn : n ≠ 0)
     {σ : ∀ y, AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V y} {x : B} :
     MDifferentiableAt IB (IB.prod 𝓘(ℝ, F))
@@ -677,9 +711,9 @@ variable {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F'] [FiniteDimens
   [ContinuousFiberNorm F' E']
   [Fact (Module.finrank ℝ V = Module.finrank ℝ F')]
 
-/-- If a family of fibrewise linear isometric equivalences `Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b` is `C^n` on
-vector-bundle total spaces, the induced equivariant map between the charted orthonormal frame
-bundles of `E` and `E'` is `C^n`. -/
+/-- If a family of fibrewise linear isometric equivalences {lean}`Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b` is
+$`C^n` on vector-bundle total spaces, the induced equivariant map between the charted orthonormal
+frame bundles of {lean}`E` and {lean}`E'` is $`C^n`. -/
 theorem contMDiff_fiberwiseMap_map {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b}
     (hΦ : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F')) n
       (fun x : TotalSpace F E ↦ (⟨x.proj, Φ x.proj x.snd⟩ : TotalSpace F' E'))) :
@@ -708,11 +742,13 @@ theorem contMDiff_fiberwiseMap_map {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b}
   dsimp only [g, f₀]
   rw [ManifoldTotalSpace.fiberwiseMap_homeomorph, Homeomorph.symm_apply_apply]
 
-/-- **Smooth naturality of the orthonormal frame bundle under fibrewise linear isometries.** For
-two `C^n` Riemannian vector bundles `E` and `E'` of rank `Module.finrank ℝ V` over `B` and a family
-of fibrewise linear isometric equivalences `Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b`, the induced equivariant map
-`ManifoldTotalSpace.fiberwiseMap (fun b ↦ Fiber.map Φ (b := b))` between their charted orthonormal
-frame bundles is `C^n` if and only if `Φ` is `C^n` on vector-bundle total spaces. -/
+/-- *Smooth naturality of the orthonormal frame bundle under fibrewise linear isometries.* For two
+$`C^n` Riemannian vector bundles {lean}`E` and {lean}`E'` of rank {lean}`Module.finrank ℝ V` over
+{lean}`B` and a family of fibrewise linear isometric equivalences {lean}`Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b`,
+the induced equivariant map
+{lean}`ManifoldTotalSpace.fiberwiseMap (F := unitary (V →L[ℝ] V)) (F' := unitary (V →L[ℝ] V)) (fun b ↦ Fiber.map (F := F) (F' := F') (V := V) Φ (b := b))`
+between their charted orthonormal frame bundles is $`C^n` if and only if {lean}`Φ` is $`C^n` on
+vector-bundle total spaces. -/
 theorem contMDiff_fiberwiseMap_map_iff {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b} :
     ContMDiff (IB.prod (Unitary.model (V →L[ℝ] V))) (IB.prod (Unitary.model (V →L[ℝ] V))) n
         (ManifoldTotalSpace.fiberwiseMap (F := unitary (V →L[ℝ] V)) (F' := unitary (V →L[ℝ] V))
@@ -748,10 +784,10 @@ theorem contMDiff_fiberwiseMap_map_iff {Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b} :
     LinearIsometryEquiv.apply_symm_apply]
 
 variable (V) in
-/-- A family of fibrewise linear isometric equivalences `Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b` that is `C^n` on
-vector-bundle total spaces induces an equivariant `C^n` diffeomorphism between the charted
-orthonormal frame bundles of `E` and `E'`. Smoothness of the inverse is automatic via
-`TauCeti.PrincipalBundle.diffeomorphOfEquivariant`. -/
+/-- A family of fibrewise linear isometric equivalences {lean}`Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b` that is
+$`C^n` on vector-bundle total spaces induces an equivariant $`C^n` diffeomorphism between the
+charted orthonormal frame bundles of {lean}`E` and {lean}`E'`. Smoothness of the inverse is
+automatic via {name}`TauCeti.PrincipalBundle.diffeomorphOfEquivariant`. -/
 def manifoldTotalSpaceMapDiffeomorph (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
     (hΦ : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F')) n
       (fun x : TotalSpace F E ↦ (⟨x.proj, Φ x.proj x.snd⟩ : TotalSpace F' E'))) :
@@ -766,8 +802,8 @@ def manifoldTotalSpaceMapDiffeomorph (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
         (ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)).surjective x
       simp)
 
-/-- `manifoldTotalSpaceMapDiffeomorph` acts on `ManifoldTotalSpace` by the fibrewise map
-`Fiber.map Φ`. -/
+/-- {name}`manifoldTotalSpaceMapDiffeomorph` acts on {name}`ManifoldTotalSpace` by the fibrewise map
+{name}`Fiber.map` of {lean}`Φ`. -/
 @[simp]
 theorem manifoldTotalSpaceMapDiffeomorph_apply (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
     (hΦ : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F')) n
@@ -779,8 +815,8 @@ theorem manifoldTotalSpaceMapDiffeomorph_apply (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E
     (ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F E V)).surjective x
   simp [manifoldTotalSpaceMapDiffeomorph]
 
-/-- `(manifoldTotalSpaceMapDiffeomorph V Φ hΦ).symm` acts on `ManifoldTotalSpace` by the fibrewise
-map `Fiber.map (fun y ↦ (Φ y).symm)`. -/
+/-- {lean}`(manifoldTotalSpaceMapDiffeomorph V Φ hΦ).symm` acts on {name}`ManifoldTotalSpace` by the
+fibrewise map {lean}`Fiber.map (F := F') (F' := F) (V := V) (fun y ↦ (Φ y).symm)`. -/
 @[simp]
 theorem manifoldTotalSpaceMapDiffeomorph_symm_apply (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
     (hΦ : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F')) n
@@ -793,8 +829,8 @@ theorem manifoldTotalSpaceMapDiffeomorph_symm_apply (Φ : ∀ b, E b ≃ₗᵢ[�
     (ManifoldTotalSpace.homeomorph (unitary (V →L[ℝ] V)) (Fiber ℝ F' E' V)).surjective x
   simp [manifoldTotalSpaceMapDiffeomorph]
 
-/-- The diffeomorphism `manifoldTotalSpaceMapDiffeomorph` is equivariant for the right action of
-`unitary (V →L[ℝ] V)`. -/
+/-- The diffeomorphism {name}`manifoldTotalSpaceMapDiffeomorph` is equivariant for the right action
+of {lean}`unitary (V →L[ℝ] V)`. -/
 theorem manifoldTotalSpaceMapDiffeomorph_smul (Φ : ∀ b, E b ≃ₗᵢ[ℝ] E' b)
     (hΦ : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, F')) n
       (fun x : TotalSpace F E ↦ (⟨x.proj, Φ x.proj x.snd⟩ : TotalSpace F' E')))
@@ -819,10 +855,10 @@ variable {m : ℕ} {K : Type*} [Group K] [TopologicalSpace K]
   {HK : Type*} [TopologicalSpace HK] {IK : ModelWithCorners ℝ EK HK} [ChartedSpace HK K]
   [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin m)) = Module.finrank ℝ F)]
 
-/-- **Smoothness of the frame map.** The frame map of a lift `s` of the orthonormal frame bundle
-is `C^n` on charted total spaces exactly when, for every vector `v` of `ℝᵐ`, the map
-`p ↦ (frame of p) v` from the total space of the principal bundle of `s` to the total space of `E`
-is `C^n`. -/
+/-- *Smoothness of the frame map.* The frame map of a lift {lean}`s` of the orthonormal frame bundle
+is $`C^n` on charted total spaces exactly when, for every vector $`v` of $`\mathbb{R}^m`, the map
+$`p \mapsto (\text{frame of } p)(v)` from the total space of the principal bundle of {lean}`s` to
+the total space of {lean}`E` is $`C^n`. -/
 theorem contMDiff_fiberwiseMap_frameFiber_iff (s : OrthonormalFrameLift F E m K ρ) :
     ContMDiff (IB.prod IK)
         (IB.prod (Unitary.model (EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin m)))) n

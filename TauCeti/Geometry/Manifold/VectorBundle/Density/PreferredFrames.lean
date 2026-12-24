@@ -11,20 +11,23 @@ public import TauCeti.Geometry.Manifold.VectorBundle.BaseSetChart
 import TauCeti.Geometry.Manifold.VectorBundle.FirstJet.Map
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.CoordChange
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preferred frames of the dual-density bundle
 
-Let `W` be a real vector bundle with normed model fibre over a `C¹` manifold with corners.
-In preferred frames, a section of `W →L |Λ|` pairs with a section of `W` by applying the local
-covector to the local representative (`TauCeti.RoughDensity.inChartAt_pairing`).
+Let $`W` be a real vector bundle with normed model fibre over a $`C^1` manifold with corners. In
+preferred frames, a section of $`W \to L |\Lambda|` pairs with a section of $`W` by applying the
+local covector to the local representative ({forward}`TauCeti.RoughDensity.inChartAt_pairing`).
 
-A change of frame acts on the covector by precomposition with the change of frame of `W` and
+A change of frame acts on the covector by precomposition with the change of frame of $`W` and
 multiplication by the absolute determinant of the tangent coordinate change
-(`TauCeti.coordChangeL_trivializationAt_dualDensity`). For the trivial real line bundle
-this leaves just the determinant (`TauCeti.coordChangeL_scalarDensity_apply`). Under a
+({forward}`TauCeti.coordChangeL_trivializationAt_dualDensity`). For the trivial real line bundle
+this leaves just the determinant ({forward}`TauCeti.coordChangeL_scalarDensity_apply`). Under a
 transition of restricted charts the Jacobian cancels this factor
-(`TauCeti.abs_det_smul_coordChangeL_scalarDensity`).
+({forward}`TauCeti.abs_det_smul_coordChangeL_scalarDensity`).
 -/
 
 public noncomputable section
@@ -49,10 +52,11 @@ theorem baseSet_trivializationAt_dualDensity (α : M) :
       (chartAt H α).source ∩ (trivializationAt G W α).baseSet := by
   rw [hom_trivializationAt_baseSet, DensityBundle.baseSet_trivializationAt, Set.inter_comm]
 
-/-- **Paired densities in preferred charts.** Read in the preferred chart at `α` and the fixed basis
-of the model, the density `x ↦ φ x (u x)` paired from a section `φ` of the dual-density bundle and
-a section `u` of `W` is the reading of `φ` in the preferred frame of the dual-density bundle,
-applied to the reading of `u` in the preferred trivialization of `W`. -/
+/-- *Paired densities in preferred charts.* Read in the preferred chart at {lean}`α` and the fixed
+basis of the model, the density {lean}`fun x ↦ φ x (u x)` paired from a section {lean}`φ` of the
+dual-density bundle and a section {lean}`u` of {lean}`W` is the reading of {lean}`φ` in the
+preferred frame of the dual-density bundle, applied to the reading of {lean}`u` in the preferred
+trivialization of {lean}`W`. -/
 theorem RoughDensity.inChartAt_pairing (φ : (x : M) → W x →L[ℝ] DensityBundle I M x)
     (u : (x : M) → W x)
     (α : M) {y : E} (hy : y ∈ (extChartAt I α).target)
@@ -68,8 +72,9 @@ theorem RoughDensity.inChartAt_pairing (φ : (x : M) → W x →L[ℝ] DensityBu
   simpa only [FirstJetBundle.localRep_apply] using
     (FirstJetBundle.localRep_apply_localRep φ u hyb hxd).symm
 
-/-- In the preferred frame at `α`, a scalar dual density `L : ℝ →L |Λ|` at a point of the chart
-domain is read through its value `L 1`, read in the preferred frame of the density line. -/
+/-- In the preferred frame at {lean}`α`, a scalar dual density $`L : \mathbb{R} \to L |\Lambda|` at
+a point of the chart domain is read through its value {lean}`L 1`, read in the preferred frame of
+the density line. -/
 theorem trivializationAt_scalarDensity_apply_one {α x : M} (hα : x ∈ (extChartAt I α).source)
     (L : Trivial M ℝ x →L[ℝ] DensityBundle I M x) :
     (trivializationAt (ℝ →L[ℝ] ℝ) (fun x ↦ Trivial M ℝ x →L[ℝ] DensityBundle I M x) α
@@ -83,11 +88,13 @@ theorem trivializationAt_scalarDensity_apply_one {α x : M} (hα : x ∈ (extCha
     (extChartAt I α).left_inv hα] at h
   simpa [φ] using h.symm
 
-/-- **Change of preferred frame of the dual-density bundle.** Between the preferred frames at `α'`
-and at `α` of the dual-density bundle `W →L |Λ|`, a covector `v` of the model fibre changes into
-`|det G_T| • (v ∘ G_W)`, where `G_W` is the change of preferred frame of `W` from `α` to `α'`, and
-`G_T = tangentCoordChange I α α' x` the tangent coordinate change from the chart at `α` to the
-chart at `α'`, whose determinant is the change of preferred frame of the density line. -/
+/-- *Change of preferred frame of the dual-density bundle.* Between the preferred frames at
+{lean}`α'` and at {lean}`α` of the dual-density bundle $`W \to L |\Lambda|`, a covector {lean}`v` of
+the model fibre changes into $`|\det G_T| \cdot (v \circ G_W)`, where $`G_W` is the change of
+preferred frame of {lean}`W` from {lean}`α` to {lean}`α'`, and
+$`G_T = \operatorname{tangentCoordChange}(I, \alpha, \alpha', x)` the tangent coordinate change from
+the chart at {lean}`α` to the chart at {lean}`α'`, whose determinant is the change of preferred
+frame of the density line. -/
 theorem coordChangeL_trivializationAt_dualDensity {α α' x : M}
     (hx : x ∈ (trivializationAt (G →L[ℝ] ℝ) (fun x ↦ W x →L[ℝ] DensityBundle I M x) α').baseSet ∩
       (trivializationAt (G →L[ℝ] ℝ) (fun x ↦ W x →L[ℝ] DensityBundle I M x) α).baseSet)
@@ -115,8 +122,9 @@ theorem coordChangeL_trivializationAt_dualDensity {α α' x : M}
   ext w
   simp
 
-/-- The preferred frames of the scalar dual densities at `α` and `β` differ by the absolute
-determinant of the derivative of the chart transition `ext_β ∘ ext_α⁻¹`. -/
+/-- The preferred frames of the scalar dual densities at {lean}`α` and {lean}`β` differ by the
+absolute determinant of the derivative of the chart transition
+$`\operatorname{ext}_\beta \circ \operatorname{ext}_\alpha^{-1}`. -/
 theorem coordChangeL_scalarDensity_apply {α β x : M}
     (hα : x ∈ (extChartAt I α).source) (hβ : x ∈ (extChartAt I β).source) (w : ℝ →L[ℝ] ℝ) :
     (trivializationAt (ℝ →L[ℝ] ℝ) (fun x ↦ Trivial M ℝ x →L[ℝ] DensityBundle I M x) β).coordChangeL
@@ -132,7 +140,7 @@ theorem coordChangeL_scalarDensity_apply {α β x : M}
     ContinuousLinearEquiv.coe_refl, ContinuousLinearMap.comp_id]
 
 /-- Restricting a preferred chart to the dual-density frame gives exactly the domain of the
-local representative of a section of `W`. The density frame imposes no further restriction
+local representative of a section of {lean}`W`. The density frame imposes no further restriction
 within the chart. -/
 theorem baseSetChart_target_dualDensity [I.Boundaryless] (α : M) :
     (baseSetChart (G →L[ℝ] ℝ) I (fun x ↦ W x →L[ℝ] DensityBundle I M x) α).target =
@@ -143,8 +151,10 @@ theorem baseSetChart_target_dualDensity [I.Boundaryless] (α : M) :
 
 variable {α β : M} {c c' : OpenPartialHomeomorph M E}
 
-/-- On the source of the chart transition `κ = c ∘ c'⁻¹`, the change from the frame of the scalar
-dual densities at `β` to the frame at `α` is multiplication by `|det Dκ|⁻¹`. -/
+/-- On the source of the chart transition $`\kappa = c \circ c'^{-1}`, the change from the frame of
+the scalar dual densities at {lean}`β` to the frame at {lean}`α` is multiplication by
+$`|\det D\kappa|^{-1}`.
+-/
 theorem abs_det_smul_coordChangeL_scalarDensity {y : E}
     (hs : c.source ⊆ (extChartAt I α).source) (hcα : ∀ x ∈ c.source, c x = extChartAt I α x)
     (hs' : c'.source ⊆ (extChartAt I β).source) (hcβ : ∀ x ∈ c'.source, c' x = extChartAt I β x)

@@ -10,28 +10,34 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import Mathlib.Algebra.Order.Group.Multiset
 import TauCeti.Topology.VectorBundle.Trivialization
 
+set_option doc.verso true
+
 /-!
 # Images of iterated negative point twists
 
-Multiplication by the canonical section sends a section of `E(-x)` to a section of `E`.
-For analytic sections its image is the kernel of evaluation at `x`: division by a centred
-coordinate lifts each section that vanishes at `x`. Iterating over a list gives an inclusion into
-the original section space. Its image depends only on the multiset `D` of points and consists of
-sections whose order at each point is at least its multiplicity. For `n • D` this bound is
-`n * D.count z` at `z`, including identically zero germs. For the zero divisor the image is the
-whole space of analytic sections, obtained as the range of the identity.
+Multiplication by the canonical section sends a section of $`E(-x)` to a section of $`E`. For
+analytic sections its image is the kernel of evaluation at $`x`: division by a centred coordinate
+lifts each section that vanishes at $`x`. Iterating over a list gives an inclusion into the original
+section space. Its image depends only on the multiset $`D` of points and consists of sections whose
+order at each point is at least its multiplicity. For $`n \cdot D` this bound is
+$`n \cdot \operatorname{count}_D(z)` at $`z`, including identically zero germs. For the zero divisor
+the image is the whole space of analytic sections, obtained as the range of the identity.
 
-To apply this image calculation to the tensor-product bundle in the Serre duality argument, one
-also needs a holomorphic isomorphism from the iterated point-twist core to `E ⊗ 𝒪(-D)` respecting
-the inclusion. The line-bundle factor in that comparison is the signed-list `TauCeti.divisorCore`.
+To apply this image calculation to the tensor-product bundle in the Serre duality argument, one also
+needs a holomorphic isomorphism from the iterated point-twist core to $`E \otimes \mathcal{O}(-D)`
+respecting the inclusion. The line-bundle factor in that comparison is the signed-list
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Divisor")}`TauCeti.divisorCore`.
 
-The inverse fibre maps come from `PointTwist.Negative.Basic`. The division argument uses the local
-chart identities of `PointTwist.Negative.Order` and Mathlib's `AnalyticOnNhd.dslope`.
+The inverse fibre maps come from
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Basic`. The division
+argument uses the local chart identities of
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Order` and Mathlib's
+{name}`AnalyticOnNhd.dslope`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
 -/
 
@@ -68,7 +74,8 @@ theorem contMDiffAt_negPointTwistOfZero {x y : X} {σ : ∀ y, E y} (hσx : y = 
       (preferredChartReading_negPointTwistOfZero_eventuallyEq_dslope (hσx rfl))
   · exact hs.congr_of_eventuallyEq (preferredChartReading_negPointTwistOfZero_eventuallyEq_of_ne h)
 
-/-- Dividing an analytic section vanishing at `x` by the local parameter preserves analyticity. -/
+/-- Dividing an analytic section vanishing at {lean}`x` by the local parameter preserves
+analyticity. -/
 theorem contMDiff_negPointTwistOfZero {x : X} {σ : ∀ y, E y} (hσx : σ x = 0)
     (hσ : ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) ω (fun y ↦ TotalSpace.mk' F y (σ y))) :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, F)) ω
@@ -76,7 +83,7 @@ theorem contMDiff_negPointTwistOfZero {x : X} {σ : ∀ y, E y} (hσx : σ x = 0
   fun y ↦ contMDiffAt_negPointTwistOfZero (fun _ ↦ hσx) (hσ y)
 
 variable (F E) in
-/-- The linear map on sections induced by inclusion of the negative point twist in `E`. -/
+/-- The linear map on sections induced by inclusion of the negative point twist in {lean}`E`. -/
 def negPointTwistInclusion {n : ℕ∞ω} (x : X) :
     Cₛ^n⟮𝓘(ℂ); F, (negPointTwistCore F E x).Fiber⟯ →ₗ[ℂ] Cₛ^n⟮𝓘(ℂ); F, E⟯ where
   toFun τ := ⟨fun y ↦ pointTwistDiv F E x y (τ y),
@@ -91,7 +98,8 @@ theorem negPointTwistInclusion_apply {n : ℕ∞ω} (x : X)
     negPointTwistInclusion F E x τ y = pointTwistDiv F E x y (τ y) :=
   (rfl)
 
-/-- A section is the image of `τ` exactly when it vanishes at `x` and divides back to `τ`. -/
+/-- A section is the image of {lean}`τ` exactly when it vanishes at {lean}`x` and divides back to
+{lean}`τ`. -/
 theorem negPointTwistInclusion_eq_iff {n : ℕ∞ω} {x : X}
     {τ : Cₛ^n⟮𝓘(ℂ); F, (negPointTwistCore F E x).Fiber⟯} {s : Cₛ^n⟮𝓘(ℂ); F, E⟯} :
     negPointTwistInclusion F E x τ = s ↔ s x = 0 ∧ negPointTwistOfZero F x s = τ := by
@@ -113,7 +121,8 @@ theorem negPointTwistInclusion_injective {n : ℕ∞ω} (x : X) :
   have hτ := (negPointTwistInclusion_eq_iff (τ := τ) |>.mp rfl).2
   exact ContMDiffSection.ext (congrFun (hσ.symm.trans hτ))
 
-/-- An analytic section of `E` lies in the image of `E(-x)` exactly when it vanishes at `x`. -/
+/-- An analytic section of {lean}`E` lies in the image of $`E(-x)` exactly when it vanishes at
+{lean}`x`. -/
 theorem mem_range_negPointTwistInclusion {x : X} {s : Cₛ^ω⟮𝓘(ℂ); F, E⟯} :
     s ∈ LinearMap.range (negPointTwistInclusion F E x) ↔ s x = 0 := by
   constructor
@@ -156,24 +165,24 @@ theorem analyticOrderAt_preferredChartReading_negPointTwistInclusion [DecidableE
 
 variable (F E)
 
-/-- Twist negatively at `x`, then at every point of the list from right to left. -/
+/-- Twist negatively at {lean}`x`, then at every point of the list from right to left. -/
 @[expose] def iteratedNegPointTwistCore (x : X) : List X → VectorBundleCore ℂ X F (X × Bool)
   | [] => negPointTwistCore F E x
   | y :: l => negPointTwistCore F (iteratedNegPointTwistCore x l).Fiber y
 
-/-- An empty list of further points leaves the twist at `x`. -/
+/-- An empty list of further points leaves the twist at {lean}`x`. -/
 @[simp]
 theorem iteratedNegPointTwistCore_nil (x : X) :
     iteratedNegPointTwistCore F E x [] = negPointTwistCore F E x :=
   (rfl)
 
-/-- Prepending `y` applies one more negative point twist. -/
+/-- Prepending {lean}`y` applies one more negative point twist. -/
 theorem iteratedNegPointTwistCore_cons (x y : X) (l : List X) :
     iteratedNegPointTwistCore F E x (y :: l) =
       negPointTwistCore F (iteratedNegPointTwistCore F E x l).Fiber y :=
   (rfl)
 
-/-- Over a `C^n` manifold, the iterated negative twist of a `C^n` vector bundle is `C^n`. -/
+/-- Over a $`C^n` manifold, the iterated negative twist of a $`C^n` vector bundle is $`C^n`. -/
 instance iteratedNegPointTwistCore.isContMDiff {n : ℕ∞ω} [IsManifold 𝓘(ℂ) n X]
     [ContMDiffVectorBundle n F E 𝓘(ℂ)] (x : X) (l : List X) :
     (iteratedNegPointTwistCore F E x l).IsContMDiff 𝓘(ℂ) n := by
@@ -300,7 +309,7 @@ theorem negDivisorTwistSectionRange_coe_cons (x : X) (l : List X) :
   LinearMap.range_id
 
 /-- An analytic section belongs to the image of the iterated point-twist inclusions precisely
-when the order of each preferred chart reading dominates that point's multiplicity in `D`. -/
+when the order of each preferred chart reading dominates that point's multiplicity in {lean}`D`. -/
 @[simp]
 theorem mem_negDivisorTwistSectionRange [DecidableEq X] {D : Multiset X} {s : Cₛ^ω⟮𝓘(ℂ); F, E⟯} :
     s ∈ negDivisorTwistSectionRange F E D ↔

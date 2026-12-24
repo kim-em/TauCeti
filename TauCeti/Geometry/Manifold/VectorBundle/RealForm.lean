@@ -12,6 +12,9 @@ public import TauCeti.Topology.VectorBundle.RealForm
 import TauCeti.Geometry.Manifold.ContMDiff.LeftInverse
 import TauCeti.Topology.VectorBundle.RestrictScalars
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth conjugation and projection determined by a maximal real form
@@ -22,36 +25,38 @@ identification gives the smooth fiber involution fixing exactly the given real f
 Maximality is essential: the fixed vectors of a conjugate-linear involution span the complex
 fiber. The base is a real charted space, and real and complex scalar structures are explicit.
 
-For a real subbundle `L` whose fibres are maximal totally real, `V x = L x ⊕ i L x`, and the
-projection `P x` of `V x` onto `L x` along `i L x` (`TauCeti.totallyRealProjection`, defined for
-topological bundles in `TauCeti.Topology.VectorBundle.RealForm`) is a smooth bundle endomorphism.
-This is checked in a local frame `X` of `L`: read in a trivialization, the real frame `X` becomes
-a smooth family of complex-linear isomorphisms `ℂᵏ → F`, and `P` is the conjugate by this family
-of the coordinatewise real part. The computation is local, so the projection is `C^n` wherever it
-is defined on a neighbourhood.
+For a real subbundle $`L` whose fibres are maximal totally real, $`V x = L x \oplus i L x`, and the
+projection $`P(x)` of $`V(x)` onto $`L(x)` along $`i L(x)` ({name}`TauCeti.totallyRealProjection`,
+defined for topological bundles in {module}`TauCeti.Topology.VectorBundle.RealForm`) is a smooth
+bundle endomorphism. This is checked in a local frame $`X` of $`L`: read in a trivialization, the
+real frame $`X` becomes a smooth family of complex-linear isomorphisms $`\mathbb{C}^k \to F`, and
+$`P` is the conjugate by this family of the coordinatewise real part. The computation is local, so
+the projection is $`C^n` wherever it is defined on a neighbourhood.
 
 ## Main declarations
 
-* `TauCeti.maximalRealFormComplexificationEquiv`: the fiberwise continuous complex-linear
-  equivalence `ℂ ⊗[ℝ] W x ≃L[ℂ] V x` of a maximal totally real inclusion.
-* `TauCeti.maximalRealFormComplexificationDiffeomorph`: these equivalences as a `C^n`
+* {forward}`TauCeti.maximalRealFormComplexificationEquiv`: the fiberwise continuous complex-linear
+  equivalence from $`\mathbb{C} \otimes_{\mathbb{R}} W(x)` to $`V(x)` of a maximal totally real
+  inclusion.
+* {forward}`TauCeti.maximalRealFormComplexificationDiffeomorph`: these equivalences as a $`C^n`
   diffeomorphism of total spaces.
-* `TauCeti.maximalRealFormConjugationDiffeomorph`: the smooth fiber conjugation, with
-  `TauCeti.maximalRealFormConjugationDiffeomorph_apply` (its fiber action),
-  `TauCeti.maximalRealFormConjugationDiffeomorph_eq_self_iff` (its fixed locus is the given real
-  range), `TauCeti.maximalRealFormConjugationDiffeomorph_unique` and
-  `TauCeti.maximalRealFormConjugationDiffeomorph_congr_range`.
-* `TauCeti.maximalRealFormConjugationDiffeomorph_subtype_eq_self_iff`: the case of a subbundle
-  given by submodules.
-* `TauCeti.contMDiffAt_totallyRealProjection`, `TauCeti.contMDiff_totallyRealProjection`: the
-  projection is a smooth bundle endomorphism.
+* {forward}`TauCeti.maximalRealFormConjugationDiffeomorph`: the smooth fiber conjugation, with
+  {forward}`TauCeti.maximalRealFormConjugationDiffeomorph_apply` (its fiber action),
+  {forward}`TauCeti.maximalRealFormConjugationDiffeomorph_eq_self_iff` (its fixed locus is the given
+  real range), {forward}`TauCeti.maximalRealFormConjugationDiffeomorph_unique` and
+  {forward}`TauCeti.maximalRealFormConjugationDiffeomorph_congr_range`.
+* {forward}`TauCeti.maximalRealFormConjugationDiffeomorph_subtype_eq_self_iff`: the case of a
+  subbundle given by submodules.
+* {forward}`TauCeti.contMDiffAt_totallyRealProjection`,
+  {forward}`TauCeti.contMDiff_totallyRealProjection`: the projection is a smooth bundle
+  endomorphism.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix C.3, for conjugation along maximal totally
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix C.3, for conjugation along maximal totally
   real boundary conditions.
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2 and §2.6.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2 and §2.6.
 -/
 
 public noncomputable section
@@ -85,7 +90,7 @@ variable [FiniteDimensional ℝ F]
   [∀ x, ContinuousSMul ℝ (V x)]
 
 /-- The canonical complexification equivalence of a finite-rank maximal totally real inclusion
-at one fiber: `ContinuousLinearMap.complexificationEquivOfIsMaximalTotallyReal`, with the
+at one fiber: {name}`ContinuousLinearMap.complexificationEquivOfIsMaximalTotallyReal`, with the
 finite rank and Hausdorff fibers supplied by the bundle structures. -/
 def maximalRealFormComplexificationEquiv
     (i : ∀ x, W x →L[ℝ] V x) (x : B)
@@ -228,10 +233,10 @@ theorem maximalRealFormConjugationDiffeomorph_apply (i : ∀ x, W x →L[ℝ] V 
   simp only [← ContinuousLinearEquiv.coe_toLinearEquiv, ContinuousLinearEquiv.toLinearEquiv_symm,
     maximalRealFormComplexificationEquiv_toLinearEquiv]
 
-/-- Applying the smooth conjugation twice gives back the input point of the total space. This is
-not tagged `@[simp]`: `simp` already proves it from `maximalRealFormConjugationDiffeomorph_apply`
-and the fiberwise simp lemma
-`LinearMap.conjugationOfMaximalTotallyReal_conjugationOfMaximalTotallyReal`. -/
+/-- Applying the smooth conjugation twice gives back the input point of the total space. This is not
+tagged {attr}`@[simp]`: {tactic}`simp` already proves it from
+{name}`maximalRealFormConjugationDiffeomorph_apply` and the fiberwise simp lemma
+{name}`LinearMap.conjugationOfMaximalTotallyReal_conjugationOfMaximalTotallyReal`. -/
 theorem maximalRealFormConjugationDiffeomorph_apply_apply (i : ∀ x, W x →L[ℝ] V x)
     (hi : ContMDiff (IB.prod 𝓘(ℝ, F)) (IB.prod 𝓘(ℝ, G)) n
       (fun p : TotalSpace F W ↦ (⟨p.proj, i p.proj p.snd⟩ : TotalSpace G V)))
@@ -374,9 +379,10 @@ section Frame
 
 variable {U : Set B} {X : ι → Π x, V x}
 
-/-- **The projection onto a totally real subbundle is smooth, locally.** Let `L` have a `C^n`
-frame on an open set `U` whose points all have maximal totally real fibres. A field of
-endomorphisms equal on `U` to the projection onto `L` along `i L` is `C^n` at each point of `U`. -/
+/-- *The projection onto a totally real subbundle is smooth, locally.* Let {lean}`L` have a $`C^n`
+frame on an open set {lean}`U` whose points all have maximal totally real fibres. A field of
+endomorphisms equal on {lean}`U` to the projection onto {lean}`L` along $`i L` is $`C^n` at each
+point of {lean}`U`. -/
 theorem contMDiffAt_totallyRealProjection [ContMDiffVectorBundle n F V IB] (hU : IsOpen U)
     (hX : IsSubbundleFrameOn F L X U) (hXs : ∀ i, CMDiff[U] n (T% (X i)))
     (hL : ∀ y ∈ U,
@@ -431,9 +437,9 @@ theorem contMDiffAt_totallyRealProjection [ContMDiffVectorBundle n F V IB] (hU :
 
 end Frame
 
-/-- **The projection onto a smooth totally real subbundle is smooth.** If the fibres of a
-real subbundle `L` with `C^n` local frames are maximal totally real, the projection onto `L`
-along `i L` is a `C^n` section of the endomorphism bundle. -/
+/-- *The projection onto a smooth totally real subbundle is smooth.* If the fibres of a real
+subbundle {lean}`L` with $`C^n` local frames are maximal totally real, the projection onto {lean}`L`
+along $`i L` is a $`C^n` section of the endomorphism bundle. -/
 theorem contMDiff_totallyRealProjection [ContMDiffVectorBundle n F V IB]
     (hLs : HasLocalContMDiffSubbundleFrames IB n F ι L)
     (hL : ∀ x, IsMaximalTotallyReal ((LinearMap.lsmul ℂ (V x) Complex.I).restrictScalars ℝ) (L x)) :

@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.RegularValue.Scalar.DefiningFunction
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Sphere
 
+set_option doc.verso true
+
 /-!
 # Defining functions for closed disc images
 
@@ -18,12 +20,12 @@ open disc, sphere, and closed disc images. On the closed disc image its germ is 
 norm minus squared radius, read through the inverse coordinates. This turns a domain in bundle
 coordinates into an ambient regular domain, as needed for exteriors of tubular neighbourhoods.
 
-The construction uses `sphereBundleEquation` and
-`PartialDiffeomorph.exists_contMDiffMap_regular_definingFunction`.
+The construction uses {name}`TauCeti.sphereBundleEquation` and
+{name}`PartialDiffeomorph.exists_contMDiffMap_regular_definingFunction`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 5.47
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 5.47
   (regular domains) and Theorem 6.24 (tubular neighbourhoods).
 -/
 

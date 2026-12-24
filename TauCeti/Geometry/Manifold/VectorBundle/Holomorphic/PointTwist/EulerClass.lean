@@ -12,78 +12,86 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Basi
 public import TauCeti.Geometry.Manifold.VectorBundle.PreferredChartReading
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.EulerClass
 public import TauCeti.Topology.VectorBundle.Orientation.SectionIndex.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler number of a point twist
 
-Let `X` be a compact Riemann surface, `L → X` a complex line bundle with model fibre `ℂ`, and
-`x : X`. The point twist `L(x)` (`TauCeti.pointTwistCore`) is glued from `L` over `X ∖ {x}` and
-from the frames of `L` divided by the centred chart coordinate over the chart disc at `x`. This
-file proves that twisting at a point raises the Euler number of the underlying oriented real plane
-bundle by one:
-`⟨e(L(x)_ℝ), [X]⟩ = ⟨e(L_ℝ), [X]⟩ + 1`
-(`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist`). Here `e(L_ℝ)` is the Euler class of
-`L` with its canonical complex orientation (`TauCeti.complexEulerClass`), which defines the native
-line first Chern class (`TauCeti.lineFirstChernClass_def`), and `[X]` is the fundamental class of
-the canonical orientation of `X`. With the given section witness, this is the Chern-number half
-of step 4 of the proof of the Riemann–Roch formula for real Cauchy–Riemann operators
-(McDuff–Salamon, Theorem C.1.10).
+Let $`X` be a compact Riemann surface, $`L \to X` a complex line bundle with model fibre
+$`\mathbb{C}`, and $`x : X`. The point twist $`L(x)` ({name}`TauCeti.pointTwistCore`) is glued from
+$`L` over $`X \setminus \{x\}` and from the frames of $`L` divided by the centred chart coordinate
+over the chart disc at $`x`. This file proves that twisting at a point raises the Euler number of
+the underlying oriented real plane bundle by one:
+$`\langle e(L(x)_{\mathbb{R}}), [X]\rangle = \langle e(L_{\mathbb{R}}), [X]\rangle + 1`
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist`). Here $`e(L_{\mathbb{R}})` is
+the Euler class of $`L` with its canonical complex orientation ({name}`TauCeti.complexEulerClass`),
+which defines the native line first Chern class
+({name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass")}`TauCeti.lineFirstChernClass_def`),
+and $`[X]` is the fundamental class of the canonical orientation of $`X`. With the given section
+witness, this is the Chern-number half of step 4 of the proof of the Riemann–Roch formula for real
+Cauchy–Riemann operators (McDuff–Salamon, Theorem C.1.10).
 
-The proof counts zeros. Let `s` be a continuous section of `L` with finitely many zeros, nonzero at
-`x`. Multiplication by the canonical section of `𝒪(x)` (`TauCeti.pointTwistMul`) turns `s` into a
-continuous section of `L(x)` whose zeros are those of `s` together with `x`.
+The proof counts zeros. Let $`s` be a continuous section of $`L` with finitely many zeros, nonzero
+at $`x`. Multiplication by the canonical section of $`\mathcal{O}(x)`
+({name}`TauCeti.pointTwistMul`) turns $`s` into a continuous section of $`L(x)` whose zeros are
+those of $`s` together with $`x`.
 
-* Away from `x`, the two sections have the same fibre coordinates in the charts `(z, false)` of
-  `L(x)` and the preferred charts of `L`, which read the canonical orientations as the same
-  orientation of `ℂ`, so they have the same local index
-  (`TauCeti.sectionIndex_pointTwistMul_of_ne`).
-* At `x`, the twisted section reads `w ↦ (w - φ x) g(w)` in the chart `φ` of `X` at `x` and the
-  chart `(x, true)` of `L(x)`, with `g` continuous and `g (φ x) ≠ 0`. Its derivative at `φ x` is
-  multiplication by `g (φ x)`, of determinant `|g (φ x)|² > 0` over `ℝ`, and the centred chart
-  carries the canonical local orientation of `X` to that of `ℂ`
-  by the canonical maximal-atlas and chart/linear-equivalence orientation comparisons,
-  so its local index is `1`
-  (`TauCeti.sectionIndex_pointTwistMul_self`).
+* Away from $`x`, the two sections have the same fibre coordinates in the charts
+  {forward_lean}`(z, false)` of $`L(x)` and the preferred charts of $`L`, which read the canonical
+  orientations as the same orientation of $`\mathbb{C}`, so they have the same local index
+  ({forward}`TauCeti.sectionIndex_pointTwistMul_of_ne`).
+* At $`x`, the twisted section reads $`w \mapsto (w - \varphi x) g(w)` in the chart $`\varphi` of
+  $`X` at $`x` and the chart {forward_lean}`(x, true)` of $`L(x)`, with $`g` continuous and
+  $`g(\varphi(x)) \neq 0`. Its derivative at $`\varphi x` is multiplication by $`g(\varphi(x))`, of
+  determinant $`|g(\varphi(x))|^2 > 0` over $`\mathbb{R}`, and the centred chart carries the
+  canonical local orientation of $`X` to that of $`\mathbb{C}` by the canonical maximal-atlas and
+  chart/linear-equivalence orientation comparisons, so its local index is $`1`
+  ({forward}`TauCeti.sectionIndex_pointTwistMul_self`).
 
 Summing over zeros
-(`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`) gives the
-formula. For the trivial bundle the constant section `1` gives `⟨e(𝒪(x)_ℝ), [X]⟩ = 1`
-(`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_trivial`). On the Riemann sphere with
-`x = ∞` this is the Euler number `⟨e(𝒪(∞)_ℝ), [ℙ¹]⟩ = 1`, hence the native line-Chern number
-`c₁(𝒪(1))[ℙ¹] = 1` by `TauCeti.lineFirstChernClass_def`
-(`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_infty`,
-in `TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Sphere`).
+({name}`TauCeti.VectorBundleOrientation.evalFundamentalClass_eulerClass_eq_sum_sectionIndex`) gives
+the formula. For the trivial bundle the constant section $`1` gives
+$`\langle e(\mathcal{O}(x)_{\mathbb{R}}), [X]\rangle = 1`
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_trivial`). On the Riemann
+sphere with $`x = \infty` this is the Euler number
+$`\langle e(\mathcal{O}(\infty)_{\mathbb{R}}), [\mathbb{P}^1]\rangle = 1`, hence the native
+line-Chern number $`c_1(\mathcal{O}(1))[\mathbb{P}^1] = 1` by
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass")}`TauCeti.lineFirstChernClass_def`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Sphere")}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_infty`,
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Sphere`).
 
 ## Main results
 
-* `TauCeti.hasFDerivAt_sub_smul_comp_chartAt_symm`: the derivative of a chart reading with a
-  simple zero.
-* `TauCeti.evalFundamentalClass_complexEulerClass_eq_add_one_of_setOf_eq_insert`: adding a zero of
-  index one raises the Euler number by one.
-* `TauCeti.sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt`: the local index at a zero is the
-  sign of the Jacobian of its chart reading.
-* `TauCeti.sectionIndex_eq_one_of_hasFDerivAt_smulRight`: in particular, a zero whose chart
-  reading has the derivative of multiplication by a nonzero complex number has local index `1`.
-* `TauCeti.sectionIndex_pointTwistMul_of_ne` and `TauCeti.sectionIndex_pointTwistMul_self`: the
-  local indices of the twisted section.
-* `TauCeti.evalFundamentalClass_complexEulerClass_pointTwist`: the Euler number of `L(x)` is that
-  of `L` plus one.
-* `TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_trivial`: the Euler number of the
-  twist `𝒪(x)` of the trivial line bundle is one.
+* {forward}`TauCeti.hasFDerivAt_sub_smul_comp_chartAt_symm`: the derivative of a chart reading with
+  a simple zero.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_eq_add_one_of_setOf_eq_insert`: adding a
+  zero of index one raises the Euler number by one.
+* {forward}`TauCeti.sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt`: the local index at a zero is
+  the sign of the Jacobian of its chart reading.
+* {forward}`TauCeti.sectionIndex_eq_one_of_hasFDerivAt_smulRight`: in particular, a zero whose chart
+  reading has the derivative of multiplication by a nonzero complex number has local index $`1`.
+* {forward}`TauCeti.sectionIndex_pointTwistMul_of_ne` and
+  {forward}`TauCeti.sectionIndex_pointTwistMul_self`: the local indices of the twisted section.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist`: the Euler number of $`L(x)`
+  is that of $`L` plus one.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_trivial`: the Euler number of
+  the twist $`\mathcal{O}(x)` of the trivial line bundle is one.
 
 ## Implementation notes
 
-The section `s` with finitely many zeros and `s x ≠ 0` is a hypothesis. Constructing such a witness
-through generic sections requires the smooth real bundle data of that separate construction.
-The local index at `x` is computed for the model fibre
-`ℂ`, where the chart of `X` at `x` takes values in the model fibre, as the sign of a Jacobian
-determinant requires. Away from `x` the model fibre is any complex line.
+The section $`s` with finitely many zeros and $`s x \ne 0` is a hypothesis. Constructing such a
+witness through generic sections requires the smooth real bundle data of that separate construction.
+The local index at $`x` is computed for the model fibre $`\mathbb{C}`, where the chart of $`X` at
+$`x` takes values in the model fibre, as the sign of a Jacobian determinant requires. Away from $`x`
+the model fibre is any complex line.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11 (the Euler class evaluated through the zeros of a section).
 -/
 
@@ -116,10 +124,10 @@ local instance instVectorBundleRealPointTwistCoreEuler (x : X) :
 
 variable (hF : finrank ℂ F = 1)
 
-/-- **Local indices of the twisted section away from the twisting point.** Away from `x`, a
-continuous section `s` of a complex line bundle `L` and the section `pointTwistMul ∘ s` of the
-point twist `L(x)` have the same local index, for the canonical orientations of `L`, `L(x)` and
-`X`. -/
+/-- *Local indices of the twisted section away from the twisting point.* Away from {lean}`x`, a
+continuous section {lean}`s` of a complex line bundle $`L` and the section
+{name}`TauCeti.pointTwistMul` composed with {lean}`s` of the point twist $`L(x)` have the same local
+index, for the canonical orientations of $`L`, $`L(x)` and {lean}`X`. -/
 theorem sectionIndex_pointTwistMul_of_ne {x z : X} (hzx : z ≠ x) {s : ∀ z, E z}
     (hs : Continuous fun z ↦ TotalSpace.mk' F z (s z)) :
     (VectorBundleOrientation.reindex (finCongr (by rw [hF]))
@@ -152,10 +160,11 @@ theorem sectionIndex_pointTwistMul_of_ne {x z : X} (hzx : z ≠ x) {s : ∀ z, E
 omit [T2Space X] [IsManifold 𝓘(ℂ, ℂ) 1 X] [NormedSpace ℝ F] [IsScalarTower ℝ ℂ F]
   [FiniteDimensional ℂ F]
   [∀ z, Module ℝ (E z)] [∀ z, IsScalarTower ℝ ℂ (E z)] in
-/-- **The derivative of a chart reading with a simple zero.** Let `φ` be the chart of `X` at `x`.
-If near `φ x` a function `f` is `w ↦ (w - φ x) G(φ⁻¹ w)`, with `G` continuous at `x`, then the real
-derivative of `f` at `φ x` is multiplication by `G x`. This is how the sections of the point twists
-read at the twisting point. -/
+/-- *The derivative of a chart reading with a simple zero.* Let $`\varphi` be the chart of {lean}`X`
+at {lean}`x`. If near $`\varphi x` a function {lean}`f` is
+$`w \mapsto (w - \varphi x) G(\varphi^{-1} w)`, with {lean}`G` continuous at {lean}`x`, then the
+real derivative of {lean}`f` at $`\varphi x` is multiplication by {lean}`G x`. This is how the
+sections of the point twists read at the twisting point. -/
 theorem hasFDerivAt_sub_smul_comp_chartAt_symm {x : X} {f : ℂ → ℂ} {G : X → ℂ}
     (hG : ContinuousAt G x)
     (hf : f =ᶠ[𝓝 (chartAt ℂ x x)] fun w ↦ (w - chartAt ℂ x x) • G ((chartAt ℂ x).symm w)) :
@@ -183,11 +192,12 @@ local instance instVectorBundleRealCountPointTwistEuler₁ : VectorBundle ℝ �
 local instance instVectorBundleRealCountPointTwistEuler₂ : VectorBundle ℝ ℂ L₂ :=
   VectorBundle.restrictScalars ℝ ℂ ℂ L₂
 
-/-- **Adding a zero of index one raises the Euler number by one.** Let `σ₁` and `σ₂` be continuous
-sections of complex line bundles `L₁` and `L₂` with fibre `ℂ` over a compact Riemann surface `X`,
-where `σ₁` has finitely many zeros, does not vanish at `x`, and the zeros of `σ₂` are those of `σ₁`
-together with `x`. If the local indices of `σ₂` and `σ₁` agree off `x` and `σ₂` has local index `1`
-at `x`, then `⟨e(L₂), [X]⟩ = ⟨e(L₁), [X]⟩ + 1`. -/
+/-- *Adding a zero of index one raises the Euler number by one.* Let {lean}`σ₁` and {lean}`σ₂` be
+continuous sections of complex line bundles {lean}`L₁` and {lean}`L₂` with fibre $`\mathbb{C}` over
+a compact Riemann surface {lean}`X`, where {lean}`σ₁` has finitely many zeros, does not vanish at
+{lean}`x`, and the zeros of {lean}`σ₂` are those of {lean}`σ₁` together with {lean}`x`. If the local
+indices of {lean}`σ₂` and {lean}`σ₁` agree off {lean}`x` and {lean}`σ₂` has local index $`1` at
+{lean}`x`, then $`\langle e(L_2), [X]\rangle = \langle e(L_1), [X]\rangle + 1`. -/
 theorem evalFundamentalClass_complexEulerClass_eq_add_one_of_setOf_eq_insert [CompactSpace X]
     (x : X) {σ₁ : ∀ z, L₁ z} {σ₂ : ∀ z, L₂ z}
     (hσ₁ : Continuous fun z ↦ TotalSpace.mk' ℂ z (σ₁ z))
@@ -241,9 +251,10 @@ local instance instVectorBundleRealLinePointTwistCoreEuler (x : X) :
   VectorBundle.restrictScalars ℝ ℂ ℂ _
 
 omit [T2Space X] [IsManifold 𝓘(ℂ, ℂ) 1 X] [∀ z, Module ℝ (L z)] [∀ z, IsScalarTower ℝ ℂ (L z)] in
-/-- In the chart `φ` of `X` at `x` and the chart `(x, true)` of the point twist, the twisted
-section reads `w ↦ (w - φ x) g(φ⁻¹ w)`, where `g` is the fibre coordinate of `s` in the chart of
-`L` at `x`. Its real derivative at `φ x` is multiplication by `g x`. -/
+/-- In the chart $`\varphi` of {lean}`X` at {lean}`x` and the chart {lean}`(x, true)` of the point
+twist, the twisted section reads $`w \mapsto (w - \varphi x) g(\varphi^{-1} w)`, where $`g` is the
+fibre coordinate of {lean}`s` in the chart of {lean}`L` at {lean}`x`. Its real derivative at
+$`\varphi x` is multiplication by $`g(x)`. -/
 private theorem hasFDerivAt_pointTwistMul_chartAt (x : X) {s : ∀ z, L z}
     (hs : Continuous fun z ↦ TotalSpace.mk' ℂ z (s z)) :
     HasFDerivAt (fun w ↦ (trivializationAt ℂ (pointTwistCore ℂ L x).Fiber x
@@ -271,12 +282,13 @@ private theorem hasFDerivAt_pointTwistMul_chartAt (x : X) {s : ∀ z, L z}
   exact hasFDerivAt_sub_smul_comp_chartAt_symm ((eL.continuousOn_snd_apply_mk hs).continuousAt
     (eL.open_baseSet.mem_nhds (mem_baseSet_trivializationAt ℂ L x))) hfeq
 
-/-- **The local index at a zero is the sign of the Jacobian of its chart reading.** Let `σ` be a
-continuous section of a complex line bundle `L` with fibre `ℂ` over a Riemann surface `X`,
-vanishing at `x`. If the reading of `σ` in the chart `φ` of `X` at `x` and the chart of `L` at `x`
-has, at `φ x`, a real derivative `D` with `det D ≠ 0`, then the local index of `σ` at `x`, for the
-canonical orientations of `L` and `X`, is the sign of `det D`. Since `D` is injective, the zero is
-isolated: the reading has no other zero near `φ x`. -/
+/-- *The local index at a zero is the sign of the Jacobian of its chart reading.* Let {lean}`σ` be a
+continuous section of a complex line bundle {lean}`L` with fibre $`\mathbb{C}` over a Riemann
+surface {lean}`X`, vanishing at {lean}`x`. If the reading of {lean}`σ` in the chart $`\varphi` of
+{lean}`X` at {lean}`x` and the chart of {lean}`L` at {lean}`x` has, at $`\varphi x`, a real
+derivative {lean}`D` with $`\det D \ne 0`, then the local index of {lean}`σ` at {lean}`x`, for the
+canonical orientations of {lean}`L` and {lean}`X`, is the sign of $`\det D`. Since {lean}`D` is
+injective, the zero is isolated: the reading has no other zero near $`\varphi x`. -/
 theorem sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt (x : X) {σ : ∀ z, L z}
     (hσ : Continuous fun z ↦ TotalSpace.mk' ℂ z (σ z)) (hσx : σ x = 0) {D : ℂ →L[ℝ] ℂ}
     (hA : HasFDerivAt (preferredChartReading ℂ ℂ σ x) D (chartAt ℂ x x))
@@ -304,11 +316,13 @@ theorem sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt (x : X) {σ : ∀ z, L z
       (IsManifold.chart_mem_maximalAtlas (n := 1) x) (hUφ hxU))
     hA hD
 
-/-- **A zero with nonzero complex-linear derivative has local index one.** Let `σ` be a continuous
-section of a complex line bundle `L` with fibre `ℂ` over a Riemann surface `X`, vanishing at `x`.
-If the reading of `σ` in the chart `φ` of `X` at `x` and the chart of `L` at `x` has, at `φ x`, the
-real derivative of multiplication by a nonzero `c`, of determinant `|c|² > 0`, then the local index
-of `σ` at `x` is `1`, for the canonical orientations of `L` and `X`. -/
+/-- *A zero with nonzero complex-linear derivative has local index one.* Let {lean}`σ` be a
+continuous section of a complex line bundle {lean}`L` with fibre $`\mathbb{C}` over a Riemann
+surface {lean}`X`, vanishing at {lean}`x`. If the reading of {lean}`σ` in the chart $`\varphi` of
+{lean}`X` at {lean}`x` and the chart of {lean}`L` at {lean}`x` has, at $`\varphi x`, the real
+derivative of multiplication by a nonzero {lean}`c`, of determinant $`|c|^2 > 0`, then the local
+index of {lean}`σ` at {lean}`x` is $`1`, for the canonical orientations of {lean}`L` and {lean}`X`.
+-/
 theorem sectionIndex_eq_one_of_hasFDerivAt_smulRight (x : X) {σ : ∀ z, L z}
     (hσ : Continuous fun z ↦ TotalSpace.mk' ℂ z (σ z)) (hσx : σ x = 0) {c : ℂ} (hc : c ≠ 0)
     (hA : HasFDerivAt (preferredChartReading ℂ ℂ σ x) ((ContinuousLinearMap.id ℝ ℂ).smulRight c)
@@ -324,10 +338,10 @@ theorem sectionIndex_eq_one_of_hasFDerivAt_smulRight (x : X) {σ : ∀ z, L z}
     SignType.coe_one]
 
 omit [∀ z, Module ℝ (L z)] [∀ z, IsScalarTower ℝ ℂ (L z)] in
-/-- **The local index of the twisted section at the twisting point is one.** For a continuous
-section `s` of a complex line bundle `L` with `s x ≠ 0`, the section `pointTwistMul ∘ s` of the
-point twist `L(x)` has a zero at `x` of local index `1`, for the canonical orientations of `L(x)`
-and `X`. -/
+/-- *The local index of the twisted section at the twisting point is one.* For a continuous section
+{lean}`s` of a complex line bundle {lean}`L` with {lean}`s x ≠ 0`, the section
+{name}`TauCeti.pointTwistMul` composed with {lean}`s` of the point twist $`L(x)` has a zero at
+{lean}`x` of local index $`1`, for the canonical orientations of $`L(x)` and {lean}`X`. -/
 theorem sectionIndex_pointTwistMul_self (x : X) {s : ∀ z, L z}
     (hs : Continuous fun z ↦ TotalSpace.mk' ℂ z (s z)) (hsx : s x ≠ 0) :
     (VectorBundleOrientation.reindex (finCongr (by rw [finrank_self]))
@@ -345,11 +359,12 @@ theorem sectionIndex_pointTwistMul_self (x : X) {s : ∀ z, L z}
 
 /-! ### The Euler number of the point twist -/
 
-/-- **Twisting at a point raises the Euler number by one.** Let `L` be a complex line bundle over
-a compact Riemann surface `X` and `x : X`. If `L` has a continuous section with finitely many zeros
-that does not vanish at `x`, then the Euler class of the underlying oriented real plane bundle of
-the point twist `L(x)`, evaluated on the fundamental class of `X`, is that of `L` plus one:
-`⟨e(L(x)_ℝ), [X]⟩ = ⟨e(L_ℝ), [X]⟩ + 1`. -/
+/-- *Twisting at a point raises the Euler number by one.* Let {lean}`L` be a complex line bundle
+over a compact Riemann surface {lean}`X` and $`x : X`. If {lean}`L` has a continuous section with
+finitely many zeros that does not vanish at {lean}`x`, then the Euler class of the underlying
+oriented real plane bundle of the point twist $`L(x)`, evaluated on the fundamental class of
+{lean}`X`, is that of {lean}`L` plus one:
+$`\langle e(L(x)_{\mathbb{R}}), [X]\rangle = \langle e(L_{\mathbb{R}}), [X]\rangle + 1`. -/
 theorem evalFundamentalClass_complexEulerClass_pointTwist [CompactSpace X] (x : X)
     {s : ∀ z, L z} (hs : Continuous fun z ↦ TotalSpace.mk' ℂ z (s z))
     (hZ : {z | s z = 0}.Finite) (hsx : s x ≠ 0) :
@@ -370,11 +385,11 @@ theorem evalFundamentalClass_complexEulerClass_pointTwist [CompactSpace X] (x : 
 
 end Line
 
-/-- **The point twist of the trivial line bundle has Euler number one.** On a compact Riemann
-surface `X`, the twist `𝒪(x)` of the trivial line bundle at a point satisfies
-`⟨e(𝒪(x)_ℝ), [X]⟩ = 1`. On the Riemann sphere with `x = ∞` this is the Euler number
-`⟨e(𝒪(∞)_ℝ), [ℙ¹]⟩ = 1`, hence `c₁(𝒪(1))[ℙ¹] = 1` by the native line first Chern
-class definition. -/
+/-- *The point twist of the trivial line bundle has Euler number one.* On a compact Riemann surface
+{lean}`X`, the twist $`\mathcal{O}(x)` of the trivial line bundle at a point satisfies
+$`\langle e(\mathcal{O}(x)_{\mathbb{R}}), [X]\rangle = 1`. On the Riemann sphere with $`x = \infty`
+this is the Euler number $`\langle e(\mathcal{O}(\infty)_{\mathbb{R}}), [\mathbb{P}^1]\rangle = 1`,
+hence $`c_1(\mathcal{O}(1))[\mathbb{P}^1] = 1` by the native line first Chern class definition. -/
 theorem evalFundamentalClass_complexEulerClass_pointTwist_trivial [CompactSpace X] (x : X) :
     ((complexHomologicalOrientation X).evalFundamentalClass Complex.finrank_real_complex
         (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id X)

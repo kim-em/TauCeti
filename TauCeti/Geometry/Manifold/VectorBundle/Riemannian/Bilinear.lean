@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.SmulRight
 
+set_option doc.verso true
+
 /-!
 # Products of metric-dual covectors
 
@@ -30,8 +32,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V]
   {n : ℕ∞ω} [IsContMDiffRiemannianBundle I n F V]
 
-/-- The product `⟪σ, ·⟫ ⟪τ, ·⟫` of metric-dual covectors is as regular as its two sections
-and the metric, as a section of the native bilinear-form bundle. -/
+/-- The product $`\langle \sigma, \cdot \rangle \, \langle \tau, \cdot \rangle` of metric-dual
+covectors is as regular as its two sections and the metric, as a section of the native bilinear-form
+bundle. -/
 theorem ContMDiffAt.innerSL_smulRight_bundle {σ τ : Π x, V x} {x : M}
     (hσ : ContMDiffAt I (I.prod 𝓘(ℝ, F)) n (T% σ) x)
     (hτ : ContMDiffAt I (I.prod 𝓘(ℝ, F)) n (T% τ) x) :

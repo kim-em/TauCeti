@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Complex
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondCovariantDerivative.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the rough Laplacian under local isometries and invariant connections
 
-Let `f : M → N` be a local Riemannian isometry and `A x : V' (f x) → V x` fibrewise linear maps
-intertwining smooth connections `∇` on `V → M` and `∇'` on `V' → N`, in the sense that
-`∇ (f^* τ) x = A x ∘ ∇' τ (f x) ∘ df_x` for the pullbacks `f^* τ = (x ↦ A x (τ (f x)))` of smooth
-sections. Then the rough Laplacians built with the Levi-Civita connections are intertwined
-(`TauCeti.IsLocalRiemannianIsometry.roughLaplacian_comp`):
+Let $`f : M \to N` be a local Riemannian isometry and $`A(x) : V'(f(x)) \to V(x)` fibrewise linear
+maps intertwining smooth connections $`\nabla` on $`V \to M` and $`\nabla'` on $`V' \to N`, in the
+sense that $`\nabla(f^* \tau)(x) = A(x) \circ \nabla' \tau(f(x)) \circ df_x` for the pullbacks
+$`f^* \tau = (x \mapsto A(x)(\tau(f(x))))` of smooth sections. Then the rough Laplacians built with
+the Levi-Civita connections are intertwined
+({forward}`TauCeti.IsLocalRiemannianIsometry.roughLaplacian_comp`):
 
-`∇*∇ (f^* σ) = f^* (∇'*∇' σ)`.
+$`\nabla^*\nabla (f^* \sigma) = f^* (\nabla'^*\nabla' \sigma)`.
 
 Taking traces in orthonormal bases, this follows from the naturality of the second covariant
-derivative (`TauCeti.IsLocalRiemannianIsometry.secondCovariantDerivative_comp`), since `df_x` maps
-an orthonormal basis of `T_x M` to one of `T_{f x} N`.
+derivative ({name}`TauCeti.IsLocalRiemannianIsometry.secondCovariantDerivative_comp`), since $`df_x`
+maps an orthonormal basis of $`T_x M` to one of $`T_{f x} N`.
 
-The main application is to a group `G` acting on `M` by isometries and on a complex bundle `E`
-by fibrewise continuous complex-linear maps `Φ g y : E (g⁻¹ • y) → E y` (for instance a
-`TauCeti.IsometricBundleAction` or a `TauCeti.LinearBundleAction`), with a complex-linear
-connection `∇` that is invariant: `∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`, where
-`g • σ = (y ↦ Φ g y (σ (g⁻¹ • y)))`. Then the rough Laplacian `∇*∇` and the positive
-connection Laplacian `1 + ∇*∇` commute with the action on smooth sections
-(`CovariantDerivative.complexSmoothRoughLaplacian_smul_section`,
-`CovariantDerivative.id_add_complexSmoothRoughLaplacian_smul_section`). This is the form in which
-an operator commuting with the action enters the equivariant spectral theory of elliptic operators,
-for instance the invariance of the spectral powers of `1 + ∇*∇`.
+The main application is to a group $`G` acting on $`M` by isometries and on a complex bundle $`E` by
+fibrewise continuous complex-linear maps $`\Phi g y : E (g^{-1} \cdot y) \to E y` (for instance a
+{name (scope := "TauCeti.Topology.VectorBundle.IsometricAction")}`TauCeti.IsometricBundleAction` or
+a {name (scope := "TauCeti.Topology.VectorBundle.LinearAction")}`TauCeti.LinearBundleAction`), with
+a complex-linear connection $`\nabla` that is invariant:
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`,
+where $`g \cdot \sigma = (y \mapsto \Phi g y (\sigma (g^{-1} \cdot y)))`. Then the rough Laplacian
+$`\nabla^*\nabla` and the positive connection Laplacian $`1 + \nabla\cdot\nabla` commute with the
+action on smooth sections ({forward}`CovariantDerivative.complexSmoothRoughLaplacian_smul_section`,
+{forward}`CovariantDerivative.id_add_complexSmoothRoughLaplacian_smul_section`). This is the form in
+which an operator commuting with the action enters the equivariant spectral theory of elliptic
+operators, for instance the invariance of the spectral powers of $`1 + \nabla\cdot\nabla`.
 
 ## Main results
 
-* `TauCeti.IsLocalRiemannianIsometry.roughLaplacian_comp`: the rough Laplacian of a pulled-back
-  section is the pullback of the rough Laplacian.
-* `CovariantDerivative.complexSmoothRoughLaplacian_smul_section`: the rough Laplacian of an
+* {forward}`TauCeti.IsLocalRiemannianIsometry.roughLaplacian_comp`: the rough Laplacian of a
+  pulled-back section is the pullback of the rough Laplacian.
+* {forward}`CovariantDerivative.complexSmoothRoughLaplacian_smul_section`: the rough Laplacian of an
   invariant complex-linear connection commutes with the action.
-* `CovariantDerivative.id_add_complexSmoothRoughLaplacian_smul_section`: so does `1 + ∇*∇`.
+* {forward}`CovariantDerivative.id_add_complexSmoothRoughLaplacian_smul_section`: so does
+  $`1 + \nabla\cdot\nabla`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Proposition 5.13 (naturality of the Levi-Civita connection).
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §6 (`G`-invariant elliptic operators).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §6 ($`G`-invariant elliptic operators).
 -/
 
 public section
@@ -83,12 +90,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   (cov' : _root_.CovariantDerivative J F' V') [ContMDiffCovariantDerivative cov' ∞]
   {f : M → N}
 
-/-- **The rough Laplacian is natural under local Riemannian isometries.** Let `f : M → N` be a
-local Riemannian isometry and `A x : V' (f x) → V x` fibrewise linear maps intertwining smooth
-connections `∇` on `V` and `∇'` on `V'`: on every smooth section `τ` of `V'`,
-`∇ (x ↦ A x (τ (f x))) x = A x ∘ ∇' τ (f x) ∘ df_x`. Then for a smooth section `σ` of `V'` whose
-pullback `f^* σ = (x ↦ A x (σ (f x)))` is smooth, the rough Laplacians built with the Levi-Civita
-connections satisfy `∇*∇ (f^* σ) x = A x (∇'*∇' σ (f x))`. -/
+/-- *The rough Laplacian is natural under local Riemannian isometries.* Let $`f : M \to N` be a
+local Riemannian isometry and {lean}`A x : V' (f x) → V x` fibrewise linear maps intertwining smooth
+connections $`\nabla` on {lean}`V` and $`\nabla'` on {lean}`V'`: on every smooth section $`\tau` of
+{lean}`V'`, $`\nabla(x \mapsto A(x)(\tau(f(x))))(x) = A(x) \circ \nabla' \tau(f(x)) \circ df_x`.
+Then for a smooth section {lean}`σ` of {lean}`V'` whose pullback
+$`f^* \sigma = (x \mapsto A(x)(\sigma(f(x))))` is smooth, the rough Laplacians built with the
+Levi-Civita connections satisfy
+$`\nabla^*\nabla (f^* \sigma)(x) = A(x)(\nabla'^*\nabla' \sigma(f(x)))`. -/
 theorem roughLaplacian_comp (hf : IsLocalRiemannianIsometry I J f)
     (A : ∀ x, V' (f x) →L[ℝ] V x)
     (hA : ∀ τ : Π y : N, V' y, CMDiff ∞ (T% τ) → ∀ x,
@@ -127,13 +136,15 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [FiniteDimens
 local instance : IsContMDiffRiemannianBundle I 1 EM (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.of_le (n := ∞) (by exact_mod_cast le_top)
 
-/-- **The rough Laplacian of an invariant connection commutes with the action.** Let a group `G`
-act on a Riemannian manifold `M` by isometries and on a complex bundle `E` by fibrewise continuous
-complex-linear maps `Φ g y : E (g⁻¹ • y) → E y`, moving a section `u` to
-`g • u = (y ↦ Φ g y (u (g⁻¹ • y)))`. If a complex-linear connection `∇` is invariant,
-`∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y` on smooth sections `σ`, then its rough
-Laplacian `∇*∇` commutes with the action: whenever the smooth section `v` is `g • u`,
-`∇*∇ v = g • ∇*∇ u`. -/
+/-- *The rough Laplacian of an invariant connection commutes with the action.* Let a group {lean}`G`
+act on a Riemannian manifold {lean}`M` by isometries and on a complex bundle {lean}`E` by fibrewise
+continuous complex-linear maps {lean}`Φ g y : E (g⁻¹ • y) → E y`, moving a section {lean}`u` to
+$`g \cdot u = (y \mapsto \Phi g y (u (g^{-1} \cdot y)))`. If a complex-linear connection $`\nabla`
+is invariant,
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
+on smooth sections $`\sigma`, then its rough Laplacian $`\nabla^*\nabla` commutes with the action:
+whenever the smooth section {lean}`v` is $`g \cdot u`,
+$`\nabla\cdot\nabla v = g \cdot \nabla\cdot\nabla u`. -/
 theorem complexSmoothRoughLaplacian_smul_section
     (hG : ∀ g : G, IsLocalRiemannianIsometry I I (fun x : M ↦ g • x))
     (hcov : ∀ (g : G) (σ : Π x : M, E x),
@@ -152,10 +163,10 @@ theorem complexSmoothRoughLaplacian_smul_section
   exact (hG g⁻¹).roughLaplacian_comp cov cov
     (fun z ↦ (Φ g z).restrictScalars ℝ) (hcov g) u.contMDiff hvd y
 
-/-- **The positive connection Laplacian of an invariant connection commutes with the action.**
-Under the hypotheses of `CovariantDerivative.complexSmoothRoughLaplacian_smul_section`,
-whenever the smooth section `v` is `g • u = (y ↦ Φ g y (u (g⁻¹ • y)))`, the operator
-`L = 1 + ∇*∇` satisfies `L v = g • L u`. -/
+/-- *The positive connection Laplacian of an invariant connection commutes with the action.* Under
+the hypotheses of {name}`CovariantDerivative.complexSmoothRoughLaplacian_smul_section`, whenever the
+smooth section {lean}`v` is $`g \cdot u = (y \mapsto \Phi g y (u (g^{-1} \cdot y)))`, the operator
+$`L = 1 + \nabla\cdot\nabla` satisfies $`L v = g \cdot L u`. -/
 theorem id_add_complexSmoothRoughLaplacian_smul_section
     (hG : ∀ g : G, IsLocalRiemannianIsometry I I (fun x : M ↦ g • x))
     (hcov : ∀ (g : G) (σ : Π x : M, E x),

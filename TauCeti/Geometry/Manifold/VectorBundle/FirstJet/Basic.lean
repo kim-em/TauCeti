@@ -19,87 +19,100 @@ import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
 import TauCeti.Topology.FiberBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-jet bundle of a vector bundle
 
-For a `C^1` vector bundle `V → M` with model fibre `F` over a `C^1` manifold modelled on `E`, the
-first-jet bundle `J¹V` records the value and the first derivative of local sections. We construct
-it as a vector bundle with fibre `F × (E →L[𝕜] F)`. Over the domain of the preferred chart `φᵢ`
-of `M` and the preferred trivialization `eᵢ` of `V` at a point `i`, a first jet is the value and
-the chart derivative of a local representative `z ↦ eᵢ (s (φᵢ⁻¹ z))` of a section `s`. Changing
-from `i` to `j` transforms these by `ContinuousLinearMap.firstJetPullback`: the value by the
-coordinate change `g` of `V`, the derivative by the product rule for `g` and the chain rule for the
-change of charts.
+For a $`C^1` vector bundle $`V \to M` with model fibre $`F` over a $`C^1` manifold modelled on $`E`,
+the first-jet bundle $`J^1V` records the value and the first derivative of local sections. We
+construct it as a vector bundle with fibre the product of $`F` and the space of continuous
+$`\mathbb{k}`-linear maps from $`E` to $`F`. Over the domain of the preferred chart $`\varphi_i` of
+$`M` and the preferred trivialization $`e_i` of $`V` at a point $`i`, a first jet is the value and
+the chart derivative of a local representative $`z \mapsto e_i(s(\varphi_i^{-1}(z)))` of a section
+$`s`. Changing from $`i` to $`j` transforms these by {name}`ContinuousLinearMap.firstJetPullback`:
+the value by the coordinate change $`g` of $`V`, the derivative by the product rule for $`g` and the
+chain rule for the change of charts.
 
 ## Main definitions and results
 
-* `TauCeti.FirstJetBundle.coordChange`: the first-jet coordinate changes. They satisfy the identity
-  and cocycle laws (`TauCeti.FirstJetBundle.coordChange_self_apply`,
-  `TauCeti.FirstJetBundle.coordChange_comp_apply`), the latter by the product and chain rules
-  `TauCeti.FirstJetBundle.fderivWithin_fiberCoordChange_trans`, and they are `C^n` when `V` and `M`
-  are `C^(n+1)` (`TauCeti.FirstJetBundle.contMDiffOn_coordChange`).
-* `TauCeti.firstJetBundleCore` and `TauCeti.FirstJetBundle`: the vector bundle core and the
-  first-jet bundle itself, a `C^n` vector bundle when `V` and `M` are `C^(n+1)`
-  (`TauCeti.FirstJetBundle.contMDiffVectorBundle`).
-* `TauCeti.FirstJetBundle.localRep`: the local representative of a section in a chart and
-  trivialization. Local representatives in two charts are related by the coordinate change of `V`
-  and the change of charts (`TauCeti.FirstJetBundle.localRep_eventuallyEq_fiberCoordChange`), and
-  near the image of the base point it is linear in the section
-  (`TauCeti.FirstJetBundle.localRep_add_eventuallyEq`,
-  `TauCeti.FirstJetBundle.localRep_smul_eventuallyEq`). The local representatives of a continuous
-  section are continuous where they are defined (`Continuous.continuousOn_localRep`). The
-  transformation law and the smoothness of local representatives of smooth sections
-  (`TauCeti.FirstJetBundle.localRep_eventuallyEq_coordChange_nhds`,
-  `TauCeti.FirstJetBundle.contDiffAt_localRep`) hold for any fibre bundle with a normed model
-  fibre, not only for vector bundles. A section built from local coordinates and a cutoff
-  recovers the coordinates where the cutoff is one (`PartialEquiv.localRep_smul_symm_eq`).
-* `TauCeti.FirstJetBundle.jet`: the first jet `j¹s(x)` of a section. For a section differentiable
-  at the point, in every chart it is the value and the chart derivative of the local
-  representative (`TauCeti.FirstJetBundle.trivializationAt_jet`), and it is a `C^n` section of
-  `J¹V` for a `C^(n+1)` section `s` (`TauCeti.FirstJetBundle.contMDiff_jet`).
-  For the trivial bundle over a model space it is `(s x, fderiv 𝕜 s x)`, and for a constant
-  section `v` of a trivial bundle it is `(v, 0)` (`TauCeti.FirstJetBundle.jet_trivial_const`).
-  Its vanishing is equivalent to zero value and chart derivative
-  (`TauCeti.FirstJetBundle.jet_eq_zero_iff_localRep`).
-* `TauCeti.FirstJetBundle.value` and `TauCeti.FirstJetBundle.ofDeriv`: the fibres of the projection
-  `J¹V → V` and of the inclusion `Hom(TM, V) → J¹V` of continuous linear maps (for
-  finite-dimensional fibres, `Hom(TM, V) = T*M ⊗ V`). The projection sends `j¹s(x)` to
-  `s x` and is surjective (`TauCeti.FirstJetBundle.value_surjective`), the inclusion is injective
-  (`TauCeti.FirstJetBundle.ofDeriv_injective`), their composite is zero
-  (`TauCeti.FirstJetBundle.value_comp_ofDeriv`), and the sequence
-  `0 → Hom(TₓM, Vₓ) → J¹Vₓ → Vₓ → 0` is exact in the middle
-  (`TauCeti.FirstJetBundle.range_ofDeriv`), hence exact. The
-  inclusion is intrinsic: in every chart it reads `L` in that chart and trivialization
-  (`TauCeti.FirstJetBundle.coordChange_ofDeriv`).
-* `TauCeti.FirstJetBundle.jet_snd_eq_mfderiv` and `TauCeti.FirstJetBundle.jet_snd_eq_mvfderiv`:
-  the derivative coordinate of `j¹s(x)` is the manifold derivative of `s` read in the
-  trivialization at `x`. For `s` differentiable at `x`, the derivative of `s` read in the chart
-  of the total space at `s x` is `u ↦ (u, A u)` for this coordinate `A`
-  (`TauCeti.FirstJetBundle.mfderiv_section_apply`). For a section `σ` of a trivial bundle it is
-  `mvfderiv I σ x`
-  (`TauCeti.FirstJetBundle.jet_trivial_snd_eq_mvfderiv`), so the first jet is
-  `(σ x, mvfderiv I σ x)` (`TauCeti.FirstJetBundle.jet_trivial`); there the value of a jet is its
-  value coordinate (`TauCeti.FirstJetBundle.value_trivial`) and the jet of `L` is `(0, L)`
-  (`TauCeti.FirstJetBundle.ofDeriv_trivial`).
-* `TauCeti.FirstJetBundle.exists_contMDiffAt_jet_eq`: every first jet is the first jet of a
-  section that is `C^n` at the base point. More precisely, a first jet with coordinates `(w, A)` in
-  a first-jet chart is the first jet of the section `TauCeti.FirstJetBundle.affineSection` which
-  reads as the affine map `z ↦ w + A (z - φ y)` in that chart
-  (`TauCeti.FirstJetBundle.jet_affineSection`); when `M` and `V` are `C^n`, this section is `C^n`
-  on the whole first-jet chart domain (`TauCeti.FirstJetBundle.contMDiffAt_affineSection`).
+* {forward}`TauCeti.FirstJetBundle.coordChange`: the first-jet coordinate changes. They satisfy the
+  identity and cocycle laws ({forward}`TauCeti.FirstJetBundle.coordChange_self_apply`,
+  {forward}`TauCeti.FirstJetBundle.coordChange_comp_apply`), the latter by the product and chain
+  rules {forward}`TauCeti.FirstJetBundle.fderivWithin_fiberCoordChange_trans`, and they are $`C^n`
+  when $`V` and $`M` are $`C^{n+1}` ({forward}`TauCeti.FirstJetBundle.contMDiffOn_coordChange`).
+* {forward}`TauCeti.firstJetBundleCore` and {forward}`TauCeti.FirstJetBundle`: the vector bundle
+  core and the first-jet bundle itself, a $`C^n` vector bundle when $`V` and $`M` are $`C^{n+1}`
+  ({forward}`TauCeti.FirstJetBundle.contMDiffVectorBundle`).
+* {forward}`TauCeti.FirstJetBundle.localRep`: the local representative of a section in a chart and
+  trivialization. Local representatives in two charts are related by the coordinate change of $`V`
+  and the change of charts
+  ({forward}`TauCeti.FirstJetBundle.localRep_eventuallyEq_fiberCoordChange`), and near the image of
+  the base point it is linear in the section
+  ({forward}`TauCeti.FirstJetBundle.localRep_add_eventuallyEq`,
+  {forward}`TauCeti.FirstJetBundle.localRep_smul_eventuallyEq`). The local representatives of a
+  continuous section are continuous where they are defined
+  ({forward}`Continuous.continuousOn_localRep`). The transformation law and the smoothness of local
+  representatives of smooth sections
+  ({forward}`TauCeti.FirstJetBundle.localRep_eventuallyEq_coordChange_nhds`,
+  {forward}`TauCeti.FirstJetBundle.contDiffAt_localRep`) hold for any fibre bundle with a normed
+  model fibre, not only for vector bundles. A section built from local coordinates and a cutoff
+  recovers the coordinates where the cutoff is one ({forward}`PartialEquiv.localRep_smul_symm_eq`).
+* {forward}`TauCeti.FirstJetBundle.jet`: the first jet $`j^1s(x)` of a section. For a section
+  differentiable at the point, in every chart it is the value and the chart derivative of the local
+  representative ({forward}`TauCeti.FirstJetBundle.trivializationAt_jet`), and it is a $`C^n`
+  section of $`J^1V` for a $`C^{n+1}` section $`s`
+  ({forward}`TauCeti.FirstJetBundle.contMDiff_jet`). For the trivial bundle over a model space it is
+  $`(s(x), \operatorname{fderiv}(\mathbb{k}, s, x))`, and for a constant section $`v` of a trivial
+  bundle it is $`(v, 0)` ({forward}`TauCeti.FirstJetBundle.jet_trivial_const`). Its vanishing is
+  equivalent to zero value and chart derivative
+  ({forward}`TauCeti.FirstJetBundle.jet_eq_zero_iff_localRep`).
+* {forward}`TauCeti.FirstJetBundle.value` and {forward}`TauCeti.FirstJetBundle.ofDeriv`: the fibres
+  of the projection $`J^1V \to V` and of the inclusion $`\operatorname{Hom}(TM, V) \to J^1V` of
+  continuous linear maps (for finite-dimensional fibres,
+  $`\operatorname{Hom}(TM, V) = T^*M \otimes V`). The projection sends $`j^1s(x)` to $`s(x)` and is
+  surjective ({forward}`TauCeti.FirstJetBundle.value_surjective`), the inclusion is injective
+  ({forward}`TauCeti.FirstJetBundle.ofDeriv_injective`), their composite is zero
+  ({forward}`TauCeti.FirstJetBundle.value_comp_ofDeriv`), and the sequence
+  $`0 \to \operatorname{Hom}(T_xM, V_x) \to J^1V_x \to V_x \to 0` is exact in the middle
+  ({forward}`TauCeti.FirstJetBundle.range_ofDeriv`), hence exact. The inclusion is intrinsic: in
+  every chart it reads $`L` in that chart and trivialization
+  ({forward}`TauCeti.FirstJetBundle.coordChange_ofDeriv`).
+* {forward}`TauCeti.FirstJetBundle.jet_snd_eq_mfderiv` and
+  {forward}`TauCeti.FirstJetBundle.jet_snd_eq_mvfderiv`: the derivative coordinate of $`j^1s(x)` is
+  the manifold derivative of $`s` read in the trivialization at $`x`. For $`s` differentiable at
+  $`x`, the derivative of $`s` read in the chart of the total space at $`s(x)` is
+  $`u \mapsto (u, A u)` for this coordinate $`A`
+  ({forward}`TauCeti.FirstJetBundle.mfderiv_section_apply`). For a section $`\sigma` of a trivial
+  bundle it is $`\operatorname{mvfderiv}(I, \sigma, x)`
+  ({forward}`TauCeti.FirstJetBundle.jet_trivial_snd_eq_mvfderiv`), so the first jet is
+  $`(\sigma(x), \operatorname{mvfderiv}(I, \sigma, x))`
+  ({forward}`TauCeti.FirstJetBundle.jet_trivial`); there the value of a jet is its value coordinate
+  ({forward}`TauCeti.FirstJetBundle.value_trivial`) and the jet of $`L` is $`(0, L)`
+  ({forward}`TauCeti.FirstJetBundle.ofDeriv_trivial`).
+* {forward}`TauCeti.FirstJetBundle.exists_contMDiffAt_jet_eq`: every first jet is the first jet of a
+  section that is $`C^n` at the base point. More precisely, a first jet with coordinates $`(w, A)`
+  in a first-jet chart is the first jet of the section
+  {forward}`TauCeti.FirstJetBundle.affineSection` which reads as the affine map
+  $`z \mapsto w + A(z - \varphi(y))` in that chart
+  ({forward}`TauCeti.FirstJetBundle.jet_affineSection`); when $`M` and $`V` are $`C^n`, this section
+  is $`C^n` on the whole first-jet chart domain
+  ({forward}`TauCeti.FirstJetBundle.contMDiffAt_affineSection`).
 
-* `TopologicalSpace.Opens.localRep_restrict_eq_of_mem_extChartAt_target`: pulling a section back
-  along an open inclusion leaves its local representative unchanged on the inherited chart target.
-  Use this equality to compare the first jets of the original and restricted sections: first
+* {forward}`TopologicalSpace.Opens.localRep_restrict_eq_of_mem_extChartAt_target`: pulling a section
+  back along an open inclusion leaves its local representative unchanged on the inherited chart
+  target. Use this equality to compare the first jets of the original and restricted sections: first
   identify their local representatives on that target, then compare their derivatives.
 
-The construction follows Mathlib's `tangentBundleCore`: the bundle is indexed by the points of `M`,
-and derivatives in charts are taken within `range I`, so manifolds with boundary are allowed.
+The construction follows Mathlib's {name}`tangentBundleCore`: the bundle is indexed by the points of
+$`M`, and derivatives in charts are taken within $`\operatorname{range}(I)`, so manifolds with
+boundary are allowed.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17.
 -/
 
@@ -123,13 +136,13 @@ variable [TopologicalSpace F]
   (V : M → Type*) [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V]
 
-/-- The domain of the first-jet chart at `i`: the points where both the preferred trivialization
-of `V` and the preferred chart of `M` at `i` are defined. -/
+/-- The domain of the first-jet chart at {lean}`i`: the points where both the preferred
+trivialization of {lean}`V` and the preferred chart of {lean}`M` at {lean}`i` are defined. -/
 def baseSet (i : M) : Set M :=
   (trivializationAt F V i).baseSet ∩ (chartAt H i).source
 
-/-- A point lies in the first-jet chart domain at `i` when both the preferred trivialization of
-`V` and the preferred chart of `M` at `i` are defined there. -/
+/-- A point lies in the first-jet chart domain at {lean}`i` when both the preferred trivialization
+of {lean}`V` and the preferred chart of {lean}`M` at {lean}`i` are defined there. -/
 @[simp]
 theorem mem_baseSet_iff {i y : M} :
     y ∈ baseSet (H := H) F V i ↔
@@ -144,14 +157,14 @@ theorem isOpen_baseSet (i : M) : IsOpen (baseSet (H := H) F V i) :=
 theorem mem_baseSet_self (i : M) : i ∈ baseSet (H := H) F V i :=
   ⟨mem_baseSet_trivializationAt F V i, mem_chart_source H i⟩
 
-/-- The first-jet chart domain at `i` lies in the base set of the preferred trivialization of `V`
-at `i`. -/
+/-- The first-jet chart domain at {lean}`i` lies in the base set of the preferred trivialization of
+{lean}`V` at {lean}`i`. -/
 theorem baseSet_subset_trivializationAt_baseSet (i : M) :
     baseSet (H := H) F V i ⊆ (trivializationAt F V i).baseSet :=
   inter_subset_left
 
-/-- In the total space of any fibre bundle over `M`, the points near `p₀` lie over the first-jet
-chart domain at the base point of `p₀`. -/
+/-- In the total space of any fibre bundle over {lean}`M`, the points near {lean}`p₀` lie over the
+first-jet chart domain at the base point of {lean}`p₀`. -/
 theorem eventually_proj_mem_baseSet {F' : Type*} [TopologicalSpace F'] {V' : M → Type*}
     [TopologicalSpace (TotalSpace F' V')] [∀ x, TopologicalSpace (V' x)] [FiberBundle F' V']
     (p₀ : TotalSpace F' V') : ∀ᶠ p in 𝓝 p₀, p.proj ∈ baseSet (H := H) F V p₀.proj :=
@@ -160,45 +173,46 @@ theorem eventually_proj_mem_baseSet {F' : Type*} [TopologicalSpace F'] {V' : M �
 
 variable {F V}
 
-/-- A point of the first-jet chart domain at `i` lies in the source of the extended chart at
-`i`. -/
+/-- A point of the first-jet chart domain at {lean}`i` lies in the source of the extended chart at
+{lean}`i`. -/
 theorem mem_extChartAt_source_of_mem_baseSet {i y : M}
     (hy : y ∈ baseSet (H := H) F V i) : y ∈ (extChartAt I i).source := by
   rw [extChartAt_source]
   exact hy.2
 
-/-- The extended chart at `i` is differentiable at every point of the first-jet chart domain at
-`i`. -/
+/-- The extended chart at {lean}`i` is differentiable at every point of the first-jet chart domain
+at {lean}`i`. -/
 theorem mdifferentiableAt_extChartAt_of_mem_baseSet [IsManifold I 1 M] {i y : M}
     (hy : y ∈ baseSet (H := H) F V i) : MDifferentiableAt I 𝓘(𝕜, E) (extChartAt I i) y :=
   mdifferentiableAt_extChartAt (by simpa using ((mem_baseSet_iff F V).1 hy).2)
 
-/-- A point of the first-jet chart domain at `i` lies in the base set of the preferred
-trivialization of the tangent bundle at `i`. -/
+/-- A point of the first-jet chart domain at {lean}`i` lies in the base set of the preferred
+trivialization of the tangent bundle at {lean}`i`. -/
 theorem mem_baseSet_trivializationAt_tangentSpace_of_mem_baseSet [IsManifold I 1 M] {i y : M}
     (hy : y ∈ baseSet (H := H) F V i) :
     y ∈ (trivializationAt E (TangentSpace I : M → Type _) i).baseSet := by
   rw [TangentBundle.trivializationAt_baseSet]
   exact ((mem_baseSet_iff F V).1 hy).2
 
-/-- Near the image in the extended chart at `j` of a point `y` of the first-jet chart domain at `i`
-and the chart domain at `j`, in the whole model space, the inverse of that extended chart lands in
-the first-jet chart domain at `i`. -/
+/-- Near the image in the extended chart at {lean}`j` of a point {lean}`y` of the first-jet chart
+domain at {lean}`i` and the chart domain at {lean}`j`, in the whole model space, the inverse of that
+extended chart lands in the first-jet chart domain at {lean}`i`. -/
 theorem eventually_extChartAt_symm_mem_baseSet_nhds {i j y : M}
     (hi : y ∈ baseSet (H := H) F V i) (hj : y ∈ (chartAt H j).source) :
     ∀ᶠ z in 𝓝 (extChartAt I j y), (extChartAt I j).symm z ∈ baseSet (H := H) F V i :=
   extChartAt_preimage_mem_nhds' (by rwa [extChartAt_source]) ((isOpen_baseSet F V i).mem_nhds hi)
 
-/-- Near the image in the extended chart at `j` of a point `y` of the first-jet chart domain at `i`
-and the chart domain at `j`, the inverse of that extended chart lands in the first-jet chart domain
-at `i`. -/
+/-- Near the image in the extended chart at {lean}`j` of a point {lean}`y` of the first-jet chart
+domain at {lean}`i` and the chart domain at {lean}`j`, the inverse of that extended chart lands in
+the first-jet chart domain at {lean}`i`. -/
 theorem eventually_extChartAt_symm_mem_baseSet {i j y : M}
     (hi : y ∈ baseSet (H := H) F V i) (hj : y ∈ (chartAt H j).source) :
     ∀ᶠ z in 𝓝[range I] extChartAt I j y, (extChartAt I j).symm z ∈ baseSet (H := H) F V i :=
   mem_nhdsWithin_of_mem_nhds (eventually_extChartAt_symm_mem_baseSet_nhds I hi hj)
 
-/-- On a boundaryless manifold, the change of extended charts from `j` to `i` is `C^n` at the
-image of a point of the first-jet chart domains at `i` and `j` when `M` is. -/
+/-- On a boundaryless manifold, the change of extended charts from {lean}`j` to {lean}`i` is $`C^n`
+at the image of a point of the first-jet chart domains at {lean}`i` and {lean}`j` when {lean}`M` is.
+-/
 theorem contDiffAt_ext_coord_change_of_mem_baseSet [I.Boundaryless] {n : ℕ∞ω} [IsManifold I n M]
     {i j y : M} (hi : y ∈ baseSet (H := H) F V i) (hj : y ∈ baseSet (H := H) F V j) :
     ContDiffAt 𝕜 n (extChartAt I i ∘ (extChartAt I j).symm) (extChartAt I j y) :=
@@ -215,12 +229,13 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 namespace FirstJetBundle
 
-/-- The coordinate change of `V` from the trivialization at `i` to the one at `j`, written in
-the extended chart at `j`. -/
+/-- The coordinate change of {lean}`V` from the trivialization at {lean}`i` to the one at {lean}`j`,
+written in the extended chart at {lean}`j`. -/
 def fiberCoordChange (i j : M) (z : E) : F →L[𝕜] F :=
   (trivializationAt F V i).coordChangeL 𝕜 (trivializationAt F V j) ((extChartAt I j).symm z)
 
-/-- `fiberCoordChange` is the coordinate change of `V` at the point with chart coordinate `z`. -/
+/-- {name}`fiberCoordChange` is the coordinate change of {lean}`V` at the point with chart
+coordinate {lean}`z`. -/
 theorem fiberCoordChange_apply (i j : M) (z : E) :
     fiberCoordChange I F V i j z =
       (trivializationAt F V i).coordChangeL 𝕜 (trivializationAt F V j) ((extChartAt I j).symm z) :=
@@ -228,14 +243,15 @@ theorem fiberCoordChange_apply (i j : M) (z : E) :
 
 variable {I F V}
 
-/-- At the image of a point of the chart domain, `fiberCoordChange` is the coordinate change of
-`V` at that point. -/
+/-- At the image of a point of the chart domain, {name}`fiberCoordChange` is the coordinate change
+of {lean}`V` at that point. -/
 theorem fiberCoordChange_extChartAt {i j y : M} (hy : y ∈ (chartAt H j).source) :
     fiberCoordChange I F V i j (extChartAt I j y) =
       (trivializationAt F V i).coordChangeL 𝕜 (trivializationAt F V j) y := by
   rw [fiberCoordChange_apply, (extChartAt I j).left_inv (by rwa [extChartAt_source])]
 
-/-- The coordinate change of `V`, written in a chart, is `C^n` when `M` and `V` are. -/
+/-- The coordinate change of {lean}`V`, written in a chart, is $`C^n` when {lean}`M` and {lean}`V`
+are. -/
 theorem contDiffWithinAt_fiberCoordChange {n : ℕ∞ω} [IsManifold I n M]
     [ContMDiffVectorBundle n F V I] {i j y : M} (hi : y ∈ (trivializationAt F V i).baseSet)
     (hj : y ∈ baseSet (H := H) F V j) :
@@ -249,8 +265,8 @@ theorem contDiffWithinAt_fiberCoordChange {n : ℕ∞ω} [IsManifold I n M]
   exact contMDiffWithinAt_iff_contDiffWithinAt.1 (h₁.comp_contMDiffWithinAt _
     (contMDiffWithinAt_extChartAt_symm_range j ((extChartAt I j).map_source hy)))
 
-/-- The coordinate change of `V`, written in a chart, has its chart derivative as a derivative
-when `M` and `V` are `C^1`. -/
+/-- The coordinate change of {lean}`V`, written in a chart, has its chart derivative as a derivative
+when {lean}`M` and {lean}`V` are $`C^1`. -/
 theorem hasFDerivWithinAt_fiberCoordChange [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
     {i j y : M} (hi : y ∈ (trivializationAt F V i).baseSet) (hj : y ∈ baseSet (H := H) F V j) :
     HasFDerivWithinAt (fiberCoordChange I F V i j)
@@ -259,8 +275,8 @@ theorem hasFDerivWithinAt_fiberCoordChange [IsManifold I 1 M] [ContMDiffVectorBu
   ((contDiffWithinAt_fiberCoordChange (n := 1) hi hj).differentiableWithinAt
     one_ne_zero).hasFDerivWithinAt
 
-/-- On a boundaryless manifold, the coordinate change of `V`, written in a chart, is `C^n` at the
-image of a point of the chart domains when `M` and `V` are. -/
+/-- On a boundaryless manifold, the coordinate change of {lean}`V`, written in a chart, is $`C^n` at
+the image of a point of the chart domains when {lean}`M` and {lean}`V` are. -/
 theorem contDiffAt_fiberCoordChange [I.Boundaryless] {n : ℕ∞ω} [IsManifold I n M]
     [ContMDiffVectorBundle n F V I] {i j y : M} (hi : y ∈ (trivializationAt F V i).baseSet)
     (hj : y ∈ baseSet (H := H) F V j) :
@@ -272,16 +288,17 @@ section
 
 variable (I F V) [IsManifold I 1 M]
 
-/-- The change of first-jet coordinates at `y` from the chart and trivialization at `i` to the
-ones at `j`: the value transforms by the coordinate change of `V`, and the derivative by the
-product rule for this coordinate change and the chain rule for the change of charts. -/
+/-- The change of first-jet coordinates at {lean}`y` from the chart and trivialization at {lean}`i`
+to the ones at {lean}`j`: the value transforms by the coordinate change of {lean}`V`, and the
+derivative by the product rule for this coordinate change and the chain rule for the change of
+charts. -/
 def coordChange (i j y : M) : (F × (E →L[𝕜] F)) →L[𝕜] F × (E →L[𝕜] F) :=
   ContinuousLinearMap.firstJetPullback
     ((trivializationAt F V i).coordChangeL 𝕜 (trivializationAt F V j) y)
     (fderivWithin 𝕜 (fiberCoordChange I F V i j) (range I) (extChartAt I j y))
     (tangentCoordChange I j i y)
 
-/-- The first-jet coordinate change, written out on a jet `(v, A)`. -/
+/-- The first-jet coordinate change, written out on a jet $`(v, A)`. -/
 theorem coordChange_apply (i j y : M) (v : F × (E →L[𝕜] F)) :
     coordChange I F V i j y v =
       ((trivializationAt F V i).coordChangeL 𝕜 (trivializationAt F V j) y v.1,
@@ -292,8 +309,8 @@ theorem coordChange_apply (i j y : M) (v : F × (E →L[𝕜] F)) :
 
 end
 
-/-- The first-jet coordinate changes of a `C^(n+1)` vector bundle over a `C^(n+1)` manifold are
-`C^n`. -/
+/-- The first-jet coordinate changes of a $`C^{n+1}` vector bundle over a $`C^{n+1}` manifold are
+$`C^n`. -/
 theorem contMDiffOn_coordChange {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [ContMDiffVectorBundle (n + 1) F V I] (i j : M) :
     haveI : IsManifold I 1 M := .of_le (n := n + 1) le_add_self
@@ -356,8 +373,9 @@ theorem coordChange_self_apply {i y : M} (hy : y ∈ baseSet (H := H) F V i)
 
 variable [ContMDiffVectorBundle 1 F V I]
 
-/-- **Product and chain rule for the coordinate changes of `V`**: the chart derivative of the
-coordinate change from `i` to `k` is assembled from those from `i` to `j` and from `j` to `k`. -/
+/-- *Product and chain rule for the coordinate changes of {lean}`V`*: the chart derivative of the
+coordinate change from {lean}`i` to {lean}`k` is assembled from those from {lean}`i` to {lean}`j`
+and from {lean}`j` to {lean}`k`. -/
 theorem fderivWithin_fiberCoordChange_trans {i j k y : M}
     (hi : y ∈ (trivializationAt F V i).baseSet) (hj : y ∈ baseSet (H := H) F V j)
     (hk : y ∈ baseSet (H := H) F V k) :
@@ -404,7 +422,7 @@ theorem fderivWithin_fiberCoordChange_trans {i j k y : M}
     exact ((trivializationAt F V i).coordChangeL_coordChangeL_apply 𝕜 _ _ hi hj.1 hk.1
       w).symm
 
-/-- **Cocycle law for first-jet coordinate changes**. -/
+/-- *Cocycle law for first-jet coordinate changes*. -/
 theorem coordChange_comp_apply {i j k y : M} (hi : y ∈ baseSet (H := H) F V i)
     (hj : y ∈ baseSet (H := H) F V j) (hk : y ∈ baseSet (H := H) F V k)
     (v : F × (E →L[𝕜] F)) :
@@ -430,9 +448,9 @@ section
 
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
 
-/-- The vector bundle core of the first-jet bundle of `V`, indexed by the points of `M`. Over the
-chart at `i`, a first jet is described by the value and the chart derivative of the local
-representative of a section in the preferred trivialization of `V` at `i`. -/
+/-- The vector bundle core of the first-jet bundle of {lean}`V`, indexed by the points of {lean}`M`.
+Over the chart at $`i`, a first jet is described by the value and the chart derivative of the local
+representative of a section in the preferred trivialization of {lean}`V` at $`i`. -/
 def firstJetBundleCore : VectorBundleCore 𝕜 M (F × (E →L[𝕜] F)) M where
   baseSet := FirstJetBundle.baseSet F V
   isOpen_baseSet := FirstJetBundle.isOpen_baseSet F V
@@ -446,7 +464,7 @@ def firstJetBundleCore : VectorBundleCore 𝕜 M (F × (E →L[𝕜] F)) M where
     exact (FirstJetBundle.contMDiffOn_coordChange (n := 0) i j).continuousOn
   coordChange_comp _ _ _ _ hy v := FirstJetBundle.coordChange_comp_apply hy.1.1 hy.1.2 hy.2 v
 
-/-- The first-jet chart domains are the domains of `FirstJetBundle.baseSet`. -/
+/-- The first-jet chart domains are the domains of {name}`FirstJetBundle.baseSet`. -/
 @[simp]
 theorem firstJetBundleCore_baseSet :
     (firstJetBundleCore I F V).baseSet = FirstJetBundle.baseSet (H := H) F V := (rfl)
@@ -455,14 +473,15 @@ theorem firstJetBundleCore_baseSet :
 @[simp]
 theorem firstJetBundleCore_indexAt (x : M) : (firstJetBundleCore I F V).indexAt x = x := (rfl)
 
-/-- The coordinate changes of `firstJetBundleCore` are `FirstJetBundle.coordChange`. -/
+/-- The coordinate changes of {name}`firstJetBundleCore` are {name}`FirstJetBundle.coordChange`. -/
 @[simp]
 theorem firstJetBundleCore_coordChange :
     (firstJetBundleCore I F V).coordChange = FirstJetBundle.coordChange I F V := (rfl)
 
-/-- The first-jet bundle `J¹V` of a vector bundle `V`. Its fibre over `x` is
-`F × (E →L[𝕜] F)`, read as the value and the chart derivative of the local representative of a
-section in the preferred chart of `M` and the preferred trivialization of `V` at `x`. -/
+/-- The first-jet bundle $`J^1V` of a vector bundle {lean}`V`. Its fibre over $`x` is
+{lean}`F × (E →L[𝕜] F)`, read as the value and the chart derivative of the local representative of a
+section in the preferred chart of {lean}`M` and the preferred trivialization of {lean}`V` at $`x`.
+-/
 abbrev FirstJetBundle : M → Type _ :=
   (firstJetBundleCore I F V).Fiber
 
@@ -470,8 +489,8 @@ namespace FirstJetBundle
 
 variable {I F V} {x : M}
 
-/-! The fibre `FirstJetBundle I F V x` is a type synonym for `F × (E →L[𝕜] F)`, so the `Prod`
-coordinate lemmas do not fire on its algebraic operations; these restate them. -/
+/-! The fibre {lean}`FirstJetBundle I F V x` is a type synonym for {lean}`F × (E →L[𝕜] F)`, so the
+{name}`Prod` coordinate lemmas do not fire on its algebraic operations; these restate them. -/
 
 /-- The value coordinate of the zero jet is zero. -/
 @[simp]
@@ -521,8 +540,8 @@ end FirstJetBundle
 
 end
 
-/-- The vector bundle core of the first-jet bundle of a `C^(n+1)` vector bundle over a `C^(n+1)`
-manifold has `C^n` coordinate changes. -/
+/-- The vector bundle core of the first-jet bundle of a $`C^{n+1}` vector bundle over a $`C^{n+1}`
+manifold has $`C^n` coordinate changes. -/
 theorem firstJetBundleCore_isContMDiff {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [ContMDiffVectorBundle (n + 1) F V I] :
     haveI : IsManifold I 1 M := .of_le (n := n + 1) le_add_self
@@ -530,7 +549,7 @@ theorem firstJetBundleCore_isContMDiff {n : ℕ∞ω} [IsManifold I (n + 1) M]
     (firstJetBundleCore I F V).IsContMDiff I n :=
   ⟨FirstJetBundle.contMDiffOn_coordChange⟩
 
-/-- The first-jet bundle of a `C^(n+1)` vector bundle over a `C^(n+1)` manifold is a `C^n`
+/-- The first-jet bundle of a $`C^{n+1}` vector bundle over a $`C^{n+1}` manifold is a $`C^n`
 vector bundle. -/
 theorem FirstJetBundle.contMDiffVectorBundle {n : ℕ∞ω} [IsManifold I (n + 1) M]
     [ContMDiffVectorBundle (n + 1) F V I] :
@@ -568,22 +587,24 @@ variable [TopologicalSpace F]
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V]
 
-/-- The local representative `z ↦ eᵢ (s (φᵢ⁻¹ z))` of a section `s` of `V` in the extended chart
-`φᵢ` and the preferred trivialization `eᵢ` at `i`. -/
+/-- The local representative $`z \mapsto e_i(s(\varphi_i^{-1}(z)))` of a section {lean}`s` of
+{lean}`V` in the extended chart $`\varphi_i` and the preferred trivialization $`e_i` at {lean}`i`.
+-/
 def localRep (s : ∀ x, V x) (i : M) (z : E) : F :=
   (trivializationAt F V i ⟨(extChartAt I i).symm z, s ((extChartAt I i).symm z)⟩).2
 
-/-- The local representative at `z` is the value of the section at the point with chart
-coordinate `z`, read in the trivialization at `i`. -/
+/-- The local representative at {lean}`z` is the value of the section at the point with chart
+coordinate {lean}`z`, read in the trivialization at {lean}`i`. -/
 theorem localRep_apply (s : ∀ x, V x) (i : M) (z : E) :
     localRep I F s i z =
       (trivializationAt F V i ⟨(extChartAt I i).symm z, s ((extChartAt I i).symm z)⟩).2 :=
   (rfl)
 
 variable {I F} in
-/-- The local representative of a pulled-back section `s ∘ f` in the chart of `N` at `x₀` and the
-pulled-back trivialization is the reading of `s` in the trivialization of `V` at `f x₀`, at the
-image under `f` of the point with chart coordinate `z`. -/
+/-- The local representative of a pulled-back section $`s \circ f` in the chart of {lean}`N` at
+{lean}`x₀` and the pulled-back trivialization is the reading of {lean}`s` in the trivialization of
+{lean}`V` at {lean}`f x₀`, at the image under {lean}`f` of the point with chart coordinate
+{lean}`z`. -/
 theorem localRep_pullback {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type*}
     [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'} {N : Type*} [TopologicalSpace N]
     [ChartedSpace H' N] [∀ y, Nonempty (V y)] {K : Type*} [FunLike K N M]
@@ -625,10 +646,10 @@ theorem localRep_extChartAt (s : ∀ x, V x) {i y : M} (hy : y ∈ (chartAt H i)
     localRep I F s i (extChartAt I i y) = (trivializationAt F V i ⟨y, s y⟩).2 := by
   rw [localRep_apply, (extChartAt I i).left_inv (by rwa [extChartAt_source])]
 
-/-- **Transformation law for local representatives** in an arbitrary fibre bundle. Near the image
-of a point `y` of the first-jet chart domains at `i` and `j`, the local representative at `j` is the
-coordinate change of `V` from `i` to `j`, a possibly nonlinear map of `F`, applied to the local
-representative at `i` after the change of charts. -/
+/-- *Transformation law for local representatives* in an arbitrary fibre bundle. Near the image of a
+point {lean}`y` of the first-jet chart domains at {lean}`i` and {lean}`j`, the local representative
+at {lean}`j` is the coordinate change of {lean}`V` from {lean}`i` to {lean}`j`, a possibly nonlinear
+map of {lean}`F`, applied to the local representative at {lean}`i` after the change of charts. -/
 theorem localRep_eventuallyEq_coordChange_nhds (s : ∀ x, V x) {i j y : M}
     (hi : y ∈ baseSet (H := H) F V i) (hj : y ∈ baseSet (H := H) F V j) :
     localRep I F s j =ᶠ[𝓝 (extChartAt I j y)] fun z ↦
@@ -640,8 +661,9 @@ theorem localRep_eventuallyEq_coordChange_nhds (s : ∀ x, V x) {i j y : M}
     (p := (⟨_, s ((extChartAt I j).symm z)⟩ : TotalSpace F V)) hzi.1).symm
 
 variable {I F} in
-/-- In a restriction `c` of the preferred chart, the local representative of a section built
-from coordinates `k` and a cutoff `ρ` recovers `k` wherever the cutoff equals one. -/
+/-- In a restriction {lean}`c` of the preferred chart, the local representative of a section built
+from coordinates {lean}`k` and a cutoff {lean}`ρ` recovers {lean}`k` wherever the cutoff equals one.
+-/
 theorem _root_.PartialEquiv.localRep_smul_symm_eq {R : Type*} [Monoid R] [∀ y, Nonempty (V y)]
     [∀ y, MulAction R (V y)] {x : M} {ρ : M → R} {k : E → F} {z : E} (c : PartialEquiv M E)
     (hs : c.source ⊆ (chartAt H x).source ∩ (trivializationAt F V x).baseSet)
@@ -675,9 +697,10 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, TopologicalSpace (V x)]
   [FiberBundle F V]
 
-/-- The local representative in the chart and trivialization at `i` of a section that is `C^n` at
-a point `y` of the first-jet chart domain at `i` is `C^n` within `range I` at the image of `y`,
-when `M` and `V` are. The transition functions of `V` need not be linear. -/
+/-- The local representative in the chart and trivialization at {lean}`i` of a section that is
+$`C^n` at a point {lean}`y` of the first-jet chart domain at {lean}`i` is $`C^n` within
+{lean}`range I` at the image of {lean}`y`, when {lean}`M` and {lean}`V` are. The transition
+functions of {lean}`V` need not be linear. -/
 theorem contDiffWithinAt_localRep {n : ℕ∞ω} [IsManifold I n M]
     [ContMDiffFiberBundle n F V I 𝓘(𝕜, F)] {s : ∀ x, V x} {i y : M}
     (hs : ContMDiffAt I (I.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) y)
@@ -701,9 +724,10 @@ theorem contDiffWithinAt_localRep {n : ℕ∞ω} [IsManifold I n M]
   exact contMDiffWithinAt_iff_contDiffWithinAt.1 (h₁.comp_contMDiffWithinAt _
     (contMDiffWithinAt_extChartAt_symm_range i ((extChartAt I i).map_source hy)))
 
-/-- On a boundaryless manifold, the local representative in the chart and trivialization at `i`
-of a section that is `C^n` at a point `y` of the first-jet chart domain at `i` is `C^n` at the
-image of `y`, when `M` and `V` are. The transition functions of `V` need not be linear. -/
+/-- On a boundaryless manifold, the local representative in the chart and trivialization at
+{lean}`i` of a section that is $`C^n` at a point {lean}`y` of the first-jet chart domain at
+{lean}`i` is $`C^n` at the image of {lean}`y`, when {lean}`M` and {lean}`V` are. The transition
+functions of {lean}`V` need not be linear. -/
 theorem contDiffAt_localRep [I.Boundaryless] {n : ℕ∞ω} [IsManifold I n M]
     [ContMDiffFiberBundle n F V I 𝓘(𝕜, F)] {s : ∀ x, V x} {i y : M}
     (hs : ContMDiffAt I (I.prod 𝓘(𝕜, F)) n (fun x ↦ TotalSpace.mk' F x (s x)) y)
@@ -720,10 +744,10 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, AddCommMonoid (V x)]
   [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- **Transformation law for local representatives**, in the whole model space. Near the image of
-a point `y` of the first-jet chart domains at `i` and `j`, the local representative at `j` is the
-coordinate change of `V` from `i` to `j` applied to the local representative at `i` after the
-change of charts. -/
+/-- *Transformation law for local representatives*, in the whole model space. Near the image of a
+point {lean}`y` of the first-jet chart domains at {lean}`i` and {lean}`j`, the local representative
+at {lean}`j` is the coordinate change of {lean}`V` from {lean}`i` to {lean}`j` applied to the local
+representative at {lean}`i` after the change of charts. -/
 theorem localRep_eventuallyEq_fiberCoordChange_nhds (s : ∀ x, V x) {i j y : M}
     (hi : y ∈ baseSet (H := H) F V i) (hj : y ∈ baseSet (H := H) F V j) :
     localRep I F s j =ᶠ[𝓝 (extChartAt I j y)] fun z ↦ fiberCoordChange I F V i j z
@@ -735,32 +759,33 @@ theorem localRep_eventuallyEq_fiberCoordChange_nhds (s : ∀ x, V x) {i j y : M}
   rw [hz, fiberCoordChange_apply, ContinuousLinearEquiv.coe_coe]
   exact (Trivialization.coordChangeL_apply' _ _ ⟨hzi.1, hzj.1⟩ _).symm
 
-/-- **Transformation law for local representatives.** Near the image of a point `y` of the
-first-jet chart domains at `i` and `j`, the local representative at `j` is the coordinate change
-of `V` from `i` to `j` applied to the local representative at `i` after the change of charts. -/
+/-- *Transformation law for local representatives.* Near the image of a point {lean}`y` of the
+first-jet chart domains at {lean}`i` and {lean}`j`, the local representative at {lean}`j` is the
+coordinate change of {lean}`V` from {lean}`i` to {lean}`j` applied to the local representative at
+{lean}`i` after the change of charts. -/
 theorem localRep_eventuallyEq_fiberCoordChange (s : ∀ x, V x) {i j y : M}
     (hi : y ∈ baseSet (H := H) F V i) (hj : y ∈ baseSet (H := H) F V j) :
     localRep I F s j =ᶠ[𝓝[range I] (extChartAt I j y)] fun z ↦ fiberCoordChange I F V i j z
       (localRep I F s i ((extChartAt I i ∘ (extChartAt I j).symm) z)) :=
   (localRep_eventuallyEq_fiberCoordChange_nhds I F s hi hj).filter_mono nhdsWithin_le_nhds
 
-/-- Near the image of a point of the first-jet chart domain at `i`, the local representative at
-`i` of the zero section is zero. -/
+/-- Near the image of a point of the first-jet chart domain at {lean}`i`, the local representative
+at {lean}`i` of the zero section is zero. -/
 theorem localRep_zero_eventuallyEq {i y : M} (hi : y ∈ baseSet (H := H) F V i) :
     localRep I F (0 : ∀ x, V x) i =ᶠ[𝓝 (extChartAt I i y)] 0 := by
   filter_upwards [eventually_extChartAt_symm_mem_baseSet_nhds I hi hi.2] with z hz
   exact ((trivializationAt F V i).linear 𝕜 hz.1).map_zero
 
-/-- Near the image of a point of the first-jet chart domain at `i`, the local representative at
-`i` of a sum of sections is the sum of the local representatives. -/
+/-- Near the image of a point of the first-jet chart domain at {lean}`i`, the local representative
+at {lean}`i` of a sum of sections is the sum of the local representatives. -/
 theorem localRep_add_eventuallyEq (s t : ∀ x, V x) {i y : M} (hi : y ∈ baseSet (H := H) F V i) :
     localRep I F (s + t) i =ᶠ[𝓝 (extChartAt I i y)] localRep I F s i + localRep I F t i := by
   filter_upwards [eventually_extChartAt_symm_mem_baseSet_nhds I hi hi.2] with z hz
   exact ((trivializationAt F V i).linear 𝕜 hz.1).map_add _ _
 
-/-- Near the image of a point of the first-jet chart domain at `i`, the local representative at
-`i` of the product of a section with a scalar function `f` is the product of the local
-representative with `f` read in the chart at `i`. -/
+/-- Near the image of a point of the first-jet chart domain at {lean}`i`, the local representative
+at {lean}`i` of the product of a section with a scalar function {lean}`f` is the product of the
+local representative with {lean}`f` read in the chart at {lean}`i`. -/
 theorem localRep_smul_eventuallyEq (f : M → 𝕜) (s : ∀ x, V x) {i y : M}
     (hi : y ∈ baseSet (H := H) F V i) :
     localRep I F (fun x ↦ f x • s x) i =ᶠ[𝓝 (extChartAt I i y)]
@@ -768,8 +793,9 @@ theorem localRep_smul_eventuallyEq (f : M → 𝕜) (s : ∀ x, V x) {i y : M}
   filter_upwards [eventually_extChartAt_symm_mem_baseSet_nhds I hi hi.2] with z hz
   exact ((trivializationAt F V i).linear 𝕜 hz.1).map_smul _ _
 
-/-- Near the image of a point of the first-jet chart domain at `i`, the local representative at
-`i` of a constant multiple of a section is the same multiple of the local representative. -/
+/-- Near the image of a point of the first-jet chart domain at {lean}`i`, the local representative
+at {lean}`i` of a constant multiple of a section is the same multiple of the local representative.
+-/
 theorem localRep_const_smul_eventuallyEq (c : 𝕜) (s : ∀ x, V x) {i y : M}
     (hi : y ∈ baseSet (H := H) F V i) :
     localRep I F (c • s) i =ᶠ[𝓝 (extChartAt I i y)] c • localRep I F s i :=
@@ -779,9 +805,9 @@ section
 
 variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
 
-/-- The local representative in the chart and trivialization at `i` of a section that is
-differentiable at a point `y` of the first-jet chart domain at `i` is differentiable within
-`range I` at the image of `y`. -/
+/-- The local representative in the chart and trivialization at {lean}`i` of a section that is
+differentiable at a point {lean}`y` of the first-jet chart domain at {lean}`i` is differentiable
+within {lean}`range I` at the image of {lean}`y`. -/
 theorem differentiableWithinAt_localRep {s : ∀ x, V x} {i y : M}
     (hs : MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (fun x ↦ TotalSpace.mk' F x (s x)) y)
     (hi : y ∈ baseSet (H := H) F V i) :
@@ -794,19 +820,21 @@ theorem differentiableWithinAt_localRep {s : ∀ x, V x} {i y : M}
   exact mdifferentiableWithinAt_iff_differentiableWithinAt.1 (h₁.comp_mdifferentiableWithinAt _
     (mdifferentiableWithinAt_extChartAt_symm ((extChartAt I i).map_source hy)))
 
-/-- The first jet `j¹s(x)` of a section `s` of `V` at `x`: the value at `x` and the chart
-derivative at `x` of the local representative of `s` in the chart and trivialization at `x`. -/
+/-- The first jet $`j^1s(x)` of a section {lean}`s` of {lean}`V` at {lean}`x`: the value at
+{lean}`x` and the chart derivative at {lean}`x` of the local representative of {lean}`s` in the
+chart and trivialization at {lean}`x`. -/
 def jet (s : ∀ x, V x) (x : M) : FirstJetBundle I F V x :=
   ((trivializationAt F V x ⟨x, s x⟩).2,
     fderivWithin 𝕜 (localRep I F s x) (range I) (extChartAt I x x))
 
-/-- The value coordinate of `j¹s(x)` is the value of `s` in the trivialization at `x`. -/
+/-- The value coordinate of $`j^1s(x)` is the value of {lean}`s` in the trivialization at {lean}`x`.
+-/
 @[simp]
 theorem jet_fst (s : ∀ x, V x) (x : M) :
     (jet I F s x).1 = (trivializationAt F V x ⟨x, s x⟩).2 := (rfl)
 
-/-- The derivative coordinate of `j¹s(x)` is the chart derivative of the local representative
-at `x`. -/
+/-- The derivative coordinate of $`j^1s(x)` is the chart derivative of the local representative
+at {lean}`x`. -/
 @[simp]
 theorem jet_snd (s : ∀ x, V x) (x : M) :
     (jet I F s x).2 = fderivWithin 𝕜 (localRep I F s x) (range I) (extChartAt I x x) := (rfl)
@@ -845,9 +873,9 @@ variable {I F} in
 theorem jet_zero (x : M) : jet I F (0 : ∀ x, V x) x = 0 := by
   rw [← zero_smul 𝕜 (0 : ∀ x, V x), jet_const_smul, zero_smul]
 
-/-- **The first jet in an arbitrary chart.** In the chart and trivialization at `i`, the first jet
-of a section differentiable at `y` consists of the value and the chart derivative of the local
-representative of the section. -/
+/-- *The first jet in an arbitrary chart.* In the chart and trivialization at {lean}`i`, the first
+jet of a section differentiable at {lean}`y` consists of the value and the chart derivative of the
+local representative of the section. -/
 theorem coordChange_jet {s : ∀ x, V x} {y : M}
     (hs : MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (fun x ↦ TotalSpace.mk' F x (s x)) y) {i : M}
     (hi : y ∈ baseSet (H := H) F V i) :
@@ -884,23 +912,23 @@ theorem coordChange_jet {s : ∀ x, V x} {y : M}
   · simp only [Function.comp_apply, (extChartAt I i).left_inv hyi, localRep_extChartAt I F s hy.2,
       fiberCoordChange_extChartAt hi.2, hval, localRep_extChartAt I F s hi.2]
 
-/-- The preferred trivialization of `J¹V` at `i` reads a first jet in the chart and
-trivialization of `V` at `i`. -/
+/-- The preferred trivialization of $`J^1V` at {lean}`i` reads a first jet in the chart and
+trivialization of {lean}`V` at {lean}`i`. -/
 theorem trivializationAt_apply_snd (i : M)
     (p : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     (trivializationAt (F × (E →L[𝕜] F)) (FirstJetBundle I F V) i p).2 =
       coordChange I F V p.proj i p.proj p.snd := (rfl)
 
-/-- The base set of the preferred trivialization of `J¹V` at `i` is the first-jet chart domain at
-`i`. -/
+/-- The base set of the preferred trivialization of $`J^1V` at {lean}`i` is the first-jet chart
+domain at {lean}`i`. -/
 @[simp]
 theorem baseSet_trivializationAt (i : M) :
     (trivializationAt (F × (E →L[𝕜] F)) (FirstJetBundle I F V) i).baseSet =
       baseSet (H := H) F V i :=
   (rfl)
 
-/-- The preferred trivialization of `J¹V` at the base point of a first jet `p` reads `p` as it is:
-the first-jet coordinate change from a chart to itself is the identity. -/
+/-- The preferred trivialization of $`J^1V` at the base point of a first jet {lean}`p` reads
+{lean}`p` as it is: the first-jet coordinate change from a chart to itself is the identity. -/
 theorem trivializationAt_self_apply_snd
     (p : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     (trivializationAt (F × (E →L[𝕜] F)) (FirstJetBundle I F V) p.proj p).2 = p.snd :=
@@ -908,9 +936,9 @@ theorem trivializationAt_self_apply_snd
     (coordChange_self_apply (mem_baseSet_self F V p.proj) p.snd)
 
 variable {I F} in
-/-- Read in the preferred trivialization of `J¹V` at `x`, a first jet over `x` itself is its own
-coordinate pair: the first-jet coordinate change from the chart at `x` to itself is the
-identity. -/
+/-- Read in the preferred trivialization of $`J^1V` at {lean}`x`, a first jet over {lean}`x` itself
+is its own coordinate pair: the first-jet coordinate change from the chart at {lean}`x` to itself is
+the identity. -/
 @[simp]
 theorem continuousLinearMapAt_trivializationAt_self (x : M) (J : FirstJetBundle I F V x) :
     (trivializationAt (F × (E →L[𝕜] F)) (FirstJetBundle I F V) x).continuousLinearMapAt 𝕜 x J =
@@ -921,9 +949,11 @@ theorem continuousLinearMapAt_trivializationAt_self (x : M) (J : FirstJetBundle 
   exact coordChange_self_apply (mem_baseSet_self (H := H) F V x) J
 
 variable {I F} in
-/-- The chart of the total space of `J¹V` at `j₀` reads a first jet `z` through its base point in
-the chart of `M` at the base point `b₀` of `j₀` and its coordinates in the trivialization of
-`J¹V` at `b₀`. Unlike `Bundle.extChartAt_apply_of_mem_baseSet`, no base-set hypothesis is needed. -/
+/-- The chart of the total space of $`J^1V` at {lean}`j₀` reads a first jet {lean}`z` through its
+base point in the chart of {lean}`M` at the base point $`b_0` of {lean}`j₀` and its coordinates in
+the trivialization of $`J^1V` at $`b_0`. Unlike
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Submersion")}`Bundle.extChartAt_apply_of_mem_baseSet`,
+no base-set hypothesis is needed. -/
 theorem extChartAt_totalSpace_apply (j₀ z : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     extChartAt (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) j₀ z =
       (extChartAt I j₀.proj z.proj,
@@ -933,8 +963,9 @@ theorem extChartAt_totalSpace_apply (j₀ z : TotalSpace (F × (E →L[𝕜] F))
   -- and the fibre factor `PartialEquiv.refl` of the base chart is the identity.
   rfl
 
-/-- In the preferred trivialization of `J¹V` at `i`, the first jet of a section differentiable
-at `y` consists of the value and the chart derivative of its local representative at `i`. -/
+/-- In the preferred trivialization of $`J^1V` at {lean}`i`, the first jet of a section
+differentiable at {lean}`y` consists of the value and the chart derivative of its local
+representative at {lean}`i`. -/
 theorem trivializationAt_jet {s : ∀ x, V x} {y : M}
     (hs : MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (fun x ↦ TotalSpace.mk' F x (s x)) y) {i : M}
     (hi : y ∈ baseSet (H := H) F V i) :
@@ -944,10 +975,11 @@ theorem trivializationAt_jet {s : ∀ x, V x} {y : M}
   rw [trivializationAt_apply_snd]
   exact coordChange_jet I F hs hi
 
-/-- **The derivative coordinate of a first jet is a manifold derivative.** The derivative
-coordinate of `j¹s(x)` is the manifold derivative at `x` of `s` read in the preferred
-trivialization at `x`, with the tangent space at `x` identified with the model space as in the
-fibre `F × (E →L[𝕜] F)` of `J¹V`. Both sides vanish when `s` is not differentiable at `x`. -/
+/-- *The derivative coordinate of a first jet is a manifold derivative.* The derivative coordinate
+of $`j^1s(x)` is the manifold derivative at {lean}`x` of {lean}`s` read in the preferred
+trivialization at {lean}`x`, with the tangent space at {lean}`x` identified with the model space as
+in the fibre {lean}`F × (E →L[𝕜] F)` of $`J^1V`. Both sides vanish when {lean}`s` is not
+differentiable at {lean}`x`. -/
 theorem jet_snd_eq_mfderiv (s : ∀ x, V x) (x : M) :
     (jet I F s x).2 = mfderiv I 𝓘(𝕜, F) (fun y ↦ (trivializationAt F V x ⟨y, s y⟩).2) x := by
   -- Read through the inverse chart at `x`, the trivialized section is the local representative.
@@ -967,9 +999,9 @@ theorem jet_snd_eq_mfderiv (s : ∀ x, V x) (x : M) :
     rwa [mdifferentiableAt_iff_source_of_mem_source (mem_chart_source H x),
       mdifferentiableWithinAt_iff_differentiableWithinAt, hw] at hg
 
-/-- The derivative coordinate of `j¹s(x)` is the vector-valued manifold derivative `mvfderiv` at
-`x` of `s` read in the preferred trivialization at `x`. Both sides vanish when `s` is not
-differentiable at `x`. -/
+/-- The derivative coordinate of $`j^1s(x)` is the vector-valued manifold derivative
+{name}`mvfderiv` at {lean}`x` of {lean}`s` read in the preferred trivialization at {lean}`x`. Both
+sides vanish when {lean}`s` is not differentiable at {lean}`x`. -/
 theorem jet_snd_eq_mvfderiv (s : ∀ x, V x) (x : M) :
     (jet I F s x).2 = mvfderiv I (fun y ↦ (trivializationAt F V x ⟨y, s y⟩).2) x := by
   ext v
@@ -978,10 +1010,10 @@ theorem jet_snd_eq_mvfderiv (s : ∀ x, V x) (x : M) :
     (NormedSpace.fromTangentSpace_symm_apply _ _)
 
 variable {I F} in
-/-- **The derivative of a section in the chart of the total space.** For a section `s`
-differentiable at `x`, the derivative of `y ↦ s y`, read in the chart of the total space at
-`s x`, sends `u` to `(u, A u)`, where `A` is the derivative coordinate of the first jet of `s` at
-`x`. -/
+/-- *The derivative of a section in the chart of the total space.* For a section {lean}`s`
+differentiable at {lean}`x`, the derivative of $`y \mapsto s y`, read in the chart of the total
+space at {lean}`s x`, sends {lean}`u` to $`(u, A(u))`, where $`A` is the derivative coordinate of
+the first jet of {lean}`s` at {lean}`x`. -/
 theorem mfderiv_section_apply {s : Π x : M, V x} {x : M} (hs : MDiffAt (T% s) x)
     (u : TangentSpace I x) :
     mfderiv I (I.prod 𝓘(𝕜, F)) (T% s) x u = ((u, (jet I F s x).2 u) : E × F) := by
@@ -989,7 +1021,7 @@ theorem mfderiv_section_apply {s : Π x : M, V x} {x : M} (hs : MDiffAt (T% s) x
   -- `prod_apply` gives `(id u, _)`; `id u` is `u` by definition (`ContinuousLinearMap.id_apply`).
   exact ContinuousLinearMap.prod_apply _ _ u
 
-/-- The value of a first jet, the fibre of the projection `J¹V → V`. -/
+/-- The value of a first jet, the fibre of the projection $`J^1V \to V`. -/
 def value (x : M) : FirstJetBundle I F V x →L[𝕜] V x :=
   (trivializationAt F V x).symmL 𝕜 x ∘L ContinuousLinearMap.fst 𝕜 F (E →L[𝕜] F)
 
@@ -1010,8 +1042,9 @@ theorem value_surjective (x : M) : Function.Surjective (value I F (V := V) x) :=
   ⟨((trivializationAt F V x ⟨x, v⟩).2, 0), (value_apply I F x _).trans
     (Trivialization.symm_apply_apply_mk _ (mem_baseSet_trivializationAt F V x) v)⟩
 
-/-- A section which near `y` reads, in the chart `φ` and the trivialization of `V` at `i`, as the
-affine map `z ↦ w + A (φ z - φ y)` is differentiable at `y`. -/
+/-- A section which near {lean}`y` reads, in the chart $`\varphi` and the trivialization of
+{lean}`V` at {lean}`i`, as the affine map $`z \mapsto w + A(\varphi(z) - \varphi(y))` is
+differentiable at {lean}`y`. -/
 theorem mdifferentiableAt_of_eventually_trivializationAt_eq_affine {s : ∀ x, V x}
     {i y : M} (hy : y ∈ baseSet (H := H) F V i) {w : F} {A : E →L[𝕜] F}
     (hs : ∀ᶠ z in 𝓝 y, (trivializationAt F V i ⟨z, s z⟩).2 =
@@ -1022,10 +1055,11 @@ theorem mdifferentiableAt_of_eventually_trivializationAt_eq_affine {s : ∀ x, V
   exact ((A.hasFDerivAt_const_add_comp_sub w _ _).differentiableAt.mdifferentiableAt.comp y
     (mdifferentiableAt_extChartAt_of_mem_baseSet I hy)).congr_of_eventuallyEq hs
 
-/-- **First jets of sections which are affine in a chart.** Let `y` lie in the first-jet chart
-domain at `i`, and let `s` be a section which near `y` reads, in the chart `φ` and the
-trivialization of `V` at `i`, as the affine map `z ↦ w + A (φ z - φ y)`. Then the first jet of `s`
-at `y` has coordinates `(w, A)` in the first-jet chart at `i`. -/
+/-- *First jets of sections which are affine in a chart.* Let {lean}`y` lie in the first-jet chart
+domain at {lean}`i`, and let {lean}`s` be a section which near {lean}`y` reads, in the chart
+$`\varphi` and the trivialization of {lean}`V` at {lean}`i`, as the affine map
+$`z \mapsto w + A(\varphi(z) - \varphi(y))`. Then the first jet of {lean}`s` at {lean}`y` has
+coordinates $`(w, A)` in the first-jet chart at {lean}`i`. -/
 theorem trivializationAt_jet_of_eventually_trivializationAt_eq_affine {s : ∀ x, V x}
     {i y : M} (hy : y ∈ baseSet (H := H) F V i) {w : F} {A : E →L[𝕜] F}
     (hs : ∀ᶠ z in 𝓝 y, (trivializationAt F V i ⟨z, s z⟩).2 =
@@ -1046,19 +1080,21 @@ theorem trivializationAt_jet_of_eventually_trivializationAt_eq_affine {s : ∀ x
     rw [localRep_apply, Set.mem_preimage.1 hz, (extChartAt I i).right_inv hzt]
   · rw [localRep_extChartAt I F _ hy'.2, hs.self_of_nhds, sub_self, map_zero, add_zero]
 
-/-- The section of `V` which, over the base set of the trivialization of `V` at `x₀`, reads in the
-chart `φ` and that trivialization as the affine map `z ↦ w + A (φ z - φ y)`
-(`TauCeti.FirstJetBundle.eventually_trivializationAt_affineSection`). For `y` in the first-jet
-chart domain at `x₀`, its first jet at `y` has coordinates `(w, A)` in the first-jet chart at `x₀`
-(`TauCeti.FirstJetBundle.trivializationAt_jet_of_eventually_trivializationAt_eq_affine`,
-`TauCeti.FirstJetBundle.jet_affineSection`). -/
+/-- The section of {lean}`V` which, over the base set of the trivialization of {lean}`V` at
+{lean}`x₀`, reads in the chart $`\varphi` and that trivialization as the affine map
+$`z \mapsto w + A(\varphi(z) - \varphi(y))`
+({forward}`TauCeti.FirstJetBundle.eventually_trivializationAt_affineSection`). For {lean}`y` in the
+first-jet chart domain at {lean}`x₀`, its first jet at {lean}`y` has coordinates $`(w, A)` in the
+first-jet chart at {lean}`x₀`
+({name}`TauCeti.FirstJetBundle.trivializationAt_jet_of_eventually_trivializationAt_eq_affine`,
+{forward}`TauCeti.FirstJetBundle.jet_affineSection`). -/
 def affineSection (x₀ y : M) (w : F) (A : E →L[𝕜] F) (z : M) : V z :=
   (trivializationAt F V x₀).symm z (w + A (extChartAt I x₀ z - extChartAt I x₀ y))
 
 omit [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V] [IsManifold I 1 M]
   [ContMDiffVectorBundle 1 F V I] in
 /-- The affine section is the affine map composed with the chart, read back through the
-trivialization at `x₀`. -/
+trivialization at {lean}`x₀`. -/
 theorem affineSection_apply (x₀ y : M) (w : F) (A : E →L[𝕜] F) (z : M) :
     affineSection I F x₀ y w A z =
       (trivializationAt F V x₀).symm z (w + A (extChartAt I x₀ z - extChartAt I x₀ y)) :=
@@ -1066,8 +1102,8 @@ theorem affineSection_apply (x₀ y : M) (w : F) (A : E →L[𝕜] F) (z : M) :
 
 omit [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V] [IsManifold I 1 M]
   [ContMDiffVectorBundle 1 F V I] in
-/-- Near a point `u` of the first-jet chart domain at `x₀`, the affine section reads, in the
-trivialization at `x₀`, as the affine map composed with the chart. -/
+/-- Near a point {lean}`u` of the first-jet chart domain at {lean}`x₀`, the affine section reads, in
+the trivialization at {lean}`x₀`, as the affine map composed with the chart. -/
 theorem eventually_trivializationAt_affineSection {x₀ u : M}
     (hu : u ∈ baseSet (H := H) F V x₀) (y : M) (w : F) (A : E →L[𝕜] F) :
     ∀ᶠ z in 𝓝 u, (trivializationAt F V x₀ ⟨z, affineSection I F (V := V) x₀ y w A z⟩).2 =
@@ -1076,8 +1112,8 @@ theorem eventually_trivializationAt_affineSection {x₀ u : M}
     fun _ hz ↦ congrArg Prod.snd ((trivializationAt F V x₀).apply_mk_symm hz _)
 
 omit [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I] in
-/-- If `M` and `V` are `C^n`, the affine section is `C^n` at every point of the first-jet chart
-domain at `x₀`. -/
+/-- If {lean}`M` and {lean}`V` are $`C^n`, the affine section is $`C^n` at every point of the
+first-jet chart domain at {lean}`x₀`. -/
 theorem contMDiffAt_affineSection {n : ℕ∞ω} [IsManifold I n M] [ContMDiffVectorBundle n F V I]
     {x₀ u : M} (hu : u ∈ baseSet (H := H) F V x₀) (y : M) (w : F) (A : E →L[𝕜] F) :
     ContMDiffAt I (I.prod 𝓘(𝕜, F)) n
@@ -1089,8 +1125,8 @@ theorem contMDiffAt_affineSection {n : ℕ∞ω} [IsManifold I n M] [ContMDiffVe
   exact (hacd.contMDiff.contMDiffAt.comp u (contMDiffAt_extChartAt' hu'.2)).congr_of_eventuallyEq
     (eventually_trivializationAt_affineSection I F hu y w A)
 
-/-- Every first jet over a point `y` of the first-jet chart domain at `x₀` is the first jet of the
-affine section with its coordinates in the first-jet chart at `x₀`. -/
+/-- Every first jet over a point {lean}`y` of the first-jet chart domain at {lean}`x₀` is the first
+jet of the affine section with its coordinates in the first-jet chart at {lean}`x₀`. -/
 theorem jet_affineSection {x₀ y : M} (hy : y ∈ baseSet (H := H) F V x₀)
     (j : FirstJetBundle I F V y) :
     jet I F (affineSection I F x₀ y
@@ -1103,7 +1139,7 @@ theorem jet_affineSection {x₀ y : M} (hy : y ∈ baseSet (H := H) F V x₀)
       (eventually_trivializationAt_affineSection I F hy y _ _),
     Trivialization.symm_apply_apply_mk _ hyJ]
 
-/-- **Every first jet is the first jet of a section that is `C^n` at the base point.** -/
+/-- *Every first jet is the first jet of a section that is $`C^n` at the base point.* -/
 theorem exists_contMDiffAt_jet_eq {n : ℕ∞ω} (x : M) (j : FirstJetBundle I F V x) :
     ∃ s : ∀ y, V y, ContMDiffAt I (I.prod 𝓘(𝕜, F)) n (fun y ↦ TotalSpace.mk' F y (s y)) x ∧
       jet I F s x = j := by
@@ -1119,7 +1155,7 @@ theorem exists_contMDiffAt_jet_eq {n : ℕ∞ω} (x : M) (j : FirstJetBundle I F
 
 end
 
-/-- **The first jet of a `C^(n+1)` section is a `C^n` section of `J¹V`.** -/
+/-- *The first jet of a $`C^{n+1}` section is a $`C^n` section of $`J^1V`.* -/
 theorem contMDiffOn_jet {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVectorBundle (n + 1) F V I]
     {s : ∀ x, V x} {U : Set M} (hU : IsOpen U)
     (hs : ContMDiffOn I (I.prod 𝓘(𝕜, F)) (n + 1) (fun x ↦ TotalSpace.mk' F x (s x)) U) :
@@ -1151,7 +1187,7 @@ theorem contMDiffOn_jet {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVector
   exact trivializationAt_jet I F ((hs x hxU).contMDiffAt (hU.mem_nhds hxU)
     |>.mdifferentiableAt (by simp)) hxb
 
-/-- The first jet of a `C^(n+1)` section is a `C^n` section of `J¹V`. -/
+/-- The first jet of a $`C^{n+1}` section is a $`C^n` section of $`J^1V`. -/
 theorem contMDiff_jet {n : ℕ∞ω} [IsManifold I (n + 1) M] [ContMDiffVectorBundle (n + 1) F V I]
     {s : ∀ x, V x} (hs : ContMDiff I (I.prod 𝓘(𝕜, F)) (n + 1) fun x ↦ TotalSpace.mk' F x (s x)) :
     haveI : IsManifold I 1 M := .of_le (n := n + 1) le_add_self
@@ -1196,16 +1232,16 @@ variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
 
-/-- The inclusion of the continuous linear maps `Hom(TₓM, Vₓ)` into the first jets at `x`: a
-homomorphism `L` gives the jet with value `0` whose chart derivative is `L` read in the
-trivialization at `x`. -/
+/-- The inclusion of the continuous linear maps $`\operatorname{Hom}(T_xM, V_x)` into the first jets
+at {lean}`x`: a homomorphism $`L` gives the jet with value $`0` whose chart derivative is $`L` read
+in the trivialization at {lean}`x`. -/
 def ofDeriv (x : M) : (TangentSpace I x →L[𝕜] V x) →L[𝕜] FirstJetBundle I F V x :=
   ContinuousLinearMap.inr 𝕜 F (E →L[𝕜] F) ∘L
     ContinuousLinearMap.postcomp (TangentSpace I x)
       ((trivializationAt F V x).continuousLinearMapAt 𝕜 x)
 
-/-- The jet of `L` has value coordinate `0` and derivative coordinate `L` read in the
-trivialization at `x`. -/
+/-- The jet of {lean}`L` has value coordinate $`0` and derivative coordinate {lean}`L` read in the
+trivialization at {lean}`x`. -/
 theorem ofDeriv_apply (x : M) (L : TangentSpace I x →L[𝕜] V x) :
     ofDeriv I F x L =
       (((0 : F), ((trivializationAt F V x).continuousLinearMapAt 𝕜 x).comp L) :
@@ -1217,7 +1253,8 @@ theorem ofDeriv_apply (x : M) (L : TangentSpace I x →L[𝕜] V x) :
 theorem ofDeriv_fst (x : M) (L : TangentSpace I x →L[𝕜] V x) : (ofDeriv I F x L).1 = 0 :=
   (rfl)
 
-/-- The derivative coordinate of the jet of `L` is `L` read in the trivialization at `x`. -/
+/-- The derivative coordinate of the jet of {lean}`L` is {lean}`L` read in the trivialization at
+{lean}`x`. -/
 @[simp]
 theorem ofDeriv_snd (x : M) (L : TangentSpace I x →L[𝕜] V x) :
     (ofDeriv I F x L).2 = ((trivializationAt F V x).continuousLinearMapAt 𝕜 x).comp L :=
@@ -1262,7 +1299,7 @@ theorem jet_smul {f : M → 𝕜} {s : ∀ x, V x} {x : M}
       (trivializationAt F V x).continuousLinearMapAt 𝕜 x (mvfderiv I f x v • s x)
     rw [map_smul, Trivialization.continuousLinearMapAt_apply_of_mem (R := 𝕜) _ hx.1]
 
-/-- The inclusion of `Hom(TₓM, Vₓ)` into the first jets is injective. -/
+/-- The inclusion of $`\operatorname{Hom}(T_xM, V_x)` into the first jets is injective. -/
 theorem ofDeriv_injective (x : M) : Function.Injective (ofDeriv I F (V := V) x) := by
   intro L L' h
   ext v
@@ -1273,19 +1310,21 @@ theorem ofDeriv_injective (x : M) : Function.Injective (ofDeriv I F (V := V) x) 
   rw [← (trivializationAt F V x).symmL_continuousLinearMapAt (R := 𝕜) hx (L v), h2,
     (trivializationAt F V x).symmL_continuousLinearMapAt hx]
 
-/-- The value of the jet of a homomorphism `L` is zero. -/
+/-- The value of the jet of a homomorphism {lean}`L` is zero. -/
 @[simp]
 theorem value_ofDeriv (x : M) (L : TangentSpace I x →L[𝕜] V x) :
     value I F x (ofDeriv I F x L) = 0 :=
   (value_eq_zero_iff I F x _).2 rfl
 
-/-- The composite `Hom(TₓM, Vₓ) → J¹Vₓ → Vₓ` of the first-jet sequence is zero. -/
+/-- The composite $`\operatorname{Hom}(T_xM, V_x) \to J^1V_x \to V_x` of the first-jet sequence is
+zero. -/
 @[simp]
 theorem value_comp_ofDeriv (x : M) : value I F x ∘L ofDeriv I F (V := V) x = 0 :=
   ContinuousLinearMap.ext (value_ofDeriv I F x)
 
-/-- **The first-jet sequence `0 → Hom(TₓM, Vₓ) → J¹Vₓ → Vₓ → 0` is exact in the middle**: the
-first jets with value zero are exactly the images of `Hom(TₓM, Vₓ)`. -/
+/-- *The first-jet sequence $`0 \to \operatorname{Hom}(T_xM, V_x) \to J^1V_x \to V_x \to 0` is exact
+in the middle*: the first jets with value zero are exactly the images of
+$`\operatorname{Hom}(T_xM, V_x)`. -/
 theorem range_ofDeriv (x : M) :
     LinearMap.range (ofDeriv I F (V := V) x).toLinearMap =
       LinearMap.ker (value I F x).toLinearMap := by
@@ -1299,8 +1338,9 @@ theorem range_ofDeriv (x : M) :
   · ext v
     exact Trivialization.continuousLinearMapAt_symmL _ hx (j.2 v)
 
-/-- The inclusion of `Hom(TM, V)` is intrinsic: in the chart and trivialization at `i`, the jet
-of `L` has value zero and its chart derivative is `L` read in that chart and trivialization. -/
+/-- The inclusion of $`\operatorname{Hom}(TM, V)` is intrinsic: in the chart and trivialization at
+{lean}`i`, the jet of {lean}`L` has value zero and its chart derivative is {lean}`L` read in that
+chart and trivialization. -/
 theorem coordChange_ofDeriv {y i : M} (hi : y ∈ baseSet (H := H) F V i)
     (L : TangentSpace I y →L[𝕜] V y) :
     coordChange I F V y i y (ofDeriv I F y L) =
@@ -1384,8 +1424,8 @@ theorem value_trivial (x : M) (j : FirstJetBundle I F (Bundle.Trivial M F) x) :
   rw [value_apply]
   simp only [Trivial.fiberBundle_trivializationAt', Trivial.trivialization_symm_apply]
 
-/-- For a trivial bundle, the jet of a homomorphism `L` has value coordinate zero and derivative
-coordinate `L`. -/
+/-- For a trivial bundle, the jet of a homomorphism {lean}`L` has value coordinate zero and
+derivative coordinate {lean}`L`. -/
 theorem ofDeriv_trivial (x : M) (L : TangentSpace I x →L[𝕜] Bundle.Trivial M F x) :
     ofDeriv I F x L = ((0, L) : FirstJetBundle I F (Bundle.Trivial M F) x) := by
   refine Prod.ext (ofDeriv_fst I F x L) (ContinuousLinearMap.ext fun v ↦ ?_)

@@ -7,44 +7,51 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.EuclideanProd
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.IsometricAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of tensor products of fibre maps
 
-Let `V → M`, `V' → M'`, `W → N` and `W' → N'` be vector bundles over `𝕜 = ℝ` or `ℂ` with
-inner-product fibres, and let `A p : V (a p) → V' (c p)` and `B p : W (b p) → W' (d p)` be families
-of `𝕜`-linear maps between fibres, parametrized by the points `p` of a real manifold `P`. Call such
-a family *smooth in trivializations* when, for all trivializations `t` and `t'` of the atlases and
-every vector `v` of the model fibre, `p ↦ t' (A p (t⁻¹ v))` is smooth where it is defined. This file
-shows that the tensor products `A p ⊗ B p : (V ⊠ W) (a p, b p) → (V' ⊠ W') (c p, d p)` then form a
-family smooth in the trivializations of the external tensor products
-(`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL`).
+Let $`V \to M`, $`V' \to M'`, $`W \to N` and $`W' \to N'` be vector bundles over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` with inner-product fibres, and let
+$`A(p) : V(a(p)) \to V'(c(p))` and $`B(p) : W(b(p)) \to W'(d(p))` be families of
+$`\mathbb{k}`-linear maps between fibres, parametrized by the points $`p` of a real manifold $`P`.
+Call such a family _smooth in trivializations_ when, for all trivializations $`t` and $`t'` of the
+atlases and every vector $`v` of the model fibre, $`p \mapsto t'(A(p)(t^{-1}(v)))` is smooth where
+it is defined. This file shows that the tensor products
+$`A p \otimes B p : (V \boxtimes W) (a p, b p) \to (V' \boxtimes W') (c p, d p)` then form a family
+smooth in the trivializations of the external tensor products
+({forward}`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL`).
 
-The main application is to products of group actions. Let `G` act on `M` and on `V → M` through
-fibre maps `Φ g x : V (g⁻¹ x) → V x`, and `H` act on `N` and on `W → N` through
-`Ψ h y : W (h⁻¹ y) → W y`. Then `G × H` acts on `M × N` and on `V ⊠ W` through
-`Φ g x ⊗ Ψ h y`. When the actions of `G` and `H` are smooth in trivializations jointly in the group
-element and the point, so is that of `G × H`, jointly on `(G × H) × (M × N)`, with `M × N` charted
-by products of charts (`TauCeti.prodEuclideanChartedSpace`). This is stated in the two shapes in
-which an action enters the Haar averaging of pseudodifferential operators: with the fibre maps
-ending at the given point
-(`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod`) and starting at it
-(`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod'`). The smoothness of
-the moved base point on `M × N` is `TauCeti.contMDiff_prodMk_uncurry_prodEuclideanChartedSpace`.
+The main application is to products of group actions. Let $`G` act on $`M` and on $`V \to M` through
+fibre maps $`\Phi(g, x) : V(g^{-1} x) \to V(x)`, and $`H` act on $`N` and on $`W \to N` through
+$`\Psi(h, y) : W(h^{-1} y) \to W(y)`. Then $`G \times H` acts on $`M \times N` and on
+$`V \boxtimes W` through $`\Phi g x \otimes \Psi h y`. When the actions of $`G` and $`H` are smooth
+in trivializations jointly in the group element and the point, so is that of $`G \times H`, jointly
+on $`(G \times H) \times (M \times N)`, with $`M \times N` charted by products of charts
+({name}`TauCeti.prodEuclideanChartedSpace`). This is stated in the two shapes in which an action
+enters the Haar averaging of pseudodifferential operators: with the fibre maps ending at the given
+point ({forward}`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod`) and
+starting at it
+({forward}`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod'`). The
+smoothness of the moved base point on $`M \times N` is
+{name}`TauCeti.contMDiff_prodMk_uncurry_prodEuclideanChartedSpace`.
 
 ## Main results
 
-* `TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL`: tensor products of
+* {forward}`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL`: tensor products of
   families of fibre maps smooth in trivializations are smooth in trivializations.
-* `TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod` and
-  `TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod'`: the product of two
-  actions smooth in trivializations is smooth in trivializations.
+* {forward}`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod` and
+  {forward}`TauCeti.ExternalTensor.contMDiffOn_continuousLinearMapAt_mapL_symmL_prod'`: the product
+  of two actions smooth in trivializations is smooth in trivializations.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9 (the action of `G × H` on the external tensor product of a `G`-bundle and an
-  `H`-bundle).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9 (the action of $`G \times H` on the external tensor product of a $`G`-bundle and an
+  $`H`-bundle).
 -/
 
 public section
@@ -80,13 +87,13 @@ variable {M N M' N' : Type*} [TopologicalSpace M] [TopologicalSpace N] [Topologi
   {IP : ModelWithCorners ℝ EP HP} {P : Type*} [TopologicalSpace P] [ChartedSpace HP P]
   {k : ℕ∞ω}
 
-/-- **Tensor products of smooth families of fibre maps.** Let `A p : V (a p) → V' (c p)` and
-`B p : W (b p) → W' (d p)` be families of linear maps between fibres, parametrized by a real
-manifold `P` and smooth in trivializations: for atlas trivializations `t`, `t'` and a vector `v` of
-the model fibre, `p ↦ t' (A p (t⁻¹ v))` is `C^k` where `a p` and `c p` lie in the base sets, and
-likewise for `B`. Then the tensor products
-`A p ⊗ B p : (V ⊠ W) (a p, b p) → (V' ⊠ W') (c p, d p)` are smooth in the trivializations of the
-external tensor products in the same sense. -/
+/-- *Tensor products of smooth families of fibre maps.* Let $`A(p) : V(a(p)) \to V'(c(p))` and
+$`B(p) : W(b(p)) \to W'(d(p))` be families of linear maps between fibres, parametrized by a real
+manifold {lean}`P` and smooth in trivializations: for atlas trivializations $`t`, $`t'` and a vector
+$`v` of the model fibre, $`p \mapsto t'(A(p)(t^{-1}(v)))` is $`C^k` where $`a(p)` and $`c(p)` lie in
+the base sets, and likewise for {lean}`B`. Then the tensor products
+$`A p \otimes B p : (V \boxtimes W) (a p, b p) \to (V' \boxtimes W') (c p, d p)` are smooth in the
+trivializations of the external tensor products in the same sense. -/
 theorem contMDiffOn_continuousLinearMapAt_mapL_symmL {a : P → M} {b : P → N} {c : P → M'}
     {d : P → N'} {A : ∀ p, V (a p) →L[𝕜] V' (c p)} {B : ∀ p, W (b p) →L[𝕜] W' (d p)}
     (hA : ∀ (t : Trivialization F₁ (π F₁ V)) [MemTrivializationAtlas t]
@@ -173,12 +180,13 @@ variable {n m : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   {IH : ModelWithCorners ℝ EH HH} {H : Type*} [TopologicalSpace H] [ChartedSpace HH H]
   {k : ℕ∞ω} {u : G → M → M} {u' : H → N → N}
 
-/-- **Products of actions smooth in trivializations.** Let `G` and `H` act on `V → M` and
-`W → N` through fibre maps `Φ g x : V (u g x) → V x` and `Ψ h y : W (u' h y) → W y`, smooth in
-trivializations jointly in `(g, x)` and in `(h, y)`. Then the fibre maps
-`Φ g x ⊗ Ψ h y : (V ⊠ W) (u g x, u' h y) → (V ⊠ W) (x, y)` of the product action of `G × H` on
-`V ⊠ W` are smooth in trivializations jointly in `((g, h), (x, y))`, for `M × N` charted by
-products of charts. -/
+/-- *Products of actions smooth in trivializations.* Let {lean}`G` and {lean}`H` act on $`V \to M`
+and $`W \to N` through fibre maps $`\Phi(g, x) : V(u(g, x)) \to V(x)` and
+$`\Psi(h, y) : W(u'(h, y)) \to W(y)`, smooth in trivializations jointly in $`(g, x)` and in
+$`(h, y)`. Then the fibre maps
+$`\Phi g x \otimes \Psi h y : (V \boxtimes W) (u g x, u' h y) \to (V \boxtimes W) (x, y)` of the
+product action of $`G \times H` on $`V \boxtimes W` are smooth in trivializations jointly in
+$`((g, h), (x, y))`, for $`M \times N` charted by products of charts. -/
 theorem contMDiffOn_continuousLinearMapAt_mapL_symmL_prod
     {Φ : ∀ g x, V (u g x) →L[𝕜] V x} {Ψ : ∀ h y, W (u' h y) →L[𝕜] W y}
     (hΦ : ∀ (t : Trivialization F (π F V)) [MemTrivializationAtlas t]
@@ -216,12 +224,13 @@ theorem contMDiffOn_continuousLinearMapAt_mapL_symmL_prod
       contMDiff_prodMap_snd_snd_prodEuclideanChartedSpace.contMDiffOn fun _ hp ↦ ⟨hp.2, hp.1⟩)
     e e' z).mono fun _ hp ↦ ⟨hp.2, hp.1⟩
 
-/-- **Products of actions smooth in trivializations, read from the moved point.** Let `G` and `H`
-act on `V → M` and `W → N` through fibre maps `Φ g x : V x → V (u g x)` and
-`Ψ h y : W y → W (u' h y)`, smooth in trivializations jointly in `(g, x)` and in `(h, y)`. Then the
-fibre maps `Φ g x ⊗ Ψ h y : (V ⊠ W) (x, y) → (V ⊠ W) (u g x, u' h y)` of the product action are
-smooth in trivializations jointly in `((g, h), (x, y))`, for `M × N` charted by products of
-charts. -/
+/-- *Products of actions smooth in trivializations, read from the moved point.* Let {lean}`G` and
+{lean}`H` act on $`V \to M` and $`W \to N` through fibre maps $`\Phi(g, x) : V(x) \to V(u(g, x))`
+and $`\Psi(h, y) : W(y) \to W(u'(h, y))`, smooth in trivializations jointly in $`(g, x)` and in
+$`(h, y)`. Then the fibre maps
+$`\Phi g x \otimes \Psi h y : (V \boxtimes W) (x, y) \to (V \boxtimes W) (u g x, u' h y)` of the
+product action are smooth in trivializations jointly in $`((g, h), (x, y))`, for $`M \times N`
+charted by products of charts. -/
 theorem contMDiffOn_continuousLinearMapAt_mapL_symmL_prod'
     {Φ : ∀ g x, V x →L[𝕜] V (u g x)} {Ψ : ∀ h y, W y →L[𝕜] W (u' h y)}
     (hΦ : ∀ (t : Trivialization F (π F V)) [MemTrivializationAtlas t]

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Analysis.Complex.RiemannSurface.Meromorphic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of iterated point twists as meromorphic sections
 
-Let `E` be a vector bundle on a Riemann surface `X` and let `p : X`. A section of the iterated
-point twist `E((n + 1) p)` reads as a section of `E` through `TauCeti.iteratedPointTwistDiv`. In
-the charts at `p` this reading divides coordinates by the `(n + 1)`-th power of the centred chart
-coordinate (`TauCeti.pointTwistCoord_pow_smul_trivializationAt_iteratedPointTwistDiv`), so it
-keeps the coordinate at `p` meromorphic, adding a pole of order at most `n + 1`.
+Let $`E` be a vector bundle on a Riemann surface $`X` and let $`p : X`. A section of the iterated
+point twist $`E((n + 1) p)` reads as a section of $`E` through
+{name}`TauCeti.iteratedPointTwistDiv`. In the charts at $`p` this reading divides coordinates by the
+$`(n + 1)`-th power of the centred chart coordinate
+({name}`TauCeti.pointTwistCoord_pow_smul_trivializationAt_iteratedPointTwistDiv`), so it keeps the
+coordinate at $`p` meromorphic, adding a pole of order at most $`n + 1`.
 
 ## Main results
 
-* `TauCeti.RiemannSurface.meromorphicAt_trivializationAt_iteratedPointTwistDiv`: reading a section
-  of `E((n + 1) p)` whose coordinate at `p` is meromorphic as a section of `E` gives a section whose
-  coordinate at `p` is meromorphic.
+* {forward}`TauCeti.RiemannSurface.meromorphicAt_trivializationAt_iteratedPointTwistDiv`: reading a
+  section of $`E((n + 1) p)` whose coordinate at $`p` is meromorphic as a section of $`E` gives a
+  section whose coordinate at $`p` is meromorphic.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, §16.
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, §16.
 -/
 
 public section
@@ -41,10 +45,10 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace ℂ X] [IsManifold 𝓘(
   [∀ z, TopologicalSpace (E z)] [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle ℂ F E]
 
-/-- **Reading a twisted section as a meromorphic section.** If the coordinate of a section `τ` of
-`E((n + 1) p)` in its chart at `p` is meromorphic at `p`, then so is the coordinate in the chart of
-`E` at `p` of `τ` read as a section of `E`: off `p` it is the former divided by the `(n + 1)`-th
-power of the centred chart coordinate. -/
+/-- *Reading a twisted section as a meromorphic section.* If the coordinate of a section {lean}`τ`
+of $`E((n + 1) p)` in its chart at {lean}`p` is meromorphic at {lean}`p`, then so is the coordinate
+in the chart of {lean}`E` at {lean}`p` of {lean}`τ` read as a section of {lean}`E`: off {lean}`p` it
+is the former divided by the $`(n + 1)`-th power of the centred chart coordinate. -/
 theorem meromorphicAt_trivializationAt_iteratedPointTwistDiv {p : X} {n : ℕ}
     {τ : ∀ z, (iteratedPointTwistCore F E p n).Fiber z}
     (hτ : MeromorphicAt

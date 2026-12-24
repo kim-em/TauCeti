@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Prod
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.ContMDiff.IdempotentRange
 
+set_option doc.verso true
+
 /-!
 # Smooth range bundles of idempotent families
 
@@ -20,7 +22,7 @@ Ground-field differentiation is compatible with extension-linear projections, in
 bases and complex fibres. A common range model is supplied explicitly. The complementary range
 bundles sum smoothly to the fixed trivial ambient bundle, with inverse the two projections.
 
-See Kato, *Perturbation Theory for Linear Operators*, Chapter I, §4.6.
+See Kato, _Perturbation Theory for Linear Operators_, Chapter I, §4.6.
 -/
 
 public section

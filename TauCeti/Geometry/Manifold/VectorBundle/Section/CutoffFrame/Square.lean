@@ -7,16 +7,21 @@ module
 
 public import Mathlib.Topology.FiberBundle.Basic
 public import TauCeti.Geometry.Manifold.PartitionOfUnity.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square partitions of unity for cut-off frames
 
-Over a compact subset `K` of a manifold, a fibre bundle has finitely many trivializations `tᵢ` of
-its atlas and smooth cutoffs `gᵢ` with compact supports in their base sets such that `∑ᵢ gᵢ² = 1`
-on `K` (`IsCompact.exists_sum_sq_eq_one_trivializationAt`). For a complex vector bundle and a
-basis `(bⱼ)` of its model fibre, these give the cut-off frame sections `gᵢ tᵢ⁻¹ bⱼ`
-(`Bundle.Trivialization.cutoffFrameSection`) in which sections supported in `K` expand
-(`ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`).
+Over a compact subset $`K` of a manifold, a fibre bundle has finitely many trivializations $`t_i` of
+its atlas and smooth cutoffs $`g_i` with compact supports in their base sets such that
+$`\sum_i g_i^2 = 1` on $`K` ({forward}`IsCompact.exists_sum_sq_eq_one_trivializationAt`). For a
+complex vector bundle and a basis $`(b_j)` of its model fibre, these give the cut-off frame sections
+$`g_i t_i^{-1} b_j`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame")}`Bundle.Trivialization.cutoffFrameSection`)
+in which sections supported in $`K` expand
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame")}`ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`).
 -/
 
 public section
@@ -26,10 +31,11 @@ open scoped ContDiff Manifold
 
 universe u
 
-/-- **A square partition of unity subordinate to trivializations.** Let `K` be a compact subset of
-a Hausdorff manifold modelled on a finite-dimensional space, and `F₀` a fibre bundle over it. There
-are finitely many points `cᵢ` and smooth functions `gᵢ` with compact supports in the base sets of
-the trivializations of `F₀` at `cᵢ` such that `∑ᵢ gᵢ² = 1` on `K`. -/
+/-- *A square partition of unity subordinate to trivializations.* Let {lean}`K` be a compact subset
+of a Hausdorff manifold modelled on a finite-dimensional space, and {lean}`F₀` a fibre bundle over
+it. There are finitely many points $`c_i` and smooth functions $`g_i` with compact supports in the
+base sets of the trivializations of {lean}`F₀` at $`c_i` such that $`\sum_i g_i^2 = 1` on {lean}`K`.
+-/
 theorem IsCompact.exists_sum_sq_eq_one_trivializationAt {E H : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

@@ -8,25 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.MaximumPrinciple
 
+set_option doc.verso true
+
 /-!
 # Kato's inequality for the rough Laplacian
 
-For a smooth section `σ` and `ε > 0`, the smooth positive function
-`r = sqrt (|σ|² + ε)` satisfies
+For a smooth section $`\sigma` and $`\varepsilon > 0`, the smooth positive function
+$`r = \sqrt{|\sigma|^2 + \varepsilon}` satisfies
 
-`Δ r ≥ -⟪∇*∇σ, σ⟫ / r`.
+$`\Delta r \ge -\langle \nabla^*\nabla\sigma, \sigma\rangle / r`.
 
 This is the regularized form of Kato's inequality for the nonnegative rough Laplacian
-`∇*∇ = -tr ∇²` and the scalar Laplace--Beltrami operator `Δ = div grad`.
-The statement includes zeros of the section. In particular the regularized norm of a
-rough-harmonic section is subharmonic. No differentiability of `|σ|` at its zeros is asserted.
+$`\nabla^*\nabla = -\operatorname{tr} \nabla^2` and the scalar Laplace--Beltrami operator
+$`\Delta = \operatorname{div} \operatorname{grad}`. The statement includes zeros of the section. In
+particular the regularized norm of a rough-harmonic section is subharmonic. No differentiability of
+$`|\sigma|` at its zeros is asserted.
 
 The proof combines the native norm-square Bochner identity with the scalar Laplacian product
-rule and the gradient estimate in `CovariantDerivative.IsMetricCompatible`.
+rule and the gradient estimate in {name}`CovariantDerivative.IsMetricCompatible`.
 
 ## References
 
-* P. Petersen, *Riemannian Geometry*, 3rd ed., Chapter 9.
+* P. Petersen, _Riemannian Geometry_, 3rd ed., Chapter 9.
 * [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 * [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -86,8 +89,9 @@ theorem laplaceBeltrami_sqrt_norm_sq_add (hcov : cov.IsMetricCompatible)
   change TauCeti.Manifold.laplaceBeltrami I r x * r x = _
   linarith
 
-/-- **Regularized Kato inequality.** The scalar Laplacian of `sqrt (|σ|² + ε)` is bounded below
-by `-⟪∇*∇σ, σ⟫ / sqrt (|σ|² + ε)`, also at zeros of the section. -/
+/-- *Regularized Kato inequality.* The scalar Laplacian of $`\sqrt{|\sigma|^2 + \varepsilon}` is
+bounded below by $`-\langle \nabla^*\nabla\sigma, \sigma\rangle / \sqrt{|\sigma|^2 + \varepsilon}`,
+also at zeros of the section. -/
 theorem neg_inner_roughLaplacian_div_sqrt_le (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ)) {ε : ℝ} (hε : 0 < ε) (x : M) :
     -⟪cov.roughLaplacian (leviCivitaConnection I M) σ x, σ x⟫ /

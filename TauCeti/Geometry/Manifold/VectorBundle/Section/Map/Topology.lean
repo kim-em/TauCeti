@@ -13,37 +13,40 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Prod
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Restriction
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of smooth fibrewise operations on sections
 
-A family of fibre maps `ϕ x : V x → W x` over the identity of the base, smooth as a map of
-total spaces, acts on smooth sections by `s ↦ (x ↦ ϕ x (s x))` (`ContMDiffSection.map`). The
+A family of fibre maps $`\phi x : V x \to W x` over the identity of the base, smooth as a map of
+total spaces, acts on smooth sections by `s ↦ (x ↦ ϕ x (s x))` ({name}`ContMDiffSection.map`). The
 fibre maps need not be linear: pointwise polynomial operations on sections of endomorphism
-bundles, such as `J ↦ J ∘ J` or `J ↦ J ∘ J₀ ∘ J`, are of this form.
+bundles, such as $`J \mapsto J \circ J` or $`J \mapsto J \circ J_0 \circ J`, are of this form.
 
 This action is continuous for the compact derivative topologies on sections
-(`ContMDiffSection.continuous_map_frameTopology`), for any covering frame system of the source
-bundle and any frame system of the target bundle. The source model of the base is locally
+({forward}`ContMDiffSection.continuous_map_frameTopology`), for any covering frame system of the
+source bundle and any frame system of the target bundle. The source model of the base is locally
 compact, as for finite-dimensional manifolds; the fibres may be infinite-dimensional.
 
 On the overlap of a source frame domain with a target frame domain, the target coefficients of
 the image section are a fixed smooth map of the base point and the source coefficients. Pairing
-(`ContMDiffMap.continuous_prodMk_manifoldWeakWhitney`), composition
-(`ContMDiffMap.continuous_comp_manifoldWeakWhitney`) and postcomposition with a fixed map
-(`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`) are continuous in the weak Whitney
+({name}`ContMDiffMap.continuous_prodMk_manifoldWeakWhitney`), composition
+({name}`ContMDiffMap.continuous_comp_manifoldWeakWhitney`) and postcomposition with a fixed map
+({name}`ContMDiffMap.continuous_postcomp_manifoldWeakWhitney`) are continuous in the weak Whitney
 topology, and continuity is local on the target frame domain
-(`ContMDiffMap.continuous_of_forall_continuous_restrict`).
+({name}`ContMDiffMap.continuous_of_forall_continuous_restrict`).
 
 A smooth fibrewise linear equivalence whose expressions in common frame domains are smooth
 families of continuous linear maps in both directions is a homeomorphism for the frame topologies,
 with no covering or local compactness assumption. It is therefore a continuous linear equivalence
-on every fixed-support stage (`ContMDiffSection.mapSupportedInCLE`).
+on every fixed-support stage ({forward}`ContMDiffSection.mapSupportedInCLE`).
 
 ## References
 
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1, for continuity of composition
-  in the compact-open `C^∞` topology.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1, for continuity of composition
+  in the compact-open $`C^{\infty}` topology.
 -/
 
 public noncomputable section
@@ -157,7 +160,7 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜]
 
 include A hA in
 /-- Smooth linear frame expressions make fibre transport continuous for the frame topologies.
-Unlike `continuous_map_frameTopology`, the frame domains need not cover the base. -/
+Unlike {name}`continuous_map_frameTopology`, the frame domains need not cover the base. -/
 theorem continuous_mapEquiv_frameTopology :
     let _ := frameTopology (I := I) (n := n) e U he
     let _ := frameTopology (I := I) (n := n) d U hd

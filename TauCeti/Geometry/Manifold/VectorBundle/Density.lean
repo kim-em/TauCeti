@@ -13,6 +13,8 @@ import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Topology.VectorBundle.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Smooth density line bundles
 
@@ -25,7 +27,7 @@ criterion uses the inverse local tangent frames.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 16, Densities.
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 16, Densities.
 -/
 
 public section
@@ -128,14 +130,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
   [TopologicalSpace M] [ChartedSpace H M]
 
-/-- The real density line of a manifold: the fibre at `x` is the space of top-dimensional
+/-- The real density line of a manifold: the fibre at {lean}`x` is the space of top-dimensional
 signed densities on its actual tangent space. -/
 abbrev DensityBundle (M : Type*) [TopologicalSpace M] [ChartedSpace H M] (x : M) :=
   Density (TangentSpace I x) (Module.finrank ℝ E)
 
 variable {I} in
-/-- The base set of the preferred trivialization of the density line of `M` at `x` is the source
-of the chart of `M` at `x`. -/
+/-- The base set of the preferred trivialization of the density line of {lean}`M` at {lean}`x` is
+the source of the chart of {lean}`M` at {lean}`x`. -/
 @[simp]
 theorem DensityBundle.baseSet_trivializationAt [IsManifold I 1 M] (x : M) :
     (trivializationAt ℝ (DensityBundle I M) x).baseSet = (chartAt H x).source := by
@@ -143,10 +145,10 @@ theorem DensityBundle.baseSet_trivializationAt [IsManifold I 1 M] (x : M) :
     TangentBundle.trivializationAt_baseSet]
 
 variable {I} in
-/-- **Change of preferred frame of the density line.** On the overlap of the charts at `α'` and at
-`α`, the change of the preferred frames of the density line of `M` from `α'` to `α` is
-multiplication by the absolute determinant of the tangent coordinate change from the chart at `α`
-to the chart at `α'`. -/
+/-- *Change of preferred frame of the density line.* On the overlap of the charts at {lean}`α'` and
+at {lean}`α`, the change of the preferred frames of the density line of {lean}`M` from {lean}`α'` to
+{lean}`α` is multiplication by the absolute determinant of the tangent coordinate change from the
+chart at {lean}`α` to the chart at {lean}`α'`. -/
 theorem DensityBundle.coordChangeL_trivializationAt [IsManifold I 1 M] {α α' x : M}
     (hx : x ∈ (chartAt H α').source ∩ (chartAt H α).source) :
     ((trivializationAt ℝ (DensityBundle I M) α').coordChangeL ℝ

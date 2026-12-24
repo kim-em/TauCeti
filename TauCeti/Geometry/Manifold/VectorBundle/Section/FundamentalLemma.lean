@@ -12,13 +12,16 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental lemma for bundle-valued variations
 
-A continuous field of continuous linear maps into a real Banach space on a `C^n`
-real vector bundle, `n ≤ ∞`, over a finite-dimensional Hausdorff smooth manifold is
-determined on an open set by its integrals against `C^n` sections compactly
+A continuous field of continuous linear maps into a real Banach space on a $`C^n`
+real vector bundle, $`n \le \infty`, over a finite-dimensional Hausdorff smooth manifold is
+determined on an open set by its integrals against $`C^n` sections compactly
 supported in that set. The measure must make open sets measurable, be finite on
 compact sets, and charge every nonempty open set. No σ-compactness assumption is
 needed. In particular, after choosing a positive smooth density, this applies to
@@ -31,7 +34,7 @@ The statements concern continuous sources along fields, not functions on jet spa
 turning uniqueness along every field into a jet identity additionally needs local
 realization of jets.
 
-`ContMDiffSection.integrable_clm_apply_of_tsupport_subset` establishes integrability
+{forward}`ContMDiffSection.integrable_clm_apply_of_tsupport_subset` establishes integrability
 under weaker assumptions: an arbitrary nontrivially normed field, a normed codomain
 without completeness, arbitrary section regularity, and a fibre bundle without
 vector-bundle, finite-dimensionality, Hausdorff, or manifold-smoothness assumptions.
@@ -39,12 +42,12 @@ It requires open-set measurability and finiteness on compact sets, but not posit
 on nonempty open sets.
 
 The uniqueness proof uses Mathlib's
-`MeasureTheory.integral_pos_of_integrable_nonneg_ne_zero` and
-`SmoothBumpFunction.nhds_basis_tsupport`, together with
-`ContMDiffSection.evalLinearMap_surjective` to test every fibre vector,
-`SeparatingDual.eq_zero_of_forall_dual_eq_zero` to detect Banach-valued pairings, and
-`ContinuousLinearMap.integral_comp_comm` to commute dual evaluation with integration.
-Compact support is the native `ContMDiffSection.tsupport`, not the support of the
+{name}`MeasureTheory.integral_pos_of_integrable_nonneg_ne_zero` and
+{name}`SmoothBumpFunction.nhds_basis_tsupport`, together with
+{name}`ContMDiffSection.evalLinearMap_surjective` to test every fibre vector,
+{name}`SeparatingDual.eq_zero_of_forall_dual_eq_zero` to detect Banach-valued pairings, and
+{name}`ContinuousLinearMap.integral_comp_comm` to commute dual evaluation with integration.
+Compact support is the native {name}`ContMDiffSection.tsupport`, not the support of the
 map into the total space.
 -/
 
@@ -65,7 +68,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [FiberBundle F V] {n : ℕ∞ω}
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- A field of continuous linear maps evaluates integrably on every `C^n` section compactly
+/-- A field of continuous linear maps evaluates integrably on every $`C^n` section compactly
 supported inside an open continuity domain, for any measure finite on compact sets
 that makes open sets measurable. -/
 theorem integrable_clm_apply_of_tsupport_subset [MeasurableSpace M] [OpensMeasurableSpace M]
@@ -93,9 +96,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {μ : Measure M} [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-/-- **The bundle fundamental lemma.** On a `C^n` real vector bundle, `n ≤ ∞`, over a
+/-- *The bundle fundamental lemma.* On a $`C^n` real vector bundle, $`n \le \infty`, over a
 finite-dimensional Hausdorff smooth manifold, a continuous field of continuous linear maps
-into a real Banach space whose integral pairing with every `C^n` compactly supported
+into a real Banach space whose integral pairing with every $`C^n` compactly supported
 variation in an open set is zero vanishes pointwise there. The measure must make open sets
 measurable, be finite on compact sets, and charge every nonempty open set. This last
 hypothesis is essential to the pointwise conclusion. The bundle and its fibres need not be
@@ -148,9 +151,9 @@ theorem eq_zero_of_integral_clm_apply_contMDiffSection_eq_zero {η : ∀ x, V x 
   apply le_antisymm (hs ℓ s hx)
   simpa using hs ℓ (-s) hx
 
-/-- On a `C^n` real vector bundle, `n ≤ ∞`, over a finite-dimensional Hausdorff smooth
+/-- On a $`C^n` real vector bundle, $`n \le \infty`, over a finite-dimensional Hausdorff smooth
 manifold, two continuous fields of continuous linear maps into a real Banach space with equal
-integral pairings against all `C^n` variations compactly supported in an open set coincide there.
+integral pairings against all $`C^n` variations compactly supported in an open set coincide there.
 The measure must make open sets measurable, be finite on compact sets, and charge every nonempty
 open set. Integrability of the two pairings follows from continuity and compact support together
 with open-set measurability and finiteness of the measure on compact sets, rather than being an

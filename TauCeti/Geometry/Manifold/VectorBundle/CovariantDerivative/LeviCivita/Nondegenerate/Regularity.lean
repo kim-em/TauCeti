@@ -41,7 +41,7 @@ differentiable.
 
 ## Main results
 
-In the namespace `TauCeti.Manifold`:
+In the namespace TauCeti.Manifold:
 
 * {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.contMDiffOn_covariantDerivative_of_isLeviCivitaConnection)}`contMDiffOn_covariantDerivative_of_isLeviCivitaConnection`:
   joint regularity of $`(p, x) \mapsto \nabla^p Y(x)` for a family of metrics.

@@ -9,38 +9,45 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
 public import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vector bundles under a change of model
 
-Let `I` be a model with corners on a normed space `E` and `e : E ≃L[𝕜] E'` a continuous linear
-equivalence. The model `I.transContinuousLinearEquiv e` reads the same charts of a manifold `M` in
-`E'` instead of `E`, so the identity of `M` is a diffeomorphism between the two models
-(`ContinuousLinearEquiv.toTransContinuousLinearEquiv`).
+Let $`I` be a model with corners on a normed space $`E` and $`e : E \simeq_{L[\Bbbk]} E'` a
+continuous linear equivalence. The model {name}`ModelWithCorners.transContinuousLinearEquiv` of
+$`I` and $`e` reads the same charts of a manifold $`M` in $`E'` instead of $`E`, so the identity of
+$`M` is a diffeomorphism between the two models
+({name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`).
 
-A `C^n` vector bundle for `I` is therefore a `C^n` vector bundle for
-`I.transContinuousLinearEquiv e` (`ContMDiffVectorBundle.transContinuousLinearEquiv`), since its
-coordinate changes are the same maps.
+A $`C^n` vector bundle for $`I` is therefore a $`C^n` vector bundle for
+{name}`ModelWithCorners.transContinuousLinearEquiv` of $`I` and $`e`
+({forward}`ContMDiffVectorBundle.transContinuousLinearEquiv`), since its coordinate changes are the
+same maps.
 
-More generally, let `Φ : H ≃ₘ^n⟮I, I'⟯ H'` be a `C^n` diffeomorphism of model spaces, and chart the
-base `M` on `H'` by following each of its charts with `Φ` (`Homeomorph.chartedSpaceComp`). The
-identity of `M` is a diffeomorphism between the two atlases
-(`Diffeomorph.chartedSpaceCompDiffeomorph`), and the trivializations of a fibre bundle over `M` do
-not involve the charts of `M`. So the smooth structure of a vector bundle over `M` survives the
-change of atlas:
+More generally, let $`\Phi : H \simeq_{m}^{n} H'` (with respect to the models $`I` and $`I'`) be a
+$`C^n` diffeomorphism of model spaces, and chart the base $`M` on $`H'` by following each of its
+charts with $`\Phi` ({name}`Homeomorph.chartedSpaceComp`). The identity of $`M` is a diffeomorphism
+between the two atlases ({name}`Diffeomorph.chartedSpaceCompDiffeomorph`), and the trivializations
+of a fibre bundle over $`M` do not involve the charts of $`M`. So the smooth structure of a vector
+bundle over $`M` survives the change of atlas:
 
-* a `C^n` vector bundle for `I` is a `C^n` vector bundle for `I'`
-  (`ContMDiffVectorBundle.chartedSpaceComp`);
-* a section of a fibre bundle over `M` is `C^n` for `I'` exactly when it is `C^n` for `I`
-  (`Diffeomorph.contMDiffAt_section_chartedSpaceComp_iff`,
-  `Diffeomorph.contMDiff_section_chartedSpaceComp_iff`);
-* a `C^n` Riemannian bundle for `I` is a `C^n` Riemannian bundle for `I'`
-  (`IsContMDiffRiemannianBundle.chartedSpaceComp`), its fibre metric being a section of the bundle
-  of bilinear forms on the fibres.
+* a $`C^n` vector bundle for $`I` is a $`C^n` vector bundle for $`I'`
+  ({forward}`ContMDiffVectorBundle.chartedSpaceComp`);
+* a section of a fibre bundle over $`M` is $`C^n` for $`I'` exactly when it is $`C^n` for $`I`
+  ({forward}`Diffeomorph.contMDiffAt_section_chartedSpaceComp_iff`,
+  {forward}`Diffeomorph.contMDiff_section_chartedSpaceComp_iff`);
+* a $`C^n` Riemannian bundle for $`I` is a $`C^n` Riemannian bundle for $`I'`
+  ({forward}`IsContMDiffRiemannianBundle.chartedSpaceComp`), its fibre metric being a section of the
+  bundle of bilinear forms on the fibres.
 
-For instance, the product `M × N` of manifolds modelled on `ℝⁿ` and `ℝᵐ` is charted on `ℝⁿ⁺ᵐ` by
-`TauCeti.prodEuclideanChartedSpace`, the product charts followed by a diffeomorphism of models;
-smooth vector bundles over `M × N`, such as external tensor products, stay smooth for these charts.
+For instance, the product $`M \times N` of manifolds modelled on $`\mathbb{R}^n` and $`\mathbb{R}^m`
+is charted on $`\mathbb{R}^{n+m}` by
+{name (scope := "TauCeti.Geometry.Manifold.Instances.EuclideanProd")}`TauCeti.prodEuclideanChartedSpace`,
+the product charts followed by a diffeomorphism of models; smooth vector bundles over $`M \times N`,
+such as external tensor products, stay smooth for these charts.
 -/
 
 public section
@@ -56,9 +63,9 @@ variable {𝕜 E E' H : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGrou
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle 𝕜 F V] {n : ℕ∞ω}
 
-/-- A `C^n` vector bundle for the model `I` is a `C^n` vector bundle for the model
-`I.transContinuousLinearEquiv e`: the coordinate changes are the same maps, and the identity of the
-base is a diffeomorphism between the two models. -/
+/-- A $`C^n` vector bundle for the model {lean}`I` is a $`C^n` vector bundle for the model
+{lean}`I.transContinuousLinearEquiv e`: the coordinate changes are the same maps, and the identity
+of the base is a diffeomorphism between the two models. -/
 instance ContMDiffVectorBundle.transContinuousLinearEquiv [h : ContMDiffVectorBundle n F V I] :
     ContMDiffVectorBundle n F V (I.transContinuousLinearEquiv e) where
   contMDiffOn_coordChangeL t t' _ _ :=
@@ -69,10 +76,10 @@ section Diffeomorph
 variable {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H'']
   {I'' : ModelWithCorners 𝕜 E'' H''} (Φ : H ≃ₘ^n⟮I, I''⟯ H'')
 
-/-- A `C^n` vector bundle for the model `I` is a `C^n` vector bundle for the charts of the base
-followed by a `C^n` diffeomorphism of models `Φ : H ≃ₘ^n⟮I, I''⟯ H''`
-(`Homeomorph.chartedSpaceComp`): the coordinate changes are the same maps, and the identity of the
-base is a diffeomorphism between the two atlases. -/
+/-- A $`C^n` vector bundle for the model {lean}`I` is a $`C^n` vector bundle for the charts of the
+base followed by a $`C^n` diffeomorphism of models {lean}`Φ : H ≃ₘ^n⟮I, I''⟯ H''`
+({name}`Homeomorph.chartedSpaceComp`): the coordinate changes are the same maps, and the identity of
+the base is a diffeomorphism between the two atlases. -/
 theorem ContMDiffVectorBundle.chartedSpaceComp [h : ContMDiffVectorBundle n F V I] :
     letI := Φ.toHomeomorph.chartedSpaceComp M
     ContMDiffVectorBundle n F V I'' :=
@@ -89,9 +96,9 @@ variable {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [Topo
   [TopologicalSpace (TotalSpace F' W)] [∀ x, TopologicalSpace (W x)] [FiberBundle F' W]
   {s : ∀ x, W x}
 
-/-- Changing the model space of the base `M` along a `C^n` diffeomorphism of models
-`Φ : H ≃ₘ^n⟮I, I''⟯ H''` leaves `C^n` smoothness at `x₀` of a section `s` of a fibre bundle over `M`
-unchanged. -/
+/-- Changing the model space of the base {lean}`M` along a $`C^n` diffeomorphism of models
+{lean}`Φ : H ≃ₘ^n⟮I, I''⟯ H''` leaves $`C^n` smoothness at {lean}`x₀` of a section {lean}`s` of a
+fibre bundle over {lean}`M` unchanged. -/
 theorem contMDiffAt_section_chartedSpaceComp_iff {x₀ : M} :
     (letI := Φ.toHomeomorph.chartedSpaceComp M
      ContMDiffAt I'' (I''.prod 𝓘(𝕜, F')) n (fun x ↦ TotalSpace.mk' F' x (s x)) x₀) ↔
@@ -102,9 +109,9 @@ theorem contMDiffAt_section_chartedSpaceComp_iff {x₀ : M} :
   let := Φ.toHomeomorph.chartedSpaceComp M
   exact (contMDiffAt_section_iff x₀).trans (Φ.contMDiffAt_chartedSpaceComp_left_iff.trans h.symm)
 
-/-- Changing the model space of the base `M` along a `C^n` diffeomorphism of models
-`Φ : H ≃ₘ^n⟮I, I''⟯ H''` leaves `C^n` smoothness of a section `s` of a fibre bundle over `M`
-unchanged. -/
+/-- Changing the model space of the base {lean}`M` along a $`C^n` diffeomorphism of models
+{lean}`Φ : H ≃ₘ^n⟮I, I''⟯ H''` leaves $`C^n` smoothness of a section {lean}`s` of a fibre bundle
+over {lean}`M` unchanged. -/
 theorem contMDiff_section_chartedSpaceComp_iff :
     (letI := Φ.toHomeomorph.chartedSpaceComp M
      ContMDiff I'' (I''.prod 𝓘(𝕜, F')) n (fun x ↦ TotalSpace.mk' F' x (s x))) ↔
@@ -123,10 +130,10 @@ variable {EB HB EB' HB' : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [T
   {U : B → Type*} [TopologicalSpace (TotalSpace G U)] [∀ x, NormedAddCommGroup (U x)]
   [∀ x, InnerProductSpace ℝ (U x)] [FiberBundle G U] [VectorBundle ℝ G U]
 
-/-- A `C^n` Riemannian bundle for the model `IB` is a `C^n` Riemannian bundle for the charts of the
-base followed by a `C^n` diffeomorphism of models `Φ : HB ≃ₘ^n⟮IB, IB'⟯ HB'`
-(`Homeomorph.chartedSpaceComp`): its fibre metric is a section of the bundle of bilinear forms on
-the fibres, whose smoothness does not depend on the atlas. -/
+/-- A $`C^n` Riemannian bundle for the model {lean}`IB` is a $`C^n` Riemannian bundle for the charts
+of the base followed by a $`C^n` diffeomorphism of models {lean}`Φ : HB ≃ₘ^n⟮IB, IB'⟯ HB'`
+({name}`Homeomorph.chartedSpaceComp`): its fibre metric is a section of the bundle of bilinear forms
+on the fibres, whose smoothness does not depend on the atlas. -/
 theorem IsContMDiffRiemannianBundle.chartedSpaceComp (Φ : HB ≃ₘ^n⟮IB, IB'⟯ HB')
     [h : IsContMDiffRiemannianBundle IB n G U] :
     letI := Φ.toHomeomorph.chartedSpaceComp B

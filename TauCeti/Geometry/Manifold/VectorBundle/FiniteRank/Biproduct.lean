@@ -8,45 +8,74 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CoordinateHom
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Basic
 public import TauCeti.Topology.VectorBundle.FiniteRank.Biproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` and holomorphic Whitney sums of finite-rank bundle cores
+# $`C^n` and holomorphic Whitney sums of finite-rank bundle cores
 
-If `A` and `D` are point-indexed finite-rank vector-bundle cores over a charted base `B` whose
-transition functions are `C^n` (`VectorBundleCore.IsContMDiff IB n`), then the block-diagonal
-transition functions of their Whitney sum `whitneySum A D` are `C^n` (`isContMDiff_whitneySum`),
-making `(whitneySum A D).core.Fiber` a `C^n` vector bundle. Over a complex model `𝓘(ℂ, EB)` with
-`n = ∞`, this equips the Whitney sum of two holomorphic cocycles with its holomorphic vector-bundle
-structure while preserving the topological carrier and bundle charts of `whitneySum A D`.
+If $`A` and $`D` are point-indexed finite-rank vector-bundle cores over a charted base $`B` whose
+transition functions are $`C^n` ({name}`VectorBundleCore.IsContMDiff` for $`IB` and $`n`), then the
+block-diagonal transition functions of their Whitney sum $`\operatorname{whitneySum}(A, D)` are
+$`C^n`
+({forward (full := TauCeti.FiniteRankBundleCore.isContMDiff_whitneySum)}`isContMDiff_whitneySum`),
+making {name (full := VectorBundleCore.Fiber)}`Fiber` of the core of
+{name (full := TauCeti.FiniteRankBundleCore.whitneySum)}`whitneySum` $`A` $`D` a $`C^n` vector
+bundle. Over a complex model $`\mathcal{I}(\mathbb{C}, EB)` with $`n = \infty`, this equips the
+Whitney sum of two holomorphic cocycles with its holomorphic vector-bundle structure while
+preserving the topological carrier and bundle charts of $`\operatorname{whitneySum}(A, D)`.
 
-At the level of chart operators, the canonical projections `whitneyFst`, `whitneySnd` and
-inclusions `whitneyInl`, `whitneyInr` have `C^n` chart operators whenever the corresponding summand
-core is `C^n`, while pairings `whitneyLift`, copairings `whitneyDesc`, and direct sums of morphisms
-`whitneyMap` preserve `C^n` chart-operator regularity unconditionally.
+At the level of chart operators, the canonical projections
+{name (full := TauCeti.FiniteRankBundleCore.whitneyFst)}`whitneyFst`,
+{name (full := TauCeti.FiniteRankBundleCore.whitneySnd)}`whitneySnd` and inclusions
+{name (full := TauCeti.FiniteRankBundleCore.whitneyInl)}`whitneyInl`,
+{name (full := TauCeti.FiniteRankBundleCore.whitneyInr)}`whitneyInr` have $`C^n` chart operators
+whenever the corresponding summand core is $`C^n`, while pairings
+{name (full := TauCeti.FiniteRankBundleCore.whitneyLift)}`whitneyLift`, copairings
+{name (full := TauCeti.FiniteRankBundleCore.whitneyDesc)}`whitneyDesc`, and direct sums of morphisms
+{name (full := TauCeti.FiniteRankBundleCore.whitneyMap)}`whitneyMap` preserve $`C^n` chart-operator
+regularity unconditionally.
 
 On the reconstructed total spaces, no smoothness hypothesis on the base atlas or on the core
 transition maps, and no completeness assumption on the scalar field, is needed: in the preferred
-chart at each base point the four canonical bicone legs and `whitneySumFiberEquiv` are fixed
+chart at each base point the four canonical bicone legs and
+{name (full := TauCeti.FiniteRankBundleCore.whitneySumFiberEquiv)}`whitneySumFiberEquiv` are fixed
 continuous linear maps. Accordingly:
 
-* `contMDiff_totalSpaceMap_into_whitneySum_iff` and `contMDiff_totalSpaceMap_from_whitneySum_iff`
-  characterize `C^n` total-space maps into and out of a Whitney sum by their compositions with the
-  projections and inclusions, yielding `C^n` biproduct universal properties for `whitneyLift`,
-  `whitneyDesc`, and `whitneyMap`;
-* `whitneyMapIsoDiffeomorph`, `whitneyCommDiffeomorph`, `whitneyAssocDiffeomorph`,
-  `whitneyZeroLeftDiffeomorph`, and `whitneyZeroRightDiffeomorph` glue functoriality, symmetry,
-  associativity, and rank-zero unit core isomorphisms to `C^n` diffeomorphisms of total spaces;
-* `whitneySumTotalSpaceDiffeomorph` upgrades `whitneySumTotalSpaceHomeomorph` to a `C^n` (and in
-  particular holomorphic) diffeomorphism between `(whitneySum A D).core.TotalSpace` and the total
-  space of Mathlib's direct-sum vector bundle `A.core.Fiber ×ᵇ D.core.Fiber`, over the identity of
-  `B` and by `whitneySumFiberEquiv` (`TauCeti.splitCoords`) on each fibre.
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_into_whitneySum_iff)}`contMDiff_totalSpaceMap_into_whitneySum_iff`
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_from_whitneySum_iff)}`contMDiff_totalSpaceMap_from_whitneySum_iff`
+  characterize $`C^n` total-space maps into and out of a Whitney sum by their compositions with the
+  projections and inclusions, yielding $`C^n` biproduct universal properties for
+  {name (full := TauCeti.FiniteRankBundleCore.whitneyLift)}`whitneyLift`,
+  {name (full := TauCeti.FiniteRankBundleCore.whitneyDesc)}`whitneyDesc`, and
+  {name (full := TauCeti.FiniteRankBundleCore.whitneyMap)}`whitneyMap`;
+* {forward (full := TauCeti.FiniteRankBundleCore.whitneyMapIsoDiffeomorph)}`whitneyMapIsoDiffeomorph`,
+  {forward (full := TauCeti.FiniteRankBundleCore.whitneyCommDiffeomorph)}`whitneyCommDiffeomorph`,
+  {forward (full := TauCeti.FiniteRankBundleCore.whitneyAssocDiffeomorph)}`whitneyAssocDiffeomorph`,
+  {forward (full := TauCeti.FiniteRankBundleCore.whitneyZeroLeftDiffeomorph)}`whitneyZeroLeftDiffeomorph`,
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.whitneyZeroRightDiffeomorph)}`whitneyZeroRightDiffeomorph`
+  glue functoriality, symmetry, associativity, and rank-zero unit core isomorphisms to $`C^n`
+  diffeomorphisms of total spaces;
+* {forward (full := TauCeti.FiniteRankBundleCore.whitneySumTotalSpaceDiffeomorph)}`whitneySumTotalSpaceDiffeomorph`
+  upgrades
+  {name (full := TauCeti.FiniteRankBundleCore.whitneySumTotalSpaceHomeomorph)}`whitneySumTotalSpaceHomeomorph`
+  to a $`C^n` (and in particular holomorphic) diffeomorphism between
+  {name (full := VectorBundleCore.TotalSpace)}`TotalSpace` of the core of
+  {name (full := TauCeti.FiniteRankBundleCore.whitneySum)}`whitneySum` $`A` $`D` and the total space
+  of Mathlib's direct-sum vector bundle the fibrewise product of the fibres of the cores of $`A` and
+  $`D`, over the identity of $`B` and by
+  {name (full := TauCeti.FiniteRankBundleCore.whitneySumFiberEquiv)}`whitneySumFiberEquiv`
+  ({name}`TauCeti.splitCoords`) on each fibre.
 
 ## References
 
-* Norman Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §2–§3.
-* John W. Milnor and James D. Stasheff, *Characteristic Classes*, Princeton University Press, 1974,
+* Norman Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §2–§3.
+* John W. Milnor and James D. Stasheff, _Characteristic Classes_, Princeton University Press, 1974,
   §3.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §2.2.
 -/
 
 public section
@@ -65,10 +94,10 @@ section ChartRegularity
 
 variable {A A' D D' E : FiniteRankBundleCore 𝕜 B}
 
-/-- The Whitney sum of two `C^n` finite-rank bundle cores has `C^n` transition functions, hence its
-reconstructed bundle is a `C^n` vector bundle. Over `𝓘(ℂ, EB)` with `n = ∞`, this gives the
-holomorphic Whitney sum of holomorphic vector-bundle cores without requiring `IsManifold` or
-completeness of `𝕜`. -/
+/-- The Whitney sum of two $`C^n` finite-rank bundle cores has $`C^n` transition functions, hence
+its reconstructed bundle is a $`C^n` vector bundle. Over $`\mathcal{I}(\mathbb{C}, EB)` with
+$`n = \infty`, this gives the holomorphic Whitney sum of holomorphic vector-bundle cores without
+requiring {name}`IsManifold` or completeness of {lean}`𝕜`. -/
 instance isContMDiff_whitneySum (A D : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff IB n] [D.core.IsContMDiff IB n] :
     (whitneySum A D).core.IsContMDiff IB n where
@@ -89,7 +118,7 @@ instance isContMDiff_whitneySum (A D : FiniteRankBundleCore 𝕜 B)
     exact (contMDiffOn_const (c := S')).clm_comp
       ((hA.clm_prodMap hD).clm_comp (contMDiffOn_const (c := S)))
 
-/-- When `A` is a `C^n` core, the chart operators of `whitneyFst A D` are `C^n`. -/
+/-- When {lean}`A` is a $`C^n` core, the chart operators of {lean}`whitneyFst A D` are $`C^n`. -/
 theorem contMDiffOn_inChartCoordinates_whitneyFst (A D : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff IB n] (i j : B) :
     ContMDiffOn IB 𝓘(𝕜, (Fin (whitneySum A D).rank → 𝕜) →L[𝕜] (Fin A.rank → 𝕜)) n
@@ -107,7 +136,7 @@ theorem contMDiffOn_inChartCoordinates_whitneyFst (A D : FiniteRankBundleCore �
     _ = A.core.coordChange i x x (L v) :=
         congrArg Prod.fst (splitCoords_coordChange_whitneySum A D i x x v)
 
-/-- When `D` is a `C^n` core, the chart operators of `whitneySnd A D` are `C^n`. -/
+/-- When {lean}`D` is a $`C^n` core, the chart operators of {lean}`whitneySnd A D` are $`C^n`. -/
 theorem contMDiffOn_inChartCoordinates_whitneySnd (A D : FiniteRankBundleCore 𝕜 B)
     [D.core.IsContMDiff IB n] (i j : B) :
     ContMDiffOn IB 𝓘(𝕜, (Fin (whitneySum A D).rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) n
@@ -125,7 +154,7 @@ theorem contMDiffOn_inChartCoordinates_whitneySnd (A D : FiniteRankBundleCore �
     _ = D.core.coordChange i x x (L v) :=
         congrArg Prod.snd (splitCoords_coordChange_whitneySum A D i x x v)
 
-/-- When `A` is a `C^n` core, the chart operators of `whitneyInl A D` are `C^n`. -/
+/-- When {lean}`A` is a $`C^n` core, the chart operators of {lean}`whitneyInl A D` are $`C^n`. -/
 theorem contMDiffOn_inChartCoordinates_whitneyInl (A D : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff IB n] (i j : B) :
     ContMDiffOn IB 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin (whitneySum A D).rank → 𝕜)) n
@@ -148,7 +177,7 @@ theorem contMDiffOn_inChartCoordinates_whitneyInl (A D : FiniteRankBundleCore �
     _ = S' (A.core.coordChange x j x u, 0) := by
         rw [map_zero]
 
-/-- When `D` is a `C^n` core, the chart operators of `whitneyInr A D` are `C^n`. -/
+/-- When {lean}`D` is a $`C^n` core, the chart operators of {lean}`whitneyInr A D` are $`C^n`. -/
 theorem contMDiffOn_inChartCoordinates_whitneyInr (A D : FiniteRankBundleCore 𝕜 B)
     [D.core.IsContMDiff IB n] (i j : B) :
     ContMDiffOn IB 𝓘(𝕜, (Fin D.rank → 𝕜) →L[𝕜] (Fin (whitneySum A D).rank → 𝕜)) n
@@ -171,8 +200,8 @@ theorem contMDiffOn_inChartCoordinates_whitneyInr (A D : FiniteRankBundleCore �
     _ = S' (0, D.core.coordChange x j x w) := by
         rw [map_zero]
 
-/-- Pairing two morphisms with `C^n` `(i, j)` chart operators into a Whitney sum yields a `C^n`
-`(i, j)` chart operator. -/
+/-- Pairing two morphisms with $`C^n` $`(i, j)` chart operators into a Whitney sum yields a $`C^n`
+$`(i, j)` chart operator. -/
 theorem contMDiffOn_inChartCoordinates_whitneyLift {f : E ⟶ A} {g : E ⟶ D} {i j : B}
     (hf : ContMDiffOn IB 𝓘(𝕜, (Fin E.rank → 𝕜) →L[𝕜] (Fin A.rank → 𝕜)) n
       (fun x ↦ E.core.inChartCoordinates A.core i j x (f.fiberMap x))
@@ -211,8 +240,8 @@ theorem contMDiffOn_inChartCoordinates_whitneyLift {f : E ⟶ A} {g : E ⟶ D} {
             E.core.inChartCoordinates D.core i j x (g.fiberMap x) v) := by
         rw [← inChartCoordinates_core_apply, ← inChartCoordinates_core_apply]
 
-/-- Copairing two morphisms with `C^n` `(i, j)` chart operators out of a Whitney sum yields a `C^n`
-`(i, j)` chart operator. -/
+/-- Copairing two morphisms with $`C^n` $`(i, j)` chart operators out of a Whitney sum yields a
+$`C^n` $`(i, j)` chart operator. -/
 theorem contMDiffOn_inChartCoordinates_whitneyDesc {f : A ⟶ E} {g : D ⟶ E} {i j : B}
     (hf : ContMDiffOn IB 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin E.rank → 𝕜)) n
       (fun x ↦ A.core.inChartCoordinates E.core i j x (f.fiberMap x))
@@ -254,7 +283,7 @@ theorem contMDiffOn_inChartCoordinates_whitneyDesc {f : A ⟶ E} {g : D ⟶ E} {
           D.core.inChartCoordinates E.core i j x (g.fiberMap x) (S v).2 := by
         rw [map_add, ← inChartCoordinates_core_apply, ← inChartCoordinates_core_apply]
 
-/-- Direct sums of morphisms with `C^n` `(i, j)` chart operators have a `C^n` `(i, j)` chart
+/-- Direct sums of morphisms with $`C^n` $`(i, j)` chart operators have a $`C^n` $`(i, j)` chart
 operator. -/
 theorem contMDiffOn_inChartCoordinates_whitneyMap {f : A ⟶ A'} {g : D ⟶ D'} {i j : B}
     (hf : ContMDiffOn IB 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin A'.rank → 𝕜)) n
@@ -315,8 +344,8 @@ section TotalSpaceRegularity
 
 variable {A A' D D' C E : FiniteRankBundleCore 𝕜 B}
 
-/-- The first projection of a Whitney sum glues to a `C^n` map of total spaces, without any `C^n`
-assumption on the cores or completeness of `𝕜`. -/
+/-- The first projection of a Whitney sum glues to a $`C^n` map of total spaces, without any $`C^n`
+assumption on the cores or completeness of {lean}`𝕜`. -/
 theorem contMDiff_totalSpaceMap_whitneyFst (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin A.rank → 𝕜)) n
       (whitneyFst A D).totalSpaceMap := by
@@ -330,8 +359,8 @@ theorem contMDiff_totalSpaceMap_whitneyFst (A D : FiniteRankBundleCore 𝕜 B) :
     _ = L ((whitneySum A D).core.coordChange x b x v) :=
         (congrArg Prod.fst (splitCoords_coordChange_whitneySum A D x b x v)).symm
 
-/-- The second projection of a Whitney sum glues to a `C^n` map of total spaces, without any `C^n`
-assumption on the cores or completeness of `𝕜`. -/
+/-- The second projection of a Whitney sum glues to a $`C^n` map of total spaces, without any $`C^n`
+assumption on the cores or completeness of {lean}`𝕜`. -/
 theorem contMDiff_totalSpaceMap_whitneySnd (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
       (whitneySnd A D).totalSpaceMap := by
@@ -345,8 +374,8 @@ theorem contMDiff_totalSpaceMap_whitneySnd (A D : FiniteRankBundleCore 𝕜 B) :
     _ = L ((whitneySum A D).core.coordChange x b x v) :=
         (congrArg Prod.snd (splitCoords_coordChange_whitneySum A D x b x v)).symm
 
-/-- The first inclusion into a Whitney sum glues to a `C^n` map of total spaces, without any `C^n`
-assumption on the cores or completeness of `𝕜`. -/
+/-- The first inclusion into a Whitney sum glues to a $`C^n` map of total spaces, without any $`C^n`
+assumption on the cores or completeness of {lean}`𝕜`. -/
 theorem contMDiff_totalSpaceMap_whitneyInl (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) n
       (whitneyInl A D).totalSpaceMap := by
@@ -365,8 +394,8 @@ theorem contMDiff_totalSpaceMap_whitneyInl (A D : FiniteRankBundleCore 𝕜 B) :
     _ = S' (A.core.coordChange x b x u, 0) := by
         rw [map_zero]
 
-/-- The second inclusion into a Whitney sum glues to a `C^n` map of total spaces, without any `C^n`
-assumption on the cores or completeness of `𝕜`. -/
+/-- The second inclusion into a Whitney sum glues to a $`C^n` map of total spaces, without any
+$`C^n` assumption on the cores or completeness of {lean}`𝕜`. -/
 theorem contMDiff_totalSpaceMap_whitneyInr (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin D.rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) n
       (whitneyInr A D).totalSpaceMap := by
@@ -385,8 +414,8 @@ theorem contMDiff_totalSpaceMap_whitneyInr (A D : FiniteRankBundleCore 𝕜 B) :
     _ = S' (0, D.core.coordChange x b x w) := by
         rw [map_zero]
 
-/-- The pairing `whitneyLift f g` glues to a `C^n` total-space map if and only if both `f` and `g`
-do. -/
+/-- The pairing {lean}`whitneyLift f g` glues to a $`C^n` total-space map if and only if both
+{lean}`f` and {lean}`g` do. -/
 @[simp]
 theorem contMDiff_totalSpaceMap_whitneyLift_iff (f : E ⟶ A) (g : E ⟶ D) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin E.rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) n
@@ -405,8 +434,8 @@ theorem contMDiff_totalSpaceMap_whitneyLift_iff (f : E ⟶ A) (g : E ⟶ D) :
       (CoordinateHom.contMDiff_totalSpaceMap_comp (contMDiff_totalSpaceMap_whitneyInl A D) hf)
       (CoordinateHom.contMDiff_totalSpaceMap_comp (contMDiff_totalSpaceMap_whitneyInr A D) hg)
 
-/-- A bundle morphism into a Whitney sum glues to a `C^n` total-space map if and only if its two
-composites with `whitneyFst` and `whitneySnd` do. -/
+/-- A bundle morphism into a Whitney sum glues to a $`C^n` total-space map if and only if its two
+composites with {name}`whitneyFst` and {name}`whitneySnd` do. -/
 theorem contMDiff_totalSpaceMap_into_whitneySum_iff (h : E ⟶ whitneySum A D) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin E.rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) n
         h.totalSpaceMap ↔
@@ -417,8 +446,8 @@ theorem contMDiff_totalSpaceMap_into_whitneySum_iff (h : E ⟶ whitneySum A D) :
   conv_lhs => rw [eq_whitneyLift h]
   exact contMDiff_totalSpaceMap_whitneyLift_iff _ _
 
-/-- The copairing `whitneyDesc f g` glues to a `C^n` total-space map if and only if both `f` and
-`g` do. -/
+/-- The copairing {lean}`whitneyDesc f g` glues to a $`C^n` total-space map if and only if both
+{lean}`f` and {lean}`g` do. -/
 @[simp]
 theorem contMDiff_totalSpaceMap_whitneyDesc_iff (f : A ⟶ E) (g : D ⟶ E) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin E.rank → 𝕜)) n
@@ -437,8 +466,8 @@ theorem contMDiff_totalSpaceMap_whitneyDesc_iff (f : A ⟶ E) (g : D ⟶ E) :
       (CoordinateHom.contMDiff_totalSpaceMap_comp hf (contMDiff_totalSpaceMap_whitneyFst A D))
       (CoordinateHom.contMDiff_totalSpaceMap_comp hg (contMDiff_totalSpaceMap_whitneySnd A D))
 
-/-- A bundle morphism out of a Whitney sum glues to a `C^n` total-space map if and only if its
-restrictions along `whitneyInl` and `whitneyInr` do. -/
+/-- A bundle morphism out of a Whitney sum glues to a $`C^n` total-space map if and only if its
+restrictions along {name}`whitneyInl` and {name}`whitneyInr` do. -/
 theorem contMDiff_totalSpaceMap_from_whitneySum_iff (h : whitneySum A D ⟶ E) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin E.rank → 𝕜)) n
         h.totalSpaceMap ↔
@@ -449,8 +478,8 @@ theorem contMDiff_totalSpaceMap_from_whitneySum_iff (h : whitneySum A D ⟶ E) :
   conv_lhs => rw [eq_whitneyDesc h]
   exact contMDiff_totalSpaceMap_whitneyDesc_iff _ _
 
-/-- The direct sum `whitneyMap f g` glues to a `C^n` total-space map if and only if both `f` and
-`g` do. -/
+/-- The direct sum {lean}`whitneyMap f g` glues to a $`C^n` total-space map if and only if both
+{lean}`f` and {lean}`g` do. -/
 @[simp]
 theorem contMDiff_totalSpaceMap_whitneyMap_iff (f : A ⟶ A') (g : D ⟶ D') :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜))
@@ -479,8 +508,8 @@ end TotalSpaceRegularity
 
 section Diffeomorph
 
-/-- Direct sum of two core isomorphisms with `C^n` forward and inverse total-space maps, realized as
-a `C^n` diffeomorphism of Whitney-sum total spaces. -/
+/-- Direct sum of two core isomorphisms with $`C^n` forward and inverse total-space maps, realized
+as a $`C^n` diffeomorphism of Whitney-sum total spaces. -/
 def whitneyMapIsoDiffeomorph {A A' D D' : FiniteRankBundleCore 𝕜 B}
     (e₁ : A ≅ A') (e₂ : D ≅ D')
     (he₁ : ContMDiff (IB.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (IB.prod 𝓘(𝕜, Fin A'.rank → 𝕜)) n
@@ -530,7 +559,7 @@ theorem coe_whitneyMapIsoDiffeomorph_symm {A A' D D' : FiniteRankBundleCore 𝕜
       (whitneyMap e₁.inv e₂.inv).totalSpaceMap := by
   simp [whitneyMapIsoDiffeomorph]
 
-/-- Symmetry `C^n` diffeomorphism exchanging the two summands of a Whitney sum. -/
+/-- Symmetry $`C^n` diffeomorphism exchanging the two summands of a Whitney sum. -/
 def whitneyCommDiffeomorph (IB : ModelWithCorners 𝕜 EB HB) (n : WithTop ℕ∞)
     (A D : FiniteRankBundleCore 𝕜 B) :
     (whitneySum A D).core.TotalSpace ≃ₘ^n⟮IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜),
@@ -560,7 +589,7 @@ theorem coe_whitneyCommDiffeomorph_symm (IB : ModelWithCorners 𝕜 EB HB) (n : 
       (whitneyLift (whitneySnd D A) (whitneyFst D A)).totalSpaceMap := by
   simp [whitneyCommDiffeomorph]
 
-/-- Associativity `C^n` diffeomorphism regrouping a threefold Whitney sum. -/
+/-- Associativity $`C^n` diffeomorphism regrouping a threefold Whitney sum. -/
 def whitneyAssocDiffeomorph (IB : ModelWithCorners 𝕜 EB HB) (n : WithTop ℕ∞)
     (A D C : FiniteRankBundleCore 𝕜 B) :
     (whitneySum (whitneySum A D) C).core.TotalSpace
@@ -604,7 +633,7 @@ theorem coe_whitneyAssocDiffeomorph_symm (IB : ModelWithCorners 𝕜 EB HB) (n :
         (whitneySnd _ _ ≫ whitneySnd D C)).totalSpaceMap := by
   simp [whitneyAssocDiffeomorph]
 
-/-- Left unit `C^n` diffeomorphism for Whitney sum with the trivial rank-zero core. -/
+/-- Left unit $`C^n` diffeomorphism for Whitney sum with the trivial rank-zero core. -/
 def whitneyZeroLeftDiffeomorph (IB : ModelWithCorners 𝕜 EB HB) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 B) :
     (whitneySum (trivial 𝕜 B 0) A).core.TotalSpace
@@ -631,7 +660,7 @@ theorem coe_whitneyZeroLeftDiffeomorph_symm (IB : ModelWithCorners 𝕜 EB HB) (
       (whitneyInr (trivial 𝕜 B 0) A).totalSpaceMap := by
   simp [whitneyZeroLeftDiffeomorph]
 
-/-- Right unit `C^n` diffeomorphism for Whitney sum with the trivial rank-zero core. -/
+/-- Right unit $`C^n` diffeomorphism for Whitney sum with the trivial rank-zero core. -/
 def whitneyZeroRightDiffeomorph (IB : ModelWithCorners 𝕜 EB HB) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 B) :
     (whitneySum A (trivial 𝕜 B 0)).core.TotalSpace
@@ -669,8 +698,8 @@ private theorem prod_trivializationAt_eq (A D : FiniteRankBundleCore 𝕜 B) (b 
     (Fin D.rank → 𝕜) D.core.Fiber b).trans ?_
   rw [A.trivializationAt_core, D.trivializationAt_core]
 
-/-- `whitneySumTotalSpaceHomeomorph` is `C^n` on total spaces without any `C^n` assumption on the
-cores or completeness of `𝕜`. -/
+/-- {name}`whitneySumTotalSpaceHomeomorph` is $`C^n` on total spaces without any $`C^n` assumption
+on the cores or completeness of {lean}`𝕜`. -/
 theorem contMDiff_whitneySumTotalSpaceHomeomorph (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜))
       (IB.prod 𝓘(𝕜, (Fin A.rank → 𝕜) × (Fin D.rank → 𝕜))) n
@@ -680,8 +709,8 @@ theorem contMDiff_whitneySumTotalSpaceHomeomorph (A D : FiniteRankBundleCore �
       rw [prod_trivializationAt_eq, whitneySumTotalSpaceHomeomorph_apply]
       exact localTriv_prod_whitneySumFiberEquiv A D b p
 
-/-- The inverse of `whitneySumTotalSpaceHomeomorph` is `C^n` on total spaces without any `C^n`
-assumption on the cores or completeness of `𝕜`. -/
+/-- The inverse of {name}`whitneySumTotalSpaceHomeomorph` is $`C^n` on total spaces without any
+$`C^n` assumption on the cores or completeness of {lean}`𝕜`. -/
 theorem contMDiff_whitneySumTotalSpaceHomeomorph_symm (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (IB.prod 𝓘(𝕜, (Fin A.rank → 𝕜) × (Fin D.rank → 𝕜)))
       (IB.prod 𝓘(𝕜, Fin (whitneySum A D).rank → 𝕜)) n
@@ -691,10 +720,10 @@ theorem contMDiff_whitneySumTotalSpaceHomeomorph_symm (A D : FiniteRankBundleCor
       rw [prod_trivializationAt_eq, whitneySumTotalSpaceHomeomorph_symm_apply]
       exact localTriv_whitneySumFiberEquiv_symm A D b p
 
-/-- The reconstructed total space of the Whitney sum is `C^n`-diffeomorphic (and, over `𝓘(ℂ, EB)`
-with `n = ∞`, biholomorphic) to the total space of Mathlib's native direct-sum vector bundle
-`A.core.Fiber ×ᵇ D.core.Fiber`, over the identity of the base and by `whitneySumFiberEquiv` on each
-fibre. -/
+/-- The reconstructed total space of the Whitney sum is $`C^n`-diffeomorphic (and, over
+$`\mathcal{I}(\mathbb{C}, EB)` with $`n = \infty`, biholomorphic) to the total space of Mathlib's
+native direct-sum vector bundle {lean}`A.core.Fiber ×ᵇ D.core.Fiber`, over the identity of the base
+and by {name}`whitneySumFiberEquiv` on each fibre. -/
 def whitneySumTotalSpaceDiffeomorph (IB : ModelWithCorners 𝕜 EB HB) (n : WithTop ℕ∞)
     (A D : FiniteRankBundleCore 𝕜 B) :
     (whitneySum A D).core.TotalSpace
@@ -727,8 +756,8 @@ theorem toHomeomorph_whitneySumTotalSpaceDiffeomorph (IB : ModelWithCorners 𝕜
       whitneySumTotalSpaceHomeomorph A D :=
   Homeomorph.ext fun _ ↦ rfl
 
-/-- `whitneySumTotalSpaceDiffeomorph` intertwines `whitneyMap f g` on the Whitney sum with the
-componentwise action of `f` and `g` on Mathlib's direct-sum bundle. -/
+/-- {name}`whitneySumTotalSpaceDiffeomorph` intertwines {lean}`whitneyMap f g` on the Whitney sum
+with the componentwise action of {lean}`f` and {lean}`g` on Mathlib's direct-sum bundle. -/
 theorem whitneySumTotalSpaceDiffeomorph_naturality (IB : ModelWithCorners 𝕜 EB HB) (n : WithTop ℕ∞)
     {A A' D D' : FiniteRankBundleCore 𝕜 B} (f : A ⟶ A') (g : D ⟶ D')
     (p : (whitneySum A D).core.TotalSpace) :

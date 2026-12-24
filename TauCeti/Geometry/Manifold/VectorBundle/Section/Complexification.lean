@@ -8,31 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ScalarTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of complexified bundle sections
 
-Equip native `C^n` real sections with `ContMDiffSection.frameTopology` for any chosen family of
-atlas frames and open domains. Give complexified sections the same topology using the existing
+Equip native $`C^n` real sections with {name}`ContMDiffSection.frameTopology` for any chosen family
+of atlas frames and open domains. Give complexified sections the same topology using the existing
 complexifications of those frames on the same domains. The real and imaginary projections and the
 real and imaginary inclusions are continuous linear maps. The existing algebraic real/imaginary
 splitting becomes a continuous linear equivalence, with the original section carriers.
 
-No frame-cover, finite-rank, compactness, local compactness, completeness, or nonempty assumption
-is needed. Every regularity order, including zero, smooth, and analytic, is allowed. For covering
-frame domains, `Section.FrameCover` supplies topology independence under its own hypotheses.
-This is a statement about native section topologies; test-section LF topologies and distribution
+No frame-cover, finite-rank, compactness, local compactness, completeness, or nonempty assumption is
+needed. Every regularity order, including zero, smooth, and analytic, is allowed. For covering frame
+domains, {forward}`Section.FrameCover` supplies topology independence under its own hypotheses. This
+is a statement about native section topologies; test-section LF topologies and distribution
 complexification require their own comparisons.
 
 ## Main definitions
 
-* `ContMDiffSection.realPartCLM`, `imaginaryPartCLM`, `oneTmulCLM`, and `ITmulCLM`: the existing
-  section linear maps with continuity for matched frame topologies.
-* `ContMDiffSection.complexificationEquivProdCLE`: complexified sections as a real topological
-  product of two original section spaces.
-* `ContMDiffSection.conjCLE`: the existing conjugation as a continuous conjugate-linear equivalence.
-* `ContMDiffSection.realPointsConjEquivCLE`: original sections as the existing native real-point
-  subspace, with its induced topology.
+* {forward}`ContMDiffSection.realPartCLM`,
+  {forward (full := ContMDiffSection.imaginaryPartCLM)}`imaginaryPartCLM`,
+  {forward (full := ContMDiffSection.oneTmulCLM)}`oneTmulCLM`, and
+  {forward (full := ContMDiffSection.ITmulCLM)}`ITmulCLM`: the existing section linear maps with
+  continuity for matched frame topologies.
+* {forward}`ContMDiffSection.complexificationEquivProdCLE`: complexified sections as a real
+  topological product of two original section spaces.
+* {forward}`ContMDiffSection.conjCLE`: the existing conjugation as a continuous conjugate-linear
+  equivalence.
+* {forward}`ContMDiffSection.realPointsConjEquivCLE`: original sections as the existing native
+  real-point subspace, with its induced topology.
 -/
 
 public section
@@ -214,7 +221,7 @@ theorem complexificationEquivProdCLE_symm_apply (p : Cₛ^n⟮I; F, V⟯ × Cₛ
   exact complexificationEquivProd_symm_apply p
 
 /-- Native section conjugation is a continuous conjugate-linear equivalence. In real/imaginary
-coordinates it acts by the continuous map `(s, t) ↦ (s, -t)`. -/
+coordinates it acts by the continuous map $`(s, t) \mapsto (s, -t)`. -/
 def conjCLE :
     letI := frameTopology (I := I) (n := n) (fun i ↦ (e i).complexification) U
       (Trivialization.subset_baseSet_complexification e hU)

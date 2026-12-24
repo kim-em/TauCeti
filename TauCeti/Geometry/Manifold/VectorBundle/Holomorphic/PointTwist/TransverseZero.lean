@@ -11,54 +11,60 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Eule
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Generic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of transverse zeros of sections of complex line bundles
 
-Let `σ` be a section of a complex line bundle `L` with fibre `ℂ` over a Riemann surface `X`, and
-`x` a zero of `σ`. Read in the chart `φ` of `X` at `x` and the preferred chart of `L` at `x`
-(`TauCeti.preferredChartReading`), `σ` is a function of `w = φ z` with real derivative
-`D : ℂ →L[ℝ] ℂ` at `φ x`. The zero is *positive* when `D` is close to a complex multiplication,
-`‖D - (u ↦ u c)‖ < ‖c‖`, and *negative* when it is close to a conjugate one,
-`‖D - (u ↦ conj u c)‖ < ‖c‖`. These are the open conditions under which a zero is untwisted in
-`L(-x)`, respectively `L(x)`
-(`TauCeti.exists_untwist_section_of_isSignedTransverseZero`). The predicate
-`TauCeti.IsSignedTransverseZero σ x s` records this estimate for the sign `s` (`false` for
-positive, `true` for negative); it constrains only the derivative at `x`, and vanishing at `x` is
-a separate hypothesis.
+Let $`\sigma` be a section of a complex line bundle $`L` with fibre $`\mathbb{C}` over a Riemann
+surface $`X`, and $`x` a zero of $`\sigma`. Read in the chart $`\varphi` of $`X` at $`x` and the
+preferred chart of $`L` at $`x` ({name}`TauCeti.preferredChartReading`), $`\sigma` is a function of
+$`w = \varphi z` with real derivative {forward_lean (ns := TauCeti)}`(D : ℂ →L[ℝ] ℂ)` at
+$`\varphi x`. The zero is _positive_ when $`D` is close to a complex multiplication,
+$`\|D - (u \mapsto u c)\| < \|c\|`, and _negative_ when it is close to a conjugate one,
+$`\|D - (u \mapsto \operatorname{conj}(u)\, c)\| < \|c\|`. These are the open conditions under which
+a zero is untwisted in $`L(-x)`, respectively $`L(x)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Untwist")}`TauCeti.exists_untwist_section_of_isSignedTransverseZero`).
+The predicate {name}`TauCeti.IsSignedTransverseZero`, applied to $`\sigma`, $`x` and $`s`, records
+this estimate for the sign $`s` ({name}`false` for positive, {name}`true` for negative); it
+constrains only the derivative at $`x`, and vanishing at $`x` is a separate hypothesis.
 
-This file identifies these signs with the local indices for the canonical orientations of `L` and
-`X`: a positive zero has local index `1` and a negative zero local index `-1`
-(`TauCeti.sectionIndex_eq_one_of_norm_sub_smulRight_lt`,
-`TauCeti.sectionIndex_eq_neg_one_of_norm_sub_smulRight_conjCLE_lt`). Both follow from the local
-index being the sign of `det D` (`TauCeti.sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt`) and
-the sign of `det D` under each condition (`TauCeti.det_pos_of_norm_sub_smulRight_lt`,
-`TauCeti.det_neg_of_norm_sub_smulRight_conjCLE_lt`).
+This file identifies these signs with the local indices for the canonical orientations of $`L` and
+$`X`: a positive zero has local index $`1` and a negative zero local index $`-1`
+({forward}`TauCeti.sectionIndex_eq_one_of_norm_sub_smulRight_lt`,
+{forward}`TauCeti.sectionIndex_eq_neg_one_of_norm_sub_smulRight_conjCLE_lt`). Both follow from the
+local index being the sign of $`\det D`
+({name}`TauCeti.sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt`) and the sign of $`\det D` under
+each condition ({name}`TauCeti.det_pos_of_norm_sub_smulRight_lt`,
+{name}`TauCeti.det_neg_of_norm_sub_smulRight_conjCLE_lt`).
 
-For a compact `X` and a line bundle whose underlying real bundle is smooth, `L` has a smooth
+For a compact $`X` and a line bundle whose underlying real bundle is smooth, $`L` has a smooth
 section with finitely many zeros, each transverse
-(`TauCeti.exists_contMDiffSection_regular_finite_zero_of_finrank_eq`), so `det D ≠ 0` and each
-zero is positive or negative; summing the local indices, the Euler number of `L`, that is
-`c₁(L)[X]`, is the number of positive zeros minus the number of negative ones
-(`TauCeti.exists_contMDiffSection_complexEulerClass_eq_sum_sign`). This is the input of step 5 of
-the proof of the Riemann–Roch formula for real Cauchy–Riemann operators (McDuff–Salamon,
-Theorem C.1.10), which twists `L` at these zeros.
+({name}`TauCeti.exists_contMDiffSection_regular_finite_zero_of_finrank_eq`), so $`\det D \ne 0` and
+each zero is positive or negative; summing the local indices, the Euler number of $`L`, that is
+$`c_1(L)[X]`, is the number of positive zeros minus the number of negative ones
+({forward}`TauCeti.exists_contMDiffSection_complexEulerClass_eq_sum_sign`). This is the input of
+step 5 of the proof of the Riemann–Roch formula for real Cauchy–Riemann operators (McDuff–Salamon,
+Theorem C.1.10), which twists $`L` at these zeros.
 
 ## Main results
 
-* `TauCeti.sectionIndex_eq_one_of_norm_sub_smulRight_lt`: a positive zero has local index `1`.
-* `TauCeti.sectionIndex_eq_neg_one_of_norm_sub_smulRight_conjCLE_lt`: a negative zero has local
-  index `-1`.
-* `TauCeti.exists_hasFDerivAt_preferredChartReading_det_ne_zero`: where the linearization of
-  a section is surjective, its chart reading has a real derivative of nonzero determinant.
-* `TauCeti.exists_contMDiffSection_complexEulerClass_eq_sum_sign`: a smooth section with finitely
-  many zeros, each positive or negative, whose signed count is the Euler number of `L`.
+* {forward}`TauCeti.sectionIndex_eq_one_of_norm_sub_smulRight_lt`: a positive zero has local index
+  $`1`.
+* {forward}`TauCeti.sectionIndex_eq_neg_one_of_norm_sub_smulRight_conjCLE_lt`: a negative zero has
+  local index $`-1`.
+* {forward}`TauCeti.exists_hasFDerivAt_preferredChartReading_det_ne_zero`: where the linearization
+  of a section is surjective, its chart reading has a real derivative of nonzero determinant.
+* {forward}`TauCeti.exists_contMDiffSection_complexEulerClass_eq_sum_sign`: a smooth section with
+  finitely many zeros, each positive or negative, whose signed count is the Euler number of $`L`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11 (the Euler class evaluated through the zeros of a section).
 -/
 
@@ -89,11 +95,12 @@ variable [IsManifold 𝓘(ℂ, ℂ) 1 X] (x : X) {σ : ∀ z, L z}
 
 include hσx hD
 
-/-- **A positive zero has local index one.** Let `σ` be a continuous section of a complex line
-bundle `L` with fibre `ℂ` over a Riemann surface `X`, vanishing at `x`. If the real derivative `D`
-of the chart reading of `σ` at `φ x`, for the chart `φ` of `X` at `x`, satisfies
-`‖D - (u ↦ u c)‖ < ‖c‖`, then the local index of `σ` at `x` is `1`, for the canonical orientations
-of `L` and `X`. -/
+/-- *A positive zero has local index one.* Let {lean}`σ` be a continuous section of a complex line
+bundle {lean}`L` with fibre $`\mathbb{C}` over a Riemann surface {lean}`X`, vanishing at {lean}`x`.
+If the real derivative {lean}`D` of the chart reading of {lean}`σ` at $`\varphi x`, for the chart
+$`\varphi` of {lean}`X` at {lean}`x`, satisfies $`\|D - (u \mapsto u c)\| < \|c\|`, then the local
+index of {lean}`σ` at {lean}`x` is $`1`, for the canonical orientations of {lean}`L` and {lean}`X`.
+-/
 theorem sectionIndex_eq_one_of_norm_sub_smulRight_lt
     (hDc : ‖D - (ContinuousLinearMap.id ℝ ℂ).smulRight c‖ < ‖c‖) :
     (VectorBundleOrientation.reindex (finCongr (by rw [finrank_self]))
@@ -103,11 +110,12 @@ theorem sectionIndex_eq_one_of_norm_sub_smulRight_lt
   rw [sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt x hσ hσx hD h.ne',
     sign_pos h, SignType.coe_one]
 
-/-- **A negative zero has local index minus one.** Let `σ` be a continuous section of a complex
-line bundle `L` with fibre `ℂ` over a Riemann surface `X`, vanishing at `x`. If the real derivative
-`D` of the chart reading of `σ` at `φ x`, for the chart `φ` of `X` at `x`, satisfies
-`‖D - (u ↦ conj u c)‖ < ‖c‖`, then the local index of `σ` at `x` is `-1`, for the canonical
-orientations of `L` and `X`. -/
+/-- *A negative zero has local index minus one.* Let {lean}`σ` be a continuous section of a complex
+line bundle {lean}`L` with fibre $`\mathbb{C}` over a Riemann surface {lean}`X`, vanishing at
+{lean}`x`. If the real derivative {lean}`D` of the chart reading of {lean}`σ` at $`\varphi x`, for
+the chart $`\varphi` of {lean}`X` at {lean}`x`, satisfies
+$`\|D - (u \mapsto \operatorname{conj}(u)\, c)\| < \|c\|`, then the local index of {lean}`σ` at
+{lean}`x` is $`-1`, for the canonical orientations of {lean}`L` and {lean}`X`. -/
 theorem sectionIndex_eq_neg_one_of_norm_sub_smulRight_conjCLE_lt
     (hDc : ‖D - Complex.conjCLE.toContinuousLinearMap.smulRight c‖ < ‖c‖) :
     (VectorBundleOrientation.reindex (finCongr (by rw [finrank_self]))
@@ -122,9 +130,10 @@ end Index
 /-! ### The Euler number as a signed count of positive and negative zeros -/
 
 omit [T2Space X] in
-/-- **A transverse zero has a chart reading of nonzero Jacobian.** If the linearization of a
-section `σ` at `x` is surjective, the chart reading of `σ` at `x` has a real derivative `D` with
-`det D ≠ 0`: the linearization is `D` read back into the fibre through the chart of `L` at `x`. -/
+/-- *A transverse zero has a chart reading of nonzero Jacobian.* If the linearization of a section
+{lean}`σ` at {lean}`x` is surjective, the chart reading of {lean}`σ` at {lean}`x` has a real
+derivative $`D` with $`\det D \ne 0`: the linearization is $`D` read back into the fibre through the
+chart of {lean}`L` at {lean}`x`. -/
 theorem exists_hasFDerivAt_preferredChartReading_det_ne_zero {σ : ∀ z, L z} {x : X}
     (hreg : Function.Surjective (sectionLinearization (F := ℂ) 𝓘(ℝ, ℂ) id σ x)) :
     ∃ D : ℂ →L[ℝ] ℂ, HasFDerivAt (preferredChartReading ℂ ℂ σ x) D (chartAt ℂ x x) ∧
@@ -157,13 +166,14 @@ theorem exists_hasFDerivAt_preferredChartReading_det_ne_zero {σ : ∀ z, L z} {
   exact ((LinearMap.isUnit_iff_isUnit_det _).1 ((Module.End.isUnit_iff _).2 hbij)).ne_zero
 
 open Classical in
-/-- **The Euler number of a line bundle is the signed count of positive and negative zeros.** Let
-`L` be a complex line bundle with fibre `ℂ` over a compact Riemann surface `X`, whose underlying
-real bundle is smooth. Then `L` has a smooth section `σ` with finitely many zeros, each positive
-(`ε z = false`, the real derivative `D` of the chart reading at `z` satisfies
-`‖D - (u ↦ u c)‖ < ‖c‖`) or negative (`ε z = true`, `‖D - (u ↦ conj u c)‖ < ‖c‖`), such that the
-Euler class of `L` with its complex orientation, evaluated on the fundamental class of `X`, is the
-number of positive zeros minus the number of negative ones. -/
+/-- *The Euler number of a line bundle is the signed count of positive and negative zeros.* Let
+{lean}`L` be a complex line bundle with fibre $`\mathbb{C}` over a compact Riemann surface
+{lean}`X`, whose underlying real bundle is smooth. Then {lean}`L` has a smooth section $`\sigma`
+with finitely many zeros, each positive ($`\varepsilon(z) =` {name}`false`, the real derivative $`D`
+of the chart reading at $`z` satisfies $`\|D - (u \mapsto u c)\| < \|c\|`) or negative
+($`\varepsilon(z) =` {name}`true`, $`\|D - (u \mapsto \operatorname{conj}(u)\, c)\| < \|c\|`), such
+that the Euler class of {lean}`L` with its complex orientation, evaluated on the fundamental class
+of {lean}`X`, is the number of positive zeros minus the number of negative ones. -/
 theorem exists_contMDiffSection_complexEulerClass_eq_sum_sign [CompactSpace X]
     [IsManifold 𝓘(ℂ) ∞ X] [ContMDiffVectorBundle ∞ ℂ L 𝓘(ℝ, ℂ)] :
     ∃ (σ : ContMDiffSection 𝓘(ℝ, ℂ) ℂ ∞ L) (hZ : {z | σ z = 0}.Finite) (ε : X → Bool),

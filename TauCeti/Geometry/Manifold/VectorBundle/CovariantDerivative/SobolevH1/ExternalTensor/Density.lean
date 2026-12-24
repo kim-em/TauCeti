@@ -15,91 +15,105 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.Multiplication
 import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Frame
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of pure tensors in `H¹` of an external tensor product
+# Density of pure tensors in $`H^1` of an external tensor product
 
-Let `M` and `N` be closed manifolds with smooth Riemannian metrics, give `M × N` the product
-metric, and let `∇¹` and `∇²` be smooth connections on vector bundles `V → M` and `W → N` with
-smooth fibre metrics. The external tensor product `V ⊠ W` over `M × N` carries the connection
-`∇¹ ⊠ ∇²` and its Sobolev space `H¹(V ⊠ W)` (`CovariantDerivative.SobolevH1`). This file proves:
+Let $`M` and $`N` be closed manifolds with smooth Riemannian metrics, give $`M \times N` the product
+metric, and let $`\nabla^1` and $`\nabla^2` be smooth connections on vector bundles $`V \to M` and
+$`W \to N` with smooth fibre metrics. The external tensor product $`V \boxtimes W` over
+$`M \times N` carries the connection $`\nabla^1 \boxtimes \nabla^2` and its Sobolev space
+$`H^1(V \boxtimes W)` ({name}`CovariantDerivative.SobolevH1`). This file proves:
 
-* **Pure tensors are dense.** The finite sums of the sections `(x, y) ↦ s x ⊗ t y`, for smooth
-  sections `s` of `V` and `t` of `W`, are dense in `H¹(V ⊠ W)`
-  (`CovariantDerivative.SobolevH1.dense_span_ofSmooth_externalTensor`).
-* **The Leibniz rule for weak solutions.** If `∇*∇ [u] = f` and `∇*∇ [v] = g` weakly, for
-  `u ∈ H¹(V)` and `v ∈ H¹(W)`, then `∇*∇ [u ⊗ v] = f ⊗ [v] + [u] ⊗ g` weakly:
-  `Q(u ⊗ v, z) = ⟪f ⊗ [v] + [u] ⊗ g, [z]⟫` for every `z ∈ H¹(V ⊠ W)`, where `Q` is the energy
-  form and `f ⊗ [v]` the section `(x, y) ↦ f x ⊗ [v] y`
-  (`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_inner`). In particular the external
-  tensor product `u ⊗ v` of weak eigensections of `∇*∇` with eigenvalues `μ` and `ν` is a weak
-  eigensection of `∇*∇` on `V ⊠ W` with eigenvalue `μ + ν`:
-  `Q(u ⊗ v, z) = (μ + ν) ⟪[u ⊗ v], [z]⟫`
-  (`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_add_mul_inner`).
-* **`H¹(V ⊠ W)` lies in the intersection of two tensor products.** Identify `L²(V ⊠ W)` with the
-  completed Hilbert tensor product `L²(V) ⊗̂ L²(W)` through the unitary `U` sending `s ⊗ t` to
-  `(x, y) ↦ s x ⊗ t y` (`TauCeti.LpSection.completedTensorProdEquiv`, read for the Riemannian
-  volume of `M × N` along `TauCeti.riemannianVolume_prod`). For metric connections, if `U f` is the
-  value of an element of `H¹(V ⊠ W)`, then `f` lies in both completed tensor products
-  `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)`, the images of the amplifications of the value maps
-  `H¹ → L²` of the factors (`ContinuousLinearMap.rTensorCompletion`,
-  `ContinuousLinearMap.lTensorCompletion`)
-  (`CovariantDerivative.SobolevH1.mem_range_rTensorCompletion_of_mem_range_toLp`,
-  `CovariantDerivative.SobolevH1.mem_range_lTensorCompletion_of_mem_range_toLp`): a section
-  with one covariant derivative on `M × N` has one covariant derivative along `M` and one along
-  `N`.
+* *Pure tensors are dense.* The finite sums of the sections $`(x, y) \mapsto s x \otimes t y`, for
+  smooth sections $`s` of $`V` and $`t` of $`W`, are dense in $`H^1(V \boxtimes W)`
+  ({forward}`CovariantDerivative.SobolevH1.dense_span_ofSmooth_externalTensor`).
+* *The Leibniz rule for weak solutions.* If $`\nabla\cdot\nabla [u] = f` and
+  $`\nabla\cdot\nabla [v] = g` weakly, for $`u \in H^1(V)` and $`v \in H^1(W)`, then
+  $`\nabla\cdot\nabla [u \otimes v] = f \otimes [v] + [u] \otimes g` weakly:
+  $`Q(u \otimes v, z) = \langle f \otimes [v] + [u] \otimes g, [z] \rangle` for every
+  $`z \in H^1(V \boxtimes W)`, where $`Q` is the energy form and $`f \otimes [v]` the section
+  $`(x, y) \mapsto f x \otimes [v] y`
+  ({forward}`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_inner`). In particular the
+  external tensor product $`u \otimes v` of weak eigensections of $`\nabla^*\nabla` with eigenvalues
+  $`\mu` and $`\nu` is a weak eigensection of $`\nabla^*\nabla` on $`V \boxtimes W` with eigenvalue
+  $`\mu + \nu`: $`Q(u \otimes v, z) = (\mu + \nu) \langle [u \otimes v], [z] \rangle`
+  ({forward}`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_add_mul_inner`).
+* *$`H^1(V \boxtimes W)` lies in the intersection of two tensor products.* Identify
+  $`L^2(V \boxtimes W)` with the completed Hilbert tensor product
+  $`L^2(V) \mathbin{\widehat{\otimes}} L^2(W)` through the unitary $`U` sending $`s \otimes t` to
+  $`(x, y) \mapsto s x \otimes t y` ({name}`TauCeti.LpSection.completedTensorProdEquiv`, read for
+  the Riemannian volume of $`M \times N` along {name}`TauCeti.riemannianVolume_prod`). For metric
+  connections, if $`U(f)` is the value of an element of $`H^1(V \boxtimes W)`, then $`f` lies in
+  both completed tensor products $`H^1(V) \mathbin{\widehat{\otimes}} L^2(W)` and
+  $`L^2(V) \mathbin{\widehat{\otimes}} H^1(W)`, the images of the amplifications of the value maps
+  $`H^1 \to L^2` of the factors ({name}`ContinuousLinearMap.rTensorCompletion`,
+  {name}`ContinuousLinearMap.lTensorCompletion`)
+  ({forward}`CovariantDerivative.SobolevH1.mem_range_rTensorCompletion_of_mem_range_toLp`,
+  {forward}`CovariantDerivative.SobolevH1.mem_range_lTensorCompletion_of_mem_range_toLp`): a section
+  with one covariant derivative on $`M \times N` has one covariant derivative along $`M` and one
+  along $`N`.
 
 The last statement is one inclusion of the bundle form of
-`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`. The reverse inclusion is the convergence in
-`H¹(V ⊠ W)` of the orthogonal expansion `∑ aᵢⱼ uᵢ ⊗ vⱼ` below, which only uses the identities
-on pure tensors (`CovariantDerivative.SobolevH1.inner_externalTensor_add_inner_toLp`). The two
-together identify `H¹(V ⊠ W)` with the common domain of the amplifications `D_P ⊗ 1` and
-`1 ⊗ D_Q` of first order elliptic operators on the two factors, the domain of the external product
-`D_P ⊗ 1 + Γ ⊗ D_Q`
-(`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`).
+{name}`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`. The reverse inclusion is the convergence
+in $`H^1(V \boxtimes W)` of the orthogonal expansion $`\sum a_{ij} u_i \otimes v_j` below, which
+only uses the identities on pure tensors
+({name}`CovariantDerivative.SobolevH1.inner_externalTensor_add_inner_toLp`). The two together
+identify $`H^1(V \boxtimes W)` with the common domain of the amplifications $`D_P \otimes 1` and
+$`1 \otimes D_Q` of first order elliptic operators on the two factors, the domain of the external
+product $`D_P \otimes 1 + \Gamma \otimes D_Q`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.TensorIntersection")}`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`).
 
 ## Density
 
-Pure tensors `sₖ ⊗ tₗ` of finite Parseval frames of `V` and `W` form a Parseval frame of `V ⊠ W`,
-so every smooth section is `ζ = ∑ₖₗ fₖₗ (sₖ ⊗ tₗ)` for some smooth coefficients `fₖₗ` on `M × N`
-(`TauCeti.exists_forall_eq_sum_smul_externalTensor`). Products `f(x) g(y)` of smooth functions are
-dense in `H¹(M × N)` (`TauCeti.Manifold.SobolevH1.dense_span_ofSmooth_comp_fst_mul_comp_snd`),
-multiplication by `sₖ ⊗ tₗ` is continuous from `H¹(M × N)` to `H¹(V ⊠ W)`
-(`CovariantDerivative.SobolevH1.smulRight`), and `f(x) g(y) (sₖ ⊗ tₗ) = (f sₖ) ⊗ (g tₗ)`
-(`ContMDiffSection.smul_externalTensor_smul`). The Leibniz rule follows: the identity holds
-against pure tensors by `CovariantDerivative.SobolevH1.energyForm_externalTensor`, hence against
-everything.
+Pure tensors $`s_k \otimes t_l` of finite Parseval frames of $`V` and $`W` form a Parseval frame of
+$`V \boxtimes W`, so every smooth section is $`\zeta = \sum_{kl} f_{kl} (s_k \otimes t_l)` for some
+smooth coefficients $`f_{kl}` on $`M \times N`
+({name}`TauCeti.exists_forall_eq_sum_smul_externalTensor`). Products $`f(x) g(y)` of smooth
+functions are dense in $`H^1(M \times N)`
+({name}`TauCeti.Manifold.SobolevH1.dense_span_ofSmooth_comp_fst_mul_comp_snd`), multiplication by
+$`s_k \otimes t_l` is continuous from $`H^1(M \times N)` to $`H^1(V \boxtimes W)`
+({name}`CovariantDerivative.SobolevH1.smulRight`), and
+$`f(x) g(y) (s_k \otimes t_l) = (f s_k) \otimes (g t_l)`
+({name}`ContMDiffSection.smul_externalTensor_smul`). The Leibniz rule follows: the identity holds
+against pure tensors by {name}`CovariantDerivative.SobolevH1.energyForm_externalTensor`, hence
+against everything.
 
 ## The inclusion
 
-Choose weak eigensections `uᵢ` of `∇*∇` on `V` and `vⱼ` on `W`, with eigenvalues `μᵢ, νⱼ ≥ 0`,
-whose values form Hilbert bases `b` of `L²(V)` and `b'` of `L²(W)`
-(`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`). The tensors
-`uᵢ ⊗ vⱼ` are weak eigensections on `V ⊠ W` with eigenvalues `μᵢ + νⱼ`, and their values are the
-images under `U` of the product basis `bᵢ ⊗ b'ⱼ`. In the coordinates `aᵢⱼ = ⟪bᵢ ⊗ b'ⱼ, f⟫`, the
-three spaces are described by weighted square summability with the weights `μᵢ + νⱼ + 1`,
-`μᵢ + 1` and `νⱼ + 1` (`IsCoercive.mem_range_iff_summable_mul_inner_sq`,
-`ContinuousLinearMap.mem_range_rTensorCompletion_iff_summable`,
-`ContinuousLinearMap.mem_range_lTensorCompletion_iff_summable`), and the first condition implies
-the other two (`TauCeti.summable_add_add_one_mul_sq_iff`).
+Choose weak eigensections $`u_i` of $`\nabla^*\nabla` on $`V` and $`v_j` on $`W`, with eigenvalues
+$`\mu_i, \nu_j \ge 0`, whose values form Hilbert bases $`b` of $`L^2(V)` and $`b'` of $`L^2(W)`
+({name}`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`). The
+tensors $`u_i \otimes v_j` are weak eigensections on $`V \boxtimes W` with eigenvalues
+$`\mu_i + \nu_j`, and their values are the images under $`U` of the product basis
+$`b_i \otimes b'_j`. In the coordinates $`a_{ij} = \langle b_i \otimes b'_j, f \rangle`, the three
+spaces are described by weighted square summability with the weights $`\mu_i + \nu_j + 1`,
+$`\mu_i + 1` and $`\nu_j + 1` ({name}`IsCoercive.mem_range_iff_summable_mul_inner_sq`,
+{name}`ContinuousLinearMap.mem_range_rTensorCompletion_iff_summable`,
+{name}`ContinuousLinearMap.mem_range_lTensorCompletion_iff_summable`), and the first condition
+implies the other two ({name}`TauCeti.summable_add_add_one_mul_sq_iff`).
 
 ## Main results
 
-* `CovariantDerivative.SobolevH1.dense_span_ofSmooth_externalTensor`: pure tensors of smooth
-  sections are dense in `H¹(V ⊠ W)`.
-* `CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_inner`: the Leibniz rule for the
-  weak rough Laplacian of external tensor products.
-* `CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_add_mul_inner`: external tensor
-  products of weak eigensections are weak eigensections.
-* `CovariantDerivative.SobolevH1.mem_range_rTensorCompletion_of_mem_range_toLp`,
-  `CovariantDerivative.SobolevH1.mem_range_lTensorCompletion_of_mem_range_toLp`: `H¹(V ⊠ W)` lies
-  in the intersection of `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)`.
+* {forward}`CovariantDerivative.SobolevH1.dense_span_ofSmooth_externalTensor`: pure tensors of
+  smooth sections are dense in $`H^1(V \boxtimes W)`.
+* {forward}`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_inner`: the Leibniz rule for
+  the weak rough Laplacian of external tensor products.
+* {forward}`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_add_mul_inner`: external
+  tensor products of weak eigensections are weak eigensections.
+* {forward}`CovariantDerivative.SobolevH1.mem_range_rTensorCompletion_of_mem_range_toLp`,
+  {forward}`CovariantDerivative.SobolevH1.mem_range_lTensorCompletion_of_mem_range_toLp`:
+  $`H^1(V \boxtimes W)` lies in the intersection of $`H^1(V) \mathbin{\widehat{\otimes}} L^2(W)` and
+  $`L^2(V) \mathbin{\widehat{\otimes}} H^1(W)`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (the external product of elliptic operators).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §II.4 (tensor products of Hilbert spaces) and §VIII.10 (tensor products of
   operators).
 -/
@@ -143,13 +157,13 @@ variable [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [MeasurableSpace M] [
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
   [I.Boundaryless] [J.Boundaryless]
 
-/-- A smooth metric on the tangent bundle of `M` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`M` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceLeftIntersection :
     IsContinuousRiemannianBundle EM (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
     (F := EM) (V := fun x : M ↦ TangentSpace I x)
 
-/-- A smooth metric on the tangent bundle of `N` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`N` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceRightIntersection :
     IsContinuousRiemannianBundle EN (fun y : N ↦ TangentSpace J y) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := J) (n := ∞)
@@ -158,10 +172,11 @@ local instance instIsContinuousRiemannianBundleTangentSpaceRightIntersection :
 /-! ### Pure tensors are dense -/
 
 omit [IsContinuousRiemannianBundle F V] [IsContinuousRiemannianBundle G W] in
-/-- **Pure tensors of smooth sections are dense in `H¹(V ⊠ W)`.** For smooth connections on
-vector bundles `V → M` and `W → N` over closed Riemannian manifolds, the finite sums of the
-sections `(x, y) ↦ s x ⊗ t y`, for smooth sections `s` of `V` and `t` of `W`, are dense in the
-Sobolev space `H¹(V ⊠ W)` of the connection `∇¹ ⊠ ∇²`. -/
+/-- *Pure tensors of smooth sections are dense in $`H^1(V \boxtimes W)`.* For smooth connections on
+vector bundles $`V \to M` and $`W \to N` over closed Riemannian manifolds, the finite sums of the
+sections $`(x, y) \mapsto s x \otimes t y`, for smooth sections $`s` of {lean}`V` and {lean}`t` of
+{lean}`W`, are dense in the Sobolev space $`H^1(V \boxtimes W)` of the connection
+$`\nabla^1 \boxtimes \nabla^2`. -/
 theorem dense_span_ofSmooth_externalTensor :
     Dense (Submodule.span ℝ (Set.range fun p : Cₛ^∞⟮I; F, V⟯ × Cₛ^∞⟮J; G, W⟯ ↦
       ofSmooth (cov₁.externalTensor cov₂) (p.1.externalTensor p.2)) :
@@ -192,15 +207,17 @@ theorem dense_span_ofSmooth_externalTensor :
 
 /-! ### The weak rough Laplacian of external tensor products -/
 
-/-- **The Leibniz rule for the weak rough Laplacian of external tensor products.** If `u ∈ H¹(V)`
-and `v ∈ H¹(W)` satisfy `Q(u, u') = ⟪f, [u']⟫` and `Q(v, v') = ⟪g, [v']⟫` for all `u' ∈ H¹(V)`
-and `v' ∈ H¹(W)`, where `Q` are the energy forms and `[·]` the values in `L²`, that is
-`∇*∇ [u] = f` and `∇*∇ [v] = g` weakly, then
+/-- *The Leibniz rule for the weak rough Laplacian of external tensor products.* If $`u \in H^1(V)`
+and $`v \in H^1(W)` satisfy $`Q(u, u') = \langle f, [u'] \rangle` and
+$`Q(v, v') = \langle g, [v'] \rangle` for all $`u' \in H^1(V)` and $`v' \in H^1(W)`, where $`Q` are
+the energy forms and $`[\cdot]` the values in $`L^2`, that is $`\nabla\cdot\nabla [u] = f` and
+$`\nabla\cdot\nabla [v] = g` weakly, then
 
-`Q(u ⊗ v, z) = ⟪f ⊗ [v] + [u] ⊗ g, [z]⟫`
+$`Q(u \otimes v, z) = \langle f \otimes [v] + [u] \otimes g, [z] \rangle`
 
-for every `z ∈ H¹(V ⊠ W)`, where `f ⊗ [v]` is the section `(x, y) ↦ f x ⊗ [v] y` of `V ⊠ W`
-(`TauCeti.LpSection.prodTmul`, transported to the Riemannian volume of `M × N`). -/
+for every $`z \in H^1(V \boxtimes W)`, where $`f \otimes [v]` is the section
+$`(x, y) \mapsto f x \otimes [v] y` of $`V \boxtimes W` ({name}`TauCeti.LpSection.prodTmul`,
+transported to the Riemannian volume of $`M \times N`). -/
 theorem energyForm_externalTensor_eq_inner {u : cov₁.SobolevH1} {v : cov₂.SobolevH1}
     {f : LpSection ℝ F V 2 (riemannianVolume I M)} {g : LpSection ℝ G W 2 (riemannianVolume J N)}
     (hu : ∀ u', energyForm u u' = ⟪f, toLp cov₁ u'⟫_ℝ)
@@ -222,10 +239,12 @@ theorem energyForm_externalTensor_eq_inner {u : cov₁.SobolevH1} {v : cov₂.So
       LpSection.inner_prodTmul]
   simpa only [ContinuousLinearMap.comp_apply, innerSL_apply_apply] using congrArg (· z) h
 
-/-- **External tensor products of weak eigensections are weak eigensections.** If `u ∈ H¹(V)`
-and `v ∈ H¹(W)` satisfy `Q(u, u') = μ ⟪[u], [u']⟫` and `Q(v, v') = ν ⟪[v], [v']⟫` for all
-`u' ∈ H¹(V)` and `v' ∈ H¹(W)`, where `Q` are the energy forms and `[·]` the values in `L²`, then
-`Q(u ⊗ v, z) = (μ + ν) ⟪[u ⊗ v], [z]⟫` for every `z ∈ H¹(V ⊠ W)`. -/
+/-- *External tensor products of weak eigensections are weak eigensections.* If $`u \in H^1(V)` and
+$`v \in H^1(W)` satisfy $`Q(u, u') = \mu \langle [u], [u'] \rangle` and
+$`Q(v, v') = \nu \langle [v], [v'] \rangle` for all $`u' \in H^1(V)` and $`v' \in H^1(W)`, where
+$`Q` are the energy forms and $`[\cdot]` the values in $`L^2`, then
+$`Q(u \otimes v, z) = (\mu + \nu) \langle [u \otimes v], [z] \rangle` for every
+$`z \in H^1(V \boxtimes W)`. -/
 theorem energyForm_externalTensor_eq_add_mul_inner {u : cov₁.SobolevH1} {v : cov₂.SobolevH1}
     {μ ν : ℝ} (hu : ∀ u', energyForm u u' = μ * ⟪toLp cov₁ u, toLp cov₁ u'⟫_ℝ)
     (hv : ∀ v', energyForm v v' = ν * ⟪toLp cov₂ v, toLp cov₂ v'⟫_ℝ)
@@ -237,11 +256,12 @@ theorem energyForm_externalTensor_eq_add_mul_inner {u : cov₁.SobolevH1} {v : c
     LpSection.prodTmul_smul_left, LpSection.prodTmul_smul_right, ← add_smul, map_smul,
     real_inner_smul_left, toLp_externalTensor]
 
-/-! ### `H¹(V ⊠ W)` lies in the intersection of two tensor products -/
+/-! ### $`H^1(V \boxtimes W)` lies in the intersection of two tensor products -/
 
-/-- The data of the argument: eigensection bases of the rough Laplacians of the two factors, and
-the external tensor products of the eigensections, which are weak eigensections on `V ⊠ W` whose
-values are the image of the tensor product basis under `L²(V) ⊗̂ L²(W) ≃ L²(V ⊠ W)`. -/
+/-- The data of the argument: eigensection bases of the rough Laplacians of the two factors, and the
+external tensor products of the eigensections, which are weak eigensections on $`V \boxtimes W`
+whose values are the image of the tensor product basis under
+$`L^2(V) \mathbin{\widehat{\otimes}} L^2(W) \simeq L^2(V \boxtimes W)`. -/
 private theorem exists_eigenbasis_externalTensor (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible) :
     ∃ (ι : Set (LpSection ℝ F V 2 (riemannianVolume I M)))
@@ -273,8 +293,10 @@ private theorem exists_eigenbasis_externalTensor (hcov₁ : cov₁.IsMetricCompa
   · linarith [energyForm_apply (externalTensor cov₁ cov₂ (u p.1) (v p.2)) z,
       energyForm_externalTensor_eq_add_mul_inner cov₁ cov₂ (hQu p.1) (hQv p.2) z]
 
-/-- The weights of `H¹(V ⊠ W)` dominate those of `H¹(V) ⊗̂ L²(W)` and of `L²(V) ⊗̂ H¹(W)` in the
-product eigenbasis, so if `U f` lies in `H¹(V ⊠ W)` then `f` lies in both tensor products. -/
+/-- The weights of $`H^1(V \boxtimes W)` dominate those of
+$`H^1(V) \mathbin{\widehat{\otimes}} L^2(W)` and of $`L^2(V) \mathbin{\widehat{\otimes}} H^1(W)` in
+the product eigenbasis, so if $`U(f)` lies in $`H^1(V \boxtimes W)` then {lean}`f` lies in both
+tensor products. -/
 private theorem mem_range_rTensorCompletion_and_mem_range_lTensorCompletion
     (hcov₁ : cov₁.IsMetricCompatible) (hcov₂ : cov₂.IsMetricCompatible)
     {f : Completion (LpSection ℝ F V 2 (riemannianVolume I M) ⊗[ℝ]
@@ -295,12 +317,14 @@ private theorem mem_range_rTensorCompletion_and_mem_range_lTensorCompletion
   exact ⟨(ContinuousLinearMap.mem_range_rTensorCompletion_iff_summable b' hu hμ).2 h₁,
     (ContinuousLinearMap.mem_range_lTensorCompletion_iff_summable b hv hν).2 h₂⟩
 
-/-- **`H¹` of an external tensor product lies in `H¹(V) ⊗̂ L²(W)`.** Let `∇¹` and `∇²` be smooth
-metric connections on vector bundles `V → M` and `W → N` with smooth fibre metrics over closed
-Riemannian manifolds, and identify `L²(V ⊠ W)` with the completed Hilbert tensor product
-`L²(V) ⊗̂ L²(W)` through the unitary `U` sending `s ⊗ t` to `(x, y) ↦ s x ⊗ t y`. If `U f` is the
-value of an element of `H¹(V ⊠ W)`, then `f` lies in `H¹(V) ⊗̂ L²(W)`, the image of the
-amplification of the value map `H¹(V) → L²(V)`. -/
+/-- *$`H^1` of an external tensor product lies in $`H^1(V) \mathbin{\widehat{\otimes}} L^2(W)`.* Let
+$`\nabla^1` and $`\nabla^2` be smooth metric connections on vector bundles $`V \to M` and $`W \to N`
+with smooth fibre metrics over closed Riemannian manifolds, and identify $`L^2(V \boxtimes W)` with
+the completed Hilbert tensor product $`L^2(V) \mathbin{\widehat{\otimes}} L^2(W)` through the
+unitary $`U` sending $`s \otimes t` to $`(x, y) \mapsto s x \otimes t y`. If $`U(f)` is the value of
+an element of $`H^1(V \boxtimes W)`, then {lean}`f` lies in
+$`H^1(V) \mathbin{\widehat{\otimes}} L^2(W)`, the image of the amplification of the value map
+$`H^1(V) \to L^2(V)`. -/
 theorem mem_range_rTensorCompletion_of_mem_range_toLp (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible)
     {f : Completion (LpSection ℝ F V 2 (riemannianVolume I M) ⊗[ℝ]
@@ -310,12 +334,14 @@ theorem mem_range_rTensorCompletion_of_mem_range_toLp (hcov₁ : cov₁.IsMetric
     f ∈ Set.range ((toLp cov₁).rTensorCompletion (LpSection ℝ G W 2 (riemannianVolume J N))) :=
   (mem_range_rTensorCompletion_and_mem_range_lTensorCompletion cov₁ cov₂ hcov₁ hcov₂ hf).1
 
-/-- **`H¹` of an external tensor product lies in `L²(V) ⊗̂ H¹(W)`.** Let `∇¹` and `∇²` be smooth
-metric connections on vector bundles `V → M` and `W → N` with smooth fibre metrics over closed
-Riemannian manifolds, and identify `L²(V ⊠ W)` with the completed Hilbert tensor product
-`L²(V) ⊗̂ L²(W)` through the unitary `U` sending `s ⊗ t` to `(x, y) ↦ s x ⊗ t y`. If `U f` is the
-value of an element of `H¹(V ⊠ W)`, then `f` lies in `L²(V) ⊗̂ H¹(W)`, the image of the
-amplification of the value map `H¹(W) → L²(W)`. -/
+/-- *$`H^1` of an external tensor product lies in $`L^2(V) \mathbin{\widehat{\otimes}} H^1(W)`.* Let
+$`\nabla^1` and $`\nabla^2` be smooth metric connections on vector bundles $`V \to M` and $`W \to N`
+with smooth fibre metrics over closed Riemannian manifolds, and identify $`L^2(V \boxtimes W)` with
+the completed Hilbert tensor product $`L^2(V) \mathbin{\widehat{\otimes}} L^2(W)` through the
+unitary $`U` sending $`s \otimes t` to $`(x, y) \mapsto s x \otimes t y`. If $`U(f)` is the value of
+an element of $`H^1(V \boxtimes W)`, then {lean}`f` lies in
+$`L^2(V) \mathbin{\widehat{\otimes}} H^1(W)`, the image of the amplification of the value map
+$`H^1(W) \to L^2(W)`. -/
 theorem mem_range_lTensorCompletion_of_mem_range_toLp (hcov₁ : cov₁.IsMetricCompatible)
     (hcov₂ : cov₂.IsMetricCompatible)
     {f : Completion (LpSection ℝ F V 2 (riemannianVolume I M) ⊗[ℝ]

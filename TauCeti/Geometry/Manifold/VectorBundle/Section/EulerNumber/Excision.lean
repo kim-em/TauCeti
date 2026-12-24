@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.Orientation.OpenSubset
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Linearization.FiberMap
 public import TauCeti.Topology.VectorBundle.ZeroSection
 
+set_option doc.verso true
+
 /-!
 # Excision for signed zeros of sections
 
@@ -164,7 +166,7 @@ theorem sum_sectionIndex_eq_of_openDiffeomorph
   simpa only [sectionZeroEquivOfEquiv_apply_coe, x, Diffeomorph.coe_toEquiv] using hidx
 
 include h hA hs ht hsd htd in
-/-- **Euler evaluation is unchanged by replacing the complement of the zero set.**
+/-- *Euler evaluation is unchanged by replacing the complement of the zero set.*
 If open pieces of compact oriented manifolds identify by an orientation-preserving
 diffeomorphism and an orientation-preserving bundle equivalence intertwines the sections there,
 then their Euler evaluations agree provided the identified pieces contain all zeros and the

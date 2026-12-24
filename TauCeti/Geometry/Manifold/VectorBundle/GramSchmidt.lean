@@ -15,6 +15,9 @@ import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Gram–Schmidt in Riemannian vector bundles
@@ -22,22 +25,23 @@ import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 Gram–Schmidt preserves the differentiability of a family of sections wherever the input
 vectors are linearly independent. These local statements apply without choosing a bundle
 trivialization and allow the construction of smooth orthonormal frames from smooth frames.
-The orthogonalization and normalization are Mathlib's `InnerProductSpace.gramSchmidt` and
-`InnerProductSpace.gramSchmidtNormed`.
+The orthogonalization and normalization are Mathlib's {name}`InnerProductSpace.gramSchmidt` and
+{name}`InnerProductSpace.gramSchmidtNormed`.
 
-The sectionwise induction follows `ContinuousWithinAt.gramSchmidt_bundle` in
-`TauCeti.Topology.VectorBundle.GramSchmidt`, which adapts Patrick Massot and Michael Rothgang's
-construction in Mathlib PR [#26221](https://github.com/leanprover-community/mathlib4/pull/26221).
-Here smooth section operations replace the coordinate calculations of the continuity proof.
-In particular, the Gram–Schmidt orthonormal basis `Bundle.Trivialization.orthonormalBasis` of a
-compatible local trivialization of a finite-rank Riemannian bundle is smooth over its base set
-(`Bundle.Trivialization.contMDiffOn_orthonormalBasis`).
+The sectionwise induction follows {name}`ContinuousWithinAt.gramSchmidt_bundle` in
+{module}`TauCeti.Topology.VectorBundle.GramSchmidt`, which adapts Patrick Massot and Michael
+Rothgang's construction in Mathlib PR
+[#26221](https://github.com/leanprover-community/mathlib4/pull/26221). Here smooth section
+operations replace the coordinate calculations of the continuity proof. In particular, the
+Gram–Schmidt orthonormal basis {name}`Bundle.Trivialization.orthonormalBasis` of a compatible local
+trivialization of a finite-rank Riemannian bundle is smooth over its base set
+({forward}`Bundle.Trivialization.contMDiffOn_orthonormalBasis`).
 
-Orthonormalizing the local frame of a bundle trivialization shows that every point of a `C^n`
-Riemannian vector bundle with finite-dimensional model fibre has a neighbourhood carrying a `C^n`
-orthonormal local frame (`TauCeti.exists_isLocalFrameOn_orthonormal`). Cutting such a frame off by
-a bump function gives global `C^n` sections which form an orthonormal basis of every fibre over a
-neighbourhood of the point (`TauCeti.exists_nhds_orthonormal_sections`).
+Orthonormalizing the local frame of a bundle trivialization shows that every point of a $`C^n`
+Riemannian vector bundle with finite-dimensional model fibre has a neighbourhood carrying a $`C^n`
+orthonormal local frame ({forward}`TauCeti.exists_isLocalFrameOn_orthonormal`). Cutting such a frame
+off by a bump function gives global $`C^n` sections which form an orthonormal basis of every fibre
+over a neighbourhood of the point ({forward}`TauCeti.exists_nhds_orthonormal_sections`).
 -/
 
 public section
@@ -65,8 +69,8 @@ variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
   {IP : ModelWithCorners ℝ EP HP} {b : P → M} {v : ι → ∀ y, V (b y)}
   {s : Set P} {x : P}
 
-/-- Fiberwise Gram–Schmidt preserves `C^n` regularity within a set along an arbitrary base
-map. Only the inputs through `j` need to be regular, and those before `j` independent. -/
+/-- Fiberwise Gram–Schmidt preserves $`C^n` regularity within a set along an arbitrary base map.
+Only the inputs through {lean}`j` need to be regular, and those before {lean}`j` independent. -/
 theorem ContMDiffWithinAt.gramSchmidt_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiffWithinAt IP (I.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F (b y) (v i y)) s x)
@@ -102,8 +106,8 @@ theorem ContMDiffWithinAt.gramSchmidt_bundle (j : ι)
     have heq (y : P) := congrArg (TotalSpace.mk' F (b y)) (congrFun hformula y)
     exact hs.congr (fun y _ ↦ by simpa using heq y) (by simpa using heq x)
 
-/-- Fiberwise Gram–Schmidt preserves `C^n` regularity along an arbitrary base map.
-Only the inputs through `j` need to be regular, and those before `j` independent. -/
+/-- Fiberwise Gram–Schmidt preserves $`C^n` regularity along an arbitrary base map.
+Only the inputs through {lean}`j` need to be regular, and those before {lean}`j` independent. -/
 theorem ContMDiffAt.gramSchmidt_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiffAt IP (I.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F (b y) (v i y)) x)
@@ -112,7 +116,7 @@ theorem ContMDiffAt.gramSchmidt_bundle (j : ι)
       (fun y ↦ TotalSpace.mk' F (b y) (gramSchmidt ℝ (fun i ↦ v i y) j)) x :=
   ContMDiffWithinAt.gramSchmidt_bundle j hv hli
 
-/-- Fiberwise normalized Gram–Schmidt preserves `C^n` regularity within a set along an
+/-- Fiberwise normalized Gram–Schmidt preserves $`C^n` regularity within a set along an
 arbitrary base map, assuming regularity and independence only through the requested index. -/
 theorem ContMDiffWithinAt.gramSchmidtNormed_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiffWithinAt IP (I.prod 𝓘(ℝ, F)) n
@@ -135,7 +139,7 @@ theorem ContMDiffWithinAt.gramSchmidtNormed_bundle (j : ι)
           (gramSchmidt ℝ (fun i ↦ v i y) j)) hh
   exact (hn.inv₀ (norm_ne_zero_iff.mpr (gramSchmidt_ne_zero_coe j hli))).smul_totalSpace hg
 
-/-- Fiberwise normalized Gram–Schmidt preserves `C^n` regularity along an arbitrary base
+/-- Fiberwise normalized Gram–Schmidt preserves $`C^n` regularity along an arbitrary base
 map, assuming regularity and independence only through the requested index. -/
 theorem ContMDiffAt.gramSchmidtNormed_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiffAt IP (I.prod 𝓘(ℝ, F)) n
@@ -146,7 +150,7 @@ theorem ContMDiffAt.gramSchmidtNormed_bundle (j : ι)
   ContMDiffWithinAt.gramSchmidtNormed_bundle j hv hli
 
 /-- Fiberwise Gram–Schmidt preserves regularity on a set along a base map, using only
-regular inputs through `j` and independence before `j` at each point of the set. -/
+regular inputs through {lean}`j` and independence before {lean}`j` at each point of the set. -/
 theorem ContMDiffOn.gramSchmidt_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiffOn IP (I.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F (b y) (v i y)) s)
@@ -156,7 +160,7 @@ theorem ContMDiffOn.gramSchmidt_bundle (j : ι)
   fun x hx ↦ ContMDiffWithinAt.gramSchmidt_bundle j (fun i hi ↦ hv i hi x hx) (hli x hx)
 
 /-- Fiberwise Gram–Schmidt preserves global regularity along a base map, using only
-regular inputs through `j` and independence before `j`. -/
+regular inputs through {lean}`j` and independence before {lean}`j`. -/
 theorem ContMDiff.gramSchmidt_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiff IP (I.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F (b y) (v i y)))
@@ -166,7 +170,7 @@ theorem ContMDiff.gramSchmidt_bundle (j : ι)
   fun x ↦ ContMDiffAt.gramSchmidt_bundle j (fun i hi ↦ hv i hi x) (hli x)
 
 /-- Fiberwise normalized Gram–Schmidt preserves regularity on a set along a base map,
-using only regularity and independence through `j`. -/
+using only regularity and independence through {lean}`j`. -/
 theorem ContMDiffOn.gramSchmidtNormed_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiffOn IP (I.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F (b y) (v i y)) s)
@@ -177,7 +181,7 @@ theorem ContMDiffOn.gramSchmidtNormed_bundle (j : ι)
     (fun i hi ↦ hv i hi x hx) (hli x hx)
 
 /-- Fiberwise normalized Gram–Schmidt preserves global regularity along a base map,
-using only regularity and independence through `j`. -/
+using only regularity and independence through {lean}`j`. -/
 theorem ContMDiff.gramSchmidtNormed_bundle (j : ι)
     (hv : ∀ i ≤ j, ContMDiff IP (I.prod 𝓘(ℝ, F)) n
       (fun y ↦ TotalSpace.mk' F (b y) (v i y)))
@@ -189,10 +193,10 @@ theorem ContMDiff.gramSchmidtNormed_bundle (j : ι)
 end Along
 
 open scoped Classical in
-/-- The vectors of the Gram–Schmidt orthonormal basis `e.orthonormalBasis c` of the fibres over the
-base set of a compatible local trivialization are `C^n` sections over that base set (extended by
-`0` outside it, as for `Bundle.Trivialization.localFrame`). This is the smooth counterpart of
-`Bundle.Trivialization.continuous_orthonormalBasis`. -/
+/-- The vectors of the Gram–Schmidt orthonormal basis {lean}`e.orthonormalBasis c` of the fibres
+over the base set of a compatible local trivialization are $`C^n` sections over that base set
+(extended by $`0` outside it, as for {name}`Bundle.Trivialization.localFrame`). This is the smooth
+counterpart of {name}`Bundle.Trivialization.continuous_orthonormalBasis`. -/
 theorem Bundle.Trivialization.contMDiffOn_orthonormalBasis [ContMDiffVectorBundle n F V I]
     [Fintype ι] (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
     [MemTrivializationAtlas e] (c : Module.Basis ι ℝ F) (i : ι) :
@@ -214,8 +218,9 @@ theorem Bundle.Trivialization.contMDiffOn_orthonormalBasis [ContMDiffVectorBundl
   · exact congrArg (TotalSpace.mk' F x) (heq hx)
 
 variable [ContMDiffVectorBundle n F V I] [FiniteDimensional ℝ F] in
-/-- Every point of a `C^n` Riemannian vector bundle with finite-dimensional model fibre `F` has an
-open neighbourhood carrying a `C^n` local frame which is orthonormal at each of its points. -/
+/-- Every point of a $`C^n` Riemannian vector bundle with finite-dimensional model fibre {lean}`F`
+has an open neighbourhood carrying a $`C^n` local frame which is orthonormal at each of its points.
+-/
 theorem TauCeti.exists_isLocalFrameOn_orthonormal (x₀ : M) :
     ∃ U : Set M, IsOpen U ∧ x₀ ∈ U ∧ ∃ u : Fin (Module.finrank ℝ F) → Π x : M, V x,
       IsLocalFrameOn I F n u U ∧ ∀ x ∈ U, Orthonormal ℝ (u · x) := by
@@ -232,8 +237,8 @@ theorem TauCeti.exists_isLocalFrameOn_orthonormal (x₀ : M) :
       (fun j _ ↦ hs.contMDiffAt e.open_baseSet hx j)
       ((hs.linearIndependent hx).linearIndepOn _)).contMDiffWithinAt
 
-/-- Near every point of a `C^n` Riemannian vector bundle of finite rank (`n ≤ ∞`) over a
-finite-dimensional smooth Hausdorff manifold there are global `C^n` sections which form an
+/-- Near every point of a $`C^n` Riemannian vector bundle of finite rank ($`n \le \infty`) over a
+finite-dimensional smooth Hausdorff manifold there are global $`C^n` sections which form an
 orthonormal basis of every fibre over an open neighbourhood of the point: orthonormal local frames
 cut off by a bump function. -/
 theorem TauCeti.exists_nhds_orthonormal_sections [FiniteDimensional ℝ E] [IsManifold I ∞ M]

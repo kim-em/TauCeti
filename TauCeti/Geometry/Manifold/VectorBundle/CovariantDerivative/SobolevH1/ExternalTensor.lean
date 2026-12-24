@@ -11,79 +11,93 @@ public import TauCeti.Analysis.InnerProductSpace.TensorProduct.HilbertBasis
 public import TauCeti.Geometry.Manifold.Riemannian.Prod.Volume
 public import TauCeti.MeasureTheory.Function.LpSection.ExternalTensor
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H¹` sections of an external tensor product
+# $`H^1` sections of an external tensor product
 
-Let `M` and `N` be compact manifolds with smooth Riemannian metrics, give `M × N` the product
-metric, and let `∇¹` and `∇²` be smooth connections on vector bundles `V → M` and `W → N` with
-smooth fibre metrics. The external tensor product `V ⊠ W` over `M × N`, with the tensor product
-fibre metric `⟪v ⊗ w, v' ⊗ w'⟫ = ⟪v, v'⟫ ⟪w, w'⟫`, carries the external tensor product connection
-`∇¹ ⊠ ∇²` (`CovariantDerivative.externalTensor`), and so has the Sobolev space `H¹(V ⊠ W)` of that
-connection (`CovariantDerivative.SobolevH1`). This file shows that the tensor product of sections,
-`(s ⊗ t)(x, y) = s x ⊗ t y`, extends from smooth sections to a bounded bilinear map
+Let $`M` and $`N` be compact manifolds with smooth Riemannian metrics, give $`M \times N` the
+product metric, and let $`\nabla^1` and $`\nabla^2` be smooth connections on vector bundles
+$`V \to M` and $`W \to N` with smooth fibre metrics. The external tensor product $`V \boxtimes W`
+over $`M \times N`, with the tensor product fibre metric
+$`\langle v \otimes w, v' \otimes w' \rangle = \langle v, v' \rangle \langle w, w' \rangle`, carries
+the external tensor product connection $`\nabla^1 \boxtimes \nabla^2`
+({name}`CovariantDerivative.externalTensor`), and so has the Sobolev space $`H^1(V \boxtimes W)` of
+that connection ({name}`CovariantDerivative.SobolevH1`). This file shows that the tensor product of
+sections, $`(s \otimes t)(x, y) = s x \otimes t y`, extends from smooth sections to a bounded
+bilinear map
 
-`H¹(V) × H¹(W) → H¹(V ⊠ W)`
+$`H^1(V) \times H^1(W) \to H^1(V \boxtimes W)`
 
-(`CovariantDerivative.SobolevH1.externalTensor`), and computes the `L²` and `H¹` inner products
-of its values. Along `M` the connection `∇¹ ⊠ ∇²` differentiates only the first factor and along
-`N` only the second (`CovariantDerivative.externalTensor_tmul_apply_mk_zero`,
-`CovariantDerivative.externalTensor_tmul_apply_zero_mk`). With an orthonormal basis of
-`T(M × N)` made of orthonormal bases of the two factors, the pointwise energy of pure tensors is
+({forward}`CovariantDerivative.SobolevH1.externalTensor`), and computes the $`L^2` and $`H^1` inner
+products of its values. Along $`M` the connection $`\nabla^1 \boxtimes \nabla^2` differentiates only
+the first factor and along $`N` only the second
+({name}`CovariantDerivative.externalTensor_tmul_apply_mk_zero`,
+{name}`CovariantDerivative.externalTensor_tmul_apply_zero_mk`). With an orthonormal basis of
+$`T(M \times N)` made of orthonormal bases of the two factors, the pointwise energy of pure tensors
+is
 
-`⟪∇(s ⊗ t), ∇(s' ⊗ t')⟫ = ⟪∇s, ∇s'⟫ ⟪t, t'⟫ + ⟪s, s'⟫ ⟪∇t, ∇t'⟫`
+$`\langle \nabla(s \otimes t), \nabla(s' \otimes t') \rangle = \langle \nabla s, \nabla s' \rangle \langle t, t' \rangle + \langle s, s' \rangle \langle \nabla t, \nabla t' \rangle`
 
-(`CovariantDerivative.innerCovariantDerivative_externalTensor_tmul`). Integrating against the
-Riemannian volume of `M × N`, which is the product of the volumes (`TauCeti.riemannianVolume_prod`),
-gives, for `u, u' ∈ H¹(V)` and `v, v' ∈ H¹(W)` with values `[u]` in `L²`,
+({name}`CovariantDerivative.innerCovariantDerivative_externalTensor_tmul`). Integrating against the
+Riemannian volume of $`M \times N`, which is the product of the volumes
+({name}`TauCeti.riemannianVolume_prod`), gives, for $`u, u' \in H^1(V)` and $`v, v' \in H^1(W)` with
+values $`[u]` in $`L^2`,
 
-* `[u ⊗ v](x, y) = [u](x) ⊗ [v](y)`, that is, `[u ⊗ v]` is the pointwise tensor
-  `TauCeti.LpSection.prodTmul [u] [v]` of `L²` sections, transported along
-  `TauCeti.riemannianVolume_prod` (`CovariantDerivative.SobolevH1.toLp_externalTensor`,
-  `CovariantDerivative.SobolevH1.toLp_externalTensor_ae_eq`);
-* `⟪[u ⊗ v], [u' ⊗ v']⟫_{L²} = ⟪[u], [u']⟫_{L²} ⟪[v], [v']⟫_{L²}`
-  (`CovariantDerivative.SobolevH1.inner_toLp_externalTensor`);
-* `Q(u ⊗ v, u' ⊗ v') = Q(u, u') ⟪[v], [v']⟫_{L²} + ⟪[u], [u']⟫_{L²} Q(v, v')` for the energy forms
-  `Q` (`CovariantDerivative.SobolevH1.energyForm_externalTensor`);
-* `⟪u ⊗ v, u' ⊗ v'⟫_{H¹} + ⟪[u ⊗ v], [u' ⊗ v']⟫_{L²}`
-  `= ⟪u, u'⟫_{H¹} ⟪[v], [v']⟫_{L²} + ⟪[u], [u']⟫_{L²} ⟪v, v'⟫_{H¹}`
-  (`CovariantDerivative.SobolevH1.inner_externalTensor_add_inner_toLp`).
+* $`[u \otimes v](x, y) = [u](x) \otimes [v](y)`, that is, $`[u \otimes v]` is the pointwise tensor
+  {name}`TauCeti.LpSection.prodTmul` of the $`L^2` sections $`[u]` and $`[v]`, transported along
+  {name}`TauCeti.riemannianVolume_prod`
+  ({forward}`CovariantDerivative.SobolevH1.toLp_externalTensor`,
+  {forward}`CovariantDerivative.SobolevH1.toLp_externalTensor_ae_eq`);
+* $`\langle [u \otimes v], [u' \otimes v'] \rangle_{L^2} = \langle [u], [u'] \rangle_{L^2} \langle [v], [v'] \rangle_{L^2}`
+  ({forward}`CovariantDerivative.SobolevH1.inner_toLp_externalTensor`);
+* $`Q(u \otimes v, u' \otimes v') = Q(u, u') \langle [v], [v'] \rangle_{L^2} + \langle [u], [u'] \rangle_{L^2} Q(v, v')`
+  for the energy forms $`Q` ({forward}`CovariantDerivative.SobolevH1.energyForm_externalTensor`);
+* $`\langle u \otimes v, u' \otimes v' \rangle_{H^1} + \langle [u \otimes v], [u' \otimes v'] \rangle_{L^2}`
+  $`= \langle u, u' \rangle_{H^1} \langle [v], [v'] \rangle_{L^2} + \langle [u], [u'] \rangle_{L^2} \langle v, v' \rangle_{H^1}`
+  ({forward}`CovariantDerivative.SobolevH1.inner_externalTensor_add_inner_toLp`).
 
 The last identity says that on pure tensors the square of the norm of the intersection of the
-completed tensor products `H¹(V) ⊗̂ L²(W)` and `L²(V) ⊗̂ H¹(W)` is the `H¹` norm squared plus the
-`L²` norm squared:
-`‖u ⊗ [v]‖²_{H¹ ⊗̂ L²} + ‖[u] ⊗ v‖²_{L² ⊗̂ H¹} = ‖u ⊗ v‖²_{H¹} + ‖[u ⊗ v]‖²_{L²}`. Since
-`‖[w]‖_{L²} ≤ ‖w‖_{H¹}` (`CovariantDerivative.SobolevH1.norm_toLp_le`), the intersection norm and
-the `H¹` norm of `V ⊠ W` are equivalent on pure tensors, within a factor of `√2`. In particular
-`‖u ⊗ v‖_{H¹} ≤ ‖u‖_{H¹} ‖v‖_{H¹}` (`CovariantDerivative.SobolevH1.norm_externalTensor_le`). These
-identities are the bundle form of the comparison of `H¹` of a product with the common domain of the
-amplified operators `D_P ⊗ 1` and `1 ⊗ D_Q` of the two factors, as needed for the external product
-of two elliptic operators. In
-`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor.Density`,
-pure tensors are shown to be dense in `H¹(V ⊠ W)`
-(`CovariantDerivative.SobolevH1.dense_span_ofSmooth_externalTensor`). Separately, for metric
-connections, an eigensection expansion identifies `H¹(V ⊠ W)` with the intersection of the two
-tensor products
-(`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`). For functions
-the comparison is `TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`.
+completed tensor products $`H^1(V) \mathbin{\hat{\otimes}} L^2(W)` and
+$`L^2(V) \mathbin{\hat{\otimes}} H^1(W)` is the $`H^1` norm squared plus the $`L^2` norm squared:
+$`\|u \otimes [v]\|^2_{H^1 \hat{\otimes} L^2} + \|[u] \otimes v\|^2_{L^2 \hat{\otimes} H^1} = \|u \otimes v\|^2_{H^1} + \|[u \otimes v]\|^2_{L^2}`.
+Since $`\|[w]\|_{L^2} \le \|w\|_{H^1}` ({name}`CovariantDerivative.SobolevH1.norm_toLp_le`), the
+intersection norm and the $`H^1` norm of $`V \boxtimes W` are equivalent on pure tensors, within a
+factor of $`\sqrt{2}`. In particular $`\|u \otimes v\|_{H^1} \le \|u\|_{H^1} \|v\|_{H^1}`
+({forward}`CovariantDerivative.SobolevH1.norm_externalTensor_le`). These identities are the bundle
+form of the comparison of $`H^1` of a product with the common domain of the amplified operators
+$`D_P \otimes 1` and $`1 \otimes D_Q` of the two factors, as needed for the external product of two
+elliptic operators. In
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor.Density`,
+pure tensors are shown to be dense in $`H^1(V \boxtimes W)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor.Density")}`CovariantDerivative.SobolevH1.dense_span_ofSmooth_externalTensor`).
+Separately, for metric connections, an eigensection expansion identifies $`H^1(V \boxtimes W)` with
+the intersection of the two tensor products
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.TensorIntersection")}`CovariantDerivative.SobolevH1.castₗᵢ_completedTensorProdEquiv_mem_range_toLp_iff`).
+For functions the comparison is
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Sobolev")}`TauCeti.Manifold.SobolevH1.mem_range_toLp_prod_iff`.
 
-If the values of `uᵢ ∈ H¹(V)` and `vⱼ ∈ H¹(W)` form Hilbert bases `b` of `L²(V)` and `b'` of
-`L²(W)`, the values of the products `uᵢ ⊗ vⱼ` form the Hilbert basis of `L²(V ⊠ W)` obtained from
-`b ⊗ b'` through `TauCeti.LpSection.completedTensorProdEquiv`
-(`CovariantDerivative.SobolevH1.toLp_externalTensor_eq_mapₗᵢ_tensorProduct`).
+If the values of $`u_i \in H^1(V)` and $`v_j \in H^1(W)` form Hilbert bases $`b` of $`L^2(V)` and
+$`b'` of $`L^2(W)`, the values of the products $`u_i \otimes v_j` form the Hilbert basis of
+$`L^2(V \boxtimes W)` obtained from $`b \otimes b'` through
+{name}`TauCeti.LpSection.completedTensorProdEquiv`
+({forward}`CovariantDerivative.SobolevH1.toLp_externalTensor_eq_mapₗᵢ_tensorProduct`).
 
 ## The construction
 
-For a fixed smooth section `s` of `V`, the bound `‖s ⊗ t‖_{H¹} ≤ ‖s‖_{H¹} ‖t‖_{H¹}` on smooth
-sections `t` of `W` extends `t ↦ s ⊗ t` to a continuous linear map on `H¹(W)` of norm at most
-`‖s‖_{H¹}` (`LinearMap.extendOfNorm`). These maps depend linearly on `s`, by uniqueness of the
-extension, so the same bound extends `s ↦ (s ⊗ ·)` to `H¹(V)`.
+For a fixed smooth section $`s` of $`V`, the bound
+$`\|s \otimes t\|_{H^1} \le \|s\|_{H^1} \|t\|_{H^1}` on smooth sections $`t` of $`W` extends
+$`t \mapsto s \otimes t` to a continuous linear map on $`H^1(W)` of norm at most $`\|s\|_{H^1}`
+({name}`LinearMap.extendOfNorm`). These maps depend linearly on $`s`, by uniqueness of the
+extension, so the same bound extends $`s \mapsto (s \otimes \cdot)` to $`H^1(V)`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (the external product of elliptic operators).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VIII.10 (tensor products of unbounded operators and their form domains).
 -/
 
@@ -125,36 +139,38 @@ variable [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [MeasurableSpace M] [
   [IsContinuousRiemannianBundle (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)]
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- A smooth metric on the tangent bundle of `M` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`M` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceLeft :
     IsContinuousRiemannianBundle EM (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
     (F := EM) (V := fun x : M ↦ TangentSpace I x)
 
-/-- A smooth metric on the tangent bundle of `N` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`N` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceRight :
     IsContinuousRiemannianBundle EN (fun y : N ↦ TangentSpace J y) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := J) (n := ∞)
     (F := EN) (V := fun y : N ↦ TangentSpace J y)
 
 omit [CompactSpace M] [T2Space M] [CompactSpace N] [T2Space N] in
-/-- The product of a function of `x` and a function of `y` integrates over `M × N` to the product
-of the integrals, since the Riemannian volume of `M × N` is the product of the volumes. -/
+/-- The product of a function of $`x` and a function of $`y` integrates over $`M \times N` to the
+product of the integrals, since the Riemannian volume of $`M \times N` is the product of the
+volumes. -/
 private theorem integral_mul_prod (f : M → ℝ) (g : N → ℝ) :
     ∫ p, f p.1 * g p.2 ∂riemannianVolume (I.prod J) (M × N) =
       (∫ x, f x ∂riemannianVolume I M) * ∫ y, g y ∂riemannianVolume J N := by
   rw [riemannianVolume_prod, integral_prod_mul]
 
 omit [CompactSpace M] [T2Space M] [CompactSpace N] [T2Space N] in
-/-- Almost everywhere for the Riemannian volume of `M × N` is almost everywhere for the product of
-the volumes. Stated for the filters, so that it rewrites goals whose types mention the volume. -/
+/-- Almost everywhere for the Riemannian volume of $`M \times N` is almost everywhere for the
+product of the volumes. Stated for the filters, so that it rewrites goals whose types mention the
+volume. -/
 private theorem ae_riemannianVolume_prod :
     ae (riemannianVolume (I.prod J) (M × N)) =
       ae ((riemannianVolume I M).prod (riemannianVolume J N)) := by
   rw [riemannianVolume_prod]
 
-/-- The `L²` inner product of the values of two external tensor products of smooth sections is
-`⟪s, s'⟫_{L²} ⟪t, t'⟫_{L²}`. -/
+/-- The $`L^2` inner product of the values of two external tensor products of smooth sections is
+$`\langle s, s' \rangle_{L^2} \langle t, t' \rangle_{L^2}`. -/
 private theorem inner_toLp_ofSmooth_externalTensor (s s' : Cₛ^∞⟮I; F, V⟯)
     (t t' : Cₛ^∞⟮J; G, W⟯) :
     ⟪toLp _ (ofSmooth (cov₁.externalTensor cov₂) (s.externalTensor t)),
@@ -166,7 +182,7 @@ private theorem inner_toLp_ofSmooth_externalTensor (s s' : Cₛ^∞⟮I; F, V⟯
   exact integral_mul_prod (fun x ↦ ⟪s x, s' x⟫_ℝ) fun y ↦ ⟪t y, t' y⟫_ℝ
 
 /-- The energy of two external tensor products of smooth sections is
-`Q(s, s') ⟪t, t'⟫_{L²} + ⟪s, s'⟫_{L²} Q(t, t')`. -/
+$`Q(s, s') \langle t, t' \rangle_{L^2} + \langle s, s' \rangle_{L^2} Q(t, t')`. -/
 private theorem energyForm_ofSmooth_externalTensor (s s' : Cₛ^∞⟮I; F, V⟯)
     (t t' : Cₛ^∞⟮J; G, W⟯) :
     energyForm (ofSmooth (cov₁.externalTensor cov₂) (s.externalTensor t))
@@ -200,10 +216,10 @@ private theorem energyForm_ofSmooth_externalTensor (s s' : Cₛ^∞⟮I; F, V⟯
     integral_mul_prod (cov₁.innerCovariantDerivative s s') fun y ↦ ⟪t y, t' y⟫_ℝ,
     integral_mul_prod (fun x ↦ ⟪s x, s' x⟫_ℝ) (cov₂.innerCovariantDerivative t t')]
 
-/-- A section `w` of `V ⊠ W` whose energy and squared `L²` norm are those of an external tensor
-product of `a` and `b`, namely `Q(w) = Q(a) ‖[b]‖² + ‖[a]‖² Q(b)` and `‖[w]‖² = ‖[a]‖² ‖[b]‖²`, has
-`H¹` norm at most `‖a‖_{H¹} ‖b‖_{H¹}`. This is the common step of the bounds on smooth and on
-`H¹` sections. -/
+/-- A section {lean}`w` of $`V \boxtimes W` whose energy and squared $`L^2` norm are those of an
+external tensor product of {lean}`a` and {lean}`b`, namely $`Q(w) = Q(a) \|[b]\|^2 + \|[a]\|^2 Q(b)`
+and $`\|[w]\|^2 = \|[a]\|^2 \|[b]\|^2`, has $`H^1` norm at most $`\|a\|_{H^1} \|b\|_{H^1}`. This is
+the common step of the bounds on smooth and on $`H^1` sections. -/
 private theorem norm_le_mul_of_energyForm_eq {w : (cov₁.externalTensor cov₂).SobolevH1}
     {a : cov₁.SobolevH1} {b : cov₂.SobolevH1}
     (hQ : energyForm w w = energyForm a a * ‖toLp cov₂ b‖ ^ 2 + ‖toLp cov₁ a‖ ^ 2 * energyForm b b)
@@ -215,8 +231,8 @@ private theorem norm_le_mul_of_energyForm_eq {w : (cov₁.externalTensor cov₂)
   -- `Q(a) Q(b) ≥ 0`.
   nlinarith [mul_nonneg (energyForm_self_nonneg a) (energyForm_self_nonneg b)]
 
-/-- The `H¹` norm of an external tensor product of smooth sections is at most the product of the
-`H¹` norms. -/
+/-- The $`H^1` norm of an external tensor product of smooth sections is at most the product of the
+$`H^1` norms. -/
 private theorem norm_ofSmooth_externalTensor_le (s : Cₛ^∞⟮I; F, V⟯) (t : Cₛ^∞⟮J; G, W⟯) :
     ‖ofSmooth (cov₁.externalTensor cov₂) (s.externalTensor t)‖ ≤
       ‖ofSmooth cov₂ t‖ * ‖ofSmooth cov₁ s‖ := by
@@ -226,10 +242,10 @@ private theorem norm_ofSmooth_externalTensor_le (s : Cₛ^∞⟮I; F, V⟯) (t :
   · rw [← real_inner_self_eq_norm_sq, inner_toLp_ofSmooth_externalTensor,
       real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
 
-/-! ### The tensor product of `H¹` sections -/
+/-! ### The tensor product of $`H^1` sections -/
 
-/-- The external tensor product with a fixed smooth section `s` of `V`, as a linear map from the
-smooth sections of `W` to `H¹(V ⊠ W)`. -/
+/-- The external tensor product with a fixed smooth section {lean}`s` of {lean}`V`, as a linear map
+from the smooth sections of {lean}`W` to $`H^1(V \boxtimes W)`. -/
 private def externalTensorRightₗ (s : Cₛ^∞⟮I; F, V⟯) :
     Cₛ^∞⟮J; G, W⟯ →ₗ[ℝ] (cov₁.externalTensor cov₂).SobolevH1 :=
   ofSmooth (cov₁.externalTensor cov₂) ∘ₗ
@@ -237,7 +253,8 @@ private def externalTensorRightₗ (s : Cₛ^∞⟮I; F, V⟯) :
       map_add' t t' := ContMDiffSection.ext fun p ↦ by simp [ExternalTensor.tmul_add]
       map_smul' a t := ContMDiffSection.ext fun p ↦ by simp [ExternalTensor.tmul_smul] }
 
-/-- The external tensor product with a fixed smooth section `s` of `V`, extended to `H¹(W)`. -/
+/-- The external tensor product with a fixed smooth section {lean}`s` of {lean}`V`, extended to
+$`H^1(W)`. -/
 private def externalTensorRight (s : Cₛ^∞⟮I; F, V⟯) :
     cov₂.SobolevH1 →L[ℝ] (cov₁.externalTensor cov₂).SobolevH1 :=
   (externalTensorRightₗ cov₁ cov₂ s).extendOfNorm (ofSmooth cov₂)
@@ -253,19 +270,19 @@ private theorem norm_externalTensorRight_le (s : Cₛ^∞⟮I; F, V⟯) :
   LinearMap.opNorm_extendOfNorm_le (denseRange_ofSmooth cov₂) (norm_nonneg _)
     fun t ↦ (norm_ofSmooth_externalTensor_le cov₁ cov₂ s t).trans_eq (mul_comm _ _)
 
-/-- The operators from `H¹(W)` to `H¹(V ⊠ W)` form a normed group. Stated here so that instance
-search does not have to rebuild it through the completions. -/
+/-- The operators from $`H^1(W)` to $`H^1(V \boxtimes W)` form a normed group. Stated here so that
+instance search does not have to rebuild it through the completions. -/
 local instance instNormedAddCommGroupExternalTensorRight :
     NormedAddCommGroup (cov₂.SobolevH1 →L[ℝ] (cov₁.externalTensor cov₂).SobolevH1) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-/-- The operators from `H¹(W)` to `H¹(V ⊠ W)` form a normed space. -/
+/-- The operators from $`H^1(W)` to $`H^1(V \boxtimes W)` form a normed space. -/
 local instance instNormedSpaceExternalTensorRight :
     NormedSpace ℝ (cov₂.SobolevH1 →L[ℝ] (cov₁.externalTensor cov₂).SobolevH1) :=
   ContinuousLinearMap.toNormedSpace
 
-/-- The external tensor product of a smooth section of `V` with `H¹(W)`, as a linear map in that
-section. -/
+/-- The external tensor product of a smooth section of {lean}`V` with $`H^1(W)`, as a linear map in
+that section. -/
 private def externalTensorLeftₗ :
     Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] cov₂.SobolevH1 →L[ℝ] (cov₁.externalTensor cov₂).SobolevH1 where
   toFun := externalTensorRight cov₁ cov₂
@@ -281,14 +298,16 @@ private def externalTensorLeftₗ :
       congr 1
       exact ContMDiffSection.ext fun p ↦ by simp [ExternalTensor.smul_tmul']
 
-/-- The **external tensor product of `H¹` sections**: the bounded bilinear map
-`H¹(V) × H¹(W) → H¹(V ⊠ W)` extending `(s, t) ↦ s ⊗ t`, `(s ⊗ t)(x, y) = s x ⊗ t y`, from smooth
-sections (`CovariantDerivative.SobolevH1.externalTensor_ofSmooth_ofSmooth`). -/
+/-- The *external tensor product of $`H^1` sections*: the bounded bilinear map
+$`H^1(V) \times H^1(W) \to H^1(V \boxtimes W)` extending $`(s, t) \mapsto s \otimes t`,
+$`(s \otimes t)(x, y) = s x \otimes t y`, from smooth sections
+({forward}`CovariantDerivative.SobolevH1.externalTensor_ofSmooth_ofSmooth`). -/
 def externalTensor :
     cov₁.SobolevH1 →L[ℝ] cov₂.SobolevH1 →L[ℝ] (cov₁.externalTensor cov₂).SobolevH1 :=
   (externalTensorLeftₗ cov₁ cov₂).extendOfNorm (ofSmooth cov₁)
 
-/-- On smooth sections the external tensor product of `H¹` sections is `(x, y) ↦ s x ⊗ t y`. -/
+/-- On smooth sections the external tensor product of $`H^1` sections is
+$`(x, y) \mapsto s x \otimes t y`. -/
 @[simp]
 theorem externalTensor_ofSmooth_ofSmooth (s : Cₛ^∞⟮I; F, V⟯) (t : Cₛ^∞⟮J; G, W⟯) :
     externalTensor cov₁ cov₂ (ofSmooth cov₁ s) (ofSmooth cov₂ t) =
@@ -297,10 +316,11 @@ theorem externalTensor_ofSmooth_ofSmooth (s : Cₛ^∞⟮I; F, V⟯) (t : Cₛ^�
       ⟨1, fun s ↦ (norm_externalTensorRight_le cov₁ cov₂ s).trans_eq (one_mul _).symm⟩ s]
   exact externalTensorRight_ofSmooth cov₁ cov₂ s t
 
-/-- **The value in `L²` of an external tensor product of `H¹` sections** is the pointwise tensor
-`(x, y) ↦ [u] x ⊗ [v] y` of the values of the factors (`TauCeti.LpSection.prodTmul`), transported
-from the product of the Riemannian volumes to the Riemannian volume of `M × N` along
-`TauCeti.riemannianVolume_prod` (`TauCeti.LpSection.castₗᵢ`). -/
+/-- *The value in $`L^2` of an external tensor product of $`H^1` sections* is the pointwise tensor
+$`(x, y) \mapsto [u] x \otimes [v] y` of the values of the factors
+({name}`TauCeti.LpSection.prodTmul`), transported from the product of the Riemannian volumes to the
+Riemannian volume of $`M \times N` along {name}`TauCeti.riemannianVolume_prod`
+({name}`TauCeti.LpSection.castₗᵢ`). -/
 theorem toLp_externalTensor (u : cov₁.SobolevH1) (v : cov₂.SobolevH1) :
     toLp _ (externalTensor cov₁ cov₂ u v) =
       LpSection.castₗᵢ riemannianVolume_prod.symm
@@ -328,9 +348,9 @@ theorem toLp_externalTensor (u : cov₁.SobolevH1) (v : cov₂.SobolevH1) :
     rw [h₁, h₄, ContMDiffSection.externalTensor_apply]
     exact congrArg₂ (fun a b ↦ (a ⊗ₜ[ℝ] b : ExternalTensor ℝ V W p)) h₂.symm h₃.symm
 
-/-- **The representative in `L²` of an external tensor product of `H¹` sections** is, almost
-everywhere on `M × N`, the pointwise tensor `(x, y) ↦ [u] x ⊗ [v] y` of the representatives of the
-factors. -/
+/-- *The representative in $`L^2` of an external tensor product of $`H^1` sections* is, almost
+everywhere on $`M \times N`, the pointwise tensor $`(x, y) \mapsto [u] x \otimes [v] y` of the
+representatives of the factors. -/
 theorem toLp_externalTensor_ae_eq (u : cov₁.SobolevH1) (v : cov₂.SobolevH1) :
     ∀ᵐ p ∂riemannianVolume (I.prod J) (M × N), toLp _ (externalTensor cov₁ cov₂ u v) p =
       (toLp cov₁ u p.1 ⊗ₜ[ℝ] toLp cov₂ v p.2 : ExternalTensor ℝ V W p) := by
@@ -339,8 +359,10 @@ theorem toLp_externalTensor_ae_eq (u : cov₁.SobolevH1) (v : cov₂.SobolevH1) 
   rw [Filter.Eventually, ae_riemannianVolume_prod]
   exact LpSection.coeFn_prodTmul _ _
 
-/-- **The `L²` inner product of external tensor products of `H¹` sections** is the product of the
-`L²` inner products of the factors: `⟪[u ⊗ v], [u' ⊗ v']⟫ = ⟪[u], [u']⟫ ⟪[v], [v']⟫`. -/
+/-- *The $`L^2` inner product of external tensor products of $`H^1` sections* is the product of the
+$`L^2` inner products of the factors:
+$`\langle [u \otimes v], [u' \otimes v'] \rangle = \langle [u], [u'] \rangle \langle [v], [v'] \rangle`.
+-/
 @[simp]
 theorem inner_toLp_externalTensor (u u' : cov₁.SobolevH1) (v v' : cov₂.SobolevH1) :
     ⟪toLp _ (externalTensor cov₁ cov₂ u v), toLp _ (externalTensor cov₁ cov₂ u' v')⟫_ℝ =
@@ -353,9 +375,9 @@ theorem inner_toLp_externalTensor (u u' : cov₁.SobolevH1) (v v' : cov₂.Sobol
     (E' := LpSection ℝ (ProjectiveTensor ℝ F G)
     (ExternalTensor ℝ V W) 2 (riemannianVolume (I.prod J) (M × N))) _ _ _
 
-/-- **The energy of external tensor products of `H¹` sections**:
-`Q(u ⊗ v, u' ⊗ v') = Q(u, u') ⟪[v], [v']⟫ + ⟪[u], [u']⟫ Q(v, v')`, where `Q` are the energy forms
-and `[·]` the values in `L²`. -/
+/-- *The energy of external tensor products of $`H^1` sections*:
+$`Q(u \otimes v, u' \otimes v') = Q(u, u') \langle [v], [v'] \rangle + \langle [u], [u'] \rangle Q(v, v')`,
+where $`Q` are the energy forms and $`[\cdot]` the values in $`L^2`. -/
 @[simp]
 theorem energyForm_externalTensor (u u' : cov₁.SobolevH1) (v v' : cov₂.SobolevH1) :
     energyForm (externalTensor cov₁ cov₂ u v) (externalTensor cov₁ cov₂ u' v') =
@@ -376,12 +398,13 @@ theorem energyForm_externalTensor (u u' : cov₁.SobolevH1) (v v' : cov₂.Sobol
     simp only [externalTensor_ofSmooth_ofSmooth]
     exact energyForm_ofSmooth_externalTensor cov₁ cov₂ s s' t t'
 
-/-- **The `H¹` inner product of external tensor products of `H¹` sections**:
-`⟪u ⊗ v, u' ⊗ v'⟫_{H¹} + ⟪[u ⊗ v], [u' ⊗ v']⟫`
-`= ⟪u, u'⟫_{H¹} ⟪[v], [v']⟫ + ⟪[u], [u']⟫ ⟪v, v'⟫_{H¹}`.
-On pure tensors, the squared norm of the intersection of `H¹(V) ⊗̂ L²(W)` and
-`L²(V) ⊗̂ H¹(W)` is thus `‖u ⊗ v‖²_{H¹} + ‖[u ⊗ v]‖²_{L²}`, which lies between `‖u ⊗ v‖²_{H¹}` and
-`2 ‖u ⊗ v‖²_{H¹}`. -/
+/-- *The $`H^1` inner product of external tensor products of $`H^1` sections*:
+$`\langle u \otimes v, u' \otimes v' \rangle_{H^1} + \langle [u \otimes v], [u' \otimes v'] \rangle`
+$`= \langle u, u' \rangle_{H^1} \langle [v], [v'] \rangle + \langle [u], [u'] \rangle \langle v, v' \rangle_{H^1}`.
+On pure tensors, the squared norm of the intersection of $`H^1(V) \mathbin{\hat{\otimes}} L^2(W)`
+and $`L^2(V) \mathbin{\hat{\otimes}} H^1(W)` is thus
+$`\|u \otimes v\|^2_{H^1} + \|[u \otimes v]\|^2_{L^2}`, which lies between
+$`\|u \otimes v\|^2_{H^1}` and $`2 \|u \otimes v\|^2_{H^1}`. -/
 theorem inner_externalTensor_add_inner_toLp (u u' : cov₁.SobolevH1) (v v' : cov₂.SobolevH1) :
     ⟪externalTensor cov₁ cov₂ u v, externalTensor cov₁ cov₂ u' v'⟫_ℝ +
         ⟪toLp _ (externalTensor cov₁ cov₂ u v), toLp _ (externalTensor cov₁ cov₂ u' v')⟫_ℝ =
@@ -391,7 +414,8 @@ theorem inner_externalTensor_add_inner_toLp (u u' : cov₁.SobolevH1) (v v' : co
   rw [inner_toLp_externalTensor]
   linear_combination h
 
-/-- **The external tensor product of `H¹` sections is bounded**: `‖u ⊗ v‖_{H¹} ≤ ‖u‖_{H¹} ‖v‖_{H¹}`.
+/-- *The external tensor product of $`H^1` sections is bounded*:
+$`\|u \otimes v\|_{H^1} \le \|u\|_{H^1} \|v\|_{H^1}`.
 -/
 theorem norm_externalTensor_le (u : cov₁.SobolevH1) (v : cov₂.SobolevH1) :
     ‖externalTensor cov₁ cov₂ u v‖ ≤ ‖u‖ * ‖v‖ := by
@@ -401,10 +425,11 @@ theorem norm_externalTensor_le (u : cov₁.SobolevH1) (v : cov₂.SobolevH1) :
       real_inner_self_eq_norm_sq]
 
 variable {cov₁ cov₂} in
-/-- **External tensor products of eigensections give the product basis.** If the values of
-`uᵢ ∈ H¹(V)` and `vⱼ ∈ H¹(W)` form Hilbert bases `b` of `L²(V)` and `b'` of `L²(W)`, then the value
-of `uᵢ ⊗ vⱼ ∈ H¹(V ⊠ W)` is the vector `(i, j)` of the product basis `U ∘ (b ⊗ b')` of `L²(V ⊠ W)`,
-where `U` sends `f ⊗ g` to `(x, y) ↦ f x ⊗ g y`. -/
+/-- *External tensor products of eigensections give the product basis.* If the values of
+$`u_i \in H^1(V)` and $`v_j \in H^1(W)` form Hilbert bases {lean}`b` of $`L^2(V)` and {lean}`b'` of
+$`L^2(W)`, then the value of $`u_i \otimes v_j \in H^1(V \boxtimes W)` is the vector $`(i, j)` of
+the product basis $`U \circ (b \otimes b')` of $`L^2(V \boxtimes W)`, where $`U` sends
+$`f \otimes g` to $`(x, y) \mapsto f x \otimes g y`. -/
 theorem toLp_externalTensor_eq_mapₗᵢ_tensorProduct {ι κ : Type*}
     {b : HilbertBasis ι ℝ (LpSection ℝ F V 2 (riemannianVolume I M))}
     {b' : HilbertBasis κ ℝ (LpSection ℝ G W 2 (riemannianVolume J N))}

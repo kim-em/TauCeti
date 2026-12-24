@@ -8,20 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.EulerClass
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine coordinate as a section of a point twist on the Riemann sphere
 
-On the Riemann sphere `OnePoint ℂ`, the affine coordinate `z` defines a holomorphic global section
-of the point twist at `∞` of the trivial line bundle `Bundle.Trivial (OnePoint ℂ) ℂ`
-(`TauCeti.contMDiff_pointTwistOfPole_affineChart`), whose zero set is `{0}`
-(`TauCeti.pointTwistOfPole_affineChart_eq_zero_iff`). For comparison,
-`OnePoint.not_mdifferentiable_section_twistCore_zero_of_coe` shows that `z` is not a holomorphic
-section of the degree-zero bundle `OnePoint.twistCore 0`.
+On the Riemann sphere {lean}`OnePoint ℂ`, the affine coordinate $`z` defines a holomorphic global
+section of the point twist at $`\infty` of the trivial line bundle
+{lean}`Bundle.Trivial (OnePoint ℂ) ℂ` ({forward}`TauCeti.contMDiff_pointTwistOfPole_affineChart`),
+whose zero set is $`\{0\}` ({forward}`TauCeti.pointTwistOfPole_affineChart_eq_zero_iff`). For
+comparison,
+{name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle.Sections")}`OnePoint.not_mdifferentiable_section_twistCore_zero_of_coe`
+shows that $`z` is not a holomorphic section of the degree-zero bundle, built from
+{name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle")}`OnePoint.twistCore`
+at degree $`0`.
 
-The Euler number of this twist is one: `⟨e(𝒪(∞)_ℝ), [ℙ¹]⟩ = 1`
-(`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_infty`), which reads
-`c₁(𝒪(1))[ℙ¹] = 1` by `TauCeti.lineFirstChernClass_def`.
+The Euler number of this twist is one:
+$`\langle e(\mathcal{O}(\infty)_{\mathbb{R}}), [\mathbb{P}^1]\rangle = 1`
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist_infty`), which reads
+$`c_1(\mathcal{O}(1))[\mathbb{P}^1] = 1` by
+{name (scope := "TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass")}`TauCeti.lineFirstChernClass_def`.
 -/
 
 public section
@@ -33,8 +41,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- On the Riemann sphere, the affine coordinate `z` is a holomorphic section of the twist of the
-trivial line bundle at `∞`, with leading coefficient `1` at `∞`. -/
+/-- On the Riemann sphere, the affine coordinate $`z` is a holomorphic section of the twist of the
+trivial line bundle at $`\infty`, with leading coefficient $`1` at $`\infty`. -/
 theorem contMDiff_pointTwistOfPole_affineChart :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ, ℂ)) ω (fun z ↦ TotalSpace.mk' ℂ z
       (pointTwistOfPole ℂ (E := Bundle.Trivial (OnePoint ℂ) ℂ) (∞ : OnePoint ℂ)
@@ -52,8 +60,8 @@ theorem contMDiff_pointTwistOfPole_affineChart :
       simpa [pointTwistCoord_apply, chartAt_infty] using pointTwistCoord_ne_zero hz hzi
     simp [pointTwistCoord_apply, chartAt_infty, ← inv_invChart, hc0]
 
-/-- The section `z` of the twist of the trivial line bundle at `∞` on the Riemann sphere vanishes
-exactly at `0`. -/
+/-- The section {lean}`z` of the twist of the trivial line bundle at $`\infty` on the Riemann sphere
+vanishes exactly at $`0`. -/
 theorem pointTwistOfPole_affineChart_eq_zero_iff {z : OnePoint ℂ} :
     pointTwistOfPole ℂ (E := Bundle.Trivial (OnePoint ℂ) ℂ) (∞ : OnePoint ℂ)
         (fun z ↦ affineChart z) (fun _ ↦ 1) z = 0 ↔ z = ((0 : ℂ) : OnePoint ℂ) := by
@@ -66,9 +74,10 @@ theorem pointTwistOfPole_affineChart_eq_zero_iff {z : OnePoint ℂ} :
       affineChart_coe]
     exact coe_eq_coe.symm
 
-/-- **The Euler number of `𝒪(1)` on the Riemann sphere is one**: the twist at `∞` of the trivial
-line bundle over `OnePoint ℂ` satisfies `⟨e(𝒪(∞)_ℝ), [ℙ¹]⟩ = 1`. Its holomorphic section `z`
-(`TauCeti.contMDiff_pointTwistOfPole_affineChart`) has the single simple zero `0`. -/
+/-- *The Euler number of $`\mathcal{O}(1)` on the Riemann sphere is one*: the twist at $`\infty` of
+the trivial line bundle over {lean}`OnePoint ℂ` satisfies
+$`\langle e(\mathcal{O}(\infty)_{\mathbb{R}}), [\mathbb{P}^1]\rangle = 1`. Its holomorphic section
+$`z` ({name}`TauCeti.contMDiff_pointTwistOfPole_affineChart`) has the single simple zero $`0`. -/
 theorem evalFundamentalClass_complexEulerClass_pointTwist_infty :
     ((complexHomologicalOrientation (OnePoint ℂ)).evalFundamentalClass
         Complex.finrank_real_complex (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id _)

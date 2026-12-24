@@ -9,44 +9,52 @@ public import TauCeti.Geometry.Manifold.Instances.EuclideanProd
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Complex
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Riemannian
 public import TauCeti.Geometry.Manifold.VectorBundle.ModelChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth vector bundles over a product read in Euclidean charts
 
-Let `M` and `N` be manifolds modelled on `𝕜ⁿ` and `𝕜ᵐ`. Mathlib charts `M × N` on the product
-model `𝕜ⁿ × 𝕜ᵐ`, while `TauCeti.prodEuclideanChartedSpace` charts it on the single Euclidean space
-`𝕜ⁿ⁺ᵐ`, as theories stated for manifolds modelled on `ℝᵈ` require; for instance the classical
-pseudodifferential operators between bundles over a manifold charted on `ℝᵈ`
-(`TauCeti.sectionClassicalPseudodifferentialOperators`). This file shows that the smooth structure
-of a vector bundle over `M × N` does not depend on which of the two atlases is used:
+Let $`M` and $`N` be manifolds modelled on $`\mathbb{k}^n` and $`\mathbb{k}^m`. Mathlib charts
+$`M \times N` on the product model $`\mathbb{k}^n \times \mathbb{k}^m`, while
+{name}`TauCeti.prodEuclideanChartedSpace` charts it on the single Euclidean space
+$`\mathbb{k}^{n+m}`, as theories stated for manifolds modelled on $`\mathbb{R}^d` require; for
+instance the classical pseudodifferential operators between bundles over a manifold charted on
+$`\mathbb{R}^d`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Basic")}`TauCeti.sectionClassicalPseudodifferentialOperators`).
+This file shows that the smooth structure of a vector bundle over $`M \times N` does not depend on
+which of the two atlases is used:
 
-* a `C^r` vector bundle over `M × N` for the product model is a `C^r` vector bundle for the
-  Euclidean charts (`ContMDiffVectorBundle.prodEuclideanChartedSpace`);
-* a section of a fibre bundle over `M × N` is `C^r` for the Euclidean charts exactly when it is
-  `C^r` for the product model (`TauCeti.contMDiff_section_prodEuclideanChartedSpace_iff`), so a
-  `C^r` section for the product model is one for the Euclidean charts
-  (`ContMDiffSection.prodEuclideanChartedSpace`);
-* a `C^r` Riemannian bundle over `M × N` for the product model is a `C^r` Riemannian bundle for
-  the Euclidean charts (`IsContMDiffRiemannianBundle.prodEuclideanChartedSpace`).
+* a $`C^r` vector bundle over $`M \times N` for the product model is a $`C^r` vector bundle for the
+  Euclidean charts ({forward}`ContMDiffVectorBundle.prodEuclideanChartedSpace`);
+* a section of a fibre bundle over $`M \times N` is $`C^r` for the Euclidean charts exactly when it
+  is $`C^r` for the product model
+  ({forward}`TauCeti.contMDiff_section_prodEuclideanChartedSpace_iff`), so a $`C^r` section for the
+  product model is one for the Euclidean charts
+  ({forward}`ContMDiffSection.prodEuclideanChartedSpace`);
+* a $`C^r` Riemannian bundle over $`M \times N` for the product model is a $`C^r` Riemannian bundle
+  for the Euclidean charts ({forward}`IsContMDiffRiemannianBundle.prodEuclideanChartedSpace`).
 
-In particular the complex external tensor product `V ⊠ W` of `C^r` complex vector bundles over
-real manifolds `M` and `N`, modelled on `ℝⁿ` and `ℝᵐ`, is a `C^r` vector bundle over `M × N` for
-the Euclidean charts
-(`ContMDiffVectorBundle.externalTensor_restrictScalars_prodEuclideanChartedSpace`), and if the
-Hermitian metrics of `V` and `W` are `C^r`, so is the tensor product Hermitian metric of `V ⊠ W`
-for the Euclidean charts
-(`IsContMDiffRiemannianBundle.externalTensor_rclikeToReal_prodEuclideanChartedSpace`).
-This is the bundle on which the external product of two elliptic operators acts.
+In particular the complex external tensor product $`V \boxtimes W` of $`C^r` complex vector bundles
+over real manifolds $`M` and $`N`, modelled on $`\mathbb{R}^n` and $`\mathbb{R}^m`, is a $`C^r`
+vector bundle over $`M \times N` for the Euclidean charts
+({forward}`ContMDiffVectorBundle.externalTensor_restrictScalars_prodEuclideanChartedSpace`), and if
+the Hermitian metrics of $`V` and $`W` are $`C^r`, so is the tensor product Hermitian metric of
+$`V \boxtimes W` for the Euclidean charts
+({forward}`IsContMDiffRiemannianBundle.externalTensor_rclikeToReal_prodEuclideanChartedSpace`). This
+is the bundle on which the external product of two elliptic operators acts.
 
 All of these are the general change of model along a diffeomorphism of models
-(`ContMDiffVectorBundle.chartedSpaceComp`, `Diffeomorph.contMDiff_section_chartedSpaceComp_iff`,
-`IsContMDiffRiemannianBundle.chartedSpaceComp`), applied to
-`TauCeti.finAddEquivProdSymmDiffeomorph`.
+({name}`ContMDiffVectorBundle.chartedSpaceComp`,
+{name}`Diffeomorph.contMDiff_section_chartedSpaceComp_iff`,
+{name}`IsContMDiffRiemannianBundle.chartedSpaceComp`), applied to
+{name}`TauCeti.finAddEquivProdSymmDiffeomorph`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
-  (the external product of elliptic operators on `V ⊠ W` over `M × N`).
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
+  (the external product of elliptic operators on $`V \boxtimes W` over $`M \times N`).
 -/
 
 public section
@@ -64,8 +72,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M × N →
   [∀ x, AddCommGroup (V x)] [∀ x, Module 𝕜 (V x)] [∀ x, TopologicalSpace (V x)]
   [TopologicalSpace (TotalSpace F V)] [FiberBundle F V] [VectorBundle 𝕜 F V]
 
-/-- A `C^r` vector bundle over `M × N` for the product model `𝕜ⁿ × 𝕜ᵐ` is a `C^r` vector bundle for
-the Euclidean charts `TauCeti.prodEuclideanChartedSpace` on `𝕜ⁿ⁺ᵐ`. -/
+/-- A $`C^r` vector bundle over $`M \times N` for the product model
+$`\mathbb{k}^n \times \mathbb{k}^m` is a $`C^r` vector bundle for the Euclidean charts
+{name}`TauCeti.prodEuclideanChartedSpace` on $`\mathbb{k}^{n+m}`. -/
 theorem ContMDiffVectorBundle.prodEuclideanChartedSpace
     [ContMDiffVectorBundle r F V
       (𝓘(𝕜, EuclideanSpace 𝕜 (Fin n)).prod 𝓘(𝕜, EuclideanSpace 𝕜 (Fin m)))] :
@@ -82,8 +91,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M × N →
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
   {s : ∀ x, V x}
 
-/-- A section of a fibre bundle over `M × N` is `C^r` at a point for the Euclidean charts
-`TauCeti.prodEuclideanChartedSpace` exactly when it is `C^r` there for the product model. -/
+/-- A section of a fibre bundle over $`M \times N` is $`C^r` at a point for the Euclidean charts
+{name}`TauCeti.prodEuclideanChartedSpace` exactly when it is $`C^r` there for the product model. -/
 theorem contMDiffAt_section_prodEuclideanChartedSpace_iff {x₀ : M × N} :
     (letI := TauCeti.prodEuclideanChartedSpace (𝕜 := 𝕜) (n := n) (m := m) (M := M) (N := N)
      ContMDiffAt 𝓘(𝕜, EuclideanSpace 𝕜 (Fin (n + m)))
@@ -95,8 +104,8 @@ theorem contMDiffAt_section_prodEuclideanChartedSpace_iff {x₀ : M × N} :
   rw [prodEuclideanChartedSpace_eq_chartedSpaceComp r]
   exact (finAddEquivProdSymmDiffeomorph r).contMDiffAt_section_chartedSpaceComp_iff
 
-/-- A section of a fibre bundle over `M × N` is `C^r` for the Euclidean charts
-`TauCeti.prodEuclideanChartedSpace` exactly when it is `C^r` for the product model. -/
+/-- A section of a fibre bundle over $`M \times N` is $`C^r` for the Euclidean charts
+{name}`TauCeti.prodEuclideanChartedSpace` exactly when it is $`C^r` for the product model. -/
 theorem contMDiff_section_prodEuclideanChartedSpace_iff :
     (letI := TauCeti.prodEuclideanChartedSpace (𝕜 := 𝕜) (n := n) (m := m) (M := M) (N := N)
      ContMDiff 𝓘(𝕜, EuclideanSpace 𝕜 (Fin (n + m)))
@@ -114,9 +123,10 @@ namespace ContMDiffSection
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {V : M × N → Type*}
   [∀ x, TopologicalSpace (V x)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
 
-/-- A `C^r` section of a fibre bundle over `M × N` for the product model `𝕜ⁿ × 𝕜ᵐ`, read as a `C^r`
-section for the Euclidean charts `TauCeti.prodEuclideanChartedSpace` on `𝕜ⁿ⁺ᵐ`
-(`TauCeti.contMDiff_section_prodEuclideanChartedSpace_iff`). -/
+/-- A $`C^r` section of a fibre bundle over $`M \times N` for the product model
+$`\mathbb{k}^n \times \mathbb{k}^m`, read as a $`C^r` section for the Euclidean charts
+{name}`TauCeti.prodEuclideanChartedSpace` on $`\mathbb{k}^{n+m}`
+({name}`TauCeti.contMDiff_section_prodEuclideanChartedSpace_iff`). -/
 def prodEuclideanChartedSpace
     (σ : Cₛ^r⟮𝓘(𝕜, EuclideanSpace 𝕜 (Fin n)).prod 𝓘(𝕜, EuclideanSpace 𝕜 (Fin m)); F, V⟯) :
     letI := TauCeti.prodEuclideanChartedSpace (𝕜 := 𝕜) (n := n) (m := m) (M := M) (N := N)
@@ -143,8 +153,9 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [TopologicalSpace (TotalSpace G U)] [∀ x, NormedAddCommGroup (U x)]
   [∀ x, InnerProductSpace ℝ (U x)] [FiberBundle G U] [VectorBundle ℝ G U]
 
-/-- A `C^r` Riemannian bundle over `M × N` for the product model `ℝⁿ × ℝᵐ` is a `C^r` Riemannian
-bundle for the Euclidean charts `TauCeti.prodEuclideanChartedSpace` on `ℝⁿ⁺ᵐ`. -/
+/-- A $`C^r` Riemannian bundle over $`M \times N` for the product model
+$`\mathbb{R}^n \times \mathbb{R}^m` is a $`C^r` Riemannian bundle for the Euclidean charts
+{name}`TauCeti.prodEuclideanChartedSpace` on $`\mathbb{R}^{n+m}`. -/
 theorem IsContMDiffRiemannianBundle.prodEuclideanChartedSpace
     [IsContMDiffRiemannianBundle
       (𝓘(ℝ, EuclideanSpace ℝ (Fin n)).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) r G U] :
@@ -170,11 +181,12 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [∀ y, TopologicalSpace (W y)] [TopologicalSpace (TotalSpace G W)] [FiberBundle G W]
   [VectorBundle ℂ G W]
 
-/-- **The complex external tensor product over a product read in Euclidean charts.** For
-finite-rank complex vector bundles `V` over `M` and `W` over `N`, modelled on `ℝⁿ` and `ℝᵐ`, whose
-underlying real bundles are `C^r`, the complex external tensor product `V ⊠ W`, with its real
-structure obtained by restricting scalars, is a `C^r` vector bundle over `M × N` for the Euclidean
-charts `TauCeti.prodEuclideanChartedSpace` on `ℝⁿ⁺ᵐ`. -/
+/-- *The complex external tensor product over a product read in Euclidean charts.* For finite-rank
+complex vector bundles {lean}`V` over {lean}`M` and {lean}`W` over {lean}`N`, modelled on
+$`\mathbb{R}^n` and $`\mathbb{R}^m`, whose underlying real bundles are $`C^r`, the complex external
+tensor product $`V \boxtimes W`, with its real structure obtained by restricting scalars, is a
+$`C^r` vector bundle over $`M \times N` for the Euclidean charts
+{name}`TauCeti.prodEuclideanChartedSpace` on $`\mathbb{R}^{n+m}`. -/
 theorem ContMDiffVectorBundle.externalTensor_restrictScalars_prodEuclideanChartedSpace
     [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] [∀ y, Module ℝ (W y)] [VectorBundle ℝ G W]
     [ContMDiffVectorBundle r F V 𝓘(ℝ, EuclideanSpace ℝ (Fin n))]
@@ -208,12 +220,12 @@ variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
   [VectorBundle ℝ G W] [VectorBundle ℂ G W]
   [ContMDiffVectorBundle r G W 𝓘(ℝ, EuclideanSpace ℝ (Fin m))]
 
-/-- **The Hermitian metric of a complex external tensor product in Euclidean charts.** If the
-Hermitian metrics of complex bundles `V` over `M` and `W` over `N`, modelled on `ℝⁿ` and `ℝᵐ`, are
-`C^r`, in the sense that their real parts are `C^r` Riemannian metrics, then so is the tensor
-product metric of the complex external tensor product `V ⊠ W` over `M × N`, with its real
-structure obtained by restricting scalars, for the Euclidean charts
-`TauCeti.prodEuclideanChartedSpace` on `ℝⁿ⁺ᵐ`. -/
+/-- *The Hermitian metric of a complex external tensor product in Euclidean charts.* If the
+Hermitian metrics of complex bundles {lean}`V` over {lean}`M` and {lean}`W` over {lean}`N`, modelled
+on $`\mathbb{R}^n` and $`\mathbb{R}^m`, are $`C^r`, in the sense that their real parts are $`C^r`
+Riemannian metrics, then so is the tensor product metric of the complex external tensor product
+$`V \boxtimes W` over $`M \times N`, with its real structure obtained by restricting scalars, for
+the Euclidean charts {name}`TauCeti.prodEuclideanChartedSpace` on $`\mathbb{R}^{n+m}`. -/
 theorem IsContMDiffRiemannianBundle.externalTensor_rclikeToReal_prodEuclideanChartedSpace
     (hV : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (V x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) r F V)

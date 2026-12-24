@@ -8,32 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
 public import TauCeti.Geometry.Manifold.PartitionOfUnity.Square
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square chart partitions of vector bundles
 
-A **square chart partition** (`TauCeti.SquareChartPartition`) of a smooth real vector bundle
-`V → M` consists of finitely many chart data `ContMDiffSection.ChartTestData` (a chart `cᵢ` of `M`
-and a bundle frame `tᵢ` over its source) whose charts have smooth inverses, and smooth cutoffs `χᵢ`
-with compact supports inside the chart sources such that `∑ᵢ χᵢ² = 1`. These are the data through
-which functionals on bundle tests are localized into function spaces on the model space, for
-instance the Sobolev spaces of
-`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BesselPotential`. On a compact boundaryless
-manifold one always exists (`TauCeti.exists_squareChartPartition`).
+A *square chart partition* ({forward}`TauCeti.SquareChartPartition`) of a smooth real vector bundle
+$`V \to M` consists of finitely many chart data {name}`ContMDiffSection.ChartTestData` (a chart
+$`c_i` of $`M` and a bundle frame $`t_i` over its source) whose charts have smooth inverses, and
+smooth cutoffs $`\chi_i` with compact supports inside the chart sources such that
+$`\sum_i \chi_i^2 = 1`. These are the data through which functionals on bundle tests are localized
+into function spaces on the model space, for instance the Sobolev spaces of
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.BesselPotential`. On a compact
+boundaryless manifold one always exists ({forward}`TauCeti.exists_squareChartPartition`).
 
-Read in the `i`-th chart, the `i`-th cutoff is the complex test function `y ↦ χᵢ (cᵢ⁻¹ y)` on the
-chart target (`TauCeti.SquareChartPartition.chartCutoff`), supported in the compact image
-`TauCeti.SquareChartPartition.chartSupport` of `tsupport χᵢ`.
+Read in the $`i`-th chart, the $`i`-th cutoff is the complex test function
+$`y \mapsto \chi_i(c_i^{-1}(y))` on the chart target
+({forward}`TauCeti.SquareChartPartition.chartCutoff`), supported in the compact image
+{forward}`TauCeti.SquareChartPartition.chartSupport` of $`\operatorname{tsupport}(\chi_i)`.
 
 ## Main declarations
 
-* `TauCeti.SquareChartPartition`: finite chart data and a square partition of unity.
-* `TauCeti.exists_squareChartPartition`: existence on compact boundaryless manifolds.
-* `TauCeti.SquareChartPartition.ofIsSubordinate`: the square chart partition built from a finite
-  bundle atlas, a partition of unity subordinate to its chart domains, and chart data whose sources
-  contain those domains.
-* `TauCeti.SquareChartPartition.chartSupport`, `TauCeti.SquareChartPartition.chartCutoff`: the
-  cutoffs read in the charts.
+* {forward}`TauCeti.SquareChartPartition`: finite chart data and a square partition of unity.
+* {forward}`TauCeti.exists_squareChartPartition`: existence on compact boundaryless manifolds.
+* {forward}`TauCeti.SquareChartPartition.ofIsSubordinate`: the square chart partition built from a
+  finite bundle atlas, a partition of unity subordinate to its chart domains, and chart data whose
+  sources contain those domains.
+* {forward}`TauCeti.SquareChartPartition.chartSupport`,
+  {forward}`TauCeti.SquareChartPartition.chartCutoff`: the cutoffs read in the charts.
 -/
 
 public section
@@ -55,13 +59,13 @@ variable {ι : Type*} [Fintype ι]
   [FiberBundle F V]
 
 variable (ι I F V) in
-/-- A **square chart partition** of a vector bundle `V → M`: finitely many chart data (a chart `cᵢ`
-of `M` and a bundle frame `tᵢ` over its source) whose charts have smooth inverses, and smooth
-cutoffs `χᵢ` with compact closed supports inside the chart sources whose squares sum to one,
-`∑ᵢ χᵢ² = 1`. These are the data with which functionals on bundle tests are localized into
-function spaces on the model space. -/
+/-- A *square chart partition* of a vector bundle $`V \to M`: finitely many chart data (a chart
+$`c_i` of {lean}`M` and a bundle frame $`t_i` over its source) whose charts have smooth inverses,
+and smooth cutoffs $`\chi_i` with compact closed supports inside the chart sources whose squares sum
+to one, $`\sum_i \chi_i^2 = 1`. These are the data with which functionals on bundle tests are
+localized into function spaces on the model space. -/
 structure SquareChartPartition where
-  /-- The chart and the bundle frame of the `i`-th piece. -/
+  /-- The chart and the bundle frame of the $`i`-th piece. -/
   chartData : ι → ChartTestData I F V ⊤
   /-- The charts have smooth inverses on their targets. -/
   contMDiffOn_chart_symm : ∀ i, ContMDiffOn 𝓘(ℝ, E) I ∞ (chartData i).chart.symm
@@ -70,7 +74,7 @@ structure SquareChartPartition where
   cutoff : ι → C^∞⟮I, M; ℝ⟯
   /-- The cutoffs have compact closed supports. -/
   isCompact_tsupport_cutoff : ∀ i, IsCompact (tsupport (cutoff i))
-  /-- The closed support of the `i`-th cutoff lies in the `i`-th chart source. -/
+  /-- The closed support of the {lean}`i`-th cutoff lies in the {lean}`i`-th chart source. -/
   tsupport_cutoff_subset : ∀ i, tsupport (cutoff i) ⊆ (chartData i).chart.source
   /-- The squares of the cutoffs sum to one. -/
   sum_sq_cutoff : ∀ x, ∑ i, cutoff i x ^ 2 = 1
@@ -81,8 +85,8 @@ variable (A : SquareChartPartition ι I F V)
 
 /-! ### The cutoffs read in the charts -/
 
-/-- The image of the closed support of the `i`-th cutoff in the `i`-th chart, a compact subset of
-the chart target. -/
+/-- The image of the closed support of the {lean}`i`-th cutoff in the {lean}`i`-th chart, a compact
+subset of the chart target. -/
 def chartSupport (i : ι) : Compacts E :=
   ⟨(A.chartData i).chart '' tsupport (A.cutoff i),
     (A.isCompact_tsupport_cutoff i).image_of_continuousOn
@@ -101,13 +105,13 @@ theorem mapsTo_chartSupport (i : ι) :
     MapsTo (A.chartData i).chart (tsupport (A.cutoff i)) (A.chartSupport i) :=
   mapsTo_image _ _
 
-/-- Outside the chart image of its support, the `i`-th cutoff read in the chart vanishes. -/
+/-- Outside the chart image of its support, the {lean}`i`-th cutoff read in the chart vanishes. -/
 private theorem cutoff_symm_eq_zero {i : ι} {y : E} (hy : y ∈ (A.chartData i).chart.target)
     (hyL : y ∉ (A.chartSupport i : Set E)) : A.cutoff i ((A.chartData i).chart.symm y) = 0 :=
   image_eq_zero_of_notMem_tsupport fun h ↦ hyL ⟨_, h, (A.chartData i).chart.right_inv hy⟩
 
 open scoped Classical in
-/-- The values of the `i`-th cutoff read in the `i`-th chart, extended by zero. -/
+/-- The values of the {lean}`i`-th cutoff read in the {lean}`i`-th chart, extended by zero. -/
 private def chartCutoffFun (i : ι) (y : E) : ℂ :=
   if y ∈ (A.chartData i).chart.target then (A.cutoff i ((A.chartData i).chart.symm y) : ℂ) else 0
 
@@ -139,8 +143,8 @@ private theorem tsupport_chartCutoffFun_subset (i : ι) :
   closure_minimal (fun _ hy ↦ by_contra fun h ↦ hy (A.chartCutoffFun_eq_zero h))
     (A.chartSupport i).isCompact.isClosed
 
-/-- The `i`-th cutoff read in the `i`-th chart: the complex test function `y ↦ χᵢ (cᵢ⁻¹ y)` on the
-chart target. -/
+/-- The {lean}`i`-th cutoff read in the {lean}`i`-th chart: the complex test function
+$`y \mapsto \chi_i(c_i^{-1}(y))` on the chart target. -/
 def chartCutoff (i : ι) :
     𝓓(⟨(A.chartData i).chart.target, (A.chartData i).chart.open_target⟩, ℂ) :=
   ⟨A.chartCutoffFun i, A.contDiff_chartCutoffFun i,
@@ -157,7 +161,8 @@ theorem chartCutoff_apply_of_notMem {i : ι} {y : E} (hy : y ∉ (A.chartData i)
   rw [chartCutoff, TestFunction.coe_mk]
   simp [chartCutoffFun, hy]
 
-/-- The `i`-th cutoff read in the `i`-th chart is supported in `chartSupport i`. -/
+/-- The {lean}`i`-th cutoff read in the {lean}`i`-th chart is supported in {lean}`A.chartSupport i`.
+-/
 theorem tsupport_chartCutoff_subset (i : ι) :
     tsupport (A.chartCutoff i) ⊆ A.chartSupport i :=
   A.tsupport_chartCutoffFun_subset i
@@ -176,7 +181,7 @@ variable {F' : Type*} [TopologicalSpace F'] {V' : M → Type*} [TopologicalSpace
   (hsrc : ∀ i, B.dom i ⊆ (chartData i).chart.source)
 
 /-- The square chart partition with the given chart data whose cutoffs are the normalized square
-roots `SmoothPartitionOfUnity.sqrtNormalized` of a smooth partition of unity subordinate to
+roots {name}`SmoothPartitionOfUnity.sqrtNormalized` of a smooth partition of unity subordinate to
 the chart domains of a finite bundle atlas, when each chart domain lies in the corresponding chart
 source. -/
 def SquareChartPartition.ofIsSubordinate : SquareChartPartition (Fin B.n) I F V where
@@ -202,9 +207,9 @@ theorem SquareChartPartition.ofIsSubordinate_cutoff :
 
 end OfIsSubordinate
 
-/-- **Square chart partitions exist on compact manifolds.** On a compact boundaryless manifold
+/-- *Square chart partitions exist on compact manifolds.* On a compact boundaryless manifold
 with finite-dimensional model, every smooth vector bundle has a square chart partition indexed by
-`Fin n` for some `n`. -/
+{forward_lean}`Fin n` for some $`n`. -/
 theorem exists_squareChartPartition [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace M]
     [T2Space M] [IsManifold I ∞ M] :
     ∃ n : ℕ, Nonempty (SquareChartPartition (Fin n) I F V) := by

@@ -11,64 +11,79 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SecondC
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian of a connection
 
-Let `∇` be a connection on a vector bundle `V` over a Riemannian manifold `M`, and `∇ᵀ` a
-connection on the tangent bundle. The **rough Laplacian** (or connection Laplacian, Bochner
-Laplacian) of a smooth section `σ` is the negative metric trace of its second covariant
-derivative,
+Let $`\nabla` be a connection on a vector bundle $`V` over a Riemannian manifold $`M`, and
+$`\nabla^{T}` a connection on the tangent bundle. The *rough Laplacian* (or connection Laplacian,
+Bochner Laplacian) of a smooth section $`\sigma` is the negative metric trace of its second
+covariant derivative,
 
-`∇*∇ σ = -tr_g ∇²σ = -∑ᵢ ∇²σ(eᵢ, eᵢ)`,
+$`\nabla^*\nabla \sigma = -\operatorname{tr}_g \nabla^2\sigma = -\sum_i \nabla^2\sigma(e_i, e_i)`,
 
-for any orthonormal basis `eᵢ` of the tangent space. Its principal symbol is `-|ξ|²_g` times
-the identity in the geometric convention, equivalently `|ξ|²_g` in the Fourier convention: this
+for any orthonormal basis $`e_i` of the tangent space. Its principal symbol is $`-|\xi|^2_g` times
+the identity in the geometric convention, equivalently $`|\xi|^2_g` in the Fourier convention: this
 file computes the double commutator with multiplication by functions,
 
-`[[∇*∇, f], g] σ = ∇*∇(f g σ) - f ∇*∇(g σ) - g ∇*∇(f σ) + f g ∇*∇ σ = -2 ⟪grad f, grad g⟫ σ`,
+$`[[\nabla^*\nabla, f], g] \sigma = \nabla^*\nabla(f g \sigma) - f \nabla^*\nabla(g \sigma) - g \nabla^*\nabla(f \sigma) + f g \nabla^*\nabla \sigma = -2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle \sigma`,
 
-so `(1/2!) [[∇*∇, f], f] = -|df|²_g`. When `∇ᵀ` is the Levi-Civita connection, it also proves
-the Leibniz rule `∇*∇(f σ) = f ∇*∇ σ - 2 ∇_{grad f} σ - (Δ f) σ`, where `Δ = div ∘ grad` is
-`TauCeti.Manifold.laplaceBeltrami`. For the canonical flat connection on the trivial line bundle
-this gives `∇*∇ f = -Δ f`. A section whose covariant derivative has rank one,
-`∇_v σ = ⟪B, v⟫ τ` for a vector field `B` and a section `τ`, has
-`∇*∇ σ = -(div B) τ - ∇_B τ`; this computes the rough Laplacian on a line with a unitary frame,
-where the connection is `d + i b` for a real one-form `b`.
+so $`\frac{1}{2!} [[\nabla^*\nabla, f], f] = -|df|^2_g`. When $`\nabla^{T}` is the Levi-Civita
+connection, it also proves the Leibniz rule
+$`\nabla^*\nabla(f \sigma) = f \nabla^*\nabla \sigma - 2 \nabla_{\operatorname{grad} f} \sigma - (\Delta f) \sigma`,
+where $`\Delta = \operatorname{div} \circ \operatorname{grad}` is
+{name}`TauCeti.Manifold.laplaceBeltrami`. For the canonical flat connection on the trivial line
+bundle this gives $`\nabla\cdot\nabla f = -\Delta(f)`. A section whose covariant derivative has rank
+one, $`\nabla_v \sigma = \langle B, v \rangle \tau` for a vector field $`B` and a section $`\tau`,
+has $`\nabla^*\nabla \sigma = -(\operatorname{div} B) \tau - \nabla_B \tau`; this computes the rough
+Laplacian on a line with a unitary frame, where the connection is $`d + i b` for a real one-form
+$`b`.
 
-The trace is the metric trace `LinearMap.BilinMap.metricTrace` of the vector-valued bilinear map
-`∇²σ`, its contraction against the canonical covariant tensor, so the definition involves no choice
-of basis.
+The trace is the metric trace {name}`LinearMap.BilinMap.metricTrace` of the vector-valued bilinear
+map $`\nabla^2\sigma`, its contraction against the canonical covariant tensor, so the definition
+involves no choice of basis.
 
 ## Main definitions and results
 
-* `CovariantDerivative.roughLaplacian`: the rough Laplacian `∇*∇ σ` at a point.
-* `CovariantDerivative.roughLaplacian_def`: it is the negative metric trace of `∇²σ`.
-* `CovariantDerivative.roughLaplacian_eq_sum`: its value in an orthonormal basis.
-* `CovariantDerivative.roughLaplacian_eq_zero_of_apply_eq_zero`: parallel sections have zero rough
-  Laplacian.
-* `CovariantDerivative.roughLaplacian_smul_smul_sub`: the double commutator of `∇*∇` with
-  multiplication by two functions is `-2 ⟪grad f, grad g⟫ σ`.
-* `CovariantDerivative.roughLaplacian_smul`: the Leibniz rule for the rough Laplacian of the
-  Levi-Civita second covariant derivative.
-* `CovariantDerivative.roughLaplacian_sub_smul_of_parallel`: subtracting `f • G` for parallel `G`
-  adds `(Δ f) • G` to the positive rough Laplacian.
-* `CovariantDerivative.roughLaplacian_eq_neg_divergence_smul_sub_of_apply_eq_inner_smul`: if
-  `∇σ = ⟪B, ·⟫ ⊗ τ`, then `∇*∇ σ = -(div B) τ - ∇_B τ`.
-* `CovariantDerivative.roughLaplacian_eq_of_apply_eq_inner_smul`: for smooth sections rotated into
-  each other along a vector field `Y`, `∇σ = ⟪Y, ·⟫ τ` and `∇τ = -⟪Y, ·⟫ σ`, the rough Laplacian is
-  `∇*∇ σ = ‖Y‖² σ - (div Y) τ`.
-* `CovariantDerivative.roughLaplacian_trivial`: on the trivial line bundle, `∇*∇ f = -Δ f`.
-* `CovariantDerivative.roughLaplacian_eq_neg_laplaceBeltrami_sub_add`: the rough Laplacian of a
-  smooth connection `∇` on the trivial line, `∇*∇ f = -Δ f - 2 ω(grad f) + f ∇*∇ 1` for `ω = ∇ 1`.
-* `CovariantDerivative.roughLaplacian_trivialAddInner`: the rough Laplacian of the connection
-  `d + ⟪Y, ·⟫`, `∇*∇ f = -Δ f - 2 df(Y) - (div Y + ‖Y‖²) f`.
+* {forward}`CovariantDerivative.roughLaplacian`: the rough Laplacian $`\nabla\cdot\nabla \sigma` at
+  a point.
+* {forward}`CovariantDerivative.roughLaplacian_def`: it is the negative metric trace of
+  $`\nabla^2\sigma`.
+* {forward}`CovariantDerivative.roughLaplacian_eq_sum`: its value in an orthonormal basis.
+* {forward}`CovariantDerivative.roughLaplacian_eq_zero_of_apply_eq_zero`: parallel sections have
+  zero rough Laplacian.
+* {forward}`CovariantDerivative.roughLaplacian_smul_smul_sub`: the double commutator of
+  $`\nabla^*\nabla` with multiplication by two functions is
+  $`-2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle \sigma`.
+* {forward}`CovariantDerivative.roughLaplacian_smul`: the Leibniz rule for the rough Laplacian of
+  the Levi-Civita second covariant derivative.
+* {forward}`CovariantDerivative.roughLaplacian_sub_smul_of_parallel`: subtracting $`f \cdot G` for
+  parallel $`G` adds $`(\Delta f) \cdot G` to the positive rough Laplacian.
+* {forward}`CovariantDerivative.roughLaplacian_eq_neg_divergence_smul_sub_of_apply_eq_inner_smul`:
+  if $`\nabla\sigma = \langle B, \cdot \rangle \otimes \tau`, then
+  $`\nabla^*\nabla \sigma = -(\operatorname{div} B) \tau - \nabla_B \tau`.
+* {forward}`CovariantDerivative.roughLaplacian_eq_of_apply_eq_inner_smul`: for smooth sections
+  rotated into each other along a vector field $`Y`, $`\nabla\sigma = \langle Y, \cdot \rangle \tau`
+  and $`\nabla\tau = -\langle Y, \cdot \rangle \sigma`, the rough Laplacian is
+  $`\nabla^*\nabla \sigma = \|Y\|^2 \sigma - (\operatorname{div} Y) \tau`.
+* {forward}`CovariantDerivative.roughLaplacian_trivial`: on the trivial line bundle,
+  $`\nabla\cdot\nabla f = -\Delta(f)`.
+* {forward}`CovariantDerivative.roughLaplacian_eq_neg_laplaceBeltrami_sub_add`: the rough Laplacian
+  of a smooth connection $`\nabla` on the trivial line,
+  $`\nabla^*\nabla f = -\Delta f - 2 \omega(\operatorname{grad} f) + f \nabla^*\nabla 1` for
+  $`\omega = \nabla 1`.
+* {forward}`CovariantDerivative.roughLaplacian_trivialAddInner`: the rough Laplacian of the
+  connection $`d + \langle Y, \cdot \rangle`,
+  $`\nabla^*\nabla f = -\Delta f - 2 df(Y) - (\operatorname{div} Y + \|Y\|^2) f`.
 
 ## References
 
-* P. Gilkey, *The spectral geometry of operators of Dirac and Laplace type*, §2 (the rough
+* P. Gilkey, _The spectral geometry of operators of Dirac and Laplace type_, §2 (the rough
   Laplacian and operators of Laplace type).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 4
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 4
   (the second covariant derivative and traces).
 -/
 
@@ -96,10 +111,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-/-- The **rough Laplacian** `∇*∇ σ = -tr_g ∇²σ` of a section `σ` at `x`: the negative metric
-trace of the second covariant derivative of `σ` for the connections `∇` on `V` and `∇ᵀ` on the
-tangent bundle. In an orthonormal basis it is `-∑ᵢ ∇²σ(eᵢ, eᵢ)` (`roughLaplacian_eq_sum`). It is
-zero when `σ` is not smooth. -/
+/-- The *rough Laplacian* $`\nabla^*\nabla \sigma = -\operatorname{tr}_g \nabla^2\sigma` of a
+section {lean}`σ` at {lean}`x`: the negative metric trace of the second covariant derivative of
+{lean}`σ` for the connections $`\nabla` on {lean}`V` and $`\nabla^{T}` on the tangent bundle. In an
+orthonormal basis it is $`-\sum_i \nabla^2\sigma(e_i, e_i)` ({forward}`roughLaplacian_eq_sum`). It
+is zero when {lean}`σ` is not smooth. -/
 def roughLaplacian (σ : Π y : M, V y) (x : M) : V x :=
   -LinearMap.BilinMap.metricTrace (cov.secondCovariantDerivative covT σ x)
 
@@ -117,7 +133,8 @@ theorem roughLaplacian_congr (cov' : _root_.CovariantDerivative I F V)
   funext x
   rw [roughLaplacian_def, roughLaplacian_def, secondCovariantDerivative_congr cov covT cov' h]
 
-/-- The rough Laplacian in an orthonormal basis: `∇*∇ σ = -∑ᵢ ∇²σ(eᵢ, eᵢ)`. -/
+/-- The rough Laplacian in an orthonormal basis:
+$`\nabla^*\nabla \sigma = -\sum_i \nabla^2\sigma(e_i, e_i)`. -/
 theorem roughLaplacian_eq_sum (σ : Π y : M, V y) (x : M) {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ (TangentSpace I x)) :
     cov.roughLaplacian covT σ x = -∑ i, cov.secondCovariantDerivative covT σ x (b i) (b i) := by
@@ -166,7 +183,8 @@ theorem roughLaplacian_sub {τ : Π y : M, V y} (hσ : CMDiff ∞ (T% σ)) (hτ 
   rw [sub_eq_add_neg, roughLaplacian_add cov covT hσ hτ' x, roughLaplacian_neg cov covT x,
     sub_eq_add_neg]
 
-/-- The rough Laplacian of a smooth parallel section is zero: `∇σ = 0` implies `∇*∇ σ = 0`. -/
+/-- The rough Laplacian of a smooth parallel section is zero: $`\nabla\sigma = 0` implies
+$`\nabla\cdot\nabla \sigma = 0`. -/
 theorem roughLaplacian_eq_zero_of_apply_eq_zero (hσ : CMDiff ∞ (T% σ)) (h : cov σ = 0) :
     cov.roughLaplacian covT σ = 0 := by
   funext x
@@ -177,10 +195,12 @@ theorem roughLaplacian_eq_zero_of_apply_eq_zero (hσ : CMDiff ∞ (T% σ)) (h : 
   rw [← hWx, cov.secondCovariantDerivative_apply covT hσ x hW, hW0]
   simp [h]
 
-/-- **The principal symbol of the rough Laplacian.** For smooth functions `f`, `g` and a smooth
-section `σ`, the double commutator of `∇*∇` with multiplication by `f` and `g` is
-`∇*∇(f g σ) - f ∇*∇(g σ) - g ∇*∇(f σ) + f g ∇*∇ σ = -2 ⟪grad f, grad g⟫ σ`.
-This computes the geometric principal symbol of `∇*∇` as `-|ξ|²_g` times the identity. -/
+/-- *The principal symbol of the rough Laplacian.* For smooth functions {lean}`f`, {lean}`g` and a
+smooth section {lean}`σ`, the double commutator of $`\nabla^*\nabla` with multiplication by
+{lean}`f` and {lean}`g` is
+$`\nabla^*\nabla(f g \sigma) - f \nabla^*\nabla(g \sigma) - g \nabla^*\nabla(f \sigma) + f g \nabla^*\nabla \sigma = -2 \langle \operatorname{grad} f, \operatorname{grad} g \rangle \sigma`.
+This computes the geometric principal symbol of $`\nabla^*\nabla` as $`-|\xi|^2_g` times the
+identity. -/
 theorem roughLaplacian_smul_smul_sub (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hg : ContMDiff I 𝓘(ℝ) ∞ g)
     (hσ : CMDiff ∞ (T% σ)) (x : M) :
     cov.roughLaplacian covT (f • g • σ) x - f x • cov.roughLaplacian covT (g • σ) x -
@@ -208,9 +228,9 @@ theorem roughLaplacian_smul_smul_sub (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hg : Co
     _ = _ := by
         rw [← Finset.sum_smul, ← Finset.mul_sum, hsum, neg_smul]
 
-/-- The diagonal case of `roughLaplacian_smul_smul_sub`:
-`∇*∇(f² σ) - 2 f ∇*∇(f σ) + f² ∇*∇ σ = -2 |grad f|² σ`, so that
-`(1/2!) [[∇*∇, f], f] = -|df|²_g`. -/
+/-- The diagonal case of {name}`roughLaplacian_smul_smul_sub`:
+$`\nabla^*\nabla(f^2 \sigma) - 2 f \nabla^*\nabla(f \sigma) + f^2 \nabla^*\nabla \sigma = -2 |\operatorname{grad} f|^2 \sigma`,
+so that $`\frac{1}{2!} [[\nabla^*\nabla, f], f] = -|df|^2_g`. -/
 theorem roughLaplacian_smul_smul_sub_self (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hσ : CMDiff ∞ (T% σ))
     (x : M) :
     cov.roughLaplacian covT (f • f • σ) x - (2 * f x) • cov.roughLaplacian covT (f • σ) x +
@@ -241,9 +261,10 @@ theorem roughLaplacian_eq_roughLaplacian_leviCivitaConnection
     rw [roughLaplacian_def, roughLaplacian_def, hS]
   · simp [hσ]
 
-/-- **Leibniz rule for the rough Laplacian.** With the Levi-Civita connection on the tangent
-bundle, `∇*∇(f σ) = f ∇*∇ σ - 2 ∇_{grad f} σ - (Δ f) σ` for a smooth function `f` and a smooth
-section `σ`, where `Δ = div ∘ grad` is the Laplace–Beltrami operator. -/
+/-- *Leibniz rule for the rough Laplacian.* With the Levi-Civita connection on the tangent bundle,
+$`\nabla^*\nabla(f \sigma) = f \nabla^*\nabla \sigma - 2 \nabla_{\operatorname{grad} f} \sigma - (\Delta f) \sigma`
+for a smooth function {lean}`f` and a smooth section {lean}`σ`, where
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` is the Laplace–Beltrami operator. -/
 theorem roughLaplacian_smul (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hσ : CMDiff ∞ (T% σ)) (x : M) :
     cov.roughLaplacian (leviCivitaConnection I M) (f • σ) x =
       f x • cov.roughLaplacian (leviCivitaConnection I M) σ x -
@@ -294,8 +315,10 @@ theorem roughLaplacian_sub_smul_of_parallel (hcov : covT.IsLeviCivitaConnection)
     cov.roughLaplacian_eq_zero_of_apply_eq_zero (leviCivitaConnection I M) hG hpar, hpar]
   simp only [Pi.zero_apply, zero_apply, smul_zero, sub_zero, zero_sub, sub_neg_eq_add]
 
-/-- If `∇_v σ = ⟪Y, v⟫ τ`, then, with the Levi-Civita connection on the tangent bundle, the
-diagonal second covariant derivative is `∇²σ(e, e) = ⟪∇_e Y, e⟫ τ + ⟪Y, e⟫ ∇_e τ`. -/
+/-- If $`\nabla_v \sigma = \langle Y, v \rangle \tau`, then, with the Levi-Civita connection on the
+tangent bundle, the diagonal second covariant derivative is
+$`\nabla^2\sigma(e, e) = \langle \nabla_e Y, e \rangle \tau + \langle Y, e \rangle \nabla_e \tau`.
+-/
 private theorem secondCovariantDerivative_apply_self_of_apply_eq_inner_smul
     (hσ : CMDiff ∞ (T% σ)) {τ : Π y : M, V y} {Y : Π y : M, TangentSpace I y} {x : M}
     (hτ : MDiffAt (T% τ) x) (hY : MDiffAt (T% Y) x)
@@ -319,10 +342,11 @@ private theorem secondCovariantDerivative_apply_self_of_apply_eq_inner_smul
   rw [hS, hLC]
   module
 
-/-- **The rough Laplacian of a section with a derivative of rank one.** With the Levi-Civita
-connection on the tangent bundle, if `∇_v σ = ⟪B, v⟫ τ` for every tangent vector `v`, where the
-vector field `B` and the section `τ` are differentiable at `x`, then
-`∇*∇ σ = -(div B) τ - ∇_B τ` at `x`. -/
+/-- *The rough Laplacian of a section with a derivative of rank one.* With the Levi-Civita
+connection on the tangent bundle, if $`\nabla_v \sigma = \langle B, v \rangle \tau` for every
+tangent vector $`v`, where the vector field {lean}`B` and the section {lean}`τ` are differentiable
+at {lean}`x`, then $`\nabla^*\nabla \sigma = -(\operatorname{div} B) \tau - \nabla_B \tau` at
+{lean}`x`. -/
 theorem roughLaplacian_eq_neg_divergence_smul_sub_of_apply_eq_inner_smul (hσ : CMDiff ∞ (T% σ))
     {B : Π y : M, TangentSpace I y} {τ : Π y : M, V y} {x : M} (hB : MDiffAt (T% B) x)
     (hτ : MDiffAt (T% τ) x) (h : ∀ y v, cov σ y v = ⟪B y, v⟫ • τ y) :
@@ -342,13 +366,14 @@ theorem roughLaplacian_eq_neg_divergence_smul_sub_of_apply_eq_inner_smul (hσ : 
   simp only [hterm, Finset.sum_add_distrib, ← Finset.sum_smul, hB', covT]
   module
 
-/-- **The rough Laplacian of a rotating pair of sections.** Let `σ` and `τ` be smooth sections
-which the connection rotates into each other along a vector field `Y`,
+/-- *The rough Laplacian of a rotating pair of sections.* Let {lean}`σ` and {lean}`τ` be smooth
+sections which the connection rotates into each other along a vector field {lean}`Y`,
 
-`∇_v σ = ⟪Y, v⟫ τ`,   `∇_v τ = -⟪Y, v⟫ σ`,
+$`\nabla_v \sigma = \langle Y, v \rangle \tau`,   $`\nabla_v \tau = -\langle Y, v \rangle \sigma`,
 
-as `u` and `J u` do on a complex line with the connection `d + i ⟪Y, ·⟫` in the frame `u`. Then,
-with the Levi-Civita connection on the tangent bundle, `∇*∇ σ = ‖Y‖² σ - (div Y) τ`. -/
+as $`u` and $`J u` do on a complex line with the connection $`d + i \langle Y, \cdot \rangle` in the
+frame $`u`. Then, with the Levi-Civita connection on the tangent bundle,
+$`\nabla^*\nabla \sigma = \|Y\|^2 \sigma - (\operatorname{div} Y) \tau`. -/
 theorem roughLaplacian_eq_of_apply_eq_inner_smul (hσ : CMDiff ∞ (T% σ))
     {τ : Π y : M, V y} {Y : Π y : M, TangentSpace I y} {x : M} (hτ : MDiffAt (T% τ) x)
     (hY : MDiffAt (T% Y) x)
@@ -359,9 +384,9 @@ theorem roughLaplacian_eq_of_apply_eq_inner_smul (hσ : CMDiff ∞ (T% σ))
     real_inner_self_eq_norm_sq]
   module
 
-/-- **The rough Laplacian of a function.** For the canonical flat connection on the trivial line
+/-- *The rough Laplacian of a function.* For the canonical flat connection on the trivial line
 bundle and the Levi-Civita connection on the tangent bundle, the rough Laplacian of a smooth
-function is minus its Laplace–Beltrami operator: `∇*∇ f = -Δ f`. -/
+function is minus its Laplace–Beltrami operator: $`\nabla\cdot\nabla f = -\Delta(f)`. -/
 theorem roughLaplacian_trivial (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) :
     (trivial (I := I) (M := M) ℝ).roughLaplacian (leviCivitaConnection I M) f x =
       -TauCeti.Manifold.laplaceBeltrami I f x := by
@@ -391,9 +416,10 @@ theorem roughLaplacian_trivial (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) :
   rw [h, roughLaplacian_def, hsecond, hpar]
   simp [one]
 
-/-- **The rough Laplacian on the trivial line.** For a smooth connection `∇` on the trivial line
-bundle with connection form `ω = ∇ 1`, and the Levi-Civita connection on the tangent bundle,
-`∇*∇ f = -Δ f - 2 ω(grad f) + f ∇*∇ 1` for every smooth function `f`. -/
+/-- *The rough Laplacian on the trivial line.* For a smooth connection $`\nabla` on the trivial line
+bundle with connection form $`\omega = \nabla 1`, and the Levi-Civita connection on the tangent
+bundle, $`\nabla^*\nabla f = -\Delta f - 2 \omega(\operatorname{grad} f) + f \nabla^*\nabla 1` for
+every smooth function {lean}`f`. -/
 theorem roughLaplacian_eq_neg_laplaceBeltrami_sub_add
     (cov : CovariantDerivative I ℝ (Bundle.Trivial M ℝ)) [ContMDiffCovariantDerivative cov ∞]
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) :
@@ -413,7 +439,8 @@ section TrivialAddInner
 
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- The rough Laplacian of the constant function `1` for `d + ⟪Y, ·⟫` is `-(div Y + ‖Y‖²)`. -/
+/-- The rough Laplacian of the constant function $`1` for $`d + \langle Y, \cdot \rangle` is
+$`-(\operatorname{div} Y + \|Y\|^2)`. -/
 theorem roughLaplacian_trivialAddInner_one (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (x : M) :
     (trivialAddInner (Y : Π x : M, TangentSpace I x)).roughLaplacian
@@ -430,8 +457,9 @@ theorem roughLaplacian_trivialAddInner_one (Y : Cₛ^∞⟮I; E, (TangentSpace I
   simp only [Pi.one_apply, smul_eq_mul, mul_one]
   ring
 
-/-- **The rough Laplacian of `d + ⟪Y, ·⟫`.** With the Levi-Civita connection on the tangent bundle,
-`∇*∇ f = -Δ f - 2 df(Y) - (div Y + ‖Y‖²) f` for every smooth function `f`. -/
+/-- *The rough Laplacian of $`d + \langle Y, \cdot \rangle`.* With the Levi-Civita connection on the
+tangent bundle, $`\nabla^*\nabla f = -\Delta f - 2 df(Y) - (\operatorname{div} Y + \|Y\|^2) f` for
+every smooth function {lean}`f`. -/
 theorem roughLaplacian_trivialAddInner (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (x : M) :
     (trivialAddInner (Y : Π x : M, TangentSpace I x)).roughLaplacian

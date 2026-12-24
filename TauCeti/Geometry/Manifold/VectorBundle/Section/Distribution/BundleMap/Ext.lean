@@ -9,36 +9,41 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Bundle
 import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributional sections are determined by their contractions
 
-Let `V → M` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
-boundaryless Lindelöf manifold. A smooth section `ε` of the dual bundle `V* = Hom(V, ℝ)` contracts a
-distributional section `T` of `V` to the scalar distribution `⟨T, ε⟩`
-(`TauCeti.BundleDistribution.mapCLM`). This file proves that a distributional section is determined
-by all these contractions (`TauCeti.BundleDistribution.eq_of_forall_mapCLM_eq`). Likewise a
-functional on the plain tests of `V`, without density factor, is determined by its values on the
-tests `φ s` for scalar tests `φ` and smooth sections `s` of `V`
-(`TauCeti.BundleTest.eq_of_forall_smulSectionCLM_eq`), that is by its contractions
-`φ ↦ T (φ s)` (`TauCeti.BundleTest.smulSectionDualCLM`).
+Let $`V \to M` be a smooth real vector bundle of finite rank over a finite-dimensional Hausdorff
+boundaryless Lindelöf manifold. A smooth section $`\varepsilon` of the dual bundle
+$`V^* = \operatorname{Hom}(V, \mathbb{R})` contracts a distributional section $`T` of $`V` to the
+scalar distribution $`\langle T, \varepsilon\rangle` ({name}`TauCeti.BundleDistribution.mapCLM`).
+This file proves that a distributional section is determined by all these contractions
+({forward}`TauCeti.BundleDistribution.eq_of_forall_mapCLM_eq`). Likewise a functional on the plain
+tests of $`V`, without density factor, is determined by its values on the tests $`\varphi s` for
+scalar tests $`\varphi` and smooth sections $`s` of $`V`
+({forward}`TauCeti.BundleTest.eq_of_forall_smulSectionCLM_eq`), that is by its contractions
+$`\varphi \mapsto T(\varphi s)` ({name}`TauCeti.BundleTest.smulSectionDualCLM`).
 
-Near each point, in a cut-off frame `eⱼ = ψ t⁻¹ bⱼ` with dual frame `εʲ = ψ bⱼ* ∘ t`, a dual-density
-test `τ` supported where `ψ = 1` is `∑ⱼ τ(eⱼ) εʲ`, so `T τ` is a sum of values of the contractions
-`⟨T, εʲ⟩`. Dually a test `τ` of `V` supported there is `∑ⱼ εʲ(τ) eⱼ`. Functionals agreeing on the
-tests supported in each member of an open cover are equal
-(`TauCeti.BundleTest.eq_of_forall_tsupport_subset`).
+Near each point, in a cut-off frame $`e_j = \psi t^{-1} b_j` with dual frame
+$`\varepsilon^j = \psi b_j^* \circ t`, a dual-density test $`\tau` supported where $`\psi = 1` is
+$`\sum_j \tau(e_j) \varepsilon^j`, so $`T \tau` is a sum of values of the contractions
+$`\langle T, \varepsilon^j\rangle`. Dually a test $`\tau` of $`V` supported there is
+$`\sum_j \varepsilon^j(\tau) e_j`. Functionals agreeing on the tests supported in each member of an
+open cover are equal ({name}`TauCeti.BundleTest.eq_of_forall_tsupport_subset`).
 
 ## Main declarations
 
-* `TauCeti.BundleDistribution.eq_of_forall_mapCLM_eq`: a distributional section of `V` is
-  determined by its contractions with the smooth sections of `V*`.
-* `TauCeti.BundleTest.eq_of_forall_smulSectionCLM_eq`: a functional on the tests of `V` is
-  determined by its values on the tests `φ s`.
+* {forward}`TauCeti.BundleDistribution.eq_of_forall_mapCLM_eq`: a distributional section of $`V` is
+  determined by its contractions with the smooth sections of $`V^*`.
+* {forward}`TauCeti.BundleTest.eq_of_forall_smulSectionCLM_eq`: a functional on the tests of $`V` is
+  determined by its values on the tests $`\varphi s`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions on manifolds, with values in vector bundles).
 -/
 
@@ -61,9 +66,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
 omit [I.Boundaryless] [LindelofSpace M] in
-/-- **Expansion of a dual-density test in a cut-off frame.** Where the cutoff `ψ` of a cut-off frame
-`eⱼ = ψ t⁻¹ bⱼ` with dual frame `εʲ = ψ bⱼ* ∘ t` is `1`, a dual-density test `τ` of `V` is
-`∑ⱼ τ(eⱼ) εʲ`. -/
+/-- *Expansion of a dual-density test in a cut-off frame.* Where the cutoff {lean}`ψ` of a cut-off
+frame $`e_j = \psi t^{-1} b_j` with dual frame $`\varepsilon^j = \psi b_j^* \circ t` is $`1`, a
+dual-density test {lean}`τ` of {lean}`V` is $`\sum_j \tau(e_j) \varepsilon^j`. -/
 private theorem sum_precompCLM_cutoffDualFrame_toSpanSingletonSection {y : M}
     {ψ : C^∞⟮I, M; ℝ⟯} (hψ : tsupport ψ ⊆ (trivializationAt F V y).baseSet)
     (τ : DualDensityTest I M F V) (hτ : ∀ x, τ x ≠ 0 → ψ x = 1) :
@@ -82,8 +87,8 @@ private theorem sum_precompCLM_cutoffDualFrame_toSpanSingletonSection {y : M}
   · rw [hx, zero_apply, zero_apply]
   · rw [hτ x hx, one_pow, one_smul]
 
-/-- **A distributional section is determined by its contractions** with the smooth sections of the
-dual bundle `V* = Hom(V, ℝ)`. -/
+/-- *A distributional section is determined by its contractions* with the smooth sections of the
+dual bundle $`V^* = \operatorname{Hom}(V, \mathbb{R})`. -/
 theorem eq_of_forall_mapCLM_eq {S T : BundleDistribution I M F V}
     (h : ∀ (ε : ∀ x, V x →L[ℝ] Trivial M ℝ x)
       (hε : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] ℝ)) ∞
@@ -122,9 +127,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   {U : Type*} [AddCommGroup U] [Module ℝ U] [TopologicalSpace U]
 
-/-- **A functional on the tests of `V` is determined by its contractions** with the smooth sections
-of `V`: if `S (φ s) = T (φ s)` for all smooth sections `s` of `V` and all compactly supported smooth
-functions `φ`, then `S = T`. -/
+/-- *A functional on the tests of {lean}`V` is determined by its contractions* with the smooth
+sections of {lean}`V`: if $`S(\varphi s) = T(\varphi s)` for all smooth sections $`s` of {lean}`V`
+and all compactly supported smooth functions $`\varphi`, then $`S = T`. -/
 theorem eq_of_forall_smulSectionCLM_eq {S T : BundleTest I F V →L_c[ℝ] U}
     (h : ∀ s : Cₛ^∞⟮I; F, V⟯, ∀ φ : BundleTest I ℝ (Trivial M ℝ),
       S (smulSectionCLM s φ) = T (smulSectionCLM s φ)) :

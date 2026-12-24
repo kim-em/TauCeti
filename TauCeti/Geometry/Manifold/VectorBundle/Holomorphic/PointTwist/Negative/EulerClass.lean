@@ -7,61 +7,67 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.EulerClass
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler number of a negative point twist
 
-Let `X` be a compact Riemann surface, `L → X` a complex line bundle with model fibre `ℂ`, and
-`x : X`. The negative point twist `L(-x)` (`TauCeti.negPointTwistCore`) is
-glued from `L` over `X ∖ {x}` and from the frames of `L` multiplied by the centred chart coordinate
-over the chart disc at `x`; its sections are the sections of `L` vanishing at `x`. This file proves
-that twisting negatively at a point lowers the Euler number of the underlying oriented real plane
-bundle by one:
-`⟨e(L(-x)_ℝ), [X]⟩ = ⟨e(L_ℝ), [X]⟩ - 1`
-(`TauCeti.evalFundamentalClass_complexEulerClass_negPointTwist`). Together with the positive twist
-(`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist`) this is the Chern-number bookkeeping
-of the reduction to the trivial bundle in the proof of the Riemann–Roch formula for real
-Cauchy–Riemann operators (McDuff–Salamon, Theorem C.1.10), where the trivial bundle is twisted at
-the positive zeros of a section and negatively at its negative zeros.
+Let $`X` be a compact Riemann surface, $`L \to X` a complex line bundle with model fibre
+$`\mathbb{C}`, and $`x : X`. The negative point twist $`L(-x)` ({name}`TauCeti.negPointTwistCore`)
+is glued from $`L` over $`X \setminus \{x\}` and from the frames of $`L` multiplied by the centred
+chart coordinate over the chart disc at $`x`; its sections are the sections of $`L` vanishing at
+$`x`. This file proves that twisting negatively at a point lowers the Euler number of the underlying
+oriented real plane bundle by one:
+$`\langle e(L(-x)_{\mathbb{R}}), [X]\rangle = \langle e(L_{\mathbb{R}}), [X]\rangle - 1`
+({forward}`TauCeti.evalFundamentalClass_complexEulerClass_negPointTwist`). Together with the
+positive twist ({name}`TauCeti.evalFundamentalClass_complexEulerClass_pointTwist`) this is the
+Chern-number bookkeeping of the reduction to the trivial bundle in the proof of the Riemann–Roch
+formula for real Cauchy–Riemann operators (McDuff–Salamon, Theorem C.1.10), where the trivial bundle
+is twisted at the positive zeros of a section and negatively at its negative zeros.
 
-The proof counts zeros. The inclusion of `L(-x)` into `L` is multiplication by the canonical
-section of `𝒪(x)`; on fibres it is `TauCeti.pointTwistDiv`, an isomorphism off `x` and zero at
-`x` (`TauCeti.pointTwistDiv_eq_zero_iff`). Let `τ` be a continuous section of `L(-x)` with
-finitely many zeros, nonzero at `x`. Then `σ = pointTwistDiv ∘ τ` is a continuous section of `L`
-(`TauCeti.continuous_negPointTwist_pointTwistDiv_section`) whose zeros are those of `τ` together
-with `x`.
+The proof counts zeros. The inclusion of $`L(-x)` into $`L` is multiplication by the canonical
+section of $`\mathcal{O}(x)`; on fibres it is {name}`TauCeti.pointTwistDiv`, an isomorphism off $`x`
+and zero at $`x` ({name}`TauCeti.pointTwistDiv_eq_zero_iff`). Let $`\tau` be a continuous section of
+$`L(-x)` with finitely many zeros, nonzero at $`x`. Then
+$`\sigma = \operatorname{pointTwistDiv} \circ \tau` is a continuous section of $`L`
+({name}`TauCeti.continuous_negPointTwist_pointTwistDiv_section`) whose zeros are those of $`\tau`
+together with $`x`.
 
-* Away from `x`, the two sections have the same fibre coordinates in the preferred charts of `L`
-  and the charts `(z, false)` of `L(-x)`, so they have the same local index
-  (`TauCeti.sectionIndex_negPointTwist_pointTwistDiv_of_ne`).
-* At `x`, the section `σ` reads `w ↦ (w - φ x) g(w)` in the chart `φ` of `X` at `x` and the chart
-  of `L` at `x`, where `g` is the reading of `τ` in the chart `(x, true)` of `L(-x)`. Its derivative
-  at `φ x` is multiplication by `g (φ x) ≠ 0`, of determinant `|g (φ x)|² > 0` over `ℝ`, so its
-  local index is `1` (`TauCeti.sectionIndex_negPointTwist_pointTwistDiv_self`, through
-  `TauCeti.sectionIndex_eq_one_of_hasFDerivAt_smulRight`, the case `D = (u ↦ u c)` of
-  `TauCeti.sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt`).
+* Away from $`x`, the two sections have the same fibre coordinates in the preferred charts of $`L`
+  and the charts {forward_lean}`(z, false)` of $`L(-x)`, so they have the same local index
+  ({forward}`TauCeti.sectionIndex_negPointTwist_pointTwistDiv_of_ne`).
+* At $`x`, the section $`\sigma` reads $`w \mapsto (w - \varphi x) g(w)` in the chart $`\varphi` of
+  $`X` at $`x` and the chart of $`L` at $`x`, where $`g` is the reading of $`\tau` in the chart
+  {forward_lean}`(x, true)` of $`L(-x)`. Its derivative at $`\varphi x` is multiplication by
+  $`g(\varphi x) \ne 0`, of determinant $`|g(\varphi x)|^2 > 0` over $`\mathbb{R}`, so its local
+  index is $`1` ({forward}`TauCeti.sectionIndex_negPointTwist_pointTwistDiv_self`, through
+  {name}`TauCeti.sectionIndex_eq_one_of_hasFDerivAt_smulRight`, the case $`D = (u \mapsto u c)` of
+  {name}`TauCeti.sectionIndex_eq_sign_det_of_hasFDerivAt_chartAt`).
 
-Summing over zeros gives `⟨e(L_ℝ), [X]⟩ = ⟨e(L(-x)_ℝ), [X]⟩ + 1`
-(`TauCeti.evalFundamentalClass_complexEulerClass_eq_add_one_of_setOf_eq_insert`).
+Summing over zeros gives
+$`\langle e(L_{\mathbb{R}}), [X]\rangle = \langle e(L(-x)_{\mathbb{R}}), [X]\rangle + 1`
+({name}`TauCeti.evalFundamentalClass_complexEulerClass_eq_add_one_of_setOf_eq_insert`).
 
 ## Main results
 
-* `TauCeti.sectionIndex_negPointTwist_pointTwistDiv_of_ne` and
-  `TauCeti.sectionIndex_negPointTwist_pointTwistDiv_self`: the local indices of the included
-  section.
-* `TauCeti.evalFundamentalClass_complexEulerClass_negPointTwist`: the Euler number of `L(-x)` is
-  that of `L` minus one.
+* {forward}`TauCeti.sectionIndex_negPointTwist_pointTwistDiv_of_ne` and
+  {forward}`TauCeti.sectionIndex_negPointTwist_pointTwistDiv_self`: the local indices of the
+  included section.
+* {forward}`TauCeti.evalFundamentalClass_complexEulerClass_negPointTwist`: the Euler number of
+  $`L(-x)` is that of $`L` minus one.
 
 ## Implementation notes
 
-As for the positive twist, the section `τ` of `L(-x)` with finitely many zeros and `τ x ≠ 0` is a
-hypothesis.
+As for the positive twist, the section $`\tau` of $`L(-x)` with finitely many zeros and
+$`\tau x \ne 0` is a hypothesis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.1.10.
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §11 (the Euler class evaluated through the zeros of a section).
 -/
 
@@ -94,10 +100,10 @@ local instance instVectorBundleRealNegPointTwistCore (x : X) :
 
 variable (hF : finrank ℂ F = 1)
 
-/-- **Local indices of the included section away from the twisting point.** Away from `x`, a
-continuous section `τ` of the negative point twist `L(-x)` of a complex line bundle `L` and the
-section `pointTwistDiv ∘ τ` of `L` have the same local index, for the canonical orientations of
-`L`, `L(-x)` and `X`. -/
+/-- *Local indices of the included section away from the twisting point.* Away from {lean}`x`, a
+continuous section {lean}`τ` of the negative point twist $`L(-x)` of a complex line bundle $`L` and
+the section {name (full := TauCeti.pointTwistDiv)}`pointTwistDiv` composed with {lean}`τ` of $`L`
+have the same local index, for the canonical orientations of $`L`, $`L(-x)` and {lean}`X`. -/
 theorem sectionIndex_negPointTwist_pointTwistDiv_of_ne {x z : X} (hzx : z ≠ x)
     {τ : ∀ z, (negPointTwistCore F E x).Fiber z}
     (hτ : Continuous fun z ↦ TotalSpace.mk' F z (τ z)) :
@@ -144,9 +150,10 @@ local instance instVectorBundleRealLineNegPointTwistCore (x : X) :
   VectorBundle.restrictScalars ℝ ℂ ℂ _
 
 omit [T2Space X] [IsManifold 𝓘(ℂ, ℂ) 1 X] [∀ z, Module ℝ (L z)] [∀ z, IsScalarTower ℝ ℂ (L z)] in
-/-- In the chart `φ` of `X` at `x` and the chart of `L` at `x`, the included section reads
-`w ↦ (w - φ x) g(φ⁻¹ w)`, where `g` is the fibre coordinate of `τ` in the chart of `L(-x)` at `x`.
-Its real derivative at `φ x` is multiplication by `g x`. -/
+/-- In the chart $`\varphi` of {lean}`X` at {lean}`x` and the chart of {lean}`L` at {lean}`x`, the
+included section reads $`w \mapsto (w - \varphi x) g(\varphi^{-1} w)`, where $`g` is the fibre
+coordinate of {lean}`τ` in the chart of $`L(-x)` at {lean}`x`. Its real derivative at $`\varphi x`
+is multiplication by $`g(x)`. -/
 private theorem hasFDerivAt_negPointTwist_pointTwistDiv_chartAt (x : X)
     {τ : ∀ z, (negPointTwistCore ℂ L x).Fiber z}
     (hτ : Continuous fun z ↦ TotalSpace.mk' ℂ z (τ z)) :
@@ -176,9 +183,10 @@ private theorem hasFDerivAt_negPointTwist_pointTwistDiv_chartAt (x : X)
   exact hasFDerivAt_sub_smul_comp_chartAt_symm
     ((eN.continuousOn_snd_apply_mk hτ).continuousAt (eN.open_baseSet.mem_nhds hxN)) hfeq
 
-/-- **The local index of the included section at the twisting point is one.** For a continuous
-section `τ` of the negative point twist `L(-x)` with `τ x ≠ 0`, the section `pointTwistDiv ∘ τ`
-of `L` has a zero at `x` of local index `1`, for the canonical orientations of `L` and `X`. -/
+/-- *The local index of the included section at the twisting point is one.* For a continuous section
+{lean}`τ` of the negative point twist $`L(-x)` with {lean}`τ x ≠ 0`, the section
+{name (full := TauCeti.pointTwistDiv)}`pointTwistDiv` composed with {lean}`τ` of {lean}`L` has a
+zero at {lean}`x` of local index $`1`, for the canonical orientations of {lean}`L` and {lean}`X`. -/
 theorem sectionIndex_negPointTwist_pointTwistDiv_self (x : X)
     {τ : ∀ z, (negPointTwistCore ℂ L x).Fiber z}
     (hτ : Continuous fun z ↦ TotalSpace.mk' ℂ z (τ z)) (hτx : τ x ≠ 0) :
@@ -197,12 +205,12 @@ theorem sectionIndex_negPointTwist_pointTwistDiv_self (x : X)
 
 /-! ### The Euler number of the negative point twist -/
 
-/-- **Twisting negatively at a point lowers the Euler number by one.** Let `L` be a complex line
-bundle over a compact Riemann surface `X` and `x : X`. If the negative point twist `L(-x)` has a
-continuous section with finitely many zeros that does not vanish at `x`, then the Euler class of
-the underlying oriented real plane bundle of `L(-x)`, evaluated on the fundamental class of `X`, is
-that of `L` minus one:
-`⟨e(L(-x)_ℝ), [X]⟩ = ⟨e(L_ℝ), [X]⟩ - 1`. -/
+/-- *Twisting negatively at a point lowers the Euler number by one.* Let {lean}`L` be a complex line
+bundle over a compact Riemann surface {lean}`X` and $`x : X`. If the negative point twist $`L(-x)`
+has a continuous section with finitely many zeros that does not vanish at {lean}`x`, then the Euler
+class of the underlying oriented real plane bundle of $`L(-x)`, evaluated on the fundamental class
+of {lean}`X`, is that of {lean}`L` minus one:
+$`\langle e(L(-x)_{\mathbb{R}}), [X]\rangle = \langle e(L_{\mathbb{R}}), [X]\rangle - 1`. -/
 theorem evalFundamentalClass_complexEulerClass_negPointTwist [CompactSpace X] (x : X)
     {τ : ∀ z, (negPointTwistCore ℂ L x).Fiber z}
     (hτ : Continuous fun z ↦ TotalSpace.mk' ℂ z (τ z))

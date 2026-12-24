@@ -12,43 +12,58 @@ public import TauCeti.Geometry.Manifold.SmoothEmbedding.DefiningEquation
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.DefiningFunctions
 public import TauCeti.Geometry.Manifold.VectorBundle.HypersurfaceLineBundle
 import TauCeti.Geometry.Manifold.Immersion.NormalSpace.AlmostComplexStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal line bundles of complex hypersurfaces and the real-hypersurface obstruction
 
-For an embedded complex submanifold `i : Z → M` of complex codimension one
-(`Module.finrank ℂ EZ + 1 = Module.finrank ℂ EM`), the differential `mfderiv 𝓘(ℂ, EZ) 𝓘(ℂ, EM) i x`
-on each fibre `x : Z` is `ℂ`-linear and injective (`Manifold.IsImmersion.mfderiv_injective`), and
-`SmoothEmbedding.tangentMap_injective` (`TauCeti.Geometry.Manifold.SmoothEmbedding.Basic`) shows
-that the induced total tangent map `tangentMap 𝓘(ℂ, EZ) 𝓘(ℂ, EM) i` is injective; promoting `i` via
-`SmoothEmbedding.ofNeZero` (`TauCeti.Geometry.Manifold.Complex.Immersion`) and applying
-`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.TangentSubbundle` realizes
-`x ↦ i.isImmersion.tangentRange x hn` as a holomorphic (`C^∞`, and `C^ω` after regularity
-promotion) vector subbundle of `i* TM` biholomorphic to `TZ`;
-`Manifold.IsImmersion.finrank_normalSpace_eq_one`
-(`TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic`) shows that the quotient `i* TM / TZ`
-(`i.isImmersion.NormalSpace`) has complex rank one; and `DefiningFunctions.normalBundleDiffeomorph`
-(`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.DefiningFunctions`) identifies
-`i.isImmersion.NormalSpace` biholomorphically with the transition-cocycle model
-`DefiningFunctions.core` built from transverse local defining functions.
+For an embedded complex submanifold $`i : Z \to M` of complex codimension one
+($`\operatorname{finrank}_{\mathbb{C}}(EZ) + 1 = \operatorname{finrank}_{\mathbb{C}}(EM)`), the
+differential
+$`\operatorname{mfderiv}_{\mathcal{I}(\mathbb{C}, EZ), \mathcal{I}(\mathbb{C}, EM)}(i, x)` on each
+fibre $`x : Z` is $`\mathbb{C}`-linear and injective
+({name}`Manifold.IsImmersion.mfderiv_injective`), and
+{name (full := TauCeti.SmoothEmbedding.tangentMap_injective)}`SmoothEmbedding.tangentMap_injective`
+({module}`TauCeti.Geometry.Manifold.SmoothEmbedding.Basic`) shows that the induced total tangent map
+$`\operatorname{tangentMap}_{\mathcal{I}(\mathbb{C}, EZ), \mathcal{I}(\mathbb{C}, EM)}(i)` is
+injective; promoting $`i` via
+{name (scope := "TauCeti.Geometry.Manifold.Complex.Immersion")}`TauCeti.SmoothEmbedding.ofNeZero`
+({module -checked}`TauCeti.Geometry.Manifold.Complex.Immersion`) and applying
+{module -checked}`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.TangentSubbundle`
+realizes $`x \mapsto \operatorname{tangentRange}(i, x)` as a holomorphic ($`C^{\infty}`, and
+$`C^{\omega}` after regularity promotion) vector subbundle of $`i^* TM` biholomorphic to $`TZ`;
+{name}`Manifold.IsImmersion.finrank_normalSpace_eq_one`
+({module}`TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic`) shows that the quotient
+$`i^* TM / TZ` ($`\operatorname{NormalSpace}(i)`) has complex rank one; and
+{name (full := TauCeti.SmoothEmbedding.DefiningFunctions.normalBundleDiffeomorph)}`DefiningFunctions.normalBundleDiffeomorph`
+({module}`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.DefiningFunctions`)
+identifies $`\operatorname{NormalSpace}(i)` biholomorphically with the transition-cocycle model
+{name (full := TauCeti.SmoothEmbedding.DefiningFunctions.core)}`DefiningFunctions.core` built from
+transverse local defining functions.
 
-This file upgrades the transition cocycle `DefiningFunctions.core` of any complex submanifold to
-complex-analytic (`C^ω`) regularity (`DefiningFunctions.contMDiffOn_omega_coordChange`,
-`DefiningFunctions.isContMDiff_omega_core`), characterizes closedness of complex hypersurfaces by
-holomorphic local defining equations (`isClosed_range_iff_forall_exists_mdifferentiableOn_eq_zero`),
+This file upgrades the transition cocycle
+{name (full := TauCeti.SmoothEmbedding.DefiningFunctions.core)}`DefiningFunctions.core` of any
+complex submanifold to complex-analytic ($`C^{\omega}`) regularity
+({forward (full := TauCeti.SmoothEmbedding.DefiningFunctions.contMDiffOn_omega_coordChange)}`DefiningFunctions.contMDiffOn_omega_coordChange`,
+{forward (full := TauCeti.SmoothEmbedding.DefiningFunctions.isContMDiff_omega_core)}`DefiningFunctions.isContMDiff_omega_core`),
+characterizes closedness of complex hypersurfaces by holomorphic local defining equations
+({forward (full := TauCeti.SmoothEmbedding.isClosed_range_iff_forall_exists_mdifferentiableOn_eq_zero)}`isClosed_range_iff_forall_exists_mdifferentiableOn_eq_zero`),
 deduces that closed complex hypersurfaces have an atlas of holomorphic local equations
-(`TauCeti.SmoothEmbedding.nonempty_localEquations`), and specializes the pointwise almost-complex
-obstructions of
-`TauCeti.Geometry.Manifold.Immersion.NormalSpace.AlmostComplexStructure` to complex ambient
-manifolds (`Manifold.IsImmersion.not_forall_ofComplexManifold_mem_tangentRange`) and the closed real
-axis `TauCeti.realAxisEmbedding` (`one_mem_and_I_notMem_tangentRange_realAxisEmbedding`,
-`not_forall_ofComplexManifold_mem_tangentRange_realAxisEmbedding`,
-`not_exists_module_complex_isScalarTower_normalSpace_realAxisEmbedding`).
+({forward}`TauCeti.SmoothEmbedding.nonempty_localEquations`), and specializes the pointwise
+almost-complex obstructions of
+{module}`TauCeti.Geometry.Manifold.Immersion.NormalSpace.AlmostComplexStructure` to complex ambient
+manifolds ({forward}`Manifold.IsImmersion.not_forall_ofComplexManifold_mem_tangentRange`) and the
+closed real axis {forward}`TauCeti.realAxisEmbedding`
+({forward (full := TauCeti.one_mem_and_I_notMem_tangentRange_realAxisEmbedding)}`one_mem_and_I_notMem_tangentRange_realAxisEmbedding`,
+{forward (full := TauCeti.not_forall_ofComplexManifold_mem_tangentRange_realAxisEmbedding)}`not_forall_ofComplexManifold_mem_tangentRange_realAxisEmbedding`,
+{forward (full := TauCeti.not_exists_module_complex_isScalarTower_normalSpace_realAxisEmbedding)}`not_exists_module_complex_isScalarTower_normalSpace_realAxisEmbedding`).
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §§2.1–2.2.
-* Phillip Griffiths and Joseph Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Ch. 0–1.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §§2.1–2.2.
+* Phillip Griffiths and Joseph Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Ch. 0–1.
 -/
 
 public noncomputable section
@@ -72,10 +87,11 @@ variable {EZ EM P H G Z M : Type*}
   [TopologicalSpace M] [ChartedSpace G M] [IsManifold J 1 M]
   {n : ℕ∞ω} {i : SmoothEmbedding I J n Z M}
 
-/-- **Complex analyticity (`C^ω`) of defining-function transition maps.** On a boundaryless
-finite-dimensional complex submanifold `i : Z → M` of regularity `n` with `∞ ≤ n` (i.e. `n = ∞` or
-`n = ω`), the transition maps `φ.coordChange` of any defining-function atlas
-`φ : i.DefiningFunctions P` are complex-analytic (`C^ω`) on base-set overlaps. -/
+/-- *Complex analyticity ($`C^{\omega}`) of defining-function transition maps.* On a boundaryless
+finite-dimensional complex submanifold $`i : Z \to M` of regularity {lean}`n` with $`\infty \le n`
+(i.e. $`n = \infty` or $`n = \omega`), the transition maps {lean}`φ.coordChange` of any
+defining-function atlas {lean}`φ : i.DefiningFunctions P` are complex-analytic ($`C^{\omega}`) on
+base-set overlaps. -/
 theorem DefiningFunctions.contMDiffOn_omega_coordChange (φ : i.DefiningFunctions P) (hn : n ≠ 0)
     (hinf : ∞ ≤ n) (hdim : Module.finrank ℂ EZ + Module.finrank ℂ P = Module.finrank ℂ EM)
     (z₀ z₁ : Z) :
@@ -84,7 +100,7 @@ theorem DefiningFunctions.contMDiffOn_omega_coordChange (φ : i.DefiningFunction
   ((φ.contMDiffOn_coordChange hn hdim (m := ∞) (by simpa using hinf) z₀ z₁).mdifferentiableOn
     (by simp)).contMDiffOn ((φ.isOpen_baseSet z₀).inter (φ.isOpen_baseSet z₁))
 
-/-- **The transition-cocycle core of a complex submanifold is complex-analytic (`C^ω`).** -/
+/-- *The transition-cocycle core of a complex submanifold is complex-analytic ($`C^{\omega}`).* -/
 theorem DefiningFunctions.isContMDiff_omega_core (φ : i.DefiningFunctions P) (hn : n ≠ 0)
     (hinf : ∞ ≤ n) (hdim : Module.finrank ℂ EZ + Module.finrank ℂ P = Module.finrank ℂ EM) :
     (φ.core hn hdim).IsContMDiff I ω :=
@@ -102,12 +118,15 @@ variable {EZ EM Z M : Type*} [NormedAddCommGroup EZ] [NormedSpace ℂ EZ]
   [TopologicalSpace M] [ChartedSpace EM M] [IsManifold 𝓘(ℂ, EM) ∞ M]
   (i : SmoothEmbedding 𝓘(ℂ, EZ) 𝓘(ℂ, EM) ∞ Z M)
 
-/-- **Holomorphic local defining equations for closed embedded complex hypersurfaces.** An embedded
-complex submanifold `i : Z → M` of complex codimension one (`finrank ℂ EZ + 1 = finrank ℂ EM`) has
-closed image in `M` if and only if every ambient point `y₀ : M` admits an open neighbourhood `S`
-and a holomorphic (`MDifferentiableOn`) function `g : M → ℂ` on `S` whose zero locus in `S` is
-`S ∩ Set.range i` and whose differential `mvfderiv 𝓘(ℂ, EM) g y` is nonzero along `S ∩ Set.range i`.
-Unlike the smooth case over `ℝ`, no `C¹` derivative-continuity hypothesis on `g` is needed. -/
+/-- *Holomorphic local defining equations for closed embedded complex hypersurfaces.* An embedded
+complex submanifold $`i : Z \to M` of complex codimension one
+({lean}`Module.finrank ℂ EZ + 1 = Module.finrank ℂ EM`) has closed image in {lean}`M` if and only if
+every ambient point $`y_0 : M` admits an open neighbourhood $`S` and a holomorphic
+({name}`MDifferentiableOn`) function $`g : M \to \mathbb{C}` on $`S` whose zero locus in $`S` is
+{forward_lean}`S ∩ Set.range i` and whose differential
+$`\operatorname{mvfderiv}_{\mathcal{I}(\mathbb{C}, EM)}(g, y)` is nonzero along
+{forward_lean}`S ∩ Set.range i`. Unlike the smooth case over $`\mathbb{R}`, no $`C^1`
+derivative-continuity hypothesis on $`g` is needed. -/
 theorem isClosed_range_iff_forall_exists_mdifferentiableOn_eq_zero
     (hcodim : Module.finrank ℂ EZ + 1 = Module.finrank ℂ EM) :
     IsClosed (Set.range i) ↔
@@ -123,9 +142,9 @@ theorem isClosed_range_iff_forall_exists_mdifferentiableOn_eq_zero
       (and_congr_right fun _ ↦ forall_congr' fun _ ↦ forall_congr' fun _ ↦
         TauCeti.isRegularPoint_iff_mvfderiv_ne_zero)
 
-/-- **Closed complex hypersurfaces have holomorphic local equations.** The image of a closed
+/-- *Closed complex hypersurfaces have holomorphic local equations.* The image of a closed
 embedding of complex codimension one into a complex manifold admits an atlas of local equations,
-each extended by `0` outside its base set. -/
+each extended by $`0` outside its base set. -/
 theorem nonempty_localEquations (hclosed : IsClosed (Set.range i))
     (hcodim : Module.finrank ℂ EZ + 1 = Module.finrank ℂ EM) :
     Nonempty (LocalEquations 𝓘(ℂ, EM) (Set.range i)) := by
@@ -147,12 +166,12 @@ end ComplexHypersurface
 
 end SmoothEmbedding
 
-/-- **A real-codimension-one immersion into a complex manifold never has `J`-invariant tangent
-spaces.** For any `C^n` (`n ≠ 0`) real immersion `f : H → M` of real codimension one
-(`finrank ℝ EH + 1 = finrank ℝ EM`) into a complex manifold `M`, at every point `x : H` the tangent
-image `hf.tangentRange x hn` is not preserved by the ambient complex structure
-`SmoothAlmostComplexStructure.ofComplexManifold EM M (f x)`; in particular `tangentMap f` cannot
-cut out a complex vector subbundle of `f* TM`. -/
+/-- *A real-codimension-one immersion into a complex manifold never has $`J`-invariant tangent
+spaces.* For any $`C^n` ($`n \ne 0`) real immersion $`f : H \to M` of real codimension one
+({lean}`Module.finrank ℝ EH + 1 = Module.finrank ℝ EM`) into a complex manifold {lean}`M`, at every
+point $`x : H` the tangent image {lean}`hf.tangentRange x hn` is not preserved by the ambient
+complex structure {lean}`SmoothAlmostComplexStructure.ofComplexManifold EM M (f x)`; in particular
+$`\operatorname{tangentMap}(f)` cannot cut out a complex vector subbundle of $`f^* TM`. -/
 theorem _root_.Manifold.IsImmersion.not_forall_ofComplexManifold_mem_tangentRange
     {EH EM HH H M : Type*} [NormedAddCommGroup EH] [NormedSpace ℝ EH]
     [NormedAddCommGroup EM] [NormedSpace ℂ EM] [TopologicalSpace HH]
@@ -166,8 +185,8 @@ theorem _root_.Manifold.IsImmersion.not_forall_ofComplexManifold_mem_tangentRang
     ((SmoothAlmostComplexStructure.ofComplexManifold EM M).almostComplexStructureAt (f x))
     fun v hv ↦ by rw [SmoothAlmostComplexStructure.almostComplexStructureAt_apply]; exact hinv v hv
 
-/-- The inclusion `x ↦ (x : ℂ)` of the real axis into the complex plane as a `C^∞` closed real
-hypersurface embedding. -/
+/-- The inclusion $`x \mapsto (x : \mathbb{C})` of the real axis into the complex plane as a
+$`C^{\infty}` closed real hypersurface embedding. -/
 def realAxisEmbedding : SmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ ℝ ℂ :=
   SmoothEmbedding.ofIsSmoothEmbedding Complex.ofRealCLM
     (Complex.ofRealCLM.isSmoothEmbedding_of_injective Complex.ofReal_injective)
@@ -178,18 +197,19 @@ def realAxisEmbedding : SmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ ℝ �
 @[simp] theorem coe_realAxisEmbedding : ⇑realAxisEmbedding = Complex.ofReal :=
   funext realAxisEmbedding_apply
 
-/-- The image of `realAxisEmbedding` in `ℂ` is the real axis `{z : ℂ | z.im = 0}`. -/
+/-- The image of {name}`realAxisEmbedding` in $`\mathbb{C}` is the real axis
+{lean}`{z : ℂ | z.im = 0}`. -/
 theorem range_realAxisEmbedding : Set.range realAxisEmbedding = {z : ℂ | z.im = 0} := by
   ext z; simp only [Set.mem_range, realAxisEmbedding_apply, Set.mem_ofPred_eq]
   exact ⟨fun ⟨x, hx⟩ ↦ hx ▸ Complex.ofReal_im x, fun hz ↦ ⟨z.re, Complex.ext rfl hz.symm⟩⟩
 
-/-- `realAxisEmbedding` has closed image in `ℂ`. -/
+/-- {name}`realAxisEmbedding` has closed image in $`\mathbb{C}`. -/
 theorem isClosed_range_realAxisEmbedding : IsClosed (Set.range realAxisEmbedding) :=
   coe_realAxisEmbedding ▸ Complex.isUniformEmbedding_ofReal.isClosedEmbedding.isClosed_range
 
-/-- At every point `x : ℝ`, the unit real tangent vector `1` lies in
-`realAxisEmbedding.isImmersion.tangentRange`, whereas its image `Complex.I` under the complex
-structure of `ℂ` does not. -/
+/-- At every point $`x : \mathbb{R}`, the unit real tangent vector $`1` lies in
+{lean}`realAxisEmbedding.isImmersion.tangentRange`, whereas its image {name}`Complex.I` under the
+complex structure of $`\mathbb{C}` does not. -/
 theorem one_mem_and_I_notMem_tangentRange_realAxisEmbedding (x : ℝ) :
     (NormedSpace.fromTangentSpace (𝕜 := ℝ) (realAxisEmbedding x)).symm (1 : ℂ) ∈
         realAxisEmbedding.isImmersion.tangentRange x (by simp) ∧
@@ -213,8 +233,8 @@ theorem one_mem_and_I_notMem_tangentRange_realAxisEmbedding (x : ℝ) :
     rw [hmf, ContinuousLinearEquiv.apply_symm_apply] at hv'
     simpa using congrArg Complex.im hv'
 
-/-- At every point `x : ℝ`, the tangent range of `realAxisEmbedding : ℝ → ℂ` is not preserved by
-the ambient complex structure of `ℂ`. -/
+/-- At every point $`x : \mathbb{R}`, the tangent range of {lean}`realAxisEmbedding : ℝ → ℂ` is not
+preserved by the ambient complex structure of $`\mathbb{C}`. -/
 theorem not_forall_ofComplexManifold_mem_tangentRange_realAxisEmbedding (x : ℝ) :
     ¬ ∀ v ∈ realAxisEmbedding.isImmersion.tangentRange x (by simp),
       SmoothAlmostComplexStructure.ofComplexManifold ℂ ℂ (realAxisEmbedding x) v ∈
@@ -222,8 +242,8 @@ theorem not_forall_ofComplexManifold_mem_tangentRange_realAxisEmbedding (x : ℝ
   realAxisEmbedding.isImmersion.not_forall_ofComplexManifold_mem_tangentRange (by simp)
     (by rw [Module.finrank_self, Complex.finrank_real_complex]) x
 
-/-- At every point `x : ℝ`, the normal space of `realAxisEmbedding : ℝ → ℂ` admits no compatible
-`ℂ`-module structure. -/
+/-- At every point $`x : \mathbb{R}`, the normal space of {lean}`realAxisEmbedding : ℝ → ℂ` admits
+no compatible $`\mathbb{C}`-module structure. -/
 theorem not_exists_module_complex_isScalarTower_normalSpace_realAxisEmbedding (x : ℝ) :
     ¬ ∃ m : Module ℂ (realAxisEmbedding.isImmersion.NormalSpace x (by simp)),
       @IsScalarTower ℝ ℂ (realAxisEmbedding.isImmersion.NormalSpace x (by simp)) _ m.toSMul _ :=

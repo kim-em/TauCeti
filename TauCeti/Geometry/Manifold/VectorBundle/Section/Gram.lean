@@ -14,31 +14,39 @@ import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.VectorBundle.Riemannian.Gram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram operators of local frames of Hermitian bundles
 
-Let `E` be a `C^n` complex vector bundle whose fibres carry Hermitian inner products depending
-`C^n` on the base point, that is, whose underlying real inner products `Re ⟪·, ·⟫_ℂ` make `E` a
-`C^n` Riemannian bundle. A trivialization `t` of `E` and an identification `L` of the model fibre
-with `ℂʳ` give a frame `a ↦ tₓ⁻¹ (L⁻¹ a)` of the fibres over the base set of `t`. Its Gram operator
-`K(x)` on `ℂʳ` (`TauCeti.gramOperator`), with `⟪a, K(x) b⟫ = ⟪tₓ⁻¹ (L⁻¹ a), tₓ⁻¹ (L⁻¹ b)⟫`,
-depends `C^n` on `x` (`Bundle.Trivialization.exists_contMDiffOn_gram`): its matrix entries are the
-Hermitian inner products of the frame sections, which are `C^n` since the metric is
-(`ContMDiffOn.extendRCLike_innerₗ_bundle`): the Hermitian pairing `x ↦ ⟪tₓ⁻¹ v, tₓ⁻¹ v'⟫` of two
-frame vectors is `C^n` on the base set of `t` (`Bundle.Trivialization.contMDiffOn_inner_symm_symm`).
-At a point `x` of the base set, `K(x)` is the Gram operator `(T⁻¹)† T⁻¹` of the inverse of the
-frame `T = L ∘ tₓ : E_x ≃ ℂʳ` (`Bundle.Trivialization.gram_symm_continuousLinearEquivAt_trans`), so
-it reads the Hermitian structure of the fibre in the frame. For the real metric
-of a tangent bundle, the Gram matrix in the frame of a chart is
-`Riemannian.Tensor.chartGramMatrix`.
+Let $`E` be a $`C^n` complex vector bundle whose fibres carry Hermitian inner products depending
+$`C^n` on the base point, that is, whose underlying real inner products
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}` make $`E` a $`C^n` Riemannian bundle.
+A trivialization $`t` of $`E` and an identification $`L` of the model fibre with $`\mathbb{C}^r`
+give a frame $`a \mapsto t_x^{-1}(L^{-1}(a))` of the fibres over the base set of $`t`. Its Gram
+operator $`K(x)` on $`\mathbb{C}^r` ({name}`TauCeti.gramOperator`), with
+$`\langle a, K(x)\, b \rangle = \langle t_x^{-1}(L^{-1}(a)), t_x^{-1}(L^{-1}(b)) \rangle`, depends
+$`C^n` on $`x` ({forward}`Bundle.Trivialization.exists_contMDiffOn_gram`): its matrix entries are
+the Hermitian inner products of the frame sections, which are $`C^n` since the metric is
+({name}`ContMDiffOn.extendRCLike_innerₗ_bundle`): the Hermitian pairing
+$`x \mapsto \langle t_x^{-1}(v), t_x^{-1}(v') \rangle` of two frame vectors is $`C^n` on the base
+set of $`t` ({name}`Bundle.Trivialization.contMDiffOn_inner_symm_symm`). At a point $`x` of the base
+set, $`K(x)` is the Gram operator $`(T^{-1})^\dagger T^{-1}` of the inverse of the frame
+$`T = L \circ t_x : E_x \simeq \mathbb{C}^r`
+({forward}`Bundle.Trivialization.gram_symm_continuousLinearEquivAt_trans`), so it reads the
+Hermitian structure of the fibre in the frame. For the real metric of a tangent bundle, the Gram
+matrix in the frame of a chart is
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram")}`Riemannian.Tensor.chartGramMatrix`.
 
-The same holds when the fibres carry `C^n` real inner products invariant under multiplication by
-`i`, the real parts of Hermitian metrics, and the frame is read in a model fibre `V` that is itself
-a complex inner product space: the operators `G x` on `V` with
-`⟪v, G x w⟫_ℂ = ⟪tₓ⁻¹ v, tₓ⁻¹ w⟫_ℂ`, whose continuous existence is
-`Bundle.Trivialization.exists_continuousOn_inner_apply_eq`, can be chosen `C^n` on the base set
-(`Bundle.Trivialization.exists_contMDiffOn_inner_apply_eq`).
+The same holds when the fibres carry $`C^n` real inner products invariant under multiplication by
+$`i`, the real parts of Hermitian metrics, and the frame is read in a model fibre $`V` that is
+itself a complex inner product space: the operators $`G(x)` on $`V` with
+$`\langle v, G(x)\, w \rangle_{\mathbb{C}} = \langle t_x^{-1}(v), t_x^{-1}(w) \rangle_{\mathbb{C}}`,
+whose continuous existence is {name}`Bundle.Trivialization.exists_continuousOn_inner_apply_eq`, can
+be chosen $`C^n` on the base set
+({forward}`Bundle.Trivialization.exists_contMDiffOn_inner_apply_eq`).
 -/
 
 public section
@@ -56,11 +64,13 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ x, InnerProductSpace ℂ (E x)] [FiberBundle F E] [VectorBundle ℂ F E] [VectorBundle ℝ F E]
   {n : WithTop ℕ∞} [ContMDiffVectorBundle n F E I]
 
-/-- **The Gram operator of a local frame of a Hermitian bundle is `C^n`.** For a trivialization
-`t` of `E` in its atlas and an identification `L` of the model fibre with `ℂʳ`, there is a family
-`K(x)` of operators on `ℂʳ`, `C^n` on the base set of `t`, which is the Gram operator of the frame
-`a ↦ tₓ⁻¹ (L⁻¹ a)` there: `⟪a, K(x) b⟫ = ⟪tₓ⁻¹ (L⁻¹ a), tₓ⁻¹ (L⁻¹ b)⟫`. The Hermitian metric of `E`
-is assumed `C^n` in the sense that its real part makes `E` a `C^n` Riemannian bundle. -/
+/-- *The Gram operator of a local frame of a Hermitian bundle is $`C^n`.* For a trivialization
+{lean}`t` of {lean}`E` in its atlas and an identification {lean}`L` of the model fibre with
+$`\mathbb{C}^r`, there is a family $`K(x)` of operators on $`\mathbb{C}^r`, $`C^n` on the base set
+of {lean}`t`, which is the Gram operator of the frame $`a \mapsto t_x^{-1}(L^{-1}(a))` there:
+$`\langle a, K(x)\, b \rangle = \langle t_x^{-1}(L^{-1}(a)), t_x^{-1}(L^{-1}(b)) \rangle`. The
+Hermitian metric of {lean}`E` is assumed $`C^n` in the sense that its real part makes {lean}`E` a
+$`C^n` Riemannian bundle. -/
 theorem exists_contMDiffOn_gram
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle I n F E)
@@ -92,10 +102,12 @@ theorem exists_contMDiffOn_gram
   rw [LinearMap.coe_toContinuousLinearMap', TauCeti.inner_gramOperator_right, hv, hv]
 
 omit [VectorBundle ℝ F E] in
-/-- **The Gram operator of a frame at a point.** At a point `x` of the base set of a trivialization
-`t`, an operator `K` on `ℂʳ` whose matrix entries are the inner products of the frame vectors
-`tₓ⁻¹ (L⁻¹ a)`, as provided by `Bundle.Trivialization.exists_contMDiffOn_gram`, is the Gram
-operator `(T⁻¹)† T⁻¹` of the inverse of the frame `T = L ∘ tₓ : E_x ≃ ℂʳ`. -/
+/-- *The Gram operator of a frame at a point.* At a point {lean}`x` of the base set of a
+trivialization {lean}`t`, an operator {lean}`K` on $`\mathbb{C}^r` whose matrix entries are the
+inner products of the frame vectors $`t_x^{-1}(L^{-1}(a))`, as provided by
+{name}`Bundle.Trivialization.exists_contMDiffOn_gram`, is the Gram operator
+$`(T^{-1})^\dagger T^{-1}` of the inverse of the frame $`T = L \circ t_x : E_x \simeq \mathbb{C}^r`.
+-/
 theorem gram_symm_continuousLinearEquivAt_trans (t : Trivialization F (π F E))
     [MemTrivializationAtlas t] {x : B} (hx : x ∈ t.baseSet) {r : ℕ}
     (L : F ≃L[ℂ] EuclideanSpace ℂ (Fin r)) [CompleteSpace (E x)]
@@ -122,13 +134,16 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 
 open scoped RealInnerProductSpace
 
-/-- **The Gram operator of a `C^n` Hermitian metric in a trivialization is `C^n`.** Let the fibres
-of the complex vector bundle `E` carry `C^n` real inner products invariant under multiplication by
-`i`, and let `t` be a trivialization in the atlas whose model fibre `V` is a finite-dimensional
-complex inner product space. There is a family of operators `G x` on `V`, `C^n` on the base set of
-`t`, representing the Hermitian metric `⟪u, w⟫_ℂ = ⟪u, w⟫ - i ⟪u, i w⟫` read through `t`:
-`⟪v, G x w⟫_ℂ = ⟪t⁻¹ₓ v, t⁻¹ₓ w⟫_ℂ` for all `x` in the base set and `v`, `w ∈ V`. This is the
-`C^n` form of `Bundle.Trivialization.exists_continuousOn_inner_apply_eq`. -/
+/-- *The Gram operator of a $`C^n` Hermitian metric in a trivialization is $`C^n`.* Let the fibres
+of the complex vector bundle {lean}`E` carry $`C^n` real inner products invariant under
+multiplication by $`i`, and let {lean}`t` be a trivialization in the atlas whose model fibre
+{lean}`V` is a finite-dimensional complex inner product space. There is a family of operators
+$`G(x)` on {lean}`V`, $`C^n` on the base set of {lean}`t`, representing the Hermitian metric
+$`\langle u, w \rangle_{\mathbb{C}} = \langle u, w \rangle - i \langle u, i w \rangle` read through
+{lean}`t`:
+$`\langle v, G(x)\, w \rangle_{\mathbb{C}} = \langle t^{-1}_x(v), t^{-1}_x(w) \rangle_{\mathbb{C}}`
+for all $`x` in the base set and $`v`, $`w \in V`. This is the $`C^n` form of
+{name}`Bundle.Trivialization.exists_continuousOn_inner_apply_eq`. -/
 theorem exists_contMDiffOn_inner_apply_eq (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
     (hE : ∀ x (u w : E x), ⟪Complex.I • u, Complex.I • w⟫ = ⟪u, w⟫) :
     ∃ G : B → V →L[ℂ] V, ContMDiffOn I 𝓘(ℝ, V →L[ℂ] V) n G t.baseSet ∧ ∀ x ∈ t.baseSet,

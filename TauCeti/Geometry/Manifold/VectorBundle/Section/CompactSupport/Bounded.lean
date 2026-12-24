@@ -9,45 +9,50 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Topo
 public import Mathlib.Analysis.LocallyConvex.Bounded
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.Analysis.Normed.Lp.lpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded sets of compactly supported sections lie in a single support stage
 
-Let `V` be a smooth vector bundle over a Hausdorff, σ-compact, locally compact manifold `M`. Its
-compactly supported `C^n` sections carry the test topology
-`ContMDiffSection.compactlySupportedTopology`, the final locally convex topology of the
-fixed-support stages `supportedIn I F n V K`, `K` compact. This file proves that a bounded set of
-compactly supported sections lies in one stage.
+Let $`V` be a smooth vector bundle over a Hausdorff, σ-compact, locally compact manifold $`M`. Its
+compactly supported $`C^n` sections carry the test topology
+{name}`ContMDiffSection.compactlySupportedTopology`, the final locally convex topology of the
+fixed-support stages $`\operatorname{supportedIn}(I, F, n, V, K)`, $`K` compact. This file proves
+that a bounded set of compactly supported sections lies in one stage.
 
-* **Bounded sets** (`ContMDiffSection.exists_compacts_forall_tsupport_subset_of_isVonNBounded`).
-  For a von Neumann bounded set `B` of compactly supported sections there is a compact set
-  `K ⊆ M` containing the support of every element of `B`.
-* **Compact sets**
-  (`ContMDiffSection.exists_compacts_subset_range_ofSupportedIn_and_isCompact_preimage`). A compact
-  set of compactly supported sections lies in a single stage and is compact there, for the compact
-  derivative topology of that stage.
-* **Compact families**
-  (`ContMDiffSection.exists_compacts_continuous_ofSupportedIn_comp_eq_of_continuous`). A continuous
-  family of compactly supported sections parametrized by a compact space, for instance a path or a
-  homotopy, factors continuously through a single stage. So questions about such families reduce
-  to the fixed-support stages, where the topology is the compact derivative one.
+* *Bounded sets*
+  ({forward}`ContMDiffSection.exists_compacts_forall_tsupport_subset_of_isVonNBounded`). For a von
+  Neumann bounded set $`B` of compactly supported sections there is a compact set $`K \subseteq M`
+  containing the support of every element of $`B`.
+* *Compact sets*
+  ({forward}`ContMDiffSection.exists_compacts_subset_range_ofSupportedIn_and_isCompact_preimage`). A
+  compact set of compactly supported sections lies in a single stage and is compact there, for the
+  compact derivative topology of that stage.
+* *Compact families*
+  ({forward}`ContMDiffSection.exists_compacts_continuous_ofSupportedIn_comp_eq_of_continuous`). A
+  continuous family of compactly supported sections parametrized by a compact space, for instance a
+  path or a homotopy, factors continuously through a single stage. So questions about such families
+  reduce to the fixed-support stages, where the topology is the compact derivative one.
 
-The argument is the classical one for test functions. If `B` is not supported in any single
-compact set, choose `sₖ ∈ B` and points `xₖ` leaving every compact set with `sₖ(xₖ) ≠ 0`, and
-continuous linear functionals `ℓₖ` on the fibres with `ℓₖ(sₖ(xₖ)) = 1`. The linear map
-`s ↦ (k ℓₖ(s(xₖ)))ₖ` into `ℓ^∞` is continuous: on each stage only finitely many of the points
-`xₖ` lie in the support, so it is a finite combination of point evaluations there. Its image of the
-bounded set `B` is then bounded, although the `k`-th coordinate of the image of `sₖ` is `k`.
+The argument is the classical one for test functions. If $`B` is not supported in any single compact
+set, choose $`s_k \in B` and points $`x_k` leaving every compact set with $`s_k(x_k) \ne 0`, and
+continuous linear functionals $`\mathcal{l}_k` on the fibres with $`\mathcal{l}_k(s_k(x_k)) = 1`.
+The linear map $`s \mapsto (k \mathcal{l}_k(s(x_k)))_k` into $`\mathcal{l}^{\infty}` is continuous:
+on each stage only finitely many of the points $`x_k` lie in the support, so it is a finite
+combination of point evaluations there. Its image of the bounded set $`B` is then bounded, although
+the $`k`-th coordinate of the image of $`s_k` is $`k`.
 
-The hypotheses on `M` are those of a compact exhaustion (Mathlib's `CompactExhaustion`), which
-supplies points leaving every compact set; the frame domains must cover `M`, so that point
+The hypotheses on $`M` are those of a compact exhaustion (Mathlib's {name}`CompactExhaustion`),
+which supplies points leaving every compact set; the frame domains must cover $`M`, so that point
 evaluations are continuous.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, second edition, McGraw-Hill, 1991, Theorem 6.5 (bounded subsets
-  of the test functions `𝒟(Ω)` lie in some `𝒟_K`).
-* J. Dieudonné and L. Schwartz, *La dualité dans les espaces (F) et (LF)*, Annales de l'Institut
+* W. Rudin, _Functional Analysis_, second edition, McGraw-Hill, 1991, Theorem 6.5 (bounded subsets
+  of the test functions $`\mathcal{D}(\Omega)` lie in some $`\mathcal{D}_K`).
+* J. Dieudonné and L. Schwartz, _La dualité dans les espaces (F) et (LF)_, Annales de l'Institut
   Fourier 1 (1949), 61–101 (bounded sets of strict inductive limits).
 -/
 
@@ -70,10 +75,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- Weighted evaluation along a sequence of points leaving every compact set is a continuous
-linear map into `ℓ^∞`: for points `x k` with `Tendsto x atTop (cocompact M)`, weights `a k` and
-continuous linear functionals `ℓ k` on the fibres, `t ↦ (a k * ℓ k (t (x k)))ₖ` is continuous for
-the test topology. Each fixed-compact stage sees only finitely many of the points `x k`. -/
+/-- Weighted evaluation along a sequence of points leaving every compact set is a continuous linear
+map into $`\mathcal{l}^{\infty}`: for points $`x(k)` with {lean}`Tendsto x atTop (cocompact M)`,
+weights $`a(k)` and continuous linear functionals $`\mathcal{l} k` on the fibres,
+$`t \mapsto (a(k) \cdot \ell(k)(t(x(k))))_k` is continuous for the test topology. Each fixed-compact
+stage sees only finitely many of the points $`x(k)`. -/
 private theorem exists_continuousLinearMap_lp_apply (hcover : ∀ x, ∃ i, x ∈ U i) {x : ℕ → M}
     (hx : Tendsto x atTop (cocompact M)) (a : ℕ → ℝ) (ℓ : ∀ k, V (x k) →L[ℝ] ℝ) :
     letI := compactlySupportedTopology (I := I) (n := n) e U hU
@@ -125,7 +131,7 @@ private theorem exists_continuousLinearMap_lp_apply (hcover : ∀ x, ∃ i, x �
 
 variable [T2Space M] [SigmaCompactSpace M] [WeaklyLocallyCompactSpace M]
 
-/-- **Bounded sets of compactly supported sections have a common compact support.** For a
+/-- *Bounded sets of compactly supported sections have a common compact support.* For a
 covering frame system over a Hausdorff σ-compact locally compact manifold, every von Neumann
 bounded set of compactly supported sections, for the test topology, is supported in a single
 compact set. -/
@@ -164,7 +170,7 @@ theorem exists_compacts_forall_tsupport_subset_of_isVonNBounded (hcover : ∀ x,
   rw [hL, hℓ, mul_one, Real.norm_natCast] at hle
   exact absurd hle (not_le.2 hk)
 
-/-- **Compact sets of compactly supported sections lie in a single support stage.** For a
+/-- *Compact sets of compactly supported sections lie in a single support stage.* For a
 covering frame system over a Hausdorff σ-compact locally compact manifold, a compact set of
 compactly supported sections, for the test topology, is contained in the image of one
 fixed-compact stage, and it is compact for the compact derivative topology of that stage. -/
@@ -187,9 +193,9 @@ theorem exists_compacts_subset_range_ofSupportedIn_and_isCompact_preimage
   rw [(isEmbedding_ofSupportedIn e U hU K).isCompact_preimage_iff hrange]
   exact hB
 
-/-- **Compact families of compactly supported sections factor through a single support stage.**
+/-- *Compact families of compactly supported sections factor through a single support stage.*
 For a covering frame system over a Hausdorff σ-compact locally compact manifold, a continuous
-family `f : P → compactlySupported I F n V` of compactly supported sections parametrized by a
+family {lean}`f : P → compactlySupported I F n V` of compactly supported sections parametrized by a
 compact space, for the test topology, is the composite of a continuous family in one
 fixed-compact stage, with its compact derivative topology, and the inclusion of that stage. -/
 theorem exists_compacts_continuous_ofSupportedIn_comp_eq_of_continuous

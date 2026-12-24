@@ -25,34 +25,38 @@ set_option doc.verso true
 # The first variation of the Levi-Civita connection
 
 Let $`g_s` be a one-parameter family of smooth nondegenerate metrics on $`M`, of any signature,
-jointly $`C^2` in $`(s, x)` as a map into the bundle of bilinear forms on $`TM`, and let $`\nabla^s` be a
-Levi-Civita connection of $`g_s` for $`s` near $`t`. Write $`h = \partial_s g_s` for the parameter derivative
-at $`s = t`, a symmetric field of bilinear forms. This file proves that for a vector field $`Y`
-which is differentiable at $`x`, the curve $`s \mapsto \nabla^s_v Y` in $`T_x M` is differentiable at $`t`, and
-that its derivative $`(\partial_t \nabla)_v Y` satisfies the *first variation formula*
+jointly $`C^2` in $`(s, x)` as a map into the bundle of bilinear forms on $`TM`, and let $`\nabla^s`
+be a Levi-Civita connection of $`g_s` for $`s` near $`t`. Write $`h = \partial_s g_s` for the
+parameter derivative at $`s = t`, a symmetric field of bilinear forms. This file proves that for a
+vector field $`Y` which is differentiable at $`x`, the curve $`s \mapsto \nabla^s_v Y` in $`T_x M`
+is differentiable at $`t`, and that its derivative $`(\partial_t \nabla)_v Y` satisfies the *first
+variation formula*
 
 $`2 g_t((\partial_t \nabla)_v Y, w) = (\nabla^t_v h)(Y, w) + (\nabla^t_Y h)(v, w) - (\nabla^t_w h)(v, Y)`,
 
-where $`\nabla^t h` is the covariant derivative {name}`CovariantDerivative.derivBilinearTensor` of $`h`. In
-index notation this is the classical variation $`\partial_t \Gamma^k_{ij} = \frac{1}{2} g^{kl} (\nabla_i h_{jl} + \nabla_j h_{il} - \nabla_l h_{ij})`
+where $`\nabla^t h` is the covariant derivative {name}`CovariantDerivative.derivBilinearTensor` of
+$`h`. In index notation this is the classical variation
+$`\partial_t \Gamma^k_{ij} = \frac{1}{2} g^{kl} (\nabla_i h_{jl} + \nabla_j h_{il} - \nabla_l h_{ij})`
 of the Christoffel symbols.
 
 For a smooth family $`g` of nondegenerate metrics over a parameter manifold $`P`, as bundled by
 {name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`, the formula holds along every parameter
 curve $`c` differentiable at $`t`, provided the connections are Levi-Civita near $`t`. Here $`h` is
 the first variation $`\delta_{c'(t)} g` of the family in the direction of the velocity of $`c`.
-Consequently the derivative at $`t` of $`s \mapsto \nabla^{c(s)}_v Y` depends only on $`c(t)` and $`c'(t)`.
+Consequently the derivative at $`t` of $`s \mapsto \nabla^{c(s)}_v Y` depends only on $`c(t)` and
+$`c'(t)`.
 
-The proof differentiates the Koszul formula $`2 g_s(\nabla^s_X Y, Z) = K_{g_s}(X, Y, Z)` in $`s`. The
-parameter derivative of the Koszul expression is the Koszul expression of $`h`
+The proof differentiates the Koszul formula $`2 g_s(\nabla^s_X Y, Z) = K_{g_s}(X, Y, Z)` in $`s`.
+The parameter derivative of the Koszul expression is the Koszul expression of $`h`
 ({name}`TauCeti.Manifold.hasDerivAt_koszulBilinear`, in
 {module}`TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.KoszulVariation`).
-Differentiability of $`s \mapsto \nabla^s_v Y` comes from writing it as $`g_s^{-1}` applied to half the Koszul
-covector, and the identity
+Differentiability of $`s \mapsto \nabla^s_v Y` comes from writing it as $`g_s^{-1}` applied to half
+the Koszul covector, and the identity
 {name}`TauCeti.Manifold.koszulBilinear_sub_two_mul_apply_eq_derivBilinearTensor` turns
 $`K_h(v, Y, w) - 2 h(\nabla^t_v Y, w)` into the right-hand side. No positivity is used. Since the
-difference $`\nabla^s - \nabla^t` is tensorial, $`s \mapsto \nabla^s_v Y` differs by a constant from the same curve for any
-smooth extension of $`Y(x)`, so only differentiability of $`Y` at $`x` is needed.
+difference $`\nabla^s - \nabla^t` is tensorial, $`s \mapsto \nabla^s_v Y` differs by a constant from
+the same curve for any smooth extension of $`Y(x)`, so only differentiability of $`Y` at $`x` is
+needed.
 
 ## Main results
 
@@ -65,9 +69,11 @@ smooth extension of $`Y(x)`, so only differentiability of $`Y` at $`x` is needed
 In the namespace {name}`TauCeti.Manifold.ContMDiffNondegenerateMetricFamily`, for a smooth family
 over a parameter manifold along a parameter curve:
 
-* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection)}`differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection` and
-  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection)}`two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection`: the two results above,
-  with $`h` the first variation of the family in the direction of the velocity of the curve.
+* {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection)}`differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection`
+  and
+  {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection)}`two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection`:
+  the two results above, with $`h` the first variation of the family in the direction of the
+  velocity of the curve.
 * {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.deriv_covariantDerivative_apply_eq_of_mfderiv_eq)}`deriv_covariantDerivative_apply_eq_of_mfderiv_eq`:
   the variation of the connection depends only on the position and velocity of the curve.
 * {forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetricFamily.hasDerivAt_difference_of_isLeviCivitaConnection)}`hasDerivAt_difference_of_isLeviCivitaConnection`
@@ -145,9 +151,10 @@ private theorem two_mul_apply_deriv_eq_of_koszul_derivative
   have h := hprod.unique (hK.congr_of_eventuallyEq heq)
   linarith
 
-/-- The curve $`s \mapsto \nabla^s_v Y` differs by a constant from the curve $`s \mapsto \nabla^s_v Y_0` for the extension
-$`Y_0` of {lean}`Y x`: the difference $`\nabla^s - \nabla^t` is tensorial, so $`\nabla^s_v Y - \nabla^t_v Y` depends on
-{lean}`Y` only through {lean}`Y x`. -/
+/-- The curve $`s \mapsto \nabla^s_v Y` differs by a constant from the curve
+$`s \mapsto \nabla^s_v Y_0` for the extension $`Y_0` of {lean}`Y x`: the difference
+$`\nabla^s - \nabla^t` is tensorial, so $`\nabla^s_v Y - \nabla^t_v Y` depends on {lean}`Y` only
+through {lean}`Y x`. -/
 private theorem apply_eq_apply_extend_add (hY : MDiffAt (T% Y) x) (s : ℝ) (v : TangentSpace I x) :
     cov s Y x v = cov s (extend E (Y x)) x v + (cov t Y x v - cov t (extend E (Y x)) x v) := by
   have hd {Z : Π x : M, TangentSpace I x} (hZ : MDiffAt (T% Z) x) :=
@@ -237,8 +244,9 @@ private theorem two_mul_apply_deriv_eq_of_contMDiffAt
   -- Unfold `G` and `u` and read the pairing with `w` in the model space of the tangent fibre.
   exact hK.trans hid
 
-/-- For a vector field {lean}`Y` differentiable at {lean}`x`, the curve $`s \mapsto \nabla^s_v Y` has the same
-derivative at {lean}`t` as the curve $`s \mapsto \nabla^s_v Y_0` for the extension $`Y_0` of {lean}`Y x`. -/
+/-- For a vector field {lean}`Y` differentiable at {lean}`x`, the curve $`s \mapsto \nabla^s_v Y`
+has the same derivative at {lean}`t` as the curve $`s \mapsto \nabla^s_v Y_0` for the extension
+$`Y_0` of {lean}`Y x`. -/
 private theorem hasDerivAt_apply_of_extend
     (hcov : ∀ᶠ s in 𝓝 t, (g s).IsLeviCivitaConnection (cov s))
     (hg : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
@@ -258,10 +266,10 @@ private theorem hasDerivAt_apply_of_extend
   exact h
 
 /-- *Levi-Civita connections vary differentiably with the metric.* Let $`g_s` be a family of smooth
-nondegenerate metrics, jointly $`C^2` in $`(s, y)` at $`(t, x)`, and let $`\nabla^s` be a Levi-Civita
-connection of $`g_s` for $`s` near {lean}`t`. Then for every vector field {lean}`Y` which is
-differentiable at {lean}`x` and every $`v \in T_x M`, the curve $`s \mapsto \nabla^s_v Y` in $`T_x M` is
-differentiable at {lean}`t`. -/
+nondegenerate metrics, jointly $`C^2` in $`(s, y)` at $`(t, x)`, and let $`\nabla^s` be a
+Levi-Civita connection of $`g_s` for $`s` near {lean}`t`. Then for every vector field {lean}`Y`
+which is differentiable at {lean}`x` and every $`v \in T_x M`, the curve $`s \mapsto \nabla^s_v Y`
+in $`T_x M` is differentiable at {lean}`t`. -/
 theorem differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection
     (hcov : ∀ᶠ s in 𝓝 t, (g s).IsLeviCivitaConnection (cov s))
     (hg : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
@@ -275,14 +283,15 @@ theorem differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection
 
 /-- *The first variation of the Levi-Civita connection.* Let $`g_s` be a family of smooth
 nondegenerate metrics, jointly $`C^2` in $`(s, y)` at $`(t, x)`, with parameter derivative
-$`h = \partial_s g_s` at $`s = t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_s` for $`s` near
-{lean}`t`. Then for every vector field {lean}`Y` differentiable at {lean}`x` and all
+$`h = \partial_s g_s` at $`s = t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_s` for
+$`s` near {lean}`t`. Then for every vector field {lean}`Y` differentiable at {lean}`x` and all
 $`v, w \in T_x M`,
 
 $`2 g_t((\partial_t \nabla)_v Y, w) = (\nabla^t_v h)(Y, w) + (\nabla^t_Y h)(v, w) - (\nabla^t_w h)(v, Y)`,
 
-where $`(\partial_t \nabla)_v Y` is the derivative at {lean}`t` of $`s \mapsto \nabla^s_v Y` and $`\nabla^t h` is the covariant
-derivative {name}`CovariantDerivative.derivBilinearTensor` of {lean}`h` along $`\nabla^t`. -/
+where $`(\partial_t \nabla)_v Y` is the derivative at {lean}`t` of $`s \mapsto \nabla^s_v Y` and
+$`\nabla^t h` is the covariant derivative {name}`CovariantDerivative.derivBilinearTensor` of
+{lean}`h` along $`\nabla^t`. -/
 theorem two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection
     (hcov : ∀ᶠ s in 𝓝 t, (g s).IsLeviCivitaConnection (cov s))
     (hg : ContMDiffAt (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) 2
@@ -419,9 +428,9 @@ end FirstOrderPath
 
 /-- *Levi-Civita connections vary differentiably along a parameter curve.* Let {lean}`g` be a smooth
 family of nondegenerate metrics parametrized by {lean}`P`, let {lean}`c` be differentiable at
-{lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_{c s}` near {lean}`t`. Then for every
-vector field {lean}`Y` which is differentiable at {lean}`x` and every $`v \in T_x M`, the curve
-$`s \mapsto \nabla^s_v Y` in $`T_x M` is differentiable at {lean}`t`. -/
+{lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_{c s}` near {lean}`t`. Then for
+every vector field {lean}`Y` which is differentiable at {lean}`x` and every $`v \in T_x M`, the
+curve $`s \mapsto \nabla^s_v Y` in $`T_x M` is differentiable at {lean}`t`. -/
 theorem differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (cov s))
@@ -433,13 +442,14 @@ theorem differentiableAt_covariantDerivative_apply_of_isLeviCivitaConnection
 smooth family of nondegenerate metrics parametrized by {lean}`P`, let {lean}`c` be differentiable at
 {lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_{c s}` near {lean}`t`. Write
 $`h = \delta_{c'(t)} g` for the first variation of {lean}`g` at {lean}`c t` in the direction of the
-velocity of {lean}`c`, which is the parameter derivative $`\partial_t g_{c t}`. Then for every vector field
-{lean}`Y` which is differentiable at {lean}`x` and all $`v, w \in T_x M`,
+velocity of {lean}`c`, which is the parameter derivative $`\partial_t g_{c t}`. Then for every
+vector field {lean}`Y` which is differentiable at {lean}`x` and all $`v, w \in T_x M`,
 
 $`2 g_{c t}((\partial_t \nabla)_v Y, w) = (\nabla^t_v h)(Y, w) + (\nabla^t_Y h)(v, w) - (\nabla^t_w h)(v, Y)`,
 
-where $`(\partial_t \nabla)_v Y` is the derivative at {lean}`t` of $`s \mapsto \nabla^s_v Y` and $`\nabla^t h` is the covariant
-derivative {name}`CovariantDerivative.derivBilinearTensor` of $`h` along $`\nabla^t`. -/
+where $`(\partial_t \nabla)_v Y` is the derivative at {lean}`t` of $`s \mapsto \nabla^s_v Y` and
+$`\nabla^t h` is the covariant derivative {name}`CovariantDerivative.derivBilinearTensor` of $`h`
+along $`\nabla^t`. -/
 theorem two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (cov s))
@@ -455,9 +465,9 @@ theorem two_mul_apply_deriv_eq_derivBilinearTensor_of_isLeviCivitaConnection
 /-- *The variation of the Levi-Civita connection vanishes where the metric variation is parallel.*
 Let {lean}`g` be a smooth family of nondegenerate metrics parametrized by {lean}`P`, let {lean}`c`
 be differentiable at {lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_{c s}` near
-{lean}`t`. If the first variation $`h = \delta_{c'(t)} g` is parallel at {lean}`y` for $`\nabla^t`, as for
-the conformal variation $`h = \lambda g_{c t}` by a constant $`\lambda`, then the derivative $`\Gamma'` at
-{lean}`t` of the difference tensors $`\nabla^s - \nabla^t` vanishes at {lean}`y`. -/
+{lean}`t`. If the first variation $`h = \delta_{c'(t)} g` is parallel at {lean}`y` for $`\nabla^t`,
+as for the conformal variation $`h = \lambda g_{c t}` by a constant $`\lambda`, then the derivative
+$`\Gamma'` at {lean}`t` of the difference tensors $`\nabla^s - \nabla^t` vanishes at {lean}`y`. -/
 theorem deriv_difference_eq_zero_of_derivBilinearTensor_eq_zero
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (cov s)) {y : M}
@@ -507,9 +517,10 @@ private theorem contMDiffOn_apply_deriv_difference [IsManifold IP 1 P]
 
 /-- *The variation of a family of Levi-Civita connections is a smooth tensor field.* Let {lean}`g`
 be a smooth family of nondegenerate metrics parametrized by {lean}`P`, let {lean}`c` be
-differentiable at {lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_{c s}` near {lean}`t`.
-Then the derivative $`\Gamma'` at {lean}`t` of the difference tensors $`\nabla^s - \nabla^t` is a smooth section
-of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`. -/
+differentiable at {lean}`t`, and let $`\nabla^s` be a Levi-Civita connection of $`g_{c s}` near
+{lean}`t`. Then the derivative $`\Gamma'` at {lean}`t` of the difference tensors
+$`\nabla^s - \nabla^t` is a smooth section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, TM))`.
+-/
 theorem contMDiff_deriv_difference_of_isLeviCivitaConnection [IsManifold IP 1 P]
     (hc : MDifferentiableAt 𝓘(ℝ) IP c t)
     (hcov : ∀ᶠ s in 𝓝 t, (g.metric (c s)).IsLeviCivitaConnection (cov s)) :
@@ -559,10 +570,11 @@ theorem contMDiff_deriv_difference_of_isLeviCivitaConnection [IsManifold IP 1 P]
 
 /-- *The variation of the Levi-Civita connection depends only on the position and velocity of the
 parameter curve.* Let {lean}`g` be a smooth family of nondegenerate metrics parametrized by
-{lean}`P`, and let $`\nabla^p` be a Levi-Civita connection of $`g_p` near the common parameter position. If
-two parameter curves {lean}`c₁` and {lean}`c₂` are differentiable at {lean}`t` and have the same
-position and velocity there, then for every vector field {lean}`Y` differentiable at {lean}`x` the
-curves $`s \mapsto \nabla^{c_1(s)}_v Y` and $`s \mapsto \nabla^{c_2(s)}_v Y` have the same derivative at {lean}`t`. -/
+{lean}`P`, and let $`\nabla^p` be a Levi-Civita connection of $`g_p` near the common parameter
+position. If two parameter curves {lean}`c₁` and {lean}`c₂` are differentiable at {lean}`t` and have
+the same position and velocity there, then for every vector field {lean}`Y` differentiable at
+{lean}`x` the curves $`s \mapsto \nabla^{c_1(s)}_v Y` and $`s \mapsto \nabla^{c_2(s)}_v Y` have the
+same derivative at {lean}`t`. -/
 theorem deriv_covariantDerivative_apply_eq_of_mfderiv_eq
     {cov : P → CovariantDerivative I E (fun x : M ↦ TangentSpace I x)} {c₁ c₂ : ℝ → P}
     (hcov : ∀ᶠ p in 𝓝 (c₁ t), (g.metric p).IsLeviCivitaConnection (cov p))

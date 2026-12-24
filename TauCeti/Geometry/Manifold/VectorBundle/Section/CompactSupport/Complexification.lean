@@ -8,38 +8,43 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.ChartTopology
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Complexification.Basic
 public import TauCeti.Analysis.Distribution.TestFunction.Postcomp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real and complex compactly supported bundle tests
 
-The algebraic comparisons in `CompactSupport.Complexification.Basic` identify native sections
-of a complexified real bundle with real pairs at all orders `n : ℕ∞ω`. This module adds
-continuity at orders `n : ℕ∞`, including every prescribed compact-support stage.
-On a finite-dimensional boundaryless Hausdorff `C^n`
-base, this is a real continuous linear equivalence for the existing
-compactly-supported final locally convex topologies. The fibre model can be arbitrary normed,
-infinite dimensional or incomplete. These results make no LF or strict inductive-limit assertion.
+The algebraic comparisons in
+{module}`TauCeti.Geometry.Manifold.VectorBundle.Section.CompactSupport.Complexification.Basic`
+identify native sections of a complexified real bundle with real pairs at all orders
+$`n \in \mathbb{N}_\infty^\omega`. This module adds continuity at orders $`n \in \mathbb{N}_\infty`,
+including every prescribed compact-support stage. On a finite-dimensional boundaryless Hausdorff
+$`C^n` base, this is a real continuous linear equivalence for the existing compactly-supported final
+locally convex topologies. The fibre model can be arbitrary normed, infinite dimensional or
+incomplete. These results make no LF or strict inductive-limit assertion.
 
-The real and imaginary projections commute with chart extension and constant model
-postcomposition. Every complexified atlas frame comes from a real atlas frame, so the native
-chart-finality criterion proves continuity. The compact stages retain their original frame
-subspace topologies. Cover choices compare through the existing
-`ContMDiffSection.compactlySupportedTopology_eq_of_covers`. Original real tests identify with the
-pullback of the existing native
-`TauCeti.realPoints` submodule, using the original real scalar action explicitly.
+The real and imaginary projections commute with chart extension and constant model postcomposition.
+Every complexified atlas frame comes from a real atlas frame, so the native chart-finality criterion
+proves continuity. The compact stages retain their original frame subspace topologies. Cover choices
+compare through the existing {name}`ContMDiffSection.compactlySupportedTopology_eq_of_covers`.
+Original real tests identify with the pullback of the existing native {name}`TauCeti.realPoints`
+submodule, using the original real scalar action explicitly.
 
 ## Main definitions
 
-* `ContMDiffSection.CompactlySupported.complexificationCLEProd`: the real pair equivalence.
-* `ContMDiffSection.SupportedIn.complexificationCLEProd`: the same comparison at each compact stage.
-* `ContMDiffSection.CompactlySupported.realPointsConjCLE` and
-  `ContMDiffSection.SupportedIn.realPointsConjCLE`: the native real fixed subspaces.
-* `ContMDiffSection.CompactlySupported.smulICLE` and `ContMDiffSection.CompactlySupported.conjCLE`:
-  the quarter-turn and conjugation, with actual original-fibre evaluation and exact support laws.
+* {forward}`ContMDiffSection.CompactlySupported.complexificationCLEProd`: the real pair equivalence.
+* {forward}`ContMDiffSection.SupportedIn.complexificationCLEProd`: the same comparison at each
+  compact stage.
+* {forward}`ContMDiffSection.CompactlySupported.realPointsConjCLE` and
+  {forward}`ContMDiffSection.SupportedIn.realPointsConjCLE`: the native real fixed subspaces.
+* {forward}`ContMDiffSection.CompactlySupported.smulICLE` and
+  {forward}`ContMDiffSection.CompactlySupported.conjCLE`: the quarter-turn and conjugation, with
+  actual original-fibre evaluation and exact support laws.
 
 ## References
 
-* Trèves, *Topological Vector Spaces, Distributions and Kernels*, Chapter 13 (test-function spaces).
+* Trèves, _Topological Vector Spaces, Distributions and Kernels_, Chapter 13 (test-function spaces).
 -/
 
 public section

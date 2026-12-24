@@ -8,40 +8,55 @@ module
 public import TauCeti.Topology.VectorBundle.FiniteRank.Hom
 public import TauCeti.Geometry.Manifold.ContMDiff.Kronecker
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Picard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and holomorphic Hom cores
 
-The Hom core `FiniteRankBundleCore.hom A D` of two finite-rank `C^n` cores is `C^n`: its
-transitions are the operator conjugations `homCoordConj (A.core.coordChange j i x)
-(D.core.coordChange i j x)` of the original transitions. Over a complex manifold at regularity
-`∞` this is the holomorphic Hom bundle, on the existing Hom-core carrier.
+The Hom core {forward_lean (ns := TauCeti)}`FiniteRankBundleCore.hom A D` of two finite-rank
+$`C^n` cores is $`C^n`: its
+transitions are the operator conjugations
+$`\operatorname{homCoordConj}(\operatorname{coordChange}_A(j, i, x), \operatorname{coordChange}_D(i, j, x))`
+of the original transitions. Over a complex manifold at regularity $`\infty` this is the holomorphic
+Hom bundle, on the existing Hom-core carrier.
 
-The bifunctor `homMap`, the evaluation `homEv` and the currying `homCurry` preserve regularity:
+The bifunctor {name (full := TauCeti.FiniteRankBundleCore.homMap)}`homMap`, the evaluation
+{forward (full := TauCeti.ContMDiffFiniteRankBundleCore.homEv)}`homEv` and the currying
+{name (full := TauCeti.FiniteRankBundleCore.homCurry)}`homCurry` preserve regularity:
 
-* `contMDiffOn_inChartCoordinates_homMap`: in charts, `homMap f g` is the operator conjugation of
-  the chart operators of `f` and `g`, so `C^n` chart operators give `C^n` chart operators, without
-  completeness of `𝕜` or regularity of the cores;
-* `contMDiff_totalSpaceMap_homMap`, `contMDiff_totalSpaceMap_homEv`,
-  `contMDiff_totalSpaceMap_homCurry`: between `C^n` cores, these bundle maps are `C^n` on total
-  spaces whenever their inputs are.
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiffOn_inChartCoordinates_homMap)}`contMDiffOn_inChartCoordinates_homMap`:
+  in charts, $`\operatorname{homMap}(f, g)` is the operator conjugation of the chart operators of
+  $`f` and $`g`, so $`C^n` chart operators give $`C^n` chart operators, without completeness of
+  $`\mathbb{k}` or regularity of the cores;
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_homMap)}`contMDiff_totalSpaceMap_homMap`,
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_homEv)}`contMDiff_totalSpaceMap_homEv`,
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_homCurry)}`contMDiff_totalSpaceMap_homCurry`:
+  between $`C^n` cores, these bundle maps are $`C^n` on total spaces whenever their inputs are.
 
-Consequently the tensor-Hom adjunction of finite-rank cores restricts to `C^n` cores and `C^n`
-bundle maps, and `ContMDiffFiniteRankBundleCore I n B` is a monoidal closed category whose
-internal Hom has underlying core `FiniteRankBundleCore.hom`
-(`ContMDiffFiniteRankBundleCore.toCore_ihom_obj`), with evaluation, coevaluation, currying and
-precomposition given by the corresponding maps of finite-rank cores. For `I = 𝓘(ℂ, EB)` and
-`n = ∞` this is the closed structure of holomorphic finite-rank cores.
+Consequently the tensor-Hom adjunction of finite-rank cores restricts to $`C^n` cores and $`C^n`
+bundle maps, and
+{name (full := TauCeti.ContMDiffFiniteRankBundleCore)}`ContMDiffFiniteRankBundleCore` over $`B` for
+the model $`I` at regularity $`n` is a monoidal closed category whose internal Hom has underlying
+core {name (full := TauCeti.FiniteRankBundleCore.hom)}`FiniteRankBundleCore.hom`
+({forward (full := TauCeti.ContMDiffFiniteRankBundleCore.toCore_ihom_obj)}`ContMDiffFiniteRankBundleCore.toCore_ihom_obj`),
+with evaluation, coevaluation, currying and precomposition given by the corresponding maps of
+finite-rank cores. For $`I = \mathcal{I}(\mathbb{C}, EB)` and $`n = \infty` this is the closed
+structure of holomorphic finite-rank cores.
 
-Over a complete scalar field, `FiniteRankBundleCore.homTotalSpaceDiffeomorph` identifies the
-total space of `hom A D` with Mathlib's Hom bundle between `A.core.Fiber` and `D.core.Fiber`.
-Its underlying homeomorphism is `FiniteRankBundleCore.homTotalSpaceHomeomorph`, so it reads a
-coordinate vector as an operator through `ContinuousLinearEquiv.finProdCLM` on every fibre.
+Over a complete scalar field,
+{forward (full := TauCeti.FiniteRankBundleCore.homTotalSpaceDiffeomorph)}`FiniteRankBundleCore.homTotalSpaceDiffeomorph`
+identifies the total space of $`\hom(A, D)` with Mathlib's Hom bundle between the fibres of the core
+of $`A` and the fibres of the core of $`D`. Its underlying homeomorphism is
+{name (full := TauCeti.FiniteRankBundleCore.homTotalSpaceHomeomorph)}`FiniteRankBundleCore.homTotalSpaceHomeomorph`,
+so it reads a coordinate vector as an operator through {name}`ContinuousLinearEquiv.finProdCLM` on
+every fibre.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, §3.
-* D. Huybrechts, *Complex Geometry: An Introduction*, §2.2.
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, §3.
+* D. Huybrechts, _Complex Geometry: An Introduction_, §2.2.
 -/
 
 public section
@@ -57,7 +72,7 @@ variable {𝕜 B : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace B]
   {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
   [TopologicalSpace HB] [ChartedSpace HB B] {I : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
 
-/-- The Hom core of two finite-rank `C^n` cores is `C^n`. For complex scalars and `n = ∞`,
+/-- The Hom core of two finite-rank $`C^n` cores is $`C^n`. For complex scalars and $`n = \infty`,
 this equips the shared Hom core with its holomorphic structure. -/
 instance isContMDiff_hom (A D : FiniteRankBundleCore 𝕜 B)
     [A.core.IsContMDiff I n] [D.core.IsContMDiff I n] :
@@ -71,8 +86,8 @@ instance isContMDiff_hom (A D : FiniteRankBundleCore 𝕜 B)
 
 variable {A A' D D' C : FiniteRankBundleCore 𝕜 B}
 
-/-- If the chart operators of `f` and `g` are `C^n`, so are the chart operators of `homMap f g`.
-Neither regularity of the cores nor completeness of `𝕜` is needed. -/
+/-- If the chart operators of {lean}`f` and {lean}`g` are $`C^n`, so are the chart operators of
+{lean}`homMap f g`. Neither regularity of the cores nor completeness of {lean}`𝕜` is needed. -/
 theorem contMDiffOn_inChartCoordinates_homMap (f : A' ⟶ A) (g : D ⟶ D')
     (hf : ∀ i j, ContMDiffOn I 𝓘(𝕜, (Fin A'.rank → 𝕜) →L[𝕜] (Fin A.rank → 𝕜)) n
       (fun x ↦ A'.core.inChartCoordinates A.core i j x (f.fiberMap x))
@@ -95,7 +110,7 @@ variable [A.core.IsContMDiff I n] [A'.core.IsContMDiff I n]
   [D.core.IsContMDiff I n] [D'.core.IsContMDiff I n] [C.core.IsContMDiff I n]
 
 omit [C.core.IsContMDiff I n] in
-/-- `homMap` of `C^n` bundle maps between `C^n` cores is `C^n` on total spaces, without
+/-- {name}`homMap` of $`C^n` bundle maps between $`C^n` cores is $`C^n` on total spaces, without
 completeness of the scalar field. In particular, the Hom bifunctor preserves holomorphic bundle
 maps. -/
 theorem contMDiff_totalSpaceMap_homMap (f : A' ⟶ A) (g : D ⟶ D')
@@ -111,7 +126,7 @@ theorem contMDiff_totalSpaceMap_homMap (f : A' ⟶ A) (g : D ⟶ D')
       (contMDiffOn_inChartCoordinates_of_contMDiff_totalSpaceMap g hg))
 
 omit [A'.core.IsContMDiff I n] [D'.core.IsContMDiff I n] [C.core.IsContMDiff I n] in
-/-- The evaluation map `A ⊗ hom A D ⟶ D` of `C^n` cores is `C^n` on total spaces. -/
+/-- The evaluation map {lean}`A ⊗ hom A D ⟶ D` of $`C^n` cores is $`C^n` on total spaces. -/
 theorem contMDiff_totalSpaceMap_homEv :
     ContMDiff (I.prod 𝓘(𝕜, Fin (A ⊗ hom A D).rank → 𝕜)) (I.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
       (homEv A D).totalSpaceMap := by
@@ -127,7 +142,7 @@ theorem contMDiff_totalSpaceMap_homEv :
       (D.core.coordChange i x x)) v
 
 omit [A'.core.IsContMDiff I n] [D.core.IsContMDiff I n] [D'.core.IsContMDiff I n] in
-/-- The coevaluation map `C ⟶ hom A (A ⊗ C)` of `C^n` cores is `C^n` on total spaces. -/
+/-- The coevaluation map {lean}`C ⟶ hom A (A ⊗ C)` of $`C^n` cores is $`C^n` on total spaces. -/
 theorem contMDiff_totalSpaceMap_homCurry_id :
     ContMDiff (I.prod 𝓘(𝕜, Fin C.rank → 𝕜)) (I.prod 𝓘(𝕜, Fin (hom A (A ⊗ C)).rank → 𝕜)) n
       (homCurry (𝟙 (A ⊗ C))).totalSpaceMap := by
@@ -144,8 +159,8 @@ theorem contMDiff_totalSpaceMap_homCurry_id :
       (C.core.coordChange x j x)) v
 
 omit [A'.core.IsContMDiff I n] [D'.core.IsContMDiff I n] in
-/-- Currying a `C^n` bundle map `A ⊗ C ⟶ D` of `C^n` cores gives a `C^n` bundle map
-`C ⟶ hom A D`. -/
+/-- Currying a $`C^n` bundle map $`A \otimes C \longrightarrow D` of $`C^n` cores gives a $`C^n`
+bundle map {lean}`C ⟶ hom A D`. -/
 theorem contMDiff_totalSpaceMap_homCurry (f : A ⊗ C ⟶ D)
     (hf : ContMDiff (I.prod 𝓘(𝕜, Fin (A ⊗ C).rank → 𝕜)) (I.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
       f.totalSpaceMap) :
@@ -163,7 +178,7 @@ end IsContMDiff
 
 /-! ### Identification with Mathlib's Hom bundle -/
 
-/-- Reading the vectors of the Hom core as operators is `C^n` on total spaces, in the induced
+/-- Reading the vectors of the Hom core as operators is $`C^n` on total spaces, in the induced
 Hom-bundle charts. -/
 theorem contMDiff_homFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) :
     ContMDiff (I.prod 𝓘(𝕜, Fin (hom A D).rank → 𝕜))
@@ -186,8 +201,8 @@ theorem contMDiff_homFiberEquiv (A D : FiniteRankBundleCore 𝕜 B) :
 
 variable [CompleteSpace 𝕜]
 
-/-- The Hom core and Mathlib's Hom bundle are `C^n` diffeomorphic by the canonical
-identification `homFiberEquiv` of each coordinate vector with an operator between fibres. -/
+/-- The Hom core and Mathlib's Hom bundle are $`C^n` diffeomorphic by the canonical
+identification {name}`homFiberEquiv` of each coordinate vector with an operator between fibres. -/
 noncomputable def homTotalSpaceDiffeomorph (A D : FiniteRankBundleCore 𝕜 B)
     (I : ModelWithCorners 𝕜 EB HB) (n : ℕ∞ω) :
     (hom A D).core.TotalSpace ≃ₘ^n⟮I.prod 𝓘(𝕜, Fin (hom A D).rank → 𝕜),
@@ -221,7 +236,7 @@ theorem homTotalSpaceDiffeomorph_symm_apply (A D : FiniteRankBundleCore 𝕜 B)
 
 end TauCeti.FiniteRankBundleCore
 
-/-! ### The monoidal closed category of `C^n` cores -/
+/-! ### The monoidal closed category of $`C^n` cores -/
 
 namespace TauCeti.ContMDiffFiniteRankBundleCore
 
@@ -232,7 +247,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {HB : Type*} [TopologicalSpace HB] {I : ModelWithCorners 𝕜 EB HB} {n : ℕ∞ω}
   {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
 
-/-- The internal Hom functor `D ↦ hom A D` on `C^n` cores, acting on `C^n` bundle maps by
+/-- The internal Hom functor $`D \mapsto \hom A D` on $`C^n` cores, acting on $`C^n` bundle maps by
 postcomposition. -/
 -- Expose the object map so that `((homRightFunctor A).obj D).toCore` reduces to `hom`.
 @[expose]
@@ -253,7 +268,7 @@ noncomputable def homRightFunctor (A : ContMDiffFiniteRankBundleCore I n B) :
     {D D' : ContMDiffFiniteRankBundleCore I n B} (g : D ⟶ D') :
     ((homRightFunctor A).map g).toHom = homMap (𝟙 A.toCore) g.toHom := (rfl)
 
-/-- The `C^n` evaluation map `A ⊗ hom A D ⟶ D`. -/
+/-- The $`C^n` evaluation map $`A \otimes \hom A D \longrightarrow D`. -/
 noncomputable def homEv (A D : ContMDiffFiniteRankBundleCore I n B) :
     A ⊗ (homRightFunctor A).obj D ⟶ D :=
   ⟨FiniteRankBundleCore.homEv A.toCore D.toCore, FiniteRankBundleCore.contMDiff_totalSpaceMap_homEv⟩
@@ -261,8 +276,8 @@ noncomputable def homEv (A D : ContMDiffFiniteRankBundleCore I n B) :
 @[simp] theorem homEv_toHom (A D : ContMDiffFiniteRankBundleCore I n B) :
     (homEv A D).toHom = FiniteRankBundleCore.homEv A.toCore D.toCore := (rfl)
 
-/-- Currying of `C^n` bundle maps `A ⊗ X ⟶ Y` to `C^n` bundle maps `X ⟶ hom A Y`, with inverse
-given by evaluation. -/
+/-- Currying of $`C^n` bundle maps $`A \otimes X \longrightarrow Y` to $`C^n` bundle maps
+$`X \longrightarrow \hom A Y`, with inverse given by evaluation. -/
 noncomputable def homCurryEquiv (A X Y : ContMDiffFiniteRankBundleCore I n B) :
     (A ⊗ X ⟶ Y) ≃ (X ⟶ (homRightFunctor A).obj Y) where
   toFun f := ⟨homCurry f.toHom,
@@ -282,7 +297,7 @@ noncomputable def homCurryEquiv (A X Y : ContMDiffFiniteRankBundleCore I n B) :
     (g : X ⟶ (homRightFunctor A).obj Y) :
     (homCurryEquiv A X Y).symm g = (A ◁ g) ≫ homEv A Y := (rfl)
 
-/-- The tensor-Hom adjunction `tensorLeft A ⊣ homRightFunctor A` for `C^n` cores. -/
+/-- The tensor-Hom adjunction {lean}`tensorLeft A ⊣ homRightFunctor A` for $`C^n` cores. -/
 noncomputable def homAdjunction (A : ContMDiffFiniteRankBundleCore I n B) :
     tensorLeft A ⊣ homRightFunctor A :=
   Adjunction.mkOfHomEquiv
@@ -296,8 +311,8 @@ noncomputable def homAdjunction (A : ContMDiffFiniteRankBundleCore I n B) :
     (homAdjunction A).homEquiv X Y = homCurryEquiv A X Y := by
   rw [homAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
 
-/-- `C^n` finite-rank cores form a monoidal closed category, with internal Hom the Hom core.
-Over a complex manifold at regularity `∞` this is the closed structure of holomorphic cores. -/
+/-- $`C^n` finite-rank cores form a monoidal closed category, with internal Hom the Hom core. Over a
+complex manifold at regularity $`\infty` this is the closed structure of holomorphic cores. -/
 noncomputable instance : MonoidalClosed (ContMDiffFiniteRankBundleCore I n B) where
   closed A := { rightAdj := homRightFunctor A, adj := homAdjunction A }
 
@@ -342,7 +357,8 @@ theorem ihom_adjunction (A : ContMDiffFiniteRankBundleCore I n B) :
   rw [← MonoidalClosed.curry_id_eq_coev, monoidalClosed_curry_toHom, id_toHom]
   rfl
 
-/-- Precomposition in the monoidal closed structure of `C^n` cores is `homMap f (𝟙 D)`. -/
+/-- Precomposition in the monoidal closed structure of $`C^n` cores is
+{lean}`homMap f.toHom (𝟙 D.toCore)`. -/
 @[simp] theorem monoidalClosed_pre_app_toHom {A A' : ContMDiffFiniteRankBundleCore I n B}
     (f : A' ⟶ A) (D : ContMDiffFiniteRankBundleCore I n B) :
     ((MonoidalClosed.pre f).app D).toHom = homMap f.toHom (𝟙 D.toCore) := by

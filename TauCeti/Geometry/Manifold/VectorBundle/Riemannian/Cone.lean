@@ -9,13 +9,15 @@ public import TauCeti.Geometry.Manifold.Riemannian.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Topology
 import TauCeti.Topology.VectorBundle.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Openness of the metric cone on a compact base
 
-The positive-definite smooth sections of the symmetric bilinear bundle form an open cone in
-the compact derivative topology whenever the base is compact and the bundle has finite rank.
-The topology is the existing `ContMDiffSection.frameTopology`, for any supplied covering system
-of smooth frames of the symmetric bundle. No background metric is chosen.
+The positive-definite smooth sections of the symmetric bilinear bundle form an open cone in the
+compact derivative topology whenever the base is compact and the bundle has finite rank. The
+topology is the existing {name}`ContMDiffSection.frameTopology`, for any supplied covering system of
+smooth frames of the symmetric bundle. No background metric is chosen.
 
 More locally, positivity on any compact subset of the base is an open condition on sections.
 This follows from the openness of positive definiteness in the total space and joint continuity
@@ -28,7 +30,7 @@ finite-atlas C² topologies on metrics.
 
 ## References
 
-* R. Hamilton, *The inverse function theorem of Nash and Moser*, Part I, Example 1.1.5,
+* R. Hamilton, _The inverse function theorem of Nash and Moser_, Part I, Example 1.1.5,
   for the smooth section space containing the metric cone.
 -/
 

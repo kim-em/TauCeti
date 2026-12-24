@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing Riemannian metrics along an open cover
 
-Let `U` and `V` be open subsets covering the base of a vector bundle, and let `g₁` and `g₂` be
-`C^n` Riemannian metrics on the bundle which agree over `U ∩ V`. Then there is a `C^n` Riemannian
-metric equal to `g₁` over `U` and to `g₂` over `V`. Positivity and boundedness of the
-unit ball are fibrewise conditions, and smoothness is local: near a point of `U` the glued metric
-is `g₁`, and near a point of `V` it is `g₂`.
+Let $`U` and $`V` be open subsets covering the base of a vector bundle, and let $`g_1` and $`g_2` be
+$`C^n` Riemannian metrics on the bundle which agree over $`U \cap V`. Then there is a $`C^n`
+Riemannian metric equal to $`g_1` over $`U` and to $`g_2` over $`V`. Positivity and boundedness of
+the unit ball are fibrewise conditions, and smoothness is local: near a point of $`U` the glued
+metric is $`g_1`, and near a point of $`V` it is $`g_2`.
 
 This is how metrics built separately on overlapping regions, for instance on the two ends of a
 cylinder that agree with a common product metric on the overlap, are assembled into one metric.
 
 ## Main definitions and results
 
-* `Bundle.ContMDiffRiemannianMetric.piecewise`: the metric equal to `g₁` over `U` and to `g₂`
-  over `V`.
-* `Bundle.ContMDiffRiemannianMetric.piecewise_inner_of_mem_left` and
-  `Bundle.ContMDiffRiemannianMetric.piecewise_inner_of_mem_right`: its inner products over `U`
-  and over `V`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.piecewise`: the metric equal to $`g_1` over $`U` and to
+  $`g_2` over $`V`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.piecewise_inner_of_mem_left` and
+  {forward}`Bundle.ContMDiffRiemannianMetric.piecewise_inner_of_mem_right`: its inner products over
+  $`U` and over $`V`.
 -/
 
 public section
@@ -48,8 +51,9 @@ variable
   {U V : Set B}
 
 open Classical in
-/-- Glue two `C^n` Riemannian metrics `g₁` and `g₂` which agree over the overlap of two open sets
-`U` and `V` covering the base: the result is `g₁` over `U` and `g₂` over `V`. -/
+/-- Glue two $`C^n` Riemannian metrics {lean}`g₁` and {lean}`g₂` which agree over the overlap of two
+open sets {lean}`U` and {lean}`V` covering the base: the result is {lean}`g₁` over {lean}`U` and
+{lean}`g₂` over {lean}`V`. -/
 def piecewise (g₁ g₂ : ContMDiffRiemannianMetric IB n F E) (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) (h : ∀ b ∈ U ∩ V, g₁.inner b = g₂.inner b) :
     ContMDiffRiemannianMetric IB n F E where
@@ -72,12 +76,12 @@ def piecewise (g₁ g₂ : ContMDiffRiemannianMetric IB n F E) (hU : IsOpen U) (
 variable {g₁ g₂ : ContMDiffRiemannianMetric IB n F E} {hU : IsOpen U} {hV : IsOpen V}
   {hUV : U ∪ V = univ} {h : ∀ b ∈ U ∩ V, g₁.inner b = g₂.inner b}
 
-/-- Over `U`, the glued metric is `g₁`. -/
+/-- Over {lean}`U`, the glued metric is {lean}`g₁`. -/
 theorem piecewise_inner_of_mem_left {b : B} (hb : b ∈ U) :
     (g₁.piecewise g₂ hU hV hUV h).inner b = g₁.inner b := by
   simp [piecewise, hb]
 
-/-- Over `V`, the glued metric is `g₂`. -/
+/-- Over {lean}`V`, the glued metric is {lean}`g₂`. -/
 theorem piecewise_inner_of_mem_right {b : B} (hb : b ∈ V) :
     (g₁.piecewise g₂ hU hV hUV h).inner b = g₂.inner b := by
   by_cases hbU : b ∈ U

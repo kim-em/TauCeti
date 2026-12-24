@@ -6,50 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Holder.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder sections supported in one chart
 
-Let `V → M` be a `Cⁿ` real vector bundle with Banach model fibre `F` over a `Cⁿ` manifold without
-boundary, let `A` be a finite bundle atlas, and let `L` be a closed subset of the domain of
-chart `i`. An element of the Hölder space `C^{k,α}(V)` of `TauCeti.HolderSection A k α` whose
-underlying section vanishes off `L` is determined by its chart-`i` component
-(`TauCeti.HolderSection.eq_of_component_eq`). Conversely, for `k + 1 ≤ n` and `α ≤ 1`, every
-function of `C^{k,α}(A.image i)` vanishing at the points of the chart image outside the image of
-`L` is the chart-`i` component of such an element: the section reading as this function in
-chart `i` and vanishing off the domain of chart `i` has `C^{k,α}` readings in every chart
-(`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_notMem_eq_zero`).
+Let $`V \to M` be a $`C^n` real vector bundle with Banach model fibre $`F` over a $`C^n` manifold
+without boundary, let $`A` be a finite bundle atlas, and let $`L` be a closed subset of the domain
+of chart $`i`. An element of the Hölder space $`C^{k,\alpha}(V)` ({name}`TauCeti.HolderSection`)
+whose underlying section vanishes off $`L` is determined by its chart-$`i` component
+({forward}`TauCeti.HolderSection.eq_of_component_eq`). Conversely, for $`k + 1 \le n` and
+$`\alpha \le 1`, every function of $`C^{k,\alpha}(\operatorname{image}(A, i))` vanishing at the
+points of the chart image outside the image of $`L` is the chart-$`i` component of such an element:
+the section reading as this function in chart $`i` and vanishing off the domain of chart $`i` has
+$`C^{k,\alpha}` readings in every chart
+({name}`TauCeti.FiniteBundleAtlas.memHolderSection_of_forall_notMem_eq_zero`).
 
-This **extension by zero** `TauCeti.HolderSection.extendByZeroL` is a continuous linear map from
-the closed subspace `TauCeti.HolderSection.chartZeroOff A k α i L` of such functions into
-`C^{k,α}(V)`, by the closed graph theorem. So the `C^{k,α}(V)` norm of a section supported in `L`
-is controlled by the `C^{k,α}` norm of its reading in chart `i` alone. This localizes questions
-about `C^{k,α}(V)` to a single chart, as for the little Hölder space of sections
-(`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`).
+This *extension by zero* {forward}`TauCeti.HolderSection.extendByZeroL` is a continuous linear map
+from the closed subspace {forward}`TauCeti.HolderSection.chartZeroOff` of such functions into
+$`C^{k,\alpha}(V)`, by the closed graph theorem. So the $`C^{k,\alpha}(V)` norm of a section
+supported in $`L` is controlled by the $`C^{k,\alpha}` norm of its reading in chart $`i` alone. This
+localizes questions about $`C^{k,\alpha}(V)` to a single chart, as for the little Hölder space of
+sections
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Holder.Little.Characterization")}`TauCeti.HolderSection.mem_littleHolder_iff_forall_mem_littleHolder_component`).
 
 ## Main definitions
 
-* `TauCeti.HolderSection.chartZeroOff A k α i L`: the elements of `C^{k,α}(A.image i)` vanishing
-  at the points whose preimage under chart `i` lies outside `L`.
-* `TauCeti.HolderSection.extendByZeroL`: the element of `C^{k,α}(V)` vanishing off `L` with given
-  chart-`i` component, as a continuous linear map.
+* {forward}`TauCeti.HolderSection.chartZeroOff`: the elements of
+  $`C^{k,\alpha}(\operatorname{image}(A, i))` vanishing at the points whose preimage under chart
+  $`i` lies outside $`L`.
+* {forward}`TauCeti.HolderSection.extendByZeroL`: the element of $`C^{k,\alpha}(V)` vanishing off
+  $`L` with given chart-$`i` component, as a continuous linear map.
 
 ## Main results
 
-* `TauCeti.HolderSection.eq_of_component_eq`: elements vanishing off a subset of the domain of
-  chart `i` are determined by their chart-`i` components.
-* `TauCeti.HolderSection.mem_chartZeroOff_of_forall_notMem_eq_zero`: the chart-`i` component of
-  an element vanishing off `L` lies in `chartZeroOff A k α i L`.
-* `TauCeti.HolderSection.restrictOnL_mem_chartZeroOff`: restrictions to the chart image of
-  functions on `E` supported in a set `K` lie in `chartZeroOff A k α i ((A.chart i).symm '' K)`.
-* `TauCeti.HolderSection.extendByZeroL_component`: the extension by zero of the chart-`i`
-  component of an element vanishing off `L` is that element.
-* `TauCeti.HolderSection.toSection_extendByZeroL_eq`: the extension by zero of the chart-`i`
-  reading of a section vanishing off the domain of chart `i` is that section.
+* {forward}`TauCeti.HolderSection.eq_of_component_eq`: elements vanishing off a subset of the domain
+  of chart $`i` are determined by their chart-$`i` components.
+* {forward}`TauCeti.HolderSection.mem_chartZeroOff_of_forall_notMem_eq_zero`: the chart-$`i`
+  component of an element vanishing off $`L` lies in {forward}`TauCeti.HolderSection.chartZeroOff`
+  for $`L`.
+* {forward}`TauCeti.HolderSection.restrictOnL_mem_chartZeroOff`: restrictions to the chart image of
+  functions on $`E` supported in a set $`K` lie in {forward}`TauCeti.HolderSection.chartZeroOff` for
+  the image of $`K` under the inverse of chart $`i`.
+* {forward}`TauCeti.HolderSection.extendByZeroL_component`: the extension by zero of the chart-$`i`
+  component of an element vanishing off $`L` is that element.
+* {forward}`TauCeti.HolderSection.toSection_extendByZeroL_eq`: the extension by zero of the
+  chart-$`i` reading of a section vanishing off the domain of chart $`i` is that section.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations III*, Chapter 13, for Hölder spaces on compact
+* M. E. Taylor, _Partial Differential Equations III_, Chapter 13, for Hölder spaces on compact
   manifolds defined through finitely many charts.
 -/
 
@@ -72,10 +80,11 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [To
   {A : FiniteBundleAtlas E M F V} {k : ℕ} {α : ℝ≥0} {i : Fin A.n} {L : Set M}
 
 variable (A k α) in
-/-- The elements of `C^{k,α}(A.image i)` vanishing at every point of the chart image whose
-preimage under chart `i` lies outside `L`. This subspace contains the chart-`i` components of the
-elements of `C^{k,α}(V)` vanishing off `L`; for closed `L ⊆ A.dom i`, `α ≤ 1` and `k + 1 ≤ n`,
-every element of it is such a component, of its extension by zero `extendByZeroL`. -/
+/-- The elements of $`C^{k,\alpha}(\operatorname{image}(A, i))` vanishing at every point of the
+chart image whose preimage under chart {lean}`i` lies outside {lean}`L`. This subspace contains the
+chart-{lean}`i` components of the elements of $`C^{k,\alpha}(V)` vanishing off {lean}`L`; for closed
+{lean}`L ⊆ A.dom i`, $`\alpha \le 1` and $`k + 1 \le n`, every element of it is such a component, of
+its extension by zero {forward}`extendByZeroL`. -/
 def chartZeroOff (i : Fin A.n) (L : Set M) : Submodule ℝ (CkHolderSpaceOn k α (A.image i) F) where
   carrier := {f | ∀ y : A.image i, (A.chart i).symm y ∉ L → f y = 0}
   add_mem' {f g} hf hg y hy := by
@@ -89,8 +98,8 @@ theorem mem_chartZeroOff {f : CkHolderSpaceOn k α (A.image i) F} :
   Iff.rfl
 
 variable (A k α i L) in
-/-- The subspace `chartZeroOff A k α i L` is closed, since evaluation at a point of the chart image
-is continuous on `C^{k,α}(A.image i)`. -/
+/-- The subspace {lean}`chartZeroOff A k α i L` is closed, since evaluation at a point of the chart
+image is continuous on $`C^{k,\alpha}(\operatorname{image}(A, i))`. -/
 theorem isClosed_chartZeroOff :
     IsClosed (chartZeroOff A k α i L : Set (CkHolderSpaceOn k α (A.image i) F)) := by
   have hset : (chartZeroOff A k α i L : Set (CkHolderSpaceOn k α (A.image i) F)) =
@@ -103,8 +112,8 @@ theorem isClosed_chartZeroOff :
   exact isClosed_iInter fun y ↦ isClosed_iInter fun _ ↦
     isClosed_eq (CkHolderSpaceOn.continuous_extend_apply _) continuous_const
 
-/-- The restriction to the image of chart `i` of a function on `E` supported in a set `K` lies in
-`chartZeroOff A k α i ((A.chart i).symm '' K)`. -/
+/-- The restriction to the image of chart {lean}`i` of a function on {lean}`E` supported in a set
+{lean}`K` lies in {lean}`chartZeroOff A k α i ((A.chart i).symm '' K)`. -/
 theorem restrictOnL_mem_chartZeroOff {K : Set E} {g : CkHolderSpace k α E F}
     (hgK : tsupport g ⊆ K) :
     CkHolderSpace.restrictOnL (A.image i) g ∈ chartZeroOff A k α i ((A.chart i).symm '' K) :=
@@ -117,8 +126,9 @@ instance [CompleteSpace F] : CompleteSpace (chartZeroOff A k α i L) :=
 
 variable [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
 
-/-- **Uniqueness from one chart.** Two elements of `C^{k,α}(V)` whose underlying sections vanish
-off a subset `L` of the domain of chart `i`, and whose chart-`i` components agree, are equal. -/
+/-- *Uniqueness from one chart.* Two elements of $`C^{k,\alpha}(V)` whose underlying sections vanish
+off a subset {lean}`L` of the domain of chart {lean}`i`, and whose chart-{lean}`i` components agree,
+are equal. -/
 theorem eq_of_component_eq {v v' : HolderSection A k α} (hLi : L ⊆ A.dom i)
     (hv : ∀ x ∉ L, toSection v x = 0) (hv' : ∀ x ∉ L, toSection v' x = 0)
     (h : (v : ∀ i : Fin A.n, CkHolderSpaceOn k α (A.image i) F) i =
@@ -131,8 +141,8 @@ theorem eq_of_component_eq {v v' : HolderSection A k α} (hLi : L ⊆ A.dom i)
       (coord_toSection v' i ⟨_, hy⟩).symm
   · rw [hv x fun h ↦ hx (hLi h), hv' x fun h ↦ hx (hLi h)]
 
-/-- The chart-`i` component of an element of `C^{k,α}(V)` whose underlying section vanishes off `L`
-lies in `chartZeroOff A k α i L`. -/
+/-- The chart-{lean}`i` component of an element of $`C^{k,\alpha}(V)` whose underlying section
+vanishes off {lean}`L` lies in {lean}`chartZeroOff A k α i L`. -/
 theorem mem_chartZeroOff_of_forall_notMem_eq_zero {v : HolderSection A k α}
     (hv : ∀ x ∉ L, toSection v x = 0) :
     (v : ∀ i : Fin A.n, CkHolderSpaceOn k α (A.image i) F) i ∈ chartZeroOff A k α i L :=
@@ -140,8 +150,8 @@ theorem mem_chartZeroOff_of_forall_notMem_eq_zero {v : HolderSection A k α}
     rw [← coord_toSection]
     exact A.coord_eq_zero y.property (hv _ hy)
 
-/-- The section reading as an element of `chartZeroOff A k α i L` in chart `i` and vanishing off
-the domain of chart `i` vanishes off `L`. -/
+/-- The section reading as an element of {lean}`chartZeroOff A k α i L` in chart {lean}`i` and
+vanishing off the domain of chart {lean}`i` vanishes off {lean}`L`. -/
 private theorem chartSection_eq_zero_of_notMem (f : chartZeroOff A k α i L) {x : M} (hx : x ∉ L) :
     A.chartSection i (f : CkHolderSpaceOn k α (A.image i) F).extend x = 0 := by
   refine FiniteBundleAtlas.chartSection_eq_zero fun hxi ↦ ?_
@@ -152,8 +162,8 @@ private theorem chartSection_eq_zero_of_notMem (f : chartZeroOff A k α i L) {x 
 
 variable {n : WithTop ℕ∞} [IsManifold 𝓘(ℝ, E) n M] [ContMDiffVectorBundle n F V 𝓘(ℝ, E)]
 
-/-- The section reading as an element of `chartZeroOff A k α i L` in chart `i` and vanishing off
-the domain of chart `i` is of class `C^{k,α}`. -/
+/-- The section reading as an element of {lean}`chartZeroOff A k α i L` in chart {lean}`i` and
+vanishing off the domain of chart {lean}`i` is of class $`C^{k,\alpha}`. -/
 private theorem memHolderSection_chartSection (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) (f : chartZeroOff A k α i L) :
     A.MemHolderSection k α (A.chartSection i (f : CkHolderSpaceOn k α (A.image i) F).extend) :=
@@ -163,8 +173,9 @@ private theorem memHolderSection_chartSection (hα : α ≤ 1) (hn : (k : WithTo
       rw [FiniteBundleAtlas.coord_chartSection _ y.property, CkHolderSpaceOn.extend_apply]⟩
 
 omit [IsManifold 𝓘(ℝ, E) n M] [ContMDiffVectorBundle n F V 𝓘(ℝ, E)] in
-/-- The chart-`i` component of the element of `C^{k,α}(V)` defined by the section reading as `G`
-in chart `i` and vanishing off the domain of chart `i` is `G`. -/
+/-- The chart-{lean}`i` component of the element of $`C^{k,\alpha}(V)` defined by the section
+reading as {lean}`G` in chart {lean}`i` and vanishing off the domain of chart {lean}`i` is
+{lean}`G`. -/
 private theorem ofSection_chartSection_component (G : CkHolderSpaceOn k α (A.image i) F)
     (hs : A.MemHolderSection k α (A.chartSection i G.extend)) :
     (ofSection _ hs : ∀ i : Fin A.n, CkHolderSpaceOn k α (A.image i) F) i = G :=
@@ -172,7 +183,7 @@ private theorem ofSection_chartSection_component (G : CkHolderSpaceOn k α (A.im
     rw [ofSection_apply, FiniteBundleAtlas.coord_chartSection _ y.property,
       CkHolderSpaceOn.extend_apply]
 
-/-- Extension by zero from chart `i`, as a linear map. -/
+/-- Extension by zero from chart {lean}`i`, as a linear map. -/
 private def extendByZeroₗ (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) : chartZeroOff A k α i L →ₗ[ℝ] HolderSection A k α where
   toFun f := ofSection _ (memHolderSection_chartSection hα hn hL hLi f)
@@ -205,11 +216,12 @@ private theorem toSection_extendByZeroₗ (hα : α ≤ 1) (hn : (k : WithTop �
 
 variable [CompleteSpace F]
 
-/-- **Extension by zero from one chart.** Let `L` be a closed subset of the domain of chart `i`,
-`k + 1 ≤ n` and `α ≤ 1`. A function of `C^{k,α}(A.image i)` vanishing at the points of the chart
-image outside the image of `L` is the chart-`i` component of a unique element of `C^{k,α}(V)`
-vanishing off `L`. This is a continuous linear map from `chartZeroOff A k α i L` into
-`C^{k,α}(V)`, by the closed graph theorem. -/
+/-- *Extension by zero from one chart.* Let {lean}`L` be a closed subset of the domain of chart
+{lean}`i`, $`k + 1 \le n` and $`\alpha \le 1`. A function of
+$`C^{k,\alpha}(\operatorname{image}(A, i))` vanishing at the points of the chart image outside the
+image of {lean}`L` is the chart-{lean}`i` component of a unique element of $`C^{k,\alpha}(V)`
+vanishing off {lean}`L`. This is a continuous linear map from {lean}`chartZeroOff A k α i L` into
+$`C^{k,\alpha}(V)`, by the closed graph theorem. -/
 def extendByZeroL (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) : chartZeroOff A k α i L →L[ℝ] HolderSection A k α :=
   ContinuousLinearMap.ofSeqClosedGraph (g := extendByZeroₗ hα hn hL hLi) fun u f v hu hv ↦ by
@@ -240,30 +252,30 @@ def extendByZeroL (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : I
       exact chartSection_eq_zero_of_notMem _ hx
     · rw [hvi, extendByZeroₗ_apply_self]
 
-/-- The underlying section of the extension by zero of `f` reads as `f` in chart `i` and vanishes
-off the domain of chart `i`. -/
+/-- The underlying section of the extension by zero of {lean}`f` reads as {lean}`f` in chart
+{lean}`i` and vanishes off the domain of chart {lean}`i`. -/
 theorem toSection_extendByZeroL (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) (f : chartZeroOff A k α i L) :
     toSection (extendByZeroL hα hn hL hLi f) =
       A.chartSection i (f : CkHolderSpaceOn k α (A.image i) F).extend := by
   rw [extendByZeroL, ContinuousLinearMap.coeFn_ofSeqClosedGraph, toSection_extendByZeroₗ]
 
-/-- The chart-`i` component of the extension by zero of `f` is `f`. -/
+/-- The chart-{lean}`i` component of the extension by zero of {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem extendByZeroL_apply_self (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) (f : chartZeroOff A k α i L) :
     (extendByZeroL hα hn hL hLi f : ∀ i : Fin A.n, CkHolderSpaceOn k α (A.image i) F) i = f := by
   rw [extendByZeroL, ContinuousLinearMap.coeFn_ofSeqClosedGraph, extendByZeroₗ_apply_self]
 
-/-- The underlying section of the extension by zero vanishes off `L`. -/
+/-- The underlying section of the extension by zero vanishes off {lean}`L`. -/
 theorem toSection_extendByZeroL_eq_zero (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n)
     (hL : IsClosed L) (hLi : L ⊆ A.dom i) (f : chartZeroOff A k α i L) {x : M} (hx : x ∉ L) :
     toSection (extendByZeroL hα hn hL hLi f) x = 0 := by
   rw [toSection_extendByZeroL]
   exact chartSection_eq_zero_of_notMem f hx
 
-/-- **The extension by zero is a retraction.** The extension by zero of the chart-`i` component of
-an element of `C^{k,α}(V)` vanishing off `L` is that element. -/
+/-- *The extension by zero is a retraction.* The extension by zero of the chart-{lean}`i` component
+of an element of $`C^{k,\alpha}(V)` vanishing off {lean}`L` is that element. -/
 @[simp]
 theorem extendByZeroL_component (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) {v : HolderSection A k α} (hv : ∀ x ∉ L, toSection v x = 0) :
@@ -271,9 +283,9 @@ theorem extendByZeroL_component (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 
   eq_of_component_eq hLi (fun _ hx ↦ toSection_extendByZeroL_eq_zero hα hn hL hLi _ hx) hv
     (extendByZeroL_apply_self hα hn hL hLi _)
 
-/-- **The extension by zero recovers sections supported in one chart.** If a section `s` vanishes
-off the domain of chart `i` and its reading in chart `i` is `f`, then `s` is the underlying section
-of the extension by zero of `f`. -/
+/-- *The extension by zero recovers sections supported in one chart.* If a section {lean}`s`
+vanishes off the domain of chart {lean}`i` and its reading in chart {lean}`i` is {lean}`f`, then
+{lean}`s` is the underlying section of the extension by zero of {lean}`f`. -/
 theorem toSection_extendByZeroL_eq (hα : α ≤ 1) (hn : (k : WithTop ℕ∞) + 1 ≤ n) (hL : IsClosed L)
     (hLi : L ⊆ A.dom i) {f : chartZeroOff A k α i L} {s : ∀ x, V x}
     (hs : ∀ x ∉ A.dom i, s x = 0)

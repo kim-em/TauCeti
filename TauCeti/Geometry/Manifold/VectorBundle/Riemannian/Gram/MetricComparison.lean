@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Gram
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
 import TauCeti.Analysis.Matrix.Determinant.Sqrt
 
+set_option doc.verso true
+
 /-! # Gram determinants under metric comparison -/
 
 public noncomputable section
@@ -28,8 +30,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousConstSMul ℝ (E x)]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A quadratic bound `g₁ ≤ c • g₀` on one fibre gives a factor of
-`Real.sqrt c ^ Fintype.card ι` for the square root of a Gram determinant. The vector
+/-- A quadratic bound $`g_1 \le c \cdot g_0` on one fibre gives a factor of
+{lean}`Real.sqrt c ^ Fintype.card ι` for the square root of a Gram determinant. The vector
 family may be linearly dependent. -/
 theorem sqrt_det_matrix_inner_le_of_inner_le
     (g₀ : ContMDiffRiemannianMetric IB n F E) (g₁ : ContMDiffRiemannianMetric IB m F E)

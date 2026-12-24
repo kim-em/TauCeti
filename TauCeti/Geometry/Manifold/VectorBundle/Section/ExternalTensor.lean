@@ -10,52 +10,60 @@ public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SmulLeft
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.CompactSupport
 public import TauCeti.Analysis.Distribution.TestFunction.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of bundle tests
 
-Let `V → M` and `W → N` be finite-rank smooth real vector bundles. The external tensor product of
-a bundle test `s` of `V` and a bundle test `t` of `W` is the bundle test
+Let $`V \to M` and $`W \to N` be finite-rank smooth real vector bundles. The external tensor product
+of a bundle test $`s` of $`V` and a bundle test $`t` of $`W` is the bundle test
 
-`(s ⊠ t)(x, y) = s x ⊗ t y`
+$`(s \boxtimes t)(x, y) = s x \otimes t y`
 
-of the external tensor product bundle `V ⊠ W` over `M × N` (`TauCeti.BundleTest.externalTensor`).
-It is bilinear (`TauCeti.BundleTest.externalTensorₗ`), supported in the product of the supports
-(`TauCeti.BundleTest.tsupport_externalTensor_subset`), and multiplying it by `(x, y) ↦ f x * g y`
-multiplies the factors by `f` and `g` (`TauCeti.BundleTest.smulLeftCLM_mulProd_externalTensor`).
-It is continuous in each factor for the test topologies
-(`TauCeti.BundleTest.externalTensorRightCLM`, `TauCeti.BundleTest.externalTensorLeftCLM`): with
-`t` fixed, `s ↦ s ⊠ t` is the pullback of `s` along the first projection `M × N → M` followed by
-the smooth fibre maps `v ↦ v ⊗ t y`, and it sends the tests supported in a compact set `K` to tests
-supported in `K × supp t`.
+of the external tensor product bundle $`V \boxtimes W` over $`M \times N`
+({forward}`TauCeti.BundleTest.externalTensor`). It is bilinear
+({forward}`TauCeti.BundleTest.externalTensorₗ`), supported in the product of the supports
+({forward}`TauCeti.BundleTest.tsupport_externalTensor_subset`), and multiplying it by
+$`(x, y) \mapsto f(x) \cdot g(y)` multiplies the factors by $`f` and $`g`
+({forward}`TauCeti.BundleTest.smulLeftCLM_mulProd_externalTensor`). It is continuous in each factor
+for the test topologies ({forward}`TauCeti.BundleTest.externalTensorRightCLM`,
+{forward}`TauCeti.BundleTest.externalTensorLeftCLM`): with $`t` fixed, $`s \mapsto s \boxtimes t` is
+the pullback of $`s` along the first projection $`M \times N \to M` followed by the smooth fibre
+maps $`v \mapsto v \otimes t y`, and it sends the tests supported in a compact set $`K` to tests
+supported in $`K \times \operatorname{supp}(t)`.
 
-In a product chart `c × d` with the frame of `V ⊠ W` induced by frames `t` of `V` and `t'` of `W`
-(`Bundle.Trivialization.externalTensor`), extending the test function
-`(u, u') ↦ ψ u' φ u • (v ⊗ w)` gives the external tensor product of the extensions of `φ • v`
-through `c` and `t` and of `ψ • w` through `d` and `t'`
-(`Bundle.Trivialization.chartTestCLM_externalTensor_prodSMulCLM`). This is how statements about
-tests of `V ⊠ W` reduce to statements about scalar test functions in product charts.
+In a product chart $`c \times d` with the frame of $`V \boxtimes W` induced by frames $`t` of $`V`
+and $`t'` of $`W` ({name}`Bundle.Trivialization.externalTensor`), extending the test function
+$`(u, u') \mapsto \psi u' \varphi u \cdot (v \otimes w)` gives the external tensor product of the
+extensions of $`\varphi \cdot v` through $`c` and $`t` and of $`\psi \cdot w` through $`d` and $`t'`
+({forward}`Bundle.Trivialization.chartTestCLM_externalTensor_prodSMulCLM`). This is how statements
+about tests of $`V \boxtimes W` reduce to statements about scalar test functions in product charts.
 
-Fibrewise linear equivalences `φ x : V x ≃ V' x` that read as smooth families of continuous linear
-maps in the preferred frames, in both directions, transport the bundle tests of `V ⊠ W` to those of
-`V' ⊠ W` along `φ ⊗ id` (`TauCeti.BundleTest.externalTensorRTensorCLE`), sending `s ⊠ t` to
-`φ s ⊠ t`.
+Fibrewise linear equivalences $`\varphi x : V x \simeq V' x` that read as smooth families of
+continuous linear maps in the preferred frames, in both directions, transport the bundle tests of
+$`V \boxtimes W` to those of $`V' \boxtimes W` along $`\varphi \otimes id`
+({forward}`TauCeti.BundleTest.externalTensorRTensorCLE`), sending $`s \boxtimes t` to
+$`\varphi s \boxtimes t`.
 
 External tensor products of bundle tests are the tests on which a distributional kernel with
 coefficients in vector bundles is evaluated, as tensor products of scalar tests
-(`TauCeti.BundleTest.tensor`) are for scalar kernels.
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Tensor")}`TauCeti.BundleTest.tensor`)
+are for scalar kernels.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.externalTensor`: the external tensor product `s ⊠ t` of bundle tests.
-* `TauCeti.BundleTest.externalTensor_apply`: its values `s x ⊗ t y`.
-* `TauCeti.BundleTest.externalTensorRightCLM`, `TauCeti.BundleTest.externalTensorLeftCLM`: the
-  external tensor product with a fixed test on the right or on the left, as continuous linear
-  maps.
-* `Bundle.Trivialization.chartTestCLM_externalTensor_prodSMulCLM`: chart extensions of tensor
-  products of test functions in product charts.
-* `TauCeti.BundleTest.externalTensorRTensorCLE`: the transport of bundle tests of `V ⊠ W` along
-  `φ ⊗ id`.
+* {forward}`TauCeti.BundleTest.externalTensor`: the external tensor product $`s \boxtimes t` of
+  bundle tests.
+* {forward}`TauCeti.BundleTest.externalTensor_apply`: its values $`s x \otimes t y`.
+* {forward}`TauCeti.BundleTest.externalTensorRightCLM`,
+  {forward}`TauCeti.BundleTest.externalTensorLeftCLM`: the external tensor product with a fixed test
+  on the right or on the left, as continuous linear maps.
+* {forward}`Bundle.Trivialization.chartTestCLM_externalTensor_prodSMulCLM`: chart extensions of
+  tensor products of test functions in product charts.
+* {forward}`TauCeti.BundleTest.externalTensorRTensorCLE`: the transport of bundle tests of
+  $`V \boxtimes W` along $`\varphi \otimes id`.
 -/
 
 public noncomputable section
@@ -78,8 +86,9 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [Topologic
   [∀ y, IsTopologicalAddGroup (W y)] [∀ y, ContinuousSMul ℝ (W y)]
   [TopologicalSpace (TotalSpace G W)] [FiberBundle G W] [VectorBundle ℝ G W]
 
-/-- The **external tensor product** `(s ⊠ t)(x, y) = s x ⊗ t y` of a bundle test `s` of `V` over
-`M` and a bundle test `t` of `W` over `N`, a bundle test of `V ⊠ W` over `M × N`. -/
+/-- The *external tensor product* $`(s \boxtimes t)(x, y) = s x \otimes t y` of a bundle test
+{lean}`s` of {lean}`V` over {lean}`M` and a bundle test {lean}`t` of {lean}`W` over {lean}`N`, a
+bundle test of $`V \boxtimes W` over $`M \times N`. -/
 def externalTensor (s : BundleTest I F V) (t : BundleTest J G W) :
     BundleTest (I.prod J) (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W) :=
   ofCompactlySupported _ _ _
@@ -90,14 +99,15 @@ def externalTensor (s : BundleTest I F V) (t : BundleTest J G W) :
         (ContMDiffSection.isClosed_tsupport _) (by
           simpa only [tsupport_def] using ContMDiffSection.tsupport_externalTensor_subset _ _)⟩
 
-/-- The external tensor product of bundle tests is `(s ⊠ t)(x, y) = s x ⊗ t y`. -/
+/-- The external tensor product of bundle tests is $`(s \boxtimes t)(x, y) = s x \otimes t y`. -/
 @[simp]
 theorem externalTensor_apply (s : BundleTest I F V) (t : BundleTest J G W) (p : M × N) :
     s.externalTensor t p = (s p.1 ⊗ₜ[ℝ] t p.2 : ExternalTensor ℝ V W p) := by
   rw [externalTensor, coe_ofCompactlySupported]
   exact ContMDiffSection.externalTensor_apply _ _ p
 
-/-- The closed support of `s ⊠ t` lies in the product of the closed supports of `s` and `t`. -/
+/-- The closed support of $`s \boxtimes t` lies in the product of the closed supports of {lean}`s`
+and {lean}`t`. -/
 theorem tsupport_externalTensor_subset (s : BundleTest I F V) (t : BundleTest J G W) :
     closure {p | s.externalTensor t p ≠ 0} ⊆ closure {x | s x ≠ 0} ×ˢ closure {y | t y ≠ 0} := by
   rw [externalTensor, LinearEquiv.symm_apply_apply]
@@ -158,8 +168,8 @@ theorem externalTensorₗ_apply (s : BundleTest I F V) (t : BundleTest J G W) :
 variable [IsManifold I ∞ M] [IsManifold J ∞ N] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffVectorBundle ∞ G W J]
 
-/-- Multiplying `s ⊠ t` by the smooth function `(x, y) ↦ f x * g y` multiplies `s` by `f` and `t`
-by `g`. -/
+/-- Multiplying $`s \boxtimes t` by the smooth function $`(x, y) \mapsto f(x) \cdot g(y)` multiplies
+{lean}`s` by {lean}`f` and {lean}`t` by {lean}`g`. -/
 theorem smulLeftCLM_mulProd_externalTensor (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯)
     (s : BundleTest I F V) (t : BundleTest J G W) :
     smulLeftCLM (f.mulProd g) (s.externalTensor t) =
@@ -172,8 +182,8 @@ theorem smulLeftCLM_mulProd_externalTensor (f : C^∞⟮I, M; ℝ⟯) (g : C^∞
 
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffVectorBundle ∞ G W J] in
-/-- The fibre maps `v ↦ v ⊗ t y` from the pullback of `V` along the first projection to `V ⊠ W`,
-over `(x, y)`, form a smooth map of total spaces. -/
+/-- The fibre maps $`v \mapsto v \otimes t y` from the pullback of {lean}`V` along the first
+projection to $`V \boxtimes W`, over $`(x, y)`, form a smooth map of total spaces. -/
 private theorem contMDiff_totalSpace_tmul_right (t : BundleTest J G W) :
     ContMDiff ((I.prod J).prod 𝓘(ℝ, F)) ((I.prod J).prod 𝓘(ℝ, ProjectiveTensor ℝ F G)) ∞
       (fun p : TotalSpace F
@@ -187,8 +197,8 @@ private theorem contMDiff_totalSpace_tmul_right (t : BundleTest J G W) :
 
 omit [IsManifold I ∞ M] [IsManifold J ∞ N] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffVectorBundle ∞ G W J] in
-/-- The fibre maps `w ↦ s x ⊗ w` from the pullback of `W` along the second projection to
-`V ⊠ W`, over `(x, y)`, form a smooth map of total spaces. -/
+/-- The fibre maps $`w \mapsto s x \otimes w` from the pullback of {lean}`W` along the second
+projection to $`V \boxtimes W`, over $`(x, y)`, form a smooth map of total spaces. -/
 private theorem contMDiff_totalSpace_tmul_left (s : BundleTest I F V) :
     ContMDiff ((I.prod J).prod 𝓘(ℝ, G)) ((I.prod J).prod 𝓘(ℝ, ProjectiveTensor ℝ F G)) ∞
       (fun p : TotalSpace G
@@ -202,8 +212,9 @@ private theorem contMDiff_totalSpace_tmul_left (s : BundleTest I F V) :
 
 variable [LocallyCompactSpace EM] [LocallyCompactSpace EN]
 
-/-- The external tensor product `s ↦ s ⊠ t` with a fixed bundle test `t` of `W`, a continuous
-linear map from the bundle tests of `V` to those of `V ⊠ W`. -/
+/-- The external tensor product $`s \mapsto s \boxtimes t` with a fixed bundle test {lean}`t` of
+{lean}`W`, a continuous linear map from the bundle tests of {lean}`V` to those of $`V \boxtimes W`.
+-/
 def externalTensorRightCLM (t : BundleTest J G W) :
     BundleTest I F V →L[ℝ] BundleTest (I.prod J) (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)
     where
@@ -219,8 +230,9 @@ theorem externalTensorRightCLM_apply (t : BundleTest J G W) (s : BundleTest I F 
     externalTensorRightCLM t s = s.externalTensor t :=
   (rfl)
 
-/-- The external tensor product `t ↦ s ⊠ t` with a fixed bundle test `s` of `V`, a continuous
-linear map from the bundle tests of `W` to those of `V ⊠ W`. -/
+/-- The external tensor product $`t \mapsto s \boxtimes t` with a fixed bundle test {lean}`s` of
+{lean}`V`, a continuous linear map from the bundle tests of {lean}`W` to those of $`V \boxtimes W`.
+-/
 def externalTensorLeftCLM (s : BundleTest I F V) :
     BundleTest J G W →L[ℝ] BundleTest (I.prod J) (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)
     where
@@ -269,10 +281,11 @@ variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [LocallyCo
   (hcet : e.source ⊆ (t.externalTensor ℝ t').baseSet)
 
 include he in
-/-- **Chart extensions of tensor products in product charts.** Extending the test function
-`(u, u') ↦ ψ u' φ u • (v ⊗ w)` through a product chart `e = c × d` and the frame of `V ⊠ W`
-induced by `t` and `t'` gives the external tensor product of the extension of `φ • v` through `c`
-and `t` and the extension of `ψ • w` through `d` and `t'`. -/
+/-- *Chart extensions of tensor products in product charts.* Extending the test function
+$`(u, u') \mapsto \psi u' \varphi u \cdot (v \otimes w)` through a product chart $`e = c \times d`
+and the frame of $`V \boxtimes W` induced by {lean}`t` and {lean}`t'` gives the external tensor
+product of the extension of $`\varphi \cdot v` through {lean}`c` and {lean}`t` and the extension of
+$`\psi \cdot w` through {lean}`d` and {lean}`t'`. -/
 theorem chartTestCLM_externalTensor_prodSMulCLM
     (hV : (c.target : Set EM) ×ˢ (d.target : Set EN) ⊆ e.target)
     (φ : 𝓓(⟨c.target, c.open_target⟩, ℝ)) (ψ : 𝓓(⟨d.target, d.open_target⟩, ℝ)) (v : F)
@@ -344,8 +357,8 @@ local notation "P₂" => ProjectiveTensor ℝ F' G
 
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EN] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [FiniteDimensional ℝ G] in
-/-- A smooth family `Ψ` of continuous linear maps on `S` gives the smooth family
-`(x, y) ↦ Ψ x ⊗ id` on the projective tensor products, on `S × N`. -/
+/-- A smooth family {lean}`Ψ` of continuous linear maps on {lean}`S` gives the smooth family
+$`(x, y) \mapsto \Psi x \otimes id` on the projective tensor products, on $`S \times N`. -/
 private theorem contMDiffOn_mapL_fst {S : Set M} {Ψ : M → F →L[ℝ] F'}
     (hΨ : ContMDiffOn I 𝓘(ℝ, F →L[ℝ] F') ∞ Ψ S) :
     ContMDiffOn (I.prod J) 𝓘(ℝ, P₁ →L[ℝ] P₂) ∞
@@ -362,8 +375,9 @@ private theorem contMDiffOn_mapL_fst {S : Set M} {Ψ : M → F →L[ℝ] F'}
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EN] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' V' I]
   [ContMDiffVectorBundle ∞ G W J] in
-/-- The common base set at `p₀` of the preferred trivializations of `V ⊠ W` and `V' ⊠ W` lies over
-the common base set at `p₀.1` of those of `V` and `V'`. -/
+/-- The common base set at {lean}`p₀` of the preferred trivializations of $`V \boxtimes W` and
+$`V' \boxtimes W` lies over the common base set at {lean}`p₀.1` of those of {lean}`V` and
+{lean}`V'`. -/
 private theorem fst_mem_baseSet_inter {p₀ q : M × N}
     (hq : q ∈ (trivializationAt P₁ (ExternalTensor ℝ V W) p₀).baseSet ∩
       (trivializationAt P₂ (ExternalTensor ℝ V' W) p₀).baseSet) :
@@ -375,8 +389,9 @@ private theorem fst_mem_baseSet_inter {p₀ q : M × N}
 omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EN] [IsManifold I ∞ M] [IsManifold J ∞ N]
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' V' I]
   [ContMDiffVectorBundle ∞ G W J] in
-/-- If `φ` reads as `Ψ` in the preferred frames of `V` and `V'` at `p₀.1`, then `φ ⊗ id` reads as
-`Ψ ⊗ id` in the preferred frames of `V ⊠ W` and `V' ⊠ W` at `p₀`. -/
+/-- If {lean}`φ` reads as {lean}`Ψ` in the preferred frames of {lean}`V` and {lean}`V'` at
+{lean}`p₀.1`, then $`\varphi \otimes id` reads as $`\Psi \otimes id` in the preferred frames of
+$`V \boxtimes W` and $`V' \boxtimes W` at {lean}`p₀`. -/
 private theorem rTensor_inFrame {p₀ p : M × N} {Ψ : M → F →L[ℝ] F'}
     (hΨ : ∀ x ∈ (trivializationAt F V p₀.1).baseSet ∩ (trivializationAt F' V' p₀.1).baseSet,
       ∀ v, (trivializationAt F' V' p₀.1 ⟨x, φ x v⟩).2 = Ψ x (trivializationAt F V p₀.1 ⟨x, v⟩).2)
@@ -403,7 +418,8 @@ omit [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EN] [IsManifold I ∞ M] 
   [ContMDiffVectorBundle ∞ F V I] [ContMDiffVectorBundle ∞ F' V' I]
   [ContMDiffVectorBundle ∞ G W J] in
 include hφ in
-/-- The fibre maps `φ ⊗ id` form a smooth map of total spaces `V ⊠ W → V' ⊠ W`. -/
+/-- The fibre maps $`\varphi \otimes id` form a smooth map of total spaces
+$`V \boxtimes W \to V' \boxtimes W`. -/
 private theorem contMDiff_rTensor :
     ContMDiff ((I.prod J).prod 𝓘(ℝ, P₁)) ((I.prod J).prod 𝓘(ℝ, P₂)) ∞
       (fun q : TotalSpace P₁ (ExternalTensor ℝ V W) ↦
@@ -416,11 +432,12 @@ private theorem contMDiff_rTensor :
 
 variable (W) in
 include hφ hφ' in
-/-- **Transport of bundle tests along the first factor.** Fibrewise linear equivalences
-`φ x : V x ≃ V' x`, which read in the preferred frames as smooth families of continuous linear maps
-in both directions, induce an isomorphism of topological vector spaces between the bundle tests of
-`V ⊠ W` and of `V' ⊠ W` over `M × N`: a test `s` goes to `p ↦ (φ ⊗ id) (s p)`
-(`TauCeti.BundleTest.externalTensorRTensorCLE_apply`). -/
+/-- *Transport of bundle tests along the first factor.* Fibrewise linear equivalences
+$`\varphi x : V x \simeq V' x`, which read in the preferred frames as smooth families of continuous
+linear maps in both directions, induce an isomorphism of topological vector spaces between the
+bundle tests of $`V \boxtimes W` and of $`V' \boxtimes W` over $`M \times N`: a test $`s` goes to
+$`p \mapsto (\varphi \otimes id) (s p)`
+({forward}`TauCeti.BundleTest.externalTensorRTensorCLE_apply`). -/
 def externalTensorRTensorCLE :
     BundleTest (I.prod J) P₁ (ExternalTensor ℝ V W) ≃L[ℝ]
       BundleTest (I.prod J) P₂ (ExternalTensor ℝ V' W) :=
@@ -449,22 +466,24 @@ def externalTensorRTensorCLE :
       exact rTensor_inFrame (fun x ↦ (φ x).symm) (hφ' a.1).choose_spec.2
         ⟨x.property.2, x.property.1⟩ _)
 
-/-- A test goes to the test of the values `(φ ⊗ id) (s p)`. -/
+/-- A test goes to the test of the values $`(\varphi \otimes id) (s p)`. -/
 @[simp]
 theorem externalTensorRTensorCLE_apply (s : BundleTest (I.prod J) P₁ (ExternalTensor ℝ V W))
     (p : M × N) :
     externalTensorRTensorCLE W φ hφ hφ' s p = ExternalTensor.rTensor W φ p (s p) :=
   BundleTest.mapCLE_apply ..
 
-/-- The inverse transport sends a test to the test of the values `(φ⁻¹ ⊗ id) (s p)`. -/
+/-- The inverse transport sends a test to the test of the values $`(\varphi^{-1} \otimes id) (s p)`.
+-/
 @[simp]
 theorem externalTensorRTensorCLE_symm_apply
     (s : BundleTest (I.prod J) P₂ (ExternalTensor ℝ V' W)) (p : M × N) :
     (externalTensorRTensorCLE W φ hφ hφ').symm s p = (ExternalTensor.rTensor W φ p).symm (s p) :=
   BundleTest.mapCLE_symm_apply ..
 
-/-- The transport of an external tensor product `s ⊠ t` is `φ s ⊠ t`, where `φ s` is the test
-`x ↦ φ x (s x)` of `V'` (`TauCeti.BundleTest.mapCLM`). -/
+/-- The transport of an external tensor product $`s \boxtimes t` is $`\varphi s \boxtimes t`, where
+$`\varphi s` is the test {lean}`fun x ↦ φ x (s x)` of {lean}`V'`
+({name}`TauCeti.BundleTest.mapCLM`). -/
 @[simp]
 theorem externalTensorRTensorCLE_externalTensor [∀ x, IsTopologicalAddGroup (V x)]
     [∀ x, ContinuousSMul ℝ (V x)] [∀ x, IsTopologicalAddGroup (V' x)]

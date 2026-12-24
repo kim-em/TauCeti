@@ -20,7 +20,7 @@ Let a group $`G` act on a manifold $`B`, and on a vector bundle $`E \to B` by fi
 isomorphisms $`\Phi g y : E (g^{-1} \cdot y) \simeq L E y` covering this action
 ({name}`TauCeti.LinearBundleAction`), so that $`g` moves a section $`\sigma` to
 $`y \mapsto \Phi g y (\sigma (g^{-1} \cdot y))`. Suppose that each $`g` acts differentiably on the
-total space. Then $`g` moves a covariant derivative `∇` on $`E` to the covariant derivative
+total space. Then $`g` moves a covariant derivative $`\nabla` on $`E` to the covariant derivative
 
 $`(g \cdot \nabla) \sigma y = \Phi g y \circ \nabla (g^{-1} \cdot \sigma) (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
 
@@ -28,13 +28,13 @@ $`(g \cdot \nabla) \sigma y = \Phi g y \circ \nabla (g^{-1} \cdot \sigma) (g^{-1
 by $`g^{-1}`, at the point $`g^{-1} \cdot y`, in the direction of the tangent vector moved back by
 $`g^{-1}`, and move the result forward by $`g`. It is characterized by
 $`(g \cdot \nabla) (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`
-({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_smul`), so a connection `∇` with
-$`g \cdot \nabla = \nabla` for every $`g` is invariant under the action:
+({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_smul`), so a connection $`\nabla`
+with $`g \cdot \nabla = \nabla` for every $`g` is invariant under the action:
 $`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`.
-The converse fails: invariance only constrains `∇` on sections differentiable at the point, while a
-covariant derivative takes arbitrary values on the other sections, so an invariant connection need
-not equal $`g \cdot \nabla`. These maps form an action of $`G` on covariant derivatives:
-$`1 \cdot \nabla = \nabla` and $`k \cdot (g \cdot \nabla) = (k \cdot g) \cdot \nabla`
+The converse fails: invariance only constrains $`\nabla` on sections differentiable at the point,
+while a covariant derivative takes arbitrary values on the other sections, so an invariant
+connection need not equal $`g \cdot \nabla`. These maps form an action of $`G` on covariant
+derivatives: $`1 \cdot \nabla = \nabla` and $`k \cdot (g \cdot \nabla) = (k \cdot g) \cdot \nabla`
 ({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_one`,
 {forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_mapCovariantDerivative`).
 
@@ -42,11 +42,12 @@ Moving keeps the compatibilities of a connection with structure on $`E` that the
 If $`J` is a field of endomorphisms of the fibres commuting with the action and
 $`\nabla (J \sigma) = J \nabla \sigma` on differentiable sections, the same holds for
 $`g \cdot \nabla` ({forward}`TauCeti.LinearBundleAction.mapCovariantDerivative_apply_comm`). If the
-action preserves a fibre metric and `∇` is metric, so is $`g \cdot \nabla`
+action preserves a fibre metric and $`\nabla` is metric, so is $`g \cdot \nabla`
 ({forward}`TauCeti.LinearBundleAction.isMetricCompatible_mapCovariantDerivative`): the metric defect
-of $`g \cdot \nabla` on $`\sigma`, $`\tau` at $`y` is that of `∇` at $`g^{-1} \cdot y` on $`\sigma`,
-$`\tau` moved back by $`g`, since the inner product of the moved-back sections is `⟪σ, τ⟫` composed
-with the action of $`g` on $`B`, and the chain rule applies.
+of $`g \cdot \nabla` on $`\sigma`, $`\tau` at $`y` is that of $`\nabla` at $`g^{-1} \cdot y` on
+$`\sigma`, $`\tau` moved back by $`g`, since the inner product of the moved-back sections is
+$`\langle \sigma, \tau \rangle` composed with the action of $`g` on $`B`, and the chain rule
+applies.
 
 The differentiability of the action on the base and on sections, which this uses, is in
 {module}`TauCeti.Geometry.Manifold.VectorBundle.LinearAction`. Averaging the moved connections over
@@ -148,8 +149,8 @@ private theorem isCovariantDerivativeOn_mapCovariantDerivative (g : G)
     exact congrArg (_ + ·)
       (congrArg₂ (fun (a : 𝕜) (u : E y) ↦ a • u) (DFunLike.congr_fun hcomp v) hval)
 
-/-- *A connection moved by an element of the group.* For a covariant derivative `∇` on {lean}`E` and
-$`g : G` acting differentiably on the total space, the covariant derivative
+/-- *A connection moved by an element of the group.* For a covariant derivative $`\nabla` on
+{lean}`E` and $`g : G` acting differentiably on the total space, the covariant derivative
 $`(g \cdot \nabla) \sigma y = \Phi g y \circ \nabla (g^{-1} \cdot \sigma) (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`,
 where $`g^{-1} \cdot \sigma` is the section $`z \mapsto \Phi g^{-1} z (\sigma (g^{-1-1} \cdot z))`.
 -/
@@ -263,8 +264,8 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
 include hΦ
 
 /-- *Moving a metric connection by an isometric action gives a metric connection.* If the action
-preserves the fibre metric, `⟪Φ g y u, Φ g y w⟫ = ⟪u, w⟫`, and `∇` is metric, then so is the moved
-connection $`g \cdot \nabla`. -/
+preserves the fibre metric, $`\langle \Phi g y u, \Phi g y w \rangle = \langle u, w \rangle`, and
+$`\nabla` is metric, then so is the moved connection $`g \cdot \nabla`. -/
 theorem isMetricCompatible_mapCovariantDerivative
     (hiso : ∀ (g : G) (y : B) (u w : E (g⁻¹ • y)),
       inner ℝ (Φ g y u) (Φ g y w) = inner ℝ u w)

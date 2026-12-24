@@ -10,17 +10,26 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SmulLeft
 public import TauCeti.Topology.Algebra.Module.Spaces.CompactConvergenceCLM
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open extension of native bundle tests
 
-Extension by zero is continuous on fixed compact-support stages, over any nontrivially normed
-field and at every regularity, and for the native final locally convex topology of real sections.
-On native smooth bundle tests it gives the continuous linear extension `extendByZeroCLM`, its
-compact-convergence transpose `restrictDualCLM`, extension between nested opens
-`extendByZeroToOpenCLM` with its transpose `restrictDualToOpenCLM`, the localization
-`localizeCLM` of operators with controlled supports, the localization `cutoffRestrictCLM` of tests
-by a cutoff supported in an open subset, and the universal-open equivalence `univCLE`.
+Extension by zero is continuous on fixed compact-support stages, over any nontrivially normed field
+and at every regularity, and for the native final locally convex topology of real sections. On
+native smooth bundle tests it gives the continuous linear extension
+{forward (full := TauCeti.BundleTest.extendByZeroCLM)}`extendByZeroCLM`, its compact-convergence
+transpose {forward (full := TauCeti.BundleTest.restrictDualCLM)}`restrictDualCLM`, extension between
+nested opens {forward (full := TauCeti.BundleTest.extendByZeroToOpenCLM)}`extendByZeroToOpenCLM`
+with its transpose
+{forward (full := TauCeti.BundleTest.restrictDualToOpenCLM)}`restrictDualToOpenCLM`, the
+localization {forward (full := TauCeti.BundleTest.localizeCLM)}`localizeCLM` of operators with
+controlled supports, the localization
+{forward (full := TauCeti.BundleTest.cutoffRestrictCLM)}`cutoffRestrictCLM` of tests by a cutoff
+supported in an open subset, and the universal-open equivalence
+{forward (full := TauCeti.BundleTest.univCLE)}`univCLE`.
 -/
 
 public noncomputable section
@@ -473,9 +482,9 @@ variable {N G : Type*} [TopologicalSpace N] [ChartedSpace H N] [T2Space N]
   (hT : ∀ s, closure {x : M | T s x ≠ 0} ⊆
     Subtype.val '' q '' closure {x : N | s x ≠ 0})
 
-/-! The private core below localizes any operator `T` whose values on the tests supported in a
-compact set `K` are supported in a compact set `κ K` of `U`. Both `localizeCLM` and
-`cutoffRestrictCLM` are instances of it. -/
+/-! The private core below localizes any operator $`T` whose values on the tests supported in a
+compact set $`K` are supported in a compact set $`\kappa K` of $`U`. Both {forward}`localizeCLM` and
+{forward}`cutoffRestrictCLM` are instances of it. -/
 
 private def relocalizeLinearMap : TauCeti.BundleTest I G Z →ₗ[ℝ]
     compactlySupported I F ∞ ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) := by
@@ -565,8 +574,8 @@ private theorem continuous_relocalizeStageLinearMap (K : Compacts N) :
   exact hv.subtype_mk _
 
 omit [T2Space M] [T2Space N] in
-/-- The continuous linear map sending a native test `s` to `T s` restricted to `U`, for an
-operator `T` sending tests supported in `K` to tests supported in `κ K`. -/
+/-- The continuous linear map sending a native test $`s` to $`T(s)` restricted to {lean}`U`, for an
+operator {lean}`T` sending tests supported in $`K` to tests supported in $`\kappa K`. -/
 private def relocalizeCLM :
     let c : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
     TauCeti.BundleTest I G Z →L[ℝ] TauCeti.BundleTest I F (c *ᵖ V) := by
@@ -629,9 +638,9 @@ private theorem extendByZeroCLM_relocalizeCLM :
     exact hx u.property
 
 omit [T2Space M] [T2Space N] in
-/-- Given `q : C(N, U)` such that the closed support of `T s` lies in the image under `q` of the
-closed support of `s` (hypothesis `hT`), the continuous linear map sending a native test `s` to
-`T s` restricted to `U`. -/
+/-- Given $`q : C(N, U)` such that the closed support of $`T(s)` lies in the image under {lean}`q`
+of the closed support of $`s` (hypothesis {lean}`hT`), the continuous linear map sending a native
+test $`s` to $`T(s)` restricted to {lean}`U`. -/
 def localizeCLM :
     let c : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
     TauCeti.BundleTest I G Z →L[ℝ] TauCeti.BundleTest I F (c *ᵖ V) :=
@@ -661,14 +670,16 @@ section Cutoff
 
 variable {χ : C^∞⟮I, M; ℝ⟯}
 
-/-- The compact set of `U` in which `χ s` lies for every test `s` supported in `K`. -/
+/-- The compact set of {lean}`U` in which $`\chi s` lies for every test $`s` supported in {lean}`K`.
+-/
 private def cutoffCompacts (hχ : tsupport χ ⊆ U) (K : Compacts M) : Compacts U :=
   ⟨Subtype.val ⁻¹' ((K : Set M) ∩ tsupport χ), by
     rw [Subtype.isCompact_iff, image_preimage_eq_of_subset fun x hx ↦ ⟨⟨x, hχ hx.2⟩, rfl⟩]
     exact K.isCompact.inter_right (isClosed_tsupport χ)⟩
 
 omit [LocallyCompactSpace E] [T2Space M] in
-/-- For a test `s` supported in `K`, the product `χ s` is supported in `cutoffCompacts hχ K`. -/
+/-- For a test {lean}`s` supported in {lean}`K`, the product $`\chi s` is supported in
+{lean}`cutoffCompacts hχ K`. -/
 private theorem tsupport_smulLeftCLM_subset_cutoffCompacts (hχ : tsupport χ ⊆ U)
     (K : Compacts M) (s : BundleTest I F V) (hs : closure {x | s x ≠ 0} ⊆ K) :
     closure {x | smulLeftCLM χ s x ≠ 0} ⊆ Subtype.val '' (cutoffCompacts hχ K : Set U) :=
@@ -677,9 +688,9 @@ private theorem tsupport_smulLeftCLM_subset_cutoffCompacts (hχ : tsupport χ �
     ⟨⟨x, hχ h.1⟩, ⟨hs h.2, h.1⟩, rfl⟩
 
 omit [T2Space M] in
-/-- The localization `s ↦ (χ s)|_U` of bundle tests to an open set `U` containing the support of
-a smooth function `χ`, as a continuous linear map. Its extension by zero is `χ s`
-(`TauCeti.BundleTest.extendByZeroCLM_cutoffRestrictCLM`). -/
+/-- The localization $`s \mapsto (\chi s)|_U` of bundle tests to an open set {lean}`U` containing
+the support of a smooth function {lean}`χ`, as a continuous linear map. Its extension by zero is
+$`\chi s` ({forward}`TauCeti.BundleTest.extendByZeroCLM_cutoffRestrictCLM`). -/
 def cutoffRestrictCLM (hχ : tsupport χ ⊆ U) :
     let c : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
     BundleTest I F V →L[ℝ] BundleTest I F (c *ᵖ V) :=
@@ -687,14 +698,14 @@ def cutoffRestrictCLM (hχ : tsupport χ ⊆ U) :
     (tsupport_smulLeftCLM_subset_cutoffCompacts hχ)
 
 omit [T2Space M] in
-/-- The localization of `s` by `χ` is `χ s` on `U`. -/
+/-- The localization of {lean}`s` by {lean}`χ` is $`\chi s` on {lean}`U`. -/
 @[simp]
 theorem cutoffRestrictCLM_apply (hχ : tsupport χ ⊆ U) :
     dsimp% only [ContinuousMap.coe_mk] (
     ∀ (s : BundleTest I F V) (x : U), cutoffRestrictCLM hχ s x = χ x • s (x : M)) :=
   fun s x ↦ (relocalizeCLM_apply _ _ _ s x).trans (smulLeftCLM_apply χ s x)
 
-/-- Extending the localization of `s` by `χ` by zero gives `χ s`. -/
+/-- Extending the localization of {lean}`s` by {lean}`χ` by zero gives $`\chi s`. -/
 @[simp]
 theorem extendByZeroCLM_cutoffRestrictCLM (hχ : tsupport χ ⊆ U) :
     dsimp% only [ContinuousMap.coe_mk] (
@@ -704,7 +715,7 @@ theorem extendByZeroCLM_cutoffRestrictCLM (hχ : tsupport χ ⊆ U) :
   extendByZeroCLM_relocalizeCLM _ _ _
 
 /-- The image of extension by zero consists exactly of the bundle tests whose closed support
-lies in `U`. -/
+lies in {lean}`U`. -/
 theorem mem_range_extendByZeroCLM_iff (s : TauCeti.BundleTest I F V) :
     let c : C(U, M) := ⟨Subtype.val, continuous_subtypeVal⟩
     s ∈ LinearMap.range ((extendByZeroCLM (I := I) (F := F) (V := V) (U := U) :

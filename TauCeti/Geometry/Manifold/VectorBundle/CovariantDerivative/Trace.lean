@@ -12,62 +12,72 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.ChartGram
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant differentiation commutes with the metric trace
 
-Let `∇` be a connection on the tangent bundle of a Riemannian manifold which is compatible with
-the metric, and let `b` be a field of bilinear forms on the tangent spaces. The metric trace
-`tr_g b` is then a function on the manifold whose derivative is the metric trace of the covariant
-derivative of `b`:
+Let $`\nabla` be a connection on the tangent bundle of a Riemannian manifold which is compatible
+with the metric, and let $`b` be a field of bilinear forms on the tangent spaces. The metric trace
+$`tr_g b` is then a function on the manifold whose derivative is the metric trace of the covariant
+derivative of $`b`:
 
-`d (tr_g b)(v) = ∑ᵢ (∇_v b)(eᵢ, eᵢ)`
+$`d(\operatorname{tr}_g b)(v) = \sum_i (\nabla_v b)(e_i, e_i)`
 
-for every orthonormal basis `eᵢ` of the tangent space at the point. Since the metric is parallel,
-the contraction against it commutes with covariant differentiation. This is the identity that
-turns the contracted second Bianchi identity into `2 div Ric = d Scal`, and more generally
-computes the derivative of any metric trace of a covariant two-tensor.
+for every orthonormal basis $`e_i` of the tangent space at the point. Since the metric is parallel,
+the contraction against it commutes with covariant differentiation. This is the identity that turns
+the contracted second Bianchi identity into
+$`2 \operatorname{div} \operatorname{Ric} = d \operatorname{Scal}`, and more generally computes the
+derivative of any metric trace of a covariant two-tensor.
 
-The proof works in the chart-local frame `Fᵢ` and its metric-dual frame
-`Dᵢ = ∑ⱼ (G⁻¹)ᵢⱼ Fⱼ`, where `G` is the Gram matrix of `Fᵢ`. Near the point,
-`tr_g b = ∑ᵢ b(Fᵢ, Dᵢ)`. Differentiating `⟪Dᵢ, Fⱼ⟫ = δᵢⱼ` with the metric shows that the terms of
-`d (∑ᵢ b(Fᵢ, Dᵢ))` involving `∇Fᵢ` and `∇Dᵢ` cancel, which leaves `∑ᵢ (∇_v b)(Fᵢ, Dᵢ)`.
+The proof works in the chart-local frame $`F_i` and its metric-dual frame
+$`D_i = \sum_j (G^{-1})_{ij} F_j`, where $`G` is the Gram matrix of $`F_i`. Near the point,
+$`\operatorname{tr}_g b = \sum_i b(F_i, D_i)`. Differentiating
+$`\langle D_i, F_j \rangle = \delta_{ij}` with the metric shows that the terms of
+$`d\left(\sum_i b(F_i, D_i)\right)` involving $`\nabla F_i` and $`\nabla D_i` cancel, which leaves
+$`\sum_i (\nabla_v b)(F_i, D_i)`.
 
-The same argument applies to a field `B` of bilinear maps on the tangent spaces with values in a
-vector bundle `V` with a connection `∇`: if `B` is differentiable as a section of
-`Hom(TM, Hom(TM, V))`, then `∇_v (tr_g B) = tr_g (∇_v B)` for the connection on
-`Hom(TM, Hom(TM, V))` induced by the metric connection and `∇`.
+The same argument applies to a field $`B` of bilinear maps on the tangent spaces with values in a
+vector bundle $`V` with a connection $`\nabla`: if $`B` is differentiable as a section of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`, then
+$`\nabla_v (\operatorname{tr}_g B) = \operatorname{tr}_g (\nabla_v B)` for the connection on
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))` induced by the metric connection and $`\nabla`.
 
 ## Main results
 
-* `CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace`: the derivative of the metric
-  trace of a field of bilinear forms is the metric trace of its covariant derivative.
-* `CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`: the covariant
+* {forward}`CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace`: the derivative of the
+  metric trace of a field of bilinear forms is the metric trace of its covariant derivative.
+* {forward}`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`: the covariant
   derivative of the metric trace of a differentiable field of bundle-valued bilinear maps is the
-  metric trace of its covariant derivative; `MDifferentiableAt.metricTrace` and
-  `ContMDiffAt.metricTrace` record that this metric trace is differentiable, respectively `C^n`.
-* `CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace_apply_eq_sum`: the same identity
-  along a tangent vector, in an orthonormal basis.
-* `CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace_of_apply` and
-  `TauCeti.mdifferentiableAt_metricTrace_of_apply`: the same statements for a field of
+  metric trace of its covariant derivative; {forward}`MDifferentiableAt.metricTrace` and
+  {forward}`ContMDiffAt.metricTrace` record that this metric trace is differentiable, respectively
+  $`C^n`.
+* {forward}`CovariantDerivative.IsMetricCompatible.mvfderiv_metricTrace_apply_eq_sum`: the same
+  identity along a tangent vector, in an orthonormal basis.
+* {forward}`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace_of_apply` and
+  {forward}`TauCeti.mdifferentiableAt_metricTrace_of_apply`: the same statements for a field of
   bundle-valued bilinear maps known only through its values on vector fields, with the Leibniz rule
-  `∇_v (b(σ, τ)) = D(σ, τ) + b(∇_v σ, τ) + b(σ, ∇_v τ)` in place of differentiability of `b` as a
-  section.
-* `CovariantDerivative.IsMetricCompatible.sum_apply_chartDualFrame_cancel`: for a metric
+  $`\nabla_v (b(\sigma, \tau)) = D(\sigma, \tau) + b(\nabla_v \sigma, \tau) + b(\sigma, \nabla_v \tau)`
+  in place of differentiability of $`b` as a section.
+* {forward}`CovariantDerivative.IsMetricCompatible.sum_apply_chartDualFrame_cancel`: for a metric
   connection, the derivatives of the chart-local frame and of its metric-dual frame cancel in a
-  trace `∑ᵢ b(Fᵢ, Dᵢ)` of a vector-valued bilinear map `b`.
-* `MDifferentiableAt.metricTrace_compl₂` and `MDifferentiableAt.metricTrace_compl₂_flip`: for a
-  field `A` of `End V`-valued one-forms, the differentiability of the traces `∑ᵢ A(eᵢ)(S eᵢ)` and
-  `∑ᵢ A(eᵢ)(A(eᵢ) s)`.
-* In the namespace `CovariantDerivative`,
-  `IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le` and
-  `IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le`: bounds on the
-  covariant derivatives of these traces, obtained by differentiating the bilinear maps
-  `(u, w) ↦ A(u)(S w)` and `(u, w) ↦ A(u)(A(w) s)` by the Leibniz rule.
+  trace $`\sum_i b(F_i, D_i)` of a vector-valued bilinear map $`b`.
+* {forward}`MDifferentiableAt.metricTrace_compl₂` and
+  {forward}`MDifferentiableAt.metricTrace_compl₂_flip`: for a field $`A` of
+  $`\operatorname{End} V`-valued one-forms, the differentiability of the traces
+  $`\sum_i A(e_i)(S e_i)` and $`\sum_i A(e_i)(A(e_i) s)`.
+* In the namespace {name}`CovariantDerivative`,
+  {forward (full := CovariantDerivative.IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le)}`IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le`
+  and
+  {forward (full := CovariantDerivative.IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le)}`IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le`:
+  bounds on the covariant derivatives of these traces, obtained by differentiating the bilinear maps
+  $`(u, w) \mapsto A(u)(S w)` and $`(u, w) \mapsto A(u)(A(w) s)` by the Leibniz rule.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Ch. 4:
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Ch. 4:
   covariant derivatives of tensor fields commute with contractions, and the metric is parallel.
 -/
 
@@ -89,10 +99,11 @@ variable [IsManifold I 2 M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 variable {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}
 
-/-- For a metric connection, the terms of `∑ᵢ b(Fᵢ, Dᵢ)` involving `∇Fᵢ` and `∇Dᵢ` cancel at `x`,
-where `Fᵢ` is the chart-local frame at `x` and `Dᵢ` its metric-dual frame:
-`∑ᵢ b(Fᵢ, ∇_v Dᵢ) = -∑ᵢ b(∇_v Fᵢ, Dᵢ)`. The bilinear map `b` takes values in any real vector
-space, such as `ℝ` or a fibre of a vector bundle. -/
+/-- For a metric connection, the terms of $`\sum_i b(F_i, D_i)` involving $`\nabla F_i` and
+$`\nabla D_i` cancel at {lean}`x`, where $`F_i` is the chart-local frame at {lean}`x` and $`D_i` its
+metric-dual frame: $`\sum_i b(F_i, \nabla_v D_i) = -\sum_i b(\nabla_v F_i, D_i)`. The bilinear map
+{lean}`b` takes values in any real vector space, such as $`\mathbb{R}` or a fibre of a vector
+bundle. -/
 theorem IsMetricCompatible.sum_apply_chartDualFrame_cancel {W : Type*} [AddCommGroup W] [Module ℝ W]
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (x : M) (b : LinearMap.BilinMap ℝ (TangentSpace I x) W) (v : TangentSpace I x) :
@@ -129,8 +140,9 @@ theorem IsMetricCompatible.sum_apply_chartDualFrame_cancel {W : Type*} [AddCommG
   simp only [← hFdef, ← hDdef, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply]
 
 omit [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- Near `x`, the metric trace of a field `b` of `N`-valued bilinear maps on the tangent spaces is
-the sum `∑ᵢ b(Fᵢ, Dᵢ)` over the chart frame at `x` and its metric-dual frame. -/
+/-- Near {lean}`x`, the metric trace of a field {lean}`b` of {lean}`N`-valued bilinear maps on the
+tangent spaces is the sum $`\sum_i b(F_i, D_i)` over the chart frame at {lean}`x` and its
+metric-dual frame. -/
 private theorem metricTrace_eventuallyEq_sum_chartDualFrame
     {N : M → Type*} [∀ y, AddCommGroup (N y)] [∀ y, Module ℝ (N y)]
     (b : Π y : M, LinearMap.BilinMap ℝ (TangentSpace I y) (N y)) (x : M) :
@@ -140,12 +152,12 @@ private theorem metricTrace_eventuallyEq_sum_chartDualFrame
   (eventually_metricTrace_eq_sum_chartDualFrame x (mem_chart_source H x) b).mono
     fun y hy ↦ by simp only [hy, Finset.sum_apply]
 
-/-- **Covariant differentiation commutes with the metric trace.** For a connection compatible
-with the metric and a field of bilinear forms `b` pairing sections differentiable at `x` to
-functions differentiable at `x`, the derivative at `x` of the metric trace of `b` is the metric
-trace of `∇b`, a covector-valued bilinear form on the tangent space at `x`. For fields of bilinear
-maps with values in a vector bundle, see
-`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`. -/
+/-- *Covariant differentiation commutes with the metric trace.* For a connection compatible with the
+metric and a field of bilinear forms {lean}`b` pairing sections differentiable at {lean}`x` to
+functions differentiable at {lean}`x`, the derivative at {lean}`x` of the metric trace of {lean}`b`
+is the metric trace of $`\nabla b`, a covector-valued bilinear form on the tangent space at
+{lean}`x`. For fields of bilinear maps with values in a vector bundle, see
+{forward}`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`. -/
 theorem IsMetricCompatible.mvfderiv_metricTrace
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {b : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ} {x : M}
@@ -179,9 +191,9 @@ theorem IsMetricCompatible.mvfderiv_metricTrace
     hcancel]
   ring
 
-/-- **Covariant differentiation commutes with the metric trace**, in an orthonormal basis: the
-derivative of the metric trace of `b` along `v` is `∑ᵢ (∇_v b)(eᵢ, eᵢ)` for every orthonormal basis
-`eᵢ` of the tangent space at `x`. -/
+/-- *Covariant differentiation commutes with the metric trace*, in an orthonormal basis: the
+derivative of the metric trace of {lean}`b` along {lean}`v` is $`\sum_i (\nabla_v b)(e_i, e_i)` for
+every orthonormal basis $`e_i` of the tangent space at {lean}`x`. -/
 theorem IsMetricCompatible.mvfderiv_metricTrace_apply_eq_sum
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {b : (x : M) → TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ} {x : M}
@@ -207,9 +219,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {B : Π y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] V y} {x : M}
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- If a field `b` of `V`-valued bilinear maps on the tangent spaces pairs vector fields
-differentiable at `x` to sections differentiable at `x`, then the sum `∑ᵢ b(Fᵢ, Dᵢ)` over the
-chart frame at `x` and its metric-dual frame is differentiable at `x`. -/
+/-- If a field {lean}`b` of {lean}`V`-valued bilinear maps on the tangent spaces pairs vector fields
+differentiable at {lean}`x` to sections differentiable at {lean}`x`, then the sum
+$`\sum_i b(F_i, D_i)` over the chart frame at {lean}`x` and its metric-dual frame is differentiable
+at {lean}`x`. -/
 private theorem mdifferentiableAt_sum_chartDualFrame
     {b : Π y : M, LinearMap.BilinMap ℝ (TangentSpace I y) (V y)} {x : M}
     (hb : ∀ ⦃σ τ : Π y : M, TangentSpace I y⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
@@ -224,10 +237,10 @@ private theorem mdifferentiableAt_sum_chartDualFrame
       (mdifferentiableAt_chartDualFrame x hxb i)
 
 omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] in
-/-- The metric trace of a field `b` of `V`-valued bilinear maps on the tangent spaces is a section
-of `V` differentiable at `x` as soon as `b` pairs vector fields differentiable at `x` to sections
-differentiable at `x`. No differentiability of `b` itself, as a section of a bundle of bilinear
-maps, is needed. -/
+/-- The metric trace of a field {lean}`b` of {lean}`V`-valued bilinear maps on the tangent spaces is
+a section of {lean}`V` differentiable at {lean}`x` as soon as {lean}`b` pairs vector fields
+differentiable at {lean}`x` to sections differentiable at {lean}`x`. No differentiability of
+{lean}`b` itself, as a section of a bundle of bilinear maps, is needed. -/
 theorem _root_.TauCeti.mdifferentiableAt_metricTrace_of_apply
     {b : Π y : M, LinearMap.BilinMap ℝ (TangentSpace I y) (V y)} {x : M}
     (hb : ∀ ⦃σ τ : Π y : M, TangentSpace I y⦄, MDiffAt (T% σ) x → MDiffAt (T% τ) x →
@@ -236,14 +249,17 @@ theorem _root_.TauCeti.mdifferentiableAt_metricTrace_of_apply
   (mdifferentiableAt_sum_chartDualFrame hb).congr_of_eventuallyEq
     ((metricTrace_eventuallyEq_sum_chartDualFrame b x).mono fun y hy ↦ by simp only [hy])
 
-/-- **Covariant differentiation commutes with the metric trace**, for a field `b` of `V`-valued
-bilinear maps on the tangent spaces known through its values on vector fields. Suppose that `b`
-pairs vector fields `σ`, `τ` differentiable at `x` to sections differentiable at `x`, and that
-`D` is a bilinear map on the tangent space at `x` with the Leibniz rule
-`∇_v (b(σ, τ)) = D(σ x, τ x) + b(∇ᵀ_v σ, τ x) + b(σ x, ∇ᵀ_v τ)`. If `∇ᵀ` is compatible with the
-metric, then `∇_v (tr_g b) = tr_g D`. When `b` is differentiable as a section of
-`Hom(TM, Hom(TM, V))`, `D` is its covariant derivative `∇_v b`
-(`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`). -/
+/-- *Covariant differentiation commutes with the metric trace*, for a field {lean}`b` of
+{lean}`V`-valued bilinear maps on the tangent spaces known through its values on vector fields.
+Suppose that {lean}`b` pairs vector fields $`\sigma`, $`\tau` differentiable at {lean}`x` to
+sections differentiable at {lean}`x`, and that {lean}`D` is a bilinear map on the tangent space at
+{lean}`x` with the Leibniz rule
+$`\nabla_v (b(\sigma, \tau)) = D(\sigma(x), \tau(x)) + b(\nabla^T_v \sigma, \tau(x)) + b(\sigma(x), \nabla^T_v \tau)`.
+If $`\nabla^T` is compatible with the metric, then
+$`\nabla_v (\operatorname{tr}_g b) = \operatorname{tr}_g D`. When {lean}`b` is differentiable as a
+section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`, {lean}`D` is its covariant
+derivative $`\nabla_v b`
+({forward}`CovariantDerivative.IsMetricCompatible.covariantDerivative_metricTrace`). -/
 theorem IsMetricCompatible.covariantDerivative_metricTrace_of_apply
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (covV : CovariantDerivative I F V)
@@ -270,9 +286,9 @@ theorem IsMetricCompatible.covariantDerivative_metricTrace_of_apply
   have hcancel := hcov.sum_apply_chartDualFrame_cancel x (b x) v
   simp only [fun i ↦ hD (hF i) (hDf i), Finset.sum_add_distrib, hcancel, add_neg_cancel_right]
 
-/-- The metric trace of a field `B` of `V`-valued bilinear maps on the tangent spaces is a section
-of `V` which is differentiable wherever `B` is differentiable as a section of the bundle
-`Hom(TM, Hom(TM, V))` of bilinear maps. -/
+/-- The metric trace of a field {lean}`B` of {lean}`V`-valued bilinear maps on the tangent spaces is
+a section of {lean}`V` which is differentiable wherever {lean}`B` is differentiable as a section of
+the bundle $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))` of bilinear maps. -/
 theorem _root_.MDifferentiableAt.metricTrace
     (hB : MDiffAt (fun y ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] F)
       (E := fun z ↦ TangentSpace I z →L[ℝ] TangentSpace I z →L[ℝ] V z) y (B y)) x) :
@@ -283,9 +299,9 @@ theorem _root_.MDifferentiableAt.metricTrace
       (hB.clm_bundle_apply hσ).clm_bundle_apply hτ
 
 omit [IsManifold I 2 M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] in
-/-- The metric trace of a field `B` of `V`-valued bilinear maps on the tangent spaces, for a `C^n`
-metric, is a section of `V` which is `C^n` wherever `B` is `C^n` as a section of the bundle
-`Hom(TM, Hom(TM, V))` of bilinear maps. -/
+/-- The metric trace of a field {lean}`B` of {lean}`V`-valued bilinear maps on the tangent spaces,
+for a $`C^n` metric, is a section of {lean}`V` which is $`C^n` wherever {lean}`B` is $`C^n` as a
+section of the bundle $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))` of bilinear maps. -/
 theorem _root_.ContMDiffAt.metricTrace {n : ℕ∞ω} [IsManifold I 1 M] [IsManifold I (n + 1) M]
     [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
     (hB : CMDiffAt n (fun y ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] F)
@@ -301,12 +317,13 @@ theorem _root_.ContMDiffAt.metricTrace {n : ℕ∞ω} [IsManifold I 1 M] [IsMani
     (fun y ↦ ContinuousLinearMap.toLinearMap₁₂ (B y))).mono fun y hy ↦ ?_
   simp only [hy, ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply]
 
-/-- **Covariant differentiation commutes with the metric trace**, for a field `B` of bilinear maps
-on the tangent spaces with values in a vector bundle `V`. If the connection `∇ᵀ` on the tangent
-bundle is compatible with the metric and `B` is differentiable at `x` as a section of
-`Hom(TM, Hom(TM, V))`, then for every connection `∇` on `V`, the covariant derivative at `x` of the
-section `tr_g B` along `v` is the metric trace of `∇_v B`, the covariant derivative of `B` for the
-connection induced by `∇ᵀ` and `∇`. -/
+/-- *Covariant differentiation commutes with the metric trace*, for a field {lean}`B` of bilinear
+maps on the tangent spaces with values in a vector bundle {lean}`V`. If the connection $`\nabla^T`
+on the tangent bundle is compatible with the metric and {lean}`B` is differentiable at {lean}`x` as
+a section of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, V))`, then for every connection
+$`\nabla` on {lean}`V`, the covariant derivative at {lean}`x` of the section $`tr_g B` along
+{lean}`v` is the metric trace of $`\nabla_v B`, the covariant derivative of {lean}`B` for the
+connection induced by $`\nabla^T` and $`\nabla`. -/
 theorem IsMetricCompatible.covariantDerivative_metricTrace
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     (covV : CovariantDerivative I F V)
@@ -337,9 +354,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
 omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle 1 F V I] in
-/-- The pairing `(σ, τ) ↦ A(σ)(S τ)` of a field `A` of `End V`-valued one-forms and a field `S`
-of `V`-valued one-forms, both differentiable at `x`, sends vector fields differentiable at `x` to
-sections of `V` differentiable at `x`. -/
+/-- The pairing $`(\sigma, \tau) \mapsto A(\sigma)(S \tau)` of a field {lean}`A` of
+$`\operatorname{End} V`-valued one-forms and a field {lean}`S` of {lean}`V`-valued one-forms, both
+differentiable at {lean}`x`, sends vector fields differentiable at {lean}`x` to sections of
+{lean}`V` differentiable at {lean}`x`. -/
 private theorem mdifferentiableAt_compl₂_apply {S : Π y : M, TangentSpace I y →L[ℝ] V y}
     (hA : MDiffAt (fun y ↦ TotalSpace.mk' (E →L[ℝ] F →L[ℝ] F)
       (E := fun z ↦ TangentSpace I z →L[ℝ] V z →L[ℝ] V z) y (A y)) x)
@@ -353,8 +371,9 @@ private theorem mdifferentiableAt_compl₂_apply {S : Π y : M, TangentSpace I y
     (hA.clm_bundle_apply hσ).clm_bundle_apply (hS.clm_bundle_apply hτ)
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I] in
-/-- The trace `∑ᵢ A(eᵢ)(S eᵢ)` of a field `A` of `End V`-valued one-forms against a field `S` of
-`V`-valued one-forms, both differentiable at `x`, is a section of `V` differentiable at `x`. -/
+/-- The trace $`\sum_i A(e_i)(S e_i)` of a field {lean}`A` of $`\operatorname{End} V`-valued
+one-forms against a field {lean}`S` of {lean}`V`-valued one-forms, both differentiable at {lean}`x`,
+is a section of {lean}`V` differentiable at {lean}`x`. -/
 theorem _root_.MDifferentiableAt.metricTrace_compl₂ {S : Π y : M, TangentSpace I y →L[ℝ] V y}
     (hA : MDiffAt (fun y ↦ TotalSpace.mk' (E →L[ℝ] F →L[ℝ] F)
       (E := fun z ↦ TangentSpace I z →L[ℝ] V z →L[ℝ] V z) y (A y)) x)
@@ -364,12 +383,12 @@ theorem _root_.MDifferentiableAt.metricTrace_compl₂ {S : Π y : M, TangentSpac
         ((ContinuousLinearMap.toLinearMap₁₂ (A y)).compl₂ (S y : TangentSpace I y →ₗ[ℝ] V y))) x :=
   TauCeti.mdifferentiableAt_metricTrace_of_apply (mdifferentiableAt_compl₂_apply hA hS)
 
-/-- **The derivative of the trace `∑ᵢ A(eᵢ)(S eᵢ)`.** Let `A` be a field of `End V`-valued
-one-forms and `S` a field of `V`-valued one-forms, both differentiable at `x`, and let `∇ᵀ` be a
-metric connection on the tangent bundle. If `‖(∇_u A)(w)‖ ≤ c ‖u‖ ‖w‖`, and `‖S eᵢ‖ ≤ a` and
-`‖(∇_v S) eᵢ‖ ≤ b` on an orthonormal basis `eᵢ`, then the covariant derivative of
-`tr_g (A ∘ S)` along `v` is at most `n (c ‖v‖ a + ‖A‖ b)`, with `n` the dimension of the
-manifold. -/
+/-- *The derivative of the trace $`\sum_i A(e_i)(S e_i)`.* Let {lean}`A` be a field of
+$`\operatorname{End} V`-valued one-forms and {lean}`S` a field of {lean}`V`-valued one-forms, both
+differentiable at {lean}`x`, and let $`\nabla^T` be a metric connection on the tangent bundle. If
+$`\|(\nabla_u A)(w)\| \le c \|u\| \|w\|`, and $`\|S e_i\| \le a` and $`\|(\nabla_v S) e_i\| \le b`
+on an orthonormal basis $`e_i`, then the covariant derivative of $`tr_g (A \circ S)` along {lean}`v`
+is at most $`n (c \|v\| a + \|A\| b)`, with $`n` the dimension of the manifold. -/
 theorem IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)
     {S : Π y : M, TangentSpace I y →L[ℝ] V y}
@@ -410,9 +429,10 @@ theorem IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_le
 
 omit [FiniteDimensional ℝ E] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
   [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I] in
-/-- The pairing `(σ, τ) ↦ A(σ)(A(τ) s)` of a field `A` of `End V`-valued one-forms and a section
-`s`, both differentiable at `x`, sends vector fields differentiable at `x` to sections of `V`
-differentiable at `x`. -/
+/-- The pairing $`(\sigma, \tau) \mapsto A(\sigma)(A(\tau) s)` of a field {lean}`A` of
+$`\operatorname{End} V`-valued one-forms and a section {lean}`s`, both differentiable at {lean}`x`,
+sends vector fields differentiable at {lean}`x` to sections of {lean}`V` differentiable at
+{lean}`x`. -/
 private theorem mdifferentiableAt_compl₂_flip_apply {s : Π y : M, V y}
     (hA : MDiffAt (fun y ↦ TotalSpace.mk' (E →L[ℝ] F →L[ℝ] F)
       (E := fun z ↦ TangentSpace I z →L[ℝ] V z →L[ℝ] V z) y (A y)) x)
@@ -425,8 +445,9 @@ private theorem mdifferentiableAt_compl₂_flip_apply {s : Π y : M, V y}
     (hA.clm_bundle_apply hσ).clm_bundle_apply ((hA.clm_bundle_apply hτ).clm_bundle_apply hs)
 
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle 1 F V I] in
-/-- The trace `∑ᵢ A(eᵢ)(A(eᵢ) s)` of a field `A` of `End V`-valued one-forms applied to a section
-`s`, both differentiable at `x`, is a section of `V` differentiable at `x`. -/
+/-- The trace $`\sum_i A(e_i)(A(e_i) s)` of a field {lean}`A` of $`\operatorname{End} V`-valued
+one-forms applied to a section {lean}`s`, both differentiable at {lean}`x`, is a section of
+{lean}`V` differentiable at {lean}`x`. -/
 theorem _root_.MDifferentiableAt.metricTrace_compl₂_flip {s : Π y : M, V y}
     (hA : MDiffAt (fun y ↦ TotalSpace.mk' (E →L[ℝ] F →L[ℝ] F)
       (E := fun z ↦ TangentSpace I z →L[ℝ] V z →L[ℝ] V z) y (A y)) x)
@@ -436,10 +457,11 @@ theorem _root_.MDifferentiableAt.metricTrace_compl₂_flip {s : Π y : M, V y}
           ((A y).flip (s y) : TangentSpace I y →ₗ[ℝ] V y))) x :=
   TauCeti.mdifferentiableAt_metricTrace_of_apply (mdifferentiableAt_compl₂_flip_apply hA hs)
 
-/-- **The derivative of the trace `∑ᵢ A(eᵢ)(A(eᵢ) s)`.** Let `A` be a field of `End V`-valued
-one-forms and `s` a section, both differentiable at `x`, and let `∇ᵀ` be a metric connection on
-the tangent bundle. If `‖(∇_u A)(w)‖ ≤ c ‖u‖ ‖w‖`, then the covariant derivative of
-`tr_g (A ∘ A) s` along `v` is at most `n (2 c ‖A‖ ‖v‖ ‖s‖ + ‖A‖² ‖∇_v s‖)`, with `n` the
+/-- *The derivative of the trace $`\sum_i A(e_i)(A(e_i) s)`.* Let {lean}`A` be a field of
+$`\operatorname{End} V`-valued one-forms and {lean}`s` a section, both differentiable at {lean}`x`,
+and let $`\nabla^T` be a metric connection on the tangent bundle. If
+$`\|(\nabla_u A)(w)\| \le c \|u\| \|w\|`, then the covariant derivative of $`tr_g (A \circ A) s`
+along {lean}`v` is at most $`n (2 c \|A\| \|v\| \|s\| + \|A\|^2 \|\nabla_v s\|)`, with $`n` the
 dimension of the manifold. -/
 theorem IsMetricCompatible.norm_covariantDerivative_metricTrace_compl₂_flip_le
     (hcov : CovariantDerivative.IsMetricCompatible (V := fun x : M ↦ TangentSpace I x) cov)

@@ -9,53 +9,83 @@ public import TauCeti.Topology.VectorBundle.FiniteRank.Pullback
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Biproduct
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteRank.Dual
 public import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C^n` and holomorphic pullbacks of finite-rank bundle cores
+# $`C^n` and holomorphic pullbacks of finite-rank bundle cores
 
-Pulling back a `C^n` point-indexed finite-rank vector-bundle core `A : FiniteRankBundleCore 𝕜 Y`
-along a `C^n` map `f : C(X, Y)` preserves `C^n` regularity of the transition cocycle
-(`FiniteRankBundleCore.isContMDiff_pullback_of_contMDiff`,
-`FiniteRankBundleCore.isContMDiff_pullback`), making `(A.pullback f).core.Fiber` a `C^n` vector
-bundle over `X`. Over complex models `𝓘(ℂ, EX)` and `𝓘(ℂ, EY)` at `n = ∞`, this equips the
-pullback of a holomorphic vector-bundle core along a holomorphic map with its holomorphic
-vector-bundle structure on the point-indexed core `A.pullback f`.
+Pulling back a $`C^n` point-indexed finite-rank vector-bundle core $`A`, a
+{name (full := TauCeti.FiniteRankBundleCore)}`FiniteRankBundleCore` over $`Y` with scalars
+$`\mathbb{k}`, along a $`C^n` map $`f : C(X, Y)` preserves $`C^n` regularity of the transition
+cocycle
+({forward (full := TauCeti.FiniteRankBundleCore.isContMDiff_pullback_of_contMDiff)}`FiniteRankBundleCore.isContMDiff_pullback_of_contMDiff`,
+{forward (full := TauCeti.FiniteRankBundleCore.isContMDiff_pullback)}`FiniteRankBundleCore.isContMDiff_pullback`),
+making the fibres of the core of the pullback
+{name (full := TauCeti.FiniteRankBundleCore.pullback)}`FiniteRankBundleCore.pullback` of $`A` along
+$`f` a $`C^n` vector bundle over $`X`. Over complex models $`\mathcal{I}(\mathbb{C}, EX)` and
+$`\mathcal{I}(\mathbb{C}, EY)` at $`n = \infty`, this equips the pullback of a holomorphic
+vector-bundle core along a holomorphic map with its holomorphic vector-bundle structure on the
+point-indexed core
+{name (full := TauCeti.FiniteRankBundleCore.pullback)}`FiniteRankBundleCore.pullback` of $`A` along
+$`f`.
 
-The topological comparison `FiniteRankBundleCore.pullbackHomeomorph` with Mathlib's native pullback
-carrier `TotalSpace (Fin A.rank → 𝕜) ((⇑f) *ᵖ A.core.Fiber)` upgrades unconditionally to a `C^n`
-diffeomorphism `FiniteRankBundleCore.pullbackTotalSpaceDiffeomorph`, with no smoothness assumption
-on `f`, on the base atlases, or on `A`, and without completeness of `𝕜`: in the preferred bundle
-charts over each point `x : X`, both total spaces use the same fibre coordinate.
+The topological comparison
+{name (full := TauCeti.FiniteRankBundleCore.pullbackHomeomorph)}`FiniteRankBundleCore.pullbackHomeomorph`
+with Mathlib's native pullback carrier the total space {name}`Bundle.TotalSpace` of the pullback
+{name}`Bundle.Pullback` of the fibres of $`A` along $`f`, with fibre model
+$`\operatorname{Fin}(\operatorname{rank}(A)) \to \mathbb{k}` upgrades unconditionally to a $`C^n`
+diffeomorphism
+{forward (full := TauCeti.FiniteRankBundleCore.pullbackTotalSpaceDiffeomorph)}`FiniteRankBundleCore.pullbackTotalSpaceDiffeomorph`,
+with no smoothness assumption on $`f`, on the base atlases, or on $`A`, and without completeness of
+$`\mathbb{k}`: in the preferred bundle charts over each point $`x : X`, both total spaces use the
+same fibre coordinate.
 
-Via `pullbackTotalSpaceDiffeomorph`, Mathlib's pullback universal property transfers directly to
-`(A.pullback f).core.TotalSpace`:
+Via
+{forward (full := TauCeti.FiniteRankBundleCore.pullbackTotalSpaceDiffeomorph)}`pullbackTotalSpaceDiffeomorph`,
+Mathlib's pullback universal property transfers directly to the total space of the core of the
+pullback {name (full := TauCeti.FiniteRankBundleCore.pullback)}`FiniteRankBundleCore.pullback` of
+$`A` along $`f`:
 
-* `FiniteRankBundleCore.contMDiff_pullbackLift` and
-  `FiniteRankBundleCore.contMDiff_core_pullback_iff` show that when `f` is `C^n`,
-  `A.pullbackLift f` is `C^n` and a map into `(A.pullback f).core.TotalSpace` is `C^n` if and only
-  if its base projection and its lift to `A.core.TotalSpace` are `C^n`;
-* `FiniteRankBundleCore.contMDiff_totalSpaceMap_pullbackMap` and
-  `FiniteRankBundleCore.pullbackMapIsoDiffeomorph` show that `C^n` bundle morphisms and core
-  isomorphisms pull back along `C^n` maps to `C^n` total-space maps and diffeomorphisms without
-  completeness or `IsContMDiff` hypotheses, while `FiniteRankBundleCore.pullbackMapDiffeomorph`
-  glues pulled-back `C^n` chart-operator isomorphisms over a complete scalar field;
-* along a surjective `C^n` local diffeomorphism `f`, `IsContMDiff` core regularity as well as `C^m`
-  total-space regularity of bundle morphisms and sections (`m ≤ n`) descend from `X` to `Y`
-  (`IsLocalDiffeomorph.isContMDiff_pullback_iff`,
-  `IsLocalDiffeomorph.contMDiff_totalSpaceMap_pullbackMap_iff`,
-  `IsLocalDiffeomorph.contMDiff_section_pullback_core_iff`);
-* `FiniteRankBundleCore.pullbackIdDiffeomorph` (built from `Bundle.Pullback.idDiffeomorph`) and the
-  compatibility lemmas with `Bundle.Pullback.compDiffeomorph`,
-  `FiniteRankBundleCore.whitneySumTotalSpaceDiffeomorph`, and
-  `FiniteRankBundleCore.dualTotalSpaceDiffeomorph` align identity, composition, Whitney-sum, and
-  dual pullbacks on the reconstructed core and Mathlib pullback carriers.
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_pullbackLift)}`FiniteRankBundleCore.contMDiff_pullbackLift`
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_core_pullback_iff)}`FiniteRankBundleCore.contMDiff_core_pullback_iff`
+  show that when $`f` is $`C^n`,
+  {name (full := TauCeti.FiniteRankBundleCore.pullbackLift)}`FiniteRankBundleCore.pullbackLift` of
+  $`A` along $`f` is $`C^n` and a map into the total space of the core of the pullback
+  {name (full := TauCeti.FiniteRankBundleCore.pullback)}`FiniteRankBundleCore.pullback` of $`A`
+  along $`f` is $`C^n` if and only if its base projection and its lift to the total space
+  {name}`VectorBundleCore.TotalSpace` of the core of $`A` are $`C^n`;
+* {forward (full := TauCeti.FiniteRankBundleCore.contMDiff_totalSpaceMap_pullbackMap)}`FiniteRankBundleCore.contMDiff_totalSpaceMap_pullbackMap`
+  and
+  {forward (full := TauCeti.FiniteRankBundleCore.pullbackMapIsoDiffeomorph)}`FiniteRankBundleCore.pullbackMapIsoDiffeomorph`
+  show that $`C^n` bundle morphisms and core isomorphisms pull back along $`C^n` maps to $`C^n`
+  total-space maps and diffeomorphisms without completeness or
+  {name (full := VectorBundleCore.IsContMDiff)}`IsContMDiff` hypotheses, while
+  {forward (full := TauCeti.FiniteRankBundleCore.pullbackMapDiffeomorph)}`FiniteRankBundleCore.pullbackMapDiffeomorph`
+  glues pulled-back $`C^n` chart-operator isomorphisms over a complete scalar field;
+* along a surjective $`C^n` local diffeomorphism $`f`,
+  {name (full := VectorBundleCore.IsContMDiff)}`IsContMDiff` core regularity as well as $`C^m`
+  total-space regularity of bundle morphisms and sections ($`m \le n`) descend from $`X` to $`Y`
+  ({forward}`IsLocalDiffeomorph.isContMDiff_pullback_iff`,
+  {forward}`IsLocalDiffeomorph.contMDiff_totalSpaceMap_pullbackMap_iff`,
+  {forward}`IsLocalDiffeomorph.contMDiff_section_pullback_core_iff`);
+* {forward (full := TauCeti.FiniteRankBundleCore.pullbackIdDiffeomorph)}`FiniteRankBundleCore.pullbackIdDiffeomorph`
+  (built from {name}`Bundle.Pullback.idDiffeomorph`) and the compatibility lemmas with
+  {name}`Bundle.Pullback.compDiffeomorph`,
+  {name (full := TauCeti.FiniteRankBundleCore.whitneySumTotalSpaceDiffeomorph)}`FiniteRankBundleCore.whitneySumTotalSpaceDiffeomorph`,
+  and
+  {name (full := TauCeti.FiniteRankBundleCore.dualTotalSpaceDiffeomorph)}`FiniteRankBundleCore.dualTotalSpaceDiffeomorph`
+  align identity, composition, Whitney-sum, and dual pullbacks on the reconstructed core and Mathlib
+  pullback carriers.
 
 ## References
 
-* Norman Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §2–§3, §10.
-* Dale Husemoller, *Fibre Bundles*, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
+* Norman Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §2–§3, §10.
+* Dale Husemoller, _Fibre Bundles_, 3rd ed., Graduate Texts in Mathematics 20, Springer, 1994,
   Chapter 2.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, §2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, §2.2.
 -/
 
 public section
@@ -74,8 +104,8 @@ section MathlibPullback
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- `pullbackHomeomorph` is `C^n` on total spaces, without any smoothness assumption on `f`, on the
-bases, or on `A`, and without completeness of `𝕜`. -/
+/-- {name}`pullbackHomeomorph` is $`C^n` on total spaces, without any smoothness assumption on
+{lean}`f`, on the bases, or on {lean}`A`, and without completeness of {lean}`𝕜`. -/
 theorem contMDiff_pullbackHomeomorph (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     ContMDiff (IX.prod 𝓘(𝕜, Fin (A.pullback f).rank → 𝕜))
       (IX.prod 𝓘(𝕜, Fin A.rank → 𝕜)) n (A.pullbackHomeomorph f) :=
@@ -85,8 +115,8 @@ theorem contMDiff_pullbackHomeomorph (A : FiniteRankBundleCore 𝕜 Y) (f : C(X,
       rw [pullback_trivializationAt_eq, A.pullbackHomeomorph_localTriv f x p]
       exact (ContinuousLinearMap.id_apply _).symm
 
-/-- The inverse of `pullbackHomeomorph` is `C^n` on total spaces, without any smoothness assumption
-on `f`, on the bases, or on `A`, and without completeness of `𝕜`. -/
+/-- The inverse of {name}`pullbackHomeomorph` is $`C^n` on total spaces, without any smoothness
+assumption on {lean}`f`, on the bases, or on {lean}`A`, and without completeness of {lean}`𝕜`. -/
 theorem contMDiff_pullbackHomeomorph_symm (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     ContMDiff (IX.prod 𝓘(𝕜, Fin A.rank → 𝕜))
       (IX.prod 𝓘(𝕜, Fin (A.pullback f).rank → 𝕜)) n (A.pullbackHomeomorph f).symm :=
@@ -96,10 +126,10 @@ theorem contMDiff_pullbackHomeomorph_symm (A : FiniteRankBundleCore 𝕜 Y) (f :
       rw [pullback_trivializationAt_eq, ← A.pullbackHomeomorph_localTriv f x,
         Homeomorph.apply_symm_apply, ContinuousLinearMap.id_apply]
 
-/-- The reconstructed total space of `A.pullback f` is `C^n`-diffeomorphic (and, over complex models
-at `n = ∞`, biholomorphic) to the total space of Mathlib's native pullback bundle
-`((⇑f) *ᵖ A.core.Fiber)`, covering the identity of `X` and acting as the identity in preferred fibre
-coordinates. -/
+/-- The reconstructed total space of {lean}`A.pullback f` is $`C^n`-diffeomorphic (and, over complex
+models at $`n = \infty`, biholomorphic) to the total space of Mathlib's native pullback bundle
+{lean}`((⇑f) *ᵖ A.core.Fiber)`, covering the identity of {lean}`X` and acting as the identity in
+preferred fibre coordinates. -/
 def pullbackTotalSpaceDiffeomorph (IX : ModelWithCorners 𝕜 EX HX) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     (A.pullback f).core.TotalSpace
@@ -109,7 +139,7 @@ def pullbackTotalSpaceDiffeomorph (IX : ModelWithCorners 𝕜 EX HX) (n : WithTo
   contMDiff_toFun := contMDiff_pullbackHomeomorph A f
   contMDiff_invFun := contMDiff_pullbackHomeomorph_symm A f
 
-/-- `pullbackTotalSpaceDiffeomorph` acts as the identity on base points and preferred fibre
+/-- {name}`pullbackTotalSpaceDiffeomorph` acts as the identity on base points and preferred fibre
 coordinates. -/
 @[simp]
 theorem pullbackTotalSpaceDiffeomorph_apply (IX : ModelWithCorners 𝕜 EX HX) (n : WithTop ℕ∞)
@@ -117,8 +147,8 @@ theorem pullbackTotalSpaceDiffeomorph_apply (IX : ModelWithCorners 𝕜 EX HX) (
     pullbackTotalSpaceDiffeomorph IX n A f p = ⟨p.proj, p.snd⟩ :=
   A.pullbackHomeomorph_apply f p
 
-/-- The inverse of `pullbackTotalSpaceDiffeomorph` acts as the identity on base points and preferred
-fibre coordinates. -/
+/-- The inverse of {name}`pullbackTotalSpaceDiffeomorph` acts as the identity on base points and
+preferred fibre coordinates. -/
 @[simp]
 theorem pullbackTotalSpaceDiffeomorph_symm_apply (IX : ModelWithCorners 𝕜 EX HX) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y))
@@ -126,14 +156,16 @@ theorem pullbackTotalSpaceDiffeomorph_symm_apply (IX : ModelWithCorners 𝕜 EX 
     (pullbackTotalSpaceDiffeomorph IX n A f).symm p = ⟨p.proj, p.snd⟩ :=
   A.pullbackHomeomorph_symm_apply f p
 
-/-- The underlying homeomorphism of `pullbackTotalSpaceDiffeomorph` is `pullbackHomeomorph`. -/
+/-- The underlying homeomorphism of {name}`pullbackTotalSpaceDiffeomorph` is
+{name}`pullbackHomeomorph`. -/
 @[simp]
 theorem toHomeomorph_pullbackTotalSpaceDiffeomorph (IX : ModelWithCorners 𝕜 EX HX)
     (n : WithTop ℕ∞) (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) :
     (pullbackTotalSpaceDiffeomorph IX n A f).toHomeomorph = A.pullbackHomeomorph f :=
   Homeomorph.ext fun _ ↦ rfl
 
-/-- Mathlib's `Pullback.lift f` composed with `pullbackTotalSpaceDiffeomorph` is `pullbackLift`. -/
+/-- Mathlib's {lean}`Pullback.lift f` composed with {name}`pullbackTotalSpaceDiffeomorph` is
+{name}`pullbackLift`. -/
 theorem lift_pullbackTotalSpaceDiffeomorph (IX : ModelWithCorners 𝕜 EX HX) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 Y) (f : C(X, Y)) (p : (A.pullback f).core.TotalSpace) :
     Pullback.lift f (pullbackTotalSpaceDiffeomorph IX n A f p) = A.pullbackLift f p :=
@@ -147,10 +179,10 @@ variable {EY : Type*} {HY : Type*} [NormedAddCommGroup EY] [NormedSpace 𝕜 EY]
   [TopologicalSpace HY] {IY : ModelWithCorners 𝕜 EY HY}
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace HY Y]
 
-/-- Pulling back a `C^n` finite-rank bundle core along a `C^n` map `f : C(X, Y)` produces a `C^n`
-finite-rank bundle core. Over complex models at `n = ∞`, this equips the pullback of a holomorphic
-vector-bundle core along a holomorphic map with its holomorphic vector-bundle structure on the
-point-indexed core `A.pullback f`. -/
+/-- Pulling back a $`C^n` finite-rank bundle core along a $`C^n` map $`f : C(X, Y)` produces a
+$`C^n` finite-rank bundle core. Over complex models at $`n = \infty`, this equips the pullback of a
+holomorphic vector-bundle core along a holomorphic map with its holomorphic vector-bundle structure
+on the point-indexed core {lean}`A.pullback f`. -/
 theorem isContMDiff_pullback_of_contMDiff (A : FiniteRankBundleCore 𝕜 Y)
     [A.core.IsContMDiff IY n] {f : C(X, Y)} (hf : ContMDiff IX IY n f) :
     (A.pullback f).core.IsContMDiff IX n where
@@ -158,14 +190,16 @@ theorem isContMDiff_pullback_of_contMDiff (A : FiniteRankBundleCore 𝕜 Y)
     dsimp +instances only [pullback]
     exact (A.core.contMDiffOn_coordChange IY (f i) (f j)).comp hf.contMDiffOn fun _ hx ↦ hx
 
-/-- For a `C^n` finite-rank bundle core `A` over `Y` and a bundled `C^n` map
-`f : C^n⟮IX, X; IY, Y⟯`, the pulled-back core `A.pullback (f : C(X, Y))` is `C^n`. -/
+/-- For a $`C^n` finite-rank bundle core {lean}`A` over {lean}`Y` and a bundled $`C^n` map
+{lean}`f : C^n⟮IX, X; IY, Y⟯`, the pulled-back core {lean}`A.pullback f.toContinuousMap` is
+$`C^n`. -/
 instance isContMDiff_pullback (A : FiniteRankBundleCore 𝕜 Y) [A.core.IsContMDiff IY n]
     (f : C^n⟮IX, X; IY, Y⟯) : (A.pullback f.toContinuousMap).core.IsContMDiff IX n :=
   isContMDiff_pullback_of_contMDiff A f.contMDiff
 
-/-- If `a : A ⟶ D` has a `C^n` `(f i, f j)` chart operator and `f` is `C^n` on the pulled-back
-chart overlap, then `pullbackMap a f` has a `C^n` `(i, j)` chart operator. -/
+/-- If $`a : A \longrightarrow D` has a $`C^n` {lean}`(f i, f j)` chart operator and {lean}`f` is
+$`C^n` on the pulled-back chart overlap, then {lean}`pullbackMap a f` has a $`C^n` $`(i, j)` chart
+operator. -/
 theorem contMDiffOn_inChartCoordinates_pullbackMap {A D : FiniteRankBundleCore 𝕜 Y} (a : A ⟶ D)
     {f : C(X, Y)} {i j : X}
     (ha : ContMDiffOn IY 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) n
@@ -180,8 +214,8 @@ theorem contMDiffOn_inChartCoordinates_pullbackMap {A D : FiniteRankBundleCore �
   refine (ha.comp hf fun _ hx ↦ hx).congr fun x _ ↦ ?_
   rw [Function.comp_apply, fiberMap_pullbackMap, inChartCoordinates_pullback]
 
-/-- The canonical lift `A.pullbackLift f` is `C^n` at every total-space point over which `f` is
-`C^n`. -/
+/-- The canonical lift {lean}`A.pullbackLift f` is $`C^n` at every total-space point over which
+{lean}`f` is $`C^n`. -/
 theorem contMDiffAt_pullbackLift (A : FiniteRankBundleCore 𝕜 Y) {f : C(X, Y)}
     {p : (A.pullback f).core.TotalSpace} (hf : ContMDiffAt IX IY n f p.proj) :
     ContMDiffAt (IX.prod 𝓘(𝕜, Fin (A.pullback f).rank → 𝕜))
@@ -195,7 +229,7 @@ theorem contMDiffAt_pullbackLift (A : FiniteRankBundleCore 𝕜 Y) {f : C(X, Y)}
   exact (Bundle.Pullback.contMDiffAt_lift f hf').comp p
     (pullbackTotalSpaceDiffeomorph IX n A f).contMDiff.contMDiffAt
 
-/-- The canonical lift `A.pullbackLift f` is `C^n` when `f` is `C^n`. -/
+/-- The canonical lift {lean}`A.pullbackLift f` is $`C^n` when {lean}`f` is $`C^n`. -/
 theorem contMDiff_pullbackLift (A : FiniteRankBundleCore 𝕜 Y) {f : C(X, Y)}
     (hf : ContMDiff IX IY n f) :
     ContMDiff (IX.prod 𝓘(𝕜, Fin (A.pullback f).rank → 𝕜))
@@ -207,8 +241,9 @@ section UniversalProperty
 variable {EZ : Type*} {HZ : Type*} {Z : Type*} [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ]
   [TopologicalSpace HZ] {IZ : ModelWithCorners 𝕜 EZ HZ} [TopologicalSpace Z] [ChartedSpace HZ Z]
 
-/-- When `f` is `C^n` at `(q z).proj`, a map `q` into `(A.pullback f).core.TotalSpace` is `C^n` at
-`z` if and only if its base projection and its lift to `A.core.TotalSpace` are `C^n` at `z`. -/
+/-- When {lean}`f` is $`C^n` at {lean}`(q z).proj`, a map {lean}`q` into
+{lean}`(A.pullback f).core.TotalSpace` is $`C^n` at {lean}`z` if and only if its base projection and
+its lift to {lean}`A.core.TotalSpace` are $`C^n` at {lean}`z`. -/
 theorem contMDiffAt_core_pullback_iff (A : FiniteRankBundleCore 𝕜 Y) {f : C(X, Y)}
     {q : Z → (A.pullback f).core.TotalSpace} {z : Z}
     (hf : ContMDiffAt IX IY n f (q z).proj) :
@@ -228,8 +263,8 @@ theorem contMDiffAt_core_pullback_iff (A : FiniteRankBundleCore 𝕜 Y) {f : C(X
     Bundle.Pullback.contMDiffAt_iff f (q := pullbackTotalSpaceDiffeomorph IX n A f ∘ q) hf',
     h₁, h₂]
 
-/-- When `f` is `C^n`, a map `q` into `(A.pullback f).core.TotalSpace` is `C^n` if and only if its
-base projection and its lift to `A.core.TotalSpace` are `C^n`. -/
+/-- When {lean}`f` is $`C^n`, a map {lean}`q` into {lean}`(A.pullback f).core.TotalSpace` is $`C^n`
+if and only if its base projection and its lift to {lean}`A.core.TotalSpace` are $`C^n`. -/
 theorem contMDiff_core_pullback_iff (A : FiniteRankBundleCore 𝕜 Y) {f : C(X, Y)}
     (hf : ContMDiff IX IY n f) {q : Z → (A.pullback f).core.TotalSpace} :
     ContMDiff IZ (IX.prod 𝓘(𝕜, Fin (A.pullback f).rank → 𝕜)) n q ↔
@@ -240,9 +275,9 @@ theorem contMDiff_core_pullback_iff (A : FiniteRankBundleCore 𝕜 Y) {f : C(X, 
 
 end UniversalProperty
 
-/-- Pulling back a bundle morphism whose total-space map is `C^n` along a `C^n` map `f` yields a
-bundle morphism whose total-space map is `C^n`, without completeness of `𝕜` or `IsContMDiff`
-hypotheses on the cores. -/
+/-- Pulling back a bundle morphism whose total-space map is $`C^n` along a $`C^n` map {lean}`f`
+yields a bundle morphism whose total-space map is $`C^n`, without completeness of {lean}`𝕜` or
+{name}`IsContMDiff` hypotheses on the cores. -/
 theorem contMDiff_totalSpaceMap_pullbackMap {A D : FiniteRankBundleCore 𝕜 Y} (a : A ⟶ D)
     (ha : ContMDiff (IY.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (IY.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
       a.totalSpaceMap)
@@ -253,9 +288,9 @@ theorem contMDiff_totalSpaceMap_pullbackMap {A D : FiniteRankBundleCore 𝕜 Y} 
   · exact (contMDiff_proj _).congr fun p ↦ (pullbackMap a f).totalSpaceMap_proj p
   · exact (ha.comp (contMDiff_pullbackLift A hf)).congr fun p ↦ pullbackLift_totalSpaceMap a f p
 
-/-- Pulling back a core isomorphism `e : A ≅ D` with `C^n` forward and inverse total-space maps
-along a `C^n` map `f` yields a `C^n` diffeomorphism of pulled-back total spaces, without
-completeness of `𝕜` or `IsContMDiff` hypotheses on the cores. -/
+/-- Pulling back a core isomorphism $`e : A \cong D` with $`C^n` forward and inverse total-space
+maps along a $`C^n` map {lean}`f` yields a $`C^n` diffeomorphism of pulled-back total spaces,
+without completeness of {lean}`𝕜` or {name}`IsContMDiff` hypotheses on the cores. -/
 def pullbackMapIsoDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y} (e : A ≅ D)
     (he : ContMDiff (IY.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (IY.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
       e.hom.totalSpaceMap)
@@ -273,7 +308,8 @@ def pullbackMapIsoDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y} (e : A ≅ D)
     (contMDiff_totalSpaceMap_pullbackMap e.hom he hf)
     (contMDiff_totalSpaceMap_pullbackMap e.inv he' hf)
 
-/-- `pullbackMapIsoDiffeomorph` acts on total spaces as `(pullbackMap e.hom f).totalSpaceMap`. -/
+/-- {name}`pullbackMapIsoDiffeomorph` acts on total spaces as
+{lean}`(pullbackMap e.hom f).totalSpaceMap`. -/
 @[simp]
 theorem coe_pullbackMapIsoDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y} (e : A ≅ D)
     (he : ContMDiff (IY.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (IY.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
@@ -284,8 +320,8 @@ theorem coe_pullbackMapIsoDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y} (e : A
     ⇑(pullbackMapIsoDiffeomorph e he he' hf) = (pullbackMap e.hom f).totalSpaceMap := by
   simp [pullbackMapIsoDiffeomorph]
 
-/-- The inverse of `pullbackMapIsoDiffeomorph` acts on total spaces as
-`(pullbackMap e.inv f).totalSpaceMap`. -/
+/-- The inverse of {name}`pullbackMapIsoDiffeomorph` acts on total spaces as
+{lean}`(pullbackMap e.inv f).totalSpaceMap`. -/
 @[simp]
 theorem coe_pullbackMapIsoDiffeomorph_symm {A D : FiniteRankBundleCore 𝕜 Y} (e : A ≅ D)
     (he : ContMDiff (IY.prod 𝓘(𝕜, Fin A.rank → 𝕜)) (IY.prod 𝓘(𝕜, Fin D.rank → 𝕜)) n
@@ -300,8 +336,9 @@ section CompleteSpace
 
 variable [CompleteSpace 𝕜]
 
-/-- On every fibre, the continuous linear equivalence `CoordinateHom.fiberEquiv` of a pulled-back
-cocycle morphism `pullbackMap a f` agrees with that of `a` at `f x`. -/
+/-- On every fibre, the continuous linear equivalence {name}`CoordinateHom.fiberEquiv` of a
+pulled-back cocycle morphism {lean}`pullbackMap a f` agrees with that of {lean}`a` at {lean}`f x`.
+-/
 theorem fiberEquiv_pullbackMap {A D : FiniteRankBundleCore 𝕜 Y} (a : A ⟶ D)
     (hbij : ∀ y, Function.Bijective (a.fiberMap y)) (f : C(X, Y))
     (hbij' : ∀ x, Function.Bijective ((pullbackMap a f).fiberMap x)) (x : X) :
@@ -311,9 +348,9 @@ theorem fiberEquiv_pullbackMap {A D : FiniteRankBundleCore 𝕜 Y} (a : A ⟶ D)
   -- Both fibres are `Fin A.rank → 𝕜` (`rank_pullback`), matching `CoordinateHom.fiberEquiv_apply`.
   exact (CoordinateHom.fiberEquiv_apply a hbij (f x) v).symm
 
-/-- Over a complete scalar field, pulling back a cocycle morphism `a : A ⟶ D` between `C^n` cores
-with `C^n` chart operators and bijective fibre maps along a `C^n` map `f` produces a `C^n`
-diffeomorphism of pulled-back total spaces. -/
+/-- Over a complete scalar field, pulling back a cocycle morphism $`a : A \longrightarrow D` between
+$`C^n` cores with $`C^n` chart operators and bijective fibre maps along a $`C^n` map {lean}`f`
+produces a $`C^n` diffeomorphism of pulled-back total spaces. -/
 noncomputable def pullbackMapDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y}
     [A.core.IsContMDiff IY n] [D.core.IsContMDiff IY n] (a : A ⟶ D)
     (ha : ∀ i j, ContMDiffOn IY 𝓘(𝕜, (Fin A.rank → 𝕜) →L[𝕜] (Fin D.rank → 𝕜)) n
@@ -331,7 +368,8 @@ noncomputable def pullbackMapDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y}
     (fun i j ↦ contMDiffOn_inChartCoordinates_pullbackMap a (ha (f i) (f j)) hf.contMDiffOn)
     (bijective_fiberMap_pullbackMap a hbij f)
 
-/-- `pullbackMapDiffeomorph` acts on total spaces as `(pullbackMap a f).totalSpaceMap`. -/
+/-- {name}`pullbackMapDiffeomorph` acts on total spaces as {lean}`(pullbackMap a f).totalSpaceMap`.
+-/
 @[simp]
 theorem coe_pullbackMapDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y}
     [A.core.IsContMDiff IY n] [D.core.IsContMDiff IY n] (a : A ⟶ D)
@@ -343,8 +381,8 @@ theorem coe_pullbackMapDiffeomorph {A D : FiniteRankBundleCore 𝕜 Y}
     ⇑(pullbackMapDiffeomorph a ha hbij hf) = (pullbackMap a f).totalSpaceMap := by
   simp only [pullbackMapDiffeomorph, CoordinateHom.coe_toDiffeomorph]
 
-/-- The inverse of `pullbackMapDiffeomorph` acts on the fibre over `x` by the inverse of
-`a.fiberEquiv hbij (f x)`. -/
+/-- The inverse of {name}`pullbackMapDiffeomorph` acts on the fibre over $`x` by the inverse of
+$`\operatorname{fiberEquiv}(a, hbij, f(x))`. -/
 @[simp]
 theorem pullbackMapDiffeomorph_symm_apply {A D : FiniteRankBundleCore 𝕜 Y}
     [A.core.IsContMDiff IY n] [D.core.IsContMDiff IY n] (a : A ⟶ D)
@@ -371,8 +409,8 @@ variable {EY : Type*} {HY : Type*} [NormedAddCommGroup EY] [NormedSpace 𝕜 EY]
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace HY Y]
   {m : WithTop ℕ∞}
 
-/-- Along a surjective `C^n` local diffeomorphism `f : C(X, Y)` with `m ≤ n`, the pulled-back core
-`A.pullback f` is `C^m` if and only if `A` is `C^m`. -/
+/-- Along a surjective $`C^n` local diffeomorphism $`f : C(X, Y)` with $`m \le n`, the pulled-back
+core {lean}`A.pullback f` is $`C^m` if and only if {lean}`A` is $`C^m`. -/
 theorem _root_.IsLocalDiffeomorph.isContMDiff_pullback_iff {f : C(X, Y)}
     (hf : IsLocalDiffeomorph IX IY n f) (hsurj : Function.Surjective f) (hm : m ≤ n)
     (A : FiniteRankBundleCore 𝕜 Y) :
@@ -394,9 +432,9 @@ section TargetManifold
 variable {EZ : Type*} {HZ : Type*} {Z : Type*} [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ]
   [TopologicalSpace HZ] {IZ : ModelWithCorners 𝕜 EZ HZ} [TopologicalSpace Z] [ChartedSpace HZ Z]
 
-/-- If `f : C(X, Y)` is a `C^n` local diffeomorphism at `x` and `m ≤ n`, a map `g` out of
-`A.core.TotalSpace` is `C^m` at `⟨f x, v⟩` if and only if `g ∘ A.pullbackLift f` is `C^m` at
-`⟨x, v⟩`. -/
+/-- If $`f : C(X, Y)` is a $`C^n` local diffeomorphism at {lean}`x` and $`m \le n`, a map {lean}`g`
+out of {lean}`A.core.TotalSpace` is $`C^m` at $`\langle f x, v\rangle` if and only if
+{lean}`g ∘ A.pullbackLift f` is $`C^m` at $`\langle x, v\rangle`. -/
 theorem _root_.IsLocalDiffeomorphAt.contMDiffAt_comp_pullbackLift_iff {f : C(X, Y)} {x : X}
     (hf : IsLocalDiffeomorphAt IX IY n f x) (hm : m ≤ n)
     {A : FiniteRankBundleCore 𝕜 Y} {g : A.core.TotalSpace → Z} (v : Fin A.rank → 𝕜) :
@@ -426,8 +464,8 @@ theorem _root_.IsLocalDiffeomorphAt.contMDiffAt_comp_pullbackLift_iff {f : C(X, 
       ⟨hproj, contMDiffAt_id.congr_of_eventuallyEq heq⟩
   exact (hg.comp_of_eq hs hsq₀).congr_of_eventuallyEq (heq.fun_comp g).symm
 
-/-- If `f : C(X, Y)` is a surjective `C^n` local diffeomorphism and `m ≤ n`, a map `g` out of
-`A.core.TotalSpace` is `C^m` if and only if `g ∘ A.pullbackLift f` is `C^m`. -/
+/-- If $`f : C(X, Y)` is a surjective $`C^n` local diffeomorphism and $`m \le n`, a map {lean}`g`
+out of {lean}`A.core.TotalSpace` is $`C^m` if and only if {lean}`g ∘ A.pullbackLift f` is $`C^m`. -/
 theorem _root_.IsLocalDiffeomorph.contMDiff_comp_pullbackLift_iff {f : C(X, Y)}
     (hf : IsLocalDiffeomorph IX IY n f) (hsurj : Function.Surjective f) (hm : m ≤ n)
     {A : FiniteRankBundleCore 𝕜 Y} {g : A.core.TotalSpace → Z} :
@@ -440,8 +478,9 @@ theorem _root_.IsLocalDiffeomorph.contMDiff_comp_pullbackLift_iff {f : C(X, Y)}
 
 end TargetManifold
 
-/-- Along a surjective `C^n` local diffeomorphism `f : C(X, Y)` with `m ≤ n`, a bundle morphism
-`a : A ⟶ D` has a `C^m` total-space map if and only if `pullbackMap a f` does. -/
+/-- Along a surjective $`C^n` local diffeomorphism $`f : C(X, Y)` with $`m \le n`, a bundle morphism
+$`a : A \longrightarrow D` has a $`C^m` total-space map if and only if {lean}`pullbackMap a f` does.
+-/
 theorem _root_.IsLocalDiffeomorph.contMDiff_totalSpaceMap_pullbackMap_iff {f : C(X, Y)}
     (hf : IsLocalDiffeomorph IX IY n f) (hsurj : Function.Surjective f) (hm : m ≤ n)
     {A D : FiniteRankBundleCore 𝕜 Y} (a : A ⟶ D) :
@@ -454,9 +493,9 @@ theorem _root_.IsLocalDiffeomorph.contMDiff_totalSpaceMap_pullbackMap_iff {f : C
   exact ((contMDiff_pullbackLift D (hf.contMDiff.of_le hm)).comp hpull).congr
     fun p ↦ (pullbackLift_totalSpaceMap a f p).symm
 
-/-- If `f : C(X, Y)` is a `C^n` local diffeomorphism at `x` and `m ≤ n`, a pulled-back section
-`x' ↦ σ (f x')` of `A.pullback f` is `C^m` at `x` if and only if the section `σ` of `A` is `C^m`
-at `f x`. -/
+/-- If $`f : C(X, Y)` is a $`C^n` local diffeomorphism at {lean}`x` and $`m \le n`, a pulled-back
+section {lean}`fun x' ↦ σ (f x')` of {lean}`A.pullback f` is $`C^m` at {lean}`x` if and only if the
+section {lean}`σ` of {lean}`A` is $`C^m` at {lean}`f x`. -/
 theorem _root_.IsLocalDiffeomorphAt.contMDiffAt_section_pullback_core_iff {f : C(X, Y)} {x : X}
     (hf : IsLocalDiffeomorphAt IX IY n f x) (hm : m ≤ n) (A : FiniteRankBundleCore 𝕜 Y)
     {σ : ∀ y, A.core.Fiber y} :
@@ -469,8 +508,9 @@ theorem _root_.IsLocalDiffeomorphAt.contMDiffAt_section_pullback_core_iff {f : C
   simp only [Function.comp_def, pullbackTotalSpaceDiffeomorph_apply]
   exact (hf.contMDiffAt_section_iff_pullback hm).symm
 
-/-- Along a surjective `C^n` local diffeomorphism `f : C(X, Y)` with `m ≤ n`, a pulled-back section
-`x ↦ σ (f x)` of `A.pullback f` is `C^m` if and only if the section `σ` of `A` is `C^m`. -/
+/-- Along a surjective $`C^n` local diffeomorphism $`f : C(X, Y)` with $`m \le n`, a pulled-back
+section {lean}`fun x ↦ σ (f x)` of {lean}`A.pullback f` is $`C^m` if and only if the section
+{lean}`σ` of {lean}`A` is $`C^m`. -/
 theorem _root_.IsLocalDiffeomorph.contMDiff_section_pullback_core_iff {f : C(X, Y)}
     (hf : IsLocalDiffeomorph IX IY n f) (hsurj : Function.Surjective f) (hm : m ≤ n)
     (A : FiniteRankBundleCore 𝕜 Y) {σ : ∀ y, A.core.Fiber y} :
@@ -491,9 +531,9 @@ variable {EY : Type*} {HY : Type*} [NormedAddCommGroup EY] [NormedSpace 𝕜 EY]
   [TopologicalSpace HY] {IY : ModelWithCorners 𝕜 EY HY}
   {Y : Type*} [TopologicalSpace Y] [ChartedSpace HY Y]
 
-/-- Pulling back `A` along `ContinuousMap.id Y` yields a total space `C^n`-diffeomorphic to
-`A.core.TotalSpace`, covering the identity of `Y` and acting as the identity on preferred fibre
-coordinates. -/
+/-- Pulling back {lean}`A` along {lean}`ContinuousMap.id Y` yields a total space
+$`C^n`-diffeomorphic to {lean}`A.core.TotalSpace`, covering the identity of {lean}`Y` and acting as
+the identity on preferred fibre coordinates. -/
 noncomputable def pullbackIdDiffeomorph (IY : ModelWithCorners 𝕜 EY HY) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 Y) :
     (A.pullback (ContinuousMap.id Y)).core.TotalSpace
@@ -503,7 +543,8 @@ noncomputable def pullbackIdDiffeomorph (IY : ModelWithCorners 𝕜 EY HY) (n : 
   (pullbackTotalSpaceDiffeomorph IY n A (ContinuousMap.id Y)).trans
     (Bundle.Pullback.idDiffeomorph (I := IY) (m := n) (n := n) A.core.Fiber)
 
-/-- `pullbackIdDiffeomorph` acts as the identity on base points and preferred fibre coordinates. -/
+/-- {name}`pullbackIdDiffeomorph` acts as the identity on base points and preferred fibre
+coordinates. -/
 @[simp]
 theorem pullbackIdDiffeomorph_apply (IY : ModelWithCorners 𝕜 EY HY) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 Y) (p : (A.pullback (ContinuousMap.id Y)).core.TotalSpace) :
@@ -515,8 +556,8 @@ theorem pullbackIdDiffeomorph_apply (IY : ModelWithCorners 𝕜 EY HY) (n : With
     (pullbackTotalSpaceDiffeomorph IY n A (ContinuousMap.id Y) p)).trans
     (TotalSpace.ext (congrArg TotalSpace.proj h) (heq_of_eq (congrArg TotalSpace.snd h)))
 
-/-- The inverse of `pullbackIdDiffeomorph` acts as the identity on base points and preferred fibre
-coordinates. -/
+/-- The inverse of {name}`pullbackIdDiffeomorph` acts as the identity on base points and preferred
+fibre coordinates. -/
 @[simp]
 theorem pullbackIdDiffeomorph_symm_apply (IY : ModelWithCorners 𝕜 EY HY) (n : WithTop ℕ∞)
     (A : FiniteRankBundleCore 𝕜 Y) (p : A.core.TotalSpace) :
@@ -532,9 +573,9 @@ section Composition
 variable {EZ : Type*} {HZ : Type*} {Z : Type*} [NormedAddCommGroup EZ] [NormedSpace 𝕜 EZ]
   [TopologicalSpace HZ] {IZ : ModelWithCorners 𝕜 EZ HZ} [TopologicalSpace Z] [ChartedSpace HZ Z]
 
-/-- Under `Bundle.Pullback.compDiffeomorph`, the comparison `pullbackTotalSpaceDiffeomorph` for a
-composite `g.comp f` agrees on every fibre with the iterated core pullback
-`(A.pullback g).pullback f`. -/
+/-- Under {name}`Bundle.Pullback.compDiffeomorph`, the comparison
+{name}`pullbackTotalSpaceDiffeomorph` for a composite {lean}`g.comp f` agrees on every fibre with
+the iterated core pullback {lean}`(A.pullback g.toContinuousMap).pullback f.toContinuousMap`. -/
 theorem compDiffeomorph_pullbackTotalSpaceDiffeomorph {m : WithTop ℕ∞}
     (A : FiniteRankBundleCore 𝕜 Z) (g : C^m⟮IY, Y; IZ, Z⟯) (f : C^m⟮IX, X; IY, Y⟯)
     (p : (A.pullback (g.comp f).toContinuousMap).core.TotalSpace) :
@@ -549,9 +590,10 @@ theorem compDiffeomorph_pullbackTotalSpaceDiffeomorph {m : WithTop ℕ∞}
   rw [pullbackTotalSpaceDiffeomorph_apply, hq]
   exact Bundle.Pullback.compDiffeomorph_apply g f _
 
-/-- Under `Bundle.Pullback.compDiffeomorph` and `Pullback.lift f`, the comparison
-`pullbackTotalSpaceDiffeomorph` for a composite `g.comp f` commutes on total spaces with
-`(A.pullback g).pullbackLift f` and `pullbackTotalSpaceDiffeomorph` for `g`. -/
+/-- Under {name}`Bundle.Pullback.compDiffeomorph` and {lean}`Pullback.lift f`, the comparison
+{name}`pullbackTotalSpaceDiffeomorph` for a composite {lean}`g.comp f` commutes on total spaces with
+{lean}`(A.pullback g.toContinuousMap).pullbackLift f.toContinuousMap` and
+{name}`pullbackTotalSpaceDiffeomorph` for {lean}`g`. -/
 theorem lift_compDiffeomorph_pullbackTotalSpaceDiffeomorph {m : WithTop ℕ∞}
     (A : FiniteRankBundleCore 𝕜 Z) (g : C^m⟮IY, Y; IZ, Z⟯) (f : C^m⟮IX, X; IY, Y⟯)
     (p : (A.pullback (g.comp f).toContinuousMap).core.TotalSpace) :
@@ -583,8 +625,8 @@ theorem lift_compDiffeomorph_pullbackTotalSpaceDiffeomorph {m : WithTop ℕ∞}
 
 end Composition
 
-/-- On a pulled-back Whitney sum, `whitneySumTotalSpaceDiffeomorph` over `X` and over `Y` agree
-along `pullbackLift`. -/
+/-- On a pulled-back Whitney sum, {name}`whitneySumTotalSpaceDiffeomorph` over {lean}`X` and over
+{lean}`Y` agree along {name}`pullbackLift`. -/
 theorem whitneySumTotalSpaceDiffeomorph_pullbackLift (A D : FiniteRankBundleCore 𝕜 Y)
     (f : C(X, Y)) (p : ((whitneySum A D).pullback f).core.TotalSpace) :
     whitneySumTotalSpaceDiffeomorph IY n A D ((whitneySum A D).pullbackLift f p) =
@@ -600,8 +642,8 @@ theorem whitneySumTotalSpaceDiffeomorph_pullbackLift (A D : FiniteRankBundleCore
   exact congrArg (TotalSpace.mk' _ (f x))
     (whitneySumFiberEquiv_pullback_apply A D f x q.snd).symm
 
-/-- On a pulled-back dual core, `dualTotalSpaceDiffeomorph` over `X` and over `Y` evaluate to the
-same linear functional on every coordinate vector along `pullbackLift`. -/
+/-- On a pulled-back dual core, {name}`dualTotalSpaceDiffeomorph` over {lean}`X` and over {lean}`Y`
+evaluate to the same linear functional on every coordinate vector along {name}`pullbackLift`. -/
 theorem dualTotalSpaceDiffeomorph_pullbackLift [CompleteSpace 𝕜] (A : FiniteRankBundleCore 𝕜 Y)
     (f : C(X, Y)) (p : (A.dual.pullback f).core.TotalSpace) (v : Fin A.rank → 𝕜) :
     ((A.pullback f).dualTotalSpaceDiffeomorph IX n p).snd v =

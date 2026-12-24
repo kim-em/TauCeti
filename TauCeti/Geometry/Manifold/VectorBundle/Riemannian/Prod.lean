@@ -9,34 +9,38 @@ public import TauCeti.Geometry.Manifold.Riemannian.Section
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orthogonal sum of two smooth Riemannian metrics
 
-Let `E₁` and `E₂` be smooth real vector bundles of finite rank over a manifold `B`, with smooth
-Riemannian metrics `g₁` and `g₂`. Their orthogonal sum
+Let $`E_1` and $`E_2` be smooth real vector bundles of finite rank over a manifold $`B`, with smooth
+Riemannian metrics $`g_1` and $`g_2`. Their orthogonal sum
 
-`(g₁ ⊕ g₂)((v₁, v₂), (w₁, w₂)) = g₁(v₁, w₁) + g₂(v₂, w₂)`
+$`(g_1 \oplus g_2)((v_1, v_2), (w_1, w_2)) = g_1(v_1, w_1) + g_2(v_2, w_2)`
 
-is a smooth Riemannian metric on the direct sum `E₁ ×ᵇ E₂`
-(`Bundle.ContMDiffRiemannianMetric.prod`): it pairs two smooth sections of the sum to the sum of the
-pairings of their components, which is smooth. This is the metric for which the two summands are
-orthogonal, so that formal adjoints of operators into or out of `E₁ ×ᵇ E₂` are computed
-componentwise.
+is a smooth Riemannian metric on the direct sum $`E_1 \times^{b} E_2`
+({forward}`Bundle.ContMDiffRiemannianMetric.prod`): it pairs two smooth sections of the sum to the
+sum of the pairings of their components, which is smooth. This is the metric for which the two
+summands are orthogonal, so that formal adjoints of operators into or out of $`E_1 \times^{b} E_2`
+are computed componentwise.
 
-The metric is recorded as data, like the metrics of `Bundle.ContMDiffRiemannianMetric`: the fibres
-`E₁ x × E₂ x` keep their own norms, and `TauCeti.WithFiberMetric` installs the sum metric on a copy
-of the bundle when an inner product instance is needed.
+The metric is recorded as data, like the metrics of {name}`Bundle.ContMDiffRiemannianMetric`: the
+fibres $`E_1 x \times E_2 x` keep their own norms, and
+{name (scope := "TauCeti.Topology.VectorBundle.Riemannian.WithFiberMetric")}`TauCeti.WithFiberMetric`
+installs the sum metric on a copy of the bundle when an inner product instance is needed.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.prod`: the orthogonal sum of two smooth Riemannian metrics, a
-  smooth Riemannian metric on the direct sum.
+* {forward}`Bundle.ContMDiffRiemannianMetric.prod`: the orthogonal sum of two smooth Riemannian
+  metrics, a smooth Riemannian metric on the direct sum.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.prod_inner`: the sum metric is the sum of the metrics of the
-  components.
+* {forward}`Bundle.ContMDiffRiemannianMetric.prod_inner`: the sum metric is the sum of the metrics
+  of the components.
 -/
 
 public section
@@ -61,7 +65,7 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
   [FiberBundle F₂ E₂] [VectorBundle ℝ F₂ E₂] [ContMDiffVectorBundle ∞ F₂ E₂ IB]
   (g₁ : ContMDiffRiemannianMetric IB ∞ F₁ E₁) (g₂ : ContMDiffRiemannianMetric IB ∞ F₂ E₂)
 
-/-- The pointwise bilinear form of the orthogonal sum of `g₁` and `g₂`. -/
+/-- The pointwise bilinear form of the orthogonal sum of {lean}`g₁` and {lean}`g₂`. -/
 private def prodInner (x : B) : (E₁ ×ᵇ E₂) x →L[ℝ] (E₁ ×ᵇ E₂) x →L[ℝ] ℝ :=
   -- The fibres are normable, through the charts of the bundles.
   letI := (VectorBundle.continuousLinearEquivAt ℝ F₁ E₁ x).isNormableSpace
@@ -75,8 +79,8 @@ private theorem prodInner_apply (x : B) (v w : (E₁ ×ᵇ E₂) x) :
     prodInner g₁ g₂ x v w = g₁.inner x v.1 w.1 + g₂.inner x v.2 w.2 :=
   (rfl)
 
-/-- The orthogonal sum of `g₁` and `g₂` pairs two smooth sections to a smooth function, so it is a
-smooth bilinear section. -/
+/-- The orthogonal sum of {lean}`g₁` and {lean}`g₂` pairs two smooth sections to a smooth function,
+so it is a smooth bilinear section. -/
 private theorem contMDiff_prodInner :
     ContMDiff IB (IB.prod 𝓘(ℝ, (F₁ × F₂) →L[ℝ] (F₁ × F₂) →L[ℝ] ℝ)) ∞
       (fun x ↦ TotalSpace.mk' ((F₁ × F₂) →L[ℝ] (F₁ × F₂) →L[ℝ] ℝ)
@@ -90,8 +94,9 @@ private theorem contMDiff_prodInner :
     (g₂.contMDiff_inner (fun x ↦ (hs' x).2) fun x ↦ (ht' x).2)).congr fun x ↦
       prodInner_apply g₁ g₂ x _ _
 
-/-- **The orthogonal sum of two smooth Riemannian metrics**, the smooth Riemannian metric
-`((v₁, v₂), (w₁, w₂)) ↦ g₁(v₁, w₁) + g₂(v₂, w₂)` on the direct sum `E₁ ×ᵇ E₂`. -/
+/-- *The orthogonal sum of two smooth Riemannian metrics*, the smooth Riemannian metric
+$`((v_1, v_2), (w_1, w_2)) \mapsto g_1(v_1, w_1) + g_2(v_2, w_2)` on the direct sum
+{lean}`E₁ ×ᵇ E₂`. -/
 def prod : ContMDiffRiemannianMetric IB ∞ (F₁ × F₂) (E₁ ×ᵇ E₂) :=
   ofPositiveDefiniteSection ⟨prodInner g₁ g₂, contMDiff_prodInner g₁ g₂⟩
     ((TauCeti.Manifold.mem_positiveDefiniteBilinearSections _).2

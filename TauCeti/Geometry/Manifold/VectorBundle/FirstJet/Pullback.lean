@@ -13,59 +13,71 @@ public import TauCeti.Topology.VectorBundle.Coordinates
 public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.FiberBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback and restriction of first-jet bundles
 
-Let `V → M` be a `C^1` vector bundle with model fibre `F` and `f : N → M` a `C^1` map. The first
-jet of the pulled-back section `s ∘ f` of `f*V` at `x` only depends on the first jet of `s` at
-`f x`: its value is `s (f x)`, and by the chain rule its derivative is the derivative of `s`
-composed with the differential `df_x`. This file constructs the resulting map of first jets
+Let $`V \to M` be a $`C^1` vector bundle with model fibre $`F` and $`f : N \to M` a $`C^1` map. The
+first jet of the pulled-back section $`s \circ f` of $`f\cdot V` at $`x` only depends on the first
+jet of $`s` at $`f(x)`: its value is $`s(f(x))`, and by the chain rule its derivative is the
+derivative of $`s` composed with the differential $`df_x`. This file constructs the resulting map of
+first jets
 
-`f^* : J¹V_{f x} → J¹(f*V)_x`,  `(v, A) ↦ (v, A ∘ df_x)`,
+$`f^* : J^1V_{f(x)} \to J^1(f^*V)_x`,  $`(v, A) \mapsto (v, A \circ df_x)`,
 
-in the charts and trivializations at `f x` and `x` (the trivialization of `f*V` at `x` is the
-pullback of the trivialization of `V` at `f x`), and proves that it is the pullback of first jets.
+in the charts and trivializations at $`f(x)` and $`x` (the trivialization of $`f\cdot V` at $`x` is
+the pullback of the trivialization of $`V` at $`f(x)`), and proves that it is the pullback of first
+jets.
 
-The pullback of first jets is functorial, and it is a `C^n` section of the bundle
-`Hom(f*J¹V, J¹(f*V))` when `f` is `C^(n+1)`. Read in the first-jet charts at `f x₀` and `x₀`, it is
-`(v, A) ↦ (v, A ∘ D)`, where `D` is the derivative of `f` written in the charts of `M` and `N` at
-`f x₀` and `x₀`; no derivative of the transition maps of `V` enters, since both charts use the
-trivialization of `V` at `f x₀`. So the pullback of a `C^n` section of `J¹V` is a `C^n` section of
-`J¹(f*V)`. For a diffeomorphism `Φ : N ≃ M`, this is the pullback `J¹V → J¹(Φ*V)` of first-jet
-bundles by a base diffeomorphism.
+The pullback of first jets is functorial, and it is a $`C^n` section of the bundle
+$`\operatorname{Hom}(f^*J^1V, J^1(f^*V))` when $`f` is $`C^{n+1}`. Read in the first-jet charts at
+$`f x_0` and $`x_0`, it is $`(v, A) \mapsto (v, A \circ D)`, where $`D` is the derivative of $`f`
+written in the charts of $`M` and $`N` at $`f x_0` and $`x_0`; no derivative of the transition maps
+of $`V` enters, since both charts use the trivialization of $`V` at $`f x_0`. So the pullback of a
+$`C^n` section of $`J^1V` is a $`C^n` section of $`J^1(f\cdot V)`. For a diffeomorphism
+$`\Phi : N \simeq M`, this is the pullback $`J^1V \to J^1(\Phi^*V)` of first-jet bundles by a base
+diffeomorphism.
 
 ## Main definitions and results
 
-* `TauCeti.FirstJetBundle.pullbackMap f x`: the continuous linear map
-  `J¹V_{f x} →L[𝕜] J¹(f*V)_x`.
-* `TauCeti.FirstJetBundle.pullbackMap_jet`: it sends `j¹s(f x)` to `j¹(s ∘ f)(x)` for a section
-  `s` differentiable at `f x`.
-* `TauCeti.FirstJetBundle.value_pullbackMap` and `TauCeti.FirstJetBundle.pullbackMap_ofDeriv`:
-  it lies over the identity of `V_{f x} = (f*V)_x` on values and is precomposition with `df_x` on
-  `Hom(T_{f x}M, V_{f x})`, so it is a morphism of the first-jet exact sequences
-  `0 → Hom(TM, V) → J¹V → V → 0`.
-* `TauCeti.FirstJetBundle.pullbackEquiv`: along a local diffeomorphism at `x`, for instance a
-  diffeomorphism `Φ : N ≃ M`, the pullback of first jets is a continuous linear equivalence
-  `J¹V_{f x} ≃L[𝕜] J¹(f*V)_x`, since `df_x` is invertible.
-* `TauCeti.FirstJetBundle.pullbackMap_snd_of_coe_eq_subtype_val`: for an open set `U ⊆ M`, the
-  pullback along the inclusion `U → M` is the identity in coordinates, since the differential of
-  the inclusion is the identity. This is the restriction `J¹V_x ≃ J¹(V|_U)_x` of first jets to `U`;
-  by `pullbackMap_jet` it sends the first jet of a section to the first jet of its restriction.
-* `TauCeti.FirstJetBundle.pullbackMap_id` and `TauCeti.FirstJetBundle.pullbackMap_comp`:
-  functoriality, `id^* = id` and `(f ∘ g)^* = g^* ∘ f^*`.
-* `TauCeti.FirstJetBundle.inCoordinates_pullbackMap`: in the first-jet charts at `f x₀` and `x₀`,
-  the pullback is `(v, A) ↦ (v, A ∘ D)` with `D` the chart derivative of `f`.
-* `TauCeti.FirstJetBundle.contMDiffAt_pullbackMap` and
-  `TauCeti.FirstJetBundle.contMDiff_pullbackMap`: the pullback along a `C^(n+1)` map is a `C^n`
-  section of `Hom(f*J¹V, J¹(f*V))`.
-* `TauCeti.FirstJetBundle.contMDiffAt_pullbackMap_apply` and
-  `TauCeti.FirstJetBundle.contMDiff_pullbackMap_apply`: the pullback of a `C^n` section of `J¹V`
-  along a `C^(n+1)` map is a `C^n` section of `J¹(f*V)`.
+* {forward}`TauCeti.FirstJetBundle.pullbackMap` applied to $`f` and $`x`: the continuous linear map
+  (over $`\Bbbk`) from $`J^1V_{f(x)}` to $`J^1(f^*V)_x`.
+* {forward}`TauCeti.FirstJetBundle.pullbackMap_jet`: it sends $`j^1s(f x)` to $`j^1(s \circ f)(x)`
+  for a section $`s` differentiable at $`f(x)`.
+* {forward}`TauCeti.FirstJetBundle.value_pullbackMap` and
+  {forward}`TauCeti.FirstJetBundle.pullbackMap_ofDeriv`: it lies over the identity of
+  $`V_{f x} = (f\cdot V)_x` on values and is precomposition with $`df_x` on
+  $`\operatorname{Hom}(T_{f x}M, V_{f x})`, so it is a morphism of the first-jet exact sequences
+  $`0 \to \operatorname{Hom}(TM, V) \to J^1V \to V \to 0`.
+* {forward}`TauCeti.FirstJetBundle.pullbackEquiv`: along a local diffeomorphism at $`x`, for
+  instance a diffeomorphism $`\Phi : N \simeq M`, the pullback of first jets is a continuous linear
+  equivalence (over $`\Bbbk`) between $`J^1V_{f(x)}` and $`J^1(f^*V)_x`, since $`df_x` is
+  invertible.
+* {forward}`TauCeti.FirstJetBundle.pullbackMap_snd_of_coe_eq_subtype_val`: for an open set
+  $`U \subseteq M`, the pullback along the inclusion $`U \to M` is the identity in coordinates,
+  since the differential of the inclusion is the identity. This is the restriction
+  $`J^1V_x \simeq J^1(V|_U)_x` of first jets to $`U`; by
+  {forward (full := TauCeti.FirstJetBundle.pullbackMap_jet)}`pullbackMap_jet` it sends the first jet
+  of a section to the first jet of its restriction.
+* {forward}`TauCeti.FirstJetBundle.pullbackMap_id` and
+  {forward}`TauCeti.FirstJetBundle.pullbackMap_comp`: functoriality,
+  $`\operatorname{id}^* = \operatorname{id}` and $`(f \circ g)^* = g^* \circ f^*`.
+* {forward}`TauCeti.FirstJetBundle.inCoordinates_pullbackMap`: in the first-jet charts at $`f x_0`
+  and $`x_0`, the pullback is $`(v, A) \mapsto (v, A \circ D)` with $`D` the chart derivative of
+  $`f`.
+* {forward}`TauCeti.FirstJetBundle.contMDiffAt_pullbackMap` and
+  {forward}`TauCeti.FirstJetBundle.contMDiff_pullbackMap`: the pullback along a $`C^{n+1}` map is a
+  $`C^n` section of $`\operatorname{Hom}(f^*J^1V, J^1(f^*V))`.
+* {forward}`TauCeti.FirstJetBundle.contMDiffAt_pullbackMap_apply` and
+  {forward}`TauCeti.FirstJetBundle.contMDiff_pullbackMap_apply`: the pullback of a $`C^n` section of
+  $`J^1V` along a $`C^{n+1}` map is a $`C^n` section of $`J^1(f\cdot V)`.
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17.
 -/
 
@@ -97,10 +109,11 @@ section Pullback
 
 variable (f : C^1⟮J, N; I, M⟯)
 
-/-- **The pullback of first jets** `J¹V_{f x} → J¹(f*V)_x` along a `C^1` map `f`: in the charts and
-trivializations at `f x` and `x`, it keeps the value coordinate and precomposes the derivative
-coordinate with the differential `df_x`. It is the first-jet transformation
-`ContinuousLinearMap.firstJetPullback` with identity fibre map and base derivative `df_x`. -/
+/-- *The pullback of first jets* $`J^1V_{f(x)} \to J^1(f^*V)_x` along a $`C^1` map {lean}`f`: in the
+charts and trivializations at {lean}`f x` and {lean}`x`, it keeps the value coordinate and
+precomposes the derivative coordinate with the differential $`df_x`. It is the first-jet
+transformation {name}`ContinuousLinearMap.firstJetPullback` with identity fibre map and base
+derivative $`df_x`. -/
 def pullbackMap (x : N) :
     FirstJetBundle I F V (f x) →L[𝕜] FirstJetBundle J F ((f : N → M) *ᵖ V) x :=
   (ContinuousLinearMap.id 𝕜 F).firstJetPullback 0 (mfderiv J I f x)
@@ -114,7 +127,7 @@ theorem pullbackMap_fst (x : N) (j : FirstJetBundle I F V (f x)) :
   congrArg Prod.fst (ContinuousLinearMap.firstJetPullback_apply _ _ _ j)
 
 /-- The pullback of first jets precomposes the derivative coordinate with the differential of
-`f`. -/
+{lean}`f`. -/
 @[simp]
 theorem pullbackMap_snd (x : N) (j : FirstJetBundle I F V (f x)) :
     (pullbackMap I J F f x j).2 = j.2.comp (mfderiv J I f x) :=
@@ -123,8 +136,9 @@ theorem pullbackMap_snd (x : N) (j : FirstJetBundle I F V (f x)) :
     simp only [ContinuousLinearMap.flip_zero, zero_apply, zero_add, ContinuousLinearMap.id_comp]
     exact (rfl))
 
-/-- **First jets pull back by the chain rule.** The pullback of the first jet of a section `s`
-differentiable at `f x` is the first jet at `x` of the pulled-back section `s ∘ f`. -/
+/-- *First jets pull back by the chain rule.* The pullback of the first jet of a section {lean}`s`
+differentiable at {lean}`f x` is the first jet at {lean}`x` of the pulled-back section $`s \circ f`.
+-/
 theorem pullbackMap_jet {s : ∀ y, V y} {x : N}
     (hs : MDifferentiableAt I (I.prod 𝓘(𝕜, F)) (fun y ↦ TotalSpace.mk' F y (s y)) (f x)) :
     pullbackMap I J F f x (jet I F s (f x)) =
@@ -149,7 +163,7 @@ theorem pullbackMap_jet {s : ∀ y, V y} {x : N}
     (jet_snd_eq_mfderiv I F s (f x))).trans
     (hd.symm.trans (jet_snd_eq_mfderiv (V := (f : N → M) *ᵖ V) J F (fun y ↦ s (f y)) x).symm)
 
-/-- The pullback of first jets lies over the identity of `V_{f x} = (f*V)_x` on values. -/
+/-- The pullback of first jets lies over the identity of $`V_{f x} = (f\cdot V)_x` on values. -/
 @[simp]
 theorem value_pullbackMap (x : N) (j : FirstJetBundle I F V (f x)) :
     value J F x (pullbackMap I J F f x j) = value I F (f x) j := by
@@ -163,10 +177,11 @@ section LocalDiffeomorph
 
 variable (f : C^1⟮J, N; I, M⟯) {x : N} (hf : IsLocalDiffeomorphAt J I 1 f x)
 
-/-- **The pullback of first jets along a local diffeomorphism** `f` at `x` is a continuous linear
-equivalence `J¹V_{f x} ≃L[𝕜] J¹(f*V)_x`: the differential `df_x` is invertible, so precomposition
-with it is invertible on the derivative coordinate. This covers diffeomorphisms and the inclusions
-of open subsets, along which it is the restriction of first jets. -/
+/-- *The pullback of first jets along a local diffeomorphism* {lean}`f` at {lean}`x` is a continuous
+linear equivalence (over $`\Bbbk`) between $`J^1V_{f(x)}` and $`J^1(f^*V)_x`: the differential
+$`df_x` is invertible, so precomposition with it is invertible on the derivative coordinate. This
+covers diffeomorphisms and the inclusions of open subsets, along which it is the restriction of
+first jets. -/
 def pullbackEquiv : FirstJetBundle I F V (f x) ≃L[𝕜] FirstJetBundle J F ((f : N → M) *ᵖ V) x :=
   (ContinuousLinearEquiv.refl 𝕜 F).firstJetPullback 0
     (hf.mfderivToContinuousLinearEquiv one_ne_zero)
@@ -174,7 +189,7 @@ def pullbackEquiv : FirstJetBundle I F V (f x) ≃L[𝕜] FirstJetBundle J F ((f
 variable {I J F}
 
 /-- The pullback of first jets along a local diffeomorphism is the pullback of first jets along
-the underlying `C^1` map. -/
+the underlying $`C^1` map. -/
 @[simp]
 theorem pullbackEquiv_apply (j : FirstJetBundle I F V (f x)) :
     pullbackEquiv I J F f hf j = pullbackMap I J F f x j :=
@@ -191,7 +206,7 @@ theorem pullbackEquiv_symm_apply_fst (j : FirstJetBundle J F ((f : N → M) *ᵖ
   congrArg Prod.fst (ContinuousLinearEquiv.firstJetPullback_symm_apply _ _ _ j)
 
 /-- The inverse of the pullback of first jets along a local diffeomorphism precomposes the
-derivative coordinate with the inverse of the differential of `f`. -/
+derivative coordinate with the inverse of the differential of {lean}`f`. -/
 @[simp]
 theorem pullbackEquiv_symm_apply_snd (j : FirstJetBundle J F ((f : N → M) *ᵖ V) x) :
     ((pullbackEquiv I J F f hf).symm j).2 =
@@ -207,15 +222,15 @@ end LocalDiffeomorph
 
 /-! ### Functoriality -/
 
-/-- **The pullback of first jets along the identity is the identity.** -/
+/-- *The pullback of first jets along the identity is the identity.* -/
 theorem pullbackMap_id (x : M) (j : FirstJetBundle I F V x) :
     pullbackMap I I F ContMDiffMap.id x j = j :=
   Prod.ext (pullbackMap_fst ContMDiffMap.id x j) ((pullbackMap_snd ContMDiffMap.id x j).trans
     (congrArg (fun A : TangentSpace I x →L[𝕜] TangentSpace I x ↦ j.2.comp A) (mfderiv_id (I := I))))
 
-/-- **The pullback of first jets is functorial**: pulling back along `f ∘ g` is pulling back along
-`f` and then along `g`, since `d(f ∘ g)_z = df_{g z} ∘ dg_z`. The first jets of
-`(f ∘ g)*V = g*(f*V)` are compared in the same coordinates. -/
+/-- *The pullback of first jets is functorial*: pulling back along $`f \circ g` is pulling back
+along {lean}`f` and then along {lean}`g`, since $`d(f \circ g)_z = df_{g z} \circ dg_z`. The first
+jets of $`(f \circ g)\cdot V = g\cdot(f\cdot V)` are compared in the same coordinates. -/
 theorem pullbackMap_comp {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type*}
     [TopologicalSpace H''] {K : ModelWithCorners 𝕜 E'' H''} {P : Type*} [TopologicalSpace P]
     [ChartedSpace H'' P] [IsManifold K 1 P] (f : C^1⟮J, N; I, M⟯) (g : C^1⟮K, P; J, N⟯) (z : P)
@@ -235,12 +250,12 @@ theorem pullbackMap_comp {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace �
   exact (congrArg (fun A : TangentSpace K z →L[𝕜] TangentSpace I (f (g z)) ↦ j.2.comp A) hd).trans
     (ContinuousLinearMap.comp_assoc _ _ _).symm
 
-/-- **Restriction of first jets to an open set** `U ⊆ M` is the identity in coordinates: the
-pullback of first jets along the inclusion `U → M` (any `C^1` map `ι` with underlying function
-`Subtype.val`), whose differential is the identity, keeps the derivative coordinate. With
-`pullbackMap_fst` this identifies the first jets of `V|_U` at `x` with those of `V`, and
-`pullbackMap_jet` makes this identification send the first jet of a section to the first jet of its
-restriction. -/
+/-- *Restriction of first jets to an open set* $`U \subseteq M` is the identity in coordinates: the
+pullback of first jets along the inclusion $`U \to M` (any $`C^1` map {lean}`ι` with underlying
+function {name}`Subtype.val`), whose differential is the identity, keeps the derivative coordinate.
+With {name}`pullbackMap_fst` this identifies the first jets of $`V|_U` at {lean}`x` with those of
+{lean}`V`, and {name}`pullbackMap_jet` makes this identification send the first jet of a section to
+the first jet of its restriction. -/
 theorem pullbackMap_snd_of_coe_eq_subtype_val (U : Opens M) {ι : C^1⟮I, U; I, M⟯}
     (hι : (ι : U → M) = Subtype.val) (x : U) (j : FirstJetBundle I F V (ι x)) :
     (pullbackMap I I F ι x j).2 = j.2 := by
@@ -256,10 +271,11 @@ section Coordinates
 variable {I J F} (f : C^1⟮J, N; I, M⟯)
 
 omit [∀ x, Module 𝕜 (V x)] [VectorBundle 𝕜 F V] [ContMDiffVectorBundle 1 F V I] in
-/-- The chart derivative of the pullback `s ∘ f` of the affine section `s` with coordinates `p` at
-`f y` in the first-jet chart at `f x₀`: near `f y` the section `s` reads as the affine map
-`w ↦ p.1 + p.2 (φ w - φ (f y))` in the chart `φ` at `f x₀`, so `s ∘ f` reads as this map after `f`
-written in charts, whose derivative is `p.2 ∘ D`. -/
+/-- The chart derivative of the pullback $`s \circ f` of the affine section $`s` with coordinates
+{lean}`p` at {lean}`f y` in the first-jet chart at {lean}`f x₀`: near {lean}`f y` the section $`s`
+reads as the affine map $`w \mapsto p_1 + p_2(\varphi(w) - \varphi(f(y)))` in the chart $`\varphi`
+at {lean}`f x₀`, so $`s \circ f` reads as this map after {lean}`f` written in charts, whose
+derivative is $`p_2 \circ D`. -/
 private theorem fderivWithin_localRep_pullback_affineSection {x₀ y : N}
     (hy : y ∈ (chartAt H' x₀).source) (hfy : f y ∈ baseSet (H := H) F V (f x₀))
     (p : F × (E →L[𝕜] F)) :
@@ -291,10 +307,11 @@ private theorem fderivWithin_localRep_pullback_affineSection {x₀ y : N}
     (hD.hasFDerivWithinAt.sub_const (extChartAt I (f x₀) (f y)))).const_add p.1).fderivWithin
     (J.uniqueDiffOn _ hmem)
 
-/-- **The pullback of first jets in first-jet charts.** Read in the first-jet chart of `V` at
-`f x₀` and the first-jet chart of `f*V` at `x₀`, the pullback of first jets at a point `y` of
-their domains keeps the value coordinate and precomposes the derivative coordinate with the
-derivative `D` of `f` written in the charts at `x₀` and `f x₀`: `(v, A) ↦ (v, A ∘ D)`. -/
+/-- *The pullback of first jets in first-jet charts.* Read in the first-jet chart of {lean}`V` at
+{lean}`f x₀` and the first-jet chart of $`f\cdot V` at {lean}`x₀`, the pullback of first jets at a
+point {lean}`y` of their domains keeps the value coordinate and precomposes the derivative
+coordinate with the derivative $`D` of {lean}`f` written in the charts at {lean}`x₀` and
+{lean}`f x₀`: $`(v, A) \mapsto (v, A \circ D)`. -/
 theorem inCoordinates_pullbackMap {x₀ y : N} (hy : y ∈ (chartAt H' x₀).source)
     (hfy : f y ∈ baseSet (H := H) F V (f x₀)) :
     ContinuousLinearMap.inCoordinates (F × (E →L[𝕜] F)) ((f : N → M) *ᵖ (FirstJetBundle I F V))
@@ -353,10 +370,11 @@ theorem inCoordinates_pullbackMap {x₀ y : N} (hy : y ∈ (chartAt H' x₀).sou
     (eventually_trivializationAt_affineSection I F hfy (f y) p.1 p.2).self_of_nhds]
   simp
 
-/-- **The pullback of first jets along a `C^(n+1)` map is a `C^n` bundle morphism**: if `f` is
-`C^(n+1)` at `x₀`, then `y ↦ f^*_y` is a `C^n` section at `x₀` of `Hom(f*J¹V, J¹(f*V))`. In the
-first-jet charts it is `(v, A) ↦ (v, A ∘ D)` with `D` the chart derivative of `f`
-(`TauCeti.FirstJetBundle.inCoordinates_pullbackMap`), which is `C^n`. -/
+/-- *The pullback of first jets along a $`C^{n+1}` map is a $`C^n` bundle morphism*: if {lean}`f` is
+$`C^{n+1}` at {lean}`x₀`, then $`y \mapsto f^*_y` is a $`C^n` section at {lean}`x₀` of
+$`\operatorname{Hom}(f^*J^1V, J^1(f^*V))`. In the first-jet charts it is
+$`(v, A) \mapsto (v, A \circ D)` with $`D` the chart derivative of {lean}`f`
+({name}`TauCeti.FirstJetBundle.inCoordinates_pullbackMap`), which is $`C^n`. -/
 theorem contMDiffAt_pullbackMap {n : ℕ∞ω} {x₀ : N} (hf : ContMDiffAt J I (n + 1) f x₀) :
     ContMDiffAt J (J.prod 𝓘(𝕜, (F × (E →L[𝕜] F)) →L[𝕜] F × (E' →L[𝕜] F))) n
       (fun y ↦ TotalSpace.mk' ((F × (E →L[𝕜] F)) →L[𝕜] F × (E' →L[𝕜] F))
@@ -384,8 +402,9 @@ theorem contMDiffAt_pullbackMap {n : ℕ∞ω} {x₀ : N} (hf : ContMDiffAt J I 
       ((isOpen_baseSet (H := H) F V (f x₀)).mem_nhds (mem_baseSet_self F V (f x₀)))] with y hy hfy
   exact inCoordinates_pullbackMap f hy hfy
 
-/-- **The pullback of first jets along a `C^(n+1)` map is a `C^n` bundle morphism**: if `f` is
-`C^(n+1)`, then `y ↦ f^*_y` is a `C^n` section of `Hom(f*J¹V, J¹(f*V))`. -/
+/-- *The pullback of first jets along a $`C^{n+1}` map is a $`C^n` bundle morphism*: if {lean}`f` is
+$`C^{n+1}`, then $`y \mapsto f^*_y` is a $`C^n` section of
+$`\operatorname{Hom}(f^*J^1V, J^1(f^*V))`. -/
 theorem contMDiff_pullbackMap {n : ℕ∞ω} (hf : ContMDiff J I (n + 1) f) :
     ContMDiff J (J.prod 𝓘(𝕜, (F × (E →L[𝕜] F)) →L[𝕜] F × (E' →L[𝕜] F))) n
       fun y ↦ TotalSpace.mk' ((F × (E →L[𝕜] F)) →L[𝕜] F × (E' →L[𝕜] F))
@@ -393,9 +412,9 @@ theorem contMDiff_pullbackMap {n : ℕ∞ω} (hf : ContMDiff J I (n + 1) f) :
           FirstJetBundle J F ((f : N → M) *ᵖ V) y) y (pullbackMap I J F f y) :=
   fun x₀ ↦ contMDiffAt_pullbackMap f (hf x₀)
 
-/-- **Pullback of `C^n` sections of first-jet bundles.** If `σ` is a section of `J¹V` which is
-`C^n` at `f x₀`, and `f` is `C^(n+1)` at `x₀`, then its pullback `y ↦ f^*_y (σ (f y))` is a
-section of `J¹(f*V)` which is `C^n` at `x₀`. -/
+/-- *Pullback of $`C^n` sections of first-jet bundles.* If {lean}`σ` is a section of $`J^1V` which
+is $`C^n` at {lean}`f x₀`, and {lean}`f` is $`C^{n+1}` at {lean}`x₀`, then its pullback
+$`y \mapsto f^*_y(\sigma(f(y)))` is a section of $`J^1(f\cdot V)` which is $`C^n` at {lean}`x₀`. -/
 theorem contMDiffAt_pullbackMap_apply {n : ℕ∞ω} {σ : ∀ x, FirstJetBundle I F V x} {x₀ : N}
     (hf : ContMDiffAt J I (n + 1) f x₀)
     (hσ : ContMDiffAt I (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) n
@@ -412,8 +431,9 @@ theorem contMDiffAt_pullbackMap_apply {n : ℕ∞ω} {σ : ∀ x, FirstJetBundle
   exact ContMDiffAt.clm_bundle_apply (E₁ := (f : N → M) *ᵖ (FirstJetBundle I F V))
     (E₂ := FirstJetBundle J F ((f : N → M) *ᵖ V)) (contMDiffAt_pullbackMap f hf) hσf
 
-/-- **Pullback of `C^n` sections of first-jet bundles.** If `σ` is a `C^n` section of `J¹V` and
-`f` is `C^(n+1)`, then its pullback `y ↦ f^*_y (σ (f y))` is a `C^n` section of `J¹(f*V)`. -/
+/-- *Pullback of $`C^n` sections of first-jet bundles.* If {lean}`σ` is a $`C^n` section of $`J^1V`
+and {lean}`f` is $`C^{n+1}`, then its pullback $`y \mapsto f^*_y(\sigma(f(y)))` is a $`C^n` section
+of $`J^1(f\cdot V)`. -/
 theorem contMDiff_pullbackMap_apply {n : ℕ∞ω} {σ : ∀ x, FirstJetBundle I F V x}
     (hf : ContMDiff J I (n + 1) f)
     (hσ : ContMDiff I (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) n
@@ -436,8 +456,8 @@ variable {V : M → Type*} [TopologicalSpace (TotalSpace F V)] [∀ x, AddCommGr
 
 variable {I J F}
 
-/-- On the kernel `Hom(T_{f x}M, V_{f x})` of the first-jet sequence, the pullback of first jets
-is precomposition with the differential `df_x`. -/
+/-- On the kernel $`\operatorname{Hom}(T_{f x}M, V_{f x})` of the first-jet sequence, the pullback
+of first jets is precomposition with the differential $`df_x`. -/
 @[simp]
 theorem pullbackMap_ofDeriv (f : C^1⟮J, N; I, M⟯) (x : N)
     (L : TangentSpace I (f x) →L[𝕜] V (f x)) :

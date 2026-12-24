@@ -11,12 +11,14 @@ import TauCeti.Analysis.Semigroups.CauchyProblem.Eigenbasis
 import TauCeti.Analysis.Semigroups.Generator.OrbitDerivative
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+
 /-!
 # Positive-time regularity of bundle heat
 
-At positive times, the section reconstructed from the exponentially damped coefficients lies
-in the domain of the rough Laplacian. The heat orbit thus solves the differential equation in `L²`
-at every positive time. Its squared `L²` norm has derivative equal to minus twice the energy of its
+At positive times, the section reconstructed from the exponentially damped coefficients lies in the
+domain of the rough Laplacian. The heat orbit thus solves the differential equation in $`L^2` at
+every positive time. Its squared $`L^2` norm has derivative equal to minus twice the energy of its
 Sobolev representative.
 
 ## References
@@ -78,7 +80,7 @@ theorem roughHeatSemigroup_apply_mem_range_toLp (hcov : cov.IsMetricCompatible) 
     ⟨_, roughHeatSemigroup_apply_mem_domain_roughLaplacian hcov f ht⟩
   exact ⟨w, hw⟩
 
-/-- Heat evolution solves the rough-Laplacian equation in `L²` at positive times. -/
+/-- Heat evolution solves the rough-Laplacian equation in $`L^2` at positive times. -/
 theorem hasDerivAt_roughHeatSemigroup (hcov : cov.IsMetricCompatible) (f : L²)
     {t : ℝ} (ht : 0 < t) :
     HasDerivAt (fun s : ℝ ↦ roughHeatSemigroup cov s.toNNReal f)
@@ -97,7 +99,7 @@ theorem hasDerivAt_roughHeatSemigroup (hcov : cov.IsMetricCompatible) (f : L²)
   simp only [ContractionSemigroup.toStronglyContinuousSemigroup_realOperator_apply] at hv
   exact hv.congr_deriv (roughHeatSemigroup_generator_apply ⟨_, _⟩)
 
-/-- The squared `L²` norm dissipates twice the energy of the positive-time Sobolev section. -/
+/-- The squared $`L^2` norm dissipates twice the energy of the positive-time Sobolev section. -/
 theorem hasDerivAt_norm_sq_roughHeatSemigroup (hcov : cov.IsMetricCompatible) (f : L²)
     {t : ℝ} (ht : 0 < t) (w : cov.SobolevH1)
     (hw : toLp cov w = roughHeatSemigroup cov t.toNNReal f) :

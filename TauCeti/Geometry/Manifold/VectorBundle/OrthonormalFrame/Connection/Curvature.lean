@@ -9,68 +9,76 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Associated.CovariantDerivat
 public import TauCeti.Geometry.Manifold.VectorBundle.OrthonormalFrame.Connection.Associated
 import TauCeti.Geometry.Lie.FundamentalVectorField.Orthogonal
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature of the connection form of a metric connection
 
-Let `E → B` be a smooth Riemannian vector bundle with a metric-compatible `C^∞` covariant
-derivative `∇`, and let `ω` be the connection form that `∇` induces on the orthonormal frame
-bundle `Fr(E)`, with structure group the orthogonal group `O(V)`
-(`CovariantDerivative.orthonormalFrameConnectionForm`). Its curvature is
-`F_ω = dω + ½ [ω ∧ ω]` (`TauCeti.gaugeCurvature`). This file shows that `F_ω` is the curvature of
-`∇`: the curvature operator `R^∇(X, Y) = ∇_X ∇_Y - ∇_Y ∇_X - ∇_[X, Y]`
-(`CovariantDerivative.curvatureOperator`) is `F_ω` acting on `E` through the frames.
+Let $`E \to B` be a smooth Riemannian vector bundle with a metric-compatible $`C^{\infty}` covariant
+derivative $`\nabla`, and let $`\omega` be the connection form that $`\nabla` induces on the
+orthonormal frame bundle $`\operatorname{Fr}(E)`, with structure group the orthogonal group $`O(V)`
+({name}`CovariantDerivative.orthonormalFrameConnectionForm`). Its curvature is
+$`F_{\omega} = d\omega + \frac{1}{2} [\omega \wedge \omega]` ({name}`TauCeti.gaugeCurvature`). This
+file shows that $`F_{\omega}` is the curvature of $`\nabla`: the curvature operator
+$`R^{\nabla}(X, Y) = \nabla_X \nabla_Y - \nabla_Y \nabla_X - \nabla_{[X, Y]}`
+({name}`CovariantDerivative.curvatureOperator`) is $`F_{\omega}` acting on $`E` through the frames.
 
-**Transport.** Let `Φ_b` identify the fibres of the associated bundle `Fr(E) ×_{O(V)} V` with
-those of `E`, `[φ, v] ↦ φ v`. The covariant derivative `∇^ω` that `ω` induces on
-`Fr(E) ×_{O(V)} V` is `∇` read through `Φ`
-(`covariantDerivative_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm`, in the
-namespace `CovariantDerivative`), and so is its curvature:
+*Transport.* Let $`\Phi_b` identify the fibres of the associated bundle
+$`\operatorname{Fr}(E) \times_{O(V)} V` with those of $`E`, $`[\varphi, v] \mapsto \varphi v`. The
+covariant derivative $`\nabla^{\omega}` that $`\omega` induces on
+$`\operatorname{Fr}(E) \times_{O(V)} V` is $`\nabla` read through $`\Phi`
+({name (full := CovariantDerivative.covariantDerivative_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm)}`covariantDerivative_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm`,
+in the namespace {name}`CovariantDerivative`), and so is its curvature:
 
-`R^{∇^ω}(X, Y) (Φ⁻¹ τ) = Φ⁻¹ (R^∇(X, Y) τ)`
+$`R^{\nabla^{\omega}}(X, Y)(\Phi^{-1} \tau) = \Phi^{-1}(R^{\nabla}(X, Y) \tau)`
 
-(`curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm`, and
-`associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm` for sections of
-`Fr(E) ×_{O(V)} V`, both in the namespace `CovariantDerivative`). The curvature at `x` involves
-second derivatives, so the identity of first derivatives is used at every point near `x`, and
-the outer covariant derivatives only see these germs.
+({forward (full := CovariantDerivative.curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm)}`curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm`,
+and
+{forward (full := CovariantDerivative.associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm)}`associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm`
+for sections of $`\operatorname{Fr}(E) \times_{O(V)} V`, both in the namespace
+{name}`CovariantDerivative`). The curvature at $`x` involves second derivatives, so the identity of
+first derivatives is used at every point near $`x`, and the outer covariant derivatives only see
+these germs.
 
-**Local frames.** The curvature of an induced connection is the curvature form acting through the
+*Local frames.* The curvature of an induced connection is the curvature form acting through the
 infinitesimal action of the structure group
-(`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`), and the Lie
-algebra of `O(V)` acts on `V` by the skew-adjoint endomorphisms attached to it by
-`Unitary.lieAlgebraEquiv` (`TauCeti.fundamentalLinearMap_unitary_apply`). So along a local
-orthonormal frame `s`,
+({name}`TauCeti.AssociatedBundle.curvatureOperator_covariantDerivative_of_eventuallyEq_mk`), and the
+Lie algebra of $`O(V)` acts on $`V` by the skew-adjoint endomorphisms attached to it by
+{name}`Unitary.lieAlgebraEquiv` ({name}`TauCeti.fundamentalLinearMap_unitary_apply`). So along a
+local orthonormal frame $`s`,
 
-`R^∇(X, Y) τ = s ((s^* F_ω)(X, Y) (s⁻¹ τ))`
+$`R^{\nabla}(X, Y) \tau = s((s^* F_{\omega})(X, Y)(s^{-1} \tau))`
 
-(`CovariantDerivative.curvatureOperator_eq_frame_gaugeCurvature_orthonormalFrameConnectionForm`):
-in the frame, the curvature of `∇` is the curvature form of `ω` pulled back along `s`, a
-skew-adjoint endomorphism of `V`.
+({forward}`CovariantDerivative.curvatureOperator_eq_frame_gaugeCurvature_orthonormalFrameConnectionForm`):
+in the frame, the curvature of $`\nabla` is the curvature form of $`\omega` pulled back along $`s`,
+a skew-adjoint endomorphism of $`V`.
 
-For the Levi-Civita connection of a Riemannian manifold, which is metric-compatible, `ω` is the
-Levi-Civita connection form on the orthonormal frame bundle, and its curvature form is the
-Riemann curvature. This is the form in which the Riemann curvature enters the curvature of a spin
-or `Spinᶜ` connection on spinors.
+For the Levi-Civita connection of a Riemannian manifold, which is metric-compatible, $`\omega` is
+the Levi-Civita connection form on the orthonormal frame bundle, and its curvature form is the
+Riemann curvature. This is the form in which the Riemann curvature enters the curvature of a spin or
+$`\operatorname{Spin}^c` connection on spinors.
 
 ## Main results
 
-All in the namespace `CovariantDerivative`:
+All in the namespace {name}`CovariantDerivative`:
 
-* `curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm`: the
-  curvature of the connection induced by `ω` on `Fr(E) ×_{O(V)} V` is the curvature of `∇`, read
-  on sections of `E`.
-* `associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm`: the same, read
-  on sections of `Fr(E) ×_{O(V)} V`.
-* `curvatureOperator_eq_frame_gaugeCurvature_orthonormalFrameConnectionForm`: in a local
-  orthonormal frame `s`, the curvature of `∇` is the curvature form of `ω` pulled back along `s`.
+* {forward (full := CovariantDerivative.curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm)}`curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm`:
+  the curvature of the connection induced by $`\omega` on $`\operatorname{Fr}(E) \times_{O(V)} V` is
+  the curvature of $`\nabla`, read on sections of $`E`.
+* {forward (full := CovariantDerivative.associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm)}`associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm`:
+  the same, read on sections of $`\operatorname{Fr}(E) \times_{O(V)} V`.
+* {forward (full := CovariantDerivative.curvatureOperator_eq_frame_gaugeCurvature_orthonormalFrameConnectionForm)}`curvatureOperator_eq_frame_gaugeCurvature_orthonormalFrameConnectionForm`:
+  in a local orthonormal frame $`s`, the curvature of $`\nabla` is the curvature form of $`\omega`
+  pulled back along $`s`.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. I, Interscience, 1963,
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. I, Interscience, 1963,
   Chapter III, §5 (the curvature of the linear connection determined by a connection in the
   bundle of frames).
-* I. Kolář, P. W. Michor, J. Slovák, *Natural Operations in Differential Geometry*, Springer,
+* I. Kolář, P. W. Michor, J. Slovák, _Natural Operations in Differential Geometry_, Springer,
   1993, §11.13 and Theorem 11.15 (the curvature of induced connections).
 -/
 
@@ -101,13 +109,14 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [FiniteDimens
 section Transport
 
 variable (V) in
-/-- **The curvature of the connection form of a metric connection is the curvature of the
-connection**, read on sections of `E`. Let `Φ_b` identify the fibres of the bundle
-`Fr(E) ×_{O(V)} V` associated with the orthonormal frame bundle with those of `E`,
-`[φ, v] ↦ φ v`. For a section `τ` of `E` differentiable near `x` whose covariant derivatives along
-`X` and `Y` are differentiable at `x`, the curvature of the covariant derivative `∇^ω` that the
-connection form of `∇` induces on `Fr(E) ×_{O(V)} V` satisfies
-`R^{∇^ω}(X, Y) (Φ⁻¹ τ) = Φ⁻¹ (R^∇(X, Y) τ)` at `x`. -/
+/-- *The curvature of the connection form of a metric connection is the curvature of the
+connection*, read on sections of {lean}`E`. Let $`\Phi_b` identify the fibres of the bundle
+$`\operatorname{Fr}(E) \times_{O(V)} V` associated with the orthonormal frame bundle with those of
+{lean}`E`, $`[\varphi, v] \mapsto \varphi v`. For a section {lean}`τ` of {lean}`E` differentiable
+near {lean}`x` whose covariant derivatives along {lean}`X` and {lean}`Y` are differentiable at
+{lean}`x`, the curvature of the covariant derivative $`\nabla^{\omega}` that the connection form of
+$`\nabla` induces on $`\operatorname{Fr}(E) \times_{O(V)} V` satisfies
+$`R^{\nabla^{\omega}}(X, Y)(\Phi^{-1} \tau) = \Phi^{-1}(R^{\nabla}(X, Y) \tau)` at {lean}`x`. -/
 theorem curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm
     (hcov : cov.IsMetricCompatible) {X Y : Π y : B, TangentSpace IB y} {τ : ∀ y, E y} {x : B}
     (hτ : ∀ᶠ y in 𝓝 x, MDiffAt (T% τ) y)
@@ -145,13 +154,15 @@ theorem curvatureOperator_orthonormalFrameConnectionForm_associatedLinearIsometr
     cov.covariantDerivative_orthonormalFrameConnectionForm_associatedLinearIsometryEquiv_symm V
       hcov hτ.self_of_nhds, LinearIsometryEquiv.map_sub, LinearIsometryEquiv.map_sub]
 
-/-- **The curvature of the connection form of a metric connection is the curvature of the
-connection**, read on sections of the associated bundle. Let `Φ_b` identify the fibres of the
-bundle `Fr(E) ×_{O(V)} V` associated with the orthonormal frame bundle with those of `E`,
-`[φ, v] ↦ φ v`. For a section `σ` of `Fr(E) ×_{O(V)} V` differentiable near `x` whose covariant
-derivatives along `X` and `Y` for the covariant derivative `∇^ω` that the connection form of `∇`
-induces are differentiable at `x`, the curvature of `∇^ω` satisfies
-`Φ_x (R^{∇^ω}(X, Y) σ) = R^∇(X, Y) (Φ σ)` at `x`. -/
+/-- *The curvature of the connection form of a metric connection is the curvature of the
+connection*, read on sections of the associated bundle. Let $`\Phi_b` identify the fibres of the
+bundle $`\operatorname{Fr}(E) \times_{O(V)} V` associated with the orthonormal frame bundle with
+those of {lean}`E`, $`[\varphi, v] \mapsto \varphi v`. For a section {lean}`σ` of
+$`\operatorname{Fr}(E) \times_{O(V)} V` differentiable near {lean}`x` whose covariant derivatives
+along {lean}`X` and {lean}`Y` for the covariant derivative $`\nabla^{\omega}` that the connection
+form of $`\nabla` induces are differentiable at {lean}`x`, the curvature of $`\nabla^{\omega}`
+satisfies $`\Phi_x(R^{\nabla^{\omega}}(X, Y) \sigma) = R^{\nabla}(X, Y)(\Phi \sigma)` at {lean}`x`.
+-/
 theorem associatedLinearIsometryEquiv_curvatureOperator_orthonormalFrameConnectionForm
     (hcov : cov.IsMetricCompatible) {X Y : Π y : B, TangentSpace IB y}
     {σ : ∀ y, AssociatedBundle (unitary (V →L[ℝ] V)) (Fiber ℝ F E V) V y} {x : B}
@@ -194,17 +205,18 @@ end Transport
 local notation "𝔬(" V ")" => LieSubalgebra.toSubmodule
   (TauCeti.Lie.lieSubalgebraOfSubgroup (I := 𝓘(ℝ, V →L[ℝ] V)) (unitarySubgroup (V →L[ℝ] V)ˣ))
 
-/-- **The curvature of a metric connection in a local orthonormal frame is the curvature form of
-its connection form.** Let `ω` be the connection form of `∇` on the orthonormal frame bundle, with
-curvature `F_ω = dω + ½ [ω ∧ ω]` computed with the Lie bracket `β` of the Lie algebra of the
-orthogonal group. Let `s` be a family of orthonormal frames of `E`, `C²` at `x` as a section of
-the frame bundle, and `τ` a section of `E` smooth on an open set `U ∋ x`. For vector fields `X`
-and `Y` differentiable at `x`,
+/-- *The curvature of a metric connection in a local orthonormal frame is the curvature form of its
+connection form.* Let $`\omega` be the connection form of $`\nabla` on the orthonormal frame bundle,
+with curvature $`F_{\omega} = d\omega + \frac{1}{2} [\omega \wedge \omega]` computed with the Lie
+bracket {lean}`β` of the Lie algebra of the orthogonal group. Let {lean}`s` be a family of
+orthonormal frames of {lean}`E`, $`C^2` at {lean}`x` as a section of the frame bundle, and {lean}`τ`
+a section of {lean}`E` smooth on an open set $`U \ni x`. For vector fields {lean}`X` and {lean}`Y`
+differentiable at {lean}`x`,
 
-`R^∇(X, Y) τ x = s x ((s^* F_ω)(X x, Y x) ((s x)⁻¹ (τ x)))`,
+$`R^{\nabla}(X, Y) \tau(x) = s(x)((s^* F_{\omega})(X(x), Y(x))(s(x)^{-1}(\tau(x))))`,
 
-where the Lie algebra element `(s^* F_ω)(X x, Y x)` acts on `V` as the skew-adjoint endomorphism
-attached to it by `Unitary.lieAlgebraEquiv`. -/
+where the Lie algebra element $`(s^* F_{\omega})(X(x), Y(x))` acts on {lean}`V` as the skew-adjoint
+endomorphism attached to it by {name}`Unitary.lieAlgebraEquiv`. -/
 theorem curvatureOperator_eq_frame_gaugeCurvature_orthonormalFrameConnectionForm
     (hcov : cov.IsMetricCompatible) (β : 𝔬(V) →L[ℝ] 𝔬(V) →L[ℝ] 𝔬(V))
     (hβ : ∀ a b : GroupLieAlgebra (Unitary.model (V →L[ℝ] V)) (unitary (V →L[ℝ] V)),

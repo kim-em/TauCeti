@@ -10,81 +10,88 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LocalFr
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Trivial
 public import TauCeti.Topology.VectorBundle.Coordinates
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A connection splits the first-jet sequence
 
-Let `V → M` be a `C^1` vector bundle of finite rank. Its first jets fit into the exact sequence
+Let $`V \to M` be a $`C^1` vector bundle of finite rank. Its first jets fit into the exact sequence
 
-`0 → Hom(TₓM, Vₓ) → J¹Vₓ → Vₓ → 0`
+$`0 \to \operatorname{Hom}(T_xM, V_x) \to J^1V_x \to V_x \to 0`
 
-of `TauCeti.FirstJetBundle.ofDeriv` and `TauCeti.FirstJetBundle.value`, which has no canonical
-splitting. A covariant derivative `∇` on `V` gives one: the value `∇s(x)` of `∇` on a section `s`
-differentiable at `x` depends only on the first jet `j¹s(x)`, so `∇` is a linear map
-`J¹Vₓ → Hom(TₓM, Vₓ)`, and this map is a left inverse of `ofDeriv`.
+of {name}`TauCeti.FirstJetBundle.ofDeriv` and {name}`TauCeti.FirstJetBundle.value`, which has no
+canonical splitting. A covariant derivative $`\nabla` on $`V` gives one: the value $`\nabla s(x)` of
+$`\nabla` on a section $`s` differentiable at $`x` depends only on the first jet $`j^1s(x)`, so
+$`\nabla` is a linear map $`J^1V_x \to \operatorname{Hom}(T_xM, V_x)`, and this map is a left
+inverse of {name (full := TauCeti.FirstJetBundle.ofDeriv)}`ofDeriv`.
 
-In the chart and the trivialization of `V` at `x`, a first jet is a pair `(v, A)` of a value and a
-chart derivative, and the flat derivative of the trivialization sends the jet of `s` to the
-derivative coordinate of `j¹s(x)`. The covariant derivative `∇` differs from this flat derivative
-by its Christoffel form `Γₓ`, a tensor, so `∇` is `(v, A) ↦ A + Γₓ v` read through the
-trivialization.
+In the chart and the trivialization of $`V` at $`x`, a first jet is a pair $`(v, A)` of a value and
+a chart derivative, and the flat derivative of the trivialization sends the jet of $`s` to the
+derivative coordinate of $`j^1s(x)`. The covariant derivative $`\nabla` differs from this flat
+derivative by its Christoffel form $`\Gamma_x`, a tensor, so $`\nabla` is
+$`(v, A) \mapsto A + \Gamma_x v` read through the trivialization.
 
 ## Main definitions and results
 
-* `TauCeti.FirstJetBundle.covariantDerivative`: the linear map `J¹Vₓ → Hom(TₓM, Vₓ)` induced by a
-  covariant derivative over a set containing `x`, with
-  `TauCeti.FirstJetBundle.covariantDerivative_jet`: it sends `j¹s(x)` to `∇s(x)`. Consequently
-  `∇s(x)` depends only on the first jet of `s` at `x`
-  (`TauCeti.FirstJetBundle.covariantDerivative_eq_of_jet_eq`). Since every first jet is the first
-  jet of such a section, this property characterizes it
-  (`TauCeti.FirstJetBundle.eq_covariantDerivative_iff`). In coordinates it sends `(w, A)` to `A`
-  plus the covariant derivative of the section with constant coordinates `w`
-  (`TauCeti.FirstJetBundle.covariantDerivative_apply`).
-* `TauCeti.FirstJetBundle.covariantDerivative_comp_ofDeriv`: it is a left inverse of the inclusion
-  `Hom(TₓM, Vₓ) → J¹Vₓ`, so it splits the first-jet sequence.
-* `TauCeti.FirstJetBundle.horizontalLift`: the corresponding right inverse `Vₓ → J¹Vₓ` of the
-  projection, whose image is the kernel of the covariant derivative, and
-  `TauCeti.FirstJetBundle.connectionEquiv`: the resulting isomorphism
-  `J¹Vₓ ≃ Vₓ × Hom(TₓM, Vₓ)`, `j ↦ (value j, ∇ j)`, which sends `j¹s(x)` to `(s x, ∇s(x))`
-  (`TauCeti.FirstJetBundle.connectionEquiv_jet`). Thus two differentiable sections have equal
-  first jets exactly when their values and covariant derivatives agree
-  (`TauCeti.FirstJetBundle.jet_eq_iff`); in particular, a first jet vanishes exactly when both
-  its value and covariant derivative vanish (`TauCeti.FirstJetBundle.jet_eq_zero_iff`). A first
-  jet is a horizontal lift exactly when its covariant derivative vanishes
-  (`TauCeti.FirstJetBundle.eq_horizontalLift_iff`,
-  `TauCeti.FirstJetBundle.jet_eq_horizontalLift_iff`), and
-  `TauCeti.FirstJetBundle.horizontalLift_apply` gives the horizontal lift in coordinates. In these
-  coordinates the covariant derivative of a jet is its derivative coordinate minus that of the
-  horizontal lift of its value (`TauCeti.FirstJetBundle.covariantDerivative_eq_symmL_comp_snd_sub`).
-* `TauCeti.FirstJetBundle.covariantDerivative_add_one_form` and
-  `TauCeti.FirstJetBundle.covariantDerivative_sub_covariantDerivative`: changing the covariant
-  derivative by an endomorphism-valued one-form `A` changes the derivative coordinate of the
-  splitting by `A` applied to the value coordinate; in particular two covariant derivatives give
-  splittings that differ by their difference tensor applied to the value. Correspondingly
-  `TauCeti.FirstJetBundle.horizontalLift_add_one_form` and
-  `TauCeti.FirstJetBundle.horizontalLift_sub_horizontalLift` change the horizontal lift of `v` by
-  minus the jet of `A x v`, respectively of the difference tensor applied to `v`.
-* `TauCeti.FirstJetBundle.connectionEquiv_trivial_jet` and
-  `TauCeti.FirstJetBundle.connectionEquiv_add_one_form_trivial_jet`: on a trivial bundle, the
-  canonical flat connection `d` and the connection `d + A` decompose the first jet of a section
-  `σ` as `(σ x, dσ(x))` and `(σ x, dσ(x) + A (σ x))`. On an arbitrary first jet `(v, B)` they
-  give `(v, B)` and `(v, B + A v)` (`TauCeti.FirstJetBundle.connectionEquiv_trivial_apply`,
-  `TauCeti.FirstJetBundle.connectionEquiv_add_one_form_trivial_apply`), with horizontal lifts
-  `(v, 0)` and `(v, -A v)` (`TauCeti.FirstJetBundle.horizontalLift_trivial`,
-  `TauCeti.FirstJetBundle.horizontalLift_add_one_form_trivial`).
+* {forward}`TauCeti.FirstJetBundle.covariantDerivative`: the linear map
+  $`J^1V_x \to \operatorname{Hom}(T_xM, V_x)` induced by a covariant derivative over a set
+  containing $`x`, with {forward}`TauCeti.FirstJetBundle.covariantDerivative_jet`: it sends
+  $`j^1s(x)` to $`\nabla s(x)`. Consequently $`\nabla s(x)` depends only on the first jet of $`s` at
+  $`x` ({forward}`TauCeti.FirstJetBundle.covariantDerivative_eq_of_jet_eq`). Since every first jet
+  is the first jet of such a section, this property characterizes it
+  ({forward}`TauCeti.FirstJetBundle.eq_covariantDerivative_iff`). In coordinates it sends $`(w, A)`
+  to $`A` plus the covariant derivative of the section with constant coordinates $`w`
+  ({forward}`TauCeti.FirstJetBundle.covariantDerivative_apply`).
+* {forward}`TauCeti.FirstJetBundle.covariantDerivative_comp_ofDeriv`: it is a left inverse of the
+  inclusion $`\operatorname{Hom}(T_xM, V_x) \to J^1V_x`, so it splits the first-jet sequence.
+* {forward}`TauCeti.FirstJetBundle.horizontalLift`: the corresponding right inverse
+  $`V_x \to J^1V_x` of the projection, whose image is the kernel of the covariant derivative, and
+  {forward}`TauCeti.FirstJetBundle.connectionEquiv`: the resulting isomorphism
+  $`J^1V_x \simeq V_x \times \operatorname{Hom}(T_xM, V_x)`,
+  $`j \mapsto (\operatorname{value}(j), \nabla j)`, which sends $`j^1s(x)` to $`(s x, \nabla s(x))`
+  ({forward}`TauCeti.FirstJetBundle.connectionEquiv_jet`). Thus two differentiable sections have
+  equal first jets exactly when their values and covariant derivatives agree
+  ({forward}`TauCeti.FirstJetBundle.jet_eq_iff`); in particular, a first jet vanishes exactly when
+  both its value and covariant derivative vanish
+  ({forward}`TauCeti.FirstJetBundle.jet_eq_zero_iff`). A first jet is a horizontal lift exactly when
+  its covariant derivative vanishes ({forward}`TauCeti.FirstJetBundle.eq_horizontalLift_iff`,
+  {forward}`TauCeti.FirstJetBundle.jet_eq_horizontalLift_iff`), and
+  {forward}`TauCeti.FirstJetBundle.horizontalLift_apply` gives the horizontal lift in coordinates.
+  In these coordinates the covariant derivative of a jet is its derivative coordinate minus that of
+  the horizontal lift of its value
+  ({forward}`TauCeti.FirstJetBundle.covariantDerivative_eq_symmL_comp_snd_sub`).
+* {forward}`TauCeti.FirstJetBundle.covariantDerivative_add_one_form` and
+  {forward}`TauCeti.FirstJetBundle.covariantDerivative_sub_covariantDerivative`: changing the
+  covariant derivative by an endomorphism-valued one-form $`A` changes the derivative coordinate of
+  the splitting by $`A` applied to the value coordinate; in particular two covariant derivatives
+  give splittings that differ by their difference tensor applied to the value. Correspondingly
+  {forward}`TauCeti.FirstJetBundle.horizontalLift_add_one_form` and
+  {forward}`TauCeti.FirstJetBundle.horizontalLift_sub_horizontalLift` change the horizontal lift of
+  $`v` by minus the jet of $`A(x, v)`, respectively of the difference tensor applied to $`v`.
+* {forward}`TauCeti.FirstJetBundle.connectionEquiv_trivial_jet` and
+  {forward}`TauCeti.FirstJetBundle.connectionEquiv_add_one_form_trivial_jet`: on a trivial bundle,
+  the canonical flat connection $`d` and the connection $`d + A` decompose the first jet of a
+  section $`\sigma` as $`(\sigma(x), d\sigma(x))` and $`(\sigma(x), d\sigma(x) + A(\sigma(x)))`. On
+  an arbitrary first jet $`(v, B)` they give $`(v, B)` and $`(v, B + A(v))`
+  ({forward}`TauCeti.FirstJetBundle.connectionEquiv_trivial_apply`,
+  {forward}`TauCeti.FirstJetBundle.connectionEquiv_add_one_form_trivial_apply`), with horizontal
+  lifts $`(v, 0)` and $`(v, -A(v))` ({forward}`TauCeti.FirstJetBundle.horizontalLift_trivial`,
+  {forward}`TauCeti.FirstJetBundle.horizontalLift_add_one_form_trivial`).
 
-For instance, on the trivial line bundle over `ℝ` the jet of the constant section `1` is sent to
-`0` by the flat derivative `d` and to `a` by `d + a dt`, while its value stays `1`
-(`TauCeti.FirstJetBundle.connectionEquiv_trivial_jet_const` and
-`TauCeti.FirstJetBundle.connectionEquiv_add_one_form_trivial_jet_const`).
+For instance, on the trivial line bundle over $`\mathbb{R}` the jet of the constant section $`1` is
+sent to $`0` by the flat derivative $`d` and to $`a` by $`d + a\,dt`, while its value stays $`1`
+({forward}`TauCeti.FirstJetBundle.connectionEquiv_trivial_jet_const` and
+{forward}`TauCeti.FirstJetBundle.connectionEquiv_add_one_form_trivial_jet_const`).
 
 ## References
 
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*, §17
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_, §17
   (connections and first jets).
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Chapter 4.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 4 (locality of
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 4 (locality of
   covariant derivatives and connections on trivial bundles).
 -/
 
@@ -114,8 +121,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
 
 /-! ### The flat derivative of the trivialization at a point -/
 
-/-- The flat covariant derivative of the trivialization at `x` sends a section differentiable at
-`x` to the derivative coordinate of its first jet at `x`, read back through the trivialization. -/
+/-- The flat covariant derivative of the trivialization at {lean}`x` sends a section differentiable
+at {lean}`x` to the derivative coordinate of its first jet at {lean}`x`, read back through the
+trivialization. -/
 private theorem frameCovariantDerivative_eq_symmL_comp_jet_snd {s : Π x : M, V x}
     (hs : MDiffAt (T% s) x) :
     Manifold.frameCovariantDerivative I (Module.finBasis 𝕜 F) (trivializationAt F V x) s x =
@@ -137,8 +145,8 @@ private theorem frameCovariantDerivative_eq_symmL_comp_jet_snd {s : Π x : M, V 
   filter_upwards [e.open_baseSet.mem_nhds hx] with y hy
   rw [e.localFrameCoeff_eq_coeff (I := I) (b := Module.finBasis 𝕜 F) hy, Module.Basis.coord_apply]
 
-/-- The Christoffel form at `x` of a covariant derivative over `U`, relative to the flat covariant
-derivative of the trivialization at `x`. -/
+/-- The Christoffel form at {lean}`x` of a covariant derivative over {lean}`U`, relative to the flat
+covariant derivative of the trivialization at {lean}`x`. -/
 private def christoffelAt (hcov : IsCovariantDerivativeOn F cov U) (x : M) :
     V x →L[𝕜] TangentSpace I x →L[𝕜] V x :=
   (hcov.mono (inter_subset_left (t := (trivializationAt F V x).baseSet))).difference
@@ -146,8 +154,8 @@ private def christoffelAt (hcov : IsCovariantDerivativeOn F cov U) (x : M) :
       (e := trivializationAt F V x)).mono inter_subset_right) x
 
 omit [IsManifold I 1 M] in
-/-- On the value of a section differentiable at `x`, the Christoffel form at `x` is the covariant
-derivative of the section minus its flat derivative in the trivialization at `x`. -/
+/-- On the value of a section differentiable at {lean}`x`, the Christoffel form at {lean}`x` is the
+covariant derivative of the section minus its flat derivative in the trivialization at {lean}`x`. -/
 private theorem christoffelAt_apply (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     {σ : Π x : M, V x} (hσ : MDiffAt (T% σ) x) :
     christoffelAt hcov x (σ x) = cov σ x -
@@ -157,13 +165,14 @@ private theorem christoffelAt_apply (hcov : IsCovariantDerivativeOn F cov U) (hx
 
 /-! ### The covariant derivative of a first jet -/
 
-/-- **The covariant derivative of a first jet.** A covariant derivative `∇` over a set `U` gives,
-at each point `x`, the continuous linear map `J¹Vₓ → Hom(TₓM, Vₓ)` that sends the first jet
-`j¹s(x)` of a section differentiable at `x` to `∇s(x)` when `x ∈ U`
-(`TauCeti.FirstJetBundle.covariantDerivative_jet`). It is a left inverse of
-`TauCeti.FirstJetBundle.ofDeriv`, so it splits the first-jet sequence. For `x ∉ U` it is the
-flat derivative of the trivialization `trivializationAt F V x`: it depends on that choice and
-carries no information about `∇`. -/
+/-- *The covariant derivative of a first jet.* A covariant derivative $`\nabla` over a set {lean}`U`
+gives, at each point {lean}`x`, the continuous linear map
+$`J^1V_x \to \operatorname{Hom}(T_xM, V_x)` that sends the first jet $`j^1s(x)` of a section
+differentiable at {lean}`x` to $`\nabla s(x)` when $`x \in U`
+({forward}`TauCeti.FirstJetBundle.covariantDerivative_jet`). It is a left inverse of
+{name}`TauCeti.FirstJetBundle.ofDeriv`, so it splits the first-jet sequence. For $`x \notin U` it is
+the flat derivative of the trivialization {lean}`trivializationAt F V x`: it depends on that choice
+and carries no information about $`\nabla`. -/
 def covariantDerivative (hcov : IsCovariantDerivativeOn F cov U) (x : M) :
     FirstJetBundle I F V x →L[𝕜] TangentSpace I x →L[𝕜] V x :=
   -- A jet is a pair `(v, A)` in `F × (E →L[𝕜] F)` and `TangentSpace I x` is `E`, as in
@@ -174,7 +183,7 @@ def covariantDerivative (hcov : IsCovariantDerivativeOn F cov U) (x : M) :
     christoffelAt hcov x ∘L value I F x
 
 /-- The covariant derivative of a jet: its derivative coordinate read through the trivialization
-at `x`, plus the Christoffel form at `x` applied to its value. -/
+at {lean}`x`, plus the Christoffel form at {lean}`x` applied to its value. -/
 private theorem covariantDerivative_eq_add_christoffelAt
     (hcov : IsCovariantDerivativeOn F cov U) (j : FirstJetBundle I F V x) :
     covariantDerivative hcov x j =
@@ -182,8 +191,9 @@ private theorem covariantDerivative_eq_add_christoffelAt
         christoffelAt hcov x (value I F x j) :=
   (rfl)
 
-/-- **A covariant derivative only depends on first jets**: at a point `x` of `U`, the covariant
-derivative of the first jet `j¹s(x)` of a section differentiable at `x` is `∇s(x)`. -/
+/-- *A covariant derivative only depends on first jets*: at a point {lean}`x` of {lean}`U`, the
+covariant derivative of the first jet $`j^1s(x)` of a section differentiable at {lean}`x` is
+$`\nabla s(x)`. -/
 @[simp]
 theorem covariantDerivative_jet (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     {s : Π x : M, V x} (hs : MDiffAt (T% s) x) :
@@ -194,14 +204,14 @@ theorem covariantDerivative_jet (hcov : IsCovariantDerivativeOn F cov U) (hx : x
   -- `TangentSpace I x →L[𝕜] V x`, so `rw [add_sub_cancel]` does not see the pattern.
   exact add_sub_cancel _ _
 
-/-- Two sections differentiable at a point `x` of `U` with the same first jet at `x` have the same
-covariant derivative at `x`. -/
+/-- Two sections differentiable at a point {lean}`x` of {lean}`U` with the same first jet at
+{lean}`x` have the same covariant derivative at {lean}`x`. -/
 theorem covariantDerivative_eq_of_jet_eq (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     {s t : Π x : M, V x} (hs : MDiffAt (T% s) x) (ht : MDiffAt (T% t) x)
     (h : jet I F s x = jet I F t x) : cov s x = cov t x := by
   rw [← covariantDerivative_jet hcov hx hs, h, covariantDerivative_jet hcov hx ht]
 
-/-- The covariant derivative of the jet with value zero and derivative `L` is `L`. -/
+/-- The covariant derivative of the jet with value zero and derivative {lean}`L` is {lean}`L`. -/
 @[simp]
 theorem covariantDerivative_ofDeriv (hcov : IsCovariantDerivativeOn F cov U)
     (L : TangentSpace I x →L[𝕜] V x) : covariantDerivative hcov x (ofDeriv I F x L) = L := by
@@ -210,16 +220,17 @@ theorem covariantDerivative_ofDeriv (hcov : IsCovariantDerivativeOn F cov U)
   exact (trivializationAt F V x).symmL_continuousLinearMapAt (R := 𝕜)
     (mem_baseSet_trivializationAt F V x) (L v)
 
-/-- **A covariant derivative splits the first-jet sequence**: the covariant derivative of jets is
-a left inverse of the inclusion `Hom(TₓM, Vₓ) → J¹Vₓ`. -/
+/-- *A covariant derivative splits the first-jet sequence*: the covariant derivative of jets is
+a left inverse of the inclusion $`\operatorname{Hom}(T_xM, V_x) \to J^1V_x`. -/
 @[simp]
 theorem covariantDerivative_comp_ofDeriv (hcov : IsCovariantDerivativeOn F cov U) :
     covariantDerivative hcov x ∘L ofDeriv I F x = ContinuousLinearMap.id 𝕜 _ :=
   ContinuousLinearMap.ext (covariantDerivative_ofDeriv hcov)
 
-/-- **The covariant derivative of a first jet in coordinates.** At a point `x` of `U`, in the
-chart and trivialization `e` at `x`, a first jet `(w, A)` is sent to `A` read back in `Vₓ` plus
-the covariant derivative at `x` of the section `y ↦ e.symm y w` with constant coordinates `w`. -/
+/-- *The covariant derivative of a first jet in coordinates.* At a point {lean}`x` of {lean}`U`, in
+the chart and trivialization $`e` at {lean}`x`, a first jet $`(w, A)` is sent to $`A` read back in
+$`V_x` plus the covariant derivative at {lean}`x` of the section $`y \mapsto e^{-1}(y, w)` with
+constant coordinates $`w`. -/
 theorem covariantDerivative_apply (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     (j : FirstJetBundle I F V x) :
     covariantDerivative hcov x j =
@@ -232,10 +243,11 @@ theorem covariantDerivative_apply (hcov : IsCovariantDerivativeOn F cov U) (hx :
   rw [covariantDerivative_eq_add_christoffelAt, value_apply, christoffelAt_apply hcov hx hσ,
     Manifold.frameCovariantDerivative_symm_const, sub_zero]
 
-/-- **Characterization of the covariant derivative of first jets.** At a point `x` of `U`, a
-continuous linear map `J¹Vₓ → Hom(TₓM, Vₓ)` is `TauCeti.FirstJetBundle.covariantDerivative`
-exactly when it sends the first jet of every section `s` differentiable at `x` to `∇s(x)`: every
-first jet is the first jet of such a section. -/
+/-- *Characterization of the covariant derivative of first jets.* At a point {lean}`x` of {lean}`U`,
+a continuous linear map $`J^1V_x \to \operatorname{Hom}(T_xM, V_x)` is
+{name}`TauCeti.FirstJetBundle.covariantDerivative` exactly when it sends the first jet of every
+section $`s` differentiable at {lean}`x` to $`\nabla s(x)`: every first jet is the first jet of such
+a section. -/
 theorem eq_covariantDerivative_iff (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     {K : FirstJetBundle I F V x →L[𝕜] TangentSpace I x →L[𝕜] V x} :
     K = covariantDerivative hcov x ↔
@@ -249,8 +261,8 @@ theorem eq_covariantDerivative_iff (hcov : IsCovariantDerivativeOn F cov U) (hx 
 /-! ### Changing the covariant derivative -/
 
 omit [IsManifold I 1 M] in
-/-- The Christoffel form at `x` is affine in the covariant derivative: adding an
-endomorphism-valued one-form `A` adds `A x`. -/
+/-- The Christoffel form at {lean}`x` is affine in the covariant derivative: adding an
+endomorphism-valued one-form {lean}`A` adds {lean}`A x`. -/
 private theorem christoffelAt_add_one_form (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     (A : Π x : M, V x →L[𝕜] TangentSpace I x →L[𝕜] V x) (v : V x) :
     christoffelAt (hcov.add_one_form A) x v = christoffelAt hcov x v + A x v := by
@@ -259,8 +271,8 @@ private theorem christoffelAt_add_one_form (hcov : IsCovariantDerivativeOn F cov
     christoffelAt_apply hcov hx hσ]
   abel
 
-/-- **Changing the splitting by a one-form**: adding an endomorphism-valued one-form `A` to the
-covariant derivative adds `A x` applied to the value of the jet. -/
+/-- *Changing the splitting by a one-form*: adding an endomorphism-valued one-form {lean}`A` to the
+covariant derivative adds {lean}`A x` applied to the value of the jet. -/
 theorem covariantDerivative_add_one_form (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     (A : Π x : M, V x →L[𝕜] TangentSpace I x →L[𝕜] V x) (j : FirstJetBundle I F V x) :
     covariantDerivative (hcov.add_one_form A) x j =
@@ -269,7 +281,7 @@ theorem covariantDerivative_add_one_form (hcov : IsCovariantDerivativeOn F cov U
     christoffelAt_add_one_form hcov hx]
   abel
 
-/-- **The splittings of two covariant derivatives differ by their difference tensor** applied to
+/-- *The splittings of two covariant derivatives differ by their difference tensor* applied to
 the value of the jet. -/
 theorem covariantDerivative_sub_covariantDerivative {cov' : (Π x : M, V x) →
     (Π x : M, TangentSpace I x →L[𝕜] V x)} (hcov : IsCovariantDerivativeOn F cov U)
@@ -286,8 +298,8 @@ theorem covariantDerivative_sub_covariantDerivative {cov' : (Π x : M, V x) →
 /-! ### The horizontal lift and the splitting isomorphism -/
 
 variable (I F) in
-/-- The jet with value `v` and derivative coordinate zero in the chart and trivialization at `x`;
-it depends on these choices, and the horizontal lift corrects it. -/
+/-- The jet with value $`v` and derivative coordinate zero in the chart and trivialization at
+{lean}`x`; it depends on these choices, and the horizontal lift corrects it. -/
 private def flatLift (x : M) : V x →L[𝕜] FirstJetBundle I F V x :=
   ContinuousLinearMap.inl 𝕜 F (E →L[𝕜] F) ∘L (trivializationAt F V x).continuousLinearMapAt 𝕜 x
 
@@ -305,10 +317,10 @@ private theorem value_flatLift (v : V x) : value I F x (flatLift I F x v) = v :=
   rw [flatLift_apply, (trivializationAt F V x).continuousLinearMapAt_apply_of_mem (R := 𝕜) hx]
   exact (value_apply I F x _).trans (Trivialization.symm_apply_apply_mk _ hx v)
 
-/-- The **horizontal lift** `Vₓ → J¹Vₓ` of a covariant derivative over a set: the jet with value
-`v` and covariant derivative zero. It is the right inverse of the projection `J¹Vₓ → Vₓ` that
-corresponds to the splitting `TauCeti.FirstJetBundle.covariantDerivative`; like that splitting, it
-only reflects `∇` when `x ∈ U`. -/
+/-- The *horizontal lift* $`V_x \to J^1V_x` of a covariant derivative over a set: the jet with value
+$`v` and covariant derivative zero. It is the right inverse of the projection $`J^1V_x \to V_x` that
+corresponds to the splitting {name}`TauCeti.FirstJetBundle.covariantDerivative`; like that
+splitting, it only reflects $`\nabla` when $`x \in U`. -/
 def horizontalLift (hcov : IsCovariantDerivativeOn F cov U) (x : M) :
     V x →L[𝕜] FirstJetBundle I F V x :=
   flatLift I F x - ofDeriv I F x ∘L covariantDerivative hcov x ∘L flatLift I F x
@@ -318,25 +330,25 @@ private theorem horizontalLift_eq_flatLift_sub (hcov : IsCovariantDerivativeOn F
       flatLift I F x v - ofDeriv I F x (covariantDerivative hcov x (flatLift I F x v)) :=
   (rfl)
 
-/-- The horizontal lift of `v` has value `v`. -/
+/-- The horizontal lift of {lean}`v` has value {lean}`v`. -/
 @[simp]
 theorem value_horizontalLift (hcov : IsCovariantDerivativeOn F cov U) (v : V x) :
     value I F x (horizontalLift hcov x v) = v := by
   rw [horizontalLift_eq_flatLift_sub, map_sub, value_ofDeriv, sub_zero, value_flatLift]
 
-/-- The horizontal lift is a right inverse of the projection `J¹Vₓ → Vₓ`. -/
+/-- The horizontal lift is a right inverse of the projection $`J^1V_x \to V_x`. -/
 @[simp]
 theorem value_comp_horizontalLift (hcov : IsCovariantDerivativeOn F cov U) :
     value I F x ∘L horizontalLift hcov x = ContinuousLinearMap.id 𝕜 (V x) :=
   ContinuousLinearMap.ext (value_horizontalLift hcov)
 
-/-- The horizontal lift of `v` has covariant derivative zero. -/
+/-- The horizontal lift of {lean}`v` has covariant derivative zero. -/
 @[simp]
 theorem covariantDerivative_horizontalLift (hcov : IsCovariantDerivativeOn F cov U) (v : V x) :
     covariantDerivative hcov x (horizontalLift hcov x v) = 0 := by
   rw [horizontalLift_eq_flatLift_sub, map_sub, covariantDerivative_ofDeriv, sub_self]
 
-/-- **The splitting decomposition of a first jet**: every first jet is the horizontal lift of its
+/-- *The splitting decomposition of a first jet*: every first jet is the horizontal lift of its
 value plus the jet of its covariant derivative. -/
 theorem horizontalLift_value_add_ofDeriv_covariantDerivative
     (hcov : IsCovariantDerivativeOn F cov U) (j : FirstJetBundle I F V x) :
@@ -359,25 +371,25 @@ theorem covariantDerivative_comp_horizontalLift (hcov : IsCovariantDerivativeOn 
     covariantDerivative hcov x ∘L horizontalLift hcov x = 0 :=
   ContinuousLinearMap.ext (covariantDerivative_horizontalLift hcov)
 
-/-- A first jet is the horizontal lift of `v` exactly when it has value `v` and covariant
-derivative zero. -/
+/-- A first jet is the horizontal lift of {lean}`v` exactly when it has value {lean}`v` and
+covariant derivative zero. -/
 theorem eq_horizontalLift_iff (hcov : IsCovariantDerivativeOn F cov U)
     {j : FirstJetBundle I F V x} {v : V x} :
     j = horizontalLift hcov x v ↔ value I F x j = v ∧ covariantDerivative hcov x j = 0 := by
   refine ⟨by rintro rfl; simp, fun ⟨hv, hK⟩ ↦ ?_⟩
   rw [← horizontalLift_value_add_ofDeriv_covariantDerivative hcov j, hv, hK, map_zero, add_zero]
 
-/-- The value coordinate of the horizontal lift of `v` in the trivialization `e` at `x` is
-`e v`. -/
+/-- The value coordinate of the horizontal lift of {lean}`v` in the trivialization $`e` at {lean}`x`
+is $`e(v)`. -/
 @[simp]
 theorem horizontalLift_fst (hcov : IsCovariantDerivativeOn F cov U) (v : V x) :
     (horizontalLift hcov x v).1 = (trivializationAt F V x).continuousLinearMapAt 𝕜 x v := by
   rw [horizontalLift_eq_flatLift_sub, fst_sub, ofDeriv_fst, sub_zero, flatLift_apply]
 
-/-- **The horizontal lift in coordinates.** At a point `x` of `U`, in the trivialization `e` at
-`x`, the horizontal lift of `v` has value coordinate `e v`, and its derivative coordinate is minus
-the covariant derivative at `x`, read in `e`, of the section `y ↦ e.symm y (e v)` with constant
-coordinates `e v`. -/
+/-- *The horizontal lift in coordinates.* At a point {lean}`x` of {lean}`U`, in the trivialization
+$`e` at {lean}`x`, the horizontal lift of {lean}`v` has value coordinate $`e(v)`, and its derivative
+coordinate is minus the covariant derivative at {lean}`x`, read in $`e`, of the section
+$`y \mapsto e^{-1}(y, e(v))` with constant coordinates $`e(v)`. -/
 theorem horizontalLift_apply (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U) (v : V x) :
     horizontalLift hcov x v =
       (((trivializationAt F V x).continuousLinearMapAt 𝕜 x v,
@@ -396,9 +408,9 @@ theorem horizontalLift_apply (hcov : IsCovariantDerivativeOn F cov U) (hx : x �
       neg_apply, map_neg, zero_apply]
     rw [(trivializationAt F V x).symmL_continuousLinearMapAt (R := 𝕜) hxe, neg_add_cancel]
 
-/-- At a point `x` of `U`, the derivative coordinate of the horizontal lift of `v` in the
-trivialization `e` at `x` is minus the covariant derivative at `x`, read in `e`, of the section
-with constant coordinates `e v`. -/
+/-- At a point {lean}`x` of {lean}`U`, the derivative coordinate of the horizontal lift of {lean}`v`
+in the trivialization $`e` at {lean}`x` is minus the covariant derivative at {lean}`x`, read in
+$`e`, of the section with constant coordinates $`e(v)`. -/
 theorem horizontalLift_snd (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U) (v : V x) :
     (horizontalLift hcov x v).2 =
       -((trivializationAt F V x).continuousLinearMapAt 𝕜 x).comp
@@ -406,10 +418,10 @@ theorem horizontalLift_snd (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ 
           ((trivializationAt F V x).continuousLinearMapAt 𝕜 x v)) x) :=
   congrArg Prod.snd (horizontalLift_apply hcov hx v)
 
-/-- **The covariant derivative of a first jet against the horizontal lift.** In the trivialization
-`e` at `x`, the covariant derivative of a first jet `j` is the derivative coordinate of `j` minus
-that of the horizontal lift of its value, read back in `Vₓ`. Unlike
-`TauCeti.FirstJetBundle.covariantDerivative_apply`, this needs no hypothesis `x ∈ U`. -/
+/-- *The covariant derivative of a first jet against the horizontal lift.* In the trivialization
+$`e` at {lean}`x`, the covariant derivative of a first jet {lean}`j` is the derivative coordinate of
+{lean}`j` minus that of the horizontal lift of its value, read back in $`V_x`. Unlike
+{name}`TauCeti.FirstJetBundle.covariantDerivative_apply`, this needs no hypothesis $`x \in U`. -/
 theorem covariantDerivative_eq_symmL_comp_snd_sub (hcov : IsCovariantDerivativeOn F cov U)
     (j : FirstJetBundle I F V x) :
     covariantDerivative hcov x j =
@@ -423,8 +435,9 @@ theorem covariantDerivative_eq_symmL_comp_snd_sub (hcov : IsCovariantDerivativeO
   exact ((trivializationAt F V x).symmL_continuousLinearMapAt (R := 𝕜)
     (mem_baseSet_trivializationAt F V x) _).symm
 
-/-- **Changing the horizontal lift by a one-form**: adding an endomorphism-valued one-form `A` to
-the covariant derivative subtracts the jet of `A x v` from the horizontal lift of `v`. -/
+/-- *Changing the horizontal lift by a one-form*: adding an endomorphism-valued one-form {lean}`A`
+to the covariant derivative subtracts the jet of {lean}`A x v` from the horizontal lift of
+{lean}`v`. -/
 theorem horizontalLift_add_one_form (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     (A : Π x : M, V x →L[𝕜] TangentSpace I x →L[𝕜] V x) (v : V x) :
     horizontalLift (hcov.add_one_form A) x v = horizontalLift hcov x v - ofDeriv I F x (A x v) := by
@@ -434,9 +447,9 @@ theorem horizontalLift_add_one_form (hcov : IsCovariantDerivativeOn F cov U) (hx
       value_ofDeriv, sub_zero, covariantDerivative_horizontalLift, covariantDerivative_ofDeriv,
       zero_sub, neg_add_cancel]
 
-/-- **The horizontal lifts of two covariant derivatives differ by their difference tensor**: the
-difference of the horizontal lifts of `v` is minus the jet of the difference tensor applied to
-`v`. -/
+/-- *The horizontal lifts of two covariant derivatives differ by their difference tensor*: the
+difference of the horizontal lifts of {lean}`v` is minus the jet of the difference tensor applied to
+{lean}`v`. -/
 theorem horizontalLift_sub_horizontalLift {cov' : (Π x : M, V x) →
     (Π x : M, TangentSpace I x →L[𝕜] V x)} (hcov : IsCovariantDerivativeOn F cov U)
     (hcov' : IsCovariantDerivativeOn F cov' U) (hx : x ∈ U) (v : V x) :
@@ -450,7 +463,7 @@ theorem horizontalLift_sub_horizontalLift {cov' : (Π x : M, V x) →
   exact h.symm
 
 /-- The kernel of the covariant derivative of jets is the image of the horizontal lift: the
-splitting `J¹Vₓ = Vₓ ⊕ Hom(TₓM, Vₓ)` has these two summands. -/
+splitting $`J^1V_x = V_x \oplus \operatorname{Hom}(T_xM, V_x)` has these two summands. -/
 theorem ker_covariantDerivative (hcov : IsCovariantDerivativeOn F cov U) :
     LinearMap.ker (covariantDerivative hcov x).toLinearMap =
       LinearMap.range (horizontalLift hcov x).toLinearMap := by
@@ -462,10 +475,10 @@ theorem ker_covariantDerivative (hcov : IsCovariantDerivativeOn F cov U) :
   · rintro ⟨v, rfl⟩
     exact covariantDerivative_horizontalLift hcov v
 
-/-- **The splitting isomorphism of a covariant derivative**: a first jet is determined by its
-value and its covariant derivative, and every pair of a value and a homomorphism occurs, so
-`J¹Vₓ ≃ Vₓ × Hom(TₓM, Vₓ)`. As for `TauCeti.FirstJetBundle.covariantDerivative`, it only reflects
-`∇` when `x ∈ U`. -/
+/-- *The splitting isomorphism of a covariant derivative*: a first jet is determined by its value
+and its covariant derivative, and every pair of a value and a homomorphism occurs, so
+$`J^1V_x \simeq V_x \times \operatorname{Hom}(T_xM, V_x)`. As for
+{name}`TauCeti.FirstJetBundle.covariantDerivative`, it only reflects $`\nabla` when $`x \in U`. -/
 def connectionEquiv (hcov : IsCovariantDerivativeOn F cov U) (x : M) :
     FirstJetBundle I F V x ≃L[𝕜] V x × (TangentSpace I x →L[𝕜] V x) :=
   ContinuousLinearEquiv.ofContinuousLinearMap ((value I F x).prod (covariantDerivative hcov x))
@@ -492,15 +505,15 @@ theorem connectionEquiv_symm_apply (hcov : IsCovariantDerivativeOn F cov U)
     (connectionEquiv hcov x).symm p = horizontalLift hcov x p.1 + ofDeriv I F x p.2 :=
   (rfl)
 
-/-- The splitting isomorphism sends the first jet of a section differentiable at a point `x` of
-`U` to its value and its covariant derivative at `x`. -/
+/-- The splitting isomorphism sends the first jet of a section differentiable at a point {lean}`x`
+of {lean}`U` to its value and its covariant derivative at {lean}`x`. -/
 theorem connectionEquiv_jet (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     {s : Π x : M, V x} (hs : MDiffAt (T% s) x) :
     connectionEquiv hcov x (jet I F s x) = (s x, cov s x) := by
   rw [connectionEquiv_apply, value_jet, covariantDerivative_jet hcov hx hs]
 
-/-- At a point `x` of `U`, a section differentiable at `x` has first jet the horizontal lift of
-its value exactly when its covariant derivative at `x` vanishes. -/
+/-- At a point {lean}`x` of {lean}`U`, a section differentiable at {lean}`x` has first jet the
+horizontal lift of its value exactly when its covariant derivative at {lean}`x` vanishes. -/
 theorem jet_eq_horizontalLift_iff (hcov : IsCovariantDerivativeOn F cov U) (hx : x ∈ U)
     {s : Π x : M, V x} (hs : MDiffAt (T% s) x) :
     jet I F s x = horizontalLift hcov x (s x) ↔ cov s x = 0 := by
@@ -550,8 +563,8 @@ theorem covariantDerivative_trivial
   exact (Trivialization.symmL_apply (R := 𝕜) _ (mem_univ x) (j.2 w)).trans
     (Trivial.trivialization_symm_apply M F x (j.2 w))
 
-/-- On a trivial bundle, the horizontal lift of the canonical flat connection sends `v` to the
-first jet with value `v` and derivative zero. -/
+/-- On a trivial bundle, the horizontal lift of the canonical flat connection sends {lean}`v` to the
+first jet with value {lean}`v` and derivative zero. -/
 theorem horizontalLift_trivial
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U) (v : Bundle.Trivial M F x) :
@@ -581,8 +594,8 @@ theorem connectionEquiv_trivial_symm_apply
 
 -- `j.2` is typed by `E →L[𝕜] F`; ascribing `Prod.snd j` retypes it by the synonym
 -- `TangentSpace I x →L[𝕜] Trivial M F x` of `A x j.1`, so that the two can be added.
-/-- On a trivial bundle, the covariant derivative of first jets induced by the connection `d + A`
-sends a first jet `(v, B)` to `B + A v`. -/
+/-- On a trivial bundle, the covariant derivative of first jets induced by the connection $`d + A`
+sends a first jet $`(v, B)` to $`B + A(v)`. -/
 theorem covariantDerivative_add_one_form_trivial
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U)
@@ -592,8 +605,8 @@ theorem covariantDerivative_add_one_form_trivial
       (Prod.snd j : TangentSpace I x →L[𝕜] Bundle.Trivial M F x) + A x j.1 := by
   rw [covariantDerivative_add_one_form hcov hx, covariantDerivative_trivial hcov hx, value_trivial]
 
-/-- On a trivial bundle, the horizontal lift of the connection `d + A` sends `v` to the first jet
-with value `v` and derivative `-A v`. -/
+/-- On a trivial bundle, the horizontal lift of the connection $`d + A` sends {lean}`v` to the first
+jet with value {lean}`v` and derivative $`-A(v)`. -/
 theorem horizontalLift_add_one_form_trivial
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U)
@@ -604,8 +617,8 @@ theorem horizontalLift_add_one_form_trivial
   rw [horizontalLift_add_one_form hcov hx, horizontalLift_trivial hcov hx, ofDeriv_trivial]
   exact Prod.ext (sub_zero v) (zero_sub _)
 
-/-- On a trivial bundle, the splitting isomorphism of the connection `d + A` sends a first jet
-`(v, B)` to `(v, B + A v)`. -/
+/-- On a trivial bundle, the splitting isomorphism of the connection $`d + A` sends a first jet
+$`(v, B)` to $`(v, B + A(v))`. -/
 theorem connectionEquiv_add_one_form_trivial_apply
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U)
@@ -616,7 +629,7 @@ theorem connectionEquiv_add_one_form_trivial_apply
   rw [connectionEquiv_apply, covariantDerivative_add_one_form_trivial hcov hx, value_trivial]
 
 /-- On a trivial bundle, the splitting isomorphism of the canonical flat connection decomposes the
-first jet of a section `σ` as its value and its derivative. -/
+first jet of a section {lean}`σ` as its value and its derivative. -/
 theorem connectionEquiv_trivial_jet
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U) (σ : M → F) :
@@ -624,8 +637,8 @@ theorem connectionEquiv_trivial_jet
   rw [connectionEquiv_apply, value_jet, covariantDerivative_trivial hcov hx,
     jet_trivial_snd_eq_mvfderiv]
 
-/-- On a trivial bundle, the splitting isomorphism of the connection `d + A` decomposes the first
-jet of a section `σ` as its value and `dσ + A σ`. -/
+/-- On a trivial bundle, the splitting isomorphism of the connection $`d + A` decomposes the first
+jet of a section {lean}`σ` as its value and $`d\sigma + A(\sigma)`. -/
 theorem connectionEquiv_add_one_form_trivial_jet
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U)
@@ -637,15 +650,15 @@ theorem connectionEquiv_add_one_form_trivial_jet
     covariantDerivative_trivial hcov hx, jet_trivial_snd_eq_mvfderiv]
 
 /-- On a trivial bundle, the splitting isomorphism of the canonical flat connection decomposes the
-first jet of a constant section `v` as `(v, 0)`. -/
+first jet of a constant section {lean}`v` as $`(v, 0)`. -/
 theorem connectionEquiv_trivial_jet_const
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U) (v : F) :
     connectionEquiv hcov x (jet I F (fun _ ↦ v : Π y, Bundle.Trivial M F y) x) = (v, 0) := by
   rw [connectionEquiv_trivial_jet hcov hx, mvfderiv_const]
 
-/-- On a trivial bundle, the splitting isomorphism of the connection `d + A` decomposes the first
-jet of a constant section `v` as `(v, A v)`. -/
+/-- On a trivial bundle, the splitting isomorphism of the connection $`d + A` decomposes the first
+jet of a constant section {lean}`v` as $`(v, A(v))`. -/
 theorem connectionEquiv_add_one_form_trivial_jet_const
     (hcov : IsCovariantDerivativeOn F (CovariantDerivative.trivial (I := I) (M := M) F) U)
     (hx : x ∈ U)

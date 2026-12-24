@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalSobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.Local.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Embeddings of locally `H^{s,p}` functionals on bundle tests
+# Embeddings of locally $`H^{s,p}` functionals on bundle tests
 
-Let `M` be a manifold modelled on a finite-dimensional real inner product space `E` of dimension
-`n`. This file carries the local embeddings of
-`TauCeti/Analysis/Sobolev/BesselPotential/Local/Embedding.lean` over to the local `H^{s,p}`
-regularity of functionals on bundle tests (`TauCeti.BundleTest.IsLocallyMemSobolevAt`), chart by
-chart: `H^{s + δ,p}` near `x` gives `H^{s,q}` near `x` when `1 / q = 1 / p - δ / n`
-(`TauCeti.BundleTest.IsLocallyMemSobolevAt.of_add_of_inv_eq`), and for `1 < q ≤ p < ∞`, `H^{s,p}`
-near `x` gives `H^{s,q}` near `x` (`TauCeti.BundleTest.IsLocallyMemSobolevAt.of_le_exponent`).
+Let $`M` be a manifold modelled on a finite-dimensional real inner product space $`E` of dimension
+$`n`. This file carries the local embeddings of
+{module}`TauCeti.Analysis.Sobolev.BesselPotential.Local.Embedding` over to the local $`H^{s,p}`
+regularity of functionals on bundle tests ({name}`TauCeti.BundleTest.IsLocallyMemSobolevAt`), chart
+by chart: $`H^{s + \delta,p}` near $`x` gives $`H^{s,q}` near $`x` when
+$`1 / q = 1 / p - \delta / n`
+({forward}`TauCeti.BundleTest.IsLocallyMemSobolevAt.of_add_of_inv_eq`), and for
+$`1 < q \le p < \infty`, $`H^{s,p}` near $`x` gives $`H^{s,q}` near $`x`
+({forward}`TauCeti.BundleTest.IsLocallyMemSobolevAt.of_le_exponent`).
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.12 (Sobolev embeddings).
 -/
 
@@ -45,9 +50,9 @@ variable {E H M F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
   [ContMDiffVectorBundle ∞ F V I] [IsManifold I ∞ M]
   {T : BundleTest I F V →L_c[ℝ] ℝ} {x : M} {s : ℝ}
 
-/-- **Local Sobolev embedding on bundles.** If `1 / q = 1 / p - δ / n` with `δ > 0`, where `n` is
-the dimension of the model, a functional on bundle tests `H^{s + δ,p}` near `x` is `H^{s,q}` near
-`x`. -/
+/-- *Local Sobolev embedding on bundles.* If $`1 / q = 1 / p - \delta / n` with $`\delta > 0`, where
+$`n` is the dimension of the model, a functional on bundle tests $`H^{s + \delta,p}` near {lean}`x`
+is $`H^{s,q}` near {lean}`x`. -/
 theorem IsLocallyMemSobolevAt.of_add_of_inv_eq {δ : ℝ} (hδ : 0 < δ) {p q : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] [Fact (1 ≤ (q : ℝ≥0∞))] (hp : 1 < p)
     (hpq : (q : ℝ)⁻¹ = (p : ℝ)⁻¹ - δ / finrank ℝ E)
@@ -55,8 +60,9 @@ theorem IsLocallyMemSobolevAt.of_add_of_inv_eq {δ : ℝ} (hδ : 0 < δ) {p q : 
   isLocallyMemSobolevAt_def.2 <| (isLocallyMemSobolevAt_def.1 h).mono fun _ _ _ h ↦
     h.of_add_of_inv_eq hδ hp hpq
 
-/-- **Local `H^{s,p}` regularity on bundles decreases with the exponent.** For `1 < q ≤ p < ∞`, a
-functional on bundle tests `H^{s,p}` near `x` is `H^{s,q}` near `x`. -/
+/-- *Local $`H^{s,p}` regularity on bundles decreases with the exponent.* For
+$`1 < q \le p < \infty`, a functional on bundle tests $`H^{s,p}` near {lean}`x` is $`H^{s,q}` near
+{lean}`x`. -/
 theorem IsLocallyMemSobolevAt.of_le_exponent {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hq : 1 < q) (hp_top : p ≠ (∞ : ℝ≥0∞)) (hqp : q ≤ p) (h : IsLocallyMemSobolevAt s p T x) :
     IsLocallyMemSobolevAt s q T x :=

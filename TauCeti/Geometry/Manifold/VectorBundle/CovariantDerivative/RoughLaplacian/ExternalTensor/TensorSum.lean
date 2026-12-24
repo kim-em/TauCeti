@@ -11,70 +11,83 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLa
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.SobolevH1.ExternalTensor.Density
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rough Laplacian of an external tensor product is a tensor sum
 
-Let `M` and `N` be closed manifolds with smooth Riemannian metrics, give `M × N` the product
-metric, and let `∇¹` and `∇²` be smooth connections on vector bundles `V → M` and `W → N` with
-smooth fibre metrics. The rough Laplacians `Δ_V`, `Δ_W` and `Δ_{V ⊠ W}` of `∇¹`, `∇²` and of the
-external tensor product connection `∇¹ ⊠ ∇²` are self-adjoint operators on the `L²` spaces of
-sections (`CovariantDerivative.SobolevH1.roughLaplacian`). On smooth sections
-`∇*∇ (s ⊗ t) = (∇*∇ s) ⊗ t + s ⊗ (∇*∇ t)`
-(`CovariantDerivative.roughLaplacian_externalTensor_tmul`).
+Let $`M` and $`N` be closed manifolds with smooth Riemannian metrics, give $`M \times N` the product
+metric, and let $`\nabla^1` and $`\nabla^2` be smooth connections on vector bundles $`V \to M` and
+$`W \to N` with smooth fibre metrics. The rough Laplacians $`\Delta_V`, $`\Delta_W` and
+$`\Delta_{V \boxtimes W}` of $`\nabla^1`, $`\nabla^2` and of the external tensor product connection
+$`\nabla^1 \boxtimes \nabla^2` are self-adjoint operators on the $`L^2` spaces of sections
+({name}`CovariantDerivative.SobolevH1.roughLaplacian`). On smooth sections
+$`\nabla\cdot\nabla (s \otimes t) = (\nabla\cdot\nabla s) \otimes t + s \otimes (\nabla\cdot\nabla t)`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.ExternalTensor")}`CovariantDerivative.roughLaplacian_externalTensor_tmul`).
 This file proves the corresponding identity of self-adjoint operators,
 
-`Δ_{V ⊠ W} = Δ_V ⊗ 1 + 1 ⊗ Δ_W`,
+$`\Delta_{V \boxtimes W} = \Delta_V \otimes 1 + 1 \otimes \Delta_W`,
 
-with its natural domain, the intersection of the domains of `Δ_V ⊗ 1` and `1 ⊗ Δ_W`.
+with its natural domain, the intersection of the domains of $`\Delta_V \otimes 1` and
+$`1 \otimes \Delta_W`.
 
-* **The Leibniz rule.** If `f` lies in the domain of `Δ_V` and `g` in that of `Δ_W`, then the
-  section `f ⊗ g : (x, y) ↦ f x ⊗ g y` of `V ⊠ W` lies in the domain of `Δ_{V ⊠ W}`, and
-  `Δ_{V ⊠ W} (f ⊗ g) = Δ_V f ⊗ g + f ⊗ Δ_W g`
-  (`CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_externalTensor`). This is the weak
-  Leibniz rule `CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_inner` for the energy
-  forms.
-* **The eigenbasis.** Let `b` and `b'` be Hilbert bases of `L²(V)` and `L²(W)` of eigenvectors of
-  `Δ_V` and `Δ_W`, with eigenvalues `μ i` and `ν j`, as provided by
-  `CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul` for metric
-  connections. Through the unitary `U : L²(V) ⊗̂ L²(W) ≃ L²(V ⊠ W)` sending `s ⊗ t` to
-  `(x, y) ↦ s x ⊗ t y` (`TauCeti.LpSection.completedTensorProdEquiv`, transported to the
-  Riemannian volume of `M × N` along `TauCeti.riemannianVolume_prod`), they give the Hilbert basis
-  `B = U ∘ (b ⊗ b')` of `L²(V ⊠ W)`. By the Leibniz rule `B (i, j)` is an eigenvector of
-  `Δ_{V ⊠ W}` with eigenvalue `μ i + ν j`, and a self-adjoint operator with a Hilbert basis of
-  eigenvectors is the diagonal operator of its eigenvalues (`IsSelfAdjoint.eq_diagonalPMap`), so
-  `Δ_{V ⊠ W}` is the diagonal operator with coefficients `μ i + ν j` in `B`
-  (`CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap`).
-* **The tensor sum.** As for `HilbertBasis.gradedTensorSum`, the amplifications `Δ_V ⊗ 1` and
-  `1 ⊗ Δ_W` are represented by the diagonal operators with coefficients `μ i` and `ν j` in `B`.
-  Since the eigenvalues are nonnegative, the domain of the diagonal operator with coefficients
-  `μ i + ν j` is the intersection of their domains
-  (`HilbertBasis.diagonalPMap_add_diagonalPMap_of_nonneg`), which gives
-  `Δ_{V ⊠ W} = Δ_V ⊗ 1 + 1 ⊗ Δ_W` as partial linear maps, domains included
-  (`roughLaplacian_externalTensor_eq_diagonalPMap_add_diagonalPMap` in the namespace
-  `CovariantDerivative.SobolevH1`).
+* *The Leibniz rule.* If $`f` lies in the domain of $`\Delta_V` and $`g` in that of $`\Delta_W`,
+  then the section $`f \otimes g : (x, y) \mapsto f x \otimes g y` of $`V \boxtimes W` lies in the
+  domain of $`\Delta_{V \boxtimes W}`, and
+  $`\Delta_{V \boxtimes W} (f \otimes g) = \Delta_V f \otimes g + f \otimes \Delta_W g`
+  ({forward}`CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_externalTensor`). This is the
+  weak Leibniz rule {name}`CovariantDerivative.SobolevH1.energyForm_externalTensor_eq_inner` for the
+  energy forms.
+* *The eigenbasis.* Let $`b` and $`b'` be Hilbert bases of $`L^2(V)` and $`L^2(W)` of eigenvectors
+  of $`\Delta_V` and $`\Delta_W`, with eigenvalues $`\mu i` and $`\nu j`, as provided by
+  {name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Spectrum")}`CovariantDerivative.SobolevH1.exists_hilbertBasis_roughLaplacian_apply_eq_smul`
+  for metric connections. Through the unitary
+  $`U : L^2(V) \mathbin{\hat{\otimes}} L^2(W) \simeq L^2(V \boxtimes W)` sending $`s \otimes t` to
+  $`(x, y) \mapsto s x \otimes t y` ({name}`TauCeti.LpSection.completedTensorProdEquiv`, transported
+  to the Riemannian volume of $`M \times N` along {name}`TauCeti.riemannianVolume_prod`), they give
+  the Hilbert basis $`B = U \circ (b \otimes b')` of $`L^2(V \boxtimes W)`. By the Leibniz rule
+  $`B(i, j)` is an eigenvector of $`\Delta_{V \boxtimes W}` with eigenvalue $`\mu i + \nu j`, and a
+  self-adjoint operator with a Hilbert basis of eigenvectors is the diagonal operator of its
+  eigenvalues ({name}`IsSelfAdjoint.eq_diagonalPMap`), so $`\Delta_{V \boxtimes W}` is the diagonal
+  operator with coefficients $`\mu i + \nu j` in $`B`
+  ({forward}`CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap`).
+* *The tensor sum.* As for
+  {name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Basic")}`HilbertBasis.gradedTensorSum`,
+  the amplifications $`\Delta_V \otimes 1` and $`1 \otimes \Delta_W` are represented by the diagonal
+  operators with coefficients $`\mu i` and $`\nu j` in $`B`. Since the eigenvalues are nonnegative,
+  the domain of the diagonal operator with coefficients $`\mu i + \nu j` is the intersection of
+  their domains ({name}`HilbertBasis.diagonalPMap_add_diagonalPMap_of_nonneg`), which gives
+  $`\Delta_{V \boxtimes W} = \Delta_V \otimes 1 + 1 \otimes \Delta_W` as partial linear maps,
+  domains included
+  ({forward (full := CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap_add_diagonalPMap)}`roughLaplacian_externalTensor_eq_diagonalPMap_add_diagonalPMap`
+  in the namespace {name}`CovariantDerivative.SobolevH1`).
 
-In particular the vectors `B (i, j)` are eigenvectors of the shifted Laplacian `L = 1 + ∇*∇` of
-`V ⊠ W` with the eigenvalues `(μ i + 1) + (ν j + 1) - 1` of `L_V ⊗ 1 + 1 ⊗ L_W - 1`; the spectral
-truncations of `CovariantDerivative.SobolevH1.hasFiniteRange_projection_setOf_add_add_one_le` are
-the coordinate projections onto those with `μ i + ν j + 1 ≤ R²`. No metric compatibility of the
-connections is needed.
+In particular the vectors $`B(i, j)` are eigenvectors of the shifted Laplacian
+$`L = 1 + \nabla\cdot\nabla` of $`V \boxtimes W` with the eigenvalues
+$`(\mu i + 1) + (\nu j + 1) - 1` of $`L_V \otimes 1 + 1 \otimes L_W - 1`; the spectral truncations
+of
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Truncation")}`CovariantDerivative.SobolevH1.hasFiniteRange_projection_setOf_add_add_one_le`
+are the coordinate projections onto those with $`\mu i + \nu j + 1 \le R^2`. No metric compatibility
+of the connections is needed.
 
 ## Main results
 
-* `CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_externalTensor`: the Leibniz rule
-  `Δ (f ⊗ g) = Δ f ⊗ g + f ⊗ Δ g` for the `L²` realizations.
-* `CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap`: in the product of
-  eigenbases of the factors, `Δ_{V ⊠ W}` is diagonal with eigenvalues `μ i + ν j`.
-* `CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap_add_diagonalPMap`:
-  `Δ_{V ⊠ W} = Δ_V ⊗ 1 + 1 ⊗ Δ_W`.
+* {forward}`CovariantDerivative.SobolevH1.mem_graph_roughLaplacian_externalTensor`: the Leibniz rule
+  $`\Delta (f \otimes g) = \Delta f \otimes g + f \otimes \Delta g` for the $`L^2` realizations.
+* {forward}`CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap`: in the
+  product of eigenbases of the factors, $`\Delta_{V \boxtimes W}` is diagonal with eigenvalues
+  $`\mu i + \nu j`.
+* {forward}`CovariantDerivative.SobolevH1.roughLaplacian_externalTensor_eq_diagonalPMap_add_diagonalPMap`:
+  $`\Delta_{V \boxtimes W} = \Delta_V \otimes 1 + 1 \otimes \Delta_W`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VIII.10 (tensor products of unbounded operators and the operator
-  `A ⊗ 1 + 1 ⊗ B`).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+  $`A \otimes 1 + 1 \otimes B`).
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (the external product of elliptic operators).
 -/
 
@@ -116,22 +129,24 @@ variable [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [MeasurableSpace M] [
   [IsContinuousRiemannianBundle (ProjectiveTensor ℝ F G) (ExternalTensor ℝ V W)]
   [ContMDiffCovariantDerivative cov₁ ∞] [ContMDiffCovariantDerivative cov₂ ∞]
 
-/-- A smooth metric on the tangent bundle of `M` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`M` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTensorSumLeft :
     IsContinuousRiemannianBundle EM (fun x : M ↦ TangentSpace I x) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := I) (n := ∞)
     (F := EM) (V := fun x : M ↦ TangentSpace I x)
 
-/-- A smooth metric on the tangent bundle of `N` is continuous. -/
+/-- A smooth metric on the tangent bundle of {lean}`N` is continuous. -/
 local instance instIsContinuousRiemannianBundleTangentSpaceTensorSumRight :
     IsContinuousRiemannianBundle EN (fun y : N ↦ TangentSpace J y) :=
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle (IB := J) (n := ∞)
     (F := EN) (V := fun y : N ↦ TangentSpace J y)
 
-/-- **The Leibniz rule for the rough Laplacian of an external tensor product.** If `Δ_V f = f'`
-and `Δ_W g = g'` for the rough Laplacians of `∇¹` and `∇²`, then the section
-`f ⊗ g : (x, y) ↦ f x ⊗ g y` of `V ⊠ W` lies in the domain of the rough Laplacian of `∇¹ ⊠ ∇²`,
-with `Δ_{V ⊠ W} (f ⊗ g) = f' ⊗ g + f ⊗ g'`. -/
+/-- *The Leibniz rule for the rough Laplacian of an external tensor product.* If $`\Delta_V f = f'`
+and $`\Delta_W g = g'` for the rough Laplacians of $`\nabla^1` and $`\nabla^2`, then the section
+$`f \otimes g : (x, y) \mapsto f x \otimes g y` of $`V \boxtimes W` lies in the domain of the rough
+Laplacian of $`\nabla^1 \boxtimes \nabla^2`, with
+$`\Delta_{V \boxtimes W} (f \otimes g) = f' \otimes g + f \otimes g'`.
+-/
 theorem mem_graph_roughLaplacian_externalTensor {f f' : LpSection ℝ F V 2 (riemannianVolume I M)}
     {g g' : LpSection ℝ G W 2 (riemannianVolume J N)} (hf : (f, f') ∈ (roughLaplacian cov₁).graph)
     (hg : (g, g') ∈ (roughLaplacian cov₂).graph) :
@@ -147,11 +162,12 @@ theorem mem_graph_roughLaplacian_externalTensor {f f' : LpSection ℝ F V 2 (rie
 variable {ι κ : Type*} {b : HilbertBasis ι ℝ (LpSection ℝ F V 2 (riemannianVolume I M))}
   {b' : HilbertBasis κ ℝ (LpSection ℝ G W 2 (riemannianVolume J N))} {μ : ι → ℝ} {ν : κ → ℝ}
 
-/-- **The rough Laplacian of an external tensor product in a product eigenbasis.** Let `b` and `b'`
-be Hilbert bases of `L²(V)` and `L²(W)` of eigenvectors of the rough Laplacians of `∇¹` and `∇²`,
-with eigenvalues `μ i` and `ν j`. Then the rough Laplacian of `∇¹ ⊠ ∇²` is the diagonal operator
-with coefficients `μ i + ν j` in the Hilbert basis `B = U ∘ (b ⊗ b')` of `L²(V ⊠ W)`, whose
-vectors are the sections `(x, y) ↦ b i x ⊗ b' j y`. -/
+/-- *The rough Laplacian of an external tensor product in a product eigenbasis.* Let {lean}`b` and
+{lean}`b'` be Hilbert bases of $`L^2(V)` and $`L^2(W)` of eigenvectors of the rough Laplacians of
+$`\nabla^1` and $`\nabla^2`, with eigenvalues $`\mu i` and $`\nu j`. Then the rough Laplacian of
+$`\nabla^1 \boxtimes \nabla^2` is the diagonal operator with coefficients $`\mu i + \nu j` in the
+Hilbert basis $`B = U \circ (b \otimes b')` of $`L^2(V \boxtimes W)`, whose vectors are the sections
+$`(x, y) \mapsto b i x \otimes b' j y`. -/
 theorem roughLaplacian_externalTensor_eq_diagonalPMap
     (hb : ∀ i, ∃ hi : b i ∈ (roughLaplacian cov₁).domain, roughLaplacian cov₁ ⟨b i, hi⟩ = μ i • b i)
     (hb' : ∀ j, ∃ hj : b' j ∈ (roughLaplacian cov₂).domain,
@@ -174,12 +190,14 @@ theorem roughLaplacian_externalTensor_eq_diagonalPMap
     at h
   exact (LinearPMap.exists_apply_eq_iff_mem_graph _).2 h
 
-/-- **The rough Laplacian of an external tensor product is a tensor sum:**
-`Δ_{V ⊠ W} = Δ_V ⊗ 1 + 1 ⊗ Δ_W`. Let `b` and `b'` be Hilbert bases of `L²(V)` and `L²(W)` of
-eigenvectors of the rough Laplacians of `∇¹` and `∇²`, with eigenvalues `μ i` and `ν j`. In the
-Hilbert basis `B = U ∘ (b ⊗ b')` of `L²(V ⊠ W)`, represent the amplifications `Δ_V ⊗ 1` and
-`1 ⊗ Δ_W` by the diagonal operators with coefficients `μ i` and `ν j`. Then the rough Laplacian of
-`∇¹ ⊠ ∇²` is their sum, defined on the intersection of their domains. -/
+/-- *The rough Laplacian of an external tensor product is a tensor sum:*
+$`\Delta_{V \boxtimes W} = \Delta_V \otimes 1 + 1 \otimes \Delta_W`. Let {lean}`b` and {lean}`b'` be
+Hilbert bases of $`L^2(V)` and $`L^2(W)` of eigenvectors of the rough Laplacians of $`\nabla^1` and
+$`\nabla^2`, with eigenvalues $`\mu i` and $`\nu j`. In the Hilbert basis
+$`B = U \circ (b \otimes b')` of $`L^2(V \boxtimes W)`, represent the amplifications
+$`\Delta_V \otimes 1` and $`1 \otimes \Delta_W` by the diagonal operators with coefficients $`\mu i`
+and $`\nu j`. Then the rough Laplacian of $`\nabla^1 \boxtimes \nabla^2` is their sum, defined on
+the intersection of their domains. -/
 theorem roughLaplacian_externalTensor_eq_diagonalPMap_add_diagonalPMap
     (hb : ∀ i, ∃ hi : b i ∈ (roughLaplacian cov₁).domain, roughLaplacian cov₁ ⟨b i, hi⟩ = μ i • b i)
     (hb' : ∀ j, ∃ hj : b' j ∈ (roughLaplacian cov₂).domain,

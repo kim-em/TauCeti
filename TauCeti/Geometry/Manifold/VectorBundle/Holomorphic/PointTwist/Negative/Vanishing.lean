@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.PointTwist.Negative.Sections
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.Section.Vanishing
 
+set_option doc.verso true
+
 /-!
 # Vanishing conditions for negative twists
 

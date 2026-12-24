@@ -7,42 +7,48 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The image of a finite bundle atlas of a trivial bundle under an open surjection
 
-Let `A` be a finite bundle atlas of the trivial bundle `M × F` and `f : M → N` a continuous open
-surjection onto a Hausdorff space, such as a homeomorphism or a covering map. If the closure of the
-image under `f` of each chart domain of `A` lies in the source of the preferred chart of `N` at the
-image of its centre, the charts of `N` centred at the points `f (A.center i)` with domains
-`f '' A.dom i` form a finite bundle atlas `A.map f` of `N × F` (`TauCeti.FiniteBundleAtlas.map`),
-indexed by the charts of `A`; distinct charts of `A` lying over the same part of `N` give charts
-with the same domain. The reading of a function `s` on `N` in chart `i` of `A.map f` at `f x` is
-the reading of `s ∘ f` in chart `i` of `A` at `x` (`TauCeti.FiniteBundleAtlas.coord_map_chart`).
-On a compact Hausdorff manifold, every continuous map that is injective near each point, such as
-a local diffeomorphism, has atlases on the closures of whose chart domains it is injective, and
-whose images lie in preferred charts as required
-(`TauCeti.FiniteBundleAtlas.exists_closure_image_dom_subset_source_and_injOn`).
+Let $`A` be a finite bundle atlas of the trivial bundle $`M \times F` and $`f : M \to N` a
+continuous open surjection onto a Hausdorff space, such as a homeomorphism or a covering map. If the
+closure of the image under $`f` of each chart domain of $`A` lies in the source of the preferred
+chart of $`N` at the image of its centre, the charts of $`N` centred at the points
+$`f(\operatorname{center}_A(i))` with domains $`f(\operatorname{dom}_A(i))` form a finite bundle
+atlas $`\operatorname{map}(A, f)` of $`N \times F` ({forward}`TauCeti.FiniteBundleAtlas.map`),
+indexed by the charts of $`A`; distinct charts of $`A` lying over the same part of $`N` give charts
+with the same domain. The reading of a function $`s` on $`N` in chart $`i` of
+$`\operatorname{map}(A, f)` at $`f(x)` is the reading of $`s \circ f` in chart $`i` of $`A` at $`x`
+({forward}`TauCeti.FiniteBundleAtlas.coord_map_chart`). On a compact Hausdorff manifold, every
+continuous map that is injective near each point, such as a local diffeomorphism, has atlases on the
+closures of whose chart domains it is injective, and whose images lie in preferred charts as
+required ({forward}`TauCeti.FiniteBundleAtlas.exists_closure_image_dom_subset_source_and_injOn`).
 
-Pairs of atlases related in this way are what precomposition with a surjective local
-diffeomorphism needs on function spaces of sections built chartwise, such as Sobolev spaces
-(`TauCeti.SobolevSection.compLocalDiffeomorphL`): the chart readings of `s` and of `s ∘ f` are
-then related by the coordinate expressions of `f` alone.
+Pairs of atlases related in this way are what precomposition with a surjective local diffeomorphism
+needs on function spaces of sections built chartwise, such as Sobolev spaces
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.LocalDiffeomorph")}`TauCeti.SobolevSection.compLocalDiffeomorphL`):
+the chart readings of $`s` and of $`s \circ f` are then related by the coordinate expressions of
+$`f` alone.
 
 ## Main definitions
 
-* `TauCeti.FiniteBundleAtlas.map`: the image of a finite bundle atlas of a trivial bundle under a
-  continuous open surjection, when it is one.
-* `TauCeti.FiniteBundleAtlas.mapLocalDiffeomorph`, `TauCeti.FiniteBundleAtlas.mapDiffeomorph`: the
-  same for a surjective local diffeomorphism and for a diffeomorphism.
+* {forward}`TauCeti.FiniteBundleAtlas.map`: the image of a finite bundle atlas of a trivial bundle
+  under a continuous open surjection, when it is one.
+* {forward}`TauCeti.FiniteBundleAtlas.mapLocalDiffeomorph`,
+  {forward}`TauCeti.FiniteBundleAtlas.mapDiffeomorph`: the same for a surjective local
+  diffeomorphism and for a diffeomorphism.
 
 ## Main results
 
-* `TauCeti.FiniteBundleAtlas.coord_map_chart`: readings in the image atlas.
-* `TauCeti.FiniteBundleAtlas.closure_image_subset_source_map`: the closure of each chart image of
-  an atlas lies in the domain of the coordinate expression of a diffeomorphism.
-* `TauCeti.FiniteBundleAtlas.exists_closure_image_dom_subset_source_and_injOn`: existence of
-  atlases with an image atlas, on whose chart domains the map is injective.
+* {forward}`TauCeti.FiniteBundleAtlas.coord_map_chart`: readings in the image atlas.
+* {forward}`TauCeti.FiniteBundleAtlas.closure_image_subset_source_map`: the closure of each chart
+  image of an atlas lies in the domain of the coordinate expression of a diffeomorphism.
+* {forward}`TauCeti.FiniteBundleAtlas.exists_closure_image_dom_subset_source_and_injOn`: existence
+  of atlases with an image atlas, on whose chart domains the map is injective.
 -/
 
 public section
@@ -68,13 +74,14 @@ variable [T2Space N] (A : FiniteBundleAtlas E M F (Trivial M F)) (f : M → N)
   (hfc : Continuous f) (hfo : IsOpenMap f) (hfs : Function.Surjective f)
   (hf : ∀ i, closure (f '' A.dom i) ⊆ (chartAt E (f (A.center i))).source)
 
-/-- **The image of a finite bundle atlas under an open surjection.** For a finite bundle atlas `A`
-of the trivial bundle `M × F` and a continuous open surjection `f : M → N` onto a Hausdorff space,
-such that the closure of the image of each chart domain lies in the source of the preferred chart
-at the image of its centre, the charts centred at the points `f (A.center i)` with domains
-`f '' A.dom i` form a finite bundle atlas of `N × F`. For a covering map, such as a finite cover
-of a torus, distinct charts of `A` may have the same image domain. Its body is exposed so that its
-charts are indexed by `Fin A.n` itself. -/
+/-- *The image of a finite bundle atlas under an open surjection.* For a finite bundle atlas
+{lean}`A` of the trivial bundle $`M \times F` and a continuous open surjection $`f : M \to N` onto a
+Hausdorff space, such that the closure of the image of each chart domain lies in the source of the
+preferred chart at the image of its centre, the charts centred at the points
+$`f(\operatorname{center}_A(i))` with domains $`f(\operatorname{dom}_A(i))` form a finite bundle
+atlas of $`N \times F`. For a covering map, such as a finite cover of a torus, distinct charts of
+{lean}`A` may have the same image domain. Its body is exposed so that its charts are indexed by
+{lean}`Fin A.n` itself. -/
 @[expose] def map : FiniteBundleAtlas E N F (Trivial N F) where
   n := A.n
   center i := f (A.center i)
@@ -99,8 +106,9 @@ theorem map_center (i : Fin A.n) : (A.map f hfc hfo hfs hf).center i = f (A.cent
 theorem map_dom (i : Fin A.n) : (A.map f hfc hfo hfs hf).dom i = f '' A.dom i :=
   (rfl)
 
-/-- The reading in chart `i` of `A.map f` of a function `s` on `N`, at the image of a point of the
-domain of chart `i` of `A`, is the reading in chart `i` of `A` of its composite with `f`. -/
+/-- The reading in chart {lean}`i` of {lean}`A.map f` of a function {lean}`s` on {lean}`N`, at the
+image of a point of the domain of chart {lean}`i` of {lean}`A`, is the reading in chart {lean}`i` of
+{lean}`A` of its composite with {lean}`f`. -/
 theorem coord_map_chart (s : N → F) {i : Fin A.n} {x : M} (hx : x ∈ A.dom i) :
     (A.map f hfc hfo hfs hf).coord i s ((A.map f hfc hfo hfs hf).chart i (f x)) =
       A.coord i (s ∘ f) (A.chart i x) := by
@@ -114,23 +122,23 @@ section LocalDiffeomorph
 
 variable [NormedSpace ℝ E] [T2Space N] (A : FiniteBundleAtlas E M F (Trivial M F))
 
-/-- The image atlas `A.map f` (`TauCeti.FiniteBundleAtlas.map`) of `A` under a smooth surjective
-local diffeomorphism `f`, which is continuous and open. -/
+/-- The image atlas {lean}`A.map f` ({name}`TauCeti.FiniteBundleAtlas.map`) of {lean}`A` under a
+smooth surjective local diffeomorphism {lean}`f`, which is continuous and open. -/
 abbrev mapLocalDiffeomorph {f : M → N} (hf : IsLocalDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ f)
     (hfs : Function.Surjective f)
     (hA : ∀ i, closure (f '' A.dom i) ⊆ (chartAt E (f (A.center i))).source) :
     FiniteBundleAtlas E N F (Trivial N F) :=
   A.map f hf.contMDiff.continuous hf.isOpenMap hfs hA
 
-/-- The image atlas `A.map φ` (`TauCeti.FiniteBundleAtlas.map`) of `A` under a smooth
-diffeomorphism `φ`, which is a surjective local diffeomorphism. -/
+/-- The image atlas {lean}`A.map φ` ({name}`TauCeti.FiniteBundleAtlas.map`) of {lean}`A` under a
+smooth diffeomorphism {lean}`φ`, which is a surjective local diffeomorphism. -/
 abbrev mapDiffeomorph (φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ N)
     (hφ : ∀ i, closure (φ '' A.dom i) ⊆ (chartAt E (φ (A.center i))).source) :
     FiniteBundleAtlas E N F (Trivial N F) :=
   A.mapLocalDiffeomorph φ.isLocalDiffeomorph φ.surjective hφ
 
-/-- The closure of the image of chart `i` of `A` lies in the domain of the coordinate expression
-of `φ` from chart `i` of `A` to chart `i` of its image atlas. -/
+/-- The closure of the image of chart {lean}`i` of {lean}`A` lies in the domain of the coordinate
+expression of {lean}`φ` from chart {lean}`i` of {lean}`A` to chart {lean}`i` of its image atlas. -/
 theorem closure_image_subset_source_map (φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ N)
     (hφ : ∀ i, closure (φ '' A.dom i) ⊆ (chartAt E (φ (A.center i))).source) (i : Fin A.n) :
     closure (A.image i : Set E) ⊆ ((A.chart i).symm ≫ₕ φ.toHomeomorph.transOpenPartialHomeomorph
@@ -145,13 +153,13 @@ theorem closure_image_subset_source_map (φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ,
 
 end LocalDiffeomorph
 
-/-- **Atlases with an image atlas under a locally injective map.** On a compact Hausdorff manifold
-`M`, for every continuous map `f : M → N` to a Hausdorff space that is injective near each point,
-such as a local diffeomorphism, there is a finite bundle atlas
-of `M × F` such that `f` is injective on the closure of each chart domain, and the closure of the
-image of each chart domain lies in the source of the preferred chart of `N` at the image of its
-centre. When `f` is moreover open and surjective, the images of its charts form the atlas
-`TauCeti.FiniteBundleAtlas.map`. -/
+/-- *Atlases with an image atlas under a locally injective map.* On a compact Hausdorff manifold
+{lean}`M`, for every continuous map $`f : M \to N` to a Hausdorff space that is injective near each
+point, such as a local diffeomorphism, there is a finite bundle atlas of $`M \times F` such that
+{lean}`f` is injective on the closure of each chart domain, and the closure of the image of each
+chart domain lies in the source of the preferred chart of {lean}`N` at the image of its centre. When
+{lean}`f` is moreover open and surjective, the images of its charts form the atlas
+{name}`TauCeti.FiniteBundleAtlas.map`. -/
 theorem exists_closure_image_dom_subset_source_and_injOn [CompactSpace M]
     [T2Space M] [T2Space N] {f : M → N} (hfc : Continuous f) (hfi : IsLocallyInjective f) :
     ∃ A : FiniteBundleAtlas E M F (Trivial M F), ∀ i,

@@ -12,44 +12,50 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Riesz
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of covectors on a Riemannian manifold
 
-A Riemannian metric `g` on a finite-dimensional manifold `M` induces a norm on each cotangent
-space `T*ₓM`: the operator norm of a covector `p` for the norm of `g` on `TₓM`, which is the norm
-of its Riesz dual, `‖p‖² = p(p♯)`. This file studies the function `z ↦ ‖z.2‖` on the total space
-of the cotangent bundle `T*M = TauCeti.CotangentBundle I M`.
+A Riemannian metric $`g` on a finite-dimensional manifold $`M` induces a norm on each cotangent
+space $`T^*_xM`: the operator norm of a covector $`p` for the norm of $`g` on $`T_xM`, which is the
+norm of its Riesz dual, $`\|p\|^2 = p(p^\sharp)`. This file studies the function
+$`z \mapsto \|z_2\|` on the total space of the cotangent bundle $`T^*M`, that is
+{name}`TauCeti.CotangentBundle` of $`I` and $`M`.
 
-In the chart-local frame `(eᵢ)` of `TM` at a point, `‖p‖² = Σᵢⱼ gⁱʲ p(eᵢ) p(eⱼ)`, where `gⁱʲ` is
-the inverse Gram matrix of the frame. The components `p(eᵢ)` are the bundle coordinates of `p`,
-so this formula shows that `z ↦ ‖z.2‖²` is `C^n` on `T*M` when `g` is
-(`TauCeti.CotangentBundle.contMDiff_norm_snd_sq`). Consequently the norm itself is continuous, and
-`C^n` away from the zero section.
+In the chart-local frame $`(e_i)` of $`TM` at a point, $`\|p\|^2 = \sum_{i,j} g^{ij} p(e_i) p(e_j)`,
+where $`g^{ij}` is the inverse Gram matrix of the frame. The components $`p(e_i)` are the bundle
+coordinates of $`p`, so this formula shows that $`z \mapsto \|z_2\|^2` is $`C^n` on $`T\cdot M` when
+$`g` is ({forward}`TauCeti.CotangentBundle.contMDiff_norm_snd_sq`). Consequently the norm itself is
+continuous, and $`C^n` away from the zero section.
 
-Along the fibre ray `t ↦ t • z` the norm is `t ↦ |t| ‖z.2‖`, so its differential does not vanish
-off the zero section: every nonzero value is a regular value of `z ↦ ‖z.2‖`
-(`TauCeti.CotangentBundle.isRegularValue_norm_snd`). Its levels are the cosphere bundles of `g`,
-which are therefore smooth hypersurfaces of `T*M` when `M` has no boundary.
+Along the fibre ray $`t \mapsto t \cdot z` the norm is $`t \mapsto |t| \, \|z_2\|`, so its
+differential does not vanish off the zero section: every nonzero value is a regular value of
+$`z \mapsto \|z_2\|` ({forward}`TauCeti.CotangentBundle.isRegularValue_norm_snd`). Its levels are
+the cosphere bundles of $`g`, which are therefore smooth hypersurfaces of $`T\cdot M` when $`M` has
+no boundary.
 
 ## Main results
 
-* `TauCeti.CotangentBundle.contMDiff_norm_snd_sq`: the squared norm of covectors is as smooth as
-  the metric.
-* `TauCeti.CotangentBundle.continuous_norm_snd`: the norm of covectors is continuous on `T*M`.
-* `TauCeti.CotangentBundle.contMDiffAt_norm_snd`: it is as smooth as the metric off the zero
-  section.
-* `TauCeti.CotangentBundle.mfderiv_norm_snd_vectorBundleEulerField`: the differential of the norm
-  sends the Euler vector field `p ∂_p` to the norm.
-* `TauCeti.CotangentBundle.isRegularPoint_norm_snd` and
-  `TauCeti.CotangentBundle.isRegularValue_norm_snd`: every covector other than zero is a regular
-  point, and every nonzero value a regular value.
+* {forward}`TauCeti.CotangentBundle.contMDiff_norm_snd_sq`: the squared norm of covectors is as
+  smooth as the metric.
+* {forward}`TauCeti.CotangentBundle.continuous_norm_snd`: the norm of covectors is continuous on
+  $`T\cdot M`.
+* {forward}`TauCeti.CotangentBundle.contMDiffAt_norm_snd`: it is as smooth as the metric off the
+  zero section.
+* {forward}`TauCeti.CotangentBundle.mfderiv_norm_snd_vectorBundleEulerField`: the differential of
+  the norm sends the Euler vector field $`p \, \partial_p` to the norm.
+* {forward}`TauCeti.CotangentBundle.isRegularPoint_norm_snd` and
+  {forward}`TauCeti.CotangentBundle.isRegularValue_norm_snd`: every covector other than zero is a
+  regular point, and every nonzero value a regular value.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (unit cotangent bundles).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018),
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018),
   Chapter 2 (the metric on covectors).
 -/
 
@@ -68,8 +74,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The components of a covector in the chart-local frame at `a` are its bundle coordinates at
-`a`, evaluated on the basis of the model space. -/
+/-- The components of a covector in the chart-local frame at {lean}`a` are its bundle coordinates at
+{lean}`a`, evaluated on the basis of the model space. -/
 private theorem inCoordinates_apply_finBasis (a : M) (z : CotangentBundle I M)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousLinearMap.inCoordinates E (TangentSpace I) ℝ (Bundle.Trivial M ℝ) a z.proj a
@@ -82,9 +88,9 @@ private theorem inCoordinates_apply_finBasis (a : M) (z : CotangentBundle I M)
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
 omit [FiniteDimensional ℝ E] [IsManifold I 1 M] in
-/-- **Scaling a covector scales its norm.** This is `norm_smul` for the norm of covectors;
-instance search does not find `NormSMulClass` for covectors of the Riemannian fibre norm, so it is
-supplied from the `NormedSpace` instance. -/
+/-- *Scaling a covector scales its norm.* This is {name}`norm_smul` for the norm of covectors;
+instance search does not find {name}`NormSMulClass` for covectors of the Riemannian fibre norm, so
+it is supplied from the {name}`NormedSpace` instance. -/
 theorem norm_smul_snd (t : ℝ) (z : CotangentBundle I M) : ‖t • z.snd‖ = ‖t‖ * ‖z.snd‖ :=
   (NormedSpace.toNormSMulClass (𝕜 := ℝ) (E := TangentSpace I z.proj →L[ℝ] ℝ)).norm_smul t z.snd
 
@@ -93,8 +99,8 @@ section Smooth
 variable {n : ℕ∞ω} [IsManifold I (n + 1) M]
   [IsContMDiffRiemannianBundle I n E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The squared norm of covectors is smooth.** For a `C^n` Riemannian metric, the function
-`z ↦ ‖z.2‖²` on the cotangent bundle is `C^n`. -/
+/-- *The squared norm of covectors is smooth.* For a $`C^n` Riemannian metric, the function
+$`z \mapsto \|z_2\|^2` on the cotangent bundle is $`C^n`. -/
 theorem contMDiff_norm_snd_sq :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ) n
       (fun z : CotangentBundle I M ↦ ‖z.snd‖ ^ 2) := by
@@ -154,9 +160,10 @@ section Regular
 
 variable [IsManifold I 2 M] [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The norm of covectors along the Euler vector field.** At a covector `z` other than zero,
-the differential of `z ↦ ‖z.2‖` sends the Euler vector field `p ∂_p` to `‖z.2‖`: along the fibre
-ray `t ↦ t • z` the norm is `t ↦ |t| ‖z.2‖`. -/
+/-- *The norm of covectors along the Euler vector field.* At a covector {lean}`z` other than zero,
+the differential of $`z \mapsto \|z_2\|` sends the Euler vector field $`p \, \partial_p` to
+{lean}`‖z.2‖`: along the fibre ray $`t \mapsto t \cdot z` the norm is $`t \mapsto |t| \, \|z_2\|`.
+-/
 theorem mfderiv_norm_snd_vectorBundleEulerField {z : CotangentBundle I M} (hz : z.snd ≠ 0) :
     mfderiv (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ) (fun z : CotangentBundle I M ↦ ‖z.snd‖) z
       (vectorBundleEulerField I z) = ‖z.snd‖ := by
@@ -175,8 +182,8 @@ theorem mfderiv_norm_snd_vectorBundleEulerField {z : CotangentBundle I M} (hz : 
   -- `rw` here, since the derivative is typed as a map between tangent spaces of `ℝ`.
   exact one_smul ℝ _
 
-/-- **Covectors other than zero are regular points of the norm.** Every covector `z` with
-`z.2 ≠ 0` is a regular point of `z ↦ ‖z.2‖`. -/
+/-- *Covectors other than zero are regular points of the norm.* Every covector {lean}`z` with
+{lean}`z.2 ≠ 0` is a regular point of $`z \mapsto \|z_2\|`. -/
 theorem isRegularPoint_norm_snd {z : CotangentBundle I M} (hz : z.snd ≠ 0) :
     IsRegularPoint (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ)
       (fun z : CotangentBundle I M ↦ ‖z.snd‖) z := by
@@ -190,7 +197,7 @@ theorem isRegularPoint_norm_snd {z : CotangentBundle I M} (hz : z.snd ≠ 0) :
   rw [map_smul, mfderiv_norm_snd_vectorBundleEulerField hz]
   exact div_mul_cancel₀ _ ((norm_ne_zero_iff (a := z.snd)).2 hz)
 
-/-- **Every nonzero value is a regular value of the norm of covectors.** Its levels are the
+/-- *Every nonzero value is a regular value of the norm of covectors.* Its levels are the
 cosphere bundles of the metric. -/
 theorem isRegularValue_norm_snd {c : ℝ} (hc : c ≠ 0) :
     IsRegularValue (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) 𝓘(ℝ)

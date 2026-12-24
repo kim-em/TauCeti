@@ -12,57 +12,65 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Submersion
 import TauCeti.Geometry.Manifold.VectorBundle.TotalSpace.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prolongations of bundle morphisms preserve the Cartan form
 
-Let `Φ y : V y →L[𝕜] W y` be a family of fibre maps between two vector bundles over the same
-manifold `M`, differentiable as a section of `Hom(V, W)`. Its first-jet prolongation
-`J¹Φ` (`TauCeti.FirstJetBundle.map`) acts fibrewise on first jets, and so defines a map of total
-spaces `J¹V → J¹W` over the identity of `M` (`TauCeti.FirstJetBundle.totalSpaceMap`). This file
-shows that this map respects the canonical contact data of first-jet bundles: it pulls the
-`W`-valued Cartan form `θ_W` of `J¹W` back to the `V`-valued Cartan form `θ_V` of `J¹V`, followed
-by `Φ`,
+Let $`\Phi(y) : V(y) \to W(y)` (continuous $`\Bbbk`-linear) be a family of fibre maps between two
+vector bundles over the same manifold $`M`, differentiable as a section of
+$`\operatorname{Hom}(V, W)`. Its first-jet prolongation $`J^1\Phi`
+({name}`TauCeti.FirstJetBundle.map`) acts fibrewise on first jets, and so defines a map of total
+spaces $`J^1V \to J^1W` over the identity of $`M` ({name}`TauCeti.FirstJetBundle.totalSpaceMap`).
+This file shows that this map respects the canonical contact data of first-jet bundles: it pulls the
+$`W`-valued Cartan form $`\theta_W` of $`J^1W` back to the $`V`-valued Cartan form $`\theta_V` of
+$`J^1V`, followed by $`\Phi`,
 
-`θ_W (dJ¹Φ v) = Φₓ (θ_V v)` for `v ∈ T_j J¹V`, `j` a first jet over `x`
+$`\theta_W(dJ^1\Phi(v)) = \Phi_x(\theta_V(v))` for $`v \in T_j J^1V`, $`j` a first jet over $`x`
 
-(`TauCeti.FirstJetBundle.cartanForm_mfderiv_totalSpaceMap`). In the chart at `j`, with `φ` the
-local representative of `Φ`, the prolongation is `(q, z, A) ↦ (q, φ(q) z, φ(q) ∘ A + dφ(q)(·) z)`,
-so the value component of `dJ¹Φ (u, w, B)` is `dφ(u) z + φ w`, and
+({forward}`TauCeti.FirstJetBundle.cartanForm_mfderiv_totalSpaceMap`). In the chart at $`j`, with
+$`\varphi` the local representative of $`\Phi`, the prolongation is
+$`(q, z, A) \mapsto (q, \varphi(q)(z), \varphi(q) \circ A + d\varphi(q)(\cdot)(z))`, so the value
+component of $`dJ^1\Phi(u, w, B)` is $`d\varphi(u)(z) + \varphi(w)`, and
 
-`dφ(u) z + φ w - (φ ∘ A + dφ(·) z) u = φ (w - A u)`:
+$`d\varphi(u)(z) + \varphi(w) - (\varphi \circ A + d\varphi(\cdot)(z))(u) = \varphi(w - A(u))`:
 
-the derivative of `φ` drops out by the product rule, as for the coordinate changes of `J¹V`
-themselves (`TauCeti.FirstJetBundle.continuousLinearMapAt_cartanForm`).
+the derivative of $`\varphi` drops out by the product rule, as for the coordinate changes of $`J^1V`
+themselves ({name}`TauCeti.FirstJetBundle.continuousLinearMapAt_cartanForm`).
 
-Consequently `dJ¹Φ` maps the Cartan distribution of `J¹V` into that of `J¹W`, and when `Φₓ` is
-injective the Cartan hyperplane at `j` is exactly the preimage of the Cartan hyperplane at `J¹Φ j`
-(`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_totalSpaceMap`). Therefore the
+Consequently $`dJ^1\Phi` maps the Cartan distribution of $`J^1V` into that of $`J^1W`, and when
+$`\Phi_x` is injective the Cartan hyperplane at $`j` is exactly the preimage of the Cartan
+hyperplane at $`J^1\Phi j`
+({forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_totalSpaceMap`). Therefore the
 diffeomorphism of the total spaces of the first-jet bundles induced by a smooth bundle isomorphism
-`Φ : V ≃ W` (`TauCeti.FirstJetBundle.totalSpaceDiffeomorph`) carries the Cartan contact
-structure of `J¹V` onto that of `J¹W`
-(`TauCeti.FirstJetBundle.map_mfderiv_cartanDistribution_totalSpaceDiffeomorph`), and the induced
-map of contact lines `T J¹V / ξ_V ≅ V → W ≅ T J¹W / ξ_W` is `Φ` itself. For a real line bundle `L`
-these are the transition maps of the one-jet model `J¹L` of a neighbourhood of a Legendrian
-submanifold with contact line `L`: changing the trivialization of `L` by a nowhere vanishing
-function `g` acts on first jets by the prolongation of multiplication by `g`, which is a
-contactomorphism of the Cartan structures, and the canonical line-valued forms correspond through
-the induced line bundle map.
+$`\Phi : V \simeq W` ({name}`TauCeti.FirstJetBundle.totalSpaceDiffeomorph`) carries the Cartan
+contact structure of $`J^1V` onto that of $`J^1W`
+({forward}`TauCeti.FirstJetBundle.map_mfderiv_cartanDistribution_totalSpaceDiffeomorph`), and the
+induced map of contact lines $`T J^1V / \xi_V \cong V \to W \cong T J^1W / \xi_W` is $`\Phi` itself.
+For a real line bundle $`L` these are the transition maps of the one-jet model $`J^1L` of a
+neighbourhood of a Legendrian submanifold with contact line $`L`: changing the trivialization of
+$`L` by a nowhere vanishing function $`g` acts on first jets by the prolongation of multiplication
+by $`g`, which is a contactomorphism of the Cartan structures, and the canonical line-valued forms
+correspond through the induced line bundle map.
 
 ## Main results
 
-* `TauCeti.FirstJetBundle.cartanForm_mfderiv_totalSpaceMap`: `θ_W (dJ¹Φ v) = Φₓ (θ_V v)`.
-* `TauCeti.FirstJetBundle.mfderiv_totalSpaceMap_mem_cartanDistribution`,
-  `TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_totalSpaceMap`: the differential of
-  `J¹Φ` preserves the Cartan distributions, and reflects them where `Φ` is injective.
-* `TauCeti.FirstJetBundle.map_mfderiv_cartanDistribution_totalSpaceDiffeomorph`: a smooth bundle
-  isomorphism induces a contactomorphism of the Cartan structures.
+* {forward}`TauCeti.FirstJetBundle.cartanForm_mfderiv_totalSpaceMap`:
+  $`\theta_W(dJ^1\Phi(v)) = \Phi_x(\theta_V(v))`.
+* {forward}`TauCeti.FirstJetBundle.mfderiv_totalSpaceMap_mem_cartanDistribution`,
+  {forward}`TauCeti.FirstJetBundle.cartanDistribution_eq_comap_mfderiv_totalSpaceMap`: the
+  differential of $`J^1\Phi` preserves the Cartan distributions, and reflects them where $`\Phi` is
+  injective.
+* {forward}`TauCeti.FirstJetBundle.map_mfderiv_cartanDistribution_totalSpaceDiffeomorph`: a smooth
+  bundle isomorphism induces a contactomorphism of the Cartan structures.
 
 ## References
 
-* D. J. Saunders, *The Geometry of Jet Bundles*, London Math. Soc. Lecture Note Series 142,
+* D. J. Saunders, _The Geometry of Jet Bundles_, London Math. Soc. Lecture Note Series 142,
   Chapter 4 (first-order jet bundles and their contact structure).
-* I. Kolář, P. W. Michor and J. Slovák, *Natural Operations in Differential Geometry*,
+* I. Kolář, P. W. Michor and J. Slovák, _Natural Operations in Differential Geometry_,
   §§12.16–12.17.
 -/
 
@@ -94,9 +102,9 @@ variable [IsManifold I 1 M] [ContMDiffVectorBundle 1 F V I] [ContMDiffVectorBund
 
 variable {I F G}
 
-/-- Near a first jet `j` over `x`, the value coordinate of `J¹Φ` in the trivialization at `x` is
-the local representative `φ` of `Φ` at the chart coordinate of the base point, applied to the value
-coordinate in the trivialization at `x`. -/
+/-- Near a first jet {lean}`j` over $`x`, the value coordinate of $`J^1\Phi` in the trivialization
+at $`x` is the local representative $`\varphi` of {lean}`Φ` at the chart coordinate of the base
+point, applied to the value coordinate in the trivialization at $`x`. -/
 private theorem trivializationAt_totalSpaceMap_snd_fst_eventuallyEq {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hΦ : ∀ᶠ y in 𝓝 j.proj, MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -118,9 +126,10 @@ private theorem trivializationAt_totalSpaceMap_snd_fst_eventuallyEq {Φ : ∀ y,
   simpa only [snd_totalSpaceMap, proj_totalSpaceMap, ContinuousLinearMap.firstJetPullback_apply]
     using congrArg Prod.fst (coordChange_map hz.2.2 hz.1 hz.2.1 z.snd)
 
-/-- The local representative `φ` of a bundle morphism `Φ` at `x`, composed with the chart
-coordinate of the base point, has as derivative at a first jet over `x` the derivative of `φ`
-within `range I` on the base component, when `Φ` is differentiable at `x`. -/
+/-- The local representative $`\varphi` of a bundle morphism {lean}`Φ` at $`x`, composed with the
+chart coordinate of the base point, has as derivative at a first jet over $`x` the derivative of
+$`\varphi` within {lean}`range I` on the base component, when {lean}`Φ` is differentiable at $`x`.
+-/
 private theorem hasMFDerivAt_localRep_extChartAt_proj {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hΦ : MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -146,7 +155,7 @@ private theorem hasMFDerivAt_localRep_extChartAt_proj {Φ : ∀ y, V y →L[𝕜
   exact congrArg _ hv₁
 
 /-- The differential of a prolongation keeps the base component of a tangent vector, read in the
-charts at `j` and at `J¹Φ j`. -/
+charts at {lean}`j` and at $`J^1\Phi j`. -/
 theorem fst_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hT : MDifferentiableAt (I.prod 𝓘(𝕜, F × (E →L[𝕜] F))) (I.prod 𝓘(𝕜, G × (E →L[𝕜] G)))
@@ -158,10 +167,10 @@ theorem fst_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
     (Manifold.hasMFDerivAt_totalSpace_iff.1 hT.hasMFDerivAt).1.mfderiv).symm.trans
       (Bundle.mfderiv_proj_apply j v)
 
-/-- **The value component of the differential of a prolongation.** Read in the chart at a first jet
-`j` over `x` and in the chart at `J¹Φ j`, the value component of the differential of `J¹Φ` on a
-tangent vector `(u, w, B)` is `dφ(u) z + φ w`, where `φ` is the local representative of `Φ` at `x`
-and `z` the value coordinate of `j`. -/
+/-- *The value component of the differential of a prolongation.* Read in the chart at a first jet
+{lean}`j` over $`x` and in the chart at $`J^1\Phi j`, the value component of the differential of
+$`J^1\Phi` on a tangent vector $`(u, w, B)` is $`d\varphi(u)(z) + \varphi(w)`, where $`\varphi` is
+the local representative of {lean}`Φ` at $`x` and $`z` the value coordinate of {lean}`j`. -/
 theorem fst_snd_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hΦ : ∀ᶠ y in 𝓝 j.proj, MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -210,11 +219,12 @@ theorem fst_snd_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
         -- because the tangent space at `j` is a type synonym of the model space.
         rfl
 
-/-- **The Cartan form is natural under prolongations.** Let `Φ` be a family of fibre maps
-`Φ y : V y →L[𝕜] W y`, differentiable as a section of `Hom(V, W)` near the base point `x` of a
-first jet `j`, and suppose that its prolongation `J¹Φ` is differentiable at `j`. Then `J¹Φ` pulls
-the Cartan form of `J¹W` back to `Φₓ` composed with the Cartan form of `J¹V`:
-`θ_W(dJ¹Φ v) = Φₓ (θ_V v)`. -/
+/-- *The Cartan form is natural under prolongations.* Let {lean}`Φ` be a family of fibre maps
+$`\Phi(y) : V(y) \to W(y)` (continuous $`\Bbbk`-linear), differentiable as a section of
+$`\operatorname{Hom}(V, W)` near the base point $`x` of a first jet {lean}`j`, and suppose that its
+prolongation $`J^1\Phi` is differentiable at {lean}`j`. Then $`J^1\Phi` pulls the Cartan form of
+$`J^1W` back to $`\Phi_x` composed with the Cartan form of $`J^1V`:
+$`\theta_W(dJ^1\Phi(v)) = \Phi_x(\theta_V(v))`. -/
 theorem cartanForm_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hΦ : ∀ᶠ y in 𝓝 j.proj, MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -240,9 +250,9 @@ theorem cartanForm_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
     ((symm_localRep_extChartAt_apply Φ _).trans (congrArg (Φ j.proj)
       (Trivialization.symmL_apply _ (mem_baseSet_trivializationAt F V j.proj) _).symm))
 
-/-- **The differential of a prolongation preserves the Cartan distributions.** Under the
-hypotheses of `cartanForm_mfderiv_totalSpaceMap`, the differential of `J¹Φ` at `j` maps the Cartan
-hyperplane of `J¹V` at `j` into the Cartan hyperplane of `J¹W` at `J¹Φ j`. -/
+/-- *The differential of a prolongation preserves the Cartan distributions.* Under the hypotheses of
+{name}`cartanForm_mfderiv_totalSpaceMap`, the differential of $`J^1\Phi` at {lean}`j` maps the
+Cartan hyperplane of $`J^1V` at {lean}`j` into the Cartan hyperplane of $`J^1W` at $`J^1\Phi j`. -/
 theorem mfderiv_totalSpaceMap_mem_cartanDistribution {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hΦ : ∀ᶠ y in 𝓝 j.proj, MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -257,11 +267,11 @@ theorem mfderiv_totalSpaceMap_mem_cartanDistribution {Φ : ∀ y, V y →L[𝕜]
     ((congrArg (Φ j.proj) (mem_cartanDistribution_iff_cartanForm_eq_zero.1 hv)).trans
       (map_zero _)))
 
-/-- **Prolongations of injective bundle maps are contact.** If moreover `Φ` is injective on the
-fibre over the base point of `j`, the Cartan hyperplane of `J¹V` at `j` is the preimage of the
-Cartan hyperplane of `J¹W` at `J¹Φ j` under the differential of `J¹Φ`. For a bundle isomorphism
-`Φ`, for instance a change of trivialization of a line bundle, `J¹Φ` is therefore a
-contactomorphism of the Cartan contact structures. -/
+/-- *Prolongations of injective bundle maps are contact.* If moreover {lean}`Φ` is injective on the
+fibre over the base point of {lean}`j`, the Cartan hyperplane of $`J^1V` at {lean}`j` is the
+preimage of the Cartan hyperplane of $`J^1W` at $`J^1\Phi j` under the differential of $`J^1\Phi`.
+For a bundle isomorphism {lean}`Φ`, for instance a change of trivialization of a line bundle,
+$`J^1\Phi` is therefore a contactomorphism of the Cartan contact structures. -/
 theorem cartanDistribution_eq_comap_mfderiv_totalSpaceMap {Φ : ∀ y, V y →L[𝕜] W y}
     {j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)}
     (hΦ : ∀ᶠ y in 𝓝 j.proj, MDifferentiableAt I (I.prod 𝓘(𝕜, F →L[𝕜] G))
@@ -287,9 +297,10 @@ section Diffeomorph
 variable {I F G} [IsManifold I ∞ M] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffVectorBundle ∞ G W I] [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul 𝕜 (V x)]
 
-/-- **Smooth bundle isomorphisms induce contactomorphisms of first-jet bundles.** The
-diffeomorphism `J¹Φ : J¹V → J¹W` induced by a smooth bundle isomorphism `Φ` carries the Cartan
-hyperplane of `J¹V` at every first jet `j` onto the Cartan hyperplane of `J¹W` at `J¹Φ j`. -/
+/-- *Smooth bundle isomorphisms induce contactomorphisms of first-jet bundles.* The diffeomorphism
+$`J^1\Phi : J^1V \to J^1W` induced by a smooth bundle isomorphism {lean}`Φ` carries the Cartan
+hyperplane of $`J^1V` at every first jet {lean}`j` onto the Cartan hyperplane of $`J^1W` at
+$`J^1\Phi j`. -/
 theorem map_mfderiv_cartanDistribution_totalSpaceDiffeomorph (Φ : ∀ y, V y ≃L[𝕜] W y) (hΦ hΦ')
     (j : TotalSpace (F × (E →L[𝕜] F)) (FirstJetBundle I F V)) :
     (cartanDistribution I F V j).map

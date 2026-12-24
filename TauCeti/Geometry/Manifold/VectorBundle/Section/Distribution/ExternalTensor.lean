@@ -8,58 +8,65 @@ module
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.Support
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.SchwartzKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External tensor products of functionals on bundle tests
 
-Let `V → M` and `W → N` be finite-rank smooth real vector bundles over boundaryless Hausdorff
-`σ`-compact manifolds with finite-dimensional models. A continuous linear functional on the bundle
-tests of `V`, the compactly supported smooth sections, with values in a complete normed `ℝ`-algebra
-`A`, is a distribution paired with `V`-valued tests; for `V` the bundle of `E`-dual densities these
-are the distributional sections of `E` (`TauCeti.BundleDistribution`). The **external tensor
-product** of a functional `S` on the tests of `V` and a functional `T` on the tests of `W` is the
-functional `S ⊠ T` on the tests of the external tensor product bundle `V ⊠ W` over `M × N`
-(`TauCeti.ExternalTensor`) determined by its values on external tensor products of tests,
+Let $`V \to M` and $`W \to N` be finite-rank smooth real vector bundles over boundaryless Hausdorff
+$`\sigma`-compact manifolds with finite-dimensional models. A continuous linear functional on the
+bundle tests of $`V`, the compactly supported smooth sections, with values in a complete normed
+$`\mathbb{R}`-algebra $`A`, is a distribution paired with $`V`-valued tests; for $`V` the bundle of
+$`E`-dual densities these are the distributional sections of $`E`
+({name}`TauCeti.BundleDistribution`). The *external tensor product* of a functional $`S` on the
+tests of $`V` and a functional $`T` on the tests of $`W` is the functional $`S \boxtimes T` on the
+tests of the external tensor product bundle $`V \boxtimes W` over $`M \times N`
+({name}`TauCeti.ExternalTensor`) determined by its values on external tensor products of tests,
 
-`(S ⊠ T) (s ⊠ t) = S s * T t`
+$`(S \boxtimes T)(s \boxtimes t) = S(s) \cdot T(t)`
 
-(`TauCeti.BundleTest.externalTensorProduct`,
-`TauCeti.BundleTest.externalTensorProduct_externalTensor`). It exists and is unique by the
+({forward}`TauCeti.BundleTest.externalTensorProduct`,
+{forward}`TauCeti.BundleTest.externalTensorProduct_externalTensor`). It exists and is unique by the
 Schwartz kernel theorem with coefficients in vector bundles
-(`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`), applied to the separately
-continuous bilinear map `(s, t) ↦ S s * T t`; uniqueness gives the characterization
-`TauCeti.BundleTest.eq_externalTensorProduct_iff`. It is the counterpart, with coefficients in
-vector bundles, of the tensor product of distribution densities
-(`TauCeti.BundleTest.tensorProduct`), whose tests are scalar.
+({name}`LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous`), applied to the
+separately continuous bilinear map $`(s, t) \mapsto S(s) \cdot T(t)`; uniqueness gives the
+characterization {forward}`TauCeti.BundleTest.eq_externalTensorProduct_iff`. It is the counterpart,
+with coefficients in vector bundles, of the tensor product of distribution densities
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.Distribution.TensorProduct")}`TauCeti.BundleTest.tensorProduct`),
+whose tests are scalar.
 
 From the characterization:
 
-* the external tensor product is bilinear (`TauCeti.BundleTest.add_externalTensorProduct`,
-  `TauCeti.BundleTest.smul_externalTensorProduct`, …);
-* multiplying `S ⊠ T` by `(x, y) ↦ f x * g y` multiplies `S` by `f` and `T` by `g`
-  (`TauCeti.BundleTest.smulLeftDualCLM_mulProd_externalTensorProduct`);
-* the external tensor product of point masses `δ_x ℓ` and `δ_y ℓ'` is the point mass at `(x, y)`
-  with the map `v ⊗ w ↦ ℓ v * ℓ' w` on the fibre `V x ⊗ W y`
-  (`TauCeti.BundleTest.externalTensorProduct_delta`, `TauCeti.ExternalTensor.liftMul`);
-* the support of `S ⊠ T` lies in `supp S × supp T`
-  (`TauCeti.BundleTest.dsupport_externalTensorProduct_subset`), with equality when `A` has no
-  zero divisors (`TauCeti.BundleTest.dsupport_externalTensorProduct`).
+* the external tensor product is bilinear ({forward}`TauCeti.BundleTest.add_externalTensorProduct`,
+  {forward}`TauCeti.BundleTest.smul_externalTensorProduct`, …);
+* multiplying $`S \boxtimes T` by $`(x, y) \mapsto f(x) \cdot g(y)` multiplies $`S` by $`f` and $`T`
+  by $`g` ({forward}`TauCeti.BundleTest.smulLeftDualCLM_mulProd_externalTensorProduct`);
+* the external tensor product of point masses $`\delta_x \mathcal{l}` and $`\delta_y \mathcal{l}'`
+  is the point mass at $`(x, y)` with the map $`v \otimes w \mapsto \ell(v) \cdot \ell'(w)` on the
+  fibre $`V x \otimes W y` ({forward}`TauCeti.BundleTest.externalTensorProduct_delta`,
+  {name}`TauCeti.ExternalTensor.liftMul`);
+* the support of $`S \boxtimes T` lies in $`\operatorname{supp}(S) \times \operatorname{supp}(T)`
+  ({forward}`TauCeti.BundleTest.dsupport_externalTensorProduct_subset`), with equality when $`A` has
+  no zero divisors ({forward}`TauCeti.BundleTest.dsupport_externalTensorProduct`).
 
-The wave front set of `S ⊠ T` is bounded in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.ExternalTensor`.
+The wave front set of $`S \boxtimes T` is bounded in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.ExternalTensor`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.externalTensorProduct`: the external tensor product `S ⊠ T`.
-* `TauCeti.BundleTest.externalTensorProduct_externalTensor`: `(S ⊠ T) (s ⊠ t) = S s * T t`.
-* `TauCeti.BundleTest.eq_externalTensorProduct_iff`: the external tensor product is the only
-  functional with these values.
-* `TauCeti.BundleTest.dsupport_externalTensorProduct_subset`,
-  `TauCeti.BundleTest.dsupport_externalTensorProduct`: its support.
+* {forward}`TauCeti.BundleTest.externalTensorProduct`: the external tensor product $`S \boxtimes T`.
+* {forward}`TauCeti.BundleTest.externalTensorProduct_externalTensor`:
+  $`(S \boxtimes T)(s \boxtimes t) = S(s) \cdot T(t)`.
+* {forward}`TauCeti.BundleTest.eq_externalTensorProduct_iff`: the external tensor product is the
+  only functional with these values.
+* {forward}`TauCeti.BundleTest.dsupport_externalTensorProduct_subset`,
+  {forward}`TauCeti.BundleTest.dsupport_externalTensorProduct`: its support.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.1.1 (the tensor product of distributions) and §6.3 (distributions with
   values in vector bundles).
 * C. Brouder, N. V. Dang and F. Hélein, *Continuity of the fundamental operations on
@@ -96,7 +103,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 /-! ### Definition and characterization -/
 
-/-- The bilinear map `(s, t) ↦ S s * T t` on bundle tests. -/
+/-- The bilinear map $`(s, t) \mapsto S(s) \cdot T(t)` on bundle tests. -/
 private def mulPairing (S : BundleTest I F V →L_c[ℝ] A) (T : BundleTest J F' W →L_c[ℝ] A) :
     BundleTest I F V →ₗ[ℝ] BundleTest J F' W →ₗ[ℝ] A :=
   (LinearMap.mul ℝ A).compl₁₂ (S : BundleTest I F V →ₗ[ℝ] A) (T : BundleTest J F' W →ₗ[ℝ] A)
@@ -108,25 +115,27 @@ private theorem existsUnique_externalTensorProduct (S : BundleTest I F V →L_c[
   LinearMap.existsUnique_schwartzKernel_externalTensor_of_continuous (mulPairing S T)
     (fun _ ↦ S.continuous.mul continuous_const) fun _ ↦ continuous_const.mul T.continuous
 
-/-- The **external tensor product** `S ⊠ T` of a functional `S` on the bundle tests of `V` over
-`M` and a functional `T` on the bundle tests of `W` over `N`, with values in a complete normed
-algebra `A`: the functional on the bundle tests of `V ⊠ W` over `M × N` with
-`(S ⊠ T) (s ⊠ t) = S s * T t` (`TauCeti.BundleTest.externalTensorProduct_externalTensor`), which
-determines it (`TauCeti.BundleTest.eq_externalTensorProduct_iff`). -/
+/-- The *external tensor product* $`S \boxtimes T` of a functional {lean}`S` on the bundle tests of
+{lean}`V` over {lean}`M` and a functional {lean}`T` on the bundle tests of {lean}`W` over {lean}`N`,
+with values in a complete normed algebra {lean}`A`: the functional on the bundle tests of
+$`V \boxtimes W` over $`M \times N` with $`(S \boxtimes T)(s \boxtimes t) = S(s) \cdot T(t)`
+({forward}`TauCeti.BundleTest.externalTensorProduct_externalTensor`), which determines it
+({forward}`TauCeti.BundleTest.eq_externalTensorProduct_iff`). -/
 def externalTensorProduct (S : BundleTest I F V →L_c[ℝ] A) (T : BundleTest J F' W →L_c[ℝ] A) :
     BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L_c[ℝ] A :=
   (existsUnique_externalTensorProduct S T).exists.choose
 
-/-- The external tensor product `S ⊠ T` pairs with an external tensor product of bundle tests as
-`(S ⊠ T) (s ⊠ t) = S s * T t`. -/
+/-- The external tensor product $`S \boxtimes T` pairs with an external tensor product of bundle
+tests as $`(S \boxtimes T)(s \boxtimes t) = S(s) \cdot T(t)`. -/
 @[simp]
 theorem externalTensorProduct_externalTensor (S : BundleTest I F V →L_c[ℝ] A)
     (T : BundleTest J F' W →L_c[ℝ] A) (s : BundleTest I F V) (t : BundleTest J F' W) :
     externalTensorProduct S T (s.externalTensor t) = S s * T t :=
   (existsUnique_externalTensorProduct S T).exists.choose_spec s t
 
-/-- **Uniqueness of the external tensor product.** A functional on the bundle tests of `V ⊠ W` is
-`S ⊠ T` exactly when it pairs with every external tensor product `s ⊠ t` as `S s * T t`. -/
+/-- *Uniqueness of the external tensor product.* A functional on the bundle tests of
+$`V \boxtimes W` is $`S \boxtimes T` exactly when it pairs with every external tensor product
+$`s \boxtimes t` as $`S(s) \cdot T(t)`. -/
 theorem eq_externalTensorProduct_iff {S : BundleTest I F V →L_c[ℝ] A}
     {T : BundleTest J F' W →L_c[ℝ] A}
     {K : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W) →L_c[ℝ] A} :
@@ -182,8 +191,8 @@ end Bilinear
 
 /-! ### Products with smooth functions and point masses -/
 
-/-- Multiplying `S ⊠ T` by the smooth function `(x, y) ↦ f x * g y` multiplies `S` by `f` and `T`
-by `g`. -/
+/-- Multiplying $`S \boxtimes T` by the smooth function $`(x, y) \mapsto f(x) \cdot g(y)` multiplies
+{lean}`S` by {lean}`f` and {lean}`T` by {lean}`g`. -/
 theorem smulLeftDualCLM_mulProd_externalTensorProduct (f : C^∞⟮I, M; ℝ⟯) (g : C^∞⟮J, N; ℝ⟯)
     (S : BundleTest I F V →L_c[ℝ] A) (T : BundleTest J F' W →L_c[ℝ] A) :
     smulLeftDualCLM (f.mulProd g) (externalTensorProduct S T) =
@@ -192,8 +201,9 @@ theorem smulLeftDualCLM_mulProd_externalTensorProduct (f : C^∞⟮I, M; ℝ⟯)
     rw [smulLeftDualCLM_apply, smulLeftCLM_mulProd_externalTensor,
       externalTensorProduct_externalTensor, smulLeftDualCLM_apply, smulLeftDualCLM_apply]
 
-/-- **The external tensor product of point masses** is the point mass at the pair of points:
-`δ_x ℓ ⊠ δ_y ℓ' = δ_(x, y) (v ⊗ w ↦ ℓ v * ℓ' w)`. -/
+/-- *The external tensor product of point masses* is the point mass at the pair of points:
+$`\delta_x \ell \boxtimes \delta_y \ell' = \delta_{(x, y)} (v \otimes w \mapsto \ell(v) \cdot \ell'(w))`.
+-/
 @[simp]
 theorem externalTensorProduct_delta (x : M) (y : N) (ℓ : V x →L[ℝ] A) (ℓ' : W y →L[ℝ] A) :
     externalTensorProduct (delta (I := I) (F := F) x ℓ) (delta (I := J) (F := F') y ℓ') =
@@ -205,7 +215,8 @@ theorem externalTensorProduct_delta (x : M) (y : N) (ℓ : V x →L[ℝ] A) (ℓ
 
 /-! ### Supports -/
 
-/-- `S ⊠ T` agrees with `ρ S ⊠ σ T` on the tests on whose support `ρ x * σ y = 1`. -/
+/-- $`S \boxtimes T` agrees with $`\rho S \boxtimes \sigma T` on the tests on whose support
+$`\rho(x) \cdot \sigma(y) = 1`. -/
 private theorem externalTensorProduct_apply_eq_of_eqOn (S : BundleTest I F V →L_c[ℝ] A)
     (T : BundleTest J F' W →L_c[ℝ] A) {ρ : C^∞⟮I, M; ℝ⟯} {σ : C^∞⟮J, N; ℝ⟯}
     {Φ : BundleTest (I.prod J) (ProjectiveTensor ℝ F F') (ExternalTensor ℝ V W)}
@@ -220,7 +231,7 @@ private theorem externalTensorProduct_apply_eq_of_eqOn (S : BundleTest I F V →
   · rw [h z hz, one_smul]
   · simp [Bundle.apply_eq_zero_of_notMem_closure hz]
 
-/-- `S ⊠ T` vanishes on the tests supported off `supp S × N`. -/
+/-- $`S \boxtimes T` vanishes on the tests supported off $`\operatorname{supp}(S) \times N`. -/
 private theorem isVanishingOn_externalTensorProduct_of_left (S : BundleTest I F V →L_c[ℝ] A)
     (T : BundleTest J F' W →L_c[ℝ] A) :
     IsVanishingOn (externalTensorProduct S T) ((dsupport S)ᶜ ×ˢ univ) := by
@@ -231,7 +242,7 @@ private theorem isVanishingOn_externalTensorProduct_of_left (S : BundleTest I F 
     simp [hρ1.self_of_nhdsSet _ (mem_image_of_mem _ hz)]]
   simp [hρS]
 
-/-- `S ⊠ T` vanishes on the tests supported off `M × supp T`. -/
+/-- $`S \boxtimes T` vanishes on the tests supported off $`M \times \operatorname{supp}(T)`. -/
 private theorem isVanishingOn_externalTensorProduct_of_right (S : BundleTest I F V →L_c[ℝ] A)
     (T : BundleTest J F' W →L_c[ℝ] A) :
     IsVanishingOn (externalTensorProduct S T) (univ ×ˢ (dsupport T)ᶜ) := by
@@ -242,8 +253,9 @@ private theorem isVanishingOn_externalTensorProduct_of_right (S : BundleTest I F
     simp [hσ1.self_of_nhdsSet _ (mem_image_of_mem _ hz)]]
   simp [hσT]
 
-/-- **The support of an external tensor product** lies in the product of the supports:
-`supp (S ⊠ T) ⊆ supp S × supp T`. -/
+/-- *The support of an external tensor product* lies in the product of the supports:
+$`\operatorname{supp}(S \boxtimes T) \subseteq \operatorname{supp}(S) \times \operatorname{supp}(T)`.
+-/
 theorem dsupport_externalTensorProduct_subset (S : BundleTest I F V →L_c[ℝ] A)
     (T : BundleTest J F' W →L_c[ℝ] A) :
     dsupport (externalTensorProduct S T) ⊆ dsupport S ×ˢ dsupport T := by
@@ -255,8 +267,9 @@ theorem dsupport_externalTensorProduct_subset (S : BundleTest I F V →L_c[ℝ] 
   · exact notMem_dsupport_iff.2 ⟨_, isOpen_univ.prod (isClosed_dsupport T).isOpen_compl,
       ⟨mem_univ _, h⟩, isVanishingOn_externalTensorProduct_of_right S T⟩ hz
 
-/-- **The support of an external tensor product** is the product of the supports,
-`supp (S ⊠ T) = supp S × supp T`, when `A` has no zero divisors. -/
+/-- *The support of an external tensor product* is the product of the supports,
+$`\operatorname{supp}(S \boxtimes T) = \operatorname{supp}(S) \times \operatorname{supp}(T)`, when
+{lean}`A` has no zero divisors. -/
 theorem dsupport_externalTensorProduct [NoZeroDivisors A] (S : BundleTest I F V →L_c[ℝ] A)
     (T : BundleTest J F' W →L_c[ℝ] A) :
     dsupport (externalTensorProduct S T) = dsupport S ×ˢ dsupport T := by

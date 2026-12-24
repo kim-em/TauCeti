@@ -10,39 +10,45 @@ public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Sobolev
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric.Norm
 import TauCeti.MeasureTheory.Function.LpSection.LpSMul
 import TauCeti.MeasureTheory.Integral.ContinuousMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplying a smooth section by an `H¹` function
+# Multiplying a smooth section by an $`H^1` function
 
-Let `V` be a smooth vector bundle with a smooth fibre metric over a compact manifold `M` with a
-smooth Riemannian metric, and let `∇` be a smooth connection on `V`. For a fixed smooth section
-`σ` of `V`, the map `f ↦ f • σ` from smooth functions to smooth sections is bounded from the
-`H¹` norm of functions (`TauCeti.Manifold.SobolevH1`) to the `H¹` norm of sections
-(`CovariantDerivative.SobolevH1`), so it extends to a continuous linear map
+Let $`V` be a smooth vector bundle with a smooth fibre metric over a compact manifold $`M` with a
+smooth Riemannian metric, and let $`\nabla` be a smooth connection on $`V`. For a fixed smooth
+section $`\sigma` of $`V`, the map $`f \mapsto f \cdot \sigma` from smooth functions to smooth
+sections is bounded from the $`H^1` norm of functions ({name}`TauCeti.Manifold.SobolevH1`) to the
+$`H^1` norm of sections ({name}`CovariantDerivative.SobolevH1`), so it extends to a continuous
+linear map
 
-`H¹(M) → H¹(V)`
+$`H^1(M) \to H^1(V)`
 
-(`CovariantDerivative.SobolevH1.smulRight σ`). The bound comes from the Leibniz rule
-`∇(f σ) = f ∇σ + df ⊗ σ`, which gives the pointwise estimate
+($`\operatorname{smulRight}(\sigma)`). The bound comes from the Leibniz rule
+$`\nabla(f \sigma) = f \nabla\sigma + df \otimes \sigma`, which gives the pointwise estimate
 
-`|∇(f σ)|² ≤ 2 f² |∇σ|² + 2 ‖grad f‖² |σ|²`
+$`|\nabla(f \sigma)|^2 \le 2 f^2 |\nabla\sigma|^2 + 2 \|\operatorname{grad} f\|^2 |\sigma|^2`
 
-(`CovariantDerivative.innerCovariantDerivative_smul_self_le`), and from uniform bounds on `|σ|` and
-`|∇σ|` over the compact manifold. This is how statements about functions are transferred to
-sections: a smooth section of `V` is a finite sum `∑ₖ fₖ • sₖ` over a Parseval frame `sₖ`, with
-smooth coefficients `fₖ = ⟪sₖ, ·⟫`, and approximations of the `fₖ` in `H¹(M)` give approximations
-of the section in `H¹(V)`.
+({name}`CovariantDerivative.innerCovariantDerivative_smul_self_le`), and from uniform bounds on
+$`|\sigma|` and $`|\nabla\sigma|` over the compact manifold. This is how statements about functions
+are transferred to sections: a smooth section of $`V` is a finite sum $`\sum_k f_k \cdot s_k` over a
+Parseval frame $`s_k`, with smooth coefficients $`f_k = \langle s_k, \cdot \rangle`, and
+approximations of the $`f_k` in $`H^1(M)` give approximations of the section in $`H^1(V)`.
 
 ## Main results
 
-* `CovariantDerivative.SobolevH1.smulRight`: multiplication `f ↦ f • σ` as a continuous linear map
-  `H¹(M) → H¹(V)`, with `CovariantDerivative.SobolevH1.smulRight_ofSmooth`.
-* `CovariantDerivative.SobolevH1.toLp_smulRight_ae_eq`: the value of `smulRight σ w` in `L²(V)` is
-  almost everywhere `x ↦ w x • σ x`.
+* {forward}`CovariantDerivative.SobolevH1.smulRight`: multiplication $`f \mapsto f \cdot \sigma` as
+  a continuous linear map $`H^1(M) \to H^1(V)`, with
+  {forward}`CovariantDerivative.SobolevH1.smulRight_ofSmooth`.
+* {forward}`CovariantDerivative.SobolevH1.toLp_smulRight_ae_eq`: the value of
+  $`\operatorname{smulRight}(\sigma, w)` in $`L^2(V)` is almost everywhere
+  $`x \mapsto w x \cdot \sigma x`.
 
 ## References
 
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), §2.1.
 -/
 
@@ -78,13 +84,14 @@ local instance instIsContinuousRiemannianBundleTangentSpaceMultiplication :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- Multiplication `f ↦ f • σ` of smooth functions with a fixed smooth section, followed by the
-inclusion into `H¹(V)`. -/
+/-- Multiplication $`f \mapsto f \cdot \sigma` of smooth functions with a fixed smooth section,
+followed by the inclusion into $`H^1(V)`. -/
 private def smulRightₗ (σ : Cₛ^∞⟮I; F, V⟯) : C^∞⟮I, M; ℝ⟯ →ₗ[ℝ] cov.SobolevH1 :=
   ofSmooth cov ∘ₗ (LinearMap.toSpanSingleton C^∞⟮I, M; ℝ⟯ Cₛ^∞⟮I; F, V⟯ σ).restrictScalars ℝ
 
-/-- **The `H¹` bound for multiplication with a smooth section.** If `|σ|² ≤ C` and `|∇σ|² ≤ C`
-everywhere, then `‖f σ‖²_{H¹(V)} ≤ 5 C ‖f‖²_{H¹(M)}` for every smooth function `f`. -/
+/-- *The $`H^1` bound for multiplication with a smooth section.* If $`|\sigma|^2 \le C` and
+$`|\nabla\sigma|^2 \le C` everywhere, then $`\|f \sigma\|^2_{H^1(V)} \le 5 C \|f\|^2_{H^1(M)}` for
+every smooth function {lean}`f`. -/
 private theorem norm_ofSmooth_smul_sq_le {σ : Cₛ^∞⟮I; F, V⟯} {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ x, ‖σ x‖ ^ 2 ≤ C ∧ cov.innerCovariantDerivative σ σ x ≤ C)
     (f : C^∞⟮I, M; ℝ⟯) :
@@ -110,8 +117,9 @@ private theorem norm_ofSmooth_smul_sq_le {σ : Cₛ^∞⟮I; F, V⟯} {C : ℝ} 
     (cov.contMDiff_innerCovariantDerivative (f • σ).contMDiff (f • σ).contMDiff).continuous
     ((map_continuous f).pow 2) (Manifold.continuous_norm_sq_mgradient hf1) hpt
 
-/-- **Multiplication with a smooth section is bounded in `H¹`.** For a fixed smooth section `σ`,
-the `H¹(V)` norm of `f • σ` is bounded by a multiple of the `H¹(M)` norm of `f`. -/
+/-- *Multiplication with a smooth section is bounded in $`H^1`.* For a fixed smooth section
+{lean}`σ`, the $`H^1(V)` norm of $`f \cdot \sigma` is bounded by a multiple of the $`H^1(M)` norm of
+$`f`. -/
 private theorem exists_norm_smulRightₗ_le (σ : Cₛ^∞⟮I; F, V⟯) :
     ∃ C, ∀ f : C^∞⟮I, M; ℝ⟯,
       ‖smulRightₗ (cov := cov) σ f‖ ≤ C * ‖Manifold.SobolevH1.ofSmooth f‖ := by
@@ -121,13 +129,14 @@ private theorem exists_norm_smulRightₗ_le (σ : Cₛ^∞⟮I; F, V⟯) :
   rw [mul_pow, Real.sq_sqrt (by positivity)]
   exact norm_ofSmooth_smul_sq_le hC0 hC f
 
-/-- **Multiplication of `H¹` functions with a smooth section.** For a smooth section `σ` of `V`,
-the map `f ↦ f • σ` extends from smooth functions to a continuous linear map `H¹(M) → H¹(V)`
-(`CovariantDerivative.SobolevH1.smulRight_ofSmooth`). -/
+/-- *Multiplication of $`H^1` functions with a smooth section.* For a smooth section {lean}`σ` of
+{lean}`V`, the map $`f \mapsto f \cdot \sigma` extends from smooth functions to a continuous linear
+map $`H^1(M) \to H^1(V)` ({forward}`CovariantDerivative.SobolevH1.smulRight_ofSmooth`). -/
 def smulRight (σ : Cₛ^∞⟮I; F, V⟯) : Manifold.SobolevH1 I M →L[ℝ] cov.SobolevH1 :=
   (smulRightₗ σ).extendOfNorm Manifold.SobolevH1.ofSmooth
 
-/-- On a smooth function `f`, `smulRight σ` is the class of the smooth section `f • σ`. -/
+/-- On a smooth function {lean}`f`, {lean}`smulRight (cov := cov) σ` is the class of the smooth
+section $`f \cdot \sigma`. -/
 @[simp]
 theorem smulRight_ofSmooth (σ : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ⟯) :
     smulRight (cov := cov) σ (Manifold.SobolevH1.ofSmooth f) = ofSmooth cov (f • σ) :=
@@ -136,8 +145,8 @@ theorem smulRight_ofSmooth (σ : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ�
 
 variable [SecondCountableTopology M] [FiniteDimensional ℝ F]
 
-/-- The value in `L²(V)` of `smulRight σ w` is the image of the value of `w` in `L²(M)` under
-multiplication with the class of `σ` in `L^∞(V)`. -/
+/-- The value in $`L^2(V)` of {lean}`smulRight (cov := cov) σ w` is the image of the value of
+{lean}`w` in $`L^2(M)` under multiplication with the class of {lean}`σ` in $`L^{\infty}(V)`. -/
 private theorem toLp_smulRight (σ : Cₛ^∞⟮I; F, V⟯) (w : Manifold.SobolevH1 I M) :
     toLp cov (smulRight σ w) = LpSection.lpSMulRight
       (LpSection.ofCompactlySupported ℝ I ⊤ (riemannianVolume I M) ⟨σ, by simp⟩)
@@ -154,8 +163,9 @@ private theorem toLp_smulRight (σ : Cₛ^∞⟮I; F, V⟯) (w : Manifold.Sobole
     Manifold.SobolevH1.toLp_ofSmooth_ae_eq f] with x h₁ h₂ h₃ h₄
   rw [h₁, h₂, h₃, h₄, ContMDiffSection.smul_apply]
 
-/-- **Compatibility of `smulRight` with `L²`.** The value of `smulRight σ w` is almost everywhere
-equal to `x ↦ w x • σ x`, where `w x` is the value of `w` in `L²(M)`. -/
+/-- *Compatibility of {name}`smulRight` with $`L^2`.* The value of
+{lean}`smulRight (cov := cov) σ w` is almost everywhere equal to $`x \mapsto w x \cdot \sigma x`,
+where $`w(x)` is the value of {lean}`w` in $`L^2(M)`. -/
 theorem toLp_smulRight_ae_eq (σ : Cₛ^∞⟮I; F, V⟯) (w : Manifold.SobolevH1 I M) :
     ∀ᵐ x ∂riemannianVolume I M,
       toLp cov (smulRight σ w) x = Manifold.SobolevH1.toLp w x • σ x := by

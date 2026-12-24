@@ -9,56 +9,68 @@ public import TauCeti.Analysis.Normed.Module.TensorProduct.FiniteDimension
 public import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cut-off frames of an external tensor product in product charts
 
-Let `V → M` and `W → N` be smooth complex vector bundles over real manifolds modelled on `ℝⁿ` and
-`ℝᵐ`, and chart `M × N` on `ℝⁿ⁺ᵐ` by `TauCeti.prodEuclideanChartedSpace`. Chart data of `V` (a
-chart `e`, a cutoff `ψ` on its target, a trivialization `t`, a smooth function `ρ` supported in
-its base set and a basis `b` of the model fibre) and of `W` (`e'`, `φ`, `t'`, `χ`, `b'`) give
-chart data of the external tensor product `V ⊠ W`: the product chart `c = e.prodEuclidean e'`, the
-product cutoff `θ = e.prodEuclideanCutoff e' ψ φ`, the trivialization
-`t ⊠ t' = t.externalTensor ℂ t'`, the product function `ρ ⊠ χ = ρ.prodEuclideanMul χ` and the
-product basis `ProjectiveTensor.basis b b'`, whose coordinates we write `ℓ`.
-These are the data from which the Sobolev spaces of sections of `V ⊠ W` over `M × N` are read
-(`TauCeti.sectionChartReading`): the product function is supported in the base set of the product
-trivialization
-(`Bundle.Trivialization.tsupport_prodEuclideanMul_subset_baseSet_externalTensor`), and so is the
-product cutoff read through the product chart when `ψ` and `φ` are read inside the base sets
-(`Bundle.Trivialization.symm_image_tsupport_prodEuclideanCutoff_subset_baseSet_externalTensor`),
-as is the source of the product chart when those of `e` and `e'` are
-(`Bundle.Trivialization.prodEuclidean_source_subset_baseSet_externalTensor`);
-if `ρ = 1` on the support of `ψ` read through `e`, and `χ = 1` on that of `φ` read through `e'`,
-then the product function is `1` on the support of the product cutoff read through the product chart
-(`ContMDiffMap.prodEuclideanMul_prodEuclidean_symm_eq_one`); and products of cutoffs whose
-pullbacks add up to `1` on the factors add up to `1` on `M × N`
-(`OpenPartialHomeomorph.sum_cutoffPullback_prodEuclideanCutoff_one_apply`).
+Let $`V \to M` and $`W \to N` be smooth complex vector bundles over real manifolds modelled on
+$`\mathbb{R}^n` and $`\mathbb{R}^m`, and chart $`M \times N` on $`\mathbb{R}^{n+m}` by
+{name}`TauCeti.prodEuclideanChartedSpace`. Chart data of $`V` (a chart $`e`, a cutoff $`\psi` on its
+target, a trivialization $`t`, a smooth function $`\rho` supported in its base set and a basis $`b`
+of the model fibre) and of $`W` ($`e'`, $`\varphi`, $`t'`, $`\chi`, $`b'`) give chart data of the
+external tensor product $`V \boxtimes W`: the product chart $`c`, that is
+{name}`OpenPartialHomeomorph.prodEuclidean` applied to $`e` and $`e'`, the product cutoff $`\theta`,
+that is {name}`OpenPartialHomeomorph.prodEuclideanCutoff` applied to $`e`, $`e'`, $`\psi` and
+$`\varphi`, the trivialization $`t \boxtimes t'`, that is
+{name}`Bundle.Trivialization.externalTensor` applied to $`t`, $`\mathbb{C}` and $`t'`, the product
+function $`\rho \boxtimes \chi`, that is {name}`ContMDiffMap.prodEuclideanMul` applied to $`\rho`
+and $`\chi`, and the product basis $`b \otimes b'`, whose coordinates we write $`\mathcal{l}`.
+These are the data from which the Sobolev spaces of sections of
+$`V \boxtimes W` over $`M \times N` are read
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion")}`TauCeti.sectionChartReading`):
+the product function is supported in the base set of the product trivialization
+({forward}`Bundle.Trivialization.tsupport_prodEuclideanMul_subset_baseSet_externalTensor`), and so
+is the product cutoff read through the product chart when $`\psi` and $`\varphi` are read inside the
+base sets
+({forward}`Bundle.Trivialization.symm_image_tsupport_prodEuclideanCutoff_subset_baseSet_externalTensor`),
+as is the source of the product chart when those of $`e` and $`e'` are
+({forward}`Bundle.Trivialization.prodEuclidean_source_subset_baseSet_externalTensor`); if
+$`\rho = 1` on the support of $`\psi` read through $`e`, and $`\chi = 1` on that of $`\varphi` read
+through $`e'`, then the product function is $`1` on the support of the product cutoff read through
+the product chart ({name}`ContMDiffMap.prodEuclideanMul_prodEuclidean_symm_eq_one`); and products of
+cutoffs whose pullbacks add up to $`1` on the factors add up to $`1` on $`M \times N`
+({name}`OpenPartialHomeomorph.sum_cutoffPullback_prodEuclideanCutoff_one_apply`).
 
-On a section `σ` of `V ⊠ W` with pure tensor values `σ (x, y) = s x ⊗ u y`, these data read
-factor by factor:
+On a section $`\sigma` of $`V \boxtimes W` with pure tensor values
+$`\sigma (x, y) = s x \otimes u y`, these data read factor by factor:
 
-* the trivialization `t ⊠ t'` reads `v ⊗ w` as the pure tensor of the readings
-  of `v` by `t` and of `w` by `t'`
-  (`Bundle.Trivialization.continuousLinearMapAt_externalTensor_tmul`);
-* the cut-off frame coefficient of `σ` for the product data is the product of the cut-off frame
-  coefficients of `s` and `u`
-  (`Bundle.Trivialization.cutoffFrameCoeff_externalTensor_apply_of_eq_tmul`);
-* dually, the cut-off frame section of the product data at a pure tensor `v ⊗ w` of model vectors
-  is the tensor product of the cut-off frame sections of the factors at `v` and `w`
-  (`Bundle.Trivialization.cutoffFrameSection_externalTensor_apply`);
-* consequently the chart reading `θ · ((ρ ⊠ χ) ℓ((t ⊠ t') σ) ∘ c⁻¹)` of `σ` in the product
-  chart `c` with the product cutoff `θ` is the tensor product of the chart readings of `s` and
-  `u`, composed with the identification `EuclideanSpace.finAddEquivProd` of `ℝⁿ⁺ᵐ` with `ℝⁿ × ℝᵐ`
-  (`Bundle.Trivialization.cutoffPushforwardSchwartz_cutoffFrameCoeff_externalTensor_apply`).
+* the trivialization $`t \boxtimes t'` reads $`v \otimes w` as the pure tensor of the readings
+  of $`v` by $`t` and of $`w` by $`t'`
+  ({name}`Bundle.Trivialization.continuousLinearMapAt_externalTensor_tmul`);
+* the cut-off frame coefficient of $`\sigma` for the product data is the product of the cut-off
+  frame coefficients of $`s` and $`u`
+  ({forward}`Bundle.Trivialization.cutoffFrameCoeff_externalTensor_apply_of_eq_tmul`);
+* dually, the cut-off frame section of the product data at a pure tensor $`v \otimes w` of model
+  vectors is the tensor product of the cut-off frame sections of the factors at $`v` and $`w`
+  ({forward}`Bundle.Trivialization.cutoffFrameSection_externalTensor_apply`);
+* consequently the chart reading
+  $`\theta \cdot ((\rho \boxtimes \chi) \mathcal{l}((t \boxtimes t') \sigma) \circ c^{-1})` of
+  $`\sigma` in the product chart $`c` with the product cutoff $`\theta` is the tensor product of the
+  chart readings of $`s` and $`u`, composed with the identification
+  {name}`EuclideanSpace.finAddEquivProd` of $`\mathbb{R}^{n+m}` with
+  $`\mathbb{R}^n \times \mathbb{R}^m`
+  ({forward}`Bundle.Trivialization.cutoffPushforwardSchwartz_cutoffFrameCoeff_externalTensor_apply`).
 
-Reading the external product `P ⊗ 1` of an operator `P` on `V` in product charts, with the point
-of `N` as a parameter, starts from these factorizations.
+Reading the external product $`P \otimes 1` of an operator $`P` on $`V` in product charts, with the
+point of $`N` as a parameter, starts from these factorizations.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9 (the external product of elliptic operators on `V ⊠ W` over `M × N`).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9 (the external product of elliptic operators on $`V \boxtimes W` over $`M \times N`).
 -/
 
 public section
@@ -91,8 +103,9 @@ attribute [local instance] prodEuclideanChartedSpace
 omit [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, CoordinateSpace n)] [∀ y, Module ℝ (W y)] [VectorBundle ℝ G W]
   [ContMDiffVectorBundle ∞ G W 𝓘(ℝ, CoordinateSpace m)] in
-/-- The product `(x, y) ↦ ρ x χ y` of functions supported in the base sets of `t` and `t'` is
-supported in the base set of the trivialization of `V ⊠ W` induced by `t` and `t'`. -/
+/-- The product $`(x, y) \mapsto \rho x \chi y` of functions supported in the base sets of {lean}`t`
+and {lean}`t'` is supported in the base set of the trivialization of $`V \boxtimes W` induced by
+{lean}`t` and {lean}`t'`. -/
 theorem tsupport_prodEuclideanMul_subset_baseSet_externalTensor (hρ : tsupport ρ ⊆ t.baseSet)
     (hχ : tsupport χ ⊆ t'.baseSet) :
     tsupport (ρ.prodEuclideanMul χ) ⊆ (t.externalTensor ℂ t').baseSet := by
@@ -103,9 +116,9 @@ omit [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, CoordinateSpace n)] [∀ y, Module ℝ (W y)] [VectorBundle ℝ G W]
   [ContMDiffVectorBundle ∞ G W 𝓘(ℝ, CoordinateSpace m)] [ChartedSpace (CoordinateSpace n) M]
   [ChartedSpace (CoordinateSpace m) N] in
-/-- A product cutoff `ψ ⊠ φ` of cutoffs whose supports lie, read through the charts `e` and `e'`, in
-the base sets of `t` and `t'` has support in the base set of `t ⊠ t'`, read through the product
-chart. -/
+/-- A product cutoff $`\psi \boxtimes \varphi` of cutoffs whose supports lie, read through the
+charts {lean}`e` and {lean}`e'`, in the base sets of {lean}`t` and {lean}`t'` has support in the
+base set of $`t \boxtimes t'`, read through the product chart. -/
 theorem symm_image_tsupport_prodEuclideanCutoff_subset_baseSet_externalTensor
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace m)} {ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)}
@@ -122,8 +135,8 @@ omit [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V]
   [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, CoordinateSpace n)] [∀ y, Module ℝ (W y)] [VectorBundle ℝ G W]
   [ContMDiffVectorBundle ∞ G W 𝓘(ℝ, CoordinateSpace m)] [ChartedSpace (CoordinateSpace n) M]
   [ChartedSpace (CoordinateSpace m) N] in
-/-- The source of a product chart lies in the base set of `t ⊠ t'` when the sources of the factor
-charts lie in the base sets of `t` and `t'`. -/
+/-- The source of a product chart lies in the base set of $`t \boxtimes t'` when the sources of the
+factor charts lie in the base sets of {lean}`t` and {lean}`t'`. -/
 theorem prodEuclidean_source_subset_baseSet_externalTensor
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace m)} (hE : e.source ⊆ t.baseSet)
@@ -137,11 +150,12 @@ variable [VectorBundle ℝ (ProjectiveTensor ℂ F G) (ExternalTensor ℂ V W)]
     𝓘(ℝ, CoordinateSpace (n + m))]
   {κ κ' : Type*} (b : Module.Basis κ ℂ F) (b' : Module.Basis κ' ℂ G)
 
-/-- **Cut-off frame coefficients of pure tensors.** Let `σ` be a smooth section of `V ⊠ W` with
-pure tensor values `σ (x, y) = s x ⊗ u y`. Its cut-off frame coefficient for the trivialization
-`t.externalTensor ℂ t'`, the product function `(x, y) ↦ ρ x χ y` and the coordinate of index
-`(k, k')` of the product basis is the product of the cut-off frame coefficients of `s` for `t`, `ρ`
-and `b_k*` and of `u` for `t'`, `χ` and `b'_{k'}*`. -/
+/-- *Cut-off frame coefficients of pure tensors.* Let {lean}`σ` be a smooth section of
+$`V \boxtimes W` with pure tensor values $`\sigma (x, y) = s x \otimes u y`. Its cut-off frame
+coefficient for the trivialization {lean}`t.externalTensor ℂ t'`, the product function
+$`(x, y) \mapsto \rho x \chi y` and the coordinate of index $`(k, k')` of the product basis is the
+product of the cut-off frame coefficients of {lean}`s` for {lean}`t`, {lean}`ρ` and $`b_k^*` and of
+{lean}`u` for {lean}`t'`, {lean}`χ` and $`{b'}_{k'}^*`. -/
 theorem cutoffFrameCoeff_externalTensor_apply_of_eq_tmul (hρ : tsupport ρ ⊆ t.baseSet)
     (hχ : tsupport χ ⊆ t'.baseSet)
     {σ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace (n + m)); ProjectiveTensor ℂ F G, ExternalTensor ℂ V W⟯}
@@ -163,9 +177,10 @@ theorem cutoffFrameCoeff_externalTensor_apply_of_eq_tmul (hρ : tsupport ρ ⊆ 
     · simp [image_eq_zero_of_notMem_tsupport fun h' ↦ h (hρ h')]
     · simp [image_eq_zero_of_notMem_tsupport fun h' ↦ h (hχ h')]
 
-/-- **Cut-off frame sections of a product frame.** At a pure tensor `v ⊗ w` of model vectors, the
-cut-off frame section `(ρ ⊠ χ) (t ⊠ t')⁻¹ (v ⊗ w)` of the product frame is the tensor product
-`(x, y) ↦ ρ x t⁻¹ v ⊗ χ y t'⁻¹ w` of the cut-off frame sections of the factors. -/
+/-- *Cut-off frame sections of a product frame.* At a pure tensor $`v \otimes w` of model vectors,
+the cut-off frame section $`(\rho \boxtimes \chi) (t \boxtimes t')^{-1} (v \otimes w)` of the
+product frame is the tensor product $`(x, y) \mapsto \rho x t^{-1} v \otimes \chi y t'^{-1} w` of
+the cut-off frame sections of the factors. -/
 theorem cutoffFrameSection_externalTensor_apply (hρ : tsupport ρ ⊆ t.baseSet)
     (hχ : tsupport χ ⊆ t'.baseSet) (v : F) (w : G) (p : M × N) :
     (t.externalTensor ℂ t').cutoffFrameSection (ρ.prodEuclideanMul χ)
@@ -196,13 +211,18 @@ variable [T2Space M] [T2Space N] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   {e' : OpenPartialHomeomorph N (CoordinateSpace m)}
 
 omit [T2Space M] [T2Space N] in
-/-- **Chart readings of pure tensors.** Let `σ` be a smooth section of `V ⊠ W` with pure tensor
-values `σ (x, y) = s x ⊗ u y`. Its reading `θ · ((ρ ⊠ χ) ℓ((t ⊠ t') σ) ∘ c⁻¹)` in the product
-chart `c = e.prodEuclidean e'` through the product cutoff `θ = e.prodEuclideanCutoff e' ψ φ`, for
-the trivialization `t ⊠ t' = t.externalTensor ℂ t'`, the product function
-`ρ ⊠ χ = ρ.prodEuclideanMul χ` and the coordinate `ℓ` of index `(k, k')` of the product basis, is
-the tensor product of the readings of `s` in `e` through `ψ` and of `u` in `e'` through `φ`,
-composed with `EuclideanSpace.finAddEquivProd`. -/
+/-- *Chart readings of pure tensors.* Let {lean}`σ` be a smooth section of $`V \boxtimes W` with
+pure tensor values $`\sigma (x, y) = s x \otimes u y`. Its reading
+$`\theta \cdot ((\rho \boxtimes \chi) \mathcal{l}((t \boxtimes t') \sigma) \circ c^{-1})` in the
+product chart $`c`, that is {name}`OpenPartialHomeomorph.prodEuclidean` applied to $`e` and $`e'`
+through the product cutoff $`\theta`, that is {name}`OpenPartialHomeomorph.prodEuclideanCutoff`
+applied to $`e`, $`e'`, $`\psi` and $`\varphi`, for the trivialization $`t \boxtimes t'`, that is
+{name}`Bundle.Trivialization.externalTensor` applied to $`t`, $`\mathbb{C}` and $`t'`, the product
+function $`\rho \boxtimes \chi`, that is {name}`ContMDiffMap.prodEuclideanMul` applied to $`\rho`
+and $`\chi`, and the coordinate $`\mathcal{l}` of index $`(k, k')` of the product basis, is the
+tensor product of the readings of {lean}`s` in {lean}`e` through {lean}`ψ` and
+of {lean}`u` in {lean}`e'` through {lean}`φ`, composed with {name}`EuclideanSpace.finAddEquivProd`.
+-/
 theorem cutoffPushforwardSchwartz_cutoffFrameCoeff_externalTensor_apply
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (he' : e' ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace m) ∞ N)

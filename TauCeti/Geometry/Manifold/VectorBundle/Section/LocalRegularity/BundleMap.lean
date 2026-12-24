@@ -10,40 +10,45 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocalRegularity
 import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth bundle maps preserve local regularity
 
-Let `ϕ x : V₁ x → V₂ x` be a smooth family of fibrewise linear maps between smooth real vector
-bundles over a manifold without boundary modelled on a finite-dimensional real inner product
-space, acting on bundle tests (`TauCeti.BundleTest.mapCLM`) as the local operator
-`ContMDiffSection.mapLinearMap`. For a real functional `T` on the bundle tests of `V₂`, its
-transpose `T ∘ ϕ` (`TauCeti.BundleTest.localOperatorDualCLM`) on the tests of `V₁` satisfies every
-invariant notion of local regularity near the points where `T` does
-(`TauCeti.BundleTest.IsLocallyAt.localOperatorDualCLM_mapLinearMap`), such as being `H^{s,p}`
-near a point. If `ϕ` has a smooth fibrewise right inverse `ψ`, for instance if `ϕ` is a smooth
-bundle isomorphism, then `T = (T ∘ ϕ) ∘ ψ`
-(`TauCeti.BundleTest.localOperatorDualCLM_mapLinearMap_localOperatorDualCLM_mapLinearMap`), so the
-transpose changes no invariant notion of local regularity
-(`TauCeti.BundleTest.isLocallyAt_localOperatorDualCLM_mapLinearMap_iff`).
+Let $`\phi x : V_1 x \to V_2 x` be a smooth family of fibrewise linear maps between smooth real
+vector bundles over a manifold without boundary modelled on a finite-dimensional real inner product
+space, acting on bundle tests ({name}`TauCeti.BundleTest.mapCLM`) as the local operator
+{name}`ContMDiffSection.mapLinearMap`. For a real functional $`T` on the bundle tests of $`V_2`, its
+transpose $`T \circ \phi` ({name}`TauCeti.BundleTest.localOperatorDualCLM`) on the tests of $`V_1`
+satisfies every invariant notion of local regularity near the points where $`T` does
+({forward}`TauCeti.BundleTest.IsLocallyAt.localOperatorDualCLM_mapLinearMap`), such as being
+$`H^{s,p}` near a point. If $`\phi` has a smooth fibrewise right inverse $`\psi`, for instance if
+$`\phi` is a smooth bundle isomorphism, then $`T = (T \circ \phi) \circ \psi`
+({name}`TauCeti.BundleTest.localOperatorDualCLM_mapLinearMap_localOperatorDualCLM_mapLinearMap`), so
+the transpose changes no invariant notion of local regularity
+({forward}`TauCeti.BundleTest.isLocallyAt_localOperatorDualCLM_mapLinearMap_iff`).
 
 ## The argument
 
-In a chart `c` with smooth inverse and frames `t₁` of `V₁`, `t₂` of `V₂` over its source, the bundle
-map reads as the smooth family of linear maps `G z = t₂ ∘ ϕ (c⁻¹ z) ∘ t₁⁻¹` of the model fibres on
-the chart target. So `ϕ` sends the chart extension of `φ • v` to the chart extension of
-`∑ₖ (gₖ φ) • bₖ`, for a basis `(bₖ)` of the model fibre of `V₂` and the coordinates `gₖ` of
-`z ↦ G z v` (`Bundle.Trivialization.mapCLM_chartTestCLM`). Near a point of the chart target, with
-the `gₖ` extended smoothly, the component of `T ∘ ϕ` along `v` is therefore `∑ₖ gₖ Sₖ` for the
-components `Sₖ` of `T` along the `bₖ`
-(`TauCeti.BundleTest.exists_chart_restrictCLM_chartComponent_localOperatorDualCLM_mapLinearMap`),
+In a chart $`c` with smooth inverse and frames $`t_1` of $`V_1`, $`t_2` of $`V_2` over its source,
+the bundle map reads as the smooth family of linear maps
+$`G(z) = t_2 \circ \phi(c^{-1}(z)) \circ t_1^{-1}` of the model fibres on the chart target. So
+$`\phi` sends the chart extension of $`\varphi \cdot v` to the chart extension of
+$`\sum_k (g_k \varphi) \cdot b_k`, for a basis $`(b_k)` of the model fibre of $`V_2` and the
+coordinates $`g_k` of $`z \mapsto G z v` ({forward}`Bundle.Trivialization.mapCLM_chartTestCLM`).
+Near a point of the chart target, with the $`g_k` extended smoothly, the component of
+$`T \circ \phi` along $`v` is therefore $`\sum_k g_k S_k` for the components $`S_k` of $`T` along
+the $`b_k`
+({forward}`TauCeti.BundleTest.exists_chart_restrictCLM_chartComponent_localOperatorDualCLM_mapLinearMap`),
 and invariant notions of local regularity are preserved by smooth multiples and finite sums. The
-same chart computation shows that `T ∘ ϕ` preserves microlocal regularity, in
-`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleMap`.
+same chart computation shows that $`T \circ \phi` preserves microlocal regularity, in
+{module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleMap`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions with values in vector bundles, and their multiplication by
   smooth bundle maps).
 -/
@@ -84,9 +89,9 @@ variable (t₁ : Trivialization F₁ (π F₁ V₁)) [MemTrivializationAtlas t�
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [LindelofSpace M]
   [FiniteDimensional ℝ F₁] [FiniteDimensional ℝ F₂] in
 include hϕ hcs hct₁ hct₂ in
-/-- **A bundle map read in a chart and two frames.** For a vector `v` of the model fibre of `V₁`,
-the image under `ϕ` of `t₁⁻¹ v`, read in the frame `t₂` and along the inverse chart, is a smooth
-function on the chart target. -/
+/-- *A bundle map read in a chart and two frames.* For a vector {lean}`v` of the model fibre of
+{lean}`V₁`, the image under {lean}`ϕ` of $`t_1^{-1} v`, read in the frame {lean}`t₂` and along the
+inverse chart, is a smooth function on the chart target. -/
 private theorem contDiffOn_trivialization_bundleMap_symm (v : F₁) :
     ContDiffOn ℝ ∞ (fun z ↦ (t₂ ⟨c.symm z, ϕ (c.symm z) (t₁.symm (c.symm z) v)⟩).2) c.target := by
   rw [← contMDiffOn_iff_contDiffOn]
@@ -107,10 +112,11 @@ private theorem contDiffOn_trivialization_bundleMap_symm (v : F₁) :
 
 omit [I.Boundaryless] [LindelofSpace M] [FiniteDimensional ℝ F₁] [FiniteDimensional ℝ F₂] in
 include hct₂ in
-/-- **A bundle map on chart extensions of test functions.** The bundle map `ϕ` sends the chart
-extension through the frame `t₁` of a test function `φ • v` to the sum of the chart extensions
-through the frame `t₂` of the test functions `ψₖ • bₖ`, whenever `ψₖ` is `φ` times the `k`-th
-coordinate in the basis `b` of `ϕ (t₁⁻¹ v)` read in `t₂`. -/
+/-- *A bundle map on chart extensions of test functions.* The bundle map {lean}`ϕ` sends the chart
+extension through the frame {lean}`t₁` of a test function $`\varphi \cdot v` to the sum of the chart
+extensions through the frame {lean}`t₂` of the test functions $`\psi_k \cdot b_k`, whenever
+$`\psi_k` is {lean}`φ` times the $`k`-th coordinate in the basis {lean}`b` of $`\phi(t_1^{-1}(v))`
+read in {lean}`t₂`. -/
 theorem mapCLM_chartTestCLM {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ F₂) (v : F₁)
     (φ : 𝓓(⟨c.target, c.open_target⟩, ℝ)) (ψ : ι → 𝓓(⟨c.target, c.open_target⟩, ℝ))
     (hψ : ∀ k z, ψ k z =
@@ -134,12 +140,12 @@ theorem mapCLM_chartTestCLM {ι : Type*} [Fintype ι] (b : Module.Basis ι ℝ F
   · simp [chartTestCLM_apply_of_notMem _ _ _ _ _ hm]
 
 include hcs in
-/-- **The components of `T ∘ ϕ` near a point of a chart.** Near every point `y` of the target of a
-smooth chart `c` with smooth inverse and frames `t₁`, `t₂` over its source, there are an open
-neighbourhood `B` of `y` in the chart target and smooth functions `gₖ` on the model space such
-that over `B`, for every functional `T` on the bundle tests of `V₂`, the component along `v` of
-`T ∘ ϕ` is `∑ₖ gₖ Sₖ`, for the components `Sₖ` of `T` along the vectors of the basis
-`Module.finBasis ℝ F₂`. -/
+/-- *The components of $`T \circ \phi` near a point of a chart.* Near every point {lean}`y` of the
+target of a smooth chart {lean}`c` with smooth inverse and frames {lean}`t₁`, {lean}`t₂` over its
+source, there are an open neighbourhood $`B` of {lean}`y` in the chart target and smooth functions
+$`g_k` on the model space such that over $`B`, for every functional $`T` on the bundle tests of
+{lean}`V₂`, the component along {lean}`v` of $`T \circ \phi` is $`\sum_k g_k S_k`, for the
+components $`S_k` of $`T` along the vectors of the basis {lean}`Module.finBasis ℝ F₂`. -/
 private theorem exists_restrictCLM_chartComponent_localOperatorDualCLM_mapLinearMap {y : E}
     (hy : y ∈ c.target) (v : F₁) :
     ∃ (B : Opens E) (g : Fin (Module.finrank ℝ F₂) → E → ℝ), (∀ k, ContDiff ℝ ∞ (g k)) ∧
@@ -189,12 +195,12 @@ open Bundle.Trivialization
 variable {T : BundleTest I F₂ V₂ →L_c[ℝ] ℝ} {x : M}
 
 include hϕ in
-/-- **The components of `T ∘ ϕ` in a chart at a point.** Every point `x` lies in the source of a
-smooth chart `c` with smooth inverse whose source lies over the base sets of the frames
-`trivializationAt` of `V₁` and `V₂` at `x`, such that for every `v`, near `c x`, the component
-along `v` of the transpose `T ∘ ϕ` of every functional `T` on the bundle tests of `V₂` is
-`∑ₖ gₖ Sₖ`, for smooth functions `gₖ` and the components `Sₖ` of `T` along the vectors of the
-basis `Module.finBasis ℝ F₂`. -/
+/-- *The components of $`T \circ \phi` in a chart at a point.* Every point {lean}`x` lies in the
+source of a smooth chart $`c` with smooth inverse whose source lies over the base sets of the frames
+{name}`trivializationAt` of {lean}`V₁` and {lean}`V₂` at {lean}`x`, such that for every $`v`, near
+$`c(x)`, the component along $`v` of the transpose $`T \circ \phi` of every functional $`T` on the
+bundle tests of {lean}`V₂` is $`\sum_k g_k S_k`, for smooth functions $`g_k` and the components
+$`S_k` of $`T` along the vectors of the basis {lean}`Module.finBasis ℝ F₂`. -/
 theorem exists_chart_restrictCLM_chartComponent_localOperatorDualCLM_mapLinearMap (x : M) :
     ∃ (c : OpenPartialHomeomorph M E) (hc : ContMDiffOn I 𝓘(ℝ, E) ∞ c c.source)
       (_ : ContMDiffOn 𝓘(ℝ, E) I ∞ c.symm c.target)
@@ -219,8 +225,9 @@ theorem exists_chart_restrictCLM_chartComponent_localOperatorDualCLM_mapLinearMa
       (hc := hc) (hcs := hcs) (hct₁ := hct₁) (hct₂ := hct₂) (c.map_source hx) v⟩
 
 include hϕ in
-/-- For an invariant notion of local regularity `Q`, if a functional `T` on the bundle tests of `V₂`
-satisfies `Q` near a point, so does its transpose `T ∘ ϕ` by a smooth bundle map `ϕ`. -/
+/-- For an invariant notion of local regularity {lean}`Q`, if a functional {lean}`T` on the bundle
+tests of {lean}`V₂` satisfies {lean}`Q` near a point, so does its transpose $`T \circ \phi` by a
+smooth bundle map {lean}`ϕ`. -/
 theorem IsLocallyAt.localOperatorDualCLM_mapLinearMap
     {Q : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop} (hQ : IsInvariantLocalRegularity Q)
     (h : IsLocallyAt Q T x) :
@@ -245,10 +252,10 @@ variable {ψ : ∀ x, V₂ x →ₗ[ℝ] V₁ x}
   (hϕψ : ∀ x v, ϕ x (ψ x v) = v)
 
 include hψ hϕψ in
-/-- **Bundle maps with a smooth right inverse preserve local regularity.** If the smooth bundle
-map `ϕ` has a smooth fibrewise right inverse `ψ`, for instance if `ϕ` is a smooth bundle
-isomorphism, then for every invariant notion of local regularity `Q` the transpose `T ∘ ϕ`
-satisfies `Q` near a point exactly when `T` does. -/
+/-- *Bundle maps with a smooth right inverse preserve local regularity.* If the smooth bundle map
+{lean}`ϕ` has a smooth fibrewise right inverse {lean}`ψ`, for instance if {lean}`ϕ` is a smooth
+bundle isomorphism, then for every invariant notion of local regularity {lean}`Q` the transpose
+$`T \circ \phi` satisfies {lean}`Q` near a point exactly when {lean}`T` does. -/
 theorem isLocallyAt_localOperatorDualCLM_mapLinearMap_iff
     {Q : (Ω : Opens E) → 𝓓'(Ω, ℂ) → E → Prop} (hQ : IsInvariantLocalRegularity Q) :
     IsLocallyAt Q (localOperatorDualCLM (ContMDiffSection.mapLinearMap ϕ hϕ) (fun _ _ ↦

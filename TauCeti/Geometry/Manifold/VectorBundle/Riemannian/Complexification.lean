@@ -10,77 +10,83 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
 public import TauCeti.LinearAlgebra.BilinearForm.Complexification
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import TauCeti.Geometry.Manifold.VectorBundle.Bilinear.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermitian metric of the complexification of a Riemannian bundle
 
-Let `E` be a real `C^n` vector bundle with a `C^n` Riemannian metric `g`, and `ℂ ⊗ E` its
-complexification, with fibres `ℂ ⊗[ℝ] E x` (`TauCeti.instContMDiffVectorBundleComplexification`).
-Writing a vector of `ℂ ⊗[ℝ] E x` as `s + i t` with real part `s` and imaginary part `t`, the
-formula
+Let $`E` be a real $`C^n` vector bundle with a $`C^n` Riemannian metric $`g`, and
+$`\mathbb{C} \otimes E` its complexification, with fibres $`\mathbb{C} \otimes_{\mathbb{R}} E x`
+({name}`TauCeti.instContMDiffVectorBundleComplexification`). Writing a vector of
+$`\mathbb{C} \otimes_{\mathbb{R}} E x` as $`s + i t` with real part $`s` and imaginary part $`t`,
+the formula
 
-`g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')`
+$`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')`
 
-defines a `C^n` Riemannian metric on `ℂ ⊗ E`
-(`Bundle.ContMDiffRiemannianMetric.complexification`). It restricts to `g` on real vectors and
-makes the real and the imaginary vectors orthogonal. It is invariant under multiplication by `i`,
-which sends `s + i t` to `-t + i s`
-(`Bundle.ContMDiffRiemannianMetric.complexification_inner_smul_I`), so it is the real part of a
-Hermitian metric on the complex fibres `ℂ ⊗[ℝ] E x`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`, an instance of
-`Bundle.ContMDiffRiemannianMetric.complexInnerProductSpace`),
+defines a $`C^n` Riemannian metric on $`\mathbb{C} \otimes E`
+({forward}`Bundle.ContMDiffRiemannianMetric.complexification`). It restricts to $`g` on real vectors
+and makes the real and the imaginary vectors orthogonal. It is invariant under multiplication by
+$`i`, which sends $`s + i t` to $`-t + i s`
+({forward}`Bundle.ContMDiffRiemannianMetric.complexification_inner_smul_I`), so it is the real part
+of a Hermitian metric on the complex fibres $`\mathbb{C} \otimes_{\mathbb{R}} E x`
+({forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`, an instance of
+{name}`Bundle.ContMDiffRiemannianMetric.complexInnerProductSpace`),
 
-`⟪s + i t, s' + i t'⟫ = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`
+$`\langle s + i t, s' + i t' \rangle = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`
 
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner`). On pure tensors
-`⟪z ⊗ v, w ⊗ u⟫ = conj z * w * g(v, u)`, so in every fibre the Hermitian metric is the
-sesquilinear complexification `LinearMap.BilinForm.sesqComplexification` of `g`
-(`complexificationInnerProductSpace_inner_eq_sesqComplexification`), and its norm
-(`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup`) satisfies
-`‖s + i t‖² = g(s, s) + g(t, t)`
-(`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup_norm_sq`).
+({forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner`). On pure
+tensors $`\langle z \otimes v, w \otimes u \rangle = \overline{z} \cdot w \cdot g(v, u)`, so in
+every fibre the Hermitian metric is the sesquilinear complexification
+{name}`LinearMap.BilinForm.sesqComplexification` of $`g`
+({forward (full := Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_eq_sesqComplexification)}`complexificationInnerProductSpace_inner_eq_sesqComplexification`),
+and its norm ({forward}`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup`)
+satisfies $`\|s + i t\|^2 = g(s, s) + g(t, t)`
+({forward}`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup_norm_sq`).
 
 This is the Hermitian structure on the complexification of a real bundle, such as the bundle
-`ℂ ⊗ Λᵏ T*M` of complex-valued differential forms with the metric induced by a Riemannian metric
-on `M`, on which complex-linear operators like the complexified exterior derivative are studied
-with `L²` methods.
+$`\mathbb{C} \otimes \Lambda^k(T)\cdot M` of complex-valued differential forms with the metric
+induced by a Riemannian metric on $`M`, on which complex-linear operators like the complexified
+exterior derivative are studied with $`L^2` methods.
 
 ## Main definitions
 
-* `Bundle.ContMDiffRiemannianMetric.complexification`: the metric
-  `g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')` on `ℂ ⊗ E`.
-* `Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup`,
-  `Bundle.ContMDiffRiemannianMetric.complexificationRealInnerProductSpace`,
-  `Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`: the norm, the real inner
-  product and the Hermitian inner product it puts on the fibres `ℂ ⊗[ℝ] E x`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexification`: the metric
+  $`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')` on $`\mathbb{C} \otimes E`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.complexificationRealInnerProductSpace`,
+  {forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`: the norm, the real
+  inner product and the Hermitian inner product it puts on the fibres
+  $`\mathbb{C} \otimes_{\mathbb{R}} E x`.
 
 ## Main results
 
-* `Bundle.ContMDiffRiemannianMetric.complexification_inner_smul_I`: `g_ℂ` is invariant under
-  multiplication by `i`.
-* `Bundle.ContMDiffRiemannianMetric.isContMDiffRiemannianBundle_complexification`: with these
-  real inner products, `ℂ ⊗ E` is a `C^n` Riemannian bundle.
-* `Bundle.ContMDiffRiemannianMetric.isContMDiffRiemannianBundle_rclikeToReal_complexification`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexification_inner_smul_I`: $`g_{\mathbb{C}}` is
+  invariant under multiplication by $`i`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isContMDiffRiemannianBundle_complexification`: with
+  these real inner products, $`\mathbb{C} \otimes E` is a $`C^n` Riemannian bundle.
+* {forward}`Bundle.ContMDiffRiemannianMetric.isContMDiffRiemannianBundle_rclikeToReal_complexification`:
   the same with the real structures of the fibres read off their Hermitian metrics.
-* `Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner`: the Hermitian metric
-  in terms of real and imaginary parts.
-* `Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_eq_complexification`:
-  the Hermitian metric is `⟪v, w⟫ = g_ℂ(v, w) + i g_ℂ(i v, w)`.
-* `Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_tmul_tmul`,
-  `complexificationInnerProductSpace_inner_eq_sesqComplexification`: it is the sesquilinear
-  complexification of `g`.
-* `Bundle.ContMDiffRiemannianMetric.re_inner_complexificationInnerProductSpace`: the real part of
-  the Hermitian metric is the complexified metric.
-* `Bundle.ContMDiffRiemannianMetric.continuousFiberNorm_complexification`: the norm of the
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner`: the Hermitian
+  metric in terms of real and imaginary parts.
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_eq_complexification`:
+  the Hermitian metric is $`\langle v, w \rangle = g_{\mathbb{C}}(v, w) + i g_{\mathbb{C}}(i v, w)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_tmul_tmul`,
+  {forward (full := Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner_eq_sesqComplexification)}`complexificationInnerProductSpace_inner_eq_sesqComplexification`:
+  it is the sesquilinear complexification of $`g`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.re_inner_complexificationInnerProductSpace`: the real
+  part of the Hermitian metric is the complexified metric.
+* {forward}`Bundle.ContMDiffRiemannianMetric.continuousFiberNorm_complexification`: the norm of the
   complexified metric is continuous on the total space.
-* `Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup_norm_sq`:
-  `‖s + i t‖² = g(s, s) + g(t, t)`.
+* {forward}`Bundle.ContMDiffRiemannianMetric.complexificationNormedAddCommGroup_norm_sq`:
+  $`\|s + i t\|^2 = g(s, s) + g(t, t)`.
 
 ## References
 
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2 (the complexification
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2 (the complexification
   of a real Euclidean vector space and its Hermitian structure).
-* L. I. Nicolaescu, *Lectures on the Geometry of Manifolds*, 3rd ed., World Scientific (2020),
+* L. I. Nicolaescu, _Lectures on the Geometry of Manifolds_, 3rd ed., World Scientific (2020),
   §2.2 (metrics on vector bundles).
 -/
 
@@ -99,9 +105,10 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB] {HB : Type*} 
   [VectorBundle ℝ F E] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℝ (E x)]
   [∀ x, TopologicalSpace (ℂ ⊗[ℝ] E x)] [∀ x, IsComplexificationTopology (E x)]
 
-/-- **The complexification of a Riemannian metric.** The metric
-`g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')` on the complexification `ℂ ⊗ E` of a real bundle
-with metric `g`, in terms of the real and imaginary parts of vectors of `ℂ ⊗[ℝ] E x`. -/
+/-- *The complexification of a Riemannian metric.* The metric
+$`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')` on the complexification
+$`\mathbb{C} \otimes E` of a real bundle with metric {lean}`g`, in terms of the real and imaginary
+parts of vectors of $`\mathbb{C} \otimes_{\mathbb{R}} E x`. -/
 def complexification (g : ContMDiffRiemannianMetric IB n F E) :
     ContMDiffRiemannianMetric IB n (Complexification F) (fun x ↦ ℂ ⊗[ℝ] E x) := by
   let : ∀ x, IsNormableSpace ℝ (E x) := fun x ↦
@@ -144,8 +151,8 @@ def complexification (g : ContMDiffRiemannianMetric IB n F E) :
   · exact (ContMDiff.bilinearComp_bundle g.contMDiff contMDiff_realPartCLM_bundle).add_section
       (ContMDiff.bilinearComp_bundle g.contMDiff contMDiff_imaginaryPartCLM_bundle)
 
-/-- The complexified metric is `g(s, s') + g(t, t')` on vectors with real parts `s`, `s'` and
-imaginary parts `t`, `t'`. -/
+/-- The complexified metric is $`g(s, s') + g(t, t')` on vectors with real parts $`s`, $`s'` and
+imaginary parts $`t`, $`t'`. -/
 @[simp]
 theorem complexification_inner (g : ContMDiffRiemannianMetric IB n F E) (x : B)
     (v w : ℂ ⊗[ℝ] E x) :
@@ -154,7 +161,8 @@ theorem complexification_inner (g : ContMDiffRiemannianMetric IB n F E) (x : B)
         g.inner x (imaginaryPart (E x) v) (imaginaryPart (E x) w) := by
   simp [complexification]
 
-/-- On pure tensors the complexified metric is `g_ℂ(z ⊗ v, w ⊗ u) = re (conj z * w) * g(v, u)`.
+/-- On pure tensors the complexified metric is
+$`g_{\mathbb{C}}(z \otimes v, w \otimes u) = re(\operatorname{conj}(z) \cdot w) \cdot g(v, u)`.
 -/
 theorem complexification_inner_tmul_tmul (g : ContMDiffRiemannianMetric IB n F E) (x : B)
     (z w : ℂ) (v u : E x) :
@@ -163,8 +171,8 @@ theorem complexification_inner_tmul_tmul (g : ContMDiffRiemannianMetric IB n F E
     smul_apply, smul_eq_mul, Complex.mul_re, Complex.conj_re, Complex.conj_im]
   ring
 
-/-- **The complexified metric is invariant under multiplication by `i`**, which sends `s + i t`
-to `-t + i s`. -/
+/-- *The complexified metric is invariant under multiplication by $`i`*, which sends $`s + i t`
+to $`-t + i s`. -/
 theorem complexification_inner_smul_I (g : ContMDiffRiemannianMetric IB n F E) (x : B)
     (v w : ℂ ⊗[ℝ] E x) :
     g.complexification.inner x (Complex.I • v) (Complex.I • w) =
@@ -176,9 +184,9 @@ theorem complexification_inner_smul_I (g : ContMDiffRiemannianMetric IB n F E) (
 
 /-! ### The Hermitian metric -/
 
-/-- The norm `‖s + i t‖ = √(g(s, s) + g(t, t))` of the complexified metric on a fibre
-`ℂ ⊗[ℝ] E x` of the complexification. It is the norm that the complexified metric installs
-through `Bundle.RiemannianBundle`, and induces the topology of the fibre. -/
+/-- The norm $`\|s + i t\| = \sqrt{g(s, s) + g(t, t)}` of the complexified metric on a fibre
+{lean}`ℂ ⊗[ℝ] E x` of the complexification. It is the norm that the complexified metric installs
+through {name}`Bundle.RiemannianBundle`, and induces the topology of the fibre. -/
 -- This is the body of the scoped fibre norm of `Bundle.RiemannianBundle`, written out because
 -- instance search cannot find that norm: `?V ?b =?= ℂ ⊗[ℝ] E x` does not unify `?V` with the
 -- complexified bundle. It agrees definitionally with that norm, which
@@ -190,11 +198,11 @@ def complexificationNormedAddCommGroup (g : ContMDiffRiemannianMetric IB n F E) 
     (g.complexification.toRiemannianMetric.continuousAt x)
     (g.complexification.toRiemannianMetric.isVonNBounded x)
 
-/-- The real inner product of the complexified metric on a fibre `ℂ ⊗[ℝ] E x` of the
-complexification, `⟪s + i t, s' + i t'⟫ = g(s, s') + g(t, t')`
-(`Bundle.ContMDiffRiemannianMetric.complexificationRealInnerProductSpace_inner`). It is the real
-part of `Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`, and its real module
-structure is that of `ℂ ⊗[ℝ] E x`. -/
+/-- The real inner product of the complexified metric on a fibre {lean}`ℂ ⊗[ℝ] E x` of the
+complexification, $`\langle s + i t, s' + i t' \rangle = g(s, s') + g(t, t')`
+({forward}`Bundle.ContMDiffRiemannianMetric.complexificationRealInnerProductSpace_inner`). It is the
+real part of {forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`, and its
+real module structure is that of {lean}`ℂ ⊗[ℝ] E x`. -/
 @[expose, implicit_reducible]
 def complexificationRealInnerProductSpace (g : ContMDiffRiemannianMetric IB n F E) (x : B) :
     letI := g.complexificationNormedAddCommGroup x
@@ -213,7 +221,7 @@ theorem complexificationRealInnerProductSpace_inner (g : ContMDiffRiemannianMetr
   rfl
 
 /-- The real module structure of the real inner product of the complexification is that of
-`ℂ ⊗[ℝ] E x`. -/
+{lean}`ℂ ⊗[ℝ] E x`. -/
 @[simp]
 theorem complexificationRealInnerProductSpace_toModule (g : ContMDiffRiemannianMetric IB n F E)
     (x : B) :
@@ -222,8 +230,8 @@ theorem complexificationRealInnerProductSpace_toModule (g : ContMDiffRiemannianM
       (inferInstance : Module ℝ (ℂ ⊗[ℝ] E x)) := by
   rfl
 
-/-- With the real inner products of `complexificationRealInnerProductSpace` on its fibres, the
-complexification of a bundle with a `C^n` Riemannian metric is a `C^n` Riemannian bundle. -/
+/-- With the real inner products of {name}`complexificationRealInnerProductSpace` on its fibres, the
+complexification of a bundle with a $`C^n` Riemannian metric is a $`C^n` Riemannian bundle. -/
 theorem isContMDiffRiemannianBundle_complexification (g : ContMDiffRiemannianMetric IB n F E) :
     letI : ∀ x, NormedAddCommGroup (ℂ ⊗[ℝ] E x) := g.complexificationNormedAddCommGroup
     letI : ∀ x, InnerProductSpace ℝ (ℂ ⊗[ℝ] E x) := g.complexificationRealInnerProductSpace
@@ -233,11 +241,11 @@ theorem isContMDiffRiemannianBundle_complexification (g : ContMDiffRiemannianMet
   ⟨⟨g.complexification.inner, g.complexification.contMDiff, fun x v w ↦
     g.complexificationRealInnerProductSpace_inner x v w⟩⟩
 
-/-- **The Hermitian metric of the complexification**: the complex inner product on a fibre
-`ℂ ⊗[ℝ] E x` whose real part is the complexified metric,
-`⟪s + i t, s' + i t'⟫ = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner`). Its complex module
-structure is that of `ℂ ⊗[ℝ] E x`. -/
+/-- *The Hermitian metric of the complexification*: the complex inner product on a fibre
+{lean}`ℂ ⊗[ℝ] E x` whose real part is the complexified metric,
+$`\langle s + i t, s' + i t' \rangle = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`
+({forward}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace_inner`). Its complex
+module structure is that of {lean}`ℂ ⊗[ℝ] E x`. -/
 @[expose, implicit_reducible]
 def complexificationInnerProductSpace (g : ContMDiffRiemannianMetric IB n F E) (x : B) :
     letI := g.complexificationNormedAddCommGroup x
@@ -246,7 +254,7 @@ def complexificationInnerProductSpace (g : ContMDiffRiemannianMetric IB n F E) (
   g.complexification.complexInnerProductSpace g.complexification_inner_smul_I x
 
 /-- The complex module structure of the Hermitian metric of the complexification is that of
-`ℂ ⊗[ℝ] E x`. -/
+{lean}`ℂ ⊗[ℝ] E x`. -/
 @[simp]
 theorem complexificationInnerProductSpace_toModule (g : ContMDiffRiemannianMetric IB n F E)
     (x : B) :
@@ -255,8 +263,9 @@ theorem complexificationInnerProductSpace_toModule (g : ContMDiffRiemannianMetri
       (inferInstance : Module ℂ (ℂ ⊗[ℝ] E x)) := by
   rfl
 
-/-- The Hermitian metric of the complexification is `⟪v, w⟫ = g_ℂ(v, w) + i g_ℂ(i v, w)` in terms of
-the complexified metric `g_ℂ`. -/
+/-- The Hermitian metric of the complexification is
+$`\langle v, w \rangle = g_{\mathbb{C}}(v, w) + i g_{\mathbb{C}}(i v, w)` in terms of the
+complexified metric $`g_{\mathbb{C}}`. -/
 theorem complexificationInnerProductSpace_inner_eq_complexification
     (g : ContMDiffRiemannianMetric IB n F E) (x : B) (v w : ℂ ⊗[ℝ] E x) :
     letI := g.complexificationNormedAddCommGroup x
@@ -266,11 +275,11 @@ theorem complexificationInnerProductSpace_inner_eq_complexification
         Complex.I * (g.complexification.inner x (Complex.I • v) w : ℂ) :=
   g.complexification.complexInnerProductSpace_inner g.complexification_inner_smul_I x v w
 
-/-- **The Hermitian metric of the complexification is `C^n`** in the sense of complex bundles: when
-the real structure of each fibre `ℂ ⊗[ℝ] E x` is read off its Hermitian metric
-(`NormedSpace.complexToReal`, `InnerProductSpace.rclikeToReal`), the complexification of a bundle
-with a `C^n` Riemannian metric is a `C^n` Riemannian bundle. This is the form in which the elliptic
-theory of complex bundles takes the metric. -/
+/-- *The Hermitian metric of the complexification is $`C^n`* in the sense of complex bundles: when
+the real structure of each fibre $`\mathbb{C} \otimes_{\mathbb{R}} E x` is read off its Hermitian
+metric ({name}`NormedSpace.complexToReal`, {name}`InnerProductSpace.rclikeToReal`), the
+complexification of a bundle with a $`C^n` Riemannian metric is a $`C^n` Riemannian bundle. This is
+the form in which the elliptic theory of complex bundles takes the metric. -/
 theorem isContMDiffRiemannianBundle_rclikeToReal_complexification
     (g : ContMDiffRiemannianMetric IB n F E) :
     letI := g.complexificationNormedAddCommGroup
@@ -296,8 +305,8 @@ theorem isContMDiffRiemannianBundle_rclikeToReal_complexification
   -- structure on the left, which is the one of `ℂ ⊗[ℝ] E x` definitionally
   rfl
 
-/-- **The Hermitian metric of the complexification** is
-`⟪s + i t, s' + i t'⟫ = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`. -/
+/-- *The Hermitian metric of the complexification* is
+$`\langle s + i t, s' + i t' \rangle = g(s, s') + g(t, t') + i (g(s, t') - g(t, s'))`. -/
 theorem complexificationInnerProductSpace_inner (g : ContMDiffRiemannianMetric IB n F E)
     (x : B) (v w : ℂ ⊗[ℝ] E x) :
     letI := g.complexificationNormedAddCommGroup x
@@ -314,7 +323,7 @@ theorem complexificationInnerProductSpace_inner (g : ContMDiffRiemannianMetric I
   ring
 
 /-- On pure tensors the Hermitian metric of the complexification is
-`⟪z ⊗ v, w ⊗ u⟫ = conj z * w * g(v, u)`. -/
+$`\langle z \otimes v, w \otimes u \rangle = \overline{z} \cdot w \cdot g(v, u)`. -/
 @[simp]
 theorem complexificationInnerProductSpace_inner_tmul_tmul (g : ContMDiffRiemannianMetric IB n F E)
     (x : B) (z w : ℂ) (v u : E x) :
@@ -325,8 +334,8 @@ theorem complexificationInnerProductSpace_inner_tmul_tmul (g : ContMDiffRiemanni
   simp only [realPart_tmul, imaginaryPart_tmul, map_smul, smul_apply, smul_eq_mul]
   apply Complex.ext <;> simp <;> ring
 
-/-- **The Hermitian metric of the complexification is the sesquilinear complexification of `g`**
-(`LinearMap.BilinForm.sesqComplexification`) in every fibre. -/
+/-- *The Hermitian metric of the complexification is the sesquilinear complexification of {lean}`g`*
+({name}`LinearMap.BilinForm.sesqComplexification`) in every fibre. -/
 theorem complexificationInnerProductSpace_inner_eq_sesqComplexification
     (g : ContMDiffRiemannianMetric IB n F E) (x : B) (v w : ℂ ⊗[ℝ] E x) :
     letI := g.complexificationNormedAddCommGroup x
@@ -345,7 +354,7 @@ theorem complexificationInnerProductSpace_inner_eq_sesqComplexification
         ContinuousLinearMap.toLinearMap₁₂_apply_apply_apply]
 
 /-- The real part of the Hermitian metric of the complexification is the complexified metric,
-`Re ⟪v, w⟫ = g_ℂ(v, w)`. -/
+$`\operatorname{Re} \langle v, w \rangle = g_{\mathbb{C}}(v, w)`. -/
 @[simp]
 theorem re_inner_complexificationInnerProductSpace (g : ContMDiffRiemannianMetric IB n F E)
     (x : B) (v w : ℂ ⊗[ℝ] E x) :
@@ -365,7 +374,7 @@ theorem continuousFiberNorm_complexification (g : ContMDiffRiemannianMetric IB n
   have := g.isContMDiffRiemannianBundle_complexification.toIsContinuousRiemannianBundle
   infer_instance
 
-/-- The norm of the complexified metric is `‖s + i t‖² = g(s, s) + g(t, t)`. -/
+/-- The norm of the complexified metric is $`\|s + i t\|^2 = g(s, s) + g(t, t)`. -/
 theorem complexificationNormedAddCommGroup_norm_sq (g : ContMDiffRiemannianMetric IB n F E)
     (x : B) (v : ℂ ⊗[ℝ] E x) :
     letI := g.complexificationNormedAddCommGroup x
