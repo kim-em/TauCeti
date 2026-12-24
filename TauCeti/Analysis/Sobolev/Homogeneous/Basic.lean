@@ -23,73 +23,85 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.HilbertSchmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homogeneous Sobolev seminorms of `L²` functions
+# Homogeneous Sobolev seminorms of $`L^2` functions
 
-For a function `f ∈ L²(E; F)` on a finite-dimensional real inner product space `E`, with values in
-a complex Hilbert space `F`, and a real `s`, the homogeneous Sobolev seminorm is
+For a function $`f \in L^2(E; F)` on a finite-dimensional real inner product space $`E`, with values
+in a complex Hilbert space $`F`, and a real $`s`, the homogeneous Sobolev seminorm is
 
-`|f|_{\dot H^s} = ‖ ‖2πξ‖ˢ 𝓕 f ‖_{L²}`,
+$`|f|_{\dot H^s} = \| \|2\pi\xi\|^s \mathcal{F} f \|_{L^2}`,
 
-where `𝓕` is Mathlib's Fourier transform on `L²`, normalized by `𝓕 f(ξ) = ∫ e^{-2πi⟪x, ξ⟫} f(x) dx`.
-In this normalization the derivative `∂ₘ` has symbol `2πi⟪ξ, m⟫`, so the factor `2π` makes
-`|f|_{\dot H^1}` the `L²` norm of the gradient of `f`. The seminorm is recorded as an extended
-nonnegative real, `MeasureTheory.Lp.eHomogeneousSobolevNorm f s`, which is infinite exactly when
-`‖2πξ‖ˢ 𝓕 f` is not square integrable; no homogeneous Sobolev space is formed. These seminorms
-measure the size of initial data in scale-invariant form: under `f ↦ f(λ ·)` the seminorm
-`|f|_{\dot H^s}` scales by `λ^{s - d/2}`, so for the Navier–Stokes equations in dimension three the
-critical one is `|u₀|_{\dot H^{1/2}}`.
+where $`\mathcal{F}` is Mathlib's Fourier transform on $`L^2`, normalized by
+$`\mathcal{F} f(\xi) = \int e^{-2\pi i\langle x, \xi\rangle} f(x) \, dx`. In this normalization the
+derivative $`\partial_m` has symbol $`2\pi i\langle \xi, m\rangle`, so the factor $`2\pi` makes
+$`|f|_{\dot H^1}` the $`L^2` norm of the gradient of $`f`. The seminorm is recorded as an extended
+nonnegative real, {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm` applied to $`f` and $`s`,
+which is infinite exactly when $`\|2\pi\xi\|^s \mathcal{F} f` is not square integrable; no
+homogeneous Sobolev space is formed. These seminorms measure the size of initial data in
+scale-invariant form: under $`f \mapsto f(\lambda \cdot)` the seminorm $`|f|_{\dot H^s}` scales by
+$`\lambda^{s - d/2}`, so for the Navier–Stokes equations in dimension three the critical one is
+$`|u_0|_{\dot H^{1/2}}`.
 
 ## Main declarations
 
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm f s`: the seminorm `|f|_{\dot H^s}`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_one`: `|f|_{\dot H^1} = ‖ 2π‖ξ‖ 𝓕 f ‖_{L²}`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_zero_left`,
-  `MeasureTheory.Lp.eHomogeneousSobolevNorm_smul`,
-  `MeasureTheory.Lp.eHomogeneousSobolevNorm_add_le`:
-  `f ↦ |f|_{\dot H^s}` vanishes at zero, is absolutely homogeneous and satisfies the triangle
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm` applied to $`f` and $`s`: the seminorm
+  $`|f|_{\dot H^s}`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_one`:
+  $`|f|_{\dot H^1} = \| 2\pi\|\xi\| \mathcal{F} f \|_{L^2}`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_zero_left`,
+  {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_smul`,
+  {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_add_le`:
+  $`f \mapsto |f|_{\dot H^s}` vanishes at zero, is absolutely homogeneous and satisfies the triangle
   inequality.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_sq`: for `s ≥ 0`,
-  `|f|²_{\dot H^s} = ∫ (2π‖ξ‖)^{2s} ‖𝓕 f(ξ)‖² dξ`, and
-  `MeasureTheory.Lp.eHomogeneousSobolevNorm_sq_eq_lintegral`: for every real `s`,
-  `|f|²_{\dot H^s} = ∫ ((2π‖ξ‖)^s)² ‖𝓕 f(ξ)‖² dξ`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_ne_top_iff_memSobolev`: for `s ≥ 0`, `|f|_{\dot H^s}` is
-  finite if and only if `f` is in the Bessel-potential space `Hˢ`; quantitatively
-  (`MeasureTheory.Lp.eHomogeneousSobolevNorm_le_of_besselPotential_eq`),
-  `|f|_{\dot H^s} ≤ (2π) ^ s ‖J^s f‖_{L²}`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_zero`: Plancherel, `|f|_{\dot H^0} = ‖f‖_{L²}`; in
-  squared form, `MeasureTheory.Lp.enorm_sq_eq_lintegral_fourier`.
-* `MeasureTheory.Lp.sum_enorm_fourier_apply_sq_ae_eq` and
-  `MeasureTheory.Lp.eHomogeneousSobolevNorm_one_sq`: if the distributional derivatives
-  `∂_{bᵢ} f` along an orthonormal basis `(bᵢ)` are the `L²` functions `dᵢ`, then
-  `∑ᵢ ‖𝓕 dᵢ(ξ)‖² = (2π‖ξ‖)² ‖𝓕 f(ξ)‖²` almost everywhere, and
-  `|f|²_{\dot H^1} = ∑ᵢ ‖dᵢ‖²_{L²}`, the squared `L²` norm of the gradient.
-* `SchwartzMap.eNorm_sqrtNegLaplacianFourierToLp` identifies the extended norm of `D f̂` with the
-  order-one homogeneous Sobolev seminorm; `SchwartzMap.norm_sqrtNegLaplacianFourierToLp_sq`
-  identifies its squared norm with the gradient energy.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_dilateLp`: the normalized dilation of `L²` by `r > 0`
-  multiplies `|f|_{\dot H^s}` by `r ^ (-s)`, for every real `s`.
-* `TauCeti.eHomogeneousSobolevNorm_rpow_smul_dilateLp`: for a real field `u₀` on a space of
-  dimension `d`, `|λ u₀(λ ·)|_{\dot H^s} = λ ^ (s + 1 - d/2) |u₀|_{\dot H^s}`, where
-  `λ u₀(λ ·)` is written as a multiple of a normalized dilation
-  (`TauCeti.ae_eq_rpow_smul_dilateLp`). This is the scaling of Navier–Stokes initial data.
-* `MeasureTheory.Lp.enorm_translateLp_sub_le`: `‖f (· + h) - f‖_{L²} ≤ ‖h‖ |f|_{\dot H^1}`.
-* `TauCeti.HasWeakFDerivOn.eHomogeneousSobolevNorm_one_eq_eLpNorm_hilbertSchmidtNorm`: for a
-  function `f ∈ L²` with values in a real Hilbert space and a weak derivative `D ∈ L²`, the
-  seminorm `|f|_{\dot H^1}` of its complexification is the `L²` norm of `x ↦ ‖D x‖_HS`.
-* `TauCeti.ofReal_sum_norm_apply_sq`: for such `f` the squared `L²` norm of the gradient is
-  `∫ (2π‖ξ‖)² ‖𝓕 (f + 0 i)(ξ)‖²`, where `TauCeti.complexificationOfRealLpₗᵢ` is the complexification
-  `f ↦ f + 0 i`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_le_rpow_mul_rpow`: the interpolation inequality
-  `|f|_{\dot H^{(1-θ)s₀ + θs₁}} ≤ |f|_{\dot H^{s₀}}^{1-θ} |f|_{\dot H^{s₁}}^θ` for `s₀, s₁ ≥ 0`
-  and `θ ∈ [0, 1]`.
-* `MeasureTheory.Lp.eHomogeneousSobolevNorm_half_sq_le`: its case
-  `|f|²_{\dot H^{1/2}} ≤ ‖f‖_{L²} |f|_{\dot H^1}`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_sq`: for $`s \ge 0`,
+  $`|f|^2_{\dot H^s} = \int (2\pi\|\xi\|)^{2s} \|\mathcal{F} f(\xi)\|^2 \, d\xi`, and
+  {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_sq_eq_lintegral`: for every real $`s`,
+  $`|f|^2_{\dot H^s} = \int ((2\pi\|\xi\|)^s)^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_ne_top_iff_memSobolev`: for $`s \ge 0`,
+  $`|f|_{\dot H^s}` is finite if and only if $`f` is in the Bessel-potential space $`H^s`;
+  quantitatively ({forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_le_of_besselPotential_eq`),
+  $`|f|_{\dot H^s} \le (2\pi)^s \|J^s f\|_{L^2}`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_zero`: Plancherel,
+  $`|f|_{\dot H^0} = \|f\|_{L^2}`; in squared form,
+  {forward}`MeasureTheory.Lp.enorm_sq_eq_lintegral_fourier`.
+* {forward}`MeasureTheory.Lp.sum_enorm_fourier_apply_sq_ae_eq` and
+  {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_one_sq`: if the distributional derivatives
+  $`\partial_{b_i} f` along an orthonormal basis $`(b_i)` are the $`L^2` functions $`d_i`, then
+  $`\sum_i \|\mathcal{F} d_i(\xi)\|^2 = (2\pi\|\xi\|)^2 \|\mathcal{F} f(\xi)\|^2` almost everywhere,
+  and $`|f|^2_{\dot H^1} = \sum_i \|d_i\|^2_{L^2}`, the squared $`L^2` norm of the gradient.
+* {forward}`SchwartzMap.eNorm_sqrtNegLaplacianFourierToLp` identifies the extended norm of
+  $`D \hat f` with the order-one homogeneous Sobolev seminorm;
+  {forward}`SchwartzMap.norm_sqrtNegLaplacianFourierToLp_sq` identifies its squared norm with the
+  gradient energy.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_dilateLp`: the normalized dilation of $`L^2` by
+  $`r > 0` multiplies $`|f|_{\dot H^s}` by $`r^{-s}`, for every real $`s`.
+* {forward}`TauCeti.eHomogeneousSobolevNorm_rpow_smul_dilateLp`: for a real field $`u_0` on a space
+  of dimension $`d`,
+  $`|\lambda u_0(\lambda \cdot)|_{\dot H^s} = \lambda^{s + 1 - d/2} |u_0|_{\dot H^s}`, where
+  $`\lambda u_0(\lambda \cdot)` is written as a multiple of a normalized dilation
+  ({forward}`TauCeti.ae_eq_rpow_smul_dilateLp`). This is the scaling of Navier–Stokes initial data.
+* {forward}`MeasureTheory.Lp.enorm_translateLp_sub_le`:
+  $`\|f(\cdot + h) - f\|_{L^2} \le \|h\| \, |f|_{\dot H^1}`.
+* {forward}`TauCeti.HasWeakFDerivOn.eHomogeneousSobolevNorm_one_eq_eLpNorm_hilbertSchmidtNorm`: for
+  a function $`f \in L^2` with values in a real Hilbert space and a weak derivative $`D \in L^2`,
+  the seminorm $`|f|_{\dot H^1}` of its complexification is the $`L^2` norm of
+  $`x \mapsto \|D(x)\|_{\mathrm{HS}}`.
+* {forward}`TauCeti.ofReal_sum_norm_apply_sq`: for such $`f` the squared $`L^2` norm of the gradient
+  is $`\int (2\pi\|\xi\|)^2 \|\mathcal{F}(f + 0 i)(\xi)\|^2`, where
+  {forward}`TauCeti.complexificationOfRealLpₗᵢ` is the complexification $`f \mapsto f + 0 i`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_le_rpow_mul_rpow`: the interpolation inequality
+  $`|f|_{\dot H^{(1-\theta)s_0 + \theta s_1}} \le |f|_{\dot H^{s_0}}^{1-\theta} |f|_{\dot H^{s_1}}^\theta`
+  for $`s_0, s_1 \ge 0` and $`\theta \in [0, 1]`.
+* {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_half_sq_le`: its case
+  $`|f|^2_{\dot H^{1/2}} \le \|f\|_{L^2} |f|_{\dot H^1}`.
 
 ## References
 
-* T. Tao, *254A: Incompressible fluid equations*, lecture notes, 2018, Notes 1: the homogeneous
+* T. Tao, _254A: Incompressible fluid equations_, lecture notes, 2018, Notes 1: the homogeneous
   Sobolev norms of the critical Navier–Stokes theory.
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, §1.3.1: homogeneous Sobolev spaces and their interpolation
@@ -109,26 +121,28 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- The **homogeneous Sobolev seminorm** `|f|_{\dot H^s} = ‖ ‖2πξ‖ˢ 𝓕 f ‖_{L²}` of `f ∈ L²(E; F)`,
-as an extended nonnegative real. It is infinite when `‖2πξ‖ˢ 𝓕 f` is not square integrable. With the
-factor `2π`, `|f|_{\dot H^1}` is the `L²` norm of the gradient of `f`
-(`MeasureTheory.Lp.eHomogeneousSobolevNorm_one_sq`). -/
+/-- The *homogeneous Sobolev seminorm* $`|f|_{\dot H^s} = \| \|2\pi\xi\|^s \mathcal{F} f \|_{L^2}`
+of $`f \in L^2(E; F)`, as an extended nonnegative real. It is infinite when
+$`\|2\pi\xi\|^s \mathcal{F} f` is not square integrable. With the factor $`2\pi`, $`|f|_{\dot H^1}`
+is the $`L^2` norm of the gradient of {lean}`f`
+({forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_one_sq`). -/
 def eHomogeneousSobolevNorm (f : Lp F 2 (volume : Measure E)) (s : ℝ) : ℝ≥0∞ :=
   eLpNorm (fun ξ ↦ (2 * π * ‖ξ‖) ^ s • (𝓕 f : Lp F 2 (volume : Measure E)) ξ) 2 volume
 
-/-- The defining formula `|f|_{\dot H^s} = ‖ ‖2πξ‖ˢ 𝓕 f ‖_{L²}`. -/
+/-- The defining formula $`|f|_{\dot H^s} = \| \|2\pi\xi\|^s \mathcal{F} f \|_{L^2}`. -/
 theorem eHomogeneousSobolevNorm_def (f : Lp F 2 (volume : Measure E)) (s : ℝ) :
     eHomogeneousSobolevNorm f s =
       eLpNorm (fun ξ ↦ (2 * π * ‖ξ‖) ^ s • (𝓕 f : Lp F 2 (volume : Measure E)) ξ) 2 volume :=
   (rfl)
 
-/-- The order-one seminorm `|f|_{\dot H^1} = ‖ 2π‖ξ‖ 𝓕 f ‖_{L²}`, without the real power. -/
+/-- The order-one seminorm $`|f|_{\dot H^1} = \| 2\pi\|\xi\| \mathcal{F} f \|_{L^2}`, without the
+real power. -/
 theorem eHomogeneousSobolevNorm_one (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f 1 =
       eLpNorm (fun ξ ↦ (2 * π * ‖ξ‖) • (𝓕 f : Lp F 2 (volume : Measure E)) ξ) 2 volume := by
   simp only [eHomogeneousSobolevNorm_def, Real.rpow_one]
 
-/-- The homogeneous seminorms of the zero function vanish: `|0|_{\dot H^s} = 0`. -/
+/-- The homogeneous seminorms of the zero function vanish: $`|0|_{\dot H^s} = 0`. -/
 @[simp]
 theorem eHomogeneousSobolevNorm_zero_left (s : ℝ) :
     eHomogeneousSobolevNorm (0 : Lp F 2 (volume : Measure E)) s = 0 := by
@@ -137,8 +151,8 @@ theorem eHomogeneousSobolevNorm_zero_left (s : ℝ) :
   filter_upwards [Lp.coeFn_zero F 2 (volume : Measure E)] with ξ hξ
   rw [hξ, Pi.zero_apply, smul_zero]
 
-/-- The homogeneous seminorms are absolutely homogeneous: `|c • f|_{\dot H^s} = ‖c‖ |f|_{\dot H^s}`
-for `c : ℂ`. -/
+/-- The homogeneous seminorms are absolutely homogeneous:
+$`|c \cdot f|_{\dot H^s} = \|c\| \, |f|_{\dot H^s}` for $`c : \mathbb{C}`. -/
 @[simp]
 theorem eHomogeneousSobolevNorm_smul (c : ℂ) (f : Lp F 2 (volume : Measure E)) (s : ℝ) :
     eHomogeneousSobolevNorm (c • f) s = ‖c‖ₑ * eHomogeneousSobolevNorm f s := by
@@ -148,8 +162,8 @@ theorem eHomogeneousSobolevNorm_smul (c : ℂ) (f : Lp F 2 (volume : Measure E))
   filter_upwards [Lp.coeFn_smul c (𝓕 f : Lp F 2 (volume : Measure E))] with ξ hξ
   simp [hξ, smul_comm c]
 
-/-- **The triangle inequality** for the homogeneous seminorms:
-`|f + g|_{\dot H^s} ≤ |f|_{\dot H^s} + |g|_{\dot H^s}`. -/
+/-- *The triangle inequality* for the homogeneous seminorms:
+$`|f + g|_{\dot H^s} \le |f|_{\dot H^s} + |g|_{\dot H^s}`. -/
 theorem eHomogeneousSobolevNorm_add_le (f g : Lp F 2 (volume : Measure E)) (s : ℝ) :
     eHomogeneousSobolevNorm (f + g) s ≤
       eHomogeneousSobolevNorm f s + eHomogeneousSobolevNorm g s := by
@@ -159,10 +173,10 @@ theorem eHomogeneousSobolevNorm_add_le (f g : Lp F 2 (volume : Measure E)) (s : 
   filter_upwards [Lp.coeFn_add (𝓕 f : Lp F 2 (volume : Measure E)) (𝓕 g)] with ξ hξ
   simp only [hξ, Pi.add_apply, smul_add]
 
-/-- **The Fourier integral of a homogeneous Sobolev seminorm, for every real order.**
-`|f|²_{\dot H^s} = ∫ ((2π‖ξ‖)^s)² ‖𝓕 f(ξ)‖² dξ` for every real `s`. Unlike
-`MeasureTheory.Lp.eHomogeneousSobolevNorm_sq`, the power is taken in `ℝ`, where `0^s` is finite, so
-negative `s` is allowed. -/
+/-- *The Fourier integral of a homogeneous Sobolev seminorm, for every real order.*
+$`|f|^2_{\dot H^s} = \int ((2\pi\|\xi\|)^s)^2 \|\mathcal{F} f(\xi)\|^2 \, d\xi` for every real
+{lean}`s`. Unlike {forward}`MeasureTheory.Lp.eHomogeneousSobolevNorm_sq`, the power is taken in
+$`\mathbb{R}`, where $`0^s` is finite, so negative {lean}`s` is allowed. -/
 theorem eHomogeneousSobolevNorm_sq_eq_lintegral (s : ℝ) (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f s ^ 2 =
       ∫⁻ ξ, ENNReal.ofReal (((2 * π * ‖ξ‖) ^ s) ^ 2) *
@@ -177,8 +191,8 @@ theorem eHomogeneousSobolevNorm_sq_eq_lintegral (s : ℝ) (f : Lp F 2 (volume : 
   refine lintegral_congr fun ξ ↦ ?_
   rw [eNorm_smul, Real.eNorm_of_nonneg (by positivity), mul_pow, ENNReal.ofReal_pow (by positivity)]
 
-/-- **The Fourier integral of a homogeneous Sobolev seminorm.** For `s ≥ 0`,
-`|f|²_{\dot H^s} = ∫ (2π‖ξ‖)^{2s} ‖𝓕 f(ξ)‖² dξ`. -/
+/-- *The Fourier integral of a homogeneous Sobolev seminorm.* For $`s \ge 0`,
+$`|f|^2_{\dot H^s} = \int (2\pi\|\xi\|)^{2s} \|\mathcal{F} f(\xi)\|^2 \, d\xi`. -/
 theorem eHomogeneousSobolevNorm_sq {s : ℝ} (hs : 0 ≤ s) (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f s ^ 2 = ∫⁻ ξ, ENNReal.ofReal (2 * π * ‖ξ‖) ^ (2 * s) *
       ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ₑ ^ 2 := by
@@ -187,9 +201,11 @@ theorem eHomogeneousSobolevNorm_sq {s : ℝ} (hs : 0 ≤ s) (f : Lp F 2 (volume 
   rw [ENNReal.ofReal_pow (by positivity), ← ENNReal.ofReal_rpow_of_nonneg (by positivity) hs,
     ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul, Nat.cast_ofNat, mul_comm s]
 
-/-- **The homogeneous seminorm is bounded by the Bessel-potential norm.** For `s ≥ 0`, if the
-Bessel potential `J^s f` of `f ∈ L²` is the `L²` function `g`, then
-`|f|_{\dot H^s} ≤ (2π) ^ s ‖g‖_{L²}`, since `(2π‖ξ‖) ^ s ≤ (2π) ^ s (1 + ‖ξ‖ ^ 2) ^ (s / 2)`. -/
+/-- *The homogeneous seminorm is bounded by the Bessel-potential norm.* For $`s \ge 0`, if the
+Bessel potential $`J^s f` of $`f \in L^2` is the $`L^2` function {lean}`g`, then
+$`|f|_{\dot H^s} \le (2\pi)^s \|g\|_{L^2}`, since
+$`(2\pi\|\xi\|)^s \le (2\pi)^s (1 + \|\xi\|^2)^{s / 2}`.
+-/
 theorem eHomogeneousSobolevNorm_le_of_besselPotential_eq {s : ℝ} (hs : 0 ≤ s)
     {f g : Lp F 2 (volume : Measure E)}
     (h : besselPotential E F s (f : 𝓢'(E, F)) = (g : 𝓢'(E, F))) :
@@ -214,8 +230,8 @@ theorem eHomogeneousSobolevNorm_le_of_besselPotential_eq {s : ℝ} (hs : 0 ≤ s
   rw [← sq_rpow_div_two (norm_nonneg ξ)]
   exact rpow_le_rpow (by positivity) (by linarith) (by positivity)
 
-/-- **`Hˢ` and the homogeneous seminorm.** For `s ≥ 0`, a function `f ∈ L²` is in the
-Bessel-potential space `Hˢ` if and only if `|f|_{\dot H^s}` is finite. -/
+/-- *$`H^s` and the homogeneous seminorm.* For $`s \ge 0`, a function $`f \in L^2` is in the
+Bessel-potential space $`H^s` if and only if $`|f|_{\dot H^s}` is finite. -/
 theorem eHomogeneousSobolevNorm_ne_top_iff_memSobolev {s : ℝ} (hs : 0 ≤ s)
     (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f s ≠ ∞ ↔ MemSobolev s 2 (f : 𝓢'(E, F)) := by
@@ -243,21 +259,22 @@ theorem eHomogeneousSobolevNorm_ne_top_iff_memSobolev {s : ℝ} (hs : 0 ≤ s)
   refine ⟨hmem.toLp _, ?_⟩
   exact ((toTemperedDistribution_eq_smulLeftCLM_iff hg _ _).2 hmem.coeFn_toLp).symm
 
-/-- **Plancherel's identity** for the homogeneous seminorm of order zero:
-`|f|_{\dot H^0} = ‖f‖_{L²}`. -/
+/-- *Plancherel's identity* for the homogeneous seminorm of order zero:
+$`|f|_{\dot H^0} = \|f\|_{L^2}`. -/
 @[simp]
 theorem eHomogeneousSobolevNorm_zero (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f 0 = ‖f‖ₑ := by
   simpa only [eHomogeneousSobolevNorm_def, Real.rpow_zero, one_smul] using eLpNorm_fourier_eq f
 
-/-- **Plancherel** in the form `‖f‖² = ∫ ‖𝓕 f‖²`, as extended reals. -/
+/-- *Plancherel* in the form $`\|f\|^2 = \int \|\mathcal{F} f\|^2`, as extended reals. -/
 theorem enorm_sq_eq_lintegral_fourier (f : Lp F 2 (volume : Measure E)) :
     ‖f‖ₑ ^ 2 = ∫⁻ ξ, ‖(𝓕 f : Lp F 2 (volume : Measure E)) ξ‖ₑ ^ 2 := by
   simpa using eHomogeneousSobolevNorm_sq le_rfl f
 
-/-- **The partial derivatives on the Fourier side.** If `(bᵢ)` is an orthonormal basis of `E` and
-the distributional derivatives `∂_{bᵢ} f` of `f ∈ L²` are the `L²` functions `dᵢ`, then
-`∑ᵢ ‖𝓕 dᵢ(ξ)‖² = (2π‖ξ‖)² ‖𝓕 f(ξ)‖²` for almost every `ξ`. -/
+/-- *The partial derivatives on the Fourier side.* If $`(b_i)` is an orthonormal basis of {lean}`E`
+and the distributional derivatives $`\partial_{b_i} f` of $`f \in L^2` are the $`L^2` functions
+$`d_i`, then $`\sum_i \|\mathcal{F} d_i(\xi)\|^2 = (2\pi\|\xi\|)^2 \|\mathcal{F} f(\xi)\|^2` for
+almost every $`\xi`. -/
 theorem sum_enorm_fourier_apply_sq_ae_eq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (f : Lp F 2 (volume : Measure E)) {d : ι → Lp F 2 (volume : Measure E)}
     (hd : ∀ i, ∂_{b i} (f : 𝓢'(E, F)) = d i) :
@@ -280,9 +297,9 @@ theorem sum_enorm_fourier_apply_sq_ae_eq {ι : Type*} [Fintype ι] (b : Orthonor
   congr 2
   ring
 
-/-- **The homogeneous seminorm of order one is the `L²` norm of the gradient.** If `(bᵢ)` is an
-orthonormal basis of `E` and the distributional derivatives `∂_{bᵢ} f` of `f ∈ L²` are the `L²`
-functions `dᵢ`, then `|f|²_{\dot H^1} = ∑ᵢ ‖dᵢ‖²_{L²}`. -/
+/-- *The homogeneous seminorm of order one is the $`L^2` norm of the gradient.* If $`(b_i)` is an
+orthonormal basis of {lean}`E` and the distributional derivatives $`\partial_{b_i} f` of
+$`f \in L^2` are the $`L^2` functions $`d_i`, then $`|f|^2_{\dot H^1} = \sum_i \|d_i\|^2_{L^2}`. -/
 theorem eHomogeneousSobolevNorm_one_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     (f : Lp F 2 (volume : Measure E)) {d : ι → Lp F 2 (volume : Measure E)}
     (hd : ∀ i, ∂_{b i} (f : 𝓢'(E, F)) = d i) :
@@ -293,9 +310,9 @@ theorem eHomogeneousSobolevNorm_one_sq {ι : Type*} [Fintype ι] (b : Orthonorma
     eHomogeneousSobolevNorm_sq_eq_lintegral]
   simp_rw [Real.rpow_one]
 
-/-- **Interpolation of homogeneous seminorms.** For `s₀, s₁ ≥ 0` and `θ ∈ [0, 1]`,
-`|f|_{\dot H^{(1-θ)s₀ + θs₁}} ≤ |f|_{\dot H^{s₀}}^{1-θ} |f|_{\dot H^{s₁}}^θ`: the map
-`s ↦ log |f|_{\dot H^s}` is convex on `[0, ∞)`. -/
+/-- *Interpolation of homogeneous seminorms.* For $`s_0, s_1 \ge 0` and $`\theta \in [0, 1]`,
+$`|f|_{\dot H^{(1-\theta)s_0 + \theta s_1}} \le |f|_{\dot H^{s_0}}^{1-\theta} |f|_{\dot H^{s_1}}^\theta`:
+the map $`s \mapsto \log |f|_{\dot H^s}` is convex on $`[0, \infty)`. -/
 theorem eHomogeneousSobolevNorm_le_rpow_mul_rpow {s₀ s₁ θ : ℝ} (hs₀ : 0 ≤ s₀) (hs₁ : 0 ≤ s₁)
     (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f ((1 - θ) * s₀ + θ * s₁) ≤
@@ -315,10 +332,10 @@ theorem eHomogeneousSobolevNorm_le_rpow_mul_rpow {s₀ s₁ θ : ℝ} (hs₀ : 0
     (by positivity), ← ENNReal.rpow_add_of_nonneg _ _ hθ' hθ₀, sub_add_cancel, ENNReal.rpow_one]
   ring_nf
 
-/-- **The interpolation inequality at order one half**:
-`|f|²_{\dot H^{1/2}} ≤ ‖f‖_{L²} |f|_{\dot H^1}`.
-Together with `MeasureTheory.Lp.eHomogeneousSobolevNorm_one_sq` this is
-`|f|²_{\dot H^{1/2}} ≤ ‖f‖_{L²} ‖∇f‖_{L²}`. -/
+/-- *The interpolation inequality at order one half*:
+$`|f|^2_{\dot H^{1/2}} \le \|f\|_{L^2} |f|_{\dot H^1}`.
+Together with {name}`MeasureTheory.Lp.eHomogeneousSobolevNorm_one_sq` this is
+$`|f|^2_{\dot H^{1/2}} \le \|f\|_{L^2} \|\nabla f\|_{L^2}`. -/
 theorem eHomogeneousSobolevNorm_half_sq_le (f : Lp F 2 (volume : Measure E)) :
     eHomogeneousSobolevNorm f (1 / 2) ^ 2 ≤ ‖f‖ₑ * eHomogeneousSobolevNorm f 1 := by
   have h := eHomogeneousSobolevNorm_le_rpow_mul_rpow le_rfl zero_le_one (θ := 1 / 2)
@@ -330,10 +347,11 @@ theorem eHomogeneousSobolevNorm_half_sq_le (f : Lp F 2 (volume : Measure E)) :
   calc _ ≤ ((‖f‖ₑ * eHomogeneousSobolevNorm f 1) ^ (1 / 2 : ℝ)) ^ 2 := pow_le_pow_left h _
     _ = _ := by rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
 
-/-- **Dilations scale the homogeneous seminorms.** The normalized dilation
-`f ↦ r ^ (-n / 2) • f (r⁻¹ • ·)` of `L²` by `r > 0`, where `n` is the dimension of `E`, multiplies
-`|f|_{\dot H^s}` by `r ^ (-s)`, for every real `s`. Equivalently,
-`|f (λ ·)|_{\dot H^s} = λ ^ (s - n / 2) |f|_{\dot H^s}` for `λ > 0`. -/
+/-- *Dilations scale the homogeneous seminorms.* The normalized dilation
+$`f \mapsto r^{-n / 2} \cdot f (r^{-1} \cdot \cdot)` of $`L^2` by $`r > 0`, where $`n` is the
+dimension of {lean}`E`, multiplies $`|f|_{\dot H^s}` by $`r^{-s}`, for every real {lean}`s`.
+Equivalently, $`|f(\lambda \cdot)|_{\dot H^s} = \lambda^{s - n / 2} |f|_{\dot H^s}` for
+$`\lambda > 0`. -/
 theorem eHomogeneousSobolevNorm_dilateLp {r : ℝ} (hr : 0 < r) (f : Lp F 2 (volume : Measure E))
     (s : ℝ) :
     eHomogeneousSobolevNorm (Measure.dilateLp volume ℝ 2 r hr f) s =
@@ -365,8 +383,8 @@ theorem eHomogeneousSobolevNorm_dilateLp {r : ℝ} (hr : 0 < r) (f : Lp F 2 (vol
     eHomogeneousSobolevNorm_def]
   simp [g, Real.inv_rpow hr.le, Real.rpow_neg hr.le]
 
-/-- **Translation differences are controlled by the gradient.** For `f ∈ L²`,
-`‖f (· + h) - f‖₂ ≤ ‖h‖ |f|_{\dot H^1}`. -/
+/-- *Translation differences are controlled by the gradient.* For $`f \in L^2`,
+$`\|f(\cdot + h) - f\|_2 \le \|h\| \, |f|_{\dot H^1}`. -/
 theorem enorm_translateLp_sub_le (h : E) (f : Lp F 2 (volume : Measure E)) :
     ‖volume.translateLp 2 h f - f‖ₑ ≤ ‖h‖ₑ * eHomogeneousSobolevNorm f 1 := by
   rw [← ofReal_norm, ← Lp.norm_fourier_eq, ofReal_norm, Lp.eNorm_def,
@@ -399,7 +417,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℂ F]
   [CompleteSpace F]
 
-/-- The extended norm of `D f̂` equals the order-one homogeneous Sobolev seminorm of `f`. -/
+/-- The extended norm of $`D \hat f` equals the order-one homogeneous Sobolev seminorm of {lean}`f`.
+-/
 theorem eNorm_sqrtNegLaplacianFourierToLp (f : 𝓢(E, F)) :
     ‖sqrtNegLaplacianFourierToLp f‖ₑ = Lp.eHomogeneousSobolevNorm (f.toLp 2) 1 := by
   rw [Lp.eNorm_def, Lp.eHomogeneousSobolevNorm_def, f.toLp_fourier_eq]
@@ -407,8 +426,8 @@ theorem eNorm_sqrtNegLaplacianFourierToLp (f : 𝓢(E, F)) :
   filter_upwards [f.coeFn_sqrtNegLaplacianFourierToLp, (𝓕 f).coeFn_toLp two_ne_zero] with ξ hξ hF
   rw [hξ, hF, Real.rpow_one, sqrtNegLaplacianSymbol_apply]
 
-/-- For a Schwartz map, the squared `L²` norm of `D f̂` is the sum of the squared `L²` norms of
-the directional derivatives along a finite orthonormal basis. -/
+/-- For a Schwartz map, the squared $`L^2` norm of $`D \hat f` is the sum of the squared $`L^2`
+norms of the directional derivatives along a finite orthonormal basis. -/
 theorem norm_sqrtNegLaplacianFourierToLp_sq {ι : Type*} [Fintype ι]
     (f : 𝓢(E, F)) (b : OrthonormalBasis ι ℝ E) :
     ‖sqrtNegLaplacianFourierToLp f‖ ^ 2 = ∑ i, ‖(∂_{b i} f).toLp 2‖ ^ 2 := by
@@ -437,10 +456,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [CompleteSpace F]
 
-/-- **The homogeneous seminorm of order one of a real function.** Let `f ∈ L²(E; F)`, with `F` a
-real Hilbert space, have a weak derivative `D ∈ L²` on the whole space. Then the seminorm
-`|f|_{\dot H^1}`, computed for the complexification of `f`, is the `L²` norm of the pointwise
-Hilbert–Schmidt norm of `D`. -/
+/-- *The homogeneous seminorm of order one of a real function.* Let $`f \in L^2(E; F)`, with
+{lean}`F` a real Hilbert space, have a weak derivative $`D \in L^2` on the whole space. Then the
+seminorm $`|f|_{\dot H^1}`, computed for the complexification of {lean}`f`, is the $`L^2` norm of
+the pointwise Hilbert–Schmidt norm of {lean}`D`. -/
 theorem HasWeakFDerivOn.eHomogeneousSobolevNorm_one_eq_eLpNorm_hilbertSchmidtNorm
     {f : Lp F 2 (volume : Measure E)} {D : E → E →L[ℝ] F}
     (hD : HasWeakFDerivOn volume ⊤ f D) (hD₂ : MemLp D 2 volume) :
@@ -472,14 +491,15 @@ theorem HasWeakFDerivOn.eHomogeneousSobolevNorm_one_eq_eLpNorm_hilbertSchmidtNor
   rw [Lp.eNorm_toLp, eLpNorm_two_sq_eq_lintegral (hd₂ i).aestronglyMeasurable]
 
 variable (E F) in
-/-- The complexification `f ↦ f + 0 i` of real `L²` fields. The homogeneous seminorms of a real
-field are those of its complexification. -/
+/-- The complexification $`f \mapsto f + 0 i` of real $`L^2` fields. The homogeneous seminorms of a
+real field are those of its complexification. -/
 abbrev complexificationOfRealLpₗᵢ : Lp F 2 (volume : Measure E) →ₗᵢ[ℝ]
     Lp (WithLp 2 (Complexification F)) 2 (volume : Measure E) :=
   (WithLp.complexificationOfRealₗᵢ F).compLpₗᵢ 2 volume
 
-/-- The distributional derivatives of the complexification of a real field `f ∈ L²` with weak
-derivative `D ∈ L²` are the complexified partial derivatives: `∂ₘ (f + 0 i) = D m + 0 i`. -/
+/-- The distributional derivatives of the complexification of a real field $`f \in L^2` with weak
+derivative $`D \in L^2` are the complexified partial derivatives:
+$`\partial_m (f + 0 i) = D(m) + 0 i`. -/
 theorem HasWeakFDerivOn.lineDerivOp_toTemperedDistribution_complexificationOfRealLpₗᵢ
     {f : Lp F 2 (volume : Measure E)} {D : Lp (E →L[ℝ] F) 2 (volume : Measure E)}
     (hD : HasWeakFDerivOn volume ⊤ f D) (m : E) :
@@ -493,9 +513,9 @@ theorem HasWeakFDerivOn.lineDerivOp_toTemperedDistribution_complexificationOfRea
   rw [hc, hc, hD.lineDerivOp_toTemperedDistribution_compLp_eq (Lp.memLp D) L m, Lp.toLp_coeFn,
     ContinuousLinearMap.compLp_compLp]
 
-/-- **The `L²` norm of the gradient on the Fourier side.** For a real field `f ∈ L²` with weak
-derivative `D ∈ L²` and an orthonormal basis `(bᵢ)` of `E`,
-`∑ᵢ ‖D bᵢ‖² = ∫ (2π‖ξ‖)² ‖𝓕 (f + 0 i)(ξ)‖²`. -/
+/-- *The $`L^2` norm of the gradient on the Fourier side.* For a real field $`f \in L^2` with weak
+derivative $`D \in L^2` and an orthonormal basis $`(b_i)` of {lean}`E`,
+$`\sum_i \|D(b_i)\|^2 = \int (2\pi\|\xi\|)^2 \|\mathcal{F}(f + 0 i)(\xi)\|^2`. -/
 theorem ofReal_sum_norm_apply_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ E)
     {f : Lp F 2 (volume : Measure E)} {D : Lp (E →L[ℝ] F) 2 (volume : Measure E)}
     (hD : HasWeakFDerivOn volume ⊤ f D) :
@@ -516,8 +536,8 @@ theorem ofReal_sum_norm_apply_sq {ι : Type*} [Fintype ι] (b : OrthonormalBasis
 variable {l : ℝ}
 
 omit [CompleteSpace F] in
-/-- `λ ^ (1 - d/2)` times the normalized dilation of `u₀ ∈ L²` by `λ⁻¹`, where `d` is the dimension
-of `E`, is the field `λ u₀(λ ·)`. -/
+/-- $`\lambda^{1 - d/2}` times the normalized dilation of $`u_0 \in L^2` by $`\lambda^{-1}`, where
+$`d` is the dimension of {lean}`E`, is the field $`\lambda u_0(\lambda \cdot)`. -/
 theorem ae_eq_rpow_smul_dilateLp (hl : 0 < l) (u₀ : Lp F 2 (volume : Measure E)) :
     ⇑(l ^ (1 - (Module.finrank ℝ E : ℝ) / 2) •
         Measure.dilateLp volume ℝ 2 l⁻¹ (inv_pos.2 hl) u₀) =ᵐ[volume] fun x ↦ l • u₀ (l • x) := by
@@ -526,10 +546,12 @@ theorem ae_eq_rpow_smul_dilateLp (hl : 0 < l) (u₀ : Lp F 2 (volume : Measure E
     Measure.coeFn_dilateLp (𝕜 := ℝ) (inv_pos.2 hl) u₀] with x h₁ h₂
   simp [h₁, h₂, smul_smul, Real.inv_rpow hl.le, Real.rpow_neg hl.le, ← Real.rpow_add hl]
 
-/-- **Scaling of the homogeneous seminorms of a datum.** For a real field `u₀ ∈ L²` on a space `E`
-of dimension `d`, `|λ u₀(λ ·)|_{\dot H^s} = λ ^ (s + 1 - d/2) |u₀|_{\dot H^s}` for every real `s`.
-Here `λ u₀(λ ·)` is `λ ^ (1 - d/2)` times the normalized dilation of `u₀` by `λ⁻¹`
-(`TauCeti.ae_eq_rpow_smul_dilateLp`), and the seminorms are those of the complexifications. -/
+/-- *Scaling of the homogeneous seminorms of a datum.* For a real field $`u_0 \in L^2` on a space
+{lean}`E` of dimension $`d`,
+$`|\lambda u_0(\lambda \cdot)|_{\dot H^s} = \lambda^{s + 1 - d/2} |u_0|_{\dot H^s}` for every real
+{lean}`s`. Here $`\lambda u_0(\lambda \cdot)` is $`\lambda^{1 - d/2}` times the normalized dilation
+of {lean}`u₀` by $`\lambda^{-1}` ({name}`TauCeti.ae_eq_rpow_smul_dilateLp`), and the seminorms are
+those of the complexifications. -/
 theorem eHomogeneousSobolevNorm_rpow_smul_dilateLp (hl : 0 < l) (u₀ : Lp F 2 (volume : Measure E))
     (s : ℝ) :
     Lp.eHomogeneousSobolevNorm ((WithLp.complexificationOfRealₗᵢ F).compLpₗᵢ 2 volume

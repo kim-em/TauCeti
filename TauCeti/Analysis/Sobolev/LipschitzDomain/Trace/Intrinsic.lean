@@ -14,87 +14,96 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.GlobalExtension
 import TauCeti.Analysis.Sobolev.W1p.Locality
 import TauCeti.Geometry.Euclidean.Volume.Measure
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace on a bounded Lipschitz domain of a Euclidean space
 
-Let `F` be a finite-dimensional real inner product space of dimension `n + 1 ≥ 1`, such as
-`EuclideanSpace ℝ (Fin (n + 1))`, let `μ` be an additive Haar measure on `F`, and let `Ω ⊆ F` be a
-bounded open set satisfying the intrinsic Lipschitz-domain condition
-`(Ω : Set F).IsLipschitzDomain E` (at each frontier point, in rigid coordinates, `Ω` is locally the
-region above the graph of a Lipschitz function on the tangential model `E`). Let
-`σ = μHE[n]` be normalized `n`-dimensional Euclidean Hausdorff measure, restricted to
-`frontier Ω`. For `1 ≤ p < ∞` this file proves the **trace theorem**: there is a bounded linear
-operator
+Let $`F` be a finite-dimensional real inner product space of dimension $`n + 1 \ge 1`, such as
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`, let $`\mu` be an additive Haar measure on $`F`, and
+let $`\Omega \subseteq F` be a bounded open set satisfying the intrinsic Lipschitz-domain condition
+$`\Omega` is a Lipschitz domain with tangential model $`E` (at each frontier point, in rigid
+coordinates, $`\Omega` is locally the region above the graph of a Lipschitz function on the
+tangential model $`E`). Let $`\sigma = \mu_{HE}[n]` be normalized $`n`-dimensional Euclidean
+Hausdorff measure, restricted to $`\operatorname{frontier}(\Omega)`. For $`1 \le p < \infty` this
+file proves the *trace theorem*: there is a bounded linear operator
 
-`TauCeti.W1p.frontierTraceOfIsLipschitzDomain : W^{1,p}_μ(Ω) →L[ℝ] Lᵖ(frontier Ω, σ)`
+{forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`
+$`\colon W^{1,p}_{\mu}(\Omega) \to_{L[\mathbb{R}]} L^p(\operatorname{frontier}(\Omega), \sigma)`
 
 that sends every function continuous up to the boundary to its restriction to the frontier
-(`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`), and whose kernel is exactly
-`W^{1,p}_0(Ω)` (`TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`). It is the only bounded
-operator sending the restriction of each test function on `F` to its restriction to the frontier
-(`TauCeti.W1p.eq_frontierTraceOfIsLipschitzDomain`), because these restrictions are dense in
-`W^{1,p}_μ(Ω)` (`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomain`).
-Surface measure charges every neighbourhood of a frontier point, so continuous functions that agree
-almost everywhere on the frontier agree at every frontier point
-(`Set.IsLipschitzDomain.eqOn_frontier_of_ae_eq`). Hence for functions continuous up to the
-boundary the Sobolev boundary condition is the classical one: `u - v ∈ W^{1,p}_0(Ω)` exactly when
-the continuous representatives of `u` and `v` agree at every frontier point
-(`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`).
+({forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`), and whose kernel is
+exactly $`W^{1,p}_0(\Omega)` ({forward}`TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`). It is
+the only bounded operator sending the restriction of each test function on $`F` to its restriction
+to the frontier ({forward}`TauCeti.W1p.eq_frontierTraceOfIsLipschitzDomain`), because these
+restrictions are dense in $`W^{1,p}_{\mu}(\Omega)`
+({forward}`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomain`). Surface
+measure charges every neighbourhood of a frontier point, so continuous functions that agree almost
+everywhere on the frontier agree at every frontier point
+({name}`Set.IsLipschitzDomain.eqOn_frontier_of_ae_eq`). Hence for functions continuous up to the
+boundary the Sobolev boundary condition is the classical one: $`u - v \in W^{1,p}_0(\Omega)` exactly
+when the continuous representatives of $`u` and $`v` agree at every frontier point
+({forward}`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`).
 
 This is the form of the trace used by boundary-value problems on Euclidean domains, where energy
-forms and weak solutions live on `EuclideanSpace ℝ ι` with an arbitrary Haar measure: a Neumann
-datum on `frontier Ω` is paired with the trace of a test function through `σ`.
+forms and weak solutions live on {forward_lean}`EuclideanSpace ℝ ι` with an arbitrary Haar measure:
+a Neumann datum on $`\operatorname{frontier}(\Omega)` is paired with the trace of a test function
+through $`\sigma`.
 
 ## The argument
 
-The trace is constructed in the model space `ℝ × E` (`TauCeti.W1p.frontierTrace`, for Lebesgue
-measure and the global Lipschitz-domain predicate `Set.IsLipschitzDomainWith`), and transported.
-A boundary chart of `Ω` is an affine isometry `g : F ≃ᵃⁱ[ℝ] ℝ × E`. It embeds `E` isometrically in
-`F` (`LinearIsometryEquiv.symmInr`), which gives `E` the inner product
-(`InnerProductSpace.ofLinearIsometry`), finite dimension and Borel structure that the model-space
-theory needs, with `dim E = dim F - 1`. The image `g '' Ω` is a bounded Lipschitz domain of the
-model space, with compact frontier, so it satisfies the global predicate
-(`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`). Then:
+The trace is constructed in the model space $`\mathbb{R} \times E`
+({name}`TauCeti.W1p.frontierTrace`, for Lebesgue measure and the global Lipschitz-domain predicate
+{name}`Set.IsLipschitzDomainWith`), and transported. A boundary chart of $`\Omega` is an affine
+isometry $`g` from $`F` onto $`\mathbb{R} \times E` (an affine isometric equivalence over
+$`\mathbb{R}`). It embeds $`E` isometrically in $`F` ({name}`LinearIsometryEquiv.symmInr`), which
+gives $`E` the inner product ({name}`InnerProductSpace.ofLinearIsometry`), finite dimension and
+Borel structure that the model-space theory needs, with $`\dim E = \dim F - 1`. The image
+$`g '' \Omega` is a bounded Lipschitz domain of the model space, with compact frontier, so it
+satisfies the global predicate ({name}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`).
+Then:
 
-* precomposition with `g⁻¹` carries `W^{1,p}(Ω)` to `W^{1,p}(g '' Ω)`
-  (`TauCeti.W1p.compAffineIsometryEquivL`), preserving and reflecting `W^{1,p}_0`;
-* `g` is an isometry, so it carries Hausdorff measure on `frontier Ω` to Hausdorff measure on
-  `frontier (g '' Ω)`
-  (`IsometryEquiv.measurePreserving_euclideanHausdorffMeasure_restrict_frontier`), and
-  precomposition with `g` is a linear isometry between the `Lᵖ` spaces of the two frontiers;
-* the change of Haar measure (`TauCeti.W1p.addHaarEquivL`) passes from Lebesgue measure to `μ`.
+* precomposition with $`g^{-1}` carries $`W^{1,p}(\Omega)` to $`W^{1,p}(g '' \Omega)`
+  ({name}`TauCeti.W1p.compAffineIsometryEquivL`), preserving and reflecting $`W^{1,p}_0`;
+* $`g` is an isometry, so it carries Hausdorff measure on $`\operatorname{frontier}(\Omega)` to
+  Hausdorff measure on $`\operatorname{frontier}(g '' \Omega)`
+  ({name}`IsometryEquiv.measurePreserving_euclideanHausdorffMeasure_restrict_frontier`), and
+  precomposition with $`g` is a linear isometry between the $`L^p` spaces of the two frontiers;
+* the change of Haar measure ({name}`TauCeti.W1p.addHaarEquivL`) passes from Lebesgue measure to
+  $`\mu`.
 
-When the frontier is empty, `Ω` is empty, since it is bounded and `F` is nontrivial
-(`Bornology.IsBounded.eq_empty_of_frontier_eq_empty`).
+When the frontier is empty, $`\Omega` is empty, since it is bounded and $`F` is nontrivial
+({name}`Bornology.IsBounded.eq_empty_of_frontier_eq_empty`).
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_frontierTrace_of_isLipschitzDomain`: the trace theorem.
-* `TauCeti.W1p.frontierTraceOfIsLipschitzDomain`: the trace operator, with
-  `TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`,
-  `TauCeti.W1p.eq_frontierTraceOfIsLipschitzDomain`,
-  `TauCeti.W1p.mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq_zero` and
-  `TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`.
-* `TauCeti.W1p.sub_mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq`: `u - v` lies in
-  `W^{1,p}_0(Ω)` exactly when `u` and `v` have the same trace.
-* `TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain` and
-  `TauCeti.W1p.mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`: the boundary condition
-  for functions continuous up to the boundary, read pointwise on the frontier.
-* `TauCeti.W1p.frontierTraceOfIsLipschitzDomain_contDiffSMul_ae`: the trace commutes with
+* {forward}`TauCeti.W1p.exists_frontierTrace_of_isLipschitzDomain`: the trace theorem.
+* {forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`: the trace operator, with
+  {forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`,
+  {forward}`TauCeti.W1p.eq_frontierTraceOfIsLipschitzDomain`,
+  {forward}`TauCeti.W1p.mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq_zero` and
+  {forward}`TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`.
+* {forward}`TauCeti.W1p.sub_mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq`: $`u - v`
+  lies in $`W^{1,p}_0(\Omega)` exactly when $`u` and $`v` have the same trace.
+* {forward}`TauCeti.W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain` and
+  {forward}`TauCeti.W1p.mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain`: the boundary
+  condition for functions continuous up to the boundary, read pointwise on the frontier.
+* {forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_contDiffSMul_ae`: the trace commutes with
   multiplication by smooth functions bounded together with their gradients.
-* `TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomain`: restrictions of
-  test functions on `F` are dense in `W^{1,p}_μ(Ω)`.
-* `TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTrace_compAffineIsometryEquivL`: for
-  Lebesgue measure, in the coordinates of any affine isometry carrying `Ω` onto a bounded Lipschitz
-  domain of the model space, the trace is the model-space trace, so results about
-  `TauCeti.W1p.frontierTrace` transfer to Euclidean domains.
+* {forward}`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomain`: restrictions
+  of test functions on $`F` are dense in $`W^{1,p}_{\mu}(\Omega)`.
+* {forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTrace_compAffineIsometryEquivL`:
+  for Lebesgue measure, in the coordinates of any affine isometry carrying $`\Omega` onto a bounded
+  Lipschitz domain of the model space, the trace is the model-space trace, so results about
+  {name}`TauCeti.W1p.frontierTrace` transfer to Euclidean domains.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorems 1 and 2.
-* J. Nečas, *Direct Methods in the Theory of Elliptic Equations*, Chapter 2, §4.
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1 and Theorem 1.5.1.3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorems 1 and 2.
+* J. Nečas, _Direct Methods in the Theory of Elliptic Equations_, Chapter 2, §4.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1 and Theorem 1.5.1.3.
 -/
 
 public section
@@ -116,8 +125,9 @@ section ModelSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Density of the restrictions of test functions on an open set `Ω ⊆ F` that an affine isometry
-`g` carries onto a bounded Lipschitz domain `W` of the model space, for Lebesgue measure. -/
+/-- Density of the restrictions of test functions on an open set $`\Omega \subseteq F` that an
+affine isometry {lean}`g` carries onto a bounded Lipschitz domain {lean}`W` of the model space, for
+Lebesgue measure. -/
 private theorem denseRange_restrictL_ofTestFunctionₗ_top_of_image (hp : p ≠ ⊤) {L : ℝ≥0}
     (g : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) {W : Opens (WithLp 2 (ℝ × E))}
     (hΩW : (Ω : Set F) = g ⁻¹' W) (hW : (W : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -152,9 +162,9 @@ private theorem denseRange_restrictL_ofTestFunctionₗ_top_of_image (hp : p ≠ 
   rw [h1, Function.comp_apply, h2, h3]
   exact congrFun (TestFunction.coe_mk (f := fun x => φ (g x))) x
 
-/-- The trace of `u ∘ g⁻¹` on `frontier W`, read back on `F` through `g`, is a representative `f`
-of `u` continuous up to the boundary, for every measure carried by `g` to surface measure on
-`frontier W`. -/
+/-- The trace of $`u \circ g^{-1}` on $`\operatorname{frontier}(W)`, read back on {lean}`F` through
+{lean}`g`, is a representative {lean}`f` of {lean}`u` continuous up to the boundary, for every
+measure carried by {lean}`g` to surface measure on $`\operatorname{frontier}(W)`. -/
 private theorem compMeasurePreserving_frontierTrace_compAffineIsometryEquivL_ae_eq (hp : p ≠ ⊤)
     {L : ℝ≥0} (g : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) {W : Opens (WithLp 2 (ℝ × E))}
     (hWΩ : (W : Set (WithLp 2 (ℝ × E))) = g.symm ⁻¹' Ω)
@@ -185,8 +195,8 @@ private theorem compMeasurePreserving_frontierTrace_compAffineIsometryEquivL_ae_
   rw [h1, h2]
   simp
 
-/-- The trace theorem, with density, for Lebesgue measure on an open set `Ω ⊆ F` that an affine
-isometry `g` carries onto a bounded Lipschitz domain of the model space. -/
+/-- The trace theorem, with density, for Lebesgue measure on an open set $`\Omega \subseteq F` that
+an affine isometry {lean}`g` carries onto a bounded Lipschitz domain of the model space. -/
 private theorem exists_frontierTrace_of_isLipschitzDomainWith_image (hp : p ≠ ⊤) {L : ℝ≥0}
     (g : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (hΩ : (g '' (Ω : Set F)).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set F)) :
@@ -263,10 +273,10 @@ private theorem exists_frontierTrace_volume (hp : p ≠ ⊤)
   rw [← e.finrank_snd]
   exact exists_frontierTrace_of_isLipschitzDomainWith_image hp g hL hb
 
-/-- **Density of functions smooth up to the boundary.** On a bounded Lipschitz domain of a
+/-- *Density of functions smooth up to the boundary.* On a bounded Lipschitz domain of a
 nontrivial finite-dimensional real inner product space, for every additive Haar measure and
-`p < ∞`, the restrictions to `Ω` of test functions on the whole space are dense in
-`W^{1,p}(Ω)`. -/
+$`p < \infty`, the restrictions to {lean}`Ω` of test functions on the whole space are dense in
+$`W^{1,p}(\Omega)`. -/
 theorem W1p.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomain (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     DenseRange fun φ : 𝓓((⊤ : Opens F), ℝ) =>
@@ -278,12 +288,12 @@ theorem W1p.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomain (hp 
   exact ⟨φ, by
     rw [Function.comp_apply, W1p.addHaarEquivL_restrictL, W1p.addHaarEquivL_ofTestFunctionₗ]⟩
 
-/-- **The trace theorem.** Let `Ω` be a bounded Lipschitz domain in a nontrivial
-finite-dimensional real inner product space `F`, let `μ` be an additive Haar measure on `F` and
-let `1 ≤ p < ∞`. There is a bounded linear operator from `W^{1,p}(Ω)` to `Lᵖ` of the frontier for
-normalized `(dim F - 1)`-dimensional Euclidean Hausdorff measure which sends every function
-continuous up to the boundary to its restriction to the frontier, and whose kernel is exactly
-`W^{1,p}_0(Ω)`. -/
+/-- *The trace theorem.* Let {lean}`Ω` be a bounded Lipschitz domain in a nontrivial
+finite-dimensional real inner product space {lean}`F`, let $`\mu` be an additive Haar measure on
+{lean}`F` and let $`1 \le p < \infty`. There is a bounded linear operator from $`W^{1,p}(\Omega)` to
+$`L^p` of the frontier for normalized $`(\dim F - 1)`-dimensional Euclidean Hausdorff measure which
+sends every function continuous up to the boundary to its restriction to the frontier, and whose
+kernel is exactly $`W^{1,p}_0(\Omega)`. -/
 theorem W1p.exists_frontierTrace_of_isLipschitzDomain (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     ∃ T : W1p mu Ω p →L[ℝ]
@@ -301,20 +311,21 @@ theorem W1p.exists_frontierTrace_of_isLipschitzDomain (hp : p ≠ ⊤)
   · ext u
     simp [hker]
 
-/-- **The trace operator of a bounded Lipschitz domain** `Ω` of a nontrivial finite-dimensional
-real inner product space `F`, from `W^{1,p}(Ω)` for an additive Haar measure `μ` and `p < ∞` to
-`Lᵖ` of the frontier for normalized `(dim F - 1)`-dimensional Euclidean Hausdorff measure. It is
-the unique bounded operator sending the restriction of every test function to its restriction to
-the frontier (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`,
-`TauCeti.W1p.eq_frontierTraceOfIsLipschitzDomain`), and its kernel is `W^{1,p}_0(Ω)`
-(`TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`). -/
+/-- *The trace operator of a bounded Lipschitz domain* {lean}`Ω` of a nontrivial finite-dimensional
+real inner product space {lean}`F`, from $`W^{1,p}(\Omega)` for an additive Haar measure $`\mu` and
+$`p < \infty` to $`L^p` of the frontier for normalized $`(\dim F - 1)`-dimensional Euclidean
+Hausdorff measure. It is the unique bounded operator sending the restriction of every test function
+to its restriction to the frontier
+({forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn`,
+{forward}`TauCeti.W1p.eq_frontierTraceOfIsLipschitzDomain`), and its kernel is $`W^{1,p}_0(\Omega)`
+({forward}`TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`). -/
 def W1p.frontierTraceOfIsLipschitzDomain (hp : p ≠ ⊤) (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) :
     W1p mu Ω p →L[ℝ]
       Lp ℝ p ((μHE[finrank ℝ F - 1] : Measure F).restrict (frontier (Ω : Set F))) :=
   (W1p.exists_frontierTrace_of_isLipschitzDomain hp hΩ hb).choose
 
-/-- **The trace of a function continuous up to the boundary is its boundary restriction.** -/
+/-- *The trace of a function continuous up to the boundary is its boundary restriction.* -/
 theorem W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {u : W1p mu Ω p}
     {f : F → ℝ} (hf : ContinuousOn f (closure (Ω : Set F)))
@@ -324,8 +335,9 @@ theorem W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn (hp : p ≠ �
   (W1p.exists_frontierTrace_of_isLipschitzDomain hp hΩ hb).choose_spec.1 u f hf hu
 
 open scoped ContDiff Gradient in
-/-- **The trace commutes with smooth bounded multiplication.** The trace of `ψ u` is `ψ` times the
-trace of `u`, for every smooth `ψ` bounded together with its gradient on `Ω`. -/
+/-- *The trace commutes with smooth bounded multiplication.* The trace of $`\psi u` is {lean}`ψ`
+times the trace of {lean}`u`, for every smooth {lean}`ψ` bounded together with its gradient on
+{lean}`Ω`. -/
 theorem W1p.frontierTraceOfIsLipschitzDomain_contDiffSMul_ae (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {ψ : F → ℝ} {M : ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M) (hψM : ∀ x ∈ Ω, |ψ x| ≤ M)
@@ -339,24 +351,24 @@ theorem W1p.frontierTraceOfIsLipschitzDomain_contDiffSMul_ae (hp : p ≠ ⊤)
     ((ae_restrict_mem isClosed_frontier.measurableSet).mono fun _ hx => frontier_subset_closure hx)
     hψ hM hψM hgM u
 
-/-- **The kernel of the trace is `W^{1,p}_0(Ω)`.** -/
+/-- *The kernel of the trace is $`W^{1,p}_0(\Omega)`.* -/
 theorem W1p.ker_frontierTraceOfIsLipschitzDomain (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     LinearMap.ker (W1p.frontierTraceOfIsLipschitzDomain (mu := mu) hp hΩ hb).toLinearMap =
       (w1p0Submodule mu Ω p).toSubmodule :=
   (W1p.exists_frontierTrace_of_isLipschitzDomain hp hΩ hb).choose_spec.2
 
-/-- **The functions of zero trace are those of `W^{1,p}_0(Ω)`.** -/
+/-- *The functions of zero trace are those of $`W^{1,p}_0(\Omega)`.* -/
 theorem W1p.mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq_zero (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) (u : W1p mu Ω p) :
     u ∈ w1p0Submodule mu Ω p ↔ W1p.frontierTraceOfIsLipschitzDomain hp hΩ hb u = 0 := by
   rw [← ClosedSubmodule.mem_toSubmodule_iff, ← W1p.ker_frontierTraceOfIsLipschitzDomain hp hΩ hb,
     LinearMap.mem_ker, ContinuousLinearMap.coe_coe]
 
-/-- **Equal boundary values are equal traces.** For `u, v ∈ W^{1,p}(Ω)`, the difference `u - v`
-lies in `W^{1,p}_0(Ω)` exactly when `u` and `v` have the same trace on the frontier. So the
-boundary condition `u - g ∈ W^{1,p}_0(Ω)` of a weak Dirichlet problem is the trace condition
-`T u = T g`. -/
+/-- *Equal boundary values are equal traces.* For $`u, v \in W^{1,p}(\Omega)`, the difference
+$`u - v` lies in $`W^{1,p}_0(\Omega)` exactly when {lean}`u` and {lean}`v` have the same trace on
+the frontier. So the boundary condition $`u - g \in W^{1,p}_0(\Omega)` of a weak Dirichlet problem
+is the trace condition $`T(u) = T(g)`. -/
 theorem W1p.sub_mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) (u v : W1p mu Ω p) :
     u - v ∈ w1p0Submodule mu Ω p ↔
@@ -365,8 +377,8 @@ theorem W1p.sub_mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq (hp : 
   rw [W1p.mem_w1p0Submodule_iff_frontierTraceOfIsLipschitzDomain_eq_zero hp hΩ hb, map_sub,
     sub_eq_zero]
 
-/-- **Uniqueness of the trace.** A bounded linear operator from `W^{1,p}(Ω)` to `Lᵖ` of the
-frontier that sends the restriction to `Ω` of every test function on the whole space to its
+/-- *Uniqueness of the trace.* A bounded linear operator from $`W^{1,p}(\Omega)` to $`L^p` of the
+frontier that sends the restriction to {lean}`Ω` of every test function on the whole space to its
 restriction to the frontier is the trace operator. -/
 theorem W1p.eq_frontierTraceOfIsLipschitzDomain (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
@@ -383,12 +395,12 @@ theorem W1p.eq_frontierTraceOfIsLipschitzDomain (hp : p ≠ ⊤)
   exact Lp.ext ((hT φ).trans (W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_continuousOn hp hΩ hb
     φ.continuous.continuousOn (W1p.value_restrictL_ofTestFunctionₗ_ae le_top φ)).symm)
 
-/-- **Equal boundary values, pointwise.** Let `Ω` be a bounded Lipschitz domain of a nontrivial
-finite-dimensional real inner product space, let `μ` be an additive Haar measure and
-`1 ≤ p < ∞`. If `u, v ∈ W^{1,p}(Ω)` agree almost everywhere on `Ω` with functions `f` and `g`
-continuous on `closure Ω`, then `u - v` lies in `W^{1,p}_0(Ω)` exactly when `f = g` at every point
-of the frontier. So for functions continuous up to the boundary the Sobolev boundary condition is
-the classical one. -/
+/-- *Equal boundary values, pointwise.* Let {lean}`Ω` be a bounded Lipschitz domain of a nontrivial
+finite-dimensional real inner product space, let $`\mu` be an additive Haar measure and
+$`1 \le p < \infty`. If $`u, v \in W^{1,p}(\Omega)` agree almost everywhere on {lean}`Ω` with
+functions {lean}`f` and {lean}`g` continuous on $`\operatorname{closure}(\Omega)`, then $`u - v`
+lies in $`W^{1,p}_0(\Omega)` exactly when $`f = g` at every point of the frontier. So for functions
+continuous up to the boundary the Sobolev boundary condition is the classical one. -/
 theorem W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {u v : W1p mu Ω p}
     {f g : F → ℝ} (hf : ContinuousOn f (closure (Ω : Set F)))
@@ -404,11 +416,11 @@ theorem W1p.sub_mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain (hp : p
     ae_restrict_of_forall_mem isClosed_frontier.measurableSet h
   exact htu.trans (hfg.trans htv.symm)
 
-/-- **Zero boundary values, pointwise.** Let `Ω` be a bounded Lipschitz domain of a nontrivial
-finite-dimensional real inner product space, let `μ` be an additive Haar measure and
-`1 ≤ p < ∞`. If `u ∈ W^{1,p}(Ω)` agrees almost everywhere on `Ω` with a function `f` continuous
-on `closure Ω`, then `u` lies in `W^{1,p}_0(Ω)` exactly when `f` vanishes at every point of the
-frontier. -/
+/-- *Zero boundary values, pointwise.* Let {lean}`Ω` be a bounded Lipschitz domain of a nontrivial
+finite-dimensional real inner product space, let $`\mu` be an additive Haar measure and
+$`1 \le p < \infty`. If $`u \in W^{1,p}(\Omega)` agrees almost everywhere on {lean}`Ω` with a
+function {lean}`f` continuous on $`\operatorname{closure}(\Omega)`, then {lean}`u` lies in
+$`W^{1,p}_0(\Omega)` exactly when {lean}`f` vanishes at every point of the frontier. -/
 theorem W1p.mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain (hp : p ≠ ⊤)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {u : W1p mu Ω p}
     {f : F → ℝ} (hf : ContinuousOn f (closure (Ω : Set F)))
@@ -421,13 +433,15 @@ theorem W1p.mem_w1p0Submodule_iff_eqOn_frontier_of_isLipschitzDomain (hp : p ≠
 variable {E₀ : Type*} [NormedAddCommGroup E₀] [InnerProductSpace ℝ E₀] [FiniteDimensional ℝ E₀]
   [MeasurableSpace E₀] [BorelSpace E₀]
 
-/-- **The trace in rigid coordinates.** Let `Ω` be a bounded Lipschitz domain of a nontrivial
-finite-dimensional real inner product space `F`, and let an affine isometry `g` carry `Ω` onto a
-bounded Lipschitz domain `W` of the model space `ℝ × E₀`, as a boundary chart of `Ω` does
-(`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`). For `1 ≤ p < ∞` and
-`u ∈ W^{1,p}(Ω)`, the trace of `u` at almost every frontier point `x` is the model-space trace
-(`TauCeti.W1p.frontierTrace`) of `u ∘ g⁻¹ ∈ W^{1,p}(W)` at `g x`. So statements about the
-model-space trace transfer to `TauCeti.W1p.frontierTraceOfIsLipschitzDomain`. -/
+/-- *The trace in rigid coordinates.* Let {lean}`Ω` be a bounded Lipschitz domain of a nontrivial
+finite-dimensional real inner product space {lean}`F`, and let an affine isometry {lean}`g` carry
+{lean}`Ω` onto a bounded Lipschitz domain {lean}`W` of the model space $`\mathbb{R} \times E_0`, as
+a boundary chart of {lean}`Ω` does
+({name}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`). For $`1 \le p < \infty` and
+$`u \in W^{1,p}(\Omega)`, the trace of {lean}`u` at almost every frontier point $`x` is the
+model-space trace ({name}`TauCeti.W1p.frontierTrace`) of $`u \circ g^{-1} \in W^{1,p}(W)` at
+$`g(x)`. So statements about the model-space trace transfer to
+{name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain`. -/
 theorem W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTrace_compAffineIsometryEquivL
     (hp : p ≠ ⊤) (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
     (g : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E₀)) {W : Opens (WithLp 2 (ℝ × E₀))} {L : ℝ≥0}

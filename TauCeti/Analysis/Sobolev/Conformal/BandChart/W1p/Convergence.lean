@@ -6,33 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coefficient fields read through the `W^{1,p}` transfer far out on an end
+# Coefficient fields read through the $`W^{1,p}` transfer far out on an end
 
-Let `Φ` be a conformal band chart of a domain `U ⊆ ℝ × ℝ`, with chart `φ` and conformal scale
-`r`, and let `ρ` be a weight on `U`. A coefficient field `M` on `U` is read on the cylinder along
-`φ` through a jet coefficient of the transfer: through the jet coefficient
-`TauCeti.ConformalBandChart.transferCoeff` of the `W^{1,2}` transfer, or through the `W^{1,p}` jet
-coefficient `TauCeti.ConformalBandChart.areaTransferCoeff`, which is `a = (r √ρ) ^ (2 / p - 1)`
-times the first. Linear gluing on `W^{1,p}`
-(`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`)
-compares coefficient fields read through the `W^{1,p}` jet coefficient, while the coefficient
-fields of linearized operators along pre-glued maps are usually compared through the jet
-coefficient of the `W^{1,2}` transfer. This file converts the second kind of comparison into the
-first when the conformal factor `r √ρ` read in the chart tends to a positive constant `c` far out on
-the end, as it does on the cylindrical ends of punctured spheres.
+Let $`\Phi` be a conformal band chart of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`, with
+chart $`\varphi` and conformal scale $`r`, and let $`\rho` be a weight on $`U`. A coefficient field
+$`M` on $`U` is read on the cylinder along $`\varphi` through a jet coefficient of the transfer:
+through the jet coefficient {name}`TauCeti.ConformalBandChart.transferCoeff` of the $`W^{1,2}`
+transfer, or through the $`W^{1,p}` jet coefficient
+{name}`TauCeti.ConformalBandChart.areaTransferCoeff`, which is $`a = (r \sqrt{\rho})^{2 / p - 1}`
+times the first. Linear gluing on $`W^{1,p}`
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing")}`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`)
+compares coefficient fields read through the $`W^{1,p}` jet coefficient, while the coefficient
+fields of linearized operators along pre-glued maps are usually compared through the jet coefficient
+of the $`W^{1,2}` transfer. This file converts the second kind of comparison into the first when the
+conformal factor $`r \sqrt{\rho}` read in the chart tends to a positive constant $`c` far out on the
+end, as it does on the cylindrical ends of punctured spheres.
 
-* **Pointwise.** `A ∘ (a T) - k Y = a (A ∘ T - Y) + (a - k) Y`, so
-  `‖A ∘ (a T) - k Y‖ ≤ |a| ‖A ∘ T - Y‖ + |a - k| ‖Y‖`
-  (`TauCeti.ConformalBandChart.norm_comp_areaTransferCoeff_sub_smul_le`).
-* **Far out on the end.** For every bound `K` on `Y` and every `δ > 0` there are `η > 0` and a
-  height `S` beyond which `‖A ∘ T - Y‖ ≤ η` implies `‖A ∘ (a T) - c^e Y‖ ≤ δ`, with
-  `e = 2 / p - 1`
-  (`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`).
-* **Limits.** If `M` read through `T` tends to a bounded `G(t)` as `s → ∞`, uniformly in `t`, then
-  read through the `W^{1,p}` jet coefficient it tends to `c^e G(t)`
-  (`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`).
+* *Pointwise.* $`A \circ (a T) - k Y = a (A \circ T - Y) + (a - k) Y`, so
+  $`\|A \circ (a T) - k Y\| \le |a| \|A \circ T - Y\| + |a - k| \|Y\|`
+  ({forward}`TauCeti.ConformalBandChart.norm_comp_areaTransferCoeff_sub_smul_le`).
+* *Far out on the end.* For every bound $`K` on $`Y` and every $`\delta > 0` there are $`\eta > 0`
+  and a height $`S` beyond which $`\|A \circ T - Y\| \le \eta` implies
+  $`\|A \circ (a T) - c^e Y\| \le \delta`, with $`e = 2 / p - 1`
+  ({forward}`TauCeti.ConformalBandChart.exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le`).
+* *Limits.* If $`M` read through $`T` tends to a bounded $`G(t)` as $`s \to \infty`, uniformly in
+  $`t`, then read through the $`W^{1,p}` jet coefficient it tends to $`c^e G(t)`
+  ({forward}`TauCeti.ConformalBandChart.tendstoUniformlyOn_comp_areaTransferCoeff`).
 -/
 
 public section
@@ -47,10 +51,11 @@ namespace ConformalBandChart
 variable {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U) {ρ : ℝ × ℝ → ℝ} {p : ℝ≥0∞}
   {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- **Reading through the `W^{1,p}` jet coefficient instead of the `W^{1,2}` one, at a point.** The
-`W^{1,p}` jet coefficient of the transfer is `a = (r √ρ) ^ (2 / p - 1)` times that of the `W^{1,2}`
-transfer, so an operator `A` read through it differs from `k Y` by at most `|a|` times the distance
-of `A` read through the `W^{1,2}` jet coefficient from `Y`, plus `|a - k| ‖Y‖`. -/
+/-- *Reading through the $`W^{1,p}` jet coefficient instead of the $`W^{1,2}` one, at a point.* The
+$`W^{1,p}` jet coefficient of the transfer is $`a = (r \sqrt{\rho})^{2 / p - 1}` times that of the
+$`W^{1,2}` transfer, so an operator {lean}`A` read through it differs from {lean}`k • Y` by at most
+$`|a|` times the distance of {lean}`A` read through the $`W^{1,2}` jet coefficient from {lean}`Y`,
+plus $`|a - k| \|Y\|`. -/
 theorem norm_comp_areaTransferCoeff_sub_smul_le (β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ)
     (A Y : V × V × V →L[ℝ] W) (k : ℝ) :
     ‖A.comp (Φ.areaTransferCoeff p ρ β ζ) - k • Y‖ ≤
@@ -65,12 +70,12 @@ theorem norm_comp_areaTransferCoeff_sub_smul_le (β : ℝ × ℝ → ℝ) (ζ : 
   rw [hsplit, ← Real.norm_eq_abs, ← Real.norm_eq_abs, ← norm_smul, ← norm_smul]
   exact norm_add_le _ _
 
-/-- **Reading through the `W^{1,p}` jet coefficient far out on the end.** Suppose that the
-conformal factor `r √ρ` read in the chart tends to `c > 0` as the height `s` of the chart tends to
-`∞`. Then for every bound `K` and every `δ > 0` there are `η > 0` and a height `S` such that,
-beyond `S`, an operator `A` which read through the jet coefficient of the `W^{1,2}` transfer is
-within `η` of an operator `Y` of norm at most `K` is, read through the `W^{1,p}` jet coefficient,
-within `δ` of `c ^ (2 / p - 1) Y`. -/
+/-- *Reading through the $`W^{1,p}` jet coefficient far out on the end.* Suppose that the conformal
+factor $`r \sqrt{\rho}` read in the chart tends to $`c > 0` as the height $`s` of the chart tends to
+$`\infty`. Then for every bound {lean}`K` and every $`\delta > 0` there are $`\eta > 0` and a height
+$`S` such that, beyond $`S`, an operator $`A` which read through the jet coefficient of the
+$`W^{1,2}` transfer is within $`\eta` of an operator $`Y` of norm at most {lean}`K` is, read through
+the $`W^{1,p}` jet coefficient, within {lean}`δ` of $`c^{2 / p - 1} Y`. -/
 theorem exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le {c : ℝ} (hc : 0 < c)
     (hlim : Tendsto (fun ζ ↦ Φ.scale ζ * √(ρ (Φ.chart ζ))) (comap Prod.fst atTop) (𝓝 c))
     (β : ℝ × ℝ → ℝ) (K : ℝ) {δ : ℝ} (hδ : 0 < δ) :
@@ -109,11 +114,12 @@ theorem exists_pos_exists_forall_norm_comp_areaTransferCoeff_sub_smul_le {c : �
           nlinarith [le_max_right K 0]
   linarith
 
-/-- **Limits read through the `W^{1,p}` jet coefficient.** Suppose that the conformal factor
-`r √ρ` read in the chart tends to `c > 0` as the height `s` of the chart tends to `∞`. If a
-coefficient field `M` on `U`, read along the chart through the jet coefficient of the `W^{1,2}`
-transfer, converges to `G(t)` as `s → ∞`, uniformly for `t ∈ [0, 1]`, and `G` is bounded there,
-then read through the `W^{1,p}` jet coefficient it converges to `c ^ (2 / p - 1) G(t)`. -/
+/-- *Limits read through the $`W^{1,p}` jet coefficient.* Suppose that the conformal factor
+$`r \sqrt{\rho}` read in the chart tends to $`c > 0` as the height $`s` of the chart tends to
+$`\infty`. If a coefficient field {lean}`M` on {lean}`U`, read along the chart through the jet
+coefficient of the $`W^{1,2}` transfer, converges to $`G(t)` as $`s \to \infty`, uniformly for
+$`t \in [0, 1]`, and {lean}`G` is bounded there, then read through the $`W^{1,p}` jet coefficient it
+converges to $`c^{2 / p - 1} G(t)`. -/
 theorem tendstoUniformlyOn_comp_areaTransferCoeff {c : ℝ} (hc : 0 < c)
     (hlim : Tendsto (fun ζ ↦ Φ.scale ζ * √(ρ (Φ.chart ζ))) (comap Prod.fst atTop) (𝓝 c))
     {β : ℝ × ℝ → ℝ} {M : ℝ × ℝ → V × V × V →L[ℝ] W} {G : ℝ → V × V × V →L[ℝ] W} {K : ℝ}

@@ -10,58 +10,64 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Continuity
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Higher
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local bounds for composition at every order
 
-Let `p > 2`, let `Ω` be an open planar domain, and let `F` and `G` be finite-dimensional real
-normed spaces. Let `g : F → G` be `C^{k+1}` on an open set `W` and let `L ⊆ W` be compact. On a
-set `U` whose closure is compact and contained in `Ω` there is a constant `C`, depending on `g`,
-`L`, `U`, `Ω`, `p` and `k`, such that
+Let $`p > 2`, let $`\Omega` be an open planar domain, and let $`F` and $`G` be finite-dimensional
+real normed spaces. Let $`g : F \to G` be $`C^{k+1}` on an open set $`W` and let $`L \subseteq W` be
+compact. On a set $`U` whose closure is compact and contained in $`\Omega` there is a constant $`C`,
+depending on $`g`, $`L`, $`U`, $`\Omega`, $`p` and $`k`, such that
 
-`‖g ∘ u‖_{W^{k+1,p}(U)} ≤ C (1 + ‖u‖_{W^{k+1,p}(Ω)})^{k+1}`
+$`\|g \circ u\|_{W^{k+1,p}(U)} \le C (1 + \|u\|_{W^{k+1,p}(\Omega)})^{k+1}`
 
-for every `u` continuous on `Ω` with `u(Ω) ⊆ L` (`TauCeti.exists_eLpNormWkp_succ_comp_le`). This is
-the local bound that accompanies the membership statement
-`TauCeti.MemWkpLoc.contDiffOn_comp_succ`.
+for every $`u` continuous on $`\Omega` with $`u(\Omega) \subseteq L`
+({forward}`TauCeti.exists_eLpNormWkp_succ_comp_le`). This is the local bound that accompanies the
+membership statement
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Higher")}`TauCeti.MemWkpLoc.contDiffOn_comp_succ`.
 
-The constant depends on `g` only through a bound `B` for the norms of its derivatives of orders
-`0` through `k + 1` on `u(Ω)` (`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`), so the bound
-is uniform along a sequence of maps with uniformly bounded derivatives, as in the uniform
-estimates for sequences of nonlinear elliptic equations with converging data. Along graphs
-`z ↦ (z, u z)`, for `Ω` with compact closure, one constant bounds
-`‖g(z, u z)‖_{W^{k+1,p}(U)}` for all `u` with `‖u‖_{W^{k+1,p}(Ω)} ≤ M`
-(`TauCeti.exists_eLpNormWkp_comp_graph_le`).
+The constant depends on $`g` only through a bound $`B` for the norms of its derivatives of orders
+$`0` through $`k + 1` on $`u(\Omega)`
+({forward}`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`), so the bound is uniform along a
+sequence of maps with uniformly bounded derivatives, as in the uniform estimates for sequences of
+nonlinear elliptic equations with converging data. Along graphs $`z \mapsto (z, u z)`, for $`\Omega`
+with compact closure, one constant bounds $`\|g(z, u(z))\|_{W^{k+1,p}(U)}` for all $`u` with
+$`\|u\|_{W^{k+1,p}(\Omega)} \le M` ({forward}`TauCeti.exists_eLpNormWkp_comp_graph_le`).
 
 ## Proof
 
-By induction on `k`, from the order-one bound `TauCeti.eLpNormWkp_one_comp_le`. The weak
-derivative of `g ∘ u` is `Dg(u) ∘ Du`. On an open set `V` between `U` and `Ω`, the induction
-hypothesis for the `C^{k+1}` map `Dg`, whose derivatives are those of `g` of one order higher,
-bounds `‖Dg ∘ u‖_{W^{k+1,p}(V)}` by
-`C (1 + ‖u‖_{W^{k+1,p}(Ω)})^{k+1}`, while `‖Du‖_{W^{k+1,p}(V)} ≤ ‖u‖_{W^{k+2,p}(Ω)}`. The local
-product bound `TauCeti.exists_eLpNormWkp_succ_compL_le` for `(A, T) ↦ A ∘L T` bounds
-`‖Dg(u) ∘ Du‖_{W^{k+1,p}(U)}` by the product of these norms on `V`, which raises the power by one.
+By induction on $`k`, from the order-one bound {name}`TauCeti.eLpNormWkp_one_comp_le`. The weak
+derivative of $`g \circ u` is $`Dg(u) \circ Du`. On an open set $`V` between $`U` and $`\Omega`, the
+induction hypothesis for the $`C^{k+1}` map $`Dg`, whose derivatives are those of $`g` of one order
+higher, bounds $`\|Dg \circ u\|_{W^{k+1,p}(V)}` by $`C (1 + \|u\|_{W^{k+1,p}(\Omega)})^{k+1}`, while
+$`\|Du\|_{W^{k+1,p}(V)} \le \|u\|_{W^{k+2,p}(\Omega)}`. The local product bound
+{name}`TauCeti.exists_eLpNormWkp_succ_compL_le` for the composition $`(A, T) \mapsto A \circ T` of
+continuous linear maps bounds $`\|Dg(u) \circ Du\|_{W^{k+1,p}(U)}` by the product of these norms on
+$`V`, which raises the power by one.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`: the local bound for `g ∘ u` in
-  `W^{k+1,p}`, uniform over maps `g` with derivatives bounded by `B` on `u(Ω)`.
-* `TauCeti.exists_eLpNormWkp_succ_comp_le`: the local bound for a fixed `g` and `u(Ω)` in a fixed
-  compact set.
-* `TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le_of_shape`: the uniform bound for any domain
-  shape whose sets agree almost everywhere with their interiors and carry a product bound.
-* `TauCeti.exists_eLpNormWkp_comp_graph_le_of_comp_le`: a uniform composition estimate gives a
-  uniform estimate along graphs `z ↦ (z, u z)`.
-* `TauCeti.exists_eLpNormWkp_comp_graph_le`: the uniform bound along graphs on planar domains.
-* `TauCeti.exists_eLpNormWkp_one_comp_le_one_add`: the order-one bound for a fixed outer map.
-  The shared induction starts with the uniform order-one estimate.
-* `TauCeti.eLpNormWkp_succ_succ_comp_le_of_le`: the inductive step, for sets that agree almost
-  everywhere with their interior.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`: the local bound for $`g \circ u` in
+  $`W^{k+1,p}`, uniform over maps $`g` with derivatives bounded by $`B` on $`u(\Omega)`.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_comp_le`: the local bound for a fixed $`g` and
+  $`u(\Omega)` in a fixed compact set.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le_of_shape`: the uniform bound for any
+  domain shape whose sets agree almost everywhere with their interiors and carry a product bound.
+* {forward}`TauCeti.exists_eLpNormWkp_comp_graph_le_of_comp_le`: a uniform composition estimate
+  gives a uniform estimate along graphs $`z \mapsto (z, u z)`.
+* {forward}`TauCeti.exists_eLpNormWkp_comp_graph_le`: the uniform bound along graphs on planar
+  domains.
+* {forward}`TauCeti.exists_eLpNormWkp_one_comp_le_one_add`: the order-one bound for a fixed outer
+  map. The shared induction starts with the uniform order-one estimate.
+* {forward}`TauCeti.eLpNormWkp_succ_succ_comp_le_of_le`: the inductive step, for sets that agree
+  almost everywhere with their interior.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -78,13 +84,17 @@ variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   {Ω : Opens ℂ} {p : ℝ≥0}
 
 omit [FiniteDimensional ℝ F] in
-/-- **The inductive step of the composition bounds.** Let `g : F → G` be `C^{k+2}` on an open set
-`W ⊇ L`, let `S` be a planar set that agrees almost everywhere with its interior, let `A, B ⊆ S`,
-and let `u` be continuous on `S` with `u(S) ⊆ L`. Write `‖·‖ₘ(T)` for `‖·‖_{W^{m,p}(T)}`. If
-`‖g ∘ u‖ₖ₊₁(A)` and `‖Dg ∘ u‖ₖ₊₁(B)` are at most `C₀ (1 + ‖u‖ₖ₊₁(S))^{k+1}` and
-`C₁ (1 + ‖u‖ₖ₊₁(S))^{k+1}`, and `‖z ↦ T z ∘L D z‖ₖ₊₁(A) ≤ Cc ‖T‖ₖ₊₁(B) ‖D‖ₖ₊₁(B)` for all fields
-`T` and `D`, then `‖g ∘ u‖ₖ₊₂(A) ≤ (C₀ + Cc C₁ + 1) (1 + ‖u‖ₖ₊₂(S))^{k+2}`. The weak derivative of
-`g ∘ u` is `Dg(u) ∘ Du`. This is shared by the bounds in the interior and on half-discs. -/
+/-- *The inductive step of the composition bounds.* Let $`g : F \to G` be $`C^{k+2}` on an open set
+$`W \supseteq L`, let {lean}`S` be a planar set that agrees almost everywhere with its interior, let
+$`A, B \subseteq S`, and let {lean}`u` be continuous on {lean}`S` with $`u(S) \subseteq L`. Write
+$`\|\cdot\|_m(T)` for $`\|\cdot\|_{W^{m,p}(T)}`. If $`\|g \circ u\|_{k+1}(A)` and
+$`\|Dg \circ u\|_{k+1}(B)` are at most $`C_0 (1 + \|u\|_{k+1}(S))^{k+1}` and
+$`C_1 (1 + \|u\|_{k+1}(S))^{k+1}`, and
+$`\|z \mapsto T(z) \circ D(z)\|_{k+1}(A) \le \mathit{Cc} \, \|T\|_{k+1}(B) \, \|D\|_{k+1}(B)`
+(composition of continuous linear maps) for all fields $`T` and $`D`, then
+$`\|g \circ u\|_{k+2}(A) \le (C_0 + \mathit{Cc} \, C_1 + 1) (1 + \|u\|_{k+2}(S))^{k+2}`. The weak
+derivative of $`g \circ u` is $`Dg(u) \circ Du`. This is shared by the bounds in the interior and on
+half-discs. -/
 theorem eLpNormWkp_succ_succ_comp_le_of_le {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G]
     {k : ℕ} {g : F → G} {W L : Set F} (hW : IsOpen W) (hg : ContDiffOn ℝ (k + 1 + 1) g W)
@@ -132,10 +142,10 @@ theorem eLpNormWkp_succ_succ_comp_le_of_le {G : Type*} [NormedAddCommGroup G] [N
     _ ≤ _ := by gcongr ?_ * _; exact_mod_cast le_self_add
 
 omit [FiniteDimensional ℝ F] in
-/-- The order-one case of `TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`, in the form used
-by the induction: `‖g ∘ u‖_{W^{1,p}(U)} ≤ C (1 + ‖u‖_{W^{1,p}(S)})` for every `g` with
-`‖g‖ ≤ B` and `‖Dg‖ ≤ B` on `u(S)`, read as bounds for the derivatives of orders `0` and `1`. It
-holds for every exponent. -/
+/-- The order-one case of {forward}`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`, in the form
+used by the induction: $`\|g \circ u\|_{W^{1,p}(U)} \le C (1 + \|u\|_{W^{1,p}(S)})` for every $`g`
+with $`\|g\| \le B` and $`\|Dg\| \le B` on $`u(S)`, read as bounds for the derivatives of orders
+$`0` and $`1`. It holds for every exponent. -/
 private theorem exists_eLpNormWkp_one_comp_le_one_add_of_norm_le {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] (B : ℝ≥0) {S U : Set ℂ}
     (hU : IsCompact (closure U)) (hUS : closure U ⊆ S) :
@@ -166,11 +176,11 @@ private theorem exists_eLpNormWkp_one_comp_le_one_add_of_norm_le {G : Type*}
     exact (hB z (hUS hz) 1 le_rfl).trans (by simp)
 
 omit [FiniteDimensional ℝ F] in
-/-- **The order-one composition bound for a fixed outer map.** Let `g : F → G` be `C¹`
-on an open set `W`, let `L ⊆ W` be compact and let `U` and `S` be planar sets with `closure U`
-compact and contained in `S`. There is a constant `C` such that
-`‖g ∘ u‖_{W^{1,p}(U)} ≤ C (1 + ‖u‖_{W^{1,p}(S)})` for every `u` continuous on `S` with
-`u(S) ⊆ L`. It holds for every exponent. -/
+/-- *The order-one composition bound for a fixed outer map.* Let $`g : F \to G` be $`C^1` on an open
+set {lean}`W`, let $`L \subseteq W` be compact and let {lean}`U` and {lean}`S` be planar sets with
+{lean}`closure U` compact and contained in {lean}`S`. There is a constant $`C` such that
+$`\|g \circ u\|_{W^{1,p}(U)} \le C (1 + \|u\|_{W^{1,p}(S)})` for every $`u` continuous on {lean}`S`
+with $`u(S) \subseteq L`. It holds for every exponent. -/
 theorem exists_eLpNormWkp_one_comp_le_one_add {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] {g : F → G} {W L : Set F} (hW : IsOpen W)
     (hg : ContDiffOn ℝ 1 g W) (hL : IsCompact L) (hLW : L ⊆ W) {U S : Set ℂ}
@@ -184,7 +194,8 @@ theorem exists_eLpNormWkp_one_comp_le_one_add {G : Type*} [NormedAddCommGroup G]
     rw [Real.coe_toNNReal B hB₀]
     exact hB i hi _ (huL hz)⟩
 
-/-- The shape-dependent estimate in a universe closed under `G ↦ F →L[ℝ] G`. -/
+/-- The shape-dependent estimate in a universe closed under $`G \mapsto` the space of continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G`. -/
 private theorem exists_eLpNormWkp_succ_comp_le_of_norm_le_of_shape_aux
     (shape : Set ℂ → Set ℂ)
     (hSub : ∀ U, shape U ⊆ U)
@@ -231,7 +242,7 @@ variable {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensi
 closure inclusions, agree almost everywhere with its interior on opens, and admit a local
 product bound for composition of linear maps. This covers open sets and their closed upper
 halves. The constant for the composition estimate is uniform in both maps once the outer
-derivatives through order `k + 1` are bounded along the image of the inner map. -/
+derivatives through order $`k + 1` are bounded along the image of the inner map. -/
 theorem exists_eLpNormWkp_succ_comp_le_of_norm_le_of_shape
     (shape : Set ℂ → Set ℂ)
     (hSub : ∀ U, shape U ⊆ U)
@@ -260,11 +271,13 @@ theorem exists_eLpNormWkp_succ_comp_le_of_norm_le_of_shape
   rw [← Function.comp_def e g, e.norm_iteratedFDeriv_comp_left]
   exact hB z hz i hi
 
-/-- **Composition bounds along graphs.** Let `S` have compact closure and let `hC` be a uniform
-composition estimate from `S` to `T`: `‖g ∘ v‖_{W^{k+1,q}(T)} ≤ C (1 + ‖v‖_{W^{k+1,q}(S)})^{k+1}`
-for every `g : ℂ × V → H` of class `C^{k+1}` on an open `W` with derivatives through order `k + 1`
-bounded by `B` along `v(S) ⊆ W`. Then one constant bounds `‖g(z, u z)‖_{W^{k+1,q}(T)}` for all
-such `g` and all `u` continuous on `S` with graph in `W` and `‖u‖_{W^{k+1,q}(S)} ≤ M`. -/
+/-- *Composition bounds along graphs.* Let {lean}`S` have compact closure and let {lean}`hC` be a
+uniform composition estimate from {lean}`S` to {lean}`T`:
+$`\|g \circ v\|_{W^{k+1,q}(T)} \le C (1 + \|v\|_{W^{k+1,q}(S)})^{k+1}` for every
+$`g : \mathbb{C} \times V \to H` of class $`C^{k+1}` on an open $`W` with derivatives through order
+$`k + 1` bounded by {lean}`B` along $`v(S) \subseteq W`. Then one constant bounds
+$`\|g(z, u(z))\|_{W^{k+1,q}(T)}` for all such $`g` and all $`u` continuous on {lean}`S` with graph
+in $`W` and $`\|u\|_{W^{k+1,q}(S)} \le M`. -/
 theorem exists_eLpNormWkp_comp_graph_le_of_comp_le {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [CompleteSpace V] {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     {q : ℝ≥0∞} (hq : 1 ≤ q) {S T : Set ℂ} (hS : IsCompact (closure S)) (k : ℕ) (B M : ℝ≥0)
@@ -291,13 +304,13 @@ theorem exists_eLpNormWkp_comp_graph_le_of_comp_le {V : Type*} [NormedAddCommGro
   gcongr
   exact (eLpNormWkp_prodMk_le (f := id) hq).trans (add_le_add le_rfl hu)
 
-/-- **Local bound for composition, uniform in the map.** Let `p > 2`, let `U` have compact closure
-contained in `Ω` and let `B ≥ 0`. There is a constant `C` such that
-`‖g ∘ u‖_{W^{k+1,p}(U)} ≤ C (1 + ‖u‖_{W^{k+1,p}(Ω)})^{k+1}` for every map `g : F → G` that is
-`C^{k+1}` on an open set `W` and every `u` continuous on `Ω` with `u(Ω) ⊆ W`, provided the
-derivatives of `g` of orders `0` through `k + 1` have norm at most `B` on `u(Ω)`. The constant
-depends on `g` only through `B`, which makes the bound uniform along a sequence of maps with
-uniformly bounded derivatives. -/
+/-- *Local bound for composition, uniform in the map.* Let $`p > 2`, let {lean}`U` have compact
+closure contained in {lean}`Ω` and let $`B \ge 0`. There is a constant $`C` such that
+$`\|g \circ u\|_{W^{k+1,p}(U)} \le C (1 + \|u\|_{W^{k+1,p}(\Omega)})^{k+1}` for every map
+$`g : F \to G` that is $`C^{k+1}` on an open set $`W` and every $`u` continuous on {lean}`Ω` with
+$`u(\Omega) \subseteq W`, provided the derivatives of $`g` of orders $`0` through $`k + 1` have norm
+at most {lean}`B` on $`u(\Omega)`. The constant depends on $`g` only through {lean}`B`, which makes
+the bound uniform along a sequence of maps with uniformly bounded derivatives. -/
 theorem exists_eLpNormWkp_succ_comp_le_of_norm_le (hp : 2 < p) (k : ℕ) (B : ℝ≥0) {U : Set ℂ}
     (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (g : F → G) (W : Set F) (u : ℂ → F), IsOpen W → ContDiffOn ℝ (k + 1) g W →
@@ -312,12 +325,13 @@ theorem exists_eLpNormWkp_succ_comp_le_of_norm_le (hp : 2 < p) (k : ℕ) (B : �
       exact exists_eLpNormWkp_succ_compL_le hp (one_lt_two.trans hp) le_rfl j hAc hAW)
     k B hU hUΩ
 
-/-- **Uniform composition bound along graphs.** Let `p > 2`, let `Ω` have compact closure and let
-`U` have compact closure contained in `Ω`. There is a constant `C`, depending on `B`, `M`, `p`,
-`k`, `U` and `Ω`, such that `‖g(z, u z)‖_{W^{k+1,p}(U)} ≤ C` for every `g : ℂ × V → G` of class
-`C^{k+1}` on an open set `W` and every `u` continuous on `Ω` whose graph lies in `W`, provided
-the derivatives of `g` of orders `0` through `k + 1` have norm at most `B` at the points
-`(z, u z)` with `z ∈ Ω` and `‖u‖_{W^{k+1,p}(Ω)} ≤ M`. -/
+/-- *Uniform composition bound along graphs.* Let $`p > 2`, let {lean}`Ω` have compact closure and
+let {lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C`, depending on
+{lean}`B`, {lean}`M`, {lean}`p`, {lean}`k`, {lean}`U` and {lean}`Ω`, such that
+$`\|g(z, u(z))\|_{W^{k+1,p}(U)} \le C` for every $`g : \mathbb{C} \times V \to G` of class
+$`C^{k+1}` on an open set $`W` and every $`u` continuous on {lean}`Ω` whose graph lies in $`W`,
+provided the derivatives of $`g` of orders $`0` through $`k + 1` have norm at most {lean}`B` at the
+points $`(z, u(z))` with $`z \in \Omega` and $`\|u\|_{W^{k+1,p}(\Omega)} \le M`. -/
 theorem exists_eLpNormWkp_comp_graph_le {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] (hp : 2 < p) (k : ℕ) (hΩc : IsCompact (closure (Ω : Set ℂ)))
     {U : Set ℂ} (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (B M : ℝ≥0) :
@@ -332,13 +346,14 @@ theorem exists_eLpNormWkp_comp_graph_le {V : Type*} [NormedAddCommGroup V] [Norm
   obtain ⟨C, hC⟩ := exists_eLpNormWkp_succ_comp_le_of_norm_le (F := ℂ × V) (G := G) hp k B hUc hUΩ
   exact exists_eLpNormWkp_comp_graph_le_of_comp_le hp' hΩc k B M hC
 
-/-- **Local bound for composition with a `C^{k+1}` map.** Let `p > 2`, let `g : F → G` be
-`C^{k+1}` on an open set `W`, let `L ⊆ W` be compact and let `U` have compact closure contained in
-`Ω`. There is a constant `C` such that
-`‖g ∘ u‖_{W^{k+1,p}(U)} ≤ C (1 + ‖u‖_{W^{k+1,p}(Ω)})^{k+1}` for every `u` continuous on `Ω`
-with `u(Ω) ⊆ L`. This is the bound that accompanies `TauCeti.MemWkpLoc.contDiffOn_comp_succ`; it
-is `TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le` with a bound for the derivatives of `g` on
-`L`. -/
+/-- *Local bound for composition with a $`C^{k+1}` map.* Let $`p > 2`, let $`g : F \to G` be
+$`C^{k+1}` on an open set {lean}`W`, let $`L \subseteq W` be compact and let {lean}`U` have compact
+closure contained in {lean}`Ω`. There is a constant $`C` such that
+$`\|g \circ u\|_{W^{k+1,p}(U)} \le C (1 + \|u\|_{W^{k+1,p}(\Omega)})^{k+1}` for every $`u`
+continuous on {lean}`Ω` with $`u(\Omega) \subseteq L`. This is the bound that accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Higher")}`TauCeti.MemWkpLoc.contDiffOn_comp_succ`;
+it is {name}`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le` with a bound for the derivatives of
+{lean}`g` on {lean}`L`. -/
 theorem exists_eLpNormWkp_succ_comp_le (hp : 2 < p) (k : ℕ) {g : F → G} {W L : Set F}
     (hW : IsOpen W) (hg : ContDiffOn ℝ (k + 1) g W) (hL : IsCompact L) (hLW : L ⊆ W) {U : Set ℂ}
     (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :

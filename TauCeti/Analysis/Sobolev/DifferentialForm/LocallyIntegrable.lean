@@ -8,6 +8,8 @@ module
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import TauCeti.Analysis.InnerProductSpace.Covector
 
+set_option doc.verso true
+
 /-!
 # Locally integrable covector fields
 

@@ -9,50 +9,53 @@ public import TauCeti.Analysis.Sobolev.TestFunctionLp.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.DifferenceQuotient
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import Mathlib.MeasureTheory.Group.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded difference quotients give weak derivatives
 
-For a locally integrable `u : E → ℝ` on an open set `Ω`, a direction `v` and a real `t ≠ 0`, the
-difference quotient of `u` is
+For a locally integrable $`u : E \to \mathbb{R}` on an open set $`\Omega`, a direction $`v` and a
+real $`t \ne 0`, the difference quotient of $`u` is
 
-`t⁻¹ * (u (x + t • v) - u x)`.
+$`t^{-1} \cdot (u(x + t \cdot v) - u(x))`.
 
-This file proves the `L²` form of the difference-quotient criterion for weak differentiability:
-if the difference quotients of `u` in the direction `v` are bounded by `C` in `L²(K)` for
-arbitrarily small `t`, on every compact `K ⊆ Ω`, then `u` has a weak derivative in the
-direction `v` which lies in `L²(Ω)` with norm at most `C`.  This is the step of the
-difference-quotient method that turns the uniform `L²` bounds on difference quotients of a weak
-solution into membership of its derivatives in `L²`, as in the proof of interior `H²` regularity
+This file proves the $`L^2` form of the difference-quotient criterion for weak differentiability: if
+the difference quotients of $`u` in the direction $`v` are bounded by $`C` in $`L^2(K)` for
+arbitrarily small $`t`, on every compact $`K \subseteq \Omega`, then $`u` has a weak derivative in
+the direction $`v` which lies in $`L^2(\Omega)` with norm at most $`C`. This is the step of the
+difference-quotient method that turns the uniform $`L^2` bounds on difference quotients of a weak
+solution into membership of its derivatives in $`L^2`, as in the proof of interior $`H^2` regularity
 for elliptic equations.
 
 The criterion combines two results of independent use.
 
-* The difference quotients of `u` converge to its distributional derivative: paired with a test
-  function `φ`, they tend to `-∫ ∂_v φ * u` as `t → 0`.
-* A distributional derivative that is bounded against the `L²` norm of test functions is an
-  `L²` function: this is
-  `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`, proved in
-  `TauCeti.Analysis.Sobolev.TestFunctionLp`.
+* The difference quotients of $`u` converge to its distributional derivative: paired with a test
+  function $`\varphi`, they tend to $`-\int \partial_v \varphi \cdot u` as $`t \to 0`.
+* A distributional derivative that is bounded against the $`L^2` norm of test functions is an
+  $`L^2` function: this is
+  {name}`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_abs_integral_lineDeriv_mul_le`, proved in
+  the module TauCeti.Analysis.Sobolev.TestFunctionLp.
 
-The criterion is stated for the exponent `2`, where every bounded functional on `L²(Ω)` is
-represented by an element of `L²(Ω)`.
+The criterion is stated for the exponent $`2`, where every bounded functional on $`L^2(\Omega)` is
+represented by an element of $`L^2(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.integral_inv_mul_sub_mul_tendsto_neg_integral_lineDeriv_mul`: the difference
+* {forward}`TauCeti.integral_inv_mul_sub_mul_tendsto_neg_integral_lineDeriv_mul`: the difference
   quotients of a locally integrable function converge to its distributional derivative when
   paired with a test function.
-* `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`: the
+* {forward}`TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`: the
   difference-quotient criterion.
 
 The compact localization used here is
-`MeasureTheory.LocallyIntegrableOn.exists_integrable_eqOn_add_of_isCompact`.
+{name}`MeasureTheory.LocallyIntegrableOn.exists_integrable_eqOn_add_of_isCompact`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.8.2, Theorem 3.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §5.8.2, Theorem 3.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemma 7.24.
 -/
 
@@ -70,13 +73,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace ℝ
 
 variable [BorelSpace E] [FiniteDimensional ℝ E] [μ.IsAddHaarMeasure]
 
-/-- **Difference quotients converge to the distributional derivative.** If `u` is locally
-integrable on `Ω` and `φ` is a test function on `Ω`, then as `t → 0` with `t ≠ 0`,
+/-- *Difference quotients converge to the distributional derivative.* If {lean}`u` is locally
+integrable on {lean}`Ω` and {lean}`φ` is a test function on {lean}`Ω`, then as $`t \to 0` with
+$`t \ne 0`,
 
-`∫ t⁻¹ * (u (x + t • v) - u x) * φ x → -∫ ∂_v φ * u`.
+$`\int t^{-1} (u(x + t v) - u(x)) \varphi(x) \to -\int \partial_v \varphi \cdot u`.
 
-No differentiability of `u` is assumed: when `u` has a weak derivative `u'` in the direction `v`,
-the limit is `∫ φ * u'`. -/
+No differentiability of {lean}`u` is assumed: when {lean}`u` has a weak derivative $`u'` in the
+direction {lean}`v`, the limit is $`\int \varphi \cdot u'`. -/
 theorem integral_inv_mul_sub_mul_tendsto_neg_integral_lineDeriv_mul {u : E → ℝ}
     (hu : LocallyIntegrableOn u Ω μ) (φ : 𝓓(Ω, ℝ)) (v : E) :
     Tendsto (fun t : ℝ => ∫ x, t⁻¹ * (u (x + t • v) - u x) * φ x ∂μ) (𝓝[≠] 0)
@@ -106,17 +110,17 @@ theorem integral_inv_mul_sub_mul_tendsto_neg_integral_lineDeriv_mul {u : E → �
     ring
   · simp [image_eq_zero_of_notMem_tsupport hx]
 
-/-- **The difference-quotient criterion for weak differentiability.** Let `u` be locally integrable
-on `Ω` and `C ≥ 0`. Suppose that on every compact `K ⊆ Ω` the difference quotients of `u` in the
-direction `v` satisfy
+/-- *The difference-quotient criterion for weak differentiability.* Let {lean}`u` be locally
+integrable on {lean}`Ω` and $`C \ge 0`. Suppose that on every compact $`K \subseteq \Omega` the
+difference quotients of {lean}`u` in the direction {lean}`v` satisfy
 
-`‖t⁻¹ * (u (· + t • v) - u)‖_{L²(K)} ≤ C`
+$`\|t^{-1} (u(\cdot + t v) - u)\|_{L^2(K)} \le C`
 
-for arbitrarily small `t ≠ 0`. Then `u` has a weak derivative in the direction `v` on `Ω` that
-lies in `L²(Ω)` and has norm at most `C`.
+for arbitrarily small $`t \ne 0`. Then {lean}`u` has a weak derivative in the direction {lean}`v` on
+{lean}`Ω` that lies in $`L^2(\Omega)` and has norm at most {lean}`C`.
 
-The hypothesis only asks for the bound frequently as `t → 0`; the usual hypothesis that it holds
-for all sufficiently small `t ≠ 0` implies it by `Filter.Eventually.frequently`. -/
+The hypothesis only asks for the bound frequently as $`t \to 0`; the usual hypothesis that it holds
+for all sufficiently small $`t \ne 0` implies it by {name}`Filter.Eventually.frequently`. -/
 theorem exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le {u : E → ℝ}
     (hu : LocallyIntegrableOn u Ω μ) (v : E) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ K ⊆ (Ω : Set E), IsCompact K → ∃ᶠ t in 𝓝[≠] (0 : ℝ),

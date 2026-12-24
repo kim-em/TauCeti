@@ -11,78 +11,85 @@ public import TauCeti.Analysis.Sobolev.GraphStep.RealInterpolation
 import TauCeti.Analysis.Sobolev.Fractional.Average
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real interpolation space of `(Lᵖ, W^{1,p})` is `W^{s,p}`
+# The real interpolation space of $`(L^p, W^{1,p})` is $`W^{s,p}`
 
-Let `μ` be an additive Haar measure on a real normed space `E` of finite dimension `d`, let `F` be a
-real Banach space, `1 ≤ p < ∞` and `0 < s < 1`. This file identifies the real interpolation space
-`(Lᵖ(μ; F), W^{1,p}(μ; F))_{s,p}` of the `K`-method
-(`TauCeti.CompatibleCouple.lpWeakDerivStep`) with the fractional Sobolev space `W^{s,p}(μ; F)`,
-with equivalent norms, including `p = 1`.
+Let $`\mu` be an additive Haar measure on a real normed space $`E` of finite dimension $`d`, let
+$`F` be a real Banach space, $`1 \le p < \infty` and $`0 < s < 1`. This file identifies the real
+interpolation space $`(L^p(\mu; F), W^{1,p}(\mu; F))_{s,p}` of the $`K`-method
+({name}`TauCeti.CompatibleCouple.lpWeakDerivStep`) with the fractional Sobolev space
+$`W^{s,p}(\mu; F)`, with equivalent norms, including $`p = 1`.
 
-**The inclusion `(Lᵖ, W^{1,p})_{s,p} ⊆ W^{s,p}`.** The translation increments of `f ∈ Lᵖ` are
-bounded by the `K`-functional, `‖f(· + h) - f‖ₚ ≤ 2 K(‖h‖, f)`. Integrating this bound against
-`‖h‖ ^ -(d + s p)` in polar coordinates turns the Gagliardo–Slobodeckij energy into the `K`-method
-norm for the measure `dt / t`:
+*The inclusion $`(L^p, W^{1,p})_{s,p} \subseteq W^{s,p}`.* The translation increments of
+$`f \in L^p` are bounded by the $`K`-functional, $`\|f(\cdot + h) - f\|_p \le 2 K(\|h\|, f)`.
+Integrating this bound against $`\|h\|^{-(d + s p)}` in polar coordinates turns the
+Gagliardo–Slobodeckij energy into the $`K`-method norm for the measure $`dt / t`:
 
-`[f]_{s,p}ᵖ ≤ 2ᵖ d μ(B(0, 1)) ‖f‖_{s,p}ᵖ`,
+$`[f]_{s,p}^p \le 2^p d \mu(B(0, 1)) \|f\|_{s,p}^p`,
 
-where `‖f‖_{s,p} = ‖t ↦ t ^ (-s) K(t, f)‖_{Lᵖ(dt / t)}`
-(`TauCeti.slobodeckijEnergy_le_kMethodENorm_lpWeakDerivStep`). Together with the bound of the `Lᵖ`
-norm by the `K`-method norm, this gives the continuous inclusion
-`TauCeti.FractionalSobolev.ofKMethod`, which needs no condition on `s`.
+where $`\|f\|_{s,p} = \|t \mapsto t^{-s} K(t, f)\|_{L^p(dt / t)}`
+({forward}`TauCeti.slobodeckijEnergy_le_kMethodENorm_lpWeakDerivStep`). Together with the bound of
+the $`L^p` norm by the $`K`-method norm, this gives the continuous inclusion
+{forward}`TauCeti.FractionalSobolev.ofKMethod`, which needs no condition on $`s`.
 
-**The inclusion `W^{s,p} ⊆ (Lᵖ, W^{1,p})_{s,p}`.** Mollifying at scale `t` bounds the
-`K`-functional by the average translation modulus,
-`K(t, f) ≤ B (t ‖f‖ₚ + ⨍_{B(0, t)} ‖f(· + h) - f‖ₚ dh)`, and `K(t, f) ≤ ‖f‖ₚ` at every scale. So
-`K(t, f)` is at most a multiple of `min(1, t) ‖f‖ₚ` plus a multiple of the average modulus. The
-first term has `K`-method norm `c_{s,p} ‖f‖ₚ` for `0 < s < 1`, and the `Lᵖ(dt / t)` norm of
-`t ^ (-s)` times the average modulus is bounded by the fractional seminorm `[f]_{s,p}`. Hence
+*The inclusion $`W^{s,p} \subseteq (L^p, W^{1,p})_{s,p}`.* Mollifying at scale $`t` bounds the
+$`K`-functional by the average translation modulus,
+$`K(t, f) \le B (t \|f\|_p + ⨍_{B(0, t)} \|f(\cdot + h) - f\|_p \, dh)`, and $`K(t, f) \le \|f\|_p`
+at every scale. So $`K(t, f)` is at most a multiple of $`\min(1, t) \|f\|_p` plus a multiple of the
+average modulus. The first term has $`K`-method norm $`c_{s,p} \|f\|_p` for $`0 < s < 1`, and the
+$`L^p(dt / t)` norm of $`t^{-s}` times the average modulus is bounded by the fractional seminorm
+$`[f]_{s,p}`. Hence
 
-`‖f‖_{s,p} ≤ A (‖f‖ₚ + [f]_{s,p})`
+$`\|f\|_{s,p} \le A (\|f\|_p + [f]_{s,p})`
 
-for a constant `A` (`TauCeti.exists_kMethodENorm_lpWeakDerivStep_le`), which gives the bounded
-inverse `TauCeti.FractionalSobolev.toKMethod`.
+for a constant $`A` ({forward}`TauCeti.exists_kMethodENorm_lpWeakDerivStep_le`), which gives the
+bounded inverse {forward}`TauCeti.FractionalSobolev.toKMethod`.
 
-On the intersection `W^{1,p}` of the couple, the interpolation inequality
-`‖f‖_{s,p} ≤ c_{s,p} ‖f‖ₚ ^ (1 - s) ‖u‖_{W^{1,p}} ^ s` of the `K`-method turns the energy bound
-above into the fractional Gagliardo-type inequality
+On the intersection $`W^{1,p}` of the couple, the interpolation inequality
+$`\|f\|_{s,p} \le c_{s,p} \|f\|_p^{1 - s} \|u\|_{W^{1,p}}^s` of the $`K`-method turns the energy
+bound above into the fractional Gagliardo-type inequality
 
-`[f]_{s,p} ≤ 2 (d μ(B(0, 1))) ^ (1 / p) c_{s,p} ‖f‖ₚ ^ (1 - s) ‖u‖_{W^{1,p}} ^ s`
+$`[f]_{s,p} \le 2 (d \mu(B(0, 1)))^{1 / p} c_{s,p} \|f\|_p^{1 - s} \|u\|_{W^{1,p}}^s`
 
-for the field `f` of `u ∈ W^{1,p}(μ; F)`, and hence, for `0 < s < 1`, into the continuous
-inclusion `W^{1,p}(μ; F) → W^{s,p}(μ; F)` (`TauCeti.FractionalSobolev.ofWeakDerivStep`).
+for the field $`f` of $`u \in W^{1,p}(\mu; F)`, and hence, for $`0 < s < 1`, into the continuous
+inclusion $`W^{1,p}(\mu; F) \to W^{s,p}(\mu; F)`
+({forward}`TauCeti.FractionalSobolev.ofWeakDerivStep`).
 
 ## Main statements
 
-* `TauCeti.slobodeckijEnergy_le_kMethodENorm_lpWeakDerivStep`: the energy bound above.
-* `TauCeti.slobodeckijEnergy_lt_top_of_kMethodENorm_lt_top`: an `Lᵖ` class in the real
+* {forward}`TauCeti.slobodeckijEnergy_le_kMethodENorm_lpWeakDerivStep`: the energy bound above.
+* {forward}`TauCeti.slobodeckijEnergy_lt_top_of_kMethodENorm_lt_top`: an $`L^p` class in the real
   interpolation space has finite energy.
-* `TauCeti.FractionalSobolev.ofKMethod`: the continuous inclusion
-  `(Lᵖ, W^{1,p})_{s,p} → W^{s,p}`, with the norm bound
-  `TauCeti.FractionalSobolev.norm_ofKMethod_le`.
-* `TauCeti.slobodeckijEnergy_topBaseL_rpow_one_div_le`: the Gagliardo-type inequality above.
-* `TauCeti.FractionalSobolev.ofWeakDerivStep`: the continuous inclusion `W^{1,p} → W^{s,p}`,
-  with the norm bound `TauCeti.FractionalSobolev.norm_ofWeakDerivStep_le`.
-* `TauCeti.exists_kMethodENorm_lpWeakDerivStep_le`: the `K`-method norm is bounded by the
-  fractional Sobolev norm for `0 < s < 1`.
-* `TauCeti.fstToSum_mem_kMethod_lpWeakDerivStep_iff`: an `Lᵖ` class lies in
-  `(Lᵖ, W^{1,p})_{s,p}` exactly when its energy is finite.
-* `TauCeti.FractionalSobolev.toKMethod`: the continuous inclusion
-  `W^{s,p} → (Lᵖ, W^{1,p})_{s,p}`, inverse to `TauCeti.FractionalSobolev.ofKMethod`.
-* `TauCeti.FractionalSobolev.kMethodEquiv`: the isomorphism of Banach spaces
-  `(Lᵖ, W^{1,p})_{s,p} ≃ W^{s,p}`.
+* {forward}`TauCeti.FractionalSobolev.ofKMethod`: the continuous inclusion
+  $`(L^p, W^{1,p})_{s,p} \to W^{s,p}`, with the norm bound
+  {forward}`TauCeti.FractionalSobolev.norm_ofKMethod_le`.
+* {forward}`TauCeti.slobodeckijEnergy_topBaseL_rpow_one_div_le`: the Gagliardo-type inequality
+  above.
+* {forward}`TauCeti.FractionalSobolev.ofWeakDerivStep`: the continuous inclusion
+  $`W^{1,p} \to W^{s,p}`, with the norm bound
+  {forward}`TauCeti.FractionalSobolev.norm_ofWeakDerivStep_le`.
+* {forward}`TauCeti.exists_kMethodENorm_lpWeakDerivStep_le`: the $`K`-method norm is bounded by the
+  fractional Sobolev norm for $`0 < s < 1`.
+* {forward}`TauCeti.fstToSum_mem_kMethod_lpWeakDerivStep_iff`: an $`L^p` class lies in
+  $`(L^p, W^{1,p})_{s,p}` exactly when its energy is finite.
+* {forward}`TauCeti.FractionalSobolev.toKMethod`: the continuous inclusion
+  $`W^{s,p} \to (L^p, W^{1,p})_{s,p}`, inverse to {forward}`TauCeti.FractionalSobolev.ofKMethod`.
+* {forward}`TauCeti.FractionalSobolev.kMethodEquiv`: the isomorphism of Banach spaces
+  $`(L^p, W^{1,p})_{s,p} \simeq W^{s,p}`.
 
 ## References
 
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
-  1976, §3.1 (the `K`-method).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
+  1976, §3.1 (the $`K`-method).
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Chapter 2 (Banach-valued fractional Sobolev spaces) and Appendix C (the real
   method).
 * E. Di Nezza, G. Palatucci and E. Valdinoci, *Hitchhiker's guide to the fractional Sobolev
-  spaces*, Bull. Sci. Math. **136** (2012), 521–573, §2.
+  spaces*, Bull. Sci. Math. *136* (2012), 521–573, §2.
 -/
 
 public section
@@ -94,8 +101,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The radial weight identity behind the energy bound: for `r > 0`, `d ≥ 1` and `k ≥ 0`,
-`r ^ (d - 1) (2 k) ^ P / r ^ (d + s P) = 2 ^ P r⁻¹ (r ^ (-s) k) ^ P`. -/
+/-- The radial weight identity behind the energy bound: for $`r > 0`, $`d \ge 1` and $`k \ge 0`,
+$`r^{d - 1} (2 k)^P / r^{d + s P} = 2^P r^{-1} (r^{-s} k)^P`. -/
 private theorem ofReal_pow_mul_rpow_div_rpow_eq {r : ℝ} (hr : 0 < r) {d : ℕ} (hd : 1 ≤ d) (s : ℝ)
     {P : ℝ} (hP : 0 ≤ P) {k : ℝ} (hk : 0 ≤ k) :
     ENNReal.ofReal (r ^ (d - 1)) *
@@ -114,10 +121,10 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
   [FiniteDimensional ℝ E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Gagliardo–Slobodeckij energy is bounded by the `K`-method norm.** For an additive Haar
-measure on a space of dimension `d`, `1 ≤ p < ∞` and every order `s`, the energy of `f ∈ Lᵖ(μ; F)`
-is at most `2ᵖ d μ(B(0, 1))` times the `p`-th power of its `K`-method norm
-`‖t ↦ t ^ (-s) K(t, f)‖_{Lᵖ(dt / t)}` for the couple `(Lᵖ, W^{1,p})`. -/
+/-- *The Gagliardo–Slobodeckij energy is bounded by the $`K`-method norm.* For an additive Haar
+measure on a space of dimension $`d`, $`1 \le p < \infty` and every order {lean}`s`, the energy of
+$`f \in L^p(\mu; F)` is at most $`2^p d \mu(B(0, 1))` times the {lean}`p`-th power of its
+$`K`-method norm $`\|t \mapsto t^{-s} K(t, f)\|_{L^p(dt / t)}` for the couple $`(L^p, W^{1,p})`. -/
 theorem slobodeckijEnergy_le_kMethodENorm_lpWeakDerivStep (hp : p ≠ ∞) (s : ℝ) (f : Lp F p μ) :
     slobodeckijEnergy μ s p f ≤
       2 ^ p.toReal * (finrank ℝ E * μ (ball 0 1)) *
@@ -171,9 +178,10 @@ theorem slobodeckijEnergy_le_kMethodENorm_lpWeakDerivStep (hp : p ≠ ∞) (s : 
           ← CompatibleCouple.kMethodENorm_def]
         ring
 
-/-- **The fractional seminorm is bounded by the `K`-method norm.** For an additive Haar measure on a
-space of dimension `d` and `1 ≤ p < ∞`, the seminorm `[f]_{s,p}` of `f ∈ Lᵖ(μ; F)` is at most
-`2 (d μ(B(0, 1))) ^ (1 / p)` times its `K`-method norm for the couple `(Lᵖ, W^{1,p})`. -/
+/-- *The fractional seminorm is bounded by the $`K`-method norm.* For an additive Haar measure on a
+space of dimension $`d` and $`1 \le p < \infty`, the seminorm $`[f]_{s,p}` of $`f \in L^p(\mu; F)`
+is at most $`2 (d \mu(B(0, 1)))^{1 / p}` times its $`K`-method norm for the couple
+$`(L^p, W^{1,p})`. -/
 theorem slobodeckijEnergy_rpow_one_div_le_kMethodENorm_lpWeakDerivStep (hp : p ≠ ∞) (s : ℝ)
     (f : Lp F p μ) :
     slobodeckijEnergy μ s p f ^ (1 / p.toReal) ≤
@@ -193,8 +201,8 @@ theorem slobodeckijEnergy_rpow_one_div_le_kMethodENorm_lpWeakDerivStep (hp : p �
         rw [ENNReal.mul_rpow_of_nonneg _ _ hP', ENNReal.mul_rpow_of_nonneg _ _ hP', hcancel,
           hcancel]
 
-/-- An `Lᵖ` class of finite `K`-method norm for the couple `(Lᵖ, W^{1,p})` has finite
-Gagliardo–Slobodeckij energy, for an additive Haar measure and `1 ≤ p < ∞`. -/
+/-- An $`L^p` class of finite $`K`-method norm for the couple $`(L^p, W^{1,p})` has finite
+Gagliardo–Slobodeckij energy, for an additive Haar measure and $`1 \le p < \infty`. -/
 theorem slobodeckijEnergy_lt_top_of_kMethodENorm_lt_top (hp : p ≠ ∞) {s : ℝ} {f : Lp F p μ}
     (hf : (CompatibleCouple.lpWeakDerivStep F μ p).kMethodENorm s p
       ((CompatibleCouple.lpWeakDerivStep F μ p).fstToSum f) < ∞) :
@@ -206,7 +214,7 @@ theorem slobodeckijEnergy_lt_top_of_kMethodENorm_lt_top (hp : p ≠ ∞) {s : �
   · exact ENNReal.mul_lt_top (ENNReal.natCast_lt_top _) measure_ball_lt_top
 
 omit [CompleteSpace F] in
-/-- The `Lᵖ(dt/t)` norm of `t ↦ t^(-s)` times the lower ball-average translation modulus is
+/-- The $`L^p(dt/t)` norm of $`t \mapsto t^{-s}` times the lower ball-average translation modulus is
 bounded by a multiple of the fractional seminorm, in every dimension. -/
 private theorem exists_eLpNorm_rpow_neg_mul_setLAverage_translateLp_sub_le (hp : p ≠ ∞) {s : ℝ}
     (hs : 0 < s) :
@@ -230,9 +238,10 @@ private theorem exists_eLpNorm_rpow_neg_mul_setLAverage_translateLp_sub_le (hp :
     rw [ENNReal.coe_toNNReal hfin]
     exact eLpNorm_rpow_neg_mul_setLAverage_translateLp_sub_le hp hσ f
 
-/-- The pointwise form of the bound `K(t, f) ≤ c min(1, t) ‖f‖ₚ + B ω(t)`, `c = max 1 B`, from
-`K(t, f) ≤ ‖f‖ₚ` for `t ≥ 1` and the mollification bound `K(t, f) ≤ B (t ‖f‖ₚ + ω(t))` for
-`t ≤ 1`, where `ω(t)` is the average translation modulus over `B(0, t)`. -/
+/-- The pointwise form of the bound $`K(t, f) \le c \min(1, t) \|f\|_p + B \omega(t)`,
+{forward_lean}`c = max 1 B`, from $`K(t, f) \le \|f\|_p` for $`t \ge 1` and the mollification bound
+$`K(t, f) \le B (t \|f\|_p + \omega(t))` for $`t \le 1`, where $`\omega(t)` is the average
+translation modulus over $`B(0, t)`. -/
 private theorem enorm_rpow_neg_mul_kFunctional_lpWeakDerivStep_le {s t : ℝ} (ht : 0 < t)
     {B : ℝ≥0} {f : Lp F p μ}
     (hB : (CompatibleCouple.lpWeakDerivStep F μ p).kFunctional t
@@ -282,9 +291,11 @@ private theorem enorm_rpow_neg_mul_kFunctional_lpWeakDerivStep_le {s t : ℝ} (h
         gcongr
         exact ofReal_setAverage_norm_le_setLAverage_enorm μ (fun h ↦ μ.translateLp p h f - f) _
 
-/-- **The `K`-method norm is bounded by the fractional Sobolev norm.** For an additive Haar measure,
-`1 ≤ p < ∞` and `0 < s < 1` there is a constant `A` such that the `K`-method norm of every
-`f ∈ Lᵖ(μ; F)` for the couple `(Lᵖ, W^{1,p})` satisfies `‖f‖_{s,p} ≤ A (‖f‖ₚ + [f]_{s,p})`. -/
+/-- *The $`K`-method norm is bounded by the fractional Sobolev norm.* For an additive Haar measure,
+$`1 \le p < \infty` and $`0 < s < 1` there is a constant $`A` such that the $`K`-method norm of
+every $`f \in L^p(\mu; F)` for the couple $`(L^p, W^{1,p})` satisfies
+$`\|f\|_{s,p} \le A (\|f\|_p + [f]_{s,p})`.
+-/
 theorem exists_kMethodENorm_lpWeakDerivStep_le (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1) :
     ∃ A : ℝ≥0, ∀ f : Lp F p μ,
       (CompatibleCouple.lpWeakDerivStep F μ p).kMethodENorm s p
@@ -326,9 +337,9 @@ theorem exists_kMethodENorm_lpWeakDerivStep_le (hp : p ≠ ∞) {s : ℝ} (hs : 
           exact ENNReal.coe_le_coe.2 (le_max_left _ _)
         · exact ENNReal.coe_le_coe.2 (le_max_right _ _)
 
-/-- **The fractional Sobolev space is the real interpolation space of `(Lᵖ, W^{1,p})`**, as sets.
-For an additive Haar measure, `1 ≤ p < ∞` and `0 < s < 1`, an `Lᵖ` class lies in
-`(Lᵖ, W^{1,p})_{s,p}` exactly when its Gagliardo–Slobodeckij energy is finite. -/
+/-- *The fractional Sobolev space is the real interpolation space of $`(L^p, W^{1,p})`*, as sets.
+For an additive Haar measure, $`1 \le p < \infty` and $`0 < s < 1`, an $`L^p` class lies in
+$`(L^p, W^{1,p})_{s,p}` exactly when its Gagliardo–Slobodeckij energy is finite. -/
 theorem fstToSum_mem_kMethod_lpWeakDerivStep_iff (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     {f : Lp F p μ} :
     (CompatibleCouple.lpWeakDerivStep F μ p).fstToSum f ∈
@@ -341,13 +352,13 @@ theorem fstToSum_mem_kMethod_lpWeakDerivStep_iff (hp : p ≠ ∞) {s : ℝ} (hs 
   exact (hA f).trans_lt (ENNReal.mul_lt_top ENNReal.coe_lt_top
     (ENNReal.add_lt_top.2 ⟨eNorm_lt_top, ENNReal.rpow_lt_top_of_nonneg hP h.ne⟩))
 
-/-- **The fractional energy of a Sobolev function.** For an additive Haar measure on a space of
-dimension `d` and `1 ≤ p < ∞`, the field `f` of `u ∈ W^{1,p}(μ; F)` satisfies the interpolation
-inequality
+/-- *The fractional energy of a Sobolev function.* For an additive Haar measure on a space of
+dimension $`d` and $`1 \le p < \infty`, the field $`f` of $`u \in W^{1,p}(\mu; F)` satisfies the
+interpolation inequality
 
-`[f]_{s,p} ≤ 2 (d μ(B(0, 1))) ^ (1 / p) c_{s,p} ‖f‖ₚ ^ (1 - s) ‖u‖_{W^{1,p}} ^ s`,
+$`[f]_{s,p} \le 2 (d \mu(B(0, 1)))^{1 / p} c_{s,p} \|f\|_p^{1 - s} \|u\|_{W^{1,p}}^s`,
 
-where `c_{s,p}` is `TauCeti.CompatibleCouple.kMethodConst`. -/
+where $`c_{s,p}` is {name}`TauCeti.CompatibleCouple.kMethodConst`. -/
 theorem slobodeckijEnergy_topBaseL_rpow_one_div_le (hp : p ≠ ∞) (s : ℝ)
     (u : WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (μ.restrict (⊤ : Opens E))))) :
     slobodeckijEnergy μ s p (WeakDerivStep.topBaseL _ u) ^ (1 / p.toReal) ≤
@@ -359,8 +370,8 @@ theorem slobodeckijEnergy_topBaseL_rpow_one_div_le (hp : p ≠ ∞) (s : ℝ)
   exact CompatibleCouple.kMethodENorm_fstToSum_le_rpow_mul_rpow
     (CompatibleCouple.fstToSum_topBaseL_lpWeakDerivStep u)
 
-/-- For an additive Haar measure, `1 ≤ p < ∞` and `0 < s < 1`, the field of a function in
-`W^{1,p}(μ; F)` has finite Gagliardo–Slobodeckij energy. -/
+/-- For an additive Haar measure, $`1 \le p < \infty` and $`0 < s < 1`, the field of a function in
+$`W^{1,p}(\mu; F)` has finite Gagliardo–Slobodeckij energy. -/
 theorem slobodeckijEnergy_topBaseL_lt_top (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     (u : WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (μ.restrict (⊤ : Opens E))))) :
     slobodeckijEnergy μ s p (WeakDerivStep.topBaseL _ u) < ∞ :=
@@ -405,12 +416,12 @@ private theorem norm_mk_topBaseL_le (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0
   exact add_le_add hf hE
 
 variable (F μ) in
-/-- **`W^{1,p}` embeds in `W^{s,p}`.** For an additive Haar measure on a space of dimension `d`,
-`1 ≤ p < ∞` and `0 < s < 1`, a function in `W^{1,p}(μ; F)` has finite Gagliardo–Slobodeckij
-energy, and the inclusion is bounded:
-`‖f‖ₚ + [f]_{s,p} ≤ (1 + 2 (d μ(B(0, 1))) ^ (1 / p) c_{s,p}) ‖u‖_{W^{1,p}}`
-(`TauCeti.FractionalSobolev.norm_ofWeakDerivStep_le`), where `f` is the field of `u` and
-`c_{s,p}` is `TauCeti.CompatibleCouple.kMethodConst`. -/
+/-- *$`W^{1,p}` embeds in $`W^{s,p}`.* For an additive Haar measure on a space of dimension $`d`,
+$`1 \le p < \infty` and $`0 < s < 1`, a function in $`W^{1,p}(\mu; F)` has finite
+Gagliardo–Slobodeckij energy, and the inclusion is bounded:
+$`\|f\|_p + [f]_{s,p} \le (1 + 2 (d \mu(B(0, 1)))^{1 / p} c_{s,p}) \|u\|_{W^{1,p}}`
+({forward}`TauCeti.FractionalSobolev.norm_ofWeakDerivStep_le`), where $`f` is the field of $`u` and
+$`c_{s,p}` is {name}`TauCeti.CompatibleCouple.kMethodConst`. -/
 def ofWeakDerivStep (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1) :
     WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (μ.restrict (⊤ : Opens E)))) →L[ℝ]
       FractionalSobolev ℝ F μ s p :=
@@ -420,8 +431,8 @@ def ofWeakDerivStep (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1) :
       map_smul' c u := ext <| by simp only [toLp_mk, map_smul, RingHom.id_apply] }
     _ (norm_mk_topBaseL_le hp hs)
 
-/-- The `Lᵖ` class of the image of `u` under `TauCeti.FractionalSobolev.ofWeakDerivStep` is the
-field of `u`. -/
+/-- The $`L^p` class of the image of {lean}`u` under
+{name}`TauCeti.FractionalSobolev.ofWeakDerivStep` is the field of {lean}`u`. -/
 -- Not `@[simp]`: `simp` rewrites the coercion of `⊤ : Opens E` inside the type of `u`
 -- (`TopologicalSpace.Opens.coe_top`), so the left-hand side is not in simp normal form.
 theorem toLp_ofWeakDerivStep (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
@@ -429,7 +440,7 @@ theorem toLp_ofWeakDerivStep (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     toLp ℝ F μ s p (ofWeakDerivStep F μ hp hs u) = WeakDerivStep.topBaseL _ u :=
   toLp_mk hp _ _
 
-/-- The norm bound for the inclusion `W^{1,p} → W^{s,p}`. -/
+/-- The norm bound for the inclusion $`W^{1,p} \to W^{s,p}`. -/
 theorem norm_ofWeakDerivStep_le (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     (u : WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (μ.restrict (⊤ : Opens E))))) :
     ‖ofWeakDerivStep F μ hp hs u‖ ≤
@@ -469,12 +480,12 @@ private theorem norm_mk_sumSpaceEmbed_le (hp : p ≠ ∞) {s : ℝ}
   exact add_le_add hLp hE
 
 variable (F μ) in
-/-- **The real interpolation space of `(Lᵖ, W^{1,p})` embeds in `W^{s,p}`.** For an additive Haar
-measure on a space of dimension `d` and `1 ≤ p < ∞`, an element of `(Lᵖ, W^{1,p})_{s,p}` is an `Lᵖ`
-class of finite Gagliardo–Slobodeckij energy, and the inclusion is bounded:
-`‖f‖ₚ + [f]_{s,p} ≤ (c_{s,p}⁻¹ + 2 (d μ(B(0, 1))) ^ (1 / p)) ‖f‖_{s,p}`
-(`TauCeti.FractionalSobolev.norm_ofKMethod_le`), where `c_{s,p}` is
-`TauCeti.CompatibleCouple.kMethodConst`. -/
+/-- *The real interpolation space of $`(L^p, W^{1,p})` embeds in $`W^{s,p}`.* For an additive Haar
+measure on a space of dimension $`d` and $`1 \le p < \infty`, an element of $`(L^p, W^{1,p})_{s,p}`
+is an $`L^p` class of finite Gagliardo–Slobodeckij energy, and the inclusion is bounded:
+$`\|f\|_p + [f]_{s,p} \le (c_{s,p}^{-1} + 2 (d \mu(B(0, 1)))^{1 / p}) \|f\|_{s,p}`
+({forward}`TauCeti.FractionalSobolev.norm_ofKMethod_le`), where $`c_{s,p}` is
+{name}`TauCeti.CompatibleCouple.kMethodConst`. -/
 def ofKMethod (hp : p ≠ ∞) (s : ℝ) :
     (lpWeakDerivStep F μ p).KMethodSpace s p →L[ℝ] FractionalSobolev ℝ F μ s p :=
   LinearMap.mkContinuous
@@ -483,15 +494,15 @@ def ofKMethod (hp : p ≠ ∞) (s : ℝ) :
       map_smul' c u := ext <| by simp only [toLp_mk, map_smul, RingHom.id_apply] }
     _ (norm_mk_sumSpaceEmbed_le hp)
 
-/-- The `Lᵖ` class of the image of `u` under `TauCeti.FractionalSobolev.ofKMethod` is `u`, viewed in
-the ambient space `Lᵖ(μ; F)` of the couple. -/
+/-- The $`L^p` class of the image of {lean}`u` under {name}`TauCeti.FractionalSobolev.ofKMethod` is
+{lean}`u`, viewed in the ambient space $`L^p(\mu; F)` of the couple. -/
 @[simp]
 theorem toLp_ofKMethod (hp : p ≠ ∞) {s : ℝ} (u : (lpWeakDerivStep F μ p).KMethodSpace s p) :
     toLp ℝ F μ s p (ofKMethod F μ hp s u) =
       (lpWeakDerivStep F μ p).sumSpaceEmbed (KMethodSpace.toSumₗ u) :=
   toLp_mk hp _ _
 
-/-- The norm bound for the inclusion `(Lᵖ, W^{1,p})_{s,p} → W^{s,p}`. -/
+/-- The norm bound for the inclusion $`(L^p, W^{1,p})_{s,p} \to W^{s,p}`. -/
 theorem norm_ofKMethod_le (hp : p ≠ ∞) {s : ℝ} (u : (lpWeakDerivStep F μ p).KMethodSpace s p) :
     ‖ofKMethod F μ hp s u‖ ≤
       ((kMethodConst s p).toReal⁻¹ +
@@ -517,11 +528,11 @@ private theorem exists_norm_mk_fstToSum_toLp_le (hp : p ≠ ∞) {s : ℝ} (hs :
     ENNReal.ofReal_add (norm_nonneg _) ENNReal.toReal_nonneg, ofReal_norm, ENNReal.ofReal_toReal hE]
 
 variable (F μ) in
-/-- **`W^{s,p}` embeds in the real interpolation space of `(Lᵖ, W^{1,p})`.** For an additive Haar
-measure, `1 ≤ p < ∞` and `0 < s < 1`, the `Lᵖ` class of an element of the fractional Sobolev space
-lies in `(Lᵖ, W^{1,p})_{s,p}`, and this inclusion is bounded
-(`TauCeti.exists_kMethodENorm_lpWeakDerivStep_le`). It is inverse to
-`TauCeti.FractionalSobolev.ofKMethod`. -/
+/-- *$`W^{s,p}` embeds in the real interpolation space of $`(L^p, W^{1,p})`.* For an additive Haar
+measure, $`1 \le p < \infty` and $`0 < s < 1`, the $`L^p` class of an element of the fractional
+Sobolev space lies in $`(L^p, W^{1,p})_{s,p}`, and this inclusion is bounded
+({name}`TauCeti.exists_kMethodENorm_lpWeakDerivStep_le`). It is inverse to
+{name}`TauCeti.FractionalSobolev.ofKMethod`. -/
 def toKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1) :
     FractionalSobolev ℝ F μ s p →L[ℝ] (lpWeakDerivStep F μ p).KMethodSpace s p :=
   LinearMap.mkContinuousOfExistsBound
@@ -531,9 +542,10 @@ def toKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1) :
         simp only [KMethodSpace.toSumₗ_mk, map_smul, RingHom.id_apply] }
     (exists_norm_mk_fstToSum_toLp_le hp hs)
 
-/-- The image of `u` under `TauCeti.FractionalSobolev.toKMethod` is its `Lᵖ` class, viewed in the
-sum space of the couple `(Lᵖ, W^{1,p})`. It is not `@[simp]`: `simp` rewrites the coercion of
-`⊤ : Opens E` inside the type of the left-hand side, so the simpNF linter rejects it. -/
+/-- The image of {lean}`u` under {name}`TauCeti.FractionalSobolev.toKMethod` is its $`L^p` class,
+viewed in the sum space of the couple $`(L^p, W^{1,p})`. It is not {attr}`@[simp]`: {tactic}`simp`
+rewrites the coercion of {lean}`⊤ : Opens E` inside the type of the left-hand side, so the simpNF
+linter rejects it. -/
 theorem toSumₗ_toKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     (u : FractionalSobolev ℝ F μ s p) :
     KMethodSpace.toSumₗ (toKMethod F μ hp hs u) =
@@ -541,8 +553,8 @@ theorem toSumₗ_toKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
   simp only [toKMethod, LinearMap.mkContinuousOfExistsBound_apply, LinearMap.coe_mk,
     AddHom.coe_mk, KMethodSpace.toSumₗ_mk]
 
-/-- `TauCeti.FractionalSobolev.toKMethod` is a left inverse of
-`TauCeti.FractionalSobolev.ofKMethod`. -/
+/-- {name}`TauCeti.FractionalSobolev.toKMethod` is a left inverse of
+{name}`TauCeti.FractionalSobolev.ofKMethod`. -/
 @[simp]
 theorem toKMethod_ofKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     (u : (lpWeakDerivStep F μ p).KMethodSpace s p) :
@@ -550,8 +562,8 @@ theorem toKMethod_ofKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
   KMethodSpace.ext <| by
     rw [toSumₗ_toKMethod, toLp_ofKMethod, fstToSum_sumSpaceEmbed_lpWeakDerivStep]
 
-/-- `TauCeti.FractionalSobolev.toKMethod` is a right inverse of
-`TauCeti.FractionalSobolev.ofKMethod`. -/
+/-- {name}`TauCeti.FractionalSobolev.toKMethod` is a right inverse of
+{name}`TauCeti.FractionalSobolev.ofKMethod`. -/
 @[simp]
 theorem ofKMethod_toKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     (u : FractionalSobolev ℝ F μ s p) :
@@ -560,12 +572,12 @@ theorem ofKMethod_toKMethod (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1)
     rw [toLp_ofKMethod, toSumₗ_toKMethod, sumSpaceEmbed_fstToSum, lpWeakDerivStep_embed₀]
 
 variable (F μ) in
-/-- **The real interpolation space `(Lᵖ, W^{1,p})_{s,p}` is the fractional Sobolev space
-`W^{s,p}`.** For an additive Haar measure on a finite-dimensional real normed space, a real Banach
-space `F`, `1 ≤ p < ∞` and `0 < s < 1`, the identity of `Lᵖ(μ; F)` induces an isomorphism of
-Banach spaces between the `K`-method space of the couple `(Lᵖ(μ; F), W^{1,p}(μ; F))` and
-`W^{s,p}(μ; F)`, so the `K`-method norm is equivalent to `‖f‖ₚ + [f]_{s,p}`. This includes
-`p = 1`. -/
+/-- *The real interpolation space $`(L^p, W^{1,p})_{s,p}` is the fractional Sobolev space
+$`W^{s,p}`.* For an additive Haar measure on a finite-dimensional real normed space, a real Banach
+space {lean}`F`, $`1 \le p < \infty` and $`0 < s < 1`, the identity of $`L^p(\mu; F)` induces an
+isomorphism of Banach spaces between the $`K`-method space of the couple
+$`(L^p(\mu; F), W^{1,p}(\mu; F))` and $`W^{s,p}(\mu; F)`, so the $`K`-method norm is equivalent to
+$`\|f\|_p + [f]_{s,p}`. This includes $`p = 1`. -/
 def kMethodEquiv (hp : p ≠ ∞) {s : ℝ} (hs : s ∈ Ioo 0 1) :
     (lpWeakDerivStep F μ p).KMethodSpace s p ≃L[ℝ] FractionalSobolev ℝ F μ s p :=
   .ofContinuousLinearMap (ofKMethod F μ hp s) (toKMethod F μ hp hs)

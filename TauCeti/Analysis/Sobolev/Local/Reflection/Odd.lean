@@ -8,61 +8,71 @@ module
 public import TauCeti.Analysis.Sobolev.Local.Reflection
 public import TauCeti.Analysis.Complex.LaplaceReflection
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd and twisted reflection of half-disc Sobolev maps
 
-For an open `Ω ⊆ ℂ`, let `g` be weakly differentiable on the open upper part `Ω ∩ {0 < im}`, with
-`g` continuous on `Ω ∩ {0 ≤ im}` and vanishing on `Ω ∩ ℝ`, and with derivative integrable on
-compact subsets of `Ω ∩ {0 ≤ im}`. This file proves that the boundary term of the integration by
-parts on the upper half-plane vanishes in every direction, against every smooth compactly supported
-test function `χ` whose support meets `{0 ≤ im}` inside `Ω`, including those that do not vanish on
-the axis
-(`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_continuousOn`):
+For an open $`\Omega \subseteq \mathbb{C}`, let $`g` be weakly differentiable on the open upper part
+$`\Omega \cap \{0 < \operatorname{im}\}`, with $`g` continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and vanishing on $`\Omega \cap \mathbb{R}`, and with
+derivative integrable on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`. This file
+proves that the boundary term of the integration by parts on the upper half-plane vanishes in every
+direction, against every smooth compactly supported test function $`\chi` whose support meets
+$`\{0 \le \operatorname{im}\}` inside $`\Omega`, including those that do not vanish on the axis
+({forward}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_continuousOn`):
 
-`∫_{0 < im} ∂_v χ • g = -∫_{0 < im} χ • ∂_v g`.
+$`\int_{0 < \operatorname{im}} \partial_v \chi \cdot g = -\int_{0 < \operatorname{im}} \chi \cdot \partial_v g`.
 
-`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` proves this when `v` is tangent to the
-axis or `χ` vanishes on it; here the vanishing is moved onto `g`. The proof tests the weak
-derivative against `ψₙ χ`, where `ψₙ` is a smooth cutoff vanishing where `(n + 1) im z ≤ 1`,
-near the axis, and lets `n → ∞`. The boundary layer `χ ∂_v ψₙ • g`, with
-`∂_v ψₙ = TauCeti.imCutoffLayer n v.im`, lives in the strip `{0 < im ≤ 2 / (n + 1)}`, where
-`∂_v ψₙ = O(n)` and the area is `O(1/n)`, while `g = o(1)` there by uniform continuity
-(`TauCeti.exists_forall_norm_lt_of_im_lt`), since `g` vanishes on the axis. The rest of the
-argument is shared with `TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` through
-`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_tendsto`.
+{name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` proves this when $`v` is tangent
+to the axis or $`\chi` vanishes on it; here the vanishing is moved onto $`g`. The proof tests the
+weak derivative against $`\psi_n \chi`, where $`\psi_n` is a smooth cutoff vanishing where
+$`(n + 1) im z \le 1`, near the axis, and lets $`n \to \infty`. The boundary layer
+$`\chi \, \partial_v \psi_n \cdot g`, with $`\partial_v \psi_n` given by
+{name}`TauCeti.imCutoffLayer` at $`n` and $`\operatorname{im} v`, lives in the strip
+$`\{0 < \operatorname{im} \le 2 / (n + 1)\}`, where $`\partial_v \psi_n = O(n)` and the area is
+$`O(1/n)`, while $`g = o(1)` there by uniform continuity
+({name}`TauCeti.exists_forall_norm_lt_of_im_lt`), since $`g` vanishes on the axis. The rest of the
+argument is shared with {name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` through
+{name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_tendsto`.
 
 As consequences:
 
-* `TauCeti.HasWeakLineDerivOn.indicator_setOf_im_nonneg`,
-  `TauCeti.HasWeakFDerivOn.indicator_setOf_im_nonneg`: the extension of `g` by zero below the
-  axis is weakly differentiable on all of `Ω`, with derivative the extension of `∂_v g` by zero.
-* `TauCeti.HasWeakFDerivOn.planarReflection_of_eq_zero`: when the node dilations map the lower
-  part of `Ω` into `Ω`, the reflection `TauCeti.planarReflection d g` with any weights `d` is weakly
-  differentiable on `Ω`, with derivative `TauCeti.planarReflectionFDeriv d Dg`. The weights of the
-  even reflection sum to one, which is how `TauCeti.HasWeakFDerivOn.planarReflection` matches the
-  two one-sided values on the axis; for other weights, such as the single weight `-1` of the odd
-  reflection, equal to `-g (conj z)` for `im z < 0`, the boundary condition takes over. The
-  reflection is the extension by zero plus a combination of reflections with a single weight `1`,
-  each minus the extension by zero.
-* `TauCeti.MemWkpLoc.planarReflection_of_eq_zero`: such a reflection of a continuous map in
-  `W^{1,p}_loc(Ω ∩ {0 ≤ im})` vanishing on `Ω ∩ ℝ` is in `W^{1,p}_loc(Ω)`.
-* `TauCeti.HasWeakFDerivOn.twistedReflection`: for a continuous linear map `L` and `g` continuous
-  on `Ω ∩ {0 ≤ im}` with `L (g x) = g x` on `Ω ∩ ℝ`, the twisted reflection
-  `TauCeti.twistedReflection L g`, equal to `L (g (conj z))` for `im z < 0`, is weakly
-  differentiable on `Ω`: it is almost everywhere the even reflection of `L ∘ g` plus the extension
-  by zero of `g - L ∘ g`. This is how the leading coefficient of a Cauchy–Riemann equation with a
-  totally real boundary condition is reflected.
-* `TauCeti.HasWeakFDerivOn.ite_conj`: the same for the reflection that keeps the values of `g` on
-  the axis, which agrees with the twisted reflection almost everywhere
-  (`TauCeti.ite_conj_ae_eq_twistedReflection`) and is continuous when `g` is.
+* {forward}`TauCeti.HasWeakLineDerivOn.indicator_setOf_im_nonneg`,
+  {forward}`TauCeti.HasWeakFDerivOn.indicator_setOf_im_nonneg`: the extension of $`g` by zero below
+  the axis is weakly differentiable on all of $`\Omega`, with derivative the extension of
+  $`\partial_v g` by zero.
+* {forward}`TauCeti.HasWeakFDerivOn.planarReflection_of_eq_zero`: when the node dilations map the
+  lower part of $`\Omega` into $`\Omega`, the reflection {name}`TauCeti.planarReflection` of $`d`
+  and $`g` with any weights $`d` is weakly differentiable on $`\Omega`, with derivative
+  {name}`TauCeti.planarReflectionFDeriv` of $`d` and $`Dg`. The weights of the even reflection sum
+  to one, which is how {name}`TauCeti.HasWeakFDerivOn.planarReflection` matches the two one-sided
+  values on the axis; for other weights, such as the single weight $`-1` of the odd reflection,
+  equal to $`-g(\operatorname{conj}(z))` for $`\operatorname{im} z < 0`, the boundary condition
+  takes over. The reflection is the extension by zero plus a combination of reflections with a
+  single weight $`1`, each minus the extension by zero.
+* {forward}`TauCeti.MemWkpLoc.planarReflection_of_eq_zero`: such a reflection of a continuous map in
+  $`W^{1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` vanishing on
+  $`\Omega \cap \mathbb{R}` is in $`W^{1,p}_{\mathrm{loc}}(\Omega)`.
+* {forward}`TauCeti.HasWeakFDerivOn.twistedReflection`: for a continuous linear map $`L` and $`g`
+  continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` with $`L(g(x)) = g(x)` on
+  $`\Omega \cap \mathbb{R}`, the twisted reflection {name}`TauCeti.twistedReflection` of $`L` and
+  $`g`, equal to $`L(g(\operatorname{conj}(z)))` for $`\operatorname{im} z < 0`, is weakly
+  differentiable on $`\Omega`: it is almost everywhere the even reflection of $`L \circ g` plus the
+  extension by zero of $`g - L \circ g`. This is how the leading coefficient of a Cauchy–Riemann
+  equation with a totally real boundary condition is reflected.
+* {forward}`TauCeti.HasWeakFDerivOn.ite_conj`: the same for the reflection that keeps the values of
+  $`g` on the axis, which agrees with the twisted reflection almost everywhere
+  ({name}`TauCeti.ite_conj_ae_eq_twistedReflection`) and is continuous when $`g` is.
 
 Without the boundary condition the odd reflection jumps across the axis, and the conclusions fail.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.4 (extension by reflection).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* L. C. Evans, _Partial Differential Equations_, §5.4 (extension by reflection).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (reflection for totally real boundary conditions).
 -/
 
@@ -79,8 +89,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k : ℕ}
 
 /-! ### The boundary layer -/
 
-/-- An integrand over the upper half-plane that vanishes off the strip `T ∩ {0 < im ≤ w}`, for
-`T` in the disc of radius `ρ`, and is bounded by `c` on it, has integral at most `c · 2ρw`. -/
+/-- An integrand over the upper half-plane that vanishes off the strip
+$`T \cap \{0 < \operatorname{im} \le w\}`, for {lean}`T` in the disc of radius {lean}`ρ`, and is
+bounded by {lean}`c` on it, has integral at most $`c \cdot 2\rho w`. -/
 private theorem norm_setIntegral_le_of_strip {f : ℂ → F} {T : Set ℂ} {ρ w c : ℝ}
     (hρ : 0 ≤ ρ) (hw : 0 ≤ w) (hc : 0 ≤ c) (hTρ : T ⊆ closedBall 0 ρ)
     (hoff : ∀ z ∈ {z : ℂ | 0 < z.im} \ ({z : ℂ | 0 < z.im} ∩ (T ∩ {z | z.im ≤ w})), f z = 0)
@@ -100,9 +111,12 @@ private theorem norm_setIntegral_le_of_strip {f : ℂ → F} {T : Set ℂ} {ρ w
           ← Complex.volume_real_reProdIm_Icc (by linarith) hw]
         exact mul_le_mul_of_nonneg_left (measureReal_mono hSR hRfin.ne) hc
 
-/-- **The boundary layer vanishes in the limit.** For `g` continuous on `Ω ∩ {0 ≤ im}` and zero
-on `Ω ∩ ℝ`, and `χ` continuous with compact support meeting `{0 ≤ im}` inside `Ω`, the integral of
-`χ imCutoffLayer n a • g` over the upper half-plane tends to zero. -/
+/-- *The boundary layer vanishes in the limit.* For {lean}`g` continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and zero on $`\Omega \cap \mathbb{R}`, and {lean}`χ`
+continuous with compact support meeting $`\{0 \le \operatorname{im}\}` inside {lean}`Ω`, the
+integral of $`\chi \operatorname{imCutoffLayer}(n, a) \cdot g` over the upper half-plane tends to
+zero.
+-/
 private theorem tendsto_setIntegral_boundaryLayer {Ω : Opens ℂ} {g : ℂ → F}
     (hgc : ContinuousOn g ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) (hg0 : ∀ x : ℝ, (x : ℂ) ∈ Ω → g x = 0)
     {χ : ℂ → ℝ} (hχ : Continuous χ) (hχc : HasCompactSupport χ)
@@ -162,11 +176,13 @@ private theorem tendsto_setIntegral_boundaryLayer {Ω : Opens ℂ} {g : ℂ → 
 
 /-! ### Integration by parts up to the real axis -/
 
-/-- **Integration by parts up to the real axis for a function vanishing on it.** Let `g'` be a weak
-derivative of `g` in the direction `v` on the upper part of `Ω`, with `g` continuous on
-`Ω ∩ {0 ≤ im}` and zero on `Ω ∩ ℝ`, and `g'` integrable on compact subsets of `Ω ∩ {0 ≤ im}`.
-Then the integration-by-parts identity on the upper half-plane holds, with no boundary term,
-against every smooth compactly supported `χ` whose support meets `{0 ≤ im}` inside `Ω`. -/
+/-- *Integration by parts up to the real axis for a function vanishing on it.* Let {lean}`g'` be a
+weak derivative of {lean}`g` in the direction {lean}`v` on the upper part of {lean}`Ω`, with
+{lean}`g` continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and zero on
+$`\Omega \cap \mathbb{R}`, and {lean}`g'` integrable on compact subsets of
+$`\Omega \cap \{0 \le \operatorname{im}\}`. Then the integration-by-parts identity on the upper
+half-plane holds, with no boundary term, against every smooth compactly supported {lean}`χ` whose
+support meets $`\{0 \le \operatorname{im}\}` inside {lean}`Ω`. -/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_continuousOn {Ω : Opens ℂ}
     {g g' : ℂ → F} {v : ℂ}
     (hgW : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g g' v)
@@ -183,7 +199,7 @@ theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_continuousOn {Ω : 
 
 omit [NormedSpace ℝ F] in
 /-- The extension by zero of a function locally integrable up to the real axis is locally
-integrable on `Ω`. -/
+integrable on {lean}`Ω`. -/
 theorem MemLpLoc.locallyIntegrableOn_indicator_setOf_im_nonneg {Ω : Opens ℂ} {g : ℂ → F}
     (hg : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g) :
     LocallyIntegrableOn ({z : ℂ | 0 ≤ z.im}.indicator g) Ω :=
@@ -192,11 +208,11 @@ theorem MemLpLoc.locallyIntegrableOn_indicator_setOf_im_nonneg {Ω : Opens ℂ} 
         exact hg.locallyIntegrableOn le_rfl (Ω.isOpen.isLocallyClosed_inter_setOfPred_le_im 0))
     (measurableSet_le measurable_const measurable_im).nullMeasurableSet
 
-/-- **Extension by zero, from integration by parts up to the axis.** If `g` and `g'` are
-integrable on compact subsets of `Ω ∩ {0 ≤ im}` and the integration-by-parts identity in the
-direction `v` holds on the upper half-plane against every smooth compactly supported test
-function on `Ω`, then the extensions by zero below the axis satisfy the weak derivative relation
-on all of `Ω`. -/
+/-- *Extension by zero, from integration by parts up to the axis.* If {lean}`g` and {lean}`g'` are
+integrable on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}` and the
+integration-by-parts identity in the direction {lean}`v` holds on the upper half-plane against every
+smooth compactly supported test function on {lean}`Ω`, then the extensions by zero below the axis
+satisfy the weak derivative relation on all of {lean}`Ω`. -/
 theorem hasWeakLineDerivOn_indicator_setOf_im_nonneg_of_setIntegral [CompleteSpace F]
     {Ω : Opens ℂ} {g g' : ℂ → F} {v : ℂ} (hg : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
     (hg' : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g')
@@ -216,10 +232,11 @@ theorem hasWeakLineDerivOn_indicator_setOf_im_nonneg_of_setIntegral [CompleteSpa
     setIntegral_congr_set (Complex.setOf_le_im_ae_eq 0)]
   exact hibp φ hφ hφc hφΩ
 
-/-- **Extension by zero.** If `g'` is the weak derivative of `g` in the direction `v` on the upper
-part of `Ω`, with `g` continuous on `Ω ∩ {0 ≤ im}` and zero on `Ω ∩ ℝ` and `g'` integrable on
-compact subsets of `Ω ∩ {0 ≤ im}`, then the extensions by zero below the axis satisfy the same
-relation on all of `Ω`. -/
+/-- *Extension by zero.* If {lean}`g'` is the weak derivative of {lean}`g` in the direction
+{lean}`v` on the upper part of {lean}`Ω`, with {lean}`g` continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and zero on $`\Omega \cap \mathbb{R}` and {lean}`g'`
+integrable on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`, then the extensions by
+zero below the axis satisfy the same relation on all of {lean}`Ω`. -/
 theorem HasWeakLineDerivOn.indicator_setOf_im_nonneg {Ω : Opens ℂ} {g g' : ℂ → F} {v : ℂ}
     (hgW : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g g' v)
     (hgc : ContinuousOn g ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) (hg0 : ∀ x : ℝ, (x : ℂ) ∈ Ω → g x = 0)
@@ -232,10 +249,11 @@ theorem HasWeakLineDerivOn.indicator_setOf_im_nonneg {Ω : Opens ℂ} {g g' : �
   exact hgW.setIntegral_fderiv_smul_eq_neg_of_continuousOn hgc hg0 hg' hφ hφc
     fun z hz => hφΩ hz.1
 
-/-- **Extension by zero, full derivative.** If `Dg` is the weak derivative of `g` on the upper
-part of `Ω`, with `g` continuous on `Ω ∩ {0 ≤ im}` and zero on `Ω ∩ ℝ` and `Dg` integrable on
-compact subsets of `Ω ∩ {0 ≤ im}`, then the extension of `Dg` by zero below the axis is the weak
-derivative of the extension of `g` by zero on all of `Ω`. -/
+/-- *Extension by zero, full derivative.* If {lean}`Dg` is the weak derivative of {lean}`g` on the
+upper part of {lean}`Ω`, with {lean}`g` continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and
+zero on $`\Omega \cap \mathbb{R}` and {lean}`Dg` integrable on compact subsets of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, then the extension of {lean}`Dg` by zero below the axis
+is the weak derivative of the extension of {lean}`g` by zero on all of {lean}`Ω`. -/
 theorem HasWeakFDerivOn.indicator_setOf_im_nonneg {Ω : Opens ℂ} {g : ℂ → F} {Dg : ℂ → ℂ →L[ℝ] F}
     (hgW : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g Dg)
     (hgc : ContinuousOn g ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) (hg0 : ∀ x : ℝ, (x : ℂ) ∈ Ω → g x = 0)
@@ -248,16 +266,18 @@ theorem HasWeakFDerivOn.indicator_setOf_im_nonneg {Ω : Opens ℂ} {g : ℂ → 
   funext z
   by_cases hz : 0 ≤ z.im <;> simp [hz]
 
-/-- **Weak derivative of a reflection of a map vanishing on the axis.** On an open set `Ω` whose
-lower part the node dilations map into `Ω`, let `Dg` be the weak derivative of `g` on the upper part
-of `Ω`, with `g` continuous on `Ω ∩ {0 ≤ im}` and zero on `Ω ∩ ℝ` and `Dg` integrable on compact
-subsets of `Ω ∩ {0 ≤ im}`. Then for every choice of weights `d`, `planarReflectionFDeriv d Dg` is
-the weak derivative of `planarReflection d g` on all of `Ω`. With the single weight `-1` this is the
-odd reflection, equal to `-g(conj z)` below the axis.
+/-- *Weak derivative of a reflection of a map vanishing on the axis.* On an open set {lean}`Ω` whose
+lower part the node dilations map into {lean}`Ω`, let {lean}`Dg` be the weak derivative of {lean}`g`
+on the upper part of {lean}`Ω`, with {lean}`g` continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and zero on $`\Omega \cap \mathbb{R}` and {lean}`Dg`
+integrable on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`. Then for every choice
+of weights {lean}`d`, {lean}`planarReflectionFDeriv d Dg` is the weak derivative of
+{lean}`planarReflection d g` on all of {lean}`Ω`. With the single weight $`-1` this is the odd
+reflection, equal to $`-g(\operatorname{conj}(z))` below the axis.
 
-Unlike `TauCeti.HasWeakFDerivOn.planarReflection`, the weights need not sum to one: the reflection
-is the extension by zero plus a combination of reflections with a single weight `1`, minus the
-extension by zero. -/
+Unlike {name}`TauCeti.HasWeakFDerivOn.planarReflection`, the weights need not sum to one: the
+reflection is the extension by zero plus a combination of reflections with a single weight $`1`,
+minus the extension by zero. -/
 theorem HasWeakFDerivOn.planarReflection_of_eq_zero {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {g : ℂ → F} {Dg : ℂ → ℂ →L[ℝ] F}
@@ -276,10 +296,11 @@ theorem HasWeakFDerivOn.planarReflection_of_eq_zero {Ω : Opens ℂ}
   · simp [hz]
   · simp [hz, planarReflectionFDeriv_of_neg _ _ (not_le.1 hz), Pi.single_apply]
 
-/-- **Reflection of a map vanishing on the axis preserves `W^{1,p}`.** On an open set `Ω` whose
-lower part the node dilations map into `Ω`, the reflection with any weights of a map in
-`W^{1,p}_loc(Ω ∩ {0 ≤ im})`, `1 ≤ p`, that is continuous on `Ω ∩ {0 ≤ im}` and zero on `Ω ∩ ℝ` is
-in `W^{1,p}_loc(Ω)`. With the single weight `-1` this is the odd reflection. -/
+/-- *Reflection of a map vanishing on the axis preserves $`W^{1,p}`.* On an open set {lean}`Ω` whose
+lower part the node dilations map into {lean}`Ω`, the reflection with any weights of a map in
+$`W^{1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`, $`1 \le p`, that is continuous
+on $`\Omega \cap \{0 \le \operatorname{im}\}` and zero on $`\Omega \cap \mathbb{R}` is in
+$`W^{1,p}_{\mathrm{loc}}(\Omega)`. With the single weight $`-1` this is the odd reflection. -/
 theorem MemWkpLoc.planarReflection_of_eq_zero {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {g : ℂ → F}
@@ -295,16 +316,18 @@ theorem MemWkpLoc.planarReflection_of_eq_zero {p : ℝ≥0∞} (hp : 1 ≤ p) {�
 
 /-! ### Twisted reflection -/
 
-/-- **Weak derivative of a twisted reflection.** On an open set `Ω` whose lower part conjugation
-maps into `Ω`, let `Dg` be the weak derivative of `g` on the upper part of `Ω`, with `g` continuous
-on `Ω ∩ {0 ≤ im}` and `Dg` integrable on compact subsets of `Ω ∩ {0 ≤ im}`, and let `L` be a
-continuous linear map fixing the values of `g` on `Ω ∩ ℝ`. Then the twisted reflection of `g` by
-`L`, equal to `L (g (conj z))` below the axis, has weak derivative on all of `Ω` the twisted
-reflection of `Dg` by `D ↦ L ∘ D ∘ conj`.
+/-- *Weak derivative of a twisted reflection.* On an open set {lean}`Ω` whose lower part conjugation
+maps into {lean}`Ω`, let {lean}`Dg` be the weak derivative of {lean}`g` on the upper part of
+{lean}`Ω`, with {lean}`g` continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and {lean}`Dg`
+integrable on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`, and let {lean}`L` be a
+continuous linear map fixing the values of {lean}`g` on $`\Omega \cap \mathbb{R}`. Then the twisted
+reflection of {lean}`g` by {lean}`L`, equal to $`L(g(\operatorname{conj}(z)))` below the axis, has
+weak derivative on all of {lean}`Ω` the twisted reflection of {lean}`Dg` by
+$`D \mapsto L \circ D \circ \operatorname{conj}`.
 
-The twisted reflection is almost everywhere the even reflection of `L ∘ g` plus the extension by
-zero of `g - L ∘ g`, which vanishes on the axis. For `L = -1` this is the odd reflection, and for
-`L = 1` the even reflection, with no boundary condition. -/
+The twisted reflection is almost everywhere the even reflection of $`L \circ g` plus the extension
+by zero of $`g - L \circ g`, which vanishes on the axis. For $`L = -1` this is the odd reflection,
+and for $`L = 1` the even reflection, with no boundary condition. -/
 theorem HasWeakFDerivOn.twistedReflection {Ω : Opens ℂ} (hΩ : ∀ z ∈ Ω, z.im < 0 → conj z ∈ Ω)
     (L : F →L[ℝ] F) {g : ℂ → F} {Dg : ℂ → ℂ →L[ℝ] F}
     (hgW : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g Dg)
@@ -330,11 +353,11 @@ theorem HasWeakFDerivOn.twistedReflection {Ω : Opens ℂ} (hΩ : ∀ z ∈ Ω, 
     simp [hz, not_le.2 hz, imDilation_higherReflectionNode_fin_one_eq_conjCLE]
   · simp [hz, hz.le]
 
-/-- **Weak derivative of the continuous twisted reflection.** Under the hypotheses of
-`TauCeti.HasWeakFDerivOn.twistedReflection`, the reflection of `g` twisted by `L` that keeps the
-values of `g` on the real axis, equal to `g` on `0 ≤ im` and to `L (g (conj z))` below, has the
-same weak derivative on `Ω`. Unlike the twisted reflection, it is continuous when `g` is
-continuous up to the axis. -/
+/-- *Weak derivative of the continuous twisted reflection.* Under the hypotheses of
+{name}`TauCeti.HasWeakFDerivOn.twistedReflection`, the reflection of {lean}`g` twisted by {lean}`L`
+that keeps the values of {lean}`g` on the real axis, equal to {lean}`g` on $`0 \le im` and to
+$`L(g(\operatorname{conj}(z)))` below, has the same weak derivative on {lean}`Ω`. Unlike the twisted
+reflection, it is continuous when {lean}`g` is continuous up to the axis. -/
 theorem HasWeakFDerivOn.ite_conj {Ω : Opens ℂ} (hΩ : ∀ z ∈ Ω, z.im < 0 → conj z ∈ Ω)
     (L : F →L[ℝ] F) {g : ℂ → F} {Dg : ℂ → ℂ →L[ℝ] F}
     (hgW : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g Dg)

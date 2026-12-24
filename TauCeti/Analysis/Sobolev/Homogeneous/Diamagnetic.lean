@@ -9,46 +9,52 @@ public import TauCeti.Analysis.Sobolev.Homogeneous.H1
 import TauCeti.Analysis.Sobolev.WeakDeriv.PointwiseNorm
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diamagnetic inequality on `\dot H^1(E)`
+# The diamagnetic inequality on $`\dot H^1(E)`
 
-For `f = u + i v` in the complex homogeneous space `\dot H^1(E)`, `dim E ≥ 3`, the modulus `|f|`
-lies in the real space `D^{1,2}_0(E)`, and its gradient is pointwise bounded by the complex
-gradient of `f`:
+For $`f = u + i v` in the complex homogeneous space $`\dot H^1(E)`, $`\dim E \ge 3`, the modulus
+$`|f|` lies in the real space $`D^{1,2}_0(E)`, and its gradient is pointwise bounded by the complex
+gradient of $`f`:
 
-`|∇|f|| ≤ |∇f|` almost everywhere, so `‖∇|f|‖₂ ≤ ‖∇f‖₂`
+$`|\nabla|f|| \le |\nabla f|` almost everywhere, so $`\|\nabla|f|\|_2 \le \|\nabla f\|_2`
 
-(`TauCeti.HomogeneousH1.exists_sobolevEmbeddingTopL_ae_eq_norm`). This is the form of the
-diamagnetic inequality, with no magnetic potential, that carries real results on `D^{1,2}_0(E)` to
-complex functions: `|f|` has the same `L^{2*}` norm as `f` and no larger gradient, so a real
-Sobolev inequality `‖w‖_{2*} ≤ C ‖∇w‖₂` holds for complex `f` with the same constant.
+({forward}`TauCeti.HomogeneousH1.exists_sobolevEmbeddingTopL_ae_eq_norm`). This is the form of the
+diamagnetic inequality, with no magnetic potential, that carries real results on $`D^{1,2}_0(E)` to
+complex functions: $`|f|` has the same $`L^{2^*}` norm as $`f` and no larger gradient, so a real
+Sobolev inequality $`\|w\|_{2^*} \le C \|\nabla w\|_2` holds for complex $`f` with the same
+constant.
 
 ## Proof
 
-Write `f = u + i v` with `u, v ∈ D^{1,2}_0(E)`, and let `a = ∇u`, `b = ∇v`. The complex function
-`u + i v` has weak derivative `⟪a, ·⟫ + i ⟪b, ·⟫`, so by the weak derivative of the pointwise norm
-(`TauCeti.HasWeakFDerivOn.norm`, in its complex form
-`TauCeti.HasWeakFDerivOn.norm_ofReal_add_I_mul`) its modulus has weak gradient
+Write $`f = u + i v` with $`u, v \in D^{1,2}_0(E)`, and let $`a = \nabla u`, $`b = \nabla v`. The
+complex function $`u + i v` has weak derivative
+$`\langle a, \cdot\rangle + i \langle b, \cdot\rangle`, so by the weak derivative of the pointwise
+norm ({name}`TauCeti.HasWeakFDerivOn.norm`, in its complex form
+{name}`TauCeti.HasWeakFDerivOn.norm_ofReal_add_I_mul`) its modulus has weak gradient
 
-`∇|f| = |f|⁻¹ (u a + v b)`,
+$`\nabla|f| = |f|^{-1} (u a + v b)`,
 
-which vanishes where `f` does. The Cauchy–Schwarz inequality in `ℝ²` gives
-`|u a + v b| ≤ |f| (|a|² + |b|²)^{1/2} = |f| |∇f|`. Since `|f| ∈ L^{2*}(E)` and its weak gradient
-is in `L²(E; E)`, it lies in the range of the real Sobolev embedding
-(`TauCeti.D1p0.exists_sobolevEmbeddingL_ae_eq_of_hasWeakFDerivOn`).
+which vanishes where $`f` does. The Cauchy–Schwarz inequality in $`\mathbb{R}^2` gives
+$`|u a + v b| \le |f| (|a|^2 + |b|^2)^{1/2} = |f| |\nabla f|`. Since $`|f| \in L^{2^*}(E)` and its
+weak gradient is in $`L^2(E; E)`, it lies in the range of the real Sobolev embedding
+({name}`TauCeti.D1p0.exists_sobolevEmbeddingL_ae_eq_of_hasWeakFDerivOn`).
 
 ## Main declarations
 
-* `TauCeti.HomogeneousH1.exists_sobolevEmbeddingTopL_ae_eq_norm`: the diamagnetic inequality.
+* {forward}`TauCeti.HomogeneousH1.exists_sobolevEmbeddingTopL_ae_eq_norm`: the diamagnetic
+  inequality.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
   Theorem 6.17 and Theorem 7.21.
 * C. E. Kenig and F. Merle, *Global well-posedness, scattering and blow-up for the
   energy-critical, focusing, non-linear Schrödinger equation in the radial case*, Invent. Math.
-  166 (2006), 645–675, for the sharp Sobolev inequality on complex `\dot H^1(ℝ^d)`.
+  166 (2006), 645–675, for the sharp Sobolev inequality on complex $`\dot H^1(\mathbb{R}^d)`.
 -/
 
 public section
@@ -60,8 +66,9 @@ namespace TauCeti
 open MeasureTheory Module TopologicalSpace WithLp
 open scoped ENNReal InnerProductSpace
 
-/-- The pointwise Cauchy–Schwarz bound behind the diamagnetic inequality: for `s, t ∈ ℝ` and
-`a, b ∈ X`, with `z = s + i t`, `‖|z|⁻¹ (s • a + t • b)‖² ≤ ‖a‖² + ‖b‖²`. -/
+/-- The pointwise Cauchy–Schwarz bound behind the diamagnetic inequality: for $`s, t \in \mathbb{R}`
+and $`a, b \in X`, with $`z = s + i t`,
+$`\||z|^{-1} (s \cdot a + t \cdot b)\|^2 \le \|a\|^2 + \|b\|^2`. -/
 private theorem norm_inv_smul_smul_add_smul_sq_le {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] (s t : ℝ) (a b : X) :
     ‖‖(s : ℂ) + Complex.I * t‖⁻¹ • (s • a + t • b)‖ ^ 2 ≤ ‖a‖ ^ 2 + ‖b‖ ^ 2 := by
@@ -87,8 +94,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace HomogeneousH1
 
-/-- Integrating a pointwise bound `|∇w| ≤ |∇f|` bounds the norm of `w ∈ D^{1,2}_0(E)` by that of
-`f ∈ \dot H^1(E)`. -/
+/-- Integrating a pointwise bound $`|\nabla w| \le |\nabla f|` bounds the norm of
+$`w \in D^{1,2}_0(E)` by that of $`f \in \dot H^1(E)`. -/
 private theorem norm_le_of_ae_norm_le {w : D1p0 (volume : Measure E) ⊤ 2} {f : HomogeneousH1 E}
     (h : ∀ᵐ x, ‖(w : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x‖ ≤ ‖gradient f x‖) :
     ‖w‖ ≤ ‖f‖ := by
@@ -102,10 +109,10 @@ private theorem norm_le_of_ae_norm_le {w : D1p0 (volume : Measure E) ⊤ 2} {f :
 
 variable {q : ℝ≥0∞}
 
-/-- **The diamagnetic inequality on `\dot H^1(E)`.** For `f ∈ \dot H^1(E)`, the modulus `|f|` of
-the function `f` represents an element `w` of the real space `D^{1,2}_0(E)`, whose gradient is
-pointwise bounded by the complex gradient of `f`: `|∇|f|| ≤ |∇f|` almost everywhere. In
-particular `‖∇|f|‖₂ ≤ ‖∇f‖₂`. -/
+/-- *The diamagnetic inequality on $`\dot H^1(E)`.* For $`f \in \dot H^1(E)`, the modulus $`|f|` of
+the function {lean}`f` represents an element $`w` of the real space $`D^{1,2}_0(E)`, whose gradient
+is pointwise bounded by the complex gradient of {lean}`f`: $`|\nabla|f|| \le |\nabla f|` almost
+everywhere. In particular $`\|\nabla|f|\|_2 \le \|\nabla f\|_2`. -/
 theorem exists_sobolevEmbeddingTopL_ae_eq_norm (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (f : HomogeneousH1 E) :
     ∃ w : D1p0 (volume : Measure E) ⊤ 2,

@@ -8,25 +8,31 @@ module
 public import TauCeti.Analysis.Complex.RealChart
 import TauCeti.Analysis.Complex.RealChart.Mul
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling a conformal band chart by a complex number
 
-A conformal band chart `Φ` of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`) moved by the
-multiplication `w ↦ a w` of the plane `ℝ × ℝ ≃ ℂ` by a nonzero complex number `a` is again a
-conformal band chart of `U` (`TauCeti.ConformalBandChart.mulLeft`): its chart is `a φ`, its
-conformal scale is `|a| r`, its band coordinates are those of `Φ` read at `w / a`, and its center is
-`a` times the center of `Φ`. The multiplication is a rotation followed by a dilation, so it keeps
-the derivative of the chart a rotation followed by a dilation. As for a translation
-(`TauCeti.ConformalBandChart.translate`), only the center and the chart move; the domain `U` stays,
-since a band chart only asks it to have full measure. Composed with a translation, this gives the
-band charts of ends obtained from one end by an affine map `w ↦ c + a w`, such as the input ends of
-spheres whose punctures move with centers `c` and scales `a`.
+A conformal band chart $`\Phi` of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`) moved by the multiplication $`w \mapsto a w` of the plane
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}` by a nonzero complex number $`a` is again a
+conformal band chart of $`U` ({forward}`TauCeti.ConformalBandChart.mulLeft`): its chart is
+$`a \varphi`, its conformal scale is $`|a| r`, its band coordinates are those of $`\Phi` read at
+$`w / a`, and its center is $`a` times the center of $`\Phi`. The multiplication is a rotation
+followed by a dilation, so it keeps the derivative of the chart a rotation followed by a dilation.
+As for a translation
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.Translate")}`TauCeti.ConformalBandChart.translate`),
+only the center and the chart move; the domain $`U` stays, since a band chart only asks it to have
+full measure. Composed with a translation, this gives the band charts of ends obtained from one end
+by an affine map $`w \mapsto c + a w`, such as the input ends of spheres whose punctures move with
+centers $`c` and scales $`a`.
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.mulLeft`: a conformal band chart moved by the multiplication by a
-  nonzero complex number.
+* {forward}`TauCeti.ConformalBandChart.mulLeft`: a conformal band chart moved by the multiplication
+  by a nonzero complex number.
 -/
 
 public section
@@ -43,7 +49,8 @@ namespace ConformalBandChart
 
 variable {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U) {a : ℂ}
 
-/-- The derivative of the chart `a φ` is the multiplication by `a` after the derivative of `φ`. -/
+/-- The derivative of the chart $`a \varphi` is the multiplication by {lean}`a` after the derivative
+of $`\varphi`. -/
 private theorem fderiv_realChart_mul_comp_chart_apply (a : ℂ) (ζ v : ℝ × ℝ) :
     fderiv ℝ ((realChart fun z ↦ a * z) ∘ Φ.chart) ζ v =
       Complex.equivRealProdCLM (a * Complex.equivRealProdCLM.symm (fderiv ℝ Φ.chart ζ v)) := by
@@ -53,9 +60,10 @@ private theorem fderiv_realChart_mul_comp_chart_apply (a : ℂ) (ζ v : ℝ × �
   rw [fderiv_comp ζ hm (Φ.differentiable_chart ζ), ContinuousLinearMap.comp_apply,
     fderiv_realChart_mul_apply]
 
-/-- **A conformal band chart moved by the multiplication by a nonzero complex number.** The chart
-`a φ`, read in the real coordinates `ℝ × ℝ ≃ ℂ`, with the conformal scale `|a| r`, the band
-coordinates `w ↦ ψ(w / a)` and the center `a c`, is a conformal band chart of the same domain. -/
+/-- *A conformal band chart moved by the multiplication by a nonzero complex number.* The chart
+$`a \varphi`, read in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, with
+the conformal scale $`|a| r`, the band coordinates $`w \mapsto \psi(w / a)` and the center $`a c`,
+is a conformal band chart of the same domain. -/
 def mulLeft (ha : a ≠ 0) : ConformalBandChart U where
   chart := (realChart fun z ↦ a * z) ∘ Φ.chart
   scale ζ := ‖a‖ * Φ.scale ζ

@@ -8,43 +8,54 @@ module
 public import TauCeti.Analysis.Sobolev.Local.ChainRule
 public import TauCeti.Analysis.Sobolev.Local.Morrey
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition of `W^{1,p}_loc` maps for `p > 2` without a continuity hypothesis
+# Composition of $`W^{1,p}_{\mathrm{loc}}` maps for $`p > 2` without a continuity hypothesis
 
-Let `Ω ⊆ ℂ` be open, let `F` be a finite-dimensional real normed space and let `2 < p ≤ ∞`. The
-chain rule `TauCeti.MemWkpLoc.contDiffOn_comp` assumes that `u ∈ W^{1,p}_loc(Ω, F)` is continuous
-on `Ω`. For `p > 2` this hypothesis is automatic after changing `u` on a null set: by Morrey's
-embedding the precise representative `u* = preciseRepresentative volume u` is continuous on `Ω`
-(`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`) and agrees with `u` almost everywhere
-on `Ω` (`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`). Hence:
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`F` be a finite-dimensional real normed space and
+let $`2 < p \le \infty`. The chain rule {name}`TauCeti.MemWkpLoc.contDiffOn_comp` assumes that
+$`u \in W^{1,p}_{\mathrm{loc}}(\Omega, F)` is continuous on $`\Omega`. For $`p > 2` this hypothesis
+is automatic after changing $`u` on a null set: by Morrey's embedding the precise representative
+$`u^*` = {name}`TauCeti.MeasureTheory.preciseRepresentative` of
+{name}`MeasureTheory.MeasureSpace.volume` and $`u` is continuous on $`\Omega`
+({name}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`) and agrees with $`u` almost
+everywhere on $`\Omega` ({name}`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`). Hence:
 
-* `g ∘ u* ∈ W^{1,p}_loc(Ω)` whenever `g` is `C¹` on an open set containing `u* '' Ω`;
-* `g ∘ u ∈ W^{1,p}_loc(Ω)` for every globally `C¹` map `g`, with no continuity hypothesis on `u`,
-  since `g ∘ u` and `g ∘ u*` agree almost everywhere on `Ω`. Its weak derivative is
-  `z ↦ Dg(u* z) ∘ Du z`;
-* likewise `z ↦ g (z, u z) ∈ W^{1,p}_loc(Ω)` for globally `C¹` maps `g : ℂ × F → H`.
+* $`g \circ u^* \in W^{1,p}_{\mathrm{loc}}(\Omega)` whenever $`g` is $`C^1` on an open set
+  containing $`u^*(\Omega)`;
+* $`g \circ u \in W^{1,p}_{\mathrm{loc}}(\Omega)` for every globally $`C^1` map $`g`, with no
+  continuity hypothesis on $`u`, since $`g \circ u` and $`g \circ u^*` agree almost everywhere on
+  $`\Omega`. Its weak derivative is $`z \mapsto Dg(u^*(z)) \circ Du(z)`;
+* likewise $`(z \mapsto g(z, u(z))) \in W^{1,p}_{\mathrm{loc}}(\Omega)` for globally $`C^1` maps
+  $`g : \mathbb{C} \times F \to H`.
 
-For a map `g` that is `C¹` only on an open set `W`, the hypothesis is placed on the image of `u*`,
-not on that of `u`: the values of `u` on a null set are irrelevant to `W^{1,p}_loc`, while those of
-`u*` are determined by `u` up to null sets.
+For a map $`g` that is $`C^1` only on an open set $`W`, the hypothesis is placed on the image of
+$`u^*`, not on that of $`u`: the values of $`u` on a null set are irrelevant to
+$`W^{1,p}_{\mathrm{loc}}`, while those of $`u^*` are determined by $`u` up to null sets.
 
-The bound `p > 2` cannot be dropped: for `p = 4/3` the map `u = |z|^{-2/5}` lies in `W^{1,4/3}`
-near `0`, but `u²` does not, since its derivative has size `|z|^{-9/5}` and `(9/5)(4/3) > 2`. The
-Check `TauCeti.MemWkpLoc.contDiff_comp_update_of_two_lt` treats a smooth map changed at one point:
-the continuous chain rule does not apply to it, while the statements here do.
+The bound $`p > 2` cannot be dropped: for $`p = 4/3` the map $`u = |z|^{-2/5}` lies in $`W^{1,4/3}`
+near $`0`, but $`u^2` does not, since its derivative has size $`|z|^{-9/5}` and $`(9/5)(4/3) > 2`.
+The Check {forward}`TauCeti.MemWkpLoc.contDiff_comp_update_of_two_lt` treats a smooth map changed at
+one point: the continuous chain rule does not apply to it, while the statements here do.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.contDiffOn_comp_preciseRepresentative`: `g ∘ u* ∈ W^{1,p}_loc(Ω)` for `g`
-  `C¹` on an open set containing `u* '' Ω`.
-* `TauCeti.MemWkpLoc.contDiff_comp_of_two_lt`: `g ∘ u ∈ W^{1,p}_loc(Ω)` for globally `C¹` `g`.
-* `TauCeti.HasWeakFDerivOn.contDiff_comp_of_two_lt`: its weak derivative `Dg(u*) ∘ Du`.
-* `TauCeti.MemWkpLoc.contDiff_comp_graph_of_two_lt`: the domain-dependent form `z ↦ g (z, u z)`.
+* {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_preciseRepresentative`:
+  $`g \circ u^* \in W^{1,p}_{\mathrm{loc}}(\Omega)` for $`g` $`C^1` on an open set containing
+  $`u^*(\Omega)`.
+* {forward}`TauCeti.MemWkpLoc.contDiff_comp_of_two_lt`:
+  $`g \circ u \in W^{1,p}_{\mathrm{loc}}(\Omega)` for globally $`C^1` $`g`.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiff_comp_of_two_lt`: its weak derivative
+  $`Dg(u^*) \circ Du`.
+* {forward}`TauCeti.MemWkpLoc.contDiff_comp_graph_of_two_lt`: the domain-dependent form
+  $`z \mapsto g(z, u(z))`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -63,10 +74,11 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] [NormedAddCommGroup H]
   [NormedSpace ℝ H] {p : ℝ≥0∞} {Ω : Opens ℂ} {u : ℂ → F}
 
-/-- **Composition with the continuous representative.** Let `2 < p`, let `u ∈ W^{1,p}_loc(Ω)` and
-let `u*` be its precise representative, which is continuous on `Ω` by Morrey's embedding. If `g` is
-`C¹` on an open set `W` containing `u* '' Ω`, then `g ∘ u*` belongs to `W^{1,p}_loc(Ω)`. No
-continuity hypothesis is placed on `u` itself. -/
+/-- *Composition with the continuous representative.* Let $`2 < p`, let
+$`u \in W^{1,p}_{\mathrm{loc}}(\Omega)` and let $`u^*` be its precise representative, which is
+continuous on {lean}`Ω` by Morrey's embedding. If {lean}`g` is $`C^1` on an open set {lean}`W`
+containing $`u^*(\Omega)`, then $`g \circ u^*` belongs to $`W^{1,p}_{\mathrm{loc}}(\Omega)`. No
+continuity hypothesis is placed on {lean}`u` itself. -/
 theorem MemWkpLoc.contDiffOn_comp_preciseRepresentative (hp : 2 < p) (hu : MemWkpLoc p Ω 1 u)
     {g : F → G} {W : Set F} (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W)
     (huW : MapsTo (preciseRepresentative volume u) Ω W) :
@@ -74,10 +86,11 @@ theorem MemWkpLoc.contDiffOn_comp_preciseRepresentative (hp : 2 < p) (hu : MemWk
   (hu.congr_ae (hu.memLpLoc.ae_eq_preciseRepresentative (one_le_two.trans hp.le))).contDiffOn_comp
     (hu.continuousOn_preciseRepresentative hp) hW hg huW
 
-/-- **The weak chain rule with the continuous representative.** Let `2 < p`, let
-`u ∈ W^{1,p}_loc(Ω)` have weak derivative `Du` on `Ω` and let `u*` be its precise representative.
-If `g` is `C¹` on an open set `W` containing `u* '' Ω`, then `g ∘ u*` has weak derivative
-`z ↦ Dg(u* z) ∘ Du z` on `Ω`. -/
+/-- *The weak chain rule with the continuous representative.* Let $`2 < p`, let
+$`u \in W^{1,p}_{\mathrm{loc}}(\Omega)` have weak derivative {lean}`Du` on {lean}`Ω` and let $`u^*`
+be its precise representative. If {lean}`g` is $`C^1` on an open set {lean}`W` containing
+$`u^*(\Omega)`, then $`g \circ u^*` has weak derivative $`z \mapsto Dg(u^*(z)) \circ Du(z)` on
+{lean}`Ω`. -/
 theorem HasWeakFDerivOn.contDiffOn_comp_preciseRepresentative (hp : 2 < p)
     (hu : MemWkpLoc p Ω 1 u) {Du : ℂ → ℂ →L[ℝ] F} (hDu : HasWeakFDerivOn volume Ω u Du)
     {g : F → G} {W : Set F} (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W)
@@ -87,19 +100,21 @@ theorem HasWeakFDerivOn.contDiffOn_comp_preciseRepresentative (hp : 2 < p)
   (hDu.congr_ae (hu.memLpLoc.ae_eq_preciseRepresentative (one_le_two.trans hp.le))).contDiffOn_comp
     (hu.continuousOn_preciseRepresentative hp) hW hg huW
 
-/-- **Composition of `W^{1,p}_loc` maps with `C¹` maps for `p > 2`.** If `2 < p`,
-`u ∈ W^{1,p}_loc(Ω)` and `g` is globally `C¹`, then `g ∘ u` belongs to `W^{1,p}_loc(Ω)`. Unlike
-`TauCeti.MemWkpLoc.contDiff_comp`, no continuity hypothesis is placed on `u`: the composition
-agrees almost everywhere on `Ω` with `g ∘ u*` for the continuous precise representative `u*`. -/
+/-- *Composition of $`W^{1,p}_{\mathrm{loc}}` maps with $`C^1` maps for $`p > 2`.* If $`2 < p`,
+$`u \in W^{1,p}_{\mathrm{loc}}(\Omega)` and {lean}`g` is globally $`C^1`, then $`g \circ u` belongs
+to $`W^{1,p}_{\mathrm{loc}}(\Omega)`. Unlike {name}`TauCeti.MemWkpLoc.contDiff_comp`, no continuity
+hypothesis is placed on {lean}`u`: the composition agrees almost everywhere on {lean}`Ω` with
+$`g \circ u^*` for the continuous precise representative $`u^*`. -/
 theorem MemWkpLoc.contDiff_comp_of_two_lt (hp : 2 < p) (hu : MemWkpLoc p Ω 1 u) {g : F → G}
     (hg : ContDiff ℝ 1 g) : MemWkpLoc p Ω 1 (fun z => g (u z)) :=
   (hu.contDiffOn_comp_preciseRepresentative hp isOpen_univ hg.contDiffOn (mapsTo_univ _ _)).congr_ae
     ((hu.memLpLoc.ae_eq_preciseRepresentative (one_le_two.trans hp.le)).fun_comp g).symm
 
-/-- **The weak chain rule for `W^{1,p}_loc` maps and `C¹` maps for `p > 2`.** If `2 < p`,
-`u ∈ W^{1,p}_loc(Ω)` has weak derivative `Du` on `Ω` and `g` is globally `C¹`, then `g ∘ u` has
-weak derivative `z ↦ Dg(u* z) ∘ Du z` on `Ω`, where `u*` is the continuous precise representative of
-`u`. No continuity hypothesis is placed on `u`. -/
+/-- *The weak chain rule for $`W^{1,p}_{\mathrm{loc}}` maps and $`C^1` maps for $`p > 2`.* If
+$`2 < p`, $`u \in W^{1,p}_{\mathrm{loc}}(\Omega)` has weak derivative {lean}`Du` on {lean}`Ω` and
+{lean}`g` is globally $`C^1`, then $`g \circ u` has weak derivative
+$`z \mapsto Dg(u^*(z)) \circ Du(z)` on {lean}`Ω`, where $`u^*` is the continuous precise
+representative of {lean}`u`. No continuity hypothesis is placed on {lean}`u`. -/
 theorem HasWeakFDerivOn.contDiff_comp_of_two_lt (hp : 2 < p) (hu : MemWkpLoc p Ω 1 u)
     {Du : ℂ → ℂ →L[ℝ] F} (hDu : HasWeakFDerivOn volume Ω u Du) {g : F → G}
     (hg : ContDiff ℝ 1 g) :
@@ -110,9 +125,10 @@ theorem HasWeakFDerivOn.contDiff_comp_of_two_lt (hp : 2 < p) (hu : MemWkpLoc p �
     ((hu.memLpLoc.ae_eq_preciseRepresentative (one_le_two.trans hp.le)).fun_comp g).symm
 
 variable [CompleteSpace H] in
-/-- **Composition with domain dependence for `p > 2`.** If `2 < p`, `u ∈ W^{1,p}_loc(Ω)` and
-`g : ℂ × F → H` is globally `C¹`, then `z ↦ g (z, u z)` belongs to `W^{1,p}_loc(Ω)`, with no
-continuity hypothesis on `u`. -/
+/-- *Composition with domain dependence for $`p > 2`.* If $`2 < p`,
+$`u \in W^{1,p}_{\mathrm{loc}}(\Omega)` and $`g : \mathbb{C} \times F \to H` is globally $`C^1`,
+then $`z \mapsto g(z, u(z))` belongs to $`W^{1,p}_{\mathrm{loc}}(\Omega)`, with no continuity
+hypothesis on {lean}`u`. -/
 theorem MemWkpLoc.contDiff_comp_graph_of_two_lt (hp : 2 < p) (hu : MemWkpLoc p Ω 1 u)
     {g : ℂ × F → H} (hg : ContDiff ℝ 1 g) : MemWkpLoc p Ω 1 (fun z => g (z, u z)) := by
   have hae := hu.memLpLoc.ae_eq_preciseRepresentative (one_le_two.trans hp.le)
@@ -123,11 +139,11 @@ theorem MemWkpLoc.contDiff_comp_graph_of_two_lt (hp : 2 < p) (hu : MemWkpLoc p �
 
 /-! ### Check: a smooth map changed at one point -/
 
-/-- **Check: composition without continuity.** Let `v` be `C¹`, let `a ∈ Ω` and let `c ≠ v a`.
-The map `u = Function.update v a c` is not continuous on `Ω`, so the continuous chain rule
-`TauCeti.MemWkpLoc.contDiff_comp` does not apply to it. For `p > 2` its composition with any
-globally `C¹` map `g` is nevertheless in `W^{1,p}_loc(Ω)`, by
-`TauCeti.MemWkpLoc.contDiff_comp_of_two_lt`. -/
+/-- *Check: composition without continuity.* Let {lean}`v` be $`C^1`, let $`a \in \Omega` and let
+{lean}`c ≠ v a`. The map $`u` = {lean}`Function.update v a c` is not continuous on {lean}`Ω`, so the
+continuous chain rule {name}`TauCeti.MemWkpLoc.contDiff_comp` does not apply to it. For $`p > 2` its
+composition with any globally $`C^1` map {lean}`g` is nevertheless in
+$`W^{1,p}_{\mathrm{loc}}(\Omega)`, by {name}`TauCeti.MemWkpLoc.contDiff_comp_of_two_lt`. -/
 theorem MemWkpLoc.contDiff_comp_update_of_two_lt (hp : 2 < p) {v : ℂ → F}
     (hv : ContDiff ℝ 1 v) {a : ℂ} (ha : a ∈ Ω) {c : F} (hc : c ≠ v a) {g : F → G}
     (hg : ContDiff ℝ 1 g) :

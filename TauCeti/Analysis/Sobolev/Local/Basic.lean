@@ -15,58 +15,64 @@ public import TauCeti.MeasureTheory.Function.MemLpLoc
 public import TauCeti.MeasureTheory.Function.LocallyIntegrable
 public import TauCeti.Topology.Sets.Opens
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local vector-valued Sobolev classes on planar domains
 
-`TauCeti.MemWkpLoc p U k f` requires iterated weak derivatives through order `k` on
-`interior U`, with `Lᵖ` bounds on every compact subset of `U` itself, in the sense of the local
-`Lᵖ` class `TauCeti.MemLpLoc` for Lebesgue measure on the plane. For half-discs these
-bounds reach the real axis, while test functions stay in the interior. On open sets this is
-the usual local Sobolev class. Derivatives take values in iterated continuous linear maps,
-rather than scalar jets.
-These predicates concern actual functions; almost-everywhere changes do not affect membership.
-They impose no global integrability condition on the possibly unbounded domain.
+{name}`TauCeti.MemWkpLoc` applied to $`p`, $`U`, $`k` and $`f` requires iterated weak derivatives
+through order $`k` on $`\operatorname{interior}(U)`, with $`L^p` bounds on every compact subset of
+$`U` itself, in the sense of the local $`L^p` class {name}`TauCeti.MemLpLoc` for Lebesgue measure on
+the plane. For half-discs these bounds reach the real axis, while test functions stay in the
+interior. On open sets this is the usual local Sobolev class. Derivatives take values in iterated
+continuous linear maps, rather than scalar jets. These predicates concern actual functions;
+almost-everywhere changes do not affect membership. They impose no global integrability condition on
+the possibly unbounded domain.
 
-This file supplies restriction to arbitrary subsets (also combined with a change of the function
-off the subset), linearity, continuous-linear composition, pairing, pointwise product maps of
-operator fields, decreasing the integrability exponent, and decreasing the derivative order.
-Smoothness on an open neighbourhood gives membership, without requiring a global smooth extension,
-and so does smoothness up to the boundary on a set of unique differentiability, such as a
-half-disc (`ContDiffOn.memWkpLoc_of_uniqueDiffOn`). Smooth maps on the whole plane are in every
-class on every set.
-Conversely, let `U` agree almost everywhere with its interior, as open sets and half-discs do.
-If `g` is `Cᵏ` on the interior of `U` and agrees almost everywhere on `U` with
-`u ∈ MemWkpLoc p U (k + m)`, then `fderiv ℝ g` is a weak derivative of `u`
-(`TauCeti.MemWkpLoc.hasWeakFDerivOn_fderiv_of_contDiffOn`, for `k ≥ 1`) and
-`iteratedFDeriv ℝ k g ∈ MemWkpLoc p U m` (`TauCeti.MemWkpLoc.iteratedFDeriv_of_contDiffOn`).
-On a relatively open subset `Ω ∩ {0 ≤ im}` of the closed upper half-plane the interior is
-`Ω ∩ {0 < im}` (`TauCeti.interior_inter_setOf_im_nonneg`), and since the real axis is null, local
-`Lᵖ` membership there is detected on the upper halves `W ∩ {0 < im}`
-(`TopologicalSpace.Opens.upperHalf`) of the open `W` with compact closure inside `Ω`
-(`TauCeti.memLpLoc_inter_setOf_im_nonneg_iff`). No boundary trace is asserted here;
-extension across the real axis is in `TauCeti.Analysis.Sobolev.Local.Reflection`. On open
-domains, every weak derivative of a member of `MemWkpLoc p Ω (k + 1)` is in
-`MemWkpLoc p Ω k`; at order one, it is locally `Lᵖ`.
-`TauCeti.WeakDerivChainLe` compares the `Lᵖ` norms of two maps and, recursively, of every pair of
-their weak derivatives through a given order.
-In positive order, completeness is inherited from the native weak-derivative predicate; the
-definitions admit every real normed codomain without an additional typeclass assumption.
-The complete target in `TauCeti.MemWkpLoc.clm_comp` is needed only to return from
-`TauCeti.MemWkpLocInCompletion` to `MemWkpLoc`; `TauCeti.MemWkpLocInCompletion.clm_comp` handles
-arbitrary normed targets.
+This file supplies restriction to arbitrary subsets (also combined with a change of the function off
+the subset), linearity, continuous-linear composition, pairing, pointwise product maps of operator
+fields, decreasing the integrability exponent, and decreasing the derivative order. Smoothness on an
+open neighbourhood gives membership, without requiring a global smooth extension, and so does
+smoothness up to the boundary on a set of unique differentiability, such as a half-disc
+({forward}`ContDiffOn.memWkpLoc_of_uniqueDiffOn`). Smooth maps on the whole plane are in every class
+on every set. Conversely, let $`U` agree almost everywhere with its interior, as open sets and
+half-discs do. If $`g` is $`C^k` on the interior of $`U` and agrees almost everywhere on $`U` with
+$`u \in \operatorname{MemWkpLoc}(p, U, k + m)`, then $`\operatorname{fderiv}(\mathbb{R}, g)` is a
+weak derivative of $`u` ({forward}`TauCeti.MemWkpLoc.hasWeakFDerivOn_fderiv_of_contDiffOn`, for
+$`k \ge 1`) and
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, k, g) \in \operatorname{MemWkpLoc}(p, U, m)`
+({forward}`TauCeti.MemWkpLoc.iteratedFDeriv_of_contDiffOn`). On a relatively open subset
+$`\Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane the interior is
+$`\Omega \cap \{0 < \operatorname{im}\}` ({name}`TauCeti.interior_inter_setOf_im_nonneg`), and since
+the real axis is null, local $`L^p` membership there is detected on the upper halves
+$`W \cap \{0 < \operatorname{im}\}` ({name}`TopologicalSpace.Opens.upperHalf`) of the open $`W` with
+compact closure inside $`\Omega` ({forward}`TauCeti.memLpLoc_inter_setOf_im_nonneg_iff`). No
+boundary trace is asserted here; extension across the real axis is in
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Reflection`. On open domains, every weak derivative
+of a member of $`\operatorname{MemWkpLoc}(p, \Omega, k + 1)` is in
+$`\operatorname{MemWkpLoc}(p, \Omega, k)`; at order one, it is locally $`L^p`.
+{forward}`TauCeti.WeakDerivChainLe` compares the $`L^p` norms of two maps and, recursively, of every
+pair of their weak derivatives through a given order. In positive order, completeness is inherited
+from the native weak-derivative predicate; the definitions admit every real normed codomain without
+an additional typeclass assumption. The complete target in {forward}`TauCeti.MemWkpLoc.clm_comp` is
+needed only to return from {forward}`TauCeti.MemWkpLocInCompletion` to
+{name (full := TauCeti.MemWkpLoc)}`MemWkpLoc`; {forward}`TauCeti.MemWkpLocInCompletion.clm_comp`
+handles arbitrary normed targets.
 
-`TauCeti.MemWkpLocInCompletion` is the same class with each weak derivative tested in the
-completion of its target (`TauCeti.HasWeakFDerivInCompletionOn`) and every witness kept in the
-original normed space. It needs no completeness anywhere, so continuous linear maps into any
-normed space preserve it, and for complete targets it is `MemWkpLoc`
-(`TauCeti.memWkpLocInCompletion_iff_memWkpLoc`). The algebraic operations on `MemWkpLoc` below are
-derived from those on the completion-tested class. The definition and its restriction and
-derivative-order API are in `TauCeti.Analysis.Sobolev.Local.Iterated`.
+{forward}`TauCeti.MemWkpLocInCompletion` is the same class with each weak derivative tested in the
+completion of its target ({name}`TauCeti.HasWeakFDerivInCompletionOn`) and every witness kept in the
+original normed space. It needs no completeness anywhere, so continuous linear maps into any normed
+space preserve it, and for complete targets it is {name (full := TauCeti.MemWkpLoc)}`MemWkpLoc`
+({forward}`TauCeti.memWkpLocInCompletion_iff_memWkpLoc`). The algebraic operations on
+{name (full := TauCeti.MemWkpLoc)}`MemWkpLoc` below are derived from those on the completion-tested
+class. The definition and its restriction and derivative-order API are in
+{module}`TauCeti.Analysis.Sobolev.Local.Iterated`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (local Sobolev spaces and their elementary operations).
 -/
 
@@ -79,10 +85,11 @@ namespace TauCeti
 variable {F G : Type*} [NormedAddCommGroup F] [NormedAddCommGroup G]
   {p q : ENNReal} {U V : Set ℂ} {f g : ℂ → F}
 
-/-- **Local `Lᵖ` on a half-disc through upper halves.** A function is locally `Lᵖ` on
-`Ω ∩ {0 ≤ im}`, up to the real axis, exactly when it is `Lᵖ` on the upper half `W ∩ {0 < im}` of
-every open `W` whose closure is compact and contained in `Ω`. The real axis is null, so the
-compact sets reaching it see no more than these upper halves. -/
+/-- *Local $`L^p` on a half-disc through upper halves.* A function is locally $`L^p` on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, up to the real axis, exactly when it is $`L^p` on the
+upper half $`W \cap \{0 < \operatorname{im}\}` of every open $`W` whose closure is compact and
+contained in {lean}`Ω`. The real axis is null, so the compact sets reaching it see no more than
+these upper halves. -/
 theorem memLpLoc_inter_setOf_im_nonneg_iff {Ω : Opens ℂ} :
     MemLpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) f ↔
       ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -107,10 +114,10 @@ variable {Ω : Opens ℂ} {k l : ℕ}
 
 /-! ### Completion-tested local Sobolev classes
 
-`MemWkpLocInCompletion` tests each weak derivative in the completion of its target, so it makes
-sense for every real normed target. For complete targets it is `MemWkpLoc`
-(`memWkpLocInCompletion_iff_memWkpLoc`), and the elementary operations on `MemWkpLoc` below are
-derived from those on the completion-tested class. -/
+{forward}`MemWkpLocInCompletion` tests each weak derivative in the completion of its target, so it
+makes sense for every real normed target. For complete targets it is {name}`MemWkpLoc`
+({forward}`memWkpLocInCompletion_iff_memWkpLoc`), and the elementary operations on {name}`MemWkpLoc`
+below are derived from those on the completion-tested class. -/
 
 /-- A local Sobolev map with values in an arbitrary normed space. Each derivative is tested
 in the completion of its target, with witnesses valued in the original normed space. -/
@@ -121,7 +128,7 @@ def MemWkpLocInCompletion (p : ENNReal) (U : Set ℂ) :
       ∃ D : ℂ → ℂ →L[ℝ] F, HasWeakFDerivInCompletionOn volume (Opens.interior U) f D ∧
         MemWkpLocInCompletion p U k D
 
-/-- At order zero the local Sobolev class is the local `Lᵖ` class. -/
+/-- At order zero the local Sobolev class is the local $`L^p` class. -/
 @[simp]
 theorem memWkpLocInCompletion_zero_iff :
     MemWkpLocInCompletion p U 0 f ↔ MemLpLoc p U f :=
@@ -160,7 +167,7 @@ theorem MemWkpLoc.memWkpLocInCompletion (h : MemWkpLoc p U k f) :
     let := h.completeSpace
     exact memWkpLocInCompletion_iff_memWkpLoc.2 h
 
-/-- Every completion-tested local Sobolev map is locally `Lᵖ`. -/
+/-- Every completion-tested local Sobolev map is locally $`L^p`. -/
 theorem MemWkpLocInCompletion.memLpLoc (h : MemWkpLocInCompletion p U k f) :
     MemLpLoc p U f := by
   cases k
@@ -226,8 +233,8 @@ theorem MemWkpLocInCompletion.congr (h : MemWkpLocInCompletion p U k f) (hgf : S
     MemWkpLocInCompletion p U k g :=
   h.congr_mono hgf subset_rfl
 
-/-- Every completion-tested weak derivative of a member of order `k + 1` on an open domain is
-in order `k`, not only the one supplied by the definition: weak derivatives are unique almost
+/-- Every completion-tested weak derivative of a member of order $`k + 1` on an open domain is
+in order {lean}`k`, not only the one supplied by the definition: weak derivatives are unique almost
 everywhere. -/
 theorem MemWkpLocInCompletion.memWkpLocInCompletion_of_hasWeakFDerivInCompletionOn
     (h : MemWkpLocInCompletion p Ω (k + 1) f) {D : ℂ → ℂ →L[ℝ] F}
@@ -366,7 +373,7 @@ theorem _root_.ContinuousLinearEquiv.comp_memWkpLocInCompletion_iff (e : F ≃L[
   simpa only [Function.comp_def, ContinuousLinearEquiv.coe_coe, e.symm_apply_apply] using
     h.clm_comp e.symm.toContinuousLinearMap
 
-/-! ### Operations on `MemWkpLoc` -/
+/-! ### Operations on {name}`MemWkpLoc` -/
 
 /-- Restricting to a subset preserves the local Sobolev class of any function agreeing with the
 original one on that subset. -/
@@ -378,8 +385,9 @@ theorem MemWkpLoc.congr_mono (hf : MemWkpLoc p U k f) (hgf : Set.EqOn g f V) (hV
 theorem MemWkpLoc.congr (hf : MemWkpLoc p U k f) (hgf : Set.EqOn g f U) : MemWkpLoc p U k g :=
   hf.congr_mono hgf subset_rfl
 
-/-- Every weak derivative of a member of `MemWkpLoc p Ω (k + 1)` is in `MemWkpLoc p Ω k`, not only
-the one supplied by the definition: weak derivatives are unique almost everywhere. -/
+/-- Every weak derivative of a member of $`\operatorname{MemWkpLoc}(p, \Omega, k + 1)` is in
+$`\operatorname{MemWkpLoc}(p, \Omega, k)`, not only the one supplied by the definition: weak
+derivatives are unique almost everywhere. -/
 theorem MemWkpLoc.memWkpLoc_of_hasWeakFDerivOn (hf : MemWkpLoc p Ω (k + 1) f)
     {D : ℂ → ℂ →L[ℝ] F} (hD : HasWeakFDerivOn volume Ω f D) : MemWkpLoc p Ω k D := by
   have := hf.completeSpace
@@ -387,8 +395,9 @@ theorem MemWkpLoc.memWkpLoc_of_hasWeakFDerivOn (hf : MemWkpLoc p Ω (k + 1) f)
     (hf.memWkpLocInCompletion.memWkpLocInCompletion_of_hasWeakFDerivInCompletionOn
       hD.hasWeakFDerivInCompletionOn)
 
-/-- Every weak derivative of a member of `MemWkpLoc p Ω 1` is locally `Lᵖ` on `Ω`, not only the
-one supplied by the definition: weak derivatives are unique almost everywhere. -/
+/-- Every weak derivative of a member of $`\operatorname{MemWkpLoc}(p, \Omega, 1)` is locally $`L^p`
+on {lean}`Ω`, not only the one supplied by the definition: weak derivatives are unique almost
+everywhere. -/
 theorem MemWkpLoc.memLpLoc_of_hasWeakFDerivOn (hf : MemWkpLoc p Ω 1 f)
     {D : ℂ → ℂ →L[ℝ] F} (hD : HasWeakFDerivOn volume Ω f D) : MemLpLoc p Ω D :=
   memWkpLoc_zero_iff.1 (hf.memWkpLoc_of_hasWeakFDerivOn hD)
@@ -427,15 +436,16 @@ theorem MemWkpLoc.clm_comp [CompleteSpace G] (hf : MemWkpLoc p U k f)
     (A : F →L[ℝ] G) : MemWkpLoc p U k (fun z => A (f z)) :=
   memWkpLocInCompletion_iff_memWkpLoc.1 (hf.memWkpLocInCompletion.clm_comp A)
 
-/-- **Pairs of local Sobolev maps.** Two maps in the local Sobolev class of order `k` pair to a map
-in the same class, with values in the product. -/
+/-- *Pairs of local Sobolev maps.* Two maps in the local Sobolev class of order {lean}`k` pair to a
+map in the same class, with values in the product. -/
 theorem MemWkpLoc.prodMk [CompleteSpace F] [CompleteSpace G] {g : ℂ → G}
     (hf : MemWkpLoc p U k f) (hg : MemWkpLoc p U k g) :
     MemWkpLoc p U k (fun z => (f z, g z)) :=
   memWkpLocInCompletion_iff_memWkpLoc.1 (hf.memWkpLocInCompletion.prodMk hg.memWkpLocInCompletion)
 
-/-- **Products of operator fields.** If two fields of continuous linear maps are in the local
-Sobolev class of order `k`, so is their pointwise product map `(A z).prodMap (B z)`. -/
+/-- *Products of operator fields.* If two fields of continuous linear maps are in the local Sobolev
+class of order {lean}`k`, so is their pointwise product map {name}`ContinuousLinearMap.prodMap` of
+$`A(z)` and $`B(z)`. -/
 theorem MemWkpLoc.prodMap {E₁ E₂ E₃ E₄ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
     [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [CompleteSpace E₂] [NormedAddCommGroup E₃]
     [NormedSpace ℝ E₃] [NormedAddCommGroup E₄] [NormedSpace ℝ E₄] [CompleteSpace E₄]
@@ -469,8 +479,8 @@ theorem MemWkpLoc.sum {ι : Type*} [CompleteSpace F] (s : Finset ι)
   memWkpLocInCompletion_iff_memWkpLoc.1
     (MemWkpLocInCompletion.sum s fun i hi ↦ (hf i hi).memWkpLocInCompletion)
 
-/-- A map that is `Cᵏ` on an open neighbourhood of `U` has locally `Lᵖ` weak derivatives
-through order `k` on `U`, with bounds reaching its boundary, for every exponent. -/
+/-- A map that is $`C^k` on an open neighbourhood of {lean}`U` has locally $`L^p` weak derivatives
+through order {lean}`k` on {lean}`U`, with bounds reaching its boundary, for every exponent. -/
 theorem _root_.ContDiffOn.memWkpLoc [CompleteSpace F]
     (hf : ContDiffOn ℝ k f (Ω : Set ℂ)) (hU : U ⊆ Ω) : MemWkpLoc p U k f := by
   induction k generalizing F with
@@ -482,10 +492,12 @@ theorem _root_.ContDiffOn.memWkpLoc [CompleteSpace F]
       ⟨(hf.continuousOn.mono hU).memLpLoc, fderiv ℝ f, ?_, ih hD⟩
     exact (hf.of_le (by simp)).hasWeakFDerivOn_fderiv.mono (interior_subset.trans hU)
 
-/-- **`Cᵏ` up to the boundary.** A map that is `Cᵏ` on a set `U` of unique differentiability, such
-as a half-disc `Ω ∩ {0 ≤ im}`, has locally `Lᵖ` weak derivatives through order `k` on `U`, with
-bounds reaching its boundary, for every exponent. The first weak derivative is the derivative
-within `U`, which is continuous up to the boundary of `U`. -/
+/-- *$`C^k` up to the boundary.* A map that is $`C^k` on a set {lean}`U` of unique
+differentiability, such as a half-disc $`\Omega \cap \{0 \le \operatorname{im}\}`, has locally
+$`L^p` weak derivatives through order {lean}`k` on {lean}`U`, with bounds reaching its boundary, for
+every exponent. The first weak derivative is the derivative within {lean}`U`, which is continuous up
+to the boundary of {lean}`U`.
+-/
 theorem _root_.ContDiffOn.memWkpLoc_of_uniqueDiffOn [CompleteSpace F]
     (hf : ContDiffOn ℝ k f U) (hU : UniqueDiffOn ℝ U) : MemWkpLoc p U k f := by
   induction k generalizing F with
@@ -499,7 +511,7 @@ theorem _root_.ContDiffOn.memWkpLoc_of_uniqueDiffOn [CompleteSpace F]
         (Filter.Eventually.of_forall fun z hz ↦ ?_))
     exact (fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.1 hz)).symm
 
-/-- A `Cᵏ` map on the whole plane is in the local class `W^{k,p}` on every set, for every
+/-- A $`C^k` map on the whole plane is in the local class $`W^{k,p}` on every set, for every
 exponent. -/
 theorem _root_.ContDiff.memWkpLoc [CompleteSpace F] (hf : ContDiff ℝ k f) :
     MemWkpLoc p U k f :=
@@ -509,12 +521,12 @@ theorem _root_.ContDiff.memWkpLoc [CompleteSpace F] (hf : ContDiff ℝ k f) :
 
 section WeakDerivChainLe
 
-/-- `WeakDerivChainLe p S T C m f g` bounds the iterated weak derivatives of `f` through order `m`
-by those of `g`: the `Lᵖ(S)` norm of `f` is at most `C` times the `Lᵖ(T)` norm of `g`, and for
-every weak derivative `Df` of `f` on the interior of `S` and every weak derivative `Dg` of `g` on
-the interior of `T`, the pair `Df`, `Dg` satisfies the same through order `m - 1`. Since the
-quantification is over all weak derivatives, the bound holds for every choice of the iterated
-derivatives `D^i f` and `D^i g`, `i ≤ m`. -/
+/-- $`\operatorname{WeakDerivChainLe}(p, S, T, C, m, f, g)` bounds the iterated weak derivatives of
+$`f` through order {lean}`m` by those of $`g`: the $`L^p(S)` norm of $`f` is at most {lean}`C` times
+the $`L^p(T)` norm of $`g`, and for every weak derivative $`Df` of $`f` on the interior of {lean}`S`
+and every weak derivative $`Dg` of $`g` on the interior of {lean}`T`, the pair $`Df`, $`Dg`
+satisfies the same through order $`m - 1`. Since the quantification is over all weak derivatives,
+the bound holds for every choice of the iterated derivatives $`D^i f` and $`D^i g`, $`i \le m`. -/
 def WeakDerivChainLe (p : ENNReal) (S T : Set ℂ) (C : ENNReal) :
     (m : ℕ) → {F : Type*} → [NormedAddCommGroup F] → [NormedSpace ℝ F] → (ℂ → F) → (ℂ → F) →
       Prop
@@ -526,14 +538,14 @@ def WeakDerivChainLe (p : ENNReal) (S T : Set ℂ) (C : ENNReal) :
 
 variable {C : ENNReal} {S T : Set ℂ} {m : ℕ}
 
-/-- At order zero the chain bound is the `Lᵖ` bound. -/
+/-- At order zero the chain bound is the $`L^p` bound. -/
 @[simp]
 theorem weakDerivChainLe_zero_iff :
     WeakDerivChainLe p S T C 0 f g ↔
       eLpNorm f p (volume.restrict S) ≤ C * eLpNorm g p (volume.restrict T) :=
   Iff.rfl
 
-/-- At a successor order the chain bound is the `Lᵖ` bound together with the chain bound for
+/-- At a successor order the chain bound is the $`L^p` bound together with the chain bound for
 every pair of weak derivatives. -/
 theorem weakDerivChainLe_succ_iff :
     WeakDerivChainLe p S T C (m + 1) f g ↔
@@ -542,7 +554,7 @@ theorem weakDerivChainLe_succ_iff :
           HasWeakFDerivOn volume (Opens.interior T) g Dg → WeakDerivChainLe p S T C m Df Dg :=
   Iff.rfl
 
-/-- A chain bound gives the `Lᵖ` bound at order zero. -/
+/-- A chain bound gives the $`L^p` bound at order zero. -/
 theorem WeakDerivChainLe.eLpNorm_le (h : WeakDerivChainLe p S T C m f g) :
     eLpNorm f p (volume.restrict S) ≤ C * eLpNorm g p (volume.restrict T) := by
   cases m with
@@ -557,17 +569,19 @@ theorem WeakDerivChainLe.weakFDeriv (h : WeakDerivChainLe p S T C (m + 1) f g)
 
 end WeakDerivChainLe
 
-/-! ### Classical derivatives of `Cᵏ` representatives -/
+/-! ### Classical derivatives of $`C^k` representatives -/
 
 variable {m : ℕ} {u : ℂ → F}
 
-/-- **The derivative of a `C¹` representative is a weak derivative.** Let `U` agree almost
-everywhere with its interior, as an open set does and as a half-disc `Ω ∩ {0 ≤ im}` does
-(`TauCeti.inter_setOf_im_nonneg_ae_eq_interior`). If `g` is `C¹` on the interior of `U` and
-agrees almost everywhere on `U` with `u ∈ MemWkpLoc p U (k + 1)`, then `fderiv ℝ g` is a weak
-derivative of `u` on the interior of `U` and lies in `MemWkpLoc p U k`. By uniqueness of weak
-derivatives (`TauCeti.HasWeakFDerivOn.ae_eq`), every weak derivative of `u` on the interior of `U`
-agrees with `fderiv ℝ g` almost everywhere on `U`. -/
+/-- *The derivative of a $`C^1` representative is a weak derivative.* Let {lean}`U` agree almost
+everywhere with its interior, as an open set does and as a half-disc
+$`\Omega \cap \{0 \le \operatorname{im}\}` does
+({name}`TauCeti.inter_setOf_im_nonneg_ae_eq_interior`). If {lean}`g` is $`C^1` on the interior of
+{lean}`U` and agrees almost everywhere on {lean}`U` with {lean}`MemWkpLoc p U (k + 1) u`, then
+{lean}`fderiv ℝ g` is a weak derivative of {lean}`u` on the interior of {lean}`U` and lies in
+$`\operatorname{MemWkpLoc}(p, U, k)`. By uniqueness of weak derivatives
+({name}`TauCeti.HasWeakFDerivOn.ae_eq`), every weak derivative of {lean}`u` on the interior of
+{lean}`U` agrees with {lean}`fderiv ℝ g` almost everywhere on {lean}`U`. -/
 theorem MemWkpLoc.hasWeakFDerivOn_fderiv_of_contDiffOn (hu : MemWkpLoc p U (k + 1) u)
     (hU : U =ᵐ[volume] (Opens.interior U : Set ℂ)) (hg : ContDiffOn ℝ 1 g (Opens.interior U))
     (hug : u =ᵐ[volume.restrict U] g) :
@@ -580,11 +594,12 @@ theorem MemWkpLoc.hasWeakFDerivOn_fderiv_of_contDiffOn (hu : MemWkpLoc p U (k + 
   rw [Measure.restrict_congr_set hU]
   exact (hD.congr_ae hug).ae_eq hg'
 
-/-- **Iterated derivatives of a `Cᵏ` representative.** Let `U` agree almost everywhere with its
-interior, as an open set does and as a half-disc `Ω ∩ {0 ≤ im}` does
-(`TauCeti.inter_setOf_im_nonneg_ae_eq_interior`). If `g` is `Cᵏ` on the interior of `U` and agrees
-almost everywhere on `U` with `u ∈ MemWkpLoc p U (k + m)`, then `iteratedFDeriv ℝ k g` lies in
-`MemWkpLoc p U m`. No restriction on `p` is needed. -/
+/-- *Iterated derivatives of a $`C^k` representative.* Let {lean}`U` agree almost everywhere with
+its interior, as an open set does and as a half-disc $`\Omega \cap \{0 \le \operatorname{im}\}` does
+({name}`TauCeti.inter_setOf_im_nonneg_ae_eq_interior`). If {lean}`g` is $`C^k` on the interior of
+{lean}`U` and agrees almost everywhere on {lean}`U` with
+$`u \in \operatorname{MemWkpLoc}(p, U, k + m)`, then {lean}`iteratedFDeriv ℝ k g` lies in
+$`\operatorname{MemWkpLoc}(p, U, m)`. No restriction on {lean}`p` is needed. -/
 theorem MemWkpLoc.iteratedFDeriv_of_contDiffOn (hu : MemWkpLoc p U (k + m) u)
     (hU : U =ᵐ[volume] (Opens.interior U : Set ℂ)) (hg : ContDiffOn ℝ k g (Opens.interior U))
     (hug : u =ᵐ[volume.restrict U] g) :

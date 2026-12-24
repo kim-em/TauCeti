@@ -27,17 +27,18 @@ space $`H^s(A)` of the circle is an algebra under the pointwise product
 $`A` is commutative: an element of $`H^s(A)` is invertible in $`H^s(A)` as soon as its continuous
 representative takes invertible values everywhere. For $`A = \mathbb{C}` this says that
 $`1 / u \in H^s` for every nowhere-vanishing $`u \in H^s`; that is, the holomorphic map
-$`z \mapsto 1 / z` on $`\mathbb{C} \setminus \{0\}` acts on the elements of $`H^s` with values in $`\mathbb{C} \setminus \{0\}`, and the
-resolvents $`(z - u)^{-1}` exist in $`H^s` for every $`z` off the range of $`u`.
+$`z \mapsto 1 / z` on $`\mathbb{C} \setminus \{0\}` acts on the elements of $`H^s` with values in
+$`\mathbb{C} \setminus \{0\}`, and the resolvents $`(z - u)^{-1}` exist in $`H^s` for every $`z` off
+the range of $`u`.
 
 The proof is Gelfand's. The multiplication operators $`b \mapsto a \cdot b` form a closed subalgebra
 of the bounded operators on $`H^s(A)`, isomorphic to $`H^s(A)`; it is a Banach algebra, commutative
 when $`A` is. A non-invertible element of $`H^s(A)` is therefore annihilated by an algebra
 homomorphism $`\varphi : H^s(A) \to \mathbb{C}`. Such a $`\varphi` is continuous, and it is
-determined by the value $`w = \varphi(e^{i\theta})` together with its restriction to the constant functions; the
-polynomial growth $`\|e^{in\theta}\| = (1 + |n|)^s` of the monomials in $`H^s` forces $`|w| = 1`, so
-$`\varphi` is evaluation at the point $`x` of the circle with $`e^{ix} = w`, followed by an algebra
-homomorphism $`A \to \mathbb{C}`.
+determined by the value $`w = \varphi(e^{i\theta})` together with its restriction to the constant
+functions; the polynomial growth $`\|e^{in\theta}\| = (1 + |n|)^s` of the monomials in $`H^s` forces
+$`|w| = 1`, so $`\varphi` is evaluation at the point $`x` of the circle with $`e^{ix} = w`, followed
+by an algebra homomorphism $`A \to \mathbb{C}`.
 
 ## Main statements
 
@@ -50,7 +51,8 @@ homomorphism $`A \to \mathbb{C}`.
   says that $`\varphi` is evaluation at $`x`.
 * {forward}`TauCeti.CircleSobolev.isUnit_iff_forall_isUnit` (*Wiener's lemma*): for commutative
   $`A`, $`a` is a unit of $`H^s(A)` if and only if $`a(x)` is a unit of $`A` for every $`x`.
-  Equivalently, {name}`toContinuousMap` is a local homomorphism $`H^s(A) \to C(\operatorname{AddCircle}(T), A)`
+  Equivalently, {name}`TauCeti.CircleSobolev.toContinuousMap` is a local homomorphism
+  $`H^s(A) \to C(\operatorname{AddCircle}(T), A)`
   ({forward}`TauCeti.CircleSobolev.isLocalHom_toContinuousMapAlgHom`), so it commutes with
   {name}`Ring.inverse` ({forward}`TauCeti.CircleSobolev.toContinuousMap_ringInverse`).
 * {forward}`TauCeti.CircleSobolev.spectrum_toContinuousMap`: for commutative $`A`, $`a` and its
@@ -158,8 +160,8 @@ private theorem algHom_single_one_ne_zero (φ : CircleSobolev s A →ₐ[ℂ] �
   right_ne_zero_of_mul_eq_one (M₀ := ℂ) (a := φ (single (-1) 1)) <| by
     rw [← map_mul, single_mul_single, neg_add_cancel, mul_one, ← one_def, map_one]
 
-/-- The value of an algebra homomorphism $`H^s(A) \to \mathbb{C}` on the monomial $`e^{in\theta}` is the
-{lean}`n`-th power of its value on $`e^{i\theta}`. -/
+/-- The value of an algebra homomorphism $`H^s(A) \to \mathbb{C}` on the monomial $`e^{in\theta}` is
+the {lean}`n`-th power of its value on $`e^{i\theta}`. -/
 private theorem algHom_single_one (φ : CircleSobolev s A →ₐ[ℂ] ℂ) (n : ℤ) :
     φ (single n 1) = φ (single 1 1) ^ n := by
   have hne := algHom_single_one_ne_zero φ
@@ -172,8 +174,8 @@ private theorem algHom_single_one (φ : CircleSobolev s A →ₐ[ℂ] ℂ) (n : 
     rw [zpow_sub_one₀ hne, ← h, mul_inv_cancel_right₀ hne]
 
 /-- An algebra homomorphism $`\varphi : H^s(A) \to \mathbb{C}` takes a value of modulus one on
-$`e^{i\theta}`: {lean}`φ` is bounded, while the norms $`\|e^{in\theta}\| = (1 + |n|)^s` of the monomials grow
-only polynomially in $`n \in \mathbb{Z}`. -/
+$`e^{i\theta}`: {lean}`φ` is bounded, while the norms $`\|e^{in\theta}\| = (1 + |n|)^s` of the
+monomials grow only polynomially in $`n \in \mathbb{Z}`. -/
 private theorem norm_algHom_single_one (φ : CircleSobolev s A →ₐ[ℂ] ℂ) :
     ‖φ (single 1 1)‖ = 1 := by
   set w := φ (single 1 1)

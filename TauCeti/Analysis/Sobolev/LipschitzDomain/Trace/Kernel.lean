@@ -8,45 +8,52 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.PartitionOfUnity
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Basic
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions of zero trace on a Lipschitz domain
 
-Let `Ω ⊆ ℝ × E` be open and `1 ≤ p < ∞`. Functions in `W^{1,p}_0(Ω)` have zero local trace in
-every Lipschitz boundary chart (`TauCeti.W1p.lipschitzChartTrace_eq_zero_of_mem_w1p0Submodule`).
-This file proves the converse: zero local traces in the charts of a partition of unity force zero
-boundary values.
+Let $`\Omega \subseteq \mathbb{R} \times E` be open and $`1 \le p < \infty`. Functions in
+$`W^{1,p}_0(\Omega)` have zero local trace in every Lipschitz boundary chart
+({name}`TauCeti.W1p.lipschitzChartTrace_eq_zero_of_mem_w1p0Submodule`). This file proves the
+converse: zero local traces in the charts of a partition of unity force zero boundary values.
 
-The key step is local. If the trace of `u ∈ W^{1,p}(Ω)` through one chart, localized by a cutoff
-`ψ`, vanishes, then `ψ u ∈ W^{1,p}_0(Ω)`. In chart coordinates the localized function lies above a
-Lipschitz graph and has zero graph trace, so it lies in `W^{1,p}_0` of the epigraph
-(`TauCeti.W1p.mem_w1p0Submodule_iff_normalEpigraphTrace_eq_zero`). Undoing the chart localization
-(`TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_of_lipschitzChartLocalizeL_mem`, with the
-frontiers as boundary parts) carries it back to `W^{1,p}_0(Ω)`, because `Ω` and the epigraph agree
-inside the cylinder. Writing `u = ψ₀ u + ∑ ψᵢ u` with `ψ₀`
-compactly supported in `Ω` then gives `u ∈ W^{1,p}_0(Ω)` whenever every chart trace vanishes.
+The key step is local. If the trace of $`u \in W^{1,p}(\Omega)` through one chart, localized by a
+cutoff $`\psi`, vanishes, then $`\psi u \in W^{1,p}_0(\Omega)`. In chart coordinates the localized
+function lies above a Lipschitz graph and has zero graph trace, so it lies in $`W^{1,p}_0` of the
+epigraph ({name}`TauCeti.W1p.mem_w1p0Submodule_iff_normalEpigraphTrace_eq_zero`). Undoing the chart
+localization
+({name}`TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_of_lipschitzChartLocalizeL_mem`, with
+the frontiers as boundary parts) carries it back to $`W^{1,p}_0(\Omega)`, because $`\Omega` and the
+epigraph agree inside the cylinder. Writing $`u = \psi_0 u + \sum \psi_i u` with $`\psi_0` compactly
+supported in $`\Omega` then gives $`u \in W^{1,p}_0(\Omega)` whenever every chart trace vanishes.
 
 Every bounded Lipschitz domain carries such a partition of unity
-(`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`). Hence on a bounded Lipschitz
-domain, `W^{1,p}_0(Ω)` is the common kernel of finitely many local chart traces
-`W^{1,p}(Ω) → Lᵖ(E)`. These traces are measured by tangential Lebesgue measure in each chart; no
-surface measure on `frontier Ω` is involved. `TauCeti.W1p.ker_frontierTrace` deduces that
-`W^{1,p}_0(Ω)` is the kernel of the trace into `Lᵖ` of surface measure on the frontier.
+({name}`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`). Hence on a bounded Lipschitz
+domain, $`W^{1,p}_0(\Omega)` is the common kernel of finitely many local chart traces
+$`W^{1,p}(\Omega) \to L^p(E)`. These traces are measured by tangential Lebesgue measure in each
+chart; no surface measure on $`\operatorname{frontier}(\Omega)` is involved.
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Frontier")}`TauCeti.W1p.ker_frontierTrace`
+deduces that $`W^{1,p}_0(\Omega)` is the kernel of the trace into $`L^p` of surface measure on the
+frontier.
 
 ## Main declarations
 
-* `TauCeti.W1p.contDiffSMul_mem_w1p0Submodule_of_lipschitzChartTrace_eq_zero`: a cutoff product
-  with zero local chart trace lies in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.mem_w1p0Submodule_iff_forall_lipschitzChartTrace_eq_zero` and
-  `TauCeti.W1p.iInf_ker_lipschitzChartTrace`: for the charts of a partition of unity,
-  `W^{1,p}_0(Ω)` is the common kernel of the local traces.
-* `TauCeti.W1p.exists_iInf_ker_lipschitzChartTrace_eq_of_isLipschitzDomainWith`: on a bounded
-  Lipschitz domain, `W^{1,p}_0(Ω)` is the common kernel of finitely many local chart traces.
+* {forward}`TauCeti.W1p.contDiffSMul_mem_w1p0Submodule_of_lipschitzChartTrace_eq_zero`: a cutoff
+  product with zero local chart trace lies in $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_iff_forall_lipschitzChartTrace_eq_zero` and
+  {forward}`TauCeti.W1p.iInf_ker_lipschitzChartTrace`: for the charts of a partition of unity,
+  $`W^{1,p}_0(\Omega)` is the common kernel of the local traces.
+* {forward}`TauCeti.W1p.exists_iInf_ker_lipschitzChartTrace_eq_of_isLipschitzDomainWith`: on a
+  bounded Lipschitz domain, $`W^{1,p}_0(\Omega)` is the common kernel of finitely many local chart
+  traces.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 2.
-* J. Nečas, *Direct Methods in the Theory of Elliptic Equations*, Chapter 2
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 2.
+* J. Nečas, _Direct Methods in the Theory of Elliptic Equations_, Chapter 2
   (traces on Lipschitz domains by local flattening).
 -/
 
@@ -68,9 +75,9 @@ section Chart
 variable {L : ℝ≥0} {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
   {ψ : WithLp 2 (ℝ × E) → ℝ} {M : ℝ}
 
-/-- **Zero local trace gives zero boundary values.** Let `1 ≤ p < ∞`. If the trace of
-`u ∈ W^{1,p}(Ω)` through a Lipschitz boundary chart, localized by the cutoff `ψ`, vanishes, then
-`ψ u ∈ W^{1,p}_0(Ω)`. -/
+/-- *Zero local trace gives zero boundary values.* Let $`1 \le p < \infty`. If the trace of
+$`u \in W^{1,p}(\Omega)` through a Lipschitz boundary chart, localized by the cutoff {lean}`ψ`,
+vanishes, then $`\psi u \in W^{1,p}_0(\Omega)`. -/
 theorem W1p.contDiffSMul_mem_w1p0Submodule_of_lipschitzChartTrace_eq_zero (hp : p ≠ (∞ : ℝ≥0∞))
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -97,10 +104,11 @@ variable {ι : Type*} [Fintype ι] {L : ι → ℝ≥0} {e : ι → WithLp 2 (�
   {φ : ι → E → ℝ} {a b : ι → ℝ} {ψ₀ : WithLp 2 (ℝ × E) → ℝ}
   {ψ : ι → WithLp 2 (ℝ × E) → ℝ} {M : ι → ℝ}
 
-/-- **The functions of zero trace on a chart-covered domain are those of `W^{1,p}_0`.** Let
-`1 ≤ p < ∞`, let `ψ₀` be a smooth cutoff compactly supported in `Ω`, and let each `ψ i` be
-supported in the cylinder of a Lipschitz boundary chart, with `ψ₀ + ∑ i, ψ i = 1` on `Ω`. Then
-`u ∈ W^{1,p}(Ω)` lies in `W^{1,p}_0(Ω)` if and only if all of its local chart traces vanish. -/
+/-- *The functions of zero trace on a chart-covered domain are those of $`W^{1,p}_0`.* Let
+$`1 \le p < \infty`, let {lean}`ψ₀` be a smooth cutoff compactly supported in {lean}`Ω`, and let
+each $`\psi i` be supported in the cylinder of a Lipschitz boundary chart, with
+{lean}`ψ₀ + ∑ i, ψ i = 1` on {lean}`Ω`. Then $`u \in W^{1,p}(\Omega)` lies in $`W^{1,p}_0(\Omega)`
+if and only if all of its local chart traces vanish. -/
 theorem W1p.mem_w1p0Submodule_iff_forall_lipschitzChartTrace_eq_zero (hp : p ≠ (∞ : ℝ≥0∞))
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (L i) (e i) (φ i) (a i) (b i))
     (hψ₀ : ContDiff ℝ ∞ ψ₀) (hψ₀c : HasCompactSupport ψ₀) (hψ₀Ω : tsupport ψ₀ ⊆ Ω)
@@ -135,9 +143,10 @@ theorem W1p.mem_w1p0Submodule_iff_forall_lipschitzChartTrace_eq_zero (hp : p ≠
       W1p.contDiffSMul_mem_w1p0Submodule_of_lipschitzChartTrace_eq_zero hp (h i) (hψ i) (hM i)
         (hψM i) (hgM i) (hs i) (hu i))
 
-/-- **The common kernel of the local traces is `W^{1,p}_0`.** For `1 ≤ p < ∞` and the charts of
-a partition of unity as in `TauCeti.W1p.mem_w1p0Submodule_iff_forall_lipschitzChartTrace_eq_zero`,
-the local traces `W^{1,p}(Ω) → Lᵖ(E)` vanish simultaneously exactly on `W^{1,p}_0(Ω)`. -/
+/-- *The common kernel of the local traces is $`W^{1,p}_0`.* For $`1 \le p < \infty` and the charts
+of a partition of unity as in
+{name}`TauCeti.W1p.mem_w1p0Submodule_iff_forall_lipschitzChartTrace_eq_zero`, the local traces
+$`W^{1,p}(\Omega) \to L^p(E)` vanish simultaneously exactly on $`W^{1,p}_0(\Omega)`. -/
 theorem W1p.iInf_ker_lipschitzChartTrace (hp : p ≠ (∞ : ℝ≥0∞))
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (L i) (e i) (φ i) (a i) (b i))
     (hψ₀ : ContDiff ℝ ∞ ψ₀) (hψ₀c : HasCompactSupport ψ₀) (hψ₀Ω : tsupport ψ₀ ⊆ Ω)
@@ -156,9 +165,9 @@ theorem W1p.iInf_ker_lipschitzChartTrace (hp : p ≠ (∞ : ℝ≥0∞))
 
 end Partition
 
-/-- **Zero trace on a bounded Lipschitz domain.** A bounded Lipschitz domain has finitely many
-boundary charts with cutoffs such that, for every `1 ≤ p < ∞`, the local traces
-`W^{1,p}(Ω) → Lᵖ(E)` vanish simultaneously exactly on `W^{1,p}_0(Ω)`. -/
+/-- *Zero trace on a bounded Lipschitz domain.* A bounded Lipschitz domain has finitely many
+boundary charts with cutoffs such that, for every $`1 \le p < \infty`, the local traces
+$`W^{1,p}(\Omega) \to L^p(E)` vanish simultaneously exactly on $`W^{1,p}_0(\Omega)`. -/
 theorem W1p.exists_iInf_ker_lipschitzChartTrace_eq_of_isLipschitzDomainWith {L : ℝ≥0}
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : Bornology.IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :

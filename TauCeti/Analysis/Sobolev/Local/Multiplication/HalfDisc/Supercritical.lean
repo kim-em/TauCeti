@@ -10,35 +10,41 @@ import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Supercritical
 import TauCeti.Analysis.Sobolev.Local.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of local Sobolev maps on half-discs for `kp > 2`, including `p ≤ 2`
+# Products of local Sobolev maps on half-discs for $`kp > 2`, including $`p \le 2`
 
-Let `1 < p` and `k p > 2`, and let `B : F × G → H` be continuous bilinear with `F` and `G`
-finite-dimensional. If `f` and `g` are in `W^{k,p}_loc` on the relatively open set
-`Ω ∩ {0 ≤ im}` of the closed upper half-plane, then so is `B(f, g)`. This carries
-`TauCeti.MemWkpLoc.bilin_of_two_lt_mul` from open planar domains to half-discs; for `p > 2` it is
-`TauCeti.MemWkpLoc.bilin_succ_halfPlane` at `q = p`.
+Let $`1 < p` and $`k p > 2`, and let $`B : F \times G \to H` be continuous bilinear with $`F` and
+$`G` finite-dimensional. If $`f` and $`g` are in $`W^{k,p}_{\mathrm{loc}}` on the relatively open
+set $`\Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane, then so is
+$`B(f, g)`. This carries {name}`TauCeti.MemWkpLoc.bilin_of_two_lt_mul` from open planar domains to
+half-discs; for $`p > 2` it is
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Higher")}`TauCeti.MemWkpLoc.bilin_succ_halfPlane`
+at $`q = p`.
 
-This is the diagonal case of a statement with three orders, as in the interior. Near a point of
-the real axis both factors are extended across the axis by the higher reflections of their own
-orders `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball`, the interior theorem
-is applied on a disc centred on the axis, and the result is restricted back, since the reflection
-agrees with the map on `{0 ≤ im}`. Near a point off the axis the interior theorem applies
-directly. `TauCeti.inter_setOf_im_nonneg_induction` glues the two cases.
+This is the diagonal case of a statement with three orders, as in the interior. Near a point of the
+real axis both factors are extended across the axis by the higher reflections of their own orders
+{name}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball`, the interior theorem is
+applied on a disc centred on the axis, and the result is restricted back, since the reflection
+agrees with the map on $`\{0 \le \operatorname{im}\}`. Near a point off the axis the interior
+theorem applies directly. {name}`TauCeti.inter_setOf_im_nonneg_induction` glues the two cases.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul_halfPlane`: `B(f, g) ∈ W^{c,p}_loc` on half-discs
-  for `f ∈ W^{a,p}_loc`, `g ∈ W^{b,p}_loc` and `(a + b - c) p > 2`.
-* `TauCeti.MemWkpLoc.bilin_of_two_lt_mul_halfPlane`: the algebra property of `W^{k,p}_loc` on
-  half-discs for `kp > 2`.
-* `TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane` and
-  `TauCeti.MemWkpLoc.compL_of_two_lt_mul_halfPlane`: the field and composition forms.
+* {forward}`TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul_halfPlane`:
+  $`B(f, g) \in W^{c,p}_{\mathrm{loc}}` on half-discs for $`f \in W^{a,p}_{\mathrm{loc}}`,
+  $`g \in W^{b,p}_{\mathrm{loc}}` and $`(a + b - c) p > 2`.
+* {forward}`TauCeti.MemWkpLoc.bilin_of_two_lt_mul_halfPlane`: the algebra property of
+  $`W^{k,p}_{\mathrm{loc}}` on half-discs for $`kp > 2`.
+* {forward}`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane` and
+  {forward}`TauCeti.MemWkpLoc.compL_of_two_lt_mul_halfPlane`: the field and composition forms.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -54,10 +60,13 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   {Ω : Opens ℂ}
 
-/-- **Products on half-discs with three orders.** Let `1 < p`, let
-`f ∈ W^{a,p}_loc(Ω ∩ {0 ≤ im}, F)` and `g ∈ W^{b,p}_loc(Ω ∩ {0 ≤ im}, G)`, and let `c ≤ a`,
-`c ≤ b` with `(a + b - c) p > 2`. Then `B(f, g)` is in `W^{c,p}_loc(Ω ∩ {0 ≤ im}, H)`, with bounds
-up to the real axis. Near the axis `f` and `g` are reflected with their own orders `a` and `b`. -/
+/-- *Products on half-discs with three orders.* Let $`1 < p`, let
+$`f \in W^{a,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}, F)` and
+$`g \in W^{b,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}, G)`, and let $`c \le a`,
+$`c \le b` with $`(a + b - c) p > 2`. Then $`B(f, g)` is in
+$`W^{c,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}, H)`, with bounds up to the real
+axis. Near the axis {lean}`f` and {lean}`g` are reflected with their own orders {lean}`a` and
+{lean}`b`. -/
 theorem MemWkpLoc.bilin_of_two_lt_add_sub_mul_halfPlane [CompleteSpace H]
     (B : F →L[ℝ] G →L[ℝ] H) {p : ℝ≥0} (hp : 1 < p) {a b c : ℕ} {f : ℂ → F} {g : ℂ → G}
     (hf : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) a f)
@@ -78,10 +87,11 @@ theorem MemWkpLoc.bilin_of_two_lt_add_sub_mul_halfPlane [CompleteSpace H]
         (hg.mono (inter_subset_inter_left _ hΩ))) hca hcb habc)
     (fun z hz => by simp [planarReflection_of_nonneg _ _ hz.2]) inter_subset_left
 
-/-- **The algebra property on half-discs for `kp > 2`.** Let `1 < p` and `k p > 2`. For
-`f ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}, F)` and `g ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}, G)`, the product `B(f, g)`
-is in `W^{k,p}_loc(Ω ∩ {0 ≤ im}, H)`, with bounds up to the real axis. This includes `p ≤ 2` for
-`k ≥ 2`. -/
+/-- *The algebra property on half-discs for $`kp > 2`.* Let $`1 < p` and $`k p > 2`. For
+$`f \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}, F)` and
+$`g \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}, G)`, the product $`B(f, g)`
+is in $`W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}, H)`, with bounds up to the
+real axis. This includes $`p \le 2` for $`k \ge 2`. -/
 theorem MemWkpLoc.bilin_of_two_lt_mul_halfPlane [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H)
     {p : ℝ≥0} (hp : 1 < p) {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {f : ℂ → F} {g : ℂ → G}
     (hf : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k f)
@@ -89,9 +99,11 @@ theorem MemWkpLoc.bilin_of_two_lt_mul_halfPlane [CompleteSpace H] (B : F →L[�
     MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k (fun z => B (f z) (g z)) :=
   hf.bilin_of_two_lt_add_sub_mul_halfPlane B hp hg le_rfl le_rfl (by rwa [Nat.add_sub_cancel])
 
-/-- **Coefficient fields on half-discs for `kp > 2`.** Let `1 < p` and `k p > 2`. A coefficient
-field `A ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] G)` applied to `u ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}; F)`
-gives `z ↦ A z (u z) ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}; G)`. -/
+/-- *Coefficient fields on half-discs for $`kp > 2`.* Let $`1 < p` and $`k p > 2`. A coefficient
+field $`A \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with values in
+continuous $`\mathbb{R}`-linear maps from $`F` to $`G` applied to
+$`u \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}; F)` gives
+$`z \mapsto A(z)(u(z)) \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}; G)`. -/
 theorem MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {A : ℂ → F →L[ℝ] G} {u : ℂ → F}
     (hA : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k A)
@@ -99,10 +111,13 @@ theorem MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane {p : ℝ≥0} (hp : 1 < p) {
     MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k (fun z => A z (u z)) :=
   hA.bilin_of_two_lt_mul_halfPlane (ContinuousLinearMap.id ℝ (F →L[ℝ] G)) hp hkp hu
 
-/-- **Composition of fields of linear maps on half-discs for `kp > 2`.** Let `1 < p` and
-`k p > 2`. If `A ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}; G →L[ℝ] H)` and
-`C ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] G)`, then
-`z ↦ A z ∘L C z ∈ W^{k,p}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] H)`. -/
+/-- *Composition of fields of linear maps on half-discs for $`kp > 2`.* Let $`1 < p` and $`k p > 2`.
+If $`A \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with values in
+continuous $`\mathbb{R}`-linear maps from $`G` to $`H` and
+$`C \in W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with values in continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G`, then the composition $`z \mapsto A(z) \circ C(z)` of
+continuous linear maps lies in $`W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`
+with values in continuous $`\mathbb{R}`-linear maps from $`F` to $`H`. -/
 theorem MemWkpLoc.compL_of_two_lt_mul_halfPlane [FiniteDimensional ℝ H] {p : ℝ≥0} (hp : 1 < p)
     {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {A : ℂ → G →L[ℝ] H} {C : ℂ → F →L[ℝ] G}
     (hA : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k A)

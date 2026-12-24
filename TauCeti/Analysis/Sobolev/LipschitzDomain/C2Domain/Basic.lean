@@ -12,43 +12,54 @@ public import Mathlib.Analysis.InnerProductSpace.ProdL2
 import TauCeti.Analysis.Calculus.Gradient.Prod
 import TauCeti.Analysis.InnerProductSpace.Graph.OuterUnitNormal
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Ball.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Domains with `C²` boundary and their outer unit normal
+# Domains with $`C^2` boundary and their outer unit normal
 
-A set `Ω ⊆ ℝ × E` is a **`C²` domain** (`Set.IsC2Domain`) if it is open and at every frontier
-point `x` there are rigid coordinates `e` with `e x = 0` in which, inside a normal cylinder, `Ω` is
-the region `{z | φ z.snd < z.fst}` above the graph of a `C²` function `φ` that vanishes with its
-derivative at the origin. This is the class of boundaries on which classical potential theory is
-done: the layer potentials, their jump relations and the second-kind boundary integral equations
-of the Laplace equation (Kress, §2.5 and Chapter 6). Such a domain is a Lipschitz domain with every
-positive constant (`Set.IsC2Domain.isLipschitzDomainWith`).
+A set $`\Omega \subseteq \mathbb{R} \times E` is a *$`C^2` domain* ({forward}`Set.IsC2Domain`) if it
+is open and at every frontier point $`x` there are rigid coordinates $`e` with $`e(x) = 0` in which,
+inside a normal cylinder, $`\Omega` is the region
+$`\{ z \mid \varphi(\operatorname{snd}(z)) < \operatorname{fst}(z) \}` above the graph of a $`C^2`
+function $`\varphi` that vanishes with its derivative at the origin. This is the class of boundaries
+on which classical potential theory is done: the layer potentials, their jump relations and the
+second-kind boundary integral equations of the Laplace equation (Kress, §2.5 and Chapter 6). Such a
+domain is a Lipschitz domain with every positive constant
+({forward}`Set.IsC2Domain.isLipschitzDomainWith`).
 
-At every boundary point a `C²` domain has exactly one outer unit normal, and the outer unit normal
-is continuous on the boundary (`Set.IsC2Domain.isOuterUnitNormalAt`). This only needs the boundary
-charts to be `C¹`. In a chart `e` with graph `φ`, the outer unit normal at a boundary point `y` is
+At every boundary point a $`C^2` domain has exactly one outer unit normal, and the outer unit normal
+is continuous on the boundary ({forward}`Set.IsC2Domain.isOuterUnitNormalAt`). This only needs the
+boundary charts to be $`C^1`. In a chart $`e` with graph $`\varphi`, the outer unit normal at a
+boundary point $`y` is
 
-`ν(y) = e⁻¹ ((-1, ∇φ(w)) / √(1 + ‖∇φ(w)‖²))`, `w = (e y).snd`,
+$`\nu(y) = e^{-1}\left(\frac{(-1, \nabla\varphi(w))}{\sqrt{1 + \|\nabla\varphi(w)\|^2}}\right)`,
+$`w = \operatorname{snd}(e(y))`,
 
-(`TauCeti.isOuterUnitNormalAt_iff_of_symm_mem_iff`), the graph case of
-`TauCeti.isOuterUnitNormalAt_iff_of_inter_eq`. Balls are `C²` domains (`TauCeti.isC2Domain_ball`)
-whose outer unit normal is radial (`TauCeti.outerUnitNormal_ball`).
+({forward}`TauCeti.isOuterUnitNormalAt_iff_of_symm_mem_iff`), the graph case of
+{name}`TauCeti.isOuterUnitNormalAt_iff_of_inter_eq`. Balls are $`C^2` domains
+({forward}`TauCeti.isC2Domain_ball`) whose outer unit normal is radial
+({forward}`TauCeti.outerUnitNormal_ball`).
 
 ## Main declarations
 
-* `Set.IsC2Domain`: open sets with `C²` boundary charts.
-* `Set.IsC2Domain.isLipschitzDomainWith`: `C²` domains are Lipschitz domains.
-* `TauCeti.isOuterUnitNormalAt_iff_of_symm_mem_iff`: the outer unit normal in a `C¹` boundary chart.
-* `TauCeti.continuousOn_outerUnitNormal_of_symm_mem_iff`: it is continuous inside the chart.
-* `Set.IsC2Domain.isOuterUnitNormalAt`: existence, uniqueness and continuity of the outer unit
-  normal of a `C²` domain, also available one fact at a time
-  (`Set.IsC2Domain.isOuterUnitNormalAt_outerUnitNormal`,
-  `Set.IsC2Domain.eq_outerUnitNormal_of_isOuterUnitNormalAt`,
-  `Set.IsC2Domain.norm_outerUnitNormal`, `Set.IsC2Domain.continuousOn_outerUnitNormal`).
+* {forward}`Set.IsC2Domain`: open sets with $`C^2` boundary charts.
+* {forward}`Set.IsC2Domain.isLipschitzDomainWith`: $`C^2` domains are Lipschitz domains.
+* {forward}`TauCeti.isOuterUnitNormalAt_iff_of_symm_mem_iff`: the outer unit normal in a $`C^1`
+  boundary chart.
+* {forward}`TauCeti.continuousOn_outerUnitNormal_of_symm_mem_iff`: it is continuous inside the
+  chart.
+* {forward}`Set.IsC2Domain.isOuterUnitNormalAt`: existence, uniqueness and continuity of the outer
+  unit normal of a $`C^2` domain, also available one fact at a time
+  ({forward}`Set.IsC2Domain.isOuterUnitNormalAt_outerUnitNormal`,
+  {forward}`Set.IsC2Domain.eq_outerUnitNormal_of_isOuterUnitNormalAt`,
+  {forward}`Set.IsC2Domain.norm_outerUnitNormal`,
+  {forward}`Set.IsC2Domain.continuousOn_outerUnitNormal`).
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, §2.5 (domains of class `C²` and
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, §2.5 (domains of class $`C^2` and
   their normal).
 -/
 
@@ -63,16 +74,19 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Set
 
-/-- A set `Ω ⊆ ℝ × E` is a **`C²` domain** if it is open and at every frontier point `x` there are
-rigid coordinates `e` with `e x = 0` and a `C²` function `φ` with `φ 0 = 0` and `Dφ(0) = 0` such
-that, inside the normal cylinder of radii `a` and `b`, `Ω` is the region `{z | φ z.snd < z.fst}`
-above the graph of `φ` (Kress, §2.5). -/
+/-- A set $`\Omega \subseteq \mathbb{R} \times E` is a *$`C^2` domain* if it is open and at every
+frontier point $`x` there are rigid coordinates $`e` with $`e(x) = 0` and a $`C^2` function
+$`\varphi` with $`\varphi 0 = 0` and $`D\varphi(0) = 0` such that, inside the normal cylinder of
+radii $`a` and $`b`, {lean}`Ω` is the region
+$`\{ z \mid \varphi(\operatorname{snd}(z)) < \operatorname{fst}(z) \}` above the graph of $`\varphi`
+(Kress, §2.5). -/
 def IsC2Domain (Ω : Set (WithLp 2 (ℝ × E))) : Prop :=
   IsOpen Ω ∧ ∀ x ∈ frontier Ω, ∃ (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ)
     (a b : ℝ), e x = 0 ∧ 0 < a ∧ 0 < b ∧ φ 0 = 0 ∧ ContDiff ℝ 2 φ ∧ fderiv ℝ φ 0 = 0 ∧
       ∀ z ∈ TauCeti.normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)
 
-/-- Unfolding `Set.IsC2Domain`: openness and a `C²` boundary chart at every frontier point. -/
+/-- Unfolding {name}`Set.IsC2Domain`: openness and a $`C^2` boundary chart at every frontier point.
+-/
 theorem isC2Domain_iff {Ω : Set (WithLp 2 (ℝ × E))} :
     Ω.IsC2Domain ↔ IsOpen Ω ∧ ∀ x ∈ frontier Ω,
       ∃ (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ) (a b : ℝ),
@@ -80,12 +94,12 @@ theorem isC2Domain_iff {Ω : Set (WithLp 2 (ℝ × E))} :
           ∀ z ∈ TauCeti.normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst) :=
   Iff.rfl
 
-/-- A `C²` domain is open. -/
+/-- A $`C^2` domain is open. -/
 theorem IsC2Domain.isOpen {Ω : Set (WithLp 2 (ℝ × E))} (hΩ : Ω.IsC2Domain) : IsOpen Ω :=
   hΩ.1
 
-/-- **`C²` domains are Lipschitz domains**, with every positive constant: near the centre of each
-chart the graph is Lipschitz with any constant above `‖Dφ(0)‖ = 0`. -/
+/-- *$`C^2` domains are Lipschitz domains*, with every positive constant: near the centre of each
+chart the graph is Lipschitz with any constant above $`\|D\varphi(0)\| = 0`. -/
 theorem IsC2Domain.isLipschitzDomainWith {Ω : Set (WithLp 2 (ℝ × E))} (hΩ : Ω.IsC2Domain)
     {L : ℝ≥0} (hL : 0 < L) : Ω.IsLipschitzDomainWith L := by
   refine TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero hΩ.1 hL fun x hx ↦ ?_
@@ -96,15 +110,15 @@ end Set
 
 namespace TauCeti
 
-/-! ### The outer unit normal in a `C¹` boundary chart -/
+/-! ### The outer unit normal in a $`C^1` boundary chart -/
 
 section Chart
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {Ω : Set F} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
 
-/-- In the coordinates of a chart, `Ω` is a graph patch on the normal cylinder, with `ν = (1, 0)`
-and `γ z = φ z.snd`. -/
+/-- In the coordinates of a chart, {lean}`Ω` is a graph patch on the normal cylinder, with
+$`\nu = (1, 0)` and $`\gamma(z) = \varphi(\operatorname{snd}(z))`. -/
 private theorem inter_eq_of_symm_mem_iff
     (hΩ : ∀ z ∈ normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)) :
     normalCylinder a b ∩ e.symm ⁻¹' Ω = normalCylinder a b ∩
@@ -117,20 +131,23 @@ private theorem inter_eq_of_symm_mem_iff
   simp
 
 omit [InnerProductSpace ℝ E] in
-/-- The direction `(1, 0)` of the graph patch of a chart is nonzero. -/
+/-- The direction $`(1, 0)` of the graph patch of a chart is nonzero. -/
 private theorem toLp_one_zero_ne_zero : WithLp.toLp 2 ((1 : ℝ), (0 : E)) ≠ 0 := fun h ↦ by
   simpa using congrArg WithLp.fst h
 
-/-- The graph function `z ↦ φ z.snd` of a chart is invariant along `(1, 0)`. -/
+/-- The graph function $`z \mapsto \varphi(\operatorname{snd}(z))` of a chart is invariant along
+$`(1, 0)`. -/
 private theorem comp_snd_add_smul (z : WithLp 2 (ℝ × E)) (t : ℝ) :
     φ (z + t • WithLp.toLp 2 ((1 : ℝ), (0 : E))).snd = φ z.snd := by
   simp
 
 variable [CompleteSpace E]
 
-/-- **The outer unit normal in chart coordinates**: at a frontier point `z` of `e.symm ⁻¹' Ω` in
-the cylinder, it is `(-1, ∇φ(z.snd)) / √(1 + ‖∇φ(z.snd)‖²)`. This is the graph patch case of
-`TauCeti.isOuterUnitNormalAt_iff_of_inter_eq`, with `ν = (1, 0)` and `γ z = φ z.snd`. -/
+/-- *The outer unit normal in chart coordinates*: at a frontier point {lean}`z` of
+{lean}`e.symm ⁻¹' Ω` in the cylinder, it is
+$`\frac{(-1, \nabla\varphi(\operatorname{snd}(z)))}{\sqrt{1 + \|\nabla\varphi(\operatorname{snd}(z))\|^2}}`.
+This is the graph patch case of {name}`TauCeti.isOuterUnitNormalAt_iff_of_inter_eq`, with
+$`\nu = (1, 0)` and $`\gamma(z) = \varphi(\operatorname{snd}(z))`. -/
 private theorem isOuterUnitNormalAt_symm_preimage_iff (hφ : Continuous φ)
     (hΩ : ∀ z ∈ normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)) {z : WithLp 2 (ℝ × E)}
     (hz : z ∈ normalCylinder a b) (hzΩ : z ∈ frontier (e.symm ⁻¹' Ω))
@@ -147,10 +164,12 @@ private theorem isOuterUnitNormalAt_symm_preimage_iff (hφ : Continuous φ)
     (hφz.comp _ (WithLp.sndL 2 ℝ ℝ E).differentiableAt), hgrad]
   simp [WithLp.prod_norm_eq_of_L2]
 
-/-- **The outer unit normal in a `C¹` boundary chart.** Let `e` be rigid coordinates in which,
-inside the normal cylinder of radii `a` and `b`, `Ω` is the region above the graph of a continuous
-`φ`. At a frontier point `y` of `Ω` in the chart where `φ` is differentiable at `w = (e y).snd`, the
-outer unit normals of `Ω` at `y` are exactly `e⁻¹ ((-1, ∇φ(w)) / √(1 + ‖∇φ(w)‖²))`. -/
+/-- *The outer unit normal in a $`C^1` boundary chart.* Let {lean}`e` be rigid coordinates in which,
+inside the normal cylinder of radii {lean}`a` and {lean}`b`, {lean}`Ω` is the region above the graph
+of a continuous {lean}`φ`. At a frontier point {lean}`y` of {lean}`Ω` in the chart where {lean}`φ`
+is differentiable at $`w = \operatorname{snd}(e(y))`, the outer unit normals of {lean}`Ω` at
+{lean}`y` are exactly
+$`e^{-1}\left(\frac{(-1, \nabla\varphi(w))}{\sqrt{1 + \|\nabla\varphi(w)\|^2}}\right)`. -/
 theorem isOuterUnitNormalAt_iff_of_symm_mem_iff (hφ : Continuous φ)
     (hΩ : ∀ z ∈ normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)) {y : F}
     (hy : e y ∈ normalCylinder a b) (hyΩ : y ∈ frontier Ω) (hφy : DifferentiableAt ℝ φ (e y).snd)
@@ -164,9 +183,10 @@ theorem isOuterUnitNormalAt_iff_of_symm_mem_iff (hφ : Continuous φ)
     isOuterUnitNormalAt_symm_preimage_iff hφ hΩ hy (e.apply_mem_frontier_symm_preimage hyΩ) hφy,
     LinearIsometryEquiv.eq_symm_apply]
 
-/-- **The formula for the outer unit normal in a `C¹` boundary chart**: under the hypotheses of
-`TauCeti.isOuterUnitNormalAt_iff_of_symm_mem_iff`,
-`Set.outerUnitNormal Ω y = e⁻¹ ((-1, ∇φ(w)) / √(1 + ‖∇φ(w)‖²))`, `w = (e y).snd`. -/
+/-- *The formula for the outer unit normal in a $`C^1` boundary chart*: under the hypotheses of
+{name}`TauCeti.isOuterUnitNormalAt_iff_of_symm_mem_iff`,
+$`\operatorname{outerUnitNormal}(\Omega, y) = e^{-1}\left(\frac{(-1, \nabla\varphi(w))}{\sqrt{1 + \|\nabla\varphi(w)\|^2}}\right)`,
+$`w = \operatorname{snd}(e(y))`. -/
 theorem outerUnitNormal_eq_of_symm_mem_iff (hφ : Continuous φ)
     (hΩ : ∀ z ∈ normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)) {y : F}
     (hy : e y ∈ normalCylinder a b) (hyΩ : y ∈ frontier Ω)
@@ -175,9 +195,9 @@ theorem outerUnitNormal_eq_of_symm_mem_iff (hφ : Continuous φ)
       ((√(1 + ‖∇ φ (e y).snd‖ ^ 2))⁻¹ • WithLp.toLp 2 (-1, ∇ φ (e y).snd)) :=
   Set.outerUnitNormal_eq_of_iff fun _ ↦ isOuterUnitNormalAt_iff_of_symm_mem_iff hφ hΩ hy hyΩ hφy
 
-/-- **The outer unit normal is continuous in a `C¹` boundary chart**: if the graph `φ` of the chart
-is `C¹`, then `Set.outerUnitNormal Ω` is continuous on the part of the frontier of `Ω` inside the
-chart. -/
+/-- *The outer unit normal is continuous in a $`C^1` boundary chart*: if the graph {lean}`φ` of the
+chart is $`C^1`, then {lean}`Set.outerUnitNormal Ω` is continuous on the part of the frontier of
+{lean}`Ω` inside the chart. -/
 theorem continuousOn_outerUnitNormal_of_symm_mem_iff (hφ : ContDiff ℝ 1 φ)
     (hΩ : ∀ z ∈ normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)) :
     ContinuousOn Ω.outerUnitNormal (e ⁻¹' normalCylinder a b ∩ frontier Ω) := by
@@ -204,9 +224,9 @@ end TauCeti
 
 namespace Set
 
-/-- **The outer unit normal of a `C²` domain** (Kress, §2.5): at every boundary point
-`Set.outerUnitNormal Ω` is an outer unit normal and the only one, and it is continuous on the
-boundary. Only the `C¹` regularity of the boundary charts is used. -/
+/-- *The outer unit normal of a $`C^2` domain* (Kress, §2.5): at every boundary point
+{lean}`Set.outerUnitNormal Ω` is an outer unit normal and the only one, and it is continuous on the
+boundary. Only the $`C^1` regularity of the boundary charts is used. -/
 theorem IsC2Domain.isOuterUnitNormalAt [CompleteSpace E] {Ω : Set (WithLp 2 (ℝ × E))}
     (hΩ : Ω.IsC2Domain) :
     (∀ x ∈ frontier Ω, Ω.IsOuterUnitNormalAt x (Ω.outerUnitNormal x) ∧
@@ -230,22 +250,23 @@ theorem IsC2Domain.isOuterUnitNormalAt [CompleteSpace E] {Ω : Set (WithLp 2 (�
 
 variable [CompleteSpace E] {Ω : Set (WithLp 2 (ℝ × E))} {x n : WithLp 2 (ℝ × E)}
 
-/-- At a boundary point of a `C²` domain, `Set.outerUnitNormal Ω x` is an outer unit normal. -/
+/-- At a boundary point of a $`C^2` domain, {lean}`Set.outerUnitNormal Ω x` is an outer unit normal.
+-/
 theorem IsC2Domain.isOuterUnitNormalAt_outerUnitNormal (hΩ : Ω.IsC2Domain)
     (hx : x ∈ frontier Ω) : Ω.IsOuterUnitNormalAt x (Ω.outerUnitNormal x) :=
   (hΩ.isOuterUnitNormalAt.1 x hx).1
 
-/-- An outer unit normal of a `C²` domain is `Set.outerUnitNormal Ω x`. -/
+/-- An outer unit normal of a $`C^2` domain is {lean}`Set.outerUnitNormal Ω x`. -/
 theorem IsC2Domain.eq_outerUnitNormal_of_isOuterUnitNormalAt (hΩ : Ω.IsC2Domain)
     (hn : Ω.IsOuterUnitNormalAt x n) : n = Ω.outerUnitNormal x :=
   (hΩ.isOuterUnitNormalAt.1 x hn.mem_frontier).2 n hn
 
-/-- At a boundary point of a `C²` domain, `Set.outerUnitNormal Ω x` is a unit vector. -/
+/-- At a boundary point of a $`C^2` domain, {lean}`Set.outerUnitNormal Ω x` is a unit vector. -/
 theorem IsC2Domain.norm_outerUnitNormal (hΩ : Ω.IsC2Domain) (hx : x ∈ frontier Ω) :
     ‖Ω.outerUnitNormal x‖ = 1 :=
   (hΩ.isOuterUnitNormalAt_outerUnitNormal hx).norm_eq_one
 
-/-- The outer unit normal of a `C²` domain is continuous on the boundary. -/
+/-- The outer unit normal of a $`C^2` domain is continuous on the boundary. -/
 theorem IsC2Domain.continuousOn_outerUnitNormal (hΩ : Ω.IsC2Domain) :
     ContinuousOn Ω.outerUnitNormal (frontier Ω) :=
   hΩ.isOuterUnitNormalAt.2
@@ -254,14 +275,14 @@ end Set
 
 namespace TauCeti
 
-/-- **Balls are `C²` domains.** -/
+/-- *Balls are $`C^2` domains.* -/
 theorem isC2Domain_ball (c : WithLp 2 (ℝ × E)) {r : ℝ} (hr : 0 < r) : (ball c r).IsC2Domain := by
   refine ⟨isOpen_ball, fun x hx ↦ ?_⟩
   obtain ⟨e, φ, a, b, hex, ha, hb, hφ0, hφ, hdφ, hgraph⟩ :=
     exists_contDiff_graph_of_mem_frontier_ball c hr (k := 2) hx
   exact ⟨e, φ, a, b, hex, ha, hb, hφ0, by exact_mod_cast hφ, hdφ, hgraph⟩
 
-/-- **The outer unit normal of a ball** at a point `x` of its sphere is `(x - c) / r`, the only
+/-- *The outer unit normal of a ball* at a point {lean}`x` of its sphere is $`(x - c) / r`, the only
 outer unit normal there. -/
 theorem outerUnitNormal_ball [CompleteSpace E] {c x : WithLp 2 (ℝ × E)} {r : ℝ} (hr : 0 < r)
     (hx : x ∈ sphere c r) : (ball c r).outerUnitNormal x = r⁻¹ • (x - c) :=

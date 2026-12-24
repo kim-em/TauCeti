@@ -14,86 +14,95 @@ import TauCeti.MeasureTheory.Function.Lp.Curry
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²`-based Gagliardo–Nirenberg inequality in dimension at least three
+# The $`L^2`-based Gagliardo–Nirenberg inequality in dimension at least three
 
-Let `E` be a real inner product space of dimension `d ≥ 3` with its Lebesgue measure. For
-`0 ≤ θ ≤ 1` and the exponent `q` with `1 / q = 1 / 2 - θ / d`, that is `2 ≤ q ≤ 2 d / (d - 2)` and
-`θ = d (1 / 2 - 1 / q)`, this file proves the Gagliardo–Nirenberg inequality
+Let $`E` be a real inner product space of dimension $`d \ge 3` with its Lebesgue measure. For
+$`0 \le \theta \le 1` and the exponent $`q` with $`1 / q = 1 / 2 - \theta / d`, that is
+$`2 \le q \le 2 d / (d - 2)` and $`\theta = d (1 / 2 - 1 / q)`, this file proves the
+Gagliardo–Nirenberg inequality
 
-`‖u‖_q ≤ C(d) ^ θ ‖u‖₂ ^ (1 - θ) ‖∇u‖₂ ^ θ`.
+$`\|u\|_q \le C(d)^{\theta} \|u\|_2^{1 - \theta} \|\nabla u\|_2^{\theta}`.
 
-It holds in three settings, with the constant `C(d) = TauCeti.sobolevConst d 2` depending on the
-dimension alone.
+It holds in three settings, with the constant $`C(d)` equal to {name}`TauCeti.sobolevConst` applied
+to $`d` and $`2` depending on the dimension alone.
 
-* For compactly supported `C¹` maps `u : E → F` into a real inner product space; here `‖∇u‖₂` is
-  the `L²` norm of the pointwise operator norm of the derivative `Du(x) : E →L[ℝ] F`. Since the
-  operator norm is at most the Hilbert–Schmidt norm, the same bound holds with the Hilbert–Schmidt
-  norm of `Du`, the usual norm of the gradient of a vector field.
-* For `u ∈ L²(E, F)`, with `F` a real Hilbert space, that has a weak derivative in `L²`, again with
-  the pointwise operator norm of the derivative.
-* For real-valued `u` in the zero-boundary Sobolev space `W^{1,2}_0(Ω)` of any open set `Ω ⊆ E`,
-  with the norms taken over `Ω` and `∇u` the weak gradient. Every `u ∈ W^{1,2}(E)` lies in
-  `W^{1,2}_0(E)` (`TauCeti.W1p.mem_w1p0Submodule_top`), so the case `Ω = E` is the inequality on
-  `W^{1,2}(E)`.
+* For compactly supported $`C^1` maps $`u : E \to F` into a real inner product space; here
+  $`\|\nabla u\|_2` is the $`L^2` norm of the pointwise operator norm of the derivative $`Du(x)`, a
+  continuous $`\mathbb{R}`-linear map from $`E` to $`F`. Since the operator norm is at most the
+  Hilbert–Schmidt norm, the same bound holds with the Hilbert–Schmidt norm of $`Du`, the usual norm
+  of the gradient of a vector field.
+* For $`u \in L^2(E, F)`, with $`F` a real Hilbert space, that has a weak derivative in $`L^2`,
+  again with the pointwise operator norm of the derivative.
+* For real-valued $`u` in the zero-boundary Sobolev space $`W^{1,2}_0(\Omega)` of any open set
+  $`\Omega \subseteq E`, with the norms taken over $`\Omega` and $`\nabla u` the weak gradient.
+  Every $`u \in W^{1,2}(E)` lies in $`W^{1,2}_0(E)`
+  ({name (scope := "TauCeti.Analysis.Sobolev.W1p.Density")}`TauCeti.W1p.mem_w1p0Submodule_top`), so
+  the case $`\Omega = E` is the inequality on $`W^{1,2}(E)`.
 
-In dimension three with `q = 4` and `θ = 3 / 4` this is Ladyzhenskaya's inequality
-`‖u‖₄ ≤ C ‖u‖₂ ^ (1 / 4) ‖∇u‖₂ ^ (3 / 4)` with an absolute constant `C`.
+In dimension three with $`q = 4` and $`\theta = 3 / 4` this is Ladyzhenskaya's inequality
+$`\|u\|_4 \le C \|u\|_2^{1/4} \|\nabla u\|_2^{3/4}` with an absolute constant $`C`.
 
 Integrating the inequality in time gives the parabolic interpolation inequality. Let
-`0 ≤ θ ≤ 1`, `1 / q = 1 / 2 - θ / d` and `1 / r = θ / 2`, so that `2 / r + d / q = d / 2` with
-`2 ≤ r ≤ ∞` and `2 ≤ q ≤ 2 d / (d - 2)`. An almost everywhere strongly measurable
-`W^{1,2}_0(Ω)`-valued family `u(t)`, indexed by an arbitrary measure space, satisfies
+$`0 \le \theta \le 1`, $`1 / q = 1 / 2 - \theta / d` and $`1 / r = \theta / 2`, so that
+$`2 / r + d / q = d / 2` with $`2 \le r \le \infty` and $`2 \le q \le 2 d / (d - 2)`. An almost
+everywhere strongly measurable $`W^{1,2}_0(\Omega)`-valued family $`u(t)`, indexed by an arbitrary
+measure space, satisfies
 
-`‖u‖_{L^r(L^q)} ≤ C(d) ^ θ ‖u‖_{L^∞(L²)} ^ (1 - θ) ‖∇u‖_{L²(L²)} ^ θ`,
+$`\|u\|_{L^r(L^q)} \le C(d)^{\theta} \|u\|_{L^{\infty}(L^2)}^{1 - \theta} \|\nabla u\|_{L^2(L^2)}^{\theta}`,
 
-and if `u ∈ L^∞(L²)` and `∇u ∈ L²(L²)` then the `L^q(Ω)`-valued family `u(t)` lies in `L^r`. These
-are the bounds through which the energy class `L^∞(0,T; L²) ∩ L²(0,T; H¹)` of the Navier–Stokes
-equations controls the convective term, for instance `L⁴(0,T; L³)` in dimension three. When
-`r = q = 2 + 4 / d`, the family is an `L^q` function of time and space, for instance in
-`L^{10/3}((0,T) × E)` in dimension three. Dimension two is treated in
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/Planar.lean`.
+and if $`u \in L^{\infty}(L^2)` and $`\nabla u \in L^2(L^2)` then the $`L^q(\Omega)`-valued family
+$`u(t)` lies in $`L^r`. These are the bounds through which the energy class
+$`L^{\infty}(0,T; L^2) \cap L^2(0,T; H^1)` of the Navier–Stokes equations controls the convective
+term, for instance $`L^4(0,T; L^3)` in dimension three. When $`r = q = 2 + 4 / d`, the family is an
+$`L^q` function of time and space, for instance in $`L^{10/3}((0,T) \times E)` in dimension three.
+Dimension two is treated in {module -checked}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar`.
 
 ## The argument
 
-The inequality interpolates between the trivial endpoint `θ = 0` and the Sobolev inequality
-`‖u‖_{2⋆} ≤ C(d) ‖∇u‖₂`, `1 / 2⋆ = 1 / 2 - 1 / d`, at `θ = 1`: logarithmic convexity of the `Lᵖ`
-norms (`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`) gives
-`‖u‖_q ≤ ‖u‖₂ ^ (1 - θ) ‖u‖_{2⋆} ^ θ`. The Sobolev inequality with the dimensional constant is
-`TauCeti.eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv` for test functions and
-`TauCeti.W1p.eLpNorm_value_le_sobolevConst_mul_enorm_gradient` on `W^{1,p}_0(Ω)`. For vector-valued
-fields with a weak derivative the inequality follows from the smooth case by density
-(`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`).
+The inequality interpolates between the trivial endpoint $`\theta = 0` and the Sobolev inequality
+$`\|u\|_{2^\star} \le C(d) \|\nabla u\|_2`, $`1 / 2^\star = 1 / 2 - 1 / d`, at $`\theta = 1`:
+logarithmic convexity of the $`L^p` norms
+({name}`MeasureTheory.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`) gives
+$`\|u\|_q \le \|u\|_2^{1 - \theta} \|u\|_{2^\star}^{\theta}`. The Sobolev inequality with the
+dimensional constant is {name}`TauCeti.eLpNorm_le_sobolevConst_mul_eLpNorm_fderiv` for test
+functions and {name}`TauCeti.W1p.eLpNorm_value_le_sobolevConst_mul_enorm_gradient` on
+$`W^{1,p}_0(\Omega)`. For vector-valued fields with a weak derivative the inequality follows from
+the smooth case by density
+({name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`).
 
 ## Main results
 
-* `TauCeti.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow`: the Gagliardo–Nirenberg
-  inequality for compactly supported `C¹` maps, and `TauCeti.eLpNorm_four_le_of_finrank_eq_three`
-  its case `d = 3`, `q = 4`.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow`: the inequality for
-  vector-valued fields with a weak derivative in `L²`.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_le_finrank_mul_eLpNorm_rpow_mul_eLpNorm_rpow`: the inequality
-  for operator-valued fields, such as the gradient of a field in `H²`.
-* `TauCeti.W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow`: the inequality on
-  `W^{1,2}_0(Ω)`, with `TauCeti.W1p.eLpNorm_value_four_le_of_finrank_eq_three` its case `d = 3`,
-  `q = 4`.
-* `TauCeti.W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow`: the
-  parabolic interpolation inequality, and `TauCeti.W1p0.memLp_lpEmbeddingL_comp` the membership of
-  the `L^q(Ω)`-valued family in `L^r`, through the embedding `TauCeti.W1p0.lpEmbeddingL` of
-  `W^{1,2}_0(Ω)` into `L^q(Ω)`.
-* `TauCeti.W1p0.exists_memLp_prod_ae_ae_eq_value`: the energy class lies in `L^{2 + 4 / d}` of time
-  and space.
+* {forward}`TauCeti.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow`: the Gagliardo–Nirenberg
+  inequality for compactly supported $`C^1` maps, and
+  {forward}`TauCeti.eLpNorm_four_le_of_finrank_eq_three` its case $`d = 3`, $`q = 4`.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow`: the inequality
+  for vector-valued fields with a weak derivative in $`L^2`.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_le_finrank_mul_eLpNorm_rpow_mul_eLpNorm_rpow`: the
+  inequality for operator-valued fields, such as the gradient of a field in $`H^2`.
+* {forward}`TauCeti.W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow`: the
+  inequality on $`W^{1,2}_0(\Omega)`, with
+  {forward}`TauCeti.W1p.eLpNorm_value_four_le_of_finrank_eq_three` its case $`d = 3`, $`q = 4`.
+* {forward}`TauCeti.W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow`:
+  the parabolic interpolation inequality, and {forward}`TauCeti.W1p0.memLp_lpEmbeddingL_comp` the
+  membership of the $`L^q(\Omega)`-valued family in $`L^r`, through the embedding
+  {name}`TauCeti.W1p0.lpEmbeddingL` of $`W^{1,2}_0(\Omega)` into $`L^q(\Omega)`.
+* {forward}`TauCeti.W1p0.exists_memLp_prod_ae_ae_eq_value`: the energy class lies in
+  $`L^{2 + 4 / d}` of time and space.
 
 ## References
 
-* E. Gagliardo, *Ulteriori proprietà di alcune classi di funzioni in più variabili*, Ricerche Mat.
+* E. Gagliardo, _Ulteriori proprietà di alcune classi di funzioni in più variabili_, Ricerche Mat.
   8 (1959).
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa 13
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa 13
   (1959), Lecture II.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and Navier–Stokes
   Equations*, Theorem A.26.
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, 2nd ed., Chapter 1,
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, 2nd ed., Chapter 1,
   §1.
 -/
 
@@ -109,9 +118,9 @@ open scoped ENNReal NNReal
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The reciprocal exponents `1 / q = 1 / 2 - θ / d`, `0 ≤ θ ≤ 1`, of the `L²`-based
-Gagliardo–Nirenberg inequality in dimension `d ≥ 3` lie in the interval
-`[1 / 2 - 1 / d, 1 / 2]`, whose lower endpoint is positive. -/
+/-- The reciprocal exponents $`1 / q = 1 / 2 - \theta / d`, $`0 \le \theta \le 1`, of the
+$`L^2`-based Gagliardo–Nirenberg inequality in dimension $`d \ge 3` lie in the interval
+$`[1 / 2 - 1 / d, 1 / 2]`, whose lower endpoint is positive. -/
 private theorem inv_mem_Icc_of_eq_sub_div {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
     {x : ℝ} (hx : x = 2⁻¹ - θ / d) :
     0 < 2⁻¹ - (d : ℝ)⁻¹ ∧ x ∈ Icc (2⁻¹ - (d : ℝ)⁻¹) 2⁻¹ := by
@@ -124,8 +133,9 @@ private theorem inv_mem_Icc_of_eq_sub_div {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (h
   subst hx
   exact ⟨by linarith, by linarith, by linarith⟩
 
-/-- The exponent relation `1 / q = (1 - θ) / 2 + θ / 2⋆` behind the interpolation between `L²`
-and `L^{2⋆}`, for `1 / q = 1 / 2 - θ / d` and the Sobolev conjugate `1 / 2⋆ + 1 / d = 1 / 2`. -/
+/-- The exponent relation $`1 / q = (1 - \theta) / 2 + \theta / 2^\star` behind the interpolation
+between $`L^2` and $`L^{2^\star}`, for $`1 / q = 1 / 2 - \theta / d` and the Sobolev conjugate
+$`1 / 2^\star + 1 / d = 1 / 2`. -/
 private theorem inv_coe_eq_of_inv_eq {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
     {q : ℝ≥0} {s : ℝ≥0∞} (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / d) (hexp : s⁻¹ + (d : ℝ≥0∞)⁻¹ = 2⁻¹) :
     (q : ℝ≥0∞)⁻¹ = ENNReal.ofReal (1 - θ) * 2⁻¹ + ENNReal.ofReal θ * s⁻¹ := by
@@ -139,17 +149,17 @@ private theorem inv_coe_eq_of_inv_eq {d : ℕ} (hd : 3 ≤ d) {θ : ℝ} (hθ : 
     rw [hq, eq_sub_of_add_eq hs]
     ring
 
-/-- The rearrangement `a (C b) ^ θ = C ^ θ a b ^ θ` that moves the constant of the Sobolev
-inequality to the front of an interpolation bound. -/
+/-- The rearrangement $`a (C b)^{\theta} = C^{\theta} a b^{\theta}` that moves the constant of the
+Sobolev inequality to the front of an interpolation bound. -/
 private theorem mul_mul_rpow_eq {θ : ℝ} (hθ : 0 ≤ θ) (a b C : ℝ≥0∞) :
     a * (C * b) ^ θ = C ^ θ * a * b ^ θ := by
   rw [ENNReal.mul_rpow_of_nonneg _ _ hθ]
   ring
 
-/-- For `0 ≤ θ ≤ 1` and a finite Sobolev conjugate `2⋆` of `2` in dimension `d`,
-`1 / 2⋆ + 1 / d = 1 / 2`, the exponent `q` with `1 / q = 1 / 2 - θ / d` lies between `2` and `2⋆`.
-This is the range of the embedding `TauCeti.W1p0.lpEmbeddingL` of `W^{1,2}_0(Ω)` into
-`L^q(Ω)`. -/
+/-- For $`0 \le \theta \le 1` and a finite Sobolev conjugate $`2^\star` of $`2` in dimension
+{lean}`d`, $`1 / 2^\star + 1 / d = 1 / 2`, the exponent {lean}`q` with $`1 / q = 1 / 2 - \theta / d`
+lies between $`2` and $`2^\star`. This is the range of the embedding
+{name}`TauCeti.W1p0.lpEmbeddingL` of $`W^{1,2}_0(\Omega)` into $`L^q(\Omega)`. -/
 theorem coe_mem_Icc_of_inv_eq_sub_div {d : ℕ} {s : ℝ≥0∞} (hs : s ≠ ∞)
     (hexp : s⁻¹ + (d : ℝ≥0∞)⁻¹ = 2⁻¹) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {q : ℝ≥0}
     (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / d) : (q : ℝ≥0∞) ∈ Icc 2 s := by
@@ -158,16 +168,17 @@ theorem coe_mem_Icc_of_inv_eq_sub_div {d : ℕ} {s : ℝ≥0∞} (hs : s ≠ ∞
   exact mem_uIcc_of_inv_eq hθ
     (inv_coe_eq_of_inv_eq (two_lt_of_inv_add_inv_eq_inv_two hs hexp) hθ hq hexp)
 
-/-- **The Gagliardo–Nirenberg inequality**, `L²` form, in dimension `d ≥ 3`. Let `E` be a real
-inner product space of dimension `d ≥ 3` with its Lebesgue measure, `0 ≤ θ ≤ 1` and
-`1 / q = 1 / 2 - θ / d`, so that `2 ≤ q ≤ 2 d / (d - 2)`. A compactly supported `C¹` map `u` from
-`E` to a real inner product space satisfies
+/-- *The Gagliardo–Nirenberg inequality*, $`L^2` form, in dimension $`d \ge 3`. Let {lean}`E` be a
+real inner product space of dimension $`d \ge 3` with its Lebesgue measure, $`0 \le \theta \le 1`
+and $`1 / q = 1 / 2 - \theta / d`, so that $`2 \le q \le 2 d / (d - 2)`. A compactly supported
+$`C^1` map {lean}`u` from {lean}`E` to a real inner product space satisfies
 
-`‖u‖_q ≤ C(d) ^ θ ‖u‖₂ ^ (1 - θ) ‖Du‖₂ ^ θ`
+$`\|u\|_q \le C(d)^{\theta} \|u\|_2^{1 - \theta} \|Du\|_2^{\theta}`
 
-with `C(d) = TauCeti.sobolevConst d 2`, where `‖Du‖₂` is the `L²` norm of the pointwise operator
-norm of the derivative; the bound with the Hilbert–Schmidt norm of `Du` follows by domination. The
-exponent `θ = d (1 / 2 - 1 / q)` is the one forced by the dilations `u ↦ u (λ ·)`. -/
+with $`C(d)` equal to {name}`TauCeti.sobolevConst` applied to $`d` and $`2`, where $`\|Du\|_2` is
+the $`L^2` norm of the pointwise operator norm of the derivative; the bound with the Hilbert–Schmidt
+norm of $`Du` follows by domination. The exponent $`\theta = d (1 / 2 - 1 / q)` is the one forced by
+the dilations $`u \mapsto u(\lambda \cdot)`. -/
 theorem eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow (hd : 3 ≤ finrank ℝ E) {u : E → F}
     (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
     {q : ℝ≥0} (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E) :
@@ -188,11 +199,11 @@ theorem eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow (hd : 3 ≤ finrank 
         mul_le_mul' le_rfl (ENNReal.rpow_le_rpow hS hθ.1)
     _ = _ := mul_mul_rpow_eq hθ.1 _ _ _
 
-/-- **Ladyzhenskaya's inequality in dimension three.** On a three-dimensional real inner product
-space, a compactly supported `C¹` map `u` into a real inner product space satisfies
-`‖u‖₄ ≤ C ‖u‖₂ ^ (1 / 4) ‖Du‖₂ ^ (3 / 4)` with the absolute constant
-`C = TauCeti.sobolevConst 3 2 ^ (3 / 4)`, where `‖Du‖₂` is the `L²` norm of the pointwise operator
-norm of the derivative. -/
+/-- *Ladyzhenskaya's inequality in dimension three.* On a three-dimensional real inner product
+space, a compactly supported $`C^1` map {lean}`u` into a real inner product space satisfies
+$`\|u\|_4 \le C \|u\|_2^{1/4} \|Du\|_2^{3/4}` with the absolute constant
+{forward_lean}`C = TauCeti.sobolevConst 3 2 ^ (3 / 4)`, where $`\|Du\|_2` is the $`L^2` norm of the
+pointwise operator norm of the derivative. -/
 theorem eLpNorm_four_le_of_finrank_eq_three (hE : finrank ℝ E = 3) {u : E → F}
     (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u) :
     eLpNorm u 4 volume ≤ (sobolevConst 3 2 : ℝ≥0∞) ^ (3 / 4 : ℝ) *
@@ -203,14 +214,14 @@ theorem eLpNorm_four_le_of_finrank_eq_three (hE : finrank ℝ E = 3) {u : E → 
   norm_num at h ⊢
   exact h
 
-/-- **The Gagliardo–Nirenberg inequality for weak derivatives**, `L²` form, in dimension `d ≥ 3`.
-For `0 ≤ θ ≤ 1` and `1 / q = 1 / 2 - θ / d`, a field `u ∈ L²` with values in a real Hilbert space
-and with a weak derivative `U ∈ L²` satisfies
+/-- *The Gagliardo–Nirenberg inequality for weak derivatives*, $`L^2` form, in dimension $`d \ge 3`.
+For $`0 \le \theta \le 1` and $`1 / q = 1 / 2 - \theta / d`, a field $`u \in L^2` with values in a
+real Hilbert space and with a weak derivative $`U \in L^2` satisfies
 
-`‖u‖_q ≤ C(d) ^ θ ‖u‖₂ ^ (1 - θ) ‖U‖₂ ^ θ`
+$`\|u\|_q \le C(d)^{\theta} \|u\|_2^{1 - \theta} \|U\|_2^{\theta}`
 
-with `C(d) = TauCeti.sobolevConst d 2`, where `‖U‖₂` is the `L²` norm of the pointwise operator
-norm. -/
+with $`C(d)` equal to {name}`TauCeti.sobolevConst` applied to $`d` and $`2`, where $`\|U\|_2` is the
+$`L^2` norm of the pointwise operator norm. -/
 theorem HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow (hd : 3 ≤ finrank ℝ E)
     {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {q : ℝ≥0} (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E)
     {u : E → F} {U : E → E →L[ℝ] F} (hu : HasWeakFDerivOn volume ⊤ u U)
@@ -224,16 +235,18 @@ theorem HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow (hd : 3 ≤
   exact eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow hd
     (hφ.of_le (by exact_mod_cast le_top)) hφc hθ hq
 
-/-- **The Gagliardo–Nirenberg inequality for operator-valued fields**, `L²` form, in dimension
-`d ≥ 3`. For `0 ≤ θ ≤ 1` and `1 / q = 1 / 2 - θ / d`, a field `U ∈ L²` of operators `E →L[ℝ] F`,
-with `F` a real Hilbert space, that has a weak derivative `V ∈ L²` satisfies
+/-- *The Gagliardo–Nirenberg inequality for operator-valued fields*, $`L^2` form, in dimension
+$`d \ge 3`. For $`0 \le \theta \le 1` and $`1 / q = 1 / 2 - \theta / d`, a field $`U \in L^2` of
+operators {lean}`E →L[ℝ] F`, with {lean}`F` a real Hilbert space, that has a weak derivative
+$`V \in L^2` satisfies
 
-`‖U‖_q ≤ d C(d) ^ θ ‖U‖₂ ^ (1 - θ) ‖V‖₂ ^ θ`
+$`\|U\|_q \le d\, C(d)^{\theta} \|U\|_2^{1 - \theta} \|V\|_2^{\theta}`
 
-with `C(d) = TauCeti.sobolevConst d 2`, where all norms are pointwise operator norms. The factor `d`
-comes from applying `TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow` to the
-`d` columns `U (bᵢ)` in an orthonormal basis. For `U = ∇u` this bounds the gradient of a field
-in `H²` in `L^q`. -/
+with $`C(d)` equal to {name}`TauCeti.sobolevConst` applied to $`d` and $`2`, where all norms are
+pointwise operator norms. The factor $`d` comes from applying
+{name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow` to the $`d` columns
+$`U (b_i)` in an orthonormal basis. For $`U = \nabla u` this bounds the gradient of a field in
+$`H^2` in $`L^q`. -/
 theorem HasWeakFDerivOn.eLpNorm_le_finrank_mul_eLpNorm_rpow_mul_eLpNorm_rpow [CompleteSpace F]
     (hd : 3 ≤ finrank ℝ E) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {q : ℝ≥0}
     (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E) {U : E → E →L[ℝ] F}
@@ -283,16 +296,17 @@ theorem HasWeakFDerivOn.eLpNorm_le_finrank_mul_eLpNorm_rpow_mul_eLpNorm_rpow [Co
     _ = finrank ℝ E * C := by simp
     _ = _ := by simp only [C, mul_assoc]
 
-/-! ### The inequality on `W^{1,2}_0(Ω)` -/
+/-! ### The inequality on $`W^{1,2}_0(\Omega)` -/
 
-/-- **The Gagliardo–Nirenberg inequality on `W^{1,2}_0(Ω)`** in dimension `d ≥ 3`. For
-`0 ≤ θ ≤ 1` and `1 / q = 1 / 2 - θ / d`, every real-valued `u ∈ W^{1,2}_0(Ω)` on an open set
-`Ω ⊆ E` satisfies
+/-- *The Gagliardo–Nirenberg inequality on $`W^{1,2}_0(\Omega)`* in dimension $`d \ge 3`. For
+$`0 \le \theta \le 1` and $`1 / q = 1 / 2 - \theta / d`, every real-valued
+$`u \in W^{1,2}_0(\Omega)` on an open set $`\Omega \subseteq E` satisfies
 
-`‖u‖_{L^q(Ω)} ≤ C(d) ^ θ ‖u‖_{L²(Ω)} ^ (1 - θ) ‖∇u‖_{L²(Ω)} ^ θ`
+$`\|u\|_{L^q(\Omega)} \le C(d)^{\theta} \|u\|_{L^2(\Omega)}^{1 - \theta} \|\nabla u\|_{L^2(\Omega)}^{\theta}`
 
-with `C(d) = TauCeti.sobolevConst d 2`. For `Ω = E` the hypothesis holds for every
-`u ∈ W^{1,2}(E)` by `TauCeti.W1p.mem_w1p0Submodule_top`. -/
+with $`C(d)` equal to {name}`TauCeti.sobolevConst` applied to $`d` and $`2`. For $`\Omega = E` the
+hypothesis holds for every $`u \in W^{1,2}(E)` by
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Density")}`TauCeti.W1p.mem_w1p0Submodule_top`. -/
 theorem W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow
     (hd : 3 ≤ finrank ℝ E) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1)
     {q : ℝ≥0} (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E)
@@ -313,10 +327,10 @@ theorem W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow
         mul_le_mul' le_rfl (ENNReal.rpow_le_rpow hS hθ.1)
     _ = _ := mul_mul_rpow_eq hθ.1 _ _ _
 
-/-- **Ladyzhenskaya's inequality on `W^{1,2}_0(Ω)` in dimension three**: every real-valued
-`u ∈ W^{1,2}_0(Ω)` on an open set `Ω ⊆ E` satisfies
-`‖u‖_{L⁴(Ω)} ≤ C ‖u‖_{L²(Ω)} ^ (1 / 4) ‖∇u‖_{L²(Ω)} ^ (3 / 4)` with the absolute constant
-`C = TauCeti.sobolevConst 3 2 ^ (3 / 4)`. -/
+/-- *Ladyzhenskaya's inequality on $`W^{1,2}_0(\Omega)` in dimension three*: every real-valued
+$`u \in W^{1,2}_0(\Omega)` on an open set $`\Omega \subseteq E` satisfies
+$`\|u\|_{L^4(\Omega)} \le C \|u\|_{L^2(\Omega)}^{1/4} \|\nabla u\|_{L^2(\Omega)}^{3/4}` with the
+absolute constant {forward_lean}`C = TauCeti.sobolevConst 3 2 ^ (3 / 4)`. -/
 theorem W1p.eLpNorm_value_four_le_of_finrank_eq_three (hE : finrank ℝ E = 3) {Ω : Opens E}
     {u : W1p (volume : Measure E) Ω 2} (hu : u ∈ w1p0Submodule volume Ω 2) :
     eLpNorm (W1p.value u : E → ℝ) 4 (volume.restrict Ω) ≤
@@ -330,14 +344,15 @@ theorem W1p.eLpNorm_value_four_le_of_finrank_eq_three (hE : finrank ℝ E = 3) {
 
 /-! ### Parabolic interpolation -/
 
-/-- **Parabolic interpolation** in dimension `d ≥ 3`. Let `0 ≤ θ ≤ 1`, `1 / q = 1 / 2 - θ / d` and
-`1 / r = θ / 2`, so that `2 / r + d / q = d / 2` with `2 ≤ r ≤ ∞` and `2 ≤ q ≤ 2 d / (d - 2)`.
-For an almost everywhere strongly measurable family `u` of elements of `W^{1,2}_0(Ω)`, `Ω ⊆ E`
-open, indexed by a measure space,
+/-- *Parabolic interpolation* in dimension $`d \ge 3`. Let $`0 \le \theta \le 1`,
+$`1 / q = 1 / 2 - \theta / d` and $`1 / r = \theta / 2`, so that $`2 / r + d / q = d / 2` with
+$`2 \le r \le \infty` and $`2 \le q \le 2 d / (d - 2)`. For an almost everywhere strongly measurable
+family {lean}`u` of elements of $`W^{1,2}_0(\Omega)`, $`\Omega \subseteq E` open, indexed by a
+measure space,
 
-`‖u‖_{L^r(L^q)} ≤ C(d) ^ θ ‖u‖_{L^∞(L²)} ^ (1 - θ) ‖∇u‖_{L²(L²)} ^ θ`
+$`\|u\|_{L^r(L^q)} \le C(d)^{\theta} \|u\|_{L^{\infty}(L^2)}^{1 - \theta} \|\nabla u\|_{L^2(L^2)}^{\theta}`
 
-with `C(d) = TauCeti.sobolevConst d 2` and all spatial norms over `Ω`. -/
+with $`C(d) = \operatorname{sobolevConst}(d, 2)` and all spatial norms over {lean}`Ω`. -/
 theorem W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow
     {α : Type*} [MeasurableSpace α] {ν : Measure α} (hd : 3 ≤ finrank ℝ E) {θ : ℝ}
     (hθ : θ ∈ Icc (0 : ℝ) 1) {q : ℝ≥0} (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E) {r : ℝ≥0∞}
@@ -356,11 +371,12 @@ theorem W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradien
   exact W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow hd hθ hq
     ((ClosedSubmodule.mem_toSubmodule_iff _ _).1 (u t).property)
 
-/-- **The energy class lies in `L^r(L^q)`** in dimension `d`. Let `2⋆ < ∞` be the Sobolev
-conjugate of `2`, `1 / 2⋆ + 1 / d = 1 / 2` (so `d ≥ 3`), let `0 ≤ θ ≤ 1`, `1 / q = 1 / 2 - θ / d`
-and `1 / r = θ / 2`. An almost everywhere strongly measurable family `u` in `W^{1,2}_0(Ω)` has its
-image under the Sobolev embedding `TauCeti.W1p0.lpEmbeddingL : W^{1,2}_0(Ω) → L^q(Ω)` in `L^r`,
-provided `u ∈ L^∞(L²)` when `θ < 1` and `∇u ∈ L²(L²)` when `0 < θ`. -/
+/-- *The energy class lies in $`L^r(L^q)`* in dimension $`d`. Let $`2^\star < \infty` be the Sobolev
+conjugate of $`2`, $`1 / 2^\star + 1 / d = 1 / 2` (so $`d \ge 3`), let $`0 \le \theta \le 1`,
+$`1 / q = 1 / 2 - \theta / d` and $`1 / r = \theta / 2`. An almost everywhere strongly measurable
+family {lean}`u` in $`W^{1,2}_0(\Omega)` has its image under the Sobolev embedding
+{name}`TauCeti.W1p0.lpEmbeddingL` $`: W^{1,2}_0(\Omega) \to L^q(\Omega)` in $`L^r`, provided
+$`u \in L^{\infty}(L^2)` when $`\theta < 1` and $`\nabla u \in L^2(L^2)` when $`0 < \theta`. -/
 theorem W1p0.memLp_lpEmbeddingL_comp {α : Type*} [MeasurableSpace α] {ν : Measure α}
     {s : ℝ≥0∞} (hs : s ≠ ∞) (hexp : s⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) {θ : ℝ}
     (hθ : θ ∈ Icc (0 : ℝ) 1) {q : ℝ≥0} (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E) {r : ℝ≥0∞}
@@ -382,14 +398,16 @@ theorem W1p0.memLp_lpEmbeddingL_comp {α : Type*} [MeasurableSpace α] {ν : Mea
     (two_lt_of_inv_add_inv_eq_inv_two hs hexp) hθ hq
     ((ClosedSubmodule.mem_toSubmodule_iff _ _).1 (u t).property)
 
-/-- **The energy class lies in `L^{2 + 4 / d}` of space-time** in dimension `d ≥ 3`. Let `u` be an
-almost everywhere strongly measurable family in `W^{1,2}_0(Ω)`, indexed by a measure space `α`,
-with `u ∈ L^∞(L²)` and `∇u ∈ L²(L²)`, and let `q = 2 + 4 / d`. Then `u` is represented by a
-function `w ∈ L^q(α × Ω)`, and
+/-- *The energy class lies in $`L^{2 + 4 / d}` of space-time* in dimension $`d \ge 3`. Let {lean}`u`
+be an almost everywhere strongly measurable family in $`W^{1,2}_0(\Omega)`, indexed by a measure
+space {lean}`α`, with $`u \in L^{\infty}(L^2)` and $`\nabla u \in L^2(L^2)`, and let
+$`q = 2 + 4 / d`. Then {lean}`u` is represented by a function $`w \in L^q(\alpha \times \Omega)`,
+and
 
-`‖w‖_q ≤ C(d) ^ (2 / q) ‖u‖_{L^∞(L²)} ^ (1 - 2 / q) ‖∇u‖_{L²(L²)} ^ (2 / q)`
+$`\|w\|_q \le C(d)^{2/q} \|u\|_{L^{\infty}(L^2)}^{1 - 2/q} \|\nabla u\|_{L^2(L^2)}^{2/q}`
 
-with `C(d) = TauCeti.sobolevConst d 2`. In dimension three `q = 10 / 3`. -/
+with $`C(d)` equal to {name}`TauCeti.sobolevConst` applied to $`d` and $`2`. In dimension three
+$`q = 10 / 3`. -/
 theorem W1p0.exists_memLp_prod_ae_ae_eq_value {α : Type*} [MeasurableSpace α] {ν : Measure α}
     (hd : 3 ≤ finrank ℝ E) {q : ℝ≥0} (hq : (q : ℝ) = 2 + 4 / finrank ℝ E) {Ω : Opens E}
     {u : α → W1p0 (volume : Measure E) Ω 2} (hu : AEStronglyMeasurable u ν)

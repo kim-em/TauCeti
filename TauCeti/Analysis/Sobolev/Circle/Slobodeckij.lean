@@ -19,25 +19,25 @@ set_option doc.verso true
 /-!
 # The Gagliardo–Slobodeckij characterization of the circle Sobolev spaces
 
-For $`0 < s < 1`, the Fourier-coefficient Sobolev space $`H^s` of the circle `AddCircle T` has an
-equivalent description by differences instead of Fourier coefficients: an element $`a` of
-$`H^0 = L^2` lies in $`H^s` exactly when its *Gagliardo–Slobodeckij energy*
+For $`0 < s < 1`, the Fourier-coefficient Sobolev space $`H^s` of the circle {name}`AddCircle` of
+period $`T` has an equivalent description by differences instead of Fourier coefficients: an element
+$`a` of $`H^0 = L^2` lies in $`H^s` exactly when its *Gagliardo–Slobodeckij energy*
 
-`∫ ‖τ_h a - a‖² / ‖h‖ ^ (1 + 2 s) dh`
+$`\int \|\tau_h a - a\|^2 / \|h\|^{1 + 2 s} \, dh`
 
 is finite. Here $`\tau_h` is the rotation by $`h` ({name}`TauCeti.CircleSobolev.rotate`), $`\|h\|`
-is the distance from $`h` to $`0` on the circle and `dh` is Lebesgue measure on the circle. The
+is the distance from $`h` to $`0` on the circle and $`dh` is Lebesgue measure on the circle. The
 energy is at most a constant times the squared $`H^s` norm
 ({forward}`TauCeti.CircleSobolev.exists_slobodeckijEnergy_le`), and the squared $`H^s` norm is at
 most the squared $`H^0` norm plus a constant times the energy
 ({forward}`TauCeti.CircleSobolev.exists_norm_sq_le_slobodeckijEnergy`). So the squared $`H^0` norm
 plus the energy is equivalent to the squared $`H^s` norm; the energy alone vanishes on constants.
 
-By Parseval's identity, the energy is `∑ₙ K(n) ‖aₙ‖²`, with the multiplier
-`K(n) = ∫ |e^{2πinh/T} - 1|² / ‖h‖ ^ (1 + 2 s) dh`. This multiplier vanishes at $`n = 0` and is
-comparable to $`|n|^{2 s}` otherwise. The lower bound comes from the interval of $`h` on which
-`|e^{2πinh/T} - 1| ≥ 1`. The upper bound uses `|e^{iθ} - 1| ≤ min |θ| 2`, splitting the integral
-at $`|h| = T / (2\pi|n|)`.
+By Parseval's identity, the energy is $`\sum_n K(n) \|a_n\|^2`, with the multiplier
+$`K(n) = \int |e^{2\pi i n h/T} - 1|^2 / \|h\|^{1 + 2 s} \, dh`. This multiplier vanishes at
+$`n = 0` and is comparable to $`|n|^{2 s}` otherwise. The lower bound comes from the interval of
+$`h` on which $`|e^{2\pi i n h/T} - 1| \ge 1`. The upper bound uses
+$`|e^{i\theta} - 1| \le \min(|\theta|, 2)`, splitting the integral at $`|h| = T / (2\pi|n|)`.
 
 Unlike the Fourier description, differences behave well under nonlinear maps. If
 $`f : \mathbb{C} \to \mathbb{C}` is $`K`-Lipschitz then
@@ -51,20 +51,20 @@ here are those at which $`H^s` consists of continuous functions.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.slobodeckijEnergy T s a`: the Gagliardo–Slobodeckij energy of order $`s`
-  of $`a \in H^0`, as an extended nonnegative real.
+* {forward}`TauCeti.CircleSobolev.slobodeckijEnergy` applied to T s a: the Gagliardo–Slobodeckij
+  energy of order $`s` of $`a \in H^0`, as an extended nonnegative real.
 
 ## Main statements
 
 * {forward}`TauCeti.CircleSobolev.exists_slobodeckijEnergy_le`: for $`0 < s < 1` the energy of
-  $`a \in H^s` is at most a constant times `‖a‖²`.
+  $`a \in H^s` is at most a constant times $`\|a\|^2`.
 * {forward}`TauCeti.CircleSobolev.exists_norm_sq_le_slobodeckijEnergy`: conversely, for $`0 \le s`,
-  `‖a‖²` is at most the squared $`H^0` norm plus a constant times the energy.
+  $`\|a\|^2` is at most the squared $`H^0` norm plus a constant times the energy.
 * {forward}`TauCeti.CircleSobolev.exists_inclusion_eq_iff_slobodeckijEnergy_ne_top`: for
   $`0 < s < 1`, an element of $`H^0` lies in $`H^s` exactly when its energy is finite.
 * {forward}`TauCeti.CircleSobolev.slobodeckijEnergy_eq_lintegral_lintegral`: the energy is the
-  double integral `∫∫ ‖g y - g x‖² / ‖y - x‖ ^ (1 + 2 s) dy dx` of any measurable representative
-  $`g`.
+  double integral $`\iint \|g(y) - g(x)\|^2 / \|y - x\|^{1 + 2 s} \, dy \, dx` of any measurable
+  representative $`g`.
 * {forward}`TauCeti.CircleSobolev.exists_toLpₗᵢ_inclusion_eq_comp_of_lipschitzWith`: for
   $`0 < s < 1` and $`f` Lipschitz, $`f \circ u` lies in $`H^s` for every $`u \in H^s`, with energy
   at most $`K^2` times that of $`u`.
@@ -95,11 +95,11 @@ variable {s : ℝ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] (T : �
 /-- The *Gagliardo–Slobodeckij energy* of order {lean}`s` of an element {lean}`a` of $`H^0` on the
 circle {lean}`AddCircle T`:
 
-`∫ ‖τ_h a - a‖² / ‖h‖ ^ (1 + 2 s) dh`,
+$`\int \|\tau_h a - a\|^2 / \|h\|^{1 + 2 s} \, dh`,
 
 where $`\tau_h = \operatorname{rotate}(h)` is the rotation by $`h`, $`\|h\|` is the distance from
-$`h` to $`0` on the circle and `dh` is Lebesgue measure on the circle. For $`0 < s < 1` it is finite
-exactly on $`H^s`. -/
+$`h` to $`0` on the circle and $`dh` is Lebesgue measure on the circle. For $`0 < s < 1` it is
+finite exactly on $`H^s`. -/
 def slobodeckijEnergy (s : ℝ) (a : CircleSobolev 0 E) : ℝ≥0∞ :=
   ∫⁻ h : AddCircle T, ENNReal.ofReal (‖rotate h a - a‖ ^ 2 / ‖h‖ ^ (1 + 2 * s))
 
@@ -121,7 +121,7 @@ theorem slobodeckijEnergy_smul (s : ℝ) (z : ℂ) (a : CircleSobolev 0 E) :
 
 /-! ### The Fourier multiplier of the energy -/
 
-/-- The Fourier multiplier `∫ |e_n(h) - 1|² / ‖h‖ ^ (1 + 2 s) dh` of the energy. -/
+/-- The Fourier multiplier $`\int |e_n(h) - 1|^2 / \|h\|^{1 + 2 s} \, dh` of the energy. -/
 private def kernel (s : ℝ) (n : ℤ) : ℝ≥0∞ :=
   ∫⁻ h : AddCircle T, ENNReal.ofReal (‖AddCircle.fourier n h - 1‖ ^ 2 / ‖h‖ ^ (1 + 2 * s))
 
@@ -212,7 +212,7 @@ private theorem ofReal_mul_weight_le_kernel (hs : 0 ≤ s) {n : ℤ} (hn : n ≠
       field_simp
 
 /-- The radial majorant of the integrand of the multiplier at the frequency scale {lean}`m`:
-$`m^2 t^{1 - 2 s}` for `m t < 1` and $`4 t^{-1 - 2 s}` for $`m t \ge 1`. -/
+$`m^2 t^{1 - 2 s}` for {lean}`m * t < 1` and $`4 t^{-1 - 2 s}` for $`m t \ge 1`. -/
 private def majorant (s m : ℝ) (t : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (m ^ 2) *
       {t : ℝ | ENNReal.ofReal (m * t) < 1}.indicator (fun t ↦ ENNReal.ofReal (t ^ (1 - 2 * s))) t +
@@ -367,7 +367,7 @@ theorem exists_norm_sq_le_slobodeckijEnergy (hs : 0 ≤ s) :
   rw [ofReal_norm_sq_eq_tsum, coeff_inclusion]
 
 /-- *The Gagliardo–Slobodeckij energy is controlled by the norm of $`H^s`.* For $`0 < s < 1`, the
-energy of order {lean}`s` of $`a \in H^s` is at most a constant multiple of `‖a‖²`. -/
+energy of order {lean}`s` of $`a \in H^s` is at most a constant multiple of $`\|a\|^2`. -/
 theorem exists_slobodeckijEnergy_le (hs0 : 0 < s) (hs1 : s < 1) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ a : CircleSobolev s E,
       slobodeckijEnergy T s (inclusion hs0.le a) ≤ ENNReal.ofReal (C * ‖a‖ ^ 2) := by
@@ -409,7 +409,7 @@ theorem exists_inclusion_eq_iff_slobodeckijEnergy_ne_top (hs0 : 0 < s) (hs1 : s 
 /-! ### The energy as a double integral -/
 
 /-- The squared $`H^0` distance between {lean}`a` and its rotation by {lean}`h` is the integral of
-`‖g (x + h) - g x‖²`, for any representative {lean}`g` of the $`L^2` function of {lean}`a`. -/
+$`\|g(x + h) - g(x)\|^2`, for any representative {lean}`g` of the $`L^2` function of {lean}`a`. -/
 theorem enorm_rotate_sub_sq {a : CircleSobolev 0 ℂ} {g : AddCircle T → ℂ}
     (hg : toLpₗᵢ T a =ᵐ[haarAddCircle] g) (h : AddCircle T) :
     ‖rotate h a - a‖ₑ ^ 2 = ∫⁻ x, ‖g (x + h) - g x‖ₑ ^ 2 ∂haarAddCircle := by
@@ -425,8 +425,8 @@ theorem enorm_rotate_sub_sq {a : CircleSobolev 0 ℂ} {g : AddCircle T → ℂ}
     eLpNorm_two_sq_eq_lintegral ((Lp.aestronglyMeasurable _).congr hae)]
 
 /-- The energy of order {lean}`s` of $`a \in H^0` is the double integral
-`∫∫ ‖g y - g x‖² / ‖y - x‖ ^ (1 + 2 s) dy dx`, for any measurable representative {lean}`g` of the
-$`L^2` function of {lean}`a`. -/
+$`\iint \|g(y) - g(x)\|^2 / \|y - x\|^{1 + 2 s} \, dy \, dx`, for any measurable representative
+{lean}`g` of the $`L^2` function of {lean}`a`. -/
 theorem slobodeckijEnergy_eq_lintegral_lintegral {a : CircleSobolev 0 ℂ}
     {g : AddCircle T → ℂ} (hgm : Measurable g) (hg : toLpₗᵢ T a =ᵐ[haarAddCircle] g) (s : ℝ) :
     slobodeckijEnergy T s a = ∫⁻ x, ∫⁻ y, ‖g y - g x‖ₑ ^ 2 *

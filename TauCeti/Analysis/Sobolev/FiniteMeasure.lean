@@ -13,65 +13,78 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Integral.Bochner.Holder
 import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev inequalities on sets of finite measure
 
-Let `E` be a real normed space of dimension `n ≥ 1` with an additive Haar measure `μ`, and let
-`ω = μ(B(0, 1))`. On a set `Ω` of finite measure, `W^{1,p}_0(Ω)` embeds in `L^q(Ω)` whenever
-`1 ≤ p ≤ q < ∞` and `δ = 1/p - 1/q < 1/n`, with the explicit bound
+Let $`E` be a real normed space of dimension $`n \ge 1` with an additive Haar measure $`\mu`, and
+let $`\omega = \mu(B(0, 1))`. On a set $`\Omega` of finite measure, $`W^{1,p}_0(\Omega)` embeds in
+$`L^q(\Omega)` whenever $`1 \le p \le q < \infty` and $`\delta = 1/p - 1/q < 1/n`, with the explicit
+bound
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-1/n) ((1 - δ) / (1/n - δ)) ^ (1 - δ) μ(Ω) ^ (1/n - δ) ‖Du‖_{Lᵖ}`.
+$`\|u\|_{L^q} \le n^{-1} \omega^{-1/n} \left(\frac{1 - \delta}{1/n - \delta}\right)^{1 - \delta} \mu(\Omega)^{1/n - \delta} \|Du\|_{L^p}`.
 
-Unlike the Gagliardo–Nirenberg–Sobolev inequality `TauCeti.W1p.eLpNorm_value_le_mul_enorm_gradient`,
-which holds on every `Ω` with a constant independent of `Ω` but only for `p < n` and at the
-critical exponent `1/q = 1/p - 1/n`, this bound covers every dimension and every `p`, at the price
-of the factor `μ(Ω) ^ (1/n - δ)`. That factor is what makes it scale correctly: on a ball of
-radius `R` it is a multiple of `R ^ (1 - n δ)`, which is exactly how `‖u‖_{L^q} / ‖Du‖_{Lᵖ}`
-scales under dilation. In particular `W^{1,2}_0` of a ball embeds in some `L^q` with `q > 2` in
-every dimension, including `n = 1` and `n = 2`, where no critical exponent is available. The
-borderline case `p = n` is `TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient`.
+Unlike the Gagliardo–Nirenberg–Sobolev inequality
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_enorm_gradient`, which holds on every $`\Omega` with a
+constant independent of $`\Omega` but only for $`p < n` and at the critical exponent
+$`1/q = 1/p - 1/n`, this bound covers every dimension and every $`p`, at the price of the factor
+$`\mu(\Omega)^{1/n - \delta}`. That factor is what makes it scale correctly: on a ball of radius
+$`R` it is a multiple of $`R^{1 - n \delta}`, which is exactly how $`\|u\|_{L^q} / \|Du\|_{L^p}`
+scales under dilation. In particular $`W^{1,2}_0` of a ball embeds in some $`L^q` with $`q > 2` in
+every dimension, including $`n = 1` and $`n = 2`, where no critical exponent is available. The
+borderline case $`p = n` is
+{name (scope := "TauCeti.Analysis.Sobolev.Trudinger")}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient`.
 
-A `C¹` function `u` with compact support in `Ω` is bounded pointwise by the Riesz potential of
-`‖Du‖` of order one, `‖u x‖ ≤ (n ω)⁻¹ ∫_Ω ‖Du y‖ ‖x - y‖ ^ (1 - n) dy`
-(`TauCeti.enorm_le_lintegral_enorm_fderiv_mul_enorm_sub_rpow`), and that potential maps
-`Lᵖ(Ω)` to `L^q(Ω)` with the stated constant (`TauCeti.eLpNorm_setLIntegral_enorm_sub_rpow_mul_le`
-with `κ = 1/n`). The estimate then passes from test functions to their closure `W^{1,p}_0(Ω)`
-(`TauCeti.W1p.eLpNorm_value_le_of_forall_testFunction`).
+A $`C^1` function $`u` with compact support in $`\Omega` is bounded pointwise by the Riesz potential
+of $`\|Du\|` of order one,
+$`\|u(x)\| \le (n \omega)^{-1} \int_{\Omega} \|Du(y)\| \|x - y\|^{1 - n} \, dy`
+({name}`TauCeti.enorm_le_lintegral_enorm_fderiv_mul_enorm_sub_rpow`), and that potential maps
+$`L^p(\Omega)` to $`L^q(\Omega)` with the stated constant
+({name}`TauCeti.eLpNorm_setLIntegral_enorm_sub_rpow_mul_le` with $`\kappa = 1/n`). The estimate then
+passes from test functions to their closure $`W^{1,p}_0(\Omega)`
+({name}`TauCeti.W1p.eLpNorm_value_le_of_forall_testFunction`).
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv_of_lt`: the bound for compactly
-  supported `C¹` functions.
-* `TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`: the bound on
-  `W^{1,p}_0(Ω)`.
-* `TauCeti.Wkp.exists_norm_value_le_mul_norm_ofExponentLEL`: the `Lᵖ(Ω)` norm of
-  `u ∈ W^{k+1,p}(Ω)` with first-order part in `W^{1,p}_0(Ω)` is bounded by its `W^{k+1,s}(Ω)` norm
-  for `1/s - 1/p < 1/n`.
-* `TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`: the scale-invariant form
-  on a ball `B(x₀, R)`, with constant a multiple of `R ^ (1 - n δ)`.
-* `TauCeti.W1p.exists_forall_eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`: the same
-  bound with one constant `K` for all balls, `‖u‖_{L^q} ≤ K R ^ (1 - n δ) ‖∇u‖_{Lᵖ}`.
-* `TauCeti.W1p.exists_forall_eLpNorm_value_le_mul_enorm_gradient_of_measure_ne_top`: some
-  exponent `q > p` and constant `S` with `‖u‖_{L^q} ≤ S ‖∇u‖_{Lᵖ}` on `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.exists_forall_enorm_le_mul_enorm_gradient_of_measure_ne_top`: the Poincaré
-  inequality `‖u‖_{W^{1,p}} ≤ C ‖∇u‖_{Lᵖ}` on `W^{1,p}_0(Ω)`, for `p < ∞`.
-* `TauCeti.W1p.exists_mem_w1p0Submodule_tendsto_of_cauchySeq_gradient`: a sequence in
-  `W^{1,p}_0(Ω)` whose gradients are Cauchy in `Lᵖ(Ω)` converges in `W^{1,p}_0(Ω)`.
-* `TauCeti.W1p.isClosed_gradient_w1p0Submodule`: the gradients of `W^{1,p}_0(Ω)` form a closed
-  subspace of `Lᵖ(Ω)`.
-* `TauCeti.mul_two_sub_lt_two_mul_of_lt_two_mul`: for `r > 1`, the condition `r > n/2` implies
-  the condition `n (2 - r) < 2 r`, that is `r > 2n/(n+2)`, of the next two results.
-* `TauCeti.W1p0.integrable_mul_value_of_memLp`: for `r > max 1 (2n/(n+2))`, an `Lʳ(Ω)` function
-  times a `W^{1,2}_0(Ω)` function is integrable.
-* `TauCeti.W1p0.exists_norm_setIntegral_mul_value_le`: for `r > max 1 (2n/(n+2))`, the pairing
-  satisfies `|∫_Ω f v| ≤ C ‖f‖_{Lʳ(Ω)} ‖v‖` with `C` depending on `Ω` and `r` only.
-* `TauCeti.W1p0.exists_strongDual_apply_eq_setIntegral_of_memLp`: for `r > max 1 (2n/(n+2))`,
-  an `Lʳ(Ω)` function acts on `W^{1,2}_0(Ω)` as a continuous linear functional `v ↦ ∫_Ω f v`.
+* {forward}`TauCeti.eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv_of_lt`: the bound for compactly
+  supported $`C^1` functions.
+* {forward}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`: the bound on
+  $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.Wkp.exists_norm_value_le_mul_norm_ofExponentLEL`: the $`L^p(\Omega)` norm of
+  $`u \in W^{k+1,p}(\Omega)` with first-order part in $`W^{1,p}_0(\Omega)` is bounded by its
+  $`W^{k+1,s}(\Omega)` norm for $`1/s - 1/p < 1/n`.
+* {forward}`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`: the
+  scale-invariant form on a ball $`B(x_0, R)`, with constant a multiple of $`R^{1 - n \delta}`.
+* {forward}`TauCeti.W1p.exists_forall_eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball`: the
+  same bound with one constant $`K` for all balls,
+  $`\|u\|_{L^q} \le K R^{1 - n \delta} \|\nabla u\|_{L^p}`.
+* {forward}`TauCeti.W1p.exists_forall_eLpNorm_value_le_mul_enorm_gradient_of_measure_ne_top`: some
+  exponent $`q > p` and constant $`S` with $`\|u\|_{L^q} \le S \|\nabla u\|_{L^p}` on
+  $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.exists_forall_enorm_le_mul_enorm_gradient_of_measure_ne_top`: the Poincaré
+  inequality $`\|u\|_{W^{1,p}} \le C \|\nabla u\|_{L^p}` on $`W^{1,p}_0(\Omega)`, for $`p < \infty`.
+* {forward}`TauCeti.W1p.exists_mem_w1p0Submodule_tendsto_of_cauchySeq_gradient`: a sequence in
+  $`W^{1,p}_0(\Omega)` whose gradients are Cauchy in $`L^p(\Omega)` converges in
+  $`W^{1,p}_0(\Omega)`.
+* {forward}`TauCeti.W1p.isClosed_gradient_w1p0Submodule`: the gradients of $`W^{1,p}_0(\Omega)` form
+  a closed subspace of $`L^p(\Omega)`.
+* {forward}`TauCeti.mul_two_sub_lt_two_mul_of_lt_two_mul`: for $`r > 1`, the condition $`r > n/2`
+  implies the condition $`n (2 - r) < 2 r`, that is $`r > 2n/(n+2)`, of the next two results.
+* {forward}`TauCeti.W1p0.integrable_mul_value_of_memLp`: for $`r > \max(1, 2n/(n+2))`, an
+  $`L^r(\Omega)` function times a $`W^{1,2}_0(\Omega)` function is integrable.
+* {forward}`TauCeti.W1p0.exists_norm_setIntegral_mul_value_le`: for $`r > \max(1, 2n/(n+2))`, the
+  pairing satisfies $`|\int_{\Omega} f v| \le C \|f\|_{L^r(\Omega)} \|v\|` with $`C` depending on
+  $`\Omega` and $`r` only.
+* {forward}`TauCeti.W1p0.exists_strongDual_apply_eq_setIntegral_of_memLp`: for
+  $`r > \max(1, 2n/(n+2))`, an $`L^r(\Omega)` function acts on $`W^{1,2}_0(\Omega)` as a continuous
+  linear functional $`v \mapsto \int_{\Omega} f v`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Lemmas 7.12 and 7.14, and Theorem 7.10.
 -/
 
@@ -90,11 +103,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {u : E → F} {Ω : Set E}
 
-/-- **The Sobolev inequality on sets of finite measure, for compactly supported functions.** Let
-`n` be the dimension and `ω = μ(B(0, 1))`, and let `1 ≤ p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`
-(so `n ≥ 1`). If `u` is `C¹` with compact support inside a set `Ω`, then
+/-- *The Sobolev inequality on sets of finite measure, for compactly supported functions.* Let $`n`
+be the dimension and $`\omega = \mu(B(0, 1))`, and let $`1 \le p \le q < \infty` with
+$`\delta = 1/p - 1/q < 1/n` (so $`n \ge 1`). If {lean}`u` is $`C^1` with compact support inside a
+set {lean}`Ω`, then
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-1/n) ((1 - δ) / (1/n - δ)) ^ (1 - δ) μ(Ω) ^ (1/n - δ) ‖Du‖_{Lᵖ}`. -/
+$`\|u\|_{L^q} \le n^{-1} \omega^{-1/n} \left(\frac{1 - \delta}{1/n - \delta}\right)^{1 - \delta} \mu(\Omega)^{1/n - \delta} \|Du\|_{L^p}`.
+-/
 theorem eLpNorm_le_mul_measure_rpow_mul_eLpNorm_fderiv_of_lt (hu : ContDiff ℝ 1 u)
     (h2u : HasCompactSupport u) (hsupp : tsupport u ⊆ Ω) {p q : ℝ≥0}
     (hp : 1 ≤ p) (hpq : p ≤ q) {δ : ℝ} (hδ : (p : ℝ)⁻¹ - (q : ℝ)⁻¹ = δ)
@@ -162,13 +177,14 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Sobolev inequality on `W^{1,p}_0(Ω)` for `Ω` of finite measure.** Let `n` be the
-dimension and `ω = μ(B(0, 1))`, and let `p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n` (so `n ≥ 1`). If
-`Ω` has finite measure, then every `u ∈ W^{1,p}_0(Ω)` lies in `L^q(Ω)`, with
+/-- *The Sobolev inequality on $`W^{1,p}_0(\Omega)` for $`\Omega` of finite measure.* Let $`n` be
+the dimension and $`\omega = \mu(B(0, 1))`, and let $`p \le q < \infty` with
+$`\delta = 1/p - 1/q < 1/n` (so $`n \ge 1`). If $`\Omega` has finite measure, then every
+$`u \in W^{1,p}_0(\Omega)` lies in $`L^q(\Omega)`, with
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-1/n) ((1 - δ) / (1/n - δ)) ^ (1 - δ) μ(Ω) ^ (1/n - δ) ‖∇u‖_{Lᵖ}`.
+$`\|u\|_{L^q} \le n^{-1} \omega^{-1/n} ((1 - \delta) / (1/n - \delta))^{1 - \delta} \mu(\Omega)^{1/n - \delta} \|\nabla u\|_{L^p}`.
 
-No regularity of `Ω` is assumed. -/
+No regularity of $`\Omega` is assumed. -/
 theorem W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt
     (hOmega : mu Omega ≠ ∞) {q : ℝ≥0} (hpq : p ≤ q) {δ : ℝ}
     (hδ : p.toReal⁻¹ - (q : ℝ)⁻¹ = δ) (hδn : δ < (finrank ℝ E : ℝ)⁻¹)
@@ -195,10 +211,10 @@ theorem W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt
       (by exact_mod_cast hpp ▸ hp1) (by exact_mod_cast hpp ▸ hpq)
       (by rwa [ENNReal.coe_toNNReal_eq_toReal]) hδn
 
-/-- **The Sobolev inequality across exponents.** Let `n` be the dimension, let `Ω` have finite
-measure, and let `s ≤ p < ∞` with `1/s - 1/p < 1/n`. Then for every `k` the `Lᵖ(Ω)` norm of every
-`u ∈ W^{k+1,p}(Ω)` whose first-order part lies in `W^{1,p}_0(Ω)` is bounded by a fixed multiple of
-the `W^{k+1,s}(Ω)` norm of `u`. -/
+/-- *The Sobolev inequality across exponents.* Let $`n` be the dimension, let $`\Omega` have finite
+measure, and let $`s \le p < \infty` with $`1/s - 1/p < 1/n`. Then for every $`k` the $`L^p(\Omega)`
+norm of every $`u \in W^{k+1,p}(\Omega)` whose first-order part lies in $`W^{1,p}_0(\Omega)` is
+bounded by a fixed multiple of the $`W^{k+1,s}(\Omega)` norm of $`u`. -/
 theorem Wkp.exists_norm_value_le_mul_norm_ofExponentLEL {s : ℝ≥0∞} [Fact (1 ≤ s)] (hsp : s ≤ p)
     (hp_top : p ≠ ∞) [IsFiniteMeasure (mu.restrict (Omega : Set E))] {δ : ℝ}
     (hδ : s.toReal⁻¹ - p.toReal⁻¹ = δ) (hδn : δ < (finrank ℝ E : ℝ)⁻¹) :
@@ -234,14 +250,14 @@ theorem Wkp.exists_norm_value_le_mul_norm_ofExponentLEL {s : ℝ≥0∞} [Fact (
         mul_le_mul_of_nonneg_left ((W1p.norm_gradient_le _).trans (Wkp.norm_firstOrder_le k _))
           ENNReal.toReal_nonneg
 
-/-- **The Sobolev inequality on `W^{1,p}_0` of a ball.** Let `n` be the dimension and
-`ω = μ(B(0, 1))`, and let `p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`. If `Ω = B(x₀, R)`, then every
-`u ∈ W^{1,p}_0(Ω)` satisfies
+/-- *The Sobolev inequality on $`W^{1,p}_0` of a ball.* Let $`n` be the dimension and
+$`\omega = \mu(B(0, 1))`, and let $`p \le q < \infty` with $`\delta = 1/p - 1/q < 1/n`. If
+$`\Omega = B(x_0, R)`, then every $`u \in W^{1,p}_0(\Omega)` satisfies
 
-`‖u‖_{L^q} ≤ n⁻¹ ω ^ (-δ) ((1 - δ) / (1/n - δ)) ^ (1 - δ) R ^ (1 - n δ) ‖∇u‖_{Lᵖ}`.
+$`\|u\|_{L^q} \le n^{-1} \omega^{-\delta} ((1 - \delta) / (1/n - \delta))^{1 - \delta} R^{1 - n \delta} \|\nabla u\|_{L^p}`.
 
-The power `R ^ (1 - n δ)` is the one dictated by scaling, so the remaining constant depends only
-on `n`, `δ` and the normalization of `μ`. -/
+The power $`R^{1 - n \delta}` is the one dictated by scaling, so the remaining constant depends only
+on $`n`, {lean}`δ` and the normalization of $`\mu`. -/
 theorem W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball
     {x₀ : E} {R : ℝ} (hOmega : (Omega : Set E) = ball x₀ R)
     {q : ℝ≥0} (hpq : p ≤ q) {δ : ℝ} (hδ : p.toReal⁻¹ - (q : ℝ)⁻¹ = δ)
@@ -286,12 +302,13 @@ theorem W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball
     ring_nf
   linear_combination (n : ℝ)⁻¹ * ((1 - δ) / ((n : ℝ)⁻¹ - δ)) ^ (1 - δ) * R ^ (1 - n * δ) * hω'
 
-/-- **The Sobolev inequality on `W^{1,p}_0` of balls, with a uniform constant.** Let `n ≥ 1` be
-the dimension, and let `p ≤ q < ∞` with `δ = 1/p - 1/q < 1/n`. There is `K > 0`, depending only on
-`n`, `δ` and the normalization of `μ`, such that on every ball `Ω = B(x₀, R)` every
-`u ∈ W^{1,p}_0(Ω)` satisfies `‖u‖_{L^q} ≤ K R ^ (1 - n δ) ‖∇u‖_{Lᵖ}`. This is
-`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball` with its explicit constant
-named once for all balls, the form used by iteration arguments on families of balls. -/
+/-- *The Sobolev inequality on $`W^{1,p}_0` of balls, with a uniform constant.* Let $`n \ge 1` be
+the dimension, and let $`p \le q < \infty` with $`\delta = 1/p - 1/q < 1/n`. There is $`K > 0`,
+depending only on $`n`, {lean}`δ` and the normalization of $`\mu`, such that on every ball
+$`\Omega = B(x_0, R)` every $`u \in W^{1,p}_0(\Omega)` satisfies
+$`\|u\|_{L^q} \le K R^{1 - n \delta} \|\nabla u\|_{L^p}`. This is
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball` with its explicit
+constant named once for all balls, the form used by iteration arguments on families of balls. -/
 theorem W1p.exists_forall_eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball
     {q : ℝ≥0} (hpq : p ≤ q) {δ : ℝ} (hδ : p.toReal⁻¹ - (q : ℝ)⁻¹ = δ)
     (hδn : δ < (finrank ℝ E : ℝ)⁻¹) :
@@ -315,14 +332,14 @@ theorem W1p.exists_forall_eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_bal
     W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball hOmega hpq hδ hδn hu⟩
 
 omit [Fact (1 ≤ p)] in
-/-- **The Poincaré inequality on `W^{1,2}_0` of a ball.** If `Ω = B(x₀, R)`, then every
-`u ∈ W^{1,2}_0(Ω)` satisfies
+/-- *The Poincaré inequality on $`W^{1,2}_0` of a ball.* If $`\Omega = B(x_0, R)`, then every
+$`u \in W^{1,2}_0(\Omega)` satisfies
 
-`‖u‖_{L²} ≤ R ‖∇u‖_{L²}`,
+$`\|u\|_{L^2} \le R \|\nabla u\|_{L^2}`,
 
 for every additive Haar measure. This is
-`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball` at `p = q = 2`, where the
-constant reduces to `R`. -/
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_enorm_gradient_of_eq_ball` at $`p = q = 2`, where
+the constant reduces to {lean}`R`. -/
 theorem W1p.norm_value_le_mul_norm_gradient_of_eq_ball [Nontrivial E] {x₀ : E} {R : ℝ}
     (hR : 0 < R) (hOmega : (Omega : Set E) = ball x₀ R) {u : W1p mu Omega 2}
     (hu : u ∈ w1p0Submodule mu Omega 2) :
@@ -335,11 +352,12 @@ theorem W1p.norm_value_le_mul_norm_gradient_of_eq_ball [Nontrivial E] {x₀ : E}
   have := ENNReal.toReal_mono (ENNReal.mul_ne_top ENNReal.ofReal_ne_top eNorm_ne_top) h
   rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hR.le, toReal_eNorm, ← Lp.norm_def] at this
 
-/-- **A Sobolev inequality on `W^{1,p}_0(Ω)` with a gain of integrability.** If `Ω` has finite
-measure, `n ≥ 1` and `p < ∞`, there are an exponent `q > p` and a constant `S` such that
-`‖u‖_{L^q} ≤ S ‖∇u‖_{Lᵖ}` for every `u ∈ W^{1,p}_0(Ω)`. This holds in every dimension; see
-`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt` for explicit `q` and
-`S`. -/
+/-- *A Sobolev inequality on $`W^{1,p}_0(\Omega)` with a gain of integrability.* If $`\Omega` has
+finite measure, $`n \ge 1` and $`p < \infty`, there are an exponent $`q > p` and a constant $`S`
+such that $`\|u\|_{L^q} \le S \|\nabla u\|_{L^p}` for every $`u \in W^{1,p}_0(\Omega)`. This holds
+in every dimension; see
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt` for explicit $`q` and
+$`S`. -/
 theorem W1p.exists_forall_eLpNorm_value_le_mul_enorm_gradient_of_measure_ne_top [Nontrivial E]
     (hp : p ≠ ∞) (hOmega : mu Omega ≠ ∞) :
     ∃ q : ℝ≥0∞, p < q ∧ ∃ S : ℝ≥0, ∀ u ∈ w1p0Submodule mu Omega p,
@@ -377,11 +395,11 @@ theorem W1p.exists_forall_eLpNorm_value_le_mul_enorm_gradient_of_measure_ne_top 
   exact W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt hOmega hpq.le
     (by rw [hq, inv_inv]; ring) hδn hu
 
-/-- **The Poincaré inequality on `W^{1,p}_0(Ω)` for `Ω` of finite measure.** In dimension
-`n ≥ 1` and for `p < ∞`, there is a constant `C` with `‖u‖_{W^{1,p}} ≤ C ‖∇u‖_{Lᵖ}` for every
-`u ∈ W^{1,p}_0(Ω)`. This is the case `q = p` of
-`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`, which bounds the value.
-No regularity of `Ω` is assumed. -/
+/-- *The Poincaré inequality on $`W^{1,p}_0(\Omega)` for $`\Omega` of finite measure.* In dimension
+$`n \ge 1` and for $`p < \infty`, there is a constant $`C` with
+$`\|u\|_{W^{1,p}} \le C \|\nabla u\|_{L^p}` for every $`u \in W^{1,p}_0(\Omega)`. This is the case
+$`q = p` of {name}`TauCeti.W1p.eLpNorm_value_le_mul_measure_rpow_mul_enorm_gradient_of_lt`, which
+bounds the value. No regularity of $`\Omega` is assumed. -/
 theorem W1p.exists_forall_enorm_le_mul_enorm_gradient_of_measure_ne_top [Nontrivial E]
     (hp : p ≠ ∞) (hOmega : mu Omega ≠ ∞) :
     ∃ C : ℝ≥0, ∀ u ∈ w1p0Submodule mu Omega p, ‖u‖ₑ ≤ C * ‖W1p.gradient u‖ₑ := by
@@ -401,9 +419,9 @@ theorem W1p.exists_forall_enorm_le_mul_enorm_gradient_of_measure_ne_top [Nontriv
   rw [Lp.eNorm_def]
   exact hval u hu
 
-/-- **Completeness of `W^{1,p}_0(Ω)` in the gradient norm.** If `Ω` has finite measure, `n ≥ 1` and
-`p < ∞`, a sequence in `W^{1,p}_0(Ω)` whose gradients form a Cauchy sequence in `Lᵖ(Ω)` converges in
-`W^{1,p}(Ω)` to an element of `W^{1,p}_0(Ω)`. -/
+/-- *Completeness of $`W^{1,p}_0(\Omega)` in the gradient norm.* If $`\Omega` has finite measure,
+$`n \ge 1` and $`p < \infty`, a sequence in $`W^{1,p}_0(\Omega)` whose gradients form a Cauchy
+sequence in $`L^p(\Omega)` converges in $`W^{1,p}(\Omega)` to an element of $`W^{1,p}_0(\Omega)`. -/
 theorem W1p.exists_mem_w1p0Submodule_tendsto_of_cauchySeq_gradient [Nontrivial E]
     (hp : p ≠ ∞) (hOmega : mu Omega ≠ ∞) {u : ℕ → W1p mu Omega p}
     (hu : ∀ n, u n ∈ w1p0Submodule mu Omega p)
@@ -430,9 +448,9 @@ theorem W1p.exists_mem_w1p0Submodule_tendsto_of_cauchySeq_gradient [Nontrivial E
   exact ⟨v, (w1p0Submodule mu Omega p).isClosed.mem_of_tendsto hv (Filter.Eventually.of_forall hu),
     hv⟩
 
-/-- **The gradients of `W^{1,p}_0(Ω)` are closed in `Lᵖ(Ω)`.** If `Ω` has finite measure, `n ≥ 1`
-and `p < ∞`, the gradients of the elements of `W^{1,p}_0(Ω)` form a closed subspace of
-`Lᵖ(Ω; E)`. -/
+/-- *The gradients of $`W^{1,p}_0(\Omega)` are closed in $`L^p(\Omega)`.* If $`\Omega` has finite
+measure, $`n \ge 1` and $`p < \infty`, the gradients of the elements of $`W^{1,p}_0(\Omega)` form a
+closed subspace of $`L^p(\Omega; E)`. -/
 theorem W1p.isClosed_gradient_w1p0Submodule [Nontrivial E] (hp : p ≠ ∞) (hOmega : mu Omega ≠ ∞) :
     IsClosed (((w1p0Submodule mu Omega p).toSubmodule.map
       (W1p.gradient (mu := mu) (Omega := Omega) (p := p)).toLinearMap :
@@ -451,8 +469,9 @@ end W1p0
 
 section DualPairing
 
-/-- **`r > n/2` implies `r > 2n/(n+2)`.** For `n ≥ 0` and `r > 1`, the condition `n < 2 r`
-gives `n (2 - r) < 2 r`, the range of exponents in which `Lʳ(Ω)` acts on `W^{1,2}_0(Ω)`. -/
+/-- *$`r > n/2` implies $`r > 2n/(n+2)`.* For $`n \ge 0` and $`r > 1`, the condition
+{lean}`n < 2 * r` gives $`n (2 - r) < 2 r`, the range of exponents in which $`L^r(\Omega)` acts on
+$`W^{1,2}_0(\Omega)`. -/
 theorem mul_two_sub_lt_two_mul_of_lt_two_mul {n r : ℝ} (hn : 0 ≤ n) (hr : 1 < r)
     (hnr : n < 2 * r) : n * (2 - r) < 2 * r := by
   nlinarith [mul_nonneg hn (sub_nonneg.2 hr.le)]
@@ -461,8 +480,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E}
 
-/-- The pairing `v ↦ ∫_Ω f v` on `W^{1,2}_0(Ω)` as a linear map, given that each product
-`f v` is integrable. -/
+/-- The pairing $`v \mapsto \int_{\Omega} f v` on $`W^{1,2}_0(\Omega)` as a linear map, given that
+each product $`f v` is integrable. -/
 private def W1p0.setIntegralMulₗ (f : E → ℝ)
     (hint : ∀ v : W1p0 mu Omega 2,
       Integrable (fun x => f x * W1p.value (v : W1p mu Omega 2) x) (mu.restrict Omega)) :
@@ -482,10 +501,10 @@ private def W1p0.setIntegralMulₗ (f : E → ℝ)
     rw [hx, Pi.smul_apply, smul_eq_mul]
     ring
 
-/-- **`Lʳ` functions are integrable against `W^{1,2}_0(Ω)`.** Let `n ≥ 1` be the dimension, let
-`Ω` have finite measure, and let `r > 1` with `n (2 - r) < 2 r`. For `f ∈ Lʳ(Ω)` and
-`v ∈ W^{1,2}_0(Ω)`, the product `f v` is integrable on `Ω`: by the Sobolev inequality `v` lies in
-some `Lᵗ(Ω)` with `1/r + 1/t ≤ 1`. -/
+/-- *$`L^r` functions are integrable against $`W^{1,2}_0(\Omega)`.* Let $`n \ge 1` be the dimension,
+let $`\Omega` have finite measure, and let $`r > 1` with $`n (2 - r) < 2 r`. For
+$`f \in L^r(\Omega)` and $`v \in W^{1,2}_0(\Omega)`, the product $`f v` is integrable on $`\Omega`:
+by the Sobolev inequality {lean}`v` lies in some $`L^t(\Omega)` with $`1/r + 1/t \le 1`. -/
 theorem W1p0.integrable_mul_value_of_memLp [Nontrivial E]
     (hOmega : mu Omega ≠ ∞) {r : ℝ≥0} (hr : 1 < r)
     (hrn : (finrank ℝ E : ℝ) * (2 - r) < 2 * r)
@@ -508,10 +527,11 @@ theorem W1p0.integrable_mul_value_of_memLp [Nontrivial E]
     exact_mod_cast hle
   exact (hf.mul hmemt (hpqr := ENNReal.HolderTriple.of _ _)).integrable hq1
 
-/-- **The `Lʳ` pairing on `W^{1,2}_0(Ω)` is bounded.** Let `n ≥ 1` be the dimension, let `Ω` have
-finite measure, and let `r > 1` with `n (2 - r) < 2 r`, that is `r > 2n/(n + 2)` (which is
-automatic for `n ≤ 2`). There is a constant `C`, depending on `Ω` and `r` only, with
-`|∫_Ω f v| ≤ C ‖f‖_{Lʳ(Ω)} ‖v‖` for every `f ∈ Lʳ(Ω)` and every `v ∈ W^{1,2}_0(Ω)`. -/
+/-- *The $`L^r` pairing on $`W^{1,2}_0(\Omega)` is bounded.* Let $`n \ge 1` be the dimension, let
+$`\Omega` have finite measure, and let $`r > 1` with $`n (2 - r) < 2 r`, that is $`r > 2n/(n + 2)`
+(which is automatic for $`n \le 2`). There is a constant $`C`, depending on $`\Omega` and {lean}`r`
+only, with $`|\int_{\Omega} f v| \le C \|f\|_{L^r(\Omega)} \|v\|` for every $`f \in L^r(\Omega)` and
+every $`v \in W^{1,2}_0(\Omega)`. -/
 theorem W1p0.exists_norm_setIntegral_mul_value_le [Nontrivial E]
     (hOmega : mu Omega ≠ ∞) {r : ℝ≥0} (hr : 1 < r)
     (hrn : (finrank ℝ E : ℝ) * (2 - r) < 2 * r) :
@@ -551,11 +571,11 @@ theorem W1p0.exists_norm_setIntegral_mul_value_le [Nontrivial E]
         ν.real univ ^ (1 - (r : ℝ)⁻¹ - (t : ℝ)⁻¹) := by gcongr
     _ = _ := by ring
 
-/-- **An `Lʳ` function acts continuously on `W^{1,2}_0(Ω)`.** Let `n ≥ 1` be the dimension, let
-`Ω` have finite measure, and let `r > 1` with `n (2 - r) < 2 r`, that is `r > 2n/(n + 2)` (which
-is automatic for `n ≤ 2`). For `f ∈ Lʳ(Ω)`, the pairing `v ↦ ∫_Ω f v` is a continuous linear
-functional on `W^{1,2}_0(Ω)`. This is the right-hand side of the weak
-formulation of an elliptic equation with `Lʳ` data. -/
+/-- *An $`L^r` function acts continuously on $`W^{1,2}_0(\Omega)`.* Let $`n \ge 1` be the dimension,
+let $`\Omega` have finite measure, and let $`r > 1` with $`n (2 - r) < 2 r`, that is
+$`r > 2n/(n + 2)` (which is automatic for $`n \le 2`). For $`f \in L^r(\Omega)`, the pairing
+$`v \mapsto \int_{\Omega} f v` is a continuous linear functional on $`W^{1,2}_0(\Omega)`. This is
+the right-hand side of the weak formulation of an elliptic equation with $`L^r` data. -/
 theorem W1p0.exists_strongDual_apply_eq_setIntegral_of_memLp [Nontrivial E]
     (hOmega : mu Omega ≠ ∞) {r : ℝ≥0} (hr : 1 < r)
     (hrn : (finrank ℝ E : ℝ) * (2 - r) < 2 * r)

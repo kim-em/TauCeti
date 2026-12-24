@@ -9,15 +9,18 @@ public import TauCeti.Analysis.Complex.Euclidean.Plane
 public import TauCeti.Analysis.Complex.ReImTopology
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.Basic
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex coordinates for the model half-disc
 
-The affine isometry `TauCeti.halfDiscChart x` takes an upper half-disc about a real point `x`
-to `TauCeti.halfDisc r`, with normal coordinate first. This file provides its coordinate,
-closure, flat-segment and measure-transport formulas independently of Sobolev traces and Morrey
-theory, and the fact that the half-disc `{z | |z| < r, 0 < Im z}` of `ℂ` is a Lipschitz domain
-(`TauCeti.isLipschitzDomain_complexHalfDisc`).
+The affine isometry {forward_lean}`TauCeti.halfDiscChart x` takes an upper half-disc about a real
+point $`x` to {forward_lean}`TauCeti.halfDisc r`, with normal coordinate first. This file provides
+its coordinate, closure, flat-segment and measure-transport formulas independently of Sobolev traces
+and Morrey theory, and the fact that the half-disc $`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\}`
+of $`\mathbb{C}` is a Lipschitz domain ({forward}`TauCeti.isLipschitzDomain_complexHalfDisc`).
 -/
 
 public section
@@ -28,8 +31,8 @@ open Metric Set MeasureTheory TopologicalSpace Filter Topology
 
 namespace TauCeti
 
-/-- The half-disc `{z | |z| < r, 0 < Im z}` is a Lipschitz domain: `Complex.equivRealProdL2Swap`
-maps it onto the model half-disc `TauCeti.halfDisc r`. -/
+/-- The half-disc $`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\}` is a Lipschitz domain:
+{name}`Complex.equivRealProdL2Swap` maps it onto the model half-disc {lean}`TauCeti.halfDisc r`. -/
 theorem isLipschitzDomain_complexHalfDisc (r : ℝ) :
     (Complex.equivRealProdL2Swap ⁻¹' (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))).IsLipschitzDomain
       ℝ := by
@@ -38,12 +41,13 @@ theorem isLipschitzDomain_complexHalfDisc (r : ℝ) :
     image_preimage_eq _ Complex.equivRealProdL2Swap.surjective]
   exact isLipschitzDomain_halfDisc r
 
-/-! ### The chart at a real point -/
+/-! ## The chart at a real point -/
 
-/-- The chart at `x ∈ ℂ` for the model half-disc: the affine isometry
-`z ↦ (im (z - x), re (z - x))` from `ℂ` to `WithLp 2 (ℝ × ℝ)`, whose first coordinate is the
-normal coordinate of `TauCeti.halfDisc`. For real `x` it takes `D_r(x) ∩ {0 < im}` onto
-`TauCeti.halfDisc r` (`TauCeti.halfDiscChart_symm_preimage`). -/
+/-- The chart at $`x \in \mathbb{C}` for the model half-disc: the affine isometry
+$`z \mapsto (im (z - x), re (z - x))` from $`\mathbb{C}` to {lean}`WithLp 2 (ℝ × ℝ)`, whose first
+coordinate is the normal coordinate of {name}`TauCeti.halfDisc`. For real {lean}`x` it takes
+$`D_r(x) \cap \{0 < \operatorname{im}\}` onto {forward_lean}`TauCeti.halfDisc r`
+({forward}`TauCeti.halfDiscChart_symm_preimage`). -/
 def halfDiscChart (x : ℂ) : ℂ ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ) :=
   (AffineIsometryEquiv.vaddConst ℝ x).symm.trans
     Complex.equivRealProdL2Swap.toAffineIsometryEquiv
@@ -62,7 +66,7 @@ theorem halfDiscChart_symm_apply (x : ℂ) (w : WithLp 2 (ℝ × ℝ)) :
   cases w
   simp
 
-/-- The chart at `x` sends `x` to the origin. -/
+/-- The chart at {lean}`x` sends {lean}`x` to the origin. -/
 theorem halfDiscChart_self (x : ℂ) : halfDiscChart x x = 0 := by
   simp only [halfDiscChart_apply, sub_self, Complex.zero_im, Complex.zero_re]
   rfl
@@ -78,19 +82,21 @@ theorem im_halfDiscChart_symm {x : ℂ} (hx : x.im = 0) (w : WithLp 2 (ℝ × �
     ((halfDiscChart x).symm w).im = w.fst := by
   simp [hx]
 
-/-- The upper half-disc `D_r(x) ∩ {0 < im}` about a real point `x`, as an open set. -/
+/-- The upper half-disc $`D_r(x) \cap \{0 < \operatorname{im}\}` about a real point {lean}`x`, as an
+open set. -/
 abbrev upperHalfDisc (x : ℂ) (r : ℝ) : Opens ℂ :=
   Opens.upperHalf ⟨ball x r, isOpen_ball⟩
 
-/-- For real `x` the chart pulls the upper half-disc `D_r(x) ∩ {0 < im}` back to the model
-half-disc `TauCeti.halfDisc r`. -/
+/-- For real {lean}`x` the chart pulls the upper half-disc $`D_r(x) \cap \{0 < \operatorname{im}\}`
+back to the model half-disc {lean}`TauCeti.halfDisc r`. -/
 theorem halfDiscChart_symm_preimage {x : ℂ} (hx : x.im = 0) (r : ℝ) :
     (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) = (halfDiscChart x).symm ⁻¹' (upperHalfDisc x r) := by
   ext w
   simp only [SetLike.mem_coe, mem_halfDisc, mem_preimage, Opens.mem_upperHalf, Opens.mem_mk,
     mem_ball, dist_eq_norm, norm_halfDiscChart_symm_sub, im_halfDiscChart_symm hx]
 
-/-- The chart maps the closed model half-disc into `closedBall x r ∩ {0 ≤ im}`. -/
+/-- The chart maps the closed model half-disc into
+$`\operatorname{closedBall}(x, r) \cap \{0 \le \operatorname{im}\}`. -/
 theorem halfDiscChart_symm_mapsTo_closure {x : ℂ} (hx : x.im = 0) {r : ℝ} :
     MapsTo (halfDiscChart x).symm (closure (halfDisc r : Set (WithLp 2 (ℝ × ℝ))))
       (closedBall x r ∩ {z | 0 ≤ z.im}) := by
@@ -103,14 +109,14 @@ theorem halfDiscChart_symm_mapsTo_closure {x : ℂ} (hx : x.im = 0) {r : ℝ} :
   · rw [coe_halfDisc, ball_eq_empty.2 (not_lt.1 hr), empty_inter, closure_empty] at hw
     exact hw.elim
 
-/-- The chart maps the flat segment into the real points of `closedBall x r`. -/
+/-- The chart maps the flat segment into the real points of {lean}`closedBall x r`. -/
 theorem halfDiscChart_symm_mapsTo_flatSegment {x : ℂ} (hx : x.im = 0) {r : ℝ} :
     MapsTo (halfDiscChart x).symm (halfDiscFlatSegment r) (closedBall x r ∩ {z | z.im = 0}) :=
   fun w hw => ⟨by rw [mem_closedBall, dist_eq_norm, norm_halfDiscChart_symm_sub]
                   exact (mem_halfDiscFlatSegment.1 hw).1,
     by rw [mem_ofPred_eq, im_halfDiscChart_symm hx]; exact (mem_halfDiscFlatSegment.1 hw).2⟩
 
-/-- Almost-everywhere equality on `U` transports to the model half-disc of an admissible
+/-- Almost-everywhere equality on {lean}`U` transports to the model half-disc of an admissible
 half-disc. -/
 theorem ae_eq_comp_halfDiscChart_symm {β : Type*} {U : Set ℂ} {x : ℂ} (hx : x.im = 0)
     {r : ℝ} (hxr : (upperHalfDisc x r : Set ℂ) ⊆ U) {f g : ℂ → β}

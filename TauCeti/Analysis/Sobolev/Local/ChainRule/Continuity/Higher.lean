@@ -12,47 +12,53 @@ import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of composition in `W^{k,p}_loc` at every order
+# Continuity of composition in $`W^{k,p}_{\operatorname{loc}}` at every order
 
-Let `p > 2`, let `Ω` be an open planar domain, and let `F` and `G` be finite-dimensional real
-normed spaces. Let `g : F → G` be `C^{k+1}` on an open set `W`, and let `u₀ ∈ W^{k+1,p}_loc(Ω)`
-map `Ω` into `W`. If maps `uₙ`, eventually continuous on every compact subset of `Ω`, converge to
-`u₀` locally uniformly on `Ω` and in `W^{k+1,p}` on every compact subset of `Ω`, then
-`g ∘ uₙ → g ∘ u₀` in `W^{k+1,p}` on every compact subset of `Ω`
-(`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`). This is the continuity of the
-composition operator `u ↦ g ∘ u` on local Sobolev maps, at every positive order.
+Let $`p > 2`, let $`\Omega` be an open planar domain, and let $`F` and $`G` be finite-dimensional
+real normed spaces. Let $`g : F \to G` be $`C^{k+1}` on an open set $`W`, and let
+$`u_0 \in W^{k+1,p}_{\operatorname{loc}}(\Omega)` map $`\Omega` into $`W`. If maps $`u_n`,
+eventually continuous on every compact subset of $`\Omega`, converge to $`u_0` locally uniformly on
+$`\Omega` and in $`W^{k+1,p}` on every compact subset of $`\Omega`, then
+$`g \circ u_n \to g \circ u_0` in $`W^{k+1,p}` on every compact subset of $`\Omega`
+({forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`). This is the continuity of the
+composition operator $`u \mapsto g \circ u` on local Sobolev maps, at every positive order.
 
 The proof is an induction on the order, starting from the order-one statement
-`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub`. Fix a compact set `K ⊆ Ω` and a relatively
-compact open set `V` with `K ⊆ V` and `closure V ⊆ Ω`. On `V` the weak derivative of
-`g ∘ uₙ - g ∘ u₀` is `Dg(uₙ) ∘ Duₙ - Dg(u₀) ∘ Du₀`, and
+{name}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub`. Fix a compact set $`K \subseteq \Omega`
+and a relatively compact open set $`V` with $`K \subseteq V` and
+$`\operatorname{closure}(V) \subseteq \Omega`. On $`V` the weak derivative of
+$`g \circ u_n - g \circ u_0` is $`Dg(u_n) \circ Du_n - Dg(u_0) \circ Du_0`, and
 
-`Dg(uₙ) ∘ Duₙ - Dg(u₀) ∘ Du₀ = (Dg(uₙ) - Dg(u₀)) ∘ Duₙ + Dg(u₀) ∘ D(uₙ - u₀)`.
+$`Dg(u_n) \circ Du_n - Dg(u_0) \circ Du_0 = (Dg(u_n) - Dg(u_0)) \circ Du_n + Dg(u_0) \circ D(u_n - u_0)`.
 
-Since `Dg` is `C^k`, the induction hypothesis gives `Dg ∘ uₙ → Dg ∘ u₀` in `W^{k,p}(closure V)`
-(for `k ≥ 1`), while `D(uₙ - u₀) → 0` in `W^{k,p}(V)`. The local product bound
-`TauCeti.exists_eLpNormWkp_succ_bilin_le` for the bilinear map `(A, B) ↦ A ∘L B` estimates both
-terms in `W^{k,p}(K)` by products of these norms on `V`, so both tend to `0`.
+Since $`Dg` is $`C^k`, the induction hypothesis gives $`Dg \circ u_n \to Dg \circ u_0` in
+$`W^{k,p}(\operatorname{closure}(V))` (for $`k \ge 1`), while $`D(u_n - u_0) \to 0` in
+$`W^{k,p}(V)`. The local product bound {name}`TauCeti.exists_eLpNormWkp_succ_bilin_le` for the
+bilinear map $`(A, B) \mapsto A \circ B`, the composition of continuous linear maps, estimates both
+terms in $`W^{k,p}(K)` by products of these norms on $`V`, so both tend to $`0`.
 
-The derivative count matches the order-one statement: convergence in `W^{k+1,p}` needs `g` to be
-`C^{k+1}`, given the locally uniform convergence. For `p > 2`, Morrey's embedding turns
-`W^{k+1,p}_loc` convergence of continuous maps into locally uniform convergence
-(`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul`), so for maps continuous
-on `Ω` the hypothesis can be dropped
-(`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn`).
+The derivative count matches the order-one statement: convergence in $`W^{k+1,p}` needs $`g` to be
+$`C^{k+1}`, given the locally uniform convergence. For $`p > 2`, Morrey's embedding turns
+$`W^{k+1,p}_{\operatorname{loc}}` convergence of continuous maps into locally uniform convergence
+({name}`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul`), so for maps
+continuous on $`\Omega` the hypothesis can be dropped
+({forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn`).
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`: continuity of composition with a
-  `C^{k+1}` map in `W^{k+1,p}` on compact subsets.
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn`: the same for a limit
-  continuous on `Ω`, without the locally uniform convergence hypothesis.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`: continuity of composition with a
+  $`C^{k+1}` map in $`W^{k+1,p}` on compact subsets.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn`: the same for a
+  limit continuous on $`\Omega`, without the locally uniform convergence hypothesis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -69,12 +75,15 @@ variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   {Ω : Opens ℂ} {p : ℝ≥0}
 
 omit [FiniteDimensional ℝ F] in
-/-- The estimate behind the inductive step of `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`.
-Let `V` be open, `K ⊆ V`, let `c` bound the product `(A, B) ↦ A ∘L B` from `W^{k+1,p}(V)` to
-`W^{k+1,p}(K)`, and let `Du` be a weak derivative of `u₀` on `V`. For `v` continuous on `V` with
-`‖v - u₀‖_{W^{k+2,p}(V)}` finite, the `W^{k+2,p}(K)` norm of `g ∘ v - g ∘ u₀` is bounded through
-its `W^{1,p}(K)` norm, `‖Dg ∘ v - Dg ∘ u₀‖_{W^{k+1,p}(V)}` and `‖v - u₀‖_{W^{k+2,p}(V)}`: the weak
-derivative of `g ∘ v - g ∘ u₀` is `(Dg(v) - Dg(u₀)) ∘ Dv + Dg(u₀) ∘ D(v - u₀)`. -/
+/-- The estimate behind the inductive step of
+{forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`. Let {lean}`V` be open,
+$`K \subseteq V`, let {lean}`c` bound the product $`(A, B) \mapsto A \circ B`, the composition of
+continuous linear maps, from $`W^{k+1,p}(V)` to $`W^{k+1,p}(K)`, and let {lean}`Du` be a weak
+derivative of {lean}`u₀` on {lean}`V`. For {lean}`v` continuous on {lean}`V` with
+$`\|v - u_0\|_{W^{k+2,p}(V)}` finite, the $`W^{k+2,p}(K)` norm of $`g \circ v - g \circ u_0` is
+bounded through its $`W^{1,p}(K)` norm, $`\|Dg \circ v - Dg \circ u_0\|_{W^{k+1,p}(V)}` and
+$`\|v - u_0\|_{W^{k+2,p}(V)}`: the weak derivative of $`g \circ v - g \circ u_0` is
+$`(Dg(v) - Dg(u_0)) \circ Dv + Dg(u_0) \circ D(v - u_0)`. -/
 private theorem eLpNormWkp_succ_succ_comp_sub_le {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] (hp1 : (1 : ℝ≥0∞) ≤ p) {k : ℕ} {V : Opens ℂ}
     {K : Set ℂ} (hKV : K ⊆ V) {c : ℝ≥0∞}
@@ -116,8 +125,9 @@ private theorem eLpNormWkp_succ_succ_comp_sub_le {G : Type*} [NormedAddCommGroup
     exact (eLpNormWkp_add_le hp1).trans (add_le_add hDV le_rfl)
   · gcongr
 
-/-- `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub` for values in a universe at least that
-of `F`, so that the induction can pass from `g` to its derivative, valued in `F →L[ℝ] G`. -/
+/-- {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub` for values in a universe at least
+that of {lean}`F`, so that the induction can pass from {lean}`g` to its derivative, valued in
+{lean}`F →L[ℝ] G`. -/
 private theorem tendsto_eLpNormWkp_succ_comp_sub_aux (hp : 2 < p) (k : ℕ) {G : Type (max uF uG)}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {ι : Type*} {l : Filter ι}
     {u : ι → ℂ → F} {u₀ : ℂ → F} {g : F → G} {W : Set F} (hu₀ : MemWkpLoc p Ω (k + 1) u₀)
@@ -215,12 +225,13 @@ private theorem tendsto_eLpNormWkp_succ_comp_sub_aux (hp : 2 < p) (k : ℕ) {G :
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
       (.of_forall fun _ => zero_le) key
 
-/-- **Continuity of composition in `W^{k+1,p}_loc`.** Let `p > 2`, let `F` and `G` be
-finite-dimensional, let `g : F → G` be `C^{k+1}` on an open set `W`, and let
-`u₀ ∈ W^{k+1,p}_loc(Ω)` map `Ω` into `W`. Let maps `uₙ` converge to `u₀` locally uniformly on
-`Ω`, and for every compact `K ⊆ Ω` let `uₙ` be eventually continuous on `K` with
-`‖uₙ - u₀‖_{W^{k+1,p}(K)} → 0`. Then `‖g ∘ uₙ - g ∘ u₀‖_{W^{k+1,p}(K)} → 0` for every compact
-`K ⊆ Ω`. At order one this is `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub`. -/
+/-- *Continuity of composition in $`W^{k+1,p}_{\operatorname{loc}}`.* Let $`p > 2`, let {lean}`F`
+and {lean}`G` be finite-dimensional, let $`g : F \to G` be $`C^{k+1}` on an open set {lean}`W`, and
+let $`u_0 \in W^{k+1,p}_{\operatorname{loc}}(\Omega)` map {lean}`Ω` into {lean}`W`. Let maps $`u_n`
+converge to {lean}`u₀` locally uniformly on {lean}`Ω`, and for every compact $`K \subseteq \Omega`
+let $`u_n` be eventually continuous on {lean}`K` with $`\|u_n - u_0\|_{W^{k+1,p}(K)} \to 0`. Then
+$`\|g \circ u_n - g \circ u_0\|_{W^{k+1,p}(K)} \to 0` for every compact $`K \subseteq \Omega`. At
+order one this is {name}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub`. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub {G : Type uG} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [FiniteDimensional ℝ G] (hp : 2 < p) {k : ℕ} {ι : Type*} {l : Filter ι}
     {u : ι → ℂ → F} {u₀ : ℂ → F} {g : F → G} {W : Set F} (hu₀ : MemWkpLoc p Ω (k + 1) u₀)
@@ -246,13 +257,14 @@ theorem MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub {G : Type uG} [NormedAddCommG
     simp
   simpa only [heq] using h
 
-/-- **Continuity of composition in `W^{k+1,p}_loc` for continuous maps.** Let `p > 2`, let `F`
-and `G` be finite-dimensional, let `g : F → G` be `C^{k+1}` on an open set `W`, and let
-`u₀ ∈ W^{k+1,p}_loc(Ω)` be continuous on `Ω` with `u₀(Ω) ⊆ W`. For every compact `K ⊆ Ω` let maps
-`uₙ` be eventually continuous on `K` with `‖uₙ - u₀‖_{W^{k+1,p}(K)} → 0`. Then
-`‖g ∘ uₙ - g ∘ u₀‖_{W^{k+1,p}(K)} → 0` for every compact `K ⊆ Ω`. This is
-`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub` with the locally uniform convergence supplied
-by Morrey's embedding. -/
+/-- *Continuity of composition in $`W^{k+1,p}_{\operatorname{loc}}` for continuous maps.* Let
+$`p > 2`, let {lean}`F` and {lean}`G` be finite-dimensional, let $`g : F \to G` be $`C^{k+1}` on an
+open set {lean}`W`, and let $`u_0 \in W^{k+1,p}_{\operatorname{loc}}(\Omega)` be continuous on
+{lean}`Ω` with $`u_0(\Omega) \subseteq W`. For every compact $`K \subseteq \Omega` let maps $`u_n`
+be eventually continuous on {lean}`K` with $`\|u_n - u_0\|_{W^{k+1,p}(K)} \to 0`. Then
+$`\|g \circ u_n - g \circ u_0\|_{W^{k+1,p}(K)} \to 0` for every compact $`K \subseteq \Omega`. This
+is {name}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub` with the locally uniform convergence
+supplied by Morrey's embedding. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn {G : Type uG}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] (hp : 2 < p) {k : ℕ}
     {ι : Type*} {l : Filter ι} {u : ι → ℂ → F} {u₀ : ℂ → F} {g : F → G} {W : Set F}

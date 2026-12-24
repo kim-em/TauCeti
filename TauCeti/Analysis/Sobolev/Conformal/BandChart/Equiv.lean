@@ -7,62 +7,70 @@ module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Restriction
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A conformal band chart onto a punctured plane identifies the Sobolev spaces
 
-Let `Φ` be a conformal band chart of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`), with
-chart `φ`, conformal scale `r` and center `c`, and let `ρ` be a weight on `U`. The transfer along
-`Φ` with a cutoff (`TauCeti.ConformalBandChart.transfer`) moves sections of the cylinder
-`ℝ × S¹` to `U`, and the restriction with a cutoff (`TauCeti.ConformalBandChart.restrict`) reads
-sections of `U` back on the cylinder. With the constant cutoff `1` on both sides they are mutually
-inverse on `L²` jets as soon as `r √ρ` read along the chart never vanishes
-(`TauCeti.ConformalBandChart.restrict_transfer_one`,
-`TauCeti.ConformalBandChart.transfer_restrict_one`): on jets, the restriction with the cutoff `1`
-undoes the transfer with the cutoff `1`
-(`TauCeti.ConformalBandChart.restrictCoeff_one_transferCoeff_one_apply`), and conversely
-(`TauCeti.ConformalBandChart.transferCoeff_one_restrictCoeff_one_apply`).
+Let $`\Phi` be a conformal band chart of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`), with chart $`\varphi`, conformal scale $`r` and center $`c`,
+and let $`\rho` be a weight on $`U`. The transfer along $`\Phi` with a cutoff
+({name}`TauCeti.ConformalBandChart.transfer`) moves sections of the cylinder
+$`\mathbb{R} \times S^1` to $`U`, and the restriction with a cutoff
+({name}`TauCeti.ConformalBandChart.restrict`) reads sections of $`U` back on the cylinder. With the
+constant cutoff $`1` on both sides they are mutually inverse on $`L^2` jets as soon as
+$`r \sqrt{\rho}` read along the chart never vanishes
+({forward}`TauCeti.ConformalBandChart.restrict_transfer_one`,
+{forward}`TauCeti.ConformalBandChart.transfer_restrict_one`): on jets, the restriction with the
+cutoff $`1` undoes the transfer with the cutoff $`1`
+({forward}`TauCeti.ConformalBandChart.restrictCoeff_one_transferCoeff_one_apply`), and conversely
+({name}`TauCeti.ConformalBandChart.transferCoeff_one_restrictCoeff_one_apply`).
 
-Both are bounded operators between `W^{1,2}(ℝ × S¹, V)` and `W^{1,2}_0(U, V)` when `U` is the whole
-plane with the center removed (up to the center itself), `r √ρ ≥ c > 0` on the whole cylinder and
-the chart leaves every compact subset of `U` as `|s| → ∞`, the situation in which the restriction
-needs no cutoff. This is the case of a plane with one puncture, such as `ℂ ∖ {1}` with the
-cylindrical weight `|w - 1|⁻²` near the puncture and `|w|⁻²` near infinity, read through the
-cylinder coordinates of the puncture: both ends of the cylinder are ends of the punctured plane,
-and nothing of `U` is left over. Then the transfer is an isomorphism
+Both are bounded operators between $`W^{1,2}(\mathbb{R} \times S^1, V)` and $`W^{1,2}_0(U, V)` when
+$`U` is the whole plane with the center removed (up to the center itself),
+$`r \sqrt{\rho} \ge c > 0` on the whole cylinder and the chart leaves every compact subset of $`U`
+as $`|s| \to \infty`, the situation in which the restriction needs no cutoff. This is the case of a
+plane with one puncture, such as $`\mathbb{C} \setminus \{1\}` with the cylindrical weight
+$`|w - 1|^{-2}` near the puncture and $`|w|^{-2}` near infinity, read through the cylinder
+coordinates of the puncture: both ends of the cylinder are ends of the punctured plane, and nothing
+of $`U` is left over. Then the transfer is an isomorphism
 
-`W^{1,2}(ℝ × S¹, V) ≃ W^{1,2}_0(U, V)`
+$`W^{1,2}(\mathbb{R} \times S^1, V) \simeq W^{1,2}_0(U, V)`
 
-(`TauCeti.ConformalBandChart.h1Equiv`), with inverse the restriction. A first-order operator on
-`U` with an essentially bounded coefficient field `M` on conformal jets is therefore conjugate,
-through this isomorphism and the `L²` isometry of the chart, to the first-order operator on the
-cylinder with the coefficient field `ζ ↦ M(φ(ζ)) ∘ T(ζ)`, for the jet coefficient `T` of the
-transfer (`TauCeti.ConformalBandChart.jetOperator_comp_subtypeL_eq`). The two have the same
-kernel up to isomorphism and the same cokernel, so one is Fredholm exactly when the other is
-(`TauCeti.ConformalBandChart.isFredholm_jetOperator_comp_subtypeL_iff`), with the same index
-(`TauCeti.ConformalBandChart.index_jetOperator_comp_subtypeL_eq`). Operators on a punctured plane
-are thereby reduced to operators on the cylinder, whose Fredholm theory is governed by their
-asymptotic operators at the two ends.
+({forward}`TauCeti.ConformalBandChart.h1Equiv`), with inverse the restriction. A first-order
+operator on $`U` with an essentially bounded coefficient field $`M` on conformal jets is therefore
+conjugate, through this isomorphism and the $`L^2` isometry of the chart, to the first-order
+operator on the cylinder with the coefficient field
+$`\zeta \mapsto M(\varphi(\zeta)) \circ T(\zeta)`, for the jet coefficient $`T` of the transfer
+({forward}`TauCeti.ConformalBandChart.jetOperator_comp_subtypeL_eq`). The two have the same kernel
+up to isomorphism and the same cokernel, so one is Fredholm exactly when the other is
+({forward}`TauCeti.ConformalBandChart.isFredholm_jetOperator_comp_subtypeL_iff`), with the same
+index ({forward}`TauCeti.ConformalBandChart.index_jetOperator_comp_subtypeL_eq`). Operators on a
+punctured plane are thereby reduced to operators on the cylinder, whose Fredholm theory is governed
+by their asymptotic operators at the two ends.
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.h1Equiv`: the transfer with the cutoff `1` as an isomorphism from
-  `W^{1,2}(ℝ × S¹, V)` onto `W^{1,2}_0(U, V)`, with inverse the restriction with the cutoff `1`.
+* {forward}`TauCeti.ConformalBandChart.h1Equiv`: the transfer with the cutoff $`1` as an isomorphism
+  from $`W^{1,2}(\mathbb{R} \times S^1, V)` onto $`W^{1,2}_0(U, V)`, with inverse the restriction
+  with the cutoff $`1`.
 
 ## Main results
 
-* `TauCeti.ConformalBandChart.restrict_transfer_one`,
-  `TauCeti.ConformalBandChart.transfer_restrict_one`: the transfer and the restriction with the
-  cutoff `1` are mutually inverse on `L²` jets.
-* `TauCeti.ConformalBandChart.jetOperator_comp_subtypeL_eq`: a first-order operator on `U` is
-  conjugate to the first-order operator on the cylinder read through the chart.
-* `TauCeti.ConformalBandChart.isFredholm_jetOperator_comp_subtypeL_iff`,
-  `TauCeti.ConformalBandChart.index_jetOperator_comp_subtypeL_eq`: the two operators are Fredholm
-  together, with the same index.
+* {forward}`TauCeti.ConformalBandChart.restrict_transfer_one`,
+  {forward}`TauCeti.ConformalBandChart.transfer_restrict_one`: the transfer and the restriction with
+  the cutoff $`1` are mutually inverse on $`L^2` jets.
+* {forward}`TauCeti.ConformalBandChart.jetOperator_comp_subtypeL_eq`: a first-order operator on $`U`
+  is conjugate to the first-order operator on the cylinder read through the chart.
+* {forward}`TauCeti.ConformalBandChart.isFredholm_jetOperator_comp_subtypeL_iff`,
+  {forward}`TauCeti.ConformalBandChart.index_jetOperator_comp_subtypeL_eq`: the two operators are
+  Fredholm together, with the same index.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -80,12 +88,12 @@ namespace ConformalBandChart
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {U : Set (ℝ × ℝ)}
   (Φ : ConformalBandChart U) {ρ : ℝ × ℝ → ℝ}
 
-/-! ### The transfer and the restriction with the cutoff `1` are inverse -/
+/-! ### The transfer and the restriction with the cutoff $`1` are inverse -/
 
-/-- **The restriction inverts the transfer on jets** for the cutoff `1`: where `r √ρ ≠ 0`, a jet of
-the cylinder transferred to `U` and read back along the chart, both with the cutoff `1`, is the jet
-itself. This is the converse of
-`TauCeti.ConformalBandChart.transferCoeff_one_restrictCoeff_one_apply`. -/
+/-- *The restriction inverts the transfer on jets* for the cutoff $`1`: where
+$`r \sqrt{\rho} \ne 0`, a jet of the cylinder transferred to {lean}`U` and read back along the
+chart, both with the cutoff $`1`, is the jet itself. This is the converse of
+{name}`TauCeti.ConformalBandChart.transferCoeff_one_restrictCoeff_one_apply`. -/
 theorem restrictCoeff_one_transferCoeff_one_apply {ζ : ℝ × ℝ}
     (hk : Φ.scale ζ * √(ρ (Φ.chart ζ)) ≠ 0) (v : V × V × V) :
     Φ.restrictCoeff ρ (fun _ ↦ 1) ζ (Φ.transferCoeff ρ (fun _ ↦ 1) ζ v) = v := by
@@ -112,9 +120,9 @@ theorem restrictCoeff_one_transferCoeff_one_apply {ζ : ℝ × ℝ}
 
 variable {Φ}
 
-/-- **The restriction inverts the transfer** for the cutoff `1`: if `r √ρ` read along the chart
-never vanishes, an `L²` jet of the strip transferred to `U` and read back along the chart, both
-with the cutoff `1`, is the jet itself. -/
+/-- *The restriction inverts the transfer* for the cutoff $`1`: if $`r \sqrt{\rho}` read along the
+chart never vanishes, an $`L^2` jet of the strip transferred to {lean}`U` and read back along the
+chart, both with the cutoff $`1`, is the jet itself. -/
 theorem restrict_transfer_one (hk : ∀ ζ, Φ.scale ζ * √(ρ (Φ.chart ζ)) ≠ 0)
     (hN : MemLp (Φ.transferCoeff (V := V) ρ (fun _ ↦ 1)) ∞ StripSobolev.stripMeasure)
     (hR : MemLp (Φ.restrictCoeff (V := V) ρ (fun _ ↦ 1)) ∞ StripSobolev.stripMeasure)
@@ -127,9 +135,9 @@ theorem restrict_transfer_one (hk : ∀ ζ, Φ.scale ζ * √(ρ (Φ.chart ζ)) 
       funext fun ζ ↦ ContinuousLinearMap.ext (Φ.restrictCoeff_one_transferCoeff_one_apply (hk ζ)),
     jetOperator_id, ContinuousLinearMap.id_apply]
 
-/-- **The transfer inverts the restriction** for the cutoff `1`: if `r √ρ` read along the chart
-never vanishes, an `L²` jet of `U` read along the chart and transferred back, both with the cutoff
-`1`, is the jet itself. -/
+/-- *The transfer inverts the restriction* for the cutoff $`1`: if $`r \sqrt{\rho}` read along the
+chart never vanishes, an $`L^2` jet of {lean}`U` read along the chart and transferred back, both
+with the cutoff $`1`, is the jet itself. -/
 theorem transfer_restrict_one (hk : ∀ ζ, Φ.scale ζ * √(ρ (Φ.chart ζ)) ≠ 0)
     (hN : MemLp (Φ.transferCoeff (V := V) ρ (fun _ ↦ 1)) ∞ StripSobolev.stripMeasure)
     (hR : MemLp (Φ.restrictCoeff (V := V) ρ (fun _ ↦ 1)) ∞ StripSobolev.stripMeasure)
@@ -146,8 +154,8 @@ theorem transfer_restrict_one (hk : ∀ ζ, Φ.scale ζ * √(ρ (Φ.chart ζ)) 
 
 variable {c : ℝ}
 
-/-- The coefficient field of the restriction with the cutoff `1` is essentially bounded when
-`r √ρ ≥ c > 0` on the whole cylinder. -/
+/-- The coefficient field of the restriction with the cutoff $`1` is essentially bounded when
+$`r \sqrt{\rho} \ge c > 0` on the whole cylinder. -/
 theorem memLp_restrictCoeff_one (hρ : Measurable ρ) (hc : 0 < c)
     (hrc : ∀ ζ, c ≤ Φ.scale ζ * √(ρ (Φ.chart ζ))) :
     MemLp (Φ.restrictCoeff (V := V) ρ (fun _ ↦ 1)) ∞ StripSobolev.stripMeasure :=
@@ -155,14 +163,15 @@ theorem memLp_restrictCoeff_one (hρ : Measurable ρ) (hc : 0 < c)
     (fun _ ↦ by simp)
 
 variable (Φ) in
-/-- **The transfer along a conformal band chart onto a punctured plane is an isomorphism of
-Sobolev spaces.** Suppose that `U` contains every point of the plane other than the center, that
-the band coordinates read `C²` sections of the cylinder of period one in the angular coordinate as
-`C²` maps away from the center, that the jet coefficient of the transfer with the cutoff `1` is
-essentially bounded, that the chart is `C²` and leaves every compact subset of `U` as `|s| → ∞`,
-and that `r √ρ ≥ c > 0` on the whole cylinder for a measurable weight `ρ`. Then the transfer with
-the cutoff `1` is an isomorphism from `W^{1,2}(ℝ × S¹, V)` onto `W^{1,2}_0(U, V)`, with inverse the
-restriction with the cutoff `1`. -/
+/-- *The transfer along a conformal band chart onto a punctured plane is an isomorphism of Sobolev
+spaces.* Suppose that {lean}`U` contains every point of the plane other than the center, that the
+band coordinates read $`C^2` sections of the cylinder of period one in the angular coordinate as
+$`C^2` maps away from the center, that the jet coefficient of the transfer with the cutoff $`1` is
+essentially bounded, that the chart is $`C^2` and leaves every compact subset of {lean}`U` as
+$`|s| \to \infty`, and that $`r \sqrt{\rho} \ge c > 0` on the whole cylinder for a measurable weight
+{lean}`ρ`. Then the transfer with the cutoff $`1` is an isomorphism from
+$`W^{1,2}(\mathbb{R} \times S^1, V)` onto $`W^{1,2}_0(U, V)`, with inverse the restriction with the
+cutoff $`1`. -/
 def h1Equiv
     (hψ : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ z, z ≠ Φ.center → ContDiffAt ℝ 2 (ξ ∘ Φ.bandCoord) z)
@@ -197,15 +206,15 @@ variable
     {hend : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ |ζ.1| → Φ.chart ζ ∉ K}
     {hc : 0 < c} {hrc : ∀ ζ, c ≤ Φ.scale ζ * √(ρ (Φ.chart ζ))}
 
-/-- As an `L²` jet, the isomorphism of Sobolev spaces is the transfer with the cutoff `1`. -/
+/-- As an $`L^2` jet, the isomorphism of Sobolev spaces is the transfer with the cutoff $`1`. -/
 @[simp]
 theorem coe_h1Equiv (x : CylinderSobolev.H1 V) :
     (Φ.h1Equiv hψ hU hN hρ hφ hend hc hrc x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ (fun _ ↦ 1) (x : Lp (V × V × V) 2 StripSobolev.stripMeasure) :=
   Φ.coe_transferH1 hψ contDiff_const _ hN x
 
-/-- As an `L²` jet, the inverse of the isomorphism of Sobolev spaces is the restriction with the
-cutoff `1`. -/
+/-- As an $`L^2` jet, the inverse of the isomorphism of Sobolev spaces is the restriction with the
+cutoff $`1`. -/
 @[simp]
 theorem coe_h1Equiv_symm (y : ConformalSobolev.H1 V U ρ) :
     ((Φ.h1Equiv hψ hU hN hρ hφ hend hc hrc).symm y :
@@ -216,12 +225,13 @@ theorem coe_h1Equiv_symm (y : ConformalSobolev.H1 V U ρ) :
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
   {M : ℝ × ℝ → V × V × V →L[ℝ] W}
 
-/-- **First-order operators on a punctured plane are operators on the cylinder.** A first-order
-operator on `U` with an essentially bounded coefficient field `M` on conformal jets, restricted to
-`W^{1,2}_0(U, V)`, is the first-order operator on the cylinder with the coefficient field
-`ζ ↦ M(φ(ζ)) ∘ T(ζ)`, for the jet coefficient `T` of the transfer with the cutoff `1`, restricted
-to `W^{1,2}(ℝ × S¹, V)`, read through the isomorphism `TauCeti.ConformalBandChart.h1Equiv` of
-Sobolev spaces and the `L²` isometry `TauCeti.ConformalBandChart.lpEquiv` of the chart. -/
+/-- *First-order operators on a punctured plane are operators on the cylinder.* A first-order
+operator on {lean}`U` with an essentially bounded coefficient field {lean}`M` on conformal jets,
+restricted to $`W^{1,2}_0(U, V)`, is the first-order operator on the cylinder with the coefficient
+field $`\zeta \mapsto M(\varphi(\zeta)) \circ T(\zeta)`, for the jet coefficient $`T` of the
+transfer with the cutoff $`1`, restricted to $`W^{1,2}(\mathbb{R} \times S^1, V)`, read through the
+isomorphism {name}`TauCeti.ConformalBandChart.h1Equiv` of Sobolev spaces and the $`L^2` isometry
+{name}`TauCeti.ConformalBandChart.lpEquiv` of the chart. -/
 theorem jetOperator_comp_subtypeL_eq (hM : MemLp M ∞ (volume.restrict U)) :
     (jetOperator 2 (volume.restrict U) M).comp (ConformalSobolev.H1 V U ρ).subtypeL =
       ((Φ.lpEquiv (W := W)).toContinuousLinearEquiv : Lp W 2 StripSobolev.stripMeasure →L[ℝ] _).comp
@@ -236,11 +246,11 @@ theorem jetOperator_comp_subtypeL_eq (hM : MemLp M ∞ (volume.restrict U)) :
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, coe_h1Equiv]
   exact Φ.jetOperator_transfer hN hM _
 
-/-- **First-order operators on a punctured plane and on the cylinder are Fredholm together.**
-Under the hypotheses of `TauCeti.ConformalBandChart.h1Equiv`, a first-order operator on
-`W^{1,2}_0(U, V)` with an essentially bounded coefficient field `M` on conformal jets is Fredholm
-exactly when the first-order operator on `W^{1,2}(ℝ × S¹, V)` with the coefficient field
-`ζ ↦ M(φ(ζ)) ∘ T(ζ)` read through the chart is. -/
+/-- *First-order operators on a punctured plane and on the cylinder are Fredholm together.* Under
+the hypotheses of {name}`TauCeti.ConformalBandChart.h1Equiv`, a first-order operator on
+$`W^{1,2}_0(U, V)` with an essentially bounded coefficient field {lean}`M` on conformal jets is
+Fredholm exactly when the first-order operator on $`W^{1,2}(\mathbb{R} \times S^1, V)` with the
+coefficient field $`\zeta \mapsto M(\varphi(\zeta)) \circ T(\zeta)` read through the chart is. -/
 theorem isFredholm_jetOperator_comp_subtypeL_iff
     (hψ : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ z, z ≠ Φ.center → ContDiffAt ℝ 2 (ξ ∘ Φ.bandCoord) z)
@@ -258,11 +268,11 @@ theorem isFredholm_jetOperator_comp_subtypeL_iff
     (hend := hend) (hc := hc) (hrc := hrc) hM, ContinuousLinearMap.isFredholm_equiv_comp,
     ContinuousLinearMap.isFredholm_comp_equiv]
 
-/-- **First-order operators on a punctured plane and on the cylinder have the same index.** Under
-the hypotheses of `TauCeti.ConformalBandChart.h1Equiv`, a first-order operator on
-`W^{1,2}_0(U, V)` with an essentially bounded coefficient field `M` on conformal jets has the index
-of the first-order operator on `W^{1,2}(ℝ × S¹, V)` with the coefficient field
-`ζ ↦ M(φ(ζ)) ∘ T(ζ)` read through the chart. -/
+/-- *First-order operators on a punctured plane and on the cylinder have the same index.* Under the
+hypotheses of {name}`TauCeti.ConformalBandChart.h1Equiv`, a first-order operator on
+$`W^{1,2}_0(U, V)` with an essentially bounded coefficient field {lean}`M` on conformal jets has the
+index of the first-order operator on $`W^{1,2}(\mathbb{R} \times S^1, V)` with the coefficient field
+$`\zeta \mapsto M(\varphi(\zeta)) \circ T(\zeta)` read through the chart. -/
 theorem index_jetOperator_comp_subtypeL_eq
     (hψ : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ z, z ≠ Φ.center → ContDiffAt ℝ 2 (ξ ∘ Φ.bandCoord) z)

@@ -11,31 +11,37 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of vector-valued `W^{1,p}` functions
+# Products of vector-valued $`W^{1,p}` functions
 
-Let `E` be a real inner product space of finite dimension `d`, let `F` and `G` be real Hilbert
-spaces, and let `L : F × G → H` be a continuous bilinear map into a Banach space. Let `p⋆ < ∞` be
-the Sobolev conjugate of `p ≥ 1`, so that `1/p⋆ + 1/d = 1/p`. By the Sobolev embedding and Hölder's
-inequality, the pointwise product `(u, v) ↦ L(u, v)` maps `W^{1,p}(E; F) × W^{1,p}(E; G)` to
-`W^{1,r}(E; H)`, where `1/r = 1/p + 1/p⋆ ≤ 1`. Every bound contains the weak derivative of at least
-one of the two factors. The weak derivative of the product is bounded by the weak derivatives alone.
+Let $`E` be a real inner product space of finite dimension $`d`, let $`F` and $`G` be real Hilbert
+spaces, and let $`L : F \times G \to H` be a continuous bilinear map into a Banach space. Let
+$`p^\star < \infty` be the Sobolev conjugate of $`p \ge 1`, so that $`1/p^\star + 1/d = 1/p`. By the
+Sobolev embedding and Hölder's inequality, the pointwise product $`(u, v) \mapsto L(u, v)` maps
+$`W^{1,p}(E; F) \times W^{1,p}(E; G)` to $`W^{1,r}(E; H)`, where $`1/r = 1/p + 1/p^\star \le 1`.
+Every bound contains the weak derivative of at least one of the two factors. The weak derivative of
+the product is bounded by the weak derivatives alone.
 
-For example, in dimension three the product maps `H¹ × H¹` to `W^{1,3/2}`. Applied to the tensor
-product of two vector fields, this puts the quadratic term of the Navier–Stokes equations in
-`W^{1,3/2}`.
+For example, in dimension three the product maps $`H^1 \times H^1` to $`W^{1,3/2}`. Applied to the
+tensor product of two vector fields, this puts the quadratic term of the Navier–Stokes equations in
+$`W^{1,3/2}`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.hasWeakFDerivOn_bilin_prev`: the product rule.
-* `ContinuousLinearMap.holderW1pL`: the product as a continuous bilinear map, represented by the
-  pointwise product (`ContinuousLinearMap.coeFn_prev_holderW1pL`), with the weak derivative given by
-  the product rule (`ContinuousLinearMap.coeFn_weakFDeriv_holderW1pL`).
-* `ContinuousLinearMap.norm_prev_holderW1pL_le_left`,
-  `ContinuousLinearMap.norm_prev_holderW1pL_le_right`,
-  `ContinuousLinearMap.norm_weakFDeriv_holderW1pL_le`: the bounds in terms of the components.
-* `ContinuousLinearMap.norm_holderW1pL_le`: the same bounds for a bilinear map of norm at most one.
+* {forward}`ContinuousLinearMap.hasWeakFDerivOn_bilin_prev`: the product rule.
+* {forward}`ContinuousLinearMap.holderW1pL`: the product as a continuous bilinear map, represented
+  by the pointwise product ({forward}`ContinuousLinearMap.coeFn_prev_holderW1pL`), with the weak
+  derivative given by the product rule ({forward}`ContinuousLinearMap.coeFn_weakFDeriv_holderW1pL`).
+* {forward}`ContinuousLinearMap.norm_prev_holderW1pL_le_left`,
+  {forward}`ContinuousLinearMap.norm_prev_holderW1pL_le_right`,
+  {forward}`ContinuousLinearMap.norm_weakFDeriv_holderW1pL_le`: the bounds in terms of the
+  components.
+* {forward}`ContinuousLinearMap.norm_holderW1pL_le`: the same bounds for a bilinear map of norm at
+  most one.
 -/
 
 public section
@@ -60,9 +66,10 @@ variable {E F G H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fin
     (ContinuousLinearMap.id ℝ (Lp G p ((volume : Measure E).restrict (⊤ : Opens E)))))
 
 include hpstar hexp in
-/-- **The product rule on `W^{1,p}`.** Let `L : F × G → H` be a continuous bilinear map, and let
-`1/p⋆ + 1/d = 1/p` with `p⋆ < ∞` and `1/p + 1/p⋆ ≤ 1`. For `u ∈ W^{1,p}(E; F)` and
-`v ∈ W^{1,p}(E; G)`, the function `L(u, v)` has the weak derivative `L(Du, v) + L(u, Dv)`. -/
+/-- *The product rule on $`W^{1,p}`.* Let $`L : F \times G \to H` be a continuous bilinear map, and
+let $`1/p^\star + 1/d = 1/p` with $`p^\star < \infty` and $`1/p + 1/p^\star \le 1`. For
+$`u \in W^{1,p}(E; F)` and $`v \in W^{1,p}(E; G)`, the function $`L(u, v)` has the weak derivative
+$`L(Du, v) + L(u, Dv)`. -/
 theorem _root_.ContinuousLinearMap.hasWeakFDerivOn_bilin_prev (hp : p⁻¹ + pstar⁻¹ ≤ 1) :
     HasWeakFDerivOn volume ⊤ (fun x ↦ L (prev _ u x) (prev _ v x))
       (fun x ↦ L.precompL E (weakFDeriv _ u x) (prev _ v x) +
@@ -79,11 +86,11 @@ theorem _root_.ContinuousLinearMap.hasWeakFDerivOn_bilin_prev (hp : p⁻¹ + pst
 
 variable {r : ℝ≥0∞} [Fact (1 ≤ r)] [Fact (1 ≤ pstar)] [ENNReal.HolderTriple p pstar r]
 
-/-- The class in `Lʳ` of the product `L(u, v)`. -/
+/-- The class in $`L^r` of the product $`L(u, v)`. -/
 private def bilinPrev : Lp H r (volume : Measure E) :=
   L.holderL volume p pstar r (topBaseL _ u) (sobolevEmbeddingTopL hpstar hexp v)
 
-/-- The class in `Lʳ` of the weak derivative `L(Du, v) + L(u, Dv)` of the product. -/
+/-- The class in $`L^r` of the weak derivative $`L(Du, v) + L(u, Dv)` of the product. -/
 private def bilinDeriv : Lp (E →L[ℝ] H) r (volume : Measure E) :=
   have : pstar.HolderTriple p r := .symm
   (L.precompL E).holderL volume p pstar r
@@ -117,8 +124,8 @@ private theorem coeFn_bilinDeriv :
   rw [Pi.add_apply, ContinuousLinearMap.holderL_apply_apply,
     ContinuousLinearMap.holderL_apply_apply, h₁, h₂, hu, hv, coeFn_castLpₗᵢ, coeFn_castLpₗᵢ]
 
-/-- The product `L(u, v)` of `u ∈ W^{1,p}(E; F)` and `v ∈ W^{1,p}(E; G)`, as an element of
-`W^{1,r}(E; H)`. -/
+/-- The product $`L(u, v)` of $`u \in W^{1,p}(E; F)` and $`v \in W^{1,p}(E; G)`, as an element of
+$`W^{1,r}(E; H)`. -/
 private def bilin : WeakDerivStep volume ⊤ r
     (ContinuousLinearMap.id ℝ (Lp H r ((volume : Measure E).restrict (⊤ : Opens E)))) :=
   mk _ ((castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top volume)).symm
@@ -175,10 +182,11 @@ private theorem norm_prev_bilin_le : ‖prev _ (bilin (r := r) L hpstar hexp u v
     _ = _ := by ring
 
 omit u v in
-/-- **The product of `W^{1,p}` functions** as a continuous bilinear map. Let `L : F × G → H` be a
-continuous bilinear map, with `F` and `G` real Hilbert spaces, and let `1/p⋆ + 1/d = 1/p` with
-`p⋆ < ∞`, where `d` is the dimension of `E`. If `1/p + 1/p⋆ = 1/r` with `1 ≤ r`, then
-`(u, v) ↦ L(u, v)` maps `W^{1,p}(E; F) × W^{1,p}(E; G)` to `W^{1,r}(E; H)`. -/
+/-- *The product of $`W^{1,p}` functions* as a continuous bilinear map. Let $`L : F \times G \to H`
+be a continuous bilinear map, with {lean}`F` and {lean}`G` real Hilbert spaces, and let
+$`1/p^\star + 1/d = 1/p` with $`p^\star < \infty`, where $`d` is the dimension of {lean}`E`. If
+$`1/p + 1/p^\star = 1/r` with $`1 \le r`, then $`(u, v) \mapsto L(u, v)` maps
+$`W^{1,p}(E; F) \times W^{1,p}(E; G)` to $`W^{1,r}(E; H)`. -/
 def _root_.ContinuousLinearMap.holderW1pL :
     WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p ((volume : Measure E).restrict (⊤ : Opens E)))) →L[ℝ]
@@ -205,7 +213,7 @@ def _root_.ContinuousLinearMap.holderW1pL :
               norm_weakFDeriv_le _ v]
         _ = _ := by ring
 
-/-- The product map is represented by the pointwise product `x ↦ L (u x) (v x)`. -/
+/-- The product map is represented by the pointwise product $`x \mapsto L(u(x), v(x))`. -/
 theorem _root_.ContinuousLinearMap.coeFn_prev_holderW1pL :
     ⇑(prev _ (L.holderW1pL (r := r) hpstar hexp u v)) =ᵐ[volume]
       fun x ↦ L (prev _ u x) (prev _ v x) := by
@@ -213,8 +221,8 @@ theorem _root_.ContinuousLinearMap.coeFn_prev_holderW1pL :
   rw [← hx, ContinuousLinearMap.holderW1pL, LinearMap.mkContinuous₂_apply, LinearMap.mk₂_apply,
     prev_bilin, castLpₗᵢ_symm, coeFn_castLpₗᵢ]
 
-/-- **The product rule for the product map.** The weak derivative of `L(u, v)` is represented by
-`x ↦ L(Du(x), v(x)) + L(u(x), Dv(x))`. -/
+/-- *The product rule for the product map.* The weak derivative of $`L(u, v)` is represented by
+$`x \mapsto L(Du(x), v(x)) + L(u(x), Dv(x))`. -/
 theorem _root_.ContinuousLinearMap.coeFn_weakFDeriv_holderW1pL :
     ⇑(weakFDeriv _ (L.holderW1pL (r := r) hpstar hexp u v)) =ᵐ[volume]
       fun x ↦ L.precompL E (weakFDeriv _ u x) (prev _ v x) +
@@ -223,15 +231,15 @@ theorem _root_.ContinuousLinearMap.coeFn_weakFDeriv_holderW1pL :
   rw [← hx, ContinuousLinearMap.holderW1pL, LinearMap.mkContinuous₂_apply, LinearMap.mk₂_apply,
     bilin, weakFDeriv_mk, castLpₗᵢ_symm, coeFn_castLpₗᵢ]
 
-/-- The bound `‖L(u, v)‖_r ≤ ‖L‖ C(d, p) ‖u‖_p ‖Dv‖_p`, where `C(d, p) = TauCeti.sobolevConst d p`
-is the constant of the Sobolev inequality. -/
+/-- The bound $`\|L(u, v)\|_r \le \|L\| C(d, p) \|u\|_p \|Dv\|_p`, where $`C(d, p)` =
+{name}`TauCeti.sobolevConst` $`d` $`p` is the constant of the Sobolev inequality. -/
 theorem _root_.ContinuousLinearMap.norm_prev_holderW1pL_le_left :
     ‖prev _ (L.holderW1pL (r := r) hpstar hexp u v)‖ ≤
       ‖L‖ * sobolevConst (finrank ℝ E) p.toReal * (‖prev _ u‖ * ‖weakFDeriv _ v‖) :=
   norm_prev_bilin_le L hpstar hexp u v
 
-/-- The bound `‖L(u, v)‖_r ≤ ‖L‖ C(d, p) ‖Du‖_p ‖v‖_p`, where `C(d, p) = TauCeti.sobolevConst d p`
-is the constant of the Sobolev inequality. -/
+/-- The bound $`\|L(u, v)\|_r \le \|L\| C(d, p) \|Du\|_p \|v\|_p`, where $`C(d, p)` =
+{name}`TauCeti.sobolevConst` $`d` $`p` is the constant of the Sobolev inequality. -/
 theorem _root_.ContinuousLinearMap.norm_prev_holderW1pL_le_right :
     ‖prev _ (L.holderW1pL (r := r) hpstar hexp u v)‖ ≤
       ‖L‖ * sobolevConst (finrank ℝ E) p.toReal * (‖weakFDeriv _ u‖ * ‖prev _ v‖) := by
@@ -244,18 +252,19 @@ theorem _root_.ContinuousLinearMap.norm_prev_holderW1pL_le_right :
   rw [h, mul_comm ‖weakFDeriv _ u‖, ← L.opNorm_flip]
   exact L.flip.norm_prev_holderW1pL_le_left hpstar hexp v u
 
-/-- The bound `‖D(L(u, v))‖_r ≤ 2 ‖L‖ C(d, p) ‖Du‖_p ‖Dv‖_p`, where
-`C(d, p) = TauCeti.sobolevConst d p` is the constant of the Sobolev inequality. -/
+/-- The bound $`\|D(L(u, v))\|_r \le 2 \|L\| C(d, p) \|Du\|_p \|Dv\|_p`, where
+$`C(d, p)` = {name}`TauCeti.sobolevConst` $`d` $`p` is the constant of the Sobolev inequality. -/
 theorem _root_.ContinuousLinearMap.norm_weakFDeriv_holderW1pL_le :
     ‖weakFDeriv _ (L.holderW1pL (r := r) hpstar hexp u v)‖ ≤
       2 * (‖L‖ * sobolevConst (finrank ℝ E) p.toReal) * (‖weakFDeriv _ u‖ * ‖weakFDeriv _ v‖) :=
   norm_weakFDeriv_bilin_le L hpstar hexp u v
 
-/-- The bounds for the product along a bilinear map `L` with `‖L(x, y)‖ ≤ ‖x‖ ‖y‖`:
-`‖L(u, v)‖_r` is at most `C(d, p) ‖u‖_p ‖Dv‖_p` and at most `C(d, p) ‖Du‖_p ‖v‖_p`, and
-`‖D(L(u, v))‖_r` is at most `2 C(d, p) ‖Du‖_p ‖Dv‖_p`, where `C(d, p) = TauCeti.sobolevConst d p`.
-The bound on `L` is stated pointwise because instance search need not find the norm on the
-bilinear maps of a concrete application, such as the tensor product `E × E → (E →L[ℝ] E)`. -/
+/-- The bounds for the product along a bilinear map {lean}`L` with $`\|L(x, y)\| \le \|x\| \|y\|`:
+$`\|L(u, v)\|_r` is at most $`C(d, p) \|u\|_p \|Dv\|_p` and at most $`C(d, p) \|Du\|_p \|v\|_p`, and
+$`\|D(L(u, v))\|_r` is at most $`2 C(d, p) \|Du\|_p \|Dv\|_p`, where $`C(d, p)` =
+{name}`TauCeti.sobolevConst` $`d` $`p`. The bound on {lean}`L` is stated pointwise because instance
+search need not find the norm on the bilinear maps of a concrete application, such as the tensor
+product {lean}`E × E → (E →L[ℝ] E)`. -/
 theorem _root_.ContinuousLinearMap.norm_holderW1pL_le (hL : ∀ x y, ‖L x y‖ ≤ ‖x‖ * ‖y‖) :
     ‖prev _ (L.holderW1pL (r := r) hpstar hexp u v)‖ ≤
         sobolevConst (finrank ℝ E) p.toReal * (‖prev _ u‖ * ‖weakFDeriv _ v‖) ∧

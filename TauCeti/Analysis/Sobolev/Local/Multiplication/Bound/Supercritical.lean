@@ -10,42 +10,47 @@ public import TauCeti.Analysis.Sobolev.Local.Norm
 import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Higher
 import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local bounds for products of local Sobolev maps for `kp > 2`
+# Local bounds for products of local Sobolev maps for $`kp > 2`
 
-Let `Ω ⊆ ℂ` be open, let `1 < p` and let `B : F × G → H` be continuous bilinear with `F` and `G`
-finite-dimensional. This file proves the local bounds that accompany the membership theorems of
-`TauCeti.Analysis.Sobolev.Local.Multiplication.Supercritical`, including the range `p ≤ 2`,
-stated with the `W^{k,p}` size `TauCeti.eLpNormWkp`. On a set `U` whose closure is compact and
-contained in `Ω`,
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`1 < p` and let $`B : F \times G \to H` be
+continuous bilinear with $`F` and $`G` finite-dimensional. This file proves the local bounds that
+accompany the membership theorems of
+{module}`TauCeti.Analysis.Sobolev.Local.Multiplication.Supercritical`, including the range
+$`p \le 2`, stated with the $`W^{k,p}` size {name}`TauCeti.eLpNormWkp`. On a set $`U` whose closure
+is compact and contained in $`\Omega`,
 
-`‖B(f, g)‖_{W^{c,p}(U)} ≤ C ‖B‖ ‖f‖_{W^{a,p}(Ω)} ‖g‖_{W^{b,p}(Ω)}`
+$`\|B(f, g)\|_{W^{c,p}(U)} \le C \|B\| \|f\|_{W^{a,p}(\Omega)} \|g\|_{W^{b,p}(\Omega)}`
 
-for `c ≤ a`, `c ≤ b` and `(a + b - c) p > 2`, with `C` uniform in `B`, `f` and `g`. The proof
-follows the induction of the membership theorems. At order zero, Hölder's inequality is combined
-with the local `L^∞` bound for a factor with `ap > 2`
-(`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul`) or, when neither factor is bounded,
-with the Sobolev bounds `TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_of_inv_sub_inv_le_div_two` at the
-exponents of `TauCeti.exists_holderTriple_of_two_lt_add_mul`. The Leibniz step is
-`TauCeti.eLpNormWkp_succ_bilin_le_of_hasWeakFDerivOn`. These bounds feed the higher-order
+for $`c \le a`, $`c \le b` and $`(a + b - c) p > 2`, with $`C` uniform in $`B`, $`f` and $`g`. The
+proof follows the induction of the membership theorems. At order zero, Hölder's inequality is
+combined with the local $`L^{\infty}` bound for a factor with $`ap > 2`
+({name}`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul`) or, when neither factor is
+bounded, with the Sobolev bounds
+{name}`TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_of_inv_sub_inv_le_div_two` at the exponents of
+{name}`TauCeti.exists_holderTriple_of_two_lt_add_mul`. The Leibniz step is
+{name}`TauCeti.eLpNormWkp_succ_bilin_le_of_hasWeakFDerivOn`. These bounds feed the higher-order
 elliptic estimates with Sobolev coefficients.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNorm_bilin_le_of_two_lt_add_mul` and
-  `TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul`: the local bounds for products with
-  `(a + b) p > 2` and `(a + b - c) p > 2`.
-* `TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_mul`,
-  `TauCeti.exists_eLpNormWkp_clm_apply_le_of_two_lt_mul` and
-  `TauCeti.exists_eLpNormWkp_compL_le_of_two_lt_mul`: the local bounds for the algebra property
-  for `kp > 2`.
+* {forward}`TauCeti.exists_eLpNorm_bilin_le_of_two_lt_add_mul` and
+  {forward}`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul`: the local bounds for products
+  with $`(a + b) p > 2` and $`(a + b - c) p > 2`.
+* {forward}`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_mul`,
+  {forward}`TauCeti.exists_eLpNormWkp_clm_apply_le_of_two_lt_mul` and
+  {forward}`TauCeti.exists_eLpNormWkp_compL_le_of_two_lt_mul`: the local bounds for the algebra
+  property for $`kp > 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, second edition, Theorem 4.39.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, second edition, Theorem 4.39.
 -/
 
 public noncomputable section
@@ -61,8 +66,9 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   {Ω : Opens ℂ}
 
 omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
-/-- Hölder's inequality on `U` turns bounds for the factors in `Lˢ(U)` and `Lᵗ(U)`, with
-`1/s + 1/t = 1/p`, by their Sobolev norms on `Ω` into a bound for their product in `Lᵖ(U)`. -/
+/-- Hölder's inequality on {lean}`U` turns bounds for the factors in $`L^s(U)` and $`L^t(U)`, with
+$`1/s + 1/t = 1/p`, by their Sobolev norms on {lean}`Ω` into a bound for their product in $`L^p(U)`.
+-/
 private theorem exists_eLpNorm_bilin_le_of_holderTriple {p : ℝ≥0} (hp : 1 ≤ p) {a b : ℕ}
     {s t : ℝ≥0∞} [ENNReal.HolderTriple s t p] {U : Set ℂ} (hUΩ : U ⊆ Ω) {Cf Cg : ℝ≥0}
     (hCf : ∀ f : ℂ → F, eLpNorm f s (volume.restrict U) ≤ Cf * eLpNormWkp p Ω a f)
@@ -91,17 +97,18 @@ private theorem exists_eLpNorm_bilin_le_of_holderTriple {p : ℝ≥0} (hp : 1 �
       exact_mod_cast le_self_add
 
 omit [FiniteDimensional ℝ F] in
-/-- The `Lᵖ(U)` norm is at most the `W^{m,p}(Ω)` norm, for `U ⊆ Ω`. -/
+/-- The $`L^p(U)` norm is at most the $`W^{m,p}(\Omega)` norm, for $`U \subseteq \Omega`. -/
 private theorem eLpNorm_le_one_mul_eLpNormWkp {p : ℝ≥0} {m : ℕ} {U : Set ℂ} (hUΩ : U ⊆ Ω)
     (u : ℂ → F) : eLpNorm u p (volume.restrict U) ≤ (1 : ℝ≥0) * eLpNormWkp p Ω m u := by
   rw [ENNReal.coe_one, one_mul]
   exact (eLpNorm_mono_measure u (Measure.restrict_mono hUΩ le_rfl)).trans eLpNorm_le_eLpNormWkp
 
-/-- **Local bound for products in `Lᵖ`.** Let `1 ≤ p` and `(a + b) p > 2`, and let `U` have
-compact closure contained in `Ω`. There is a constant `C` such that
-`‖B(f, g)‖_{Lᵖ(U)} ≤ C ‖B‖ ‖f‖_{W^{a,p}(Ω)} ‖g‖_{W^{b,p}(Ω)}` for every continuous bilinear map
-`B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.memLpLoc_bilin_of_two_lt_add_mul`. -/
+/-- *Local bound for products in $`L^p`.* Let $`1 \le p` and $`(a + b) p > 2`, and let {lean}`U`
+have compact closure contained in {lean}`Ω`. There is a constant $`C` such that
+$`\|B(f, g)\|_{L^{p}(U)} \le C \|B\| \|f\|_{W^{a,p}(\Omega)} \|g\|_{W^{b,p}(\Omega)}` for every
+continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F` and
+$`g : \mathbb{C} \to G`. This is the bound that accompanies
+{name}`TauCeti.MemWkpLoc.memLpLoc_bilin_of_two_lt_add_mul`. -/
 theorem exists_eLpNorm_bilin_le_of_two_lt_add_mul {p : ℝ≥0} (hp : 1 ≤ p) {a b : ℕ}
     (hab : 2 < ((a + b : ℕ) : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
     (hUΩ : closure U ⊆ Ω) :
@@ -125,11 +132,13 @@ theorem exists_eLpNorm_bilin_le_of_two_lt_add_mul {p : ℝ≥0} (hp : 1 ≤ p) {
     hp hpt ht hU hUΩ
   exact exists_eLpNorm_bilin_le_of_holderTriple hp hUΩ' hCf hCg
 
-/-- **Local bound for products with three orders.** Let `1 < p`, let `c ≤ a`, `c ≤ b` with
-`(a + b - c) p > 2`, and let `U` have compact closure contained in `Ω`. There is a constant `C`
-such that `‖B(f, g)‖_{W^{c,p}(U)} ≤ C ‖B‖ ‖f‖_{W^{a,p}(Ω)} ‖g‖_{W^{b,p}(Ω)}` for every
-continuous bilinear map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. This is the
-bound that accompanies `TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul`. -/
+/-- *Local bound for products with three orders.* Let $`1 < p`, let $`c \le a`, $`c \le b` with
+$`(a + b - c) p > 2`, and let {lean}`U` have compact closure contained in {lean}`Ω`. There is a
+constant $`C` such that
+$`\|B(f, g)\|_{W^{c,p}(U)} \le C \|B\| \|f\|_{W^{a,p}(\Omega)} \|g\|_{W^{b,p}(\Omega)}` for every
+continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F` and
+$`g : \mathbb{C} \to G`. This is the bound that accompanies
+{name}`TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul`. -/
 theorem exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul [CompleteSpace H] {p : ℝ≥0}
     (hp : 1 < p) {a b c : ℕ} (hca : c ≤ a) (hcb : c ≤ b)
     (habc : 2 < ((a + b - c : ℕ) : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
@@ -178,11 +187,12 @@ theorem exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul [CompleteSpace H] {p : 
         gcongr
         exacts [eNorm_le_iff_norm_le.2 (B.norm_precompR_le ℂ), hgΩ ▸ le_add_self]))
 
-/-- **Local bound for the algebra property for `kp > 2`.** Let `1 < p` and `k p > 2`, and let
-`U` have compact closure contained in `Ω`. There is a constant `C` such that
-`‖B(f, g)‖_{W^{k,p}(U)} ≤ C ‖B‖ ‖f‖_{W^{k,p}(Ω)} ‖g‖_{W^{k,p}(Ω)}` for every continuous bilinear
-map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. This includes `p ≤ 2` for
-`k ≥ 2`, and is the bound that accompanies `TauCeti.MemWkpLoc.bilin_of_two_lt_mul`. -/
+/-- *Local bound for the algebra property for $`kp > 2`.* Let $`1 < p` and $`k p > 2`, and let
+{lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C` such that
+$`\|B(f, g)\|_{W^{k,p}(U)} \le C \|B\| \|f\|_{W^{k,p}(\Omega)} \|g\|_{W^{k,p}(\Omega)}` for every
+continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F` and
+$`g : \mathbb{C} \to G`. This includes $`p \le 2` for $`k \ge 2`, and is the bound that accompanies
+{name}`TauCeti.MemWkpLoc.bilin_of_two_lt_mul`. -/
 theorem exists_eLpNormWkp_bilin_le_of_two_lt_mul [CompleteSpace H] {p : ℝ≥0} (hp : 1 < p)
     {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
     (hUΩ : closure U ⊆ Ω) :
@@ -192,11 +202,11 @@ theorem exists_eLpNormWkp_bilin_le_of_two_lt_mul [CompleteSpace H] {p : ℝ≥0}
   exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul hp le_rfl le_rfl
     (by rwa [Nat.add_sub_cancel]) hU hUΩ
 
-/-- **Local bound for coefficient fields for `kp > 2`.** Let `1 < p` and `k p > 2`, and let `U`
-have compact closure contained in `Ω`. There is a constant `C` such that
-`‖z ↦ A z (u z)‖_{W^{k,p}(U)} ≤ C ‖A‖_{W^{k,p}(Ω)} ‖u‖_{W^{k,p}(Ω)}` for every coefficient field
-`A : ℂ → F →L[ℝ] G` and every `u : ℂ → F`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul`. -/
+/-- *Local bound for coefficient fields for $`kp > 2`.* Let $`1 < p` and $`k p > 2`, and let
+{lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C` such that
+$`\|z \mapsto A(z)(u(z))\|_{W^{k,p}(U)} \le C \|A\|_{W^{k,p}(\Omega)} \|u\|_{W^{k,p}(\Omega)}` for
+every coefficient field $`A` of type {lean}`ℂ → F →L[ℝ] G` and every $`u : \mathbb{C} \to F`. This
+is the bound that accompanies {name}`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul`. -/
 theorem exists_eLpNormWkp_clm_apply_le_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (A : ℂ → F →L[ℝ] G) (u : ℂ → F),
@@ -207,11 +217,12 @@ theorem exists_eLpNormWkp_clm_apply_le_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) 
   exact ⟨C, fun A u => le_mul_mul_of_le_mul_eNorm_mul_mul ContinuousLinearMap.norm_id_le
     (hC (ContinuousLinearMap.id ℝ (F →L[ℝ] G)) A u)⟩
 
-/-- **Local bound for compositions of fields of linear maps for `kp > 2`.** Let `1 < p` and
-`k p > 2`, and let `U` have compact closure contained in `Ω`. There is a constant `C` such that
-`‖z ↦ A z ∘L T z‖_{W^{k,p}(U)} ≤ C ‖A‖_{W^{k,p}(Ω)} ‖T‖_{W^{k,p}(Ω)}` for all fields
-`A : ℂ → G →L[ℝ] H` and `T : ℂ → F →L[ℝ] G`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.compL_of_two_lt_mul`. -/
+/-- *Local bound for compositions of fields of linear maps for $`kp > 2`.* Let $`1 < p` and
+$`k p > 2`, and let {lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C`
+such that
+$`\|z \mapsto A(z) \circ T(z)\|_{W^{k,p}(U)} \le C \|A\|_{W^{k,p}(\Omega)} \|T\|_{W^{k,p}(\Omega)}`
+for all fields $`A` of type {lean}`ℂ → G →L[ℝ] H` and $`T` of type {lean}`ℂ → F →L[ℝ] G`. This is
+the bound that accompanies {name}`TauCeti.MemWkpLoc.compL_of_two_lt_mul`. -/
 theorem exists_eLpNormWkp_compL_le_of_two_lt_mul [FiniteDimensional ℝ H] {p : ℝ≥0} (hp : 1 < p)
     {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
     (hUΩ : closure U ⊆ Ω) :

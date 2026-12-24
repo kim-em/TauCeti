@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Analysis.Sobolev.GraphStep.ScalarProjection
 public import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-valued compactness from scalar compactness
 
-If the value map `W^{1,p}(Ω) → Lᵖ(Ω)` is compact, then for a finite-dimensional target `F` the
-field selected by a weak-derivative graph space is compact as a map into `Lᵖ(Ω; F)`. Each scalar
-projection of the field factors through `TauCeti.WeakDerivStep.toW1pL` and the scalar value map,
-so the coordinatewise criterion `TauCeti.isCompactOperator_of_forall_isCompactOperator_compLpL_comp`
-applies. Nothing about `Ω` is used beyond the scalar compactness hypothesis, so this serves every
-domain on which a first-order Rellich theorem is available.
+If the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is compact, then for a finite-dimensional target
+$`F` the field selected by a weak-derivative graph space is compact as a map into $`L^p(\Omega; F)`.
+Each scalar projection of the field factors through {name}`TauCeti.WeakDerivStep.toW1pL` and the
+scalar value map, so the coordinatewise criterion
+{name}`TauCeti.isCompactOperator_of_forall_isCompactOperator_compLpL_comp` applies. Nothing about
+$`\Omega` is used beyond the scalar compactness hypothesis, so this serves every domain on which a
+first-order Rellich theorem is available.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.isCompactOperator_comp_prevL`: compactness of the selected field from
-  compactness of the scalar value map.
+* {forward}`TauCeti.WeakDerivStep.isCompactOperator_comp_prevL`: compactness of the selected field
+  from compactness of the scalar value map.
 -/
 
 public section
@@ -38,9 +42,9 @@ variable {E F X : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
   [SeminormedAddCommGroup X] [NormedSpace ℝ X]
   {mu : Measure E} [mu.IsAddHaarMeasure] {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- If the scalar value map `W^{1,p}(Ω) → Lᵖ(Ω)` is compact, then for finite-dimensional `F` the
-field selected by `base` is compact as a map from the weak-derivative graph space into
-`Lᵖ(Ω; F)`. -/
+/-- If the scalar value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is compact, then for
+finite-dimensional {lean}`F` the field selected by {lean}`base` is compact as a map from the
+weak-derivative graph space into $`L^p(\Omega; F)`. -/
 theorem isCompactOperator_comp_prevL (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (h : IsCompactOperator (W1p.value (mu := mu) (Omega := Omega) (p := p))) :
     IsCompactOperator (base.comp (prevL base)) := by

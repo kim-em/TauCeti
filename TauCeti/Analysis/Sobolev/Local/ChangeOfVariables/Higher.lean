@@ -12,53 +12,62 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 import TauCeti.Analysis.Sobolev.Local.Coordinates
 import TauCeti.Analysis.Sobolev.Local.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables of every order in local Sobolev classes
 
-Let `U` and `V` be open subsets of `ℂ`, let `1 ≤ p ≤ ∞` and `k ≥ 1`, and let `Φ` be `Cᵏ` on `U`
-with invertible derivative there, mapping `U` into `V`. For maps into a finite-dimensional real
-normed space, precomposition with `Φ` maps `TauCeti.MemWkpLoc p V k` into
-`TauCeti.MemWkpLoc p U k` (`TauCeti.MemWkpLoc.comp_contDiffOn`). For an open partial
-homeomorphism that is `Cᵏ` in both directions this is an equivalence between the classes on its
-target and on its source (`TauCeti.memWkpLoc_comp_openPartialHomeomorph_iff`).
+Let $`U` and $`V` be open subsets of $`\mathbb{C}`, let $`1 \le p \le \infty` and $`k \ge 1`, and
+let $`\Phi` be $`C^k` on $`U` with invertible derivative there, mapping $`U` into $`V`. For maps
+into a finite-dimensional real normed space, precomposition with $`\Phi` maps
+$`W^{k,p}_{\mathrm{loc}}(V)` into $`W^{k,p}_{\mathrm{loc}}(U)`
+({forward}`TauCeti.MemWkpLoc.comp_contDiffOn`). For an open partial homeomorphism that is $`C^k` in
+both directions this is an equivalence between the classes on its target and on its source
+({forward}`TauCeti.memWkpLoc_comp_openPartialHomeomorph_iff`).
 
-The same holds for the half-disc classes `MemWkpLoc p (U ∩ {0 ≤ im}) k`, whose `Lᵖ` bounds reach
-the real axis, when `Φ` is `Cᵏ` with invertible derivative on the open set `U` and maps
-`U ∩ {0 ≤ im}` into `V ∩ {0 ≤ im}` (`TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane`). A
-diffeomorphism between half-discs preserving the real axis has this form once it is extended to a
-`Cᵏ` map with invertible derivative on an open neighbourhood of the closed half-disc.
+The same holds for the half-disc classes
+$`W^{k,p}_{\mathrm{loc}}(U \cap \{0 \le \operatorname{im}\})`, whose $`L^p` bounds reach the real
+axis, when $`\Phi` is $`C^k` with invertible derivative on the open set $`U` and maps
+$`U \cap \{0 \le \operatorname{im}\}` into $`V \cap \{0 \le \operatorname{im}\}`
+({forward}`TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane`). A diffeomorphism between half-discs
+preserving the real axis has this form once it is extended to a $`C^k` map with invertible
+derivative on an open neighbourhood of the closed half-disc.
 
 ## The argument
 
-The class is checked locally (`TauCeti.memWkpLoc_iff_locally`), and by the inverse function
-theorem `Φ` is injective near each point of `U`. Where `Φ` is injective, on a relatively compact
-open `W ⋐ U` the derivatives of `Φ` of orders `1` through `k` are bounded and its Jacobian is
-bounded below on `closure W` (`TauCeti.Wkp.IsChangeOfVariables.exists_of_isCompact_closure`), so
-precomposition with `Φ` is the bounded operator `TauCeti.Wkp.compL` from `W^{k,p}(V')` to
-`W^{k,p}(W)`, for an open `V' ⋐ V` containing `Φ (closure W)`. For real functions, the comparison
-`TauCeti.memWkpLoc_iff_forall_wkp` of the local class with the spaces `W^{k,p}(W)` then gives the
-invariance; vector-valued maps are handled in coordinates (`Module.Basis.memWkpLoc_iff`).
+The class is checked locally ({name}`TauCeti.memWkpLoc_iff_locally`), and by the inverse function
+theorem $`\Phi` is injective near each point of $`U`. Where $`\Phi` is injective, on a relatively
+compact open $`W \Subset U` the derivatives of $`\Phi` of orders $`1` through $`k` are bounded and
+its Jacobian is bounded below on $`\operatorname{closure}(W)`
+({name}`TauCeti.Wkp.IsChangeOfVariables.exists_of_isCompact_closure`), so precomposition with
+$`\Phi` is the bounded operator {name}`TauCeti.Wkp.compL` from $`W^{k,p}(V')` to $`W^{k,p}(W)`, for
+an open $`V' \Subset V` containing $`\Phi(\operatorname{closure}(W))`. For real functions, the
+comparison {name}`TauCeti.memWkpLoc_iff_forall_wkp` of the local class with the spaces $`W^{k,p}(W)`
+then gives the invariance; vector-valued maps are handled in coordinates
+({name}`Module.Basis.memWkpLoc_iff`).
 
-For half-discs the property is checked locally (`TauCeti.memWkpLoc_iff_locally`). Near a point
+For half-discs the property is checked locally ({name}`TauCeti.memWkpLoc_iff_locally`). Near a point
 whose image lies on the real axis, the higher-order reflection
-`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball` extends `u` to a disc centred on
-the axis (`TauCeti.MemWkpLoc.exists_ball_extension`); the open case applies to the extension,
-which agrees with `u` on the closed upper half-plane, where `Φ` takes its values.
+{name}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball` extends $`u` to a disc centred
+on the axis ({name}`TauCeti.MemWkpLoc.exists_ball_extension`); the open case applies to the
+extension, which agrees with $`u` on the closed upper half-plane, where $`\Phi` takes its values.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.comp_contDiffOn`: invariance under `Cᵏ` changes of variables.
-* `TauCeti.memWkpLoc_comp_openPartialHomeomorph_iff`: invariance under `Cᵏ` diffeomorphisms.
-* `TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane`,
-  `TauCeti.memWkpLoc_comp_openPartialHomeomorph_halfPlane_iff`: the half-disc versions.
+* {forward}`TauCeti.MemWkpLoc.comp_contDiffOn`: invariance under $`C^k` changes of variables.
+* {forward}`TauCeti.memWkpLoc_comp_openPartialHomeomorph_iff`: invariance under $`C^k`
+  diffeomorphisms.
+* {forward}`TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane`,
+  {forward}`TauCeti.memWkpLoc_comp_openPartialHomeomorph_halfPlane_iff`: the half-disc versions.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.41 (invariance under
-  `Cᵏ` diffeomorphisms).
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.41 (invariance under
+  $`C^k` diffeomorphisms).
 -/
 
 public section
@@ -77,7 +86,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 section Open
 
-/-- The real case of `TauCeti.MemWkpLoc.comp_contDiffOn` for an injective `Φ`. -/
+/-- The real case of {forward}`TauCeti.MemWkpLoc.comp_contDiffOn` for an injective {lean}`Φ`. -/
 private theorem MemWkpLoc.comp_contDiffOn_injOn_real [Fact (1 ≤ p)] (hk : 1 ≤ k)
     {U V : Opens ℂ} {u : ℂ → ℝ} (hu : MemWkpLoc p V k u) (hΦ : ContDiffOn ℝ k Φ U)
     (hinj : InjOn Φ U) (hdet : ∀ z ∈ (U : Set ℂ), (fderiv ℝ Φ z).det ≠ 0)
@@ -95,9 +104,10 @@ private theorem MemWkpLoc.comp_contDiffOn_injOn_real [Fact (1 ≤ p)] (hk : 1 �
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Change of variables of every order.** Let `1 ≤ p ≤ ∞` and `k ≥ 1`, and let `Φ` be `Cᵏ` on
-an open set `U ⊆ ℂ` with invertible derivative there, mapping `U` into an open set `V`. For a map
-`u` into a finite-dimensional space, `u ∈ W^{k,p}_loc(V)` implies `u ∘ Φ ∈ W^{k,p}_loc(U)`. -/
+/-- *Change of variables of every order.* Let $`1 \le p \le \infty` and $`k \ge 1`, and let
+{lean}`Φ` be $`C^k` on an open set $`U \subseteq \mathbb{C}` with invertible derivative there,
+mapping {lean}`U` into an open set {lean}`V`. For a map {lean}`u` into a finite-dimensional space,
+$`u \in W^{k,p}_{\mathrm{loc}}(V)` implies $`u \circ \Phi \in W^{k,p}_{\mathrm{loc}}(U)`. -/
 theorem MemWkpLoc.comp_contDiffOn [Fact (1 ≤ p)] (hk : 1 ≤ k)
     {U V : Opens ℂ} {u : ℂ → F} (hu : MemWkpLoc p V k u) (hΦ : ContDiffOn ℝ k Φ U)
     (hdet : ∀ z ∈ (U : Set ℂ), (fderiv ℝ Φ z).det ≠ 0)
@@ -113,9 +123,10 @@ theorem MemWkpLoc.comp_contDiffOn [Fact (1 ≤ p)] (hk : 1 ≤ k)
   exact (hu i).comp_contDiffOn_injOn_real (U := ⟨_, Θ.open_source⟩) hk (hΦ.mono hΘU)
     (hΘ ▸ Θ.injOn) (fun y hy => hdet y (hΘU hy)) fun y hy => hmaps (hΘU hy)
 
-/-- **Invariance under `Cᵏ` diffeomorphisms.** For an open partial homeomorphism `e` of `ℂ` that
-is `Cᵏ` in both directions, `k ≥ 1`, and `1 ≤ p ≤ ∞`, a map `u` into a finite-dimensional space
-satisfies `u ∘ e ∈ W^{k,p}_loc(e.source)` exactly when `u ∈ W^{k,p}_loc(e.target)`. -/
+/-- *Invariance under $`C^k` diffeomorphisms.* For an open partial homeomorphism {lean}`e` of
+$`\mathbb{C}` that is $`C^k` in both directions, $`k \ge 1`, and $`1 \le p \le \infty`, a map
+{lean}`u` into a finite-dimensional space satisfies $`u \circ e \in W^{k,p}_{\mathrm{loc}}` on
+{lean}`e.source` exactly when $`u \in W^{k,p}_{\mathrm{loc}}` on {lean}`e.target`. -/
 theorem memWkpLoc_comp_openPartialHomeomorph_iff [Fact (1 ≤ p)] (hk : 1 ≤ k)
     (e : OpenPartialHomeomorph ℂ ℂ) (he : ContDiffOn ℝ k e e.source)
     (he' : ContDiffOn ℝ k e.symm e.target) {u : ℂ → F} :
@@ -139,12 +150,14 @@ section HalfPlane
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Change of variables on half-discs.** Let `1 ≤ p ≤ ∞` and `k ≥ 1`, and let `Φ` be `Cᵏ` on an
-open set `U ⊆ ℂ` with invertible derivative there, mapping `U ∩ {0 ≤ im}` into `V ∩ {0 ≤ im}`
-for an open `V`. For a map `u` into a finite-dimensional space, `u` in the half-disc class
-`W^{k,p}_loc(V ∩ {0 ≤ im})` implies `u ∘ Φ ∈ W^{k,p}_loc(U ∩ {0 ≤ im})`. A diffeomorphism between
-half-discs that preserves the real axis satisfies the mapping hypothesis; the regularity and
-Jacobian hypotheses ask for an extension of it to an open set `U` containing the half-disc. -/
+/-- *Change of variables on half-discs.* Let $`1 \le p \le \infty` and $`k \ge 1`, and let {lean}`Φ`
+be $`C^k` on an open set $`U \subseteq \mathbb{C}` with invertible derivative there, mapping
+$`U \cap \{0 \le \operatorname{im}\}` into $`V \cap \{0 \le \operatorname{im}\}` for an open
+{lean}`V`. For a map {lean}`u` into a finite-dimensional space, {lean}`u` in the half-disc class
+$`W^{k,p}_{\mathrm{loc}}(V \cap \{0 \le \operatorname{im}\})` implies
+$`u \circ \Phi \in W^{k,p}_{\mathrm{loc}}(U \cap \{0 \le \operatorname{im}\})`. A diffeomorphism
+between half-discs that preserves the real axis satisfies the mapping hypothesis; the regularity and
+Jacobian hypotheses ask for an extension of it to an open set {lean}`U` containing the half-disc. -/
 theorem MemWkpLoc.comp_contDiffOn_halfPlane [Fact (1 ≤ p)] (hk : 1 ≤ k)
     {U V : Opens ℂ} {u : ℂ → F} (hu : MemWkpLoc p ((V : Set ℂ) ∩ {z | 0 ≤ z.im}) k u)
     (hΦ : ContDiffOn ℝ k Φ U) (hdet : ∀ z ∈ (U : Set ℂ), (fderiv ℝ Φ z).det ≠ 0)
@@ -164,11 +177,13 @@ theorem MemWkpLoc.comp_contDiffOn_halfPlane [Fact (1 ≤ p)] (hk : 1 ≤ k)
         Complex.measurable_im)).inter O.isOpen.measurableSet) fun y hy => ?_)
     exact hvu _ hy.2.2 (hmaps hy.1).2
 
-/-- **Invariance of the half-disc classes under `Cᵏ` diffeomorphisms.** Let `e` be an open partial
-homeomorphism of `ℂ` that is `Cᵏ` in both directions, `k ≥ 1`, mapping `e.source ∩ {0 ≤ im}` into
-the closed upper half-plane, with inverse mapping `e.target ∩ {0 ≤ im}` into it. For
-`1 ≤ p ≤ ∞` and a map `u` into a finite-dimensional space,
-`u ∘ e ∈ W^{k,p}_loc(e.source ∩ {0 ≤ im})` exactly when `u ∈ W^{k,p}_loc(e.target ∩ {0 ≤ im})`. -/
+/-- *Invariance of the half-disc classes under $`C^k` diffeomorphisms.* Let {lean}`e` be an open
+partial homeomorphism of $`\mathbb{C}` that is $`C^k` in both directions, $`k \ge 1`, mapping
+{lean}`e.source ∩ {z | 0 ≤ z.im}` into the closed upper half-plane, with inverse mapping
+{lean}`e.target ∩ {z | 0 ≤ z.im}` into it. For $`1 \le p \le \infty` and a map {lean}`u` into a
+finite-dimensional space, $`u \circ e \in W^{k,p}_{\mathrm{loc}}` on the part of {lean}`e.source` in
+$`\{0 \le \operatorname{im}\}` exactly when $`u \in W^{k,p}_{\mathrm{loc}}` on the part of
+{lean}`e.target` in $`\{0 \le \operatorname{im}\}`. -/
 theorem memWkpLoc_comp_openPartialHomeomorph_halfPlane_iff [Fact (1 ≤ p)]
     (hk : 1 ≤ k) (e : OpenPartialHomeomorph ℂ ℂ) (he : ContDiffOn ℝ k e e.source)
     (he' : ContDiffOn ℝ k e.symm e.target)

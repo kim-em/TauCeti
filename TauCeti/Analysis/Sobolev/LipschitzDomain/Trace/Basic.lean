@@ -11,34 +11,42 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Sobolev.LipschitzDomain.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.Trace.Continuous
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev traces in Lipschitz boundary charts
 
-A smooth cutoff supported inside a Lipschitz boundary chart lets a Sobolev function be
-transported to the whole epigraph of the chart's graph. Its epigraph trace is the localized
-boundary trace, parametrized by `y ↦ e.symm (φ y, y)` and measured using Lebesgue measure on
-the tangential space `E`, not surface measure on the frontier of the original domain;
-`TauCeti.W1p.frontierTrace` glues these local traces into a trace for surface measure.
+A smooth cutoff supported inside a Lipschitz boundary chart lets a Sobolev function be transported
+to the whole epigraph of the chart's graph. Its epigraph trace is the localized boundary trace,
+parametrized by $`y \mapsto e^{-1}(\varphi(y), y)` and measured using Lebesgue measure on the
+tangential space $`E`, not surface measure on the frontier of the original domain;
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Frontier")}`TauCeti.W1p.frontierTrace`
+glues these local traces into a trace for surface measure.
 
-`W1p.lipschitzChartLocalizeL` performs the cutoff, zero extension past the artificial chart
-boundary, and rigid coordinate change. It has norm at most `2 M`. For `1 ≤ p < ∞`, composing
-with the graph trace gives `W1p.lipschitzChartTrace : W^{1,p}(Ω) →L[ℝ] Lᵖ(E)`, of norm at most
-`2 M p ^ (1 / p) (1 + L)`, and at most `2 M (1 + L)` for `p = 2`. Functions in `W^{1,p}_0` have
-zero local trace. Equality of the cutoff products suffices for equality of local traces. For a
-function continuous up to the boundary, the local trace is the classical boundary value of the
-cutoff product at the graph point (`W1p.lipschitzChartTrace_apply_ae_of_continuousOn`).
+{name (full := TauCeti.W1p.lipschitzChartLocalizeL)}`W1p.lipschitzChartLocalizeL` performs the
+cutoff, zero extension past the artificial chart boundary, and rigid coordinate change. It has norm
+at most $`2 M`. For $`1 \le p < \infty`, composing with the graph trace gives
+{forward (full := TauCeti.W1p.lipschitzChartTrace)}`W1p.lipschitzChartTrace`, a continuous linear
+map $`W^{1,p}(\Omega) \to L^p(E)` of norm at most $`2 M p^{1 / p} (1 + L)`, and at most
+$`2 M (1 + L)` for $`p = 2`. Functions in $`W^{1,p}_0` have zero local trace. Equality of the
+cutoff products suffices for equality of local traces. For a function continuous up to the boundary,
+the local trace is the classical boundary value of the cutoff product at the graph point
+({forward (full := TauCeti.W1p.lipschitzChartTrace_apply_ae_of_continuousOn)}`W1p.lipschitzChartTrace_apply_ae_of_continuousOn`).
 These are the local operators used when assembling a boundary trace by a partition of unity;
-`Set.IsLipschitzDomainWith.exists_lipschitzChart_cutoffs` provides such a partition, with
-cutoffs satisfying the hypotheses of `W1p.lipschitzChartTrace`, on a bounded Lipschitz domain.
+{forward}`Set.IsLipschitzDomainWith.exists_lipschitzChart_cutoffs` provides such a partition, with
+cutoffs satisfying the hypotheses of
+{forward (full := TauCeti.W1p.lipschitzChartTrace)}`W1p.lipschitzChartTrace`, on a bounded Lipschitz
+domain.
 
 Unlike reflection extension, taking a trace requires no shortening of the chart cylinder:
 the support need only lie inside the original cylinder.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 1.
-* J. Nečas, *Direct Methods in the Theory of Elliptic Equations*, Chapter 2
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 1.
+* J. Nečas, _Direct Methods in the Theory of Elliptic Equations_, Chapter 2
   (traces on Lipschitz domains by local flattening).
 -/
 
@@ -57,9 +65,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
   {ψ : WithLp 2 (ℝ × E) → ℝ} {M : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The localized `W^{1,p}` trace through a Lipschitz boundary chart, for `1 ≤ p < ∞`. The
-result is in `Lᵖ(E)` with respect to tangential Lebesgue measure, not surface measure on
-`frontier Ω`. -/
+/-- The localized $`W^{1,p}` trace through a Lipschitz boundary chart, for $`1 \le p < \infty`. The
+result is in $`L^p(E)` with respect to tangential Lebesgue measure, not surface measure on
+$`\operatorname{frontier}(\Omega)`. -/
 def W1p.lipschitzChartTrace (hp : p ≠ (∞ : ℝ≥0∞))
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (ψ : WithLp 2 (ℝ × E) → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -79,8 +87,8 @@ theorem W1p.lipschitzChartTrace_apply (hp : p ≠ (∞ : ℝ≥0∞))
       W1p.normalEpigraphTrace hp h.lipschitzWith
         (W1p.lipschitzChartLocalizeL h ψ hψ hM hψM hgM hs u) := (rfl)
 
-/-- The local trace estimate, with explicit cutoff and graph constants: for `1 ≤ p < ∞`,
-`‖Tu‖_{Lᵖ} ≤ 2 M p ^ (1 / p) (1 + L) ‖u‖_{W^{1,p}}`. -/
+/-- The local trace estimate, with explicit cutoff and graph constants: for $`1 \le p < \infty`,
+$`\|Tu\|_{L^p} \le 2 M p^{1 / p} (1 + L) \|u\|_{W^{1,p}}`. -/
 theorem W1p.norm_lipschitzChartTrace_le (hp : p ≠ (∞ : ℝ≥0∞))
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -98,7 +106,7 @@ theorem W1p.norm_lipschitzChartTrace_le (hp : p ≠ (∞ : ℝ≥0∞))
       exact W1p.norm_lipschitzChartLocalizeL_le h hψ hM hψM hgM hs u
     _ = _ := by ring
 
-/-- For `1 ≤ p < ∞`, the local trace has operator norm at most `2 M p ^ (1 / p) (1 + L)`. -/
+/-- For $`1 \le p < \infty`, the local trace has operator norm at most $`2 M p^{1 / p} (1 + L)`. -/
 theorem W1p.opNorm_lipschitzChartTrace_le (hp : p ≠ (∞ : ℝ≥0∞))
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -109,8 +117,8 @@ theorem W1p.opNorm_lipschitzChartTrace_le (hp : p ≠ (∞ : ℝ≥0∞))
   ContinuousLinearMap.opNorm_le_bound _ (by positivity)
     (W1p.norm_lipschitzChartTrace_le hp h hψ hM hψM hgM hs)
 
-/-- The local `H¹` trace estimate, with explicit cutoff and graph constants:
-`‖Tu‖_{L²} ≤ 2 M (1 + L) ‖u‖_{H¹}`. -/
+/-- The local $`H^1` trace estimate, with explicit cutoff and graph constants:
+$`\|Tu\|_{L^2} \le 2 M (1 + L) \|u\|_{H^1}`. -/
 theorem W1p.norm_lipschitzChartTrace_two_le
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -127,7 +135,7 @@ theorem W1p.norm_lipschitzChartTrace_two_le
       exact W1p.norm_lipschitzChartLocalizeL_le h hψ hM hψM hgM hs u
     _ = _ := by ring
 
-/-- The local `H¹` trace has operator norm at most `2 M (1 + L)`. -/
+/-- The local $`H^1` trace has operator norm at most $`2 M (1 + L)`. -/
 theorem W1p.opNorm_lipschitzChartTrace_two_le
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -171,10 +179,10 @@ theorem W1p.lipschitzChartTrace_eq_of_smul_value_ae_eq (hp : p ≠ (∞ : ℝ≥
     ae_restrict_of_ae (e.symm.measurePreserving.quasiMeasurePreserving.ae hi)] with z hu hv hz
   rw [hu, hv, hz]
 
-/-- **The local trace of a function continuous up to the boundary.** Let `1 ≤ p < ∞`. If
-`u ∈ W^{1,p}(Ω)` agrees almost everywhere with a function `f` continuous on `closure Ω`, then its
-local chart trace is the classical boundary value of the cutoff product `ψ f` at the graph point
-`e.symm (φ y, y)`, for almost every `y`. -/
+/-- *The local trace of a function continuous up to the boundary.* Let $`1 \le p < \infty`. If
+$`u \in W^{1,p}(\Omega)` agrees almost everywhere with a function {lean}`f` continuous on
+$`\operatorname{closure}(\Omega)`, then its local chart trace is the classical boundary value of the
+cutoff product $`\psi f` at the graph point $`e^{-1}(\varphi(y), y)`, for almost every $`y`. -/
 theorem W1p.lipschitzChartTrace_apply_ae_of_continuousOn (hp : p ≠ (∞ : ℝ≥0∞))
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -228,11 +236,12 @@ theorem W1p.lipschitzChartTrace_apply_ae_of_continuousOn (hp : p ≠ (∞ : ℝ�
   simp only [G, ContinuousMap.coe_mk]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **Chart cutoffs on a bounded Lipschitz domain.** A bounded Lipschitz domain `Omega` has
-finitely many Lipschitz boundary charts `e i`, `φ i` with radii `a i`, `b i`, smooth boundary
-cutoffs `ψ i` bounded together with their gradients by `M i` and supported in the chart
-cylinders, as `TauCeti.W1p.lipschitzChartTrace` requires, and a smooth interior cutoff `ψ₀`
-compactly supported in `Omega`, such that `ψ₀ + ∑ i, ψ i = 1` on the closure of `Omega`. -/
+/-- *Chart cutoffs on a bounded Lipschitz domain.* A bounded Lipschitz domain {lean}`Omega` has
+finitely many Lipschitz boundary charts $`e(i)`, $`\varphi i` with radii $`a(i)`, $`b(i)`, smooth
+boundary cutoffs $`\psi i` bounded together with their gradients by $`M(i)` and supported in the
+chart cylinders, as {name}`TauCeti.W1p.lipschitzChartTrace` requires, and a smooth interior cutoff
+$`\psi_0` compactly supported in {lean}`Omega`, such that $`\psi_0 + \sum_i \psi(i) = 1` on the
+closure of {lean}`Omega`. -/
 theorem _root_.Set.IsLipschitzDomainWith.exists_lipschitzChart_cutoffs
     {Omega : Set (WithLp 2 (ℝ × E))} (hΩ : Omega.IsLipschitzDomainWith L)
     (hb : Bornology.IsBounded Omega) :

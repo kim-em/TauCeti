@@ -12,59 +12,66 @@ import TauCeti.Analysis.Normed.Operator.Bilinear
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Supercritical
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Supercritical
 import TauCeti.Data.ENNReal.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local bounds for composition for `kp > 2`, including `p ≤ 2`
+# Local bounds for composition for $`kp > 2`, including $`p \le 2`
 
-Let `Ω ⊆ ℂ` be open, let `1 < p` and `k p > 2`, and let `F` and `G` be finite-dimensional. Let
-`g : F → G` be `Cᵏ` on an open set `W` and let `L ⊆ W` be compact. On a set `U` whose closure is
-compact and contained in `Ω` there is a constant `C` such that
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`1 < p` and $`k p > 2`, and let $`F` and $`G` be
+finite-dimensional. Let $`g : F \to G` be $`C^k` on an open set $`W` and let $`L \subseteq W` be
+compact. On a set $`U` whose closure is compact and contained in $`\Omega` there is a constant $`C`
+such that
 
-`‖g ∘ u‖_{W^{k,p}(U)} ≤ C (1 + ‖u‖_{W^{k,p}(Ω)})^k`
+$`\|g \circ u\|_{W^{k,p}(U)} \le C (1 + \|u\|_{W^{k,p}(\Omega)})^k`
 
-for every `u` continuous on `Ω` with `u(Ω) ⊆ L` (`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul`).
-This is the bound that accompanies the membership theorem
-`TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`.
+for every $`u` continuous on $`\Omega` with $`u(\Omega) \subseteq L`
+({forward}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul`). This is the bound that accompanies the
+membership theorem {name}`TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`.
 
 ## Proof
 
-As for the membership theorem, the proof bounds more generally `B(g ∘ u, v)` in `W^{m,p}(U)` for
-`m ≤ k`, a continuous bilinear map `B`, a `Cᵐ` map `g` and a multiplier `v` with `m ≤ b` and
-`(b + k - m) p > 2`, by `C (1 + ‖u‖_{W^{k,p}(Ω)})^m ‖v‖_{W^{b,p}(Ω)}`. This is an induction on `m`.
-By the weak Leibniz rule `TauCeti.HasWeakFDerivOn.bilin_comp_of_two_lt_mul`,
+As for the membership theorem, the proof bounds more generally $`B(g \circ u, v)` in $`W^{m,p}(U)`
+for $`m \le k`, a continuous bilinear map $`B`, a $`C^m` map $`g` and a multiplier $`v` with
+$`m \le b` and $`(b + k - m) p > 2`, by
+$`C (1 + \|u\|_{W^{k,p}(\Omega)})^m \|v\|_{W^{b,p}(\Omega)}`. This is an induction on $`m`. By the
+weak Leibniz rule {name}`TauCeti.HasWeakFDerivOn.bilin_comp_of_two_lt_mul`,
 
-`D B(g ∘ u, v) = B(Dg(u) ∘ Du, v) + B(g ∘ u, Dv)`.
+$`D B(g \circ u, v) = B(Dg(u) \circ Du, v) + B(g \circ u, Dv)`.
 
-The second term is the case `m - 1` for the multiplier `Dv`. The first is `Φ(Du, v)` evaluated at
-`Dg(u)`, for the bilinear map `Φ = ContinuousLinearMap.compPrecompL ℂ F B`. On an open set `V`
-between `U` and `Ω`, the case `m - 1` for `Dg` bounds it by `‖Φ(Du, v)‖_{W^{m-1,p}(V)}`, and the
-product bound `TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul` bounds that by
-`‖Du‖_{W^{k-1,p}(Ω)} ‖v‖_{W^{b,p}(Ω)}`, raising the power by one. The case `B(x, c) = c x` and
-`v = 1` on `V` gives the theorem.
+The second term is the case $`m - 1` for the multiplier $`Dv`. The first is $`\Phi(Du, v)` evaluated
+at $`Dg(u)`, for the bilinear map $`\Phi` $`=` {name}`ContinuousLinearMap.compPrecompL` applied to
+$`\mathbb{C}`, $`F` and $`B`. On an open set $`V` between $`U` and $`\Omega`, the case $`m - 1` for
+$`Dg` bounds it by $`\|\Phi(Du, v)\|_{W^{m-1,p}(V)}`, and the product bound
+{name}`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul` bounds that by
+$`\|Du\|_{W^{k-1,p}(\Omega)} \|v\|_{W^{b,p}(\Omega)}`, raising the power by one. The case
+$`B(x, c) = c x` and $`v = 1` on $`V` gives the theorem.
 
-The induction needs only three facts about `Ω` and `U`: the product bound between them, that
-`Ω` agrees almost everywhere with its interior, and that the closure of `U` lies in `Ω`. It is
-stated once for a domain shape `T`, measuring norms on `T U` and `T Ω`
-(`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`). The identity gives the interior
-bound here, and `U ↦ U ∩ {0 ≤ im}` gives the bound on half-discs
-`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_halfPlane`.
+The induction needs only three facts about $`\Omega` and $`U`: the product bound between them, that
+$`\Omega` agrees almost everywhere with its interior, and that the closure of $`U` lies in
+$`\Omega`. It is stated once for a domain shape $`T`, measuring norms on $`T U` and $`T \Omega`
+({forward}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`). The identity gives the
+interior bound here, and $`U \mapsto U \cap \{0 \le \operatorname{im}\}` gives the bound on
+half-discs
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Bound.HalfDisc")}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_halfPlane`.
 
-For a `C^{k+1}` outer map, Hadamard's formula expresses `g ∘ v - g ∘ u` as a
-`Cᵏ` coefficient of the pair `(u, v)` applied to `v - u`. The composition and product
+For a $`C^{k+1}` outer map, Hadamard's formula expresses $`g \circ v - g \circ u` as a
+$`C^k` coefficient of the pair $`(u, v)` applied to $`v - u`. The composition and product
 estimates then give a local Lipschitz bound with a coefficient polynomial in the input norms.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul`: the local bound for `g ∘ u` in `W^{k,p}`
-  for `kp > 2`.
-* `TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`: the same bound on `T U` and `T Ω`
-  for a domain shape `T` with product bounds, shared with the bound on half-discs.
-* `TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul`: the local Lipschitz bound for
+* {forward}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul`: the local bound for $`g \circ u` in
+  $`W^{k,p}` for $`kp > 2`.
+* {forward}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`: the same bound on $`T U` and
+  $`T \Omega` for a domain shape $`T` with product bounds, shared with the bound on half-discs.
+* {forward}`TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul`: the local Lipschitz bound for
   supercritical Sobolev composition.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -80,9 +87,9 @@ universe uF uG uH
 variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- The order-zero case of the induction: for `g` continuous on a neighbourhood of the compact set
-`L`, `‖B(g ∘ u, v)‖_{Lᵖ(U)} ≤ C ‖v‖_{W^{b,p}(S)}` when `closure U ⊆ S` and `u` is continuous on
-`S` and maps it into `L`. -/
+/-- The order-zero case of the induction: for {lean}`g` continuous on a neighbourhood of the compact
+set {lean}`L`, $`\|B(g \circ u, v)\|_{L^p(U)} \le C \|v\|_{W^{b,p}(S)}` when {lean}`closure U ⊆ S`
+and $`u` is continuous on {lean}`S` and maps it into {lean}`L`. -/
 private theorem exists_eLpNorm_bilin_comp_le {G V H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup H]
     [NormedSpace ℝ H] (B : G →L[ℝ] V →L[ℝ] H) {p : ℝ≥0∞} {g : F → G} {W L : Set F}
@@ -120,10 +127,11 @@ private theorem exists_eLpNorm_bilin_comp_le {G V H : Type*} [NormedAddCommGroup
       gcongr
       exact_mod_cast le_self_add
 
-/-- A product bound `‖Φ(D, v)‖_{W^{c,p}(A)} ≤ C ‖Φ‖ ‖D‖_{W^{a,p}(S)} ‖v‖_{W^{b,p}(S)}` that is
-uniform in the bilinear map `Φ`, specialized to one fixed `Φ` with its norm absorbed into the
-constant. Stating it for an abstract target space `E` keeps the operator norm of `Φ` within reach of
-instance search when `E` is itself a space of operators. -/
+/-- A product bound
+$`\|\Phi(D, v)\|_{W^{c,p}(A)} \le C \|\Phi\| \|D\|_{W^{a,p}(S)} \|v\|_{W^{b,p}(S)}` that is uniform
+in the bilinear map {lean}`Φ`, specialized to one fixed {lean}`Φ` with its norm absorbed into the
+constant. Stating it for an abstract target space {lean}`E` keeps the operator norm of {lean}`Φ`
+within reach of instance search when {lean}`E` is itself a space of operators. -/
 private theorem exists_eLpNormWkp_bilin_le_of_fixed {X V E : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup E]
     [NormedSpace ℝ E] {p : ℝ≥0} {a b c : ℕ} {A S : Set ℂ}
@@ -138,7 +146,7 @@ private theorem exists_eLpNormWkp_bilin_le_of_fixed {X V E : Type*} [NormedAddCo
   refine ⟨C * ‖Φ‖₊, fun D v => (hC Φ D v).trans (le_of_eq ?_)⟩
   rw [ENNReal.coe_mul, eNorm_eq_nnNorm]
 
-/-- The arithmetic of the inductive step: the three bounds for the `Lᵖ` part and the two
+/-- The arithmetic of the inductive step: the three bounds for the $`L^p` part and the two
 Leibniz terms combine into one bound with the power raised by one. -/
 private theorem add_add_le_mul_one_add_pow_succ_mul (C₀ Cl Cr N : ℝ≥0) (X Y : ℝ≥0∞) (m : ℕ) :
     C₀ * (1 + X) ^ m * Y + (Cl * (1 + X) ^ m * (N * X * Y) + Cr * (1 + X) ^ m * Y) ≤
@@ -160,11 +168,12 @@ private theorem add_add_le_mul_one_add_pow_succ_mul (C₀ Cl Cr N : ℝ≥0) (X 
       gcongr ?_ * _ * _
       exact_mod_cast le_self_add
 
-/-- The Leibniz step of the induction, on a set `S` that agrees almost everywhere with its interior
-and a subset `A ⊆ S`. For `u` and `v` of finite norms `X = ‖u‖_{W^{k+1,p}(S)}` and
-`Y = ‖v‖_{W^{b+1,p}(S)}` there are weak derivatives `Du` and `Dv` of norms at most `X` and `Y`
-such that `‖B(g ∘ u, v)‖_{W^{m+1,p}(A)}` is at most the sum of the `W^{m,p}(A)` norms of
-`B(g ∘ u, v)`, of `Φ(Du, v)` evaluated at `Dg(u)`, and of `B(g ∘ u, Dv)`. -/
+/-- The Leibniz step of the induction, on a set {lean}`S` that agrees almost everywhere with its
+interior and a subset $`A \subseteq S`. For {lean}`u` and {lean}`v` of finite norms
+$`X = \|u\|_{W^{k+1,p}(S)}` and $`Y = \|v\|_{W^{b+1,p}(S)}` there are weak derivatives $`Du` and
+$`Dv` of norms at most $`X` and $`Y` such that $`\|B(g \circ u, v)\|_{W^{m+1,p}(A)}` is at most the
+sum of the $`W^{m,p}(A)` norms of $`B(g \circ u, v)`, of $`\Phi(Du, v)` evaluated at $`Dg(u)`, and
+of $`B(g \circ u, Dv)`. -/
 private theorem exists_eLpNormWkp_succ_bilin_comp_le {G V H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -196,14 +205,14 @@ private theorem exists_eLpNormWkp_succ_bilin_comp_le {G V H : Type*} [NormedAddC
   exact (eLpNormWkp_succ_le (hLeib.mono fun z hz => interior_mono hAS hz)).trans
     (add_le_add eLpNorm_le_eLpNormWkp (eLpNormWkp_add_le (by exact_mod_cast hp.le)))
 
-/-- The inductive step of `TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`, on a set `S`
-that agrees almost everywhere with its interior, a subset `A ⊆ S` and a set `V'`. Write
-`X = ‖u‖_{W^{k+1,p}(S)}` and `Y = ‖v‖_{W^{b+1,p}(S)}`. Suppose that at order `m` the term
-`B(g ∘ u, v)` is bounded by `C₀ (1 + X)^m Y` on `A`, the term `B(g ∘ u, w)` by
-`Cr (1 + X)^m ‖w‖_{W^{b,p}(S)}` on `A`, the term `Dg(u)` applied to `w` by
-`Cl (1 + X)^m ‖w‖_{W^{m,p}(V')}` on `A`, and the product `Φ(D, w)` by
-`N ‖D‖_{W^{k,p}(S)} ‖w‖_{W^{b+1,p}(S)}` on `V'`. Then
-`‖B(g ∘ u, v)‖_{W^{m+1,p}(A)} ≤ (C₀ + Cr + Cl N + 1) (1 + X)^{m+1} Y`. -/
+/-- The inductive step of {forward}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`, on a
+set {lean}`S` that agrees almost everywhere with its interior, a subset $`A \subseteq S` and a set
+{lean}`V'`. Write $`X = \|u\|_{W^{k+1,p}(S)}` and $`Y = \|v\|_{W^{b+1,p}(S)}`. Suppose that at order
+{lean}`m` the term $`B(g \circ u, v)` is bounded by $`C_0 (1 + X)^m Y` on {lean}`A`, the term
+$`B(g \circ u, w)` by $`Cr (1 + X)^m \|w\|_{W^{b,p}(S)}` on {lean}`A`, the term $`Dg(u)` applied to
+$`w` by $`Cl (1 + X)^m \|w\|_{W^{m,p}(V')}` on {lean}`A`, and the product $`\Phi(D, w)` by
+$`N \|D\|_{W^{k,p}(S)} \|w\|_{W^{b+1,p}(S)}` on {lean}`V'`. Then
+$`\|B(g \circ u, v)\|_{W^{m+1,p}(A)} \le (C_0 + Cr + Cl N + 1) (1 + X)^{m+1} Y`. -/
 private theorem eLpNormWkp_succ_bilin_comp_le_of_le {G V H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
@@ -246,14 +255,14 @@ private theorem eLpNormWkp_succ_bilin_comp_le_of_le {G V H : Type*} [NormedAddCo
   gcongr
   exact (hN Du v).trans (by gcongr)
 
-/-- The general bound behind `TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`, on the
-sets `T U` and `T Ω` of a domain shape `T` as there: for `1 < p` and `kp > 2`, a continuous
-bilinear map `B`, a `Cᵐ` map `g` on `W ⊇ L` with `m ≤ k`, and orders `m ≤ b` with
-`(b + k - m) p > 2`, there is `C` with
-`‖B(g ∘ u, v)‖_{W^{m,p}(T U)} ≤ C (1 + ‖u‖_{W^{k,p}(T Ω)})^m ‖v‖_{W^{b,p}(T Ω)}` for every `u`
-continuous on `T Ω` with `u(T Ω) ⊆ L` and every `v`. The values of `g`, `v` and `B` lie in a
-universe at least that of `F`, so that the statement is closed under the passage from `g` to
-`fderiv ℝ g`. -/
+/-- The general bound behind {forward}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`, on
+the sets {lean}`T U` and {lean}`T Ω` of a domain shape {lean}`T` as there: for $`1 < p` and
+$`kp > 2`, a continuous bilinear map {lean}`B`, a $`C^m` map {lean}`g` on $`W \supseteq L` with
+$`m \le k`, and orders $`m \le b` with $`(b + k - m) p > 2`, there is $`C` with
+$`\|B(g \circ u, v)\|_{W^{m,p}(T U)} \le C (1 + \|u\|_{W^{k,p}(T \Omega)})^m \|v\|_{W^{b,p}(T \Omega)}`
+for every $`u` continuous on {lean}`T Ω` with $`u(T \Omega) \subseteq L` and every $`v`. The values
+of {lean}`g`, $`v` and {lean}`B` lie in a universe at least that of {lean}`F`, so that the statement
+is closed under the passage from {lean}`g` to {lean}`fderiv ℝ g`. -/
 private theorem exists_eLpNormWkp_bilin_comp_le_aux (T : Set ℂ → Set ℂ)
     (hT_ae : ∀ Ω : Opens ℂ, T Ω =ᵐ[volume] (Opens.interior (T Ω) : Set ℂ))
     (hT_closure : ∀ {U : Set ℂ} {Ω : Opens ℂ}, closure U ⊆ Ω → closure (T U) ⊆ T Ω)
@@ -312,15 +321,18 @@ private theorem exists_eLpNormWkp_bilin_comp_le_aux (T : Set ℂ → Set ℂ)
 variable {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {Ω : Opens ℂ}
 
-/-- **Local bound for composition for `kp > 2` on a domain shape.** Let `T` send each planar set to
-a subset of it (the identity for the interior, `U ↦ U ∩ {0 ≤ im}` for half-discs), such that
-`T Ω` agrees almost everywhere with its interior for open `Ω`, `closure (T U) ⊆ T Ω` whenever
-`closure U ⊆ Ω`, and the product bounds `‖Φ(D, v)‖_{W^{c,p}(T U)} ≤ C ‖Φ‖ ‖D‖_{W^{a,p}(T Ω)}
-‖v‖_{W^{b,p}(T Ω)}` hold for `c ≤ a`, `c ≤ b` and `(a + b - c) p > 2` when `U` has compact closure
-in `Ω`. Let `1 < p` and `k p > 2`, let `g : F → G` be `Cᵏ` on an open set `W`, let `L ⊆ W` be
-compact and let `U` have compact closure contained in `Ω`. There is a constant `C` such that
-`‖g ∘ u‖_{W^{k,p}(T U)} ≤ C (1 + ‖u‖_{W^{k,p}(T Ω)})^k` for every `u` continuous on `T Ω` with
-`u(T Ω) ⊆ L`. The product bounds are needed for spaces in the universe of `F` and `G` combined. -/
+/-- *Local bound for composition for $`kp > 2` on a domain shape.* Let {lean}`T` send each planar
+set to a subset of it (the identity for the interior,
+$`U \mapsto U \cap \{0 \le \operatorname{im}\}` for half-discs), such that {lean}`T Ω` agrees almost
+everywhere with its interior for open {lean}`Ω`, {lean}`closure (T U) ⊆ T Ω` whenever
+{lean}`closure U ⊆ Ω`, and the product bounds
+$`\|\Phi(D, v)\|_{W^{c,p}(T U)} \le C \|\Phi\| \|D\|_{W^{a,p}(T \Omega)} \|v\|_{W^{b,p}(T \Omega)}`
+hold for $`c \le a`, $`c \le b` and $`(a + b - c) p > 2` when {lean}`U` has compact closure in
+{lean}`Ω`. Let $`1 < p` and $`k p > 2`, let $`g : F \to G` be $`C^k` on an open set {lean}`W`, let
+$`L \subseteq W` be compact and let {lean}`U` have compact closure contained in {lean}`Ω`. There is
+a constant $`C` such that $`\|g \circ u\|_{W^{k,p}(T U)} \le C (1 + \|u\|_{W^{k,p}(T \Omega)})^k`
+for every $`u` continuous on {lean}`T Ω` with $`u(T \Omega) \subseteq L`. The product bounds are
+needed for spaces in the universe of {lean}`F` and {lean}`G` combined. -/
 theorem exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape (T : Set ℂ → Set ℂ)
     (hT_ae : ∀ Ω : Opens ℂ, T Ω =ᵐ[volume] (Opens.interior (T Ω) : Set ℂ))
     (hT_closure : ∀ {U : Set ℂ} {Ω : Opens ℂ}, closure U ⊆ Ω → closure (T U) ⊆ T Ω)
@@ -367,12 +379,13 @@ theorem exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape (T : Set ℂ → Set �
       rw [ENNReal.coe_mul, ENNReal.coe_mul, ENNReal.coe_toNNReal hY, eNorm_eq_nnNorm]
       ring
 
-/-- **Local bound for composition for `kp > 2`.** Let `1 < p` and `k p > 2`, let `g : F → G` be
-`Cᵏ` on an open set `W`, let `L ⊆ W` be compact and let `U` have compact closure contained in
-`Ω`. There is a constant `C` such that `‖g ∘ u‖_{W^{k,p}(U)} ≤ C (1 + ‖u‖_{W^{k,p}(Ω)})^k` for
-every `u` continuous on `Ω` with `u(Ω) ⊆ L`. This includes `p ≤ 2` for `k ≥ 2`, and is the bound
-that accompanies `TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`. It is the case of the identity
-shape in `TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`. -/
+/-- *Local bound for composition for $`kp > 2`.* Let $`1 < p` and $`k p > 2`, let $`g : F \to G` be
+$`C^k` on an open set {lean}`W`, let $`L \subseteq W` be compact and let {lean}`U` have compact
+closure contained in {lean}`Ω`. There is a constant $`C` such that
+$`\|g \circ u\|_{W^{k,p}(U)} \le C (1 + \|u\|_{W^{k,p}(\Omega)})^k` for every $`u` continuous on
+{lean}`Ω` with $`u(\Omega) \subseteq L`. This includes $`p \le 2` for $`k \ge 2`, and is the bound
+that accompanies {name}`TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`. It is the case of the
+identity shape in {name}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_of_shape`. -/
 theorem exists_eLpNormWkp_comp_le_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {g : F → G} {W L : Set F} (hW : IsOpen W)
     (hg : ContDiffOn ℝ k g W) (hL : IsCompact L) (hLW : L ⊆ W) {U : Set ℂ}
@@ -386,7 +399,7 @@ theorem exists_eLpNormWkp_comp_le_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : 
     hkp hW hg hL hLW hU hUΩ
 
 /-- Local Lipschitz estimate for supercritical Sobolev composition. The constant is uniform for
-continuous maps taking their values in the prescribed compact set `L ⊆ W`. -/
+continuous maps taking their values in the prescribed compact set $`L \subseteq W`. -/
 theorem exists_eLpNormWkp_comp_sub_le_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {g : F → G} {W L : Set F} (hW : IsOpen W)
     (hg : ContDiffOn ℝ (k + 1) g W) (hL : IsCompact L) (hLW : L ⊆ W) {K : Set ℂ}

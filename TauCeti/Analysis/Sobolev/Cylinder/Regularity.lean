@@ -12,49 +12,54 @@ import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import TauCeti.Algebra.Order.Floor.Ring
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sections with integrable jets lie in `W^{1,p}` of the cylinder
+# Sections with integrable jets lie in $`W^{1,p}` of the cylinder
 
-Let `D ξ = M (ξ, ∂s ξ, ∂t ξ)` be a first-order operator on the cylinder `ℝ × S¹` with an
-essentially bounded coefficient field `M`, satisfying the semi-Fredholm estimate
-`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`, as the linearized Floer operator along a Floer
-trajectory does. The Sobolev space `TauCeti.CylinderSobolev.W1p V p` is the closure of the jets of
-test sections, which vanish for `|s|` large; for `p = 2` it is `TauCeti.CylinderSobolev.H1`. This
-file shows that a `C²` section `ξ` of period one in `t` which does not vanish for `|s|` large still
-defines an element of `H1` as soon as `ξ` and `D ξ` are square integrable on the strip: its jet
-`(ξ, ∂s ξ, ∂t ξ)` is square integrable
-(`TauCeti.CylinderSobolev.memLp_jet_of_hasSemiFredholmEstimate`). For `1 ≤ p < ∞`, a `C²` section
-of period one in `t` with jet in `Lᵖ` has its class in `W1p V p`
-(`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`), where the extension of `D` acts on it pointwise
-(`TauCeti.coeFn_jetOperator`). In particular a classical solution of `D ξ = 0`
-that is square integrable on the cylinder lies in the kernel of the extension of `D` to `H1`.
-A continuous section of period one in `t` that vanishes almost everywhere
-on the strip vanishes everywhere (`TauCeti.CylinderSobolev.eq_zero_of_ae_eq_zero`), so a nonzero
-such solution gives a nonzero element of the kernel.
+Let $`D \xi = M(\xi, \partial s \xi, \partial t \xi)` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field $`M`, satisfying the
+semi-Fredholm estimate {name}`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`, as the linearized
+Floer operator along a Floer trajectory does. The Sobolev space {name}`TauCeti.CylinderSobolev.W1p`
+$`V` $`p` is the closure of the jets of test sections, which vanish for $`|s|` large; for $`p = 2`
+it is {name}`TauCeti.CylinderSobolev.H1`. This file shows that a $`C^2` section $`\xi` of period one
+in $`t` which does not vanish for $`|s|` large still defines an element of $`H_1` as soon as $`\xi`
+and $`D \xi` are square integrable on the strip: its jet $`(\xi, \partial s \xi, \partial t \xi)` is
+square integrable ({forward}`TauCeti.CylinderSobolev.memLp_jet_of_hasSemiFredholmEstimate`). For
+$`1 \le p < \infty`, a $`C^2` section of period one in $`t` with jet in $`L^p` has its class in
+{name (full := TauCeti.CylinderSobolev.W1p)}`W1p` $`V` $`p`
+({forward}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`), where the extension of $`D` acts on it
+pointwise ({name}`TauCeti.coeFn_jetOperator`). In particular a classical solution of $`D \xi = 0`
+that is square integrable on the cylinder lies in the kernel of the extension of $`D` to $`H_1`. A
+continuous section of period one in $`t` that vanishes almost everywhere on the strip vanishes
+everywhere ({forward}`TauCeti.CylinderSobolev.eq_zero_of_ae_eq_zero`), so a nonzero such solution
+gives a nonzero element of the kernel.
 
-The `W^{1,p}` norm of such a section is controlled by a pointwise bound on its jet: if
-`‖jet ξ (s, t)‖ ≤ g s` with `g ∈ Lᵖ(ℝ)`, the class of the jet lies in `W1p V p` with norm at most
-`‖g‖_{Lᵖ}` (`TauCeti.CylinderSobolev.exists_mem_W1p_norm_le`), since `[0, 1]` has length one
-(`TauCeti.StripSobolev.eLpNorm_le_eLpNorm_of_norm_le`). This is how pointwise exponential
+The $`W^{1,p}` norm of such a section is controlled by a pointwise bound on its jet: if
+$`\|\operatorname{jet}(\xi)(s, t)\| \le g(s)` with $`g \in L^p(\mathbb{R})`, the class of the jet
+lies in {name (full := TauCeti.CylinderSobolev.W1p)}`W1p` $`V` $`p` with norm at most $`\|g\|_{L^p}`
+({forward}`TauCeti.CylinderSobolev.exists_mem_W1p_norm_le`), since $`[0, 1]` has length one
+({name}`TauCeti.StripSobolev.eLpNorm_le_eLpNorm_of_norm_le`). This is how pointwise exponential
 estimates of a difference of maps of the cylinder, such as a Floer cylinder and a pre-glued map,
-become estimates in `W^{1,p}`. Likewise, `C²` sections of period one whose jets tend to zero in
-`Lᵖ` are eventually as small as required in `W^{1,p}`
-(`TauCeti.CylinderSobolev.eventually_exists_ae_eq_jet_and_norm_le`).
+become estimates in $`W^{1,p}`. Likewise, $`C^2` sections of period one whose jets tend to zero in
+$`L^p` are eventually as small as required in $`W^{1,p}`
+({forward}`TauCeti.CylinderSobolev.eventually_exists_ae_eq_jet_and_norm_le`).
 
-The sections are cut off by functions `ρ(s)` equal to `1` on `[-R, R]` and to `0` off
-`[-2 R, 2 R]`, whose derivatives are `O(1 / R)`. Since `D (ρ ξ) = ρ D ξ + ρ' M (0, ξ, 0)`, the
-semi-Fredholm estimate bounds the `W^{1,2}` norms of the cut-off sections uniformly in `R ≥ 1`;
-Fatou's lemma then bounds that of `ξ`, and the cut-off jets converge to the jet of `ξ` in `Lᵖ` by
-dominated convergence.
+The sections are cut off by functions $`\rho(s)` equal to $`1` on $`[-R, R]` and to $`0` off
+$`[-2 R, 2 R]`, whose derivatives are $`O(1 / R)`. Since
+$`D(\rho \xi) = \rho D \xi + \rho' M(0, \xi, 0)`, the semi-Fredholm estimate bounds the $`W^{1,2}`
+norms of the cut-off sections uniformly in $`R \ge 1`; Fatou's lemma then bounds that of $`\xi`, and
+the cut-off jets converge to the jet of $`\xi` in $`L^p` by dominated convergence.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B,
   on Sobolev spaces and the semi-Fredholm estimate for first-order elliptic operators.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators `∂s + J ∂t + S` on the
-  cylinder.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators
+  $`\partial s + J \partial t + S` on the cylinder.
 -/
 
 public section
@@ -70,8 +75,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
   [NormedSpace ℝ W]
 
 omit [NormedSpace ℝ V] in
-/-- A continuous section of period one in `t` that vanishes almost everywhere on the strip
-`ℝ × [0, 1]` vanishes everywhere. -/
+/-- A continuous section of period one in $`t` that vanishes almost everywhere on the strip
+$`\mathbb{R} \times [0, 1]` vanishes everywhere. -/
 theorem eq_zero_of_ae_eq_zero {ξ : ℝ × ℝ → V} (hξ : Continuous ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (h : ξ =ᵐ[stripMeasure] 0) : ξ = 0 := by
   have hsub : (univ : Set ℝ) ×ˢ Ioo (0 : ℝ) 1 ⊆ univ ×ˢ Icc 0 1 :=
@@ -89,9 +94,9 @@ theorem eq_zero_of_ae_eq_zero {ξ : ℝ × ℝ → V} (hξ : Continuous ξ)
   rw [← hp.apply_fract t]
   exact hclosed ⟨mem_univ s, Int.fract_nonneg t, (Int.fract_lt_one t).le⟩
 
-/-- A sequence of cutoffs in `s`: smooth functions `ρ n` with values in `[0, 1]`, equal to `1`
-for `|s| ≤ n + 1` and to `0` for `|s| > 2 (n + 1)`, with derivatives bounded independently of
-`n`. -/
+/-- A sequence of cutoffs in $`s`: smooth functions $`\rho n` with values in $`[0, 1]`, equal to
+$`1` for $`|s| \le n + 1` and to $`0` for $`|s| > 2 (n + 1)`, with derivatives bounded independently
+of $`n`. -/
 private theorem exists_cutoff_seq : ∃ B : ℝ, ∃ ρ ρ' : ℕ → ℝ → ℝ,
     (∀ n, ContDiff ℝ 2 (ρ n)) ∧ (∀ n s, 0 ≤ ρ n s ∧ ρ n s ≤ 1) ∧
       (∀ (n : ℕ) (s : ℝ), |s| ≤ n + 1 → ρ n s = 1) ∧
@@ -109,7 +114,8 @@ private theorem exists_cutoff_seq : ∃ B : ℝ, ∃ ρ ρ' : ℕ → ℝ → �
     exact (hb n s).trans (mul_le_of_le_one_right hC
       (inv_le_one_of_one_le₀ (le_add_of_nonneg_left (Nat.cast_nonneg n))))
 
-/-- The norm of the jet-shaped triple `(0, c v, 0)`, the correction term in `jet (β(s) ξ)`. -/
+/-- The norm of the jet-shaped triple $`(0, c v, 0)`, the correction term in
+$`\operatorname{jet}(\beta(s) \xi)`. -/
 private theorem norm_zero_smul_zero (c : ℝ) (v : V) :
     ‖((0 : V), c • v, (0 : V))‖ = |c| * ‖v‖ := by
   simp only [Prod.norm_def, norm_zero, norm_smul, Real.norm_eq_abs]
@@ -118,8 +124,8 @@ private theorem norm_zero_smul_zero (c : ℝ) (v : V) :
 
 variable {M : ℝ × ℝ → V × V × V →L[ℝ] W} {C T : ℝ} {ξ : ℝ × ℝ → V}
 
-/-- A `C²` section of period one in `t`, cut off by a `C²` function of `s` vanishing for
-`|s| > R`, is a test section. -/
+/-- A $`C^2` section of period one in $`t`, cut off by a $`C^2` function of $`s` vanishing for
+$`|s| > R`, is a test section. -/
 private theorem smul_fst_mem_testSection_of_eq_zero {ρ : ℝ → ℝ} (hρ : ContDiff ℝ 2 ρ) {R : ℝ}
     (hρ0 : ∀ s, R < |s| → ρ s = 0) (hξ : ContDiff ℝ 2 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) :
@@ -128,8 +134,8 @@ private theorem smul_fst_mem_testSection_of_eq_zero {ρ : ℝ → ℝ} (hρ : Co
     R + 1, fun s t hs ↦ ?_⟩
   rw [hρ0 s (by linarith), zero_smul]
 
-/-- Pointwise, `D (ρ ξ) = ρ D ξ + ρ' M (0, ξ, 0)` is bounded by `‖D ξ‖ + B ‖M‖ ‖ξ‖` when
-`0 ≤ ρ ≤ 1` and `|ρ'| ≤ B`. -/
+/-- Pointwise, $`D(\rho \xi) = \rho D \xi + \rho' M(0, \xi, 0)` is bounded by
+$`\|D \xi\| + B \|M\| \|\xi\|` when $`0 \le \rho \le 1` and $`|\rho'| \le B`. -/
 private theorem norm_apply_jet_smul_fst_le {ρ : ℝ → ℝ} {ρ' : ℝ} {B : ℝ} {z : ℝ × ℝ}
     (hρd : HasDerivAt ρ ρ' z.1) (hρ01 : 0 ≤ ρ z.1 ∧ ρ z.1 ≤ 1) (hρ'B : |ρ'| ≤ B)
     (hξ : DifferentiableAt ℝ ξ z) :
@@ -146,9 +152,10 @@ private theorem norm_apply_jet_smul_fst_le {ρ : ℝ → ℝ} {ρ' : ℝ} {B : �
   rw [norm_smul, Real.norm_of_nonneg hρ01.1]
   exact mul_le_of_le_one_left (norm_nonneg _) hρ01.2
 
-/-- **A uniform bound for cut-off sections.** Under the semi-Fredholm estimate, if `ξ` and `D ξ`
-are square integrable, the `W^{1,2}` norms of the cut-off sections `ρ(s) ξ` are bounded uniformly
-over all cutoffs `0 ≤ ρ ≤ 1` vanishing for `|s|` large with `|ρ'| ≤ B`. -/
+/-- *A uniform bound for cut-off sections.* Under the semi-Fredholm estimate, if {lean}`ξ` and
+$`D \xi` are square integrable, the $`W^{1,2}` norms of the cut-off sections $`\rho(s) \xi` are
+bounded uniformly over all cutoffs $`0 \le \rho \le 1` vanishing for $`|s|` large with
+$`|\rho'| \le B`. -/
 private theorem exists_eLpNorm_jet_smul_fst_le (hM : MemLp M ∞ stripMeasure)
     (hest : HasSemiFredholmEstimate M C T) (hξ : ContDiff ℝ 2 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (hξ2 : MemLp ξ 2 stripMeasure)
@@ -196,7 +203,7 @@ private theorem exists_eLpNorm_jet_smul_fst_le (hM : MemLp M ∞ stripMeasure)
   rw [← ENNReal.ofReal_toReal (memLp_jet η.property 2).eLpNorm_ne_top]
   exact ENNReal.ofReal_le_ofReal (hη.trans (by gcongr))
 
-/-- Where a cutoff equals `1` nearby, the cut-off section has the same jet as the section. -/
+/-- Where a cutoff equals $`1` nearby, the cut-off section has the same jet as the section. -/
 private theorem jet_smul_fst_eq {ρ : ℝ → ℝ} {R : ℝ} (hρ1 : ∀ s, |s| ≤ R → ρ s = 1)
     {z : ℝ × ℝ} (hz : |z.1| < R) : jet (fun w ↦ ρ w.1 • ξ w) z = jet ξ z := by
   have h : (fun w : ℝ × ℝ ↦ ρ w.1 • ξ w) =ᶠ[𝓝 z] ξ := by
@@ -205,8 +212,8 @@ private theorem jet_smul_fst_eq {ρ : ℝ → ℝ} {R : ℝ} (hρ1 : ∀ s, |s| 
     rw [hρ1 w.1 hw.le, one_smul]
   simp only [jet_apply, h.fderiv_eq, h.eq_of_nhds]
 
-/-- The jets of the sections cut off by cutoffs equal to `1` for `|s| ≤ n + 1` converge to the jet
-of the section at every point. -/
+/-- The jets of the sections cut off by cutoffs equal to $`1` for $`|s| \le n + 1` converge to the
+jet of the section at every point. -/
 private theorem tendsto_jet_smul_fst {ρ : ℕ → ℝ → ℝ}
     (hρ1 : ∀ n : ℕ, ∀ s : ℝ, |s| ≤ n + 1 → ρ n s = 1) (z : ℝ × ℝ) :
     Tendsto (fun n ↦ jet (fun w ↦ ρ n w.1 • ξ w) z) atTop (𝓝 (jet ξ z)) := by
@@ -214,10 +221,10 @@ private theorem tendsto_jet_smul_fst {ρ : ℕ → ℝ → ℝ}
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_gt_atTop |z.1|] with n hn
   exact (jet_smul_fst_eq (hρ1 n) (by linarith)).symm
 
-/-- **Square-integrable sections with square-integrable image have square-integrable jets.** Let
-`D ξ = M (ξ, ∂s ξ, ∂t ξ)` have an essentially bounded coefficient field and satisfy the
-semi-Fredholm estimate. If a `C²` section `ξ` of period one in `t` and `D ξ` are square
-integrable on the strip, so is the jet `(ξ, ∂s ξ, ∂t ξ)`. -/
+/-- *Square-integrable sections with square-integrable image have square-integrable jets.* Let
+$`D \xi = M(\xi, \partial s \xi, \partial t \xi)` have an essentially bounded coefficient field and
+satisfy the semi-Fredholm estimate. If a $`C^2` section {lean}`ξ` of period one in $`t` and $`D \xi`
+are square integrable on the strip, so is the jet $`(\xi, \partial s \xi, \partial t \xi)`. -/
 theorem memLp_jet_of_hasSemiFredholmEstimate (hM : MemLp M ∞ stripMeasure)
     (hest : HasSemiFredholmEstimate M C T) (hξ : ContDiff ℝ 2 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (hξ2 : MemLp ξ 2 stripMeasure)
@@ -233,10 +240,11 @@ theorem memLp_jet_of_hasSemiFredholmEstimate (hM : MemLp M ∞ stripMeasure)
     (continuous_jet (hξ.of_le (by norm_num))).aestronglyMeasurable
     (Eventually.of_forall (tendsto_jet_smul_fst h1))).trans_lt hA.lt_top)
 
-/-- **Sections with `Lᵖ` jets lie in `W^{1,p}`.** If a `C²` section `ξ` of period one in `t` has
-its jet `(ξ, ∂s ξ, ∂t ξ)` in `Lᵖ` on the strip, `1 ≤ p < ∞`, the class of that jet lies in
-`W1p V p = W^{1,p}(ℝ × S¹, V)`, although `ξ` need not vanish for `|s|` large. For `p = 2` this is
-membership in `H1 V`. -/
+/-- *Sections with $`L^p` jets lie in $`W^{1,p}`.* If a $`C^2` section {lean}`ξ` of period one in
+{lean}`t` has its jet $`(\xi, \partial s \xi, \partial t \xi)` in $`L^p` on the strip,
+$`1 \le p < \infty`, the class of that jet lies in
+{lean}`W1p V p` $`= W^{1,p}(\mathbb{R} \times S^1, V)`, although {lean}`ξ` need
+not vanish for $`|s|` large. For $`p = 2` this is membership in {lean}`H1 V`. -/
 theorem toLp_jet_mem_W1p {p : ℝ≥0∞} [Fact (1 ≤ p)] (hpt : p ≠ ∞) (hξ : ContDiff ℝ 2 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (hj : MemLp (jet ξ) p stripMeasure) :
     hj.toLp (jet ξ) ∈ W1p V p := by
@@ -276,11 +284,12 @@ theorem toLp_jet_mem_W1p {p : ℝ≥0∞} [Fact (1 ≤ p)] (hpt : p ≠ ∞) (h�
         · exact hb n z.1
     _ = ‖jet ξ z‖ + B * ‖ξ z‖ := by rw [one_mul]
 
-/-- **The `W^{1,p}` norm from a pointwise bound on the jet.** If a `C²` section `ξ` of period one in
-`t` has its jet bounded by `‖jet ξ (s, t)‖ ≤ g s` for `t ∈ [0, 1]`, with `g ∈ Lᵖ(ℝ)`,
-`1 ≤ p < ∞`, then its jet lies in `Lᵖ` on the strip, its class lies in `W^{1,p}(ℝ × S¹, V)`
-(`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`), and the `W^{1,p}` norm of that class is at most the
-`Lᵖ` norm of `g`. -/
+/-- *The $`W^{1,p}` norm from a pointwise bound on the jet.* If a $`C^2` section {lean}`ξ` of period
+one in $`t` has its jet bounded by $`\|\operatorname{jet}(\xi)(s, t)\| \le g(s)` for
+$`t \in [0, 1]`, with $`g \in L^p(\mathbb{R})`, $`1 \le p < \infty`, then its jet lies in $`L^p` on
+the strip, its class lies in $`W^{1,p}(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`), and the $`W^{1,p}` norm of that class is at most
+the $`L^p` norm of {lean}`g`. -/
 theorem exists_mem_W1p_norm_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hpt : p ≠ ∞) (hξ : ContDiff ℝ 2 ξ)
     (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) {g : ℝ → ℝ} (hg : MemLp g p volume)
     (hξg : ∀ s, ∀ t ∈ Icc (0 : ℝ) 1, ‖jet ξ (s, t)‖ ≤ g s) :
@@ -295,10 +304,11 @@ theorem exists_mem_W1p_norm_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hpt : p ≠ �
   rw [Lp.norm_toLp]
   exact ENNReal.toReal_mono hg.eLpNorm_ne_top hle
 
-/-- **Sections whose jets tend to zero in `Lᵖ` are eventually small in `W^{1,p}`.** Let `f k` be
-`C²` sections of period one in `t` whose jets eventually lie in `Lᵖ` on the strip, `1 ≤ p < ∞`, with
-`Lᵖ` norms tending to zero. Then for every `r > 0`, eventually the class of the jet of `f k` is an
-element of `W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`) of norm at most `r`. -/
+/-- *Sections whose jets tend to zero in $`L^p` are eventually small in $`W^{1,p}`.* Let {lean}`f`
+$`k` be $`C^2` sections of period one in $`t` whose jets eventually lie in $`L^p` on the strip,
+$`1 \le p < \infty`, with $`L^p` norms tending to zero. Then for every $`r > 0`, eventually the
+class of the jet of {lean}`f` $`k` is an element of $`W^{1,p}(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`) of norm at most {lean}`r`. -/
 theorem eventually_exists_ae_eq_jet_and_norm_le {ι : Type*} {l : Filter ι} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hpt : p ≠ ∞) {f : ι → ℝ × ℝ → V} (hf : ∀ k, ContDiff ℝ 2 (f k))
     (hper : ∀ k s t, f k (s, t + 1) = f k (s, t))
@@ -311,10 +321,11 @@ theorem eventually_exists_ae_eq_jet_and_norm_le {ι : Type*} {l : Filter ι} {p 
   rw [← Submodule.norm_coe, Submodule.coe_mk, Lp.norm_toLp]
   exact ENNReal.toReal_le_of_le_ofReal hr.le hkr.le
 
-/-- **The continuous representative of a section in `W^{1,p}`.** For `2 < p < ∞`, if the
-value of an element `x` of `W^{1,p}(ℝ × S¹, V)` agrees almost everywhere on the strip with a
-continuous section `ξ` of period one in `t`, then the Sobolev embedding sends `x` to `ξ`. This
-applies to the class of the jet of a `C²` section (`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`). -/
+/-- *The continuous representative of a section in $`W^{1,p}`.* For $`2 < p < \infty`, if the value
+of an element {lean}`x` of $`W^{1,p}(\mathbb{R} \times S^1, V)` agrees almost everywhere on the
+strip with a continuous section {lean}`ξ` of period one in $`t`, then the Sobolev embedding sends
+{lean}`x` to {lean}`ξ`. This applies to the class of the jet of a $`C^2` section
+({name}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`). -/
 theorem coe_continuousValue_eq_of_ae_eq [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : 2 < p)
     (hpt : p ≠ ∞) (hξ : Continuous ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (x : W1p V p)
     (hx : ∀ᵐ z ∂stripMeasure, ((x : Lp (V × V × V) p stripMeasure) z).1 = ξ z) :
@@ -325,9 +336,10 @@ theorem coe_continuousValue_eq_of_ae_eq [CompleteSpace V] {p : ℝ≥0∞} [Fact
   exact sub_eq_zero.1 (eq_zero_of_ae_eq_zero ((continuousValue p x).continuous.sub hξ)
     (fun s t ↦ by simp only [Pi.sub_apply, continuousValue_add_one hp hpt, hper]) hae)
 
-/-- **The continuous representative of the jet of a section.** For `2 < p < ∞`, if an element `x`
-of `W^{1,p}(ℝ × S¹, V)` agrees almost everywhere on the strip with the jet of a continuous section
-`ξ` of period one in `t`, then the Sobolev embedding sends `x` to `ξ`. -/
+/-- *The continuous representative of the jet of a section.* For $`2 < p < \infty`, if an element
+{lean}`x` of $`W^{1,p}(\mathbb{R} \times S^1, V)` agrees almost everywhere on the strip with the jet
+of a continuous section {lean}`ξ` of period one in $`t`, then the Sobolev embedding sends {lean}`x`
+to {lean}`ξ`. -/
 theorem coe_continuousValue_eq_of_ae_eq_jet [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : 2 < p) (hpt : p ≠ ∞) (hξ : Continuous ξ) (hper : ∀ s t, ξ (s, t + 1) = ξ (s, t))
     (x : W1p V p) (hx : (x : Lp (V × V × V) p stripMeasure) =ᵐ[stripMeasure] jet ξ) :

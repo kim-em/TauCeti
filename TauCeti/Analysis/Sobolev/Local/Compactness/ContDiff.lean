@@ -12,57 +12,61 @@ import TauCeti.Analysis.Calculus.ContDiff.FTaylorSeries
 import TauCeti.Analysis.Calculus.IteratedGradient.Multilinear
 import TauCeti.Analysis.Sobolev.WeakDeriv.Chain
 import TauCeti.Topology.Algebra.IsUniformGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classical `Cᵏ` convergence of local Rellich subsequences for `p > 2`
+# Classical $`C^k` convergence of local Rellich subsequences for $`p > 2`
 
-Let `Ω` be an open subset of `ℂ` and `2 < p ≤ ∞`. A sequence `u m` bounded in `W^{k+1,p}` on every
-relatively compact open subset of `Ω` has a subsequence converging in `W^{k,p}` on every such
-subset to some `v` (`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`). The precise representatives
-of the values converge locally uniformly
-(`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`), and so do those of the
-iterated weak gradients
-(`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp`). This
-file restates that convergence with classical derivatives.
+Let $`\Omega` be an open subset of $`\mathbb{C}` and $`2 < p \le \infty`. A sequence $`u(m)` bounded
+in $`W^{k+1,p}` on every relatively compact open subset of $`\Omega` has a subsequence converging in
+$`W^{k,p}` on every such subset to some $`v` ({name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`).
+The precise representatives of the values converge locally uniformly
+({name}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`), and so do those of
+the iterated weak gradients
+({name}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp`).
+This file restates that convergence with classical derivatives.
 
-By Morrey's embedding (`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq`) every `u m` agrees almost
-everywhere on `Ω` with a map `f m` that is `Cᵏ` on `Ω`, and every representative of `u m` that is
-continuous on `Ω` is such a map (`TauCeti.MemWkpLoc.contDiffOn_of_continuousOn`). The limit `v`
-itself lies only in `W^{k,p}_loc`, so Morrey's embedding gives it no `Cᵏ` representative.
-Nevertheless the precise representative of `v` is `Cᵏ` on `Ω`
-(`TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`), and for every `i ≤ k` the classical
-derivatives `iteratedFDeriv ℝ i (f m)` converge to its `i`-th derivative locally uniformly on `Ω`
-(`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp`). This is `Cᵏ` convergence on
-compact subsets of `Ω` in its classical form.
+By Morrey's embedding ({name}`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq`) every $`u(m)` agrees
+almost everywhere on $`\Omega` with a map $`f(m)` that is $`C^k` on $`\Omega`, and every
+representative of $`u(m)` that is continuous on $`\Omega` is such a map
+({name}`TauCeti.MemWkpLoc.contDiffOn_of_continuousOn`). The limit $`v` itself lies only in
+$`W^{k,p}_{\mathrm{loc}}`, so Morrey's embedding gives it no $`C^k` representative. Nevertheless the
+precise representative of $`v` is $`C^k` on $`\Omega`
+({forward}`TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`), and for every $`i \le k` the
+classical derivatives $`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(m))` converge to its $`i`-th
+derivative locally uniformly on $`\Omega`
+({forward}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp`). This is $`C^k`
+convergence on compact subsets of $`\Omega` in its classical form.
 
-The proof identifies the iterated weak gradients of `u m` with the classical iterated gradients of
-`f m` almost everywhere, through uniqueness of weak derivatives
-(`TauCeti.ae_eq_iteratedGradientChain_of_contDiffOn`). The classical iterated gradients have the
-same pointwise difference norms as the multilinear derivatives
-(`TauCeti.norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub`), so
-the derivatives `iteratedFDeriv ℝ i (f m)` are
-uniformly Cauchy on compact subsets of `Ω` for every `i ≤ k`. Their locally uniform limits are the
-derivatives of one `Cᵏ` map by `IsOpen.exists_contDiffOn_tendstoLocallyUniformlyOn_iteratedFDeriv`,
-and that map is the precise representative of `v` on `Ω`.
+The proof identifies the iterated weak gradients of $`u(m)` with the classical iterated gradients of
+$`f(m)` almost everywhere, through uniqueness of weak derivatives
+({name}`TauCeti.ae_eq_iteratedGradientChain_of_contDiffOn`). The classical iterated gradients have
+the same pointwise difference norms as the multilinear derivatives
+({name}`TauCeti.norm_iteratedGradientChain_sub_iteratedGradientChain_eq_norm_iteratedFDeriv_sub`),
+so the derivatives $`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(m))` are uniformly Cauchy on
+compact subsets of $`\Omega` for every $`i \le k`. Their locally uniform limits are the derivatives
+of one $`C^k` map by {name}`IsOpen.exists_contDiffOn_tendstoLocallyUniformlyOn_iteratedFDeriv`, and
+that map is the precise representative of $`v` on $`\Omega`.
 
 ## Main declarations
 
-* `TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`: the precise representative of a
-  local Rellich limit is `Cᵏ` on `Ω`.
-* `TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp`: the classical derivatives of
-  orders `0` through `k` of continuous representatives converge locally uniformly on `Ω` to those
-  of the precise representative of the limit.
-* `TauCeti.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`: local Rellich
-  compactness with classical `Cᵏ` convergence on compact subsets, for real functions.
-* `Module.Basis.contDiffOn_preciseRepresentative_of_tendsto_wkp`,
-  `Module.Basis.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp` and
-  `Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`: the vector-valued
-  versions,
-  through the coordinates in a basis.
+* {forward}`TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`: the precise representative of
+  a local Rellich limit is $`C^k` on $`\Omega`.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp`: the classical
+  derivatives of orders $`0` through $`k` of continuous representatives converge locally uniformly
+  on $`\Omega` to those of the precise representative of the limit.
+* {forward}`TauCeti.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`: local Rellich
+  compactness with classical $`C^k` convergence on compact subsets, for real functions.
+* {forward}`Module.Basis.contDiffOn_preciseRepresentative_of_tendsto_wkp`,
+  {forward}`Module.Basis.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp` and
+  {forward}`Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`: the
+  vector-valued versions, through the coordinates in a basis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Morrey's embedding and Rellich's theorem for local Sobolev spaces).
 -/
 
@@ -78,9 +82,9 @@ namespace TauCeti
 variable {p : ℝ≥0∞} {Ω : Opens ℂ} {k : ℕ}
 
 /-- Under the hypotheses of
-`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`, the derivatives of
-orders `i ≤ k` of `Cᵏ` representatives `f m` of the `u m` are uniformly Cauchy on every compact
-subset of `Ω`. -/
+{name}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`, the derivatives of
+orders $`i \le k` of $`C^k` representatives $`f(m)` of the $`u(m)` are uniformly Cauchy on every
+compact subset of {lean}`Ω`. -/
 private theorem uniformCauchySeqOn_iteratedFDeriv_of_tendsto_wkp [Fact (1 ≤ p)] (hp : 2 < p)
     {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -136,8 +140,8 @@ private theorem uniformCauchySeqOn_iteratedFDeriv_of_tendsto_wkp [Fact (1 ≤ p)
     ← dist_eq_norm]
   exact hN m hm n hn x hx
 
-/-- The combined statement behind `TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp` and
-`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp`. -/
+/-- The combined statement behind {forward}`TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`
+and {forward}`TauCeti.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp`. -/
 private theorem contDiffOn_and_tendstoLocallyUniformlyOn_iteratedFDeriv [Fact (1 ≤ p)]
     (hp : 2 < p) {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -170,12 +174,12 @@ private theorem contDiffOn_and_tendstoLocallyUniformlyOn_iteratedFDeriv [Fact (1
   refine ⟨hg.congr fun x hx => (hgv hx).symm, fun i hi => (hgl i hi).congr_right fun x hx => ?_⟩
   exact ((eventuallyEq_of_mem (Ω.isOpen.mem_nhds hx) hgv).iteratedFDeriv ℝ i).eq_of_nhds
 
-/-- **The limit of a local Rellich sequence is classically `Cᵏ`.** Let `2 < p ≤ ∞`. Let `u m` be
-real functions bounded in `W^{k+1,p}` on every relatively compact open subset `W` of `Ω`, as in
-`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, which converge in `W^{k,p}` on every such `W` to
-`v ∈ MemWkpLoc p Ω k`. Then the precise representative of `v` is `Cᵏ` on `Ω`, although Morrey's
-embedding applied to `v` alone gives only `C^{k-1}` for `k ≥ 1`, and no continuous representative
-for `k = 0`. -/
+/-- *The limit of a local Rellich sequence is classically $`C^k`.* Let $`2 < p \le \infty`. Let
+{lean}`u m` be real functions bounded in $`W^{k+1,p}` on every relatively compact open subset $`W`
+of {lean}`Ω`, as in {name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, which converge in
+$`W^{k,p}` on every such $`W` to $`v` with {forward_lean}`MemWkpLoc p Ω k v`. Then the precise
+representative of {lean}`v` is $`C^k` on {lean}`Ω`, although Morrey's embedding applied to {lean}`v`
+alone gives only $`C^{k-1}` for $`k \ge 1`, and no continuous representative for $`k = 0`. -/
 theorem contDiffOn_preciseRepresentative_of_tendsto_wkp [Fact (1 ≤ p)] (hp : 2 < p)
     {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -191,13 +195,14 @@ theorem contDiffOn_preciseRepresentative_of_tendsto_wkp [Fact (1 ≤ p)] (hp : 2
     (memWkpLoc_of_forall_exists_wkp_norm_le hu m).exists_contDiffOn_ae_eq hp
   exact (contDiffOn_and_tendstoLocallyUniformlyOn_iteratedFDeriv hp hu hv hlim hf huf).1
 
-/-- **Classical `Cᵏ` convergence of local Rellich limits.** Let `2 < p ≤ ∞` and let `u m` and `v`
-be as in `TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`. Let `f m` be continuous on `Ω`
-and equal to `u m` almost everywhere on `Ω`; such representatives exist by Morrey's embedding
-`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq`, and they are `Cᵏ` on `Ω`
-(`TauCeti.MemWkpLoc.contDiffOn_of_continuousOn`). Then for every `i ≤ k` the derivatives
-`iteratedFDeriv ℝ i (f m)` converge locally uniformly on `Ω`, that is uniformly on compact subsets
-of `Ω`, to the `i`-th derivative of the precise representative of `v`. -/
+/-- *Classical $`C^k` convergence of local Rellich limits.* Let $`2 < p \le \infty` and let $`u(m)`
+and {lean}`v` be as in {name}`TauCeti.contDiffOn_preciseRepresentative_of_tendsto_wkp`. Let $`f(m)`
+be continuous on {lean}`Ω` and equal to $`u(m)` almost everywhere on {lean}`Ω`; such representatives
+exist by Morrey's embedding {name}`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq`, and they are $`C^k`
+on {lean}`Ω` ({name}`TauCeti.MemWkpLoc.contDiffOn_of_continuousOn`). Then for every $`i \le k` the
+derivatives $`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(m))` converge locally uniformly on
+{lean}`Ω`, that is uniformly on compact subsets of {lean}`Ω`, to the {lean}`i`-th derivative of the
+precise representative of {lean}`v`. -/
 theorem tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp [Fact (1 ≤ p)] (hp : 2 < p)
     {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -216,14 +221,15 @@ theorem tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp [Fact (1 ≤ p)]
     (fun m => (memWkpLoc_of_forall_exists_wkp_norm_le hu m).contDiffOn_of_continuousOn hp (hf m)
       (huf m)) huf).2 i hi
 
-/-- **Local Rellich compactness with classical `Cᵏ` convergence on compact sets.** Let
-`2 < p ≤ ∞` and let `u m` be real functions bounded in `W^{k+1,p}` on every relatively compact
-open subset of `Ω`, as in `TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`. Then there are a
-subsequence `u (φ m)` and a limit `v ∈ MemWkpLoc p Ω k` that is `Cᵏ` on `Ω`, such that for any
-representatives `f m` of the `u m` that are continuous on `Ω` and every `i ≤ k`, the derivatives
-`iteratedFDeriv ℝ i (f (φ m))` converge to the `i`-th derivative of `v`, locally uniformly on
-`Ω`. The limit is the precise representative of the limit of
-`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`. -/
+/-- *Local Rellich compactness with classical $`C^k` convergence on compact sets.* Let
+$`2 < p \le \infty` and let $`u(m)` be real functions bounded in $`W^{k+1,p}` on every relatively
+compact open subset of {lean}`Ω`, as in {name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`. Then
+there are a subsequence $`u(\varphi(m))` and a limit $`v` with {forward_lean}`MemWkpLoc p Ω k v`
+that is $`C^k` on {lean}`Ω`, such that for any representatives $`f(m)` of the $`u(m)` that are
+continuous on {lean}`Ω` and every $`i \le k`, the derivatives
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(\varphi(m)))` converge to the $`i`-th derivative of
+$`v`, locally uniformly on {lean}`Ω`. The limit is the precise representative of the limit of
+{name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`. -/
 theorem exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv [Fact (1 ≤ p)]
     (hp : 2 < p)
     {u : ℕ → ℂ → ℝ}
@@ -251,12 +257,13 @@ section Basis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*}
 
-/-- **The limit of a vector-valued local Rellich sequence is classically `Cᵏ`.** Let `F` be a
-finite-dimensional real vector space with basis `b`, let `2 < p ≤ ∞`, and let `u m : ℂ → F` have
-coordinates bounded in `W^{k+1,p}` on every relatively compact open subset `W` of `Ω` which
-converge in `W^{k,p}` on every such `W` to the coordinates of `v ∈ MemWkpLoc p Ω k`, as produced by
-`Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp`. Then the precise representative of `v` is `Cᵏ`
-on `Ω`. -/
+/-- *The limit of a vector-valued local Rellich sequence is classically $`C^k`.* Let {lean}`F` be a
+finite-dimensional real vector space with basis {lean}`b`, let $`2 < p \le \infty`, and let
+{lean}`u m : ℂ → F` have coordinates bounded in $`W^{k+1,p}` on every relatively compact open subset
+$`W` of {lean}`Ω` which converge in $`W^{k,p}` on every such $`W` to the coordinates of $`v` with
+{forward_lean}`MemWkpLoc p Ω k v`, as produced by
+{name}`Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp`. Then the precise representative of
+{lean}`v` is $`C^k` on {lean}`Ω`. -/
 theorem _root_.Module.Basis.contDiffOn_preciseRepresentative_of_tendsto_wkp [Finite ι]
     [Fact (1 ≤ p)] (b : Module.Basis ι ℝ F) (hp : 2 < p) {u : ℕ → ℂ → F} {v : ℂ → F}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -280,11 +287,13 @@ theorem _root_.Module.Basis.contDiffOn_preciseRepresentative_of_tendsto_wkp [Fin
   exact b.eqOn_preciseRepresentative_sum_repr (one_le_two.trans hp.le) hv.memLpLoc
     (fun j => (hc j).continuousOn) hx
 
-/-- **Classical `Cᵏ` convergence of vector-valued local Rellich limits.** Let `F`, `b`, `p`, `u m`
-and `v` be as in `Module.Basis.contDiffOn_preciseRepresentative_of_tendsto_wkp`, and let
-`f m : ℂ → F` be continuous on `Ω` and equal to `u m` almost everywhere on `Ω`. Then for every
-`i ≤ k` the derivatives `iteratedFDeriv ℝ i (f m)` converge to the `i`-th derivative of the
-precise representative of `v`, locally uniformly on `Ω`. -/
+/-- *Classical $`C^k` convergence of vector-valued local Rellich limits.* Let {lean}`F`, {lean}`b`,
+{lean}`p`, $`u(m)` and {lean}`v` be as in
+{name}`Module.Basis.contDiffOn_preciseRepresentative_of_tendsto_wkp`, and let
+$`f m : \mathbb{C} \to F` be continuous on {lean}`Ω` and equal to $`u(m)` almost everywhere on
+{lean}`Ω`. Then for every $`i \le k` the derivatives
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(m))` converge to the {lean}`i`-th derivative of the
+precise representative of {lean}`v`, locally uniformly on {lean}`Ω`. -/
 theorem _root_.Module.Basis.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_wkp [Finite ι]
     [Fact (1 ≤ p)] (b : Module.Basis ι ℝ F) (hp : 2 < p) {u : ℕ → ℂ → F} {v : ℂ → F}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -346,13 +355,14 @@ theorem _root_.Module.Basis.tendstoLocallyUniformlyOn_iteratedFDeriv_of_tendsto_
       (b.eqOn_preciseRepresentative_sum_repr (one_le_two.trans hp.le) hv.memLpLoc
         fun j => (hcv j).continuousOn)).iteratedFDeriv ℝ i).eq_of_nhds.symm
 
-/-- **Local Rellich compactness with classical `Cᵏ` convergence, vector-valued version.** Let `F`
-be a finite-dimensional real vector space with basis `b`, let `2 < p ≤ ∞`, and let `u m : ℂ → F`
-have coordinates bounded in `W^{k+1,p}` on every relatively compact open subset of `Ω`. Then there
-are a subsequence `u (φ m)` and a limit `v ∈ MemWkpLoc p Ω k` whose precise representative is `Cᵏ`
-on `Ω`, such that for any representatives `f m` of the `u m` that are continuous on `Ω` and every
-`i ≤ k`, the derivatives `iteratedFDeriv ℝ i (f (φ m))` converge to the `i`-th derivative of `v`,
-locally uniformly on `Ω`. -/
+/-- *Local Rellich compactness with classical $`C^k` convergence, vector-valued version.* Let
+{lean}`F` be a finite-dimensional real vector space with basis {lean}`b`, let $`2 < p \le \infty`,
+and let $`u m : \mathbb{C} \to F` have coordinates bounded in $`W^{k+1,p}` on every relatively
+compact open subset of {lean}`Ω`. Then there are a subsequence $`u(\varphi(m))` and a limit $`v`
+with {forward_lean}`MemWkpLoc p Ω k v` whose precise representative is $`C^k` on {lean}`Ω`, such
+that for any representatives $`f(m)` of the $`u(m)` that are continuous on {lean}`Ω` and every
+$`i \le k`, the derivatives $`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(\varphi(m)))` converge
+to the $`i`-th derivative of $`v`, locally uniformly on {lean}`Ω`. -/
 theorem _root_.Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv
     [Finite ι]
     [Fact (1 ≤ p)] (b : Module.Basis ι ℝ F) (hp : 2 < p) {u : ℕ → ℂ → F}

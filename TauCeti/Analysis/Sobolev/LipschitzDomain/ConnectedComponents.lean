@@ -9,40 +9,43 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.Topology.Connected.FiniteComponents
 import Mathlib.Analysis.Normed.Module.Convex
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected components of a Lipschitz domain
 
-A Lipschitz domain with compact frontier, in particular a bounded Lipschitz domain in a proper
-space such as `ℝⁿ`, has only finitely many connected components
-(`Set.IsLipschitzDomain.finite_connectedComponents`,
-`Set.IsLipschitzDomain.finite_connectedComponents_of_isBounded`). This is what makes the kernel
-of the Neumann Laplacian, the locally constant functions on the domain, finite-dimensional, with
-dimension the number of components.
+A Lipschitz domain with compact frontier, in particular a bounded Lipschitz domain in a proper space
+such as $`\mathbb{R}^n`, has only finitely many connected components
+({forward}`Set.IsLipschitzDomain.finite_connectedComponents`,
+{forward}`Set.IsLipschitzDomain.finite_connectedComponents_of_isBounded`). This is what makes the
+kernel of the Neumann Laplacian, the locally constant functions on the domain, finite-dimensional,
+with dimension the number of components.
 
 The local input is that the domain is connected near each of its frontier points: inside the
-cylinder of a chart centred at a frontier point, after shrinking the radius so that the graph
-stays below the top of the cylinder, the domain is the region between the graph and the top,
-which is connected (`TauCeti.isPreconnected_setOf_lt_fst_inter_normalCylinder`,
-`Set.IsLipschitzDomain.exists_mem_nhds_isPreconnected_inter`). Each component other than the
-whole space reaches the frontier, so it contains the part of the domain in one of the finitely
+cylinder of a chart centred at a frontier point, after shrinking the radius so that the graph stays
+below the top of the cylinder, the domain is the region between the graph and the top, which is
+connected ({forward}`TauCeti.isPreconnected_setOf_lt_fst_inter_normalCylinder`,
+{forward}`Set.IsLipschitzDomain.exists_mem_nhds_isPreconnected_inter`). Each component other than
+the whole space reaches the frontier, so it contains the part of the domain in one of the finitely
 many chart cylinders covering the compact frontier
-(`TauCeti.finite_connectedComponents_of_isCompact_frontier`).
+({name}`TauCeti.finite_connectedComponents_of_isCompact_frontier`).
 
-Some boundary regularity is needed: the union of the disjoint open discs of radius `4⁻⁽ᵏ⁺¹⁾`
-centred at `(2⁻ᵏ, 0)`, `k ∈ ℕ`, in the plane is bounded with infinitely many components; it is not
-a Lipschitz domain at the origin, where the discs accumulate.
+Some boundary regularity is needed: the union of the disjoint open discs of radius $`4^{-(k+1)}`
+centred at $`(2^{-k}, 0)`, $`k \in \mathbb{N}`, in the plane is bounded with infinitely many
+components; it is not a Lipschitz domain at the origin, where the discs accumulate.
 
 ## Main declarations
 
-* `TauCeti.isPreconnected_setOf_lt_fst_inter_normalCylinder`: the part of a normal cylinder
+* {forward}`TauCeti.isPreconnected_setOf_lt_fst_inter_normalCylinder`: the part of a normal cylinder
   above a continuous graph which stays below the top of the cylinder is preconnected.
-* `Set.IsLipschitzDomain.exists_mem_nhds_isPreconnected_inter`: a Lipschitz domain is connected
-  near each frontier point.
-* `Set.IsLipschitzDomain.finite_connectedComponents`: a Lipschitz domain with compact frontier
-  has finitely many connected components.
-* `Set.IsLipschitzDomain.finite_connectedComponents_of_isBounded`: so does a bounded Lipschitz
-  domain in a proper space.
+* {forward}`Set.IsLipschitzDomain.exists_mem_nhds_isPreconnected_inter`: a Lipschitz domain is
+  connected near each frontier point.
+* {forward}`Set.IsLipschitzDomain.finite_connectedComponents`: a Lipschitz domain with compact
+  frontier has finitely many connected components.
+* {forward}`Set.IsLipschitzDomain.finite_connectedComponents_of_isBounded`: so does a bounded
+  Lipschitz domain in a proper space.
 -/
 
 public section
@@ -53,9 +56,10 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The region above a graph in a cylinder is connected.** If `γ : E → ℝ` is continuous on the
-ball of radius `r` and stays below the height `h` there, then the part of the normal cylinder
-`normalCylinder h r` strictly above the graph of `γ` is preconnected. -/
+/-- *The region above a graph in a cylinder is connected.* If $`\gamma : E \to \mathbb{R}` is
+continuous on the ball of radius {lean}`r` and stays below the height {lean}`h` there, then the part
+of the normal cylinder $`\operatorname{normalCylinder}(h, r)` strictly above the graph of {lean}`γ`
+is preconnected. -/
 theorem isPreconnected_setOf_lt_fst_inter_normalCylinder {γ : E → ℝ} {h r : ℝ}
     (hγ : ContinuousOn γ (ball 0 r)) (hlt : ∀ y ∈ ball (0 : E) r, γ y < h) :
     IsPreconnected ({x : WithLp 2 (ℝ × E) | γ x.snd < x.fst} ∩ normalCylinder h r) := by
@@ -109,8 +113,8 @@ namespace Set.IsLipschitzDomain
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Set F}
 
-/-- **A Lipschitz domain is connected near each frontier point.** Every frontier point `x` of a
-Lipschitz domain `Ω` has a neighbourhood `N` for which `N ∩ Ω` is preconnected. -/
+/-- *A Lipschitz domain is connected near each frontier point.* Every frontier point {lean}`x` of a
+Lipschitz domain {lean}`Ω` has a neighbourhood $`N` for which $`N \cap \Omega` is preconnected. -/
 theorem exists_mem_nhds_isPreconnected_inter (hΩ : Ω.IsLipschitzDomain E) {x : F}
     (hx : x ∈ frontier Ω) : ∃ N ∈ 𝓝 x, IsPreconnected (N ∩ Ω) := by
   obtain ⟨e₀, γ₀, K, h₀, r₀, hc₀, hxC⟩ :=
@@ -134,15 +138,15 @@ theorem exists_mem_nhds_isPreconnected_inter (hΩ : Ω.IsLipschitzDomain E) {x :
   nlinarith [le_abs_self (γ y), norm_nonneg y, (Real.norm_eq_abs _).symm.trans_le
     (hc.lipschitzWith.norm_le_mul hγ0 y)]
 
-/-- **A Lipschitz domain with compact frontier has finitely many connected components.** This
+/-- *A Lipschitz domain with compact frontier has finitely many connected components.* This
 includes exterior domains, whose frontier is compact although they are unbounded. -/
 theorem finite_connectedComponents (hΩ : Ω.IsLipschitzDomain E) (hc : IsCompact (frontier Ω)) :
     Finite (ConnectedComponents Ω) :=
   TauCeti.finite_connectedComponents_of_isCompact_frontier hc fun _ hx ↦
     hΩ.exists_mem_nhds_isPreconnected_inter hx
 
-/-- **A bounded Lipschitz domain has finitely many connected components**, in a proper space such
-as `ℝⁿ`. -/
+/-- *A bounded Lipschitz domain has finitely many connected components*, in a proper space such
+as $`\mathbb{R}^n`. -/
 theorem finite_connectedComponents_of_isBounded [ProperSpace F] (hΩ : Ω.IsLipschitzDomain E)
     (hb : Bornology.IsBounded Ω) : Finite (ConnectedComponents Ω) :=
   hΩ.finite_connectedComponents hb.isCompact_frontier

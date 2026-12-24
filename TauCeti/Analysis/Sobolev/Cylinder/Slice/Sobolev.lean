@@ -13,55 +13,63 @@ public import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Analysis.Fourier.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sections of `W^{1,2}` of the cylinder as paths of loops
+# Sections of $`W^{1,2}` of the cylinder as paths of loops
 
-Let `F` be a complex Hilbert space. An element `x = (ξ, ξ_s, ξ_t)` of the Sobolev space
-`W^{1,2}(ℝ × S¹, F)` of the cylinder (`TauCeti.CylinderSobolev.H1`) is a section `ξ` with its two
-weak partial derivatives. Reading each slice `ξ(s, ·)` as a loop in `H⁰(S¹, F)` through its Fourier
-coefficients (`TauCeti.CylinderSobolev.sliceLpₗᵢ`) turns `x` into a path of loops. This file shows
-that this path lies in `L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))`, the domain of the trajectory
-operators `u ↦ (ι ∘ u)' + A(s) u` of `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` for
-`ι` the inclusion of `H¹(S¹, F)` in `H⁰(S¹, F)`, and that slicing is bounded below.
+Let $`F` be a complex Hilbert space. An element $`x = (\xi, \xi_s, \xi_t)` of the Sobolev space
+$`W^{1,2}(\mathbb{R} \times S^1, F)` of the cylinder ({name}`TauCeti.CylinderSobolev.H1`) is a
+section $`\xi` with its two weak partial derivatives. Reading each slice $`\xi(s, \cdot)` as a loop
+in $`H^0(S^1, F)` through its Fourier coefficients ({name}`TauCeti.CylinderSobolev.sliceLpₗᵢ`) turns
+$`x` into a path of loops. This file shows that this path lies in
+$`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))`, the domain of the trajectory
+operators $`u \mapsto (\iota \circ u)' + A(s) u` of
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`
+for $`\iota` the inclusion of $`H^1(S^1, F)` in $`H^0(S^1, F)`, and that slicing is bounded below.
 
-* **The `t`-derivative.** Pairing with `φ(s) e^{-2πint}` for test functions `φ`, the weak
-  derivative identity on the strip
-  (`TauCeti.CylinderSobolev.integral_complex_smul_add_eq_zero_of_mem_W1p`) and the fundamental
-  lemma of the calculus of variations show that the slices of `ξ_t` have `n`-th coefficients
-  `2πin` times those of the slices of `ξ`
-  (`TauCeti.CylinderSobolev.ae_coeff_sliceLpₗᵢ_derivTL`). So almost every slice of `ξ` lies in
-  `H¹(S¹, F)`, with derivative the slice of `ξ_t`.
-* **The `s`-derivative.** In the same way the path of slices of `ξ_s` is the weak derivative of the
-  path of slices of `ξ` (`TauCeti.CylinderSobolev.hasWeakLineDerivOn_sliceLpₗᵢ`).
-* **The slicing map.** The path in `H¹(S¹, F)` is the image of the slices of `ξ + ξ_t` under the
-  inverse of the isomorphism `ζ ↦ ζ' + ζ` of `H¹(S¹, F)` onto `H⁰(S¹, F)`
-  (`TauCeti.CircleSobolev.derivativeAddInclusionEquiv`). With the slices of `ξ_s` as its weak
-  derivative it defines the continuous linear map `TauCeti.CylinderSobolev.sliceH1L` from
-  `W^{1,2}(ℝ × S¹, F)` to `L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))`.
-  Its path, included in `H⁰(S¹, F)`, is the path of slices of `ξ`
-  (`TauCeti.CylinderSobolev.ae_inclusion_prev_sliceH1L`), its derivative on the circle is the path
-  of slices of `ξ_t` (`TauCeti.CylinderSobolev.ae_derivative_prev_sliceH1L`), and its weak
-  derivative is the path of slices of `ξ_s`
-  (`TauCeti.CylinderSobolev.ae_weakFDeriv_sliceH1L_apply_one`).
-* **The target.** Slicing, followed by the change of measure `volume = volume.restrict ⊤`, is an
-  isomorphism `L²(ℝ × S¹, F) ≃ L²(ℝ, H⁰(S¹, F))` onto the target of these trajectory operators
-  (`TauCeti.CylinderSobolev.sliceLpEquiv`).
-* **Bounded below.** `‖x‖ ≤ (2 + 2π) ‖sliceH1L F x‖`
-  (`TauCeti.CylinderSobolev.norm_le_mul_norm_sliceH1L`), so slicing is injective with closed range
-  (`TauCeti.CylinderSobolev.injective_sliceH1L`, `TauCeti.CylinderSobolev.isClosed_range_sliceH1L`).
+* *The $`t`-derivative.* Pairing with $`\varphi(s) e^{-2\pi i n t}` for test functions $`\varphi`,
+  the weak derivative identity on the strip
+  ({name}`TauCeti.CylinderSobolev.integral_complex_smul_add_eq_zero_of_mem_W1p`) and the fundamental
+  lemma of the calculus of variations show that the slices of $`\xi_t` have $`n`-th coefficients
+  $`2\pi i n` times those of the slices of $`\xi`
+  ({forward}`TauCeti.CylinderSobolev.ae_coeff_sliceLpₗᵢ_derivTL`). So almost every slice of $`\xi`
+  lies in $`H^1(S^1, F)`, with derivative the slice of $`\xi_t`.
+* *The $`s`-derivative.* In the same way the path of slices of $`\xi_s` is the weak derivative of
+  the path of slices of $`\xi` ({forward}`TauCeti.CylinderSobolev.hasWeakLineDerivOn_sliceLpₗᵢ`).
+* *The slicing map.* The path in $`H^1(S^1, F)` is the image of the slices of $`\xi + \xi_t` under
+  the inverse of the isomorphism $`\zeta \mapsto \zeta' + \zeta` of $`H^1(S^1, F)` onto
+  $`H^0(S^1, F)` ({name}`TauCeti.CircleSobolev.derivativeAddInclusionEquiv`). With the slices of
+  $`\xi_s` as its weak derivative it defines the continuous linear map
+  {forward}`TauCeti.CylinderSobolev.sliceH1L` from $`W^{1,2}(\mathbb{R} \times S^1, F)` to
+  $`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))`. Its path, included in
+  $`H^0(S^1, F)`, is the path of slices of $`\xi`
+  ({forward}`TauCeti.CylinderSobolev.ae_inclusion_prev_sliceH1L`), its derivative on the circle is
+  the path of slices of $`\xi_t` ({forward}`TauCeti.CylinderSobolev.ae_derivative_prev_sliceH1L`),
+  and its weak derivative is the path of slices of $`\xi_s`
+  ({forward}`TauCeti.CylinderSobolev.ae_weakFDeriv_sliceH1L_apply_one`).
+* *The target.* Slicing, followed by the change of measure
+  {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ) = (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict ⊤`,
+  is an isomorphism $`L^2(\mathbb{R} \times S^1, F) \simeq L^2(\mathbb{R}, H^0(S^1, F))` onto the
+  target of these trajectory operators ({forward}`TauCeti.CylinderSobolev.sliceLpEquiv`).
+* *Bounded below.* $`\|x\| \le (2 + 2\pi) \|\operatorname{sliceH1L}(F, x)\|`
+  ({forward}`TauCeti.CylinderSobolev.norm_le_mul_norm_sliceH1L`), so slicing is injective with
+  closed range ({forward}`TauCeti.CylinderSobolev.injective_sliceH1L`,
+  {forward}`TauCeti.CylinderSobolev.isClosed_range_sliceH1L`).
 
-For finite-dimensional `F`, slicing is also onto, so it is an isomorphism of Banach spaces; this is
-proved in `TauCeti.Geometry.Symplectic.Floer.Sobolev.Slice` through the invertibility of a
-stationary cylinder operator.
+For finite-dimensional $`F`, slicing is also onto, so it is an isomorphism of Banach spaces; this is
+proved in {module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Slice` through the
+invertibility of a stationary cylinder operator.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operator `∂s + J ∂t + S` on the cylinder as the operator
-  `d/ds + A(s)` on paths of loops.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, on trajectory operators over a common domain `W ⊂ H`.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operator $`\partial s + J \partial t + S` on the cylinder
+  as the operator $`\frac{d}{ds} + A(s)` on paths of loops.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, on trajectory operators over a common domain $`W \subset H`.
 -/
 
 public section
@@ -77,7 +85,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
 /-! ### Fourier modes as test sections -/
 
-/-- The product `φ(s) e^{-2πint}` of a function of `s` with the Fourier mode `e^{-2πint}`. -/
+/-- The product $`\varphi(s) e^{-2\pi i n t}` of a function of $`s` with the Fourier mode
+$`e^{-2\pi i n t}`. -/
 private def modeTest (φ : ℝ → ℝ) (n : ℤ) (z : ℝ × ℝ) : ℂ :=
   (φ z.1 : ℂ) * AddCircle.fourier (-n) (z.2 : AddCircle (1 : ℝ))
 
@@ -132,8 +141,9 @@ private theorem fderiv_modeTest_snd {φ : ℝ → ℝ} (hφ : Differentiable ℝ
 
 variable [CompleteSpace F]
 
-/-- Pairing the `n`-th coefficients of the slices of `f` with a function `φ` of `s` is pairing a
-representative `g` of `f` with `φ(s) e^{-2πint}` over the strip. -/
+/-- Pairing the {lean}`n`-th coefficients of the slices of {lean}`f` with a function {lean}`φ` of
+$`s` is pairing a representative {lean}`g` of {lean}`f` with $`\varphi(s) e^{-2\pi i n t}` over the
+strip. -/
 private theorem integral_smul_coeff_sliceLpₗᵢ (f : Lp F 2 stripMeasure) {g : ℝ × ℝ → F}
     (hg : f =ᵐ[stripMeasure] g) {φ : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
     (n : ℤ) : ∫ s, φ s • (sliceLpₗᵢ f s).coeff n = ∫ z, modeTest φ n z • g z ∂stripMeasure := by
@@ -151,7 +161,8 @@ private theorem integral_smul_coeff_sliceLpₗᵢ (f : Lp F 2 stripMeasure) {g :
     ← integral_smul]
   simp only [G, modeTest_apply, mul_smul, Complex.coe_smul]
 
-/-- The `n`-th coefficients of the slices of `f ∈ L²(ℝ × S¹, F)` form a function in `L²(ℝ, F)`. -/
+/-- The {lean}`n`-th coefficients of the slices of $`f \in L^2(\mathbb{R} \times S^1, F)` form a
+function in $`L^2(\mathbb{R}, F)`. -/
 private theorem memLp_coeff_sliceLpₗᵢ (f : Lp F 2 stripMeasure) (n : ℤ) :
     MemLp (fun s ↦ (sliceLpₗᵢ f s).coeff n) 2 volume := by
   simpa only [CircleSobolev.coeffCLM_apply] using
@@ -163,7 +174,8 @@ private theorem integrable_smul_coeff_sliceLpₗᵢ (f : Lp F 2 stripMeasure) {�
   ((memLp_coeff_sliceLpₗᵢ f n).locallyIntegrable
     (by norm_num)).integrable_smul_left_of_hasCompactSupport hφ hφc
 
-/-- The `n`-th coefficient of `∫ φ(s) ξ(s, ·) ds` is the integral of the `n`-th coefficients. -/
+/-- The {lean}`n`-th coefficient of $`\int \varphi(s) \xi(s, \cdot) \, ds` is the integral of the
+{lean}`n`-th coefficients. -/
 private theorem coeff_integral_smul_sliceLpₗᵢ (f : Lp F 2 stripMeasure) {φ : ℝ → ℝ}
     (hφ : Continuous φ) (hφc : HasCompactSupport φ) (n : ℤ) :
     (∫ s, φ s • sliceLpₗᵢ f s).coeff n = ∫ s, φ s • (sliceLpₗᵢ f s).coeff n := by
@@ -172,7 +184,7 @@ private theorem coeff_integral_smul_sliceLpₗᵢ (f : Lp F 2 stripMeasure) {φ 
   simpa [CircleSobolev.coeff_real_smul] using
     ((CircleSobolev.coeffCLM n).integral_comp_comm hint).symm
 
-/-- The `t`-derivative identity, paired with a function of `s`. -/
+/-- The $`t`-derivative identity, paired with a function of $`s`. -/
 private theorem integral_smul_coeff_sliceLpₗᵢ_derivTL (x : H1 F) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) (n : ℤ) :
     ∫ s, φ s • (sliceLpₗᵢ (derivTL 2 x) s).coeff n =
@@ -187,9 +199,10 @@ private theorem integral_smul_coeff_sliceLpₗᵢ_derivTL (x : H1 F) {φ : ℝ �
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd'] at h
   rwa [neg_smul, ← sub_eq_add_neg, sub_eq_zero] at h
 
-/-- **The `t`-derivative multiplies the `n`-th coefficient by `2πin`.** For almost every `s`, the
-`n`-th Fourier coefficient of the slice of the `t`-derivative `ξ_t` of `x ∈ W^{1,2}(ℝ × S¹, F)` is
-`2πin` times that of the slice of its value `ξ`, for every `n`. -/
+/-- *The $`t`-derivative multiplies the $`n`-th coefficient by $`2\pi i n`.* For almost every $`s`,
+the $`n`-th Fourier coefficient of the slice of the $`t`-derivative $`\xi_t` of
+$`x \in W^{1,2}(\mathbb{R} \times S^1, F)` is $`2\pi i n` times that of the slice of its value
+$`\xi`, for every $`n`. -/
 theorem ae_coeff_sliceLpₗᵢ_derivTL (x : H1 F) :
     ∀ᵐ s, ∀ n : ℤ, (sliceLpₗᵢ (derivTL 2 x) s).coeff n =
       (2 * Real.pi * Complex.I * n) • (sliceLpₗᵢ (valueL 2 x) s).coeff n := by
@@ -206,7 +219,7 @@ theorem ae_coeff_sliceLpₗᵢ_derivTL (x : H1 F) :
     integral_smul_coeff_sliceLpₗᵢ_derivTL x (hφ.of_le (by simp)) hφc, sub_self]
   exact (integrable_smul_coeff_sliceLpₗᵢ _ hφ.continuous hφc n).smul _
 
-/-- The `s`-derivative identity, paired with a function of `s`. -/
+/-- The $`s`-derivative identity, paired with a function of $`s`. -/
 private theorem integral_smul_coeff_sliceLpₗᵢ_derivSL (x : H1 F) {φ : ℝ → ℝ}
     (hφ : ContDiff ℝ (2 + 1) φ) (hφc : HasCompactSupport φ) (n : ℤ) :
     ∫ s, φ s • (sliceLpₗᵢ (derivSL 2 x) s).coeff n =
@@ -223,9 +236,10 @@ private theorem integral_smul_coeff_sliceLpₗᵢ_derivSL (x : H1 F) {φ : ℝ �
     at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **The slices of the `s`-derivative are the weak derivative of the slices.** For
-`x ∈ W^{1,2}(ℝ × S¹, F)` with value `ξ` and `s`-derivative `ξ_s`, the path `s ↦ ξ_s(s, ·)` in
-`H⁰(S¹, F)` is the weak derivative of the path `s ↦ ξ(s, ·)`. -/
+/-- *The slices of the $`s`-derivative are the weak derivative of the slices.* For
+$`x \in W^{1,2}(\mathbb{R} \times S^1, F)` with value $`\xi` and $`s`-derivative $`\xi_s`, the path
+$`s \mapsto \xi_s(s, \cdot)` in $`H^0(S^1, F)` is the weak derivative of the path
+$`s \mapsto \xi(s, \cdot)`. -/
 theorem hasWeakLineDerivOn_sliceLpₗᵢ (x : H1 F) :
     HasWeakLineDerivOn volume ⊤ (sliceLpₗᵢ (valueL 2 x)) (sliceLpₗᵢ (derivSL 2 x)) 1 := by
   refine hasWeakLineDerivOn_iff_testFunction.2 ⟨inferInstance,
@@ -246,44 +260,47 @@ theorem hasWeakLineDerivOn_sliceLpₗᵢ (x : H1 F) :
 local notation "μ₀" => (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))
 
 variable (F) in
-/-- **Slicing onto the trajectory target.** Slicing, as an isomorphism of real Banach spaces
-`L²(ℝ × S¹, F) ≃ L²(ℝ, H⁰(S¹, F))` onto the `L²` space over `volume.restrict ⊤` that is the target
-of the trajectory operators `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` and carries the
-weak-derivative graphs. It is `TauCeti.CylinderSobolev.sliceLpₗᵢ` followed by the change of
-measure `volume = volume.restrict ⊤`. -/
+/-- *Slicing onto the trajectory target.* Slicing, as an isomorphism of real Banach spaces
+$`L^2(\mathbb{R} \times S^1, F) \simeq L^2(\mathbb{R}, H^0(S^1, F))` onto the $`L^2` space over
+{lean}`(volume : Measure ℝ).restrict ⊤` that is the target of the trajectory operators
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`
+and carries the weak-derivative graphs. It is {name}`TauCeti.CylinderSobolev.sliceLpₗᵢ` followed by
+the change of measure
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ) = (MeasureTheory.volume : MeasureTheory.Measure ℝ).restrict ⊤`.
+-/
 def sliceLpEquiv : Lp F 2 stripMeasure ≃L[ℝ] Lp (CircleSobolev 0 F) 2 μ₀ :=
   ((sliceLpₗᵢ.trans (castLpₗᵢ (𝕜 := ℂ)
     (Measure.restrict_coe_opens_top (volume : Measure ℝ)).symm)).toContinuousLinearEquiv
     ).restrictScalars' ℝ
 
-/-- The path `sliceLpEquiv F f` is the path of slices `sliceLpₗᵢ f` of `f`. -/
+/-- The path {lean}`sliceLpEquiv F f` is the path of slices {lean}`sliceLpₗᵢ f` of {lean}`f`. -/
 theorem coeFn_sliceLpEquiv (f : Lp F 2 stripMeasure) (s : ℝ) :
     sliceLpEquiv F f s = sliceLpₗᵢ f s := by
   rw [sliceLpEquiv, ContinuousLinearEquiv.coe_restrictScalars',
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, LinearIsometryEquiv.trans_apply,
     coeFn_castLpₗᵢ]
 
-/-- `TauCeti.CylinderSobolev.sliceLpEquiv` preserves norms. -/
+/-- {name}`TauCeti.CylinderSobolev.sliceLpEquiv` preserves norms. -/
 theorem norm_sliceLpEquiv (f : Lp F 2 stripMeasure) : ‖sliceLpEquiv F f‖ = ‖f‖ := by
   rw [sliceLpEquiv, ContinuousLinearEquiv.coe_restrictScalars',
     LinearIsometryEquiv.coe_toContinuousLinearEquiv, LinearIsometryEquiv.norm_map]
 
 variable (F) in
-/-- `ζ ↦ ζ' + ζ`, the isomorphism `H¹(S¹, F) ≃ H⁰(S¹, F)` multiplying the `n`-th coefficient by
-`1 + 2πin`. -/
+/-- $`\zeta \mapsto \zeta' + \zeta`, the isomorphism $`H^1(S^1, F) \simeq H^0(S^1, F)` multiplying
+the $`n`-th coefficient by $`1 + 2\pi i n`. -/
 private def derivAddInclusion : CircleSobolev 1 F ≃L[ℂ] CircleSobolev 0 F :=
   CircleSobolev.derivativeAddInclusionEquiv 1 (zero_add 1)
 
 variable (F) in
-/-- The path in `H¹(S¹, F)` attached to `x = (ξ, ξ_s, ξ_t)`: the image of the slices of `ξ + ξ_t`
-under the inverse of `ζ ↦ ζ' + ζ`. -/
+/-- The path in $`H^1(S^1, F)` attached to $`x = (\xi, \xi_s, \xi_t)`: the image of the slices of
+$`\xi + \xi_t` under the inverse of $`\zeta \mapsto \zeta' + \zeta`. -/
 private def pathL : H1 F →L[ℝ] Lp (CircleSobolev 1 F) 2 μ₀ :=
   (((derivAddInclusion F).symm : CircleSobolev 0 F →L[ℂ] CircleSobolev 1 F).restrictScalars
     ℝ).compLpL 2 μ₀ ∘L (sliceLpEquiv F : Lp F 2 stripMeasure →L[ℝ] _) ∘L
       (valueL 2 + derivTL 2)
 
-/-- The path attached to `x` takes values in `H¹(S¹, F)` whose inclusion in `H⁰(S¹, F)` and whose
-derivative are the slices of `ξ` and of `ξ_t`. -/
+/-- The path attached to {lean}`x` takes values in $`H^1(S^1, F)` whose inclusion in $`H^0(S^1, F)`
+and whose derivative are the slices of $`\xi` and of $`\xi_t`. -/
 private theorem ae_pathL (x : H1 F) : ∀ᵐ s, CircleSobolev.inclusion zero_le_one (pathL F x s) =
       sliceLpₗᵢ (valueL 2 x) s ∧
     CircleSobolev.derivative 1 (zero_add (1 : ℝ)).le (pathL F x s) = sliceLpₗᵢ (derivTL 2 x) s := by
@@ -327,16 +344,17 @@ private theorem hasWeakLineDerivOn_pathL (x : H1 F) :
   rw [hs, ContinuousLinearMap.coe_restrictScalars', hp.1]
 
 variable (F) in
-/-- **Sections of `W^{1,2}` of the cylinder as paths of loops.** The continuous linear map
-`W^{1,2}(ℝ × S¹, F) → L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` sending `x = (ξ, ξ_s, ξ_t)` to the
-path `s ↦ ξ(s, ·)` of its slices, read in `H¹(S¹, F)`. The inclusion of the path in `H⁰(S¹, F)` is
-the path of slices of `ξ` (`TauCeti.CylinderSobolev.ae_inclusion_prev_sliceH1L`), its derivative
-on the circle is the path of slices of `ξ_t`
-(`TauCeti.CylinderSobolev.ae_derivative_prev_sliceH1L`), and its weak derivative in `s` is the path
-of slices of `ξ_s` (`TauCeti.CylinderSobolev.ae_weakFDeriv_sliceH1L_apply_one`). The target is the
-domain of the trajectory operators `u ↦ (ι ∘ u)' + A(s) u` of
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, for `ι` the inclusion of `H¹(S¹, F)` in
-`H⁰(S¹, F)`. -/
+/-- *Sections of $`W^{1,2}` of the cylinder as paths of loops.* The continuous linear map
+$`W^{1,2}(\mathbb{R} \times S^1, F) \to L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))`
+sending $`x = (\xi, \xi_s, \xi_t)` to the path $`s \mapsto \xi(s, \cdot)` of its slices, read in
+$`H^1(S^1, F)`. The inclusion of the path in $`H^0(S^1, F)` is the path of slices of $`\xi`
+({forward}`TauCeti.CylinderSobolev.ae_inclusion_prev_sliceH1L`), its derivative on the circle is the
+path of slices of $`\xi_t` ({forward}`TauCeti.CylinderSobolev.ae_derivative_prev_sliceH1L`), and its
+weak derivative in $`s` is the path of slices of $`\xi_s`
+({forward}`TauCeti.CylinderSobolev.ae_weakFDeriv_sliceH1L_apply_one`). The target is the domain of
+the trajectory operators $`u \mapsto (\iota \circ u)' + A(s) u` of
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`,
+for $`\iota` the inclusion of $`H^1(S^1, F)` in $`H^0(S^1, F)`. -/
 def sliceH1L : H1 F →L[ℝ] WeakDerivStep volume ⊤ 2
     (((CircleSobolev.inclusion (E := F) zero_le_one).restrictScalars ℝ).compLpL 2 μ₀) :=
   ContinuousLinearMap.codRestrict
@@ -358,24 +376,24 @@ private theorem weakFDeriv_sliceH1L (x : H1 F) :
           (sliceLpEquiv F (derivSL 2 x)) := by
   simp [WeakDerivStep.weakFDeriv_coe, sliceH1L]
 
-/-- The path of `sliceH1L F x`, included in `H⁰(S¹, F)`, is the path of slices of the value `ξ` of
-`x`. -/
+/-- The path of {lean}`sliceH1L F x`, included in $`H^0(S^1, F)`, is the path of slices of the value
+$`\xi` of {lean}`x`. -/
 theorem ae_inclusion_prev_sliceH1L (x : H1 F) :
     ∀ᵐ s, CircleSobolev.inclusion zero_le_one (WeakDerivStep.prev _ (sliceH1L F x) s) =
       sliceLpₗᵢ (valueL 2 x) s := by
   filter_upwards [ae_pathL x] with s hs
   rw [prev_sliceH1L, hs.1]
 
-/-- The derivative on the circle of the path of `sliceH1L F x` is the path of slices of the
-`t`-derivative `ξ_t` of `x`. -/
+/-- The derivative on the circle of the path of {lean}`sliceH1L F x` is the path of slices of the
+$`t`-derivative $`\xi_t` of {lean}`x`. -/
 theorem ae_derivative_prev_sliceH1L (x : H1 F) :
     ∀ᵐ s, CircleSobolev.derivative 1 (zero_add (1 : ℝ)).le
       (WeakDerivStep.prev _ (sliceH1L F x) s) = sliceLpₗᵢ (derivTL 2 x) s := by
   filter_upwards [ae_pathL x] with s hs
   rw [prev_sliceH1L, hs.2]
 
-/-- The weak derivative in `s` of the path of `sliceH1L F x` is the path of slices of the
-`s`-derivative `ξ_s` of `x`. -/
+/-- The weak derivative in $`s` of the path of {lean}`sliceH1L F x` is the path of slices of the
+$`s`-derivative $`\xi_s` of {lean}`x`. -/
 theorem ae_weakFDeriv_sliceH1L_apply_one (x : H1 F) :
     ∀ᵐ s, WeakDerivStep.weakFDeriv _ (sliceH1L F x) s 1 = sliceLpₗᵢ (derivSL 2 x) s := by
   have h := ContinuousLinearMap.coeFn_compLp (ContinuousLinearMap.toSpanSingletonLIE ℝ
@@ -385,9 +403,10 @@ theorem ae_weakFDeriv_sliceH1L_apply_one (x : H1 F) :
   rw [weakFDeriv_sliceH1L, hs, ← coeFn_sliceLpEquiv]
   simp
 
-/-! ### `sliceH1L` is bounded below -/
+/-! ### {forward}`sliceH1L` is bounded below -/
 
-/-- A pointwise bound on the slices of `f` by a path `g` bounds the norm of `f` by that of `g`. -/
+/-- A pointwise bound on the slices of {lean}`f` by a path {lean}`g` bounds the norm of {lean}`f` by
+that of {lean}`g`. -/
 private theorem norm_le_mul_norm_of_ae_norm_sliceLpₗᵢ_le {E : Type*} [NormedAddCommGroup E]
     {f : Lp F 2 stripMeasure} {g : Lp E 2 μ₀} {c : ℝ}
     (h : ∀ᵐ s, ‖sliceLpₗᵢ f s‖ ≤ c * ‖g s‖) : ‖f‖ ≤ c * ‖g‖ := by
@@ -414,7 +433,8 @@ private theorem norm_derivSL_le_norm_weakFDeriv_sliceH1L (x : H1 F) :
     ((ae_weakFDeriv_sliceH1L_apply_one x).mono fun s hs ↦ by
       simpa [← hs] using (WeakDerivStep.weakFDeriv _ (sliceH1L F x) s).le_opNorm 1)
 
-/-- **`sliceH1L` is bounded below**: `‖x‖ ≤ (2 + 2π) ‖sliceH1L F x‖`. -/
+/-- *{name}`sliceH1L` is bounded below*: $`\|x\| \le (2 + 2\pi) \|\operatorname{sliceH1L}(F, x)\|`.
+-/
 theorem norm_le_mul_norm_sliceH1L (x : H1 F) :
     ‖x‖ ≤ (2 + 2 * Real.pi) * ‖sliceH1L F x‖ := by
   have h₁ := WeakDerivStep.norm_prev_le _ (sliceH1L F x)
@@ -428,16 +448,16 @@ theorem norm_le_mul_norm_sliceH1L (x : H1 F) :
           (norm_derivSL_le_norm_weakFDeriv_sliceH1L x) (norm_derivTL_le_norm_prev_sliceH1L x)
     _ ≤ (2 + 2 * Real.pi) * ‖sliceH1L F x‖ := by nlinarith
 
-/-- `sliceH1L` is antilipschitz with constant `2 + 2π`. -/
+/-- {name}`sliceH1L` is antilipschitz with constant $`2 + 2\pi`. -/
 theorem antilipschitzWith_sliceH1L :
     AntilipschitzWith ⟨2 + 2 * Real.pi, by positivity⟩ (sliceH1L F) :=
   (sliceH1L F).antilipschitz_of_bound norm_le_mul_norm_sliceH1L
 
-/-- `sliceH1L` is injective. -/
+/-- {name}`sliceH1L` is injective. -/
 theorem injective_sliceH1L : Function.Injective (sliceH1L F) :=
   (antilipschitzWith_sliceH1L (F := F)).injective
 
-/-- `sliceH1L` has closed range. -/
+/-- {name}`sliceH1L` has closed range. -/
 theorem isClosed_range_sliceH1L : IsClosed (Set.range (sliceH1L F)) :=
   (antilipschitzWith_sliceH1L (F := F)).isClosed_range (sliceH1L F).uniformContinuous
 

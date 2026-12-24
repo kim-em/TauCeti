@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.D1p0.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations of homogeneous Sobolev functions
 
-Translation acts isometrically on the whole-space homogeneous Sobolev space
-`TauCeti.D1p0 mu ⊤ p`. An element of this space is recorded by its gradient in `Lᵖ`;
-translation acts on that gradient by the existing `MeasureTheory.Measure.translateLp`.
-The closure of test-function gradients is invariant, since differentiation commutes with
-translation. No second completion or choice of a function representative is needed.
+Translation acts isometrically on the whole-space homogeneous Sobolev space {name}`TauCeti.D1p0` for
+the measure mu, the exponent $`\top` and $`p`. An element of this space is recorded by its gradient
+in $`L^p`; translation acts on that gradient by the existing
+{name}`MeasureTheory.Measure.translateLp`. The closure of test-function gradients is invariant,
+since differentiation commutes with translation. No second completion or choice of a function
+representative is needed.
 
-`TauCeti.D1p0.translate` sends the function `u` to `u(· + h)`. It agrees with translation
-of test functions, satisfies the additive action laws, and is strongly continuous for finite
-`p`. The Sobolev embedding intertwines this action with translation in the Sobolev-conjugate
-`Lᵖ` space. In particular, for `p = 2` and dimension greater than two, translations preserve
-both the Dirichlet norm and the critical norm used in the sharp Sobolev inequality.
+{forward}`TauCeti.D1p0.translate` sends the function $`u` to $`u(\cdot + h)`. It agrees with
+translation of test functions, satisfies the additive action laws, and is strongly continuous for
+finite $`p`. The Sobolev embedding intertwines this action with translation in the Sobolev-conjugate
+$`L^p` space. In particular, for $`p = 2` and dimension greater than two, translations preserve both
+the Dirichlet norm and the critical norm used in the sharp Sobolev inequality.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Sections 8.2–8.3.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §3.
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Sections 8.2–8.3.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §3.
 -/
 
 public section
@@ -52,8 +56,8 @@ theorem translateLp_mem_d1p0Submodule (h : E) {u : Lp E p (mu.restrict (⊤ : Op
 namespace D1p0
 
 variable (mu p) in
-/-- Translation `u ↦ u(· + h)` on the whole-space homogeneous Sobolev completion, as a
-linear isometric equivalence. Its inverse is translation by `-h`. -/
+/-- Translation $`u \mapsto u(\cdot + h)` on the whole-space homogeneous Sobolev completion, as a
+linear isometric equivalence. Its inverse is translation by $`-h`. -/
 def translate (h : E) : D1p0 mu ⊤ p ≃ₗᵢ[ℝ] D1p0 mu ⊤ p :=
   ofLpEquiv ((mu.restrict (⊤ : Opens E)).translateLp p h)
     (fun _ ↦ translateLp_mem_d1p0Submodule h) <| by
@@ -110,7 +114,7 @@ theorem continuous_translate (hp : p ≠ ∞) (u : D1p0 mu ⊤ p) :
       fun h ↦ (coe_translate h u).symm
 
 /-- The Sobolev embedding intertwines translation on the homogeneous completion with
-translation of its represented function in the Sobolev-conjugate `Lᵖ` space. -/
+translation of its represented function in the Sobolev-conjugate $`L^p` space. -/
 @[simp↓]
 theorem sobolevEmbeddingL_translate {pstar : ENNReal} (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (Module.finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)

@@ -3783,3 +3783,7 @@
 2026-12-24 00:34:49 chunk 114: 28 files from TauCeti/Analysis/Sobolev/BesselPotential/One.lean to TauCeti/Analysis/Sobolev/Circle/Diffeomorphism.lean
 2026-12-24 00:38:51 chunk 114 done in 242s: 28 files, chunk cost $2.58, escalated 5, errors 0; total 25610 files, $1725.78
 2026-12-24 00:38:52 chunk 115: 52 files from TauCeti/Analysis/Sobolev/Circle/Basic.lean to TauCeti/Analysis/Sobolev/Conformal/BandChart/OfAeMem.lean
+2026-12-24 00:46:49 chunk 115 done in 477s: 52 files, chunk cost $5.81, escalated 19, errors 0; total 25662 files, $1731.59
+2026-12-24 00:46:50 chunk 116: 152 files from TauCeti/Analysis/Sobolev/Conformal/BandChart/Restriction.lean to TauCeti/Analysis/Sobolev/LipschitzDomain/HalfDisc/Green.lean
+2026-12-24 01:03:08 chunk 116 done in 978s: 152 files, chunk cost $13.71, escalated 34, errors 0; total 25814 files, $1745.30
+2026-12-24 01:03:09 chunk 117: 287 files from TauCeti/Analysis/Sobolev/LipschitzDomain/HalfDisc/SourceTrace.lean to TauCeti/Analysis/Sobolev/W1p/Interval/VanishingOn.lean

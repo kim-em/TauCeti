@@ -10,60 +10,68 @@ import TauCeti.Analysis.Calculus.BumpFunction.Punctured.Plane
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Sobolev.Conformal.Cutoff
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}_0` of an exhausted domain
+# Maps with $`L^p` orthonormal jets lie in $`W^{1,p}_0` of an exhausted domain
 
-Let `U ⊆ ℝ × ℝ` be open with a conformal weight `ρ`, the conformal factor of the metric
-`ρ (ds² + dt²)`. The Sobolev space `W^{1,p}_0(U, V)` of the metric
-(`TauCeti.ConformalSobolev.W1p`) is the closure, in `Lᵖ(U, ρ ds dt)`, of the orthonormal jets
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` of the compactly supported `C²` test sections. A map that is
-`C²` on `U` with an `Lᵖ` orthonormal jet need not be compactly supported in `U`, so it is not a test
-section; this file shows that it nevertheless lies in `W^{1,p}_0(U, V)` whenever `U` is exhausted
-by cutoffs of bounded gradient in the metric, as surfaces with cylindrical ends are.
+Let $`U \subseteq \mathbb{R} \times \mathbb{R}` be open with a conformal weight $`\rho`, the
+conformal factor of the metric $`\rho (ds^2 + dt^2)`. The Sobolev space $`W^{1,p}_0(U, V)` of the
+metric ({name}`TauCeti.ConformalSobolev.W1p`) is the closure, in $`L^p(U, \rho ds dt)`, of the
+orthonormal jets $`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` of the compactly
+supported $`C^2` test sections. A map that is $`C^2` on $`U` with an $`L^p` orthonormal jet need not
+be compactly supported in $`U`, so it is not a test section; this file shows that it nevertheless
+lies in $`W^{1,p}_0(U, V)` whenever $`U` is exhausted by cutoffs of bounded gradient in the metric,
+as surfaces with cylindrical ends are.
 
-Suppose `χ n` are `C²` cutoffs with values in `[0, 1]`, compactly supported in `U`, each equal to
-`1` near every point of `U` for all large `n`, whose gradients in the metric are bounded uniformly:
-`ρ^(-1/2) ‖dχ_n‖ ≤ B` on `U`. Then for `1 ≤ p < ∞` and every map `ξ` that is `C²` on `U` with
-orthonormal jet in `Lᵖ(U, ρ ds dt)`, the class of that jet lies in `W^{1,p}_0(U, V)`
-(`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
+Suppose $`\chi n` are $`C^2` cutoffs with values in $`[0, 1]`, compactly supported in $`U`, each
+equal to $`1` near every point of $`U` for all large $`n`, whose gradients in the metric are bounded
+uniformly: $`\rho^{-1/2} \|d\chi_n\| \le B` on $`U`. Then for $`1 \le p < \infty` and every map
+$`\xi` that is $`C^2` on $`U` with orthonormal jet in $`L^p(U, \rho ds dt)`, the class of that jet
+lies in $`W^{1,p}_0(U, V)`
+({forward}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`).
 
-The proof cuts `ξ` off: each `χ_n ξ` is a test section, and its orthonormal jet differs from that
-of `ξ` by the coefficient field of `χ_n - 1` (`TauCeti.ConformalSobolev.cutoffCoeff`) applied to
-the orthonormal jet of `ξ`: `(χ_n - 1)` times the jet of `ξ` plus the terms `ρ^(-1/2) ∂χ_n ξ`.
-So the jets of the `χ_n ξ` differ from that of `ξ` by at most `3 max(1, B)` times its norm, and at
-every point of `U` they eventually agree with it. By dominated convergence they converge to it in
-`Lᵖ`, and `W^{1,p}_0(U, V)` is closed. This is the conformal counterpart of
-`TauCeti.CylinderSobolev.toLp_jet_mem_W1p` on the cylinder, where the cutoffs depend on `s` alone.
+The proof cuts $`\xi` off: each $`\chi_n \xi` is a test section, and its orthonormal jet differs
+from that of $`\xi` by the coefficient field of $`\chi_n - 1`
+({name}`TauCeti.ConformalSobolev.cutoffCoeff`) applied to the orthonormal jet of $`\xi`:
+$`(\chi_n - 1)` times the jet of $`\xi` plus the terms $`\rho^{-1/2} \partial\chi_n \xi`. So the
+jets of the $`\chi_n \xi` differ from that of $`\xi` by at most $`3 \max(1, B)` times its norm, and
+at every point of $`U` they eventually agree with it. By dominated convergence they converge to it
+in $`L^p`, and $`W^{1,p}_0(U, V)` is closed. This is the conformal counterpart of
+{name (scope := "TauCeti.Analysis.Sobolev.Cylinder.Regularity")}`TauCeti.CylinderSobolev.toLp_jet_mem_W1p`
+on the cylinder, where the cutoffs depend on $`s` alone.
 
-On the plane minus finitely many points `c i`, with a weight satisfying `ρ^(-1/2) ≤ 1 + |w|` and
-`ρ^(-1/2) ≤ |w - c i|`, such cutoffs exist: the cutoffs of
-`TauCeti.exists_cutoff_puncturedPlaneHeight`, equal to `1` where the height
-`|w| + ∑ i 2 / |w - c i|` is small, composed with the smooth transition `Real.smoothTransition`,
-which places their values in `[0, 1]` and multiplies their gradients by at most a constant. So
-the membership holds there
-(`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_puncturedPlane`), for instance on the
-pair of pants and on the spheres with moving input ends with their cylindrical weights.
+On the plane minus finitely many points $`c(i)`, with a weight satisfying $`\rho^{-1/2} \le 1 + |w|`
+and $`\rho^{-1/2} \le |w - c i|`, such cutoffs exist: the cutoffs of
+{name}`TauCeti.exists_cutoff_puncturedPlaneHeight`, equal to $`1` where the height
+$`|w| + \sum_i 2 / |w - c(i)|` is small, composed with the smooth transition
+{name}`Real.smoothTransition`, which places their values in $`[0, 1]` and multiplies their gradients
+by at most a constant. So the membership holds there
+({forward}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_puncturedPlane`), for instance on
+the pair of pants and on the spheres with moving input ends with their cylindrical weights.
 
-Consequently, if maps `f k` have orthonormal jets in `W^{1,p}_0(U, V)` whose `Lᵖ` norms tend to
-zero, then for every `r > 0` their jets are eventually elements of `W^{1,p}_0(U, V)` of norm at most
-`r` (`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`), the form of the
-smallness hypothesis of the gluing theorems.
+Consequently, if maps $`f(k)` have orthonormal jets in $`W^{1,p}_0(U, V)` whose $`L^p` norms tend to
+zero, then for every $`r > 0` their jets are eventually elements of $`W^{1,p}_0(U, V)` of norm at
+most $`r` ({forward}`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`),
+the form of the smallness hypothesis of the gluing theorems.
 
 ## Main results
 
-* `TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`: on a domain exhausted by
-  cutoffs of bounded gradient in the metric, every `C²` map with an `Lᵖ` orthonormal jet lies in
-  `W^{1,p}_0`.
-* `TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_puncturedPlane`: the same on the plane
-  minus finitely many points, for a weight whose metric is at least cylindrical near the points and
-  near `∞`.
-* `TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`: maps whose
-  orthonormal jets lie in `W^{1,p}_0` and tend to zero in `Lᵖ` are eventually small in `W^{1,p}_0`.
+* {forward}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`: on a domain
+  exhausted by cutoffs of bounded gradient in the metric, every $`C^2` map with an $`L^p`
+  orthonormal jet lies in $`W^{1,p}_0`.
+* {forward}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_puncturedPlane`: the same on the
+  plane minus finitely many points, for a weight whose metric is at least cylindrical near the
+  points and near $`\infty`.
+* {forward}`TauCeti.ConformalSobolev.eventually_exists_ae_eq_orthonormalJet_and_norm_le`: maps whose
+  orthonormal jets lie in $`W^{1,p}_0` and tend to zero in $`L^p` are eventually small in
+  $`W^{1,p}_0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 3.1, on Sobolev spaces on punctured Riemann surfaces
   with cylindrical ends.
 -/
@@ -78,9 +86,10 @@ namespace TauCeti.ConformalSobolev
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- At a point where `ρ > 0`, the orthonormal jet of `χ ξ` differs from that of `ξ` by the
-coefficient field of `χ - 1` applied to the orthonormal jet of `ξ`, so by at most `3 max(1, B)`
-times its norm, when `0 ≤ χ ≤ 1` and `ρ^(-1/2) ‖dχ‖ ≤ B` there. -/
+/-- At a point where $`\rho > 0`, the orthonormal jet of $`\chi \xi` differs from that of {lean}`ξ`
+by the coefficient field of $`\chi - 1` applied to the orthonormal jet of {lean}`ξ`, so by at most
+$`3 \max(1, B)` times its norm, when $`0 \le \chi \le 1` and $`\rho^{-1/2} \|d\chi\| \le B` there.
+-/
 private theorem norm_orthonormalJet_smul_sub_le {χ : ℝ × ℝ → ℝ} {ξ : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hχd : DifferentiableAt ℝ χ z) (hξd : DifferentiableAt ℝ ξ z) (hρ : 0 < ρ z)
     (hχ01 : χ z ∈ Icc (0 : ℝ) 1) {B : ℝ} (hB : (√(ρ z))⁻¹ * ‖fderiv ℝ χ z‖ ≤ B) :
@@ -101,12 +110,14 @@ private theorem norm_orthonormalJet_smul_sub_le {χ : ℝ × ℝ → ℝ} {ξ : 
   · rw [fderiv_sub_const, mul_comm]
     exact ((inv_mul_le_iff₀ hs).1 hB).trans (by gcongr; exact le_max_right _ _)
 
-/-- **Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}_0` of an exhausted domain.** Let `ρ` be a
-weight on the open set `U` and `χ n` cutoffs of class `C²` with values in `[0, 1]`, compactly
-supported in `U`, each equal to `1` near every point of `U` for all large `n`, with gradients in
-the metric bounded uniformly: `ρ^(-1/2) ‖dχ_n‖ ≤ B` on `U`. For `1 ≤ p < ∞`, if a map `ξ` is `C²` on
-`U` and its orthonormal jet `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` lies in `Lᵖ(U, ρ ds dt)`, then the
-class of that jet lies in `W^{1,p}_0(U, V)`, although `ξ` need not be compactly supported in `U`. -/
+/-- *Maps with $`L^p` orthonormal jets lie in $`W^{1,p}_0` of an exhausted domain.* Let {lean}`ρ` be
+a weight on the open set {lean}`U` and $`\chi n` cutoffs of class $`C^2` with values in $`[0, 1]`,
+compactly supported in {lean}`U`, each equal to $`1` near every point of {lean}`U` for all large
+$`n`, with gradients in the metric bounded uniformly: $`\rho^{-1/2} \|d\chi_n\| \le B` on {lean}`U`.
+For $`1 \le p < \infty`, if a map {lean}`ξ` is $`C^2` on {lean}`U` and its orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` lies in $`L^p(U, \rho ds dt)`, then
+the class of that jet lies in $`W^{1,p}_0(U, V)`, although {lean}`ξ` need not be compactly supported
+in {lean}`U`. -/
 theorem toLp_orthonormalJet_mem_W1p_of_exhaustion (hρ : IsWeight U ρ) (hpt : p ≠ ∞)
     {χ : ℕ → ℝ × ℝ → ℝ} (hχ : ∀ n, ContDiff ℝ 2 (χ n)) (hχc : ∀ n, HasCompactSupport (χ n))
     (hχU : ∀ n, tsupport (χ n) ⊆ U) (hχ01 : ∀ n z, χ n z ∈ Icc (0 : ℝ) 1)
@@ -145,12 +156,13 @@ theorem toLp_orthonormalJet_mem_W1p_of_exhaustion (hρ : IsWeight U ρ) (hpt : p
       rw [hw, one_smul]
     simp only [orthonormalJet_apply, h.fderiv_eq, h.eq_of_nhds]
 
-/-- **Maps whose orthonormal jets tend to zero in `Lᵖ` are eventually small in `W^{1,p}_0`.** Let
-`f k` be maps whose orthonormal jets for the weight `ρ`, whenever they lie in `Lᵖ(U, ρ ds dt)`,
-have their classes in `W^{1,p}_0(U, V)`, as on a domain exhausted by cutoffs of bounded gradient
-(`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`). If the jets eventually lie
-in `Lᵖ(U, ρ ds dt)` with `Lᵖ` norms tending to zero, then for every `r > 0`, eventually the class of
-the orthonormal jet of `f k` is an element of `W^{1,p}_0(U, V)` of norm at most `r`. -/
+/-- *Maps whose orthonormal jets tend to zero in $`L^p` are eventually small in $`W^{1,p}_0`.* Let
+$`f(k)` be maps whose orthonormal jets for the weight {lean}`ρ`, whenever they lie in
+$`L^p(U, \rho ds dt)`, have their classes in $`W^{1,p}_0(U, V)`, as on a domain exhausted by cutoffs
+of bounded gradient ({name}`TauCeti.ConformalSobolev.toLp_orthonormalJet_mem_W1p_of_exhaustion`). If
+the jets eventually lie in $`L^p(U, \rho ds dt)` with $`L^p` norms tending to zero, then for every
+$`r > 0`, eventually the class of the orthonormal jet of $`f(k)` is an element of $`W^{1,p}_0(U, V)`
+of norm at most {lean}`r`. -/
 theorem eventually_exists_ae_eq_orthonormalJet_and_norm_le {ι : Type*} {l : Filter ι}
     {f : ι → ℝ × ℝ → V}
     (hmem : ∀ k (hk : MemLp (orthonormalJet ρ (f k)) p (areaMeasure U ρ)),
@@ -166,13 +178,14 @@ theorem eventually_exists_ae_eq_orthonormalJet_and_norm_le {ι : Type*} {l : Fil
   rw [← Submodule.norm_coe, Submodule.coe_mk, Lp.norm_toLp]
   exact ENNReal.toReal_le_of_le_ofReal hr.le hkr.le
 
-/-- **Maps with `Lᵖ` orthonormal jets lie in `W^{1,p}_0` of the plane minus finitely many
-points.** Let `U` be the plane minus finitely many points `c i`, in the real coordinates
-`ℝ × ℝ ≃ ℂ`, and `ρ` a weight on `U` with `ρ^(-1/2) ≤ 1 + |w|` everywhere and
-`ρ^(-1/2) ≤ |w - c i|` away from `c i`, so that the metric `ρ |dw|²` is at least that of a cylinder
-near every `c i` and near `∞`. For `1 ≤ p < ∞`, if a map `ξ` is `C²` on `U` and its orthonormal jet
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` lies in `Lᵖ(U, ρ ds dt)`, then the class of that jet lies in
-`W^{1,p}_0(U, V)`. -/
+/-- *Maps with $`L^p` orthonormal jets lie in $`W^{1,p}_0` of the plane minus finitely many points.*
+Let $`U` be the plane minus finitely many points $`c(i)`, in the real coordinates
+$`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`, and {lean}`ρ` a weight on $`U` with
+$`\rho^{-1/2} \le 1 + |w|` everywhere and $`\rho^{-1/2} \le |w - c i|` away from $`c(i)`, so that
+the metric $`\rho |dw|^2` is at least that of a cylinder near every $`c(i)` and near $`\infty`. For
+$`1 \le p < \infty`, if a map {lean}`ξ` is $`C^2` on $`U` and its orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` lies in $`L^p(U, \rho ds dt)`, then
+the class of that jet lies in $`W^{1,p}_0(U, V)`. -/
 theorem toLp_orthonormalJet_mem_W1p_of_puncturedPlane {ι : Type*} [Finite ι] {c : ι → ℂ}
     (hρw : IsWeight {z | ∀ i, Complex.equivRealProdCLM.symm z ≠ c i} ρ)
     (hρ : ∀ z, (√(ρ z))⁻¹ ≤ 1 + ‖Complex.equivRealProdCLM.symm z‖)

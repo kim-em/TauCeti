@@ -16,72 +16,79 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.Normed.Module.Multilinear.Basic
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gagliardo–Nirenberg and Moser estimates for multilinear maps
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ` and let
-`1 < p < ∞`. For a continuous multilinear map `B` in `r` arguments and compactly supported `C^k`
-functions `w₀, …, w_{r-1}` with values in real normed spaces, write
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu` and let
+$`1 < p < \infty`. For a continuous multilinear map $`B` in $`r` arguments and compactly supported
+$`C^k` functions $`w_0, \ldots, w_{r-1}` with values in real normed spaces, write
 
-`X = ∏ₗ ‖wₗ‖_{L^∞}` and `Y = ∑ₗ ‖D^k wₗ‖_{L^p} ∏_{l' ≠ l} ‖w_{l'}‖_{L^∞}`.
+$`X = \prod_l \|w_l\|_{L^\infty}` and
+$`Y = \sum_l \|D^k w_l\|_{L^p} \prod_{l' \ne l} \|w_{l'}\|_{L^\infty}`.
 
-This file proves the **Moser product estimate** for `B`
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le`): there is a constant `C`, independent of
-`B` and the `wₗ`, with
+This file proves the *Moser product estimate* for $`B`
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le`): there is a constant $`C`,
+independent of $`B` and the $`w_l`, with
 
-`‖D^k (B (w₀, …, w_{r-1}))‖_{L^p} ≤ C ‖B‖ Y`,
+$`\|D^k (B (w_0, \ldots, w_{r-1}))\|_{L^p} \le C \|B\| Y`,
 
-for `k ≠ 0` or `r ≠ 0`. For two arguments it is the counterpart, for a continuous multilinear map
-on `Fin 2`, of the bilinear estimate `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`. For
-instance, it bounds `‖D^k (B (u, …, u))‖_{L^p}` by `C r ‖B‖ ‖u‖_{L^∞} ^ (r - 1) ‖D^k u‖_{L^p}`,
-which is linear in the highest derivative of `u`. For `k ≠ 0` it follows from the
-**multilinear Gagliardo–Nirenberg inequality**
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow`): for `0 ≤ i ≤ k` and
-`1 / q = (i / k) (1 / p)`,
+for $`k \ne 0` or $`r \ne 0`. For two arguments it is the counterpart, for a continuous multilinear
+map on {lean}`Fin 2`, of the bilinear estimate
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`. For instance, it bounds
+$`\|D^k (B (u, \ldots, u))\|_{L^p}` by $`C(r) \|B\| \|u\|_{L^\infty}^{r - 1} \|D^k u\|_{L^p}`, which
+is linear in the highest derivative of $`u`. For $`k \ne 0` it follows from the *multilinear
+Gagliardo–Nirenberg inequality*
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow`): for $`0 \le i \le k` and
+$`1 / q = (i / k) (1 / p)`,
 
-`‖Dⁱ (B (w₀, …, w_{r-1}))‖_{L^q} ≤ C ‖B‖ X ^ (1 - i / k) Y ^ (i / k)`.
+$`\|D^i (B (w_0, \ldots, w_{r-1}))\|_{L^q} \le C \|B\| X^{1 - i / k} Y^{i / k}`.
 
-For `r = 1` it follows from the Gagliardo–Nirenberg inequality
-`TauCeti.exists_eLpNorm_iteratedFDeriv_le` for `w₀`, composed with the continuous linear map `B`;
-the Moser estimate is its case `i = k`. For `k = 0` the Moser estimate is Hölder's inequality
-for `B`, with one argument in `Lᵖ` and the others in `L^∞`
-(`ContinuousMultilinearMap.eLpNorm_apply_le_mul_prod_erase`).
+For $`r = 1` it follows from the Gagliardo–Nirenberg inequality
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le` for $`w_0`, composed with the continuous linear map
+$`B`; the Moser estimate is its case $`i = k`. For $`k = 0` the Moser estimate is Hölder's
+inequality for $`B`, with one argument in $`L^p` and the others in $`L^{\infty}`
+({name}`ContinuousMultilinearMap.eLpNorm_apply_le_mul_prod_erase`).
 
 ## The argument
 
-The inequality is proved by induction on the number `r` of arguments. For `r = 0` the function
-`B ()` is constant, so its derivatives of positive order vanish. For `r + 1` arguments, curry
-`B` in its first argument and flip the result to a multilinear map `B'` in the last `r`
-arguments with values in `F₀ →L[ℝ] G`, of norm at most `‖B‖`; then
-`B (w₀ x, …, w_r x) = Ψ x (w₀ x)` with `Ψ x = B' (w₁ x, …, w_r x)`. The Leibniz rule in `Lᵖ`
-(`ContinuousLinearMap.eLpNorm_iteratedFDeriv_le_of_bilinear`) with the exponents `k p / a` and
-`k p / (i - a)` bounds `‖Dⁱ (Ψ w₀)‖_{kp/i}` by the products
-`‖Dᵃ Ψ‖_{kp/a} ‖D^{i - a} w₀‖_{kp/(i - a)}`. The first factor is bounded by the induction
-hypothesis and the second by the Gagliardo–Nirenberg inequality. With `X'` and `Y'` for `Ψ` and
-`A = ‖w₀‖_∞`, `D = ‖D^k w₀‖_p`, the product of the two bounds is
+The inequality is proved by induction on the number $`r` of arguments. For $`r = 0` the function
+$`B()` is constant, so its derivatives of positive order vanish. For $`r + 1` arguments, curry $`B`
+in its first argument and flip the result to a multilinear map $`B'` in the last $`r` arguments with
+values in the space $`\mathcal{L}(F_0, G)` of continuous $`\mathbb{R}`-linear maps from $`F_0` to
+$`G`, of norm at most $`\|B\|`; then
+$`B(w_0(x), \ldots, w_r(x)) = \Psi(x)(w_0(x))` with $`\Psi(x) = B'(w_1(x), \ldots, w_r(x))`. The
+Leibniz rule in $`L^p` ({name}`ContinuousLinearMap.eLpNorm_iteratedFDeriv_le_of_bilinear`) with the
+exponents $`k p / a` and $`k p / (i - a)` bounds $`\|D^i (\Psi w_0)\|_{kp/i}` by the products
+$`\|D^a \Psi\|_{kp/a} \|D^{i - a} w_0\|_{kp/(i - a)}`. The first factor is bounded by the induction
+hypothesis and the second by the Gagliardo–Nirenberg inequality. With $`X'` and $`Y'` for $`\Psi`
+and $`A = \|w_0\|_{\infty}`, $`D = \|D^k w_0\|_p`, the product of the two bounds is
 
-`X' ^ (1 - a / k) Y' ^ (a / k) A ^ (1 - (i - a) / k) D ^ ((i - a) / k)`
-`  = (A X') ^ (1 - i / k) (A Y') ^ (a / k) (D X') ^ ((i - a) / k)`
-`  ≤ (A X') ^ (1 - i / k) (A Y' + D X') ^ (i / k)`,
+$`X'^{1 - a / k} Y'^{a / k} A^{1 - (i - a) / k} D^{(i - a) / k}`
+$`= (A X')^{1 - i / k} (A Y')^{a / k} (D X')^{(i - a) / k}`
+$`\le (A X')^{1 - i / k} (A Y' + D X')^{i / k}`,
 
-and `A X'` and `A Y' + D X'` are the quantities `X` and `Y` for `w₀, …, w_r`.
+and $`A X'` and $`A Y' + D X'` are the quantities $`X` and $`Y` for $`w_0, \ldots, w_r`.
 
-The induction changes the target space from `G` to `F₀ →L[ℝ] G`, which lies in a larger universe
-when the `Fₗ` do; the induction is therefore carried out with targets in the universe of
-`F₀ →L[ℝ] G`, and the theorems for an arbitrary target space follow through `ULift`.
+The induction changes the target space from $`G` to $`\mathcal{L}(F_0, G)`, which lies in a larger
+universe when the $`F_l` do; the induction is therefore carried out with targets in the universe of
+$`\mathcal{L}(F_0, G)`, and the theorems for an arbitrary target space follow through {name}`ULift`.
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow`: the multilinear
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow`: the multilinear
   Gagliardo–Nirenberg inequality.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le`: the multilinear Moser product estimate.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le`: the multilinear Moser product
+  estimate.
 
 ## References
 
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa (3) 13
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa (3) 13
   (1959), 115–162.
-* M. E. Taylor, *Partial Differential Equations III*, 2nd ed., Springer, 2011, Chapter 13, §3.
+* M. E. Taylor, _Partial Differential Equations III_, 2nd ed., Springer, 2011, Chapter 13, §3.
 -/
 
 public section
@@ -96,10 +103,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- One term of the Leibniz expansion of `Dⁱ (Ψ w₀)`: if the factor `L₁` from `Dᵃ Ψ` and the
-factor `L₂` from `D^{i - a} w₀` satisfy their Gagliardo–Nirenberg type bounds, then their product,
-with a coefficient `N ≤ 1` and a binomial factor `c`, is bounded by `(A X) ^ (1 - i / k)` times
-`(A Y + D X) ^ (i / k)`. -/
+/-- One term of the Leibniz expansion of $`D^i (\Psi w_0)`: if the factor {lean}`L₁` from
+$`D^a \Psi` and the factor {lean}`L₂` from $`D^{i - a} w_0` satisfy their Gagliardo–Nirenberg type
+bounds, then their product, with a coefficient $`N \le 1` and a binomial factor {lean}`c`, is
+bounded by $`(A X)^{1 - i / k}` times $`(A Y + D X)^{i / k}`. -/
 private theorem leibniz_term_le {k a i : ℕ} (hai : a ≤ i) (hik : i ≤ k)
     {N c L₁ L₂ C₀ C₁ β β' A D X Y : ℝ≥0∞} (hN : N ≤ 1) (hβ : β' ≤ β)
     (h₁ : L₁ ≤ C₀ * β' * X ^ (1 - (a : ℝ) / k) * Y ^ ((a : ℝ) / k))
@@ -117,8 +124,8 @@ private theorem leibniz_term_le {k a i : ℕ} (hai : a ≤ i) (hik : i ≤ k)
           (A ^ (1 - ((i - a : ℕ) : ℝ) / k) * D ^ (((i - a : ℕ) : ℝ) / k)))) := by ring
     _ ≤ _ := by gcongr c * C₀ * C₁ * (β * ?_)
 
-/-- Summing the bounds of the Leibniz terms of order `i ≤ k` against the constant obtained by
-summing the coefficients over all orders `j ≤ k`. -/
+/-- Summing the bounds of the Leibniz terms of order $`i \le k` against the constant obtained by
+summing the coefficients over all orders $`j \le k`. -/
 private theorem sum_range_le_sum_range_mul {i k : ℕ} (hik : i ≤ k) (c : ℕ → ℕ → ℝ≥0)
     {f : ℕ → ℝ≥0∞} {Z : ℝ≥0∞} (h : ∀ a ∈ Finset.range (i + 1), f a ≤ c i a * Z) :
     ∑ a ∈ Finset.range (i + 1), f a ≤
@@ -130,8 +137,9 @@ private theorem sum_range_le_sum_range_mul {i k : ℕ} (hik : i ≤ k) (c : ℕ 
     (f := fun j ↦ ∑ a ∈ Finset.range (j + 1), c j a) (fun _ _ ↦ zero_le)
     (Finset.mem_range.2 (Nat.lt_succ_of_le hik)))
 
-/-- The multilinear Gagliardo–Nirenberg bound with constant `C` for maps with arguments in the
-`F l` and target spaces in the universe `max u v`, with the exponent `(i / (k p))⁻¹` of `Dⁱ`. -/
+/-- The multilinear Gagliardo–Nirenberg bound with constant {lean}`C` for maps with arguments in the
+$`F(l)` and target spaces in the universe $`\max(u, v)`, with the exponent $`(i / (k p))^{-1}` of
+$`D^i`. -/
 private def MultilinearGNBound (μ : Measure E) (p : ℝ≥0∞) (k : ℕ) {r : ℕ} (F : Fin r → Type u)
     [∀ l, NormedAddCommGroup (F l)] [∀ l, NormedSpace ℝ (F l)] (C : ℝ≥0) : Prop :=
   ∀ (G : Type (max u v)) [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -143,8 +151,8 @@ private def MultilinearGNBound (μ : Measure E) (p : ℝ≥0∞) (k : ℕ) {r : 
           ∏ l' ∈ Finset.univ.erase l, eLpNorm (w l') ∞ μ) ^ ((i : ℝ) / k)
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] in
-/-- With no arguments, `B ()` is a constant function: its `L^∞` norm is at most `‖B‖` and its
-derivatives of positive order vanish. -/
+/-- With no arguments, $`B()` is a constant function: its $`L^{\infty}` norm is at most $`\|B\|` and
+its derivatives of positive order vanish. -/
 private theorem multilinearGNBound_zero (p : ℝ≥0∞) (k : ℕ) (F : Fin 0 → Type u)
     [∀ l, NormedAddCommGroup (F l)] [∀ l, NormedSpace ℝ (F l)] :
     MultilinearGNBound.{u, v} μ p k F 1 := by
@@ -164,10 +172,11 @@ private theorem multilinearGNBound_zero (p : ℝ≥0∞) (k : ℕ) (F : Fin 0 �
   · rw [iteratedFDeriv_const_of_ne hi0]
     exact (eLpNorm_zero (ε := ContinuousMultilinearMap ℝ (fun _ : Fin i ↦ E) G)).trans_le zero_le
 
-/-- The induction step: from the bound for the last `r` arguments to the bound for `r + 1`
-arguments. Write `B (w₀ x, …, w_r x) = Ψ x (w₀ x)` with `Ψ x = B' (w₁ x, …, w_r x)` for the
-flipped curried map `B'`, and bound the terms of the Leibniz expansion of `Dⁱ (Ψ w₀)` by the
-bound for `Ψ`, the Gagliardo–Nirenberg inequality for `w₀` and `leibniz_term_le`. -/
+/-- The induction step: from the bound for the last {lean}`r` arguments to the bound for $`r + 1`
+arguments. Write $`B(w_0(x), \ldots, w_r(x)) = \Psi(x)(w_0(x))` with
+$`\Psi(x) = B'(w_1(x), \ldots, w_r(x))` for the flipped curried map $`B'`, and bound the terms of
+the Leibniz expansion of $`D^i (\Psi w_0)` by the bound for $`\Psi`, the Gagliardo–Nirenberg
+inequality for $`w_0` and {name}`leibniz_term_le`. -/
 private theorem exists_multilinearGNBound_succ {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞) {k : ℕ}
     (hk : k ≠ 0) {r : ℕ} (F : Fin (r + 1) → Type u) [∀ l, NormedAddCommGroup (F l)]
     [∀ l, NormedSpace ℝ (F l)] {C₀ : ℝ≥0}
@@ -234,17 +243,18 @@ private theorem exists_multilinearGNBound {p : ℝ≥0∞} (hp : 1 < p) (hp' : p
 variable {r : ℕ} {F : Fin r → Type u} [∀ l, NormedAddCommGroup (F l)]
   [∀ l, NormedSpace ℝ (F l)] {G : Type v} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **The multilinear Gagliardo–Nirenberg inequality.** Let `1 < p < ∞`, `0 ≤ i ≤ k` with
-`k ≠ 0`, and let `q` be given by `1 / q = (i / k) (1 / p)`. There is a constant `C` such that for
-every continuous multilinear map `B` and all compactly supported `C^k` functions `wₗ` with values
-in real normed spaces,
+/-- *The multilinear Gagliardo–Nirenberg inequality.* Let $`1 < p < \infty`, $`0 \le i \le k` with
+$`k \ne 0`, and let {lean}`q` be given by $`1 / q = (i / k) (1 / p)`. There is a constant $`C` such
+that for every continuous multilinear map $`B` and all compactly supported $`C^k` functions $`w_l`
+with values in real normed spaces,
 
-`‖Dⁱ (B (w₀, …, w_{r-1}))‖_{L^q} ≤ C ‖B‖ X ^ (1 - i / k) Y ^ (i / k)`,
+$`\|D^i (B (w_0, \ldots, w_{r-1}))\|_{L^q} \le C \|B\| X^{1 - i / k} Y^{i / k}`,
 
-where `X = ∏ₗ ‖wₗ‖_{L^∞}` and `Y = ∑ₗ ‖D^k wₗ‖_{L^p} ∏_{l' ≠ l} ‖w_{l'}‖_{L^∞}`. For one
-argument it follows from the Gagliardo–Nirenberg inequality
-`TauCeti.exists_eLpNorm_iteratedFDeriv_le` for `w₀`, composed with `B`; for `i = k` it is the
-Moser estimate `TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le`. -/
+where $`X = \prod_l \|w_l\|_{L^\infty}` and
+$`Y = \sum_l \|D^k w_l\|_{L^p} \prod_{l' \ne l} \|w_{l'}\|_{L^\infty}`. For one argument it follows
+from the Gagliardo–Nirenberg inequality {name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le` for $`w_0`,
+composed with $`B`; for $`i = k` it is the Moser estimate
+{forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le`. -/
 theorem exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow {p q : ℝ≥0∞} (hp : 1 < p)
     (hp' : p ≠ ∞) {i k : ℕ} (hk : k ≠ 0) (hik : i ≤ k) (hq : (k : ℝ≥0∞) * q⁻¹ = i * p⁻¹) :
     ∃ C : ℝ≥0, ∀ (B : ContinuousMultilinearMap ℝ F G) (w : ∀ l, E → F l),
@@ -277,18 +287,18 @@ theorem exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow {p q : ℝ≥0∞} (hp
   rw [heq, hq', ← hB₁]
   exact hC (ULift.{u} G) B₁ w hw hc i hik
 
-/-- **The multilinear Moser product estimate.** For `1 < p < ∞` and every order `k`, there is a
-constant `C` such that for every continuous multilinear map `B` and all compactly supported `C^k`
-functions `wₗ` with values in real normed spaces,
+/-- *The multilinear Moser product estimate.* For $`1 < p < \infty` and every order {lean}`k`, there
+is a constant $`C` such that for every continuous multilinear map $`B` and all compactly supported
+$`C^k` functions $`w_l` with values in real normed spaces,
 
-`‖D^k (B (w₀, …, w_{r-1}))‖_{L^p} ≤ C ‖B‖ ∑ₗ ‖D^k wₗ‖_{L^p} ∏_{l' ≠ l} ‖w_{l'}‖_{L^∞}`.
+$`\|D^k (B(w_0, \ldots, w_{r-1}))\|_{L^p} \le C \|B\| \sum_l \|D^k w_l\|_{L^p} \prod_{l' \ne l} \|w_{l'}\|_{L^\infty}`.
 
-For two arguments it is the counterpart, for a continuous multilinear map on `Fin 2`, of the
-bilinear estimate `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`.
-For `k ≠ 0` the intermediate terms are controlled by the multilinear Gagliardo–Nirenberg
-inequality `TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow`; for `k = 0` the estimate
-is Hölder's inequality. The case `k = 0`, `r = 0` is excluded: the right side is then `0`, while
-the constant function `B ()` need not vanish. -/
+For two arguments it is the counterpart, for a continuous multilinear map on {lean}`Fin 2`, of the
+bilinear estimate {name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`. For $`k \ne 0` the
+intermediate terms are controlled by the multilinear Gagliardo–Nirenberg inequality
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_multilinear_le_rpow`; for $`k = 0` the estimate is
+Hölder's inequality. The case $`k = 0`, $`r = 0` is excluded: the right side is then $`0`, while the
+constant function $`B()` need not vanish. -/
 theorem exists_eLpNorm_iteratedFDeriv_multilinear_le {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞)
     {k : ℕ} (hrk : k ≠ 0 ∨ r ≠ 0) :
     ∃ C : ℝ≥0, ∀ (B : ContinuousMultilinearMap ℝ F G) (w : ∀ l, E → F l),

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Analysis.Sobolev.JetOperator
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of first-order operators from compact cut-offs
 
-Let `G` be an essentially bounded coefficient field and let `S` be a space of jets, a subspace of
-`Lᵖ(μ)`, such as the jets of a Sobolev space. Suppose that for every `ε > 0` the field can be cut
-off to a measurable set `s`, so that the operator of `s.indicator G` restricted to `S` is compact,
-while `‖G z‖ ≤ ε` off `s`. Then the operator of `G` restricted to `S` is compact
-(`TauCeti.isCompactOperator_jetOperator_comp_subtypeL_of_indicator`): it is within `ε` of the
-compact operator of the cut-off field, and compact operators are closed in the operator norm.
+Let $`G` be an essentially bounded coefficient field and let $`S` be a space of jets, a subspace of
+$`L^p(\mu)`, such as the jets of a Sobolev space. Suppose that for every $`\varepsilon > 0` the
+field can be cut off to a measurable set $`s`, so that the operator of $`\mathbf{1}_s G` restricted
+to $`S` is compact, while $`\|G z\| \le \varepsilon` off $`s`. Then the operator of $`G` restricted
+to $`S` is compact ({forward}`TauCeti.isCompactOperator_jetOperator_comp_subtypeL_of_indicator`): it
+is within $`\varepsilon` of the compact operator of the cut-off field, and compact operators are
+closed in the operator norm.
 
 This is the common step behind the compactness of zeroth-order operators whose coefficients vanish
 at infinity, where the cut-off operators are compact by Rellich's theorem: on the cylinder
-(`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`) and on an
-open set with a conformal weight
-(`TauCeti.ConformalSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`).
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.Parametrix")}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`)
+and on an open set with a conformal weight
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.Compact")}`TauCeti.ConformalSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`).
 
 ## Main results
 
-* `TauCeti.isCompactOperator_jetOperator_comp_subtypeL_of_indicator`: a first-order operator is
-  compact on a space of jets if it is approximated by compact operators of cut-offs of its field.
+* {forward}`TauCeti.isCompactOperator_jetOperator_comp_subtypeL_of_indicator`: a first-order
+  operator is compact on a space of jets if it is approximated by compact operators of cut-offs of
+  its field.
 -/
 
 public section
@@ -42,11 +47,12 @@ namespace TauCeti
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
   [NormedSpace ℝ W] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **First-order operators approximated by compact cut-offs are compact.** Let `G` be an
-essentially bounded coefficient field and `S` a space of jets in `Lᵖ(μ)`. If for every `ε > 0`
-there is a measurable set `s` such that the operator of `s.indicator G` restricted to `S` is
-compact and `‖G z‖ ≤ ε` almost everywhere off `s`, then the operator of `G` restricted to `S`,
-`(jetOperator p μ G).comp S.subtypeL`, is compact. -/
+/-- *First-order operators approximated by compact cut-offs are compact.* Let {lean}`G` be an
+essentially bounded coefficient field and {lean}`S` a space of jets in $`L^p(\mu)`. If for every
+$`\varepsilon > 0` there is a measurable set $`s` such that the operator of $`\mathbf{1}_s G`
+restricted to {lean}`S` is compact and $`\|G z\| \le \varepsilon` almost everywhere off $`s`, then
+the operator of {lean}`G` restricted to {lean}`S`, {lean}`(jetOperator p μ G).comp S.subtypeL`, is
+compact. -/
 theorem isCompactOperator_jetOperator_comp_subtypeL_of_indicator [CompleteSpace W]
     {μ : Measure (ℝ × ℝ)} {S : Submodule ℝ (Lp (V × V × V) p μ)}
     {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ μ)

@@ -12,35 +12,43 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Topology.Order.ProjIcc
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy space of a Gelfand triple
 
-For a continuous linear map `ι : V →L[ℝ] H` into a real inner-product space, `EvolutionSpace ι a b`
-is the space of `u ∈ L²(a,b;V)` whose image under `ι.gelfandDual ∘ ι` has weak time derivative
-in `L²(a,b;V*)`. It carries the Euclidean graph norm and is Banach when `V` is Banach.
-The derivative is uniquely determined by the value field; extensionality needs no injectivity
-or dense-range hypothesis on `ι`.
+For a real continuous linear map ({name}`ContinuousLinearMap`) $`\iota : V \to H` into a real
+inner-product space,
+{forward}`TauCeti.EvolutionSpace` applied to ι, $`a` and $`b` is the space of $`u \in L^2(a,b;V)`
+whose image under {name}`ContinuousLinearMap.gelfandDual` of ι composed with ι has weak time
+derivative in $`L^2(a,b;V^*)`. It carries the Euclidean graph norm and is Banach when $`V` is
+Banach. The derivative is uniquely determined by the value field; extensionality needs no
+injectivity or dense-range hypothesis on $`\iota`.
 
-When `a < b` and `H` is complete, `EvolutionSpace.toContinuousMap` is the bounded linear map
-assigning the unique continuous representative in `C([a,b];H)`. Its evaluations give bounded
-time traces, including both endpoints, and it is injective when `ι` is injective. This is the
-space in which energy solutions of parabolic equations have a meaningful initial value.
+When $`a < b` and $`H` is complete,
+{forward (full := TauCeti.EvolutionSpace.toContinuousMap)}`EvolutionSpace.toContinuousMap` is the
+bounded linear map assigning the unique continuous representative in $`C([a,b];H)`. Its evaluations
+give bounded time traces, including both endpoints, and it is injective when $`\iota` is injective.
+This is the space in which energy solutions of parabolic equations have a meaningful initial value.
 The energy identity is stated for the canonical representative.
 
-The time-trace map has operator norm at most `√(1 + ‖ι‖² / (b - a))`
-(`TauCeti.EvolutionSpace.opNorm_toContinuousMap_le`). A lower bound `‖ι‖ / √(b - a)`,
-witnessed by functions constant in time, is in `TauCeti.Analysis.Sobolev.EvolutionSpace.SmulConst`.
+The time-trace map has operator norm at most $`\sqrt{1 + \|\iota\|^2 / (b - a)}`
+({forward}`TauCeti.EvolutionSpace.opNorm_toContinuousMap_le`). A lower bound
+$`\|\iota\| / \sqrt{b - a}`, witnessed by functions constant in time, is in
+{module -checked}`TauCeti.Analysis.Sobolev.EvolutionSpace.SmulConst`.
 
-The construction reuses `WeakDerivStep` for the closed graph and
-`HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual` for the continuous representative.
-Time derivatives are identified with linear maps from `ℝ` using Mathlib's
-`ContinuousLinearMap.toSpanSingletonLIE`.
+The construction reuses {name (full := TauCeti.WeakDerivStep)}`WeakDerivStep` for the closed graph
+and
+{name (full := TauCeti.HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual)}`HasWeakLineDerivOn.exists_continuousOn_ae_eq_of_gelfandDual`
+for the continuous representative. Time derivatives are identified with linear maps from
+$`\mathbb{R}` using Mathlib's {name}`ContinuousLinearMap.toSpanSingletonLIE`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, second edition, §5.9.2, Theorem 3.
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, second edition, §5.9.2, Theorem 3.
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -57,7 +65,7 @@ universe u v
 variable {V : Type u} {H : Type v} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The map from `L²(a,b;V)` to dual-valued fields through the pivot space. -/
+/-- The map from $`L^2(a,b;V)` to dual-valued fields through the pivot space. -/
 def _root_.ContinuousLinearMap.evolutionBaseL (ι : V →L[ℝ] H) (a b : ℝ) :
     Lp V 2 (volume.restrict (Ioo a b)) →L[ℝ]
       Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b)) :=
@@ -73,8 +81,8 @@ theorem _root_.ContinuousLinearMap.evolutionBaseL_apply_ae (ι : V →L[ℝ] H) 
 
 open ContinuousLinearMap (evolutionBaseL_apply_ae)
 
-/-- The energy space `L²(a,b;V) ∩ H¹(a,b;V*)`, with the Euclidean graph norm. The derivative
-is recorded as an `ℝ →L[ℝ] V*` field, canonically equivalent to a `V*` field. -/
+/-- The energy space $`L^2(a,b;V) \cap H^1(a,b;V^*)`, with the Euclidean graph norm. The derivative
+is recorded as an {lean}`ℝ →L[ℝ] StrongDual ℝ V` field, canonically equivalent to a $`V^*` field. -/
 abbrev EvolutionSpace (ι : V →L[ℝ] H) (a b : ℝ) :=
   WeakDerivStep volume ⟨Ioo a b, isOpen_Ioo⟩ 2 (evolutionBaseL ι a b)
 
@@ -82,7 +90,7 @@ namespace EvolutionSpace
 
 variable {ι : V →L[ℝ] H} {a b : ℝ}
 
-/-- The continuous projection to the `L²(a,b;V)` value field. -/
+/-- The continuous projection to the $`L^2(a,b;V)` value field. -/
 def valueL : EvolutionSpace ι a b →L[ℝ] Lp V 2 (volume.restrict (Ioo a b)) :=
   WeakDerivStep.prevL (mu := volume) (Omega := ⟨Ioo a b, isOpen_Ioo⟩)
     (evolutionBaseL ι a b)
@@ -95,10 +103,10 @@ def timeDerivL : EvolutionSpace ι a b →L[ℝ]
     (WeakDerivStep.weakFDerivL (mu := volume) (Omega := ⟨Ioo a b, isOpen_Ioo⟩)
       (evolutionBaseL ι a b))
 
-/-- The `L²(a,b;V)` value field. -/
+/-- The $`L^2(a,b;V)` value field. -/
 def value (u : EvolutionSpace ι a b) : Lp V 2 (volume.restrict (Ioo a b)) := valueL u
 
-/-- The `L²(a,b;V*)` weak time derivative. -/
+/-- The $`L^2(a,b;V^*)` weak time derivative. -/
 def timeDeriv (u : EvolutionSpace ι a b) :
     Lp (StrongDual ℝ V) 2 (volume.restrict (Ioo a b)) := timeDerivL u
 
@@ -173,7 +181,7 @@ private theorem timeDeriv_apply_ae (u : EvolutionSpace ι a b) :
       (WeakDerivStep.weakFDeriv (mu := volume) (Omega := ⟨Ioo a b, isOpen_Ioo⟩)
         (evolutionBaseL ι a b) u)
 
-/-- The recorded derivative is the weak derivative of the value viewed in `V*`. -/
+/-- The recorded derivative is the weak derivative of the value viewed in $`V^*`. -/
 theorem hasWeakLineDerivOn (u : EvolutionSpace ι a b) :
     HasWeakLineDerivOn volume ⟨Ioo a b, isOpen_Ioo⟩
       (fun t ↦ ι.gelfandDual (ι (value u t))) (timeDeriv u) 1 := by
@@ -221,7 +229,7 @@ private theorem norm_timeDeriv_eq (u : EvolutionSpace ι a b) :
   rw [ContinuousLinearMap.compLpL_apply, ContinuousLinearMap.norm_apply_one_compLp]
 
 /-- Convergence in the energy space is equivalent to convergence of the value and the
-dual-valued weak time derivative in their respective `L²` spaces. -/
+dual-valued weak time derivative in their respective $`L^2` spaces. -/
 theorem tendsto_iff_value_timeDeriv {I : Type*} {l : Filter I}
     {v : I → EvolutionSpace ι a b} {u : EvolutionSpace ι a b} :
     Tendsto v l (𝓝 u) ↔
@@ -234,23 +242,23 @@ theorem tendsto_iff_value_timeDeriv {I : Type*} {l : Filter I}
   conv_rhs => rw [tendsto_iff_norm_sub_tendsto_zero]
   simp only [← timeDeriv_sub, norm_timeDeriv_eq, ← WeakDerivStep.weakFDerivL_apply, map_sub]
 
-/-- The squared energy norm is the sum of the squared value and time-derivative `L²` norms. -/
+/-- The squared energy norm is the sum of the squared value and time-derivative $`L^2` norms. -/
 theorem norm_sq_eq_norm_value_sq_add_norm_timeDeriv_sq (u : EvolutionSpace ι a b) :
     ‖u‖ ^ 2 = ‖value u‖ ^ 2 + ‖timeDeriv u‖ ^ 2 := by
   rw [value_eq_prev, norm_timeDeriv_eq]
   exact WeakDerivStep.norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq _ u
 
-/-- The graph norm controls the `L²(a,b;V)` norm. -/
+/-- The graph norm controls the $`L^2(a,b;V)` norm. -/
 theorem norm_value_le (u : EvolutionSpace ι a b) : ‖value u‖ ≤ ‖u‖ := by
   rw [value_eq_prev]
   exact WeakDerivStep.norm_prev_le _ u
 
-/-- The graph norm controls the `L²(a,b;V*)` time-derivative norm. -/
+/-- The graph norm controls the $`L^2(a,b;V^*)` time-derivative norm. -/
 theorem norm_timeDeriv_le (u : EvolutionSpace ι a b) : ‖timeDeriv u‖ ≤ ‖u‖ := by
   rw [norm_timeDeriv_eq]
   exact WeakDerivStep.norm_weakFDeriv_le _ u
 
-/-- The graph norm is at most the sum of the `L²(a,b;V)` and `L²(a,b;V*)` norms. -/
+/-- The graph norm is at most the sum of the $`L^2(a,b;V)` and $`L^2(a,b;V^*)` norms. -/
 theorem norm_le_norm_value_add_norm_timeDeriv (u : EvolutionSpace ι a b) :
     ‖u‖ ≤ ‖value u‖ + ‖timeDeriv u‖ := by
   rw [value_eq_prev, norm_timeDeriv_eq]
@@ -329,7 +337,7 @@ private theorem representativeₗ_closedGraph (hab : a < b)
       (hw.comp hmono.tendsto_atTop)
   exact tendsto_nhds_unique ((ι.continuous.tendsto _).comp ht |>.congr hrt) heval
 
-/-- The bounded linear time-trace map into `C([a,b];H)`, assigning the unique continuous pivot
+/-- The bounded linear time-trace map into $`C([a,b];H)`, assigning the unique continuous pivot
 representative. Both endpoint evaluations are therefore bounded linear maps. -/
 def toContinuousMap (hab : a < b) : EvolutionSpace ι a b →L[ℝ] C(Icc a b, H) :=
   .ofSeqClosedGraph (g := representativeₗ hab) (representativeₗ_closedGraph hab)
@@ -375,9 +383,10 @@ theorem norm_sq_sub_norm_sq_eq_integral (hab : a < b) (u : EvolutionSpace ι a b
       ((toContinuousMap hab u).continuous.comp continuous_projIcc).continuousOn
       (value_ae_eq_toContinuousMap hab u) s.property t.property
 
-/-- **The `C([a, b]; H)` bound at each time.** The continuous representative of an element `u` of
-the energy space satisfies `‖u(t)‖² ≤ (1 + ‖ι‖² / (b - a)) ‖u‖²_{L²(a,b;V)} + ‖u'‖²_{L²(a,b;V*)}`
-at every `t ∈ [a, b]`. -/
+/-- *The $`C([a, b]; H)` bound at each time.* The continuous representative of an element {lean}`u`
+of the energy space satisfies
+$`\|u(t)\|^2 \le (1 + \|\iota\|^2 / (b - a)) \|u\|^2_{L^2(a,b;V)} + \|u'\|^2_{L^2(a,b;V^*)}` at
+every $`t \in [a, b]`. -/
 theorem norm_toContinuousMap_apply_sq_le (hab : a < b) (u : EvolutionSpace ι a b)
     (t : Icc a b) :
     ‖toContinuousMap hab u t‖ ^ 2 ≤
@@ -415,9 +424,9 @@ theorem norm_toContinuousMap_apply_sq_le (hab : a < b) (u : EvolutionSpace ι a 
       norm_nonneg (value u s)]
   linarith
 
-/-- **The Lions–Magenes embedding with an explicit constant.** The continuous representative of an
-element `u` of the energy space `L²(a, b; V) ∩ H¹(a, b; V*)` satisfies
-`sup_{t ∈ [a, b]} ‖u(t)‖ ≤ √(1 + ‖ι‖² / (b - a)) ‖u‖`. -/
+/-- *The Lions–Magenes embedding with an explicit constant.* The continuous representative of an
+element {lean}`u` of the energy space $`L^2(a, b; V) \cap H^1(a, b; V^*)` satisfies
+$`\sup_{t \in [a, b]} \|u(t)\| \le \sqrt{1 + \|\iota\|^2 / (b - a)}\, \|u\|`. -/
 theorem norm_toContinuousMap_le (hab : a < b) (u : EvolutionSpace ι a b) :
     ‖toContinuousMap hab u‖ ≤ √(1 + ‖ι‖ ^ 2 / (b - a)) * ‖u‖ := by
   have hC : 1 ≤ 1 + ‖ι‖ ^ 2 / (b - a) :=
@@ -429,11 +438,11 @@ theorem norm_toContinuousMap_le (hab : a < b) (u : EvolutionSpace ι a b) :
   gcongr
   exact le_mul_of_one_le_left (sq_nonneg _) hC
 
-/-- **The norm of the time-trace map.** The map `L²(a, b; V) ∩ H¹(a, b; V*) → C([a, b]; H)` has
-operator norm at most `√(1 + ‖ι‖² / (b - a))`. The dependence on `b - a` cannot be removed: the
-norm is at least `‖ι‖ / √(b - a)`
-(`TauCeti.EvolutionSpace.opNorm_le_sqrt_mul_opNorm_toContinuousMap`, in
-`TauCeti.Analysis.Sobolev.EvolutionSpace.SmulConst`). -/
+/-- *The norm of the time-trace map.* The map $`L^2(a, b; V) \cap H^1(a, b; V^*) \to C([a, b]; H)`
+has operator norm at most $`\sqrt{1 + \|\iota\|^2 / (b - a)}`. The dependence on $`b - a` cannot be
+removed: the norm is at least $`\|\iota\| / \sqrt{b - a}`
+({name (scope := "TauCeti.Analysis.Sobolev.EvolutionSpace.SmulConst")}`TauCeti.EvolutionSpace.opNorm_le_sqrt_mul_opNorm_toContinuousMap`,
+in {module -checked}`TauCeti.Analysis.Sobolev.EvolutionSpace.SmulConst`). -/
 theorem opNorm_toContinuousMap_le (hab : a < b) :
     ‖toContinuousMap (ι := ι) hab‖ ≤ √(1 + ‖ι‖ ^ 2 / (b - a)) :=
   ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _) (norm_toContinuousMap_le hab)

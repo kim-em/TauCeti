@@ -15,67 +15,76 @@ import TauCeti.Analysis.Sobolev.ShellCutoff
 import TauCeti.Analysis.Sobolev.W1p.Exponent
 import TauCeti.Analysis.Sobolev.WeakDeriv.Connected
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The range of the Sobolev embedding of `D^{1,p}_0(E)`
+# The range of the Sobolev embedding of $`D^{1,p}_0(E)`
 
-On the whole space `E`, of dimension `n`, take `1 ≤ p` and the Sobolev conjugate
-`1/p⋆ + 1/n = 1/p` with `p⋆ ≠ ∞`. The Sobolev embedding `TauCeti.D1p0.sobolevEmbeddingL` sends
-`D^{1,p}_0(E)` injectively into `L^{p⋆}(E)`, and each element is the weak gradient of its image.
-This file proves the converse: the image is exactly
+On the whole space $`E`, of dimension $`n`, take $`1 \le p` and the Sobolev conjugate
+$`1/p^\star + 1/n = 1/p` with $`p^\star \ne \infty`. The Sobolev embedding
+{name}`TauCeti.D1p0.sobolevEmbeddingL` sends $`D^{1,p}_0(E)` injectively into $`L^{p^\star}(E)`, and
+each element is the weak gradient of its image. This file proves the converse: the image is exactly
 
-`{u ∈ L^{p⋆}(E) : ∇u ∈ Lᵖ(E)}`,
+$`\{u \in L^{p^\star}(E) : \nabla u \in L^p(E)\}`,
 
-the functions in `L^{p⋆}` whose weak gradient is an `Lᵖ` field. Equivalently, `D^{1,p}_0(E)`, the
-closure of the gradients of test functions, consists of the `Lᵖ` gradient fields of `L^{p⋆}`
-functions. For `n = 4`, `p = 2`, `p⋆ = 4` this identifies the homogeneous Sobolev space
-`\dot H^1(ℝ⁴) = {u ∈ L⁴ : ∇u ∈ L²}` with `D^{1,2}_0(ℝ⁴)`, the completion of the test functions
-for the norm `‖∇u‖₂`; so `\dot H^1(ℝ⁴)` inherits its Hilbert space structure, and the test
-functions are dense in it.
+the functions in $`L^{p^\star}` whose weak gradient is an $`L^p` field. Equivalently,
+$`D^{1,p}_0(E)`, the closure of the gradients of test functions, consists of the $`L^p` gradient
+fields of $`L^{p^\star}` functions. For $`n = 4`, $`p = 2`, $`p^\star = 4` this identifies the
+homogeneous Sobolev space $`\dot H^1(\mathbb{R}^4) = \{u \in L^4 : \nabla u \in L^2\}` with
+$`D^{1,2}_0(\mathbb{R}^4)`, the completion of the test functions for the norm $`\|\nabla u\|_2`; so
+$`\dot H^1(\mathbb{R}^4)` inherits its Hilbert space structure, and the test functions are dense in
+it.
 
 ## The argument
 
-Given `u ∈ L^{p⋆}` with `∇u ∈ Lᵖ`, cut it off by `χ_R(x) = χ(x / R)`, with `χ` equal to one on the
-unit ball and zero off the ball of radius `2`. The truncation `χ_R u` is compactly supported, so it
-lies in `W^{1,p}(E)`, whose elements are already known to come from `D^{1,p}_0(E)`
-(`TauCeti.W1p.exists_sobolevEmbeddingL_ae_eq_top`). Its gradient is `χ_R ∇u + u ∇χ_R`. The first
-term converges to `∇u` by dominated convergence. The second is the critical one: `∇χ_R` has size
-`1 / R` on the shell `R ≤ |x| ≤ 2R`, of measure `≍ Rⁿ`, so Hölder's inequality with
-`1/p = 1/p⋆ + 1/n` gives the scale-invariant bound
+Given $`u \in L^{p^\star}` with $`\nabla u \in L^p`, cut it off by $`\chi_R(x) = \chi(x / R)`, with
+$`\chi` equal to one on the unit ball and zero off the ball of radius $`2`. The truncation
+$`\chi_R u` is compactly supported, so it lies in $`W^{1,p}(E)`, whose elements are already known to
+come from $`D^{1,p}_0(E)` ({name}`TauCeti.W1p.exists_sobolevEmbeddingL_ae_eq_top`). Its gradient is
+$`\chi_R \nabla u + u \nabla\chi_R`. The first term converges to $`\nabla u` by dominated
+convergence. The second is the critical one: $`\nabla\chi_R` has size $`1 / R` on the shell
+$`R \le |x| \le 2R`, of measure $`\asymp R^n`, so Hölder's inequality with $`1/p = 1/p^\star + 1/n`
+gives the scale-invariant bound
 
-`‖u ∇χ_R‖_p ≲ ‖u‖_{L^{p⋆}(|x| ≥ R)} → 0`
+$`\|u \nabla\chi_R\|_p \lesssim \|u\|_{L^{p^\star}(|x| \ge R)} \to 0`
 
-(`TauCeti.eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball`, in
-`TauCeti.Analysis.Sobolev.ShellCutoff`, which also proves the resulting convergence as
-`TauCeti.tendsto_eLpNorm_smul_add_smul_gradient_sub`). Hence `∇u` is an `Lᵖ` limit
-of elements of the closed space `D^{1,p}_0(E)`. The image of that limit under the Sobolev
-embedding has the same weak gradient as `u`, so the two differ by a constant, and the only
-constant in `L^{p⋆}` of the infinite measure is zero.
+({name}`TauCeti.eLpNorm_smul_gradient_le_mul_eLpNorm_restrict_compl_ball`, in
+{module}`TauCeti.Analysis.Sobolev.ShellCutoff`, which also proves the resulting convergence as
+{name}`TauCeti.tendsto_eLpNorm_smul_add_smul_gradient_sub`). Hence $`\nabla u` is an $`L^p` limit
+of elements of the closed space $`D^{1,p}_0(E)`. The image of that limit under the Sobolev
+embedding has the same weak gradient as $`u`, so the two differ by a constant, and the only
+constant in $`L^{p^\star}` of the infinite measure is zero.
 
-For `1 < p < ∞` and Lebesgue measure, that `Lᵖ` weak gradients lie in `D^{1,p}_0(E)` also follows
-from the Leray projection (`TauCeti.HasWeakFDerivOn.lerayProjectionLp_eq_zero` and
-`TauCeti.ker_lerayProjectionLp_le_comap_d1p0Submodule`), through the Calderón–Zygmund theorem. The
-cutoff argument here is elementary, and covers `p = 1` and every additive Haar measure.
+For $`1 < p < \infty` and Lebesgue measure, that $`L^p` weak gradients lie in $`D^{1,p}_0(E)` also
+follows from the Leray projection
+({name (scope := "TauCeti.Analysis.PDE.Incompressible.LerayProjection.Lp")}`TauCeti.HasWeakFDerivOn.lerayProjectionLp_eq_zero`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.D1p0.LerayProjection")}`TauCeti.ker_lerayProjectionLp_le_comap_d1p0Submodule`),
+through the Calderón–Zygmund theorem. The cutoff argument here is elementary, and covers $`p = 1`
+and every additive Haar measure.
 
 ## Main results
 
-* `TauCeti.D1p0.exists_sobolevEmbeddingL_ae_eq_smul`: the truncation `χ u` of such a `u` by a
-  smooth compactly supported `χ` is the image of an element of `D^{1,p}_0(E)` recording the
-  gradient `χ ∇u + u ∇χ`.
-* `TauCeti.D1p0.exists_sobolevEmbeddingL_ae_eq_of_hasWeakFDerivOn`: a function in `L^{p⋆}(E)` with
-  a weak gradient in `Lᵖ(E)` is the image of an element of `D^{1,p}_0(E)` recording that gradient.
-* `TauCeti.D1p0.mem_range_sobolevEmbeddingL_iff`: the range of the Sobolev embedding is the set of
-  `L^{p⋆}` functions with an `Lᵖ` weak gradient.
-* `TauCeti.mem_d1p0Submodule_top_iff`: an `Lᵖ` field lies in `D^{1,p}_0(E)` exactly when it is the
-  weak gradient of an `L^{p⋆}` function.
-* `TauCeti.D1p0.sobolevEmbeddingTopL`: the Sobolev embedding read in `L^{p⋆}(E)` for `mu` itself
-  rather than for its restriction to the whole space, with its bound, injectivity and range
-  (`TauCeti.D1p0.mem_range_sobolevEmbeddingTopL_iff`).
+* {forward}`TauCeti.D1p0.exists_sobolevEmbeddingL_ae_eq_smul`: the truncation $`\chi u` of such a
+  $`u` by a smooth compactly supported $`\chi` is the image of an element of $`D^{1,p}_0(E)`
+  recording the gradient $`\chi \nabla u + u \nabla\chi`.
+* {forward}`TauCeti.D1p0.exists_sobolevEmbeddingL_ae_eq_of_hasWeakFDerivOn`: a function in
+  $`L^{p^\star}(E)` with a weak gradient in $`L^p(E)` is the image of an element of $`D^{1,p}_0(E)`
+  recording that gradient.
+* {forward}`TauCeti.D1p0.mem_range_sobolevEmbeddingL_iff`: the range of the Sobolev embedding is the
+  set of $`L^{p^\star}` functions with an $`L^p` weak gradient.
+* {forward}`TauCeti.mem_d1p0Submodule_top_iff`: an $`L^p` field lies in $`D^{1,p}_0(E)` exactly when
+  it is the weak gradient of an $`L^{p^\star}` function.
+* {forward}`TauCeti.D1p0.sobolevEmbeddingTopL`: the Sobolev embedding read in $`L^{p^\star}(E)` for
+  $`\mu` itself rather than for its restriction to the whole space, with its bound, injectivity and
+  range ({forward}`TauCeti.D1p0.mem_range_sobolevEmbeddingTopL_iff`).
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
-  Sections 8.2 and 8.3, for the space `D¹(ℝⁿ)` of functions vanishing at infinity with
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
+  Sections 8.2 and 8.3, for the space $`D^1(\mathbb{R}^n)` of functions vanishing at infinity with
   square-integrable gradient, approximated by cutting off and mollifying.
 -/
 
@@ -94,10 +103,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 
 variable [Fact (1 ≤ p)]
 
-/-- **Smooth truncations come from `D^{1,p}_0(E)`.** On the whole space, for `1 ≤ p` and the
-Sobolev conjugate `1/p⋆ + 1/n = 1/p` with `p⋆ ≠ ∞`, let `f ∈ L^{p⋆}(E)` have weak gradient
-`g ∈ Lᵖ(E)`, and let `χ` be smooth with compact support. Then `χ f` is the image under the Sobolev
-embedding of an element of `D^{1,p}_0(E)` whose recorded gradient is `χ g + f ∇χ`. -/
+/-- *Smooth truncations come from $`D^{1,p}_0(E)`.* On the whole space, for $`1 \le p` and the
+Sobolev conjugate $`1/p^\star + 1/n = 1/p` with $`p^\star \ne \infty`, let $`f \in L^{p^\star}(E)`
+have weak gradient $`g \in L^p(E)`, and let {lean}`χ` be smooth with compact support. Then $`\chi f`
+is the image under the Sobolev embedding of an element of $`D^{1,p}_0(E)` whose recorded gradient is
+$`\chi g + f \nabla\chi`. -/
 theorem D1p0.exists_sobolevEmbeddingL_ae_eq_smul (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) {f : E → ℝ} {g : E → E}
     (hf : MemLp f pstar mu) (hg : MemLp g p mu)
@@ -135,10 +145,11 @@ theorem D1p0.exists_sobolevEmbeddingL_ae_eq_smul (hpstar : pstar ≠ ∞)
   exact ⟨v, (hvv.trans hwv).filter_mono Measure.ae_le_ae_restrict_coe_opens_top,
     hvg ▸ hwg.filter_mono Measure.ae_le_ae_restrict_coe_opens_top⟩
 
-/-- **Functions in `L^{p⋆}` with `Lᵖ` weak gradient come from `D^{1,p}_0(E)`.** On the whole space,
-for `1 ≤ p` and the Sobolev conjugate `1/p⋆ + 1/n = 1/p` with `p⋆ ≠ ∞`, a function `f ∈ L^{p⋆}(E)`
-whose weak gradient `g` lies in `Lᵖ(E)` is the image under the Sobolev embedding of an element of
-`D^{1,p}_0(E)` whose recorded gradient is `g`. -/
+/-- *Functions in $`L^{p^\star}` with $`L^p` weak gradient come from $`D^{1,p}_0(E)`.* On the whole
+space, for $`1 \le p` and the Sobolev conjugate $`1/p^\star + 1/n = 1/p` with $`p^\star \ne \infty`,
+a function $`f \in L^{p^\star}(E)` whose weak gradient {lean}`g` lies in $`L^p(E)` is the image
+under the Sobolev embedding of an element of $`D^{1,p}_0(E)` whose recorded gradient is {lean}`g`.
+-/
 theorem D1p0.exists_sobolevEmbeddingL_ae_eq_of_hasWeakFDerivOn (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) {f : E → ℝ} {g : E → E}
     (hf : MemLp f pstar mu) (hg : MemLp g p mu)
@@ -195,9 +206,10 @@ theorem D1p0.exists_sobolevEmbeddingL_ae_eq_of_hasWeakFDerivOn (hpstar : pstar �
   filter_upwards [hc.filter_mono (Measure.ae_le_ae_restrict_coe_opens_top)] with x hx
   exact sub_eq_zero.1 hx
 
-/-- **The range of the Sobolev embedding of `D^{1,p}_0(E)`.** On the whole space, for `1 ≤ p`
-and the Sobolev conjugate `1/p⋆ + 1/n = 1/p` with `p⋆ ≠ ∞`, a function in `L^{p⋆}(E)` lies in the
-range of the Sobolev embedding exactly when its weak gradient exists and lies in `Lᵖ(E)`. -/
+/-- *The range of the Sobolev embedding of $`D^{1,p}_0(E)`.* On the whole space, for $`1 \le p` and
+the Sobolev conjugate $`1/p^\star + 1/n = 1/p` with $`p^\star \ne \infty`, a function in
+$`L^{p^\star}(E)` lies in the range of the Sobolev embedding exactly when its weak gradient exists
+and lies in $`L^p(E)`. -/
 theorem D1p0.mem_range_sobolevEmbeddingL_iff (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (f : Lp ℝ pstar (mu.restrict ((⊤ : Opens E) : Set E))) :
@@ -215,10 +227,10 @@ theorem D1p0.mem_range_sobolevEmbeddingL_iff (hpstar : pstar ≠ ∞)
       ((Lp.memLp f).mono_measure hrestr.ge) hg hfg
     exact ⟨u, Lp.ext (hu.filter_mono (ae_mono Measure.restrict_le_self))⟩
 
-/-- **`D^{1,p}_0(E)` consists of the `Lᵖ` weak gradients of `L^{p⋆}` functions.** On the whole
-space, for `1 ≤ p` and the Sobolev conjugate `1/p⋆ + 1/n = 1/p` with `p⋆ ≠ ∞`, an `Lᵖ` vector field
-lies in the closure of the gradients of test functions exactly when it is the weak gradient of a
-function in `L^{p⋆}(E)`. -/
+/-- *$`D^{1,p}_0(E)` consists of the $`L^p` weak gradients of $`L^{p^\star}` functions.* On the
+whole space, for $`1 \le p` and the Sobolev conjugate $`1/p^\star + 1/n = 1/p` with
+$`p^\star \ne \infty`, an $`L^p` vector field lies in the closure of the gradients of test functions
+exactly when it is the weak gradient of a function in $`L^{p^\star}(E)`. -/
 theorem mem_d1p0Submodule_top_iff (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (g : Lp E p (mu.restrict ((⊤ : Opens E) : Set E))) :
@@ -237,12 +249,14 @@ theorem mem_d1p0Submodule_top_iff (hpstar : pstar ≠ ∞)
       Lp.ext (hu.filter_mono (ae_mono Measure.restrict_le_self))
     exact hug ▸ u.property
 
-/-! ### The embedding into `L^{p⋆}(E)` for the unrestricted measure -/
+/-! ### The embedding into $`L^{p^\star}(E)` for the unrestricted measure -/
 
-/-- **The Sobolev embedding `D^{1,p}_0(E) → L^{p⋆}(E)` for the unrestricted measure**: the
-Sobolev embedding `TauCeti.D1p0.sobolevEmbeddingL`, which lands in `L^{p⋆}` for the restriction
-`mu.restrict ⊤`, read in `L^{p⋆}` for `mu` itself. The two have the same representatives
-(`TauCeti.D1p0.coeFn_sobolevEmbeddingTopL`), so this only changes the type of the target. -/
+/-- *The Sobolev embedding $`D^{1,p}_0(E) \to L^{p^\star}(E)` for the unrestricted measure*: the
+Sobolev embedding {name}`TauCeti.D1p0.sobolevEmbeddingL`, which lands in $`L^{p^\star}` for the
+restriction {lean}`mu.restrict ⊤`, read in $`L^{p^\star}` for {lean}`mu` itself. The two have the
+same representatives ({forward}`TauCeti.D1p0.coeFn_sobolevEmbeddingTopL`), so this only changes the
+type of the target.
+-/
 def D1p0.sobolevEmbeddingTopL (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
     D1p0 mu ⊤ p →L[ℝ] Lp ℝ pstar mu :=
@@ -250,39 +264,39 @@ def D1p0.sobolevEmbeddingTopL (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)�
   (castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top mu)).toLinearIsometry.toContinuousLinearMap
     |>.comp (D1p0.sobolevEmbeddingL hexp)
 
-/-- `TauCeti.D1p0.sobolevEmbeddingTopL` and `TauCeti.D1p0.sobolevEmbeddingL` have the same
-representatives. -/
+/-- {name}`TauCeti.D1p0.sobolevEmbeddingTopL` and {name}`TauCeti.D1p0.sobolevEmbeddingL` have the
+same representatives. -/
 theorem D1p0.coeFn_sobolevEmbeddingTopL (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (u : D1p0 mu ⊤ p) :
     ⇑(D1p0.sobolevEmbeddingTopL hexp u) = ⇑(D1p0.sobolevEmbeddingL hexp u) := by
   let _ := Fact.mk (one_le_of_inv_add_eq_inv hexp)
   exact funext fun x ↦ coeFn_castLpₗᵢ _ _ x
 
-/-- `TauCeti.D1p0.sobolevEmbeddingTopL` and `TauCeti.D1p0.sobolevEmbeddingL` have the same
-norm. -/
+/-- {name}`TauCeti.D1p0.sobolevEmbeddingTopL` and {name}`TauCeti.D1p0.sobolevEmbeddingL` have the
+same norm. -/
 theorem D1p0.norm_sobolevEmbeddingTopL (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (u : D1p0 mu ⊤ p) :
     ‖D1p0.sobolevEmbeddingTopL hexp u‖ = ‖D1p0.sobolevEmbeddingL hexp u‖ := by
   let _ := Fact.mk (one_le_of_inv_add_eq_inv hexp)
   exact LinearIsometryEquiv.norm_map _ _
 
-/-- **The Gagliardo--Nirenberg--Sobolev inequality** `‖u‖_{p⋆} ≤ C ‖∇u‖_p` for
-`TauCeti.D1p0.sobolevEmbeddingTopL`, with the constant of
-`TauCeti.D1p0.norm_sobolevEmbeddingL_le`. -/
+/-- *The Gagliardo--Nirenberg--Sobolev inequality* $`\|u\|_{p^\star} \le C \|\nabla u\|_p` for
+{name}`TauCeti.D1p0.sobolevEmbeddingTopL`, with the constant of
+{name}`TauCeti.D1p0.norm_sobolevEmbeddingL_le`. -/
 theorem D1p0.norm_sobolevEmbeddingTopL_le (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (u : D1p0 mu ⊤ p) :
     ‖D1p0.sobolevEmbeddingTopL hexp u‖ ≤ SNormLESNormFDerivOfEqConst ℝ mu p.toReal * ‖u‖ :=
   (D1p0.norm_sobolevEmbeddingTopL hexp u).trans_le (D1p0.norm_sobolevEmbeddingL_le hpstar hexp u)
 
-/-- `TauCeti.D1p0.sobolevEmbeddingTopL` is injective. -/
+/-- {name}`TauCeti.D1p0.sobolevEmbeddingTopL` is injective. -/
 theorem D1p0.sobolevEmbeddingTopL_injective (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
     Function.Injective (D1p0.sobolevEmbeddingTopL (mu := mu) hexp) := by
   let _ := Fact.mk (one_le_of_inv_add_eq_inv hexp)
   exact (LinearIsometryEquiv.injective _).comp (D1p0.sobolevEmbeddingL_injective hpstar hexp)
 
-/-- An element `u` of `D^{1,p}_0(E)` is the weak gradient of its image under
-`TauCeti.D1p0.sobolevEmbeddingTopL`. -/
+/-- An element {lean}`u` of $`D^{1,p}_0(E)` is the weak gradient of its image under
+{name}`TauCeti.D1p0.sobolevEmbeddingTopL`. -/
 theorem D1p0.hasWeakFDerivOn_sobolevEmbeddingTopL (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (u : D1p0 mu ⊤ p) :
     HasWeakFDerivOn mu ⊤ (D1p0.sobolevEmbeddingTopL hexp u)
@@ -290,9 +304,9 @@ theorem D1p0.hasWeakFDerivOn_sobolevEmbeddingTopL (hpstar : pstar ≠ ∞)
   rw [D1p0.coeFn_sobolevEmbeddingTopL]
   exact D1p0.hasWeakFDerivOn_sobolevEmbeddingL hpstar hexp u
 
-/-- **The range of `TauCeti.D1p0.sobolevEmbeddingTopL`**: a function in `L^{p⋆}(E)` lies in it
-exactly when its weak gradient exists and lies in `Lᵖ(E)`. This is
-`TauCeti.D1p0.mem_range_sobolevEmbeddingL_iff` for the unrestricted measure. -/
+/-- *The range of {name}`TauCeti.D1p0.sobolevEmbeddingTopL`*: a function in $`L^{p^\star}(E)` lies
+in it exactly when its weak gradient exists and lies in $`L^p(E)`. This is
+{name}`TauCeti.D1p0.mem_range_sobolevEmbeddingL_iff` for the unrestricted measure. -/
 theorem D1p0.mem_range_sobolevEmbeddingTopL_iff (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (f : Lp ℝ pstar mu) :
     f ∈ Set.range (D1p0.sobolevEmbeddingTopL (mu := mu) hexp) ↔

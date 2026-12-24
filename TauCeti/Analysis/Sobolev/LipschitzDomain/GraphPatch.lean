@@ -10,43 +10,48 @@ public import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph patches over hyperplanes are Lipschitz charts
 
-Let `F` be a real inner product space, `ν ≠ 0` a vector of `F` and `γ : F → ℝ` a Lipschitz
-function invariant under translation along `ν`. Near a point `x`, a set `Ω ⊆ F` has a *graph
-patch* when
+Let $`F` be a real inner product space, $`\nu \ne 0` a vector of $`F` and
+$`\gamma : F \to \mathbb{R}` a Lipschitz function invariant under translation along $`\nu`. Near a
+point $`x`, a set $`\Omega \subseteq F` has a *graph patch* when
 
-`ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}`,
+$`B(x, r) \cap \Omega = B(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu\rangle\}`,
 
-that is, near `x` the set `Ω` is the region above the graph of a function over the hyperplane
-`ν^⊥`. This is how domains with `C^k` boundary are described in the Schauder theory: graphs over
-hyperplanes of `F` itself, with no separate coordinate space. This file shows that such a patch
-is a Lipschitz boundary chart in the sense of `Set.IsLipschitzChart`, in the coordinates
-`z ↦ (⟪z - x, ν⟫, z - x projected to ν^⊥)` for unit `ν`, so that a set with a graph patch at every
-frontier point is a Lipschitz domain. The analysis of Lipschitz domains (segment chains, Hölder
-bounds from derivative bounds, the Sobolev theory) then applies to it.
+that is, near $`x` the set $`\Omega` is the region above the graph of a function over the hyperplane
+$`\nu^\perp`. This is how domains with $`C^k` boundary are described in the Schauder theory: graphs
+over hyperplanes of $`F` itself, with no separate coordinate space. This file shows that such a
+patch is a Lipschitz boundary chart in the sense of {name}`Set.IsLipschitzChart`, in the coordinates
+$`z \mapsto (\langle z - x, \nu\rangle, \operatorname{proj}_{\nu^\perp}(z - x))` for unit $`\nu`, so
+that a set with a graph patch at every frontier point is a Lipschitz domain. The analysis of
+Lipschitz domains (segment chains, Hölder bounds from derivative bounds, the Sobolev theory) then
+applies to it.
 
 ## Main declarations
 
-* `TauCeti.exists_isLipschitzChart_of_ball_inter_eq`: a graph patch around `x` over the
-  hyperplane `ν^⊥` of a unit vector `ν` is a Lipschitz chart centred at `x`, modelled on any space
-  linearly isometric to `ν^⊥`.
-* `TauCeti.isLipschitzDomain_of_forall_ball_inter_eq`: a set in an inner product space of
-  dimension `n + 1` with a graph patch at every frontier point is a Lipschitz domain modelled on
-  `EuclideanSpace ℝ (Fin n)`.
-* `Set.HasLipschitzGraphBoundary.isLipschitzDomain`: in particular, so is a set with Lipschitz
-  graph boundary, for instance a set with `C¹` graph boundary
-  (`Set.HasC1GraphBoundary.hasLipschitzGraphBoundary`) or with `C^{2,α}` boundary
-  (`Set.HasC2HolderBoundary.hasLipschitzGraphBoundary`).
-* `TauCeti.exists_affineIsometryEquiv_of_mem_frontier_preimage`: boundary charts with
+* {forward}`TauCeti.exists_isLipschitzChart_of_ball_inter_eq`: a graph patch around $`x` over the
+  hyperplane $`\nu^\perp` of a unit vector $`\nu` is a Lipschitz chart centred at $`x`, modelled on
+  any space linearly isometric to $`\nu^\perp`.
+* {forward}`TauCeti.isLipschitzDomain_of_forall_ball_inter_eq`: a set in an inner product space of
+  dimension $`n + 1` with a graph patch at every frontier point is a Lipschitz domain modelled on
+  {forward_lean}`EuclideanSpace ℝ (Fin n)`.
+* {forward}`Set.HasLipschitzGraphBoundary.isLipschitzDomain`: in particular, so is a set with
+  Lipschitz graph boundary, for instance a set with $`C^1` graph boundary
+  ({name}`Set.HasC1GraphBoundary.hasLipschitzGraphBoundary`) or with $`C^{2,\alpha}` boundary
+  ({name (scope := "TauCeti.Analysis.Holder.C2HolderBoundary.Basic")}`Set.HasC2HolderBoundary.hasLipschitzGraphBoundary`).
+* {forward}`TauCeti.exists_affineIsometryEquiv_of_mem_frontier_preimage`: boundary charts with
   differentiable graphs and locally Lipschitz derivatives transport along linear isometries.
-* `TauCeti.exists_chart_of_ball_inter_eq_of_differentiable`: a graph patch of a differentiable
-  function gives a chart whose graph is differentiable, with derivative read off that of the
-  patch.
-* `Set.HasC11GraphBoundary.exists_chart_of_mem_frontier`: a set with `C^{1,1}` graph boundary
-  has, at each frontier point, a chart whose graph is differentiable with Lipschitz derivative.
+* {forward}`TauCeti.exists_chart_of_ball_inter_eq_of_differentiable`: a graph patch of a
+  differentiable function gives a chart whose graph is differentiable, with derivative read off that
+  of the patch.
+* {forward}`Set.HasC11GraphBoundary.exists_chart_of_mem_frontier`: a set with $`C^{1,1}` graph
+  boundary has, at each frontier point, a chart whose graph is differentiable with Lipschitz
+  derivative.
 -/
 
 public section
@@ -59,12 +64,15 @@ open scoped NNReal InnerProductSpace
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **A graph patch is a Lipschitz chart.** Let `ν` be a unit vector of a real inner product
-space `F`, identified on its orthogonal hyperplane `ν^⊥` with a normed space `E` by a linear
-isometry `ψ`, and let `γ : F → ℝ` be `G`-Lipschitz and invariant under translation along `ν`. If
-`ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}` with `r > 0`, then `Ω` has a Lipschitz chart centred
-at `x`, with constant `G`, on the cylinder of half-height `r / 2` and radius `r / 2`. Its graph is
-the function `w ↦ γ (x + ψ⁻¹ w) - ⟪x, ν⟫` on `E`, so that the regularity of `γ` passes to it. -/
+/-- *A graph patch is a Lipschitz chart.* Let {lean}`ν` be a unit vector of a real inner product
+space {lean}`F`, identified on its orthogonal hyperplane $`\nu^\perp` with a normed space {lean}`E`
+by a linear isometry {lean}`ψ`, and let $`\gamma : F \to \mathbb{R}` be {lean}`G`-Lipschitz and
+invariant under translation along {lean}`ν`. If
+$`B(x, r) \cap \Omega = B(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu\rangle\}` with $`r > 0`,
+then {lean}`Ω` has a Lipschitz chart centred at {lean}`x`, with constant {lean}`G`, on the cylinder
+of half-height $`r / 2` and radius $`r / 2`. Its graph is the function
+$`w \mapsto \gamma(x + \psi^{-1}(w)) - \langle x, \nu\rangle` on {lean}`E`, so that the regularity
+of {lean}`γ` passes to it. -/
 theorem exists_isLipschitzChart_of_ball_inter_eq {Ω : Set F} {x ν : F} {γ : F → ℝ} {G : ℝ≥0}
     {r : ℝ} (ψ : (ℝ ∙ ν)ᗮ ≃ₗᵢ[ℝ] E) (hν : ‖ν‖ = 1) (hγ : LipschitzWith G γ)
     (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z) (hr : 0 < r)
@@ -118,11 +126,13 @@ theorem exists_isLipschitzChart_of_ball_inter_eq {Ω : Set F} {x ν : F} {γ : F
   simp only [φ]
   constructor <;> intro h <;> linarith
 
-/-- **Graph patches make a Lipschitz domain.** Let `F` be a real inner product space of dimension
-`n + 1` and `Ω ⊆ F` a set such that near each point `x` of its frontier it is the region above a
-Lipschitz graph over a hyperplane: `ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}` for some `r > 0`,
-some `ν ≠ 0` and some Lipschitz `γ : F → ℝ` invariant under translation along `ν`. Then `Ω` is a
-Lipschitz domain modelled on `EuclideanSpace ℝ (Fin n)`. -/
+/-- *Graph patches make a Lipschitz domain.* Let {lean}`F` be a real inner product space of
+dimension $`n + 1` and $`\Omega \subseteq F` a set such that near each point {lean}`x` of its
+frontier it is the region above a Lipschitz graph over a hyperplane:
+$`B(x, r) \cap \Omega = B(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu\rangle\}` for some
+$`r > 0`, some $`\nu \ne 0` and some Lipschitz $`\gamma : F \to \mathbb{R}` invariant under
+translation along $`\nu`. Then {lean}`Ω` is a Lipschitz domain modelled on
+{lean}`EuclideanSpace ℝ (Fin n)`. -/
 theorem isLipschitzDomain_of_forall_ball_inter_eq {n : ℕ} (hF : finrank ℝ F = n + 1) {Ω : Set F}
     (h : ∀ x ∈ frontier Ω, ∃ (ν : F) (γ : F → ℝ) (G : ℝ≥0) (r : ℝ), ν ≠ 0 ∧
       LipschitzWith G γ ∧ (∀ z (t : ℝ), γ (z + t • ν) = γ z) ∧ 0 < r ∧
@@ -144,11 +154,12 @@ theorem isLipschitzDomain_of_forall_ball_inter_eq {n : ℕ} (hF : finrank ℝ F 
       exact Set.ext_iff.1 hΩ z)
   exact ⟨e, _, _, _, _, hchart, hex ▸ zero_mem_normalCylinder hchart.height_pos hchart.radius_pos⟩
 
-/-- **Transport of `C^{1,1}` boundary charts along a linear isometry.** Let `Ω ⊆ F` have, at each
-frontier point `x`, a chart `e : F ≃ ℝ × E` with `e x = 0` in which `Ω` is the region above the
-graph of a differentiable function `φ` with `φ 0 = 0` and locally Lipschitz derivative. Then for
-every linear isometry `g : G ≃ F`, the preimage `g⁻¹(Ω)` has such charts at each frontier point,
-namely `g` followed by the charts of `Ω`, with the same graphs. -/
+/-- *Transport of $`C^{1,1}` boundary charts along a linear isometry.* Let $`\Omega \subseteq F`
+have, at each frontier point $`x`, a chart $`e : F \simeq \mathbb{R} \times E` with $`e(x) = 0` in
+which {lean}`Ω` is the region above the graph of a differentiable function $`\varphi` with
+$`\varphi 0 = 0` and locally Lipschitz derivative. Then for every linear isometry $`g : G \simeq F`,
+the preimage $`g^{-1}(\Omega)` has such charts at each frontier point, namely {lean}`g` followed by
+the charts of {lean}`Ω`, with the same graphs. -/
 theorem exists_affineIsometryEquiv_of_mem_frontier_preimage {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℝ G] {g : G ≃ₗᵢ[ℝ] F} {Ω : Set F}
     (hbdry : ∀ x ∈ frontier Ω, ∃ (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ) (h₀ r₀ : ℝ),
@@ -169,15 +180,17 @@ theorem exists_affineIsometryEquiv_of_mem_frontier_preimage {G : Type*} [NormedA
   rw [← hgraph z hz]
   exact iff_of_eq (congrArg (· ∈ Ω) (g.toAffineIsometryEquiv.apply_symm_apply _))
 
-/-- **Differentiable graph patches give charts with differentiable graphs.** Let `F` be a real
-inner product space of dimension `n + 1`, `ν` a unit vector and `γ : F → ℝ` differentiable,
-`G`-Lipschitz and invariant under translation along `ν`, with
-`ball x r ∩ Ω = ball x r ∩ {z | γ z < ⟪z, ν⟫}` at a frontier point `x` of `Ω`, `r > 0`. Then there
-are an affine isometry `e : F ≃ ℝ × ℝⁿ` with `e x = 0` and a linear map `L : ℝⁿ → F` such that on
-the cylinder of half-height and radius `r / 2`, `e` maps `Ω` onto the region above the graph of
-`φ w = γ (x + L w) - ⟪x, ν⟫`. This graph passes through `0`, its derivative at `w` is
-`Dγ (x + L w) ∘ L`, and `w ↦ x + L w` is `1`-Lipschitz, so that the regularity of `Dγ` passes to
-`Dφ`. -/
+/-- *Differentiable graph patches give charts with differentiable graphs.* Let {lean}`F` be a real
+inner product space of dimension $`n + 1`, {lean}`ν` a unit vector and $`\gamma : F \to \mathbb{R}`
+differentiable, {lean}`G`-Lipschitz and invariant under translation along {lean}`ν`, with
+$`B(x, r) \cap \Omega = B(x, r) \cap \{z \mid \gamma(z) < \langle z, \nu\rangle\}` at a frontier
+point {lean}`x` of {lean}`Ω`, $`r > 0`. Then there are an affine isometry
+$`e : F \simeq \mathbb{R} \times \mathbb{R}^n` with $`e(x) = 0` and a linear map
+$`L : \mathbb{R}^n \to F` such that on the cylinder of half-height and radius $`r / 2`, $`e` maps
+{lean}`Ω` onto the region above the graph of
+$`\varphi(w) = \gamma(x + L(w)) - \langle x, \nu\rangle`. This graph passes through $`0`, its
+derivative at $`w` is $`D\gamma(x + L(w)) \circ L`, and $`w \mapsto x + L w` is $`1`-Lipschitz, so
+that the regularity of $`D\gamma` passes to $`D\varphi`. -/
 theorem exists_chart_of_ball_inter_eq_of_differentiable {n : ℕ} (hF : finrank ℝ F = n + 1)
     {Ω : Set F} {x ν : F} {γ : F → ℝ} {G : ℝ≥0} {r : ℝ} (hx : x ∈ frontier Ω) (hν : ‖ν‖ = 1)
     (hγ : Differentiable ℝ γ) (hγL : LipschitzWith G γ) (hγν : ∀ z (t : ℝ), γ (z + t • ν) = γ z)
@@ -220,12 +233,14 @@ open scoped NNReal InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **A set with Lipschitz graph boundary is a Lipschitz domain.** In a real inner product space of
-dimension `n + 1`, a set which near each frontier point is the region above the graph of a
-Lipschitz function over a hyperplane (`Set.HasLipschitzGraphBoundary`) is a Lipschitz domain
-modelled on `EuclideanSpace ℝ (Fin n)`. This applies to a set with `C¹` graph boundary through
-`Set.HasC1GraphBoundary.hasLipschitzGraphBoundary`, and to a set with `C^{2,α}` boundary through
-`Set.HasC2HolderBoundary.hasLipschitzGraphBoundary`. -/
+/-- *A set with Lipschitz graph boundary is a Lipschitz domain.* In a real inner product space of
+dimension $`n + 1`, a set which near each frontier point is the region above the graph of a
+Lipschitz function over a hyperplane ({name}`Set.HasLipschitzGraphBoundary`) is a Lipschitz domain
+modelled on {lean}`EuclideanSpace ℝ (Fin n)`. This applies to a set with $`C^1` graph boundary
+through {name}`Set.HasC1GraphBoundary.hasLipschitzGraphBoundary`, and to a set with $`C^{2,\alpha}`
+boundary through
+{name (scope := "TauCeti.Analysis.Holder.C2HolderBoundary.Basic")}`Set.HasC2HolderBoundary.hasLipschitzGraphBoundary`.
+-/
 theorem HasLipschitzGraphBoundary.isLipschitzDomain {n : ℕ} (hF : finrank ℝ F = n + 1)
     {Ω : Set F} (h : Ω.HasLipschitzGraphBoundary) :
     Ω.IsLipschitzDomain (EuclideanSpace ℝ (Fin n)) :=
@@ -233,13 +248,14 @@ theorem HasLipschitzGraphBoundary.isLipschitzDomain {n : ℕ} (hF : finrank ℝ 
     obtain ⟨ν, γ, G, r, hν, hγ, hγν, hr, hΩx⟩ := hasLipschitzGraphBoundary_iff.1 h x hx
     exact ⟨ν, γ, G, r, norm_ne_zero_iff.1 (by rw [hν]; exact one_ne_zero), hγ, hγν, hr, hΩx⟩
 
-/-- **Graph charts of a domain with `C^{1,1}` graph boundary.** Let `F` be a real inner product
-space of dimension `n + 1` and let `Ω ⊆ F` have `C^{1,1}` graph boundary
-(`Set.HasC11GraphBoundary`). For every frontier point `x` there are an affine isometry
-`e : F ≃ ℝ × ℝⁿ` with `e x = 0`, a differentiable function `γ` on `ℝⁿ` with `γ 0 = 0` and Lipschitz
-derivative, and a cylinder of half-height `h₀ > 0` and radius `r₀ > 0` around `0` on which `e` maps
-`Ω` onto the region above the graph of `γ`. These are the boundary charts in which the `W^{2,p}`
-theory of the Dirichlet problem on `C^{1,1}` domains is stated. -/
+/-- *Graph charts of a domain with $`C^{1,1}` graph boundary.* Let {lean}`F` be a real inner product
+space of dimension $`n + 1` and let $`\Omega \subseteq F` have $`C^{1,1}` graph boundary
+({name}`Set.HasC11GraphBoundary`). For every frontier point {lean}`x` there are an affine isometry
+$`e : F \simeq \mathbb{R} \times \mathbb{R}^n` with $`e(x) = 0`, a differentiable function $`\gamma`
+on $`\mathbb{R}^n` with $`\gamma 0 = 0` and Lipschitz derivative, and a cylinder of half-height
+$`h_0 > 0` and radius $`r_0 > 0` around $`0` on which $`e` maps {lean}`Ω` onto the region above the
+graph of $`\gamma`. These are the boundary charts in which the $`W^{2,p}` theory of the Dirichlet
+problem on $`C^{1,1}` domains is stated. -/
 theorem HasC11GraphBoundary.exists_chart_of_mem_frontier {n : ℕ} (hF : finrank ℝ F = n + 1)
     {Ω : Set F} (h : Ω.HasC11GraphBoundary) {x : F} (hx : x ∈ frontier Ω) :
     ∃ (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × EuclideanSpace ℝ (Fin n)))

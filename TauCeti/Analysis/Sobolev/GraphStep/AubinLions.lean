@@ -15,61 +15,72 @@ import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
 import TauCeti.MeasureTheory.Integral.Average.Oscillation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the window restriction over a compactly embedded domain
 
-Let `ι : D →L[ℝ] H` be a compact operator between real Banach spaces, typically the embedding of
-the domain `D` of an unbounded operator on `H` into `H`. Over an open set `Ω ⊆ ℝ`, the
-weak-derivative graph space `WeakDerivStep volume Ω p (ι.compLpL p (volume.restrict Ω))` consists
-of the `u ∈ Lᵖ(Ω, D)` such that `ι ∘ u` has a weak derivative in `Lᵖ(Ω, H)`; it is the space
-`Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` on which `∂ₛ ∘ ι + A` acts for a family of operators `A : D →L[ℝ] H`.
+Let $`\iota \colon D \to H`, a continuous $`\mathbb{R}`-linear map, be a compact operator between
+real Banach spaces, typically the embedding of the domain $`D` of an unbounded operator on $`H` into
+$`H`. Over an open set $`\Omega \subseteq \mathbb{R}`, the weak-derivative graph space
+$`\operatorname{WeakDerivStep}(\operatorname{volume}, \Omega, p, \operatorname{compLpL}(\iota, p, \operatorname{volume}|_\Omega))`
+consists of the $`u \in L^p(\Omega, D)` such that $`\iota \circ u` has a weak derivative in
+$`L^p(\Omega, H)`; it is the space $`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` on which
+$`\partial_s \circ \iota + A` acts for a family of operators $`A` of continuous $`\mathbb{R}`-linear
+maps from $`D` to $`H`.
 
-This file proves that restricting `ι ∘ u` to a bounded open interval `(a, b) ⊆ Ω` is a compact
-operator from this graph space to `Lᵖ((a, b), H)`, for every `1 ≤ p ≤ ∞`
-(`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`). This is the case of the
-Aubin–Lions lemma in which the derivative is measured in the same space `H` as the values: no
+This file proves that restricting $`\iota \circ u` to a bounded open interval
+$`(a, b) \subseteq \Omega` is a compact operator from this graph space to $`L^p((a, b), H)`, for
+every $`1 \le p \le \infty`
+({forward}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`). This is the case of the
+Aubin–Lions lemma in which the derivative is measured in the same space $`H` as the values: no
 compactness in time is assumed, and it comes from the bound on the derivative. Neither space needs
 to be finite dimensional. The Rellich theorem
-`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL` is different: it needs a
-finite-dimensional target, but holds over any finite-dimensional domain, for any preceding
-operator `base`, and for restriction to any compactly contained open subset. The result here
-instead needs the domain to be `ℝ`, the restriction to be to an interval and
-`base = ι.compLpL p _` with `ι` compact, but lets both `D` and `H` be infinite dimensional. It
-supplies the compact error term in the semi-Fredholm estimate of the operator `∂ₛ + A(s)` on the
-line, whose domain is this graph space for `Ω = ℝ`, `p = 2` and a compactly embedded common
-domain `D`.
+{name (scope := "TauCeti.Analysis.Sobolev.GraphStep.LocalCompactness")}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL`
+is different: it needs a finite-dimensional target, but holds over any finite-dimensional domain,
+for any preceding operator $`\operatorname{base}`, and for restriction to any compactly contained
+open subset. The result here instead needs the domain to be $`\mathbb{R}`, the restriction to be to
+an interval and $`\operatorname{base}` equal to {name}`ContinuousLinearMap.compLpL` of $`\iota` at
+$`p` with $`\iota` compact, but lets both $`D` and $`H` be infinite dimensional. It supplies the
+compact error term in the semi-Fredholm estimate of the operator $`\partial_s + A(s)` on the line,
+whose domain is this graph space for $`\Omega = \mathbb{R}`, $`p = 2` and a compactly embedded
+common domain $`D`.
 
 ## Proof
 
 The first ingredient is the Poincaré–Wirtinger inequality on an interval,
-`TauCeti.HasWeakLineDerivOn.eLpNorm_sub_setAverage_le`: on an interval `J` of length `h`, the
-deviation of `ι ∘ u` from its mean over `J` has `Lᵖ(J)` norm at most `h` times that of the weak
-derivative. Cut `(a, b)` into `N` intervals of length `h = (b - a) / N`, and replace `ι ∘ u` on
-each of them by its mean value. Since `ι` commutes with integration, this mean value is
-`ι (⨍_J u)`, and `u ↦ ⨍_J u` is a bounded operator `Lᵖ(Ω, D) → D`. The resulting step function
-therefore depends on `u` through finitely many operators of the form
-`(indicator of a piece) ∘ ι ∘ (mean over the piece)`, each compact because `ι` is. The estimates on
-the pieces glue without loss (`MeasureTheory.eLpNorm_sum_measure_le_mul_of_forall_le`), so the
-restriction differs from this compact step approximation by an operator of norm at most `h`.
-Letting `N → ∞`, it is a limit of compact operators in operator norm, hence compact.
+{name}`TauCeti.HasWeakLineDerivOn.eLpNorm_sub_setAverage_le`: on an interval $`J` of length $`h`,
+the deviation of $`\iota \circ u` from its mean over $`J` has $`L^p(J)` norm at most $`h` times that
+of the weak derivative. Cut $`(a, b)` into $`N` intervals of length $`h = (b - a) / N`, and replace
+$`\iota \circ u` on each of them by its mean value. Since $`\iota` commutes with integration, this
+mean value is $`\iota\bigl(\frac{1}{|J|}\int_J u\bigr)`, and $`u \mapsto \frac{1}{|J|}\int_J u` is a
+bounded operator $`L^p(\Omega, D) \to D`. The resulting step function therefore depends on $`u`
+through finitely many operators of the form
+$`(\text{indicator of a piece}) \circ \iota \circ (\text{mean over the piece})`, each compact
+because $`\iota` is. The estimates on the pieces glue without loss
+({name}`MeasureTheory.eLpNorm_sum_measure_le_mul_of_forall_le`), so the restriction differs from
+this compact step approximation by an operator of norm at most $`h`. Letting $`N \to \infty`, it is
+a limit of compact operators in operator norm, hence compact.
 
 ## Main results
 
-* `TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`: the restriction of `ι ∘ u` to
-  a bounded open interval in `Ω` is a compact operator on the graph space.
-* `TauCeti.WeakDerivStep.norm_le_mul_norm_restrictBaseL`: an `Lᵖ(Ω, H)` path bounded pointwise by
-  `c ‖ι (u s)‖` and vanishing off a bounded open interval `(a, b) ⊆ Ω` has norm at most `c` times
-  that of the restriction of `ι ∘ u` to `(a, b)`.
-* `TauCeti.WeakDerivStep.isCompactOperator_of_ae_norm_le`: an operator from the graph space to
-  `Lᵖ(Ω, H)` bounded pointwise by `c ‖ι (u s)‖` and vanishing off a bounded open interval
-  `(a, b) ⊆ Ω` is compact.
+* {forward}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`: the restriction of
+  $`\iota \circ u` to a bounded open interval in $`\Omega` is a compact operator on the graph space.
+* {forward}`TauCeti.WeakDerivStep.norm_le_mul_norm_restrictBaseL`: an $`L^p(\Omega, H)` path bounded
+  pointwise by $`c \|\iota (u s)\|` and vanishing off a bounded open interval
+  $`(a, b) \subseteq \Omega` has norm at most $`c` times that of the restriction of $`\iota \circ u`
+  to $`(a, b)`.
+* {forward}`TauCeti.WeakDerivStep.isCompactOperator_of_ae_norm_le`: an operator from the graph space
+  to $`L^p(\Omega, H)` bounded pointwise by $`c \|\iota (u s)\|` and vanishing off a bounded open
+  interval $`(a, b) \subseteq \Omega` is compact.
 
 ## References
 
-* J.-L. Lions, *Quelques méthodes de résolution des problèmes aux limites non linéaires*, Dunod,
+* J.-L. Lions, _Quelques méthodes de résolution des problèmes aux limites non linéaires_, Dunod,
   1969, Chapitre 1, Théorème 5.1.
-* J. Simon, *Compact sets in the space `Lᵖ(0, T; B)`*, Ann. Mat. Pura Appl. **146** (1987),
+* J. Simon, _Compact sets in the space $`L^p(0, T; B)`_, Ann. Mat. Pura Appl. *146* (1987),
   65–96, Theorem 5 and Corollary 4.
 -/
 
@@ -86,10 +97,10 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
   [NormedAddCommGroup H] [NormedSpace ℝ H] [CompleteSpace H]
   {Omega : Opens ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {a b : ℝ}
 
-/-! ### Cutting an interval into `N` pieces -/
+/-! ### Cutting an interval into $`N` pieces -/
 
-/-- The left endpoint `a + k (b - a) / N` of the `k`-th of the `N` intervals of equal length
-cutting `(a, b]`. -/
+/-- The left endpoint $`a + k(b - a) / N` of the {lean}`k`-th of the {lean}`N` intervals of equal
+length cutting $`(a, b]`. -/
 private def node (a b : ℝ) (N k : ℕ) : ℝ := a + k * ((b - a) / N)
 
 private theorem node_succ (N k : ℕ) : node a b N (k + 1) = node a b N k + (b - a) / N := by
@@ -112,10 +123,10 @@ private theorem node_le_node (hab : a ≤ b) (N : ℕ) {j k : ℕ} (hjk : j ≤ 
   simp only [node]
   gcongr
 
-/-- The `k`-th piece `(a + k h, a + (k + 1) h]`, with `h = (b - a) / N`. -/
+/-- The {lean}`k`-th piece $`(a + k h, a + (k + 1) h]`, with $`h = (b - a) / N`. -/
 private abbrev piece (a b : ℝ) (N k : ℕ) : Set ℝ := Ioc (node a b N k) (node a b N (k + 1))
 
-/-- The interior `(a + k h, a + (k + 1) h)` of the `k`-th piece. -/
+/-- The interior $`(a + k h, a + (k + 1) h)` of the {lean}`k`-th piece. -/
 private abbrev pieceIoo (a b : ℝ) (N k : ℕ) : Set ℝ := Ioo (node a b N k) (node a b N (k + 1))
 
 private theorem pieceIoo_subset_Ioo (hab : a ≤ b) {N : ℕ} {k : ℕ} (hk : k < N) :
@@ -138,7 +149,7 @@ private theorem iUnion_piece (hab : a ≤ b) {N : ℕ} (hN : 0 < N) :
   ext t
   simp [Fin.exists_iff]
 
-/-- Lebesgue measure on `(a, b)` is the sum of its restrictions to the `N` pieces. -/
+/-- Lebesgue measure on $`(a, b)` is the sum of its restrictions to the {lean}`N` pieces. -/
 private theorem restrict_Ioo_eq_sum (hab : a < b) {N : ℕ} (hN : 0 < N) :
     volume.restrict (Ioo a b) = Measure.sum fun k : Fin N ↦ volume.restrict (piece a b N k) := by
   rw [Measure.restrict_congr_set Ioo_ae_eq_Ioc, ← iUnion_piece hab.le hN,
@@ -148,34 +159,37 @@ private theorem restrict_Ioo_eq_sum (hab : a < b) {N : ℕ} (hN : 0 < N) :
 
 variable (ι : D →L[ℝ] H)
 
-/-- The mean over the `k`-th piece, as a continuous linear map `Lᵖ(Ω, D) → D`. -/
+/-- The mean over the {lean}`k`-th piece, as a continuous linear map $`L^p(\Omega, D) \to D`. -/
 private def pieceMean (a b : ℝ) (N k : ℕ) : Lp D p (volume.restrict (Omega : Set ℝ)) →L[ℝ] D :=
   (volume.real (pieceIoo a b N k))⁻¹ •
     Set.setIntegralLp (𝕜 := ℝ) (pieceIoo a b N k)
       ((Measure.restrict_apply_le _ _).trans_lt measure_Ioo_lt_top)
 
-/-- The indicator of the `k`-th piece times a constant, as a continuous linear map
-`H → Lᵖ((a, b), H)`. -/
+/-- The indicator of the {lean}`k`-th piece times a constant, as a continuous linear map
+$`H \to L^p((a, b), H)`. -/
 private def pieceIndicator (a b : ℝ) (N k : ℕ) : H →L[ℝ] Lp H p (volume.restrict (Ioo a b)) :=
   indicatorConstLpL ℝ p (measurableSet_Ioc (a := node a b N k) (b := node a b N (k + 1)))
     ((Measure.restrict_apply_le _ _).trans_lt measure_Ioc_lt_top).ne
 
 omit [CompleteSpace H] in
-/-- On `(a, b)`, `pieceIndicator a b N k c` is the indicator of the `k`-th piece with value `c`. -/
+/-- On $`(a, b)`, {lean}`pieceIndicator (p := p) a b N k c` is the indicator of the {lean}`k`-th
+piece with value {lean}`c`. -/
 private theorem pieceIndicator_coeFn (a b : ℝ) (N k : ℕ) (c : H) :
     ⇑(pieceIndicator (p := p) a b N k c) =ᵐ[volume.restrict (Ioo a b)]
       (piece a b N k).indicator fun _ ↦ c := by
   rw [pieceIndicator, indicatorConstLpL_apply]
   exact indicatorConstLp_coeFn
 
-/-- `pieceMean a b N k u` is the average of `u` over the interior of the `k`-th piece. -/
+/-- {lean}`pieceMean a b N k u` is the average of {lean}`u` over the interior of the {lean}`k`-th
+piece. -/
 private theorem pieceMean_apply {N k : ℕ} (hΩ : pieceIoo a b N k ⊆ Omega)
     (u : Lp D p (volume.restrict (Omega : Set ℝ))) :
     pieceMean a b N k u = ⨍ s in pieceIoo a b N k, u s := by
   rw [pieceMean, smul_apply, Set.setIntegralLp_apply, setAverage_eq,
     Measure.restrict_restrict measurableSet_Ioo, inter_eq_left.2 hΩ]
 
-/-- The step approximation of `ι ∘ u` on `(a, b)` by its means over the `N` pieces. -/
+/-- The step approximation of $`\iota \circ u` on $`(a, b)` by its means over the {lean}`N` pieces.
+-/
 private def stepApprox (a b : ℝ) (N : ℕ) :
     Lp D p (volume.restrict (Omega : Set ℝ)) →L[ℝ] Lp H p (volume.restrict (Ioo a b)) :=
   ∑ k : Fin N, (pieceIndicator a b N k).comp (ι.comp (pieceMean a b N k))
@@ -184,7 +198,7 @@ variable {ι}
 
 omit [CompleteSpace H] in
 /-- The step approximation is a compact operator, as a finite sum of operators factoring through
-the compact operator `ι`. -/
+the compact operator {lean}`ι`. -/
 private theorem isCompactOperator_stepApprox (hι : IsCompactOperator ι) (N : ℕ) :
     IsCompactOperator (stepApprox (Omega := Omega) (p := p) ι a b N) := by
   refine Finset.sum_induction _
@@ -195,8 +209,8 @@ private theorem isCompactOperator_stepApprox (hι : IsCompactOperator ι) (N : �
   · rw [ContinuousLinearMap.coe_comp, ContinuousLinearMap.coe_comp]
     exact (hι.comp_clm _).clm_comp _
 
-/-- On the interior of the `k`-th piece, the step approximation is the mean value of `ι ∘ u` over
-that piece. -/
+/-- On the interior of the {lean}`k`-th piece, the step approximation is the mean value of
+$`\iota \circ u` over that piece. -/
 private theorem stepApprox_ae_eq (hΩ : Ioo a b ⊆ Omega) (hab : a < b) {N : ℕ} (k : Fin N)
     (u : Lp D p (volume.restrict (Omega : Set ℝ))) :
     stepApprox ι a b N u =ᵐ[volume.restrict (pieceIoo a b N k)]
@@ -233,8 +247,8 @@ private theorem stepApprox_ae_eq (hΩ : Ioo a b ⊆ Omega) (hab : a < b) {N : �
 
 local notation "base" => ι.compLpL p (volume.restrict (Omega : Set ℝ))
 
-/-- The restriction of `ι ∘ u` to `(a, b)` differs from the step approximation by at most
-`(b - a) / N` times the graph norm of `u`: on each piece this is the Poincaré–Wirtinger
+/-- The restriction of $`\iota \circ u` to $`(a, b)` differs from the step approximation by at most
+$`(b - a) / N` times the graph norm of {lean}`u`: on each piece this is the Poincaré–Wirtinger
 inequality, and the estimates on the pieces glue without loss. -/
 private theorem norm_restrictBaseL_sub_stepApprox_le
     (hΩ : (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) ≤ Omega) (hab : a < b) {N : ℕ} (hN : 0 < N)
@@ -291,11 +305,12 @@ private theorem norm_restrictBaseL_sub_stepApprox_le
         rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hh]
     _ ≤ (b - a) / N * ‖u‖ := by gcongr
 
-/-- **Compactness of the window restriction over a compactly embedded domain.** Let
-`ι : D →L[ℝ] H` be a compact operator between real Banach spaces and `Ω ⊆ ℝ` open. On the graph
-space `Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` of the `u ∈ Lᵖ(Ω, D)` such that `ι ∘ u` has a weak derivative in
-`Lᵖ(Ω, H)`, restricting `ι ∘ u` to a bounded open interval `(a, b) ⊆ Ω` is a compact operator to
-`Lᵖ((a, b), H)`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Compactness of the window restriction over a compactly embedded domain.* Let
+{lean}`ι : D →L[ℝ] H` be a compact operator between real Banach spaces and
+$`\Omega \subseteq \mathbb{R}` open. On the graph space $`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` of
+the $`u \in L^p(\Omega, D)` such that $`\iota \circ u` has a weak derivative in $`L^p(\Omega, H)`,
+restricting $`\iota \circ u` to a bounded open interval $`(a, b) \subseteq \Omega` is a compact
+operator to $`L^p((a, b), H)`, for every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_restrictBaseL_compLpL (hι : IsCompactOperator ι)
     (hΩ : (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) ≤ Omega) :
     IsCompactOperator (restrictBaseL (ι.compLpL p (volume.restrict (Omega : Set ℝ))) hΩ) := by
@@ -333,8 +348,9 @@ theorem isCompactOperator_restrictBaseL_compLpL (hι : IsCompactOperator ι)
 /-! ### Operators dominated by the window restriction -/
 
 omit [CompleteSpace D] in
-/-- An `Lᵖ(Ω, H)` path bounded pointwise by `c ‖ι (u s)‖` and vanishing off a bounded open
-interval `(a, b) ⊆ Ω` has norm at most `c` times the `Lᵖ` norm of `ι ∘ u` on `(a, b)`. -/
+/-- An $`L^p(\Omega, H)` path bounded pointwise by $`c \|\iota (u s)\|` and vanishing off a bounded
+open interval $`(a, b) \subseteq \Omega` has norm at most {lean}`c` times the $`L^p` norm of
+$`\iota \circ u` on $`(a, b)`. -/
 theorem norm_le_mul_norm_restrictBaseL {c : ℝ} (hc : 0 ≤ c)
     (hΩ : (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) ≤ Omega)
     (u : WeakDerivStep volume Omega p (ι.compLpL p (volume.restrict (Omega : Set ℝ))))
@@ -361,8 +377,9 @@ theorem norm_le_mul_norm_restrictBaseL {c : ℝ} (hc : 0 ≤ c)
     hle).trans_eq ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hc]
 
-/-- An operator from the graph space to `Lᵖ(Ω, H)` that is bounded pointwise by `c ‖ι (u s)‖` and
-vanishes off a bounded open interval `(a, b) ⊆ Ω` is compact, by the Aubin–Lions lemma. -/
+/-- An operator from the graph space to $`L^p(\Omega, H)` that is bounded pointwise by
+$`c \|\iota (u s)\|` and vanishes off a bounded open interval $`(a, b) \subseteq \Omega` is compact,
+by the Aubin–Lions lemma. -/
 theorem isCompactOperator_of_ae_norm_le (hι : IsCompactOperator ι)
     (hΩ : (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) ≤ Omega)
     {T : WeakDerivStep volume Omega p (ι.compLpL p (volume.restrict (Omega : Set ℝ))) →L[ℝ]

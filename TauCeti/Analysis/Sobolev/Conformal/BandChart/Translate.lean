@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating a conformal band chart
 
-A conformal band chart `Φ` of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`) moved by a
-translation `w ↦ w + v` of the plane is again a conformal band chart of `U`
-(`TauCeti.ConformalBandChart.translate`): its chart is `φ + v`, its conformal scale is that of `Φ`,
-its band coordinates are those of `Φ` read at `w - v`, and its center is moved by `v`. Only the
-center and the chart move; the domain `U` stays, since a band chart only asks it to have full
-measure. An end of a punctured domain whose cylindrical coordinates are those of another end moved
-by a translation, such as the output end of the pair of pants recentred at a point of the real
-axis, carries this band chart.
+A conformal band chart $`\Phi` of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`) moved by a translation $`w \mapsto w + v` of the plane is again
+a conformal band chart of $`U` ({forward}`TauCeti.ConformalBandChart.translate`): its chart is
+$`\varphi + v`, its conformal scale is that of $`\Phi`, its band coordinates are those of $`\Phi`
+read at $`w - v`, and its center is moved by $`v`. Only the center and the chart move; the domain
+$`U` stays, since a band chart only asks it to have full measure. An end of a punctured domain whose
+cylindrical coordinates are those of another end moved by a translation, such as the output end of
+the pair of pants recentred at a point of the real axis, carries this band chart.
 
-The jet coefficient of the transfer along the translated chart, for a weight `ρ` and a cutoff `β`,
-is the one along `Φ` for the translated weight `ρ(· + v)` and cutoff `β(· + v)`
-(`TauCeti.ConformalBandChart.transferCoeff_translate`).
+The jet coefficient of the transfer along the translated chart, for a weight $`\rho` and a cutoff
+$`\beta`, is the one along $`\Phi` for the translated weight $`\rho(\cdot + v)` and cutoff
+$`\beta(\cdot + v)` ({forward}`TauCeti.ConformalBandChart.transferCoeff_translate`).
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.translate`: a conformal band chart moved by a translation.
+* {forward}`TauCeti.ConformalBandChart.translate`: a conformal band chart moved by a translation.
 -/
 
 public section
@@ -40,9 +43,9 @@ namespace ConformalBandChart
 
 variable {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U)
 
-/-- **A conformal band chart moved by a translation.** The chart `φ + v`, with the conformal scale
-of `φ`, the band coordinates `w ↦ ψ(w - v)` and the center moved by `v`, is a conformal band chart
-of the same domain. -/
+/-- *A conformal band chart moved by a translation.* The chart $`\varphi + v`, with the conformal
+scale of $`\varphi`, the band coordinates $`w \mapsto \psi(w - v)` and the center moved by
+{lean}`v`, is a conformal band chart of the same domain. -/
 def translate (v : ℝ × ℝ) : ConformalBandChart U where
   chart ζ := Φ.chart ζ + v
   scale := Φ.scale
@@ -103,9 +106,10 @@ section Jet
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The jet coefficient of the transfer along a translated chart.** Along the chart moved by `v`,
-the jet coefficient of the transfer for the weight `ρ` and the cutoff `β` is the one along the
-original chart for the translated weight `ρ(· + v)` and cutoff `β(· + v)`. -/
+/-- *The jet coefficient of the transfer along a translated chart.* Along the chart moved by
+{lean}`v`, the jet coefficient of the transfer for the weight {lean}`ρ` and the cutoff {lean}`β` is
+the one along the original chart for the translated weight $`\rho(\cdot + v)` and cutoff
+$`\beta(\cdot + v)`. -/
 theorem transferCoeff_translate (v : ℝ × ℝ) (ρ β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) :
     (Φ.translate v).transferCoeff (V := V) ρ β ζ =
       Φ.transferCoeff (fun z ↦ ρ (z + v)) (fun z ↦ β (z + v)) ζ := by

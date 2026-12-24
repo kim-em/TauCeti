@@ -14,39 +14,53 @@ import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import TauCeti.MeasureTheory.Function.MemLpLoc.NormInv
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Membership, counterexamples, and sharpness for `MemW1pLoc`
+# Membership, counterexamples, and sharpness for {name}`TauCeti.MemW1pLoc`
 
 This file records explicit membership, non-membership, and sharpness examples for the first-order
-local Sobolev class `TauCeti.MemW1pLoc`:
+local Sobolev class {name}`TauCeti.MemW1pLoc`:
 
-* **Bochner measurability vs. scalar weak differentiability.** Without prior Bochner strong
-  measurability, `t ↦ lp.single 2 t 1` into non-separable `ℓ²(ℝ)` satisfies scalar
-  `MemW1pLoc p ⊤` after every continuous linear functional while failing `MemLpLoc p Set.univ`
-  (`TauCeti.forall_strongDual_memW1pLoc_and_not_memLpLoc_lpSingle`, cf. Arendt–Kreuter), showing
-  that prior `MemLpLoc` hypotheses in `TauCeti.MemLpLoc.memW1pLoc_of_forall_strongDual` cannot be
-  omitted in infinite dimensions.
-* **Identity and norm.** The identity belongs to `MemW1pLoc p Ω` (`TauCeti.memW1pLoc_id`) without
-  belonging to global `Lᵖ` for `p ≠ 0` on a nontrivial space (`TauCeti.not_memLp_id` in
-  `TauCeti.MeasureTheory.Integral.NormRpow`); `x ↦ ‖x‖` belongs to `MemW1pLoc p Ω` for all `p` via
-  `lipschitzWith_one_norm.memW1pLoc`, with `‖fderiv ℝ (‖·‖) x‖ ≤ 1` from
-  `norm_fderiv_le_of_lipschitz ℝ lipschitzWith_one_norm` (`TauCeti.norm_fderiv_norm_le` in
-  `TauCeti.Analysis.Calculus.FDeriv.Norm`, while on `ι → ℝ` with the supremum norm its classical
-  derivative at points where a single nonzero coordinate strictly dominates is given by
-  `TauCeti.hasFDerivAt_pi_norm_of_abs_lt` there).
-* **Unit radial field.** On an inner product space of dimension `d ≥ 2` and an open set `Ω`
-  containing `0`, the unit radial map `x ↦ ‖x‖⁻¹ • x` belongs to `MemW1pLoc p Ω` if and only if
-  `p < d` (`TauCeti.memW1pLoc_norm_inv_smul_iff`).
-* **Hyperplane half-space indicators.** For `ℓ ≠ 0`, the indicator of `{x | 0 < ℓ x}` belongs to
-  `MemLpLoc p Ω` for all `p` (`StrongDual.memLpLoc_indicator_pos`) but never to `MemW1pLoc p Ω`
-  when `Ω` meets `{x | ℓ x = 0}` (`TauCeti.not_memW1pLoc_indicator_pos`).
+* *Bochner measurability vs. scalar weak differentiability.* Without prior Bochner strong
+  measurability, {lean}`fun t : ℝ => (lp.single 2 t (1 : ℝ) : lp (fun _ : ℝ => ℝ) 2)` into
+  non-separable $`\mathcal{l}^2(\mathbb{R})` satisfies scalar {name}`TauCeti.MemW1pLoc` (exponent
+  $`p`, set $`\top`) after every continuous linear functional while failing {name}`TauCeti.MemLpLoc`
+  (exponent $`p`, set {name}`Set.univ`)
+  ({forward}`TauCeti.forall_strongDual_memW1pLoc_and_not_memLpLoc_lpSingle`, cf. Arendt–Kreuter),
+  showing that prior {name}`TauCeti.MemLpLoc` hypotheses in
+  {name}`TauCeti.MemLpLoc.memW1pLoc_of_forall_strongDual` cannot be omitted in infinite dimensions.
+* *Identity and norm.* The identity belongs to the class {name}`TauCeti.MemW1pLoc` with exponent
+  $`p` on $`\Omega` ({forward}`TauCeti.memW1pLoc_id`) without belonging to global $`L^p` for
+  $`p \ne 0` on a nontrivial space ({name}`TauCeti.not_memLp_id` in
+  {module}`TauCeti.MeasureTheory.Integral.NormRpow`); $`x \mapsto \|x\|` belongs to the class
+  {name}`TauCeti.MemW1pLoc` with exponent $`p` on $`\Omega` for all $`p` via
+  {name}`LipschitzWith.memW1pLoc` applied to {name}`lipschitzWith_one_norm`, with
+  $`\|\operatorname{fderiv}(\mathbb{R}, \|\cdot\|, x)\| \le 1` from
+  {name}`norm_fderiv_le_of_lipschitz` over {lean}`ℝ` applied to {name}`lipschitzWith_one_norm`
+  ({name (scope := "TauCeti.Analysis.Calculus.FDeriv.Norm")}`TauCeti.norm_fderiv_norm_le` in
+  {module}`TauCeti.Analysis.Calculus.FDeriv.Norm`, while on $`\iota \to \mathbb{R}` with the
+  supremum norm its classical derivative at points where a single nonzero coordinate strictly
+  dominates is given by
+  {name (scope := "TauCeti.Analysis.Calculus.FDeriv.Norm")}`TauCeti.hasFDerivAt_pi_norm_of_abs_lt`
+  there).
+* *Unit radial field.* On an inner product space of dimension $`d \ge 2` and an open set $`\Omega`
+  containing $`0`, the unit radial map $`x \mapsto \|x\|^{-1} x` belongs to the class
+  {name}`TauCeti.MemW1pLoc` with exponent $`p` on $`\Omega` if and only if $`p < d`
+  ({forward}`TauCeti.memW1pLoc_norm_inv_smul_iff`).
+* *Hyperplane half-space indicators.* For $`\mathcal{l} \ne 0`, the indicator of
+  $`\{x \mid 0 < \ell(x)\}` belongs to the class {name}`TauCeti.MemLpLoc` with exponent $`p` on
+  $`\Omega` for all $`p` ({name}`StrongDual.memLpLoc_indicator_pos`) but never to the class
+  {name}`TauCeti.MemW1pLoc` with exponent $`p` on $`\Omega` when $`\Omega` meets
+  $`\{x \mid \ell(x) = 0\}` ({forward}`TauCeti.not_memW1pLoc_indicator_pos`).
 
 ## References
 
-* W. P. Ziemer, *Weakly Differentiable Functions*, Graduate Texts in Mathematics 120, Springer,
+* W. P. Ziemer, _Weakly Differentiable Functions_, Graduate Texts in Mathematics 120, Springer,
   1989, §2.1–§2.2.
-* W. Arendt and M. Kreuter, *Mapping theorems for Sobolev spaces of vector-valued functions*,
+* W. Arendt and M. Kreuter, _Mapping theorems for Sobolev spaces of vector-valued functions_,
   Studia Math. 240 (2018), 275–299.
 -/
 
@@ -57,12 +71,15 @@ open scoped ENNReal Topology RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **Scalar Sobolev regularity does not imply Bochner measurability.** Let
-`u : ℝ → lp (fun _ : ℝ => ℝ) 2` send `t` to the basis vector `lp.single 2 t 1` in non-separable
-`ℓ²(ℝ)`. Every continuous linear functional `ℓ` vanishes on `u t` outside a countable set, so
-`ℓ ∘ u =ᵐ[volume] 0` and `MemW1pLoc p ⊤ (ℓ ∘ u)` holds for every `p : ℝ≥0∞`; yet `u` has discrete
-uncountable essential range on `[0, 1]`, so `u` fails `MemLpLoc p Set.univ` (and hence
-`MemW1pLoc p ⊤`) for every `p : ℝ≥0∞`. -/
+/-- *Scalar Sobolev regularity does not imply Bochner measurability.* Let $`u : \mathbb{R} \to`
+{lean}`lp (fun _ : ℝ => ℝ) 2` send $`t` to the basis vector {name}`lp.single` applied to $`2`, $`t`
+and $`1` in non-separable $`\mathcal{l}^2(\mathbb{R})`. Every continuous linear functional
+$`\mathcal{l}` vanishes on $`u(t)` outside a countable set, so $`\ell \circ u = 0`
+{name}`MeasureTheory.volume`-almost everywhere and the property {name}`TauCeti.MemW1pLoc` (exponent
+$`p`, set $`\top`) of $`\ell \circ u` holds for every $`p : \mathbb{R}\ge0\infty`; yet $`u` has
+discrete uncountable essential range on $`[0, 1]`, so $`u` fails {name}`TauCeti.MemLpLoc` (exponent
+$`p`, set {name}`Set.univ`) (and hence {name}`TauCeti.MemW1pLoc` (exponent $`p`, set $`\top`)) for
+every $`p : \mathbb{R}\ge0\infty`. -/
 theorem forall_strongDual_memW1pLoc_and_not_memLpLoc_lpSingle (p : ℝ≥0∞) :
     (∀ ℓ : StrongDual ℝ (lp (fun _ : ℝ => ℝ) 2),
       MemW1pLoc p ⊤ (fun t : ℝ => ℓ (lp.single 2 t (1 : ℝ)))) ∧
@@ -102,17 +119,18 @@ theorem forall_strongDual_memW1pLoc_and_not_memLpLoc_lpSingle (p : ℝ≥0∞) :
       rw [lp.single_apply_self, lp.single_apply_ne _ _ _ hxy, sub_zero]
     simpa [heval] using hle
 
-/-- The identity map of a finite-dimensional real normed space belongs to `MemW1pLoc p Ω` on every
-open set and for every exponent `p : ℝ≥0∞`. -/
+/-- The identity map of a finite-dimensional real normed space satisfies {name}`MemW1pLoc` on every
+open set and for every exponent $`p : \mathbb{R}\ge0\infty`. -/
 theorem memW1pLoc_id {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
     (p : ℝ≥0∞) (Ω : Opens E) :
     MemW1pLoc p Ω (id : E → E) μ :=
   (ContinuousLinearMap.id ℝ E).memW1pLoc
 
-/-- **Sharpness on the unit radial map.** On a finite-dimensional real inner product space `E` of
-dimension `d ≥ 2` and an open set `Ω` containing `0`, the unit radial map `x ↦ ‖x‖⁻¹ • x` belongs
-to `MemW1pLoc p Ω` if and only if `p < Module.finrank ℝ E`. -/
+/-- *Sharpness on the unit radial map.* On a finite-dimensional real inner product space {lean}`E`
+of dimension $`d \ge 2` and an open set {lean}`Ω` containing $`0`, the unit radial map
+$`x \mapsto \|x\|^{-1} x` belongs to the class {name}`TauCeti.MemW1pLoc` with exponent $`p` on
+$`\Omega` if and only if {lean}`p < Module.finrank ℝ E`. -/
 theorem memW1pLoc_norm_inv_smul_iff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure]
@@ -164,10 +182,12 @@ theorem memW1pLoc_norm_inv_smul_iff {E : Type*} [NormedAddCommGroup E] [InnerPro
       rw [Real.norm_of_nonneg (by positivity), ← Real.rpow_neg_one]
       exact norm_rpow_smul_id_add_smulRight_le (-1) x
 
-/-- **Jump discontinuities across hyperplanes are not in `MemW1pLoc`.** While the indicator of
-`{x : E | 0 < ℓ x}` belongs to `MemLpLoc p Ω` for every `p` (`StrongDual.memLpLoc_indicator_pos`),
-it belongs to `MemW1pLoc p Ω` for *no* exponent `p : ℝ≥0∞` whenever `ℓ ≠ 0` and `Ω` meets
-`{x | ℓ x = 0}`. -/
+/-- *Jump discontinuities across hyperplanes are not in {name}`MemW1pLoc`.* While the indicator of
+{lean}`{x : E | 0 < ℓ x}` belongs to the class {name}`TauCeti.MemLpLoc` with exponent $`p` on
+$`\Omega` for every {lean}`p` ({name}`StrongDual.memLpLoc_indicator_pos`), it belongs to the class
+{name}`TauCeti.MemW1pLoc` with exponent $`p` on $`\Omega` for _no_ exponent
+$`p : \mathbb{R}\ge0\infty` whenever $`\mathcal{l} \ne 0` and {lean}`Ω` meets {lean}`{x | ℓ x = 0}`.
+-/
 theorem not_memW1pLoc_indicator_pos {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {μ : Measure E} [μ.IsAddHaarMeasure]

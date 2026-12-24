@@ -14,49 +14,56 @@ import TauCeti.MeasureTheory.Function.MemLpLoc.Ball
 import TauCeti.MeasureTheory.Integral.Average.InfEDist
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of critical local Sobolev maps on small balls
 
-Let `E` be a nontrivial finite-dimensional real inner product space of dimension `d`, with an
-additive Haar measure `μ`, and let `F` be a finite-dimensional real normed space. A map
-`u : E → F` with a weak derivative `Du` has, on every ball `B` on which `u` and `Du` are `Lᵈ`,
+Let $`E` be a nontrivial finite-dimensional real inner product space of dimension $`d`, with an
+additive Haar measure $`\mu`, and let $`F` be a finite-dimensional real normed space. A map
+$`u : E \to F` with a weak derivative $`Du` has, on every ball $`B` on which $`u` and $`Du` are
+$`L^d`,
 
-`⨍_B ‖u - u_B‖ ≤ C ‖Du‖_{Lᵈ(B)}`,
+$`⨍_B \|u - u_B\| \le C \|Du\|_{L^d(B)}`,
 
-with `C` depending only on `E`, `μ` and `F`, not on the radius of `B`
-(`TauCeti.exists_setLAverage_enorm_sub_setAverage_ball_le`). For real-valued maps this is the
-borderline embedding `W^{1,d} ⊆ BMO` (`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`);
-the vector-valued bound follows in the coordinates of a basis of `F`.
+with $`C` depending only on $`E`, $`\mu` and $`F`, not on the radius of $`B`
+({forward}`TauCeti.exists_setLAverage_enorm_sub_setAverage_ball_le`). For real-valued maps this is
+the borderline embedding $`W^{1,d} \subseteq \mathrm{BMO}`
+({name}`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`); the vector-valued bound
+follows in the coordinates of a basis of $`F`.
 
-Suppose now that `u` takes values in a set `K ⊆ F` almost everywhere. An average of `u` with a
-weight `ρ` of integral one, vanishing off a ball `B` and bounded by `c / μ(B)` there, such as a
-mollification of `u` at a point, lies near `K`:
+Suppose now that $`u` takes values in a set $`K \subseteq F` almost everywhere. An average of $`u`
+with a weight $`\rho` of integral one, vanishing off a ball $`B` and bounded by $`c / \mu(B)` there,
+such as a mollification of $`u` at a point, lies near $`K`:
 
-`infEDist (∫ ρ u) K ≤ (1 + c) C ‖Du‖_{Lᵈ(B)}`
+$`\operatorname{infEDist}\left(\int \rho u, K\right) \le (1 + c) C \|Du\|_{L^d(B)}`
 
-(`TauCeti.exists_infEDist_integral_smul_le`). For `u ∈ W^{1,d}_loc(Ω; F)` the right side tends to
-`0` with the radius, uniformly for centres in a compact subset of `Ω`
-(`TauCeti.MemLpLoc.exists_pos_forall_eLpNorm_restrict_ball_le`). Hence all such averages over
-small enough balls centred in a compact set lie in a prescribed neighbourhood of `K`
-(`TauCeti.MemW1pLoc.exists_pos_forall_infEDist_integral_smul_lt`). This holds although `u` need
-not be continuous at the critical exponent. For a compact submanifold `K`, the mollifications of
-`u` therefore lie in a tubular neighbourhood of `K`, where the nearest-point retraction onto `K`
-is smooth; composing with it gives `K`-valued maps, the candidates for smooth approximations of
-`u` (smoothness of the mollifications and convergence to `u` are not proved here).
+({forward}`TauCeti.exists_infEDist_integral_smul_le`). For
+$`u \in W^{1,d}_{\mathrm{loc}}(\Omega; F)` the right side tends to $`0` with the radius, uniformly
+for centres in a compact subset of $`\Omega`
+({name}`TauCeti.MemLpLoc.exists_pos_forall_eLpNorm_restrict_ball_le`). Hence all such averages over
+small enough balls centred in a compact set lie in a prescribed neighbourhood of $`K`
+({forward}`TauCeti.MemW1pLoc.exists_pos_forall_infEDist_integral_smul_lt`). This holds although $`u`
+need not be continuous at the critical exponent. For a compact submanifold $`K`, the mollifications
+of $`u` therefore lie in a tubular neighbourhood of $`K`, where the nearest-point retraction onto
+$`K` is smooth; composing with it gives $`K`-valued maps, the candidates for smooth approximations
+of $`u` (smoothness of the mollifications and convergence to $`u` are not proved here).
 
 ## Main declarations
 
-* `TauCeti.exists_setLAverage_enorm_sub_setAverage_ball_le`: the scale-invariant mean oscillation
-  bound on balls for vector-valued maps.
-* `TauCeti.exists_infEDist_integral_smul_le`: weighted averages over a ball of a map with values
-  in `K` lie within a multiple of `‖Du‖_{Lᵈ(B)}` of `K`.
-* `TauCeti.MemW1pLoc.exists_pos_forall_infEDist_integral_smul_lt`: for `u ∈ W^{1,d}_loc`, weighted
-  averages over small balls centred in a compact set are uniformly close to `K`.
+* {forward}`TauCeti.exists_setLAverage_enorm_sub_setAverage_ball_le`: the scale-invariant mean
+  oscillation bound on balls for vector-valued maps.
+* {forward}`TauCeti.exists_infEDist_integral_smul_le`: weighted averages over a ball of a map with
+  values in $`K` lie within a multiple of $`\|Du\|_{L^d(B)}` of $`K`.
+* {forward}`TauCeti.MemW1pLoc.exists_pos_forall_infEDist_integral_smul_lt`: for
+  $`u \in W^{1,d}_{\mathrm{loc}}`, weighted averages over small balls centred in a compact set are
+  uniformly close to $`K`.
 
 ## References
 
-* R. Schoen and K. Uhlenbeck, *Boundary regularity and the Dirichlet problem for harmonic maps*,
+* R. Schoen and K. Uhlenbeck, _Boundary regularity and the Dirichlet problem for harmonic maps_,
   J. Differential Geom. 18 (1983), 253–268, §4.
 * S.-J. Oh and D. Tataru, *The hyperbolic Yang–Mills equation for connections in an arbitrary
   topological class*, Comm. Math. Phys. 365 (2019), arXiv:1709.08604, Lemma 3.2.
@@ -75,8 +82,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [Nontrivial E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The real-valued case of `TauCeti.exists_setLAverage_enorm_sub_setAverage_ball_le`, with the
-constant of `TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`. -/
+/-- The real-valued case of {forward}`TauCeti.exists_setLAverage_enorm_sub_setAverage_ball_le`, with
+the constant of {name}`TauCeti.W1p.setLAverage_enorm_value_sub_setAverage_ball_le`. -/
 private theorem setLAverage_enorm_sub_setAverage_ball_le_real {Ω : Opens E} {u : E → ℝ}
     {D : E → E →L[ℝ] ℝ} {x : E} {r : ℝ} (hB : ball x r ⊆ Ω) (hD : HasWeakFDerivOn μ Ω u D)
     (hu : MemLp u (finrank ℝ E) (μ.restrict (ball x r)))
@@ -106,11 +113,12 @@ private theorem setLAverage_enorm_sub_setAverage_ball_le_real {Ω : Opens E} {u 
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The mean oscillation of a vector-valued critical Sobolev map on a ball.** There is a constant
-`C`, depending only on `E`, `μ` and `F`, with the following property. Let `u : E → F` have a weak
-derivative `D` on an open set `Ω`, and let `B = B(x, r) ⊆ Ω` be a ball on which `u` and `D` are
-`Lᵈ`, where `d` is the dimension of `E`. Then `⨍_B ‖u - u_B‖ ≤ C ‖D‖_{Lᵈ(B)}`. The constant does
-not depend on the radius: the bound is invariant under dilations. -/
+/-- *The mean oscillation of a vector-valued critical Sobolev map on a ball.* There is a constant
+$`C`, depending only on {lean}`E`, {lean}`μ` and {lean}`F`, with the following property. Let
+$`u : E \to F` have a weak derivative $`D` on an open set $`\Omega`, and let
+$`B = B(x, r) \subseteq \Omega` be a ball on which $`u` and $`D` are $`L^d`, where $`d` is the
+dimension of {lean}`E`. Then $`⨍_B \|u - u_B\| \le C \|D\|_{L^d(B)}`. The constant does not depend
+on the radius: the bound is invariant under dilations. -/
 theorem exists_setLAverage_enorm_sub_setAverage_ball_le :
     ∃ C : ℝ≥0, ∀ {Ω : Opens E} {u : E → F} {D : E → E →L[ℝ] F} {x : E} {r : ℝ},
       ball x r ⊆ Ω → HasWeakFDerivOn μ Ω u D →
@@ -166,12 +174,13 @@ theorem exists_setLAverage_enorm_sub_setAverage_ball_le :
         simp only [eNorm_eq_nnNorm, ENNReal.coe_toNNReal hK₀]
         ring
 
-/-- **Weighted averages of a critical Sobolev map lie near its values.** There is a constant `C`,
-depending only on `E`, `μ` and `F`, with the following property. Let `u : E → F` have a weak
-derivative `D` on an open set `Ω`, let `B = B(x, r) ⊆ Ω` be a ball on which `u` and `D` are `Lᵈ`,
-where `d` is the dimension of `E`, and let `u` take values in a set `K` almost everywhere on `B`.
-If the weight `ρ` has integral `1`, vanishes off `B` and satisfies `|ρ| ≤ c / μ(B)` on `B`, then
-the weighted average `∫ ρ u` lies within `(1 + c) C ‖D‖_{Lᵈ(B)}` of `K`. -/
+/-- *Weighted averages of a critical Sobolev map lie near its values.* There is a constant $`C`,
+depending only on {lean}`E`, {lean}`μ` and {lean}`F`, with the following property. Let
+$`u : E \to F` have a weak derivative $`D` on an open set $`\Omega`, let
+$`B = B(x, r) \subseteq \Omega` be a ball on which $`u` and $`D` are $`L^d`, where $`d` is the
+dimension of {lean}`E`, and let $`u` take values in a set $`K` almost everywhere on $`B`. If the
+weight $`\rho` has integral $`1`, vanishes off $`B` and satisfies $`|\rho| \le c / \mu(B)` on $`B`,
+then the weighted average $`\int \rho u` lies within $`(1 + c) C \|D\|_{L^d(B)}` of $`K`. -/
 theorem exists_infEDist_integral_smul_le :
     ∃ C : ℝ≥0, ∀ {Ω : Opens E} {u : E → F} {D : E → E →L[ℝ] F} {K : Set F} {x : E} {r : ℝ}
       {ρ : E → ℝ} {c : ℝ≥0}, ball x r ⊆ Ω → HasWeakFDerivOn μ Ω u D →
@@ -188,12 +197,13 @@ theorem exists_infEDist_integral_smul_le :
   gcongr
   exact hC hB hD hu hDp
 
-/-- **Weighted averages over small balls of a `W^{1,d}_loc` map lie near its values.** Let
-`u ∈ W^{1,d}_loc(Ω; F)`, where `d` is the dimension of `E`, take values in a set `K` almost
-everywhere on `Ω`, and let `S ⊆ Ω` be compact. For every `c ≥ 0` and `ε > 0` there is `r₀ > 0`
-such that, for every ball `B = B(x, r)` with centre `x ∈ S` and radius `r ≤ r₀`, every average
-`∫ ρ u` with a weight `ρ` of integral `1` that vanishes off `B` and satisfies `|ρ| ≤ c / μ(B)` on
-`B` lies within `ε` of `K`. -/
+/-- *Weighted averages over small balls of a $`W^{1,d}_{\mathrm{loc}}` map lie near its values.* Let
+$`u \in W^{1,d}_{\mathrm{loc}}(\Omega; F)`, where $`d` is the dimension of {lean}`E`, take values in
+a set {lean}`K` almost everywhere on {lean}`Ω`, and let $`S \subseteq \Omega` be compact. For every
+$`c \ge 0` and $`\varepsilon > 0` there is $`r_0 > 0` such that, for every ball $`B = B(x, r)` with
+centre $`x \in S` and radius $`r \le r_0`, every average $`\int \rho u` with a weight $`\rho` of
+integral $`1` that vanishes off $`B` and satisfies $`|\rho| \le c / \mu(B)` on $`B` lies within
+{lean}`ε` of {lean}`K`. -/
 theorem MemW1pLoc.exists_pos_forall_infEDist_integral_smul_lt {Ω : Opens E} {u : E → F}
     {K : Set F} (hu : MemW1pLoc (finrank ℝ E) Ω u μ) (huK : ∀ᵐ y ∂μ.restrict Ω, u y ∈ K)
     {S : Set E} (hS : IsCompact S) (hSΩ : S ⊆ Ω) (c : ℝ≥0) {ε : ℝ≥0∞} (hε : 0 < ε) :

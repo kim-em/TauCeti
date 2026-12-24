@@ -8,21 +8,23 @@ module
 public import TauCeti.Analysis.Sobolev.GraphStep.Iterated
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
+set_option doc.verso true
+
 /-!
 # Sobolev regularity of a weak Fréchet derivative
 
-For a function `u` on an open set in a finite-dimensional real space and a weak Fréchet
-derivative `D`, membership of `u` in `W^{k+1,p}` is equivalent to membership of `u` in
-`Lᵖ` and of `D` in `W^{k,p}`. This connects the description by individual iterated weak
+For a function $`u` on an open set in a finite-dimensional real space and a weak Fréchet
+derivative $`D`, membership of $`u` in $`W^{k+1,p}` is equivalent to membership of $`u` in
+$`L^p` and of $`D` in $`W^{k,p}`. This connects the description by individual iterated weak
 directional derivatives with recursive descriptions by weak Fréchet derivatives.
 
 The target may be any real Banach space, and the exponent may be infinity. The measure is
-arbitrary. To lower the order, peel the first direction off each iterated derivative of `u`
-and assemble the resulting derivatives of `D` from its values on a finite basis.
+arbitrary. To lower the order, peel the first direction off each iterated derivative of $`u`
+and assemble the resulting derivatives of $`D` from its values on a finite basis.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.5 (weak derivatives and Sobolev spaces).
 -/
 
@@ -40,8 +42,8 @@ variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpa
   {μ : Measure E} {Ω : Opens E} {p : ℝ≥0∞} {k : ℕ} {u : E → X}
   {D : E → E →L[ℝ] X}
 
-/-- A weak Fréchet derivative in `W^{k,p}` gives membership of its primitive in `W^{k+1,p}`,
-provided the primitive lies in `Lᵖ`. -/
+/-- A weak Fréchet derivative in $`W^{k,p}` gives membership of its primitive in $`W^{k+1,p}`,
+provided the primitive lies in $`L^p`. -/
 theorem HasWeakFDerivOn.memWkp_succ [OpensMeasurableSpace E] (hD : HasWeakFDerivOn μ Ω u D)
     (hu : MemLp u p (μ.restrict Ω)) (hDp : MemWkp k p Ω D μ) :
     MemWkp (k + 1) p Ω u μ := by
@@ -58,7 +60,7 @@ theorem HasWeakFDerivOn.memWkp_succ [OpensMeasurableSpace E] (hD : HasWeakFDeriv
 
 variable [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- If `u ∈ W^{k+1,p}`, then its weak Fréchet derivative `D` belongs to `W^{k,p}`. -/
+/-- If $`u \in W^{k+1,p}`, then its weak Fréchet derivative {lean}`D` belongs to $`W^{k,p}`. -/
 theorem MemWkp.memWkp_of_hasWeakFDerivOn (hu : MemWkp (k + 1) p Ω u μ)
     (hD : HasWeakFDerivOn μ Ω u D) :
     MemWkp k p Ω D μ := by
@@ -92,8 +94,9 @@ theorem MemWkp.memWkp_of_hasWeakFDerivOn (hu : MemWkp (k + 1) p Ω u μ)
   exact memWkp_iff.2
     ⟨hGp.ae_eq ((hasWeakIteratedLineDerivOn_fin_zero_iff _).1 hG).2.2, hD_iter⟩
 
-/-- For a fixed weak Fréchet derivative `D`, the global Sobolev condition of order `k+1`
-is exactly the `Lᵖ` condition on the function and the Sobolev condition of order `k` on `D`. -/
+/-- For a fixed weak Fréchet derivative {lean}`D`, the global Sobolev condition of order $`k+1` is
+exactly the $`L^p` condition on the function and the Sobolev condition of order {lean}`k` on
+{lean}`D`. -/
 theorem HasWeakFDerivOn.memWkp_succ_iff (hD : HasWeakFDerivOn μ Ω u D) :
     MemWkp (k + 1) p Ω u μ ↔ MemLp u p (μ.restrict Ω) ∧ MemWkp k p Ω D μ :=
   ⟨fun hu => ⟨hu.memLp, hu.memWkp_of_hasWeakFDerivOn hD⟩,

@@ -7,47 +7,54 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap.RealCoordinates
 public import TauCeti.Analysis.Sobolev.Cylinder.WeakDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity of `W^{1,p}` solutions of Cauchy–Riemann equations on the cylinder
+# Regularity of $`W^{1,p}` solutions of Cauchy–Riemann equations on the cylinder
 
-Let `V` be a finite-dimensional real normed space, `2 < p < ∞`, and let `ℓ ≥ 1`. Consider a
-quasilinear first-order equation on the cylinder `ℝ × S¹`,
+Let $`V` be a finite-dimensional real normed space, $`2 < p < \infty`, and let $`\mathcal{l} \ge 1`.
+Consider a quasilinear first-order equation on the cylinder $`\mathbb{R} \times S^1`,
 
-`∂s u + A(z, u) ∂t u + G(z, u) = 0`,
+$`\partial s u + A(z, u) \partial t u + G(z, u) = 0`,
 
-with coefficients `A : ℝ × ℝ → V → End V` and `G : ℝ × ℝ → V → V` of class `C^ℓ` jointly in
-`(z, x)`, of period one in `t`, and with `A(z, u z)² = -1`, such as the Floer equation
-`∂s u + J(u) (∂t u - X_H(u)) = 0`, where `A = J` and `G = -J X_H`. Its solutions near a `C^ℓ`
-reference map `w` of the cylinder are sought in the form `u = w + ξ` with an increment
-`x = (ξ, ξ_s, ξ_t)` in the Sobolev space `W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.W1p`), whose
-value `ξ` is continuous by the Sobolev embedding (`TauCeti.CylinderSobolev.continuousValue`). Such a
-`u` is a solution when
+with coefficients $`A : \mathbb{R} \times \mathbb{R} \to V \to \operatorname{End} V` and
+$`G : \mathbb{R} \times \mathbb{R} \to V \to V` of class $`C^{\mathcal{l}}` jointly in $`(z, x)`, of
+period one in $`t`, and with $`A(z, u z)^2 = -1`, such as the Floer equation
+$`\partial s u + J(u) (\partial t u - X_H(u)) = 0`, where $`A = J` and $`G = -J X_H`. Its solutions
+near a $`C^{\mathcal{l}}` reference map $`w` of the cylinder are sought in the form $`u = w + \xi`
+with an increment $`x = (\xi, \xi_s, \xi_t)` in the Sobolev space
+$`W^{1,p}(\mathbb{R} \times S^1, V)` ({name}`TauCeti.CylinderSobolev.W1p`), whose value $`\xi` is
+continuous by the Sobolev embedding ({name}`TauCeti.CylinderSobolev.continuousValue`). Such a $`u`
+is a solution when
 
-`∂s w + ξ_s + A(z, u) (∂t w + ξ_t) + G(z, u) = 0`
+$`\partial s w + \xi_s + A(z, u) (\partial t w + \xi_t) + G(z, u) = 0`
 
-almost everywhere on the strip `ℝ × [0, 1]`. This file shows that every such solution is of class
-`C^ℓ` on the plane (`TauCeti.CylinderSobolev.contDiff_add_continuousValue_of_ae_eq_zero`), and
-smooth when the data are.
+almost everywhere on the strip $`\mathbb{R} \times [0, 1]`. This file shows that every such solution
+is of class $`C^{\mathcal{l}}` on the plane
+({forward}`TauCeti.CylinderSobolev.contDiff_add_continuousValue_of_ae_eq_zero`), and smooth when the
+data are.
 
-The jet components `ξ_s` and `ξ_t` are the weak partial derivatives of `ξ` on the plane
-(`TauCeti.CylinderSobolev.exists_hasWeakFDerivOn_continuousValue`), and all terms of the equation
-have period one in `t`, so it holds almost everywhere on the plane
-(`TauCeti.CylinderSobolev.ae_of_ae_stripMeasure_of_periodic`). Interior elliptic bootstrapping in
-the real coordinates `(s, t)` (`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`, which
-reads `u` in the complex coordinate `z = s + i t` as a weak solution of
-`∂s u + J(z, u) ∂t u = η(z, u)` with `J = A` and `η = -G`) then gives its regularity.
+The jet components $`\xi_s` and $`\xi_t` are the weak partial derivatives of $`\xi` on the plane
+({name}`TauCeti.CylinderSobolev.exists_hasWeakFDerivOn_continuousValue`), and all terms of the
+equation have period one in $`t`, so it holds almost everywhere on the plane
+({name}`TauCeti.CylinderSobolev.ae_of_ae_stripMeasure_of_periodic`). Interior elliptic bootstrapping
+in the real coordinates $`(s, t)` ({name}`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`,
+which reads $`u` in the complex coordinate $`z = s + i t` as a weak solution of
+$`\partial s u + J(z, u) \partial t u = \eta(z, u)` with $`J = A` and $`\eta = -G`) then gives its
+regularity.
 
-In the Floer theory of the cylinder, the nonlinear Floer section is formed on `W^{1,p}` increments
+In the Floer theory of the cylinder, the nonlinear Floer section is formed on $`W^{1,p}` increments
 of a reference map, and its zeros near a solution are the solutions of this form. This is the
 regularity half of the statement that they are smooth Floer cylinders, the input of the
-transversality and gluing arguments which take place in `W^{1,p}`.
+transversality and gluing arguments which take place in $`W^{1,p}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.4
-  (elliptic bootstrapping) and Section 3.1, on the regularity of `W^{1,p}` solutions of the
-  nonlinear Cauchy–Riemann equation for `p > 2`.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.4
+  (elliptic bootstrapping) and Section 3.1, on the regularity of $`W^{1,p}` solutions of the
+  nonlinear Cauchy–Riemann equation for $`p > 2`.
 -/
 
 public section
@@ -62,12 +69,13 @@ open StripSobolev (jet jet_apply stripMeasure)
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`W^{1,p}` solutions of Cauchy–Riemann equations on the cylinder are regular.** Let
-`2 < p < ∞` and `1 ≤ ℓ ≤ ∞`, let `w` be a `C^ℓ` map of period one in `t`, and let `A` and `G` be
-of class `C^ℓ` jointly in `(z, x)`, of period one in `t`. If `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}` and
-`u = w + ξ`, with `ξ` its continuous representative, satisfies `A(z, u z)² = -1` and the equation
-`∂s w + ξ_s + A(z, u) (∂t w + ξ_t) + G(z, u) = 0` almost everywhere on the strip, then `u` is of
-class `C^ℓ` on the plane. -/
+/-- *$`W^{1,p}` solutions of Cauchy–Riemann equations on the cylinder are regular.* Let
+$`2 < p < \infty` and $`1 \le \mathcal{l} \le \infty`, let {lean}`w` be a $`C^{\mathcal{l}}` map of
+period one in $`t`, and let {lean}`A` and {lean}`G` be of class $`C^{\mathcal{l}}` jointly in
+$`(z, x)`, of period one in $`t`. If $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}` and $`u = w + \xi`, with
+$`\xi` its continuous representative, satisfies $`A(z, u z)^2 = -1` and the equation
+$`\partial s w + \xi_s + A(z, u) (\partial t w + \xi_t) + G(z, u) = 0` almost everywhere on the
+strip, then $`u` is of class $`C^{\mathcal{l}}` on the plane. -/
 theorem contDiff_add_continuousValue_of_ae_eq_zero (hp : 2 < p) (hpt : p ≠ ∞) {ℓ : ℕ∞}
     (hℓ : 1 ≤ ℓ) {w : ℝ × ℝ → V} (hw : ContDiff ℝ ℓ w) (hwper : ∀ s t, w (s, t + 1) = w (s, t))
     {A : ℝ × ℝ → V → V →L[ℝ] V} {G : ℝ × ℝ → V → V}

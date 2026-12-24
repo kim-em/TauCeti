@@ -11,94 +11,107 @@ public import TauCeti.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domains with Lipschitz boundary
 
-`Set.IsLipschitzChart` is the shared uncentred geometric chart in an arbitrary real normed
-ambient space. `Set.IsLipschitzChartWith` adds normalization of its graph at zero, as required
-by the Sobolev consumers. `Set.IsLipschitzDomain` allows the bound to vary along the frontier;
-`Set.IsLipschitzDomainWith` retains its distinct uniform quantitative bound. The theorem
-`Set.isLipschitzDomain_iff_forall_exists_isLipschitzDomainAtWith` relates these conditions.
+{forward}`Set.IsLipschitzChart` is the shared uncentred geometric chart in an arbitrary real normed
+ambient space. {forward}`Set.IsLipschitzChartWith` adds normalization of its graph at zero, as
+required by the Sobolev consumers. {forward}`Set.IsLipschitzDomain` allows the bound to vary along
+the frontier; {forward}`Set.IsLipschitzDomainWith` retains its distinct uniform quantitative bound.
+The theorem {forward}`Set.isLipschitzDomain_iff_forall_exists_isLipschitzDomainAtWith` relates these
+conditions.
 
 Charts can be recentred and transported by affine isometries or positive dilation. Domains
 with compact frontier have finite chart covers with a common bound; epigraphs of globally
 Lipschitz functions are examples.
 
-Inside the cylinder of a chart the closure of `Ω` is the region on or above the graph, so the
-exterior `(closure Ω)ᶜ` is the region strictly below it. Reflecting the normal coordinate turns
-this into the region above the negated graph: the exterior of a Lipschitz domain is again a
-Lipschitz domain, with the same Lipschitz constants and the same frontier. A Lipschitz domain is
-also regular open, `interior (closure Ω) = Ω`, so the closure of its exterior is `Ωᶜ`.
+Inside the cylinder of a chart the closure of $`\Omega` is the region on or above the graph, so the
+exterior $`(\operatorname{closure}(\Omega))^c` is the region strictly below it. Reflecting the
+normal coordinate turns this into the region above the negated graph: the exterior of a Lipschitz
+domain is again a Lipschitz domain, with the same Lipschitz constants and the same frontier. A
+Lipschitz domain is also regular open,
+$`\operatorname{interior}(\operatorname{closure}(\Omega)) = \Omega`, so the closure of its exterior
+is $`\Omega^c`.
 
-A shared chart identifies a set in a real normed ambient space with an epigraph inside
-a cylinder in the real normed model space `WithLp 2 (ℝ × E)`. The centered predicate
-`Set.IsLipschitzChartWith` additionally requires that the graph pass through the chart centre.
-For centered charts the normal and tangential radii can be reduced without changing the
+A shared chart identifies a set in a real normed ambient space with an epigraph inside a cylinder in
+the real normed model space {forward_lean}`WithLp 2 (ℝ × E)`. The centered predicate
+{forward}`Set.IsLipschitzChartWith` additionally requires that the graph pass through the chart
+centre. For centered charts the normal and tangential radii can be reduced without changing the
 coordinates or the graph. Shared charts have no normalization requirement on the graph.
 
-The global predicate `Set.IsLipschitzDomainWith` requires a chart centred at every frontier point,
-with a single Lipschitz bound for all local graphs. It is invariant under affine isometries and
-positive dilations, and on a compact part of the frontier finitely many charts suffice. These are
-the geometric hypotheses used to transport Sobolev trace and extension operators from a flat
+The global predicate {forward}`Set.IsLipschitzDomainWith` requires a chart centred at every frontier
+point, with a single Lipschitz bound for all local graphs. It is invariant under affine isometries
+and positive dilations, and on a compact part of the frontier finitely many charts suffice. These
+are the geometric hypotheses used to transport Sobolev trace and extension operators from a flat
 half-space through boundary charts and to patch them with a partition of unity.
 
-Locally Lipschitz boundary graphs extend to global graphs with the same constant and radii,
-using Mathlib's `LipschitzOnWith.extend_real`. The open set `TauCeti.chartEpigraph` and its
+Locally Lipschitz boundary graphs extend to global graphs with the same constant and radii, using
+Mathlib's {name}`LipschitzOnWith.extend_real`. The open set {forward}`TauCeti.chartEpigraph` and its
 support-containment lemmas provide the shared geometry for chart trace and extension operators.
 
 ## Main declarations
 
-* `TauCeti.normalCylinder`: the product cylinder used by boundary charts.
-* `Set.isLipschitzChart_of_forall_mem_iff`: a chart whose cylinder meets a set exactly above a
-  Lipschitz graph is a Lipschitz boundary chart.
-* `Set.IsLipschitzChart.compl_closure`: a Lipschitz chart of `Ω`, with its normal coordinate
-  reflected, is a Lipschitz chart of `(closure Ω)ᶜ`, with the negated graph.
-* `Set.IsLipschitzChart.exists_preimage_normalCylinder_subset`: a chart centred at `x`
-  restricts to a cylinder whose preimage lies in any given neighbourhood of `x`.
-* `Set.IsLipschitzDomain.compl_closure`: the exterior of a Lipschitz domain is a Lipschitz domain.
-* `Set.IsLipschitzDomain.interior_closure`: a Lipschitz domain is regular open.
-* `Set.IsLipschitzDomain.frontier_closure`: the closure of a Lipschitz domain has the same
+* {forward}`TauCeti.normalCylinder`: the product cylinder used by boundary charts.
+* {forward}`Set.isLipschitzChart_of_forall_mem_iff`: a chart whose cylinder meets a set exactly
+  above a Lipschitz graph is a Lipschitz boundary chart.
+* {forward}`Set.IsLipschitzChart.compl_closure`: a Lipschitz chart of $`\Omega`, with its normal
+  coordinate reflected, is a Lipschitz chart of $`(\operatorname{closure}(\Omega))^c`, with the
+  negated graph.
+* {forward}`Set.IsLipschitzChart.exists_preimage_normalCylinder_subset`: a chart centred at $`x`
+  restricts to a cylinder whose preimage lies in any given neighbourhood of $`x`.
+* {forward}`Set.IsLipschitzDomain.compl_closure`: the exterior of a Lipschitz domain is a Lipschitz
+  domain.
+* {forward}`Set.IsLipschitzDomain.interior_closure`: a Lipschitz domain is regular open.
+* {forward}`Set.IsLipschitzDomain.frontier_closure`: the closure of a Lipschitz domain has the same
   frontier.
-* `Set.apply_fst_eq_of_mem_frontier_of_symm_mem_iff`: inside a chart with a continuous graph, the
-  boundary lies on the graph.
-* `Set.IsLipschitzDomain.finiteDimensional_of_isCompact_frontier`: a nonempty compact Lipschitz
-  boundary forces the model space to be finite-dimensional.
-* `Set.IsLipschitzChartWith`: a Lipschitz boundary chart with given coordinates, graph and radii.
-* `Set.IsLipschitzDomainAtWith`: the existence of a Lipschitz boundary chart centred at one point.
-* `Set.IsLipschitzDomainWith`: an open set with the local graph condition at every frontier point.
-* `Set.IsLipschitzChart.symm_mem_of_mul_norm_lt_fst`,
-  `Set.IsLipschitzChart.symm_notMem_of_fst_lt_neg_mul_norm`: a chart whose graph passes through
-  the centre contains the upward cone and misses the downward cone of its cylinder.
-* `Set.IsLipschitzChartWith.lipschitzWith`, `Set.IsLipschitzChartWith.apply_zero`: the graph of a
-  chart is `L`-Lipschitz and passes through the centre.
-* `TauCeti.exists_isLipschitzChartWith_of_lipschitzOnWith`: extension of a local Lipschitz graph
-  to a global graph defining the same boundary chart.
-* `Set.IsLipschitzChartWith.mono_radii`: restriction of a chart to a smaller cylinder.
-* `Set.IsLipschitzChartWith.exists_mono_radii_two_mul_lt`: restriction to a cylinder whose
-  normal radius exceeds twice the graph's tangential rise.
-* `Set.IsLipschitzChartWith.smul`: positive dilation of a chart, with explicit coordinates
-  `TauCeti.dilateConj`, graph and radii.
-* `Set.IsLipschitzDomainWith.smul`: positive dilations preserve Lipschitz domains and constants.
-* `Set.isLipschitzDomainWith_image_iff`: the image of a set `Ω ⊆ F` under an affine isometry onto
-  the model space is a Lipschitz domain exactly when `Ω` is open with a chart at every frontier
+* {forward}`Set.apply_fst_eq_of_mem_frontier_of_symm_mem_iff`: inside a chart with a continuous
+  graph, the boundary lies on the graph.
+* {forward}`Set.IsLipschitzDomain.finiteDimensional_of_isCompact_frontier`: a nonempty compact
+  Lipschitz boundary forces the model space to be finite-dimensional.
+* {forward}`Set.IsLipschitzChartWith`: a Lipschitz boundary chart with given coordinates, graph and
+  radii.
+* {forward}`Set.IsLipschitzDomainAtWith`: the existence of a Lipschitz boundary chart centred at one
   point.
-* `Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_cover`: the frontier of a bounded
-  Lipschitz domain is covered by finitely many chart cylinders with a common Lipschitz constant.
-* `Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_two_mul_lt_cover`: the frontier of
-  a bounded Lipschitz domain is covered by finitely many shortened chart cylinders.
-* `Set.IsLipschitzDomain.exists_isLipschitzDomainWith`: a Lipschitz domain with compact frontier
-  has a uniform Lipschitz bound.
-* `Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`: a bounded Lipschitz domain with
-  nonempty frontier in a proper space is carried by one of its boundary charts onto a Lipschitz
+* {forward}`Set.IsLipschitzDomainWith`: an open set with the local graph condition at every frontier
+  point.
+* {forward}`Set.IsLipschitzChart.symm_mem_of_mul_norm_lt_fst`,
+  {forward}`Set.IsLipschitzChart.symm_notMem_of_fst_lt_neg_mul_norm`: a chart whose graph passes
+  through the centre contains the upward cone and misses the downward cone of its cylinder.
+* {forward}`Set.IsLipschitzChartWith.lipschitzWith`, {forward}`Set.IsLipschitzChartWith.apply_zero`:
+  the graph of a chart is $`L`-Lipschitz and passes through the centre.
+* {forward}`TauCeti.exists_isLipschitzChartWith_of_lipschitzOnWith`: extension of a local Lipschitz
+  graph to a global graph defining the same boundary chart.
+* {forward}`Set.IsLipschitzChartWith.mono_radii`: restriction of a chart to a smaller cylinder.
+* {forward}`Set.IsLipschitzChartWith.exists_mono_radii_two_mul_lt`: restriction to a cylinder whose
+  normal radius exceeds twice the graph's tangential rise.
+* {forward}`Set.IsLipschitzChartWith.smul`: positive dilation of a chart, with explicit coordinates
+  {name}`TauCeti.dilateConj`, graph and radii.
+* {forward}`Set.IsLipschitzDomainWith.smul`: positive dilations preserve Lipschitz domains and
+  constants.
+* {forward}`Set.isLipschitzDomainWith_image_iff`: the image of a set $`\Omega \subseteq F` under an
+  affine isometry onto the model space is a Lipschitz domain exactly when $`\Omega` is open with a
+  chart at every frontier point.
+* {forward}`Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_cover`: the frontier of a
+  bounded Lipschitz domain is covered by finitely many chart cylinders with a common Lipschitz
+  constant.
+* {forward}`Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_two_mul_lt_cover`: the
+  frontier of a bounded Lipschitz domain is covered by finitely many shortened chart cylinders.
+* {forward}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith`: a Lipschitz domain with compact
+  frontier has a uniform Lipschitz bound.
+* {forward}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`: a bounded Lipschitz domain
+  with nonempty frontier in a proper space is carried by one of its boundary charts onto a Lipschitz
   domain of the model space with a uniform Lipschitz bound.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5.
-* W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*, §3.1.
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, §4.3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5.
+* W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_, §3.1.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1.
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, §4.3.
 -/
 
 public section
@@ -112,8 +125,8 @@ open scoped NNReal Pointwise
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- The open product cylinder of normal radius `a` and tangential radius `b`, centred at the
-origin of `WithLp 2 (ℝ × E)`. -/
+/-- The open product cylinder of normal radius {lean}`a` and tangential radius {lean}`b`, centred at
+the origin of {lean}`WithLp 2 (ℝ × E)`. -/
 def normalCylinder (a b : ℝ) : Set (WithLp 2 (ℝ × E)) :=
   {x | x.fst ∈ Ioo (-a) a ∧ x.snd ∈ ball 0 b}
 
@@ -147,8 +160,9 @@ theorem normalCylinder_mono {a b a' b' : ℝ} (ha : a' ≤ a) (hb : b' ≤ b) :
   simp only [mem_normalCylinder] at hx ⊢
   exact ⟨lt_of_le_of_lt (neg_le_neg ha) hx.1, hx.2.1.trans_le ha, hx.2.2.trans_le hb⟩
 
-/-- If `|p.fst| + a' ≤ a` and `‖p.snd‖ + b' ≤ b`, the translate by `p` of a point of the
-cylinder with radii `a'`, `b'` lies in the cylinder with radii `a`, `b`. -/
+/-- If {lean}`|p.fst| + a' ≤ a` and {lean}`‖p.snd‖ + b' ≤ b`, the translate by {lean}`p` of a point
+of the cylinder with radii {lean}`a'`, {lean}`b'` lies in the cylinder with radii {lean}`a`,
+{lean}`b`. -/
 theorem add_mem_normalCylinder {a b a' b' : ℝ} {p w : WithLp 2 (ℝ × E)} (ha : |p.fst| + a' ≤ a)
     (hb : ‖p.snd‖ + b' ≤ b) (hw : w ∈ normalCylinder a' b') : p + w ∈ normalCylinder a b := by
   rw [mem_normalCylinder] at hw ⊢
@@ -156,7 +170,7 @@ theorem add_mem_normalCylinder {a b a' b' : ℝ} {p w : WithLp 2 (ℝ × E)} (ha
   exact ⟨by linarith [neg_abs_le p.fst], by linarith [le_abs_self p.fst],
     by linarith [norm_add_le p.snd w.snd]⟩
 
-/-- Every point lies in the cylinder with radii `|x.fst| + 1` and `‖x.snd‖ + 1`. -/
+/-- Every point lies in the cylinder with radii {lean}`|x.fst| + 1` and {lean}`‖x.snd‖ + 1`. -/
 theorem mem_normalCylinder_abs_add_one (x : WithLp 2 (ℝ × E)) :
     x ∈ normalCylinder (|x.fst| + 1) (‖x.snd‖ + 1) := by
   rw [mem_normalCylinder]
@@ -177,7 +191,7 @@ theorem zero_mem_normalCylinder {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
     (0 : WithLp 2 (ℝ × E)) ∈ normalCylinder a b := by
   simp [ha, hb]
 
-/-- Dilating a normal product cylinder by `c > 0` multiplies both radii by `c`. -/
+/-- Dilating a normal product cylinder by $`c > 0` multiplies both radii by {lean}`c`. -/
 theorem smul_normalCylinder [MulAction ℝ E] [NormSMulClass ℝ E] {c : ℝ} (hc : 0 < c)
     (a b : ℝ) :
     c • normalCylinder (E := E) a b = normalCylinder (c * a) (c * b) := by
@@ -201,23 +215,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Lipschitz boundary charts -/
 
-/-- A **Lipschitz boundary chart** of `Ω ⊆ F`. In the coordinates given by the affine isometry
-`e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)`, the part of `Ω` inside the open cylinder
-`normalCylinder h r` is the part of that cylinder strictly above the graph `x.fst = γ x.snd` of
-the `K`-Lipschitz function `γ : E → ℝ`. -/
+/-- A *Lipschitz boundary chart* of $`\Omega \subseteq F`. In the coordinates given by the affine
+isometry {lean}`e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)`, the part of {lean}`Ω` inside the open cylinder
+{lean}`(normalCylinder h r : Set (WithLp 2 (ℝ × E)))` is the part of that cylinder strictly above
+the graph $`x_1 = \gamma(x_2)` of the {lean}`K`-Lipschitz function $`\gamma : E \to \mathbb{R}`. -/
 structure IsLipschitzChart (Ω : Set F) (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (γ : E → ℝ) (K : ℝ≥0)
     (h r : ℝ) : Prop where
   /-- The cylinder has positive half-height. -/
   height_pos : 0 < h
   /-- The cylinder has positive radius. -/
   radius_pos : 0 < r
-  /-- The graph function is `K`-Lipschitz. -/
+  /-- The graph function is {lean}`K`-Lipschitz. -/
   lipschitzWith : LipschitzWith K γ
-  /-- Inside the cylinder, `Ω` is the region above the graph. -/
+  /-- Inside the cylinder, {lean}`Ω` is the region above the graph. -/
   image_inter_normalCylinder :
     e '' Ω ∩ normalCylinder h r = {x | γ x.snd < x.fst} ∩ normalCylinder h r
 
-/-- A chart whose cylinder meets `Ω` exactly above the graph of `γ` is a Lipschitz chart. -/
+/-- A chart whose cylinder meets {lean}`Ω` exactly above the graph of {lean}`γ` is a Lipschitz
+chart. -/
 theorem isLipschitzChart_of_forall_mem_iff {Ω : Set F} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)}
     {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ} (hh : 0 < h) (hr : 0 < r) (hγ : LipschitzWith K γ)
     (hmem : ∀ z ∈ normalCylinder h r, e.symm z ∈ Ω ↔ γ z.snd < z.fst) :
@@ -235,9 +250,10 @@ theorem isLipschitzChart_of_forall_mem_iff {Ω : Set F} {e : F ≃ᵃⁱ[ℝ] Wi
       simpa using hx
     · exact fun hx => ⟨_, hx, e.apply_symm_apply z⟩
 
-/-- **The boundary lies on the graph.** In a chart `e` in which, inside the normal cylinder of
-radii `a` and `b`, `Ω` is the region above the graph of a continuous `φ`, a frontier point `y` of
-`Ω` in the chart lies on the graph: `(e y).fst = φ (e y).snd`. -/
+/-- *The boundary lies on the graph.* In a chart {lean}`e` in which, inside the normal cylinder of
+radii {lean}`a` and {lean}`b`, {lean}`Ω` is the region above the graph of a continuous {lean}`φ`, a
+frontier point {lean}`y` of {lean}`Ω` in the chart lies on the graph:
+{lean}`(e y).fst = φ (e y).snd`. -/
 theorem apply_fst_eq_of_mem_frontier_of_symm_mem_iff {Ω : Set F} {y : F} (hyΩ : y ∈ frontier Ω)
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
     (hΩ : ∀ z ∈ normalCylinder a b, (e.symm z ∈ Ω ↔ φ z.snd < z.fst)) (hφ : Continuous φ)
@@ -257,14 +273,14 @@ namespace IsLipschitzChart
 
 variable {Ω : Set F} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
 
-/-- Inside the cylinder of a Lipschitz chart, the frontier of `Ω` is the graph. -/
+/-- Inside the cylinder of a Lipschitz chart, the frontier of {lean}`Ω` is the graph. -/
 theorem image_frontier_inter_normalCylinder (hc : IsLipschitzChart Ω e γ K h r) :
     e '' frontier Ω ∩ normalCylinder h r = {x | x.fst = γ x.snd} ∩ normalCylinder h r := by
   have hC := isOpen_normalCylinder (E := E) h r
   rw [e.image_frontier, ← frontier_inter_open_inter hC, hc.image_inter_normalCylinder,
     frontier_inter_open_inter hC, frontier_setOf_lt_fst hc.lipschitzWith.continuous]
 
-/-- Inside the cylinder of a Lipschitz chart, the closure of `Ω` is the region on or above the
+/-- Inside the cylinder of a Lipschitz chart, the closure of {lean}`Ω` is the region on or above the
 graph. -/
 theorem image_closure_inter_normalCylinder (hc : IsLipschitzChart Ω e γ K h r) :
     e '' closure Ω ∩ normalCylinder h r = {x | γ x.snd ≤ x.fst} ∩ normalCylinder h r := by
@@ -275,7 +291,7 @@ theorem image_closure_inter_normalCylinder (hc : IsLipschitzChart Ω e γ K h r)
   ext x
   simp [le_iff_lt_or_eq, eq_comm]
 
-/-- A point whose image lies in the cylinder of a Lipschitz chart belongs to `Ω` exactly when
+/-- A point whose image lies in the cylinder of a Lipschitz chart belongs to {lean}`Ω` exactly when
 its image lies above the graph. -/
 theorem mem_iff (hc : IsLipschitzChart Ω e γ K h r) {x : F} (hxC : e x ∈ normalCylinder h r) :
     x ∈ Ω ↔ γ (e x).snd < (e x).fst := by
@@ -283,15 +299,15 @@ theorem mem_iff (hc : IsLipschitzChart Ω e γ K h r) {x : F} (hxC : e x ∈ nor
   exact ⟨fun hx => (hc.image_inter_normalCylinder.subset ⟨hx, hxC⟩).1,
     fun hx => (hc.image_inter_normalCylinder.superset ⟨hx, hxC⟩).1⟩
 
-/-- A point whose image lies in the cylinder of a Lipschitz chart belongs to the closure of `Ω`
-exactly when its image lies on or above the graph. -/
+/-- A point whose image lies in the cylinder of a Lipschitz chart belongs to the closure of
+{lean}`Ω` exactly when its image lies on or above the graph. -/
 theorem mem_closure_iff (hc : IsLipschitzChart Ω e γ K h r) {x : F}
     (hxC : e x ∈ normalCylinder h r) : x ∈ closure Ω ↔ γ (e x).snd ≤ (e x).fst := by
   rw [← e.injective.mem_set_image]
   exact ⟨fun hx => (hc.image_closure_inter_normalCylinder.subset ⟨hx, hxC⟩).1,
     fun hx => (hc.image_closure_inter_normalCylinder.superset ⟨hx, hxC⟩).1⟩
 
-/-- A frontier point of `Ω` inside the cylinder of a Lipschitz chart lies on the graph. -/
+/-- A frontier point of {lean}`Ω` inside the cylinder of a Lipschitz chart lies on the graph. -/
 theorem fst_apply_eq_of_mem_frontier (hc : IsLipschitzChart Ω e γ K h r) {x : F}
     (hx : x ∈ frontier Ω) (hxC : e x ∈ normalCylinder h r) : (e x).fst = γ (e x).snd :=
   (hc.image_frontier_inter_normalCylinder.subset ⟨mem_image_of_mem e hx, hxC⟩).1
@@ -306,8 +322,8 @@ theorem mono (hc : IsLipschitzChart Ω e γ K h r) {h' r' : ℝ} (hh' : 0 < h') 
     have hsub := normalCylinder_mono (E := E) hh hr
     rw [← inter_eq_right.2 hsub, ← inter_assoc, hc.image_inter_normalCylinder, inter_assoc]
 
-/-- A Lipschitz chart centred at `x` restricts to a cylinder whose preimage lies in any given
-neighbourhood of `x`. -/
+/-- A Lipschitz chart centred at {lean}`x` restricts to a cylinder whose preimage lies in any given
+neighbourhood of {lean}`x`. -/
 theorem exists_preimage_normalCylinder_subset (hc : IsLipschitzChart Ω e γ K h r) {x : F}
     (hex : e x = 0) {V : Set F} (hV : V ∈ 𝓝 x) :
     ∃ ρ : ℝ, IsLipschitzChart Ω e γ K ρ ρ ∧ e ⁻¹' normalCylinder ρ ρ ⊆ V := by
@@ -321,14 +337,14 @@ theorem exists_preimage_normalCylinder_subset (hc : IsLipschitzChart Ω e γ K h
   have hρε : ρ + ρ ≤ ε := by linarith [min_le_right (min h r) (ε / 2)]
   simpa using hball (ball_subset_ball hρε (normalCylinder_subset_ball ρ ρ hy))
 
-/-- A `K`-Lipschitz chart is a `K'`-Lipschitz chart for every `K' ≥ K`. -/
+/-- A {lean}`K`-Lipschitz chart is a {lean}`K'`-Lipschitz chart for every $`K' \ge K`. -/
 theorem weaken (hc : IsLipschitzChart Ω e γ K h r) {K' : ℝ≥0} (hK : K ≤ K') :
     IsLipschitzChart Ω e γ K' h r :=
   { hc with lipschitzWith := hc.lipschitzWith.weaken hK }
 
-/-- Recentring a Lipschitz chart at the point `p` of the model: after translating by `-p`, the
-graph function becomes `y ↦ γ (y + p.snd) - p.fst`, and any cylinder whose translate by `p`
-lies in the original cylinder is again a chart. -/
+/-- Recentring a Lipschitz chart at the point {lean}`p` of the model: after translating by $`-p`,
+the graph function becomes {lean}`fun y => γ (y + p.snd) - p.fst`, and any cylinder whose translate
+by {lean}`p` lies in the original cylinder is again a chart. -/
 theorem trans_constVAdd (hc : IsLipschitzChart Ω e γ K h r) (p : WithLp 2 (ℝ × E)) {h' r' : ℝ}
     (hh' : 0 < h') (hr' : 0 < r') (hh : |p.fst| + h' ≤ h) (hr : ‖p.snd‖ + r' ≤ r) :
     IsLipschitzChart Ω (e.trans (AffineIsometryEquiv.constVAdd ℝ _ (-p)))
@@ -373,7 +389,7 @@ theorem preimage_normalCylinder_mem_nhds (hc : IsLipschitzChart Ω e γ K h r) {
   ((isOpen_normalCylinder h r).preimage e.continuous).mem_nhds
     (by simpa [hx] using zero_mem_normalCylinder (E := E) hc.height_pos hc.radius_pos)
 
-/-- Transporting a Lipschitz chart along an affine isometry `g : F ≃ᵃⁱ[ℝ] G`. -/
+/-- Transporting a Lipschitz chart along an affine isometry {lean}`g : F ≃ᵃⁱ[ℝ] G`. -/
 theorem image (hc : IsLipschitzChart Ω e γ K h r) (g : F ≃ᵃⁱ[ℝ] G) :
     IsLipschitzChart (g '' Ω) (g.symm.trans e) γ K h r :=
   { hc with
@@ -381,8 +397,9 @@ theorem image (hc : IsLipschitzChart Ω e γ K h r) (g : F ≃ᵃⁱ[ℝ] G) :
       simpa only [image_image, AffineIsometryEquiv.coe_trans, Function.comp_apply,
         AffineIsometryEquiv.symm_apply_apply] using hc.image_inter_normalCylinder }
 
-/-- Dilating a Lipschitz chart by a factor `c > 0`: the dilated set `c • Ω` has a chart with
-graph function `y ↦ c * γ (c⁻¹ • y)`, the same Lipschitz constant, and the dilated cylinder. -/
+/-- Dilating a Lipschitz chart by a factor $`c > 0`: the dilated set $`c \cdot \Omega` has a chart
+with graph function {lean}`fun y => c * γ (c⁻¹ • y)`, the same Lipschitz constant, and the dilated
+cylinder. -/
 theorem smul (hc : IsLipschitzChart Ω e γ K h r) {c : ℝ} (hc0 : 0 < c) :
     IsLipschitzChart (c • Ω) (dilateConj c e) (fun y => c * γ (c⁻¹ • y)) K (c * h) (c * r) := by
   refine ⟨mul_pos hc0 hc.height_pos, mul_pos hc0 hc.radius_pos, ?_, ?_⟩
@@ -408,8 +425,8 @@ theorem apply_zero_of_mem_frontier (hc : IsLipschitzChart Ω e γ K h r) {x : F}
     (hex ▸ zero_mem_normalCylinder hc.height_pos hc.radius_pos)
   simpa [hex] using this.symm
 
-/-- **Upward cone.** If the graph of a Lipschitz chart passes through the origin, every point of
-the cylinder above the cone `K * ‖y‖ < t` corresponds to a point of `Ω`. -/
+/-- *Upward cone.* If the graph of a Lipschitz chart passes through the origin, every point of
+the cylinder above the cone $`K \cdot \|y\| < t` corresponds to a point of {lean}`Ω`. -/
 theorem symm_mem_of_mul_norm_lt_fst (hc : IsLipschitzChart Ω e γ K h r) (hγ : γ 0 = 0)
     {z : WithLp 2 (ℝ × E)} (hz : z ∈ normalCylinder h r) (hlt : K * ‖z.snd‖ < z.fst) :
     e.symm z ∈ Ω := by
@@ -417,8 +434,8 @@ theorem symm_mem_of_mul_norm_lt_fst (hc : IsLipschitzChart Ω e γ K h r) (hγ :
   linarith [le_abs_self (γ z.snd), (Real.norm_eq_abs _).symm.trans_le
     (hc.lipschitzWith.norm_le_mul hγ z.snd)]
 
-/-- **Downward cone.** If the graph of a Lipschitz chart passes through the origin, no point of
-the cylinder below the cone `t < -(K * ‖y‖)` corresponds to a point of `Ω`. -/
+/-- *Downward cone.* If the graph of a Lipschitz chart passes through the origin, no point of
+the cylinder below the cone $`t < -(K \cdot \|y\|)` corresponds to a point of {lean}`Ω`. -/
 theorem symm_notMem_of_fst_lt_neg_mul_norm (hc : IsLipschitzChart Ω e γ K h r) (hγ : γ 0 = 0)
     {z : WithLp 2 (ℝ × E)} (hz : z ∈ normalCylinder h r)
     (hlt : z.fst < -(K * ‖z.snd‖)) : e.symm z ∉ Ω := by
@@ -426,9 +443,10 @@ theorem symm_notMem_of_fst_lt_neg_mul_norm (hc : IsLipschitzChart Ω e γ K h r)
   linarith [neg_abs_le (γ z.snd), (Real.norm_eq_abs _).symm.trans_le
     (hc.lipschitzWith.norm_le_mul hγ z.snd)]
 
-/-- **The exterior chart.** If `e` is a Lipschitz chart of `Ω` with graph `γ`, then `e` followed by
-the reflection `(t, y) ↦ (-t, y)` of the normal coordinate is a Lipschitz chart of the exterior
-`(closure Ω)ᶜ` with graph `-γ`, the same Lipschitz constant and the same cylinder. -/
+/-- *The exterior chart.* If {lean}`e` is a Lipschitz chart of {lean}`Ω` with graph {lean}`γ`, then
+{lean}`e` followed by the reflection $`(t, y) \mapsto (-t, y)` of the normal coordinate is a
+Lipschitz chart of the exterior {lean}`(closure Ω)ᶜ` with graph $`-\gamma`, the same Lipschitz
+constant and the same cylinder. -/
 theorem compl_closure (hc : IsLipschitzChart Ω e γ K h r) :
     IsLipschitzChart (closure Ω)ᶜ
       (e.trans (LinearIsometryEquiv.withLpProdCongr 2 (LinearIsometryEquiv.neg ℝ (E := ℝ))
@@ -456,10 +474,10 @@ end IsLipschitzChart
 
 /-! ### Lipschitz domains -/
 
-/-- A set `Ω ⊆ F` is a **Lipschitz domain** modelled on `ℝ × E` if every point of its frontier
-is the centre of a Lipschitz boundary chart: after an affine isometry
-`e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)` sending the point to the origin, `Ω` is, inside an open cylinder
-around the origin, the region above the graph of a Lipschitz function on `E`. -/
+/-- A set $`\Omega \subseteq F` is a *Lipschitz domain* modelled on $`\mathbb{R} \times E` if every
+point of its frontier is the centre of a Lipschitz boundary chart: after an affine isometry $`e`
+from $`F` onto {lean}`WithLp 2 (ℝ × E)` sending the point to the origin, {lean}`Ω` is, inside an
+open cylinder around the origin, the region above the graph of a Lipschitz function on {lean}`E`. -/
 def IsLipschitzDomain (Ω : Set F) (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop :=
   ∀ x ∈ frontier Ω, ∃ (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (γ : E → ℝ) (K : ℝ≥0) (h r : ℝ),
     IsLipschitzChart Ω e γ K h r ∧ e x = 0
@@ -499,7 +517,7 @@ theorem image (hΩ : Ω.IsLipschitzDomain E) (g : F ≃ᵃⁱ[ℝ] G) : (g '' Ω
   obtain ⟨e, γ, K, h, r, hc, hex⟩ := hΩ x hx
   exact ⟨g.symm.trans e, γ, K, h, r, hc.image g, by simpa using hex⟩
 
-/-- The dilation of a Lipschitz domain by a factor `c > 0` is a Lipschitz domain. -/
+/-- The dilation of a Lipschitz domain by a factor $`c > 0` is a Lipschitz domain. -/
 theorem smul (hΩ : Ω.IsLipschitzDomain E) {c : ℝ} (hc : 0 < c) :
     (c • Ω).IsLipschitzDomain E := by
   intro y hy
@@ -508,14 +526,14 @@ theorem smul (hΩ : Ω.IsLipschitzDomain E) {c : ℝ} (hc : 0 < c) :
   obtain ⟨e, γ, K, h, r, hce, hex⟩ := hΩ x hx
   exact ⟨dilateConj c e, _, K, _, _, hce.smul hc, by simp [hex]⟩
 
-/-- **The exterior of a Lipschitz domain is a Lipschitz domain.** -/
+/-- *The exterior of a Lipschitz domain is a Lipschitz domain.* -/
 theorem compl_closure (hΩ : Ω.IsLipschitzDomain E) : (closure Ω)ᶜ.IsLipschitzDomain E := by
   intro x hx
   rw [frontier_compl] at hx
   obtain ⟨e, γ, K, h, r, hc, hex⟩ := hΩ x (frontier_closure_subset hx)
   exact ⟨_, _, K, h, r, hc.compl_closure, by simp [hex]⟩
 
-/-- **A Lipschitz domain is regular open**: it is the interior of its closure. -/
+/-- *A Lipschitz domain is regular open*: it is the interior of its closure. -/
 theorem interior_closure (hΩ : Ω.IsLipschitzDomain E) : interior (closure Ω) = Ω := by
   refine Subset.antisymm (fun x hx ↦ ?_) hΩ.isOpen.subset_interior_closure
   by_contra hxΩ
@@ -529,11 +547,11 @@ theorem interior_closure (hΩ : Ω.IsLipschitzDomain E) : interior (closure Ω) 
   simp only [hex, WithLp.zero_fst, WithLp.zero_snd] at hγ
   exact hx (by simp [hex, ← hγ])
 
-/-- The closure of the exterior of a Lipschitz domain `Ω` is the complement of `Ω`. -/
+/-- The closure of the exterior of a Lipschitz domain {lean}`Ω` is the complement of {lean}`Ω`. -/
 theorem closure_compl_closure (hΩ : Ω.IsLipschitzDomain E) : closure (closure Ω)ᶜ = Ωᶜ := by
   rw [closure_compl, hΩ.interior_closure]
 
-/-- The closure of a Lipschitz domain `Ω` has the same frontier as `Ω`. -/
+/-- The closure of a Lipschitz domain {lean}`Ω` has the same frontier as {lean}`Ω`. -/
 theorem frontier_closure (hΩ : Ω.IsLipschitzDomain E) : frontier (closure Ω) = frontier Ω := by
   rw [isClosed_closure.frontier_eq, hΩ.interior_closure, ← hΩ.isOpen.frontier_eq]
 
@@ -567,8 +585,8 @@ theorem exists_finite_cover_of_isBounded [ProperSpace F] (hΩ : Ω.IsLipschitzDo
   hΩ.exists_finite_cover <| Metric.isCompact_of_isClosed_isBounded isClosed_frontier
     (hb.closure.subset frontier_subset_closure)
 
-/-- If a Lipschitz domain modelled on `ℝ × E` has a nonempty compact frontier, then `E` is
-finite-dimensional: the frontier contains a graph over a closed ball of `E`. -/
+/-- If a Lipschitz domain modelled on $`\mathbb{R} \times E` has a nonempty compact frontier, then
+{lean}`E` is finite-dimensional: the frontier contains a graph over a closed ball of {lean}`E`. -/
 theorem finiteDimensional_of_isCompact_frontier (hΩ : Ω.IsLipschitzDomain E)
     (hcompact : IsCompact (frontier Ω)) (hne : (frontier Ω).Nonempty) :
     FiniteDimensional ℝ E := by
@@ -622,8 +640,8 @@ theorem isLipschitzChart_refl_setOf_lt_fst {γ : E → ℝ} {K : ℝ≥0} (hγ :
   lipschitzWith := hγ
   image_inter_normalCylinder := by simp
 
-/-- The region strictly above the graph of a Lipschitz function `γ : E → ℝ` is a Lipschitz
-domain modelled on `ℝ × E`. -/
+/-- The region strictly above the graph of a Lipschitz function $`\gamma : E \to \mathbb{R}` is a
+Lipschitz domain modelled on $`\mathbb{R} \times E`. -/
 theorem isLipschitzDomain_setOf_lt_fst {γ : E → ℝ} {K : ℝ≥0} (hγ : LipschitzWith K γ) :
     {x : WithLp 2 (ℝ × E) | γ x.snd < x.fst}.IsLipschitzDomain E :=
   isLipschitzDomain_iff_exists_mem_normalCylinder.2 fun x _ =>
@@ -643,10 +661,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- `Omega.IsLipschitzChartWith L e φ a b` says that the rigid coordinates `e` identify `Omega`
-inside the open product cylinder `normalCylinder a b` with the strict epigraph of `φ`, where `φ`
-satisfies `LipschitzWith L φ` and `φ 0 = 0`. The centre `e.symm 0` of the chart therefore lies on
-the graph.
+/-- {lean}`Omega.IsLipschitzChartWith L e φ a b` says that the rigid coordinates {lean}`e` identify
+{lean}`Omega` inside the open product cylinder {lean}`(normalCylinder a b : Set (WithLp 2 (ℝ × E)))`
+with the strict epigraph of {lean}`φ`, where {lean}`φ` satisfies {lean}`LipschitzWith L φ` and
+{lean}`φ 0 = 0`. The centre {lean}`e.symm 0` of the chart therefore lies on the graph.
 
 The two independently positive cylinder radii retain the product geometry needed for boundary
 charts and permit either the normal or tangential direction to be shrunk later. -/
@@ -680,8 +698,8 @@ theorem isLipschitzChartWith_iff (Omega : Set F) (L : ℝ≥0)
   · rintro ⟨ha, hb, hφ, hLip, hmem⟩
     exact ⟨hφ, isLipschitzChart_of_forall_mem_iff ha hb hLip hmem⟩
 
-/-- A set is a Lipschitz domain at `x`, with graph constant at most `L`, if it has a Lipschitz
-boundary chart whose rigid coordinates take `x` to the origin. -/
+/-- A set is a Lipschitz domain at {lean}`x`, with graph constant at most {lean}`L`, if it has a
+Lipschitz boundary chart whose rigid coordinates take {lean}`x` to the origin. -/
 def IsLipschitzDomainAtWith (Omega : Set F) (L : ℝ≥0)
     (x : F) : Prop :=
   ∃ (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ) (a b : ℝ),
@@ -695,13 +713,13 @@ theorem isLipschitzDomainAtWith_iff (Omega : Set F) (L : ℝ≥0)
         e x = 0 ∧ Omega.IsLipschitzChartWith L e φ a b :=
   Iff.rfl
 
-/-- An open set is a Lipschitz domain with constant `L` if it has a Lipschitz graph chart with
+/-- An open set is a Lipschitz domain with constant {lean}`L` if it has a Lipschitz graph chart with
 that bound at every point of its frontier. -/
 def IsLipschitzDomainWith (Omega : Set (WithLp 2 (ℝ × E))) (L : ℝ≥0) : Prop :=
   IsOpen Omega ∧ ∀ x ∈ frontier Omega, Omega.IsLipschitzDomainAtWith (E := E) L x
 
-/-- A set is a Lipschitz domain with constant `L` exactly when it is open and has a local
-`L`-Lipschitz graph chart at every frontier point. -/
+/-- A set is a Lipschitz domain with constant {lean}`L` exactly when it is open and has a local
+{lean}`L`-Lipschitz graph chart at every frontier point. -/
 theorem isLipschitzDomainWith_iff (Omega : Set (WithLp 2 (ℝ × E))) (L : ℝ≥0) :
     Omega.IsLipschitzDomainWith L ↔
       IsOpen Omega ∧ ∀ x ∈ frontier Omega, Omega.IsLipschitzDomainAtWith (E := E) L x :=
@@ -712,7 +730,7 @@ section Chart
 variable {Omega : Set F} {L : ℝ≥0}
   {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
 
-/-- The graph function of a Lipschitz boundary chart is `L`-Lipschitz. -/
+/-- The graph function of a Lipschitz boundary chart is {lean}`L`-Lipschitz. -/
 theorem IsLipschitzChartWith.lipschitzWith (h : Omega.IsLipschitzChartWith L e φ a b) :
     LipschitzWith L φ :=
   h.toIsLipschitzChart.lipschitzWith
@@ -721,15 +739,16 @@ theorem IsLipschitzChartWith.lipschitzWith (h : Omega.IsLipschitzChartWith L e �
 theorem IsLipschitzChartWith.apply_zero (h : Omega.IsLipschitzChartWith L e φ a b) : φ 0 = 0 :=
   h.1
 
-/-- **Membership in chart coordinates.** A point `z` of the chart cylinder corresponds to a point
-of `Omega` exactly when it lies strictly above the graph of `φ`. -/
+/-- *Membership in chart coordinates.* A point {lean}`z` of the chart cylinder corresponds to a
+point of {lean}`Omega` exactly when it lies strictly above the graph of {lean}`φ`. -/
 theorem IsLipschitzChartWith.symm_mem_iff (h : Omega.IsLipschitzChartWith L e φ a b)
     {z : WithLp 2 (ℝ × E)} (hz : z ∈ normalCylinder a b) :
     e.symm z ∈ Omega ↔ φ z.snd < z.fst :=
   by simpa using h.toIsLipschitzChart.mem_iff (x := e.symm z) (by simpa using hz)
 
-/-- **Membership through a chart.** A point `x` whose coordinates `e x` lie in the chart cylinder
-belongs to `Omega` exactly when `e x` lies strictly above the graph of `φ`. -/
+/-- *Membership through a chart.* A point {lean}`x` whose coordinates {lean}`e x` lie in the chart
+cylinder belongs to {lean}`Omega` exactly when {lean}`e x` lies strictly above the graph of
+{lean}`φ`. -/
 theorem IsLipschitzChartWith.mem_iff (h : Omega.IsLipschitzChartWith L e φ a b)
     {x : F} (hx : e x ∈ normalCylinder a b) :
     x ∈ Omega ↔ φ (e x).snd < (e x).fst := by
@@ -740,17 +759,18 @@ theorem IsLipschitzChartWith.weaken (h : Omega.IsLipschitzChartWith L e φ a b) 
     (hLL' : L ≤ L') : Omega.IsLipschitzChartWith L' e φ a b :=
   ⟨h.1, h.toIsLipschitzChart.weaken hLL'⟩
 
-/-- **Restriction of a chart.** A Lipschitz boundary chart remains valid on every smaller
+/-- *Restriction of a chart.* A Lipschitz boundary chart remains valid on every smaller
 cylinder with positive radii, with the same coordinates and graph. -/
 theorem IsLipschitzChartWith.mono_radii (h : Omega.IsLipschitzChartWith L e φ a b)
     {a' b' : ℝ} (ha' : 0 < a') (hb' : 0 < b') (haa' : a' ≤ a) (hbb' : b' ≤ b) :
     Omega.IsLipschitzChartWith L e φ a' b' :=
   ⟨h.1, h.toIsLipschitzChart.mono ha' hb' haa' hbb'⟩
 
-/-- **Room for reflection across the graph.** Shrinking the tangential radius of a chart gives a
-chart with the same coordinates, graph and normal radius whose radii satisfy `2 * L * b' < a`.
-The shortened cylinder `normalCylinder (a - 2 * L * b') b'` then still contains the centre, and
-the reflection `t ↦ 2 * φ y - t` across the graph keeps it inside `normalCylinder a b'`. -/
+/-- *Room for reflection across the graph.* Shrinking the tangential radius of a chart gives a chart
+with the same coordinates, graph and normal radius whose radii satisfy $`2 \cdot L \cdot b' < a`.
+The shortened cylinder $`\operatorname{normalCylinder}(a - 2 \cdot L \cdot b', b')` then still
+contains the centre, and the reflection $`t \mapsto 2 \cdot \varphi(y) - t` across the graph keeps
+it inside $`\operatorname{normalCylinder}(a, b')`. -/
 theorem IsLipschitzChartWith.exists_mono_radii_two_mul_lt
     (h : Omega.IsLipschitzChartWith L e φ a b) :
     ∃ b' ≤ b, Omega.IsLipschitzChartWith L e φ a b' ∧ 2 * L * b' < a := by
@@ -765,8 +785,8 @@ theorem IsLipschitzChartWith.exists_mono_radii_two_mul_lt
         rw [mul_div_assoc', div_lt_iff₀ hL]
         nlinarith [h.toIsLipschitzChart.height_pos]
 
-/-- **Rigid-coordinate transport of a chart.** Composing the coordinates of a chart with the
-inverse of an affine isometry `g` gives a chart for the image of the set under `g`. -/
+/-- *Rigid-coordinate transport of a chart.* Composing the coordinates of a chart with the
+inverse of an affine isometry {lean}`g` gives a chart for the image of the set under {lean}`g`. -/
 theorem IsLipschitzChartWith.image_affineIsometryEquiv
     (h : Omega.IsLipschitzChartWith L e φ a b) (g : F ≃ᵃⁱ[ℝ] G) :
     (g '' Omega).IsLipschitzChartWith L (g.symm.trans e) φ a b :=
@@ -829,11 +849,12 @@ theorem isLipschitzDomainWith_image_affineIsometryEquiv_iff
     g.toContinuousAffineEquiv.symm_image_image Omega
   simpa only [himage] using h.image_affineIsometryEquiv g.symm
 
-/-- **Lipschitz domains in another ambient space.** For an affine isometry `g` from `F` onto the
-model space `WithLp 2 (ℝ × E)`, the image `g '' Omega` is a Lipschitz domain with constant `L`
-exactly when `Omega` is open and has a local `L`-Lipschitz graph chart at each of its frontier
-points. This transports Lipschitz domains of the model space to sets in `F`, such as the complex
-plane, which carry no `Set.IsLipschitzDomainWith` predicate of their own. -/
+/-- *Lipschitz domains in another ambient space.* For an affine isometry {lean}`g` from {lean}`F`
+onto the model space {lean}`WithLp 2 (ℝ × E)`, the image {lean}`g '' Omega` is a Lipschitz domain
+with constant {lean}`L` exactly when {lean}`Omega` is open and has a local {lean}`L`-Lipschitz graph
+chart at each of its frontier points. This transports Lipschitz domains of the model space to sets
+in {lean}`F`, such as the complex plane, which carry no {name}`Set.IsLipschitzDomainWith` predicate
+of their own. -/
 theorem isLipschitzDomainWith_image_iff {Omega : Set F} {L : ℝ≥0}
     (g : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) :
     (g '' Omega).IsLipschitzDomainWith L ↔
@@ -844,10 +865,11 @@ theorem isLipschitzDomainWith_image_iff {Omega : Set F} {L : ℝ≥0}
 
 section Dilation
 
-/-- **Positive dilation of a chart.** For `c > 0`, a Lipschitz boundary chart for `Omega` with
-coordinates `e`, graph `φ` and radii `a`, `b` gives a chart for `c • Omega` with the same Lipschitz
-constant, the conjugated coordinates `dilateConj c e`, the graph `y ↦ c * φ (c⁻¹ • y)` and the
-radii `c * a`, `c * b`. -/
+/-- *Positive dilation of a chart.* For $`c > 0`, a Lipschitz boundary chart for {lean}`Omega` with
+coordinates {lean}`e`, graph {lean}`φ` and radii {lean}`a`, {lean}`b` gives a chart for
+{lean}`c • Omega` with the same Lipschitz constant, the conjugated coordinates
+{lean}`dilateConj c e`, the graph {lean}`fun y ↦ c * φ (c⁻¹ • y)` and the radii $`c \cdot a`,
+$`c \cdot b`. -/
 theorem IsLipschitzChartWith.smul {Omega : Set F} {L : ℝ≥0}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
     (h : Omega.IsLipschitzChartWith L e φ a b) {c : ℝ} (hc : 0 < c) :
@@ -855,17 +877,17 @@ theorem IsLipschitzChartWith.smul {Omega : Set F} {L : ℝ≥0}
       (c * a) (c * b) :=
   ⟨by simp [h.apply_zero], h.toIsLipschitzChart.smul hc⟩
 
-/-- **Positive dilation of a local chart.** If `Omega` is a Lipschitz domain at `x`, then
-`c • Omega` is a Lipschitz domain at `c • x` for every `c > 0`, with the same Lipschitz constant.
-See `Set.IsLipschitzChartWith.smul` for the explicit dilated chart. -/
+/-- *Positive dilation of a local chart.* If {lean}`Omega` is a Lipschitz domain at {lean}`x`, then
+{lean}`c • Omega` is a Lipschitz domain at $`c \cdot x` for every $`c > 0`, with the same Lipschitz
+constant. See {name}`Set.IsLipschitzChartWith.smul` for the explicit dilated chart. -/
 theorem IsLipschitzDomainAtWith.smul {Omega : Set F} {L : ℝ≥0}
     {x : F} (h : Omega.IsLipschitzDomainAtWith (E := E) L x) {c : ℝ} (hc : 0 < c) :
     (c • Omega).IsLipschitzDomainAtWith (E := E) L (c • x) := by
   obtain ⟨e, φ, a, b, hex, hchart⟩ := h
   exact ⟨dilateConj c e, _, _, _, by rw [dilateConj_smul, hex, smul_zero], hchart.smul hc⟩
 
-/-- **Positive dilation of a Lipschitz domain.** For `c > 0`, the dilation `c • Omega` of a
-Lipschitz domain with constant `L` is a Lipschitz domain with the same constant. -/
+/-- *Positive dilation of a Lipschitz domain.* For $`c > 0`, the dilation {lean}`c • Omega` of a
+Lipschitz domain with constant {lean}`L` is a Lipschitz domain with the same constant. -/
 theorem IsLipschitzDomainWith.smul {Omega : Set (WithLp 2 (ℝ × E))} {L : ℝ≥0}
     (h : Omega.IsLipschitzDomainWith L) {c : ℝ} (hc : 0 < c) :
     (c • Omega).IsLipschitzDomainWith L := by
@@ -880,9 +902,10 @@ section Cover
 
 variable {Omega : Set (WithLp 2 (ℝ × E))} {L : ℝ≥0}
 
-/-- **Finite chart covers of compact boundary pieces.** If `Omega` is a Lipschitz domain with
-constant `L` at every point of a compact set `K`, then finitely many points of `K` carry
-Lipschitz boundary charts with the common constant `L` whose cylinders cover `K`. -/
+/-- *Finite chart covers of compact boundary pieces.* If {lean}`Omega` is a Lipschitz domain with
+constant {lean}`L` at every point of a compact set {lean}`K`, then finitely many points of {lean}`K`
+carry Lipschitz boundary charts with the common constant {lean}`L` whose cylinders cover {lean}`K`.
+-/
 theorem _root_.IsCompact.exists_finset_isLipschitzChartWith_cover {K : Set (WithLp 2 (ℝ × E))}
     (hK : IsCompact K) (h : ∀ x ∈ K, Omega.IsLipschitzDomainAtWith (E := E) L x) :
     ∃ (t : Finset (WithLp 2 (ℝ × E))) (e : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ]
@@ -894,9 +917,9 @@ theorem _root_.IsCompact.exists_finset_isLipschitzChartWith_cover {K : Set (With
     fun x hx ↦ (hchart x hx).toIsLipschitzChart.preimage_normalCylinder_mem_nhds (hex x hx)
   exact ⟨t, e, φ, a, b, fun x hx ↦ ⟨htK x hx, hex x (htK x hx), hchart x (htK x hx)⟩, hcover⟩
 
-/-- **Finite chart covers of bounded Lipschitz domains.** The frontier of a bounded Lipschitz
-domain with constant `L` is covered by the cylinders of finitely many Lipschitz boundary charts,
-centred at frontier points, all with the common Lipschitz constant `L`. -/
+/-- *Finite chart covers of bounded Lipschitz domains.* The frontier of a bounded Lipschitz domain
+with constant {lean}`L` is covered by the cylinders of finitely many Lipschitz boundary charts,
+centred at frontier points, all with the common Lipschitz constant {lean}`L`. -/
 theorem IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_cover [FiniteDimensional ℝ E]
     (h : Omega.IsLipschitzDomainWith L) (hb : Bornology.IsBounded Omega) :
     ∃ (t : Finset (WithLp 2 (ℝ × E))) (e : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ]
@@ -907,11 +930,11 @@ theorem IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_cover [FiniteDi
   (isCompact_of_isClosed_isBounded isClosed_frontier
     (hb.closure.subset frontier_subset_closure)).exists_finset_isLipschitzChartWith_cover h.2
 
-/-- **Finite covers of compact boundary pieces by shortened chart cylinders.** If `Omega` is a
-Lipschitz domain with constant `L` at every point of a compact set `K`, then finitely many points
-of `K` carry Lipschitz boundary charts with the common constant `L` and radii satisfying
-`2 * L * b x < a x`, whose shortened cylinders `normalCylinder (a x - 2 * L * b x) (b x)`
-cover `K`. -/
+/-- *Finite covers of compact boundary pieces by shortened chart cylinders.* If {lean}`Omega` is a
+Lipschitz domain with constant {lean}`L` at every point of a compact set {lean}`K`, then finitely
+many points of {lean}`K` carry Lipschitz boundary charts with the common constant {lean}`L` and
+radii satisfying $`2 \cdot L \cdot b(x) < a(x)`, whose shortened cylinders
+$`\operatorname{normalCylinder}(a(x) - 2 \cdot L \cdot b(x), b(x))` cover {lean}`K`. -/
 theorem _root_.IsCompact.exists_finset_isLipschitzChartWith_two_mul_lt_cover
     {K : Set (WithLp 2 (ℝ × E))} (hK : IsCompact K)
     (h : ∀ x ∈ K, Omega.IsLipschitzDomainAtWith (E := E) L x) :
@@ -936,10 +959,11 @@ theorem _root_.IsCompact.exists_finset_isLipschitzChartWith_two_mul_lt_cover
   exact ⟨t, e, φ, a, b, fun x hx ↦ ⟨htK x hx, hex x (htK x hx), hchart x (htK x hx),
     hlt x (htK x hx)⟩, hcover⟩
 
-/-- **Finite covers of bounded Lipschitz domains by shortened chart cylinders.** The frontier of
-a bounded Lipschitz domain with constant `L` is covered by finitely many shortened cylinders
-`normalCylinder (a x - 2 * L * b x) (b x)` of Lipschitz boundary charts, centred at frontier points,
-with the common constant `L` and radii satisfying `2 * L * b x < a x`. -/
+/-- *Finite covers of bounded Lipschitz domains by shortened chart cylinders.* The frontier of a
+bounded Lipschitz domain with constant {lean}`L` is covered by finitely many shortened cylinders
+$`\operatorname{normalCylinder}(a(x) - 2 \cdot L \cdot b(x), b(x))` of Lipschitz boundary charts,
+centred at frontier points, with the common constant {lean}`L` and radii satisfying
+$`2 \cdot L \cdot b(x) < a(x)`. -/
 theorem IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_two_mul_lt_cover
     [FiniteDimensional ℝ E] (h : Omega.IsLipschitzDomainWith L) (hb : Bornology.IsBounded Omega) :
     ∃ (t : Finset (WithLp 2 (ℝ × E))) (e : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ]
@@ -1019,7 +1043,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Omega : Set F} {L : ℝ≥0}
   {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
 
-/-- The points whose chart coordinates lie strictly above the graph of `φ`. -/
+/-- The points whose chart coordinates lie strictly above the graph of {lean}`φ`. -/
 def chartEpigraph (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E))
     (hφ : Continuous φ) : TopologicalSpace.Opens F :=
   TopologicalSpace.Opens.comap ⟨e, e.continuous⟩ (normalEpigraph ⟨φ, hφ⟩)

@@ -10,21 +10,25 @@ public import TauCeti.Analysis.Sobolev.W1p.Basic
 import TauCeti.Analysis.Complex.Euclidean.Plane
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Examples.Planar
 import TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich compactness on the unit square box
 
-The unit square box `TauCeti.PDE.boxDomain 0 1` in `EuclideanSpace ℝ (Fin 2)` is carried onto
-`TauCeti.openUnitSquare` by the affine isometry reading off the two coordinates. The open unit
-square is a Lipschitz domain (`TauCeti.isLipschitzDomainWith_openUnitSquare`), so the
-Rellich–Kondrachov theorem for Lipschitz domains
-(`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEquiv`) makes
-the value map `W^{1,p} → Lᵖ` on the box compact.
+The unit square box {name}`TauCeti.PDE.boxDomain` with bounds $`0` and $`1` in
+{lean}`EuclideanSpace ℝ (Fin 2)` is carried onto {name}`TauCeti.openUnitSquare` by the affine
+isometry reading off the two coordinates. The open unit square is a Lipschitz domain
+({name}`TauCeti.isLipschitzDomainWith_openUnitSquare`), so the Rellich–Kondrachov theorem for
+Lipschitz domains
+({name}`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEquiv`) makes
+the value map $`W^{1,p} \to L^p` on the box compact.
 
 ## Main declarations
 
-* `TauCeti.W1p.isCompactOperator_value_boxDomain_zero_one`: the value map
-  `W^{1,p}((0, 1)²) → Lᵖ((0, 1)²)` is compact.
+* {forward}`TauCeti.W1p.isCompactOperator_value_boxDomain_zero_one`: the value map
+  $`W^{1,p}((0, 1)^2) \to L^p((0, 1)^2)` is compact.
 -/
 
 public section
@@ -36,9 +40,9 @@ open scoped ENNReal
 
 namespace TauCeti.W1p
 
-/-- **Rellich compactness on the unit square.** For `1 ≤ p ≤ ∞`, the value map
-`W^{1,p}((0, 1)²) → Lᵖ((0, 1)²)` is compact. The square is a Lipschitz domain
-(`TauCeti.isLipschitzDomainWith_openUnitSquare`). -/
+/-- *Rellich compactness on the unit square.* For $`1 \le p \le \infty`, the value map
+$`W^{1,p}((0, 1)^2) \to L^p((0, 1)^2)` is compact. The square is a Lipschitz domain
+({name}`TauCeti.isLipschitzDomainWith_openUnitSquare`). -/
 theorem isCompactOperator_value_boxDomain_zero_one {p : ℝ≥0∞} [Fact (1 ≤ p)] :
     IsCompactOperator (value (mu := volume)
       (Omega := PDE.boxDomain (0 : Fin 2 → ℝ) 1) (p := p)) := by

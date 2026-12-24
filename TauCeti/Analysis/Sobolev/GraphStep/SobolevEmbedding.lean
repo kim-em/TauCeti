@@ -11,36 +11,41 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 import TauCeti.Analysis.Sobolev.GraphStep.Density
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev embedding of vector-valued `W^{1,p}`
+# The Sobolev embedding of vector-valued $`W^{1,p}`
 
-Let `E` be a real inner product space of finite dimension `d` with its Lebesgue measure, and let
-`F` be a real Hilbert space. The space `W^{1,p}(E; F)` is the weak-derivative graph
-`TauCeti.WeakDerivStep` over `Lᵖ(E; F)`. For `1 ≤ p` and `1/p⋆ + 1/d = 1/p` with `p⋆ < ∞`, this file
-proves the Gagliardo–Nirenberg–Sobolev inequality
+Let $`E` be a real inner product space of finite dimension $`d` with its Lebesgue measure, and let
+$`F` be a real Hilbert space. The space $`W^{1,p}(E; F)` is the weak-derivative graph
+{name}`TauCeti.WeakDerivStep` over $`L^p(E; F)`. For $`1 \le p` and $`1/p^\star + 1/d = 1/p` with
+$`p^\star < \infty`, this file proves the Gagliardo–Nirenberg–Sobolev inequality
 
-`‖u‖_{p⋆} ≤ C(d, p) ‖Du‖_p`, `C(d, p) = TauCeti.sobolevConst d p`,
+$`\|u\|_{p^\star} \le C(d, p) \|Du\|_p`, $`C(d, p)` given by {name}`TauCeti.sobolevConst` applied to
+$`d` and $`p`,
 
-on `W^{1,p}(E; F)`, and bundles the embedding into `L^{p⋆}(E; F)`. The constant does not depend on
-`F`, whose dimension may be infinite. In dimension three this gives `H¹ ⊂ L⁶` for vector fields,
-with a bound by the gradient alone.
+on $`W^{1,p}(E; F)`, and bundles the embedding into $`L^{p^\star}(E; F)`. The constant does not
+depend on $`F`, whose dimension may be infinite. In dimension three this gives $`H^1 \subset L^6`
+for vector fields, with a bound by the gradient alone.
 
-The inequality holds for smooth compactly supported fields, which are dense in `W^{1,p}(E; F)`
-(`TauCeti.WeakDerivStep.induction_on_contDiff_hasCompactSupport`), and the set where it holds is
-closed. The scalar case on domains is in `TauCeti.Analysis.Sobolev.Embedding` and
-`TauCeti.Analysis.Sobolev.W1p.SobolevEmbedding`.
+The inequality holds for smooth compactly supported fields, which are dense in $`W^{1,p}(E; F)`
+({name}`TauCeti.WeakDerivStep.induction_on_contDiff_hasCompactSupport`), and the set where it holds
+is closed. The scalar case on domains is in {module}`TauCeti.Analysis.Sobolev.Embedding` and
+{module -checked}`TauCeti.Analysis.Sobolev.W1p.SobolevEmbedding`.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.eLpNorm_prev_le_sobolevConst_mul_enorm_weakFDeriv`: the inequality.
-* `TauCeti.WeakDerivStep.sobolevEmbeddingTopL`: the embedding, with its representative, its bound
-  by the weak derivative, and its injectivity. It is the case `θ = 1` of
-  `TauCeti.WeakDerivStep.toLpOfInterpolationL`.
+* {forward}`TauCeti.WeakDerivStep.eLpNorm_prev_le_sobolevConst_mul_enorm_weakFDeriv`: the
+  inequality.
+* {forward}`TauCeti.WeakDerivStep.sobolevEmbeddingTopL`: the embedding, with its representative, its
+  bound by the weak derivative, and its injectivity. It is the case $`\theta = 1` of
+  {name}`TauCeti.WeakDerivStep.toLpOfInterpolationL`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.1, Theorem 1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.1, Theorem 1.
 -/
 
 public section
@@ -56,9 +61,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [CompleteSpace F] {p pstar : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Gagliardo–Nirenberg–Sobolev inequality on `W^{1,p}(E; F)`**, for a real Hilbert space `F`.
-If `1 ≤ p` and the Sobolev conjugate `p⋆ < ∞` satisfies `1/p⋆ + 1/d = 1/p`, where `d` is the
-dimension of `E`, then `‖u‖_{p⋆} ≤ C(d, p) ‖Du‖_p` with `C(d, p) = TauCeti.sobolevConst d p`. -/
+/-- *The Gagliardo–Nirenberg–Sobolev inequality on $`W^{1,p}(E; F)`*, for a real Hilbert space
+{lean}`F`. If $`1 \le p` and the Sobolev conjugate $`p^\star < \infty` satisfies
+$`1/p^\star + 1/d = 1/p`, where $`d` is the dimension of {lean}`E`, then
+$`\|u\|_{p^\star} \le C(d, p) \|Du\|_p` with $`C(d, p)` given by {name}`TauCeti.sobolevConst`
+applied to $`d` and $`p`. -/
 theorem eLpNorm_prev_le_sobolevConst_mul_enorm_weakFDeriv (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (u : WeakDerivStep volume ⊤ p
@@ -99,7 +106,7 @@ theorem eLpNorm_prev_le_sobolevConst_mul_enorm_weakFDeriv (hpstar : pstar ≠ �
     rwa [eLpNorm_congr_ae hv, Lp.eNorm_def, eLpNorm_congr_ae hD, eLpNorm_restrict_coe_opens_top,
       eLpNorm_restrict_coe_opens_top]
 
-/-- An element of `W^{1,p}(E; F)` is in `L^{p⋆}`. -/
+/-- An element of $`W^{1,p}(E; F)` is in $`L^{p^\star}`. -/
 theorem memLp_prev_of_inv_add_inv_eq_inv (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (u : WeakDerivStep volume ⊤ p
@@ -114,11 +121,14 @@ theorem memLp_prev_of_inv_add_inv_eq_inv (hpstar : pstar ≠ ∞)
 
 variable [Fact (1 ≤ pstar)]
 
-/-- **The Sobolev embedding `W^{1,p}(E; F) → L^{p⋆}(E; F)`** on the whole space, for a real Hilbert
-space `F`, `1 ≤ p` and `1/p⋆ + 1/d = 1/p` with `p⋆ < ∞`, where `d` is the dimension of `E`. It does
-not change the field (`TauCeti.WeakDerivStep.coeFn_sobolevEmbeddingTopL`), and it is bounded by the
-weak derivative alone (`TauCeti.WeakDerivStep.norm_sobolevEmbeddingTopL_apply_le`). For real-valued
-functions this is `TauCeti.W1p.sobolevEmbeddingTopL`. -/
+/-- *The Sobolev embedding $`W^{1,p}(E; F) \to L^{p^\star}(E; F)`* on the whole space, for a real
+Hilbert space {lean}`F`, $`1 \le p` and $`1/p^\star + 1/d = 1/p` with $`p^\star < \infty`, where
+$`d` is the dimension of {lean}`E`. It does not change the field
+({forward}`TauCeti.WeakDerivStep.coeFn_sobolevEmbeddingTopL`), and it is bounded by the weak
+derivative alone ({forward}`TauCeti.WeakDerivStep.norm_sobolevEmbeddingTopL_apply_le`). For
+real-valued functions this is
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.SobolevEmbedding")}`TauCeti.W1p.sobolevEmbeddingTopL`.
+-/
 def sobolevEmbeddingTopL (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
     WeakDerivStep volume ⊤ p
@@ -135,8 +145,9 @@ theorem coeFn_sobolevEmbeddingTopL (hpstar : pstar ≠ ∞)
     ⇑(sobolevEmbeddingTopL hpstar hexp u) =ᵐ[volume] ⇑(prev _ u) :=
   coeFn_toLpOfInterpolationL _ u
 
-/-- **The Gagliardo–Nirenberg–Sobolev inequality** for the Sobolev embedding:
-`‖u‖_{p⋆} ≤ C(d, p) ‖Du‖_p` with `C(d, p) = TauCeti.sobolevConst d p`. -/
+/-- *The Gagliardo–Nirenberg–Sobolev inequality* for the Sobolev embedding:
+$`\|u\|_{p^\star} \le C(d, p) \|Du\|_p` with $`C(d, p)` given by {name}`TauCeti.sobolevConst`
+applied to $`d` and $`p`. -/
 theorem norm_sobolevEmbeddingTopL_apply_le (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (u : WeakDerivStep volume ⊤ p

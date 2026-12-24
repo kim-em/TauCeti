@@ -15,33 +15,39 @@ import TauCeti.Analysis.Sobolev.RellichKondrachov
 import TauCeti.Analysis.Sobolev.W1p.Hardy
 import TauCeti.MeasureTheory.Function.Lp.Exponent
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Ehrling's inequality on `H¹₀` of a bounded Lipschitz domain
+# Ehrling's inequality on $`H^1_0` of a bounded Lipschitz domain
 
-Let `Ω ⊆ ℝ^{n+1}` be a bounded Lipschitz domain and `2 ≤ p < ∞`. For every `ε > 0` there is a
-constant `C` such that every `u ∈ H¹₀(Ω)` with `∇u ∈ Lᵖ(Ω)` satisfies
+Let $`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain and $`2 \le p < \infty`. For
+every $`\varepsilon > 0` there is a constant $`C` such that every $`u \in H^1_0(\Omega)` with
+$`\nabla u \in L^p(\Omega)` satisfies
 
-`‖u‖_{Lᵖ(Ω)} ≤ ε ‖∇u‖_{Lᵖ(Ω)} + C ‖∇u‖_{L²(Ω)}`
+$`\|u\|_{L^p(\Omega)} \le \varepsilon \|\nabla u\|_{L^p(\Omega)} + C \|\nabla u\|_{L^2(\Omega)}`
 
-(`TauCeti.W1p.exists_eLpNorm_value_le_mul_eLpNorm_gradient_add_mul_of_isLipschitzDomain`).
+({forward}`TauCeti.W1p.exists_eLpNorm_value_le_mul_eLpNorm_gradient_add_mul_of_isLipschitzDomain`).
 
-Such a `u` lies in `W^{1,p}_0(Ω)`, since the complement of the bounded Lipschitz domain `Ω` has
-measure density bounded below
-(`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). The value
-map `W^{1,p}_0(Ω) → Lᵖ(Ω)` is compact (Rellich–Kondrachov, `TauCeti.W1p0.isCompactOperator_valueL`)
-and `Lᵖ(Ω) → L²(Ω)` is injective, so Ehrling's inequality
-(`IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`) bounds `‖u‖_{Lᵖ}` by
-`ε ‖u‖_{W^{1,p}} + C_ε ‖u‖_{L²}`. The Poincaré inequality on a ball containing `Ω` bounds
-`‖u‖_{L²}` by `‖∇u‖_{L²}`, and the term `ε ‖u‖_{Lᵖ}` is absorbed.
+Such a $`u` lies in $`W^{1,p}_0(\Omega)`, since the complement of the bounded Lipschitz domain
+$`\Omega` has measure density bounded below
+({name}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`). The
+value map $`W^{1,p}_0(\Omega) \to L^p(\Omega)` is compact (Rellich–Kondrachov,
+{name}`TauCeti.W1p0.isCompactOperator_valueL`) and $`L^p(\Omega) \to L^2(\Omega)` is injective, so
+Ehrling's inequality ({name}`IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`) bounds
+$`\|u\|_{L^p}` by $`\varepsilon \|u\|_{W^{1,p}} + C_\varepsilon \|u\|_{L^2}`. The Poincaré
+inequality on a ball containing $`\Omega` bounds $`\|u\|_{L^2}` by $`\|\nabla u\|_{L^2}`, and the
+term $`\varepsilon \|u\|_{L^p}` is absorbed.
 
-The inequality absorbs the lower-order term `‖u‖_{Lᵖ(Ω)}` of global `W^{1,p}` estimates for
-divergence-form equations, where the energy estimate bounds `‖∇u‖_{L²(Ω)}` by the data.
+The inequality absorbs the lower-order term $`\|u\|_{L^p(\Omega)}` of global $`W^{1,p}` estimates
+for divergence-form equations, where the energy estimate bounds $`\|\nabla u\|_{L^2(\Omega)}` by the
+data.
 
 ## References
 
-* G. Ehrling, *On a type of eigenvalue problem for certain elliptic differential operators*,
-  Math. Scand. **2** (1954), 267–285.
+* G. Ehrling, _On a type of eigenvalue problem for certain elliptic differential operators_,
+  Math. Scand. *2* (1954), 267–285.
 -/
 
 public section
@@ -60,7 +66,7 @@ local notation "E" => EuclideanSpace ℝ (Fin (n + 1))
 attribute [local instance] W1p0.instNormedAddCommGroup
 
 /-- The real form of
-`TauCeti.W1p.exists_eLpNorm_value_le_mul_eLpNorm_gradient_add_mul_of_isLipschitzDomain`. -/
+{forward}`TauCeti.W1p.exists_eLpNorm_value_le_mul_eLpNorm_gradient_add_mul_of_isLipschitzDomain`. -/
 private theorem exists_toReal_eLpNorm_value_le {p : ℝ≥0∞}
     (hp : 2 ≤ p) (hp_top : p ≠ ⊤) {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E))
     (hL : (Ω : Set E).IsLipschitzDomain (EuclideanSpace ℝ (Fin n))) {ε : ℝ} (hε : 0 < ε) :
@@ -120,9 +126,11 @@ private theorem exists_toReal_eLpNorm_value_le {p : ℝ≥0∞}
     mul_nonneg (sub_nonneg.2 hε'ε) (ENNReal.toReal_nonneg (a := X)),
     mul_le_mul_of_nonneg_left hP hC₁]
 
-/-- **Ehrling's inequality on `W^{1,p}_0(Ω)`, with the Poincaré inequality.** Let `Ω ⊆ ℝ^{n+1}` be
-a bounded Lipschitz domain and `2 ≤ p < ∞`. For every `ε > 0` there is `C` such that every
-`u ∈ H¹₀(Ω)` with `∇u ∈ Lᵖ(Ω)` satisfies `‖u‖_{Lᵖ(Ω)} ≤ ε ‖∇u‖_{Lᵖ(Ω)} + C ‖∇u‖_{L²(Ω)}`. -/
+/-- *Ehrling's inequality on $`W^{1,p}_0(\Omega)`, with the Poincaré inequality.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be a bounded Lipschitz domain and $`2 \le p < \infty`. For
+every $`\varepsilon > 0` there is $`C` such that every $`u \in H^1_0(\Omega)` with
+$`\nabla u \in L^p(\Omega)` satisfies
+$`\|u\|_{L^p(\Omega)} \le \varepsilon \|\nabla u\|_{L^p(\Omega)} + C \|\nabla u\|_{L^2(\Omega)}`. -/
 theorem W1p.exists_eLpNorm_value_le_mul_eLpNorm_gradient_add_mul_of_isLipschitzDomain
     {p : ℝ≥0∞} (hp : 2 ≤ p) (hp_top : p ≠ ⊤) {Ω : Opens E} (hΩ : Bornology.IsBounded (Ω : Set E))
     (hL : (Ω : Set E).IsLipschitzDomain (EuclideanSpace ℝ (Fin n))) {ε : ℝ} (hε : 0 < ε) :

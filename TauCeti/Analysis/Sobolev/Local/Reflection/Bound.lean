@@ -12,57 +12,64 @@ import TauCeti.Analysis.Sobolev.Local.Wkp
 import TauCeti.Analysis.Sobolev.WeakDeriv.ImDilation
 import TauCeti.Analysis.Sobolev.Wkp.Chain
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for all derivatives of the half-disc reflection
 
-The higher-order reflection `TauCeti.planarReflection d g` of a map `g` on `Ω ∩ {0 ≤ im}` is
-bounded in `Lᵖ(Ω)` by `TauCeti.planarReflectionBound d p` times the `Lᵖ(Ω ∩ {0 ≤ im})` norm of `g`
-(`TauCeti.eLpNorm_planarReflection_le`). This file proves the same bound, with the same constant,
-for weak derivatives of every order: whatever weak derivatives `D^i (planarReflection d g)` on `Ω`
-and `D^i g` on `Ω ∩ {0 < im}` are chosen,
+The higher-order reflection {forward_lean}`TauCeti.planarReflection d g` of a map $`g` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` is bounded in $`L^p(\Omega)` by
+{forward_lean}`TauCeti.planarReflectionBound d p` times the
+$`L^p(\Omega \cap \{0 \le \operatorname{im}\})` norm of $`g`
+({name}`TauCeti.eLpNorm_planarReflection_le`). This file proves the same bound, with the same
+constant, for weak derivatives of every order: whatever weak derivatives
+$`D^i(\operatorname{planarReflection}(d, g))` on $`\Omega` and $`D^i g` on
+$`\Omega \cap \{0 < \operatorname{im}\}` are chosen,
 
-`‖D^i (planarReflection d g)‖_{Lᵖ(Ω)} ≤ planarReflectionBound d p * ‖D^i g‖_{Lᵖ(Ω ∩ {0 ≤ im})}`.
+$`\|D^i(\operatorname{planarReflection}(d, g))\|_{L^p(\Omega)} \le \operatorname{planarReflectionBound}(d, p) \cdot \|D^i g\|_{L^p(\Omega \cap \{0 \le \operatorname{im}\})}`.
 
-The bound is packaged by the predicate `TauCeti.WeakDerivChainLe` of
-`TauCeti.Analysis.Sobolev.Local.Basic`, which compares chains of weak derivatives level by level.
-Below the real axis the reflection is `∑ j, d j • g ∘ σ j` for the node dilations
-`σ j = imDilation (higherReflectionNode j)`, so by the weak chain rule
-(`TauCeti.HasWeakFDerivOn.comp_imDilation`) its `i`th weak derivative is `∑ j, d j • (D^i g ∘ σ j)`
-with every slot precomposed with `σ j`. The nodes lie in `[-1, 0)`, so every `σ j` is a
-contraction and the precomposition does not increase operator norms: the weights, and hence the
-constant, are the same at every order. Above the axis the
-derivatives of the reflection are those of `g`, by uniqueness of weak derivatives.
+The bound is packaged by the predicate {name}`TauCeti.WeakDerivChainLe` of
+{module}`TauCeti.Analysis.Sobolev.Local.Basic`, which compares chains of weak derivatives level by
+level. Below the real axis the reflection is $`\sum_j d(j) \cdot g \circ \sigma(j)` for the node
+dilations $`\sigma(j) = \operatorname{imDilation}(\operatorname{higherReflectionNode}(j))`, so by
+the weak chain rule ({name}`TauCeti.HasWeakFDerivOn.comp_imDilation`) its $`i`th weak derivative is
+$`\sum_j d(j) \cdot (D^i g \circ \sigma(j))` with every slot precomposed with $`\sigma j`. The nodes
+lie in $`[-1, 0)`, so every $`\sigma j` is a contraction and the precomposition does not increase
+operator norms: the weights, and hence the constant, are the same at every order. Above the axis the
+derivatives of the reflection are those of $`g`, by uniqueness of weak derivatives.
 
-With the Vandermonde weights the constant is `TauCeti.higherReflectionBound k p`, and together with
-`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff` this is the extension of a
-`W^{k,p}` map on a half-disc to a `W^{k,p}` map on the disc with a bound
-(`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball_bound`).
+With the Vandermonde weights the constant is {forward_lean}`TauCeti.higherReflectionBound k p`, and
+together with {name}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff` this is the extension
+of a $`W^{k,p}` map on a half-disc to a $`W^{k,p}` map on the disc with a bound
+({forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball_bound`).
 
-For a native Sobolev representative on the upper half of an open set `V`, the reflection has a
-native Sobolev representative on all of `V.reflectionCore`, with the same coefficient constant
-at every derivative level. An arbitrary indexed family with local Sobolev bounds on upper halves
-has reflected representatives with one common bound on each relatively compact subset of the core.
+For a native Sobolev representative on the upper half of an open set $`V`, the reflection has a
+native Sobolev representative on all of the reflection core of $`V`
+({name}`TopologicalSpace.Opens.reflectionCore`), with the same coefficient constant at every
+derivative level. An arbitrary indexed family with local Sobolev bounds on upper halves has
+reflected representatives with one common bound on each relatively compact subset of the core.
 
 ## Main declarations
 
-* `TauCeti.weakDerivChainLe_planarReflection`: the all-order bound for the reflection with
+* {forward}`TauCeti.weakDerivChainLe_planarReflection`: the all-order bound for the reflection with
   arbitrary weights.
-* `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_bound`,
-  `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball_bound` and
-  `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore_bound`: the packaged
-  extension with its bound.
-* `TauCeti.eLpNormWkp_planarReflection_higherReflectionCoeff_le` and
-  `TauCeti.eLpNormWkp_planarReflection_higherReflectionCoeff_reflectionCore_le`: the
-  same bound for the `W^{k,p}` norms `TauCeti.eLpNormWkp`.
-* `TauCeti.Wkp.exists_planarReflection_higherReflectionCoeff_norm_le`: a native Sobolev
+* {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_bound`,
+  {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball_bound` and
+  {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore_bound`: the
+  packaged extension with its bound.
+* {forward}`TauCeti.eLpNormWkp_planarReflection_higherReflectionCoeff_le` and
+  {forward}`TauCeti.eLpNormWkp_planarReflection_higherReflectionCoeff_reflectionCore_le`: the
+  same bound for the $`W^{k,p}` norms {name}`TauCeti.eLpNormWkp`.
+* {forward}`TauCeti.Wkp.exists_planarReflection_higherReflectionCoeff_norm_le`: a native Sobolev
   representative of the reflection with an explicit norm bound.
-* `TauCeti.exists_uniform_wkp_planarReflection_norm_le`: a uniform native Sobolev bound for
+* {forward}`TauCeti.exists_uniform_wkp_planarReflection_norm_le`: a uniform native Sobolev bound for
   the reflected members of a locally bounded family.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 5.19 (extension by higher
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 5.19 (extension by higher
   order reflection).
 -/
 
@@ -87,17 +94,18 @@ private theorem norm_imDilation_higherReflectionNode_le {k : ℕ} (j : Fin k) :
 
 variable {k : ℕ} {d : Fin k → ℝ}
 
-/-- `f` is the reflection of `g` with weights `d` up to contractions: almost everywhere on the
-upper part of `Ω` it is `g`, and almost everywhere on the lower part it is
-`∑ j, d j • T j (g (σ j z))` for linear maps `T j` of norm at most one. The iterated weak
-derivatives of the reflection keep this form, with `T j` replaced by precomposition with `σ j`. -/
+/-- {lean}`f` is the reflection of {lean}`g` with weights {lean}`d` up to contractions: almost
+everywhere on the upper part of {lean}`Ω` it is {lean}`g`, and almost everywhere on the lower part
+it is $`\sum_j d(j) \cdot T(j)(g(\sigma(j)(z)))` for linear maps $`T(j)` of norm at most one. The
+iterated weak derivatives of the reflection keep this form, with $`T(j)` replaced by precomposition
+with $`\sigma j`. -/
 private def IsContractedReflection (Ω : Opens ℂ) (d : Fin k → ℝ) (f g : ℂ → F) : Prop :=
   (∀ᵐ z ∂volume.restrict ((Ω : Set ℂ) ∩ {z : ℂ | 0 < z.im}), f z = g z) ∧
     ∃ T : Fin k → F →L[ℝ] F, (∀ j, ‖T j‖ ≤ 1) ∧
       ∀ᵐ z ∂volume.restrict ((Ω : Set ℂ) ∩ {z : ℂ | z.im < 0}),
         f z = ∑ j, d j • T j (g (imDilation (higherReflectionNode j) z))
 
-/-- The reflection itself, with `T j` the identity. -/
+/-- The reflection itself, with $`T(j)` the identity. -/
 private theorem isContractedReflection_planarReflection (Ω : Opens ℂ) (d : Fin k → ℝ)
     (g : ℂ → F) : IsContractedReflection Ω d (planarReflection d g) g :=
   ⟨ae_restrict_of_forall_mem
@@ -108,8 +116,10 @@ private theorem isContractedReflection_planarReflection (Ω : Opens ℂ) (d : Fi
       (Ω.isOpen.measurableSet.inter (measurableSet_lt measurable_im measurable_const)) fun _ hz =>
       planarReflection_of_neg _ _ hz.2⟩
 
-/-- **The `Lᵖ` bound up to contractions.** A reflection up to contractions is bounded in `Lᵖ(Ω)` by
-`planarReflectionBound d p` times the `Lᵖ(Ω ∩ {0 ≤ im})` norm of `g`. -/
+/-- *The $`L^p` bound up to contractions.* A reflection up to contractions is bounded in
+$`L^p(\Omega)` by {lean}`planarReflectionBound d p` times the
+$`L^p(\Omega \cap \{0 \le \operatorname{im}\})` norm of {lean}`g`.
+-/
 private theorem IsContractedReflection.eLpNorm_le {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {f g : ℂ → F} (h : IsContractedReflection Ω d f g)
@@ -148,9 +158,10 @@ private theorem IsContractedReflection.eLpNorm_le {p : ℝ≥0∞} (hp : 1 ≤ p
       · rw [eLpNorm_norm _ hg]
       · simp [eLpNorm_of_not_aestronglyMeasurable hg]
 
-/-- **Weak derivatives of a reflection up to contractions.** If `f` is a reflection of `g` up to
-contractions, then every weak derivative of `f` on `Ω` is a reflection up to contractions of every
-weak derivative of `g` on `Ω ∩ {0 < im}`, with the same weights. -/
+/-- *Weak derivatives of a reflection up to contractions.* If {lean}`f` is a reflection of {lean}`g`
+up to contractions, then every weak derivative of {lean}`f` on {lean}`Ω` is a reflection up to
+contractions of every weak derivative of {lean}`g` on $`\Omega \cap \{0 < \operatorname{im}\}`, with
+the same weights. -/
 private theorem IsContractedReflection.weakFDeriv {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {f g : ℂ → F} (h : IsContractedReflection Ω d f g) {Df Dg : ℂ → ℂ →L[ℝ] F}
@@ -200,12 +211,13 @@ private theorem IsContractedReflection.weakFDeriv {Ω : Opens ℂ}
 
 /-! ### The bound for all derivatives -/
 
-/-- **The reflection bounds all derivatives.** For `1 ≤ p` and any weights `d`, every iterated weak
-derivative of `planarReflection d g` on `Ω` is bounded in `Lᵖ(Ω)` by `planarReflectionBound d p`
-times the `Lᵖ(Ω ∩ {0 ≤ im})` norm of the corresponding iterated weak derivative of `g` on
-`Ω ∩ {0 < im}`, at every order and for every choice of these derivatives. No moment condition on
-the weights is needed: it is what makes the derivatives exist
-(`TauCeti.MemWkpLoc.planarReflection`), not what bounds them. -/
+/-- *The reflection bounds all derivatives.* For $`1 \le p` and any weights {lean}`d`, every
+iterated weak derivative of {lean}`planarReflection d g` on {lean}`Ω` is bounded in $`L^p(\Omega)`
+by {lean}`planarReflectionBound d p` times the $`L^p(\Omega \cap \{0 \le \operatorname{im}\})` norm
+of the corresponding iterated weak derivative of {lean}`g` on
+$`\Omega \cap \{0 < \operatorname{im}\}`, at every order and for every choice of these derivatives.
+No moment condition on the weights is needed: it is what makes the derivatives exist
+({name}`TauCeti.MemWkpLoc.planarReflection`), not what bounds them. -/
 theorem weakDerivChainLe_planarReflection {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     (d : Fin k → ℝ) (g : ℂ → F) (m : ℕ) :
@@ -232,11 +244,12 @@ theorem weakDerivChainLe_planarReflection {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : 
     exact key m Df Dg ((isContractedReflection_planarReflection Ω d g).weakFDeriv hΩ hf hg)
       hf.locallyIntegrableOn_deriv.aestronglyMeasurable
 
-/-- **Higher-order reflection extends half-disc Sobolev maps with a bound.** A map `u` in
-`W^{k,p}_loc(Ω ∩ {0 ≤ im})` extends by the order-`k` reflection with the Vandermonde weights to a
-map in `W^{k,p}_loc(Ω)`, and every iterated weak derivative of the extension of order at most `k`
-is bounded in `Lᵖ(Ω)` by `higherReflectionBound k p` times the `Lᵖ(Ω ∩ {0 ≤ im})` norm of the
-corresponding derivative of `u`. -/
+/-- *Higher-order reflection extends half-disc Sobolev maps with a bound.* A map {lean}`u` in
+$`W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` extends by the order-{lean}`k`
+reflection with the Vandermonde weights to a map in $`W^{k,p}_{\mathrm{loc}}(\Omega)`, and every
+iterated weak derivative of the extension of order at most {lean}`k` is bounded in $`L^p(\Omega)` by
+{lean}`higherReflectionBound k p` times the $`L^p(\Omega \cap \{0 \le \operatorname{im}\})` norm of
+the corresponding derivative of {lean}`u`. -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff_bound {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
@@ -248,10 +261,11 @@ theorem MemWkpLoc.planarReflection_higherReflectionCoeff_bound {p : ℝ≥0∞} 
   rw [← planarReflectionBound_higherReflectionCoeff]
   exact weakDerivChainLe_planarReflection hp hΩ _ u k
 
-/-- **Extension from a half-disc to the disc, with a bound.** For a disc `D` centred on the real
-axis, a map `u` in `W^{k,p}_loc(D ∩ {0 ≤ im})` extends by the order-`k` higher reflection to a map
-in `W^{k,p}_loc(D)` whose iterated weak derivatives of order at most `k` are bounded in `Lᵖ(D)` by
-`higherReflectionBound k p` times the `Lᵖ(D ∩ {0 ≤ im})` norms of those of `u`. -/
+/-- *Extension from a half-disc to the disc, with a bound.* For a disc $`D` centred on the real
+axis, a map {lean}`u` in $`W^{k,p}_{\mathrm{loc}}(D \cap \{0 \le \operatorname{im}\})` extends by
+the order-{lean}`k` higher reflection to a map in $`W^{k,p}_{\mathrm{loc}}(D)` whose iterated weak
+derivatives of order at most {lean}`k` are bounded in $`L^p(D)` by {lean}`higherReflectionBound k p`
+times the $`L^p(D \cap \{0 \le \operatorname{im}\})` norms of those of {lean}`u`. -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff_ball_bound {p : ℝ≥0∞} (hp : 1 ≤ p)
     (x r : ℝ) {u : ℂ → F} (hu : MemWkpLoc p (Metric.ball (x : ℂ) r ∩ {z | 0 ≤ z.im}) k u) :
     MemWkpLoc p (Metric.ball (x : ℂ) r) k (TauCeti.planarReflection (higherReflectionCoeff k) u) ∧
@@ -260,11 +274,13 @@ theorem MemWkpLoc.planarReflection_higherReflectionCoeff_ball_bound {p : ℝ≥0
   MemWkpLoc.planarReflection_higherReflectionCoeff_bound (Ω := ⟨_, Metric.isOpen_ball⟩) hp
     (fun _ hz _ j => imDilation_higherReflectionNode_mem_ball x r j hz) hu
 
-/-- **Extension to the reflection core, with a bound.** A map `u` in
-`W^{k,p}_loc(Ω ∩ {0 ≤ im})` extends by the order-`k` higher reflection to a map in `W^{k,p}_loc` of
-the reflection core `Ω.reflectionCore`, whose iterated weak derivatives of order at most `k` are
-bounded in `Lᵖ` of the core by `higherReflectionBound k p` times the `Lᵖ(Ω ∩ {0 ≤ im})` norms of
-those of `u`. No symmetry of `Ω` is assumed. -/
+/-- *Extension to the reflection core, with a bound.* A map {lean}`u` in
+$`W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` extends by the order-{lean}`k`
+higher reflection to a map in $`W^{k,p}_{\mathrm{loc}}` of the reflection core
+{lean}`Ω.reflectionCore`, whose iterated weak derivatives of order at most {lean}`k` are bounded in
+$`L^p` of the core by {lean}`higherReflectionBound k p` times the
+$`L^p(\Omega \cap \{0 \le \operatorname{im}\})` norms of those of {lean}`u`. No symmetry of
+{lean}`Ω` is assumed. -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore_bound {p : ℝ≥0∞}
     (hp : 1 ≤ p) {Ω : Opens ℂ} {u : ℂ → F} (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u) :
     MemWkpLoc p Ω.reflectionCore k (TauCeti.planarReflection (higherReflectionCoeff k) u) ∧
@@ -275,10 +291,11 @@ theorem MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore_bound {p
       Opens.imDilation_higherReflectionNode_mem_reflectionCore_of_im_neg
       (by rwa [Opens.coe_reflectionCore_inter_setOf_im_nonneg])
 
-/-- **The `W^{k,p}` norm of the reflection.** If the node dilations map the lower part of `Ω` into
-`Ω`, then for every `u` the `W^{k,p}(Ω)` norm of its order-`k` higher
-reflection is at most `higherReflectionBound k p` times the `W^{k,p}(Ω ∩ {0 ≤ im})` norm of `u`.
-No membership of `u` is assumed: the bound is trivial when the right side is infinite. -/
+/-- *The $`W^{k,p}` norm of the reflection.* If the node dilations map the lower part of {lean}`Ω`
+into {lean}`Ω`, then for every {lean}`u` the $`W^{k,p}(\Omega)` norm of its order-{lean}`k` higher
+reflection is at most {lean}`higherReflectionBound k p` times the
+$`W^{k,p}(\Omega \cap \{0 \le \operatorname{im}\})` norm of {lean}`u`. No membership of {lean}`u` is
+assumed: the bound is trivial when the right side is infinite. -/
 theorem eLpNormWkp_planarReflection_higherReflectionCoeff_le {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
@@ -296,10 +313,10 @@ theorem eLpNormWkp_planarReflection_higherReflectionCoeff_le {p : ℝ≥0∞} (h
   obtain ⟨hR, hchain⟩ := hu.planarReflection_higherReflectionCoeff_bound hp hΩ
   exact hchain.eLpNormWkp_le (higherReflectionBound_ne_top _ _) hC0 hR
 
-/-- **The `W^{k,p}` norm of the reflection on the reflection core.** For every
-`u`, the `W^{k,p}` norm of its order-`k` higher reflection on the
-reflection core of `Ω` is at most `higherReflectionBound k p` times the `W^{k,p}(Ω ∩ {0 ≤ im})` norm
-of `u`. No symmetry of `Ω` is assumed. -/
+/-- *The $`W^{k,p}` norm of the reflection on the reflection core.* For every {lean}`u`, the
+$`W^{k,p}` norm of its order-{lean}`k` higher reflection on the reflection core of {lean}`Ω` is at
+most {lean}`higherReflectionBound k p` times the $`W^{k,p}(\Omega \cap \{0 \le \operatorname{im}\})`
+norm of {lean}`u`. No symmetry of {lean}`Ω` is assumed. -/
 theorem eLpNormWkp_planarReflection_higherReflectionCoeff_reflectionCore_le
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens ℂ} (u : ℂ → F) :
     eLpNormWkp p Ω.reflectionCore k (TauCeti.planarReflection (higherReflectionCoeff k) u) ≤
@@ -312,11 +329,11 @@ theorem eLpNormWkp_planarReflection_higherReflectionCoeff_reflectionCore_le
 
 variable {p : ℝ≥0∞} {k : ℕ} [Fact (1 ≤ p)]
 
-/-- **The reflection of one Sobolev function is bounded on the reflection core.** If `u` is
-represented by `v` in `W^{k+1,p}` on the upper half of `V`, then its order-`k + 1` higher
-reflection is represented by an element of `W^{k+1,p}` on the whole reflection core of `V`,
-with norm at most
-`(k + 2) * higherReflectionBound (k + 1) p * ‖v‖`. -/
+/-- *The reflection of one Sobolev function is bounded on the reflection core.* If {lean}`u` is
+represented by {lean}`v` in $`W^{k+1,p}` on the upper half of {lean}`V`, then its order-$`k + 1`
+higher reflection is represented by an element of $`W^{k+1,p}` on the whole reflection core of
+{lean}`V`, with norm at most
+$`(k + 2) \cdot \operatorname{higherReflectionBound}(k + 1, p) \cdot \|v\|`. -/
 theorem Wkp.exists_planarReflection_higherReflectionCoeff_norm_le {V : Opens ℂ} {u : ℂ → ℝ}
     (v : Wkp volume V.upperHalf p (k + 1))
     (hv : Wkp.value (k + 1) v =ᵐ[volume.restrict (V.upperHalf : Set ℂ)] u) :
@@ -373,10 +390,10 @@ theorem Wkp.exists_planarReflection_higherReflectionCoeff_norm_le {V : Opens ℂ
         push_cast
         ring
 
-/-- **A reflected family is bounded on the reflection core.** If the `u m` are bounded in
-`W^{k+1,p}` on the upper half of every relatively compact open subset of `Ω`, then their order
-`k + 1` higher reflections are bounded in `W^{k+1,p}` on every relatively compact open subset of the
-reflection core of `Ω`. -/
+/-- *A reflected family is bounded on the reflection core.* If the $`u(m)` are bounded in
+$`W^{k+1,p}` on the upper half of every relatively compact open subset of {lean}`Ω`, then their
+order $`k + 1` higher reflections are bounded in $`W^{k+1,p}` on every relatively compact open
+subset of the reflection core of {lean}`Ω`. -/
 theorem exists_uniform_wkp_planarReflection_norm_le {ι : Type*} {Ω : Opens ℂ} {u : ι → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ v : Wkp volume W.upperHalf p (k + 1),

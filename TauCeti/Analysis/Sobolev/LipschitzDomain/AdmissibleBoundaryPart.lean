@@ -7,85 +7,98 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible boundary parts of Lipschitz domains
 
-Mixed boundary value problems impose a Dirichlet condition on a part `Γ` of the frontier of a
-Lipschitz domain `Ω` and a Neumann condition on the rest. For the Sobolev functions vanishing on
-`Γ` to be characterized by their trace, `Γ` has to sit in the boundary as regularly as the
-boundary sits in the ambient space: near each frontier point, in a Lipschitz boundary chart of
-`Ω`, the part `Γ` is the part of the boundary graph lying over all of the base, over none of it,
-or over the region on one side of a Lipschitz interface in the base. These are the strong
-Lipschitz pairs `(Ω, Γ)` of Bauer, Pauly and Schomburg.
+Mixed boundary value problems impose a Dirichlet condition on a part $`\Gamma` of the frontier of a
+Lipschitz domain $`\Omega` and a Neumann condition on the rest. For the Sobolev functions vanishing
+on $`\Gamma` to be characterized by their trace, $`\Gamma` has to sit in the boundary as regularly
+as the boundary sits in the ambient space: near each frontier point, in a Lipschitz boundary chart
+of $`\Omega`, the part $`\Gamma` is the part of the boundary graph lying over all of the base, over
+none of it, or over the region on one side of a Lipschitz interface in the base. These are the
+strong Lipschitz pairs $`(\Omega, \Gamma)` of Bauer, Pauly and Schomburg.
 
-Charts are those of `Set.IsLipschitzChart`: an affine isometry `e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)`
-in which `Ω` is, inside the cylinder `normalCylinder h r`, the region strictly above the graph of
-a Lipschitz `γ : E → ℝ`. The base regions are the subsets of `E` that are all of `E`, empty, or,
-after a linear isometry `E ≃ₗᵢ[ℝ] WithLp 2 (ℝ × E')`, the region strictly above the graph of a
-Lipschitz function on `E'` (`Set.IsAdmissibleBaseRegion`). Taking the region strictly below
-instead gives nothing new, since the normal coordinate of `ℝ × E'` can be reflected. For
-`E = ℝⁿ` the interface model is `E' = ℝⁿ⁻¹`; when `E` is zero-dimensional only the first two
-shapes occur.
+Charts are those of {name}`Set.IsLipschitzChart`: an affine isometry $`e` from $`F` onto
+$`\operatorname{WithLp}(2, \mathbb{R} \times E)` in which $`\Omega` is, inside the cylinder
+$`\operatorname{normalCylinder}(h, r)`, the region strictly above the graph of a Lipschitz
+$`\gamma : E \to \mathbb{R}`. The base regions are the subsets of $`E` that are all of $`E`, empty,
+or, after a linear isometry from $`E` onto $`\operatorname{WithLp}(2, \mathbb{R} \times E')`, the
+region strictly above the graph of a Lipschitz function on $`E'`
+({forward}`Set.IsAdmissibleBaseRegion`). Taking the region strictly below instead gives nothing new,
+since the normal coordinate of $`\mathbb{R} \times E'` can be reflected. For $`E = \mathbb{R}^n` the
+interface model is $`E' = \mathbb{R}^{n-1}`; when $`E` is zero-dimensional only the first two shapes
+occur.
 
-Relative openness of `Γ` in `frontier Ω` is not part of the definition: each chart presents `Γ`
-near its centre as the graph over an open base region, so an admissible boundary part is
-automatically relatively open (`Set.IsAdmissibleBoundaryPart.exists_isOpen_frontier_inter_eq`).
-Admissibility is not a property of `closure Γ`: when `E` is nontrivial, removing one point from
-an admissible `Γ` keeps its closure but destroys the chart description at the removed point.
+Relative openness of $`\Gamma` in $`\operatorname{frontier}(\Omega)` is not part of the definition:
+each chart presents $`\Gamma` near its centre as the graph over an open base region, so an
+admissible boundary part is automatically relatively open
+({forward}`Set.IsAdmissibleBoundaryPart.exists_isOpen_frontier_inter_eq`). Admissibility is not a
+property of $`\operatorname{closure}(\Gamma)`: when $`E` is nontrivial, removing one point from an
+admissible $`\Gamma` keeps its closure but destroys the chart description at the removed point.
 
 ## Main declarations
 
-* `Set.IsAdmissibleBaseRegion`: the three shapes of base region.
-* `Set.IsBoundaryPartChart`: a Lipschitz chart of `Ω` in which `Γ` is the part of the graph over
-  a given base region, with restriction to smaller cylinders (`Set.IsBoundaryPartChart.mono`),
-  recentring (`Set.IsBoundaryPartChart.trans_constVAdd`), transport by affine isometries
-  (`Set.IsBoundaryPartChart.image`) and positive dilation (`Set.IsBoundaryPartChart.smul`), and
-  its defining condition in the two set forms consumed by chart localization
-  (`Set.IsBoundaryPartChart.inter_preimage_normalCylinder_subset`,
-  `Set.IsBoundaryPartChart.setOf_inter_normalCylinder_subset`).
-* `Set.IsLipschitzChart.isBoundaryPartChart_univ_of_subset`,
-  `Set.IsLipschitzChart.isBoundaryPartChart_empty_of_disjoint`: a Lipschitz chart whose cylinder
-  sees only points of `Γ` on the frontier, or no point of `Γ`, is a boundary-part chart over the
-  whole base, or over the empty base region.
-* `Set.IsBoundaryPartChart.ordConnected_inter_preimage`: with a one-dimensional base and an
-  interval as base region, a frontier arc inside the cylinder meets `Γ` along an interval of
+* {forward}`Set.IsAdmissibleBaseRegion`: the three shapes of base region.
+* {forward}`Set.IsBoundaryPartChart`: a Lipschitz chart of $`\Omega` in which $`\Gamma` is the part
+  of the graph over a given base region, with restriction to smaller cylinders
+  ({forward}`Set.IsBoundaryPartChart.mono`), recentring
+  ({forward}`Set.IsBoundaryPartChart.trans_constVAdd`), transport by affine isometries
+  ({forward}`Set.IsBoundaryPartChart.image`) and positive dilation
+  ({forward}`Set.IsBoundaryPartChart.smul`), and its defining condition in the two set forms
+  consumed by chart localization
+  ({forward}`Set.IsBoundaryPartChart.inter_preimage_normalCylinder_subset`,
+  {forward}`Set.IsBoundaryPartChart.setOf_inter_normalCylinder_subset`).
+* {forward}`Set.IsLipschitzChart.isBoundaryPartChart_univ_of_subset`,
+  {forward}`Set.IsLipschitzChart.isBoundaryPartChart_empty_of_disjoint`: a Lipschitz chart whose
+  cylinder sees only points of $`\Gamma` on the frontier, or no point of $`\Gamma`, is a
+  boundary-part chart over the whole base, or over the empty base region.
+* {forward}`Set.IsBoundaryPartChart.ordConnected_inter_preimage`: with a one-dimensional base and an
+  interval as base region, a frontier arc inside the cylinder meets $`\Gamma` along an interval of
   parameters.
-* `Set.IsAdmissibleBoundaryPart`: `Γ ⊆ frontier Ω` and every frontier point is the centre of a
-  boundary-part chart with an admissible base region.
-* `Set.IsLipschitzDomain.isAdmissibleBoundaryPart_of_frontier_inter_eq`: a relatively open `Γ` is
-  admissible once the points of `closure Γ \ Γ` have boundary-part charts with admissible base.
-* `Set.isAdmissibleBoundaryPart_iff_exists_mem_normalCylinder`: the charts need not be centred.
-* `Set.IsLipschitzChart.exists_isBoundaryPartChart_empty`,
-  `Set.IsLipschitzChart.exists_isBoundaryPartChart_univ`: a centred Lipschitz chart, shrunk, is a
-  boundary-part chart over the empty base or the whole base when `Γ` misses, or contains, the
-  frontier near the centre.
-* `Set.IsAdmissibleBaseRegion.ordConnected`,
-  `Set.IsAdmissibleBoundaryPart.exists_mem_nhds_forall_mem_of_mapsTo`: for a one-dimensional base,
-  the base regions are order-connected, so along a frontier path near a point an admissible
-  boundary part is met in an interval of parameters.
-* `Set.isAdmissibleBaseRegion_Ioi`, `Set.isAdmissibleBaseRegion_Iio`: conversely, open half-lines
-  are admissible base regions, with interfaces modelled on a zero space.
-* `Set.IsAdmissibleBoundaryPart.isLipschitzDomain`: `Ω` is then a Lipschitz domain.
-* `Set.IsAdmissibleBoundaryPart.exists_isOpen_frontier_inter_eq`: `Γ` is relatively open in the
-  frontier.
-* `Set.IsLipschitzDomain.isAdmissibleBoundaryPart_empty`,
-  `Set.IsLipschitzDomain.isAdmissibleBoundaryPart_frontier`: `∅` and `frontier Ω` are admissible
-  boundary parts of every Lipschitz domain, and `Set.isAdmissibleBoundaryPart_empty_iff`,
-  `Set.isAdmissibleBoundaryPart_frontier_iff` show that they are so only for Lipschitz domains.
-* `Set.isAdmissibleBoundaryPart_image_iff`, `Set.isAdmissibleBoundaryPart_smul_iff`: invariance
-  under affine isometries and positive dilations of the pair `(Ω, Γ)`.
-* `Set.isAdmissibleBoundaryPart_setOf_lt_fst`: the part of a Lipschitz graph over an admissible
-  base region is an admissible boundary part of the region above the graph, and
-  `Set.isAdmissibleBoundaryPart_normalHalfSpace` is its model case, a half-hyperplane in the
-  boundary of a half-space.
+* {forward}`Set.IsAdmissibleBoundaryPart`: $`\Gamma \subseteq \operatorname{frontier}(\Omega)` and
+  every frontier point is the centre of a boundary-part chart with an admissible base region.
+* {forward}`Set.IsLipschitzDomain.isAdmissibleBoundaryPart_of_frontier_inter_eq`: a relatively open
+  $`\Gamma` is admissible once the points of $`\operatorname{closure}(\Gamma) \setminus \Gamma` have
+  boundary-part charts with admissible base.
+* {forward}`Set.isAdmissibleBoundaryPart_iff_exists_mem_normalCylinder`: the charts need not be
+  centred.
+* {forward}`Set.IsLipschitzChart.exists_isBoundaryPartChart_empty`,
+  {forward}`Set.IsLipschitzChart.exists_isBoundaryPartChart_univ`: a centred Lipschitz chart,
+  shrunk, is a boundary-part chart over the empty base or the whole base when $`\Gamma` misses, or
+  contains, the frontier near the centre.
+* {forward}`Set.IsAdmissibleBaseRegion.ordConnected`,
+  {forward}`Set.IsAdmissibleBoundaryPart.exists_mem_nhds_forall_mem_of_mapsTo`: for a
+  one-dimensional base, the base regions are order-connected, so along a frontier path near a point
+  an admissible boundary part is met in an interval of parameters.
+* {forward}`Set.isAdmissibleBaseRegion_Ioi`, {forward}`Set.isAdmissibleBaseRegion_Iio`: conversely,
+  open half-lines are admissible base regions, with interfaces modelled on a zero space.
+* {forward}`Set.IsAdmissibleBoundaryPart.isLipschitzDomain`: $`\Omega` is then a Lipschitz domain.
+* {forward}`Set.IsAdmissibleBoundaryPart.exists_isOpen_frontier_inter_eq`: $`\Gamma` is relatively
+  open in the frontier.
+* {forward}`Set.IsLipschitzDomain.isAdmissibleBoundaryPart_empty`,
+  {forward}`Set.IsLipschitzDomain.isAdmissibleBoundaryPart_frontier`: $`\emptyset` and
+  $`\operatorname{frontier}(\Omega)` are admissible boundary parts of every Lipschitz domain, and
+  {forward}`Set.isAdmissibleBoundaryPart_empty_iff`,
+  {forward}`Set.isAdmissibleBoundaryPart_frontier_iff` show that they are so only for Lipschitz
+  domains.
+* {forward}`Set.isAdmissibleBoundaryPart_image_iff`,
+  {forward}`Set.isAdmissibleBoundaryPart_smul_iff`: invariance under affine isometries and positive
+  dilations of the pair $`(\Omega, \Gamma)`.
+* {forward}`Set.isAdmissibleBoundaryPart_setOf_lt_fst`: the part of a Lipschitz graph over an
+  admissible base region is an admissible boundary part of the region above the graph, and
+  {forward}`Set.isAdmissibleBoundaryPart_normalHalfSpace` is its model case, a half-hyperplane in
+  the boundary of a half-space.
 
 ## References
 
 * S. Bauer, D. Pauly and M. Schomburg, *The Maxwell compactness property in bounded weak
   Lipschitz domains with mixed boundary conditions*, SIAM J. Math. Anal. 48 (2016), §2.1
   (strong Lipschitz pairs).
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1.
 -/
 
 public section
@@ -103,10 +116,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Admissible base regions -/
 
-/-- A set `B` in the base `E` of a boundary chart is an **admissible base region**, with
-interfaces modelled on `E'`, if it is all of `E`, empty, or, after a linear isometry
-`f : E ≃ₗᵢ[ℝ] WithLp 2 (ℝ × E')`, the region strictly above the graph of a Lipschitz function
-`β : E' → ℝ`. -/
+/-- A set {lean}`B` in the base {lean}`E` of a boundary chart is an *admissible base region*, with
+interfaces modelled on {lean}`E'`, if it is all of {lean}`E`, empty, or, after a linear isometry
+$`f` : {lean}`E ≃ₗᵢ[ℝ] WithLp 2 (ℝ × E')`, the region strictly above the graph of a Lipschitz
+function $`\beta : E' \to \mathbb{R}`. -/
 def IsAdmissibleBaseRegion (B : Set E) (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] :
     Prop :=
   B = univ ∨ B = ∅ ∨ ∃ (f : E ≃ₗᵢ[ℝ] WithLp 2 (ℝ × E')) (β : E' → ℝ) (K : ℝ≥0),
@@ -185,19 +198,21 @@ end IsAdmissibleBaseRegion
 
 /-! ### Boundary-part charts -/
 
-/-- A **boundary-part chart** of the pair `(Ω, Γ)`: a Lipschitz boundary chart of `Ω`, with
-coordinates `e`, graph `γ` and cylinder `normalCylinder h r`, in which the part of `Γ` inside the
-cylinder is the part of the graph of `γ` lying over the base region `B ⊆ E`. -/
+/-- A *boundary-part chart* of the pair $`(\Omega, \Gamma)`: a Lipschitz boundary chart of
+{lean}`Ω`, with coordinates {lean}`e`, graph {lean}`γ` and cylinder
+$`\operatorname{normalCylinder}(h, r)`, in which the part of {lean}`Γ` inside the cylinder is the
+part of the graph of {lean}`γ` lying over the base region $`B \subseteq E`. -/
 structure IsBoundaryPartChart (Ω Γ : Set F) (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (γ : E → ℝ)
     (K : ℝ≥0) (h r : ℝ) (B : Set E) : Prop where
-  /-- The chart is a Lipschitz boundary chart of `Ω`. -/
+  /-- The chart is a Lipschitz boundary chart of {lean}`Ω`. -/
   isLipschitzChart : IsLipschitzChart Ω e γ K h r
-  /-- Inside the cylinder, `Γ` is the part of the graph lying over `B`. -/
+  /-- Inside the cylinder, {lean}`Γ` is the part of the graph lying over {lean}`B`. -/
   image_inter_normalCylinder :
     e '' Γ ∩ normalCylinder h r = {z | z.fst = γ z.snd ∧ z.snd ∈ B} ∩ normalCylinder h r
 
-/-- A Lipschitz chart of `Ω` is a boundary-part chart of `(Ω, Γ)` over `B` as soon as the points
-of the cylinder corresponding to points of `Γ` are those of the graph over `B`. -/
+/-- A Lipschitz chart of {lean}`Ω` is a boundary-part chart of $`(\Omega, \Gamma)` over {lean}`B` as
+soon as the points of the cylinder corresponding to points of {lean}`Γ` are those of the graph over
+{lean}`B`. -/
 theorem IsLipschitzChart.isBoundaryPartChart_of_forall_mem_iff {Ω Γ : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ} {B : Set E}
     (hc : IsLipschitzChart Ω e γ K h r)
@@ -214,8 +229,8 @@ theorem IsLipschitzChart.isBoundaryPartChart_of_forall_mem_iff {Ω Γ : Set F}
       simpa using hx
     · exact fun hx => ⟨_, hx, e.apply_symm_apply z⟩
 
-/-- Every Lipschitz chart of `Ω` is a boundary-part chart of `(Ω, frontier Ω)` over the whole
-base. -/
+/-- Every Lipschitz chart of {lean}`Ω` is a boundary-part chart of {lean}`(Ω, frontier Ω)` over the
+whole base. -/
 theorem IsLipschitzChart.isBoundaryPartChart_frontier {Ω : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
     (hc : IsLipschitzChart Ω e γ K h r) :
@@ -223,8 +238,8 @@ theorem IsLipschitzChart.isBoundaryPartChart_frontier {Ω : Set F}
   isLipschitzChart := hc
   image_inter_normalCylinder := by simpa using hc.image_frontier_inter_normalCylinder
 
-/-- Every Lipschitz chart of `Ω` is a boundary-part chart of `(Ω, ∅)` over the empty base
-region. -/
+/-- Every Lipschitz chart of {lean}`Ω` is a boundary-part chart of $`(\Omega, \emptyset)` over the
+empty base region. -/
 theorem IsLipschitzChart.isBoundaryPartChart_empty {Ω : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
     (hc : IsLipschitzChart Ω e γ K h r) :
@@ -232,8 +247,8 @@ theorem IsLipschitzChart.isBoundaryPartChart_empty {Ω : Set F}
   isLipschitzChart := hc
   image_inter_normalCylinder := by simp
 
-/-- A Lipschitz chart of `Ω` whose cylinder corresponds to no point of `Γ` is a boundary-part
-chart of `(Ω, Γ)` over the empty base region. -/
+/-- A Lipschitz chart of {lean}`Ω` whose cylinder corresponds to no point of {lean}`Γ` is a
+boundary-part chart of $`(\Omega, \Gamma)` over the empty base region. -/
 theorem IsLipschitzChart.isBoundaryPartChart_empty_of_disjoint {Ω Γ : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
     (hc : IsLipschitzChart Ω e γ K h r) (hΓ : Disjoint Γ (e ⁻¹' normalCylinder h r)) :
@@ -245,8 +260,9 @@ theorem IsLipschitzChart.isBoundaryPartChart_empty_of_disjoint {Ω Γ : Set F}
         disjoint_left.1 hΓ hy (by rwa [mem_preimage, hyz])
     rw [hΓC, ← hc.isBoundaryPartChart_empty.image_inter_normalCylinder, image_empty, empty_inter]
 
-/-- A Lipschitz chart of `Ω` whose cylinder corresponds only to points of `Γ ⊆ frontier Ω` on the
-frontier is a boundary-part chart of `(Ω, Γ)` over the whole base. -/
+/-- A Lipschitz chart of {lean}`Ω` whose cylinder corresponds only to points of
+{lean}`Γ ⊆ frontier Ω` on the frontier is a boundary-part chart of $`(\Omega, \Gamma)` over the
+whole base. -/
 theorem IsLipschitzChart.isBoundaryPartChart_univ_of_subset {Ω Γ : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
     (hc : IsLipschitzChart Ω e γ K h r) (hΓ : Γ ⊆ frontier Ω)
@@ -264,28 +280,28 @@ namespace IsBoundaryPartChart
 variable {Ω Γ : Set F} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
   {B : Set E}
 
-/-- A point whose image lies in the cylinder of a boundary-part chart belongs to `Γ` exactly when
-its image lies on the graph over the base region. -/
+/-- A point whose image lies in the cylinder of a boundary-part chart belongs to {lean}`Γ` exactly
+when its image lies on the graph over the base region. -/
 theorem mem_iff (hc : IsBoundaryPartChart Ω Γ e γ K h r B) {x : F}
     (hxC : e x ∈ normalCylinder h r) : x ∈ Γ ↔ (e x).fst = γ (e x).snd ∧ (e x).snd ∈ B := by
   rw [← e.injective.mem_set_image]
   exact ⟨fun hx => (hc.image_inter_normalCylinder.subset ⟨hx, hxC⟩).1,
     fun hx => (hc.image_inter_normalCylinder.superset ⟨hx, hxC⟩).1⟩
 
-/-- A frontier point of `Ω` whose image lies in the cylinder of a boundary-part chart belongs to
-`Γ` exactly when the base coordinate of its image lies in the base region. -/
+/-- A frontier point of {lean}`Ω` whose image lies in the cylinder of a boundary-part chart belongs
+to {lean}`Γ` exactly when the base coordinate of its image lies in the base region. -/
 theorem mem_iff_of_mem_frontier (hc : IsBoundaryPartChart Ω Γ e γ K h r B) {x : F}
     (hx : x ∈ frontier Ω) (hxC : e x ∈ normalCylinder h r) : x ∈ Γ ↔ (e x).snd ∈ B := by
   rw [hc.mem_iff hxC, and_iff_right (hc.isLipschitzChart.fst_apply_eq_of_mem_frontier hx hxC)]
 
-/-- Inside the cylinder of a boundary-part chart, the points of `Γ` have their images on the graph
-over the base region. -/
+/-- Inside the cylinder of a boundary-part chart, the points of {lean}`Γ` have their images on the
+graph over the base region. -/
 theorem inter_preimage_normalCylinder_subset (hc : IsBoundaryPartChart Ω Γ e γ K h r B) :
     Γ ∩ e ⁻¹' normalCylinder h r ⊆ e ⁻¹' {z | z.fst = γ z.snd ∧ z.snd ∈ B} :=
   fun _ hx => (hc.mem_iff hx.2).1 hx.1
 
 /-- Inside the cylinder of a boundary-part chart, the points of the graph over the base region are
-images of points of `Γ`. -/
+images of points of {lean}`Γ`. -/
 theorem setOf_inter_normalCylinder_subset (hc : IsBoundaryPartChart Ω Γ e γ K h r B) :
     {z | z.fst = γ z.snd ∧ z.snd ∈ B} ∩ normalCylinder h r ⊆ e.symm ⁻¹' Γ :=
   fun z hz => (hc.mem_iff (x := e.symm z) (by simpa using hz.2)).2 (by simpa using hz.1)
@@ -298,13 +314,14 @@ theorem mono (hc : IsBoundaryPartChart Ω Γ e γ K h r B) {h' r' : ℝ} (hh' : 
     have hsub := normalCylinder_mono (E := E) hh hr
     rw [← inter_eq_right.2 hsub, ← inter_assoc, hc.image_inter_normalCylinder, inter_assoc]
 
-/-- A boundary-part chart with Lipschitz constant `K` is one with every constant `K' ≥ K`. -/
+/-- A boundary-part chart with Lipschitz constant {lean}`K` is one with every constant $`K' \ge K`.
+-/
 theorem weaken (hc : IsBoundaryPartChart Ω Γ e γ K h r B) {K' : ℝ≥0} (hK : K ≤ K') :
     IsBoundaryPartChart Ω Γ e γ K' h r B :=
   { hc with isLipschitzChart := hc.isLipschitzChart.weaken hK }
 
-/-- Recentring a boundary-part chart at the point `p` of the model, as in
-`Set.IsLipschitzChart.trans_constVAdd`: the base region is translated along with the graph. -/
+/-- Recentring a boundary-part chart at the point {lean}`p` of the model, as in
+{name}`Set.IsLipschitzChart.trans_constVAdd`: the base region is translated along with the graph. -/
 theorem trans_constVAdd (hc : IsBoundaryPartChart Ω Γ e γ K h r B) (p : WithLp 2 (ℝ × E))
     {h' r' : ℝ} (hh' : 0 < h') (hr' : 0 < r') (hh : |p.fst| + h' ≤ h) (hr : ‖p.snd‖ + r' ≤ r) :
     IsBoundaryPartChart Ω Γ (e.trans (AffineIsometryEquiv.constVAdd ℝ _ (-p)))
@@ -330,7 +347,7 @@ theorem exists_isBoundaryPartChart_eq_zero (hc : IsBoundaryPartChart Ω Γ e γ 
   exact ⟨_, _, _, _, hc.trans_constVAdd (e x) (sub_pos.2 hx'.1) (sub_pos.2 hx'.2)
     (by linarith) (by linarith), by simp⟩
 
-/-- Transporting a boundary-part chart along an affine isometry `g : F ≃ᵃⁱ[ℝ] G`. -/
+/-- Transporting a boundary-part chart along an affine isometry {lean}`g : F ≃ᵃⁱ[ℝ] G`. -/
 theorem image (hc : IsBoundaryPartChart Ω Γ e γ K h r B) (g : F ≃ᵃⁱ[ℝ] G) :
     IsBoundaryPartChart (g '' Ω) (g '' Γ) (g.symm.trans e) γ K h r B where
   isLipschitzChart := hc.isLipschitzChart.image g
@@ -338,8 +355,8 @@ theorem image (hc : IsBoundaryPartChart Ω Γ e γ K h r B) (g : F ≃ᵃⁱ[ℝ
     simpa only [image_image, AffineIsometryEquiv.coe_trans, Function.comp_apply,
       AffineIsometryEquiv.symm_apply_apply] using hc.image_inter_normalCylinder
 
-/-- Dilating a boundary-part chart by a factor `c > 0`, as in `Set.IsLipschitzChart.smul`: the
-base region is dilated along with the graph and the cylinder. -/
+/-- Dilating a boundary-part chart by a factor $`c > 0`, as in {name}`Set.IsLipschitzChart.smul`:
+the base region is dilated along with the graph and the cylinder. -/
 theorem smul (hc : IsBoundaryPartChart Ω Γ e γ K h r B) {c : ℝ} (hc0 : 0 < c) :
     IsBoundaryPartChart (c • Ω) (c • Γ) (dilateConj c e) (fun y => c * γ (c⁻¹ • y)) K (c * h)
       (c * r) (c • B) where
@@ -356,8 +373,8 @@ theorem smul (hc : IsBoundaryPartChart Ω Γ e γ K h r B) {c : ℝ} (hc0 : 0 < 
     rw [himage, hgraph, ← smul_normalCylinder hc0, ← smul_set_inter₀ hc0.ne',
       ← smul_set_inter₀ hc0.ne', hc.image_inter_normalCylinder]
 
-/-- A boundary-part chart of `(Ω, Γ')` is one of `(Ω, Γ)` whenever `Γ` and `Γ'` agree inside the
-cylinder. -/
+/-- A boundary-part chart of $`(\Omega, \Gamma')` is one of $`(\Omega, \Gamma)` whenever {lean}`Γ`
+and {lean}`Γ'` agree inside the cylinder. -/
 theorem of_inter_preimage_eq {Γ' : Set F} (hc : IsBoundaryPartChart Ω Γ' e γ K h r B)
     (hΓ : Γ ∩ e ⁻¹' normalCylinder h r = Γ' ∩ e ⁻¹' normalCylinder h r) :
     IsBoundaryPartChart Ω Γ e γ K h r B where
@@ -365,13 +382,13 @@ theorem of_inter_preimage_eq {Γ' : Set F} (hc : IsBoundaryPartChart Ω Γ' e γ
   image_inter_normalCylinder := by
     rw [← image_inter_preimage, hΓ, image_inter_preimage, hc.image_inter_normalCylinder]
 
-/-- **Boundary parts along a frontier arc of a planar domain.** In a boundary-part chart with a
-one-dimensional base and an interval as base region, let `c` be a continuous injective arc,
-parametrized by an interval `I`, running in the frontier of `Ω` inside the cylinder. Then the
-parameters at which `c` lies in `Γ` form an interval. Indeed the base coordinate of `c` is
-continuous and injective on `I`, as two frontier points of the cylinder with the same base
-coordinate coincide, hence strictly monotone, and `c t ∈ Γ` exactly when that coordinate lies in
-the base region. -/
+/-- *Boundary parts along a frontier arc of a planar domain.* In a boundary-part chart with a
+one-dimensional base and an interval as base region, let {lean}`c` be a continuous injective arc,
+parametrized by an interval {lean}`I`, running in the frontier of {lean}`Ω` inside the cylinder.
+Then the parameters at which {lean}`c` lies in {lean}`Γ` form an interval. Indeed the base
+coordinate of {lean}`c` is continuous and injective on {lean}`I`, as two frontier points of the
+cylinder with the same base coordinate coincide, hence strictly monotone, and $`c t \in \Gamma`
+exactly when that coordinate lies in the base region. -/
 theorem ordConnected_inter_preimage {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)} {γ : ℝ → ℝ} {K : ℝ≥0}
     {h r : ℝ} {B : Set ℝ} (hc : IsBoundaryPartChart Ω Γ e γ K h r B) (hB : B.OrdConnected)
     {I : Set ℝ} (hI : I.OrdConnected) {c : ℝ → F} (hcont : ContinuousOn c I) (hinj : InjOn c I)
@@ -406,8 +423,8 @@ theorem ordConnected_inter_preimage {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)}
 
 end IsBoundaryPartChart
 
-/-- A Lipschitz chart centred at `x` gives a boundary-part chart of `(Ω, Γ)` over the empty base
-region as soon as `Γ` misses a neighbourhood of `x`. -/
+/-- A Lipschitz chart centred at {lean}`x` gives a boundary-part chart of $`(\Omega, \Gamma)` over
+the empty base region as soon as {lean}`Γ` misses a neighbourhood of {lean}`x`. -/
 theorem IsLipschitzChart.exists_isBoundaryPartChart_empty {Ω Γ : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
     (hc : IsLipschitzChart Ω e γ K h r) {x : F} (hex : e x = 0) {V : Set F} (hV : V ∈ 𝓝 x)
@@ -417,8 +434,8 @@ theorem IsLipschitzChart.exists_isBoundaryPartChart_empty {Ω Γ : Set F}
   rw [empty_inter]
   exact hΓV.mono_right hsub |>.inter_eq
 
-/-- A Lipschitz chart centred at `x` gives a boundary-part chart of `(Ω, Γ)` over the whole base
-as soon as `Γ ⊆ frontier Ω` contains the frontier near `x`. -/
+/-- A Lipschitz chart centred at {lean}`x` gives a boundary-part chart of $`(\Omega, \Gamma)` over
+the whole base as soon as {lean}`Γ ⊆ frontier Ω` contains the frontier near {lean}`x`. -/
 theorem IsLipschitzChart.exists_isBoundaryPartChart_univ {Ω Γ : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
     (hc : IsLipschitzChart Ω e γ K h r) {x : F} (hex : e x = 0) {V : Set F} (hV : V ∈ 𝓝 x)
@@ -431,11 +448,12 @@ theorem IsLipschitzChart.exists_isBoundaryPartChart_univ {Ω Γ : Set F}
 
 /-! ### Admissible boundary parts -/
 
-/-- A set `Γ` is an **admissible boundary part** of `Ω ⊆ F`, with boundary charts modelled on
-`ℝ × E` and interfaces in the base modelled on `ℝ × E'`, if it lies in the frontier of `Ω` and
-every frontier point of `Ω` is the centre of a Lipschitz boundary chart of `Ω` in which `Γ` is
-the part of the boundary graph lying over all of the base, over none of it, or over the region on
-one side of a Lipschitz graph in the base (`Set.IsAdmissibleBaseRegion`). -/
+/-- A set {lean}`Γ` is an *admissible boundary part* of $`\Omega \subseteq F`, with boundary charts
+modelled on $`\mathbb{R} \times E` and interfaces in the base modelled on $`\mathbb{R} \times E'`,
+if it lies in the frontier of {lean}`Ω` and every frontier point of {lean}`Ω` is the centre of a
+Lipschitz boundary chart of {lean}`Ω` in which {lean}`Γ` is the part of the boundary graph lying
+over all of the base, over none of it, or over the region on one side of a Lipschitz graph in the
+base ({name}`Set.IsAdmissibleBaseRegion`). -/
 structure IsAdmissibleBoundaryPart (Ω Γ : Set F) (E E' : Type*) [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] : Prop where
   /-- An admissible boundary part lies in the frontier. -/
@@ -472,7 +490,7 @@ theorem isLipschitzDomain (hΓ : Ω.IsAdmissibleBoundaryPart Γ E E') : Ω.IsLip
     (isAdmissibleBoundaryPart_iff_exists_mem_normalCylinder.1 hΓ).2 x hx
   exact ⟨e, γ, K, h, r, hc.isLipschitzChart, hxC⟩
 
-/-- **An admissible boundary part is relatively open in the frontier.** -/
+/-- *An admissible boundary part is relatively open in the frontier.* -/
 theorem exists_isOpen_frontier_inter_eq (hΓ : Ω.IsAdmissibleBoundaryPart Γ E E') :
     ∃ U : Set F, IsOpen U ∧ frontier Ω ∩ U = Γ := by
   choose e γ K h r B hc hB hex using
@@ -505,7 +523,7 @@ theorem image (hΓ : Ω.IsAdmissibleBoundaryPart Γ E E') (g : F ≃ᵃⁱ[ℝ] 
     obtain ⟨e, γ, K, h, r, B, hc, hB, hex⟩ := hΓ.exists_isBoundaryPartChart x hx
     exact ⟨g.symm.trans e, γ, K, h, r, B, hc.image g, hB, by simpa using hex⟩
 
-/-- The dilation of an admissible boundary part by a factor `c > 0` is an admissible boundary
+/-- The dilation of an admissible boundary part by a factor $`c > 0` is an admissible boundary
 part of the dilated set. -/
 theorem smul (hΓ : Ω.IsAdmissibleBoundaryPart Γ E E') {c : ℝ} (hc : 0 < c) :
     (c • Ω).IsAdmissibleBoundaryPart (c • Γ) E E' where
@@ -543,11 +561,11 @@ theorem isAdmissibleBoundaryPart_empty (hΩ : Ω.IsLipschitzDomain E) :
   obtain ⟨e, γ, K, h, r, hc, hxC⟩ := isLipschitzDomain_iff_exists_mem_normalCylinder.1 hΩ x hx
   exact ⟨e, γ, K, h, r, ∅, hc.isBoundaryPartChart_empty, isAdmissibleBaseRegion_empty, hxC⟩
 
-/-- **Admissibility needs checking only on the relative boundary of `Γ`.** Let `Γ` be relatively
-open in the frontier of a Lipschitz domain `Ω`. A chart centred at a point of `Γ` can be shrunk to
-meet the frontier only in `Γ`, and one centred at a point outside `closure Γ` to miss `Γ`, so `Γ`
-is an admissible boundary part as soon as every point of `closure Γ \ Γ` is the centre of a
-boundary-part chart with admissible base. -/
+/-- *Admissibility needs checking only on the relative boundary of {lean}`Γ`.* Let {lean}`Γ` be
+relatively open in the frontier of a Lipschitz domain {lean}`Ω`. A chart centred at a point of
+{lean}`Γ` can be shrunk to meet the frontier only in {lean}`Γ`, and one centred at a point outside
+{lean}`closure Γ` to miss {lean}`Γ`, so {lean}`Γ` is an admissible boundary part as soon as every
+point of {lean}`closure Γ \ Γ` is the centre of a boundary-part chart with admissible base. -/
 theorem isAdmissibleBoundaryPart_of_frontier_inter_eq (hΩ : Ω.IsLipschitzDomain E) {Γ U : Set F}
     (hU : IsOpen U) (hΓ : frontier Ω ∩ U = Γ)
     (hcl : ∀ x ∈ closure Γ \ Γ, ∃ (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (γ : E → ℝ) (K : ℝ≥0)
@@ -581,15 +599,15 @@ theorem isAdmissibleBoundaryPart_frontier (hΩ : Ω.IsLipschitzDomain E) :
 
 end IsLipschitzDomain
 
-/-- The empty set is an admissible boundary part of `Ω` exactly when `Ω` is a Lipschitz
+/-- The empty set is an admissible boundary part of {lean}`Ω` exactly when {lean}`Ω` is a Lipschitz
 domain. -/
 @[simp]
 theorem isAdmissibleBoundaryPart_empty_iff {Ω : Set F} :
     Ω.IsAdmissibleBoundaryPart ∅ E E' ↔ Ω.IsLipschitzDomain E :=
   ⟨IsAdmissibleBoundaryPart.isLipschitzDomain, IsLipschitzDomain.isAdmissibleBoundaryPart_empty⟩
 
-/-- The whole frontier is an admissible boundary part of `Ω` exactly when `Ω` is a Lipschitz
-domain. -/
+/-- The whole frontier is an admissible boundary part of {lean}`Ω` exactly when {lean}`Ω` is a
+Lipschitz domain. -/
 @[simp]
 theorem isAdmissibleBoundaryPart_frontier_iff {Ω : Set F} :
     Ω.IsAdmissibleBoundaryPart (frontier Ω) E E' ↔ Ω.IsLipschitzDomain E :=
@@ -598,10 +616,10 @@ theorem isAdmissibleBoundaryPart_frontier_iff {Ω : Set F} :
 
 /-! ### The region above a Lipschitz graph -/
 
-/-- **Boundary parts of the region above a Lipschitz graph.** The part of the graph of a
-Lipschitz `γ : E → ℝ` lying over an admissible base region `B` is an admissible boundary part of
-the region strictly above the graph. For `γ = 0` and `B` a half-space of `E` this is the model
-half-hyperplane of the mixed problem on a half-space. -/
+/-- *Boundary parts of the region above a Lipschitz graph.* The part of the graph of a Lipschitz
+$`\gamma : E \to \mathbb{R}` lying over an admissible base region {lean}`B` is an admissible
+boundary part of the region strictly above the graph. For $`\gamma = 0` and {lean}`B` a half-space
+of {lean}`E` this is the model half-hyperplane of the mixed problem on a half-space. -/
 theorem isAdmissibleBoundaryPart_setOf_lt_fst {γ : E → ℝ} {K : ℝ≥0} (hγ : LipschitzWith K γ)
     {B : Set E} (hB : B.IsAdmissibleBaseRegion E') :
     {x : WithLp 2 (ℝ × E) | γ x.snd < x.fst}.IsAdmissibleBoundaryPart
@@ -616,8 +634,9 @@ theorem isAdmissibleBoundaryPart_setOf_lt_fst {γ : E → ℝ} {K : ℝ≥0} (h�
       fun z _ => Iff.rfl, hB,
     by simpa only [AffineIsometryEquiv.coe_refl, id_eq] using mem_normalCylinder_abs_add_one x⟩⟩
 
-/-- **The model half-hyperplane.** In the half-space `{0 < t}` of `ℝ × (ℝ × E')`, the half of the
-boundary hyperplane where the next coordinate is positive is an admissible boundary part. -/
+/-- *The model half-hyperplane.* In the half-space $`\{0 < t\}` of
+$`\mathbb{R} \times (\mathbb{R} \times E')`, the half of the boundary hyperplane where the next
+coordinate is positive is an admissible boundary part. -/
 theorem isAdmissibleBoundaryPart_normalHalfSpace :
     IsAdmissibleBoundaryPart (normalHalfSpace (E := WithLp 2 (ℝ × E')) 0 : Set _)
       {x : WithLp 2 (ℝ × WithLp 2 (ℝ × E')) | x.fst = 0 ∧ 0 < x.snd.fst}
@@ -628,8 +647,8 @@ theorem isAdmissibleBoundaryPart_normalHalfSpace :
 
 /-! ### One-dimensional bases -/
 
-/-- **Admissible base regions on a line are order-connected.** For a one-dimensional base `ℝ`,
-every admissible base region is order-connected. -/
+/-- *Admissible base regions on a line are order-connected.* For a one-dimensional base
+$`\mathbb{R}`, every admissible base region is order-connected. -/
 theorem IsAdmissibleBaseRegion.ordConnected {B : Set ℝ} (hB : B.IsAdmissibleBaseRegion E') :
     B.OrdConnected := by
   obtain rfl | rfl | ⟨f, β, K, -, rfl⟩ := hB
@@ -658,8 +677,9 @@ theorem IsAdmissibleBaseRegion.ordConnected {B : Set ℝ} (hB : B.IsAdmissibleBa
   rw [mem_preimage, mem_ofPred_eq, hfst, hsnd] at hx hy ⊢
   rcases ha.lt_or_gt with ha | ha <;> nlinarith [ht.1, ht.2]
 
-/-- Conversely, the open half-line `(c, ∞)` is an admissible base region, with interfaces modelled
-on a zero space: it is the region above the constant `c` after `s ↦ (s, 0)`. -/
+/-- Conversely, the open half-line $`(c, \infty)` is an admissible base region, with interfaces
+modelled on a zero space: it is the region above the constant {lean}`c` after $`s \mapsto (s, 0)`.
+-/
 theorem isAdmissibleBaseRegion_Ioi [Subsingleton E'] (c : ℝ) :
     (Ioi c).IsAdmissibleBaseRegion E' := by
   have : Unique E' := uniqueOfSubsingleton 0
@@ -668,8 +688,8 @@ theorem isAdmissibleBaseRegion_Ioi [Subsingleton E'] (c : ℝ) :
   ext s
   simp
 
-/-- The open half-line `(-∞, c)` is an admissible base region, with interfaces modelled on a zero
-space: it is the region above the constant `-c` after `s ↦ (-s, 0)`. -/
+/-- The open half-line $`(-\infty, c)` is an admissible base region, with interfaces modelled on a
+zero space: it is the region above the constant $`-c` after $`s \mapsto (-s, 0)`. -/
 theorem isAdmissibleBaseRegion_Iio [Subsingleton E'] (c : ℝ) :
     (Iio c).IsAdmissibleBaseRegion E' := by
   have : Unique E' := uniqueOfSubsingleton 0
@@ -679,11 +699,11 @@ theorem isAdmissibleBaseRegion_Iio [Subsingleton E'] (c : ℝ) :
   ext s
   simp
 
-/-- **Along a frontier path, an admissible boundary part of a planar chart is order-connected.**
-If the boundary charts have a one-dimensional base, then every frontier point `x` has a
-neighbourhood `U` such that for every continuous injective path `c` on `[a, b]` running through
-`frontier Ω ∩ U`, the parameters `t` with `c t ∈ Γ` form an order-connected set: if both ends
-lie in `Γ`, so does every point between. -/
+/-- *Along a frontier path, an admissible boundary part of a planar chart is order-connected.* If
+the boundary charts have a one-dimensional base, then every frontier point {lean}`x` has a
+neighbourhood $`U` such that for every continuous injective path $`c` on $`[a, b]` running through
+$`\operatorname{frontier}(\Omega) \cap U`, the parameters $`t` with $`c t \in \Gamma` form an
+order-connected set: if both ends lie in {lean}`Γ`, so does every point between. -/
 theorem IsAdmissibleBoundaryPart.exists_mem_nhds_forall_mem_of_mapsTo {Ω Γ : Set F}
     (hΓ : Ω.IsAdmissibleBoundaryPart Γ ℝ E') {x : F} (hx : x ∈ frontier Ω) :
     ∃ U ∈ 𝓝 x, ∀ (c : ℝ → F) {a b : ℝ}, a ≤ b → ContinuousOn c (Icc a b) →

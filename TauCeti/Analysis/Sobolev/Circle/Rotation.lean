@@ -17,52 +17,58 @@ set_option doc.verso true
 /-!
 # Rotations of the circle acting on the Sobolev spaces $`H^s`
 
-Rotating the circle `AddCircle T` by $`\theta` reparametrizes a function $`u` as
+Rotating the circle {name}`AddCircle` $`T` by $`\theta` reparametrizes a function $`u` as
 $`x \mapsto u (x + \theta)`. On Fourier coefficients this multiplies the $`n`-th coefficient by
-`e^{2πinθ/T}`, so it acts on every Fourier-coefficient Sobolev space $`H^s` of
+$`e^{2\pi i n \theta / T}`, so it acts on every Fourier-coefficient Sobolev space $`H^s` of
 {module}`TauCeti.Analysis.Sobolev.Circle.Basic` as a linear isometry, for every real order $`s`.
 Rotations are the reparametrizations of a boundary circle by the orientation-preserving isometries
 of the circle, so this is the coordinate invariance of $`H^s` under them.
 
-The action is strongly continuous: `θ ↦ rotate θ a` is continuous for every $`a \in H^s`. The
-differentiability of an orbit map depends on the regularity of the vector: the orbit map
-`θ ↦ rotate θ a` of $`a \in H^s` is differentiable in $`H^s` exactly when $`a` lies in $`H^{s + 1}`,
-and its derivative is then the rotated derivative of $`a`. More generally the orbit map is $`C^r` in
-$`H^s` exactly when $`a` lies in $`H^{s + r}`, so the action on a single space $`H^s` is $`C^r` only
-along the vectors of $`H^{s + r}`. In the jointly varying form each derivative costs one order of
-regularity: `(θ, a) ↦ rotate θ a` is a $`C^r` map $`\mathbb{R} \times H^t \to H^s` whenever
-$`s + r \le t`. This is the derivative offset of variable reparametrizations of boundary maps by
-rotations: differentiating the rotated map $`r` times in the rotation parameter is controlled by
-$`r` more orders of regularity of the map than that of the target space.
+The action is strongly continuous: $`\theta \mapsto \operatorname{rotate}(\theta, a)` is continuous
+for every $`a \in H^s`. The differentiability of an orbit map depends on the regularity of the
+vector: the orbit map $`\theta \mapsto \operatorname{rotate}(\theta, a)` of $`a \in H^s` is
+differentiable in $`H^s` exactly when $`a` lies in $`H^{s + 1}`, and its derivative is then the
+rotated derivative of $`a`. More generally the orbit map is $`C^r` in $`H^s` exactly when $`a` lies
+in $`H^{s + r}`, so the action on a single space $`H^s` is $`C^r` only along the vectors of
+$`H^{s + r}`. In the jointly varying form each derivative costs one order of regularity:
+$`(\theta, a) \mapsto \operatorname{rotate}(\theta, a)` is a $`C^r` map
+$`\mathbb{R} \times H^t \to H^s` whenever $`s + r \le t`. This is the derivative offset of variable
+reparametrizations of boundary maps by rotations: differentiating the rotated map $`r` times in the
+rotation parameter is controlled by $`r` more orders of regularity of the map than that of the
+target space.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.rotate θ`: for `θ : AddCircle T`, the linear isometric automorphism of
-  $`H^s` multiplying the $`n`-th Fourier coefficient by `e^{2πinθ/T}`.
+* {forward}`TauCeti.CircleSobolev.rotate` applied to θ: for $`\theta` in {name}`AddCircle` $`T`, the
+  linear isometric automorphism of $`H^s` multiplying the $`n`-th Fourier coefficient by
+  $`e^{2\pi i n \theta / T}`.
 
 ## Main statements
 
-* {forward}`TauCeti.CircleSobolev.toContinuousMap_rotate`: for $`s > 1/2`, `rotate θ a` is the
-  continuous function $`x \mapsto a (x + \theta)`.
+* {forward}`TauCeti.CircleSobolev.toContinuousMap_rotate`: for $`s > 1/2`,
+  $`\operatorname{rotate}(\theta, a)` is the continuous function $`x \mapsto a (x + \theta)`.
 * {forward}`TauCeti.CircleSobolev.rotate_add`, {forward}`TauCeti.CircleSobolev.rotate_symm`: the
-  rotations form an action of the group `AddCircle T`.
-* {forward}`TauCeti.CircleSobolev.continuous_rotate`: the action `AddCircle T × H^s → H^s` is
-  jointly continuous.
+  rotations form an action of the group {name}`AddCircle` $`T`.
+* {forward}`TauCeti.CircleSobolev.continuous_rotate`: the action
+  $`\operatorname{AddCircle}(T) \times H^s \to H^s` is jointly continuous.
 * {forward}`TauCeti.CircleSobolev.hasDerivAt_rotate`: for $`a \in H^t` and $`s + 1 \le t`, the orbit
-  map `θ ↦ rotate θ a` is differentiable as a map into $`H^s`, with derivative
-  `rotate θ (derivative T h a)`.
+  map $`\theta \mapsto \operatorname{rotate}(\theta, a)` is differentiable as a map into $`H^s`,
+  with derivative $`\operatorname{rotate}(\theta, \operatorname{derivative}(T, h, a))`.
 * {forward}`TauCeti.CircleSobolev.norm_rotate_sub_rotate_le`: the orbit map of $`a \in H^t` is
-  Lipschitz into $`H^s`, `‖rotate φ a - rotate ψ a‖ ≤ |φ - ψ| ‖derivative T h a‖`.
+  Lipschitz into $`H^s`,
+  $`\|\operatorname{rotate}(\varphi, a) - \operatorname{rotate}(\psi, a)\| \le |\varphi - \psi| \, \|\operatorname{derivative}(T, h, a)\|`.
 * {forward}`TauCeti.CircleSobolev.differentiableAt_rotate_iff`: the orbit map of $`a \in H^s` is
   differentiable in $`H^s` at some (equivalently every) point exactly when $`a \in H^{s + 1}`.
 * {forward}`TauCeti.CircleSobolev.contDiff_rotate_apply_iff`: the orbit map of $`a \in H^s` is
   $`C^r` in $`H^s` exactly when $`a \in H^{s + r}`.
 * {forward}`TauCeti.CircleSobolev.norm_rotate_sub_rotate_sub_smul_le`: for $`s + 2 \le t`, the orbit
-  map of $`a \in H^t` agrees with its tangent line in $`H^s` up to `|φ - ψ|² (2π/T)² ‖a‖`.
+  map of $`a \in H^t` agrees with its tangent line in $`H^s` up to
+  $`|\varphi - \psi|^2 (2\pi/T)^2 \|a\|`.
 * {forward}`TauCeti.CircleSobolev.hasFDerivAt_rotate`: for $`s + 1 \le t`, the derivative of
-  `(θ, a) ↦ rotate θ a` as a map $`\mathbb{R} \times H^t \to H^s`.
-* {forward}`TauCeti.CircleSobolev.contDiff_rotate`: for $`s + r \le t`, `(θ, a) ↦ rotate θ a` is a
-  $`C^r` map $`\mathbb{R} \times H^t \to H^s`.
+  $`(\theta, a) \mapsto \operatorname{rotate}(\theta, a)` as a map $`\mathbb{R} \times H^t \to H^s`.
+* {forward}`TauCeti.CircleSobolev.contDiff_rotate`: for $`s + r \le t`,
+  $`(\theta, a) \mapsto \operatorname{rotate}(\theta, a)` is a $`C^r` map
+  $`\mathbb{R} \times H^t \to H^s`.
 
 ## Implementation notes
 
@@ -112,7 +118,7 @@ private theorem rotateFun_zero (a : CircleSobolev s E) : rotateFun (0 : AddCircl
   CircleSobolev.ext (funext fun n ↦ by simp [coeff_rotateFun])
 
 /-- The rotation by {lean}`θ : AddCircle T`, the linear isometry of $`H^s` multiplying the $`n`-th
-Fourier coefficient by `e^{2πinθ/T}`. For $`s > 1/2` it sends the continuous function
+Fourier coefficient by $`e^{2\pi i n \theta / T}`. For $`s > 1/2` it sends the continuous function
 $`x \mapsto a x` to $`x \mapsto a (x + \theta)` ({forward}`CircleSobolev.toContinuousMap_rotate`).
 -/
 def rotate (θ : AddCircle T) : CircleSobolev s E ≃ₗᵢ[ℂ] CircleSobolev s E where
@@ -200,7 +206,7 @@ theorem continuous_rotate_apply (a : CircleSobolev s E) :
           (mul_le_mul_of_nonneg_left hle (weight_nonneg s n)) 2
     _ = 4 * (weight s n * ‖a.coeff n‖) ^ 2 := by ring
 
-/-- The rotation action `AddCircle T × H^s → H^s` is jointly continuous. -/
+/-- The rotation action $`\operatorname{AddCircle}(T) \times H^s \to H^s` is jointly continuous. -/
 theorem continuous_rotate :
     Continuous fun p : AddCircle T × CircleSobolev s E ↦ rotate p.1 p.2 :=
   continuous_prod_of_continuous_lipschitzWith' _ 1
@@ -223,7 +229,8 @@ private theorem norm_coeff_rotate_sub_le (h : s + 1 ≤ t) (a : CircleSobolev t 
     _ = _ := by ring
 
 /-- The orbit map of $`a \in H^t` is Lipschitz as a map into $`H^s` for $`s + 1 \le t`:
-`‖rotate φ a - rotate ψ a‖ ≤ |φ - ψ| ‖derivative T h a‖`. -/
+$`\|\operatorname{rotate}(\varphi, a) - \operatorname{rotate}(\psi, a)\| \le |\varphi - \psi| \, \|\operatorname{derivative}(T, h, a)\|`.
+-/
 theorem norm_rotate_sub_rotate_le (h : s + 1 ≤ t) (a : CircleSobolev t E) (φ ψ : ℝ) :
     ‖(rotate (φ : AddCircle T) (inclusion (by linarith) a) -
         rotate (ψ : AddCircle T) (inclusion (by linarith) a) : CircleSobolev s E)‖ ≤
@@ -232,8 +239,9 @@ theorem norm_rotate_sub_rotate_le (h : s + 1 ≤ t) (a : CircleSobolev t E) (φ 
     rw [coeff_sub, Pi.sub_apply, coeff_rotate, coeff_rotate, coeff_inclusion, mul_left_comm]
     exact mul_le_mul_of_nonneg_left (norm_coeff_rotate_sub_le h a φ ψ n) (weight_nonneg s n)
 
-/-- For $`s + 1 \le t`, the orbit map `θ ↦ rotate θ a` of $`a \in H^t` is differentiable as a map
-into $`H^s`, with derivative {lean}`rotate θ (derivative T h a)`. -/
+/-- For $`s + 1 \le t`, the orbit map $`\theta \mapsto \operatorname{rotate}(\theta, a)` of
+$`a \in H^t` is differentiable as a map into $`H^s`, with derivative
+{lean}`rotate θ (derivative T h a)`. -/
 theorem hasDerivAt_rotate (h : s + 1 ≤ t) (a : CircleSobolev t E) (θ : ℝ) :
     HasDerivAt (fun φ : ℝ ↦ rotate (φ : AddCircle T) (inclusion (by linarith) a))
       (rotate (θ : AddCircle T) (derivative T h a) : CircleSobolev s E) θ := by
@@ -281,9 +289,9 @@ theorem hasDerivAt_rotate (h : s + 1 ≤ t) (a : CircleSobolev t E) (θ : ℝ) :
             (mul_le_mul_of_nonneg_left hle (weight_nonneg s n)) 2
       _ = 4 * (weight s n * ‖D.coeff n‖) ^ 2 := by ring
 
-/-- The orbit map `θ ↦ rotate θ a` of $`a \in H^s` is differentiable in $`H^s` at a point exactly
-when {lean}`a` lies in $`H^{s + 1}`: the orbit of {lean}`a` is differentiable in $`H^s` precisely
-when {lean}`a` has one more order of regularity. -/
+/-- The orbit map $`\theta \mapsto \operatorname{rotate}(\theta, a)` of $`a \in H^s` is
+differentiable in $`H^s` at a point exactly when {lean}`a` lies in $`H^{s + 1}`: the orbit of
+{lean}`a` is differentiable in $`H^s` precisely when {lean}`a` has one more order of regularity. -/
 theorem differentiableAt_rotate_iff (a : CircleSobolev s E) (θ : ℝ) :
     DifferentiableAt ℝ (fun φ : ℝ ↦ rotate (φ : AddCircle T) a) θ ↔
       ∃ b : CircleSobolev (s + 1) E, inclusion (by linarith) b = a := by
@@ -326,8 +334,10 @@ private theorem norm_coeff_rotate_sub_sub_le (a : CircleSobolev t E) (φ ψ : �
     (norm_nonneg (a.coeff n))).trans_eq (by ring)
 
 /-- *Second-order Taylor bound for the rotation orbits.* For $`s + 2 \le t` and $`a \in H^t`, the
-orbit map `θ ↦ rotate θ a` agrees with its tangent line in $`H^s` to second order:
-`‖rotate φ a - rotate ψ a - (φ - ψ) rotate ψ a'‖ ≤ |φ - ψ|² (2π/T)² ‖a‖`. -/
+orbit map $`\theta \mapsto \operatorname{rotate}(\theta, a)` agrees with its tangent line in $`H^s`
+to second order:
+$`\|\operatorname{rotate}(\varphi, a) - \operatorname{rotate}(\psi, a) - (\varphi - \psi) \operatorname{rotate}(\psi, a')\| \le |\varphi - \psi|^2 (2\pi/T)^2 \|a\|`.
+-/
 theorem norm_rotate_sub_rotate_sub_smul_le (h : s + 2 ≤ t) (a : CircleSobolev t E) (φ ψ : ℝ) :
     ‖(rotate (φ : AddCircle T) (inclusion (by linarith) a) -
         rotate (ψ : AddCircle T) (inclusion (by linarith) a) -
@@ -406,9 +416,11 @@ private theorem contDiff_rotate_comp_inclusion {k : ℕ} (h : s + k + 1 ≤ t) :
       (derivative T (by linarith : t - 1 + 1 ≤ t))).restrictScalars ℝ).contDiff.comp
         (ih (t := t - 1) (by linarith))
 
-/-- The derivative of the rotation action. For $`s + 1 \le t`, `(θ, a) ↦ rotate θ a` is
-differentiable as a map $`\mathbb{R} \times H^t \to H^s`. Its partial derivative in $`\theta` is
-`rotate θ (derivative T h a)`, and in $`a` it is the rotation itself. -/
+/-- The derivative of the rotation action. For $`s + 1 \le t`,
+$`(\theta, a) \mapsto \operatorname{rotate}(\theta, a)` is differentiable as a map
+$`\mathbb{R} \times H^t \to H^s`. Its partial derivative in $`\theta` is
+$`\operatorname{rotate}(\theta, \operatorname{derivative}(T, h, a))`, and in $`a` it is the rotation
+itself. -/
 theorem hasFDerivAt_rotate (h : s + 1 ≤ t) (p : ℝ × CircleSobolev t E) :
     HasFDerivAt (fun q : ℝ × CircleSobolev t E ↦
         (rotate (q.1 : AddCircle T) (inclusion (by linarith) q.2) : CircleSobolev s E))
@@ -440,8 +452,8 @@ theorem hasFDerivAt_rotate (h : s + 1 ≤ t) (p : ℝ × CircleSobolev t E) :
     (Eventually.of_forall fun q ↦ df₂ q.1 q.2) cf₁.continuousAt cf₂.continuousAt).hasFDerivAt
 
 /-- *The derivative offset of rotations.* For $`s + r \le t`, the rotation action
-`(θ, a) ↦ rotate θ a` is a $`C^r` map $`\mathbb{R} \times H^t \to H^s`: each derivative in the angle
-costs one order of regularity. -/
+$`(\theta, a) \mapsto \operatorname{rotate}(\theta, a)` is a $`C^r` map
+$`\mathbb{R} \times H^t \to H^s`: each derivative in the angle costs one order of regularity. -/
 theorem contDiff_rotate {r : ℕ} (h : s + r ≤ t) :
     ContDiff ℝ r fun p : ℝ × CircleSobolev t E ↦
       (rotate (p.1 : AddCircle T) (inclusion (by linarith [r.cast_nonneg (α := ℝ)]) p.2) :
@@ -472,9 +484,10 @@ theorem contDiff_rotate {r : ℕ} (h : s + r ≤ t) :
     exact (ContinuousLinearMap.coprodEquivL ℝ).contDiff.comp <|
       ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ (CircleSobolev s E) 1).contDiff.comp h₁).prodMk h₂
 
-/-- *The smooth vectors of the rotation action.* The orbit map `θ ↦ rotate θ a` of $`a \in H^s` is
-$`C^r` in $`H^s` exactly when {lean}`a` lies in $`H^{s + r}`. So the rotation action on the single
-space $`H^s` is $`C^r` only along the vectors of $`H^{s + r}`. -/
+/-- *The smooth vectors of the rotation action.* The orbit map
+$`\theta \mapsto \operatorname{rotate}(\theta, a)` of $`a \in H^s` is $`C^r` in $`H^s` exactly when
+{lean}`a` lies in $`H^{s + r}`. So the rotation action on the single space $`H^s` is $`C^r` only
+along the vectors of $`H^{s + r}`. -/
 theorem contDiff_rotate_apply_iff {r : ℕ} (a : CircleSobolev s E) :
     ContDiff ℝ r (fun θ : ℝ ↦ rotate (θ : AddCircle T) a) ↔
       ∃ b : CircleSobolev (s + r) E, inclusion (by linarith [r.cast_nonneg (α := ℝ)]) b = a := by

@@ -13,32 +13,41 @@ import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Complex.EquivRealProd
 import TauCeti.Analysis.Sobolev.Trace.Reflection.HalfSpace
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth functions on relatively open subsets of the closed upper half-plane
 
-For an open `Ω ⊆ ℂ`, a map that is `Cᵏ` on the relatively open subset `Ω ∩ {z | 0 ≤ z.im}` of the
-closed upper half-plane is in the local Sobolev class `TauCeti.MemWkpLoc p (Ω ∩ {z | 0 ≤ z.im}) k`
-for every exponent, with `Lᵖ` bounds on compact sets reaching the real axis, since
-`Ω ∩ {z | 0 ≤ z.im}` is a set of unique differentiability. Near a point of the real axis such a
-map also extends to a `Cᵏ` map across the axis, by
-`TauCeti.HalfSpaceExtension.exists_local_contDiff_extension_halfSpace` read in the coordinates
-`(im z, re z)`.
+For an open $`\Omega \subseteq \mathbb{C}`, a map that is $`C^k` on the relatively open subset
+{forward_lean (ns := TauCeti)}`(Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}` of the closed upper half-plane is
+in the local Sobolev class
+$`\operatorname{MemWkpLoc}(p, \Omega \cap \{z \mid 0 \le \operatorname{im}(z)\}, k)` for every
+exponent, with $`L^p` bounds on compact sets reaching the real axis, since
+{forward_lean (ns := TauCeti)}`(Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}` is a set of unique
+differentiability. Near a point of the real axis such a map also extends to a $`C^k` map across the
+axis, by {name}`TauCeti.HalfSpaceExtension.exists_local_contDiff_extension_halfSpace` read in the
+coordinates $`(\operatorname{im}(z), \operatorname{re}(z))`.
 
 ## Main declarations
 
-* `TauCeti.exists_contDiffOn_eqOn_inter_setOf_im_nonneg`: near each point, a `Cᵏ` map on
-  `Ω ∩ {z | 0 ≤ z.im}` agrees with a map that is `Cᵏ` on an open neighbourhood of the point.
-* `TauCeti.exists_contDiffOn_eqOn_inter_setOf_fst_im_nonneg`: the same for maps on relatively open
-  subsets `W ∩ {q | 0 ≤ q.1.im}` of `ℂ × E`, whenever `ℝ × (ℝ × E)` has smooth bump functions
-  (for instance, for finite-dimensional `E`).
-* `IsOpen.measurableSet_inter_setOf_im_nonneg`: such relatively open sets are measurable.
-* `ContDiffOn.memWkpLoc_inter_setOf_im_nonneg`: `Cᵏ` maps on `Ω ∩ {z | 0 ≤ z.im}` are in the
-  local Sobolev class of order `k` there, as maps that are `Cᵏ` on any set of unique
-  differentiability are (`ContDiffOn.memWkpLoc_of_uniqueDiffOn`).
-* `TauCeti.exists_forall_hasWeakFDerivOn_upperHalf_eLpNorm_le_of_norm_fderivWithin_le`: bounds on
-  the derivatives of a family of `C¹` maps up to the real axis bound their weak derivatives in
-  `Lᵖ` on upper halves.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_inter_setOf_im_nonneg`: near each point, a $`C^k` map on
+  {forward_lean (ns := TauCeti)}`(Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}` agrees with a map that is $`C^k`
+  on an open neighbourhood of the point.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_inter_setOf_fst_im_nonneg`: the same for maps on
+  relatively open subsets
+  {forward_lean (ns := TauCeti)}`(W : Set (ℂ × ℂ)) ∩ {q : ℂ × ℂ | 0 ≤ q.1.im}` of
+  $`\mathbb{C} \times E`, whenever $`\mathbb{R} \times (\mathbb{R} \times E)` has smooth bump
+  functions (for instance, for finite-dimensional $`E`).
+* {forward}`IsOpen.measurableSet_inter_setOf_im_nonneg`: such relatively open sets are measurable.
+* {forward}`ContDiffOn.memWkpLoc_inter_setOf_im_nonneg`: $`C^k` maps on
+  {forward_lean (ns := TauCeti)}`(Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}` are in the local Sobolev class of
+  order $`k` there, as maps that are $`C^k` on any set of unique differentiability are
+  ({name}`ContDiffOn.memWkpLoc_of_uniqueDiffOn`).
+* {forward}`TauCeti.exists_forall_hasWeakFDerivOn_upperHalf_eLpNorm_le_of_norm_fderivWithin_le`:
+  bounds on the derivatives of a family of $`C^1` maps up to the real axis bound their weak
+  derivatives in $`L^p` on upper halves.
 -/
 
 public section
@@ -57,12 +66,14 @@ section Product
 variable {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup G]
   [NormedSpace ℝ G]
 
-/-- Near every point of a relatively open subset `W ∩ {q | 0 ≤ q.1.im}` of `ℂ × E`, a `Cᵏ` map on
-it agrees with a map that is `Cᵏ` on an open neighbourhood of the point. The only hypothesis on `E`
-is that `ℝ × (ℝ × E)` has smooth bump functions, as it does for finite-dimensional `E`. At a point
-with `q.1.im = 0` the extension reflects across `{q | q.1.im = 0}`. This is the form of
-`TauCeti.exists_contDiffOn_eqOn_inter_setOf_im_nonneg` for maps that also depend on a point of `E`,
-such as the coefficients of a Cauchy-Riemann operator in a boundary chart. -/
+/-- Near every point of a relatively open subset {lean}`W ∩ {q | 0 ≤ q.1.im}` of
+$`\mathbb{C} \times E`, a $`C^k` map on it agrees with a map that is $`C^k` on an open neighbourhood
+of the point. The only hypothesis on {lean}`E` is that $`\mathbb{R} \times (\mathbb{R} \times E)`
+has smooth bump functions, as it does for finite-dimensional {lean}`E`. At a point with
+$`\operatorname{im}(q_1) = 0` the extension reflects across {lean}`{q : ℂ × E | q.1.im = 0}`. This
+is the form of {forward}`TauCeti.exists_contDiffOn_eqOn_inter_setOf_im_nonneg` for maps that also
+depend on a point of {lean}`E`, such as the coefficients of a Cauchy-Riemann operator in a boundary
+chart. -/
 theorem exists_contDiffOn_eqOn_inter_setOf_fst_im_nonneg [HasContDiffBump (ℝ × (ℝ × E))]
     {g : ℂ × E → G} {W : Set (ℂ × E)} (hW : IsOpen W)
     (hg : ContDiffOn ℝ k g (W ∩ {q | 0 ≤ q.1.im})) {q₀ : ℂ × E} (hq₀ : q₀ ∈ W ∩ {q | 0 ≤ q.1.im}) :
@@ -92,11 +103,11 @@ theorem exists_contDiffOn_eqOn_inter_setOf_fst_im_nonneg [HasContDiffBump (ℝ �
 
 end Product
 
-/-- Near every point of a relatively open subset `Ω ∩ {z | 0 ≤ z.im}` of the closed upper
-half-plane, a `Cᵏ` map on it agrees with a map that is `Cᵏ` on an open neighbourhood of the
+/-- Near every point of a relatively open subset {lean}`Ω ∩ {z | 0 ≤ z.im}` of the closed upper
+half-plane, a $`C^k` map on it agrees with a map that is $`C^k` on an open neighbourhood of the
 point. At a point of the real axis the extension reflects across the axis. This is the case
-`E = ℝ` of `TauCeti.exists_contDiffOn_eqOn_inter_setOf_fst_im_nonneg`, applied to `f ∘ Prod.fst`
-and restricted to `ℂ × {0}`. -/
+$`E = \mathbb{R}` of {name}`TauCeti.exists_contDiffOn_eqOn_inter_setOf_fst_im_nonneg`, applied to
+{lean}`f ∘ Prod.fst` and restricted to $`\mathbb{C} \times \{0\}`. -/
 theorem exists_contDiffOn_eqOn_inter_setOf_im_nonneg {f : ℂ → F} {Ω : Set ℂ}
     (hΩ : IsOpen Ω) (hf : ContDiffOn ℝ k f (Ω ∩ {z | 0 ≤ z.im})) {x : ℂ}
     (hx : x ∈ Ω ∩ {z | 0 ≤ z.im}) :
@@ -110,28 +121,29 @@ theorem exists_contDiffOn_eqOn_inter_setOf_im_nonneg {f : ℂ → F} {Ω : Set �
     fun z => G' (z, 0), hG'.comp (contDiff_id.prodMk contDiff_const).contDiffOn fun _ hz => hz,
     fun z hz => hGf ⟨⟨⟨hz.1.1, mem_univ _⟩, hz.1.2⟩, hz.2⟩⟩
 
-/-- A relatively open subset `Ω ∩ {z | 0 ≤ z.im}` of the closed upper half-plane, for an open
-`Ω`, is measurable. -/
+/-- A relatively open subset {lean}`Ω ∩ {z | 0 ≤ z.im}` of the closed upper half-plane, for an open
+{lean}`Ω`, is measurable. -/
 theorem _root_.IsOpen.measurableSet_inter_setOf_im_nonneg {Ω : Set ℂ} (hΩ : IsOpen Ω) :
     MeasurableSet (Ω ∩ {z | 0 ≤ z.im}) :=
   hΩ.measurableSet.inter (isClosed_le continuous_const Complex.continuous_im).measurableSet
 
-/-- A map that is `Cᵏ` on a relatively open subset `Ω ∩ {z | 0 ≤ z.im}` of the closed upper
-half-plane, for an open `Ω`, is in the local Sobolev class of order `k` there, for every
-exponent, with `Lᵖ` bounds reaching the real axis. This is the case of
-`ContDiffOn.memWkpLoc_of_uniqueDiffOn` for the set `Ω ∩ {z | 0 ≤ z.im}` of unique
+/-- A map that is $`C^k` on a relatively open subset {lean}`Ω ∩ {z | 0 ≤ z.im}` of the closed upper
+half-plane, for an open {lean}`Ω`, is in the local Sobolev class of order {lean}`k` there, for every
+exponent, with $`L^p` bounds reaching the real axis. This is the case of
+{name}`ContDiffOn.memWkpLoc_of_uniqueDiffOn` for the set {lean}`Ω ∩ {z | 0 ≤ z.im}` of unique
 differentiability. -/
 theorem _root_.ContDiffOn.memWkpLoc_inter_setOf_im_nonneg [CompleteSpace F] {f : ℂ → F}
     {Ω : Set ℂ} (hf : ContDiffOn ℝ k f (Ω ∩ {z | 0 ≤ z.im})) (hΩ : IsOpen Ω) :
     MemWkpLoc p (Ω ∩ {z | 0 ≤ z.im}) k f :=
   hf.memWkpLoc_of_uniqueDiffOn hΩ.uniqueDiffOn_inter_setOf_im_nonneg
 
-/-- **Gradient bounds up to the real axis bound the weak derivatives in `Lᵖ`.** If the maps `u n`
-are `C¹` on `Ω ∩ {0 ≤ im}`, for an open `Ω`, and their derivatives within `{0 ≤ im}` are bounded
-on each compact subset of `Ω ∩ {0 ≤ im}` uniformly in `n`, then on the upper half `W⁺` of each
-open `W` with compact closure in `Ω` the `u n` have weak derivatives bounded in `Lᵖ(W⁺)`
-uniformly in `n`, namely their classical derivatives. This is the derivative hypothesis of the
-compactness theorems for the Cauchy–Riemann equation up to the real axis. -/
+/-- *Gradient bounds up to the real axis bound the weak derivatives in $`L^p`.* If the maps $`u(n)`
+are $`C^1` on $`\Omega \cap \{0 \le \operatorname{im}\}`, for an open {lean}`Ω`, and their
+derivatives within $`\{0 \le \operatorname{im}\}` are bounded on each compact subset of
+$`\Omega \cap \{0 \le \operatorname{im}\}` uniformly in $`n`, then on the upper half $`W^+` of each
+open {lean}`W` with compact closure in {lean}`Ω` the $`u(n)` have weak derivatives bounded in
+$`L^p(W^+)` uniformly in $`n`, namely their classical derivatives. This is the derivative hypothesis
+of the compactness theorems for the Cauchy–Riemann equation up to the real axis. -/
 theorem exists_forall_hasWeakFDerivOn_upperHalf_eLpNorm_le_of_norm_fderivWithin_le
     [CompleteSpace F] {κ : Type*} {Ω : Opens ℂ} {u : κ → ℂ → F}
     (hu : ∀ n, ContDiffOn ℝ 1 (u n) ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))

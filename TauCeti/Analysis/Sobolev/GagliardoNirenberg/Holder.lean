@@ -12,35 +12,38 @@ import TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder's inequality combined with the Gagliardo–Nirenberg inequality
 
-Let `E` be a real inner product space of dimension `d ≥ 2` with its Lebesgue measure, and let
-`d ≤ p ≤ ∞` with `2 < p`. For a field `u ∈ L²` with a weak derivative `U ∈ L²` and a measurable
-`v`, Hölder's inequality with the exponents `2p / (p - 2)`, `2` and `p` bounds `∫ ‖u‖ ‖U‖ ‖v‖` by
-`‖u‖_{2p/(p-2)} ‖U‖₂ ‖v‖_p`, and the Gagliardo–Nirenberg inequality
-`‖u‖_{2p/(p-2)} ≤ C ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (d / p)` gives
+Let $`E` be a real inner product space of dimension $`d \ge 2` with its Lebesgue measure, and let
+$`d \le p \le \infty` with $`2 < p`. For a field $`u \in L^2` with a weak derivative $`U \in L^2`
+and a measurable $`v`, Hölder's inequality with the exponents $`2p / (p - 2)`, $`2` and $`p` bounds
+$`\int \|u\| \, \|U\| \, \|v\|` by $`\|u\|_{2p/(p-2)} \|U\|_2 \|v\|_p`, and the Gagliardo–Nirenberg
+inequality $`\|u\|_{2p/(p-2)} \le C \|u\|_2^{1 - d / p} \|U\|_2^{d / p}` gives
 
-`∫ ‖u‖ ‖U‖ ‖v‖ ≤ C ‖v‖_p ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (1 + d / p)`.
+$`\int \|u\| \, \|U\| \, \|v\| \le C \|v\|_p \|u\|_2^{1 - d / p} \|U\|_2^{1 + d / p}`.
 
 The Gagliardo–Nirenberg inequality is taken from
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/Planar.lean` in dimension two and from
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/L2.lean` in dimension at least three. This is the
+{module}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar` in dimension two and from
+{module}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2` in dimension at least three. This is the
 trilinear estimate behind the Prodi–Serrin condition for the Navier–Stokes equations, applied in
-`TauCeti/Analysis/PDE/Incompressible/Convective/ProdiSerrin.lean`.
+{module -checked}`TauCeti.Analysis.PDE.Incompressible.Convective.ProdiSerrin`.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_hasWeakFDerivOn`: the
-  Gagliardo–Nirenberg inequality `‖u‖_q ≤ C ‖u‖₂ ^ (1 - θ) ‖U‖₂ ^ θ` for a finite `q` with
-  `1 / q = 1 / 2 - θ / d` in every dimension `d ≥ 2`.
-* `TauCeti.exists_lintegral_enorm_mul_enorm_mul_enorm_le_of_hasWeakFDerivOn`: the bound
-  `∫ ‖u‖ ‖U‖ ‖v‖ ≤ C ‖v‖_p ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (1 + d / p)`.
-* `TauCeti.HasWeakFDerivOn.norm_integral_inner_apply_le_of_memLp`: for `d < p < ∞`, a field
-  `Φ ∈ L²` of operators and `v ∈ Lᵖ`, the bound
-  `|∫ ⟪Φ u, v⟫| ≤ C(d, p) ‖v‖_p ‖Φ‖₂ ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (d / p)` with the explicit
-  constant `C(d, p) = TauCeti.gagliardoNirenbergConst d p`.
+* {forward}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_hasWeakFDerivOn`: the
+  Gagliardo–Nirenberg inequality $`\|u\|_q \le C \|u\|_2^{1 - \theta} \|U\|_2^{\theta}` for a finite
+  $`q` with $`1 / q = 1 / 2 - \theta / d` in every dimension $`d \ge 2`.
+* {forward}`TauCeti.exists_lintegral_enorm_mul_enorm_mul_enorm_le_of_hasWeakFDerivOn`: the bound
+  $`\int \|u\| \, \|U\| \, \|v\| \le C \|v\|_p \|u\|_2^{1 - d / p} \|U\|_2^{1 + d / p}`.
+* {forward}`TauCeti.HasWeakFDerivOn.norm_integral_inner_apply_le_of_memLp`: for $`d < p < \infty`, a
+  field $`\Phi \in L^2` of operators and $`v \in L^p`, the bound
+  $`\left|\int \langle \Phi u, v \rangle\right| \le C(d, p) \|v\|_p \|\Phi\|_2 \|u\|_2^{1 - d / p} \|U\|_2^{d / p}`
+  with the explicit constant $`C(d, p) =` {name}`TauCeti.gagliardoNirenbergConst` $`d` $`p`.
 -/
 
 public section
@@ -56,20 +59,22 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [NormedAddCommGroup G]
 
-/-- **The Gagliardo–Nirenberg inequality for weak derivatives** in dimension `d ≥ 2`. For
-`0 ≤ θ ≤ 1` and `1 / q = 1 / 2 - θ / d`, there is a constant `C` such that every field `u ∈ L²`
-with values in a real inner product space and with a weak derivative `U ∈ L²` satisfies
+/-- *The Gagliardo–Nirenberg inequality for weak derivatives* in dimension $`d \ge 2`. For
+$`0 \le \theta \le 1` and $`1 / q = 1 / 2 - \theta / d`, there is a constant $`C` such that every
+field $`u \in L^2` with values in a real inner product space and with a weak derivative $`U \in L^2`
+satisfies
 
-`‖u‖_q ≤ C ‖u‖₂ ^ (1 - θ) ‖U‖₂ ^ θ`,
+$`\|u\|_q \le C \|u\|_2^{1 - \theta} \|U\|_2^{\theta}`,
 
-where `‖U‖₂` is the `L²` norm of the pointwise operator norm. This combines
-`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two` in
-dimension two with `TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow` in
+where $`\|U\|_2` is the $`L^2` norm of the pointwise operator norm. This combines
+{name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two` in
+dimension two with {name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow` in
 dimension at least three.
 
-The exponent `q : ℝ≥0` is finite. In dimension two the case `θ = 1` would be the false endpoint
-`q = ∞` (`H¹ ⊄ L∞` in the plane); with `0⁻¹ = 0` the hypothesis on `q` then forces `q = 0`, where
-the bound is trivial. So for `d = 2` the statement has content only for `θ < 1`. -/
+The exponent $`q : \mathbb{R}\ge0` is finite. In dimension two the case $`\theta = 1` would be the
+false endpoint $`q = \infty` ($`H^1 \not\subset L^\infty` in the plane); with $`0^{-1} = 0` the
+hypothesis on {lean}`q` then forces $`q = 0`, where the bound is trivial. So for $`d = 2` the
+statement has content only for $`\theta < 1`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_hasWeakFDerivOn
     (hd : 2 ≤ finrank ℝ E) {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {q : ℝ≥0}
     (hq : (q : ℝ)⁻¹ = 2⁻¹ - θ / finrank ℝ E) :
@@ -93,14 +98,14 @@ theorem exists_eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_hasWeakFDerivOn
     rw [ENNReal.coe_rpow_of_nonneg _ hθ.1]
     exact hu.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow h3 hθ hq hu2 hU
 
-/-- **Hölder and Gagliardo–Nirenberg** for fields with a weak derivative. Let `E` have
-dimension `d ≥ 2`, and let `d ≤ p ≤ ∞` with `2 < p`. There is a constant `C` such that every
-field `u ∈ L²` with values in a real inner product space and with a weak derivative `U ∈ L²`, and
-every measurable `v`, satisfy
+/-- *Hölder and Gagliardo–Nirenberg* for fields with a weak derivative. Let {lean}`E` have dimension
+$`d \ge 2`, and let $`d \le p \le \infty` with $`2 < p`. There is a constant $`C` such that every
+field $`u \in L^2` with values in a real inner product space and with a weak derivative
+$`U \in L^2`, and every measurable $`v`, satisfy
 
-`∫ ‖u‖ ‖U‖ ‖v‖ ≤ C ‖v‖_p ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (1 + d / p)`,
+$`\int \|u\| \, \|U\| \, \|v\| \le C \|v\|_p \|u\|_2^{1 - d / p} \|U\|_2^{1 + d / p}`,
 
-where `d / p = 0` for `p = ∞`. -/
+where $`d / p = 0` for $`p = \infty`. -/
 theorem exists_lintegral_enorm_mul_enorm_mul_enorm_le_of_hasWeakFDerivOn (hd : 2 ≤ finrank ℝ E)
     {p : ℝ≥0∞} (hdp : (finrank ℝ E : ℝ≥0∞) ≤ p) (hp : 2 < p) :
     ∃ C : ℝ≥0, ∀ {u : E → F} {U : E → E →L[ℝ] F} {v : E → G}, HasWeakFDerivOn volume ⊤ u U →
@@ -139,15 +144,16 @@ theorem exists_lintegral_enorm_mul_enorm_mul_enorm_le_of_hasWeakFDerivOn (hd : 2
 
 variable [InnerProductSpace ℝ G] {p : ℝ≥0}
 
-/-- **The Prodi–Serrin bound on the convective integrand.** Let `d ≥ 2` be the dimension of `E`
-and `d < p < ∞`. A field `u ∈ L²` with a weak derivative `U ∈ L²`, a field `Φ ∈ L²` of operators
-and a field `v ∈ Lᵖ` satisfy
+/-- *The Prodi–Serrin bound on the convective integrand.* Let $`d \ge 2` be the dimension of
+{lean}`E` and $`d < p < \infty`. A field $`u \in L^2` with a weak derivative $`U \in L^2`, a field
+$`\Phi \in L^2` of operators and a field $`v \in L^p` satisfy
 
-`|∫ ⟪Φ(x) (u(x)), v(x)⟫| ≤ C(d, p) ‖v‖_p ‖Φ‖₂ ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (d / p)`
+$`\left|\int \langle \Phi(x)(u(x)), v(x) \rangle\right| \le C(d, p) \|v\|_p \|\Phi\|_2 \|u\|_2^{1 - d / p} \|U\|_2^{d / p}`
 
-with `C(d, p) = TauCeti.gagliardoNirenbergConst d p`. For `Φ = U` the integrand is `⟪(u · ∇) u, v⟫`;
-for `Φ = ∇w` and `v = u` it is `⟪(u · ∇) w, u⟫`. Norms of operator fields are `L²` norms of the
-pointwise operator norm. -/
+with $`C(d, p) =` {name}`TauCeti.gagliardoNirenbergConst` $`d` $`p`. For $`\Phi = U` the integrand
+is $`\langle (u \cdot \nabla) u, v \rangle`; for $`\Phi = \nabla w` and $`v = u` it is
+$`\langle (u \cdot \nabla) w, u \rangle`. Norms of operator fields are $`L^2` norms of the pointwise
+operator norm. -/
 theorem HasWeakFDerivOn.norm_integral_inner_apply_le_of_memLp (hd : 2 ≤ finrank ℝ E)
     (hp : (finrank ℝ E : ℝ) < p) {u : E → G} {U : E → E →L[ℝ] G}
     (hu : HasWeakFDerivOn volume ⊤ u U) (hu2 : MemLp u 2) (hU : MemLp U 2) {Φ : E → G →L[ℝ] F}

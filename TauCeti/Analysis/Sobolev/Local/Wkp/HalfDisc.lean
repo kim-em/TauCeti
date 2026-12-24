@@ -10,50 +10,58 @@ public import TauCeti.Analysis.Sobolev.Local.Wkp
 import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 import TauCeti.Analysis.Sobolev.WeakDeriv.Chain
 import TauCeti.Analysis.Sobolev.Wkp.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local Sobolev classes on half-discs and the scalar spaces `W^{k,p}`
+# Local Sobolev classes on half-discs and the scalar spaces $`W^{k,p}`
 
-For an open planar set `Ω`, the relatively open subset `U = Ω ∩ {0 ≤ im}` of the closed upper
-half-plane carries the local Sobolev class `TauCeti.MemWkpLoc p U k`: iterated weak derivatives on
-the interior `Ω ∩ {0 < im}` of `U`, with `Lᵖ` bounds on every compact subset of `U`, including
-compact sets reaching the real axis. This file compares that class with the library's scalar
-Sobolev spaces `TauCeti.Wkp`, as `TauCeti.Analysis.Sobolev.Local.Wkp` does for open sets.
+For an open planar set $`\Omega`, the relatively open subset
+$`U = \Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane carries the local
+Sobolev class $`\operatorname{MemWkpLoc}(p, U, k)` ({name}`TauCeti.MemWkpLoc`): iterated weak
+derivatives on the interior $`\Omega \cap \{0 < \operatorname{im}\}` of $`U`, with $`L^p` bounds on
+every compact subset of $`U`, including compact sets reaching the real axis. This file compares that
+class with the library's scalar Sobolev spaces {name}`TauCeti.Wkp`, as
+{module}`TauCeti.Analysis.Sobolev.Local.Wkp` does for open sets.
 
-The relatively compact pieces of `U` are the upper halves `W⁺ = W ∩ {0 < im}`
-(`TopologicalSpace.Opens.upperHalf W`) of the open sets `W` whose closure is compact and contained
-in `Ω`; such a `W` may meet the real axis. Because the real axis is a null set, `Lᵖ` membership on
-the compact sets of `U` is the same as `Lᵖ` membership on all those upper halves
-(`TauCeti.memLpLoc_inter_setOf_im_nonneg_iff`). The comparison theorem
-`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp` then says that a real function lies in
-`MemWkpLoc p U k` exactly when its restriction to every such `W⁺` is represented by an element of
-`Wkp volume W⁺ p k`, and `TauCeti.MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq`
-matches the highest recorded derivative with the iterated weak gradients of `u` on
-`Ω ∩ {0 < im}`. The converse direction first obtains the iterated weak gradients on the interior
-from the open-set comparison, then identifies them on each `W⁺` with the derivatives of the given
-Sobolev representative, by uniqueness of weak derivatives, to get the `Lᵖ` bounds up to the axis.
+The relatively compact pieces of $`U` are the upper halves $`W^+ = W \cap \{0 < \operatorname{im}\}`
+({forward_lean}`TopologicalSpace.Opens.upperHalf W`) of the open sets $`W` whose closure is compact
+and contained in $`\Omega`; such a $`W` may meet the real axis. Because the real axis is a null set,
+$`L^p` membership on the compact sets of $`U` is the same as $`L^p` membership on all those upper
+halves ({name}`TauCeti.memLpLoc_inter_setOf_im_nonneg_iff`). The comparison theorem
+{forward}`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp` then says that a real function
+lies in $`\operatorname{MemWkpLoc}(p, U, k)` exactly when its restriction to every such $`W^+` is
+represented by an element of $`\operatorname{Wkp}(\operatorname{volume}, W^+, p, k)`, and
+{forward}`TauCeti.MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq` matches the highest
+recorded derivative with the iterated weak gradients of $`u` on
+$`\Omega \cap \{0 < \operatorname{im}\}`. The converse direction first obtains the iterated weak
+gradients on the interior from the open-set comparison, then identifies them on each $`W^+` with the
+derivatives of the given Sobolev representative, by uniqueness of weak derivatives, to get the
+$`L^p` bounds up to the axis.
 
-For the half-disc `D_r(c) ∩ {0 ≤ im}` the comparison runs over the smaller half-discs
-`D_s(c) ∩ {0 < im}`, `s < r` (`TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_iff`); in particular a
-member restricts to `D_{r/2}(c) ∩ {0 < im}`. Maps into a finite-dimensional space are compared
-coordinatewise (`Module.Basis.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`).
+For the half-disc $`D_r(c) \cap \{0 \le \operatorname{im}\}` the comparison runs over the smaller
+half-discs $`D_s(c) \cap \{0 < \operatorname{im}\}`, $`s < r`
+({forward}`TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_iff`); in particular a member restricts to
+$`D_{r/2}(c) \cap \{0 < \operatorname{im}\}`. Maps into a finite-dimensional space are compared
+coordinatewise ({forward}`Module.Basis.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`).
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq`,
-  `TauCeti.MemWkpLoc.exists_wkp_upperHalf`: a member is represented by an element of `Wkp`
-  on every upper half.
-* `TauCeti.memWkpLoc_inter_setOf_im_nonneg_of_forall_wkp`,
-  `TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`: the comparison.
-* `TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_iff`,
-  `TauCeti.MemWkpLoc.exists_wkp_ball_half_inter_setOf_im_pos`: half-discs.
-* `Module.Basis.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`: the vector-valued form.
+* {forward}`TauCeti.MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq`,
+  {forward}`TauCeti.MemWkpLoc.exists_wkp_upperHalf`: a member is represented by an element of
+  {name}`TauCeti.Wkp` on every upper half.
+* {forward}`TauCeti.memWkpLoc_inter_setOf_im_nonneg_of_forall_wkp`,
+  {forward}`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`: the comparison.
+* {forward}`TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_iff`,
+  {forward}`TauCeti.MemWkpLoc.exists_wkp_ball_half_inter_setOf_im_pos`: half-discs.
+* {forward}`Module.Basis.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`: the vector-valued form.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (local Sobolev spaces on half-discs).
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public section
@@ -67,8 +75,8 @@ namespace TauCeti
 
 variable {p : ℝ≥0∞} {Ω : Opens ℂ} {k : ℕ}
 
-/-- An open set whose closure lies in the upper half of `Ω` has closure in `Ω` and is its own
-upper half. -/
+/-- An open set whose closure lies in the upper half of {lean}`Ω` has closure in {lean}`Ω` and is
+its own upper half. -/
 private theorem closure_subset_upperHalf {W : Opens ℂ}
     (hWΩ : closure (W : Set ℂ) ⊆ Ω.upperHalf) :
     closure (W : Set ℂ) ⊆ Ω ∧ W ≤ W.upperHalf :=
@@ -77,13 +85,15 @@ private theorem closure_subset_upperHalf {W : Opens ℂ}
 
 variable [Fact (1 ≤ p)]
 
-/-- **Half-disc Sobolev functions are Sobolev on upper halves, with matching derivatives.** Let
-`u` be real and locally `Lᵖ` on `Ω ∩ {0 ≤ im}`, with iterated weak gradients `G 0, …, G n` on
-`Ω ∩ {0 < im}`, each locally `Lᵖ` on `Ω ∩ {0 ≤ im}`, as in
-`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient_interior`. On the upper half
-`W ∩ {0 < im}` of every open `W` whose closure is compact and contained in `Ω`, `u` is
-represented by an element of `Wkp volume (W ∩ {0 < im}) p (n + 1)` whose highest recorded
-derivative is `G n`. -/
+/-- *Half-disc Sobolev functions are Sobolev on upper halves, with matching derivatives.* Let
+{lean}`u` be real and locally $`L^p` on $`\Omega \cap \{0 \le \operatorname{im}\}`, with iterated
+weak gradients $`G 0, \ldots, G n` on $`\Omega \cap \{0 < \operatorname{im}\}`, each locally $`L^p`
+on $`\Omega \cap \{0 \le \operatorname{im}\}`, as in
+{name}`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient_interior`. On the upper half
+$`W \cap \{0 < \operatorname{im}\}` of every open {lean}`W` whose closure is compact and contained
+in {lean}`Ω`, {lean}`u` is represented by an element of
+$`\operatorname{Wkp}(\operatorname{volume}, W \cap \{0 < \operatorname{im}\}, p, n + 1)` whose
+highest recorded derivative is {lean}`G n`. -/
 theorem MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq (n : ℕ) {u : ℂ → ℝ}
     (hu : MemLpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) u)
     {G : (i : ℕ) → ℂ → IteratedGradient ℂ i}
@@ -102,10 +112,12 @@ theorem MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq (n : ℕ) {u : ℂ
     (fun i hi => memLpLoc_inter_setOf_im_nonneg_iff.1 (hGp i hi) W hWc hWΩ)
   exact ⟨v, hv, htop⟩
 
-/-- **A half-disc Sobolev function is Sobolev on upper halves.** If
-`u ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k` is real, then on the upper half `W ∩ {0 < im}` of every open
-`W` whose closure is compact and contained in `Ω`, `u` is represented by an element of
-`Wkp volume (W ∩ {0 < im}) p k`. The set `W` may meet the real axis. -/
+/-- *A half-disc Sobolev function is Sobolev on upper halves.* If
+{lean}`MemWkpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) k u` is real, then on the upper half
+$`W \cap \{0 < \operatorname{im}\}` of every open {lean}`W` whose closure is compact and contained
+in {lean}`Ω`, {lean}`u` is represented by an element of
+$`\operatorname{Wkp}(\operatorname{volume}, W \cap \{0 < \operatorname{im}\}, p, k)`. The set
+{lean}`W` may meet the real axis. -/
 theorem MemWkpLoc.exists_wkp_upperHalf {u : ℂ → ℝ}
     (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) k u) {W : Opens ℂ}
     (hWc : IsCompact (closure (W : Set ℂ))) (hWΩ : closure (W : Set ℂ) ⊆ Ω) :
@@ -122,10 +134,11 @@ theorem MemWkpLoc.exists_wkp_upperHalf {u : ℂ → ℝ}
       MemWkpLoc.exists_wkp_upperHalf_iteratedGradient_ae_eq n hu h0 hG hGp hWc hWΩ
     exact ⟨v, hv⟩
 
-/-- **Half-disc Sobolev membership from Sobolev membership on upper halves.** If the restriction
-of a real function `u` to the upper half `W ∩ {0 < im}` of every open `W` whose closure is compact
-and contained in `Ω` is represented by an element of `Wkp volume (W ∩ {0 < im}) p k`, then
-`u ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k`. -/
+/-- *Half-disc Sobolev membership from Sobolev membership on upper halves.* If the restriction of a
+real function {lean}`u` to the upper half $`W \cap \{0 < \operatorname{im}\}` of every open $`W`
+whose closure is compact and contained in {lean}`Ω` is represented by an element of
+$`\operatorname{Wkp}(\operatorname{volume}, W \cap \{0 < \operatorname{im}\}, p, k)`, then
+{lean}`MemWkpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) k u`. -/
 theorem memWkpLoc_inter_setOf_im_nonneg_of_forall_wkp {u : ℂ → ℝ}
     (h : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ v : Wkp volume W.upperHalf p k,
@@ -159,11 +172,12 @@ theorem memWkpLoc_inter_setOf_im_nonneg_of_forall_wkp {u : ℂ → ℝ}
     · rwa [Opens.interior_inter_setOf_im_nonneg_eq_upperHalf]
     · rwa [Opens.interior_inter_setOf_im_nonneg_eq_upperHalf]
 
-/-- **Comparison with `Wkp` on half-discs.** A real function lies in
-`MemWkpLoc p (Ω ∩ {0 ≤ im}) k` exactly when its restriction to the upper half `W ∩ {0 < im}` of
-every open `W` whose closure is compact and contained in `Ω` is represented by an element of
-`Wkp volume (W ∩ {0 < im}) p k`. The sets `W` may meet the real axis, so the `Lᵖ` bounds reach
-it. -/
+/-- *Comparison with {name}`Wkp` on half-discs.* A real function lies in
+$`\operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)` exactly when its
+restriction to the upper half $`W \cap \{0 < \operatorname{im}\}` of every open $`W` whose closure
+is compact and contained in {lean}`Ω` is represented by an element of
+$`\operatorname{Wkp}(\operatorname{volume}, W \cap \{0 < \operatorname{im}\}, p, k)`. The sets $`W`
+may meet the real axis, so the $`L^p` bounds reach it. -/
 theorem memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp {u : ℂ → ℝ} :
     MemWkpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) k u ↔
       ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -172,13 +186,14 @@ theorem memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp {u : ℂ → ℝ} :
   ⟨fun hu _ hWc hWΩ => hu.exists_wkp_upperHalf hWc hWΩ,
     memWkpLoc_inter_setOf_im_nonneg_of_forall_wkp⟩
 
-/-- The open disc of radius `r` about `c`, as an open set. -/
+/-- The open disc of radius {lean}`r` about {lean}`c`, as an open set. -/
 private abbrev disc (c : ℂ) (r : ℝ) : Opens ℂ := ⟨ball c r, isOpen_ball⟩
 
-/-- **The comparison on a half-disc.** A real function lies in
-`MemWkpLoc p (D_r(c) ∩ {0 ≤ im}) k` exactly when its restriction to every upper half-disc
-`D_s(c) ∩ {0 < im}` with `s < r` is represented by an element of
-`Wkp volume (D_s(c) ∩ {0 < im}) p k`. -/
+/-- *The comparison on a half-disc.* A real function lies in
+$`\operatorname{MemWkpLoc}(p, D_r(c) \cap \{0 \le \operatorname{im}\}, k)` exactly when its
+restriction to every upper half-disc $`D_s(c) \cap \{0 < \operatorname{im}\}` with $`s < r` is
+represented by an element of
+$`\operatorname{Wkp}(\operatorname{volume}, D_s(c) \cap \{0 < \operatorname{im}\}, p, k)`. -/
 theorem memWkpLoc_ball_inter_setOf_im_nonneg_iff {c : ℂ} {r : ℝ} {u : ℂ → ℝ} :
     MemWkpLoc p (ball c r ∩ {z : ℂ | 0 ≤ z.im}) k u ↔ ∀ s < r,
       ∃ v : Wkp volume (Opens.upperHalf ⟨ball c s, isOpen_ball⟩) p k,
@@ -202,10 +217,13 @@ theorem memWkpLoc_ball_inter_setOf_im_nonneg_iff {c : ℂ} {r : ℝ} {u : ℂ �
     exact ⟨Wkp.restrictL hWs' k v, (Wkp.value_restrictL_ae hWs' k v).trans
       (ae_restrict_of_ae_restrict_of_subset (SetLike.coe_subset_coe.2 hWs') hv)⟩
 
-/-- **The library check on `D_{r/2}(c) ∩ {0 < im}`.** The restriction to the upper half-disc
-`D_{r/2}(c) ∩ {0 < im}` of a real member of `MemWkpLoc p (D_r(c) ∩ {0 ≤ im}) k` is represented by
-an element of `Wkp volume (D_{r/2}(c) ∩ {0 < im}) p k`. The converse direction, from all the upper
-half-discs `D_s(c) ∩ {0 < im}` with `s < r`, is `TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_iff`.
+/-- *The library check on $`D_{r/2}(c) \cap \{0 < \operatorname{im}\}`.* The restriction to the
+upper half-disc $`D_{r/2}(c) \cap \{0 < \operatorname{im}\}` of a real member of
+$`\operatorname{MemWkpLoc}(p, D_r(c) \cap \{0 \le \operatorname{im}\}, k)` is represented by an
+element of
+$`\operatorname{Wkp}(\operatorname{volume}, D_{r/2}(c) \cap \{0 < \operatorname{im}\}, p, k)`. The
+converse direction, from all the upper half-discs $`D_s(c) \cap \{0 < \operatorname{im}\}` with
+$`s < r`, is {name}`TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_iff`.
 -/
 theorem MemWkpLoc.exists_wkp_ball_half_inter_setOf_im_pos {c : ℂ} {r : ℝ} (hr : 0 < r)
     {u : ℂ → ℝ} (hu : MemWkpLoc p (ball c r ∩ {z : ℂ | 0 ≤ z.im}) k u) :
@@ -215,10 +233,12 @@ theorem MemWkpLoc.exists_wkp_ball_half_inter_setOf_im_pos {c : ℂ} {r : ℝ} (h
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*} [Finite ι]
 
-/-- **The vector-valued comparison on half-discs.** A map into a finite-dimensional real space lies
-in `MemWkpLoc p (Ω ∩ {0 ≤ im}) k` exactly when, for each coordinate in a basis and the upper half
-`W ∩ {0 < im}` of every open `W` whose closure is compact and contained in `Ω`, the restriction of
-that coordinate is represented by an element of `Wkp volume (W ∩ {0 < im}) p k`. -/
+/-- *The vector-valued comparison on half-discs.* A map into a finite-dimensional real space lies in
+$`\operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)` exactly when, for each
+coordinate in a basis and the upper half $`W \cap \{0 < \operatorname{im}\}` of every open $`W`
+whose closure is compact and contained in {lean}`Ω`, the restriction of that coordinate is
+represented by an element of
+$`\operatorname{Wkp}(\operatorname{volume}, W \cap \{0 < \operatorname{im}\}, p, k)`. -/
 theorem _root_.Module.Basis.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp
     (b : Module.Basis ι ℝ E) {f : ℂ → E} :
     MemWkpLoc p ((Ω : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im}) k f ↔

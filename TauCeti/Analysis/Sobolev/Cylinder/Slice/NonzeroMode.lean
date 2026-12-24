@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Analysis.Sobolev.Cylinder.Slice.Average
 import TauCeti.Analysis.Normed.Operator.MethodOfContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Onto the nonzero modes along a connected family
 
-The nonzero Fourier modes of the Sobolev space `W^{1,2}(ℝ × S¹, V)` and of `L²(ℝ × S¹, V)` are the
-kernels of the slice averages `TauCeti.CylinderSobolev.sliceAverageL` and
-`TauCeti.StripSobolev.sliceAverageLp`. An operator `D : W^{1,2} → L²` commuting with the slice
-average maps the nonzero modes into the nonzero modes. Applied to the restrictions to the nonzero
-modes, the method of continuity (`IsPreconnected.surjective_iff_of_forall_norm_le`) gives the
-following continuation principle.
+The nonzero Fourier modes of the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)` and of
+$`L^2(\mathbb{R} \times S^1, V)` are the kernels of the slice averages
+{name}`TauCeti.CylinderSobolev.sliceAverageL` and {name}`TauCeti.StripSobolev.sliceAverageLp`. An
+operator $`D : W^{1,2} \to L^2` commuting with the slice average maps the nonzero modes into the
+nonzero modes. Applied to the restrictions to the nonzero modes, the method of continuity
+({name}`IsPreconnected.surjective_iff_of_forall_norm_le`) gives the following continuation
+principle.
 
-* **Onto the nonzero modes along a connected family.** Let `D τ` be operators commuting with the
-  slice average, depending continuously on `τ` in a preconnected set `s`, and bounded below on the
-  nonzero modes with one constant for all `τ`. If one member maps the nonzero modes of `W^{1,2}`
-  onto those of `L²`, so does every member
-  (`TauCeti.CylinderSobolev.exists_eq_of_sliceAverageLp_eq_zero_of_isPreconnected`).
+* *Onto the nonzero modes along a connected family.* Let $`D \tau` be operators commuting with the
+  slice average, depending continuously on $`\tau` in a preconnected set $`s`, and bounded below on
+  the nonzero modes with one constant for all $`\tau`. If one member maps the nonzero modes of
+  $`W^{1,2}` onto those of $`L^2`, so does every member
+  ({forward}`TauCeti.CylinderSobolev.exists_eq_of_sliceAverageLp_eq_zero_of_isPreconnected`).
 
 This applies to the linearized Floer operator along a time-independent cylinder, joined to an
 invertible operator by a segment of Hamiltonians, in
-`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Range`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Range`.
 -/
 
 public section
@@ -39,11 +43,12 @@ open StripSobolev
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
-/-- **Onto the nonzero modes along a connected family.** Let `D τ : W^{1,2}(ℝ × S¹, V) → L²` be
-operators commuting with the slice average, depending continuously on `τ` in a preconnected set
-`s`, and satisfying `‖x‖ ≤ C * ‖D τ x‖` on the nonzero modes with one constant `C` for all
-`τ ∈ s`. If `D τ₀` maps the nonzero modes of `W^{1,2}` onto
-those of `L²` for one `τ₀ ∈ s`, then so does every `D τ` with `τ ∈ s`. -/
+/-- *Onto the nonzero modes along a connected family.* Let
+$`D \tau : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2` be operators commuting with the slice average,
+depending continuously on {lean}`τ` in a preconnected set {lean}`s`, and satisfying
+{lean}`∀ x : H1 V, sliceAverageL x = 0 → ‖x‖ ≤ C * ‖D τ x‖` on the nonzero modes with one constant
+{lean}`C` for all $`\tau \in s`. If {lean}`D τ₀` maps the nonzero modes of $`W^{1,2}` onto those of
+$`L^2` for one $`\tau_0 \in s`, then so does every {lean}`D τ` with $`\tau \in s`. -/
 theorem exists_eq_of_sliceAverageLp_eq_zero_of_isPreconnected {X : Type*} [TopologicalSpace X]
     {s : Set X} {D : X → H1 V →L[ℝ] Lp V 2 stripMeasure} (hD : ContinuousOn D s)
     (hs : IsPreconnected s) (hcomm : ∀ τ ∈ s, ∀ x, D τ (sliceAverageL x) = sliceAverageLp (D τ x))

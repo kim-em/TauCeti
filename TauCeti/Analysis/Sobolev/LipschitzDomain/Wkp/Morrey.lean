@@ -10,54 +10,67 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Intrinsic
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Embedding
 public import TauCeti.Data.ENNReal.Mul
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order Morrey embeddings on bounded Lipschitz domains
 
-Let `Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space
-`F` of dimension `n`, such as `EuclideanSpace ℝ (Fin n)`, let `μ` be an additive Haar measure on
-`F`, let `1 ≤ p < ∞` and let `k ≥ 1` with `n < k p`. Every `u ∈ W^{k,p}(Ω)` has a representative
-which extends continuously to the closure of `Ω` and is Hölder there, and the resulting map
-`W^{k,p}(Ω) → C^{0,γ}(closure Ω)` is a bounded linear map. In particular members of `W^{k,p}(Ω)`
-with `n < k p` have continuous representatives up to the boundary.
+Let $`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product
+space $`F` of dimension $`n`, such as {forward_lean}`EuclideanSpace ℝ (Fin n)`, let $`\mu` be an
+additive Haar measure on $`F`, let $`1 \le p < \infty` and let $`k \ge 1` with $`n < k p`. Every
+$`u \in W^{k,p}(\Omega)` has a representative which extends continuously to the closure of $`\Omega`
+and is Hölder there, and the resulting map
+$`W^{k,p}(\Omega) \to C^{0,\gamma}(\operatorname{closure}(\Omega))` is a bounded linear map. In
+particular members of $`W^{k,p}(\Omega)` with $`n < k p` have continuous representatives up to the
+boundary.
 
-The proof lowers the order to `W^{1,q}(Ω)` with `n < q < ∞` with the embedding
-`TauCeti.Wkp.exists_w1pEmbeddingL_of_isLipschitzDomain`, which holds whenever
-`1/p - k/n ≤ 1/q ≤ 1/p` and so also covers `k p ≥ n`, where the first-order Sobolev embedding
-has no finite target, and then applies Morrey's embedding
-`TauCeti.W1p.exists_morreyEmbeddingL_of_isLipschitzDomain`. The resulting Hölder exponent is
-`1 - n/q`.
+The proof lowers the order to $`W^{1,q}(\Omega)` with $`n < q < \infty` with the embedding
+{name}`TauCeti.Wkp.exists_w1pEmbeddingL_of_isLipschitzDomain`, which holds whenever
+$`1/p - k/n \le 1/q \le 1/p` and so also covers $`k p \ge n`, where the first-order Sobolev
+embedding has no finite target, and then applies Morrey's embedding
+{name}`TauCeti.W1p.exists_morreyEmbeddingL_of_isLipschitzDomain`. The resulting Hölder exponent is
+$`1 - n/q`.
 
-* If `k p < n < (k + 1) p`, the choice `1/q = 1/p - k/n` gives the sharp exponent
-  `1 - n/q = k + 1 - n/p` for `W^{k+1,p}(Ω)`.
-* If `k p ≥ n`, every `q > n` with `q ≥ p` is allowed and every exponent below `1` is reached.
-* For `W^{k,p}(Ω)` with `n < k p`, the choice `q = k p` gives the exponent `1 - n/(k p)`.
+* If $`k p < n < (k + 1) p`, the choice $`1/q = 1/p - k/n` gives the sharp exponent
+  $`1 - n/q = k + 1 - n/p` for $`W^{k+1,p}(\Omega)`.
+* If $`k p \ge n`, every $`q > n` with $`q \ge p` is allowed and every exponent below $`1` is
+  reached.
+* For $`W^{k,p}(\Omega)` with $`n < k p`, the choice $`q = k p` gives the exponent $`1 - n/(k p)`.
 
-Composed with the compact inclusion of Hölder spaces, the embedding into `C^{0,β}(closure Ω)` is a
-compact operator for every `β` below the respective exponent.
+Composed with the compact inclusion of Hölder spaces, the embedding into
+$`C^{0,\beta}(\operatorname{closure}(\Omega))` is a compact operator for every $`\beta` below the
+respective exponent.
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`: the embedding
-  `W^{k+1,p}(Ω) →L[ℝ] C^{0,1-n/q}(closure Ω)` for `1/p - k/n ≤ 1/q ≤ 1/p` and `n < q < ∞`.
-* `TauCeti.Wkp.exists_isCompactOperator_morrey_of_isLipschitzDomain`: the embedding into
-  `C^{0,β}(closure Ω)` is compact for every `β < 1 - n/q`.
-* `TauCeti.Wkp.exists_holderEmbeddingL_of_isLipschitzDomain`: for `n < k p` the Hölder
-  embedding `W^{k,p}(Ω) →L[ℝ] C^{0,1-n/(k p)}(closure Ω)`.
-* `TauCeti.Wkp.exists_isCompactOperator_holder_of_isLipschitzDomain`: the embedding into
-  `C^{0,β}(closure Ω)` is compact for every `β < 1 - n/(k p)`.
-* `TauCeti.Wkp.exists_continuousOn_closure_ae_eq_of_isLipschitzDomain`: for `n < k p` every
-  `u ∈ W^{k,p}(Ω)` has a representative continuous on `closure Ω`.
-* `TauCeti.Wkp.exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain`: for `n < 2 p` and `p < ∞`,
-  the embedding `W^{2,p}(Ω) →L[ℝ] W^{1,2p}(Ω)`, preserving the gradient.
-* `TauCeti.Wkp.exists_continuousOn_closure_ae_eq_and_eqOn_frontier_of_isLipschitzDomain`: for
-  `n < 2 p` and `p < ∞`, every `u ∈ W^{2,p}(Ω) ∩ W^{1,p}_0(Ω)` has a representative continuous on
-  `closure Ω` that vanishes on `frontier Ω`.
+* {forward}`TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`: the embedding a continuous
+  $`\mathbb{R}`-linear map from $`W^{k+1,p}(\Omega)` to
+  $`C^{0,1-n/q}(\operatorname{closure}(\Omega))` for $`1/p - k/n \le 1/q \le 1/p` and
+  $`n < q < \infty`.
+* {forward}`TauCeti.Wkp.exists_isCompactOperator_morrey_of_isLipschitzDomain`: the embedding into
+  $`C^{0,\beta}(\operatorname{closure}(\Omega))` is compact for every $`\beta < 1 - n/q`.
+* {forward}`TauCeti.Wkp.exists_holderEmbeddingL_of_isLipschitzDomain`: for $`n < k p` the Hölder
+  embedding a continuous $`\mathbb{R}`-linear map from $`W^{k,p}(\Omega)` to
+  $`C^{0,1-n/(k p)}(\operatorname{closure}(\Omega))`.
+* {forward}`TauCeti.Wkp.exists_isCompactOperator_holder_of_isLipschitzDomain`: the embedding into
+  $`C^{0,\beta}(\operatorname{closure}(\Omega))` is compact for every $`\beta < 1 - n/(k p)`.
+* {forward}`TauCeti.Wkp.exists_continuousOn_closure_ae_eq_of_isLipschitzDomain`: for $`n < k p`
+  every $`u \in W^{k,p}(\Omega)` has a representative continuous on
+  $`\operatorname{closure}(\Omega)`.
+* {forward}`TauCeti.Wkp.exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain`: for $`n < 2 p` and
+  $`p < \infty`, the embedding a continuous $`\mathbb{R}`-linear map from $`W^{2,p}(\Omega)` to
+  $`W^{1,2p}(\Omega)`, preserving the gradient.
+* {forward}`TauCeti.Wkp.exists_continuousOn_closure_ae_eq_and_eqOn_frontier_of_isLipschitzDomain`:
+  for $`n < 2 p` and $`p < \infty`, every $`u \in W^{2,p}(\Omega) \cap W^{1,p}_0(\Omega)` has a
+  representative continuous on $`\operatorname{closure}(\Omega)` that vanishes on
+  $`\operatorname{frontier}(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.3, Theorem 6 (ii).
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part II, and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.3, Theorem 6 (ii).
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part II, and
   Theorem 6.3, Part IV.
 -/
 
@@ -75,14 +88,15 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [mu.IsAddHaarMeasure] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {p : ℝ≥0∞}
   [Fact (1 ≤ p)]
 
-/-- **Higher-order Morrey embedding on bounded Lipschitz domains.** Let `Ω` be a bounded Lipschitz
-domain in a nontrivial finite-dimensional real inner product space `F` of dimension `n`, with an
-additive Haar measure `μ`. If `1 ≤ p`, and `1/p - k/n ≤ 1/q ≤ 1/p` with `n < q < ∞`, then every
-`u ∈ W^{k+1,p}(Ω)` agrees `μ`-almost everywhere on `Ω` with a function on `closure Ω` which is
-Hölder of exponent `1 - n/q`, and this representative depends linearly and boundedly on `u`. At
-`1/q = 1/p - k/n`, possible when `k p < n < (k + 1) p` (or `n < p` for `k = 0`), the exponent is
-the sharp `1 - n/q = k + 1 - n/p`; when `k p ≥ n` every exponent below `1` is reached. By
-`IsOpen.ext_closure_of_ae_eq` the representative is unique. -/
+/-- *Higher-order Morrey embedding on bounded Lipschitz domains.* Let {lean}`Ω` be a bounded
+Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F` of dimension
+$`n`, with an additive Haar measure $`\mu`. If $`1 \le p`, and $`1/p - k/n \le 1/q \le 1/p` with
+$`n < q < \infty`, then every $`u \in W^{k+1,p}(\Omega)` agrees $`\mu`-almost everywhere on
+{lean}`Ω` with a function on $`\operatorname{closure}(\Omega)` which is Hölder of exponent
+$`1 - n/q`, and this representative depends linearly and boundedly on $`u`. At $`1/q = 1/p - k/n`,
+possible when $`k p < n < (k + 1) p` (or $`n < p` for $`k = 0`), the exponent is the sharp
+$`1 - n/q = k + 1 - n/p`; when $`k p \ge n` every exponent below $`1` is reached. By
+{name}`IsOpen.ext_closure_of_ae_eq` the representative is unique. -/
 theorem Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain (k : ℕ) {q : ℝ≥0}
     (hq : (finrank ℝ F : ℝ≥0) < q) (hq₁ : p⁻¹ ≤ (q : ℝ≥0∞)⁻¹ + k * (finrank ℝ F : ℝ≥0∞)⁻¹)
     (hq₂ : (q : ℝ≥0∞)⁻¹ ≤ p⁻¹) (hΩ : (Ω : Set F).IsLipschitzDomain E)
@@ -99,9 +113,10 @@ theorem Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain (k : ℕ) {q : ℝ≥0}
     with x h₁ h₂ hx
   rw [ContinuousLinearMap.comp_apply, h₁ hx, h₂ hx]
 
-/-- **Higher-order Morrey compactness on bounded Lipschitz domains.** Under the hypotheses of
-`TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`, for every `β < 1 - n/q` the Hölder
-representative gives a compact operator `W^{k+1,p}(Ω) → C^{0,β}(closure Ω)`. -/
+/-- *Higher-order Morrey compactness on bounded Lipschitz domains.* Under the hypotheses of
+{name}`TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`, for every $`\beta < 1 - n/q` the
+Hölder representative gives a compact operator
+$`W^{k+1,p}(\Omega) \to C^{0,\beta}(\operatorname{closure}(\Omega))`. -/
 theorem Wkp.exists_isCompactOperator_morrey_of_isLipschitzDomain (k : ℕ) {q : ℝ≥0}
     (hq : (finrank ℝ F : ℝ≥0) < q) (hq₁ : p⁻¹ ≤ (q : ℝ≥0∞)⁻¹ + k * (finrank ℝ F : ℝ≥0∞)⁻¹)
     (hq₂ : (q : ℝ≥0∞)⁻¹ ≤ p⁻¹) (hΩ : (Ω : Set F).IsLipschitzDomain E)
@@ -120,13 +135,13 @@ theorem Wkp.exists_isCompactOperator_morrey_of_isLipschitzDomain (k : ℕ) {q : 
     with x h₁ h₂ hx
   rw [ContinuousLinearMap.comp_apply, h₁ hx, h₂ hx]
 
-/-- **Hölder embedding of `W^{k,p}` with `n < k p` on bounded Lipschitz domains.** Let `Ω` be a
-bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space `F` of
-dimension `n`, with an additive Haar measure `μ`. If `1 ≤ p < ∞` and `n < k p`, then every
-`u ∈ W^{k,p}(Ω)` agrees `μ`-almost everywhere on `Ω` with a function on `closure Ω` which is
-Hölder of the positive exponent `1 - n/(k p)`, depending linearly and boundedly on `u`. This is
-the case `q = k p` of `TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`, which gives
-larger exponents. -/
+/-- *Hölder embedding of $`W^{k,p}` with $`n < k p` on bounded Lipschitz domains.* Let {lean}`Ω` be
+a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F` of
+dimension $`n`, with an additive Haar measure $`\mu`. If $`1 \le p < \infty` and $`n < k p`, then
+every $`u \in W^{k,p}(\Omega)` agrees $`\mu`-almost everywhere on {lean}`Ω` with a function on
+$`\operatorname{closure}(\Omega)` which is Hölder of the positive exponent $`1 - n/(k p)`, depending
+linearly and boundedly on $`u`. This is the case $`q = k p` of
+{name}`TauCeti.Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain`, which gives larger exponents. -/
 theorem Wkp.exists_holderEmbeddingL_of_isLipschitzDomain {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     {k : ℕ} (hkp : (finrank ℝ F : ℝ≥0) < k * p) (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) :
@@ -138,10 +153,10 @@ theorem Wkp.exists_holderEmbeddingL_of_isLipschitzDomain {p : ℝ≥0} [Fact (1 
   obtain ⟨hq₁, hq₂⟩ := ENNReal.inv_le_inv_mul_add_and_inv_mul_le_inv hkp.le
   exact Wkp.exists_morreyEmbeddingL_of_isLipschitzDomain j hkp hq₁ hq₂ hΩ hb
 
-/-- **Hölder compactness of `W^{k,p}` with `n < k p` on bounded Lipschitz domains.** Under the
-hypotheses of `TauCeti.Wkp.exists_holderEmbeddingL_of_isLipschitzDomain`, for every
-`β < 1 - n/(k p)` the Hölder representative gives a compact operator
-`W^{k,p}(Ω) → C^{0,β}(closure Ω)`. -/
+/-- *Hölder compactness of $`W^{k,p}` with $`n < k p` on bounded Lipschitz domains.* Under the
+hypotheses of {name}`TauCeti.Wkp.exists_holderEmbeddingL_of_isLipschitzDomain`, for every
+$`\beta < 1 - n/(k p)` the Hölder representative gives a compact operator
+$`W^{k,p}(\Omega) \to C^{0,\beta}(\operatorname{closure}(\Omega))`. -/
 theorem Wkp.exists_isCompactOperator_holder_of_isLipschitzDomain {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] {k : ℕ} (hkp : (finrank ℝ F : ℝ≥0) < k * p)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {β : ℝ≥0}
@@ -155,10 +170,11 @@ theorem Wkp.exists_isCompactOperator_holder_of_isLipschitzDomain {p : ℝ≥0}
   obtain ⟨hq₁, hq₂⟩ := ENNReal.inv_le_inv_mul_add_and_inv_mul_le_inv hkp.le
   exact Wkp.exists_isCompactOperator_morrey_of_isLipschitzDomain j hkp hq₁ hq₂ hΩ hb hβ
 
-/-- **Continuous representatives of `W^{k,p}` up to the boundary.** Let `Ω` be a bounded Lipschitz
-domain in a nontrivial finite-dimensional real inner product space `F` of dimension `n`, with an
-additive Haar measure `μ`. If `1 ≤ p < ∞` and `n < k p`, then every `u ∈ W^{k,p}(Ω)` agrees
-`μ`-almost everywhere on `Ω` with a function continuous on `closure Ω`. -/
+/-- *Continuous representatives of $`W^{k,p}` up to the boundary.* Let {lean}`Ω` be a bounded
+Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F` of dimension
+$`n`, with an additive Haar measure $`\mu`. If $`1 \le p < \infty` and $`n < k p`, then every
+$`u \in W^{k,p}(\Omega)` agrees $`\mu`-almost everywhere on {lean}`Ω` with a function continuous on
+$`\operatorname{closure}(\Omega)`. -/
 theorem Wkp.exists_continuousOn_closure_ae_eq_of_isLipschitzDomain {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] {k : ℕ} (hkp : (finrank ℝ F : ℝ≥0) < k * p)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) (u : Wkp mu Ω p k) :
@@ -177,11 +193,11 @@ theorem Wkp.exists_continuousOn_closure_ae_eq_of_isLipschitzDomain {p : ℝ≥0}
     W1p.exists_continuousOn_closure_ae_eq_of_isLipschitzDomain hkp hΩ hb (T u)
   exact ⟨f, hf, (hT u).symm.trans hTf⟩
 
-/-- **The Sobolev embedding `W^{2,p} → W^{1,2p}` on a Euclidean Lipschitz domain.** Let `U` be a
-bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space `F` of
-dimension `n`, modelled on `E`, and let `n < 2 p` and `p < ∞`. Then `W^{2,p}(U)` embeds
-continuously in `W^{1,2p}(U)`, preserving the value and the weak gradient: a subcritical gain,
-since `1/p - 1/(2p) < 1/n`. -/
+/-- *The Sobolev embedding $`W^{2,p} \to W^{1,2p}` on a Euclidean Lipschitz domain.* Let {lean}`U`
+be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F`
+of dimension $`n`, modelled on {lean}`E`, and let $`n < 2 p` and $`p < \infty`. Then $`W^{2,p}(U)`
+embeds continuously in $`W^{1,2p}(U)`, preserving the value and the weak gradient: a subcritical
+gain, since $`1/p - 1/(2p) < 1/n`. -/
 theorem Wkp.exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))]
     (hpn : (finrank ℝ F : ℝ≥0∞) < 2 * p) (hU : (U : Set F).IsLipschitzDomain E)
@@ -202,11 +218,12 @@ theorem Wkp.exists_sobolevEmbeddingL_two_mul_of_isLipschitzDomain {p : ℝ≥0}
       ENNReal.coe_ne_top hps hU hb)
   exact Wkp.exists_sobolevEmbeddingL_succ_of_ae_eq le_rfl S hS 0
 
-/-- **Continuous representatives with zero boundary values on a Euclidean Lipschitz domain.** Let
-`U` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space `F`
-of dimension `n`, modelled on `E`, and let `n < 2 p` and `p < ∞`. Every `u ∈ W^{2,p}(U)` whose
-first-order part lies in `W^{1,p}_0(U)` agrees almost everywhere on `U` with a function continuous
-on `closure U` that vanishes on `frontier U`. -/
+/-- *Continuous representatives with zero boundary values on a Euclidean Lipschitz domain.* Let
+{lean}`U` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space
+{lean}`F` of dimension $`n`, modelled on {lean}`E`, and let $`n < 2 p` and $`p < \infty`. Every
+$`u \in W^{2,p}(U)` whose first-order part lies in $`W^{1,p}_0(U)` agrees almost everywhere on
+{lean}`U` with a function continuous on $`\operatorname{closure}(U)` that vanishes on
+$`\operatorname{frontier}(U)`. -/
 theorem Wkp.exists_continuousOn_closure_ae_eq_and_eqOn_frontier_of_isLipschitzDomain
     (hp_top : p ≠ ⊤) (hpn : (finrank ℝ F : ℝ≥0∞) < 2 * p) (hU : (U : Set F).IsLipschitzDomain E)
     (hb : IsBounded (U : Set F)) {u : Wkp volume U p 2}

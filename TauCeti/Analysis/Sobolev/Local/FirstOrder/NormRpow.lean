@@ -9,23 +9,27 @@ public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormRpow
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm powers in the first-order local Sobolev class
 
-Let `E` be a nontrivial finite-dimensional real inner product space of dimension `d`, with a Borel
-additive Haar measure. For `1 ≤ p < ∞` and `s ≠ 0`, the norm power `x ↦ ‖x‖ ^ s` is in
-`TauCeti.MemW1pLoc p Ω` for an open `Ω` containing the origin exactly when `(s - 1) p > -d`
-(`TauCeti.memW1pLoc_norm_rpow_iff`). When the exponent condition holds, the function is in the
-class on every open set (`TauCeti.memW1pLoc_norm_rpow`), with weak derivative its classical
-derivative `s ‖x‖ ^ (s - 2) ⟪x, ·⟫` (`TauCeti.hasWeakFDerivOn_norm_rpow`), of norm
-`|s| ‖x‖ ^ (s - 1)`. When it fails, the function is in the class on no open set containing the
-origin (`TauCeti.not_memW1pLoc_norm_rpow`).
+Let $`E` be a nontrivial finite-dimensional real inner product space of dimension $`d`, with a Borel
+additive Haar measure. For $`1 \le p < \infty` and $`s \ne 0`, the norm power $`x \mapsto \|x\|^s`
+is in {name}`TauCeti.MemW1pLoc` p Ω for an open $`\Omega` containing the origin exactly when
+$`(s - 1) p > -d` ({forward}`TauCeti.memW1pLoc_norm_rpow_iff`). When the exponent condition holds,
+the function is in the class on every open set ({forward}`TauCeti.memW1pLoc_norm_rpow`), with weak
+derivative its classical derivative $`s \|x\|^{s - 2} \langle x, \cdot \rangle`
+({name}`TauCeti.hasWeakFDerivOn_norm_rpow`), of norm $`|s| \|x\|^{s - 1}`. When it fails, the
+function is in the class on no open set containing the origin
+({forward}`TauCeti.not_memW1pLoc_norm_rpow`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, second edition, Section 5.2 (the example
-  `|x| ^ (-α)` on the unit ball).
+* L. C. Evans, _Partial Differential Equations_, second edition, Section 5.2 (the example
+  $`|x|^{-\alpha}` on the unit ball).
 -/
 
 public section
@@ -38,8 +42,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} {s : ℝ}
 
-/-- For `1 ≤ p < ∞`, the norm power `x ↦ ‖x‖ ^ s` is in `W^{1,p}_loc` on every open set when
-`(s - 1) p > -d`, `d` the dimension. -/
+/-- For $`1 \le p < \infty`, the norm power $`x \mapsto \|x\|^s` is in $`W^{1,p}_{\mathrm{loc}}` on
+every open set when $`(s - 1) p > -d`, $`d` the dimension. -/
 theorem memW1pLoc_norm_rpow (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     (hs : -(finrank ℝ E : ℝ) < (s - 1) * p.toReal) (Ω : Opens E) :
     MemW1pLoc p Ω (fun x : E ↦ ‖x‖ ^ s) μ := by
@@ -55,9 +59,9 @@ theorem memW1pLoc_norm_rpow (hp1 : 1 ≤ p) (hp : p ≠ ∞)
       (locallyIntegrable_norm_rpow_smul_innerSL hs1).aestronglyMeasurable.restrict
       (norm_rpow_smul_innerSL_le s)⟩
 
-/-- For `s ≠ 0`, if `(s - 1) p ≤ -d`, `d` the dimension of a nontrivial space, then
-`x ↦ ‖x‖ ^ s` is not in `W^{1,p}_loc` on any open set containing the origin. The hypothesis
-forces `0 < p < ∞`. -/
+/-- For $`s \ne 0`, if $`(s - 1) p \le -d`, $`d` the dimension of a nontrivial space, then
+$`x \mapsto \|x\|^s` is not in $`W^{1,p}_{\mathrm{loc}}` on any open set containing the origin. The
+hypothesis forces $`0 < p < \infty`. -/
 theorem not_memW1pLoc_norm_rpow [Nontrivial E] {Ω : Opens E} (h0 : (0 : E) ∈ Ω) (hs0 : s ≠ 0)
     (hs : (s - 1) * p.toReal ≤ -(finrank ℝ E : ℝ)) :
     ¬ MemW1pLoc p Ω (fun x : E ↦ ‖x‖ ^ s) μ := by
@@ -78,9 +82,9 @@ theorem not_memW1pLoc_norm_rpow [Nontrivial E] {Ω : Opens E} (h0 : (0 : E) ∈ 
   exact hs.not_gt <| hD.neg_finrank_lt_sub_one_mul_of_integrableOn hs0 hr
     (ball_subset_closedBall.trans hrΩ) (IntegrableOn.mono_set hint ball_subset_closedBall)
 
-/-- **Local `W^{1,p}` membership of a norm power.** For `1 ≤ p < ∞`, `s ≠ 0` and an open `Ω`
-containing the origin of a nontrivial space of dimension `d`, `x ↦ ‖x‖ ^ s` is in `W^{1,p}_loc`
-on `Ω` exactly when `(s - 1) p > -d`. -/
+/-- *Local $`W^{1,p}` membership of a norm power.* For $`1 \le p < \infty`, $`s \ne 0` and an open
+{lean}`Ω` containing the origin of a nontrivial space of dimension $`d`, $`x \mapsto \|x\|^s` is in
+$`W^{1,p}_{\mathrm{loc}}` on {lean}`Ω` exactly when $`(s - 1) p > -d`. -/
 theorem memW1pLoc_norm_rpow_iff [Nontrivial E] (hp1 : 1 ≤ p) (hp : p ≠ ∞) {Ω : Opens E}
     (h0 : (0 : E) ∈ Ω) (hs0 : s ≠ 0) :
     MemW1pLoc p Ω (fun x : E ↦ ‖x‖ ^ s) μ ↔ -(finrank ℝ E : ℝ) < (s - 1) * p.toReal :=

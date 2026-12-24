@@ -13,52 +13,60 @@ public import TauCeti.MeasureTheory.Function.Lp.Curry
 public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 public import TauCeti.MeasureTheory.Function.Lp.UnitAddCircle
 public import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the cylinder as paths of loops
 
-Let `F` be a complex Hilbert space. A square-integrable section `f` of the trivial bundle with
-fibre `F` over the cylinder `ℝ × S¹`, read on the strip `ℝ × [0, 1]`
-(`TauCeti.StripSobolev.stripMeasure`), is the same as a square-integrable path `s ↦ f(s, ·)` of
-loops in `L²(S¹, F)`, and through Parseval's identity a path of coefficient sequences in the
-circle Sobolev space `H⁰(S¹, F)`. This file constructs the linear isometric equivalence
+Let $`F` be a complex Hilbert space. A square-integrable section $`f` of the trivial bundle with
+fibre $`F` over the cylinder $`\mathbb{R} \times S^1`, read on the strip $`\mathbb{R} \times [0, 1]`
+({name}`TauCeti.StripSobolev.stripMeasure`), is the same as a square-integrable path
+$`s \mapsto f(s, \cdot)` of loops in $`L^2(S^1, F)`, and through Parseval's identity a path of
+coefficient sequences in the circle Sobolev space $`H^0(S^1, F)`. This file constructs the linear
+isometric equivalence
 
-`L²(ℝ × S¹, F) ≃ₗᵢ[ℂ] L²(ℝ, H⁰(S¹, F))`
+$`L^2(\mathbb{R} \times S^1, F) \simeq_{\mathrm{li}[\mathbb{C}]} L^2(\mathbb{R}, H^0(S^1, F))`
 
-(`TauCeti.CylinderSobolev.sliceLpₗᵢ`), and computes it: for almost every `s`, the `n`-th
-coefficient of the image of `f` at `s` is the `n`-th Fourier coefficient
-`∫₀¹ e^{-2πint} f(s, t) dt` of the slice `f(s, ·)`
-(`TauCeti.CylinderSobolev.ae_coeff_sliceLpₗᵢ`). In particular its zero coefficient is the slice
-average of `f` (`TauCeti.CylinderSobolev.ae_coeff_zero_sliceLpₗᵢ`). Conversely, the section
-attached to a path `g` takes at almost every `(s, t)` the value at `t` of the loop in `L²(S¹, F)`
-with coefficients `g s` (`TauCeti.CylinderSobolev.ae_ae_sliceLpₗᵢ_symm_apply`). The slices of a
-section represented by a continuous map `g` of period one in `t` are the classes of its continuous
-loops `t ↦ g (s, t)` (`TauCeti.CylinderSobolev.ae_sliceLpₗᵢ_eq_ofContinuousMap`).
+({forward}`TauCeti.CylinderSobolev.sliceLpₗᵢ`), and computes it: for almost every $`s`, the $`n`-th
+coefficient of the image of $`f` at $`s` is the $`n`-th Fourier coefficient
+$`\int_0^1 e^{-2\pi i n t} f(s, t) \, dt` of the slice $`f(s, \cdot)`
+({forward}`TauCeti.CylinderSobolev.ae_coeff_sliceLpₗᵢ`). In particular its zero coefficient is the
+slice average of $`f` ({forward}`TauCeti.CylinderSobolev.ae_coeff_zero_sliceLpₗᵢ`). Conversely, the
+section attached to a path $`g` takes at almost every $`(s, t)` the value at $`t` of the loop in
+$`L^2(S^1, F)` with coefficients $`g(s)`
+({forward}`TauCeti.CylinderSobolev.ae_ae_sliceLpₗᵢ_symm_apply`). The slices of a section represented
+by a continuous map $`g` of period one in $`t` are the classes of its continuous loops
+$`t \mapsto g (s, t)` ({forward}`TauCeti.CylinderSobolev.ae_sliceLpₗᵢ_eq_ofContinuousMap`).
 
 The equivalence is the composite of three identifications.
 
-* **Fubini.** The strip measure is the product of Lebesgue measure on `ℝ` and on `[0, 1]`
-  (`TauCeti.StripSobolev.stripMeasure_eq_prod`), and sending a section to the classes of its
-  slices is a linear isometric equivalence `L²(μ ⊗ ν, F) ≃ L²(μ, L²(ν, F))`
-  (`MeasureTheory.Lp.curryEquiv`).
-* **The fundamental domain.** The covering map `ℝ → AddCircle 1` restricted to `[0, 1]` carries
-  Lebesgue measure to Haar measure, and identifies `L²([0, 1], F)` with `L²(AddCircle 1, F)`
-  (`TauCeti.UnitAddCircle.intervalLpₗᵢ`).
-* **Parseval.** `L²(AddCircle 1, F)` is `H⁰(S¹, F)` (`TauCeti.CircleSobolev.toVectorLpₗᵢ`).
+* *Fubini.* The strip measure is the product of Lebesgue measure on $`\mathbb{R}` and on $`[0, 1]`
+  ({name}`TauCeti.StripSobolev.stripMeasure_eq_prod`), and sending a section to the classes of its
+  slices is a linear isometric equivalence $`L^2(\mu \otimes \nu, F) \simeq L^2(\mu, L^2(\nu, F))`
+  ({name}`MeasureTheory.Lp.curryEquiv`).
+* *The fundamental domain.* The covering map $`\mathbb{R} \to \operatorname{AddCircle}(1)`
+  restricted to $`[0, 1]` carries Lebesgue measure to Haar measure, and identifies $`L^2([0, 1], F)`
+  with $`L^2(\operatorname{AddCircle}(1), F)` ({name}`TauCeti.UnitAddCircle.intervalLpₗᵢ`).
+* *Parseval.* $`L^2(\operatorname{AddCircle}(1), F)` is $`H^0(S^1, F)`
+  ({name}`TauCeti.CircleSobolev.toVectorLpₗᵢ`).
 
-The space `L²(ℝ, H⁰(S¹, F))` is the target of the trajectory operators `u ↦ (ι ∘ u)' + A(s) u` on
-paths in the circle Sobolev spaces (`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` with
-`ι` the inclusion of `H¹(S¹, F)` in `H⁰(S¹, F)`), while the Sobolev realizations of Cauchy–Riemann
-operators `∂s + J ∂t + S` on the cylinder, defined on `TauCeti.CylinderSobolev.H1`, take values in
-`L²(ℝ × S¹, F)`. The equivalence identifies these two targets.
+The space $`L^2(\mathbb{R}, H^0(S^1, F))` is the target of the trajectory operators
+$`u \mapsto (\iota \circ u)' + A(s) u` on paths in the circle Sobolev spaces
+({name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain")}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`
+with $`\iota` the inclusion of $`H^1(S^1, F)` in $`H^0(S^1, F)`), while the Sobolev realizations of
+Cauchy–Riemann operators $`\partial s + J \partial t + S` on the cylinder, defined on
+{name (scope := "TauCeti.Analysis.Sobolev.Cylinder")}`TauCeti.CylinderSobolev.H1`, take values in
+$`L^2(\mathbb{R} \times S^1, F)`. The equivalence identifies these two targets.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operator `∂s + J ∂t + S` on the cylinder as the
-  operator `d/ds + A(s)` on paths in `L²(S¹)`.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operator $`\partial s + J \partial t + S` on the cylinder
+  as the operator $`d/ds + A(s)` on paths in $`L^2(S^1)`.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33.
 -/
 
 public section
@@ -76,24 +84,25 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
 variable [CompleteSpace F]
 
-/-- `L²([0, 1], F) ≃ H⁰(S¹, F)`: a function on the fundamental domain `[0, 1]`, read as a loop on
-`AddCircle 1`, sent to its Fourier coefficients. -/
+/-- $`L^2([0, 1], F) \simeq H^0(S^1, F)`: a function on the fundamental domain $`[0, 1]`, read as a
+loop on {lean}`AddCircle (1 : ℝ)`, sent to its Fourier coefficients. -/
 private def sliceCircleₗᵢ :
     Lp F 2 (volume.restrict (Icc (0 : ℝ) 1)) ≃ₗᵢ[ℂ] CircleSobolev 0 F :=
   (UnitAddCircle.intervalLpₗᵢ ℂ).trans (CircleSobolev.toVectorLpₗᵢ 1).symm
 
-/-- **Sections of the cylinder as paths of loops.** The linear isometric equivalence
-`L²(ℝ × S¹, F) ≃ L²(ℝ, H⁰(S¹, F))` sending a section `f`, read on the strip `ℝ × [0, 1]`, to the
-path `s ↦ f(s, ·)` of its slices, each slice a loop in `H⁰(S¹, F)` given by its Fourier
-coefficients (`TauCeti.CylinderSobolev.ae_coeff_sliceLpₗᵢ`). -/
+/-- *Sections of the cylinder as paths of loops.* The linear isometric equivalence
+$`L^2(\mathbb{R} \times S^1, F) \simeq L^2(\mathbb{R}, H^0(S^1, F))` sending a section $`f`, read on
+the strip $`\mathbb{R} \times [0, 1]`, to the path $`s \mapsto f(s, \cdot)` of its slices, each
+slice a loop in $`H^0(S^1, F)` given by its Fourier coefficients
+({forward}`TauCeti.CylinderSobolev.ae_coeff_sliceLpₗᵢ`). -/
 def sliceLpₗᵢ : Lp F 2 stripMeasure ≃ₗᵢ[ℂ] Lp (CircleSobolev 0 F) 2 (volume : Measure ℝ) :=
   (castLpₗᵢ stripMeasure_eq_prod).trans
     ((Lp.curryEquiv (p := 2) ℂ F volume (volume.restrict (Icc (0 : ℝ) 1))
       ENNReal.ofNat_ne_top).trans
       (sliceCircleₗᵢ.compLpₗᵢ 2 volume))
 
-/-- For almost every `s`, the image of `f` at `s` is the image in `H⁰(S¹, F)` of a class in
-`L²([0, 1], F)` represented by the slice `t ↦ f(s, t)`. -/
+/-- For almost every $`s`, the image of {lean}`f` at $`s` is the image in $`H^0(S^1, F)` of a class
+in $`L^2([0, 1], F)` represented by the slice $`t \mapsto f(s, t)`. -/
 private theorem ae_sliceLpₗᵢ_apply (f : Lp F 2 stripMeasure) :
     ∀ᵐ s : ℝ, ∃ g : Lp F 2 (volume.restrict (Icc (0 : ℝ) 1)),
       sliceLpₗᵢ f s = sliceCircleₗᵢ g ∧
@@ -114,9 +123,9 @@ private theorem ae_sliceLpₗᵢ_apply (f : Lp F 2 stripMeasure) :
   filter_upwards [hcurry] with t ht
   rw [ht, coeFn_castLpₗᵢ]
 
-/-- **The coefficients of the slices.** For almost every `s`, the `n`-th coefficient of the
-image of `f ∈ L²(ℝ × S¹, F)` at `s` is the `n`-th Fourier coefficient
-`∫₀¹ e^{-2πint} f(s, t) dt` of the slice `f(s, ·)`, for every `n`. -/
+/-- *The coefficients of the slices.* For almost every $`s`, the $`n`-th coefficient of the
+image of $`f \in L^2(\mathbb{R} \times S^1, F)` at $`s` is the $`n`-th Fourier coefficient
+$`\int_0^1 e^{-2\pi i n t} f(s, t) \, dt` of the slice $`f(s, \cdot)`, for every $`n`. -/
 theorem ae_coeff_sliceLpₗᵢ (f : Lp F 2 stripMeasure) :
     ∀ᵐ s : ℝ, ∀ n : ℤ, (sliceLpₗᵢ f s).coeff n =
       ∫ t in (0 : ℝ)..1, AddCircle.fourier (-n) (t : AddCircle (1 : ℝ)) • f (s, t) := by
@@ -128,9 +137,10 @@ theorem ae_coeff_sliceLpₗᵢ (f : Lp F 2 stripMeasure) :
   filter_upwards [ae_restrict_of_ae_restrict_of_subset Ioc_subset_Icc_self hg] with t ht
   rw [ht]
 
-/-- **Paths of loops as sections.** For almost every `s` and almost every `t ∈ [0, 1]`, the
-section of the cylinder attached to `g ∈ L²(ℝ, H⁰(S¹, F))` takes at `(s, t)` the value at `t` of
-the loop `TauCeti.CircleSobolev.toVectorLpₗᵢ 1 (g s)` in `L²(S¹, F)`. -/
+/-- *Paths of loops as sections.* For almost every $`s` and almost every $`t \in [0, 1]`, the
+section of the cylinder attached to $`g \in L^2(\mathbb{R}, H^0(S^1, F))` takes at $`(s, t)` the
+value at $`t` of the loop {name}`TauCeti.CircleSobolev.toVectorLpₗᵢ` applied to $`1` and $`g(s)` in
+$`L^2(S^1, F)`. -/
 theorem ae_ae_sliceLpₗᵢ_symm_apply (g : Lp (CircleSobolev 0 F) 2 (volume : Measure ℝ)) :
     ∀ᵐ s : ℝ, ∀ᵐ t : ℝ ∂(volume.restrict (Icc (0 : ℝ) 1)),
       sliceLpₗᵢ.symm g (s, t) = CircleSobolev.toVectorLpₗᵢ 1 (g s) (t : AddCircle (1 : ℝ)) := by
@@ -140,8 +150,9 @@ theorem ae_ae_sliceLpₗᵢ_symm_apply (g : Lp (CircleSobolev 0 F) 2 (volume : M
   filter_upwards [hh, UnitAddCircle.ae_intervalLpₗᵢ_coe ℂ h] with t ht hcoe
   rw [hcoe, ht]
 
-/-- **The zero coefficient is the slice average.** For almost every `s`, the zero coefficient of
-the image of `f ∈ L²(ℝ × S¹, F)` at `s` is the slice average `∫₀¹ f(s, t) dt` of `f`. -/
+/-- *The zero coefficient is the slice average.* For almost every $`s`, the zero coefficient of the
+image of $`f \in L^2(\mathbb{R} \times S^1, F)` at $`s` is the slice average
+$`\int_0^1 f(s, t) \, dt` of {lean}`f`. -/
 theorem ae_coeff_zero_sliceLpₗᵢ (f : Lp F 2 stripMeasure) :
     ∀ᵐ s : ℝ, (sliceLpₗᵢ f s).coeff 0 = sliceAverage f (s, 0) := by
   filter_upwards [ae_coeff_sliceLpₗᵢ f] with s hs
@@ -150,10 +161,10 @@ theorem ae_coeff_zero_sliceLpₗᵢ (f : Lp F 2 stripMeasure) :
 
 /-! ### Slices of continuous sections -/
 
-/-- **Slices of a continuous section.** Let `F` be finite-dimensional. If `f ∈ L²(ℝ × S¹, F)` is
-represented by a continuous map `g` of period one in `t`, then for almost every `s` the slice of
-`f` at `s` is the class in `H⁰(S¹, F)` of the continuous loop `t ↦ g (s, t)`
-(`AddCircle.liftCurry`). -/
+/-- *Slices of a continuous section.* Let {lean}`F` be finite-dimensional. If
+$`f \in L^2(\mathbb{R} \times S^1, F)` is represented by a continuous map {lean}`g` of period one in
+$`t`, then for almost every $`s` the slice of {lean}`f` at $`s` is the class in $`H^0(S^1, F)` of
+the continuous loop $`t \mapsto g (s, t)` ({name}`AddCircle.liftCurry`). -/
 theorem ae_sliceLpₗᵢ_eq_ofContinuousMap [FiniteDimensional ℂ F] {f : Lp F 2 stripMeasure}
     {g : ℝ × ℝ → F}
     (hfg : f =ᵐ[stripMeasure] g) (hg : Continuous g) (hp : ∀ s t, g (s, t + 1) = g (s, t)) :

@@ -20,45 +20,52 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 -- `Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm` is imported privately: its `toReal_eLpNorm`
 -- is used only inside a proof.
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation scaling of the Sobolev seminorms
 
-Fix a finite-dimensional real normed space `E` of dimension `n` carrying an additive Haar
-measure `μ`, and dilate the variable of a function by `r ≠ 0`, i.e. replace `u` by
-`x ↦ u (r⁻¹ • x)`. This file records how that operation rescales the `Lᵖ` seminorm of the
-derivative, the second of the two quantities a first-order Sobolev estimate compares; the first,
-the `Lᵖ` seminorm of the function itself, is `MeasureTheory.Measure.eLpNorm_comp_inv_smul`. It
-also records the scaling of the `Lᵖ` seminorm of the derivative of every order `k`.
+Fix a finite-dimensional real normed space $`E` of dimension $`n` carrying an additive Haar measure
+$`\mu`, and dilate the variable of a function by $`r \ne 0`, i.e. replace $`u` by
+$`x \mapsto u (r^{-1} \cdot x)`. This file records how that operation rescales the $`L^p` seminorm
+of the derivative, the second of the two quantities a first-order Sobolev estimate compares; the
+first, the $`L^p` seminorm of the function itself, is
+{name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul`. It also records the scaling of the $`L^p`
+seminorm of the derivative of every order $`k`.
 
-For every exponent `p` the two scaling laws are
+For every exponent $`p` the two scaling laws are
 
-`‖u (r⁻¹ • ·)‖_p = |r| ^ (n / p) * ‖u‖_p` and `‖D(u (r⁻¹ • ·))‖_p = |r| ^ (n / p - 1) * ‖Du‖_p`,
+$`\|u(r^{-1} \cdot \cdot)\|_p = |r|^{n / p} \cdot \|u\|_p` and
+$`\|D(u(r^{-1} \cdot \cdot))\|_p = |r|^{n / p - 1} \cdot \|Du\|_p`,
 
-the extra `|r|⁻¹` in the second coming from the chain rule, in the shape of Mathlib's
-`fderiv_comp_smul`. Here `n / p` stands for `n / p.toReal`, which is `0` at `p = 0` and `p = ∞`
-by Lean's conventions `ENNReal.toReal ∞ = 0` and `x / 0 = 0`; at those two exponents the factors
-are therefore `1` and `|r|⁻¹`. The mismatch of the two exponents is the scaling obstruction behind
-`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`: a
-Poincaré-type inequality cannot hold with one constant for all compactly supported functions on
+the extra $`|r|^{-1}` in the second coming from the chain rule, in the shape of Mathlib's
+{name}`fderiv_comp_smul`. Here $`n / p` stands for $`n / \operatorname{toReal}(p)`, which is $`0` at
+$`p = 0` and $`p = \infty` by Lean's conventions {lean}`ENNReal.toReal (⊤ : ENNReal) = 0` and
+$`x / 0 = 0`; at those two exponents the factors are therefore $`1` and $`|r|^{-1}`. The mismatch of
+the two exponents is the scaling obstruction behind
+{name (scope := "TauCeti.Analysis.Sobolev.Poincare.WholeSpace")}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`:
+a Poincaré-type inequality cannot hold with one constant for all compactly supported functions on
 the whole space.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`:
-  `‖D(u (r⁻¹ • ·))‖_p = |r| ^ (n / p - 1) * ‖Du‖_p`.
-* `MeasureTheory.Measure.eLpNorm_fderiv_smul_comp_inv_smul_sub`: for a translated and rescaled
-  profile, `‖D((κ r ^ a) • u (r⁻¹ • (· - x₀)))‖_p = κ r ^ (a + n / p - 1) * ‖Du‖_p`.
-* `MeasureTheory.Measure.eLpNorm_fderiv_apply_comp_inv_smul`: the same law for a directional
-  derivative `∂ᵥu x = Du x v`.
-* `MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_inv_smul`:
-  `‖Dᵏ(u (r⁻¹ • ·))‖_p = |r| ^ (n / p - k) * ‖Dᵏ u‖_p` for `u` of class `Cᵏ`.
-* `MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_smul`: with the dilation written as
-  `u (r • ·)`, `‖Dᵏ(u (r • ·))‖_p = |r| ^ (k - n / p) * ‖Dᵏ u‖_p`.
-* `MeasureTheory.Measure.lpNorm_iteratedFDeriv_comp_smul`: the same law in the real-valued
+* {forward}`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`:
+  $`\|D(u(r^{-1} \cdot \cdot))\|_p = |r|^{n / p - 1} \cdot \|Du\|_p`.
+* {forward}`MeasureTheory.Measure.eLpNorm_fderiv_smul_comp_inv_smul_sub`: for a translated and
+  rescaled profile,
+  $`\|D((\kappa r^a) \cdot u(r^{-1} \cdot (\cdot - x_0)))\|_p = \kappa r^{a + n / p - 1} \cdot \|Du\|_p`.
+* {forward}`MeasureTheory.Measure.eLpNorm_fderiv_apply_comp_inv_smul`: the same law for a
+  directional derivative $`\partial_v u(x) = Du(x)(v)`.
+* {forward}`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_inv_smul`:
+  $`\|D^k(u(r^{-1} \cdot \cdot))\|_p = |r|^{n / p - k} \cdot \|D^k u\|_p` for $`u` of class $`C^k`.
+* {forward}`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_smul`: with the dilation written as
+  $`u (r \cdot \cdot)`, $`\|D^k(u(r \cdot \cdot))\|_p = |r|^{k - n / p} \cdot \|D^k u\|_p`.
+* {forward}`MeasureTheory.Measure.lpNorm_iteratedFDeriv_comp_smul`: the same law in the real-valued
   seminorm.
-* `MeasureTheory.MemLp.iteratedFDeriv_comp_smul`: dilation preserves `Lᵖ` integrability of the
-  `k`-th derivative.
+* {forward}`MeasureTheory.MemLp.iteratedFDeriv_comp_smul`: dilation preserves $`L^p` integrability
+  of the $`k`-th derivative.
 -/
 
 public section
@@ -72,18 +79,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The scalar identity `‖r⁻¹‖ₑ * |r| ^ a = |r| ^ (a - 1)` for `r ≠ 0`, the chain-rule factor
-shared by the first-order dilation laws below. -/
+/-- The scalar identity $`\|r^{-1}\|_e \cdot |r|^a = |r|^{a - 1}` for $`r \ne 0`, the chain-rule
+factor shared by the first-order dilation laws below. -/
 private theorem enorm_inv_mul_ofReal_rpow {r : ℝ} (hr : r ≠ 0) (a : ℝ) :
     ‖r⁻¹‖ₑ * ENNReal.ofReal (|r| ^ a) = ENNReal.ofReal (|r| ^ (a - 1)) := by
   rw [Real.eNorm_eq_ofReal_abs, abs_inv, ← ENNReal.ofReal_mul (by positivity),
     Real.rpow_sub (abs_pos.2 hr), Real.rpow_one, ← div_eq_inv_mul]
 
-/-- **Dilation scaling of the `Lᵖ` seminorm of the derivative:**
-`‖D(u (r⁻¹ • ·))‖_p = |r| ^ (n / p - 1) * ‖Du‖_p` for `r ≠ 0`. The exponent drops by one relative
-to `MeasureTheory.Measure.eLpNorm_comp_inv_smul` because the chain rule contributes a factor `r⁻¹`.
-The exponent `n / p` is `n / p.toReal`, which is `0` at `p = 0` and `p = ∞`, where the factor is
-thus `|r|⁻¹`. -/
+/-- *Dilation scaling of the $`L^p` seminorm of the derivative:*
+$`\|D(u(r^{-1} \cdot \cdot))\|_p = |r|^{n / p - 1} \cdot \|Du\|_p` for $`r \ne 0`. The exponent
+drops by one relative to {name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul` because the chain rule
+contributes a factor $`r^{-1}`. The exponent $`n / p` is $`n / \operatorname{toReal}(p)`, which is
+$`0` at $`p = 0` and $`p = \infty`, where the factor is thus {lean}`|r|⁻¹`. -/
 theorem eLpNorm_fderiv_comp_inv_smul (u : E → F) {r : ℝ} (hr : r ≠ 0) (p : ℝ≥0∞) :
     eLpNorm (fderiv ℝ fun y => u (r⁻¹ • y)) p μ =
       ENNReal.ofReal (|r| ^ ((finrank ℝ E : ℝ) / p.toReal - 1)) * eLpNorm (fderiv ℝ u) p μ := by
@@ -94,12 +101,12 @@ theorem eLpNorm_fderiv_comp_inv_smul (u : E → F) {r : ℝ} (hr : r ≠ 0) (p :
   congr 1
   exact enorm_inv_mul_ofReal_rpow hr _
 
-/-- **Scaling of the `Lᵖ` seminorm of the derivative of a translated, rescaled profile:**
-`‖D((κ r ^ a) • u (r⁻¹ • (· - x₀)))‖_q = κ r ^ (a + n / q - 1) * ‖Du‖_q` for `κ ≥ 0` and
-`r > 0`. This is the derivative counterpart of
-`MeasureTheory.Measure.eLpNorm_smul_comp_inv_smul_sub`: the chain rule lowers the exponent by
-one, as in `MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`. No differentiability of `u` is
-needed. -/
+/-- *Scaling of the $`L^p` seminorm of the derivative of a translated, rescaled profile:*
+$`\|D((\kappa r^a) \cdot u(r^{-1} \cdot (\cdot - x_0)))\|_q = \kappa r^{a + n / q - 1} \cdot \|Du\|_q`
+for $`\kappa \ge 0` and $`r > 0`. This is the derivative counterpart of
+{name}`MeasureTheory.Measure.eLpNorm_smul_comp_inv_smul_sub`: the chain rule lowers the exponent by
+one, as in {name}`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`. No differentiability of
+{lean}`u` is needed. -/
 theorem eLpNorm_fderiv_smul_comp_inv_smul_sub (u : E → F) {κ : ℝ} (hκ : 0 ≤ κ) {r : ℝ}
     (hr : 0 < r) (a : ℝ) (x₀ : E) (p : ℝ≥0∞) :
     eLpNorm (fderiv ℝ fun x => (κ * r ^ a) • u (r⁻¹ • (x - x₀))) p μ =
@@ -118,10 +125,10 @@ theorem eLpNorm_fderiv_smul_comp_inv_smul_sub (u : E → F) {κ : ℝ} (hκ : 0 
     ring_nf
   rw [hfun, eLpNorm_smul_comp_inv_smul_sub μ (fderiv ℝ u) hκ hr, sub_add_eq_add_sub]
 
-/-- **Dilation scaling of the `Lᵖ` seminorm of a directional derivative:**
-`‖∂ᵥ(u (r⁻¹ • ·))‖_p = |r| ^ (n / p - 1) * ‖∂ᵥu‖_p` for `r ≠ 0` and every direction `v`, where
-`∂ᵥu x = Du x v`. This is the directional form of
-`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`. -/
+/-- *Dilation scaling of the $`L^p` seminorm of a directional derivative:*
+$`\|\partial_v(u(r^{-1} \cdot \cdot))\|_p = |r|^{n / p - 1} \cdot \|\partial_v u\|_p` for $`r \ne 0`
+and every direction {lean}`v`, where $`\partial_v u(x) = Du(x)(v)`. This is the directional form of
+{name}`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`. -/
 theorem eLpNorm_fderiv_apply_comp_inv_smul (u : E → F) {r : ℝ} (hr : r ≠ 0) (v : E)
     (p : ℝ≥0∞) :
     eLpNorm (fun x => fderiv ℝ (fun y => u (r⁻¹ • y)) x v) p μ =
@@ -135,11 +142,11 @@ theorem eLpNorm_fderiv_apply_comp_inv_smul (u : E → F) {r : ℝ} (hr : r ≠ 0
   congr 1
   exact enorm_inv_mul_ofReal_rpow hr _
 
-/-- **Dilation scaling of the `Lᵖ` seminorm of the `k`-th derivative:**
-`‖Dᵏ(u (r⁻¹ • ·))‖_p = |r| ^ (n / p - k) * ‖Dᵏ u‖_p` for `r ≠ 0` and `u` of class `Cᵏ`. Each of
-the `k` differentiations contributes a factor `r⁻¹` by the chain rule, in the shape of Mathlib's
-`iteratedFDeriv_comp_const_smul`. The exponent `n / p` is `n / p.toReal`, which is `0` at `p = 0`
-and `p = ∞`. -/
+/-- *Dilation scaling of the $`L^p` seminorm of the {lean}`k`-th derivative:*
+$`\|D^k(u(r^{-1} \cdot \cdot))\|_p = |r|^{n / p - k} \cdot \|D^k u\|_p` for $`r \ne 0` and {lean}`u`
+of class $`C^k`. Each of the {lean}`k` differentiations contributes a factor $`r^{-1}` by the chain
+rule, in the shape of Mathlib's {name}`iteratedFDeriv_comp_const_smul`. The exponent $`n / p` is
+$`n / \operatorname{toReal}(p)`, which is $`0` at $`p = 0` and $`p = \infty`. -/
 theorem eLpNorm_iteratedFDeriv_comp_inv_smul {u : E → F} {k : ℕ} (hu : ContDiff ℝ k u) {r : ℝ}
     (hr : r ≠ 0) (p : ℝ≥0∞) :
     eLpNorm (iteratedFDeriv ℝ k fun y => u (r⁻¹ • y)) p μ =
@@ -154,9 +161,10 @@ theorem eLpNorm_iteratedFDeriv_comp_inv_smul {u : E → F} {k : ℕ} (hu : ContD
   rw [Real.eNorm_eq_ofReal_abs, abs_pow, abs_inv, ← ENNReal.ofReal_mul (by positivity),
     Real.rpow_sub (abs_pos.2 hr), Real.rpow_natCast, inv_pow, ← div_eq_inv_mul]
 
-/-- **Dilation scaling of the `Lᵖ` seminorm of the `k`-th derivative, for `u (r • ·)`:**
-`‖Dᵏ(u (r • ·))‖_p = |r| ^ (k - n / p) * ‖Dᵏ u‖_p` for `r ≠ 0` and `u` of class `Cᵏ`. This is
-`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_inv_smul` for the dilation by `r⁻¹`. -/
+/-- *Dilation scaling of the $`L^p` seminorm of the {lean}`k`-th derivative, for
+$`u (r \cdot \cdot)`:* $`\|D^k(u(r \cdot \cdot))\|_p = |r|^{k - n / p} \cdot \|D^k u\|_p` for
+$`r \ne 0` and {lean}`u` of class $`C^k`. This is
+{name}`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_inv_smul` for the dilation by $`r^{-1}`. -/
 theorem eLpNorm_iteratedFDeriv_comp_smul {u : E → F} {k : ℕ} (hu : ContDiff ℝ k u) {r : ℝ}
     (hr : r ≠ 0) (p : ℝ≥0∞) :
     eLpNorm (iteratedFDeriv ℝ k fun y => u (r • y)) p μ =
@@ -165,9 +173,10 @@ theorem eLpNorm_iteratedFDeriv_comp_smul {u : E → F} {k : ℕ} (hu : ContDiff 
   simpa [abs_inv, Real.inv_rpow, ← Real.rpow_neg] using
     eLpNorm_iteratedFDeriv_comp_inv_smul μ hu (inv_ne_zero hr) p
 
-/-- **Dilation scaling of the real `Lᵖ` seminorm of the `k`-th derivative:**
-`‖Dᵏ(u (r • ·))‖_p = |r| ^ (k - n / p) * ‖Dᵏ u‖_p` for `r ≠ 0` and `u` of class `Cᵏ`. This is
-`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_smul` read in `lpNorm`. -/
+/-- *Dilation scaling of the real $`L^p` seminorm of the {lean}`k`-th derivative:*
+$`\|D^k(u(r \cdot \cdot))\|_p = |r|^{k - n / p} \cdot \|D^k u\|_p` for $`r \ne 0` and {lean}`u` of
+class $`C^k`. This is {name}`MeasureTheory.Measure.eLpNorm_iteratedFDeriv_comp_smul` read in
+{name}`lpNorm`. -/
 theorem lpNorm_iteratedFDeriv_comp_smul {u : E → F} {k : ℕ} (hu : ContDiff ℝ k u) {r : ℝ}
     (hr : r ≠ 0) (p : ℝ≥0∞) :
     lpNorm (iteratedFDeriv ℝ k fun y => u (r • y)) p μ =
@@ -186,8 +195,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Dilation preserves `Lᵖ` integrability of the `k`-th derivative.** If `u` is of class `Cᵏ`
-and `Dᵏ u ∈ Lᵖ`, then `Dᵏ(u (r • ·)) ∈ Lᵖ` for every `r ≠ 0`. -/
+/-- *Dilation preserves $`L^p` integrability of the {lean}`k`-th derivative.* If {lean}`u` is of
+class $`C^k` and $`D^k u \in L^p`, then $`D^k(u (r \cdot \cdot)) \in L^p` for every $`r \ne 0`. -/
 theorem iteratedFDeriv_comp_smul {u : E → F} {k : ℕ} (hu : ContDiff ℝ k u) {r : ℝ} (hr : r ≠ 0)
     {p : ℝ≥0∞} (hm : MemLp (iteratedFDeriv ℝ k u) p μ) :
     MemLp (iteratedFDeriv ℝ k fun y => u (r • y)) p μ := by

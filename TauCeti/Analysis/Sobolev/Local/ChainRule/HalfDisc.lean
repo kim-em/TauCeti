@@ -11,33 +11,39 @@ import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Sobolev.Local.HalfPlane
 import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of local Sobolev maps on half-discs at every order
 
-Let `p > 2` and `k ≥ 0`. If `u` is continuous on the relatively open set `Ω ∩ {0 ≤ im}` of the
-closed upper half-plane and belongs to `W^{k+1,p}_loc(Ω ∩ {0 ≤ im})` with finite-dimensional
-values, and `g` is `C^{k+1}` on an open set `W` containing the image of `Ω ∩ {0 ≤ im}` under `u`,
-with finite-dimensional values, then `g ∘ u ∈ W^{k+1,p}_loc(Ω ∩ {0 ≤ im})`. This is the half-disc
-form of `TauCeti.MemWkpLoc.contDiffOn_comp_succ`.
+Let $`p > 2` and $`k \ge 0`. If $`u` is continuous on the relatively open set
+$`\Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane and belongs to
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with finite-dimensional values,
+and $`g` is $`C^{k+1}` on an open set $`W` containing the image of
+$`\Omega \cap \{0 \le \operatorname{im}\}` under $`u`, with finite-dimensional values, then
+$`g \circ u \in W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`. This is the
+half-disc form of {name}`TauCeti.MemWkpLoc.contDiffOn_comp_succ`.
 
-Near a boundary point of a pseudoholomorphic curve with boundary on a totally real submanifold,
-the curve is modelled on a half-disc, and the boundary bootstrap needs the coefficients
-`J(z, u)` of the Cauchy-Riemann operator in the same local Sobolev class as `u`, up to the real
-axis. That is the domain-dependent form `TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane`,
-in which `g(z, y)` need only be `C^{k+1}` for `z` in the closed upper half-plane, as the
+Near a boundary point of a pseudoholomorphic curve with boundary on a totally real submanifold, the
+curve is modelled on a half-disc, and the boundary bootstrap needs the coefficients $`J(z, u)` of
+the Cauchy-Riemann operator in the same local Sobolev class as $`u`, up to the real axis. That is
+the domain-dependent form {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane`, in
+which $`g(z, y)` need only be $`C^{k+1}` for $`z` in the closed upper half-plane, as the
 coefficients in a boundary chart are.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.contDiffOn_comp_succ_halfPlane`: composition with maps that are `C^{k+1}`
-  on an open neighbourhood of the image, on half-discs.
-* `TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane`: the domain-dependent composition
-  `z ↦ g(z, u z)` on half-discs, for `g` that is `C^{k+1}` on `{q | 0 ≤ q.1.im}` near the graph.
+* {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_succ_halfPlane`: composition with maps that are
+  $`C^{k+1}` on an open neighbourhood of the image, on half-discs.
+* {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane`: the domain-dependent
+  composition $`z \mapsto g(z, u z)` on half-discs, for $`g` that is $`C^{k+1}` on
+  $`\{q \mid 0 \le \operatorname{im}(q_1)\}` near the graph.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -56,10 +62,12 @@ variable {F G H : Type*}
 variable [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] [FiniteDimensional ℝ H]
   {Ω : Opens ℂ} {p : ℝ≥0}
 
-/-- **Composition of continuous local Sobolev maps with `C^{k+1}` maps on half-discs.** For
-`p > 2`, if `u` is continuous on `Ω ∩ {0 ≤ im}` and belongs to `W^{k+1,p}_loc(Ω ∩ {0 ≤ im})`, and
-`g` is `C^{k+1}` on an open set `W` containing the image of `Ω ∩ {0 ≤ im}` under `u`, then `g ∘ u`
-belongs to `W^{k+1,p}_loc(Ω ∩ {0 ≤ im})`. -/
+/-- *Composition of continuous local Sobolev maps with $`C^{k+1}` maps on half-discs.* For $`p > 2`,
+if {lean}`u` is continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and belongs to
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`, and {lean}`g` is $`C^{k+1}` on
+an open set {lean}`W` containing the image of $`\Omega \cap \{0 \le \operatorname{im}\}` under
+{lean}`u`, then $`g \circ u` belongs to
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`. -/
 theorem MemWkpLoc.contDiffOn_comp_succ_halfPlane (hp : 2 < p) {k : ℕ} {u : ℂ → F} {g : F → G}
     {W : Set F} (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) u)
     (huc : ContinuousOn u ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) (hW : IsOpen W)
@@ -88,12 +96,15 @@ theorem MemWkpLoc.contDiffOn_comp_succ_halfPlane (hp : 2 < p) {k : ℕ} {u : ℂ
   simp only [mem_preimage, v, planarReflection_of_nonneg _ _ hw.2]
   exact huW ⟨hrΩ hw.1, hw.2⟩
 
-/-- **Composition with domain dependence on half-discs at every order.** For `p > 2`, if `u` is
-continuous on `Ω ∩ {0 ≤ im}` and belongs to `W^{k+1,p}_loc(Ω ∩ {0 ≤ im})`, and `g : ℂ × F → H` is
-`C^{k+1}` on `W ∩ {q | 0 ≤ q.1.im}` for an open set `W` containing the graph of `u` over
-`Ω ∩ {0 ≤ im}`, then `z ↦ g (z, u z)` belongs to `W^{k+1,p}_loc(Ω ∩ {0 ≤ im})`. The map `g` need
-only be defined for `z` in the closed upper half-plane, as for the coefficients of a
-Cauchy-Riemann operator in a boundary chart. -/
+/-- *Composition with domain dependence on half-discs at every order.* For $`p > 2`, if {lean}`u` is
+continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and belongs to
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`, and
+$`g : \mathbb{C} \times F \to H` is $`C^{k+1}` on {lean}`W ∩ {q | 0 ≤ q.1.im}` for an open set
+{lean}`W` containing the graph of {lean}`u` over $`\Omega \cap \{0 \le \operatorname{im}\}`, then
+{lean}`fun z => g (z, u z)` belongs to
+$`W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`. The map {lean}`g` need only be
+defined for $`z` in the closed upper half-plane, as for the coefficients of a Cauchy-Riemann
+operator in a boundary chart. -/
 theorem MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane (hp : 2 < p) {k : ℕ} {u : ℂ → F}
     {g : ℂ × F → H} {W : Set (ℂ × F)}
     (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) u)

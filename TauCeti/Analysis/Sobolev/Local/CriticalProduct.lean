@@ -18,52 +18,59 @@ import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
 import TauCeti.MeasureTheory.Function.MemLpLoc
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products at the critical Sobolev exponent
 
-Let `E` be a real inner product space of finite dimension `d`. For `p > d` the Sobolev space
-`W^{1,p}` is an algebra, since its functions are bounded; at the critical exponent `p = d` it is
+Let $`E` be a real inner product space of finite dimension $`d`. For $`p > d` the Sobolev space
+$`W^{1,p}` is an algebra, since its functions are bounded; at the critical exponent $`p = d` it is
 not. This file shows this with the logarithmic powers
 
-`u_α(x) = (log (1 / ‖x‖)) ^ α`
+$`u_{\alpha}(x) = (\log (1 / \|x\|))^{\alpha}`
 
-on the unit ball, written `(-log ‖x‖) ^ α`. Off the origin `u_α` is smooth, with gradient of size
-`|α| (log (1 / r)) ^ (α - 1) / r` at radius `r`. In polar coordinates the `d`-th power of the
-gradient has the radial profile `|α|ᵈ (r (log (1 / r)) ^ (d (1 - α)))⁻¹`, which is integrable at
-the origin exactly when `d (1 - α) > 1`
-(`TauCeti.integrableOn_inv_mul_log_const_div_rpow_iff`). The origin is removable for the weak
-derivative, since `u_α` is dominated by a multiple of `‖x‖ ^ (-1/2)` near it. Hence, in dimension
-`d ≥ 2`, on every open subset of the unit ball containing the origin,
+on the unit ball, written $`(-\log \|x\|)^{\alpha}`. Off the origin $`u_{\alpha}` is smooth, with
+gradient of size $`|\alpha| (\log (1 / r))^{\alpha - 1} / r` at radius $`r`. In polar coordinates
+the $`d`-th power of the gradient has the radial profile
+$`|\alpha|^d \left(r (\log (1 / r))^{d (1 - \alpha)}\right)^{-1}`, which is integrable at the origin
+exactly when $`d (1 - \alpha) > 1` ({name}`TauCeti.integrableOn_inv_mul_log_const_div_rpow_iff`).
+The origin is removable for the weak derivative, since $`u_{\alpha}` is dominated by a multiple of
+$`\|x\|^{-1/2}` near it. Hence, in dimension $`d \ge 2`, on every open subset of the unit ball
+containing the origin,
 
-`u_α ∈ W^{1,d}_loc ↔ α < 1 - 1 / d`
+$`u_{\alpha} \in W^{1,d}_{\mathrm{loc}} \iff \alpha < 1 - 1 / d`
 
-(`TauCeti.memW1pLoc_neg_log_norm_rpow_iff`). For `α = (1 - 1 / d) / 2` the function `u_α` lies in
-`W^{1,d}_loc` but its square `u_α ^ 2 = u_(2α)` does not. Cut off near the origin, `u_α` gives an
-element of `W^{1,d}(E)` whose square, which still lies in `Lᵈ`, is not the value of any element of
-`W^{1,d}(E)` (`TauCeti.exists_w1p_not_exists_w1p_value_ae_eq_mul`). So `W^{1,d}(E)` is not closed
-under multiplication, and the product estimate `‖u v‖_{W^{1,p}} ≤ C ‖u‖_{W^{1,p}} ‖v‖_{W^{1,p}}`
-fails at `p = d`. In the plane, `d = 2`, this is the failure of the algebra property for
-`H¹ = W^{1,2}`, which holds for `H^s` only when `s > 1`; this is why Sobolev completions of spaces
-of connections and gauge transformations over a surface are taken in orders `s > 1`.
+({forward}`TauCeti.memW1pLoc_neg_log_norm_rpow_iff`). For $`\alpha = (1 - 1 / d) / 2` the function
+$`u_{\alpha}` lies in $`W^{1,d}_{\mathrm{loc}}` but its square $`u_{\alpha}^2 = u_{2\alpha}` does
+not. Cut off near the origin, $`u_{\alpha}` gives an element of $`W^{1,d}(E)` whose square, which
+still lies in $`L^d`, is not the value of any element of $`W^{1,d}(E)`
+({forward}`TauCeti.exists_w1p_not_exists_w1p_value_ae_eq_mul`). So $`W^{1,d}(E)` is not closed under
+multiplication, and the product estimate $`\|u v\|_{W^{1,p}} \le C \|u\|_{W^{1,p}} \|v\|_{W^{1,p}}`
+fails at $`p = d`. In the plane, $`d = 2`, this is the failure of the algebra property for
+$`H^1 = W^{1,2}`, which holds for $`H^s` only when $`s > 1`; this is why Sobolev completions of
+spaces of connections and gauge transformations over a surface are taken in orders $`s > 1`.
 
 ## Main results
 
-* `TauCeti.memW1pLoc_neg_log_norm_rpow`: for `d ≥ 2` and `α < 1 - 1 / d`, the function
-  `(-log ‖x‖) ^ α` is in `W^{1,p}_loc` of the unit ball for every `p ≤ d`.
-* `TauCeti.not_memW1pLoc_neg_log_norm_rpow`: for `α ≠ 0` and `α ≥ 1 - 1 / d` it is not in
-  `W^{1,d}_loc` of any open set containing the origin.
-* `TauCeti.memW1pLoc_neg_log_norm_rpow_iff`: the resulting characterization at the critical
+* {forward}`TauCeti.memW1pLoc_neg_log_norm_rpow`: for $`d \ge 2` and $`\alpha < 1 - 1 / d`, the
+  function $`(-\log \|x\|)^{\alpha}` is in $`W^{1,p}_{\mathrm{loc}}` of the unit ball for every
+  $`p \le d`.
+* {forward}`TauCeti.not_memW1pLoc_neg_log_norm_rpow`: for $`\alpha \ne 0` and
+  $`\alpha \ge 1 - 1 / d` it is not in $`W^{1,d}_{\mathrm{loc}}` of any open set containing the
+  origin.
+* {forward}`TauCeti.memW1pLoc_neg_log_norm_rpow_iff`: the resulting characterization at the critical
   exponent.
-* `TauCeti.exists_w1p_not_exists_w1p_value_ae_eq_mul`: for `d ≥ 2`, some `u ∈ W^{1,d}(E)` has a
-  square that is not in `W^{1,d}(E)`.
+* {forward}`TauCeti.exists_w1p_not_exists_w1p_value_ae_eq_mul`: for $`d \ge 2`, some
+  $`u \in W^{1,d}(E)` has a square that is not in $`W^{1,d}(E)`.
 
 ## References
 
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, second edition, Academic Press, 2003,
-  Theorem 4.39 (`W^{m,p}` is an algebra when `mp > n`).
-* L. C. Evans, *Partial Differential Equations*, second edition, §5.6.3 (unbounded functions of
-  `W^{1,n}` with a logarithmic singularity).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, second edition, Academic Press, 2003,
+  Theorem 4.39 ($`W^{m,p}` is an algebra when $`mp > n`).
+* L. C. Evans, _Partial Differential Equations_, second edition, §5.6.3 (unbounded functions of
+  $`W^{1,n}` with a logarithmic singularity).
 -/
 
 public section
@@ -79,7 +86,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {α : ℝ}
 
 /-! ### Pointwise bounds and derivatives -/
 
-/-- On `(0, R]` with `R < 1`, for `α ≤ 1`, `(-log t) ^ α ≤ ((-log R) ^ α + 3) t ^ (-1/2)`. -/
+/-- On $`(0, R]` with $`R < 1`, for $`\alpha \le 1`,
+$`(-\log t)^{\alpha} \le ((-\log R)^{\alpha} + 3) t^{-1/2}`. -/
 private theorem neg_log_rpow_le (hα : α ≤ 1) {R t : ℝ} (hR : R < 1) (ht : 0 < t) (htR : t ≤ R) :
     (-Real.log t) ^ α ≤ ((-Real.log R) ^ α + 3) * t ^ (-(1 / 2 : ℝ)) := by
   have hR0 : 0 < R := ht.trans_le htR
@@ -103,13 +111,13 @@ private theorem neg_log_rpow_le (hα : α ≤ 1) {R t : ℝ} (hR : R < 1) (ht : 
           simpa using Real.rpow_le_rpow_of_exponent_le h1.le hα]
     nlinarith
 
-/-- In dimension `d ≥ 2`, `1 / d ≤ 1 / 2`. -/
+/-- In dimension $`d \ge 2`, $`1 / d \le 1 / 2`. -/
 private theorem inv_finrank_le_half (hd : 2 ≤ finrank ℝ E) : (finrank ℝ E : ℝ)⁻¹ ≤ 1 / 2 := by
   have hd2 : (2 : ℝ) ≤ finrank ℝ E := by exact_mod_cast hd
   rw [inv_le_comm₀ (by linarith) (by norm_num)]
   linarith
 
-/-- On the punctured unit ball, `(-log ‖x‖) ^ α` is smooth. -/
+/-- On the punctured unit ball, $`(-\log \|x\|)^{\alpha}` is smooth. -/
 private theorem contDiffOn_neg_log_norm_rpow :
     ContDiffOn ℝ ∞ (fun x : E ↦ (-Real.log ‖x‖) ^ α) (ball (0 : E) 1 \ {0}) := by
   rintro x ⟨hx, hx0⟩
@@ -117,8 +125,8 @@ private theorem contDiffOn_neg_log_norm_rpow :
   have hL : 0 < -Real.log ‖x‖ := neg_pos.2 (Real.log_neg h0 (mem_ball_zero_iff.1 hx))
   exact (((contDiffAt_norm ℝ hx0).log h0.ne').neg.rpow_const_of_ne hL.ne').contDiffWithinAt
 
-/-- On the punctured unit ball, the classical derivative of `(-log ‖x‖) ^ α` has norm
-`|α| (-log ‖x‖) ^ (α - 1) / ‖x‖`. -/
+/-- On the punctured unit ball, the classical derivative of $`(-\log \|x\|)^{\alpha}` has norm
+$`|\alpha| (-\log \|x\|)^{\alpha - 1} / \|x\|`. -/
 private theorem norm_fderiv_neg_log_norm_rpow {x : E} (hx0 : x ≠ 0) (hx : ‖x‖ < 1) :
     ‖fderiv ℝ (fun y : E ↦ (-Real.log ‖y‖) ^ α) x‖ = |α| * (-Real.log ‖x‖) ^ (α - 1) / ‖x‖ := by
   have : Nontrivial E := ⟨⟨x, 0, hx0⟩⟩
@@ -138,8 +146,8 @@ variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Meas
 
 /-! ### Integrability -/
 
-/-- On a ball of radius `R < 1`, for `α ≤ 1`, `(-log ‖x‖) ^ α` is almost everywhere at most
-`((-log R) ^ α + 3) ‖x‖ ^ (-1/2)`. -/
+/-- On a ball of radius $`R < 1`, for $`\alpha \le 1`, $`(-\log \|x\|)^{\alpha}` is almost
+everywhere at most $`((-\log R)^{\alpha} + 3) \|x\|^{-1/2}`. -/
 private theorem ae_norm_neg_log_norm_rpow_le [Nontrivial E] (hα : α ≤ 1) {R : ℝ} (hR : R < 1) :
     ∀ᵐ x ∂μ.restrict (ball (0 : E) R),
       ‖(-Real.log ‖x‖) ^ α‖ ≤ ((-Real.log R) ^ α + 3) * ‖0 - x‖ ^ (-(1 / 2 : ℝ)) := by
@@ -150,7 +158,8 @@ private theorem ae_norm_neg_log_norm_rpow_le [Nontrivial E] (hα : α ≤ 1) {R 
     (neg_nonneg.2 (Real.log_nonpos h0.le (hxR.trans hR).le)) _)]
   exact neg_log_rpow_le hα hR h0 hxR.le
 
-/-- For `α ≤ 1`, `(-log ‖x‖) ^ α` is in `Lᵈ` of every ball of radius less than `1`. -/
+/-- For $`\alpha \le 1`, $`(-\log \|x\|)^{\alpha}` is in $`L^d` of every ball of radius less than
+$`1`. -/
 private theorem memLp_neg_log_norm_rpow [Nontrivial E] (hα : α ≤ 1) {R : ℝ} (hR : R < 1) :
     MemLp (fun x : E ↦ (-Real.log ‖x‖) ^ α) (finrank ℝ E) (μ.restrict (ball (0 : E) R)) := by
   have hd : (0 : ℝ) < finrank ℝ E := by exact_mod_cast finrank_pos
@@ -160,9 +169,9 @@ private theorem memLp_neg_log_norm_rpow [Nontrivial E] (hα : α ≤ 1) {R : ℝ
     ((measurable_norm.log.neg.pow_const α).aestronglyMeasurable)
     (ae_norm_neg_log_norm_rpow_le hα hR)
 
-/-- **The critical integrability of the gradient.** For `α ≠ 0` and `0 < r < 1`, the `d`-th power
-of the norm of the classical derivative of `(-log ‖x‖) ^ α` is integrable on `ball 0 r` exactly
-when `α < 1 - 1 / d`. -/
+/-- *The critical integrability of the gradient.* For $`\alpha \ne 0` and $`0 < r < 1`, the $`d`-th
+power of the norm of the classical derivative of $`(-\log \|x\|)^{\alpha}` is integrable on
+{lean}`ball 0 r` exactly when $`\alpha < 1 - 1 / d`. -/
 private theorem integrableOn_norm_fderiv_neg_log_norm_rpow_pow_iff [Nontrivial E] (hα0 : α ≠ 0)
     {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     IntegrableOn (fun x : E ↦ ‖fderiv ℝ (fun y : E ↦ (-Real.log ‖y‖) ^ α) x‖ ^ finrank ℝ E)
@@ -204,9 +213,10 @@ private theorem integrableOn_norm_fderiv_neg_log_norm_rpow_pow_iff [Nontrivial E
 
 /-! ### Membership in the local Sobolev class -/
 
-/-- **`(-log ‖x‖) ^ α` is in `W^{1,p}_loc` for `p ≤ d`.** In dimension `d ≥ 2`, for
-`α < 1 - 1 / d`, the function `(-log ‖x‖) ^ α = (log (1 / ‖x‖)) ^ α` lies in the local Sobolev
-class `W^{1,p}` of the unit ball for every `p ≤ d`; for `α > 0` it is unbounded at the origin. -/
+/-- *$`(-\log \|x\|)^{\alpha}` is in $`W^{1,p}_{\mathrm{loc}}` for $`p \le d`.* In dimension
+$`d \ge 2`, for $`\alpha < 1 - 1 / d`, the function
+$`(-\log \|x\|)^{\alpha} = (\log (1 / \|x\|))^{\alpha}` lies in the local Sobolev class $`W^{1,p}`
+of the unit ball for every $`p \le d`; for $`\alpha > 0` it is unbounded at the origin. -/
 theorem memW1pLoc_neg_log_norm_rpow (hd : 2 ≤ finrank ℝ E) (hα : α < 1 - (finrank ℝ E : ℝ)⁻¹)
     {p : ℝ≥0∞} (hp : p ≤ finrank ℝ E) :
     MemW1pLoc p ⟨ball (0 : E) 1, isOpen_ball⟩ (fun x : E ↦ (-Real.log ‖x‖) ^ α) μ := by
@@ -240,10 +250,10 @@ theorem memW1pLoc_neg_log_norm_rpow (hd : 2 ≤ finrank ℝ E) (hα : α < 1 - (
       one_half_pos (ae_norm_neg_log_norm_rpow_le hα1 (by norm_num))
   exact (memW1pLoc_iff.2 ⟨hu, _, hweak, hDu⟩).mono_exponent hp
 
-/-- **`(-log ‖x‖) ^ α` is not in `W^{1,d}_loc` for `α ≥ 1 - 1 / d`.** For `α ≠ 0` with
-`1 - 1 / d ≤ α`, the function `(-log ‖x‖) ^ α` is not in the local Sobolev class `W^{1,d}` of any
-open set containing the origin: its weak derivative would be its classical derivative off the
-origin, whose `d`-th power is not integrable near it. -/
+/-- *$`(-\log \|x\|)^{\alpha}` is not in $`W^{1,d}_{\mathrm{loc}}` for $`\alpha \ge 1 - 1 / d`.* For
+$`\alpha \ne 0` with $`1 - 1 / d \le \alpha`, the function $`(-\log \|x\|)^{\alpha}` is not in the
+local Sobolev class $`W^{1,d}` of any open set containing the origin: its weak derivative would be
+its classical derivative off the origin, whose $`d`-th power is not integrable near it. -/
 theorem not_memW1pLoc_neg_log_norm_rpow [Nontrivial E] {Ω : Opens E} (h0 : (0 : E) ∈ Ω)
     (hα0 : α ≠ 0) (hα : 1 - (finrank ℝ E : ℝ)⁻¹ ≤ α) :
     ¬ MemW1pLoc (finrank ℝ E) Ω (fun x : E ↦ (-Real.log ‖x‖) ^ α) μ := by
@@ -275,9 +285,9 @@ theorem not_memW1pLoc_neg_log_norm_rpow [Nontrivial E] {Ω : Opens E} (h0 : (0 :
     ae_restrict_of_ae ((ae_restrict_iff' W.isOpen.measurableSet).1 hae)] with x hx hx0 hDx
   rw [hDx ⟨hx, hx0⟩]
 
-/-- **The critical local Sobolev class of `(-log ‖x‖) ^ α`.** In dimension `d ≥ 2`, on an open
-subset of the unit ball containing the origin, `(-log ‖x‖) ^ α` lies in the local Sobolev class
-`W^{1,d}` exactly when `α < 1 - 1 / d`. -/
+/-- *The critical local Sobolev class of $`(-\log \|x\|)^{\alpha}`.* In dimension $`d \ge 2`, on an
+open subset of the unit ball containing the origin, $`(-\log \|x\|)^{\alpha}` lies in the local
+Sobolev class $`W^{1,d}` exactly when $`\alpha < 1 - 1 / d`. -/
 theorem memW1pLoc_neg_log_norm_rpow_iff (hd : 2 ≤ finrank ℝ E) {Ω : Opens E} (h0 : (0 : E) ∈ Ω)
     (hΩ : (Ω : Set E) ⊆ ball 0 1) :
     MemW1pLoc (finrank ℝ E) Ω (fun x : E ↦ (-Real.log ‖x‖) ^ α) μ ↔
@@ -289,14 +299,15 @@ theorem memW1pLoc_neg_log_norm_rpow_iff (hd : 2 ≤ finrank ℝ E) {Ω : Opens E
   · linarith [inv_finrank_le_half hd]
   · exact not_memW1pLoc_neg_log_norm_rpow h0 hα0 hα h
 
-/-! ### `W^{1,d}` is not closed under multiplication -/
+/-! ### $`W^{1,d}` is not closed under multiplication -/
 
-/-- **`W^{1,d}(E)` is not an algebra.** In dimension `d ≥ 2`, some `u ∈ W^{1,d}(E)` has a square
-`u ^ 2` that is not the value of any element of `W^{1,d}(E)`. One example is `u = χ u_α` for a
-bump function `χ` equal to `1` near the origin and `α = (1 - 1 / d) / 2`, with
-`u_α(x) = (-log ‖x‖) ^ α`: near the origin `u ^ 2` is `u_(2α)`, which is not in `W^{1,d}_loc`
-(`TauCeti.memW1pLoc_neg_log_norm_rpow_iff`). In the plane this is the failure of the algebra
-property of `H¹ = W^{1,2}`. -/
+/-- *$`W^{1,d}(E)` is not an algebra.* In dimension $`d \ge 2`, some $`u \in W^{1,d}(E)` has a
+square $`u^2` that is not the value of any element of $`W^{1,d}(E)`. One example is
+$`u = \chi u_{\alpha}` for a bump function $`\chi` equal to $`1` near the origin and
+$`\alpha = (1 - 1 / d) / 2`, with $`u_{\alpha}(x) = (-\log \|x\|)^{\alpha}`: near the origin $`u^2`
+is $`u_{2\alpha}`, which is not in $`W^{1,d}_{\mathrm{loc}}`
+({name}`TauCeti.memW1pLoc_neg_log_norm_rpow_iff`). In the plane this is the failure of the algebra
+property of $`H^1 = W^{1,2}`. -/
 theorem exists_w1p_not_exists_w1p_value_ae_eq_mul (hd : 2 ≤ finrank ℝ E)
     [Fact (1 ≤ (finrank ℝ E : ℝ≥0∞))] :
     ∃ u : W1p μ ⊤ (finrank ℝ E), ¬ ∃ w : W1p μ ⊤ (finrank ℝ E),

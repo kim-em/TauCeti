@@ -10,21 +10,25 @@ import Mathlib.Analysis.Calculus.ContDiff.Convolution
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import TauCeti.Analysis.Calculus.ContDiff.Periodization
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Density of test sections in `L²` of the cylinder
+# Density of test sections in $`L^2` of the cylinder
 
-The `L²` classes of the test sections of the cylinder, the `C²` sections of `ℝ × S¹` that vanish
-for `|s|` large (`TauCeti.CylinderSobolev.testSection`), form a subspace
-`TauCeti.CylinderSobolev.testSectionLp` of `L²(ℝ × [0, 1], W)`, and this subspace is dense
-(`TauCeti.CylinderSobolev.dense_testSectionLp`).
+The $`L^2` classes of the test sections of the cylinder, the $`C^2` sections of
+$`\mathbb{R} \times S^1` that vanish for $`|s|` large ({name}`TauCeti.CylinderSobolev.testSection`),
+form a subspace {forward}`TauCeti.CylinderSobolev.testSectionLp` of
+$`L^2(\mathbb{R} \times [0, 1], W)`, and this subspace is dense
+({forward}`TauCeti.CylinderSobolev.dense_testSectionLp`).
 
-An `L²` section is first approximated by a continuous compactly supported map on the plane, cut off
-to the open strip `ℝ × (0, 1)`. Its mollification by a smooth bump of radius at most `1` is smooth
-and supported in `ℝ × (-1, 2)`, and the periodization `Σₖ h(s, t + k)` of such a map `h`
-(`TauCeti.periodizeSnd`) is a test section. On the strip it differs from `h` only by the two
-translates `h(s, t ± 1)`, and these are as small in `L²` as the mollification error, since the
-cut-off map vanishes there.
+An $`L^2` section is first approximated by a continuous compactly supported map on the plane, cut
+off to the open strip $`\mathbb{R} \times (0, 1)`. Its mollification by a smooth bump of radius at
+most $`1` is smooth and supported in $`\mathbb{R} \times (-1, 2)`, and the periodization
+$`\Sigma_k h(s, t + k)` of such a map $`h` ({name}`TauCeti.periodizeSnd`) is a test section. On the
+strip it differs from $`h` only by the two translates $`h(s, t \pm 1)`, and these are as small in
+$`L^2` as the mollification error, since the cut-off map vanishes there.
 -/
 
 public section
@@ -41,9 +45,9 @@ open StripSobolev
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 variable (W) in
-/-- The `L²` classes of the test sections of the cylinder, as a subspace of
-`L²(ℝ × [0, 1], W)`: the classes of the `C²` maps of period one in `t` that vanish for `|s|`
-large. -/
+/-- The $`L^2` classes of the test sections of the cylinder, as a subspace of
+$`L^2(\mathbb{R} \times [0, 1], W)`: the classes of the $`C^2` maps of period one in $`t` that
+vanish for $`|s|` large. -/
 def testSectionLp : Submodule ℝ (Lp W 2 stripMeasure) where
   carrier := {η | ∃ ξ ∈ testSection W, η =ᵐ[stripMeasure] ξ}
   zero_mem' := ⟨0, (testSection W).zero_mem, Lp.coeFn_zero _ _ _⟩
@@ -54,21 +58,22 @@ def testSectionLp : Submodule ℝ (Lp W 2 stripMeasure) where
     rintro c η ⟨ξ, hξ, h⟩
     exact ⟨c • ξ, Submodule.smul_mem _ c hξ, (Lp.coeFn_smul c η).trans (h.const_smul c)⟩
 
-/-- Membership in the `L²` classes of test sections. -/
+/-- Membership in the $`L^2` classes of test sections. -/
 theorem mem_testSectionLp_iff {η : Lp W 2 stripMeasure} :
     η ∈ testSectionLp W ↔ ∃ ξ ∈ testSection W, η =ᵐ[stripMeasure] ξ :=
   Iff.rfl
 
-/-- The `L²` class of a test section lies in `testSectionLp`. -/
+/-- The $`L^2` class of a test section lies in {name}`testSectionLp`. -/
 theorem toLp_mem_testSectionLp {ξ : ℝ × ℝ → W} (hξ : ξ ∈ testSection W)
     (hm : MemLp ξ 2 stripMeasure) : hm.toLp ξ ∈ testSectionLp W :=
   ⟨ξ, hξ, hm.coeFn_toLp⟩
 
 omit [NormedSpace ℝ W] in
-/-- On the strip, the periodization of a map `h` supported in `ℝ × (-1, 2)` differs from a map `g`
-supported in `ℝ × (0, 1)` by at most three times the `L²` distance from `h` to `g` on the plane:
-the difference is `-(e(s, t + 1) + e(s, t) + e(s, t - 1))` for `e = h - g`, since `g` vanishes at
-`(s, t ± 1)` for `t ∈ [0, 1]`. -/
+/-- On the strip, the periodization of a map {lean}`h` supported in $`\mathbb{R} \times (-1, 2)`
+differs from a map {lean}`g` supported in $`\mathbb{R} \times (0, 1)` by at most three times the
+$`L^2` distance from {lean}`h` to {lean}`g` on the plane: the difference is
+$`-(e(s, t + 1) + e(s, t) + e(s, t - 1))` for $`e = h - g`, since {lean}`g` vanishes at
+$`(s, t \pm 1)` for $`t \in [0, 1]`. -/
 private theorem eLpNorm_sub_periodizeSnd_le {g h : ℝ × ℝ → W}
     (hg : ∀ z, g z ≠ 0 → z.2 ∈ Ioo (0 : ℝ) 1) (hh : ∀ z, h z ≠ 0 → z.2 ∈ Ioo (-1 : ℝ) 2)
     (he : AEStronglyMeasurable (h - g) volume) :
@@ -103,9 +108,9 @@ private theorem eLpNorm_sub_periodizeSnd_le {g h : ℝ × ℝ → W}
         add_le_add (add_le_add (htr _) (eLpNorm_mono_measure _ Measure.restrict_le_self)) (htr _)
     _ = 3 * eLpNorm e 2 volume := by ring
 
-/-- **Mollifying and periodizing.** An `L²` map on the plane supported in a box
-`[-n, n] × (0, 1)` is approximated in `L²` of the strip by test sections: for every `δ ≠ 0` some
-test section is within `3 δ` of it. -/
+/-- *Mollifying and periodizing.* An $`L^2` map on the plane supported in a box
+$`[-n, n] \times (0, 1)` is approximated in $`L^2` of the strip by test sections: for every
+$`\delta \ne 0` some test section is within $`3 \delta` of it. -/
 private theorem exists_mem_testSection_eLpNorm_sub_le [CompleteSpace W] {g : ℝ × ℝ → W}
     (hg : MemLp g 2 volume) {n : ℝ} (hgn : ∀ z, g z ≠ 0 → |z.1| ≤ n ∧ z.2 ∈ Ioo (0 : ℝ) 1)
     {δ : ℝ≥0∞} (hδ : δ ≠ 0) :
@@ -148,8 +153,9 @@ private theorem exists_mem_testSection_eLpNorm_sub_le [CompleteSpace W] {g : ℝ
       (hhc.continuous.aestronglyMeasurable.sub hg.aestronglyMeasurable)).trans
       (by gcongr)
 
-/-- **Test sections are dense in `L²` of the cylinder.** The `L²` classes of the `C²` maps of
-period one in `t` that vanish for `|s|` large are dense in `L²(ℝ × [0, 1], W)`. -/
+/-- *Test sections are dense in $`L^2` of the cylinder.* The $`L^2` classes of the $`C^2` maps of
+period one in {lean}`t` that vanish for $`|s|` large are dense in
+$`L^2(\mathbb{R} \times [0, 1], W)`. -/
 theorem dense_testSectionLp [CompleteSpace W] :
     Dense (testSectionLp W : Set (Lp W 2 stripMeasure)) := by
   refine Metric.dense_iff.2 fun η r hr ↦ ?_

@@ -9,23 +9,26 @@ public import TauCeti.Analysis.Sobolev.Local.Norm.ContDiff
 import TauCeti.Analysis.Calculus.ContDiff.Integrable
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Leibniz bound for `Cᵏ` products
+# The Leibniz bound for $`C^k` products
 
-Let `V ⊆ U` be open planar sets, let `a` and `f` be `Cᵏ` on `U`, and let `B` be a continuous
-bilinear map. If the derivatives of `a` of order at most `k` are bounded by `c` on `V`, and those of
-the product `B (a y) (f y)` vanish on `U \ V`, then
-`‖B a f‖_{W^{k,p}(U)} ≤ C ‖f‖_{W^{k,p}(V)}`, with `C` depending on `k`, `‖B‖` and `c`
-(`TauCeti.eLpNormWkp_bilin_le`). With `V = U` it bounds multiplication by a coefficient with
-bounded derivatives; with a cutoff `a` that vanishes near `U \ V` it localizes the norm of `a f` on
-`U` to that of `f` on `V`.
+Let $`V \subseteq U` be open planar sets, let $`a` and $`f` be $`C^k` on $`U`, and let $`B` be a
+continuous bilinear map. If the derivatives of $`a` of order at most $`k` are bounded by $`c` on
+$`V`, and those of the product $`B(a(y), f(y))` vanish on $`U \setminus V`, then
+$`\|B a f\|_{W^{k,p}(U)} \le C \|f\|_{W^{k,p}(V)}`, with $`C` depending on $`k`, $`\|B\|` and $`c`
+({forward}`TauCeti.eLpNormWkp_bilin_le`). With $`V = U` it bounds multiplication by a coefficient
+with bounded derivatives; with a cutoff $`a` that vanishes near $`U \setminus V` it localizes the
+norm of $`a f` on $`U` to that of $`f` on $`V`.
 
 ## Main results
 
-* `TauCeti.eLpNormWkp_bilin_le`: the Leibniz bound.
-* `TauCeti.eLpNormWkp_clm_apply_le`: the bound for a field of continuous linear maps applied to a
-  function.
+* {forward}`TauCeti.eLpNormWkp_bilin_le`: the Leibniz bound.
+* {forward}`TauCeti.eLpNormWkp_clm_apply_le`: the bound for a field of continuous linear maps
+  applied to a function.
 -/
 
 public section
@@ -41,11 +44,12 @@ variable {p : ℝ≥0∞} {G₁ G₂ G₃ : Type*} [NormedAddCommGroup G₁] [No
   [NormedAddCommGroup G₂] [NormedSpace ℝ G₂] [CompleteSpace G₂] [NormedAddCommGroup G₃]
   [NormedSpace ℝ G₃] [CompleteSpace G₃]
 
-/-- **The Leibniz bound for the `W^{k,p}` norm.** Let `V ⊆ U` be open, let `a` and `f` be `Cᵏ` on
-`U`, and let `B` be a continuous bilinear map. If the derivatives of `a` of order at most `k` are
-bounded by `c` on `V`, and those of `y ↦ B (a y) (f y)` vanish on `U \ V`, then the `W^{k,p}(U)`
-norm of `y ↦ B (a y) (f y)` is at most `(k + 1) 2ᵏ ‖B‖ c` times the `W^{k,p}(V)`
-norm of `f`. -/
+/-- *The Leibniz bound for the $`W^{k,p}` norm.* Let $`V \subseteq U` be open, let {lean}`a` and
+{lean}`f` be $`C^k` on {lean}`U`, and let {lean}`B` be a continuous bilinear map. If the derivatives
+of {lean}`a` of order at most {lean}`k` are bounded by {lean}`c` on {lean}`V`, and those of
+{lean}`fun y ↦ B (a y) (f y)` vanish on {lean}`U \ V`, then the $`W^{k,p}(U)` norm of
+{lean}`fun y ↦ B (a y) (f y)` is at most $`(k + 1) 2^k \|B\| c` times the $`W^{k,p}(V)` norm of
+{lean}`f`. -/
 theorem eLpNormWkp_bilin_le (hp : 1 ≤ p) (B : G₁ →L[ℝ] G₂ →L[ℝ] G₃) {U V : Set ℂ}
     (hU : IsOpen U) (hV : IsOpen V) (hVU : V ⊆ U) {k : ℕ} {a : ℂ → G₁} {f : ℂ → G₂}
     (ha : ContDiffOn ℝ k a U) (hf : ContDiffOn ℝ k f U) {c : ℝ≥0}
@@ -103,8 +107,9 @@ theorem eLpNormWkp_bilin_le (hp : 1 ≤ p) (B : G₁ →L[ℝ] G₂ →L[ℝ] G�
         push_cast
         ring
 
-/-- **The Leibniz bound for a field of continuous linear maps applied to a function.** The bound
-`TauCeti.eLpNormWkp_bilin_le` for the evaluation `(L, v) ↦ L v`, with constant `(k + 1) 2ᵏ c`. -/
+/-- *The Leibniz bound for a field of continuous linear maps applied to a function.* The bound
+{name}`TauCeti.eLpNormWkp_bilin_le` for the evaluation $`(L, v) \mapsto L v`, with constant
+$`(k + 1) 2^k c`. -/
 theorem eLpNormWkp_clm_apply_le (hp : 1 ≤ p) {U V : Set ℂ} (hU : IsOpen U) (hV : IsOpen V)
     (hVU : V ⊆ U) {k : ℕ} {a : ℂ → G₂ →L[ℝ] G₃} {f : ℂ → G₂} (ha : ContDiffOn ℝ k a U)
     (hf : ContDiffOn ℝ k f U) {c : ℝ≥0} (hc : ∀ x ∈ V, ∀ l ≤ k, ‖iteratedFDeriv ℝ l a x‖ ≤ c)

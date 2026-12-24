@@ -11,48 +11,54 @@ import TauCeti.Analysis.Fredholm.SmallPerturbation
 import TauCeti.Analysis.Normed.Operator.Restrict
 import TauCeti.Analysis.Sobolev.Strip.Stabilizer
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing cylinder operators uniformly in the pieces and over parameter families
 
-Let `D₁` and `D₂` be first-order operators on the cylinder `ℝ × S¹`, with essentially bounded
-coefficient fields `M₁` and `M₂` whose ends match, and let `D_R` be the operator of the glued
-coefficient field `M_R = gluedCoeff M₁ M₂ R` (neck length `2 R`). The linear gluing theorems for a
-single pair of pieces give, for long necks, uniformly bounded right inverses of the stabilized glued
-operators and the additivity `ind D_R = ind D₁ + ind D₂`. This file shows that these conclusions
-hold uniformly when the pieces vary, first under small perturbations of the coefficient fields and
-then along continuous families over a compact parameter space.
+Let $`D_1` and $`D_2` be first-order operators on the cylinder $`\mathbb{R} \times S^1`, with
+essentially bounded coefficient fields $`M_1` and $`M_2` whose ends match, and let $`D_R` be the
+operator of the glued coefficient field $`M_R = \operatorname{gluedCoeff}(M_1, M_2, R)` (neck length
+$`2 R`). The linear gluing theorems for a single pair of pieces give, for long necks, uniformly
+bounded right inverses of the stabilized glued operators and the additivity
+$`\operatorname{ind}(D_R) = \operatorname{ind}(D_1) + \operatorname{ind}(D_2)`. This file shows that
+these conclusions hold uniformly when the pieces vary, first under small perturbations of the
+coefficient fields and then along continuous families over a compact parameter space.
 
-**Perturbing the pieces.** Gluing is uniformly Lipschitz in the pieces: if `M₁'` and `M₂'` are
-almost everywhere within `δ` of `M₁` and `M₂`, then the glued operators differ by at most `δ` in
-operator norm, for every neck length
-(`TauCeti.CylinderSobolev.norm_jetOperator_uncurry_gluedCoeff_sub_le`). The perturbed fields need
-not have matching ends. Hence the stabilizers and the neck length chosen for `(M₁, M₂)` serve every
-pair within `δ`, with `δ (‖Q₁‖ + ‖Q₂‖) ≤ 1 / 8` for right inverses `Qᵢ` of the stabilized pieces:
-the stabilized perturbed pieces and glued operators keep bounded right inverses, of norms at most
-`2 ‖Qᵢ‖` and `8 (‖Q₁‖ + ‖Q₂‖)`
-(`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le`).
-Similarly, there is `ε > 0` such that for every pair within `ε` of `(M₁, M₂)`, the perturbed pieces
-are Fredholm of the same indices, and for long necks every operator within `ε` of the perturbed
-glued operator is Fredholm of index `ind D₁ + ind D₂`; see
-`exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le`.
+*Perturbing the pieces.* Gluing is uniformly Lipschitz in the pieces: if $`M_1'` and $`M_2'` are
+almost everywhere within $`\delta` of $`M_1` and $`M_2`, then the glued operators differ by at most
+$`\delta` in operator norm, for every neck length
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.Glued.Basic")}`TauCeti.CylinderSobolev.norm_jetOperator_uncurry_gluedCoeff_sub_le`).
+The perturbed fields need not have matching ends. Hence the stabilizers and the neck length chosen
+for $`(M_1, M_2)` serve every pair within $`\delta`, with $`\delta (\|Q_1\| + \|Q_2\|) \le 1 / 8`
+for right inverses $`Q_i` of the stabilized pieces: the stabilized perturbed pieces and glued
+operators keep bounded right inverses, of norms at most $`2 \|Q_i\|` and $`8 (\|Q_1\| + \|Q_2\|)`
+({forward (full := TauCeti.CylinderSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le)}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le`).
+Similarly, there is $`\varepsilon > 0` such that for every pair within $`\varepsilon` of
+$`(M_1, M_2)`, the perturbed pieces are Fredholm of the same indices, and for long necks every
+operator within $`\varepsilon` of the perturbed glued operator is Fredholm of index
+$`\operatorname{ind}(D_1) + \operatorname{ind}(D_2)`; see
+{forward (full := TauCeti.CylinderSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le)}`exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le`.
 
-**Parameter families.** Let the coefficient fields `M₁ x` and `M₂ x` depend continuously in `L^∞` on
-a parameter `x`.
+*Parameter families.* Let the coefficient fields $`M_1 x` and $`M_2 x` depend continuously in
+$`L^{\infty}` on a parameter $`x`.
 
-* Near each parameter `x₀` at which the pieces are Fredholm, fixed finite-dimensional stabilizers
+* Near each parameter $`x_0` at which the pieces are Fredholm, fixed finite-dimensional stabilizers
   made of smooth sections supported in a common compact piece of the cylinder make the stabilized
-  pieces and glued operators onto, with right inverses bounded by one constant, for every
-  parameter near `x₀` and every neck beyond one length
-  (`exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`).
-  The kernels and cokernels of the pieces may jump in dimension near `x₀`; the stabilizers chosen at
-  `x₀` still make the stabilized operators onto. A compact parameter space is covered by finitely
-  many such neighbourhoods.
-* Over a compact set `K` of parameters at which the pieces are Fredholm and the ends match, there
-  are a single radius `ε > 0` and a single neck length `R₀` such that for every parameter in `K`
-  and every `R ≥ R₀`, every operator within `ε` of the glued operator is Fredholm, of index
-  `ind D₁ + ind D₂` at that parameter; see
-  `exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact`.
+  pieces and glued operators onto, with right inverses bounded by one constant, for every parameter
+  near $`x_0` and every neck beyond one length
+  ({forward (full := TauCeti.CylinderSobolev.exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff)}`exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`).
+  The kernels and cokernels of the pieces may jump in dimension near $`x_0`; the stabilizers chosen
+  at $`x_0` still make the stabilized operators onto. A compact parameter space is covered by
+  finitely many such neighbourhoods.
+* Over a compact set $`K` of parameters at which the pieces are Fredholm and the ends match, there
+  are a single radius $`\varepsilon > 0` and a single neck length $`R_0` such that for every
+  parameter in $`K` and every $`R \ge R_0`, every operator within $`\varepsilon` of the glued
+  operator is Fredholm, of index $`\operatorname{ind}(D_1) + \operatorname{ind}(D_2)` at that
+  parameter; see
+  {forward (full := TauCeti.CylinderSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact)}`exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact`.
 
 These are the uniform family statements of linear gluing, in which constants and neck lengths do not
 depend on the parameter; they are the linear input for gluing parametrized families of Floer
@@ -60,18 +66,18 @@ trajectories.
 
 ## Main results
 
-* `exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le`:
+* {forward (full := TauCeti.CylinderSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le)}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le`:
   stabilized gluing with one neck length and one bound for all nearby pieces.
-* `exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le`:
+* {forward (full := TauCeti.CylinderSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le)}`exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le`:
   index additivity with one neck length and one radius for all nearby pieces.
-* `exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`:
+* {forward (full := TauCeti.CylinderSobolev.exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff)}`exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`:
   locally fixed stabilizers for a family of pieces, with uniform bounds.
-* `exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact`:
+* {forward (full := TauCeti.CylinderSobolev.exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact)}`exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact`:
   index additivity with one neck length over a compact family.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 10
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 10
   (gluing, with constants uniform over compact sets of parameters) and Section 3.1 (stabilizing a
   Fredholm operator by a finite-dimensional space complementing its range).
 -/
@@ -93,15 +99,17 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-! ### Perturbing the pieces -/
 
 variable [CompleteSpace W] in
-/-- **Stabilized gluing, uniformly for nearby pieces.** Under the hypotheses of
-`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`, with
-right inverses `Q₁` and `Q₂` of the stabilized pieces, one neck length `R₀` serves every pair of
-measurable coefficient fields `M₁'` and `M₂'` almost everywhere within `δ` of `M₁` and `M₂`, where
-`δ (‖Q₁‖ + ‖Q₂‖) ≤ 1 / 8`, with the same stabilizers `ι₁` and `ι₂`: the stabilized operators
-`(ξ, σ) ↦ Dᵢ' ξ + ιᵢ σ` of the perturbed pieces have bounded linear right inverses of norm at most
-`2 ‖Qᵢ‖`, and for every `R ≥ R₀` the stabilized operator `(ξ, σ₁, σ₂) ↦ D_R' ξ + j_R (σ₁, σ₂)` of
-the glued field of `M₁'` and `M₂'` has a bounded linear right inverse of norm at most
-`8 (‖Q₁‖ + ‖Q₂‖)`. The perturbed fields need not have matching ends. -/
+/-- *Stabilized gluing, uniformly for nearby pieces.* Under the hypotheses of
+{name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`,
+with right inverses {lean}`Q₁` and {lean}`Q₂` of the stabilized pieces, one neck length $`R_0`
+serves every pair of measurable coefficient fields $`M_1'` and $`M_2'` almost everywhere within
+$`\delta` of {lean}`M₁` and {lean}`M₂`, where $`\delta (\|Q_1\| + \|Q_2\|) \le 1 / 8`, with the same
+stabilizers {lean}`ι₁` and {lean}`ι₂`: the stabilized operators
+$`(\xi, \sigma) \mapsto D_i' \xi + \iota_i \sigma` of the perturbed pieces have bounded linear right
+inverses of norm at most $`2 \|Q_i\|`, and for every $`R \ge R_0` the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_R' \xi + j_R (\sigma_1, \sigma_2)` of the glued field of
+$`M_1'` and $`M_2'` has a bounded linear right inverse of norm at most $`8 (\|Q_1\| + \|Q_2\|)`. The
+perturbed fields need not have matching ends. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae_norm_sub_le
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W} {M : ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -157,14 +165,15 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_ae
   exact ⟨Q', hQ', hQ'n.trans (by linarith)⟩
 
 variable [CompleteSpace V] [CompleteSpace W] in
-/-- **Index additivity under gluing, uniformly for nearby pieces.** Under the hypotheses of
-`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`, there
-are `ε > 0` and a neck length `R₀` with the following property, for every pair of measurable
-coefficient fields `M₁'` and `M₂'` almost everywhere within `ε` of `M₁` and `M₂`: the operators
-`D₁'` and `D₂'` of `M₁'` and `M₂'` from `W^{1,2}` to `L²` are Fredholm, of the same indices as `D₁`
-and `D₂`, and for every `R ≥ R₀`, every operator `P` within `ε` in operator norm of the operator
-`D_R'` of the glued field of `M₁'` and `M₂'` is Fredholm, of index `ind D₁ + ind D₂`. The perturbed
-fields need not have matching ends. -/
+/-- *Index additivity under gluing, uniformly for nearby pieces.* Under the hypotheses of
+{name}`TauCeti.StripSobolev.exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq`, there
+are $`\varepsilon > 0` and a neck length $`R_0` with the following property, for every pair of
+measurable coefficient fields $`M_1'` and $`M_2'` almost everywhere within $`\varepsilon` of
+{lean}`M₁` and {lean}`M₂`: the operators $`D_1'` and $`D_2'` of $`M_1'` and $`M_2'` from $`W^{1,2}`
+to $`L^2` are Fredholm, of the same indices as $`D_1` and $`D_2`, and for every $`R \ge R_0`, every
+operator $`P` within $`\varepsilon` in operator norm of the operator $`D_R'` of the glued field of
+$`M_1'` and $`M_2'` is Fredholm, of index $`\operatorname{ind}(D_1) + \operatorname{ind}(D_2)`. The
+perturbed fields need not have matching ends. -/
 theorem
     exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_ae_norm_sub_le
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W}
@@ -225,16 +234,18 @@ theorem
 /-! ### Parameter families -/
 
 variable [CompleteSpace W] in
-/-- **Locally fixed stabilizers for families of pieces.** Let `M₁ x` and `M₂ x` be measurable
-coefficient fields depending on a parameter `x`, tending in `L^∞` along a filter `l` to `M₁ x₀`
-and `M₂ x₀`, where `M₁ x₀` and `M₂ x₀` are essentially bounded with matching ends and give
-Fredholm operators `W^{1,2} → L²`. There are finite-dimensional stabilizers `S₁` and `S₂` made of
-smooth sections supported in a common compact piece `[-T, T] × (0, 1)` of the cylinder, a constant
-`C` and a neck length `R₀` such that for every parameter `x` eventually along `l`, the stabilized
-pieces `(ξ, σ) ↦ Dᵢ(x) ξ + σ` on `W^{1,2} × Sᵢ` and, for every `R ≥ R₀`, the stabilized glued
-operators `(ξ, σ₁, σ₂) ↦ D_R(x) ξ + j_R (σ₁, σ₂)` have bounded linear right inverses of norm at
-most `C`. The stabilizers do not depend on `x` even where the kernels and cokernels of the pieces
-change dimension. -/
+/-- *Locally fixed stabilizers for families of pieces.* Let $`M_1 x` and $`M_2 x` be measurable
+coefficient fields depending on a parameter $`x`, tending in $`L^{\infty}` along a filter {lean}`l`
+to {lean}`M₁ x₀` and {lean}`M₂ x₀`, where {lean}`M₁ x₀` and {lean}`M₂ x₀` are essentially bounded
+with matching ends and give Fredholm operators $`W^{1,2} \to L^2`. There are finite-dimensional
+stabilizers $`S_1` and $`S_2` made of smooth sections supported in a common compact piece
+$`[-T, T] \times (0, 1)` of the cylinder, a constant $`C` and a neck length $`R_0` such that for
+every parameter $`x` eventually along {lean}`l`, the stabilized pieces
+$`(\xi, \sigma) \mapsto D_i(x) \xi + \sigma` on $`W^{1,2} \times S_i` and, for every $`R \ge R_0`,
+the stabilized glued operators
+$`(\xi, \sigma_1, \sigma_2) \mapsto D_R(x) \xi + j_R (\sigma_1, \sigma_2)` have bounded linear right
+inverses of norm at most $`C`. The stabilizers do not depend on $`x` even where the kernels and
+cokernels of the pieces change dimension. -/
 theorem exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff
     {X : Type*} {l : Filter X} {x₀ : X} {M₁ M₂ : X → ℝ × ℝ → V × V × V →L[ℝ] W}
     {M : ℝ → V × V × V →L[ℝ] W} (hM₁ : MemLp (M₁ x₀) ∞ stripMeasure)
@@ -288,14 +299,15 @@ theorem exists_eventually_forall_ge_exists_rightInverse_coprod_jetOperator_glued
   · linarith [norm_nonneg Q₁]
 
 variable [CompleteSpace V] [CompleteSpace W] in
-/-- **Index additivity under gluing, uniformly over a compact family.** Let `M₁ x` and `M₂ x` be
-coefficient fields depending on a parameter `x` of a topological space, continuously in `L^∞` on a
-compact set `K`. Suppose that for every `x ∈ K` they are essentially bounded, their ends match,
-`M₁ x (s, t) → M x t` as `s → +∞` and `M₂ x (s, t) → M x t` as `s → -∞`, and their operators
-`D₁(x)` and `D₂(x)` from `W^{1,2}` to `L²` are Fredholm. Then there are a single radius `ε > 0` and
-a single neck length `R₀` such that for every `x ∈ K` and every `R ≥ R₀`, every operator within
-`ε` in operator norm of the glued operator `D_R(x)` is Fredholm, of index
-`ind D₁(x) + ind D₂(x)`. -/
+/-- *Index additivity under gluing, uniformly over a compact family.* Let $`M_1 x` and $`M_2 x` be
+coefficient fields depending on a parameter $`x` of a topological space, continuously in
+$`L^{\infty}` on a compact set {lean}`K`. Suppose that for every $`x \in K` they are essentially
+bounded, their ends match, $`M_1 x (s, t) \to M x t` as $`s \to +\infty` and
+$`M_2 x (s, t) \to M x t` as $`s \to -\infty`, and their operators $`D_1(x)` and $`D_2(x)` from
+$`W^{1,2}` to $`L^2` are Fredholm. Then there are a single radius $`\varepsilon > 0` and a single
+neck length $`R_0` such that for every $`x \in K` and every $`R \ge R_0`, every operator within
+$`\varepsilon` in operator norm of the glued operator $`D_R(x)` is Fredholm, of index
+$`\operatorname{ind}(D_1(x)) + \operatorname{ind}(D_2(x))`. -/
 theorem
     exists_pos_exists_forall_ge_isFredholm_and_index_jetOperator_gluedCoeff_eq_of_isCompact
     {X : Type*} [TopologicalSpace X] {K : Set X} {M₁ M₂ : X → ℝ × ℝ → V × V × V →L[ℝ] W}

@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Simplex
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Intrinsic
 public import TauCeti.MeasureTheory.Function.Lp.Restriction
 
+set_option doc.verso true
+
 /-!
 # Sobolev traces on simplex facets
 
@@ -20,8 +22,8 @@ function on the boundary.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Theorem 1.5.1.3.
-* S. C. Brenner and L. R. Scott, *The Mathematical Theory of Finite Element Methods*,
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Theorem 1.5.1.3.
+* S. C. Brenner and L. R. Scott, _The Mathematical Theory of Finite Element Methods_,
   3rd ed., Springer, 2008, §4.8.
 -/
 

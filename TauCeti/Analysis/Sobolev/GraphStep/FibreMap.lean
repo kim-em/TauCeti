@@ -10,40 +10,44 @@ public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.Normed.Module.Multilinear.Curry
 import TauCeti.Analysis.Sobolev.GraphStep.Map
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of fibres acting on Banach-valued Sobolev spaces
 
-A continuous linear map `L : X →L[ℝ] Y` of real Banach spaces commutes with weak derivatives, so
-applying it pointwise sends `W^{k,p}(Ω; X)` to `W^{k,p}(Ω; Y)` (`TauCeti.MemWkp.clm_comp`). This
-file lifts that observation to the graphs `TauCeti.sobolevGraph`, which realize these spaces as
-Banach spaces.
+A continuous linear map $`L` from $`X` to $`Y` of real Banach spaces commutes with weak derivatives,
+so applying it pointwise sends $`W^{k,p}(\Omega; X)` to $`W^{k,p}(\Omega; Y)`
+({name}`TauCeti.MemWkp.clm_comp`). This file lifts that observation to the graphs
+{name}`TauCeti.sobolevGraph`, which realize these spaces as Banach spaces.
 
-* `TauCeti.sobolevGraphMapL μ Ω p L k` is the continuous linear map between the graphs of order `k`
-  that applies `L` to the function and to its highest weak derivative. It is determined by its
-  effect on the underlying function (`TauCeti.sobolevGraph_value_sobolevGraphMapL`), and it is
-  functorial and linear in `L`.
-* `TauCeti.sobolevGraphMapEquiv μ Ω p e k` is the induced isomorphism for an isomorphism `e` of
-  fibres.
-* `TauCeti.sobolevGraphProdEquiv μ Ω p k` identifies the graph with fibre `X × Y` with the
-  product of the graphs with fibres `X` and `Y`, by taking components.
-* `TauCeti.sobolevGraphEquivRealProd μ Ω p k` identifies the graph of complex-valued functions with
-  the product of two copies of the graph of real-valued functions, by taking real and imaginary
-  parts. Its inverse sends `(a, b)` to `a + i b`.
+* {forward}`TauCeti.sobolevGraphMapL` (with arguments μ, Ω, p, L, k) is the continuous linear map
+  between the graphs of order $`k` that applies $`L` to the function and to its highest weak
+  derivative. It is determined by its effect on the underlying function
+  ({forward}`TauCeti.sobolevGraph_value_sobolevGraphMapL`), and it is functorial and linear in $`L`.
+* {forward}`TauCeti.sobolevGraphMapEquiv` (with arguments μ, Ω, p, e, k) is the induced isomorphism
+  for an isomorphism $`e` of fibres.
+* {forward}`TauCeti.sobolevGraphProdEquiv` (with arguments μ, Ω, p, k) identifies the graph with
+  fibre $`X \times Y` with the product of the graphs with fibres $`X` and $`Y`, by taking
+  components.
+* {forward}`TauCeti.sobolevGraphEquivRealProd` (with arguments μ, Ω, p, k) identifies the graph of
+  complex-valued functions with the product of two copies of the graph of real-valued functions, by
+  taking real and imaginary parts. Its inverse sends $`(a, b)` to $`a + i b`.
 
-Thus a Banach-valued function has weak derivatives in `Lᵖ` up to order `k` exactly when its
+Thus a Banach-valued function has weak derivatives in $`L^p` up to order $`k` exactly when its
 components have, and complex-valued Sobolev spaces reduce to real-valued ones. At the level of
-functions the corresponding statements are `TauCeti.memWkp_prod_iff` and
-`TauCeti.memWkp_re_im_iff`.
+functions the corresponding statements are {name}`TauCeti.memWkp_prod_iff` and
+{name}`TauCeti.memWkp_re_im_iff`.
 
 ## Implementation notes
 
-The map of order `k` is obtained from an induction on `k` that applies `TauCeti.WeakDerivStep.mapL`
-at each stage, with `L` acting on the highest field of `k`-linear maps by postcomposition. Its
-existence is proved first and the map is then chosen; the characteristic lemmas are those of that
-inductive construction. Since an element of the graph is determined by its value
-(`TauCeti.sobolevGraph_value_injective`), the identities between these maps are proved by comparing
-values.
+The map of order $`k` is obtained from an induction on $`k` that applies
+{name}`TauCeti.WeakDerivStep.mapL` at each stage, with $`L` acting on the highest field of
+$`k`-linear maps by postcomposition. Its existence is proved first and the map is then chosen; the
+characteristic lemmas are those of that inductive construction. Since an element of the graph is
+determined by its value ({name}`TauCeti.sobolevGraph_value_injective`), the identities between these
+maps are proved by comparing values.
 -/
 
 public section
@@ -64,8 +68,8 @@ variable [MeasurableSpace E] [OpensMeasurableSpace E] [FiniteDimensional ℝ E]
   (μ : Measure E) [IsFiniteMeasureOnCompacts μ] (Ω : Opens E) (p : ℝ≥0∞) [Fact (1 ≤ p)]
   [CompleteSpace X] [CompleteSpace Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]
 
-/-- At every order there is a continuous linear map of graphs that applies `L` to the value and,
-by postcomposition, to the highest field. -/
+/-- At every order there is a continuous linear map of graphs that applies {lean}`L` to the value
+and, by postcomposition, to the highest field. -/
 private theorem exists_sobolevGraphMapL (L : X →L[ℝ] Y) (k : ℕ) :
     ∃ Φ : (sobolevGraph μ Ω p X k).Carrier →L[ℝ] (sobolevGraph μ Ω p Y k).Carrier,
       (sobolevGraph μ Ω p Y k).value.comp Φ =
@@ -92,17 +96,18 @@ private theorem exists_sobolevGraphMapL (L : X →L[ℝ] Y) (k : ℕ) :
         WeakDerivStep.weakFDeriv_mapL, ContinuousLinearMap.compLpL_compLpL,
         L.continuousMultilinearCurryLeftEquiv_symm_comp_compL]
 
-/-- **The map of Sobolev graphs induced by a map of fibres.** For `L : X →L[ℝ] Y`, the continuous
-linear map from the graph of `W^{k,p}(Ω; X)` to that of `W^{k,p}(Ω; Y)` that applies `L` pointwise
-to the function (`TauCeti.sobolevGraph_value_sobolevGraphMapL`) and to its highest weak derivative
-(`TauCeti.sobolevGraph_highest_sobolevGraphMapL`). -/
+/-- *The map of Sobolev graphs induced by a map of fibres.* For {lean}`L : X →L[ℝ] Y`, the
+continuous linear map from the graph of $`W^{k,p}(\Omega; X)` to that of $`W^{k,p}(\Omega; Y)` that
+applies {lean}`L` pointwise to the function ({forward}`TauCeti.sobolevGraph_value_sobolevGraphMapL`)
+and to its highest weak derivative ({forward}`TauCeti.sobolevGraph_highest_sobolevGraphMapL`). -/
 def sobolevGraphMapL (L : X →L[ℝ] Y) (k : ℕ) :
     (sobolevGraph μ Ω p X k).Carrier →L[ℝ] (sobolevGraph μ Ω p Y k).Carrier :=
   (exists_sobolevGraphMapL μ Ω p L k).choose
 
 variable {μ Ω p}
 
-/-- The value of `sobolevGraphMapL μ Ω p L k u` is `L` applied to the value of `u`. -/
+/-- The value of {lean}`sobolevGraphMapL μ Ω p L k u` is {lean}`L` applied to the value of
+{lean}`u`. -/
 @[simp]
 theorem sobolevGraph_value_sobolevGraphMapL (L : X →L[ℝ] Y) {k : ℕ}
     (u : (sobolevGraph μ Ω p X k).Carrier) :
@@ -110,7 +115,8 @@ theorem sobolevGraph_value_sobolevGraphMapL (L : X →L[ℝ] Y) {k : ℕ}
       L.compLpL p (μ.restrict Ω) ((sobolevGraph μ Ω p X k).value u) :=
   DFunLike.congr_fun (exists_sobolevGraphMapL μ Ω p L k).choose_spec.1 u
 
-/-- The highest field of `sobolevGraphMapL μ Ω p L k u` is that of `u` postcomposed with `L`. -/
+/-- The highest field of {lean}`sobolevGraphMapL μ Ω p L k u` is that of {lean}`u` postcomposed with
+{lean}`L`. -/
 @[simp]
 theorem sobolevGraph_highest_sobolevGraphMapL (L : X →L[ℝ] Y) {k : ℕ}
     (u : (sobolevGraph μ Ω p X k).Carrier) :
@@ -135,7 +141,8 @@ theorem sobolevGraphMapL_comp (L : Y →L[ℝ] Z) (M : X →L[ℝ] Y) (k : ℕ) 
   ext1 u
   exact sobolevGraph_value_injective k (by simp)
 
-/-- The map induced by `L` followed by the map induced by `M` is the map induced by `L ∘ M`. -/
+/-- The map induced by {lean}`L` followed by the map induced by {lean}`M` is the map induced by
+$`L \circ M`. -/
 @[simp]
 theorem sobolevGraphMapL_apply_sobolevGraphMapL (L : Y →L[ℝ] Z) (M : X →L[ℝ] Y) {k : ℕ}
     (u : (sobolevGraph μ Ω p X k).Carrier) :
@@ -165,9 +172,9 @@ theorem sobolevGraphMapL_smul (c : ℝ) (L : X →L[ℝ] Y) (k : ℕ) :
 /-! ### Isomorphisms of fibres -/
 
 variable (μ Ω p) in
-/-- **The isomorphism of Sobolev graphs induced by an isomorphism of fibres.** For
-`e : X ≃L[ℝ] Y`, the graphs of `W^{k,p}(Ω; X)` and `W^{k,p}(Ω; Y)` are isomorphic by applying `e`
-pointwise. -/
+/-- *The isomorphism of Sobolev graphs induced by an isomorphism of fibres.* For
+{lean}`e : X ≃L[ℝ] Y`, the graphs of $`W^{k,p}(\Omega; X)` and $`W^{k,p}(\Omega; Y)` are isomorphic
+by applying {lean}`e` pointwise. -/
 def sobolevGraphMapEquiv (e : X ≃L[ℝ] Y) (k : ℕ) :
     (sobolevGraph μ Ω p X k).Carrier ≃L[ℝ] (sobolevGraph μ Ω p Y k).Carrier :=
   ContinuousLinearEquiv.ofContinuousLinearMap (sobolevGraphMapL μ Ω p (e : X →L[ℝ] Y) k)
@@ -175,13 +182,13 @@ def sobolevGraphMapEquiv (e : X ≃L[ℝ] Y) (k : ℕ) :
     (by rw [← sobolevGraphMapL_comp, e.coe_comp_coe_symm, sobolevGraphMapL_id])
     (by rw [← sobolevGraphMapL_comp, e.coe_symm_comp_coe, sobolevGraphMapL_id])
 
-/-- The isomorphism induced by `e` is the map induced by `e`. -/
+/-- The isomorphism induced by {lean}`e` is the map induced by {lean}`e`. -/
 @[simp]
 theorem sobolevGraphMapEquiv_apply (e : X ≃L[ℝ] Y) {k : ℕ} (u : (sobolevGraph μ Ω p X k).Carrier) :
     sobolevGraphMapEquiv μ Ω p e k u = sobolevGraphMapL μ Ω p (e : X →L[ℝ] Y) k u :=
   (rfl)
 
-/-- The inverse of the isomorphism induced by `e` is induced by `e.symm`. -/
+/-- The inverse of the isomorphism induced by {lean}`e` is induced by {lean}`e.symm`. -/
 @[simp]
 theorem sobolevGraphMapEquiv_symm (e : X ≃L[ℝ] Y) (k : ℕ) :
     (sobolevGraphMapEquiv μ Ω p e k).symm = sobolevGraphMapEquiv μ Ω p e.symm k :=
@@ -190,9 +197,10 @@ theorem sobolevGraphMapEquiv_symm (e : X ≃L[ℝ] Y) (k : ℕ) :
 /-! ### Products of fibres -/
 
 variable (μ Ω p) in
-/-- **The graph of a product fibre is the product of the graphs.** The graph of
-`W^{k,p}(Ω; X × Y)` is isomorphic to the product of the graphs of `W^{k,p}(Ω; X)` and
-`W^{k,p}(Ω; Y)`, by taking the two components; the inverse sends `(a, b)` to `(a, 0) + (0, b)`. -/
+/-- *The graph of a product fibre is the product of the graphs.* The graph of
+$`W^{k,p}(\Omega; X \times Y)` is isomorphic to the product of the graphs of $`W^{k,p}(\Omega; X)`
+and $`W^{k,p}(\Omega; Y)`, by taking the two components; the inverse sends $`(a, b)` to
+$`(a, 0) + (0, b)`. -/
 def sobolevGraphProdEquiv (k : ℕ) :
     (sobolevGraph μ Ω p (X × Y) k).Carrier ≃L[ℝ]
       (sobolevGraph μ Ω p X k).Carrier × (sobolevGraph μ Ω p Y k).Carrier :=
@@ -210,7 +218,7 @@ def sobolevGraphProdEquiv (k : ℕ) :
       refine ContinuousLinearMap.ext fun u => ?_
       simp [← add_apply, ← sobolevGraphMapL_add, h])
 
-/-- The first component of `sobolevGraphProdEquiv μ Ω p k u` is induced by the first
+/-- The first component of {lean}`sobolevGraphProdEquiv μ Ω p k u` is induced by the first
 projection. -/
 @[simp]
 theorem sobolevGraphProdEquiv_apply_fst {k : ℕ} (u : (sobolevGraph μ Ω p (X × Y) k).Carrier) :
@@ -218,7 +226,7 @@ theorem sobolevGraphProdEquiv_apply_fst {k : ℕ} (u : (sobolevGraph μ Ω p (X 
       sobolevGraphMapL μ Ω p (ContinuousLinearMap.fst ℝ X Y) k u :=
   (rfl)
 
-/-- The second component of `sobolevGraphProdEquiv μ Ω p k u` is induced by the second
+/-- The second component of {lean}`sobolevGraphProdEquiv μ Ω p k u` is induced by the second
 projection. -/
 @[simp]
 theorem sobolevGraphProdEquiv_apply_snd {k : ℕ} (u : (sobolevGraph μ Ω p (X × Y) k).Carrier) :
@@ -226,8 +234,8 @@ theorem sobolevGraphProdEquiv_apply_snd {k : ℕ} (u : (sobolevGraph μ Ω p (X 
       sobolevGraphMapL μ Ω p (ContinuousLinearMap.snd ℝ X Y) k u :=
   (rfl)
 
-/-- The inverse of `sobolevGraphProdEquiv μ Ω p k` adds the images of the two components under
-the inclusions. -/
+/-- The inverse of {lean}`sobolevGraphProdEquiv (X := X) (Y := Y) μ Ω p k` adds the images of the
+two components under the inclusions. -/
 @[simp]
 theorem sobolevGraphProdEquiv_symm_apply {k : ℕ}
     (ab : (sobolevGraph μ Ω p X k).Carrier × (sobolevGraph μ Ω p Y k).Carrier) :
@@ -239,17 +247,19 @@ theorem sobolevGraphProdEquiv_symm_apply {k : ℕ}
 /-! ### Real and imaginary parts -/
 
 variable (μ Ω p) in
-/-- **Complex-valued Sobolev functions are pairs of real-valued ones.** The graph of
-`W^{k,p}(Ω; ℂ)` is isomorphic to the product of two copies of the graph of `W^{k,p}(Ω; ℝ)`, by
-taking real and imaginary parts (`TauCeti.sobolevGraphEquivRealProd_apply_fst`,
-`TauCeti.sobolevGraphEquivRealProd_apply_snd`). The inverse sends `(a, b)` to `a + i b`
-(`TauCeti.sobolevGraph_value_sobolevGraphEquivRealProd_symm_apply`). -/
+/-- *Complex-valued Sobolev functions are pairs of real-valued ones.* The graph of
+$`W^{k,p}(\Omega; \mathbb{C})` is isomorphic to the product of two copies of the graph of
+$`W^{k,p}(\Omega; \mathbb{R})`, by taking real and imaginary parts
+({forward}`TauCeti.sobolevGraphEquivRealProd_apply_fst`,
+{forward}`TauCeti.sobolevGraphEquivRealProd_apply_snd`). The inverse sends $`(a, b)` to $`a + i b`
+({forward}`TauCeti.sobolevGraph_value_sobolevGraphEquivRealProd_symm_apply`). -/
 def sobolevGraphEquivRealProd (k : ℕ) :
     (sobolevGraph μ Ω p ℂ k).Carrier ≃L[ℝ]
       (sobolevGraph μ Ω p ℝ k).Carrier × (sobolevGraph μ Ω p ℝ k).Carrier :=
   (sobolevGraphMapEquiv μ Ω p Complex.equivRealProdCLM k).trans (sobolevGraphProdEquiv μ Ω p k)
 
-/-- The first component of `sobolevGraphEquivRealProd μ Ω p k u` is induced by the real part. -/
+/-- The first component of {lean}`sobolevGraphEquivRealProd μ Ω p k u` is induced by the real part.
+-/
 @[simp]
 theorem sobolevGraphEquivRealProd_apply_fst {k : ℕ} (u : (sobolevGraph μ Ω p ℂ k).Carrier) :
     (sobolevGraphEquivRealProd μ Ω p k u).1 = sobolevGraphMapL μ Ω p Complex.reCLM k u := by
@@ -258,7 +268,7 @@ theorem sobolevGraphEquivRealProd_apply_fst {k : ℕ} (u : (sobolevGraph μ Ω p
     ContinuousLinearMap.ext fun z => by simp
   simp [sobolevGraphEquivRealProd, h]
 
-/-- The second component of `sobolevGraphEquivRealProd μ Ω p k u` is induced by the imaginary
+/-- The second component of {lean}`sobolevGraphEquivRealProd μ Ω p k u` is induced by the imaginary
 part. -/
 @[simp]
 theorem sobolevGraphEquivRealProd_apply_snd {k : ℕ} (u : (sobolevGraph μ Ω p ℂ k).Carrier) :
@@ -268,8 +278,8 @@ theorem sobolevGraphEquivRealProd_apply_snd {k : ℕ} (u : (sobolevGraph μ Ω p
     ContinuousLinearMap.ext fun z => by simp
   simp [sobolevGraphEquivRealProd, h]
 
-/-- The inverse of `sobolevGraphEquivRealProd μ Ω p k` sends `(a, b)` to the sum of the images of
-`a` under the inclusion of `ℝ` and of `b` under multiplication by `i`. -/
+/-- The inverse of {lean}`sobolevGraphEquivRealProd μ Ω p k` sends $`(a, b)` to the sum of the
+images of $`a` under the inclusion of $`\mathbb{R}` and of $`b` under multiplication by $`i`. -/
 @[simp]
 theorem sobolevGraphEquivRealProd_symm_apply {k : ℕ}
     (ab : (sobolevGraph μ Ω p ℝ k).Carrier × (sobolevGraph μ Ω p ℝ k).Carrier) :
@@ -284,8 +294,8 @@ theorem sobolevGraphEquivRealProd_symm_apply {k : ℕ}
     ContinuousLinearMap.ext fun y => by simp [Complex.equivRealProdCLM_symm_apply, mul_comm]
   simp [sobolevGraphEquivRealProd, h₁, h₂]
 
-/-- The value of `(sobolevGraphEquivRealProd μ Ω p k).symm (a, b)` is `a + i b`, where `a` and `b`
-stand for the values of the two real-valued graph elements. -/
+/-- The value of {lean}`(sobolevGraphEquivRealProd μ Ω p k).symm` applied to $`(a, b)` is
+$`a + i b`, where $`a` and $`b` stand for the values of the two real-valued graph elements. -/
 theorem sobolevGraph_value_sobolevGraphEquivRealProd_symm_apply {k : ℕ}
     (ab : (sobolevGraph μ Ω p ℝ k).Carrier × (sobolevGraph μ Ω p ℝ k).Carrier) :
     (sobolevGraph μ Ω p ℂ k).value ((sobolevGraphEquivRealProd μ Ω p k).symm ab) =

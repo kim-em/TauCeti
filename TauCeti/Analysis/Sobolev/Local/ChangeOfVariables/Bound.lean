@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.Wkp.Norm
 public import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the recursive Sobolev norm under change of variables
 
-For open planar domains and `1 ≤ p ≤ ∞`, a change of variables satisfying
-`TauCeti.Wkp.IsChangeOfVariables` bounds the recursive `W^{k,p}` norm of precomposition,
-uniformly in the reading and over coordinate maps with the same constants `L` and `c`.
-The scalar estimate uses `TauCeti.Wkp.compL` and the comparison of the two Sobolev norms.
+For open planar domains and $`1 \le p \le \infty`, a change of variables satisfying
+{name}`TauCeti.Wkp.IsChangeOfVariables` bounds the recursive $`W^{k,p}` norm of precomposition,
+uniformly in the reading and over coordinate maps with the same constants $`L` and $`c`.
+The scalar estimate uses {name}`TauCeti.Wkp.compL` and the comparison of the two Sobolev norms.
 For finite-dimensional
 real targets, any finite basis gives the additional factor for the same target-valued reading.
 
 ## Main declarations
 
-* `TauCeti.eLpNormWkp_real_comp_le_of_isChangeOfVariables`: the scalar estimate with
-  multiplier `(k + 1) * Wkp.compLBound p k L c`.
-* `TauCeti.eLpNormWkp_comp_le_of_isChangeOfVariables`: the finite-dimensional estimate with
+* {forward}`TauCeti.eLpNormWkp_real_comp_le_of_isChangeOfVariables`: the scalar estimate with
+  multiplier {forward_lean (ns := TauCeti)}`(k + 1) * Wkp.compLBound p k L c`.
+* {forward}`TauCeti.eLpNormWkp_comp_le_of_isChangeOfVariables`: the finite-dimensional estimate with
   an additional factor from the supplied basis of the target.
 -/
 
@@ -33,8 +36,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A change of variables of order `k` bounds the recursive Sobolev norm of a scalar reading
-pulled back from its target. The estimate includes `p = 1` and `p = ∞`. -/
+/-- A change of variables of order {lean}`k` bounds the recursive Sobolev norm of a scalar reading
+pulled back from its target. The estimate includes $`p = 1` and $`p = \infty`. -/
 theorem eLpNormWkp_real_comp_le_of_isChangeOfVariables
     {U V : Opens ℂ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ} {L c : ℝ}
     {e : ℂ → ℂ} (he : Wkp.IsChangeOfVariables k U V e L c) (u : ℂ → ℝ) :
@@ -56,7 +59,7 @@ theorem eLpNormWkp_real_comp_le_of_isChangeOfVariables
   rw [ENNReal.ofReal_mul (Wkp.compLBound_nonneg p k L he.pos)] at h
   exact h.trans (by gcongr)
 
-/-- A change of variables of order `k` bounds the recursive Sobolev norm of a reading with
+/-- A change of variables of order {lean}`k` bounds the recursive Sobolev norm of a reading with
 finite-dimensional target. The extra factor uses a basis of the target and is independent
 of the reading, the domains and the coordinate map. -/
 theorem eLpNormWkp_comp_le_of_isChangeOfVariables

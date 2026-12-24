@@ -29,46 +29,54 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
 import TauCeti.MeasureTheory.Function.MemLpLoc.NormInv
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Membership and non-membership examples for local Sobolev classes
 
-This file tests `TauCeti.MemWkpLoc` against explicit planar functions.
+This file tests {name}`TauCeti.MemWkpLoc` against explicit planar functions.
 
-* The identity of `ℂ` is in every local Sobolev class, although it is not globally `Lᵖ` for
-  `0 < p`.
-* The map `z ↦ ‖z‖` is in every local `W^{1,p}` class, as a Lipschitz map
-  (`LipschitzWith.memWkpLoc_one`).
+* The identity of $`\mathbb{C}` is in every local Sobolev class, although it is not globally $`L^p`
+  for $`0 < p`.
+* The map $`z \mapsto \|z\|` is in every local $`W^{1,p}` class, as a Lipschitz map
+  ({name}`LipschitzWith.memWkpLoc_one`).
 * Polynomials are in every local Sobolev class on every set, as holomorphic maps on the plane
-  (`Differentiable.memWkpLoc`).
-* The map `z ↦ ‖z‖` is in the local class `W^{2,p}` exactly when `p < 2`, on every set whose
-  interior contains the origin: away from the origin its second derivative has norm between
-  `‖z‖⁻¹` and `2 ‖z‖⁻¹`, and `‖z‖ ^ (-p)` is integrable near the origin of the plane exactly when
-  `p < 2`. For `p < 2` the weak second derivative across the origin is that of the unit radial
-  field `z / ‖z‖` (`TauCeti.hasWeakFDerivOn_norm_rpow_mul_inner`).
-* By `TauCeti.not_hasWeakFDerivOn_indicator_pos`, the indicator of the half-plane `{z | 0 < z.re}`
-  is in no local `W^{k,p}` class of positive order on any set whose interior meets the imaginary
-  axis (`TauCeti.not_memWkpLoc_indicator_re_pos`), although it lies in every local `Lᵖ` class
-  (`StrongDual.memLpLoc_indicator_pos`).
-* The rotation `z ↦ i z` is not admissible on half-discs: it does not preserve the real axis
-  (`TauCeti.not_mapsTo_I_mul_setOf_im_eq_zero`), and the indicator of the open upper half-plane is
-  in every local Sobolev class on the closed upper half-disc, while its composition with
-  `z ↦ i z`, the indicator of the right half-plane, is in no class of positive order there.
-* On the closed upper half-disc `D⁺ = ball 0 1 ∩ {z | 0 ≤ z.im}`, the map `z ↦ √z.im` is in the
-  local class `W^{1,p}` exactly when `p < 2`, because the `Lᵖ` bounds reach the real axis. On the
-  open half-disc it is in that class for every `p`, although it is continuous up to the axis.
-* Using `TauCeti.memLpLoc_norm_inv_iff_lt_finrank`, the components `Re z / ‖z‖²` and `Im z / ‖z‖²`
-  of the gradient of `log ‖z‖` are locally `Lᵖ` near the origin exactly when `p < 2`, and
-  `log ‖z‖` is in the local class `W^{1,p}` there exactly when `p < 2`. These are the exponents of
-  the divergence-form equation `Δ log ‖z‖ = ∂ₛ(Re z / ‖z‖²) + ∂ₜ(Im z / ‖z‖²)`
-  (`TauCeti.integral_log_norm_mul_laplacian`).
-* The even reflection does not extend `u = Im z` from the upper half-disc to a local `W^{2,p}`
-  map, for any exponent: it gives `|Im z|`, whose first derivative jumps across the real axis. The
-  order-two reflection `u(s, -t) = -3 u(s, t) + 4 u(s, t / 2)` gives `Im z` back.
+  ({name}`Differentiable.memWkpLoc`).
+* The map $`z \mapsto \|z\|` is in the local class $`W^{2,p}` exactly when $`p < 2`, on every set
+  whose interior contains the origin: away from the origin its second derivative has norm between
+  $`\|z\|^{-1}` and $`2 \|z\|^{-1}`, and $`\|z\|^{-p}` is integrable near the origin of the plane
+  exactly when $`p < 2`. For $`p < 2` the weak second derivative across the origin is that of the
+  unit radial field $`z / \|z\|` ({name}`TauCeti.hasWeakFDerivOn_norm_rpow_mul_inner`).
+* By {name}`TauCeti.not_hasWeakFDerivOn_indicator_pos`, the indicator of the half-plane
+  {lean}`{z : ℂ | 0 < z.re}` is in no local $`W^{k,p}` class of positive order on any set whose
+  interior meets the imaginary axis ({forward}`TauCeti.not_memWkpLoc_indicator_re_pos`), although it
+  lies in every local $`L^p` class ({name}`StrongDual.memLpLoc_indicator_pos`).
+* The rotation $`z \mapsto i z` is not admissible on half-discs: it does not preserve the real axis
+  ({name}`TauCeti.not_mapsTo_I_mul_setOf_im_eq_zero`), and the indicator of the open upper
+  half-plane is in every local Sobolev class on the closed upper half-disc, while its composition
+  with $`z \mapsto i z`, the indicator of the right half-plane, is in no class of positive order
+  there.
+* On the closed upper half-disc $`D^+` = {lean}`Metric.ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`, the map
+  {lean}`fun z : ℂ => √z.im` is in the local class $`W^{1,p}` exactly when $`p < 2`, because the
+  $`L^p` bounds reach the real axis. On the open half-disc it is in that class for every $`p`,
+  although it is continuous up to the axis.
+* Using {name}`TauCeti.memLpLoc_norm_inv_iff_lt_finrank`, the components
+  $`\operatorname{Re} z / \|z\|^2` and $`\operatorname{Im} z / \|z\|^2` of the gradient of
+  $`\log \|z\|` are locally $`L^p` near the origin exactly when $`p < 2`, and $`\log \|z\|` is in
+  the local class $`W^{1,p}` there exactly when $`p < 2`. These are the exponents of the
+  divergence-form equation
+  $`\Delta \log \|z\| = \partial_s(\operatorname{Re} z / \|z\|^2) + \partial_t(\operatorname{Im} z / \|z\|^2)`
+  ({name}`TauCeti.integral_log_norm_mul_laplacian`).
+* The even reflection does not extend $`u = \operatorname{Im} z` from the upper half-disc to a local
+  $`W^{2,p}` map, for any exponent: it gives $`|\operatorname{Im} z|`, whose first derivative jumps
+  across the real axis. The order-two reflection $`u(s, -t) = -3 u(s, t) + 4 u(s, t / 2)` gives
+  $`\operatorname{Im} z` back.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -85,13 +93,13 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ENNReal} {U
 
 /-! ### The identity and the norm -/
 
-/-- The identity of `ℂ` is in every local Sobolev class on every set, although for `0 < p` it is
-not in `Lᵖ` of the whole plane: the local class imposes no bound at infinity. -/
+/-- The identity of $`\mathbb{C}` is in every local Sobolev class on every set, although for
+$`0 < p` it is not in $`L^p` of the whole plane: the local class imposes no bound at infinity. -/
 theorem memWkpLoc_id (p : ENNReal) (U : Set ℂ) (k : ℕ) : MemWkpLoc p U k (fun z : ℂ => z) :=
   (contDiff_id.contDiffOn : ContDiffOn ℝ k id ((⊤ : Opens ℂ) : Set ℂ)).memWkpLoc (subset_univ U)
 
-/-- The norm `z ↦ ‖z‖` is in the local class `W^{1,p}` on every set, for every exponent: its
-weak gradient `z / ‖z‖` is bounded. -/
+/-- The norm $`z \mapsto \|z\|` is in the local class $`W^{1,p}` on every set, for every exponent:
+its weak gradient $`z / \|z\|` is bounded. -/
 theorem memWkpLoc_one_norm : MemWkpLoc p U 1 (fun z : ℂ => ‖z‖) :=
   lipschitzWith_one_norm.memWkpLoc_one
 
@@ -102,12 +110,12 @@ protected theorem _root_.Polynomial.memWkpLoc (P : Polynomial ℂ) (U : Set ℂ)
     MemWkpLoc p U k (fun z => P.eval z) :=
   P.differentiable.memWkpLoc
 
-/-! ### The norm is not in `W^{2,p}` for `p ≥ 2` -/
+/-! ### The norm is not in $`W^{2,p}` for $`p \ge 2` -/
 
-/-- The norm `z ↦ ‖z‖` is not in the local class `W^{2,p}` on any set whose interior contains the
-origin, for `p ≥ 2`. Its second weak derivative has size `‖z‖⁻¹`, and `‖z‖ ^ (-2)` is not
-integrable near the origin of the plane. A definition omitting the `Lᵖ` bound on the top
-derivative would accept it. -/
+/-- The norm $`z \mapsto \|z\|` is not in the local class $`W^{2,p}` on any set whose interior
+contains the origin, for $`p \ge 2`. Its second weak derivative has size $`\|z\|^{-1}`, and
+$`\|z\|^{-2}` is not integrable near the origin of the plane. A definition omitting the $`L^p` bound
+on the top derivative would accept it. -/
 theorem not_memWkpLoc_two_norm (hp : 2 ≤ p) (h0 : (0 : ℂ) ∈ interior U) :
     ¬ MemWkpLoc p U 2 (fun z : ℂ => ‖z‖) := by
   intro h
@@ -174,11 +182,11 @@ theorem not_memWkpLoc_two_norm (hp : 2 ≤ p) (h0 : (0 : ℂ) ∈ interior U) :
     (half_pos hr)).1 hsing
   simp [Complex.finrank_real_complex] at this
 
-/-! ### The norm is in `W^{2,p}` for `p < 2` -/
+/-! ### The norm is in $`W^{2,p}` for $`p < 2` -/
 
-/-- For `p < 2`, the coordinate `z ↦ ‖z‖⁻¹ ⟪z, e⟫` of the weak gradient `z / ‖z‖` of the norm is in
-the local class `W^{1,p}` on every set: it is bounded, and its weak derivative has size at most
-`2 ‖e‖ ‖z‖⁻¹`. -/
+/-- For $`p < 2`, the coordinate {lean}`fun z : ℂ => ‖z‖⁻¹ * ⟪z, e⟫` of the weak gradient
+$`z / \|z\|` of the norm is in the local class $`W^{1,p}` on every set: it is bounded, and its weak
+derivative has size at most $`2 \|e\| \|z\|^{-1}`. -/
 private theorem memWkpLoc_one_norm_rpow_neg_one_mul_inner (hp : p < 2) (e : ℂ) :
     MemWkpLoc p U 1 (fun z : ℂ => ‖z‖ ^ (-1 : ℝ) * ⟪z, e⟫) := by
   refine memWkpLoc_succ_iff.2 ⟨memLpLoc_iff.2 fun K _ hK => ?_, _,
@@ -194,9 +202,9 @@ private theorem memWkpLoc_one_norm_rpow_neg_one_mul_inner (hp : p < 2) (e : ℂ)
     rw [Real.norm_of_nonneg (by positivity), ← Real.rpow_neg_one]
     exact norm_norm_rpow_smul_innerSL_add_le (-1) e z
 
-/-- The norm `z ↦ ‖z‖` is in the local class `W^{2,p}` on every set for `p < 2`: its second
-weak derivative has size `‖z‖⁻¹`, which is `Lᵖ` near the origin of the plane exactly when
-`p < 2`. -/
+/-- The norm $`z \mapsto \|z\|` is in the local class $`W^{2,p}` on every set for $`p < 2`: its
+second weak derivative has size $`\|z\|^{-1}`, which is $`L^p` near the origin of the plane exactly
+when $`p < 2`. -/
 theorem memWkpLoc_two_norm (hp : p < 2) : MemWkpLoc p U 2 (fun z : ℂ => ‖z‖) := by
   have hD := hasWeakFDerivOn_norm_rpow (μ := volume) (s := 1)
     (by norm_num [Complex.finrank_real_complex]) (Opens.interior U)
@@ -207,8 +215,8 @@ theorem memWkpLoc_two_norm (hp : p < 2) : MemWkpLoc p U 2 (fun z : ℂ => ‖z�
   · simpa only [smul_apply, innerSL_apply_apply, smul_eq_mul] using
       memWkpLoc_one_norm_rpow_neg_one_mul_inner (U := U) hp Complex.I
 
-/-- The norm `z ↦ ‖z‖` is in the local class `W^{2,p}` on a set whose interior contains the
-origin exactly when `p < 2`. -/
+/-- The norm $`z \mapsto \|z\|` is in the local class $`W^{2,p}` on a set whose interior contains
+the origin exactly when $`p < 2`. -/
 theorem memWkpLoc_two_norm_iff (h0 : (0 : ℂ) ∈ interior U) :
     MemWkpLoc p U 2 (fun z : ℂ => ‖z‖) ↔ p < 2 :=
   ⟨fun h => not_le.1 fun hp => not_memWkpLoc_two_norm hp h0 h, memWkpLoc_two_norm⟩
@@ -216,8 +224,8 @@ theorem memWkpLoc_two_norm_iff (h0 : (0 : ℂ) ∈ interior U) :
 /-! ### A jump across a line -/
 
 /-- The indicator of the right half-plane is in no local Sobolev class of positive order on a
-set whose interior meets the imaginary axis, although it is locally `Lᵖ` there
-(`StrongDual.memLpLoc_indicator_pos`). -/
+set whose interior meets the imaginary axis, although it is locally $`L^p` there
+({name}`StrongDual.memLpLoc_indicator_pos`). -/
 theorem not_memWkpLoc_indicator_re_pos {k : ℕ} {z₀ : ℂ} (hz₀ : z₀ ∈ interior U)
     (hre : z₀.re = 0) :
     ¬ MemWkpLoc p U (k + 1) ({z : ℂ | 0 < z.re}.indicator fun _ => (1 : ℝ)) := fun h => by
@@ -226,10 +234,11 @@ theorem not_memWkpLoc_indicator_re_pos {k : ℕ} {z₀ : ℂ} (hz₀ : z₀ ∈ 
     (one_ne_zero : (1 : ℝ) ≠ 0) (by simpa using congrArg (fun f : StrongDual ℝ ℂ => f 1) h0)
   exact not_hasWeakFDerivOn_indicator_pos (Ω := Opens.interior U) hne hz₀ hre D hD
 
-/-! ### The rotation `z ↦ i z` on the half-disc -/
+/-! ### The rotation $`z \mapsto i z` on the half-disc -/
 
 /-- The indicator of the open upper half-plane is in every local Sobolev class on the closed upper
-half-disc `ball 0 1 ∩ {z | 0 ≤ z.im}`: there it agrees with `1` off the real axis. -/
+half-disc {lean}`ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`: there it agrees with $`1` off the real axis.
+-/
 theorem memWkpLoc_ball_inter_setOf_im_nonneg_indicator_im_pos (k : ℕ) :
     MemWkpLoc p (ball 0 1 ∩ {z : ℂ | 0 ≤ z.im}) k
       ({z : ℂ | 0 < z.im}.indicator fun _ => (1 : ℝ)) := by
@@ -240,11 +249,11 @@ theorem memWkpLoc_ball_inter_setOf_im_nonneg_indicator_im_pos (k : ℕ) :
   filter_upwards [ae_restrict_of_ae_restrict_of_subset inter_subset_right h] with z hz
   simp [Set.indicator, hz]
 
-/-- **The rotation `z ↦ i z` does not preserve the half-disc classes.** The indicator of the open
-upper half-plane is in every local Sobolev class on the closed upper half-disc
-(`TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_indicator_im_pos`), but its composition with
-`z ↦ i z` is the indicator of the right half-plane, which is in no class of positive order there:
-the interior of the half-disc meets the imaginary axis at `i / 2`. -/
+/-- *The rotation $`z \mapsto i z` does not preserve the half-disc classes.* The indicator of the
+open upper half-plane is in every local Sobolev class on the closed upper half-disc
+({name}`TauCeti.memWkpLoc_ball_inter_setOf_im_nonneg_indicator_im_pos`), but its composition with
+$`z \mapsto i z` is the indicator of the right half-plane, which is in no class of positive order
+there: the interior of the half-disc meets the imaginary axis at $`i / 2`. -/
 theorem not_memWkpLoc_ball_inter_setOf_im_nonneg_indicator_im_pos_comp_I_mul (k : ℕ) :
     ¬ MemWkpLoc p (ball 0 1 ∩ {z : ℂ | 0 ≤ z.im}) (k + 1)
       (fun z => {z : ℂ | 0 < z.im}.indicator (fun _ => (1 : ℝ)) (Complex.I * z)) := by
@@ -273,10 +282,11 @@ private theorem hasWeakFDerivOn_sqrt_im :
     (hD.locallyIntegrableOn upperHalfPlaneOpens.isOpen.measurableSet)
     fun z hz => Complex.imCLM.hasFDerivAt.sqrt (mem_upperHalfPlaneOpens.1 hz.1).ne'
 
-/-- On the closed upper half-disc `ball 0 1 ∩ {z | 0 ≤ z.im}`, the map `z ↦ √z.im` is in the
-local class `W^{1,p}` exactly when `p < 2`. The `Lᵖ` bounds are imposed on compact sets reaching
-the real axis, where the derivative `(2 √(Im z))⁻¹` is not square integrable. A definition that
-only tested compact subsets of the open half-disc would accept it for every `p`. -/
+/-- On the closed upper half-disc {lean}`ball (0 : ℂ) 1 ∩ {z : ℂ | 0 ≤ z.im}`, the map
+{lean}`fun z : ℂ => √z.im` is in the local class $`W^{1,p}` exactly when $`p < 2`. The $`L^p` bounds
+are imposed on compact sets reaching the real axis, where the derivative
+$`(2 \sqrt{\operatorname{Im} z})^{-1}` is not square integrable. A definition that only tested
+compact subsets of the open half-disc would accept it for every {lean}`p`. -/
 theorem memWkpLoc_sqrt_im_iff :
     MemWkpLoc p (ball (0 : ℂ) 1 ∩ {z | 0 ≤ z.im}) 1 (fun z : ℂ => √z.im) ↔ p < 2 := by
   set U : Set ℂ := ball (0 : ℂ) 1 ∩ {z | 0 ≤ z.im}
@@ -365,10 +375,11 @@ theorem memWkpLoc_sqrt_im_iff :
     exact ((by fun_prop : Measurable fun z : ℂ => 1 / (2 * √z.im)).smul_const
       Complex.imCLM).aestronglyMeasurable
 
-/-- On the open upper half-disc, the map `z ↦ √z.im` is in the local class `W^{1,p}` for every
-exponent, although it extends continuously to the real axis. Together with
-`TauCeti.memWkpLoc_sqrt_im_iff`, a map can be continuous on the closed half-disc and locally
-`W^{1,p}` on the open half-disc, with `p > 2`, without being locally `W^{1,p}` on the closed one. -/
+/-- On the open upper half-disc, the map {lean}`fun z : ℂ => √z.im` is in the local class $`W^{1,p}`
+for every exponent, although it extends continuously to the real axis. Together with
+{name}`TauCeti.memWkpLoc_sqrt_im_iff`, a map can be continuous on the closed half-disc and locally
+$`W^{1,p}` on the open half-disc, with $`p > 2`, without being locally $`W^{1,p}` on the closed one.
+-/
 theorem memWkpLoc_sqrt_im_ball_inter_im_pos :
     MemWkpLoc p (ball (0 : ℂ) 1 ∩ {z | 0 < z.im}) 1 (fun z : ℂ => √z.im) := by
   set V : Set ℂ := ball (0 : ℂ) 1 ∩ {z | 0 < z.im}
@@ -381,14 +392,15 @@ theorem memWkpLoc_sqrt_im_ball_inter_im_pos :
 
 /-! ### The logarithm of the norm and its gradient -/
 
-/-- Planar specialization of `TauCeti.memLpLoc_norm_inv_iff_lt_finrank`: `‖z‖⁻¹` is locally `Lᵖ`
-near the origin in `ℂ` if and only if `p < 2`. -/
+/-- Planar specialization of {name}`TauCeti.memLpLoc_norm_inv_iff_lt_finrank`: $`\|z\|^{-1}` is
+locally $`L^p` near the origin in $`\mathbb{C}` if and only if $`p < 2`. -/
 private theorem memLpLoc_norm_inv_iff (hU : U ∈ 𝓝 0) :
     MemLpLoc p U (fun z : ℂ => ‖z‖⁻¹) ↔ p < 2 := by
   simpa [Complex.finrank_real_complex] using memLpLoc_norm_inv_iff_lt_finrank (p := p) hU
 
-/-- **The components of the gradient of `log ‖z‖` are locally `Lᵖ` near the origin exactly for
-`p < 2`.** These are `Re z / ‖z‖²` and `Im z / ‖z‖²`, the divergence-form data of `log ‖z‖`. -/
+/-- *The components of the gradient of $`\log \|z\|` are locally $`L^p` near the origin exactly for
+$`p < 2`.* These are $`\operatorname{Re} z / \|z\|^2` and $`\operatorname{Im} z / \|z\|^2`, the
+divergence-form data of $`\log \|z\|`. -/
 theorem memLpLoc_re_div_and_im_div_iff (hU : U ∈ 𝓝 0) :
     (MemLpLoc p U (fun z : ℂ => z.re / ‖z‖ ^ 2) ∧ MemLpLoc p U fun z : ℂ => z.im / ‖z‖ ^ 2) ↔
       p < 2 := by
@@ -426,7 +438,7 @@ theorem memLpLoc_re_div_and_im_div_iff (hU : U ∈ 𝓝 0) :
         (by fun_prop : Measurable fun z : ℂ => z.im / ‖z‖ ^ 2).aestronglyMeasurable
         (ae_of_all _ fun z => hdiv _ z (Complex.abs_im_le_norm z))⟩
 
-/-- **`log ‖z‖` is locally `W^{1,p}` near the origin exactly for `p < 2`.** -/
+/-- *$`\log \|z\|` is locally $`W^{1,p}` near the origin exactly for $`p < 2`.* -/
 theorem memWkpLoc_one_log_norm_iff {Ω : Opens ℂ} (h0 : (0 : ℂ) ∈ Ω) :
     MemWkpLoc p Ω 1 (fun z : ℂ => Real.log ‖z‖) ↔ p < 2 := by
   have hU : (Ω : Set ℂ) ∈ 𝓝 0 := Ω.isOpen.mem_nhds h0
@@ -468,10 +480,10 @@ theorem memWkpLoc_one_log_norm_iff {Ω : Opens ℂ} (h0 : (0 : ℂ) ∈ Ω) :
 
 /-! ### The even reflection fails at order two -/
 
-/-- The even extension `z ↦ |Im z|` of the normal coordinate `Im z` is not in the local class
-`W^{2,p}` on any set whose interior meets the real axis, for any exponent: its first derivative
-jumps from `-Im` to `Im` across the axis, so its second derivative is a measure carried by the
-axis. -/
+/-- The even extension $`z \mapsto |\operatorname{Im} z|` of the normal coordinate
+$`\operatorname{Im} z` is not in the local class $`W^{2,p}` on any set whose interior meets the real
+axis, for any exponent: its first derivative jumps from $`-\operatorname{Im}` to
+$`\operatorname{Im}` across the axis, so its second derivative is a measure carried by the axis. -/
 theorem not_memWkpLoc_two_abs_im {z₀ : ℂ} (hz₀ : z₀ ∈ interior U) (him : z₀.im = 0) :
     ¬ MemWkpLoc p U 2 (fun z : ℂ => |z.im|) := by
   intro h
@@ -515,9 +527,9 @@ theorem not_memWkpLoc_two_abs_im {z₀ : ℂ} (hz₀ : z₀ ∈ interior U) (him
     (by rw [isOpen_ball.interior_eq]; exact mem_ball_self hr) rfl hind
 
 
-/-- The order-one reflection across the real axis is the even reflection, and it does not extend
-the normal coordinate `u = Im z` from the upper half-disc to a `W^{2,p}` map on the unit disc, for
-any exponent: it gives `|Im z|`. -/
+/-- The order-one reflection across the real axis is the even reflection, and it does not extend the
+normal coordinate $`u = \operatorname{Im} z` from the upper half-disc to a $`W^{2,p}` map on the
+unit disc, for any exponent: it gives $`|\operatorname{Im} z|`. -/
 theorem not_memWkpLoc_two_planarReflection_higherReflectionCoeff_one_im :
     ¬ MemWkpLoc p (ball (0 : ℂ) 1) 2
       (planarReflection (higherReflectionCoeff 1) fun z => z.im) := by
@@ -526,8 +538,8 @@ theorem not_memWkpLoc_two_planarReflection_higherReflectionCoeff_one_im :
   rw [h]
   exact not_memWkpLoc_two_abs_im (by rw [isOpen_ball.interior_eq]; exact mem_ball_self one_pos) rfl
 
-/-- The order-two reflection `u(s, -t) = -3 u(s, t) + 4 u(s, t / 2)` extends the normal coordinate
-`u = Im z` to itself, which is in every local Sobolev class on every set. -/
+/-- The order-two reflection $`u(s, -t) = -3 u(s, t) + 4 u(s, t / 2)` extends the normal coordinate
+$`u = \operatorname{Im} z` to itself, which is in every local Sobolev class on every set. -/
 theorem memWkpLoc_planarReflection_higherReflectionCoeff_two_im (U : Set ℂ) (k : ℕ) :
     MemWkpLoc p U k (planarReflection (higherReflectionCoeff 2) fun z => z.im) := by
   rw [planarReflection_higherReflectionCoeff_two_im]

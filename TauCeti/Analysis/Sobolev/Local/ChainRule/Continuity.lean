@@ -11,47 +11,56 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{1,p}` bound and continuity of composition with `C¹` maps
+# The $`W^{1,p}` bound and continuity of composition with $`C^1` maps
 
-Let `g : F → G` be `C¹` on an open set `W`. For a continuous map `u : ℂ → F` sending a set `K` into
-`W`, the weak chain rule `TauCeti.HasWeakFDerivOn.contDiffOn_comp` gives the weak derivative
-`z ↦ Dg(u z) ∘ Du z` of `g ∘ u` on `interior K`. This file turns it into estimates in the
-`W^{1,p}` size `TauCeti.eLpNormWkp p K 1`.
+Let $`g : F \to G` be $`C^1` on an open set $`W`. For a continuous map $`u : \mathbb{C} \to F`
+sending a set $`K` into $`W`, the weak chain rule {name}`TauCeti.HasWeakFDerivOn.contDiffOn_comp`
+gives the weak derivative $`z \mapsto Dg(u(z)) \circ Du(z)` of $`g \circ u` on
+$`\operatorname{interior}(K)`. This file turns it into estimates in the $`W^{1,p}` size
+{name}`TauCeti.eLpNormWkp` with arguments $`p`, $`K` and $`1`.
 
-* **Composition bound.** If `‖g ∘ u‖ ≤ C₀` and `‖Dg ∘ u‖ ≤ C₁` on `K`, then
-  `‖g ∘ u‖_{W^{1,p}(K)} ≤ C₀ vol(K)^{1/p} + C₁ ‖u‖_{W^{1,p}(K)}`. For a compact `L ⊆ W` the
-  constants can be chosen depending only on `g` and `L`, uniformly over all `u` with `u(K) ⊆ L`.
-* **Continuity of composition.** Let `K` be compact, let `u` have finite `W^{1,p}(K)` size with
-  `u(K) ⊆ W`, and let `uₙ` be eventually continuous on `K`. If `uₙ → u` uniformly on `K` and
-  `‖uₙ - u‖_{W^{1,p}(K)} → 0`, then `‖g ∘ uₙ - g ∘ u‖_{W^{1,p}(K)} → 0`. The weak derivative of the
-  difference splits as `(Dg(uₙ) - Dg(u)) ∘ Du + Dg(uₙ) ∘ D(uₙ - u)`. The first term tends to `0`
-  because `Dg` is uniformly continuous near the compact set `u(K)` inside `W`, and the second
-  because `Dg(uₙ)` is eventually bounded on `K`. Only the first derivative of `g` is used.
+* *Composition bound.* If $`\|g \circ u\| \le C_0` and $`\|Dg \circ u\| \le C_1` on $`K`, then
+  $`\|g \circ u\|_{W^{1,p}(K)} \le C_0 \operatorname{vol}(K)^{1/p} + C_1 \|u\|_{W^{1,p}(K)}`. For a
+  compact $`L \subseteq W` the constants can be chosen depending only on $`g` and $`L`, uniformly
+  over all $`u` with $`u(K) \subseteq L`.
+* *Continuity of composition.* Let $`K` be compact, let $`u` have finite $`W^{1,p}(K)` size with
+  $`u(K) \subseteq W`, and let $`u_n` be eventually continuous on $`K`. If $`u_n \to u` uniformly on
+  $`K` and $`\|u_n - u\|_{W^{1,p}(K)} \to 0`, then
+  $`\|g \circ u_n - g \circ u\|_{W^{1,p}(K)} \to 0`. The weak derivative of the difference splits as
+  $`(Dg(u_n) - Dg(u)) \circ Du + Dg(u_n) \circ D(u_n - u)`. The first term tends to $`0` because
+  $`Dg` is uniformly continuous near the compact set $`u(K)` inside $`W`, and the second because
+  $`Dg(u_n)` is eventually bounded on $`K`. Only the first derivative of $`g` is used.
 
-The uniform convergence hypothesis is not implied by `W^{1,p}(K)` convergence on an arbitrary
-compact set `K`, nor for `p ≤ 2`. For `p > 2` and continuous maps on an open planar domain,
-Morrey's embedding turns `W^{1,p}_loc` convergence into locally uniform convergence
-(`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul`), and
-`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn` states the continuity
-without the hypothesis.
+The uniform convergence hypothesis is not implied by $`W^{1,p}(K)` convergence on an arbitrary
+compact set $`K`, nor for $`p \le 2`. For $`p > 2` and continuous maps on an open planar domain,
+Morrey's embedding turns $`W^{1,p}_{\mathrm{loc}}` convergence into locally uniform convergence
+({name (scope := "TauCeti.Analysis.Sobolev.Local.SobolevEmbedding")}`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul`),
+and
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Continuity.Higher")}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_of_continuousOn`
+states the continuity without the hypothesis.
 
 ## Main declarations
 
-* `TauCeti.eLpNormWkp_one_comp_le`: the `W^{1,p}(K)` bound for `g ∘ u` with explicit constants.
-* `TauCeti.exists_eLpNormWkp_one_comp_le`: the same with constants depending only on `g` on a
-  compact subset of `W` containing `u(K)`.
-* `TauCeti.eLpNormWkp_one_comp_sub_le`: the `W^{1,p}(K)` bound for `g ∘ v - g ∘ u` behind the
-  continuity statement.
-* `TauCeti.tendsto_eLpNormWkp_one_comp_sub`: continuity of `u ↦ g ∘ u` in `W^{1,p}(K)` along
-  sequences converging uniformly on the compact set `K`.
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub`: the same for `W^{1,p}_loc(U)` and locally
-  uniform convergence on `U`, on every compact subset of `U`.
+* {forward}`TauCeti.eLpNormWkp_one_comp_le`: the $`W^{1,p}(K)` bound for $`g \circ u` with explicit
+  constants.
+* {forward}`TauCeti.exists_eLpNormWkp_one_comp_le`: the same with constants depending only on $`g`
+  on a compact subset of $`W` containing $`u(K)`.
+* {forward}`TauCeti.eLpNormWkp_one_comp_sub_le`: the $`W^{1,p}(K)` bound for
+  $`g \circ v - g \circ u` behind the continuity statement.
+* {forward}`TauCeti.tendsto_eLpNormWkp_one_comp_sub`: continuity of $`u \mapsto g \circ u` in
+  $`W^{1,p}(K)` along sequences converging uniformly on the compact set $`K`.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub`: the same for
+  $`W^{1,p}_{\mathrm{loc}}(U)` and locally uniform convergence on $`U`, on every compact subset of
+  $`U`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -69,10 +78,11 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddComm
 
 variable [CompleteSpace G]
 
-/-- **The `W^{1,p}` bound for composition with a `C¹` map.** Let `g` be `C¹` on an open set `W`
-and let `u` be continuous on a measurable set `K`, with `u(K) ⊆ W`. If `‖g ∘ u‖ ≤ C₀` and
-`‖Dg ∘ u‖ ≤ C₁` on `K`, then `‖g ∘ u‖_{W^{1,p}(K)} ≤ C₀ vol(K)^{1/p} + C₁ ‖u‖_{W^{1,p}(K)}`,
-provided `u` has finite `W^{1,p}(K)` size in the case `C₁ = 0`. -/
+/-- *The $`W^{1,p}` bound for composition with a $`C^1` map.* Let {lean}`g` be $`C^1` on an open set
+{lean}`W` and let {lean}`u` be continuous on a measurable set {lean}`K`, with $`u(K) \subseteq W`.
+If $`\|g \circ u\| \le C_0` and $`\|Dg \circ u\| \le C_1` on {lean}`K`, then
+$`\|g \circ u\|_{W^{1,p}(K)} \le C_0 \operatorname{vol}(K)^{1/p} + C_1 \|u\|_{W^{1,p}(K)}`, provided
+{lean}`u` has finite $`W^{1,p}(K)` size in the case $`C_1 = 0`. -/
 theorem eLpNormWkp_one_comp_le {u : ℂ → F} {g : F → G} {W : Set F} {C₀ C₁ : ℝ≥0}
     (hK : MeasurableSet K) (hu : C₁ = 0 → eLpNormWkp p K 1 u ≠ ∞) (huc : ContinuousOn u K)
     (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W) (huW : MapsTo u K W)
@@ -98,11 +108,11 @@ theorem eLpNormWkp_one_comp_le {u : ℂ → F} {g : F → G} {W : Set F} {C₀ C
       ((ae_restrict_mem hK).mono fun z hz => ?_) p).trans (mul_le_mul_right le_add_self _)
     exact (ContinuousLinearMap.opNNNorm_comp_le _ _).trans (by gcongr; exact hC₁ z hz)
 
-/-- **A uniform `W^{1,p}` bound for composition with a `C¹` map.** Let `g` be `C¹` on an open set
-`W` and let `L ⊆ W` be compact. There are constants `C₀`, `C₁`, depending only on `g` on `L`
-(bounds for `‖g‖` and `‖Dg‖` there), such that
-`‖g ∘ u‖_{W^{1,p}(K)} ≤ C₀ vol(K)^{1/p} + C₁ ‖u‖_{W^{1,p}(K)}` for every exponent `p`, every
-measurable `K`, and every continuous `u` on `K` with `u(K) ⊆ L`. -/
+/-- *A uniform $`W^{1,p}` bound for composition with a $`C^1` map.* Let {lean}`g` be $`C^1` on an
+open set {lean}`W` and let $`L \subseteq W` be compact. There are constants $`C_0`, $`C_1`,
+depending only on {lean}`g` on {lean}`L` (bounds for $`\|g\|` and $`\|Dg\|` there), such that
+$`\|g \circ u\|_{W^{1,p}(K)} \le C_0 \operatorname{vol}(K)^{1/p} + C_1 \|u\|_{W^{1,p}(K)}` for every
+exponent $`p`, every measurable $`K`, and every continuous $`u` on $`K` with $`u(K) \subseteq L`. -/
 theorem exists_eLpNormWkp_one_comp_le {g : F → G} {W L : Set F} (hW : IsOpen W)
     (hg : ContDiffOn ℝ 1 g W) (hL : IsCompact L) (hLW : L ⊆ W) :
     ∃ C₀ C₁ : ℝ≥0, ∀ (p : ℝ≥0∞) (K : Set ℂ) (u : ℂ → F), MeasurableSet K →
@@ -121,12 +131,13 @@ theorem exists_eLpNormWkp_one_comp_le {g : F → G} {W L : Set F} (hW : IsOpen W
     exact (hM₁ _ (huL hz)).trans
       ((Real.le_coe_toNNReal M₁).trans (le_add_of_nonneg_right zero_le_one))
 
-/-- **The `W^{1,p}` bound for a difference of compositions with a `C¹` map.** Let `g` be `C¹` on an
-open set `W`, let `v` and `u` be continuous on a measurable set `K` with `v(K), u(K) ⊆ W`, and let
-`Du` be a weak derivative of `u` on `interior K`. If `‖Dg ∘ v‖ ≤ C` on `K`, then, with
-`A = ENNReal.LpAddConst p`,
-`‖g ∘ v - g ∘ u‖_{W^{1,p}(K)} ≤ ‖g ∘ v - g ∘ u‖_{Lᵖ(K)} + A ‖(Dg(v) - Dg(u)) ∘ Du‖_{Lᵖ(K)}
-+ A C ‖v - u‖_{W^{1,p}(K)}`, provided `‖v - u‖_{W^{1,p}(K)}` is finite in the case `C = 0`. -/
+/-- *The $`W^{1,p}` bound for a difference of compositions with a $`C^1` map.* Let {lean}`g` be
+$`C^1` on an open set {lean}`W`, let {lean}`v` and {lean}`u` be continuous on a measurable set
+{lean}`K` with $`v(K), u(K) \subseteq W`, and let {lean}`Du` be a weak derivative of {lean}`u` on
+{lean}`interior K`. If $`\|Dg \circ v\| \le C` on {lean}`K`, then, with
+{forward_lean}`A = ENNReal.LpAddConst p`,
+$`\|g \circ v - g \circ u\|_{W^{1,p}(K)} \le \|g \circ v - g \circ u\|_{L^p(K)} + A \|(Dg(v) - Dg(u)) \circ Du\|_{L^p(K)} + A C \|v - u\|_{W^{1,p}(K)}`,
+provided $`\|v - u\|_{W^{1,p}(K)}` is finite in the case $`C = 0`. -/
 theorem eLpNormWkp_one_comp_sub_le {v u : ℂ → F} {g : F → G} {W : Set F} {C : ℝ≥0}
     {Du : ℂ → ℂ →L[ℝ] F} (hK : MeasurableSet K) (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W)
     (hvc : ContinuousOn v K) (hvW : MapsTo v K W) (huc : ContinuousOn u K) (huW : MapsTo u K W)
@@ -169,12 +180,13 @@ theorem eLpNormWkp_one_comp_sub_le {v u : ℂ → F} {g : F → G} {W : Set F} {
     ((ae_restrict_mem hK).mono fun z hz => ?_) p).trans (mul_le_mul_right le_add_self _)
   exact (ContinuousLinearMap.opNNNorm_comp_le _ _).trans (by gcongr; exact hC z hz)
 
-/-- **Continuity of composition with a `C¹` map in `W^{1,p}`.** Let `g` be `C¹` on an open set `W`
-and let `K` be compact. Let `u` satisfy `u(K) ⊆ W` and have finite `W^{1,p}(K)` size, and let `uₙ`
-be continuous on `K`, converge to `u` uniformly on `K`, and satisfy
-`‖uₙ - u‖_{W^{1,p}(K)} → 0`. Then `‖g ∘ uₙ - g ∘ u‖_{W^{1,p}(K)} → 0`.
+/-- *Continuity of composition with a $`C^1` map in $`W^{1,p}`.* Let {lean}`g` be $`C^1` on an open
+set {lean}`W` and let {lean}`K` be compact. Let {lean}`u` satisfy $`u(K) \subseteq W` and have
+finite $`W^{1,p}(K)` size, and let $`u_n` be continuous on {lean}`K`, converge to {lean}`u`
+uniformly on {lean}`K`, and satisfy $`\|u_n - u\|_{W^{1,p}(K)} \to 0`. Then
+$`\|g \circ u_n - g \circ u\|_{W^{1,p}(K)} \to 0`.
 
-This holds for every exponent `p`, including `p < 1` and `p = ∞`. -/
+This holds for every exponent {lean}`p`, including $`p < 1` and $`p = \infty`. -/
 theorem tendsto_eLpNormWkp_one_comp_sub {ι : Type*} {l : Filter ι} {u : ι → ℂ → F}
     {u₀ : ℂ → F} {g : F → G} {W : Set F} (hK : IsCompact K) (hW : IsOpen W)
     (hg : ContDiffOn ℝ 1 g W) (hu₀ : eLpNormWkp p K 1 u₀ ≠ ∞) (hu₀W : MapsTo u₀ K W)
@@ -249,11 +261,12 @@ theorem tendsto_eLpNormWkp_one_comp_sub {ι : Type*} {l : Filter ι} {u : ι →
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hsum
     (.of_forall fun _ => zero_le) key
 
-/-- **Continuity of composition with a `C¹` map in `W^{1,p}_loc`.** Let `g` be `C¹` on an open set
-`W`, and let `u` be in `W^{1,p}_loc(U)` with `u(U) ⊆ W`. Let maps `uₙ` converge to `u` locally
-uniformly on `U`, and for every compact `K ⊆ U` let `uₙ` be eventually continuous on `K` with
-`‖uₙ - u‖_{W^{1,p}(K)} → 0`. Then `‖g ∘ uₙ - g ∘ u‖_{W^{1,p}(K)} → 0` for every compact
-`K ⊆ U`. -/
+/-- *Continuity of composition with a $`C^1` map in $`W^{1,p}_{\mathrm{loc}}`.* Let {lean}`g` be
+$`C^1` on an open set {lean}`W`, and let {lean}`u` be in $`W^{1,p}_{\mathrm{loc}}(U)` with
+$`u(U) \subseteq W`. Let maps $`u_n` converge to {lean}`u` locally uniformly on {lean}`U`, and for
+every compact $`K \subseteq U` let $`u_n` be eventually continuous on {lean}`K` with
+$`\|u_n - u\|_{W^{1,p}(K)} \to 0`. Then $`\|g \circ u_n - g \circ u\|_{W^{1,p}(K)} \to 0` for every
+compact $`K \subseteq U`. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_one_comp_sub {ι : Type*} {l : Filter ι} {u : ι → ℂ → F}
     {u₀ : ℂ → F} {g : F → G} {W : Set F} (hu₀ : MemWkpLoc p U 1 u₀)
     (hW : IsOpen W) (hg : ContDiffOn ℝ 1 g W) (hu₀W : MapsTo u₀ U W)

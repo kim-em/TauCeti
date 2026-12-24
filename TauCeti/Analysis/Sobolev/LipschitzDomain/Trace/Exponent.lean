@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Intrinsic
 import TauCeti.Analysis.Sobolev.W1p.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of a bounded Lipschitz domain does not depend on the exponent
 
-Let `U` be a bounded Lipschitz domain (`Set.IsLipschitzDomain`) of a nontrivial finite-dimensional
-real inner product space, such as `EuclideanSpace ℝ (Fin (n + 1))`, with an additive Haar measure,
-and let `1 ≤ p ≤ q < ∞`. Since `U` has finite measure, `W^{1,q}(U) ⊆ W^{1,p}(U)`, and each of the
-two spaces has its trace operator `TauCeti.W1p.frontierTraceOfIsLipschitzDomain` onto the frontier.
-This file proves that they agree: if `u ∈ W^{1,q}(U)` and `v ∈ W^{1,p}(U)` have the same value
-almost everywhere on `U`, then their traces agree almost everywhere on the frontier for surface
-measure (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_value_ae_eq`). Both traces are
-limits of the boundary values of the same test functions, which approximate `u` in `W^{1,q}(U)` and
-hence also in `W^{1,p}(U)`, and limits in measure are unique. A bounded Lipschitz domain `Ω` of the
-model space `ℝ × E` (`Set.IsLipschitzDomainWith`) is such a `U`
-(`Set.IsLipschitzDomainWith.isLipschitzDomain`).
+Let $`U` be a bounded Lipschitz domain ({name}`Set.IsLipschitzDomain`) of a nontrivial
+finite-dimensional real inner product space, such as {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`,
+with an additive Haar measure, and let $`1 \le p \le q < \infty`. Since $`U` has finite measure,
+$`W^{1,q}(U) \subseteq W^{1,p}(U)`, and each of the two spaces has its trace operator
+{name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain` onto the frontier. This file proves that they
+agree: if $`u \in W^{1,q}(U)` and $`v \in W^{1,p}(U)` have the same value almost everywhere on $`U`,
+then their traces agree almost everywhere on the frontier for surface measure
+({forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_value_ae_eq`). Both traces are
+limits of the boundary values of the same test functions, which approximate $`u` in $`W^{1,q}(U)`
+and hence also in $`W^{1,p}(U)`, and limits in measure are unique. A bounded Lipschitz domain
+$`\Omega` of the model space $`\mathbb{R} \times E` ({name}`Set.IsLipschitzDomainWith`) is such a
+$`U` ({name}`Set.IsLipschitzDomainWith.isLipschitzDomain`).
 
 Zero boundary values do not depend on the exponent either: on every bounded open set whose
-complement has density at least `θ > 0` at its points up to a scale `r₀ > 0`, bounded Lipschitz
-domains among them, an element of `W^{1,q}(U)` with the value of an element of `W^{1,p}_0(U)` lies
-in `W^{1,q}_0(U)`, and a function `v ∈ W^{1,p}_0(U)` whose weak gradient lies in `L^q(U)`,
-`q < ∞`, is an element of `W^{1,q}_0(U)`
-(`TauCeti.W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff` and
-`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`).
+complement has density at least $`\theta > 0` at its points up to a scale $`r_0 > 0`, bounded
+Lipschitz domains among them, an element of $`W^{1,q}(U)` with the value of an element of
+$`W^{1,p}_0(U)` lies in $`W^{1,q}_0(U)`, and a function $`v \in W^{1,p}_0(U)` whose weak gradient
+lies in $`L^q(U)`, $`q < \infty`, is an element of $`W^{1,q}_0(U)`
+({name (scope := "TauCeti.Analysis.Sobolev.W1p.Hardy")}`TauCeti.W1p.mem_w1p0Submodule_of_value_ae_eq_of_measureReal_ball_diff`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Hardy")}`TauCeti.W1p.exists_mem_w1p0Submodule_value_gradient_ae_eq_of_measureReal_ball_diff`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorems 1 and 2 (the trace
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorems 1 and 2 (the trace
   operator and its kernel).
 -/
 
@@ -56,9 +61,9 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] [Nontrivial F] {mu : Measure F} [mu.IsAddHaarMeasure]
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {U : Opens F}
 
-/-- The traces at two exponents `p ≤ q` agree: the restrictions `aₖ` of test functions that tend
-to `u` in `W^{1,q}(U)` tend to `v` in `W^{1,p}(U)`, and both traces of `aₖ` are the restrictions
-of the test functions to the frontier. -/
+/-- The traces at two exponents $`p \le q` agree: the restrictions $`a_k` of test functions that
+tend to {lean}`u` in $`W^{1,q}(U)` tend to {lean}`v` in $`W^{1,p}(U)`, and both traces of $`a_k` are
+the restrictions of the test functions to the frontier. -/
 private theorem frontierTraceOfIsLipschitzDomain_ae_eq_of_value_ae_eq_of_le (hp : p ≠ ∞)
     (hq : q ≠ ∞) (hpq : p ≤ q) (hU : (U : Set F).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (U : Set F)) {u : W1p mu U q} {v : W1p mu U p}
@@ -93,10 +98,11 @@ private theorem frontierTraceOfIsLipschitzDomain_ae_eq_of_value_ae_eq_of_le (hp 
     (((W1p.frontierTraceOfIsLipschitzDomain hq hU hb).continuous.tendsto u).comp hau)
   exact tendstoInMeasure_ae_unique (hp'.congr_left fun k => hφa k) hq'
 
-/-- **The trace does not depend on the exponent**, on a bounded Lipschitz domain `U` of a
+/-- *The trace does not depend on the exponent*, on a bounded Lipschitz domain {lean}`U` of a
 nontrivial finite-dimensional real inner product space, for every additive Haar measure. Let
-`1 ≤ p, q < ∞`. If `u ∈ W^{1,q}(U)` and `v ∈ W^{1,p}(U)` have almost everywhere equal values on
-`U`, then their traces agree almost everywhere on the frontier for surface measure. -/
+$`1 \le p, q < \infty`. If $`u \in W^{1,q}(U)` and $`v \in W^{1,p}(U)` have almost everywhere equal
+values on {lean}`U`, then their traces agree almost everywhere on the frontier for surface measure.
+-/
 theorem W1p.frontierTraceOfIsLipschitzDomain_ae_eq_of_value_ae_eq (hp : p ≠ ∞) (hq : q ≠ ∞)
     (hU : (U : Set F).IsLipschitzDomain E') (hb : Bornology.IsBounded (U : Set F))
     {u : W1p mu U q} {v : W1p mu U p} (huv : W1p.value v =ᵐ[mu.restrict (U : Set F)] W1p.value u) :

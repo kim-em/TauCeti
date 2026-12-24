@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Morrey
 import TauCeti.Analysis.Sobolev.Wkp.HolderRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder derivatives up to the boundary
 
-Let `Ω` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product space
-of dimension `n`, and let `n < p < ∞`. Every `u ∈ W^{j+1,p}(Ω)` agrees almost everywhere on `Ω`
-with a function `g` that is `Cʲ` on `Ω` and whose derivatives of every order `i ≤ j` are bounded and
-Hölder of exponent `1 - n/p` on `Ω`, with bounds linear in the norm of `u`. Since they are
-uniformly continuous, all these derivatives extend continuously to `closure Ω`. In the plane this
-is the `C^{j,1-2/p}` regularity up to the boundary of members of `W^{j+1,p}` with `p > 2`, on
-discs and half-discs (`TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Planar`).
+Let $`\Omega` be a bounded Lipschitz domain in a nontrivial finite-dimensional real inner product
+space of dimension $`n`, and let $`n < p < \infty`. Every $`u \in W^{j+1,p}(\Omega)` agrees almost
+everywhere on $`\Omega` with a function $`g` that is $`C^j` on $`\Omega` and whose derivatives of
+every order $`i \le j` are bounded and Hölder of exponent $`1 - n/p` on $`\Omega`, with bounds
+linear in the norm of $`u`. Since they are uniformly continuous, all these derivatives extend
+continuously to $`\operatorname{closure}(\Omega)`. In the plane this is the $`C^{j,1-2/p}`
+regularity up to the boundary of members of $`W^{j+1,p}` with $`p > 2`, on discs and half-discs
+({module -checked}`TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Planar`).
 
 ## Method
 
-Each derivative is controlled by Morrey's embedding at exponent `q = p`, which applies to
-`W^{k+1,p}(Ω)` for every `k`. This gives the exponent `1 - n/p` at every order, which the Hölder
-embedding `W^{k,p} → C^{0,1-n/(k p)}` would not. The induction on `j` uses only the existence of
-these embeddings, and is the domain-independent
-`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL`
-(`TauCeti.Analysis.Sobolev.Wkp.HolderRepresentative`).
+Each derivative is controlled by Morrey's embedding at exponent $`q = p`, which applies to
+$`W^{k+1,p}(\Omega)` for every $`k`. This gives the exponent $`1 - n/p` at every order, which the
+Hölder embedding $`W^{k,p} \to C^{0,1-n/(k p)}` would not. The induction on $`j` uses only the
+existence of these embeddings, and is the domain-independent
+{name}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_forall_holderSpaceL`
+({module}`TauCeti.Analysis.Sobolev.Wkp.HolderRepresentative`).
 
 ## Main declarations
 
-* `TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`:
-  `W^{j+1,p}(Ω) ⊆ C^{j,1-n/p}` for `n < p`, on bounded Lipschitz domains.
-* `TauCeti.Wkp.contDiffOn_of_value_ae_eq_of_isLipschitzDomain`: hence every
-  representative of `u ∈ W^{j+1,p}(Ω)` that is continuous on `Ω` is `Cʲ` there.
+* {forward}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`:
+  $`W^{j+1,p}(\Omega) \subseteq C^{j,1-n/p}` for $`n < p`, on bounded Lipschitz domains.
+* {forward}`TauCeti.Wkp.contDiffOn_of_value_ae_eq_of_isLipschitzDomain`: hence every
+  representative of $`u \in W^{j+1,p}(\Omega)` that is continuous on $`\Omega` is $`C^j` there.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part II.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part II.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Theorem B.1.11.
 -/
 
@@ -57,12 +61,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace Wkp
 
-/-- **Hölder derivatives up to the boundary of a Lipschitz domain.** Let `Ω` be a bounded Lipschitz
-domain in a nontrivial finite-dimensional real inner product space `F` of dimension `n`, and let
-`n < p < ∞`. There is a constant `K` such that every `u ∈ W^{j+1,p}(Ω)` agrees almost everywhere on
-`Ω` with a function `g` that is `Cʲ` on `Ω`, and whose derivatives of order `i ≤ j` are bounded by
-`K ‖u‖` and Hölder of exponent `1 - n/p` with constant `K ‖u‖` on `Ω`. In particular they extend
-continuously to `closure Ω`. -/
+/-- *Hölder derivatives up to the boundary of a Lipschitz domain.* Let {lean}`Ω` be a bounded
+Lipschitz domain in a nontrivial finite-dimensional real inner product space {lean}`F` of dimension
+$`n`, and let $`n < p < \infty`. There is a constant $`K` such that every $`u \in W^{j+1,p}(\Omega)`
+agrees almost everywhere on {lean}`Ω` with a function $`g` that is $`C^j` on {lean}`Ω`, and whose
+derivatives of order $`i \le j` are bounded by $`K \|u\|` and Hölder of exponent $`1 - n/p` with
+constant $`K \|u\|` on {lean}`Ω`. In particular they extend continuously to
+$`\operatorname{closure}(\Omega)`. -/
 theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] {Ω : Opens F} (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) (hp : (finrank ℝ F : ℝ≥0) < p) (j : ℕ) :
@@ -74,10 +79,10 @@ theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_of_isLipschitzDomain {p : 
     (tsub_pos_of_lt ((div_lt_one (pos_of_gt hp)).2 hp))
     (fun k => exists_morreyEmbeddingL_of_isLipschitzDomain k hp le_self_add le_rfl hΩ hb) j
 
-/-- **Continuous representatives are `Cʲ`.** Let `Ω` be a bounded Lipschitz domain in a nontrivial
-finite-dimensional real inner product space `F` of dimension `n`, and let `n < p < ∞`. If the value
-of `u ∈ W^{j+1,p}(Ω)` agrees almost everywhere on `Ω` with a function `g` continuous on `Ω`, then
-`g` is `Cʲ` on `Ω`. -/
+/-- *Continuous representatives are $`C^j`.* Let {lean}`Ω` be a bounded Lipschitz domain in a
+nontrivial finite-dimensional real inner product space {lean}`F` of dimension $`n`, and let
+$`n < p < \infty`. If the value of $`u \in W^{j+1,p}(\Omega)` agrees almost everywhere on {lean}`Ω`
+with a function {lean}`g` continuous on {lean}`Ω`, then {lean}`g` is $`C^j` on {lean}`Ω`. -/
 theorem contDiffOn_of_value_ae_eq_of_isLipschitzDomain {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     {Ω : Opens F} (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
     (hp : (finrank ℝ F : ℝ≥0) < p) {j : ℕ} (u : Wkp volume Ω p (j + 1)) {g : F → ℝ}

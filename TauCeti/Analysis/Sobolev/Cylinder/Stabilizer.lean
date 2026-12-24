@@ -16,75 +16,83 @@ import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.Sobolev.Strip.Stabilizer
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilizing Fredholm operators on the cylinder by test sections and smooth sections
 
-A Fredholm operator `D` with values in `L²(ℝ × S¹, W)` need not be onto. Its cokernel is
-finite-dimensional, and adjoining a finite-dimensional space `S` of sections that complements the
-range of `D` makes the stabilized operator `(ξ, σ) ↦ D ξ + σ` onto, without changing its kernel:
-since `S` meets the range of `D` only in `0`, that kernel is `ker D × {0}`
-(`ContinuousLinearMap.ker_coprod_of_disjoint_range`). This is how the linear gluing of
-Cauchy–Riemann and Floer operators handles pieces with cokernel: the stabilized gluing theorem
-`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`
+A Fredholm operator $`D` with values in $`L^2(\mathbb{R} \times S^1, W)` need not be onto. Its
+cokernel is finite-dimensional, and adjoining a finite-dimensional space $`S` of sections that
+complements the range of $`D` makes the stabilized operator $`(\xi, \sigma) \mapsto D \xi + \sigma`
+onto, without changing its kernel: since $`S` meets the range of $`D` only in $`0`, that kernel is
+$`\ker D \times \{0\}` ({name}`ContinuousLinearMap.ker_coprod_of_disjoint_range`). This is how the
+linear gluing of Cauchy–Riemann and Floer operators handles pieces with cokernel: the stabilized
+gluing theorem
+{name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`
 needs stabilizers whose sections vanish near the ends that are glued, and bounded linear right
 inverses of the stabilized pieces.
 
-This file constructs such stabilizers out of test sections, the `C²` sections of the cylinder that
-vanish for `|s|` large (`TauCeti.CylinderSobolev.testSection`), whose `L²` classes are dense
-(`TauCeti.CylinderSobolev.dense_testSectionLp`).
+This file constructs such stabilizers out of test sections, the $`C^2` sections of the cylinder that
+vanish for $`|s|` large ({name}`TauCeti.CylinderSobolev.testSection`), whose $`L^2` classes are
+dense ({name}`TauCeti.CylinderSobolev.dense_testSectionLp`).
 
-* **Bounded support.** A finite-dimensional space of classes of test sections has a common bound
-  `T` with all its sections vanishing for `|s| > T`
-  (`TauCeti.CylinderSobolev.exists_forall_ae_eq_zero_of_le_testSectionLp`), so beyond any
-  `T' ≥ T` they vanish on either side (`TauCeti.StripSobolev.ae_subtypeL_eq_zero_of_lt`,
-  `TauCeti.StripSobolev.ae_subtypeL_eq_zero_of_lt_neg`).
-* **Stabilizers.** A Fredholm operator `D` from a Banach space into `L²` has a stabilizer `S` made
+* *Bounded support.* A finite-dimensional space of classes of test sections has a common bound
+  $`T` with all its sections vanishing for $`|s| > T`
+  ({forward}`TauCeti.CylinderSobolev.exists_forall_ae_eq_zero_of_le_testSectionLp`), so beyond any
+  $`T' \ge T` they vanish on either side ({name}`TauCeti.StripSobolev.ae_subtypeL_eq_zero_of_lt`,
+  {name}`TauCeti.StripSobolev.ae_subtypeL_eq_zero_of_lt_neg`).
+* *Stabilizers.* A Fredholm operator $`D` from a Banach space into $`L^2` has a stabilizer $`S` made
   of test sections, a topological complement of its range, hence finite-dimensional and isomorphic
-  to the cokernel of `D`. The sections of `S` vanish for `|s|` large, and the stabilized operator
+  to the cokernel of $`D`. The sections of $`S` vanish for $`|s|` large, and the stabilized operator
   has a bounded linear right inverse
-  (`ContinuousLinearMap.IsFredholm.exists_le_testSectionLp_isTopCompl`, from the general
-  `ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_rightInverse_coprod_of_dense`).
-* **Gluing Fredholm pieces.** For two first-order operators `D₁`, `D₂` on the cylinder with
-  matching ends, Fredholm on `W^{1,2}`, such stabilizers `S₁` and `S₂` stabilize every glued
-  operator `D_R` with a long neck, with right inverses of `D_R ⊕ j_R` bounded independently of `R`
-  (`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm`).
+  ({forward}`ContinuousLinearMap.IsFredholm.exists_le_testSectionLp_isTopCompl`, from the general
+  {name}`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_rightInverse_coprod_of_dense`).
+* *Gluing Fredholm pieces.* For two first-order operators $`D_1`, $`D_2` on the cylinder with
+  matching ends, Fredholm on $`W^{1,2}`, such stabilizers $`S_1` and $`S_2` stabilize every glued
+  operator $`D_R` with a long neck, with right inverses of $`D_R \oplus j_R` bounded independently
+  of $`R`
+  ({forward (full := TauCeti.CylinderSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm)}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm`).
   No surjectivity of the pieces is assumed.
 
-**Smooth stabilizers supported in a compact piece.**
+*Smooth stabilizers supported in a compact piece.*
 
-* `TauCeti.CylinderSobolev.smoothSectionLp W T` is the space of classes in
-  `L²(ℝ × S¹, W) = L²(ℝ × [0, 1], W)` of the smooth maps `ℝ × ℝ → W` whose support is a compact
-  subset of `[-T, T] × (0, 1)`. Such a map vanishes near `t = 0` and `t = 1`, so its extension
-  by periodicity in `t` is a smooth section of the cylinder vanishing for `|s| > T`
-  (`TauCeti.CylinderSobolev.exists_periodic_of_mem_smoothSectionLp`). In particular the elements
-  of `smoothSectionLp W T` vanish for `|s| > T`
-  (`TauCeti.CylinderSobolev.ae_eq_zero_of_mem_smoothSectionLp`).
-* These sections are dense in `L²` as `T` varies
-  (`TauCeti.CylinderSobolev.dense_iUnion_smoothSectionLp`): smooth compactly supported maps on
-  the plane are dense in `L²` of the strip (`MeasureTheory.Lp.dense_hasCompactSupport_contDiff`),
-  and multiplying them by cutoffs in `t` that vanish near `t = 0` and `t = 1` approximates them
-  in `L²`.
-* Every Fredholm operator `D` with values in `L²(ℝ × S¹, W)` has a stabilizer
-  in `smoothSectionLp W T` for some `T`
-  (`TauCeti.CylinderSobolev.exists_le_smoothSectionLp_isTopCompl_range`): the stabilizer can be
-  chosen inside any dense subspace of the target
-  (`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_range_of_dense`), and its finitely
-  many generators are supported in a common compact piece. Then `(ξ, σ) ↦ D ξ + σ` is onto,
-  with kernel `ker D × {0}`. Two Fredholm operators have such stabilizers supported in one common
-  compact piece, with bounded linear right inverses of the stabilized operators
-  (`TauCeti.CylinderSobolev.exists_le_smoothSectionLp_isTopCompl_rightInverse_coprod`).
-* For two Fredholm first-order operators `D₁` and `D₂` on the cylinder with matching ends, such
-  smooth stabilizers, supported in a common compact piece, stabilize every glued operator `D_R`
-  with a long neck, with right inverses of `D_R ⊕ j_R` bounded independently of `R`
-  (`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm_smooth`).
+* {forward}`TauCeti.CylinderSobolev.smoothSectionLp` of $`W` and $`T` is the space of classes in
+  $`L^2(\mathbb{R} \times S^1, W) = L^2(\mathbb{R} \times [0, 1], W)` of the smooth maps
+  $`\mathbb{R} \times \mathbb{R} \to W` whose support is a compact subset of
+  $`[-T, T] \times (0, 1)`. Such a map vanishes near $`t = 0` and $`t = 1`, so its extension by
+  periodicity in $`t` is a smooth section of the cylinder vanishing for $`|s| > T`
+  ({forward}`TauCeti.CylinderSobolev.exists_periodic_of_mem_smoothSectionLp`). In particular the
+  elements of {forward_lean (ns := TauCeti.CylinderSobolev)}`smoothSectionLp W T` vanish for
+  $`|s| > T`
+  ({forward}`TauCeti.CylinderSobolev.ae_eq_zero_of_mem_smoothSectionLp`).
+* These sections are dense in $`L^2` as $`T` varies
+  ({forward}`TauCeti.CylinderSobolev.dense_iUnion_smoothSectionLp`): smooth compactly supported maps
+  on the plane are dense in $`L^2` of the strip
+  ({name}`MeasureTheory.Lp.dense_hasCompactSupport_contDiff`), and multiplying them by cutoffs in
+  $`t` that vanish near $`t = 0` and $`t = 1` approximates them in $`L^2`.
+* Every Fredholm operator $`D` with values in $`L^2(\mathbb{R} \times S^1, W)` has a stabilizer in
+  {forward (full := TauCeti.CylinderSobolev.smoothSectionLp)}`smoothSectionLp` of $`W` and $`T` for
+  some $`T` ({forward}`TauCeti.CylinderSobolev.exists_le_smoothSectionLp_isTopCompl_range`): the
+  stabilizer can be chosen inside any dense subspace of the target
+  ({name}`ContinuousLinearMap.IsFredholm.exists_le_isTopCompl_range_of_dense`), and its finitely
+  many generators are supported in a common compact piece. Then
+  $`(\xi, \sigma) \mapsto D \xi + \sigma` is onto, with kernel $`\ker D \times \{0\}`. Two Fredholm
+  operators have such stabilizers supported in one common compact piece, with bounded linear right
+  inverses of the stabilized operators
+  ({forward}`TauCeti.CylinderSobolev.exists_le_smoothSectionLp_isTopCompl_rightInverse_coprod`).
+* For two Fredholm first-order operators $`D_1` and $`D_2` on the cylinder with matching ends, such
+  smooth stabilizers, supported in a common compact piece, stabilize every glued operator $`D_R`
+  with a long neck, with right inverses of $`D_R \oplus j_R` bounded independently of $`R`
+  ({forward (full := TauCeti.CylinderSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm_smooth)}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm_smooth`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator by a finite-dimensional space complementing its range) and
   Chapter 10 (linear gluing).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3.
 -/
 
@@ -104,8 +112,8 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 /-! ### Stabilizers made of test sections -/
 
-/-- **Bounded support of finitely many test sections.** The sections of a finite-dimensional
-space of `L²` classes of test sections all vanish for `|s|` beyond a common bound `T`. -/
+/-- *Bounded support of finitely many test sections.* The sections of a finite-dimensional
+space of $`L^2` classes of test sections all vanish for $`|s|` beyond a common bound $`T`. -/
 theorem exists_forall_ae_eq_zero_of_le_testSectionLp {S : Submodule ℝ (Lp W 2 stripMeasure)}
     (hS : S ≤ testSectionLp W) [FiniteDimensional ℝ S] :
     ∃ T : ℝ, ∀ η ∈ S, ∀ᵐ z ∂stripMeasure, T < |z.1| → η z = 0 :=
@@ -117,10 +125,11 @@ theorem exists_forall_ae_eq_zero_of_le_testSectionLp {S : Submodule ℝ (Lp W 2 
 /-! ### Smooth stabilizers supported in a compact piece of the cylinder -/
 
 variable (W) in
-/-- The classes in `L²(ℝ × S¹, W)`, realized as `L²` of the strip `ℝ × [0, 1]`, of the smooth maps
-`ξ : ℝ × ℝ → W` whose topological support lies in `[-T, T] × (0, 1)`. The support is then compact
-and stays away from the lines `t = 0` and `t = 1`, so `ξ` is also a smooth section of the cylinder
-`ℝ × S¹`, extended by periodicity in `t`. -/
+/-- The classes in $`L^2(\mathbb{R} \times S^1, W)`, realized as $`L^2` of the strip
+$`\mathbb{R} \times [0, 1]`, of the smooth maps $`\xi : \mathbb{R} \times \mathbb{R} \to W` whose
+topological support lies in $`[-T, T] \times (0, 1)`. The support is then compact and stays away
+from the lines $`t = 0` and $`t = 1`, so $`\xi` is also a smooth section of the cylinder
+$`\mathbb{R} \times S^1`, extended by periodicity in $`t`. -/
 def smoothSectionLp (T : ℝ) : Submodule ℝ (Lp W 2 stripMeasure) where
   carrier := {η | ∃ ξ : ℝ × ℝ → W, ContDiff ℝ ∞ ξ ∧ tsupport ξ ⊆ Icc (-T) T ×ˢ Ioo 0 1 ∧
     η =ᵐ[stripMeasure] ξ}
@@ -134,19 +143,19 @@ def smoothSectionLp (T : ℝ) : Submodule ℝ (Lp W 2 stripMeasure) where
     exact ⟨c • ξ, contDiff_const.smul hξ, (tsupport_smul_subset_right _ _).trans hξs,
       (Lp.coeFn_smul c η).trans (hη.const_smul c)⟩
 
-/-- Membership in `TauCeti.CylinderSobolev.smoothSectionLp`. -/
+/-- Membership in {name}`TauCeti.CylinderSobolev.smoothSectionLp`. -/
 theorem mem_smoothSectionLp_iff {T : ℝ} {η : Lp W 2 stripMeasure} :
     η ∈ smoothSectionLp W T ↔ ∃ ξ : ℝ × ℝ → W, ContDiff ℝ ∞ ξ ∧
       tsupport ξ ⊆ Icc (-T) T ×ˢ Ioo 0 1 ∧ η =ᵐ[stripMeasure] ξ :=
   Iff.rfl
 
-/-- The spaces of sections supported in `[-T, T] × (0, 1)` increase with `T`. -/
+/-- The spaces of sections supported in $`[-T, T] \times (0, 1)` increase with $`T`. -/
 theorem smoothSectionLp_mono : Monotone (smoothSectionLp W) := by
   intro T T' h η ⟨ξ, hξ, hξs, hη⟩
   exact ⟨ξ, hξ, hξs.trans (prod_mono (Icc_subset_Icc (neg_le_neg h) h) le_rfl), hη⟩
 
-/-- An element of `TauCeti.CylinderSobolev.smoothSectionLp W T` vanishes almost everywhere on
-`|s| > T`. -/
+/-- An element of {lean}`TauCeti.CylinderSobolev.smoothSectionLp W T` vanishes almost everywhere on
+$`|s| > T`. -/
 theorem ae_eq_zero_of_mem_smoothSectionLp {T : ℝ} {η : Lp W 2 stripMeasure}
     (hη : η ∈ smoothSectionLp W T) : ∀ᵐ z ∂stripMeasure, T < |z.1| → η z = 0 := by
   obtain ⟨ξ, -, hξs, hηξ⟩ := hη
@@ -154,9 +163,10 @@ theorem ae_eq_zero_of_mem_smoothSectionLp {T : ℝ} {η : Lp W 2 stripMeasure}
   rw [hz]
   exact image_eq_zero_of_notMem_tsupport fun h ↦ (abs_le.2 (hξs h).1).not_gt hT
 
-/-- **Periodic representatives.** An element of `TauCeti.CylinderSobolev.smoothSectionLp W T` is
-the class of a smooth section of the cylinder vanishing for `|s| > T`: a smooth map
-`ξ : ℝ × ℝ → W` of period one in `t` with `ξ (s, t) = 0` for `T < |s|`. -/
+/-- *Periodic representatives.* An element of {lean}`TauCeti.CylinderSobolev.smoothSectionLp W T` is
+the class of a smooth section of the cylinder vanishing for $`|s| > T`: a smooth map
+$`\xi : \mathbb{R} \times \mathbb{R} \to W` of period one in $`t` with $`\xi (s, t) = 0` for
+$`T < |s|`. -/
 theorem exists_periodic_of_mem_smoothSectionLp {T : ℝ} {η : Lp W 2 stripMeasure}
     (hη : η ∈ smoothSectionLp W T) :
     ∃ ξ : ℝ × ℝ → W, ContDiff ℝ ∞ ξ ∧ (∀ s t, ξ (s, t + 1) = ξ (s, t)) ∧
@@ -185,9 +195,9 @@ theorem exists_periodic_of_mem_smoothSectionLp {T : ℝ} {η : Lp W 2 stripMeasu
   · filter_upwards [hηξ, ae_mem_openStrip] with z hz hz'
     rw [hz, Int.fract_eq_self.2 ⟨hz'.2.1.le, hz'.2.2⟩]
 
-/-- The cutoff `ψₙ(t) = β((n + 1) t - 1) β((n + 1) (1 - t) - 1)`, for `β` the smooth transition
-from `0` to `1`: it vanishes for `t ≤ 1 / (n + 1)` and for `t ≥ 1 - 1 / (n + 1)`, and it takes
-values in `[0, 1]`. -/
+/-- The cutoff $`\psi_n(t) = \beta((n + 1) t - 1) \beta((n + 1) (1 - t) - 1)`, for $`\beta` the
+smooth transition from $`0` to $`1`: it vanishes for $`t \le 1 / (n + 1)` and for
+$`t \ge 1 - 1 / (n + 1)`, and it takes values in $`[0, 1]`. -/
 private def boundaryCutoff (n : ℕ) (t : ℝ) : ℝ :=
   Real.smoothTransition ((n + 1) * t - 1) * Real.smoothTransition ((n + 1) * (1 - t) - 1)
 
@@ -202,7 +212,7 @@ private theorem boundaryCutoff_le_one (n : ℕ) (t : ℝ) : boundaryCutoff n t �
   (mul_le_mul (Real.smoothTransition.le_one _) (Real.smoothTransition.le_one _)
     (Real.smoothTransition.nonneg _) zero_le_one).trans_eq (one_mul 1)
 
-/-- The cutoff `ψₙ` vanishes outside `[1 / (n + 1), 1 - 1 / (n + 1)]`. -/
+/-- The cutoff $`\psi_n` vanishes outside $`[1 / (n + 1), 1 - 1 / (n + 1)]`. -/
 private theorem mem_Icc_of_boundaryCutoff_ne_zero {n : ℕ} {t : ℝ} (h : boundaryCutoff n t ≠ 0) :
     t ∈ Icc (1 / ((n : ℝ) + 1)) (1 - 1 / ((n : ℝ) + 1)) := by
   have hn : (0 : ℝ) < n + 1 := by positivity
@@ -216,7 +226,8 @@ private theorem mem_Icc_of_boundaryCutoff_ne_zero {n : ℕ} {t : ℝ} (h : bound
     have := (lt_div_iff₀' hn).1 (show 1 - t < 1 / (n + 1) by linarith [not_le.1 ht])
     linarith
 
-/-- On the open interval `(0, 1)` the cutoffs `ψₙ` tend to `1`: they are eventually equal to it. -/
+/-- On the open interval $`(0, 1)` the cutoffs $`\psi_n` tend to $`1`: they are eventually equal to
+it. -/
 private theorem tendsto_boundaryCutoff {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     Tendsto (fun n ↦ boundaryCutoff n t) atTop (𝓝 1) := by
   obtain ⟨ht0, ht1⟩ := ht
@@ -234,8 +245,8 @@ private theorem tendsto_boundaryCutoff {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
     Real.smoothTransition.one_of_one_le (by linarith), mul_one]
 
 variable (W) in
-/-- **Density of smooth compactly supported sections.** The smooth sections supported in compact
-pieces `[-T, T] × (0, 1)` of the cylinder are dense in `L²(ℝ × S¹, W)`. -/
+/-- *Density of smooth compactly supported sections.* The smooth sections supported in compact
+pieces $`[-T, T] \times (0, 1)` of the cylinder are dense in $`L^2(\mathbb{R} \times S^1, W)`. -/
 theorem dense_iUnion_smoothSectionLp :
     Dense (⋃ T, (smoothSectionLp W T : Set (Lp W 2 stripMeasure))) := by
   -- Smooth maps of compact support on the plane are dense in `L²` of the strip; it remains to
@@ -268,10 +279,11 @@ theorem dense_iUnion_smoothSectionLp :
 
 /-! ### Stabilizers of Fredholm operators -/
 
-/-- **Smooth compactly supported stabilizers.** For every Fredholm operator `D` with values in
-`L²(ℝ × S¹, W)` there are a compact piece `[-T, T] × (0, 1)` of the cylinder and a
-finite-dimensional space `S` of smooth sections supported in it which is a topological complement
-of the range of `D`. Then `(ξ, σ) ↦ D ξ + σ` is onto, with kernel `ker D × {0}`. -/
+/-- *Smooth compactly supported stabilizers.* For every Fredholm operator {lean}`D` with values in
+$`L^2(\mathbb{R} \times S^1, W)` there are a compact piece $`[-T, T] \times (0, 1)` of the cylinder
+and a finite-dimensional space $`S` of smooth sections supported in it which is a topological
+complement of the range of {lean}`D`. Then $`(\xi, \sigma) \mapsto D \xi + \sigma` is onto, with
+kernel $`\ker D \times \{0\}`. -/
 theorem exists_le_smoothSectionLp_isTopCompl_range {X : Type*} [AddCommGroup X] [Module ℝ X]
     [TopologicalSpace X] {D : X →L[ℝ] Lp W 2 stripMeasure} (hD : D.IsFredholm) :
     ∃ T, ∃ S : Submodule ℝ (Lp W 2 stripMeasure), S ≤ smoothSectionLp W T ∧
@@ -289,11 +301,12 @@ theorem exists_le_smoothSectionLp_isTopCompl_range {X : Type*} [AddCommGroup X] 
     smoothSectionLp_mono.directed_le hSD
   exact ⟨T, S, hT, hSfin, hS, hsurj, hker⟩
 
-/-- **Smooth stabilizers of two Fredholm operators with a common support.** For Fredholm operators
-`D₁` and `D₂` with values in `L²(ℝ × S¹, W)` there are a compact piece `[-T, T] × (0, 1)` of the
-cylinder and finite-dimensional spaces `S₁` and `S₂` of smooth sections supported in it,
-topological complements of the ranges of `D₁` and `D₂`, such that the stabilized operators
-`(ξ, σ) ↦ Dᵢ ξ + σ` have bounded linear right inverses. -/
+/-- *Smooth stabilizers of two Fredholm operators with a common support.* For Fredholm operators
+{lean}`D₁` and {lean}`D₂` with values in $`L^2(\mathbb{R} \times S^1, W)` there are a compact piece
+$`[-T, T] \times (0, 1)` of the cylinder and finite-dimensional spaces $`S_1` and $`S_2` of smooth
+sections supported in it, topological complements of the ranges of {lean}`D₁` and {lean}`D₂`, such
+that the stabilized operators $`(\xi, \sigma) \mapsto D_i \xi + \sigma` have bounded linear right
+inverses. -/
 theorem exists_le_smoothSectionLp_isTopCompl_rightInverse_coprod {E₁ E₂ : Type*}
     [AddCommGroup E₁] [Module ℝ E₁] [TopologicalSpace E₁] [IsTopologicalAddGroup E₁]
     [AddCommGroup E₂] [Module ℝ E₂] [TopologicalSpace E₂] [IsTopologicalAddGroup E₂]
@@ -323,11 +336,12 @@ open TauCeti.CylinderSobolev TauCeti.StripSobolev
 variable {E W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
 
-/-- **Stabilizing a Fredholm operator by test sections.** A Fredholm operator `D` from a Banach
-space into `L²(ℝ × [0, 1], W)` has a stabilizer `S` made of `L²` classes of test sections that is
-a topological complement of the range of `D`, hence finite-dimensional and isomorphic to the
-cokernel of `D`. Its sections all vanish for `|s|` beyond some `T`, and the stabilized operator
-`(ξ, σ) ↦ D ξ + σ` has a bounded linear right inverse `Q`. -/
+/-- *Stabilizing a Fredholm operator by test sections.* A Fredholm operator {lean}`D` from a Banach
+space into $`L^2(\mathbb{R} \times [0, 1], W)` has a stabilizer $`S` made of $`L^2` classes of test
+sections that is a topological complement of the range of {lean}`D`, hence finite-dimensional and
+isomorphic to the cokernel of {lean}`D`. Its sections all vanish for $`|s|` beyond some $`T`, and
+the stabilized operator $`(\xi, \sigma) \mapsto D \xi + \sigma` has a bounded linear right inverse
+$`Q`. -/
 theorem IsFredholm.exists_le_testSectionLp_isTopCompl {D : E →L[ℝ] Lp W 2 stripMeasure}
     (hD : D.IsFredholm) :
     ∃ S ≤ testSectionLp W, S.IsTopCompl D.range ∧ FiniteDimensional ℝ S ∧
@@ -347,13 +361,13 @@ open StripSobolev
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W]
 
-/-- **Linear gluing of Fredholm pieces.** Let `D₁` and `D₂` be first-order operators on the
-cylinder with essentially bounded coefficient fields `M₁` and `M₂` whose ends match, Fredholm from
-`W^{1,2}` to `L²`. There are stabilizers `S₁` and `S₂` made of `L²` classes of test sections,
-topological complements of the ranges of `D₁` and `D₂`, such that for every sufficiently long neck
-the glued operator `D_R`, stabilized by the translates `j_R` of `S₁` and `S₂` to the two ends of
-the neck (`TauCeti.StripSobolev.gluedStabilizer`), has a bounded linear right inverse of norm at
-most a constant `C` independent of `R`. -/
+/-- *Linear gluing of Fredholm pieces.* Let $`D_1` and $`D_2` be first-order operators on the
+cylinder with essentially bounded coefficient fields {lean}`M₁` and {lean}`M₂` whose ends match,
+Fredholm from $`W^{1,2}` to $`L^2`. There are stabilizers $`S_1` and $`S_2` made of $`L^2` classes
+of test sections, topological complements of the ranges of $`D_1` and $`D_2`, such that for every
+sufficiently long neck the glued operator $`D_R`, stabilized by the translates $`j_R` of $`S_1` and
+$`S_2` to the two ends of the neck ({name}`TauCeti.StripSobolev.gluedStabilizer`), has a bounded
+linear right inverse of norm at most a constant $`C` independent of $`R`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W} {M : ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)
@@ -379,16 +393,18 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_is
   exact ⟨S₁, S₂, hS₁, hS₂, hc₁, hc₂, 4 * (‖Q₁‖ + ‖Q₂‖), R₀, hR₀⟩
 
 omit [CompleteSpace V] in
-/-- **Stabilized linear gluing of Fredholm operators.** Let `D₁` and `D₂` be the realizations
-`W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, W)` of first-order operators with essentially bounded coefficient
-fields `M₁` and `M₂` whose ends match, `M₁(s, ·) → M` as `s → +∞` and `M₂(s, ·) → M` as
-`s → -∞`, and suppose that `D₁` and `D₂` are Fredholm. Then there are finite-dimensional spaces
-`S₁` and `S₂` of smooth sections supported in a common compact piece `[-T, T] × (0, 1)` of the
-cylinder, complementing the ranges of `D₁` and `D₂`, and a constant `C`, such that for every
-sufficiently long neck `R` the glued operator `D_R` of
-`TauCeti.gluedCoeff (Function.curry M₁) (Function.curry M₂) R`, stabilized by the translates
-`j_R (σ₁, σ₂) = σ₁(· + R, ·) + σ₂(· - R, ·)`
-(`TauCeti.StripSobolev.gluedStabilizer`), has a bounded right inverse of norm at most `C`. -/
+/-- *Stabilized linear gluing of Fredholm operators.* Let $`D_1` and $`D_2` be the realizations
+$`W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, W)` of first-order operators with
+essentially bounded coefficient fields {lean}`M₁` and {lean}`M₂` whose ends match,
+$`M_1(s, \cdot) \to M` as $`s \to +\infty` and $`M_2(s, \cdot) \to M` as $`s \to -\infty`, and
+suppose that $`D_1` and $`D_2` are Fredholm. Then there are finite-dimensional spaces $`S_1` and
+$`S_2` of smooth sections supported in a common compact piece $`[-T, T] \times (0, 1)` of the
+cylinder, complementing the ranges of $`D_1` and $`D_2`, and a constant $`C`, such that for every
+sufficiently long neck $`R` the glued operator $`D_R` of
+{lean}`TauCeti.gluedCoeff (Function.curry M₁) (Function.curry M₂)` at $`R`, stabilized by the
+translates
+$`j_R (\sigma_1, \sigma_2) = \sigma_1(\cdot + R, \cdot) + \sigma_2(\cdot - R, \cdot)`
+({name}`TauCeti.StripSobolev.gluedStabilizer`), has a bounded right inverse of norm at most $`C`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff_of_isFredholm_smooth
     {M₁ M₂ : ℝ × ℝ → V × V × V →L[ℝ] W} {M : ℝ → V × V × V →L[ℝ] W}
     (hM₁ : MemLp M₁ ∞ stripMeasure) (hM₂ : MemLp M₂ ∞ stripMeasure)

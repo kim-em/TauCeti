@@ -20,56 +20,64 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.OperatorField.Comp
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ladyzhenskaya's inequality in dimension two
 
-Let `E` be a two-dimensional real inner product space with its volume measure. Ladyzhenskaya's
-inequality bounds the `L⁴` norm of a function on `E` by its `L²` norm and the `L²` norm of its
-derivative,
+Let $`E` be a two-dimensional real inner product space with its volume measure. Ladyzhenskaya's
+inequality bounds the $`L^4` norm of a function on $`E` by its $`L^2` norm and the $`L^2` norm of
+its derivative,
 
-`‖u‖₄² ≤ ‖u‖₂ ‖∇u‖₂`, that is, `∫ ‖u‖⁴ ≤ (∫ ‖u‖²) (∫ ‖∇u‖²)`.
+$`\|u\|_4^2 \le \|u\|_2 \|\nabla u\|_2`, that is,
+$`\int \|u\|^4 \le \left(\int \|u\|^2\right) \left(\int \|\nabla u\|^2\right)`.
 
-This is the two-dimensional Gagliardo–Nirenberg inequality with the exponent `θ = 1 / 2` forced by
-scaling. It is the estimate that controls the convective term of the two-dimensional
-Navier–Stokes equations in the energy space. Here `‖∇u x‖` is the operator norm of
-`fderiv ℝ u x`, which is at most its Hilbert–Schmidt norm; with the Hilbert–Schmidt norm the
-classical statement carries the constant `2`, which the inequality above improves.
+This is the two-dimensional Gagliardo–Nirenberg inequality with the exponent $`\theta = 1 / 2`
+forced by scaling. It is the estimate that controls the convective term of the two-dimensional
+Navier–Stokes equations in the energy space. Here $`\|\nabla u x\|` is the operator norm of
+$`\operatorname{fderiv}(\mathbb{R}, u, x)`, which is at most its Hilbert–Schmidt norm; with the
+Hilbert–Schmidt norm the classical statement carries the constant $`2`, which the inequality above
+improves.
 
 ## Main results
 
-* `OrthonormalBasis.lintegral_eNorm_pow_four_le`: the product form
-  `∫ ‖u‖⁴ ≤ (∫ ‖u‖ ‖∂₁u‖) (∫ ‖u‖ ‖∂₂u‖)` for the partial derivatives along an orthonormal
-  basis, for a compactly supported `C¹` map `u` with values in a real inner product space.
-* `TauCeti.eLpNorm_four_sq_le_of_finrank_eq_two` and
-  `TauCeti.integral_norm_pow_four_le_of_finrank_eq_two`: Ladyzhenskaya's inequality for compactly
-  supported `C¹` maps, in `eLpNorm` and in integral form.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_four_sq_le_of_finrank_eq_two`: the inequality for fields in
-  `L²`, with values in a real Hilbert space, that have a weak derivative in `L²`.
-* `TauCeti.W1p.eLpNorm_value_four_sq_le_of_finrank_eq_two` and
-  `TauCeti.W1p.memLp_value_four_of_finrank_eq_two`: the inequality on `W^{1,2}(E)`, so
-  `W^{1,2}(E)` embeds in `L⁴(E)`.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_four_sq_le_four_mul_of_finrank_eq_two`: the inequality
-  `‖V‖₄² ≤ 4 ‖V‖₂ ‖W‖₂` for fields of operators `V` with weak derivative `W`, with pointwise
-  operator norms, from the inequality for the two columns of `V` in an orthonormal basis, and
-  the resulting embedding `TauCeti.HasWeakFDerivOn.memLp_four_of_finrank_eq_two` into `L⁴`.
+* {forward}`OrthonormalBasis.lintegral_eNorm_pow_four_le`: the product form
+  $`\int \|u\|^4 \le \left(\int \|u\| \|\partial_1 u\|\right) \left(\int \|u\| \|\partial_2 u\|\right)`
+  for the partial derivatives along an orthonormal basis, for a compactly supported $`C^1` map $`u`
+  with values in a real inner product space.
+* {forward}`TauCeti.eLpNorm_four_sq_le_of_finrank_eq_two` and
+  {forward}`TauCeti.integral_norm_pow_four_le_of_finrank_eq_two`: Ladyzhenskaya's inequality for
+  compactly supported $`C^1` maps, in {name}`MeasureTheory.eLpNorm` and in integral form.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_four_sq_le_of_finrank_eq_two`: the inequality for fields
+  in $`L^2`, with values in a real Hilbert space, that have a weak derivative in $`L^2`.
+* {forward}`TauCeti.W1p.eLpNorm_value_four_sq_le_of_finrank_eq_two` and
+  {forward}`TauCeti.W1p.memLp_value_four_of_finrank_eq_two`: the inequality on $`W^{1,2}(E)`, so
+  $`W^{1,2}(E)` embeds in $`L^4(E)`.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_four_sq_le_four_mul_of_finrank_eq_two`: the inequality
+  $`\|V\|_4^2 \le 4 \|V\|_2 \|W\|_2` for fields of operators $`V` with weak derivative $`W`, with
+  pointwise operator norms, from the inequality for the two columns of $`V` in an orthonormal basis,
+  and the resulting embedding {forward}`TauCeti.HasWeakFDerivOn.memLp_four_of_finrank_eq_two` into
+  $`L^4`.
 
 ## Proof
 
-By the one-dimensional bound `‖v s‖² ≤ ∫ ‖v‖ ‖v'‖`
-(`HasCompactSupport.eNorm_sq_le_lintegral_eNorm_mul_eNorm_deriv`), applied on the horizontal and
-the vertical line through a point of the coordinate plane, `‖u (s, t)‖² ≤ A t` and
-`‖u (s, t)‖² ≤ B s`, where `A t` and `B s` integrate `‖u‖ ‖∂₁u‖` and `‖u‖ ‖∂₂u‖` along these
-lines. Multiplying and integrating by Tonelli's theorem gives the product form, which transfers to
-`E` through an orthonormal basis. Hölder's inequality `∫ ‖u‖ ‖∇u‖ ≤ ‖u‖₂ ‖∇u‖₂`
-(`TauCeti.lintegral_enorm_mul_enorm_le`) bounds each factor. The inequality extends to fields with
-a weak derivative by the density of smooth compactly supported fields
-(`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`), and `W^{1,2}(E)` is
-the real-valued case.
+By the one-dimensional bound $`\|v(s)\|^2 \le \int \|v\| \|v'\|`
+({name}`HasCompactSupport.eNorm_sq_le_lintegral_eNorm_mul_eNorm_deriv`), applied on the horizontal
+and the vertical line through a point of the coordinate plane, $`\|u(s, t)\|^2 \le A(t)` and
+$`\|u(s, t)\|^2 \le B(s)`, where $`A(t)` and $`B(s)` integrate $`\|u\| \|\partial_1 u\|` and
+$`\|u\| \|\partial_2 u\|` along these lines. Multiplying and integrating by Tonelli's theorem gives
+the product form, which transfers to $`E` through an orthonormal basis. Hölder's inequality
+$`\int \|u\| \|\nabla u\| \le \|u\|_2 \|\nabla u\|_2` ({name}`TauCeti.lintegral_enorm_mul_enorm_le`)
+bounds each factor. The inequality extends to fields with a weak derivative by the density of smooth
+compactly supported fields
+({name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`), and $`W^{1,2}(E)`
+is the real-valued case.
 
 ## References
 
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, 2nd ed.,
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, 2nd ed.,
   Gordon and Breach, 1969, Chapter 1, §1.
 -/
 
@@ -82,7 +90,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- Ladyzhenskaya's inequality on the coordinate plane `ℝ × ℝ`, in product form. -/
+/-- Ladyzhenskaya's inequality on the coordinate plane $`\mathbb{R} \times \mathbb{R}`, in product
+form. -/
 private theorem lintegral_eNorm_pow_four_le_prod {w : ℝ × ℝ → F} (hc : HasCompactSupport w)
     (hw : ContDiff ℝ 1 w) :
     ∫⁻ p, ‖w p‖ₑ ^ 4 ≤ (∫⁻ p, ‖w p‖ₑ * ‖fderiv ℝ w p (1, 0)‖ₑ) *
@@ -129,9 +138,10 @@ private theorem lintegral_eNorm_pow_four_le_prod {w : ℝ × ℝ → F} (hc : Ha
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Ladyzhenskaya's inequality in product form.** For an orthonormal basis `b` of a
-two-dimensional real inner product space and a compactly supported `C¹` map `u`,
-`∫ ‖u‖⁴ ≤ (∫ ‖u‖ ‖∂_{b 0} u‖) (∫ ‖u‖ ‖∂_{b 1} u‖)`. -/
+/-- *Ladyzhenskaya's inequality in product form.* For an orthonormal basis {lean}`b` of a
+two-dimensional real inner product space and a compactly supported $`C^1` map {lean}`u`,
+$`\int \|u\|^4 \le \left(\int \|u\| \|\partial_{b(0)} u\|\right) \left(\int \|u\| \|\partial_{b(1)} u\|\right)`.
+-/
 theorem _root_.OrthonormalBasis.lintegral_eNorm_pow_four_le (b : OrthonormalBasis (Fin 2) ℝ E)
     {u : E → F} (hc : HasCompactSupport u) (hu : ContDiff ℝ 1 u) :
     ∫⁻ x, ‖u x‖ₑ ^ 4 ≤ (∫⁻ x, ‖u x‖ₑ * ‖fderiv ℝ u x (b 0)‖ₑ) *
@@ -162,9 +172,10 @@ theorem _root_.OrthonormalBasis.lintegral_eNorm_pow_four_le (b : OrthonormalBasi
     he.lintegral_comp (f := fun x ↦ ‖u x‖ₑ * ‖fderiv ℝ u x (b 1)‖ₑ)
       (hu'.mul (continuous_eNorm.comp (hcu.clm_apply continuous_const)).measurable)] at key
 
-/-- **Ladyzhenskaya's inequality.** On a two-dimensional real inner product space, a compactly
-supported `C¹` map `u` with values in a real inner product space satisfies
-`‖u‖₄² ≤ ‖u‖₂ ‖∇u‖₂`, where `∇u = fderiv ℝ u` carries the operator norm. -/
+/-- *Ladyzhenskaya's inequality.* On a two-dimensional real inner product space, a compactly
+supported $`C^1` map {lean}`u` with values in a real inner product space satisfies
+$`\|u\|_4^2 \le \|u\|_2 \|\nabla u\|_2`, where $`\nabla u = \operatorname{fderiv}(\mathbb{R}, u)`
+carries the operator norm. -/
 theorem eLpNorm_four_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {u : E → F}
     (hc : HasCompactSupport u) (hu : ContDiff ℝ 1 u) :
     eLpNorm u 4 volume ^ 2 ≤ eLpNorm u 2 volume * eLpNorm (fderiv ℝ u) 2 volume := by
@@ -185,9 +196,9 @@ theorem eLpNorm_four_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {u : E →
   exact (b.lintegral_eNorm_pow_four_le hc hu).trans
     (mul_le_mul' ((hfac 0).trans hholder) ((hfac 1).trans hholder))
 
-/-- **Ladyzhenskaya's inequality**, integral form: on a two-dimensional real inner product space,
-a compactly supported `C¹` map `u` with values in a real inner product space satisfies
-`∫ ‖u‖⁴ ≤ (∫ ‖u‖²) (∫ ‖∇u‖²)`. -/
+/-- *Ladyzhenskaya's inequality*, integral form: on a two-dimensional real inner product space,
+a compactly supported $`C^1` map {lean}`u` with values in a real inner product space satisfies
+$`\int \|u\|^4 \le \left(\int \|u\|^2\right) \left(\int \|\nabla u\|^2\right)`. -/
 theorem integral_norm_pow_four_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {u : E → F}
     (hc : HasCompactSupport u) (hu : ContDiff ℝ 1 u) :
     ∫ x, ‖u x‖ ^ 4 ≤ (∫ x, ‖u x‖ ^ 2) * ∫ x, ‖fderiv ℝ u x‖ ^ 2 := by
@@ -210,9 +221,9 @@ theorem integral_norm_pow_four_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {u 
   simp only [ENNReal.toReal_pow, ENNReal.toReal_mul, toReal_eLpNorm] at hreal
   rwa [mul_pow, h4, h2, h2'] at hreal
 
-/-- **Ladyzhenskaya's inequality for weak derivatives.** On a two-dimensional real inner product
-space, a field `u ∈ L²` with values in a real Hilbert space and with a weak derivative `U ∈ L²`
-satisfies `‖u‖₄² ≤ ‖u‖₂ ‖U‖₂`. -/
+/-- *Ladyzhenskaya's inequality for weak derivatives.* On a two-dimensional real inner product
+space, a field $`u \in L^2` with values in a real Hilbert space and with a weak derivative
+$`U \in L^2` satisfies $`\|u\|_4^2 \le \|u\|_2 \|U\|_2`. -/
 theorem HasWeakFDerivOn.eLpNorm_four_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2) {u : E → F}
     {U : E → E →L[ℝ] F} (hu : HasWeakFDerivOn volume ⊤ u U) (hu2 : MemLp u 2) (hU : MemLp U 2) :
     eLpNorm u 4 volume ^ 2 ≤ eLpNorm u 2 volume * eLpNorm U 2 volume := by
@@ -224,8 +235,8 @@ theorem HasWeakFDerivOn.eLpNorm_four_sq_le_of_finrank_eq_two (hE : finrank ℝ E
       TauCeti.eLpNorm_four_sq_le_of_finrank_eq_two hE hφc
         (hφ.of_le (by exact_mod_cast le_top))) hu2 hU
 
-/-- **Ladyzhenskaya's inequality on `W^{1,2}(E)`.** On a two-dimensional real inner product
-space, every `u ∈ W^{1,2}(E)` satisfies `‖u‖₄² ≤ ‖u‖₂ ‖∇u‖₂`. -/
+/-- *Ladyzhenskaya's inequality on $`W^{1,2}(E)`.* On a two-dimensional real inner product
+space, every $`u \in W^{1,2}(E)` satisfies $`\|u\|_4^2 \le \|u\|_2 \|\nabla u\|_2`. -/
 theorem W1p.eLpNorm_value_four_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (u : W1p (volume : Measure E) ⊤ 2) :
     eLpNorm (W1p.value u) 4 volume ^ 2 ≤
@@ -241,7 +252,7 @@ theorem W1p.eLpNorm_value_four_sq_le_of_finrank_eq_two (hE : finrank ℝ E = 2)
   exact (W1p.hasWeakFDerivOn u).eLpNorm_four_sq_le_of_finrank_eq_two hE
     (Lp.memLp_of_restrict_coe_opens_top _) hg
 
-/-- On a two-dimensional real inner product space, `W^{1,2}(E)` embeds in `L⁴(E)`. -/
+/-- On a two-dimensional real inner product space, $`W^{1,2}(E)` embeds in $`L^4(E)`. -/
 theorem W1p.memLp_value_four_of_finrank_eq_two (hE : finrank ℝ E = 2)
     (u : W1p (volume : Measure E) ⊤ 2) : MemLp (W1p.value u) 4 volume := by
   have h := (W1p.eLpNorm_value_four_sq_le_of_finrank_eq_two hE u).trans_lt (ENNReal.mul_lt_top
@@ -253,7 +264,8 @@ section OperatorField
 
 variable [CompleteSpace F]
 
-/-- Ladyzhenskaya's inequality for one column `V (e)` of a field of operators, `‖e‖ = 1`. -/
+/-- Ladyzhenskaya's inequality for one column {lean}`V (e)` of a field of operators, $`\|e\| = 1`.
+-/
 private theorem eLpNorm_apply_four_sq_le (hE : finrank ℝ E = 2) {V : E → E →L[ℝ] F}
     {W : E → E →L[ℝ] E →L[ℝ] F} (hV : HasWeakFDerivOn volume ⊤ V W) (hV2 : MemLp V 2)
     (hW2 : MemLp W 2) {e : E} (he : ‖e‖ = 1) :
@@ -272,10 +284,10 @@ private theorem eLpNorm_apply_four_sq_le (hE : finrank ℝ E = 2) {V : E → E �
     (eLpNorm_mono (f := fun x ↦ L.comp (W x)) (g := W) hW'.aestronglyMeasurable hLW))
   simpa [L] using hle (V x)
 
-/-- **Ladyzhenskaya's inequality for fields of operators.** Let `E` have dimension two, and let
-`V ∈ L²`, a field of operators `E →L[ℝ] F` into an inner product space, have a weak derivative
-`W ∈ L²`. Then `‖V‖₄² ≤ 4 ‖V‖₂ ‖W‖₂`, with pointwise operator norms. The proof applies the scalar
-inequality to the two columns of `V` in an orthonormal basis. -/
+/-- *Ladyzhenskaya's inequality for fields of operators.* Let {lean}`E` have dimension two, and let
+$`V \in L^2`, a field of operators {lean}`E →L[ℝ] F` into an inner product space, have a weak
+derivative $`W \in L^2`. Then $`\|V\|_4^2 \le 4 \|V\|_2 \|W\|_2`, with pointwise operator norms. The
+proof applies the scalar inequality to the two columns of {lean}`V` in an orthonormal basis. -/
 theorem HasWeakFDerivOn.eLpNorm_four_sq_le_four_mul_of_finrank_eq_two (hE : finrank ℝ E = 2)
     {V : E → E →L[ℝ] F} {W : E → E →L[ℝ] E →L[ℝ] F} (hV : HasWeakFDerivOn volume ⊤ V W)
     (hV2 : MemLp V 2) (hW2 : MemLp W 2) :
@@ -310,9 +322,9 @@ theorem HasWeakFDerivOn.eLpNorm_four_sq_le_four_mul_of_finrank_eq_two (hE : finr
     _ ≤ 2 * (P + P) := by gcongr <;> exact hcol _
     _ = 4 * P := by ring
 
-/-- In dimension two, a field `V ∈ L²` of operators `E →L[ℝ] F` into an inner product space with
-a weak derivative `W ∈ L²` lies in `L⁴`, by Ladyzhenskaya's inequality
-`‖V‖₄² ≤ 4 ‖V‖₂ ‖W‖₂`. -/
+/-- In dimension two, a field $`V \in L^2` of operators {lean}`E →L[ℝ] F` into an inner product
+space with a weak derivative $`W \in L^2` lies in $`L^4`, by Ladyzhenskaya's inequality
+$`\|V\|_4^2 \le 4 \|V\|_2 \|W\|_2`. -/
 theorem HasWeakFDerivOn.memLp_four_of_finrank_eq_two (hE : finrank ℝ E = 2)
     {V : E → E →L[ℝ] F} {W : E → E →L[ℝ] E →L[ℝ] F} (hV : HasWeakFDerivOn volume ⊤ V W)
     (hV2 : MemLp V 2) (hW2 : MemLp W 2) : MemLp V 4 := by

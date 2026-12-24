@@ -8,54 +8,59 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Localization
 public import TauCeti.Analysis.Sobolev.Trace.Epigraph.Extension
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev extension through a Lipschitz boundary chart
 
-Let `Ω` be an open subset of the Euclidean product `ℝ × E` with a Lipschitz boundary chart: rigid
-coordinates `e` identify `Ω` inside the cylinder `normalCylinder a b` with the region above the
-graph of an `L`-Lipschitz function `φ` with `φ 0 = 0`. Let `ψ` be a smooth cutoff whose support
-lies, in chart coordinates, in the shorter cylinder `normalCylinder (a - 2 * L * b) b`. This file
-constructs a bounded operator
+Let $`\Omega` be an open subset of the Euclidean product $`\mathbb{R} \times E` with a Lipschitz
+boundary chart: rigid coordinates $`e` identify $`\Omega` inside the cylinder
+$`\operatorname{normalCylinder}(a, b)` with the region above the graph of an $`L`-Lipschitz function
+$`\varphi` with $`\varphi 0 = 0`. Let $`\psi` be a smooth cutoff whose support lies, in chart
+coordinates, in the shorter cylinder $`\operatorname{normalCylinder}(a - 2 \cdot L \cdot b, b)`.
+This file constructs a bounded operator
 
-`TauCeti.W1p.lipschitzChartExtensionL : W^{1,p}(Ω) →L[ℝ] W^{1,p}(ℝ × E)`
+{forward}`TauCeti.W1p.lipschitzChartExtensionL`
+$`: W^{1,p}(\Omega) \to W^{1,p}(\mathbb{R} \times E)`
 
-for every `1 ≤ p ≤ ∞`, whose value on `Ω` is `ψ u`
-(`TauCeti.W1p.restrictL_lipschitzChartExtensionL`) and which vanishes outside the chart cylinder
-(`TauCeti.W1p.value_lipschitzChartExtensionL_ae_eq_zero`). Its norm is at most `4 M (1 + L)²`
-when `ψ` and its gradient are bounded by `M`.
+for every $`1 \le p \le \infty`, whose value on $`\Omega` is $`\psi u`
+({forward}`TauCeti.W1p.restrictL_lipschitzChartExtensionL`) and which vanishes outside the chart
+cylinder ({forward}`TauCeti.W1p.value_lipschitzChartExtensionL_ae_eq_zero`). Its norm is at most
+$`4 M (1 + L)^2` when $`\psi` and its gradient are bounded by $`M`.
 
-The construction localizes `ψ u` to the whole epigraph in chart coordinates
-(`TauCeti.W1p.lipschitzChartLocalizeL`), extends across the graph by flattening and even
-reflection (`TauCeti.W1p.normalEpigraphExtensionL`), and returns to the original coordinates.
-The shorter normal radius of the support is what keeps the reflected function inside
-the chart cylinder: over a tangential point `y` with `‖y‖ < b`, the graph height satisfies
-`|φ y| ≤ L b`, so the reflection `t ↦ 2 φ y - t` maps `(-(a - 2 L b), a - 2 L b)` into `(-a, a)`.
-Without it the reflected values could reach points of `Ω` outside the chart, and the extension
-would not restrict to `ψ u`.
+The construction localizes $`\psi u` to the whole epigraph in chart coordinates
+({name}`TauCeti.W1p.lipschitzChartLocalizeL`), extends across the graph by flattening and even
+reflection ({name}`TauCeti.W1p.normalEpigraphExtensionL`), and returns to the original coordinates.
+The shorter normal radius of the support is what keeps the reflected function inside the chart
+cylinder: over a tangential point $`y` with $`\|y\| < b`, the graph height satisfies
+$`|\varphi y| \le L b`, so the reflection $`t \mapsto 2 \varphi y - t` maps
+$`(-(a - 2 L b), a - 2 L b)` into $`(-a, a)`. Without it the reflected values could reach points of
+$`\Omega` outside the chart, and the extension would not restrict to $`\psi u`.
 
 These local extensions are the boundary pieces of the classical extension operator for a bounded
 Lipschitz domain: one sums them over a partition of unity subordinate to a finite chart cover
-(`Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_cover`), together with the
+({name}`Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_cover`), together with the
 extension by zero of an interior piece.
 
 ## Main declarations
 
-* `TauCeti.W1p.lipschitzChartExtensionL`: the extension operator through one chart.
-* `TauCeti.W1p.value_lipschitzChartExtensionL_ae`: its value on `Ω` is `ψ u`.
-* `TauCeti.W1p.restrictL_lipschitzChartExtensionL`: restricted to `Ω`, it is
-  `TauCeti.W1p.contDiffSMul ψ u`.
-* `TauCeti.W1p.value_lipschitzChartExtensionL_ae_eq_zero`: it vanishes outside the chart
+* {forward}`TauCeti.W1p.lipschitzChartExtensionL`: the extension operator through one chart.
+* {forward}`TauCeti.W1p.value_lipschitzChartExtensionL_ae`: its value on $`\Omega` is $`\psi u`.
+* {forward}`TauCeti.W1p.restrictL_lipschitzChartExtensionL`: restricted to $`\Omega`, it is
+  the cutoff product {name}`TauCeti.W1p.contDiffSMul` of $`\psi` and $`u`.
+* {forward}`TauCeti.W1p.value_lipschitzChartExtensionL_ae_eq_zero`: it vanishes outside the chart
   cylinder.
-* `TauCeti.W1p.norm_lipschitzChartExtensionL_le`, `TauCeti.W1p.opNorm_lipschitzChartExtensionL_le`:
-  the bound `4 M (1 + L)²`.
+* {forward}`TauCeti.W1p.norm_lipschitzChartExtensionL_le`,
+  {forward}`TauCeti.W1p.opNorm_lipschitzChartExtensionL_le`: the bound $`4 M (1 + L)^2`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.4, Theorem 1 (extension by local
-  flattening, reflection and a partition of unity, for `C¹` boundaries).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
-  §4.4 (the `W^{1,p}` extension for Lipschitz boundaries, by reflection across the local
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.4, Theorem 1 (extension by local
+  flattening, reflection and a partition of unity, for $`C^1` boundaries).
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
+  §4.4 (the $`W^{1,p}` extension for Lipschitz boundaries, by reflection across the local
   Lipschitz graph).
 -/
 
@@ -74,8 +79,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {p : ℝ�
 
 /-! ### Reflection across the graph -/
 
-/-- Reflection across the graph of `φ` along the normal coordinate:
-`(t, y) ↦ (2 φ y - t, y)`. -/
+/-- Reflection across the graph of {lean}`φ` along the normal coordinate:
+$`(t, y) \mapsto (2 \varphi y - t, y)`. -/
 private def graphReflection (φ : E → ℝ) (z : WithLp 2 (ℝ × E)) : WithLp 2 (ℝ × E) :=
   WithLp.toLp 2 (2 * φ z.snd - z.fst, z.snd)
 
@@ -95,8 +100,9 @@ private theorem graphReflection_mem_normalEpigraph_iff (hφ : Continuous φ)
   constructor <;> intro h <;> linarith
 
 omit [InnerProductSpace ℝ E] in
-/-- Reflection across an `L`-Lipschitz graph through the origin maps the cylinder of normal
-radius `a - 2 L b` and tangential radius `b` into the cylinder of radii `a` and `b`. -/
+/-- Reflection across an {lean}`L`-Lipschitz graph through the origin maps the cylinder of normal
+radius {lean}`a - 2 * L * b` and tangential radius {lean}`b` into the cylinder of radii {lean}`a`
+and {lean}`b`. -/
 private theorem graphReflection_mem_normalCylinder (h0 : φ 0 = 0) (hφ : LipschitzWith L φ)
     {z : WithLp 2 (ℝ × E)} (hz : z ∈ normalCylinder (a - 2 * L * b) b) :
     graphReflection φ z ∈ normalCylinder a b := by
@@ -111,7 +117,8 @@ private theorem graphReflection_mem_normalCylinder (h0 : φ 0 = 0) (hφ : Lipsch
 
 /-! ### The open sets of the construction -/
 
-/-- The points whose chart coordinates lie in the cylinder `normalCylinder a b`. -/
+/-- The points whose chart coordinates lie in the cylinder $`\operatorname{normalCylinder}(a, b)`.
+-/
 private def chartCylinder (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (a b : ℝ) :
     Opens (WithLp 2 (ℝ × E)) :=
   ⟨e ⁻¹' normalCylinder a b, (isOpen_normalCylinder a b).preimage e.continuous⟩
@@ -140,12 +147,13 @@ private theorem measurePreserving_graphReflection (hφ : Continuous φ) :
 
 /-! ### The extension operator -/
 
-/-- **Sobolev extension through a Lipschitz boundary chart.** For a Lipschitz boundary chart of
-`Ω` with coordinates `e`, graph `φ` and radii `a`, `b`, and a smooth cutoff `ψ` whose support has
-chart coordinates in the shortened cylinder `normalCylinder (a - 2 * L * b) b`, the operator
-sends `u ∈ W^{1,p}(Ω)` to a whole-space Sobolev function equal to `ψ u` on `Ω`
-(`TauCeti.W1p.restrictL_lipschitzChartExtensionL`): multiply by the cutoff, extend across the
-graph by reflection in flattened chart coordinates, and return to the original coordinates. -/
+/-- *Sobolev extension through a Lipschitz boundary chart.* For a Lipschitz boundary chart of
+{lean}`Ω` with coordinates {lean}`e`, graph {lean}`φ` and radii {lean}`a`, {lean}`b`, and a smooth
+cutoff {lean}`ψ` whose support has chart coordinates in the shortened cylinder
+$`\operatorname{normalCylinder}(a - 2 \cdot L \cdot b, b)`, the operator sends
+$`u \in W^{1,p}(\Omega)` to a whole-space Sobolev function equal to $`\psi u` on {lean}`Ω`
+({forward}`TauCeti.W1p.restrictL_lipschitzChartExtensionL`): multiply by the cutoff, extend across
+the graph by reflection in flattened chart coordinates, and return to the original coordinates. -/
 def W1p.lipschitzChartExtensionL
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (ψ : WithLp 2 (ℝ × E) → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -170,7 +178,7 @@ private theorem lipschitzChartExtensionL_apply
   (rfl)
 
 /-- The pointwise description of the extension behind its two value theorems: above the graph it
-is the cutoff product `ψ u` extended by zero from the chart cylinder, and below the graph it is
+is the cutoff product $`\psi u` extended by zero from the chart cylinder, and below the graph it is
 the same function at the reflected point. -/
 private theorem value_lipschitzChartExtensionL_ae_aux
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
@@ -254,8 +262,8 @@ theorem W1p.value_lipschitzChartExtensionL_ae_nonneg
   rw [hx]
   split_ifs <;> first | exact hx0 | exact hxR | exact le_refl 0
 
-/-- **The extension is supported in the chart cylinder.** Outside the points whose chart
-coordinates lie in `normalCylinder a b`, the extension vanishes almost everywhere. -/
+/-- *The extension is supported in the chart cylinder.* Outside the points whose chart coordinates
+lie in $`\operatorname{normalCylinder}(a, b)`, the extension vanishes almost everywhere. -/
 theorem W1p.value_lipschitzChartExtensionL_ae_eq_zero
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -275,8 +283,8 @@ theorem W1p.value_lipschitzChartExtensionL_ae_eq_zero
     exact hxC (by simpa [graphReflection_graphReflection] using hR)
   · rfl
 
-/-- **The extension restricts to the cutoff product.** On `Ω`, the value of the extension of
-`u` is `ψ u` almost everywhere. -/
+/-- *The extension restricts to the cutoff product.* On {lean}`Ω`, the value of the extension of
+{lean}`u` is $`\psi u` almost everywhere. -/
 theorem W1p.value_lipschitzChartExtensionL_ae
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -297,8 +305,8 @@ theorem W1p.value_lipschitzChartExtensionL_ae
 
 -- As for `W1p.restrictL_normalEpigraphExtensionL`, this is a pre-simp lemma: `simp` would
 -- otherwise first rewrite the coercion of `⊤` in the type of the extension.
-/-- **The extension is a right inverse of restriction up to the cutoff.** Restricting the
-extension of `u` to `Ω` gives the cutoff product `ψ u`. -/
+/-- *The extension is a right inverse of restriction up to the cutoff.* Restricting the
+extension of {lean}`u` to {lean}`Ω` gives the cutoff product $`\psi u`. -/
 @[simp↓]
 theorem W1p.restrictL_lipschitzChartExtensionL
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
@@ -315,7 +323,7 @@ theorem W1p.restrictL_lipschitzChartExtensionL
     W1p.value_contDiffSMul_ae hψ hM hψM hgM u] with x h1 h2 h3
   rw [h1, h2, h3]
 
-/-- The extension through a chart multiplies the `W^{1,p}` norm by at most `4 M (1 + L)²`. -/
+/-- The extension through a chart multiplies the $`W^{1,p}` norm by at most $`4 M (1 + L)^2`. -/
 theorem W1p.norm_lipschitzChartExtensionL_le
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -330,7 +338,7 @@ theorem W1p.norm_lipschitzChartExtensionL_le
   calc _ ≤ 2 * (1 + (L : ℝ)) ^ 2 * (2 * M * ‖u‖) := by gcongr
     _ = _ := by ring
 
-/-- The extension through a chart has operator norm at most `4 M (1 + L)²`. -/
+/-- The extension through a chart has operator norm at most $`4 M (1 + L)^2`. -/
 theorem W1p.opNorm_lipschitzChartExtensionL_le
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)

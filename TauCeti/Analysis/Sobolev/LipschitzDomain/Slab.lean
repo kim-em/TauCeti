@@ -6,21 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slab between two parallel hyperplanes
 
-For `a < b`, the open slab `{x | a < x.fst < b}` of the model space `WithLp 2 (ℝ × E)` lies
-between the hyperplanes `{a} × E` and `{b} × E`. This file proves that it is a Lipschitz domain
-with constant `0` for every `E` (`TauCeti.isLipschitzDomainWith_setOf_fst_mem_Ioo`): at a point of
-the lower face a translation is a chart with the flat graph `0`, and at a point of the upper face
-a translation followed by the reflection `(t, y) ↦ (-t, y)` of the normal coordinate is one.
+For $`a < b`, the open slab $`\{x \mid a < \operatorname{fst}(x) < b\}` of the model space
+{forward_lean}`WithLp 2 (ℝ × E)` lies between the hyperplanes $`\{a\} \times E` and
+$`\{b\} \times E`. This file proves that it is a Lipschitz domain with constant $`0` for every $`E`
+({forward}`TauCeti.isLipschitzDomainWith_setOf_fst_mem_Ioo`): at a point of the lower face a
+translation is a chart with the flat graph $`0`, and at a point of the upper face a translation
+followed by the reflection $`(t, y) \mapsto (-t, y)` of the normal coordinate is one.
 
-When `E` is the zero space the slab is the interval `(a, b)` itself, embedded in
-`WithLp 2 (ℝ × E) ≃ ℝ`: its preimage under `t ↦ (t, 0)` is `(a, b)`
-(`TauCeti.withLpProdUnique_symm_preimage_setOf_fst_mem_Ioo`), and it is bounded
-(`TauCeti.isBounded_setOf_fst_mem_Ioo`). This is how the trace theory of bounded Lipschitz
-domains of `ℝ × E` covers intervals, in dimension `dim E = 0`.
+When $`E` is the zero space the slab is the interval $`(a, b)` itself, embedded in
+{forward_lean}`WithLp 2 (ℝ × E) ≃ ℝ`: its preimage under $`t \mapsto (t, 0)` is $`(a, b)`
+({forward}`TauCeti.withLpProdUnique_symm_preimage_setOf_fst_mem_Ioo`), and it is bounded
+({forward}`TauCeti.isBounded_setOf_fst_mem_Ioo`). This is how the trace theory of bounded Lipschitz
+domains of $`\mathbb{R} \times E` covers intervals, in dimension $`\dim E = 0`.
 -/
 
 public section
@@ -31,11 +35,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] {a b : ℝ}
 
-/-- The slab `{x | a < x.fst < b}` is open. -/
+/-- The slab {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst ∧ x.fst < b}` is open. -/
 theorem isOpen_setOf_fst_mem_Ioo : IsOpen {x : WithLp 2 (ℝ × E) | x.fst ∈ Ioo a b} :=
   isOpen_Ioo.preimage (WithLp.continuous_fst ..)
 
-/-- A frontier point of the slab `{x | a < x.fst < b}` lies on one of its two faces. -/
+/-- A frontier point of the slab {lean}`{x | a < x.fst < b}` lies on one of its two faces. -/
 theorem fst_eq_or_fst_eq_of_mem_frontier_setOf_fst_mem_Ioo {x : WithLp 2 (ℝ × E)}
     (hx : x ∈ frontier {x : WithLp 2 (ℝ × E) | x.fst ∈ Ioo a b}) : x.fst = a ∨ x.fst = b := by
   have h := (WithLp.continuous_fst ..).frontier_preimage_subset (Ioo a b) hx
@@ -45,8 +49,8 @@ theorem fst_eq_or_fst_eq_of_mem_frontier_setOf_fst_mem_Ioo {x : WithLp 2 (ℝ ×
   · exact .inl (le_antisymm (not_lt.1 h) hIcc.1)
   · exact .inr (le_antisymm hIcc.2 (not_lt.1 h))
 
-/-- Over the zero space the slab `{x | a < x.fst < b}` is bounded: it is the interval `(a, b)`
-inside `WithLp 2 (ℝ × E) ≃ ℝ`. -/
+/-- Over the zero space the slab {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst ∧ x.fst < b}` is bounded:
+it is the interval $`(a, b)` inside {lean}`WithLp 2 (ℝ × E) ≃ ℝ`. -/
 theorem isBounded_setOf_fst_mem_Ioo [Subsingleton E] :
     Bornology.IsBounded {x : WithLp 2 (ℝ × E) | x.fst ∈ Ioo a b} :=
   (WithLp.prod_antilipschitzWith_ofLp 2 ℝ E).isBounded_preimage
@@ -57,9 +61,9 @@ section LipschitzDomain
 
 variable [NormedSpace ℝ E]
 
-/-- An isometry `e` with `e x = 0` is a chart of the slab at `x` with the flat graph `0` if a
-point `y` with `|(e y).fst| < b - a` lies in the slab exactly when `0 < (e y).fst`. Both faces of
-the slab use it. -/
+/-- An isometry {lean}`e` with {lean}`e x = 0` is a chart of the slab at {lean}`x` with the flat
+graph $`0` if a point $`y` with $`|\operatorname{fst}(e(y))| < b - a` lies in the slab exactly when
+$`0 < \operatorname{fst}(e(y))`. Both faces of the slab use it. -/
 private theorem isLipschitzDomainAtWith_setOf_fst_mem_Ioo_of_chart (hab : a < b)
     {x : WithLp 2 (ℝ × E)} (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (hex : e x = 0)
     (hmem : ∀ y : WithLp 2 (ℝ × E), -(b - a) < (e y).fst → (e y).fst < b - a →
@@ -73,10 +77,10 @@ private theorem isLipschitzDomainAtWith_setOf_fst_mem_Ioo_of_chart (hab : a < b)
         rw [e.apply_symm_apply] at h
         exact h hz.1 hz.2.1⟩⟩
 
-/-- **The slab between two parallel hyperplanes is a Lipschitz domain**, with constant `0`. At
-a point `x` of the lower face `{a} × E` the translation by `-x` is a chart, and at a point of the
-upper face `{b} × E` the translation followed by the reflection of the normal coordinate is one;
-both have the flat graph `0` and cylinders of half-height `b - a`. -/
+/-- *The slab between two parallel hyperplanes is a Lipschitz domain*, with constant $`0`. At a
+point $`x` of the lower face $`\{a\} \times E` the translation by $`-x` is a chart, and at a point
+of the upper face $`\{b\} \times E` the translation followed by the reflection of the normal
+coordinate is one; both have the flat graph $`0` and cylinders of half-height $`b - a`. -/
 theorem isLipschitzDomainWith_setOf_fst_mem_Ioo (hab : a < b) :
     {x : WithLp 2 (ℝ × E) | x.fst ∈ Ioo a b}.IsLipschitzDomainWith 0 := by
   refine (isLipschitzDomainWith_iff ..).2
@@ -95,8 +99,9 @@ theorem isLipschitzDomainWith_setOf_fst_mem_Ioo (hab : a < b) :
     simp [hxb] at h₁ h₂ ⊢
     grind
 
-/-- Over the zero space the slab `{x | a < x.fst < b}` is the interval `(a, b)`: its preimage
-under the isometry `t ↦ (t, 0)` of the line onto `WithLp 2 (ℝ × E)`. -/
+/-- Over the zero space the slab {lean}`{x : WithLp 2 (ℝ × E) | a < x.fst ∧ x.fst < b}` is the
+interval $`(a, b)`: its preimage under the isometry $`t \mapsto (t, 0)` of the line onto
+{lean}`WithLp 2 (ℝ × E)`. -/
 theorem withLpProdUnique_symm_preimage_setOf_fst_mem_Ioo [Unique E] :
     (LinearIsometryEquiv.withLpProdUnique 2 ℝ ℝ E).symm ⁻¹'
       {x : WithLp 2 (ℝ × E) | x.fst ∈ Ioo a b} = Ioo a b := by

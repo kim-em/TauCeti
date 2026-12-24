@@ -8,34 +8,39 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.PartitionOfUnity
 public import TauCeti.Analysis.Sobolev.Wkp.ShiftedMollification
 import TauCeti.Analysis.Sobolev.Wkp.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth functions up to the boundary are dense in `W^{k,p}` of a bounded Lipschitz domain
+# Smooth functions up to the boundary are dense in $`W^{k,p}` of a bounded Lipschitz domain
 
-For a bounded Lipschitz domain `Ω ⊆ ℝ × E`, every order `k` and `1 ≤ p < ∞`, the restrictions to
-`Ω` of test functions on the whole space are dense in `W^{k,p}(Ω)` in the full Sobolev norm.
-Thus functions smooth up to the boundary are dense at every order. At order one this also follows
-from the extension operator (`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top`); no extension
-operator is used here, so the argument works at every order.
+For a bounded Lipschitz domain $`\Omega \subseteq \mathbb{R} \times E`, every order $`k` and
+$`1 \le p < \infty`, the restrictions to $`\Omega` of test functions on the whole space are dense in
+$`W^{k,p}(\Omega)` in the full Sobolev norm. Thus functions smooth up to the boundary are dense at
+every order. At order one this also follows from the extension operator
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.GlobalExtension")}`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top`);
+no extension operator is used here, so the argument works at every order.
 
 The proof is the segment-condition argument. A partition of unity adapted to the boundary charts
-(`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`) splits `u` into a piece with
-compact support inside `Ω` and finitely many pieces supported in boundary chart cylinders. Inside
-a chart cylinder `Ω` is the region above a Lipschitz graph, so translating a piece by a small
-vector in the upward normal direction of the chart moves the region where it is defined across
-the boundary. After this translation a mollification at a radius small relative to the
-translation only sees values inside `Ω`. The approximation of each piece is
-`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift`.
+({name}`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`) splits $`u` into a piece with
+compact support inside $`\Omega` and finitely many pieces supported in boundary chart cylinders.
+Inside a chart cylinder $`\Omega` is the region above a Lipschitz graph, so translating a piece by a
+small vector in the upward normal direction of the chart moves the region where it is defined across
+the boundary. After this translation a mollification at a radius small relative to the translation
+only sees values inside $`\Omega`. The approximation of each piece is
+{name}`TauCeti.Wkp.mem_closure_range_restrictL_ofTestFunctionₗ_top_of_shift`.
 
 ## Main declarations
 
-* `TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomainWith`: density of
-  restrictions of whole-space test functions in `W^{k,p}(Ω)` for bounded Lipschitz `Ω`.
+* {forward}`TauCeti.Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomainWith`: density
+  of restrictions of whole-space test functions in $`W^{k,p}(\Omega)` for bounded Lipschitz
+  $`\Omega`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 3.22.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.3.3, Theorem 3.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 3.22.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.3.3, Theorem 3.
 -/
 
 public section
@@ -62,7 +67,8 @@ private theorem norm_chartNormal (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 
   simp [chartNormal]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Translating by `s` along the chart normal raises the normal chart coordinate by `s`. -/
+/-- Translating by {lean}`s` along the chart normal raises the normal chart coordinate by {lean}`s`.
+-/
 private theorem chart_add_smul_chartNormal (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E))
     (x : WithLp 2 (ℝ × E)) (s : ℝ) :
     e (x + s • chartNormal e) = e x + s • WithLp.toLp 2 ((1 : ℝ), (0 : E)) := by
@@ -70,9 +76,10 @@ private theorem chart_add_smul_chartNormal (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[�
     LinearIsometryEquiv.apply_symm_apply, add_comm]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The segment condition in a chart.** Let `K` have its `δ`-thickening inside a chart
-cylinder. If `(L + 1) r ≤ s` and `s + r ≤ δ`, `2 r ≤ δ`, then for every `x ∈ Ω` the closed ball
-of radius `r` around `x + s n`, where `n` is the chart normal, either lies in `Ω` or misses `K`. -/
+/-- *The segment condition in a chart.* Let {lean}`K` have its {lean}`δ`-thickening inside a chart
+cylinder. If $`(L + 1) r \le s` and $`s + r \le \delta`, $`2 r \le \delta`, then for every
+$`x \in \Omega` the closed ball of radius {lean}`r` around $`x + s n`, where $`n` is the chart
+normal, either lies in {lean}`Ω` or misses {lean}`K`. -/
 private theorem chart_ballCondition {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ}
     {a b : ℝ} (hc : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     {K : Set (WithLp 2 (ℝ × E))} {δ : ℝ} (hKC : cthickening δ K ⊆ e ⁻¹' normalCylinder a b)
@@ -133,7 +140,8 @@ private theorem tendsto_chart_shift (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] With
   rw [mul_zero] at h
   simpa using h.smul_const (chartNormal e)
 
-/-- A piece with compact support inside `Ω` lies in the closure of test-function restrictions. -/
+/-- A piece with compact support inside {lean}`Ω` lies in the closure of test-function restrictions.
+-/
 private theorem mem_restrictTestFunctionClosure_of_subset (hp : p ≠ (∞ : ℝ≥0∞))
     {K : Set (WithLp 2 (ℝ × E))} (hK : IsCompact K) (hKΩ : K ⊆ Ω) (k : ℕ) (w : Wkp mu Ω p k)
     (hw : ∀ᵐ x ∂mu.restrict Ω, x ∉ K → Wkp.value k w x = 0) :
@@ -207,9 +215,10 @@ private theorem mem_restrictTestFunctionClosure_of_chart (hp : p ≠ (∞ : ℝ�
   simp only [phi, r]
   rw [mul_div_cancel₀ _ hL.ne']
 
-/-- **Density of functions smooth up to the boundary, at every order.** On a bounded Lipschitz
-domain `Ω ⊆ ℝ × E`, for every order `k` and `1 ≤ p < ∞`, the restrictions to `Ω` of test functions
-on the whole space are dense in `W^{k,p}(Ω)`, in the full Sobolev norm. -/
+/-- *Density of functions smooth up to the boundary, at every order.* On a bounded Lipschitz domain
+$`\Omega \subseteq \mathbb{R} \times E`, for every order {lean}`k` and $`1 \le p < \infty`, the
+restrictions to {lean}`Ω` of test functions on the whole space are dense in $`W^{k,p}(\Omega)`, in
+the full Sobolev norm. -/
 theorem Wkp.denseRange_restrictL_ofTestFunctionₗ_top_of_isLipschitzDomainWith (hp : p ≠ (∞ : ℝ≥0∞))
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : Bornology.IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) (k : ℕ) :

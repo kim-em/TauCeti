@@ -22,99 +22,114 @@ import TauCeti.MeasureTheory.Integral.Rectangle
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.Topology.Algebra.Order.Floor
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev space `W^{1,2}` on the cylinder and Peetre's argument
+# The Sobolev space $`W^{1,2}` on the cylinder and Peetre's argument
 
-Let `V` be a finite-dimensional real normed space. Sections of the trivial bundle with fibre `V`
-over the cylinder `ℝ × S¹` are maps `ξ : ℝ × ℝ → V` of period one in the second variable `t`, and
-the fundamental domain of the cylinder is the strip `ℝ × [0, 1]` with its Lebesgue measure
-`TauCeti.StripSobolev.stripMeasure`. This file sets up the Sobolev space `W^{1,2}(ℝ × S¹, V)`
-and the functional analysis that turns an elliptic estimate for a first-order operator with
-bounded coefficients on the cylinder into finite-dimensional kernel and closed range. It is the
-setting of the linearized operators of Floer theory along Floer cylinders.
+Let $`V` be a finite-dimensional real normed space. Sections of the trivial bundle with fibre $`V`
+over the cylinder $`\mathbb{R} \times S^1` are maps $`\xi : \mathbb{R} \times \mathbb{R} \to V` of
+period one in the second variable $`t`, and the fundamental domain of the cylinder is the strip
+$`\mathbb{R} \times [0, 1]` with its Lebesgue measure {name}`TauCeti.StripSobolev.stripMeasure`.
+This file sets up the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)` and the functional analysis
+that turns an elliptic estimate for a first-order operator with bounded coefficients on the cylinder
+into finite-dimensional kernel and closed range. It is the setting of the linearized operators of
+Floer theory along Floer cylinders.
 
-* The strip measure is the product of Lebesgue measure and Lebesgue measure on `[0, 1]`
-  (`TauCeti.StripSobolev.stripMeasure_eq_prod`). A section that is bounded on a box
-  `[-R, R] × [0, 1]` and vanishes outside it lies in every `Lᵖ` of the strip
-  (`TauCeti.StripSobolev.memLp_stripMeasure_of_bound_of_eq_zero`), in particular a continuous
-  section vanishing for `|s|` large (`TauCeti.StripSobolev.memLp_stripMeasure_of_continuous`)
-  and a product section `φ(s) ψ(t)` with `φ` compactly supported
-  (`TauCeti.StripSobolev.memLp_smul_of_hasCompactSupport`). A section depending continuously
-  on `t` alone is essentially bounded (`TauCeti.CylinderSobolev.memLp_top_comp_snd`,
-  `TauCeti.CylinderSobolev.memLp_top_of_eq_comp_snd`), and multiplication by a continuous family
-  of invertible maps depending on `t` alone is an isomorphism of `Lᵖ`
-  (`TauCeti.CylinderSobolev.isInvertible_operatorMultiplication_comp_snd`), in particular onto
-  `Lᵖ` (`TauCeti.CylinderSobolev.surjective_operatorMultiplication_comp_snd`).
-* **Test sections** (`TauCeti.CylinderSobolev.testSection`) are the `C²` maps of period one in
-  `t` that vanish for `|s|` large.
-* The **jet** of a section is `jet ξ = (ξ, ∂s ξ, ∂t ξ)` (`TauCeti.StripSobolev.jet`). The jet of
-  a test section lies in every `Lᵖ` of the strip (`TauCeti.CylinderSobolev.memLp_jet`), which
-  gives the linear map `TauCeti.StripSobolev.jetLp 2 (testSection V)` into
-  `L²(ℝ × [0, 1], V × V × V)`. Its norm is the `W^{1,2}` norm up to a factor between `1` and `√3`.
-  The `L²` jets and their closure are the constructions `TauCeti.StripSobolev.jetLp` and
-  `TauCeti.StripSobolev.jetClosure` of `TauCeti.Analysis.Sobolev.Strip.Jet`, shared with the strip
-  with boundary conditions. The test sections are invariant under translation in `s`
-  (`TauCeti.CylinderSobolev.comp_add_right_mem_testSection`), so the translation
-  `TauCeti.StripSobolev.translate 2 (testSection V) a` of that file is a linear isometric
-  equivalence of `H1 V`. They are also invariant under multiplication by `C²` functions of `s`
-  (`TauCeti.CylinderSobolev.smul_fst_mem_testSection`), so the cutoffs
-  `TauCeti.StripSobolev.cutoffL` act on `W1p V p`.
-* `TauCeti.CylinderSobolev.H1` is the closure of the jets of test sections: the completion of the
-  test sections in the `W^{1,2}` norm, realized inside `L²` as a closed subspace, hence complete.
-  It is the case `p = 2` of the closure `TauCeti.CylinderSobolev.W1p V p` of the `Lᵖ` jets, for
-  `1 ≤ p < ∞` the Sobolev space `W^{1,p}(ℝ × S¹, V)`, whose value map is
-  `TauCeti.CylinderSobolev.valueL p` and whose derivative maps are
-  `TauCeti.CylinderSobolev.derivSL p` and `TauCeti.CylinderSobolev.derivTL p`.
-  An element is an `L²` jet `(ξ, ξ_s, ξ_t)`, and it is determined by its value `ξ`
-  (`TauCeti.CylinderSobolev.valueL_injective`): `H1` lies in the Sobolev space of the strip with
-  no boundary conditions (`TauCeti.CylinderSobolev.H1_le_strip`), whose elements are determined
-  by their values (`TauCeti.StripSobolev.valueL_injective`).
-* **Rellich's theorem on the cylinder.** For `1 ≤ p < ∞`, the value on a compact piece
-  `[-T, T] × [0, 1]` (`TauCeti.StripSobolev.restrictValue`) is a compact operator from
-  `W^{1,p}(ℝ × S¹, V)` to `Lᵖ`, in particular on `H1`
-  (`TauCeti.CylinderSobolev.isCompactOperator_restrictValue_comp_subtypeL`). The proof cuts a test
-  section off near `[-T, T] × [0, 1]`, bounds the result and its derivative in `Lᵖ(ℝ²)` by the
-  `W^{1,p}` norm on the strip through periodicity in `t`
-  (`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`), and applies the Fréchet–Kolmogorov
-  criterion for `C¹` functions `TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`.
-* A first-order operator `D ξ = M (ξ, ∂s ξ, ∂t ξ)` with an essentially bounded coefficient field
-  `M` acts on `L²` jets by `TauCeti.jetOperator 2 stripMeasure M`; the steps of Peetre's argument
-  shared with the strip with boundary conditions are in
-  `TauCeti.Analysis.Sobolev.Strip.Operator`. **Peetre's argument**: if `D` satisfies the
+* The strip measure is the product of Lebesgue measure and Lebesgue measure on $`[0, 1]`
+  ({name}`TauCeti.StripSobolev.stripMeasure_eq_prod`). A section that is bounded on a box
+  $`[-R, R] \times [0, 1]` and vanishes outside it lies in every $`L^p` of the strip
+  ({name}`TauCeti.StripSobolev.memLp_stripMeasure_of_bound_of_eq_zero`), in particular a continuous
+  section vanishing for $`|s|` large ({name}`TauCeti.StripSobolev.memLp_stripMeasure_of_continuous`)
+  and a product section $`\varphi(s) \psi(t)` with $`\varphi` compactly supported
+  ({name}`TauCeti.StripSobolev.memLp_smul_of_hasCompactSupport`). A section depending continuously
+  on $`t` alone is essentially bounded ({forward}`TauCeti.CylinderSobolev.memLp_top_comp_snd`,
+  {forward}`TauCeti.CylinderSobolev.memLp_top_of_eq_comp_snd`), and multiplication by a continuous
+  family of invertible maps depending on $`t` alone is an isomorphism of $`L^p`
+  ({forward}`TauCeti.CylinderSobolev.isInvertible_operatorMultiplication_comp_snd`), in particular
+  onto $`L^p` ({forward}`TauCeti.CylinderSobolev.surjective_operatorMultiplication_comp_snd`).
+* *Test sections* ({forward}`TauCeti.CylinderSobolev.testSection`) are the $`C^2` maps of period one
+  in $`t` that vanish for $`|s|` large.
+* The *jet* of a section is $`\operatorname{jet}(\xi) = (\xi, \partial s(\xi), \partial t(\xi))`
+  ({name}`TauCeti.StripSobolev.jet`). The jet of a test section lies in every $`L^p` of the strip
+  ({forward}`TauCeti.CylinderSobolev.memLp_jet`), which gives the linear map
+  {name}`TauCeti.StripSobolev.jetLp` applied to $`2` and the test sections
+  {forward}`TauCeti.CylinderSobolev.testSection` of $`V` into
+  $`L^2(\mathbb{R} \times [0, 1], V \times V \times V)`. Its norm is the $`W^{1,2}` norm up to a
+  factor between $`1` and $`\sqrt{3}`. The $`L^2` jets and their closure are the constructions
+  {name}`TauCeti.StripSobolev.jetLp` and {name}`TauCeti.StripSobolev.jetClosure` of
+  {module}`TauCeti.Analysis.Sobolev.Strip.Jet`, shared with the strip with boundary conditions. The
+  test sections are invariant under translation in $`s`
+  ({forward}`TauCeti.CylinderSobolev.comp_add_right_mem_testSection`), so the translation
+  {forward_lean (ns := TauCeti.CylinderSobolev)}`StripSobolev.translate 2 (testSection V) a`
+  of that file is a linear isometric equivalence of
+  {forward_lean (ns := TauCeti.CylinderSobolev)}`H1 V`. They are also invariant under
+  multiplication by $`C^2` functions of $`s`
+  ({forward}`TauCeti.CylinderSobolev.smul_fst_mem_testSection`), so the cutoffs
+  {name}`TauCeti.StripSobolev.cutoffL` act on {forward (full := TauCeti.CylinderSobolev.W1p)}`W1p`
+  of $`V` and $`p`.
+* {forward}`TauCeti.CylinderSobolev.H1` is the closure of the jets of test sections: the completion
+  of the test sections in the $`W^{1,2}` norm, realized inside $`L^2` as a closed subspace, hence
+  complete. It is the case $`p = 2` of the closure
+  {forward_lean (ns := TauCeti.CylinderSobolev)}`TauCeti.CylinderSobolev.W1p V p` of the $`L^p`
+  jets, for $`1 \le p < \infty` the Sobolev space $`W^{1,p}(\mathbb{R} \times S^1, V)`, whose value
+  map is {forward}`TauCeti.CylinderSobolev.valueL` at $`p` and whose derivative maps are
+  {forward}`TauCeti.CylinderSobolev.derivSL` at $`p` and {forward}`TauCeti.CylinderSobolev.derivTL`
+  at $`p`. An element is an $`L^2` jet $`(\xi, \xi_s, \xi_t)`, and it is determined by its value
+  $`\xi` ({forward}`TauCeti.CylinderSobolev.valueL_injective`):
+  {forward (full := TauCeti.CylinderSobolev.H1)}`H1` lies in the Sobolev space of the strip with no
+  boundary conditions ({forward}`TauCeti.CylinderSobolev.H1_le_strip`), whose elements are
+  determined by their values ({name}`TauCeti.StripSobolev.valueL_injective`).
+* *Rellich's theorem on the cylinder.* For $`1 \le p < \infty`, the value on a compact piece
+  $`[-T, T] \times [0, 1]` ({name}`TauCeti.StripSobolev.restrictValue`) is a compact operator from
+  $`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p`, in particular on
+  {forward (full := TauCeti.CylinderSobolev.H1)}`H1`
+  ({forward}`TauCeti.CylinderSobolev.isCompactOperator_restrictValue_comp_subtypeL`). The proof cuts
+  a test section off near $`[-T, T] \times [0, 1]`, bounds the result and its derivative in
+  $`L^p(\mathbb{R}^2)` by the $`W^{1,p}` norm on the strip through periodicity in $`t`
+  ({name}`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`), and applies the Fréchet–Kolmogorov
+  criterion for $`C^1` functions {name}`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`.
+* A first-order operator $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` with an essentially
+  bounded coefficient field $`M` acts on $`L^2` jets by {name}`TauCeti.jetOperator` applied to $`2`,
+  {name (full := TauCeti.StripSobolev.stripMeasure)}`stripMeasure` and $`M`; the steps of Peetre's
+  argument shared with the strip with boundary conditions are in
+  {module}`TauCeti.Analysis.Sobolev.Strip.Operator`. *Peetre's argument*: if $`D` satisfies the
   semi-Fredholm estimate
 
-  `∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+  $`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-  (`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`) for all test sections, then its extension
-  to `H1` has finite-dimensional kernel
-  (`TauCeti.CylinderSobolev.finiteDimensional_ker_jetOperator_comp_subtypeL`) and closed range
-  (`TauCeti.CylinderSobolev.isClosed_range_jetOperator_comp_subtypeL`), by Rellich's theorem and
-  `TauCeti.StripSobolev.finiteDimensional_ker_jetOperator_comp_subtypeL_of_forall_norm_jetLp_le`.
+  ({forward}`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`) for all test sections, then its
+  extension to {forward (full := TauCeti.CylinderSobolev.H1)}`H1` has finite-dimensional kernel
+  ({forward}`TauCeti.CylinderSobolev.finiteDimensional_ker_jetOperator_comp_subtypeL`) and closed
+  range ({forward}`TauCeti.CylinderSobolev.isClosed_range_jetOperator_comp_subtypeL`), by Rellich's
+  theorem and
+  {name}`TauCeti.StripSobolev.finiteDimensional_ker_jetOperator_comp_subtypeL_of_forall_norm_jetLp_le`.
   The estimate is stated in the form proved for the linearized Floer operator in
-  `TauCeti.Geometry.Symplectic.Floer.SemiFredholm`.
-* **Periodization.** A `C²` map with compact support in the open strip `ℝ × (0, 1)`, read through
-  the fractional part of `t`, is a test section
-  (`TauCeti.CylinderSobolev.comp_fract_mem_testSection`) that agrees with the map near every point
-  of the open strip (`TauCeti.apply_fract_snd_eventuallyEq_self`). The open strip carries the
-  strip measure (`TauCeti.StripSobolev.stripMeasure_eq_restrict_univ_prod_Ioo`).
-* **An estimate from below.** If `D` moreover bounds every test section in `L²` over the whole
-  strip, `∫ ‖ξ‖² ≤ C' ∫ ‖D ξ‖²`, the compact error term disappears: the extension satisfies
-  `‖x‖ ≤ K ‖D x‖` on `H1`
-  (`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL`), so
-  it is injective (`TauCeti.CylinderSobolev.ker_jetOperator_comp_subtypeL_eq_bot`).
-* Integrals of functions of period one in `t` over `ℝ × [-1, 2]` are controlled by those over the
-  strip (`TauCeti.setLIntegral_univ_prod_Icc_neg_one_two_le`), and the smooth cutoff comes from
-  `IsCompact.exists_contDiff_cutoff_eventuallyEq_one`.
+  {module -checked}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`.
+* *Periodization.* A $`C^2` map with compact support in the open strip $`\mathbb{R} \times (0, 1)`,
+  read through the fractional part of $`t`, is a test section
+  ({forward}`TauCeti.CylinderSobolev.comp_fract_mem_testSection`) that agrees with the map near
+  every point of the open strip ({name}`TauCeti.apply_fract_snd_eventuallyEq_self`). The open strip
+  carries the strip measure ({name}`TauCeti.StripSobolev.stripMeasure_eq_restrict_univ_prod_Ioo`).
+* *An estimate from below.* If $`D` moreover bounds every test section in $`L^2` over the whole
+  strip, $`\int \|\xi\|^2 \le C' \int \|D \xi\|^2`, the compact error term disappears: the extension
+  satisfies $`\|x\| \le K \|D x\|` on {forward (full := TauCeti.CylinderSobolev.H1)}`H1`
+  ({forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL`), so
+  it is injective ({forward}`TauCeti.CylinderSobolev.ker_jetOperator_comp_subtypeL_eq_bot`).
+* Integrals of functions of period one in $`t` over $`\mathbb{R} \times [-1, 2]` are controlled by
+  those over the strip ({name}`TauCeti.setLIntegral_univ_prod_Icc_neg_one_two_le`), and the smooth
+  cutoff comes from {name}`IsCompact.exists_contDiff_cutoff_eventuallyEq_one`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators `∂s + J ∂t + S` on the
-  cylinder.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators
+  $`\partial s + J \partial t + S` on the cylinder.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B,
   on Sobolev spaces, Rellich's theorem and the semi-Fredholm estimate.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 9.16 (Rellich–Kondrachov) and Theorem 4.26 (Fréchet–Kolmogorov).
 -/
 
@@ -132,7 +147,7 @@ open StripSobolev
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 omit [NormedSpace ℝ V] in
-/-- A section depending continuously on `t` alone is essentially bounded on the strip. -/
+/-- A section depending continuously on $`t` alone is essentially bounded on the strip. -/
 theorem memLp_top_comp_snd {f : ℝ → V} (hf : Continuous f) :
     MemLp (fun z : ℝ × ℝ ↦ f z.2) ∞ stripMeasure := by
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0 : ℝ) 1)
@@ -141,24 +156,24 @@ theorem memLp_top_comp_snd {f : ℝ → V} (hf : Continuous f) :
     (ae_restrict_of_forall_mem (MeasurableSet.univ.prod measurableSet_Icc) fun z hz ↦ hC z.2 hz.2)
 
 omit [NormedSpace ℝ V] in
-/-- A section `f` that depends only on `t`, that is `f (s, t) = f (0, t)`, continuously in `t`, is
-essentially bounded on the strip. -/
+/-- A section {lean}`f` that depends only on $`t`, that is $`f(s, t) = f(0, t)`, continuously in
+$`t`, is essentially bounded on the strip. -/
 theorem memLp_top_of_eq_comp_snd {f : ℝ × ℝ → V} (hc : Continuous fun t ↦ f (0, t))
     (hf : ∀ z, f z = f (0, z.2)) : MemLp f ∞ stripMeasure := by
   rw [show f = fun z ↦ f (0, z.2) from funext hf]
   exact memLp_top_comp_snd hc
 
 omit [NormedSpace ℝ V] in
-/-- A section `f` that depends only on `t`, continuously in `t`, has the same `L^∞` class as the
-section `(s, t) ↦ f (0, t)`. -/
+/-- A section {lean}`f` that depends only on $`t`, continuously in $`t`, has the same $`L^{\infty}`
+class as the section $`(s, t) \mapsto f (0, t)`. -/
 theorem toLp_eq_toLp_comp_snd {f : ℝ × ℝ → V} (hc : Continuous fun t ↦ f (0, t))
     (hf : ∀ z, f z = f (0, z.2)) :
     (memLp_top_of_eq_comp_snd hc hf).toLp f = (memLp_top_comp_snd hc).toLp _ :=
   MemLp.toLp_congr _ _ (ae_of_all _ hf)
 
 variable (V) in
-/-- The test sections of the trivial bundle with fibre `V` over the cylinder: `C²` maps
-`ξ : ℝ × ℝ → V` of period one in `t` that vanish for `|s|` large. -/
+/-- The test sections of the trivial bundle with fibre {lean}`V` over the cylinder: $`C^2` maps
+$`\xi : \mathbb{R} \times \mathbb{R} \to V` of period one in $`t` that vanish for $`|s|` large. -/
 def testSection : Submodule ℝ (ℝ × ℝ → V) where
   carrier := {ξ | ContDiff ℝ 2 ξ ∧ (∀ s t, ξ (s, t + 1) = ξ (s, t)) ∧
     ∃ R, ∀ s t, R ≤ |s| → ξ (s, t) = 0}
@@ -178,7 +193,7 @@ theorem mem_testSection_iff {ξ : ℝ × ℝ → V} : ξ ∈ testSection V ↔ C
 
 variable {ξ η : ℝ × ℝ → V}
 
-/-- The jet of a map of period one in `t` has period one in `t`. -/
+/-- The jet of a map of period one in {lean}`t` has period one in {lean}`t`. -/
 theorem jet_add_one_of_periodic (hξp : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (s t : ℝ) :
     jet ξ (s, t + 1) = jet ξ (s, t) := by
   have hper : (fun z ↦ ξ (z + ((0 : ℝ), (1 : ℝ)))) = ξ :=
@@ -188,17 +203,17 @@ theorem jet_add_one_of_periodic (hξp : ∀ s t, ξ (s, t + 1) = ξ (s, t)) (s t
   simp only [Prod.mk_add_mk, add_zero] at h
   simp [jet_apply, ← h, hξp]
 
-/-- The jet of a test section has period one in `t`. -/
+/-- The jet of a test section has period one in {lean}`t`. -/
 theorem jet_add_one (hξ : ξ ∈ testSection V) (s t : ℝ) : jet ξ (s, t + 1) = jet ξ (s, t) :=
   jet_add_one_of_periodic (mem_testSection_iff.1 hξ).2.1 s t
 
-/-- The jet of a test section tends to zero as `|s| → ∞`. -/
+/-- The jet of a test section tends to zero as $`|s| \to \infty`. -/
 theorem tendsto_jet_comap_fst_cocompact (hξ : ξ ∈ testSection V) :
     Tendsto (jet ξ) (comap Prod.fst (cocompact ℝ)) (𝓝 0) := by
   obtain ⟨-, -, R, hR⟩ := mem_testSection_iff.1 hξ
   exact tendsto_comap_fst_cocompact_of_eq_zero fun _ ↦ jet_eq_zero_of_lt_abs hR
 
-/-- The jet of a test section lies in every `Lᵖ` of the strip. -/
+/-- The jet of a test section lies in every $`L^p` of the strip. -/
 theorem memLp_jet (hξ : ξ ∈ testSection V) (p : ℝ≥0∞) : MemLp (jet ξ) p stripMeasure := by
   obtain ⟨hξ2, -, R, hR⟩ := mem_testSection_iff.1 hξ
   exact memLp_jet_of_contDiff (hξ2.of_le (by norm_num)) hR
@@ -209,12 +224,12 @@ theorem memLp_of_mem_testSection (hξ : ξ ∈ testSection V) : MemLp ξ 2 strip
   exact memLp_stripMeasure_of_continuous hξ2.continuous
     (fun z hz ↦ by simpa using hR z.1 z.2 hz.le) 2
 
-/-- The test sections are differentiable with jets in every `Lᵖ`. -/
+/-- The test sections are differentiable with jets in every $`L^p`. -/
 instance (p : ℝ≥0∞) : HasLpJets p (testSection V) :=
   ⟨fun _ hξ ↦ (mem_testSection_iff.1 hξ).1.differentiable (by norm_num),
     fun _ hξ ↦ memLp_jet hξ p⟩
 
-/-- The translate `ξ (· + a, ·)` of a test section is a test section. -/
+/-- The translate $`\xi (\cdot + a, \cdot)` of a test section is a test section. -/
 theorem comp_add_right_mem_testSection (hξ : ξ ∈ testSection V) (a : ℝ) :
     (fun z ↦ ξ (z + (a, 0))) ∈ testSection V := by
   obtain ⟨hξ2, hξp, R, hR⟩ := mem_testSection_iff.1 hξ
@@ -224,17 +239,17 @@ theorem comp_add_right_mem_testSection (hξ : ξ ∈ testSection V) (a : ℝ) :
   rw [add_neg_cancel_right, abs_neg] at this
   simpa using hR (s + a) t (by linarith)
 
-/-- A test section multiplied by a `C²` function of `s` is a test section. -/
+/-- A test section multiplied by a $`C^2` function of $`s` is a test section. -/
 theorem smul_comp_fst_mem_testSection {β : ℝ → ℝ} (hβ : ContDiff ℝ 2 β) (hξ : ξ ∈ testSection V) :
     (fun z : ℝ × ℝ ↦ β z.1 • ξ z) ∈ testSection V := by
   obtain ⟨hξ2, hξp, R, hR⟩ := mem_testSection_iff.1 hξ
   exact ⟨(hβ.comp contDiff_fst).smul hξ2, fun s t ↦ by simp [hξp], R,
     fun s t hs ↦ by simp [hR s t hs]⟩
 
-/-- **Periodizing a map supported in the open strip.** A `C²` map `ξ` with compact support in the
-open strip `ℝ × (0, 1)`, read through the fractional part `Int.fract` of `t`, is a test section.
-On the open strip it agrees with `ξ` near every point
-(`TauCeti.apply_fract_snd_eventuallyEq_self`). -/
+/-- *Periodizing a map supported in the open strip.* A $`C^2` map {lean}`ξ` with compact support in
+the open strip $`\mathbb{R} \times (0, 1)`, read through the fractional part {name}`Int.fract` of
+$`t`, is a test section. On the open strip it agrees with {lean}`ξ` near every point
+({name}`TauCeti.apply_fract_snd_eventuallyEq_self`). -/
 theorem comp_fract_mem_testSection (hξ : ContDiff ℝ 2 ξ) (hξc : HasCompactSupport ξ)
     (hξS : tsupport ξ ⊆ univ ×ˢ Ioo (0 : ℝ) 1) :
     (fun z : ℝ × ℝ ↦ ξ (z.1, Int.fract z.2)) ∈ testSection V := by
@@ -256,61 +271,66 @@ theorem comp_fract_mem_testSection (hξ : ContDiff ℝ 2 ξ) (hξc : HasCompactS
   · rw [Prod.norm_def, Real.norm_eq_abs]
     exact hs.trans (le_max_left _ _)
 
-/-- The test sections are invariant under translation in the `s` direction. -/
+/-- The test sections are invariant under translation in the $`s` direction. -/
 instance : IsTranslationInvariant (testSection V) :=
   ⟨fun _ hξ a ↦ comp_add_right_mem_testSection hξ a⟩
 
-/-- The product `β(s) ξ` of a test section of the cylinder with a `C²` function `β` is a test
-section. -/
+/-- The product $`\beta(s) \xi` of a test section of the cylinder with a $`C^2` function {lean}`β`
+is a test section. -/
 theorem smul_fst_mem_testSection (hξ : ξ ∈ testSection V) {β : ℝ → ℝ}
     (hβ : ContDiff ℝ 2 β) : (fun z ↦ β z.1 • ξ z) ∈ testSection V := by
   obtain ⟨h2, hp, R, hR⟩ := mem_testSection_iff.1 hξ
   exact mem_testSection_iff.2 ⟨(hβ.comp contDiff_fst).smul h2, fun s t ↦ by simp only [hp],
     R, fun s t hs ↦ by simp [hR s t hs]⟩
 
-/-- The test sections of the cylinder are invariant under cutoffs in `s`, so multiplication by a
-`C²` function `β(s)` with `β` and `β'` bounded acts on `W1p V p`
-(`TauCeti.StripSobolev.cutoffL`). -/
+/-- The test sections of the cylinder are invariant under cutoffs in $`s`, so multiplication by a
+$`C^2` function $`\beta(s)` with $`\beta` and $`\beta'` bounded acts on
+{forward (full := TauCeti.CylinderSobolev.W1p)}`W1p` of $`V` and $`p`
+({name}`TauCeti.StripSobolev.cutoffL`). -/
 instance : IsCutoffInvariant (testSection V) :=
   ⟨fun _ hξ _ hβ ↦ smul_fst_mem_testSection hξ hβ⟩
 
 variable (V) in
-/-- The closure in `Lᵖ(ℝ × [0, 1], V × V × V)` of the jets of test sections. For `1 ≤ p < ∞` it
-is the Sobolev space `W^{1,p}(ℝ × S¹, V)`, the completion of the test sections in the `W^{1,p}`
-norm; for `p = ∞` it is only the closure of the test sections, not `W^{1,∞}`. An element is an
-`Lᵖ` jet `(ξ, ξ_s, ξ_t)`. For `p = 2` it is `TauCeti.CylinderSobolev.H1`. -/
+/-- The closure in $`L^p(\mathbb{R} \times [0, 1], V \times V \times V)` of the jets of test
+sections. For $`1 \le p < \infty` it is the Sobolev space $`W^{1,p}(\mathbb{R} \times S^1, V)`, the
+completion of the test sections in the $`W^{1,p}` norm; for $`p = \infty` it is only the closure of
+the test sections, not $`W^{1,\infty}`. An element is an $`L^p` jet $`(\xi, \xi_s, \xi_t)`. For
+$`p = 2` it is {forward}`TauCeti.CylinderSobolev.H1`. -/
 abbrev W1p (p : ℝ≥0∞) [Fact (1 ≤ p)] : Submodule ℝ (Lp (V × V × V) p stripMeasure) :=
   jetClosure p (testSection V)
 
 variable (V) in
-/-- The Sobolev space `W^{1,2}(ℝ × S¹, V)`, the case `p = 2` of `TauCeti.CylinderSobolev.W1p`:
-the closure in `L²(ℝ × [0, 1], V × V × V)` of the jets of test sections, that is, the completion
-of the test sections in the `W^{1,2}` norm. An element is an `L²` jet `(ξ, ξ_s, ξ_t)`; it is
-determined by its value `ξ` (`TauCeti.CylinderSobolev.valueL_injective`). -/
+/-- The Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)`, the case $`p = 2` of
+{name}`TauCeti.CylinderSobolev.W1p`: the closure in
+$`L^2(\mathbb{R} \times [0, 1], V \times V \times V)` of the jets of test sections, that is, the
+completion of the test sections in the $`W^{1,2}` norm. An element is an $`L^2` jet
+$`(\xi, \xi_s, \xi_t)`; it is determined by its value $`\xi`
+({forward}`TauCeti.CylinderSobolev.valueL_injective`). -/
 abbrev H1 : Submodule ℝ (Lp (V × V × V) 2 stripMeasure) :=
   W1p V 2
 
 variable (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The value `(ξ, ξ_s, ξ_t) ↦ ξ` of an element of `W1p V p`, in `Lᵖ(ℝ × [0, 1], V)`. For
-`p = 2` it is injective (`TauCeti.CylinderSobolev.valueL_injective`). -/
+/-- The value $`(\xi, \xi_s, \xi_t) \mapsto \xi` of an element of {lean}`W1p V p`, in
+$`L^p(\mathbb{R} \times [0, 1], V)`. For $`p = 2` it is injective
+({forward}`TauCeti.CylinderSobolev.valueL_injective`). -/
 def valueL : W1p V p →L[ℝ] Lp V p stripMeasure :=
   ((ContinuousLinearMap.fst ℝ V (V × V)).compLpL p stripMeasure).comp (W1p V p).subtypeL
 
 variable {p}
 
-/-- The value of an element of `W1p V p` is represented by the first component of its jet. -/
+/-- The value of an element of {lean}`W1p V p` is represented by the first component of its jet. -/
 theorem coeFn_valueL (x : W1p V p) :
     valueL p x =ᵐ[stripMeasure] fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).1 :=
   (ContinuousLinearMap.fst ℝ V (V × V)).coeFn_compLpL _
 
-/-- The value of an element of `W1p V p` is the first projection applied pointwise to its
+/-- The value of an element of {lean}`W1p V p` is the first projection applied pointwise to its
 jet. -/
 theorem valueL_eq_compLpL (x : W1p V p) :
     valueL p x = (ContinuousLinearMap.fst ℝ V (V × V)).compLpL p stripMeasure x :=
   (rfl)
 
-/-- The value of an element of `W1p V p` has `Lᵖ` norm at most the `W^{1,p}` norm of the
+/-- The value of an element of {lean}`W1p V p` has $`L^p` norm at most the $`W^{1,p}` norm of the
 element. -/
 theorem norm_valueL_le (x : W1p V p) : ‖valueL p x‖ ≤ ‖x‖ :=
   (Lp.norm_le_norm_of_ae_le (by
@@ -319,47 +339,47 @@ theorem norm_valueL_le (x : W1p V p) : ‖valueL p x‖ ≤ ‖x‖ :=
     exact norm_fst_le _)).trans_eq (Submodule.norm_coe x)
 
 variable (p) in
-/-- The `s`-derivative `(ξ, ξ_s, ξ_t) ↦ ξ_s` of an element of `W1p V p`, in
-`Lᵖ(ℝ × [0, 1], V)`. -/
+/-- The $`s`-derivative $`(\xi, \xi_s, \xi_t) \mapsto \xi_s` of an element of {lean}`W1p V p`, in
+$`L^p(\mathbb{R} \times [0, 1], V)`. -/
 def derivSL : W1p V p →L[ℝ] Lp V p stripMeasure :=
   (((ContinuousLinearMap.fst ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V))).compLpL p
     stripMeasure).comp (W1p V p).subtypeL
 
 variable (p) in
-/-- The `t`-derivative `(ξ, ξ_s, ξ_t) ↦ ξ_t` of an element of `W1p V p`, in
-`Lᵖ(ℝ × [0, 1], V)`. -/
+/-- The $`t`-derivative $`(\xi, \xi_s, \xi_t) \mapsto \xi_t` of an element of {lean}`W1p V p`, in
+$`L^p(\mathbb{R} \times [0, 1], V)`. -/
 def derivTL : W1p V p →L[ℝ] Lp V p stripMeasure :=
   (((ContinuousLinearMap.snd ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V))).compLpL p
     stripMeasure).comp (W1p V p).subtypeL
 
-/-- The `s`-derivative of an element of `W1p V p` is represented by the second component of its
-jet. -/
+/-- The $`s`-derivative of an element of {lean}`W1p V p` is represented by the second component of
+its jet. -/
 theorem coeFn_derivSL (x : W1p V p) :
     derivSL p x =ᵐ[stripMeasure] fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).2.1 :=
   ((ContinuousLinearMap.fst ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V))).coeFn_compLpL _
 
-/-- The `s`-derivative of an element of `W1p V p` is the projection to the second component
+/-- The $`s`-derivative of an element of {lean}`W1p V p` is the projection to the second component
 applied pointwise to its jet. -/
 theorem derivSL_eq_compLpL (x : W1p V p) :
     derivSL p x = ((ContinuousLinearMap.fst ℝ V V).comp
       (ContinuousLinearMap.snd ℝ V (V × V))).compLpL p stripMeasure x :=
   (rfl)
 
-/-- The `t`-derivative of an element of `W1p V p` is represented by the third component of its
-jet. -/
+/-- The $`t`-derivative of an element of {lean}`W1p V p` is represented by the third component of
+its jet. -/
 theorem coeFn_derivTL (x : W1p V p) :
     derivTL p x =ᵐ[stripMeasure] fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).2.2 :=
   ((ContinuousLinearMap.snd ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V))).coeFn_compLpL _
 
-/-- The `t`-derivative of an element of `W1p V p` is the projection to the third component
+/-- The $`t`-derivative of an element of {lean}`W1p V p` is the projection to the third component
 applied pointwise to its jet. -/
 theorem derivTL_eq_compLpL (x : W1p V p) :
     derivTL p x = ((ContinuousLinearMap.snd ℝ V V).comp
       (ContinuousLinearMap.snd ℝ V (V × V))).compLpL p stripMeasure x :=
   (rfl)
 
-/-- The `W^{1,p}` norm of an element of `W1p V p` is at most the sum of the `Lᵖ` norms of the
-three components `ξ`, `ξ_s`, `ξ_t` of its jet. -/
+/-- The $`W^{1,p}` norm of an element of {lean}`W1p V p` is at most the sum of the $`L^p` norms of
+the three components $`\xi`, $`\xi_s`, $`\xi_t` of its jet. -/
 theorem norm_le_norm_valueL_add_norm_derivSL_add_norm_derivTL (x : W1p V p) :
     ‖x‖ ≤ ‖valueL p x‖ + ‖derivSL p x‖ + ‖derivTL p x‖ := by
   set L₁ : V →L[ℝ] V × V × V := ContinuousLinearMap.inl ℝ V (V × V)
@@ -384,7 +404,7 @@ theorem norm_le_norm_valueL_add_norm_derivSL_add_norm_derivTL (x : W1p V p) :
   exact (add_le_add_three (hn L₁ (fun a ↦ by simp [L₁, Prod.norm_def]) _)
     (hn L₂ (fun a ↦ by simp [L₂, Prod.norm_def]) _) (hn L₃ (fun a ↦ by simp [L₃, Prod.norm_def]) _))
 
-/-! ### Elements of `H1` are determined by their values -/
+/-! ### Elements of {forward}`H1` are determined by their values -/
 
 /-- A test section of the cylinder is a test section of the strip with no boundary
 conditions. -/
@@ -401,21 +421,22 @@ theorem jetLp_eq_strip (ξ : testSection V) :
   rw [jetLp_apply 2, jetLp_apply 2]
   exact MemLp.toLp_congr _ _ (by rw [Submodule.coe_inclusion])
 
-/-- `H1` of the cylinder lies in `H1` of the strip with no boundary conditions. -/
+/-- {name}`H1` of the cylinder lies in {name}`H1` of the strip with no boundary conditions. -/
 theorem H1_le_strip : H1 V ≤ StripSobolev.H1 (⊤ : Submodule ℝ V) ⊤ :=
   jetClosure_mono testSection_le_strip
 
-/-- The value of an element of `H1` is its value as an element of `H1` of the strip with no
-boundary conditions. -/
+/-- The value of an element of {name}`H1` is its value as an element of {name}`H1` of the strip with
+no boundary conditions. -/
 theorem valueL_eq_strip (x : H1 V) :
     valueL 2 x = StripSobolev.valueL ⊤ ⊤ 2 (Submodule.inclusion H1_le_strip x) := by
   refine Lp.ext ((coeFn_valueL x).trans ?_)
   filter_upwards [StripSobolev.coeFn_valueL (Submodule.inclusion H1_le_strip x)] with z hz
   rw [hz, Submodule.coe_inclusion]
 
-/-- **An element of `H1` is determined by its value.** The value map `(ξ, ξ_s, ξ_t) ↦ ξ` is
-injective on `H1`, as it is on `H1` of the strip (`TauCeti.StripSobolev.valueL_injective`). Thus
-`H1` is a space of sections of the cylinder, the Sobolev space `W^{1,2}(ℝ × S¹, V)`. -/
+/-- *An element of {name}`H1` is determined by its value.* The value map
+$`(\xi, \xi_s, \xi_t) \mapsto \xi` is injective on {name}`H1`, as it is on {name}`H1` of the strip
+({name}`TauCeti.StripSobolev.valueL_injective`). Thus {name}`H1` is a space of sections of the
+cylinder, the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)`. -/
 theorem valueL_injective [CompleteSpace V] : Function.Injective (valueL (V := V) 2) := by
   intro x y h
   rw [valueL_eq_strip, valueL_eq_strip] at h
@@ -423,8 +444,9 @@ theorem valueL_injective [CompleteSpace V] : Function.Injective (valueL (V := V)
 
 /-! ### The cutoff -/
 
-/-- A smooth cutoff on `ℝ × ℝ` equal to `1` on `[-T, T] × [0, 1]`, supported in a bounded subset
-of `ℝ × [-1, 2]`, with topological support in `ℝ × [-1, 2]`. -/
+/-- A smooth cutoff on $`\mathbb{R} \times \mathbb{R}` equal to $`1` on $`[-T, T] \times [0, 1]`,
+supported in a bounded subset of $`\mathbb{R} \times [-1, 2]`, with topological support in
+$`\mathbb{R} \times [-1, 2]`. -/
 private theorem exists_cutoff (T : ℝ) : ∃ χ : ℝ × ℝ → ℝ, ContDiff ℝ 2 χ ∧ (∀ z, |χ z| ≤ 1) ∧
     (∀ z ∈ Icc (-T) T ×ˢ Icc (0 : ℝ) 1, χ z = 1) ∧
     (∀ z, χ z ≠ 0 → z ∈ Icc (-(|T| + 2)) (|T| + 2) ×ˢ Icc (-1 : ℝ) 2) ∧
@@ -482,8 +504,9 @@ section Rellich
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- An element of `W1p V p` of norm less than `2` is a limit of jets of test sections of jet norm
-at most `2`, as `{f | ‖f‖ < 2}` is open (`IsOpen.inter_closure`). -/
+/-- An element of {lean}`W1p V p` of norm less than $`2` is a limit of jets of test sections of jet
+norm at most $`2`, as {lean}`{f : Lp (V × V × V) p stripMeasure | ‖f‖ < 2}` is open
+({name}`IsOpen.inter_closure`). -/
 private theorem mem_closure_image_jetLp (x : W1p V p) (hx : ‖x‖ < 2) :
     (x : Lp (V × V × V) p stripMeasure) ∈
       closure (jetLp p (testSection V) ''
@@ -500,8 +523,9 @@ private theorem mem_closure_image_jetLp (x : W1p V p) (hx : ‖x‖ < 2) :
   simpa using (ENNReal.le_ofReal_iff_toReal_le (memLp_jet ξ.property p).eLpNorm_ne_top
     (by norm_num)).2 hnorm.le
 
-/-- **Rellich's theorem on the cylinder.** For `1 ≤ p < ∞`, the value on the compact piece
-`[-T, T] × [0, 1]` is a compact operator from `W^{1,p}(ℝ × S¹, V)` to `Lᵖ`. -/
+/-- *Rellich's theorem on the cylinder.* For $`1 \le p < \infty`, the value on the compact piece
+$`[-T, T] \times [0, 1]` is a compact operator from $`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p`.
+-/
 theorem isCompactOperator_restrictValue_comp_subtypeL [FiniteDimensional ℝ V] (hp : p ≠ ∞)
     (T : ℝ) : IsCompactOperator ((restrictValue (V := V) p T).comp (W1p V p).subtypeL) := by
   obtain ⟨χ, A, hχT, hχB, hest⟩ := cutoff_estimates (V := V) Fact.out hp T
@@ -560,9 +584,9 @@ section Operator
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- Multiplication by a continuous family `Φ_t` of invertible maps depending on `t` alone, the
-operator `f ↦ (z ↦ Φ_{z.2} (f z))`, is invertible on `Lᵖ` of the strip: multiplication by the
-inverses `Φ_t⁻¹` inverts it. -/
+/-- Multiplication by a continuous family $`\Phi_t` of invertible maps depending on $`t` alone, the
+operator $`f \mapsto (z \mapsto \Phi_{z_2}(f(z)))`, is invertible on $`L^p` of the strip:
+multiplication by the inverses $`\Phi_t^{-1}` inverts it. -/
 theorem isInvertible_operatorMultiplication_comp_snd [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Φ : ℝ → V →L[ℝ] W} (hΦ : Continuous Φ) (hΦi : ∀ t, (Φ t).IsInvertible) :
     (Lp.operatorMultiplication p ((memLp_top_comp_snd hΦ).toLp _)).IsInvertible := by
@@ -571,21 +595,21 @@ theorem isInvertible_operatorMultiplication_comp_snd [CompleteSpace V] {p : ℝ�
     (ae_of_all _ fun z ↦ (hΦi z.2).inverse_comp_self)
     (ae_of_all _ fun z ↦ (hΦi z.2).self_comp_inverse)
 
-/-- Multiplication by a continuous family `Φ_t` of invertible maps depending on `t` alone, the
-operator `f ↦ (z ↦ Φ_{z.2} (f z))`, maps `Lᵖ` of the strip onto `Lᵖ`. -/
+/-- Multiplication by a continuous family $`\Phi_t` of invertible maps depending on $`t` alone, the
+operator $`f \mapsto (z \mapsto \Phi_{z_2}(f(z)))`, maps $`L^p` of the strip onto $`L^p`. -/
 theorem surjective_operatorMultiplication_comp_snd [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {Φ : ℝ → V →L[ℝ] W} (hΦ : Continuous Φ) (hΦi : ∀ t, (Φ t).IsInvertible) :
     Function.Surjective (Lp.operatorMultiplication p ((memLp_top_comp_snd hΦ).toLp _)) :=
   (isInvertible_operatorMultiplication_comp_snd hΦ hΦi).surjective
 
-/-- The **semi-Fredholm estimate** with constants `C` and `T` for the first-order operator
-`D ξ = M (ξ, ∂s ξ, ∂t ξ)` on the cylinder: for every `C²` section `ξ` of period one in `t` that
-vanishes for `s ∉ (a, b)`,
+/-- The *semi-Fredholm estimate* with constants {lean}`C` and {lean}`T` for the first-order operator
+$`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` on the cylinder: for every $`C^2` section $`\xi`
+of period one in $`t` that vanishes for $`s \notin (a, b)`,
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`,
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`,
 
-the first two integrals over `[a, b] × [0, 1]`. This is the form proved for the linearized Floer
-operator in `TauCeti.Geometry.Symplectic.Floer.SemiFredholm`. -/
+the first two integrals over $`[a, b] \times [0, 1]`. This is the form proved for the linearized
+Floer operator in {module -checked}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`. -/
 def HasSemiFredholmEstimate (M : ℝ × ℝ → V × V × V →L[ℝ] W) (C T : ℝ) : Prop :=
   ∀ ⦃ξ : ℝ × ℝ → V⦄, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
     ∀ ⦃a b : ℝ⦄, a ≤ b → (∀ s t, s ∉ Ioo a b → ξ (s, t) = 0) →
@@ -594,7 +618,7 @@ def HasSemiFredholmEstimate (M : ℝ × ℝ → V × V × V →L[ℝ] W) (C T : 
         C * ((∫ z in Icc a b ×ˢ Icc (0 : ℝ) 1, ‖M z (jet ξ z)‖ ^ 2) +
           ∫ z in Icc (-T) T ×ˢ Icc (0 : ℝ) 1, ‖ξ z‖ ^ 2)
 
-/-- The defining property of `TauCeti.CylinderSobolev.HasSemiFredholmEstimate`. -/
+/-- The defining property of {name}`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`. -/
 theorem hasSemiFredholmEstimate_iff {M : ℝ × ℝ → V × V × V →L[ℝ] W} {C T : ℝ} :
     HasSemiFredholmEstimate M C T ↔
       ∀ ⦃ξ : ℝ × ℝ → V⦄, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
@@ -606,7 +630,7 @@ theorem hasSemiFredholmEstimate_iff {M : ℝ × ℝ → V × V × V →L[ℝ] W}
   Iff.rfl
 
 /-- A semi-Fredholm estimate for test sections, as for the linearized Floer operator, gives
-`‖f‖ ≤ √C (‖D f‖ + ‖f|_{[-T, T] × [0, 1]}‖)` on the jets of test sections. -/
+$`\|f\| \le \sqrt{C} (\|D f\| + \|f|_{[-T, T] \times [0, 1]}\|)` on the jets of test sections. -/
 theorem norm_jetLp_le {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ stripMeasure)
     {C T : ℝ} (hest : HasSemiFredholmEstimate M C T) (ξ : testSection V) :
     ‖jetLp 2 (testSection V) ξ‖ ≤
@@ -619,15 +643,16 @@ theorem norm_jetLp_le {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M
     (hest hξ hper (neg_le_self (le_max_right R 0)) fun s t hs ↦
       hR₀ s t (by rwa [mem_Ioo, ← abs_lt, not_lt] at hs))
 
-/-- **Peetre's argument on the cylinder: finite-dimensional kernel.** Let `M` be an essentially
+/-- *Peetre's argument on the cylinder: finite-dimensional kernel.* Let {lean}`M` be an essentially
 bounded coefficient field on the cylinder, and suppose the first-order operator
-`D ξ = M (ξ, ∂s ξ, ∂t ξ)` satisfies the semi-Fredholm estimate
-(`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`)
+$`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` satisfies the semi-Fredholm estimate
+({name}`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`)
 
-`∫ (‖∂s ξ‖² + ‖∂t ξ‖² + ‖ξ‖²) ≤ C (∫ ‖D ξ‖² + ∫_{[-T, T] × [0, 1]} ‖ξ‖²)`
+$`\int (\|\partial_s \xi\|^2 + \|\partial_t \xi\|^2 + \|\xi\|^2) \le C \left(\int \|D \xi\|^2 + \int_{[-T, T] \times [0, 1]} \|\xi\|^2\right)`
 
-over `[a, b] × [0, 1]` for every `C²` section `ξ` of period one in `t` vanishing for
-`s ∉ (a, b)`. Then the extension of `D` to `W^{1,2}(ℝ × S¹, V)` has finite-dimensional kernel. -/
+over $`[a, b] \times [0, 1]` for every $`C^2` section $`\xi` of period one in $`t` vanishing for
+$`s \notin (a, b)`. Then the extension of $`D` to $`W^{1,2}(\mathbb{R} \times S^1, V)` has
+finite-dimensional kernel. -/
 theorem finiteDimensional_ker_jetOperator_comp_subtypeL [FiniteDimensional ℝ V]
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ stripMeasure) {C T : ℝ}
     (hest : HasSemiFredholmEstimate M C T) :
@@ -635,9 +660,9 @@ theorem finiteDimensional_ker_jetOperator_comp_subtypeL [FiniteDimensional ℝ V
   finiteDimensional_ker_jetOperator_comp_subtypeL_of_forall_norm_jetLp_le
     (isCompactOperator_restrictValue_comp_subtypeL ENNReal.ofNat_ne_top T) (norm_jetLp_le hM hest)
 
-/-- **Peetre's argument on the cylinder: closed range.** Under the semi-Fredholm estimate of
-`finiteDimensional_ker_jetOperator_comp_subtypeL`, the extension of `D` to
-`W^{1,2}(ℝ × S¹, V)` has closed range in `L²(ℝ × S¹, W)`. -/
+/-- *Peetre's argument on the cylinder: closed range.* Under the semi-Fredholm estimate of
+{name}`finiteDimensional_ker_jetOperator_comp_subtypeL`, the extension of $`D` to
+$`W^{1,2}(\mathbb{R} \times S^1, V)` has closed range in $`L^2(\mathbb{R} \times S^1, W)`. -/
 theorem isClosed_range_jetOperator_comp_subtypeL [FiniteDimensional ℝ V]
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ stripMeasure) {C T : ℝ}
     (hest : HasSemiFredholmEstimate M C T) :
@@ -646,12 +671,13 @@ theorem isClosed_range_jetOperator_comp_subtypeL [FiniteDimensional ℝ V]
   isClosed_range_jetOperator_comp_subtypeL_of_forall_norm_jetLp_le
     (isCompactOperator_restrictValue_comp_subtypeL ENNReal.ofNat_ne_top T) (norm_jetLp_le hM hest)
 
-/-- **An estimate from below on `W^{1,2}`.** Let `M` be an essentially bounded coefficient field on
-the cylinder whose first-order operator `D ξ = M (ξ, ∂s ξ, ∂t ξ)` satisfies the semi-Fredholm
-estimate (`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`), and suppose that `D` also bounds the
-value of every test section in `L²` over the whole strip: `∫ ‖ξ‖² ≤ C' ∫ ‖D ξ‖²`. Then the
-extension of `D` to `W^{1,2}(ℝ × S¹, V)` is bounded below: `‖x‖ ≤ K ‖D x‖` for every `x`. The
-global `L²` bound removes the compact error term of the semi-Fredholm estimate. -/
+/-- *An estimate from below on $`W^{1,2}`.* Let {lean}`M` be an essentially bounded coefficient
+field on the cylinder whose first-order operator $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)`
+satisfies the semi-Fredholm estimate ({name}`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`), and
+suppose that $`D` also bounds the value of every test section in $`L^2` over the whole strip:
+$`\int \|\xi\|^2 \le C' \int \|D \xi\|^2`. Then the extension of $`D` to
+$`W^{1,2}(\mathbb{R} \times S^1, V)` is bounded below: $`\|x\| \le K \|D x\|` for every $`x`. The
+global $`L^2` bound removes the compact error term of the semi-Fredholm estimate. -/
 theorem exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ stripMeasure) {C T C' : ℝ}
     (hest : HasSemiFredholmEstimate M C T)
@@ -664,10 +690,11 @@ theorem exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL
         have ⟨hξ, _, _, hR⟩ := mem_testSection_iff.1 ξ.property
         norm_restrictValue_jetLp_le hM T hξ.continuous hR (hL2 ξ)⟩
 
-/-- **Injectivity on `W^{1,2}`.** Under the hypotheses of
-`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL`, a semi-Fredholm
-estimate together with a global `L²` bound `∫ ‖ξ‖² ≤ C' ∫ ‖D ξ‖²` on test sections, the extension
-of `D` to `W^{1,2}(ℝ × S¹, V)` has trivial kernel. -/
+/-- *Injectivity on $`W^{1,2}`.* Under the hypotheses of
+{name}`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL`, a
+semi-Fredholm estimate together with a global $`L^2` bound $`\int \|\xi\|^2 \le C' \int \|D \xi\|^2`
+on test sections, the extension of $`D` to $`W^{1,2}(\mathbb{R} \times S^1, V)` has trivial kernel.
+-/
 theorem ker_jetOperator_comp_subtypeL_eq_bot {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ stripMeasure) {C T C' : ℝ} (hest : HasSemiFredholmEstimate M C T)
     (hL2 : ∀ ξ : testSection V, ∫ z, ‖(ξ : ℝ × ℝ → V) z‖ ^ 2 ∂stripMeasure ≤

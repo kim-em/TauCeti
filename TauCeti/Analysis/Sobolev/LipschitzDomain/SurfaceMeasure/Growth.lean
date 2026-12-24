@@ -10,35 +10,40 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.SurfaceMeasure.Basic
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.MeasureTheory.Integral.DistRpow
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Growth of the surface measure of a Lipschitz boundary
 
-Let `Ω ⊆ ℝ × E` be a Lipschitz domain with constant `L` whose frontier is compact, and let
-`m = dim E` be the dimension of the boundary. There is a radius `R > 0` such that every closed
-ball `B(x, r)` with `x ∈ ∂Ω` and `r ≤ R` meets the boundary in surface measure at most
-`(L + 1)^m ω r^m`, where `ω` is the volume of the unit ball of `E`. In ambient dimensions two and
-three (`m = 1` or `2`) this is the growth bound under which the single-layer potential of a bounded
-measurable density is continuous across the boundary.
+Let $`\Omega \subseteq \mathbb{R} \times E` be a Lipschitz domain with constant $`L` whose frontier
+is compact, and let $`m = \dim E` be the dimension of the boundary. There is a radius $`R > 0` such
+that every closed ball $`B(x, r)` with $`x \in \partial\Omega` and $`r \le R` meets the boundary in
+surface measure at most $`(L + 1)^m \omega r^m`, where $`\omega` is the volume of the unit ball of
+$`E`. In ambient dimensions two and three ($`m = 1` or $`2`) this is the growth bound under which
+the single-layer potential of a bounded measurable density is continuous across the boundary.
 
-By the Lebesgue number lemma, for small `r` the ball lies in the open cylinder of one boundary
-chart. In the chart the tangential coordinate is `1`-Lipschitz, so it maps `∂Ω ∩ B(x, r)` into
-a ball of radius `r` of `E`, and the surface measure of the chart patch is at most
-`(L + 1)^m` times the volume of its tangential image
-(`Set.IsLipschitzChartWith.map_snd_euclideanHausdorffMeasure_frontier_inter_le`).
+By the Lebesgue number lemma, for small $`r` the ball lies in the open cylinder of one boundary
+chart. In the chart the tangential coordinate is $`1`-Lipschitz, so it maps
+$`\partial\Omega \cap B(x, r)` into a ball of radius $`r` of $`E`, and the surface measure of the
+chart patch is at most $`(L + 1)^m` times the volume of its tangential image
+({name}`Set.IsLipschitzChartWith.map_snd_euclideanHausdorffMeasure_frontier_inter_le`).
 
 ## Main results
 
-* `Set.IsLipschitzDomainWith.exists_euclideanHausdorffMeasure_frontier_inter_closedBall_le`:
-  the growth bound `μHE[m] (∂Ω ∩ B(x, r)) ≤ (L + 1)^m ω r^m` for small balls centred on the
-  boundary.
-* `Set.IsLipschitzDomainWith.exists_boundaryMeasure_closedBall_le` expresses this bound for
-  `TauCeti.boundaryMeasure Ω` with a real exponent.
-* `Set.IsLipschitzDomainWith.exists_forall_boundaryMeasure_closedBall_le`: the growth bound
-  `σ (B(x, r)) ≤ C r^m` for the surface measure `σ`, every centre `x` and every radius `r > 0`.
-* `Set.IsLipschitzDomainWith.exists_lintegral_ball_rpow_le`: the surface estimate: for `α > 0`
-  the integral of `|x - y|^(α - m)` over the boundary points `y` with `|x - y| < r` is at most
-  `C r^α`, for every point `x` of the ambient space and every radius `r`.
+* {forward}`Set.IsLipschitzDomainWith.exists_euclideanHausdorffMeasure_frontier_inter_closedBall_le`:
+  the growth bound $`\mu_{\mathrm{HE}}[m](\partial\Omega \cap B(x, r)) \le (L + 1)^m \omega r^m` for
+  small balls centred on the boundary.
+* {forward}`Set.IsLipschitzDomainWith.exists_boundaryMeasure_closedBall_le` expresses this bound for
+  $`\operatorname{boundaryMeasure}(\Omega)` with a real exponent.
+* {forward}`Set.IsLipschitzDomainWith.exists_forall_boundaryMeasure_closedBall_le`: the growth bound
+  $`\sigma (B(x, r)) \le C r^m` for the surface measure $`\sigma`, every centre $`x` and every
+  radius $`r > 0`.
+* {forward}`Set.IsLipschitzDomainWith.exists_lintegral_ball_rpow_le`: the surface estimate: for
+  $`\alpha > 0` the integral of $`|x - y|^{\alpha - m}` over the boundary points $`y` with
+  $`|x - y| < r` is at most $`C r^{\alpha}`, for every point $`x` of the ambient space and every
+  radius $`r`.
 -/
 
 public section
@@ -52,10 +57,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {Ω : Set (WithLp 2 (ℝ × E))} {L : ℝ≥0}
 
-/-- **Growth of the surface measure of a Lipschitz boundary.** If `Ω` is a Lipschitz domain with
-constant `L` and compact frontier, there is a radius `R > 0` such that every closed ball of radius
-`r ≤ R` centred on the frontier carries surface measure at most `(L + 1) ^ m * ω * r ^ m`, where
-`m = dim E` is the dimension of the boundary and `ω` the volume of the unit ball of `E`. -/
+/-- *Growth of the surface measure of a Lipschitz boundary.* If {lean}`Ω` is a Lipschitz domain with
+constant {lean}`L` and compact frontier, there is a radius $`R > 0` such that every closed ball of
+radius $`r \le R` centred on the frontier carries surface measure at most
+$`(L + 1)^m \cdot \omega \cdot r^m`, where $`m = \dim E` is the dimension of the boundary and
+$`\omega` the volume of the unit ball of {lean}`E`. -/
 theorem IsLipschitzDomainWith.exists_euclideanHausdorffMeasure_frontier_inter_closedBall_le
     (hΩ : Ω.IsLipschitzDomainWith L) (hc : IsCompact (frontier Ω)) :
     ∃ R > 0, ∀ x ∈ frontier Ω, ∀ r, 0 < r → r ≤ R →
@@ -102,9 +108,9 @@ theorem IsLipschitzDomainWith.exists_euclideanHausdorffMeasure_frontier_inter_cl
 
 open TauCeti
 
-/-- **Growth of the surface measure** of a Lipschitz domain with compact frontier: balls of
-radius `r ≤ R` centred on the frontier carry surface measure at most `C r^(d - 1)`, where `d` is
-the dimension of the ambient space. -/
+/-- *Growth of the surface measure* of a Lipschitz domain with compact frontier: balls of radius
+$`r \le R` centred on the frontier carry surface measure at most $`C r^{d - 1}`, where $`d` is the
+dimension of the ambient space. -/
 theorem IsLipschitzDomainWith.exists_boundaryMeasure_closedBall_le
     (hΩ : Ω.IsLipschitzDomainWith L) (hc : IsCompact (frontier Ω)) :
     ∃ C : ℝ≥0, ∃ R > 0, ∀ x ∈ frontier Ω, ∀ r, 0 < r → r ≤ R →
@@ -121,10 +127,10 @@ theorem IsLipschitzDomainWith.exists_boundaryMeasure_closedBall_le
   rw [ENNReal.coe_mul, ENNReal.coe_pow, ENNReal.coe_toNNReal ENNReal.coe_ne_top,
     ENNReal.coe_toNNReal hvol]
 
-/-- **Growth of the surface measure at every scale.** If `Ω` is a Lipschitz domain with compact
-frontier, there is a constant `C` such that every closed ball, wherever it is centred and whatever
-its radius `r > 0`, carries surface measure at most `C r^m`, where `m = dim E` is the dimension of
-the boundary. -/
+/-- *Growth of the surface measure at every scale.* If {lean}`Ω` is a Lipschitz domain with compact
+frontier, there is a constant $`C` such that every closed ball, wherever it is centred and whatever
+its radius $`r > 0`, carries surface measure at most $`C r^m`, where $`m = \dim E` is the dimension
+of the boundary. -/
 theorem IsLipschitzDomainWith.exists_forall_boundaryMeasure_closedBall_le
     (hΩ : Ω.IsLipschitzDomainWith L) (hc : IsCompact (frontier Ω)) :
     ∃ C : ℝ≥0, ∀ (x : WithLp 2 (ℝ × E)) (r : ℝ), 0 < r →
@@ -144,10 +150,10 @@ theorem IsLipschitzDomainWith.isFiniteMeasure_surfaceMeasure (hΩ : Ω.IsLipschi
   rw [surfaceMeasure_def]
   infer_instance
 
-/-- **The surface estimate.** If `Ω` is a Lipschitz domain with compact frontier, `m = dim E` is
-the dimension of the boundary and `α > 0`, there is a constant `C` such that for every point `x`
-of the ambient space and every radius `r` the integral of `|x - y|^(α - m)` over the boundary
-points `y` with `|x - y| < r` is at most `C r^α`. -/
+/-- *The surface estimate.* If {lean}`Ω` is a Lipschitz domain with compact frontier, $`m = \dim E`
+is the dimension of the boundary and $`\alpha > 0`, there is a constant $`C` such that for every
+point $`x` of the ambient space and every radius $`r` the integral of $`|x - y|^{\alpha - m}` over
+the boundary points $`y` with $`|x - y| < r` is at most $`C r^{\alpha}`. -/
 theorem IsLipschitzDomainWith.exists_lintegral_ball_rpow_le (hΩ : Ω.IsLipschitzDomainWith L)
     (hc : IsCompact (frontier Ω)) {α : ℝ} (hα : 0 < α) :
     ∃ C : ℝ, ∀ (x : WithLp 2 (ℝ × E)) (r : ℝ),

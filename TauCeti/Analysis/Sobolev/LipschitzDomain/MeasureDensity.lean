@@ -9,35 +9,40 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.MeasureTheory.Function.Campanato.HolderSpace
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.Analysis.Normed.Module.InfDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure density property of Lipschitz domains
 
-A Lipschitz domain `Ω` with compact frontier, for instance a bounded one in a proper space,
-satisfies the **interior corkscrew condition**: for every `R > 0` there is `δ > 0` such that every
-ball `B(x, r)` centred in the closure of `Ω` with `r ≤ R` contains a ball of radius `δ r` lying in
-`Ω`.
-Consequently `Ω` has the **measure density property**: for an additive Haar measure `μ` there is
-`c > 0` with
+A Lipschitz domain $`\Omega` with compact frontier, for instance a bounded one in a proper space,
+satisfies the *interior corkscrew condition*: for every $`R > 0` there is $`\delta > 0` such that
+every ball $`B(x, r)` centred in the closure of $`\Omega` with $`r \le R` contains a ball of radius
+$`\delta r` lying in $`\Omega`. Consequently $`\Omega` has the *measure density property*: for an
+additive Haar measure $`\mu` there is $`c > 0` with
 
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)`
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)`
 
-for every `x` in the closure of `Ω` and every `0 < r ≤ R`. This is the geometric input of the
-estimates up to the boundary that average over the sets `B(x, r) ∩ Ω`. In particular Campanato's
-characterization of Hölder continuity, proved in `TauCeti.MeasureTheory.Function.Campanato` on sets
-with the measure density property, holds on every bounded Lipschitz domain: for `p ≥ 1` and
-`α > 0`, a locally integrable function on `Ω` agrees almost everywhere with an `α`-Hölder function
-on `Ω` exactly when it lies in the Campanato space `𝓛^{p, n + p α}(Ω)`, where `n` is the dimension.
-By the norm bounds of `TauCeti.MeasureTheory.Function.Campanato.HolderSpace`, on `Lᵖ(Ω)` the
-Campanato norm `‖f‖_{Lᵖ(Ω)} + [f]_{p, n + p α}` is moreover equivalent to the norm of the
-continuous representative in the bounded Hölder space `C^{0,α}(closure Ω)`.
+for every $`x` in the closure of $`\Omega` and every $`0 < r \le R`. This is the geometric input of
+the estimates up to the boundary that average over the sets $`B(x, r) \cap \Omega`. In particular
+Campanato's characterization of Hölder continuity, proved in
+{module}`TauCeti.MeasureTheory.Function.Campanato` on sets with the measure density property, holds
+on every bounded Lipschitz domain: for $`p \ge 1` and $`\alpha > 0`, a locally integrable function
+on $`\Omega` agrees almost everywhere with an $`\alpha`-Hölder function on $`\Omega` exactly when it
+lies in the Campanato space $`\mathcal{L}^{p, n + p \alpha}(\Omega)`, where $`n` is the dimension.
+By the norm bounds of {module}`TauCeti.MeasureTheory.Function.Campanato.HolderSpace`, on
+$`L^p(\Omega)` the Campanato norm $`\|f\|_{L^p(\Omega)} + [f]_{p, n + p \alpha}` is moreover
+equivalent to the norm of the continuous representative in the bounded Hölder space
+$`C^{0,\alpha}(\operatorname{closure}(\Omega))`.
 
-The exterior `(closure Ω)ᶜ` of a Lipschitz domain is again a Lipschitz domain with the same
-frontier, and its closure is `Ωᶜ` (see `TauCeti.Analysis.Sobolev.LipschitzDomain.Basic`). Applied
-to the exterior, these results become their exterior forms: every ball `B(x, r)` with centre
-`x ∉ Ω` and radius `r ≤ R` contains a ball of radius `δ r` disjoint from the closure of `Ω`, and
+The exterior $`(\operatorname{closure}(\Omega))^c` of a Lipschitz domain is again a Lipschitz domain
+with the same frontier, and its closure is $`\Omega^c` (see
+{module}`TauCeti.Analysis.Sobolev.LipschitzDomain.Basic`). Applied to the exterior, these results
+become their exterior forms: every ball $`B(x, r)` with centre $`x \notin \Omega` and radius
+$`r \le R` contains a ball of radius $`\delta r` disjoint from the closure of $`\Omega`, and
 
-`c μ(B(x, r)) ≤ μ(B(x, r) \ closure Ω)`.
+$`c\,\mu(B(x, r)) \le \mu(B(x, r) \setminus \operatorname{closure}(\Omega))`.
 
 This uniform exterior density at the frontier is the geometric hypothesis of De Giorgi's
 oscillation estimates at the boundary, which give Hölder continuity up to the boundary of weak
@@ -45,47 +50,53 @@ solutions of divergence-form equations with Hölder boundary values (Gilbarg–T
 
 ## The argument
 
-Near a frontier point `z`, a chart presents `Ω` as the region above the graph of a `K`-Lipschitz
-function `γ`. Moving up from `z` by `s` in the normal direction reaches a point `y` whose ball of
-radius `s / (1 + K)` stays above the graph, since along that ball the normal coordinate drops by
-less than `s / (1 + K)` while the graph rises by less than `K s / (1 + K)`. Finitely many charts
-cover the compact frontier, and a Lebesgue number `ρ` of this cover places every ball of radius
-`ρ` about a frontier point inside a single chart cylinder. A ball `B(x, r)` with `r ≤ ρ` either
-has its concentric half lying in `Ω`, or meets the frontier in its concentric half, and in the
-second case the chart construction at that frontier point gives the inner ball. Larger radii up
-to `R` reduce to the radius `ρ` at the cost of the factor `ρ / R`.
+Near a frontier point $`z`, a chart presents $`\Omega` as the region above the graph of a
+$`K`-Lipschitz function $`\gamma`. Moving up from $`z` by $`s` in the normal direction reaches a
+point $`y` whose ball of radius $`s / (1 + K)` stays above the graph, since along that ball the
+normal coordinate drops by less than $`s / (1 + K)` while the graph rises by less than
+$`K s / (1 + K)`. Finitely many charts cover the compact frontier, and a Lebesgue number $`\rho` of
+this cover places every ball of radius $`\rho` about a frontier point inside a single chart
+cylinder. A ball $`B(x, r)` with $`r \le \rho` either has its concentric half lying in $`\Omega`, or
+meets the frontier in its concentric half, and in the second case the chart construction at that
+frontier point gives the inner ball. Larger radii up to $`R` reduce to the radius $`\rho` at the
+cost of the factor $`\rho / R`.
 
 ## Main declarations
 
-* `Set.IsLipschitzChart.exists_ball_subset_inter_ball`: the inner ball above a point of the closure
-  inside a chart.
-* `Set.IsLipschitzDomain.exists_ball_subset_inter_ball`: the interior corkscrew condition of a
-  Lipschitz domain with compact frontier.
-* `Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`: its form with closed inner balls.
-* `Set.IsLipschitzDomain.exists_pos_mul_measure_ball_le_measure_ball_inter`,
-  `Set.IsLipschitzDomain.exists_pos_mul_measure_closedBall_le_measure_closedBall_inter`: the
-  measure density property of a Lipschitz domain with compact frontier, for open and closed balls.
-* `Set.IsLipschitzDomain.exists_ball_subset_compl_closure_inter_ball`: the exterior corkscrew
-  condition of a Lipschitz domain with compact frontier.
-* `Set.IsLipschitzDomain.exists_pos_mul_measure_ball_le_measure_ball_sdiff_closure`,
-  `Set.IsLipschitzDomain.exists_pos_mul_measure_closedBall_le_measure_closedBall_sdiff_closure`:
+* {forward}`Set.IsLipschitzChart.exists_ball_subset_inter_ball`: the inner ball above a point of the
+  closure inside a chart.
+* {forward}`Set.IsLipschitzDomain.exists_ball_subset_inter_ball`: the interior corkscrew condition
+  of a Lipschitz domain with compact frontier.
+* {forward}`Set.IsLipschitzDomain.exists_closedBall_subset_inter_ball`: its form with closed inner
+  balls.
+* {forward}`Set.IsLipschitzDomain.exists_pos_mul_measure_ball_le_measure_ball_inter`,
+  {forward}`Set.IsLipschitzDomain.exists_pos_mul_measure_closedBall_le_measure_closedBall_inter`:
+  the measure density property of a Lipschitz domain with compact frontier, for open and closed
+  balls.
+* {forward}`Set.IsLipschitzDomain.exists_ball_subset_compl_closure_inter_ball`: the exterior
+  corkscrew condition of a Lipschitz domain with compact frontier.
+* {forward}`Set.IsLipschitzDomain.exists_pos_mul_measure_ball_le_measure_ball_sdiff_closure`,
+  {forward}`Set.IsLipschitzDomain.exists_pos_mul_measure_closedBall_le_measure_closedBall_sdiff_closure`:
   the exterior measure density property of a Lipschitz domain with compact frontier.
-* `Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`: its real-valued
-  form `c μ(B(x, r)) ≤ μ(B(x, r) \ Ω)`, the exterior density hypothesis of the boundary estimates.
-* `Set.IsLipschitzDomain.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`: Campanato's
-  characterization `𝓛^{p, n + p α}(Ω) = C^{0,α}(Ω)` on a bounded Lipschitz domain.
-* `exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow`, in the
-  namespace `Set.IsLipschitzDomain`: the norm of the Hölder representative in `C^{0,α}(closure Ω)`
-  is bounded by the Campanato norm, on a Lipschitz domain with compact frontier; the reverse bound
-  holds on every null-measurable set, with a finite constant when `μ(Ω) < ∞`
-  (`TauCeti.MeasureTheory.eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm`).
+* {forward}`Set.IsLipschitzDomain.exists_pos_mul_measureReal_ball_le_measureReal_ball_diff`: its
+  real-valued form $`c\,\mu(B(x, r)) \le \mu(B(x, r) \setminus \Omega)`, the exterior density
+  hypothesis of the boundary estimates.
+* {forward}`Set.IsLipschitzDomain.exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top`:
+  Campanato's characterization $`\mathcal{L}^{p, n + p \alpha}(\Omega) = C^{0,\alpha}(\Omega)` on a
+  bounded Lipschitz domain.
+* {forward (full := Set.IsLipschitzDomain.exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow)}`exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow`,
+  in the namespace {name}`Set.IsLipschitzDomain`: the norm of the Hölder representative in
+  $`C^{0,\alpha}(\operatorname{closure}(\Omega))` is bounded by the Campanato norm, on a Lipschitz
+  domain with compact frontier; the reverse bound holds on every null-measurable set, with a finite
+  constant when $`\mu(\Omega) < \infty`
+  ({name}`TauCeti.MeasureTheory.eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm`).
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, §5.1 and Theorem 5.5.
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1 and Theorem 1.2.2.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*, §8.10
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1 and Theorem 1.2.2.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, §8.10
   (boundary estimates under an exterior measure condition).
 * D. S. Jerison, C. E. Kenig, *Boundary behavior of harmonic functions in non-tangentially
   accessible domains*, Adv. Math. 46 (1982), 80–147 (the interior and exterior corkscrew
@@ -108,10 +119,11 @@ namespace IsLipschitzChart
 
 variable {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
 
-/-- **The inner ball above a point of the closure.** Let `z` be a point of the closure of `Ω`
-such that, in the coordinates of a Lipschitz chart with graph constant `K`, the ball of radius
-`2 s` about `z` lies in the chart cylinder. Then the ball of radius `2 s` about `z` contains a ball
-of radius `s / (1 + K)` lying in `Ω`: the one centred at height `s` above `z`. -/
+/-- *The inner ball above a point of the closure.* Let {lean}`z` be a point of the closure of
+{lean}`Ω` such that, in the coordinates of a Lipschitz chart with graph constant {lean}`K`, the ball
+of radius $`2 s` about {lean}`z` lies in the chart cylinder. Then the ball of radius $`2 s` about
+{lean}`z` contains a ball of radius $`s / (1 + K)` lying in {lean}`Ω`: the one centred at height
+{lean}`s` above {lean}`z`. -/
 theorem exists_ball_subset_inter_ball (hc : Ω.IsLipschitzChart e γ K h r) {z : F}
     (hz : z ∈ closure Ω) {s : ℝ} (hs : 0 < s) (hball : ball (e z) (2 * s) ⊆ normalCylinder h r) :
     ∃ y, ball y (s / (1 + K)) ⊆ Ω ∩ ball z (2 * s) := by
@@ -159,10 +171,10 @@ end IsLipschitzChart
 
 namespace IsLipschitzDomain
 
-/-- **The interior corkscrew condition.** For a Lipschitz domain `Ω` with compact frontier, for
-instance a bounded Lipschitz domain in a proper space, and `R > 0` there is `δ > 0` such that for
-every `x` in the closure of `Ω` and every `0 < r ≤ R`, the ball `B(x, r)` contains a ball of radius
-`δ r` lying in `Ω`. -/
+/-- *The interior corkscrew condition.* For a Lipschitz domain {lean}`Ω` with compact frontier, for
+instance a bounded Lipschitz domain in a proper space, and $`R > 0` there is $`\delta > 0` such that
+for every $`x` in the closure of {lean}`Ω` and every $`0 < r \le R`, the ball $`B(x, r)` contains a
+ball of radius $`\delta r` lying in {lean}`Ω`. -/
 theorem exists_ball_subset_inter_ball (hΩ : Ω.IsLipschitzDomain E)
     (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ δ > 0, ∀ x ∈ closure Ω, ∀ r : ℝ, 0 < r → r ≤ R → ∃ y, ball y (δ * r) ⊆ Ω ∩ ball x r := by
@@ -206,11 +218,11 @@ theorem exists_ball_subset_inter_ball (hΩ : Ω.IsLipschitzDomain E)
     _ ≤ 1 / 4 / (1 + K) * min r ρ₀ := by gcongr
     _ = min r ρ₀ / 4 / (1 + K) := by ring
 
-/-- **The interior corkscrew condition with closed balls.** For a Lipschitz domain `Ω` with compact
-frontier and `R > 0` there is `0 < c ≤ 1` such that for every `x` in the closure of `Ω` and every
-`0 < r ≤ R`, the ball `B(x, r)` contains a closed ball of radius `c r` lying in `Ω`. This is the
-form of `Set.IsLipschitzDomain.exists_ball_subset_inter_ball` that estimates on closed balls
-centred in `Ω` use. -/
+/-- *The interior corkscrew condition with closed balls.* For a Lipschitz domain {lean}`Ω` with
+compact frontier and $`R > 0` there is $`0 < c \le 1` such that for every $`x` in the closure of
+{lean}`Ω` and every $`0 < r \le R`, the ball $`B(x, r)` contains a closed ball of radius $`c r`
+lying in {lean}`Ω`. This is the form of {name}`Set.IsLipschitzDomain.exists_ball_subset_inter_ball`
+that estimates on closed balls centred in {lean}`Ω` use. -/
 theorem exists_closedBall_subset_inter_ball (hΩ : Ω.IsLipschitzDomain E)
     (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ c > 0, c ≤ 1 ∧ ∀ x ∈ closure Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -220,10 +232,10 @@ theorem exists_closedBall_subset_inter_ball (hΩ : Ω.IsLipschitzDomain E)
   obtain ⟨y, hy⟩ := hball x hx r hr hrR
   exact ⟨y, (closedBall_subset_ball (by nlinarith [min_le_left δ 1])).trans hy⟩
 
-/-- **The exterior corkscrew condition.** For a Lipschitz domain `Ω` with compact frontier, for
-instance a bounded Lipschitz domain in a proper space, and `R > 0` there is `δ > 0` such that for
-every `x ∉ Ω` and every `0 < r ≤ R`, the ball `B(x, r)` contains a ball of radius `δ r` disjoint
-from the closure of `Ω`. -/
+/-- *The exterior corkscrew condition.* For a Lipschitz domain {lean}`Ω` with compact frontier, for
+instance a bounded Lipschitz domain in a proper space, and $`R > 0` there is $`\delta > 0` such that
+for every $`x \notin \Omega` and every $`0 < r \le R`, the ball $`B(x, r)` contains a ball of radius
+$`\delta r` disjoint from the closure of {lean}`Ω`. -/
 theorem exists_ball_subset_compl_closure_inter_ball (hΩ : Ω.IsLipschitzDomain E)
     (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ δ > 0, ∀ x ∉ Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -235,10 +247,10 @@ theorem exists_ball_subset_compl_closure_inter_ball (hΩ : Ω.IsLipschitzDomain 
 variable [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F] {μ : Measure F}
   [μ.IsAddHaarMeasure]
 
-/-- **The measure density property of a Lipschitz domain.** For a Lipschitz domain `Ω` with
-compact frontier, an additive Haar measure `μ` and `R > 0`, there is `c > 0` such that
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)` for every `x` in the closure of `Ω` and every `0 < r ≤ R`, where
-`B(x, r)` is the open ball. -/
+/-- *The measure density property of a Lipschitz domain.* For a Lipschitz domain {lean}`Ω` with
+compact frontier, an additive Haar measure {lean}`μ` and $`R > 0`, there is $`c > 0` such that
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)` for every $`x` in the closure of {lean}`Ω` and every
+$`0 < r \le R`, where $`B(x, r)` is the open ball. -/
 theorem exists_pos_mul_measure_ball_le_measure_ball_inter
     (hΩ : Ω.IsLipschitzDomain E) (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ x ∈ closure Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -253,10 +265,10 @@ theorem exists_pos_mul_measure_ball_le_measure_ball_inter
           mul_pow, ENNReal.ofReal_mul (by positivity), mul_assoc]
     _ ≤ μ (ball x r ∩ Ω) := measure_mono (hy.trans (inter_comm _ _).subset)
 
-/-- **The measure density property of a Lipschitz domain.** For a Lipschitz domain `Ω` with
-compact frontier, an additive Haar measure `μ` and `R > 0`, there is `c > 0` such that
-`c μ(B(x, r)) ≤ μ(B(x, r) ∩ Ω)` for every `x` in the closure of `Ω` and every `0 < r ≤ R`, where
-`B(x, r)` is the closed ball. -/
+/-- *The measure density property of a Lipschitz domain.* For a Lipschitz domain {lean}`Ω` with
+compact frontier, an additive Haar measure {lean}`μ` and $`R > 0`, there is $`c > 0` such that
+$`c \mu(B(x, r)) \le \mu(B(x, r) \cap \Omega)` for every $`x` in the closure of {lean}`Ω` and every
+$`0 < r \le R`, where $`B(x, r)` is the closed ball. -/
 theorem exists_pos_mul_measure_closedBall_le_measure_closedBall_inter
     (hΩ : Ω.IsLipschitzDomain E) (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ x ∈ closure Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -267,10 +279,10 @@ theorem exists_pos_mul_measure_closedBall_le_measure_closedBall_inter
   exact (hdens x hx r hr hrR).trans
     (measure_mono (inter_subset_inter_left _ ball_subset_closedBall))
 
-/-- **The exterior measure density property of a Lipschitz domain.** For a Lipschitz domain `Ω`
-with compact frontier, an additive Haar measure `μ` and `R > 0`, there is `c > 0` such that
-`c μ(B(x, r)) ≤ μ(B(x, r) \ closure Ω)` for every `x ∉ Ω` and every `0 < r ≤ R`, where `B(x, r)`
-is the open ball. -/
+/-- *The exterior measure density property of a Lipschitz domain.* For a Lipschitz domain {lean}`Ω`
+with compact frontier, an additive Haar measure {lean}`μ` and $`R > 0`, there is $`c > 0` such that
+$`c\,\mu(B(x, r)) \le \mu(B(x, r) \setminus \operatorname{closure}(\Omega))` for every
+$`x \notin \Omega` and every $`0 < r \le R`, where $`B(x, r)` is the open ball. -/
 theorem exists_pos_mul_measure_ball_le_measure_ball_sdiff_closure
     (hΩ : Ω.IsLipschitzDomain E) (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ x ∉ Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -281,10 +293,11 @@ theorem exists_pos_mul_measure_ball_le_measure_ball_sdiff_closure
   rw [sdiff_eq]
   exact hdens x (hΩ.closure_compl_closure ▸ mem_compl hx) r hr hrR
 
-/-- **The exterior measure density property of a Lipschitz domain, in real form.** For a
-Lipschitz domain `Ω` with compact frontier, an additive Haar measure `μ` and `R > 0`, there is a
-real `c > 0` such that `c μ(B(x, r)) ≤ μ(B(x, r) \ Ω)` for every `x ∉ Ω` and every `0 < r ≤ R`,
-where `B(x, r)` is the open ball and the measures are real-valued. -/
+/-- *The exterior measure density property of a Lipschitz domain, in real form.* For a Lipschitz
+domain {lean}`Ω` with compact frontier, an additive Haar measure {lean}`μ` and $`R > 0`, there is a
+real $`c > 0` such that $`c\,\mu(B(x, r)) \le \mu(B(x, r) \setminus \Omega)` for every
+$`x \notin \Omega` and every $`0 < r \le R`, where $`B(x, r)` is the open ball and the measures are
+real-valued. -/
 theorem exists_pos_mul_measureReal_ball_le_measureReal_ball_diff
     (hΩ : Ω.IsLipschitzDomain E) (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ c : ℝ, 0 < c ∧ ∀ x ∉ Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -297,10 +310,10 @@ theorem exists_pos_mul_measureReal_ball_le_measureReal_ball_diff
   rw [measureReal_def, measureReal_def, ← ENNReal.coe_toReal, ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono ((measure_mono sdiff_subset).trans_lt measure_ball_lt_top).ne hdens'
 
-/-- **The exterior measure density property of a Lipschitz domain.** For a Lipschitz domain `Ω`
-with compact frontier, an additive Haar measure `μ` and `R > 0`, there is `c > 0` such that
-`c μ(B(x, r)) ≤ μ(B(x, r) \ closure Ω)` for every `x ∉ Ω` and every `0 < r ≤ R`, where `B(x, r)`
-is the closed ball. -/
+/-- *The exterior measure density property of a Lipschitz domain.* For a Lipschitz domain {lean}`Ω`
+with compact frontier, an additive Haar measure {lean}`μ` and $`R > 0`, there is $`c > 0` such that
+$`c\,\mu(B(x, r)) \le \mu(B(x, r) \setminus \operatorname{closure}(\Omega))` for every
+$`x \notin \Omega` and every $`0 < r \le R`, where $`B(x, r)` is the closed ball. -/
 theorem exists_pos_mul_measure_closedBall_le_measure_closedBall_sdiff_closure
     (hΩ : Ω.IsLipschitzDomain E) (hK : IsCompact (frontier Ω)) {R : ℝ} (hR : 0 < R) :
     ∃ c : ℝ≥0, 0 < c ∧ ∀ x ∉ Ω, ∀ r : ℝ, 0 < r → r ≤ R →
@@ -314,10 +327,11 @@ theorem exists_pos_mul_measure_closedBall_le_measure_closedBall_sdiff_closure
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] {f : F → G}
 
-/-- **Campanato's characterization on a bounded Lipschitz domain.** Let `Ω` be a bounded Lipschitz
-domain in a space of dimension `n`, let `α > 0` and `p ≥ 1`. A function `f` locally integrable
-for `μ.restrict Ω` agrees almost everywhere on `Ω` with a function that is `α`-Hölder continuous on
-`Ω` if and only if it belongs to the Campanato space `𝓛^{p,λ}(Ω)` for `λ = n + p α`. -/
+/-- *Campanato's characterization on a bounded Lipschitz domain.* Let {lean}`Ω` be a bounded
+Lipschitz domain in a space of dimension $`n`, let $`\alpha > 0` and $`p \ge 1`. A function
+{lean}`f` locally integrable for {lean}`μ.restrict Ω` agrees almost everywhere on {lean}`Ω` with a
+function that is {lean}`α`-Hölder continuous on {lean}`Ω` if and only if it belongs to the Campanato
+space $`\mathcal{L}^{p,\lambda}(\Omega)` for $`\lambda = n + p \alpha`. -/
 theorem exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top (hΩ : Ω.IsLipschitzDomain E)
     (hb : IsBounded Ω) {α : ℝ≥0} (hα : 0 < α) {p : ℝ} (hp : 1 ≤ p)
     (hf : LocallyIntegrable f (μ.restrict Ω)) :
@@ -332,16 +346,21 @@ theorem exists_holderOnWith_ae_eq_iff_campanatoSeminormPow_ne_top (hΩ : Ω.IsLi
     hΩ.isOpen.nullMeasurableSet hf fun x hx r hr hr' ↦ hdens x (subset_closure hx) r hr ?_
   linarith [(ENNReal.ofReal_le_iff_le_toReal hdiam).1 hr']
 
-/-- **Campanato's characterization with norms on a Lipschitz domain.** Let `Ω` be a Lipschitz
-domain with compact frontier, for instance a bounded one, in a space of dimension `n`, and let
-`α > 0` and `p ≥ 1`. There is a constant `C` such that every `f ∈ Lᵖ(Ω)` in the Campanato space
-`𝓛^{p,λ}(Ω)`, `λ = n + p α`, agrees almost everywhere on `Ω` with an element `g` of the bounded
-Hölder space `C^{0,α}(closure Ω)` of norm `‖g‖_∞ + [g]_α ≤ C (‖f‖_{Lᵖ(Ω)} + [f]_{p,λ})`, where
-`[f]_{p,λ}` is the `p`-th root of `campanatoSeminormPow`. On a bounded `Ω`, the reverse bound
-`TauCeti.MeasureTheory.eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm` has a finite constant,
-and the two bounds identify `𝓛^{p,λ}(Ω)` with `C^{0,α}(closure Ω)` with equivalent norms. On an
-unbounded `Ω`, such as an exterior domain, `μ(Ω) = ∞` and the reverse bound is vacuous: only the
-bound above holds in general. -/
+/-- *Campanato's characterization with norms on a Lipschitz domain.* Let {lean}`Ω` be a Lipschitz
+domain with compact frontier, for instance a bounded one, in a space of dimension $`n`, and let
+$`\alpha > 0` and $`p \ge 1`. There is a constant $`C` such that every $`f \in L^p(\Omega)` in the
+Campanato space $`\mathcal{L}^{p,\lambda}(\Omega)`, $`\lambda = n + p \alpha`, agrees almost
+everywhere on {lean}`Ω` with an element $`g` of the bounded Hölder space
+$`C^{0,\alpha}(\operatorname{closure}(\Omega))` of norm
+$`\|g\|_\infty + [g]_\alpha \le C (\|f\|_{L^p(\Omega)} + [f]_{p,\lambda})`, where $`[f]_{p,\lambda}`
+is the {lean}`p`-th root of
+{name (full := TauCeti.MeasureTheory.campanatoSeminormPow)}`campanatoSeminormPow`. On a bounded
+{lean}`Ω`, the reverse bound
+{name}`TauCeti.MeasureTheory.eLpNorm_add_campanatoSeminormPow_rpow_le_mul_enorm` has a finite
+constant, and the two bounds identify $`\mathcal{L}^{p,\lambda}(\Omega)` with
+$`C^{0,\alpha}(\operatorname{closure}(\Omega))` with equivalent norms. On an unbounded {lean}`Ω`,
+such as an exterior domain, $`\mu(\Omega) = \infty` and the reverse bound is vacuous: only the bound
+above holds in general. -/
 theorem exists_holderSpace_ae_eq_and_enorm_le_mul_eLpNorm_add_campanatoSeminormPow_rpow
     (hΩ : Ω.IsLipschitzDomain E) (hK : IsCompact (frontier Ω)) {α : ℝ≥0} (hα : 0 < α) {p : ℝ}
     (hp : 1 ≤ p) :

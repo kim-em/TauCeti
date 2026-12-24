@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Completion.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of the local Sobolev classes
 
-The planar local Sobolev classes `TauCeti.MemWkpLoc p U k` have the sheaf property:
-membership can be checked near each point, and membership on every member of an open cover
-gives membership on the union (the corresponding locality results for `TauCeti.MemLpLoc` live in
-`TauCeti.MeasureTheory.Function.MemLpLoc`). Concretely, for an arbitrary set `U ⊆ ℂ`, a
-function lies in the class on `U` exactly when every point of `U` has a neighbourhood within `U` on
-which it lies in the class. The set `U` need not be open: for a set reaching the real axis, such as
-a relatively open subset of the closed upper half-plane, the neighbourhoods are relative ones and
-the `Lᵖ` bounds reach the boundary, as in the definition.
+The planar local Sobolev classes {name}`TauCeti.MemWkpLoc` $`p\ U\ k` have the sheaf property:
+membership can be checked near each point, and membership on every member of an open cover gives
+membership on the union (the corresponding locality results for {name}`TauCeti.MemLpLoc` live in
+{module}`TauCeti.MeasureTheory.Function.MemLpLoc`). Concretely, for an arbitrary set
+$`U \subseteq \mathbb{C}`, a function lies in the class on $`U` exactly when every point of $`U` has
+a neighbourhood within $`U` on which it lies in the class. The set $`U` need not be open: for a set
+reaching the real axis, such as a relatively open subset of the closed upper half-plane, the
+neighbourhoods are relative ones and the $`L^p` bounds reach the boundary, as in the definition.
 
 This is what lets regularity statements be proved one point at a time, for instance in
 elliptic bootstrapping, and lets membership in coordinates be assembled from charts.
 
 ## Main results
 
-* `TauCeti.memWkpLoc_iff_locally`: membership holds exactly when it holds on a relative
+* {forward}`TauCeti.memWkpLoc_iff_locally`: membership holds exactly when it holds on a relative
   neighbourhood of each point.
-* `TauCeti.memWkpLoc_iff_forall_inter`: membership on `U` is membership on `U ∩ O i` for every
-  member of an open cover `O` of `U`.
-* `TauCeti.memWkpLoc_iSup_iff`: the sheaf property for open covers of an open set.
-* `TauCeti.memWkpLocInCompletion_iff_forall_inter`, `TauCeti.memWkpLocInCompletion_iSup_iff` and
-  `TauCeti.memWkpLocInCompletion_iff_locally`: the same statements for the completion-tested class
-  `TauCeti.MemWkpLocInCompletion`, for every normed codomain. The weak derivative fields are glued
-  in their original normed spaces, with no completeness assumption.
+* {forward}`TauCeti.memWkpLoc_iff_forall_inter`: membership on $`U` is membership on $`U \cap O i`
+  for every member of an open cover $`O` of $`U`.
+* {forward}`TauCeti.memWkpLoc_iSup_iff`: the sheaf property for open covers of an open set.
+* {forward}`TauCeti.memWkpLocInCompletion_iff_forall_inter`,
+  {forward}`TauCeti.memWkpLocInCompletion_iSup_iff` and
+  {forward}`TauCeti.memWkpLocInCompletion_iff_locally`: the same statements for the
+  completion-tested class {name}`TauCeti.MemWkpLocInCompletion`, for every normed codomain. The weak
+  derivative fields are glued in their original normed spaces, with no completeness assumption.
 
 For positive order the codomain is assumed complete: an empty cover carries no weak
 derivative to supply the completeness that the weak-derivative predicate demands.
@@ -41,12 +45,12 @@ derivative to supply the completeness that the weak-derivative predicate demands
 ## Implementation notes
 
 The gluing is proved once, for completion-tested derivatives, in
-`TauCeti.memWkpLocInCompletion_iff_forall_inter`.
-The complete-target results follow from `TauCeti.memWkpLocInCompletion_iff_memWkpLoc`.
+{forward}`TauCeti.memWkpLocInCompletion_iff_forall_inter`.
+The complete-target results follow from {name}`TauCeti.memWkpLocInCompletion_iff_memWkpLoc`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (local Sobolev spaces).
 -/
 
@@ -115,8 +119,8 @@ theorem memWkpLocInCompletion_iSup_iff {ι : Type*} (O : ι → Opens ℂ) :
   rw [memWkpLocInCompletion_iff_forall_inter O (by simp)]
   simp only [Opens.coe_iSup, inter_eq_right.2 (subset_iUnion (fun i ↦ (O i : Set ℂ)) _)]
 
-/-- Completion-tested local Sobolev membership is a local property: it holds on `U` exactly when
-every point of `U` has a neighbourhood within `U` on which it holds. -/
+/-- Completion-tested local Sobolev membership is a local property: it holds on {lean}`U` exactly
+when every point of {lean}`U` has a neighbourhood within {lean}`U` on which it holds. -/
 theorem memWkpLocInCompletion_iff_locally :
     MemWkpLocInCompletion p U k f ↔ ∀ x ∈ U, ∃ V ∈ 𝓝[U] x, MemWkpLocInCompletion p V k f := by
   refine ⟨fun hf _ _ ↦ ⟨U, self_mem_nhdsWithin, hf⟩, fun h ↦ ?_⟩
@@ -130,9 +134,9 @@ theorem memWkpLocInCompletion_iff_locally :
 
 end Completion
 
-/-- Positive-order local Sobolev membership on `U` can be checked on the traces `U ∩ O i` of an
-open cover. The local weak derivatives need not agree; they are glued on the interior of `U`.
-Completeness of the codomain is needed for an empty cover. -/
+/-- Positive-order local Sobolev membership on {lean}`U` can be checked on the traces $`U \cap O i`
+of an open cover. The local weak derivatives need not agree; they are glued on the interior of
+{lean}`U`. Completeness of the codomain is needed for an empty cover. -/
 theorem memWkpLoc_iff_forall_inter [CompleteSpace F] {ι : Type*} (O : ι → Opens ℂ)
     (hU : U ⊆ ⋃ i, (O i : Set ℂ)) {k : ℕ} :
     MemWkpLoc p U k f ↔ ∀ i, MemWkpLoc p (U ∩ O i) k f := by
@@ -145,8 +149,8 @@ theorem memWkpLoc_iSup_iff [CompleteSpace F] {ι : Type*} (V : ι → Opens ℂ)
   simpa only [memWkpLocInCompletion_iff_memWkpLoc] using
     (memWkpLocInCompletion_iSup_iff (p := p) (k := k) (f := f) V)
 
-/-- Local Sobolev membership is a local property: it holds on `U` exactly when every point of
-`U` has a neighbourhood within `U` on which it holds. -/
+/-- Local Sobolev membership is a local property: it holds on {lean}`U` exactly when every point of
+{lean}`U` has a neighbourhood within {lean}`U` on which it holds. -/
 theorem memWkpLoc_iff_locally [CompleteSpace F] {k : ℕ} :
     MemWkpLoc p U k f ↔ ∀ x ∈ U, ∃ V ∈ 𝓝[U] x, MemWkpLoc p V k f := by
   simpa only [memWkpLocInCompletion_iff_memWkpLoc] using

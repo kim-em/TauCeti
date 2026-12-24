@@ -11,32 +11,36 @@ import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Function.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting `D^{1,p}_0(Ω)` to bounded convex subsets
+# Restricting $`D^{1,p}_0(\Omega)` to bounded convex subsets
 
-An element of the homogeneous Sobolev space `D^{1,p}_0(Ω)` (`TauCeti.D1p0`) is recorded by its
-gradient field in `Lᵖ(Ω, E)`, a limit of gradients of test functions. It need not be the gradient
-of a function in `Lᵖ(Ω)`: on the whole space the potential of an element of `D^{1,2}_0(ℝⁿ)` is in
-general not square integrable. This file shows that it is nevertheless locally the gradient of a
-Sobolev function: on every bounded convex open set `U ⊆ Ω`, the restriction of `u ∈ D^{1,p}_0(Ω)`
-to `U` is the weak gradient of an element of `W^{1,p}(U)`
-(`TauCeti.D1p0.exists_w1p_gradient_ae_eq`). This lets local estimates stated for `W^{1,p}`
-functions, such as mean oscillation estimates on balls, apply to elements of `D^{1,p}_0(Ω)`. On the
-whole space these local potentials glue: every element of `D^{1,p}_0(E)` is the weak gradient of a
-locally integrable function (`TauCeti.D1p0.exists_hasWeakFDerivOn`).
+An element of the homogeneous Sobolev space $`D^{1,p}_0(\Omega)` ({name}`TauCeti.D1p0`) is recorded
+by its gradient field in $`L^p(\Omega, E)`, a limit of gradients of test functions. It need not be
+the gradient of a function in $`L^p(\Omega)`: on the whole space the potential of an element of
+$`D^{1,2}_0(\mathbb{R}^n)` is in general not square integrable. This file shows that it is
+nevertheless locally the gradient of a Sobolev function: on every bounded convex open set
+$`U \subseteq \Omega`, the restriction of $`u \in D^{1,p}_0(\Omega)` to $`U` is the weak gradient of
+an element of $`W^{1,p}(U)` ({forward}`TauCeti.D1p0.exists_w1p_gradient_ae_eq`). This lets local
+estimates stated for $`W^{1,p}` functions, such as mean oscillation estimates on balls, apply to
+elements of $`D^{1,p}_0(\Omega)`. On the whole space these local potentials glue: every element of
+$`D^{1,p}_0(E)` is the weak gradient of a locally integrable function
+({forward}`TauCeti.D1p0.exists_hasWeakFDerivOn`).
 
 ## The argument
 
-On the bounded convex set `U` the weak gradients of the elements of `W^{1,p}(U)` form a closed
-subset of `Lᵖ(U, E)` (`TauCeti.W1p.isClosed_range_gradient_of_convex`, from the Poincaré–Wirtinger
-inequality). It contains the restriction to `U` of the gradient of every test function on `Ω`, and
-restriction from `Lᵖ(Ω, E)` to `Lᵖ(U, E)` is continuous, so it contains the restriction of every
-element of their closure `D^{1,p}_0(Ω)`.
+On the bounded convex set $`U` the weak gradients of the elements of $`W^{1,p}(U)` form a closed
+subset of $`L^p(U, E)` ({name}`TauCeti.W1p.isClosed_range_gradient_of_convex`, from the
+Poincaré–Wirtinger inequality). It contains the restriction to $`U` of the gradient of every test
+function on $`\Omega`, and restriction from $`L^p(\Omega, E)` to $`L^p(U, E)` is continuous, so it
+contains the restriction of every element of their closure $`D^{1,p}_0(\Omega)`.
 
-On the whole space, the potentials on the balls `ball 0 (k + 1)`, normalized to have mean zero on
-the unit ball, agree on overlaps, since two Sobolev functions with the same gradient on a connected
-set differ by a constant, and glue to a potential on `E`.
+On the whole space, the potentials on the balls $`\operatorname{ball}(0, k + 1)`, normalized to have
+mean zero on the unit ball, agree on overlaps, since two Sobolev functions with the same gradient on
+a connected set differ by a constant, and glue to a potential on $`E`.
 -/
 
 public section
@@ -52,9 +56,9 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **Elements of `D^{1,p}_0(Ω)` are locally gradients of Sobolev functions.** On a bounded convex
-open set `U ⊆ Ω`, every `u ∈ D^{1,p}_0(Ω)` agrees almost everywhere on `U` with the weak gradient
-of some `v ∈ W^{1,p}(U)`. -/
+/-- *Elements of $`D^{1,p}_0(\Omega)` are locally gradients of Sobolev functions.* On a bounded
+convex open set $`U \subseteq \Omega`, every $`u \in D^{1,p}_0(\Omega)` agrees almost everywhere on
+{lean}`U` with the weak gradient of some $`v \in W^{1,p}(U)`. -/
 theorem D1p0.exists_w1p_gradient_ae_eq {U : Opens E} (hU : U ≤ Omega)
     (hconv : Convex ℝ (U : Set E)) (hb : Bornology.IsBounded (U : Set E)) (u : D1p0 mu Omega p) :
     ∃ v : W1p mu U p, W1p.gradient v =ᵐ[mu.restrict U] (u : Lp E p (mu.restrict Omega)) := by
@@ -90,9 +94,10 @@ theorem D1p0.exists_w1p_gradient_ae_eq {U : Opens E} (hU : U ≤ Omega)
   rw [hv]
   exact Lp.coeFn_LpToLpOfMeasureLeSMul (by simp) hle _
 
-/-- **Elements of `D^{1,p}_0(E)` are weak gradients.** Every `u ∈ D^{1,p}_0(E)` on the whole space
-is the weak gradient of a function `q : E → ℝ`. The potentials of `u` on the balls
-`ball 0 (k + 1)`, normalized to have mean zero on the unit ball, agree on overlaps and glue. -/
+/-- *Elements of $`D^{1,p}_0(E)` are weak gradients.* Every $`u \in D^{1,p}_0(E)` on the whole space
+is the weak gradient of a function $`q : E \to \mathbb{R}`. The potentials of {lean}`u` on the balls
+{forward_lean}`ball 0 (k + 1)`, normalized to have mean zero on the unit ball, agree on overlaps and
+glue. -/
 theorem D1p0.exists_hasWeakFDerivOn (u : D1p0 mu ⊤ p) :
     ∃ q : E → ℝ, HasWeakFDerivOn mu ⊤ q
       fun x ↦ innerSL ℝ ((u : Lp E p (mu.restrict ((⊤ : Opens E) : Set E))) x) := by

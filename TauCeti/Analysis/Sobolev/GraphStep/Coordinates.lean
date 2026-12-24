@@ -12,43 +12,56 @@ public import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
 import TauCeti.Analysis.Distribution.TestFunction.Lp
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar coordinates of a finite-dimensional weak-derivative graph
 
-The native weak-derivative graph over the identity of `Lp F` is continuously linearly equivalent
-to a finite tuple of scalar `W1p` spaces, for any finite basis of a finite-dimensional real normed
-space `F`. The value and derivative of the inverse are reconstructed in that basis. This permits
-scalar Sobolev estimates to be applied to vector-valued fields without a new Sobolev carrier.
+The native weak-derivative graph over the identity of $`L^p(F)` is continuously linearly equivalent
+to a finite tuple of scalar {name}`TauCeti.W1p` spaces, for any finite basis of a finite-dimensional
+real normed space $`F`. The value and derivative of the inverse are reconstructed in that basis.
+This permits scalar Sobolev estimates to be applied to vector-valued fields without a new Sobolev
+carrier.
 
-The inverse is built from coordinate fields: a scalar Sobolev function `u` and a vector `b : F` give
-the field `x ↦ u x • b` (`TauCeti.WeakDerivStep.smulRightW1pL`), with weak derivative
-`v ↦ ∂ᵥ u • b`, and for a basis `bᵢ` of `F`, with coordinate functionals `ℓᵢ`, a field `u` is the
-sum of the fields `ℓᵢ ∘ u • bᵢ` built from its scalar projections `TauCeti.WeakDerivStep.toW1pL`.
-Only the reconstruction needs `F` to be finite-dimensional.
+The inverse is built from coordinate fields: a scalar Sobolev function $`u` and a vector $`b : F`
+give the field $`x \mapsto u x \cdot b` ({forward}`TauCeti.WeakDerivStep.smulRightW1pL`), with weak
+derivative $`v \mapsto \partial_v u \cdot b`, and for a basis $`b_i` of $`F`, with coordinate
+functionals $`\mathcal{l}_i`, a field $`u` is the sum of the fields
+$`\mathcal{l}_i \circ u \cdot b_i` built from its scalar projections
+{name}`TauCeti.WeakDerivStep.toW1pL`. Only the reconstruction needs $`F` to be finite-dimensional.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.smulRightBaseW1pL`, `TauCeti.WeakDerivStep.smulRightW1pL`: the bounded
-  linear maps `u ↦ (x ↦ u x • b)` from scalar Sobolev functions into the `ι`-based and
+* {forward}`TauCeti.WeakDerivStep.smulRightBaseW1pL`,
+  {forward}`TauCeti.WeakDerivStep.smulRightW1pL`: the bounded linear maps
+  $`u \mapsto (x \mapsto u x \cdot b)` from scalar Sobolev functions into the $`\iota`-based and
   identity-based weak-derivative graphs.
-* `TauCeti.WeakDerivStep.prev_smulRightBaseW1pL_ofTestFunctionₗ_ae_eq`,
-  `TauCeti.WeakDerivStep.prev_smulRightW1pL_ofTestFunctionₗ_ae_eq`,
-  `TauCeti.WeakDerivStep.norm_prev_smulRightBaseW1pL_ofTestFunctionₗ_sq`: test-function
-  representative and squared `L²` norm formulas for scalar-mode fields.
-* `TauCeti.WeakDerivStep.sum_smulRightW1pL_toW1pL`: a field is the sum of its coordinate fields.
-* `TauCeti.WeakDerivStep.eq_zero_of_forall_inner_compLpL_prev_eq_zero`: for `T` with dense range,
-  the fields `T ∘ u` of the graph space over `ι` are dense in `L²`.
-* `smulRightComplexL`, `prev_smulRightComplexL`, `weakFDeriv_smulRightComplexL_ae`:
+* {forward}`TauCeti.WeakDerivStep.prev_smulRightBaseW1pL_ofTestFunctionₗ_ae_eq`,
+  {forward}`TauCeti.WeakDerivStep.prev_smulRightW1pL_ofTestFunctionₗ_ae_eq`,
+  {forward}`TauCeti.WeakDerivStep.norm_prev_smulRightBaseW1pL_ofTestFunctionₗ_sq`: test-function
+  representative and squared $`L^2` norm formulas for scalar-mode fields.
+* {forward}`TauCeti.WeakDerivStep.sum_smulRightW1pL_toW1pL`: a field is the sum of its coordinate
+  fields.
+* {forward}`TauCeti.WeakDerivStep.eq_zero_of_forall_inner_compLpL_prev_eq_zero`: for $`T` with dense
+  range, the fields $`T \circ u` of the graph space over $`\iota` are dense in $`L^2`.
+* {forward (full := TauCeti.WeakDerivStep.smulRightComplexL)}`smulRightComplexL`,
+  {forward (full := TauCeti.WeakDerivStep.prev_smulRightComplexL)}`prev_smulRightComplexL`,
+  {forward (full := TauCeti.WeakDerivStep.weakFDeriv_smulRightComplexL_ae)}`weakFDeriv_smulRightComplexL_ae`:
   rank-one reconstruction of complex scalar graphs in an arbitrary complex normed target.
-* `coordinatesL`: the native scalar projections, bundled into one continuous linear map.
-* `coordinatesEquiv`: their continuous linear equivalence with scalar `W1p` tuples.
-* `prev_coordinatesEquiv_symm_ae`, `weakFDeriv_coordinatesEquiv_symm_ae`: reconstruction
-  formulas for values and derivatives in every direction on one almost-everywhere set.
+* {forward (full := TauCeti.WeakDerivStep.coordinatesL)}`coordinatesL`: the native scalar
+  projections, bundled into one continuous linear map.
+* {forward (full := TauCeti.WeakDerivStep.coordinatesEquiv)}`coordinatesEquiv`: their continuous
+  linear equivalence with scalar {name}`TauCeti.W1p` tuples.
+* {forward (full := TauCeti.WeakDerivStep.prev_coordinatesEquiv_symm_ae)}`prev_coordinatesEquiv_symm_ae`,
+  {forward (full := TauCeti.WeakDerivStep.weakFDeriv_coordinatesEquiv_symm_ae)}`weakFDeriv_coordinatesEquiv_symm_ae`:
+  reconstruction formulas for values and derivatives in every direction on one almost-everywhere
+  set.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+* L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public noncomputable section
@@ -63,13 +76,13 @@ section Gradient
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The derivative `v ↦ ⟪g, v⟫ • b` of the field `x ↦ u x • b` at a point where the scalar
-function `u` has gradient `g`. -/
+/-- The derivative $`v \mapsto \langle g, v \rangle \cdot b` of the field $`x \mapsto u x \cdot b`
+at a point where the scalar function $`u` has gradient $`g`. -/
 def smulRightGradientL (b : F) : E →L[ℝ] E →L[ℝ] F :=
   (ContinuousLinearMap.compL ℝ E ℝ F (ContinuousLinearMap.toSpanSingleton ℝ b)).comp
     (InnerProductSpace.toDual ℝ E).toContinuousLinearEquiv.toContinuousLinearMap
 
-/-- Evaluation formula for `smulRightGradientL`. -/
+/-- Evaluation formula for {name}`smulRightGradientL`. -/
 @[simp]
 theorem smulRightGradientL_apply (b : F) (g v : E) :
     smulRightGradientL b g v = inner ℝ g v • b := by
@@ -88,8 +101,8 @@ section CompleteSpace
 
 variable [CompleteSpace F]
 
-/-- The field `x ↦ u x • b` of a scalar Sobolev function has weak derivative
-`v ↦ ⟪∇u x, v⟫ • b`. -/
+/-- The field $`x \mapsto u x \cdot b` of a scalar Sobolev function has weak derivative
+$`v \mapsto \langle \nabla u(x), v \rangle \cdot b`. -/
 theorem hasWeakFDerivOn_smulRight (b : F) (u : W1p mu Omega p) :
     HasWeakFDerivOn mu Omega
       ((ContinuousLinearMap.toSpanSingleton ℝ b).compLpL p (mu.restrict Omega) (W1p.value u))
@@ -102,8 +115,8 @@ theorem hasWeakFDerivOn_smulRight (b : F) (u : W1p mu Omega p) :
   ext v
   simp [real_inner_comm]
 
-/-- The bounded linear map sending a scalar Sobolev function `w` to `x ↦ w x • a` in the
-weak-derivative graph over `ι.compLpL p (mu.restrict Omega)`. -/
+/-- The bounded linear map sending a scalar Sobolev function $`w` to $`x \mapsto w x \cdot a` in the
+weak-derivative graph over {lean}`ι.compLpL p (mu.restrict Omega)`. -/
 def smulRightBaseW1pL {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     (ι : D →L[ℝ] F) (a : D) :
     W1p mu Omega p →L[ℝ] WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega)) :=
@@ -117,7 +130,7 @@ def smulRightBaseW1pL {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
           ContinuousLinearMap.toSpanSingleton ℝ (ι a) := by ext; simp
       simpa [ContinuousLinearMap.compLp_compLp, hcomp] using hasWeakFDerivOn_smulRight (ι a) w
 
-/-- The value of `smulRightBaseW1pL ι a w` is the class of `x ↦ w x • a`. -/
+/-- The value of {lean}`smulRightBaseW1pL ι a w` is the class of $`x \mapsto w x \cdot a`. -/
 @[simp]
 theorem prev_smulRightBaseW1pL {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     (ι : D →L[ℝ] F) (a : D) (w : W1p mu Omega p) :
@@ -125,8 +138,8 @@ theorem prev_smulRightBaseW1pL {D : Type*} [NormedAddCommGroup D] [NormedSpace �
       (ContinuousLinearMap.toSpanSingleton ℝ a).compLpL p (mu.restrict Omega) (W1p.value w) := by
   simp [prev_coe, smulRightBaseW1pL]
 
-/-- The weak derivative of `smulRightBaseW1pL ι a w` is the class of
-`x ↦ (v ↦ ⟪∇w x, v⟫ • ι a)`. -/
+/-- The weak derivative of {lean}`smulRightBaseW1pL ι a w` is the class of
+$`x \mapsto (v \mapsto \langle \nabla w(x), v \rangle \cdot \iota(a))`. -/
 @[simp]
 theorem weakFDeriv_smulRightBaseW1pL {D : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
     (ι : D →L[ℝ] F) (a : D) (w : W1p mu Omega p) :
@@ -134,7 +147,8 @@ theorem weakFDeriv_smulRightBaseW1pL {D : Type*} [NormedAddCommGroup D] [NormedS
       (smulRightGradientL (ι a)).compLpL p (mu.restrict Omega) (W1p.gradient w) := by
   simp [weakFDeriv_coe, smulRightBaseW1pL]
 
-/-- The field `smulRightBaseW1pL ι a φ` of a test function `φ` is represented by `x ↦ φ x • a`. -/
+/-- The field {lean}`smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ mu Omega p φ)` of a test function
+{lean}`φ` is represented by $`x \mapsto \varphi x \cdot a`. -/
 theorem prev_smulRightBaseW1pL_ofTestFunctionₗ_ae_eq {D : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] (ι : D →L[ℝ] F) (a : D) (φ : 𝓓(Omega, ℝ)) :
     ⇑(prev _ (smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ mu Omega p φ)))
@@ -145,8 +159,9 @@ theorem prev_smulRightBaseW1pL_ofTestFunctionₗ_ae_eq {D : Type*} [NormedAddCom
   rw [hx, ContinuousLinearMap.toSpanSingleton_apply, hφ]
 
 omit [Fact (1 ≤ p)] in
-/-- The squared `L²` norm of the value of `smulRightBaseW1pL ι a` on a test function `φ` is
-`(∫ x, φ x ^ 2 ∂mu) * ‖a‖ ^ 2`. -/
+/-- The squared $`L^2` norm of the value of
+{lean}`smulRightBaseW1pL (mu := mu) (Omega := Omega) (p := 2) ι a` on a test function {lean}`φ` is
+{lean}`(∫ x, φ x ^ 2 ∂mu) * ‖a‖ ^ 2`. -/
 theorem norm_prev_smulRightBaseW1pL_ofTestFunctionₗ_sq {D : Type*} [NormedAddCommGroup D]
     [NormedSpace ℝ D] (ι : D →L[ℝ] F) (a : D) (φ : 𝓓(Omega, ℝ)) :
     ‖prev _ (smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ mu Omega 2 φ))‖ ^ 2 =
@@ -159,29 +174,31 @@ theorem norm_prev_smulRightBaseW1pL_ofTestFunctionₗ_sq {D : Type*} [NormedAddC
       simp [image_eq_zero_of_notMem_tsupport fun h ↦ hx (φ.tsupport_subset h)],
     MeasureTheory.integral_mul_const]
 
-/-- The bounded linear map sending a scalar Sobolev function `u` to the `F`-valued Sobolev field
-`x ↦ u x • b`. -/
+/-- The bounded linear map sending a scalar Sobolev function $`u` to the {lean}`F`-valued Sobolev
+field $`x \mapsto u x \cdot b`. -/
 def smulRightW1pL (b : F) :
     W1p mu Omega p →L[ℝ]
       WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))) :=
   (toIdL ((ContinuousLinearMap.id ℝ F).compLpL p (mu.restrict Omega))).comp
     (smulRightBaseW1pL (ContinuousLinearMap.id ℝ F) b)
 
-/-- The value of `smulRightW1pL b u` is the class of `x ↦ u x • b`. -/
+/-- The value of {lean}`smulRightW1pL b u` is the class of $`x \mapsto u x \cdot b`. -/
 @[simp]
 theorem prev_smulRightW1pL (b : F) (u : W1p mu Omega p) :
     prev _ (smulRightW1pL b u) =
       (ContinuousLinearMap.toSpanSingleton ℝ b).compLpL p (mu.restrict Omega) (W1p.value u) := by
   simp [smulRightW1pL, ContinuousLinearMap.id_compLpL]
 
-/-- The weak derivative of `smulRightW1pL b u` is the class of `x ↦ (v ↦ ⟪∇u x, v⟫ • b)`. -/
+/-- The weak derivative of {lean}`smulRightW1pL b u` is the class of
+$`x \mapsto (v \mapsto \langle \nabla u(x), v \rangle \cdot b)`. -/
 @[simp]
 theorem weakFDeriv_smulRightW1pL (b : F) (u : W1p mu Omega p) :
     weakFDeriv _ (smulRightW1pL b u) =
       (smulRightGradientL b).compLpL p (mu.restrict Omega) (W1p.gradient u) := by
   simp [smulRightW1pL]
 
-/-- The field `smulRightW1pL b φ` of a test function `φ` is represented by `x ↦ φ x • b`. -/
+/-- The field {lean}`smulRightW1pL b (W1p.ofTestFunctionₗ mu Omega p φ)` of a test function
+{lean}`φ` is represented by $`x \mapsto \varphi x \cdot b`. -/
 theorem prev_smulRightW1pL_ofTestFunctionₗ_ae_eq (b : F) (φ : 𝓓(Omega, ℝ)) :
     ⇑(prev _ (smulRightW1pL b (W1p.ofTestFunctionₗ mu Omega p φ)))
       =ᵐ[mu.restrict Omega] fun x ↦ φ x • b := by
@@ -190,8 +207,9 @@ theorem prev_smulRightW1pL_ofTestFunctionₗ_ae_eq (b : F) (φ : 𝓓(Omega, ℝ
 
 end CompleteSpace
 
-/-- **Coordinate reconstruction.** For a basis `b` of `F`, an `F`-valued Sobolev field is the sum
-of the fields `ℓᵢ ∘ u • bᵢ` built from its scalar coordinate projections. -/
+/-- *Coordinate reconstruction.* For a basis {lean}`b` of {lean}`F`, an {lean}`F`-valued Sobolev
+field is the sum of the fields $`\mathcal{l}_i \circ u \cdot b_i` built from its scalar coordinate
+projections. -/
 theorem sum_smulRightW1pL_toW1pL [FiniteDimensional ℝ F] {ι : Type*} [Fintype ι]
     (b : Module.Basis ι ℝ F)
     (u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega)))) :
@@ -210,9 +228,10 @@ variable {E F D : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
   [NormedAddCommGroup D] [NormedSpace ℝ D] {mu : Measure E} [mu.IsAddHaarMeasure]
 
-/-- **The fields `T ∘ u` are dense in `L²(E, F)`.** Let `T : D →L[ℝ] F` have dense range, such as
-`ι` itself when `D` is a dense domain in `F`. A field `h ∈ L²(E, F)` orthogonal to `T ∘ u` for every
-`u` in the graph space `L²(E, D) ∩ W^{1,2}(E, F)` over `ι : D →L[ℝ] F` vanishes. -/
+/-- *The fields $`T \circ u` are dense in $`L^2(E, F)`.* Let {lean}`T : D →L[ℝ] F` have dense range,
+such as {lean}`ι` itself when {lean}`D` is a dense domain in {lean}`F`. A field $`h \in L^2(E, F)`
+orthogonal to $`T \circ u` for every $`u` in the graph space $`L^2(E, D) \cap W^{1,2}(E, F)` over
+{lean}`ι : D →L[ℝ] F` vanishes. -/
 theorem eq_zero_of_forall_inner_compLpL_prev_eq_zero {ι T : D →L[ℝ] F} (hT : DenseRange T)
     {h : Lp F 2 (mu.restrict (⊤ : Opens E))}
     (hh : ∀ u : WeakDerivStep mu ⊤ 2 (ι.compLpL 2 (mu.restrict (⊤ : Opens E))),

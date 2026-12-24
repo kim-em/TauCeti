@@ -11,18 +11,21 @@ import TauCeti.Analysis.Sobolev.Trace.Kernel
 import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero real-axis trace of odd Sobolev functions
 
 A real local Sobolev function odd across the real axis has zero native flat trace. On each
 admissible half-disc, first localize the odd function to a whole-space Sobolev function and
-take its odd part. Its restriction to the half-space lies in `W^{1,p}_0`. Restricting the
+take its odd part. Its restriction to the half-space lies in $`W^{1,p}_0`. Restricting the
 approximating test functions to the half-disc preserves their vanishing along the flat edge.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.hasZeroRealAxisTrace_of_odd`: local Sobolev functions odd under
+* {forward}`TauCeti.MemWkpLoc.hasZeroRealAxisTrace_of_odd`: local Sobolev functions odd under
   conjugation have zero real-axis trace.
 -/
 
@@ -65,8 +68,8 @@ private theorem exists_wholePlane_eq_on_closedBall_of_conjInvariant {Ω : Opens 
   filter_upwards [hw, (ae_restrict_iff' W.isOpen.measurableSet).1 hu] with z ha hb hz
   exact (ha hz).trans (hb (hKW hz))
 
-/-- A real local `W^{1,p}` function on a conjugation-invariant open set which is odd across the
-real axis has zero flat trace on every admissible upper half-disc. This includes `p = 1`. -/
+/-- A real local $`W^{1,p}` function on a conjugation-invariant open set which is odd across the
+real axis has zero flat trace on every admissible upper half-disc. This includes $`p = 1`. -/
 theorem MemWkpLoc.hasZeroRealAxisTrace_of_odd {Ω : Opens ℂ} {f : ℂ → ℝ}
     (hf : MemWkpLoc p Ω 1 f) (hp : p ≠ ∞) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hodd : ∀ z ∈ (Ω : Set ℂ), f (starRingEnd ℂ z) = -f z) :

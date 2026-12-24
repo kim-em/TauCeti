@@ -8,42 +8,48 @@ module
 public import TauCeti.Analysis.Sobolev.Local.Compactness.ContDiff
 public import TauCeti.Analysis.Sobolev.Local.Reflection.Bound
 import TauCeti.Analysis.Sobolev.Local.Morrey.HalfDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classical `Cᵏ` convergence of local Rellich subsequences up to the real axis
+# Classical $`C^k` convergence of local Rellich subsequences up to the real axis
 
-Let `Ω` be an open subset of `ℂ`, let `U = Ω ∩ {0 ≤ im}` be the corresponding relatively open
-subset of the closed upper half-plane, and let `2 < p ≤ ∞`. A sequence `u m` bounded in
-`W^{k+1,p}` on the upper half `W⁺ = W ∩ {0 < im}` of every open `W` whose closure is compact and
-contained in `Ω` has a subsequence whose classical derivatives of orders `0` through `k` converge
-uniformly on compact subsets of `U`, including compact sets that meet the real axis. This is the
-half-disc form of `TauCeti.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`.
+Let $`\Omega` be an open subset of $`\mathbb{C}`, let $`U = \Omega \cap \{0 \le \operatorname{im}\}`
+be the corresponding relatively open subset of the closed upper half-plane, and let
+$`2 < p \le \infty`. A sequence $`u(m)` bounded in $`W^{k+1,p}` on the upper half
+$`W^+ = W \cap \{0 < \operatorname{im}\}` of every open $`W` whose closure is compact and contained
+in $`\Omega` has a subsequence whose classical derivatives of orders $`0` through $`k` converge
+uniformly on compact subsets of $`U`, including compact sets that meet the real axis. This is the
+half-disc form of {name}`TauCeti.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`.
 
 By Morrey's embedding up to the real axis
-(`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq_inter_setOf_im_nonneg`), every `u m` agrees almost
-everywhere on `U` with a map that is `Cᵏ` on an open neighbourhood of `U`, and the derivatives of
-such a representative on `U` do not depend on its choice
-(`TauCeti.eqOn_iteratedFDeriv_inter_setOf_im_nonneg_of_ae_eq`). The statements below are about
+({name}`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq_inter_setOf_im_nonneg`), every $`u(m)` agrees
+almost everywhere on $`U` with a map that is $`C^k` on an open neighbourhood of $`U`, and the
+derivatives of such a representative on $`U` do not depend on its choice
+({name}`TauCeti.eqOn_iteratedFDeriv_inter_setOf_im_nonneg_of_ae_eq`). The statements below are about
 these derivatives.
 
-The proof reflects. The order-`(k + 1)` higher reflections of the `u m` are bounded in
-`W^{k+1,p}` on every relatively compact open subset of the reflection core of `Ω`
-(`TauCeti.exists_uniform_wkp_planarReflection_norm_le`), an open set between `U` and `Ω`. The
-interior theorem on the reflection core gives a subsequence whose classical derivatives converge
-locally uniformly on the core, hence on `U`. On `U` the reflections agree with the `u m`, so
-their `Cᵏ` representatives have the same derivatives there as those of the `u m`.
+The proof reflects. The order-$`(k + 1)` higher reflections of the $`u(m)` are bounded in
+$`W^{k+1,p}` on every relatively compact open subset of the reflection core of $`\Omega`
+({name}`TauCeti.exists_uniform_wkp_planarReflection_norm_le`), an open set between $`U` and
+$`\Omega`. The interior theorem on the reflection core gives a subsequence whose classical
+derivatives converge locally uniformly on the core, hence on $`U`. On $`U` the reflections agree
+with the $`u(m)`, so their $`C^k` representatives have the same derivatives there as those of the
+$`u(m)`.
 
 ## Main declarations
 
-* `TauCeti.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv`:
-  local Rellich compactness with classical `Cᵏ` convergence up to the real axis, for real
+* {forward}`TauCeti.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv`:
+  local Rellich compactness with classical $`C^k` convergence up to the real axis, for real
   functions.
-* The vector-valued version, through the coordinates in a basis, in the namespace `Module.Basis`:
-  `exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv`.
+* The vector-valued version, through the coordinates in a basis, in the namespace
+  {name}`Module.Basis`:
+  {forward}`Module.Basis.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Sobolev spaces on half-discs and Rellich's theorem).
 -/
 
@@ -58,12 +64,13 @@ namespace TauCeti
 
 variable {p : ℝ≥0∞} {Ω : Opens ℂ} {k : ℕ}
 
-/-- The transfer from the reflection core to `Ω ∩ {0 ≤ im}`. Let `g m` be `Cᵏ` on the reflection
-core of `Ω` and agree almost everywhere there with the order-`(k + 1)` reflections of the `u m`,
-and let the derivatives of order `i ≤ k` of `g (φ m)` converge locally uniformly on the core to
-those of `w`. Then the same derivatives of any representatives `f m` of the `u m` that are `Cᵏ`
-on open neighbourhoods of `Ω ∩ {0 ≤ im}` converge to those of `w`, locally uniformly on
-`Ω ∩ {0 ≤ im}`. -/
+/-- The transfer from the reflection core to $`\Omega \cap \{0 \le \operatorname{im}\}`. Let $`g(m)`
+be $`C^k` on the reflection core of {lean}`Ω` and agree almost everywhere there with the
+order-$`(k + 1)` reflections of the $`u(m)`, and let the derivatives of order $`i \le k` of
+$`g(\varphi(m))` converge locally uniformly on the core to those of {lean}`w`. Then the same
+derivatives of any representatives $`f(m)` of the $`u(m)` that are $`C^k` on open neighbourhoods of
+$`\Omega \cap \{0 \le \operatorname{im}\}` converge to those of {lean}`w`, locally uniformly on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 private theorem tendstoLocallyUniformlyOn_iteratedFDeriv_inter_setOf_im_nonneg
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {u g : ℕ → ℂ → F} {w : ℂ → F}
     {φ : ℕ → ℕ} (hg : ∀ m, ContDiffOn ℝ k (g m) Ω.reflectionCore)
@@ -90,15 +97,18 @@ private theorem tendstoLocallyUniformlyOn_iteratedFDeriv_inter_setOf_im_nonneg
   exact eqOn_iteratedFDeriv_inter_setOf_im_nonneg_of_ae_eq Ω.reflectionCore.isOpen hVo hUV hUV'
     (hg (φ m)) hfV hgf hi
 
-/-- **Local Rellich compactness with classical `Cᵏ` convergence up to the real axis.** Let
-`2 < p ≤ ∞` and let `u m` be real functions bounded in `W^{k+1,p}` on the upper half `W⁺` of every
-open `W` whose closure is compact and contained in `Ω`, as in
-`TauCeti.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp`. Then there are a subsequence
-`u (φ m)` and a limit `v ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k` that is `Cᵏ` on an open set `V` with
-`Ω ∩ {0 ≤ im} ⊆ V ⊆ Ω`, such that for any representatives `f m` of the `u m` that are `Cᵏ` on open
-neighbourhoods of `Ω ∩ {0 ≤ im}` and every `i ≤ k`, the derivatives `iteratedFDeriv ℝ i (f (φ m))`
-converge to the `i`-th derivative of `v`, uniformly on compact subsets of `Ω ∩ {0 ≤ im}`. Such
-representatives exist by `TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq_inter_setOf_im_nonneg`. -/
+/-- *Local Rellich compactness with classical $`C^k` convergence up to the real axis.* Let
+$`2 < p \le \infty` and let $`u(m)` be real functions bounded in $`W^{k+1,p}` on the upper half
+$`W^+` of every open $`W` whose closure is compact and contained in {lean}`Ω`, as in
+{name}`TauCeti.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp`. Then there are a
+subsequence $`u(\varphi(m))` and a limit
+$`v \in \operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)` that is $`C^k` on
+an open set $`V` with $`\Omega \cap \{0 \le \operatorname{im}\} \subseteq V \subseteq \Omega`, such
+that for any representatives $`f(m)` of the $`u(m)` that are $`C^k` on open neighbourhoods of
+$`\Omega \cap \{0 \le \operatorname{im}\}` and every $`i \le k`, the derivatives
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(\varphi(m)))` converge to the $`i`-th derivative of
+$`v`, uniformly on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`. Such
+representatives exist by {name}`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq_inter_setOf_im_nonneg`. -/
 theorem exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv
     [Fact (1 ≤ p)] (hp : 2 < p) {u : ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -134,14 +144,17 @@ open TauCeti
 
 variable {p : ℝ≥0∞} {Ω : Opens ℂ} {k : ℕ}
 
-/-- **Local Rellich compactness with classical `Cᵏ` convergence up to the real axis,
-vector-valued version.** Let `F` be a finite-dimensional real vector space with basis `b`, let
-`2 < p ≤ ∞`, and let `u m : ℂ → F` have coordinates bounded in `W^{k+1,p}` on the upper half `W⁺`
-of every open `W` whose closure is compact and contained in `Ω`. Then there are a subsequence
-`u (φ m)` and a limit `v ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k` that is `Cᵏ` on an open set `V` with
-`Ω ∩ {0 ≤ im} ⊆ V ⊆ Ω`, such that for any representatives `f m` of the `u m` that are `Cᵏ` on open
-neighbourhoods of `Ω ∩ {0 ≤ im}` and every `i ≤ k`, the derivatives `iteratedFDeriv ℝ i (f (φ m))`
-converge to the `i`-th derivative of `v`, uniformly on compact subsets of `Ω ∩ {0 ≤ im}`. -/
+/-- *Local Rellich compactness with classical $`C^k` convergence up to the real axis, vector-valued
+version.* Let {lean}`F` be a finite-dimensional real vector space with basis {lean}`b`, let
+$`2 < p \le \infty`, and let $`u m : \mathbb{C} \to F` have coordinates bounded in $`W^{k+1,p}` on
+the upper half $`W^+` of every open $`W` whose closure is compact and contained in {lean}`Ω`. Then
+there are a subsequence $`u(\varphi(m))` and a limit
+$`v \in \operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)` that is $`C^k` on
+an open set $`V` with $`\Omega \cap \{0 \le \operatorname{im}\} \subseteq V \subseteq \Omega`, such
+that for any representatives $`f(m)` of the $`u(m)` that are $`C^k` on open neighbourhoods of
+$`\Omega \cap \{0 \le \operatorname{im}\}` and every $`i \le k`, the derivatives
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, i, f(\varphi(m)))` converge to the $`i`-th derivative of
+$`v`, uniformly on compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*} [Finite ι] [Fact (1 ≤ p)]
     (b : Module.Basis ι ℝ F) (hp : 2 < p) {u : ℕ → ℂ → F}

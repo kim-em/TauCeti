@@ -12,42 +12,49 @@ import TauCeti.Analysis.Sobolev.Local.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.Local.ChangeOfVariables.Higher
 import TauCeti.Analysis.Sobolev.Local.HalfPlane
 import TauCeti.Analysis.Sobolev.Local.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev classes under changes of half-plane chart
 
 The charts of a manifold modelled on the closed upper half-plane, such as a surface with boundary,
-differ by maps between relatively open subsets `Ω ∩ {0 ≤ im}` and `Ω' ∩ {0 ≤ im}` of the closed
-upper half-plane that are `Cⁿ` in both directions up to the real axis. They are not defined on
-open subsets of `ℂ`, so the planar change of variables `TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane`
-does not apply to them directly.
+differ by maps between relatively open subsets $`\Omega \cap \{0 \le \operatorname{im}\}` and
+$`\Omega' \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane that are $`C^n` in both
+directions up to the real axis. They are not defined on open subsets of $`\mathbb{C}`, so the planar
+change of variables {name}`TauCeti.MemWkpLoc.comp_contDiffOn_halfPlane` does not apply to them
+directly.
 
-This file shows that such a map `e`, given as a partial equivalence of `ℂ`, preserves the
-half-disc classes `TauCeti.MemWkpLoc p (V ∩ {0 ≤ im}) k` of every order `k ≤ n`
-(`TauCeti.MemWkpLoc.comp_partialEquiv_halfPlane`).
+This file shows that such a map $`e`, given as a partial equivalence of $`\mathbb{C}`, preserves the
+half-disc classes {name}`TauCeti.MemWkpLoc` with exponent $`p` on
+$`V \cap \{0 \le \operatorname{im}\}` of every order $`k \le n`
+({forward}`TauCeti.MemWkpLoc.comp_partialEquiv_halfPlane`).
 
 ## The argument
 
-The statement is local (`TauCeti.memWkpLoc_iff_locally`), and near each point a map that is
-`Cⁿ` up to the real axis agrees with a map that is `Cⁿ` on an open neighbourhood of the point
-(`TauCeti.exists_contDiffOn_eqOn_inter_setOf_im_nonneg`), so the results for open sets apply once
-the extension `Φ` of `e` has an invertible derivative near the point. Extending `e.symm` in the
-same way to `Ψ`, the composite `Ψ ∘ Φ` is the identity on a neighbourhood of the point in the
-closed upper half-plane, where derivatives are unique (`TauCeti.uniqueDiffOn_setOfPred_le_im`). So
-the derivative of `Ψ` is a left inverse of that of `Φ` at the point
-(`TauCeti.det_fderiv_ne_zero_of_eqOn_comp_id`), and the derivative of `Φ` is invertible near the
-point (`TauCeti.exists_contDiffOn_eqOn_det_fderiv_ne_zero_halfPlane`).
+The statement is local ({name}`TauCeti.memWkpLoc_iff_locally`), and near each point a map that is
+$`C^n` up to the real axis agrees with a map that is $`C^n` on an open neighbourhood of the point
+({name}`TauCeti.exists_contDiffOn_eqOn_inter_setOf_im_nonneg`), so the results for open sets apply
+once the extension $`\Phi` of $`e` has an invertible derivative near the point. Extending
+{name}`PartialEquiv.symm` of $`e` in the same way to $`\Psi`, the composite $`\Psi \circ \Phi` is
+the identity on a neighbourhood of the point in the closed upper half-plane, where derivatives are
+unique ({name}`TauCeti.uniqueDiffOn_setOfPred_le_im`). So the derivative of $`\Psi` is a left
+inverse of that of $`\Phi` at the point ({name}`TauCeti.det_fderiv_ne_zero_of_eqOn_comp_id`), and
+the derivative of $`\Phi` is invertible near the point
+({forward}`TauCeti.exists_contDiffOn_eqOn_det_fderiv_ne_zero_halfPlane`).
 
 ## Main declarations
 
-* `TauCeti.exists_contDiffOn_eqOn_det_fderiv_ne_zero_halfPlane`: near each point, a partial
-  equivalence of relatively open subsets of the closed upper half-plane, `Cⁿ` in both directions,
-  agrees with a `Cⁿ` map with invertible derivative on an open neighbourhood of the point.
-* `TauCeti.MemWkpLoc.comp_partialEquiv_halfPlane`: such maps preserve the half-disc classes.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_det_fderiv_ne_zero_halfPlane`: near each point, a partial
+  equivalence of relatively open subsets of the closed upper half-plane, $`C^n` in both directions,
+  agrees with a $`C^n` map with invertible derivative on an open neighbourhood of the point.
+* {forward}`TauCeti.MemWkpLoc.comp_partialEquiv_halfPlane`: such maps preserve the half-disc
+  classes.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -64,11 +71,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ENNReal} {k
 
 variable {e : PartialEquiv ℂ ℂ} {Ω Ω' : Set ℂ} {n : ℕ}
 
-/-- **Extending a change of half-plane chart across the real axis.** Let `e` be a partial
-equivalence between the relatively open subsets `Ω ∩ {0 ≤ im}` and `Ω' ∩ {0 ≤ im}` of the closed
-upper half-plane, for open `Ω` and `Ω'`, that is `Cⁿ` in both directions, `n ≥ 1`. Near each point
-of its source, `e` agrees with a map that is `Cⁿ` with invertible derivative on an open
-neighbourhood `U ⊆ Ω` of the point. -/
+/-- *Extending a change of half-plane chart across the real axis.* Let {lean}`e` be a partial
+equivalence between the relatively open subsets $`\Omega \cap \{0 \le \operatorname{im}\}` and
+$`\Omega' \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane, for open {lean}`Ω` and
+{lean}`Ω'`, that is $`C^n` in both directions, $`n \ge 1`. Near each point of its source, {lean}`e`
+agrees with a map that is $`C^n` with invertible derivative on an open neighbourhood
+$`U \subseteq \Omega` of the point. -/
 theorem exists_contDiffOn_eqOn_det_fderiv_ne_zero_halfPlane (hn : 1 ≤ n) (hΩ : IsOpen Ω)
     (hΩ' : IsOpen Ω')
     (hs : e.source = Ω ∩ {z | 0 ≤ z.im}) (ht : e.target = Ω' ∩ {z | 0 ≤ z.im})
@@ -111,13 +119,15 @@ theorem exists_contDiffOn_eqOn_det_fderiv_ne_zero_halfPlane (hn : 1 ≤ n) (hΩ 
     inter_subset_left, Φ, hΦ.mono fun z hz ↦ hz.2.1, fun z hz ↦ hz.2.2, fun z hz ↦ ?_⟩
   exact hΦe ⟨hs ▸ hz.1, hz.2.2.1⟩
 
-/-- **Changes of half-plane chart preserve the half-disc classes.** Let `e` be a partial
-equivalence between the relatively open subsets `Ω ∩ {0 ≤ im}` and `Ω' ∩ {0 ≤ im}` of the closed
-upper half-plane, for open `Ω` and `Ω'`, that is `Cⁿ` in both directions, `n ≥ 1`, as a change of
-chart of a `Cⁿ` manifold modelled on the closed upper half-plane is. For `1 ≤ p ≤ ∞`, an order
-`k ≤ n`, an open `V` and a map `u` into a finite-dimensional space in the half-disc class
-`MemWkpLoc p (V ∩ {0 ≤ im}) k`, the map `u ∘ e` lies in the local class on the points of the source
-of `e` that it maps into `V`. -/
+/-- *Changes of half-plane chart preserve the half-disc classes.* Let {lean}`e` be a partial
+equivalence between the relatively open subsets $`\Omega \cap \{0 \le \operatorname{im}\}` and
+$`\Omega' \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane, for open {lean}`Ω` and
+{lean}`Ω'`, that is $`C^n` in both directions, $`n \ge 1`, as a change of chart of a $`C^n` manifold
+modelled on the closed upper half-plane is. For $`1 \le p \le \infty`, an order $`k \le n`, an open
+{lean}`V` and a map {lean}`u` into a finite-dimensional space in the half-disc class
+{name}`MemWkpLoc` of exponent $`p`, set $`V \cap \{0 \le \operatorname{im}\}` and order $`k`, the
+map $`u \circ e` lies in the local class on the points of the source of {lean}`e` that it maps into
+{lean}`V`. -/
 theorem MemWkpLoc.comp_partialEquiv_halfPlane [Fact (1 ≤ p)] [FiniteDimensional ℝ F]
     (hn : 1 ≤ n) (hkn : k ≤ n) (hΩ : IsOpen Ω) (hΩ' : IsOpen Ω')
     (hs : e.source = Ω ∩ {z | 0 ≤ z.im}) (ht : e.target = Ω' ∩ {z | 0 ≤ z.im})

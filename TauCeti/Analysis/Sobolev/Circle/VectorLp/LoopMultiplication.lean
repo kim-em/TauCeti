@@ -18,18 +18,19 @@ set_option doc.verso true
 Let $`F` be a finite-dimensional complex inner product space and $`S` a continuous loop of
 real-linear maps of $`F`. Multiplication by $`S` on $`H^0(F)`
 ({name}`TauCeti.CircleSobolev.mulLoopL2`) is defined as the continuous extension of
-$`f \mapsto (t \mapsto S(t)(f(t)))` from the classes of continuous loops, so it is only characterized on those
-classes. This file reads it on all of $`H^0(F)` through the identification
-{name}`TauCeti.CircleSobolev.toVectorLpₗᵢ` of $`H^0(F)` with $`L^2(\operatorname{AddCircle}(T), F)`: the $`L^2`
-function of $`\operatorname{mulLoopL2}(T, S, a)` is almost everywhere $`t \mapsto S(t)(f(t))`, for $`f` the
-$`L^2` function of $`a` ({forward}`TauCeti.CircleSobolev.toVectorLpₗᵢ_mulLoopL2_ae_eq`).
+$`f \mapsto (t \mapsto S(t)(f(t)))` from the classes of continuous loops, so it is only
+characterized on those classes. This file reads it on all of $`H^0(F)` through the identification
+{name}`TauCeti.CircleSobolev.toVectorLpₗᵢ` of $`H^0(F)` with $`L^2(\operatorname{AddCircle}(T), F)`:
+the $`L^2` function of $`\operatorname{mulLoopL2}(T, S, a)` is almost everywhere
+$`t \mapsto S(t)(f(t))`, for $`f` the $`L^2` function of $`a`
+({forward}`TauCeti.CircleSobolev.toVectorLpₗᵢ_mulLoopL2_ae_eq`).
 
 The proof compares two bounded operators on $`H^0(F)`:
 {forward_lean (ns := TauCeti.CircleSobolev)}`toVectorLpₗᵢ` after $`\operatorname{mulLoopL2}(T, S)`,
 and the multiplication operator {name}`BoundedContinuousFunction.mulLp` of $`L^2` after
 {forward_lean (ns := TauCeti.CircleSobolev)}`toVectorLpₗᵢ`. Both send the class of a continuous loop
-$`f` to the class of $`t \mapsto S(t)(f(t))`, since the $`L^2` function of the class of $`f` is $`f` itself
-({forward}`TauCeti.CircleSobolev.toVectorLpₗᵢ_ofContinuousMap`), and these classes are dense.
+$`f` to the class of $`t \mapsto S(t)(f(t))`, since the $`L^2` function of the class of $`f` is $`f`
+itself ({forward}`TauCeti.CircleSobolev.toVectorLpₗᵢ_ofContinuousMap`), and these classes are dense.
 
 ## Main results
 
@@ -54,8 +55,9 @@ variable (T : ℝ) [Fact (0 < T)] {F : Type*} [NormedAddCommGroup F] [InnerProdu
 local instance instCompleteSpaceVectorLpLoopMultiplication : CompleteSpace F :=
   FiniteDimensional.completeSpace ℂ F
 
-/-- *The $`L^2` function of a continuous loop.* The element of $`L^2(\operatorname{AddCircle}(T), F)` attached to the
-class in $`H^0(F)` of a continuous loop {lean}`f` is the class of {lean}`f`. -/
+/-- *The $`L^2` function of a continuous loop.* The element of
+$`L^2(\operatorname{AddCircle}(T), F)` attached to the class in $`H^0(F)` of a continuous loop
+{lean}`f` is the class of {lean}`f`. -/
 @[simp]
 theorem toVectorLpₗᵢ_ofContinuousMap (f : C(AddCircle T, F)) :
     toVectorLpₗᵢ T (ofContinuousMap T f) = ContinuousMap.toLp 2 haarAddCircle ℂ f := by

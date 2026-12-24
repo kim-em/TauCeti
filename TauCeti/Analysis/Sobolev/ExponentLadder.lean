@@ -8,30 +8,33 @@ module
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Tactic
 import TauCeti.Algebra.Order.Floor.Semifield
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A strict finite Sobolev exponent ladder in dimension two
 
-For `p > 2`, the product exponent `r = p q / (p + q)` has two-dimensional Sobolev exponent
-`2 r / (2 - r)` when `r < 2`. This file constructs a finite increasing sequence starting in
-`(p / (p - 1), p]` and crossing `2 p / (p - 2)` strictly. Every product exponent is greater
+For $`p > 2`, the product exponent $`r = p q / (p + q)` has two-dimensional Sobolev exponent
+$`2 r / (2 - r)` when $`r < 2`. This file constructs a finite increasing sequence starting in
+$`(p / (p - 1), p]` and crossing $`2 p / (p - 2)` strictly. Every product exponent is greater
 than one; every step before the crossing is strictly below two, and the final product exponent
 is strictly above two. Thus neither endpoint obstructs the successive Sobolev embeddings.
 
-The construction uses reciprocals: each step subtracts `a = (p - 2) / (2 p)`. Choosing the
-initial reciprocal at a half-integer multiple of `a` prevents landing on the critical exponent.
+The construction uses reciprocals: each step subtracts $`a = (p - 2) / (2 p)`. Choosing the
+initial reciprocal at a half-integer multiple of $`a` prevents landing on the critical exponent.
 This is the exponent arithmetic for the order-zero regularity argument, not a regularity theorem.
 
-For `p = 4`, the explicit ladder `q₀ = 3`, `q₁ = 12` satisfies every clause of
-`TauCeti.exists_finite_sobolev_exponent_ladder` with `N = 1`
-(`TauCeti.sobolevExponentLadder_four`). Stopping at the critical exponent `q = 4` instead gives
-product exponent `r = 2` (`TauCeti.productExponent_four_four`), and at `q = p / (p - 1)` the
-product exponent is `1` (`TauCeti.productExponent_conjugate`), so neither endpoint condition can
-be relaxed.
+For $`p = 4`, the explicit ladder $`q_0 = 3`, $`q_1 = 12` satisfies every clause of
+{forward}`TauCeti.exists_finite_sobolev_exponent_ladder` with $`N = 1`
+({forward}`TauCeti.sobolevExponentLadder_four`). Stopping at the critical exponent $`q = 4` instead
+gives product exponent $`r = 2` ({forward}`TauCeti.productExponent_four_four`), and at
+$`q = p / (p - 1)` the product exponent is $`1` ({forward}`TauCeti.productExponent_conjugate`), so
+neither endpoint condition can be relaxed.
 
 ## References
 
-D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
 Lemma B.4.4.
 -/
 
@@ -39,8 +42,8 @@ public section
 
 namespace TauCeti
 
-/-- The initial exponent of the ladder lies in `(p / (p - 1), p]` when its reciprocal `b` lies
-in `[1 / p, (p - 1) / p)`, with strict inequality at the left end. -/
+/-- The initial exponent of the ladder lies in $`(p / (p - 1), p]` when its reciprocal {lean}`b`
+lies in $`[1 / p, (p - 1) / p)`, with strict inequality at the left end. -/
 private theorem ladder_initial_exponent {p b : ℝ} (hp : 2 < p)
     (hb1 : 1 / p < b) (hb2 : b < (p - 1) / p) : p / (p - 1) < 1 / b ∧ 1 / b ≤ p := by
   have hp0 : 0 < p := by linarith
@@ -54,13 +57,13 @@ private theorem ladder_initial_exponent {p b : ℝ} (hp : 2 < p)
     have h := (div_lt_iff₀ hp0).mp hb1
     linarith
 
-/-- The product exponent of `p` and `1 / b` has reciprocal `1 / p + b`. -/
+/-- The product exponent of {lean}`p` and $`1 / b` has reciprocal $`1 / p + b`. -/
 private theorem ladder_product_exponent {p b : ℝ} (hp : 0 < p) (hb : 0 < b) :
     p * (1 / b) / (p + 1 / b) = 1 / (1 / p + b) := by
   field_simp [hp.ne', hb.ne']
   ring
 
-/-- The product exponent of `p` and `1 / b` is below two when `b > a = 1 / 2 - 1 / p`. -/
+/-- The product exponent of {lean}`p` and $`1 / b` is below two when $`b > a = 1 / 2 - 1 / p`. -/
 private theorem product_exponent_lt_two {p a b : ℝ} (hp : 0 < p) (hae : a = 1 / 2 - 1 / p)
     (hb : 0 < b) (hab : a < b) : p * (1 / b) / (p + 1 / b) < 2 := by
   rw [ladder_product_exponent hp hb]
@@ -68,8 +71,8 @@ private theorem product_exponent_lt_two {p a b : ℝ} (hp : 0 < p) (hae : a = 1 
   rw [hae] at hab
   linarith
 
-/-- One step of the ladder: if `b' = b - a` with `a = 1 / 2 - 1 / p`, the exponent `1 / b'` is
-the two-dimensional Sobolev exponent of the product exponent of `p` and `1 / b`. -/
+/-- One step of the ladder: if $`b' = b - a` with $`a = 1 / 2 - 1 / p`, the exponent $`1 / b'` is
+the two-dimensional Sobolev exponent of the product exponent of {lean}`p` and $`1 / b`. -/
 private theorem ladder_step_eq {p a b b' : ℝ} (hp : 0 < p) (hae : a = 1 / 2 - 1 / p)
     (hb : 0 < b) (hb' : 0 < b') (hbb : b' = b - a) :
     1 / b' = 2 * (p * (1 / b) / (p + 1 / b)) / (2 - p * (1 / b) / (p + 1 / b)) := by
@@ -83,9 +86,9 @@ private theorem ladder_step_eq {p a b b' : ℝ} (hp : 0 < p) (hae : a = 1 / 2 - 
   field_simp [hp.ne', hd']
   ring
 
-/-- The last two ladder exponents straddle the critical exponent `2 p / (p - 2)`, and the last
-product exponent exceeds two. Here `a = (p - 2) / (2 p)` and the last two reciprocals are
-`3 a / 2` and `a / 2`. -/
+/-- The last two ladder exponents straddle the critical exponent $`2 p / (p - 2)`, and the last
+product exponent exceeds two. Here $`a = (p - 2) / (2 p)` and the last two reciprocals are
+$`3 a / 2` and $`a / 2`. -/
 private theorem ladder_final_exponents {p a : ℝ} (hp : 2 < p) (ha : a = (p - 2) / (2 * p)) :
     1 / (3 * a / 2) < 2 * p / (p - 2) ∧ 2 * p / (p - 2) < 1 / (a / 2) ∧
       2 < 1 / (1 / p + a / 2) := by
@@ -103,7 +106,7 @@ private theorem ladder_final_exponents {p a : ℝ} (hp : 2 < p) (ha : a = (p - 2
   rw [hae]
   linarith
 
-/-- The reciprocal of the initial exponent lies strictly between `1 / p` and `(p - 1) / p`. -/
+/-- The reciprocal of the initial exponent lies strictly between $`1 / p` and $`(p - 1) / p`. -/
 private theorem ladder_initial_reciprocal {p a : ℝ} {N : ℕ} (hp : p ≠ 0) (hae : a = 1 / 2 - 1 / p)
     (ha : 0 < a) (hNlow : 1 / p < N * a) (hNhigh : N * a ≤ 1 / p + a) :
     1 / p < ((N : ℝ) + 1 / 2) * a ∧ ((N : ℝ) + 1 / 2) * a < (p - 1) / p := by
@@ -114,7 +117,7 @@ private theorem ladder_initial_reciprocal {p a : ℝ} {N : ℕ} (hp : p ≠ 0) (
   rw [hfrac]
   constructor <;> nlinarith
 
-/-- A product exponent of `p` with an exponent above `p / (p - 1)` exceeds one. -/
+/-- A product exponent of {lean}`p` with an exponent above $`p / (p - 1)` exceeds one. -/
 private theorem one_lt_product_exponent {p q : ℝ} (hp : 2 < p) (hq0 : 0 < q)
     (hq : p / (p - 1) < q) : 1 < p * q / (p + q) := by
   have hp1 : 0 < p - 1 := by linarith
@@ -122,7 +125,7 @@ private theorem one_lt_product_exponent {p q : ℝ} (hp : 2 < p) (hq0 : 0 < q)
   apply (lt_div_iff₀ (by linarith)).2
   nlinarith
 
-/-- For every finite real `p > 2`, there is a finite strict ladder for the two-dimensional
+/-- For every finite real $`p > 2`, there is a finite strict ladder for the two-dimensional
 Sobolev iteration. The final product exponent is greater than two, so the iteration reaches
 an exponent with a bounded continuous representative without passing through the critical case.
 No regularity assertion about a function is part of this arithmetic statement. -/
@@ -190,9 +193,9 @@ theorem exists_finite_sobolev_exponent_ladder {p : ℝ} (hp : 2 < p) :
 
 /-! ### Worked checks -/
 
-/-- The `p = 4` exponent ladder `q₀ = 3`, `q₁ = 12`: it satisfies every clause of
-`TauCeti.exists_finite_sobolev_exponent_ladder` with `N = 1`. The product exponents are
-`r₀ = 4 · 3 / (4 + 3) = 12/7` and `r₁ = 4 · 12 / (4 + 12) = 3`. -/
+/-- The $`p = 4` exponent ladder $`q_0 = 3`, $`q_1 = 12`: it satisfies every clause of
+{name}`TauCeti.exists_finite_sobolev_exponent_ladder` with $`N = 1`. The product exponents are
+$`r_0 = 4 \cdot 3 / (4 + 3) = 12/7` and $`r_1 = 4 \cdot 12 / (4 + 12) = 3`. -/
 theorem sobolevExponentLadder_four :
     ∃ q : ℕ → ℝ, q 0 = 3 ∧ q 1 = 12 ∧
       (4 : ℝ) / (4 - 1) < q 0 ∧ q 0 ≤ 4 ∧ StrictMonoOn q (Set.Iic 1) ∧
@@ -217,12 +220,12 @@ theorem sobolevExponentLadder_four :
     obtain rfl : j = 0 := by omega
     norm_num [q]
 
-/-- A ladder that stopped at the critical exponent `q = 2p/(p-2) = 4` for `p = 4` would have
-product exponent `r = 2`, and `W^{1,2}` does not embed in `L^∞`. -/
+/-- A ladder that stopped at the critical exponent $`q = 2p/(p-2) = 4` for $`p = 4` would have
+product exponent $`r = 2`, and $`W^{1,2}` does not embed in $`L^{\infty}`. -/
 theorem productExponent_four_four : (4 : ℝ) * 4 / (4 + 4) = 2 ∧ 2 * 4 / (4 - 2) = (4 : ℝ) := by
   norm_num
 
-/-- At the endpoint `q = p/(p-1)` the product exponent `r = p q / (p + q)` equals `1`, where the
+/-- At the endpoint $`q = p/(p-1)` the product exponent $`r = p q / (p + q)` equals $`1`, where the
 Beurling transform is unbounded. -/
 theorem productExponent_conjugate {p : ℝ} (hp : 1 < p) :
     p * (p / (p - 1)) / (p + p / (p - 1)) = 1 := by

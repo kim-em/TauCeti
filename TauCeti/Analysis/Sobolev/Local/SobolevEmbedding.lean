@@ -16,73 +16,86 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev embedding for local Sobolev maps and Morrey for `kp > 2`
+# The Sobolev embedding for local Sobolev maps and Morrey for $`kp > 2`
 
-Let `Ω ⊆ ℂ` be open, let `F` be a finite-dimensional real normed space and let `1 ≤ q ≤ s < ∞`
-with `1/q - 1/s ≤ 1/2`. This includes the critical exponent `1/s = 1/q - 1/2` for `q < 2`, every
-finite `s ≥ q` for `q ≥ 2`, and every intermediate exponent. This file proves the embedding
-`W^{1,q}_loc(Ω, F) ⊂ L^s_loc(Ω, F)` for the local classes `TauCeti.MemWkpLoc` and
-`TauCeti.MemLpLoc`, with the estimate
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`F` be a finite-dimensional real normed space and
+let $`1 \le q \le s < \infty` with $`1/q - 1/s \le 1/2`. This includes the critical exponent
+$`1/s = 1/q - 1/2` for $`q < 2`, every finite $`s \ge q` for $`q \ge 2`, and every intermediate
+exponent. This file proves the embedding
+$`W^{1,q}_{\mathrm{loc}}(\Omega, F) \subset L^s_{\mathrm{loc}}(\Omega, F)` for the local classes
+{name}`TauCeti.MemWkpLoc` and {name}`TauCeti.MemLpLoc`, with the estimate
 
-`‖u‖_{L^s(V)} ≤ C ‖u‖_{W^{1,q}(W)}` whenever `V` has compact closure inside the open set `W`,
+$`\|u\|_{L^s(V)} \le C \|u\|_{W^{1,q}(W)}` whenever $`V` has compact closure inside the open set
+$`W`,
 
-where `‖u‖_{W^{1,q}(W)}` is `TauCeti.eLpNormWkp q W 1 u`. Applied to the weak derivatives, it
-lowers the derivative order while raising the integrability exponent:
-`W^{k+1,q}_loc ⊂ W^{k,s}_loc`, with the corresponding estimate.
+where $`\|u\|_{W^{1,q}(W)}` is {forward_lean}`TauCeti.eLpNormWkp q W 1 u`. Applied to the weak
+derivatives, it lowers the derivative order while raising the integrability exponent:
+$`W^{k+1,q}_{\mathrm{loc}} \subset W^{k,s}_{\mathrm{loc}}`, with the corresponding estimate.
 
-Iterating this, a member of `W^{k,p}_loc(Ω, F)` with `1 ≤ p` and `kp > 2` lies in
-`W^{1,r}_loc(Ω, F)` for some finite `r > 2`. While `p ≤ 2`, one step lowers the order with an
-exponent supplied by `TauCeti.exists_le_and_inv_sub_inv_le_and_lt_mul`. The order-one Morrey
-embedding of `TauCeti.Analysis.Sobolev.Local.Morrey` then makes the precise representative of `u`
-continuous on `Ω`, and the order-one `L^∞` bound gives the local estimate
-`‖u‖_{L^∞(V)} ≤ C ‖u‖_{W^{k,p}(W)}`. For continuous maps the `L^∞` norm on an open set is the
-supremum, so convergence of continuous maps in `W^{k,p}` on compact subsets of `Ω` is locally
-uniform on `Ω`. These continuity and `L^∞` results hold for every
-`1 ≤ p ≤ ∞` with `kp > 2`; Hölder and higher `C^{m,α}` regularity are not treated here.
+Iterating this, a member of $`W^{k,p}_{\mathrm{loc}}(\Omega, F)` with $`1 \le p` and $`kp > 2` lies
+in $`W^{1,r}_{\mathrm{loc}}(\Omega, F)` for some finite $`r > 2`. While $`p \le 2`, one step lowers
+the order with an exponent supplied by {name}`TauCeti.exists_le_and_inv_sub_inv_le_and_lt_mul`. The
+order-one Morrey embedding of {module}`TauCeti.Analysis.Sobolev.Local.Morrey` then makes the precise
+representative of $`u` continuous on $`\Omega`, and the order-one $`L^{\infty}` bound gives the
+local estimate $`\|u\|_{L^{\infty}(V)} \le C \|u\|_{W^{k,p}(W)}`. For continuous maps the
+$`L^{\infty}` norm on an open set is the supremum, so convergence of continuous maps in $`W^{k,p}`
+on compact subsets of $`\Omega` is locally uniform on $`\Omega`. These continuity and $`L^{\infty}`
+results hold for every $`1 \le p \le \infty` with $`kp > 2`; Hölder and higher $`C^{m,\alpha}`
+regularity are not treated here.
 
-The scalar estimate is the interior Sobolev embedding of `TauCeti.W1p`
-(`TauCeti.W1p.exists_eLpNorm_value_le_of_inv_sub_inv_le`), applied on `W` through
-`TauCeti.exists_w1p_enorm_le_eLpNormWkp`; for `q > 2` the `L^∞` bound uses
-`TauCeti.W1p.exists_lpInftyEmbeddingL_of_isCompact_closure` in the same way. The vector-valued
-estimates follow in a basis of `F`.
+The scalar estimate is the interior Sobolev embedding of {name}`TauCeti.W1p`
+({name}`TauCeti.W1p.exists_eLpNorm_value_le_of_inv_sub_inv_le`), applied on $`W` through
+{name}`TauCeti.exists_w1p_enorm_le_eLpNormWkp`; for $`q > 2` the $`L^{\infty}` bound uses
+{name}`TauCeti.W1p.exists_lpInftyEmbeddingL_of_isCompact_closure` in the same way. The vector-valued
+estimates follow in a basis of $`F`.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_one`: the local Sobolev inequality
-  `‖u‖_{L^s(V)} ≤ C ‖u‖_{W^{1,q}(W)}`.
-* `TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_one_of_ne_top`: the same with exponents in `ℝ≥0∞`.
-* `TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_one`: the order-one `L^∞` bound for `q > 2`.
-* `TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le`: the embedding `W^{1,q}_loc ⊂ L^s_loc`, and
-  `TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le_of_ne_top`, the same with exponents in `ℝ≥0∞`.
-* `TauCeti.MemWkpLoc.of_succ_of_inv_sub_inv_le`: order lowering `W^{k+1,q}_loc ⊂ W^{k,s}_loc`.
-* `TauCeti.MemWkpLoc.of_le_of_inv_sub_inv_le`: its iterate `W^{k,q}_loc ⊂ W^{m,s}_loc` for
-  `m ≤ k` and `1/q - 1/s ≤ (k - m)/2`, and `TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le_div_two`,
-  the embedding `W^{k,q}_loc ⊂ L^s_loc` for `1/q - 1/s ≤ k/2`.
-* `TauCeti.exists_eLpNormWkp_le_mul_eLpNormWkp_succ`: the estimate for order lowering, and
-  `TauCeti.exists_eLpNormWkp_le_mul_eLpNormWkp_add` and
-  `TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_of_inv_sub_inv_le_div_two`, its iterates
-  `‖u‖_{W^{m,s}(V)} ≤ C ‖u‖_{W^{k+m,q}(W)}` and `‖u‖_{L^s(V)} ≤ C ‖u‖_{W^{k,q}(W)}` for
-  `1/q - 1/s ≤ k/2`.
-* `TauCeti.MemWkpLoc.exists_two_lt_memWkpLoc_one_of_two_lt_mul`: for `kp > 2`, membership in
-  `W^{1,r}_loc` for some finite `r > 2`.
-* `TauCeti.MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul` and
-  `TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul`: continuous representatives for
-  `kp > 2`.
-* `TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_eLpNorm_top_sub_le`: a continuous
+* {forward}`TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_one`: the local Sobolev inequality
+  $`\|u\|_{L^s(V)} \le C \|u\|_{W^{1,q}(W)}`.
+* {forward}`TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_one_of_ne_top`: the same with exponents in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_one`: the order-one $`L^{\infty}` bound for
+  $`q > 2`.
+* {forward}`TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le`: the embedding
+  $`W^{1,q}_{\mathrm{loc}} \subset L^s_{\mathrm{loc}}`, and
+  {forward}`TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le_of_ne_top`, the same with exponents in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.MemWkpLoc.of_succ_of_inv_sub_inv_le`: order lowering
+  $`W^{k+1,q}_{\mathrm{loc}} \subset W^{k,s}_{\mathrm{loc}}`.
+* {forward}`TauCeti.MemWkpLoc.of_le_of_inv_sub_inv_le`: its iterate
+  $`W^{k,q}_{\mathrm{loc}} \subset W^{m,s}_{\mathrm{loc}}` for $`m \le k` and
+  $`1/q - 1/s \le (k - m)/2`, and {forward}`TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le_div_two`,
+  the embedding $`W^{k,q}_{\mathrm{loc}} \subset L^s_{\mathrm{loc}}` for $`1/q - 1/s \le k/2`.
+* {forward}`TauCeti.exists_eLpNormWkp_le_mul_eLpNormWkp_succ`: the estimate for order lowering, and
+  {forward}`TauCeti.exists_eLpNormWkp_le_mul_eLpNormWkp_add` and
+  {forward}`TauCeti.exists_eLpNorm_le_mul_eLpNormWkp_of_inv_sub_inv_le_div_two`, its iterates
+  $`\|u\|_{W^{m,s}(V)} \le C \|u\|_{W^{k+m,q}(W)}` and $`\|u\|_{L^s(V)} \le C \|u\|_{W^{k,q}(W)}`
+  for $`1/q - 1/s \le k/2`.
+* {forward}`TauCeti.MemWkpLoc.exists_two_lt_memWkpLoc_one_of_two_lt_mul`: for $`kp > 2`, membership
+  in $`W^{1,r}_{\mathrm{loc}}` for some finite $`r > 2`.
+* {forward}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul` and
+  {forward}`TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul`: continuous representatives
+  for $`kp > 2`.
+* {forward}`TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_eLpNorm_top_sub_le`: a continuous
   representative with image control for a small Sobolev perturbation.
-* `TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul`: the local `L^∞` bound for
-  `kp > 2`.
-* `TauCeti.MemWkpLoc.memLpLoc_top_of_two_lt_mul`: local boundedness of `W^{k,p}_loc` for `kp > 2`.
-* `TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul`: for `kp > 2`,
-  convergence of continuous maps in `W^{k,p}` on compact sets is locally uniform.
+* {forward}`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul`: the local $`L^{\infty}`
+  bound for $`kp > 2`.
+* {forward}`TauCeti.MemWkpLoc.memLpLoc_top_of_two_lt_mul`: local boundedness of
+  $`W^{k,p}_{\mathrm{loc}}` for $`kp > 2`.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul`: for $`kp > 2`,
+  convergence of continuous maps in $`W^{k,p}` on compact sets is locally uniform.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Sobolev embeddings for local Sobolev spaces).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.3, Theorem 6.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.3, Theorem 6.
 -/
 
 public section
@@ -97,8 +110,8 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {q s : ℝ≥0}
   {Ω W : Opens ℂ} {V : Set ℂ} {k : ℕ} {u : ℂ → F}
 
-/-- A bound for the values of `W1p volume W q` in `L^t(V)` passes to real functions, with their
-`W^{1,q}(W)` norm on the right. -/
+/-- A bound for the values of {lean}`W1p volume W q` in $`L^t(V)` passes to real functions, with
+their $`W^{1,q}(W)` norm on the right. -/
 private theorem exists_eLpNorm_le_mul_eLpNormWkp_one_real [Fact (1 ≤ (q : ℝ≥0∞))] {t : ℝ≥0∞}
     (hVW : closure V ⊆ W) (hW1p : ∃ C : ℝ≥0, ∀ v : W1p volume W (q : ℝ≥0∞),
       eLpNorm (W1p.value v) t (volume.restrict V) ≤ C * ‖v‖ₑ) :
@@ -121,8 +134,8 @@ private theorem exists_eLpNorm_le_mul_eLpNormWkp_one_real [Fact (1 ≤ (q : ℝ�
 
 variable [FiniteDimensional ℝ F]
 
-/-- A bound for the values of `W1p volume W q` in `L^t(V)`, with `1 ≤ t`, passes to functions
-valued in `F` coordinatewise in a basis of `F`. -/
+/-- A bound for the values of {lean}`W1p volume W q` in $`L^t(V)`, with $`1 \le t`, passes to
+functions valued in {lean}`F` coordinatewise in a basis of {lean}`F`. -/
 private theorem exists_eLpNorm_le_mul_eLpNormWkp_one_of_w1p [Fact (1 ≤ (q : ℝ≥0∞))] {t : ℝ≥0∞}
     (ht : 1 ≤ t) (hVW : closure V ⊆ W) (hW1p : ∃ C : ℝ≥0, ∀ v : W1p volume W (q : ℝ≥0∞),
       eLpNorm (W1p.value v) t (volume.restrict V) ≤ C * ‖v‖ₑ) :
@@ -154,10 +167,11 @@ private theorem exists_eLpNorm_le_mul_eLpNormWkp_one_of_w1p [Fact (1 ≤ (q : �
         simp only [eNorm_eq_nnNorm]
         ring
 
-/-- **The local Sobolev inequality.** Let `1 ≤ q ≤ s < ∞` with `1/q - 1/s ≤ 1/2`, and let `V` have
-compact closure inside the open set `W ⊆ ℂ`. There is a constant `C` such that every
-`u : ℂ → F` satisfies `‖u‖_{L^s(V)} ≤ C ‖u‖_{W^{1,q}(W)}`. The case `1/s = 1/q - 1/2` is the
-critical Sobolev embedding for `q < 2`; for `q ≥ 2` every finite `s ≥ q` is allowed. -/
+/-- *The local Sobolev inequality.* Let $`1 \le q \le s < \infty` with $`1/q - 1/s \le 1/2`, and let
+{lean}`V` have compact closure inside the open set $`W \subseteq \mathbb{C}`. There is a constant
+$`C` such that every $`u : \mathbb{C} \to F` satisfies $`\|u\|_{L^s(V)} \le C \|u\|_{W^{1,q}(W)}`.
+The case $`1/s = 1/q - 1/2` is the critical Sobolev embedding for $`q < 2`; for $`q \ge 2` every
+finite $`s \ge q` is allowed. -/
 theorem exists_eLpNorm_le_mul_eLpNormWkp_one (hq : 1 ≤ q) (hqs : q ≤ s)
     (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ 2⁻¹) (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNorm u s (volume.restrict V) ≤ C * eLpNormWkp q W 1 u :=
@@ -166,9 +180,9 @@ theorem exists_eLpNorm_le_mul_eLpNormWkp_one (hq : 1 ≤ q) (hqs : q ≤ s)
     (W1p.exists_eLpNorm_value_le_of_inv_sub_inv_le (μ := volume) hqs
       (by rwa [Complex.finrank_real_complex, Nat.cast_ofNat]) hVc hVW)
 
-/-- **The local `L^∞` bound for `q > 2`.** Let `2 < q ≤ ∞`, and let `V` have compact closure
-inside the open set `W ⊆ ℂ`. There is a constant `C` such that every `u : ℂ → F` satisfies
-`‖u‖_{L^∞(V)} ≤ C ‖u‖_{W^{1,q}(W)}`. -/
+/-- *The local $`L^{\infty}` bound for $`q > 2`.* Let $`2 < q \le \infty`, and let {lean}`V` have
+compact closure inside the open set $`W \subseteq \mathbb{C}`. There is a constant $`C` such that
+every $`u : \mathbb{C} \to F` satisfies $`\|u\|_{L^{\infty}(V)} \le C \|u\|_{W^{1,q}(W)}`. -/
 theorem exists_eLpNorm_top_le_mul_eLpNormWkp_one {q : ℝ≥0∞} (hq : 2 < q)
     (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNorm u ∞ (volume.restrict V) ≤ C * eLpNormWkp q W 1 u := by
@@ -186,17 +200,18 @@ theorem exists_eLpNorm_top_le_mul_eLpNormWkp_one {q : ℝ≥0∞} (hq : 2 < q)
   rw [← eLpNorm_congr_ae (hS v), ← Lp.eNorm_def, ← eNorm_eq_nnNorm]
   exact S.le_opENorm v
 
-/-- **The local Sobolev embedding.** If `1 ≤ q ≤ s < ∞` and `1/q - 1/s ≤ 1/2`, every
-`u ∈ W^{1,q}_loc(Ω, F)` is locally `L^s` on `Ω`. This includes the critical exponent
-`1/s = 1/q - 1/2` for `q < 2`. -/
+/-- *The local Sobolev embedding.* If $`1 \le q \le s < \infty` and $`1/q - 1/s \le 1/2`, every
+$`u \in W^{1,q}_{\mathrm{loc}}(\Omega, F)` is locally $`L^s` on {lean}`Ω`. This includes the
+critical exponent $`1/s = 1/q - 1/2` for $`q < 2`. -/
 theorem MemWkpLoc.memLpLoc_of_inv_sub_inv_le (hu : MemWkpLoc q Ω 1 u) (hq : 1 ≤ q)
     (hqs : q ≤ s) (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ 2⁻¹) : MemLpLoc s Ω u :=
   hu.memLpLoc_of_forall_exists_eLpNorm_le fun hVc hVW =>
     exists_eLpNorm_le_mul_eLpNormWkp_one hq hqs hgap hVc hVW
 
-/-- The local Sobolev inequality for exponents in `ℝ≥0∞`: if `1 ≤ r ≤ t < ∞` and
-`1/r - 1/t ≤ 1/2`, and `V` has compact closure inside the open set `W`, there is a constant `C`
-such that every `u : ℂ → F` satisfies `‖u‖_{Lᵗ(V)} ≤ C ‖u‖_{W^{1,r}(W)}`. -/
+/-- The local Sobolev inequality for exponents in $`\mathbb{R}\ge0\infty`: if
+$`1 \le r \le t < \infty` and $`1/r - 1/t \le 1/2`, and {lean}`V` has compact closure inside the
+open set {lean}`W`, there is a constant $`C` such that every $`u : \mathbb{C} \to F` satisfies
+$`\|u\|_{L^t(V)} \le C \|u\|_{W^{1,r}(W)}`. -/
 theorem exists_eLpNorm_le_mul_eLpNormWkp_one_of_ne_top {r t : ℝ≥0∞} (hr : 1 ≤ r) (ht : t ≠ ⊤)
     (hrt : r ≤ t) (hgap : r⁻¹ - t⁻¹ ≤ 2⁻¹) (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNorm u t (volume.restrict V) ≤ C * eLpNormWkp r W 1 u := by
@@ -212,16 +227,19 @@ theorem exists_eLpNorm_le_mul_eLpNormWkp_one_of_ne_top {r t : ℝ≥0∞} (hr : 
     simp only [ENNReal.coe_toNNReal_eq_toReal]
     linarith
 
-/-- The local Sobolev embedding `W^{1,r}_loc(Ω, F) ⊂ Lᵗ_loc(Ω, F)` for exponents in `ℝ≥0∞`: if
-`1 ≤ r ≤ t < ∞` and `1/r - 1/t ≤ 1/2`, every `u ∈ W^{1,r}_loc(Ω, F)` is locally `Lᵗ` on `Ω`. -/
+/-- The local Sobolev embedding
+$`W^{1,r}_{\mathrm{loc}}(\Omega, F) \subset L^t_{\mathrm{loc}}(\Omega, F)` for exponents in
+$`\mathbb{R}\ge0\infty`: if $`1 \le r \le t < \infty` and $`1/r - 1/t \le 1/2`, every
+$`u \in W^{1,r}_{\mathrm{loc}}(\Omega, F)` is locally $`L^t` on {lean}`Ω`. -/
 theorem MemWkpLoc.memLpLoc_of_inv_sub_inv_le_of_ne_top {r t : ℝ≥0∞} (hu : MemWkpLoc r Ω 1 u)
     (hr : 1 ≤ r) (ht : t ≠ ⊤) (hrt : r ≤ t) (hgap : r⁻¹ - t⁻¹ ≤ 2⁻¹) : MemLpLoc t Ω u :=
   hu.memLpLoc_of_forall_exists_eLpNorm_le fun hVc hVW =>
     exists_eLpNorm_le_mul_eLpNormWkp_one_of_ne_top hr ht hrt hgap hVc hVW
 
-/-- **Order lowering.** If `1 ≤ q ≤ s < ∞` and `1/q - 1/s ≤ 1/2`, then
-`W^{k+1,q}_loc(Ω, F) ⊂ W^{k,s}_loc(Ω, F)`: the function and its weak derivatives through order `k`
-gain integrability, and the same weak derivatives serve. -/
+/-- *Order lowering.* If $`1 \le q \le s < \infty` and $`1/q - 1/s \le 1/2`, then
+$`W^{k+1,q}_{\mathrm{loc}}(\Omega, F) \subset W^{k,s}_{\mathrm{loc}}(\Omega, F)`: the function and
+its weak derivatives through order {lean}`k` gain integrability, and the same weak derivatives
+serve. -/
 theorem MemWkpLoc.of_succ_of_inv_sub_inv_le (hu : MemWkpLoc q Ω (k + 1) u) (hq : 1 ≤ q)
     (hqs : q ≤ s) (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ 2⁻¹) : MemWkpLoc s Ω k u := by
   induction k generalizing F with
@@ -231,8 +249,8 @@ theorem MemWkpLoc.of_succ_of_inv_sub_inv_le (hu : MemWkpLoc q Ω (k + 1) u) (hq 
     exact memWkpLoc_succ_iff_of_isOpen.2
       ⟨(hu.of_le (by omega)).memLpLoc_of_inv_sub_inv_le hq hqs hgap, D, hD, ih hDk⟩
 
-/-- With no order to spend, the Sobolev embedding does not change the exponent: for `1 ≤ q ≤ s`
-and `1/q - 1/s ≤ 0`, the exponents agree. -/
+/-- With no order to spend, the Sobolev embedding does not change the exponent: for $`1 \le q \le s`
+and $`1/q - 1/s \le 0`, the exponents agree. -/
 private theorem eq_of_inv_sub_inv_le_zero (hq : 1 ≤ q) (hqs : q ≤ s)
     (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ 0) : s = q := by
   have hq0 : (0 : ℝ) < q := zero_lt_one.trans_le (by exact_mod_cast hq)
@@ -240,10 +258,10 @@ private theorem eq_of_inv_sub_inv_le_zero (hq : 1 ≤ q) (hqs : q ≤ s)
   have hsq : (s : ℝ) ≤ q := (inv_le_inv₀ hq0 hs0).1 (by linarith)
   exact le_antisymm (by exact_mod_cast hsq) hqs
 
-/-- One step of the Sobolev embedding at higher order. For `1 ≤ q ≤ s` and
-`1/q - 1/s ≤ (k + 1)/2`, the exponent `q₁` with `1/q₁ = max (1/q - 1/2) (1/s)` lies between `q`
-and `s`, is reached from `q` by lowering the order once, and reaches `s` by lowering it `k` more
-times. -/
+/-- One step of the Sobolev embedding at higher order. For $`1 \le q \le s` and
+$`1/q - 1/s \le (k + 1)/2`, the exponent $`q_1` with $`1/q_1 = \max (1/q - 1/2) (1/s)` lies between
+{lean}`q` and {lean}`s`, is reached from {lean}`q` by lowering the order once, and reaches {lean}`s`
+by lowering it {lean}`k` more times. -/
 private theorem exists_inv_sub_inv_le_half_and_le_div_two (hq : 1 ≤ q) (hqs : q ≤ s)
     (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ ((k + 1 : ℕ) : ℝ) / 2) :
     ∃ q₁ : ℝ≥0, q ≤ q₁ ∧ q₁ ≤ s ∧ (q : ℝ)⁻¹ - (q₁ : ℝ)⁻¹ ≤ 2⁻¹ ∧
@@ -272,7 +290,7 @@ private theorem exists_inv_sub_inv_le_half_and_le_div_two (hq : 1 ≤ q) (hqs : 
     · rw [hr, h, sub_self]
       positivity
 
-/-- The Sobolev embedding at every order, with the order of the source written as `k + m`. -/
+/-- The Sobolev embedding at every order, with the order of the source written as $`k + m`. -/
 private theorem MemWkpLoc.of_add_of_inv_sub_inv_le {m : ℕ} (hu : MemWkpLoc q Ω (k + m) u)
     (hq : 1 ≤ q) (hqs : q ≤ s) (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ k / 2) : MemWkpLoc s Ω m u := by
   -- Each step lowers the order by one and replaces `1/q` by `max (1/q - 1/2) (1/s)`.
@@ -285,8 +303,9 @@ private theorem MemWkpLoc.of_add_of_inv_sub_inv_le {m : ℕ} (hu : MemWkpLoc q �
     have hu' : MemWkpLoc q Ω (k + m + 1) u := by rwa [show k + m + 1 = k + 1 + m by omega]
     exact ih (hu'.of_succ_of_inv_sub_inv_le hq hqq₁ hgap₁) (hq.trans hqq₁) hq₁s hgap₂
 
-/-- **The Sobolev embedding at every order.** If `m ≤ k`, `1 ≤ q ≤ s < ∞` and
-`1/q - 1/s ≤ (k - m)/2`, then `W^{k,q}_loc(Ω, F) ⊂ W^{m,s}_loc(Ω, F)`. -/
+/-- *The Sobolev embedding at every order.* If $`m \le k`, $`1 \le q \le s < \infty` and
+$`1/q - 1/s \le (k - m)/2`, then
+$`W^{k,q}_{\mathrm{loc}}(\Omega, F) \subset W^{m,s}_{\mathrm{loc}}(\Omega, F)`. -/
 theorem MemWkpLoc.of_le_of_inv_sub_inv_le {m : ℕ} (hu : MemWkpLoc q Ω k u) (hmk : m ≤ k)
     (hq : 1 ≤ q) (hqs : q ≤ s) (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ ((k - m : ℕ) : ℝ) / 2) :
     MemWkpLoc s Ω m u := by
@@ -294,15 +313,17 @@ theorem MemWkpLoc.of_le_of_inv_sub_inv_le {m : ℕ} (hu : MemWkpLoc q Ω k u) (h
   rw [Nat.add_sub_cancel] at hgap
   exact hu.of_add_of_inv_sub_inv_le hq hqs hgap
 
-/-- **The local Sobolev embedding at every order.** If `1 ≤ q ≤ s < ∞` and
-`1/q - 1/s ≤ k/2`, every `u ∈ W^{k,q}_loc(Ω, F)` is locally `L^s` on `Ω`. -/
+/-- *The local Sobolev embedding at every order.* If $`1 \le q \le s < \infty` and
+$`1/q - 1/s \le k/2`, every $`u \in W^{k,q}_{\mathrm{loc}}(\Omega, F)` is locally $`L^s` on
+{lean}`Ω`. -/
 theorem MemWkpLoc.memLpLoc_of_inv_sub_inv_le_div_two (hu : MemWkpLoc q Ω k u) (hq : 1 ≤ q)
     (hqs : q ≤ s) (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ k / 2) : MemLpLoc s Ω u :=
   memWkpLoc_zero_iff.1 (hu.of_le_of_inv_sub_inv_le k.zero_le hq hqs (by simpa using hgap))
 
-/-- **The estimate for order lowering.** Let `1 ≤ q ≤ s < ∞` with `1/q - 1/s ≤ 1/2`, and let `V`
-have compact closure inside the open set `W ⊆ ℂ`. There is a constant `C` such that every
-`u : ℂ → F` satisfies `‖u‖_{W^{k,s}(V)} ≤ C ‖u‖_{W^{k+1,q}(W)}`. -/
+/-- *The estimate for order lowering.* Let $`1 \le q \le s < \infty` with $`1/q - 1/s \le 1/2`, and
+let {lean}`V` have compact closure inside the open set $`W \subseteq \mathbb{C}`. There is a
+constant $`C` such that every $`u : \mathbb{C} \to F` satisfies
+$`\|u\|_{W^{k,s}(V)} \le C \|u\|_{W^{k+1,q}(W)}`. -/
 theorem exists_eLpNormWkp_le_mul_eLpNormWkp_succ (hq : 1 ≤ q) (hqs : q ≤ s)
     (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ 2⁻¹) (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNormWkp s V k u ≤ C * eLpNormWkp q W (k + 1) u := by
@@ -339,10 +360,11 @@ theorem exists_eLpNormWkp_le_mul_eLpNormWkp_succ (hq : 1 ≤ q) (hqs : q ≤ s)
       _ ≤ (C₀ + C₁ + 1 : ℝ≥0) * eLpNormWkp q W (k + 1 + 1) u :=
           mul_le_mul_left (ENNReal.coe_le_coe.2 le_self_add) _
 
-/-- **The estimate for the Sobolev embedding at every order.** Let `1 ≤ q ≤ s < ∞` with
-`1/q - 1/s ≤ k/2`, and let `V` have compact closure inside the open set `W ⊆ ℂ`. There is a
-constant `C` such that every `u : ℂ → F` satisfies `‖u‖_{W^{m,s}(V)} ≤ C ‖u‖_{W^{k+m,q}(W)}`.
-This is the estimate for `TauCeti.MemWkpLoc.of_le_of_inv_sub_inv_le`. -/
+/-- *The estimate for the Sobolev embedding at every order.* Let $`1 \le q \le s < \infty` with
+$`1/q - 1/s \le k/2`, and let {lean}`V` have compact closure inside the open set
+$`W \subseteq \mathbb{C}`. There is a constant $`C` such that every $`u : \mathbb{C} \to F`
+satisfies $`\|u\|_{W^{m,s}(V)} \le C \|u\|_{W^{k+m,q}(W)}`. This is the estimate for
+{name}`TauCeti.MemWkpLoc.of_le_of_inv_sub_inv_le`. -/
 theorem exists_eLpNormWkp_le_mul_eLpNormWkp_add {m : ℕ} (hq : 1 ≤ q) (hqs : q ≤ s)
     (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ k / 2) (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNormWkp s V m u ≤ C * eLpNormWkp q W (k + m) u := by
@@ -368,18 +390,20 @@ theorem exists_eLpNormWkp_le_mul_eLpNormWkp_add {m : ℕ} (hq : 1 ≤ q) (hqs : 
         push_cast
         ring
 
-/-- **The local Sobolev inequality at every order.** Let `1 ≤ q ≤ s < ∞` with
-`1/q - 1/s ≤ k/2`, and let `V` have compact closure inside the open set `W ⊆ ℂ`. There is a
-constant `C` such that every `u : ℂ → F` satisfies `‖u‖_{L^s(V)} ≤ C ‖u‖_{W^{k,q}(W)}`. This is
-the estimate for `TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le_div_two`. -/
+/-- *The local Sobolev inequality at every order.* Let $`1 \le q \le s < \infty` with
+$`1/q - 1/s \le k/2`, and let {lean}`V` have compact closure inside the open set
+$`W \subseteq \mathbb{C}`. There is a constant $`C` such that every $`u : \mathbb{C} \to F`
+satisfies $`\|u\|_{L^s(V)} \le C \|u\|_{W^{k,q}(W)}`. This is the estimate for
+{name}`TauCeti.MemWkpLoc.memLpLoc_of_inv_sub_inv_le_div_two`. -/
 theorem exists_eLpNorm_le_mul_eLpNormWkp_of_inv_sub_inv_le_div_two (hq : 1 ≤ q) (hqs : q ≤ s)
     (hgap : (q : ℝ)⁻¹ - (s : ℝ)⁻¹ ≤ k / 2) (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNorm u s (volume.restrict V) ≤ C * eLpNormWkp q W k u := by
   obtain ⟨C, hC⟩ := exists_eLpNormWkp_le_mul_eLpNormWkp_add (F := F) (m := 0) hq hqs hgap hVc hVW
   exact ⟨C, fun u => by simpa only [eLpNormWkp_zero, add_zero] using hC u⟩
 
-/-- **Order one with exponent above two from `kp > 2`.** If `1 ≤ p ≤ ∞` and `2 < k p`, every
-`u ∈ W^{k,p}_loc(Ω, F)` lies in `W^{1,r}_loc(Ω, F)` for some finite `r > 2`. -/
+/-- *Order one with exponent above two from $`kp > 2`.* If $`1 \le p \le \infty` and
+{lean}`2 < (k : ℝ≥0∞) * p`, every $`u \in W^{k,p}_{\mathrm{loc}}(\Omega, F)` lies in
+$`W^{1,r}_{\mathrm{loc}}(\Omega, F)` for some finite $`r > 2`. -/
 theorem MemWkpLoc.exists_two_lt_memWkpLoc_one_of_two_lt_mul {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hu : MemWkpLoc p Ω k u) :
     ∃ r : ℝ≥0, 2 < r ∧ MemWkpLoc r Ω 1 u := by
@@ -397,26 +421,28 @@ theorem MemWkpLoc.exists_two_lt_memWkpLoc_one_of_two_lt_mul {p : ℝ≥0∞} (hp
     exact ih (p := s) (hp.trans (by exact_mod_cast hps)) (by exact_mod_cast hks)
       (hu.of_succ_of_inv_sub_inv_le (by exact_mod_cast hp) hps (by exact_mod_cast hgap))
 
-/-- **Morrey for `kp > 2`: continuity.** If `1 ≤ p ≤ ∞` and `2 < k p`, the precise representative
-of `u ∈ W^{k,p}_loc(Ω, F)` is continuous on `Ω`. It agrees with `u` almost everywhere on `Ω`
-(`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`). -/
+/-- *Morrey for $`kp > 2`: continuity.* If $`1 \le p \le \infty` and {lean}`2 < (k : ℝ≥0∞) * p`, the
+precise representative of $`u \in W^{k,p}_{\mathrm{loc}}(\Omega, F)` is continuous on {lean}`Ω`. It
+agrees with {lean}`u` almost everywhere on {lean}`Ω`
+({name}`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`). -/
 theorem MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hu : MemWkpLoc p Ω k u) :
     ContinuousOn (preciseRepresentative volume u) Ω := by
   obtain ⟨r, hr, hu1⟩ := hu.exists_two_lt_memWkpLoc_one_of_two_lt_mul hp hkp
   exact hu1.continuousOn_preciseRepresentative (by exact_mod_cast hr)
 
-/-- **Morrey for `kp > 2`: continuous representatives.** If `1 ≤ p ≤ ∞` and `2 < k p`, every
-`u ∈ W^{k,p}_loc(Ω, F)` agrees almost everywhere on `Ω` with a function continuous on `Ω`. -/
+/-- *Morrey for $`kp > 2`: continuous representatives.* If $`1 \le p \le \infty` and
+{lean}`2 < (k : ℝ≥0∞) * p`, every $`u \in W^{k,p}_{\mathrm{loc}}(\Omega, F)` agrees almost
+everywhere on {lean}`Ω` with a function continuous on {lean}`Ω`. -/
 theorem MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hu : MemWkpLoc p Ω k u) :
     ∃ g : ℂ → F, ContinuousOn g Ω ∧ u =ᵐ[volume.restrict Ω] g :=
   ⟨_, hu.continuousOn_preciseRepresentative_of_two_lt_mul hp hkp,
     hu.memLpLoc.ae_eq_preciseRepresentative hp⟩
 
-/-- If the supercritical Sobolev difference `v - u` has essential supremum at most `δ`
-and `u` is continuous on `Ω`, then `v` has a continuous representative on `Ω` with values
-in the closed `δ`-thickening of the image of `u`. -/
+/-- If the supercritical Sobolev difference $`v - u` has essential supremum at most {lean}`δ` and
+{lean}`u` is continuous on {lean}`Ω`, then {lean}`v` has a continuous representative on {lean}`Ω`
+with values in the closed {lean}`δ`-thickening of the image of {lean}`u`. -/
 theorem MemWkpLoc.exists_continuousOn_ae_eq_of_eLpNorm_top_sub_le {p : ℝ≥0∞} {v : ℂ → F}
     (hd : MemWkpLoc p Ω k (v - u)) (hp : 1 ≤ p) (hkp : 2 < (k : ℝ≥0∞) * p)
     (hu : ContinuousOn u Ω) {δ : ℝ}
@@ -433,11 +459,12 @@ theorem MemWkpLoc.exists_continuousOn_ae_eq_of_eLpNorm_top_sub_le {p : ℝ≥0�
   filter_upwards [he] with z hz
   simpa only [Pi.sub_apply, Pi.add_apply, sub_eq_iff_eq_add] using hz
 
-/-- **Morrey for `kp > 2`: the local bound.** Let `1 ≤ p ≤ ∞` with `2 < k p`, and let `V` have
-compact closure inside the open set `W ⊆ ℂ`. There is a constant `C` such that every `u : ℂ → F`
-satisfies `‖u‖_{L^∞(V)} ≤ C ‖u‖_{W^{k,p}(W)}`. Together with
-`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul` this bounds the continuous
-representative on `V`. -/
+/-- *Morrey for $`kp > 2`: the local bound.* Let $`1 \le p \le \infty` with
+{lean}`2 < (k : ℝ≥0∞) * p`, and let {lean}`V` have compact closure inside the open set
+$`W \subseteq \mathbb{C}`. There is a constant $`C` such that every $`u : \mathbb{C} \to F`
+satisfies $`\|u\|_{L^{\infty}(V)} \le C \|u\|_{W^{k,p}(W)}`. Together with
+{name}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative_of_two_lt_mul` this bounds the
+continuous representative on {lean}`V`. -/
 theorem exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hVc : IsCompact (closure V)) (hVW : closure V ⊆ W) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNorm u ∞ (volume.restrict V) ≤ C * eLpNormWkp p W k u := by
@@ -460,17 +487,17 @@ theorem exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul {p : ℝ≥0∞} (hp 
       _ ≤ C₂ * (C₁ * eLpNormWkp p W (k + 1) u) := by gcongr; exact hC₁ u
       _ = (C₂ * C₁ : ℝ≥0) * eLpNormWkp p W (k + 1) u := by push_cast; ring
 
-/-- **Local boundedness for `kp > 2`.** If `1 ≤ p ≤ ∞` and `2 < k p`, every
-`u ∈ W^{k,p}_loc(Ω, F)` is locally essentially bounded on `Ω`. -/
+/-- *Local boundedness for $`kp > 2`.* If $`1 \le p \le \infty` and {lean}`2 < (k : ℝ≥0∞) * p`,
+every $`u \in W^{k,p}_{\mathrm{loc}}(\Omega, F)` is locally essentially bounded on {lean}`Ω`. -/
 theorem MemWkpLoc.memLpLoc_top_of_two_lt_mul {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hu : MemWkpLoc p Ω k u) : MemLpLoc ∞ Ω u :=
   (hu.continuousOn_preciseRepresentative_of_two_lt_mul hp hkp).memLpLoc.congr_ae
     (hu.memLpLoc.ae_eq_preciseRepresentative hp).symm
 
-/-- **Morrey for `kp > 2`: convergence in `W^{k,p}` is locally uniform.** Let `1 ≤ p ≤ ∞` with
-`2 < k p`. If maps `uₙ`, eventually continuous on every compact subset of `Ω`, converge in
-`W^{k,p}` on every compact subset of `Ω` to a map `u₀` continuous on `Ω`, then `uₙ → u₀` locally
-uniformly on `Ω`. -/
+/-- *Morrey for $`kp > 2`: convergence in $`W^{k,p}` is locally uniform.* Let $`1 \le p \le \infty`
+with {lean}`2 < (k : ℝ≥0∞) * p`. If maps $`u_n`, eventually continuous on every compact subset of
+{lean}`Ω`, converge in $`W^{k,p}` on every compact subset of {lean}`Ω` to a map {lean}`u₀`
+continuous on {lean}`Ω`, then $`u_n \to u_0` locally uniformly on {lean}`Ω`. -/
 theorem tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul {p : ℝ≥0∞} (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) {ι : Type*} {l : Filter ι} {u : ι → ℂ → F} {u₀ : ℂ → F}
     (huc : ∀ K ⊆ (Ω : Set ℂ), IsCompact K → ∀ᶠ n in l, ContinuousOn (u n) K)

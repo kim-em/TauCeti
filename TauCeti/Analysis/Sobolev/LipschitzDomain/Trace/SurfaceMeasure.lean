@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.SurfaceMeasure.Basic
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Sobolev traces and surface measure
 
-For `1 ≤ p < ∞`, the localized Sobolev trace in a Lipschitz boundary chart is constructed as an
-`Lᵖ` function on the tangential parameter space. Surface measure on the chart graph and
-tangential Lebesgue measure have the same null sets. Consequently, the chart trace can also be
-read almost everywhere on the frontier by evaluating it at the tangential coordinate of each
-boundary point.
+For $`1 \le p < \infty`, the localized Sobolev trace in a Lipschitz boundary chart is constructed as
+an $`L^p` function on the tangential parameter space. Surface measure on the chart graph and
+tangential Lebesgue measure have the same null sets. Consequently, the chart trace can also be read
+almost everywhere on the frontier by evaluating it at the tangential coordinate of each boundary
+point.
 
 For a Sobolev function represented by a function continuous up to the boundary, this
 surface-measure interpretation agrees almost everywhere with the classical boundary value of the
@@ -24,14 +27,14 @@ trace on the frontier.
 
 ## Main declaration
 
-* `TauCeti.W1p.lipschitzChartTrace_comp_snd_ae_of_continuousOn`: the localized chart trace of a
-  continuous Sobolev representative agrees with its classical value almost everywhere for
+* {forward}`TauCeti.W1p.lipschitzChartTrace_comp_snd_ae_of_continuousOn`: the localized chart trace
+  of a continuous Sobolev representative agrees with its classical value almost everywhere for
   normalized Euclidean Hausdorff measure on the frontier patch.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5, Theorem 1.
-* J. Nečas, *Direct Methods in the Theory of Elliptic Equations*, Chapter 2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5, Theorem 1.
+* J. Nečas, _Direct Methods in the Theory of Elliptic Equations_, Chapter 2.
 -/
 
 public section
@@ -49,11 +52,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {phi : E → ℝ} {a b : ℝ}
   {psi : WithLp 2 (ℝ × E) → ℝ} {M : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The local trace agrees with classical boundary values in surface measure.** Let
-`1 ≤ p < ∞`. If `u ∈ W^{1,p}(Ω)` agrees almost everywhere with a function `f` continuous on
-`closure Ω`, then the localized trace through a Lipschitz boundary chart, read at the tangential
-coordinate of a boundary point, equals `ψ * f` almost everywhere on the part of the frontier in
-that chart. -/
+/-- *The local trace agrees with classical boundary values in surface measure.* Let
+$`1 \le p < \infty`. If $`u \in W^{1,p}(\Omega)` agrees almost everywhere with a function {lean}`f`
+continuous on $`\operatorname{closure}(\Omega)`, then the localized trace through a Lipschitz
+boundary chart, read at the tangential coordinate of a boundary point, equals $`\psi \cdot f` almost
+everywhere on the part of the frontier in that chart. -/
 theorem W1p.lipschitzChartTrace_comp_snd_ae_of_continuousOn (hp : p ≠ (∞ : ℝ≥0∞))
     (h : (Omega : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e phi a b)
     (hpsi : ContDiff ℝ ∞ psi) (hM : 0 ≤ M)

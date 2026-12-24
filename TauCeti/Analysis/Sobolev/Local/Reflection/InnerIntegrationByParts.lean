@@ -11,28 +11,34 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Sobolev.Leibniz
 import TauCeti.MeasureTheory.Function.MemLpLoc.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts up to the real axis against compactly supported weights
 
-For an open `Ω ⊆ ℂ`, let `g'` be a weak derivative of `g` in the direction `v` on the open upper
-part `Ω ∩ {0 < im}`, with `g` and `g'` locally `L¹` up to the axis. This file proves two forms of
-integration by parts on the upper half-plane in which the test function is not required to vanish
-on the real axis.
+For an open $`\Omega \subseteq \mathbb{C}`, let $`g'` be a weak derivative of $`g` in the direction
+$`v` on the open upper part $`\Omega \cap \{0 < \operatorname{im}\}`, with $`g` and $`g'` locally
+$`L^1` up to the axis. This file proves two forms of integration by parts on the upper half-plane in
+which the test function is not required to vanish on the real axis.
 
-* `TauCeti.HasWeakLineDerivOn.setIntegral_im_pos_eq_zero`: if `g` and `g'` vanish off a compact
-  set whose part in `{0 ≤ im}` lies in `Ω`, then `∫_{0 < im} g' = 0`, provided `v` is tangent to
-  the axis, or `g` is continuous up to the axis and zero on it.
-* `TestFunction.setIntegral_im_pos_inner_fderiv_eq_neg`: for `g = w` with values in a
-  finite-dimensional inner product space and a vector-valued test function `φ ∈ 𝓓(Ω, V)`,
-  `∫_{0 < im} ⟪∂_v φ, w⟫ = -∫_{0 < im} ⟪φ, w'⟫`, under the same alternative for `⟪φ, w⟫`.
+* {forward}`TauCeti.HasWeakLineDerivOn.setIntegral_im_pos_eq_zero`: if $`g` and $`g'` vanish off a
+  compact set whose part in $`\{0 \le \operatorname{im}\}` lies in $`\Omega`, then
+  $`\int_{0 < im} g' = 0`, provided $`v` is tangent to the axis, or $`g` is continuous up to the
+  axis and zero on it.
+* {forward}`TestFunction.setIntegral_im_pos_inner_fderiv_eq_neg`: for $`g = w` with values in a
+  finite-dimensional inner product space and a vector-valued test function
+  $`\varphi \in \mathcal{D}(\Omega, V)`,
+  $`\int_{0 < \operatorname{im}} \langle \partial_v \varphi, w \rangle = -\int_{0 < \operatorname{im}} \langle \varphi, w' \rangle`,
+  under the same alternative for $`\langle \varphi, w \rangle`.
 
-Both test the scalar identities `TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` and
-`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_continuousOn` against a cutoff
-equal to `1` near the support. Local integrability up to the axis gives integrability against
-test functions on the upper half-plane through
-`TauCeti.MemLpLoc.locallyIntegrableOn_restrict_setOf_im_nonneg`; the resulting statements are
-`TestFunction.integrableOn_im_pos_inner_of_memLpLoc` and its derivative form.
+Both test the scalar identities {name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg`
+and {name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_continuousOn` against a
+cutoff equal to $`1` near the support. Local integrability up to the axis gives integrability
+against test functions on the upper half-plane through
+{forward}`TauCeti.MemLpLoc.locallyIntegrableOn_restrict_setOf_im_nonneg`; the resulting statements
+are {forward}`TestFunction.integrableOn_im_pos_inner_of_memLpLoc` and its derivative form.
 -/
 
 public section
@@ -45,20 +51,21 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Ω : Opens ℂ}
 
 omit [NormedSpace ℝ F] in
-/-- A function locally `L¹` up to the axis on `Ω ∩ {0 ≤ im}` is locally integrable on `Ω` for
-Lebesgue measure restricted to the closed upper half-plane, so its pairings with test functions on
-`Ω` are integrable on `{0 ≤ im}`. -/
+/-- A function locally $`L^1` up to the axis on $`\Omega \cap \{0 \le \operatorname{im}\}` is
+locally integrable on {lean}`Ω` for Lebesgue measure restricted to the closed upper half-plane, so
+its pairings with test functions on {lean}`Ω` are integrable on $`\{0 \le \operatorname{im}\}`. -/
 theorem MemLpLoc.locallyIntegrableOn_restrict_setOf_im_nonneg {w : ℂ → F}
     (hw : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) w) :
     LocallyIntegrableOn w Ω (volume.restrict {z : ℂ | 0 ≤ z.im}) :=
   (hw.locallyIntegrableOn le_rfl (Ω.isOpen.isLocallyClosed_inter_setOfPred_le_im 0))
     |>.restrict_of_inter Ω.isOpen (isClosed_le continuous_const continuous_im)
 
-/-- **The integral of a compactly supported weak derivative up to the axis vanishes.** Let `g'` be
-a weak derivative of `g` in the direction `v` on the upper part of `Ω`, with `g`, `g'` locally
-`L¹` up to the axis and vanishing off a compact set `K` whose part in the closed upper half-plane
-lies in `Ω`. If `v` is tangent to the axis, or `g` is continuous up to the axis and zero on
-`ℝ ∩ Ω`, then `∫_{0 < im} g' = 0`. -/
+/-- *The integral of a compactly supported weak derivative up to the axis vanishes.* Let {lean}`g'`
+be a weak derivative of {lean}`g` in the direction {lean}`v` on the upper part of {lean}`Ω`, with
+{lean}`g`, {lean}`g'` locally $`L^1` up to the axis and vanishing off a compact set {lean}`K` whose
+part in the closed upper half-plane lies in {lean}`Ω`. If {lean}`v` is tangent to the axis, or
+{lean}`g` is continuous up to the axis and zero on $`\mathbb{R} \cap \Omega`, then
+$`\int_{0 < im} g' = 0`. -/
 theorem HasWeakLineDerivOn.setIntegral_im_pos_eq_zero {g g' : ℂ → F} {v : ℂ}
     (hg : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g g' v)
     (hg1 : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
@@ -97,7 +104,7 @@ open TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Ω : Opens ℂ}
 
-/-- The pairing of a test function with a field locally `L¹` up to the axis is integrable on the
+/-- The pairing of a test function with a field locally $`L^1` up to the axis is integrable on the
 upper half-plane. -/
 theorem integrableOn_im_pos_inner_of_memLpLoc (φ : 𝓓(Ω, V)) {w : ℂ → V}
     (hw : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) w) :
@@ -105,7 +112,7 @@ theorem integrableOn_im_pos_inner_of_memLpLoc (φ : 𝓓(Ω, V)) {w : ℂ → V}
   IntegrableOn.mono_set (φ.integrable_inner hw.locallyIntegrableOn_restrict_setOf_im_nonneg)
     (ofPred_subset_ofPred.2 fun _ h => h.le)
 
-/-- The pairing of a directional derivative of a test function with a field locally `L¹` up to
+/-- The pairing of a directional derivative of a test function with a field locally $`L^1` up to
 the axis is integrable on the upper half-plane. -/
 theorem integrableOn_im_pos_inner_fderiv_of_memLpLoc (φ : 𝓓(Ω, V)) {w : ℂ → V}
     (hw : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) w) (v : ℂ) :
@@ -116,11 +123,14 @@ theorem integrableOn_im_pos_inner_fderiv_of_memLpLoc (φ : 𝓓(Ω, V)) {w : ℂ
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Integration by parts on the upper half-plane against a vector-valued test function.** Let
-`w'` be a weak derivative of `w` in the direction `v` on the upper part of `Ω`, with `w` and `w'`
-locally `L¹` up to the axis, and let `φ ∈ 𝓓(Ω, V)`. If `v` is tangent to the axis, or if `w` is
-continuous up to the axis with `⟪φ(s), w(s)⟫ = 0` on `ℝ ∩ Ω`, then
-`∫_{0 < im} ⟪∂_v φ, w⟫ = -∫_{0 < im} ⟪φ, w'⟫`: the boundary term `∫_ℝ ⟪φ, w⟫ v.im` vanishes. -/
+/-- *Integration by parts on the upper half-plane against a vector-valued test function.* Let
+{lean}`w'` be a weak derivative of {lean}`w` in the direction {lean}`v` on the upper part of
+{lean}`Ω`, with {lean}`w` and {lean}`w'` locally $`L^1` up to the axis, and let
+$`\varphi \in \mathcal{D}(\Omega, V)`. If {lean}`v` is tangent to the axis, or if {lean}`w` is
+continuous up to the axis with $`\langle \varphi(s), w(s) \rangle = 0` on $`\mathbb{R} \cap \Omega`,
+then
+$`\int_{0 < \operatorname{im}} \langle \partial_v \varphi, w \rangle = -\int_{0 < \operatorname{im}} \langle \varphi, w' \rangle`:
+the boundary term $`\int_{\mathbb{R}} \langle \varphi, w \rangle \operatorname{im}(v)` vanishes. -/
 theorem setIntegral_im_pos_inner_fderiv_eq_neg (φ : 𝓓(Ω, V)) {w w' : ℂ → V} {v : ℂ}
     (hw : HasWeakLineDerivOn volume Ω.upperHalf w w' v)
     (hw1 : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) w)

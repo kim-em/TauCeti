@@ -13,81 +13,92 @@ import TauCeti.Analysis.Sobolev.JetOperator.Compact
 import TauCeti.Analysis.Normed.Operator.Compact.Interpolation
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm operators on the cylinder with invertible models at the ends
 
-Let `1 ≤ p < ∞` and let `D ξ = M (ξ, ∂s ξ, ∂t ξ)` be a first-order operator on the cylinder
-`ℝ × S¹` with an essentially bounded coefficient field `M`, realized from the Sobolev space
-`W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.W1p V p`) to `Lᵖ(ℝ × S¹, W)` by
-`TauCeti.jetOperator p stripMeasure`. This file proves that `D` is Fredholm as soon as it is
-asymptotic, as `s → -∞` and as `s → +∞`, to operators `Dneg` and `Dpos` with the same principal
-part which are invertible from `W^{1,p}` onto `Lᵖ`
-(`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`).
-The invertibility of `Dneg` and `Dpos` is a hypothesis. The result is designed to apply to the
-linearized Floer operator `∂s + J₀ ∂t + S(s, t)` along a Floer trajectory, written in a unitary
-frame as a `jetOperator`, with models the stationary cylinder operators `∂s + J₀ (∂t - S±(t))` at
-the two asymptotic orbits, once their invertibility is supplied; for `p = 2` this is done in
-`TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix`. For `p > 2`, where elements of `W^{1,p}`
-are continuous (`TauCeti.CylinderSobolev.continuousValue`), it is the Fredholm setting in which the
-nonlinear Floer section is analysed.
+Let $`1 \le p < \infty` and let $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` be a first-order
+operator on the cylinder $`\mathbb{R} \times S^1` with an essentially bounded coefficient field
+$`M`, realized from the Sobolev space $`W^{1,p}(\mathbb{R} \times S^1, V)`
+({name}`TauCeti.CylinderSobolev.W1p` applied to $`V` and $`p`)
+to $`L^p(\mathbb{R} \times S^1, W)` by
+{name}`TauCeti.jetOperator` applied to $`p` and {name}`TauCeti.StripSobolev.stripMeasure`. This file
+proves that $`D` is Fredholm as soon as it is asymptotic, as $`s \to -\infty` and as
+$`s \to +\infty`, to operators $`D_{\mathrm{neg}}` and $`D_{\mathrm{pos}}` with the same principal
+part which are invertible from $`W^{1,p}` onto $`L^p`
+({forward}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`). The
+invertibility of $`D_{\mathrm{neg}}` and $`D_{\mathrm{pos}}` is a hypothesis. The result is designed
+to apply to the linearized Floer operator $`\partial s + J_0 \partial t + S(s, t)` along a Floer
+trajectory, written in a unitary frame as a {name}`TauCeti.jetOperator`, with models the stationary
+cylinder operators $`\partial s + J_0 (\partial t - S\pm(t))` at the two asymptotic orbits, once
+their invertibility is supplied; for $`p = 2` this is done in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Sobolev.Parametrix`. For $`p > 2`, where
+elements of $`W^{1,p}` are continuous
+({name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.continuousValue`),
+it is the Fredholm setting in which the nonlinear Floer section is analysed.
 
 The proof constructs a two-sided parametrix modulo compact operators, so that Atkinson's theorem
-(`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`) applies. It uses no
+({name}`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`) applies. It uses no
 regularity theory for weak solutions of the adjoint equation.
 
-* **Cutoffs in `s`.** Multiplication by a `C²` function `β(s)` with `β` and `β'` bounded acts on
-  jets through the coefficient field `TauCeti.StripSobolev.cutoffCoeff`,
-  `(ξ, ξ_s, ξ_t) ↦ (β ξ, β ξ_s + β' ξ, β ξ_t)`, and preserves `W^{1,p}` for every exponent
-  `p ≥ 1`, since the test sections of the cylinder are invariant under these multiplications
-  (`TauCeti.CylinderSobolev.smul_fst_mem_testSection`); the operator is
-  `TauCeti.StripSobolev.cutoffL`.
-* **Compact zeroth-order operators.** A coefficient field that acts on the value of a jet only and
-  tends to zero as `|s| → ∞` gives a compact operator from `W^{1,p}` to `Lᵖ`
-  (`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`): over
-  each compact piece `[-R, R] × S¹` this is Rellich's theorem
-  (`TauCeti.CylinderSobolev.isCompactOperator_restrictValue_comp_subtypeL`), the remainder is small
-  in operator norm, and compact operators form a closed set
-  (`TauCeti.isCompactOperator_jetOperator_comp_subtypeL_of_indicator`).
-* **The parametrix.** Choose smooth cutoffs `γneg + γpos = 1` in `s`, with `γneg` vanishing for
-  `s ≥ 1` and `γpos` for `s ≤ 0`, and cutoffs `βneg`, `βpos` equal to one on the supports of
-  `γneg`, `γpos`. For `Q = βneg Dneg⁻¹ γneg + βpos Dpos⁻¹ γpos`, the remainders `D Q - 1` and
-  `Q D - 1` are sums of zeroth-order operators composed with bounded ones. Each zeroth-order
-  operator is the error of commuting `D` with a cutoff `β`: since `D` and a model `D'` with
-  coefficient field `M'` have equal principal parts,
-  `D (β ξ) = β D' ξ + β (M - M') (ξ, 0, 0) + β' M' (0, ξ, 0)`. Its coefficient tends to zero as
-  `|s| → ∞`, because `M - Mneg` does at `-∞`, `M - Mpos` does at `+∞`, `β'` vanishes far out, and
-  each cutoff vanishes at the end opposite to its model. So both remainders are compact.
-* **Small first-order errors.** The parametrix depends only on the models. If the operator differs
-  from one with the principal part of the models by a first-order operator `N` of norm less than
-  `1 / ‖Q‖`, then `Q D - 1` and `D Q - 1` are compact up to operators of norm less than one, which
-  still gives the Fredholm property
-  (`ContinuousLinearMap.IsFredholm.of_comp_eq_one_add_add`).
+* *Cutoffs in $`s`.* Multiplication by a $`C^2` function $`\beta(s)` with $`\beta` and $`\beta'`
+  bounded acts on jets through the coefficient field {name}`TauCeti.StripSobolev.cutoffCoeff`,
+  $`(\xi, \xi_s, \xi_t) \mapsto (\beta \xi, \beta \xi_s + \beta' \xi, \beta \xi_t)`, and preserves
+  $`W^{1,p}` for every exponent $`p \ge 1`, since the test sections of the cylinder are invariant
+  under these multiplications ({name}`TauCeti.CylinderSobolev.smul_fst_mem_testSection`); the
+  operator is {name}`TauCeti.StripSobolev.cutoffL`.
+* *Compact zeroth-order operators.* A coefficient field that acts on the value of a jet only and
+  tends to zero as $`|s| \to \infty` gives a compact operator from $`W^{1,p}` to $`L^p`
+  ({forward}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`):
+  over each compact piece $`[-R, R] \times S^1` this is Rellich's theorem
+  ({name}`TauCeti.CylinderSobolev.isCompactOperator_restrictValue_comp_subtypeL`), the remainder is
+  small in operator norm, and compact operators form a closed set
+  ({name}`TauCeti.isCompactOperator_jetOperator_comp_subtypeL_of_indicator`).
+* *The parametrix.* Choose smooth cutoffs $`\gamma_{\mathrm{neg}} + \gamma_{\mathrm{pos}} = 1` in
+  $`s`, with $`\gamma_{\mathrm{neg}}` vanishing for $`s \ge 1` and $`\gamma_{\mathrm{pos}}` for
+  $`s \le 0`, and cutoffs $`\beta_{\mathrm{neg}}`, $`\beta_{\mathrm{pos}}` equal to one on the
+  supports of $`\gamma_{\mathrm{neg}}`, $`\gamma_{\mathrm{pos}}`. For
+  $`Q = \beta_{\mathrm{neg}} D_{\mathrm{neg}}^{-1} \gamma_{\mathrm{neg}} + \beta_{\mathrm{pos}} D_{\mathrm{pos}}^{-1} \gamma_{\mathrm{pos}}`,
+  the remainders $`D Q - 1` and $`Q D - 1` are sums of zeroth-order operators composed with bounded
+  ones. Each zeroth-order operator is the error of commuting $`D` with a cutoff $`\beta`: since $`D`
+  and a model $`D'` with coefficient field $`M'` have equal principal parts,
+  $`D(\beta \xi) = \beta D'(\xi) + \beta (M - M')(\xi, 0, 0) + \beta' M'(0, \xi, 0)`. Its
+  coefficient tends to zero as $`|s| \to \infty`, because $`M - M_{\mathrm{neg}}` does at
+  $`-\infty`, $`M - M_{\mathrm{pos}}` does at $`+\infty`, $`\beta'` vanishes far out, and each
+  cutoff vanishes at the end opposite to its model. So both remainders are compact.
+* *Small first-order errors.* The parametrix depends only on the models. If the operator differs
+  from one with the principal part of the models by a first-order operator $`N` of norm less than
+  $`1 / \|Q\|`, then $`Q D - 1` and $`D Q - 1` are compact up to operators of norm less than one,
+  which still gives the Fredholm property
+  ({name}`ContinuousLinearMap.IsFredholm.of_comp_eq_one_add_add`).
 
 ## Main results
 
-* `TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`: a first-order
-  operator on the cylinder with the principal part of, and asymptotic to, invertible models at
-  both ends is Fredholm on `W^{1,p}`.
-* `TauCeti.CylinderSobolev.exists_pos_forall_isFredholm_jetOperator_comp_subtypeL`: the same up to
-  a first-order error below a bound that depends only on the models, which may change the
+* {forward}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`: a
+  first-order operator on the cylinder with the principal part of, and asymptotic to, invertible
+  models at both ends is Fredholm on $`W^{1,p}`.
+* {forward}`TauCeti.CylinderSobolev.exists_pos_forall_isFredholm_jetOperator_comp_subtypeL`: the
+  same up to a first-order error below a bound that depends only on the models, which may change the
   principal part everywhere by a small amount.
-* `TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`:
-  zeroth-order operators with coefficients vanishing at infinity are compact on `W^{1,p}`.
-* `TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero_of_le_or_le`:
-  zeroth-order operators with coefficients supported in a band `T₀ < s < T₁` are compact on
-  `W^{1,p}`.
-* `TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_tendsto_zero`: such a zeroth-order
+* {forward}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`:
+  zeroth-order operators with coefficients vanishing at infinity are compact on $`W^{1,p}`.
+* {forward}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero_of_le_or_le`:
+  zeroth-order operators with coefficients supported in a band $`T_0 < s < T_1` are compact on
+  $`W^{1,p}`.
+* {forward}`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_tendsto_zero`: such a zeroth-order
   perturbation vanishing at infinity preserves the Fredholm property and the index.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of `∂s + J₀ ∂t + S(s, t)` on the
-  cylinder.
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc. 27
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of $`\partial s + J_0 \partial t + S(s, t)`
+  on the cylinder.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. 27
   (1995), 1–33.
-* F. V. Atkinson, *The normal solubility of linear equations in normed spaces*, Mat. Sbornik
+* F. V. Atkinson, _The normal solubility of linear equations in normed spaces_, Mat. Sbornik
   N.S. 28 (70) (1951), 3–14.
 -/
 
@@ -109,9 +120,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 section Operator
 
-/-- A coefficient field acting on values only and vanishing for `|s| > R` gives a compact
-operator on `W1p V p`: it is controlled by the value on the compact piece `[-R, R] × S¹`, which is
-compact by Rellich's theorem. -/
+/-- A coefficient field acting on values only and vanishing for $`|s| > R` gives a compact operator
+on {lean}`W1p V p`: it is controlled by the value on the compact piece $`[-R, R] \times S^1`, which
+is compact by Rellich's theorem. -/
 private theorem isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero [FiniteDimensional ℝ V]
     [CompleteSpace W] (hp : p ≠ ∞)
     {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ stripMeasure)
@@ -131,11 +142,13 @@ private theorem isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero [FiniteDi
   exact norm_jetOperator_apply_le_mul_eLpNorm_restrict hG hval
     (measurableSet_Icc.prod measurableSet_Icc) hout lpNorm_nonneg (ae_le_lpNorm_exponent_top hG) _
 
-/-- **Zeroth-order operators with coefficients vanishing at infinity are compact on `W^{1,p}`.**
-Let `1 ≤ p < ∞`. If the coefficient field `G` acts on values only, `G z (0, a, b) = 0`, and tends
-to zero as `|s| → ∞`, in the sense that for every `ε > 0` there is `R` with `‖G z‖ ≤ ε` for
-`|s| > R`, then the operator `ξ ↦ (z ↦ G z (ξ z))`, that is
-`(jetOperator p stripMeasure G).comp (W1p V p).subtypeL`, is compact from `W1p V p` to `Lᵖ`. -/
+/-- *Zeroth-order operators with coefficients vanishing at infinity are compact on $`W^{1,p}`.* Let
+$`1 \le p < \infty`. If the coefficient field {lean}`G` acts on values only,
+{lean}`∀ (z : ℝ × ℝ) (a b : V), G z (0, a, b) = 0`, and tends to zero as $`|s| \to \infty`, in the
+sense that for every $`\varepsilon > 0` there is $`R` with $`\|G z\| \le \varepsilon` for
+$`|s| > R`, then the operator {lean}`fun (ξ : ℝ × ℝ → V × V × V) ↦ fun (z : ℝ × ℝ) ↦ G z (ξ z)`,
+that is {lean}`(jetOperator p stripMeasure G).comp (W1p V p).subtypeL`, is compact from
+{lean}`W1p V p` to $`L^p`. -/
 theorem isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero [FiniteDimensional ℝ V]
     [CompleteSpace W] (hp : p ≠ ∞) {G : ℝ × ℝ → V × V × V →L[ℝ] W} (hG : MemLp G ∞ stripMeasure)
     (hval : ∀ᵐ z ∂stripMeasure, ∀ a b : V, G z (0, a, b) = 0)
@@ -154,10 +167,12 @@ theorem isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero [FiniteDimen
     by_cases h : z ∈ s <;> simp [h, hz]
   · filter_upwards [hR] with z hz hzs using hz (not_le.1 hzs)
 
-/-- **Zeroth-order operators with coefficients supported in a band are compact on `W^{1,p}`.** Let
-`1 ≤ p < ∞`. If the coefficient field `G` acts on values only, `G z (0, a, b) = 0`, and vanishes
-for `s ≤ T₀` and for `s ≥ T₁`, then the operator `ξ ↦ (z ↦ G z (ξ z))`, that is
-`(jetOperator p stripMeasure G).comp (W1p V p).subtypeL`, is compact from `W1p V p` to `Lᵖ`. -/
+/-- *Zeroth-order operators with coefficients supported in a band are compact on $`W^{1,p}`.* Let
+$`1 \le p < \infty`. If the coefficient field {lean}`G` acts on values only,
+{lean}`∀ (z : ℝ × ℝ) (a b : V), G z (0, a, b) = 0`, and vanishes for $`s \le T_0` and for
+$`s \ge T_1`, then the operator {lean}`fun (ξ : ℝ × ℝ → V × V × V) ↦ fun (z : ℝ × ℝ) ↦ G z (ξ z)`,
+that is {lean}`(jetOperator p stripMeasure G).comp (W1p V p).subtypeL`, is compact from
+{lean}`W1p V p` to $`L^p`. -/
 theorem isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero_of_le_or_le
     [FiniteDimensional ℝ V] [CompleteSpace W] (hp : p ≠ ∞) {G : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ stripMeasure)
@@ -171,12 +186,13 @@ theorem isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero_of_le_or_le
   · exact Or.inr ((le_abs_self T₁).trans ((le_max_right _ _).trans h.le))
   · exact Or.inl (by linarith [neg_abs_le T₀, le_max_left |T₀| |T₁|])
 
-/-- **Zeroth-order perturbations vanishing at infinity preserve the Fredholm index.** Let
-`1 ≤ p < ∞`, and let `M` and `M'` be essentially bounded coefficient fields that agree on the
-derivatives, `M z (0, a, b) = M' z (0, a, b)`, and whose difference tends to zero as `|s| → ∞`.
-If the operator of `M` is Fredholm from `W1p V p` to `Lᵖ`, then so is the operator of `M'`, with
-the same index: the difference of the two operators is compact
-(`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`). -/
+/-- *Zeroth-order perturbations vanishing at infinity preserve the Fredholm index.* Let
+$`1 \le p < \infty`, and let {lean}`M` and {lean}`M'` be essentially bounded coefficient fields that
+agree on the derivatives, {lean}`∀ (z : ℝ × ℝ) (a b : V), M z (0, a, b) = M' z (0, a, b)`, and whose
+difference tends to zero as $`|s| \to \infty`. If the operator of {lean}`M` is Fredholm from
+{lean}`W1p V p` to $`L^p`, then so is the operator of {lean}`M'`, with the same index: the
+difference of the two operators is compact
+({name}`TauCeti.CylinderSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_tendsto_zero`). -/
 theorem isFredholm_and_index_eq_of_tendsto_zero [FiniteDimensional ℝ V] [CompleteSpace W]
     (hp : p ≠ ∞) {M M' : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ stripMeasure)
     (hM' : MemLp M' ∞ stripMeasure)
@@ -201,13 +217,14 @@ end Operator
 
 section Parametrix
 
-/-- The projection `(a, b, c) ↦ (a, 0, 0)` onto the value slot of a jet. -/
+/-- The projection $`(a, b, c) \mapsto (a, 0, 0)` onto the value slot of a jet. -/
 private def valueProj : V × V × V →L[ℝ] V × V × V :=
   (ContinuousLinearMap.inl ℝ V (V × V)).comp (ContinuousLinearMap.fst ℝ V (V × V))
 
 variable (V) in
-/-- The zeroth-order error `v ↦ a (L - L') (v₁, 0, 0) + b L' (0, v₁, 0)` produced by commuting a
-cutoff with an operator `L` whose principal part agrees with that of `L'`. -/
+/-- The zeroth-order error $`v \mapsto a (L - L') (v_1, 0, 0) + b L' (0, v_1, 0)` produced by
+commuting a cutoff with an operator {lean}`L` whose principal part agrees with that of {lean}`L'`.
+-/
 private def errCoeff (a b : ℝ) (L L' : V × V × V →L[ℝ] W) : V × V × V →L[ℝ] W :=
   (a • (L - L') + b • L'.comp (sSlot V)).comp valueProj
 
@@ -238,8 +255,8 @@ private theorem continuous_errCoeff :
   unfold errCoeff
   fun_prop
 
-/-- The error coefficient field of a cutoff `χ(s)` with coefficient `b(s)` is essentially bounded
-when `χ` and `b` are bounded and continuous. -/
+/-- The error coefficient field of a cutoff $`\chi(s)` with coefficient $`b(s)` is essentially
+bounded when {lean}`χ` and {lean}`b` are bounded and continuous. -/
 private theorem memLp_errCoeff {χ b : ℝ → ℝ} (hχ : Continuous χ) (hb : Continuous b) {B : ℝ}
     (hχB : ∀ s, |χ s| ≤ B) (hbB : ∀ s, |b s| ≤ B) {M M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ stripMeasure) (hM' : MemLp M' ∞ stripMeasure) :
@@ -255,7 +272,7 @@ private theorem memLp_errCoeff {χ b : ℝ → ℝ} (hχ : Continuous χ) (hb : 
   · exact mul_le_mul (hχB _) ((norm_sub_le _ _).trans (add_le_add h h')) (norm_nonneg _) hB
   · exact mul_le_mul (hbB _) h' (norm_nonneg _) hB
 
-/-- If `L` and `L'` agree on `(0, a, b)`, they differ only through the value. -/
+/-- If {lean}`L` and {lean}`L'` agree on $`(0, a, b)`, they differ only through the value. -/
 private theorem apply_eq_add_sub_apply {L L' : V × V × V →L[ℝ] W}
     (h : ∀ a b : V, L (0, a, b) = L' (0, a, b)) (v : V × V × V) :
     L v = L' v + (L (v.1, 0, 0) - L' (v.1, 0, 0)) := by
@@ -265,16 +282,16 @@ private theorem apply_eq_add_sub_apply {L L' : V × V × V →L[ℝ] W}
   rw [e₁, e₂, h]
   abel
 
-/-- **Commuting an operator past a cutoff.** If `L` and `L'` agree on `(0, a, b)`, then
-`L (β ξ) = β L' ξ + errCoeff`. -/
+/-- *Commuting an operator past a cutoff.* If {lean}`L` and {lean}`L'` agree on $`(0, a, b)`, then
+$`L(\beta \xi) = \beta L'(\xi) + \operatorname{errCoeff}`. -/
 private theorem apply_cutoffCoeff {L L' : V × V × V →L[ℝ] W}
     (h : ∀ a b : V, L (0, a, b) = L' (0, a, b)) (β : ℝ → ℝ) (z : ℝ × ℝ) (v : V × V × V) :
     L (cutoffCoeff V β z v) = β z.1 • L' v + errCoeff V (β z.1) (deriv β z.1) L L' v := by
   rw [L.apply_cutoffCoeff, apply_eq_add_sub_apply h v, h, errCoeff_apply, smul_add]
   abel
 
-/-- **Commuting a cutoff past an operator.** If `L` and `L'` agree on `(0, a, b)`, then
-`γ L ξ = L' (γ ξ) + errCoeff`. -/
+/-- *Commuting a cutoff past an operator.* If {lean}`L` and {lean}`L'` agree on $`(0, a, b)`, then
+$`\gamma L(\xi) = L'(\gamma \xi) + \operatorname{errCoeff}`. -/
 private theorem smul_apply_eq {L L' : V × V × V →L[ℝ] W}
     (h : ∀ a b : V, L (0, a, b) = L' (0, a, b)) (γ : ℝ → ℝ) (z : ℝ × ℝ) (v : V × V × V) :
     γ z.1 • L v = L' (cutoffCoeff V γ z v) + errCoeff V (γ z.1) (-deriv γ z.1) L L' v := by
@@ -282,7 +299,7 @@ private theorem smul_apply_eq {L L' : V × V × V →L[ℝ] W}
     errCoeff_apply, sub_self, smul_zero, zero_add, smul_add, neg_smul]
   abel
 
-/-- Multiplication by a bounded continuous function `γ(s)`, as an operator on `Lᵖ`. -/
+/-- Multiplication by a bounded continuous function $`\gamma(s)`, as an operator on $`L^p`. -/
 private def mulL {γ : ℝ → ℝ} (hγ : Continuous γ) {B : ℝ} (hγB : ∀ s, |γ s| ≤ B) :
     Lp W p stripMeasure →L[ℝ] Lp W p stripMeasure :=
   Lp.multiplicationOperator
@@ -299,7 +316,8 @@ private theorem mulL_ae {γ : ℝ → ℝ} (hγ : Continuous γ) {B : ℝ} (hγB
 
 variable {M M' : ℝ × ℝ → V × V × V →L[ℝ] W} {β γ : ℝ → ℝ} {B : ℝ}
 
-/-- `D (β ξ) = β D' ξ + errCoeff ξ` on `W1p V p`, for `D` and `D'` with equal principal parts. -/
+/-- $`D(\beta(\xi)) = \beta(D', \xi) + \operatorname{errCoeff}(\xi)` on {lean}`W1p V p`, for $`D`
+and $`D'` with equal principal parts. -/
 private theorem jetOperator_cutoffL_ae (hM : MemLp M ∞ stripMeasure)
     (hM' : MemLp M' ∞ stripMeasure)
     (hp : ∀ᵐ z ∂stripMeasure, ∀ a b : V, M z (0, a, b) = M' z (0, a, b))
@@ -318,7 +336,8 @@ private theorem jetOperator_cutoffL_ae (hM : MemLp M ∞ stripMeasure)
     coeFn_jetOperator hE (y : Lp (V × V × V) p stripMeasure), hp] with z h₁ h₂ h₃ h₄ h₅
   rw [h₁, coe_cutoffL, h₂, h₃, h₄, apply_cutoffCoeff h₅]
 
-/-- `γ D ξ = D' (γ ξ) + errCoeff ξ` on `W1p V p`, for `D` and `D'` with equal principal parts. -/
+/-- $`\gamma(D, \xi) = D'(\gamma(\xi)) + \operatorname{errCoeff}(\xi)` on {lean}`W1p V p`, for $`D`
+and $`D'` with equal principal parts. -/
 private theorem smul_jetOperator_ae (hM : MemLp M ∞ stripMeasure)
     (hM' : MemLp M' ∞ stripMeasure)
     (hp : ∀ᵐ z ∂stripMeasure, ∀ a b : V, M z (0, a, b) = M' z (0, a, b))
@@ -341,9 +360,10 @@ private theorem smul_jetOperator_ae (hM : MemLp M ∞ stripMeasure)
 
 variable {Mneg Mpos : ℝ × ℝ → V × V × V →L[ℝ] W} {βneg βpos γneg γpos : ℝ → ℝ}
 
-/-- **The right parametrix identity.** With `Q = βneg Qneg γneg + βpos Qpos γpos` built from
-right inverses `Qneg`, `Qpos` of the models, `D Q - 1` is the sum of the zeroth-order errors of
-commuting `D` past the cutoffs `βneg`, `βpos`. -/
+/-- *The right parametrix identity.* With
+$`Q = \beta_{\mathrm{neg}} Q_{\mathrm{neg}} \gamma_{\mathrm{neg}} + \beta_{\mathrm{pos}} Q_{\mathrm{pos}} \gamma_{\mathrm{pos}}`
+built from right inverses {lean}`Qneg`, {lean}`Qpos` of the models, $`D Q - 1` is the sum of the
+zeroth-order errors of commuting $`D` past the cutoffs {lean}`βneg`, {lean}`βpos`. -/
 private theorem comp_parametrix_sub_one (hM : MemLp M ∞ stripMeasure)
     (hMneg : MemLp Mneg ∞ stripMeasure) (hMpos : MemLp Mpos ∞ stripMeasure)
     (hpneg : ∀ᵐ z ∂stripMeasure, ∀ a b : V, M z (0, a, b) = Mneg z (0, a, b))
@@ -394,7 +414,8 @@ private theorem comp_parametrix_sub_one (hM : MemLp M ∞ stripMeasure)
   calc _ = (γneg z.1 • η z + γpos z.1 • η z) - η z + (E z + E' z) := by abel
     _ = _ := by rw [hη, sub_self, zero_add]
 
-/-- Composing two cutoff operators on `W1p V p` with `β γ = γ` gives the second one. -/
+/-- Composing two cutoff operators on {lean}`W1p V p` with $`\beta \gamma = \gamma` gives the second
+one. -/
 private theorem cutoffL_cutoffL (hβ : ContDiff ℝ 2 β) (hβB : ∀ s, |β s| ≤ B)
     (hβ'B : ∀ s, |deriv β s| ≤ B) (hγ : ContDiff ℝ 2 γ) (hγB : ∀ s, |γ s| ≤ B)
     (hγ'B : ∀ s, |deriv γ s| ≤ B) (h : β * γ = γ) (x : W1p V p) :
@@ -409,7 +430,7 @@ private theorem cutoffL_cutoffL (hβ : ContDiff ℝ 2 β) (hβB : ∀ s, |β s| 
   rw [h₁, h₂, ← ContinuousLinearMap.comp_apply, cutoffCoeff_comp_cutoffCoeff
     (hβ.differentiable (by norm_num) _) (hγ.differentiable (by norm_num) _), h]
 
-/-- `γ D x = D' (γ x) + errCoeff x` as elements of `Lᵖ`. -/
+/-- $`\gamma(D, x) = D'(\gamma(x)) + \operatorname{errCoeff}(x)` as elements of $`L^p`. -/
 private theorem mulL_jetOperator (hM : MemLp M ∞ stripMeasure) (hM' : MemLp M' ∞ stripMeasure)
     (hp : ∀ᵐ z ∂stripMeasure, ∀ a b : V, M z (0, a, b) = M' z (0, a, b))
     (hγ : ContDiff ℝ 2 γ) (hγB : ∀ s, |γ s| ≤ B) (hγ'B : ∀ s, |deriv γ s| ≤ B) (x : W1p V p) :
@@ -426,9 +447,11 @@ private theorem mulL_jetOperator (hM : MemLp M ∞ stripMeasure) (hM' : MemLp M'
         (x : Lp (V × V × V) p stripMeasure))] with z h₁ h₂ h₃
   rw [h₁, h₂, h₃, Pi.add_apply]
 
-/-- **The left parametrix identity.** With `Q = βneg Qneg γneg + βpos Qpos γpos` built from left
-inverses `Qneg`, `Qpos` of the models, `Q D - 1` is the image under `βneg Qneg` and `βpos Qpos` of
-the zeroth-order errors of commuting the cutoffs `γneg`, `γpos` past `D`. -/
+/-- *The left parametrix identity.* With
+$`Q = \beta_{\mathrm{neg}} Q_{\mathrm{neg}} \gamma_{\mathrm{neg}} + \beta_{\mathrm{pos}} Q_{\mathrm{pos}} \gamma_{\mathrm{pos}}`
+built from left inverses {lean}`Qneg`, {lean}`Qpos` of the models, $`Q D - 1` is the image under
+$`\beta_{\mathrm{neg}} Q_{\mathrm{neg}}` and $`\beta_{\mathrm{pos}} Q_{\mathrm{pos}}` of the
+zeroth-order errors of commuting the cutoffs {lean}`γneg`, {lean}`γpos` past $`D`. -/
 private theorem parametrix_comp_sub_one (hM : MemLp M ∞ stripMeasure)
     (hMneg : MemLp Mneg ∞ stripMeasure) (hMpos : MemLp Mpos ∞ stripMeasure)
     (hpneg : ∀ᵐ z ∂stripMeasure, ∀ a b : V, M z (0, a, b) = Mneg z (0, a, b))
@@ -472,9 +495,9 @@ private theorem parametrix_comp_sub_one (hM : MemLp M ∞ stripMeasure)
               (x : Lp (V × V × V) p stripMeasure)))) := by abel
     _ = _ := by rw [hx, sub_self, zero_add]
 
-/-- An error coefficient field whose cutoff `χ` is bounded by one, whose second coefficient `b`
-vanishes for `|s| > 2`, and for which `χ = 0` or `‖M - M'‖ ≤ ε` far out, tends to zero as
-`|s| → ∞`. -/
+/-- An error coefficient field whose cutoff {lean}`χ` is bounded by one, whose second coefficient
+{lean}`b` vanishes for $`|s| > 2`, and for which $`\chi = 0` or $`\|M - M'\| \le \varepsilon` far
+out, tends to zero as $`|s| \to \infty`. -/
 private theorem tendsto_errCoeff {χ b : ℝ → ℝ} (hχ : ∀ s, |χ s| ≤ 1)
     (hb : ∀ s, 2 < |s| → b s = 0)
     (hsmall : ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, R < |z.1| → χ z.1 = 0 ∨ ‖M z - M' z‖ ≤ ε) :
@@ -493,11 +516,11 @@ private theorem tendsto_errCoeff {χ b : ℝ → ℝ} (hχ : ∀ s, |χ s| ≤ 1
 
 /-! #### The cutoffs -/
 
-/-- The rising step `s ↦ ψ (s + c)`, for `ψ` the smooth transition function: `0` for `s ≤ -c`
-and `1` for `s ≥ 1 - c`. -/
+/-- The rising step $`s \mapsto \psi (s + c)`, for $`\psi` the smooth transition function: $`0` for
+$`s \le -c` and $`1` for $`s \ge 1 - c`. -/
 private def stepUp (c s : ℝ) : ℝ := Real.smoothTransition (s + c)
 
-/-- The falling step `s ↦ 1 - ψ (s + c)`. -/
+/-- The falling step $`s \mapsto 1 - \psi (s + c)`. -/
 private def stepDown (c s : ℝ) : ℝ := 1 - stepUp c s
 
 /-- A common bound for the steps and their derivatives. -/
@@ -545,7 +568,7 @@ private theorem abs_deriv_stepDown_le (c s : ℝ) : |deriv (stepDown c) s| ≤ s
   rw [deriv_stepDown, abs_neg]
   exact abs_deriv_smoothTransition_le _
 
-/-- The derivative of a step shifted by at most one vanishes for `|s| > 2`. -/
+/-- The derivative of a step shifted by at most one vanishes for $`|s| > 2`. -/
 private theorem deriv_smoothTransition_add_eq_zero {c s : ℝ} (hc : |c| ≤ 1) (hs : 2 < |s|) :
     deriv Real.smoothTransition (s + c) = 0 := by
   obtain ⟨hc₁, hc₂⟩ := abs_le.1 hc
@@ -553,7 +576,7 @@ private theorem deriv_smoothTransition_add_eq_zero {c s : ℝ} (hc : |c| ≤ 1) 
   · exact Real.smoothTransition.deriv_of_one_le (by linarith)
   · exact Real.smoothTransition.deriv_of_nonpos (by linarith)
 
-/-- The falling step `stepDown (-1)` is `1` wherever `stepDown 0` is not `0`. -/
+/-- The falling step {lean}`stepDown (-1)` is $`1` wherever {lean}`stepDown 0` is not $`0`. -/
 private theorem stepDown_mul_stepDown : stepDown (-1) * stepDown 0 = stepDown 0 := by
   funext s
   simp only [Pi.mul_apply, stepDown, stepUp, add_zero]
@@ -563,7 +586,7 @@ private theorem stepDown_mul_stepDown : stepDown (-1) * stepDown 0 = stepDown 0 
   · rw [Real.smoothTransition.one_of_one_le hs]
     ring
 
-/-- The rising step `stepUp 1` is `1` wherever `stepUp 0` is not `0`. -/
+/-- The rising step {lean}`stepUp 1` is $`1` wherever {lean}`stepUp 0` is not $`0`. -/
 private theorem stepUp_mul_stepUp : stepUp 1 * stepUp 0 = stepUp 0 := by
   funext s
   simp only [Pi.mul_apply, stepUp, add_zero]
@@ -592,7 +615,7 @@ private theorem deriv_stepUp_eq_zero {c s : ℝ} (hc : |c| ≤ 1) (hs : 2 < |s|)
     deriv (stepUp c) s = 0 := by
   rw [deriv_stepUp, deriv_smoothTransition_add_eq_zero hc hs]
 
-/-- Near `s = -∞` the model is close to `M`; near `s = +∞` the cutoff vanishes. -/
+/-- Near $`s = -\infty` the model is close to {lean}`M`; near $`s = +\infty` the cutoff vanishes. -/
 private theorem small_of_neg {χ : ℝ → ℝ} (hχ : ∀ s, 2 < s → χ s = 0)
     (hlim : ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, z.1 < -R → ‖M z - M' z‖ ≤ ε) :
     ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, R < |z.1| → χ z.1 = 0 ∨ ‖M z - M' z‖ ≤ ε := by
@@ -604,7 +627,7 @@ private theorem small_of_neg {χ : ℝ → ℝ} (hχ : ∀ s, 2 < s → χ s = 0
   · exact Or.inl (hχ _ ((le_max_right _ _).trans_lt h))
   · exact Or.inr (hz (by linarith [le_max_left R 2]))
 
-/-- Near `s = +∞` the model is close to `M`; near `s = -∞` the cutoff vanishes. -/
+/-- Near $`s = +\infty` the model is close to {lean}`M`; near $`s = -\infty` the cutoff vanishes. -/
 private theorem small_of_pos {χ : ℝ → ℝ} (hχ : ∀ s, s < -2 → χ s = 0)
     (hlim : ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, R < z.1 → ‖M z - M' z‖ ≤ ε) :
     ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, R < |z.1| → χ z.1 = 0 ∨ ‖M z - M' z‖ ≤ ε := by
@@ -630,8 +653,8 @@ private theorem isCompactOperator_errCoeff [FiniteDimensional ℝ V] [CompleteSp
     (ae_of_all _ fun _ a b ↦ errCoeff_apply_zero_fst _ _ _ _ a b)
     (tendsto_errCoeff hχ1 hb0 hsmall)
 
-/-- The errors of commuting an operator asymptotic to `M'` at `-∞` with the falling steps, in
-either direction, are compact. -/
+/-- The errors of commuting an operator asymptotic to {lean}`M'` at $`-\infty` with the falling
+steps, in either direction, are compact. -/
 private theorem isCompactOperator_errCoeff_stepDown [FiniteDimensional ℝ V] [CompleteSpace W]
     (hp : p ≠ ∞) (hM : MemLp M ∞ stripMeasure) (hM' : MemLp M' ∞ stripMeasure)
     (hlim : ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, z.1 < -R → ‖M z - M' z‖ ≤ ε) {c : ℝ}
@@ -650,8 +673,8 @@ private theorem isCompactOperator_errCoeff_stepDown [FiniteDimensional ℝ V] [C
       (fun s ↦ by rw [abs_neg]; exact abs_deriv_stepDown_le c s)
       (fun s hs ↦ by rw [deriv_stepDown_eq_zero hc hs, neg_zero]) hM hM' hsmall⟩
 
-/-- The errors of commuting an operator asymptotic to `M'` at `+∞` with the rising steps, in
-either direction, are compact. -/
+/-- The errors of commuting an operator asymptotic to {lean}`M'` at $`+\infty` with the rising
+steps, in either direction, are compact. -/
 private theorem isCompactOperator_errCoeff_stepUp [FiniteDimensional ℝ V] [CompleteSpace W]
     (hp : p ≠ ∞) (hM : MemLp M ∞ stripMeasure) (hM' : MemLp M' ∞ stripMeasure)
     (hlim : ∀ ε > 0, ∃ R, ∀ᵐ z ∂stripMeasure, R < z.1 → ‖M z - M' z‖ ≤ ε) {c : ℝ}
@@ -673,9 +696,11 @@ private theorem isCompactOperator_errCoeff_stepUp [FiniteDimensional ℝ V] [Com
 end Parametrix
 
 variable (V p) in
-/-- The parametrix `βneg Dneg⁻¹ γneg + βpos Dpos⁻¹ γpos` spliced from the inverses of the operators
-`Dneg`, `Dpos` of two model coefficient fields with the cutoffs `γneg + γpos = 1` in `s` and
-cutoffs `βneg`, `βpos` equal to one on their supports. -/
+/-- The parametrix
+$`\beta_{\mathrm{neg}} D_{\mathrm{neg}}^{-1} \gamma_{\mathrm{neg}} + \beta_{\mathrm{pos}} D_{\mathrm{pos}}^{-1} \gamma_{\mathrm{pos}}`
+spliced from the inverses of the operators $`D_{\mathrm{neg}}`, $`D_{\mathrm{pos}}` of two model
+coefficient fields with the cutoffs $`\gamma_{\mathrm{neg}} + \gamma_{\mathrm{pos}} = 1` in $`s` and
+cutoffs $`\beta_{\mathrm{neg}}`, $`\beta_{\mathrm{pos}}` equal to one on their supports. -/
 private def modelParametrix (Mneg Mpos : ℝ × ℝ → V × V × V →L[ℝ] W) :
     Lp W p stripMeasure →L[ℝ] W1p V p :=
   cutoffL (V := V) p (contDiff_stepDown (-1)) (abs_stepDown_le (-1))
@@ -686,9 +711,10 @@ private def modelParametrix (Mneg Mpos : ℝ × ℝ → V × V × V →L[ℝ] W)
       ((jetOperator p stripMeasure Mpos).comp (W1p V p).subtypeL).inverse ∘L
       mulL (W := W) (p := p) (contDiff_stepUp 0).continuous (abs_stepUp_le 0)
 
-/-- **The parametrix of an operator with invertible models at the ends.** Under the hypotheses of
-`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`, the parametrix
-spliced from the inverses of the models inverts `D` on both sides modulo compact operators. -/
+/-- *The parametrix of an operator with invertible models at the ends.* Under the hypotheses of
+{forward}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`, the
+parametrix spliced from the inverses of the models inverts $`D` on both sides modulo compact
+operators. -/
 private theorem isCompactOperator_modelParametrix_comp_sub_one [FiniteDimensional ℝ V]
     [CompleteSpace W] (hp : p ≠ ∞) {M Mneg Mpos : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ stripMeasure)
@@ -745,18 +771,22 @@ private theorem isCompactOperator_modelParametrix_comp_sub_one [FiniteDimensiona
     rw [hright, FunLike.coe_add]
     exact (hK'neg.comp_clm (Qneg ∘L γneg)).add (hK'pos.comp_clm (Qpos ∘L γpos))
 
-/-- **Fredholm property on the cylinder from invertible models at the ends.** Let `1 ≤ p < ∞`,
-let `M` be an essentially bounded coefficient field on the cylinder, with first-order operator
-`D ξ = M (ξ, ∂s ξ, ∂t ξ)` on `W^{1,p}(ℝ × S¹, V)`, and let `Mneg` and `Mpos` be essentially
-bounded coefficient fields whose operators `Dneg` and `Dpos` are invertible from
-`W^{1,p}(ℝ × S¹, V)` onto `Lᵖ(ℝ × S¹, W)`. Suppose that `M` has the same principal part as
-`Mneg` and `Mpos`, `M z (0, a, b) = Mneg z (0, a, b) = Mpos z (0, a, b)`, and that `M` is
-asymptotic to `Mneg` as `s → -∞` and to `Mpos` as `s → +∞`: for every `ε > 0` there is `R` with
-`‖M z - Mneg z‖ ≤ ε` for `s < -R` and `‖M z - Mpos z‖ ≤ ε` for `s > R`. Then `D` is Fredholm.
+/-- *Fredholm property on the cylinder from invertible models at the ends.* Let $`1 \le p < \infty`,
+let {lean}`M` be an essentially bounded coefficient field on the cylinder, with first-order operator
+$`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` on $`W^{1,p}(\mathbb{R} \times S^1, V)`, and let
+{lean}`Mneg` and {lean}`Mpos` be essentially bounded coefficient fields whose operators
+$`D_{\mathrm{neg}}` and $`D_{\mathrm{pos}}` are invertible from $`W^{1,p}(\mathbb{R} \times S^1, V)`
+onto $`L^p(\mathbb{R} \times S^1, W)`. Suppose that {lean}`M` has the same principal part as
+{lean}`Mneg` and {lean}`Mpos`,
+{lean}`∀ (z : ℝ × ℝ) (a b : V), M z (0, a, b) = Mneg z (0, a, b) ∧ Mneg z (0, a, b) = Mpos z (0, a, b)`,
+and that {lean}`M` is asymptotic to {lean}`Mneg` as $`s \to -\infty` and to {lean}`Mpos` as
+$`s \to +\infty`: for every $`\varepsilon > 0` there is $`R` with
+$`\|M(z) - M_{\mathrm{neg}}(z)\| \le \varepsilon` for $`s < -R` and
+$`\|M(z) - M_{\mathrm{pos}}(z)\| \le \varepsilon` for $`s > R`. Then $`D` is Fredholm.
 
-The theorem applies to the linearized Floer operator `∂s + J₀ ∂t + S(s, t)` along a trajectory
-once it is written as a `jetOperator` in a unitary frame and the stationary cylinder operators at
-the two asymptotic orbits are shown to be invertible on `W^{1,p}`. -/
+The theorem applies to the linearized Floer operator $`\partial s + J_0 \partial t + S(s, t)` along
+a trajectory once it is written as a {name}`jetOperator` in a unitary frame and the stationary
+cylinder operators at the two asymptotic orbits are shown to be invertible on $`W^{1,p}`. -/
 theorem isFredholm_jetOperator_comp_subtypeL_of_isInvertible [FiniteDimensional ℝ V]
     [CompleteSpace W] (hp : p ≠ ∞) {M Mneg Mpos : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ stripMeasure)
@@ -772,19 +802,20 @@ theorem isFredholm_jetOperator_comp_subtypeL_of_isInvertible [FiniteDimensional 
     hppos hlimneg hlimpos
   ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one h.1 h.2
 
-/-- **Fredholm property on the cylinder from invertible models, up to a small first-order
-perturbation.** Let `1 ≤ p < ∞` and let `Mneg` and `Mpos` be essentially bounded coefficient
-fields whose operators are invertible from `W^{1,p}(ℝ × S¹, V)` onto `Lᵖ(ℝ × S¹, W)`. There is
-`ε > 0`, depending only on `Mneg` and `Mpos`, with the following property. Let `M` and `N` be
-essentially bounded coefficient fields with `‖N z‖ ≤ ε` almost everywhere, where `N` may act on
-the derivatives, such that `M - N` has the principal part of the models and is asymptotic to
-`Mneg` as `s → -∞` and to `Mpos` as `s → +∞`, as in
-`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`. Then the operator
-of `M` is Fredholm on `W^{1,p}`.
+/-- *Fredholm property on the cylinder from invertible models, up to a small first-order
+perturbation.* Let $`1 \le p < \infty` and let {lean}`Mneg` and {lean}`Mpos` be essentially bounded
+coefficient fields whose operators are invertible from $`W^{1,p}(\mathbb{R} \times S^1, V)` onto
+$`L^p(\mathbb{R} \times S^1, W)`. There is $`\varepsilon > 0`, depending only on {lean}`Mneg` and
+{lean}`Mpos`, with the following property. Let $`M` and $`N` be essentially bounded coefficient
+fields with $`\|N z\| \le \varepsilon` almost everywhere, where $`N` may act on the derivatives,
+such that $`M - N` has the principal part of the models and is asymptotic to {lean}`Mneg` as
+$`s \to -\infty` and to {lean}`Mpos` as $`s \to +\infty`, as in
+{name}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_subtypeL_of_isInvertible`. Then the
+operator of $`M` is Fredholm on $`W^{1,p}`.
 
-The bound does not depend on `M`: the parametrix spliced from the inverses of the models inverts
-the operator of `M - N` modulo compact operators, and the operator of `N` adds an error of norm
-less than one. So the principal part of `M` may differ from that of the models by a small amount
+The bound does not depend on $`M`: the parametrix spliced from the inverses of the models inverts
+the operator of $`M - N` modulo compact operators, and the operator of $`N` adds an error of norm
+less than one. So the principal part of $`M` may differ from that of the models by a small amount
 everywhere, not only far out. -/
 theorem exists_pos_forall_isFredholm_jetOperator_comp_subtypeL [FiniteDimensional ℝ V]
     [CompleteSpace W] (hp : p ≠ ∞) {Mneg Mpos : ℝ × ℝ → V × V × V →L[ℝ] W}

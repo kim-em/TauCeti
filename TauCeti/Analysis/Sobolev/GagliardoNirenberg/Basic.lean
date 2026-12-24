@@ -29,86 +29,94 @@ import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.Sobolev.Dilation
 import TauCeti.Analysis.Sobolev.GagliardoNirenberg.MaximalFunction
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gagliardo–Nirenberg interpolation inequality and the Moser product estimate
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let
-`1 < p < ∞`. This file proves the Gagliardo–Nirenberg inequality for intermediate derivatives with
-an `L^∞` endpoint: for `0 ≤ j ≤ k`, `k ≠ 0`, and `1 / q = (j / k) (1 / p)`,
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`1 < p < \infty`. This file proves the Gagliardo–Nirenberg inequality for intermediate derivatives
+with an $`L^{\infty}` endpoint: for $`0 \le j \le k`, $`k \ne 0`, and $`1 / q = (j / k) (1 / p)`,
 
-`‖D^j u‖_{L^q} ≤ C ‖u‖_{L^∞} ^ (1 - j / k) ‖D^k u‖_{L^p} ^ (j / k)`
+$`\|D^j u\|_{L^q} \le C \|u\|_{L^{\infty}}^{1 - j / k} \|D^k u\|_{L^p}^{j / k}`
 
-for every `C^k` function `u : E → F` with compact support, with values in a real normed space `F`
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_le`). As a consequence, for a continuous bilinear map `B`
-the `k`-th derivative of `x ↦ B (u x) (v x)` satisfies the Moser product estimate
+for every $`C^k` function $`u : E \to F` with compact support, with values in a real normed space
+$`F` ({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le`). As a consequence, for a continuous
+bilinear map $`B` the $`k`-th derivative of $`x \mapsto B(u(x))(v(x))` satisfies the Moser product
+estimate
 
-`‖D^k (B (u, v))‖_{L^p} ≤ C ‖B‖ (‖u‖_{L^∞} ‖D^k v‖_{L^p} + ‖D^k u‖_{L^p} ‖v‖_{L^∞})`
+$`\|D^k (B (u, v))\|_{L^p} \le C \|B\| (\|u\|_{L^{\infty}} \|D^k v\|_{L^p} + \|D^k u\|_{L^p} \|v\|_{L^{\infty}})`
 
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`). This is the estimate behind the algebra
-property of `W^{k,p} ∩ L^∞` and behind bootstrap arguments for nonlinear elliptic equations, in
-which `B (u, u)` is shown to be as regular as `u`.
+({forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`). This is the estimate behind the
+algebra property of $`W^{k,p} \cap L^{\infty}` and behind bootstrap arguments for nonlinear elliptic
+equations, in which $`B(u, u)` is shown to be as regular as $`u`.
 
 ## The argument
 
-The `L^{k p / n}` norms `a_n` of the derivatives `D^n u` satisfy `a_n ^ 2 ≤ c a_{n-1} a_{n+1}` for
-`0 < n < k`. This is the one-step interpolation inequality `‖DU‖_q ^ 2 ≤ C ‖U‖_a ‖D²U‖_b`,
-`2 / q = 1 / a + 1 / b`, applied to `U = D^{n-1} u` with `q = k p / n`, `a = k p / (n - 1)` and
-`b = k p / (n + 1)`. Since `p > 1`, both `a` and `b` exceed `1`, and the one-step inequality holds
-for such exponents by the pointwise bound `‖DU(x)‖ ^ 2 ≤ C M U(x) M (D²U)(x)` with the
-Hardy–Littlewood maximal function `M` (`TauCeti.exists_eLpNorm_fderiv_sq_le`, in
-`TauCeti.Analysis.Sobolev.GagliardoNirenberg.MaximalFunction`). Such a sequence is logarithmically
-convex up to a constant, so `a_j ^ k ≤ C a_0 ^ (k - j) a_k ^ j`
-(`TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`), with `a_0 = ‖u‖_∞`.
+The $`L^{k p / n}` norms $`a_n` of the derivatives $`D^n u` satisfy $`a_n^2 \le c a_{n-1} a_{n+1}`
+for $`0 < n < k`. This is the one-step interpolation inequality
+$`\|DU\|_q^2 \le C \|U\|_a \|D^2 U\|_b`, $`2 / q = 1 / a + 1 / b`, applied to $`U = D^{n-1} u` with
+$`q = k p / n`, $`a = k p / (n - 1)` and $`b = k p / (n + 1)`. Since $`p > 1`, both $`a` and $`b`
+exceed $`1`, and the one-step inequality holds for such exponents by the pointwise bound
+$`\|DU(x)\|^2 \le C M U(x) M (D^2 U)(x)` with the Hardy–Littlewood maximal function $`M`
+({name}`TauCeti.exists_eLpNorm_fderiv_sq_le`, in
+{module}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.MaximalFunction`). Such a sequence is
+logarithmically convex up to a constant, so $`a_j^k \le C a_0^{k - j} a_k^j`
+({name}`TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`), with $`a_0 = \|u\|_{\infty}`.
 
-The product estimate follows from the Leibniz rule in `L^p`
-`ContinuousLinearMap.eLpNorm_iteratedFDeriv_le_of_bilinear`, with the exponents
-`k p / i` and `k p / (k - i)`, the Gagliardo–Nirenberg inequality for both factors, and the
-interpolation step `TauCeti.rpow_mul_rpow_mul_rpow_mul_rpow_le`.
+The product estimate follows from the Leibniz rule in $`L^p`
+{name}`ContinuousLinearMap.eLpNorm_iteratedFDeriv_le_of_bilinear`, with the exponents
+$`k p / i` and $`k p / (k - i)`, the Gagliardo–Nirenberg inequality for both factors, and the
+interpolation step {forward}`TauCeti.rpow_mul_rpow_mul_rpow_mul_rpow_le`.
 
-The inequality also holds for `p = 1`, which is not covered here: in the last step `b = p = 1`,
+The inequality also holds for $`p = 1`, which is not covered here: in the last step $`b = p = 1`,
 where the maximal function is not bounded.
 
-For `2 ≤ q < ∞` and values in a real inner product space, the one-step inequality along a
-direction `v` also holds with the explicit constant `q - 1` and every pair of exponents
-(`ContDiff.eLpNorm_fderiv_apply_sq_le`): with `w = ∂ᵥU`, integration by parts against
-`‖w‖ ^ (q - 2) • w`, whose derivative along `v` has norm at most `(q - 1) ‖w‖ ^ (q - 2) ‖∂ᵥw‖`
-(`TauCeti.hasFDerivAt_norm_rpow_smul_self`), gives
+For $`2 \le q < \infty` and values in a real inner product space, the one-step inequality along a
+direction $`v` also holds with the explicit constant $`q - 1` and every pair of exponents
+({forward}`ContDiff.eLpNorm_fderiv_apply_sq_le`): with $`w = \partial_v U`, integration by parts
+against $`\|w\|^{q - 2} \cdot w`, whose derivative along $`v` has norm at most
+$`(q - 1) \|w\|^{q - 2} \|\partial_v w\|` ({name}`TauCeti.hasFDerivAt_norm_rpow_smul_self`), gives
 
-`∫ ‖w‖ ^ q = -∫ ⟪U, ∂ᵥ(‖w‖ ^ (q - 2) • w)⟫ ≤ (q - 1) ∫ ‖U‖ ‖w‖ ^ (q - 2) ‖∂ᵥw‖`,
+$`\int \|w\|^q = -\int \langle U, \partial_v(\|w\|^{q - 2} \cdot w) \rangle \le (q - 1) \int \|U\| \|w\|^{q - 2} \|\partial_v w\|`,
 
-and Hölder's inequality bounds the right side by `(q - 1) ‖U‖_a ‖∂ᵥw‖_b ‖w‖_q ^ (q - 2)`.
+and Hölder's inequality bounds the right side by
+$`(q - 1) \|U\|_a \|\partial_v w\|_b \|w\|_q^{q - 2}`.
 
 ## Scaling
 
-The exponents of a Gagliardo–Nirenberg inequality are dictated by dilations. Replacing `u` by
-`u (r⁻¹ •)` multiplies `‖u‖_q` by `r ^ (d / q)`, `‖u‖₂` by `r ^ (d / 2)` and `‖Du‖₂` by
-`r ^ (d / 2 - 1)` (`MeasureTheory.Measure.eLpNorm_comp_inv_smul`,
-`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`), where `d` is the dimension. So if
-`‖u‖_q ≤ C ‖u‖₂ ^ (1 - θ) ‖Du‖₂ ^ θ` held for all compactly supported smooth `u`, then applying it
-to the dilates of one bump function would bound `r ^ (d / q - d / 2 + θ)` uniformly in `r > 0`,
-forcing `θ = d / 2 - d / q` (`TauCeti.eq_of_forall_eLpNorm_le_mul_rpow_mul_rpow`). This holds for
-every `q ≠ 0`, with `1 / q = 0` for `q = ∞`, on every nontrivial finite-dimensional real normed
-space with an additive Haar measure.
+The exponents of a Gagliardo–Nirenberg inequality are dictated by dilations. Replacing $`u` by
+$`u (r^{-1} \cdot)` multiplies $`\|u\|_q` by $`r^{d / q}`, $`\|u\|_2` by $`r^{d / 2}` and
+$`\|Du\|_2` by $`r^{d / 2 - 1}` ({name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul`,
+{name}`MeasureTheory.Measure.eLpNorm_fderiv_comp_inv_smul`), where $`d` is the dimension. So if
+$`\|u\|_q \le C \|u\|_2^{1 - \theta} \|Du\|_2^{\theta}` held for all compactly supported smooth
+$`u`, then applying it to the dilates of one bump function would bound $`r^{d / q - d / 2 + \theta}`
+uniformly in $`r > 0`, forcing $`\theta = d / 2 - d / q`
+({forward}`TauCeti.eq_of_forall_eLpNorm_le_mul_rpow_mul_rpow`). This holds for every $`q \ne 0`,
+with $`1 / q = 0` for $`q = \infty`, on every nontrivial finite-dimensional real normed space with
+an additive Haar measure.
 
 ## Main results
 
-* `ContDiff.eLpNorm_fderiv_apply_sq_le`: the one-step inequality
-  `‖∂ᵥU‖_q ^ 2 ≤ (q - 1) ‖U‖_a ‖∂ᵥ²U‖_b` for `2 ≤ q < ∞`.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_le`: the Gagliardo–Nirenberg inequality.
-* `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`: the Moser product estimate.
-* `TauCeti.exists_lpNorm_iteratedFDeriv_bilinear_le`: the same estimate for the real-valued
-  norms `lpNorm`.
-* `TauCeti.eq_of_forall_eLpNorm_le_mul_rpow_mul_rpow`: scaling forces the exponent `θ` of an
-  `L²`-based inequality `‖u‖_q ≤ C ‖u‖₂ ^ (1 - θ) ‖Du‖₂ ^ θ` to be `d / 2 - d / q`.
+* {forward}`ContDiff.eLpNorm_fderiv_apply_sq_le`: the one-step inequality
+  $`\|\partial_v U\|_q^2 \le (q - 1) \|U\|_a \|\partial_v^2 U\|_b` for $`2 \le q < \infty`.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_le`: the Gagliardo–Nirenberg inequality.
+* {forward}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le`: the Moser product estimate.
+* {forward}`TauCeti.exists_lpNorm_iteratedFDeriv_bilinear_le`: the same estimate for the real-valued
+  norms {name}`MeasureTheory.lpNorm`.
+* {forward}`TauCeti.eq_of_forall_eLpNorm_le_mul_rpow_mul_rpow`: scaling forces the exponent
+  $`\theta` of an $`L^2`-based inequality $`\|u\|_q \le C \|u\|_2^{1 - \theta} \|Du\|_2^{\theta}` to
+  be $`d / 2 - d / q`.
 
 ## References
 
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa (3) 13
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa (3) 13
   (1959), 115–162.
-* V. Maz'ya and T. Shaposhnikova, *On pointwise interpolation inequalities for derivatives*,
-  Math. Bohem. **124** (1999), 131–148.
-* M. E. Taylor, *Partial Differential Equations III*, 2nd ed., Springer, 2011, Chapter 13, §3.
+* V. Maz'ya and T. Shaposhnikova, _On pointwise interpolation inequalities for derivatives_,
+  Math. Bohem. *124* (1999), 131–148.
+* M. E. Taylor, _Partial Differential Equations III_, 2nd ed., Springer, 2011, Chapter 13, §3.
 -/
 
 public section
@@ -127,14 +135,14 @@ section IntegrationByParts
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The derivative `‖y‖ ^ r • id + (r ‖y‖ ^ (r - 2) ⟪y, ·⟫) y` of `y ↦ ‖y‖ ^ r • y` at `y`
-(`TauCeti.hasFDerivAt_norm_rpow_smul_self`). -/
+/-- The derivative $`\|y\|^r \cdot \operatorname{id} + (r \|y\|^{r - 2} \langle y, \cdot \rangle) y`
+of $`y \mapsto \|y\|^r \cdot y` at {lean}`y` ({name}`TauCeti.hasFDerivAt_norm_rpow_smul_self`). -/
 private noncomputable def normRpowSmulDeriv (r : ℝ) (y : F) : F →L[ℝ] F :=
   ‖y‖ ^ r • ContinuousLinearMap.id ℝ F + ((r * ‖y‖ ^ (r - 2)) • innerSL ℝ y).smulRight y
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The test field `x ↦ ‖w x‖ ^ r • w x` of a `C¹` map `w` has line derivative
-`normRpowSmulDeriv r (w x) (∂ᵥ w x)` along `v`. -/
+/-- The test field $`x \mapsto \|w x\|^r \cdot w x` of a $`C^1` map {lean}`w` has line derivative
+$`\operatorname{normRpowSmulDeriv}(r, w(x), \partial_v w(x))` along {lean}`v`. -/
 private theorem hasLineDerivAt_norm_rpow_smul {w : E → F} (hw : ContDiff ℝ 1 w) {r : ℝ}
     (hr : 0 ≤ r) (x v : E) :
     HasLineDerivAt ℝ (fun y ↦ ‖w y‖ ^ r • w y) (normRpowSmulDeriv r (w x) (fderiv ℝ w x v))
@@ -167,26 +175,27 @@ private theorem aestronglyMeasurable_normRpowSmulDeriv_apply {w w' : E → F} (h
     (hw.inner hw').aestronglyMeasurable).smul hw.aestronglyMeasurable
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The directional derivative `∂ᵥw` of a `C¹` map is continuous. -/
+/-- The directional derivative $`\partial_v w` of a $`C^1` map is continuous. -/
 private theorem continuous_fderiv_apply_const {w : E → F} (hw : ContDiff ℝ 1 w) (v : E) :
     Continuous fun x ↦ fderiv ℝ w x v :=
   (hw.continuous_fderiv one_ne_zero).clm_apply continuous_const
 
 omit [NormedSpace ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E] [MeasurableSpace E]
   [BorelSpace E] in
-/-- The weight `x ↦ ‖w x‖ ^ r` of a continuous map `w` and an exponent `r ≥ 0` is continuous. -/
+/-- The weight $`x \mapsto \|w x\|^r` of a continuous map {lean}`w` and an exponent $`r \ge 0` is
+continuous. -/
 private theorem continuous_norm_rpow {w : E → F} (hw : Continuous w) {r : ℝ} (hr : 0 ≤ r) :
     Continuous fun x ↦ ‖w x‖ ^ r :=
   hw.norm.rpow_const fun _ ↦ Or.inr hr
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The directional derivative `∂ᵥU` of a `C²` map is `C¹`. -/
+/-- The directional derivative $`\partial_v U` of a $`C^2` map is $`C^1`. -/
 private theorem contDiff_one_fderiv_apply {U : E → F} (hU : ContDiff ℝ 2 U) (v : E) :
     ContDiff ℝ 1 fun x ↦ fderiv ℝ U x v :=
   (hU.fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const
 
-/-- Integration by parts against the test field `‖w‖ ^ (q - 2) • w`, for `w = ∂ᵥU`:
-`∫ ‖w‖ ^ q = -∫ ⟪U, ∂ᵥ(‖w‖ ^ (q - 2) • w)⟫`. -/
+/-- Integration by parts against the test field $`\|w\|^{q - 2} \cdot w`, for $`w = \partial_v U`:
+$`\int \|w\|^q = -\int \langle U, \partial_v(\|w\|^{q - 2} \cdot w) \rangle`. -/
 private theorem integral_norm_fderiv_apply_rpow_eq {U : E → F} (hU : ContDiff ℝ 2 U)
     (hc : HasCompactSupport U) (v : E) {q : ℝ} (hq : 2 ≤ q) :
     ∫ x, ‖fderiv ℝ U x v‖ ^ q ∂μ = -∫ x, ⟪U x, normRpowSmulDeriv (q - 2) (fderiv ℝ U x v)
@@ -257,8 +266,8 @@ private theorem eLpNorm_norm_mul_norm_le {U w' : E → F} (hU : AEStronglyMeasur
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [InnerProductSpace ℝ F] [FiniteDimensional ℝ E]
   [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- The `L^(q / (q - 2))` norm of `‖w‖ ^ (q - 2)` is at most the `(q - 2)`-th power of the `L^q`
-norm of `w`; for `q = 2` the left side is the `L^∞` norm of the constant `1`. -/
+/-- The $`L^{q / (q - 2)}` norm of $`\|w\|^{q - 2}` is at most the $`(q - 2)`-th power of the $`L^q`
+norm of {lean}`w`; for $`q = 2` the left side is the $`L^{\infty}` norm of the constant $`1`. -/
 private theorem eLpNorm_norm_rpow_sub_two_le {w : E → F} (hw : AEStronglyMeasurable w μ) {q : ℝ}
     (hq : 2 ≤ q) :
     eLpNorm (fun x ↦ ‖w x‖ ^ (q - 2)) (ENNReal.ofReal ((q - 2) / q))⁻¹ μ ≤
@@ -309,10 +318,10 @@ private theorem ofReal_integral_norm_mul_rpow_mul_norm_le {U w w' : E → F} (hU
         · exact eLpNorm_norm_mul_norm_le hU.aestronglyMeasurable hw'.aestronglyMeasurable
         · exact eLpNorm_norm_rpow_sub_two_le hw.aestronglyMeasurable hq
 
-/-- **The one-step interpolation inequality.** For a `C²` function `U` with compact support, a
-direction `v` and `2 ≤ q < ∞`, the derivative `∂ᵥU` in `L^q` is controlled by `U` in `L^a` and
-`∂ᵥ²U` in `L^b` whenever `1/a + 1/b = 2/q`:
-`‖∂ᵥU‖_q ^ 2 ≤ (q - 1) ‖U‖_a ‖∂ᵥ²U‖_b`. -/
+/-- *The one-step interpolation inequality.* For a $`C^2` function {lean}`U` with compact support, a
+direction {lean}`v` and $`2 \le q < \infty`, the derivative $`\partial_v U` in $`L^q` is controlled
+by {lean}`U` in $`L^a` and $`\partial_v^2 U` in $`L^b` whenever $`1/a + 1/b = 2/q`:
+$`\|\partial_v U\|_q^2 \le (q - 1) \|U\|_a \|\partial_v^2 U\|_b`. -/
 theorem _root_.ContDiff.eLpNorm_fderiv_apply_sq_le {U : E → F} (hU : ContDiff ℝ 2 U)
     (hc : HasCompactSupport U)
     (v : E) {q : ℝ} (hq : 2 ≤ q) {a b : ℝ≥0∞} [ENNReal.HolderTriple a b (ENNReal.ofReal (q / 2))] :
@@ -353,9 +362,9 @@ section GagliardoNirenberg
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The Lebesgue exponent `(n / (k p))⁻¹` of the `n`-th derivative in the Gagliardo–Nirenberg
-inequality between `L^∞` and the `k`-th derivative in `L^p`; it is `∞` for `n = 0` and
-`k p / n` otherwise. -/
+/-- The Lebesgue exponent $`(n / (k p))^{-1}` of the {lean}`n`-th derivative in the
+Gagliardo–Nirenberg inequality between $`L^{\infty}` and the {lean}`k`-th derivative in $`L^p`; it
+is $`\infty` for $`n = 0` and $`k p / n` otherwise. -/
 private noncomputable def gnExponent (k : ℕ) (p : ℝ) (n : ℕ) : ℝ≥0∞ :=
   (ENNReal.ofReal (n / (k * p)))⁻¹
 
@@ -389,8 +398,8 @@ private theorem one_lt_gnExponent {k : ℕ} {p : ℝ} (hp : 1 < p) {n : ℕ} (hn
   have : (n : ℝ) ≤ k := by exact_mod_cast hnk
   nlinarith
 
-/-- The exponent `gnExponent k p (m + 1)` is twice the exponent of the Hölder triple
-`holderTriple_gnExponent`. -/
+/-- The exponent {lean}`gnExponent k p (m + 1)` is twice the exponent of the Hölder triple
+{name}`holderTriple_gnExponent`. -/
 private theorem ofReal_div_two_mul_two_eq_gnExponent {k : ℕ} {p : ℝ} (hkp : 0 < k * p) (m : ℕ) :
     ENNReal.ofReal (k * p / (m + 1 : ℕ) / 2) * 2 = gnExponent k p (m + 1) := by
   rw [gnExponent_of_pos hkp (Nat.succ_pos m), ← ENNReal.ofReal_ofNat 2,
@@ -398,8 +407,8 @@ private theorem ofReal_div_two_mul_two_eq_gnExponent {k : ℕ} {p : ℝ} (hkp : 
   congr 1
   ring
 
-/-- The one-step inequality for iterated derivatives: `D^(m + 1) u` in `L^(2 s)` is controlled by
-`D^m u` in `L^a` and `D^(m + 2) u` in `L^b`, for `1 < a, b` and `1 / s = 1 / a + 1 / b`. -/
+/-- The one-step inequality for iterated derivatives: $`D^{m + 1} u` in $`L^{2 s}` is controlled by
+$`D^m u` in $`L^a` and $`D^{m + 2} u` in $`L^b`, for $`1 < a, b` and $`1 / s = 1 / a + 1 / b`. -/
 private theorem exists_eLpNorm_iteratedFDeriv_succ_sq_le {a b s : ℝ≥0∞} (ha : 1 < a)
     (hb : 1 < b) [ENNReal.HolderTriple a b s] (m : ℕ) :
     ∃ C : ℝ≥0, ∀ {k : ℕ} (u : E → F), ContDiff ℝ k u → HasCompactSupport u → m + 2 ≤ k →
@@ -420,9 +429,9 @@ private theorem exists_eLpNorm_iteratedFDeriv_succ_sq_le {a b s : ℝ≥0∞} (h
       (ae_of_all _ fun x ↦ (norm_iteratedFDeriv_iteratedFDeriv u 2 m x).trans (by rw [add_comm]))]
     at h
 
-/-- **The geometric interpolation bound** for the `L^{k p / n}` norms `a n` of the derivatives of
-order `n`: they satisfy `a n ^ 2 ≤ c a (n - 1) a (n + 1)`, hence
-`a j ^ k ≤ c ^ (j (k - j) k / 2) a 0 ^ (k - j) a k ^ j`. -/
+/-- *The geometric interpolation bound* for the $`L^{k p / n}` norms $`a n` of the derivatives of
+order $`n`: they satisfy $`a n^2 \le c a (n - 1) a (n + 1)`, hence
+$`a j^k \le c^{j (k - j) k / 2} a 0^{k - j} a k^j`. -/
 private theorem exists_toReal_eLpNorm_iteratedFDeriv_pow_le {p : ℝ} (hp : 1 < p) (k : ℕ) :
     ∃ c : ℝ, 1 ≤ c ∧ ∀ u : E → F, ContDiff ℝ k u → HasCompactSupport u → ∀ j ≤ k,
       (eLpNorm (iteratedFDeriv ℝ j u) (gnExponent k p j) μ).toReal ^ k ≤
@@ -469,7 +478,7 @@ private theorem exists_toReal_eLpNorm_iteratedFDeriv_pow_le {p : ℝ} (hp : 1 < 
     ENNReal.toReal_nonneg ENNReal.toReal_nonneg hrec hj
   simpa only [a, gnExponent_zero, eLpNorm_iteratedFDeriv_zero] using h
 
-/-- Taking `k`-th roots in a geometric bound `x ^ k ≤ D ^ k A ^ (k - j) B ^ j`. -/
+/-- Taking {lean}`k`-th roots in a geometric bound $`x^k \le D^k A^{k - j} B^j`. -/
 private theorem le_mul_rpow_mul_rpow_of_pow_le {j k : ℕ} (hk : k ≠ 0) (hjk : j ≤ k) {x A B D : ℝ}
     (hx : 0 ≤ x) (hA : 0 ≤ A) (hB : 0 ≤ B) (hD : 0 ≤ D)
     (h : x ^ k ≤ D ^ k * A ^ (k - j) * B ^ j) :
@@ -480,7 +489,7 @@ private theorem le_mul_rpow_mul_rpow_of_pow_le {j k : ℕ} (hk : k ≠ 0) (hjk :
     show (1 - (j : ℝ) / k) * k = ((k - j : ℕ) : ℝ) by rw [Nat.cast_sub hjk]; field_simp,
     show (j : ℝ) / k * k = (j : ℕ) by field_simp, Real.rpow_natCast, Real.rpow_natCast]
 
-/-- Passing from a real bound on `toReal` values back to `ℝ≥0∞`. -/
+/-- Passing from a real bound on {name}`ENNReal.toReal` values back to $`\mathbb{R}\ge0\infty`. -/
 private theorem le_ofReal_mul_rpow_mul_rpow {X A B : ℝ≥0∞} {C s t : ℝ} (hX : X ≠ ∞)
     (hA : A ≠ ∞) (hB : B ≠ ∞) (hs : 0 ≤ s) (ht : 0 ≤ t)
     (h : X.toReal ≤ C * A.toReal ^ s * B.toReal ^ t) :
@@ -491,7 +500,8 @@ private theorem le_ofReal_mul_rpow_mul_rpow {X A B : ℝ≥0∞} {C s t : ℝ} (
       (by positivity), ← ENNReal.ofReal_mul' (by positivity)]
   exact ENNReal.ofReal_le_ofReal h
 
-/-- The exponent `q` with `k / q = j / p` is the exponent `gnExponent k p j`. -/
+/-- The exponent {lean}`q` with $`k / q = j / p` is the exponent {name}`gnExponent` applied to $`k`,
+$`p` and $`j`. -/
 private theorem eq_gnExponent {p q : ℝ≥0∞} (hp : p ≠ ∞) (hp0 : p ≠ 0) {j k : ℕ} (hk : k ≠ 0)
     (hq : (k : ℝ≥0∞) * q⁻¹ = j * p⁻¹) : q = gnExponent k p.toReal j := by
   have hpr : 0 < p.toReal := ENNReal.toReal_pos hp0 hp
@@ -505,8 +515,8 @@ private theorem eq_gnExponent {p q : ℝ≥0∞} (hp : p ≠ ∞) (hp0 : p ≠ 0
   have : (k : ℝ) ≠ 0 := by exact_mod_cast hk
   field_simp
 
-/-- The Gagliardo–Nirenberg inequality for the `toReal` values of the norms, with the exponent
-`gnExponent k p j = k p / j` of `D^j u`. -/
+/-- The Gagliardo–Nirenberg inequality for the {name}`ENNReal.toReal` values of the norms, with the
+exponent {lean}`gnExponent k p j` $`= k p / j` of $`D^j u`. -/
 private theorem exists_toReal_eLpNorm_iteratedFDeriv_le {p : ℝ} (hp : 1 < p) {j k : ℕ}
     (hk : k ≠ 0) (hjk : j ≤ k) :
     ∃ C : ℝ, ∀ u : E → F, ContDiff ℝ k u → HasCompactSupport u →
@@ -521,13 +531,15 @@ private theorem exists_toReal_eLpNorm_iteratedFDeriv_le {p : ℝ} (hp : 1 < p) {
   gcongr
   exact Nat.div_le_self _ _
 
-/-- **The Gagliardo–Nirenberg interpolation inequality** with an `L^∞` endpoint. Let `1 < p < ∞`,
-`0 ≤ j ≤ k` with `k ≠ 0`, and let `q` be given by `1 / q = (j / k) (1 / p)`. There is a constant
-`C` such that every `C^k` function `u` with compact support satisfies
+/-- *The Gagliardo–Nirenberg interpolation inequality* with an $`L^{\infty}` endpoint. Let
+$`1 < p < \infty`, $`0 \le j \le k` with $`k \ne 0`, and let {lean}`q` be given by
+$`1 / q = (j / k) (1 / p)`. There is a constant $`C` such that every $`C^k` function $`u` with
+compact support satisfies
 
-`‖D^j u‖_{L^q} ≤ C ‖u‖_{L^∞} ^ (1 - j / k) ‖D^k u‖_{L^p} ^ (j / k)`.
+$`\|D^j u\|_{L^q} \le C \|u\|_{L^{\infty}}^{1 - j / k} \|D^k u\|_{L^p}^{j / k}`.
 
-For `j = 0` this is `‖u‖_∞ ≤ C ‖u‖_∞` (with `q = ∞`), for `j = k` it is `‖D^k u‖_p ≤ C ‖D^k u‖_p`.
+For $`j = 0` this is $`\|u\|_{\infty} \le C \|u\|_{\infty}` (with $`q = \infty`), for $`j = k` it is
+$`\|D^k u\|_p \le C \|D^k u\|_p`.
 -/
 theorem exists_eLpNorm_iteratedFDeriv_le {p q : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞) {j k : ℕ}
     (hk : k ≠ 0) (hjk : j ≤ k) (hq : (k : ℝ≥0∞) * q⁻¹ = j * p⁻¹) :
@@ -557,10 +569,10 @@ variable {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddComm
   [NormedSpace ℝ H]
 
 /-- The interpolation step of the Moser product estimate: the product of the
-Gagliardo–Nirenberg type bounds `X ^ (1 - a / k) Y ^ (a / k)` and `A ^ (1 - b / k) D ^ (b / k)`
+Gagliardo–Nirenberg type bounds $`X^{1 - a / k} Y^{a / k}` and $`A^{1 - b / k} D^{b / k}`
 for two factors of a Leibniz term is at most
-`(A X) ^ (1 - (a + b) / k) (A Y + D X) ^ ((a + b) / k)`. For `a + b = k ≠ 0` the right side is
-`A Y + D X`. -/
+$`(A X)^{1 - (a + b) / k} (A Y + D X)^{(a + b) / k}`. For $`a + b = k \ne 0` the right side is
+$`A Y + D X`. -/
 theorem rpow_mul_rpow_mul_rpow_mul_rpow_le {k a b : ℕ} (hab : a + b ≤ k) (X Y A D : ℝ≥0∞) :
     X ^ (1 - (a : ℝ) / k) * Y ^ ((a : ℝ) / k) * (A ^ (1 - (b : ℝ) / k) * D ^ ((b : ℝ) / k)) ≤
       (A * X) ^ (1 - ((a + b : ℕ) : ℝ) / k) * (A * Y + D * X) ^ (((a + b : ℕ) : ℝ) / k) := by
@@ -585,15 +597,16 @@ theorem rpow_mul_rpow_mul_rpow_mul_rpow_le {k a b : ℕ} (hab : a + b ≤ k) (X 
         · exact le_self_add
         · exact le_add_self
 
-/-- **The Moser product estimate.** For `1 < p < ∞`, every order `k` and every continuous bilinear
-map `B`, the `k`-th derivative of `x ↦ B (u x) (v x)` is controlled in `L^p` by the endpoint
-products of `u` and `v`: there is a constant `C`, independent of `B`, `u` and `v`, with
+/-- *The Moser product estimate.* For $`1 < p < \infty`, every order {lean}`k` and every continuous
+bilinear map $`B`, the {lean}`k`-th derivative of $`x \mapsto B(u(x))(v(x))` is controlled in $`L^p`
+by the endpoint products of $`u` and $`v`: there is a constant $`C`, independent of $`B`, $`u` and
+$`v`, with
 
-`‖D^k (B (u, v))‖_{L^p} ≤ C ‖B‖ (‖u‖_{L^∞} ‖D^k v‖_{L^p} + ‖D^k u‖_{L^p} ‖v‖_{L^∞})`
+$`\|D^k (B (u, v))\|_{L^p} \le C \|B\| (\|u\|_{L^{\infty}} \|D^k v\|_{L^p} + \|D^k u\|_{L^p} \|v\|_{L^{\infty}})`
 
-for all `C^k` functions `u` and `v` with compact support. The intermediate terms of the Leibniz
+for all $`C^k` functions $`u` and $`v` with compact support. The intermediate terms of the Leibniz
 expansion are estimated by Hölder's inequality and the Gagliardo–Nirenberg inequality
-`TauCeti.exists_eLpNorm_iteratedFDeriv_le`. -/
+{name}`TauCeti.exists_eLpNorm_iteratedFDeriv_le`. -/
 theorem exists_eLpNorm_iteratedFDeriv_bilinear_le {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞) (k : ℕ) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (u : E → F) (v : E → G), ContDiff ℝ k u →
       HasCompactSupport u → ContDiff ℝ k v → HasCompactSupport v →
@@ -655,13 +668,13 @@ theorem exists_eLpNorm_iteratedFDeriv_bilinear_le {p : ℝ≥0∞} (hp : 1 < p) 
         ring
     _ = _ := by push_cast; ring
 
-/-- **The Moser product estimate**, for the real-valued norms `lpNorm`: for `1 < p < ∞` and every
-order `k` there is a constant `C ≥ 0`, independent of `B`, `u` and `v`, with
+/-- *The Moser product estimate*, for the real-valued norms {name}`lpNorm`: for $`1 < p < \infty`
+and every order {lean}`k` there is a constant $`C \ge 0`, independent of $`B`, $`u` and $`v`, with
 
-`‖D^k (B (u, v))‖_{L^p} ≤ C ‖B‖ (‖u‖_{L^∞} ‖D^k v‖_{L^p} + ‖D^k u‖_{L^p} ‖v‖_{L^∞})`
+$`\|D^k (B (u, v))\|_{L^p} \le C \|B\| (\|u\|_{L^{\infty}} \|D^k v\|_{L^p} + \|D^k u\|_{L^p} \|v\|_{L^{\infty}})`
 
-for all `C^k` functions `u` and `v` with compact support. Every norm involved is finite, so this
-is `TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le` read through `ENNReal.toReal`. -/
+for all $`C^k` functions $`u` and $`v` with compact support. Every norm involved is finite, so this
+is {name}`TauCeti.exists_eLpNorm_iteratedFDeriv_bilinear_le` read through {name}`ENNReal.toReal`. -/
 theorem exists_lpNorm_iteratedFDeriv_bilinear_le {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞) (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (B : F →L[ℝ] G →L[ℝ] H) (u : E → F) (v : E → G), ContDiff ℝ k u →
       HasCompactSupport u → ContDiff ℝ k v → HasCompactSupport v →
@@ -694,9 +707,9 @@ section Scaling
 
 open Module
 
-/-- Testing a putative Gagliardo–Nirenberg inequality on the dilate `u (r⁻¹ •)` of a compactly
-supported `Cᵏ` function `u` and collecting the powers of `r`: the left side carries
-`r ^ (d / q)` and the right side `r ^ (d / 2 - θ)`. -/
+/-- Testing a putative Gagliardo–Nirenberg inequality on the dilate $`u (r^{-1} \cdot)` of a
+compactly supported $`C^k` function {lean}`u` and collecting the powers of {lean}`r`: the left side
+carries $`r^{d / q}` and the right side $`r^{d / 2 - \theta}`. -/
 private theorem ofReal_rpow_mul_eLpNorm_le_of_forall {q : ℝ≥0∞} {k : ℕ∞} {θ : ℝ} {C : ℝ≥0}
     (h : ∀ u : E → ℝ, ContDiff ℝ k u → HasCompactSupport u →
       eLpNorm u q μ ≤ C * (eLpNorm u 2 μ ^ (1 - θ) * eLpNorm (fderiv ℝ u) 2 μ ^ θ))
@@ -726,14 +739,14 @@ private theorem ofReal_rpow_mul_eLpNorm_le_of_forall {q : ℝ≥0∞} {k : ℕ�
   rw [← hexp]
   ring
 
-/-- **Scaling forces the exponent of the Gagliardo–Nirenberg inequality.** Let `E` be a nontrivial
-finite-dimensional real normed space of dimension `d` with an additive Haar measure `μ`, and let
-`q ≠ 0`. If for some real `θ` and some constant `C` the inequality
+/-- *Scaling forces the exponent of the Gagliardo–Nirenberg inequality.* Let {lean}`E` be a
+nontrivial finite-dimensional real normed space of dimension $`d` with an additive Haar measure
+{lean}`μ`, and let $`q \ne 0`. If for some real {lean}`θ` and some constant {lean}`C` the inequality
 
-`‖u‖_q ≤ C ‖u‖₂ ^ (1 - θ) ‖Du‖₂ ^ θ`
+$`\|u\|_q \le C \|u\|_2^{1 - \theta} \|Du\|_2^{\theta}`
 
-holds for every compactly supported `Cᵏ` function `u : E → ℝ`, then `θ = d / 2 - d / q`, where
-`1 / q` is `0` for `q = ∞`. -/
+holds for every compactly supported $`C^k` function $`u : E \to \mathbb{R}`, then
+$`\theta = d / 2 - d / q`, where $`1 / q` is $`0` for $`q = \infty`. -/
 theorem eq_of_forall_eLpNorm_le_mul_rpow_mul_rpow [Nontrivial E] {q : ℝ≥0∞} (hq : q ≠ 0)
     {k : ℕ∞} {θ : ℝ} {C : ℝ≥0}
     (h : ∀ u : E → ℝ, ContDiff ℝ k u → HasCompactSupport u →

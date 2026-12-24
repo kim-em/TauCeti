@@ -8,29 +8,31 @@ module
 public import TauCeti.Analysis.Sobolev.Local.Norm
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Bound.Supercritical
 import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of composition in the supercritical Sobolev range
 
-For finite `p > 1` and `kp > 2`, composition with a `C^{k+1}` map preserves
-local Sobolev convergence. Morrey's embedding supplies continuous representatives and
-controls their images, so the local Lipschitz estimate
-`TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul` applies on compact subsets.
-For a globally defined `C^{k+1}` map, the convergence holds for arbitrary almost-everywhere
-representatives, including that of the limit. This includes `p ≤ 2` for `k ≥ 2`, for instance
-`k = 2` and `p = 4/3`, outside the range `p > 2` of
-`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`.
+For finite $`p > 1` and $`kp > 2`, composition with a $`C^{k+1}` map preserves local Sobolev
+convergence. Morrey's embedding supplies continuous representatives and controls their images, so
+the local Lipschitz estimate {name}`TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul` applies on
+compact subsets. For a globally defined $`C^{k+1}` map, the convergence holds for arbitrary
+almost-everywhere representatives, including that of the limit. This includes $`p \le 2` for
+$`k \ge 2`, for instance $`k = 2` and $`p = 4/3`, outside the range $`p > 2` of
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Continuity.Higher")}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul`: continuity of composition with a
-  `C^{k+1}` map in `W^{k,p}` on compact subsets, for `kp > 2`.
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_contDiff`: the same for a globally `C^{k+1}`
-  map and arbitrary representatives.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul`: continuity of composition
+  with a $`C^{k+1}` map in $`W^{k,p}` on compact subsets, for $`kp > 2`.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_contDiff`: the same for a globally
+  $`C^{k+1}` map and arbitrary representatives.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Sobolev multiplication and composition).
 -/
 
@@ -45,8 +47,8 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
   {p : ℝ≥0} {k : ℕ} {Ω : Opens ℂ} {g : F → G} {W : Set F}
 
-/-- Composition with a `C^{k+1}` map is continuous for `W^{k,p}` convergence on compact
-subsets when `kp > 2`. Only the continuous representative of the limit needs to take values
+/-- Composition with a $`C^{k+1}` map is continuous for $`W^{k,p}` convergence on compact
+subsets when $`kp > 2`. Only the continuous representative of the limit needs to take values
 in the open set where the outer map is differentiable. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul (hp : 1 < p)
     (hkp : 2 < (k : ℝ≥0) * p) {ι : Type*} {l : Filter ι} {v : ι → ℂ → F} {u : ℂ → F}
@@ -103,7 +105,7 @@ theorem MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul (hp : 1 < p)
     (hw.mono_right (cthickening_subset_of_subset δ (image_mono subset_closure)))).trans ?_
   exact mul_le_mul' (by dsimp [M]; gcongr) hdiff
 
-/-- A globally `C^{k+1}` map preserves supercritical local Sobolev convergence for arbitrary
+/-- A globally $`C^{k+1}` map preserves supercritical local Sobolev convergence for arbitrary
 representatives of the maps and their limit. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_contDiff (hp : 1 < p)
     (hkp : 2 < (k : ℝ≥0) * p) {ι : Type*} {l : Filter ι} {v : ι → ℂ → F} {u : ℂ → F}

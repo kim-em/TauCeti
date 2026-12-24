@@ -14,52 +14,60 @@ import TauCeti.Analysis.Sobolev.Local.W1p
 import TauCeti.Analysis.Sobolev.WeakDeriv.Classical
 import TauCeti.MeasureTheory.Function.LpSeminorm.Const
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morrey's embedding for local Sobolev maps on planar domains
 
-Let `Ω ⊆ ℂ` be open, let `F` be a finite-dimensional real normed space and let `2 < p ≤ ∞`.
-This file proves that a map `u ∈ W^{1,p}_loc(Ω, F)`, in the sense of `TauCeti.MemWkpLoc p Ω 1`,
-has a representative that is continuous on `Ω` and Hölder continuous with exponent
-`α = 1 - 2 / p` on compact subsets of `Ω`, with the local Morrey inequality
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`F` be a finite-dimensional real normed space and
+let $`2 < p \le \infty`. This file proves that a map $`u \in W^{1,p}_{\mathrm{loc}}(\Omega, F)`, in
+the sense of {name}`TauCeti.MemWkpLoc` with exponent p, domain Ω and order 1, has a representative
+that is continuous on $`\Omega` and Hölder continuous with exponent $`\alpha = 1 - 2 / p` on compact
+subsets of $`\Omega`, with the local Morrey inequality
 
-`‖u*(x) - u*(y)‖ ≤ C ‖Du‖_{Lᵖ(B(x, 2|x - y|))} |x - y|^α` whenever `closedBall x (2|x - y|) ⊆ Ω`.
+$`\|u^*(x) - u^*(y)\| \le C \|Du\|_{L^p(B(x, 2|x - y|))} |x - y|^\alpha` whenever
+$`\operatorname{closedBall}(x, 2|x - y|) \subseteq \Omega`.
 
-The representative is the precise representative `u*` of `u`, the limit of its averages over
-shrinking balls; it agrees with `u` almost everywhere on `Ω`. The constant `C` depends only on `p`
-and `F`. At the endpoint `p = ∞` the exponent is `1` and `u*` is Lipschitz on compact subsets.
-Applied to the weak derivative, this shows that a continuous map in `W^{2,p}_loc` is `C¹`.
+The representative is the precise representative $`u^*` of $`u`, the limit of its averages over
+shrinking balls; it agrees with $`u` almost everywhere on $`\Omega`. The constant $`C` depends only
+on $`p` and $`F`. At the endpoint $`p = \infty` the exponent is $`1` and $`u^*` is Lipschitz on
+compact subsets. Applied to the weak derivative, this shows that a continuous map in
+$`W^{2,p}_{\mathrm{loc}}` is $`C^1`.
 
-A real function in `MemWkpLoc p Ω 1` is represented by an element of `W1p volume W p` on every
-open `W` with compact closure in `Ω` (`TauCeti.MemW1pLoc.exists_w1p`, applied through
-`TauCeti.memWkpLoc_one_iff_memW1pLoc`). The scalar Morrey
-inequality is the interior Morrey inequality `TauCeti.W1p.exists_dist_preciseRepresentative_le`
-applied on such a `W`; the vector-valued statement follows coordinatewise in a basis of `F`.
+A real function in {name (full := TauCeti.MemWkpLoc)}`MemWkpLoc` with exponent p, domain Ω and order
+1 is represented by an element of $`W^{1,p}(W)` on every open $`W` with compact closure in $`\Omega`
+({name}`TauCeti.MemW1pLoc.exists_w1p`, applied through {name}`TauCeti.memWkpLoc_one_iff_memW1pLoc`).
+The scalar Morrey inequality is the interior Morrey inequality
+{name}`TauCeti.W1p.exists_dist_preciseRepresentative_le` applied on such a $`W`; the vector-valued
+statement follows coordinatewise in a basis of $`F`.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`: the precise representative is continuous
-  on `Ω`.
-* `TauCeti.MemWkpLoc.exists_dist_preciseRepresentative_le`: the local Morrey inequality.
-* `TauCeti.MemWkpLoc.exists_norm_preciseRepresentative_le`: the local Morrey sup bound
-  `‖u*(x)‖ ≤ r^{-2/p} ‖u‖_{Lᵖ(B(x, r))} + C ‖Du‖_{Lᵖ(B(x, 2 r))} r^α`, obtained by averaging the
-  local Morrey inequality over `B(x, r)`.
-* `TauCeti.MemWkpLoc.eqOn_preciseRepresentative_sub`: precise representatives of members of
-  `MemWkpLoc p Ω 1` subtract on `Ω`.
-* `TauCeti.MemWkpLoc.exists_holderOnWith_preciseRepresentative_of_isCompact`: Hölder continuity
-  with exponent `1 - 2 / p` on compact subsets of `Ω`.
-* `TauCeti.MemWkpLoc.exists_lipschitzOnWith_preciseRepresentative_of_isCompact`: the endpoint
-  `p = ∞`.
-* `TauCeti.not_memWkpLoc_two_top_of_not_isBoundedUnder`: a `C¹` map whose classical second
-  derivative is unbounded near a point of `Ω` is not in `W^{2,∞}_loc`.
-* `TauCeti.MemWkpLoc.contDiffOn_one_of_continuousOn`: a continuous member of `W^{2,p}_loc` is `C¹`
-  on `Ω`.
+* {forward}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`: the precise representative is
+  continuous on $`\Omega`.
+* {forward}`TauCeti.MemWkpLoc.exists_dist_preciseRepresentative_le`: the local Morrey inequality.
+* {forward}`TauCeti.MemWkpLoc.exists_norm_preciseRepresentative_le`: the local Morrey sup bound
+  $`\|u^*(x)\| \le r^{-2/p} \|u\|_{L^p(B(x, r))} + C \|Du\|_{L^p(B(x, 2 r))} r^\alpha`, obtained by
+  averaging the local Morrey inequality over $`B(x, r)`.
+* {forward}`TauCeti.MemWkpLoc.eqOn_preciseRepresentative_sub`: precise representatives of members of
+  {name (full := TauCeti.MemWkpLoc)}`MemWkpLoc` with exponent p, domain Ω and order 1 subtract on
+  $`\Omega`.
+* {forward}`TauCeti.MemWkpLoc.exists_holderOnWith_preciseRepresentative_of_isCompact`: Hölder
+  continuity with exponent $`1 - 2 / p` on compact subsets of $`\Omega`.
+* {forward}`TauCeti.MemWkpLoc.exists_lipschitzOnWith_preciseRepresentative_of_isCompact`: the
+  endpoint $`p = \infty`.
+* {forward}`TauCeti.not_memWkpLoc_two_top_of_not_isBoundedUnder`: a $`C^1` map whose classical
+  second derivative is unbounded near a point of $`\Omega` is not in $`W^{2,\infty}_{\mathrm{loc}}`.
+* {forward}`TauCeti.MemWkpLoc.contDiffOn_one_of_continuousOn`: a continuous member of
+  $`W^{2,p}_{\mathrm{loc}}` is $`C^1` on $`\Omega`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Morrey's embedding for local Sobolev spaces).
-* L. C. Evans, *Partial Differential Equations*, §5.6.2, Theorem 4.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2, Theorem 4.
 -/
 
 public section
@@ -76,11 +84,11 @@ section Planar
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {Ω : Opens ℂ}
   {u : ℂ → F}
 
-/-- The dimension of `ℂ` over `ℝ`, as an extended real exponent, is `2`. -/
+/-- The dimension of $`\mathbb{C}` over $`\mathbb{R}`, as an extended real exponent, is $`2`. -/
 private theorem finrank_real_complex_lt (hp : 2 < p) : (finrank ℝ ℂ : ℝ≥0∞) < p := by
   rwa [Complex.finrank_real_complex, Nat.cast_ofNat]
 
-/-- The real-valued case of `TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`. -/
+/-- The real-valued case of {forward}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`. -/
 private theorem continuousOn_preciseRepresentative_real (hp : 2 < p) {u : ℂ → ℝ}
     (hu : MemWkpLoc p Ω 1 u) : ContinuousOn (preciseRepresentative volume u) Ω := by
   have : Fact (1 ≤ p) := ⟨one_le_two.trans hp.le⟩
@@ -93,7 +101,7 @@ private theorem continuousOn_preciseRepresentative_real (hp : 2 < p) {u : ℂ �
   exact (((W1p.continuousOn_preciseRepresentative (finrank_real_complex_lt hp) v).congr
     heq).continuousAt (W.isOpen.mem_nhds hxW)).continuousWithinAt
 
-/-- The real-valued case of `TauCeti.MemWkpLoc.exists_dist_preciseRepresentative_le`. -/
+/-- The real-valued case of {forward}`TauCeti.MemWkpLoc.exists_dist_preciseRepresentative_le`. -/
 private theorem exists_dist_preciseRepresentative_le_real (hp : 2 < p) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens ℂ} {u : ℂ → ℝ} {D : ℂ → ℂ →L[ℝ] ℝ}, MemWkpLoc p Ω 1 u →
       HasWeakFDerivOn volume Ω u D → ∀ {x y : ℂ}, closedBall x (2 * dist x y) ⊆ Ω →
@@ -131,9 +139,10 @@ private theorem exists_dist_preciseRepresentative_le_real (hp : 2 < p) :
 
 variable [FiniteDimensional ℝ F]
 
-/-- In the basis `Module.finBasis ℝ F`, the precise representative of `u ∈ MemWkpLoc p Ω 1` is,
-on `Ω`, the sum of the precise representatives of the coordinates of `u` times the basis vectors.
-In particular it is continuous on `Ω`. -/
+/-- In the basis {lean}`Module.finBasis ℝ F`, the precise representative of $`u` satisfying
+{lean}`(MemWkpLoc p Ω 1 : (ℂ → F) → Prop)` is, on {lean}`Ω`, the sum of the precise representatives
+of the coordinates of {lean}`u` times the basis vectors. In particular it is continuous on
+{lean}`Ω`. -/
 private theorem eqOn_preciseRepresentative_coord (hp : 2 < p) (hu : MemWkpLoc p Ω 1 u) :
     EqOn (preciseRepresentative volume u)
       (fun z => ∑ i, preciseRepresentative volume
@@ -154,17 +163,17 @@ private theorem eqOn_preciseRepresentative_coord (hp : 2 < p) (hu : MemWkpLoc p 
   exact ⟨b.eqOn_preciseRepresentative_sum_repr hp1 hu.memLpLoc hc,
     continuousOn_finsetSum _ fun i _ => (hc i).smul continuousOn_const⟩
 
-/-- **Continuity of `W^{1,p}_loc` maps for `p > 2`.** The precise representative of
-`u ∈ MemWkpLoc p Ω 1`, which agrees with `u` almost everywhere on `Ω`
-(`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`), is continuous on `Ω`. -/
+/-- *Continuity of $`W^{1,p}_{\mathrm{loc}}` maps for $`p > 2`.* The precise representative of $`u`
+satisfying {lean}`(MemWkpLoc p Ω 1 : (ℂ → F) → Prop)`, which agrees with {lean}`u` almost everywhere
+on {lean}`Ω` ({name}`TauCeti.MemLpLoc.ae_eq_preciseRepresentative`), is continuous on {lean}`Ω`. -/
 theorem MemWkpLoc.continuousOn_preciseRepresentative (hp : 2 < p) (hu : MemWkpLoc p Ω 1 u) :
     ContinuousOn (preciseRepresentative volume u) Ω :=
   let h := eqOn_preciseRepresentative_coord hp hu
   h.2.congr h.1
 
-/-- For `p > 2`, on `Ω` the precise representative of a difference of members of
-`MemWkpLoc p Ω 1` is the difference of their precise representatives, both being continuous
-there. -/
+/-- For $`p > 2`, on {lean}`Ω` the precise representative of a difference of members of
+{name (full := TauCeti.MemWkpLoc)}`MemWkpLoc` with exponent p, domain Ω and order 1 is the
+difference of their precise representatives, both being continuous there. -/
 theorem MemWkpLoc.eqOn_preciseRepresentative_sub (hp : 2 < p) {f g : ℂ → F}
     (hf : MemWkpLoc p Ω 1 f) (hg : MemWkpLoc p Ω 1 g) :
     EqOn (preciseRepresentative volume (f - g))
@@ -177,12 +186,14 @@ theorem MemWkpLoc.eqOn_preciseRepresentative_sub (hp : 2 < p) {f g : ℂ → F}
     hg.memLpLoc.ae_eq_preciseRepresentative hp1] with z hfz hgz
   simp only [Pi.sub_apply, hfz, hgz]
 
-/-- **The local Morrey inequality for `W^{1,p}_loc` maps.** Let `2 < p ≤ ∞` and `α = 1 - 2 / p`.
-There is a constant `C > 0`, depending only on `p` and `F`, such that the following holds. Let
-`u ∈ MemWkpLoc p Ω 1` with weak derivative `D` on `Ω`, and let `x, y` be points with
-`closedBall x (2 |x - y|) ⊆ Ω`. Then the precise representative `u*` of `u` satisfies
+/-- *The local Morrey inequality for $`W^{1,p}_{\mathrm{loc}}` maps.* Let $`2 < p \le \infty` and
+$`\alpha = 1 - 2 / p`. There is a constant $`C > 0`, depending only on {lean}`p` and {lean}`F`, such
+that the following holds. Let $`u \in W^{1,p}_{\mathrm{loc}}(\Omega, F)` with weak derivative $`D`
+on $`\Omega`, and let $`x, y` be points with
+$`\operatorname{closedBall}(x, 2 |x - y|) \subseteq \Omega`. Then the precise representative $`u^*`
+of $`u` satisfies
 
-`‖u*(x) - u*(y)‖ ≤ C ‖D‖_{Lᵖ(B(x, 2 |x - y|))} |x - y|^α`. -/
+$`\|u^*(x) - u^*(y)\| \le C \|D\|_{L^p(B(x, 2 |x - y|))} |x - y|^\alpha`. -/
 theorem MemWkpLoc.exists_dist_preciseRepresentative_le (hp : 2 < p) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens ℂ} {u : ℂ → F} {D : ℂ → ℂ →L[ℝ] F}, MemWkpLoc p Ω 1 u →
       HasWeakFDerivOn volume Ω u D → ∀ {x y : ℂ}, closedBall x (2 * dist x y) ⊆ Ω →
@@ -237,16 +248,17 @@ theorem MemWkpLoc.exists_dist_preciseRepresentative_le (hp : 2 < p) :
         gcongr
         linarith
 
-/-- **The local Morrey sup bound.** Let `2 < p ≤ ∞` and `α = 1 - 2 / p`. There is a constant
-`C > 0`, depending only on `p` and `F`, such that the following holds. Let `u ∈ MemWkpLoc p Ω 1`
-with weak derivative `D` on `Ω`, let `r > 0` and let `x` be a point with `closedBall x (2 r) ⊆ Ω`.
-Then the precise representative `u*` of `u` satisfies
+/-- *The local Morrey sup bound.* Let $`2 < p \le \infty` and $`\alpha = 1 - 2 / p`. There is a
+constant $`C > 0`, depending only on {lean}`p` and {lean}`F`, such that the following holds. Let
+$`u \in W^{1,p}_{\mathrm{loc}}(\Omega, F)` with weak derivative $`D` on $`\Omega`, let $`r > 0` and
+let $`x` be a point with $`\operatorname{closedBall}(x, 2 r) \subseteq \Omega`. Then the precise
+representative $`u^*` of $`u` satisfies
 
-`‖u*(x)‖ ≤ r^{-2/p} ‖u‖_{Lᵖ(B(x, r))} + C ‖D‖_{Lᵖ(B(x, 2 r))} r^α`.
+$`\|u^*(x)\| \le r^{-2/p} \|u\|_{L^p(B(x, r))} + C \|D\|_{L^p(B(x, 2 r))} r^\alpha`.
 
 The proof averages the local Morrey inequality
-`TauCeti.MemWkpLoc.exists_dist_preciseRepresentative_le` over `B(x, r)`, through
-`Complex.le_rpow_neg_mul_toReal_eLpNorm_restrict_ball_of_ae_le`. -/
+{name}`TauCeti.MemWkpLoc.exists_dist_preciseRepresentative_le` over $`B(x, r)`, through
+{name}`Complex.le_rpow_neg_mul_toReal_eLpNorm_restrict_ball_of_ae_le`. -/
 theorem MemWkpLoc.exists_norm_preciseRepresentative_le (hp : 2 < p) :
     ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Opens ℂ} {u : ℂ → F} {D : ℂ → ℂ →L[ℝ] F}, MemWkpLoc p Ω 1 u →
       HasWeakFDerivOn volume Ω u D → ∀ {x : ℂ} {r : ℝ}, 0 < r → closedBall x (2 * r) ⊆ Ω →
@@ -291,9 +303,9 @@ theorem MemWkpLoc.exists_norm_preciseRepresentative_le (hp : 2 < p) :
       (Measure.restrict_mono hBK le_rfl)).eLpNorm_ne_top hae
   linarith
 
-/-- **Morrey's embedding for `W^{1,p}_loc` maps on compact sets.** If `2 < p ≤ ∞`, the precise
-representative of `u ∈ MemWkpLoc p Ω 1` is Hölder continuous with exponent `1 - 2 / p` on every
-compact subset of `Ω`. -/
+/-- *Morrey's embedding for $`W^{1,p}_{\mathrm{loc}}` maps on compact sets.* If $`2 < p \le \infty`,
+the precise representative of $`u` satisfying {lean}`(MemWkpLoc p Ω 1 : (ℂ → F) → Prop)` is Hölder
+continuous with exponent $`1 - 2 / p` on every compact subset of {lean}`Ω`. -/
 theorem MemWkpLoc.exists_holderOnWith_preciseRepresentative_of_isCompact (hp : 2 < p)
     (hu : MemWkpLoc p Ω 1 u) {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C : ℝ≥0, HolderOnWith C ((1 : ℝ≥0∞) - 2 / p).toNNReal
@@ -323,9 +335,9 @@ theorem MemWkpLoc.exists_holderOnWith_preciseRepresentative_of_isCompact (hp : 2
       _ ≤ 2 * M := by linarith [hM x hx, hM y hy]
       _ ≤ (2 * M).toNNReal := Real.le_coe_toNNReal _
 
-/-- **`W^{1,∞}_loc` maps are locally Lipschitz.** At the endpoint `p = ∞` the Morrey exponent
-`1 - 2 / p` is `1`: the precise representative of `u ∈ MemWkpLoc ∞ Ω 1` is Lipschitz on every
-compact subset of `Ω`. -/
+/-- *$`W^{1,\infty}_{\mathrm{loc}}` maps are locally Lipschitz.* At the endpoint $`p = \infty` the
+Morrey exponent $`1 - 2 / p` is $`1`: the precise representative of {lean}`u` with
+{lean}`MemWkpLoc ∞ Ω 1 u` is Lipschitz on every compact subset of {lean}`Ω`. -/
 theorem MemWkpLoc.exists_lipschitzOnWith_preciseRepresentative_of_isCompact
     (hu : MemWkpLoc ∞ Ω 1 u) {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ C : ℝ≥0, LipschitzOnWith C (preciseRepresentative volume u) K := by
@@ -334,9 +346,10 @@ theorem MemWkpLoc.exists_lipschitzOnWith_preciseRepresentative_of_isCompact
   simp only [ENNReal.div_top, tsub_zero, ENNReal.toNNReal_one] at hC
   exact ⟨C, holderOnWith_one.1 hC⟩
 
-/-- **Unbounded second derivatives rule out `W^{2,∞}_loc`.** A map that is `C¹` on an open set
-`Ω` and whose classical second derivative is unbounded near a point `z₀ ∈ Ω` is not in
-`W^{2,∞}_loc` on `Ω`: its derivative would be in `W^{1,∞}_loc`, hence Lipschitz near `z₀`. -/
+/-- *Unbounded second derivatives rule out $`W^{2,\infty}_{\mathrm{loc}}`.* A map that is $`C^1` on
+an open set {lean}`Ω` and whose classical second derivative is unbounded near a point
+$`z_0 \in \Omega` is not in $`W^{2,\infty}_{\mathrm{loc}}` on {lean}`Ω`: its derivative would be in
+$`W^{1,\infty}_{\mathrm{loc}}`, hence Lipschitz near {lean}`z₀`. -/
 theorem not_memWkpLoc_two_top_of_not_isBoundedUnder {z₀ : ℂ} (hu : ContDiffOn ℝ 1 u Ω)
     (hz₀ : z₀ ∈ Ω)
     (hunb : ¬ IsBoundedUnder (· ≤ ·) (𝓝[≠] z₀) fun z ↦ ‖fderiv ℝ (fderiv ℝ u) z‖) :
@@ -365,10 +378,10 @@ theorem not_memWkpLoc_two_top_of_not_isBoundedUnder {z₀ : ℂ} (hu : ContDiffO
   filter_upwards [nhdsWithin_le_nhds (ball_mem_nhds z₀ (half_pos hr))] with z hz
   exact norm_fderiv_le_of_lipschitzOn ℝ (isOpen_ball.mem_nhds hz) hlip
 
-/-- **Continuous `W^{2,p}_loc` maps are `C¹` for `p > 2`.** The weak derivative of
-`u ∈ MemWkpLoc p Ω 2` is in `W^{1,p}_loc`, so it agrees almost everywhere with its continuous
-precise representative, which is then a continuous weak derivative of `u`. If `u` itself is
-continuous on `Ω`, it is therefore `C¹` there. -/
+/-- *Continuous $`W^{2,p}_{\mathrm{loc}}` maps are $`C^1` for $`p > 2`.* The weak derivative of
+{lean}`u` with {lean}`MemWkpLoc p Ω 2 u` is in $`W^{1,p}_{\mathrm{loc}}`, so it agrees almost
+everywhere with its continuous precise representative, which is then a continuous weak derivative of
+{lean}`u`. If {lean}`u` itself is continuous on {lean}`Ω`, it is therefore $`C^1` there. -/
 theorem MemWkpLoc.contDiffOn_one_of_continuousOn (hp : 2 < p) (hv : MemWkpLoc p Ω 2 u)
     (hc : ContinuousOn u Ω) : ContDiffOn ℝ 1 u Ω := by
   have : CompleteSpace F := FiniteDimensional.completeSpace ℝ F

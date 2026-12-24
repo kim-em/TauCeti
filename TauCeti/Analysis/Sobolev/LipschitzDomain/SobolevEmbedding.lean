@@ -12,60 +12,67 @@ import TauCeti.Analysis.Normed.Module.DiamFrontier
 import TauCeti.Analysis.Sobolev.W1p.AddHaar
 import TauCeti.Analysis.Sobolev.W1p.Exponent
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev embedding on bounded Lipschitz domains
 
-For a bounded Lipschitz domain `Ω ⊆ ℝ × E` of dimension `n`, an exponent `1 ≤ p < n` and the
-Sobolev conjugate `p⋆ = np/(n - p)`, so that `1/p⋆ + 1/n = 1/p`, the inclusion
-`W^{1,p}(Ω) → L^{p⋆}(Ω)` is a continuous linear map, and so `‖u‖_{L^q(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}`
-for every `q ≤ p⋆`. Unlike `TauCeti.W1p0.sobolevEmbeddingL`, this concerns the whole Sobolev
-space, with no vanishing boundary values; unlike the interior form
-`TauCeti.W1p.exists_sobolevEmbeddingL_of_isCompact_closure`, the estimate reaches the boundary.
+For a bounded Lipschitz domain $`\Omega \subseteq \mathbb{R} \times E` of dimension $`n`, an
+exponent $`1 \le p < n` and the Sobolev conjugate $`p^\star = np/(n - p)`, so that
+$`1/p^\star + 1/n = 1/p`, the inclusion $`W^{1,p}(\Omega) \to L^{p^\star}(\Omega)` is a continuous
+linear map, and so $`\|u\|_{L^q(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}` for every $`q \le p^\star`.
+Unlike {name}`TauCeti.W1p0.sobolevEmbeddingL`, this concerns the whole Sobolev space, with no
+vanishing boundary values; unlike the interior form
+{name}`TauCeti.W1p.exists_sobolevEmbeddingL_of_isCompact_closure`, the estimate reaches the
+boundary.
 
 The boundary regularity enters only through the extension operator
-`TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`: the inclusion factors as extension to
-`W^{1,p}(ℝ × E)`, the whole-space embedding `TauCeti.W1p.sobolevEmbeddingTopL`, and restriction
-to `Ω`, for every extension operator `T`
-(`TauCeti.W1p.exists_sobolevEmbeddingL_of_restrictL_comp_eq_id`). In particular
-`‖u‖_{L^{p⋆}(Ω)} ≤ C ‖T‖ ‖u‖_{W^{1,p}(Ω)}` with the whole-space constant `C`
-(`TauCeti.W1p.eLpNorm_value_le_of_restrictL_comp_eq_id`). Some regularity of `∂Ω` is genuinely
-needed: on a bounded domain with a sufficiently sharp outward cusp, `W^{1,p}(Ω)` is not
-contained in `L^{p⋆}(Ω)`.
+{name}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`: the inclusion factors as extension
+to $`W^{1,p}(\mathbb{R} \times E)`, the whole-space embedding
+{name}`TauCeti.W1p.sobolevEmbeddingTopL`, and restriction to $`\Omega`, for every extension operator
+$`T` ({name}`TauCeti.W1p.exists_sobolevEmbeddingL_of_restrictL_comp_eq_id`). In particular
+$`\|u\|_{L^{p^\star}(\Omega)} \le C \|T\| \|u\|_{W^{1,p}(\Omega)}` with the whole-space constant
+$`C` ({name}`TauCeti.W1p.eLpNorm_value_le_of_restrictL_comp_eq_id`). Some regularity of
+$`\partial\Omega` is genuinely needed: on a bounded domain with a sufficiently sharp outward cusp,
+$`W^{1,p}(\Omega)` is not contained in $`L^{p^\star}(\Omega)`.
 
-The same estimates hold on a bounded Lipschitz domain `Ω` of a finite-dimensional real inner
-product space `F`, such as `EuclideanSpace ℝ (Fin n)`, in the sense of the intrinsic predicate
-`Set.IsLipschitzDomain`, and for every additive Haar measure `μ` on `F`. A boundary chart is an
-affine isometry `g : F ≃ᵃⁱ[ℝ] ℝ × E` carrying `Ω` onto a bounded Lipschitz domain of the model
-space (`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`). Precomposition with `g⁻¹`
-(`TauCeti.W1p.compAffineIsometryEquivL`) does not increase the `W^{1,p}` norm and preserves `Lˢ`
-norms (`TauCeti.W1p.eLpNorm_value_le_of_affineIsometryEquiv`), and `μ` is a constant multiple of
-Lebesgue measure, whose Sobolev space is the same
-(`TauCeti.W1p.exists_eLpNorm_value_le_of_isAddHaarMeasure`).
+The same estimates hold on a bounded Lipschitz domain $`\Omega` of a finite-dimensional real inner
+product space $`F`, such as {forward_lean}`EuclideanSpace ℝ (Fin n)`, in the sense of the intrinsic
+predicate {name}`Set.IsLipschitzDomain`, and for every additive Haar measure $`\mu` on $`F`. A
+boundary chart is an affine isometry $`g` (an affine isometric equivalence over $`\mathbb{R}` from
+$`F` onto $`\mathbb{R} \times E`) carrying $`\Omega` onto a bounded Lipschitz domain of the model
+space ({name}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`). Precomposition with
+$`g^{-1}` ({name}`TauCeti.W1p.compAffineIsometryEquivL`) does not increase the $`W^{1,p}` norm and
+preserves $`L^s` norms ({name}`TauCeti.W1p.eLpNorm_value_le_of_affineIsometryEquiv`), and $`\mu` is
+a constant multiple of Lebesgue measure, whose Sobolev space is the same
+({name}`TauCeti.W1p.exists_eLpNorm_value_le_of_isAddHaarMeasure`).
 
 ## Main declarations
 
-* `TauCeti.W1p.exists_sobolevEmbeddingL_of_isLipschitzDomainWith`: the embedding
-  `W^{1,p}(Ω) →L[ℝ] L^{p⋆}(Ω)`.
-* `TauCeti.W1p.exists_eLpNorm_value_le_of_isLipschitzDomainWith`: the estimate
-  `‖u‖_{L^q(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}` for `q ≤ p⋆`.
-* `TauCeti.W1p.memLp_value_of_isLipschitzDomainWith`: every `u ∈ W^{1,p}(Ω)` lies in `L^q(Ω)`
-  for `q ≤ p⋆`.
-* `TauCeti.W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomainWith`: the
-  estimate `‖u‖_{L^s(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}` for every finite `s` with `1/p - 1/s < 1/n`,
-  including `p ≥ n`, where there is no Sobolev conjugate.
-* `TauCeti.W1p.exists_sobolevEmbeddingL_of_isLipschitzDomain`,
-  `TauCeti.W1p.exists_eLpNorm_value_le_of_isLipschitzDomain`,
-  `TauCeti.W1p.memLp_value_of_isLipschitzDomain` and
-  `TauCeti.W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomain`: the same on
-  bounded Lipschitz domains of a Euclidean space, for every additive Haar measure.
-* `TauCeti.W1p.memLp_value_of_memLp_gradient_of_isLipschitzDomain`: on such a domain, a function
-  of `W^{1,p}(Ω)` whose gradient lies in `L^q(Ω)`, `q < ∞`, has its value in `L^q(Ω)`.
+* {forward}`TauCeti.W1p.exists_sobolevEmbeddingL_of_isLipschitzDomainWith`: the embedding
+  as a continuous $`\mathbb{R}`-linear map from $`W^{1,p}(\Omega)` to $`L^{p^\star}(\Omega)`.
+* {forward}`TauCeti.W1p.exists_eLpNorm_value_le_of_isLipschitzDomainWith`: the estimate
+  $`\|u\|_{L^q(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}` for $`q \le p^\star`.
+* {forward}`TauCeti.W1p.memLp_value_of_isLipschitzDomainWith`: every $`u \in W^{1,p}(\Omega)` lies
+  in $`L^q(\Omega)` for $`q \le p^\star`.
+* {forward}`TauCeti.W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomainWith`: the
+  estimate $`\|u\|_{L^s(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}` for every finite $`s` with
+  $`1/p - 1/s < 1/n`, including $`p \ge n`, where there is no Sobolev conjugate.
+* {forward}`TauCeti.W1p.exists_sobolevEmbeddingL_of_isLipschitzDomain`,
+  {forward}`TauCeti.W1p.exists_eLpNorm_value_le_of_isLipschitzDomain`,
+  {forward}`TauCeti.W1p.memLp_value_of_isLipschitzDomain` and
+  {forward}`TauCeti.W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomain`: the same
+  on bounded Lipschitz domains of a Euclidean space, for every additive Haar measure.
+* {forward}`TauCeti.W1p.memLp_value_of_memLp_gradient_of_isLipschitzDomain`: on such a domain, a
+  function of $`W^{1,p}(\Omega)` whose gradient lies in $`L^q(\Omega)`, $`q < \infty`, has its value
+  in $`L^q(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.6.1, Theorem 2.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 4.12, Part I, Case B.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.6.1, Theorem 2.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 4.12, Part I, Case B.
 -/
 
 public section
@@ -83,9 +90,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0} {p pstar : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Sobolev embedding on bounded Lipschitz domains.** If `Ω ⊆ ℝ × E` is a bounded Lipschitz
-domain of dimension `n`, `1 ≤ p` and `1/p⋆ + 1/n = 1/p` with `p⋆ < ∞`, then inclusion is a
-continuous linear map `W^{1,p}(Ω) → L^{p⋆}(Ω)`. -/
+/-- *The Sobolev embedding on bounded Lipschitz domains.* If $`\Omega \subseteq \mathbb{R} \times E`
+is a bounded Lipschitz domain of dimension $`n`, $`1 \le p` and $`1/p^\star + 1/n = 1/p` with
+$`p^\star < \infty`, then inclusion is a continuous linear map
+$`W^{1,p}(\Omega) \to L^{p^\star}(\Omega)`. -/
 theorem W1p.exists_sobolevEmbeddingL_of_isLipschitzDomainWith (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ (WithLp 2 (ℝ × E)) : ℝ≥0∞)⁻¹ = p⁻¹)
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -98,9 +106,11 @@ theorem W1p.exists_sobolevEmbeddingL_of_isLipschitzDomainWith (hpstar : pstar �
   obtain ⟨S, -, hS⟩ := W1p.exists_sobolevEmbeddingL_of_restrictL_comp_eq_id hpstar hexp hT
   exact ⟨S, hS⟩
 
-/-- **The Sobolev inequality on bounded Lipschitz domains.** If `Ω ⊆ ℝ × E` is a bounded Lipschitz
-domain of dimension `n`, `1 ≤ p` and `1/p⋆ + 1/n = 1/p` with `p⋆ < ∞`, then for every `q ≤ p⋆`
-there is a constant `C` with `‖u‖_{L^q(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}` for all `u ∈ W^{1,p}(Ω)`. -/
+/-- *The Sobolev inequality on bounded Lipschitz domains.* If
+$`\Omega \subseteq \mathbb{R} \times E` is a bounded Lipschitz domain of dimension $`n`, $`1 \le p`
+and $`1/p^\star + 1/n = 1/p` with $`p^\star < \infty`, then for every $`q \le p^\star` there is a
+constant $`C` with $`\|u\|_{L^q(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}` for all
+$`u \in W^{1,p}(\Omega)`. -/
 theorem W1p.exists_eLpNorm_value_le_of_isLipschitzDomainWith (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ (WithLp 2 (ℝ × E)) : ℝ≥0∞)⁻¹ = p⁻¹)
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -111,9 +121,9 @@ theorem W1p.exists_eLpNorm_value_le_of_isLipschitzDomainWith (hpstar : pstar ≠
   obtain ⟨S, hS⟩ := W1p.exists_sobolevEmbeddingL_of_isLipschitzDomainWith hpstar hexp hΩ hb
   exact W1p.exists_eLpNorm_value_le_of_ae_eq hb.measure_lt_top.ne hq S hS
 
-/-- **Integrability on bounded Lipschitz domains.** If `Ω ⊆ ℝ × E` is a bounded Lipschitz domain
-of dimension `n`, every `u ∈ W^{1,p}(Ω)` lies in `L^q(Ω)` for every `q ≤ p⋆`, where
-`1/p⋆ + 1/n = 1/p` and `p⋆ < ∞`. -/
+/-- *Integrability on bounded Lipschitz domains.* If $`\Omega \subseteq \mathbb{R} \times E` is a
+bounded Lipschitz domain of dimension $`n`, every $`u \in W^{1,p}(\Omega)` lies in $`L^q(\Omega)`
+for every $`q \le p^\star`, where $`1/p^\star + 1/n = 1/p` and $`p^\star < \infty`. -/
 theorem W1p.memLp_value_of_isLipschitzDomainWith (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ (WithLp 2 (ℝ × E)) : ℝ≥0∞)⁻¹ = p⁻¹)
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -126,10 +136,11 @@ theorem W1p.memLp_value_of_isLipschitzDomainWith (hpstar : pstar ≠ ∞)
     isFiniteMeasure_restrict.2 hb.measure_lt_top.ne
   exact memLp_iff_eLpNorm_of_isFiniteMeasure.2 ((hC u).trans_lt hfin)
 
-/-- **The Sobolev inequality on bounded Lipschitz domains for subcritical exponents.** If
-`Ω ⊆ ℝ × E` is a bounded Lipschitz domain of dimension `n` and `1 ≤ p`, then for every finite `s`
-with `1/p - 1/s < 1/n` there is a constant `C` with `‖u‖_{L^s(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}` for all
-`u ∈ W^{1,p}(Ω)`. For `p < n` this is every `s < p⋆`; for `p ≥ n` it is every finite `s`. -/
+/-- *The Sobolev inequality on bounded Lipschitz domains for subcritical exponents.* If
+$`\Omega \subseteq \mathbb{R} \times E` is a bounded Lipschitz domain of dimension $`n` and
+$`1 \le p`, then for every finite {lean}`s` with $`1/p - 1/s < 1/n` there is a constant $`C` with
+$`\|u\|_{L^s(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}` for all $`u \in W^{1,p}(\Omega)`. For $`p < n`
+this is every $`s < p^\star`; for $`p \ge n` it is every finite {lean}`s`. -/
 theorem W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomainWith {s : ℝ≥0∞}
     (hs : s ≠ ∞) (hps : p⁻¹ < s⁻¹ + (finrank ℝ (WithLp 2 (ℝ × E)) : ℝ≥0∞)⁻¹)
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -186,9 +197,10 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {Ω : Opens F} {mu : Measure F} [mu.IsAddHaarMeasure]
   {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {p pstar : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- An `Lˢ` bound on the values that holds on every bounded Lipschitz domain of every model space
-`ℝ × E₀` holds, for Lebesgue measure, on a bounded Lipschitz domain `Ω` of `F`: a boundary chart
-carries `Ω` onto such a domain, and the tangential model `E` inherits an inner product from `F`. -/
+/-- An $`L^s` bound on the values that holds on every bounded Lipschitz domain of every model space
+$`\mathbb{R} \times E_0` holds, for Lebesgue measure, on a bounded Lipschitz domain {lean}`Ω` of
+{lean}`F`: a boundary chart carries {lean}`Ω` onto such a domain, and the tangential model {lean}`E`
+inherits an inner product from {lean}`F`. -/
 private theorem exists_eLpNorm_value_le_volume_of_isLipschitzDomain [Nontrivial F]
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {s : ℝ≥0∞}
     (H : ∀ (E₀ : Type u) [NormedAddCommGroup E₀] [InnerProductSpace ℝ E₀] [FiniteDimensional ℝ E₀]
@@ -212,11 +224,12 @@ private theorem exists_eLpNorm_value_le_volume_of_isLipschitzDomain [Nontrivial 
     (g.lipschitzWith.isBounded_image hb) e.toLinearEquiv.finrank_eq.symm
   exact ⟨C, W1p.eLpNorm_value_le_of_affineIsometryEquiv g (g.toHomeomorph.preimage_image _).symm hC⟩
 
-/-- **The Sobolev inequality on bounded Lipschitz domains of a Euclidean space.** Let `Ω` be a
-bounded Lipschitz domain in a finite-dimensional real inner product space `F` of dimension `n`,
-such as `EuclideanSpace ℝ (Fin n)`, and let `μ` be an additive Haar measure on `F`. If `1 ≤ p` and
-`1/p⋆ + 1/n = 1/p` with `p⋆ < ∞`, then for every `q ≤ p⋆` there is a constant `C` with
-`‖u‖_{L^q(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}` for all `u ∈ W^{1,p}(Ω)`. -/
+/-- *The Sobolev inequality on bounded Lipschitz domains of a Euclidean space.* Let {lean}`Ω` be a
+bounded Lipschitz domain in a finite-dimensional real inner product space {lean}`F` of dimension
+$`n`, such as {forward_lean}`EuclideanSpace ℝ (Fin n)`, and let $`\mu` be an additive Haar measure
+on {lean}`F`. If $`1 \le p` and $`1/p^\star + 1/n = 1/p` with $`p^\star < \infty`, then for every
+$`q \le p^\star` there is a constant $`C` with $`\|u\|_{L^q(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}`
+for all $`u \in W^{1,p}(\Omega)`. -/
 theorem W1p.exists_eLpNorm_value_le_of_isLipschitzDomain (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ F : ℝ≥0∞)⁻¹ = p⁻¹) (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) {q : ℝ≥0∞} (hq : q ≤ pstar) :
@@ -232,10 +245,11 @@ theorem W1p.exists_eLpNorm_value_le_of_isLipschitzDomain (hpstar : pstar ≠ ∞
     (exists_eLpNorm_value_le_volume_of_isLipschitzDomain hΩ hb fun _ _ _ _ _ _ _ _ hL hbW hn =>
       W1p.exists_eLpNorm_value_le_of_isLipschitzDomainWith hpstar (by rwa [hn]) hL hbW hq)
 
-/-- **The Sobolev embedding on bounded Lipschitz domains of a Euclidean space.** Let `Ω` be a
-bounded Lipschitz domain in a finite-dimensional real inner product space `F` of dimension `n` and
-let `μ` be an additive Haar measure on `F`. If `1 ≤ p` and `1/p⋆ + 1/n = 1/p` with `p⋆ < ∞`, then
-inclusion is a continuous linear map `W^{1,p}(Ω) → L^{p⋆}(Ω)`. -/
+/-- *The Sobolev embedding on bounded Lipschitz domains of a Euclidean space.* Let {lean}`Ω` be a
+bounded Lipschitz domain in a finite-dimensional real inner product space {lean}`F` of dimension
+$`n` and let $`\mu` be an additive Haar measure on {lean}`F`. If $`1 \le p` and
+$`1/p^\star + 1/n = 1/p` with $`p^\star < \infty`, then inclusion is a continuous linear map
+$`W^{1,p}(\Omega) \to L^{p^\star}(\Omega)`. -/
 theorem W1p.exists_sobolevEmbeddingL_of_isLipschitzDomain (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ F : ℝ≥0∞)⁻¹ = p⁻¹) (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) :
@@ -246,10 +260,10 @@ theorem W1p.exists_sobolevEmbeddingL_of_isLipschitzDomain (hpstar : pstar ≠ �
   W1p.exists_lpEmbeddingL_of_eLpNorm_value_le subset_rfl
     (W1p.exists_eLpNorm_value_le_of_isLipschitzDomain hpstar hexp hΩ hb le_rfl)
 
-/-- **Integrability on bounded Lipschitz domains of a Euclidean space.** If `Ω` is a bounded
-Lipschitz domain in a finite-dimensional real inner product space of dimension `n` with an
-additive Haar measure, every `u ∈ W^{1,p}(Ω)` lies in `L^q(Ω)` for every `q ≤ p⋆`, where
-`1/p⋆ + 1/n = 1/p` and `p⋆ < ∞`. -/
+/-- *Integrability on bounded Lipschitz domains of a Euclidean space.* If {lean}`Ω` is a bounded
+Lipschitz domain in a finite-dimensional real inner product space of dimension $`n` with an additive
+Haar measure, every $`u \in W^{1,p}(\Omega)` lies in $`L^q(\Omega)` for every $`q \le p^\star`,
+where $`1/p^\star + 1/n = 1/p` and $`p^\star < \infty`. -/
 theorem W1p.memLp_value_of_isLipschitzDomain (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ F : ℝ≥0∞)⁻¹ = p⁻¹) (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) {q : ℝ≥0∞} (hq : q ≤ pstar) (u : W1p mu Ω p) :
@@ -260,12 +274,12 @@ theorem W1p.memLp_value_of_isLipschitzDomain (hpstar : pstar ≠ ∞)
     isFiniteMeasure_restrict.2 hb.measure_lt_top.ne
   exact memLp_iff_eLpNorm_of_isFiniteMeasure.2 ((hC u).trans_lt (by finiteness))
 
-/-- **The Sobolev inequality on bounded Lipschitz domains of a Euclidean space for subcritical
-exponents.** If `Ω` is a bounded Lipschitz domain in a nontrivial finite-dimensional real inner
-product space `F` of dimension `n`, `μ` is an additive Haar measure on `F` and `1 ≤ p`, then for
-every finite `s` with `1/p - 1/s < 1/n` there is a constant `C` with
-`‖u‖_{L^s(Ω)} ≤ C ‖u‖_{W^{1,p}(Ω)}` for all `u ∈ W^{1,p}(Ω)`. For `p < n` this is every `s < p⋆`;
-for `p ≥ n` it is every finite `s`. -/
+/-- *The Sobolev inequality on bounded Lipschitz domains of a Euclidean space for subcritical
+exponents.* If {lean}`Ω` is a bounded Lipschitz domain in a nontrivial finite-dimensional real inner
+product space {lean}`F` of dimension $`n`, $`\mu` is an additive Haar measure on {lean}`F` and
+$`1 \le p`, then for every finite {lean}`s` with $`1/p - 1/s < 1/n` there is a constant $`C` with
+$`\|u\|_{L^s(\Omega)} \le C \|u\|_{W^{1,p}(\Omega)}` for all $`u \in W^{1,p}(\Omega)`. For $`p < n`
+this is every $`s < p^\star`; for $`p \ge n` it is every finite {lean}`s`. -/
 theorem W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomain [Nontrivial F]
     {s : ℝ≥0∞} (hs : s ≠ ∞) (hps : p⁻¹ < s⁻¹ + (finrank ℝ F : ℝ≥0∞)⁻¹)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
@@ -276,9 +290,10 @@ theorem W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomain [No
       W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomainWith hs (by rwa [hn]) hL
         hbW)
 
-/-- The bootstrap behind `TauCeti.W1p.memLp_value_of_memLp_gradient_of_isLipschitzDomain`, by
-induction on the number `k` of steps: each step raises the exponent `p` to `t` with
-`1/t = 1/p - 1/(2n)`, a subcritical gain, until the gain from `p` to `q` is itself subcritical. -/
+/-- The bootstrap behind {forward}`TauCeti.W1p.memLp_value_of_memLp_gradient_of_isLipschitzDomain`,
+by induction on the number {lean}`k` of steps: each step raises the exponent {lean}`p` to $`t` with
+$`1/t = 1/p - 1/(2n)`, a subcritical gain, until the gain from {lean}`p` to {lean}`q` is itself
+subcritical. -/
 private theorem memLp_value_of_memLp_gradient_of_isLipschitzDomain_aux [Nontrivial F]
     {q : ℝ≥0∞} (hq : q ≠ ∞) (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
     (k : ℕ) : ∀ {p : ℝ≥0∞} [Fact (1 ≤ p)] (u : W1p mu Ω p),
@@ -333,11 +348,12 @@ private theorem memLp_value_of_memLp_gradient_of_isLipschitzDomain_aux [Nontrivi
     refine ENNReal.sub_lt_of_lt_add (hhalf.le.trans hdp) ?_
     rwa [Nat.cast_succ, add_mul, one_mul, ← add_assoc] at hp
 
-/-- **Integrability of the gradient gives integrability of the value on bounded Lipschitz
-domains.** Let `Ω` be a bounded Lipschitz domain in a finite-dimensional real inner product space
-`F`, let `μ` be an additive Haar measure on `F` and let `1 ≤ p` and `q < ∞`. If
-`u ∈ W^{1,p}(Ω)` has its weak gradient in `L^q(Ω)`, then its value lies in `L^q(Ω)`, so that
-`u ∈ W^{1,q}(Ω)` (`TauCeti.W1p.exists_value_gradient_ae_eq_of_memLp`). -/
+/-- *Integrability of the gradient gives integrability of the value on bounded Lipschitz domains.*
+Let {lean}`Ω` be a bounded Lipschitz domain in a finite-dimensional real inner product space
+{lean}`F`, let $`\mu` be an additive Haar measure on {lean}`F` and let $`1 \le p` and $`q < \infty`.
+If $`u \in W^{1,p}(\Omega)` has its weak gradient in $`L^q(\Omega)`, then its value lies in
+$`L^q(\Omega)`, so that $`u \in W^{1,q}(\Omega)`
+({name}`TauCeti.W1p.exists_value_gradient_ae_eq_of_memLp`). -/
 theorem W1p.memLp_value_of_memLp_gradient_of_isLipschitzDomain {q : ℝ≥0∞} (hq : q ≠ ∞)
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
     {u : W1p mu Ω p} (hu : MemLp (W1p.gradient u) q (mu.restrict (Ω : Set F))) :

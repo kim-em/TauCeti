@@ -11,6 +11,9 @@ import TauCeti.Analysis.Sobolev.Strip.Glued.Kernel
 import TauCeti.LinearAlgebra.FiniteDimensional.Kernel
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting the kernel of a cylinder operator glued into the end of an operator on a band-chart domain
@@ -19,75 +22,78 @@ At the boundary of a one-parameter family of Floer solutions on a punctured Riem
 solution breaks off a Floer cylinder at one of its ends. The Fredholm index of the linearized
 operator is additive under this degeneration, and the linear part of the argument compares the
 kernel of the operator glued along a long neck with the kernels of the two pieces. This file proves
-the upper bound, for first-order operators on a domain `U` of the plane with a conformal band
-chart `φ` (`TauCeti.ConformalBandChart`) into whose end the operator of a cylinder is glued: for
-long necks the kernel of the glued operator is at most as large as the kernels of the pieces
+the upper bound, for first-order operators on a domain $`U` of the plane with a conformal band chart
+$`\varphi` ({name}`TauCeti.ConformalBandChart`) into whose end the operator of a cylinder is glued:
+for long necks the kernel of the glued operator is at most as large as the kernels of the pieces
 together. The end charts of the pair of pants and the end lift of the PSS planes are such charts.
 
-The setting is that of `TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing`. The operator `D` on
-`U` acts from `W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially bounded coefficient field `M`
-on the conformal jets of a weight `ρ`, the operator `D_N` of the cylinder through an essentially
-bounded coefficient field `N`, and their ends match along `φ`. Sections of the cylinder are moved
-to `U` by a far-end transfer `Tr`, which on `L²` jets is the transfer along `φ` with a cutoff `β`
-whose jet coefficient is bounded and, beyond some height `a`, is that of the cutoff `1`; beyond
-`a` the conformal scale `r` of the chart and the weight also satisfy `r √ρ ≥ 1`. The pieces are
-stabilized by bounded linear maps `ι₁ : S₁ → L²(U)` and `ι₂ : S₂ → L²`, the sections `ι₁ σ₁`
-vanishing beyond the height `T` and the sections `ι₂ σ₂` for `s < -T`, with kernels `E₁` and `E₂`
-of the stabilized operators `A₁ (ξ, σ) = D ξ + ι₁ σ` and `A₂ (ξ, σ) = D_N ξ + ι₂ σ`. A first-order
-operator `D'` on `U` whose coefficient field is close to `M` below the height `R` and to the
-translated cylinder field `N(s - 2R, t)` beyond it is stabilized by the glued stabilizer `j_R`
-(`TauCeti.ConformalBandChart.endGluedStabilizer`), with kernel `E'` of
-`A' (ξ, σ₁, σ₂) = D' ξ + j_R (σ₁, σ₂)`.
+The setting is that of {module}`TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing`. The operator
+$`D` on $`U` acts from $`W^{1,2}_0(U, V)` to $`L^2(U, W)` through an essentially bounded coefficient
+field $`M` on the conformal jets of a weight $`\rho`, the operator $`D_N` of the cylinder through an
+essentially bounded coefficient field $`N`, and their ends match along $`\varphi`. Sections of the
+cylinder are moved to $`U` by a far-end transfer $`\operatorname{Tr}`, which on $`L^2` jets is the
+transfer along $`\varphi` with a cutoff $`\beta` whose jet coefficient is bounded and, beyond some
+height $`a`, is that of the cutoff $`1`; beyond $`a` the conformal scale $`r` of the chart and the
+weight also satisfy $`r \sqrt{\rho} \ge 1`. The pieces are stabilized by bounded linear maps
+$`\iota_1 : S_1 \to L^2(U)` and $`\iota_2 : S_2 \to L^2`, the sections $`\iota_1 \sigma_1` vanishing
+beyond the height $`T` and the sections $`\iota_2 \sigma_2` for $`s < -T`, with kernels $`E_1` and
+$`E_2` of the stabilized operators $`A_1 (\xi, \sigma) = D \xi + \iota_1 \sigma` and
+$`A_2 (\xi, \sigma) = D_N \xi + \iota_2 \sigma`. A first-order operator $`D'` on $`U` whose
+coefficient field is close to $`M` below the height $`R` and to the translated cylinder field
+$`N(s - 2R, t)` beyond it is stabilized by the glued stabilizer $`j_R`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`), with kernel $`E'` of
+$`A' (\xi, \sigma_1, \sigma_2) = D' \xi + j_R (\sigma_1, \sigma_2)`.
 
-**Cutting.** An element `ξ` of `W^{1,2}_0(U, V)` is read along the chart with a fixed cutoff `χ`,
-which vanishes near the end `s → -∞` of the band, where `r √ρ` may tend to `0`, and is `1` beyond
-some height `c` (`TauCeti.ConformalBandChart.restrictH1`). Let `β_R(s) = ψ(2 s / R - 1)` be the
-slowly varying cutoff (`TauCeti.slowCutoff`), `0` below `R / 2` and `1` beyond `R`. An element
-`(ξ, σ₁, σ₂)` of `E'` is cut into two pieces:
+*Cutting.* An element $`\xi` of $`W^{1,2}_0(U, V)` is read along the chart with a fixed cutoff
+$`\chi`, which vanishes near the end $`s \to -\infty` of the band, where $`r \sqrt{\rho}` may tend
+to $`0`, and is $`1` beyond some height $`c` ({name}`TauCeti.ConformalBandChart.restrictH1`). Let
+$`\beta_R(s) = \psi(2 s / R - 1)` be the slowly varying cutoff ({name}`TauCeti.slowCutoff`), $`0`
+below $`R / 2` and $`1` beyond $`R`. An element $`(\xi, \sigma_1, \sigma_2)` of $`E'` is cut into
+two pieces:
 
-* the cylinder piece `(y(· + 2R, ·), σ₂)`, where `y = β_R χ (ξ ∘ φ)` is `ξ` read along the chart
-  and cut off, translated back to the frame of `D_N`;
-* the piece `(ξ - Tr y, σ₁)` on `U`.
+* the cylinder piece $`(y(\cdot + 2R, \cdot), \sigma_2)`, where
+  $`y = \beta_R \chi (\xi \circ \varphi)` is $`\xi` read along the chart and cut off, translated
+  back to the frame of $`D_N`;
+* the piece $`(\xi - \operatorname{Tr} y, \sigma_1)` on $`U`.
 
-The two first components add up to `ξ` after transferring the cylinder piece back. Both pieces
+The two first components add up to $`\xi` after transferring the cylinder piece back. Both pieces
 nearly lie in the kernels of the pieces:
 
-* Read along the chart, `Tr y` is `β_R ξ` plus `β_R'` times a term of the size of `ξ`, since
-  beyond `R / 2` the transfer inverts the reading along the chart
-  (`TauCeti.ConformalBandChart.transferCoeff_one_restrictCoeff_apply`). So the operator of `M` on
-  the piece on `U` is `(1 - β_R) D ξ` up to that term. By the supports of the stabilizers,
-  `(1 - β_R) D' ξ = -ι₁ σ₁`, and `M'` is within `δ` of `M` on the support of `1 - β_R`, below
-  `R`.
-* The cylinder piece is `D_N` of a cut-off section on which, read along the chart,
-  `β_R D' ξ = -(ι₂ σ₂)(· - 2R, ·)`, and the strip estimate
-  `TauCeti.StripSobolev.norm_coprod_translate_cutoffL_le` applies, with the closeness of the glued
-  field to the translated cylinder field of
-  `TauCeti.ConformalBandChart.ae_norm_comp_sub_le`.
+* Read along the chart, $`\operatorname{Tr} y` is $`\beta_R \xi` plus $`\beta_R'` times a term of
+  the size of $`\xi`, since beyond $`R / 2` the transfer inverts the reading along the chart
+  ({name}`TauCeti.ConformalBandChart.transferCoeff_one_restrictCoeff_apply`). So the operator of
+  $`M` on the piece on $`U` is $`(1 - \beta_R) D \xi` up to that term. By the supports of the
+  stabilizers, $`(1 - \beta_R) D' \xi = -\iota_1 \sigma_1`, and $`M'` is within $`\delta` of $`M` on
+  the support of $`1 - \beta_R`, below $`R`.
+* The cylinder piece is $`D_N` of a cut-off section on which, read along the chart,
+  $`\beta_R D' \xi = -(\iota_2 \sigma_2)(\cdot - 2R, \cdot)`, and the strip estimate
+  {name}`TauCeti.StripSobolev.norm_coprod_translate_cutoffL_le` applies, with the closeness of the
+  glued field to the translated cylinder field of
+  {name}`TauCeti.ConformalBandChart.ae_norm_comp_sub_le`.
 
-Projecting the pieces to `E₁` and `E₂` along the ranges of right inverses `Q₁` and `Q₂` of `A₁` and
-`A₂` is therefore injective on `E'` once the errors are small compared with `‖Q₁‖` and `‖Q₂‖`: an
-element with both projections zero is bounded by a small multiple of itself. Hence `E'` is
-finite-dimensional with `dim E' ≤ dim E₁ + dim E₂` for long necks
-(`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`).
+Projecting the pieces to $`E_1` and $`E_2` along the ranges of right inverses $`Q_1` and $`Q_2` of
+$`A_1` and $`A_2` is therefore injective on $`E'` once the errors are small compared with $`\|Q_1\|`
+and $`\|Q_2\|`: an element with both projections zero is bounded by a small multiple of itself.
+Hence $`E'` is finite-dimensional with $`\dim E' \le \dim E_1 + \dim E_2` for long necks
+({forward}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`).
 
 This is the analogue, for a cylinder glued into the end of a domain of the plane, of the cutting
-half of the kernel comparison for two cylinder operators glued along a long neck (in the namespace
-`TauCeti.StripSobolev`,
-`exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`). The reverse
-inequality comes from pregluing the kernels of the pieces
-(`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`).
+half of the kernel comparison for two cylinder operators glued along a long neck
+({name (full := TauCeti.StripSobolev.exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq)}`StripSobolev.exists_forall_ge_finiteDimensional_and_finrank_ker_coprod_jetOperator_gluedCoeff_eq`).
+The reverse inequality comes from pregluing the kernels of the pieces
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Kernel")}`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`).
 
 ## Main results
 
-* `TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`: for
-  long necks the kernel of the stabilized glued operator is finite-dimensional, of dimension at most
-  `dim E₁ + dim E₂`.
+* {forward}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`:
+  for long necks the kernel of the stabilized glued operator is finite-dimensional, of dimension at
+  most $`\dim E_1 + \dim E_2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on linear gluing and the kernel of the glued operator through cutting.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -117,9 +123,9 @@ section Coeff
 
 variable {β : ℝ × ℝ → ℝ} {a c : ℝ} {χ : ℝ → ℝ}
 
-/-- **The transfer inverts the reading along the chart.** Where the cutoff `β` of the transfer is
-`1` to first order, `r √ρ ≥ 1` and the cutoff `χ` of the reading is locally `1`, a conformal jet
-read along the chart and transferred back is the jet itself. -/
+/-- *The transfer inverts the reading along the chart.* Where the cutoff {lean}`β` of the transfer
+is $`1` to first order, $`r \sqrt{\rho} \ge 1` and the cutoff {lean}`χ` of the reading is locally
+$`1`, a conformal jet read along the chart and transferred back is the jet itself. -/
 private theorem transferCoeff_restrictCoeff_eq_self
     (hβ1 : ∀ ζ : ℝ × ℝ, a ≤ ζ.1 →
       Φ.transferCoeff (V := V) ρ β ζ = Φ.transferCoeff ρ (fun _ ↦ 1) ζ)
@@ -132,12 +138,12 @@ private theorem transferCoeff_restrictCoeff_eq_self
     h1.eq_of_nhds, h1.deriv_eq]
   simp
 
-/-- **A jet read along the chart, cut off and transferred back.** For `R ≥ 2a` and `R > 2c`,
-reading a conformal jet `v` along the chart with the cutoff `χ`, multiplying it by the slow cutoff
-`β_R` and transferring it back with the cutoff `β` gives `β_R v + β_R' Ψ v`, where `Ψ v` is the
-transfer with the cutoff `1` of the value of the read jet placed in the `s`-derivative slot. Beyond
-the height `R / 2` this is the inversion of the reading by the transfer; below it both sides
-vanish. -/
+/-- *A jet read along the chart, cut off and transferred back.* For $`R \ge 2a` and $`R > 2c`,
+reading a conformal jet {lean}`v` along the chart with the cutoff {lean}`χ`, multiplying it by the
+slow cutoff $`\beta_R` and transferring it back with the cutoff {lean}`β` gives
+$`\beta_R v + \beta_R' \Psi v`, where $`\Psi v` is the transfer with the cutoff $`1` of the value of
+the read jet placed in the $`s`-derivative slot. Beyond the height $`R / 2` this is the inversion of
+the reading by the transfer; below it both sides vanish. -/
 private theorem transferCoeff_cutoffCoeff_restrictCoeff
     (hβ1 : ∀ ζ : ℝ × ℝ, a ≤ ζ.1 →
       Φ.transferCoeff (V := V) ρ β ζ = Φ.transferCoeff ρ (fun _ ↦ 1) ζ)
@@ -156,8 +162,8 @@ private theorem transferCoeff_cutoffCoeff_restrictCoeff
 
 end Coeff
 
-/-- The transfer with the cutoff `1` of a jet with only an `s`-derivative component `e` has norm at
-most `‖e‖`: it is `(0, (a / r) e, (b / r) e)` for the unit vector `(a, b) / r`. -/
+/-- The transfer with the cutoff $`1` of a jet with only an $`s`-derivative component {lean}`e` has
+norm at most $`\|e\|`: it is $`(0, (a / r) e, (b / r) e)` for the unit vector $`(a, b) / r`. -/
 private theorem norm_transferCoeff_one_sSlot_le (ζ : ℝ × ℝ) (e : V) :
     ‖Φ.transferCoeff ρ (fun _ ↦ 1) ζ (0, e, 0)‖ ≤ ‖e‖ := by
   have hr := Φ.scale_pos ζ
@@ -170,12 +176,13 @@ private theorem norm_transferCoeff_one_sSlot_le (ζ : ℝ × ℝ) (e : V) :
   exact norm_prod_le_iff.2 ⟨by simp, norm_prod_le_iff.2
     ⟨hsm _ (Φ.abs_fst_fderiv_chart_le ζ), hsm _ (Φ.abs_snd_fderiv_chart_le ζ)⟩⟩
 
-/-- **The pointwise estimate of the piece on `U`.** At a point of height `s` of the chart, let `m`
-and `m'` be the coefficients of `D` and `D'`, `v` the jet of `ξ` and `i₁`, `i₂` the values of
-`ι₁ σ₁` and of the translated `ι₂ σ₂`, with `m' v + i₁ + i₂ = 0`, `i₁ = 0` beyond the height `T`
-and `i₂ = 0` below `2R - T`. Then `m (v - (β_R v + b' Ψ)) + i₁` is `(1 - β_R) (m - m') v - b' m Ψ`,
-of norm at most `(δ + d K B) ‖v‖` when `‖m‖ ≤ B`, `|b'| ≤ d`, `‖Ψ‖ ≤ K ‖v‖` and `‖m' - m‖ ≤ δ`
-below `R`. -/
+/-- *The pointwise estimate of the piece on $`U`.* At a point of height {lean}`s` of the chart, let
+{lean}`m` and {lean}`m'` be the coefficients of $`D` and $`D'`, {lean}`v` the jet of $`\xi` and
+{lean}`i₁`, {lean}`i₂` the values of $`\iota_1 \sigma_1` and of the translated $`\iota_2 \sigma_2`,
+with {lean}`m' v + i₁ + i₂ = 0`, $`i_1 = 0` beyond the height {lean}`T` and $`i_2 = 0` below
+$`2R - T`. Then $`m (v - (\beta_R v + b' \Psi)) + i_1` is $`(1 - \beta_R) (m - m') v - b' m \Psi`,
+of norm at most $`(\delta + d K B) \|v\|` when $`\|m\| \le B`, $`|b'| \le d`,
+$`\|\Psi\| \le K \|v\|` and $`\|m' - m\| \le \delta` below {lean}`R`. -/
 private theorem norm_apply_sub_slowCutoff_add_le {R δ d B K T s b' : ℝ} (hR : 0 < R)
     (hTR : 2 * T ≤ R) (hδ : 0 ≤ δ) (hd : |b'| ≤ d) {m m' : V × V × V →L[ℝ] W} (hB : ‖m‖ ≤ B)
     {v Ψ : V × V × V} (hΨ : ‖Ψ‖ ≤ K * ‖v‖) {i₁ i₂ : W} (hk : m' v + i₁ + i₂ = 0)
@@ -216,8 +223,8 @@ private theorem norm_apply_sub_slowCutoff_add_le {R δ d B K T s b' : ℝ} (hR :
 
 /-! ### The two pieces nearly lie in the kernels of the pieces -/
 
-/-- The kernel equation `D' ξ + ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·) = 0` of the stabilized glued operator,
-read along the chart, at almost every point. -/
+/-- The kernel equation $`D' \xi + \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot) = 0` of
+the stabilized glued operator, read along the chart, at almost every point. -/
 private theorem ae_kernel_chart {R : ℝ} {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM' : MemLp M' ∞ (volume.restrict U)) {ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U)}
     {ι₂ : S₂ →L[ℝ] Lp W 2 stripMeasure} {x : ConformalSobolev.H1 V U ρ} {σ : S₁ × S₂}
@@ -242,7 +249,7 @@ private theorem ae_kernel_chart {R : ℝ} {M' : ℝ × ℝ → V × V × V →L[
   rw [hker, h₄, Pi.zero_apply, Pi.add_apply, h₂, Pi.add_apply, h₃] at h₁
   exact h₁.symm
 
-/-- Read along the chart, the sections `ι₁ σ` vanish beyond the height `T`. -/
+/-- Read along the chart, the sections {lean}`ι₁ σ` vanish beyond the height {lean}`T`. -/
 private theorem ae_lpEquiv_symm_eq_zero {T : ℝ} {ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U)}
     (hι₁ : ∀ σ, ∀ᵐ z ∂(volume.restrict U), T < (Φ.bandCoord z).1 → ι₁ σ z = 0) (σ : S₁) :
     ∀ᵐ ζ ∂stripMeasure, T < ζ.1 → Φ.lpEquiv.symm (ι₁ σ) ζ = 0 := by
@@ -255,12 +262,14 @@ section Pieces
 variable {β : ℝ × ℝ → ℝ} {Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ} {a c : ℝ}
   {χ : ℝ → ℝ} {y₀ : ConformalSobolev.H1 V U ρ →L[ℝ] CylinderSobolev.H1 V}
 
-/-- **The piece on `U` nearly lies in the kernel.** Let `(ξ, σ₁, σ₂)` lie in the kernel of the
-stabilized glued operator, with `ι₁ σ₁` vanishing beyond the height `T ≤ R / 2` and `ι₂ σ₂` for
-`s < -T`, and `M'` within `δ` of `M` below the height `R`, and let `y₀` read sections of `U` along
-the chart with the cutoff `χ`, whose coefficient field is bounded by `K`. Then the stabilized
-operator of `U` applied to the piece `(ξ - Tr (β_R y₀ ξ), σ₁)` has norm at most `(δ + d K B) ‖ξ‖`,
-where `B` bounds `M` and `d` bounds the derivative of the slow cutoff. -/
+/-- *The piece on {lean}`U` nearly lies in the kernel.* Let $`(\xi, \sigma_1, \sigma_2)` lie in the
+kernel of the stabilized glued operator, with $`\iota_1 \sigma_1` vanishing beyond the height
+$`T \le R / 2` and $`\iota_2 \sigma_2` for $`s < -T`, and {lean}`M'` within {lean}`δ` of {lean}`M`
+below the height {lean}`R`, and let {lean}`y₀` read sections of {lean}`U` along the chart with the
+cutoff {lean}`χ`, whose coefficient field is bounded by {lean}`K`. Then the stabilized operator of
+{lean}`U` applied to the piece $`(\xi - \operatorname{Tr}(\beta_R(y_0, \xi)), \sigma_1)` has norm at
+most $`(\delta + d K B) \|\xi\|`, where {lean}`B` bounds {lean}`M` and {lean}`d` bounds the
+derivative of the slow cutoff. -/
 private theorem norm_coprod_endCut_fst_le
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -330,12 +339,14 @@ private theorem norm_coprod_endCut_fst_le
     (((Φ.restrictCoeff ρ χ ζ).le_opNorm (X ζ)).trans
       (mul_le_mul_of_nonneg_right (hχK ζ) (norm_nonneg _))))
 
-/-- **The cylinder piece nearly lies in the kernel.** Let `(ξ, σ₁, σ₂)` lie in the kernel of the
-stabilized glued operator, with `ι₁ σ₁` vanishing beyond the height `T ≤ R / 2` and `ι₂ σ₂` for
-`s < -T`, and let the coefficient field of `D'` read along the chart be within `ε` of the
-translated cylinder field where the slow cutoff is nonzero. Then the stabilized operator of the
-cylinder applied to the cylinder piece `((β_R y₀ ξ)(· + 2R, ·), σ₂)` has norm at most
-`(ε + d B) ‖y₀ ξ‖`, where `B` bounds `N` and `d` bounds the derivative of the slow cutoff. -/
+/-- *The cylinder piece nearly lies in the kernel.* Let $`(\xi, \sigma_1, \sigma_2)` lie in the
+kernel of the stabilized glued operator, with $`\iota_1 \sigma_1` vanishing beyond the height
+$`T \le R / 2` and $`\iota_2 \sigma_2` for $`s < -T`, and let the coefficient field of $`D'` read
+along the chart be within {lean}`ε` of the translated cylinder field where the slow cutoff is
+nonzero. Then the stabilized operator of the cylinder applied to the cylinder piece
+$`((\beta_R y_0 \xi)(\cdot + 2R, \cdot), \sigma_2)` has norm at most
+$`(\varepsilon + d B) \|y_0 \xi\|`, where {lean}`B` bounds {lean}`N` and {lean}`d` bounds the
+derivative of the slow cutoff. -/
 private theorem norm_coprod_endCut_snd_le
     (hβN : MemLp (Φ.transferCoeff (V := V) ρ β) ∞ stripMeasure)
     (hβ1 : ∀ ζ : ℝ × ℝ, a ≤ ζ.1 →
@@ -405,9 +416,10 @@ variable {β : ℝ × ℝ → ℝ} {Tr : CylinderSobolev.H1 V →L[ℝ] Conforma
   {χ : ℝ → ℝ} {y₀ : ConformalSobolev.H1 V U ρ →L[ℝ] CylinderSobolev.H1 V}
 
 /-- An element of the kernel of the stabilized glued operator whose two cut pieces are fixed by the
-projections `id - Qᵢ Aᵢ` vanishes, once the errors of the pieces are small compared with `‖Q₁‖`
-and `‖Q₂‖`: each piece is then bounded by `‖Qᵢ‖` times its small error, and the pieces control the
-element, since the piece on `U` plus the transfer of the cylinder piece is `ξ`. -/
+projections $`id - Q_i A_i` vanishes, once the errors of the pieces are small compared with
+$`\|Q_1\|` and $`\|Q_2\|`: each piece is then bounded by $`\|Q_i\|` times its small error, and the
+pieces control the element, since the piece on {lean}`U` plus the transfer of the cylinder piece is
+$`\xi`. -/
 private theorem eq_zero_of_endCut
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -496,11 +508,12 @@ private theorem eq_zero_of_endCut
       _ ≤ _ := mul_le_mul_of_nonneg_left (norm_fst_le v) (by positivity)
   exact norm_le_zero_iff.1 (by nlinarith [norm_nonneg v])
 
-/-- **Cutting is injective on the kernel of the glued operator.** Cutting an element of the kernel
-of the stabilized glued operator into the piece on `U` and the cylinder piece and projecting them
-to the kernels of the stabilized pieces along the ranges of the right inverses `Q₁` and `Q₂` is
-injective once the errors of the pieces are small compared with `‖Q₁‖` and `‖Q₂‖`. So the kernel
-of the glued operator is finite-dimensional, of dimension at most `dim E₁ + dim E₂`. -/
+/-- *Cutting is injective on the kernel of the glued operator.* Cutting an element of the kernel of
+the stabilized glued operator into the piece on {lean}`U` and the cylinder piece and projecting them
+to the kernels of the stabilized pieces along the ranges of the right inverses {lean}`Q₁` and
+{lean}`Q₂` is injective once the errors of the pieces are small compared with $`\|Q_1\|` and
+$`\|Q_2\|`. So the kernel of the glued operator is finite-dimensional, of dimension at most
+$`\dim E_1 + \dim E_2`. -/
 private theorem finiteDimensional_and_finrank_ker_endGluing_le_of_small
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -564,9 +577,9 @@ private theorem finiteDimensional_and_finrank_ker_endGluing_le_of_small
 
 end Kernel
 
-/-- The choice of `δ`, `ε₀` and of the neck length making the errors of the cut pieces small: with
-`δ = 1 / (4 (K₁ + K₂ (τ + 1) + 1))`, `ε₀ = 1 / (8 (K₂ + 1))` and
-`R ≥ 8 L (K K₁ B + K₂ B') + 1`, the combined error is at most `3 / 4`. -/
+/-- The choice of {lean}`δ`, {lean}`ε₀` and of the neck length making the errors of the cut pieces
+small: with $`\delta = 1 / (4 (K_1 + K_2 (\tau + 1) + 1))`, $`\varepsilon_0 = 1 / (8 (K_2 + 1))` and
+$`R \ge 8 L (K K_1 B + K_2 B') + 1`, the combined error is at most $`3 / 4`. -/
 private theorem cut_arith {K K₁ K₂ τ L B B' R δ ε₀ : ℝ} (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂)
     (hτ : 0 ≤ τ) (hR : 0 < R) (hδ : δ = 1 / (4 * (K₁ + K₂ * (τ + 1) + 1)))
     (hε₀ : ε₀ = 1 / (8 * (K₂ + 1))) (hRB : 8 * L * (K * K₁ * B + K₂ * B') + 1 ≤ R) :
@@ -590,9 +603,10 @@ private theorem cut_arith {K K₁ K₂ τ L B B' R δ ε₀ : ℝ} (hK₁ : 0 �
   rw [h]
   linarith
 
-/-- **The cutoff of the reading along the chart.** For `c > 0`, the slow cutoff `β_{2c}` is
-supported in `[c, ∞)` and is locally `1` beyond `2c`, with `|β_{2c}|, |β_{2c}'| ≤ max 1 (L / c)`
-for a bound `L` of the derivative of the smooth transition. -/
+/-- *The cutoff of the reading along the chart.* For $`c > 0`, the slow cutoff $`\beta_{2c}` is
+supported in $`[c, \infty)` and is locally $`1` beyond $`2c`, with
+$`|\beta_{2c}|, |\beta_{2c}'| \le \max 1 (L / c)` for a bound {lean}`L` of the derivative of the
+smooth transition. -/
 private theorem slowCutoff_two_mul_props {c L : ℝ} (hc : 0 < c)
     (hL : ∀ x, ‖deriv Real.smoothTransition x‖ ≤ L) :
     tsupport (slowCutoff (2 * c)) ⊆ Ici c ∧
@@ -608,11 +622,11 @@ private theorem slowCutoff_two_mul_props {c L : ℝ} (hc : 0 < c)
   · refine (abs_deriv_slowCutoff_le h2c hL s).trans (le_of_eq_of_le ?_ (le_max_right _ _))
     field_simp
 
-/-- **The reading along the chart.** If `r √ρ ≥ 1` beyond the height `a`, sections of `U` are
-read along a `C²` chart leaving every compact subset of `U` with the cutoff `χ = β_{c}`, for
-`c = 2 (|a| + 1)`, which vanishes below `c / 2 ≥ a`, where `r √ρ` may be small, and is locally `1`
-beyond `c`. The reading is a bounded operator `y₀` whose jet coefficient and norm are bounded by
-the same constant `K`. -/
+/-- *The reading along the chart.* If $`r \sqrt{\rho} \ge 1` beyond the height {lean}`a`, sections
+of {lean}`U` are read along a $`C^2` chart leaving every compact subset of {lean}`U` with the cutoff
+$`\chi = \beta_c`, for $`c = 2 (|a| + 1)`, which vanishes below $`c / 2 \ge a`, where
+$`r \sqrt{\rho}` may be small, and is locally $`1` beyond $`c`. The reading is a bounded operator
+$`y_0` whose jet coefficient and norm are bounded by the same constant $`K`. -/
 private theorem exists_restrictH1_cutoff (hρm : Measurable ρ) (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K) {a : ℝ}
     (hρ : ∀ ζ : ℝ × ℝ, a ≤ ζ.1 → 1 ≤ Φ.scale ζ * √(ρ (Φ.chart ζ))) :
@@ -645,29 +659,33 @@ private theorem exists_restrictH1_cutoff (hρm : Measurable ρ) (hφ : ContDiff 
     fun x ↦ Φ.coe_restrictH1 hρm hφ _ hend one_pos hrc hχB hχB' x,
     Φ.norm_restrictH1_apply_le hρm hφ _ hend one_pos hrc hχB hχB'⟩
 
-/-- **The kernel of a cylinder operator glued into the end of an operator on a band-chart domain is
-at most as large as the kernels of the pieces.** Let `Φ` be a conformal band chart of a domain `U`
-of the plane, whose chart `φ` is `C²` and leaves every compact subset of `U` as `s → +∞`, and let
-`ρ` be a measurable weight on `U`. Let `Tr` be a far-end transfer of sections of the cylinder to
-`U`: on `L²` jets the transfer along `φ` with a cutoff `β`, whose jet coefficient is bounded by `τ`
-and, beyond the height `a`, is that of the cutoff `1`; beyond `a` let also `r √ρ ≥ 1` for the
-conformal scale `r` of the chart. Let `D` be a first-order operator on `U`, realized from
-`W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially bounded coefficient field `M` on the
-conformal jets of `ρ`, and let `D_N` be a first-order operator on the cylinder `ℝ × S¹` with an
-essentially bounded coefficient field `N`. Suppose that their ends match: read along `φ`, the
-coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Let `ι₁ : S₁ → L²(U)` and `ι₂ : S₂ → L²` be bounded linear maps, the
-sections `ι₁ σ₁` vanishing beyond the height `T` and the sections `ι₂ σ₂` for `s < -T`, such that
-the stabilized operators `A₁ (ξ, σ) = D ξ + ι₁ σ` and `A₂ (ξ, σ) = D_N ξ + ι₂ σ` have bounded linear
-right inverses and finite-dimensional kernels `E₁` and `E₂`.
+/-- *The kernel of a cylinder operator glued into the end of an operator on a band-chart domain is
+at most as large as the kernels of the pieces.* Let {lean}`Φ` be a conformal band chart of a domain
+{lean}`U` of the plane, whose chart $`\varphi` is $`C^2` and leaves every compact subset of
+{lean}`U` as $`s \to +\infty`, and let {lean}`ρ` be a measurable weight on {lean}`U`. Let {lean}`Tr`
+be a far-end transfer of sections of the cylinder to {lean}`U`: on $`L^2` jets the transfer along
+$`\varphi` with a cutoff {lean}`β`, whose jet coefficient is bounded by {lean}`τ` and, beyond the
+height {lean}`a`, is that of the cutoff $`1`; beyond {lean}`a` let also $`r \sqrt{\rho} \ge 1` for
+the conformal scale $`r` of the chart. Let $`D` be a first-order operator on {lean}`U`, realized
+from $`W^{1,2}_0(U, V)` to $`L^2(U, W)` through an essentially bounded coefficient field {lean}`M`
+on the conformal jets of {lean}`ρ`, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`. Suppose that their
+ends match: read along $`\varphi`, the coefficient field of $`D` converges to $`G(t)` as
+$`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let
+$`\iota_1 : S_1 \to L^2(U)` and $`\iota_2 : S_2 \to L^2` be bounded linear maps, the sections
+$`\iota_1 \sigma_1` vanishing beyond the height {lean}`T` and the sections $`\iota_2 \sigma_2` for
+$`s < -T`, such that the stabilized operators $`A_1 (\xi, \sigma) = D \xi + \iota_1 \sigma` and
+$`A_2 (\xi, \sigma) = D_N \xi + \iota_2 \sigma` have bounded linear right inverses and
+finite-dimensional kernels $`E_1` and $`E_2`.
 
-Then there are `δ > 0` and `R₀` such that for every `R ≥ R₀` and every first-order operator `D'`
-on `U` whose essentially bounded coefficient field `M'` is within `δ` of `M` where the height is
-below `R` and, read along `φ`, within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost
-everywhere, the kernel `E'` of the stabilized operator `(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with
-the glued stabilizer `j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)`
-(`TauCeti.ConformalBandChart.endGluedStabilizer`) is finite-dimensional, with
-`dim E' ≤ dim E₁ + dim E₂`. -/
+Then there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0` and every first-order
+operator $`D'` on {lean}`U` whose essentially bounded coefficient field $`M'` is within $`\delta` of
+{lean}`M` where the height is below $`R` and, read along $`\varphi`, within $`\delta` of the
+translate $`N(s - 2R, t)` where $`s \ge R`, almost everywhere, the kernel $`E'` of the stabilized
+operator $`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued
+stabilizer $`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`) is finite-dimensional, with
+$`\dim E' \le \dim E_1 + \dim E_2`. -/
 theorem exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le (hρm : Measurable ρ)
     (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)

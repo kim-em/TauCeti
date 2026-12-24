@@ -18,69 +18,79 @@ import TauCeti.Topology.Constructions.SumProd
 import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import TauCeti.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of frame on the Sobolev space of the cylinder
 
-Let `Φ : ℝ × ℝ → L(V, W)` be a frame on the cylinder `ℝ × S¹`: a `C²` family of linear maps of
-period one in `t`, bounded together with its derivative. Reading sections of the trivial bundle
-with fibre `V` in the frame, `ξ ↦ (w ↦ Φ w (ξ w))`, acts on jets through the coefficient field
-`TauCeti.StripSobolev.frameJetCoeff Φ`, and this file shows that it acts on the Sobolev spaces of
-the cylinder:
+Let $`\Phi : \mathbb{R} \times \mathbb{R} \to L(V, W)` be a frame on the cylinder
+$`\mathbb{R} \times S^1`: a $`C^2` family of linear maps of period one in $`t`, bounded together
+with its derivative. Reading sections of the trivial bundle with fibre $`V` in the frame,
+$`\xi \mapsto (w \mapsto \Phi(w)(\xi(w)))`, acts on jets through the coefficient field
+{name}`TauCeti.StripSobolev.frameJetCoeff` of Φ, and this file shows that it acts on the Sobolev
+spaces of the cylinder:
 
-* it maps test sections to test sections (`TauCeti.CylinderSobolev.frame_mem_testSection`), so it
-  maps `W^{1,p}(ℝ × S¹, V)` into `W^{1,p}(ℝ × S¹, W)` for every exponent `p ≥ 1`, through the
-  bounded operator `TauCeti.StripSobolev.frameL` of changes of frame on spaces of jets;
-* if `Ψ z` is a two-sided inverse of `Φ z` and `Ψ` is `C²` and bounded, then `Ψ` is a frame as
-  well, and reading in a frame is an isomorphism of Sobolev spaces
-  `W^{1,p}(ℝ × S¹, V) ≃ W^{1,p}(ℝ × S¹, W)` (`TauCeti.StripSobolev.frameEquiv`). The inverse
-  frame `Ψ` has period one in `t` (`TauCeti.CylinderSobolev.periodic_of_comp_eq_id`) and a bounded
-  derivative automatically, so only `Φ` needs these hypotheses
-  (`TauCeti.CylinderSobolev.exists_frameEquiv_of_comp_eq_id`).
+* it maps test sections to test sections ({forward}`TauCeti.CylinderSobolev.frame_mem_testSection`),
+  so it maps $`W^{1,p}(\mathbb{R} \times S^1, V)` into $`W^{1,p}(\mathbb{R} \times S^1, W)` for
+  every exponent $`p \ge 1`, through the bounded operator {name}`TauCeti.StripSobolev.frameL` of
+  changes of frame on spaces of jets;
+* if $`\Psi z` is a two-sided inverse of $`\Phi z` and $`\Psi` is $`C^2` and bounded, then $`\Psi`
+  is a frame as well, and reading in a frame is an isomorphism of Sobolev spaces
+  $`W^{1,p}(\mathbb{R} \times S^1, V) \simeq W^{1,p}(\mathbb{R} \times S^1, W)`
+  ({name}`TauCeti.StripSobolev.frameEquiv`). The inverse frame $`\Psi` has period one in $`t`
+  ({forward}`TauCeti.CylinderSobolev.periodic_of_comp_eq_id`) and a bounded derivative
+  automatically, so only $`\Phi` needs these hypotheses
+  ({forward}`TauCeti.CylinderSobolev.exists_frameEquiv_of_comp_eq_id`).
 
 Consequently Fredholmness and the index of first-order operators on the cylinder do not depend on
-the frame in which they are written, for any exponent `p ≥ 1`. If
-`D : W^{1,p}(ℝ × S¹, W) → Lᵖ(ℝ × S¹, U)` has coefficient
-field `M`, then `D` composed with the change of frame is the operator of the coefficient field
-`M ∘ frameJetCoeff Φ`, which is Fredholm exactly when `D` is, with the same index
-(`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_frameJetCoeff_iff`,
-`TauCeti.CylinderSobolev.index_jetOperator_comp_frameJetCoeff`). For operators `∂s + A ∂t + C`
-(`TauCeti.firstOrderJetCoeff`), reading in the frame `Φ` and applying `Ψ = Φ⁻¹` gives the operator
-`∂s + (Ψ A Φ) ∂t + Ψ (C Φ + ∂s Φ + A ∂t Φ)` of the same form
-(`TauCeti.StripSobolev.comp_firstOrderJetCoeff_comp_frameJetCoeff`), and the two are Fredholm
-together, with equal indices
-(`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_frame_iff`,
-`TauCeti.CylinderSobolev.index_jetOperator_firstOrderJetCoeff_frame`). The multiplication by `Ψ` on
-`Lᵖ` used for the target is invertible by
-`MeasureTheory.Lp.isInvertible_operatorMultiplication_of_comp_eq_id`.
-A `C¹` frame of invertible maps that, far out on each end, does not depend on `s` is bounded
-together with its derivative and its inverses
-(`TauCeti.CylinderSobolev.exists_forall_norm_le_of_eq_comp_snd`), as these bounds require, and so
-is one whose values, inverses and derivatives converge uniformly at both ends
-(`TauCeti.CylinderSobolev.exists_forall_norm_le_of_tendstoUniformlyOn_frame`), or one equal near
-each end to `G±(t, u)` along a map `u` whose loops and derivative converge uniformly to those of
-stationary cylinders (`TauCeti.CylinderSobolev.exists_forall_norm_le_of_tendstoUniformlyOn_fderiv`).
+the frame in which they are written, for any exponent $`p \ge 1`. If
+$`D : W^{1,p}(\mathbb{R} \times S^1, W) \to L^p(\mathbb{R} \times S^1, U)` has coefficient field
+$`M`, then $`D` composed with the change of frame is the operator of the coefficient field
+$`M \circ \operatorname{frameJetCoeff}(\Phi)`, which is Fredholm exactly when $`D` is, with the same
+index ({forward}`TauCeti.CylinderSobolev.isFredholm_jetOperator_comp_frameJetCoeff_iff`,
+{forward}`TauCeti.CylinderSobolev.index_jetOperator_comp_frameJetCoeff`). For operators
+$`\partial s + A \partial t + C` ({name}`TauCeti.firstOrderJetCoeff`), reading in the frame $`\Phi`
+and applying $`\Psi = \Phi^{-1}` gives the operator
+$`\partial s + (\Psi A \Phi) \partial t + \Psi (C \Phi + \partial s \Phi + A \partial t \Phi)` of
+the same form ({name}`TauCeti.StripSobolev.comp_firstOrderJetCoeff_comp_frameJetCoeff`), and the two
+are Fredholm together, with equal indices
+({forward}`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_frame_iff`,
+{forward}`TauCeti.CylinderSobolev.index_jetOperator_firstOrderJetCoeff_frame`). The multiplication
+by $`\Psi` on $`L^p` used for the target is invertible by
+{name}`MeasureTheory.Lp.isInvertible_operatorMultiplication_of_comp_eq_id`. A $`C^1` frame of
+invertible maps that, far out on each end, does not depend on $`s` is bounded together with its
+derivative and its inverses
+({forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_of_eq_comp_snd`), as these bounds require,
+and so is one whose values, inverses and derivatives converge uniformly at both ends
+({forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_of_tendstoUniformlyOn_frame`), or one equal
+near each end to $`G\pm(t, u)` along a map $`u` whose loops and derivative converge uniformly to
+those of stationary cylinders
+({forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_of_tendstoUniformlyOn_fderiv`).
 
-For a linearized Floer operator `∂s + J ∂t + C` written in a trivialization along a cylinder, this
-says that its Fredholm property and index do not depend on the trivialization. For a loop of
-frames `Φ_t` that does not depend on `s` and intertwines `J₀_t` with `J_t`, the operator
-`∂s + J_t (∂t - S(s, t))` becomes `∂s + J₀_t (∂t - S_Φ(s, t))` with
-`S_Φ(s, ·) = Φ⁻¹ (S(s, ·) Φ - Φ')` the trivialized coefficient (`TauCeti.trivializedCoeff`), and the
-two operators are Fredholm together, with equal indices
-(`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff`,
-`TauCeti.CylinderSobolev.index_jetOperator_firstOrderJetCoeff_trivializedCoeff`), and one is an
-isomorphism exactly when the other is
-(`TauCeti.CylinderSobolev.isInvertible_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff`).
-The ends `∂s + J (∂t - S_±)` are trivialized along the same loop, so when two trivializations
-differ by a loop `g` of symplectic maps the Conley–Zehnder indices of both ends shift by the same
-amount `2 μ(g)` (`TauCeti.SymplecticForm.conleyZehnderIndex_frameChange`), while the index of the
-cylinder operator does not change.
+For a linearized Floer operator $`\partial s + J \partial t + C` written in a trivialization along a
+cylinder, this says that its Fredholm property and index do not depend on the trivialization. For a
+loop of frames $`\Phi_t` that does not depend on $`s` and intertwines $`{J_0}_t` with $`J_t`, the
+operator $`\partial s + J_t (\partial t - S(s, t))` becomes
+$`\partial s + {J_0}_t (\partial t - S_{\Phi}(s, t))` with
+$`S_{\Phi}(s, \cdot) = \Phi^{-1} (S(s, \cdot) \Phi - \Phi')` the trivialized coefficient
+({name}`TauCeti.trivializedCoeff`), and the two operators are Fredholm together, with equal indices
+({forward}`TauCeti.CylinderSobolev.isFredholm_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff`,
+{forward}`TauCeti.CylinderSobolev.index_jetOperator_firstOrderJetCoeff_trivializedCoeff`), and one
+is an isomorphism exactly when the other is
+({forward}`TauCeti.CylinderSobolev.isInvertible_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff`).
+The ends $`\partial s + J (\partial t - S_{\pm})` are trivialized along the same loop, so when two
+trivializations differ by a loop $`g` of symplectic maps the Conley–Zehnder indices of both ends
+shift by the same amount $`2 \mu(g)`
+({name (scope := "TauCeti.Geometry.Symplectic.ConleyZehnder.FrameChange")}`TauCeti.SymplecticForm.conleyZehnderIndex_frameChange`),
+while the index of the cylinder operator does not change.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix C, on real Cauchy–Riemann operators in trivializations and their Fredholm theory.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -105,7 +115,7 @@ section Frame
 
 variable {Φ : ℝ × ℝ → V →L[ℝ] W}
 
-/-- Reading a test section in a `C²` frame of period one in `t` gives a test section. -/
+/-- Reading a test section in a $`C^2` frame of period one in $`t` gives a test section. -/
 theorem frame_mem_testSection (hΦ : ContDiff ℝ 2 Φ) (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t))
     {ξ : ℝ × ℝ → V} (hξ : ξ ∈ testSection V) : (fun w ↦ Φ w (ξ w)) ∈ testSection W := by
   obtain ⟨hξ2, hξp, R, hR⟩ := mem_testSection_iff.1 hξ
@@ -120,7 +130,8 @@ section Inverse
 
 variable {Φ : ℝ × ℝ → V →L[ℝ] W} {Ψ : ℝ × ℝ → W →L[ℝ] V} {B B' D : ℝ}
 
-/-- A pointwise two-sided inverse of a frame of period one in `t` has period one in `t`. -/
+/-- A pointwise two-sided inverse of a frame of period one in {lean}`t` has period one in {lean}`t`.
+-/
 theorem periodic_of_comp_eq_id (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t))
     (hΨΦ : ∀ z, (Ψ z).comp (Φ z) = ContinuousLinearMap.id ℝ V)
     (hΦΨ : ∀ z, (Φ z).comp (Ψ z) = ContinuousLinearMap.id ℝ W) (s t : ℝ) :
@@ -128,11 +139,12 @@ theorem periodic_of_comp_eq_id (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t))
   rw [← ContinuousLinearMap.inverse_eq (hΦΨ (s, t + 1)) (hΨΦ (s, t + 1)),
     ← ContinuousLinearMap.inverse_eq (hΦΨ (s, t)) (hΨΦ (s, t)), hΦp]
 
-/-- **Reading in a frame is an isomorphism of Sobolev spaces.** For a `C²` frame `Φ` of period one
-in `t`, bounded together with its derivative, whose pointwise inverse `Ψ` is `C²` and bounded,
-reading sections in the frame `Φ` (`TauCeti.StripSobolev.frameL`) is an isomorphism
-`W^{1,p}(ℝ × S¹, V) ≃ W^{1,p}(ℝ × S¹, W)` (`TauCeti.StripSobolev.frameEquiv`). The inverse frame
-`Ψ` has period one in `t` and a bounded derivative `dΨ = -Ψ dΦ Ψ` automatically. -/
+/-- *Reading in a frame is an isomorphism of Sobolev spaces.* For a $`C^2` frame {lean}`Φ` of period
+one in $`t`, bounded together with its derivative, whose pointwise inverse {lean}`Ψ` is $`C^2` and
+bounded, reading sections in the frame {lean}`Φ` ({name}`TauCeti.StripSobolev.frameL`) is an
+isomorphism $`W^{1,p}(\mathbb{R} \times S^1, V) \simeq W^{1,p}(\mathbb{R} \times S^1, W)`
+({name}`TauCeti.StripSobolev.frameEquiv`). The inverse frame {lean}`Ψ` has period one in $`t` and a
+bounded derivative $`d\Psi = -\Psi \, d\Phi \, \Psi` automatically. -/
 theorem exists_frameEquiv_of_comp_eq_id (hΦ : ContDiff ℝ 2 Φ) (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t))
     (hΦB : ∀ z, ‖Φ z‖ ≤ B) (hΦ'B : ∀ z, ‖fderiv ℝ Φ z‖ ≤ B') (hΨ : ContDiff ℝ 2 Ψ)
     (hΨB : ∀ z, ‖Ψ z‖ ≤ D) (hΨΦ : ∀ z, (Ψ z).comp (Φ z) = ContinuousLinearMap.id ℝ V)
@@ -148,10 +160,10 @@ theorem exists_frameEquiv_of_comp_eq_id (hΦ : ContDiff ℝ 2 Φ) (hΦp : ∀ s 
 
 end Inverse
 
-/-- A `C¹` family `Φ` of invertible maps on the cylinder, of period one in `t`, whose values,
-inverses and derivatives in `s` and `t` converge uniformly on `[0, 1]` at both ends, is bounded
-together with its derivative and its inverses. Frames that do not depend on `s` far out are
-`TauCeti.CylinderSobolev.exists_forall_norm_le_of_eq_comp_snd`. -/
+/-- A $`C^1` family {lean}`Φ` of invertible maps on the cylinder, of period one in $`t`, whose
+values, inverses and derivatives in $`s` and $`t` converge uniformly on $`[0, 1]` at both ends, is
+bounded together with its derivative and its inverses. Frames that do not depend on $`s` far out are
+{forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_of_eq_comp_snd`. -/
 theorem exists_forall_norm_le_of_tendstoUniformlyOn_frame [CompleteSpace V]
     {Φ : ℝ × ℝ → V →L[ℝ] W} (hΦ : ContDiff ℝ 1 Φ) (hΦi : ∀ z, (Φ z).IsInvertible)
     (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t))
@@ -176,8 +188,9 @@ theorem exists_forall_norm_le_of_tendstoUniformlyOn_frame [CompleteSpace V]
     ((((_root_.norm_snd_le _).trans (_root_.norm_snd_le _)).trans
       (_root_.norm_snd_le _)).trans (hC z)))
 
-/-- A `C¹` family `Φ` of invertible maps on the cylinder, of period one in `t`, which for `s ≤ -R`
-and for `s ≥ R` does not depend on `s`, is bounded together with its derivative and its inverses. -/
+/-- A $`C^1` family {lean}`Φ` of invertible maps on the cylinder, of period one in $`t`, which for
+$`s \le -R` and for $`s \ge R` does not depend on $`s`, is bounded together with its derivative and
+its inverses. -/
 theorem exists_forall_norm_le_of_eq_comp_snd [CompleteSpace V] {Φ : ℝ × ℝ → V →L[ℝ] W}
     (hΦ : ContDiff ℝ 1 Φ) (hΦi : ∀ z, (Φ z).IsInvertible)
     (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t)) {R : ℝ} (hm : ∀ s ≤ -R, ∀ t, Φ (s, t) = Φ (-R, t))
@@ -204,12 +217,12 @@ theorem exists_forall_norm_le_of_eq_comp_snd [CompleteSpace V] {Φ : ℝ × ℝ 
     (hlim R (eventually_atTop.2 ⟨R + 1, fun s hs t ↦
       eventuallyEq_comp_snd_of_gt hp (by simp only; linarith)⟩))
 
-/-- **Bounds on frames along a map whose derivative converges.** Let `Φ` be a `C¹` family of
-invertible maps on the cylinder, of period one in `t`, equal near the points of each end to
-`G±(t, u)` for `C¹` families `G±` of invertible maps. If the loops of `u` and its derivative
-converge uniformly on `[0, 1]` at the ends to `C¹` loops `x±` and to the derivatives
-`(a, b) ↦ b x±'(t)` of the stationary cylinders over them, then `Φ` is bounded together with its
-derivative and its inverses. -/
+/-- *Bounds on frames along a map whose derivative converges.* Let {lean}`Φ` be a $`C^1` family of
+invertible maps on the cylinder, of period one in $`t`, equal near the points of each end to
+$`G\pm(t, u)` for $`C^1` families $`G\pm` of invertible maps. If the loops of {lean}`u` and its
+derivative converge uniformly on $`[0, 1]` at the ends to $`C^1` loops $`x\pm` and to the
+derivatives $`(a, b) \mapsto b x\pm'(t)` of the stationary cylinders over them, then {lean}`Φ` is
+bounded together with its derivative and its inverses. -/
 theorem exists_forall_norm_le_of_tendstoUniformlyOn_fderiv [CompleteSpace V] {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] {Φ : ℝ × ℝ → V →L[ℝ] W} (hΦ : ContDiff ℝ 1 Φ)
     (hΦi : ∀ z, (Φ z).IsInvertible) (hΦp : ∀ s t, Φ (s, t + 1) = Φ (s, t)) {u : ℝ × ℝ → X}
@@ -274,9 +287,10 @@ variable {Φ : ℝ × ℝ → V →L[ℝ] W} {Ψ : ℝ × ℝ → W →L[ℝ] V}
   {M : ℝ × ℝ → W × W × W →L[ℝ] U} (hM : MemLp M ∞ stripMeasure)
 
 include hΦ hΦp hΦB hΦ'B hΨ hΨB hΨΦ hΦΨ hM in
-/-- **Fredholmness does not depend on the frame.** A first-order operator with coefficient field
-`M` on `W^{1,p}(ℝ × S¹, W)` is Fredholm exactly when the operator with coefficient field
-`M ∘ frameJetCoeff Φ` on `W^{1,p}(ℝ × S¹, V)`, its reading in the frame `Φ`, is Fredholm. -/
+/-- *Fredholmness does not depend on the frame.* A first-order operator with coefficient field
+{lean}`M` on $`W^{1,p}(\mathbb{R} \times S^1, W)` is Fredholm exactly when the operator with
+coefficient field $`M \circ \operatorname{frameJetCoeff}(\Phi)` on
+$`W^{1,p}(\mathbb{R} \times S^1, V)`, its reading in the frame {lean}`Φ`, is Fredholm. -/
 theorem isFredholm_jetOperator_comp_frameJetCoeff_iff :
     ((jetOperator p stripMeasure fun z ↦ (M z).comp (frameJetCoeff Φ z)).comp
         (W1p V p).subtypeL).IsFredholm ↔
@@ -286,9 +300,10 @@ theorem isFredholm_jetOperator_comp_frameJetCoeff_iff :
     hM, ← he, ContinuousLinearMap.isFredholm_comp_equiv]
 
 include hΦ hΦp hΦB hΦ'B hΨ hΨB hΨΦ hΦΨ hM in
-/-- **The index does not depend on the frame.** A first-order operator with coefficient field `M`
-on `W^{1,p}(ℝ × S¹, W)` and its reading in the frame `Φ`, the operator with coefficient field
-`M ∘ frameJetCoeff Φ` on `W^{1,p}(ℝ × S¹, V)`, have the same index. -/
+/-- *The index does not depend on the frame.* A first-order operator with coefficient field
+{lean}`M` on $`W^{1,p}(\mathbb{R} \times S^1, W)` and its reading in the frame {lean}`Φ`, the
+operator with coefficient field $`M \circ \operatorname{frameJetCoeff}(\Phi)` on
+$`W^{1,p}(\mathbb{R} \times S^1, V)`, have the same index. -/
 theorem index_jetOperator_comp_frameJetCoeff :
     ((jetOperator p stripMeasure fun z ↦ (M z).comp (frameJetCoeff Φ z)).comp
         (W1p V p).subtypeL).index =
@@ -299,7 +314,7 @@ theorem index_jetOperator_comp_frameJetCoeff :
 
 end Fredholm
 
-/-! ### Operators `∂s + A ∂t + C` in a frame -/
+/-! ### Operators $`\partial s + A \partial t + C` in a frame -/
 
 section FirstOrder
 
@@ -313,8 +328,9 @@ variable {Φ : ℝ × ℝ → V →L[ℝ] W} {Ψ : ℝ × ℝ → W →L[ℝ] V}
   (hAC : MemLp (fun z ↦ firstOrderJetCoeff (A z) (C z)) ∞ stripMeasure)
 
 include hΨΦ hAC in
-/-- The operator `∂s + A ∂t + C` read in the frame `Φ`, with `Ψ` applied to its values, factors as
-multiplication by `Ψ` after `∂s + A ∂t + C` after the change of frame. -/
+/-- The operator $`\partial s + A \partial t + C` read in the frame {lean}`Φ`, with {lean}`Ψ`
+applied to its values, factors as multiplication by {lean}`Ψ` after $`\partial s + A \partial t + C`
+after the change of frame. -/
 private theorem jetOperator_firstOrderJetCoeff_frame_eq (hΨL : MemLp Ψ ∞ stripMeasure) :
     (jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff ((Ψ z).comp ((A z).comp (Φ z)))
         ((Ψ z).comp ((C z).comp (Φ z) + fderiv ℝ Φ z (1, 0) +
@@ -333,8 +349,8 @@ private theorem jetOperator_firstOrderJetCoeff_frame_eq (hΨL : MemLp Ψ ∞ str
   exact ContinuousLinearMap.comp_assoc _ _ _
 
 include hΦ hΦp hΦB hΦ'B hΨ hΨB hΨΦ hΦΨ hAC in
-/-- The operator `∂s + A ∂t + C` read in the frame `Φ` is `∂s + A ∂t + C` composed with
-isomorphisms on both sides. -/
+/-- The operator $`\partial s + A \partial t + C` read in the frame {lean}`Φ` is
+$`\partial s + A \partial t + C` composed with isomorphisms on both sides. -/
 private theorem exists_jetOperator_firstOrderJetCoeff_frame_eq_comp :
     ∃ (e : Lp W p stripMeasure ≃L[ℝ] Lp V p stripMeasure) (e' : W1p V p ≃L[ℝ] W1p W p),
       (jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff ((Ψ z).comp ((A z).comp (Φ z)))
@@ -354,9 +370,11 @@ private theorem exists_jetOperator_firstOrderJetCoeff_frame_eq_comp :
   rw [jetOperator_firstOrderJetCoeff_frame_eq hΦ hΦp hΦB hΦ'B hΨΦ hAC hΨL, he, he']
 
 include hΦ hΦp hΦB hΦ'B hΨ hΨB hΨΦ hΦΨ hAC in
-/-- **Fredholmness of `∂s + A ∂t + C` does not depend on the frame.** For a frame `Φ` with inverse
-frame `Ψ`, the operator `∂s + A ∂t + C` on `W^{1,p}(ℝ × S¹, W)` is Fredholm exactly when its
-reading in the frame, `∂s + (Ψ A Φ) ∂t + Ψ (C Φ + ∂s Φ + A ∂t Φ)` on `W^{1,p}(ℝ × S¹, V)`, is. -/
+/-- *Fredholmness of $`\partial s + A \partial t + C` does not depend on the frame.* For a frame
+{lean}`Φ` with inverse frame {lean}`Ψ`, the operator $`\partial s + A \partial t + C` on
+$`W^{1,p}(\mathbb{R} \times S^1, W)` is Fredholm exactly when its reading in the frame,
+$`\partial s + (\Psi A \Phi) \partial t + \Psi (C \Phi + \partial s \Phi + A \partial t \Phi)` on
+$`W^{1,p}(\mathbb{R} \times S^1, V)`, is. -/
 theorem isFredholm_jetOperator_firstOrderJetCoeff_frame_iff :
     ((jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff ((Ψ z).comp ((A z).comp (Φ z)))
         ((Ψ z).comp ((C z).comp (Φ z) + fderiv ℝ Φ z (1, 0) +
@@ -368,9 +386,11 @@ theorem isFredholm_jetOperator_firstOrderJetCoeff_frame_iff :
   rw [h, ContinuousLinearMap.isFredholm_equiv_comp, ContinuousLinearMap.isFredholm_comp_equiv]
 
 include hΦ hΦp hΦB hΦ'B hΨ hΨB hΨΦ hΦΨ hAC in
-/-- **The index of `∂s + A ∂t + C` does not depend on the frame.** For a frame `Φ` with inverse
-frame `Ψ`, the operator `∂s + A ∂t + C` on `W^{1,p}(ℝ × S¹, W)` and its reading in the frame,
-`∂s + (Ψ A Φ) ∂t + Ψ (C Φ + ∂s Φ + A ∂t Φ)` on `W^{1,p}(ℝ × S¹, V)`, have the same index. -/
+/-- *The index of $`\partial s + A \partial t + C` does not depend on the frame.* For a frame
+{lean}`Φ` with inverse frame {lean}`Ψ`, the operator $`\partial s + A \partial t + C` on
+$`W^{1,p}(\mathbb{R} \times S^1, W)` and its reading in the frame,
+$`\partial s + (\Psi A \Phi) \partial t + \Psi (C \Phi + \partial s \Phi + A \partial t \Phi)` on
+$`W^{1,p}(\mathbb{R} \times S^1, V)`, have the same index. -/
 theorem index_jetOperator_firstOrderJetCoeff_frame :
     ((jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff ((Ψ z).comp ((A z).comp (Φ z)))
         ((Ψ z).comp ((C z).comp (Φ z) + fderiv ℝ Φ z (1, 0) +
@@ -393,10 +413,12 @@ variable [CompleteSpace V] {Φ : ℝ → V →L[ℝ] W} (hΦ : ContDiff ℝ 2 Φ
 
 omit [CompleteSpace V] in
 include hΦi hJ in
-/-- **Cylinder operators in a loop of frames.** Reading `∂s + J_t (∂t - S)` in a loop of frames
-`Φ_t` intertwining `J₀_t` with `J_t` gives `∂s + J₀_t (∂t - S_Φ)`, with `S_Φ = Φ⁻¹ (S Φ - Φ')` the
+/-- *Cylinder operators in a loop of frames.* Reading $`\partial s + J_t (\partial t - S)` in a loop
+of frames $`\Phi_t` intertwining $`{J_0}_t` with $`J_t` gives
+$`\partial s + {J_0}_t (\partial t - S_{\Phi})`, with $`S_{\Phi} = \Phi^{-1} (S \Phi - \Phi')` the
 trivialized coefficient: the coefficient field of
-`TauCeti.StripSobolev.comp_firstOrderJetCoeff_comp_frameJetCoeff` for the frame `(s, t) ↦ Φ_t`. -/
+{name}`TauCeti.StripSobolev.comp_firstOrderJetCoeff_comp_frameJetCoeff` for the frame
+$`(s, t) \mapsto \Phi_t`. -/
 theorem firstOrderJetCoeff_frame_loop_eq (z : ℝ × ℝ) :
     firstOrderJetCoeff ((Φ z.2).inverse.comp ((J z.2).comp (Φ z.2)))
         ((Φ z.2).inverse.comp ((-(J z.2).comp (S z)).comp (Φ z.2) +
@@ -419,8 +441,8 @@ theorem firstOrderJetCoeff_frame_loop_eq (z : ℝ × ℝ) :
     abel
 
 include hΦ hΦp hΦi hJ in
-/-- In a loop of frames, `∂s + J₀_t (∂t - S_Φ)` is `∂s + J_t (∂t - S)` composed with isomorphisms
-on both sides. -/
+/-- In a loop of frames, $`\partial s + {J_0}_t (\partial t - S_{\Phi})` is
+$`\partial s + J_t (\partial t - S)` composed with isomorphisms on both sides. -/
 private theorem exists_jetOperator_firstOrderJetCoeff_trivializedCoeff_eq_comp
     (hM : MemLp (fun z ↦ firstOrderJetCoeff (J z.2) (-(J z.2).comp (S z))) ∞ stripMeasure) :
     ∃ (e : Lp W p stripMeasure ≃L[ℝ] Lp V p stripMeasure) (e' : W1p V p ≃L[ℝ] W1p W p),
@@ -442,12 +464,13 @@ private theorem exists_jetOperator_firstOrderJetCoeff_trivializedCoeff_eq_comp
     (fun z ↦ (hΦi z.2).self_comp_inverse) hM
 
 include hΦ hΦp hΦi hJ in
-/-- **Fredholmness of cylinder operators in a loop of frames.** Let `Φ_t` be a `C²` loop of
-invertible maps `V → W` of period one, intertwining loops of operators `J₀_t` on `V` and `J_t` on
-`W`. The operator `∂s + J_t (∂t - S(s, t))` on `W^{1,p}(ℝ × S¹, W)` is Fredholm exactly when the
-operator `∂s + J₀_t (∂t - S_Φ(s, t))` on `W^{1,p}(ℝ × S¹, V)` is, where
-`S_Φ(s, ·) = Φ⁻¹ (S(s, ·) Φ - Φ')` is the trivialization of `S(s, ·)` along `Φ`
-(`TauCeti.trivializedCoeff`). -/
+/-- *Fredholmness of cylinder operators in a loop of frames.* Let $`\Phi_t` be a $`C^2` loop of
+invertible maps $`V \to W` of period one, intertwining loops of operators $`{J_0}_t` on {lean}`V`
+and $`J_t` on {lean}`W`. The operator $`\partial s + J_t (\partial t - S(s, t))` on
+$`W^{1,p}(\mathbb{R} \times S^1, W)` is Fredholm exactly when the operator
+$`\partial s + {J_0}_t (\partial t - S_{\Phi}(s, t))` on $`W^{1,p}(\mathbb{R} \times S^1, V)` is,
+where $`S_{\Phi}(s, \cdot) = \Phi^{-1} (S(s, \cdot) \Phi - \Phi')` is the trivialization of
+$`S(s, \cdot)` along {lean}`Φ` ({name}`TauCeti.trivializedCoeff`). -/
 theorem isFredholm_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff
     (hM : MemLp (fun z ↦ firstOrderJetCoeff (J z.2) (-(J z.2).comp (S z))) ∞ stripMeasure) :
     ((jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff (J₀ z.2)
@@ -460,11 +483,13 @@ theorem isFredholm_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff
   rw [h, ContinuousLinearMap.isFredholm_equiv_comp, ContinuousLinearMap.isFredholm_comp_equiv]
 
 include hΦ hΦp hΦi hJ in
-/-- **The index of cylinder operators in a loop of frames.** Let `Φ_t` be a `C²` loop of
-invertible maps `V → W` of period one, intertwining loops of operators `J₀_t` on `V` and `J_t` on
-`W`. The operator `∂s + J_t (∂t - S(s, t))` on `W^{1,p}(ℝ × S¹, W)` and the operator
-`∂s + J₀_t (∂t - S_Φ(s, t))` on `W^{1,p}(ℝ × S¹, V)`, where `S_Φ(s, ·) = Φ⁻¹ (S(s, ·) Φ - Φ')` is
-the trivialization of `S(s, ·)` along `Φ` (`TauCeti.trivializedCoeff`), have the same index. -/
+/-- *The index of cylinder operators in a loop of frames.* Let $`\Phi_t` be a $`C^2` loop of
+invertible maps $`V \to W` of period one, intertwining loops of operators $`{J_0}_t` on {lean}`V`
+and $`J_t` on {lean}`W`. The operator $`\partial s + J_t (\partial t - S(s, t))` on
+$`W^{1,p}(\mathbb{R} \times S^1, W)` and the operator
+$`\partial s + {J_0}_t (\partial t - S_{\Phi}(s, t))` on $`W^{1,p}(\mathbb{R} \times S^1, V)`, where
+$`S_{\Phi}(s, \cdot) = \Phi^{-1} (S(s, \cdot) \Phi - \Phi')` is the trivialization of $`S(s, \cdot)`
+along {lean}`Φ` ({name}`TauCeti.trivializedCoeff`), have the same index. -/
 theorem index_jetOperator_firstOrderJetCoeff_trivializedCoeff
     (hM : MemLp (fun z ↦ firstOrderJetCoeff (J z.2) (-(J z.2).comp (S z))) ∞ stripMeasure) :
     ((jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff (J₀ z.2)
@@ -477,12 +502,14 @@ theorem index_jetOperator_firstOrderJetCoeff_trivializedCoeff
   rw [h, ContinuousLinearMap.index_equiv_comp, ContinuousLinearMap.index_comp_equiv]
 
 include hΦ hΦp hΦi hJ in
-/-- **Invertibility of cylinder operators in a loop of frames.** Let `Φ_t` be a `C²` loop of
-invertible maps `V → W` of period one, intertwining loops of operators `J₀_t` on `V` and `J_t` on
-`W`. The operator `∂s + J_t (∂t - S(s, t))` from `W^{1,p}(ℝ × S¹, W)` to `Lᵖ(ℝ × S¹, W)` is an
-isomorphism exactly when the operator `∂s + J₀_t (∂t - S_Φ(s, t))` from `W^{1,p}(ℝ × S¹, V)` to
-`Lᵖ(ℝ × S¹, V)` is, where `S_Φ(s, ·) = Φ⁻¹ (S(s, ·) Φ - Φ')` is the trivialization of `S(s, ·)`
-along `Φ` (`TauCeti.trivializedCoeff`). -/
+/-- *Invertibility of cylinder operators in a loop of frames.* Let $`\Phi_t` be a $`C^2` loop of
+invertible maps $`V \to W` of period one, intertwining loops of operators $`{J_0}_t` on {lean}`V`
+and $`J_t` on {lean}`W`. The operator $`\partial s + J_t (\partial t - S(s, t))` from
+$`W^{1,p}(\mathbb{R} \times S^1, W)` to $`L^p(\mathbb{R} \times S^1, W)` is an isomorphism exactly
+when the operator $`\partial s + {J_0}_t (\partial t - S_{\Phi}(s, t))` from
+$`W^{1,p}(\mathbb{R} \times S^1, V)` to $`L^p(\mathbb{R} \times S^1, V)` is, where
+$`S_{\Phi}(s, \cdot) = \Phi^{-1} (S(s, \cdot) \Phi - \Phi')` is the trivialization of $`S(s, \cdot)`
+along {lean}`Φ` ({name}`TauCeti.trivializedCoeff`). -/
 theorem isInvertible_jetOperator_firstOrderJetCoeff_trivializedCoeff_iff
     (hM : MemLp (fun z ↦ firstOrderJetCoeff (J z.2) (-(J z.2).comp (S z))) ∞ stripMeasure) :
     ((jetOperator p stripMeasure fun z ↦ firstOrderJetCoeff (J₀ z.2)

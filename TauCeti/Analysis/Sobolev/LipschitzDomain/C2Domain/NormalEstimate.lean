@@ -8,38 +8,42 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.C2Domain.Basic
 import TauCeti.Analysis.Calculus.Gradient.GraphNormal
 import Mathlib.Analysis.Calculus.ContDiff.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Kress's estimates for the normal of a `C²` domain
+# Kress's estimates for the normal of a $`C^2` domain
 
-Let `Ω ⊆ ℝ × E` be a `C²` domain with compact boundary, for instance a bounded `C²` domain with
-`E` finite-dimensional, and let `ν` be its outer unit normal. Then there is a constant `L` such
-that for all boundary points `x` and `y`
+Let $`\Omega \subseteq \mathbb{R} \times E` be a $`C^2` domain with compact boundary, for instance a
+bounded $`C^2` domain with $`E` finite-dimensional, and let $`\nu` be its outer unit normal. Then
+there is a constant $`L` such that for all boundary points $`x` and $`y`
 
-* `|⟪ν(x), x - y⟫| ≤ L ‖x - y‖²`: the chord `x - y` is tangent to the boundary up to second
-  order, and
-* `‖ν(x) - ν(y)‖ ≤ L ‖x - y‖`: the normal is Lipschitz on the boundary.
+* $`|\langle \nu(x), x - y \rangle| \le L \|x - y\|^2`: the chord $`x - y` is tangent to the
+  boundary up to second order, and
+* $`\|\nu(x) - \nu(y)\| \le L \|x - y\|`: the normal is Lipschitz on the boundary.
 
-This is Kress, Lemma 6.16, which proves the planar case and refers to the literature for space;
-the chart argument is the same in every dimension. In a boundary chart, where `Ω` lies above the
-graph of a `C²` function `φ`, the normal at the graph point over `w` is the unit vector in the
-direction `(-1, ∇φ(w))`. Near the centre of the chart `Dφ` is Lipschitz, which gives the first
-estimate by Taylor's formula and the second one because normalisation is Lipschitz on vectors of
-norm at least `1`. A finite cover of the compact boundary by such charts and a Lebesgue number of
-the cover glue the local constants; boundary points far apart are handled by `‖ν‖ = 1`.
+This is Kress, Lemma 6.16, which proves the planar case and refers to the literature for space; the
+chart argument is the same in every dimension. In a boundary chart, where $`\Omega` lies above the
+graph of a $`C^2` function $`\varphi`, the normal at the graph point over $`w` is the unit vector in
+the direction $`(-1, \nabla\varphi(w))`. Near the centre of the chart $`D\varphi` is Lipschitz,
+which gives the first estimate by Taylor's formula and the second one because normalisation is
+Lipschitz on vectors of norm at least $`1`. A finite cover of the compact boundary by such charts
+and a Lebesgue number of the cover glue the local constants; boundary points far apart are handled
+by $`\|\nu\| = 1`.
 
 ## Main results
 
-* `Set.IsC2Domain.exists_forall_mem_ball_abs_inner_outerUnitNormal_le`: the two estimates near
-  any point, for boundary points of a `C²` domain.
-* `Set.IsC2Domain.exists_abs_inner_outerUnitNormal_le_of_isCompact_frontier`: the two estimates
-  on the whole boundary of a `C²` domain with compact boundary.
-* `Set.IsC2Domain.exists_abs_inner_outerUnitNormal_le`: the two estimates on the whole boundary of
-  a `C²` domain with bounded boundary, `E` finite-dimensional.
+* {forward}`Set.IsC2Domain.exists_forall_mem_ball_abs_inner_outerUnitNormal_le`: the two estimates
+  near any point, for boundary points of a $`C^2` domain.
+* {forward}`Set.IsC2Domain.exists_abs_inner_outerUnitNormal_le_of_isCompact_frontier`: the two
+  estimates on the whole boundary of a $`C^2` domain with compact boundary.
+* {forward}`Set.IsC2Domain.exists_abs_inner_outerUnitNormal_le`: the two estimates on the whole
+  boundary of a $`C^2` domain with bounded boundary, $`E` finite-dimensional.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, Lemma 6.16, p. 88.
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, Lemma 6.16, p. 88.
 -/
 
 public section
@@ -53,11 +57,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 namespace Set.IsC2Domain
 
-/-- **Kress's normal estimates near a point**: for a `C²` domain `Ω` and any point `x₀` there are
-a radius `r > 0` and a constant `L ≥ 0` such that `|⟪ν(x), x - y⟫| ≤ L ‖x - y‖²` and
-`‖ν(x) - ν(y)‖ ≤ L ‖x - y‖` for all boundary points `x`, `y` in the ball of radius `r` about `x₀`,
-where `ν` is the outer unit normal. For `x₀` off the closed boundary the ball can be chosen to miss
-the boundary, so the content is at boundary points `x₀`. -/
+/-- *Kress's normal estimates near a point*: for a $`C^2` domain {lean}`Ω` and any point {lean}`x₀`
+there are a radius $`r > 0` and a constant $`L \ge 0` such that
+$`|\langle \nu(x), x - y \rangle| \le L \|x - y\|^2` and $`\|\nu(x) - \nu(y)\| \le L \|x - y\|` for
+all boundary points $`x`, $`y` in the ball of radius $`r` about {lean}`x₀`, where $`\nu` is the
+outer unit normal. For {lean}`x₀` off the closed boundary the ball can be chosen to miss the
+boundary, so the content is at boundary points {lean}`x₀`. -/
 theorem exists_forall_mem_ball_abs_inner_outerUnitNormal_le [CompleteSpace E]
     {Ω : Set (WithLp 2 (ℝ × E))} (hΩ : Ω.IsC2Domain) (x₀ : WithLp 2 (ℝ × E)) :
     ∃ r > 0, ∃ L ≥ 0, ∀ x ∈ frontier Ω ∩ ball x₀ r, ∀ y ∈ frontier Ω ∩ ball x₀ r,
@@ -112,10 +117,10 @@ theorem exists_forall_mem_ball_abs_inner_outerUnitNormal_le [CompleteSpace E]
     rw [← WithLp.sub_snd]
     exact mul_le_mul_of_nonneg_left (WithLp.norm_snd_le (x := e x - e y)) (by positivity)
 
-/-- **Kress's normal estimates** on a compact boundary: if `Ω ⊆ ℝ × E` is a `C²` domain with
-compact frontier, there is a constant `L` such that `|⟪ν(x), x - y⟫| ≤ L ‖x - y‖²` and
-`‖ν(x) - ν(y)‖ ≤ L ‖x - y‖` for all boundary points `x` and `y`, where `ν` is the outer unit
-normal. -/
+/-- *Kress's normal estimates* on a compact boundary: if $`\Omega \subseteq \mathbb{R} \times E` is
+a $`C^2` domain with compact frontier, there is a constant $`L` such that
+$`|\langle \nu(x), x - y \rangle| \le L \|x - y\|^2` and $`\|\nu(x) - \nu(y)\| \le L \|x - y\|` for
+all boundary points $`x` and $`y`, where $`\nu` is the outer unit normal. -/
 theorem exists_abs_inner_outerUnitNormal_le_of_isCompact_frontier
     {Ω : Set (WithLp 2 (ℝ × E))} (hΩ : Ω.IsC2Domain) (hc : IsCompact (frontier Ω)) :
     ∃ L : ℝ, ∀ x ∈ frontier Ω, ∀ y ∈ frontier Ω,
@@ -160,10 +165,11 @@ theorem exists_abs_inner_outerUnitNormal_le_of_isCompact_frontier
       rw [hνx, hνy]
       nlinarith [norm_nonneg (x - y)]
 
-/-- **Kress's normal estimates** (Kress, Lemma 6.16): if `Ω ⊆ ℝ × E` is a `C²` domain with
-bounded frontier, for instance a bounded `C²` domain, and `E` is finite-dimensional, there is a
-constant `L` such that `|⟪ν(x), x - y⟫| ≤ L ‖x - y‖²` and `‖ν(x) - ν(y)‖ ≤ L ‖x - y‖` for all
-boundary points `x` and `y`, where `ν` is the outer unit normal. -/
+/-- *Kress's normal estimates* (Kress, Lemma 6.16): if $`\Omega \subseteq \mathbb{R} \times E` is a
+$`C^2` domain with bounded frontier, for instance a bounded $`C^2` domain, and {lean}`E` is
+finite-dimensional, there is a constant $`L` such that
+$`|\langle \nu(x), x - y \rangle| \le L \|x - y\|^2` and $`\|\nu(x) - \nu(y)\| \le L \|x - y\|` for
+all boundary points $`x` and $`y`, where $`\nu` is the outer unit normal. -/
 theorem exists_abs_inner_outerUnitNormal_le [FiniteDimensional ℝ E]
     {Ω : Set (WithLp 2 (ℝ × E))} (hΩ : Ω.IsC2Domain) (hb : Bornology.IsBounded (frontier Ω)) :
     ∃ L : ℝ, ∀ x ∈ frontier Ω, ∀ y ∈ frontier Ω,

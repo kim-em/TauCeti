@@ -14,66 +14,78 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.MeasureTheory.Function.ZeroAtInftyRepresentative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Paths in `W^{1,p}(ℝ, F)` are continuous and vanish at infinity
+# Paths in $`W^{1,p}(\mathbb{R}, F)` are continuous and vanish at infinity
 
-Let `F` be a real Banach space and `1 ≤ p < ∞`. A path `u` in the first-order weak-derivative
-graph over `Lᵖ(ℝ, F)` (the domain of the trajectory operator `d/ds + A(s)`) has a unique
-continuous representative, and this representative tends to zero at `±∞`. Every value is
-controlled by the `Lᵖ` norms of the path and of its weak derivative on the unit interval to its
-right:
+Let $`F` be a real Banach space and $`1 \le p < \infty`. A path $`u` in the first-order
+weak-derivative graph over $`L^p(\mathbb{R}, F)` (the domain of the trajectory operator
+$`d/ds + A(s)`) has a unique continuous representative, and this representative tends to zero at
+$`\pm\infty`. Every value is controlled by the $`L^p` norms of the path and of its weak derivative
+on the unit interval to its right:
 
-`‖u t‖ ≤ ‖u‖_{Lᵖ(t, t + 1)} + ‖u'‖_{Lᵖ(t, t + 1)}`,
+$`\|u t\| \le \|u\|_{L^p(t, t + 1)} + \|u'\|_{L^p(t, t + 1)}`,
 
-so `sup_t ‖u t‖ ≤ ‖u‖_{Lᵖ} + ‖u'‖_{Lᵖ} ≤ √2 ‖u‖_{W^{1,p}}`. Hence `u ↦ u` is a bounded linear
-map `W^{1,p}(ℝ, F) →L[ℝ] C₀(ℝ, F)`. Its values satisfy the fundamental theorem of calculus
-`∫ r in s..t, u' r = u t - u s`, and when `u'` is integrable on `ℝ` its whole-line integral
-vanishes (`∫ r, u' r = 0`).
+so $`\sup_t \|u(t)\| \le \|u\|_{L^p} + \|u'\|_{L^p} \le \sqrt{2}\, \|u\|_{W^{1,p}}`. Hence
+$`u \mapsto u` is a bounded linear map from $`W^{1,p}(\mathbb{R}, F)` to $`C_0(\mathbb{R}, F)`
+(continuous and $`\mathbb{R}`-linear). Its values satisfy the fundamental theorem of calculus
+$`\int_s^t u'(r)\,dr = u(t) - u(s)`, and when $`u'` is integrable on $`\mathbb{R}` its whole-line
+integral vanishes ($`\int u'(r)\,dr = 0`).
 
-The supremum bound is what makes nonlinear superposition operators `ξ ↦ V(γ + ξ)` on Sobolev
-paths tractable: a path `ξ` of small `W^{1,p}` norm stays uniformly close to zero, so `γ + ξ`
-stays in a fixed neighbourhood of the reference path `γ`, where `V` and its derivatives are
-uniformly controlled.
+The supremum bound is what makes nonlinear superposition operators $`\xi \mapsto V(\gamma + \xi)` on
+Sobolev paths tractable: a path $`\xi` of small $`W^{1,p}` norm stays uniformly close to zero, so
+$`\gamma + \xi` stays in a fixed neighbourhood of the reference path $`\gamma`, where $`V` and its
+derivatives are uniformly controlled.
 
 ## Proof
 
 On the line, the weak derivative identifies a path, almost everywhere, with a constant plus the
 primitive of its weak derivative
-(`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_top`), which is continuous. On
-`(t, t + 1)` the `W^{1,1}` bound `TauCeti.HasWeakLineDerivOn.norm_le_setAverage_add_integral`
-controls the value at `t` by the `L¹` norms of the path and its derivative, and on an interval of
-length one the `L¹` norm is at most the `Lᵖ` norm. These local `Lᵖ` norms tend to zero as
-`t → ±∞` by dominated convergence, because `p < ∞`.
+({name}`TauCeti.HasWeakLineDerivOn.exists_ae_eq_add_intervalIntegral_top`), which is continuous. On
+$`(t, t + 1)` the $`W^{1,1}` bound
+{name}`TauCeti.HasWeakLineDerivOn.norm_le_setAverage_add_integral` controls the value at $`t` by the
+$`L^1` norms of the path and its derivative, and on an interval of length one the $`L^1` norm is at
+most the $`L^p` norm. These local $`L^p` norms tend to zero as $`t \to \pm\infty` by dominated
+convergence, because $`p < \infty`.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.toZeroAtInfty`: the embedding `W^{1,p}(ℝ, F) →L[ℝ] C₀(ℝ, F)`.
-* `TauCeti.WeakDerivStep.prev_ae_eq_toZeroAtInfty`, `TauCeti.WeakDerivStep.toZeroAtInfty_eq_iff`:
-  it sends a path to its unique continuous representative.
-* `TauCeti.WeakDerivStep.toZeroAtInfty_injective`: the continuous representative determines the
-  path.
-* `TauCeti.WeakDerivStep.norm_toZeroAtInfty_apply_le_eLpNorm_Ioo`: the local bound on `(t, t + 1)`.
-* `TauCeti.WeakDerivStep.norm_toZeroAtInfty_le`,
-  `TauCeti.WeakDerivStep.norm_toZeroAtInfty_le_sqrt_two_mul_norm`: the supremum bounds
-  `‖u‖_{Lᵖ} + ‖u'‖_{Lᵖ}` and `√2 ‖u‖_{W^{1,p}}`; `TauCeti.WeakDerivStep.opNorm_toZeroAtInfty_le`
-  bounds the norm of the embedding by `√2`, and `TauCeti.WeakDerivStep.norm_toZeroAtInfty_sub_lt`
-  turns `‖u - u₀‖ < r / 2` into `sup_t ‖u t - u₀ t‖ < r`.
-* `TauCeti.WeakDerivStep.integral_weakFDeriv_apply_one_eq_sub`,
-  `TauCeti.WeakDerivStep.integral_weakFDeriv_apply_one_eq_zero`: the fundamental theorem of
-  calculus `∫ r in s..t, u' r = u t - u s`, and `∫ r, u' r = 0` when `u'` is integrable.
-* `TauCeti.WeakDerivStep.forall_hasDerivAt_toZeroAtInfty_iff`: the continuous representative has
-  a continuous derivative `g` exactly when the weak derivative is `g` almost everywhere.
-* `TauCeti.WeakDerivStep.eq_zero_of_weakFDeriv_eq_zero`: a path in `W^{1,p}(ℝ, F)` (`p < ∞`) with
-  zero weak derivative vanishes.
-* `TauCeti.HasWeakLineDerivOn.integral_eq_zero_of_integrable`: for integrable `f, f' : ℝ → F` with
-  `f'` the weak derivative of `f` on `ℝ`, `∫ r, f' r = 0`.
+* {forward}`TauCeti.WeakDerivStep.toZeroAtInfty`: the embedding from $`W^{1,p}(\mathbb{R}, F)` to
+  $`C_0(\mathbb{R}, F)` (continuous and $`\mathbb{R}`-linear).
+* {forward}`TauCeti.WeakDerivStep.prev_ae_eq_toZeroAtInfty`,
+  {forward}`TauCeti.WeakDerivStep.toZeroAtInfty_eq_iff`: it sends a path to its unique continuous
+  representative.
+* {forward}`TauCeti.WeakDerivStep.toZeroAtInfty_injective`: the continuous representative determines
+  the path.
+* {forward}`TauCeti.WeakDerivStep.norm_toZeroAtInfty_apply_le_eLpNorm_Ioo`: the local bound on
+  $`(t, t + 1)`.
+* {forward}`TauCeti.WeakDerivStep.norm_toZeroAtInfty_le`,
+  {forward}`TauCeti.WeakDerivStep.norm_toZeroAtInfty_le_sqrt_two_mul_norm`: the supremum bounds
+  $`\|u\|_{L^p} + \|u'\|_{L^p}` and $`\sqrt{2}\, \|u\|_{W^{1,p}}`;
+  {forward}`TauCeti.WeakDerivStep.opNorm_toZeroAtInfty_le` bounds the norm of the embedding by
+  $`\sqrt{2}`, and {forward}`TauCeti.WeakDerivStep.norm_toZeroAtInfty_sub_lt` turns
+  $`\|u - u_0\| < r / 2` into $`\sup_t \|u t - u_0 t\| < r`.
+* {forward}`TauCeti.WeakDerivStep.integral_weakFDeriv_apply_one_eq_sub`,
+  {forward}`TauCeti.WeakDerivStep.integral_weakFDeriv_apply_one_eq_zero`: the fundamental theorem of
+  calculus $`\int_s^t u'(r)\,dr = u(t) - u(s)`, and $`\int u'(r)\,dr = 0` when $`u'` is integrable.
+* {forward}`TauCeti.WeakDerivStep.forall_hasDerivAt_toZeroAtInfty_iff`: the continuous
+  representative has a continuous derivative $`g` exactly when the weak derivative is $`g` almost
+  everywhere.
+* {forward}`TauCeti.WeakDerivStep.eq_zero_of_weakFDeriv_eq_zero`: a path in
+  $`W^{1,p}(\mathbb{R}, F)` ($`p < \infty`) with zero weak derivative vanishes.
+* {forward}`TauCeti.HasWeakLineDerivOn.integral_eq_zero_of_integrable`: for integrable
+  $`f, f' : \mathbb{R} \to F` with $`f'` the weak derivative of $`f` on $`\mathbb{R}`,
+  $`\int f'(r)\,dr = 0`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer,
-  2011, Theorem 8.8 and Corollary 8.9 (`W^{1,p}(ℝ) ⊆ L^∞(ℝ)` with a continuous representative
-  vanishing at infinity, for `1 ≤ p < ∞`; stated there for scalar functions).
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Springer,
+  2011, Theorem 8.8 and Corollary 8.9 ($`W^{1,p}(\mathbb{R}) \subseteq L^{\infty}(\mathbb{R})` with
+  a continuous representative vanishing at infinity, for $`1 \le p < \infty`; stated there for
+  scalar functions).
 -/
 
 public section
@@ -90,7 +102,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
 
 /-! ### The weak derivative of the value -/
 
-/-- The value of a path has weak derivative `s ↦ u' s 1` on the whole line. -/
+/-- The value of a path has weak derivative $`s \mapsto u' s 1` on the whole line. -/
 private theorem hasWeakLineDerivOn_prev
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -98,7 +110,7 @@ private theorem hasWeakLineDerivOn_prev
   simpa only [ContinuousLinearMap.id_apply] using
     (hasWeakFDerivOn_base_prev _ u).hasWeakLineDerivOn 1
 
-/-- The weak derivative `s ↦ u' s 1` of a path is in `Lᵖ`. -/
+/-- The weak derivative $`s \mapsto u' s 1` of a path is in $`L^p`. -/
 private theorem memLp_weakFDeriv_apply_one
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -106,7 +118,7 @@ private theorem memLp_weakFDeriv_apply_one
   simpa using ((Lp.memLp (weakFDeriv _ u)).continuousLinearMap_comp
     (ContinuousLinearMap.apply ℝ F (1 : ℝ))).mono_measure (Measure.restrict_coe_opens_top _).ge
 
-/-- The `Lᵖ` norm of `s ↦ u' s 1` is at most that of the weak Fréchet derivative. -/
+/-- The $`L^p` norm of $`s \mapsto u' s 1` is at most that of the weak Fréchet derivative. -/
 private theorem eLpNorm_weakFDeriv_apply_one_le
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -122,8 +134,8 @@ private theorem eLpNorm_weakFDeriv_apply_one_le
 variable {u : WeakDerivStep volume ⊤ p
   (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))} {v : ℝ → F}
 
-/-- Each value of a continuous representative `v` of a path is bounded by the `Lᵖ` norms of the
-path and of its weak derivative on the unit interval to its right. -/
+/-- Each value of a continuous representative {lean}`v` of a path is bounded by the $`L^p` norms of
+the path and of its weak derivative on the unit interval to its right. -/
 private theorem norm_le_eLpNorm_Ioo_of_ae_eq (hv : Continuous v)
     (hae : ⇑(prev _ u) =ᵐ[volume] v) (t : ℝ) :
     ‖v t‖ ≤ (eLpNorm ⇑(prev _ u) p (volume.restrict (Ioo t (t + 1)))).toReal +
@@ -147,7 +159,7 @@ private theorem norm_le_eLpNorm_Ioo_of_ae_eq (hv : Continuous v)
     (setIntegral_norm_le_toReal_eLpNorm_restrict Fact.out hI (hx.restrict _))
     (setIntegral_norm_le_toReal_eLpNorm_restrict Fact.out hI (hd.restrict _)))
 
-/-- A continuous representative of a path is bounded by `‖u‖_{Lᵖ} + ‖u'‖_{Lᵖ}`. -/
+/-- A continuous representative of a path is bounded by $`\|u\|_{L^p} + \|u'\|_{L^p}`. -/
 private theorem norm_le_of_ae_eq (hv : Continuous v) (hae : ⇑(prev _ u) =ᵐ[volume] v)
     (t : ℝ) : ‖v t‖ ≤ ‖prev _ u‖ + ‖weakFDeriv _ u‖ := by
   refine (norm_le_eLpNorm_Ioo_of_ae_eq hv hae t).trans (add_le_add ?_ ?_)
@@ -172,11 +184,11 @@ private theorem tendsto_cocompact_of_ae_eq (hp : p ≠ ∞) (hv : Continuous v)
     (tendsto_eLpNorm_restrict_Ioo hp hx)).add
     ((ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp (tendsto_eLpNorm_restrict_Ioo hp hd))
 
-/-! ### The embedding into `C₀(ℝ, F)` -/
+/-! ### The embedding into $`C_0(\mathbb{R}, F)` -/
 
 variable (u) in
-/-- A path in `W^{1,p}(ℝ, F)`, `p < ∞`, agrees almost everywhere with a continuous function
-vanishing at infinity. -/
+/-- A path in $`W^{1,p}(\mathbb{R}, F)`, $`p < \infty`, agrees almost everywhere with a continuous
+function vanishing at infinity. -/
 private theorem exists_zeroAtInftyContinuousMap_ae_eq (hp : p ≠ ∞) :
     ∃ g : C₀(ℝ, F), ⇑(prev _ u) =ᵐ[volume] g := by
   obtain ⟨c, hc⟩ := (hasWeakLineDerivOn_prev u).exists_ae_eq_add_intervalIntegral_top 0
@@ -207,10 +219,10 @@ private theorem prev_ae_eq_toZeroAtInftyₗ (hp : p ≠ ∞)
     ⇑(prev _ u) =ᵐ[volume] toZeroAtInftyₗ hp u :=
   ae_eq_zeroAtInftyRepresentativeₗ (fun u ↦ exists_zeroAtInftyContinuousMap_ae_eq u hp) _ _ u
 
-/-- **The Sobolev embedding on the line.** For `1 ≤ p < ∞`, the map sending a path in
-`W^{1,p}(ℝ, F)` to its continuous representative is a bounded linear map into the space
-`C₀(ℝ, F)` of continuous functions vanishing at infinity, of norm at most `√2`
-(`TauCeti.WeakDerivStep.opNorm_toZeroAtInfty_le`). -/
+/-- *The Sobolev embedding on the line.* For $`1 \le p < \infty`, the map sending a path in
+$`W^{1,p}(\mathbb{R}, F)` to its continuous representative is a bounded linear map into the space
+$`C_0(\mathbb{R}, F)` of continuous functions vanishing at infinity, of norm at most $`\sqrt{2}`
+({forward}`TauCeti.WeakDerivStep.opNorm_toZeroAtInfty_le`). -/
 def toZeroAtInfty (hp : p ≠ ∞) :
     WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))
@@ -253,8 +265,8 @@ theorem toZeroAtInfty_injective (hp : p ≠ ∞) :
   rw [huw]
   exact (prev_ae_eq_toZeroAtInfty hp w).symm
 
-/-- **The local bound.** The value at `t` of the continuous representative of a path is bounded by
-the `Lᵖ` norms of the path and of its weak derivative on `(t, t + 1)`. -/
+/-- *The local bound.* The value at {lean}`t` of the continuous representative of a path is bounded
+by the $`L^p` norms of the path and of its weak derivative on $`(t, t + 1)`. -/
 theorem norm_toZeroAtInfty_apply_le_eLpNorm_Ioo (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) (t : ℝ) :
@@ -262,8 +274,8 @@ theorem norm_toZeroAtInfty_apply_le_eLpNorm_Ioo (hp : p ≠ ∞)
       (eLpNorm (fun s ↦ weakFDeriv _ u s 1) p (volume.restrict (Ioo t (t + 1)))).toReal :=
   norm_le_eLpNorm_Ioo_of_ae_eq (toZeroAtInfty hp u).continuous (prev_ae_eq_toZeroAtInfty hp u) t
 
-/-- **The supremum bound.** The continuous representative of a path is bounded by the sum of the
-`Lᵖ` norms of the path and of its weak derivative. -/
+/-- *The supremum bound.* The continuous representative of a path is bounded by the sum of the
+$`L^p` norms of the path and of its weak derivative. -/
 theorem norm_toZeroAtInfty_le (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -272,7 +284,7 @@ theorem norm_toZeroAtInfty_le (hp : p ≠ ∞)
   exact (BoundedContinuousFunction.norm_le (by positivity)).2 fun t ↦
     norm_le_of_ae_eq (toZeroAtInfty hp u).continuous (prev_ae_eq_toZeroAtInfty hp u) t
 
-/-- The supremum of the continuous representative of a path is at most `√2` times its graph
+/-- The supremum of the continuous representative of a path is at most $`\sqrt{2}` times its graph
 norm. -/
 theorem norm_toZeroAtInfty_le_sqrt_two_mul_norm (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
@@ -280,13 +292,14 @@ theorem norm_toZeroAtInfty_le_sqrt_two_mul_norm (hp : p ≠ ∞)
     ‖toZeroAtInfty hp u‖ ≤ √2 * ‖u‖ :=
   (norm_toZeroAtInfty_le hp u).trans (norm_prev_add_norm_weakFDeriv_le _ u)
 
-/-- The embedding `W^{1,p}(ℝ, F) →L[ℝ] C₀(ℝ, F)` has operator norm at most `√2`. -/
+/-- The embedding from $`W^{1,p}(\mathbb{R}, F)` to $`C_0(\mathbb{R}, F)` (continuous and
+$`\mathbb{R}`-linear) has operator norm at most $`\sqrt{2}`. -/
 theorem opNorm_toZeroAtInfty_le (hp : p ≠ ∞) : ‖toZeroAtInfty (F := F) hp‖ ≤ √2 :=
   ContinuousLinearMap.opNorm_le_bound _ (by positivity)
     (norm_toZeroAtInfty_le_sqrt_two_mul_norm hp)
 
-/-- Paths close to `ξ₀` in `W^{1,p}` have continuous representatives uniformly close to that of
-`ξ₀`. -/
+/-- Paths close to {lean}`ξ₀` in $`W^{1,p}` have continuous representatives uniformly close to that
+of {lean}`ξ₀`. -/
 theorem norm_toZeroAtInfty_sub_lt (hp : p ≠ ∞)
     {ξ ξ₀ : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))}
@@ -298,7 +311,7 @@ theorem norm_toZeroAtInfty_sub_lt (hp : p ≠ ∞)
         norm_toZeroAtInfty_le_sqrt_two_mul_norm hp _
     _ < r := by nlinarith [norm_nonneg (ξ - ξ₀), Real.sqrt_nonneg 2]
 
-/-- **The fundamental theorem of calculus.** The integrals of the weak derivative of a path are
+/-- *The fundamental theorem of calculus.* The integrals of the weak derivative of a path are
 the increments of its continuous representative. -/
 theorem integral_weakFDeriv_apply_one_eq_sub (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
@@ -315,9 +328,10 @@ theorem integral_weakFDeriv_apply_one_eq_sub (hp : p ≠ ∞)
     hdI (toZeroAtInfty hp u).continuous.continuousOn
     (ae_restrict_of_ae (prev_ae_eq_toZeroAtInfty hp u)) hs ht)
 
-/-- **The derivative of the continuous representative is the weak derivative.** For a continuous
-`g`, the continuous representative of a path `u` has derivative `g t` at every `t` exactly when the
-weak derivative of `u` agrees with `g` almost everywhere. -/
+/-- *The derivative of the continuous representative is the weak derivative.* For a continuous
+{lean}`g`, the continuous representative of a path {lean}`u` has derivative {lean}`fun t : ℝ => g t`
+at every $`t` exactly when the weak derivative of {lean}`u` agrees with {lean}`g` almost everywhere.
+-/
 theorem forall_hasDerivAt_toZeroAtInfty_iff (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))))
@@ -350,8 +364,8 @@ theorem forall_hasDerivAt_toZeroAtInfty_iff (hp : p ≠ ∞)
     rw [heq]
     exact ((hg.integral_hasStrictDerivAt 0 t).hasDerivAt).const_add _
 
-/-- When the weak derivative of a path in `W^{1,p}(ℝ, F)` (`p < ∞`) is integrable on `ℝ`, its
-whole-line integral vanishes. -/
+/-- When the weak derivative of a path in $`W^{1,p}(\mathbb{R}, F)` ($`p < \infty`) is integrable on
+$`\mathbb{R}`, its whole-line integral vanishes. -/
 theorem integral_weakFDeriv_apply_one_eq_zero (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))))
@@ -367,7 +381,7 @@ theorem integral_weakFDeriv_apply_one_eq_zero (hp : p ≠ ∞)
   exact tendsto_nhds_unique
     (intervalIntegral_tendsto_integral hd tendsto_neg_atTop_atBot tendsto_id) hsub
 
-/-- A path in `W^{1,p}(ℝ, F)` (`p < ∞`) whose weak derivative vanishes is zero. -/
+/-- A path in $`W^{1,p}(\mathbb{R}, F)` ($`p < \infty`) whose weak derivative vanishes is zero. -/
 theorem eq_zero_of_weakFDeriv_eq_zero (hp : p ≠ ∞)
     {u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))}
@@ -396,8 +410,9 @@ namespace TauCeti
 open _root_.MeasureTheory TopologicalSpace
 open scoped ENNReal
 
-/-- **Whole-line integration by parts against `1`.** If an integrable function `f : ℝ → F` has an
-integrable weak derivative `f'` on `ℝ`, then `∫ r, f' r = 0`. -/
+/-- *Whole-line integration by parts against $`1`.* If an integrable function
+$`f : \mathbb{R} \to F` has an integrable weak derivative {lean}`f'` on $`\mathbb{R}`, then
+{lean}`∫ r, f' r = 0`. -/
 theorem HasWeakLineDerivOn.integral_eq_zero_of_integrable {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f f' : ℝ → F}
     (h : HasWeakLineDerivOn volume ⊤ f f' 1) (hf : Integrable f volume)

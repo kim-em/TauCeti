@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Analysis.Sobolev.JetOperator
 public import TauCeti.LinearAlgebra.Determinant.Line
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a first-order operator after an invertible field of maps
 
-Let `G` be an essentially bounded field of maps with essentially bounded pointwise two-sided
-inverses `G'`. On a space of jets mapped in by `ι`, the first-order operator of the composite
-coefficient field `G ∘ N` is the operator of `N` followed by the invertible multiplication by `G`
-(`TauCeti.jetOperator_comp_eq_operatorMultiplication_comp`), so the two operators have the same
-kernel and isomorphic cokernels, and the same index (`TauCeti.index_jetOperator_comp_comp`). This
-file identifies their determinant lines (`TauCeti.detLineJetOperatorCompEquiv`), by the transport
-of determinant lines along that commuting square (`LinearMap.detLineCongr`).
+Let $`G` be an essentially bounded field of maps with essentially bounded pointwise two-sided
+inverses $`G'`. On a space of jets mapped in by $`\iota`, the first-order operator of the composite
+coefficient field $`G \circ N` is the operator of $`N` followed by the invertible multiplication by
+$`G` ({name}`TauCeti.jetOperator_comp_eq_operatorMultiplication_comp`), so the two operators have
+the same kernel and isomorphic cokernels, and the same index
+({name}`TauCeti.index_jetOperator_comp_comp`). This file identifies their determinant lines
+({forward}`TauCeti.detLineJetOperatorCompEquiv`), by the transport of determinant lines along that
+commuting square ({name}`LinearMap.detLineCongr`).
 
 A typical use is an operator read in a chart that rotates the target fibres: a linearized Floer
 operator on a cylinder, read in the end chart of a pair of pants, is followed by multiplication by
@@ -26,8 +30,8 @@ operator.
 
 ## Main definitions
 
-* `TauCeti.detLineJetOperatorCompEquiv`: the determinant line of the operator of `N` is that of
-  the operator of `G ∘ N`.
+* {forward}`TauCeti.detLineJetOperatorCompEquiv`: the determinant line of the operator of $`N` is
+  that of the operator of $`G \circ N`.
 -/
 
 public section
@@ -42,12 +46,12 @@ variable {V W U X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup X] [NormedSpace ℝ X] {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure (ℝ × ℝ)}
   {G : ℝ × ℝ → W →L[ℝ] U} {G' : ℝ × ℝ → U →L[ℝ] W} {N : ℝ × ℝ → V × V × V →L[ℝ] W}
 
-/-- **The determinant line after an invertible field of maps.** If the essentially bounded field
-`G` of maps has essentially bounded pointwise two-sided inverses `G'`, then on a space of jets
-mapped in by `ι` the operator of the composite field `G ∘ N` is the operator of `N` followed by the
-invertible multiplication by `G`. This is the transport of determinant lines
-(`LinearMap.detLineCongr`) along that commuting square: it is the identity on the common kernel and
-the map induced by the multiplication on cokernels. -/
+/-- *The determinant line after an invertible field of maps.* If the essentially bounded field
+{lean}`G` of maps has essentially bounded pointwise two-sided inverses {lean}`G'`, then on a space
+of jets mapped in by {lean}`ι` the operator of the composite field $`G \circ N` is the operator of
+{lean}`N` followed by the invertible multiplication by {lean}`G`. This is the transport of
+determinant lines ({name}`LinearMap.detLineCongr`) along that commuting square: it is the identity
+on the common kernel and the map induced by the multiplication on cokernels. -/
 noncomputable def detLineJetOperatorCompEquiv (hG : MemLp G ∞ μ) (hG' : MemLp G' ∞ μ)
     (hN : MemLp N ∞ μ) (hGG' : ∀ᵐ z ∂μ, (G z).comp (G' z) = ContinuousLinearMap.id ℝ U)
     (hG'G : ∀ᵐ z ∂μ, (G' z).comp (G z) = ContinuousLinearMap.id ℝ W)
@@ -66,8 +70,8 @@ noncomputable def detLineJetOperatorCompEquiv (hG : MemLp G ∞ μ) (hG' : MemLp
     (LinearMap.ext fun ξ ↦
       congrArg (fun T ↦ T (ι ξ)) (jetOperator_comp_eq_operatorMultiplication_comp hG hN))
 
-/-- `TauCeti.detLineJetOperatorCompEquiv` is the transport of determinant lines along the
-commuting square of the identity and the multiplication by `G`. -/
+/-- {name}`TauCeti.detLineJetOperatorCompEquiv` is the transport of determinant lines along the
+commuting square of the identity and the multiplication by {lean}`G`. -/
 theorem detLineJetOperatorCompEquiv_def (hG : MemLp G ∞ μ) (hG' : MemLp G' ∞ μ)
     (hN : MemLp N ∞ μ) (hGG' : ∀ᵐ z ∂μ, (G z).comp (G' z) = ContinuousLinearMap.id ℝ U)
     (hG'G : ∀ᵐ z ∂μ, (G' z).comp (G z) = ContinuousLinearMap.id ℝ W)

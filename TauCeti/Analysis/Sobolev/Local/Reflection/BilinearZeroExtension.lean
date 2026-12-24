@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Sobolev.Local.Reflection
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak Leibniz rule for extension by zero across the real axis
@@ -21,18 +24,18 @@ the real axis.
 
 ## Main results
 
-* `TauCeti.HasWeakFDerivOn.indicator_setOf_im_pos_of_axis`: a weak derivative extends by zero
-  across the real axis once the extension holds near each real point of the domain.
-* `TauCeti.MemLpLoc.indicator_setOf_im_pos`: the zero extension of a locally `Lᵖ` function on the
-  upper part is locally `Lᵖ`.
-* `TauCeti.HasWeakFDerivOn.indicator_setOf_im_pos_bilin`: the bilinear Leibniz rule for zero
-  extension, for finite exponents satisfying the Hölder conditions.
+* {forward}`TauCeti.HasWeakFDerivOn.indicator_setOf_im_pos_of_axis`: a weak derivative extends by
+  zero across the real axis once the extension holds near each real point of the domain.
+* {forward}`TauCeti.MemLpLoc.indicator_setOf_im_pos`: the zero extension of a locally $`L^p`
+  function on the upper part is locally $`L^p`.
+* {forward}`TauCeti.HasWeakFDerivOn.indicator_setOf_im_pos_bilin`: the bilinear Leibniz rule for
+  zero extension, for finite exponents satisfying the Hölder conditions.
 
 ## Implementation notes
 
 Near the axis, the second factor is extended evenly by
-`TauCeti.HasWeakFDerivOn.planarReflection`, and `TauCeti.HasWeakFDerivOn.bilin_of_memLp` gives
-the product rule on the full disc.
+{name}`TauCeti.HasWeakFDerivOn.planarReflection`, and {name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp`
+gives the product rule on the full disc.
 -/
 
 public section
@@ -78,7 +81,7 @@ theorem HasWeakFDerivOn.indicator_setOf_im_pos_of_axis
       (hf.congr_ae (indicator_setOf_im_pos_ae_eq_upperHalf Ω f).symm).congr_ae_deriv
         (indicator_setOf_im_pos_ae_eq_upperHalf Ω Df).symm⟩
 
-/-- A function locally in `Lᵖ` up to the real axis is locally in `Lᵖ` after extending by
+/-- A function locally in $`L^p` up to the real axis is locally in $`L^p` after extending by
 zero off the open upper half-plane. -/
 theorem MemLpLoc.indicator_setOf_im_pos {F : Type*} [NormedAddCommGroup F] {p : ℝ≥0∞}
     {f : ℂ → F} {U : Set ℂ} (hf : MemLpLoc p (U ∩ {z | 0 ≤ z.im}) f) :
@@ -143,7 +146,7 @@ private theorem indicator_setOf_im_pos_bilin_on_conj_stable (B : F →L[ℝ] G �
 
 /-- The weak Leibniz rule commutes with extension by zero when the first factor and its
 derivative already extend by zero. The second factor needs no boundary condition. The factors
-lie in `Lᵖ` and `L^q` and their derivatives in `L^{p'}` and `L^{q'}`, with each factor paired
+lie in $`L^p` and $`L^q` and their derivatives in $`L^{p'}` and $`L^{q'}`, with each factor paired
 against the other's derivative by Hölder. -/
 theorem HasWeakFDerivOn.indicator_setOf_im_pos_bilin (B : F →L[ℝ] G →L[ℝ] H)
     (hp : p ≠ ⊤) (hp' : p' ≠ ⊤) (hq : q ≠ ⊤) (hq' : q' ≠ ⊤)

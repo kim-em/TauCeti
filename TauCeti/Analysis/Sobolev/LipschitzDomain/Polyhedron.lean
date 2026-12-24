@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.GraphPatch
 import TauCeti.Analysis.InnerProductSpace.Graph.Affine
 
+set_option doc.verso true
+
 /-!
 # Lipschitz domains defined by affine inequalities
 
@@ -19,7 +21,7 @@ have a Lipschitz maximum.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, §1.2.1.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, §1.2.1.
 -/
 
 public section

@@ -8,49 +8,58 @@ module
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.Normed.Lp.ProdLp.Rotation
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Ball.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-discs are Lipschitz domains
 
-The open half-disc `TauCeti.halfDisc r` is the set of points of `WithLp 2 (ℝ × ℝ)` of norm less
-than `r` with positive first coordinate. The first coordinate is the normal coordinate of the model
-space of Lipschitz boundary charts, so in the complex coordinate `z = s + it` it plays the role of
-`t = Im z`, and `halfDisc r` is the interior of the half-disc `{z | 0 ≤ Im z ∧ |z| < r}`.
+The open half-disc {forward_lean}`TauCeti.halfDisc r` is the set of points of
+{lean}`WithLp 2 (ℝ × ℝ)` of norm less than $`r` with positive first coordinate. The first coordinate
+is the normal coordinate of the model space of Lipschitz boundary charts, so in the complex
+coordinate $`z = s + it` it plays the role of $`t = \operatorname{Im} z`, and
+{forward_lean (ns := TauCeti)}`halfDisc r` is the interior of the half-disc
+$`\{z \mid 0 \le \operatorname{Im} z \land |z| < r\}`.
 
-For `r ≤ 0` the half-disc and its frontier are empty. For `0 < r` its frontier consists of the
-segment `{0} × [-r, r]`, the arc of the circle of radius `r` with positive first coordinate, and
-the two corners `(0, ±r)`. Each frontier point has an explicit Lipschitz boundary chart:
+For $`r \le 0` the half-disc and its frontier are empty. For $`0 < r` its frontier consists of the
+segment $`\{0\} \times [-r, r]`, the arc of the circle of radius $`r` with positive first
+coordinate, and the two corners $`(0, \pm r)`. Each frontier point has an explicit Lipschitz
+boundary chart:
 
 * on the open segment the chart is a translation and the graph is zero;
 * on the arc the normal direction points to the centre, and the graph is the lower boundary of the
   disc, truncated so that it is globally Lipschitz;
-* at a corner the normal direction `(3/5, ∓4/5)` points strictly between the inner normals of the
+* at a corner the normal direction $`(3/5, \mp4/5)` points strictly between the inner normals of the
   segment and the arc, and the graph is the maximum of the two boundary graphs.
 
 The frontier is compact, so a single Lipschitz bound serves all frontier points
-(`Set.IsLipschitzDomain.exists_isLipschitzDomainWith`).
+({name}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith`).
 
 ## Main declarations
 
-* `TauCeti.halfDisc`: the open half-disc of radius `r`.
-* `TauCeti.halfDisc_le_normalHalfSpace`: every half-disc lies in the right normal half-space.
-* `TauCeti.halfDisc_le_ball`: the half-disc lies in the open disc of the same radius.
-* `TauCeti.closure_halfDisc`, `TauCeti.frontier_halfDisc`: its closure is the closed half-disc and
-  its frontier is the flat segment together with the closed arc.
-* `TauCeti.halfDisc_mono`, `TauCeti.halfDiscFlatSegment_mono`: increasing the radius enlarges
-  the half-disc and its flat segment.
-* `TauCeti.mapsTo_add_halfDisc`, `TauCeti.mapsTo_add_halfDiscFlatSegment`: translation along the
-  flat axis maps smaller half-discs and flat segments into larger ones when `|c| + ρ ≤ r`.
-* `TauCeti.halfDiscFlatSegment`: the flat segment of the frontier of the half-disc, the image of
-  `[-r, r]` under `t ↦ (0, t)` (`TauCeti.image_Icc_eq_halfDiscFlatSegment`).
-* `TauCeti.isLipschitzDomain_halfDisc`: the half-disc is a Lipschitz domain.
-* `TauCeti.exists_isLipschitzDomainWith_halfDisc`: the half-disc is a Lipschitz domain with a
-  uniform Lipschitz bound.
+* {forward}`TauCeti.halfDisc`: the open half-disc of radius $`r`.
+* {forward}`TauCeti.halfDisc_le_normalHalfSpace`: every half-disc lies in the right normal
+  half-space.
+* {forward}`TauCeti.halfDisc_le_ball`: the half-disc lies in the open disc of the same radius.
+* {forward}`TauCeti.closure_halfDisc`, {forward}`TauCeti.frontier_halfDisc`: its closure is the
+  closed half-disc and its frontier is the flat segment together with the closed arc.
+* {forward}`TauCeti.halfDisc_mono`, {forward}`TauCeti.halfDiscFlatSegment_mono`: increasing the
+  radius enlarges the half-disc and its flat segment.
+* {forward}`TauCeti.mapsTo_add_halfDisc`, {forward}`TauCeti.mapsTo_add_halfDiscFlatSegment`:
+  translation along the flat axis maps smaller half-discs and flat segments into larger ones when
+  $`|c| + \rho \le r`.
+* {forward}`TauCeti.halfDiscFlatSegment`: the flat segment of the frontier of the half-disc, the
+  image of $`[-r, r]` under $`t \mapsto (0, t)`
+  ({forward}`TauCeti.image_Icc_eq_halfDiscFlatSegment`).
+* {forward}`TauCeti.isLipschitzDomain_halfDisc`: the half-disc is a Lipschitz domain.
+* {forward}`TauCeti.exists_isLipschitzDomainWith_halfDisc`: the half-disc is a Lipschitz domain with
+  a uniform Lipschitz bound.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.
 -/
 
 public section
@@ -62,8 +71,9 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The open half-disc of radius `r` in `WithLp 2 (ℝ × ℝ)`: the points of norm less than `r` whose
-first coordinate, the normal coordinate of Lipschitz boundary charts, is positive. -/
+/-- The open half-disc of radius {lean}`r` in {lean}`WithLp 2 (ℝ × ℝ)`: the points of norm less than
+{lean}`r` whose first coordinate, the normal coordinate of Lipschitz boundary charts, is positive.
+-/
 def halfDisc (r : ℝ) : Opens (WithLp 2 (ℝ × ℝ)) :=
   ⟨ball 0 r ∩ {x | 0 < x.fst},
     isOpen_ball.inter (isOpen_lt continuous_const (WithLp.prod_continuous_ofLp 2 ℝ ℝ).fst)⟩
@@ -98,8 +108,8 @@ private theorem closure_halfDisc_subset (r : ℝ) :
     (isClosed_closedBall.inter (isClosed_le continuous_const
       (WithLp.prod_continuous_ofLp 2 ℝ ℝ).fst))
 
-/-- For `0 < r` the closure of the half-disc is the closed half-disc
-`closedBall 0 r ∩ {x | 0 ≤ x.fst}`. -/
+/-- For $`0 < r` the closure of the half-disc is the closed half-disc
+{lean}`(closedBall 0 r ∩ {x | 0 ≤ x.fst} : Set (WithLp 2 (ℝ × ℝ)))`. -/
 theorem closure_halfDisc {r : ℝ} (hr : 0 < r) :
     closure (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) = closedBall 0 r ∩ {x | 0 ≤ x.fst} := by
   -- Every point of the closed half-disc is a limit of points of the open segment joining it to
@@ -122,8 +132,9 @@ theorem closure_halfDisc {r : ℝ} (hr : 0 < r) :
     rw [this]
     nlinarith
 
-/-- For `0 < r` the frontier of the half-disc is the union of the flat segment `{0} × [-r, r]`
-and the closed arc of the circle of radius `r` with nonnegative first coordinate. -/
+/-- For $`0 < r` the frontier of the half-disc is the union of the flat segment
+$`\{0\} \times [-r, r]` and the closed arc of the circle of radius {lean}`r` with nonnegative first
+coordinate. -/
 theorem frontier_halfDisc {r : ℝ} (hr : 0 < r) :
     frontier (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) =
       closedBall 0 r ∩ {x | x.fst = 0} ∪ sphere 0 r ∩ {x | 0 ≤ x.fst} := by
@@ -139,8 +150,9 @@ theorem frontier_halfDisc {r : ℝ} (hr : 0 < r) :
     · exact ⟨⟨h₁, h₂.ge⟩, Or.inr h₂.le⟩
     · exact ⟨⟨h₁.le, h₂⟩, Or.inl h₁.ge⟩
 
-/-- The flat segment `{x | ‖x‖ ≤ r ∧ x.fst = 0}` of the frontier of `TauCeti.halfDisc r`. In the
-complex coordinate `z = s + it` with `t = x.fst` it is the real interval `[-r, r]`. -/
+/-- The flat segment {lean}`({x | ‖x‖ ≤ r ∧ x.fst = 0} : Set (WithLp 2 (ℝ × ℝ)))` of the frontier of
+{lean}`TauCeti.halfDisc r`. In the complex coordinate $`z = s + it` with $`t` the first coordinate
+of $`x` it is the real interval $`[-r, r]`. -/
 def halfDiscFlatSegment (r : ℝ) : Set (WithLp 2 (ℝ × ℝ)) :=
   closedBall 0 r ∩ {x | x.fst = 0}
 
@@ -153,8 +165,8 @@ section Translation
 
 variable {r ρ c : ℝ}
 
-/-- **Shifted half-discs.** If `|c| + ρ ≤ r`, translation by `(0, c)` maps the half-disc of
-radius `ρ` into the half-disc of radius `r`. -/
+/-- *Shifted half-discs.* If $`|c| + \rho \le r`, translation by $`(0, c)` maps the half-disc of
+radius {lean}`ρ` into the half-disc of radius {lean}`r`. -/
 theorem mapsTo_add_halfDisc (hc : |c| + ρ ≤ r) :
     MapsTo (· + WithLp.toLp 2 ((0 : ℝ), c)) (halfDisc ρ : Set (WithLp 2 (ℝ × ℝ)))
       (halfDisc r) := by
@@ -165,8 +177,8 @@ theorem mapsTo_add_halfDisc (hc : |c| + ρ ≤ r) :
     _ = ‖x‖ + |c| := by simp
     _ < r := by linarith [hx.1]
 
-/-- If `|c| + ρ ≤ r`, translation by `(0, c)` maps the flat segment of radius `ρ` into the flat
-segment of radius `r`. -/
+/-- If $`|c| + \rho \le r`, translation by $`(0, c)` maps the flat segment of radius {lean}`ρ` into
+the flat segment of radius {lean}`r`. -/
 theorem mapsTo_add_halfDiscFlatSegment (hc : |c| + ρ ≤ r) :
     MapsTo (· + WithLp.toLp 2 ((0 : ℝ), c)) (halfDiscFlatSegment ρ) (halfDiscFlatSegment r) := by
   intro x hx
@@ -176,7 +188,7 @@ theorem mapsTo_add_halfDiscFlatSegment (hc : |c| + ρ ≤ r) :
     _ = ‖x‖ + |c| := by simp
     _ ≤ r := by linarith [hx.1]
 
-/-- For `ρ ≤ r` the half-disc of radius `ρ` lies in the half-disc of radius `r`. -/
+/-- For $`\rho \le r` the half-disc of radius $`\rho` lies in the half-disc of radius $`r`. -/
 theorem halfDisc_mono : Monotone halfDisc := fun _ _ hρr _ hx =>
   mem_halfDisc.2 ⟨(mem_halfDisc.1 hx).1.trans_le hρr, (mem_halfDisc.1 hx).2⟩
 
@@ -187,7 +199,7 @@ theorem halfDiscFlatSegment_mono : Monotone halfDiscFlatSegment := fun _ _ hρr 
 
 end Translation
 
-/-- The flat segment is the image of `[-r, r]` under `t ↦ (0, t)`. -/
+/-- The flat segment is the image of $`[-r, r]` under $`t \mapsto (0, t)`. -/
 theorem image_Icc_eq_halfDiscFlatSegment (r : ℝ) :
     (fun t : ℝ => WithLp.toLp 2 ((0 : ℝ), t)) '' Icc (-r) r = halfDiscFlatSegment r := by
   ext x
@@ -209,13 +221,13 @@ theorem isClosed_halfDiscFlatSegment (r : ℝ) : IsClosed (halfDiscFlatSegment r
 theorem measurableSet_halfDiscFlatSegment (r : ℝ) : MeasurableSet (halfDiscFlatSegment r) :=
   (isClosed_halfDiscFlatSegment r).measurableSet
 
-/-- For `0 < r` the flat segment lies in the frontier of the half-disc. -/
+/-- For $`0 < r` the flat segment lies in the frontier of the half-disc. -/
 theorem halfDiscFlatSegment_subset_frontier {r : ℝ} (hr : 0 < r) :
     halfDiscFlatSegment r ⊆ frontier (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) := by
   rw [frontier_halfDisc hr]
   exact subset_union_left
 
-/-- For `0 < r` the flat segment lies in the closed half-disc. -/
+/-- For $`0 < r` the flat segment lies in the closed half-disc. -/
 theorem halfDiscFlatSegment_subset_closure {r : ℝ} (hr : 0 < r) :
     halfDiscFlatSegment r ⊆ closure (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) :=
   (halfDiscFlatSegment_subset_frontier hr).trans frontier_subset_closure
@@ -226,8 +238,8 @@ instance isFiniteMeasure_volume_restrict_halfDisc (r : ℝ) :
       (MeasureTheory.volume.restrict (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))) :=
   MeasureTheory.isFiniteMeasure_restrict.2 (isBounded_halfDisc r).measure_lt_top.ne
 
-/-- A Lipschitz chart of the half-disc centred at a point `p` of the arc `‖p‖ = r` with
-`p.fst > 0`, whose normal direction points to the centre of the disc. -/
+/-- A Lipschitz chart of the half-disc centred at a point {lean}`p` of the arc $`\|p\| = r` with
+{lean}`p.fst > 0`, whose normal direction points to the centre of the disc. -/
 private theorem exists_isLipschitzChart_halfDisc_of_arc {r : ℝ} {p : WithLp 2 (ℝ × ℝ)}
     (hp : ‖p‖ = r) (hp₁ : 0 < p.fst) :
     ∃ (e : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)) (γ : ℝ → ℝ) (K : ℝ≥0) (a b : ℝ),
@@ -273,8 +285,8 @@ private theorem exists_isLipschitzChart_halfDisc_of_arc {r : ℝ} {p : WithLp 2 
     rw [he₂, norm_zero]; linarith) hz
   simp only [coe_halfDisc, mem_inter_iff, mem_ofPred_eq, hball, hfst, and_true]
 
-/-- A Lipschitz chart of the half-disc centred at a point `p` of the flat part of its boundary,
-`p.fst = 0` and `|p.snd| < r`. -/
+/-- A Lipschitz chart of the half-disc centred at a point {lean}`p` of the flat part of its
+boundary, {lean}`p.fst = 0` and {lean}`|p.snd| < r`. -/
 private theorem exists_isLipschitzChart_halfDisc_of_flat {r : ℝ} {p : WithLp 2 (ℝ × ℝ)}
     (hp₁ : p.fst = 0) (hp₂ : |p.snd| < r) :
     ∃ (e : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)) (γ : ℝ → ℝ) (K : ℝ≥0) (a b : ℝ),
@@ -305,10 +317,10 @@ private theorem exists_isLipschitzChart_halfDisc_of_flat {r : ℝ} {p : WithLp 2
     nlinarith
   simp only [coe_halfDisc, mem_inter_iff, mem_ball_zero_iff, mem_ofPred_eq, hnorm, hfst, true_and]
 
-/-- A Lipschitz chart of the half-disc centred at a corner `p`, `p.fst = 0` and `|p.snd| = r`. Its
-normal direction `(3/5, -4/5 * σ)`, with `σ = p.snd / r`, points strictly into the quarter plane
-spanned by the normals of the two boundary pieces, so both pieces are graphs over the tangential
-direction. -/
+/-- A Lipschitz chart of the half-disc centred at a corner {lean}`p`, {lean}`p.fst = 0` and
+{lean}`|p.snd| = r`. Its normal direction $`(3/5, -4/5 \cdot \sigma)`, with $`\sigma` equal to
+{lean}`p.snd / r`, points strictly into the quarter plane spanned by the normals of the two boundary
+pieces, so both pieces are graphs over the tangential direction. -/
 private theorem exists_isLipschitzChart_halfDisc_of_corner {r : ℝ} {p : WithLp 2 (ℝ × ℝ)}
     (hr : 0 < r) (hp₁ : p.fst = 0) (hp₂ : |p.snd| = r) :
     ∃ (e : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)) (γ : ℝ → ℝ) (K : ℝ≥0) (a b : ℝ),
@@ -348,8 +360,8 @@ private theorem exists_isLipschitzChart_halfDisc_of_corner {r : ℝ} {p : WithLp
     (by linarith) hz
   simp only [coe_halfDisc, mem_inter_iff, mem_ofPred_eq, hball, hfst, max_lt_iff]
 
-/-- **The half-disc is a Lipschitz domain.** For `0 < r` its frontier consists of the flat part,
-the arc and the two corners `(0, ±r)`, and each point has a Lipschitz boundary chart; for `r ≤ 0`
+/-- *The half-disc is a Lipschitz domain.* For $`0 < r` its frontier consists of the flat part, the
+arc and the two corners $`(0, \pm r)`, and each point has a Lipschitz boundary chart; for $`r \le 0`
 the half-disc is empty. -/
 theorem isLipschitzDomain_halfDisc (r : ℝ) :
     (halfDisc r : Set (WithLp 2 (ℝ × ℝ))).IsLipschitzDomain ℝ := by
@@ -379,7 +391,7 @@ theorem isLipschitzDomain_halfDisc (r : ℝ) :
       nlinarith [norm_nonneg p]
     exact exists_isLipschitzChart_halfDisc_of_corner hr hp₁.symm (le_antisymm hs' hs)
 
-/-- **The half-disc is a Lipschitz domain with a uniform constant**, since its frontier is
+/-- *The half-disc is a Lipschitz domain with a uniform constant*, since its frontier is
 compact. -/
 theorem exists_isLipschitzDomainWith_halfDisc (r : ℝ) :
     ∃ L, (halfDisc r : Set (WithLp 2 (ℝ × ℝ))).IsLipschitzDomainWith L :=

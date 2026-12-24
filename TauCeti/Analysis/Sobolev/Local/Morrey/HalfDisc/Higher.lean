@@ -20,47 +20,50 @@ import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order continuity and local bounds on half-discs
 
-Let `Ω ⊆ ℂ` be open and let `U = Ω ∩ {0 ≤ im}`. The half-disc Sobolev class
-`TauCeti.MemWkpLoc p U k` tests weak derivatives in the interior and imposes local bounds on
-compact sets that may meet the real axis. For `k p > 2` and `p ≥ 1`, its members have continuous
-representatives up to that axis, including when `p ≤ 2` and higher derivatives are needed. The
-order-`k` reflection across the axis carries the interior local `L^∞` bound for `kp > 2` to
-half-discs, so convergence of continuous maps in `W^{k,p}` on compact subsets of `U` is locally
-uniform on `U`, up to the axis.
+Let $`\Omega \subseteq \mathbb{C}` be open and let $`U = \Omega \cap \{0 \le \operatorname{im}\}`.
+The half-disc Sobolev class {name}`TauCeti.MemWkpLoc` with parameters $`p`, $`U` and $`k` tests weak
+derivatives in the interior and imposes local bounds on compact sets that may meet the real axis.
+For $`k p > 2` and $`p \ge 1`, its members have continuous representatives up to that axis,
+including when $`p \le 2` and higher derivatives are needed. The order-$`k` reflection across the
+axis carries the interior local $`L^{\infty}` bound for $`kp > 2` to half-discs, so convergence of
+continuous maps in $`W^{k,p}` on compact subsets of $`U` is locally uniform on $`U`, up to the axis.
 
-For real-valued maps and finite `q > 2`, this file also gives quantitative local bounds for every
-derivative through order `j` of a `W^{j+1,q}` map on a half-disc. A representative extends as a
-`Cʲ` map across the axis; its derivatives and their Hölder constants are bounded by a constant
-times the Sobolev norm on the open half-disc. The bounds pass to the real segment by continuity.
-The open `Cʲ` representative is supplied by
-`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq_inter_setOf_im_nonneg` in the half-disc Morrey theory.
-For values in a finite-dimensional space the same bounds hold by the Sobolev norms of the
+For real-valued maps and finite $`q > 2`, this file also gives quantitative local bounds for every
+derivative through order $`j` of a $`W^{j+1,q}` map on a half-disc. A representative extends as a
+$`C^j` map across the axis; its derivatives and their Hölder constants are bounded by a constant
+times the Sobolev norm on the open half-disc. The bounds pass to the real segment by continuity. The
+open $`C^j` representative is supplied by
+{name}`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq_inter_setOf_im_nonneg` in the half-disc Morrey
+theory. For values in a finite-dimensional space the same bounds hold by the Sobolev norms of the
 coordinates in a finite basis, applying the real-valued bounds to each coordinate.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul_inter_setOf_im_nonneg`: continuous
-  representatives when `k p > 2`.
-* `TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul_halfPlane`: the local `L^∞` bound
-  for `k p > 2` up to the real axis.
-* `TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setOf_im_nonneg`:
-  for `k p > 2`, convergence of continuous maps in `W^{k,p}` on compact subsets of
-  `Ω ∩ {0 ≤ im}` is locally uniform.
-* `TauCeti.MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg`:
+* {forward}`TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul_inter_setOf_im_nonneg`:
+  continuous representatives when $`k p > 2`.
+* {forward}`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul_halfPlane`: the local
+  $`L^{\infty}` bound for $`k p > 2` up to the real axis.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setOf_im_nonneg`:
+  for $`k p > 2`, convergence of continuous maps in $`W^{k,p}` on compact subsets of
+  $`\Omega \cap \{0 \le \operatorname{im}\}` is locally uniform.
+* {forward}`TauCeti.MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg`:
   local derivative and Hölder bounds through the real axis, with constants controlled by the
   open-half-disc Sobolev norm.
-* The same bounds for values in a finite-dimensional space, by the open-half-disc Sobolev norms
-  of the coordinates in a finite basis:
-`TauCeti.MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg_basis`.
+* The same bounds for values in a finite-dimensional space, by the open-half-disc Sobolev norms of
+  the coordinates in a finite basis:
+  {forward}`TauCeti.MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg_basis`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.1.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 5.19.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.1.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 5.19.
 -/
 
 public section
@@ -77,9 +80,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞}
 
 variable [FiniteDimensional ℝ F]
 
-/-- **Morrey for `kp > 2` up to the real axis: continuous representatives.** If `1 ≤ p ≤ ∞` and
-`2 < k p`, every `u ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k` agrees almost everywhere on `Ω ∩ {0 ≤ im}` with
-a map continuous on `Ω ∩ {0 ≤ im}`. For `p ≤ 2` this needs `k ≥ 2`. -/
+/-- *Morrey for $`kp > 2` up to the real axis: continuous representatives.* If $`1 \le p \le \infty`
+and {lean}`2 < (k : ℝ≥0∞) * p`, every {lean}`u` with
+{lean}`MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u` agrees almost everywhere on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with a map continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. For $`p \le 2` this needs $`k \ge 2`. -/
 theorem MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul_inter_setOf_im_nonneg (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u) :
     ∃ g : ℂ → F, ContinuousOn g ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ∧
@@ -93,18 +98,20 @@ theorem MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul_inter_setOf_im_nonneg 
       Complex.measurable_im))] with z hz hzS
   rw [← hz, planarReflection_of_nonneg _ _ hzS.2]
 
-/-- Local `W^{k,p}` functions up to the real axis are locally essentially bounded if `1 ≤ p`
-and `2 < k p`. -/
+/-- Local $`W^{k,p}` functions up to the real axis are locally essentially bounded if $`1 \le p`
+and {lean}`2 < (k : ℝ≥0∞) * p`. -/
 theorem MemWkpLoc.memLpLoc_top_of_two_lt_mul_inter_setOf_im_nonneg (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u) :
     MemLpLoc ⊤ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) u := by
   obtain ⟨g, hg, hug⟩ := hu.exists_continuousOn_ae_eq_of_two_lt_mul_inter_setOf_im_nonneg hp hkp
   exact hg.memLpLoc.congr_ae hug.symm
 
-/-- **The local `L^∞` bound for `kp > 2` up to the real axis.** Let `1 ≤ p ≤ ∞` with `2 < k p`
-and let `U` have compact closure contained in `Ω`. There is a constant `C` such that, with
-`U⁺ = U ∩ {0 ≤ im}` and `Ω⁺ = Ω ∩ {0 ≤ im}`, `‖u‖_{L^∞(U⁺)} ≤ C ‖u‖_{W^{k,p}(Ω⁺)}` for every
-`u : ℂ → F`. The set `U` may meet the real axis. -/
+/-- *The local $`L^{\infty}` bound for $`kp > 2` up to the real axis.* Let $`1 \le p \le \infty`
+with {lean}`2 < (k : ℝ≥0∞) * p` and let {lean}`U` have compact closure contained in {lean}`Ω`. There
+is a constant $`C` such that, with $`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`,
+$`\|u\|_{L^{\infty}(U^+)} \le C \|u\|_{W^{k,p}(\Omega^+)}` for every $`u : \mathbb{C} \to F`. The
+set {lean}`U` may meet the real axis. -/
 theorem exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul_halfPlane (hp : 1 ≤ p)
     (hkp : 2 < (k : ℝ≥0∞) * p) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ u : ℂ → F, eLpNorm u ∞ (volume.restrict (U ∩ {z | 0 ≤ z.im})) ≤
@@ -127,8 +134,10 @@ theorem exists_eLpNorm_top_le_mul_eLpNormWkp_of_two_lt_mul_halfPlane (hp : 1 ≤
     _ = _ := by
         rw [ENNReal.coe_mul, ENNReal.coe_toNNReal (higherReflectionBound_ne_top k p), mul_assoc]
 
-/-- Uniform convergence on one compact subset `K` of `Ω ∩ {0 ≤ im}`, for
-`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setOf_im_nonneg`. -/
+/-- Uniform convergence on one compact subset {lean}`K` of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, for
+{forward}`TauCeti.tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setOf_im_nonneg`.
+-/
 private theorem tendstoUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setOf_im_nonneg
     (hp : 1 ≤ p) (hkp : 2 < (k : ℝ≥0∞) * p) {ι : Type*} {l : Filter ι} {u : ι → ℂ → F}
     {u₀ : ℂ → F}
@@ -167,11 +176,12 @@ private theorem tendstoUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_set
       exact eLpNormWkp_mono_set (inter_subset_inter_left _ subset_closure)
     _ < ε := hn
 
-/-- **Morrey for `kp > 2` up to the real axis: convergence in `W^{k,p}` is locally uniform.** Let
-`1 ≤ p ≤ ∞` with `2 < k p`. If maps `uₙ`, eventually continuous on every compact subset of
-`Ω ∩ {0 ≤ im}`, converge in `W^{k,p}` on every compact subset of `Ω ∩ {0 ≤ im}` to a map `u₀`
-continuous on `Ω ∩ {0 ≤ im}`, then `uₙ → u₀` locally uniformly on `Ω ∩ {0 ≤ im}`, including at
-the points of the real axis. -/
+/-- *Morrey for $`kp > 2` up to the real axis: convergence in $`W^{k,p}` is locally uniform.* Let
+$`1 \le p \le \infty` with {lean}`2 < (k : ℝ≥0∞) * p`. If maps $`u_n`, eventually continuous on
+every compact subset of $`\Omega \cap \{0 \le \operatorname{im}\}`, converge in $`W^{k,p}` on every
+compact subset of $`\Omega \cap \{0 \le \operatorname{im}\}` to a map {lean}`u₀` continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, then $`u_n \to u_0` locally uniformly on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, including at the points of the real axis. -/
 theorem tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setOf_im_nonneg
     (hp : 1 ≤ p) (hkp : 2 < (k : ℝ≥0∞) * p) {ι : Type*} {l : Filter ι} {u : ι → ℂ → F}
     {u₀ : ℂ → F}
@@ -193,13 +203,15 @@ theorem tendstoLocallyUniformlyOn_of_tendsto_eLpNormWkp_of_two_lt_mul_inter_setO
 
 variable {q : ℝ≥0} [Fact (1 ≤ (q : ℝ≥0∞))]
 
-/-- **Local `C^{j,1-2/q}` bounds on a half-disc, up to the real axis.** For `2 < q < ∞`, a real
-centre `x` and a radius `s` there is a constant `K` such that, for every open `Ω` containing the
-closure of `ball x s`, every real `u ∈ MemWkpLoc q (Ω ∩ {0 ≤ im}) (j + 1)` is represented on the
-open half-disc `ball x s ∩ {0 < im}` by some `v` in `W^{j+1,q}` of it, and agrees almost everywhere
-on the half-disc `ball x s ∩ {0 ≤ im}` with a map `g` that is `Cʲ` on an open neighbourhood of it,
-whose derivatives of order `i ≤ j` are bounded by `K ‖v‖` and Hölder of exponent `1 - 2 / q` with
-constant `K ‖v‖` on `ball x s ∩ {0 ≤ im}`, including its segment of the real axis. -/
+/-- *Local $`C^{j,1-2/q}` bounds on a half-disc, up to the real axis.* For $`2 < q < \infty`, a real
+centre {lean}`x` and a radius {lean}`s` there is a constant $`K` such that, for every open $`\Omega`
+containing the closure of {lean}`ball x s`, every real
+$`u \in \operatorname{MemWkpLoc}(q, \Omega \cap \{0 \le \operatorname{im}\}, j + 1)` is represented
+on the open half-disc {lean}`ball (x : ℂ) s ∩ {z | 0 < z.im}` by some $`v` in $`W^{j+1,q}` of it,
+and agrees almost everywhere on the half-disc {lean}`ball (x : ℂ) s ∩ {z | 0 ≤ z.im}` with a map
+$`g` that is $`C^j` on an open neighbourhood of it, whose derivatives of order $`i \le j` are
+bounded by $`K \|v\|` and Hölder of exponent $`1 - 2 / q` with constant $`K \|v\|` on
+{lean}`ball (x : ℂ) s ∩ {z | 0 ≤ z.im}`, including its segment of the real axis. -/
 theorem MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg
     (hq : 2 < q) (x s : ℝ) (j : ℕ) :
     ∃ K : ℝ≥0, ∀ {Ω : Opens ℂ} (u : ℂ → ℝ), closure (ball (x : ℂ) s) ⊆ Ω →
@@ -257,16 +269,18 @@ theorem MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf
     exact (hb i hi).2 a ha b hb'
 
 omit [FiniteDimensional ℝ F] in
-/-- **Local `C^{j,1-2/q}` bounds on a half-disc, for finite-dimensional values.** For `2 < q < ∞`,
-a finite basis `b` of `F`, a real centre `x` and a radius `s` there is a constant `K` such that,
-for every open `Ω` containing the closure of `ball x s`, every
-`u ∈ MemWkpLoc q (Ω ∩ {0 ≤ im}) (j + 1)` with values in `F` has coordinates in `b` represented on
-the open half-disc `ball x s ∩ {0 < im}` by elements `v l` of `W^{j+1,q}` of it, and agrees almost
-everywhere on the half-disc `ball x s ∩ {0 ≤ im}` with a map `g` that is `Cʲ` on an open
-neighbourhood of it, whose derivatives of order `i ≤ j` are bounded by `K ∑ₗ ‖v l‖` and Hölder of
-exponent `1 - 2 / q` with constant `K ∑ₗ ‖v l‖` on `ball x s ∩ {0 ≤ im}`, including its segment of
-the real axis. This is
-`TauCeti.MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg`
+/-- *Local $`C^{j,1-2/q}` bounds on a half-disc, for finite-dimensional values.* For
+$`2 < q < \infty`, a finite basis {lean}`b` of {lean}`F`, a real centre {lean}`x` and a radius
+{lean}`s` there is a constant $`K` such that, for every open $`\Omega` containing the closure of
+{lean}`ball x s`, every
+$`u \in \operatorname{MemWkpLoc}(q, \Omega \cap \{0 \le \operatorname{im}\}, j + 1)` with values in
+{lean}`F` has coordinates in {lean}`b` represented on the open half-disc
+{lean}`ball (x : ℂ) s ∩ {z | 0 < z.im}` by elements $`v(l)` of $`W^{j+1,q}` of it, and agrees almost
+everywhere on the half-disc {lean}`ball (x : ℂ) s ∩ {z | 0 ≤ z.im}` with a map $`g` that is $`C^j`
+on an open neighbourhood of it, whose derivatives of order $`i \le j` are bounded by
+$`K \sum_l \|v(l)\|` and Hölder of exponent $`1 - 2 / q` with constant $`K \sum_l \|v(l)\|` on
+{lean}`ball (x : ℂ) s ∩ {z | 0 ≤ z.im}`, including its segment of the real axis. This is
+{name}`TauCeti.MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg`
 applied to each coordinate. -/
 theorem MemWkpLoc.exists_contDiffOn_holderOnWith_iteratedFDeriv_ball_inter_setOf_im_nonneg_basis
     (hq : 2 < q) {ι : Type*} [Fintype ι] (b : Basis ι ℝ F) (x s : ℝ) (j : ℕ) :

@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.Basic
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic maps are locally Sobolev
 
-A holomorphic map on an open set `s` of the plane is smooth there, so it lies in every local
-Sobolev class `W^{k,p}` on every subset of `s`, for every exponent (`DifferentiableOn.memWkpLoc`).
-In particular entire maps lie in every class on every set (`Differentiable.memWkpLoc`).
+A holomorphic map on an open set $`s` of the plane is smooth there, so it lies in every local
+Sobolev class $`W^{k,p}` on every subset of $`s`, for every exponent
+({forward}`DifferentiableOn.memWkpLoc`). In particular entire maps lie in every class on every set
+({forward}`Differentiable.memWkpLoc`).
 
-These corollaries of `ContDiffOn.memWkpLoc` are kept apart from
-`TauCeti/Analysis/Sobolev/Local/Basic.lean` because they need the Cauchy integral formula.
+These corollaries of {name}`ContDiffOn.memWkpLoc` are kept apart from
+{module}`TauCeti.Analysis.Sobolev.Local.Basic` because they need the Cauchy integral formula.
 -/
 
 public section
@@ -26,8 +30,8 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F]
   [IsScalarTower ℝ ℂ F] [CompleteSpace F] {p : ENNReal} {U s : Set ℂ} {k : ℕ} {f : ℂ → F}
 
-/-- A holomorphic map on an open set `s` is in every local Sobolev class on every subset of `s`,
-for every exponent: it is smooth on `s`. -/
+/-- A holomorphic map on an open set {lean}`s` is in every local Sobolev class on every subset of
+{lean}`s`, for every exponent: it is smooth on {lean}`s`. -/
 theorem _root_.DifferentiableOn.memWkpLoc (hf : DifferentiableOn ℂ f s) (hs : IsOpen s)
     (hU : U ⊆ s) : MemWkpLoc p U k f :=
   ((hf.contDiffOn hs (n := k)).restrict_scalars ℝ).memWkpLoc (Ω := ⟨s, hs⟩) hU

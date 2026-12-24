@@ -10,32 +10,38 @@ public import TauCeti.Analysis.Sobolev.Strip.SliceAverage
 import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 import TauCeti.Analysis.Calculus.IntervalIntegral.Slice
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slice average on the cylinder
 
-The zero Fourier mode of a section `f : ℝ × ℝ → E` of the trivial bundle over the cylinder
-`ℝ × S¹` is its slice average `s ↦ ∫₀¹ f(s, t) dt` (`TauCeti.StripSobolev.sliceAverage`), read as a
-section that does not depend on `t`. Operators on the cylinder whose coefficients do not depend
-on `t`, such as the linearized Floer operator along a time-independent cylinder, preserve the
-splitting of a section into its zero mode and the rest. The slice average on `L²` of the strip,
-`TauCeti.StripSobolev.sliceAverageLp`, is in `TauCeti.Analysis.Sobolev.Strip.SliceAverage`. This
-file realizes the splitting on the Sobolev space `W^{1,2}(ℝ × S¹, V)`.
+The zero Fourier mode of a section $`f : \mathbb{R} \times \mathbb{R} \to E` of the trivial bundle
+over the cylinder $`\mathbb{R} \times S^1` is its slice average $`s \mapsto \int_0^1 f(s, t) \, dt`
+({name}`TauCeti.StripSobolev.sliceAverage`), read as a section that does not depend on $`t`.
+Operators on the cylinder whose coefficients do not depend on $`t`, such as the linearized Floer
+operator along a time-independent cylinder, preserve the splitting of a section into its zero mode
+and the rest. The slice average on $`L^2` of the strip, {name}`TauCeti.StripSobolev.sliceAverageLp`,
+is in {module}`TauCeti.Analysis.Sobolev.Strip.SliceAverage`. This file realizes the splitting on the
+Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)`.
 
 The slice average of a test section is a test section
-(`TauCeti.CylinderSobolev.sliceAverage_mem_testSection`), and the slice average of its jet
-`(ξ, ∂s ξ, ∂t ξ)` is the jet of its slice average (`TauCeti.CylinderSobolev.jet_sliceAverage`):
-averaging commutes with `∂s`, and the average of `∂t ξ` over a period vanishes. Hence
-`sliceAverageLp` preserves the closure `H1` of the jets of test sections, and restricts to an
-idempotent operator `TauCeti.CylinderSobolev.sliceAverageL` on `W^{1,2}(ℝ × S¹, V)`.
+({forward}`TauCeti.CylinderSobolev.sliceAverage_mem_testSection`), and the slice average of its jet
+$`(\xi, \partial s \xi, \partial t \xi)` is the jet of its slice average
+({forward}`TauCeti.CylinderSobolev.jet_sliceAverage`): averaging commutes with $`\partial s`, and
+the average of $`\partial t \xi` over a period vanishes. Hence
+{name (full := TauCeti.StripSobolev.sliceAverageLp)}`sliceAverageLp` preserves the closure $`H_1` of
+the jets of test sections, and restricts to an idempotent operator
+{forward}`TauCeti.CylinderSobolev.sliceAverageL` on $`W^{1,2}(\mathbb{R} \times S^1, V)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Chapter 10, on the Fourier decomposition of operators on
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Chapter 10, on the Fourier decomposition of operators on
   cylindrical ends.
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the zero Fourier mode of the
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the zero Fourier mode of the
   linearized operator along time-independent solutions.
 -/
 
@@ -75,9 +81,10 @@ private theorem intervalIntegral_jet {s : ℝ}
   simp only [intervalIntegral.integral_of_le zero_le_one]
   rw [integral_pair h.fst h.snd, integral_pair h.snd.fst h.snd.snd]
 
-/-- **Averaging commutes with taking jets.** The jet `(ξ, ∂s ξ, ∂t ξ)` of the slice average of a
-test section `ξ` is the slice average of its jet: averaging commutes with `∂s`, and both the
-`t`-derivative of the average and the average of `∂t ξ` over a period vanish. -/
+/-- *Averaging commutes with taking jets.* The jet $`(\xi, \partial s \xi, \partial t \xi)` of the
+slice average of a test section {lean}`ξ` is the slice average of its jet: averaging commutes with
+$`\partial s`, and both the $`t`-derivative of the average and the average of $`\partial t \xi` over
+a period vanish. -/
 theorem jet_sliceAverage (hξ : ξ ∈ testSection V) (z : ℝ × ℝ) :
     jet (sliceAverage ξ) z = sliceAverage (jet ξ) z := by
   obtain ⟨hξ2, hξp, -, -⟩ := mem_testSection_iff.1 hξ
@@ -94,7 +101,7 @@ theorem jet_sliceAverage (hξ : ξ ∈ testSection V) (z : ℝ × ℝ) :
     integral_fderiv_apply_zero_one_eq_zero hξ1 hξp z.1]
   simp [sliceAverage_apply]
 
-/-- The `L²` slice average of the jet of a test section is the jet of its slice average. -/
+/-- The $`L^2` slice average of the jet of a test section is the jet of its slice average. -/
 theorem sliceAverageLp_jetLp (ξ : testSection V) :
     sliceAverageLp (jetLp 2 (testSection V) ξ) =
       jetLp 2 (testSection V) ⟨sliceAverage ξ, sliceAverage_mem_testSection ξ.property⟩ := by
@@ -105,7 +112,7 @@ theorem sliceAverageLp_jetLp (ξ : testSection V) :
     with z h₁ h₂ h₃
   rw [h₁, h₂, h₃, jet_sliceAverage ξ.property]
 
-/-- The `L²` slice average preserves the Sobolev space `W^{1,2}(ℝ × S¹, V)`. -/
+/-- The $`L^2` slice average preserves the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)`. -/
 theorem sliceAverageLp_mem_H1 {x : Lp (V × V × V) 2 stripMeasure} (hx : x ∈ H1 V) :
     sliceAverageLp x ∈ H1 V := by
   have hsub : (H1 V : Set (Lp (V × V × V) 2 stripMeasure)) ⊆ sliceAverageLp ⁻¹' (H1 V) :=
@@ -116,36 +123,38 @@ theorem sliceAverageLp_mem_H1 {x : Lp (V × V × V) 2 stripMeasure} (hx : x ∈ 
         exact jetLp_mem_jetClosure _)
   exact hsub hx
 
-/-- The slice average on the Sobolev space `W^{1,2}(ℝ × S¹, V)`: the restriction of
-`TauCeti.StripSobolev.sliceAverageLp` to `H1`, the projection onto the zero Fourier mode. -/
+/-- The slice average on the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)`: the restriction of
+{name}`TauCeti.StripSobolev.sliceAverageLp` to {name}`H1`, the projection onto the zero Fourier
+mode. -/
 def sliceAverageL : H1 V →L[ℝ] H1 V :=
   (sliceAverageLp.comp (H1 V).subtypeL).codRestrict (H1 V) fun x ↦ sliceAverageLp_mem_H1 x.property
 
-/-- The slice average on `H1` is the `L²` slice average of the jet. -/
+/-- The slice average on {name}`H1` is the $`L^2` slice average of the jet. -/
 @[simp]
 theorem coe_sliceAverageL (x : H1 V) :
     (sliceAverageL x : Lp (V × V × V) 2 stripMeasure) = sliceAverageLp x :=
   (rfl)
 
-/-- The slice average on `H1` is idempotent. -/
+/-- The slice average on {name}`H1` is idempotent. -/
 @[simp]
 theorem sliceAverageL_sliceAverageL (x : H1 V) :
     sliceAverageL (sliceAverageL x) = sliceAverageL x :=
   Subtype.ext (by simp)
 
-/-- The slice average on `H1` does not increase the norm. -/
+/-- The slice average on {name}`H1` does not increase the norm. -/
 theorem norm_sliceAverageL_le (x : H1 V) : ‖sliceAverageL x‖ ≤ ‖x‖ := by
   rw [← Submodule.norm_coe, ← Submodule.norm_coe x, coe_sliceAverageL]
   exact norm_sliceAverageLp_le _
 
-/-- The slice average on `H1` maps the jet of a test section to the jet of its slice average. -/
+/-- The slice average on {name}`H1` maps the jet of a test section to the jet of its slice average.
+-/
 theorem sliceAverageL_jetLp (ξ : testSection V) :
     sliceAverageL ⟨jetLp 2 (testSection V) ξ, jetLp_mem_jetClosure ξ⟩ =
       ⟨jetLp 2 (testSection V) ⟨sliceAverage ξ, sliceAverage_mem_testSection ξ.property⟩,
         jetLp_mem_jetClosure _⟩ :=
   Subtype.ext (sliceAverageLp_jetLp ξ)
 
-/-- The value of the slice average of an element of `H1` is the slice average of its value. -/
+/-- The value of the slice average of an element of {name}`H1` is the slice average of its value. -/
 theorem valueL_sliceAverageL (x : H1 V) :
     valueL 2 (sliceAverageL x) = sliceAverageLp (valueL 2 x) := by
   rw [valueL_eq_compLpL, valueL_eq_compLpL, coe_sliceAverageL, sliceAverageLp_compLpL]

@@ -10,44 +10,57 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Analysis.Sobolev.GraphStep.Density
 import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero mode of the cylinder is the Sobolev space of the line
 
-A section of the trivial bundle over the cylinder `ℝ × S¹` that does not depend on `t` is a map
-on the line `ℝ`. This file identifies the zero Fourier mode of the Sobolev space
-`W^{1,2}(ℝ × S¹, V)` with the Sobolev space `W^{1,2}(ℝ, V)` of the line, realized as the
-weak-derivative graph `TauCeti.WeakDerivStep` over `L²(ℝ, V)`.
+A section of the trivial bundle over the cylinder $`\mathbb{R} \times S^1` that does not depend on
+$`t` is a map on the line $`\mathbb{R}`. This file identifies the zero Fourier mode of the Sobolev
+space $`W^{1,2}(\mathbb{R} \times S^1, V)` with the Sobolev space $`W^{1,2}(\mathbb{R}, V)` of the
+line, realized as the weak-derivative graph {name}`TauCeti.WeakDerivStep` over
+$`L^2(\mathbb{R}, V)`.
 
-* **On `L²`.** Since `[0, 1]` has length one, the first projection `(s, t) ↦ s` carries the strip
-  measure to Lebesgue measure on the line
-  (`TauCeti.CylinderSobolev.measurePreserving_fst_stripMeasure`), so `f ↦ f ∘ fst` is a linear
-  isometry `TauCeti.CylinderSobolev.zeroModeLp : L²(ℝ, V) → L²(ℝ × [0, 1], V)`.
-* **On `W^{1,2}`.** A path `ζ ∈ W^{1,2}(ℝ, V)` with weak derivative `ζ'` gives the `L²` jet
-  `(ζ ∘ fst, ζ' ∘ fst, 0)` on the strip (`TauCeti.CylinderSobolev.coeFn_zeroModeL`). It lies in
-  `W^{1,2}(ℝ × S¹, V)`, because smooth compactly supported paths are dense in `W^{1,2}(ℝ, V)` and
-  for those it is the jet of the test section `(s, t) ↦ ζ(s)`. This defines the continuous linear
-  map `TauCeti.CylinderSobolev.zeroModeL : W^{1,2}(ℝ, V) → W^{1,2}(ℝ × S¹, V)`, whose value is
-  `zeroModeLp` of the value of the path (`TauCeti.CylinderSobolev.valueL_zeroModeL`). It is
-  bounded below, `‖ζ‖ ≤ 2 ‖zeroModeL ζ‖`
-  (`TauCeti.CylinderSobolev.norm_le_two_mul_norm_zeroModeL`), so it is injective with closed range.
-* **Its range is the zero mode.** An element `x` of `W^{1,2}(ℝ × S¹, V)` is its own slice average
-  exactly when it lies in the range of `zeroModeL`
-  (`TauCeti.CylinderSobolev.sliceAverageL_eq_self_iff`): the slice average of the jet of a test
-  section is the jet of a section that does not depend on `t`, and these jets are dense. Likewise
-  an element of `L²(ℝ × S¹, V)` is its own slice average exactly when it lies in the range of
-  `zeroModeLp` (`TauCeti.CylinderSobolev.sliceAverageLp_eq_self_iff`): the slice average of `x` is
-  the zero mode of `s ↦ ∫₀¹ x(s, t) dt`.
+* *On $`L^2`.* Since $`[0, 1]` has length one, the first projection $`(s, t) \mapsto s` carries the
+  strip measure to Lebesgue measure on the line
+  ({forward}`TauCeti.CylinderSobolev.measurePreserving_fst_stripMeasure`), so
+  $`f \mapsto f \circ \operatorname{fst}` is a linear isometry
+  {forward}`TauCeti.CylinderSobolev.zeroModeLp` :
+  $`L^2(\mathbb{R}, V) \to L^2(\mathbb{R} \times [0, 1], V)`.
+* *On $`W^{1,2}`.* A path $`\zeta \in W^{1,2}(\mathbb{R}, V)` with weak derivative $`\zeta'` gives
+  the $`L^2` jet $`(\zeta \circ \operatorname{fst}, \zeta' \circ \operatorname{fst}, 0)` on the
+  strip ({forward}`TauCeti.CylinderSobolev.coeFn_zeroModeL`). It lies in
+  $`W^{1,2}(\mathbb{R} \times S^1, V)`, because smooth compactly supported paths are dense in
+  $`W^{1,2}(\mathbb{R}, V)` and for those it is the jet of the test section
+  $`(s, t) \mapsto \zeta(s)`. This defines the continuous linear map
+  {forward}`TauCeti.CylinderSobolev.zeroModeL` :
+  $`W^{1,2}(\mathbb{R}, V) \to W^{1,2}(\mathbb{R} \times S^1, V)`, whose value is
+  {forward (full := TauCeti.CylinderSobolev.zeroModeLp)}`zeroModeLp` of the value of the path
+  ({forward}`TauCeti.CylinderSobolev.valueL_zeroModeL`). It is bounded below,
+  $`\|\zeta\| \le 2 \|\operatorname{zeroModeL}(\zeta)\|`
+  ({forward}`TauCeti.CylinderSobolev.norm_le_two_mul_norm_zeroModeL`), so it is injective with
+  closed range.
+* *Its range is the zero mode.* An element $`x` of $`W^{1,2}(\mathbb{R} \times S^1, V)` is its own
+  slice average exactly when it lies in the range of
+  {forward (full := TauCeti.CylinderSobolev.zeroModeL)}`zeroModeL`
+  ({forward}`TauCeti.CylinderSobolev.sliceAverageL_eq_self_iff`): the slice average of the jet of a
+  test section is the jet of a section that does not depend on $`t`, and these jets are dense.
+  Likewise an element of $`L^2(\mathbb{R} \times S^1, V)` is its own slice average exactly when it
+  lies in the range of {forward (full := TauCeti.CylinderSobolev.zeroModeLp)}`zeroModeLp`
+  ({forward}`TauCeti.CylinderSobolev.sliceAverageLp_eq_self_iff`): the slice average of $`x` is the
+  zero mode of $`s \mapsto \int_0^1 x(s, t)\, dt`.
 
 Through this identification, a first-order operator on the cylinder whose coefficients do not
-depend on `t` restricts on the zero mode to an operator on the line; for the linearized Floer
+depend on $`t` restricts on the zero mode to an operator on the line; for the linearized Floer
 operator along a time-independent cylinder this is the Morse trajectory operator, in
-`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Sobolev`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.TimeIndependent.Sobolev`.
 
 ## References
 
 * D. Salamon and E. Zehnder, *Morse theory for periodic solutions of Hamiltonian systems and the
-  Maslov index*, Comm. Pure Appl. Math. **45** (1992), 1303–1360, on the zero Fourier mode of the
+  Maslov index*, Comm. Pure Appl. Math. *45* (1992), 1303–1360, on the zero Fourier mode of the
   linearized operator along time-independent solutions.
 -/
 
@@ -66,8 +79,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### Sections pulled back from the line -/
 
-/-- The first projection `(s, t) ↦ s` carries the strip measure on `ℝ × [0, 1]` to Lebesgue
-measure on the line, since `[0, 1]` has length one. -/
+/-- The first projection $`(s, t) \mapsto s` carries the strip measure on
+$`\mathbb{R} \times [0, 1]` to Lebesgue measure on the line, since $`[0, 1]` has length one. -/
 theorem measurePreserving_fst_stripMeasure :
     MeasurePreserving Prod.fst stripMeasure (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)) := by
   have : IsProbabilityMeasure (volume.restrict (Icc (0 : ℝ) 1)) := ⟨by simp⟩
@@ -75,13 +88,13 @@ theorem measurePreserving_fst_stripMeasure :
   exact measurePreserving_fst
 
 variable (V) in
-/-- The zero mode of `L²(ℝ × S¹, V)`: a square-integrable map `f` on the line, read as the
-section `(s, t) ↦ f(s)` of the cylinder that does not depend on `t`. It is a linear isometry from
-`L²(ℝ, V)` into `L²(ℝ × [0, 1], V)`. -/
+/-- The zero mode of $`L^2(\mathbb{R} \times S^1, V)`: a square-integrable map $`f` on the line,
+read as the section $`(s, t) \mapsto f(s)` of the cylinder that does not depend on $`t`. It is a
+linear isometry from $`L^2(\mathbb{R}, V)` into $`L^2(\mathbb{R} \times [0, 1], V)`. -/
 def zeroModeLp : Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)) →ₗᵢ[ℝ] Lp V 2 stripMeasure :=
   Lp.compMeasurePreservingₗᵢ ℝ Prod.fst measurePreserving_fst_stripMeasure
 
-/-- The zero mode of `f ∈ L²(ℝ, V)` is represented by `(s, t) ↦ f(s)`. -/
+/-- The zero mode of $`f \in L^2(\mathbb{R}, V)` is represented by $`(s, t) \mapsto f(s)`. -/
 theorem coeFn_zeroModeLp (f : Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))) :
     zeroModeLp V f =ᵐ[stripMeasure] fun z ↦ f z.1 :=
   Lp.coeFn_compMeasurePreserving f _
@@ -93,12 +106,13 @@ private theorem ae_eq_comp_fst {E : Type*} {f g : ℝ → E}
     (fun z : ℝ × ℝ ↦ f z.1) =ᵐ[stripMeasure] fun z ↦ g z.1 :=
   measurePreserving_fst_stripMeasure.quasiMeasurePreserving.ae_eq_comp h
 
-/-! ### The zero mode of `W^{1,2}` -/
+/-! ### The zero mode of $`W^{1,2}` -/
 
 variable [CompleteSpace V] {u : WeakDerivStep volume ⊤ 2
   (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))}
 
-/-- The `L²` jet `(ζ ∘ fst, ζ' ∘ fst, 0)` on the strip of a path `ζ` in `W^{1,2}(ℝ, V)`. -/
+/-- The $`L^2` jet $`(\zeta \circ \operatorname{fst}, \zeta' \circ \operatorname{fst}, 0)` on the
+strip of a path $`\zeta` in $`W^{1,2}(\mathbb{R}, V)`. -/
 private def zeroModeJetL :
     WeakDerivStep volume ⊤ 2
         (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))) →L[ℝ]
@@ -130,7 +144,7 @@ private theorem coeFn_zeroModeJetL
   simp
 
 omit [CompleteSpace V] in
-/-- The test section `(s, t) ↦ φ(s)` of a `C²` compactly supported path `φ`. -/
+/-- The test section $`(s, t) \mapsto \varphi(s)` of a $`C^2` compactly supported path {lean}`φ`. -/
 private theorem comp_fst_mem_testSection {φ : ℝ → V} (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ) : (fun z : ℝ × ℝ ↦ φ z.1) ∈ testSection V := by
   obtain ⟨R, -, hR⟩ := hφc.exists_pos_le_norm
@@ -138,7 +152,7 @@ private theorem comp_fst_mem_testSection {φ : ℝ → V} (hφ : ContDiff ℝ 2 
     hR s (by rwa [Real.norm_eq_abs])⟩
 
 omit [CompleteSpace V] in
-/-- The jet of the section `(s, t) ↦ φ(s)` is `(φ(s), φ'(s), 0)`. -/
+/-- The jet of the section $`(s, t) \mapsto \varphi(s)` is $`(\varphi(s), \varphi'(s), 0)`. -/
 private theorem jet_comp_fst {φ : ℝ → V} (hφ : Differentiable ℝ φ) (z : ℝ × ℝ) :
     jet (fun z : ℝ × ℝ ↦ φ z.1) z = (φ z.1, fderiv ℝ φ z.1 1, 0) := by
   have h : HasFDerivAt (fun z : ℝ × ℝ ↦ φ z.1)
@@ -146,8 +160,9 @@ private theorem jet_comp_fst {φ : ℝ → V} (hφ : Differentiable ℝ φ) (z :
     (hφ z.1).hasFDerivAt.comp z hasFDerivAt_fst
   simp [jet_apply, h.fderiv]
 
-/-- For a path `ζ` represented by a `C²` compactly supported `φ`, the jet `(ζ ∘ fst, ζ' ∘ fst, 0)`
-is the jet of the test section `(s, t) ↦ φ(s)`. -/
+/-- For a path $`\zeta` represented by a $`C^2` compactly supported {lean}`φ`, the jet
+$`(\zeta \circ \operatorname{fst}, \zeta' \circ \operatorname{fst}, 0)` is the jet of the test
+section $`(s, t) \mapsto \varphi(s)`. -/
 private theorem zeroModeJetL_eq_jetLp {φ : ℝ → V} (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ)
     (hu : ⇑(prev _ u) =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] φ) :
@@ -164,7 +179,8 @@ private theorem zeroModeJetL_eq_jetLp {φ : ℝ → V} (hφ : ContDiff ℝ 2 φ)
   simp only [Function.comp_apply] at h₄
   simp only [h₃, h₄]
 
-/-- The jet `(ζ ∘ fst, ζ' ∘ fst, 0)` of a path in `W^{1,2}(ℝ, V)` lies in `W^{1,2}(ℝ × S¹, V)`. -/
+/-- The jet $`(\zeta \circ \operatorname{fst}, \zeta' \circ \operatorname{fst}, 0)` of a path in
+$`W^{1,2}(\mathbb{R}, V)` lies in $`W^{1,2}(\mathbb{R} \times S^1, V)`. -/
 private theorem zeroModeJetL_mem_H1
     (u : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -175,16 +191,19 @@ private theorem zeroModeJetL_mem_H1
   exact jetLp_mem_jetClosure _
 
 variable (V) in
-/-- The zero mode of `W^{1,2}(ℝ × S¹, V)`: a path `ζ` in `W^{1,2}(ℝ, V)` with weak derivative
-`ζ'`, read as the element of `W^{1,2}(ℝ × S¹, V)` with `L²` jet `(ζ ∘ fst, ζ' ∘ fst, 0)`, the jet of
-the section `(s, t) ↦ ζ(s)` of the cylinder. -/
+/-- The zero mode of $`W^{1,2}(\mathbb{R} \times S^1, V)`: a path $`\zeta` in
+$`W^{1,2}(\mathbb{R}, V)` with weak derivative $`\zeta'`, read as the element of
+$`W^{1,2}(\mathbb{R} \times S^1, V)` with $`L^2` jet
+$`(\zeta \circ \operatorname{fst}, \zeta' \circ \operatorname{fst}, 0)`, the jet of the section
+$`(s, t) \mapsto \zeta(s)` of the cylinder. -/
 def zeroModeL :
     WeakDerivStep volume ⊤ 2
         (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))) →L[ℝ]
       H1 V :=
   zeroModeJetL.codRestrict (H1 V) zeroModeJetL_mem_H1
 
-/-- The `L²` jet of the zero mode of a path `ζ` is `(ζ ∘ fst, ζ' ∘ fst, 0)`. -/
+/-- The $`L^2` jet of the zero mode of a path $`\zeta` is
+$`(\zeta \circ \operatorname{fst}, \zeta' \circ \operatorname{fst}, 0)`. -/
 theorem coeFn_zeroModeL
     (u : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -192,8 +211,8 @@ theorem coeFn_zeroModeL
       fun z ↦ (prev _ u z.1, weakFDeriv _ u z.1 1, 0) :=
   coeFn_zeroModeJetL u
 
-/-- For a path represented by a `C²` compactly supported `φ`, the zero mode is the jet of the test
-section `(s, t) ↦ φ(s)`. -/
+/-- For a path represented by a $`C^2` compactly supported {lean}`φ`, the zero mode is the jet of
+the test section $`(s, t) \mapsto \varphi(s)`. -/
 private theorem zeroModeL_eq_jetLp {φ : ℝ → V} (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ)
     (hu : ⇑(prev _ u) =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] φ) :
@@ -201,7 +220,7 @@ private theorem zeroModeL_eq_jetLp {φ : ℝ → V} (hφ : ContDiff ℝ 2 φ)
       ⟨jetLp 2 (testSection V) ⟨_, comp_fst_mem_testSection hφ hφc⟩, jetLp_mem_jetClosure _⟩ :=
   Subtype.ext (zeroModeJetL_eq_jetLp hφ hφc hu)
 
-/-- The value of the zero mode of a path `ζ` is the zero mode of `ζ` in `L²`. -/
+/-- The value of the zero mode of a path $`\zeta` is the zero mode of $`\zeta` in $`L^2`. -/
 theorem valueL_zeroModeL
     (u : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -211,7 +230,7 @@ theorem valueL_zeroModeL
     coeFn_zeroModeLp (prev _ u)] with z h₁ h₂ h₃
   rw [h₁, h₂, h₃]
 
-/-- The `L²` norm of a path on the line is at most the `W^{1,2}` norm of its zero mode on the
+/-- The $`L^2` norm of a path on the line is at most the $`W^{1,2}` norm of its zero mode on the
 cylinder. -/
 theorem norm_prev_le_norm_zeroModeL
     (u : WeakDerivStep volume ⊤ 2
@@ -223,8 +242,8 @@ theorem norm_prev_le_norm_zeroModeL
   rw [h, h']
   exact norm_fst_le ((prev _ u z.1, weakFDeriv _ u z.1 1, 0) : V × V × V)
 
-/-- **The zero mode is bounded below.** The `W^{1,2}` norm of a path on the line is at most twice
-the `W^{1,2}` norm of its zero mode on the cylinder. -/
+/-- *The zero mode is bounded below.* The $`W^{1,2}` norm of a path on the line is at most twice
+the $`W^{1,2}` norm of its zero mode on the cylinder. -/
 theorem norm_le_two_mul_norm_zeroModeL
     (u : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -244,22 +263,22 @@ theorem norm_le_two_mul_norm_zeroModeL
       (norm_snd_le ((prev _ u z.1, weakFDeriv _ u z.1 1, 0) : V × V × V))
   linarith [norm_le_norm_prev_add_norm_weakFDeriv _ u]
 
-/-- The zero mode of `W^{1,2}` is antilipschitz with constant `2`. -/
+/-- The zero mode of $`W^{1,2}` is antilipschitz with constant $`2`. -/
 theorem antilipschitz_zeroModeL : AntilipschitzWith 2 (zeroModeL V) :=
   (zeroModeL V).antilipschitz_of_bound fun u ↦ by
     exact_mod_cast norm_le_two_mul_norm_zeroModeL u
 
-/-- The zero mode of `W^{1,2}` is injective. -/
+/-- The zero mode of $`W^{1,2}` is injective. -/
 theorem zeroModeL_injective : Function.Injective (zeroModeL V) :=
   antilipschitz_zeroModeL.injective
 
-/-- The range of the zero mode of `W^{1,2}` is closed. -/
+/-- The range of the zero mode of $`W^{1,2}` is closed. -/
 theorem isClosed_range_zeroModeL : IsClosed (range (zeroModeL V)) :=
   antilipschitz_zeroModeL.isClosed_range (zeroModeL V).uniformContinuous
 
 /-! ### The range of the zero mode is the image of the slice average -/
 
-/-- The zero mode of a path does not depend on `t`: it is its own slice average. -/
+/-- The zero mode of a path does not depend on $`t`: it is its own slice average. -/
 theorem sliceAverageL_zeroModeL
     (u : WeakDerivStep volume ⊤ 2
       (ContinuousLinearMap.id ℝ (Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -273,7 +292,8 @@ theorem sliceAverageL_zeroModeL
   funext z
   simp [sliceAverage_apply]
 
-/-- The slice average of an element of `W^{1,2}(ℝ × S¹, V)` lies in the range of the zero mode. -/
+/-- The slice average of an element of $`W^{1,2}(\mathbb{R} \times S^1, V)` lies in the range of the
+zero mode. -/
 theorem sliceAverageL_mem_range_zeroModeL (x : H1 V) :
     sliceAverageL x ∈ range (zeroModeL V) := by
   have hcl : IsClosed {x : H1 V | sliceAverageL x ∈ range (zeroModeL V)} :=
@@ -300,18 +320,18 @@ theorem sliceAverageL_mem_range_zeroModeL (x : H1 V) :
   congr 3
   exact hψφ.symm
 
-/-- **The zero mode is the range of `zeroModeL`.** An element of `W^{1,2}(ℝ × S¹, V)` is its own
-slice average, a section that does not depend on `t`, exactly when it is the zero mode of a path
-in `W^{1,2}(ℝ, V)`. -/
+/-- *The zero mode is the range of {name}`zeroModeL`.* An element of
+$`W^{1,2}(\mathbb{R} \times S^1, V)` is its own slice average, a section that does not depend on
+$`t`, exactly when it is the zero mode of a path in $`W^{1,2}(\mathbb{R}, V)`. -/
 theorem sliceAverageL_eq_self_iff {x : H1 V} :
     sliceAverageL x = x ↔ x ∈ range (zeroModeL V) := by
   refine ⟨fun h ↦ h ▸ sliceAverageL_mem_range_zeroModeL x, ?_⟩
   rintro ⟨u, rfl⟩
   exact sliceAverageL_zeroModeL u
 
-/-! ### The zero mode of `L²` is the image of the slice average -/
+/-! ### The zero mode of $`L^2` is the image of the slice average -/
 
-/-- The zero mode of a map on the line does not depend on `t`: it is its own `L²` slice
+/-- The zero mode of a map on the line does not depend on $`t`: it is its own $`L^2` slice
 average. -/
 theorem sliceAverageLp_zeroModeLp (f : Lp V 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))) :
     sliceAverageLp (zeroModeLp V f) = zeroModeLp V f := by
@@ -322,8 +342,8 @@ theorem sliceAverageLp_zeroModeLp (f : Lp V 2 (volume.restrict ((⊤ : Opens ℝ
   simp
 
 omit [CompleteSpace V] in
-/-- The `L²` slice average of a section of the strip is the zero mode of a map on the line,
-`s ↦ ∫₀¹ x(s, t) dt`. -/
+/-- The $`L^2` slice average of a section of the strip is the zero mode of a map on the line,
+$`s \mapsto \int_0^1 x(s, t)\, dt`. -/
 theorem sliceAverageLp_mem_range_zeroModeLp (x : Lp V 2 stripMeasure) :
     sliceAverageLp x ∈ range (zeroModeLp V) := by
   set f : ℝ → V := fun s ↦ sliceAverage x (s, 0)
@@ -345,8 +365,9 @@ theorem sliceAverageLp_mem_range_zeroModeLp (x : Lp V 2 stripMeasure) :
     coeFn_sliceAverageLp x] with z h₁ h₂ h₃
   rw [h₁, h₂, h₃, ← hff, Function.comp_apply]
 
-/-- **The zero mode of `L²` is the range of `zeroModeLp`.** An element of `L²(ℝ × S¹, V)` is its
-own slice average exactly when it is the zero mode of a map in `L²(ℝ, V)`. -/
+/-- *The zero mode of $`L^2` is the range of {name}`zeroModeLp`.* An element of
+$`L^2(\mathbb{R} \times S^1, V)` is its own slice average exactly when it is the zero mode of a map
+in $`L^2(\mathbb{R}, V)`. -/
 theorem sliceAverageLp_eq_self_iff {x : Lp V 2 stripMeasure} :
     sliceAverageLp x = x ↔ x ∈ range (zeroModeLp V) := by
   refine ⟨fun h ↦ h ▸ sliceAverageLp_mem_range_zeroModeLp x, ?_⟩

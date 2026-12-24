@@ -17,83 +17,98 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev spaces `W^{1,p}` of a conformal metric and their Sobolev embedding for `p > 2`
+# The Sobolev spaces $`W^{1,p}` of a conformal metric and their Sobolev embedding for $`p > 2`
 
-Let `U ⊆ ℝ × ℝ` be open and `ρ` a conformal weight on `U` (`TauCeti.ConformalSobolev.IsWeight`),
-the conformal factor of the metric `ρ (ds² + dt²)`. Its area measure is `ρ ds dt`
-(`TauCeti.ConformalSobolev.areaMeasure`), and the vectors `ρ^(-1/2) ∂s`, `ρ^(-1/2) ∂t` form an
-orthonormal frame. The `W^{1,p}` norm of a section `ξ : U → V` in this metric is therefore the
-`Lᵖ(ρ ds dt)` norm of its **orthonormal jet**
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` (`TauCeti.ConformalSobolev.orthonormalJet`). For `p = 2` the
-two powers of `ρ` cancel in the derivative term, which is how `TauCeti.ConformalSobolev.H1` is set
-up with Lebesgue measure; for `p ≠ 2` they do not, and the space is set up here with the area
-measure. Its elements are `Lᵖ` jets whose first component is the value itself, the form taken by
-the quasilinear section `TauCeti.quasilinearSection` of the nonlinear Floer operator.
+Let $`U \subseteq \mathbb{R} \times \mathbb{R}` be open and $`\rho` a conformal weight on $`U`
+({name}`TauCeti.ConformalSobolev.IsWeight`), the conformal factor of the metric
+$`\rho (ds^2 + dt^2)`. Its area measure is $`\rho ds dt`
+({forward}`TauCeti.ConformalSobolev.areaMeasure`), and the vectors $`\rho^{-1/2} \partial s`,
+$`\rho^{-1/2} \partial t` form an orthonormal frame. The $`W^{1,p}` norm of a section
+$`\xi : U \to V` in this metric is therefore the $`L^p(\rho ds dt)` norm of its *orthonormal jet*
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)`
+({forward}`TauCeti.ConformalSobolev.orthonormalJet`). For $`p = 2` the two powers of $`\rho` cancel
+in the derivative term, which is how {name}`TauCeti.ConformalSobolev.H1` is set up with Lebesgue
+measure; for $`p \ne 2` they do not, and the space is set up here with the area measure. Its
+elements are $`L^p` jets whose first component is the value itself, the form taken by the
+quasilinear section
+{name (scope := "TauCeti.Analysis.Sobolev.QuasilinearSection")}`TauCeti.quasilinearSection` of the
+nonlinear Floer operator.
 
-* **The Sobolev space.** `TauCeti.ConformalSobolev.W1p V U ρ p` is the closure in
-  `Lᵖ(U, ρ ds dt; V × V × V)` of the orthonormal jets of the test sections
-  `TauCeti.ConformalSobolev.testSection`, a complete space. The jets of test sections
-  (`TauCeti.ConformalSobolev.toW1p`) are dense in it (`TauCeti.ConformalSobolev.denseRange_toW1p`).
-* **The area measure and Lebesgue measure.** On a compact subset of `U` the weight is bounded
-  above and below by positive constants, so every function in `Lᵖ(U, ρ ds dt)` is locally `Lᵖ` on
-  `U` for Lebesgue measure (`TauCeti.ConformalSobolev.memLpLoc_of_memLp_areaMeasure`), Lebesgue
-  measure on `U` is absolutely continuous with respect to the area measure
-  (`TauCeti.ConformalSobolev.IsWeight.volume_restrict_absolutelyContinuous`), and the Lebesgue
-  integral of a function vanishing off `U` is the area integral of its product with `ρ⁻¹`
-  (`TauCeti.ConformalSobolev.integral_inv_smul_areaMeasure`, with the scalar forms
-  `TauCeti.ConformalSobolev.integral_inv_mul_smul_areaMeasure` and
-  `TauCeti.ConformalSobolev.integral_inv_sqrt_mul_smul_areaMeasure`, and the pairing form
-  `TauCeti.ConformalSobolev.integral_sqrt_smul_apply_eq_integral_areaMeasure`, in which the
-  Lebesgue pairing with `√ρ η` is the area pairing with `η` of `ρ^(-1/2) h`). A function
-  continuous on `U` with compact support in `U` lies in every `Lᵖ` of the area measure
-  (`TauCeti.ConformalSobolev.memLp_areaMeasure_of_continuousOn`). On a compact subset of `U` the
-  area is finite, so `C¹` convergence there gives convergence of the orthonormal jets in
-  `Lᵖ(ρ ds dt)` over it
-  (`TauCeti.ConformalSobolev.IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub`).
-* **Comparing two surfaces.** On a set where two weights agree, their area measures agree, even
-  for different open sets `U` and `U'` containing it almost everywhere
-  (`TauCeti.ConformalSobolev.restrict_areaMeasure_congr`): so `Lᵖ` norms over that set may be
-  computed on either surface, as for the pair of pants and its capped surfaces off their caps.
-* **Bounded geometry.** The weight has bounded geometry
-  (`TauCeti.ConformalSobolev.HasBoundedGeometry`) when for some `c > 0` and `C` the ball of radius
-  `c / √(ρ z)` about every point `z` of `U` lies in `U` and `ρ` stays within the factor `C` of `ρ z`
-  on it. Such balls have radius about `c` in the metric, and rescaled to unit size they all carry
-  uniformly comparable metrics. Surfaces with cylindrical ends, such as the pair of pants with its
-  cylindrical metric, are of this kind.
-* **Morrey's estimate.** For `p > 2` and a weight of bounded geometry, a map that is `C¹` on `U` is
-  bounded at every point of `U` by a constant times the `Lᵖ(ρ ds dt)` norm of its orthonormal jet
-  (`TauCeti.ConformalSobolev.HasBoundedGeometry.exists_enorm_le_mul_eLpNorm_orthonormalJet`). The
-  proof applies Morrey's bound on the ball of radius `r = c / √(ρ z)`, with its scaling in the
-  radius (`TauCeti.exists_enorm_le_rpow_mul_eLpNorm_add_rpow_mul_eLpNorm_fderiv_ball`),
-  `‖ξ z‖ ≤ M (r ^ (-2 / p) ‖ξ‖_{Lᵖ(B)} + r ^ (1 - 2 / p) ‖Dξ‖_{Lᵖ(B)})`. On the ball the Lebesgue
-  norms are controlled by the norm of the orthonormal jet
-  (`TauCeti.ConformalSobolev.eLpNorm_volume_restrict_le_mul_eLpNorm_orthonormalJet`,
-  `TauCeti.ConformalSobolev.eLpNorm_fderiv_volume_restrict_le_mul_eLpNorm_orthonormalJet`),
-  and the powers of `ρ z` cancel. So the constant depends only on `p` and on the constants `c`
-  and `C` of bounded geometry
-  (`TauCeti.ConformalSobolev.exists_enorm_le_mul_eLpNorm_orthonormalJet_of_ball`).
-* **The Sobolev embedding.** Consequently the inclusion of the test sections into the bounded
+* *The Sobolev space.* The space {forward}`TauCeti.ConformalSobolev.W1p` $`W^{1,p}_0(U, V)`, for
+  the weight $`\rho` and the exponent $`p`, is the closure in
+  $`L^p(U, \rho ds dt; V \times V \times V)` of the orthonormal jets of the test sections
+  {name}`TauCeti.ConformalSobolev.testSection`, a complete space. The jets of test sections
+  ({forward}`TauCeti.ConformalSobolev.toW1p`) are dense in it
+  ({forward}`TauCeti.ConformalSobolev.denseRange_toW1p`).
+* *The area measure and Lebesgue measure.* On a compact subset of $`U` the weight is bounded above
+  and below by positive constants, so every function in $`L^p(U, \rho ds dt)` is locally $`L^p` on
+  $`U` for Lebesgue measure ({forward}`TauCeti.ConformalSobolev.memLpLoc_of_memLp_areaMeasure`),
+  Lebesgue measure on $`U` is absolutely continuous with respect to the area measure
+  ({forward}`TauCeti.ConformalSobolev.IsWeight.volume_restrict_absolutelyContinuous`), and the
+  Lebesgue integral of a function vanishing off $`U` is the area integral of its product with
+  $`\rho^{-1}` ({forward}`TauCeti.ConformalSobolev.integral_inv_smul_areaMeasure`, with the scalar
+  forms {forward}`TauCeti.ConformalSobolev.integral_inv_mul_smul_areaMeasure` and
+  {forward}`TauCeti.ConformalSobolev.integral_inv_sqrt_mul_smul_areaMeasure`, and the pairing form
+  {forward}`TauCeti.ConformalSobolev.integral_sqrt_smul_apply_eq_integral_areaMeasure`, in which the
+  Lebesgue pairing with $`\sqrt{\rho} \eta` is the area pairing with $`\eta` of $`\rho^{-1/2} h`). A
+  function continuous on $`U` with compact support in $`U` lies in every $`L^p` of the area measure
+  ({forward}`TauCeti.ConformalSobolev.memLp_areaMeasure_of_continuousOn`). On a compact subset of
+  $`U` the area is finite, so $`C^1` convergence there gives convergence of the orthonormal jets in
+  $`L^p(\rho ds dt)` over it
+  ({forward}`TauCeti.ConformalSobolev.IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub`).
+* *Comparing two surfaces.* On a set where two weights agree, their area measures agree, even for
+  different open sets $`U` and $`U'` containing it almost everywhere
+  ({forward}`TauCeti.ConformalSobolev.restrict_areaMeasure_congr`): so $`L^p` norms over that set
+  may be computed on either surface, as for the pair of pants and its capped surfaces off their
+  caps.
+* *Bounded geometry.* The weight has bounded geometry
+  ({forward}`TauCeti.ConformalSobolev.HasBoundedGeometry`) when for some $`c > 0` and $`C` the ball
+  of radius $`c / \sqrt{\rho z}` about every point $`z` of $`U` lies in $`U` and $`\rho` stays
+  within the factor $`C` of $`\rho z` on it. Such balls have radius about $`c` in the metric, and
+  rescaled to unit size they all carry uniformly comparable metrics. Surfaces with cylindrical ends,
+  such as the pair of pants with its cylindrical metric, are of this kind.
+* *Morrey's estimate.* For $`p > 2` and a weight of bounded geometry, a map that is $`C^1` on $`U`
+  is bounded at every point of $`U` by a constant times the $`L^p(\rho ds dt)` norm of its
+  orthonormal jet
+  ({forward}`TauCeti.ConformalSobolev.HasBoundedGeometry.exists_enorm_le_mul_eLpNorm_orthonormalJet`).
+  The proof applies Morrey's bound on the ball of radius $`r = c / \sqrt{\rho z}`, with its scaling
+  in the radius ({name}`TauCeti.exists_enorm_le_rpow_mul_eLpNorm_add_rpow_mul_eLpNorm_fderiv_ball`),
+  $`\|\xi(z)\| \le M (r^{-2/p} \|\xi\|_{L^p(B)} + r^{1 - 2/p} \|D\xi\|_{L^p(B)})`. On the ball the
+  Lebesgue norms are controlled by the norm of the orthonormal jet
+  ({forward}`TauCeti.ConformalSobolev.eLpNorm_volume_restrict_le_mul_eLpNorm_orthonormalJet`,
+  {forward}`TauCeti.ConformalSobolev.eLpNorm_fderiv_volume_restrict_le_mul_eLpNorm_orthonormalJet`),
+  and the powers of $`\rho z` cancel. So the constant depends only on $`p` and on the constants $`c`
+  and $`C` of bounded geometry
+  ({forward}`TauCeti.ConformalSobolev.exists_enorm_le_mul_eLpNorm_orthonormalJet_of_ball`).
+* *The Sobolev embedding.* Consequently the inclusion of the test sections into the bounded
   continuous functions extends to a continuous linear map
-  `TauCeti.ConformalSobolev.continuousValue p hρ : W^{1,p}_0(U, V) →L[ℝ] (ℝ × ℝ →ᵇ V)` for
-  `2 < p < ∞` (`TauCeti.ConformalSobolev.continuousValue_toW1p`), and it is the continuous
-  representative of the value of every element: the first component of its `Lᵖ` jet agrees with
-  it almost everywhere (`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). So convergence in
-  `W^{1,p}` implies uniform convergence of the continuous representatives. The construction
-  follows that of the cylinder, `TauCeti.CylinderSobolev.continuousValue` and
-  `TauCeti.CylinderSobolev.fst_ae_eq_continuousValue`, and the passage to the continuous
-  representative is `TauCeti.ae_comp_eq_of_denseRange`. The norm of the embedding is bounded by
-  the constant of Morrey's estimate, hence uniformly over weights with common constants of bounded
-  geometry (`TauCeti.ConformalSobolev.exists_forall_norm_continuousValue_le`), as the Newton
+  {forward}`TauCeti.ConformalSobolev.continuousValue` from $`W^{1,p}_0(U, V)` to the bounded
+  continuous functions $`\mathbb{R} \times \mathbb{R} \to V`, given bounded geometry, for
+  $`2 < p < \infty` ({forward}`TauCeti.ConformalSobolev.continuousValue_toW1p`), and it is the
+  continuous representative of the value of every element: the first component of its $`L^p` jet
+  agrees with it almost everywhere ({forward}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`).
+  So convergence in $`W^{1,p}` implies uniform convergence of the continuous representatives. The
+  construction follows that of the cylinder,
+  {name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.continuousValue`
+  and
+  {name (scope := "TauCeti.Analysis.Sobolev.Cylinder.W1p")}`TauCeti.CylinderSobolev.fst_ae_eq_continuousValue`,
+  and the passage to the continuous representative is {name}`TauCeti.ae_comp_eq_of_denseRange`. The
+  norm of the embedding is bounded by the constant of Morrey's estimate, hence uniformly over
+  weights with common constants of bounded geometry
+  ({forward}`TauCeti.ConformalSobolev.exists_forall_norm_continuousValue_le`), as the Newton
   iteration needs along a family of domains whose punctures move.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.6.2, Theorem 4 (Morrey's inequality).
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces, and Section 3.1, on Sobolev
-  spaces on punctured Riemann surfaces with cylindrical ends.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2, Theorem 4 (Morrey's inequality).
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces, and Section 3.1, on
+  Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
 public section
@@ -111,7 +126,7 @@ variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
 /-! ### The area measure and the orthonormal jet -/
 
 variable (U ρ) in
-/-- The area measure `ρ ds dt` of the conformal metric `ρ (ds² + dt²)` on `U`. -/
+/-- The area measure $`\rho ds dt` of the conformal metric $`\rho (ds^2 + dt^2)` on {lean}`U`. -/
 def areaMeasure : Measure (ℝ × ℝ) :=
   (volume.restrict U).withDensity fun z ↦ ENNReal.ofReal (ρ z)
 
@@ -119,20 +134,22 @@ theorem areaMeasure_def :
     areaMeasure U ρ = (volume.restrict U).withDensity fun z ↦ ENNReal.ofReal (ρ z) :=
   (rfl)
 
-/-- The area measure of a conformal metric is `σ`-finite, as a measure with a real density with
-respect to Lebesgue measure on `U`. In particular it is `s`-finite, and with the countably generated
-Borel sets of `ℝ × ℝ` this makes its `Lᵖ` spaces of a separable space of values second countable for
-`p < ∞` (`MeasureTheory.Lp.SecondCountableTopology`). -/
+/-- The area measure of a conformal metric is $`\sigma`-finite, as a measure with a real density
+with respect to Lebesgue measure on {lean}`U`. In particular it is $`s`-finite, and with the
+countably generated Borel sets of $`\mathbb{R} \times \mathbb{R}` this makes its $`L^p` spaces of a
+separable space of values second countable for $`p < \infty`
+({name (scope := "Mathlib.MeasureTheory.Measure.SeparableMeasure")}`MeasureTheory.Lp.SecondCountableTopology`).
+-/
 instance : SigmaFinite (areaMeasure U ρ) := by
   rw [areaMeasure_def]
   infer_instance
 
-/-- The area measure of a conformal metric on a measurable set `U` is carried by `U`. -/
+/-- The area measure of a conformal metric on a measurable set {lean}`U` is carried by {lean}`U`. -/
 theorem ae_areaMeasure_mem (hU : MeasurableSet U) : ∀ᵐ z ∂areaMeasure U ρ, z ∈ U :=
   (withDensity_absolutelyContinuous _ _).ae_le (ae_restrict_mem hU)
 
-/-- The area measure of a conformal metric on `U` is absolutely continuous with respect to
-Lebesgue measure on `U`. -/
+/-- The area measure of a conformal metric on {lean}`U` is absolutely continuous with respect to
+Lebesgue measure on {lean}`U`. -/
 theorem areaMeasure_absolutelyContinuous : areaMeasure U ρ ≪ volume.restrict U :=
   withDensity_absolutelyContinuous _ _
 
@@ -141,18 +158,19 @@ theorem IsWeight.aemeasurable (hρ : IsWeight U ρ) : AEMeasurable ρ (areaMeasu
   (hρ.continuousOn.aemeasurable hρ.isOpen.measurableSet).mono_ac
     (withDensity_absolutelyContinuous _ _)
 
-/-- The derivative `ρ^(-1/2) dξ(v)` of a map `ξ` in a direction `v`, rescaled by an almost
-everywhere measurable weight as in the orthonormal frame of the metric `ρ (ds² + dt²)`, is almost
-everywhere strongly measurable. No differentiability is assumed. -/
+/-- The derivative $`\rho^{-1/2} d\xi(v)` of a map {lean}`ξ` in a direction {lean}`v`, rescaled by
+an almost everywhere measurable weight as in the orthonormal frame of the metric
+$`\rho (ds^2 + dt^2)`, is almost everywhere strongly measurable. No differentiability is assumed. -/
 theorem aestronglyMeasurable_inv_sqrt_smul_fderiv [CompleteSpace V] [SecondCountableTopology V]
     {μ : Measure (ℝ × ℝ)} (hρ : AEMeasurable ρ μ) (ξ : ℝ × ℝ → V) (v : ℝ × ℝ) :
     AEStronglyMeasurable (fun z ↦ (√(ρ z))⁻¹ • fderiv ℝ ξ z v) μ :=
   (Real.continuous_sqrt.measurable.comp_aemeasurable hρ).inv.aestronglyMeasurable.smul
     (aestronglyMeasurable_fderiv_apply_const ℝ ξ v)
 
-/-- The **orthonormal jet** `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` of a map `ξ : ℝ × ℝ → V`: its value
-and the components of its differential in the orthonormal frame `ρ^(-1/2) ∂s, ρ^(-1/2) ∂t` of the
-metric `ρ (ds² + dt²)`. -/
+/-- The *orthonormal jet* $`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` of a map
+$`\xi : \mathbb{R} \times \mathbb{R} \to V`: its value and the components of its differential in the
+orthonormal frame $`\rho^{-1/2} \partial s, \rho^{-1/2} \partial t` of the metric
+$`\rho (ds^2 + dt^2)`. -/
 def orthonormalJet (ρ : ℝ × ℝ → ℝ) (ξ : ℝ × ℝ → V) (z : ℝ × ℝ) : V × V × V :=
   (ξ z, (√(ρ z))⁻¹ • fderiv ℝ ξ z (1, 0), (√(ρ z))⁻¹ • fderiv ℝ ξ z (0, 1))
 
@@ -163,7 +181,8 @@ theorem orthonormalJet_apply (ρ : ℝ × ℝ → ℝ) (ξ : ℝ × ℝ → V) (
   (rfl)
 
 /-- Where the weight is positive, the orthonormal jet is the conformal jet
-`(√ρ ξ, ∂s ξ, ∂t ξ)` (`TauCeti.ConformalSobolev.jet`) divided by `√ρ`. -/
+$`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` ({name}`TauCeti.ConformalSobolev.jet`) divided
+by $`\sqrt{\rho}`. -/
 theorem orthonormalJet_eq_inv_sqrt_smul_jet {z : ℝ × ℝ} (hz : 0 < ρ z) (ξ : ℝ × ℝ → V) :
     orthonormalJet ρ ξ z = (√(ρ z))⁻¹ • jet ρ ξ z := by
   rw [orthonormalJet_apply, jet_apply, Prod.smul_mk, Prod.smul_mk,
@@ -200,7 +219,8 @@ theorem norm_le_norm_orthonormalJet (ρ : ℝ × ℝ → ℝ) (ξ : ℝ × ℝ �
     ‖ξ z‖ ≤ ‖orthonormalJet ρ ξ z‖ :=
   norm_fst_le (orthonormalJet ρ ξ z)
 
-/-- The orthonormal jet of a map is bounded by its value plus `ρ^(-1/2)` times its differential. -/
+/-- The orthonormal jet of a map is bounded by its value plus $`\rho^{-1/2}` times its differential.
+-/
 theorem norm_orthonormalJet_le (ρ : ℝ × ℝ → ℝ) (ξ : ℝ × ℝ → V) (z : ℝ × ℝ) :
     ‖orthonormalJet ρ ξ z‖ ≤ ‖ξ z‖ + (√(ρ z))⁻¹ * ‖fderiv ℝ ξ z‖ := by
   have hs : 0 ≤ (√(ρ z))⁻¹ := inv_nonneg.2 (Real.sqrt_nonneg _)
@@ -213,8 +233,9 @@ theorem norm_orthonormalJet_le (ρ : ℝ × ℝ → ℝ) (ξ : ℝ × ℝ → V)
   exact max_le (le_add_of_nonneg_right (by positivity)) (max_le (h (1, 0) (by simp))
     (h (0, 1) (by simp)))
 
-/-- The differential of a map at a point where `ρ` is positive is bounded by `2 √ρ` times its
-orthonormal jet: each of its two components is `√ρ` times a component of the jet. -/
+/-- The differential of a map at a point where {lean}`ρ` is positive is bounded by $`2 \sqrt{\rho}`
+times its orthonormal jet: each of its two components is $`\sqrt{\rho}` times a component of the
+jet. -/
 theorem norm_fderiv_le_two_mul_sqrt_mul_norm_orthonormalJet {z : ℝ × ℝ} (hz : 0 < ρ z) :
     ‖fderiv ℝ ξ z‖ ≤ 2 * √(ρ z) * ‖orthonormalJet ρ ξ z‖ := by
   have hs : 0 < √(ρ z) := Real.sqrt_pos.2 hz
@@ -232,7 +253,7 @@ theorem norm_fderiv_le_two_mul_sqrt_mul_norm_orthonormalJet {z : ℝ × ℝ} (hz
 
 /-! ### Orthonormal jets of test sections -/
 
-/-- The orthonormal jet of a map that is `C¹` on `U` is continuous on `U`. -/
+/-- The orthonormal jet of a map that is $`C^1` on {lean}`U` is continuous on {lean}`U`. -/
 theorem continuousOn_orthonormalJet (hρ : IsWeight U ρ) (hξ : ContDiffOn ℝ 1 ξ U) :
     ContinuousOn (orthonormalJet ρ ξ) U := by
   have hd := hξ.continuousOn_fderiv_of_isOpen hρ.isOpen le_rfl
@@ -241,8 +262,8 @@ theorem continuousOn_orthonormalJet (hρ : IsWeight U ρ) (hξ : ContDiffOn ℝ 
   exact hξ.continuousOn.prodMk ((hs.smul (hd.clm_apply continuousOn_const)).prodMk
     (hs.smul (hd.clm_apply continuousOn_const)))
 
-/-- The orthonormal jet of a map that is `C¹` on `U` is almost everywhere strongly measurable for
-the area measure. -/
+/-- The orthonormal jet of a map that is $`C^1` on {lean}`U` is almost everywhere strongly
+measurable for the area measure. -/
 theorem aestronglyMeasurable_orthonormalJet (hρ : IsWeight U ρ) (hξ : ContDiffOn ℝ 1 ξ U) :
     AEStronglyMeasurable (orthonormalJet ρ ξ) (areaMeasure U ρ) :=
   ((continuousOn_orthonormalJet hρ hξ).aestronglyMeasurable hρ.isOpen.measurableSet).mono_ac
@@ -256,7 +277,8 @@ theorem continuous_orthonormalJet (hρ : IsWeight U ρ) (hξ : ξ ∈ testSectio
     |>.continuous_of_tsupport_subset hρ.isOpen
       ((closure_minimal (support_orthonormalJet_subset ρ ξ) (isClosed_tsupport ξ)).trans hξU)
 
-/-- On a compact subset of `U` the weight lies between two constants, the lower one positive. -/
+/-- On a compact subset of {lean}`U` the weight lies between two constants, the lower one positive.
+-/
 theorem IsWeight.exists_pos_forall_le_and_le (hρ : IsWeight U ρ) {L : Set (ℝ × ℝ)}
     (hL : IsCompact L) (hLU : L ⊆ U) : ∃ a b : ℝ, 0 < a ∧ ∀ y ∈ L, a ≤ ρ y ∧ ρ y ≤ b := by
   rcases L.eq_empty_or_nonempty with rfl | hne
@@ -268,7 +290,7 @@ theorem IsWeight.exists_pos_forall_le_and_le (hρ : IsWeight U ρ) {L : Set (ℝ
   rw [Real.norm_eq_abs] at h
   exact (le_abs_self _).trans h
 
-/-- A compact subset of `U` has finite area. -/
+/-- A compact subset of {lean}`U` has finite area. -/
 theorem IsWeight.areaMeasure_lt_top (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     (hKU : K ⊆ U) : areaMeasure U ρ K < ∞ := by
   obtain ⟨_, M, -, hM⟩ := hρ.exists_pos_forall_le_and_le hK hKU
@@ -276,10 +298,11 @@ theorem IsWeight.areaMeasure_lt_top (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)}
   exact setLIntegral_lt_top_of_le_nnreal ((measure_mono inter_subset_left).trans_lt
     hK.measure_lt_top).ne ⟨M.toNNReal, fun z hz ↦ ENNReal.ofReal_le_ofReal (hM z hz.1).2⟩
 
-/-- **`C¹` convergence on a compact set gives `Lᵖ` convergence of orthonormal jets there.** Let
-`w k → u` in `C¹` locally uniformly on `U`, with `u` and every `w k` of class `C¹` on `U`, and let
-`K ⊆ U` be compact. If maps `g k` eventually agree with `u` near every point of `K`, then the
-`Lᵖ(U, ρ ds dt)` norms over `K` of the orthonormal jets of `w k - g k` tend to zero. -/
+/-- *$`C^1` convergence on a compact set gives $`L^p` convergence of orthonormal jets there.* Let
+$`w k \to u` in $`C^1` locally uniformly on {lean}`U`, with {lean}`u` and every $`w k` of class
+$`C^1` on {lean}`U`, and let $`K \subseteq U` be compact. If maps $`g k` eventually agree with
+{lean}`u` near every point of {lean}`K`, then the $`L^p(U, \rho ds dt)` norms over {lean}`K` of the
+orthonormal jets of $`w k - g k` tend to zero. -/
 theorem IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub (hρ : IsWeight U ρ)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ U) {ι : Type*} {l : Filter ι}
     {w g : ι → ℝ × ℝ → V} {u : ℝ × ℝ → V} (p : ℝ≥0∞) (hu : ContDiffOn ℝ 1 u U)
@@ -328,7 +351,7 @@ theorem IsWeight.tendsto_eLpNorm_indicator_orthonormalJet_sub (hρ : IsWeight U 
   · rw [Real.eNorm_of_nonneg hδ.le, ENNReal.ofReal_toReal hc1]
     exact (mul_le_mul_left (min_le_left _ _) _).trans hcε.le
 
-/-- The orthonormal jet of a test section lies in `Lᵖ` of the area measure. -/
+/-- The orthonormal jet of a test section lies in $`L^p` of the area measure. -/
 theorem memLp_orthonormalJet (hρ : IsWeight U ρ) (hξ : ξ ∈ testSection V U) (p : ℝ≥0∞) :
     MemLp (orthonormalJet ρ ξ) p (areaMeasure U ρ) := by
   obtain ⟨-, hξc, hξU⟩ := mem_testSection_iff.1 hξ
@@ -347,17 +370,17 @@ theorem memLp_orthonormalJet (hρ : IsWeight U ρ) (hξ : ξ ∈ testSection V U
 
 /-! ### The area measure and Lebesgue measure -/
 
-/-- **`Lᵖ` of the area measure is locally `Lᵖ` for Lebesgue measure.** A function in
-`Lᵖ(U, ρ ds dt)` lies in `Lᵖ` of Lebesgue measure on every compact subset of `U`, on which the
-weight is bounded above and below by positive constants. -/
+/-- *$`L^p` of the area measure is locally $`L^p` for Lebesgue measure.* A function in
+$`L^p(U, \rho ds dt)` lies in $`L^p` of Lebesgue measure on every compact subset of {lean}`U`, on
+which the weight is bounded above and below by positive constants. -/
 theorem memLpLoc_of_memLp_areaMeasure (hρ : IsWeight U ρ) {E : Type*} [NormedAddCommGroup E]
     {p : ℝ≥0∞} {f : ℝ × ℝ → E} (hf : MemLp f p (areaMeasure U ρ)) : MemLpLoc p U f := by
   have h := (hf.restrict U).memLpLoc
   rwa [areaMeasure_def, memLpLoc_withDensity_iff hρ.continuousOn hρ.pos,
     memLpLoc_restrict_iff] at h
 
-/-- Lebesgue measure on `U` is absolutely continuous with respect to the area measure, whose
-density is positive on `U`. -/
+/-- Lebesgue measure on {lean}`U` is absolutely continuous with respect to the area measure, whose
+density is positive on {lean}`U`. -/
 theorem IsWeight.volume_restrict_absolutelyContinuous (hρ : IsWeight U ρ) :
     volume.restrict U ≪ areaMeasure U ρ := by
   rw [areaMeasure_def]
@@ -365,8 +388,9 @@ theorem IsWeight.volume_restrict_absolutelyContinuous (hρ : IsWeight U ρ) :
     (hρ.continuousOn.aemeasurable hρ.isOpen.measurableSet)
     ((ae_restrict_iff' hρ.isOpen.measurableSet).2 (Eventually.of_forall hρ.pos))
 
-/-- **Lebesgue integrals against the area measure.** For `h` vanishing outside `U`, the integral
-of `ρ⁻¹ h` against the area measure `ρ ds dt` is the Lebesgue integral of `h`. -/
+/-- *Lebesgue integrals against the area measure.* For {lean}`h` vanishing outside {lean}`U`, the
+integral of $`\rho^{-1} h` against the area measure $`\rho ds dt` is the Lebesgue integral of
+{lean}`h`. -/
 theorem integral_inv_smul_areaMeasure (hρ : IsWeight U ρ) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {h : ℝ × ℝ → E} (hh : ∀ z ∉ U, h z = 0) :
     ∫ z, (ρ z)⁻¹ • h z ∂areaMeasure U ρ = ∫ z, h z := by
@@ -378,16 +402,18 @@ theorem integral_inv_smul_areaMeasure (hρ : IsWeight U ρ) {E : Type*} [NormedA
   refine setIntegral_congr_fun hU fun z hz ↦ ?_
   rw [smul_smul, mul_inv_cancel₀ (hρ.pos z hz).ne', one_smul]
 
-/-- For a scalar function `φ` vanishing outside `U`, the integral of `(ρ⁻¹ φ) v` against the area
-measure `ρ ds dt` is the Lebesgue integral of `φ v`. -/
+/-- For a scalar function {lean}`φ` vanishing outside {lean}`U`, the integral of
+$`(\rho^{-1} \varphi) v` against the area measure $`\rho ds dt` is the Lebesgue integral of
+$`\varphi v`. -/
 theorem integral_inv_mul_smul_areaMeasure (hρ : IsWeight U ρ) {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {φ : ℝ × ℝ → ℝ} (hφ : ∀ z ∉ U, φ z = 0) (v : ℝ × ℝ → E) :
     ∫ z, ((ρ z)⁻¹ * φ z) • v z ∂areaMeasure U ρ = ∫ z, φ z • v z := by
   simp_rw [mul_smul]
   exact integral_inv_smul_areaMeasure hρ fun z hz ↦ by rw [hφ z hz, zero_smul]
 
-/-- For a scalar function `φ` vanishing outside `U`, the integral of `(ρ^(-1/2) φ) v` against the
-area measure `ρ ds dt` is the Lebesgue integral of `φ (√ρ v)`. -/
+/-- For a scalar function {lean}`φ` vanishing outside {lean}`U`, the integral of
+$`(\rho^{-1/2} \varphi) v` against the area measure $`\rho ds dt` is the Lebesgue integral of
+$`\varphi (\sqrt{\rho} v)`. -/
 theorem integral_inv_sqrt_mul_smul_areaMeasure (hρ : IsWeight U ρ) {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {φ : ℝ × ℝ → ℝ} (hφ : ∀ z ∉ U, φ z = 0)
     (v : ℝ × ℝ → E) :
@@ -402,8 +428,9 @@ theorem integral_inv_sqrt_mul_smul_areaMeasure (hρ : IsWeight U ρ) {E : Type*}
   congr 1
   field_simp [(Real.sqrt_pos.2 hρz).ne']
 
-/-- For a field `h` vanishing outside `U` and a field `η` of continuous linear maps, the Lebesgue
-integral of `(√ρ η) h` is the integral of `η (ρ^(-1/2) h)` against the area measure `ρ ds dt`. -/
+/-- For a field {lean}`h` vanishing outside {lean}`U` and a field {lean}`η` of continuous linear
+maps, the Lebesgue integral of $`(\sqrt{\rho} \eta) h` is the integral of $`\eta (\rho^{-1/2} h)`
+against the area measure $`\rho ds dt`. -/
 theorem integral_sqrt_smul_apply_eq_integral_areaMeasure (hρ : IsWeight U ρ) {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (η : ℝ × ℝ → E →L[ℝ] F) {h : ℝ × ℝ → E} (hh : ∀ z ∉ U, h z = 0) :
@@ -415,8 +442,8 @@ theorem integral_sqrt_smul_apply_eq_integral_areaMeasure (hρ : IsWeight U ρ) {
     rw [inv_mul_eq_div, Real.sqrt_div_self', one_div]
   simp only [FunLike.coe_smul, Pi.smul_apply, map_smul, smul_smul, hs]
 
-/-- A function continuous on `U` and vanishing outside a compact subset of `U` lies in every `Lᵖ`
-of the area measure. -/
+/-- A function continuous on {lean}`U` and vanishing outside a compact subset of {lean}`U` lies in
+every $`L^p` of the area measure. -/
 theorem memLp_areaMeasure_of_continuousOn (hρ : IsWeight U ρ) {E : Type*}
     [NormedAddCommGroup E] {g : ℝ × ℝ → E} (hg : ContinuousOn g U) {K : Set (ℝ × ℝ)}
     (hK : IsCompact K) (hKU : K ⊆ U) (hgK : ∀ z ∉ K, g z = 0) (q : ℝ≥0∞) :
@@ -429,21 +456,24 @@ theorem memLp_areaMeasure_of_continuousOn (hρ : IsWeight U ρ) {E : Type*}
 
 /-! ### Weights of bounded geometry and Morrey's estimate -/
 
-/-- A conformal weight `ρ` on `U` has **bounded geometry** when there are constants `c > 0` and `C`
-such that, about every point `z` of `U`, the ball of radius `c / √(ρ z)` lies in `U` and on it `ρ`
-stays within the factor `C` of `ρ z`. In the metric `ρ (ds² + dt²)` these balls have radius about
-`c`, and rescaled to unit size they carry metrics pinched between `C⁻¹` and `C` times the flat
-one. The pair of pants with its cylindrical metric is an example
-(`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`). -/
+/-- A conformal weight {lean}`ρ` on {lean}`U` has *bounded geometry* when there are constants
+$`c > 0` and $`C` such that, about every point $`z` of {lean}`U`, the ball of radius
+$`c / \sqrt{\rho z}` lies in {lean}`U` and on it {lean}`ρ` stays within the factor $`C` of
+$`\rho z`. In the metric $`\rho (ds^2 + dt^2)` these balls have radius about $`c`, and rescaled to
+unit size they carry metrics pinched between $`C^{-1}` and $`C` times the flat one. The pair of
+pants with its cylindrical metric is an example
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev.W1p")}`TauCeti.Floer.hasBoundedGeometry_cylindricalWeight`).
+-/
 structure HasBoundedGeometry (U : Set (ℝ × ℝ)) (ρ : ℝ × ℝ → ℝ) : Prop where
   /-- A weight of bounded geometry is a conformal weight. -/
   isWeight : IsWeight U ρ
-  /-- The balls of radius `c / √(ρ z)` lie in `U`, and on them `ρ` is comparable to `ρ z`. -/
+  /-- The balls of radius $`c / \sqrt{\rho z}` lie in {lean}`U`, and on them {lean}`ρ` is comparable
+  to $`\rho z`. -/
   exists_ball : ∃ c > 0, ∃ C : ℝ, ∀ z ∈ U, ∀ y ∈ ball z (c / √(ρ z)),
     y ∈ U ∧ ρ y ≤ C * ρ z ∧ ρ z ≤ C * ρ y
 
-/-- On a measurable set `K` on which `ρ ≤ b`, the area measure is at most `b` times Lebesgue
-measure. -/
+/-- On a measurable set {lean}`K` on which $`\rho \le b`, the area measure is at most {lean}`b`
+times Lebesgue measure. -/
 theorem restrict_areaMeasure_le_smul_volume {K : Set (ℝ × ℝ)} (hK : MeasurableSet K) {b : ℝ}
     (hb : ∀ y ∈ K, ρ y ≤ b) :
     (areaMeasure U ρ).restrict K ≤ ENNReal.ofReal b • (volume : Measure (ℝ × ℝ)) := by
@@ -456,9 +486,10 @@ theorem restrict_areaMeasure_le_smul_volume {K : Set (ℝ × ℝ)} (hK : Measura
     _ ≤ ENNReal.ofReal b • (volume : Measure (ℝ × ℝ)) :=
         by gcongr; exact Measure.restrict_le_self.trans Measure.restrict_le_self
 
-/-- **Area measures agree where their weights agree.** On a measurable set `E` which lies almost
-everywhere in both `U` and `U'`, and on which the weights `ρ` and `ρ'` agree, the area measures of
-`ρ` on `U` and of `ρ'` on `U'` agree: both are `ρ ds dt` on `E`. -/
+/-- *Area measures agree where their weights agree.* On a measurable set {lean}`E` which lies almost
+everywhere in both {lean}`U` and {lean}`U'`, and on which the weights {lean}`ρ` and {lean}`ρ'`
+agree, the area measures of {lean}`ρ` on {lean}`U` and of {lean}`ρ'` on {lean}`U'` agree: both are
+$`\rho ds dt` on {lean}`E`. -/
 theorem restrict_areaMeasure_congr {U' : Set (ℝ × ℝ)} {ρ' : ℝ × ℝ → ℝ} {E : Set (ℝ × ℝ)}
     (hE : MeasurableSet E) (hU : ∀ᵐ z ∂volume.restrict E, z ∈ U)
     (hU' : ∀ᵐ z ∂volume.restrict E, z ∈ U') (hρ : EqOn ρ ρ' E) :
@@ -471,8 +502,9 @@ theorem restrict_areaMeasure_congr {U' : Set (ℝ × ℝ)} {ρ' : ℝ × ℝ →
   rw [key hU, key hU']
   exact withDensity_congr_ae ((ae_restrict_mem hE).mono fun z hz ↦ by simp only [hρ hz])
 
-/-- On a measurable subset `B` of `U` on which `ρ ≥ a > 0`, the `Lᵖ` norm for Lebesgue measure is
-at most `a ^ (-1 / p)` times the `Lᵖ` norm for the area measure, `p < ∞`. -/
+/-- On a measurable subset {lean}`B` of {lean}`U` on which $`\rho \ge a > 0`, the $`L^p` norm for
+Lebesgue measure is at most $`a^{-1 / p}` times the $`L^p` norm for the area measure, $`p < \infty`.
+-/
 theorem eLpNorm_volume_restrict_le_mul_eLpNorm_areaMeasure (hU : MeasurableSet U)
     {B : Set (ℝ × ℝ)} (hB : MeasurableSet B) (hBU : B ⊆ U) {a : ℝ} (ha : 0 < a)
     (hρB : ∀ y ∈ B, a ≤ ρ y) {E : Type*} [NormedAddCommGroup E] {f : ℝ × ℝ → E}
@@ -492,9 +524,9 @@ theorem eLpNorm_volume_restrict_le_mul_eLpNorm_areaMeasure (hU : MeasurableSet U
     (hf.mono_ac (withDensity_absolutelyContinuous _ _)), smul_eq_mul]
   gcongr
 
-/-- On a measurable subset `B` of `U` on which `ρ ≥ a > 0`, the `Lᵖ` norm for Lebesgue measure on
-`B` of a map `ξ` that is `C¹` on `U` is at most `a ^ (-1 / p)` times its `W^{1,p}` norm in the
-metric `ρ (ds² + dt²)`, `p < ∞`. -/
+/-- On a measurable subset {lean}`B` of {lean}`U` on which $`\rho \ge a > 0`, the $`L^p` norm for
+Lebesgue measure on {lean}`B` of a map {lean}`ξ` that is $`C^1` on {lean}`U` is at most
+$`a^{-1 / p}` times its $`W^{1,p}` norm in the metric $`\rho (ds^2 + dt^2)`, $`p < \infty`. -/
 theorem eLpNorm_volume_restrict_le_mul_eLpNorm_orthonormalJet (hρ : IsWeight U ρ)
     (hξ : ContDiffOn ℝ 1 ξ U) {B : Set (ℝ × ℝ)} (hB : MeasurableSet B) (hBU : B ⊆ U) {a : ℝ}
     (ha : 0 < a) (hρB : ∀ y ∈ B, a ≤ ρ y) {p : ℝ≥0∞} (hp : p ≠ ∞) :
@@ -505,9 +537,10 @@ theorem eLpNorm_volume_restrict_le_mul_eLpNorm_orthonormalJet (hρ : IsWeight U 
     (eLpNorm_volume_restrict_le_mul_eLpNorm_areaMeasure hρ.isOpen.measurableSet hB hBU ha hρB
       ((continuousOn_orthonormalJet hρ hξ).mono hBU |>.aestronglyMeasurable hB) hp)
 
-/-- On a measurable subset `B` of `U` on which `a ≤ ρ ≤ b`, `a > 0`, the `Lᵖ` norm for Lebesgue
-measure on `B` of the differential of a map `ξ` that is `C¹` on `U` is at most `2 √b a ^ (-1 / p)`
-times the `W^{1,p}` norm of `ξ` in the metric `ρ (ds² + dt²)`, `p < ∞`. -/
+/-- On a measurable subset {lean}`B` of {lean}`U` on which $`a \le \rho \le b`, $`a > 0`, the $`L^p`
+norm for Lebesgue measure on {lean}`B` of the differential of a map {lean}`ξ` that is $`C^1` on
+{lean}`U` is at most $`2 \sqrt{b} a^{-1 / p}` times the $`W^{1,p}` norm of {lean}`ξ` in the metric
+$`\rho (ds^2 + dt^2)`, $`p < \infty`. -/
 theorem eLpNorm_fderiv_volume_restrict_le_mul_eLpNorm_orthonormalJet (hρ : IsWeight U ρ)
     (hξ : ContDiffOn ℝ 1 ξ U) {B : Set (ℝ × ℝ)} (hB : MeasurableSet B) (hBU : B ⊆ U) {a b : ℝ}
     (ha : 0 < a) (hab : ∀ y ∈ B, a ≤ ρ y ∧ ρ y ≤ b) {p : ℝ≥0∞} (hp : p ≠ ∞) :
@@ -524,8 +557,8 @@ theorem eLpNorm_fderiv_volume_restrict_le_mul_eLpNorm_orthonormalJet (hρ : IsWe
   gcongr
   exact (hab y hy).2
 
-/-- The powers of `s` cancel in the coefficients of Morrey's bound on the ball of radius `c / s`
-for a weight comparable to `s²`. -/
+/-- The powers of {lean}`s` cancel in the coefficients of Morrey's bound on the ball of radius
+$`c / s` for a weight comparable to $`s^2`. -/
 private theorem rpow_div_mul_rpow_div_sq {c C s P : ℝ} (hc : 0 < c) (hC : 0 < C) (hs : 0 < s) :
     (c / s) ^ (-(2 / P)) * (C / s ^ 2) ^ (1 / P) = c ^ (-(2 / P)) * C ^ (1 / P) ∧
       (c / s) ^ (1 - 2 / P) * (2 * (√C * s)) * (C / s ^ 2) ^ (1 / P) =
@@ -548,16 +581,17 @@ private theorem rpow_div_mul_rpow_div_sq {c C s P : ℝ} (hc : 0 < c) (hC : 0 < 
         2 * c ^ (1 - 2 / P) * √C * C ^ (1 / P) * (s / (s ^ (1 - 2 / P) * s ^ (2 / P))) := by ring
       _ = 2 * c ^ (1 - 2 / P) * √C * C ^ (1 / P) := by rw [e₁, div_self hs.ne', mul_one]
 
-/-- **Morrey's estimate with a constant depending only on the geometry.** For `p > 2`, `c > 0`
-and `C`, there is a constant `K` with the following property. Let `ρ` be a conformal weight on an
-open set `U` such that the ball of radius `c / √(ρ z)` about every point `z` of `U` lies in `U` and
-`ρ` stays within the factor `C` of `ρ z` on it. Then every map `ξ` that is `C¹` on `U` satisfies,
-at every point `z` of `U`,
+/-- *Morrey's estimate with a constant depending only on the geometry.* For $`p > 2`, $`c > 0` and
+{lean}`C`, there is a constant $`K` with the following property. Let $`\rho` be a conformal weight
+on an open set $`U` such that the ball of radius $`c / \sqrt{\rho z}` about every point $`z` of $`U`
+lies in $`U` and $`\rho` stays within the factor {lean}`C` of $`\rho z` on it. Then every map $`\xi`
+that is $`C^1` on $`U` satisfies, at every point $`z` of $`U`,
 
-`‖ξ z‖ ≤ K ‖(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)‖_{Lᵖ(ρ ds dt)}`,
+$`\|\xi z\| \le K \|(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)\|_{L^p(\rho ds dt)}`,
 
-the `W^{1,p}` norm of `ξ` in the metric `ρ (ds² + dt²)`. The constant `K` depends on `c`, `C` and
-`p` only, so it is uniform over a family of weights of bounded geometry with common constants. -/
+the $`W^{1,p}` norm of $`\xi` in the metric $`\rho (ds^2 + dt^2)`. The constant $`K` depends on
+{lean}`c`, {lean}`C` and {lean}`p` only, so it is uniform over a family of weights of bounded
+geometry with common constants. -/
 theorem exists_enorm_le_mul_eLpNorm_orthonormalJet_of_ball [CompleteSpace V] {p : ℝ≥0}
     (hp : 2 < p) {c : ℝ} (hc : 0 < c) (C : ℝ) :
     ∃ K : ℝ≥0, ∀ {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}, IsWeight U ρ →
@@ -613,13 +647,14 @@ theorem exists_enorm_le_mul_eLpNorm_orthonormalJet_of_ball [CompleteSpace V] {p 
       rw [ENNReal.coe_mul, ← ENNReal.ofReal_add (by positivity) (by positivity),
         ENNReal.coe_nnreal_eq (K₀ + K₁).toNNReal, Real.coe_toNNReal _ (by positivity)]
 
-/-- **Morrey's estimate for a conformal metric of bounded geometry.** For `p > 2` there is a
-constant `K` such that every map `ξ` that is `C¹` on `U` satisfies, at every point `z` of `U`,
+/-- *Morrey's estimate for a conformal metric of bounded geometry.* For $`p > 2` there is a constant
+$`K` such that every map $`\xi` that is $`C^1` on {lean}`U` satisfies, at every point $`z` of
+{lean}`U`,
 
-`‖ξ z‖ ≤ K ‖(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)‖_{Lᵖ(ρ ds dt)}`,
+$`\|\xi z\| \le K \|(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)\|_{L^p(\rho ds dt)}`,
 
-the `W^{1,p}` norm of `ξ` in the metric `ρ (ds² + dt²)`. The constant `K` is uniform in `ξ` and
-in `z`. -/
+the $`W^{1,p}` norm of $`\xi` in the metric $`\rho (ds^2 + dt^2)`. The constant $`K` is uniform in
+$`\xi` and in $`z`. -/
 theorem HasBoundedGeometry.exists_enorm_le_mul_eLpNorm_orthonormalJet [CompleteSpace V]
     (hρ : HasBoundedGeometry U ρ) {p : ℝ≥0} (hp : 2 < p) :
     ∃ K : ℝ≥0, ∀ ξ : ℝ × ℝ → V, ContDiffOn ℝ 1 ξ U → ∀ z ∈ U,
@@ -634,7 +669,7 @@ section Space
 
 variable (p : ℝ≥0∞)
 
-/-- The `Lᵖ` class of the orthonormal jet of a test section. -/
+/-- The $`L^p` class of the orthonormal jet of a test section. -/
 def jetLp (hρ : IsWeight U ρ) : testSection V U →ₗ[ℝ] Lp (V × V × V) p (areaMeasure U ρ) where
   toFun ξ := (memLp_orthonormalJet hρ ξ.property p).toLp _
   map_add' ξ η := by
@@ -646,12 +681,12 @@ def jetLp (hρ : IsWeight U ρ) : testSection V U →ₗ[ℝ] Lp (V × V × V) p
     simp only [SetLike.val_smul, RingHom.id_apply, ← MemLp.toLp_const_smul]
     exact MemLp.toLp_congr _ _ (Eventually.of_forall fun z ↦ by rw [orthonormalJet_smul])
 
-/-- The `Lᵖ` class of the orthonormal jet of a test section is represented by the jet. -/
+/-- The $`L^p` class of the orthonormal jet of a test section is represented by the jet. -/
 theorem coeFn_jetLp (hρ : IsWeight U ρ) (ξ : testSection V U) :
     jetLp p hρ ξ =ᵐ[areaMeasure U ρ] orthonormalJet ρ (ξ : ℝ × ℝ → V) :=
   MemLp.coeFn_toLp (memLp_orthonormalJet hρ ξ.property p)
 
-/-- The norm of the `Lᵖ` class of the orthonormal jet of a test section. -/
+/-- The norm of the $`L^p` class of the orthonormal jet of a test section. -/
 theorem norm_jetLp (hρ : IsWeight U ρ) (ξ : testSection V U) :
     ‖jetLp p hρ ξ‖ = (eLpNorm (orthonormalJet ρ (ξ : ℝ × ℝ → V)) p (areaMeasure U ρ)).toReal :=
   Lp.norm_toLp _ (memLp_orthonormalJet hρ ξ.property p)
@@ -659,25 +694,27 @@ theorem norm_jetLp (hρ : IsWeight U ρ) (ξ : testSection V U) :
 variable [Fact (1 ≤ p)]
 
 variable (V U ρ) in
-/-- The Sobolev space `W^{1,p}_0(U, V)` of the conformal metric `ρ (ds² + dt²)`: the closure in
-`Lᵖ(U, ρ ds dt; V × V × V)` of the orthonormal jets `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` of test
-sections, that is, the completion of the test sections in the `W^{1,p}` norm of the metric,
-`(∫_U ‖(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)‖ᵖ ρ ds dt)^(1/p)`. Its elements are `Lᵖ` jets whose first
-component is the value; for `p > 2` and a weight of bounded geometry this value has a continuous
-representative (`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). -/
+/-- The Sobolev space $`W^{1,p}_0(U, V)` of the conformal metric $`\rho (ds^2 + dt^2)`: the closure
+in $`L^p(U, \rho ds dt; V \times V \times V)` of the orthonormal jets
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` of test sections, that is, the
+completion of the test sections in the $`W^{1,p}` norm of the metric,
+$`\left(\int_U \|(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)\|^p \rho ds dt\right)^{1/p}`.
+Its elements are $`L^p` jets whose first component is the value; for $`p > 2` and a weight of
+bounded geometry this value has a continuous representative
+({forward}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). -/
 def W1p : Submodule ℝ (Lp (V × V × V) p (areaMeasure U ρ)) :=
   (Submodule.span ℝ {f : Lp (V × V × V) p (areaMeasure U ρ) |
     ∃ ξ ∈ testSection V U, f =ᵐ[areaMeasure U ρ] orthonormalJet ρ ξ}).topologicalClosure
 
-/-- `W1p` is complete: it is a closed subspace of the complete space `Lᵖ`. -/
+/-- {name}`W1p` is complete: it is a closed subspace of the complete space $`L^p`. -/
 instance [CompleteSpace V] : CompleteSpace (W1p V U ρ p) :=
   Submodule.topologicalClosure.completeSpace _
 
-/-- The jets of test sections lie in `W1p`. -/
+/-- The jets of test sections lie in {name}`W1p`. -/
 theorem jetLp_mem_W1p (hρ : IsWeight U ρ) (ξ : testSection V U) : jetLp p hρ ξ ∈ W1p V U ρ p :=
   Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨ξ, ξ.property, coeFn_jetLp p hρ ξ⟩)
 
-/-- `W1p` is the closure of the jets of test sections. -/
+/-- {name}`W1p` is the closure of the jets of test sections. -/
 theorem coe_W1p (hρ : IsWeight U ρ) :
     (W1p V U ρ p : Set (Lp (V × V × V) p (areaMeasure U ρ))) =
       closure (range (jetLp (V := V) p hρ)) := by
@@ -692,7 +729,7 @@ theorem coe_W1p (hρ : IsWeight U ρ) :
       exact Submodule.subset_span ⟨ξ, ξ.property, coeFn_jetLp p hρ ξ⟩
   rw [W1p, Submodule.topologicalClosure_coe, hspan, LinearMap.coe_range]
 
-/-- The jet of a test section, as an element of `W1p`. -/
+/-- The jet of a test section, as an element of {name}`W1p`. -/
 def toW1p (hρ : IsWeight U ρ) : testSection V U →ₗ[ℝ] W1p V U ρ p :=
   (jetLp p hρ).codRestrict _ (jetLp_mem_W1p p hρ)
 
@@ -701,24 +738,25 @@ theorem coe_toW1p (hρ : IsWeight U ρ) (ξ : testSection V U) :
     (toW1p p hρ ξ : Lp (V × V × V) p (areaMeasure U ρ)) = jetLp p hρ ξ :=
   (rfl)
 
-/-- The norm of the jet of a test section in `W1p` is the `Lᵖ` norm of its orthonormal jet. -/
+/-- The norm of the jet of a test section in {name}`W1p` is the $`L^p` norm of its orthonormal jet.
+-/
 theorem norm_toW1p (hρ : IsWeight U ρ) (ξ : testSection V U) :
     ‖toW1p p hρ ξ‖ = (eLpNorm (orthonormalJet ρ (ξ : ℝ × ℝ → V)) p (areaMeasure U ρ)).toReal := by
   rw [← Submodule.norm_coe, coe_toW1p, norm_jetLp]
 
-/-- The jets of test sections are dense in `W1p`. -/
+/-- The jets of test sections are dense in {name}`W1p`. -/
 theorem denseRange_toW1p (hρ : IsWeight U ρ) : DenseRange (toW1p (V := V) p hρ) := by
   rw [DenseRange, Subtype.dense_iff, ← range_comp]
   exact (coe_W1p p hρ).subset
 
-/-- A closed subset of `W1p` containing the jets of all test sections is everything. -/
+/-- A closed subset of {name}`W1p` containing the jets of all test sections is everything. -/
 @[elab_as_elim]
 theorem W1p_induction (hρ : IsWeight U ρ) {P : W1p V U ρ p → Prop} (hP : IsClosed {x | P x})
     (h : ∀ ξ : testSection V U, P (toW1p p hρ ξ)) (x : W1p V U ρ p) : P x :=
   (denseRange_toW1p p hρ).induction_on x hP h
 
-/-- A closed relation on `W1p` holding for the jets of all pairs of test sections holds for all
-pairs. -/
+/-- A closed relation on {name}`W1p` holding for the jets of all pairs of test sections holds for
+all pairs. -/
 theorem W1p_induction₂ (hρ : IsWeight U ρ) {P : W1p V U ρ p → W1p V U ρ p → Prop}
     (hP : IsClosed {x : W1p V U ρ p × W1p V U ρ p | P x.1 x.2})
     (h : ∀ ξ η : testSection V U, P (toW1p p hρ ξ) (toW1p p hρ η)) (x y : W1p V U ρ p) :
@@ -727,7 +765,7 @@ theorem W1p_induction₂ (hρ : IsWeight U ρ) {P : W1p V U ρ p → W1p V U ρ 
 
 end Space
 
-/-! ### The Sobolev embedding for `p > 2` -/
+/-! ### The Sobolev embedding for $`p > 2` -/
 
 section Embedding
 
@@ -746,8 +784,8 @@ theorem coe_testSectionToBCF (ξ : testSection V U) :
 variable [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [CompleteSpace V] in
-/-- Morrey's estimate with a constant `K` bounds the supremum norm of a test section by `K` times
-its `W^{1,p}` norm. -/
+/-- Morrey's estimate with a constant {lean}`K` bounds the supremum norm of a test section by
+{lean}`K` times its $`W^{1,p}` norm. -/
 private theorem norm_testSectionToBCF_le_of_forall_enorm_le (hρ : IsWeight U ρ) {K : ℝ≥0}
     (hK : ∀ ξ : ℝ × ℝ → V, ContDiffOn ℝ 1 ξ U → ∀ z ∈ U,
       ‖ξ z‖ₑ ≤ K * eLpNorm (orthonormalJet ρ ξ) p (areaMeasure U ρ))
@@ -764,8 +802,8 @@ private theorem norm_testSectionToBCF_le_of_forall_enorm_le (hρ : IsWeight U ρ
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hz (hξU h), norm_zero]
     positivity
 
-/-- **Morrey's estimate for test sections.** For a weight of bounded geometry and `2 < p < ∞`,
-the supremum norm of a test section is at most a constant times its `W^{1,p}` norm. -/
+/-- *Morrey's estimate for test sections.* For a weight of bounded geometry and $`2 < p < \infty`,
+the supremum norm of a test section is at most a constant times its $`W^{1,p}` norm. -/
 theorem HasBoundedGeometry.exists_norm_testSectionToBCF_le (hρ : HasBoundedGeometry U ρ)
     (hp : 2 < p) (hpt : p ≠ ∞) :
     ∃ C : ℝ, ∀ ξ : testSection V U, ‖testSectionToBCF ξ‖ ≤ C * ‖toW1p p hρ.isWeight ξ‖ := by
@@ -775,21 +813,23 @@ theorem HasBoundedGeometry.exists_norm_testSectionToBCF_le (hρ : HasBoundedGeom
   exact ⟨K, norm_testSectionToBCF_le_of_forall_enorm_le hρ.isWeight hK⟩
 
 variable (p) in
-/-- **The Sobolev embedding `W^{1,p} ⊂ C⁰_b`** of a conformal metric of bounded geometry, for
-`2 < p < ∞`: the continuous linear map from `W^{1,p}_0(U, V)` to the bounded continuous functions
-on the plane extending the inclusion of the test sections
-(`TauCeti.ConformalSobolev.continuousValue_toW1p`). It is the continuous representative of the
-value of an element (`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). For `p ≤ 2` it is
-`0`, by the convention of `LinearMap.extendOfNorm`; the results here do not cover `p = ∞`. -/
+/-- *The Sobolev embedding $`W^{1,p} \subset C^0_b`* of a conformal metric of bounded geometry, for
+$`2 < p < \infty`: the continuous linear map from $`W^{1,p}_0(U, V)` to the bounded continuous
+functions on the plane extending the inclusion of the test sections
+({forward}`TauCeti.ConformalSobolev.continuousValue_toW1p`). It is the continuous representative of
+the value of an element ({forward}`TauCeti.ConformalSobolev.fst_ae_eq_continuousValue`). For
+$`p \le 2` it is $`0`, by the convention of {name}`LinearMap.extendOfNorm`; the results here do not
+cover $`p = \infty`. -/
 def continuousValue (hρ : HasBoundedGeometry U ρ) : W1p V U ρ p →L[ℝ] (ℝ × ℝ →ᵇ V) :=
   testSectionToBCF.extendOfNorm (toW1p p hρ.isWeight)
 
-/-- **The Sobolev embedding is bounded uniformly in the geometry.** For `2 < p < ∞`, `c > 0` and
-`C`, there is a bound `E` on the norm of the Sobolev embedding `W^{1,p}_0(U, V) → C⁰_b`
-(`TauCeti.ConformalSobolev.continuousValue`) of every weight `ρ` of bounded geometry on an open set
-`U` such that the ball of radius `c / √(ρ z)` about every point `z` of `U` lies in `U` and `ρ`
-stays within the factor `C` of `ρ z` on it. The bound is the constant of Morrey's estimate
-`TauCeti.ConformalSobolev.exists_enorm_le_mul_eLpNorm_orthonormalJet_of_ball`. -/
+/-- *The Sobolev embedding is bounded uniformly in the geometry.* For $`2 < p < \infty`, $`c > 0`
+and {lean}`C`, there is a bound $`E` on the norm of the Sobolev embedding
+$`W^{1,p}_0(U, V) \to C^0_b` ({name}`TauCeti.ConformalSobolev.continuousValue`) of every weight
+$`\rho` of bounded geometry on an open set $`U` such that the ball of radius $`c / \sqrt{\rho z}`
+about every point $`z` of $`U` lies in $`U` and $`\rho` stays within the factor {lean}`C` of
+$`\rho z` on it. The bound is the constant of Morrey's estimate
+{name}`TauCeti.ConformalSobolev.exists_enorm_le_mul_eLpNorm_orthonormalJet_of_ball`. -/
 theorem exists_forall_norm_continuousValue_le (hp : 2 < p) (hpt : p ≠ ∞) {c : ℝ} (hc : 0 < c)
     (C : ℝ) :
     ∃ E : ℝ, ∀ {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ} (hρ : HasBoundedGeometry U ρ),
@@ -824,8 +864,8 @@ theorem coe_continuousValue_toW1p (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (
     ⇑(continuousValue p hρ (toW1p p hρ.isWeight ξ)) = (ξ : ℝ × ℝ → V) := by
   rw [continuousValue_toW1p hρ hp hpt, coe_testSectionToBCF]
 
-/-- **The continuous representative.** For a weight of bounded geometry and `2 < p < ∞`, the
-value of an element of `W^{1,p}_0(U, V)`, the first component of its `Lᵖ` jet, agrees almost
+/-- *The continuous representative.* For a weight of bounded geometry and $`2 < p < \infty`, the
+value of an element of $`W^{1,p}_0(U, V)`, the first component of its $`L^p` jet, agrees almost
 everywhere with its image under the Sobolev embedding, a bounded continuous function. -/
 theorem fst_ae_eq_continuousValue (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞)
     (x : W1p V U ρ p) :

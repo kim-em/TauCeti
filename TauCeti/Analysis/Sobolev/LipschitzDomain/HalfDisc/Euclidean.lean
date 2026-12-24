@@ -11,27 +11,36 @@ public import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.Sobolev.Trace.Reflection.Seeley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean half-disc
 
-The half-disc `TauCeti.halfDisc r` lives in `WithLp 2 (ℝ × ℝ)` with normal coordinate `x.fst`.
-PDE on the plane is usually posed on `EuclideanSpace ℝ (Fin 2)`, where this file defines the
-half-disc `TauCeti.euclideanHalfDisc r = ball 0 r ∩ {x | 0 < x 1}` with normal coordinate `x 1`.
+The half-disc {forward_lean}`TauCeti.halfDisc r` lives in {lean}`WithLp 2 (ℝ × ℝ)` with normal
+coordinate {lean}`fun x : WithLp 2 (ℝ × ℝ) => x.fst`. PDE on the plane is usually posed on
+{lean}`EuclideanSpace ℝ (Fin 2)`, where this file defines the half-disc
+{forward_lean (ns := TauCeti)}`(TauCeti.euclideanHalfDisc r : Set (EuclideanSpace ℝ (Fin 2))) = Metric.ball 0 r ∩ {x | 0 < x 1}`
+with normal coordinate {lean}`fun x : EuclideanSpace ℝ (Fin 2) => x 1`.
 
 ## Main declarations
 
-* `TauCeti.euclideanHalfDisc`: the Euclidean half-disc, with its membership, boundedness,
+* {forward}`TauCeti.euclideanHalfDisc`: the Euclidean half-disc, with its membership, boundedness,
   monotonicity and convexity lemmas.
-* `TauCeti.euclideanHalfDiscChart`: an affine isometry `WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] ℝ²` fixing the
-  origin, sending the normal coordinate `x.fst` to `x 1` and the tangential coordinate `x.snd` to
-  `x 0`, and pulling `euclideanHalfDisc r` back
-  to `halfDisc r` (`TauCeti.halfDisc_eq_preimage_euclideanHalfDisc`).
-* `TauCeti.W1p.eq_zero_on_flat_of_mem_w1p0Submodule_of_continuousOn`: a `W^{1,p}_0` function on
-  `euclideanHalfDisc R` with a representative continuous on the closed half-disc of radius
-  `r ≤ R` vanishes on its flat segment.
-* `TauCeti.exists_contDiffOn_ball_eqOn_of_contDiffOn_closure_euclideanHalfDisc`: a function `Cⁿ`
-  on the closed half-disc agrees near the origin with a function `Cⁿ` on a ball (Seeley).
+* {forward}`TauCeti.euclideanHalfDiscChart`: an affine isometry from
+  $`\operatorname{WithLp}(2, \mathbb{R} \times \mathbb{R})` to $`\mathbb{R}^2` fixing the origin,
+  sending the normal coordinate {lean}`fun x : WithLp 2 (ℝ × ℝ) => x.fst` to
+  {lean}`fun x : EuclideanSpace ℝ (Fin 2) => x 1` and the tangential coordinate
+  {lean}`fun x : WithLp 2 (ℝ × ℝ) => x.snd` to {lean}`fun x : EuclideanSpace ℝ (Fin 2) => x 0`, and
+  pulling {forward_lean (ns := TauCeti.W1p)}`euclideanHalfDisc r` back to
+  {forward_lean (ns := TauCeti.W1p)}`halfDisc r`
+  ({forward}`TauCeti.halfDisc_eq_preimage_euclideanHalfDisc`).
+* {forward}`TauCeti.W1p.eq_zero_on_flat_of_mem_w1p0Submodule_of_continuousOn`: a $`W^{1,p}_0`
+  function on {forward_lean (ns := TauCeti.W1p)}`euclideanHalfDisc R` with a representative
+  continuous on the closed half-disc of radius $`r \le R` vanishes on its flat segment.
+* {forward}`TauCeti.exists_contDiffOn_ball_eqOn_of_contDiffOn_closure_euclideanHalfDisc`: a function
+  $`C^n` on the closed half-disc agrees near the origin with a function $`C^n` on a ball (Seeley).
 -/
 
 public section
@@ -47,7 +56,8 @@ local notation "E₂" => EuclideanSpace ℝ (Fin 2)
 
 /-! ### The domain -/
 
-/-- The open half-disc of radius `R` in `ℝ²` with normal coordinate `x 1`. -/
+/-- The open half-disc of radius {lean}`R` in $`\mathbb{R}^2` with normal coordinate
+{lean}`fun x : EuclideanSpace ℝ (Fin 2) => x 1`. -/
 def euclideanHalfDisc (R : ℝ) : Opens E₂ :=
   ⟨ball 0 R ∩ {x | 0 < x 1},
     isOpen_ball.inter (isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2)).continuous)⟩
@@ -98,12 +108,15 @@ theorem convex_euclideanHalfDisc (R : ℝ) : Convex ℝ (euclideanHalfDisc R : S
 
 /-! ### The chart to the product half-disc -/
 
-/-- The affine isometry from `WithLp 2 (ℝ × ℝ)` to `ℝ²` through the complex plane: the inverse of
-`TauCeti.halfDiscChart 0` followed by the coordinates `z ↦ (re z, im z)`. -/
+/-- The affine isometry from {lean}`WithLp 2 (ℝ × ℝ)` to $`\mathbb{R}^2` through the complex plane:
+the inverse of {lean}`TauCeti.halfDiscChart 0` followed by the coordinates
+$`z \mapsto (re z, im z)`. -/
 def euclideanHalfDiscChart : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] E₂ :=
   (halfDiscChart (0 : ℂ)).symm.trans Complex.orthonormalBasisOneI.repr.toAffineIsometryEquiv
 
-/-- The chart sends the normal coordinate `x.fst` of `halfDisc` to the coordinate `x 1`. -/
+/-- The chart sends the normal coordinate {lean}`x.fst` of {name}`halfDisc` to the coordinate
+{lean}`fun x : EuclideanSpace ℝ (Fin 2) => x 1`.
+-/
 @[simp]
 theorem euclideanHalfDiscChart_apply_one (x : WithLp 2 (ℝ × ℝ)) :
     euclideanHalfDiscChart x 1 = x.fst := by
@@ -111,7 +124,8 @@ theorem euclideanHalfDiscChart_apply_one (x : WithLp 2 (ℝ × ℝ)) :
     LinearIsometryEquiv.coe_toAffineIsometryEquiv]
   simp [Complex.orthonormalBasisOneI_repr_apply]
 
-/-- The chart sends the tangential coordinate `x.snd` of `halfDisc` to the coordinate `x 0`. -/
+/-- The chart sends the tangential coordinate {lean}`x.snd` of {name}`halfDisc` to the coordinate
+{lean}`fun x : EuclideanSpace ℝ (Fin 2) => x 0`. -/
 @[simp]
 theorem euclideanHalfDiscChart_apply_zero (x : WithLp 2 (ℝ × ℝ)) :
     euclideanHalfDiscChart x 0 = x.snd := by
@@ -142,10 +156,10 @@ theorem halfDisc_eq_preimage_euclideanHalfDisc (r : ℝ) :
 
 /-! ### Vanishing on the flat segment -/
 
-/-- **A `W^{1,p}_0` function vanishes on the flat segment.** For `p < ∞`, if `w ∈ W^{1,p}_0` of
-the Euclidean
-half-disc of radius `R` agrees almost everywhere on the smaller half-disc of radius `r ≤ R` with a
-function `f` continuous on its closure, then `f` vanishes on the flat segment of radius `r`. -/
+/-- *A $`W^{1,p}_0` function vanishes on the flat segment.* For $`p < \infty`, if $`w \in W^{1,p}_0`
+of the Euclidean half-disc of radius {lean}`R` agrees almost everywhere on the smaller half-disc of
+radius $`r \le R` with a function {lean}`f` continuous on its closure, then {lean}`f` vanishes on
+the flat segment of radius {lean}`r`. -/
 theorem W1p.eq_zero_on_flat_of_mem_w1p0Submodule_of_continuousOn {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ⊤) {R r : ℝ} (hr : 0 < r)
     (hrR : r ≤ R) {w : W1p volume (euclideanHalfDisc R) p}
@@ -187,8 +201,8 @@ theorem W1p.eq_zero_on_flat_of_mem_w1p0Submodule_of_continuousOn {p : ℝ≥0∞
 
 /-! ### Extension across the flat side -/
 
-/-- **Seeley extension across the flat side.** A function `Cⁿ` on the closed Euclidean half-disc
-of radius `r > 0` agrees, on the closed upper half of some smaller ball, with a function `Cⁿ` on
+/-- *Seeley extension across the flat side.* A function $`C^n` on the closed Euclidean half-disc
+of radius $`r > 0` agrees, on the closed upper half of some smaller ball, with a function $`C^n` on
 that ball. -/
 theorem exists_contDiffOn_ball_eqOn_of_contDiffOn_closure_euclideanHalfDisc {n : ℕ∞} {r : ℝ}
     (hr : 0 < r) {f : E₂ → ℝ} (hf : ContDiffOn ℝ n f (closure (euclideanHalfDisc r : Set E₂))) :

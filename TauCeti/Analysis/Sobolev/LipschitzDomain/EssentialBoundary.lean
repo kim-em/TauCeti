@@ -8,33 +8,36 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.MeasureTheory.Covering.EssentialBoundary.Basic
 import TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential boundary of a Lipschitz domain
 
-Against every additive Haar measure, the essential boundary of a Lipschitz domain `Ω`, the set of
-points at which `Ω` has neither density zero nor density one, is its topological frontier
-(`Set.IsLipschitzDomain.essentialBoundary_eq_frontier`).
+Against every additive Haar measure, the essential boundary of a Lipschitz domain $`\Omega`, the set
+of points at which $`\Omega` has neither density zero nor density one, is its topological frontier
+({forward}`Set.IsLipschitzDomain.essentialBoundary_eq_frontier`).
 
 At a frontier point a chart places, in every small ball, a ball of a fixed proportion of the radius
-inside `Ω` (`Set.IsLipschitzChart.exists_ball_subset_inter_ball`), so `Ω` does not have density
-zero there. The same holds for the exterior `(closure Ω)ᶜ`, again a Lipschitz domain with the same
-frontier and contained in `Ωᶜ`, so `Ω` does not have density one there either. No compactness of
-the frontier is needed, unlike the uniform density bounds of
-`TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity`.
+inside $`\Omega` ({name}`Set.IsLipschitzChart.exists_ball_subset_inter_ball`), so $`\Omega` does not
+have density zero there. The same holds for the exterior $`(\overline{\Omega})^c`, again a
+Lipschitz domain with the same frontier and contained in $`\Omega^c`, so $`\Omega` does not have
+density one there either. No compactness of the frontier is needed, unlike the uniform density
+bounds of {module}`TauCeti.Analysis.Sobolev.LipschitzDomain.MeasureDensity`.
 
 ## Main results
 
-* `Set.IsLipschitzDomain.frontier_subset_essentialBoundary`: the frontier of a Lipschitz domain
-  lies in its essential boundary.
-* `Set.IsLipschitzDomain.essentialBoundary_eq_frontier`: the essential boundary of a Lipschitz
-  domain is its frontier.
+* {forward}`Set.IsLipschitzDomain.frontier_subset_essentialBoundary`: the frontier of a Lipschitz
+  domain lies in its essential boundary.
+* {forward}`Set.IsLipschitzDomain.essentialBoundary_eq_frontier`: the essential boundary of a
+  Lipschitz domain is its frontier.
 
 ## References
 
-* F. Maggi, *Sets of Finite Perimeter and Geometric Variational Problems*, Cambridge University
+* F. Maggi, _Sets of Finite Perimeter and Geometric Variational Problems_, Cambridge University
   Press, 2012, Theorem 16.2.
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised
   edition, §5.8 and §5.11.
 -/
 
@@ -48,9 +51,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {μ : Measure F} [μ.IsAddHaarMeasure] {Ω : Set F} {x : F}
 
-/-- A Lipschitz domain does not have density zero at a point of its frontier: a chart centred at
-the point places, inside every small ball `ball x ρ`, a ball of radius `ρ / (2 (1 + K))` lying in
-`Ω`, where `K` is the Lipschitz constant of the chart. -/
+/-- A Lipschitz domain does not have density zero at a point of its frontier: a chart centred at the
+point places, inside every small ball $`\operatorname{ball}(x, \rho)`, a ball of radius
+$`\rho / (2 (1 + K))` lying in {lean}`Ω`, where $`K` is the Lipschitz constant of the chart. -/
 private theorem not_hasDensityAt_zero_of_mem_frontier (hΩ : Ω.IsLipschitzDomain E)
     (hx : x ∈ frontier Ω) : ¬HasDensityAt μ Ω x 0 := by
   obtain ⟨K, hK⟩ := isLipschitzDomain_iff_forall_exists_isLipschitzDomainAtWith.1 hΩ x hx
@@ -65,7 +68,7 @@ private theorem not_hasDensityAt_zero_of_mem_frontier (hΩ : Ω.IsLipschitzDomai
     (by positivity) (by rw [hex]; exact (ball_subset_ball (by linarith)).trans hεC)
   exact ⟨y, by convert hy using 3 <;> field_simp⟩
 
-/-- **The frontier of a Lipschitz domain lies in its essential boundary.** Against an additive Haar
+/-- *The frontier of a Lipschitz domain lies in its essential boundary.* Against an additive Haar
 measure, a Lipschitz domain has neither density zero nor density one at a point of its frontier. -/
 theorem frontier_subset_essentialBoundary (hΩ : Ω.IsLipschitzDomain E) :
     frontier Ω ⊆ essentialBoundary μ Ω := by
@@ -79,7 +82,7 @@ theorem frontier_subset_essentialBoundary (hΩ : Ω.IsLipschitzDomain E) :
     (mem_essentialExterior.1 (essentialExterior_anti (compl_subset_compl.2 subset_closure) h1))
   rwa [frontier_compl, hΩ.frontier_closure]
 
-/-- **The essential boundary of a Lipschitz domain is its frontier.** Against an additive Haar
+/-- *The essential boundary of a Lipschitz domain is its frontier.* Against an additive Haar
 measure, the points at which a Lipschitz domain has neither density zero nor density one are
 exactly its frontier points. -/
 theorem essentialBoundary_eq_frontier (hΩ : Ω.IsLipschitzDomain E) :

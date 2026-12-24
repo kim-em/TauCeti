@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior cones at the boundary of a Lipschitz domain
 
-Let `Ω` be a subset of a real inner product space `E` with a Lipschitz boundary chart centred at a
-frontier point `ξ`: in the coordinates of an affine isometry `E ≃ WithLp 2 (ℝ × G)` sending `ξ` to
-the origin, `Ω` is the region above the graph of a `K`-Lipschitz function inside a cylinder. Every
-point below the downward cone `{(s, y) | s ≤ -K ‖y‖}` lies outside `Ω` near the origin. So `Ω`
-satisfies the **exterior cone condition** at `ξ`: a truncated closed cone with vertex `ξ`, axis
-the downward normal of the chart and half-aperture `arccos c` for some `c < 1` depending only on
-`K`, misses `Ω`. This is the geometric input for the regularity of the boundary points of a
-Lipschitz domain in the Dirichlet problem for harmonic functions.
+Let $`\Omega` be a subset of a real inner product space $`E` with a Lipschitz boundary chart centred
+at a frontier point $`\xi`: in the coordinates of an affine isometry
+{forward_lean}`E ≃ WithLp 2 (ℝ × G)` sending $`\xi` to the origin, $`\Omega` is the region above the
+graph of a $`K`-Lipschitz function inside a cylinder. Every point below the downward cone
+$`\{(s, y) \mid s \le -K \|y\|\}` lies outside $`\Omega` near the origin. So $`\Omega` satisfies the
+*exterior cone condition* at $`\xi`: a truncated closed cone with vertex $`\xi`, axis the downward
+normal of the chart and half-aperture $`\operatorname{arccos}(c)` for some $`c < 1` depending only
+on $`K`, misses $`\Omega`. This is the geometric input for the regularity of the boundary points of
+a Lipschitz domain in the Dirichlet problem for harmonic functions.
 
 ## Main declarations
 
-* `Set.IsLipschitzChart.exists_inner_sub_lt_mul_norm_sub`: a Lipschitz chart centred at a
+* {forward}`Set.IsLipschitzChart.exists_inner_sub_lt_mul_norm_sub`: a Lipschitz chart centred at a
   frontier point gives an exterior cone there.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 2.8 (the exterior cone condition).
 -/
 
@@ -41,10 +45,11 @@ open scoped RealInnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] {Ω : Set E} {ξ : E}
 
-/-- **A Lipschitz chart gives an exterior cone.** If `Ω` has a Lipschitz boundary chart centred at
-the frontier point `ξ`, then a truncated closed cone with vertex `ξ`, pointing below the graph,
-misses `Ω`: there are a unit vector `v`, a number `c < 1` and a radius `ρ > 0` with
-`⟪v, x - ξ⟫ < c ‖x - ξ‖` for every `x ∈ Ω` with `‖x - ξ‖ < ρ`. -/
+/-- *A Lipschitz chart gives an exterior cone.* If {lean}`Ω` has a Lipschitz boundary chart centred
+at the frontier point {lean}`ξ`, then a truncated closed cone with vertex {lean}`ξ`, pointing below
+the graph, misses {lean}`Ω`: there are a unit vector $`v`, a number $`c < 1` and a radius
+$`\rho > 0` with $`\langle v, x - \xi \rangle < c \|x - \xi\|` for every $`x \in \Omega` with
+$`\|x - \xi\| < \rho`. -/
 theorem exists_inner_sub_lt_mul_norm_sub
     {e : E ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × G)} {γ : G → ℝ} {K : NNReal} {h r : ℝ}
     (hc : Ω.IsLipschitzChart e γ K h r) (hξ : ξ ∈ frontier Ω) (heξ : e ξ = 0) :

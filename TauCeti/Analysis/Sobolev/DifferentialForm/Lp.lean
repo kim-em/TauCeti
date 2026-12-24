@@ -8,14 +8,18 @@ module
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.InnerProductSpace.Covector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue spaces of differential forms
 
-On an open subset of Euclidean space, `TauCeti.LpForm` measures the size of a differential form
-using the pointwise Gram norm. The space inherits completeness for `1 ≤ p` from `MeasureTheory.Lp`
-and its Hilbert structure at `p = 2` from `MeasureTheory.L2.innerProductSpace`. The `L²` pairing
-integrates the Gram pairing of the underlying continuous alternating maps over the domain.
+On an open subset of Euclidean space, {forward}`TauCeti.LpForm` measures the size of a differential
+form using the pointwise Gram norm. The space inherits completeness for $`1 \le p` from
+{name}`MeasureTheory.Lp` and its Hilbert structure at $`p = 2` from
+{name}`MeasureTheory.L2.innerProductSpace`. The $`L^2` pairing integrates the Gram pairing of the
+underlying continuous alternating maps over the domain.
 -/
 
 public section
@@ -29,13 +33,13 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- Differential `k`-forms of class `Lᵖ` on `Ω`, modulo a.e. equality for restricted Lebesgue
-measure and equipped with the pointwise Gram norm on their coefficients. -/
+/-- Differential {lean}`k`-forms of class $`L^p` on {lean}`Ω`, modulo a.e. equality for restricted
+Lebesgue measure and equipped with the pointwise Gram norm on their coefficients. -/
 abbrev LpForm (Ω : Opens (EuclideanSpace ℝ (Fin n))) (p : ℝ≥0∞) (k : ℕ) :=
   Lp (Covector (EuclideanSpace ℝ (Fin n)) k) p
     (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin n))))
 
-/-- The `L²` pairing of two forms is the integral over the domain of the pointwise Gram pairing
+/-- The $`L^2` pairing of two forms is the integral over the domain of the pointwise Gram pairing
 of their underlying continuous alternating maps. -/
 theorem LpForm.inner_eq_integral_alternatingFormInner {Ω : Opens (EuclideanSpace ℝ (Fin n))}
     {k : ℕ} (u v : LpForm Ω 2 k) :

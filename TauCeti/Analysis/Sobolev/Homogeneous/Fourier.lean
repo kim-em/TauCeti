@@ -12,32 +12,44 @@ public import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.NormRpow
 import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier characterization of the complex homogeneous Sobolev space
 
 On a nontrivial Euclidean space the weighted Fourier transform
-`f ↦ (ξ ↦ 2π ‖ξ‖ • 𝓕 f ξ)` identifies the completion in the gradient norm with all of
-`L²`. The key to surjectivity is that the weight vanishes only on a null set. Orthogonality
-to the weighted transforms of Schwartz functions therefore forces an `L²` function to vanish.
+$`f \mapsto (\xi \mapsto 2\pi \|\xi\| \cdot \mathcal{F} f \xi)` identifies the completion in the
+gradient norm with all of $`L^2`. The key to surjectivity is that the weight vanishes only on a null
+set. Orthogonality to the weighted transforms of Schwartz functions therefore forces an $`L^2`
+function to vanish.
 
 In dimension greater than two the reciprocal weight is locally square integrable. This
 allows us to recover a locally integrable Fourier representative and identify it with the
 distributional transform of the critical Sobolev embedding. The Fourier coordinates also
-let one transport unitary multipliers on `L²` to the energy space.
+let one transport unitary multipliers on $`L^2` to the energy space.
 
 ## Main results
 
-In the namespace `TauCeti.HomogeneousH1`:
+In the namespace {name}`TauCeti.HomogeneousH1`:
 
-* `sqrtNegLaplacianFourierEquiv` is the weighted Fourier isometry. It agrees with the
-  classical transform with weight `2π ‖ξ‖` on the dense image of `ofSchwartzMapL`.
-* `fourier_sobolevEmbeddingL_apply` and `norm_sq_eq_integral_fourierRep` identify the transform
-  and express the squared gradient norm as a Fourier integral.
-* `mem_range_sobolevEmbeddingL_iff_exists_fourier` characterizes membership by this transform.
-* `invSqrtNegLaplacian` implements `D⁻¹ : L² ≃ \dot H^1` for `D = √(-Δ)`. Its relation to the Riesz
-  derivative yields `exists_sobolevEmbeddingL_ae_eq_iff_memSobolev`, the identity
-  `\dot H^1 ∩ L² = H¹`, with equality of homogeneous norms (`eNorm_eq_eHomogeneousSobolevNorm`).
+* {forward (full := TauCeti.HomogeneousH1.sqrtNegLaplacianFourierEquiv)}`sqrtNegLaplacianFourierEquiv`
+  is the weighted Fourier isometry. It agrees with the classical transform with weight
+  $`2\pi \|\xi\|` on the dense image of
+  {forward (full := TauCeti.HomogeneousH1.ofSchwartzMapL)}`ofSchwartzMapL`.
+* {forward (full := TauCeti.HomogeneousH1.fourier_sobolevEmbeddingL_apply)}`fourier_sobolevEmbeddingL_apply`
+  and
+  {forward (full := TauCeti.HomogeneousH1.norm_sq_eq_integral_fourierRep)}`norm_sq_eq_integral_fourierRep`
+  identify the transform and express the squared gradient norm as a Fourier integral.
+* {forward (full := TauCeti.HomogeneousH1.mem_range_sobolevEmbeddingL_iff_exists_fourier)}`mem_range_sobolevEmbeddingL_iff_exists_fourier`
+  characterizes membership by this transform.
+* {forward (full := TauCeti.HomogeneousH1.invSqrtNegLaplacian)}`invSqrtNegLaplacian` implements
+  $`D^{-1} : L^2 \simeq \dot H^1` for $`D = \sqrt{-\Delta}`. Its relation to the Riesz derivative
+  yields
+  {forward (full := TauCeti.HomogeneousH1.exists_sobolevEmbeddingL_ae_eq_iff_memSobolev)}`exists_sobolevEmbeddingL_ae_eq_iff_memSobolev`,
+  the identity $`\dot H^1 \cap L^2 = H^1`, with equality of homogeneous norms
+  ({forward (full := TauCeti.HomogeneousH1.eNorm_eq_eHomogeneousSobolevNorm)}`eNorm_eq_eHomogeneousSobolevNorm`).
 -/
 
 public section
@@ -52,7 +64,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace TauCeti.HomogeneousH1
 
-/-- Plancherel identifies the gradient norm on complex test functions with the `L²` norm
+/-- Plancherel identifies the gradient norm on complex test functions with the $`L^2` norm
 of their weighted Fourier transform. -/
 theorem norm_sqrtNegLaplacianFourierToLp_toSchwartzMapCLM (φ : 𝓓((⊤ : Opens E), ℂ)) :
     ‖SchwartzMap.sqrtNegLaplacianFourierToLp (TestFunction.toSchwartzMapCLM ℂ φ)‖ =
@@ -83,8 +95,8 @@ theorem norm_sqrtNegLaplacianFourierToLp_toSchwartzMapCLM (φ : 𝓓((⊤ : Open
 variable [Nontrivial E]
 
 variable (E) in
-/-- The isometric identification of the homogeneous energy space with `L²` by the
-weighted Fourier transform `f ↦ 2π ‖·‖ • 𝓕 f`. -/
+/-- The isometric identification of the homogeneous energy space with $`L^2` by the
+weighted Fourier transform $`f \mapsto 2\pi \|\cdot\| \cdot \mathcal{F} f`. -/
 def sqrtNegLaplacianFourierEquiv :
     HomogeneousH1 E ≃ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure E) :=
   (LinearEquiv.refl ℂ 𝓓((⊤ : Opens E), ℂ)).extendOfIsometry (ofTestFunctionₗ E)
@@ -127,7 +139,7 @@ theorem denseRange_ofSchwartzMapL :
 
 variable {q : ℝ≥0∞}
 
-/-- The critical Sobolev embedding takes a Schwartz function to its usual `L^q` class. -/
+/-- The critical Sobolev embedding takes a Schwartz function to its usual $`L^q` class. -/
 @[simp]
 theorem sobolevEmbeddingL_ofSchwartzMapL (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (φ : 𝓢(E, ℂ)) :
@@ -148,7 +160,7 @@ theorem sobolevEmbeddingL_ofSchwartzMapL (hq : q ≠ ∞)
       (zero_lt_one.trans_le (one_le_of_inv_add_eq_inv hexp)).ne' volume).symm
 
 /-- A representative of the Fourier transform of an energy-space element, obtained by
-dividing its weighted transform by `2π ‖ξ‖`. Its value at zero is immaterial. -/
+dividing its weighted transform by $`2\pi \|\xi\|`. Its value at zero is immaterial. -/
 def fourierRep (f : HomogeneousH1 E) (ξ : E) : ℂ :=
   (sqrtNegLaplacianSymbol ξ)⁻¹ • sqrtNegLaplacianFourierEquiv E f ξ
 
@@ -243,8 +255,8 @@ theorem continuous_integral_smul_fourierRep (hd : 2 < finrank ℝ E) (ψ : 𝓢(
   exact integral_congr_ae (hg f)
 
 /-- The distributional Fourier transform of the Sobolev realization is represented by
-`fourierRep f`. In particular the Fourier formula for the norm uses the actual transform
-of the `L^q` function. -/
+{lean}`fourierRep f`. In particular the Fourier formula for the norm uses the actual transform
+of the $`L^q` function. -/
 theorem fourier_sobolevEmbeddingL_apply (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (f : HomogeneousH1 E) (ψ : 𝓢(E, ℂ)) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -264,9 +276,9 @@ theorem fourier_sobolevEmbeddingL_apply (hq : q ≠ ∞)
   exact integral_congr_ae ((fourierRep_ofSchwartzMapL φ).symm.mono fun ξ hξ ↦ congrArg (ψ ξ • ·) hξ)
 
 omit [Nontrivial E] in
-/-- **Fourier characterization of the homogeneous energy space.** An `L^q` function at the
+/-- *Fourier characterization of the homogeneous energy space.* An $`L^q` function at the
 critical exponent lies in the Sobolev image exactly when its distributional Fourier transform
-is represented by a locally integrable function whose product with `2π ‖ξ‖` is in `L²`. -/
+is represented by a locally integrable function whose product with $`2\pi \|\xi\|` is in $`L^2`. -/
 theorem mem_range_sobolevEmbeddingL_iff_exists_fourier (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (F : Lp ℂ q (volume : Measure E)) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -293,8 +305,8 @@ theorem mem_range_sobolevEmbeddingL_iff_exists_fourier (hq : q ≠ ∞)
     rw [fourierEquiv_apply, fourierEquiv_apply, hg, fourier_sobolevEmbeddingL_apply hq hexp]
     exact integral_congr_ae (hf.mono fun ξ hξ ↦ congrArg (ψ ξ • ·) hξ)
 
-/-- The Sobolev realization of `f` equals the `L²` function `F` almost everywhere if and only if
-`fourierRep f` equals the Plancherel transform `𝓕 F` almost everywhere. -/
+/-- The Sobolev realization of {lean}`f` equals the $`L^2` function {lean}`F` almost everywhere if
+and only if {lean}`fourierRep f` equals the Plancherel transform {lean}`𝓕 F` almost everywhere. -/
 theorem sobolevEmbeddingL_ae_eq_iff_fourierRep (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (f : HomogeneousH1 E)
     (F : Lp ℂ 2 (volume : Measure E)) :
@@ -315,8 +327,8 @@ theorem sobolevEmbeddingL_ae_eq_iff_fourierRep (hq : q ≠ ∞)
     rw [fourier_sobolevEmbeddingL_apply hq hexp, Lp.toTemperedDistribution_apply]
     exact integral_congr_ae (h.mono fun ξ hξ ↦ congrArg (ψ ξ • ·) hξ)
 
-/-- The inverse square root of the negative Laplacian as an isometry from `L²` onto the
-homogeneous energy space. In Fourier variables it divides by `2π ‖ξ‖`. -/
+/-- The inverse square root of the negative Laplacian as an isometry from $`L^2` onto the
+homogeneous energy space. In Fourier variables it divides by $`2\pi \|\xi\|`. -/
 def invSqrtNegLaplacian : Lp ℂ 2 (volume : Measure E) ≃ₗᵢ[ℂ] HomogeneousH1 E :=
   (Lp.fourierTransformₗᵢ E ℂ).trans (sqrtNegLaplacianFourierEquiv E).symm
 
@@ -330,7 +342,7 @@ theorem fourier_invSqrtNegLaplacian_symm (f : HomogeneousH1 E) :
     𝓕 (invSqrtNegLaplacian.symm f) = sqrtNegLaplacianFourierEquiv E f := by
   rw [← sqrtNegLaplacianFourierEquiv_invSqrtNegLaplacian, LinearIsometryEquiv.apply_symm_apply]
 
-/-- On `L²` data the inverse isometry realizes the inverse of the order-one Riesz derivative
+/-- On $`L^2` data the inverse isometry realizes the inverse of the order-one Riesz derivative
 with its full Sobolev domain. -/
 theorem sobolevEmbeddingL_invSqrtNegLaplacian_ae_eq_iff (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (g F : Lp ℂ 2 (volume : Measure E)) :
@@ -340,7 +352,7 @@ theorem sobolevEmbeddingL_invSqrtNegLaplacian_ae_eq_iff (hq : q ≠ ∞)
   simp only [Real.rpow_one, sqrtNegLaplacianSymbol_apply]
 
 omit [Nontrivial E] in
-/-- **`\dot H^1 ∩ L² = H¹`** at the critical Sobolev exponent. -/
+/-- *$`\dot H^1 \cap L^2 = H^1`* at the critical Sobolev exponent. -/
 theorem exists_sobolevEmbeddingL_ae_eq_iff_memSobolev (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (F : Lp ℂ 2 (volume : Measure E)) :
     (∃ f, sobolevEmbeddingL hexp f =ᵐ[volume] F) ↔
@@ -351,9 +363,9 @@ theorem exists_sobolevEmbeddingL_ae_eq_iff_memSobolev (hq : q ≠ ∞)
   exact exists_congr fun g ↦ sobolevEmbeddingL_invSqrtNegLaplacian_ae_eq_iff hq hexp g F
 
 omit [Nontrivial E] in
-/-- On the intersection with `L²` the energy norm equals the order-one homogeneous Sobolev
+/-- On the intersection with $`L^2` the energy norm equals the order-one homogeneous Sobolev
 seminorm. Squaring gives the kinetic energy integral by
-`MeasureTheory.Lp.eHomogeneousSobolevNorm_sq_eq_lintegral`. -/
+{name}`MeasureTheory.Lp.eHomogeneousSobolevNorm_sq_eq_lintegral`. -/
 theorem eNorm_eq_eHomogeneousSobolevNorm (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) {f : HomogeneousH1 E}
     {F : Lp ℂ 2 (volume : Measure E)} (h : sobolevEmbeddingL hexp f =ᵐ[volume] F) :

@@ -14,74 +14,80 @@ import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Analysis.InnerProductSpace.HyperplaneReflection
 import TauCeti.Analysis.Normed.Affine.Isometry.Basic
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Flattening a `Cᵏ` boundary graph by a change of variables
+# Flattening a $`C^k` boundary graph by a change of variables
 
-Near a boundary point of class `Cᵏ`, a domain is the region above the graph of a `Cᵏ` function
-`γ` in rigid coordinates. The shear `(t, y) ↦ (t - γ(y), y)` (`TauCeti.graphFlattening`) carries
-that region to a half-space. This file shows that the shear and its inverse, conjugated back by
-the rigid coordinates, are changes of variables of order `k` in the sense of
-`TauCeti.Wkp.IsChangeOfVariables`, on a neighbourhood of the boundary point, with Jacobian
-determinant one. For `1 ≤ p < ∞`, precomposition with them is therefore bounded between the
-Sobolev spaces `W^{k,p}` of the curved boundary portion and of the flat one
-(`TauCeti.Wkp.IsChangeOfVariables.compL`).
+Near a boundary point of class $`C^k`, a domain is the region above the graph of a $`C^k` function
+$`\gamma` in rigid coordinates. The shear $`(t, y) \mapsto (t - \gamma(y), y)`
+({name}`TauCeti.graphFlattening`) carries that region to a half-space. This file shows that the
+shear and its inverse, conjugated back by the rigid coordinates, are changes of variables of order
+$`k` in the sense of {name}`TauCeti.Wkp.IsChangeOfVariables`, on a neighbourhood of the boundary
+point, with Jacobian determinant one. For $`1 \le p < \infty`, precomposition with them is therefore
+bounded between the Sobolev spaces $`W^{k,p}` of the curved boundary portion and of the flat one
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables")}`TauCeti.Wkp.IsChangeOfVariables.compL`).
 
-A boundary of class `C^{1,1}`, as in Gilbarg–Trudinger's `W^{2,p}` theory, has height functions
+A boundary of class $`C^{1,1}`, as in Gilbarg–Trudinger's $`W^{2,p}` theory, has height functions
 whose derivative is only Lipschitz. Their flattening charts are changes of variables of order one
-whose derivatives are Lipschitz, which is what precomposition on `W^{2,p}` needs
-(`TauCeti.Wkp.compOfLipschitzFDerivL`).
+whose derivatives are Lipschitz, which is what precomposition on $`W^{2,p}` needs
+({name}`TauCeti.Wkp.compOfLipschitzFDerivL`).
 
-This is how boundary regularity is transferred from a half-space to a domain with a `Cᵏ`
-boundary: a statement proved near a flat boundary, such as `H²` regularity of weak solutions
+This is how boundary regularity is transferred from a half-space to a domain with a $`C^k`
+boundary: a statement proved near a flat boundary, such as $`H^2` regularity of weak solutions
 vanishing on the boundary hyperplane, is pulled back along the flattening chart, applied there,
 and pushed forward again. The neighbourhood on the flat side is a product cylinder, hence convex.
 
-The domain is described by local graphs as in `TauCeti.isLipschitzDomainWith_of_contDiffAt`,
-following Evans's definition of a `Cᵏ` boundary, with a height function of class `Cᵏ` on the
-whole tangential space. Its derivatives of orders `1` through `k` are bounded on a closed ball by
+The domain is described by local graphs as in
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.ContDiff")}`TauCeti.isLipschitzDomainWith_of_contDiffAt`,
+following Evans's definition of a $`C^k` boundary, with a height function of class $`C^k` on the
+whole tangential space. Its derivatives of orders $`1` through $`k` are bounded on a closed ball by
 compactness, which bounds those of the shear.
 
 ## Main declarations
 
-* `TauCeti.Wkp.isChangeOfVariables_graphFlattening` and
-  `TauCeti.Wkp.isChangeOfVariables_graphFlattening_symm`: graph flattening by a `Cᵏ` height and
-  its inverse are changes of variables of order `k`, with Jacobian determinant one.
-* `TauCeti.Wkp.isChangeOfVariables_shearAlong`: the shear `y ↦ y + γ y ν` by a `C²` function `γ`
-  invariant along a vector `ν` with `‖ν‖ ≤ 1`, whose first two derivatives are bounded by `G`, is
-  a change of variables of order two with constant `1 + G` and Jacobian lower bound one;
-  `TauCeti.Wkp.isChangeOfVariables_one_shearAlong` is the same at order one, for a `C¹` function
-  whose derivative is bounded by `G`.
-* `TauCeti.exists_isChangeOfVariables_of_contDiff`: a `Cᵏ` boundary graph gives a flattening
-  change of variables of order `k` between a convex neighbourhood on the flat side and a
+* {forward}`TauCeti.Wkp.isChangeOfVariables_graphFlattening` and
+  {forward}`TauCeti.Wkp.isChangeOfVariables_graphFlattening_symm`: graph flattening by a $`C^k`
+  height and its inverse are changes of variables of order $`k`, with Jacobian determinant one.
+* {forward}`TauCeti.Wkp.isChangeOfVariables_shearAlong`: the shear $`y \mapsto y + \gamma y \nu` by
+  a $`C^2` function $`\gamma` invariant along a vector $`\nu` with $`\|\nu\| \le 1`, whose first two
+  derivatives are bounded by $`G`, is a change of variables of order two with constant $`1 + G` and
+  Jacobian lower bound one; {forward}`TauCeti.Wkp.isChangeOfVariables_one_shearAlong` is the same at
+  order one, for a $`C^1` function whose derivative is bounded by $`G`.
+* {forward}`TauCeti.exists_isChangeOfVariables_of_contDiff`: a $`C^k` boundary graph gives a
+  flattening change of variables of order $`k` between a convex neighbourhood on the flat side and a
   neighbourhood of the boundary point, mapping the half-space part onto the domain.
-* `TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_contDiff`: for a domain in `ℝ × E` itself,
-  the flattening chart `e⁻¹ ∘ G⁻¹` maps the normal half-space `{0 < x.fst}`, in standard position,
-  onto the domain near the boundary point, which is the form the half-space estimates are stated
-  in.
-* `TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv`: for a `C^{1,1}`
-  boundary graph, whose height has a locally Lipschitz derivative, the same chart is a change of
-  variables of order one whose derivative and that of its inverse are Lipschitz.
-* `TauCeti.exists_isChangeOfVariables_halfSpace_of_contDiff_graph`: the flattening chart fixes the
-  boundary point, which lies in the closure of the flat half-space, and maps the part of a
+* {forward}`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_contDiff`: for a domain in
+  $`\mathbb{R} \times E` itself, the flattening chart $`e^{-1} \circ G^{-1}` maps the normal
+  half-space $`\{x \mid 0 < \operatorname{fst}(x)\}`, in standard position, onto the domain near the
+  boundary point, which is the form the half-space estimates are stated in.
+* {forward}`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv`: for a
+  $`C^{1,1}` boundary graph, whose height has a locally Lipschitz derivative, the same chart is a
+  change of variables of order one whose derivative and that of its inverse are Lipschitz.
+* {forward}`TauCeti.exists_isChangeOfVariables_halfSpace_of_contDiff_graph`: the flattening chart
+  fixes the boundary point, which lies in the closure of the flat half-space, and maps the part of a
   neighbourhood in that half-space onto the domain near the boundary point.
-* `TauCeti.locallyLipschitz_fderiv_graphFlattening_conj`: for a `C^{1,1}` height, the inverse of
-  that chart has a locally Lipschitz derivative.
-* `TauCeti.mapsTo_closure_of_image_eq` and `TauCeti.mapsTo_setOf_le_inner_of_image_eq`: a
-  flattening chart maps the closed half-space part of its domain into the closure of the domain,
-  and its inverse maps the closure of the domain back into the closed half-space.
-* `TauCeti.exists_isChangeOfVariables_inf_of_image_eq`: on an open piece `B` of the chart domain,
-  a flattening chart restricts to changes of variables from `B` onto `V = U ∩ Ψ⁻¹ B` and from the
-  flat part `H ∩ B` onto `Ω ∩ V`, with inverse `Ψ` back onto `H ∩ B`; the inverse laws hold on
-  `B` and `V`, and `Φ '' (H ∩ B) = Ω ∩ V`.
+* {forward}`TauCeti.locallyLipschitz_fderiv_graphFlattening_conj`: for a $`C^{1,1}` height, the
+  inverse of that chart has a locally Lipschitz derivative.
+* {forward}`TauCeti.mapsTo_closure_of_image_eq` and
+  {forward}`TauCeti.mapsTo_setOf_le_inner_of_image_eq`: a flattening chart maps the closed
+  half-space part of its domain into the closure of the domain, and its inverse maps the closure of
+  the domain back into the closed half-space.
+* {forward}`TauCeti.exists_isChangeOfVariables_inf_of_image_eq`: on an open piece $`B` of the chart
+  domain, a flattening chart restricts to changes of variables from $`B` onto
+  $`V = U \cap \Psi^{-1} B` and from the flat part $`H \cap B` onto $`\Omega \cap V`, with inverse
+  $`\Psi` back onto $`H \cap B`; the inverse laws hold on $`B` and $`V`, and
+  $`\Phi '' (H \cap B) = \Omega \cap V`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix C.1 (`Cᵏ` boundaries) and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix C.1 ($`C^k` boundaries) and
   §6.3.2 (boundary regularity by flattening the boundary).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  §6.2 (boundary straightening maps), and Theorems 9.13 and 9.15 (`C^{1,1}` boundaries in the
-  `W^{2,p}` theory).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  §6.2 (boundary straightening maps), and Theorems 9.13 and 9.15 ($`C^{1,1}` boundaries in the
+  $`W^{2,p}` theory).
 -/
 
 public section
@@ -98,9 +104,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace Wkp
 
-/-- Graph flattening by a `Cᵏ` height `γ`, `k ≥ 1`, is a change of variables of order `k` on any
-open set `U` on which the derivatives of `γ` of orders `1` through `k` are bounded by `M`, with
-constants `1 + M` and `1`: its Jacobian determinant is one. -/
+/-- Graph flattening by a $`C^k` height {lean}`γ`, $`k \ge 1`, is a change of variables of order
+{lean}`k` on any open set {lean}`U` on which the derivatives of {lean}`γ` of orders $`1` through
+{lean}`k` are bounded by {lean}`M`, with constants $`1 + M` and $`1`: its Jacobian determinant is
+one. -/
 theorem isChangeOfVariables_graphFlattening {k : ℕ} (hk : 1 ≤ k) {γ : E → ℝ}
     (hγ : ContDiff ℝ k γ) {U V : Opens (WithLp 2 (ℝ × E))}
     (hUV : MapsTo (graphFlattening γ hγ.continuous) U V) {M : ℝ}
@@ -126,9 +133,9 @@ theorem isChangeOfVariables_graphFlattening {k : ℕ} (hk : 1 ≤ k) {γ : E →
       le_abs_det := fun x _ ↦ by
         rw [ContinuousLinearMap.det, det_fderiv_graphFlattening hγ.continuous (hγd _), abs_one] }
 
-/-- Inverse graph flattening by a `Cᵏ` height `γ`, `k ≥ 1`, is a change of variables of order `k`
-on any open set `U` on which the derivatives of `γ` of orders `1` through `k` are bounded by `M`,
-with constants `1 + M` and `1`. -/
+/-- Inverse graph flattening by a $`C^k` height {lean}`γ`, $`k \ge 1`, is a change of variables of
+order {lean}`k` on any open set {lean}`U` on which the derivatives of {lean}`γ` of orders $`1`
+through {lean}`k` are bounded by {lean}`M`, with constants $`1 + M` and $`1`. -/
 theorem isChangeOfVariables_graphFlattening_symm {k : ℕ} (hk : 1 ≤ k) {γ : E → ℝ}
     (hγ : ContDiff ℝ k γ) {U V : Opens (WithLp 2 (ℝ × E))}
     (hUV : MapsTo (graphFlattening γ hγ.continuous).symm U V) {M : ℝ}
@@ -139,11 +146,11 @@ theorem isChangeOfVariables_graphFlattening_symm {k : ℕ} (hk : 1 ≤ k) {γ : 
   exact isChangeOfVariables_graphFlattening (γ := -γ) hk hγ.neg hUV fun i hi hik x hx ↦ by
     simpa [iteratedFDeriv_neg] using hM i hi hik x hx
 
-/-- **A shear is a change of variables of order two.** Let `γ` be `C²` and invariant along `ν`,
-with `‖ν‖ ≤ 1`, and let `Dγ` and `D²γ` be bounded by `G` on an open set `U`. Then the shear
-`shearAlong γ ν`, `y ↦ y + γ y ν`, is a change of variables of order two from `U` into every open
-set `V` into which it maps `U`, with constant `1 + G` and Jacobian lower bound one
-(`1 ≤ |det DΦ|`). -/
+/-- *A shear is a change of variables of order two.* Let {lean}`γ` be $`C^2` and invariant along
+{lean}`ν`, with $`\|\nu\| \le 1`, and let $`D\gamma` and $`D^2\gamma` be bounded by {lean}`G` on an
+open set {lean}`U`. Then the shear {lean}`shearAlong γ ν`, $`y \mapsto y + \gamma y \nu`, is a
+change of variables of order two from {lean}`U` into every open set {lean}`V` into which it maps
+{lean}`U`, with constant $`1 + G` and Jacobian lower bound one ($`1 \le |\det D\Phi|`). -/
 theorem isChangeOfVariables_shearAlong {γ : E → ℝ} {ν : E} {G : ℝ≥0} {U V : Opens E}
     (hν : ‖ν‖ ≤ 1) (hγ : ContDiff ℝ 2 γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hG1 : ∀ x ∈ (U : Set E), ‖fderiv ℝ γ x‖ ≤ G)
@@ -164,9 +171,9 @@ theorem isChangeOfVariables_shearAlong {γ : E → ℝ} {ν : E} {G : ℝ≥0} {
   pos := one_pos
   le_abs_det x _ := (abs_det_fderiv_shearAlong (hγ.differentiable (by norm_num)) hγν x).ge
 
-/-- The shear `y ↦ y + γ y ν` by a `C¹` function `γ` invariant along a vector `ν` with
-`‖ν‖ ≤ 1`, whose derivative is bounded by `G` on `U`, is a change of variables of order one on
-`U`, with constant `1 + G` and Jacobian lower bound one. -/
+/-- The shear $`y \mapsto y + \gamma y \nu` by a $`C^1` function {lean}`γ` invariant along a vector
+{lean}`ν` with $`\|\nu\| \le 1`, whose derivative is bounded by {lean}`G` on {lean}`U`, is a change
+of variables of order one on {lean}`U`, with constant $`1 + G` and Jacobian lower bound one. -/
 theorem isChangeOfVariables_one_shearAlong {γ : E → ℝ} {ν : E} {G : ℝ≥0} {U V : Opens E}
     (hν : ‖ν‖ ≤ 1) (hγ : ContDiff ℝ 1 γ) (hγν : ∀ x (t : ℝ), γ (x + t • ν) = γ x)
     (hG : ∀ x ∈ (U : Set E), ‖fderiv ℝ γ x‖ ≤ G) (hUV : MapsTo (shearAlong γ ν) U V) :
@@ -184,14 +191,15 @@ theorem isChangeOfVariables_one_shearAlong {γ : E → ℝ} {ν : E} {G : ℝ≥
 
 end Wkp
 
-/-- **Flattening a `Cᵏ` boundary graph, in flat coordinates.** Let `k ≥ 1`, and suppose that
-inside the normal cylinder of radius `b` and half-height `a` the set `Ω` is the region above the
-graph of a `Cᵏ` function `γ` with `γ 0 = 0`. Let `G` be graph flattening by `γ`. Then there are an
-open convex neighbourhood `W` of `0`, an open set `W₁` and a constant `L` such that `G⁻¹` is a
-change of variables of order `k` from `W` into `W₁` and `G` one from `W₁` into `W`, both with
-Jacobian determinant one, and `G⁻¹` maps the part of `W` in the half-space `{0 < x.fst}` onto
-`Ω ∩ W₁`. The tangential coordinates of the points of `W` and `W₁` stay in a ball of `E` about `0`.
-The flattening theorems below transport this along rigid coordinates. -/
+/-- *Flattening a $`C^k` boundary graph, in flat coordinates.* Let $`k \ge 1`, and suppose that
+inside the normal cylinder of radius {lean}`b` and half-height {lean}`a` the set $`\Omega` is the
+region above the graph of a $`C^k` function {lean}`γ` with {lean}`γ 0 = 0`. Let $`G` be graph
+flattening by {lean}`γ`. Then there are an open convex neighbourhood $`W` of $`0`, an open set
+$`W_1` and a constant $`L` such that $`G^{-1}` is a change of variables of order {lean}`k` from $`W`
+into $`W_1` and $`G` one from $`W_1` into $`W`, both with Jacobian determinant one, and $`G^{-1}`
+maps the part of $`W` in the half-space $`\{x \mid 0 < \operatorname{fst}(x)\}` onto
+$`\Omega \cap W_1`. The tangential coordinates of the points of $`W` and $`W_1` stay in a ball of
+{lean}`E` about $`0`. The flattening theorems below transport this along rigid coordinates. -/
 private theorem exists_isChangeOfVariables_graphFlattening_of_contDiff
     {Omega : Set (WithLp 2 (ℝ × E))} {γ : E → ℝ} {k : ℕ} {a b : ℝ} (hk : 1 ≤ k) (ha : 0 < a)
     (hb : 0 < b) (hγ0 : γ 0 = 0) (hγ : ContDiff ℝ k γ)
@@ -256,14 +264,15 @@ private theorem exists_isChangeOfVariables_graphFlattening_of_contDiff
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Flattening a `Cᵏ` boundary graph.** Let `k ≥ 1`, and suppose that inside the normal
-cylinder of radius `b` and half-height `a`, in rigid coordinates `e` centred at a boundary point
-`e.symm 0`, the set `Ω` is the region above the graph of a `Cᵏ` function `γ` with `γ 0 = 0`. Let
-`Φ = e⁻¹ ∘ G⁻¹ ∘ e` and `Ψ = e⁻¹ ∘ G ∘ e`, where `G` is graph flattening by `γ`; they are mutually
-inverse. Then there are an open convex set `U'`, an open neighbourhood `U` of `e.symm 0` and a
-constant `L` such that `Φ` is a change of variables of order `k` from `U'` into `U` and `Ψ` one
-from `U` into `U'`, both with Jacobian determinant one, and `Φ` maps the part of `U'` in the
-half-space `0 < (e x).fst` onto `Ω ∩ U`. -/
+/-- *Flattening a $`C^k` boundary graph.* Let $`k \ge 1`, and suppose that inside the normal
+cylinder of radius {lean}`b` and half-height {lean}`a`, in rigid coordinates {lean}`e` centred at a
+boundary point {lean}`e.symm 0`, the set $`\Omega` is the region above the graph of a $`C^k`
+function {lean}`γ` with {lean}`γ 0 = 0`. Let $`\Phi = e^{-1} \circ G^{-1} \circ e` and
+$`\Psi = e^{-1} \circ G \circ e`, where $`G` is graph flattening by {lean}`γ`; they are mutually
+inverse. Then there are an open convex set $`U'`, an open neighbourhood $`U` of {lean}`e.symm 0` and
+a constant $`L` such that $`\Phi` is a change of variables of order {lean}`k` from $`U'` into $`U`
+and $`\Psi` one from $`U` into $`U'`, both with Jacobian determinant one, and $`\Phi` maps the part
+of $`U'` in the half-space $`0 < \operatorname{fst}(e(x))` onto $`\Omega \cap U`. -/
 theorem exists_isChangeOfVariables_of_contDiff {Omega : Set F}
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {k : ℕ} {a b : ℝ} (hk : 1 ≤ k) (ha : 0 < a)
     (hb : 0 < b) (hγ0 : γ 0 = 0) (hγ : ContDiff ℝ k γ)
@@ -297,10 +306,11 @@ theorem exists_isChangeOfVariables_of_contDiff {Omega : Set F}
       image_eq_preimage_of_inverse e.apply_symm_apply e.symm_apply_apply]
     rfl
 
-/-- The flattening chart of `TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_contDiff`,
-together with a ball of `E` about `0` containing the tangential coordinates of the points of `U'`
-and of the images under `e` of the points of `U`. On that ball the derivatives of `γ` control those
-of the chart. -/
+/-- The flattening chart of
+{forward}`TauCeti.exists_isChangeOfVariables_normalHalfSpace_of_contDiff`, together with a ball of
+{lean}`E` about $`0` containing the tangential coordinates of the points of $`U'` and of the images
+under {lean}`e` of the points of $`U`. On that ball the derivatives of {lean}`γ` control those of
+the chart. -/
 private theorem exists_isChangeOfVariables_normalHalfSpace_of_contDiff_of_mem_ball
     {Omega : Set (WithLp 2 (ℝ × E))} {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ}
     {k : ℕ} {a b : ℝ} (hk : 1 ≤ k) (ha : 0 < a) (hb : 0 < b) (hγ0 : γ 0 = 0)
@@ -337,15 +347,17 @@ private theorem exists_isChangeOfVariables_normalHalfSpace_of_contDiff_of_mem_ba
     image_eq_preimage_of_inverse e.apply_symm_apply e.symm_apply_apply]
   rfl
 
-/-- **Flattening a `Cᵏ` boundary graph onto the normal half-space.** Let `k ≥ 1`, and suppose that
-inside the normal cylinder of radius `b` and half-height `a`, in rigid coordinates `e` of `ℝ × E`
-centred at a boundary point `e.symm 0`, the set `Ω` is the region above the graph of a `Cᵏ`
-function `γ` with `γ 0 = 0`. Let `G` be graph flattening by `γ`. Then there are an open convex
-neighbourhood `U'` of `0`, an open set `U` and a constant `L` such that `e⁻¹ ∘ G⁻¹` is a change of
-variables of order `k` from `U'` into `U` and its inverse `G ∘ e` one from `U` into `U'`, both with
-Jacobian determinant one, and `e⁻¹ ∘ G⁻¹` maps the part of `U'` in the normal half-space
-`{0 < x.fst}` onto `Ω ∩ U`. Unlike `TauCeti.exists_isChangeOfVariables_of_contDiff`, the flat side
-is the half-space in standard position, not its image under `e⁻¹`. -/
+/-- *Flattening a $`C^k` boundary graph onto the normal half-space.* Let $`k \ge 1`, and suppose
+that inside the normal cylinder of radius {lean}`b` and half-height {lean}`a`, in rigid coordinates
+{lean}`e` of $`\mathbb{R} \times E` centred at a boundary point {lean}`e.symm 0`, the set $`\Omega`
+is the region above the graph of a $`C^k` function {lean}`γ` with {lean}`γ 0 = 0`. Let $`G` be graph
+flattening by {lean}`γ`. Then there are an open convex neighbourhood $`U'` of $`0`, an open set $`U`
+and a constant $`L` such that $`e^{-1} \circ G^{-1}` is a change of variables of order {lean}`k`
+from $`U'` into $`U` and its inverse $`G \circ e` one from $`U` into $`U'`, both with Jacobian
+determinant one, and $`e^{-1} \circ G^{-1}` maps the part of $`U'` in the normal half-space
+$`\{x \mid 0 < \operatorname{fst}(x)\}` onto $`\Omega \cap U`. Unlike
+{name}`TauCeti.exists_isChangeOfVariables_of_contDiff`, the flat side is the half-space in standard
+position, not its image under $`e^{-1}`. -/
 theorem exists_isChangeOfVariables_normalHalfSpace_of_contDiff
     {Omega : Set (WithLp 2 (ℝ × E))} {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ}
     {k : ℕ} {a b : ℝ} (hk : 1 ≤ k) (ha : 0 < a) (hb : 0 < b) (hγ0 : γ 0 = 0)
@@ -361,19 +373,21 @@ theorem exists_isChangeOfVariables_normalHalfSpace_of_contDiff
     exists_isChangeOfVariables_normalHalfSpace_of_contDiff_of_mem_ball hk ha hb hγ0 hγ hgraph
   exact ⟨U', U, L, h0, hconv, hΦ, hΨ, himage⟩
 
-/-- **Flattening a `C^{1,1}` boundary graph onto the normal half-space.** Let `a, b > 0`, and
-suppose that inside the normal cylinder of radius `b` and half-height `a`, in rigid coordinates `e`
-of `ℝ × E` centred at a boundary point `e.symm 0`, the set `Ω` is the region above the graph of a
-differentiable function `γ` with `γ 0 = 0` whose derivative is locally Lipschitz. Let `G` be graph
-flattening by `γ`. Then there are an open convex neighbourhood `U'` of `0`, an open set `U` and
-constants `L` and `M` such that `e⁻¹ ∘ G⁻¹` is a change of variables of order one from `U'` into
-`U` and its inverse `G ∘ e` one from `U` into `U'`, both with Jacobian determinant one, their
-derivatives are `M`-Lipschitz on `U'` and on `U` respectively, and `e⁻¹ ∘ G⁻¹` maps the part of
-`U'` in the normal half-space `{0 < x.fst}` onto `Ω ∩ U`.
+/-- *Flattening a $`C^{1,1}` boundary graph onto the normal half-space.* Let $`a, b > 0`, and
+suppose that inside the normal cylinder of radius {lean}`b` and half-height {lean}`a`, in rigid
+coordinates {lean}`e` of $`\mathbb{R} \times E` centred at a boundary point {lean}`e.symm 0`, the
+set $`\Omega` is the region above the graph of a differentiable function {lean}`γ` with
+{lean}`γ 0 = 0` whose derivative is locally Lipschitz. Let $`G` be graph flattening by {lean}`γ`.
+Then there are an open convex neighbourhood $`U'` of $`0`, an open set $`U` and constants $`L` and
+$`M` such that $`e^{-1} \circ G^{-1}` is a change of variables of order one from $`U'` into $`U` and
+its inverse $`G \circ e` one from $`U` into $`U'`, both with Jacobian determinant one, their
+derivatives are $`M`-Lipschitz on $`U'` and on $`U` respectively, and $`e^{-1} \circ G^{-1}` maps
+the part of $`U'` in the normal half-space $`\{x \mid 0 < \operatorname{fst}(x)\}` onto
+$`\Omega \cap U`.
 
-A `C^{1,1}` height need not have a second derivative, so these charts need not be changes of
-variables of order two. Their Lipschitz derivatives are what precomposition on `W^{2,p}` asks for
-(`TauCeti.Wkp.compOfLipschitzFDerivL`). -/
+A $`C^{1,1}` height need not have a second derivative, so these charts need not be changes of
+variables of order two. Their Lipschitz derivatives are what precomposition on $`W^{2,p}` asks for
+({name}`TauCeti.Wkp.compOfLipschitzFDerivL`). -/
 theorem exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv
     {Omega : Set (WithLp 2 (ℝ × E))} {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ}
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hγ0 : γ 0 = 0) (hγ : Differentiable ℝ γ)
@@ -412,13 +426,14 @@ theorem exists_isChangeOfVariables_normalHalfSpace_of_locallyLipschitz_fderiv
   exact ⟨U', U, L, M, h0, hconv, hΦ, hΨ, holderOnWith_one.1 hΦM, holderOnWith_one.1 hΨM, himage⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **Flattening a boundary graph.** Let `F` be finite-dimensional, and suppose that in rigid
-coordinates `e : F ≃ ℝ × E` centred at `x₀ = e⁻¹ 0`, inside the normal cylinder of half-height
-`h₀` and radius `r₀`, `Ω` is the region above the graph of a `Cᵏ` function `γ`, `k ≥ 1`, with
-`γ 0 = 0`. Let `G` be the graph flattening of `γ`. Then `Φ = e⁻¹ ∘ G⁻¹ ∘ e` and
-`Ψ = e⁻¹ ∘ G ∘ e` are mutually inverse changes of variables of order `k` between open sets
-`U' ∋ x₀` and `U`, with Jacobian determinants at least one in absolute value; `Φ` fixes `x₀` and
-maps the part of `U'` in a half-space `H`, whose closure contains `x₀`, onto `Ω ∩ U`. -/
+/-- *Flattening a boundary graph.* Let {lean}`F` be finite-dimensional, and suppose that in rigid
+coordinates $`e : F \simeq \mathbb{R} \times E` centred at $`x_0 = e^{-1} 0`, inside the normal
+cylinder of half-height {lean}`h₀` and radius {lean}`r₀`, $`\Omega` is the region above the graph of
+a $`C^k` function {lean}`γ`, $`k \ge 1`, with {lean}`γ 0 = 0`. Let $`G` be the graph flattening of
+{lean}`γ`. Then $`\Phi = e^{-1} \circ G^{-1} \circ e` and $`\Psi = e^{-1} \circ G \circ e` are
+mutually inverse changes of variables of order {lean}`k` between open sets $`U' \ni x_0` and $`U`,
+with Jacobian determinants at least one in absolute value; $`\Phi` fixes $`x_0` and maps the part of
+$`U'` in a half-space $`H`, whose closure contains $`x_0`, onto $`\Omega \cap U`. -/
 theorem exists_isChangeOfVariables_halfSpace_of_contDiff_graph [FiniteDimensional ℝ F]
     {Omega : Set F} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ}
     {h₀ r₀ : ℝ} {k : ℕ} (hk : 1 ≤ k) (hh₀ : 0 < h₀) (hr₀ : 0 < r₀) (hγ0 : γ 0 = 0)
@@ -459,12 +474,13 @@ theorem exists_isChangeOfVariables_halfSpace_of_contDiff_graph [FiniteDimensiona
     simpa [WithLp.prod_norm_eq_of_L2, abs_of_pos hε] using half_lt_self hε
 
 omit [FiniteDimensional ℝ E] in
-/-- **Flattening a `C^{1,1}` graph has a locally Lipschitz derivative.** If `γ` is differentiable
-with locally Lipschitz derivative, the graph flattening `G` of `γ`, conjugated by rigid
-coordinates `e : F ≃ ℝ × E`, has a locally Lipschitz derivative. This is the map
-`Ψ = e⁻¹ ∘ G ∘ e` of `TauCeti.exists_isChangeOfVariables_halfSpace_of_contDiff_graph`, which
-straightens the boundary of a domain above the graph of `γ`; a `C^{1,1}` height need not have a
-second derivative, so `Ψ` need not be a change of variables of order two. -/
+/-- *Flattening a $`C^{1,1}` graph has a locally Lipschitz derivative.* If {lean}`γ` is
+differentiable with locally Lipschitz derivative, the graph flattening $`G` of {lean}`γ`, conjugated
+by rigid coordinates $`e : F \simeq \mathbb{R} \times E`, has a locally Lipschitz derivative. This
+is the map $`\Psi = e^{-1} \circ G \circ e` of
+{name}`TauCeti.exists_isChangeOfVariables_halfSpace_of_contDiff_graph`, which straightens the
+boundary of a domain above the graph of {lean}`γ`; a $`C^{1,1}` height need not have a second
+derivative, so $`\Psi` need not be a change of variables of order two. -/
 theorem locallyLipschitz_fderiv_graphFlattening_conj [FiniteDimensional ℝ F]
     {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} (hγ : Differentiable ℝ γ)
     (hDγ : LocallyLipschitz (fderiv ℝ γ)) :
@@ -489,9 +505,10 @@ theorem locallyLipschitz_fderiv_graphFlattening_conj [FiniteDimensional ℝ F]
     ((WithLp.continuous_snd 2 ℝ E).continuousAt.preimage_mem_nhds (closedBall_mem_nhds _ one_pos)),
     holderOnWith_one.1 h⟩
 
-/-- **A flattening chart on the closed half-space.** If `Φ` is continuous on an open set `U'` and
-maps the part of `U'` in the open half-space `{c₀ < ⟪y, ν⟫}` onto `Ω ∩ U`, then it maps the part
-of `U'` in the closed half-space `{c₀ ≤ ⟪y, ν⟫}` into the closure of `Ω`. -/
+/-- *A flattening chart on the closed half-space.* If {lean}`Φ` is continuous on an open set
+{lean}`U'` and maps the part of {lean}`U'` in the open half-space {lean}`{y | c₀ < ⟪y, ν⟫_ℝ}` onto
+$`\Omega \cap U`, then it maps the part of {lean}`U'` in the closed half-space
+{lean}`{y | c₀ ≤ ⟪y, ν⟫_ℝ}` into the closure of $`\Omega`. -/
 theorem mapsTo_closure_of_image_eq {Omega U U' : Set F} {Φ : F → F} {ν : F} {c₀ : ℝ}
     (hν : ν ≠ 0) (hU' : IsOpen U') (hΦc : ContinuousOn Φ U')
     (himage : Φ '' ({y | c₀ < ⟪y, ν⟫_ℝ} ∩ U') = Omega ∩ U) :
@@ -501,10 +518,11 @@ theorem mapsTo_closure_of_image_eq {Omega U U' : Set F} {Φ : F → F} {ν : F} 
   rw [himage] at h
   exact closure_mono inter_subset_left h
 
-/-- **The inverse of a flattening chart on the closure of the domain.** If `Φ` maps the part of
-`U'` in the open half-space `{c₀ < ⟪y, ν⟫}` onto `Ω ∩ U`, with `U` open, and `Ψ` is continuous on
-`U` and `Ψ (Φ y) = y` for `y` in the part of `U'` in the open half-space, then `Ψ` maps
-`closure Ω ∩ U` into the closed half-space `{c₀ ≤ ⟪y, ν⟫}`. -/
+/-- *The inverse of a flattening chart on the closure of the domain.* If {lean}`Φ` maps the part of
+{lean}`U'` in the open half-space {lean}`{y | c₀ < ⟪y, ν⟫_ℝ}` onto $`\Omega \cap U`, with {lean}`U`
+open, and {lean}`Ψ` is continuous on {lean}`U` and $`\Psi(\Phi(y)) = y` for $`y` in the part of
+{lean}`U'` in the open half-space, then {lean}`Ψ` maps $`\operatorname{closure}(\Omega) \cap U` into
+the closed half-space {lean}`{y | c₀ ≤ ⟪y, ν⟫_ℝ}`. -/
 theorem mapsTo_setOf_le_inner_of_image_eq {Omega U U' : Set F} {Φ Ψ : F → F} {ν : F} {c₀ : ℝ}
     (hU : IsOpen U) (hΨc : ContinuousOn Ψ U) (hΨΦ : LeftInvOn Ψ Φ ({y | c₀ < ⟪y, ν⟫_ℝ} ∩ U'))
     (himage : Φ '' ({y | c₀ < ⟪y, ν⟫_ℝ} ∩ U') = Omega ∩ U) :
@@ -521,12 +539,14 @@ theorem mapsTo_setOf_le_inner_of_image_eq {Omega U U' : Set F} {Φ Ψ : F → F}
   exact closure_minimal hΨim (isClosed_le continuous_const (continuous_id.inner continuous_const))
     (mem_closure_image (hΨc.continuousAt (hU.mem_nhds hx.2)) hx')
 
-/-- **A flattening chart on a piece of its domain.** Let `Φ` be a change of variables of order
-`k` from `U'` into `U` and `Ψ` one of order `k'` from `U` into `U'`, inverse to each other, such
-that `Φ` maps the part of `U'` in an open set `H` onto `Ω ∩ U`. For an open `B ⊆ U'`, the open set
-`V = U ∩ Ψ⁻¹ B` makes `Φ` a change of variables from `B` into `V` and from `H ∩ B` into `Ω ∩ V`,
-and `Ψ` one from `Ω ∩ V` into `H ∩ B`, each with its own order and constants. The maps are inverse
-to each other on `B` and `V`, and `Φ` maps `H ∩ B` onto `Ω ∩ V`. -/
+/-- *A flattening chart on a piece of its domain.* Let {lean}`Φ` be a change of variables of order
+{lean}`k` from {lean}`U'` into {lean}`U` and {lean}`Ψ` one of order {lean}`k'` from {lean}`U` into
+{lean}`U'`, inverse to each other, such that {lean}`Φ` maps the part of {lean}`U'` in an open set
+{lean}`H` onto $`\Omega \cap U`. For an open $`B \subseteq U'`, the open set
+$`V = U \cap \Psi^{-1} B` makes {lean}`Φ` a change of variables from {lean}`B` into $`V` and from
+$`H \cap B` into $`\Omega \cap V`, and {lean}`Ψ` one from $`\Omega \cap V` into $`H \cap B`, each
+with its own order and constants. The maps are inverse to each other on {lean}`B` and $`V`, and
+{lean}`Φ` maps $`H \cap B` onto $`\Omega \cap V`. -/
 theorem exists_isChangeOfVariables_inf_of_image_eq {k k' : ℕ} {L L' c c' : ℝ}
     {Ω U' U H B : Opens F} {Φ Ψ : F → F} (hΦ : Wkp.IsChangeOfVariables k U' U Φ L c)
     (hΨ : Wkp.IsChangeOfVariables k' U U' Ψ L' c') (hΨΦ : LeftInvOn Ψ Φ U')

@@ -11,23 +11,26 @@ public import TauCeti.Analysis.Sobolev.DifferentialForm.WeakExtDeriv
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 
+set_option doc.verso true
+
 /-!
 # Testing weak exterior derivatives by duality
 
-For locally integrable forms, the coordinate definition of `TauCeti.HasWeakExtDerivOn` is
-equivalent to the identity `∫ ⟪ψ, w⟫ = ∫ ⟪δψ, u⟫` for every test form of the next degree.
-The test forms use the native alternating maps of `Orientation.testCodifferentialCLM`.
-Wrapping their values with `TauCeti.Covector.toCovector` gives the Gram pairing.
+For locally integrable forms, the coordinate definition of {name}`TauCeti.HasWeakExtDerivOn` is
+equivalent to the identity $`\int \langle \psi, w \rangle = \int \langle \delta\psi, u \rangle` for
+every test form of the next degree. The test forms use the native alternating maps of
+{name}`Orientation.testCodifferentialCLM`. Wrapping their values with
+{name}`TauCeti.Covector.toCovector` gives the Gram pairing.
 
 A scalar test times the form dual to a wedge of vectors tests exactly one coefficient.
 The codifferential differentiates the scalar and omits one vector at a time, recovering
 the defining alternating sum. Such tests span the test forms by expansion in an exterior
 power basis. This argument works for any measure for which open sets are measurable.
 
-The Hodge star converts this characterization into the dual one for the weak
-codifferential. In complementary degrees the sign in `δ⋆φ = (-1) ^ (k + 1) ⋆dφ`
-cancels the sign in `d(⋆w) = (-1) ^ (k + 1) ⋆u`. For square-integrable forms this
-gives the test identity needed to identify the adjoint of exterior differentiation.
+The Hodge star converts this characterization into the dual one for the weak codifferential. In
+complementary degrees the sign in $`\delta \star \varphi = (-1)^{k+1} \star d\varphi` cancels the
+sign in $`d(\star w) = (-1)^{k+1} \star u`. For square-integrable forms this gives the test identity
+needed to identify the adjoint of exterior differentiation.
 
 ## References
 
@@ -86,9 +89,9 @@ private theorem testPairing_testCodifferentialCLM_ιMulti (hkl : k + 1 + l = fin
   rw [o.testCodifferentialCLM_postcompCLM_toSpanSingleton_ιMulti]
   simp only [map_neg, map_sum, map_smul, testPairing_ιMulti hu, lineDerivOp_apply]
 
-/-- **Weak exterior differentiation by duality.** For locally integrable `u` and `w`, the
-weak exterior derivative of `u` is `w` exactly when testing `w` against any test form gives
-the same integral as testing `u` against its codifferential. -/
+/-- *Weak exterior differentiation by duality.* For locally integrable {lean}`u` and {lean}`w`, the
+weak exterior derivative of {lean}`u` is {lean}`w` exactly when testing {lean}`w` against any test
+form gives the same integral as testing {lean}`u` against its codifferential. -/
 theorem _root_.Orientation.hasWeakExtDerivOn_iff_integral_inner_codifferential
     (hkl : k + 1 + l = finrank ℝ V)
     (hu : LocallyIntegrableOn u Ω μ) (hw : LocallyIntegrableOn w Ω μ) :
@@ -108,7 +111,7 @@ theorem _root_.Orientation.hasWeakExtDerivOn_iff_integral_inner_codifferential
     rw [← testPairing_ιMulti hw, h, testPairing_testCodifferentialCLM_ιMulti o hkl hu]
 
 /-- Integration by parts for a weak exterior derivative and a smooth compactly supported
-test form. No weak derivatives of the individual coefficients of `u` are required. -/
+test form. No weak derivatives of the individual coefficients of {lean}`u` are required. -/
 theorem HasWeakExtDerivOn.integral_inner_codifferential (h : HasWeakExtDerivOn μ Ω u w)
     (o : Orientation ℝ V (Fin n)) (hkl : k + 1 + l = finrank ℝ V)
     (ψ : 𝓓(Ω, V [⋀^Fin (k + 1)]→L[ℝ] ℝ)) :
@@ -117,10 +120,10 @@ theorem HasWeakExtDerivOn.integral_inner_codifferential (h : HasWeakExtDerivOn �
   (o.hasWeakExtDerivOn_iff_integral_inner_codifferential hkl h.locallyIntegrableOn
     h.locallyIntegrableOn_deriv).mp h ψ
 
-/-- **Weak codifferentiation by duality.** The equation `δw = u`, expressed as
-`d(⋆w) = (-1) ^ (k + 1) ⋆u` in the weak sense, holds exactly when `w` pairs with the
-exterior derivative of every test form as `u` does with the test form itself. For `L²`
-forms this is the adjoint identity for `d` on test forms. -/
+/-- *Weak codifferentiation by duality.* The equation $`\delta w = u`, expressed as
+$`d(\star w) = (-1)^{k+1} \star u` in the weak sense, holds exactly when {lean}`w` pairs with the
+exterior derivative of every test form as {lean}`u` does with the test form itself. For $`L^2`
+forms this is the adjoint identity for $`d` on test forms. -/
 theorem _root_.Orientation.hasWeakExtDerivOn_covectorHodgeStar_iff_integral_inner_extDeriv
     (hkl : k + 1 + l = finrank ℝ V) (hw : LocallyIntegrableOn w Ω μ)
     (hu : LocallyIntegrableOn u Ω μ) :

@@ -9,14 +9,17 @@ public import TauCeti.Analysis.Sobolev.Local.Norm
 import TauCeti.Analysis.Calculus.ContDiff.Integrable
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `W^{k,p}` size of a `Cᵏ` function
+# The $`W^{k,p}` size of a $`C^k` function
 
-For a function `f` that is `Cᵏ` on an open planar set `S`, the classical derivative is a weak
-derivative, so the extended `W^{k,p}(S)` norm `TauCeti.eLpNormWkp p S k f` is the sum of the
-`Lᵖ(S)` norms of the classical iterated derivatives of `f` of orders `0` through `k`
-(`TauCeti.eLpNormWkp_eq_sum_eLpNorm_iteratedFDeriv`).
+For a function $`f` that is $`C^k` on an open planar set $`S`, the classical derivative is a weak
+derivative, so the extended $`W^{k,p}(S)` norm {name}`TauCeti.eLpNormWkp` applied to $`p`, $`S`,
+$`k` and $`f` is the sum of the $`L^p(S)` norms of the classical iterated derivatives of $`f` of
+orders $`0` through $`k` ({forward}`TauCeti.eLpNormWkp_eq_sum_eLpNorm_iteratedFDeriv`).
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 
 variable {p : ℝ≥0∞}
 
-/-- **The `W^{k,p}` norm of a `Cᵏ` function.** On an open set `S`, the `W^{k,p}(S)` norm of a
-function that is `Cᵏ` on `S` is the sum of the `Lᵖ(S)` norms of its classical iterated derivatives
-of orders `0` through `k`. -/
+/-- *The $`W^{k,p}` norm of a $`C^k` function.* On an open set {lean}`S`, the $`W^{k,p}(S)` norm of
+a function that is $`C^k` on {lean}`S` is the sum of the $`L^p(S)` norms of its classical iterated
+derivatives of orders $`0` through {lean}`k`. -/
 theorem eLpNormWkp_eq_sum_eLpNorm_iteratedFDeriv {S : Set ℂ} (hS : IsOpen S) (k : ℕ)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : ℂ → F}
     (hf : ContDiffOn ℝ k f S) :

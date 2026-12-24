@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Analysis.Sobolev.Cylinder.W1p
 public import TauCeti.Analysis.Sobolev.Strip.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bilinear products in the Sobolev spaces `W^{1,p}` of the cylinder, for `p > 2`
+# Bilinear products in the Sobolev spaces $`W^{1,p}` of the cylinder, for $`p > 2`
 
-Let `B : V →L[ℝ] V' →L[ℝ] W` be a continuous bilinear map. The product `z ↦ B (ξ z) (η z)` of two
-test sections of the cylinder `ℝ × S¹` is a test section
-(`TauCeti.CylinderSobolev.bilin_mem_testSection`), and for `2 < p < ∞` Morrey's estimate bounds
-the test sections by their `W^{1,p}` norms
-(`TauCeti.CylinderSobolev.exists_ae_norm_le_mul_norm_toW1p`). So the product of the Sobolev spaces
-over the strip, `TauCeti.StripSobolev.bilinL`, is a continuous bilinear map
+Let $`B` from $`V` to the continuous $`\mathbb{R}`-linear maps from $`V'` to $`W` (a continuous
+$`\mathbb{R}`-linear map) be a continuous bilinear map. The product $`z \mapsto B(\xi(z), \eta(z))`
+of two test sections of the cylinder $`\mathbb{R} \times S^1` is a test section
+({forward}`TauCeti.CylinderSobolev.bilin_mem_testSection`), and for $`2 < p < \infty` Morrey's
+estimate bounds the test sections by their $`W^{1,p}` norms
+({forward}`TauCeti.CylinderSobolev.exists_ae_norm_le_mul_norm_toW1p`). So the product of the Sobolev
+spaces over the strip, {name}`TauCeti.StripSobolev.bilinL`, is a continuous bilinear map
 
-`W^{1,p}(ℝ × S¹, V) × W^{1,p}(ℝ × S¹, V') → W^{1,p}(ℝ × S¹, W)`,
+$`W^{1,p}(\mathbb{R} \times S^1, V) \times W^{1,p}(\mathbb{R} \times S^1, V') \to W^{1,p}(\mathbb{R} \times S^1, W)`,
 
-with norm at most `‖B‖ (C + C')` for the Morrey constants `C` and `C'`
-(`TauCeti.StripSobolev.norm_bilinL_apply_apply_le`), uniformly along the cylinder, commuting with
-translation along it (`TauCeti.StripSobolev.translate_bilinL`), and given almost everywhere by the
-Leibniz rule on the `Lᵖ` jets (`TauCeti.StripSobolev.coeFn_bilinL`). The continuous
-representative of a product is the product of the continuous representatives
-(`TauCeti.CylinderSobolev.continuousValue_bilinL`).
+with norm at most $`\|B\| (C + C')` for the Morrey constants $`C` and $`C'`
+({name}`TauCeti.StripSobolev.norm_bilinL_apply_apply_le`), uniformly along the cylinder, commuting
+with translation along it ({name}`TauCeti.StripSobolev.translate_bilinL`), and given almost
+everywhere by the Leibniz rule on the $`L^p` jets ({name}`TauCeti.StripSobolev.coeFn_bilinL`). The
+continuous representative of a product is the product of the continuous representatives
+({forward}`TauCeti.CylinderSobolev.continuousValue_bilinL`).
 
 These products, with constants uniform along the cylinder, are the nonlinear estimates used to set
 up the Floer operator on increments of Floer cylinders.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
-  on the Sobolev embedding `W^{1,p} ⊂ C⁰` for `p > 2` on surfaces and the resulting products.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
+  on the Sobolev embedding $`W^{1,p} \subset C^0` for $`p > 2` on surfaces and the resulting
+  products.
 -/
 
 public section
@@ -51,8 +56,8 @@ open StripSobolev (stripMeasure toJetClosure jetClosure_induction₂ bilinL bili
 variable {V V' W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup V']
   [NormedSpace ℝ V'] [NormedAddCommGroup W] [NormedSpace ℝ W] (B : V →L[ℝ] V' →L[ℝ] W)
 
-/-- **Products of test sections of the cylinder** are test sections: `B` preserves `C²` regularity,
-periodicity in `t` and vanishing for `|s|` large. -/
+/-- *Products of test sections of the cylinder* are test sections: {lean}`B` preserves $`C^2`
+regularity, periodicity in $`t` and vanishing for $`|s|` large. -/
 theorem bilin_mem_testSection {ξ : ℝ × ℝ → V} {η : ℝ × ℝ → V'} (hξ : ξ ∈ testSection V)
     (hη : η ∈ testSection V') : (fun z ↦ B (ξ z) (η z)) ∈ testSection W := by
   obtain ⟨hξ2, hξp, R, hR⟩ := mem_testSection_iff.1 hξ
@@ -63,9 +68,9 @@ theorem bilin_mem_testSection {ξ : ℝ × ℝ → V} {η : ℝ × ℝ → V'} (
 
 variable [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Morrey's estimate on the cylinder**, for `2 < p < ∞`: the test sections are bounded by a
-constant times the `W^{1,p}` norms of their jets. This is the boundedness hypothesis of
-`TauCeti.StripSobolev.bilinL` for the Sobolev spaces `W1p V p` of the cylinder. -/
+/-- *Morrey's estimate on the cylinder*, for $`2 < p < \infty`: the test sections are bounded by a
+constant times the $`W^{1,p}` norms of their jets. This is the boundedness hypothesis of
+{name}`TauCeti.StripSobolev.bilinL` for the Sobolev spaces {lean}`W1p V p` of the cylinder. -/
 theorem exists_ae_norm_le_mul_norm_toW1p (hp : 2 < p) (hpt : p ≠ ∞) :
     ∃ C : ℝ≥0, ∀ ξ : testSection V, ∀ᵐ z ∂stripMeasure,
       ‖(ξ : ℝ × ℝ → V) z‖ ≤ C * ‖toW1p p ξ‖ := by
@@ -81,8 +86,8 @@ variable (hB : ∀ ξ ∈ testSection V, ∀ η ∈ testSection V', (fun z ↦ B
   (hS' : ∃ C : ℝ≥0, ∀ η : testSection V', ∀ᵐ z ∂stripMeasure,
     ‖(η : ℝ × ℝ → V') z‖ ≤ C * ‖toW1p p η‖)
 
-/-- **The continuous representative of a product** of elements of `W^{1,p}` of the cylinder, for
-`2 < p < ∞`, is the product of their continuous representatives. -/
+/-- *The continuous representative of a product* of elements of $`W^{1,p}` of the cylinder, for
+$`2 < p < \infty`, is the product of their continuous representatives. -/
 theorem continuousValue_bilinL [CompleteSpace V'] [CompleteSpace W] (hp : 2 < p) (hpt : p ≠ ∞)
     (x : W1p V p) (y : W1p V' p) (z : ℝ × ℝ) :
     continuousValue p (bilinL B hB hS hS' x y) z =

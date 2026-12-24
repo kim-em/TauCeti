@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2
 public import TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Gagliardo–Nirenberg inequality at the exponent `2p / (p - 2)` in every dimension
+# The Gagliardo–Nirenberg inequality at the exponent $`2p / (p - 2)` in every dimension
 
-Let `E` be a real inner product space of dimension `d ≥ 2` with its volume measure, `F` a real
-inner product space, and `d < p < ∞`. A field `u ∈ L²(E, F)` with a weak derivative `∇u ∈ L²`
-satisfies
+Let $`E` be a real inner product space of dimension $`d \ge 2` with its volume measure, $`F` a real
+inner product space, and $`d < p < \infty`. A field $`u \in L^2(E, F)` with a weak derivative
+$`\nabla u \in L^2` satisfies
 
-`‖u‖_{2p / (p - 2)} ≤ C(d, p) ‖u‖₂ ^ (1 - d / p) ‖∇u‖₂ ^ (d / p)`.
+$`\|u\|_{2p / (p - 2)} \le C(d, p) \|u\|_2^{1 - d / p} \|\nabla u\|_2^{d / p}`.
 
-The exponent `2p / (p - 2)` is the one conjugate to `p` with respect to `2`, so this is the
-inequality that bounds `∫ ⟪(u · ∇) u, v⟫` for a field `v ∈ Lᵖ` (Prodi–Serrin). The constant
-`C(d, p) = TauCeti.gagliardoNirenbergConst d p` depends only on `d` and `p`. In dimension two it is
-the planar constant of `TauCeti/Analysis/Sobolev/GagliardoNirenberg/Planar.lean`, and in dimension
-`d ≥ 3` it is the power `d / p` of the constant of the Sobolev inequality, as in
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/L2.lean`. The norm `‖∇u‖₂` is the `L²` norm of the
-pointwise operator norm. For `p = 4` this is Ladyzhenskaya's inequality
-(`TauCeti/Analysis/Sobolev/Ladyzhenskaya/Embedding.lean`), with a different constant in dimension
-two.
+The exponent $`2p / (p - 2)` is the one conjugate to $`p` with respect to $`2`, so this is the
+inequality that bounds $`\int \langle (u \cdot \nabla) u, v \rangle` for a field $`v \in L^p`
+(Prodi–Serrin). The constant $`C(d, p)`, given by {name}`TauCeti.gagliardoNirenbergConst` applied to
+$`d` and $`p` depends only on $`d` and $`p`. In dimension two it is the planar constant of
+{module}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar`, and in dimension $`d \ge 3` it is the
+power $`d / p` of the constant of the Sobolev inequality, as in
+{module}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2`. The norm $`\|\nabla u\|_2` is the $`L^2`
+norm of the pointwise operator norm. For $`p = 4` this is Ladyzhenskaya's inequality
+({module -checked}`TauCeti.Analysis.Sobolev.Ladyzhenskaya.Embedding`), with a different constant in
+dimension two.
 
 ## Main declarations
 
-* `TauCeti.gagliardoNirenbergConst`: the constant `C(d, p)`.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_two_mul_div_sub_two_le`: the inequality.
+* {forward}`TauCeti.gagliardoNirenbergConst`: the constant $`C(d, p)`.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_two_mul_div_sub_two_le`: the inequality.
 -/
 
 public section
@@ -43,10 +47,11 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The constant `C(d, p)` in the Gagliardo–Nirenberg inequality
-`‖u‖_{2p / (p - 2)} ≤ C(d, p) ‖u‖₂ ^ (1 - d / p) ‖∇u‖₂ ^ (d / p)` for `2 ≤ d < p`. In dimension two
-it is the planar constant `TauCeti.planarGagliardoNirenbergConst (2p / (p - 2))`; otherwise it is
-the power `d / p` of the constant of the Sobolev inequality `‖u‖_{2⋆} ≤ C ‖∇u‖₂`. -/
+/-- The constant $`C(d, p)` in the Gagliardo–Nirenberg inequality
+$`\|u\|_{2p / (p - 2)} \le C(d, p) \|u\|_2^{1 - d / p} \|\nabla u\|_2^{d / p}` for $`2 \le d < p`.
+In dimension two it is the planar constant
+{lean}`TauCeti.planarGagliardoNirenbergConst (2 * p / (p - 2))`; otherwise it is the power $`d / p`
+of the constant of the Sobolev inequality $`\|u\|_{2^\star} \le C \|\nabla u\|_2`. -/
 def gagliardoNirenbergConst (d : ℕ) (p : ℝ≥0) : ℝ≥0 :=
   if d = 2 then planarGagliardoNirenbergConst (2 * p / (p - 2)) else sobolevConst d 2 ^ (d / p : ℝ)
 
@@ -64,11 +69,12 @@ theorem gagliardoNirenbergConst_of_ne_two {d : ℕ} (hd : d ≠ 2) (p : ℝ≥0)
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] {p : ℝ≥0}
 
-/-- **The Gagliardo–Nirenberg inequality at the exponent `2p / (p - 2)`** in dimension `d ≥ 2`,
-for `d < p`: a field `u ∈ L²` with values in a real inner product space and with a weak derivative
-`U ∈ L²` satisfies `‖u‖_{2p / (p - 2)} ≤ C(d, p) ‖u‖₂ ^ (1 - d / p) ‖U‖₂ ^ (d / p)` with
-`C(d, p) = TauCeti.gagliardoNirenbergConst d p`, where `‖U‖₂` is the `L²` norm of the pointwise
-operator norm. -/
+/-- *The Gagliardo–Nirenberg inequality at the exponent $`2p / (p - 2)`* in dimension $`d \ge 2`,
+for $`d < p`: a field $`u \in L^2` with values in a real inner product space and with a weak
+derivative $`U \in L^2` satisfies
+$`\|u\|_{2p / (p - 2)} \le C(d, p) \|u\|_2^{1 - d / p} \|U\|_2^{d / p}` with $`C(d, p)`, given by
+{name}`TauCeti.gagliardoNirenbergConst` applied to $`d` and $`p`, where $`\|U\|_2` is the $`L^2`
+norm of the pointwise operator norm. -/
 theorem HasWeakFDerivOn.eLpNorm_two_mul_div_sub_two_le (hd : 2 ≤ finrank ℝ E)
     (hp : (finrank ℝ E : ℝ) < p) {u : E → F} {U : E → E →L[ℝ] F}
     (hu : HasWeakFDerivOn volume ⊤ u U) (hu2 : MemLp u 2) (hU : MemLp U 2) :

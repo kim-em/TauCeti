@@ -8,40 +8,43 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Topology.MetricSpace.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From continuously differentiable boundary graphs to Lipschitz charts
 
-A boundary described in rigid coordinates by a `C¹` graph is locally Lipschitz. More precisely,
+A boundary described in rigid coordinates by a $`C^1` graph is locally Lipschitz. More precisely,
 every constant strictly larger than the norm of the derivative at the chart centre is a
 Lipschitz constant after shrinking the tangential radius. The normal radius and rigid
 coordinates need not change. The locally defined graph is extended to the whole tangential
-space, as required by `Set.IsLipschitzChartWith`, without changing its Lipschitz constant.
+space, as required by {name}`Set.IsLipschitzChartWith`, without changing its Lipschitz constant.
 
-The domain comparison accepts local graph descriptions directly, rather than introducing
-another boundary-regularity predicate. In coordinates tangent to a `C¹` boundary, the graph
-has derivative zero at the centre. Such descriptions give `Set.IsLipschitzDomainWith` with
-any prescribed positive Lipschitz constant. The chart radii may depend on the boundary point;
-neither boundedness of the domain nor compactness of its boundary is needed for this comparison.
-In arbitrary rigid coordinates, `C¹` graphs at every frontier point give `Set.IsLipschitzDomain`,
-with constants depending on the point (`TauCeti.isLipschitzDomain_of_contDiffAt`).
-When the frontier is compact, `C¹` graphs at every frontier point, with no bound on their
-derivatives, already give a Lipschitz domain with some uniform constant
-(`TauCeti.exists_isLipschitzDomainWith_of_contDiffAt`), since finitely many charts cover the
-frontier; this applies to every bounded open set with `C¹` boundary when `E` is
-finite-dimensional (`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff`).
-A `Cⁿ` boundary with `n ≥ 2` is a `C^{1,1}` boundary, whose graphs are differentiable with locally
-Lipschitz derivative (`TauCeti.locallyLipschitz_fderiv_graph_of_contDiff_graph`), and a bounded
-open set with `C^{1,1}` boundary is a Lipschitz domain as well
-(`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_locallyLipschitz_fderiv`).
+The domain comparison accepts local graph descriptions directly, rather than introducing another
+boundary-regularity predicate. In coordinates tangent to a $`C^1` boundary, the graph has derivative
+zero at the centre. Such descriptions give {name}`Set.IsLipschitzDomainWith` with any prescribed
+positive Lipschitz constant. The chart radii may depend on the boundary point; neither boundedness
+of the domain nor compactness of its boundary is needed for this comparison. In arbitrary rigid
+coordinates, $`C^1` graphs at every frontier point give {name}`Set.IsLipschitzDomain`, with
+constants depending on the point ({forward}`TauCeti.isLipschitzDomain_of_contDiffAt`). When the
+frontier is compact, $`C^1` graphs at every frontier point, with no bound on their derivatives,
+already give a Lipschitz domain with some uniform constant
+({forward}`TauCeti.exists_isLipschitzDomainWith_of_contDiffAt`), since finitely many charts cover
+the frontier; this applies to every bounded open set with $`C^1` boundary when $`E` is
+finite-dimensional ({forward}`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff`). A
+$`C^n` boundary with $`n \ge 2` is a $`C^{1,1}` boundary, whose graphs are differentiable with
+locally Lipschitz derivative ({forward}`TauCeti.locallyLipschitz_fderiv_graph_of_contDiff_graph`),
+and a bounded open set with $`C^{1,1}` boundary is a Lipschitz domain as well
+({forward}`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_locallyLipschitz_fderiv`).
 
 The analytic inputs are Mathlib's
-`ContDiffAt.exists_lipschitzOnWith_of_nnNorm_lt` and `LipschitzOnWith.extend_real`.
+{name}`ContDiffAt.exists_lipschitzOnWith_of_nnNorm_lt` and {name}`LipschitzOnWith.extend_real`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5.
-* W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*, §3.1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5.
+* W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_, §3.1.
 -/
 
 public section
@@ -60,7 +63,7 @@ section Chart
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Omega : Set F}
   {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : E → ℝ} {a b : ℝ}
 
-/-- A `C¹` boundary graph becomes a Lipschitz chart on a smaller tangential ball. Any constant
+/-- A $`C^1` boundary graph becomes a Lipschitz chart on a smaller tangential ball. Any constant
 strictly exceeding the derivative norm at the centre is allowed. The extended graph agrees
 with the original one throughout the smaller ball, and the normal radius stays unchanged. -/
 theorem exists_isLipschitzChartWith_of_contDiffAt (ha : 0 < a) (hb : 0 < b)
@@ -78,10 +81,10 @@ theorem exists_isLipschitzChartWith_of_contDiffAt (ha : 0 < a) (hb : 0 < b)
     (fun z hz ↦ hgraph z (normalCylinder_mono le_rfl (min_le_left b r) hz))
   exact ⟨ψ, b', hb', min_le_left b r, heq, hchart⟩
 
-/-- **A `C¹` boundary is Lipschitz.** A set with a local `C¹` boundary graph centred at every
-frontier point is a Lipschitz domain: near the centre of each chart the graph is Lipschitz, with
-any constant above the norm of its derivative there. The constants may depend on the point; a
-compact frontier makes them uniform (`TauCeti.exists_isLipschitzDomainWith_of_contDiffAt`). -/
+/-- *A $`C^1` boundary is Lipschitz.* A set with a local $`C^1` boundary graph centred at every
+frontier point is a Lipschitz domain: near the centre of each chart the graph is Lipschitz, with any
+constant above the norm of its derivative there. The constants may depend on the point; a compact
+frontier makes them uniform ({forward}`TauCeti.exists_isLipschitzDomainWith_of_contDiffAt`). -/
 theorem isLipschitzDomain_of_contDiffAt
     (h : ∀ x ∈ frontier Omega,
       ∃ (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ) (a b : ℝ),
@@ -99,10 +102,10 @@ end Chart
 
 variable {Omega : Set (WithLp 2 (ℝ × E))}
 
-/-- An open set with `C¹` local boundary graphs is a Lipschitz domain whenever the derivative
-norm at every chart centre is strictly below the same constant `L`.
+/-- An open set with $`C^1` local boundary graphs is a Lipschitz domain whenever the derivative
+norm at every chart centre is strictly below the same constant {lean}`L`.
 
-The graph functions need only be `C¹` at the centres, and need not be globally Lipschitz.
+The graph functions need only be $`C^1` at the centres, and need not be globally Lipschitz.
 Both the coordinates and the positive radii are allowed to depend on the boundary point. -/
 theorem isLipschitzDomainWith_of_contDiffAt (hOmega : IsOpen Omega)
     (h : ∀ x ∈ frontier Omega,
@@ -117,7 +120,7 @@ theorem isLipschitzDomainWith_of_contDiffAt (hOmega : IsOpen Omega)
     exists_isLipschitzChartWith_of_contDiffAt ha hb hφ0 hφ hL hgraph
   exact (isLipschitzDomainAtWith_iff ..).mpr ⟨e, ψ, a, b', hex, hchart⟩
 
-/-- In rigid coordinates tangent to a `C¹` boundary the local graph has derivative zero at
+/-- In rigid coordinates tangent to a $`C^1` boundary the local graph has derivative zero at
 the centre. Such boundary descriptions make the domain Lipschitz with any positive constant,
 by choosing the chart radii sufficiently small at each point. -/
 theorem isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero (hOmega : IsOpen Omega)
@@ -134,9 +137,9 @@ theorem isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero (hOmega : IsOpen Omeg
   exact ⟨e, φ, a, b, hex, ha, hb, hφ0, hφ, by simpa only [hdφ, nnNorm_zero] using hL,
     hgraph⟩
 
-/-- **A compact `C¹` boundary is Lipschitz with a uniform constant.** An open set whose frontier is
-compact and has a `C¹` local graph description at every point is a Lipschitz domain with some
-constant `L`. The graphs need only be `C¹` at the chart centres; no bound on their derivatives is
+/-- *A compact $`C^1` boundary is Lipschitz with a uniform constant.* An open set whose frontier is
+compact and has a $`C^1` local graph description at every point is a Lipschitz domain with some
+constant $`L`. The graphs need only be $`C^1` at the chart centres; no bound on their derivatives is
 assumed, since finitely many charts cover the frontier. -/
 theorem exists_isLipschitzDomainWith_of_contDiffAt (hc : IsCompact (frontier Omega))
     (h : ∀ x ∈ frontier Omega,
@@ -146,10 +149,10 @@ theorem exists_isLipschitzDomainWith_of_contDiffAt (hc : IsCompact (frontier Ome
     ∃ L, Omega.IsLipschitzDomainWith L :=
   (isLipschitzDomain_of_contDiffAt h).exists_isLipschitzDomainWith hc
 
-/-- **A bounded open set with `Cⁿ` boundary, `n ≥ 1`, is a Lipschitz domain.** When `E` is
-finite-dimensional, a bounded set whose frontier has a `Cⁿ` local graph description at every
-point is a Lipschitz domain with some uniform constant `L`. This is
-`TauCeti.exists_isLipschitzDomainWith_of_contDiffAt`, since the frontier of a bounded set is
+/-- *A bounded open set with $`C^n` boundary, $`n \ge 1`, is a Lipschitz domain.* When {lean}`E` is
+finite-dimensional, a bounded set whose frontier has a $`C^n` local graph description at every
+point is a Lipschitz domain with some uniform constant $`L`. This is
+{name}`TauCeti.exists_isLipschitzDomainWith_of_contDiffAt`, since the frontier of a bounded set is
 compact. -/
 theorem exists_isLipschitzDomainWith_of_isBounded_of_contDiff [FiniteDimensional ℝ E]
     {n : WithTop ℕ∞} (hn : 1 ≤ n) (hΩ : Bornology.IsBounded Omega)
@@ -162,11 +165,11 @@ theorem exists_isLipschitzDomainWith_of_isBounded_of_contDiff [FiniteDimensional
     obtain ⟨e, φ, a, b, hex, ha, hb, hφ0, hφ, hgraph⟩ := h x hx
     exact ⟨e, φ, a, b, hex, ha, hb, hφ0, hφ.contDiffAt.of_le hn, hgraph⟩
 
-/-- **A bounded open set with `C^{1,1}` boundary is a Lipschitz domain.** When `E` is
+/-- *A bounded open set with $`C^{1,1}` boundary is a Lipschitz domain.* When {lean}`E` is
 finite-dimensional, a bounded set whose frontier has, at every point, a local graph description
 by a differentiable function with locally Lipschitz derivative is a Lipschitz domain with some
-uniform constant `L`. Such a derivative is continuous, so this is the `C¹` case of
-`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff`. -/
+uniform constant $`L`. Such a derivative is continuous, so this is the $`C^1` case of
+{name}`TauCeti.exists_isLipschitzDomainWith_of_isBounded_of_contDiff`. -/
 theorem exists_isLipschitzDomainWith_of_isBounded_of_locallyLipschitz_fderiv
     [FiniteDimensional ℝ E] (hΩ : Bornology.IsBounded Omega)
     (h : ∀ x ∈ frontier Omega,
@@ -179,9 +182,9 @@ theorem exists_isLipschitzDomainWith_of_isBounded_of_locallyLipschitz_fderiv
     obtain ⟨e, φ, a, b, hex, ha, hb, hφ0, hφ, hDφ, hgraph⟩ := h x hx
     exact ⟨e, φ, a, b, hex, ha, hb, hφ0, contDiff_one_iff_fderiv.2 ⟨hφ, hDφ.continuous⟩, hgraph⟩
 
-/-- **A `Cⁿ` boundary, `n ≥ 2`, is a `C^{1,1}` boundary.** If the frontier of `Omega` has a `Cⁿ`
-local graph description at every point, then the same graphs are differentiable with locally
-Lipschitz derivative. -/
+/-- *A $`C^n` boundary, $`n \ge 2`, is a $`C^{1,1}` boundary.* If the frontier of {lean}`Omega` has
+a $`C^n` local graph description at every point, then the same graphs are differentiable with
+locally Lipschitz derivative. -/
 theorem locallyLipschitz_fderiv_graph_of_contDiff_graph {n : WithTop ℕ∞} (hn : 2 ≤ n)
     (h : ∀ x ∈ frontier Omega,
       ∃ (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ) (a b : ℝ),

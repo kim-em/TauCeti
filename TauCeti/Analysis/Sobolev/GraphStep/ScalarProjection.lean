@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 public import TauCeti.Analysis.Sobolev.W1p.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar projections of weak-derivative graph spaces
 
-Applying a continuous linear functional to an `F`-valued Sobolev field gives a scalar Sobolev
-function. `TauCeti.WeakDerivStep.toW1pL` bundles this operation as a bounded linear map into
-`W1p`, using the Riesz correspondence to turn the projected derivative into a gradient.
-Its value is the projected field, and its gradient pairs with a direction as the functional
-applied to the original weak derivative. For a field given by representatives rather than as a
-graph element, `TauCeti.W1p.exists_value_inner_gradient_ae_eq_clm_of_hasWeakFDerivOn` gives the
-scalar Sobolev function directly.
+Applying a continuous linear functional to an $`F`-valued Sobolev field gives a scalar Sobolev
+function. {forward}`TauCeti.WeakDerivStep.toW1pL` bundles this operation as a bounded linear map
+into {name (full := TauCeti.W1p)}`W1p`, using the Riesz correspondence to turn the projected
+derivative into a gradient. Its value is the projected field, and its gradient pairs with a
+direction as the functional applied to the original weak derivative. For a field given by
+representatives rather than as a graph element,
+{forward}`TauCeti.W1p.exists_value_inner_gradient_ae_eq_clm_of_hasWeakFDerivOn` gives the scalar
+Sobolev function directly.
 
-For finite-dimensional `F`, applying a scalar embedding `W^{1,p}(Ω) → L^{p⋆}(U)`, `U ⊆ Ω`, to
-every coordinate in a basis embeds the selected field into `L^{p⋆}(U; F)`
-(`TauCeti.WeakDerivStep.exists_lpEmbeddingL_of_ae_eq`).
+For finite-dimensional $`F`, applying a scalar embedding $`W^{1,p}(\Omega) \to L^{p^\star}(U)`,
+$`U \subseteq \Omega`, to every coordinate in a basis embeds the selected field into
+$`L^{p^\star}(U; F)` ({forward}`TauCeti.WeakDerivStep.exists_lpEmbeddingL_of_ae_eq`).
 
-The preceding space and its field-selection map remain arbitrary. This permits coordinatewise
-use of scalar Sobolev estimates without introducing a separate vector-valued Sobolev carrier.
-The construction uses `WeakDerivStep` and `W1p.mk`, whose weak derivatives are distributional.
+The preceding space and its field-selection map remain arbitrary. This permits coordinatewise use of
+scalar Sobolev estimates without introducing a separate vector-valued Sobolev carrier. The
+construction uses {name (full := TauCeti.WeakDerivStep)}`WeakDerivStep` and
+{name (full := TauCeti.W1p.mk)}`W1p.mk`, whose weak derivatives are distributional.
 
 ## Reference
 
-L. C. Evans, *Partial Differential Equations*, second edition, Chapter 5, §5.2.
+L. C. Evans, _Partial Differential Equations_, second edition, Chapter 5, §5.2.
 -/
 
 public section
@@ -45,7 +50,7 @@ section ScalarGradient
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Turn an `F`-valued derivative into the gradient of its scalar projection by `ℓ`,
+/-- Turn an {lean}`F`-valued derivative into the gradient of its scalar projection by {lean}`ℓ`,
 using the Riesz correspondence. -/
 def scalarGradientL (ℓ : F →L[ℝ] ℝ) : (E →L[ℝ] F) →L[ℝ] E :=
   (InnerProductSpace.toDual ℝ E).symm.toContinuousLinearEquiv.toContinuousLinearMap.comp
@@ -119,8 +124,8 @@ private theorem norm_mk_scalarProjection_le (base : X →L[ℝ] Lp F p (mu.restr
         · exact norm_weakFDeriv_le base u
     _ = (‖ℓ‖ * (‖base‖ + 1)) * ‖u‖ := by ring
 
-/-- Apply a continuous linear functional to the field selected by `base`, obtaining a scalar
-Sobolev function. Its operator norm is at most `‖ℓ‖ * (‖base‖ + 1)`. -/
+/-- Apply a continuous linear functional to the field selected by {lean}`base`, obtaining a scalar
+Sobolev function. Its operator norm is at most {lean}`‖ℓ‖ * (‖base‖ + 1)`. -/
 def toW1pL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F →L[ℝ] ℝ) :
     WeakDerivStep mu Omega p base →L[ℝ] W1p mu Omega p :=
   LinearMap.mkContinuous
@@ -136,8 +141,8 @@ def toW1pL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F →L[ℝ] �
           RingHom.id_apply]) }
     (‖ℓ‖ * (‖base‖ + 1)) (norm_mk_scalarProjection_le base ℓ)
 
-/-- Scalar projection commutes with the value map: its `Lᵖ` class is obtained by applying `ℓ`
-to the field selected by `base`. -/
+/-- Scalar projection commutes with the value map: its $`L^p` class is obtained by applying
+{lean}`ℓ` to the field selected by {lean}`base`. -/
 @[simp]
 theorem value_toW1pL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F →L[ℝ] ℝ)
     (u : WeakDerivStep mu Omega p base) :
@@ -145,7 +150,7 @@ theorem value_toW1pL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F �
   simp only [toW1pL, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk,
     W1p.value_mk]
 
-/-- The gradient of a scalar projection is the Riesz representative of `ℓ ∘ Du`. -/
+/-- The gradient of a scalar projection is the Riesz representative of $`\ell \circ Du`. -/
 @[simp]
 theorem gradient_toW1pL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F →L[ℝ] ℝ)
     (u : WeakDerivStep mu Omega p base) :
@@ -154,8 +159,8 @@ theorem gradient_toW1pL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F
   simp only [toW1pL, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk,
     W1p.gradient_mk]
 
-/-- Pairing the projected gradient with a direction applies `ℓ` to the original weak derivative
-in that direction, almost everywhere. -/
+/-- Pairing the projected gradient with a direction applies {lean}`ℓ` to the original weak
+derivative in that direction, almost everywhere. -/
 theorem inner_gradient_toW1pL_ae (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (ℓ : F →L[ℝ] ℝ) (u : WeakDerivStep mu Omega p base) :
     ∀ᵐ x ∂mu.restrict Omega, ∀ h : E,
@@ -166,9 +171,10 @@ theorem inner_gradient_toW1pL_ae (base : X →L[ℝ] Lp F p (mu.restrict Omega))
   rw [hx]
   exact inner_scalarGradientL_apply ℓ _ h
 
-/-- **Scalar projections of Sobolev fields are Sobolev functions.** If `u ∈ Lᵖ(Ω; F)` has a weak
-derivative `D ∈ Lᵖ` on `Ω` and `ℓ` is a continuous linear functional on `F`, then `ℓ ∘ u` is
-represented by an element of `W^{1,p}(Ω)` whose weak gradient pairs with `w` to `ℓ (D w)`. -/
+/-- *Scalar projections of Sobolev fields are Sobolev functions.* If $`u \in L^p(\Omega; F)` has a
+weak derivative $`D \in L^p` on $`\Omega` and {lean}`ℓ` is a continuous linear functional on
+{lean}`F`, then $`\mathcal{l} \circ u` is represented by an element of $`W^{1,p}(\Omega)` whose weak
+gradient pairs with $`w` to $`\ell(D(w))`. -/
 theorem _root_.TauCeti.W1p.exists_value_inner_gradient_ae_eq_clm_of_hasWeakFDerivOn
     {u : E → F} {D : E → E →L[ℝ] F} (hu : MemLp u p (mu.restrict Omega))
     (hD : MemLp D p (mu.restrict Omega)) (h : HasWeakFDerivOn mu Omega u D) (ℓ : F →L[ℝ] ℝ) :
@@ -191,12 +197,13 @@ theorem norm_toW1pL_le (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (ℓ : F 
   unfold toW1pL
   exact LinearMap.mkContinuous_norm_le _ (by positivity) _
 
-/-- **Coordinatewise lifting of a scalar embedding.** Let `U ⊆ Ω`. If a bounded linear map
-`S : W^{1,p}(Ω) → L^{p⋆}(U)` represents the values on `U` and `F` is finite-dimensional, then the
-field selected by `base` lies in `L^{p⋆}(U; F)`, continuously in the graph norm. In a basis of `F`,
-each coordinate of the field is a scalar Sobolev function (`TauCeti.WeakDerivStep.toW1pL`), to
-which `S` applies. For `U = Ω` this lifts an embedding `W^{1,p}(Ω) → L^{p⋆}(Ω)`; for a smaller
-`U` it lifts an interior embedding. -/
+/-- *Coordinatewise lifting of a scalar embedding.* Let $`U \subseteq \Omega`. If a bounded linear
+map $`S : W^{1,p}(\Omega) \to L^{p^\star}(U)` represents the values on {lean}`U` and {lean}`F` is
+finite-dimensional, then the field selected by {lean}`base` lies in $`L^{p^\star}(U; F)`,
+continuously in the graph norm. In a basis of {lean}`F`, each coordinate of the field is a scalar
+Sobolev function ({name}`TauCeti.WeakDerivStep.toW1pL`), to which {lean}`S` applies. For
+$`U = \Omega` this lifts an embedding $`W^{1,p}(\Omega) \to L^{p^\star}(\Omega)`; for a smaller
+{lean}`U` it lifts an interior embedding. -/
 theorem exists_lpEmbeddingL_of_ae_eq [FiniteDimensional ℝ F] {pstar : ENNReal}
     [Fact (1 ≤ pstar)] {U : Set E} (hU : U ⊆ Omega)
     (S : W1p mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict U))

@@ -18,78 +18,90 @@ import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher-order reflection of half-disc Sobolev maps
 
-For an open `Ω ⊆ ℂ`, the relatively open set `Ω ∩ {0 ≤ im}` of the closed upper half-plane carries
-the local Sobolev class `TauCeti.MemWkpLoc p (Ω ∩ {0 ≤ im}) k`: weak derivatives on its interior
-`Ω ∩ {0 < im}` (`TauCeti.interior_inter_setOf_im_nonneg`), with `Lᵖ` bounds on compact sets reaching
-the real axis. This file extends such maps across the axis by the order-`k` higher reflection
+For an open $`\Omega \subseteq \mathbb{C}`, the relatively open set
+$`\Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane carries the local Sobolev
+class $`\operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)`: weak derivatives
+on its interior $`\Omega \cap \{0 < \operatorname{im}\}`
+({name}`TauCeti.interior_inter_setOf_im_nonneg`), with $`L^p` bounds on compact sets reaching the
+real axis. This file extends such maps across the axis by the order-$`k` higher reflection
 
-`u (s - t i) = ∑ j, c j • u (s + t / (j + 1) i)` for `t > 0`,
+$`u(s - t i) = \sum_j c(j) \cdot u(s + \frac{t}{j + 1} i)` for $`t > 0`,
 
-whose weights `c = TauCeti.higherReflectionCoeff k` solve the Vandermonde system
-`∑ j, c j (-1 / (j + 1)) ^ i = 1` for `i < k`. On each normal slice it is
-`TauCeti.higherReflection` (`TauCeti.planarReflection_higherReflectionCoeff`); at `k = 1` it is the
-even reflection and at `k = 2` it extends `z.im` to itself
-(`TauCeti.planarReflection_higherReflectionCoeff_two_im`).
+whose weights $`c` given by {name}`TauCeti.higherReflectionCoeff` $`k` solve the Vandermonde system
+$`\sum_j c(j) \left(\frac{-1}{j + 1}\right)^i = 1` for $`i < k`. On each normal slice it is
+{name}`TauCeti.higherReflection` ({forward}`TauCeti.planarReflection_higherReflectionCoeff`); at
+$`k = 1` it is the even reflection and at $`k = 2` it extends $`\operatorname{im}(z)` to itself
+({forward}`TauCeti.planarReflection_higherReflectionCoeff_two_im`).
 
-The construction `TauCeti.planarReflection d g` allows arbitrary weights `d`. Its weak
-derivative across the axis is the reflection of the derivative: tangentially with the same
-weights, and in the normal direction with the weights `d j * higherReflectionNode j`, provided
-`∑ j, d j = 1` (`TauCeti.HasWeakFDerivOn.planarReflection`). No boundary condition on `g` is used:
-the moment condition matches the one-sided values. The proof changes variables on each reflected
-copy (`TauCeti.imDilation`) and integrates by parts up to the real axis, against test functions cut
-off near the axis by the pulled-back `TauCeti.normalCutoff`;
-in the normal direction the boundary layer is controlled because the combined test function
-vanishes on the axis. Iterating, the moment conditions of order below `k` give the order-`k`
-statement.
+The construction {forward}`TauCeti.planarReflection` with $`d` and $`g` allows arbitrary weights
+$`d`. Its weak derivative across the axis is the reflection of the derivative: tangentially with the
+same weights, and in the normal direction with the weights
+$`d(j) \cdot \operatorname{higherReflectionNode}(j)`, provided $`\sum_j d(j) = 1`
+({forward}`TauCeti.HasWeakFDerivOn.planarReflection`). No boundary condition on $`g` is used: the
+moment condition matches the one-sided values. The proof changes variables on each reflected copy
+({name}`TauCeti.imDilation`) and integrates by parts up to the real axis, against test functions cut
+off near the axis by the pulled-back {name}`TauCeti.normalCutoff`; in the normal direction the
+boundary layer is controlled because the combined test function vanishes on the axis. Iterating, the
+moment conditions of order below $`k` give the order-$`k` statement.
 
 ## Main declarations
 
-* `TauCeti.planarReflection`, `TauCeti.planarReflectionFDeriv`: the reflection with weights and
-  its candidate weak derivative.
-* `TauCeti.map_planarReflection`: linear maps commute with the reflection.
-* `TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_tendsto`: integration by parts up
-  to the real axis whenever the boundary-layer integrals `∫_{0 < im} χ imCutoffLayer n v.im • g`
-  tend to `0` (`TauCeti.imCutoffLayer`, with integrability
-  `TauCeti.MemLpLoc.integrableOn_mul_imCutoffLayer_smul`).
-* `TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` and its complex form
-  `TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_complex`: integration by parts on
-  the upper half-plane, up to the real axis, in a tangential direction or against a function
-  vanishing on the axis.
-* `TauCeti.HasWeakLineDerivOn.planarReflection_one`, `TauCeti.HasWeakLineDerivOn.planarReflection_I`
-  and `TauCeti.HasWeakFDerivOn.planarReflection`: weak gluing across the real axis.
-* `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff`: a map in `W^{k,p}_loc(Ω ∩ {0 ≤ im})`
-  extends to a map in `W^{k,p}_loc(Ω)` when the node dilations map the lower part of `Ω` into `Ω`;
-  the cases of discs centred on the real axis and of the whole plane are
-  `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball` and
-  `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_univ`. Near each point of
-  `Ω ∩ {0 ≤ im}` such a map agrees on the closed upper half-plane with a map in the class of a disc
-  (`TauCeti.MemWkpLoc.exists_ball_extension`). Local `Lᵖ` membership extends in the same way,
-  `TauCeti.MemLpLoc.planarReflection` and `TauCeti.MemLpLoc.planarReflection_ball`.
-* `TauCeti.continuousOn_planarReflection`: with weights of sum one, the reflection of a map
+* {forward}`TauCeti.planarReflection`, {forward}`TauCeti.planarReflectionFDeriv`: the reflection
+  with weights and its candidate weak derivative.
+* {forward}`TauCeti.map_planarReflection`: linear maps commute with the reflection.
+* {forward}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_tendsto`: integration by
+  parts up to the real axis whenever the boundary-layer integrals
+  $`\int_{\{0 < \operatorname{im}\}} \chi \cdot \operatorname{imCutoffLayer}(n, \operatorname{im} v) \cdot g`
+  tend to $`0` ({forward}`TauCeti.imCutoffLayer`, with integrability
+  {forward}`TauCeti.MemLpLoc.integrableOn_mul_imCutoffLayer_smul`).
+* {forward}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` and its complex form
+  {forward}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_complex`: integration by
+  parts on the upper half-plane, up to the real axis, in a tangential direction or against a
+  function vanishing on the axis.
+* {forward}`TauCeti.HasWeakLineDerivOn.planarReflection_one`,
+  {forward}`TauCeti.HasWeakLineDerivOn.planarReflection_I` and
+  {forward}`TauCeti.HasWeakFDerivOn.planarReflection`: weak gluing across the real axis.
+* {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff`: a map in
+  $`W^{k,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` extends to a map in
+  $`W^{k,p}_{\mathrm{loc}}(\Omega)` when the node dilations map the lower part of $`\Omega` into
+  $`\Omega`; the cases of discs centred on the real axis and of the whole plane are
+  {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_ball` and
+  {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_univ`. Near each point of
+  $`\Omega \cap \{0 \le \operatorname{im}\}` such a map agrees on the closed upper half-plane with a
+  map in the class of a disc ({forward}`TauCeti.MemWkpLoc.exists_ball_extension`). Local $`L^p`
+  membership extends in the same way, {forward}`TauCeti.MemLpLoc.planarReflection` and
+  {forward}`TauCeti.MemLpLoc.planarReflection_ball`.
+* {forward}`TauCeti.continuousOn_planarReflection`: with weights of sum one, the reflection of a map
   continuous up to the real axis is continuous across it.
-* `TendstoUniformlyOn.planarReflection`: uniform convergence up to the real axis gives uniform
-  convergence of the reflections; `TauCeti.planarReflection_sub`: the reflection commutes with
-  differences.
-* `TopologicalSpace.Opens.imDilation_higherReflectionNode_mem_reflectionCore`: the reflection core
-  of an open set `V` (`TopologicalSpace.Opens.reflectionCore`, from
-  `TauCeti.Analysis.Complex.ImDilation`), an open set between `V ∩ {0 ≤ im}` and `V`, is stable
-  under the node dilations below the real axis.
-* `TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore`: without any symmetry
-  of `Ω`, the reflection is in `W^{k,p}_loc` of the reflection core of `Ω`, an open set between
-  `Ω ∩ {0 ≤ im}` and `Ω`.
-* `TauCeti.eLpNorm_planarReflection_le`: the `Lᵖ(Ω)` bound by the `Lᵖ(Ω ∩ {0 ≤ im})` norm, with the
-  constant `TauCeti.higherReflectionBound k p` for the Vandermonde weights. The same bound for weak
-  derivatives of every order is in `TauCeti.Analysis.Sobolev.Local.Reflection.Bound`.
+* {forward}`TendstoUniformlyOn.planarReflection`: uniform convergence up to the real axis gives
+  uniform convergence of the reflections; {forward}`TauCeti.planarReflection_sub`: the reflection
+  commutes with differences.
+* {forward}`TopologicalSpace.Opens.imDilation_higherReflectionNode_mem_reflectionCore`: the
+  reflection core of an open set $`V` ({name}`TopologicalSpace.Opens.reflectionCore`, from
+  {module}`TauCeti.Analysis.Complex.ImDilation`), an open set between
+  $`V \cap \{0 \le \operatorname{im}\}` and $`V`, is stable under the node dilations below the real
+  axis.
+* {forward}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore`: without any
+  symmetry of $`\Omega`, the reflection is in $`W^{k,p}_{\mathrm{loc}}` of the reflection core of
+  $`\Omega`, an open set between $`\Omega \cap \{0 \le \operatorname{im}\}` and $`\Omega`.
+* {forward}`TauCeti.eLpNorm_planarReflection_le`: the $`L^p(\Omega)` bound by the
+  $`L^p(\Omega \cap \{0 \le \operatorname{im}\})` norm, with the constant
+  {forward_lean}`TauCeti.higherReflectionBound k p` for the Vandermonde weights. The same bound for
+  weak derivatives of every order is in
+  {module -checked}`TauCeti.Analysis.Sobolev.Local.Reflection.Bound`.
 
 ## References
 
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 5.19 (extension by higher
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 5.19 (extension by higher
   order reflection).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -106,11 +118,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-! ### Reflection with prescribed weights -/
 
-/-- Reflection of `g` across the real axis with weights `d j` at the normal dilations
-`higherReflectionNode j = -1 / (j + 1)`: it is `g z` for `0 ≤ z.im`, and
-`∑ j, d j • g (z.re + higherReflectionNode j * z.im * I)` for `z.im < 0`, which only samples `g` in
-the upper half-plane. With `d = higherReflectionCoeff k` this is the order-`k` higher reflection,
-`TauCeti.planarReflection_higherReflectionCoeff`. -/
+/-- Reflection of {lean}`g` across the real axis with weights $`d(j)` at the normal dilations
+{forward_lean}`higherReflectionNode j = -1 / (j + 1)`: it is {lean}`g z` for {lean}`0 ≤ z.im`, and
+{lean}`∑ j, d j • g (z.re + higherReflectionNode j * z.im * I)` for {lean}`z.im < 0`, which only
+samples {lean}`g` in the upper half-plane. With {lean}`d = higherReflectionCoeff k` this is the
+order-{lean}`k` higher reflection, {forward}`TauCeti.planarReflection_higherReflectionCoeff`. -/
 def planarReflection {k : ℕ} (d : Fin k → ℝ) (g : ℂ → F) (z : ℂ) : F :=
   if 0 ≤ z.im then g z else ∑ j, d j • g (imDilation (higherReflectionNode j) z)
 
@@ -120,7 +132,8 @@ variable {k : ℕ} {d : Fin k → ℝ} {g : ℂ → F}
 theorem planarReflection_of_nonneg (d : Fin k → ℝ) (g : ℂ → F) {z : ℂ} (hz : 0 ≤ z.im) :
     planarReflection d g z = g z := ite_eq_left hz
 
-/-- The reflection agrees with `g` almost everywhere on `U ∩ {0 ≤ im}`, for every set `U`. -/
+/-- The reflection agrees with {lean}`g` almost everywhere on {lean}`U ∩ {z : ℂ | 0 ≤ z.im}`, for
+every set {lean}`U`. -/
 theorem planarReflection_ae_eq_inter_setOf_im_nonneg (d : Fin k → ℝ) (g : ℂ → F) (U : Set ℂ) :
     planarReflection d g =ᵐ[volume.restrict (U ∩ {z | 0 ≤ z.im})] g :=
   ae_restrict_of_ae_restrict_of_subset inter_subset_right
@@ -132,9 +145,9 @@ theorem planarReflection_of_neg (d : Fin k → ℝ) (g : ℂ → F) {z : ℂ} (h
     planarReflection d g z = ∑ j, d j • g (imDilation (higherReflectionNode j) z) :=
   ite_eq_right hz.not_ge
 
-/-- A linear map commutes with the reflection: applying `A` to the reflection of `g` gives the
-reflection of `A ∘ g`. In particular the coordinates of a reflection in a basis are the reflections
-of the coordinates. -/
+/-- A linear map commutes with the reflection: applying {lean}`A` to the reflection of {lean}`g`
+gives the reflection of $`A \circ g`. In particular the coordinates of a reflection in a basis are
+the reflections of the coordinates. -/
 theorem map_planarReflection {G 𝓕 : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [FunLike 𝓕 F G] [LinearMapClass 𝓕 ℝ F G] (A : 𝓕) (d : Fin k → ℝ) (g : ℂ → F) (z : ℂ) :
     A (planarReflection d g z) = planarReflection d (fun w => A (g w)) z := by
@@ -153,7 +166,7 @@ theorem planarReflection_eq_indicator (d : Fin k → ℝ) (g : ℂ → F) :
   · simp [planarReflection, hz, indicator_of_mem (show z ∈ {z : ℂ | z.im < 0} from not_le.1 hz)]
 
 /-- With the Vandermonde weights, the reflection is the higher reflection of each normal slice
-`t ↦ g (z.re + t i)`. -/
+$`t \mapsto g(\operatorname{re} z + t i)`. -/
 theorem planarReflection_higherReflectionCoeff (k : ℕ) (g : ℂ → F) (z : ℂ) :
     planarReflection (higherReflectionCoeff k) g z =
       higherReflection k (fun t => g ⟨z.re, t⟩) z.im := by
@@ -178,8 +191,8 @@ theorem planarReflection_higherReflectionCoeff_two_im :
     (by rw [Polynomial.degree_X]; norm_num)) z.im
   simpa using h
 
-/-- The node dilations map the lower part of `Ω` into its upper part, provided they map the open
-lower part of `Ω` into `Ω`: points of the real axis are fixed. -/
+/-- The node dilations map the lower part of {lean}`Ω` into its upper part, provided they map the
+open lower part of {lean}`Ω` into {lean}`Ω`: points of the real axis are fixed. -/
 private theorem mapsTo_imDilation_higherReflectionNode {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     (j : Fin k) :
@@ -192,8 +205,9 @@ private theorem mapsTo_imDilation_higherReflectionNode {Ω : Set ℂ}
   · simpa [imDilation_apply_im] using
       mul_nonneg_of_nonpos_of_nonpos (higherReflectionNode_neg j).le hz
 
-/-- The reflection of every nonnegative-side `Lᵖ`-on-compacts map is `Lᵖ` on compacts, provided the
-dilations `higherReflectionNode j` map the lower part of `Ω` into `Ω`. -/
+/-- The reflection of every nonnegative-side $`L^p`-on-compacts map is $`L^p` on compacts, provided
+the dilations {forward_lean}`higherReflectionNode j` map the lower part of {lean}`Ω` into {lean}`Ω`.
+-/
 theorem MemLpLoc.planarReflection {p : ℝ≥0∞} {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     (hg : MemLpLoc p (Ω ∩ {z : ℂ | 0 ≤ z.im}) g) (d : Fin k → ℝ) :
@@ -220,9 +234,10 @@ theorem MemLpLoc.planarReflection {p : ℝ≥0∞} {Ω : Set ℂ}
     refine h.mono_measure (Measure.restrict_mono ?_ le_rfl)
     exact fun z hz => ⟨hz.2, (show z.im < 0 from hz.1).le⟩
 
-/-- **Continuity of the reflection.** If the node dilations map the lower part of `Ω` into `Ω` and
-the weights sum to one, the reflection of a map `g` continuous on `Ω ∩ {0 ≤ im}` is continuous on
-`Ω`: on the real axis every reflected copy takes the value of `g` itself. -/
+/-- *Continuity of the reflection.* If the node dilations map the lower part of {lean}`Ω` into
+{lean}`Ω` and the weights sum to one, the reflection of a map {lean}`g` continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` is continuous on {lean}`Ω`: on the real axis every
+reflected copy takes the value of {lean}`g` itself. -/
 theorem continuousOn_planarReflection (hd : ∑ j, d j = 1) {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     (hg : ContinuousOn g (Ω ∩ {z | 0 ≤ z.im})) :
@@ -251,10 +266,10 @@ theorem planarReflection_sub (d : Fin k → ℝ) (g₁ g₂ : ℂ → F) :
   · simp [hz]
   · simp [planarReflection_of_neg _ _ (not_le.1 hz), smul_sub, Finset.sum_sub_distrib]
 
-/-- **Uniform convergence of reflections.** If the node dilations map the lower part of `S` into
-`S`, then uniform convergence on `S ∩ {0 ≤ im}` gives uniform convergence of the reflections, with
-any weights, on `S`: below the real axis the reflection only samples the maps in
-`S ∩ {0 ≤ im}`. -/
+/-- *Uniform convergence of reflections.* If the node dilations map the lower part of {lean}`S` into
+{lean}`S`, then uniform convergence on {lean}`S ∩ {z : ℂ | 0 ≤ z.im}` gives uniform convergence of
+the reflections, with any weights, on {lean}`S`: below the real axis the reflection only samples the
+maps in {lean}`S ∩ {z : ℂ | 0 ≤ z.im}`. -/
 theorem _root_.TendstoUniformlyOn.planarReflection {ι : Type*} {l : Filter ι} {G : ι → ℂ → F}
     {S : Set ℂ} (hS : ∀ z ∈ S, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ S)
     (h : TendstoUniformlyOn G g l (S ∩ {z | 0 ≤ z.im})) (d : Fin k → ℝ) :
@@ -286,15 +301,16 @@ theorem _root_.TendstoUniformlyOn.planarReflection {ι : Type*} {l : Filter ι} 
 
 /-! ### Integration by parts up to the real axis -/
 
-/-- The coordinates `(z.im, z.re)` of `ℂ`, with the normal coordinate first, as in
-`TauCeti.normalHalfSpace`. -/
+/-- The coordinates $`(\operatorname{im} z, \operatorname{re} z)` of $`\mathbb{C}`, with the normal
+coordinate first, as in {name}`TauCeti.normalHalfSpace`. -/
 private def imReCLM : ℂ →L[ℝ] WithLp 2 (ℝ × ℝ) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ ℝ).symm.toContinuousLinearMap.comp (imCLM.prod reCLM)
 
 private theorem imReCLM_fst (z : ℂ) : (imReCLM z).fst = z.im := rfl
 
-/-- The boundary-layer cutoff `TauCeti.normalCutoff` of slope `n + 1`, pulled back to `ℂ`: zero
-where `(n + 1) z.im ≤ 1`, one where `(n + 1) z.im ≥ 2`. -/
+/-- The boundary-layer cutoff {name}`TauCeti.normalCutoff` of slope $`n + 1`, pulled back to
+$`\mathbb{C}`: zero where {lean}`((n : ℝ) + 1) * z.im ≤ 1`, one where
+{lean}`((n : ℝ) + 1) * z.im ≥ 2`. -/
 private def imCutoff (n : ℕ) (z : ℂ) : ℝ := normalCutoff 0 ((n : ℝ) + 1) (imReCLM z)
 
 /-- The boundary-layer cutoff is smooth. -/
@@ -309,7 +325,7 @@ private theorem hasFDerivAt_imCutoff (n : ℕ) (z : ℂ) :
   ext v
   simp [imReCLM_fst]
 
-/-- The boundary-layer cutoff vanishes where `(n + 1) z.im ≤ 1`. -/
+/-- The boundary-layer cutoff vanishes where {lean}`((n : ℝ) + 1) * z.im ≤ 1`. -/
 private theorem imCutoff_eq_zero {n : ℕ} {z : ℂ} (hz : ((n : ℝ) + 1) * z.im ≤ 1) :
     imCutoff n z = 0 :=
   normalCutoff_eq_zero (by simpa [imReCLM_fst] using hz)
@@ -341,7 +357,7 @@ private theorem eventually_imCutoff_arg {z : ℂ} (hz : 0 < z.im) :
       ((tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds).atTop_mul_const hz)
   exact h.eventually_gt_atTop 1
 
-/-- A continuous factor supported in the support of a compactly supported `χ` makes a function
+/-- A continuous factor supported in the support of a compactly supported {lean}`χ` makes a function
 that is locally integrable up to the real axis integrable on the open upper half-plane. -/
 private theorem MemLpLoc.integrableOn_smul_setOf_im_pos {Ω : Opens ℂ} {h : ℂ → F}
     (hh : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) h) {β : Type*} [Zero β] {χ : ℂ → β}
@@ -371,13 +387,14 @@ private theorem tendsto_setIntegral_imCutoff_smul {f : ℂ → F}
         linarith
       simp only [imCutoff, normalCutoff_eq_one h2, one_smul]
 
-/-- The **boundary layer** of the integration by parts up to the real axis: the derivative, in a
-direction with imaginary part `a`, of the cutoff `smoothTransition ((n + 1) im z - 1)` that
-vanishes where `(n + 1) im z ≤ 1` and is one where `(n + 1) im z ≥ 2`. -/
+/-- The *boundary layer* of the integration by parts up to the real axis: the derivative, in a
+direction with imaginary part {lean}`a`, of the cutoff
+{lean}`Real.smoothTransition (((n : ℝ) + 1) * z.im - 1)` that vanishes where $`(n + 1) im z \le 1`
+and is one where $`(n + 1) im z \ge 2`. -/
 def imCutoffLayer (n : ℕ) (a : ℝ) (z : ℂ) : ℝ :=
   deriv Real.smoothTransition (((n : ℝ) + 1) * z.im - 1) * (((n : ℝ) + 1) * a)
 
-/-- The defining formula of `TauCeti.imCutoffLayer`. -/
+/-- The defining formula of {name}`TauCeti.imCutoffLayer`. -/
 theorem imCutoffLayer_def (n : ℕ) (a : ℝ) (z : ℂ) :
     imCutoffLayer n a z =
       deriv Real.smoothTransition (((n : ℝ) + 1) * z.im - 1) * (((n : ℝ) + 1) * a) :=
@@ -393,7 +410,7 @@ theorem imCutoffLayer_of_im_nonpos {n : ℕ} {a : ℝ} {z : ℂ} (hz : z.im ≤ 
     imCutoffLayer n a z = 0 := by
   rw [imCutoffLayer_def, Real.smoothTransition.deriv_of_nonpos (imCutoff_arg_neg hz).le, zero_mul]
 
-/-- The boundary layer vanishes where `(n + 1) im z ≥ 2`, where the cutoff is one. -/
+/-- The boundary layer vanishes where $`(n + 1) im z \ge 2`, where the cutoff is one. -/
 theorem imCutoffLayer_of_two_le {n : ℕ} {a : ℝ} {z : ℂ} (hz : 2 ≤ ((n : ℝ) + 1) * z.im) :
     imCutoffLayer n a z = 0 := by
   rw [imCutoffLayer_def, Real.smoothTransition.deriv_of_one_le (by linarith), zero_mul]
@@ -403,8 +420,8 @@ theorem imCutoffLayer_of_two_le {n : ℕ} {a : ℝ} {z : ℂ} (hz : 2 ≤ ((n : 
 theorem imCutoffLayer_zero_right (n : ℕ) (z : ℂ) : imCutoffLayer n 0 z = 0 := by
   simp [imCutoffLayer_def]
 
-/-- The boundary layer of slope `n + 1` in a direction with imaginary part `a` is at most
-`B (n + 1) |a|`, for a constant `B` bounding the derivative of the transition function. -/
+/-- The boundary layer of slope $`n + 1` in a direction with imaginary part $`a` is at most
+$`B (n + 1) |a|`, for a constant $`B` bounding the derivative of the transition function. -/
 theorem exists_abs_imCutoffLayer_le :
     ∃ B, 0 ≤ B ∧ ∀ (n : ℕ) (a : ℝ) (z : ℂ), |imCutoffLayer n a z| ≤ B * (((n : ℝ) + 1) * |a|) := by
   obtain ⟨B, hB⟩ := (Real.smoothTransition.contDiff.continuous_deriv le_rfl).norm
@@ -415,9 +432,9 @@ theorem exists_abs_imCutoffLayer_le :
   rw [imCutoffLayer_def, abs_mul, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (n : ℝ) + 1)]
   gcongr
 
-/-- A function locally integrable up to the real axis, times `χ` and the boundary layer, is
-integrable on the open upper half-plane, for `χ` continuous with compact support meeting
-`{0 ≤ im}` inside `Ω`. -/
+/-- A function locally integrable up to the real axis, times {lean}`χ` and the boundary layer, is
+integrable on the open upper half-plane, for {lean}`χ` continuous with compact support meeting
+{lean}`{z : ℂ | 0 ≤ z.im}` inside {lean}`Ω`. -/
 theorem MemLpLoc.integrableOn_mul_imCutoffLayer_smul {Ω : Opens ℂ} {g : ℂ → F}
     (hg : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g) {χ : ℂ → ℝ} (hχ : Continuous χ)
     (hχc : HasCompactSupport χ) (hχΩ : tsupport χ ∩ {z : ℂ | 0 ≤ z.im} ⊆ Ω) (n : ℕ) (a : ℝ) :
@@ -425,8 +442,8 @@ theorem MemLpLoc.integrableOn_mul_imCutoffLayer_smul {Ω : Opens ℂ} {g : ℂ �
   hg.integrableOn_smul_setOf_im_pos hχc hχΩ (hχ.mul (continuous_imCutoffLayer n a))
     tsupport_mul_subset_left
 
-/-- The weak derivative identity tested against `imCutoff n * χ`, which is supported in the open
-upper part of `Ω`: the bulk terms plus the boundary layer. -/
+/-- The weak derivative identity tested against {lean}`imCutoff n * χ`, which is supported in the
+open upper part of {lean}`Ω`: the bulk terms plus the boundary layer. -/
 private theorem setIntegral_imCutoff_identity {Ω : Opens ℂ} {g g' : ℂ → F} {v : ℂ}
     (hgW : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g g' v)
     (hg : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
@@ -474,11 +491,13 @@ private theorem setIntegral_imCutoff_identity {Ω : Opens ℂ} {g g' : ℂ → F
     (hg.integrableOn_mul_imCutoffLayer_smul hχ.continuous hχc hχΩ n v.im)]
   simpa only [add_smul] using hθ
 
-/-- **Integration by parts up to the real axis, given a vanishing boundary layer.** Let `g'` be a
-weak derivative of `g` in the direction `v` on the upper part of `Ω`, with `g` and `g'` integrable
-on compact subsets of `Ω ∩ {0 ≤ im}`, and let `χ` be smooth with compact support meeting
-`{0 ≤ im}` inside `Ω`. If the boundary-layer integrals `∫_{0 < im} χ imCutoffLayer n v.im • g`
-(`TauCeti.imCutoffLayer`) tend to `0`, the integration-by-parts identity holds on the upper
+/-- *Integration by parts up to the real axis, given a vanishing boundary layer.* Let {lean}`g'` be
+a weak derivative of {lean}`g` in the direction {lean}`v` on the upper part of {lean}`Ω`, with
+{lean}`g` and {lean}`g'` integrable on compact subsets of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, and let {lean}`χ` be smooth with compact support meeting
+{lean}`{z : ℂ | 0 ≤ z.im}` inside {lean}`Ω`. If the boundary-layer integrals
+$`\int_{\{0 < \operatorname{im}\}} \chi \cdot \operatorname{imCutoffLayer}(n, \operatorname{im} v) \cdot g`
+({name}`TauCeti.imCutoffLayer`) tend to $`0`, the integration-by-parts identity holds on the upper
 half-plane. -/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_tendsto {Ω : Opens ℂ}
     {g g' : ℂ → F} {v : ℂ}
@@ -503,9 +522,9 @@ theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_tendsto {Ω : Opens
   exact tendsto_nhds_unique (hlim.congr (setIntegral_imCutoff_identity hgW hg hχ hχc hχΩ))
     h3.neg
 
-/-- The boundary layer against a test function vanishing on the real axis tends to `0`: there
-`|χ| ≤ M im` while the layer is `O(n)` on the strip `{(n + 1) im ≤ 2}`, so the integrand is
-dominated by a multiple of `‖g‖` on the support of `χ`. -/
+/-- The boundary layer against a test function vanishing on the real axis tends to $`0`: there
+$`|\chi| \le M im` while the layer is $`O(n)` on the strip $`\{(n + 1) \operatorname{im} \le 2\}`,
+so the integrand is dominated by a multiple of $`\|g\|` on the support of {lean}`χ`. -/
 private theorem tendsto_setIntegral_imCutoffLayer_of_eq_zero_on_real {Ω : Opens ℂ} {g : ℂ → F}
     (hg : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g) {χ : ℂ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχc : HasCompactSupport χ) (hχΩ : tsupport χ ∩ {z : ℂ | 0 ≤ z.im} ⊆ Ω)
@@ -551,11 +570,12 @@ private theorem tendsto_setIntegral_imCutoffLayer_of_eq_zero_on_real {Ω : Opens
   · exact tendsto_const_nhds.congr' <| (eventually_imCutoff_arg hz).mono fun n hn => by
       simp [imCutoffLayer_of_two_le (by linarith : 2 ≤ ((n : ℝ) + 1) * z.im)]
 
-/-- **Integration by parts up to the real axis.** Let `g'` be a weak derivative of `g` in the
-direction `v` on the upper part of `Ω`, with `g` and `g'` integrable on compact subsets of
-`Ω ∩ {0 ≤ im}`. Then the integration-by-parts identity on the upper half-plane holds against every
-smooth compactly supported `χ` whose support meets `{0 ≤ im}` inside `Ω`, provided `v` is tangent to
-the real axis or `χ` vanishes on it. -/
+/-- *Integration by parts up to the real axis.* Let {lean}`g'` be a weak derivative of {lean}`g` in
+the direction {lean}`v` on the upper part of {lean}`Ω`, with {lean}`g` and {lean}`g'` integrable on
+compact subsets of $`\Omega \cap \{0 \le \operatorname{im}\}`. Then the integration-by-parts
+identity on the upper half-plane holds against every smooth compactly supported {lean}`χ` whose
+support meets {lean}`{z : ℂ | 0 ≤ z.im}` inside {lean}`Ω`, provided {lean}`v` is tangent to the real
+axis or {lean}`χ` vanishes on it. -/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg {Ω : Opens ℂ} {g g' : ℂ → F} {v : ℂ}
     (hgW : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g g' v)
     (hg : MemLpLoc 1 ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
@@ -569,10 +589,10 @@ theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg {Ω : Opens ℂ} {g g'
   · simp [hv]
   · exact tendsto_setIntegral_imCutoffLayer_of_eq_zero_on_real hg hχ hχc hχΩ hχ0 v.im
 
-/-- **Integration by parts up to the real axis, complex form.** The identity of
-`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` for a complex-valued `χ` and values
-in a complex space: it follows by splitting `χ` into its real and imaginary parts, the imaginary
-part acting through `I • g`. -/
+/-- *Integration by parts up to the real axis, complex form.* The identity of
+{name}`TauCeti.HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg` for a complex-valued {lean}`χ` and
+values in a complex space: it follows by splitting {lean}`χ` into its real and imaginary parts, the
+imaginary part acting through $`I \cdot g`. -/
 theorem HasWeakLineDerivOn.setIntegral_fderiv_smul_eq_neg_of_complex {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℂ G] {Ω : Opens ℂ} {g g' : ℂ → G} {v : ℂ}
     (hgW : HasWeakLineDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) g g' v)
@@ -626,8 +646,8 @@ private theorem preimage_imDilation_node {k : ℕ} (j : Fin k) :
   ext z
   simp [mul_pos_iff, higherReflectionNode_neg j, (higherReflectionNode_neg j).not_gt]
 
-/-- Undoing a node dilation on a function supported in `Ω` gives a function whose support meets
-`{0 ≤ im}` inside `Ω`. -/
+/-- Undoing a node dilation on a function supported in {lean}`Ω` gives a function whose support
+meets {lean}`{z : ℂ | 0 ≤ z.im}` inside {lean}`Ω`. -/
 private theorem tsupport_comp_imDilation_inv_subset {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     (j : Fin k) {f : ℂ → ℝ} (hfΩ : tsupport f ⊆ Ω) :
@@ -640,9 +660,9 @@ private theorem tsupport_comp_imDilation_inv_subset {Ω : Set ℂ}
   have h := (mapsTo_imDilation_higherReflectionNode hΩ j ⟨hfΩ hw', hz0⟩).1
   rwa [imDilation_imDilation, mul_inv_cancel₀ hn.ne, imDilation_one_apply] at h
 
-/-- **Splitting a pairing with the reflection.** Against a compactly supported continuous `f`
-with support in `Ω`, the reflection pairs as `h` on the upper half-plane plus, for each node, the
-pairing of `h` with the undilated factor, weighted by the inverse Jacobian. -/
+/-- *Splitting a pairing with the reflection.* Against a compactly supported continuous {lean}`f`
+with support in {lean}`Ω`, the reflection pairs as {lean}`h` on the upper half-plane plus, for each
+node, the pairing of {lean}`h` with the undilated factor, weighted by the inverse Jacobian. -/
 private theorem integral_smul_planarReflection {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {h : ℂ → F} (hh : MemLpLoc 1 (Ω ∩ {z : ℂ | 0 ≤ z.im}) h) (d : Fin k → ℝ) {f : ℂ → ℝ}
@@ -694,10 +714,11 @@ private theorem integral_smul_planarReflection {Ω : Set ℂ}
     · simp_rw [smul_comm (f _) (d j)]
       exact (hcopyint j).smul (d j)
 
-/-- **Weak gluing in the tangential direction.** If `g'` is the weak derivative of `g` along the
-real axis on the upper part of `Ω`, with both integrable on compact subsets of `Ω ∩ {0 ≤ im}`, then
-for every choice of weights the reflection of `g'` is the weak derivative of the reflection of `g`
-along the real axis on all of `Ω`. -/
+/-- *Weak gluing in the tangential direction.* If {lean}`g'` is the weak derivative of {lean}`g`
+along the real axis on the upper part of {lean}`Ω`, with both integrable on compact subsets of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, then for every choice of weights the reflection of
+{lean}`g'` is the weak derivative of the reflection of {lean}`g` along the real axis on all of
+{lean}`Ω`. -/
 theorem HasWeakLineDerivOn.planarReflection_one {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {g g' : ℂ → F}
@@ -731,12 +752,13 @@ theorem HasWeakLineDerivOn.planarReflection_one {Ω : Opens ℂ}
   simp only [Function.comp_def, fderiv_comp_imDilation_apply hφd, imDilation_apply_one] at hψ
   exact hψ
 
-/-- **Weak gluing in the normal direction.** If `g'` is the weak derivative of `g` in the normal
-direction `I` on the upper part of `Ω`, with both integrable on compact subsets of `Ω ∩ {0 ≤ im}`,
-and the weights sum to one, then the reflection of `g'` with the weights
-`d j * higherReflectionNode j` is the weak derivative of the reflection of `g` in the direction `I`
-on all of `Ω`. The condition on the weights matches the two one-sided values on the real axis; no
-boundary condition on `g` is needed. -/
+/-- *Weak gluing in the normal direction.* If {lean}`g'` is the weak derivative of {lean}`g` in the
+normal direction {name}`I` on the upper part of {lean}`Ω`, with both integrable on compact subsets
+of $`\Omega \cap \{0 \le \operatorname{im}\}`, and the weights sum to one, then the reflection of
+{lean}`g'` with the weights $`d(j) \cdot \operatorname{higherReflectionNode}(j)` is the weak
+derivative of the reflection of {lean}`g` in the direction {name}`I` on all of {lean}`Ω`. The
+condition on the weights matches the two one-sided values on the real axis; no boundary condition on
+{lean}`g` is needed. -/
 theorem HasWeakLineDerivOn.planarReflection_I {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {g g' : ℂ → F}
@@ -837,10 +859,11 @@ theorem HasWeakLineDerivOn.planarReflection_I {Ω : Opens ℂ}
     Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.sum_smul, hd, one_smul]
   abel
 
-/-- The candidate weak derivative of `planarReflection d g`: the tangential component is the
-reflection of the tangential derivative, and the normal component is the reflection of the normal
-derivative with the weights `d j * higherReflectionNode j`. Below the axis it is the chain-rule
-expression `TauCeti.planarReflectionFDeriv_of_neg`. -/
+/-- The candidate weak derivative of {lean}`planarReflection (F := F) d` applied to a function
+$`g` with derivative {lean}`Dg`: the tangential component is the reflection of the tangential
+derivative, and the normal component is the reflection of the normal derivative with the weights
+$`d(j) \cdot \operatorname{higherReflectionNode}(j)`. Below the axis it is the chain-rule
+expression {forward}`TauCeti.planarReflectionFDeriv_of_neg`. -/
 def planarReflectionFDeriv (d : Fin k → ℝ) (Dg : ℂ → ℂ →L[ℝ] F) (z : ℂ) : ℂ →L[ℝ] F :=
   ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ F reCLM (planarReflection d (fun w => Dg w 1) z) +
     ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ F imCLM
@@ -889,9 +912,9 @@ theorem planarReflectionFDeriv_of_neg (d : Fin k → ℝ) (Dg : ℂ → ℂ →L
   rw [hv, imDilation_apply_re, imDilation_apply_im]
   module
 
-/-- The candidate derivative `planarReflectionFDeriv d Dg` of a reflection is locally `Lᵖ` when
-`Dg` is locally `Lᵖ` up to the real axis, for any weights, provided the node dilations map the
-lower part of `Ω` into `Ω`. -/
+/-- The candidate derivative {lean}`planarReflectionFDeriv d Dg` of a reflection is locally $`L^p`
+when {lean}`Dg` is locally $`L^p` up to the real axis, for any weights, provided the node dilations
+map the lower part of {lean}`Ω` into {lean}`Ω`. -/
 theorem MemLpLoc.planarReflectionFDeriv {p : ℝ≥0∞} {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {Dg : ℂ → ℂ →L[ℝ] F} (hDg : MemLpLoc p (Ω ∩ {z : ℂ | 0 ≤ z.im}) Dg) (d : Fin k → ℝ) :
@@ -905,9 +928,11 @@ theorem MemLpLoc.planarReflectionFDeriv {p : ℝ≥0∞} {Ω : Set ℂ}
   funext z
   simp [TauCeti.planarReflectionFDeriv]
 
-/-- **Weak gluing of the full derivative.** If `Dg` is the weak derivative of `g` on the upper
-part of `Ω`, both integrable on compact subsets of `Ω ∩ {0 ≤ im}`, and the weights sum to one, then
-`planarReflectionFDeriv d Dg` is the weak derivative of `planarReflection d g` on all of `Ω`. -/
+/-- *Weak gluing of the full derivative.* If {lean}`Dg` is the weak derivative of {lean}`g` on the
+upper part of {lean}`Ω`, both integrable on compact subsets of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, and the weights sum to one, then
+{lean}`planarReflectionFDeriv d Dg` is the weak derivative of {lean}`planarReflection d g` on all of
+{lean}`Ω`. -/
 theorem HasWeakFDerivOn.planarReflection {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {g : ℂ → F} {Dg : ℂ → ℂ →L[ℝ] F}
@@ -926,9 +951,9 @@ theorem HasWeakFDerivOn.planarReflection {Ω : Opens ℂ}
 
 /-! ### Higher-order Sobolev membership -/
 
-/-- **Reflection preserves local Sobolev membership at order `m`**, for weights whose moments of
-order below `m` against the nodes are one: the normal derivatives of order below `m` then match
-across the real axis. -/
+/-- *Reflection preserves local Sobolev membership at order {lean}`m`*, for weights whose moments of
+order below {lean}`m` against the nodes are one: the normal derivatives of order below {lean}`m`
+then match across the real axis. -/
 theorem MemWkpLoc.planarReflection {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {m : ℕ} {d : Fin k → ℝ} (hd : ∀ i < m, ∑ j, d j * higherReflectionNode j ^ i = 1)
@@ -954,10 +979,11 @@ theorem MemWkpLoc.planarReflection {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens �
     funext z
     simp [planarReflectionFDeriv]
 
-/-- **Higher-order reflection extends half-disc Sobolev maps.** A map in `W^{k,p}_loc` of the
-relatively open set `Ω ∩ {0 ≤ im}`, with derivatives tested in `Ω ∩ {0 < im}` and `Lᵖ` bounds up to
-the real axis, extends by the order-`k` reflection with the Vandermonde weights to a map in
-`W^{k,p}_loc(Ω)`. -/
+/-- *Higher-order reflection extends half-disc Sobolev maps.* A map in $`W^{k,p}_{\mathrm{loc}}` of
+the relatively open set $`\Omega \cap \{0 \le \operatorname{im}\}`, with derivatives tested in
+$`\Omega \cap \{0 < \operatorname{im}\}` and $`L^p` bounds up to the real axis, extends by the
+order-{lean}`k` reflection with the Vandermonde weights to a map in
+$`W^{k,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Opens ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     {u : ℂ → F} (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u) :
@@ -976,8 +1002,9 @@ theorem imDilation_higherReflectionNode_mem_ball (x : ℝ) (r : ℝ) {k : ℕ} (
     _ ≤ ‖z - x‖ := norm_imDilation_le (abs_higherReflectionNode_le_one j) _
     _ < r := hz
 
-/-- **Extension from a half-disc to the disc.** For a disc `D` centred on the real axis, a map in
-`W^{k,p}_loc(D ∩ {0 ≤ im})` extends by the order-`k` higher reflection to a map in `W^{k,p}_loc(D)`.
+/-- *Extension from a half-disc to the disc.* For a disc $`D` centred on the real axis, a map in
+$`W^{k,p}_{\mathrm{loc}}(D \cap \{0 \le \operatorname{im}\})` extends by the order-{lean}`k` higher
+reflection to a map in $`W^{k,p}_{\mathrm{loc}}(D)`.
 -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff_ball {p : ℝ≥0∞} (hp : 1 ≤ p) (x r : ℝ)
     {u : ℂ → F} (hu : MemWkpLoc p (Metric.ball (x : ℂ) r ∩ {z | 0 ≤ z.im}) k u) :
@@ -985,14 +1012,14 @@ theorem MemWkpLoc.planarReflection_higherReflectionCoeff_ball {p : ℝ≥0∞} (
   MemWkpLoc.planarReflection_higherReflectionCoeff (Ω := ⟨_, Metric.isOpen_ball⟩) hp
     (fun _ hz _ j => imDilation_higherReflectionNode_mem_ball x r j hz) hu
 
-/-- The reflection of a locally `Lᵖ` map on a half-disc centred on the real axis is locally `Lᵖ`
+/-- The reflection of a locally $`L^p` map on a half-disc centred on the real axis is locally $`L^p`
 on the disc, for any weights. -/
 theorem MemLpLoc.planarReflection_ball {p : ℝ≥0∞} (x r : ℝ) {u : ℂ → F}
     (hu : MemLpLoc p (Metric.ball (x : ℂ) r ∩ {z | 0 ≤ z.im}) u) (d : Fin k → ℝ) :
     MemLpLoc p (Metric.ball (x : ℂ) r) (TauCeti.planarReflection d u) :=
   hu.planarReflection (fun _ hz _ j => imDilation_higherReflectionNode_mem_ball x r j hz) d
 
-/-- **Extension from the closed half-plane to the plane.** -/
+/-- *Extension from the closed half-plane to the plane.* -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff_univ {p : ℝ≥0∞} (hp : 1 ≤ p)
     {u : ℂ → F} (hu : MemWkpLoc p {z : ℂ | 0 ≤ z.im} k u) :
     MemWkpLoc p univ k (TauCeti.planarReflection (higherReflectionCoeff k) u) :=
@@ -1008,8 +1035,8 @@ theorem _root_.TopologicalSpace.Opens.imDilation_higherReflectionNode_mem_reflec
   Opens.imDilation_mem_reflectionCore (abs_le.1 (abs_higherReflectionNode_le_one j)) hz him
 
 /-- The node dilations map the open lower part of a reflection core into the core: the form of the
-stability hypothesis taken by `TauCeti.planarReflection` lemmas such as
-`TauCeti.continuousOn_planarReflection`. -/
+stability hypothesis taken by {name}`TauCeti.planarReflection` lemmas such as
+{name}`TauCeti.continuousOn_planarReflection`. -/
 theorem _root_.TopologicalSpace.Opens.imDilation_higherReflectionNode_mem_reflectionCore_of_im_neg
     {V : Opens ℂ} {n : ℕ} : ∀ z ∈ (V.reflectionCore : Set ℂ), z.im < 0 → ∀ j : Fin n,
       imDilation (higherReflectionNode j) z ∈ (V.reflectionCore : Set ℂ) :=
@@ -1017,10 +1044,11 @@ theorem _root_.TopologicalSpace.Opens.imDilation_higherReflectionNode_mem_reflec
 
 /-! ### Reflection near a relatively open subset of the closed upper half-plane -/
 
-/-- **Reflection near a relatively open subset of the closed upper half-plane.** The order-`k`
-higher reflection of `u ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k` is in `MemWkpLoc p V k` on the reflection
-core `V = Ω.reflectionCore`, an open set between `Ω ∩ {0 ≤ im}` and `Ω`. No symmetry of `Ω` is
-assumed. -/
+/-- *Reflection near a relatively open subset of the closed upper half-plane.* The order-{lean}`k`
+higher reflection of {lean}`MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u` is in
+{name}`TauCeti.MemWkpLoc` $`p` $`V` $`k` on the reflection core $`V` = {lean}`Ω.reflectionCore`, an
+open set between $`\Omega \cap \{0 \le \operatorname{im}\}` and {lean}`Ω`. No symmetry of {lean}`Ω`
+is assumed. -/
 theorem MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore {p : ℝ≥0∞}
     (hp : 1 ≤ p) {Ω : Opens ℂ} {u : ℂ → F} (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k u) :
     MemWkpLoc p Ω.reflectionCore k (TauCeti.planarReflection (higherReflectionCoeff k) u) :=
@@ -1028,7 +1056,7 @@ theorem MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore {p : ℝ
     Opens.imDilation_higherReflectionNode_mem_reflectionCore_of_im_neg
     (by rwa [Opens.coe_reflectionCore_inter_setOf_im_nonneg])
 
-/-- At order one the reflection node is `-1`, so the node dilation is complex conjugation. -/
+/-- At order one the reflection node is $`-1`, so the node dilation is complex conjugation. -/
 theorem imDilation_higherReflectionNode_fin_one (j : Fin 1) (z : ℂ) :
     imDilation (higherReflectionNode j) z = conj z := by
   rw [Fin.fin_one_eq_zero j, imDilation_apply, higherReflectionNode_eq]
@@ -1042,7 +1070,7 @@ theorem imDilation_higherReflectionNode_fin_one_eq_conjCLE (j : Fin 1) :
 
 /-- If conjugation maps the lower part of a set into the set, so does the node dilation of the
 order-one reflection, which is conjugation: the stability hypothesis of the
-`TauCeti.planarReflection` lemmas with a single weight. -/
+{name}`TauCeti.planarReflection` lemmas with a single weight. -/
 theorem imDilation_higherReflectionNode_fin_one_mem {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → conj z ∈ Ω) :
     ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin 1, imDilation (higherReflectionNode j) z ∈ Ω :=
@@ -1050,9 +1078,10 @@ theorem imDilation_higherReflectionNode_fin_one_mem {Ω : Set ℂ}
     rw [imDilation_higherReflectionNode_fin_one]
     exact hΩ z hz hneg
 
-/-- Every weak derivative on the open upper part of a member of `W^{m+1,p}_loc(Ω ∩ {0 ≤ im})` is in
-`W^{m,p}_loc(Ω ∩ {0 ≤ im})`, not only the one supplied by the definition: the two agree off the
-axis, which is a null set. -/
+/-- Every weak derivative on the open upper part of a member of
+$`W^{m+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` is in
+$`W^{m,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`, not only the one supplied by the
+definition: the two agree off the axis, which is a null set. -/
 theorem MemWkpLoc.memWkpLoc_of_hasWeakFDerivOn_inter_setOf_im_nonneg {p : ℝ≥0∞} {m : ℕ}
     {Ω : Opens ℂ} {u : ℂ → F} (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (m + 1) u)
     {D : ℂ → ℂ →L[ℝ] F}
@@ -1063,17 +1092,18 @@ theorem MemWkpLoc.memWkpLoc_of_hasWeakFDerivOn_inter_setOf_im_nonneg {p : ℝ≥
     (by rw [Measure.restrict_congr_set (inter_setOf_im_nonneg_ae_eq_interior Ω)]
         exact hD'.ae_eq hD)
 
-/-- Every weak derivative of a half-disc Sobolev map is locally `Lᵖ` up to the real axis: the
-case `m = 0` of `TauCeti.MemWkpLoc.memWkpLoc_of_hasWeakFDerivOn_inter_setOf_im_nonneg`. -/
+/-- Every weak derivative of a half-disc Sobolev map is locally $`L^p` up to the real axis: the
+case $`m = 0` of {name}`TauCeti.MemWkpLoc.memWkpLoc_of_hasWeakFDerivOn_inter_setOf_im_nonneg`. -/
 theorem MemWkpLoc.memLpLoc_of_hasWeakFDerivOn_inter_setOf_im_nonneg {p : ℝ≥0∞} {Ω : Opens ℂ}
     {u : ℂ → F} (hu : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) 1 u) {D : ℂ → ℂ →L[ℝ] F}
     (hD : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) u D) :
     MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) D :=
   memWkpLoc_zero_iff.1 (hu.memWkpLoc_of_hasWeakFDerivOn_inter_setOf_im_nonneg hD)
 
-/-- Near a point `w` of the closed upper half-plane in an open set `V`, a member of the half-disc
-class on `V ∩ {0 ≤ im}` agrees on the closed upper half-plane with a member of the class on a
-disc about `w`: the higher-order reflection when `w` is real, and the map itself otherwise. -/
+/-- Near a point {lean}`w` of the closed upper half-plane in an open set {lean}`V`, a member of the
+half-disc class on $`V \cap \{0 \le \operatorname{im}\}` agrees on the closed upper half-plane with
+a member of the class on a disc about {lean}`w`: the higher-order reflection when {lean}`w` is real,
+and the map itself otherwise. -/
 theorem MemWkpLoc.exists_ball_extension {p : ℝ≥0∞} (hp : 1 ≤ p) {V : Set ℂ} (hV : IsOpen V)
     {u : ℂ → F} (hu : MemWkpLoc p (V ∩ {z | 0 ≤ z.im}) k u) {w : ℂ} (hw : w ∈ V)
     (hw0 : 0 ≤ w.im) : ∃ r > 0, ∃ v : ℂ → F, MemWkpLoc p (Metric.ball w r) k v ∧
@@ -1094,11 +1124,11 @@ theorem MemWkpLoc.exists_ball_extension {p : ℝ≥0∞} (hp : 1 ≤ p) {V : Set
     exact MemWkpLoc.planarReflection_higherReflectionCoeff_ball hp w.re r
       (hu.mono (inter_subset_inter_left _ (by rw [hwx]; exact hrV)))
 
-/-! ### The `Lᵖ` bound -/
+/-! ### The $`L^p` bound -/
 
-/-- The `Lᵖ` constant of the reflection with weights `d`: one for the original half, plus the
-weights times the Jacobian factors `|higherReflectionNode j|^(-1 / p)` of the reflected copies.
-With the Vandermonde weights it is `TauCeti.higherReflectionBound k p`. -/
+/-- The $`L^p` constant of the reflection with weights {lean}`d`: one for the original half, plus
+the weights times the Jacobian factors $`|\operatorname{higherReflectionNode}(j)|^{-1/p}` of the
+reflected copies. With the Vandermonde weights it is {lean}`TauCeti.higherReflectionBound k p`. -/
 def planarReflectionBound (d : Fin k → ℝ) (p : ℝ≥0∞) : ℝ≥0∞ :=
   1 + ∑ j, ‖d j‖ₑ * ENNReal.ofReal |(higherReflectionNode j)⁻¹| ^ (1 / p).toReal
 
@@ -1113,11 +1143,12 @@ theorem planarReflectionBound_higherReflectionCoeff (k : ℕ) (p : ℝ≥0∞) :
     planarReflectionBound (higherReflectionCoeff k) p = higherReflectionBound k p := by
   rw [planarReflectionBound, higherReflectionBound_eq]
 
-/-- **The `Lᵖ` bound for the reflection.** For `1 ≤ p ≤ ∞`, the reflection of `g` on `Ω` is
-bounded in `Lᵖ(Ω)` by `planarReflectionBound d p` times the `Lᵖ` norm of `g` on `Ω ∩ {0 ≤ im}`.
-The normal component of `planarReflectionFDeriv d Dg` is a `planarReflection` with the weights
-`d j * higherReflectionNode j`, so this lemma also bounds it, with the constant
-`planarReflectionBound (fun j => d j * higherReflectionNode j) p`. -/
+/-- *The $`L^p` bound for the reflection.* For $`1 \le p \le \infty`, the reflection of {lean}`g` on
+{lean}`Ω` is bounded in $`L^p(\Omega)` by {lean}`planarReflectionBound d p` times the $`L^p` norm of
+{lean}`g` on $`\Omega \cap \{0 \le \operatorname{im}\}`. The normal component of
+{name}`planarReflectionFDeriv` with $`d` and $`Dg` is a {name}`planarReflection` with the weights
+$`d(j) \cdot \operatorname{higherReflectionNode}(j)`, so this lemma also bounds it, with the
+constant {lean}`planarReflectionBound (fun j => d j * higherReflectionNode j) p`. -/
 theorem eLpNorm_planarReflection_le {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → ∀ j : Fin k, imDilation (higherReflectionNode j) z ∈ Ω)
     (d : Fin k → ℝ) (g : ℂ → F) :

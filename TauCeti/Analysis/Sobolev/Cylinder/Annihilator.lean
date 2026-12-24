@@ -13,49 +13,55 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.ReProdIm
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import TauCeti.Topology.Instances.Real.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵠ` annihilators of first-order operators on the cylinder are square integrable
+# $`L^q` annihilators of first-order operators on the cylinder are square integrable
 
-Let `V` be a finite-dimensional real inner product space, `J₀` a linear map of `V` with
-`J₀² = -1` and `B_t` a continuous loop of linear maps of `V` of period one, and consider the
-first-order operator `D ξ = ∂s ξ + J₀ ∂t ξ + B_t ξ` on sections of the trivial bundle with fibre `V`
-over the cylinder `ℝ × S¹` (`TauCeti.firstOrderJetCoeff`). In a unitary frame this is the form of
-the stationary linearized Floer operator `∂s + i (∂t - S_t)`, with `B_t = -i S_t`.
+Let $`V` be a finite-dimensional real inner product space, $`J_0` a linear map of $`V` with
+$`J_0^2 = -1` and $`B_t` a continuous loop of linear maps of $`V` of period one, and consider the
+first-order operator $`D \xi = \partial s \xi + J_0 \partial t \xi + B_t \xi` on sections of the
+trivial bundle with fibre $`V` over the cylinder $`\mathbb{R} \times S^1`
+({name}`TauCeti.firstOrderJetCoeff`). In a unitary frame this is the form of the stationary
+linearized Floer operator $`\partial s + i (\partial t - S_t)`, with $`B_t = -i S_t`.
 
-On `W^{1,p}(ℝ × S¹, V)`, `p > 2`, the operator `D` maps into `Lᵖ`, whose dual is `Lᵠ` for the
-conjugate exponent `q = p / (p - 1) < 2`. A functional annihilating the image of `D` is therefore
-represented by a section `η ∈ Lᵠ` with `∫ ⟪η, D ξ⟫ = 0` over the strip for every test section `ξ`.
-This file proves that such an `η` is square integrable on the strip, as soon as `1 < q ≤ 2`
-(`TauCeti.CylinderSobolev.memLp_two_of_forall_integral_inner_firstOrderJetCoeff_eq_zero`). The
-`L²` theory of `D`, where the annihilator of the image is a kernel element of the formal adjoint
-and is handled by Hilbert space methods, then applies to `η`.
+On $`W^{1,p}(\mathbb{R} \times S^1, V)`, $`p > 2`, the operator $`D` maps into $`L^p`, whose dual is
+$`L^q` for the conjugate exponent $`q = p / (p - 1) < 2`. A functional annihilating the image of
+$`D` is therefore represented by a section $`\eta \in L^q` with
+$`\int \langle \eta, D \xi \rangle = 0` over the strip for every test section $`\xi`. This file
+proves that such an $`\eta` is square integrable on the strip, as soon as $`1 < q \le 2`
+({forward}`TauCeti.CylinderSobolev.memLp_two_of_forall_integral_inner_firstOrderJetCoeff_eq_zero`).
+The $`L^2` theory of $`D`, where the annihilator of the image is a kernel element of the formal
+adjoint and is handled by Hilbert space methods, then applies to $`\eta`.
 
-* **The weak adjoint equation.** Extend `η` with period one in `t`. Its integral against `D ξ` over
-  the plane vanishes for every compactly supported `C²` map `ξ`
-  (`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_testSection`). Read in the complex
-  coordinate `w = s + i t` and translated by `c` along the cylinder, it is a weak solution of the
-  adjoint equation `∂s η + J₀ᵀ ∂t η - B_tᵀ η = 0` in the sense of `TauCeti.IsWeakCRSolution`, whose
-  formal adjoint operator is `-D`.
-* **The local estimate.** By the interior estimate for weak solutions of Cauchy–Riemann equations
-  with Sobolev coefficients (`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le`, which
-  bootstraps the integrability of the solution), the `L²` norm of `η` on the window
-  `[c - 1, c + 1] × [0, 1]` is at most a constant `C`, independent of `c`, times the `Lᵠ` norm of
-  `η` on the rectangle `(c - 2, c + 2) × (-1, 2)`; by periodicity the latter is controlled by the
-  window `(c - 2, c + 2) × [0, 1]` (`TauCeti.setLIntegral_reProdIm_Ioo_comp_add_le`).
-* **Summation.** Write `W(c)` for `∫ ‖η‖ᵠ` over that window, and `N` for the integral over the
-  whole strip. Since `q ≤ 2`, the `(2 / q)`-th power of `W(c)` is at most `W(c)` times
-  `N^((2 - q) / q)`, and integrating the window estimates over the centre `c`
-  (`TauCeti.lintegral_setLIntegral_Ioo_sub_add_prod`) bounds `∫ ‖η‖²` over the strip by a constant
-  times `N`.
+* *The weak adjoint equation.* Extend $`\eta` with period one in $`t`. Its integral against $`D \xi`
+  over the plane vanishes for every compactly supported $`C^2` map $`\xi`
+  ({name}`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_testSection`). Read in the
+  complex coordinate $`w = s + i t` and translated by $`c` along the cylinder, it is a weak solution
+  of the adjoint equation $`\partial s \eta + J_0^T \partial t \eta - B_t^T \eta = 0` in the sense
+  of {name}`TauCeti.IsWeakCRSolution`, whose formal adjoint operator is $`-D`.
+* *The local estimate.* By the interior estimate for weak solutions of Cauchy–Riemann equations with
+  Sobolev coefficients ({name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le`, which
+  bootstraps the integrability of the solution), the $`L^2` norm of $`\eta` on the window
+  $`[c - 1, c + 1] \times [0, 1]` is at most a constant $`C`, independent of $`c`, times the $`L^q`
+  norm of $`\eta` on the rectangle $`(c - 2, c + 2) \times (-1, 2)`; by periodicity the latter is
+  controlled by the window $`(c - 2, c + 2) \times [0, 1]`
+  ({name}`TauCeti.setLIntegral_reProdIm_Ioo_comp_add_le`).
+* *Summation.* Write $`W(c)` for $`\int \|\eta\|^q` over that window, and $`N` for the integral over
+  the whole strip. Since $`q \le 2`, the $`(2 / q)`-th power of $`W(c)` is at most $`W(c)` times
+  $`N^{(2 - q) / q}`, and integrating the window estimates over the centre $`c`
+  ({name}`TauCeti.lintegral_setLIntegral_Ioo_sub_add_prod`) bounds $`\int \|\eta\|^2` over the strip
+  by a constant times $`N`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS Colloquium
   Publications 52 (2012), Appendix B.4 (interior regularity of weak solutions of the linear
   Cauchy–Riemann equation) and Section 3.1 (the Fredholm theory of the operators
-  `∂s + J ∂t + S` on `W^{1,p}`).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+  $`\partial s + J \partial t + S` on $`W^{1,p}`).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2.
 -/
 
@@ -71,16 +77,17 @@ open StripSobolev (jet jet_apply stripMeasure)
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 omit [FiniteDimensional ℝ V] in
-/-- The jet of `φ` read on the plane through `translateChart c` records the derivatives of `φ`
-along `1` and `I`. -/
+/-- The jet of {lean}`φ` read on the plane through {lean}`translateChart c` records the derivatives
+of {lean}`φ` along $`1` and {name}`I`. -/
 private theorem jet_comp_translateChart_symm (φ : ℂ → V) (c : ℝ) (w : ℂ) :
     jet (φ ∘ (translateChart c).symm) (translateChart c w) =
       (φ w, fderiv ℝ φ w 1, fderiv ℝ φ w I) := by
   rw [jet_apply, ← fderiv_comp_translateChart_one, ← fderiv_comp_translateChart_I]
   simp [Function.comp_assoc, -translateChart_apply]
 
-/-- The formal adjoint of `∂s + J₀ᵀ ∂t - B_tᵀ` is `-(∂s + J₀ ∂t + B_t)`, the operator `D` of
-`TauCeti.firstOrderJetCoeff` with the sign reversed. -/
+/-- The formal adjoint of $`\partial s + J_0^T \partial t - B_t^T` is
+$`-(\partial s + J_0 \partial t + B_t)`, the operator $`D` of {name}`TauCeti.firstOrderJetCoeff`
+with the sign reversed. -/
 private theorem crFormalAdjoint_eq_neg_firstOrderJetCoeff {J₀ : V →L[ℝ] V} {B : ℝ → V →L[ℝ] V}
     (φ : ℂ → V) (w : ℂ) :
     crFormalAdjoint (fun _ ↦ ContinuousLinearMap.adjoint J₀)
@@ -93,10 +100,12 @@ private theorem crFormalAdjoint_eq_neg_firstOrderJetCoeff {J₀ : V →L[ℝ] V}
     LinearMap.IsSymmetric.clm_adjoint_eq, sub_zero, neg_apply, neg_add_rev]
   abel
 
-/-- **The translates of a weak annihilator solve the adjoint equation.** If `g` is locally `Lᵠ`
-and `∫ ⟪g, D ξ⟫ = 0` over the plane for every compactly supported `C²` map `ξ`, where
-`D ξ = ∂s ξ + J₀ ∂t ξ + B_t ξ`, then each translate `g ∘ translateChart c`, read on `ℂ`, is a weak
-solution of `∂s η + J₀ᵀ ∂t η - B_tᵀ η = 0`, whose formal adjoint operator is `-D`. -/
+/-- *The translates of a weak annihilator solve the adjoint equation.* If {lean}`g` is locally
+$`L^q` and $`\int \langle g, D \xi \rangle = 0` over the plane for every compactly supported $`C^2`
+map $`\xi`, where $`D \xi = \partial s \xi + J_0 \partial t \xi + B_t \xi`, then each translate
+{lean}`g ∘ translateChart c`, read on $`\mathbb{C}`, is a weak solution of
+$`\partial s \eta + J_0^T \partial t \eta - B_t^T \eta = 0`, whose formal adjoint operator is $`-D`.
+-/
 private theorem isWeakCRSolution_comp_translateChart {J₀ : V →L[ℝ] V} {B : ℝ → V →L[ℝ] V}
     (hB : Continuous B) {q : ℝ≥0} (hq1 : (1 : ℝ≥0∞) ≤ q) {g : ℝ × ℝ → V}
     (hgloc : MemLpLoc q univ g)
@@ -136,9 +145,11 @@ private theorem isWeakCRSolution_comp_translateChart {J₀ : V →L[ℝ] V} {B :
     (fun z ↦ ⟪g z, firstOrderJetCoeff J₀ (B z.2) (jet ψ z)⟫_ℝ)]
   exact hplane ψ hψ (φ.hasCompactSupport.comp_homeomorph _)
 
-/-- **The uniform local estimate for the adjoint equation.** There is a constant `C` such that every
-weak solution `ξ ∈ L^q_loc` of `∂s ξ + J₀ᵀ ∂t ξ - B_tᵀ ξ = 0` on `ℂ` satisfies
-`‖ξ‖_{L²(U)} ≤ C ‖ξ‖_{Lᵠ(Ω)}` for `U = [-1, 1] × [0, 1]` and `Ω = (-2, 2) × (-1, 2)`. -/
+/-- *The uniform local estimate for the adjoint equation.* There is a constant $`C` such that every
+weak solution $`\xi \in L^q_{\mathrm{loc}}` of
+$`\partial s \xi + J_0^T \partial t \xi - B_t^T \xi = 0` on $`\mathbb{C}` satisfies
+$`\|\xi\|_{L^2(U)} \le C \|\xi\|_{L^q(\Omega)}` for $`U = [-1, 1] \times [0, 1]` and
+$`\Omega = (-2, 2) \times (-1, 2)`. -/
 private theorem exists_eLpNorm_two_le_of_isWeakCRSolution {J₀ : V →L[ℝ] V} (hJ₀ : J₀ * J₀ = -1)
     {B : ℝ → V →L[ℝ] V} (hB : Continuous B) (hBper : ∀ t, B (t + 1) = B t) {q : ℝ≥0}
     (hq : 1 < q) :
@@ -194,8 +205,8 @@ private theorem exists_eLpNorm_two_le_of_isWeakCRSolution {J₀ : V →L[ℝ] V}
     hJb hSb memLpLoc_zero
   simpa [Ω] using eLpNorm_le_eLpNormWkp.trans this
 
-/-- The exponent bookkeeping of a window estimate: if `X ≤ C Y` and `Yᵠ ≤ 3 W ≤ 3 N` with
-`1 ≤ q ≤ 2`, then `X² ≤ C² (3 N)^((2 - q) / q) (3 W)`. -/
+/-- The exponent bookkeeping of a window estimate: if $`X \le C Y` and $`Y^q \le 3 W \le 3 N` with
+$`1 \le q \le 2`, then $`X^2 \le C^2 (3 N)^{(2 - q) / q} (3 W)`. -/
 private theorem rpow_two_le_of_le_mul {X Y W N C : ℝ≥0∞} {q : ℝ} (hq : 0 < q) (hq2 : q ≤ 2)
     (hXY : X ≤ C * Y) (hY : Y ^ q ≤ 3 * W) (hWN : W ≤ N) :
     X ^ (2 : ℝ) ≤ C ^ (2 : ℝ) * (3 * N) ^ ((2 - q) / q) * (3 * W) := by
@@ -214,10 +225,12 @@ private theorem rpow_two_le_of_le_mul {X Y W N C : ℝ≥0∞} {q : ℝ} (hq : 0
     _ = C ^ (2 : ℝ) * (3 * N) ^ ((2 - q) / q) * (3 * W) := by ring
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- **The window estimate.** If the translates of `g`, read on `ℂ`, satisfy the local estimate
-`‖g ∘ translateChart c‖_{L²(U)} ≤ C ‖g ∘ translateChart c‖_{Lᵠ(Ω)}`, then `∫ ‖g‖²` over the window
-`(c - 1, c + 1) × [0, 1]` is at most `C² (3 N)^((2 - q) / q)` times three times `∫ ‖g‖ᵠ` over the
-window `(c - 2, c + 2) × [0, 1]`, where `N` is `∫ ‖g‖ᵠ` over the whole strip. -/
+/-- *The window estimate.* If the translates of {lean}`g`, read on $`\mathbb{C}`, satisfy the local
+estimate
+$`\|g \circ \operatorname{translateChart}(c)\|_{L^2(U)} \le C \|g \circ \operatorname{translateChart}(c)\|_{L^q(\Omega)}`,
+then $`\int \|g\|^2` over the window $`(c - 1, c + 1) \times [0, 1]` is at most
+$`C^2 (3 N)^{(2 - q) / q}` times three times $`\int \|g\|^q` over the window
+$`(c - 2, c + 2) \times [0, 1]`, where $`N` is $`\int \|g\|^q` over the whole strip. -/
 private theorem setLIntegral_Ioo_rpow_two_le {g : ℝ × ℝ → V} (hgm : StronglyMeasurable g)
     (hgper : ∀ s t, g (s, t + 1) = g (s, t)) {q : ℝ≥0} (hq : 1 < q) (hq2 : q ≤ 2) {C : ℝ≥0}
     (hC : ∀ c, eLpNorm (g ∘ translateChart c) 2 (volume.restrict (Icc (-1) 1 ×ℂ Icc 0 1)) ≤
@@ -245,10 +258,11 @@ private theorem setLIntegral_Ioo_rpow_two_le {g : ℝ × ℝ → V} (hgm : Stron
     (fun s t ↦ by simp only [hgper]) c
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] in
-/-- **Summing the window estimates.** If `∫ ‖g‖²` over every window `(c - 1, c + 1) × [0, 1]` is
-at most `A` times three times `∫ ‖g‖ᵠ` over `(c - 2, c + 2) × [0, 1]`, with `A` finite and `∫ ‖g‖ᵠ`
-finite over the strip, then `∫ ‖g‖²` is finite over the strip: integrating over the centre `c`
-turns each window of radius `r` into `2 r` times the strip. -/
+/-- *Summing the window estimates.* If $`\int \|g\|^2` over every window
+$`(c - 1, c + 1) \times [0, 1]` is at most {lean}`A` times three times $`\int \|g\|^q` over
+$`(c - 2, c + 2) \times [0, 1]`, with {lean}`A` finite and $`\int \|g\|^q` finite over the strip,
+then $`\int \|g\|^2` is finite over the strip: integrating over the centre $`c` turns each window of
+radius $`r` into $`2 r` times the strip. -/
 private theorem lintegral_rpow_two_ne_top_of_forall_window {g : ℝ × ℝ → V}
     (hgm : StronglyMeasurable g) {q : ℝ} {A : ℝ≥0∞} (hA : A ≠ ∞)
     (hN : ∫⁻ z, ‖g z‖ₑ ^ q ∂stripMeasure ≠ ∞)
@@ -275,11 +289,13 @@ private theorem lintegral_rpow_two_ne_top_of_forall_window {g : ℝ × ℝ → V
   exact ENNReal.mul_ne_top hA (ENNReal.mul_ne_top (by norm_num)
     (ENNReal.mul_ne_top (by norm_num) hN)) (top_le_iff.1 hint)
 
-/-- **`Lᵠ` annihilators of a first-order operator on the cylinder are square integrable.** Let
-`J₀` be a linear map of a finite-dimensional real inner product space `V` with `J₀² = -1`, and
-`B_t` a continuous loop of linear maps of `V` of period one. If `η ∈ Lᵠ` on the strip, for some
-`1 < q ≤ 2`, satisfies `∫ ⟪η, D ξ⟫ = 0` over the strip for every test section `ξ` of the cylinder,
-where `D ξ = ∂s ξ + J₀ ∂t ξ + B_t ξ`, then `η` is square integrable on the strip. -/
+/-- *$`L^q` annihilators of a first-order operator on the cylinder are square integrable.* Let
+{lean}`J₀` be a linear map of a finite-dimensional real inner product space {lean}`V` with
+$`J_0^2 = -1`, and $`B_t` a continuous loop of linear maps of {lean}`V` of period one. If
+$`\eta \in L^q` on the strip, for some $`1 < q \le 2`, satisfies
+$`\int \langle \eta, D \xi \rangle = 0` over the strip for every test section $`\xi` of the
+cylinder, where $`D \xi = \partial s \xi + J_0 \partial t \xi + B_t \xi`, then {lean}`η` is square
+integrable on the strip. -/
 theorem memLp_two_of_forall_integral_inner_firstOrderJetCoeff_eq_zero {J₀ : V →L[ℝ] V}
     (hJ₀ : J₀ * J₀ = -1) {B : ℝ → V →L[ℝ] V} (hB : Continuous B)
     (hBper : ∀ t, B (t + 1) = B t) {q : ℝ≥0} (hq : 1 < q) (hq2 : q ≤ 2) {η : ℝ × ℝ → V}

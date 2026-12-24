@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.Analysis.InnerProductSpace.Euclidean.LastCoordinate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz domains in rigid coordinates
 
-`Set.IsLipschitzDomain` describes a boundary chart by an affine isometry onto the model space
-`ℝ × E` sending the frontier point to the origin. This file unfolds that description into the
-coordinate form of the classical definition (Grisvard, Definition 1.2.1.1): at each frontier
-point `x` there are a linear isometry `L`, a radius `r`, a half-height `h` and a Lipschitz
-function `γ` such that, for every `z` whose translate `L (z - x)` lies in the cylinder
-`‖(L (z - x)).snd‖ < r`, `|(L (z - x)).fst| < h`, the point `z` lies in `Ω` exactly when
-`L (z - x)` lies strictly above the graph of `γ`.
+{name}`Set.IsLipschitzDomain` describes a boundary chart by an affine isometry onto the model space
+$`\mathbb{R} \times E` sending the frontier point to the origin. This file unfolds that description
+into the coordinate form of the classical definition (Grisvard, Definition 1.2.1.1): at each
+frontier point $`x` there are a linear isometry $`L`, a radius $`r`, a half-height $`h` and a
+Lipschitz function $`\gamma` such that, for every $`z` whose translate $`L(z - x)` lies in the
+cylinder $`\|\operatorname{snd}(L(z - x))\| < r`, $`|\operatorname{fst}(L(z - x))| < h`, the point
+$`z` lies in $`\Omega` exactly when $`L(z - x)` lies strictly above the graph of $`\gamma`.
 
-On `ℝⁿ⁺¹` the vertical direction of the classical definition is the last coordinate and the
-graph is a function of the first `n` coordinates. Composing with the isometry
-`EuclideanSpace.snocLinearIsometryEquiv`, which appends the last coordinate, turns the coordinate
-form into exactly this statement, with `L` a linear isometry of `ℝⁿ⁺¹` itself. So
-`Set.IsLipschitzDomain`, modelled on `ℝⁿ`, is the classical notion of a Lipschitz domain in
-`ℝⁿ⁺¹`.
+On $`\mathbb{R}^{n+1}` the vertical direction of the classical definition is the last coordinate and
+the graph is a function of the first $`n` coordinates. Composing with the isometry
+{name}`EuclideanSpace.snocLinearIsometryEquiv`, which appends the last coordinate, turns the
+coordinate form into exactly this statement, with $`L` a linear isometry of $`\mathbb{R}^{n+1}`
+itself. So {name}`Set.IsLipschitzDomain`, modelled on $`\mathbb{R}^n`, is the classical notion of a
+Lipschitz domain in $`\mathbb{R}^{n+1}`.
 
 ## Main declarations
 
-* `Set.isLipschitzDomain_iff_forall_exists_linearIsometryEquiv`: a set is a Lipschitz domain
-  exactly when, after a translation and a linear isometry onto `ℝ × E`, it is near each frontier
-  point the region above a Lipschitz graph inside an open cylinder.
-* `Set.isLipschitzDomain_euclideanSpace_iff`: a set `Ω ⊆ ℝⁿ⁺¹` is a Lipschitz domain modelled on
-  `ℝⁿ` exactly when, after a translation and a linear isometry of `ℝⁿ⁺¹`, it is near each
-  frontier point the region above the graph of a Lipschitz function of the first `n` coordinates.
+* {forward}`Set.isLipschitzDomain_iff_forall_exists_linearIsometryEquiv`: a set is a Lipschitz
+  domain exactly when, after a translation and a linear isometry onto $`\mathbb{R} \times E`, it is
+  near each frontier point the region above a Lipschitz graph inside an open cylinder.
+* {forward}`Set.isLipschitzDomain_euclideanSpace_iff`: a set $`\Omega \subseteq \mathbb{R}^{n+1}` is
+  a Lipschitz domain modelled on $`\mathbb{R}^n` exactly when, after a translation and a linear
+  isometry of $`\mathbb{R}^{n+1}`, it is near each frontier point the region above the graph of a
+  Lipschitz function of the first $`n` coordinates.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1.
 -/
 
 public section
@@ -50,11 +54,12 @@ namespace Set
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Lipschitz domains after a translation and a linear isometry.** A set `Ω ⊆ F` is a Lipschitz
-domain modelled on `ℝ × E` exactly when at every frontier point `x` there are a linear isometry
-`L : F ≃ ℝ × E`, a radius `r > 0`, a half-height `h > 0` and a Lipschitz function `γ : E → ℝ`
-such that every `z` with `‖(L (z - x)).snd‖ < r` and `|(L (z - x)).fst| < h` lies in `Ω` exactly
-when `γ (L (z - x)).snd < (L (z - x)).fst`. -/
+/-- *Lipschitz domains after a translation and a linear isometry.* A set $`\Omega \subseteq F` is a
+Lipschitz domain modelled on $`\mathbb{R} \times E` exactly when at every frontier point $`x` there
+are a linear isometry $`L : F \simeq \mathbb{R} \times E`, a radius $`r > 0`, a half-height $`h > 0`
+and a Lipschitz function $`\gamma : E \to \mathbb{R}` such that every $`z` with
+$`\|\operatorname{snd}(L(z - x))\| < r` and $`|\operatorname{fst}(L(z - x))| < h` lies in {lean}`Ω`
+exactly when $`\gamma(\operatorname{snd}(L(z - x))) < \operatorname{fst}(L(z - x))`. -/
 theorem isLipschitzDomain_iff_forall_exists_linearIsometryEquiv {Ω : Set F} :
     Ω.IsLipschitzDomain E ↔ ∀ x ∈ frontier Ω,
       ∃ (L : F ≃ₗᵢ[ℝ] WithLp 2 (ℝ × E)) (r h : ℝ) (K : ℝ≥0) (γ : E → ℝ),
@@ -81,13 +86,14 @@ theorem isLipschitzDomain_iff_forall_exists_linearIsometryEquiv {Ω : Set F} :
     rw [mem_normalCylinder, ← hw'] at hw
     rw [hmem (e.symm w) hw.2.2 (abs_lt.2 ⟨hw.1, hw.2.1⟩), hw']
 
-/-- **Lipschitz domains in `ℝⁿ⁺¹`, in coordinates** (Grisvard, Definition 1.2.1.1). A set
-`Ω ⊆ ℝⁿ⁺¹` is a Lipschitz domain modelled on `ℝⁿ` exactly when at every frontier point `x`
-there are a linear isometry `e` of `ℝⁿ⁺¹`, a radius `r > 0`, a half-height `h > 0` and a
-Lipschitz function `γ : ℝⁿ → ℝ` such that, inside the open cylinder where the first `n`
-coordinates of `e (z - x)` have norm less than `r` and its last coordinate has absolute value
-less than `h`, the point `z` lies in `Ω` exactly when the last coordinate of `e (z - x)` exceeds
-`γ` of its first `n` coordinates. -/
+/-- *Lipschitz domains in $`\mathbb{R}^{n+1}`, in coordinates* (Grisvard, Definition 1.2.1.1). A set
+$`\Omega \subseteq \mathbb{R}^{n+1}` is a Lipschitz domain modelled on $`\mathbb{R}^n` exactly when
+at every frontier point $`x` there are a linear isometry $`e` of $`\mathbb{R}^{n+1}`, a radius
+$`r > 0`, a half-height $`h > 0` and a Lipschitz function $`\gamma : \mathbb{R}^n \to \mathbb{R}`
+such that, inside the open cylinder where the first {lean}`n` coordinates of $`e(z - x)` have norm
+less than $`r` and its last coordinate has absolute value less than $`h`, the point $`z` lies in
+{lean}`Ω` exactly when the last coordinate of $`e(z - x)` exceeds $`\gamma` of its first {lean}`n`
+coordinates. -/
 theorem isLipschitzDomain_euclideanSpace_iff {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin (n + 1)))} :
     Ω.IsLipschitzDomain (EuclideanSpace ℝ (Fin n)) ↔ ∀ x ∈ frontier Ω,
       ∃ (e : EuclideanSpace ℝ (Fin (n + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1))) (r h : ℝ)

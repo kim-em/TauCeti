@@ -10,11 +10,13 @@ public import Mathlib.Topology.UniformSpace.Equicontinuity
 import Mathlib.Topology.MetricSpace.Equicontinuity
 import TauCeti.Data.ENNReal.Inv
 
+set_option doc.verso true
+
 /-!
 # Equicontinuity from bounded planar weak derivatives
 
 The local Morrey inequality gives the continuous representatives of a family of Sobolev maps
-a common local modulus when their weak derivatives are bounded in `Lᵖ`, for `p > 2`.
+a common local modulus when their weak derivatives are bounded in $`L^p`, for $`p > 2`.
 -/
 
 public section
@@ -24,8 +26,8 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- **Uniform local Morrey estimate.** Continuous maps on a planar open set with a common
-`Lᵖ` bound on their weak derivatives are equicontinuous for `p > 2`. -/
+/-- *Uniform local Morrey estimate.* Continuous maps on a planar open set with a common
+$`L^p` bound on their weak derivatives are equicontinuous for $`p > 2`. -/
 theorem equicontinuousOn_of_hasWeakFDerivOn_eLpNorm_le
     {ι F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     {Ω : Opens ℂ} {p : ℝ≥0∞} (hp : 2 < p) {u : ι → ℂ → F} {D : ι → ℂ → ℂ →L[ℝ] F}

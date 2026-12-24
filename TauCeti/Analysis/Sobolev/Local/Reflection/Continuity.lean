@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.Reflection.Bound
 
+set_option doc.verso true
+
 /-!
 # Continuity of higher-order reflection in local Sobolev norms
 
@@ -22,8 +24,8 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-- Higher-order reflection takes local `W^{k,p}` convergence up to the real axis to local
-`W^{k,p}` convergence on the open reflection core. -/
+/-- Higher-order reflection takes local $`W^{k,p}` convergence up to the real axis to local
+$`W^{k,p}` convergence on the open reflection core. -/
 theorem tendsto_eLpNormWkp_planarReflection_sub {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {p : ℝ≥0∞} (hp : 1 ≤ p) {k : ℕ} {Ω : Opens ℂ} {ι : Type*} {l : Filter ι}
     {u : ι → ℂ → F} {v : ℂ → F}

@@ -15,62 +15,68 @@ import TauCeti.Analysis.Normed.Operator.Prod
 import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Cut
 import TauCeti.Analysis.Sobolev.Strip.Stabilizer
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a cylinder operator glued into the end of an operator on a domain with a band chart
 
 At the boundary of a one-parameter family of Floer solutions on a punctured Riemann surface, a
-solution breaks off a Floer cylinder at one of its ends. This file proves that the Fredholm index
-of the linearized operators is additive under this degeneration, for any domain `U` of the plane
-with a conformal band chart `φ` of an end: gluing the operator of a cylinder into the end of an
-operator on `U` along a long neck adds the indices. The pair of pants and the PSS plane instantiate
+solution breaks off a Floer cylinder at one of its ends. This file proves that the Fredholm index of
+the linearized operators is additive under this degeneration, for any domain $`U` of the plane with
+a conformal band chart $`\varphi` of an end: gluing the operator of a cylinder into the end of an
+operator on $`U` along a long neck adds the indices. The pair of pants and the PSS plane instantiate
 these results with their end charts.
 
-The setting is that of `TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing`. The operator `D` on
-`U` acts from `W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially bounded coefficient field `M`
-on the conformal jets of a weight `ρ`, the operator `D_N` of the cylinder `ℝ × S¹` from `W^{1,2}` to
-`L²` through an essentially bounded coefficient field `N`, and their ends match: read along `φ`, the
-coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. A first-order operator `D'` on `U` is *glued along the neck `R`* when
-its coefficient field is close to `M` below the height `R` of the end and, read along `φ`, to the
-translated cylinder field `N(s - 2R, t)` beyond it.
+The setting is that of {module}`TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing`. The operator
+$`D` on $`U` acts from $`W^{1,2}_0(U, V)` to $`L^2(U, W)` through an essentially bounded coefficient
+field $`M` on the conformal jets of a weight $`\rho`, the operator $`D_N` of the cylinder
+$`\mathbb{R} \times S^1` from $`W^{1,2}` to $`L^2` through an essentially bounded coefficient field
+$`N`, and their ends match: read along $`\varphi`, the coefficient field of $`D` converges to
+$`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in
+$`t`. A first-order operator $`D'` on $`U` is _glued along the neck $`R`_ when its coefficient field
+is close to $`M` below the height $`R` of the end and, read along $`\varphi`, to the translated
+cylinder field $`N(s - 2R, t)` beyond it.
 
-* **Kernels.** For stabilizers `ι₁` of `D` vanishing beyond a height of the end and `ι₂` of `D_N`
-  vanishing for `s < -T`, whose stabilized operators are onto with finite-dimensional kernels `E₁`
-  and `E₂`, the kernel `E'` of the stabilized glued operator has dimension `dim E₁ + dim E₂` for
-  long necks
-  (`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_eq`):
+* *Kernels.* For stabilizers $`\iota_1` of $`D` vanishing beyond a height of the end and $`\iota_2`
+  of $`D_N` vanishing for $`s < -T`, whose stabilized operators are onto with finite-dimensional
+  kernels $`E_1` and $`E_2`, the kernel $`E'` of the stabilized glued operator has dimension
+  $`\dim E_1 + \dim E_2` for long necks
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_eq`):
   this combines the upper bound from cutting
-  (`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`)
+  ({name}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`)
   with the lower bound from pregluing
-  (`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`).
-  Hence the gluing map `E₁ × E₂ → E'` (`TauCeti.ConformalBandChart.endGluingKerMap`) along any
-  uniformly bounded right inverse is a linear isomorphism
-  (`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`). When `D` and
-  `D_N` are onto with finite-dimensional kernels, the zero stabilizers on `Unit` can be used, and
-  the kernel of `D'` itself is a copy of `ker D × ker D_N`, through the pregluing followed by the
-  projection `p ↦ p - Q (D' p)` along any uniformly bounded right inverse `Q` of `D'`
-  (`TauCeti.ConformalBandChart.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`).
-  If moreover `ker D = 0` and `ker D_N` is the line spanned by `ξ`, then `ker D'` is the line
-  spanned by the projection of the pregluing of `(0, ξ)`
-  (`ker_eq_span_singleton_of_surjective_projKerOfRightInverse_endPreglue`, in the namespace
-  `TauCeti.ConformalBandChart`).
-* **Stabilizers.** If `D` and `D_N` are Fredholm, they have finite-dimensional stabilizers `S₁` and
-  `S₂`, topological complements of their ranges, whose sections vanish beyond a common height of
-  the end and for `s < -T` on the cylinder; with these, the stabilized glued operators have right
-  inverses bounded independently of the neck
-  (`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing_of_isFredholm`, in the
-  namespace `TauCeti.ConformalBandChart`).
-* **The index.** If `D` and `D_N` are Fredholm, every operator `D'` glued along a long neck is
-  Fredholm with `ind D' = ind D + ind D_N`
-  (`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`).
-  The index is read off as `ind = dim E - dim Λ` from a surjective stabilization by a space `Λ` of
-  parameters (`ContinuousLinearMap.isFredholm_and_index_eq_add_of_surjective_coprod`), with
-  `Λ = S₁ × S₂` for the glued operator.
+  ({name}`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`).
+  Hence the gluing map $`E_1 \times E_2 \to E'` ({name}`TauCeti.ConformalBandChart.endGluingKerMap`)
+  along any uniformly bounded right inverse is a linear isomorphism
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`). When
+  $`D` and $`D_N` are onto with finite-dimensional kernels, the zero stabilizers on {name}`Unit` can
+  be used, and the kernel of $`D'` itself is a copy of $`\ker D \times \ker D_N`, through the
+  pregluing followed by the projection $`p \mapsto p - Q (D' p)` along any uniformly bounded right
+  inverse $`Q` of $`D'`
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`).
+  If moreover $`\ker D = 0` and $`\ker D_N` is the line spanned by $`\xi`, then $`\ker D'` is the
+  line spanned by the projection of the pregluing of $`(0, \xi)`
+  ({forward (full := TauCeti.ConformalBandChart.ker_eq_span_singleton_of_surjective_projKerOfRightInverse_endPreglue)}`ker_eq_span_singleton_of_surjective_projKerOfRightInverse_endPreglue`,
+  in the namespace {name}`TauCeti.ConformalBandChart`).
+* *Stabilizers.* If $`D` and $`D_N` are Fredholm, they have finite-dimensional stabilizers $`S_1`
+  and $`S_2`, topological complements of their ranges, whose sections vanish beyond a common height
+  of the end and for $`s < -T` on the cylinder; with these, the stabilized glued operators have
+  right inverses bounded independently of the neck
+  ({forward (full := TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing_of_isFredholm)}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing_of_isFredholm`,
+  in the namespace {name}`TauCeti.ConformalBandChart`).
+* *The index.* If $`D` and $`D_N` are Fredholm, every operator $`D'` glued along a long neck is
+  Fredholm with $`\operatorname{ind}(D') = \operatorname{ind}(D) + \operatorname{ind}(D_N)`
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq`).
+  The index is read off as $`\operatorname{ind} = \dim E - \dim \Lambda` from a surjective
+  stabilization by a space $`\Lambda` of parameters
+  ({name}`ContinuousLinearMap.isFredholm_and_index_eq_add_of_surjective_coprod`), with
+  $`\Lambda = S_1 \times S_2` for the glued operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.1
   (stabilizing a Fredholm operator) and Chapter 10 (linear gluing, and the kernel of the glued
   operator through pregluing and cutting).
 -/
@@ -95,15 +101,17 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
   {ρ β : ℝ × ℝ → ℝ} {Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ} {τ a : ℝ}
 
-/-- **The kernel of a cylinder operator glued into the end of an operator on a band-chart domain.**
+/-- *The kernel of a cylinder operator glued into the end of an operator on a band-chart domain.*
 Under the hypotheses of
-`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`, for
-every bound `B` there are `δ > 0` and `R₀` such that for every `R ≥ R₀` and every first-order
-operator `D'` on `U` whose essentially bounded coefficient field `M'` is bounded by `B`, is within
-`δ` of `M` where the height is below `R` and, read along `φ`, within `δ` of the translate
-`N(s - 2R, t)` where `s ≥ R`, almost everywhere, the kernel `E'` of the stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` (`TauCeti.ConformalBandChart.endGluedStabilizer`) is
-finite-dimensional, with `dim E' = dim E₁ + dim E₂`. -/
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`,
+for every bound {lean}`B` there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0` and
+every first-order operator $`D'` on {lean}`U` whose essentially bounded coefficient field $`M'` is
+bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height is below $`R` and, read
+along $`\varphi`, within $`\delta` of the translate $`N(s - 2R, t)` where $`s \ge R`, almost
+everywhere, the kernel $`E'` of the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`) is finite-dimensional, with
+$`\dim E' = \dim E_1 + \dim E_2`. -/
 theorem exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_eq (hρm : Measurable ρ)
     (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)
@@ -161,16 +169,18 @@ theorem exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_eq (hρm : 
     (hcore.mono fun z h hz ↦ (h hz).trans (min_le_right δ₁ δ₂))
     (hend.mono fun ζ h hζ ↦ (h hζ).trans (min_le_right δ₁ δ₂)) hfin)⟩
 
-/-- **The gluing isomorphism of the stabilized kernels at the end of a band-chart domain.** Under
-the hypotheses of
-`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_eq`, for
-every bound `B` and every bound `C` there are `δ > 0` and `R₀` such that for every `R ≥ R₀` and
-every operator `D'` glued along the neck `R` as there, with coefficient field bounded by `B`, the
-gluing map `E₁ × E₂ → E'` (`TauCeti.ConformalBandChart.endGluingKerMap`) along the far-end transfer
-`Tr`, which preglues and corrects along the range of a right inverse `Q` of
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)`, is a linear isomorphism whenever `‖Q‖ ≤ C`. Right inverses
-bounded independently of `R` exist
-(`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`). -/
+/-- *The gluing isomorphism of the stabilized kernels at the end of a band-chart domain.* Under the
+hypotheses of
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_eq`,
+for every bound {lean}`B` and every bound {lean}`C` there are $`\delta > 0` and $`R_0` such that for
+every $`R \ge R_0` and every operator $`D'` glued along the neck $`R` as there, with coefficient
+field bounded by {lean}`B`, the gluing map $`E_1 \times E_2 \to E'`
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`) along the far-end transfer {lean}`Tr`, which
+preglues and corrects along the range of a right inverse $`Q` of
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)`, is a linear isomorphism
+whenever $`\|Q\| \le C`. Right inverses bounded independently of $`R` exist
+({name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`).
+-/
 theorem exists_forall_ge_forall_endGluingKerMap_bijective (hρm : Measurable ρ)
     (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)
@@ -235,10 +245,11 @@ theorem exists_forall_ge_forall_endGluingKerMap_bijective (hρm : Measurable ρ)
     (hr.trans (finrank_prod.trans hrank.symm)))⟩
 
 omit [CompleteSpace W] in
-/-- With the zero stabilizers on `Unit`, the gluing map of the stabilized kernels at an end is a
-bijection exactly when the pregluing followed by the projection `p ↦ p - Q (D' p)`, from
-`ker D × ker D_N` to `ker D'`, is one: an element `(ξ, ())` lies in a stabilized kernel exactly when
-`ξ` lies in the kernel, and the gluing map reads the projection on the first component. -/
+/-- With the zero stabilizers on {name}`Unit`, the gluing map of the stabilized kernels at an end is
+a bijection exactly when the pregluing followed by the projection $`p \mapsto p - Q (D' p)`, from
+$`\ker D \times \ker D_N` to $`\ker D'`, is one: an element $`(\xi, ())` lies in a stabilized kernel
+exactly when $`\xi` lies in the kernel, and the gluing map reads the projection on the first
+component. -/
 theorem bijective_endGluingKerMap_iff_bijective_projKerOfRightInverse_endPreglue (R : ℝ)
     {M N M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     {Q : Lp W 2 (volume.restrict U) →L[ℝ] ConformalSobolev.H1 V U ρ}
@@ -301,15 +312,16 @@ theorem bijective_endGluingKerMap_iff_bijective_projKerOfRightInverse_endPreglue
         Subtype.ext (Prod.ext ((hcoe _ _ _ _).trans (congrArg Subtype.val hk))
           (Subsingleton.elim _ _))⟩
 
-/-- **The gluing isomorphism of the kernels at an end, without stabilizers.** Let `D` and `D_N` be
-as in `TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`, onto with
-right inverses `Q₁` and `Q₂` and with finite-dimensional kernels, as for regular pieces. Then for
-every bound `B` and every bound `C` there are `δ > 0` and `R₀` such that for every `R ≥ R₀`, every
-operator `D'` glued along the neck `R` as there, with coefficient field bounded by `B`, and every
-right inverse `Q` of `D'` with `‖Q‖ ≤ C`, the map sending `(ξ₁, ξ₂) ∈ ker D × ker D_N` to
-`p - Q (D' p)`, for the pregluing `p = ξ₁ + Tr (β_R ξ₂(· - 2R, ·))`
-(`TauCeti.ConformalBandChart.endPreglue`, with the zero stabilizers on `Unit`), is a bijection onto
-`ker D'`. -/
+/-- *The gluing isomorphism of the kernels at an end, without stabilizers.* Let $`D` and $`D_N` be
+as in {name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`, onto
+with right inverses {lean}`Q₁` and {lean}`Q₂` and with finite-dimensional kernels, as for regular
+pieces. Then for every bound {lean}`B` and every bound {lean}`C` there are $`\delta > 0` and $`R_0`
+such that for every $`R \ge R_0`, every operator $`D'` glued along the neck $`R` as there, with
+coefficient field bounded by {lean}`B`, and every right inverse $`Q` of $`D'` with $`\|Q\| \le C`,
+the map sending $`(\xi_1, \xi_2) \in \ker D \times \ker D_N` to $`p - Q (D' p)`, for the pregluing
+$`p = \xi_1 + \operatorname{Tr} (\beta_R \xi_2(\cdot - 2R, \cdot))`
+({name}`TauCeti.ConformalBandChart.endPreglue`, with the zero stabilizers on {name}`Unit`), is a
+bijection onto $`\ker D'`. -/
 theorem exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective (hρm : Measurable ρ)
     (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)
@@ -374,13 +386,13 @@ theorem exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective (hρm
   exact (Φ.bijective_endGluingKerMap_iff_bijective_projKerOfRightInverse_endPreglue R hQ hQ').1
     (hbij R hR M' hM' hMB hcore hend _ hQ' (by rwa [ContinuousLinearMap.opNorm_prod_zero]))
 
-/-- **The kernel of the glued operator from a zero kernel and a line.** Let the pregluing
-(`TauCeti.ConformalBandChart.endPreglue`, with the zero stabilizers on `Unit`) followed by the
-projection along a right inverse `Q` of `A` map `E₁ × E₂` onto `ker A`, as for the gluing
-isomorphism of
-`TauCeti.ConformalBandChart.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`. If
-`E₁ = 0` and `E₂` is the line spanned by `ξ`, then `ker A` is the line spanned by the projection of
-the pregluing of `(0, ξ)`. -/
+/-- *The kernel of the glued operator from a zero kernel and a line.* Let the pregluing
+({name}`TauCeti.ConformalBandChart.endPreglue`, with the zero stabilizers on {name}`Unit`) followed
+by the projection along a right inverse {lean}`Q` of {lean}`A` map $`E_1 \times E_2` onto $`\ker A`,
+as for the gluing isomorphism of
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_projKerOfRightInverse_endPreglue_bijective`.
+If $`E_1 = 0` and {lean}`E₂` is the line spanned by {lean}`ξ`, then $`\ker A` is the line spanned by
+the projection of the pregluing of $`(0, \xi)`. -/
 theorem ker_eq_span_singleton_of_surjective_projKerOfRightInverse_endPreglue
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {R : ℝ}
     {A : ConformalSobolev.H1 V U ρ →L[ℝ] F} {Q : F →L[ℝ] ConformalSobolev.H1 V U ρ}
@@ -406,19 +418,22 @@ theorem ker_eq_span_singleton_of_surjective_projKerOfRightInverse_endPreglue
 
 variable [CompleteSpace V]
 
-/-- **Gluing Fredholm pieces into the end of a band-chart domain.** Under the hypotheses of
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
-suppose that `D` and `D_N` are Fredholm. Then there are finite-dimensional stabilizers `S₁` and
-`S₂`, topological complements of the ranges of `D` and `D_N`, and a height `T`, such that the
-sections of `S₁` vanish beyond the height `T` of the end, those of `S₂` vanish for `s < -T`, and
-the stabilized operators `(ξ, σ) ↦ D ξ + σ` and `(ξ, σ) ↦ D_N ξ + σ` have bounded linear right
-inverses `Q₁` and `Q₂`. With these stabilizers, for every bound `B` there are `δ > 0`, `R₀` and
-`C` such that for every `R ≥ R₀` and every first-order operator `D'` on `U` whose coefficient field
-`M'` is bounded by `B`, is within `δ` of `M` where the height is below `R`, and, read along `φ`, is
-within `δ` of the translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the stabilized
-operator `(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with the glued stabilizer
-`j_R (σ₁, σ₂) = σ₁ + σ₂(· - 2R, ·)` (`TauCeti.ConformalBandChart.endGluedStabilizer`) has a
-bounded linear right inverse of norm at most `C`. No surjectivity of the pieces is assumed. -/
+/-- *Gluing Fredholm pieces into the end of a band-chart domain.* Under the hypotheses of
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
+suppose that $`D` and $`D_N` are Fredholm. Then there are finite-dimensional stabilizers $`S_1` and
+$`S_2`, topological complements of the ranges of $`D` and $`D_N`, and a height $`T`, such that the
+sections of $`S_1` vanish beyond the height $`T` of the end, those of $`S_2` vanish for $`s < -T`,
+and the stabilized operators $`(\xi, \sigma) \mapsto D \xi + \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \sigma` have bounded linear right inverses $`Q_1` and $`Q_2`. With
+these stabilizers, for every bound $`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0` and every first-order operator $`D'` on {lean}`U` whose coefficient field $`M'` is
+bounded by $`B`, is within $`\delta` of {lean}`M` where the height is below $`R`, and, read along
+$`\varphi`, is within $`\delta` of the translate $`N(s - 2R, t)` where $`s \ge R`, almost
+everywhere, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued stabilizer
+$`j_R (\sigma_1, \sigma_2) = \sigma_1 + \sigma_2(\cdot - 2R, \cdot)`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`) has a bounded linear right inverse of norm
+at most $`C`. No surjectivity of the pieces is assumed. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing_of_isFredholm
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -477,19 +492,20 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing_of_isF
     Φ.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing hTr hβN hτ hβ1 hM hN hMG
       hNG (ae_subtypeL_eq_zero_of_lt_neg hT₂ (le_max_right T₁ T₂)) hQ₁ hQ₂⟩
 
-/-- **Index additivity for a cylinder glued into the end of a band-chart domain.** Under the
+/-- *Index additivity for a cylinder glued into the end of a band-chart domain.* Under the
 hypotheses of
-`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`
-on the chart, the weight and the far-end transfer, let `D` be a first-order operator on `U`, from
-`W^{1,2}_0(U, V)` to `L²(U, W)`, and `D_N` one on the cylinder `ℝ × S¹`, with essentially bounded
-coefficient fields `M` and `N` whose ends match along `φ`. Suppose that `D` and `D_N` are
-Fredholm.
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_finiteDimensional_and_finrank_ker_endGluing_le`
+on the chart, the weight and the far-end transfer, let $`D` be a first-order operator on {lean}`U`,
+from $`W^{1,2}_0(U, V)` to $`L^2(U, W)`, and $`D_N` one on the cylinder $`\mathbb{R} \times S^1`,
+with essentially bounded coefficient fields {lean}`M` and {lean}`N` whose ends match along
+$`\varphi`. Suppose that $`D` and $`D_N` are Fredholm.
 
-Then for every bound `B` there are `δ > 0` and `R₀` such that for every `R ≥ R₀` and every
-first-order operator `D'` on `U` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height of the end is below `R`, and, read along `φ`, is within `δ` of the translate
-`N(s - 2R, t)` where `s ≥ R`, almost everywhere, `D'` is Fredholm and
-`ind D' = ind D + ind D_N`. -/
+Then for every bound {lean}`B` there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0`
+and every first-order operator $`D'` on {lean}`U` whose coefficient field $`M'` is bounded by
+{lean}`B`, is within $`\delta` of {lean}`M` where the height of the end is below $`R`, and, read
+along $`\varphi`, is within $`\delta` of the translate $`N(s - 2R, t)` where $`s \ge R`, almost
+everywhere, $`D'` is Fredholm and
+$`\operatorname{ind}(D') = \operatorname{ind}(D) + \operatorname{ind}(D_N)`. -/
 theorem exists_forall_ge_isFredholm_and_index_jetOperator_endGluing_eq (hρm : Measurable ρ)
     (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)

@@ -8,25 +8,28 @@ module
 public import TauCeti.Analysis.Sobolev.Fractional.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 public import TauCeti.MeasureTheory.Integral.Average.ScaleIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ball-average translation moduli and fractional Sobolev energy
 
-For `f ∈ Lᵖ(μ; F)` and `1 ≤ p < ∞`, the `p`-th power of the average translation modulus
-`⨍_{B(0,t)} ‖f(· + h) - f‖ₚ dh`, integrated against `t^(-sp) dt/t`, is bounded by the
-Gagliardo–Slobodeckij energy divided by `(dim E + sp) μ(B(0,1))`.
+For $`f \in L^p(\mu; F)` and $`1 \le p < \infty`, the $`p`-th power of the average translation
+modulus $`⨍_{B(0,t)} \|f(\cdot + h) - f\|_p \, dh`, integrated against $`t^{-sp} dt/t`, is bounded
+by the Gagliardo–Slobodeckij energy divided by $`(\dim E + sp) \mu(B(0,1))`.
 
-Taking `p`-th roots, the `Lᵖ(dt/t)` norm of `t ↦ t^(-s)` times the average modulus is bounded by
-the fractional seminorm `[f]_{s,p}`
-(`TauCeti.eLpNorm_rpow_neg_mul_setLAverage_translateLp_sub_le`). This is the integration step in
-the passage from bounds for the Peetre `K`-functional in terms of the average translation modulus
-to the real interpolation norm. The estimate includes
-`p = 1`, arbitrary Banach-valued functions and any additive Haar measure on a nontrivial
-finite-dimensional real normed space. No finiteness of the fractional energy is assumed.
+Taking $`p`-th roots, the $`L^p(dt/t)` norm of $`t \mapsto t^{-s}` times the average modulus is
+bounded by the fractional seminorm $`[f]_{s,p}`
+({forward}`TauCeti.eLpNorm_rpow_neg_mul_setLAverage_translateLp_sub_le`). This is the integration
+step in the passage from bounds for the Peetre $`K`-functional in terms of the average translation
+modulus to the real interpolation norm. The estimate includes $`p = 1`, arbitrary Banach-valued
+functions and any additive Haar measure on a nontrivial finite-dimensional real normed space. No
+finiteness of the fractional energy is assumed.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, §2.5.d (fractional Sobolev spaces).
 * E. Di Nezza, G. Palatucci and E. Valdinoci, *Hitchhiker's guide to the fractional Sobolev
   spaces*, Bull. Sci. Math. 136 (2012), 521–573, §2.
@@ -45,8 +48,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] [Nontrivial E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The scale integral of the ball average of the `p`-th power of the translation increment
-is exactly the Slobodeckij energy divided by `(dim E + sp) μ(B(0,1))`. -/
+/-- The scale integral of the ball average of the {lean}`p`-th power of the translation increment
+is exactly the Slobodeckij energy divided by $`(\dim E + sp) \mu(B(0,1))`. -/
 theorem lintegral_rpow_mul_setLAverage_translateLp_sub_rpow (hp : p ≠ ∞) {s : ℝ}
     (hs : 0 < (Module.finrank ℝ E : ℝ) + s * p.toReal) (f : Lp F p μ) :
     ∫⁻ t, ENNReal.ofReal (t ^ (-(s * p.toReal))) *
@@ -67,8 +70,8 @@ theorem lintegral_rpow_mul_setLAverage_translateLp_sub_rpow (hp : p ≠ ∞) {s 
     ENNReal.ofReal_inv_of_pos (Real.rpow_pos_of_pos (norm_pos_iff.mpr hh) _)]
   ring
 
-/-- The scale integral of the `p`-th power of the lower ball-average translation modulus is
-bounded by the Slobodeckij energy, including at `p = 1`. -/
+/-- The scale integral of the {lean}`p`-th power of the lower ball-average translation modulus is
+bounded by the Slobodeckij energy, including at $`p = 1`. -/
 theorem lintegral_setLAverage_translateLp_sub_le_slobodeckijEnergy (hp : p ≠ ∞) {s : ℝ}
     (hs : 0 < (Module.finrank ℝ E : ℝ) + s * p.toReal) (f : Lp F p μ) :
     ∫⁻ t, ENNReal.ofReal (t ^ (-(s * p.toReal))) *
@@ -84,9 +87,9 @@ theorem lintegral_setLAverage_translateLp_sub_le_slobodeckijEnergy (hp : p ≠ �
   rw [← lintegral_rpow_mul_setLAverage_ball (hm.pow_const _) hs,
     lintegral_rpow_mul_setLAverage_translateLp_sub_rpow hp hs f]
 
-/-- The `p`-th power of the ball-average translation modulus, integrated against `t^(-sp) dt/t`,
-is bounded by the Slobodeckij energy divided by `(dim E + sp) μ(B(0,1))`.
-The averages here are ordinary real Bochner averages. -/
+/-- The {lean}`p`-th power of the ball-average translation modulus, integrated against
+$`t^{-sp} dt/t`, is bounded by the Slobodeckij energy divided by $`(\dim E + sp) \mu(B(0,1))`. The
+averages here are ordinary real Bochner averages. -/
 theorem lintegral_setAverage_norm_translateLp_sub_le_slobodeckijEnergy (hp : p ≠ ∞) {s : ℝ}
     (hs : 0 < (Module.finrank ℝ E : ℝ) + s * p.toReal) (f : Lp F p μ) :
     ∫⁻ t, ENNReal.ofReal (t ^ (-(s * p.toReal))) *
@@ -98,8 +101,8 @@ theorem lintegral_setAverage_norm_translateLp_sub_le_slobodeckijEnergy (hp : p �
     ENNReal.toReal_nonneg) _) (lintegral_setLAverage_translateLp_sub_le_slobodeckijEnergy hp hs f)
   exact ofReal_setAverage_norm_le_setLAverage_enorm μ (fun h ↦ μ.translateLp p h f - f) _
 
-/-- The `Lᵖ(dt/t)` norm of `t ↦ t^(-s)` times the lower ball-average translation modulus is at most
-`((dim E + sp) μ(B(0,1)))^(-1/p)` times the fractional seminorm `[f]_{s,p}`. -/
+/-- The $`L^p(dt/t)` norm of $`t \mapsto t^{-s}` times the lower ball-average translation modulus is
+at most $`((\dim E + sp) \mu(B(0,1)))^{-1/p}` times the fractional seminorm $`[f]_{s,p}`. -/
 theorem eLpNorm_rpow_neg_mul_setLAverage_translateLp_sub_le (hp : p ≠ ∞) {s : ℝ}
     (hs : 0 < (Module.finrank ℝ E : ℝ) + s * p.toReal) (f : Lp F p μ) :
     eLpNorm (fun t : ℝ ↦ ‖t ^ (-s)‖ₑ * ⨍⁻ h in ball (0 : E) t, ‖μ.translateLp p h f - f‖ₑ ∂μ)

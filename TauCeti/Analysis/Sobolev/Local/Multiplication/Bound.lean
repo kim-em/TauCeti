@@ -10,39 +10,43 @@ public import TauCeti.Analysis.Sobolev.Local.Norm
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Data.ENNReal.Mul
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local bounds for mixed-exponent products on planar domains
 
-Let `p > 2`, `1 ≤ q ≤ p` and let `Ω` be an open planar domain. Fix real normed spaces `F`, `G`
-and `H` with `G` finite-dimensional. This file proves the local bounds that accompany the
-order-zero and order-one mixed-exponent products of `TauCeti.Analysis.Sobolev.Local.Multiplication`,
-stated with the `W^{k,p}` size `TauCeti.eLpNormWkp`. There is a constant `C` such that for every
-continuous bilinear map `B : F × G → H`:
+Let $`p > 2`, $`1 \le q \le p` and let $`\Omega` be an open planar domain. Fix real normed spaces
+$`F`, $`G` and $`H` with $`G` finite-dimensional. This file proves the local bounds that accompany
+the order-zero and order-one mixed-exponent products of
+{module}`TauCeti.Analysis.Sobolev.Local.Multiplication`, stated with the $`W^{k,p}` size
+{name}`TauCeti.eLpNormWkp`. There is a constant $`C` such that for every continuous bilinear map
+$`B : F \times G \to H`:
 
-* order zero, on a set `U` whose closure is compact and contained in `Ω`:
-  `‖B(f, g)‖_{L^q(U)} ≤ C ‖B‖ ‖f‖_{Lᵖ(U)} ‖g‖_{W^{1,q}(Ω)}`;
-* order one, for `1 < q`, finite-dimensional `F` and complete `H`, on such a set `U`:
-  `‖B(f, g)‖_{W^{1,q}(U)} ≤ C ‖B‖ ‖f‖_{W^{1,p}(Ω)} ‖g‖_{W^{1,q}(Ω)}`. Taking `U` open controls
-  the weak derivative of the product on all of `U`.
+* order zero, on a set $`U` whose closure is compact and contained in $`\Omega`:
+  $`\|B(f, g)\|_{L^q(U)} \le C \|B\| \|f\|_{L^p(U)} \|g\|_{W^{1,q}(\Omega)}`;
+* order one, for $`1 < q`, finite-dimensional $`F` and complete $`H`, on such a set $`U`:
+  $`\|B(f, g)\|_{W^{1,q}(U)} \le C \|B\| \|f\|_{W^{1,p}(\Omega)} \|g\|_{W^{1,q}(\Omega)}`. Taking
+  $`U` open controls the weak derivative of the product on all of $`U`.
 
-The constant depends on the spaces, the exponents and the sets, and is uniform in `B`, `f` and
-`g`. No membership hypothesis is needed: the bounds hold trivially when a norm on the right is
+The constant depends on the spaces, the exponents and the sets, and is uniform in $`B`, $`f` and
+$`g`. No membership hypothesis is needed: the bounds hold trivially when a norm on the right is
 infinite.
 
 ## Main declarations
 
-* `TauCeti.le_mul_eNorm_mul_eLpNormWkp_mul_eLpNormWkp_of_ne_top_imp_le`: the reduction of such a
-  bound to factors of finite norm.
-* `TauCeti.le_mul_mul_of_le_mul_eNorm_mul_mul`: the specialisation of such bounds to bilinear
-  maps of norm at most one.
-* `TauCeti.exists_eLpNorm_bilin_le_eLpNormWkp_one`: the order-zero bound.
-* `TauCeti.exists_eLpNormWkp_one_bilin_le`: the order-one bound. At `q = p` this is the local
-  bound for the algebra property of `W^{1,p}_loc`.
+* {forward}`TauCeti.le_mul_eNorm_mul_eLpNormWkp_mul_eLpNormWkp_of_ne_top_imp_le`: the reduction of
+  such a bound to factors of finite norm.
+* {forward}`TauCeti.le_mul_mul_of_le_mul_eNorm_mul_mul`: the specialisation of such bounds to
+  bilinear maps of norm at most one.
+* {forward}`TauCeti.exists_eLpNorm_bilin_le_eLpNormWkp_one`: the order-zero bound.
+* {forward}`TauCeti.exists_eLpNormWkp_one_bilin_le`: the order-one bound. At $`q = p` this is the
+  local bound for the algebra property of $`W^{1,p}_{\mathrm{loc}}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.1.19.
 -/
 
@@ -59,10 +63,10 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {Ω : Opens ℂ} {p q : ℝ≥0}
 
 omit [FiniteDimensional ℝ G] in
-/-- To bound a size `L` of the product `B(f, g)` on `V` by
-`C ‖B‖ ‖f‖_{W^{k,p}(S)} ‖g‖_{W^{l,q}(T)}` for nonzero `p`, `q` and `C` and `V ⊆ S ∩ T`, it
-suffices to treat factors of finite norm, provided `L` vanishes when the product vanishes almost
-everywhere on `V`. -/
+/-- To bound a size {lean}`L` of the product $`B(f, g)` on {lean}`V` by
+$`C \|B\| \|f\|_{W^{k,p}(S)} \|g\|_{W^{l,q}(T)}` for nonzero {lean}`p`, {lean}`q` and {lean}`C` and
+$`V \subseteq S \cap T`, it suffices to treat factors of finite norm, provided {lean}`L` vanishes
+when the product vanishes almost everywhere on {lean}`V`. -/
 theorem le_mul_eNorm_mul_eLpNormWkp_mul_eLpNormWkp_of_ne_top_imp_le {p q : ℝ≥0∞} (hp : p ≠ 0)
     (hq : q ≠ 0) {V S T : Set ℂ} (hVS : V ⊆ S) (hVT : V ⊆ T) {k l : ℕ} {C : ℝ≥0∞} (hC : C ≠ 0)
     {B : F →L[ℝ] G →L[ℝ] H} {f : ℂ → F} {g : ℂ → G} {L : ℝ≥0∞}
@@ -82,9 +86,10 @@ theorem le_mul_eNorm_mul_eLpNormWkp_mul_eLpNormWkp_of_ne_top_imp_le {p q : ℝ�
       (ae_eq_zero_of_eLpNormWkp_eq_zero hq hg0)] with z hz
     simp [hz]
 
-/-- A bound `L ≤ C ‖x‖ X Y` for an element `x` of norm at most one gives `L ≤ C X Y`. This
-specialises the local product bounds, which carry the factor `‖B‖`, to bilinear maps of norm at
-most one such as `(A, u) ↦ A u` and `(A, T) ↦ A ∘L T`. -/
+/-- A bound $`L \le C \|x\| X Y` for an element {lean}`x` of norm at most one gives $`L \le C X Y`.
+This specialises the local product bounds, which carry the factor $`\|B\|`, to bilinear maps of norm
+at most one such as $`(A, u) \mapsto A u` and $`(A, T) \mapsto A \circ T` (composition of continuous
+linear maps). -/
 theorem le_mul_mul_of_le_mul_eNorm_mul_mul {E : Type*} [SeminormedAddCommGroup E] {x : E}
     (hx : ‖x‖ ≤ 1) {C : ℝ≥0} {L X Y : ℝ≥0∞} (h : L ≤ C * ‖x‖ₑ * X * Y) : L ≤ C * X * Y :=
   calc
@@ -94,11 +99,12 @@ theorem le_mul_mul_of_le_mul_eNorm_mul_mul {E : Type*} [SeminormedAddCommGroup E
       exact (ofReal_norm x).symm.trans_le (ENNReal.ofReal_le_one.2 hx)
     _ = C * X * Y := by rw [mul_one]
 
-/-- **Local bound for order-zero mixed products.** Fix real normed spaces `F`, `G` and `H` with
-`G` finite-dimensional. For `p > 2`, `1 ≤ q ≤ p` and a set `U` whose closure is compact and
-contained in `Ω`, there is a constant `C` such that
-`‖B(f, g)‖_{L^q(U)} ≤ C ‖B‖ ‖f‖_{Lᵖ(U)} ‖g‖_{W^{1,q}(Ω)}` for every continuous bilinear map
-`B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. -/
+/-- *Local bound for order-zero mixed products.* Fix real normed spaces {lean}`F`, {lean}`G` and
+{lean}`H` with {lean}`G` finite-dimensional. For $`p > 2`, $`1 \le q \le p` and a set {lean}`U`
+whose closure is compact and contained in {lean}`Ω`, there is a constant $`C` such that
+$`\|B(f, g)\|_{L^q(U)} \le C \|B\| \|f\|_{L^p(U)} \|g\|_{W^{1,q}(\Omega)}` for every continuous
+bilinear map $`B` in {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F` and
+$`g : \mathbb{C} \to G`. -/
 theorem exists_eLpNorm_bilin_le_eLpNormWkp_one (hp : 2 < p) (hq : 1 ≤ q) (hqp : q ≤ p)
     {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (f : ℂ → F) (g : ℂ → G),
@@ -141,13 +147,15 @@ theorem exists_eLpNorm_bilin_le_eLpNormWkp_one (hp : 2 < p) (hq : 1 ≤ q) (hqp 
       gcongr
       exact_mod_cast le_self_add
 
-/-- **Local bound for order-one mixed products.** Fix real normed spaces `F`, `G` and `H` with
-`F` and `G` finite-dimensional and `H` complete. For `p > 2`, `1 < q ≤ p` and a set `U` whose
-closure is compact and contained in `Ω`, there is a constant `C` such that
-`‖B(f, g)‖_{W^{1,q}(U)} ≤ C ‖B‖ ‖f‖_{W^{1,p}(Ω)} ‖g‖_{W^{1,q}(Ω)}` for every continuous bilinear
-map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. Taking `U` open controls the
-weak derivative of the product on all of `U`. At `q = p` this is the local bound for the algebra
-property of `W^{1,p}_loc`. -/
+/-- *Local bound for order-one mixed products.* Fix real normed spaces {lean}`F`, {lean}`G` and
+{lean}`H` with {lean}`F` and {lean}`G` finite-dimensional and {lean}`H` complete. For $`p > 2`,
+$`1 < q \le p` and a set {lean}`U` whose closure is compact and contained in {lean}`Ω`, there is a
+constant $`C` such that
+$`\|B(f, g)\|_{W^{1,q}(U)} \le C \|B\| \|f\|_{W^{1,p}(\Omega)} \|g\|_{W^{1,q}(\Omega)}` for every
+continuous bilinear map $`B` in {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F` and
+$`g : \mathbb{C} \to G`. Taking {lean}`U` open controls the weak derivative of the product on all of
+{lean}`U`. At $`q = p` this is the local bound for the algebra property of
+$`W^{1,p}_{\mathrm{loc}}`. -/
 theorem exists_eLpNormWkp_one_bilin_le [FiniteDimensional ℝ F] [CompleteSpace H] (hp : 2 < p)
     (hq : 1 < q) (hqp : q ≤ p) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (f : ℂ → F) (g : ℂ → G),

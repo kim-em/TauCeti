@@ -19,63 +19,72 @@ import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
 import TauCeti.MeasureTheory.Function.LpSeminorm.ChebyshevMarkov
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gagliardo–Nirenberg inequality in dimension one
 
-Let `F` be a real normed space, for instance `ℂ`. A function `u ∈ L²(ℝ, F)` with a weak
-derivative `u'` on the line satisfies
+Let $`F` be a real normed space, for instance $`\mathbb{C}`. A function $`u \in L^2(\mathbb{R}, F)`
+with a weak derivative $`u'` on the line satisfies
 
-`‖u‖_∞ ≤ ‖u‖₂ ^ (1 / 2) ‖u'‖₂ ^ (1 / 2)`,
+$`\|u\|_\infty \le \|u\|_2^{1/2} \|u'\|_2^{1/2}`,
 
-and, by interpolation between `L²` and `L^∞`, for every `2 ≤ p ≤ ∞`,
+and, by interpolation between $`L^2` and $`L^{\infty}`, for every $`2 \le p \le \infty`,
 
-`‖u‖_p ≤ ‖u‖₂ ^ (1 / 2 + 1 / p) ‖u'‖₂ ^ (1 / 2 - 1 / p)`.
+$`\|u\|_p \le \|u\|_2^{1/2 + 1/p} \|u'\|_2^{1/2 - 1/p}`.
 
-For real-valued functions, `u(x) = exp(-|x|)` attains equality in the first inequality. This
-sharpness example is not formalized here. The proof of the inequality is pointwise. Composing with
-a norming functional from the Hahn–Banach theorem reduces it to real-valued functions, or more
+For real-valued functions, $`u(x) = \exp(-|x|)` attains equality in the first inequality. This
+sharpness example is not formalized here. The proof of the inequality is pointwise. Composing with a
+norming functional from the Hahn–Banach theorem reduces it to real-valued functions, or more
 generally to functions valued in a real inner product space. There, for the continuous
-representative `v` of `u`, `‖v‖²` is absolutely continuous with derivative `2 ⟪v, u'⟫`, so
+representative $`v` of $`u`, $`\|v\|^2` is absolutely continuous with derivative
+$`2 \langle v, u' \rangle`, so
 
-`‖v x‖² = ‖v a‖² + ∫ t in a..x, 2 ⟪v t, u' t⟫ = ‖v b‖² - ∫ t in x..b, 2 ⟪v t, u' t⟫`
+$`\|v(x)\|^2 = \|v(a)\|^2 + \int_a^x 2 \langle v(t), u'(t) \rangle \, dt = \|v(b)\|^2 - \int_x^b 2 \langle v(t), u'(t) \rangle \, dt`
 
-for `a ≤ x ≤ b`. Since `v ∈ L²`, both `a` and `b` can be chosen with `‖v a‖²` and `‖v b‖²` as
-small as we like, and averaging the two identities gives `‖v x‖² ≤ ∫ ‖v‖ ‖u'‖ ≤ ‖u‖₂ ‖u'‖₂` by
-the Cauchy–Schwarz inequality.
+for $`a \le x \le b`. Since $`v \in L^2`, both $`a` and $`b` can be chosen with $`\|v(a)\|^2` and
+$`\|v(b)\|^2` as small as we like, and averaging the two identities gives
+$`\|v(x)\|^2 \le \int \|v\| \|u'\| \le \|u\|_2 \|u'\|_2` by the Cauchy–Schwarz inequality.
 
-In dimension `d ≥ 2` the inequality `‖u‖_p ≤ C ‖u‖₂ ^ (1 - θ) ‖∇u‖₂ ^ θ` is
-`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow` (`d ≥ 3`) and
-`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two`
-(`d = 2`). The last result below is the case `d = 1` on a one-dimensional real inner product
-space `E`, in the same form.
+In dimension $`d \ge 2` the inequality $`\|u\|_p \le C \|u\|_2^{1 - \theta} \|\nabla u\|_2^{\theta}`
+is
+{name (scope := "TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2")}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow`
+($`d \ge 3`) and
+{name (scope := "TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar")}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two`
+($`d = 2`). The last result below is the case $`d = 1` on a one-dimensional real inner product space
+$`E`, in the same form.
 
 ## Main results
 
-* `TauCeti.HasWeakLineDerivOn.enorm_sq_le_eLpNorm_mul_eLpNorm`: the pointwise bound
-  `‖v x‖² ≤ ‖u‖₂ ‖u'‖₂` for the continuous representative `v` of `u`.
-* `TauCeti.HasWeakLineDerivOn.eLpNorm_top_le_eLpNorm_rpow_mul_eLpNorm_rpow`:
-  `‖u‖_∞ ≤ ‖u‖₂ ^ (1 / 2) ‖u'‖₂ ^ (1 / 2)`.
-* `TauCeti.HasWeakLineDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`:
-  `‖u‖_p ≤ ‖u‖₂ ^ (1 / 2 + 1 / p) ‖u'‖₂ ^ (1 / 2 - 1 / p)` for `2 ≤ p ≤ ∞`.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_one`: the same
-  inequality for a weak derivative `U` on a real inner product space `E` of dimension one.
+* {forward}`TauCeti.HasWeakLineDerivOn.enorm_sq_le_eLpNorm_mul_eLpNorm`: the pointwise bound
+  $`\|v(x)\|^2 \le \|u\|_2 \|u'\|_2` for the continuous representative $`v` of $`u`.
+* {forward}`TauCeti.HasWeakLineDerivOn.eLpNorm_top_le_eLpNorm_rpow_mul_eLpNorm_rpow`:
+  $`\|u\|_\infty \le \|u\|_2^{1/2} \|u'\|_2^{1/2}`.
+* {forward}`TauCeti.HasWeakLineDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow`:
+  $`\|u\|_p \le \|u\|_2^{1/2 + 1/p} \|u'\|_2^{1/2 - 1/p}` for $`2 \le p \le \infty`.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_one`: the
+  same inequality for a weak derivative $`U` on a real inner product space $`E` of dimension one.
 
 ## Provenance
 
-The pointwise bound follows the proof of `sq_apply_le_l2_mul_l2` in the PDEAtlas project
-(`github.com/lean-dojo/PDEAtlas`, Apache-2.0), at commit `69b65dd`, file
-`PDE/Spaces/Sobolev/Inequalities/Morrey/FiniteExponent/OneDimensional/WeakProductBound.lean`,
-where it is proved for real-valued functions. Here it is restated for
-functions valued in a real inner product space, on the weak derivatives of
-`TauCeti/Analysis/Sobolev/WeakDeriv/Interval.lean`, and extended to real normed spaces by the
+The pointwise bound follows the proof of the source's pointwise lemma in the PDEAtlas project
+([github.com/lean-dojo/PDEAtlas][PDEAtlas], Apache-2.0), at commit [69b65dd][PDEAtlas-69b65dd], file
+[WeakProductBound.lean][WeakProductBound], where it is proved for real-valued functions. Here it is
+restated for functions valued in a real inner product space, on the weak derivatives of
+{module}`TauCeti.Analysis.Sobolev.WeakDeriv.Interval`, and extended to real normed spaces by the
 Hahn–Banach theorem.
 
 ## References
 
-* T. Cazenave, *Semilinear Schrödinger Equations*, Theorem 1.3.7.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* T. Cazenave, _Semilinear Schrödinger Equations_, Theorem 1.3.7.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 8.8.
+
+[PDEAtlas]: https://github.com/lean-dojo/PDEAtlas
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
+[WeakProductBound]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Spaces/Sobolev/Inequalities/Morrey/FiniteExponent/OneDimensional/WeakProductBound.lean
 -/
 
 public section
@@ -89,8 +98,8 @@ section InnerProductSpace
 
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] {u u' v : ℝ → G}
 
-/-- The pointwise bound `‖v x‖² ≤ ∫ ‖v‖ ‖u'‖` for a continuous representative `v ∈ L²` of a
-function with weak derivative `u'`. -/
+/-- The pointwise bound $`\|v(x)\|^2 \le \int \|v\| \|u'\|` for a continuous representative
+$`v \in L^2` of a function with weak derivative {lean}`u'`. -/
 private theorem HasWeakLineDerivOn.norm_sq_le_integral_norm_mul_norm
     (h : HasWeakLineDerivOn volume ⊤ u u' 1) (hv2 : MemLp v 2)
     (hg : Integrable fun t ↦ ‖v t‖ * ‖u' t‖) (hv : Continuous v) (hae : u =ᵐ[volume] v)
@@ -127,8 +136,8 @@ private theorem HasWeakLineDerivOn.norm_sq_le_integral_norm_mul_norm
   linarith [h₃.2, h₄.1, (Real.lt_sqrt (norm_nonneg _)).1 hva,
     (Real.lt_sqrt (norm_nonneg _)).1 hvb]
 
-/-- The pointwise bound `‖v x‖² ≤ ‖u‖₂ ‖u'‖₂` for functions valued in a real inner product
-space. -/
+/-- The pointwise bound $`\|v(x)\|^2 \le \|u\|_2 \|u'\|_2` for functions valued in a real inner
+product space. -/
 private theorem HasWeakLineDerivOn.enorm_sq_le_eLpNorm_mul_eLpNorm_of_inner
     (h : HasWeakLineDerivOn volume ⊤ u u' 1) (hu : MemLp u 2) (hv : Continuous v)
     (hae : u =ᵐ[volume] v) (x : ℝ) :
@@ -156,9 +165,9 @@ end InnerProductSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {u u' v : ℝ → F}
 
-/-- **The pointwise Gagliardo–Nirenberg bound on the line.** If `u ∈ L²(ℝ)` has weak derivative
-`u'` on `ℝ` and `v` is a continuous representative of `u`, then `‖v x‖² ≤ ‖u‖₂ ‖u'‖₂` for
-every `x`. -/
+/-- *The pointwise Gagliardo–Nirenberg bound on the line.* If $`u \in L^2(\mathbb{R})` has weak
+derivative {lean}`u'` on $`\mathbb{R}` and {lean}`v` is a continuous representative of {lean}`u`,
+then $`\|v(x)\|^2 \le \|u\|_2 \|u'\|_2` for every {lean}`x`. -/
 theorem HasWeakLineDerivOn.enorm_sq_le_eLpNorm_mul_eLpNorm
     (h : HasWeakLineDerivOn volume ⊤ u u' 1) (hu : MemLp u 2) (hv : Continuous v)
     (hae : u =ᵐ[volume] v) (x : ℝ) :
@@ -174,8 +183,9 @@ theorem HasWeakLineDerivOn.enorm_sq_le_eLpNorm_mul_eLpNorm
         mul_le_mul' (L.eLpNorm_comp_le.trans (mul_le_of_le_one_left' hL₁))
           (L.eLpNorm_comp_le.trans (mul_le_of_le_one_left' hL₁))
 
-/-- **The Gagliardo–Nirenberg inequality on the line at `p = ∞`.** A function `u ∈ L²(ℝ)` with
-weak derivative `u'` on `ℝ` satisfies `‖u‖_∞ ≤ ‖u‖₂ ^ (1 / 2) ‖u'‖₂ ^ (1 / 2)`. -/
+/-- *The Gagliardo–Nirenberg inequality on the line at $`p = \infty`.* A function
+$`u \in L^2(\mathbb{R})` with weak derivative {lean}`u'` on $`\mathbb{R}` satisfies
+$`\|u\|_\infty \le \|u\|_2^{1/2} \|u'\|_2^{1/2}`. -/
 theorem HasWeakLineDerivOn.eLpNorm_top_le_eLpNorm_rpow_mul_eLpNorm_rpow
     (h : HasWeakLineDerivOn volume ⊤ u u' 1) (hu : MemLp u 2) :
     eLpNorm u ∞ volume ≤ eLpNorm u 2 volume ^ (2⁻¹ : ℝ) * eLpNorm u' 2 volume ^ (2⁻¹ : ℝ) := by
@@ -191,14 +201,14 @@ theorem HasWeakLineDerivOn.eLpNorm_top_le_eLpNorm_rpow_mul_eLpNorm_rpow
     ENNReal.rpow_two]
   exact h.enorm_sq_le_eLpNorm_mul_eLpNorm hu hv hc x
 
-/-- **The Gagliardo–Nirenberg inequality on the line.** For `2 ≤ p ≤ ∞`, a function `u ∈ L²(ℝ)`
-with weak derivative `u'` on `ℝ` satisfies
+/-- *The Gagliardo–Nirenberg inequality on the line.* For $`2 \le p \le \infty`, a function
+$`u \in L^2(\mathbb{R})` with weak derivative {lean}`u'` on $`\mathbb{R}` satisfies
 
-`‖u‖_p ≤ ‖u‖₂ ^ (1 / 2 + 1 / p) ‖u'‖₂ ^ (1 / 2 - 1 / p)`.
+$`\|u\|_p \le \|u\|_2^{1/2 + 1/p} \|u'\|_2^{1/2 - 1/p}`.
 
-It follows from the case `p = ∞`,
-`TauCeti.HasWeakLineDerivOn.eLpNorm_top_le_eLpNorm_rpow_mul_eLpNorm_rpow`, by interpolation
-between `L²` and `L^∞`. -/
+It follows from the case $`p = \infty`,
+{name}`TauCeti.HasWeakLineDerivOn.eLpNorm_top_le_eLpNorm_rpow_mul_eLpNorm_rpow`, by interpolation
+between $`L^2` and $`L^{\infty}`. -/
 theorem HasWeakLineDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow
     (h : HasWeakLineDerivOn volume ⊤ u u' 1) (hu : MemLp u 2) {p : ℝ≥0∞} (hp : 2 ≤ p) :
     eLpNorm u p volume ≤
@@ -228,14 +238,14 @@ theorem HasWeakLineDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow
         simp only [← ENNReal.rpow_mul, hhalf]
         rw [← mul_assoc, ← ENNReal.rpow_add_of_nonneg _ _ (by positivity) (sub_nonneg.2 hp₂), hsum]
 
-/-- **The Gagliardo–Nirenberg inequality in dimension one.** Let `E` be a real inner product space
-of dimension one. For `2 ≤ p ≤ ∞`, a field `u ∈ L²(E)` with values in a real normed space and
-with a weak derivative `U` on `E` satisfies
+/-- *The Gagliardo–Nirenberg inequality in dimension one.* Let {lean}`E` be a real inner product
+space of dimension one. For $`2 \le p \le \infty`, a field $`u \in L^2(E)` with values in a real
+normed space and with a weak derivative {lean}`U` on {lean}`E` satisfies
 
-`‖u‖_p ≤ ‖u‖₂ ^ (1 / 2 + 1 / p) ‖U‖₂ ^ (1 / 2 - 1 / p)`,
+$`\|u\|_p \le \|u\|_2^{1/2 + 1/p} \|U\|_2^{1/2 - 1/p}`,
 
-where `‖U‖₂` is the `L²` norm of the pointwise operator norm. For `p = ∞` this is
-`‖u‖_∞ ≤ ‖u‖₂ ^ (1 / 2) ‖U‖₂ ^ (1 / 2)`. -/
+where $`\|U\|_2` is the $`L^2` norm of the pointwise operator norm. For $`p = \infty` this is
+$`\|u\|_\infty \le \|u\|_2^{1/2} \|U\|_2^{1/2}`. -/
 theorem HasWeakFDerivOn.eLpNorm_le_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_one
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] (hE : finrank ℝ E = 1) {p : ℝ≥0∞} (hp : 2 ≤ p)

@@ -20,49 +20,55 @@ import TauCeti.Analysis.Calculus.BumpFunction.Rescale
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.SegmentIncrement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A pointwise interpolation inequality for the derivative by maximal functions
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, and let `M`
-be the centred Hardy–Littlewood maximal function for `μ` (`TauCeti.maximalFunction`). This file
-proves the pointwise interpolation inequality
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, and let
+$`M` be the centred Hardy–Littlewood maximal function for $`\mu` ({name}`TauCeti.maximalFunction`).
+This file proves the pointwise interpolation inequality
 
-`‖DU(x)‖² ≤ C · M U(x) · M (D²U)(x)`
+$`\|DU(x)\|^2 \le C \cdot M U(x) \cdot M (D^2U)(x)`
 
-for every `C²` map `U` from `E` to a real normed space, at every point `x` where the two maximal
-functions are finite (everywhere if `U` and `D²U` are bounded), with a constant `C` depending only
-on `μ` and the target space (`TauCeti.exists_enorm_fderiv_sq_le_maximalFunction`). Since `M` is
-bounded on `Lᵖ` for `1 < p ≤ ∞`, Hölder's inequality turns it into the one-step interpolation
-inequality
+for every $`C^2` map $`U` from $`E` to a real normed space, at every point $`x` where the two
+maximal functions are finite (everywhere if $`U` and $`D^2U` are bounded), with a constant $`C`
+depending only on $`\mu` and the target space
+({forward}`TauCeti.exists_enorm_fderiv_sq_le_maximalFunction`). Since $`M` is bounded on $`L^p` for
+$`1 < p \le \infty`, Hölder's inequality turns it into the one-step interpolation inequality
 
-`‖DU‖_q ^ 2 ≤ C ‖U‖_a ‖D²U‖_b`, `2 / q = 1 / a + 1 / b`, `1 < a, b ≤ ∞`,
+$`\|DU\|_q^2 \le C \|U\|_a \|D^2U\|_b`, $`2 / q = 1 / a + 1 / b`, $`1 < a, b \le \infty`,
 
-for compactly supported `C²` maps (`TauCeti.exists_eLpNorm_fderiv_sq_le`). Unlike an integration
-by parts against `|DU| ^ (q - 2) DU`, which needs `q ≥ 2`, this allows every `q > 1`. It is the
-step of the Gagliardo–Nirenberg inequality with an `L^∞` endpoint
-(`TauCeti.exists_eLpNorm_iteratedFDeriv_le`) for every `1 < p < ∞`.
+for compactly supported $`C^2` maps ({forward}`TauCeti.exists_eLpNorm_fderiv_sq_le`). Unlike an
+integration by parts against $`|DU|^{q - 2} DU`, which needs $`q \ge 2`, this allows every $`q > 1`.
+It is the step of the Gagliardo–Nirenberg inequality with an $`L^{\infty}` endpoint
+({name (scope := "TauCeti.Analysis.Sobolev.GagliardoNirenberg.Basic")}`TauCeti.exists_eLpNorm_iteratedFDeriv_le`)
+for every $`1 < p < \infty`.
 
 ## The argument
 
-Mollify at scale `r` with a smooth bump `w` of integral `1` supported in the ball `B(x, r)`, with
-`|w| ≲ r⁻ⁿ` and `|Dw| ≲ r⁻ⁿ⁻¹`. Then
+Mollify at scale $`r` with a smooth bump $`w` of integral $`1` supported in the ball $`B(x, r)`,
+with $`|w| \lesssim r^{-n}` and $`|Dw| \lesssim r^{-n-1}`. Then
 
-`DU(x) v = ∫ w(y) DU(y) v dy + ∫ w(y) (DU(x) v - DU(y) v) dy`.
+$`DU(x) v = \int w(y) DU(y) v \, dy + \int w(y) (DU(x) v - DU(y) v) \, dy`.
 
-Integrating by parts, the first term is `-∫ Dw(y) v U(y) dy`, which is at most a multiple of
-`r⁻¹ ‖v‖ M U(x)`. By the fundamental theorem of calculus along the segment from `x` to `y`, the
-second term is at most a multiple of `r ‖v‖ ∫₀¹ r⁻ⁿ ∫_{B(x, r)} |D²U(x + t (y - x))| dy dt`, and the
-homothety of ratio `t` about `x` turns the inner integral into `t⁻ⁿ ∫_{B(x, t r)} |D²U|`, which is
-at most `rⁿ |B(0, 1)| M (D²U)(x)` (`TauCeti.exists_enorm_fderiv_le_maximalFunction`). This is first
-proved for real-valued `U`; a norming functional `ℓ` with `ℓ(DU(x) v) = ‖DU(x) v‖` reduces the
-general case to `ℓ ∘ U`. Optimizing over `r` gives the product form.
+Integrating by parts, the first term is $`-\int Dw(y) v U(y) \, dy`, which is at most a multiple of
+$`r^{-1} \|v\| M U(x)`. By the fundamental theorem of calculus along the segment from $`x` to $`y`,
+the second term is at most a multiple of
+$`r \|v\| \int_0^1 r^{-n} \int_{B(x, r)} |D^2U(x + t (y - x))| \, dy \, dt`, and the homothety of
+ratio $`t` about $`x` turns the inner integral into $`t^{-n} \int_{B(x, t r)} |D^2U|`, which is at
+most $`r^n |B(0, 1)| M (D^2U)(x)` ({forward}`TauCeti.exists_enorm_fderiv_le_maximalFunction`). This
+is first proved for real-valued $`U`; a norming functional $`\mathcal{l}` with
+$`\ell(DU(x) v) = \|DU(x) v\|` reduces the general case to $`\mathcal{l} \circ U`. Optimizing over
+$`r` gives the product form.
 
 ## References
 
-* V. Maz'ya and T. Shaposhnikova, *On pointwise interpolation inequalities for derivatives*,
-  Math. Bohem. **124** (1999), 131–148.
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa (3) 13
+* V. Maz'ya and T. Shaposhnikova, _On pointwise interpolation inequalities for derivatives_,
+  Math. Bohem. *124* (1999), 131–148.
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa (3) 13
   (1959), 115–162.
 -/
 
@@ -80,13 +86,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-! ### The mollifier -/
 
-/-- The bump of radii `r / 4` and `r / 2` centred at `0`; at `r = 1` it is the reference bump. -/
+/-- The bump of radii $`r / 4` and $`r / 2` centred at $`0`; at $`r = 1` it is the reference bump.
+-/
 private def scaledBump (r : ℝ) (hr : 0 < r) : ContDiffBump (0 : E) :=
   ⟨r / 4, r / 2, by positivity, by linarith⟩
 
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The bump of scale `r` has the ratio of radii of the reference bump, and the reference bump's
-inner radius is `r⁻¹` times its own. -/
+/-- The bump of scale {lean}`r` has the ratio of radii of the reference bump, and the reference
+bump's inner radius is $`r^{-1}` times its own. -/
 private theorem scaledBump_radii (r : ℝ) (hr : 0 < r) :
     (scaledBump (E := E) r hr).rOut / (scaledBump (E := E) r hr).rIn =
         (scaledBump (E := E) 1 one_pos).rOut / (scaledBump (E := E) 1 one_pos).rIn ∧
@@ -94,15 +101,16 @@ private theorem scaledBump_radii (r : ℝ) (hr : 0 < r) :
   simp only [scaledBump]
   constructor <;> field_simp
 
-/-- The normalized bump of scale `r` is `r⁻ⁿ` times the normalized reference bump at `r⁻¹ z`. -/
+/-- The normalized bump of scale {lean}`r` is $`r^{-n}` times the normalized reference bump at
+$`r^{-1} z`. -/
 private theorem scaledBump_normed (r : ℝ) (hr : 0 < r) (z : E) :
     (scaledBump r hr).normed μ z =
       r⁻¹ ^ finrank ℝ E * (scaledBump 1 one_pos).normed μ (r⁻¹ • z) := by
   obtain ⟨h, hc⟩ := scaledBump_radii (E := E) r hr
   rw [ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq _ _ h, hc]
 
-/-- The derivative of the normalized bump of scale `r` is `r⁻ⁿ⁻¹` times that of the reference
-bump at `r⁻¹ z`. -/
+/-- The derivative of the normalized bump of scale {lean}`r` is $`r^{-n-1}` times that of the
+reference bump at $`r^{-1} z`. -/
 private theorem fderiv_scaledBump_normed (r : ℝ) (hr : 0 < r) (z v : E) :
     fderiv ℝ ((scaledBump r hr).normed μ) z v =
       r⁻¹ ^ (finrank ℝ E + 1) * fderiv ℝ ((scaledBump 1 one_pos).normed μ) (r⁻¹ • z) v := by
@@ -124,8 +132,9 @@ private theorem exists_bound_scaledBump_one (μ : Measure E) [μ.IsAddHaarMeasur
 /-! ### Segments and homotheties -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The segment increment estimate `TauCeti.enorm_sub_le_lintegral_enorm_fderiv_apply` for a
-directional derivative: `‖DU(y) v - DU(x) v‖ ≤ ‖y - x‖ ‖v‖ ∫₀¹ ‖D²U(x + t (y - x))‖ dt`. -/
+/-- The segment increment estimate {name}`TauCeti.enorm_sub_le_lintegral_enorm_fderiv_apply` for a
+directional derivative:
+$`\|DU(y) v - DU(x) v\| \le \|y - x\| \|v\| \int_0^1 \|D^2U(x + t (y - x))\| \, dt`. -/
 private theorem enorm_fderiv_apply_sub_le {U : E → ℝ} (hU : ContDiff ℝ 2 U) (x y v : E) :
     ‖fderiv ℝ U y v - fderiv ℝ U x v‖ₑ ≤ ‖y - x‖ₑ * ‖v‖ₑ *
       ∫⁻ t in Ioc (0 : ℝ) 1, ‖fderiv ℝ (fderiv ℝ U) (AffineMap.homothety x t y)‖ₑ := by
@@ -148,8 +157,8 @@ private theorem enorm_fderiv_apply_sub_le {U : E → ℝ} (hU : ContDiff ℝ 2 U
 
 /-! ### The mollifier at a point -/
 
-/-- The mollifier `y ↦ w(y - x)` of scale `r` at `x`, with `w` the normalized bump of radii `r / 4`
-and `r / 2`. -/
+/-- The mollifier $`y \mapsto w(y - x)` of scale {lean}`r` at {lean}`x`, with $`w` the normalized
+bump of radii $`r / 4` and $`r / 2`. -/
 private def mollifier (μ : Measure E) (r : ℝ) (hr : 0 < r) (x y : E) : ℝ :=
   (scaledBump r hr).normed μ (y - x)
 
@@ -163,7 +172,7 @@ private theorem fderiv_mollifier (r : ℝ) (hr : 0 < r) (x y : E) :
     fderiv ℝ (mollifier μ r hr x) y = fderiv ℝ ((scaledBump r hr).normed μ) (y - x) :=
   fderiv_comp_sub x
 
-/-- The mollifier vanishes, with its derivative, outside `B(x, r)`. -/
+/-- The mollifier vanishes, with its derivative, outside $`B(x, r)`. -/
 private theorem mollifier_eq_zero (r : ℝ) (hr : 0 < r) {x y : E} (hy : y ∉ ball x r) :
     mollifier μ r hr x y = 0 ∧ fderiv ℝ (mollifier μ r hr x) y = 0 := by
   have hyx : y - x ∉ closedBall (0 : E) (r / 2) := by
@@ -187,7 +196,7 @@ private theorem integral_mollifier (r : ℝ) (hr : 0 < r) (x : E) :
   simp only [mollifier, integral_sub_right_eq_self (fun z ↦ (scaledBump r hr).normed μ z),
     (scaledBump r hr).integral_normed]
 
-/-- The mollifier is at most `K r⁻ⁿ`, for a bound `K` of the reference bump. -/
+/-- The mollifier is at most $`K r^{-n}`, for a bound {lean}`K` of the reference bump. -/
 private theorem enorm_mollifier_le {K : ℝ} (hK : ∀ z, ‖(scaledBump 1 one_pos).normed μ z‖ ≤ K)
     (r : ℝ) (hr : 0 < r) (x y : E) :
     ‖mollifier μ r hr x y‖ₑ ≤ ENNReal.ofReal (r⁻¹ ^ finrank ℝ E * K) := by
@@ -196,8 +205,8 @@ private theorem enorm_mollifier_le {K : ℝ} (hK : ∀ z, ‖(scaledBump 1 one_p
   rw [mollifier, scaledBump_normed, norm_mul, norm_pow, Real.norm_of_nonneg (inv_nonneg.2 hr.le)]
   exact mul_le_mul_of_nonneg_left (hK _) (by positivity)
 
-/-- The derivative of the mollifier is at most `K r⁻ⁿ⁻¹`, for a bound `K` of the derivative of
-the reference bump. -/
+/-- The derivative of the mollifier is at most $`K r^{-n-1}`, for a bound {lean}`K` of the
+derivative of the reference bump. -/
 private theorem enorm_fderiv_mollifier_apply_le {K : ℝ}
     (hK : ∀ z, ‖fderiv ℝ ((scaledBump 1 one_pos).normed μ) z‖ ≤ K) (r : ℝ) (hr : 0 < r)
     (x y v : E) :
@@ -213,8 +222,8 @@ private theorem enorm_fderiv_mollifier_apply_le {K : ℝ}
 
 /-! ### The two terms of the mollified derivative -/
 
-/-- **Splitting the derivative** against the mollifier `w` at `x`, after an integration by parts:
-`DU(x) v = -∫ Dw(y) v U(y) dy + ∫ w(y) (DU(x) v - DU(y) v) dy`. -/
+/-- *Splitting the derivative* against the mollifier $`w` at {lean}`x`, after an integration by
+parts: $`DU(x) v = -\int Dw(y) v U(y) \, dy + \int w(y) (DU(x) v - DU(y) v) \, dy`. -/
 private theorem fderiv_apply_eq_neg_integral_add_integral {U : E → ℝ} (hU : ContDiff ℝ 2 U)
     (r : ℝ) (hr : 0 < r) (x v : E) :
     fderiv ℝ U x v = -∫ y, fderiv ℝ (mollifier μ r hr x) y v * U y ∂μ +
@@ -238,7 +247,7 @@ private theorem fderiv_apply_eq_neg_integral_add_integral {U : E → ℝ} (hU : 
     integral_mollifier, hibp]
   ring
 
-/-- The first term: `|∫ Dw(y) v U(y) dy| ≤ C r⁻¹ ‖v‖ M U(x)`. -/
+/-- The first term: $`\left|\int Dw(y) v U(y) \, dy\right| \le C r^{-1} \|v\| M U(x)`. -/
 private theorem enorm_integral_fderiv_mollifier_mul_le {K : ℝ} (hK0 : 0 ≤ K)
     (hK : ∀ z, ‖fderiv ℝ ((scaledBump 1 one_pos).normed μ) z‖ ≤ K) (U : E → ℝ) (r : ℝ)
     (hr : 0 < r) (x v : E) :
@@ -270,7 +279,8 @@ private theorem enorm_integral_fderiv_mollifier_mul_le {K : ℝ} (hK0 : 0 ≤ K)
           ENNReal.ofReal_mul hK0]
         ring
 
-/-- The second term: `|∫ w(y) (DU(x) v - DU(y) v) dy| ≤ C r ‖v‖ M (D²U)(x)`. -/
+/-- The second term: $`\left|\int w(y) (DU(x) v - DU(y) v) \, dy\right| \le C r \|v\| M (D^2U)(x)`.
+-/
 private theorem enorm_integral_mollifier_mul_sub_le {K : ℝ} (hK0 : 0 ≤ K)
     (hK : ∀ z, ‖(scaledBump 1 one_pos).normed μ z‖ ≤ K) {U : E → ℝ} (hU : ContDiff ℝ 2 U) (r : ℝ)
     (hr : 0 < r) (x v : E) :
@@ -316,8 +326,8 @@ private theorem enorm_integral_mollifier_mul_sub_le {K : ℝ} (hK0 : 0 ≤ K)
         rw [← ENNReal.ofReal_mul (by positivity),
           show r⁻¹ ^ n * K * r ^ n = K by rw [inv_pow]; field_simp]
 
-/-- **The pointwise interpolation inequality at scale `r`**, for real-valued functions and a
-direction `v`: `|DU(x) v| ≤ C ‖v‖ (r⁻¹ M U(x) + r M (D²U)(x))`. -/
+/-- *The pointwise interpolation inequality at scale $`r`*, for real-valued functions and a
+direction $`v`: $`|DU(x) v| \le C \|v\| (r^{-1} M U(x) + r M (D^2U)(x))`. -/
 private theorem exists_enorm_fderiv_apply_le_of_real (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ C : ℝ≥0, ∀ U : E → ℝ, ContDiff ℝ 2 U → ∀ (x v : E) {r : ℝ}, 0 < r →
       ‖fderiv ℝ U x v‖ₑ ≤ C * ‖v‖ₑ * ((ENNReal.ofReal r)⁻¹ * maximalFunction μ U x +
@@ -341,13 +351,13 @@ section Pointwise
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **The pointwise interpolation inequality at scale `r`.** There is a constant `C`, depending only
-on `μ` and the target space `G`, such that every `C²` map `U` from `E` to `G` satisfies, at every
-point `x` and for every `r > 0`,
+/-- *The pointwise interpolation inequality at scale $`r`.* There is a constant $`C`, depending only
+on {lean}`μ` and the target space {lean}`G`, such that every $`C^2` map $`U` from {lean}`E` to
+{lean}`G` satisfies, at every point $`x` and for every $`r > 0`,
 
-`‖DU(x)‖ ≤ C (r⁻¹ M U(x) + r M (D²U)(x))`,
+$`\|DU(x)\| \le C (r^{-1} M U(x) + r M (D^2U)(x))`,
 
-where `M` is the centred Hardy–Littlewood maximal function for `μ`. -/
+where $`M` is the centred Hardy–Littlewood maximal function for {lean}`μ`. -/
 theorem exists_enorm_fderiv_le_maximalFunction (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ C : ℝ≥0, ∀ U : E → G, ContDiff ℝ 2 U → ∀ (x : E) {r : ℝ}, 0 < r →
       ‖fderiv ℝ U x‖ₑ ≤ C * ((ENNReal.ofReal r)⁻¹ * maximalFunction μ U x +
@@ -384,13 +394,14 @@ theorem exists_enorm_fderiv_le_maximalFunction (μ : Measure E) [μ.IsAddHaarMea
   · refine maximalFunction_mono_ae (ae_of_all _ fun z ↦ (hd2V z).trans_eq ?_)
     rw [← ofReal_norm, ← ofReal_norm, norm_fderiv_fderiv]
 
-/-- **The pointwise interpolation inequality.** There is a constant `C`, depending only on `μ` and
-the target space `G`, such that every `C²` map `U` from `E` to `G` satisfies
+/-- *The pointwise interpolation inequality.* There is a constant $`C`, depending only on {lean}`μ`
+and the target space {lean}`G`, such that every $`C^2` map $`U` from {lean}`E` to {lean}`G`
+satisfies
 
-`‖DU(x)‖ ^ 2 ≤ C M U(x) M (D²U)(x)`
+$`\|DU(x)\|^2 \le C M U(x) M (D^2U)(x)`
 
-at every point `x` where the two maximal functions are finite, for instance everywhere when `U` and
-`D²U` are bounded (`TauCeti.maximalFunction_le_eLpNormEssSup`). -/
+at every point $`x` where the two maximal functions are finite, for instance everywhere when $`U`
+and $`D^2U` are bounded ({name}`TauCeti.maximalFunction_le_eLpNormEssSup`). -/
 theorem exists_enorm_fderiv_sq_le_maximalFunction (μ : Measure E) [μ.IsAddHaarMeasure] :
     ∃ C : ℝ≥0, ∀ U : E → G, ContDiff ℝ 2 U → ∀ x : E, maximalFunction μ U x ≠ ∞ →
       maximalFunction μ (iteratedFDeriv ℝ 2 U) x ≠ ∞ →
@@ -420,9 +431,9 @@ section OneStep
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- Hölder's inequality applied to the pointwise bound `‖DU‖ ^ 2 ≤ C₀ M U M (D²U)` where both
-maximal functions are finite, as they are everywhere for a compactly supported `C²` map `U`:
-`‖DU‖_{2 s} ^ 2 ≤ C₀ ‖M U‖_a ‖M (D²U)‖_b` for `1 / s = 1 / a + 1 / b`. -/
+/-- Hölder's inequality applied to the pointwise bound $`\|DU\|^2 \le C_0 M U M (D^2U)` where both
+maximal functions are finite, as they are everywhere for a compactly supported $`C^2` map {lean}`U`:
+$`\|DU\|_{2 s}^2 \le C_0 \|M U\|_a \|M (D^2U)\|_b` for $`1 / s = 1 / a + 1 / b`. -/
 private theorem eLpNorm_fderiv_sq_le_of_forall_enorm_fderiv_sq_le {a b s : ℝ≥0∞}
     [ENNReal.HolderTriple a b s] {C₀ : ℝ≥0} {U : E → G} (hU : ContDiff ℝ 2 U)
     (hc : HasCompactSupport U)
@@ -470,13 +481,14 @@ private theorem eLpNorm_fderiv_sq_le_of_forall_enorm_fderiv_sq_le {a b s : ℝ�
           eLpNorm_toReal_maximalFunction_of_ae_lt_top μ (.of_forall fun x ↦ (hD2fin x).lt_top),
           mul_assoc]
 
-/-- **The one-step interpolation inequality.** Let `1 < a, b ≤ ∞` and `1 / s = 1 / a + 1 / b`.
-There is a constant `C`, depending only on `μ`, `a`, `b` and the target space `G`, such that every
-compactly supported `C²` map `U` from `E` to `G` satisfies
+/-- *The one-step interpolation inequality.* Let $`1 < a, b \le \infty` and
+$`1 / s = 1 / a + 1 / b`. There is a constant $`C`, depending only on {lean}`μ`, {lean}`a`,
+{lean}`b` and the target space {lean}`G`, such that every compactly supported $`C^2` map $`U` from
+{lean}`E` to {lean}`G` satisfies
 
-`‖DU‖_{2 s} ^ 2 ≤ C ‖U‖_a ‖D²U‖_b`.
+$`\|DU\|_{2 s}^2 \le C \|U\|_a \|D^2U\|_b`.
 
-The exponent `2 s` may be smaller than `2`. -/
+The exponent $`2 s` may be smaller than $`2`. -/
 theorem exists_eLpNorm_fderiv_sq_le (μ : Measure E) [μ.IsAddHaarMeasure] {a b s : ℝ≥0∞}
     (ha : 1 < a) (hb : 1 < b) [ENNReal.HolderTriple a b s] :
     ∃ C : ℝ≥0, ∀ U : E → G, ContDiff ℝ 2 U → HasCompactSupport U →

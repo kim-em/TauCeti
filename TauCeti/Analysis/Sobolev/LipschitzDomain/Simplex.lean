@@ -10,6 +10,8 @@ public import TauCeti.Analysis.Normed.Affine.Simplex
 import TauCeti.LinearAlgebra.AffineSpace.Simplex.AffineBasis
 import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
 
+set_option doc.verso true
+
 /-!
 # Lipschitz domains of full-dimensional simplices
 
@@ -19,7 +21,7 @@ Every closed facet lies in the frontier of this domain.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, §1.2.1.
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, §1.2.1.
 -/
 
 public section

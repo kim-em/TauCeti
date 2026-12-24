@@ -30,27 +30,31 @@ Precomposition with a measurable map $`\varphi` of the circle is well defined an
 as soon as $`\varphi` pushes Haar measure forward to at most $`C` times Haar measure, and then its
 norm is at most $`\sqrt{C}` ({forward}`TauCeti.CircleSobolev.precomp`). For $`s > 1/2` it is honest
 composition of the continuous representatives. An orientation-preserving diffeomorphism of the
-circle is given by a lift $`F : \mathbb{R} \to \mathbb{R}` with `F (x + T) = F x + T` whose
+circle is given by a lift $`F : \mathbb{R} \to \mathbb{R}` with $`F(x + T) = F(x) + T` whose
 derivative satisfies $`0 < c \le F' \le M`; it pushes Haar measure forward to at most $`c^{-1}`
 times Haar measure, and its inverse to at most $`M` times Haar measure
 ({name}`AddCircle.map_haarAddCircle_le_of_lift`). Precomposition with it is therefore a continuous
 linear automorphism of $`H^0`, with $`\|u \circ \varphi\| \le c^{-1/2} \|u\|` and
 $`\|u \circ \varphi^{-1}\| \le M^{1/2} \|u\|` ({forward}`TauCeti.CircleSobolev.precompEquivOfLift`).
 Such constants exist for every lift with continuous positive derivative
-(`AddCircle.exists_pos_le_deriv_le_of_lift`). For the rotations $`x \mapsto x + \theta`
-precomposition is the rotation `TauCeti.CircleSobolev.rotate θ`.
+({name (scope := "TauCeti.Analysis.Calculus.Deriv.AddCircle")}`AddCircle.exists_pos_le_deriv_le_of_lift`).
+For the rotations $`x \mapsto x + \theta` precomposition is the rotation
+{name}`TauCeti.CircleSobolev.rotate` by $`\theta`.
 
 ## Main definitions
 
-* `TauCeti.CircleSobolev.precomp T hφ hC hmap`: precomposition with $`\varphi` on $`H^0`, for
-  $`\varphi` measurable with `haarAddCircle.map φ ≤ C • haarAddCircle` and $`C < \infty`.
+* {forward}`TauCeti.CircleSobolev.precomp` applied to $`T` and the hypotheses hφ, hC, hmap:
+  precomposition with $`\varphi` on $`H^0`, for $`\varphi` measurable with
+  $`\operatorname{map}(\varphi, \operatorname{haarAddCircle}) \le C \cdot \operatorname{haarAddCircle}`
+  and $`C < \infty`.
 * {forward}`TauCeti.CircleSobolev.precompEquivOfLift`: for $`\varphi` with lift $`F`,
   $`0 < c \le F' \le M`, the continuous linear automorphism $`u \mapsto u \circ \varphi` of $`H^0`.
 
 ## Main statements
 
-* {forward}`TauCeti.CircleSobolev.toLpₗᵢ_precomp`: the $`L^2` function of `precomp T hφ hC hmap a`
-  is `toLpₗᵢ T a ∘ φ` almost everywhere.
+* {forward}`TauCeti.CircleSobolev.toLpₗᵢ_precomp`: the $`L^2` function of
+  {forward}`TauCeti.CircleSobolev.precomp` applied to $`T`, hφ, hC, hmap and $`a` is
+  $`\operatorname{toLp}_{\ell i}(T, a) \circ \varphi` almost everywhere.
 * {forward}`TauCeti.CircleSobolev.norm_precomp_le`: $`\|a \circ \varphi\| \le \sqrt{C} \|a\|`.
 * {forward}`TauCeti.CircleSobolev.toLpₗᵢ_precomp_inclusion`: for $`s > 1/2` and continuous
   $`\varphi`, precomposition is composition of the continuous representatives.
@@ -88,7 +92,7 @@ variable (T : ℝ) [hT : Fact (0 < T)] {φ ψ : AddCircle T → AddCircle T} {C 
 
 /-- *Precomposition on $`H^0`.* For a measurable map {lean}`φ` of the circle pushing normalized Haar
 measure forward to at most {lean}`C` times itself, $`C < \infty`, the continuous linear map
-$`a \mapsto a \circ \varphi` of `H⁰ = L²(AddCircle T)`. -/
+$`a \mapsto a \circ \varphi` of $`H^0 = L^2(\operatorname{AddCircle}(T))`. -/
 def precomp (hφ : Measurable φ) (hC : C ≠ ∞)
     (hmap : (haarAddCircle : Measure (AddCircle T)).map φ ≤ C • haarAddCircle) :
     CircleSobolev 0 ℂ →L[ℂ] CircleSobolev 0 ℂ :=
@@ -145,8 +149,8 @@ theorem norm_precomp_le (hφ : Measurable φ) (hC : C ≠ ∞)
   exact h
 
 /-- *Precomposition of continuous representatives.* For $`s > 1/2`, $`a \in H^s` and a continuous
-map {lean}`φ`, the $`L^2` function of `precomp T hφ hC hmap a` is the class of the continuous
-function `x ↦ a (φ x)`. -/
+map {lean}`φ`, the $`L^2` function of {forward}`TauCeti.CircleSobolev.precomp` applied to $`T`, hφ,
+hC, hmap and $`a` is the class of the continuous function $`x \mapsto a(\varphi(x))`. -/
 theorem toLpₗᵢ_precomp_inclusion {s : ℝ} (hs : 1 / 2 < s) (hφc : Continuous φ) (hC : C ≠ ∞)
     (hmap : (haarAddCircle : Measure (AddCircle T)).map φ ≤ C • haarAddCircle)
     (a : CircleSobolev s ℂ) :
@@ -185,8 +189,8 @@ theorem precomp_id (hC : C ≠ ∞)
     LinearIsometryEquiv.symm_apply_apply, ContinuousLinearMap.id_apply]
 
 /-- *Rotations.* Precomposition with the rotation $`x \mapsto x + \theta` of the circle is the
-rotation `CircleSobolev.rotate θ` of $`H^0`, which multiplies the $`n`-th coefficient by
-`e^{2πinθ/T}`. -/
+rotation {name}`CircleSobolev.rotate` by {lean}`θ` of $`H^0`, which multiplies the $`n`-th
+coefficient by $`e^{2\pi i n\theta/T}`. -/
 theorem precomp_add_const (θ : AddCircle T) (hC : C ≠ ∞)
     (hmap : (haarAddCircle : Measure (AddCircle T)).map (· + θ) ≤ C • haarAddCircle)
     (a : CircleSobolev 0 ℂ) :
@@ -220,10 +224,10 @@ private theorem coe_liftHomeomorph : ⇑(liftHomeomorph hF hper hφ hc hcF) = φ
   coe_homeomorphOfLift _ _ _ _ _
 
 /-- *Circle diffeomorphisms act on $`H^0`.* Let {lean}`φ` be the map of the circle with lift
-{lean}`F`, so that `F (x + T) = F x + T` and $`\varphi x = F x`, and suppose that {lean}`F` is
+{lean}`F`, so that $`F(x + T) = F(x) + T` and $`\varphi x = F x`, and suppose that {lean}`F` is
 differentiable with $`0 < c \le F' \le M`. Then $`a \mapsto a \circ \varphi` is a continuous linear
-automorphism of `H⁰ = L²(AddCircle T)`, whose inverse is precomposition with the inverse map of the
-circle. -/
+automorphism of $`H^0 = L^2(\operatorname{AddCircle}(T))`, whose inverse is precomposition with the
+inverse map of the circle. -/
 def precompEquivOfLift : CircleSobolev 0 ℂ ≃L[ℂ] CircleSobolev 0 ℂ :=
   let e := liftHomeomorph hF hper hφ hc hcF
   have he : ∀ x : ℝ, e x = F x := by simpa only [e, coe_liftHomeomorph] using hφ

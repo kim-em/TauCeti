@@ -8,60 +8,67 @@ module
 public import TauCeti.Analysis.Sobolev.Local.ChainRule.Continuity.Higher
 public import TauCeti.Analysis.Sobolev.Local.ChainRule.Continuity.Supercritical
 public import TauCeti.Analysis.Sobolev.Local.Reflection.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of composition in `W^{k,p}_loc` up to the real axis
+# Continuity of composition in $`W^{k,p}_{\mathrm{loc}}` up to the real axis
 
-Let `p > 2`, let `Ω` be an open planar domain and let `U = Ω ∩ {0 ≤ im}` be the corresponding
-relatively open subset of the closed upper half-plane. Let `F` and `G` be finite-dimensional real
-normed spaces, let `g : F → G` be `C^{k+1}` on an open set `W`, and let
-`u₀ ∈ MemWkpLoc p U (k + 1)` map `U` into `W`. If maps `uₙ`, eventually continuous on every
-compact subset of `U`, converge to `u₀` uniformly on compact subsets of `U` and in `W^{k+1,p}` on
-every compact subset of `U`, then `g ∘ uₙ → g ∘ u₀` in `W^{k+1,p}` on every compact subset of `U`
-(`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_inter_setOf_im_nonneg`). Compact subsets of
-`U` may meet the real axis. This is the half-disc form of
-`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`.
+Let $`p > 2`, let $`\Omega` be an open planar domain and let
+$`U = \Omega \cap \{0 \le \operatorname{im}\}` be the corresponding relatively open subset of the
+closed upper half-plane. Let $`F` and $`G` be finite-dimensional real normed spaces, let
+$`g : F \to G` be $`C^{k+1}` on an open set $`W`, and let $`u_0` satisfying
+{name}`TauCeti.MemWkpLoc` for $`p`, $`U` and $`k + 1` map $`U` into $`W`. If maps $`u_n`, eventually
+continuous on every compact subset of $`U`, converge to $`u_0` uniformly on compact subsets of $`U`
+and in $`W^{k+1,p}` on every compact subset of $`U`, then $`g \circ u_n \to g \circ u_0` in
+$`W^{k+1,p}` on every compact subset of $`U`
+({forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_inter_setOf_im_nonneg`). Compact
+subsets of $`U` may meet the real axis. This is the half-disc form of
+{name}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub`.
 
-The proof reflects. Fix a compact `K ⊆ U` and an open `V ⊇ K` whose closure is compact and
-contained in `Ω`, and let `R` be the order-`(k + 1)` higher reflection
-`TauCeti.planarReflection (higherReflectionCoeff (k + 1))`. On the reflection core of `V`, an open
-set between `V ∩ {0 ≤ im}` and `V`:
+The proof reflects. Fix a compact $`K \subseteq U` and an open $`V \supseteq K` whose closure is
+compact and contained in $`\Omega`, and let $`R` be the order-$`(k + 1)` higher reflection
+{name}`TauCeti.planarReflection` applied to {name}`TauCeti.higherReflectionCoeff` at $`k + 1`. On
+the reflection core of $`V`, an open set between $`V \cap \{0 \le \operatorname{im}\}` and $`V`:
 
-* `R u₀` is in `W^{k+1,p}_loc`
-  (`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore`) and is continuous
-  (`TauCeti.continuousOn_planarReflection`), since `u₀` is continuous on `U` as a locally uniform
-  limit;
-* `R uₙ → R u₀` uniformly (`TendstoUniformlyOn.planarReflection`), since below the real axis the
-  reflection only samples the closed upper half of `V`, whose closure is a compact subset of `U`;
-* `‖R uₙ - R u₀‖_{W^{k+1,p}} = ‖R (uₙ - u₀)‖_{W^{k+1,p}}` is at most a constant times
-  `‖uₙ - u₀‖_{W^{k+1,p}}` on that compact set
-  (`TauCeti.eLpNormWkp_planarReflection_higherReflectionCoeff_reflectionCore_le`).
+* $`R u_0` is in $`W^{k+1,p}_{\mathrm{loc}}`
+  ({name}`TauCeti.MemWkpLoc.planarReflection_higherReflectionCoeff_reflectionCore`) and is
+  continuous ({name}`TauCeti.continuousOn_planarReflection`), since $`u_0` is continuous on $`U` as
+  a locally uniform limit;
+* $`R u_n \to R u_0` uniformly ({name}`TendstoUniformlyOn.planarReflection`), since below the real
+  axis the reflection only samples the closed upper half of $`V`, whose closure is a compact subset
+  of $`U`;
+* $`\|R u_n - R u_0\|_{W^{k+1,p}} = \|R (u_n - u_0)\|_{W^{k+1,p}}` is at most a constant times
+  $`\|u_n - u_0\|_{W^{k+1,p}}` on that compact set
+  ({name}`TauCeti.eLpNormWkp_planarReflection_higherReflectionCoeff_reflectionCore_le`).
 
-The reflection `R u₀` need not take values in `W` away from the real axis: for `k ≥ 1` it is a
-combination of values of `u₀` with weights of both signs. It does take values in `W` on an open
-neighbourhood `O` of `K`, because it is continuous and equals `u₀` on `K`. The interior theorem on
-`O` gives `g ∘ R uₙ → g ∘ R u₀` in `W^{k+1,p}(K)`, and on `K`, which lies in the closed upper
-half-plane, `g ∘ R uₙ - g ∘ R u₀ = g ∘ uₙ - g ∘ u₀`.
+The reflection $`R u_0` need not take values in $`W` away from the real axis: for $`k \ge 1` it is a
+combination of values of $`u_0` with weights of both signs. It does take values in $`W` on an open
+neighbourhood $`O` of $`K`, because it is continuous and equals $`u_0` on $`K`. The interior theorem
+on $`O` gives $`g \circ R u_n \to g \circ R u_0` in $`W^{k+1,p}(K)`, and on $`K`, which lies in the
+closed upper half-plane, $`g \circ R u_n - g \circ R u_0 = g \circ u_n - g \circ u_0`.
 
-For `1 < p` and `kp > 2`, a `C^{k+1}` outer map acts continuously for convergence in the
-local `W^{k,p}` norms alone. The limit has a continuous representative up to the real axis by
+For $`1 < p` and $`kp > 2`, a $`C^{k+1}` outer map acts continuously for convergence in the
+local $`W^{k,p}` norms alone. The limit has a continuous representative up to the real axis by
 Morrey's embedding. Reflecting that representative and the approximating maps reduces
 the result to continuity of supercritical composition on the open reflection core.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_inter_setOf_im_nonneg`: continuity of
-  composition with a `C^{k+1}` map in `W^{k+1,p}` on compact subsets of `Ω ∩ {0 ≤ im}`.
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul_inter_setOf_im_nonneg`:
-  continuity in the full supercritical range for `g` defined near the image of the limit.
-* `TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_contDiff_inter_setOf_im_nonneg`: the same
-  for a globally `C^{k+1}` map and arbitrary representatives.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_inter_setOf_im_nonneg`: continuity of
+  composition with a $`C^{k+1}` map in $`W^{k+1,p}` on compact subsets of
+  $`\Omega \cap \{0 \le \operatorname{im}\}`.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul_inter_setOf_im_nonneg`:
+  continuity in the full supercritical range for $`g` defined near the image of the limit.
+* {forward}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_contDiff_inter_setOf_im_nonneg`: the
+  same for a globally $`C^{k+1}` map and arbitrary representatives.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 5.19 (extension by higher
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 5.19 (extension by higher
   order reflection).
 -/
 
@@ -78,10 +85,10 @@ variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   {Ω : Opens ℂ} {p : ℝ≥0}
 
 omit [FiniteDimensional ℝ F] in
-/-- Let `L` contain the closed upper half of `V`. If `uₙ` are eventually continuous on `L` and
-converge to `u₀` uniformly on `L`, then on the reflection core of `V` the order-`(k + 1)`
-reflection of `u₀` is continuous, those of the `uₙ` are eventually continuous, and they converge
-to it uniformly. -/
+/-- Let {lean}`L` contain the closed upper half of {lean}`V`. If $`u_n` are eventually continuous on
+{lean}`L` and converge to {lean}`u₀` uniformly on {lean}`L`, then on the reflection core of
+{lean}`V` the order-$`(k + 1)` reflection of {lean}`u₀` is continuous, those of the $`u_n` are
+eventually continuous, and they converge to it uniformly. -/
 private theorem continuousOn_and_tendstoUniformlyOn_planarReflection {k : ℕ} {ι : Type*}
     {l : Filter ι} [l.NeBot] {u : ι → ℂ → F} {u₀ : ℂ → F} {V : Opens ℂ} {L : Set ℂ}
     (hVL : (V : Set ℂ) ∩ {z | 0 ≤ z.im} ⊆ L) (huc : ∀ᶠ n in l, ContinuousOn (u n) L)
@@ -114,13 +121,17 @@ private theorem tendsto_comp_sub_of_planarReflection {G : Type*} [NormedAddCommG
       planarReflection_ae_eq_inter_setOf_im_nonneg (higherReflectionCoeff k) w K
   exact ht.congr fun n ↦ eLpNormWkp_congr_ae (((he (v n)).fun_comp g).sub ((he u).fun_comp g))
 
-/-- **Continuity of composition in `W^{k+1,p}_loc` up to the real axis.** Let `p > 2`, let `F`
-and `G` be finite-dimensional, let `g : F → G` be `C^{k+1}` on an open set `W`, and let
-`u₀ ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) (k + 1)` map `Ω ∩ {0 ≤ im}` into `W`. Let maps `uₙ` converge to
-`u₀` locally uniformly on `Ω ∩ {0 ≤ im}`, and for every compact `K ⊆ Ω ∩ {0 ≤ im}` let `uₙ` be
-eventually continuous on `K` with `‖uₙ - u₀‖_{W^{k+1,p}(K)} → 0`. Then
-`‖g ∘ uₙ - g ∘ u₀‖_{W^{k+1,p}(K)} → 0` for every compact `K ⊆ Ω ∩ {0 ≤ im}`, including compact
-sets that meet the real axis. -/
+/-- *Continuity of composition in $`W^{k+1,p}_{\mathrm{loc}}` up to the real axis.* Let $`p > 2`,
+let {lean}`F` and {lean}`G` be finite-dimensional, let $`g : F \to G` be $`C^{k+1}` on an open set
+{lean}`W`, and let {lean}`u₀` satisfying
+{lean}`MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) u₀` map
+$`\Omega \cap \{0 \le \operatorname{im}\}` into {lean}`W`. Let maps $`u_n` converge to {lean}`u₀`
+locally uniformly on $`\Omega \cap \{0 \le \operatorname{im}\}`, and for every compact
+$`K \subseteq \Omega \cap \{0 \le \operatorname{im}\}` let $`u_n` be eventually continuous on
+{lean}`K` with $`\|u_n - u_0\|_{W^{k+1,p}(K)} \to 0`. Then
+$`\|g \circ u_n - g \circ u_0\|_{W^{k+1,p}(K)} \to 0` for every compact
+$`K \subseteq \Omega \cap \{0 \le \operatorname{im}\}`, including compact sets that meet the real
+axis. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_inter_setOf_im_nonneg {G : Type uG}
     [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] (hp : 2 < p) {k : ℕ}
     {ι : Type*} {l : Filter ι} {u : ι → ℂ → F} {u₀ : ℂ → F} {g : F → G} {W : Set F}
@@ -168,8 +179,8 @@ theorem MemWkpLoc.tendsto_eLpNormWkp_succ_comp_sub_inter_setOf_im_nonneg {G : Ty
     K hKO hK
   exact tendsto_comp_sub_of_planarReflection (hKU.trans inter_subset_right) h
 
-/-- For `kp > 2` and finite `p > 1`, composition with a `C^{k+1}` map is continuous in local
-`W^{k,p}` norms up to the real axis. The compact sets of convergence may meet the boundary. -/
+/-- For $`kp > 2` and finite $`p > 1`, composition with a $`C^{k+1}` map is continuous in local
+$`W^{k,p}` norms up to the real axis. The compact sets of convergence may meet the boundary. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul_inter_setOf_im_nonneg
     {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     (hp : 1 < p) {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p)
@@ -199,7 +210,7 @@ theorem MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul_inter_setOf_im_nonne
       tendsto_eLpNormWkp_planarReflection_sub hp1 hlim hK' (hK'O.trans hO)) K hKO hK
   exact tendsto_comp_sub_of_planarReflection (hKU.trans inter_subset_right) ht
 
-/-- A globally `C^{k+1}` map preserves supercritical local Sobolev convergence up to the real
+/-- A globally $`C^{k+1}` map preserves supercritical local Sobolev convergence up to the real
 axis for arbitrary almost-everywhere representatives. -/
 theorem MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_contDiff_inter_setOf_im_nonneg
     {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]

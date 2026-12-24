@@ -14,41 +14,51 @@ import TauCeti.Analysis.Calculus.FDeriv.Periodization
 import TauCeti.Analysis.Sobolev.Cylinder.Morrey
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import TauCeti.MeasureTheory.Integral.Bochner.PeriodicStrip
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodization on the cylinder and weak annihilators on the plane
 
-Sections over the cylinder `ℝ × S¹` are maps `ℝ × ℝ → V` of period one in `t`, and their `L²`
-theory lives on the strip `ℝ × [0, 1]` (`TauCeti.StripSobolev.stripMeasure`). Local elliptic
-regularity, on the other hand, is stated on open subsets of the plane, for locally `Lᵖ` functions
-annihilating an operator on compactly supported test maps. This file passes between the two.
+Sections over the cylinder $`\mathbb{R} \times S^1` are maps $`\mathbb{R} \times \mathbb{R} \to V`
+of period one in $`t`, and their $`L^2` theory lives on the strip $`\mathbb{R} \times [0, 1]`
+({name}`TauCeti.StripSobolev.stripMeasure`). Local elliptic regularity, on the other hand, is stated
+on open subsets of the plane, for locally $`L^p` functions annihilating an operator on compactly
+supported test maps. This file passes between the two.
 
-* **Periodization.** For a compactly supported map `ξ`, the sum `∑ₙ ξ (s, t + n)` over `n ∈ ℤ`
-  is locally finite (`TauCeti.exists_finset_eventually_eq_zero_add_intCast`) and `C^k` when `ξ`
-  is (`TauCeti.contDiff_tsum_add_intCast`). It is a test section of the cylinder when `ξ` is `C²`
-  (`TauCeti.CylinderSobolev.tsum_add_intCast_mem_testSection`); its derivative and its jet are the
-  sums of the translates of the derivative and of the jet of `ξ`
-  (`TauCeti.fderiv_tsum_add_intCast_apply`, `TauCeti.CylinderSobolev.jet_tsum_add_intCast`).
-* **Periodic extension.** An `Lᵖ` function on the strip agrees there with a strongly measurable
-  function of period one in `t`
-  (`TauCeti.CylinderSobolev.exists_stronglyMeasurable_periodic_ae_eq`), and such a function is
-  locally `Lᵖ` on the plane (`TauCeti.CylinderSobolev.memLpLoc_univ_of_periodic`), since a unit
-  ball of the plane sees at most two periods. A property of period one in `t` which holds almost
-  everywhere on the strip holds almost everywhere on the plane
-  (`TauCeti.CylinderSobolev.ae_of_ae_stripMeasure_of_periodic`), and the integral over the plane
-  of a compactly supported continuous function times a locally integrable function of period one
-  in `t` unfolds onto the strip (`TauCeti.CylinderSobolev.integral_smul_eq_integral_tsum_smul`).
-* **Weak annihilators.** Let `M` be a continuous coefficient field of period one in `t`. If a
-  locally integrable function `g` of period one in `t` satisfies `∫ ⟪g, M (jet ξ)⟫ = 0` over the
-  strip for every test section `ξ`, then `∫ ⟪g z, M z (jet ξ z)⟫ = 0` over the whole plane for every
-  compactly supported `C²` map `ξ`
-  (`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_testSection`). In particular,
-  when `M` is essentially bounded on the strip, so that `x ↦ M x` is a bounded operator
-  `TauCeti.jetOperator 2 stripMeasure M` on `L²` jets, this applies to the periodic extension `g`
-  of any `η ∈ L²(ℝ × [0, 1], W)` orthogonal to `M x` for every `x ∈ W^{1,2}(ℝ × S¹, V)`
-  (`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_inner_jetOperator_eq_zero`).
-  The integral unfolds onto the strip, where it becomes the pairing of `η` with `M` applied to the
-  jet of the periodization of `ξ` (`TauCeti.integral_eq_setIntegral_tsum_add_zsmul`).
+* *Periodization.* For a compactly supported map $`\xi`, the sum $`\sum_n \xi(s, t + n)` over
+  $`n \in \mathbb{Z}` is locally finite
+  ({name}`TauCeti.exists_finset_eventually_eq_zero_add_intCast`) and $`C^k` when $`\xi` is
+  ({name}`TauCeti.contDiff_tsum_add_intCast`). It is a test section of the cylinder when $`\xi` is
+  $`C^2` ({forward}`TauCeti.CylinderSobolev.tsum_add_intCast_mem_testSection`); its derivative and
+  its jet are the sums of the translates of the derivative and of the jet of $`\xi`
+  ({name}`TauCeti.fderiv_tsum_add_intCast_apply`,
+  {forward}`TauCeti.CylinderSobolev.jet_tsum_add_intCast`).
+* *Periodic extension.* An $`L^p` function on the strip agrees there with a strongly measurable
+  function of period one in $`t`
+  ({forward}`TauCeti.CylinderSobolev.exists_stronglyMeasurable_periodic_ae_eq`), and such a function
+  is locally $`L^p` on the plane ({forward}`TauCeti.CylinderSobolev.memLpLoc_univ_of_periodic`),
+  since a unit ball of the plane sees at most two periods. A property of period one in $`t` which
+  holds almost everywhere on the strip holds almost everywhere on the plane
+  ({forward}`TauCeti.CylinderSobolev.ae_of_ae_stripMeasure_of_periodic`), and the integral over the
+  plane of a compactly supported continuous function times a locally integrable function of period
+  one in $`t` unfolds onto the strip
+  ({forward}`TauCeti.CylinderSobolev.integral_smul_eq_integral_tsum_smul`).
+* *Weak annihilators.* Let $`M` be a continuous coefficient field of period one in $`t`. If a
+  locally integrable function $`g` of period one in $`t` satisfies
+  $`\int \langle g, M(\operatorname{jet} \xi) \rangle = 0` over the strip for every test section
+  $`\xi`, then $`\int \langle g(z), M(z)(\operatorname{jet} \xi(z)) \rangle = 0` over the whole
+  plane for every compactly supported $`C^2` map $`\xi`
+  ({forward}`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_testSection`). In
+  particular, when $`M` is essentially bounded on the strip, so that $`x \mapsto M x` is a bounded
+  operator {name}`TauCeti.jetOperator` applied to $`2`,
+  {name (full := TauCeti.StripSobolev.stripMeasure)}`stripMeasure` and $`M` on $`L^2` jets, this
+  applies to the periodic extension $`g` of any $`\eta \in L^2(\mathbb{R} \times [0, 1], W)`
+  orthogonal to $`M(x)` for every $`x \in W^{1,2}(\mathbb{R} \times S^1, V)`
+  ({forward}`TauCeti.CylinderSobolev.integral_inner_jet_eq_zero_of_forall_inner_jetOperator_eq_zero`).
+  The integral unfolds onto the strip, where it becomes the pairing of $`\eta` with $`M` applied to
+  the jet of the periodization of $`\xi` ({name}`TauCeti.integral_eq_setIntegral_tsum_add_zsmul`).
 
 For the linearized Floer operator along a Floer cylinder this says that a cokernel element of the
 Sobolev realization is a weak cokernel element on the plane, the form taken by elliptic regularity
@@ -70,8 +80,8 @@ section Periodization
 
 variable {ξ : ℝ × ℝ → V}
 
-/-- **The periodization in `t` of a compactly supported `C²` map is a test section of the
-cylinder**: it has period one in `t` and vanishes for `|s|` large. -/
+/-- *The periodization in $`t` of a compactly supported $`C^2` map is a test section of the
+cylinder*: it has period one in $`t` and vanishes for $`|s|` large. -/
 theorem tsum_add_intCast_mem_testSection (hξ : ContDiff ℝ 2 ξ) (hc : HasCompactSupport ξ) :
     (fun z : ℝ × ℝ ↦ ∑' n : ℤ, ξ (z.1, z.2 + n)) ∈ testSection V := by
   obtain ⟨R, hR⟩ := (hc.isCompact.image continuous_fst).isBounded.subset_closedBall 0
@@ -84,15 +94,16 @@ theorem tsum_add_intCast_mem_testSection (hξ : ContDiff ℝ 2 ξ) (hc : HasComp
     rw [Metric.mem_closedBall, Real.dist_eq, sub_zero] at hsR
     linarith
 
-/-- A translate that vanishes near `z` has vanishing jet at `z`. -/
+/-- A translate that vanishes near {lean}`z` has vanishing jet at {lean}`z`. -/
 private lemma jet_add_intCast_eq_zero {S : Finset ℤ} {z : ℝ × ℝ}
     (hS : ∀ᶠ w in 𝓝 z, ∀ n ∉ S, ξ (w.1, w.2 + n) = 0) {n : ℤ} (hn : n ∉ S) :
     jet ξ (z.1, z.2 + n) = 0 := by
   have h1 : ξ (z.1, z.2 + n) = 0 := (hS.mono fun w hw ↦ hw n hn).self_of_nhds
   simp [jet_apply, h1, fderiv_add_intCast_eq_zero hS hn]
 
-/-- **The jet of the periodization is the sum of the translates of the jet.** For a compactly
-supported `C¹` map `ξ`, the jet of `z ↦ ∑ₙ ξ (z.1, z.2 + n)` at `z` is `∑ₙ jet ξ (z.1, z.2 + n)`. -/
+/-- *The jet of the periodization is the sum of the translates of the jet.* For a compactly
+supported $`C^1` map {lean}`ξ`, the jet of $`z \mapsto \sum_n \xi(z_1, z_2 + n)` at {lean}`z` is
+$`\sum_n \operatorname{jet} \xi(z_1, z_2 + n)`. -/
 theorem jet_tsum_add_intCast (hξ : ContDiff ℝ 1 ξ) (hc : HasCompactSupport ξ) (z : ℝ × ℝ) :
     jet (fun w : ℝ × ℝ ↦ ∑' n : ℤ, ξ (w.1, w.2 + n)) z = ∑' n : ℤ, jet ξ (z.1, z.2 + n) := by
   obtain ⟨S, hS⟩ := exists_finset_eventually_eq_zero_add_intCast hc z
@@ -109,8 +120,9 @@ end Periodization
 
 section PeriodicExtension
 
-/-- **Periodic extension of an `Lᵖ` function on the strip.** Every `f ∈ Lᵖ(ℝ × [0, 1], W)` agrees
-almost everywhere on the strip with a strongly measurable function of period one in `t`. -/
+/-- *Periodic extension of an $`L^p` function on the strip.* Every
+$`f \in L^p(\mathbb{R} \times [0, 1], W)` agrees almost everywhere on the strip with a strongly
+measurable function of period one in $`t`. -/
 theorem exists_stronglyMeasurable_periodic_ae_eq {p : ℝ≥0∞} (f : Lp W p stripMeasure) :
     ∃ g : ℝ × ℝ → W, StronglyMeasurable g ∧ (∀ s t, g (s, t + 1) = g (s, t)) ∧
       g =ᵐ[stripMeasure] f := by
@@ -123,10 +135,10 @@ theorem exists_stronglyMeasurable_periodic_ae_eq {p : ℝ≥0∞} (f : Lp W p st
   filter_upwards [hmem, hf.ae_eq_mk] with z hz hfz
   rw [hfz, Int.fract_eq_self.2 hz.2]
 
-/-- **Periodic statements on the strip hold on the plane.** A property of the points of the plane
-that does not change under `t ↦ t + 1` and holds almost everywhere on the strip `ℝ × [0, 1]` holds
-almost everywhere on `ℝ × ℝ`: the plane is covered by the integer translates of the strip, and
-translation preserves null sets. -/
+/-- *Periodic statements on the strip hold on the plane.* A property of the points of the plane that
+does not change under $`t \mapsto t + 1` and holds almost everywhere on the strip
+$`\mathbb{R} \times [0, 1]` holds almost everywhere on $`\mathbb{R} \times \mathbb{R}`: the plane is
+covered by the integer translates of the strip, and translation preserves null sets. -/
 theorem ae_of_ae_stripMeasure_of_periodic {P : ℝ × ℝ → Prop}
     (hP : ∀ s t, P (s, t + 1) ↔ P (s, t)) (h : ∀ᵐ z ∂stripMeasure, P z) :
     ∀ᵐ z ∂(volume : Measure (ℝ × ℝ)), P z := by
@@ -147,8 +159,9 @@ theorem ae_of_ae_stripMeasure_of_periodic {P : ℝ × ℝ → Prop}
   rw [Int.cast_neg, ← sub_eq_add_neg, Int.self_sub_floor]
   exact ⟨Int.fract_nonneg z.2, (Int.fract_lt_one z.2).le⟩
 
-/-- **Periodic functions are locally `Lᵖ` on the plane.** A strongly measurable function of
-period one in `t` which is `Lᵖ` on the strip, `1 ≤ p < ∞`, is locally `Lᵖ` on `ℝ × ℝ`. -/
+/-- *Periodic functions are locally $`L^p` on the plane.* A strongly measurable function of period
+one in $`t` which is $`L^p` on the strip, $`1 \le p < \infty`, is locally $`L^p` on
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem memLpLoc_univ_of_periodic {f : ℝ × ℝ → W} (hf : StronglyMeasurable f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) {p : ℝ≥0} (hp : 1 ≤ p)
     (h : MemLp f p stripMeasure) : MemLpLoc p univ f := by
@@ -164,9 +177,9 @@ theorem memLpLoc_univ_of_periodic {f : ℝ × ℝ → W} (hf : StronglyMeasurabl
   obtain ⟨i, hi, hzi⟩ := mem_iUnion₂.1 (ht hz)
   exact mem_iUnion.2 ⟨⟨i, hi⟩, hzi⟩
 
-/-- **Unfolding onto the strip.** For a compactly supported continuous function `φ` and a locally
-integrable function `g` of period one in `t`, the integral of `φ • g` over the plane is the integral
-over the strip of the periodization of `φ` times `g`. -/
+/-- *Unfolding onto the strip.* For a compactly supported continuous function {lean}`φ` and a
+locally integrable function {lean}`g` of period one in $`t`, the integral of $`\varphi \cdot g` over
+the plane is the integral over the strip of the periodization of {lean}`φ` times {lean}`g`. -/
 theorem integral_smul_eq_integral_tsum_smul {φ : ℝ × ℝ → ℝ} (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) {g : ℝ × ℝ → V} (hg : LocallyIntegrable g)
     (hgper : ∀ s t, g (s, t + 1) = g (s, t)) :
@@ -190,11 +203,12 @@ section Annihilator
 
 variable [InnerProductSpace ℝ W]
 
-/-- **Annihilators of a periodic first-order operator on test sections are weak annihilators on
-the plane.** Let `M` be a continuous coefficient field of period one in `t`, and let `g` be a
-locally integrable function of period one in `t` with `∫ ⟪g, M (jet ξ)⟫ = 0` over the strip for
-every test section `ξ` of the cylinder. Then `∫ ⟪g z, M z (jet ξ z)⟫ = 0` over the whole plane for
-every compactly supported `C²` map `ξ`. -/
+/-- *Annihilators of a periodic first-order operator on test sections are weak annihilators on the
+plane.* Let {lean}`M` be a continuous coefficient field of period one in $`t`, and let {lean}`g` be
+a locally integrable function of period one in $`t` with
+$`\int \langle g, M(\operatorname{jet} \xi) \rangle = 0` over the strip for every test section
+{lean}`ξ` of the cylinder. Then $`\int \langle g(z), M(z)(\operatorname{jet} \xi(z)) \rangle = 0`
+over the whole plane for every compactly supported $`C^2` map {lean}`ξ`. -/
 theorem integral_inner_jet_eq_zero_of_forall_testSection
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hMc : Continuous M)
     (hMper : ∀ s t, M (s, t + 1) = M (s, t)) {g : ℝ × ℝ → W} (hg : LocallyIntegrable g)
@@ -227,12 +241,13 @@ theorem integral_inner_jet_eq_zero_of_forall_testSection
   rw [← stripMeasure_eq_restrict_univ_prod_Ico]
   exact h P hP
 
-/-- **`L²` annihilators of a periodic first-order operator are weak annihilators on the plane.**
-Let `M` be a continuous coefficient field of period one in `t`, essentially bounded on the strip,
-and let `η ∈ L²(ℝ × [0, 1], W)` be orthogonal to `M x` for every `x` in the Sobolev space
-`W^{1,2}(ℝ × S¹, V)`. If `g` is a strongly measurable function of period one in `t` agreeing with
-`η` on the strip, then `∫ ⟪g z, M z (jet ξ z)⟫ = 0` over the whole plane for every compactly
-supported `C²` map `ξ`. -/
+/-- *$`L^2` annihilators of a periodic first-order operator are weak annihilators on the plane.* Let
+{lean}`M` be a continuous coefficient field of period one in $`t`, essentially bounded on the strip,
+and let $`\eta \in L^2(\mathbb{R} \times [0, 1], W)` be orthogonal to $`M(x)` for every $`x` in the
+Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)`. If {lean}`g` is a strongly measurable function
+of period one in $`t` agreeing with {lean}`η` on the strip, then
+$`\int \langle g(z), M(z)(\operatorname{jet} \xi(z)) \rangle = 0` over the whole plane for every
+compactly supported $`C^2` map {lean}`ξ`. -/
 theorem integral_inner_jet_eq_zero_of_forall_inner_jetOperator_eq_zero
     {M : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ stripMeasure) (hMc : Continuous M)
     (hMper : ∀ s t, M (s, t + 1) = M (s, t)) {η : Lp W 2 stripMeasure}

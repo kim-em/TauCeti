@@ -12,42 +12,46 @@ import TauCeti.Analysis.Sobolev.SmoothCutoff
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth compactly supported fields are dense in vector-valued `W^{1,p}(ℝⁿ)`
+# Smooth compactly supported fields are dense in vector-valued $`W^{1,p}(\mathbb{R}^n)`
 
-For a real Banach space `F` and `1 ≤ p < ∞`, every element of the first-order weak-derivative
-graph over `Lᵖ(ℝⁿ, F)` is a limit of the graph elements of smooth compactly supported fields
-`ℝⁿ → F` (`TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`). A priori
-estimates proved for smooth compactly supported fields therefore extend to the whole Sobolev space
-by continuity. No finite dimensionality of `F` is assumed, so this applies to paths in an
-infinite-dimensional Hilbert space, the setting of the linearized operators `d/ds + A(s)` on a
+For a real Banach space $`F` and $`1 \le p < \infty`, every element of the first-order
+weak-derivative graph over $`L^p(\mathbb{R}^n, F)` is a limit of the graph elements of smooth
+compactly supported fields $`\mathbb{R}^n \to F`
+({forward}`TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`). A priori estimates
+proved for smooth compactly supported fields therefore extend to the whole Sobolev space by
+continuity. No finite dimensionality of $`F` is assumed, so this applies to paths in an
+infinite-dimensional Hilbert space, the setting of the linearized operators $`d/ds + A(s)` on a
 strip.
 
-The proof mollifies, then cuts off. Convolving a field `u` with weak derivative `Du` against a
-normalized smooth bump gives a smooth field whose classical derivative is the mollification of
-`Du` (`TauCeti.HasWeakFDerivOn.hasFDerivAt_convolution_right`), and the mollifications converge to
-`u` and `Du` in `Lᵖ` (`TauCeti.tendsto_eLpNorm_normed_convolution_sub`). A smooth field with
-derivative in `Lᵖ` is in turn the limit of its products with the expanding cutoffs `χ (x / n)`
-(`TauCeti.exists_contDiff_hasCompactSupport_tendsto_eLpNorm_sub_fderiv_sub`), and a smooth
-compactly supported field has its classical derivative as weak derivative
-(`TauCeti.WeakDerivStep.exists_prev_ae_eq_and_weakFDeriv_ae_eq_of_differentiableOn`).
+The proof mollifies, then cuts off. Convolving a field $`u` with weak derivative $`Du` against a
+normalized smooth bump gives a smooth field whose classical derivative is the mollification of $`Du`
+({name}`TauCeti.HasWeakFDerivOn.hasFDerivAt_convolution_right`), and the mollifications converge to
+$`u` and $`Du` in $`L^p` ({name}`TauCeti.tendsto_eLpNorm_normed_convolution_sub`). A smooth field
+with derivative in $`L^p` is in turn the limit of its products with the expanding cutoffs
+$`\chi (x / n)` ({name}`TauCeti.exists_contDiff_hasCompactSupport_tendsto_eLpNorm_sub_fderiv_sub`),
+and a smooth compactly supported field has its classical derivative as weak derivative
+({name}`TauCeti.WeakDerivStep.exists_prev_ae_eq_and_weakFDeriv_ae_eq_of_differentiableOn`).
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`: the fields with a smooth
-  compactly supported representative are dense.
-* `TauCeti.WeakDerivStep.induction_on_contDiff_hasCompactSupport`: a closed property that holds for
-  the fields with a smooth compactly supported representative holds for all fields.
-* `TauCeti.HasWeakFDerivOn.exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_sub`: the
+* {forward}`TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`: the fields with a
+  smooth compactly supported representative are dense.
+* {forward}`TauCeti.WeakDerivStep.induction_on_contDiff_hasCompactSupport`: a closed property that
+  holds for the fields with a smooth compactly supported representative holds for all fields.
+* {forward}`TauCeti.HasWeakFDerivOn.exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_sub`: the
   approximation for a field given as a function with a weak derivative.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`: an interpolation
-  inequality `‖φ‖_q ≤ C ‖φ‖_p ^ (1 - θ) ‖Dφ‖_p ^ θ` for smooth compactly supported fields extends
-  to fields with a weak derivative.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`: an
+  interpolation inequality $`\|\varphi\|_q \le C \|\varphi\|_p^{1 - \theta} \|D\varphi\|_p^{\theta}`
+  for smooth compactly supported fields extends to fields with a weak derivative.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.3.1; H. Brezis, *Functional Analysis, Sobolev
+L. C. Evans, _Partial Differential Equations_, §5.3.1; H. Brezis, *Functional Analysis, Sobolev
 Spaces and Partial Differential Equations*, Theorem 9.2 (mollification and cutoff, in the scalar
 case).
 -/
@@ -67,9 +71,10 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
   [FiniteDimensional ℝ E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [CompleteSpace F] {mu : Measure E} [mu.IsAddHaarMeasure] {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **Cutting off a smooth field.** An element of the weak-derivative graph over `Lᵖ(ℝⁿ, F)`
-represented by a smooth field `g` whose derivative lies in `Lᵖ` is a limit of elements represented
-by smooth compactly supported fields: the expanding cutoffs `χ (x / (n + 1)) • g x`. -/
+/-- *Cutting off a smooth field.* An element of the weak-derivative graph over
+$`L^p(\mathbb{R}^n, F)` represented by a smooth field {lean}`g` whose derivative lies in $`L^p` is a
+limit of elements represented by smooth compactly supported fields: the expanding cutoffs
+$`\chi (x / (n + 1)) \cdot g x`. -/
 private theorem mem_closure_setOf_exists_contDiff_hasCompactSupport (hp : p ≠ ∞)
     {v : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E))))}
     {g : E → F} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (hvg : ⇑(prev _ v) =ᵐ[mu.restrict (⊤ : Opens E)] g)
@@ -98,9 +103,9 @@ private theorem mem_closure_setOf_exists_contDiff_hasCompactSupport (hp : p ≠ 
     (.of_forall fun n ↦ ⟨h n, (hh n).1, (hh n).2, hw n⟩)
 
 open ContinuousLinearMap in
-/-- **Mollifying a field.** Every element of the weak-derivative graph over `Lᵖ(ℝⁿ, F)` is a limit
-of elements represented by smooth fields whose derivatives lie in `Lᵖ`: its convolutions with
-normalized smooth bumps of shrinking radii. -/
+/-- *Mollifying a field.* Every element of the weak-derivative graph over $`L^p(\mathbb{R}^n, F)` is
+a limit of elements represented by smooth fields whose derivatives lie in $`L^p`: its convolutions
+with normalized smooth bumps of shrinking radii. -/
 private theorem exists_tendsto_of_contDiff (hp : p ≠ ∞)
     (u : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E))))) :
     ∃ v : ℕ → WeakDerivStep mu ⊤ p
@@ -141,9 +146,9 @@ private theorem exists_tendsto_of_contDiff (hp : p ≠ ∞)
   · rw [hν]; exact tendsto_eLpNorm_normed_convolution_sub hp hphi hf
   · rw [hν]; simpa only [hfd] using tendsto_eLpNorm_normed_convolution_sub hp hphi hD
 
-/-- **Density of smooth compactly supported fields.** For a real Banach space `F` and
-`1 ≤ p < ∞`, the elements of the weak-derivative graph over `Lᵖ(ℝⁿ, F)` represented by a smooth
-compactly supported field are dense. -/
+/-- *Density of smooth compactly supported fields.* For a real Banach space {lean}`F` and
+$`1 \le p < \infty`, the elements of the weak-derivative graph over $`L^p(\mathbb{R}^n, F)`
+represented by a smooth compactly supported field are dense. -/
 theorem dense_setOf_exists_contDiff_hasCompactSupport (hp : p ≠ ∞) :
     Dense {u : WeakDerivStep mu ⊤ p
         (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E)))) |
@@ -154,9 +159,10 @@ theorem dense_setOf_exists_contDiff_hasCompactSupport (hp : p ≠ ∞) :
   obtain ⟨g, hg, hvg, hdg⟩ := hsmooth k
   exact mem_closure_setOf_exists_contDiff_hasCompactSupport hp hg hvg hdg
 
-/-- **Induction on smooth compactly supported fields.** For a real Banach space `F` and
-`1 ≤ p < ∞`, a closed property of the weak-derivative graph over `Lᵖ(ℝⁿ, F)` that holds for every
-element represented by a smooth compactly supported field holds for every element. -/
+/-- *Induction on smooth compactly supported fields.* For a real Banach space {lean}`F` and
+$`1 \le p < \infty`, a closed property of the weak-derivative graph over $`L^p(\mathbb{R}^n, F)`
+that holds for every element represented by a smooth compactly supported field holds for every
+element. -/
 theorem induction_on_contDiff_hasCompactSupport (hp : p ≠ ∞)
     {P : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E)))) →
       Prop}
@@ -180,9 +186,10 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
   [FiniteDimensional ℝ E] [BorelSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {mu : Measure E} [mu.IsAddHaarMeasure] {p : ENNReal} {u : E → F} {U : E → E →L[ℝ] F}
 
-/-- **Approximation by smooth compactly supported fields.** Let `1 ≤ p < ∞`. A field
-`u ∈ Lᵖ(ℝⁿ, F)` with a weak derivative `U ∈ Lᵖ` is approximated by smooth compactly supported
-fields `φₙ`, with `φₙ → u` and `Dφₙ → U` in `Lᵖ`. -/
+/-- *Approximation by smooth compactly supported fields.* Let $`1 \le p < \infty`. A field
+$`u \in L^p(\mathbb{R}^n, F)` with a weak derivative $`U \in L^p` is approximated by smooth
+compactly supported fields $`\varphi_n`, with $`\varphi_n \to u` and $`D\varphi_n \to U` in $`L^p`.
+-/
 theorem exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_sub (hp1 : 1 ≤ p) (hp : p ≠ ∞)
     (hu : HasWeakFDerivOn mu ⊤ u U) (hup : MemLp u p mu) (hUp : MemLp U p mu) :
     ∃ φ : ℕ → E → F, (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n) ∧ HasCompactSupport (φ n)) ∧
@@ -211,10 +218,11 @@ theorem exists_seq_contDiff_hasCompactSupport_tendsto_eLpNorm_sub (hp1 : 1 ≤ p
   · rw [eLpNorm_congr_ae ((hvφ n).sub hup.coeFn_toLp), eLpNorm_restrict_coe_opens_top]
   · rw [eLpNorm_congr_ae ((hDφ n).sub hUp.coeFn_toLp), eLpNorm_restrict_coe_opens_top]
 
-/-- **Interpolation inequalities extend to weak derivatives.** Let `1 ≤ p < ∞` and `0 ≤ θ ≤ 1`. An
-inequality `‖φ‖_q ≤ C ‖φ‖_p ^ (1 - θ) ‖Dφ‖_p ^ θ`, valid for every smooth compactly supported
-field `φ : ℝⁿ → F`, holds for every field `u ∈ Lᵖ` with a weak derivative `U ∈ Lᵖ`:
-`‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖U‖_p ^ θ`. -/
+/-- *Interpolation inequalities extend to weak derivatives.* Let $`1 \le p < \infty` and
+$`0 \le \theta \le 1`. An inequality
+$`\|\varphi\|_q \le C \|\varphi\|_p^{1 - \theta} \|D\varphi\|_p^{\theta}`, valid for every smooth
+compactly supported field $`\varphi : \mathbb{R}^n \to F`, holds for every field $`u \in L^p` with a
+weak derivative $`U \in L^p`: $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|U\|_p^{\theta}`. -/
 theorem eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff {q : ENNReal} {C : NNReal} {θ : ℝ}
     (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hθ : θ ∈ Icc (0 : ℝ) 1)
     (h : ∀ φ : E → F, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →

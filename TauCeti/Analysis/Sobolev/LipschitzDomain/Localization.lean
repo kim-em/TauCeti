@@ -12,36 +12,42 @@ public import TauCeti.Analysis.Sobolev.W1p.Localization
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Sobolev.W1p.BoundaryPart.ChangeOfVariables
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev localization in Lipschitz boundary charts
 
-`W1p.lipschitzChartLocalizeL` cuts off a Sobolev function, extends it by zero past the artificial
-chart boundary, and transports it to the whole epigraph of the chart graph. Its norm is at most
-`2 M`, for every `1 ≤ p ≤ ∞`.
-This is the common localization step for chart trace and reflection extension operators.
-The support need only lie in the original chart cylinder.
+{forward (full := TauCeti.W1p.lipschitzChartLocalizeL)}`W1p.lipschitzChartLocalizeL` cuts off a
+Sobolev function, extends it by zero past the artificial chart boundary, and transports it to the
+whole epigraph of the chart graph. Its norm is at most $`2 M`, for every $`1 \le p \le \infty`. This
+is the common localization step for chart trace and reflection extension operators. The support need
+only lie in the original chart cylinder.
 
-Chart localization respects vanishing on a boundary part `Γ`, in the sense of the spaces
-`W^{1,p}_Γ` (`TauCeti.w1pVanishingOnSubmodule`), in both directions. Only the part of `Γ` inside
-the chart cylinder matters, so `Γ` is compared there with a set `Γ'` of chart coordinates. If the
-points of `Γ'` in the cylinder are images of points of `Γ`, then `u ∈ W^{1,p}_Γ(Ω)` localizes into
-`W^{1,p}_{Γ'}` of the epigraph (`TauCeti.W1p.lipschitzChartLocalizeL_mem_w1pVanishingOnSubmodule`).
-Conversely, if the images of the points of `Γ` in the cylinder lie in `Γ'` and the localization of
-`u` lies in `W^{1,p}_{Γ'}` of the epigraph, then `ψ u ∈ W^{1,p}_Γ(Ω)`
-(`TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_of_lipschitzChartLocalizeL_mem`): a second
-cutoff, equal to one near `tsupport ψ` and supported in the cylinder, carries the localization back
-to `Ω`, because `Ω` and the chart epigraph agree inside the cylinder. With the frontiers of `Ω` and
-of the epigraph as boundary parts, these give the same statements for zero boundary values
-(`TauCeti.W1p.lipschitzChartLocalizeL_mem_w1p0Submodule`). For a part `Γ` of the frontier presented
-by a boundary-part chart (`Set.IsBoundaryPartChart`), `Γ'` is the part of the graph over the base
-region, and the two statements reduce membership of `ψ u` in `W^{1,p}_Γ(Ω)` to a statement about
-the region above a Lipschitz graph.
+Chart localization respects vanishing on a boundary part $`\Gamma`, in the sense of the spaces
+$`W^{1,p}_{\Gamma}` ({name}`TauCeti.w1pVanishingOnSubmodule`), in both directions. Only the part of
+$`\Gamma` inside the chart cylinder matters, so $`\Gamma` is compared there with a set $`\Gamma'` of
+chart coordinates. If the points of $`\Gamma'` in the cylinder are images of points of $`\Gamma`,
+then $`u \in W^{1,p}_{\Gamma}(\Omega)` localizes into $`W^{1,p}_{\Gamma'}` of the epigraph
+({forward}`TauCeti.W1p.lipschitzChartLocalizeL_mem_w1pVanishingOnSubmodule`). Conversely, if the
+images of the points of $`\Gamma` in the cylinder lie in $`\Gamma'` and the localization of $`u`
+lies in $`W^{1,p}_{\Gamma'}` of the epigraph, then $`\psi u \in W^{1,p}_{\Gamma}(\Omega)`
+({forward}`TauCeti.W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_of_lipschitzChartLocalizeL_mem`): a
+second cutoff, equal to one near $`\operatorname{tsupport}(\psi)` and supported in the cylinder,
+carries the localization back to $`\Omega`, because $`\Omega` and the chart epigraph agree inside
+the cylinder. With the frontiers of $`\Omega` and of the epigraph as boundary parts, these give the
+same statements for zero boundary values
+({forward}`TauCeti.W1p.lipschitzChartLocalizeL_mem_w1p0Submodule`). For a part $`\Gamma` of the
+frontier presented by a boundary-part chart
+({name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.AdmissibleBoundaryPart")}`Set.IsBoundaryPartChart`),
+$`\Gamma'` is the part of the graph over the base region, and the two statements reduce membership
+of $`\psi u` in $`W^{1,p}_{\Gamma}(\Omega)` to a statement about the region above a Lipschitz graph.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §§5.4–5.5.
-* J. Nečas, *Direct Methods in the Theory of Elliptic Equations*, Chapter 2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §§5.4–5.5.
+* J. Nečas, _Direct Methods in the Theory of Elliptic Equations_, Chapter 2.
 -/
 
 public section
@@ -129,7 +135,7 @@ theorem W1p.value_lipschitzChartLocalizeL_ae
   · have hzU : e.symm z ∉ (Ω ⊓ V : Opens (WithLp 2 (ℝ × E))) := fun hx => hzΩ hx.1
     rw [indicator_of_notMem hzU, indicator_of_notMem hzΩ]
 
-/-- Chart localization multiplies the Sobolev norm by at most `2 M`, independently of the
+/-- Chart localization multiplies the Sobolev norm by at most $`2 M`, independently of the
 Lipschitz constant of the graph. -/
 theorem W1p.norm_lipschitzChartLocalizeL_le
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
@@ -142,9 +148,10 @@ theorem W1p.norm_lipschitzChartLocalizeL_le
     ((W1p.norm_localizeL_le _ _ _ _ _ _ _).trans
       (mul_le_mul_of_nonneg_left (W1p.norm_restrictL_le inf_le_left u) (by positivity)))
 
-/-- **Chart localization preserves vanishing on a boundary part.** Let `Γ` be a set and `Γ'` a set
-of chart coordinates whose part inside the chart cylinder corresponds to points of `Γ`. Then chart
-localization maps `W^{1,p}_Γ(Ω)` into `W^{1,p}_{Γ'}` of the epigraph, for every `1 ≤ p ≤ ∞`. -/
+/-- *Chart localization preserves vanishing on a boundary part.* Let {lean}`Γ` be a set and
+{lean}`Γ'` a set of chart coordinates whose part inside the chart cylinder corresponds to points of
+{lean}`Γ`. Then chart localization maps $`W^{1,p}_{\Gamma}(\Omega)` into $`W^{1,p}_{\Gamma'}` of the
+epigraph, for every $`1 \le p \le \infty`. -/
 theorem W1p.lipschitzChartLocalizeL_mem_w1pVanishingOnSubmodule
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -186,9 +193,9 @@ theorem W1p.lipschitzChartLocalizeL_mem_w1p0Submodule
     (h.toIsLipschitzChart.image_frontier_inter_normalCylinder.superset hz).1
   simpa using hx
 
-/-- A cutoff `χ`, equal to one on `tsupport ψ` and supported in the chart cylinder, carries the
-chart localization of `u` back to `ψ u` on `Ω`: inside the cylinder `Ω` and the chart epigraph
-agree. -/
+/-- A cutoff {lean}`χ`, equal to one on {lean}`tsupport ψ` and supported in the chart cylinder,
+carries the chart localization of {lean}`u` back to $`\psi u` on {lean}`Ω`: inside the cylinder
+{lean}`Ω` and the chart epigraph agree. -/
 private theorem localizeL_restrictL_compAffineIsometryEquivL_lipschitzChartLocalizeL
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)
@@ -238,10 +245,11 @@ private theorem localizeL_restrictL_compAffineIsometryEquivL_lipschitzChartLocal
     have hxVΩ : x ∉ ((V ⊓ Ω : Opens _) : Set (WithLp 2 (ℝ × E))) := fun hx => hxV hx.1
     rw [indicator_of_notMem hxVΩ, image_eq_zero_of_notMem_tsupport hxψ, zero_smul]
 
-/-- **Undoing chart localization on a boundary part.** Let `Γ` be a set and `Γ'` a set of chart
-coordinates containing the coordinates of the points of `Γ` inside the chart cylinder. If the chart
-localization of `u ∈ W^{1,p}(Ω)` lies in `W^{1,p}_{Γ'}` of the epigraph, then the cutoff product
-`ψ u` lies in `W^{1,p}_Γ(Ω)`, for every `1 ≤ p ≤ ∞`. -/
+/-- *Undoing chart localization on a boundary part.* Let {lean}`Γ` be a set and {lean}`Γ'` a set of
+chart coordinates containing the coordinates of the points of {lean}`Γ` inside the chart cylinder.
+If the chart localization of $`u \in W^{1,p}(\Omega)` lies in $`W^{1,p}_{\Gamma'}` of the epigraph,
+then the cutoff product $`\psi u` lies in $`W^{1,p}_{\Gamma}(\Omega)`, for every
+$`1 \le p \le \infty`. -/
 theorem W1p.contDiffSMul_mem_w1pVanishingOnSubmodule_of_lipschitzChartLocalizeL_mem
     (h : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith L e φ a b)
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M)

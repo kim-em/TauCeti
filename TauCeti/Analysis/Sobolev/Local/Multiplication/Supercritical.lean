@@ -10,56 +10,64 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of local Sobolev maps for `kp > 2`, including `p ≤ 2`
+# Products of local Sobolev maps for $`kp > 2`, including $`p \le 2`
 
-Let `Ω ⊆ ℂ` be open and let `B : F × G → H` be continuous bilinear with `F` and `G`
-finite-dimensional. This file proves that `W^{k,p}_loc(Ω)` is an algebra under `B` whenever
-`1 < p < ∞` and `kp > 2`. For `p > 2` this is `TauCeti.MemWkpLoc.bilin_succ`; the point here is the
-range `p ≤ 2`. There `f` and `g` are still locally bounded, but their weak derivatives of order
-`j` with `(k - j) p ≤ 2` need not be. Terms of the Leibniz rule in which neither factor is locally
-bounded are controlled by the Sobolev embedding at every order and Hölder's inequality with
-finite exponents; terms with a locally bounded factor may still use `L^∞_loc` bounds.
+Let $`\Omega \subseteq \mathbb{C}` be open and let $`B : F \times G \to H` be continuous bilinear
+with $`F` and $`G` finite-dimensional. This file proves that $`W^{k,p}_{\mathrm{loc}}(\Omega)` is an
+algebra under $`B` whenever $`1 < p < \infty` and $`kp > 2`. For $`p > 2` this is
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.Higher")}`TauCeti.MemWkpLoc.bilin_succ`;
+the point here is the range $`p \le 2`. There $`f` and $`g` are still locally bounded, but their
+weak derivatives of order $`j` with $`(k - j) p \le 2` need not be. Terms of the Leibniz rule in
+which neither factor is locally bounded are controlled by the Sobolev embedding at every order and
+Hölder's inequality with finite exponents; terms with a locally bounded factor may still use
+$`L^\infty_{\mathrm{loc}}` bounds.
 
 The algebra property is the diagonal case of a statement with three orders. If
-`f ∈ W^{a,p}_loc`, `g ∈ W^{b,p}_loc`, `c ≤ a`, `c ≤ b` and `(a + b - c) p > 2`, then
-`B(f, g) ∈ W^{c,p}_loc`. The proof is by induction on `c`.
+$`f \in W^{a,p}_{\mathrm{loc}}`, $`g \in W^{b,p}_{\mathrm{loc}}`, $`c \le a`, $`c \le b` and
+$`(a + b - c) p > 2`, then $`B(f, g) \in W^{c,p}_{\mathrm{loc}}`. The proof is by induction on $`c`.
 
-* At `c = 0`, the Sobolev embedding `W^{a,p}_loc ⊂ L^s_loc` for `1/p - 1/s ≤ a/2` and its
-  analogue for `g` give exponents `s_f` and `s_g` with `1/s_f + 1/s_g = 1/p`, and Hölder's
-  inequality puts `B(f, g)` in `L^p_loc`. When `ap > 2` the factor `f` is locally bounded instead,
-  and similarly for `g`.
-* For `c + 1`, the weak Leibniz rule `D B(f, g) = B(Df, g) + B(f, Dg)` holds with finite Hölder
+* At $`c = 0`, the Sobolev embedding $`W^{a,p}_{\mathrm{loc}} \subset L^s_{\mathrm{loc}}` for
+  $`1/p - 1/s \le a/2` and its analogue for $`g` give exponents $`s_f` and $`s_g` with
+  $`1/s_f + 1/s_g = 1/p`, and Hölder's inequality puts $`B(f, g)` in $`L^p_{\mathrm{loc}}`. When
+  $`ap > 2` the factor $`f` is locally bounded instead, and similarly for $`g`.
+* For $`c + 1`, the weak Leibniz rule $`D B(f, g) = B(Df, g) + B(f, Dg)` holds with finite Hölder
   exponents chosen from the same embedding, and both terms are products with the same value of
-  `a + b - c` and one order less, for the bilinear maps `B.precompL ℂ` and `B.precompR ℂ`.
+  $`a + b - c` and one order less, for the bilinear maps {name}`ContinuousLinearMap.precompL` of
+  $`B` over ℂ and {name}`ContinuousLinearMap.precompR` of $`B` over ℂ.
 
-The Leibniz step needs `p > 1`: at `p = 1` a factor of order one has an integrable derivative
+The Leibniz step needs $`p > 1`: at $`p = 1` a factor of order one has an integrable derivative
 only, which pairs with no finite exponent of the other factor.
 
 The local bounds that accompany these statements are in
-`TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Supercritical`.
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Supercritical`.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.memLpLoc_bilin_of_two_lt_add_mul`: `B(f, g) ∈ L^p_loc` for
-  `(a + b) p > 2`.
-* `TauCeti.HasWeakFDerivOn.bilin_of_two_lt_add_mul` and
-  `TauCeti.HasWeakFDerivOn.bilin_of_two_lt_mul`: the weak Leibniz rule
-  `D B(f, g) = B(Df, g) + B(f, Dg)` for `f ∈ W^{a+1,p}_loc` and `g ∈ W^{b+1,p}_loc` with
-  `(a + b + 1) p > 2`.
-* `TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul`: `B(f, g) ∈ W^{c,p}_loc` for
-  `(a + b - c) p > 2`.
-* `TauCeti.MemWkpLoc.bilin_of_two_lt_mul`, `TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul` and
-  `TauCeti.MemWkpLoc.compL_of_two_lt_mul`: the algebra property of `W^{k,p}_loc` for `kp > 2`.
-* `TauCeti.exists_holderTriple_of_two_lt_add_mul`: the Hölder exponents for products in which
-  neither factor is locally bounded.
+* {forward}`TauCeti.MemWkpLoc.memLpLoc_bilin_of_two_lt_add_mul`: $`B(f, g) \in L^p_{\mathrm{loc}}`
+  for $`(a + b) p > 2`.
+* {forward}`TauCeti.HasWeakFDerivOn.bilin_of_two_lt_add_mul` and
+  {forward}`TauCeti.HasWeakFDerivOn.bilin_of_two_lt_mul`: the weak Leibniz rule
+  $`D B(f, g) = B(Df, g) + B(f, Dg)` for $`f \in W^{a+1,p}_{\mathrm{loc}}` and
+  $`g \in W^{b+1,p}_{\mathrm{loc}}` with $`(a + b + 1) p > 2`.
+* {forward}`TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul`: $`B(f, g) \in W^{c,p}_{\mathrm{loc}}`
+  for $`(a + b - c) p > 2`.
+* {forward}`TauCeti.MemWkpLoc.bilin_of_two_lt_mul`,
+  {forward}`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul` and
+  {forward}`TauCeti.MemWkpLoc.compL_of_two_lt_mul`: the algebra property of
+  $`W^{k,p}_{\mathrm{loc}}` for $`kp > 2`.
+* {forward}`TauCeti.exists_holderTriple_of_two_lt_add_mul`: the Hölder exponents for products in
+  which neither factor is locally bounded.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, second edition, Theorem 4.39.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, second edition, Theorem 4.39.
 -/
 
 public noncomputable section
@@ -74,8 +82,8 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   {Ω : Opens ℂ}
 
-/-- The Sobolev embedding `W^{m,p}_loc ⊂ L^s_loc` in terms of the reciprocal `t = 1/s`, which is
-how the exponents of products are chosen below. -/
+/-- The Sobolev embedding $`W^{m,p}_{\mathrm{loc}} \subset L^s_{\mathrm{loc}}` in terms of the
+reciprocal $`t = 1/s`, which is how the exponents of products are chosen below. -/
 private theorem MemWkpLoc.memLpLoc_inv_ofReal {p : ℝ≥0} {m : ℕ} {u : ℂ → F}
     (hu : MemWkpLoc p Ω m u) (hp : 1 ≤ p) {t : ℝ} (ht : 0 < t) (htp : t ≤ (p : ℝ)⁻¹)
     (hpt : (p : ℝ)⁻¹ ≤ t + m / 2) : MemLpLoc (ENNReal.ofReal t)⁻¹ Ω u := by
@@ -91,22 +99,23 @@ private theorem MemWkpLoc.memLpLoc_inv_ofReal {p : ℝ≥0} {m : ℕ} {u : ℂ �
   · rw [NNReal.coe_inv, inv_inv]
     linarith
 
-/-- The exponent `(ofReal t)⁻¹` is at least one when `t ≤ 1`. -/
+/-- The exponent {lean}`(ENNReal.ofReal t)⁻¹` is at least one when $`t \le 1`. -/
 private theorem one_le_inv_ofReal {t : ℝ} (ht : t ≤ 1) : 1 ≤ (ENNReal.ofReal t)⁻¹ :=
   ENNReal.one_le_inv.2 (ENNReal.ofReal_le_one.2 ht)
 
-/-- The exponent `(ofReal t)⁻¹` is finite when `0 < t`. -/
+/-- The exponent {lean}`(ENNReal.ofReal t)⁻¹` is finite when $`0 < t`. -/
 private theorem inv_ofReal_ne_top {t : ℝ} (ht : 0 < t) : (ENNReal.ofReal t)⁻¹ ≠ ∞ :=
   ENNReal.inv_ne_top.2 (ENNReal.ofReal_pos.2 ht).ne'
 
-/-- The Hölder condition for the exponents `(ofReal t)⁻¹` and `(ofReal t')⁻¹`. -/
+/-- The Hölder condition for the exponents {lean}`(ENNReal.ofReal t)⁻¹` and
+{lean}`(ENNReal.ofReal t')⁻¹`. -/
 private theorem inv_inv_ofReal_add_le {t t' : ℝ} (ht : 0 ≤ t) (ht' : 0 ≤ t') (h : t + t' ≤ 1) :
     (ENNReal.ofReal t)⁻¹⁻¹ + (ENNReal.ofReal t')⁻¹⁻¹ ≤ 1 := by
   rw [inv_inv, inv_inv, ← ENNReal.ofReal_add ht ht']
   exact ENNReal.ofReal_le_one.2 h
 
-/-- Without local boundedness of a factor of order `m`, that is for `m p ≤ 2`, the reciprocal
-exponent satisfies `m/2 ≤ 1/p`. -/
+/-- Without local boundedness of a factor of order {lean}`m`, that is for $`m p \le 2`, the
+reciprocal exponent satisfies $`m/2 \le 1/p`. -/
 private theorem div_two_le_inv_of_not_two_lt_mul {p : ℝ≥0} (hp0 : (0 : ℝ) < p) {m : ℕ}
     (h : ¬ 2 < (m : ℝ≥0∞) * p) : (m : ℝ) / 2 ≤ (p : ℝ)⁻¹ := by
   have : (m : ℝ) * p ≤ 2 := by
@@ -115,11 +124,12 @@ private theorem div_two_le_inv_of_not_two_lt_mul {p : ℝ≥0} (hp0 : (0 : ℝ) 
   rw [div_le_iff₀ two_pos, inv_mul_eq_div, le_div_iff₀ hp0]
   linarith
 
-/-- **Hölder exponents for products without a bounded factor.** Let `1 ≤ p`, and let `a` and `b`
-be orders with `a p ≤ 2`, `b p ≤ 2` and `(a + b) p > 2`. There are finite exponents `s, t ≥ p`
-with `1/s + 1/t = 1/p`, `1/p - 1/s ≤ a/2` and `1/p - 1/t ≤ b/2`. By the Sobolev embedding, a
-factor in `W^{a,p}_loc` is then in `Lˢ_loc` and one in `W^{b,p}_loc` in `Lᵗ_loc`, and Hölder's
-inequality puts their product in `Lᵖ_loc`. -/
+/-- *Hölder exponents for products without a bounded factor.* Let $`1 \le p`, and let {lean}`a` and
+{lean}`b` be orders with $`a p \le 2`, $`b p \le 2` and $`(a + b) p > 2`. There are finite exponents
+$`s, t \ge p` with $`1/s + 1/t = 1/p`, $`1/p - 1/s \le a/2` and $`1/p - 1/t \le b/2`. By the Sobolev
+embedding, a factor in $`W^{a,p}_{\mathrm{loc}}` is then in $`L^s_{\mathrm{loc}}` and one in
+$`W^{b,p}_{\mathrm{loc}}` in $`L^t_{\mathrm{loc}}`, and Hölder's inequality puts their product in
+$`L^p_{\mathrm{loc}}`. -/
 theorem exists_holderTriple_of_two_lt_add_mul {p : ℝ≥0} (hp : 1 ≤ p) {a b : ℕ}
     (ha : ¬ 2 < (a : ℝ≥0∞) * p) (hb : ¬ 2 < (b : ℝ≥0∞) * p)
     (hab : 2 < ((a + b : ℕ) : ℝ≥0) * p) :
@@ -157,10 +167,11 @@ theorem exists_holderTriple_of_two_lt_add_mul {p : ℝ≥0} (hp : 1 ≤ p) {a b 
     rw [hs, ht]
     ring
 
-/-- The reciprocal exponents for the Leibniz step. For `0 < x < 1` there is `T : ℕ → ℝ` with
-`0 < T m ≤ x ≤ T m + m/2` for every `m`, and `T m + T n ≤ 1` whenever `2x < m + n`. With
-`x = 1/p`, a factor of order `m` then lies in `L^{1/T m}_loc`, and Hölder's inequality applies
-to the pairs of orders in the Leibniz rule. -/
+/-- The reciprocal exponents for the Leibniz step. For $`0 < x < 1` there is
+$`T : \mathbb{N} \to \mathbb{R}` with $`0 < T m \le x \le T m + m/2` for every $`m`, and
+$`T m + T n \le 1` whenever $`2x < m + n`. With $`x = 1/p`, a factor of order $`m` then lies in
+$`L^{1/T m}_{\mathrm{loc}}`, and Hölder's inequality applies to the pairs of orders in the Leibniz
+rule. -/
 private theorem exists_leibniz_inv_exponents {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     ∃ T : ℕ → ℝ, (∀ m, 0 < T m) ∧ (∀ m, T m ≤ x) ∧ (∀ m : ℕ, x ≤ T m + m / 2) ∧
       ∀ m n : ℕ, 2 * x < m + n → T m + T n ≤ 1 := by
@@ -181,8 +192,9 @@ private theorem exists_leibniz_inv_exponents {x : ℝ} (hx0 : 0 < x) (hx1 : x < 
   simp only [max_def]
   split_ifs <;> linarith
 
-/-- **Products of local Sobolev maps in `Lᵖ`.** Let `1 ≤ p` and let `f ∈ W^{a,p}_loc(Ω, F)` and
-`g ∈ W^{b,p}_loc(Ω, G)` with `(a + b) p > 2`. Then `B(f, g)` is in `L^p_loc(Ω, H)`. -/
+/-- *Products of local Sobolev maps in $`L^p`.* Let $`1 \le p` and let
+$`f \in W^{a,p}_{\mathrm{loc}}(\Omega, F)` and $`g \in W^{b,p}_{\mathrm{loc}}(\Omega, G)` with
+$`(a + b) p > 2`. Then $`B(f, g)` is in $`L^p_{\mathrm{loc}}(\Omega, H)`. -/
 theorem MemWkpLoc.memLpLoc_bilin_of_two_lt_add_mul (B : F →L[ℝ] G →L[ℝ] H) {p : ℝ≥0}
     (hp : 1 ≤ p) {a b : ℕ} {f : ℂ → F} {g : ℂ → G} (hf : MemWkpLoc p Ω a f)
     (hg : MemWkpLoc p Ω b g) (hab : 2 < ((a + b : ℕ) : ℝ≥0) * p) :
@@ -203,11 +215,12 @@ theorem MemWkpLoc.memLpLoc_bilin_of_two_lt_add_mul (B : F →L[ℝ] G →L[ℝ] 
   exact holder (hf.memLpLoc_of_inv_sub_inv_le_div_two hp hps hs)
     (hg.memLpLoc_of_inv_sub_inv_le_div_two hp hpt ht)
 
-/-- **The weak Leibniz rule for `kp > 2`, with two orders.** Let `1 < p`, let
-`f ∈ W^{a+1,p}_loc(Ω, F)` and `g ∈ W^{b+1,p}_loc(Ω, G)` have weak derivatives `Df` and `Dg` on
-`Ω`, and let `(a + b + 1) p > 2`. Then `B(Df, g) + B(f, Dg)` is a weak derivative of `B(f, g)` on
-`Ω`. For `p ≤ 2` the factors and their derivatives need not be locally bounded, and the products
-are integrable by the Sobolev embedding of each factor and Hölder's inequality. -/
+/-- *The weak Leibniz rule for $`kp > 2`, with two orders.* Let $`1 < p`, let
+$`f \in W^{a+1,p}_{\mathrm{loc}}(\Omega, F)` and $`g \in W^{b+1,p}_{\mathrm{loc}}(\Omega, G)` have
+weak derivatives {lean}`Df` and {lean}`Dg` on {lean}`Ω`, and let $`(a + b + 1) p > 2`. Then
+$`B(Df, g) + B(f, Dg)` is a weak derivative of $`B(f, g)` on {lean}`Ω`. For $`p \le 2` the factors
+and their derivatives need not be locally bounded, and the products are integrable by the Sobolev
+embedding of each factor and Hölder's inequality. -/
 theorem HasWeakFDerivOn.bilin_of_two_lt_add_mul [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H)
     {p : ℝ≥0} (hp : 1 < p) {a b : ℕ} {f : ℂ → F} {g : ℂ → G} {Df : ℂ → ℂ →L[ℝ] F}
     {Dg : ℂ → ℂ →L[ℝ] G}
@@ -248,9 +261,11 @@ theorem HasWeakFDerivOn.bilin_of_two_lt_add_mul [CompleteSpace H] (B : F →L[�
     (fun K hK hKΩ => memLpLoc_iff.1 hgP K hKΩ hK)
     (fun K hK hKΩ => memLpLoc_iff.1 hDgP K hKΩ hK)
 
-/-- **The weak Leibniz rule for `kp > 2`.** Let `1 < p` and `(k + 1) p > 2`, and let
-`f ∈ W^{k+1,p}_loc(Ω, F)` and `g ∈ W^{k+1,p}_loc(Ω, G)` have weak derivatives `Df` and `Dg` on
-`Ω`. Then `B(Df, g) + B(f, Dg)` is a weak derivative of `B(f, g)` on `Ω`. -/
+/-- *The weak Leibniz rule for $`kp > 2`.* Let $`1 < p` and $`(k + 1) p > 2`, and let
+$`f \in W^{k+1,p}_{\mathrm{loc}}(\Omega, F)` and $`g \in W^{k+1,p}_{\mathrm{loc}}(\Omega, G)` have
+weak derivatives {lean}`Df` and {lean}`Dg` on {lean}`Ω`. Then $`B(Df, g) + B(f, Dg)` is a weak
+derivative of $`B(f, g)` on {lean}`Ω`.
+-/
 theorem HasWeakFDerivOn.bilin_of_two_lt_mul [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H)
     {p : ℝ≥0} (hp : 1 < p) {k : ℕ} {f : ℂ → F} {g : ℂ → G} {Df : ℂ → ℂ →L[ℝ] F} {Dg : ℂ → ℂ →L[ℝ] G}
     (hDf : HasWeakFDerivOn volume Ω f Df) (hDg : HasWeakFDerivOn volume Ω g Dg)
@@ -261,9 +276,10 @@ theorem HasWeakFDerivOn.bilin_of_two_lt_mul [CompleteSpace H] (B : F →L[ℝ] G
   hDf.bilin_of_two_lt_add_mul B hp hDg hf hg
     (hkp.trans_le (mul_le_mul_left (Nat.cast_le.2 (by omega)) _))
 
-/-- **Products of local Sobolev maps with three orders.** Let `1 < p`, let
-`f ∈ W^{a,p}_loc(Ω, F)` and `g ∈ W^{b,p}_loc(Ω, G)`, and let `c ≤ a`, `c ≤ b` with
-`(a + b - c) p > 2`. Then `B(f, g)` is in `W^{c,p}_loc(Ω, H)`. -/
+/-- *Products of local Sobolev maps with three orders.* Let $`1 < p`, let
+$`f \in W^{a,p}_{\mathrm{loc}}(\Omega, F)` and $`g \in W^{b,p}_{\mathrm{loc}}(\Omega, G)`, and let
+$`c \le a`, $`c \le b` with $`(a + b - c) p > 2`. Then $`B(f, g)` is in
+$`W^{c,p}_{\mathrm{loc}}(\Omega, H)`. -/
 theorem MemWkpLoc.bilin_of_two_lt_add_sub_mul [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H)
     {p : ℝ≥0} (hp : 1 < p) {a b c : ℕ} {f : ℂ → F} {g : ℂ → G} (hf : MemWkpLoc p Ω a f)
     (hg : MemWkpLoc p Ω b g) (hca : c ≤ a) (hcb : c ≤ b)
@@ -286,26 +302,31 @@ theorem MemWkpLoc.bilin_of_two_lt_add_sub_mul [CompleteSpace H] (B : F →L[ℝ]
     exact (ih (B.precompL ℂ) hDfa hg (by omega) (by omega) (by rwa [habc'])).add
       (ih (B.precompR ℂ) hf hDgb (by omega) (by omega) (by rwa [habc'']))
 
-/-- **The algebra property for `kp > 2`.** Let `1 < p` and `k p > 2`. For `f ∈ W^{k,p}_loc(Ω, F)`
-and `g ∈ W^{k,p}_loc(Ω, G)`, the product `B(f, g)` is in `W^{k,p}_loc(Ω, H)`. This includes
-`p ≤ 2` for `k ≥ 2`. -/
+/-- *The algebra property for $`kp > 2`.* Let $`1 < p` and $`k p > 2`. For
+$`f \in W^{k,p}_{\mathrm{loc}}(\Omega, F)` and $`g \in W^{k,p}_{\mathrm{loc}}(\Omega, G)`, the
+product $`B(f, g)` is in $`W^{k,p}_{\mathrm{loc}}(\Omega, H)`. This includes $`p \le 2` for
+$`k \ge 2`. -/
 theorem MemWkpLoc.bilin_of_two_lt_mul [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H) {p : ℝ≥0}
     (hp : 1 < p) {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {f : ℂ → F} {g : ℂ → G}
     (hf : MemWkpLoc p Ω k f) (hg : MemWkpLoc p Ω k g) :
     MemWkpLoc p Ω k (fun z => B (f z) (g z)) :=
   hf.bilin_of_two_lt_add_sub_mul B hp hg le_rfl le_rfl (by rwa [Nat.add_sub_cancel])
 
-/-- **Coefficient fields acting on local Sobolev maps for `kp > 2`.** Let `1 < p` and `k p > 2`.
-A coefficient field `A ∈ W^{k,p}_loc(Ω; F →L[ℝ] G)` applied to `u ∈ W^{k,p}_loc(Ω; F)` gives
-`z ↦ A z (u z) ∈ W^{k,p}_loc(Ω; G)`. -/
+/-- *Coefficient fields acting on local Sobolev maps for $`kp > 2`.* Let $`1 < p` and $`k p > 2`. A
+coefficient field $`A \in W^{k,p}_{\mathrm{loc}}` on $`\Omega` with values in continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G` applied to $`u \in W^{k,p}_{\mathrm{loc}}(\Omega; F)`
+gives $`z \mapsto A(z)(u(z)) \in W^{k,p}_{\mathrm{loc}}(\Omega; G)`. -/
 theorem MemWkpLoc.clm_apply_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {A : ℂ → F →L[ℝ] G} {u : ℂ → F} (hA : MemWkpLoc p Ω k A)
     (hu : MemWkpLoc p Ω k u) : MemWkpLoc p Ω k (fun z => A z (u z)) :=
   hA.bilin_of_two_lt_mul (ContinuousLinearMap.id ℝ (F →L[ℝ] G)) hp hkp hu
 
-/-- **Composition of local Sobolev fields of linear maps for `kp > 2`.** Let `1 < p` and
-`k p > 2`. If `A ∈ W^{k,p}_loc(Ω; G →L[ℝ] H)` and `C ∈ W^{k,p}_loc(Ω; F →L[ℝ] G)`, then
-`z ↦ A z ∘L C z ∈ W^{k,p}_loc(Ω; F →L[ℝ] H)`. -/
+/-- *Composition of local Sobolev fields of linear maps for $`kp > 2`.* Let $`1 < p` and $`k p > 2`.
+If $`A \in W^{k,p}_{\mathrm{loc}}` on $`\Omega` with values in continuous $`\mathbb{R}`-linear maps
+from $`G` to $`H` and $`C \in W^{k,p}_{\mathrm{loc}}` on $`\Omega` with values in continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G`, then $`z \mapsto A(z) \circ C(z)` in
+$`W^{k,p}_{\mathrm{loc}}` on $`\Omega` with values in continuous $`\mathbb{R}`-linear maps from $`F`
+to $`H`. -/
 theorem MemWkpLoc.compL_of_two_lt_mul [FiniteDimensional ℝ H] {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {A : ℂ → G →L[ℝ] H} {C : ℂ → F →L[ℝ] G}
     (hA : MemWkpLoc p Ω k A) (hC : MemWkpLoc p Ω k C) :

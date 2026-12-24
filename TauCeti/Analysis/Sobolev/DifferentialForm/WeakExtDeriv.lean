@@ -12,32 +12,44 @@ import Mathlib.Analysis.Distribution.Distribution
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Normed.Module.Alternating.Uncurry.Fin
 import TauCeti.Analysis.Sobolev.DifferentialForm.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak exterior derivatives
 
-`HasWeakExtDerivOn μ Ω u w` is the coordinate integration-by-parts definition of a weak exterior
-derivative. Both forms are locally integrable. Testing against scalar test functions in every
-constant tuple of vectors recovers the alternating sum of directional derivatives, without
-requiring the individual coefficient derivatives of `u` to be functions.
+{forward (full := TauCeti.HasWeakExtDerivOn)}`HasWeakExtDerivOn` μ Ω u w is the coordinate
+integration-by-parts definition of a weak exterior derivative. Both forms are locally integrable.
+Testing against scalar test functions in every constant tuple of vectors recovers the alternating
+sum of directional derivatives, without requiring the individual coefficient derivatives of $`u` to
+be functions.
 
 The measure is arbitrary for locality, linearity and uniqueness. The classical agreement theorem
-assumes an additive Haar measure. For other measures the identity describes
-the adjoint of directional differentiation relative to that measure, as in `HasWeakFDerivOn`.
-When open sets are measurable, local integrability ensures that every tested integrand is
-integrable (`HasWeakExtDerivOn.integrable_testFunction` and
-`HasWeakExtDerivOn.integrable_lineDeriv_testFunction`), so none of the integrals is a junk value.
+assumes an additive Haar measure. For other measures the identity describes the adjoint of
+directional differentiation relative to that measure, as in
+{name (full := TauCeti.HasWeakFDerivOn)}`HasWeakFDerivOn`. When open sets are measurable, local
+integrability ensures that every tested integrand is integrable
+({forward (full := TauCeti.HasWeakExtDerivOn.integrable_testFunction)}`HasWeakExtDerivOn.integrable_testFunction`
+and
+{forward (full := TauCeti.HasWeakExtDerivOn.integrable_lineDeriv_testFunction)}`HasWeakExtDerivOn.integrable_lineDeriv_testFunction`),
+so none of the integrals is a junk value.
 
 The basic API supplies restriction, almost-everywhere congruence, linearity and uniqueness.
-`HasWeakFDerivOn.hasWeakExtDerivOn` identifies the weak exterior derivative with alternatization
-of a weak Fréchet derivative; `ContDiffOn.hasWeakExtDerivOn_extDeriv` and
-`HasWeakExtDerivOn.ae_eq_extDeriv` give agreement with Mathlib's classical `extDeriv`.
-`hasWeakExtDerivOn_zero_iff` recovers scalar weak differentiation in degree zero.
+{forward (full := TauCeti.HasWeakFDerivOn.hasWeakExtDerivOn)}`HasWeakFDerivOn.hasWeakExtDerivOn`
+identifies the weak exterior derivative with alternatization of a weak Fréchet derivative;
+{forward}`ContDiffOn.hasWeakExtDerivOn_extDeriv` and
+{forward (full := TauCeti.HasWeakExtDerivOn.ae_eq_extDeriv)}`HasWeakExtDerivOn.ae_eq_extDeriv` give
+agreement with Mathlib's classical {name}`extDeriv`.
+{forward (full := TauCeti.hasWeakExtDerivOn_zero_iff)}`hasWeakExtDerivOn_zero_iff` recovers scalar
+weak differentiation in degree zero.
 
-The weak exterior derivative squares to zero: `HasWeakExtDerivOn.hasWeakExtDerivOn_deriv_zero`
-says that a weak exterior derivative is weakly closed, and `HasWeakExtDerivOn.ae_eq_zero` that a
-weak exterior derivative of a weak exterior derivative vanishes almost everywhere. This is the weak
-form of Mathlib's `extDeriv_extDeriv`; it needs no regularity of `u` beyond local integrability.
+The weak exterior derivative squares to zero:
+{forward (full := TauCeti.HasWeakExtDerivOn.hasWeakExtDerivOn_deriv_zero)}`HasWeakExtDerivOn.hasWeakExtDerivOn_deriv_zero`
+says that a weak exterior derivative is weakly closed, and
+{forward (full := TauCeti.HasWeakExtDerivOn.ae_eq_zero)}`HasWeakExtDerivOn.ae_eq_zero` that a weak
+exterior derivative of a weak exterior derivative vanishes almost everywhere. This is the weak form
+of Mathlib's {name}`extDeriv_extDeriv`; it needs no regularity of $`u` beyond local integrability.
 -/
 
 public section
@@ -53,8 +65,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V] [MeasurableSpace V] {μ : Measure V} {Ω : Opens V} {k : ℕ}
   {u : V → Covector V k} {w : V → Covector V (k + 1)}
 
-/-- A locally integrable form `w` is the weak exterior derivative of `u` when their coefficients
-satisfy the alternating integration-by-parts identity against every scalar test function. -/
+/-- A locally integrable form {lean}`w` is the weak exterior derivative of {lean}`u` when their
+coefficients satisfy the alternating integration-by-parts identity against every scalar test
+function. -/
 def HasWeakExtDerivOn (μ : Measure V) (Ω : Opens V) (u : V → Covector V k)
     (w : V → Covector V (k + 1)) : Prop :=
   LocallyIntegrableOn u Ω μ ∧ LocallyIntegrableOn w Ω μ ∧
@@ -310,12 +323,12 @@ theorem HasWeakExtDerivOn.ae_eq {w₁ w₂ : V → Covector V (k + 1)}
 
 end Uniqueness
 
-/-! ### The weak exterior derivative squares to zero -/
+/-! ## The weak exterior derivative squares to zero -/
 
 section ExtDerivExtDeriv
 
-/-- **A weak exterior derivative is weakly closed**: if `w` is a weak exterior derivative of `u`,
-then `0` is a weak exterior derivative of `w`. -/
+/-- *A weak exterior derivative is weakly closed*: if {lean}`w` is a weak exterior derivative of
+{lean}`u`, then $`0` is a weak exterior derivative of {lean}`w`. -/
 theorem HasWeakExtDerivOn.hasWeakExtDerivOn_deriv_zero [OpensMeasurableSpace V]
     (h : HasWeakExtDerivOn μ Ω u w) : HasWeakExtDerivOn μ Ω w (0 : V → Covector V (k + 1 + 1)) := by
   refine ⟨h.locallyIntegrableOn_deriv, locallyIntegrableOn_zero, fun φ v ↦ ?_⟩
@@ -347,7 +360,7 @@ theorem HasWeakExtDerivOn.hasWeakExtDerivOn_deriv_zero [OpensMeasurableSpace V]
   rw [← integral_finsetSum _ (fun j _ ↦ integrable_finsetSum _ (fun i _ ↦ hi j i))]
   simp_rw [← Finset.smul_sum, hpt, integral_zero]
 
-/-- **The weak exterior derivative squares to zero**: a weak exterior derivative of a weak
+/-- *The weak exterior derivative squares to zero*: a weak exterior derivative of a weak
 exterior derivative vanishes almost everywhere on the open set. -/
 theorem HasWeakExtDerivOn.ae_eq_zero [BorelSpace V] {z : V → Covector V (k + 1 + 1)}
     (hu : HasWeakExtDerivOn μ Ω u w) (hw : HasWeakExtDerivOn μ Ω w z) :

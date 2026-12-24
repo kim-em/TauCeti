@@ -18,100 +18,111 @@ import TauCeti.Analysis.Sobolev.Mollification.Lipschitz
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product rule for weak derivatives
 
-A weak derivative is additive and commutes with scalars
-(`TauCeti.HasWeakLineDerivOn.add`, `TauCeti.HasWeakLineDerivOn.const_smul`), but localization
-needs one more algebraic rule: multiplication by a *variable* smooth factor.  This file proves it.
-For a smooth `ψ : E → ℝ` and a weakly differentiable `u`,
+A weak derivative is additive and commutes with scalars ({name}`TauCeti.HasWeakLineDerivOn.add`,
+{name}`TauCeti.HasWeakLineDerivOn.const_smul`), but localization needs one more algebraic rule:
+multiplication by a _variable_ smooth factor. This file proves it. For a smooth
+$`\psi : E \to \mathbb{R}` and a weakly differentiable $`u`,
 
-`∂_v (ψ u) = ψ ∂_v u + (∂_v ψ) u`
+$`\partial_v (\psi u) = \psi\, \partial_v u + (\partial_v \psi)\, u`
 
-on `Ω`, in the weak sense of `TauCeti.HasWeakLineDerivOn`.
+on $`\Omega`, in the weak sense of {name}`TauCeti.HasWeakLineDerivOn`.
 
-The proof is the one-line distributional computation.  Testing `ψ u` against `∂_v φ` is the same
-as testing `u` against `ψ ∂_v φ = ∂_v (ψ φ) − (∂_v ψ) φ`, and `ψ φ` is again a test function on
-`Ω`, because multiplying by a smooth function neither enlarges a support nor destroys smoothness.
-So the defining identity for `u` applies to it, and the leftover term `(∂_v ψ) φ` is the second
-summand of the Leibniz formula.  No smoothness of `u` is used, and no boundary hypothesis on `Ω`:
-`ψ φ` is compactly supported *inside* `Ω`, so no boundary term appears.
+The proof is the one-line distributional computation. Testing $`\psi u` against
+$`\partial_v \varphi` is the same as testing $`u` against
+$`\psi\, \partial_v \varphi = \partial_v (\psi \varphi) - (\partial_v \psi)\, \varphi`, and
+$`\psi \varphi` is again a test function on $`\Omega`, because multiplying by a smooth function
+neither enlarges a support nor destroys smoothness. So the defining identity for $`u` applies to it,
+and the leftover term $`(\partial_v \psi)\, \varphi` is the second summand of the Leibniz formula.
+No smoothness of $`u` is used, and no boundary hypothesis on $`\Omega`: $`\psi \varphi` is compactly
+supported _inside_ $`\Omega`, so no boundary term appears.
 
-Smoothness of `ψ` is what makes `ψ φ` a member of Mathlib's `TestFunction` type, whose smoothness
-order is `∞`, and it is what cutoffs built from `ContDiffBump` supply. Only smoothness on `Ω` is
-used (`TauCeti.HasWeakLineDerivOn.contDiffOn_smul`), since `ψ φ` only sees `ψ` on `tsupport φ`; a
-coefficient field of an elliptic operator, smooth in the domain but not beyond it, is a factor of
-this kind. For an additive Haar measure, a factor that is only `C¹` on `Ω` also suffices
-(`TauCeti.HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero`), as a consequence of the Lipschitz rule
-below. Expanding in a basis gives the rule `D(T u) = T Du + (DT) u` for a `C¹` field `T` of linear
-maps between finite-dimensional spaces (`TauCeti.HasWeakFDerivOn.contDiffOn_clm_apply_of_ne_zero`).
+Smoothness of $`\psi` is what makes $`\psi \varphi` a member of Mathlib's {name}`TestFunction` type,
+whose smoothness order is $`\infty`, and it is what cutoffs built from {name}`ContDiffBump` supply.
+Only smoothness on $`\Omega` is used ({forward}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul`), since
+$`\psi \varphi` only sees $`\psi` on $`\operatorname{tsupport}(\varphi)`; a coefficient field of an
+elliptic operator, smooth in the domain but not beyond it, is a factor of this kind. For an additive
+Haar measure, a factor that is only $`C^1` on $`\Omega` also suffices
+({forward}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero`), as a consequence of the
+Lipschitz rule below. Expanding in a basis gives the rule $`D(T u) = T\, Du + (DT)\, u` for a $`C^1`
+field $`T` of linear maps between finite-dimensional spaces
+({forward}`TauCeti.HasWeakFDerivOn.contDiffOn_clm_apply_of_ne_zero`).
 
 ## Lipschitz factors
 
-The rule also holds for a factor `ψ` that is only Lipschitz on `Ω`, with `∂_v ψ` its directional
-derivative, which exists almost everywhere by Rademacher's theorem
-(`TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`). This is the form needed for coefficient
-fields that are merely Lipschitz, such as those produced by flattening a `C²` boundary. The proof
-mollifies a Lipschitz extension of `ψ` by normalized bumps `ρₙ` of radius `1 / (n + 1)` and
-applies the smooth rule to `ψₙ = ρₙ ⋆ ψ`. The factors `ψₙ` converge to `ψ` uniformly, while
-`∂_v ψₙ = ρₙ ⋆ ∂_v ψ` stays bounded by the Lipschitz constant and converges to `∂_v ψ` almost
-everywhere by the Lebesgue differentiation theorem. The identity tested against a fixed `φ` then
-passes to the limit: uniform convergence handles the `ψₙ` terms
-(`ContDiffBump.tendsto_integral_normed_convolution_smul`) and dominated convergence the
-`∂_v ψₙ` term (`LipschitzWith.tendsto_integral_fderiv_normed_convolution_apply_smul`). For a
-factor that is also bounded, an `Lᵖ` weak derivative of `u` gives one of `ψ u`, with the `Lᵖ`
-bound `‖∂_v (ψ u)‖ ≤ M ‖∂_v u‖ + K ‖v‖ ‖u‖` for `|ψ| ≤ M`
-(`TauCeti.HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul`).
+The rule also holds for a factor $`\psi` that is only Lipschitz on $`\Omega`, with
+$`\partial_v \psi` its directional derivative, which exists almost everywhere by Rademacher's
+theorem ({forward}`TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`). This is the form needed for
+coefficient fields that are merely Lipschitz, such as those produced by flattening a $`C^2`
+boundary. The proof mollifies a Lipschitz extension of $`\psi` by normalized bumps $`\rho_n` of
+radius $`1 / (n + 1)` and applies the smooth rule to $`\psi_n = \rho_n \star \psi`. The factors
+$`\psi_n` converge to $`\psi` uniformly, while $`\partial_v \psi_n = \rho_n \star \partial_v \psi`
+stays bounded by the Lipschitz constant and converges to $`\partial_v \psi` almost everywhere by the
+Lebesgue differentiation theorem. The identity tested against a fixed $`\varphi` then passes to the
+limit: uniform convergence handles the $`\psi_n` terms
+({name}`ContDiffBump.tendsto_integral_normed_convolution_smul`) and dominated convergence the
+$`\partial_v \psi_n` term
+({name}`LipschitzWith.tendsto_integral_fderiv_normed_convolution_apply_smul`). For a factor that is
+also bounded, an $`L^p` weak derivative of $`u` gives one of $`\psi u`, with the $`L^p` bound
+$`\|\partial_v (\psi u)\| \le M \|\partial_v u\| + K \|v\| \|u\|` for $`|\psi| \le M`
+({forward}`TauCeti.HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul`).
 
 ## Why this is the localization tool
 
-Typically `ψ` is a cutoff.  Multiplying by one is how a global statement about `W^{k,p}(Ω)` is
-reduced to a local one: it is the first step of the Meyers–Serrin `H = W` density theorem and of
+Typically $`\psi` is a cutoff. Multiplying by one is how a global statement about $`W^{k,p}(\Omega)`
+is reduced to a local one: it is the first step of the Meyers–Serrin $`H = W` density theorem and of
 the extension operator, and it is what turns an interior estimate into an estimate on a compactly
-contained subdomain.  The second
-summand `(∂_v ψ) u` is exactly the error such an argument has to absorb, so having it with an
-explicit, non-asymptotic formula is the point.
+contained subdomain. The second summand $`(\partial_v \psi)\, u` is exactly the error such an
+argument has to absorb, so having it with an explicit, non-asymptotic formula is the point.
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.contDiffOn_smul`: the Leibniz rule in a direction `v`, for a factor
-  smooth on `Ω`.
-* `TauCeti.HasWeakLineDerivOn.contDiff_smul`: its case of a factor smooth on all of `E`.
-* `TauCeti.HasWeakFDerivOn.contDiffOn_smul`, `TauCeti.HasWeakFDerivOn.contDiff_smul`: its
-  Fréchet form, with the rank-one correction `(fderiv ℝ ψ x).smulRight (u x)`.
-* `TauCeti.HasWeakLineDerivOn.smul_contDiff` and `TauCeti.HasWeakFDerivOn.smul_contDiff`: the
-  rule with the roles exchanged, for a weakly differentiable scalar `a` and a smooth
-  vector-valued `g`: `D(a g) = a Dg + Da ⊗ g`.
-* `TauCeti.HasWeakLineDerivOn.lipschitzWith_smul` and
-  `TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`: the rule in a direction `v` for a Lipschitz
-  factor, with its almost-everywhere directional derivative.
-* `TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`: the same for a factor that is only
-  locally Lipschitz on `Ω`, such as the continuous representative of a `W^{1,∞}` function.
-* `TauCeti.HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero`,
-  `TauCeti.HasWeakFDerivOn.contDiffOn_smul_of_ne_zero`: the rule in both forms for a factor that
-  is `C^n` on `Ω` with `n ≠ 0` (at least `C¹`), for an additive Haar measure.
-* `TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_of_ne_zero`,
-  `TauCeti.HasWeakFDerivOn.contDiffOn_clm_apply_of_ne_zero`: the same rule in both forms for a
-  `C¹` factor with values in linear maps between finite-dimensional spaces,
-  `∂_v (Φ u) = Φ ∂_v u + (∂_v Φ) u`.
-* `TauCeti.HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul`: a bounded Lipschitz factor
-  keeps an `Lᵖ` weak derivative in `Lᵖ`, with an explicit bound.
-* `TauCeti.eLpNorm_smul_add_fderiv_smulRight_le`: for `1 ≤ p`, the `Lᵖ` bound
-  `‖ψ Du + Dψ ⊗ u‖_{Lᵖ} ≤ A ‖Du‖_{Lᵖ} + B ‖u‖_{Lᵖ}` when `|ψ| ≤ A` and `‖Dψ‖ ≤ B` almost
-  everywhere.
-* `TauCeti.eLpNorm_fderiv_le_of_eqOn_smul`: the same bound for the derivative of a function equal
-  to `ψ u` on an open set, for a cutoff `ψ` vanishing off a subset `K`, with the derivative of `u`
-  measured on `K` only.
-* `TauCeti.HasWeakFDerivOn.contDiffOn_smul_gradient`,
-  `TauCeti.HasWeakFDerivOn.contDiff_smul_gradient`: the form consumed by `TauCeti.W1p`, where a
-  weak derivative of a scalar function is recorded by its Riesz representative and the rule reads
-  `∇(ψ u) = ψ ∇u + u ∇ψ`.
+* {forward}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul`: the Leibniz rule in a direction $`v`, for a
+  factor smooth on $`\Omega`.
+* {forward}`TauCeti.HasWeakLineDerivOn.contDiff_smul`: its case of a factor smooth on all of $`E`.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiffOn_smul`,
+  {forward}`TauCeti.HasWeakFDerivOn.contDiff_smul`: its Fréchet form, with the rank-one correction
+  $`v \mapsto (D\psi(x)\, v)\, u(x)`.
+* {forward}`TauCeti.HasWeakLineDerivOn.smul_contDiff` and
+  {forward}`TauCeti.HasWeakFDerivOn.smul_contDiff`: the rule with the roles exchanged, for a weakly
+  differentiable scalar $`a` and a smooth vector-valued $`g`: $`D(a g) = a\, Dg + Da \otimes g`.
+* {forward}`TauCeti.HasWeakLineDerivOn.lipschitzWith_smul` and
+  {forward}`TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`: the rule in a direction $`v` for a
+  Lipschitz factor, with its almost-everywhere directional derivative.
+* {forward}`TauCeti.HasWeakLineDerivOn.locallyLipschitzOn_smul`: the same for a factor that is only
+  locally Lipschitz on $`\Omega`, such as the continuous representative of a $`W^{1,\infty}`
+  function.
+* {forward}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero`,
+  {forward}`TauCeti.HasWeakFDerivOn.contDiffOn_smul_of_ne_zero`: the rule in both forms for a factor
+  that is $`C^n` on $`\Omega` with $`n \ne 0` (at least $`C^1`), for an additive Haar measure.
+* {forward}`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_of_ne_zero`,
+  {forward}`TauCeti.HasWeakFDerivOn.contDiffOn_clm_apply_of_ne_zero`: the same rule in both forms
+  for a $`C^1` factor with values in linear maps between finite-dimensional spaces,
+  $`\partial_v (\Phi u) = \Phi\, \partial_v u + (\partial_v \Phi)\, u`.
+* {forward}`TauCeti.HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul`: a bounded Lipschitz
+  factor keeps an $`L^p` weak derivative in $`L^p`, with an explicit bound.
+* {forward}`TauCeti.eLpNorm_smul_add_fderiv_smulRight_le`: for $`1 \le p`, the $`L^p` bound
+  $`\|\psi\, Du + D\psi \otimes u\|_{L^p} \le A \|Du\|_{L^p} + B \|u\|_{L^p}` when $`|\psi| \le A`
+  and $`\|D\psi\| \le B` almost everywhere.
+* {forward}`TauCeti.eLpNorm_fderiv_le_of_eqOn_smul`: the same bound for the derivative of a function
+  equal to $`\psi u` on an open set, for a cutoff $`\psi` vanishing off a subset $`K`, with the
+  derivative of $`u` measured on $`K` only.
+* {forward}`TauCeti.HasWeakFDerivOn.contDiffOn_smul_gradient`,
+  {forward}`TauCeti.HasWeakFDerivOn.contDiff_smul_gradient`: the form consumed by
+  {name (scope := "TauCeti.Analysis.Sobolev.W1p.Basic")}`TauCeti.W1p`, where a weak derivative of a
+  scalar function is recorded by its Riesz representative and the rule reads
+  $`\nabla(\psi u) = \psi \nabla u + u \nabla\psi`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.3, Theorem 1(iv).
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans, _Partial Differential Equations_, §5.2.3, Theorem 1(iv).
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   §4.2.2 (products of Sobolev functions with Lipschitz functions).
 -/
 
@@ -128,13 +139,15 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace E] [OpensMeasurableSpace E]
   {Ω : Opens E} {v : E} {μ : Measure E} {u u' : E → F} {ψ : E → ℝ}
 
-/-- **The Leibniz rule for weak directional derivatives, local form.** If `u'` is a weak derivative
-of `u` in the direction `v` on `Ω` and `ψ` is smooth on `Ω`, then `ψ u` is weakly differentiable in
-the direction `v` on `Ω`, with derivative `ψ u' + (∂_v ψ) u`.
+/-- *The Leibniz rule for weak directional derivatives, local form.* If {lean}`u'` is a weak
+derivative of {lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`ψ` is smooth on
+{lean}`Ω`, then $`\psi u` is weakly differentiable in the direction {lean}`v` on {lean}`Ω`, with
+derivative $`\psi u' + (\partial_v \psi)\, u`.
 
-Nothing is assumed about `ψ` off `Ω`, and nothing about `Ω` beyond openness: the test function
-`ψ φ` used in the proof is still compactly supported inside `Ω`, so the boundary term of the
-classical integration by parts is absent here just as it is in the definition. -/
+Nothing is assumed about {lean}`ψ` off {lean}`Ω`, and nothing about {lean}`Ω` beyond openness: the
+test function $`\psi \varphi` used in the proof is still compactly supported inside {lean}`Ω`, so
+the boundary term of the classical integration by parts is absent here just as it is in the
+definition. -/
 theorem HasWeakLineDerivOn.contDiffOn_smul (h : HasWeakLineDerivOn μ Ω u u' v)
     (hψ : ContDiffOn ℝ ∞ ψ Ω) :
     HasWeakLineDerivOn μ Ω (fun x => ψ x • u x)
@@ -179,17 +192,20 @@ theorem HasWeakLineDerivOn.contDiffOn_smul (h : HasWeakLineDerivOn μ Ω u u' v)
     _ = -∫ x, (φ : E → ℝ) x • (ψ x • u' x + fderiv ℝ ψ x v • u x) ∂μ := by
         rw [hsplit]; abel
 
-/-- **The Leibniz rule for weak directional derivatives.** If `u'` is a weak derivative of `u` in
-the direction `v` on `Ω` and `ψ` is smooth, then `ψ u` is weakly differentiable in the direction
-`v` on `Ω`, with derivative `ψ u' + (∂_v ψ) u`. -/
+/-- *The Leibniz rule for weak directional derivatives.* If {lean}`u'` is a weak derivative of
+{lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`ψ` is smooth, then $`\psi u` is weakly
+differentiable in the direction {lean}`v` on {lean}`Ω`, with derivative
+$`\psi u' + (\partial_v \psi)\, u`. -/
 theorem HasWeakLineDerivOn.contDiff_smul (h : HasWeakLineDerivOn μ Ω u u' v)
     (hψ : ContDiff ℝ ∞ ψ) :
     HasWeakLineDerivOn μ Ω (fun x => ψ x • u x)
       (fun x => ψ x • u' x + fderiv ℝ ψ x v • u x) v :=
   h.contDiffOn_smul hψ.contDiffOn
 
-/-- **The Leibniz rule for weak Fréchet derivatives, local form**: `D(ψ u) = ψ Du + u ⊗ Dψ` on
-`Ω` for `ψ` smooth on `Ω`, the correction being the rank-one map `v ↦ (Dψ v) u`. -/
+/-- *The Leibniz rule for weak Fréchet derivatives, local form*:
+$`D(\psi u) = \psi\, Du + u \otimes D\psi` on {lean}`Ω` for {lean}`ψ` smooth on {lean}`Ω`, the
+correction being the rank-one map $`v \mapsto (D\psi\, v)\, u`.
+-/
 theorem HasWeakFDerivOn.contDiffOn_smul {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U)
     (hψ : ContDiffOn ℝ ∞ ψ Ω) :
     HasWeakFDerivOn μ Ω (fun x => ψ x • u x)
@@ -200,18 +216,18 @@ theorem HasWeakFDerivOn.contDiffOn_smul {U : E → E →L[ℝ] F} (h : HasWeakFD
   convert hv using 2 with x
   simp
 
-/-- **The Leibniz rule for weak Fréchet derivatives**: `D(ψ u) = ψ Du + u ⊗ Dψ`, the correction
-being the rank-one map `v ↦ (Dψ v) u`. -/
+/-- *The Leibniz rule for weak Fréchet derivatives*: $`D(\psi u) = \psi\, Du + u \otimes D\psi`, the
+correction being the rank-one map $`v \mapsto (D\psi\, v)\, u`. -/
 theorem HasWeakFDerivOn.contDiff_smul {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U)
     (hψ : ContDiff ℝ ∞ ψ) :
     HasWeakFDerivOn μ Ω (fun x => ψ x • u x)
       (fun x => ψ x • U x + (fderiv ℝ ψ x).smulRight (u x)) :=
   h.contDiffOn_smul hψ.contDiffOn
 
-/-- **The Leibniz rule with a smooth vector-valued factor.** If `a'` is a weak derivative of a
-scalar function `a` in the direction `v` on `Ω` and `g` is smooth with values in a
-finite-dimensional space, then `a g` is weakly differentiable in the direction `v` on `Ω`, with
-derivative `a ∂_v g + a' g`. -/
+/-- *The Leibniz rule with a smooth vector-valued factor.* If {lean}`a'` is a weak derivative of a
+scalar function {lean}`a` in the direction {lean}`v` on {lean}`Ω` and {lean}`g` is smooth with
+values in a finite-dimensional space, then $`a g` is weakly differentiable in the direction
+{lean}`v` on {lean}`Ω`, with derivative $`a\, \partial_v g + a' g`. -/
 theorem HasWeakLineDerivOn.smul_contDiff [FiniteDimensional ℝ F] {a a' : E → ℝ} {g : E → F}
     (h : HasWeakLineDerivOn μ Ω a a' v) (hg : ContDiff ℝ ∞ g) :
     HasWeakLineDerivOn μ Ω (fun x => a x • g x) (fun x => a x • fderiv ℝ g x v + a' x • g x) v := by
@@ -235,8 +251,9 @@ theorem HasWeakLineDerivOn.smul_contDiff [FiniteDimensional ℝ F] {a a' : E →
   · simp only [ContinuousLinearMap.toSpanSingleton_apply, hfd, add_smul, Finset.sum_add_distrib,
       smul_eq_mul, mul_comm (c _ _), mul_smul, ← Finset.smul_sum, hrepr, add_comm]
 
-/-- **The Leibniz rule with a smooth vector-valued factor, Fréchet form**:
-`D(a g) = a Dg + Da ⊗ g`, the correction being the rank-one map `v ↦ (Da v) g`. -/
+/-- *The Leibniz rule with a smooth vector-valued factor, Fréchet form*:
+$`D(a g) = a\, Dg + Da \otimes g`, the correction being the rank-one map $`v \mapsto (Da\, v)\, g`.
+-/
 theorem HasWeakFDerivOn.smul_contDiff [FiniteDimensional ℝ F] {a : E → ℝ} {A : E → E →L[ℝ] ℝ}
     {g : E → F} (h : HasWeakFDerivOn μ Ω a A) (hg : ContDiff ℝ ∞ g) :
     HasWeakFDerivOn μ Ω (fun x => a x • g x)
@@ -259,7 +276,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {K : ℝ≥0}
 
 /-- The Leibniz identity against a test function, for the mollification of the Lipschitz factor
-by a bump `ρ`, which is smooth. -/
+by a bump {lean}`ρ`, which is smooth. -/
 private theorem integral_lineDeriv_smul_normed_convolution_eq
     (h : HasWeakLineDerivOn μ Ω u u' v) (hψ : LipschitzWith K ψ) (ρ : ContDiffBump (0 : E))
     (φ : 𝓓(Ω, ℝ)) :
@@ -325,10 +342,11 @@ private theorem integral_lineDeriv_smul_lipschitzWith_smul_eq
   · refine integral_congr_ae (Eventually.of_forall fun x => ?_)
     simp only [w₂, w₃, smul_add, smul_comm ((φ : E → ℝ) x)]
 
-/-- **The Leibniz rule for weak directional derivatives with a Lipschitz factor.** If `u'` is a
-weak derivative of `u` in the direction `v` on `Ω` and `ψ` is Lipschitz, then `ψ u` is weakly
-differentiable in the direction `v` on `Ω`, with derivative `ψ u' + (∂_v ψ) u`, where
-`∂_v ψ = lineDeriv ℝ ψ · v` exists almost everywhere by Rademacher's theorem. -/
+/-- *The Leibniz rule for weak directional derivatives with a Lipschitz factor.* If {lean}`u'` is a
+weak derivative of {lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`ψ` is Lipschitz,
+then $`\psi u` is weakly differentiable in the direction {lean}`v` on {lean}`Ω`, with derivative
+$`\psi u' + (\partial_v \psi)\, u`, where $`\partial_v \psi`, that is
+{lean}`fun x => lineDeriv ℝ ψ x v`, exists almost everywhere by Rademacher's theorem. -/
 theorem HasWeakLineDerivOn.lipschitzWith_smul (h : HasWeakLineDerivOn μ Ω u u' v)
     (hψ : LipschitzWith K ψ) :
     HasWeakLineDerivOn μ Ω (fun x => ψ x • u x)
@@ -346,10 +364,11 @@ theorem HasWeakLineDerivOn.lipschitzWith_smul (h : HasWeakLineDerivOn μ Ω u u'
     (h.locallyIntegrableOn_deriv.continuousOn_smul hΩ hψ.continuous.continuousOn).add hu2,
     integral_lineDeriv_smul_lipschitzWith_smul_eq h hψ⟩
 
-/-- **The Leibniz rule for weak directional derivatives with a factor Lipschitz on the domain.**
-If `u'` is a weak derivative of `u` in the direction `v` on `Ω` and `ψ` is Lipschitz on `Ω`, then
-`ψ u` is weakly differentiable in the direction `v` on `Ω`, with derivative `ψ u' + (∂_v ψ) u`.
-Nothing is assumed about `ψ` off `Ω`. -/
+/-- *The Leibniz rule for weak directional derivatives with a factor Lipschitz on the domain.* If
+{lean}`u'` is a weak derivative of {lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`ψ`
+is Lipschitz on {lean}`Ω`, then $`\psi u` is weakly differentiable in the direction {lean}`v` on
+{lean}`Ω`, with derivative $`\psi u' + (\partial_v \psi)\, u`. Nothing is assumed about {lean}`ψ`
+off {lean}`Ω`. -/
 theorem HasWeakLineDerivOn.lipschitzOnWith_smul (h : HasWeakLineDerivOn μ Ω u u' v)
     (hψ : LipschitzOnWith K ψ Ω) :
     HasWeakLineDerivOn μ Ω (fun x => ψ x • u x)
@@ -364,10 +383,11 @@ theorem HasWeakLineDerivOn.lipschitzOnWith_smul (h : HasWeakLineDerivOn μ Ω u 
   · exact (ae_restrict_mem Ω.isOpen.measurableSet).mono fun x hx => by
       simp only [← hgψ hx, (hnear x hx).lineDeriv_eq]
 
-/-- **The Leibniz rule for weak directional derivatives with a locally Lipschitz factor.** If `u'`
-is a weak derivative of `u` in the direction `v` on `Ω` and `ψ` is locally Lipschitz on `Ω`, then
-`ψ u` is weakly differentiable in the direction `v` on `Ω`, with derivative `ψ u' + (∂_v ψ) u`.
-Neither `ψ` nor its directional derivative need be bounded on `Ω`. -/
+/-- *The Leibniz rule for weak directional derivatives with a locally Lipschitz factor.* If
+{lean}`u'` is a weak derivative of {lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`ψ`
+is locally Lipschitz on {lean}`Ω`, then $`\psi u` is weakly differentiable in the direction
+{lean}`v` on {lean}`Ω`, with derivative $`\psi u' + (\partial_v \psi)\, u`. Neither {lean}`ψ` nor
+its directional derivative need be bounded on {lean}`Ω`. -/
 theorem HasWeakLineDerivOn.locallyLipschitzOn_smul (h : HasWeakLineDerivOn μ Ω u u' v)
     (hψ : LocallyLipschitzOn (Ω : Set E) ψ) :
     HasWeakLineDerivOn μ Ω (fun x => ψ x • u x)
@@ -378,12 +398,13 @@ theorem HasWeakLineDerivOn.locallyLipschitzOn_smul (h : HasWeakLineDerivOn μ Ω
   obtain ⟨K, hK⟩ := (hψ.mono hVΩ).exists_lipschitzOnWith_of_compact hVc
   exact (h.mono (subset_closure.trans hVΩ)).lipschitzOnWith_smul (hK.mono subset_closure)
 
-/-- **The Leibniz rule for weak directional derivatives with a `C¹` factor.** If `u'` is a weak
-derivative of `u` in the direction `v` on `Ω` and `ψ` is `C^n` on `Ω` for some `n ≠ 0`, then `ψ u`
-is weakly differentiable in the direction `v` on `Ω`, with derivative `ψ u' + (∂_v ψ) u`.
+/-- *The Leibniz rule for weak directional derivatives with a $`C^1` factor.* If {lean}`u'` is a
+weak derivative of {lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`ψ` is $`C^n` on
+{lean}`Ω` for some $`n \ne 0`, then $`\psi u` is weakly differentiable in the direction {lean}`v` on
+{lean}`Ω`, with derivative $`\psi u' + (\partial_v \psi)\, u`.
 
-This is `TauCeti.HasWeakLineDerivOn.contDiffOn_smul` at finite regularity, for an additive Haar
-measure. -/
+This is {name}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul` at finite regularity, for an additive
+Haar measure. -/
 theorem HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero {n : WithTop ℕ∞}
     (h : HasWeakLineDerivOn μ Ω u u' v) (hψ : ContDiffOn ℝ n ψ Ω) (hn : n ≠ 0) :
     HasWeakLineDerivOn μ Ω (fun x => ψ x • u x)
@@ -399,8 +420,9 @@ theorem HasWeakLineDerivOn.contDiffOn_smul_of_ne_zero {n : WithTop ℕ∞}
   rw [((hψ1.differentiableOn one_ne_zero x hxΩ).differentiableAt
     (Ω.isOpen.mem_nhds hxΩ)).lineDeriv_eq_fderiv]
 
-/-- **The Leibniz rule for weak Fréchet derivatives with a `C¹` factor**: `D(ψ u) = ψ Du + u ⊗ Dψ`
-on `Ω` for `ψ` that is `C^n` on `Ω` with `n ≠ 0`, for an additive Haar measure. -/
+/-- *The Leibniz rule for weak Fréchet derivatives with a $`C^1` factor*:
+$`D(\psi u) = \psi\, Du + u \otimes D\psi` on {lean}`Ω` for {lean}`ψ` that is $`C^n` on {lean}`Ω`
+with $`n \ne 0`, for an additive Haar measure. -/
 theorem HasWeakFDerivOn.contDiffOn_smul_of_ne_zero {n : WithTop ℕ∞} {U : E → E →L[ℝ] F}
     (h : HasWeakFDerivOn μ Ω u U) (hψ : ContDiffOn ℝ n ψ Ω) (hn : n ≠ 0) :
     HasWeakFDerivOn μ Ω (fun x => ψ x • u x)
@@ -411,10 +433,11 @@ theorem HasWeakFDerivOn.contDiffOn_smul_of_ne_zero {n : WithTop ℕ∞} {U : E �
   convert hv using 2 with x
   simp
 
-/-- **The Leibniz rule with a `C¹` operator-valued factor.** If `u'` is a weak derivative of `u`
-in the direction `v` on `Ω` and `Φ : E → (F →L[ℝ] G)` is `C^n` on `Ω` for some `n ≠ 0`, between
-finite-dimensional spaces, then `x ↦ Φ x (u x)` is weakly differentiable in the direction `v` on
-`Ω`, with derivative `Φ u' + (∂_v Φ) u`, for an additive Haar measure. -/
+/-- *The Leibniz rule with a $`C^1` operator-valued factor.* If {lean}`u'` is a weak derivative of
+{lean}`u` in the direction {lean}`v` on {lean}`Ω` and {lean}`Φ : E → (F →L[ℝ] G)` is $`C^n` on
+{lean}`Ω` for some $`n \ne 0`, between finite-dimensional spaces, then {lean}`fun x => Φ x (u x)` is
+weakly differentiable in the direction {lean}`v` on {lean}`Ω`, with derivative
+$`\Phi u' + (\partial_v \Phi)\, u`, for an additive Haar measure. -/
 theorem HasWeakLineDerivOn.contDiffOn_clm_apply_of_ne_zero [FiniteDimensional ℝ F]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     {n : WithTop ℕ∞} {Φ : E → F →L[ℝ] G} (h : HasWeakLineDerivOn μ Ω u u' v)
@@ -440,9 +463,9 @@ theorem HasWeakLineDerivOn.contDiffOn_clm_apply_of_ne_zero [FiniteDimensional �
   simp only [Finset.sum_add_distrib, fderiv_comp x (c _).differentiableAt hd,
     ContinuousLinearMap.fderiv, ContinuousLinearMap.comp_apply, Function.comp_apply, hexp]
 
-/-- **The Leibniz rule for weak Fréchet derivatives with a `C¹` operator-valued factor**:
-`D(Φ u) = Φ Du + (DΦ) u` on `Ω` for `Φ : E → (F →L[ℝ] G)` that is `C^n` on `Ω` with `n ≠ 0`,
-between finite-dimensional spaces, for an additive Haar measure. -/
+/-- *The Leibniz rule for weak Fréchet derivatives with a $`C^1` operator-valued factor*:
+$`D(\Phi u) = \Phi\, Du + (D\Phi)\, u` on {lean}`Ω` for {lean}`Φ : E → (F →L[ℝ] G)` that is $`C^n`
+on {lean}`Ω` with $`n \ne 0`, between finite-dimensional spaces, for an additive Haar measure. -/
 theorem HasWeakFDerivOn.contDiffOn_clm_apply_of_ne_zero [FiniteDimensional ℝ F]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
     {n : WithTop ℕ∞} {Φ : E → F →L[ℝ] G} {U : E → E →L[ℝ] F} (h : HasWeakFDerivOn μ Ω u U)
@@ -455,12 +478,14 @@ theorem HasWeakFDerivOn.contDiffOn_clm_apply_of_ne_zero [FiniteDimensional ℝ F
   convert hv using 2 with x
   simp
 
-/-- **A bounded Lipschitz factor keeps an `Lᵖ` weak derivative.** Let `1 ≤ p`. If `u ∈ Lᵖ(Ω)` has
-a weak derivative `u' ∈ Lᵖ(Ω)` in the direction `v` and `ψ` is `K`-Lipschitz on `Ω` with
-`‖ψ‖ ≤ M` there, then `ψ u` has a weak derivative `G` in the direction `v` that lies in `Lᵖ(Ω)`,
-namely `ψ u' + (∂_v ψ) u` from `TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`, with
+/-- *A bounded Lipschitz factor keeps an $`L^p` weak derivative.* Let $`1 \le p`. If
+$`u \in L^p(\Omega)` has a weak derivative $`u' \in L^p(\Omega)` in the direction {lean}`v` and
+{lean}`ψ` is {lean}`K`-Lipschitz on {lean}`Ω` with $`\|\psi\| \le M` there, then $`\psi u` has a
+weak derivative $`G` in the direction {lean}`v` that lies in $`L^p(\Omega)`, namely
+$`\psi u' + (\partial_v \psi)\, u` from {name}`TauCeti.HasWeakLineDerivOn.lipschitzOnWith_smul`,
+with
 
-`‖G‖_{Lᵖ(Ω)} ≤ M ‖u'‖_{Lᵖ(Ω)} + K ‖v‖ ‖u‖_{Lᵖ(Ω)}`. -/
+$`\|G\|_{L^p(\Omega)} \le M \|u'\|_{L^p(\Omega)} + K \|v\| \|u\|_{L^p(\Omega)}`. -/
 theorem HasWeakLineDerivOn.exists_norm_le_lipschitzOnWith_smul {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {M : ℝ} (h : HasWeakLineDerivOn μ Ω u u' v) (hψ : LipschitzOnWith K ψ Ω)
     (hψb : ∀ x ∈ (Ω : Set E), ‖ψ x‖ ≤ M) (hu : MemLp u p (μ.restrict Ω))
@@ -503,11 +528,13 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [OpensMeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {μ : Measure E} {p : ENNReal}
 
-/-- **`Lᵖ` bound for the Leibniz derivative.** Let `μ` be a measure on a finite-dimensional real
-normed space `E` and let `ψ : E → ℝ` satisfy `|ψ| ≤ A` and `‖Dψ‖ ≤ B` almost everywhere. Then the
-derivative `ψ Du + Dψ ⊗ u` of `ψ u` in `TauCeti.HasWeakFDerivOn.contDiffOn_smul` satisfies
-`‖D(ψ u)‖_{Lᵖ(μ)} ≤ A ‖Du‖_{Lᵖ(μ)} + B ‖u‖_{Lᵖ(μ)}` for `1 ≤ p`. The local bound on a measurable
-set `K` is the case `μ = volume.restrict K`. -/
+/-- *$`L^p` bound for the Leibniz derivative.* Let {lean}`μ` be a measure on a finite-dimensional
+real normed space {lean}`E` and let $`\psi : E \to \mathbb{R}` satisfy $`|\psi| \le A` and
+$`\|D\psi\| \le B` almost everywhere. Then the derivative $`\psi\, Du + D\psi \otimes u` of
+$`\psi u` in {name}`TauCeti.HasWeakFDerivOn.contDiffOn_smul` satisfies
+$`\|D(\psi u)\|_{L^p(\mu)} \le A \|Du\|_{L^p(\mu)} + B \|u\|_{L^p(\mu)}` for $`1 \le p`. The local
+bound on a measurable set $`K` is the case $`\mu = \operatorname{volume}|_K` (the restriction of
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` to $`K`). -/
 theorem eLpNorm_smul_add_fderiv_smulRight_le (hp : 1 ≤ p) {ψ : E → ℝ}
     (hψ : AEStronglyMeasurable ψ μ) {A B : NNReal} (hA : ∀ᵐ z ∂μ, ‖ψ z‖ ≤ A)
     (hB : ∀ᵐ z ∂μ, ‖fderiv ℝ ψ z‖ ≤ B) {u : E → F} {D : E → E →L[ℝ] F}
@@ -525,10 +552,11 @@ theorem eLpNorm_smul_add_fderiv_smulRight_le (hp : 1 ≤ p) {ψ : E → ℝ}
   · rw [ContinuousLinearMap.norm_smulRight_apply]
     exact mul_le_mul_of_nonneg_right hBz (norm_nonneg _)
 
-/-- **`Lᵖ` bound for the derivative of a product with a cutoff.** Let `v = ψ u` on an open set
-`U`, with `ψ` and `u` differentiable on `U`, `‖ψ‖ ≤ A` and `‖Dψ‖ ≤ B` on `U`, and `ψ = 0` on `U` off
-a measurable subset `K ⊆ U`. Then `‖Dv‖_{Lᵖ(U)} ≤ A ‖Du‖_{Lᵖ(K)} + B ‖u‖_{Lᵖ(U)}` for `1 ≤ p`:
-the derivative of `u` only enters where the cutoff can be nonzero. -/
+/-- *$`L^p` bound for the derivative of a product with a cutoff.* Let $`v = \psi u` on an open set
+{lean}`U`, with {lean}`ψ` and {lean}`u` differentiable on {lean}`U`, $`\|\psi\| \le A` and
+$`\|D\psi\| \le B` on {lean}`U`, and $`\psi = 0` on {lean}`U` off a measurable subset
+$`K \subseteq U`. Then $`\|Dv\|_{L^p(U)} \le A \|Du\|_{L^p(K)} + B \|u\|_{L^p(U)}` for $`1 \le p`:
+the derivative of {lean}`u` only enters where the cutoff can be nonzero. -/
 theorem eLpNorm_fderiv_le_of_eqOn_smul [CompleteSpace F] [SecondCountableTopology F]
     (hp : 1 ≤ p) {U K : Set E} (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U) {ψ : E → ℝ}
     {u v : E → F} (hψ : DifferentiableOn ℝ ψ U) (hu : DifferentiableOn ℝ u U)
@@ -564,8 +592,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurabl
 
 open scoped Gradient
 
-/-- **The Leibniz rule in gradient form, local form**: `∇(ψ a) = ψ ∇a + a ∇ψ` on `Ω` for `ψ`
-smooth on `Ω`. -/
+/-- *The Leibniz rule in gradient form, local form*:
+$`\nabla(\psi a) = \psi \nabla a + a \nabla\psi` on {lean}`Ω` for {lean}`ψ` smooth on {lean}`Ω`. -/
 theorem HasWeakFDerivOn.contDiffOn_smul_gradient
     (h : HasWeakFDerivOn μ Ω a fun x => innerSL ℝ (g x)) (hψ : ContDiffOn ℝ ∞ ψ Ω) :
     HasWeakFDerivOn μ Ω (fun x => ψ x • a x)
@@ -575,11 +603,11 @@ theorem HasWeakFDerivOn.contDiffOn_smul_gradient
   ext w
   simp [inner_gradient_left (𝕜 := ℝ) (f := ψ) (x := x), mul_comm]
 
-/-- **The Leibniz rule in gradient form**: `∇(ψ a) = ψ ∇a + a ∇ψ`.
+/-- *The Leibniz rule in gradient form*: $`\nabla(\psi a) = \psi \nabla a + a \nabla\psi`.
 
-This is the shape `TauCeti.W1p` stores a weak derivative in — a scalar function together with the
-Riesz representative of its weak Fréchet derivative — so it is the form a multiplication operator
-on the Sobolev space consumes. -/
+This is the shape {name (scope := "TauCeti.Analysis.Sobolev.W1p.Basic")}`TauCeti.W1p` stores a weak
+derivative in — a scalar function together with the Riesz representative of its weak Fréchet
+derivative — so it is the form a multiplication operator on the Sobolev space consumes. -/
 theorem HasWeakFDerivOn.contDiff_smul_gradient
     (h : HasWeakFDerivOn μ Ω a fun x => innerSL ℝ (g x)) (hψ : ContDiff ℝ ∞ ψ) :
     HasWeakFDerivOn μ Ω (fun x => ψ x • a x)

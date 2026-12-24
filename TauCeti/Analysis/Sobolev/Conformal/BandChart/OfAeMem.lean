@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A conformal band chart of another domain of full measure
 
-A conformal band chart `Φ` of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`) asks of its
-domain only that it has full measure. So the chart, conformal scale, band coordinates and center of
-`Φ` form a conformal band chart of every other domain `U'` of full measure
-(`TauCeti.ConformalBandChart.ofAeMem`). This moves the band chart of an end of one punctured
-domain to a domain with more punctures, such as the end charts of the pair of pants read on a
-sphere with moving input ends. The jet coefficient of the transfer does not see the domain
-(`TauCeti.ConformalBandChart.transferCoeff_ofAeMem`).
+A conformal band chart $`\Phi` of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`) asks of its domain only that it has full measure. So the chart,
+conformal scale, band coordinates and center of $`\Phi` form a conformal band chart of every other
+domain $`U'` of full measure ({forward}`TauCeti.ConformalBandChart.ofAeMem`). This moves the band
+chart of an end of one punctured domain to a domain with more punctures, such as the end charts of
+the pair of pants read on a sphere with moving input ends. The jet coefficient of the transfer does
+not see the domain ({forward}`TauCeti.ConformalBandChart.transferCoeff_ofAeMem`).
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.ofAeMem`: a conformal band chart read as a band chart of another
-  domain of full measure.
+* {forward}`TauCeti.ConformalBandChart.ofAeMem`: a conformal band chart read as a band chart of
+  another domain of full measure.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace ConformalBandChart
 
 variable {U U' : Set (ℝ × ℝ)} (Φ : ConformalBandChart U)
 
-/-- **A conformal band chart of another domain of full measure.** The chart, conformal scale, band
-coordinates and center of a conformal band chart of `U` form a conformal band chart of every
-domain `U'` that contains almost every point of the plane. -/
+/-- *A conformal band chart of another domain of full measure.* The chart, conformal scale, band
+coordinates and center of a conformal band chart of {lean}`U` form a conformal band chart of every
+domain {lean}`U'` that contains almost every point of the plane. -/
 def ofAeMem (h : ∀ᵐ z, z ∈ U') : ConformalBandChart U' :=
   { Φ with ae_mem := h }
 

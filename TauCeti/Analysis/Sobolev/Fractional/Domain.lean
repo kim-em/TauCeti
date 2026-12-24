@@ -12,56 +12,63 @@ public import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.Analysis.SpecialFunctions.Pow.Lipschitz
 import TauCeti.MeasureTheory.Group.LIntegral
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev–Slobodeckij spaces on open sets
 
-For an open set `Ω` of a finite-dimensional real inner product space `F` of dimension `d`, an
-order `s > 0` and an exponent `1 ≤ p < ∞`, the space `W^{s,p}(Ω)` of order `0 < s < 1` consists of
-the classes `u ∈ Lᵖ(Ω)` of finite Gagliardo–Slobodeckij energy
+For an open set $`\Omega` of a finite-dimensional real inner product space $`F` of dimension $`d`,
+an order $`s > 0` and an exponent $`1 \le p < \infty`, the space $`W^{s,p}(\Omega)` of order
+$`0 < s < 1` consists of the classes $`u \in L^p(\Omega)` of finite Gagliardo–Slobodeckij energy
 
-`[u]_{s,p,Ω}ᵖ = ∫_{Ω × Ω} |u x - u y|ᵖ / ‖x - y‖ ^ (d + s p) d(x, y)`
+$`[u]_{s,p,\Omega}^p = \int_{\Omega \times \Omega} \frac{|u(x) - u(y)|^p}{\|x - y\|^{d + s p}} \, d(x, y)`
 
-(`TauCeti.fractionalSobolevSet`), and for `s = m + 1 + τ`, `0 < τ < 1`, of the `u ∈ W^{m+1,p}(Ω)`
-whose derivatives of order `m + 1` have finite energy of order `τ`
-(`TauCeti.higherFractionalSobolevSet`). The energy is `TauCeti.slobodeckijEnergy` for Lebesgue
-measure restricted to `Ω`.
+({forward}`TauCeti.fractionalSobolevSet`), and for $`s = m + 1 + \tau`, $`0 < \tau < 1`, of the
+$`u \in W^{m+1,p}(\Omega)` whose derivatives of order $`m + 1` have finite energy of order $`\tau`
+({forward}`TauCeti.higherFractionalSobolevSet`). The energy is {name}`TauCeti.slobodeckijEnergy` for
+Lebesgue measure restricted to $`\Omega`.
 
-For `0 < s < 1`, `W^{s,p}(Ω)` is the image in `Lᵖ(Ω)` of the Banach space
-`TauCeti.FractionalSobolev ℝ ℝ (volume.restrict Ω) s p`, normed by `‖u‖ₚ + [u]_{s,p,Ω}`
-(`TauCeti.fractionalSobolevSet_eq_range_toLp`); likewise for the higher orders through the highest
-derivative (`TauCeti.mem_higherFractionalSobolevSet_iff_mem_range_toLp`).
+For $`0 < s < 1`, $`W^{s,p}(\Omega)` is the image in $`L^p(\Omega)` of the Banach space
+$`\operatorname{FractionalSobolev}(\mathbb{R}, \mathbb{R}, \operatorname{volume}|_{\Omega}, s, p)`,
+normed by $`\|u\|_p + [u]_{s,p,\Omega}` ({forward}`TauCeti.fractionalSobolevSet_eq_range_toLp`);
+likewise for the higher orders through the highest derivative
+({forward}`TauCeti.mem_higherFractionalSobolevSet_iff_mem_range_toLp`).
 
-Restriction to an open `U ⊆ Ω` maps `W^{s,p}(Ω)` into `W^{s,p}(U)` and decreases both the `Lᵖ`
-norm (`MeasureTheory.Lp.norm_restrictOfSubsetL_le`) and the energy
-(`TauCeti.slobodeckijEnergy_restrictOfSubsetL_le`), because the energy is monotone in the measure
-(`TauCeti.slobodeckijEnergy_mono_measure`).
+Restriction to an open $`U \subseteq \Omega` maps $`W^{s,p}(\Omega)` into $`W^{s,p}(U)` and
+decreases both the $`L^p` norm ({name}`MeasureTheory.Lp.norm_restrictOfSubsetL_le`) and the energy
+({forward}`TauCeti.slobodeckijEnergy_restrictOfSubsetL_le`), because the energy is monotone in the
+measure ({name}`TauCeti.slobodeckijEnergy_mono_measure`).
 
-For `0 < s < 1`, multiplication by a function `χ` bounded by `M` and `K`-Lipschitz is bounded:
-`[χ f]ᵖ ≤ C ([f]ᵖ + ‖f‖ₚᵖ)` with `C` independent of `Ω`, `χ` and `f`
-(`TauCeti.exists_slobodeckijEnergy_smul_le`). The proof splits
-`χ x f x - χ y f y = (χ x - χ y) f x + χ y (f x - f y)` and uses
-`|χ x - χ y| ≤ min (K ‖x - y‖) (2 M)` and the finiteness of
-`∫ min (K ‖h‖, 2 M)ᵖ ‖h‖ ^ (-d - s p) dh`.
+For $`0 < s < 1`, multiplication by a function $`\chi` bounded by $`M` and $`K`-Lipschitz is
+bounded: $`[\chi f]^p \le C ([f]^p + \|f\|_p^p)` with $`C` independent of $`\Omega`, $`\chi` and
+$`f` ({forward}`TauCeti.exists_slobodeckijEnergy_smul_le`). The proof splits
+$`\chi(x) f(x) - \chi(y) f(y) = (\chi(x) - \chi(y)) f(x) + \chi(y) (f(x) - f(y))` and uses
+$`|\chi x - \chi y| \le \min (K \|x - y\|) (2 M)` and the finiteness of
+$`\int \min(K \|h\|, 2 M)^p \|h\|^{-d - s p} \, dh`.
 
 ## Main definitions
 
-* `TauCeti.fractionalSobolevSet Ω s p`: the classes in `Lᵖ(Ω)` of finite energy of order `s`.
-* `TauCeti.higherFractionalSobolevSet Ω m τ p`: the `u ∈ W^{m+1,p}(Ω)` whose derivatives of
-  order `m + 1` have finite energy of order `τ`.
+* {forward}`TauCeti.fractionalSobolevSet` (of $`\Omega`, $`s`, $`p`): the classes in
+  $`L^p(\Omega)` of finite energy of order $`s`.
+* {forward}`TauCeti.higherFractionalSobolevSet` (of $`\Omega`, $`m`, $`\tau`, $`p`): the
+  $`u \in W^{m+1,p}(\Omega)` whose derivatives of order $`m + 1` have finite energy of order
+  $`\tau`.
 
 ## Main statements
 
-* `TauCeti.fractionalSobolevSet_eq_range_toLp`: `W^{s,p}(Ω)` is the image of the Banach space
-  `FractionalSobolev ℝ ℝ (volume.restrict Ω) s p`.
-* `TauCeti.restrictOfSubsetL_mem_fractionalSobolevSet`: restriction to an open subset.
-* `TauCeti.exists_slobodeckijEnergy_smul_le` and `TauCeti.mem_fractionalSobolevSet_of_ae_eq_mul`:
-  bounded Lipschitz multipliers.
+* {forward}`TauCeti.fractionalSobolevSet_eq_range_toLp`: $`W^{s,p}(\Omega)` is the image of the
+  Banach space
+  $`\operatorname{FractionalSobolev}(\mathbb{R}, \mathbb{R}, \operatorname{volume}|_{\Omega}, s, p)`.
+* {forward}`TauCeti.restrictOfSubsetL_mem_fractionalSobolevSet`: restriction to an open subset.
+* {forward}`TauCeti.exists_slobodeckijEnergy_smul_le` and
+  {forward}`TauCeti.mem_fractionalSobolevSet_of_ae_eq_mul`: bounded Lipschitz multipliers.
 
 ## References
 
 * E. Di Nezza, G. Palatucci and E. Valdinoci, *Hitchhiker's guide to the fractional Sobolev
-  spaces*, Bull. Sci. Math. **136** (2012), 521–573, §2 and Lemma 5.3 (the Lipschitz multiplier).
+  spaces*, Bull. Sci. Math. *136* (2012), 521–573, §2 and Lemma 5.3 (the Lipschitz multiplier).
 -/
 
 public section
@@ -78,26 +85,26 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
 
 /-! ### The spaces -/
 
-/-- **`W^{s,p}(Ω)` for `0 < s < 1`**: the classes in `Lᵖ(Ω)` of finite Gagliardo–Slobodeckij
-energy of order `s` on `Ω`. -/
+/-- *$`W^{s,p}(\Omega)` for $`0 < s < 1`*: the classes in $`L^p(\Omega)` of finite
+Gagliardo–Slobodeckij energy of order {lean}`s` on {lean}`Ω`. -/
 def fractionalSobolevSet (Ω : Opens F) (s : ℝ) (p : ℝ≥0∞) :
     Set (Lp ℝ p (volume.restrict (Ω : Set F))) :=
   {u | slobodeckijEnergy (volume.restrict (Ω : Set F)) s p ⇑u ≠ ⊤}
 
-/-- Unfolding `TauCeti.fractionalSobolevSet`. -/
+/-- Unfolding {name}`TauCeti.fractionalSobolevSet`. -/
 @[simp]
 theorem mem_fractionalSobolevSet_iff {Ω : Opens F} {s : ℝ} {p : ℝ≥0∞}
     {u : Lp ℝ p (volume.restrict (Ω : Set F))} :
     u ∈ fractionalSobolevSet Ω s p ↔ slobodeckijEnergy (volume.restrict (Ω : Set F)) s p ⇑u ≠ ⊤ :=
   Iff.rfl
 
-/-- **`W^{m+1+τ,p}(Ω)`**: the `u ∈ W^{m+1,p}(Ω)` whose derivatives of order `m + 1` have finite
-Gagliardo–Slobodeckij energy of order `τ` on `Ω`. -/
+/-- *$`W^{m+1+\tau,p}(\Omega)`*: the $`u \in W^{m+1,p}(\Omega)` whose derivatives of order $`m + 1`
+have finite Gagliardo–Slobodeckij energy of order {lean}`τ` on {lean}`Ω`. -/
 def higherFractionalSobolevSet (Ω : Opens F) (m : ℕ) (τ : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     Set (Wkp volume Ω p (m + 1)) :=
   {u | slobodeckijEnergy (volume.restrict (Ω : Set F)) τ p ⇑(Wkp.iteratedGradient m u) ≠ ⊤}
 
-/-- Unfolding `TauCeti.higherFractionalSobolevSet`. -/
+/-- Unfolding {name}`TauCeti.higherFractionalSobolevSet`. -/
 @[simp]
 theorem mem_higherFractionalSobolevSet_iff {Ω : Opens F} {m : ℕ} {τ : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {u : Wkp volume Ω p (m + 1)} :
@@ -107,9 +114,10 @@ theorem mem_higherFractionalSobolevSet_iff {Ω : Opens F} {m : ℕ} {τ : ℝ} {
       slobodeckijEnergy (volume.restrict (Ω : Set F)) τ p ⇑(Wkp.iteratedGradient m u) ≠ ⊤ :=
   Iff.rfl
 
-/-- **`W^{s,p}(Ω)` as the image of `FractionalSobolev`**. The set is the range of the injective
-inclusion into `Lᵖ(Ω)`. Its source `FractionalSobolev ℝ ℝ (volume.restrict Ω) s p` is complete
-for the norm `‖u‖ₚ + [u]_{s,p,Ω}`. -/
+/-- *$`W^{s,p}(\Omega)` as the image of {name}`FractionalSobolev`*. The set is the range of the
+injective inclusion into $`L^p(\Omega)`. Its source
+$`\operatorname{FractionalSobolev}(\mathbb{R}, \mathbb{R}, \operatorname{volume}|_{\Omega}, s, p)`
+is complete for the norm $`\|u\|_p + [u]_{s,p,\Omega}`. -/
 theorem fractionalSobolevSet_eq_range_toLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (Ω : Opens F)
     (s : ℝ) : fractionalSobolevSet Ω s p = LinearMap.range
       (FractionalSobolev.toLp ℝ ℝ (volume.restrict (Ω : Set F)) s p).toLinearMap := by
@@ -117,9 +125,9 @@ theorem fractionalSobolevSet_eq_range_toLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp
   rw [SetLike.mem_coe, FractionalSobolev.mem_range_toLp_iff hp, lt_top_iff_ne_top]
   rfl
 
-/-- The higher-order space `W^{m+1+τ,p}(Ω)` consists of the `u ∈ W^{m+1,p}(Ω)` whose highest
-derivative lies in the image of the Banach space `FractionalSobolev` of order `τ` of
-`IteratedGradient`-valued functions on `Ω`. -/
+/-- The higher-order space $`W^{m+1+\tau,p}(\Omega)` consists of the $`u \in W^{m+1,p}(\Omega)`
+whose highest derivative lies in the image of the Banach space {name}`FractionalSobolev` of order
+{lean}`τ` of {name}`IteratedGradient`-valued functions on {lean}`Ω`. -/
 theorem mem_higherFractionalSobolevSet_iff_mem_range_toLp {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {Ω : Opens F} {m : ℕ} {τ : ℝ} {u : Wkp volume Ω p (m + 1)} :
     u ∈ higherFractionalSobolevSet Ω m τ p ↔
@@ -130,7 +138,7 @@ theorem mem_higherFractionalSobolevSet_iff_mem_range_toLp {p : ℝ≥0∞} [Fact
 
 /-! ### Restriction -/
 
-/-- Restricting a class on `Ω` to `U ⊆ Ω` does not increase its energy. -/
+/-- Restricting a class on {lean}`Ω` to $`U \subseteq \Omega` does not increase its energy. -/
 theorem slobodeckijEnergy_restrictOfSubsetL_le {E X : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [NormedAddCommGroup X] [NormedSpace ℝ X]
     {μ : Measure E} {p : ℝ≥0∞} [Fact (1 ≤ p)] {U Ω : Set E} [SFinite (μ.restrict Ω)]
@@ -140,9 +148,10 @@ theorem slobodeckijEnergy_restrictOfSubsetL_le {E X : Type*} [NormedAddCommGroup
   rw [slobodeckijEnergy_congr_ae (Lp.coeFn_restrictOfSubsetL hUΩ u)]
   exact slobodeckijEnergy_mono_measure (Measure.restrict_mono hUΩ le_rfl) _ _ _
 
-/-- **Restriction**: for open `U ⊆ Ω`, restriction maps `W^{s,p}(Ω)` into `W^{s,p}(U)`. It does not
-increase the `Lᵖ` norm (`MeasureTheory.Lp.norm_restrictOfSubsetL_le`) or the energy
-(`TauCeti.slobodeckijEnergy_restrictOfSubsetL_le`). -/
+/-- *Restriction*: for open $`U \subseteq \Omega`, restriction maps $`W^{s,p}(\Omega)` into
+$`W^{s,p}(U)`. It does not increase the $`L^p` norm
+({name}`MeasureTheory.Lp.norm_restrictOfSubsetL_le`) or the energy
+({name}`TauCeti.slobodeckijEnergy_restrictOfSubsetL_le`). -/
 theorem restrictOfSubsetL_mem_fractionalSobolevSet {p : ℝ≥0∞} [Fact (1 ≤ p)] {U Ω : Opens F}
     (hUΩ : U ≤ Ω) {s : ℝ} {u : Lp ℝ p (volume.restrict (Ω : Set F))}
     (hu : u ∈ fractionalSobolevSet Ω s p) :
@@ -152,11 +161,13 @@ theorem restrictOfSubsetL_mem_fractionalSobolevSet {p : ℝ≥0∞} [Fact (1 ≤
 
 /-! ### Lipschitz multipliers -/
 
-/-- **Lipschitz multipliers**: for `0 < s < 1` there is a constant `C`, depending only on the
-ambient space `E`, the Haar measure `μ`, the scalars `𝕜`, the target space `X`, `s`, `p`, `K` and
-`M`, such that on every set `Ω`, for every `K`-Lipschitz `χ : E → 𝕜` bounded by `M` and every a.e.
-strongly measurable `f : E → X`, `[χ • f]_{s,p,Ω}ᵖ ≤ C ([f]_{s,p,Ω}ᵖ + ‖f‖_{Lᵖ(Ω)}ᵖ)`. The powers
-have exponent `p.toReal`, which is `0` for `p = ∞`. -/
+/-- *Lipschitz multipliers*: for $`0 < s < 1` there is a constant $`C`, depending only on the
+ambient space {lean}`E`, the Haar measure {lean}`μ`, the scalars {lean}`𝕜`, the target space
+{lean}`X`, {lean}`s`, {lean}`p`, {lean}`K` and {lean}`M`, such that on every set $`\Omega`, for
+every {lean}`K`-Lipschitz $`\chi : E \to \mathbb{k}` bounded by {lean}`M` and every a.e. strongly
+measurable $`f : E \to X`,
+$`[\chi \bullet f]_{s,p,\Omega}^p \le C ([f]_{s,p,\Omega}^p + \|f\|_{L^p(\Omega)}^p)`. The powers
+have exponent {lean}`p.toReal`, which is $`0` for $`p = \infty`. -/
 theorem exists_slobodeckijEnergy_smul_le {E 𝕜 X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [SeminormedRing 𝕜]
     [NormedAddCommGroup X] [Module 𝕜 X] [IsBoundedSMul 𝕜 X] (μ : Measure E) [μ.IsAddHaarMeasure]
@@ -210,8 +221,9 @@ theorem exists_slobodeckijEnergy_smul_le {E 𝕜 X : Type*} [NormedAddCommGroup 
             add_le_add le_add_self le_self_add
         _ = _ := by ring
 
-/-- **Lipschitz multipliers on `W^{s,p}(Ω)`**: for `0 < s < 1`, if `χ` is Lipschitz and bounded,
-then every class `v` that is a.e. equal to `χ u` with `u ∈ W^{s,p}(Ω)` lies in `W^{s,p}(Ω)`. -/
+/-- *Lipschitz multipliers on $`W^{s,p}(\Omega)`*: for $`0 < s < 1`, if {lean}`χ` is Lipschitz and
+bounded, then every class {lean}`v` that is a.e. equal to $`\chi u` with $`u \in W^{s,p}(\Omega)`
+lies in $`W^{s,p}(\Omega)`. -/
 theorem mem_fractionalSobolevSet_of_ae_eq_mul {s : ℝ} {p : ℝ≥0∞} (hs0 : 0 < s) (hs1 : s < 1)
     {Ω : Opens F} {K M : ℝ≥0} {χ : F → ℝ} (hχ : LipschitzWith K χ)
     (hM : ∀ x, ‖χ x‖ₑ ≤ M) {u v : Lp ℝ p (volume.restrict (Ω : Set F))}

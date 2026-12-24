@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm property of first-order operators on the cylinder along families
 
-Let `D ξ = M (ξ, ∂s ξ, ∂t ξ)` be a first-order operator on the cylinder `ℝ × S¹` with an essentially
-bounded coefficient field `M`, realized as `TauCeti.jetOperator 2 stripMeasure M` on the Sobolev
-space `W^{1,2}(ℝ × S¹, V)` with values in `L²(ℝ × S¹, W)`. Peetre's argument turns the
-semi-Fredholm estimate (`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`) into finite-dimensional
-kernel and closed range, but not into a finite-dimensional cokernel. This file shows that the
-cokernel is controlled along families. The operator depends continuously on `M` in `L^∞`
-(`TauCeti.continuousOn_jetOperator`), so for a family of coefficient fields `M x`,
-continuous in `L^∞` on a preconnected set `s`, each satisfying a semi-Fredholm estimate,
-Fredholmness and the index are constant on `s`
-(`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_hasSemiFredholmEstimate`). This is the
+Let $`D \xi = M(\xi, \partial_s \xi, \partial_t \xi)` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field $`M`, realized as
+{name}`TauCeti.jetOperator` applied to $`2`, {name}`TauCeti.StripSobolev.stripMeasure` and $`M` on
+the Sobolev space $`W^{1,2}(\mathbb{R} \times S^1, V)` with values in
+$`L^2(\mathbb{R} \times S^1, W)`. Peetre's argument turns the semi-Fredholm estimate
+({name}`TauCeti.CylinderSobolev.HasSemiFredholmEstimate`) into finite-dimensional kernel and closed
+range, but not into a finite-dimensional cokernel. This file shows that the cokernel is controlled
+along families. The operator depends continuously on $`M` in $`L^{\infty}`
+({name}`TauCeti.continuousOn_jetOperator`), so for a family of coefficient fields $`M(x)`,
+continuous in $`L^{\infty}` on a preconnected set $`s`, each satisfying a semi-Fredholm estimate,
+Fredholmness and the index are constant on $`s`
+({forward}`TauCeti.CylinderSobolev.isFredholm_and_index_eq_of_hasSemiFredholmEstimate`). This is the
 abstract stability of operators with closed range and finite-dimensional kernel,
-`ContinuousOn.isFredholm_of_isPreconnected`, which needs the target `L²(ℝ × S¹, W)` to be a Hilbert
-space, so `W` is an inner product space. It holds for the realization of `D` on any complete
-subspace of `L²` jets (`TauCeti.StripSobolev.isFredholm_and_index_eq_of_isPreconnected`), which
-also serves the strip with boundary conditions.
+{name}`ContinuousOn.isFredholm_of_isPreconnected`, which needs the target
+$`L^2(\mathbb{R} \times S^1, W)` to be a Hilbert space, so $`W` is an inner product space. It holds
+for the realization of $`D` on any complete subspace of $`L^2` jets
+({name}`TauCeti.StripSobolev.isFredholm_and_index_eq_of_isPreconnected`), which also serves the
+strip with boundary conditions.
 
 Semi-Fredholm estimates hold for the linearized Floer operators along cylinders asymptotic to
-nondegenerate orbits (`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`). By this file, the
-Fredholm property and the index of such an operator follow from those of any operator joined to
-it by a path of coefficient fields, continuous in `L^∞`, along which semi-Fredholm estimates hold,
-without proving the regularity of weak cokernel elements.
+nondegenerate orbits ({module -checked}`TauCeti.Geometry.Symplectic.Floer.SemiFredholm`). By this
+file, the Fredholm property and the index of such an operator follow from those of any operator
+joined to it by a path of coefficient fields, continuous in $`L^{\infty}`, along which semi-Fredholm
+estimates hold, without proving the regularity of weak cokernel elements.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators `∂s + J ∂t + S` on the
-  cylinder.
-* T. Kato, *Perturbation Theory for Linear Operators*, second edition, Chapter IV, §5.1.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators
+  $`\partial s + J \partial t + S` on the cylinder.
+* T. Kato, _Perturbation Theory for Linear Operators_, second edition, Chapter IV, §5.1.
 -/
 
 public section
@@ -52,11 +58,13 @@ open StripSobolev (stripMeasure isFredholm_and_index_eq_of_isPreconnected)
 variable {V W X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W] [TopologicalSpace X]
 
-/-- **Fredholmness and the index along families of cylinder operators.** Let `M x` be
-essentially bounded coefficient fields, depending continuously on `x` in `L^∞` on a preconnected
-set `s`, whose first-order operators `D_x ξ = M x (ξ, ∂s ξ, ∂t ξ)` each satisfy a semi-Fredholm
-estimate. If the realization `D_{x₀} : W^{1,2}(ℝ × S¹, V) → L²(ℝ × S¹, W)` is Fredholm for one
-`x₀ ∈ s`, then every `D_x` with `x ∈ s` is Fredholm, with the same index. -/
+/-- *Fredholmness and the index along families of cylinder operators.* Let {lean}`M x` be
+essentially bounded coefficient fields, depending continuously on {lean}`x` in $`L^{\infty}` on a
+preconnected set {lean}`s`, whose first-order operators
+$`D_x \xi = M(x)(\xi, \partial_s \xi, \partial_t \xi)` each satisfy a semi-Fredholm estimate. If the
+realization $`D_{x_0} : W^{1,2}(\mathbb{R} \times S^1, V) \to L^2(\mathbb{R} \times S^1, W)` is
+Fredholm for one $`x_0 \in s`, then every $`D_x` with $`x \in s` is Fredholm, with the same index.
+-/
 theorem isFredholm_and_index_eq_of_hasSemiFredholmEstimate [FiniteDimensional ℝ V] {s : Set X}
     (hs : IsPreconnected s) {M : X → ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : ∀ x ∈ s, MemLp (M x) ∞ stripMeasure)

@@ -12,20 +12,25 @@ import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.Reflection
 import TauCeti.Analysis.Sobolev.Local.Morrey.HalfDisc
 import TauCeti.Analysis.Sobolev.Local.SmoothCoefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-exponent products of local Sobolev maps on half-discs at every order
 
-Let `p > 2`, `1 < q ≤ p` and let `B : F × G → H` be continuous bilinear with `F` and `G`
-finite-dimensional. For every `i ≥ 1`, if `f ∈ W^{i,p}_loc` and `g ∈ W^{i,q}_loc` on the
-relatively open set `Ω ∩ {0 ≤ im}` of the closed upper half-plane, then
-`B(f, g) ∈ W^{i,q}_loc(Ω ∩ {0 ≤ im})`. At `q = p` this is the algebra property of
-`W^{i,p}_loc` on half-discs under continuous bilinear maps. This carries
-`TauCeti.MemWkpLoc.bilin_succ` from open planar domains to half-discs.
+Let $`p > 2`, $`1 < q \le p` and let $`B : F \times G \to H` be continuous bilinear with $`F` and
+$`G` finite-dimensional. For every $`i \ge 1`, if $`f \in W^{i,p}_{\mathrm{loc}}` and
+$`g \in W^{i,q}_{\mathrm{loc}}` on the relatively open set
+$`\Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane, then
+$`B(f, g) \in W^{i,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`. At $`q = p` this is
+the algebra property of $`W^{i,p}_{\mathrm{loc}}` on half-discs under continuous bilinear maps. This
+carries {name}`TauCeti.MemWkpLoc.bilin_succ` from open planar domains to half-discs.
 
-Exponents `q > p` are also allowed for fields of linear maps when the coefficient has one more
-derivative: if `f ∈ W^{ℓ-1,p}_loc` with `p > 2`, `g ∈ W^{r+1,q}_loc` with `1 < q`, `r + 2 ≤ ℓ`,
-and `(r + 2) - 2/q ≤ ℓ - 2/p`, then `z ↦ f z (g z) ∈ W^{r+1,q}_loc(Ω ∩ {0 ≤ im})`.
+Exponents $`q > p` are also allowed for fields of linear maps when the coefficient has one more
+derivative: if $`f \in W^{\ell-1,p}_{\mathrm{loc}}` with $`p > 2`, $`g \in W^{r+1,q}_{\mathrm{loc}}`
+with $`1 < q`, $`r + 2 \le \mathcal{l}`, and $`(r + 2) - 2/q \le \mathcal{l} - 2/p`, then
+$`z \mapsto f(z)(g(z)) \in W^{r+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`.
 
 Near a boundary point of a pseudoholomorphic curve with boundary, the curve is modelled on a
 half-disc, and the boundary bootstrap multiplies the map and its derivatives by coefficient
@@ -33,17 +38,20 @@ fields in the same local Sobolev classes, up to the real axis.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.bilin_succ_halfPlane`: mixed-exponent products at every positive order.
-* `TauCeti.MemWkpLoc.clm_apply_succ_halfPlane`: the field form `z ↦ A z (u z)`.
-* `TauCeti.MemWkpLoc.compL_succ_halfPlane`: the composition form `z ↦ A z ∘L C z`.
-* `TauCeti.MemWkpLoc.bilin_of_memWkpLoc_succ_halfPlane`: products of a `W^{k,p}_loc` map with a
-  `W^{k+1,q}_loc` map are in `W^{k,q}_loc`, for every `k ≥ 0`.
-* `TauCeti.MemWkpLoc.clm_apply_succ_halfPlane_of_admissible`: the field form in the admissible
-  exponent range `(r + 2) - 2/q ≤ ℓ - 2/p`, including `q > p`.
+* {forward}`TauCeti.MemWkpLoc.bilin_succ_halfPlane`: mixed-exponent products at every positive
+  order.
+* {forward}`TauCeti.MemWkpLoc.clm_apply_succ_halfPlane`: the field form $`z \mapsto A(z)(u(z))`.
+* {forward}`TauCeti.MemWkpLoc.compL_succ_halfPlane`: the composition form
+  $`z \mapsto A(z) \circ C(z)`.
+* {forward}`TauCeti.MemWkpLoc.bilin_of_memWkpLoc_succ_halfPlane`: products of a
+  $`W^{k,p}_{\mathrm{loc}}` map with a $`W^{k+1,q}_{\mathrm{loc}}` map are in
+  $`W^{k,q}_{\mathrm{loc}}`, for every $`k \ge 0`.
+* {forward}`TauCeti.MemWkpLoc.clm_apply_succ_halfPlane_of_admissible`: the field form in the
+  admissible exponent range $`(r + 2) - 2/q \le \mathcal{l} - 2/p`, including $`q > p`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.1.19.
 -/
 
@@ -59,10 +67,11 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   {Ω : Opens ℂ} {p q : ℝ≥0}
 
-/-- **Mixed-exponent products on half-discs at every positive order.** For `p > 2` and
-`1 < q ≤ p`, the product of a `W^{k+1,p}_loc` map with a `W^{k+1,q}_loc` map on `Ω ∩ {0 ≤ im}`,
-both with finite-dimensional values, is in `W^{k+1,q}_loc` there. At `q = p` this is the
-algebra property of `W^{k+1,p}_loc` on half-discs under continuous bilinear maps. -/
+/-- *Mixed-exponent products on half-discs at every positive order.* For $`p > 2` and
+$`1 < q \le p`, the product of a $`W^{k+1,p}_{\mathrm{loc}}` map with a $`W^{k+1,q}_{\mathrm{loc}}`
+map on $`\Omega \cap \{0 \le \operatorname{im}\}`, both with finite-dimensional values, is in
+$`W^{k+1,q}_{\mathrm{loc}}` there. At $`q = p` this is the algebra property of
+$`W^{k+1,p}_{\mathrm{loc}}` on half-discs under continuous bilinear maps. -/
 theorem MemWkpLoc.bilin_succ_halfPlane [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H) (hp : 2 < p)
     (hq : 1 < q) (hqp : q ≤ p) {k : ℕ} {f : ℂ → F} {g : ℂ → G}
     (hf : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) f)
@@ -82,9 +91,12 @@ theorem MemWkpLoc.bilin_succ_halfPlane [CompleteSpace H] (B : F →L[ℝ] G →L
         (hg.mono (inter_subset_inter_left _ hΩ))))
     (fun z hz => by simp [planarReflection_of_nonneg _ _ hz.2]) inter_subset_left
 
-/-- **Coefficient fields acting on local Sobolev maps on half-discs.** For `p > 2` and
-`1 < q ≤ p`, a coefficient field `A ∈ W^{k+1,p}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] G)` applied to a map
-`u ∈ W^{k+1,q}_loc(Ω ∩ {0 ≤ im}; F)` gives `z ↦ A z (u z) ∈ W^{k+1,q}_loc(Ω ∩ {0 ≤ im}; G)`. -/
+/-- *Coefficient fields acting on local Sobolev maps on half-discs.* For $`p > 2` and
+$`1 < q \le p`, a coefficient field
+$`A \in W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with values in continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G` applied to a map
+$`u \in W^{k+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}; F)` gives
+$`z \mapsto A(z)(u(z)) \in W^{k+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}; G)`. -/
 theorem MemWkpLoc.clm_apply_succ_halfPlane (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p) {k : ℕ}
     {A : ℂ → F →L[ℝ] G} {u : ℂ → F}
     (hA : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) A)
@@ -92,10 +104,13 @@ theorem MemWkpLoc.clm_apply_succ_halfPlane (hp : 2 < p) (hq : 1 < q) (hqp : q �
     MemWkpLoc q ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) (fun z => A z (u z)) :=
   hA.bilin_succ_halfPlane (ContinuousLinearMap.id ℝ (F →L[ℝ] G)) hp hq hqp hu
 
-/-- **Composition of local Sobolev fields of linear maps on half-discs.** For `p > 2` and
-`1 < q ≤ p`, if `A ∈ W^{k+1,p}_loc(Ω ∩ {0 ≤ im}; G →L[ℝ] H)` and
-`C ∈ W^{k+1,q}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] G)`, then
-`z ↦ A z ∘L C z ∈ W^{k+1,q}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] H)`. -/
+/-- *Composition of local Sobolev fields of linear maps on half-discs.* For $`p > 2` and
+$`1 < q \le p`, if $`A \in W^{k+1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with
+values in continuous $`\mathbb{R}`-linear maps from $`G` to $`H` and
+$`C \in W^{k+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with values in continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G`, then
+$`z \mapsto A(z) \circ C(z) \in W^{k+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})`
+with values in continuous $`\mathbb{R}`-linear maps from $`F` to $`H`. -/
 theorem MemWkpLoc.compL_succ_halfPlane [FiniteDimensional ℝ H] (hp : 2 < p) (hq : 1 < q)
     (hqp : q ≤ p) {k : ℕ} {A : ℂ → G →L[ℝ] H} {C : ℂ → F →L[ℝ] G}
     (hA : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) A)
@@ -103,11 +118,12 @@ theorem MemWkpLoc.compL_succ_halfPlane [FiniteDimensional ℝ H] (hp : 2 < p) (h
     MemWkpLoc q ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) (k + 1) (fun z => (A z).comp (C z)) :=
   hA.bilin_succ_halfPlane (ContinuousLinearMap.compL ℝ F G H) hp hq hqp hC
 
-/-- **Mixed-exponent products losing one order on half-discs.** For `p > 2` and `1 < q ≤ p`, the
-product of a `W^{k,p}_loc` map with a `W^{k+1,q}_loc` map on `Ω ∩ {0 ≤ im}`, both with
-finite-dimensional values, is in `W^{k,q}_loc` there, for every `k ≥ 0`. At `k = 0` this is the
-order-zero product `TauCeti.MemLpLoc.bilin_of_memWkpLoc_halfPlane`; for `k ≥ 1` it follows from
-`TauCeti.MemWkpLoc.bilin_succ_halfPlane`. -/
+/-- *Mixed-exponent products losing one order on half-discs.* For $`p > 2` and $`1 < q \le p`, the
+product of a $`W^{k,p}_{\mathrm{loc}}` map with a $`W^{k+1,q}_{\mathrm{loc}}` map on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, both with finite-dimensional values, is in
+$`W^{k,q}_{\mathrm{loc}}` there, for every $`k \ge 0`. At $`k = 0` this is the order-zero product
+{name}`TauCeti.MemLpLoc.bilin_of_memWkpLoc_halfPlane`; for $`k \ge 1` it follows from
+{name}`TauCeti.MemWkpLoc.bilin_succ_halfPlane`. -/
 theorem MemWkpLoc.bilin_of_memWkpLoc_succ_halfPlane [CompleteSpace H] (B : F →L[ℝ] G →L[ℝ] H)
     (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p) {k : ℕ} {f : ℂ → F} {g : ℂ → G}
     (hf : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) k f)
@@ -119,10 +135,12 @@ theorem MemWkpLoc.bilin_of_memWkpLoc_succ_halfPlane [CompleteSpace H] (B : F →
     exact memWkpLoc_zero_iff.2 (hf.memLpLoc.bilin_of_memWkpLoc_halfPlane B hp hqp hg)
   | succ k => exact hf.bilin_succ_halfPlane B hp hq hqp hg.of_succ
 
-/-- **Admissible products on half-discs.** Let `2 < p`, `1 < q`, `r + 2 ≤ ℓ` and
-`(r + 2) - 2/q ≤ ℓ - 2/p`. If `f ∈ W^{ℓ-1,p}_loc(Ω ∩ {0 ≤ im}; F →L[ℝ] G)` and
-`g ∈ W^{r+1,q}_loc(Ω ∩ {0 ≤ im}; F)`, then
-`z ↦ f z (g z) ∈ W^{r+1,q}_loc(Ω ∩ {0 ≤ im}; G)`. -/
+/-- *Admissible products on half-discs.* Let $`2 < p`, $`1 < q`, $`r + 2 \le \mathcal{l}` and
+$`(r + 2) - 2/q \le \mathcal{l} - 2/p`. If
+$`f \in W^{\ell-1,p}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\})` with values in
+continuous $`\mathbb{R}`-linear maps from $`F` to $`G` and
+$`g \in W^{r+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}; F)`, then
+$`z \mapsto f(z)(g(z)) \in W^{r+1,q}_{\mathrm{loc}}(\Omega \cap \{0 \le \operatorname{im}\}; G)`. -/
 theorem MemWkpLoc.clm_apply_succ_halfPlane_of_admissible {ℓ r : ℕ}
     {f : ℂ → F →L[ℝ] G} {g : ℂ → F}
     (hp : 2 < p) (hq : 1 < q) (hrℓ : r + 2 ≤ ℓ)

@@ -13,59 +13,63 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.LpSeminorm.Cauchy
 import TauCeti.Topology.Algebra.IsUniformGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally uniform convergence of local Rellich subsequences for `p > 2`
+# Locally uniform convergence of local Rellich subsequences for $`p > 2`
 
-Let `Ω` be an open subset of `ℂ` and `2 < p ≤ ∞`. Local Rellich compactness
-(`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`) extracts, from a sequence bounded in `W^{k+1,p}`
-on every relatively compact open subset of `Ω`, a subsequence converging in `W^{k,p}` on every such
-subset. This file upgrades that convergence: the precise representatives of the subsequence and
-of its weak derivatives of orders `1` through `k` converge locally uniformly on `Ω`, that is,
-uniformly on every compact subset of `Ω`. These are the representatives that are continuous by
-Morrey's embedding (`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`), so this is `C^k`
-convergence on compact subsets in the precise-representative form.
+Let $`\Omega` be an open subset of $`\mathbb{C}` and $`2 < p \le \infty`. Local Rellich compactness
+({name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`) extracts, from a sequence bounded in
+$`W^{k+1,p}` on every relatively compact open subset of $`\Omega`, a subsequence converging in
+$`W^{k,p}` on every such subset. This file upgrades that convergence: the precise representatives of
+the subsequence and of its weak derivatives of orders $`1` through $`k` converge locally uniformly
+on $`\Omega`, that is, uniformly on every compact subset of $`\Omega`. These are the representatives
+that are continuous by Morrey's embedding
+({name}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`), so this is $`C^k` convergence on
+compact subsets in the precise-representative form.
 
-The argument is an interpolation between the `W^{1,p}` bound and the `Lᵖ` convergence. The local
-Morrey sup bound `TauCeti.MemWkpLoc.exists_norm_preciseRepresentative_le` states that for
-`w ∈ W^{1,p}_loc` with weak derivative `D` and `closedBall x (2 r) ⊆ Ω`,
+The argument is an interpolation between the $`W^{1,p}` bound and the $`L^p` convergence. The local
+Morrey sup bound {name}`TauCeti.MemWkpLoc.exists_norm_preciseRepresentative_le` states that for
+$`w \in W^{1,p}_{\mathrm{loc}}` with weak derivative $`D` and
+$`\operatorname{closedBall}(x, 2 r) \subseteq \Omega`,
 
-`‖w*(x)‖ ≤ r^{-2/p} ‖w‖_{Lᵖ(B(x, r))} + C ‖D‖_{Lᵖ(B(x, 2 r))} r^{1 - 2/p}`.
+$`\|w^*(x)\| \le r^{-2/p} \|w\|_{L^p(B(x, r))} + C \|D\|_{L^p(B(x, 2 r))} r^{1 - 2/p}`.
 
-Applied to differences of members of a sequence whose derivatives are bounded in `Lᵖ` on compact
-sets, the second term is made small by choosing `r` small, and the first by the `Lᵖ` Cauchy
+Applied to differences of members of a sequence whose derivatives are bounded in $`L^p` on compact
+sets, the second term is made small by choosing $`r` small, and the first by the $`L^p` Cauchy
 property. This gives
-`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_eLpNorm`: a locally `Lᵖ`
-sequence with weak derivatives bounded in `Lᵖ` on compact sets which converges in `Lᵖ` on compact
-sets to some `g` converges locally uniformly to the precise representative of `g`. Nothing is
-assumed about the limit `g`; this matters at the top order `k`, where the limit of the order-`k`
-derivatives is not known to have a weak derivative.
+{forward}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_eLpNorm`: a locally
+$`L^p` sequence with weak derivatives bounded in $`L^p` on compact sets which converges in $`L^p` on
+compact sets to some $`g` converges locally uniformly to the precise representative of $`g`. Nothing
+is assumed about the limit $`g`; this matters at the top order $`k`, where the limit of the
+order-$`k` derivatives is not known to have a weak derivative.
 
 ## Main declarations
 
-* `TauCeti.uniformCauchySeqOn_preciseRepresentative_of_tendsto_eLpNorm_sub`: the `Lᵖ` Cauchy
-  property on compact sets and `W^{1,p}` bounds make the precise representatives uniformly Cauchy
-  on compact sets.
-* `TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_eLpNorm`: `Lᵖ` convergence
-  on compact sets and `W^{1,p}` bounds give locally uniform convergence of precise
+* {forward}`TauCeti.uniformCauchySeqOn_preciseRepresentative_of_tendsto_eLpNorm_sub`: the $`L^p`
+  Cauchy property on compact sets and $`W^{1,p}` bounds make the precise representatives uniformly
+  Cauchy on compact sets.
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_eLpNorm`: $`L^p`
+  convergence on compact sets and $`W^{1,p}` bounds give locally uniform convergence of precise
   representatives.
-* `TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp` and
-  `TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp`: for
-  real functions, convergence in `W^{k,p}` together with bounds in `W^{k+1,p}` on relatively
-  compact subsets gives locally uniform convergence of the precise representatives of the
-  function and of its weak derivatives of orders `1` through `k`, recorded as iterated
-  gradients.
-* `TauCeti.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn`: local Rellich with `C^k`
+* {forward}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp` and
+  {forward}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp`:
+  for real functions, convergence in $`W^{k,p}` together with bounds in $`W^{k+1,p}` on relatively
+  compact subsets gives locally uniform convergence of the precise representatives of the function
+  and of its weak derivatives of orders $`1` through $`k`, recorded as iterated gradients.
+* {forward}`TauCeti.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn`: local Rellich with $`C^k`
   convergence on compact subsets, for real functions.
-* `Module.Basis.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp` and
-  `Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn`: the vector-valued versions,
-  through the coordinates in a basis.
+* {forward}`Module.Basis.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp` and
+  {forward}`Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn`: the vector-valued
+  versions, through the coordinates in a basis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (Morrey's embedding and Rellich's theorem for local Sobolev spaces).
-* L. C. Evans, *Partial Differential Equations*, §5.6.2 and §5.7.
+* L. C. Evans, _Partial Differential Equations_, §5.6.2 and §5.7.
 -/
 
 public section
@@ -83,8 +87,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {p : ℝ≥0∞} {Ω : Opens ℂ}
 
 omit [FiniteDimensional ℝ F] in
-/-- Locally `Lᵖ` maps `f m` with weak derivatives `D m` on `Ω` bounded in `Lᵖ(K)` uniformly in `m`
-for every compact `K ⊆ Ω` lie in `MemWkpLoc p Ω 1`. -/
+/-- Locally $`L^p` maps {lean}`f m` with weak derivatives {lean}`D m` on {lean}`Ω` bounded in
+$`L^p(K)` uniformly in {lean}`m` for every compact $`K \subseteq \Omega` lie in
+$`\operatorname{MemWkpLoc}(p, \Omega, 1)`.
+-/
 private theorem memWkpLoc_one_of_forall_eLpNorm_le {f : ℕ → ℂ → F} {D : ℕ → ℂ → ℂ →L[ℝ] F}
     (hf : ∀ m, MemLpLoc p Ω (f m)) (hD : ∀ m, HasWeakFDerivOn volume Ω (f m) (D m))
     (hDbdd : ∀ K : Set ℂ, IsCompact K → K ⊆ Ω →
@@ -96,13 +102,15 @@ private theorem memWkpLoc_one_of_forall_eLpNorm_le {f : ℕ → ℂ → F} {D : 
       memLp_iff_eLpNorm_of_isFiniteMeasure.2
         (((hDbdd K hK hKΩ).choose_spec m).trans_lt ENNReal.coe_lt_top)⟩
 
-/-- **Uniform Cauchy property from `Lᵖ` Cauchy property and `W^{1,p}` bounds.** Let `2 < p ≤ ∞`.
-Let `f m` be locally `Lᵖ` on `Ω` with weak derivatives `D m` on `Ω` which are bounded in `Lᵖ(K)`
-uniformly in `m` for every compact `K ⊆ Ω`, and suppose that `‖f m - f n‖_{Lᵖ(K)} → 0` as
-`m, n → ∞` for every compact `K ⊆ Ω`. Then the precise representatives of the `f m` are uniformly
-Cauchy on every compact subset of `Ω`. The proof applies the local Morrey sup bound
-`TauCeti.MemWkpLoc.exists_norm_preciseRepresentative_le` to `f m - f n` on balls of a small
-radius `r`: the derivative term is small for small `r`, and the `Lᵖ` term for large `m` and `n`. -/
+/-- *Uniform Cauchy property from $`L^p` Cauchy property and $`W^{1,p}` bounds.* Let
+$`2 < p \le \infty`. Let $`f(m)` be locally $`L^p` on {lean}`Ω` with weak derivatives $`D(m)` on
+{lean}`Ω` which are bounded in $`L^p(K)` uniformly in $`m` for every compact $`K \subseteq \Omega`,
+and suppose that $`\|f m - f n\|_{L^p(K)} \to 0` as $`m, n \to \infty` for every compact
+$`K \subseteq \Omega`. Then the precise representatives of the $`f(m)` are uniformly Cauchy on every
+compact subset of {lean}`Ω`. The proof applies the local Morrey sup bound
+{name}`TauCeti.MemWkpLoc.exists_norm_preciseRepresentative_le` to $`f(m) - f(n)` on balls of a small
+radius $`r`: the derivative term is small for small $`r`, and the $`L^p` term for large $`m` and
+$`n`. -/
 theorem uniformCauchySeqOn_preciseRepresentative_of_tendsto_eLpNorm_sub (hp : 2 < p)
     {f : ℕ → ℂ → F} {D : ℕ → ℂ → ℂ →L[ℝ] F} (hf : ∀ m, MemLpLoc p Ω (f m))
     (hD : ∀ m, HasWeakFDerivOn volume Ω (f m) (D m))
@@ -165,12 +173,13 @@ theorem uniformCauchySeqOn_preciseRepresentative_of_tendsto_eLpNorm_sub (hp : 2 
         gcongr
     _ = ε := add_halves ε
 
-/-- **Locally uniform convergence from `Lᵖ` convergence and `W^{1,p}` bounds.** Let `2 < p ≤ ∞`.
-Let `f m` be locally `Lᵖ` on `Ω` with weak derivatives `D m` on `Ω` which are bounded in `Lᵖ(K)`
-uniformly in `m` for every compact `K ⊆ Ω`, and suppose that `f m` converges in `Lᵖ(K)` to a
-function `g` for every compact `K ⊆ Ω`. Then the precise representatives of the `f m` converge to
-the precise representative of `g` locally uniformly on `Ω`; in particular the latter is continuous
-on `Ω`. No derivative of `g` is assumed. -/
+/-- *Locally uniform convergence from $`L^p` convergence and $`W^{1,p}` bounds.* Let
+$`2 < p \le \infty`. Let $`f(m)` be locally $`L^p` on {lean}`Ω` with weak derivatives $`D(m)` on
+{lean}`Ω` which are bounded in $`L^p(K)` uniformly in $`m` for every compact $`K \subseteq \Omega`,
+and suppose that $`f(m)` converges in $`L^p(K)` to a function {lean}`g` for every compact
+$`K \subseteq \Omega`. Then the precise representatives of the $`f(m)` converge to the precise
+representative of {lean}`g` locally uniformly on {lean}`Ω`; in particular the latter is continuous
+on {lean}`Ω`. No derivative of {lean}`g` is assumed. -/
 theorem tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_eLpNorm (hp : 2 < p)
     {f : ℕ → ℂ → F} {D : ℕ → ℂ → ℂ →L[ℝ] F} {g : ℂ → F} (hf : ∀ m, MemLpLoc p Ω (f m))
     (hD : ∀ m, HasWeakFDerivOn volume Ω (f m) (D m))
@@ -234,17 +243,17 @@ section Rellich
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens ℂ} {k : ℕ}
 
-/-- Every compact subset of an open `Ω ⊆ ℂ` lies in an open `W` whose closure is compact and
-contained in `Ω`, and then `W ≤ Ω`. -/
+/-- Every compact subset of an open $`\Omega \subseteq \mathbb{C}` lies in an open $`W` whose
+closure is compact and contained in {lean}`Ω`, and then $`W \le \Omega`. -/
 private theorem exists_opens_of_isCompact {K : Set ℂ} (hK : IsCompact K) (hKΩ : K ⊆ Ω) :
     ∃ W : Opens ℂ, K ⊆ W ∧ IsCompact (closure (W : Set ℂ)) ∧ closure (W : Set ℂ) ⊆ Ω ∧
       W ≤ Ω := by
   obtain ⟨W, hKW, hWΩ, hWc⟩ := Opens.exists_between_and_isCompact_closure hK hKΩ
   exact ⟨W, hKW, hWc, hWΩ, SetLike.coe_subset_coe.1 (subset_closure.trans hWΩ)⟩
 
-/-- Under the boundedness hypothesis of `TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, the fields
-of chains `G m` of iterated weak gradients of the `u m` on `Ω` lie in `Lᵖ(K)`, with bounds uniform
-in `m`, for every compact `K ⊆ Ω`. -/
+/-- Under the boundedness hypothesis of {name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, the
+fields of chains $`G(m)` of iterated weak gradients of the $`u(m)` on {lean}`Ω` lie in $`L^p(K)`,
+with bounds uniform in $`m`, for every compact $`K \subseteq \Omega`. -/
 private theorem exists_memLp_and_eLpNorm_le_of_chain {u : ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ y : Wkp volume W p (k + 1),
@@ -266,9 +275,9 @@ private theorem exists_memLp_and_eLpNorm_le_of_chain {u : ℕ → ℂ → ℝ}
     ((hb j hj).2.trans (ENNReal.ofReal_le_ofReal hyR))⟩
 
 /-- Under the hypotheses of
-`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`, every compact `K ⊆ Ω`
-lies in an open `W ≤ Ω` carrying representatives `y m` of the `u m` and `w` of `v` in
-`Wkp volume W p k` with `y m → w`. -/
+{forward}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`, every compact
+$`K \subseteq \Omega` lies in an open $`W \le \Omega` carrying representatives $`y(m)` of the
+$`u(m)` and $`w` of {lean}`v` in $`W^{k,p}(W)` with $`y m \to w`. -/
 private theorem exists_wkp_tendsto_of_isCompact {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ y : Wkp volume W p (k + 1),
@@ -291,12 +300,13 @@ private theorem exists_wkp_tendsto_of_isCompact {u : ℕ → ℂ → ℝ} {v : �
     exact hV m
   exact ⟨W, hKW, hWle, _, w, hy, hw, hlim W hWc hWΩ _ w hy hw⟩
 
-/-- **Locally uniform convergence of local Rellich limits.** Let `2 < p ≤ ∞`. Let `u m` be real
-functions bounded in `W^{k+1,p}` on every relatively compact open subset `W` of `Ω`, as in
-`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, which converge in `W^{k,p}` on every such `W` to
-`v ∈ MemWkpLoc p Ω k`: representatives of `u m` in `Wkp volume W p k` converge to the
-representative of `v`. Then the precise representatives of the `u m` converge to the precise
-representative of `v` locally uniformly on `Ω`. -/
+/-- *Locally uniform convergence of local Rellich limits.* Let $`2 < p \le \infty`. Let $`u(m)` be
+real functions bounded in $`W^{k+1,p}` on every relatively compact open subset $`W` of {lean}`Ω`, as
+in {name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, which converge in $`W^{k,p}` on every such
+$`W` to $`v \in \operatorname{MemWkpLoc}(p, \Omega, k)`: representatives of $`u(m)` in {name}`Wkp`
+(for {name}`volume` on $`W`, with exponent $`p` and order $`k`) converge to the representative of
+{lean}`v`. Then the precise representatives of the $`u(m)` converge to the precise representative of
+{lean}`v` locally uniformly on {lean}`Ω`. -/
 theorem tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp (hp : 2 < p)
     {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -325,15 +335,16 @@ theorem tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp (hp : 2 <
       (Wkp.tendsto_eLpNorm_sub_of_tendsto hyw hy hw) (fun _ => bot_le)
       fun m => eLpNorm_mono_measure _ (Measure.restrict_mono hKW le_rfl)
 
-/-- **Locally uniform convergence of the iterated weak gradients of local Rellich limits.** Let
-`2 < p ≤ ∞` and let `u m` and `v` be as in
-`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`. Let `G m` be a chain of
-iterated weak gradients of `u m` on `Ω` through order `k + 1`, and `H` one of `v` through order
-`k`, as in `TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient`. Then for every `i < k` the
-precise representatives of the `G m i` converge to the precise representative of `H i` locally
-uniformly on `Ω`. Together with the convergence of the values this is `C^k` convergence on compact
-subsets of `Ω`; the chains are unique almost everywhere, so the statement does not depend on
-their choice. -/
+/-- *Locally uniform convergence of the iterated weak gradients of local Rellich limits.* Let
+$`2 < p \le \infty` and let $`u(m)` and {lean}`v` be as in
+{name}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp`. Let $`G(m)` be a
+chain of iterated weak gradients of $`u(m)` on {lean}`Ω` through order $`k + 1`, and {lean}`H` one
+of {lean}`v` through order {lean}`k`, as in
+{name}`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient`. Then for every $`i < k` the precise
+representatives of the $`G(m, i)` converge to the precise representative of {lean}`H i` locally
+uniformly on {lean}`Ω`. Together with the convergence of the values this is $`C^k` convergence on
+compact subsets of {lean}`Ω`; the chains are unique almost everywhere, so the statement does not
+depend on their choice. -/
 theorem tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp
     (hp : 2 < p) {u : ℕ → ℂ → ℝ} {v : ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -366,13 +377,14 @@ theorem tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tend
         (fun j hj => (hH j (by omega)).mono hWle) (by omega : i ≤ n))
       (fun _ => bot_le) fun m => eLpNorm_mono_measure _ (Measure.restrict_mono hKW le_rfl)
 
-/-- **Local Rellich compactness with `C^k` convergence on compact sets.** Let `2 < p ≤ ∞` and let
-`u m` be real functions bounded in `W^{k+1,p}` on every relatively compact open subset of `Ω`, as
-in `TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`. Then there are a subsequence `u (φ m)` and a
-limit `v ∈ MemWkpLoc p Ω k` such that the precise representatives of the `u (φ m)` converge to that
-of `v` locally uniformly on `Ω`, and so do those of the fields `G m i`, `i < k`, which record the
-weak derivatives of orders `1` through `k`, for any chains `G m` of `u (φ m)` and `H` of `v` as in
-`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient`. -/
+/-- *Local Rellich compactness with $`C^k` convergence on compact sets.* Let $`2 < p \le \infty` and
+let $`u(m)` be real functions bounded in $`W^{k+1,p}` on every relatively compact open subset of
+{lean}`Ω`, as in {name}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`. Then there are a subsequence
+$`u(\varphi(m))` and a limit $`v \in \operatorname{MemWkpLoc}(p, \Omega, k)` such that the precise
+representatives of the $`u(\varphi(m))` converge to that of $`v` locally uniformly on {lean}`Ω`, and
+so do those of the fields $`G(m, i)`, $`i < k`, which record the weak derivatives of orders $`1`
+through {lean}`k`, for any chains $`G(m)` of $`u(\varphi(m))` and $`H` of $`v` as in
+{name}`TauCeti.memWkpLoc_succ_iff_exists_iteratedGradient`. -/
 theorem exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn (hp : 2 < p) {u : ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ y : Wkp volume W p (k + 1),
@@ -405,14 +417,15 @@ section Basis
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*}
   {p : ℝ≥0∞} {Ω : Opens ℂ}
 
-/-- **Locally uniform convergence of vector-valued local Rellich limits.** Let `F` be a
-finite-dimensional real vector space with basis `b`, let `2 < p ≤ ∞`, and let `u m : ℂ → F` have
-coordinates bounded in `W^{k+1,p}` on every relatively compact open subset `W` of `Ω` which
-converge in `W^{k,p}` on every such `W` to the coordinates of `v ∈ MemWkpLoc p Ω k`, as produced by
-`Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp`. Then the precise representatives of the `u m`
-converge to that of `v` locally uniformly on `Ω`. The iterated weak gradients converge coordinate
-by coordinate, by
-`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp`. -/
+/-- *Locally uniform convergence of vector-valued local Rellich limits.* Let {lean}`F` be a
+finite-dimensional real vector space with basis {lean}`b`, let $`2 < p \le \infty`, and let
+$`u m : \mathbb{C} \to F` have coordinates bounded in $`W^{k+1,p}` on every relatively compact open
+subset $`W` of {lean}`Ω` which converge in $`W^{k,p}` on every such $`W` to the coordinates of
+$`v \in \operatorname{MemWkpLoc}(p, \Omega, k)`, as produced by
+{name}`Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp`. Then the precise representatives of the
+$`u(m)` converge to that of {lean}`v` locally uniformly on {lean}`Ω`. The iterated weak gradients
+converge coordinate by coordinate, by
+{name}`TauCeti.tendstoLocallyUniformlyOn_preciseRepresentative_iteratedGradient_of_tendsto_wkp`. -/
 theorem _root_.Module.Basis.tendstoLocallyUniformlyOn_preciseRepresentative_of_tendsto_wkp
     [Finite ι] [Fact (1 ≤ p)] {k : ℕ} (b : Module.Basis ι ℝ F) (hp : 2 < p) {u : ℕ → ℂ → F}
     {v : ℂ → F}
@@ -457,14 +470,15 @@ theorem _root_.Module.Basis.tendstoLocallyUniformlyOn_preciseRepresentative_of_t
       (hum m i).continuousOn_preciseRepresentative hp).symm
   · exact (b.eqOn_preciseRepresentative_sum_repr hp1 hv.memLpLoc hcv).symm
 
-/-- **Local Rellich compactness with `C^k` convergence on compact sets, vector-valued version.**
-Let `F` be a finite-dimensional real vector space with basis `b`, let `2 < p ≤ ∞`, and let
-`u m : ℂ → F` have coordinates bounded in `W^{k+1,p}` on every relatively compact open subset of
-`Ω`. Then there are a subsequence `u (φ m)` and a limit `v ∈ MemWkpLoc p Ω k` such that the precise
-representatives of the `u (φ m)` converge to that of `v` locally uniformly on `Ω`, and, coordinate
-by coordinate, so do those of the fields `G m j`, `j < k`, recording the weak derivatives of orders
-`1` through `k`, for any chains
-`G m` of the coordinates of `u (φ m)` and `H` of the coordinate of `v`. -/
+/-- *Local Rellich compactness with $`C^k` convergence on compact sets, vector-valued version.* Let
+{lean}`F` be a finite-dimensional real vector space with basis {lean}`b`, let $`2 < p \le \infty`,
+and let $`u m : \mathbb{C} \to F` have coordinates bounded in $`W^{k+1,p}` on every relatively
+compact open subset of {lean}`Ω`. Then there are a subsequence $`u(\varphi(m))` and a limit
+$`v \in \operatorname{MemWkpLoc}(p, \Omega, k)` such that the precise representatives of the
+$`u(\varphi(m))` converge to that of $`v` locally uniformly on {lean}`Ω`, and, coordinate by
+coordinate, so do those of the fields $`G(m, j)`, $`j < k`, recording the weak derivatives of orders
+$`1` through {lean}`k`, for any chains $`G(m)` of the coordinates of $`u(\varphi(m))` and $`H` of
+the coordinate of $`v`. -/
 theorem _root_.Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn [Finite ι]
     [Fact (1 ≤ p)]
     {k : ℕ} (b : Module.Basis ι ℝ F) (hp : 2 < p) {u : ℕ → ℂ → F}

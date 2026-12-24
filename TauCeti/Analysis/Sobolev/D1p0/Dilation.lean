@@ -6,45 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.D1p0.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilations of homogeneous Sobolev functions
 
 The positive reals act isometrically on the whole-space homogeneous Sobolev space
-`TauCeti.D1p0 mu ⊤ p` by the dilations
+{name}`TauCeti.D1p0` mu ⊤ p by the dilations
 
-`u ↦ r ^ (1 - n / p) • u (r⁻¹ • ·)`,
+$`u \mapsto r^{1 - n / p} \cdot u (r^{-1} \cdot \cdot)`,
 
-where `n` is the dimension of `E`. An element of this space is recorded by its gradient in `Lᵖ`,
-and the gradient of the dilated function is `r ^ (-n / p) • (∇u) (r⁻¹ • ·)`, the normalized
-`Lᵖ` dilation `MeasureTheory.Measure.dilateLp` of `∇u`. So the action is the restriction of
-`dilateLp` to the closed subspace of test-function gradients, which it preserves because
-dilating a test function stays a test function. No second completion or choice of a function
-representative is needed.
+where $`n` is the dimension of $`E`. An element of this space is recorded by its gradient in $`L^p`,
+and the gradient of the dilated function is $`r^{-n / p} \cdot (\nabla u) (r^{-1} \cdot \cdot)`, the
+normalized $`L^p` dilation {name}`MeasureTheory.Measure.dilateLp` of $`\nabla u`. So the action is
+the restriction of {name (full := MeasureTheory.Measure.dilateLp)}`dilateLp` to the closed subspace
+of test-function gradients, which it preserves because dilating a test function stays a test
+function. No second completion or choice of a function representative is needed.
 
-`TauCeti.D1p0.dilate` agrees with dilation of test functions, satisfies the multiplicative
+{forward}`TauCeti.D1p0.dilate` agrees with dilation of test functions, satisfies the multiplicative
 action laws, and is intertwined by the Sobolev embedding with the normalized dilation of the
-Sobolev-conjugate `Lᵖ` space, because `1 - n / p = -n / p⋆` when `1 / p⋆ + 1 / n = 1 / p`. For
-`p = 2` and dimension `n ≥ 3` these are the dilations `u ↦ r ^ (-(n - 2) / 2) • u (r⁻¹ • ·)`, which
-preserve both the Dirichlet norm and the critical `L^{2n/(n-2)}` norm compared by the sharp
-Sobolev inequality, so its extremals form families invariant under them.
+Sobolev-conjugate $`L^p` space, because $`1 - n / p = -n / p^\star` when
+$`1 / p^\star + 1 / n = 1 / p`. For $`p = 2` and dimension $`n \ge 3` these are the dilations
+$`u \mapsto r^{-(n - 2) / 2} \cdot u (r^{-1} \cdot \cdot)`, which preserve both the Dirichlet norm
+and the critical $`L^{2n/(n-2)}` norm compared by the sharp Sobolev inequality, so its extremals
+form families invariant under them.
 
 ## Main declarations
 
-* `TauCeti.dilateLp_mem_d1p0Submodule`: normalized dilation preserves the closure of the
+* {forward}`TauCeti.dilateLp_mem_d1p0Submodule`: normalized dilation preserves the closure of the
   whole-space test-function gradients.
-* `TauCeti.D1p0.dilate`: dilation by `r > 0` as a linear isometric equivalence of `D^{1,p}`.
-* `TauCeti.D1p0.dilate_ofTestFunctionₗ`: on test functions it is
-  `φ ↦ r ^ (1 - n / p) • φ (r⁻¹ • ·)`.
-* `TauCeti.D1p0.dilate_one`, `TauCeti.D1p0.dilate_mul`, `TauCeti.D1p0.dilate_symm`: the action
-  laws.
-* `TauCeti.D1p0.sobolevEmbeddingL_dilate`: the Sobolev embedding intertwines the dilations.
+* {forward}`TauCeti.D1p0.dilate`: dilation by $`r > 0` as a linear isometric equivalence of
+  $`D^{1,p}`.
+* {forward}`TauCeti.D1p0.dilate_ofTestFunctionₗ`: on test functions it is
+  $`\varphi \mapsto r^{1 - n / p} \cdot \varphi (r^{-1} \cdot \cdot)`.
+* {forward}`TauCeti.D1p0.dilate_one`, {forward}`TauCeti.D1p0.dilate_mul`,
+  {forward}`TauCeti.D1p0.dilate_symm`: the action laws.
+* {forward}`TauCeti.D1p0.sobolevEmbeddingL_dilate`: the Sobolev embedding intertwines the dilations.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
   Sections 8.2–8.3, for the homogeneous space and the scale invariance of Sobolev's inequality.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 3, for the dilation invariance of the sharp Sobolev quotient.
 -/
 
@@ -67,8 +72,8 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
 ill-typed at implicit transparency when matching `gradientTestFunctionLp_dilateTestFunction`.
 Neither a tactic proof nor `Set.mapsTo_univ` avoids the ascription. -/
 
-/-- The normalized `Lᵖ` dilation of a test-function gradient is the gradient of the test function
-`r ^ (1 - n / p) • φ (r⁻¹ • ·)`. -/
+/-- The normalized $`L^p` dilation of a test-function gradient is the gradient of the test function
+$`r^{1 - n / p} \cdot \varphi (r^{-1} \cdot \cdot)`. -/
 private theorem dilateLp_gradientTestFunctionLp (hr : 0 < r) (phi : 𝓓((⊤ : Opens E), ℝ)) :
     (mu.restrict (⊤ : Opens E)).dilateLp ℝ p r hr (gradientTestFunctionLp p phi) =
       gradientTestFunctionLp p (r ^ (1 - (finrank ℝ E : ℝ) / p.toReal) •
@@ -89,13 +94,13 @@ theorem dilateLp_mem_d1p0Submodule (hr : 0 < r) {u : Lp E p (mu.restrict (⊤ : 
 namespace D1p0
 
 variable (mu p) in
-/-- **Dilation on the whole-space homogeneous Sobolev space** by a factor `r > 0`, as a linear
-isometric equivalence. It sends the recorded gradient `∇u` to the normalized `Lᵖ` dilation
-`r ^ (-n / p) • (∇u) (r⁻¹ • ·)`, where `n` is the dimension of `E`, which is the gradient of
-`r ^ (1 - n / p) • u (r⁻¹ • ·)`: on test functions it is this dilation
-(`TauCeti.D1p0.dilate_ofTestFunctionₗ`), and through the Sobolev embedding it acts on the
-represented function in the same way (`TauCeti.D1p0.sobolevEmbeddingL_dilate`). Its inverse is
-the dilation by `r⁻¹`. -/
+/-- *Dilation on the whole-space homogeneous Sobolev space* by a factor $`r > 0`, as a linear
+isometric equivalence. It sends the recorded gradient $`\nabla u` to the normalized $`L^p` dilation
+$`r^{-n / p} \cdot (\nabla u) (r^{-1} \cdot \cdot)`, where $`n` is the dimension of {lean}`E`, which
+is the gradient of $`r^{1 - n / p} \cdot u (r^{-1} \cdot \cdot)`: on test functions it is this
+dilation ({forward}`TauCeti.D1p0.dilate_ofTestFunctionₗ`), and through the Sobolev embedding it acts
+on the represented function in the same way ({forward}`TauCeti.D1p0.sobolevEmbeddingL_dilate`). Its
+inverse is the dilation by $`r^{-1}`. -/
 def dilate (r : ℝ) (hr : 0 < r) : D1p0 mu ⊤ p ≃ₗᵢ[ℝ] D1p0 mu ⊤ p :=
   ofLpEquiv ((mu.restrict (⊤ : Opens E)).dilateLp ℝ p r hr)
     (fun _ ↦ dilateLp_mem_d1p0Submodule hr) <| by
@@ -105,7 +110,7 @@ def dilate (r : ℝ) (hr : 0 < r) : D1p0 mu ⊤ p ≃ₗᵢ[ℝ] D1p0 mu ⊤ p :
 /- These rules run before simplification of the subtype carrier: otherwise the coercion of
 `⊤ : Opens E` in the gradient's measure is simplified before the dilation is recognized. -/
 
-/-- The recorded gradient of a dilated homogeneous Sobolev function is the normalized `Lᵖ`
+/-- The recorded gradient of a dilated homogeneous Sobolev function is the normalized $`L^p`
 dilation of the recorded gradient. -/
 @[simp↓]
 theorem coe_dilate (hr : 0 < r) (u : D1p0 mu ⊤ p) :
@@ -113,7 +118,8 @@ theorem coe_dilate (hr : 0 < r) (u : D1p0 mu ⊤ p) :
       (mu.restrict (⊤ : Opens E)).dilateLp ℝ p r hr u :=
   coe_ofLpEquiv _ _ _ u
 
-/-- On test functions, the homogeneous Sobolev dilation is `φ ↦ r ^ (1 - n / p) • φ (r⁻¹ • ·)`. -/
+/-- On test functions, the homogeneous Sobolev dilation is
+$`\varphi \mapsto r^{1 - n / p} \cdot \varphi (r^{-1} \cdot \cdot)`. -/
 @[simp↓]
 theorem dilate_ofTestFunctionₗ (hr : 0 < r) (phi : 𝓓((⊤ : Opens E), ℝ)) :
     dilate mu p r hr (ofTestFunctionₗ mu ⊤ p phi) =
@@ -123,12 +129,12 @@ theorem dilate_ofTestFunctionₗ (hr : 0 < r) (phi : 𝓓((⊤ : Opens E), ℝ))
   apply Subtype.ext
   rw [coe_dilate, coe_ofTestFunctionₗ, coe_ofTestFunctionₗ, dilateLp_gradientTestFunctionLp]
 
-/-- Dilation by `1` is the identity. -/
+/-- Dilation by $`1` is the identity. -/
 @[simp↓]
 theorem dilate_one (u : D1p0 mu ⊤ p) : dilate mu p 1 one_pos u = u :=
   Subtype.ext ((coe_dilate one_pos u).trans (Measure.dilateLp_one _))
 
-/-- Dilating by `r * s` is dilating by `s` and then by `r`. -/
+/-- Dilating by $`r \cdot s` is dilating by {lean}`s` and then by {lean}`r`. -/
 theorem dilate_mul (hr : 0 < r) (hs : 0 < s) (u : D1p0 mu ⊤ p) :
     dilate mu p (r * s) (mul_pos hr hs) u = dilate mu p r hr (dilate mu p s hs u) := by
   apply Subtype.ext
@@ -142,10 +148,11 @@ theorem dilate_symm (hr : 0 < r) :
   LinearIsometryEquiv.ext fun u ↦ Subtype.ext <| (coe_ofLpEquiv_symm _ _ _ u).trans <| by
     rw [Measure.dilateLp_symm hr, coe_dilate]
 
-/-- **The Sobolev embedding intertwines the dilations**: it sends the dilation of `u` by `r` on
-the homogeneous Sobolev space to the normalized dilation by `r` of the represented function in
-the Sobolev-conjugate `L^{p⋆}` space, since `1 - n / p = -n / p⋆`. In particular, dilations
-preserve the `L^{p⋆}` norm of the represented function as well as the gradient norm. -/
+/-- *The Sobolev embedding intertwines the dilations*: it sends the dilation of {lean}`u` by
+{lean}`r` on the homogeneous Sobolev space to the normalized dilation by {lean}`r` of the
+represented function in the Sobolev-conjugate $`L^{p^\star}` space, since
+$`1 - n / p = -n / p^\star`. In particular, dilations preserve the $`L^{p^\star}` norm of the
+represented function as well as the gradient norm. -/
 @[simp↓]
 theorem sobolevEmbeddingL_dilate {pstar : ENNReal} (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (hr : 0 < r) (u : D1p0 mu ⊤ p) :

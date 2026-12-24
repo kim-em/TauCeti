@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls as epigraphs in Lipschitz boundary charts
 
-Seen from rigid coordinates `e` in which the centre of `ball 0 r` is the point `c = e 0`, the lower
-boundary of the ball is the graph of `v ↦ c.fst - √(r ^ 2 - ‖v - c.snd‖ ^ 2)` over the tangential
-coordinate. Truncating the tangential distance at `ρ < r` gives the globally Lipschitz function
-`TauCeti.ballGraph r ρ c`, and inside a chart cylinder lying in the lower half of the ball the
-ball is exactly the region above this graph. This supplies the boundary charts of domains whose
-boundary contains a piece of a round sphere.
+Seen from rigid coordinates $`e` in which the centre of $`\operatorname{ball}(0, r)` is the point
+$`c = e(0)`, the lower boundary of the ball is the graph of
+$`v \mapsto \operatorname{fst}(c) - \sqrt{r^2 - \|v - \operatorname{snd}(c)\|^2}` over the
+tangential coordinate. Truncating the tangential distance at $`\rho < r` gives the globally
+Lipschitz function {forward}`TauCeti.ballGraph` of $`r`, $`\rho` and $`c`, and inside a chart
+cylinder lying in the lower half of the ball the ball is exactly the region above this graph. This
+supplies the boundary charts of domains whose boundary contains a piece of a round sphere.
 
 ## Main declarations
 
-* `TauCeti.ballGraph r ρ c`: the truncated lower boundary of the ball of radius `r` centred at `c`.
-* `TauCeti.lipschitzWith_ballGraph`: the truncated graph is Lipschitz with constant
-  `ρ / √(r ^ 2 - ρ ^ 2)`.
-* `TauCeti.symm_mem_ball_iff_ballGraph_lt`: inside a cylinder in the lower half of the ball, the
-  ball is the region above `TauCeti.ballGraph`.
+* {forward}`TauCeti.ballGraph` (with arguments $`r`, $`\rho`, $`c`): the truncated lower boundary
+  of the ball of radius $`r` centred at $`c`.
+* {forward}`TauCeti.lipschitzWith_ballGraph`: the truncated graph is Lipschitz with constant
+  $`\rho / \sqrt{r^2 - \rho^2}`.
+* {forward}`TauCeti.symm_mem_ball_iff_ballGraph_lt`: inside a cylinder in the lower half of the
+  ball, the ball is the region above {forward}`TauCeti.ballGraph`.
 -/
 
 public section
@@ -36,19 +41,19 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The lower boundary of the ball of radius `r` centred at `c` in `WithLp 2 (ℝ × E)`, as a graph
-over the tangential coordinate, truncated at tangential distance `ρ` from `c` so that it is
-globally Lipschitz. -/
+/-- The lower boundary of the ball of radius {lean}`r` centred at {lean}`c` in
+{lean}`WithLp 2 (ℝ × E)`, as a graph over the tangential coordinate, truncated at tangential
+distance {lean}`ρ` from {lean}`c` so that it is globally Lipschitz. -/
 def ballGraph (r ρ : ℝ) (c : WithLp 2 (ℝ × E)) (v : E) : ℝ :=
   c.fst - √(r ^ 2 - min ‖v - c.snd‖ ρ ^ 2)
 
-/-- `TauCeti.ballGraph r ρ c v` is `c.fst - √(r ^ 2 - min ‖v - c.snd‖ ρ ^ 2)`. -/
+/-- {lean}`TauCeti.ballGraph r ρ c v` is {lean}`c.fst - √(r ^ 2 - min ‖v - c.snd‖ ρ ^ 2)`. -/
 theorem ballGraph_def (r ρ : ℝ) (c : WithLp 2 (ℝ × E)) (v : E) :
     ballGraph r ρ c v = c.fst - √(r ^ 2 - min ‖v - c.snd‖ ρ ^ 2) :=
   (rfl)
 
-/-- For `0 ≤ ρ < r`, the truncated lower boundary of the ball is Lipschitz with constant
-`ρ / √(r ^ 2 - ρ ^ 2)`. -/
+/-- For $`0 \le \rho < r`, the truncated lower boundary of the ball is Lipschitz with constant
+$`\rho / \sqrt{r^2 - \rho^2}`. -/
 theorem lipschitzWith_ballGraph {c : WithLp 2 (ℝ × E)} {r ρ : ℝ} (hρ0 : 0 ≤ ρ) (hρ : ρ < r) :
     LipschitzWith (ρ / √(r ^ 2 - ρ ^ 2)).toNNReal (ballGraph r ρ c) := by
   have hs : 0 < √(r ^ 2 - ρ ^ 2) := Real.sqrt_pos.2 (by nlinarith)
@@ -87,8 +92,8 @@ theorem lipschitzWith_ballGraph {c : WithLp 2 (ℝ × E)} {r ρ : ℝ} (hρ0 : 0
     mul_le_mul hmn (by linarith) (by positivity) dist_nonneg
   nlinarith [abs_nonneg (y - x)]
 
-/-- Inside a cylinder lying in the lower half of the ball `ball 0 r` seen from the chart `e`, the
-ball is the region above `TauCeti.ballGraph`. -/
+/-- Inside a cylinder lying in the lower half of the ball {lean}`ball 0 r` seen from the chart
+{lean}`e`, the ball is the region above {name}`TauCeti.ballGraph`. -/
 theorem symm_mem_ball_iff_ballGraph_lt [NormedSpace ℝ E]
     {e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {r ρ a b : ℝ}
     (hr : 0 ≤ r) (ha : a ≤ (e 0).fst) (hb : ‖(e 0).snd‖ + b ≤ ρ) {z : WithLp 2 (ℝ × E)}

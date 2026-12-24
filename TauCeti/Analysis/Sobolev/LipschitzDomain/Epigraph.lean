@@ -7,25 +7,30 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.Analysis.Normed.Lp.GraphDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz epigraphs are Lipschitz domains
 
 Every strict epigraph of a globally Lipschitz function is a Lipschitz domain. At a boundary point,
-translation to the origin turns the defining function `φ` into
-`y ↦ φ (y + x.snd) - x.fst`, with the same Lipschitz constant. In particular, every normal
-half-space is a Lipschitz domain with constant zero.
+translation to the origin turns the defining function $`\varphi` into
+$`y \mapsto \varphi(y + x_2) - x_1` (writing the boundary point as $`x = (x_1, x_2)`), with the same
+Lipschitz constant. In particular, every normal half-space is a Lipschitz domain with constant zero.
 
-This supplies the basic non-flat models for `Set.IsLipschitzDomainWith`.
+This supplies the basic non-flat models for {name}`Set.IsLipschitzDomainWith`.
 
 ## Main declarations
 
-* `LipschitzWith.isLipschitzDomainWith_normalEpigraph`: a Lipschitz epigraph has Lipschitz boundary.
-* `TauCeti.isLipschitzDomainWith_normalHalfSpace`: a normal half-space has Lipschitz constant zero.
+* {forward}`LipschitzWith.isLipschitzDomainWith_normalEpigraph`: a Lipschitz epigraph has Lipschitz
+  boundary.
+* {forward}`TauCeti.isLipschitzDomainWith_normalHalfSpace`: a normal half-space has Lipschitz
+  constant zero.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5.
 -/
 
 public section

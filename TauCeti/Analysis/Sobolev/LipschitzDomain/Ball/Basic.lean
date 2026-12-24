@@ -15,39 +15,44 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.Calculus.BumpFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balls are Lipschitz domains
 
-An open Euclidean ball in `WithLp 2 (ℝ × E)` is a Lipschitz domain with every positive Lipschitz
-constant. At a boundary point `x` of `ball c r`, the rigid coordinates translate `x` to the
-origin and then apply the reflection that sends the inward unit normal `r⁻¹ • (c - x)` to the
-first basis vector `(1, 0)`. In these coordinates the ball is the ball of radius `r` about
-`(r, 0)`, which inside the cylinder `normalCylinder r r` is the region above the lower hemisphere
-`y ↦ r - √(r² - ‖y‖²)`. That graph vanishes with its derivative at the origin, so
-`TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero` applies.
+An open Euclidean ball in {forward_lean}`WithLp 2 (ℝ × E)` is a Lipschitz domain with every positive
+Lipschitz constant. At a boundary point $`x` of $`\operatorname{ball}(c, r)`, the rigid coordinates
+translate $`x` to the origin and then apply the reflection that sends the inward unit normal
+$`r^{-1} \cdot (c - x)` to the first basis vector $`(1, 0)`. In these coordinates the ball is the
+ball of radius $`r` about $`(r, 0)`, which inside the cylinder
+$`\operatorname{normalCylinder}(r, r)` is the region above the lower hemisphere
+$`y \mapsto r - \sqrt{r^2 - \|y\|^2}`. That graph vanishes with its derivative at the origin, so
+{name}`TauCeti.isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero` applies.
 
 The same coordinates give smooth boundary charts: near the origin the hemisphere agrees with a
-function of class `Cᵏ` on all of `E` for every `k`, obtained by composing it with a smooth map that
-is the identity near `0` and takes values in `ball 0 (r / 2)`, so that the square root stays away
-from `0`. These are the global `C²` graph charts that the
-`W^{2,p}` Dirichlet theory on domains with `C²` boundary takes as its boundary hypothesis.
+function of class $`C^k` on all of $`E` for every $`k`, obtained by composing it with a smooth map
+that is the identity near $`0` and takes values in $`\operatorname{ball}(0, r / 2)`, so that the
+square root stays away from $`0`. These are the global $`C^2` graph charts that the $`W^{2,p}`
+Dirichlet theory on domains with $`C^2` boundary takes as its boundary hypothesis.
 
-The planar case `E = ℝ` is the disc, whose Sobolev consequences are recorded in
-`TauCeti.Analysis.Sobolev.LipschitzDomain.Examples.Disc`.
+The planar case $`E = \mathbb{R}` is the disc, whose Sobolev consequences are recorded in
+{module -checked}`TauCeti.Analysis.Sobolev.LipschitzDomain.Examples.Disc`.
 
 ## Main declarations
 
-* `TauCeti.isLipschitzDomainWith_ball`: a ball of positive radius is a Lipschitz domain with
-  every positive constant.
-* `TauCeti.isLipschitzDomainWith_image_complexBall`, `TauCeti.isLipschitzDomain_complexBall`: a
-  disc of `ℂ` is a Lipschitz domain, transported along `Complex.equivRealProdL2`.
-* `TauCeti.exists_contDiff_graph_of_mem_frontier_ball`: at every frontier point a ball is the region
-  above the graph of a `Cᵏ` function in rigid coordinates.
+* {forward}`TauCeti.isLipschitzDomainWith_ball`: a ball of positive radius is a Lipschitz domain
+  with every positive constant.
+* {forward}`TauCeti.isLipschitzDomainWith_image_complexBall`,
+  {forward}`TauCeti.isLipschitzDomain_complexBall`: a disc of $`\mathbb{C}` is a Lipschitz domain,
+  transported along {name}`Complex.equivRealProdL2`.
+* {forward}`TauCeti.exists_contDiff_graph_of_mem_frontier_ball`: at every frontier point a ball is
+  the region above the graph of a $`C^k` function in rigid coordinates.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix C.1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix C.1.
 -/
 
 public section
@@ -61,9 +66,9 @@ open scoped NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Rigid coordinates at a boundary point `x` of `ball c r`: they send `x` to the origin, and inside
-the cylinder `normalCylinder r r` they show the ball as the region above the lower hemisphere
-`y ↦ r - √(r² - ‖y‖²)`. -/
+/-- Rigid coordinates at a boundary point {lean}`x` of {lean}`ball c r`: they send {lean}`x` to the
+origin, and inside the cylinder $`\operatorname{normalCylinder}(r, r)` they show the ball as the
+region above the lower hemisphere $`y \mapsto r - \sqrt{r^2 - \|y\|^2}`. -/
 private theorem exists_affineIsometryEquiv_symm_mem_ball_iff (c : WithLp 2 (ℝ × E)) {r : ℝ}
     (hr : 0 < r) {x : WithLp 2 (ℝ × E)} (hx : x ∈ frontier (ball c r)) :
     ∃ e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E), e x = 0 ∧
@@ -97,8 +102,8 @@ private theorem exists_affineIsometryEquiv_symm_mem_ball_iff (c : WithLp 2 (ℝ 
   rw [mem_ball, dist_eq_norm, he, LinearIsometryEquiv.norm_map]
   simpa [u, ballGraph_def, min_eq_left hz.2.2.le] using hball
 
-/-- **Balls are Lipschitz domains.** An open ball of positive radius in `WithLp 2 (ℝ × E)` is a
-Lipschitz domain with every positive Lipschitz constant: its boundary is a `C¹` sphere. -/
+/-- *Balls are Lipschitz domains.* An open ball of positive radius in {lean}`WithLp 2 (ℝ × E)` is a
+Lipschitz domain with every positive Lipschitz constant: its boundary is a $`C^1` sphere. -/
 theorem isLipschitzDomainWith_ball (c : WithLp 2 (ℝ × E)) {r : ℝ} (hr : 0 < r) {L : ℝ≥0}
     (hL : 0 < L) : (ball c r).IsLipschitzDomainWith L := by
   refine isLipschitzDomainWith_of_contDiffAt_fderiv_eq_zero isOpen_ball hL fun x hx ↦ ?_
@@ -109,9 +114,9 @@ theorem isLipschitzDomainWith_ball (c : WithLp 2 (ℝ × E)) {r : ℝ} (hr : 0 <
   simpa using ((hasFDerivAt_sqrt_sub_norm_sq (x := (0 : E)) (a := r ^ 2)
     (by simp [hr.ne'])).const_sub r).fderiv
 
-/-- The image of a disc of `ℂ` under `Complex.equivRealProdL2` is a ball of the model space
-`WithLp 2 (ℝ × ℝ)`, a Lipschitz domain with constant `1`. For a nonpositive radius the disc is
-empty. -/
+/-- The image of a disc of $`\mathbb{C}` under {name}`Complex.equivRealProdL2` is a ball of the
+model space {lean}`WithLp 2 (ℝ × ℝ)`, a Lipschitz domain with constant $`1`. For a nonpositive
+radius the disc is empty. -/
 theorem isLipschitzDomainWith_image_complexBall (c : ℂ) (r : ℝ) :
     (Complex.equivRealProdL2 '' ball c r).IsLipschitzDomainWith 1 := by
   rw [Complex.equivRealProdL2.image_ball]
@@ -120,17 +125,18 @@ theorem isLipschitzDomainWith_image_complexBall (c : ℂ) (r : ℝ) :
   · rw [ball_eq_empty.2 hr]
     exact (isLipschitzDomainWith_iff _ _).2 ⟨isOpen_empty, by simp⟩
 
-/-- A disc of `ℂ` is a Lipschitz domain: `Complex.equivRealProdL2` maps it onto a ball of the
-model space `WithLp 2 (ℝ × ℝ)`. -/
+/-- A disc of $`\mathbb{C}` is a Lipschitz domain: {name}`Complex.equivRealProdL2` maps it onto a
+ball of the model space {lean}`WithLp 2 (ℝ × ℝ)`. -/
 theorem isLipschitzDomain_complexBall (c : ℂ) (r : ℝ) : (ball c r).IsLipschitzDomain ℝ :=
   (isLipschitzDomain_image_iff Complex.equivRealProdL2.toAffineIsometryEquiv).1
     (isLipschitzDomainWith_image_complexBall c r).isLipschitzDomain
 
-/-- **Balls have smooth boundary charts.** At every frontier point `x` of a ball of positive
-radius in `WithLp 2 (ℝ × E)` there are rigid coordinates `e` with `e x = 0` and a graph function
-`φ` of class `Cᵏ` on all of `E`, for any `k`, with `φ 0 = 0` and `Dφ(0) = 0`, such that inside a
-cylinder about the origin the ball is the region above the graph of `φ`. This is the boundary
-regularity hypothesis of the `W^{2,p}` Dirichlet theory on domains with `C²` boundary. -/
+/-- *Balls have smooth boundary charts.* At every frontier point {lean}`x` of a ball of positive
+radius in {lean}`WithLp 2 (ℝ × E)` there are rigid coordinates $`e` with $`e(x) = 0` and a graph
+function $`\varphi` of class $`C^k` on all of {lean}`E`, for any {lean}`k`, with $`\varphi 0 = 0`
+and $`D\varphi(0) = 0`, such that inside a cylinder about the origin the ball is the region above
+the graph of $`\varphi`. This is the boundary regularity hypothesis of the $`W^{2,p}` Dirichlet
+theory on domains with $`C^2` boundary. -/
 theorem exists_contDiff_graph_of_mem_frontier_ball (c : WithLp 2 (ℝ × E)) {r : ℝ} (hr : 0 < r)
     {k : ℕ∞} {x : WithLp 2 (ℝ × E)} (hx : x ∈ frontier (ball c r)) :
     ∃ (e : WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) (φ : E → ℝ) (h₀ r₀ : ℝ),

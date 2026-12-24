@@ -16,39 +16,44 @@ import TauCeti.Analysis.Calculus.FDeriv.ConstantDirection
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Differentiation is unbounded in every `Lᵖ` seminorm
+# Differentiation is unbounded in every $`L^p` seminorm
 
-On a finite-dimensional real normed space `E` with an additive Haar measure, no inequality
+On a finite-dimensional real normed space $`E` with an additive Haar measure, no inequality
 
-`‖∂ᵥu‖_p ≤ C ‖u‖_p`
+$`\|\partial_v u\|_p \le C \|u\|_p`
 
-holds for all compactly supported smooth functions `u`, for any direction `v ≠ 0` and any exponent
-`p ≠ 0`, including `p = 1` and `p = ∞`. So differentiation is not a bounded operator on any `Lᵖ`
-space, and neither is the full derivative `u ↦ Du`, nor `d/dx` on the real line. By contrast,
-Bernstein's inequality
-(`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`) bounds `‖∂ᵥu‖_p`
-by `‖u‖_p` for `1 ≤ p ≤ ∞` when the Fourier transform of `u` vanishes outside a ball, with a
-constant proportional to its radius `R`; the theorems here show that no bound survives `R → ∞`.
+holds for all compactly supported smooth functions $`u`, for any direction $`v \ne 0` and any
+exponent $`p \ne 0`, including $`p = 1` and $`p = \infty`. So differentiation is not a bounded
+operator on any $`L^p` space, and neither is the full derivative $`u \mapsto Du`, nor $`d/dx` on the
+real line. By contrast, Bernstein's inequality
+({name (scope := "TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein")}`TauCeti.exists_iteratedLineDerivOp_eq_and_norm_le_of_isVanishingOn_fourier`)
+bounds $`\|\partial_v u\|_p` by $`\|u\|_p` for $`1 \le p \le \infty` when the Fourier transform of
+$`u` vanishes outside a ball, with a constant proportional to its radius $`R`; the theorems here
+show that no bound survives $`R \to \infty`.
 
 The obstruction is scaling, as for the failure of the Poincaré inequality on the whole space
-(`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`), in the opposite direction. Dilating
-the variable by `r > 0` multiplies `‖u‖_p` by `r ^ (n / p)` and `‖∂ᵥu‖_p` by `r ^ (n / p - 1)`
-(`MeasureTheory.Measure.eLpNorm_comp_inv_smul` and
-`MeasureTheory.Measure.eLpNorm_fderiv_apply_comp_inv_smul`). Applied to the dilates of one fixed
-bump function, a putative inequality gives `‖∂ᵥu‖_p ≤ C r ‖u‖_p` for every `r > 0`, and letting
-`r → 0` makes `∂ᵥu` vanish, while a nonzero compactly supported function cannot be constant along
-the lines parallel to `v`.
+({name (scope := "TauCeti.Analysis.Sobolev.Poincare.WholeSpace")}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`),
+in the opposite direction. Dilating the variable by $`r > 0` multiplies $`\|u\|_p` by $`r^{n / p}`
+and $`\|\partial_v u\|_p` by $`r^{n / p - 1}` ({name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul`
+and {name}`MeasureTheory.Measure.eLpNorm_fderiv_apply_comp_inv_smul`). Applied to the dilates of one
+fixed bump function, a putative inequality gives $`\|\partial_v u\|_p \le C r \|u\|_p` for every
+$`r > 0`, and letting $`r \to 0` makes $`\partial_v u` vanish, while a nonzero compactly supported
+function cannot be constant along the lines parallel to $`v`.
 
 ## Main declarations
 
-* `TauCeti.not_exists_eLpNorm_fderiv_apply_le_const_mul_eLpNorm`: no constant `C` satisfies
-  `‖∂ᵥu‖_p ≤ C ‖u‖_p` for all compactly supported `Cᵏ` functions `u`, for any order `k ≤ ∞`.
-* `TauCeti.not_exists_eLpNorm_fderiv_le_const_mul_eLpNorm`: the same for the full derivative,
-  `‖Du‖_p ≤ C ‖u‖_p`.
-* `TauCeti.not_exists_eLpNorm_deriv_le_const_mul_eLpNorm`: on the real line, `d/dx` is unbounded
-  in every `Lᵖ` seminorm.
+* {forward}`TauCeti.not_exists_eLpNorm_fderiv_apply_le_const_mul_eLpNorm`: no constant $`C`
+  satisfies $`\|\partial_v u\|_p \le C \|u\|_p` for all compactly supported $`C^k` functions $`u`,
+  for any order $`k \le \infty`.
+* {forward}`TauCeti.not_exists_eLpNorm_fderiv_le_const_mul_eLpNorm`: the same for the full
+  derivative, $`\|Du\|_p \le C \|u\|_p`.
+* {forward}`TauCeti.not_exists_eLpNorm_deriv_le_const_mul_eLpNorm`: on the real line, $`d/dx` is
+  unbounded in every $`L^p` seminorm.
 -/
 
 public section
@@ -62,8 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace
   [FiniteDimensional ℝ E] (μ : Measure E) [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Testing a putative bound `‖∂ᵥu‖_p ≤ C ‖u‖_p` on the dilate of `w` by `r` and cancelling the
-common factor `r ^ (n / p - 1)` leaves a bound on `w` itself that improves like `r`. -/
+/-- Testing a putative bound $`\|\partial_v u\|_p \le C \|u\|_p` on the dilate of {lean}`w` by
+{lean}`r` and cancelling the common factor $`r^{n / p - 1}` leaves a bound on {lean}`w` itself that
+improves like {lean}`r`. -/
 private theorem eLpNorm_fderiv_apply_le_ofReal_mul_of_forall {p : ℝ≥0∞} {k : ℕ∞} {v : E}
     {C : ℝ≥0}
     (hC : ∀ u : E → F, ContDiff ℝ k u → HasCompactSupport u →
@@ -86,9 +92,10 @@ private theorem eLpNorm_fderiv_apply_le_ofReal_mul_of_forall {p : ℝ≥0∞} {k
   ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- A differentiable function whose derivative in the direction `v ≠ 0` vanishes everywhere is
-constant along the lines parallel to `v`, so it cannot have compact support unless it vanishes.
-Here `u` is the product of a bump function, equal to `1` at the origin, with a vector `e ≠ 0`. -/
+/-- A differentiable function whose derivative in the direction $`v \ne 0` vanishes everywhere is
+constant along the lines parallel to {lean}`v`, so it cannot have compact support unless it
+vanishes. Here $`u` is the product of a bump function, equal to $`1` at the origin, with a vector
+$`e \ne 0`. -/
 private theorem exists_fderiv_apply_ne_zero {v : E} (hv : v ≠ 0) (φ : ContDiffBump (0 : E))
     {e : F} (he : e ≠ 0) : ∃ x, fderiv ℝ (fun y => φ y • e) x v ≠ 0 := by
   by_contra! h
@@ -102,11 +109,11 @@ private theorem exists_fderiv_apply_ne_zero {v : E} (hv : v ≠ 0) (φ : ContDif
   have h0 : φ 0 = 1 := φ.one_of_mem_closedBall (by simp [φ.rIn_pos.le])
   exact he (by simpa [hfar, h0] using hconst.symm)
 
-/-- **Directional differentiation is unbounded in every `Lᵖ` seminorm.** For every direction
-`v ≠ 0` and every exponent `p ≠ 0`, including `p = ∞`, there is no constant `C` with
-`‖∂ᵥu‖_p ≤ C ‖u‖_p` for every compactly supported `Cᵏ` function `u : E → F`, where
-`∂ᵥu x = Du x v`, for any order `k ≤ ∞`. In particular the inequality fails even when restricted
-to smooth test functions. -/
+/-- *Directional differentiation is unbounded in every $`L^p` seminorm.* For every direction
+$`v \ne 0` and every exponent $`p \ne 0`, including $`p = \infty`, there is no constant $`C` with
+$`\|\partial_v u\|_p \le C \|u\|_p` for every compactly supported $`C^k` function $`u : E \to F`,
+where $`\partial_v u(x) = Du(x)(v)`, for any order $`k \le \infty`. In particular the inequality
+fails even when restricted to smooth test functions. -/
 theorem not_exists_eLpNorm_fderiv_apply_le_const_mul_eLpNorm [Nontrivial F] {v : E} (hv : v ≠ 0)
     {p : ℝ≥0∞} (hp₀ : p ≠ 0) {k : ℕ∞} :
     ¬ ∃ C : ℝ≥0, ∀ u : E → F, ContDiff ℝ k u → HasCompactSupport u →
@@ -142,9 +149,9 @@ theorem not_exists_eLpNorm_fderiv_apply_le_const_mul_eLpNorm [Nontrivial F] {v :
   obtain ⟨x, hx⟩ := exists_fderiv_apply_ne_zero hv φ he
   exact hx (congrFun hzero x)
 
-/-- **Differentiation is unbounded in every `Lᵖ` seminorm.** On a nontrivial space `E`, for every
-exponent `p ≠ 0` there is no constant `C` with `‖Du‖_p ≤ C ‖u‖_p` for every compactly supported
-`Cᵏ` function `u : E → F`, for any order `k ≤ ∞`. -/
+/-- *Differentiation is unbounded in every $`L^p` seminorm.* On a nontrivial space {lean}`E`, for
+every exponent $`p \ne 0` there is no constant $`C` with $`\|Du\|_p \le C \|u\|_p` for every
+compactly supported $`C^k` function $`u : E \to F`, for any order $`k \le \infty`. -/
 theorem not_exists_eLpNorm_fderiv_le_const_mul_eLpNorm [Nontrivial E] [Nontrivial F] {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) {k : ℕ∞} :
     ¬ ∃ C : ℝ≥0, ∀ u : E → F, ContDiff ℝ k u → HasCompactSupport u →
@@ -169,9 +176,9 @@ theorem not_exists_eLpNorm_fderiv_le_const_mul_eLpNorm [Nontrivial E] [Nontrivia
     _ = (↑(‖v‖₊ * C) : ℝ≥0∞) * eLpNorm u p μ := by
         rw [ENNReal.coe_mul, mul_assoc]
 
-/-- **`d/dx` is unbounded in every `Lᵖ` seminorm.** On the real line with an additive Haar
-measure, for every exponent `p ≠ 0` there is no constant `C` with `‖u'‖_p ≤ C ‖u‖_p` for every
-compactly supported `Cᵏ` function `u : ℝ → F`, for any order `k ≤ ∞`. -/
+/-- *$`d/dx` is unbounded in every $`L^p` seminorm.* On the real line with an additive Haar measure,
+for every exponent $`p \ne 0` there is no constant $`C` with $`\|u'\|_p \le C \|u\|_p` for every
+compactly supported $`C^k` function $`u : \mathbb{R} \to F`, for any order $`k \le \infty`. -/
 theorem not_exists_eLpNorm_deriv_le_const_mul_eLpNorm (μ : Measure ℝ) [μ.IsAddHaarMeasure]
     [Nontrivial F] {p : ℝ≥0∞} (hp₀ : p ≠ 0) {k : ℕ∞} :
     ¬ ∃ C : ℝ≥0, ∀ u : ℝ → F, ContDiff ℝ k u → HasCompactSupport u →

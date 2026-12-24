@@ -9,14 +9,18 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.Complex
 public import TauCeti.Analysis.Sobolev.Local.W1p
 public import TauCeti.Analysis.Sobolev.Local.Wkp.HalfDisc
 public import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of local Sobolev functions to the model half-disc
 
-A real local Sobolev function up to the real axis is represented in the model `W^{1,p}` space
-on each admissible half-disc (`TauCeti.MemWkpLoc.exists_w1p_halfDisc`). Finite local Sobolev norm
-also gives a representative with no larger norm (`TauCeti.exists_w1p_halfDisc_enorm_le`). These
-comparisons use affine-isometry transport and require neither traces nor Morrey theory.
+A real local Sobolev function up to the real axis is represented in the model $`W^{1,p}` space on
+each admissible half-disc ({forward}`TauCeti.MemWkpLoc.exists_w1p_halfDisc`). Finite local Sobolev
+norm also gives a representative with no larger norm
+({forward}`TauCeti.exists_w1p_halfDisc_enorm_le`). These comparisons use affine-isometry transport
+and require neither traces nor Morrey theory.
 -/
 
 public section
@@ -30,12 +34,13 @@ namespace TauCeti
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {f : ℂ → ℝ}
 
-/-! ### Existence of the transported Sobolev function -/
+/-! ## Existence of the transported Sobolev function -/
 
-/-- **A half-disc Sobolev function is Sobolev on every admissible model half-disc.** If
-`f ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) 1` is real, `x` is real and `closedBall x r ∩ {0 ≤ im} ⊆ Ω`,
-then the transported function `f ∘ (TauCeti.halfDiscChart x)⁻¹` is represented by an element of
-`W^{1,p}(halfDisc r)`. -/
+/-- *A half-disc Sobolev function is Sobolev on every admissible model half-disc.* If
+{lean}`MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) 1 f` is real, {lean}`x` is real and
+{lean}`closedBall x r ∩ {z | 0 ≤ z.im} ⊆ (Ω : Set ℂ)`, then the transported function
+$`f \circ (\operatorname{halfDiscChart}(x))^{-1}` is represented by an element of
+$`W^{1,p}(\operatorname{halfDisc}(r))`. -/
 theorem MemWkpLoc.exists_w1p_halfDisc {Ω : Opens ℂ}
     (hf : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) 1 f) {x : ℂ} (hx : x.im = 0) {r : ℝ}
     (hxr : closedBall x r ∩ {z | 0 ≤ z.im} ⊆ (Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) :
@@ -69,8 +74,9 @@ theorem MemWkpLoc.exists_w1p_halfDisc {Ω : Opens ℂ}
   refine (W1p.value_compAffineIsometryEquivL_ae _ _ v).trans ?_
   exact ae_eq_comp_halfDiscChart_symm hx subset_rfl hv
 
-/-- A real function of finite `W^{1,p}` norm on the upper half-disc `D_r(x) ∩ {0 < im}` about a real
-point is represented on the model half-disc by an element of no larger norm. -/
+/-- A real function of finite $`W^{1,p}` norm on the upper half-disc
+$`D_r(x) \cap \{0 < \operatorname{im}\}` about a real point is represented on the model half-disc by
+an element of no larger norm. -/
 theorem exists_w1p_halfDisc_enorm_le {x : ℂ} (hx : x.im = 0) {r : ℝ}
     (hfin : eLpNormWkp p (upperHalfDisc x r) 1 f ≠ ∞) :
     ∃ w : W1p volume (halfDisc r) p,

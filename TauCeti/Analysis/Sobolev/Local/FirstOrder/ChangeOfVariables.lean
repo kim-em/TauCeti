@@ -10,39 +10,44 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.Sobolev.W1p.ChangeOfVariables
 import TauCeti.MeasureTheory.Function.MemLpLoc.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables in first-order local Sobolev classes
 
-Let `E` be a finite-dimensional real normed space carrying an additive Haar measure `μ`, and let
-`Φ : E → E` be `C¹` on an open set `Ω'`, with invertible derivative at every point of `Ω'`, mapping
-`Ω'` into an open set `Ω`. Precomposition with `Φ` maps the first-order local Sobolev class
-`W^{1,p}_loc(Ω; F)` into `W^{1,p}_loc(Ω'; F)`, for every exponent `p` and every complete real normed
-codomain `F` (`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`). If `Du` is a weak derivative of `u` on
-`Ω`, then `x ↦ Du(Φ x) ∘ DΦ(x)` is a weak derivative of `u ∘ Φ` on `Ω'`
-(`TauCeti.HasWeakFDerivOn.comp_contDiffOn_diffeo`), and by uniqueness of weak derivatives
-(`TauCeti.HasWeakFDerivOn.ae_eq`) every weak derivative of `u ∘ Φ` on `Ω'` agrees with it almost
-everywhere.
+Let $`E` be a finite-dimensional real normed space carrying an additive Haar measure $`\mu`, and let
+$`\Phi : E \to E` be $`C^1` on an open set $`\Omega'`, with invertible derivative at every point of
+$`\Omega'`, mapping $`\Omega'` into an open set $`\Omega`. Precomposition with $`\Phi` maps the
+first-order local Sobolev class $`W^{1,p}_{\mathrm{loc}}(\Omega; F)` into
+$`W^{1,p}_{\mathrm{loc}}(\Omega'; F)`, for every exponent $`p` and every complete real normed
+codomain $`F` ({forward}`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`). If $`Du` is a weak derivative
+of $`u` on $`\Omega`, then $`x \mapsto Du(\Phi(x)) \circ D\Phi(x)` is a weak derivative of
+$`u \circ \Phi` on $`\Omega'` ({name}`TauCeti.HasWeakFDerivOn.comp_contDiffOn_diffeo`), and by
+uniqueness of weak derivatives ({name}`TauCeti.HasWeakFDerivOn.ae_eq`) every weak derivative of
+$`u \circ \Phi` on $`\Omega'` agrees with it almost everywhere.
 
-No bound on `DΦ` or on its inverse is assumed, `Φ` need not be injective, and `E` carries no inner
-product. Each ingredient is local: on a compact subset of `Ω'` the derivative of `Φ` is bounded,
-its Jacobian is bounded below, and `Φ` is injective near each point by the inverse function
-theorem. The local `Lᵖ` conditions on `u ∘ Φ` and on the transformed derivative are
-`TauCeti.MemLpLoc.comp_contDiffOn_diffeo` and `TauCeti.MemLpLoc.comp_fderiv_contDiffOn_diffeo`.
-Along the same maps, null sets and almost-everywhere strong measurability pull back, since an
-invertible derivative is surjective
-(`ContDiffOn.addHaar_preimage_inter_eq_zero_of_surjective_fderiv`,
-`MeasureTheory.AEStronglyMeasurable.comp_contDiffOn_of_surjective_fderiv`).
+No bound on $`D\Phi` or on its inverse is assumed, $`\Phi` need not be injective, and $`E` carries
+no inner product. Each ingredient is local: on a compact subset of $`\Omega'` the derivative of
+$`\Phi` is bounded, its Jacobian is bounded below, and $`\Phi` is injective near each point by the
+inverse function theorem. The local $`L^p` conditions on $`u \circ \Phi` and on the transformed
+derivative are {name}`TauCeti.MemLpLoc.comp_contDiffOn_diffeo` and
+{name}`TauCeti.MemLpLoc.comp_fderiv_contDiffOn_diffeo`. Along the same maps, null sets and
+almost-everywhere strong measurability pull back, since an invertible derivative is surjective
+({name (scope := "TauCeti.MeasureTheory.Measure.Haar.Submersion")}`ContDiffOn.addHaar_preimage_inter_eq_zero_of_surjective_fderiv`,
+{name (scope := "TauCeti.MeasureTheory.Measure.Haar.Submersion")}`MeasureTheory.AEStronglyMeasurable.comp_contDiffOn_of_surjective_fderiv`).
 
-Two examples show that neither bound nor injectivity is needed: the exponential map carries `ℝ`
-into `(0, ∞)` with unbounded derivative (`TauCeti.MemW1pLoc.comp_exp`), and `z ↦ z²` is a
-two-sheeted covering of `ℂ ∖ {0}` by itself (`TauCeti.MemW1pLoc.comp_sq`).
+Two examples show that neither bound nor injectivity is needed: the exponential map carries
+$`\mathbb{R}` into $`(0, \infty)` with unbounded derivative ({forward}`TauCeti.MemW1pLoc.comp_exp`),
+and $`z \mapsto z^2` is a two-sheeted covering of $`\mathbb{C} \setminus \{0\}` by itself
+({forward}`TauCeti.MemW1pLoc.comp_sq`).
 
 ## References
 
-* W. P. Ziemer, *Weakly Differentiable Functions*, Graduate Texts in Mathematics 120, Springer,
+* W. P. Ziemer, _Weakly Differentiable Functions_, Graduate Texts in Mathematics 120, Springer,
   1989, Theorem 2.2.2 (bi-Lipschitz changes of variables).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.6.
 -/
 
@@ -57,10 +62,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞}
 
-/-- **Change of variables in `W^{1,p}_loc`.** If `Φ` is `C¹` on an open set `Ω'`, with invertible
-derivative there, and maps `Ω'` into an open set `Ω`, then precomposition with `Φ` maps
-`MemW1pLoc p Ω` into `MemW1pLoc p Ω'`. The map `Φ` need not be injective, and neither its derivative
-nor the inverse of its derivative need be bounded on `Ω'`. -/
+/-- *Change of variables in $`W^{1,p}_{\mathrm{loc}}`.* If {lean}`Φ` is $`C^1` on an open set
+{lean}`Ω'`, with invertible derivative there, and maps {lean}`Ω'` into an open set {lean}`Ω`, then
+precomposition with {lean}`Φ` maps {name}`MemW1pLoc` with exponent {lean}`p` on {lean}`Ω` into
+{name}`MemW1pLoc` with exponent {lean}`p` on {lean}`Ω'`. The map {lean}`Φ` need not be injective,
+and neither its derivative nor the inverse of its derivative need be bounded on {lean}`Ω'`. -/
 theorem MemW1pLoc.comp_contDiffOn_diffeo {Ω Ω' : Opens E} {u : E → F} {Φ : E → E}
     (hu : MemW1pLoc p Ω u μ) (hΦ : ContDiffOn ℝ 1 Φ Ω')
     (hdet : ∀ x ∈ (Ω' : Set E), (fderiv ℝ Φ x).det ≠ 0) (hmaps : MapsTo Φ Ω' Ω) :
@@ -70,9 +76,10 @@ theorem MemW1pLoc.comp_contDiffOn_diffeo {Ω Ω' : Opens E} {u : E → F} {Φ : 
     hDu.comp_contDiffOn_diffeo hΦ hdet hmaps,
     hDuLp.comp_fderiv_contDiffOn_diffeo Ω'.isOpen hΦ hdet subset_rfl hmaps⟩
 
-/-- **A change of variables with unbounded derivative.** The exponential map carries `ℝ` into
-`(0, ∞)`, so precomposition with it maps `W^{1,p}_loc((0, ∞); F)` into `W^{1,p}_loc(ℝ; F)`, although
-its derivative `eˣ` is unbounded on `ℝ`. -/
+/-- *A change of variables with unbounded derivative.* The exponential map carries $`\mathbb{R}`
+into $`(0, \infty)`, so precomposition with it maps $`W^{1,p}_{\mathrm{loc}}((0, \infty); F)` into
+$`W^{1,p}_{\mathrm{loc}}(\mathbb{R}; F)`, although its derivative $`e^x` is unbounded on
+$`\mathbb{R}`. -/
 theorem MemW1pLoc.comp_exp {u : ℝ → F} (hu : MemW1pLoc p ⟨Ioi 0, isOpen_Ioi⟩ u) :
     MemW1pLoc p ⊤ (fun x => u (Real.exp x)) := by
   refine hu.comp_contDiffOn_diffeo Real.contDiff_exp.contDiffOn (fun x _ => ?_)
@@ -80,9 +87,9 @@ theorem MemW1pLoc.comp_exp {u : ℝ → F} (hu : MemW1pLoc p ⟨Ioi 0, isOpen_Io
   rw [(Real.hasDerivAt_exp x).hasFDerivAt.fderiv, ContinuousLinearMap.det_toSpanSingleton]
   exact (Real.exp_pos x).ne'
 
-/-- **A non-injective change of variables.** The map `z ↦ z²` of `ℂ ∖ {0}` to itself identifies
-`z` and `-z`, and its real derivative has Jacobian `4 ‖z‖² ≠ 0`; precomposition with it preserves
-`W^{1,p}_loc(ℂ ∖ {0}; F)`. -/
+/-- *A non-injective change of variables.* The map $`z \mapsto z^2` of $`\mathbb{C} \setminus \{0\}`
+to itself identifies $`z` and $`-z`, and its real derivative has Jacobian $`4 \|z\|^2 \ne 0`;
+precomposition with it preserves $`W^{1,p}_{\mathrm{loc}}(\mathbb{C} \setminus \{0\}; F)`. -/
 theorem MemW1pLoc.comp_sq {u : ℂ → F} (hu : MemW1pLoc p ⟨{0}ᶜ, isOpen_compl_singleton⟩ u) :
     MemW1pLoc p ⟨{0}ᶜ, isOpen_compl_singleton⟩ (fun z => u (z ^ 2)) := by
   refine hu.comp_contDiffOn_diffeo (contDiff_id.pow 2).contDiffOn (fun z hz => ?_)

@@ -10,70 +10,77 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rooms and passages: Poincaré inequalities fail without the Lipschitz hypothesis
 
 The Poincaré–Friedrichs inequality
-`TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule` bounds
-`‖u‖_{Lᵖ(Ω)}` by `C ‖∇u‖_{Lᵖ(Ω)}` on `W^{1,p}_Γ(Ω)` for a bounded connected Lipschitz domain `Ω`
-and a boundary part `Γ` of positive surface measure. This file shows that the Lipschitz hypothesis
-cannot be dropped, by the classical domain of rooms and passages.
+{name}`TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule` bounds
+$`\|u\|_{L^p(\Omega)}` by $`C \|\nabla u\|_{L^p(\Omega)}` on $`W^{1,p}_{\Gamma}(\Omega)` for a
+bounded connected Lipschitz domain $`\Omega` and a boundary part $`\Gamma` of positive surface
+measure. This file shows that the Lipschitz hypothesis cannot be dropped, by the classical domain of
+rooms and passages.
 
-The plane domain `TauCeti.roomsAndPassages` is a row of square rooms
-`R_k = (4 - 4 · 2⁻ᵏ, 4 - 3 · 2⁻ᵏ) × (0, 2⁻ᵏ)` of side `2⁻ᵏ`, the room `R_{k+1}` starting at
-distance `2⁻ᵏ` to the right of `R_k`, joined by passages
-`P_k = (4 - 4 · 2⁻ᵏ, 4 - 3 · 2⁻⁽ᵏ⁺¹⁾) × (0, w_k)` along the bottom edge, of width
-`w_k = 2^(-(k + 1)²)`. It is open, bounded and connected, and the far side
-`Γ = {0} × (0, 1)` of the first room (`TauCeti.roomsAndPassagesWall`) is a part of its frontier of
-one-dimensional Hausdorff measure one. Yet for every finite `p ≥ 1` no inequality
-`‖u‖_p ≤ C ‖∇u‖_p` holds on `W^{1,p}_Γ`
-(`TauCeti.not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages`). Comparing with the
+The plane domain {forward}`TauCeti.roomsAndPassages` is a row of square rooms
+$`R_k = (4 - 4 \cdot 2^{-k}, 4 - 3 \cdot 2^{-k}) \times (0, 2^{-k})` of side $`2^{-k}`, the room
+$`R_{k+1}` starting at distance $`2^{-k}` to the right of $`R_k`, joined by passages
+$`P_k = (4 - 4 \cdot 2^{-k}, 4 - 3 \cdot 2^{-(k+1)}) \times (0, w_k)` along the bottom edge, of
+width $`w_k = 2^{-(k + 1)^2}`. It is open, bounded and connected, and the far side
+$`\Gamma = \{0\} \times (0, 1)` of the first room ({forward}`TauCeti.roomsAndPassagesWall`) is a
+part of its frontier of one-dimensional Hausdorff measure one. Yet for every finite $`p \ge 1` no
+inequality $`\|u\|_p \le C \|\nabla u\|_p` holds on $`W^{1,p}_{\Gamma}`
+({forward}`TauCeti.not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages`). Comparing with the
 Poincaré–Friedrichs inequality, the domain is not a Lipschitz domain
-(`TauCeti.not_isLipschitzDomain_roomsAndPassages`). The rooms accumulate at the corner `(4, 0)`.
+({forward}`TauCeti.not_isLipschitzDomain_roomsAndPassages`). The rooms accumulate at the corner
+$`(4, 0)`.
 
 The same domain shows that boundedness, finite measure and connectedness do not give the
-Poincaré–Wirtinger inequality either, which
-`TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomainWith` proves on bounded
-connected Lipschitz domains: for every finite `p ≥ 1` there is no `C` such that each
-`u ∈ W^{1,p}` lies within `C ‖∇u‖_p` of some constant in `Lᵖ`
-(`TauCeti.not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages`), and in particular
-`‖u - ⨍_S u‖_p ≤ C ‖∇u‖_p` fails for the average over any set `S`, the domain itself included
-(`TauCeti.not_exists_eLpNorm_value_sub_setAverage_le_roomsAndPassages`).
+Poincaré–Wirtinger inequality either, which the Poincaré–Wirtinger theorem for bounded connected
+Lipschitz domains proves on bounded connected Lipschitz domains: for every finite $`p \ge 1` there
+is no $`C` such that each $`u \in W^{1,p}` lies within $`C \|\nabla u\|_p` of some constant in
+$`L^p` ({forward}`TauCeti.not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages`), and in
+particular $`\|u - ⨍_S u\|_p \le C \|\nabla u\|_p` fails for the average over any set $`S`, the
+domain itself included
+({forward}`TauCeti.not_exists_eLpNorm_value_sub_setAverage_le_roomsAndPassages`).
 
-The witnesses are smooth steps `u_k` in the first coordinate, equal to `0` up to the right side of
-`R_k` and to `1` from the left side of `R_{k+1}` on, rising across the stretch of `P_k` of length
-`2⁻ᵏ` between them. On the domain, `∇u_k` is supported in that stretch, of area at most
-`2⁻ᵏ w_k`, and bounded by a constant multiple of `2ᵏ`, while `u_k = 1` on `R_{k+1}`, of area
-`4^(-(k + 1))`. So `‖∇u_k‖_p ≲ 2ᵏ (2⁻ᵏ w_k)^(1/p)` and `‖u_k‖_p ≥ 2^(-2(k + 1)/p)`, and the ratio
-`‖u_k‖_p / ‖∇u_k‖_p` tends to infinity: the passage widths decay faster than any power of `2⁻ᵏ`,
-so one domain serves every exponent `p`. Each `u_k` is a smooth compactly supported function on
-the plane, cut off far from the domain, whose support misses `closure Γ`, so it is a generator of
-`W^{1,p}_Γ`. For Poincaré–Wirtinger the same witnesses serve: `u_k` is `0` on the first room, of
-area `1`, and `1` on `R_{k+1}`, so every constant `c` is at distance at least `1 / 2` from `u_k` on
-one of the two rooms, and `‖u_k - c‖_p ≥ 2^(-2(k + 1)/p) / 2`.
+The witnesses are smooth steps $`u_k` in the first coordinate, equal to $`0` up to the right side of
+$`R_k` and to $`1` from the left side of $`R_{k+1}` on, rising across the stretch of $`P_k` of
+length $`2^{-k}` between them. On the domain, $`\nabla u_k` is supported in that stretch, of area at
+most $`2^{-k} w_k`, and bounded by a constant multiple of $`2^k`, while $`u_k = 1` on $`R_{k+1}`, of
+area $`4^{-(k + 1)}`. So $`\|\nabla u_k\|_p \lesssim 2^k (2^{-k} w_k)^{1/p}` and
+$`\|u_k\|_p \ge 2^{-2(k + 1)/p}`, and the ratio $`\|u_k\|_p / \|\nabla u_k\|_p` tends to infinity:
+the passage widths decay faster than any power of $`2^{-k}`, so one domain serves every exponent
+$`p`. Each $`u_k` is a smooth compactly supported function on the plane, cut off far from the
+domain, whose support misses $`\operatorname{closure}(\Gamma)`, so it is a generator of
+$`W^{1,p}_{\Gamma}`. For Poincaré–Wirtinger the same witnesses serve: $`u_k` is $`0` on the first
+room, of area $`1`, and $`1` on $`R_{k+1}`, so every constant $`c` is at distance at least $`1 / 2`
+from $`u_k` on one of the two rooms, and $`\|u_k - c\|_p \ge 2^{-2(k + 1)/p} / 2`.
 
 ## Main declarations
 
-* `TauCeti.roomsAndPassages`: the domain, with `TauCeti.mem_roomsAndPassages`.
-* `TauCeti.isBounded_roomsAndPassages`, `TauCeti.isConnected_roomsAndPassages`: it is bounded and
-  connected.
-* `TauCeti.roomsAndPassagesWall_subset_frontier` and
-  `TauCeti.euclideanHausdorffMeasure_roomsAndPassagesWall`: `Γ` lies in the frontier and has
-  one-dimensional Hausdorff measure one.
-* `TauCeti.not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages`: the Poincaré–Friedrichs
-  inequality fails on `W^{1,p}_Γ`, for every finite `p`.
-* `TauCeti.not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages` and
-  `TauCeti.not_exists_eLpNorm_value_sub_setAverage_le_roomsAndPassages`: the Poincaré–Wirtinger
-  inequality fails on `W^{1,p}`, for every finite `p`, whichever constant or average is subtracted.
-* `TauCeti.not_isLipschitzDomainWith_roomsAndPassages` and
-  `TauCeti.not_isLipschitzDomain_roomsAndPassages`: the domain is not a Lipschitz domain.
+* {forward}`TauCeti.roomsAndPassages`: the domain, with {forward}`TauCeti.mem_roomsAndPassages`.
+* {forward}`TauCeti.isBounded_roomsAndPassages`, {forward}`TauCeti.isConnected_roomsAndPassages`: it
+  is bounded and connected.
+* {forward}`TauCeti.roomsAndPassagesWall_subset_frontier` and
+  {forward}`TauCeti.euclideanHausdorffMeasure_roomsAndPassagesWall`: $`\Gamma` lies in the frontier
+  and has one-dimensional Hausdorff measure one.
+* {forward}`TauCeti.not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages`: the
+  Poincaré–Friedrichs inequality fails on $`W^{1,p}_{\Gamma}`, for every finite $`p`.
+* {forward}`TauCeti.not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages` and
+  {forward}`TauCeti.not_exists_eLpNorm_value_sub_setAverage_le_roomsAndPassages`: the
+  Poincaré–Wirtinger inequality fails on $`W^{1,p}`, for every finite $`p`, whichever constant or
+  average is subtracted.
+* {forward}`TauCeti.not_isLipschitzDomainWith_roomsAndPassages` and
+  {forward}`TauCeti.not_isLipschitzDomain_roomsAndPassages`: the domain is not a Lipschitz domain.
 
 ## References
 
-* C. J. Amick, *Some remarks on Rellich's theorem and the Poincaré inequality*, J. London Math.
-  Soc. (2) **18** (1978), 81–93 (rooms and passages domains).
-* D. E. Edmunds, W. D. Evans, *Spectral Theory and Differential Operators*, Oxford University
+* C. J. Amick, _Some remarks on Rellich's theorem and the Poincaré inequality_, J. London Math.
+  Soc. (2) *18* (1978), 81–93 (rooms and passages domains).
+* D. E. Edmunds, W. D. Evans, _Spectral Theory and Differential Operators_, Oxford University
   Press, 1987, Chapter V (rooms and passages).
 -/
 
@@ -88,26 +95,26 @@ namespace TauCeti
 
 /-! ### The domain -/
 
-/-- The side `2⁻ᵏ` of the `k`-th room. -/
+/-- The side $`2^{-k}` of the {lean}`k`-th room. -/
 private def roomSide (k : ℕ) : ℝ := (1 / 2) ^ k
 
-/-- The width `2^(-(k + 1)²)` of the `k`-th passage. -/
+/-- The width $`2^{-(k + 1)^2}` of the {lean}`k`-th passage. -/
 private def passageWidth (k : ℕ) : ℝ := ((1 / 2) ^ (k + 1)) ^ (k + 1)
 
-/-- The `k`-th room `(4 - 4 · 2⁻ᵏ, 4 - 3 · 2⁻ᵏ) × (0, 2⁻ᵏ)`. -/
+/-- The {lean}`k`-th room $`(4 - 4 \cdot 2^{-k}, 4 - 3 \cdot 2^{-k}) \times (0, 2^{-k})`. -/
 private def room (k : ℕ) : Set (WithLp 2 (ℝ × ℝ)) :=
   ofLp ⁻¹' (Ioo (4 - 4 * roomSide k) (4 - 3 * roomSide k) ×ˢ Ioo 0 (roomSide k))
 
-/-- The `k`-th passage, from the left side of the `k`-th room to the right side of the next one,
-of width `2^(-(k + 1)²)`. -/
+/-- The {lean}`k`-th passage, from the left side of the {lean}`k`-th room to the right side of the
+next one, of width $`2^{-(k + 1)^2}`. -/
 private def passage (k : ℕ) : Set (WithLp 2 (ℝ × ℝ)) :=
   ofLp ⁻¹' (Ioo (4 - 4 * roomSide k) (4 - 3 * roomSide (k + 1)) ×ˢ Ioo 0 (passageWidth k))
 
-/-- **Rooms and passages.** The open set in the plane made of the square rooms
-`R_k = (4 - 4 · 2⁻ᵏ, 4 - 3 · 2⁻ᵏ) × (0, 2⁻ᵏ)`, `k ∈ ℕ`, and the passages
-`P_k = (4 - 4 · 2⁻ᵏ, 4 - 3 · 2⁻⁽ᵏ⁺¹⁾) × (0, 2^(-(k + 1)²))` joining `R_k` to `R_{k+1}` along the
-bottom edge. It is bounded and connected, but not a Lipschitz domain, and the Poincaré–Friedrichs
-and Poincaré–Wirtinger inequalities fail on it. -/
+/-- *Rooms and passages.* The open set in the plane made of the square rooms
+$`R_k = (4 - 4 \cdot 2^{-k}, 4 - 3 \cdot 2^{-k}) \times (0, 2^{-k})`, $`k \in \mathbb{N}`, and the
+passages $`P_k = (4 - 4 \cdot 2^{-k}, 4 - 3 \cdot 2^{-(k+1)}) \times (0, 2^{-(k + 1)^2})` joining
+$`R_k` to $`R_{k+1}` along the bottom edge. It is bounded and connected, but not a Lipschitz domain,
+and the Poincaré–Friedrichs and Poincaré–Wirtinger inequalities fail on it. -/
 def roomsAndPassages : Opens (WithLp 2 (ℝ × ℝ)) where
   carrier := ⋃ k, room k ∪ passage k
   is_open' := isOpen_iUnion fun _ =>
@@ -126,8 +133,8 @@ theorem mem_roomsAndPassages {x : WithLp 2 (ℝ × ℝ)} :
         x.snd ∈ Ioo 0 (((1 / 2) ^ (k + 1)) ^ (k + 1))) := by
   simp [← SetLike.mem_coe, coe_roomsAndPassages, room, passage, roomSide, passageWidth]
 
-/-- The far side `Γ = {0} × (0, 1)` of the first room, a part of the frontier of
-`TauCeti.roomsAndPassages`. -/
+/-- The far side $`\Gamma = \{0\} \times (0, 1)` of the first room, a part of the frontier of
+{name}`TauCeti.roomsAndPassages`. -/
 def roomsAndPassagesWall : Set (WithLp 2 (ℝ × ℝ)) :=
   ofLp ⁻¹' ({0} ×ˢ Ioo 0 1)
 
@@ -176,7 +183,7 @@ private theorem mem_roomsAndPassages_iff {x : WithLp 2 (ℝ × ℝ)} :
 private theorem room_subset (k : ℕ) : room k ⊆ roomsAndPassages := fun _ hx =>
   mem_roomsAndPassages_iff.2 ⟨k, Or.inl hx⟩
 
-/-- The domain lies in the rectangle `(0, 4) × (0, 1)`. -/
+/-- The domain lies in the rectangle $`(0, 4) \times (0, 1)`. -/
 private theorem mem_Ioo_of_mem {x : WithLp 2 (ℝ × ℝ)} (hx : x ∈ roomsAndPassages) :
     x.fst ∈ Ioo 0 4 ∧ x.snd ∈ Ioo 0 1 := by
   obtain ⟨k, hk | hk⟩ := mem_roomsAndPassages_iff.1 hx
@@ -191,10 +198,10 @@ private theorem mem_Ioo_of_mem {x : WithLp 2 (ℝ × ℝ)} (hx : x ∈ roomsAndP
     have := roomSide_le_one (k + 1)
     exact ⟨⟨by linarith [hk.1.1], by linarith [hk.1.2]⟩, ⟨hk.2.1, by linarith [hk.2.2]⟩⟩
 
-/-- The centre `(2, 1 / 2)` of the rectangle containing the domain. -/
+/-- The centre $`(2, 1 / 2)` of the rectangle containing the domain. -/
 private def center : WithLp 2 (ℝ × ℝ) := toLp 2 ((2 : ℝ), (1 / 2 : ℝ))
 
-/-- The domain lies in the open ball of radius `3` about `(2, 1 / 2)`. -/
+/-- The domain lies in the open ball of radius $`3` about $`(2, 1 / 2)`. -/
 private theorem subset_ball : (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))) ⊆ ball center 3 := by
   intro x hx
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := mem_Ioo_of_mem hx
@@ -202,12 +209,12 @@ private theorem subset_ball : (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))) �
   simp only [center, Real.dist_eq, toLp_fst, toLp_snd, sq_abs]
   nlinarith
 
-/-- **The domain of rooms and passages is bounded.** -/
+/-- *The domain of rooms and passages is bounded.* -/
 theorem isBounded_roomsAndPassages :
     Bornology.IsBounded (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))) :=
   isBounded_ball.subset subset_ball
 
-/-- **The domain of rooms and passages is connected**: each room meets its outgoing passage, and
+/-- *The domain of rooms and passages is connected*: each room meets its outgoing passage, and
 each passage meets the next room. -/
 theorem isConnected_roomsAndPassages :
     IsConnected (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))) := by
@@ -234,10 +241,11 @@ theorem isConnected_roomsAndPassages :
   · have h := hmeet k (k + 1) (Or.inr rfl)
     exact ⟨_, Or.inr h.2, Or.inl h.1⟩
 
-/-! ### The wall `Γ` -/
+/-! ### The wall $`\Gamma` -/
 
-/-- The far side `Γ = {0} × (0, 1)` of the first room lies in the frontier of the domain: it is
-the limit of points of the first room, and misses the domain, which lies in `{0 < x.fst}`. -/
+/-- The far side $`\Gamma = \{0\} \times (0, 1)` of the first room lies in the frontier of the
+domain: it is the limit of points of the first room, and misses the domain, which lies in
+{lean}`{x : WithLp 2 (ℝ × ℝ) | 0 < x.fst}`. -/
 theorem roomsAndPassagesWall_subset_frontier :
     roomsAndPassagesWall ⊆ frontier (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))) := by
   intro x hx
@@ -259,8 +267,8 @@ theorem roomsAndPassagesWall_subset_frontier :
   simp only [roomSide, pow_zero, mul_one, toLp_fst, toLp_snd]
   exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, hx.2⟩
 
-/-- The far side `Γ = {0} × (0, 1)` of the first room has one-dimensional Hausdorff measure one:
-it is an isometric copy of the unit interval. -/
+/-- The far side $`\Gamma = \{0\} \times (0, 1)` of the first room has one-dimensional Hausdorff
+measure one: it is an isometric copy of the unit interval. -/
 theorem euclideanHausdorffMeasure_roomsAndPassagesWall :
     (μHE[1] : Measure (WithLp 2 (ℝ × ℝ))) roomsAndPassagesWall = 1 := by
   have hiso := WithLp.isometry_toLp_prodMk_left 2 (β := ℝ) (0 : ℝ)
@@ -279,13 +287,13 @@ theorem euclideanHausdorffMeasure_roomsAndPassagesWall :
 
 /-! ### The witnesses -/
 
-/-- A smooth cutoff equal to one on the ball of radius `3` about `(2, 1 / 2)`, hence on a
+/-- A smooth cutoff equal to one on the ball of radius $`3` about $`(2, 1 / 2)`, hence on a
 neighbourhood of the domain. -/
 private def cutoff : ContDiffBump center := ⟨3, 4, by norm_num, by norm_num⟩
 
-/-- The smooth step `σ(2ᵏ (x.fst - (4 - 3 · 2⁻ᵏ)))` in the first coordinate, `σ` the smooth
-transition: it is `0` up to the right side of the `k`-th room and `1` from the left side of the
-next room on. -/
+/-- The smooth step $`\sigma(2^k (x_1 - (4 - 3 \cdot 2^{-k})))` in the first coordinate, $`\sigma`
+the smooth transition: it is $`0` up to the right side of the {lean}`k`-th room and $`1` from the
+left side of the next room on. -/
 private def step (k : ℕ) (x : WithLp 2 (ℝ × ℝ)) : ℝ :=
   Real.smoothTransition ((roomSide k)⁻¹ * (x.fst - (4 - 3 * roomSide k)))
 
@@ -299,8 +307,8 @@ private theorem hasFDerivAt_step (k : ℕ) (x : WithLp 2 (ℝ × ℝ)) :
         ((roomSide k)⁻¹ • fstL 2 ℝ ℝ ℝ)) x :=
   (((fstL 2 ℝ ℝ ℝ).hasFDerivAt.sub_const _).const_mul _).smoothTransition
 
-/-- The `k`-th witness, the smooth step `step k` cut off far from the domain: a test function on
-the plane. -/
+/-- The {lean}`k`-th witness, the smooth step {lean}`step k` cut off far from the domain: a test
+function on the plane. -/
 private def witness (k : ℕ) : 𝓓((⊤ : Opens (WithLp 2 (ℝ × ℝ))), ℝ) :=
   ⟨fun x => step k x * cutoff x, (contDiff_step k).mul cutoff.contDiff,
     cutoff.hasCompactSupport.mul_left, subset_univ _⟩
@@ -315,8 +323,8 @@ private theorem witness_eventuallyEq {k : ℕ} {x : WithLp 2 (ℝ × ℝ)}
   filter_upwards [isOpen_ball.mem_nhds (subset_ball hx)] with y hy
   rw [witness_apply, cutoff.one_of_mem_closedBall (ball_subset_closedBall hy), mul_one]
 
-/-- On the domain the gradient of the `k`-th witness is at most `L 2ᵏ`, for a bound `L` on the
-derivative of the smooth transition. -/
+/-- On the domain the gradient of the {lean}`k`-th witness is at most $`L 2^k`, for a bound
+{lean}`L` on the derivative of the smooth transition. -/
 private theorem norm_gradient_witness_le {L : ℝ}
     (hL : ∀ τ, ‖deriv Real.smoothTransition τ‖ ≤ L) {k : ℕ} {x : WithLp 2 (ℝ × ℝ)}
     (hx : x ∈ roomsAndPassages) : ‖∇ (witness k : WithLp 2 (ℝ × ℝ) → ℝ) x‖ ≤
@@ -328,8 +336,8 @@ private theorem norm_gradient_witness_le {L : ℝ}
   rw [Real.norm_of_nonneg hs]
   exact mul_le_mul_of_nonneg_right (hL _) hs
 
-/-- On the domain the gradient of the `k`-th witness vanishes off the stretch
-`4 - 3 · 2⁻ᵏ < x.fst < 4 - 2 · 2⁻ᵏ` of the `k`-th passage between the rooms. -/
+/-- On the domain the gradient of the {lean}`k`-th witness vanishes off the stretch
+$`4 - 3 \cdot 2^{-k} < x_1 < 4 - 2 \cdot 2^{-k}` of the {lean}`k`-th passage between the rooms. -/
 private theorem gradient_witness_eq_zero {k : ℕ} {x : WithLp 2 (ℝ × ℝ)}
     (hx : x ∈ roomsAndPassages)
     (hxk : x.fst ∉ Ioo (4 - 3 * roomSide k) (4 - 4 * roomSide (k + 1))) :
@@ -344,7 +352,7 @@ private theorem gradient_witness_eq_zero {k : ℕ} {x : WithLp 2 (ℝ × ℝ)}
     rw [le_inv_mul_iff₀ hs]
     linarith
 
-/-- The `k`-th witness is `1` on the next room. -/
+/-- The {lean}`k`-th witness is $`1` on the next room. -/
 private theorem witness_eq_one {k : ℕ} {x : WithLp 2 (ℝ × ℝ)} (hx : x ∈ room (k + 1)) :
     witness k x = 1 := by
   rw [witness_apply, cutoff.one_of_mem_closedBall
@@ -355,7 +363,7 @@ private theorem witness_eq_one {k : ℕ} {x : WithLp 2 (ℝ × ℝ)} (hx : x ∈
   rw [le_inv_mul_iff₀ hs]
   linarith [hx.1.1]
 
-/-- Every witness is `0` on the first room. -/
+/-- Every witness is $`0` on the first room. -/
 private theorem witness_eq_zero {k : ℕ} {x : WithLp 2 (ℝ × ℝ)} (hx : x ∈ room 0) :
     witness k x = 0 := by
   have hs := roomSide_pos k
@@ -365,8 +373,9 @@ private theorem witness_eq_zero {k : ℕ} {x : WithLp 2 (ℝ × ℝ)} (hx : x �
   rw [witness_apply, step, Real.smoothTransition.zero_of_nonpos, zero_mul]
   exact mul_nonpos_of_nonneg_of_nonpos (inv_pos.2 hs).le (by linarith [hx.1.2])
 
-/-- The support of every witness misses the closure of `Γ`: the witnesses vanish on
-`{x.fst ≤ 4 - 3 · 2⁻ᵏ}`, a neighbourhood of `{x.fst = 0}`. -/
+/-- The support of every witness misses the closure of $`\Gamma`: the witnesses vanish on
+$`\{x \mid x_1 \le 4 - 3 \cdot 2^{-k}\}`, a neighbourhood of
+{lean}`{x : WithLp 2 (ℝ × ℝ) | x.fst = 0}`. -/
 private theorem disjoint_tsupport_witness (k : ℕ) :
     Disjoint (tsupport (witness k : WithLp 2 (ℝ × ℝ) → ℝ)) (closure roomsAndPassagesWall) := by
   have hs := roomSide_pos k
@@ -392,16 +401,16 @@ private theorem disjoint_tsupport_witness (k : ℕ) :
 
 /-! ### The estimates -/
 
-/-- The stretch `(4 - 3 · 2⁻ᵏ, 4 - 2 · 2⁻ᵏ) × (0, w_k)` of the `k`-th passage between the `k`-th
-room and the next. -/
+/-- The stretch $`(4 - 3 \cdot 2^{-k}, 4 - 2 \cdot 2^{-k}) \times (0, w_k)` of the {lean}`k`-th
+passage between the {lean}`k`-th room and the next. -/
 private def stretch (k : ℕ) : Set (WithLp 2 (ℝ × ℝ)) :=
   ofLp ⁻¹' (Ioo (4 - 3 * roomSide k) (4 - 4 * roomSide (k + 1)) ×ˢ Ioo 0 (passageWidth k))
 
 private theorem measurableSet_stretch (k : ℕ) : MeasurableSet (stretch k) :=
   ((isOpen_Ioo.prod isOpen_Ioo).preimage (prod_continuous_ofLp 2 ℝ ℝ)).measurableSet
 
-/-- The only part of the domain between the `k`-th room and the next is the stretch of the `k`-th
-passage. -/
+/-- The only part of the domain between the {lean}`k`-th room and the next is the stretch of the
+{lean}`k`-th passage. -/
 private theorem mem_stretch {k : ℕ} {x : WithLp 2 (ℝ × ℝ)} (hx : x ∈ roomsAndPassages)
     (hxk : x.fst ∈ Ioo (4 - 3 * roomSide k) (4 - 4 * roomSide (k + 1))) : x ∈ stretch k := by
   obtain ⟨j, hj | hj⟩ := mem_roomsAndPassages_iff.1 hx
@@ -439,8 +448,8 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 private theorem measurableSet_room (k : ℕ) : MeasurableSet (room k) :=
   ((isOpen_Ioo.prod isOpen_Ioo).preimage (prod_continuous_ofLp 2 ℝ ℝ)).measurableSet
 
-/-- A function equal to a constant `a` on the `j`-th room has `Lᵖ` norm on the domain at least `|a|`
-times the `p`-th root of the area of that room. -/
+/-- A function equal to a constant {lean}`a` on the {lean}`j`-th room has $`L^p` norm on the domain
+at least $`|a|` times the {lean}`p`-th root of the area of that room. -/
 private theorem le_eLpNorm_of_ae_eq_room (hp : p ≠ (∞ : ℝ≥0∞)) {f : WithLp 2 (ℝ × ℝ) → ℝ}
     {j : ℕ} {a : ℝ} (hf : ∀ᵐ x ∂volume.restrict (room j), f x = a) :
     ENNReal.ofReal (|a| * (roomSide j * roomSide j) ^ p.toReal⁻¹) ≤
@@ -455,7 +464,8 @@ private theorem le_eLpNorm_of_ae_eq_room (hp : p ≠ (∞ : ℝ≥0∞)) {f : Wi
     _ = eLpNorm f p (volume.restrict (room j)) := eLpNorm_congr_ae (hf.mono fun _ hx => hx.symm)
     _ ≤ _ := eLpNorm_mono_measure _ (Measure.restrict_mono (room_subset _) le_rfl)
 
-/-- On each room the value of the `k`-th witness in `W^{1,p}` of the domain is the witness. -/
+/-- On each room the value of the {lean}`k`-th witness in $`W^{1,p}` of the domain is the witness.
+-/
 private theorem value_witness_ae_eq (k j : ℕ) :
     (W1p.value (W1p.restrictL (le_top : roomsAndPassages ≤ ⊤)
       (W1p.ofTestFunctionₗ volume ⊤ p (witness k))) : WithLp 2 (ℝ × ℝ) → ℝ)
@@ -463,8 +473,8 @@ private theorem value_witness_ae_eq (k j : ℕ) :
   ae_restrict_of_ae_restrict_of_subset (room_subset j)
     (W1p.value_restrictL_ofTestFunctionₗ_ae le_top (witness k))
 
-/-- The value of the `k`-th witness in `W^{1,p}` of the domain is `1` on the room after the
-`k`-th. -/
+/-- The value of the {lean}`k`-th witness in $`W^{1,p}` of the domain is $`1` on the room after the
+{lean}`k`-th. -/
 private theorem value_witness_ae_eq_one (k : ℕ) :
     (W1p.value (W1p.restrictL (le_top : roomsAndPassages ≤ ⊤)
       (W1p.ofTestFunctionₗ volume ⊤ p (witness k))) : WithLp 2 (ℝ × ℝ) → ℝ)
@@ -472,7 +482,7 @@ private theorem value_witness_ae_eq_one (k : ℕ) :
   (value_witness_ae_eq k (k + 1)).trans
     (ae_restrict_of_forall_mem (measurableSet_room _) fun _ hx => witness_eq_one hx)
 
-/-- The value of every witness in `W^{1,p}` of the domain is `0` on the first room. -/
+/-- The value of every witness in $`W^{1,p}` of the domain is $`0` on the first room. -/
 private theorem value_witness_ae_eq_zero (k : ℕ) :
     (W1p.value (W1p.restrictL (le_top : roomsAndPassages ≤ ⊤)
       (W1p.ofTestFunctionₗ volume ⊤ p (witness k))) : WithLp 2 (ℝ × ℝ) → ℝ)
@@ -480,8 +490,8 @@ private theorem value_witness_ae_eq_zero (k : ℕ) :
   (value_witness_ae_eq k 0).trans
     (ae_restrict_of_forall_mem (measurableSet_room _) fun _ hx => witness_eq_zero hx)
 
-/-- The witness is `1` on the next room, so its `Lᵖ` norm on the domain is at least the
-`p`-th root of the area of that room. -/
+/-- The witness is $`1` on the next room, so its $`L^p` norm on the domain is at least the
+{lean}`p`-th root of the area of that room. -/
 private theorem le_eLpNorm_value (hp : p ≠ (∞ : ℝ≥0∞)) (k : ℕ) :
     ENNReal.ofReal ((roomSide (k + 1) * roomSide (k + 1)) ^ p.toReal⁻¹) ≤
       eLpNorm (W1p.value (W1p.restrictL
@@ -490,10 +500,10 @@ private theorem le_eLpNorm_value (hp : p ≠ (∞ : ℝ≥0∞)) (k : ℕ) :
   refine le_trans (by rw [abs_one, one_mul])
     (le_eLpNorm_of_ae_eq_room hp (j := k + 1) (a := 1) (value_witness_ae_eq_one k))
 
-/-- Whatever constant `c` is subtracted from it, the `k`-th witness stays at distance at least
-`1 / 2` from `c` on the first room, where it is `0`, or on the room after the `k`-th, where it is
-`1`. So its distance to `c` in `Lᵖ` of the domain is at least half the `p`-th root of the area of
-the smaller of the two rooms. -/
+/-- Whatever constant {lean}`c` is subtracted from it, the {lean}`k`-th witness stays at distance at
+least $`1 / 2` from {lean}`c` on the first room, where it is $`0`, or on the room after the
+{lean}`k`-th, where it is $`1`. So its distance to {lean}`c` in $`L^p` of the domain is at least
+half the {lean}`p`-th root of the area of the smaller of the two rooms. -/
 private theorem le_eLpNorm_value_sub (hp : p ≠ (∞ : ℝ≥0∞)) (k : ℕ) (c : ℝ) :
     ENNReal.ofReal (1 / 2 * (roomSide (k + 1) * roomSide (k + 1)) ^ p.toReal⁻¹) ≤
       eLpNorm (fun x => W1p.value (W1p.restrictL (le_top : roomsAndPassages ≤ ⊤)
@@ -524,7 +534,7 @@ private theorem le_eLpNorm_value_sub (hp : p ≠ (∞ : ℝ≥0∞)) (k : ℕ) (
       rw [hx, Pi.one_apply]
 
 /-- On the domain the gradient of the witness is supported in the stretch of the passage, where it
-is at most `L 2ᵏ`. -/
+is at most $`L 2^k`. -/
 private theorem eLpNorm_gradient_le {L : ℝ} (hL : ∀ τ, ‖deriv Real.smoothTransition τ‖ ≤ L)
     (k : ℕ) :
     eLpNorm (W1p.gradient (W1p.restrictL (le_top : roomsAndPassages ≤ ⊤)
@@ -559,8 +569,8 @@ private theorem eLpNorm_gradient_le {L : ℝ} (hL : ∀ τ, ‖deriv Real.smooth
   rw [Measure.restrict_apply_univ, Measure.restrict_apply (measurableSet_stretch k)]
   exact measure_mono inter_subset_left
 
-/-- The decay of the passage widths beats every power: for `0 < q ≤ 1` and `M ≥ 0`, some `k` has
-`M (2 t^k)^q < 2 t`, with `t = 2^(-(k + 1))`. -/
+/-- The decay of the passage widths beats every power: for $`0 < q \le 1` and $`M \ge 0`, some $`k`
+has $`M (2 t^k)^q < 2 t`, with $`t = 2^{-(k + 1)}`. -/
 private theorem exists_mul_rpow_lt {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) {M : ℝ} (hM : 0 ≤ M) :
     ∃ k : ℕ, M * (2 * roomSide (k + 1) ^ k) ^ q < 2 * roomSide (k + 1) := by
   obtain ⟨K, hK⟩ := exists_pow_lt_of_lt_one (inv_pos.2 (by linarith : (0 : ℝ) < M + 1))
@@ -592,8 +602,8 @@ private theorem exists_mul_rpow_lt {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) {M : �
     _ < 2 * t * 1 := by gcongr; nlinarith
     _ = 2 * t := mul_one _
 
-/-- The real form of the contradiction: with `t = 2^(-(k + 1))`, if `C L (2 t^k)^q < 2 t`, then
-the bound `C (2⁻ᵏ w_k)^q L 2ᵏ` on `‖u_k‖_p` is below the lower bound `(t²)^q`. -/
+/-- The real form of the contradiction: with $`t = 2^{-(k + 1)}`, if $`C L (2 t^k)^q < 2 t`, then
+the bound $`C (2^{-k} w_k)^q L 2^k` on $`\|u_k\|_p` is below the lower bound $`(t^2)^q`. -/
 private theorem mul_rpow_mul_lt {q C L : ℝ} {k : ℕ}
     (hk : C * L * (2 * roomSide (k + 1) ^ k) ^ q < 2 * roomSide (k + 1)) :
     C * ((roomSide k * passageWidth k) ^ q * (L * (roomSide k)⁻¹)) <
@@ -615,8 +625,8 @@ private theorem mul_rpow_mul_lt {q C L : ℝ} {k : ℕ}
           (Real.rpow_pos_of_pos (mul_pos ht ht) _)
     _ = _ := mul_one _
 
-/-- The gradients of the witnesses are small against the area of the next room: for `M ≥ 0` and
-`a > 0` some `k` has `M ‖∇u_k‖_p < a (t²)^(1/p)`, with `t = 2^(-(k + 1))`. -/
+/-- The gradients of the witnesses are small against the area of the next room: for $`M \ge 0` and
+$`a > 0` some $`k` has $`M \|\nabla u_k\|_p < a (t^2)^{1/p}`, with $`t = 2^{-(k + 1)}`. -/
 private theorem exists_mul_eLpNorm_gradient_lt (hp : p ≠ (∞ : ℝ≥0∞)) {M a : ℝ} (hM : 0 ≤ M)
     (ha : 0 < a) :
     ∃ k : ℕ, ENNReal.ofReal M * eLpNorm (W1p.gradient (W1p.restrictL
@@ -639,11 +649,13 @@ private theorem exists_mul_eLpNorm_gradient_lt (hp : p ≠ (∞ : ℝ≥0∞)) {
 
 /-! ### Poincaré–Friedrichs fails -/
 
-/-- **Poincaré–Friedrichs fails on rooms and passages.** For every finite `p ≥ 1` there is no
-constant `C` with `‖u‖_{Lᵖ} ≤ C ‖∇u‖_{Lᵖ}` for all `u ∈ W^{1,p}_Γ` on the domain of rooms and
-passages, `Γ = {0} × (0, 1)` the far side of the first room. The domain is bounded and connected
-and `Γ` is a part of its frontier of positive measure, so it is the Lipschitz hypothesis of
-`TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule` that fails. -/
+/-- *Poincaré–Friedrichs fails on rooms and passages.* For every finite $`p \ge 1` there is no
+constant $`C` with $`\|u\|_{L^p} \le C \|\nabla u\|_{L^p}` for all $`u \in W^{1,p}_{\Gamma}` on the
+domain of rooms and passages, $`\Gamma = \{0\} \times (0, 1)` the far side of the first room. The
+domain is bounded and connected and $`\Gamma` is a part of its frontier of positive measure, so it
+is the Lipschitz hypothesis of
+{name}`TauCeti.W1p.exists_norm_value_le_mul_norm_gradient_of_mem_w1pVanishingOnSubmodule` that
+fails. -/
 theorem not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages (hp : p ≠ (∞ : ℝ≥0∞)) :
     ¬ ∃ C : ℝ, ∀ u ∈ w1pVanishingOnSubmodule volume roomsAndPassages p roomsAndPassagesWall,
       ‖W1p.value u‖ ≤ C * ‖W1p.gradient u‖ := by
@@ -668,12 +680,13 @@ theorem not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages (hp : p ≠ 
 
 /-! ### Poincaré–Wirtinger fails -/
 
-/-- **Poincaré–Wirtinger fails on rooms and passages.** For every finite `p ≥ 1` there is no
-constant `C` such that every `u ∈ W^{1,p}` on the domain of rooms and passages lies within
-`C ‖∇u‖_{Lᵖ}` of some constant in `Lᵖ`. The domain is bounded and connected, so it is the Lipschitz
-hypothesis of `TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomainWith` that
-fails: boundedness, finite measure and connectedness alone do not give a Poincaré–Wirtinger
-inequality, whichever constant is subtracted. -/
+/-- *Poincaré–Wirtinger fails on rooms and passages.* For every finite $`p \ge 1` there is no
+constant $`C` such that every $`u \in W^{1,p}` on the domain of rooms and passages lies within
+$`C \|\nabla u\|_{L^p}` of some constant in $`L^p`. The domain is bounded and connected, so it is
+the Lipschitz hypothesis of
+the Poincaré–Wirtinger theorem for bounded connected Lipschitz domains that fails:
+boundedness, finite measure and connectedness alone do not give a Poincaré–Wirtinger inequality,
+whichever constant is subtracted. -/
 theorem not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages (hp : p ≠ (∞ : ℝ≥0∞)) :
     ¬ ∃ C : ℝ, ∀ u : W1p volume roomsAndPassages p, ∃ c : ℝ,
       eLpNorm (fun x => W1p.value u x - c) p
@@ -687,10 +700,10 @@ theorem not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages (hp : p �
   exact ((le_eLpNorm_value_sub hp k c).trans (hc.trans
     (mul_le_mul' (ENNReal.ofReal_le_ofReal (le_max_left C 0)) le_rfl))).not_gt hk
 
-/-- **The mean-zero Poincaré inequality fails on rooms and passages.** For every finite `p ≥ 1`
-and every set `S`, in particular for the domain itself, there is no constant `C` with
-`‖u - ⨍_S u‖_{Lᵖ} ≤ C ‖∇u‖_{Lᵖ}` for all `u ∈ W^{1,p}` on the domain of rooms and passages, in
-contrast with `TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomainWith` on
+/-- *The mean-zero Poincaré inequality fails on rooms and passages.* For every finite $`p \ge 1` and
+every set {lean}`S`, in particular for the domain itself, there is no constant $`C` with
+$`\|u - ⨍_S u\|_{L^p} \le C \|\nabla u\|_{L^p}` for all $`u \in W^{1,p}` on the domain of rooms and
+passages, in contrast with the Poincaré–Wirtinger theorem for bounded connected Lipschitz domains on
 bounded connected Lipschitz domains. -/
 theorem not_exists_eLpNorm_value_sub_setAverage_le_roomsAndPassages (hp : p ≠ (∞ : ℝ≥0∞))
     (S : Set (WithLp 2 (ℝ × ℝ))) :
@@ -700,7 +713,7 @@ theorem not_exists_eLpNorm_value_sub_setAverage_le_roomsAndPassages (hp : p ≠ 
         ENNReal.ofReal C * ‖W1p.gradient u‖ₑ := fun ⟨C, hC⟩ =>
   not_exists_forall_exists_eLpNorm_value_sub_le_roomsAndPassages hp ⟨C, fun u => ⟨_, hC u⟩⟩
 
-/-- **Rooms and passages is not a Lipschitz domain**, with any constant: otherwise the
+/-- *Rooms and passages is not a Lipschitz domain*, with any constant: otherwise the
 Poincaré–Friedrichs inequality would hold on it. -/
 theorem not_isLipschitzDomainWith_roomsAndPassages (L : ℝ≥0) :
     ¬ (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))).IsLipschitzDomainWith L := fun hΩ => by
@@ -715,7 +728,7 @@ theorem not_isLipschitzDomainWith_roomsAndPassages (L : ℝ≥0) :
       isConnected_roomsAndPassages.isPreconnected hΓ
   exact not_exists_norm_value_le_mul_norm_gradient_roomsAndPassages ENNReal.ofNat_ne_top ⟨C, hC⟩
 
-/-- **Rooms and passages is not a Lipschitz domain**: its frontier is compact, so a Lipschitz
+/-- *Rooms and passages is not a Lipschitz domain*: its frontier is compact, so a Lipschitz
 domain structure would have a uniform Lipschitz constant. -/
 theorem not_isLipschitzDomain_roomsAndPassages :
     ¬ (roomsAndPassages : Set (WithLp 2 (ℝ × ℝ))).IsLipschitzDomain ℝ := fun h => by

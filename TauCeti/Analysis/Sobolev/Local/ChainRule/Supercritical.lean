@@ -12,58 +12,67 @@ import TauCeti.Analysis.Sobolev.Local.Multiplication
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Supercritical
 import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Composition of local Sobolev maps for `kp > 2`, including `p ≤ 2`
+# Composition of local Sobolev maps for $`kp > 2`, including $`p \le 2`
 
-Let `Ω ⊆ ℂ` be open, let `1 < p` and `k p > 2`, and let `F` and `G` be finite-dimensional. If
-`u ∈ W^{k,p}_loc(Ω, F)` is continuous on `Ω` and `g : F → G` is `Cᵏ` on an open set `W`
-containing `u '' Ω`, then `g ∘ u ∈ W^{k,p}_loc(Ω, G)`. The range `p > 2` is
-`TauCeti.MemWkpLoc.contDiffOn_comp_succ`, which is derived from this theorem; the new range is
-`p ≤ 2`, for instance `k = 2` and `p = 4/3`. By Morrey's embedding for `kp > 2`
-(`TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul`) every member of `W^{k,p}_loc` has a
-continuous representative. For globally `Cᵏ` maps `g`
-(`TauCeti.MemWkpLoc.contDiff_comp_of_two_lt_mul`) continuity is therefore no restriction; in
-general the continuous representative must also map `Ω` into `W`.
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`1 < p` and $`k p > 2`, and let $`F` and $`G` be
+finite-dimensional. If $`u \in W^{k,p}_{\mathrm{loc}}(\Omega, F)` is continuous on $`\Omega` and
+$`g : F \to G` is $`C^k` on an open set $`W` containing $`u '' \Omega`, then
+$`g \circ u \in W^{k,p}_{\mathrm{loc}}(\Omega, G)`. The range $`p > 2` is
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Higher")}`TauCeti.MemWkpLoc.contDiffOn_comp_succ`,
+which is derived from this theorem; the new range is $`p \le 2`, for instance $`k = 2` and
+$`p = 4/3`. By Morrey's embedding for $`kp > 2`
+({name}`TauCeti.MemWkpLoc.exists_continuousOn_ae_eq_of_two_lt_mul`) every member of
+$`W^{k,p}_{\mathrm{loc}}` has a continuous representative. For globally $`C^k` maps $`g`
+({forward}`TauCeti.MemWkpLoc.contDiff_comp_of_two_lt_mul`) continuity is therefore no restriction;
+in general the continuous representative must also map $`\Omega` into $`W`.
 
-Without continuity, `kp > 2` cannot be dropped at `k = 1`: for `p = 4/3` the function
-`u = |z|^{-2/5}` is in `W^{1,4/3}` near `0` while `u²` is not. For continuous `u` at `k = 1`,
-`TauCeti.MemWkpLoc.contDiffOn_comp` covers every `p`.
+Without continuity, $`kp > 2` cannot be dropped at $`k = 1`: for $`p = 4/3` the function
+$`u = |z|^{-2/5}` is in $`W^{1,4/3}` near $`0` while $`u^2` is not. For continuous $`u` at $`k = 1`,
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule")}`TauCeti.MemWkpLoc.contDiffOn_comp`
+covers every $`p`.
 
 ## Proof
 
-The weak derivative of `g ∘ u` is `Dg(u) ∘ Du`. For `p ≤ 2` the factor `Du` lies only in
-`W^{k-1,p}_loc` with `(k - 1) p` possibly at most `2`, so the products of
-`TauCeti.Analysis.Sobolev.Local.Multiplication.Supercritical` do not apply to `Dg(u) ∘ Du`
-directly: they do not see that `Dg(u)` is bounded. Instead the proof establishes, by induction on
-`m ≤ k`, the more general statement that `B(g ∘ u, v) ∈ W^{m,p}_loc` for every continuous
-bilinear map `B`, every `g` that is `Cᵐ` on `W` and every `v ∈ W^{b,p}_loc` with `m ≤ b` and
-`(b + k - m) p > 2`. The weak Leibniz rule gives
+The weak derivative of $`g \circ u` is $`Dg(u) \circ Du`. For $`p \le 2` the factor $`Du` lies only
+in $`W^{k-1,p}_{\mathrm{loc}}` with $`(k - 1) p` possibly at most $`2`, so the products of
+{module}`TauCeti.Analysis.Sobolev.Local.Multiplication.Supercritical` do not apply to
+$`Dg(u) \circ Du` directly: they do not see that $`Dg(u)` is bounded. Instead the proof establishes,
+by induction on $`m \le k`, the more general statement that
+$`B(g \circ u, v) \in W^{m,p}_{\mathrm{loc}}` for every continuous bilinear map $`B`, every $`g`
+that is $`C^m` on $`W` and every $`v \in W^{b,p}_{\mathrm{loc}}` with $`m \le b` and
+$`(b + k - m) p > 2`. The weak Leibniz rule gives
 
-`D B(g ∘ u, v) = B(Dg(u) ∘ Du, v) + B(g ∘ u, Dv)`.
+$`D B(g \circ u, v) = B(Dg(u) \circ Du, v) + B(g \circ u, Dv)`.
 
-The second term is the statement at order `m - 1` for `Dv ∈ W^{b-1,p}_loc`. The first is
-`Φ(Du, v)` evaluated at `Dg(u)`, for a fixed continuous bilinear map `Φ`; the product
-`Φ(Du, v)` lies in `W^{m-1,p}_loc` by `TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul`, since
-`(k - 1 + b - (m - 1)) p > 2`, and the statement at order `m - 1` for the `C^{m-1}` map `Dg`
-applies to it. The Leibniz rule itself uses that `g ∘ u` is continuous and lies in
-`W^{1,r}_loc` for some `r > 2` (`TauCeti.MemWkpLoc.exists_two_lt_memWkpLoc_one_of_two_lt_mul`).
-The case `B(x, c) = c x` and `v = 1` gives the theorem.
+The second term is the statement at order $`m - 1` for $`Dv \in W^{b-1,p}_{\mathrm{loc}}`. The first
+is $`\Phi(Du, v)` evaluated at $`Dg(u)`, for a fixed continuous bilinear map $`\Phi`; the product
+$`\Phi(Du, v)` lies in $`W^{m-1,p}_{\mathrm{loc}}` by
+{name}`TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul`, since $`(k - 1 + b - (m - 1)) p > 2`, and the
+statement at order $`m - 1` for the $`C^{m-1}` map $`Dg` applies to it. The Leibniz rule itself uses
+that $`g \circ u` is continuous and lies in $`W^{1,r}_{\mathrm{loc}}` for some $`r > 2`
+({name}`TauCeti.MemWkpLoc.exists_two_lt_memWkpLoc_one_of_two_lt_mul`). The case $`B(x, c) = c x` and
+$`v = 1` gives the theorem.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`: composition with maps that are `Cᵏ` on an
-  open neighbourhood of the image, for `kp > 2`.
-* `TauCeti.MemWkpLoc.contDiff_comp_of_two_lt_mul`: composition with globally `Cᵏ` maps.
-* `TauCeti.MemWkpLoc.contDiffOn_comp_graph_of_two_lt_mul`: the domain-dependent composition
-  `z ↦ g(z, u z)`.
-* `TauCeti.HasWeakFDerivOn.bilin_comp_of_two_lt_mul`: the weak Leibniz rule for `B(g ∘ u, v)`.
+* {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`: composition with maps that are $`C^k`
+  on an open neighbourhood of the image, for $`kp > 2`.
+* {forward}`TauCeti.MemWkpLoc.contDiff_comp_of_two_lt_mul`: composition with globally $`C^k` maps.
+* {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_graph_of_two_lt_mul`: the domain-dependent composition
+  $`z \mapsto g(z, u z)`.
+* {forward}`TauCeti.HasWeakFDerivOn.bilin_comp_of_two_lt_mul`: the weak Leibniz rule for
+  $`B(g \circ u, v)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, second edition, Theorem 4.39.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, second edition, Theorem 4.39.
 -/
 
 public noncomputable section
@@ -78,11 +87,13 @@ universe uF uG uH
 variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {Ω : Opens ℂ}
 
-/-- **The weak Leibniz rule for `B(g ∘ u, v)` for `kp > 2`.** Let `1 < p` and `k p > 2`, let
-`u ∈ W^{k,p}_loc(Ω)` be continuous with weak derivative `Du`, let `g` be `C¹` on an open set `W`
-containing `u '' Ω`, and let `v ∈ W^{1,p}_loc(Ω)` have weak derivative `Dv`. Then
-`B(Dg(u) ∘ Du, v) + B(g ∘ u, Dv)` is a weak derivative of `B(g ∘ u, v)` on `Ω`. The factor
-`g ∘ u` is locally bounded, and `u` lies in `W^{1,r}_loc` for some `r > 2`. -/
+/-- *The weak Leibniz rule for $`B(g \circ u, v)` for $`kp > 2`.* Let $`1 < p` and $`k p > 2`, let
+$`u \in W^{k,p}_{\mathrm{loc}}(\Omega)` be continuous with weak derivative {lean}`Du`, let {lean}`g`
+be $`C^1` on an open set {lean}`W` containing $`u '' \Omega`, and let
+$`v \in W^{1,p}_{\mathrm{loc}}(\Omega)` have weak derivative {lean}`Dv`. Then
+$`B(Dg(u) \circ Du, v) + B(g \circ u, Dv)` is a weak derivative of $`B(g \circ u, v)` on {lean}`Ω`.
+The factor $`g \circ u` is locally bounded, and {lean}`u` lies in $`W^{1,r}_{\mathrm{loc}}` for some
+$`r > 2`. -/
 theorem HasWeakFDerivOn.bilin_comp_of_two_lt_mul {G V H : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [CompleteSpace G] [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V]
@@ -115,11 +126,12 @@ theorem HasWeakFDerivOn.bilin_comp_of_two_lt_mul {G V H : Type*} [NormedAddCommG
     ((hur.memWkpLoc_of_hasWeakFDerivOn hDu).memLpLoc.continuousOn_clm_comp hDgc) hDv
     hv.memLpLoc (hv.memWkpLoc_of_hasWeakFDerivOn hDv).memLpLoc
 
-/-- The general statement behind `TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`: for
-`u ∈ W^{k,p}_loc` continuous with `1 < p` and `kp > 2`, a map `g` that is `Cᵐ` on `W ⊇ u '' Ω`
-with `m ≤ k`, and `v ∈ W^{b,p}_loc` with `m ≤ b` and `(b + k - m) p > 2`, the product
-`B(g ∘ u, v)` is in `W^{m,p}_loc`. The values of `g`, `v` and `B` lie in a universe at least that
-of `F`, so that the statement is closed under the passage from `g` to `fderiv ℝ g`. -/
+/-- The general statement behind {forward}`TauCeti.MemWkpLoc.contDiffOn_comp_of_two_lt_mul`: for
+$`u \in W^{k,p}_{\mathrm{loc}}` continuous with $`1 < p` and $`kp > 2`, a map {lean}`g` that is
+$`C^m` on $`W \supseteq u '' \Omega` with $`m \le k`, and $`v \in W^{b,p}_{\mathrm{loc}}` with
+$`m \le b` and $`(b + k - m) p > 2`, the product $`B(g \circ u, v)` is in $`W^{m,p}_{\mathrm{loc}}`.
+The values of {lean}`g`, {lean}`v` and {lean}`B` lie in a universe at least that of {lean}`F`, so
+that the statement is closed under the passage from {lean}`g` to {lean}`fderiv ℝ g`. -/
 private theorem MemWkpLoc.bilin_comp_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {u : ℂ → F} {W : Set F} (hu : MemWkpLoc p Ω k u)
     (huc : ContinuousOn u Ω) (hW : IsOpen W) (huW : MapsTo u Ω W) (m : ℕ) (hmk : m ≤ k)
@@ -164,10 +176,10 @@ private theorem MemWkpLoc.bilin_comp_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k
 
 variable {G : Type uG} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **Composition of continuous local Sobolev maps for `kp > 2`.** Let `1 < p` and `k p > 2`. If
-`u` is continuous on `Ω` and belongs to `W^{k,p}_loc(Ω)`, and `g` is `Cᵏ` on an open set `W`
-containing `u '' Ω`, then `g ∘ u` belongs to `W^{k,p}_loc(Ω)`. This includes `p ≤ 2` for
-`k ≥ 2`. -/
+/-- *Composition of continuous local Sobolev maps for $`kp > 2`.* Let $`1 < p` and $`k p > 2`. If
+{lean}`u` is continuous on {lean}`Ω` and belongs to $`W^{k,p}_{\mathrm{loc}}(\Omega)`, and {lean}`g`
+is $`C^k` on an open set {lean}`W` containing $`u '' \Omega`, then $`g \circ u` belongs to
+$`W^{k,p}_{\mathrm{loc}}(\Omega)`. This includes $`p \le 2` for $`k \ge 2`. -/
 theorem MemWkpLoc.contDiffOn_comp_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {u : ℂ → F} {g : F → G} {W : Set F} (hu : MemWkpLoc p Ω k u)
     (huc : ContinuousOn u Ω) (hW : IsOpen W) (hg : ContDiffOn ℝ k g W) (huW : MapsTo u Ω W) :
@@ -185,17 +197,19 @@ theorem MemWkpLoc.contDiffOn_comp_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : 
   refine e.comp_memWkpLoc_iff.1 (h.congr fun z _ => ?_)
   simp [B]
 
-/-- **Composition of continuous local Sobolev maps with globally `Cᵏ` maps for `kp > 2`.** Let
-`1 < p` and `k p > 2`. If `u` is continuous on `Ω` and belongs to `W^{k,p}_loc(Ω)`, and `g` is
-`Cᵏ`, then `g ∘ u` belongs to `W^{k,p}_loc(Ω)`. -/
+/-- *Composition of continuous local Sobolev maps with globally $`C^k` maps for $`kp > 2`.* Let
+$`1 < p` and $`k p > 2`. If {lean}`u` is continuous on {lean}`Ω` and belongs to
+$`W^{k,p}_{\mathrm{loc}}(\Omega)`, and {lean}`g` is $`C^k`, then $`g \circ u` belongs to
+$`W^{k,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem MemWkpLoc.contDiff_comp_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {u : ℂ → F} {g : F → G} (hu : MemWkpLoc p Ω k u)
     (huc : ContinuousOn u Ω) (hg : ContDiff ℝ k g) : MemWkpLoc p Ω k (fun z => g (u z)) :=
   hu.contDiffOn_comp_of_two_lt_mul hp hkp huc isOpen_univ hg.contDiffOn (mapsTo_univ _ _)
 
-/-- **Composition with domain dependence for `kp > 2`.** Let `1 < p` and `k p > 2`. If `u` is
-continuous on `Ω` and belongs to `W^{k,p}_loc(Ω)`, and `g : ℂ × F → G` is `Cᵏ` on an open set
-containing the graph of `u` over `Ω`, then `z ↦ g (z, u z)` belongs to `W^{k,p}_loc(Ω)`. -/
+/-- *Composition with domain dependence for $`kp > 2`.* Let $`1 < p` and $`k p > 2`. If {lean}`u` is
+continuous on {lean}`Ω` and belongs to $`W^{k,p}_{\mathrm{loc}}(\Omega)`, and
+$`g : \mathbb{C} \times F \to G` is $`C^k` on an open set containing the graph of {lean}`u` over
+{lean}`Ω`, then {lean}`fun z ↦ g (z, u z)` belongs to $`W^{k,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem MemWkpLoc.contDiffOn_comp_graph_of_two_lt_mul {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {u : ℂ → F} {g : ℂ × F → G} {W : Set (ℂ × F)}
     (hu : MemWkpLoc p Ω k u) (huc : ContinuousOn u Ω) (hW : IsOpen W) (hg : ContDiffOn ℝ k g W)

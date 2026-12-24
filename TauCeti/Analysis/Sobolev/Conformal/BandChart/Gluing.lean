@@ -12,6 +12,9 @@ import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a cylinder operator into the end of an operator on a domain with a band chart
@@ -21,129 +24,143 @@ solution breaks off a Floer cylinder at one of its ends. Gluing reverses the bre
 long neck it produces a solution near the broken configuration, by a Newton iteration starting from
 the pre-glued map. Its linear input is a right inverse of the linearized operator along the
 pre-glued map, bounded independently of the neck length. This file proves that estimate for
-first-order operators on a domain `U` of the plane with a conformal band chart `φ`
-(`TauCeti.ConformalBandChart`), the chart of the end into which the cylinder is glued. The end
+first-order operators on a domain $`U` of the plane with a conformal band chart $`\varphi`
+({name}`TauCeti.ConformalBandChart`), the chart of the end into which the cylinder is glued. The end
 charts of the pair of pants and the end lift of the PSS planes are such charts.
 
-The estimate is proved for every exponent `1 ≤ p < ∞`. Sections and values on `U` are compared
-with those on the strip through an `Lᵖ` scale `a` of a measure `μ` on `U`
-(`TauCeti.ConformalBandChart.IsLpScale`) and its `Lᵖ` isometry `L : Lᵖ(strip) ≃ Lᵖ(U, μ)`
-(`TauCeti.ConformalBandChart.IsLpScale.lpEquiv`). The operator `D` on `U` is realized on a space
-`E ⊆ Lᵖ(U, μ; V × V × V)` of jets, such as a Sobolev space of `U`, with values in `Lᵖ(U, μ; W)`,
-through a coefficient field `M` essentially bounded for `μ`, and the operator `D_N` of the cylinder
-from `W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.W1p`) to `Lᵖ` through an essentially bounded
-coefficient field `N` (`TauCeti.jetOperator`). The two settings of the Floer operator are instances:
+The estimate is proved for every exponent $`1 \le p < \infty`. Sections and values on $`U` are
+compared with those on the strip through an $`L^p` scale $`a` of a measure $`\mu` on $`U`
+({name}`TauCeti.ConformalBandChart.IsLpScale`) and its $`L^p` isometry
+$`L : L^p(\text{strip}) \simeq L^p(U, \mu)` ({name}`TauCeti.ConformalBandChart.IsLpScale.lpEquiv`).
+The operator $`D` on $`U` is realized on a space $`E \subseteq L^p(U, \mu; V \times V \times V)` of
+jets, such as a Sobolev space of $`U`, with values in $`L^p(U, \mu; W)`, through a coefficient field
+$`M` essentially bounded for $`\mu`, and the operator $`D_N` of the cylinder from
+$`W^{1,p}(\mathbb{R} \times S^1, V)` ({name}`TauCeti.CylinderSobolev.W1p`) to $`L^p` through an
+essentially bounded coefficient field $`N` ({name}`TauCeti.jetOperator`). The two settings of the
+Floer operator are instances:
 
-* **`W^{1,2}`**, of the conformal scale `r` and Lebesgue measure on `U`
-  (`TauCeti.ConformalBandChart.isLpScale_scale`), with `E = W^{1,2}_0(U, V)` normed by the conformal
-  jets of a weight `ρ` (`TauCeti.ConformalSobolev.H1`), the setting of the Fredholm and index
-  theory; the statements are
-  `TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
-  and `TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`;
-* **`W^{1,p}`**, of the area scale `(r √ρ) ^ (2 / p)` and the area measure `ρ ds dt`
-  (`TauCeti.ConformalBandChart.isLpScale_areaScale`), with `E = W^{1,p}_0(U, V)` of the metric
-  `ρ (ds² + dt²)` (`TauCeti.ConformalSobolev.W1p`), the setting of the Newton iteration for
-  `p > 2`.
+* *$`W^{1,2}`*, of the conformal scale $`r` and Lebesgue measure on $`U`
+  ({name}`TauCeti.ConformalBandChart.isLpScale_scale`), with $`E = W^{1,2}_0(U, V)` normed by the
+  conformal jets of a weight $`\rho` ({name}`TauCeti.ConformalSobolev.H1`), the setting of the
+  Fredholm and index theory; the statements are
+  {forward}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
+  and
+  {forward}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`;
+* *$`W^{1,p}`*, of the area scale $`(r \sqrt{\rho})^{2 / p}` and the area measure $`\rho ds dt`
+  ({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p")}`TauCeti.ConformalBandChart.isLpScale_areaScale`),
+  with $`E = W^{1,p}_0(U, V)` of the metric $`\rho (ds^2 + dt^2)`
+  ({name (scope := "TauCeti.Analysis.Sobolev.Conformal.W1p")}`TauCeti.ConformalSobolev.W1p`), the
+  setting of the Newton iteration for $`p > 2`.
 
-The height of a point `z ≠ c` of the end is the first band coordinate `ψ(z).1`
-(`TauCeti.ConformalBandChart.fst_bandCoord_chart`). The ends match: read along `φ` with a jet
-coefficient `Λ₁`, such as that of the transfer with the cutoff `1`
-(`TauCeti.ConformalBandChart.transferCoeff`, `TauCeti.ConformalBandChart.areaTransferCoeff`), the
-coefficient field of `D` tends to `G(t)` as the height `s → +∞`, and `N(s, t)` tends to `G(t)` as
-`s → -∞`, uniformly in `t`. Gluing along a neck of length `2R` gives an operator `D'` on `U` whose
-coefficient field `M'` is `M` below the height `R` and, read along `φ`, the translate
-`N(s - 2R, t)` beyond it.
+The height of a point $`z \ne c` of the end is the first band coordinate $`\psi(z)_1`
+({name}`TauCeti.ConformalBandChart.fst_bandCoord_chart`). The ends match: read along $`\varphi` with
+a jet coefficient $`\Lambda_1`, such as that of the transfer with the cutoff $`1`
+({name}`TauCeti.ConformalBandChart.transferCoeff`,
+{name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p")}`TauCeti.ConformalBandChart.areaTransferCoeff`),
+the coefficient field of $`D` tends to $`G(t)` as the height $`s \to +\infty`, and $`N(s, t)` tends
+to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Gluing along a neck of length $`2R` gives an
+operator $`D'` on $`U` whose coefficient field $`M'` is $`M` below the height $`R` and, read along
+$`\varphi`, the translate $`N(s - 2R, t)` beyond it.
 
-The splicing moves sections of the cylinder to `U` by a **far-end transfer**: a bounded operator
-`Tr : W^{1,p}(ℝ × S¹, V) → E` which, as an operator on `Lᵖ` jets, is the first-order operator of a
-bounded jet coefficient `Λ` followed by `L`, where `Λ` is `Λ₁` beyond some height `b`. The
-transfers along the chart with a cutoff that is `1` to first order beyond `b`
-(`TauCeti.ConformalBandChart.transferH1`, `TauCeti.ConformalBandChart.transferW1p`) are such
-transfers, and the end cutoffs of the pair of pants and of the PSS planes provide them.
+The splicing moves sections of the cylinder to $`U` by a *far-end transfer*: a bounded operator
+$`\operatorname{Tr} : W^{1,p}(\mathbb{R} \times S^1, V) \to E` which, as an operator on $`L^p` jets,
+is the first-order operator of a bounded jet coefficient $`\Lambda` followed by $`L`, where
+$`\Lambda` is $`\Lambda_1` beyond some height $`b`. The transfers along the chart with a cutoff that
+is $`1` to first order beyond $`b` ({name}`TauCeti.ConformalBandChart.transferH1`,
+{name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p")}`TauCeti.ConformalBandChart.transferW1p`)
+are such transfers, and the end cutoffs of the pair of pants and of the PSS planes provide them.
 
-**Stabilized gluing.** The pieces need not be onto. Choose bounded linear maps
-`ι₁ : S₁ → Lᵖ(U, μ)` and `ι₂ : S₂ → Lᵖ`, the *stabilizers*, such that the stabilized operators
-`(ξ, σ) ↦ D ξ + ι₁ σ` and `(ξ, σ) ↦ D_N ξ + ι₂ σ` are onto, and suppose that the sections `ι₂ σ₂`
-vanish for `s < -T`, so that they stay away from the end of the cylinder that is glued. The glued
-operator is stabilized by `j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)`, the second term read on `U`
-by `L` (`TauCeti.ConformalBandChart.IsLpScale.endGluedStabilizer`; on `W^{1,2}`,
-`TauCeti.ConformalBandChart.endGluedStabilizer`). Nothing is assumed about the support of `ι₁`: the
-piece on `U` of the spliced inverse below is not cut off.
+*Stabilized gluing.* The pieces need not be onto. Choose bounded linear maps
+$`\iota_1 : S_1 \to L^p(U, \mu)` and $`\iota_2 : S_2 \to L^p`, the _stabilizers_, such that the
+stabilized operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` are onto, and suppose that the sections
+$`\iota_2 \sigma_2` vanish for $`s < -T`, so that they stay away from the end of the cylinder that
+is glued. The glued operator is stabilized by
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`, the second
+term read on $`U` by $`L` ({forward}`TauCeti.ConformalBandChart.IsLpScale.endGluedStabilizer`; on
+$`W^{1,2}`, {forward}`TauCeti.ConformalBandChart.endGluedStabilizer`). Nothing is assumed about the
+support of $`\iota_1`: the piece on $`U` of the spliced inverse below is not cut off.
 
-**The main theorem**
-(`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`):
-if the stabilized operators of `D` and `D_N` have bounded linear right inverses, then for every
-bound `B` there are `δ > 0`, `R₀` and `C` such that for `R ≥ R₀` every `D'` whose coefficient field
-is bounded by `B` and is, almost everywhere, within `δ` of `M` below `R` and of the translated `N`
-beyond `R` has a stabilized operator `(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with a bounded linear right
-inverse of norm at most `C`. For surjective pieces no stabilizer is needed, and `D'` itself has such
-a right inverse
-(`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`);
-this is the case of zero stabilizers. The tolerance `δ` is there for operators that are only
+*The main theorem*
+({forward (full := TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing)}`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`):
+if the stabilized operators of $`D` and $`D_N` have bounded linear right inverses, then for every
+bound $`B` there are $`\delta > 0`, $`R_0` and $`C` such that for $`R \ge R_0` every $`D'` whose
+coefficient field is bounded by $`B` and is, almost everywhere, within $`\delta` of $`M` below $`R`
+and of the translated $`N` beyond $`R` has a stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with a bounded linear right
+inverse of norm at most $`C`. For surjective pieces no stabilizer is needed, and $`D'` itself has
+such a right inverse
+({forward}`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`);
+this is the case of zero stabilizers. The tolerance $`\delta` is there for operators that are only
 approximately glued, such as the linearization along a pre-glued map, which is that of the solution
-on `U` well below the neck, that of the translated cylinder well beyond it, and close to both in
+on $`U` well below the neck, that of the translated cylinder well beyond it, and close to both in
 between, where both maps are close to the asymptotic orbit.
 
-**The spliced inverse.** Let `Q₁` and `Q₂` be right inverses of the stabilized operators of `D`
-and of the translated cylinder operator `D_{N(· - 2R, ·)}`, the latter stabilized by the
-translated `ι₂`. For `η ∈ Lᵖ(U, μ)`, the piece `(ξ₁, σ₁) = Q₁ η` solves `D' ξ₁ + ι₁ σ₁ = η` up to
-the error of `D'` against `D` below `R`, but beyond `R`, where `D'` is the cylinder operator, it
-does not solve anything. The cylinder piece corrects this: `(ξ₂, σ₂) = Q₂ h` solves the stabilized
-cylinder equation for the part `h` beyond `R` of `η - D' ξ₁ - ι₁ σ₁`, read along the chart by
-`L⁻¹`, and `ξ₂` is cut off by the slowly varying cutoff
-`β_R(s) = Real.smoothTransition (2s / R - 1)` (`TauCeti.slowCutoff`), equal to `0` below `R / 2`
-and to `1` beyond `R`, before the far-end transfer to `U`. Once `R ≥ T`, the translated sections
-`ι₂ σ₂` vanish below `R`, where the cutoff is not `1`, so the cutoff does not affect them. Then
-the stabilized operator of `D'` applied to `Q₀ η = (ξ₁ + Tr (β_R ξ₂), σ₁, σ₂)` differs from `η` by:
+*The spliced inverse.* Let $`Q_1` and $`Q_2` be right inverses of the stabilized operators of $`D`
+and of the translated cylinder operator $`D_{N(\cdot - 2R, \cdot)}`, the latter stabilized by the
+translated $`\iota_2`. For $`\eta \in L^p(U, \mu)`, the piece $`(\xi_1, \sigma_1) = Q_1 \eta` solves
+$`D' \xi_1 + \iota_1 \sigma_1 = \eta` up to the error of $`D'` against $`D` below $`R`, but beyond
+$`R`, where $`D'` is the cylinder operator, it does not solve anything. The cylinder piece corrects
+this: $`(\xi_2, \sigma_2) = Q_2 h` solves the stabilized cylinder equation for the part $`h` beyond
+$`R` of $`\eta - D' \xi_1 - \iota_1 \sigma_1`, read along the chart by $`L^{-1}`, and $`\xi_2` is
+cut off by the slowly varying cutoff $`\beta_R(s) = \operatorname{smoothTransition}(2s / R - 1)`,
+with {name}`Real.smoothTransition` ({name}`TauCeti.slowCutoff`), equal to $`0` below $`R / 2` and to
+$`1` beyond $`R`, before the far-end transfer to $`U`. Once $`R \ge T`, the translated sections
+$`\iota_2 \sigma_2` vanish below $`R`, where the cutoff is not $`1`, so the cutoff does not affect
+them. Then the stabilized operator of $`D'` applied to
+$`Q_0 \eta = (\xi_1 + \operatorname{Tr}(\beta_R \xi_2), \sigma_1, \sigma_2)` differs from $`\eta`
+by:
 
-* the error of `D'` against `D` below `R`, of norm at most `δ ‖ξ₁‖`;
-* the error of the cylinder piece where `β_R ≠ 0`, which by
-  `TauCeti.StripSobolev.norm_jetOperator_cutoffL_sub_le` is at most `(ε + 2 L B τ / R) ‖ξ₂‖`,
-  where `B` bounds `M'`, `τ` bounds the jet coefficient `Λ` of the far-end transfer and `2 L / R`
-  the derivative of `β_R`. Here `ε` bounds the difference of the coefficient field of `D'` read
-  along the chart with `Λ` and the translated cylinder field on the support of `β_R`: beyond `R` it
-  is at most `δ`, and between `R / 2` and `R` both are close to `G`
-  (`TauCeti.ConformalBandChart.ae_norm_comp_sub_le`).
+* the error of $`D'` against $`D` below $`R`, of norm at most $`\delta \|\xi_1\|`;
+* the error of the cylinder piece where $`\beta_R \ne 0`, which by
+  {name}`TauCeti.StripSobolev.norm_jetOperator_cutoffL_sub_le` is at most
+  $`(\varepsilon + 2 L B \tau / R) \|\xi_2\|`, where $`B` bounds $`M'`, $`\tau` bounds the jet
+  coefficient $`\Lambda` of the far-end transfer and $`2 L / R` the derivative of $`\beta_R`. Here
+  $`\varepsilon` bounds the difference of the coefficient field of $`D'` read along the chart with
+  $`\Lambda` and the translated cylinder field on the support of $`\beta_R`: beyond $`R` it is at
+  most $`\delta`, and between $`R / 2` and $`R` both are close to $`G`
+  ({forward}`TauCeti.ConformalBandChart.ae_norm_comp_sub_le`).
 
-No cutoff is applied to the piece on `U`: the cylinder piece takes up everything beyond `R`. For
-`δ` small and `R` large the error is at most `1 / 2` in operator norm, and the Neumann series
-corrects `Q₀` to an exact right inverse of norm at most `2 ‖Q₀‖`
-(`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_le_half`). The jet coefficient of the
-far-end transfer is `Λ₁` beyond the height `b`, so once `R ≥ 2 b` it does not affect the cut-off
-cylinder piece, which lives beyond `R / 2`. The `Lᵖ` isometry `L` carries the operator of the
-coefficient field `M'` after the transfer to the operator on the strip of `M' ∘ φ` composed with
-`Λ` (`TauCeti.ConformalBandChart.IsLpScale.jetOperator_lpEquiv_jetOperator`), which is where the
+No cutoff is applied to the piece on $`U`: the cylinder piece takes up everything beyond $`R`. For
+$`\delta` small and $`R` large the error is at most $`1 / 2` in operator norm, and the Neumann
+series corrects $`Q_0` to an exact right inverse of norm at most $`2 \|Q_0\|`
+({name}`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_le_half`). The jet coefficient
+of the far-end transfer is $`\Lambda_1` beyond the height $`b`, so once $`R \ge 2 b` it does not
+affect the cut-off cylinder piece, which lives beyond $`R / 2`. The $`L^p` isometry $`L` carries the
+operator of the coefficient field $`M'` after the transfer to the operator on the strip of
+$`M' \circ \varphi` composed with $`\Lambda`
+({name}`TauCeti.ConformalBandChart.IsLpScale.jetOperator_lpEquiv_jetOperator`), which is where the
 exponent and the measure enter.
 
 This is the analogue, for a cylinder glued into an end of a domain of the plane, of the gluing of
 two cylinder operators along a long neck,
-`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`.
+{name}`TauCeti.StripSobolev.exists_forall_ge_exists_rightInverse_coprod_jetOperator_gluedCoeff`.
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.IsLpScale.endGluedStabilizer`: the stabilizer of the glued operator,
-  for an `Lᵖ` scale.
-* `TauCeti.ConformalBandChart.endGluedStabilizer`: the stabilizer of the glued operator on
-  `W^{1,2}`, for the conformal scale.
+* {forward}`TauCeti.ConformalBandChart.IsLpScale.endGluedStabilizer`: the stabilizer of the glued
+  operator, for an $`L^p` scale.
+* {forward}`TauCeti.ConformalBandChart.endGluedStabilizer`: the stabilizer of the glued operator on
+  $`W^{1,2}`, for the conformal scale.
 
 ## Main results
 
-* `ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`:
-  for an `Lᵖ` scale, the stabilized glued operators have right inverses bounded independently of
+* {forward (full := TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing)}`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`:
+  for an $`L^p` scale, the stabilized glued operators have right inverses bounded independently of
   the neck length.
-* `TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`:
+* {forward}`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`:
   the same without stabilizers.
-* `TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
-  `TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`: the two
-  statements on `W^{1,2}`.
+* {forward}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`,
+  {forward}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`:
+  the two statements on $`W^{1,2}`.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on uniformly bounded right inverses of the linearized operators along pre-glued maps.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 3, on gluing and the uniformly bounded right inverses.
 -/
 
@@ -174,12 +191,13 @@ namespace IsLpScale
 variable {Φ} {μ : Measure (ℝ × ℝ)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {a : ℝ × ℝ → ℝ}
   (ha : Φ.IsLpScale μ p a)
 
-/-- **The stabilizers of the glued operator.** For an `Lᵖ` scale `a` of a measure `μ` on `U`, a
-stabilizer `ι₁ : S₁ → Lᵖ(U, μ)` of an operator on `U` and a stabilizer `ι₂ : S₂ → Lᵖ` of an
-operator on the cylinder, the map `j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)`, the second term read
-on `U` along the chart by the `Lᵖ` isometry of the scale
-(`TauCeti.ConformalBandChart.IsLpScale.lpEquiv`), stabilizes the operator obtained by gluing the
-cylinder into the end of the chart along a neck of length `2R`. -/
+/-- *The stabilizers of the glued operator.* For an $`L^p` scale {lean}`a` of a measure {lean}`μ` on
+{lean}`U`, a stabilizer $`\iota_1 : S_1 \to L^p(U, \mu)` of an operator on {lean}`U` and a
+stabilizer $`\iota_2 : S_2 \to L^p` of an operator on the cylinder, the map
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`, the second
+term read on {lean}`U` along the chart by the $`L^p` isometry of the scale
+({name}`TauCeti.ConformalBandChart.IsLpScale.lpEquiv`), stabilizes the operator obtained by gluing
+the cylinder into the end of the chart along a neck of length $`2R`. -/
 def endGluedStabilizer (ι₁ : S₁ →L[ℝ] Lp W p μ) (ι₂ : S₂ →L[ℝ] Lp W p stripMeasure) (R : ℝ) :
     S₁ × S₂ →L[ℝ] Lp W p μ :=
   ι₁.coprod
@@ -187,8 +205,8 @@ def endGluedStabilizer (ι₁ : S₁ →L[ℝ] Lp W p μ) (ι₂ : S₂ →L[ℝ
       ((translateLp (E := W) (p := p) (-(2 * R))).toContinuousLinearEquiv.toContinuousLinearMap.comp
         ι₂))
 
-/-- `TauCeti.ConformalBandChart.IsLpScale.endGluedStabilizer` is `ι₁` plus the translate of `ι₂`
-read along the chart. -/
+/-- {name}`TauCeti.ConformalBandChart.IsLpScale.endGluedStabilizer` is {lean}`ι₁` plus the translate
+of {lean}`ι₂` read along the chart. -/
 theorem endGluedStabilizer_def (ι₁ : S₁ →L[ℝ] Lp W p μ) (ι₂ : S₂ →L[ℝ] Lp W p stripMeasure)
     (R : ℝ) :
     ha.endGluedStabilizer ι₁ ι₂ R =
@@ -199,8 +217,9 @@ theorem endGluedStabilizer_def (ι₁ : S₁ →L[ℝ] Lp W p μ) (ι₂ : S₂ 
             (-(2 * R))).toContinuousLinearEquiv.toContinuousLinearMap.comp ι₂)) :=
   (rfl)
 
-/-- The glued stabilizer of `(σ₁, σ₂)` is `ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)`, the second term read
-along the chart. -/
+/-- The glued stabilizer of $`(\sigma_1, \sigma_2)` is
+$`\iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`, the second term read along the chart.
+-/
 @[simp]
 theorem endGluedStabilizer_apply (ι₁ : S₁ →L[ℝ] Lp W p μ) (ι₂ : S₂ →L[ℝ] Lp W p stripMeasure)
     (R : ℝ) (σ : S₁ × S₂) :
@@ -215,25 +234,28 @@ theorem endGluedStabilizer_zero (R : ℝ) :
 
 end IsLpScale
 
-/-- **The stabilizers of the glued operator on `W^{1,2}`.** For a stabilizer `ι₁ : S₁ → L²(U)` of
-an operator on `U` and a stabilizer `ι₂ : S₂ → L²` of an operator on the cylinder, the map
-`j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)`, the second term read on `U` along the chart
-(`TauCeti.ConformalBandChart.lpEquiv`), stabilizes the operator obtained by gluing the cylinder
-into the end of the chart along a neck of length `2R`. It is the glued stabilizer of the conformal
-scale (`TauCeti.ConformalBandChart.isLpScale_scale`), as `lpEquiv` is its `Lᵖ` isometry. -/
+/-- *The stabilizers of the glued operator on $`W^{1,2}`.* For a stabilizer
+$`\iota_1 : S_1 \to L^2(U)` of an operator on {lean}`U` and a stabilizer $`\iota_2 : S_2 \to L^2` of
+an operator on the cylinder, the map
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`, the second
+term read on {lean}`U` along the chart ({name}`TauCeti.ConformalBandChart.lpEquiv`), stabilizes the
+operator obtained by gluing the cylinder into the end of the chart along a neck of length $`2R`. It
+is the glued stabilizer of the conformal scale ({name}`TauCeti.ConformalBandChart.isLpScale_scale`),
+as {name}`lpEquiv` is its $`L^p` isometry. -/
 def endGluedStabilizer (ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U))
     (ι₂ : S₂ →L[ℝ] Lp W 2 stripMeasure) (R : ℝ) : S₁ × S₂ →L[ℝ] Lp W 2 (volume.restrict U) :=
   Φ.isLpScale_scale.endGluedStabilizer ι₁ ι₂ R
 
-/-- `TauCeti.ConformalBandChart.endGluedStabilizer` is the glued stabilizer of the conformal
+/-- {name}`TauCeti.ConformalBandChart.endGluedStabilizer` is the glued stabilizer of the conformal
 scale. -/
 theorem endGluedStabilizer_def (ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U))
     (ι₂ : S₂ →L[ℝ] Lp W 2 stripMeasure) (R : ℝ) :
     Φ.endGluedStabilizer ι₁ ι₂ R = Φ.isLpScale_scale.endGluedStabilizer ι₁ ι₂ R :=
   (rfl)
 
-/-- The glued stabilizer of `(σ₁, σ₂)` is `ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)`, the second term read
-along the chart. -/
+/-- The glued stabilizer of $`(\sigma_1, \sigma_2)` is
+$`\iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`, the second term read along the chart.
+-/
 @[simp]
 theorem endGluedStabilizer_apply (ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U))
     (ι₂ : S₂ →L[ℝ] Lp W 2 stripMeasure) (R : ℝ) (σ : S₁ × S₂) :
@@ -256,15 +278,18 @@ section Neck
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] {μ : Measure (ℝ × ℝ)}
 
-/-- Where the slow cutoff is nonzero, the coefficient field of `D'` read along the chart with a jet
-coefficient `Λ` is within `δ (τ + 1) + 2 ε₀` of the translated cylinder field: beyond `R` by
-hypothesis, and between `R / 2` and `R` because there `M'` is within `δ` of `M`, whose reading is
-within `ε₀` of the common limit `G`, as is the translated cylinder field. Here `Λ` is bounded by
-`τ` and equal beyond the height `b ≤ R / 2` to the jet coefficient `Λ₁` in which the ends are
-compared, as the jet coefficient of a far-end transfer is equal to that of the cutoff `1`
-(`TauCeti.ConformalBandChart.transferCoeff`, `TauCeti.ConformalBandChart.areaTransferCoeff`). The
-measure `μ` on `U` is one for which the chart is quasi-measure-preserving, such as the measure of an
-`Lᵖ` scale (`TauCeti.ConformalBandChart.IsLpScale.quasiMeasurePreserving_chart`). -/
+/-- Where the slow cutoff is nonzero, the coefficient field of $`D'` read along the chart with a jet
+coefficient {lean}`Λ` is within $`\delta (\tau + 1) + 2 \varepsilon_0` of the translated cylinder
+field: beyond {lean}`R` by hypothesis, and between $`R / 2` and {lean}`R` because there {lean}`M'`
+is within {lean}`δ` of {lean}`M`, whose reading is within {lean}`ε₀` of the common limit {lean}`G`,
+as is the translated cylinder field. Here {lean}`Λ` is bounded by {lean}`τ` and equal beyond the
+height $`b \le R / 2` to the jet coefficient {lean}`Λ₁` in which the ends are compared, as the jet
+coefficient of a far-end transfer is equal to that of the cutoff $`1`
+({name}`TauCeti.ConformalBandChart.transferCoeff`,
+{name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.W1p")}`TauCeti.ConformalBandChart.areaTransferCoeff`).
+The measure {lean}`μ` on {lean}`U` is one for which the chart is quasi-measure-preserving, such as
+the measure of an $`L^p` scale
+({name}`TauCeti.ConformalBandChart.IsLpScale.quasiMeasurePreserving_chart`). -/
 theorem ae_norm_comp_sub_le (hφ : QuasiMeasurePreserving Φ.chart stripMeasure μ)
     {Λ Λ₁ : ℝ × ℝ → V × V × V →L[ℝ] V × V × V} {b τ : ℝ}
     (hΛ₁ : ∀ ζ : ℝ × ℝ, b ≤ ζ.1 → Λ ζ = Λ₁ ζ) (hτ : ∀ ζ, ‖Λ ζ‖ ≤ τ)
@@ -318,8 +343,9 @@ variable {Φ} {μ : Measure (ℝ × ℝ)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {a :
   [NormedAddCommGroup W] [NormedSpace ℝ W] [NormedAddCommGroup S₁] [NormedSpace ℝ S₁]
   [NormedAddCommGroup S₂] [NormedSpace ℝ S₂] {E : Submodule ℝ (Lp (V × V × V) p μ)}
 
-/-- The right-hand side handed to the cylinder: the part beyond the height `R` of what the piece
-`(ξ₁, σ₁) = Q₁ η` on `U` leaves unsolved, `η - D' ξ₁ - ι₁ σ₁`, read along the chart. -/
+/-- The right-hand side handed to the cylinder: the part beyond the height {lean}`R` of what the
+piece $`(\xi_1, \sigma_1) = Q_1 \eta` on {lean}`U` leaves unsolved,
+$`\eta - D' \xi_1 - \iota_1 \sigma_1`, read along the chart. -/
 private def endSpliceRhs (R : ℝ) (M' : ℝ × ℝ → V × V × V →L[ℝ] W)
     (ι₁ : S₁ →L[ℝ] Lp W p μ) (Q₁ : Lp W p μ →L[ℝ] E × S₁) : Lp W p μ →L[ℝ] Lp W p stripMeasure :=
   ContinuousLinearMap.comp (ha.lpEquiv (W := W)).symm.toContinuousLinearEquiv.toContinuousLinearMap
@@ -334,10 +360,10 @@ private theorem endSpliceRhs_apply (R : ℝ) (M' : ℝ × ℝ → V × V × V �
         (η - (jetOperator p μ M' ((Q₁ η).1 : Lp (V × V × V) p μ) + ι₁ (Q₁ η).2))) :=
   (rfl)
 
-/-- The **spliced inverse** of the stabilized glued operator: the right inverse `Q₁` of the
-stabilized operator on `U`, plus the far-end transfer `Tr` to `U`, cut off by the slowly varying
-cutoff, of the right inverse `Q₂` of the stabilized cylinder operator applied to `endSpliceRhs`; the
-stabilizing components are those of the two pieces. -/
+/-- The *spliced inverse* of the stabilized glued operator: the right inverse {lean}`Q₁` of the
+stabilized operator on {lean}`U`, plus the far-end transfer {lean}`Tr` to {lean}`U`, cut off by the
+slowly varying cutoff, of the right inverse {lean}`Q₂` of the stabilized cylinder operator applied
+to {name}`endSpliceRhs`; the stabilizing components are those of the two pieces. -/
 private def endSplice (Tr : CylinderSobolev.W1p V p →L[ℝ] E) (R : ℝ)
     (M' : ℝ × ℝ → V × V × V →L[ℝ] W) (ι₁ : S₁ →L[ℝ] Lp W p μ) (Q₁ : Lp W p μ →L[ℝ] E × S₁)
     (Q₂ : Lp W p stripMeasure →L[ℝ] CylinderSobolev.W1p V p × S₂)
@@ -358,7 +384,7 @@ private theorem endSplice_apply (Tr : CylinderSobolev.W1p V p →L[ℝ] E) (R : 
         (Q₁ η).2, (Q₂ (ha.endSpliceRhs R M' ι₁ Q₁ η)).2) :=
   (rfl)
 
-/-- The right-hand side handed to the cylinder is bounded by `(1 + (B' + Kι) K₁) ‖η‖`. -/
+/-- The right-hand side handed to the cylinder is bounded by {lean}`(1 + (B' + Kι) * K₁) * ‖η‖`. -/
 private theorem norm_endSpliceRhs_le {R : ℝ} {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM' : MemLp M' ∞ μ) {B' : ℝ} (hB' : 0 ≤ B') (hMB' : ∀ᵐ z ∂μ, ‖M' z‖ ≤ B')
     {ι₁ : S₁ →L[ℝ] Lp W p μ} {Kι : ℝ} (hKι : ‖ι₁‖ ≤ Kι) {Q₁ : Lp W p μ →L[ℝ] E × S₁} {K₁ : ℝ}
@@ -423,8 +449,8 @@ private theorem norm_endSplice_le {Λ : ℝ × ℝ → V × V × V →L[ℝ] V �
   · nlinarith [norm_nonneg η]
   · nlinarith [norm_nonneg η]
 
-/-- If `M'` is within `δ` of `M` almost everywhere below the height `R` of the chart, the part
-below `R` of `D_M f - D_{M'} f` has norm at most `δ ‖f‖`. -/
+/-- If {lean}`M'` is within {lean}`δ` of {lean}`M` almost everywhere below the height {lean}`R` of
+the chart, the part below {lean}`R` of $`D_M f - D_{M'} f` has norm at most $`\delta \|f\|`. -/
 private theorem norm_indicatorMultiplication_compl_jetOperator_sub_le {R δ : ℝ} (hδ : 0 ≤ δ)
     {M M' : ℝ × ℝ → V × V × V →L[ℝ] W} (hM : MemLp M ∞ μ) (hM' : MemLp M' ∞ μ)
     (hcore : ∀ᵐ z ∂μ, (Φ.bandCoord z).1 < R → ‖M' z - M z‖ ≤ δ) (f : Lp (V × V × V) p μ) :
@@ -435,7 +461,8 @@ private theorem norm_indicatorMultiplication_compl_jetOperator_sub_le {R δ : �
     (hcore.mono fun _ h hz ↦ h (by simpa using hz)) f).trans
       (mul_le_mul_of_nonneg_left (Lp.norm_indicatorMultiplication_apply_le _ f) hδ)
 
-/-- Read along the chart, the cut-off to the part beyond the height `R` vanishes below `R`. -/
+/-- Read along the chart, the cut-off to the part beyond the height {lean}`R` vanishes below
+{lean}`R`. -/
 private theorem ae_lpEquiv_symm_indicatorMultiplication_eq_zero (R : ℝ) (g : Lp W p μ) :
     ∀ᵐ ζ ∂stripMeasure, ζ.1 < R →
       ha.lpEquiv.symm
@@ -448,8 +475,8 @@ private theorem ae_lpEquiv_symm_indicatorMultiplication_eq_zero (R : ℝ) (g : L
   rw [h₁, h₂, indicator_of_notMem (by simpa using hζ), smul_zero]
 
 /-- The stabilized glued operator applied to the spliced inverse, minus the identity, is the error
-of the cylinder piece read on `U`, minus the part below the height `R` of what the piece on `U`
-leaves unsolved. -/
+of the cylinder piece read on {lean}`U`, minus the part below the height {lean}`R` of what the piece
+on {lean}`U` leaves unsolved. -/
 private theorem jetOperator_endSplice_sub_eq {Λ : ℝ × ℝ → V × V × V →L[ℝ] V × V × V}
     (hΛ : MemLp Λ ∞ stripMeasure) {Tr : CylinderSobolev.W1p V p →L[ℝ] E}
     (hTr : ∀ x, (Tr x : Lp (V × V × V) p μ) =
@@ -483,9 +510,9 @@ private theorem jetOperator_endSplice_sub_eq {Λ : ℝ × ℝ → V × V × V �
   rw [Submodule.coe_add, map_add, hTr, hD'Tr, map_sub, map_sub, hchart, hχ, hf]
   abel
 
-/-- The cylinder piece `(ξ₂, σ₂) = Q₂ h` of the spliced inverse solves `D_N ξ₂ = h - ι₂ σ₂`, and
-`h - ι₂ σ₂` vanishes below `R`, where the slow cutoff is not `1`: so it is the slow cutoff times
-`D_N ξ₂`. -/
+/-- The cylinder piece $`(\xi_2, \sigma_2) = Q_2 h` of the spliced inverse solves
+$`D_N \xi_2 = h - \iota_2 \sigma_2`, and $`h - \iota_2 \sigma_2` vanishes below {lean}`R`, where the
+slow cutoff is not $`1`: so it is the slow cutoff times $`D_N \xi_2`. -/
 private theorem ae_endSpliceRhs_sub_eq_smul {R : ℝ} (hR : 0 < R)
     {M' : ℝ × ℝ → V × V × V →L[ℝ] W} {N : ℝ × ℝ → V × V × V →L[ℝ] W}
     {ι₁ : S₁ →L[ℝ] Lp W p μ} {ι₂ : S₂ →L[ℝ] Lp W p stripMeasure}
@@ -512,11 +539,11 @@ private theorem ae_endSpliceRhs_sub_eq_smul {R : ℝ} (hR : 0 < R)
   · have hlt := lt_of_not_ge hRζ
     rw [h₁, Pi.sub_apply, h₂ hlt, h₃ hlt, sub_zero, smul_zero]
 
-/-- **The error of the spliced inverse.** The stabilized glued operator applied to the spliced
-inverse differs from the identity by the part below `R`, where `D'` is within `δ` of `D`, and by
-the error of the cylinder piece, where the coefficient field of `D'` read along the chart is
-within `ε` of the cylinder field and the slow cutoff costs `2 L / R`. The sections of the cylinder
-stabilizer `ι₂` must vanish below `R`, where the slow cutoff is not `1`. -/
+/-- *The error of the spliced inverse.* The stabilized glued operator applied to the spliced inverse
+differs from the identity by the part below {lean}`R`, where $`D'` is within {lean}`δ` of $`D`, and
+by the error of the cylinder piece, where the coefficient field of $`D'` read along the chart is
+within {lean}`ε` of the cylinder field and the slow cutoff costs $`2 L / R`. The sections of the
+cylinder stabilizer {lean}`ι₂` must vanish below {lean}`R`, where the slow cutoff is not $`1`. -/
 private theorem norm_jetOperator_endSplice_sub_le {Λ : ℝ × ℝ → V × V × V →L[ℝ] V × V × V}
     (hΛ : MemLp Λ ∞ stripMeasure) {τ : ℝ} (hτ : ∀ ζ, ‖Λ ζ‖ ≤ τ)
     {Tr : CylinderSobolev.W1p V p →L[ℝ] E}
@@ -582,9 +609,9 @@ private theorem norm_jetOperator_endSplice_sub_le {Λ : ℝ × ℝ → V × V ×
 
 end Splice
 
-/-- The arithmetic of the gluing estimate: with `δ = 1 / (8 (K₁ + (τ + 1) A + 1))`,
-`ε₀ = 1 / (16 (A + 1))` and `R ≥ 16 L B' τ A + 1`, the error of the spliced inverse is at most
-`1 / 2`. -/
+/-- The arithmetic of the gluing estimate: with $`\delta = 1 / (8 (K_1 + (\tau + 1) A + 1))`,
+$`\varepsilon_0 = 1 / (16 (A + 1))` and $`R \ge 16 L B' \tau A + 1`, the error of the spliced
+inverse is at most $`1 / 2`. -/
 private theorem glue_arith {K₁ A τ L B' R δ ε₀ : ℝ} (hK₁ : 0 ≤ K₁) (hA : 0 ≤ A) (hτ : 0 ≤ τ)
     (hR : 0 < R) (hδ : δ = 1 / (8 * (K₁ + (τ + 1) * A + 1))) (hε₀ : ε₀ = 1 / (16 * (A + 1)))
     (hRB : 16 * L * B' * τ * A + 1 ≤ R) :
@@ -608,7 +635,7 @@ private theorem glue_arith {K₁ A τ L B' R δ ε₀ : ℝ} (hK₁ : 0 ≤ K₁
   rw [h]
   linarith
 
-/-! ### Gluing a cylinder into the end, for an `Lᵖ` scale -/
+/-! ### Gluing a cylinder into the end, for an $`L^p` scale -/
 
 section Gluing
 
@@ -620,30 +647,36 @@ variable {Φ} {μ : Measure (ℝ × ℝ)} {p : ℝ≥0∞} [Fact (1 ≤ p)] {a :
   {E : Submodule ℝ (Lp (V × V × V) p μ)} {Tr : CylinderSobolev.W1p V p →L[ℝ] E}
   {Λ Λ₁ : ℝ × ℝ → V × V × V →L[ℝ] V × V × V} {τ b : ℝ}
 
-/-- **Gluing a stabilized cylinder operator into the end of a stabilized operator on a domain with
-a band chart, for an `Lᵖ` scale.** Let `φ` be a conformal band chart of a domain `U` of the plane,
-let `a` be an `Lᵖ` scale of a measure `μ` on `U`, `1 ≤ p < ∞`
-(`TauCeti.ConformalBandChart.IsLpScale`), with its `Lᵖ` isometry `L` between the strip and
-`Lᵖ(U, μ)`, and let `E ⊆ Lᵖ(U, μ)` be a space of jets, such as a Sobolev space of `U`. Let
-`Tr : W^{1,p}(ℝ × S¹, V) → E` be a far-end transfer: on `Lᵖ` jets it is the first-order operator
-of a jet coefficient `Λ` followed by `L`, where `Λ` is bounded by `τ` and, beyond some height `b`,
-equal to the jet coefficient `Λ₁` in which the ends are compared. Let `D` be a first-order operator
-on `U`, realized from `E` to `Lᵖ(U, μ; W)` through a coefficient field `M` essentially bounded for
-`μ`, and let `D_N` be a first-order operator on the cylinder `ℝ × S¹` with an essentially bounded
-coefficient field `N`. Suppose that their ends match: read along `φ` with `Λ₁`, the coefficient
-field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as `s → -∞`,
-uniformly in `t`. Let `ι₁ : S₁ → Lᵖ(U, μ)` and `ι₂ : S₂ → Lᵖ` be bounded linear maps, the sections
-`ι₂ σ₂` vanishing for `s < -T`, and suppose that the stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ`
-and `(ξ, σ) ↦ D_N ξ + ι₂ σ` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a stabilized cylinder operator into the end of a stabilized operator on a domain with a
+band chart, for an $`L^p` scale.* Let $`\varphi` be a conformal band chart of a domain {lean}`U` of
+the plane, let {lean}`a` be an $`L^p` scale of a measure {lean}`μ` on {lean}`U`, $`1 \le p < \infty`
+({name}`TauCeti.ConformalBandChart.IsLpScale`), with its $`L^p` isometry $`L` between the strip and
+$`L^p(U, \mu)`, and let $`E \subseteq L^p(U, \mu)` be a space of jets, such as a Sobolev space of
+{lean}`U`. Let $`\operatorname{Tr} : W^{1,p}(\mathbb{R} \times S^1, V) \to E` be a far-end transfer:
+on $`L^p` jets it is the first-order operator of a jet coefficient {lean}`Λ` followed by $`L`, where
+{lean}`Λ` is bounded by {lean}`τ` and, beyond some height {lean}`b`, equal to the jet coefficient
+{lean}`Λ₁` in which the ends are compared. Let $`D` be a first-order operator on {lean}`U`, realized
+from {lean}`E` to $`L^p(U, \mu; W)` through a coefficient field {lean}`M` essentially bounded for
+{lean}`μ`, and let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1` with an
+essentially bounded coefficient field {lean}`N`. Suppose that their ends match: read along
+$`\varphi` with {lean}`Λ₁`, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`,
+and $`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let
+$`\iota_1 : S_1 \to L^p(U, \mu)` and $`\iota_2 : S_2 \to L^p` be bounded linear maps, the sections
+$`\iota_2 \sigma_2` vanishing for $`s < -T`, and suppose that the stabilized operators
+$`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁` and
+{lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀` and every
-first-order operator `D'` on `U` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` is below `R`, and, read along `φ` with `Λ₁`, is within `δ` of the
-translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with the glued stabilizer
-`j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)` (`endGluedStabilizer`) has a bounded linear right
-inverse of norm at most `C`. So the stabilized operators obtained by gluing the cylinder into the
-end along a neck of length `2R` have right inverses bounded independently of `R`. -/
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0` and every first-order operator $`D'` on {lean}`U` whose coefficient field $`M'` is
+bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` is below $`R`, and,
+read along $`\varphi` with {lean}`Λ₁`, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued stabilizer
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`
+({name}`endGluedStabilizer`) has a bounded linear right inverse of norm at most $`C`. So the
+stabilized operators obtained by gluing the cylinder into the end along a neck of length $`2R` have
+right inverses bounded independently of $`R`. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing
     (hTr : ∀ x, (Tr x : Lp (V × V × V) p μ) =
       ha.lpEquiv (jetOperator p stripMeasure Λ (x : Lp (V × V × V) p stripMeasure)))
@@ -721,16 +754,17 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing
   rw [← hA] at hQ₀
   exact ⟨Q, hQ, hQn.trans (by linarith)⟩
 
-/-- **Gluing a cylinder operator into the end of an operator on a domain with a band chart, for an
-`Lᵖ` scale.** Under the hypotheses of
-`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
-without stabilizers: if `D : E → Lᵖ(U, μ; W)` and `D_N` have bounded linear right inverses `Q₁`
-and `Q₂`, then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`,
-every first-order operator `D'` on `U` whose coefficient field `M'` is bounded by `B`, is within
-`δ` of `M` where the height `s` is below `R`, and, read along `φ` with `Λ₁`, is within `δ` of the
-translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded linear right inverse
-`Lᵖ(U, μ; W) → E` of norm at most `C`. So the operators obtained by gluing the cylinder into the
-end along a neck of length `2R` have right inverses bounded independently of `R`. -/
+/-- *Gluing a cylinder operator into the end of an operator on a domain with a band chart, for an
+$`L^p` scale.* Under the hypotheses of
+{name}`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
+without stabilizers: if $`D : E \to L^p(U, \mu; W)` and $`D_N` have bounded linear right inverses
+{lean}`Q₁` and {lean}`Q₂`, then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C`
+such that for every $`R \ge R_0`, every first-order operator $`D'` on {lean}`U` whose coefficient
+field $`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` is below
+$`R`, and, read along $`\varphi` with {lean}`Λ₁`, is within $`\delta` of the translate
+$`N(s - 2R, t)` where $`s \ge R`, almost everywhere, has a bounded linear right inverse
+$`L^p(U, \mu; W) \to E` of norm at most $`C`. So the operators obtained by gluing the cylinder into
+the end along a neck of length $`2R` have right inverses bounded independently of $`R`. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_endGluing
     (hTr : ∀ x, (Tr x : Lp (V × V × V) p μ) =
       ha.lpEquiv (jetOperator p stripMeasure Λ (x : Lp (V × V × V) p stripMeasure)))
@@ -777,7 +811,7 @@ end Gluing
 
 end IsLpScale
 
-/-! ### Gluing a cylinder into the end on `W^{1,2}` -/
+/-! ### Gluing a cylinder into the end on $`W^{1,2}` -/
 
 section GluingH1
 
@@ -786,27 +820,31 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
   {ρ β : ℝ × ℝ → ℝ} {Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ} {τ b : ℝ}
 
-/-- **Gluing a stabilized cylinder operator into the end of a stabilized operator on a domain with
-a band chart, on `W^{1,2}`.** Let `φ` be a conformal band chart of a domain `U` of the plane, and
-let `Tr : W^{1,2}(ℝ × S¹, V) → W^{1,2}_0(U, V)` be a far-end transfer: on `L²` jets it is the
-transfer along `φ` with a cutoff `β` whose jet coefficient is essentially bounded and, beyond some
-height `b`, is that of the cutoff `1`. Let `D` be a first-order operator on `U`, realized from
-`W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially bounded coefficient field `M` on the
-conformal jets of the weight `ρ`, and let `D_N` be a first-order operator on the cylinder `ℝ × S¹`
-with an essentially bounded coefficient field `N`. Suppose that their ends match: read along `φ`,
-the coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Let `ι₁ : S₁ → L²(U)` and `ι₂ : S₂ → L²` be bounded linear maps, the
-sections `ι₂ σ₂` vanishing for `s < -T`, and suppose that the stabilized operators
-`(ξ, σ) ↦ D ξ + ι₁ σ` and `(ξ, σ) ↦ D_N ξ + ι₂ σ` have bounded linear right inverses `Q₁` and `Q₂`.
+/-- *Gluing a stabilized cylinder operator into the end of a stabilized operator on a domain with a
+band chart, on $`W^{1,2}`.* Let $`\varphi` be a conformal band chart of a domain {lean}`U` of the
+plane, and let $`\operatorname{Tr} : W^{1,2}(\mathbb{R} \times S^1, V) \to W^{1,2}_0(U, V)` be a
+far-end transfer: on $`L^2` jets it is the transfer along $`\varphi` with a cutoff {lean}`β` whose
+jet coefficient is essentially bounded and, beyond some height {lean}`b`, is that of the cutoff
+$`1`. Let $`D` be a first-order operator on {lean}`U`, realized from $`W^{1,2}_0(U, V)` to
+$`L^2(U, W)` through an essentially bounded coefficient field {lean}`M` on the conformal jets of the
+weight {lean}`ρ`, and let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1`
+with an essentially bounded coefficient field {lean}`N`. Suppose that their ends match: read along
+$`\varphi`, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)`
+converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let $`\iota_1 : S_1 \to L^2(U)` and
+$`\iota_2 : S_2 \to L^2` be bounded linear maps, the sections $`\iota_2 \sigma_2` vanishing for
+$`s < -T`, and suppose that the stabilized operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma`
+and $`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` have bounded linear right inverses {lean}`Q₁`
+and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀` and every
-first-order operator `D'` on `U` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` is below `R`, and, read along `φ`, is within `δ` of the translate
-`N(s - 2R, t)` where `s ≥ R`, almost everywhere, the stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` with the glued stabilizer
-`j_R (σ₁, σ₂) = ι₁ σ₁ + (ι₂ σ₂)(· - 2R, ·)` (`endGluedStabilizer`) has a bounded linear right
-inverse of norm at most `C`. This is
-`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0` and every first-order operator $`D'` on {lean}`U` whose coefficient field $`M'` is
+bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` is below $`R`, and,
+read along $`\varphi`, is within $`\delta` of the translate $`N(s - 2R, t)` where $`s \ge R`, almost
+everywhere, the stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` with the glued stabilizer
+$`j_R (\sigma_1, \sigma_2) = \iota_1 \sigma_1 + (\iota_2 \sigma_2)(\cdot - 2R, \cdot)`
+({name}`endGluedStabilizer`) has a bounded linear right inverse of norm at most $`C`. This is
+{name}`ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`
 for the conformal scale. -/
 theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
@@ -844,24 +882,25 @@ theorem exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing
   Φ.isLpScale_scale.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing
     (fun x ↦ by rw [hTr, transfer_apply, lpEquiv_def]) hβN hτ hβ1 hM hN hMG hNG hι₂ hQ₁ hQ₂ B
 
-/-- **Gluing a cylinder operator into the end of an operator on a domain with a band chart, on
-`W^{1,2}`.** Let `φ` be a conformal band chart of a domain `U` of the plane, and let
-`Tr : W^{1,2}(ℝ × S¹, V) → W^{1,2}_0(U, V)` be a far-end transfer: on `L²` jets it is the transfer
-along `φ` with a cutoff `β` whose jet coefficient is essentially bounded and, beyond some height
-`b`, is that of the cutoff `1`. Let `D` be a first-order operator on `U`, realized from
-`W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially bounded coefficient field `M` on the
-conformal jets of the weight `ρ`, and let `D_N` be a first-order operator on the cylinder `ℝ × S¹`
-with an essentially bounded coefficient field `N`. Suppose that their ends match: read along `φ`,
-the coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges to `G(t)` as
-`s → -∞`, uniformly in `t`. Suppose that `D` and `D_N` have bounded linear right inverses `Q₁` and
-`Q₂`.
+/-- *Gluing a cylinder operator into the end of an operator on a domain with a band chart, on
+$`W^{1,2}`.* Let $`\varphi` be a conformal band chart of a domain {lean}`U` of the plane, and let
+$`\operatorname{Tr} : W^{1,2}(\mathbb{R} \times S^1, V) \to W^{1,2}_0(U, V)` be a far-end transfer:
+on $`L^2` jets it is the transfer along $`\varphi` with a cutoff {lean}`β` whose jet coefficient is
+essentially bounded and, beyond some height {lean}`b`, is that of the cutoff $`1`. Let $`D` be a
+first-order operator on {lean}`U`, realized from $`W^{1,2}_0(U, V)` to $`L^2(U, W)` through an
+essentially bounded coefficient field {lean}`M` on the conformal jets of the weight {lean}`ρ`, and
+let $`D_N` be a first-order operator on the cylinder $`\mathbb{R} \times S^1` with an essentially
+bounded coefficient field {lean}`N`. Suppose that their ends match: read along $`\varphi`, the
+coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and $`N(s, t)` converges to
+$`G(t)` as $`s \to -\infty`, uniformly in $`t`. Suppose that $`D` and $`D_N` have bounded linear
+right inverses {lean}`Q₁` and {lean}`Q₂`.
 
-Then for every bound `B` there are `δ > 0`, `R₀` and `C` such that for every `R ≥ R₀`, every
-first-order operator `D'` on `U` whose coefficient field `M'` is bounded by `B`, is within `δ` of
-`M` where the height `s` is below `R`, and, read along `φ`, is within `δ` of the translate
-`N(s - 2R, t)` where `s ≥ R`, almost everywhere, has a bounded linear right inverse of norm at most
-`C`. This is
-`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`
+Then for every bound {lean}`B` there are $`\delta > 0`, $`R_0` and $`C` such that for every
+$`R \ge R_0`, every first-order operator $`D'` on {lean}`U` whose coefficient field $`M'` is bounded
+by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` is below $`R`, and, read along
+$`\varphi`, is within $`\delta` of the translate $`N(s - 2R, t)` where $`s \ge R`, almost
+everywhere, has a bounded linear right inverse of norm at most $`C`. This is
+{name}`TauCeti.ConformalBandChart.IsLpScale.exists_forall_ge_exists_rightInverse_jetOperator_endGluing`
 for the conformal scale. -/
 theorem exists_forall_ge_exists_rightInverse_jetOperator_endGluing
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =

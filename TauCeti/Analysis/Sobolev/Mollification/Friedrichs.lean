@@ -14,87 +14,89 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.LpSeminorm.FDeriv
 import TauCeti.Topology.Algebra.Support
 import Mathlib.Analysis.Normed.Lp.SmoothApprox
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Friedrichs' lemma on commutators with mollifiers
 
-Let `a : E → (F →L[ℝ] F')` be a `C¹` field of operators that is Lipschitz, `v ∈ E` a direction and
-`ρ` a smooth compactly supported kernel. The first-order operator `g ↦ a ∂ᵥ g` does not commute
-with mollification `g ↦ ρ ⋆ g`. Friedrichs' lemma is stated for the commutator of `∂ᵥ (ρ ⋆ ·)`
-with multiplication by `a`, which has both derivatives on the smooth side and so is defined for
-every locally integrable `g`:
+Let `a : E → (F →L[ℝ] F')` be a $`C^1` field of operators that is Lipschitz, $`v \in E` a direction
+and $`\rho` a smooth compactly supported kernel. The first-order operator `g ↦ a ∂ᵥ g` does not
+commute with mollification `g ↦ ρ ⋆ g`. Friedrichs' lemma is stated for the commutator of
+`∂ᵥ (ρ ⋆ ·)` with multiplication by $`a`, which has both derivatives on the smooth side and so is
+defined for every locally integrable $`g`:
 
 `C_ρ g = ∂ᵥ (ρ ⋆ (a g)) - a ∂ᵥ (ρ ⋆ g)`
 
-(`TauCeti.mollifierCommutator`). It is not the commutator of mollification with `a ∂ᵥ`,
-`[ρ ⋆ ·, a ∂ᵥ] g = ρ ⋆ (a ∂ᵥ g) - a ∂ᵥ (ρ ⋆ g)`: by the product rule
-`∂ᵥ (a g) = (∂ᵥ a) g + a ∂ᵥ g`, so `C_ρ g = [ρ ⋆ ·, a ∂ᵥ] g + ρ ⋆ ((∂ᵥ a) g)`. Where
-`[ρ ⋆ ·, a ∂ᵥ] g` tends to `0`, `C_ρ g` tends to `(∂ᵥ a) g`. **Friedrichs' lemma** says that
-along normalized bumps `ρᵢ` with a fixed ratio of radii whose outer radii tend to zero (the usual
-mollifiers `ε⁻ⁿ ρ (x / ε)`), for every `g ∈ Lᵖ` with `1 ≤ p < ∞`,
+({forward}`TauCeti.mollifierCommutator`). It is not the commutator of mollification with `a ∂ᵥ`,
+`[ρ ⋆ ·, a ∂ᵥ] g = ρ ⋆ (a ∂ᵥ g) - a ∂ᵥ (ρ ⋆ g)`: by the product rule `∂ᵥ (a g) = (∂ᵥ a) g + a ∂ᵥ g`,
+so `C_ρ g = [ρ ⋆ ·, a ∂ᵥ] g + ρ ⋆ ((∂ᵥ a) g)`. Where `[ρ ⋆ ·, a ∂ᵥ] g` tends to $`0`, $`C_{\rho} g`
+tends to `(∂ᵥ a) g`. *Friedrichs' lemma* says that along normalized bumps $`\rho_i` with a fixed
+ratio of radii whose outer radii tend to zero (the usual mollifiers
+$`\varepsilon^{-n} \rho (x / \varepsilon)`), for every $`g \in L^p` with $`1 \le p < \infty`,
 
-`C_{ρᵢ} g → (∂ᵥ a) g` in `Lᵖ`
+`C_{ρᵢ} g → (∂ᵥ a) g` in $`L^p`
 
-(`TauCeti.tendsto_eLpNorm_mollifierCommutator_sub`). For `C¹` functions `g` this is the product
-rule `∂ᵥ (a g) - a ∂ᵥ g = (∂ᵥ a) g` in the limit; the content is that it persists for every
-`g ∈ Lᵖ`, where neither `∂ᵥ (a g)` nor `a ∂ᵥ g` is a function.
+({forward}`TauCeti.tendsto_eLpNorm_mollifierCommutator_sub`). For $`C^1` functions $`g` this is the
+product rule `∂ᵥ (a g) - a ∂ᵥ g = (∂ᵥ a) g` in the limit; the content is that it persists for every
+$`g \in L^p`, where neither `∂ᵥ (a g)` nor `a ∂ᵥ g` is a function.
 
 Its main consequence is that weak solutions of first-order systems are strong
-(`TauCeti.tendsto_eLpNorm_sum_apply_fderiv_convolution_sub`): if `g, f ∈ Lᵖ` and
+({forward}`TauCeti.tendsto_eLpNorm_sum_apply_fderiv_convolution_sub`): if $`g, f \in L^p` and
 `∑ⱼ aⱼ ∂_{wⱼ} g = f` in the sense of distributions, then the smooth functions `ρᵢ ⋆ g`, which
-converge to `g` in `Lᵖ`, satisfy `∑ⱼ aⱼ ∂_{wⱼ} (ρᵢ ⋆ g) → f` in `Lᵖ`. Combined with an a priori
+converge to $`g` in $`L^p`, satisfy `∑ⱼ aⱼ ∂_{wⱼ} (ρᵢ ⋆ g) → f` in $`L^p`. Combined with an a priori
 estimate for an elliptic operator on smooth functions, such as the formal adjoint of a linearized
-Floer operator, this shows that the `L²` weak solutions of the operator are Sobolev functions; this
-is how the elements of the cokernel of the Sobolev realization of such an operator are shown to
+Floer operator, this shows that the $`L^2` weak solutions of the operator are Sobolev functions;
+this is how the elements of the cokernel of the Sobolev realization of such an operator are shown to
 be regular.
 
 The proof is the classical one.
 
-* The commutator is a single integral,
-  `C_ρ g x = ∫ (a (x - t) - a x) (∂ᵥ ρ t • g (x - t)) dt`
-  (`TauCeti.mollifierCommutator_eq_integral`), since the derivative of `ρ ⋆ h` in the direction
-  `v` is `∂ᵥ ρ ⋆ h` (`HasCompactSupport.fderiv_convolution_left_apply`). Since `a` is
-  `K`-Lipschitz, Young's inequality bounds it in `Lᵖ` by `K` times the first moment
-  `∫ ‖t‖ ‖∂ᵥ ρ t‖ dt` of `∂ᵥ ρ` times `‖g‖_p`
-  (`TauCeti.eLpNorm_mollifierCommutator_le`, from
-  `MeasureTheory.eLpNorm_integral_sub_apply_smul_le`).
+* The commutator is a single integral, `C_ρ g x = ∫ (a (x - t) - a x) (∂ᵥ ρ t • g (x - t)) dt`
+  ({forward}`TauCeti.mollifierCommutator_eq_integral`), since the derivative of `ρ ⋆ h` in the
+  direction $`v` is `∂ᵥ ρ ⋆ h` ({name}`HasCompactSupport.fderiv_convolution_left_apply`). Since $`a`
+  is $`K`-Lipschitz, Young's inequality bounds it in $`L^p` by $`K` times the first moment
+  `∫ ‖t‖ ‖∂ᵥ ρ t‖ dt` of `∂ᵥ ρ` times $`\|g\|_p` ({forward}`TauCeti.eLpNorm_mollifierCommutator_le`,
+  from {name}`MeasureTheory.eLpNorm_integral_sub_apply_smul_le`).
 * This moment does not change under rescaling the kernel. Normalized bumps `φ.normed μ` with the
   same ratio of radii are rescalings of each other
-  (`ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq`), so they have the same moment
-  (`ContDiffBump.lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq`). Along bumps with a fixed ratio
-  of radii, the usual mollifiers `ε⁻ⁿ ρ (x / ε)`, the commutators are uniformly bounded on `Lᵖ`
-  (the moment is finite by `HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top`).
-* For `g` smooth with compact support the derivatives can be moved onto `g`:
+  ({name}`ContDiffBump.normed_eq_mul_normed_smul_of_rOut_div_rIn_eq`), so they have the same moment
+  ({name}`ContDiffBump.lintegral_eNorm_mul_eNorm_fderiv_normed_apply_eq`). Along bumps with a fixed
+  ratio of radii, the usual mollifiers $`\varepsilon^{-n} \rho (x / \varepsilon)`, the commutators
+  are uniformly bounded on $`L^p` (the moment is finite by
+  {name}`HasCompactSupport.lintegral_eNorm_mul_eNorm_fderiv_apply_ne_top`).
+* For $`g` smooth with compact support the derivatives can be moved onto $`g`:
   `C_ρ g = ρ ⋆ ∂ᵥ (a g) - a (ρ ⋆ ∂ᵥ g)`
-  (`TauCeti.mollifierCommutator_eq_sub_of_hasCompactSupport`), which converges in `Lᵖ` to
-  `∂ᵥ (a g) - a ∂ᵥ g = (∂ᵥ a) g` (`TauCeti.tendsto_eLpNorm_apply_normed_convolution_sub`), and
-  `(∂ᵥ a) g` is bounded on `Lᵖ` (`LipschitzWith.eLpNorm_fderiv_apply_apply_le`).
-* Smooth compactly supported functions are dense in `Lᵖ`, and a uniformly bounded family of
+  ({forward}`TauCeti.mollifierCommutator_eq_sub_of_hasCompactSupport`), which converges in $`L^p` to
+  `∂ᵥ (a g) - a ∂ᵥ g = (∂ᵥ a) g` ({name}`TauCeti.tendsto_eLpNorm_apply_normed_convolution_sub`), and
+  `(∂ᵥ a) g` is bounded on $`L^p` ({name}`LipschitzWith.eLpNorm_fderiv_apply_apply_le`).
+* Smooth compactly supported functions are dense in $`L^p`, and a uniformly bounded family of
   operators that converges on a dense set converges everywhere.
 
-For the weak solutions, testing the weak equation against `y ↦ ρ (x - y)` gives
+For the weak solutions, testing the weak equation against $`y \mapsto \rho (x - y)` gives
 `∑ⱼ aⱼ ∂_{wⱼ} (ρ ⋆ g) = ρ ⋆ f + ∑ⱼ (ρ ⋆ (∂_{wⱼ} aⱼ) g - C_ρ g)`, and both `ρᵢ ⋆ (∂_{wⱼ} aⱼ) g` and
-`C_{ρᵢ} g` tend to `(∂_{wⱼ} aⱼ) g`.
+$`C_{\rho_i} g` tend to `(∂_{wⱼ} aⱼ) g`.
 
 ## Main definitions
 
-* `TauCeti.mollifierCommutator`: the commutator `∂ᵥ (ρ ⋆ (a g)) - a ∂ᵥ (ρ ⋆ g)`.
+* {forward}`TauCeti.mollifierCommutator`: the commutator `∂ᵥ (ρ ⋆ (a g)) - a ∂ᵥ (ρ ⋆ g)`.
 
 ## Main results
 
-* `TauCeti.mollifierCommutator_eq_integral`: the commutator as a single integral.
-* `TauCeti.eLpNorm_mollifierCommutator_le`: its `Lᵖ` bound by the first moment of `∂ᵥ ρ`.
-* `TauCeti.tendsto_eLpNorm_mollifierCommutator_sub`: Friedrichs' lemma.
-* `TauCeti.tendsto_eLpNorm_sum_apply_fderiv_convolution_sub`: weak solutions of first-order
+* {forward}`TauCeti.mollifierCommutator_eq_integral`: the commutator as a single integral.
+* {forward}`TauCeti.eLpNorm_mollifierCommutator_le`: its $`L^p` bound by the first moment of `∂ᵥ ρ`.
+* {forward}`TauCeti.tendsto_eLpNorm_mollifierCommutator_sub`: Friedrichs' lemma.
+* {forward}`TauCeti.tendsto_eLpNorm_sum_apply_fderiv_convolution_sub`: weak solutions of first-order
   systems are strong.
 
 ## References
 
-* K. O. Friedrichs, *The identity of weak and strong extensions of differential operators*,
+* K. O. Friedrichs, _The identity of weak and strong extensions of differential operators_,
   Trans. Amer. Math. Soc. 55 (1944), 132–151.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Lemma 17.1.5.
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 2, §7.
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 2, §7.
 -/
 
 public section
@@ -113,13 +115,13 @@ section Commutator
 
 variable [MeasurableSpace E] {μ : Measure E}
 
-/-- The **commutator of a mollified derivative with an operator field**: for a kernel `ρ`, an
-operator field `a : E → (F →L[ℝ] F')` and a direction `v`, the function
+/-- The *commutator of a mollified derivative with an operator field*: for a kernel {lean}`ρ`, an
+operator field {lean}`a : E → (F →L[ℝ] F')` and a direction {lean}`v`, the function
 `x ↦ ∂ᵥ (ρ ⋆ (a g)) x - a x (∂ᵥ (ρ ⋆ g) x)`. It is the commutator `[∂ᵥ (ρ ⋆ ·), a]` of
-`g ↦ ∂ᵥ (ρ ⋆ g)` with multiplication by `a`, which has both derivatives on the smooth side.
-For `C¹` `g`, it equals `[ρ ⋆ ·, a ∂ᵥ] g + ρ ⋆ ((∂ᵥ a) g)`, the commutator of mollification
+`g ↦ ∂ᵥ (ρ ⋆ g)` with multiplication by {lean}`a`, which has both derivatives on the smooth side.
+For $`C^1` {lean}`g`, it equals `[ρ ⋆ ·, a ∂ᵥ] g + ρ ⋆ ((∂ᵥ a) g)`, the commutator of mollification
 with `a ∂ᵥ` plus the mollification of `(∂ᵥ a) g`, which is why its limit is `(∂ᵥ a) g` rather
-than `0`. -/
+than $`0`. -/
 def mollifierCommutator (μ : Measure E) (ρ : E → ℝ) (a : E → F →L[ℝ] F') (v : E) (g : E → F) :
     E → F' :=
   fun x ↦ fderiv ℝ (ρ ⋆[lsmul ℝ ℝ, μ] fun y ↦ a y (g y)) x v -
@@ -147,9 +149,9 @@ private theorem integrable_sub_apply_smul (hρc : HasCompactSupport ρ) (hρ : C
   simpa [map_smul] using
     (hk.convolutionExists_left (ContinuousLinearMap.id ℝ (F →L[ℝ] F')) hkc hg x).integrable
 
-/-- **The commutator of `∂ᵥ (ρ ⋆ ·)` with `a` is a single integral.** For a `C¹` compactly
-supported kernel `ρ`, a continuous operator field `a` and a locally integrable `g`,
-`∂ᵥ (ρ ⋆ (a g)) x - a x (∂ᵥ (ρ ⋆ g) x) = ∫ (a (x - t) - a x) (∂ᵥ ρ t • g (x - t)) dt`. -/
+/-- *The commutator of `∂ᵥ (ρ ⋆ ·)` with {lean}`a` is a single integral.* For a $`C^1` compactly
+supported kernel {lean}`ρ`, a continuous operator field {lean}`a` and a locally integrable
+{lean}`g`, `∂ᵥ (ρ ⋆ (a g)) x - a x (∂ᵥ (ρ ⋆ g) x) = ∫ (a (x - t) - a x) (∂ᵥ ρ t • g (x - t)) dt`. -/
 theorem mollifierCommutator_eq_integral (hρc : HasCompactSupport ρ) (hρ : ContDiff ℝ 1 ρ)
     (ha : Continuous a) (hg : LocallyIntegrable g μ) (v x : E) :
     mollifierCommutator μ ρ a v g x = ∫ t, (a (x - t) - a x) (fderiv ℝ ρ t v • g (x - t)) ∂μ := by
@@ -177,8 +179,8 @@ theorem mollifierCommutator_sub (hρc : HasCompactSupport ρ) (hρ : ContDiff �
   refine integral_congr_ae (Eventually.of_forall fun t ↦ ?_)
   simp only [Pi.sub_apply, smul_sub, map_sub]
 
-/-- **The `Lᵖ` bound of the commutator.** If `a` is `K`-Lipschitz, then for `1 ≤ p ≤ ∞`,
-`‖∂ᵥ (ρ ⋆ (a g)) - a ∂ᵥ (ρ ⋆ g)‖_p ≤ K (∫ ‖t‖ ‖∂ᵥ ρ t‖ dt) ‖g‖_p`. -/
+/-- *The $`L^p` bound of the commutator.* If {lean}`a` is {lean}`K`-Lipschitz, then for
+$`1 \le p \le \infty`, `‖∂ᵥ (ρ ⋆ (a g)) - a ∂ᵥ (ρ ⋆ g)‖_p ≤ K (∫ ‖t‖ ‖∂ᵥ ρ t‖ dt) ‖g‖_p`. -/
 theorem eLpNorm_mollifierCommutator_le {K : ℝ≥0} (hρc : HasCompactSupport ρ)
     (hρ : ContDiff ℝ 1 ρ) (ha : LipschitzWith K a) (hg : LocallyIntegrable g μ) (v : E)
     {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -191,8 +193,8 @@ theorem eLpNorm_mollifierCommutator_le {K : ℝ≥0} (hρc : HasCompactSupport �
     hg.aestronglyMeasurable hp
 
 omit [μ.IsNegInvariant] [CompleteSpace F] [CompleteSpace F'] in
-/-- For a `C¹` compactly supported `h`, the derivatives in the commutator can be moved onto `h`:
-`∂ᵥ (ρ ⋆ (a h)) - a ∂ᵥ (ρ ⋆ h) = ρ ⋆ ∂ᵥ (a h) - a (ρ ⋆ ∂ᵥ h)`. -/
+/-- For a $`C^1` compactly supported {lean}`h`, the derivatives in the commutator can be moved onto
+{lean}`h`: `∂ᵥ (ρ ⋆ (a h)) - a ∂ᵥ (ρ ⋆ h) = ρ ⋆ ∂ᵥ (a h) - a (ρ ⋆ ∂ᵥ h)`. -/
 theorem mollifierCommutator_eq_sub_of_hasCompactSupport (hρ : LocallyIntegrable ρ μ)
     (ha : ContDiff ℝ 1 a) (hhc : HasCompactSupport h) (hh : ContDiff ℝ 1 h) (v x : E) :
     mollifierCommutator μ ρ a v h x =
@@ -203,7 +205,7 @@ theorem mollifierCommutator_eq_sub_of_hasCompactSupport (hρ : LocallyIntegrable
     hhc.fderiv_convolution_right_apply _ hρ hh]
 
 omit [μ.IsNegInvariant] in
-/-- Friedrichs' lemma for a `C¹` compactly supported function, where it is the product rule in the
+/-- Friedrichs' lemma for a $`C^1` compactly supported function, where it is the product rule in the
 limit. -/
 private theorem tendsto_eLpNorm_mollifierCommutator_sub_of_hasCompactSupport {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≠ ∞) (ha : ContDiff ℝ 1 a) {ι : Type*} {l : Filter ι}
@@ -242,10 +244,11 @@ private theorem tendsto_eLpNorm_mollifierCommutator_sub_of_hasCompactSupport {p 
   rw [hdec i]
   exact eLpNorm_sub_le Fact.out
 
-/-- **Friedrichs' lemma.** Let `a : E → (F →L[ℝ] F')` be `C¹` and `K`-Lipschitz, let `φ i` be
-bumps centred at the origin with a fixed ratio of radii whose outer radii tend to zero, and let
-`1 ≤ p < ∞`. Then for every `g ∈ Lᵖ`, the commutators `∂ᵥ (ρᵢ ⋆ (a g)) - a ∂ᵥ (ρᵢ ⋆ g)` with the
-normalized bumps `ρᵢ = (φ i).normed μ` converge in `Lᵖ` to `(∂ᵥ a) g`. -/
+/-- *Friedrichs' lemma.* Let {lean}`a : E → (F →L[ℝ] F')` be $`C^1` and {lean}`K`-Lipschitz, let
+$`\varphi i` be bumps centred at the origin with a fixed ratio of radii whose outer radii tend to
+zero, and let $`1 \le p < \infty`. Then for every $`g \in L^p`, the commutators
+`∂ᵥ (ρᵢ ⋆ (a g)) - a ∂ᵥ (ρᵢ ⋆ g)` with the normalized bumps `ρᵢ = (φ i).normed μ` converge in $`L^p`
+to `(∂ᵥ a) g`. -/
 theorem tendsto_eLpNorm_mollifierCommutator_sub {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {K : ℝ≥0} (ha : ContDiff ℝ 1 a) (haK : LipschitzWith K a) {ι : Type*} {l : Filter ι}
     {φ : ι → ContDiffBump (0 : E)} (hφ : Tendsto (fun i ↦ (φ i).rOut) l (𝓝 0)) {R : ℝ}
@@ -304,9 +307,9 @@ theorem tendsto_eLpNorm_mollifierCommutator_sub {p : ℝ≥0∞} [Fact (1 ≤ p)
     _ = ε := ENNReal.add_halves ε
 
 omit [CompleteSpace F] [CompleteSpace F'] in
-/-- The weak equation `∑ⱼ aⱼ ∂_{wⱼ} g = f`, tested against `y ↦ ρ (x - y)`: the mollification
-satisfies `∑ⱼ aⱼ ∂_{wⱼ} (ρ ⋆ g) = ρ ⋆ f + ∑ⱼ (ρ ⋆ (∂_{wⱼ} aⱼ) g - C_ρ g)` at `x`, where `C_ρ` is
-the commutator for `aⱼ` and `wⱼ`. -/
+/-- The weak equation `∑ⱼ aⱼ ∂_{wⱼ} g = f`, tested against $`y \mapsto \rho (x - y)`: the
+mollification satisfies `∑ⱼ aⱼ ∂_{wⱼ} (ρ ⋆ g) = ρ ⋆ f + ∑ⱼ (ρ ⋆ (∂_{wⱼ} aⱼ) g - C_ρ g)` at
+{lean}`x`, where $`C_{\rho}` is the commutator for $`a_j` and $`w_j`. -/
 private theorem sum_apply_fderiv_convolution_eq {ρ : E → ℝ} (hρc : HasCompactSupport ρ)
     (hρ : ContDiff ℝ (⊤ : ℕ∞) ρ) {ι' : Type*} (s : Finset ι') {a : ι' → E → F →L[ℝ] F'}
     (ha : ∀ j ∈ s, ContDiff ℝ 1 (a j)) (w : ι' → E) {f : E → F'} (hg : LocallyIntegrable g μ)
@@ -354,14 +357,13 @@ private theorem sum_apply_fderiv_convolution_eq {ρ : E → ℝ} (hρc : HasComp
   simp only [mollifierCommutator_apply, Finset.sum_sub_distrib, h3]
   abel
 
-/-- **Weak solutions of first-order systems are strong** (Friedrichs). Let `aⱼ`, for `j ∈ s`, be
-`C¹` and Lipschitz operator fields, `wⱼ` directions, and `g, f ∈ Lᵖ` with `1 ≤ p < ∞`. Suppose
-that `∑ⱼ aⱼ ∂_{wⱼ} g = f` in the sense of distributions: for every smooth compactly supported
-`ψ`,
-`-∑ⱼ ∫ (∂_{wⱼ} ψ • aⱼ g + ψ • (∂_{wⱼ} aⱼ) g) = ∫ ψ • f`.
-Then the mollifications `ρᵢ ⋆ g` by normalized bumps `ρᵢ = (φ i).normed μ` with a fixed ratio of
-radii and outer radii tending to zero, which converge to `g` in `Lᵖ`, satisfy
-`∑ⱼ aⱼ ∂_{wⱼ} (ρᵢ ⋆ g) → f` in `Lᵖ`. -/
+/-- *Weak solutions of first-order systems are strong* (Friedrichs). Let $`a_j`, for $`j \in s`, be
+$`C^1` and Lipschitz operator fields, $`w_j` directions, and $`g, f \in L^p` with
+$`1 \le p < \infty`. Suppose that `∑ⱼ aⱼ ∂_{wⱼ} g = f` in the sense of distributions: for every
+smooth compactly supported $`\psi`, `-∑ⱼ ∫ (∂_{wⱼ} ψ • aⱼ g + ψ • (∂_{wⱼ} aⱼ) g) = ∫ ψ • f`. Then
+the mollifications `ρᵢ ⋆ g` by normalized bumps `ρᵢ = (φ i).normed μ` with a fixed ratio of radii
+and outer radii tending to zero, which converge to {lean}`g` in $`L^p`, satisfy
+`∑ⱼ aⱼ ∂_{wⱼ} (ρᵢ ⋆ g) → f` in $`L^p`. -/
 theorem tendsto_eLpNorm_sum_apply_fderiv_convolution_sub {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≠ ∞) {ι' : Type*} (s : Finset ι') {a : ι' → E → F →L[ℝ] F'} {K : ι' → ℝ≥0}
     (ha : ∀ j ∈ s, ContDiff ℝ 1 (a j)) (haK : ∀ j ∈ s, LipschitzWith (K j) (a j)) (w : ι' → E)

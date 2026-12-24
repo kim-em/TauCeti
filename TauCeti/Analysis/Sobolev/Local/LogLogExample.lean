@@ -32,75 +32,86 @@ import TauCeti.MeasureTheory.Function.MemLpLoc
 import TauCeti.MeasureTheory.Function.PolynomialMemLp
 import TauCeti.MeasureTheory.Integral.NormRpow
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An unbounded function in the borderline Sobolev class `W^{1,d}`
+# An unbounded function in the borderline Sobolev class $`W^{1,d}`
 
-Let `E` be a real inner product space of finite dimension `d`. On the ball `ball 0 4 ⊆ E` let
+Let $`E` be a real inner product space of finite dimension $`d`. On the ball
+$`\operatorname{ball}(0, 4) \subseteq E` let
 
-`u(x) = log log (4 / ‖x‖)`
+$`u(x) = \log \log (4 / \|x\|)`
 
-(`TauCeti.logLogInterior`). With `r = ‖x‖ ∈ (0, 4)` the inner logarithm is positive, so on the
-punctured ball `u` is smooth (`TauCeti.contDiffOn_logLogInterior`,
-`TauCeti.hasFDerivAt_logLogInterior`) and its gradient has size `1 / (r log (4 / r))`
-(`TauCeti.norm_fderiv_logLogInterior`). In polar coordinates `‖∇u‖ᵈ` has the radial profile
-`r ^ (d - 1) / (r log (4 / r)) ^ d = 1 / (r log (4 / r) ^ d)`, integrable on `(0, R)` for `R < 4`
-as soon as `d ≥ 2`, and so has every power of `u`. Hence for `d ≥ 2` the classical derivative lies
-in `Lᵖ(ball 0 R)` for every `p ≤ d` (`TauCeti.memLp_fderiv_logLogInterior`), and `u` lies in
-`Lᵖ(ball 0 R)` for every finite `p` (`TauCeti.memLp_logLogInterior`).
+({forward}`TauCeti.logLogInterior`). With $`r = \|x\| \in (0, 4)` the inner logarithm is positive,
+so on the punctured ball $`u` is smooth ({forward}`TauCeti.contDiffOn_logLogInterior`,
+{forward}`TauCeti.hasFDerivAt_logLogInterior`) and its gradient has size $`1 / (r \log (4 / r))`
+({forward}`TauCeti.norm_fderiv_logLogInterior`). In polar coordinates $`\|\nabla u\|^d` has the
+radial profile $`r^{d - 1} / (r \log (4 / r))^d = 1 / (r \log (4 / r)^d)`, integrable on $`(0, R)`
+for $`R < 4` as soon as $`d \ge 2`, and so has every power of $`u`. Hence for $`d \ge 2` the
+classical derivative lies in $`L^p(\operatorname{ball}(0, R))` for every $`p \le d`
+({forward}`TauCeti.memLp_fderiv_logLogInterior`), and $`u` lies in $`L^p(\operatorname{ball}(0, R))`
+for every finite $`p` ({forward}`TauCeti.memLp_logLogInterior`).
 
 The classical derivative is also the weak derivative across the singularity at the origin
-(`TauCeti.hasWeakFDerivOn_logLogInterior`). Near the origin `0 ≤ u(x) ≤ 4 ‖x‖ ^ (-1/2)`, so the
-mean `r⁻¹ ∫_{B(0, r)} |u|` is of order `r ^ (d - 3/2)` and tends to `0` when `d ≥ 2`; this makes
-the origin removable (`TauCeti.HasWeakFDerivOn.of_diff_singleton`). Hence `u` lies in the local
-class `W^{1,p}` of `ball 0 4` for every `p ≤ d` (`TauCeti.memW1pLoc_logLogInterior`).
+({forward}`TauCeti.hasWeakFDerivOn_logLogInterior`). Near the origin
+$`0 \le u(x) \le 4 \|x\|^{-1/2}`, so the mean $`r^{-1} \int_{B(0, r)} |u|` is of order
+$`r^{d - 3/2}` and tends to $`0` when $`d \ge 2`; this makes the origin removable
+({name}`TauCeti.HasWeakFDerivOn.of_diff_singleton`). Hence $`u` lies in the local class $`W^{1,p}`
+of $`\operatorname{ball}(0, 4)` for every $`p \le d` ({forward}`TauCeti.memW1pLoc_logLogInterior`).
 
-On the other hand `u(x) → ∞` as `x → 0` (`TauCeti.tendsto_logLogInterior`), so no function equal
-to `u` almost everywhere near the origin is continuous at the origin
-(`TauCeti.not_continuousAt_of_ae_eq_logLogInterior`), or essentially bounded
-(`TauCeti.not_memLp_top_of_ae_eq_log_log`). So `u` is the borderline example of the Sobolev
-embedding: it lies in `W^{1,d}` and in every finite `Lᵖ`, as the embedding predicts, but not in
-`L^∞`. Cut off and extended by zero, it gives for every `p ≤ d` an element of `W^{1,p}(E)` that is
-not essentially bounded (`TauCeti.exists_w1p_value_eq_log_log_not_memLp_top`). So in the critical
-case `p = d` of the embedding `W^{1,p} → L^q`, which holds for every finite `q`, there is no bound
-in `L^∞`.
+On the other hand $`u(x) \to \infty` as $`x \to 0` ({forward}`TauCeti.tendsto_logLogInterior`), so
+no function equal to $`u` almost everywhere near the origin is continuous at the origin
+({forward}`TauCeti.not_continuousAt_of_ae_eq_logLogInterior`), or essentially bounded
+({name}`TauCeti.not_memLp_top_of_ae_eq_log_log`). So $`u` is the borderline example of the Sobolev
+embedding: it lies in $`W^{1,d}` and in every finite $`L^p`, as the embedding predicts, but not in
+$`L^{\infty}`. Cut off and extended by zero, it gives for every $`p \le d` an element of
+$`W^{1,p}(E)` that is not essentially bounded
+({forward}`TauCeti.exists_w1p_value_eq_log_log_not_memLp_top`). So in the critical case $`p = d` of
+the embedding $`W^{1,p} \to L^q`, which holds for every finite $`q`, there is no bound in
+$`L^{\infty}`.
 
-More generally, for `p ≤ d`, the product of `u` with a smooth compactly supported function
-supported in a ball `ball 0 R`, `R < 4`, lies in `W^{1,p}(E)`
-(`TauCeti.exists_w1p_value_ae_eq_mul_logLogInterior`). Dilated and translated, such a cutoff gives,
-for every ball `closedBall y r`, an element of `W^{1,p}(E)` vanishing outside it and not
-essentially bounded on any neighbourhood of `y`
-(`TauCeti.exists_w1p_value_eq_zero_not_memLp_top`). Read in a chart, this shows that `W^{1,d}` of
-a vector bundle over a compact manifold of dimension `d` is not contained in `L^∞` either
-(`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq`).
+More generally, for $`p \le d`, the product of $`u` with a smooth compactly supported function
+supported in a ball $`\operatorname{ball}(0, R)`, $`R < 4`, lies in $`W^{1,p}(E)`
+({forward}`TauCeti.exists_w1p_value_ae_eq_mul_logLogInterior`). Dilated and translated, such a
+cutoff gives, for every ball $`\operatorname{closedBall}(y, r)`, an element of $`W^{1,p}(E)`
+vanishing outside it and not essentially bounded on any neighbourhood of $`y`
+({forward}`TauCeti.exists_w1p_value_eq_zero_not_memLp_top`). Read in a chart, this shows that
+$`W^{1,d}` of a vector bundle over a compact manifold of dimension $`d` is not contained in
+$`L^{\infty}` either
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Unbounded")}`TauCeti.SobolevSection.not_forall_exists_chartValueL_top_ae_eq`).
 
 ## The plane
 
-In the plane `ℂ`, `u` lies in the local class `W^{1,p}` of `ball 0 4` for every `p ≤ 2`
-(`TauCeti.memWkpLoc_logLogInterior`). Translating, the boundary profile
-`TauCeti.logLogTraceExample`, `log log (4 / ‖1 - z‖)`, lies in the local class `W^{1,p}` of
-every subset of `ball 1 4` for `p ≤ 2` (`TauCeti.memWkpLoc_logLogTraceExample`). Cutting `u` off
-with a bump function and translating it, every planar set `U` with nonempty interior carries, for
-`p ≤ 2`, a member of the local class `W^{1,p}` of `U` with no continuous representative on `U`
-(`TauCeti.exists_memWkpLoc_one_forall_ae_eq_not_continuousOn`). For `p > 2` and `U` open there is
-always one, by Morrey's inequality `TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`. So
-continuity of `W^{1,p}_loc` functions, needed to define Sobolev maps into a manifold through
-charts, requires `p > 2`.
+In the plane $`\mathbb{C}`, $`u` lies in the local class $`W^{1,p}` of $`\operatorname{ball}(0, 4)`
+for every $`p \le 2` ({forward}`TauCeti.memWkpLoc_logLogInterior`). Translating, the boundary
+profile {name}`TauCeti.logLogTraceExample`, $`\log \log (4 / \|1 - z\|)`, lies in the local class
+$`W^{1,p}` of every subset of $`\operatorname{ball}(1, 4)` for $`p \le 2`
+({forward}`TauCeti.memWkpLoc_logLogTraceExample`). Cutting $`u` off with a bump function and
+translating it, every planar set $`U` with nonempty interior carries, for $`p \le 2`, a member of
+the local class $`W^{1,p}` of $`U` with no continuous representative on $`U`
+({forward}`TauCeti.exists_memWkpLoc_one_forall_ae_eq_not_continuousOn`). For $`p > 2` and $`U` open
+there is always one, by Morrey's inequality
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Morrey")}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`.
+So continuity of $`W^{1,p}_{\mathrm{loc}}` functions, needed to define Sobolev maps into a manifold
+through charts, requires $`p > 2`.
 
 ## Implementation notes
 
-The derivative and limit of `log log (4 / r)`, `Real.hasDerivAt_log_log_const_div` and
-`Real.tendsto_log_log_const_div_nhdsNE_zero`, are shared with `TauCeti.logLogTraceExample`, the
-same profile placed at a boundary point of the unit disc. The radial integrability in dimension
-`d` uses the general `TauCeti.integrableOn_log_log_const_div_pow` and
-`TauCeti.integrableOn_inv_mul_log_const_div_rpow`, all with `c = 4`.
+The derivative and limit of $`\log \log (4 / r)`, {name}`Real.hasDerivAt_log_log_const_div` and
+{name}`Real.tendsto_log_log_const_div_nhdsNE_zero`, are shared with
+{name}`TauCeti.logLogTraceExample`, the same profile placed at a boundary point of the unit disc.
+The radial integrability in dimension $`d` uses the general
+{name}`TauCeti.integrableOn_log_log_const_div_pow` and
+{name}`TauCeti.integrableOn_inv_mul_log_const_div_rpow`, all with $`c = 4`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B
-  (Sobolev spaces, the borderline case `kp = n` of the Sobolev embedding).
-* L. C. Evans, *Partial Differential Equations*, §5.6.3 (the example `log log (1 / |x|)` of an
-  unbounded `W^{1,n}` function).
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B
+  (Sobolev spaces, the borderline case $`kp = n` of the Sobolev embedding).
+* L. C. Evans, _Partial Differential Equations_, §5.6.3 (the example $`\log \log (1 / |x|)` of an
+  unbounded $`W^{1,n}` function).
 -/
 
 public section
@@ -116,36 +127,37 @@ section Normed
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The function `u(x) = log log (4 / ‖x‖)`. On the ball `ball 0 4` of a space of dimension
-`d ≥ 2` it lies in the local class `W^{1,d}`, but it tends to `∞` at the origin. -/
+/-- The function $`u(x) = \log \log (4 / \|x\|)`. On the ball {lean}`ball 0 4` of a space of
+dimension $`d \ge 2` it lies in the local class $`W^{1,d}`, but it tends to $`\infty` at the origin.
+-/
 def logLogInterior (x : E) : ℝ :=
   Real.log (Real.log (4 / ‖x‖))
 
-/-- The defining formula of `TauCeti.logLogInterior`. -/
+/-- The defining formula of {name}`TauCeti.logLogInterior`. -/
 theorem logLogInterior_def (x : E) :
     logLogInterior x = Real.log (Real.log (4 / ‖x‖)) := (rfl)
 
-/-- The function `u(x) = log log (4 / ‖x‖)` is measurable. -/
+/-- The function $`u(x) = \log \log (4 / \|x\|)` is measurable. -/
 @[fun_prop]
 theorem measurable_logLogInterior [MeasurableSpace E] [OpensMeasurableSpace E] :
     Measurable (logLogInterior : E → ℝ) := by
   unfold logLogInterior
   fun_prop
 
-/-- The function `u(x) = log log (4 / ‖x‖)` tends to `∞` at the origin. -/
+/-- The function $`u(x) = \log \log (4 / \|x\|)` tends to $`\infty` at the origin. -/
 theorem tendsto_logLogInterior : Tendsto (logLogInterior : E → ℝ) (𝓝[≠] 0) atTop :=
   (Real.tendsto_log_log_const_div_nhdsNE_zero four_ne_zero).comp
     ((tendsto_norm_nhdsNE_zero (E := E)).mono_right (nhdsGT_le_nhdsNE 0))
 
-/-- No function equal almost everywhere on a neighbourhood `s` of the origin to
-`u(x) = log log (4 / ‖x‖)` is continuous at the origin. -/
+/-- No function equal almost everywhere on a neighbourhood {lean}`s` of the origin to
+$`u(x) = \log \log (4 / \|x\|)` is continuous at the origin. -/
 theorem not_continuousAt_of_ae_eq_logLogInterior [MeasurableSpace E] {μ : Measure E}
     [μ.IsOpenPosMeasure] [NullSingletonClass μ] {s : Set E} {g : E → ℝ} (hs : s ∈ 𝓝 0)
     (hg : g =ᵐ[μ.restrict s] logLogInterior) :
     ¬ ContinuousAt g 0 :=
   not_continuousAt_of_tendsto_of_ae_eq tendsto_logLogInterior (disjoint_nhds_atTop _) hs hg
 
-/-- Near the origin, `0 ≤ log log (4 / ‖x‖) ≤ 4 ‖x‖ ^ (-1/2)`. -/
+/-- Near the origin, $`0 \le \log \log (4 / \|x\|) \le 4 \|x\|^{-1/2}`. -/
 private theorem norm_logLogInterior_le {x : E} (hx0 : x ≠ 0) (hx : ‖x‖ ≤ 1) :
     ‖logLogInterior x‖ ≤ 4 * ‖x‖ ^ (-(1 / 2 : ℝ)) := by
   have ht : 0 < ‖x‖ := norm_pos_iff.2 hx0
@@ -174,8 +186,8 @@ section InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The function `u(x) = log log (4 / ‖x‖)` is smooth on the punctured ball `ball 0 4`, where its
-inner logarithm is positive. -/
+/-- The function $`u(x) = \log \log (4 / \|x\|)` is smooth on the punctured ball {lean}`ball 0 4`,
+where its inner logarithm is positive. -/
 theorem contDiffOn_logLogInterior :
     ContDiffOn ℝ ∞ (logLogInterior : E → ℝ) (ball (0 : E) 4 \ {0}) := by
   rintro x ⟨hx, hx0⟩
@@ -185,8 +197,8 @@ theorem contDiffOn_logLogInterior :
     contDiffAt_const.div (contDiffAt_norm ℝ hx0) h0.ne'
   exact ((hd.log (by positivity)).log (Real.log_div_pos h0 hx).ne').contDiffWithinAt
 
-/-- On the punctured ball `ball 0 4` the function `u(x) = log log (4 / ‖x‖)` has derivative
-`-(‖x‖ log (4 / ‖x‖))⁻¹` times the derivative of the norm. -/
+/-- On the punctured ball {lean}`ball 0 4` the function $`u(x) = \log \log (4 / \|x\|)` has
+derivative $`-(\|x\| \log (4 / \|x\|))^{-1}` times the derivative of the norm. -/
 theorem hasFDerivAt_logLogInterior {x : E} (hx : x ∈ ball (0 : E) 4) (hx0 : x ≠ 0) :
     HasFDerivAt logLogInterior
       (-(‖x‖ * Real.log (4 / ‖x‖))⁻¹ • fderiv ℝ (fun y : E => ‖y‖) x) x := by
@@ -196,8 +208,8 @@ theorem hasFDerivAt_logLogInterior {x : E} (hx : x ∈ ball (0 : E) 4) (hx0 : x 
   exact (Real.hasDerivAt_log_log_const_div (norm_ne_zero_iff.2 hx0) hx.ne
     (by linarith [norm_nonneg x])).comp_hasFDerivAt x hn
 
-/-- On the punctured ball `ball 0 4` the classical derivative of `u(x) = log log (4 / ‖x‖)` has
-norm `(‖x‖ log (4 / ‖x‖))⁻¹`. -/
+/-- On the punctured ball {lean}`ball 0 4` the classical derivative of
+$`u(x) = \log \log (4 / \|x\|)` has norm $`(\|x\| \log (4 / \|x\|))^{-1}`. -/
 theorem norm_fderiv_logLogInterior {x : E} (hx : x ∈ ball (0 : E) 4) (hx0 : x ≠ 0) :
     ‖fderiv ℝ logLogInterior x‖ = (‖x‖ * Real.log (4 / ‖x‖))⁻¹ := by
   have : Nontrivial E := ⟨⟨x, 0, hx0⟩⟩
@@ -210,9 +222,9 @@ theorem norm_fderiv_logLogInterior {x : E} (hx : x ∈ ball (0 : E) 4) (hx0 : x 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **`log log (4 / ‖x‖)` lies in every finite `Lᵖ`.** The function `u(x) = log log (4 / ‖x‖)`,
-although not essentially bounded near the origin, lies in `Lᵖ` of the ball `ball 0 R` for every
-`R < 4` and every finite exponent `p`. -/
+/-- *$`\log \log (4 / \|x\|)` lies in every finite $`L^p`.* The function
+$`u(x) = \log \log (4 / \|x\|)`, although not essentially bounded near the origin, lies in $`L^p` of
+the ball {lean}`ball 0 R` for every $`R < 4` and every finite exponent {lean}`p`. -/
 theorem memLp_logLogInterior {R : ℝ} (hR : R < 4) {p : ℝ≥0∞} (hp : p ≠ (∞ : ℝ≥0∞)) :
     MemLp logLogInterior p (μ.restrict (ball (0 : E) R)) := by
   rcases subsingleton_or_nontrivial E with hE | hE
@@ -231,9 +243,10 @@ theorem memLp_logLogInterior {R : ℝ} (hR : R < 4) {p : ℝ≥0∞} (hp : p ≠
         isCompact_Icc measurableSet_Ioo Ioo_subset_Icc_self
   simpa using memLp_pow_of_forall_integrable_pow (fun x _ _ => norm_pow x _) hp hint 1
 
-/-- **The classical derivative of `log log (4 / ‖x‖)` lies in `Lᵈ`.** In dimension `d ≥ 2`, the
-classical derivative of `u(x) = log log (4 / ‖x‖)` lies in `Lᵖ` of the ball `ball 0 R` for every
-`R < 4` and every `p ≤ d`, although it is unbounded near the origin. -/
+/-- *The classical derivative of $`\log \log (4 / \|x\|)` lies in $`L^d`.* In dimension $`d \ge 2`,
+the classical derivative of $`u(x) = \log \log (4 / \|x\|)` lies in $`L^p` of the ball
+{lean}`ball 0 R` for every $`R < 4` and every $`p \le d`, although it is unbounded near the origin.
+-/
 theorem memLp_fderiv_logLogInterior {R : ℝ} (hR : R < 4) (hd : 2 ≤ finrank ℝ E)
     {p : ℝ≥0∞} (hp : p ≤ finrank ℝ E) :
     MemLp (fderiv ℝ (logLogInterior : E → ℝ)) p (μ.restrict (ball (0 : E) R)) := by
@@ -267,8 +280,9 @@ theorem memLp_fderiv_logLogInterior {R : ℝ} (hR : R < 4) (hd : 2 ≤ finrank �
   filter_upwards [ae_restrict_mem measurableSet_ball, ae_restrict_of_ae (μ.ae_ne 0)] with x hx hx0
   rw [norm_fderiv_logLogInterior (ball_subset_ball hR.le hx) hx0]
 
-/-- In dimension `d ≥ 2` the mean `r⁻¹ ∫_{B(0, r)} |log log (4 / ‖x‖)|` tends to `0` as `r → 0⁺`:
-by `norm_logLogInterior_le` the function is dominated by `4 ‖x‖ ^ (-1/2)` on the unit ball. -/
+/-- In dimension $`d \ge 2` the mean $`r^{-1} \int_{B(0, r)} |\log \log (4 / \|x\|)|` tends to $`0`
+as $`r \to 0^+`: by {name}`norm_logLogInterior_le` the function is dominated by $`4 \|x\|^{-1/2}` on
+the unit ball. -/
 private theorem tendsto_inv_mul_integral_norm_logLogInterior (hd : 2 ≤ finrank ℝ E) :
     Tendsto (fun r ↦ r⁻¹ * ∫ x in ball (0 : E) r, ‖logLogInterior x‖ ∂μ) (𝓝[>] 0) (𝓝 0) := by
   have hd2 : (2 : ℝ) ≤ finrank ℝ E := by exact_mod_cast hd
@@ -280,8 +294,8 @@ private theorem tendsto_inv_mul_integral_norm_logLogInterior (hd : 2 ≤ finrank
   · simp [logLogInterior_def]
   · exact norm_logLogInterior_le hx0 (mem_ball_zero_iff.1 hx).le
 
-/-- **The classical derivative of `log log (4 / ‖x‖)` is its weak derivative across the
-origin.** In dimension `d ≥ 2`, on the ball `ball 0 4` the function `u(x) = log log (4 / ‖x‖)`,
+/-- *The classical derivative of $`\log \log (4 / \|x\|)` is its weak derivative across the origin.*
+In dimension $`d \ge 2`, on the ball {lean}`ball 0 4` the function $`u(x) = \log \log (4 / \|x\|)`,
 which is unbounded at the origin, has its classical derivative as weak derivative. -/
 theorem hasWeakFDerivOn_logLogInterior (hd : 2 ≤ finrank ℝ E) :
     HasWeakFDerivOn μ ⟨ball (0 : E) 4, isOpen_ball⟩ logLogInterior
@@ -299,9 +313,9 @@ theorem hasWeakFDerivOn_logLogInterior (hd : 2 ≤ finrank ℝ E) :
       (by exact_mod_cast (show 1 ≤ finrank ℝ E by omega))) |>.locallyIntegrableOn le_rfl hlc)
     (tendsto_inv_mul_integral_norm_logLogInterior hd)
 
-/-- **`log log (4 / ‖x‖)` is in the local class `W^{1,p}` for `p ≤ d`.** In dimension `d ≥ 2`,
-on the ball `ball 0 4` the function `u(x) = log log (4 / ‖x‖)`, unbounded at the origin, lies in
-the local Sobolev class `W^{1,p}` for every exponent `p ≤ d`. -/
+/-- *$`\log \log (4 / \|x\|)` is in the local class $`W^{1,p}` for $`p \le d`.* In dimension
+$`d \ge 2`, on the ball {lean}`ball 0 4` the function $`u(x) = \log \log (4 / \|x\|)`, unbounded at
+the origin, lies in the local Sobolev class $`W^{1,p}` for every exponent $`p \le d`. -/
 theorem memW1pLoc_logLogInterior (hd : 2 ≤ finrank ℝ E) {p : ℝ≥0∞} (hp : p ≤ finrank ℝ E) :
     MemW1pLoc p ⟨ball (0 : E) 4, isOpen_ball⟩ logLogInterior μ :=
   memW1pLoc_iff.2 ⟨memLpLoc_ball_iff.2 fun _ hR =>
@@ -309,11 +323,11 @@ theorem memW1pLoc_logLogInterior (hd : 2 ≤ finrank ℝ E) {p : ℝ≥0∞} (hp
     _, hasWeakFDerivOn_logLogInterior hd,
     memLpLoc_ball_iff.2 fun _ hR => memLp_fderiv_logLogInterior hR hd hp⟩
 
-/-- **In dimension `d ≥ 2`, `W^{1,p}` is not contained in `L^∞` for `p ≤ d`.** For every
-exponent `1 ≤ p ≤ d`, some `u ∈ W^{1,p}(E)` equals `log log (4 / ‖x‖)` almost everywhere on the
-closed unit ball and is not essentially bounded. At the critical exponent `p = d`, where
-`W^{1,d}` embeds into every finite `L^q` locally, this shows that it does not embed into
-`L^∞`. -/
+/-- *In dimension $`d \ge 2`, $`W^{1,p}` is not contained in $`L^{\infty}` for $`p \le d`.* For
+every exponent $`1 \le p \le d`, some $`u \in W^{1,p}(E)` equals $`\log \log (4 / \|x\|)` almost
+everywhere on the closed unit ball and is not essentially bounded. At the critical exponent
+$`p = d`, where $`W^{1,d}` embeds into every finite $`L^q` locally, this shows that it does not
+embed into $`L^{\infty}`. -/
 theorem exists_w1p_value_eq_log_log_not_memLp_top (hd : 2 ≤ finrank ℝ E) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≤ finrank ℝ E) :
     ∃ u : W1p μ ⊤ p, (∀ᵐ x ∂μ, ‖x‖ ≤ 1 → W1p.value u x = Real.log (Real.log (4 / ‖x‖))) ∧
@@ -337,10 +351,10 @@ theorem exists_w1p_value_eq_log_log_not_memLp_top (hd : 2 ≤ finrank ℝ E) {p 
   exact ⟨w, hu, not_memLp_top_of_ae_eq_log_log four_ne_zero (closedBall_mem_nhds 0 one_pos)
     (by simpa only [mem_closedBall_zero_iff] using hu)⟩
 
-/-- **Cutoffs of `log log (4 / ‖x‖)` lie in `W^{1,p}(E)` for `p ≤ d`.** In dimension `d ≥ 2`, for
-every exponent `1 ≤ p ≤ d` and every smooth `χ` with compact support inside a ball
-`ball 0 R`, `R < 4`, the product `χ(x) log log (4 / ‖x‖)`, extended by zero, is the value of an
-element of `W^{1,p}(E)`. -/
+/-- *Cutoffs of $`\log \log (4 / \|x\|)` lie in $`W^{1,p}(E)` for $`p \le d`.* In dimension
+$`d \ge 2`, for every exponent $`1 \le p \le d` and every smooth {lean}`χ` with compact support
+inside a ball {lean}`ball 0 R`, $`R < 4`, the product $`\chi(x) \log \log (4 / \|x\|)`, extended by
+zero, is the value of an element of $`W^{1,p}(E)`. -/
 theorem exists_w1p_value_ae_eq_mul_logLogInterior (hd : 2 ≤ finrank ℝ E) {p : ℝ≥0∞}
     [Fact (1 ≤ p)] (hp : p ≤ finrank ℝ E) {χ : E → ℝ} (hχ : ContDiff ℝ ∞ χ)
     {R : ℝ} (hR : R < 4) (hts : tsupport χ ⊆ ball 0 R) :
@@ -362,12 +376,12 @@ theorem exists_w1p_value_ae_eq_mul_logLogInterior (hd : 2 ≤ finrank ℝ E) {p 
   · rw [h₂ hx]
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hx (hts h), zero_mul, zero_mul]
 
-/-- **An unbounded element of `W^{1,p}(E)` supported in a given ball.** In dimension `d ≥ 2`, for
-every exponent `1 ≤ p ≤ d`, every point `y` and every radius `r > 0`, some `u ∈ W^{1,p}(E)`
-vanishes almost everywhere outside `closedBall y r` and is not essentially bounded on any
-neighbourhood of `y`. One example is `u(x) = χ(c (x - y)) log log (4 / ‖c (x - y)‖)` with
-`c = 2 / r`, for a bump function `χ` equal to `1` on the closed unit ball and supported in the ball
-of radius `2`. -/
+/-- *An unbounded element of $`W^{1,p}(E)` supported in a given ball.* In dimension $`d \ge 2`, for
+every exponent $`1 \le p \le d`, every point {lean}`y` and every radius $`r > 0`, some
+$`u \in W^{1,p}(E)` vanishes almost everywhere outside {lean}`closedBall y r` and is not essentially
+bounded on any neighbourhood of {lean}`y`. One example is
+$`u(x) = \chi(c (x - y)) \log \log (4 / \|c (x - y)\|)` with $`c = 2 / r`, for a bump function
+$`\chi` equal to $`1` on the closed unit ball and supported in the ball of radius $`2`. -/
 theorem exists_w1p_value_eq_zero_not_memLp_top (hd : 2 ≤ finrank ℝ E) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (hp : p ≤ finrank ℝ E) (y : E) {r : ℝ} (hr : 0 < r) :
     ∃ u : W1p μ ⊤ p, (∀ᵐ x ∂μ, x ∉ closedBall y r → W1p.value u x = 0) ∧
@@ -426,9 +440,9 @@ end InnerProductSpace
 
 section Plane
 
-/-- **`log log (4 / ‖z‖)` is in the local class `W^{1,p}` for `p ≤ 2`.** On every subset of the
-disc `ball 0 4` the function `u(z) = log log (4 / ‖z‖)`, unbounded at the origin, lies in the
-local Sobolev class `W^{1,p}` for every exponent `p ≤ 2`. -/
+/-- *$`\log \log (4 / \|z\|)` is in the local class $`W^{1,p}` for $`p \le 2`.* On every subset of
+the disc {lean}`ball 0 4` the function $`u(z) = \log \log (4 / \|z\|)`, unbounded at the origin,
+lies in the local Sobolev class $`W^{1,p}` for every exponent $`p \le 2`. -/
 theorem memWkpLoc_logLogInterior {p : ℝ≥0∞} {U : Set ℂ} (hp : p ≤ 2)
     (hU : U ⊆ ball (0 : ℂ) 4) : MemWkpLoc p U 1 logLogInterior := by
   have h2 : MemWkpLoc 2 (ball (0 : ℂ) 4) 1 logLogInterior :=
@@ -439,8 +453,9 @@ theorem memWkpLoc_logLogInterior {p : ℝ≥0∞} {U : Set ℂ} (hp : p ≤ 2)
           memLp_fderiv_logLogInterior hR (by simp) (by simp))⟩
   exact (h2.mono_exponent hp).mono hU
 
-/-- **The translated profile `log log (4 / ‖1 - z‖)` is in the local class `W^{1,p}` for
-`p ≤ 2`** on every subset of the disc `ball 1 4`, by translating `memWkpLoc_logLogInterior`. -/
+/-- *The translated profile $`\log \log (4 / \|1 - z\|)` is in the local class $`W^{1,p}` for
+$`p \le 2`* on every subset of the disc {lean}`ball 1 4`, by translating
+{name}`memWkpLoc_logLogInterior`. -/
 theorem memWkpLoc_logLogTraceExample {p : ℝ≥0∞} {U : Set ℂ} (hp : p ≤ 2)
     (hU : U ⊆ ball (1 : ℂ) 4) : MemWkpLoc p U 1 logLogTraceExample := by
   refine MemWkpLoc.mono ?_ hU
@@ -456,12 +471,15 @@ theorem memWkpLoc_logLogTraceExample {p : ℝ≥0∞} {U : Set ℂ} (hp : p ≤ 
   rw [logLogTraceExample_def, logLogInterior_def, ContinuousLinearEquiv.refl_apply,
     ← sub_eq_add_neg, norm_sub_rev]
 
-/-- **For `p ≤ 2` some member of the local class `W^{1,p}` has no continuous representative.**
-For every `p ≤ 2` and every planar set `U` with nonempty interior, some function in the local
-class `W^{1,p}` of `U` agrees almost everywhere on `U` with no function continuous on `U`; one
-example is `u(z - z₀) = log log (4 / ‖z - z₀‖)`, cut off by a bump function about a point `z₀` of
-the interior of `U`. For `p > 2` and `U` open, Morrey's inequality
-`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative` gives a continuous representative. -/
+/-- *For $`p \le 2` some member of the local class $`W^{1,p}` has no continuous representative.* For
+every $`p \le 2` and every planar set {lean}`U` with nonempty interior, some function in the local
+class $`W^{1,p}` of {lean}`U` agrees almost everywhere on {lean}`U` with no function continuous on
+{lean}`U`; one example is $`u(z - z_0) = \log \log (4 / \|z - z_0\|)`, cut off by a bump function
+about a point $`z_0` of the interior of {lean}`U`. For $`p > 2` and {lean}`U` open, Morrey's
+inequality
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Morrey")}`TauCeti.MemWkpLoc.continuousOn_preciseRepresentative`
+gives a continuous representative.
+-/
 theorem exists_memWkpLoc_one_forall_ae_eq_not_continuousOn {p : ℝ≥0∞} {U : Set ℂ} (hp : p ≤ 2)
     (hU : (interior U).Nonempty) :
     ∃ f : ℂ → ℝ, MemWkpLoc p U 1 f ∧

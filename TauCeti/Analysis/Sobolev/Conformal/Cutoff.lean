@@ -8,38 +8,46 @@ module
 public import TauCeti.Analysis.Sobolev.Conformal
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 import TauCeti.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by cutoffs on `W^{1,2}_0` of a conformal metric
+# Multiplication by cutoffs on $`W^{1,2}_0` of a conformal metric
 
-Let `U` be an open subset of the plane with a conformal weight `ρ`
-(`TauCeti.ConformalSobolev.IsWeight`), and let `H1 V U ρ` be the Sobolev space `W^{1,2}_0(U, V)` of
-the metric `ρ (ds² + dt²)`, the closure of the jets `(√ρ ξ, ∂s ξ, ∂t ξ)` of test sections
-(`TauCeti.ConformalSobolev.H1`). Multiplying a test section `ξ` by a `C²` function `β` of the
-plane acts on its jet through the coefficient field `TauCeti.ConformalSobolev.cutoffCoeff`,
+Let $`U` be an open subset of the plane with a conformal weight $`\rho`
+({name}`TauCeti.ConformalSobolev.IsWeight`), and let $`H_1 V U \rho` be the Sobolev space
+$`W^{1,2}_0(U, V)` of the metric $`\rho (ds^2 + dt^2)`, the closure of the jets
+$`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` of test sections
+({name}`TauCeti.ConformalSobolev.H1`). Multiplying a test section $`\xi` by a $`C^2` function
+$`\beta` of the plane acts on its jet through the coefficient field
+{forward}`TauCeti.ConformalSobolev.cutoffCoeff`,
 
-`(a, b, c) ↦ (β a, β b + (∂s β / √ρ) a, β c + (∂t β / √ρ) a)`,
+$`(a, b, c) \mapsto (\beta a, \beta b + (\partial s \beta / \sqrt{\rho}) a, \beta c + (\partial t \beta / \sqrt{\rho}) a)`,
 
-since the jet of `β ξ` is `(β √ρ ξ, β ∂s ξ + (∂s β) ξ, β ∂t ξ + (∂t β) ξ)` and `ξ = a / √ρ`
-(`TauCeti.ConformalSobolev.jet_smul_eq_cutoffCoeff`). The derivative of `β` enters divided by
-`√ρ`: in the metric `ρ (ds² + dt²)` its length is `‖dβ‖ / √ρ`. So if `|β| ≤ B` and
-`‖dβ‖ ≤ B √ρ` on `U`, the coefficient field is essentially bounded, by `3 B`, and its operator maps
-`H1 V U ρ` into itself (`TauCeti.ConformalSobolev.jetOperator_cutoffCoeff_mem_H1`). This is the
-bounded operator `TauCeti.ConformalSobolev.cutoffL` of multiplication by `β` on `W^{1,2}_0(U, V)`,
-of norm at most `3 B` (`TauCeti.ConformalSobolev.norm_cutoffL_apply_le`).
+since the jet of $`\beta \xi` is
+$`(\beta \sqrt{\rho} \xi, \beta \partial s \xi + (\partial s \beta) \xi, \beta \partial t \xi + (\partial t \beta) \xi)`
+and $`\xi = a / \sqrt{\rho}` ({forward}`TauCeti.ConformalSobolev.jet_smul_eq_cutoffCoeff`). The
+derivative of $`\beta` enters divided by $`\sqrt{\rho}`: in the metric $`\rho (ds^2 + dt^2)` its
+length is $`\|d\beta\| / \sqrt{\rho}`. So if $`|\beta| \le B` and $`\|d\beta\| \le B \sqrt{\rho}` on
+$`U`, the coefficient field is essentially bounded, by $`3 B`, and its operator maps $`H_1 V U \rho`
+into itself ({forward}`TauCeti.ConformalSobolev.jetOperator_cutoffCoeff_mem_H1`). This is the
+bounded operator {forward}`TauCeti.ConformalSobolev.cutoffL` of multiplication by $`\beta` on
+$`W^{1,2}_0(U, V)`, of norm at most $`3 B`
+({forward}`TauCeti.ConformalSobolev.norm_cutoffL_apply_le`).
 
-Two cutoffs with `β₁ + β₂ = 1` add up to the identity
-(`TauCeti.ConformalSobolev.cutoffL_add_cutoffL`), and a cutoff equal to a constant `b` near
-every point of a set acts there as multiplication by `b`
-(`TauCeti.ConformalSobolev.indicatorMultiplication_cutoffL`). These are the operations by which
-the elements of `W^{1,2}_0(U, V)` are cut into pieces supported near a part of the boundary of `U`
-and away from it, as in the linear gluing of first-order operators on surfaces with cylindrical
-ends. The analogue for the strip and the cylinder, with cutoffs depending on `s` only, is
-`TauCeti.StripSobolev.cutoffL`.
+Two cutoffs with $`\beta_1 + \beta_2 = 1` add up to the identity
+({forward}`TauCeti.ConformalSobolev.cutoffL_add_cutoffL`), and a cutoff equal to a constant $`b`
+near every point of a set acts there as multiplication by $`b`
+({forward}`TauCeti.ConformalSobolev.indicatorMultiplication_cutoffL`). These are the operations by
+which the elements of $`W^{1,2}_0(U, V)` are cut into pieces supported near a part of the boundary
+of $`U` and away from it, as in the linear gluing of first-order operators on surfaces with
+cylindrical ends. The analogue for the strip and the cylinder, with cutoffs depending on $`s` only,
+is {name (scope := "TauCeti.Analysis.Sobolev.Strip.Cutoff")}`TauCeti.StripSobolev.cutoffL`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces and the cutoff arguments of
   linear gluing.
 -/
@@ -59,10 +67,11 @@ variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
 /-! ### The coefficient field of a cutoff -/
 
 variable (V) in
-/-- The **coefficient field of multiplication by `β`** on conformal jets:
-`(a, b, c) ↦ (β a, β b + (∂s β / √ρ) a, β c + (∂t β / √ρ) a)` at `z`. It sends the jet
-`(√ρ ξ, ∂s ξ, ∂t ξ)` of `ξ` to the jet of `β ξ` wherever `ρ > 0`
-(`TauCeti.ConformalSobolev.jet_smul_eq_cutoffCoeff`). -/
+/-- The *coefficient field of multiplication by {lean}`β`* on conformal jets:
+$`(a, b, c) \mapsto (\beta a, \beta b + (\partial s \beta / \sqrt{\rho}) a, \beta c + (\partial t \beta / \sqrt{\rho}) a)`
+at {lean}`z`. It sends the jet $`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` of $`\xi` to the
+jet of $`\beta \xi` wherever $`\rho > 0`
+({forward}`TauCeti.ConformalSobolev.jet_smul_eq_cutoffCoeff`). -/
 def cutoffCoeff (ρ β : ℝ × ℝ → ℝ) (z : ℝ × ℝ) : V × V × V →L[ℝ] V × V × V :=
   β z • ContinuousLinearMap.id ℝ (V × V × V) +
     (ContinuousLinearMap.inr ℝ V (V × V)).comp
@@ -70,7 +79,7 @@ def cutoffCoeff (ρ β : ℝ × ℝ → ℝ) (z : ℝ × ℝ) : V × V × V →L
         (fderiv ℝ β z (0, 1) / √(ρ z)) • ContinuousLinearMap.inr ℝ V V).comp
           (ContinuousLinearMap.fst ℝ V (V × V)))
 
-/-- The coefficient field of a cutoff on a jet `(a, b, c)`. -/
+/-- The coefficient field of a cutoff on a jet $`(a, b, c)`. -/
 @[simp]
 theorem cutoffCoeff_apply (ρ β : ℝ × ℝ → ℝ) (z : ℝ × ℝ) (x : V × V × V) :
     cutoffCoeff V ρ β z x =
@@ -79,8 +88,8 @@ theorem cutoffCoeff_apply (ρ β : ℝ × ℝ → ℝ) (z : ℝ × ℝ) (x : V �
   obtain ⟨a, b, c⟩ := x
   simp [cutoffCoeff]
 
-/-- **The jet of a product.** Where `ρ > 0`, the jet of `β ξ` is the coefficient field of `β`
-applied to the jet of `ξ`. -/
+/-- *The jet of a product.* Where $`\rho > 0`, the jet of $`\beta \xi` is the coefficient field of
+{lean}`β` applied to the jet of {lean}`ξ`. -/
 theorem jet_smul_eq_cutoffCoeff {β : ℝ × ℝ → ℝ} {ξ : ℝ × ℝ → V} {z : ℝ × ℝ}
     (hβ : DifferentiableAt ℝ β z) (hξ : DifferentiableAt ℝ ξ z) (hρ : 0 < ρ z) :
     jet ρ (fun w ↦ β w • ξ w) z = cutoffCoeff V ρ β z (jet ρ ξ z) := by
@@ -90,8 +99,8 @@ theorem jet_smul_eq_cutoffCoeff {β : ℝ × ℝ → ℝ} {ξ : ℝ × ℝ → V
     FunLike.coe_smul, Pi.smul_apply]
   refine Prod.ext (by simp only [mul_comm]) (Prod.ext ?_ ?_) <;> simp
 
-/-- The coefficient field of a cutoff with `|β| ≤ B` and `‖dβ‖ ≤ B √ρ` at `z` has norm at most
-`3 B` there. -/
+/-- The coefficient field of a cutoff with $`|\beta| \le B` and $`\|d\beta\| \le B \sqrt{\rho}` at
+{lean}`z` has norm at most $`3 B` there. -/
 theorem norm_cutoffCoeff_le {β : ℝ × ℝ → ℝ} {B : ℝ} {z : ℝ × ℝ} (hβB : |β z| ≤ B)
     (hdβB : ‖fderiv ℝ β z‖ ≤ B * √(ρ z)) :
     ‖cutoffCoeff V ρ β z‖ ≤ 3 * B := by
@@ -134,15 +143,15 @@ theorem cutoffCoeff_add_cutoffCoeff {β₁ β₂ : ℝ × ℝ → ℝ} {z : ℝ 
   simp only [Pi.add_apply, add_apply, add_div, add_smul, Prod.mk_add_mk]
   refine Prod.ext rfl (Prod.ext ?_ ?_) <;> module
 
-/-- The coefficient field of the constant cutoff `1` is the identity. -/
+/-- The coefficient field of the constant cutoff $`1` is the identity. -/
 @[simp]
 theorem cutoffCoeff_one (z : ℝ × ℝ) :
     cutoffCoeff V ρ 1 z = ContinuousLinearMap.id ℝ (V × V × V) := by
   refine ContinuousLinearMap.ext fun x ↦ ?_
   simp [cutoffCoeff_apply, Pi.one_def]
 
-/-- Near a point where the cutoff equals a constant `b`, its coefficient field is `b` times the
-identity. -/
+/-- Near a point where the cutoff equals a constant {lean}`b`, its coefficient field is {lean}`b`
+times the identity. -/
 theorem cutoffCoeff_of_eventuallyEq {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {b : ℝ}
     (h : β =ᶠ[𝓝 z] fun _ ↦ b) :
     cutoffCoeff V ρ β z = b • ContinuousLinearMap.id ℝ (V × V × V) := by
@@ -150,12 +159,12 @@ theorem cutoffCoeff_of_eventuallyEq {β : ℝ × ℝ → ℝ} {z : ℝ × ℝ} {
   rw [cutoffCoeff_apply, h.fderiv_eq, h.eq_of_nhds]
   ext <;> simp
 
-/-! ### Cutoffs on `W^{1,2}_0` -/
+/-! ### Cutoffs on $`W^{1,2}_0` -/
 
 variable {β : ℝ × ℝ → ℝ} {B : ℝ}
 
-/-- The coefficient field of a `C¹` cutoff with `|β| ≤ B` and `‖dβ‖ ≤ B √ρ` on `U` is essentially
-bounded on `U`. -/
+/-- The coefficient field of a $`C^1` cutoff with $`|\beta| \le B` and
+$`\|d\beta\| \le B \sqrt{\rho}` on {lean}`U` is essentially bounded on {lean}`U`. -/
 theorem memLp_cutoffCoeff (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 1 β)
     (hβB : ∀ z ∈ U, |β z| ≤ B) (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z)) :
     MemLp (cutoffCoeff V ρ β) ∞ (volume.restrict U) := by
@@ -172,15 +181,15 @@ theorem memLp_cutoffCoeff (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 1 β)
   filter_upwards [ae_restrict_mem hρ.isOpen.measurableSet] with z hz
   exact norm_cutoffCoeff_le (hβB z hz) (hdβB z hz)
 
-/-- The product of a test section with a `C²` function is a test section. -/
+/-- The product of a test section with a $`C^2` function is a test section. -/
 theorem smul_mem_testSection (hβ : ContDiff ℝ 2 β) {ξ : ℝ × ℝ → V}
     (hξ : ξ ∈ testSection V U) : (fun z ↦ β z • ξ z) ∈ testSection V U := by
   obtain ⟨hξ2, hξc, hξU⟩ := mem_testSection_iff.1 hξ
   exact mem_testSection_iff.2 ⟨hβ.smul hξ2, hξc.smul_left,
     (tsupport_smul_subset_right β ξ).trans hξU⟩
 
-/-- On the jet of a test section `ξ`, the operator of the coefficient field of a cutoff is the jet
-of the product `β ξ`. -/
+/-- On the jet of a test section {lean}`ξ`, the operator of the coefficient field of a cutoff is the
+jet of the product $`\beta \xi`. -/
 theorem jetOperator_cutoffCoeff_ae_eq (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β)
     (hβB : ∀ z ∈ U, |β z| ≤ B) (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z))
     {ξ : ℝ × ℝ → V} (hξ : ξ ∈ testSection V U) {f : Lp (V × V × V) 2 (volume.restrict U)}
@@ -193,8 +202,9 @@ theorem jetOperator_cutoffCoeff_ae_eq (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 
     ae_restrict_mem hρ.isOpen.measurableSet] with z h₁ h₂ hz
   rw [h₁, h₂, jet_smul_eq_cutoffCoeff (hβd z) (hξd z) (hρ.pos z hz)]
 
-/-- **Cutoffs preserve `W^{1,2}_0`.** For a `C²` cutoff with `|β| ≤ B` and `‖dβ‖ ≤ B √ρ` on `U`,
-the operator of the coefficient field of `β` maps `H1 V U ρ` into itself. -/
+/-- *Cutoffs preserve $`W^{1,2}_0`.* For a $`C^2` cutoff with $`|\beta| \le B` and
+$`\|d\beta\| \le B \sqrt{\rho}` on {lean}`U`, the operator of the coefficient field of {lean}`β`
+maps {lean}`H1 V U ρ` into itself. -/
 theorem jetOperator_cutoffCoeff_mem_H1 (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β)
     (hβB : ∀ z ∈ U, |β z| ≤ B) (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z))
     {f : Lp (V × V × V) 2 (volume.restrict U)} (hf : f ∈ H1 V U ρ) :
@@ -207,16 +217,17 @@ theorem jetOperator_cutoffCoeff_mem_H1 (hρ : IsWeight U ρ) (hβ : ContDiff ℝ
   exact jetSubmodule_le_H1 (mem_jetSubmodule_iff.2 ⟨_, smul_mem_testSection hβ hξ,
     jetOperator_cutoffCoeff_ae_eq hρ hβ hβB hdβB hξ hg⟩)
 
-/-- **Multiplication by a cutoff** on `W^{1,2}_0(U, V)`: for a `C²` function `β` with `|β| ≤ B` and
-`‖dβ‖ ≤ B √ρ` on `U`, the operator of the coefficient field `TauCeti.ConformalSobolev.cutoffCoeff`,
-restricted to `H1 V U ρ` (`TauCeti.ConformalSobolev.coe_cutoffL`). On the jet of a test section `ξ`
-it is the jet of `β ξ` (`TauCeti.ConformalSobolev.jetOperator_cutoffCoeff_ae_eq`). -/
+/-- *Multiplication by a cutoff* on $`W^{1,2}_0(U, V)`: for a $`C^2` function {lean}`β` with
+$`|\beta| \le B` and $`\|d\beta\| \le B \sqrt{\rho}` on {lean}`U`, the operator of the coefficient
+field {name}`TauCeti.ConformalSobolev.cutoffCoeff`, restricted to {lean}`H1 V U ρ`
+({forward}`TauCeti.ConformalSobolev.coe_cutoffL`). On the jet of a test section $`\xi` it is the jet
+of $`\beta \xi` ({name}`TauCeti.ConformalSobolev.jetOperator_cutoffCoeff_ae_eq`). -/
 def cutoffL (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β) (hβB : ∀ z ∈ U, |β z| ≤ B)
     (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z)) : H1 V U ρ →L[ℝ] H1 V U ρ :=
   ((jetOperator 2 (volume.restrict U) (cutoffCoeff V ρ β)).comp (H1 V U ρ).subtypeL).codRestrict
     (H1 V U ρ) fun x ↦ jetOperator_cutoffCoeff_mem_H1 hρ hβ hβB hdβB x.property
 
-/-- As an `L²` jet, `cutoffL` is the operator of the coefficient field of the cutoff. -/
+/-- As an $`L^2` jet, {name}`cutoffL` is the operator of the coefficient field of the cutoff. -/
 @[simp]
 theorem coe_cutoffL (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β) (hβB : ∀ z ∈ U, |β z| ≤ B)
     (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z)) (x : H1 V U ρ) :
@@ -224,8 +235,8 @@ theorem coe_cutoffL (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β) (hβB : ∀ 
       jetOperator 2 (volume.restrict U) (cutoffCoeff V ρ β) (x : Lp (V × V × V) 2 _) :=
   (rfl)
 
-/-- Almost everywhere on `U`, the jet of `cutoffL x` is the coefficient field of the cutoff
-applied to the jet of `x`. -/
+/-- Almost everywhere on {lean}`U`, the jet of {lean}`cutoffL hρ hβ hβB hdβB x` is the coefficient
+field of the cutoff applied to the jet of {lean}`x`. -/
 theorem coeFn_cutoffL (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β) (hβB : ∀ z ∈ U, |β z| ≤ B)
     (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z)) (x : H1 V U ρ) :
     (cutoffL hρ hβ hβB hdβB x : Lp (V × V × V) 2 (volume.restrict U)) =ᵐ[volume.restrict U]
@@ -240,8 +251,8 @@ theorem cutoffL_congr (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β) {B' : ℝ}
     cutoffL (V := V) hρ hβ hβB hdβB = cutoffL hρ hβ hβB' hdβB' :=
   ContinuousLinearMap.ext fun x ↦ Subtype.ext (by rw [coe_cutoffL, coe_cutoffL])
 
-/-- Multiplication by a cutoff with `|β| ≤ B` and `‖dβ‖ ≤ B √ρ` has norm at most `3 B` on
-`W^{1,2}_0(U, V)`. -/
+/-- Multiplication by a cutoff with $`|\beta| \le B` and $`\|d\beta\| \le B \sqrt{\rho}` has norm at
+most $`3 B` on $`W^{1,2}_0(U, V)`. -/
 theorem norm_cutoffL_apply_le (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β)
     (hβB : ∀ z ∈ U, |β z| ≤ B) (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z)) (x : H1 V U ρ) :
     ‖cutoffL hρ hβ hβB hdβB x‖ ≤ 3 * B * ‖x‖ := by
@@ -251,7 +262,8 @@ theorem norm_cutoffL_apply_le (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β)
   rw [← Submodule.norm_coe, coe_cutoffL, ← Submodule.norm_coe x]
   exact norm_jetOperator_apply_le (memLp_cutoffCoeff hρ (hβ.of_le one_le_two) hβB hdβB) hb _
 
-/-- Two cutoff operators on `W^{1,2}_0(U, V)` with `β₁ + β₂ = 1` add up to the identity. -/
+/-- Two cutoff operators on $`W^{1,2}_0(U, V)` with $`\beta_1 + \beta_2 = 1` add up to the identity.
+-/
 theorem cutoffL_add_cutoffL (hρ : IsWeight U ρ) {β₁ β₂ : ℝ × ℝ → ℝ} {B₁ B₂ : ℝ}
     (hβ₁ : ContDiff ℝ 2 β₁) (hβ₁B : ∀ z ∈ U, |β₁ z| ≤ B₁)
     (hdβ₁B : ∀ z ∈ U, ‖fderiv ℝ β₁ z‖ ≤ B₁ * √(ρ z)) (hβ₂ : ContDiff ℝ 2 β₂)
@@ -267,8 +279,8 @@ theorem cutoffL_add_cutoffL (hρ : IsWeight U ρ) {β₁ β₂ : ℝ × ℝ → 
     cutoffCoeff_add_cutoffCoeff (hβ₁.differentiable (by norm_num) z)
       (hβ₂.differentiable (by norm_num) z), h, cutoffCoeff_one, ContinuousLinearMap.id_apply]
 
-/-- Multiplying by a cutoff equal to a constant `b` near every point of a measurable set `A` is
-multiplication by `b` on `A`. -/
+/-- Multiplying by a cutoff equal to a constant {lean}`b` near every point of a measurable set
+{lean}`A` is multiplication by {lean}`b` on {lean}`A`. -/
 theorem indicatorMultiplication_cutoffL (hρ : IsWeight U ρ) (hβ : ContDiff ℝ 2 β)
     (hβB : ∀ z ∈ U, |β z| ≤ B) (hdβB : ∀ z ∈ U, ‖fderiv ℝ β z‖ ≤ B * √(ρ z))
     {A : Set (ℝ × ℝ)} (hA : MeasurableSet A) {b : ℝ} (h : ∀ z ∈ A, β =ᶠ[𝓝 z] fun _ ↦ b)

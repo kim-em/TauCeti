@@ -17,76 +17,82 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Curry
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²`-based Gagliardo–Nirenberg inequality in dimension two
+# The $`L^2`-based Gagliardo–Nirenberg inequality in dimension two
 
-Let `E` be a two-dimensional real inner product space with its Lebesgue measure. For every finite
-`q ≥ 2` this file proves the Gagliardo–Nirenberg inequality
+Let $`E` be a two-dimensional real inner product space with its Lebesgue measure. For every finite
+$`q \ge 2` this file proves the Gagliardo–Nirenberg inequality
 
-`‖u‖_q ≤ C(q) ‖u‖₂ ^ (2 / q) ‖∇u‖₂ ^ (1 - 2 / q)`,
+$`\|u\|_q \le C(q) \|u\|_2^{2 / q} \|\nabla u\|_2^{1 - 2 / q}`,
 
-where `C(q) = TauCeti.planarGagliardoNirenbergConst q` is the explicit constant
-`max 1 (S q / 2) ^ (1 - 2 / q)` and `S = TauCeti.sobolevConst 2 1` is the constant of the planar
-Sobolev inequality `‖v‖₂ ≤ S ‖∇v‖₁`. This constant is not sharp. The exponent `q = ∞` is excluded,
-since `W^{1,2}(E)` contains unbounded functions. Dimensions `d ≥ 3` are treated in
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/L2.lean`.
+where $`C(q)` given by {forward_lean}`TauCeti.planarGagliardoNirenbergConst q` is the explicit
+constant $`\max 1 (S q / 2)^{1 - 2 / q}` and {forward_lean}`S = TauCeti.sobolevConst 2 1` is the
+constant of the planar Sobolev inequality $`\|v\|_2 \le S \|\nabla v\|_1`. This constant is not
+sharp. The exponent $`q = \infty` is excluded, since $`W^{1,2}(E)` contains unbounded functions.
+Dimensions $`d \ge 3` are treated in
+{module -checked}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2`.
 
 The inequality holds in three settings.
 
-* For compactly supported `C¹` maps `u : E → F` into a real inner product space, where `‖∇u‖₂` is
-  the `L²` norm of the pointwise operator norm of the derivative. The operator norm is at most the
-  Hilbert–Schmidt norm, so the inequality also holds with the Hilbert–Schmidt norm.
-* For `u ∈ L²(E, F)` with a weak derivative in `L²`, again with the pointwise operator norm of the
-  derivative.
-* For real-valued `u` in `W^{1,2}_0(Ω)`, where `Ω ⊆ E` is any open set. For `Ω = E` this is all of
-  `W^{1,2}(E)` (`TauCeti.W1p.mem_w1p0Submodule_top`).
+* For compactly supported $`C^1` maps $`u : E \to F` into a real inner product space, where
+  $`\|\nabla u\|_2` is the $`L^2` norm of the pointwise operator norm of the derivative. The
+  operator norm is at most the Hilbert–Schmidt norm, so the inequality also holds with the
+  Hilbert–Schmidt norm.
+* For $`u \in L^2(E, F)` with a weak derivative in $`L^2`, again with the pointwise operator norm of
+  the derivative.
+* For real-valued $`u` in $`W^{1,2}_0(\Omega)`, where $`\Omega \subseteq E` is any open set. For
+  $`\Omega = E` this is all of $`W^{1,2}(E)`
+  ({name (scope := "TauCeti.Analysis.Sobolev.W1p.Density")}`TauCeti.W1p.mem_w1p0Submodule_top`).
 
-So `W^{1,2}_0(Ω)` embeds in `L^q(Ω)` for every finite `q ≥ 2`, with no condition on the open set
-`Ω`. If `1 / r + 1 / q = 1 / 2`, Hölder's inequality in time gives the parabolic interpolation
-inequality
+So $`W^{1,2}_0(\Omega)` embeds in $`L^q(\Omega)` for every finite $`q \ge 2`, with no condition on
+the open set $`\Omega`. If $`1 / r + 1 / q = 1 / 2`, Hölder's inequality in time gives the parabolic
+interpolation inequality
 
-`‖u‖_{L^r(L^q)} ≤ C(q) ‖u‖_{L^∞(L²)} ^ (2 / q) ‖∇u‖_{L²(L²)} ^ (1 - 2 / q)`
+$`\|u\|_{L^r(L^q)} \le C(q) \|u\|_{L^\infty(L^2)}^{2 / q} \|\nabla u\|_{L^2(L^2)}^{1 - 2 / q}`
 
-for families `u(t)` in `W^{1,2}_0(Ω)`. At `r = q = 4`, a family with `u ∈ L^∞(L²)` and
-`∇u ∈ L²(L²)` is represented by a real-valued `L⁴` function on the product of the index space
-and `Ω`.
+for families $`u(t)` in $`W^{1,2}_0(\Omega)`. At $`r = q = 4`, a family with
+$`u \in L^{\infty}(L^2)` and $`\nabla u \in L^2(L^2)` is represented by a real-valued $`L^4`
+function on the product of the index space and $`\Omega`.
 
 ## The argument
 
-For `2 ≤ q ≤ 4`, interpolate between `L²` and Ladyzhenskaya's inequality `‖u‖₄² ≤ ‖u‖₂ ‖∇u‖₂`. For
-`q = 2m ≥ 4`, apply the planar Sobolev inequality to `‖u‖ ^ m`, and then the Cauchy–Schwarz
-inequality:
+For $`2 \le q \le 4`, interpolate between $`L^2` and Ladyzhenskaya's inequality
+$`\|u\|_4^2 \le \|u\|_2 \|\nabla u\|_2`. For $`q = 2m \ge 4`, apply the planar Sobolev inequality to
+$`\|u\|^m`, and then the Cauchy–Schwarz inequality:
 
-`‖u‖_{2m} ^ m ≤ S m ‖u‖_{2(m - 1)} ^ (m - 1) ‖∇u‖₂`.
+$`\|u\|_{2m}^m \le S m \|u\|_{2(m - 1)}^{m - 1} \|\nabla u\|_2`.
 
-Since `2 ≤ 2(m - 1) ≤ 2m`, the norm `‖u‖_{2(m - 1)}` is bounded by interpolation between
-`‖u‖₂` and `‖u‖_{2m}`, and the resulting power of `‖u‖_{2m}` is absorbed into the left side. The
-inequality passes to `W^{1,2}_0(Ω)` by
-`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_rpow_of_forall_testFunction`, and to fields with a weak
-derivative by `TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`. The time
-integration is in
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/Parabolic.lean`.
+Since $`2 \le 2(m - 1) \le 2m`, the norm $`\|u\|_{2(m - 1)}` is bounded by interpolation between
+$`\|u\|_2` and $`\|u\|_{2m}`, and the resulting power of $`\|u\|_{2m}` is absorbed into the left
+side. The inequality passes to $`W^{1,2}_0(\Omega)` by
+{name}`TauCeti.W1p.eLpNorm_value_le_mul_rpow_mul_rpow_of_forall_testFunction`, and to fields with a
+weak derivative by {name}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_rpow_mul_rpow_of_forall_contDiff`.
+The time integration is in {module}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.Parabolic`.
 
 ## Main results
 
-* `TauCeti.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow_of_finrank_eq_two`: the inequality
-  for compactly supported `C¹` maps.
-* `TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two`: the
-  inequality for fields in `L²` with a weak derivative in `L²`.
-* `TauCeti.W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow_of_finrank_eq_two`:
-  the inequality on `W^{1,2}_0(Ω)`.
-* `TauCeti.W1p0.planarLpEmbeddingL`: the embedding `W^{1,2}_0(Ω) →L[ℝ] L^q(Ω)`.
-* In the namespace `TauCeti`,
-  `W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_finrank_eq_two`
+* {forward}`TauCeti.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow_of_finrank_eq_two`: the
+  inequality for compactly supported $`C^1` maps.
+* {forward}`TauCeti.HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two`:
+  the inequality for fields in $`L^2` with a weak derivative in $`L^2`.
+* {forward}`TauCeti.W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow_of_finrank_eq_two`:
+  the inequality on $`W^{1,2}_0(\Omega)`.
+* {forward}`TauCeti.W1p0.planarLpEmbeddingL`: the embedding $`W^{1,2}_0(\Omega) \to L^q(\Omega)`, a
+  continuous $`\mathbb{R}`-linear map.
+* In the namespace TauCeti,
+  {forward (full := TauCeti.W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_finrank_eq_two)}`W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_finrank_eq_two`
   is the parabolic interpolation inequality.
-* `TauCeti.W1p0.memLp_planarLpEmbeddingL_comp`: the energy class lies in `L^r(L^q)`.
-* `TauCeti.W1p0.exists_memLp_four_prod_ae_ae_eq_value_of_finrank_eq_two`: the energy class lies in
-  `L⁴` of time and space.
+* {forward}`TauCeti.W1p0.memLp_planarLpEmbeddingL_comp`: the energy class lies in $`L^r(L^q)`.
+* {forward}`TauCeti.W1p0.exists_memLp_four_prod_ae_ae_eq_value_of_finrank_eq_two`: the energy class
+  lies in $`L^4` of time and space.
 
 ## References
 
-* L. Nirenberg, *On elliptic partial differential equations*, Ann. Scuola Norm. Sup. Pisa 13
+* L. Nirenberg, _On elliptic partial differential equations_, Ann. Scuola Norm. Sup. Pisa 13
   (1959), Lecture II.
 * J. Bedrossian, V. Vicol, *The Mathematical Analysis of the Incompressible Euler and Navier–Stokes
   Equations*, Theorem A.26.
@@ -104,26 +110,27 @@ open scoped ENNReal NNReal
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- The constant `C(q) = max 1 (S q / 2) ^ (1 - 2 / q)` of the planar Gagliardo–Nirenberg inequality
-`‖u‖_q ≤ C(q) ‖u‖₂ ^ (2 / q) ‖∇u‖₂ ^ (1 - 2 / q)`, with `S = TauCeti.sobolevConst 2 1`. It depends
-on `q` alone. -/
+/-- The constant $`C(q) = \max 1 (S q / 2)^{1 - 2 / q}` of the planar Gagliardo–Nirenberg inequality
+$`\|u\|_q \le C(q) \|u\|_2^{2 / q} \|\nabla u\|_2^{1 - 2 / q}`, with
+{forward_lean}`S = TauCeti.sobolevConst 2 1`. It depends on {lean}`q` alone. -/
 def planarGagliardoNirenbergConst (q : ℝ≥0) : ℝ≥0 :=
   max 1 (sobolevConst 2 1 * (q / 2)) ^ (1 - 2 / q : ℝ)
 
-/-- The defining formula of `TauCeti.planarGagliardoNirenbergConst`. -/
+/-- The defining formula of {name}`TauCeti.planarGagliardoNirenbergConst`. -/
 theorem planarGagliardoNirenbergConst_def (q : ℝ≥0) :
     planarGagliardoNirenbergConst q = max 1 (sobolevConst 2 1 * (q / 2)) ^ (1 - 2 / q : ℝ) :=
   (rfl)
 
-/-- For `2 ≤ q` the exponent `1 - 2 / q` lies in `[0, 1]`. -/
+/-- For $`2 \le q` the exponent $`1 - 2 / q` lies in $`[0, 1]`. -/
 private theorem one_sub_two_div_mem_Icc {q : ℝ≥0} (hq : 2 ≤ q) :
     (1 - 2 / q : ℝ) ∈ Icc (0 : ℝ) 1 :=
   ⟨by simpa using one_sub_two_div_toReal_nonneg (q := q) (by exact_mod_cast hq),
     sub_le_self _ (by positivity)⟩
 
-/-- The planar Sobolev inequality `‖v‖₂ ≤ C ‖∇v‖₁`, `C = TauCeti.sobolevConst 2 1`, applied to the
-power `v = ‖u‖ ^ m`, whose gradient is at most `m ‖u‖ ^ (m - 1) ‖∇u‖`, and followed by the
-Cauchy–Schwarz inequality: `‖u‖_{2m} ^ m ≤ C m ‖u‖_{2(m - 1)} ^ (m - 1) ‖∇u‖₂`. -/
+/-- The planar Sobolev inequality $`\|v\|_2 \le C \|\nabla v\|_1`,
+{forward_lean}`C = TauCeti.sobolevConst 2 1`, applied to the power $`v = \|u\|^m`, whose gradient is
+at most $`m \|u\|^{m - 1} \|\nabla u\|`, and followed by the Cauchy–Schwarz inequality:
+$`\|u\|_{2m}^m \le C m \|u\|_{2(m - 1)}^{m - 1} \|\nabla u\|_2`. -/
 private theorem eLpNorm_rpow_le_mul_eLpNorm_rpow_mul (hE : finrank ℝ E = 2) {u : E → F}
     (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u) {m : ℝ≥0} (hm : 1 < m) :
     eLpNorm u (2 * ENNReal.ofReal m) volume ^ (m : ℝ) ≤ (sobolevConst 2 1 * m : ℝ≥0) *
@@ -156,8 +163,8 @@ private theorem eLpNorm_rpow_le_mul_eLpNorm_rpow_mul (hE : finrank ℝ E = 2) {u
   rw [hE] at hS
   exact hS.trans (by simpa using mul_le_mul_right hgrad (sobolevConst 2 1 : ℝ≥0∞))
 
-/-- Absorbing a power of `a` into the left side of `a ^ m ≤ K (b ^ (1 - t) a ^ t) ^ (m - 1) g`,
-where `t` is the interpolation parameter of `1 / (2(m - 1)) = (1 - t) / 2 + t / (2m)`. -/
+/-- Absorbing a power of {lean}`a` into the left side of $`a^m \le K (b^{1 - t} a^t)^{m - 1} g`,
+where {lean}`t` is the interpolation parameter of $`1 / (2(m - 1)) = (1 - t) / 2 + t / (2m)`. -/
 private theorem le_rpow_mul_rpow_mul_rpow {a b g K : ℝ≥0∞} (ha : a ≠ ∞) {m t : ℝ} (hm : 1 < m)
     (ht : t = m * (m - 2) / (m - 1) ^ 2)
     (h : a ^ m ≤ K * ((b ^ (1 - t) * a ^ t) ^ (m - 1) * g)) :
@@ -191,8 +198,8 @@ private theorem le_rpow_mul_rpow_mul_rpow {a b g K : ℝ≥0∞} (ha : a ≠ ∞
       rw [ENNReal.mul_rpow_of_nonneg _ _ hθ, ENNReal.mul_rpow_of_nonneg _ _ hθ,
         ← ENNReal.rpow_mul, h2]
 
-/-- The planar Gagliardo–Nirenberg inequality for `4 ≤ q`, with the constant
-`(C q / 2) ^ (1 - 2 / q)`, `C = TauCeti.sobolevConst 2 1`. -/
+/-- The planar Gagliardo–Nirenberg inequality for $`4 \le q`, with the constant
+$`(C q / 2)^{1 - 2 / q}`, {forward_lean}`C = TauCeti.sobolevConst 2 1`. -/
 private theorem eLpNorm_le_of_finrank_eq_two_of_four_le (hE : finrank ℝ E = 2) {u : E → F}
     (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u) {q : ℝ≥0} (hq : 4 ≤ q) :
     eLpNorm u q volume ≤ ((sobolevConst 2 1 * (q / 2) : ℝ≥0) : ℝ≥0∞) ^ (1 - 2 / q : ℝ) *
@@ -230,8 +237,8 @@ private theorem eLpNorm_le_of_finrank_eq_two_of_four_le (hE : finrank ℝ E = 2)
     field_simp
   rwa [hdiv, mul_div_cancel_left₀ m two_ne_zero]
 
-/-- The planar Gagliardo–Nirenberg inequality for `2 ≤ q ≤ 4`, with constant `1`: interpolation
-between `L²` and Ladyzhenskaya's inequality in `L⁴`. -/
+/-- The planar Gagliardo–Nirenberg inequality for $`2 \le q \le 4`, with constant $`1`:
+interpolation between $`L^2` and Ladyzhenskaya's inequality in $`L^4`. -/
 private theorem eLpNorm_le_of_finrank_eq_two_of_le_four (hE : finrank ℝ E = 2) {u : E → F}
     (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u) {q : ℝ≥0} (h2q : 2 ≤ q) (hq : q ≤ 4) :
     eLpNorm u q volume ≤
@@ -267,14 +274,14 @@ private theorem eLpNorm_le_of_finrank_eq_two_of_le_four (hE : finrank ℝ E = 2)
         congr 2
         linarith
 
-/-- **The Gagliardo–Nirenberg inequality in dimension two**, `L²` form. Let `E` be a two-dimensional
-real inner product space with its Lebesgue measure, and let `2 ≤ q < ∞`. A compactly supported `C¹`
-map `u` from `E` to a real inner product space satisfies
+/-- *The Gagliardo–Nirenberg inequality in dimension two*, $`L^2` form. Let {lean}`E` be a
+two-dimensional real inner product space with its Lebesgue measure, and let $`2 \le q < \infty`. A
+compactly supported $`C^1` map {lean}`u` from {lean}`E` to a real inner product space satisfies
 
-`‖u‖_q ≤ C(q) ‖u‖₂ ^ (2 / q) ‖∇u‖₂ ^ (1 - 2 / q)`
+$`\|u\|_q \le C(q) \|u\|_2^{2 / q} \|\nabla u\|_2^{1 - 2 / q}`
 
-with `C(q) = TauCeti.planarGagliardoNirenbergConst q`, where `∇u = fderiv ℝ u` carries the
-operator norm. -/
+with $`C(q)` given by {forward_lean}`TauCeti.planarGagliardoNirenbergConst q`, where
+$`\nabla u = \operatorname{fderiv}(\mathbb{R}, u)` carries the operator norm. -/
 theorem eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow_of_finrank_eq_two
     (hE : finrank ℝ E = 2) {u : E → F} (hu : ContDiff ℝ 1 u) (h2u : HasCompactSupport u)
     {q : ℝ≥0} (hq : 2 ≤ q) :
@@ -292,14 +299,14 @@ theorem eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow_of_finrank_eq_two
     rw [← ENNReal.one_rpow (1 - 2 / q : ℝ)]
     exact ENNReal.rpow_le_rpow (by simp) hθ
 
-/-- **The Gagliardo–Nirenberg inequality for weak derivatives in dimension two**, `L²` form. For
-`2 ≤ q < ∞`, a field `u ∈ L²` with values in a real inner product space and with a weak derivative
-`U ∈ L²` satisfies
+/-- *The Gagliardo–Nirenberg inequality for weak derivatives in dimension two*, $`L^2` form. For
+$`2 \le q < \infty`, a field $`u \in L^2` with values in a real inner product space and with a weak
+derivative $`U \in L^2` satisfies
 
-`‖u‖_q ≤ C(q) ‖u‖₂ ^ (2 / q) ‖U‖₂ ^ (1 - 2 / q)`
+$`\|u\|_q \le C(q) \|u\|_2^{2 / q} \|U\|_2^{1 - 2 / q}`
 
-with `C(q) = TauCeti.planarGagliardoNirenbergConst q`, where `‖U‖₂` is the `L²` norm of the
-pointwise operator norm. -/
+with $`C(q)` given by {forward_lean}`TauCeti.planarGagliardoNirenbergConst q`, where $`\|U\|_2` is
+the $`L^2` norm of the pointwise operator norm. -/
 theorem HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_eq_two
     (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq : 2 ≤ q) {u : E → F} {U : E → E →L[ℝ] F}
     (hu : HasWeakFDerivOn volume ⊤ u U) (hu2 : MemLp u 2) (hU : MemLp U 2) :
@@ -312,15 +319,17 @@ theorem HasWeakFDerivOn.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_finrank_
         (hφ.of_le (by exact_mod_cast le_top)) hφc hq) hu2 hU
   rwa [sub_sub_cancel] at h
 
-/-! ### The inequality on `W^{1,2}_0(Ω)` -/
+/-! ### The inequality on $`W^{1,2}_0(\Omega)` -/
 
-/-- **The Gagliardo–Nirenberg inequality on `W^{1,2}_0(Ω)`** in dimension two. For `2 ≤ q < ∞`,
-every real-valued `u ∈ W^{1,2}_0(Ω)` on an open set `Ω ⊆ E` satisfies
+/-- *The Gagliardo–Nirenberg inequality on $`W^{1,2}_0(\Omega)`* in dimension two. For
+$`2 \le q < \infty`, every real-valued $`u \in W^{1,2}_0(\Omega)` on an open set
+$`\Omega \subseteq E` satisfies
 
-`‖u‖_{L^q(Ω)} ≤ C(q) ‖u‖_{L²(Ω)} ^ (2 / q) ‖∇u‖_{L²(Ω)} ^ (1 - 2 / q)`
+$`\|u\|_{L^q(\Omega)} \le C(q) \|u\|_{L^2(\Omega)}^{2 / q} \|\nabla u\|_{L^2(\Omega)}^{1 - 2 / q}`
 
-with `C(q) = TauCeti.planarGagliardoNirenbergConst q`. For `Ω = E` the hypothesis holds for every
-`u ∈ W^{1,2}(E)` by `TauCeti.W1p.mem_w1p0Submodule_top`. -/
+with $`C(q)` given by {forward_lean}`TauCeti.planarGagliardoNirenbergConst q`. For $`\Omega = E` the
+hypothesis holds for every $`u \in W^{1,2}(E)` by
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Density")}`TauCeti.W1p.mem_w1p0Submodule_top`. -/
 theorem W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow_of_finrank_eq_two
     (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq : 2 ≤ q) {Ω : Opens E}
     {u : W1p (volume : Measure E) Ω 2} (hu : u ∈ w1p0Submodule volume Ω 2) :
@@ -331,9 +340,9 @@ theorem W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow_of_fin
       eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_fderiv_rpow_of_finrank_eq_two hE
         (phi.contDiff.of_le (by simp)) phi.hasCompactSupport hq) hu
 
-/-- In dimension two, every `u ∈ W^{1,2}_0(Ω)` satisfies
-`‖u‖_{L^q(Ω)} ≤ C(q) ‖u‖_{W^{1,2}(Ω)}` for `2 ≤ q < ∞`, with
-`C(q) = TauCeti.planarGagliardoNirenbergConst q`. -/
+/-- In dimension two, every $`u \in W^{1,2}_0(\Omega)` satisfies
+$`\|u\|_{L^q(\Omega)} \le C(q) \|u\|_{W^{1,2}(\Omega)}` for $`2 \le q < \infty`, with
+$`C(q)` given by {forward_lean}`TauCeti.planarGagliardoNirenbergConst q`. -/
 theorem W1p.eLpNorm_value_le_mul_enorm_of_finrank_eq_two (hE : finrank ℝ E = 2) {q : ℝ≥0}
     (hq : 2 ≤ q) {Ω : Opens E} {u : W1p (volume : Measure E) Ω 2}
     (hu : u ∈ w1p0Submodule volume Ω 2) :
@@ -352,10 +361,10 @@ theorem W1p.eLpNorm_value_le_mul_enorm_of_finrank_eq_two (hE : finrank ℝ E = 2
     _ = planarGagliardoNirenbergConst q * ‖u‖ₑ := by
         rw [mul_assoc, ENNReal.rpow_mul_rpow_one_sub _ (by positivity) (sub_nonneg.1 hθ)]
 
-/-- **The embedding `W^{1,2}_0(Ω) → L^q(Ω)` in dimension two**, for `2 ≤ q < ∞` and any open set
-`Ω`, as a continuous linear map. It sends `u` to its own class in `L^q(Ω)`
-(`TauCeti.W1p0.coeFn_planarLpEmbeddingL`). The `Fact (1 ≤ q)` instance in its type comes from
-`ENNReal.one_le_coe_of_two_le`. -/
+/-- *The embedding $`W^{1,2}_0(\Omega) \to L^q(\Omega)` in dimension two*, for $`2 \le q < \infty`
+and any open set {lean}`Ω`, as a continuous linear map. It sends $`u` to its own class in
+$`L^q(\Omega)` ({forward}`TauCeti.W1p0.coeFn_planarLpEmbeddingL`). The {lean}`Fact (1 ≤ q)` instance
+in its type comes from {name}`ENNReal.one_le_coe_of_two_le`. -/
 def W1p0.planarLpEmbeddingL (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq : 2 ≤ q) {Ω : Opens E} :
     letI := Fact.mk (ENNReal.one_le_coe_of_two_le hq)
     W1p0 (volume : Measure E) Ω 2 →L[ℝ] Lp ℝ q (volume.restrict (Ω : Set E)) := by
@@ -363,7 +372,7 @@ def W1p0.planarLpEmbeddingL (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq : 2 ≤ q
   exact W1p0.toLpL fun u ↦ W1p.eLpNorm_value_le_mul_enorm_of_finrank_eq_two hE hq
     ((ClosedSubmodule.mem_toSubmodule_iff _ _).1 u.property)
 
-/-- The embedding `TauCeti.W1p0.planarLpEmbeddingL` does not change the function. -/
+/-- The embedding {name}`TauCeti.W1p0.planarLpEmbeddingL` does not change the function. -/
 theorem W1p0.coeFn_planarLpEmbeddingL (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq : 2 ≤ q)
     {Ω : Opens E} (u : W1p0 (volume : Measure E) Ω 2) :
     W1p0.planarLpEmbeddingL hE hq u =ᵐ[volume.restrict Ω]
@@ -372,8 +381,8 @@ theorem W1p0.coeFn_planarLpEmbeddingL (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq
   rw [W1p0.planarLpEmbeddingL]
   exact W1p0.coeFn_toLpL _ u
 
-/-- The embedding `TauCeti.W1p0.planarLpEmbeddingL` is bounded by
-`TauCeti.planarGagliardoNirenbergConst q` times the graph norm. -/
+/-- The embedding {name}`TauCeti.W1p0.planarLpEmbeddingL` is bounded by
+{lean}`TauCeti.planarGagliardoNirenbergConst q` times the graph norm. -/
 theorem W1p0.norm_planarLpEmbeddingL_le (hE : finrank ℝ E = 2) {q : ℝ≥0} (hq : 2 ≤ q)
     {Ω : Opens E} (u : W1p0 (volume : Measure E) Ω 2) :
     ‖W1p0.planarLpEmbeddingL hE hq u‖ ≤ planarGagliardoNirenbergConst q * ‖u‖ := by
@@ -388,8 +397,8 @@ section Parabolic
 variable {α : Type*} [MeasurableSpace α] {ν : Measure α} {q : ℝ≥0} {r : ℝ≥0∞} {Ω : Opens E}
   {u : α → W1p0 (volume : Measure E) Ω 2}
 
-/-- The relation `1 / r + 1 / q = 1 / 2` gives `2 ≤ q` and `1 / r = θ / 2` with
-`θ = 1 - 2 / q`. -/
+/-- The relation $`1 / r + 1 / q = 1 / 2` gives $`2 \le q` and $`1 / r = \theta / 2` with
+$`\theta = 1 - 2 / q`. -/
 private theorem two_le_and_inv_eq_of_inv_add_inv_eq (hr : r⁻¹ + (q : ℝ≥0∞)⁻¹ = 2⁻¹) :
     2 ≤ q ∧ r⁻¹ = ENNReal.ofReal ((1 - 2 / q) / 2) := by
   have hq : (2 : ℝ≥0∞) ≤ q := ENNReal.inv_le_inv.1 (hr ▸ le_add_self)
@@ -403,14 +412,15 @@ private theorem two_le_and_inv_eq_of_inv_add_inv_eq (hr : r⁻¹ + (q : ℝ≥0�
   congr 1
   field_simp
 
-/-- **Parabolic interpolation** in dimension two. Let `1 / r + 1 / q = 1 / 2` with `q < ∞`, so that
-`2 / r + d / q = d / 2` for `d = 2`. For an almost everywhere strongly measurable family `u` of
-elements of `W^{1,2}_0(Ω)`, `Ω ⊆ E` open, indexed by a measure space,
+/-- *Parabolic interpolation* in dimension two. Let $`1 / r + 1 / q = 1 / 2` with $`q < \infty`, so
+that $`2 / r + d / q = d / 2` for $`d = 2`. For an almost everywhere strongly measurable family
+{lean}`u` of elements of $`W^{1,2}_0(\Omega)`, $`\Omega \subseteq E` open, indexed by a measure
+space,
 
-`‖u‖_{L^r(L^q)} ≤ C(q) ‖u‖_{L^∞(L²)} ^ (2 / q) ‖∇u‖_{L²(L²)} ^ (1 - 2 / q)`
+$`\|u\|_{L^r(L^q)} \le C(q) \|u\|_{L^\infty(L^2)}^{2 / q} \|\nabla u\|_{L^2(L^2)}^{1 - 2 / q}`
 
-with `C(q) = TauCeti.planarGagliardoNirenbergConst q` and all spatial norms over `Ω`. The
-exponents are `2 / q = 1 - 2 / r` and `1 - 2 / q = 2 / r`. -/
+with $`C(q)` given by {forward_lean}`TauCeti.planarGagliardoNirenbergConst q` and all spatial norms
+over {lean}`Ω`. The exponents are $`2 / q = 1 - 2 / r` and $`1 - 2 / q = 2 / r`. -/
 theorem
     W1p0.eLpNorm_eLpNorm_value_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hr : r⁻¹ + (q : ℝ≥0∞)⁻¹ = 2⁻¹) (hu : AEStronglyMeasurable u ν) :
@@ -430,10 +440,11 @@ theorem
     exact W1p.eLpNorm_value_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow_of_finrank_eq_two
       hE hq ((ClosedSubmodule.mem_toSubmodule_iff _ _).1 (u t).property)
 
-/-- **The energy class lies in `L^r(L^q)`** in dimension two. Let `1 / r + 1 / q = 1 / 2` with
-`q < ∞`. An almost everywhere strongly measurable family `u` in `W^{1,2}_0(Ω)` has its image under
-the embedding `TauCeti.W1p0.planarLpEmbeddingL : W^{1,2}_0(Ω) → L^q(Ω)` in `L^r`, provided
-`u ∈ L^∞(L²)` and, when `2 < q`, `∇u ∈ L²(L²)`. -/
+/-- *The energy class lies in $`L^r(L^q)`* in dimension two. Let $`1 / r + 1 / q = 1 / 2` with
+$`q < \infty`. An almost everywhere strongly measurable family {lean}`u` in $`W^{1,2}_0(\Omega)` has
+its image under the embedding {name}`TauCeti.W1p0.planarLpEmbeddingL`,
+$`W^{1,2}_0(\Omega) \to L^q(\Omega)`, in $`L^r`, provided $`u \in L^{\infty}(L^2)` and,
+when $`2 < q`, $`\nabla u \in L^2(L^2)`. -/
 theorem W1p0.memLp_planarLpEmbeddingL_comp (hE : finrank ℝ E = 2) (hq : 2 ≤ q)
     (hr : r⁻¹ + (q : ℝ≥0∞)⁻¹ = 2⁻¹) (hu : AEStronglyMeasurable u ν)
     (hvalue : eLpNorm (fun t ↦ W1p.value (u t : W1p volume Ω 2)) ∞ ν ≠ ∞)
@@ -455,13 +466,14 @@ theorem W1p0.memLp_planarLpEmbeddingL_comp (hE : finrank ℝ E = 2) (hq : 2 ≤ 
     rintro rfl
     norm_num at hθ
 
-/-- **The energy class lies in `L⁴` of time and space** in dimension two. Let `u` be an almost
-everywhere strongly measurable family in `W^{1,2}_0(Ω)`, indexed by a measure space `α`, with
-`u ∈ L^∞(L²)` and `∇u ∈ L²(L²)`. Then `u` is represented by a function `w ∈ L⁴(α × Ω)`, and
+/-- *The energy class lies in $`L^4` of time and space* in dimension two. Let {lean}`u` be an almost
+everywhere strongly measurable family in $`W^{1,2}_0(\Omega)`, indexed by a measure space {lean}`α`,
+with $`u \in L^{\infty}(L^2)` and $`\nabla u \in L^2(L^2)`. Then {lean}`u` is represented by a
+function $`w \in L^4(\alpha \times \Omega)`, and
 
-`‖w‖₄ ≤ C(4) ‖u‖_{L^∞(L²)} ^ (1 / 2) ‖∇u‖_{L²(L²)} ^ (1 / 2)`
+$`\|w\|_4 \le C(4) \|u\|_{L^\infty(L^2)}^{1 / 2} \|\nabla u\|_{L^2(L^2)}^{1 / 2}`
 
-with `C(4) = TauCeti.planarGagliardoNirenbergConst 4`. -/
+with $`C(4)` given by {lean}`TauCeti.planarGagliardoNirenbergConst 4`. -/
 theorem W1p0.exists_memLp_four_prod_ae_ae_eq_value_of_finrank_eq_two
     (hE : finrank ℝ E = 2) (hu : AEStronglyMeasurable u ν)
     (hvalue : eLpNorm (fun t ↦ W1p.value (u t : W1p volume Ω 2)) ∞ ν ≠ ∞)

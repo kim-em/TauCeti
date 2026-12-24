@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.MeasureTheory.Function.AreaFormula.Graph
 public import TauCeti.MeasureTheory.Function.AreaFormula.Lipschitz
 import TauCeti.Analysis.InnerProductSpace.OfLinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface measure in a Lipschitz boundary chart
 
 A Lipschitz boundary chart parametrizes the part of the frontier inside its cylinder by
 
-`y ↦ e.symm (normalGraphEmbedding φ y)`.
+$`y \mapsto e^{-1}(\operatorname{normalGraphEmbedding}(\varphi, y))`.
 
 This file identifies the image of that parametrization and compares tangential Lebesgue measure
 with normalized Euclidean Hausdorff measure on the frontier. It also gives the weighted area
@@ -26,37 +29,39 @@ almost-everywhere boundary statements about continuous functions into pointwise 
 
 ## Main declarations
 
-* `Set.IsLipschitzChartWith.image_boundaryParametrization`: the chart parametrization covers
-  exactly the frontier inside the chart cylinder.
-* `Set.IsLipschitzChartWith.volume_le_euclideanHausdorffMeasure_frontier_inter`: surface measure
-  dominates tangential volume in a chart.
-* `Set.IsLipschitzChartWith.euclideanHausdorffMeasure_frontier_inter_le`: the converse estimate,
-  with explicit dependence on the Lipschitz constant.
-* `Set.IsLipschitzChartWith.lintegral_frontier_inter_eq`: the weighted area formula in chart
-  coordinates.
-* `Set.IsLipschitzChartWith.map_snd_euclideanHausdorffMeasure_frontier_inter_le`: the tangential
-  coordinate pushes surface measure on a frontier patch forward to a bounded multiple of
+* {forward}`Set.IsLipschitzChartWith.image_boundaryParametrization`: the chart parametrization
+  covers exactly the frontier inside the chart cylinder.
+* {forward}`Set.IsLipschitzChartWith.volume_le_euclideanHausdorffMeasure_frontier_inter`: surface
+  measure dominates tangential volume in a chart.
+* {forward}`Set.IsLipschitzChartWith.euclideanHausdorffMeasure_frontier_inter_le`: the converse
+  estimate, with explicit dependence on the Lipschitz constant.
+* {forward}`Set.IsLipschitzChartWith.lintegral_frontier_inter_eq`: the weighted area formula in
+  chart coordinates.
+* {forward}`Set.IsLipschitzChartWith.map_snd_euclideanHausdorffMeasure_frontier_inter_le`: the
+  tangential coordinate pushes surface measure on a frontier patch forward to a bounded multiple of
   tangential volume.
-* `Set.IsLipschitzChartWith.ae_restrict_frontier_inter_iff`: a property of the tangential
+* {forward}`Set.IsLipschitzChartWith.ae_restrict_frontier_inter_iff`: a property of the tangential
   coordinate holds almost everywhere on a frontier patch exactly when it holds for almost every
   tangential parameter in the chart.
-* `Set.IsLipschitzChartWith.euclideanHausdorffMeasure_frontier_inter_ne_zero`,
-  `Set.IsLipschitzDomainAtWith.euclideanHausdorffMeasure_frontier_inter_ne_zero` and, at every
-  frontier point of a Lipschitz domain of a finite-dimensional inner product space,
-  `Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_inter_ne_zero`: surface measure
+* {forward}`Set.IsLipschitzChartWith.euclideanHausdorffMeasure_frontier_inter_ne_zero`,
+  {forward}`Set.IsLipschitzDomainAtWith.euclideanHausdorffMeasure_frontier_inter_ne_zero` and, at
+  every frontier point of a Lipschitz domain of a finite-dimensional inner product space,
+  {forward}`Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_inter_ne_zero`: surface measure
   charges every relatively open piece of the frontier around a point with a boundary chart, since
   its tangential parameters form a nonempty open set.
-* `Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_inter_lt_top` and
-  `Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_lt_top`: the frontier of a Lipschitz
-  domain has finite surface measure on compact sets, and in total when the domain is bounded.
-* `Set.IsLipschitzDomain.eqOn_frontier_of_ae_eq`: on a Lipschitz domain, functions continuous
-  on the frontier that agree almost everywhere for surface measure agree at every frontier point.
+* {forward}`Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_inter_lt_top` and
+  {forward}`Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_lt_top`: the frontier of a
+  Lipschitz domain has finite surface measure on compact sets, and in total when the domain is
+  bounded.
+* {forward}`Set.IsLipschitzDomain.eqOn_frontier_of_ae_eq`: on a Lipschitz domain, functions
+  continuous on the frontier that agree almost everywhere for surface measure agree at every
+  frontier point.
 
 ## References
 
-* L. C. Evans and R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans and R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   §3.3 (the area formula and Lipschitz graphs).
-* W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*, §3.1.
+* W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_, §3.1.
 -/
 
 public section
@@ -79,7 +84,7 @@ theorem measurableSet_frontier_inter_preimage_normalCylinder (Omega : Set F)
   isClosed_frontier.measurableSet.inter
     ((isOpen_normalCylinder a b).preimage e.continuous).measurableSet
 
-/-- The tangential coordinate `x ↦ (e x).snd` read through a chart map is measurable. -/
+/-- The tangential coordinate {lean}`fun x ↦ (e x).snd` read through a chart map is measurable. -/
 theorem _root_.AffineIsometryEquiv.measurable_snd_apply (e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) :
     Measurable fun x ↦ (e x).snd :=
   ((WithLp.continuous_snd _ _ _).comp e.continuous).measurable
@@ -160,7 +165,7 @@ theorem volume_le_euclideanHausdorffMeasure_frontier_inter
   exact TauCeti.volume_le_euclideanHausdorffMeasure_normalGraphEmbedding_image phi _
 
 /-- In a Lipschitz boundary chart, normalized surface measure is at most
-`(L + 1) ^ dim E` times tangential Lebesgue measure. -/
+$`(L + 1)^{\dim E}` times tangential Lebesgue measure. -/
 theorem euclideanHausdorffMeasure_frontier_inter_le
     (h : Omega.IsLipschitzChartWith L e phi a b) :
     μHE[finrank ℝ E] (frontier Omega ∩ e ⁻¹' TauCeti.normalCylinder a b) ≤
@@ -172,7 +177,7 @@ theorem euclideanHausdorffMeasure_frontier_inter_le
   exact h.lipschitzWith.euclideanHausdorffMeasure_normalGraphEmbedding_image_le _
 
 /-- Reading off the tangential coordinate pushes normalized surface measure on the frontier patch
-of a Lipschitz chart forward to at most `(L + 1) ^ dim E` times tangential Lebesgue measure. -/
+of a Lipschitz chart forward to at most $`(L + 1)^{\dim E}` times tangential Lebesgue measure. -/
 theorem map_snd_euclideanHausdorffMeasure_frontier_inter_le
     (h : Omega.IsLipschitzChartWith L e phi a b) :
     ((μHE[finrank ℝ E] : Measure F).restrict
@@ -212,9 +217,9 @@ theorem euclideanHausdorffMeasure_frontier_inter_eq_zero_iff
   rw [← h.image_boundaryParametrization]
   exact h.euclideanHausdorffMeasure_image_boundaryParametrization_eq_zero_iff _
 
-/-- **Surface measure charges the open pieces of a frontier patch.** If an open set `U` meets the
-part of the frontier inside the cylinder of a Lipschitz boundary chart, then `frontier Omega ∩ U`
-has positive normalized surface measure. -/
+/-- *Surface measure charges the open pieces of a frontier patch.* If an open set {lean}`U` meets
+the part of the frontier inside the cylinder of a Lipschitz boundary chart, then
+{lean}`frontier Omega ∩ U` has positive normalized surface measure. -/
 theorem euclideanHausdorffMeasure_frontier_inter_ne_zero
     (h : Omega.IsLipschitzChartWith L e phi a b) {U : Set F} (hU : IsOpen U)
     (hne : (frontier Omega ∩ e ⁻¹' TauCeti.normalCylinder a b ∩ U).Nonempty) :
@@ -238,9 +243,9 @@ theorem euclideanHausdorffMeasure_frontier_inter_ne_zero
     ((h.euclideanHausdorffMeasure_image_boundaryParametrization_eq_zero_iff s).1
       (measure_mono_null himage h0))
 
-/-- **Surface measure charges every neighbourhood of a regular boundary point.** If `Omega` has a
-Lipschitz boundary chart centred at `x`, then for every neighbourhood `U` of `x` the part of the
-frontier inside `U` has positive normalized surface measure. -/
+/-- *Surface measure charges every neighbourhood of a regular boundary point.* If {lean}`Omega` has
+a Lipschitz boundary chart centred at {lean}`x`, then for every neighbourhood {lean}`U` of {lean}`x`
+the part of the frontier inside {lean}`U` has positive normalized surface measure. -/
 theorem _root_.Set.IsLipschitzDomainAtWith.euclideanHausdorffMeasure_frontier_inter_ne_zero
     {x : F} (hx : Omega.IsLipschitzDomainAtWith (E := E) L x) {U : Set F} (hU : U ∈ 𝓝 x) :
     μHE[finrank ℝ E] (frontier Omega ∩ U) ≠ 0 := by
@@ -260,9 +265,10 @@ theorem _root_.Set.IsLipschitzDomainAtWith.euclideanHausdorffMeasure_frontier_in
     ⟨x, hxF, mem_interior_iff_mem_nhds.2 hU⟩
     (measure_mono_null (inter_subset_inter_right _ interior_subset) h0)
 
-/-- **The frontier of a Lipschitz domain has locally finite surface measure.** For a Lipschitz
-domain `Omega` in a space of dimension `n`, `Hⁿ⁻¹(frontier Omega ∩ K) < ∞` for every compact `K`:
-in a chart the frontier is the graph of a Lipschitz function over a ball. -/
+/-- *The frontier of a Lipschitz domain has locally finite surface measure.* For a Lipschitz domain
+{lean}`Omega` in a space of dimension $`n`,
+$`H^{n-1}(\operatorname{frontier}(\Omega) \cap K) < \infty` for every compact {lean}`K`: in a chart
+the frontier is the graph of a Lipschitz function over a ball. -/
 theorem _root_.Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_inter_lt_top
     (hΩ : Omega.IsLipschitzDomain E) {K : Set F} (hK : IsCompact K) :
     μHE[finrank ℝ F - 1] (frontier Omega ∩ K) < ∞ := by
@@ -285,8 +291,8 @@ theorem _root_.Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_inter_lt
       WithLp.toLp_snd] at hy
     exact mem_ball_zero_iff.2 hy.2.2
 
-/-- A bounded Lipschitz domain in a space of dimension `n` has a frontier of finite
-`Hⁿ⁻¹`-measure. -/
+/-- A bounded Lipschitz domain in a space of dimension $`n` has a frontier of finite
+$`H^{n-1}`-measure. -/
 theorem _root_.Set.IsLipschitzDomain.euclideanHausdorffMeasure_frontier_lt_top
     (hΩ : Omega.IsLipschitzDomain E) (hb : Bornology.IsBounded Omega) :
     μHE[finrank ℝ F - 1] (frontier Omega) < ∞ := by
@@ -332,7 +338,7 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
   {Omega : Set F} {L : ℝ≥0} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {phi : E → ℝ} {a b : ℝ}
 
-/-- **Weighted area formula in a Lipschitz boundary chart.** Surface integration over the part
+/-- *Weighted area formula in a Lipschitz boundary chart.* Surface integration over the part
 of the frontier inside the chart cylinder is integration over its tangential parameters, weighted
 by the geometric Jacobian of the boundary parametrization. The weight need not be measurable. -/
 theorem lintegral_frontier_inter_eq (h : Omega.IsLipschitzChartWith L e phi a b)
@@ -357,10 +363,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {Omega : Set F}
 
-/-- **Surface measure charges every neighbourhood of a frontier point.** For a Lipschitz domain
-`Omega` in a finite-dimensional real inner product space of dimension `n` and a frontier point
-`x`, every neighbourhood `U` of `x` meets the frontier in a set of positive normalized
-`(n - 1)`-dimensional Hausdorff measure. -/
+/-- *Surface measure charges every neighbourhood of a frontier point.* For a Lipschitz domain
+{lean}`Omega` in a finite-dimensional real inner product space of dimension $`n` and a frontier
+point {lean}`x`, every neighbourhood {lean}`U` of {lean}`x` meets the frontier in a set of positive
+normalized $`(n - 1)`-dimensional Hausdorff measure. -/
 theorem euclideanHausdorffMeasure_frontier_inter_ne_zero (hΩ : Omega.IsLipschitzDomain E)
     {x : F} (hx : x ∈ frontier Omega) {U : Set F} (hU : U ∈ 𝓝 x) :
     μHE[finrank ℝ F - 1] (frontier Omega ∩ U) ≠ 0 := by
@@ -375,10 +381,10 @@ theorem euclideanHausdorffMeasure_frontier_inter_ne_zero (hΩ : Omega.IsLipschit
   rw [← e.linearIsometryEquiv.finrank_snd]
   exact hL.euclideanHausdorffMeasure_frontier_inter_ne_zero hU
 
-/-- **Surface-almost-everywhere equality of continuous functions is equality on the frontier.**
-On a Lipschitz domain of a finite-dimensional real inner product space of dimension `n`, two
+/-- *Surface-almost-everywhere equality of continuous functions is equality on the frontier.*
+On a Lipschitz domain of a finite-dimensional real inner product space of dimension $`n`, two
 functions continuous on the frontier that agree almost everywhere for normalized
-`(n - 1)`-dimensional Hausdorff measure on the frontier agree at every frontier point. -/
+$`(n - 1)`-dimensional Hausdorff measure on the frontier agree at every frontier point. -/
 theorem eqOn_frontier_of_ae_eq (hΩ : Omega.IsLipschitzDomain E) {Y : Type*}
     [TopologicalSpace Y] [T2Space Y] {f g : F → Y} (hf : ContinuousOn f (frontier Omega))
     (hg : ContinuousOn g (frontier Omega))

@@ -10,72 +10,77 @@ public import TauCeti.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Analysis.Normed.Lp.ProdLp.Rotation
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar examples and non-examples of Lipschitz domains
 
-The open unit square `(0, 1)²` is a Lipschitz domain with constant `1`. Along the open edges a
-translated and rotated chart `TauCeti.prodRecentredRotation` has the flat graph `0`; at a corner
-a rotation by an odd multiple of `π / 4` turns the quarter-plane into the region above
-`γ s = |s|`, which is `1`-Lipschitz.
+The open unit square $`(0, 1)^2` is a Lipschitz domain with constant $`1`. Along the open edges a
+translated and rotated chart {name}`TauCeti.prodRecentredRotation` has the flat graph $`0`; at a
+corner a rotation by an odd multiple of $`\pi / 4` turns the quarter-plane into the region above
+$`\gamma s = |s|`, which is $`1`-Lipschitz.
 
 Two standard planar sets fail the predicate. In a chart centred at a frontier point the domain
 contains a whole cone above the centre and misses a whole cone below it, because the graph is
-Lipschitz and passes through the centre (`Set.IsLipschitzChart.symm_mem_of_mul_norm_lt_fst` and
-`Set.IsLipschitzChart.symm_notMem_of_fst_lt_neg_mul_norm`). The slit disc
-`B(0, 1) ∖ [0, 1) × {0}` misses no open set near a slit point, so no chart is centred there. The
-cusp `{(s, t) | √|s| < t}` contains no cone at the origin, so no chart, with any Lipschitz
-constant, is centred there.
+Lipschitz and passes through the centre ({name}`Set.IsLipschitzChart.symm_mem_of_mul_norm_lt_fst`
+and {name}`Set.IsLipschitzChart.symm_notMem_of_fst_lt_neg_mul_norm`). The slit disc
+$`B(0, 1) \setminus [0, 1) \times \{0\}` misses no open set near a slit point, so no chart is
+centred there. The cusp {lean}`{(s, t) | √|s| < t}` contains no cone at the origin, so no chart,
+with any Lipschitz constant, is centred there.
 
-Its exterior `{(s, t) | t < √|s|}`, the complement of its closure, fails the predicate at the
-origin as well, since reflecting the normal coordinate of a chart of a set gives a chart of its
-exterior (`Set.IsLipschitzChart.compl_closure`), and the exterior of this exterior is the cusp. Yet
-the exterior satisfies the cone condition: every point of its closure is the vertex of a closed
-quadrant, a circular cone of half-aperture `π / 4`, lying in the exterior except for the vertex.
-So a definition of Lipschitz domains through cone conditions alone would accept it.
+Its exterior {forward_lean}`{(s, t) | t < √|s|}`, the complement of its closure, fails the predicate
+at the origin as well, since reflecting the normal coordinate of a chart of a set gives a chart of
+its exterior ({name}`Set.IsLipschitzChart.compl_closure`), and the exterior of this exterior is the
+cusp. Yet the exterior satisfies the cone condition: every point of its closure is the vertex of a
+closed quadrant, a circular cone of half-aperture $`\pi / 4`, lying in the exterior except for the
+vertex. So a definition of Lipschitz domains through cone conditions alone would accept it.
 
 ## Main declarations
 
-* `TauCeti.openUnitSquare`, `TauCeti.slitUnitDisc`, `TauCeti.sqrtAbsCusp`: the three planar sets,
-  with membership lemmas `TauCeti.mem_openUnitSquare`, `TauCeti.mem_slitUnitDisc` and
-  `TauCeti.mem_sqrtAbsCusp`.
-* `TauCeti.openUnitSquareOpens`: the square as an open subset, and
-  `TauCeti.measurePreserving_toLp_openUnitSquare`: Lebesgue measure on the square is the product
-  of Lebesgue measures on `(0, 1)`.
-* `TauCeti.slitUnitDisc_eq_ball_inter`: the slit disc is the open unit disc minus the closed ray
-  `[0, ∞) × {0}`; hence `TauCeti.isOpen_slitUnitDisc` (it is open) and
-  `TauCeti.slitUnitDisc_ae_eq_ball` (it is a.e. equal to the open unit disc).
-* `TauCeti.slitUnitDiscOpens`: the slit disc as an open subset; `TauCeti.starConvex_slitUnitDisc`
-  and `TauCeti.isPathConnected_slitUnitDisc`: it is star-convex about `(-1/2, 0)`, hence
-  path-connected.
-* `TauCeti.mem_frontier_openUnitSquare`: the frontier of the square is the union of its four
-  closed sides; `TauCeti.mem_frontier_openUnitSquare_of_fst_eq_zero` and
-  `TauCeti.fst_eq_zero_of_mem_frontier_openUnitSquare`: the closed left side lies in the
+* {forward}`TauCeti.openUnitSquare`, {forward}`TauCeti.slitUnitDisc`,
+  {forward}`TauCeti.sqrtAbsCusp`: the three planar sets, with membership lemmas
+  {forward}`TauCeti.mem_openUnitSquare`, {forward}`TauCeti.mem_slitUnitDisc` and
+  {forward}`TauCeti.mem_sqrtAbsCusp`.
+* {forward}`TauCeti.openUnitSquareOpens`: the square as an open subset, and
+  {forward}`TauCeti.measurePreserving_toLp_openUnitSquare`: Lebesgue measure on the square is the
+  product of Lebesgue measures on $`(0, 1)`.
+* {forward}`TauCeti.slitUnitDisc_eq_ball_inter`: the slit disc is the open unit disc minus the
+  closed ray $`[0, \infty) \times \{0\}`; hence {forward}`TauCeti.isOpen_slitUnitDisc` (it is open)
+  and {forward}`TauCeti.slitUnitDisc_ae_eq_ball` (it is a.e. equal to the open unit disc).
+* {forward}`TauCeti.slitUnitDiscOpens`: the slit disc as an open subset;
+  {forward}`TauCeti.starConvex_slitUnitDisc` and {forward}`TauCeti.isPathConnected_slitUnitDisc`: it
+  is star-convex about $`(-1/2, 0)`, hence path-connected.
+* {forward}`TauCeti.mem_frontier_openUnitSquare`: the frontier of the square is the union of its
+  four closed sides; {forward}`TauCeti.mem_frontier_openUnitSquare_of_fst_eq_zero` and
+  {forward}`TauCeti.fst_eq_zero_of_mem_frontier_openUnitSquare`: the closed left side lies in the
   frontier, and near the open left side the frontier is the left side.
-* `TauCeti.isLipschitzChartWith_openUnitSquare_corner`: the corner charts of the square, with
-  graph `|s|` after a rotation by an odd multiple of `π / 4`; in particular
-  `TauCeti.isLipschitzChartWith_openUnitSquare_zero` and
-  `TauCeti.isLipschitzChartWith_openUnitSquare_zero_one` at the origin and at `(0, 1)`.
-* `TauCeti.isLipschitzDomainWith_openUnitSquare`: the open unit square is a Lipschitz domain
-  with constant `1`.
-* `TauCeti.not_exists_isLipschitzChart_slitUnitDisc`,
-  `TauCeti.not_isLipschitzDomain_slitUnitDisc`: no chart of the slit disc is centred at a slit
-  point.
-* `TauCeti.not_exists_isLipschitzChart_sqrtAbsCusp`, `TauCeti.not_isLipschitzDomain_sqrtAbsCusp`:
-  no chart of the cusp is centred at the origin.
-* `TauCeti.sqrtAbsCuspExterior`: the exterior `{(s, t) | t < √|s|}` of the cusp, with
-  `TauCeti.compl_closure_sqrtAbsCusp`, `TauCeti.closure_sqrtAbsCusp` and
-  `TauCeti.closure_sqrtAbsCuspExterior`.
-* `TauCeti.not_exists_isLipschitzChart_sqrtAbsCuspExterior`,
-  `TauCeti.not_isLipschitzDomain_sqrtAbsCuspExterior`: no chart of the exterior of the cusp is
-  centred at the origin.
-* `TauCeti.exists_cone_diff_singleton_subset_sqrtAbsCuspExterior`: the exterior of the cusp
+* {forward}`TauCeti.isLipschitzChartWith_openUnitSquare_corner`: the corner charts of the square,
+  with graph $`|s|` after a rotation by an odd multiple of $`\pi / 4`; in particular
+  {forward}`TauCeti.isLipschitzChartWith_openUnitSquare_zero` and
+  {forward}`TauCeti.isLipschitzChartWith_openUnitSquare_zero_one` at the origin and at $`(0, 1)`.
+* {forward}`TauCeti.isLipschitzDomainWith_openUnitSquare`: the open unit square is a Lipschitz
+  domain with constant $`1`.
+* {forward}`TauCeti.not_exists_isLipschitzChart_slitUnitDisc`,
+  {forward}`TauCeti.not_isLipschitzDomain_slitUnitDisc`: no chart of the slit disc is centred at a
+  slit point.
+* {forward}`TauCeti.not_exists_isLipschitzChart_sqrtAbsCusp`,
+  {forward}`TauCeti.not_isLipschitzDomain_sqrtAbsCusp`: no chart of the cusp is centred at the
+  origin.
+* {forward}`TauCeti.sqrtAbsCuspExterior`: the exterior {forward_lean}`{(s, t) | t < √|s|}` of the
+  cusp, with {forward}`TauCeti.compl_closure_sqrtAbsCusp`, {forward}`TauCeti.closure_sqrtAbsCusp`
+  and {forward}`TauCeti.closure_sqrtAbsCuspExterior`.
+* {forward}`TauCeti.not_exists_isLipschitzChart_sqrtAbsCuspExterior`,
+  {forward}`TauCeti.not_isLipschitzDomain_sqrtAbsCuspExterior`: no chart of the exterior of the cusp
+  is centred at the origin.
+* {forward}`TauCeti.exists_cone_diff_singleton_subset_sqrtAbsCuspExterior`: the exterior of the cusp
   satisfies the cone condition.
 
 ## References
 
-* P. Grisvard, *Elliptic Problems in Nonsmooth Domains*, Definition 1.2.1.1.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., §4.6 (the cone condition).
+* P. Grisvard, _Elliptic Problems in Nonsmooth Domains_, Definition 1.2.1.1.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., §4.6 (the cone condition).
 -/
 
 public section
@@ -89,7 +94,7 @@ namespace TauCeti
 
 /-! ### The open unit square -/
 
-/-- The open unit square `(0, 1)²` in the Euclidean plane. -/
+/-- The open unit square $`(0, 1)^2` in the Euclidean plane. -/
 def openUnitSquare : Set (WithLp 2 (ℝ × ℝ)) :=
   {x | x.fst ∈ Ioo 0 1 ∧ x.snd ∈ Ioo 0 1}
 
@@ -104,7 +109,7 @@ theorem isOpen_openUnitSquare : IsOpen openUnitSquare :=
   (isOpen_Ioo.preimage (WithLp.prod_continuous_ofLp 2 ℝ ℝ).fst).inter
     (isOpen_Ioo.preimage (WithLp.prod_continuous_ofLp 2 ℝ ℝ).snd)
 
-/-- The open unit square `(0, 1)²` as an open subset of the Euclidean plane, the domain of Sobolev
+/-- The open unit square $`(0, 1)^2` as an open subset of the Euclidean plane, the domain of Sobolev
 spaces and boundary value problems on the square. -/
 def openUnitSquareOpens : TopologicalSpace.Opens (WithLp 2 (ℝ × ℝ)) :=
   ⟨openUnitSquare, isOpen_openUnitSquare⟩
@@ -121,8 +126,8 @@ theorem mem_openUnitSquareOpens {x : WithLp 2 (ℝ × ℝ)} :
   Iff.rfl
 
 /-- Lebesgue measure on the open unit square of the Euclidean plane is the image under
-`WithLp.toLp 2` of the product of Lebesgue measures on `(0, 1)`, so integrals over the square may
-be computed by Fubini's theorem on `(0, 1) × (0, 1)`. -/
+{lean}`WithLp.toLp 2` of the product of Lebesgue measures on $`(0, 1)`, so integrals over the square
+may be computed by Fubini's theorem on $`(0, 1) \times (0, 1)`. -/
 theorem measurePreserving_toLp_openUnitSquare :
     MeasurePreserving (MeasurableEquiv.toLp 2 (ℝ × ℝ))
       ((volume.restrict (Ioo (0 : ℝ) 1)).prod (volume.restrict (Ioo (0 : ℝ) 1)))
@@ -158,8 +163,8 @@ theorem mem_frontier_openUnitSquare_of_fst_eq_zero {x : WithLp 2 (ℝ × ℝ)} (
   · rw [isOpen_openUnitSquare.interior_eq, mem_openUnitSquare, h1] at hx
     exact lt_irrefl _ hx.1.1
 
-/-- A frontier point of the open unit square with first coordinate below `1` and second
-coordinate in `(0, 1)` lies on the left side. -/
+/-- A frontier point of the open unit square with first coordinate below $`1` and second
+coordinate in $`(0, 1)` lies on the left side. -/
 theorem fst_eq_zero_of_mem_frontier_openUnitSquare {x : WithLp 2 (ℝ × ℝ)}
     (hx : x ∈ frontier openUnitSquare) (h1 : x.fst < 1) (h2 : x.snd ∈ Ioo 0 1) : x.fst = 0 := by
   refine ((mem_Icc_of_mem_frontier_openUnitSquare hx).1.1.eq_or_lt.resolve_right
@@ -193,8 +198,8 @@ theorem isLipschitzChartWith_openUnitSquare_of_forall_mem_iff (c : WithLp 2 (ℝ
   rw [mem_normalCylinder, Real.norm_eq_abs] at hz
   simpa using hmem z.fst z.snd (abs_lt.2 ⟨hz.1, hz.2.1⟩) hz.2.2
 
-/-- The arithmetic of a corner chart: with `k = (√2)⁻¹`, the rotated quarter-plane
-`k (u - v) > 0, k (u + v) > 0` near the origin is the region `|v| < u`. -/
+/-- The arithmetic of a corner chart: with $`k = (\sqrt{2})^{-1}`, the rotated quarter-plane
+$`k(u - v) > 0, k(u + v) > 0` near the origin is the region $`|v| < u`. -/
 private theorem corner_iff {u v : ℝ} (hu : |u| < 1 / 2) (hv : |v| < 1 / 2) :
     ((√2)⁻¹ * (u - v) ∈ Ioo (0 : ℝ) 1 ∧ (√2)⁻¹ * (u + v) ∈ Ioo (0 : ℝ) 1) ↔ |v| < u := by
   have hk1 : 1 / 2 < (√2)⁻¹ := by
@@ -210,9 +215,9 @@ private theorem corner_iff {u v : ℝ} (hu : |u| < 1 / 2) (hv : |v| < 1 / 2) :
   · rintro ⟨h1, h2⟩
     refine ⟨⟨by nlinarith, by nlinarith⟩, by nlinarith, by nlinarith⟩
 
-/-- The corner charts of the open unit square: at a corner `c`, the translated rotation by an odd
-multiple of `π / 4` taking the first coordinate to the inward diagonal `(α, β)`, with
-`α, β = ±(√2)⁻¹`, is a chart with graph `|s|` and constant `1`. -/
+/-- The corner charts of the open unit square: at a corner {lean}`c`, the translated rotation by an
+odd multiple of $`\pi / 4` taking the first coordinate to the inward diagonal $`(\alpha, \beta)`,
+with $`\alpha, \beta = \pm(\sqrt{2})^{-1}`, is a chart with graph $`|s|` and constant $`1`. -/
 theorem isLipschitzChartWith_openUnitSquare_corner {c : WithLp 2 (ℝ × ℝ)} {α β : ℝ}
     (hα : c.fst = 0 ∧ α = (√2)⁻¹ ∨ c.fst = 1 ∧ α = -(√2)⁻¹)
     (hβ : c.snd = 0 ∧ β = (√2)⁻¹ ∨ c.snd = 1 ∧ β = -(√2)⁻¹) (hαβ : α ^ 2 + β ^ 2 = 1) :
@@ -225,8 +230,8 @@ theorem isLipschitzChartWith_openUnitSquare_corner {c : WithLp 2 (ℝ × ℝ)} {
   · simp only [hs, ht, mem_Ioo]
     constructor <;> rintro ⟨⟨h1, h2⟩, h3, h4⟩ <;> refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-/-- The rotation by `π / 4` centred at the corner `0` is a chart of the open unit square with
-graph `|s|` and constant `1`. -/
+/-- The rotation by $`\pi / 4` centred at the corner $`0` is a chart of the open unit square with
+graph $`|s|` and constant $`1`. -/
 theorem isLipschitzChartWith_openUnitSquare_zero :
     openUnitSquare.IsLipschitzChartWith 1
       (prodRecentredRotation (√2)⁻¹ (√2)⁻¹ Real.inv_sqrt_two_sq_add_inv_sqrt_two_sq 0)
@@ -234,8 +239,8 @@ theorem isLipschitzChartWith_openUnitSquare_zero :
   isLipschitzChartWith_openUnitSquare_corner (.inl ⟨WithLp.zero_fst, rfl⟩)
     (.inl ⟨WithLp.zero_snd, rfl⟩) _
 
-/-- The rotation by `-π / 4` centred at the corner `(0, 1)` is a chart of the open unit square with
-graph `|s|` and constant `1`. -/
+/-- The rotation by $`-\pi / 4` centred at the corner $`(0, 1)` is a chart of the open unit square
+with graph $`|s|` and constant $`1`. -/
 theorem isLipschitzChartWith_openUnitSquare_zero_one :
     openUnitSquare.IsLipschitzChartWith 1
       (prodRecentredRotation (√2)⁻¹ (-(√2)⁻¹)
@@ -243,9 +248,9 @@ theorem isLipschitzChartWith_openUnitSquare_zero_one :
       (fun s => |s|) (1 / 2) (1 / 2) :=
   isLipschitzChartWith_openUnitSquare_corner (.inl ⟨rfl, rfl⟩) (.inr ⟨rfl, rfl⟩) _
 
-/-- The edge charts of the open unit square: at a point `c` of an open edge, the translated
-rotation by a multiple of `π / 2` taking the first coordinate to the inward normal is a chart with
-flat graph. -/
+/-- The edge charts of the open unit square: at a point {lean}`c` of an open edge, the translated
+rotation by a multiple of $`\pi / 2` taking the first coordinate to the inward normal is a chart
+with flat graph. -/
 private theorem exists_isLipschitzChartWith_openUnitSquare_edge {c : WithLp 2 (ℝ × ℝ)}
     (hc : c.fst ∈ Ioo 0 1 ∧ (c.snd = 0 ∨ c.snd = 1) ∨ c.snd ∈ Ioo 0 1 ∧ (c.fst = 0 ∨ c.fst = 1)) :
     ∃ (α β : ℝ) (hαβ : α ^ 2 + β ^ 2 = 1) (b : ℝ),
@@ -277,9 +282,9 @@ private theorem exists_isLipschitzChartWith_openUnitSquare_corner {c : WithLp 2 
     (by first | exact .inl ⟨ht, rfl⟩ | exact .inr ⟨ht, rfl⟩)
     (by simpa only [neg_sq] using Real.inv_sqrt_two_sq_add_inv_sqrt_two_sq)⟩
 
-/-- **The open unit square is a Lipschitz domain** with constant `1`. Along the open edges the
-charts are rotations by multiples of `π / 2` with flat graph, and at the corners rotations by
-odd multiples of `π / 4` with graph `|s|`. -/
+/-- *The open unit square is a Lipschitz domain* with constant $`1`. Along the open edges the
+charts are rotations by multiples of $`\pi / 2` with flat graph, and at the corners rotations by
+odd multiples of $`\pi / 4` with graph $`|s|`. -/
 theorem isLipschitzDomainWith_openUnitSquare :
     openUnitSquare.IsLipschitzDomainWith (E := ℝ) 1 := by
   refine (Set.isLipschitzDomainWith_iff ..).2 ⟨isOpen_openUnitSquare, fun x hx => ?_⟩
@@ -308,9 +313,10 @@ theorem isLipschitzDomainWith_openUnitSquare :
 
 /-! ### Cones of a planar chart -/
 
-/-- A point within `η` of `(t₀, 0)` in chart coordinates, where `t₀ ≠ 0`, `|t₀| ≤ h / 2`,
-`|t₀| ≤ r` and `(K + 1) η ≤ |t₀| / 2`, lies in the cylinder `normalCylinder h r`; it lies strictly
-above the cone `K ‖s‖ < t` if `0 < t₀`, and strictly below the cone `t < -(K ‖s‖)` if `t₀ < 0`. -/
+/-- A point within {lean}`η` of $`(t_0, 0)` in chart coordinates, where $`t_0 \ne 0`,
+$`|t_0| \le h / 2`, $`|t_0| \le r` and $`(K + 1) \eta \le |t_0| / 2`, lies in the cylinder
+$`\operatorname{normalCylinder}(h, r)`; it lies strictly above the cone $`K \|s\| < t` if
+$`0 < t_0`, and strictly below the cone $`t < -(K \|s\|)` if $`t_0 < 0`. -/
 private theorem mem_normalCylinder_and_cone_of_dist_le {K : ℝ≥0} {h r t₀ η : ℝ}
     {z : WithLp 2 (ℝ × ℝ)} (ht₀ : t₀ ≠ 0) (hh : |t₀| ≤ h / 2) (hr : |t₀| ≤ r)
     (hη : (K + 1) * η ≤ |t₀| / 2) (hz : dist z (WithLp.toLp 2 (t₀, 0)) ≤ η) :
@@ -331,23 +337,24 @@ private theorem mem_normalCylinder_and_cone_of_dist_le {K : ℝ≥0} {h r t₀ �
 
 /-! ### The slit disc -/
 
-/-- The slit disc `B(0, 1) ∖ [0, 1) × {0}` in the Euclidean plane. -/
+/-- The slit disc $`B(0, 1) \setminus [0, 1) \times \{0\}` in the Euclidean plane. -/
 def slitUnitDisc : Set (WithLp 2 (ℝ × ℝ)) :=
   ball 0 1 \ {x | x.fst ∈ Ico 0 1 ∧ x.snd = 0}
 
-/-- Membership in the slit disc: a point of the open unit disc off the slit `[0, 1) × {0}`. -/
+/-- Membership in the slit disc: a point of the open unit disc off the slit $`[0, 1) \times \{0\}`.
+-/
 @[simp]
 theorem mem_slitUnitDisc {x : WithLp 2 (ℝ × ℝ)} :
     x ∈ slitUnitDisc ↔ ‖x‖ < 1 ∧ (x.fst ∈ Ico 0 1 → x.snd ≠ 0) := by
   simp [slitUnitDisc]
 
-/-- The slit plane `ℝ² ∖ [0, ∞) × {0}` is open. -/
+/-- The slit plane $`\mathbb{R}^2 \setminus [0, \infty) \times \{0\}` is open. -/
 theorem isOpen_setOf_fst_lt_zero_or_snd_ne_zero :
     IsOpen {x : WithLp 2 (ℝ × ℝ) | x.fst < 0 ∨ x.snd ≠ 0} :=
   (isOpen_lt (WithLp.prod_continuous_ofLp 2 ℝ ℝ).fst continuous_const).union
     (isOpen_ne_fun (WithLp.prod_continuous_ofLp 2 ℝ ℝ).snd continuous_const)
 
-/-- The slit disc is the open unit disc minus the closed ray `[0, ∞) × {0}`. -/
+/-- The slit disc is the open unit disc minus the closed ray $`[0, \infty) \times \{0\}`. -/
 theorem slitUnitDisc_eq_ball_inter :
     slitUnitDisc = ball 0 1 ∩ {x | x.fst < 0 ∨ x.snd ≠ 0} := by
   ext x
@@ -363,7 +370,7 @@ theorem slitUnitDisc_eq_ball_inter :
 theorem slitUnitDisc_subset_ball : slitUnitDisc ⊆ ball 0 1 :=
   slitUnitDisc_eq_ball_inter ▸ inter_subset_left
 
-/-- The slit disc lies in the slit plane `ℝ² ∖ [0, ∞) × {0}`. -/
+/-- The slit disc lies in the slit plane $`\mathbb{R}^2 \setminus [0, \infty) \times \{0\}`. -/
 theorem slitUnitDisc_subset_setOf_fst_lt_zero_or_snd_ne_zero :
     slitUnitDisc ⊆ {x | x.fst < 0 ∨ x.snd ≠ 0} :=
   slitUnitDisc_eq_ball_inter ▸ inter_subset_right
@@ -373,7 +380,7 @@ theorem isOpen_slitUnitDisc : IsOpen slitUnitDisc :=
   slitUnitDisc_eq_ball_inter ▸ isOpen_ball.inter isOpen_setOf_fst_lt_zero_or_snd_ne_zero
 
 /-- The slit disc differs from the open unit disc by a null set, contained in the axis
-`ℝ × {0}`. -/
+$`\mathbb{R} \times \{0\}`. -/
 theorem slitUnitDisc_ae_eq_ball : slitUnitDisc =ᵐ[volume] ball (0 : WithLp 2 (ℝ × ℝ)) 1 := by
   have h := (WithLp.volume_preserving_ofLp ℝ ℝ).measure_preimage (s := univ ×ˢ ({0} : Set ℝ))
     (MeasurableSet.univ.prod (measurableSet_singleton 0)).nullMeasurableSet
@@ -398,8 +405,8 @@ theorem mem_slitUnitDiscOpens {x : WithLp 2 (ℝ × ℝ)} :
     x ∈ slitUnitDiscOpens ↔ x ∈ slitUnitDisc :=
   Iff.rfl
 
-/-- **The slit disc is star-convex** about `(-1/2, 0)`: the segment from this point to a point off
-the axis meets the axis only at `(-1/2, 0)`, and the segment to a point of the axis to the left of
+/-- *The slit disc is star-convex* about $`(-1/2, 0)`: the segment from this point to a point off
+the axis meets the axis only at $`(-1/2, 0)`, and the segment to a point of the axis to the left of
 the slit stays to the left of the slit. -/
 theorem starConvex_slitUnitDisc :
     StarConvex ℝ (WithLp.toLp 2 (-(1 / 2 : ℝ), (0 : ℝ))) slitUnitDisc := by
@@ -418,7 +425,7 @@ theorem starConvex_slitUnitDisc :
     · exact Or.inr (mul_ne_zero hb'.ne' hy)
 
 /-- The slit disc is path-connected: it is star-convex
-(`TauCeti.starConvex_slitUnitDisc`). -/
+({name}`TauCeti.starConvex_slitUnitDisc`). -/
 theorem isPathConnected_slitUnitDisc : IsPathConnected slitUnitDisc :=
   starConvex_slitUnitDisc.isPathConnected <| by
     rw [mem_slitUnitDisc, WithLp.prod_norm_eq_norm_fst_of_snd_eq_zero rfl]
@@ -447,16 +454,16 @@ theorem mem_frontier_slitUnitDisc {p : WithLp 2 (ℝ × ℝ)} (hp : p.fst ∈ Ic
   · rw [dist_self_add_right, hnt]
     linarith
 
-/-- A point of the open unit disc outside the slit disc lies on the axis `t = 0`. -/
+/-- A point of the open unit disc outside the slit disc lies on the axis $`t = 0`. -/
 private theorem snd_eq_zero_of_notMem_slitUnitDisc {x : WithLp 2 (ℝ × ℝ)} (hx : ‖x‖ < 1)
     (hx' : x ∉ slitUnitDisc) : x.snd = 0 := by
   by_contra H
   exact hx' ⟨mem_ball_zero_iff.2 hx, fun hs => H hs.2⟩
 
-/-- **The slit disc is not a Lipschitz domain at a slit point.** No Lipschitz chart, with any
-constant and any cylinder, is centred at a point `p` of the slit `[0, 1) × {0}`: such a chart
-would place a whole open set below its graph, outside the slit disc but inside the disc, while
-the slit near `p` contains no open set. -/
+/-- *The slit disc is not a Lipschitz domain at a slit point.* No Lipschitz chart, with any constant
+and any cylinder, is centred at a point {lean}`p` of the slit $`[0, 1) \times \{0\}`: such a chart
+would place a whole open set below its graph, outside the slit disc but inside the disc, while the
+slit near {lean}`p` contains no open set. -/
 theorem not_exists_isLipschitzChart_slitUnitDisc {p : WithLp 2 (ℝ × ℝ)} (hp : p.fst ∈ Ico 0 1)
     (hp' : p.snd = 0) :
     ¬ ∃ (e : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)) (γ : ℝ → ℝ) (K : ℝ≥0) (h r : ℝ),
@@ -503,7 +510,7 @@ theorem not_exists_isLipschitzChart_slitUnitDisc {p : WithLp 2 (ℝ × ℝ)} (hp
   simp only [w₂, WithLp.add_snd, hs₁, WithLp.toLp_snd, zero_add] at hs₂
   exact hη.ne' hs₂
 
-/-- The slit disc has no centred Lipschitz chart at a slit point, for any constant `L`. -/
+/-- The slit disc has no centred Lipschitz chart at a slit point, for any constant {lean}`L`. -/
 theorem not_isLipschitzDomainAtWith_slitUnitDisc {p : WithLp 2 (ℝ × ℝ)} (hp : p.fst ∈ Ico 0 1)
     (hp' : p.snd = 0) (L : ℝ≥0) : ¬ slitUnitDisc.IsLipschitzDomainAtWith (E := ℝ) L p := by
   rw [Set.isLipschitzDomainAtWith_iff]
@@ -518,14 +525,14 @@ theorem not_isLipschitzDomain_slitUnitDisc : ¬ slitUnitDisc.IsLipschitzDomain �
   obtain ⟨e', γ', h', r', hc', he'⟩ := hc.exists_isLipschitzChart_eq_zero hmem
   exact not_exists_isLipschitzChart_slitUnitDisc h0 (by simp) ⟨e', γ', K, h', r', hc', he'⟩
 
-/-- The slit disc is not a Lipschitz domain with any constant `L`. -/
+/-- The slit disc is not a Lipschitz domain with any constant {lean}`L`. -/
 theorem not_isLipschitzDomainWith_slitUnitDisc (L : ℝ≥0) :
     ¬ slitUnitDisc.IsLipschitzDomainWith (E := ℝ) L := fun H =>
   not_isLipschitzDomain_slitUnitDisc H.isLipschitzDomain
 
 /-! ### The square-root cusp -/
 
-/-- The cusp `{(s, t) | √|s| < t}` in the Euclidean plane. -/
+/-- The cusp {lean}`{(s, t) | √|s| < t}` in the Euclidean plane. -/
 def sqrtAbsCusp : Set (WithLp 2 (ℝ × ℝ)) :=
   {x | √|x.fst| < x.snd}
 
@@ -544,10 +551,10 @@ theorem zero_mem_frontier_sqrtAbsCusp : (0 : WithLp 2 (ℝ × ℝ)) ∈ frontier
   · have := interior_subset hint
     simp at this
 
-/-- **The cusp is not Lipschitz at its vertex.** No Lipschitz chart, with any constant `K` and
+/-- *The cusp is not Lipschitz at its vertex.* No Lipschitz chart, with any constant $`K` and
 any cylinder, is centred at the origin: such a chart would put a cone of positive aperture,
 with vertex at the origin, inside the cusp, while near the origin the cusp is thinner than any
-cone because `√|s|` has no finite Lipschitz constant at `0`. -/
+cone because $`\sqrt{|}s|` has no finite Lipschitz constant at $`0`. -/
 theorem not_exists_isLipschitzChart_sqrtAbsCusp :
     ¬ ∃ (e : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)) (γ : ℝ → ℝ) (K : ℝ≥0) (h r : ℝ),
       sqrtAbsCusp.IsLipschitzChart e γ K h r ∧ e 0 = 0 := by
@@ -598,7 +605,7 @@ theorem not_exists_isLipschitzChart_sqrtAbsCusp :
   simp only [q, WithLp.add_fst, WithLp.toLp_fst] at hq'
   linarith
 
-/-- The cusp has no centred Lipschitz chart at its vertex, for any constant `L`. -/
+/-- The cusp has no centred Lipschitz chart at its vertex, for any constant {lean}`L`. -/
 theorem not_isLipschitzDomainAtWith_sqrtAbsCusp (L : ℝ≥0) :
     ¬ sqrtAbsCusp.IsLipschitzDomainAtWith (E := ℝ) L 0 := by
   rw [Set.isLipschitzDomainAtWith_iff]
@@ -612,21 +619,21 @@ theorem not_isLipschitzDomain_sqrtAbsCusp : ¬ sqrtAbsCusp.IsLipschitzDomain ℝ
   obtain ⟨e', γ', h', r', hc', he'⟩ := hc.exists_isLipschitzChart_eq_zero hmem
   exact not_exists_isLipschitzChart_sqrtAbsCusp ⟨e', γ', K, h', r', hc', he'⟩
 
-/-- The cusp is not a Lipschitz domain with any constant `L`. -/
+/-- The cusp is not a Lipschitz domain with any constant {lean}`L`. -/
 theorem not_isLipschitzDomainWith_sqrtAbsCusp (L : ℝ≥0) :
     ¬ sqrtAbsCusp.IsLipschitzDomainWith (E := ℝ) L := fun H =>
   not_isLipschitzDomain_sqrtAbsCusp H.isLipschitzDomain
 
-/-- The closure of the cusp is the region on or above the graph of `√|s|`. -/
+/-- The closure of the cusp is the region on or above the graph of $`\sqrt{|}s|`. -/
 @[simp]
 theorem closure_sqrtAbsCusp : closure sqrtAbsCusp = {x | √|x.fst| ≤ x.snd} :=
   closure_setOfPred_apply_fst_lt_snd (f := fun s => √|s|) (by fun_prop)
 
 /-! ### The exterior of the cusp -/
 
-/-- The region `{(s, t) | t < √|s|}` below the square-root cusp in the Euclidean plane. It is the
-complement of the closed cusp (`TauCeti.compl_closure_sqrtAbsCusp`), that is, the interior of the
-complement of `TauCeti.sqrtAbsCusp`. -/
+/-- The region {forward_lean}`{(s, t) | t < √|s|}` below the square-root cusp in the Euclidean
+plane. It is the complement of the closed cusp ({forward}`TauCeti.compl_closure_sqrtAbsCusp`), that
+is, the interior of the complement of {name}`TauCeti.sqrtAbsCusp`. -/
 def sqrtAbsCuspExterior : Set (WithLp 2 (ℝ × ℝ)) :=
   {x | x.snd < √|x.fst|}
 
@@ -640,17 +647,17 @@ theorem mem_sqrtAbsCuspExterior {x : WithLp 2 (ℝ × ℝ)} :
 theorem isOpen_sqrtAbsCuspExterior : IsOpen sqrtAbsCuspExterior :=
   isOpen_lt (by fun_prop) (by fun_prop)
 
-/-- The complement of the closure of the cusp is `TauCeti.sqrtAbsCuspExterior`. -/
+/-- The complement of the closure of the cusp is {name}`TauCeti.sqrtAbsCuspExterior`. -/
 theorem compl_closure_sqrtAbsCusp : (closure sqrtAbsCusp)ᶜ = sqrtAbsCuspExterior := by
   ext x
   simp
 
-/-- The closure of the exterior of the cusp is the region on or below the graph of `√|s|`. -/
+/-- The closure of the exterior of the cusp is the region on or below the graph of $`\sqrt{|}s|`. -/
 @[simp]
 theorem closure_sqrtAbsCuspExterior : closure sqrtAbsCuspExterior = {x | x.snd ≤ √|x.fst|} :=
   closure_setOfPred_snd_lt_apply_fst (f := fun s => √|s|) (by fun_prop)
 
-/-- The complement of the closure of `TauCeti.sqrtAbsCuspExterior` is the cusp. -/
+/-- The complement of the closure of {name}`TauCeti.sqrtAbsCuspExterior` is the cusp. -/
 theorem compl_closure_sqrtAbsCuspExterior : (closure sqrtAbsCuspExterior)ᶜ = sqrtAbsCusp := by
   ext x
   simp
@@ -661,10 +668,10 @@ theorem zero_mem_frontier_sqrtAbsCuspExterior :
   rw [frontier, isOpen_sqrtAbsCuspExterior.interior_eq, closure_sqrtAbsCuspExterior]
   simp
 
-/-- **The exterior of the cusp is not Lipschitz at the vertex.** No Lipschitz chart, with any
-constant `K` and any cylinder, is centred at the origin. Reflecting the normal coordinate of such a
-chart would give a chart of the complement of the closure of `TauCeti.sqrtAbsCuspExterior`, which
-is the cusp, centred at its vertex (`TauCeti.not_exists_isLipschitzChart_sqrtAbsCusp`). -/
+/-- *The exterior of the cusp is not Lipschitz at the vertex.* No Lipschitz chart, with any constant
+$`K` and any cylinder, is centred at the origin. Reflecting the normal coordinate of such a chart
+would give a chart of the complement of the closure of {name}`TauCeti.sqrtAbsCuspExterior`, which is
+the cusp, centred at its vertex ({name}`TauCeti.not_exists_isLipschitzChart_sqrtAbsCusp`). -/
 theorem not_exists_isLipschitzChart_sqrtAbsCuspExterior :
     ¬ ∃ (e : WithLp 2 (ℝ × ℝ) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × ℝ)) (γ : ℝ → ℝ) (K : ℝ≥0) (h r : ℝ),
       sqrtAbsCuspExterior.IsLipschitzChart e γ K h r ∧ e 0 = 0 := by
@@ -674,7 +681,7 @@ theorem not_exists_isLipschitzChart_sqrtAbsCuspExterior :
   exact not_exists_isLipschitzChart_sqrtAbsCusp ⟨_, _, K, h, r, hc', by simp [he0]⟩
 
 /-- The exterior of the cusp has no centred Lipschitz chart at the vertex, for any constant
-`L`. -/
+{lean}`L`. -/
 theorem not_isLipschitzDomainAtWith_sqrtAbsCuspExterior (L : ℝ≥0) :
     ¬ sqrtAbsCuspExterior.IsLipschitzDomainAtWith (E := ℝ) L 0 := by
   rw [Set.isLipschitzDomainAtWith_iff]
@@ -685,14 +692,14 @@ theorem not_isLipschitzDomainAtWith_sqrtAbsCuspExterior (L : ℝ≥0) :
 theorem not_isLipschitzDomain_sqrtAbsCuspExterior : ¬ sqrtAbsCuspExterior.IsLipschitzDomain ℝ :=
   fun H => not_isLipschitzDomain_sqrtAbsCusp (compl_closure_sqrtAbsCuspExterior ▸ H.compl_closure)
 
-/-- The exterior of the cusp is not a Lipschitz domain with any constant `L`. -/
+/-- The exterior of the cusp is not a Lipschitz domain with any constant {lean}`L`. -/
 theorem not_isLipschitzDomainWith_sqrtAbsCuspExterior (L : ℝ≥0) :
     ¬ sqrtAbsCuspExterior.IsLipschitzDomainWith (E := ℝ) L := fun H =>
   not_isLipschitzDomain_sqrtAbsCuspExterior H.isLipschitzDomain
 
-/-- The exterior of the cusp grows as `|s|` increases and `t` decreases: from a point `x` of its
-closure, every `y` with `|x.fst| ≤ |y.fst|` and `y.snd ≤ x.snd`, one of the two strictly, lies in
-`TauCeti.sqrtAbsCuspExterior`. -/
+/-- The exterior of the cusp grows as $`|s|` increases and $`t` decreases: from a point {lean}`x` of
+its closure, every {lean}`y` with {lean}`|x.fst| ≤ |y.fst|` and {lean}`y.snd ≤ x.snd`, one of the
+two strictly, lies in {name}`TauCeti.sqrtAbsCuspExterior`. -/
 private theorem mem_sqrtAbsCuspExterior_of_abs_le_of_le {x y : WithLp 2 (ℝ × ℝ)}
     (hx : x.snd ≤ √|x.fst|) (hf : |x.fst| ≤ |y.fst|) (hs : y.snd ≤ x.snd)
     (hlt : |x.fst| < |y.fst| ∨ y.snd < x.snd) : y ∈ sqrtAbsCuspExterior := by
@@ -705,18 +712,18 @@ private theorem mem_sqrtAbsCuspExterior_of_abs_le_of_le {x y : WithLp 2 (ℝ × 
       _ ≤ √|x.fst| := hx
       _ ≤ √|y.fst| := Real.sqrt_le_sqrt hf
 
-/-- **The exterior of the cusp satisfies the cone condition.** Every point `x` of the closure of
-`TauCeti.sqrtAbsCuspExterior` is the vertex of an infinite closed circular cone of half-aperture
-`π / 4`, `{y | ‖y - x‖ ≤ √2 ⟪e, y - x⟫}` for a unit vector `e`, whose points other than `x` lie
-in `TauCeti.sqrtAbsCuspExterior`. In particular every point of `TauCeti.sqrtAbsCuspExterior` is the
-vertex of such a cone contained in it, all these cones being congruent. Yet
-`TauCeti.sqrtAbsCuspExterior` is not a Lipschitz domain
-(`TauCeti.not_isLipschitzDomain_sqrtAbsCuspExterior`), so a cone condition alone does not single out
-Lipschitz domains.
+/-- *The exterior of the cusp satisfies the cone condition.* Every point {lean}`x` of the closure of
+{name}`TauCeti.sqrtAbsCuspExterior` is the vertex of an infinite closed circular cone of
+half-aperture $`\pi / 4`, $`\{y \mid \|y - x\| \le \sqrt{2} \langle e, y - x \rangle\}` for a unit
+vector $`e`, whose points other than {lean}`x` lie in {name}`TauCeti.sqrtAbsCuspExterior`. In
+particular every point of {name}`TauCeti.sqrtAbsCuspExterior` is the vertex of such a cone contained
+in it, all these cones being congruent. Yet {name}`TauCeti.sqrtAbsCuspExterior` is not a Lipschitz
+domain ({name}`TauCeti.not_isLipschitzDomain_sqrtAbsCuspExterior`), so a cone condition alone does
+not single out Lipschitz domains.
 
-The axis is `e = (±1, -1) / √2`, pointing down and away from the axis `s = 0` on the side of `x`,
-and the cone is the closed quadrant in that direction, along which `t` does not increase and `|s|`
-does not decrease. -/
+The axis is $`e = (\pm1, -1) / \sqrt{2}`, pointing down and away from the axis $`s = 0` on the side
+of {lean}`x`, and the cone is the closed quadrant in that direction, along which $`t` does not
+increase and $`|s|` does not decrease. -/
 theorem exists_cone_diff_singleton_subset_sqrtAbsCuspExterior {x : WithLp 2 (ℝ × ℝ)}
     (hx : x ∈ closure sqrtAbsCuspExterior) :
     ∃ e : WithLp 2 (ℝ × ℝ), ‖e‖ = 1 ∧

@@ -10,93 +10,101 @@ public import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.ExactSequence
 import TauCeti.Analysis.Fredholm.DeterminantLine.SurjectiveGluing
 import TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Index
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of a cylinder operator glued into the end of a band-chart domain
 
-Moduli spaces of Floer solutions on punctured Riemann surfaces are oriented through the
-determinant lines of their linearized operators, and at the boundary of a one-dimensional moduli
-space, where a solution breaks off a Floer cylinder at one of its ends, the orientation of the
-glued solutions must be the product of the orientations of the pieces. This file constructs the
-isomorphism of determinant lines behind that product, for a first-order operator on a domain `U`
-of the plane with a conformal band chart `φ` of an end, into which end the operator of a cylinder
-is glued, and proves that the orientation it transports does not depend on the auxiliary choices.
-The pair of pants and the PSS plane instantiate it with their end charts.
+Moduli spaces of Floer solutions on punctured Riemann surfaces are oriented through the determinant
+lines of their linearized operators, and at the boundary of a one-dimensional moduli space, where a
+solution breaks off a Floer cylinder at one of its ends, the orientation of the glued solutions must
+be the product of the orientations of the pieces. This file constructs the isomorphism of
+determinant lines behind that product, for a first-order operator on a domain $`U` of the plane with
+a conformal band chart $`\varphi` of an end, into which end the operator of a cylinder is glued, and
+proves that the orientation it transports does not depend on the auxiliary choices. The pair of
+pants and the PSS plane instantiate it with their end charts.
 
-The setting is that of `TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Index`. The operator
-`D` on `U` and the operator `D_N` of the cylinder, with coefficient fields `M` and `N`, are
-stabilized by `ι₁ : S₁ → L²(U)` and `ι₂ : S₂ → L²`, so that `A₁ (ξ, σ) = D ξ + ι₁ σ` and
-`A₂ (ξ, σ) = D_N ξ + ι₂ σ` are onto with kernels `E₁` and `E₂`. An operator `D'` on `U`, glued
-from `D` and `D_N` along a neck of length `2 R` up to a tolerance, is stabilized by the glued
-stabilizer `j_R` (`TauCeti.ConformalBandChart.endGluedStabilizer`), and for a far-end transfer
-`Tr` and a right inverse `Q` of `A' (ξ, σ₁, σ₂) = D' ξ + j_R (σ₁, σ₂)` the gluing map
-`TauCeti.ConformalBandChart.endGluingKerMap : E₁ × E₂ → E'` is a linear isomorphism for long necks
-(`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`). Through the
+The setting is that of {module}`TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing.Index`. The
+operator $`D` on $`U` and the operator $`D_N` of the cylinder, with coefficient fields $`M` and
+$`N`, are stabilized by $`\iota_1 : S_1 \to L^2(U)` and $`\iota_2 : S_2 \to L^2`, so that
+$`A_1 (\xi, \sigma) = D \xi + \iota_1 \sigma` and $`A_2 (\xi, \sigma) = D_N \xi + \iota_2 \sigma`
+are onto with kernels $`E_1` and $`E_2`. An operator $`D'` on $`U`, glued from $`D` and $`D_N` along
+a neck of length $`2 R` up to a tolerance, is stabilized by the glued stabilizer $`j_R`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`), and for a far-end transfer
+$`\operatorname{Tr}` and a right inverse $`Q` of
+$`A' (\xi, \sigma_1, \sigma_2) = D' \xi + j_R (\sigma_1, \sigma_2)` the gluing map
+{name}`TauCeti.ConformalBandChart.endGluingKerMap`, $`E_1 \times E_2 \to E'`, is a linear
+isomorphism for long necks
+({name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`). Through the
 stabilizations it induces the ordered isomorphism
 
-`det D ⊗ det D_N ≃ det D'`
+$`\det D \otimes \det D_N \simeq \det D'`
 
-(`TauCeti.ConformalBandChart.endGluingDetLineEquiv`), an instance of the general stabilized gluing
-isomorphism `ContinuousLinearMap.detLineGluingEquiv`.
+({forward}`TauCeti.ConformalBandChart.endGluingDetLineEquiv`), an instance of the general stabilized
+gluing isomorphism {name}`ContinuousLinearMap.detLineGluingEquiv`.
 
-* **The exact sequence of linear gluing.** Up to an explicit sign, the gluing isomorphism is the
-  four-term isomorphism (`TauCeti.detLineFourTermEquiv`) of the exact sequence
-  `0 → ker D' → E₁ × E₂ → S₁ × S₂ → coker D' → 0`
-  (`TauCeti.ConformalBandChart.exact_endGluingKerInclusion_endGluingObstruction`), whose middle
-  map is the obstruction map `TauCeti.ConformalBandChart.endGluingObstruction`
-  (`endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`).
-* **Independence of the right inverse.** If every right inverse of norm at most `C` gives a
-  bijective gluing map, the gluing isomorphisms along two such right inverses differ by a positive
-  factor (`TauCeti.ConformalBandChart.exists_pos_endGluingDetLineEquiv_apply_eq_smul`): the gluing
-  maps along the right inverses `(1 - s) Q + s Q'` are affine in `s` and all invertible
-  (`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse`). For long
-  necks this holds for every bound `C`
-  (`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`).
-* **Independence of the stabilizers.** Enlarging the stabilizers along injective maps, together
-  with the right inverse, does not change the gluing isomorphism
-  (`TauCeti.ConformalBandChart.endGluingDetLineEquiv_rightInverse_prodMap_comp`). Two choices of
-  stabilizers have a common enlargement, so for long necks their gluing isomorphisms differ by a
-  positive factor
-  (`exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`).
-* **Surjective pieces.** If `D`, `D_N` and `D'` are onto and stabilized by the zero maps on
-  `Unit`, then, read through the identifications of their determinant lines with those of their
-  kernels (`LinearMap.detLineEquivOfSurjective`), the gluing isomorphism is the exterior product of
-  the kernel lines transported along the gluing map of the kernels `ker D × ker D_N ≃ ker D'`,
-  `(k₁, k₂) ↦ p - Q (D' p)` for the pregluing `p` of `(k₁, k₂)`
-  (`TauCeti.ConformalBandChart.detLineEquivOfSurjective_endGluingDetLineEquiv`).
+* *The exact sequence of linear gluing.* Up to an explicit sign, the gluing isomorphism is the
+  four-term isomorphism ({name}`TauCeti.detLineFourTermEquiv`) of the exact sequence
+  $`0 \to \ker D' \to E_1 \times E_2 \to S_1 \times S_2 \to \operatorname{coker}(D') \to 0`
+  ({name}`TauCeti.ConformalBandChart.exact_endGluingKerInclusion_endGluingObstruction`), whose
+  middle map is the obstruction map {name}`TauCeti.ConformalBandChart.endGluingObstruction`
+  ({forward (full := TauCeti.ConformalBandChart.endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv)}`endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`).
+* *Independence of the right inverse.* If every right inverse of norm at most $`C` gives a bijective
+  gluing map, the gluing isomorphisms along two such right inverses differ by a positive factor
+  ({forward}`TauCeti.ConformalBandChart.exists_pos_endGluingDetLineEquiv_apply_eq_smul`): the gluing
+  maps along the right inverses $`(1 - s) Q + s Q'` are affine in $`s` and all invertible
+  ({name}`ContinuousLinearMap.exists_pos_detLineGluingEquiv_apply_eq_smul_of_rightInverse`). For
+  long necks this holds for every bound $`C`
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`).
+* *Independence of the stabilizers.* Enlarging the stabilizers along injective maps, together with
+  the right inverse, does not change the gluing isomorphism
+  ({forward}`TauCeti.ConformalBandChart.endGluingDetLineEquiv_rightInverse_prodMap_comp`). Two
+  choices of stabilizers have a common enlargement, so for long necks their gluing isomorphisms
+  differ by a positive factor
+  ({forward (full := TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers)}`exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`).
+* *Surjective pieces.* If $`D`, $`D_N` and $`D'` are onto and stabilized by the zero maps on
+  {name}`Unit`, then, read through the identifications of their determinant lines with those of
+  their kernels ({name}`LinearMap.detLineEquivOfSurjective`), the gluing isomorphism is the exterior
+  product of the kernel lines transported along the gluing map of the kernels
+  $`\ker D \times \ker D_N \simeq \ker D'`, $`(k_1, k_2) \mapsto p - Q (D' p)` for the pregluing
+  $`p` of $`(k_1, k_2)`
+  ({forward}`TauCeti.ConformalBandChart.detLineEquivOfSurjective_endGluingDetLineEquiv`).
 
-So the orientation of `det D'` glued from orientations of `det D` and `det D_N` depends neither on
-the right inverse nor on the stabilizers. This is the analogue, for a cylinder glued into the end of
-a band-chart domain, of the gluing of determinant lines over the strip
-(`TauCeti.StripSobolev.gluingDetLineEquiv`), and the proofs follow those there.
+So the orientation of $`\det D'` glued from orientations of $`\det D` and $`\det D_N` depends
+neither on the right inverse nor on the stabilizers. This is the analogue, for a cylinder glued into
+the end of a band-chart domain, of the gluing of determinant lines over the strip
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.Glued.DetLine")}`TauCeti.StripSobolev.gluingDetLineEquiv`),
+and the proofs follow those there.
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.endGluingDetLineEquiv`: the ordered isomorphism
-  `det D ⊗ det D_N ≃ det D'` induced by a bijective gluing map at an end.
+* {forward}`TauCeti.ConformalBandChart.endGluingDetLineEquiv`: the ordered isomorphism
+  $`\det D \otimes \det D_N \simeq \det D'` induced by a bijective gluing map at an end.
 
 ## Main results
 
-* `endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`:
+* {forward (full := TauCeti.ConformalBandChart.endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv)}`endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv`:
   the gluing isomorphism is the four-term isomorphism of the exact sequence of linear gluing, up to
   sign.
-* `TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`:
+* {forward}`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`:
   for long necks, any two right inverses of norm at most a given bound give gluing isomorphisms
   differing by a positive factor.
-* `exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`:
+* {forward (full := TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers)}`exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers`:
   for long necks, the gluing isomorphisms of any two choices of stabilizers differ by a positive
   factor.
-* `TauCeti.ConformalBandChart.detLineEquivOfSurjective_endGluingDetLineEquiv`: for surjective
-  operators stabilized by zero maps, the gluing isomorphism read through the kernels is the
-  exterior product transported along the gluing map of the kernels.
+* {forward}`TauCeti.ConformalBandChart.detLineEquivOfSurjective_endGluingDetLineEquiv`: for
+  surjective operators stabilized by zero maps, the gluing isomorphism read through the kernels is
+  the exterior product transported along the gluing map of the kernels.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Sections 3.3
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Sections 3.3
   and A.2 (linear gluing, stabilization and determinant line bundles).
 * A. Floer and H. Hofer, *Coherent orientations for periodic orbit problems in symplectic
   geometry*, Math. Z. 212 (1993), 13–38 (gluing of determinant lines along necks).
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -137,16 +145,17 @@ variable {R : ℝ} {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     M').comp (ConformalSobolev.H1 V U ρ).subtypeL).coprod
       (Φ.endGluedStabilizer ι₁ ι₂ R)))
 
-/-- **The determinant-line isomorphism of gluing a cylinder into the end of a band-chart domain.**
-Let the stabilized pieces `A₁ (ξ, σ) = D ξ + ι₁ σ` and `A₂ (ξ, σ) = D_N ξ + ι₂ σ` be onto, and let
-the gluing map `E₁ × E₂ → E'` along the right inverse `Q` of the stabilized glued operator `A'` be
-bijective (`TauCeti.ConformalBandChart.endGluingKerMap`), as it is for long necks. The ordered
+/-- *The determinant-line isomorphism of gluing a cylinder into the end of a band-chart domain.* Let
+the stabilized pieces $`A_1 (\xi, \sigma) = D \xi + \iota_1 \sigma` and
+$`A_2 (\xi, \sigma) = D_N \xi + \iota_2 \sigma` be onto, and let the gluing map
+$`E_1 \times E_2 \to E'` along the right inverse {lean}`Q` of the stabilized glued operator $`A'` be
+bijective ({name}`TauCeti.ConformalBandChart.endGluingKerMap`), as it is for long necks. The ordered
 isomorphism
 
-`det D ⊗ det D_N ≃ det D'`
+$`\det D \otimes \det D_N \simeq \det D'`
 
 of determinant lines induced by the gluing map through the stabilizations
-(`ContinuousLinearMap.detLineGluingEquiv`, which carries the Koszul sign of its ordering). -/
+({name}`ContinuousLinearMap.detLineGluingEquiv`, which carries the Koszul sign of its ordering). -/
 noncomputable def endGluingDetLineEquiv
     (h₁ : Function.Surjective (((jetOperator 2 (volume.restrict U) M).comp
       (ConformalSobolev.H1 V U ρ).subtypeL).coprod ι₁))
@@ -172,8 +181,8 @@ noncomputable def endGluingDetLineEquiv
     (LinearEquiv.ofBijective
       (Φ.endGluingKerMap Tr M N hQ).toLinearMap h)
 
-/-- `TauCeti.ConformalBandChart.endGluingDetLineEquiv` is the general stabilized gluing isomorphism
-`ContinuousLinearMap.detLineGluingEquiv` of the gluing map at the end. -/
+/-- {name}`TauCeti.ConformalBandChart.endGluingDetLineEquiv` is the general stabilized gluing
+isomorphism {name}`ContinuousLinearMap.detLineGluingEquiv` of the gluing map at the end. -/
 theorem endGluingDetLineEquiv_def
     (h₁ : Function.Surjective (((jetOperator 2 (volume.restrict U) M).comp
       (ConformalSobolev.H1 V U ρ).subtypeL).coprod ι₁))
@@ -185,16 +194,18 @@ theorem endGluingDetLineEquiv_def
         (Φ.endGluingKerMap Tr M N hQ).toLinearMap h) :=
   (rfl)
 
-/-- **The gluing isomorphism at an end and the exact sequence of linear gluing.** For `x₁` in
-`det E₁ ⊗ (det S₁)^*` and `x₂` in `det E₂ ⊗ (det S₂)^*`, the gluing isomorphism sends the tensor
-product of their images in `det D` and `det D_N` to the image of their product in
-`det (E₁ × E₂) ⊗ (det (S₁ × S₂))^*` (`TauCeti.detLineTensorDualProdEquiv`) under the four-term
-isomorphism (`TauCeti.detLineFourTermEquiv`) of the exact sequence of linear gluing
+/-- *The gluing isomorphism at an end and the exact sequence of linear gluing.* For {lean}`x₁` in
+$`\det E_1 \otimes (\det S_1)^*` and {lean}`x₂` in $`\det E_2 \otimes (\det S_2)^*`, the gluing
+isomorphism sends the tensor product of their images in $`\det D` and $`\det D_N` to the image of
+their product in $`\det (E_1 \times E_2) \otimes (\det (S_1 \times S_2))^*`
+({name}`TauCeti.detLineTensorDualProdEquiv`) under the four-term isomorphism
+({name}`TauCeti.detLineFourTermEquiv`) of the exact sequence of linear gluing
 
-`0 → ker D' → E₁ × E₂ → S₁ × S₂ → coker D' → 0`,
+$`0 \to \ker D' \to E_1 \times E_2 \to S_1 \times S_2 \to \operatorname{coker}(D') \to 0`,
 
-whose middle map is the obstruction map `b_R`, times the sign
-`(-1) ^ (dim S₁ * (dim E₂ + dim S₂) + dim coker D' * dim (S₁ × S₂))`. -/
+whose middle map is the obstruction map $`b_R`, times the sign
+$`(-1)^{\dim S_1 (\dim E_2 + \dim S_2) + \dim \operatorname{coker} D' \cdot \dim (S_1 \times S_2)}`.
+-/
 theorem endGluingDetLineEquiv_detLineStabilizationEquiv_tmul_eq_detLineFourTermEquiv
     [FiniteDimensional ℝ ((jetOperator 2 (volume.restrict U) M').comp
       (ConformalSobolev.H1 V U ρ).subtypeL).ker]
@@ -243,13 +254,13 @@ end Definition
 
 section RightInverse
 
-/-- **The gluing isomorphism at an end does not depend on the right inverse, up to a positive
-factor.** Suppose that for some bound `C` the gluing map along every right inverse of `A'` of norm
-at most `C` is bijective; for long necks this holds for every `C`
-(`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`). Then the gluing
-isomorphisms
-along two right inverses `Q` and `Q'` of norm at most `C` differ by a positive factor, so over `ℝ`
-they transport orientations of `det D ⊗ det D_N` to the same orientation of `det D'`. -/
+/-- *The gluing isomorphism at an end does not depend on the right inverse, up to a positive
+factor.* Suppose that for some bound {lean}`C` the gluing map along every right inverse of $`A'` of
+norm at most {lean}`C` is bijective; for long necks this holds for every {lean}`C`
+({name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`). Then the
+gluing isomorphisms along two right inverses {lean}`Q` and {lean}`Q'` of norm at most {lean}`C`
+differ by a positive factor, so over $`\mathbb{R}` they transport orientations of
+$`\det D \otimes \det D_N` to the same orientation of $`\det D'`. -/
 theorem exists_pos_endGluingDetLineEquiv_apply_eq_smul {R : ℝ}
     {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     (h₁ : Function.Surjective (((jetOperator 2 (volume.restrict U) M).comp
@@ -281,18 +292,19 @@ theorem exists_pos_endGluingDetLineEquiv_apply_eq_smul {R : ℝ}
       hC _ _ (norm_one_sub_smul_add_smul_le (x := Q) (y := Q') hQC hQ'C hs)
 
 variable [CompleteSpace W] in
-/-- **For long necks the glued orientation at an end does not depend on the right inverse.** Let
-`D` be a first-order operator on a domain `U` with a conformal band chart `φ` of an end, and `D_N`
-one on the cylinder, with essentially bounded coefficient fields whose ends match along `φ`, and
-let `ι₁`, `ι₂` be finite-dimensional stabilizers supported away from the glued ends, such that the
-stabilized operators have bounded right inverses. Let `Tr` be a far-end transfer satisfying the
-hypotheses of `TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`. Fix
-bounds `B` and `C`. Then there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀`, every operator `D'` glued from `D` and `D_N` along the neck `R` up to `δ` with
-coefficient field bounded by `B`, and any two right inverses `Q`, `Q'` of the stabilized operator
-`A'` of norm at most `C`, the gluing maps along `Q` and `Q'` are isomorphisms `E₁ × E₂ ≃ E'`, and
-the gluing isomorphisms `det D ⊗ det D_N ≃ det D'` that they induce differ by a positive
-factor. -/
+/-- *For long necks the glued orientation at an end does not depend on the right inverse.* Let $`D`
+be a first-order operator on a domain {lean}`U` with a conformal band chart $`\varphi` of an end,
+and $`D_N` one on the cylinder, with essentially bounded coefficient fields whose ends match along
+$`\varphi`, and let {lean}`ι₁`, {lean}`ι₂` be finite-dimensional stabilizers supported away from the
+glued ends, such that the stabilized operators have bounded right inverses. Let {lean}`Tr` be a
+far-end transfer satisfying the hypotheses of
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_bijective`. Fix bounds
+{lean}`B` and {lean}`C`. Then there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0`,
+every operator $`D'` glued from $`D` and $`D_N` along the neck $`R` up to $`\delta` with coefficient
+field bounded by {lean}`B`, and any two right inverses $`Q`, $`Q'` of the stabilized operator $`A'`
+of norm at most {lean}`C`, the gluing maps along $`Q` and $`Q'` are isomorphisms
+$`E_1 \times E_2 \simeq E'`, and the gluing isomorphisms $`\det D \otimes \det D_N \simeq \det D'`
+that they induce differ by a positive factor. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul
     (hρm : Measurable ρ) (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)
@@ -375,13 +387,14 @@ variable {S₁' S₂' : Type*} [NormedAddCommGroup S₁'] [NormedSpace ℝ S₁'
   {ι₁' : S₁' →L[ℝ] Lp W 2 (volume.restrict U)}
   {ι₂' : S₂' →L[ℝ] Lp W 2 stripMeasure}
 
-/-- **The gluing isomorphism at an end does not change when the stabilizers are enlarged.** Let
-the stabilizers factor as `ιᵢ = ιᵢ' ∘ κᵢ` through injective maps `κᵢ : Sᵢ → Sᵢ'`, and let `Q` be a
-right inverse of the stabilized glued operator `A'`, so that `(id × (κ₁ × κ₂)) ∘ Q` is a right
-inverse of the operator stabilized by the glued stabilizer of `ι₁'` and `ι₂'`
-(`TauCeti.ConformalBandChart.rightInverse_prodMap_comp_coprod_endGluedStabilizer`). If the gluing
-maps along
-both right inverses are bijective, they induce the same isomorphism `det D ⊗ det D_N ≃ det D'`. -/
+/-- *The gluing isomorphism at an end does not change when the stabilizers are enlarged.* Let the
+stabilizers factor as $`\iota_i = \iota_i' \circ \kappa_i` through injective maps
+$`\kappa_i : S_i \to S_i'`, and let {lean}`Q` be a right inverse of the stabilized glued operator
+$`A'`, so that $`(id \times (\kappa_1 \times \kappa_2)) \circ Q` is a right inverse of the operator
+stabilized by the glued stabilizer of {lean}`ι₁'` and {lean}`ι₂'`
+({name}`TauCeti.ConformalBandChart.rightInverse_prodMap_comp_coprod_endGluedStabilizer`). If the
+gluing maps along both right inverses are bijective, they induce the same isomorphism
+$`\det D \otimes \det D_N \simeq \det D'`. -/
 theorem endGluingDetLineEquiv_rightInverse_prodMap_comp {R : ℝ}
     {M' : ℝ × ℝ → V × V × V →L[ℝ] W} {κ₁ : S₁ →L[ℝ] S₁'} {κ₂ : S₂ →L[ℝ] S₂'}
     (hκ₁ : ∀ l, ι₁' (κ₁ l) = ι₁ l) (hκ₂ : ∀ l, ι₂' (κ₂ l) = ι₂ l)
@@ -409,15 +422,18 @@ theorem endGluingDetLineEquiv_rightInverse_prodMap_comp {R : ℝ}
     (fun k ↦ by simpa using (Φ.endGluingKerMap_snd_sub_mem_range hκ₁ hκ₂ hQ k).1)
     (fun k ↦ by simpa using (Φ.endGluingKerMap_snd_sub_mem_range hκ₁ hκ₂ hQ k).2)
 
-/-- **Comparing two stabilizations at an end through a common enlargement, at a fixed neck.** Let
-`(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of stabilizers which both factor through a third choice
-`(ι₁'', ι₂'')`, as `ιᵢ = ιᵢ'' ∘ κᵢ` and `ιᵢ' = ιᵢ'' ∘ κᵢ'` for injective `κᵢ` and `κᵢ'`, and suppose
-that the third choice makes the stabilized pieces onto and that every right inverse of norm at
-most `C` of `D'` stabilized by its glued stabilizer gives a bijective gluing map. Let `Q` and `Q'`
-be right inverses of `D'` stabilized by the glued stabilizers of the first and of the second
-choice, with bijective gluing maps, whose enlargements `(id × (κ₁ × κ₂)) ∘ Q` and
-`(id × (κ₁' × κ₂')) ∘ Q'` have norm at most `C`. Then the gluing isomorphisms
-`det D ⊗ det D_N ≃ det D'` along `Q` and `Q'` differ by a positive factor. -/
+/-- *Comparing two stabilizations at an end through a common enlargement, at a fixed neck.* Let
+$`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of stabilizers which both factor
+through a third choice $`(\iota_1'', \iota_2'')`, as $`\iota_i = \iota_i'' \circ \kappa_i` and
+$`\iota_i' = \iota_i'' \circ \kappa_i'` for injective $`\kappa_i` and $`\kappa_i'`, and suppose that
+the third choice makes the stabilized pieces onto and that every right inverse of norm at most
+{lean}`C` of $`D'` stabilized by its glued stabilizer gives a bijective gluing map. Let {lean}`Q`
+and {lean}`Q'` be right inverses of $`D'` stabilized by the glued stabilizers of the first and of
+the second choice, with bijective gluing maps, whose enlargements
+$`(id \times (\kappa_1 \times \kappa_2)) \circ Q` and
+$`(id \times (\kappa_1' \times \kappa_2')) \circ Q'` have norm at most {lean}`C`. Then the gluing
+isomorphisms $`\det D \otimes \det D_N \simeq \det D'` along {lean}`Q` and {lean}`Q'` differ by a
+positive factor. -/
 theorem exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_enlargement {R : ℝ}
     {M' : ℝ × ℝ → V × V × V →L[ℝ] W} {S₁'' S₂'' : Type*} [NormedAddCommGroup S₁'']
     [NormedSpace ℝ S₁''] [NormedAddCommGroup S₂''] [NormedSpace ℝ S₂''] [FiniteDimensional ℝ S₁'']
@@ -481,17 +497,19 @@ theorem exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_enlargement {R : ℝ}
   exact hct t
 
 variable [CompleteSpace W] in
-/-- **Comparing two stabilizations at an end through a common enlargement.** In the setting of
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`, let
-`(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers which both factor
-through a third choice `(ι₁'', ι₂'')`, as `ιᵢ = ιᵢ'' ∘ κᵢ` and `ιᵢ' = ιᵢ'' ∘ κᵢ'` for injective
-`κᵢ` and `κᵢ'`. Suppose that all three are supported away from the glued ends and that the first
-two make the stabilized pieces onto with bounded right inverses. Fix bounds `B` and `C`. Then
-there are `δ > 0` and `R₀` such that for every `R ≥ R₀`, every operator `D'` glued along the neck
-`R` up to `δ` with coefficient field bounded by `B`, and any right inverses `Q` and `Q'` of norm
-at most `C` of `D'` stabilized by the glued stabilizers of the first and of the second choice, the
-gluing maps along `Q` and `Q'` are isomorphisms, and the gluing isomorphisms
-`det D ⊗ det D_N ≃ det D'` that they induce differ by a positive factor. -/
+/-- *Comparing two stabilizations at an end through a common enlargement.* In the setting of
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`,
+let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional
+stabilizers which both factor through a third choice $`(\iota_1'', \iota_2'')`, as
+$`\iota_i = \iota_i'' \circ \kappa_i` and $`\iota_i' = \iota_i'' \circ \kappa_i'` for injective
+$`\kappa_i` and $`\kappa_i'`. Suppose that all three are supported away from the glued ends and that
+the first two make the stabilized pieces onto with bounded right inverses. Fix bounds {lean}`B` and
+{lean}`C`. Then there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0`, every operator
+$`D'` glued along the neck $`R` up to $`\delta` with coefficient field bounded by {lean}`B`, and any
+right inverses $`Q` and $`Q'` of norm at most {lean}`C` of $`D'` stabilized by the glued stabilizers
+of the first and of the second choice, the gluing maps along $`Q` and $`Q'` are isomorphisms, and
+the gluing isomorphisms $`\det D \otimes \det D_N \simeq \det D'` that they induce differ by a
+positive factor. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_enlargement
     {S₁'' S₂'' : Type*} [NormedAddCommGroup S₁''] [NormedSpace ℝ S₁''] [NormedAddCommGroup S₂'']
     [NormedSpace ℝ S₂''] [FiniteDimensional ℝ S₁''] [FiniteDimensional ℝ S₂'']
@@ -625,18 +643,19 @@ theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_enlar
   exact ⟨_, _, c, hc, hct⟩
 
 variable [CompleteSpace W] in
-/-- **For long necks the glued orientation at an end does not depend on the stabilizers.** In the
+/-- *For long necks the glued orientation at an end does not depend on the stabilizers.* In the
 setting of
-`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`, let
-`(ι₁, ι₂)` and `(ι₁', ι₂')` be two choices of finite-dimensional stabilizers supported away from
-the glued ends, each making the stabilized pieces onto with bounded right inverses. Fix bounds `B`
-and `C`. Then there are `δ > 0` and `R₀` such that for every `R ≥ R₀`, every operator `D'` glued
-along the neck `R` up to `δ` with coefficient field bounded by `B`, and any right inverses `Q` and
-`Q'` of norm at most `C` of `D'` stabilized by the glued stabilizers of the first and of the
-second choice, the gluing maps along `Q` and `Q'` are isomorphisms, and the gluing isomorphisms
-`det D ⊗ det D_N ≃ det D'` that they induce differ by a positive factor. So the orientation of
-`det D'` glued from orientations of `det D` and `det D_N` depends neither on the stabilizers nor on
-the right inverses. -/
+{name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul`,
+let $`(\iota_1, \iota_2)` and $`(\iota_1', \iota_2')` be two choices of finite-dimensional
+stabilizers supported away from the glued ends, each making the stabilized pieces onto with bounded
+right inverses. Fix bounds {lean}`B` and {lean}`C`. Then there are $`\delta > 0` and $`R_0` such
+that for every $`R \ge R_0`, every operator $`D'` glued along the neck $`R` up to $`\delta` with
+coefficient field bounded by {lean}`B`, and any right inverses $`Q` and $`Q'` of norm at most
+{lean}`C` of $`D'` stabilized by the glued stabilizers of the first and of the second choice, the
+gluing maps along $`Q` and $`Q'` are isomorphisms, and the gluing isomorphisms
+$`\det D \otimes \det D_N \simeq \det D'` that they induce differ by a positive factor. So the
+orientation of $`\det D'` glued from orientations of $`\det D` and $`\det D_N` depends neither on
+the stabilizers nor on the right inverses. -/
 theorem exists_forall_ge_exists_pos_endGluingDetLineEquiv_apply_eq_smul_of_stabilizers
     (hρm : Measurable ρ) (hφ : ContDiff ℝ 2 Φ.chart)
     (hφK : ∀ K ⊆ U, IsCompact K → ∃ N, ∀ ζ : ℝ × ℝ, N ≤ ζ.1 → Φ.chart ζ ∉ K)
@@ -732,16 +751,17 @@ end Stabilizer
 
 section Surjective
 
-/-- **Gluing surjective operators at an end, read through the kernels.** Let `D`, `D_N` and `D'` be
-onto, stabilized by the zero maps on `Unit`, let `Q` be a right inverse of `D'`, so that `Q × 0` is
-a right inverse of the stabilized `D'`, and let the stabilized gluing map
-(`TauCeti.ConformalBandChart.endGluingKerMap`) be bijective. Let `G : ker D × ker D_N ≃ ker D'` be
-the gluing map of the kernels: `G (k₁, k₂)` is the projection `p - Q (D' p)` of the pregluing `p`
-of `(k₁, k₂)`. Then, read through the identifications of the determinant lines of the surjective
-operators with those of their kernels (`LinearMap.detLineEquivOfSurjective`), the gluing
-isomorphism `det D ⊗ det D_N ≃ det D'` (`TauCeti.ConformalBandChart.endGluingDetLineEquiv`) sends
-`a ⊗ b` to the
-exterior product of `a` and `b` (`TauCeti.detLineProdEquiv`) transported along `G`, with no sign. -/
+/-- *Gluing surjective operators at an end, read through the kernels.* Let $`D`, $`D_N` and $`D'` be
+onto, stabilized by the zero maps on {name}`Unit`, let {lean}`Q` be a right inverse of $`D'`, so
+that $`Q \times 0` is a right inverse of the stabilized $`D'`, and let the stabilized gluing map
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`) be bijective. Let
+$`G : \ker D \times \ker D_N \simeq \ker D'` be the gluing map of the kernels: $`G (k_1, k_2)` is
+the projection $`p - Q (D' p)` of the pregluing $`p` of $`(k_1, k_2)`. Then, read through the
+identifications of the determinant lines of the surjective operators with those of their kernels
+({name}`LinearMap.detLineEquivOfSurjective`), the gluing isomorphism
+$`\det D \otimes \det D_N \simeq \det D'` ({name}`TauCeti.ConformalBandChart.endGluingDetLineEquiv`)
+sends $`a \otimes b` to the exterior product of {lean}`a` and {lean}`b`
+({name}`TauCeti.detLineProdEquiv`) transported along {lean}`G`, with no sign. -/
 theorem detLineEquivOfSurjective_endGluingDetLineEquiv {R : ℝ}
     {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     {Q : Lp W 2 (volume.restrict U) →L[ℝ]

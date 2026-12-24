@@ -13,68 +13,79 @@ public import TauCeti.MeasureTheory.Function.Gluing
 public import TauCeti.Topology.Compactness.SigmaCompact
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Planar
 import TauCeti.Analysis.Sobolev.Wkp.FiniteCover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Rellich compactness for local Sobolev classes
 
-Let `Ω` be an open subset of `ℂ` and `1 ≤ p ≤ ∞`. A sequence of functions `u m : ℂ → F`, with
-`F` a finite-dimensional real vector space, which is bounded in `W^{k+1,p}` on every relatively
-compact open subset of `Ω` has a subsequence converging in `W^{k,p}` on every relatively compact
-open subset of `Ω`, to a limit in `MemWkpLoc p Ω k`.
+Let $`\Omega` be an open subset of $`\mathbb{C}` and $`1 \le p \le \infty`. A sequence of functions
+$`u m : \mathbb{C} \to F`, with $`F` a finite-dimensional real vector space, which is bounded in
+$`W^{k+1,p}` on every relatively compact open subset of $`\Omega` has a subsequence converging in
+$`W^{k,p}` on every relatively compact open subset of $`\Omega`, to a limit in
+$`\operatorname{MemWkpLoc}(p, \Omega, k)`.
 
-The same holds up to the real axis, for the relatively open subset `Ω ∩ {0 ≤ im}` of the closed
-upper half-plane. There the relatively compact pieces are the upper halves `W⁺ = W ∩ {0 < im}`
-(`TopologicalSpace.Opens.upperHalf W`) of the open sets `W` whose closure is compact and contained
-in `Ω`, which may meet the real axis: a sequence bounded in `W^{k+1,p}` on every such `W⁺` has a
-subsequence converging in `W^{k,p}` on every such `W⁺`, to a limit in
-`MemWkpLoc p (Ω ∩ {0 ≤ im}) k`.
+The same holds up to the real axis, for the relatively open subset
+$`\Omega \cap \{0 \le \operatorname{im}\}` of the closed upper half-plane. There the relatively
+compact pieces are the upper halves $`W^+ = W \cap \{0 < \operatorname{im}\}`
+({forward_lean}`TopologicalSpace.Opens.upperHalf W`) of the open sets $`W` whose closure is compact
+and contained in $`\Omega`, which may meet the real axis: a sequence bounded in $`W^{k+1,p}` on
+every such $`W^+` has a subsequence converging in $`W^{k,p}` on every such $`W^+`, to a limit in
+$`\operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)`.
 
-Boundedness and convergence are expressed through the scalar Sobolev spaces `TauCeti.Wkp` on
-these open sets, applied to the coordinates of `u m` in a basis of `F`; no local norm is
-introduced. By `TauCeti.memWkpLoc_iff_forall_wkp` and `Module.Basis.memWkpLoc_iff`, in the interior
-case the boundedness hypothesis already places every `u m` in `MemWkpLoc p Ω (k + 1)`, and by
-`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp` in the half-disc case it places every
-`u m` in `MemWkpLoc p (Ω ∩ {0 ≤ im}) (k + 1)`.
+Boundedness and convergence are expressed through the scalar Sobolev spaces {name}`TauCeti.Wkp` on
+these open sets, applied to the coordinates of $`u(m)` in a basis of $`F`; no local norm is
+introduced. By {name}`TauCeti.memWkpLoc_iff_forall_wkp` and {name}`Module.Basis.memWkpLoc_iff`, in
+the interior case the boundedness hypothesis already places every $`u(m)` in
+$`\operatorname{MemWkpLoc}(p, \Omega, k + 1)`, and by
+{name}`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp` in the half-disc case it places every
+$`u(m)` in $`\operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k + 1)`.
 
-Both proofs exhaust `Ω` by an increasing sequence of relatively compact open sets `E n`, each with
-closure inside the next. Restriction from `E (n + 1)` to `E n` while forgetting one derivative is
-a compact operator, `TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`, so the sequence lies in
-a compact subset of the countable product of the spaces `Wkp volume (E n) p k`, one factor for each
-level `n` and each coordinate. A single subsequence therefore converges in every factor at once,
-which replaces the diagonal argument. The limits on the different `E n` agree under restriction,
-by uniqueness of limits, and glue to one function by
-`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`.
+Both proofs exhaust $`\Omega` by an increasing sequence of relatively compact open sets $`E(n)`,
+each with closure inside the next. Restriction from $`E(n + 1)` to $`E(n)` while forgetting one
+derivative is a compact operator, {name}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL`, so
+the sequence lies in a compact subset of the countable product of the spaces
+$`\operatorname{Wkp}(\operatorname{volume}, E(n), p, k)`, one factor for each level $`n` and each
+coordinate. A single subsequence therefore converges in every factor at once, which replaces the
+diagonal argument. The limits on the different $`E(n)` agree under restriction, by uniqueness of
+limits, and glue to one function by
+{name}`TauCeti.exists_forall_ae_eq_restrict_of_ae_eq_restrict_inter`.
 
-In the half-disc case the factors are the spaces `Wkp volume (E n)⁺ p k`, and the compactness of
-the restriction from `(E (n + 1))⁺` to `(E n)⁺` forgetting one derivative is
-`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf`. The closure of `(E n)⁺` reaches
-the real axis, so it is not a relatively compact subset of `(E (n + 1))⁺` and the interior
-theorem does not apply. Instead the compact set `closure (E n) ∩ {0 ≤ im}` is covered by finitely
-many discs: discs inside `(E (n + 1))⁺` around its points off the axis, and around its points
-`x` on the axis discs inside `E (n + 1)` centred at `x`, whose upper halves are Lipschitz domains.
-On each of these pieces forgetting one derivative is compact by the Rellich–Kondrachov theorem
-for Lipschitz domains (`TauCeti.Wkp.isCompactOperator_lowerOrderL_complexBall` and
-`TauCeti.Wkp.isCompactOperator_lowerOrderL_upperHalf_complexBall`), and compactness of a map into
-`W^{k,p}` is local on a finite open cover (`TauCeti.Wkp.isCompactOperator_of_restrictL`).
+In the half-disc case the factors are the spaces
+$`\operatorname{Wkp}(\operatorname{volume}, E(n)^+, p, k)`, and the compactness of the restriction
+from $`(E (n + 1))^+` to $`(E n)^+` forgetting one derivative is
+{forward}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf`. The closure of $`(E n)^+`
+reaches the real axis, so it is not a relatively compact subset of $`(E (n + 1))^+` and the interior
+theorem does not apply. Instead the compact set
+$`\operatorname{closure}(E(n)) \cap \{0 \le \operatorname{im}\}` is covered by finitely many discs:
+discs inside $`(E (n + 1))^+` around its points off the axis, and around its points $`x` on the axis
+discs inside $`E(n + 1)` centred at $`x`, whose upper halves are Lipschitz domains. On each of these
+pieces forgetting one derivative is compact by the Rellich–Kondrachov theorem for Lipschitz domains
+({name}`TauCeti.Wkp.isCompactOperator_lowerOrderL_complexBall` and
+{name}`TauCeti.Wkp.isCompactOperator_lowerOrderL_upperHalf_complexBall`), and compactness of a map
+into $`W^{k,p}` is local on a finite open cover
+({name}`TauCeti.Wkp.isCompactOperator_of_restrictL`).
 
 ## Main declarations
 
-* `TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`: local Rellich for real functions.
-* `Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp`: local Rellich for functions valued in a
-  finite-dimensional real vector space, through the coordinates in a basis.
-* `TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf`: restriction from `W⁺` to the
-  upper half of a relatively compact open subset of `W`, forgetting one derivative, is compact.
-* `TauCeti.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp` and
-  `Module.Basis.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp`: local Rellich up to
-  the real axis, for real and for vector-valued functions.
-* `TauCeti.memWkpLoc_of_forall_exists_wkp_norm_le`: the boundedness hypothesis places every member
-  of the sequence in the local Sobolev class.
+* {forward}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`: local Rellich for real functions.
+* {forward}`Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp`: local Rellich for functions valued in
+  a finite-dimensional real vector space, through the coordinates in a basis.
+* {forward}`TauCeti.Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf`: restriction from $`W^+`
+  to the upper half of a relatively compact open subset of $`W`, forgetting one derivative, is
+  compact.
+* {forward}`TauCeti.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp` and
+  {forward}`Module.Basis.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp`: local Rellich
+  up to the real axis, for real and for vector-valued functions.
+* {forward}`TauCeti.memWkpLoc_of_forall_exists_wkp_norm_le`: the boundedness hypothesis places every
+  member of the sequence in the local Sobolev class.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (local Sobolev spaces and Rellich's theorem).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 9.16.
 -/
 
@@ -91,9 +102,9 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Opens ℂ} {k : ℕ}
 
 /-! ### Extraction along an exhaustion -/
 
-/-- Elements `a n` of `W^{k,p}(O n)` over an increasing sequence of open sets, each the restriction
-of the next, are represented by one function: their values agree almost everywhere on each `O n`
-with a single `v`. -/
+/-- Elements $`a(n)` of $`W^{k,p}(O n)` over an increasing sequence of open sets, each the
+restriction of the next, are represented by one function: their values agree almost everywhere on
+each $`O(n)` with a single $`v`. -/
 private theorem exists_ae_eq_of_restrictL_eq {O : ℕ → Opens ℂ} (hmono : Monotone O)
     {a : ∀ n, Wkp volume (O n) p k}
     (ha : ∀ {n n'} (h : n ≤ n'), Wkp.restrictL (hmono h) k (a n') = a n) :
@@ -111,11 +122,11 @@ private theorem exists_ae_eq_of_restrictL_eq {O : ℕ → Opens ℂ} (hmono : Mo
         exact (ha_ae h).symm
   exact ⟨v, fun n => Filter.EventuallyEq.symm (hv n)⟩
 
-/-- **Extraction along an exhaustion with compact restrictions.** Let `O n` be an increasing
-sequence of open sets such that restriction from `O (n + 1)` to `O n` forgetting one derivative is
+/-- *Extraction along an exhaustion with compact restrictions.* Let $`O(n)` be an increasing
+sequence of open sets such that restriction from $`O(n + 1)` to $`O(n)` forgetting one derivative is
 a compact operator. A countable family of sequences of real functions, each bounded in
-`W^{k+1,p}(O n)` for every `n`, has a common subsequence along which every member converges in
-`W^{k,p}(W)` for every open `W` inside some `O n`, to a limit represented in `W^{k,p}(W)`. -/
+$`W^{k+1,p}(O n)` for every $`n`, has a common subsequence along which every member converges in
+$`W^{k,p}(W)` for every open $`W` inside some $`O(n)`, to a limit represented in $`W^{k,p}(W)`. -/
 private theorem exists_subseq_tendsto_wkp_of_isCompactOperator {ι : Type*} [Countable ι]
     {O : ℕ → Opens ℂ} (hle : ∀ n, O n ≤ O (n + 1))
     (hT : ∀ n, IsCompactOperator
@@ -171,9 +182,9 @@ private theorem exists_subseq_tendsto_wkp_of_isCompactOperator {ι : Type*} [Cou
 
 /-! ### Local Rellich compactness -/
 
-/-- Under the boundedness hypothesis of `TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`, every member
-of the family lies in `MemWkpLoc p Ω k`: only the existence of a representative on each relatively
-compact open subset is used, not the uniform bound. -/
+/-- Under the boundedness hypothesis of {forward}`TauCeti.exists_subseq_memWkpLoc_tendsto_wkp`,
+every member of the family lies in $`\operatorname{MemWkpLoc}(p, \Omega, k)`: only the existence of
+a representative on each relatively compact open subset is used, not the uniform bound. -/
 theorem memWkpLoc_of_forall_exists_wkp_norm_le {ι : Type*} {u : ι → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ y : Wkp volume W p k,
@@ -184,10 +195,11 @@ theorem memWkpLoc_of_forall_exists_wkp_norm_le {ι : Type*} {u : ι → ℂ → 
     obtain ⟨y, -, hy⟩ := hR m
     exact ⟨y, hy⟩
 
-/-- **Local Rellich compactness for a countable family of sequences.** A countable family of
-sequences of real functions, each bounded in `W^{k+1,p}` on every relatively compact open subset
-of `Ω`, has a common subsequence along which every member converges in `W^{k,p}` on every
-relatively compact open subset of `Ω`, to a limit in `MemWkpLoc p Ω k`. -/
+/-- *Local Rellich compactness for a countable family of sequences.* A countable family of sequences
+of real functions, each bounded in $`W^{k+1,p}` on every relatively compact open subset of
+{lean}`Ω`, has a common subsequence along which every member converges in $`W^{k,p}` on every
+relatively compact open subset of {lean}`Ω`, to a limit in
+$`\operatorname{MemWkpLoc}(p, \Omega, k)`. -/
 private theorem exists_subseq_memWkpLoc_tendsto_wkp_family {ι : Type*} [Countable ι]
     {u : ι → ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -211,12 +223,14 @@ private theorem exists_subseq_memWkpLoc_tendsto_wkp_family {ι : Type*} [Countab
   · obtain ⟨n, hWn⟩ := hWE W hWc hWΩ
     exact (hv n i W hWn).2
 
-/-- **Local Rellich compactness.** Let `1 ≤ p ≤ ∞` and let `u m` be real functions bounded in
-`W^{k+1,p}` on every relatively compact open subset `W` of `Ω`: each `u m` is represented on `W`
-by an element of `Wkp volume W p (k + 1)` of norm at most a bound depending only on `W`. Then a
-subsequence `u (φ j)` converges in `W^{k,p}` on every such `W` to a limit `v ∈ MemWkpLoc p Ω k`:
-any representatives of `u (φ j)` in `Wkp volume W p k` converge to the representative of `v`.
-Representatives exist by `TauCeti.memWkpLoc_iff_forall_wkp`, and are unique by `TauCeti.Wkp.ext`. -/
+/-- *Local Rellich compactness.* Let $`1 \le p \le \infty` and let $`u(m)` be real functions bounded
+in $`W^{k+1,p}` on every relatively compact open subset $`W` of {lean}`Ω`: each $`u(m)` is
+represented on $`W` by an element of $`\operatorname{Wkp}(\operatorname{volume}, W, p, k + 1)` of
+norm at most a bound depending only on $`W`. Then a subsequence $`u(\varphi(j))` converges in
+$`W^{k,p}` on every such $`W` to a limit $`v \in \operatorname{MemWkpLoc}(p, \Omega, k)`: any
+representatives of $`u(\varphi(j))` in $`\operatorname{Wkp}(\operatorname{volume}, W, p, k)`
+converge to the representative of $`v`. Representatives exist by
+{name}`TauCeti.memWkpLoc_iff_forall_wkp`, and are unique by {name}`TauCeti.Wkp.ext`. -/
 theorem exists_subseq_memWkpLoc_tendsto_wkp {u : ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ v : Wkp volume W p (k + 1),
@@ -230,11 +244,11 @@ theorem exists_subseq_memWkpLoc_tendsto_wkp {u : ℕ → ℂ → ℝ}
     (u := fun _ => u) fun W hWc hWΩ _ => hu W hWc hWΩ
   exact ⟨φ, hφ, v (), hv (), fun W hWc hWΩ => hlim W hWc hWΩ ()⟩
 
-/-- **Local Rellich compactness for vector-valued functions.** Let `F` be a finite-dimensional
-real vector space with basis `b`, let `1 ≤ p ≤ ∞`, and let `u m : ℂ → F` have coordinates bounded
-in `W^{k+1,p}` on every relatively compact open subset `W` of `Ω`. Then a subsequence `u (φ j)`
-converges in `W^{k,p}` on every such `W`, coordinate by coordinate, to a limit
-`v ∈ MemWkpLoc p Ω k`. -/
+/-- *Local Rellich compactness for vector-valued functions.* Let {lean}`F` be a finite-dimensional
+real vector space with basis {lean}`b`, let $`1 \le p \le \infty`, and let $`u m : \mathbb{C} \to F`
+have coordinates bounded in $`W^{k+1,p}` on every relatively compact open subset $`W` of {lean}`Ω`.
+Then a subsequence $`u(\varphi(j))` converges in $`W^{k,p}` on every such $`W`, coordinate by
+coordinate, to a limit $`v \in \operatorname{MemWkpLoc}(p, \Omega, k)`. -/
 theorem _root_.Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*} [Finite ι] (b : Module.Basis ι ℝ F)
     {u : ℕ → ℂ → F}
@@ -254,10 +268,10 @@ theorem _root_.Module.Basis.exists_subseq_memWkpLoc_tendsto_wkp {F : Type*}
 
 /-! ### Local Rellich compactness up to the real axis -/
 
-/-- Each point `z` of `closure V ∩ {0 ≤ im}` has an open neighbourhood `O` such that `V⁺ ∩ O` lies
-in an open subset `P` of `W⁺` on which forgetting one derivative is compact: a disc inside `W⁺`
-when `z` is off the real axis, and the upper half of a disc inside `W` centred at `z` when `z` is
-on it. -/
+/-- Each point {lean}`z` of $`\operatorname{closure}(V) \cap \{0 \le \operatorname{im}\}` has an
+open neighbourhood $`O` such that $`V^+ \cap O` lies in an open subset $`P` of $`W^+` on which
+forgetting one derivative is compact: a disc inside $`W^+` when {lean}`z` is off the real axis, and
+the upper half of a disc inside {lean}`W` centred at {lean}`z` when {lean}`z` is on it. -/
 private theorem exists_piece_isCompactOperator_lowerOrderL {V W : Opens ℂ}
     (hVW : closure (V : Set ℂ) ⊆ W) {z : ℂ} (hz : z ∈ closure (V : Set ℂ) ∩ {z : ℂ | 0 ≤ z.im})
     (k : ℕ) :
@@ -287,11 +301,11 @@ private theorem exists_piece_isCompactOperator_lowerOrderL {V W : Opens ℂ}
       exact Opens.mem_upperHalf.2 ⟨Opens.mem_mk.2 hyO, (Opens.mem_upperHalf.1 hyV).2⟩
     · rwa [Opens.mem_mk, hzx] at hy
 
-/-- **Rellich compactness up to the real axis.** Let `V` and `W` be open sets with `closure V`
-compact and contained in `W`. Restriction from the upper half `W⁺ = W ∩ {0 < im}` to the upper
-half `V⁺`, forgetting one derivative, is a compact operator `W^{k+1,p}(W⁺) → W^{k,p}(V⁺)` for
-every `k` and every `1 ≤ p ≤ ∞`. The closure of `V⁺` may reach the real axis, where it leaves
-`W⁺`. -/
+/-- *Rellich compactness up to the real axis.* Let {lean}`V` and {lean}`W` be open sets with
+$`\operatorname{closure}(V)` compact and contained in {lean}`W`. Restriction from the upper half
+$`W^+ = W \cap \{0 < \operatorname{im}\}` to the upper half $`V^+`, forgetting one derivative, is a
+compact operator $`W^{k+1,p}(W^+) \to W^{k,p}(V^+)` for every {lean}`k` and every
+$`1 \le p \le \infty`. The closure of $`V^+` may reach the real axis, where it leaves $`W^+`. -/
 theorem Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf {V W : Opens ℂ}
     (hVc : IsCompact (closure (V : Set ℂ))) (hVW : closure (V : Set ℂ) ⊆ W) (k : ℕ) :
     IsCompactOperator ((Wkp.restrictL (mu := volume) (p := p)
@@ -326,11 +340,11 @@ theorem Wkp.isCompactOperator_restrictL_lowerOrderL_upperHalf {V W : Opens ℂ}
   exact ((hPc i.val.val i.val.property).comp_clm (Wkp.restrictL hPW' (k + 1))).clm_comp
     (Wkp.restrictL hCP k)
 
-/-- **Local Rellich compactness up to the real axis for a countable family of sequences.** A
-countable family of sequences of real functions, each bounded in `W^{k+1,p}` on the upper half
-`W⁺` of every open `W` whose closure is compact and contained in `Ω`, has a common subsequence
-along which every member converges in `W^{k,p}` on every such `W⁺`, to a limit in
-`MemWkpLoc p (Ω ∩ {0 ≤ im}) k`. -/
+/-- *Local Rellich compactness up to the real axis for a countable family of sequences.* A countable
+family of sequences of real functions, each bounded in $`W^{k+1,p}` on the upper half $`W^+` of
+every open $`W` whose closure is compact and contained in {lean}`Ω`, has a common subsequence along
+which every member converges in $`W^{k,p}` on every such $`W^+`, to a limit in
+$`\operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)`. -/
 private theorem exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp_family {ι : Type*}
     [Countable ι] {u : ι → ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
@@ -356,14 +370,16 @@ private theorem exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp_family
   · obtain ⟨n, hWn⟩ := hWE W hWc hWΩ
     exact (hv n i W.upperHalf (Opens.upperHalf_mono hWn)).2
 
-/-- **Local Rellich compactness up to the real axis.** Let `1 ≤ p ≤ ∞` and let `u m` be real
-functions bounded in `W^{k+1,p}` on the upper half `W⁺ = W ∩ {0 < im}` of every open `W` whose
-closure is compact and contained in `Ω`: each `u m` is represented on `W⁺` by an element of
-`Wkp volume W⁺ p (k + 1)` of norm at most a bound depending only on `W`. Such a `W` may meet the
-real axis. Then a subsequence `u (φ j)` converges in `W^{k,p}` on every such `W⁺` to a limit
-`v ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k`: any representatives of `u (φ j)` in `Wkp volume W⁺ p k`
-converge to the representative of `v`. Representatives exist by
-`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`. -/
+/-- *Local Rellich compactness up to the real axis.* Let $`1 \le p \le \infty` and let $`u(m)` be
+real functions bounded in $`W^{k+1,p}` on the upper half $`W^+ = W \cap \{0 < \operatorname{im}\}`
+of every open $`W` whose closure is compact and contained in {lean}`Ω`: each $`u(m)` is represented
+on $`W^+` by an element of $`\operatorname{Wkp}(\operatorname{volume}, W^+, p, k + 1)` of norm at
+most a bound depending only on $`W`. Such a $`W` may meet the real axis. Then a subsequence
+$`u(\varphi(j))` converges in $`W^{k,p}` on every such $`W^+` to a limit
+$`v \in \operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)`: any
+representatives of $`u(\varphi(j))` in $`\operatorname{Wkp}(\operatorname{volume}, W^+, p, k)`
+converge to the representative of $`v`. Representatives exist by
+{name}`TauCeti.memWkpLoc_inter_setOf_im_nonneg_iff_forall_wkp`. -/
 theorem exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp {u : ℕ → ℂ → ℝ}
     (hu : ∀ W : Opens ℂ, IsCompact (closure (W : Set ℂ)) → closure (W : Set ℂ) ⊆ Ω →
       ∃ R : ℝ, ∀ m, ∃ v : Wkp volume W.upperHalf p (k + 1),
@@ -380,11 +396,12 @@ theorem exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp {u : ℕ → �
       (u := fun _ => u) fun W hWc hWΩ _ => hu W hWc hWΩ
   exact ⟨φ, hφ, v (), hv (), fun W hWc hWΩ => hlim W hWc hWΩ ()⟩
 
-/-- **Local Rellich compactness up to the real axis for vector-valued functions.** Let `F` be a
-finite-dimensional real vector space with basis `b`, let `1 ≤ p ≤ ∞`, and let `u m : ℂ → F` have
-coordinates bounded in `W^{k+1,p}` on the upper half `W⁺` of every open `W` whose closure is
-compact and contained in `Ω`. Then a subsequence `u (φ j)` converges in `W^{k,p}` on every such
-`W⁺`, coordinate by coordinate, to a limit `v ∈ MemWkpLoc p (Ω ∩ {0 ≤ im}) k`. -/
+/-- *Local Rellich compactness up to the real axis for vector-valued functions.* Let {lean}`F` be a
+finite-dimensional real vector space with basis {lean}`b`, let $`1 \le p \le \infty`, and let
+$`u m : \mathbb{C} \to F` have coordinates bounded in $`W^{k+1,p}` on the upper half $`W^+` of every
+open $`W` whose closure is compact and contained in {lean}`Ω`. Then a subsequence $`u(\varphi(j))`
+converges in $`W^{k,p}` on every such $`W^+`, coordinate by coordinate, to a limit
+$`v \in \operatorname{MemWkpLoc}(p, \Omega \cap \{0 \le \operatorname{im}\}, k)`. -/
 theorem _root_.Module.Basis.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendsto_wkp
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*} [Finite ι]
     (b : Module.Basis ι ℝ F) {u : ℕ → ℂ → F}

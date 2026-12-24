@@ -11,38 +11,48 @@ import TauCeti.Analysis.Sobolev.Local.FirstOrder.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.W1p.ChangeOfVariables
 import TauCeti.Analysis.Sobolev.WeakDeriv.LinearSurjection
 import TauCeti.Analysis.Sobolev.WeakDeriv.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of first-order local Sobolev classes by submersions
 
-Let `E₀` and `E` be finite-dimensional real normed spaces with additive Haar measures, `Ω ⊆ E` and
-`Ω₀ ⊆ E₀` open, and `θ : E₀ → E` a `C¹` map on `Ω₀` with surjective derivative at every point of
-`Ω₀` and `θ(Ω₀) ⊆ Ω`. Precomposition with `θ` maps `W^{1,p}_loc(Ω; F)` into `W^{1,p}_loc(Ω₀; F)`
-(`TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`). A submersion need not be injective or
-proper, and `E₀` and `E` may have different dimensions. The corresponding statement for local `Lᵖ`
-classes is `TauCeti.MemLpLoc.comp_contDiffOn_of_surjective_fderiv`. The weak derivative is given
-by the chain rule: if `u` has weak derivative `Du` on `Ω`, then `u ∘ θ` has weak derivative
-`x ↦ Du(θ x) ∘ Dθ(x)` on `Ω₀` (`TauCeti.HasWeakFDerivOn.comp_contDiffOn_of_surjective_fderiv`).
-For the projection `θ(x, t) = x` this is `TauCeti.HasWeakFDerivOn.comp_fst`: the weak derivative
-at `(x, t)` sends `(h, s)` to `Du(x) h`, and the derivative in the added variable is zero.
+Let $`E_0` and $`E` be finite-dimensional real normed spaces with additive Haar measures,
+$`\Omega \subseteq E` and $`\Omega_0 \subseteq E_0` open, and $`\theta : E_0 \to E` a $`C^1` map on
+$`\Omega_0` with surjective derivative at every point of $`\Omega_0` and
+$`\theta(\Omega_0) \subseteq \Omega`. Precomposition with $`\theta` maps
+$`W^{1,p}_{\mathrm{loc}}(\Omega; F)` into $`W^{1,p}_{\mathrm{loc}}(\Omega_0; F)`
+({forward}`TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`). A submersion need not be
+injective or proper, and $`E_0` and $`E` may have different dimensions. The corresponding statement
+for local $`L^p` classes is
+{name (scope := "TauCeti.MeasureTheory.Function.MemLpLoc.Submersion")}`TauCeti.MemLpLoc.comp_contDiffOn_of_surjective_fderiv`.
+The weak derivative is given by the chain rule: if $`u` has weak derivative $`Du` on $`\Omega`, then
+$`u \circ \theta` has weak derivative $`x \mapsto Du(\theta(x)) \circ D\theta(x)` on $`\Omega_0`
+({forward}`TauCeti.HasWeakFDerivOn.comp_contDiffOn_of_surjective_fderiv`). For the projection
+$`\theta(x, t) = x` this is {name}`TauCeti.HasWeakFDerivOn.comp_fst`: the weak derivative at
+$`(x, t)` sends $`(h, s)` to $`Du(x)(h)`, and the derivative in the added variable is zero.
 
-The proof first treats linear maps. For the projection `Prod.fst : E₁ × E₂ → E₁`, the local `Lᵖ`
-condition is `TauCeti.MemLpLoc.comp_fst` and the weak derivative is supplied by
-`TauCeti.HasWeakFDerivOn.comp_fst` (`TauCeti.MemW1pLoc.comp_fst`). A surjective linear map `A` is
-the first coordinate of the linear equivalence `ContinuousLinearMap.linearCoord`
-(`TauCeti.MemW1pLoc.comp_surjective`). Near each point a submersion is `A ∘ Ψ` for `A = Dθ(x₀)` and
-a `C¹` map `Ψ` with invertible derivative
-(`ContDiffOn.exists_straightening_of_surjective_fderiv`), so `u ∘ θ = (u ∘ A) ∘ Ψ` is a change of
-variables (`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`). Membership is local
-(`TauCeti.memW1pLoc_iff_locally`).
+The proof first treats linear maps. For the projection {name}`Prod.fst` from
+$`E_1 \times E_2` to $`E_1`, the local $`L^p` condition is {name}`TauCeti.MemLpLoc.comp_fst`
+and the weak derivative is supplied by {name}`TauCeti.HasWeakFDerivOn.comp_fst`
+({forward}`TauCeti.MemW1pLoc.comp_fst`). A surjective
+linear map $`A` is the first coordinate of the linear equivalence
+{name}`ContinuousLinearMap.linearCoord` ({forward}`TauCeti.MemW1pLoc.comp_surjective`). Near each
+point a submersion is $`A \circ \Psi` for $`A = D\theta(x_0)` and a $`C^1` map $`\Psi` with
+invertible derivative ({name}`ContDiffOn.exists_straightening_of_surjective_fderiv`), so
+$`u \circ \theta = (u \circ A) \circ \Psi` is a change of variables
+({name}`TauCeti.MemW1pLoc.comp_contDiffOn_diffeo`). Membership is local
+({name}`TauCeti.memW1pLoc_iff_locally`).
 
 ## Main results
 
-* `TauCeti.MemW1pLoc.comp_fst`: pullback along the first projection.
-* `TauCeti.MemW1pLoc.comp_surjective`: pullback along a surjective linear map.
-* `TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`: pullback along a `C¹` submersion.
-* `TauCeti.HasWeakFDerivOn.comp_contDiffOn_of_surjective_fderiv`: the weak chain rule along a
-  `C¹` submersion.
+* {forward}`TauCeti.MemW1pLoc.comp_fst`: pullback along the first projection.
+* {forward}`TauCeti.MemW1pLoc.comp_surjective`: pullback along a surjective linear map.
+* {forward}`TauCeti.MemW1pLoc.comp_contDiffOn_of_surjective_fderiv`: pullback along a $`C^1`
+  submersion.
+* {forward}`TauCeti.HasWeakFDerivOn.comp_contDiffOn_of_surjective_fderiv`: the weak chain rule along
+  a $`C^1` submersion.
 -/
 
 public section
@@ -60,8 +70,8 @@ variable {E₁ E₂ F : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] 
   [MeasurableSpace E₂] [BorelSpace E₂]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {u : E₁ → F}
 
-/-- **Pullback along the first projection.** If `u` belongs to `W^{1,p}_loc(V; F)`, then
-`(x₁, x₂) ↦ u x₁` belongs to `W^{1,p}_loc(V × E₂; F)`. -/
+/-- *Pullback along the first projection.* If {lean}`u` belongs to $`W^{1,p}_{\mathrm{loc}}(V; F)`,
+then $`(x_1, x_2) \mapsto u x_1` belongs to $`W^{1,p}_{\mathrm{loc}}(V \times E_2; F)`. -/
 theorem MemW1pLoc.comp_fst {μ₁ : Measure E₁} [μ₁.IsAddHaarMeasure] {μ₂ : Measure E₂}
     [μ₂.IsAddHaarMeasure] {V : Opens E₁} (hu : MemW1pLoc p V u μ₁) :
     MemW1pLoc p (Opens.comap (ContinuousMap.fst : C(E₁ × E₂, E₁)) V) (fun x ↦ u x.1)
@@ -74,8 +84,10 @@ theorem MemW1pLoc.comp_fst {μ₁ : Measure E₁} [μ₁.IsAddHaarMeasure] {μ�
   exact (hDup.comp_fst (ν := μ₂)).clm_comp
     ((ContinuousLinearMap.compL ℝ (E₁ × E₂) E₁ F).flip (ContinuousLinearMap.fst ℝ E₁ E₂))
 
-/-- **Pullback along a surjective linear map.** If `u` belongs to `W^{1,p}_loc(Ω; F)` and
-`A : E₂ → E₁` is a surjective linear map, then `u ∘ A` belongs to `W^{1,p}_loc(A⁻¹ Ω; F)`. -/
+/-- *Pullback along a surjective linear map.* If {lean}`u` belongs to
+$`W^{1,p}_{\mathrm{loc}}(\Omega; F)` and $`A : E_2 \to E_1` is a surjective linear map, then
+$`u \circ A` belongs to $`W^{1,p}_{\mathrm{loc}}(A^{-1} \Omega; F)`.
+-/
 theorem MemW1pLoc.comp_surjective {μ : Measure E₁} [μ.IsAddHaarMeasure] {ν : Measure E₂}
     [ν.IsAddHaarMeasure] {Ω : Opens E₁} (hu : MemW1pLoc p Ω u μ) {A : E₂ →L[ℝ] E₁}
     (hA : Function.Surjective A) :
@@ -99,9 +111,10 @@ variable {E₀ E F : Type*} [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [Fi
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {u : E → F}
 
-/-- **Pullback by a `C¹` submersion.** If `u` belongs to `W^{1,p}_loc(Ω; F)` and `θ` is `C¹` on an
-open set `Ω₀`, with surjective derivative at every point of `Ω₀`, and maps `Ω₀` into `Ω`, then
-`u ∘ θ` belongs to `W^{1,p}_loc(Ω₀; F)`. The map `θ` need not be injective or proper, and the
+/-- *Pullback by a $`C^1` submersion.* If {lean}`u` belongs to $`W^{1,p}_{\mathrm{loc}}(\Omega; F)`
+and {lean}`θ` is $`C^1` on an open set {lean}`Ω₀`, with surjective derivative at every point of
+{lean}`Ω₀`, and maps {lean}`Ω₀` into {lean}`Ω`, then $`u \circ \theta` belongs to
+$`W^{1,p}_{\mathrm{loc}}(\Omega_0; F)`. The map {lean}`θ` need not be injective or proper, and the
 dimensions of source and target may differ. -/
 theorem MemW1pLoc.comp_contDiffOn_of_surjective_fderiv {Ω : Opens E} {Ω₀ : Opens E₀} {θ : E₀ → E}
     (hu : MemW1pLoc p Ω u μ) (hθ : ContDiffOn ℝ 1 θ Ω₀)
@@ -116,9 +129,11 @@ theorem MemW1pLoc.comp_contDiffOn_of_surjective_fderiv {Ω : Opens E} {Ω₀ : O
     (Ω' := ⟨Ω₁, hΩ₁o⟩) hΨ hdet fun x hx ↦ by simpa [hAΨ] using hmaps (hΩ₁ hx)
   simpa only [Function.comp_apply, hAΨ] using hv
 
-/-- **The weak chain rule along a `C¹` submersion.** If `u` has weak derivative `Du` on an open set
-`Ω`, and `θ` is `C¹` on an open set `Ω₀`, with surjective derivative at every point of `Ω₀`, and
-maps `Ω₀` into `Ω`, then `u ∘ θ` has weak derivative `x ↦ Du (θ x) ∘L Dθ(x)` on `Ω₀`. -/
+/-- *The weak chain rule along a $`C^1` submersion.* If {lean}`u` has weak derivative {lean}`Du` on
+an open set {lean}`Ω`, and {lean}`θ` is $`C^1` on an open set {lean}`Ω₀`, with surjective derivative
+at every point of {lean}`Ω₀`, and maps {lean}`Ω₀` into {lean}`Ω`, then $`u \circ \theta` has weak
+derivative $`x \mapsto Du(\theta(x)) \circ D\theta(x)` (a composition of continuous linear maps) on
+{lean}`Ω₀`. -/
 theorem HasWeakFDerivOn.comp_contDiffOn_of_surjective_fderiv {Ω : Opens E} {Ω₀ : Opens E₀}
     {θ : E₀ → E} {Du : E → E →L[ℝ] F} (hu : HasWeakFDerivOn μ Ω u Du)
     (hθ : ContDiffOn ℝ 1 θ Ω₀)

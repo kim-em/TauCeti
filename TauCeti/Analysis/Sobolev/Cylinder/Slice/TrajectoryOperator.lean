@@ -11,46 +11,53 @@ public import TauCeti.Analysis.Sobolev.Cylinder.Slice.LoopMultiplication
 public import TauCeti.Analysis.Sobolev.Cylinder.Slice.Sobolev
 public import TauCeti.Analysis.Sobolev.JetOperator
 import TauCeti.Topology.Instances.AddCircle.Coe
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cylinder operators as trajectory operators on paths of loops
 
-Let `F` be a finite-dimensional complex inner product space and `S : ℝ → C(S¹, F →L[ℝ] F)` a
-path of loops of real-linear maps. The linear Cauchy–Riemann operator
+Let $`F` be a finite-dimensional complex inner product space and
+$`S : \mathbb{R} \to C(S^1, F \to_{\mathbb{R}} F)` a path of loops of real-linear maps. The linear
+Cauchy–Riemann operator
 
-`D ξ = ∂s ξ + i (∂t ξ - S(s, t) ξ)`
+$`D \xi = \partial s \xi + i (\partial t \xi - S(s, t) \xi)`
 
 on the cylinder has two realizations. On sections, it is the first-order operator
-`TauCeti.jetOperator` of its coefficient field on jets, from the Sobolev space
-`W^{1,2}(ℝ × S¹, F)` (`TauCeti.CylinderSobolev.H1`) to `L²(ℝ × S¹, F)`; this is how the linearized
-Floer operator along a cylinder reads in a unitary trivialization. On paths of loops, it is the
-trajectory operator `u ↦ (ι ∘ u)' + A(s) u` of the asymptotic operators
-`A(s) = i (d/dt - S(s))` (`TauCeti.CircleSobolev.loopOperator`), from
-`L²(ℝ, H¹(S¹, F)) ∩ W^{1,2}(ℝ, H⁰(S¹, F))` to `L²(ℝ, H⁰(S¹, F))`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, with `ι` the inclusion of `H¹(S¹, F)` in
-`H⁰(S¹, F)`); this is the form in which its index is a spectral flow.
+{name}`TauCeti.jetOperator` of its coefficient field on jets, from the Sobolev space
+$`W^{1,2}(\mathbb{R} \times S^1, F)` ({name}`TauCeti.CylinderSobolev.H1`) to
+$`L^2(\mathbb{R} \times S^1, F)`; this is how the linearized Floer operator along a cylinder reads
+in a unitary trivialization. On paths of loops, it is the trajectory operator
+$`u \mapsto (\iota \circ u)' + A(s) u` of the asymptotic operators $`A(s) = i (d/dt - S(s))`
+({name}`TauCeti.CircleSobolev.loopOperator`), from
+$`L^2(\mathbb{R}, H^1(S^1, F)) \cap W^{1,2}(\mathbb{R}, H^0(S^1, F))` to
+$`L^2(\mathbb{R}, H^0(S^1, F))` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`, with
+$`\iota` the inclusion of $`H^1(S^1, F)` in $`H^0(S^1, F)`); this is the form in which its index is
+a spectral flow.
 
-This file proves that slicing a section into the path of its slices intertwines the two
-realizations (`TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`). The
-slices of the `s`- and `t`-derivatives are the derivatives of the path of slices
-(`TauCeti.CylinderSobolev.ae_weakFDeriv_sliceH1L_apply_one`,
-`TauCeti.CylinderSobolev.ae_derivative_prev_sliceH1L`), and the slices of `S(s, t) ξ` are the
-loops `S(s)` applied to the slices of `ξ` (`TauCeti.CylinderSobolev.ae_sliceLpₗᵢ_eq_mulLoopL2`).
-The intertwining only needs the coefficient field of `D` to be essentially bounded, which holds
-for a continuous bounded path `S` (`TauCeti.CylinderSobolev.memLp_of_ae_apply_eq`).
+This file proves that slicing a section into the path of its slices intertwines the two realizations
+({forward}`TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`). The slices of
+the $`s`- and $`t`-derivatives are the derivatives of the path of slices
+({name}`TauCeti.CylinderSobolev.ae_weakFDeriv_sliceH1L_apply_one`,
+{name}`TauCeti.CylinderSobolev.ae_derivative_prev_sliceH1L`), and the slices of $`S(s, t) \xi` are
+the loops $`S(s)` applied to the slices of $`\xi`
+({name}`TauCeti.CylinderSobolev.ae_sliceLpₗᵢ_eq_mulLoopL2`). The intertwining only needs the
+coefficient field of $`D` to be essentially bounded, which holds for a continuous bounded path $`S`
+({forward}`TauCeti.CylinderSobolev.memLp_of_ae_apply_eq`).
 
 ## Main results
 
-* `TauCeti.CylinderSobolev.memLp_of_ae_apply_eq`: the coefficient field of `D` is essentially
-  bounded for a continuous bounded path `S`.
-* `TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`: the trajectory operator
-  of the path of slices of `x` is the path of slices of `D x`.
+* {forward}`TauCeti.CylinderSobolev.memLp_of_ae_apply_eq`: the coefficient field of $`D` is
+  essentially bounded for a continuous bounded path $`S`.
+* {forward}`TauCeti.CylinderSobolev.familyDomainTrajectoryOperator_sliceH1L_ae_eq`: the trajectory
+  operator of the path of slices of $`x` is the path of slices of $`D x`.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), 143–229, Lecture 2, on the operator `∂s + J ∂t + S` on the cylinder as the
-  operator `d/ds + A(s)` on paths of loops.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), 143–229, Lecture 2, on the operator $`\partial s + J \partial t + S` on the
+  cylinder as the operator $`d/ds + A(s)` on paths of loops.
 -/
 
 public section
@@ -69,8 +76,8 @@ local notation "μ₀" => (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))
 
 variable {S : ℝ → C(AddCircle (1 : ℝ), F →L[ℝ] F)} {M : ℝ × ℝ → F × F × F →L[ℝ] F}
 
-/-- The coefficient field of `∂s + i (∂t - S(s, t))` on jets is essentially bounded on the
-cylinder for a continuous bounded path `S`. -/
+/-- The coefficient field of $`\partial s + i (\partial t - S(s, t))` on jets is essentially bounded
+on the cylinder for a continuous bounded path {lean}`S`. -/
 theorem memLp_of_ae_apply_eq (hS : Continuous S) (hSb : ∃ K, ∀ s t, ‖S s t‖ ≤ K)
     (hM : ∀ᵐ z ∂stripMeasure, ∀ v, M z v = v.2.1 + Complex.I • (v.2.2 - S z.1 z.2 v.1)) :
     MemLp M ∞ stripMeasure := by
@@ -91,12 +98,13 @@ theorem memLp_of_ae_apply_eq (hS : Continuous S) (hSb : ∃ K, ∀ s t, ‖S s t
   simp only [neg_apply, ContinuousLinearMap.comp_apply, smul_apply, ContinuousLinearMap.id_apply,
     sub_eq_add_neg, smul_add, smul_neg, add_assoc]
 
-/-- The zeroth-order term `c` of `a + i (b - c)`, recovered from its first-order part `a + i b`. -/
+/-- The zeroth-order term {lean}`c` of $`a + i(b - c)`, recovered from its first-order part
+$`a + i b`. -/
 private theorem neg_I_smul_add_I_smul_sub (a b c : F) :
     (-Complex.I) • (a + Complex.I • b - (a + Complex.I • (b - c))) = c := by
   simp [smul_sub, smul_smul]
 
-/-- `d = a - i ((-i) (a - d))`: the operator is its first-order part `a` minus `i` times its
+/-- $`d = a - i ((-i) (a - d))`: the operator is its first-order part {lean}`a` minus $`i` times its
 zeroth-order term. -/
 private theorem sub_I_smul_neg_I_smul_sub (a d : F) :
     a - Complex.I • ((-Complex.I) • (a - d)) = d := by
@@ -108,12 +116,14 @@ variable [FiniteDimensional ℂ F]
 local instance instCompleteSpaceSliceTrajectoryOperator : CompleteSpace F :=
   FiniteDimensional.completeSpace ℂ F
 
-/-- **Slicing intertwines the cylinder operator with the trajectory operator.** Let `S` be a path of
-loops of real-linear maps of `F`, let `M` be the coefficient field on jets of
-`D = ∂s + i (∂t - S(s, t))`, essentially bounded on the cylinder (as it is for a continuous bounded
-path `S`, `TauCeti.CylinderSobolev.memLp_of_ae_apply_eq`), and let `AL` be the `L∞` class of the
-asymptotic operators `A(s) = i (d/dt - S(s))`. For `x ∈ W^{1,2}(ℝ × S¹, F)`, the trajectory
-operator `u ↦ (ι ∘ u)' + A(s) u` of the path of slices of `x` is the path of slices of `D x`. -/
+/-- *Slicing intertwines the cylinder operator with the trajectory operator.* Let {lean}`S` be a
+path of loops of real-linear maps of {lean}`F`, let {lean}`M` be the coefficient field on jets of
+$`D = \partial s + i (\partial t - S(s, t))`, essentially bounded on the cylinder (as it is for a
+continuous bounded path {lean}`S`, {name}`TauCeti.CylinderSobolev.memLp_of_ae_apply_eq`), and let
+{lean}`AL` be the $`L^\infty` class of the asymptotic operators $`A(s) = i (d/dt - S(s))`. For
+$`x \in W^{1,2}(\mathbb{R} \times S^1, F)`, the trajectory operator
+$`u \mapsto (\iota \circ u)' + A(s) u` of the path of slices of {lean}`x` is the path of slices of
+$`D x`. -/
 theorem familyDomainTrajectoryOperator_sliceH1L_ae_eq (hMb : MemLp M ∞ stripMeasure)
     (hM : ∀ᵐ z ∂stripMeasure, ∀ v, M z v = v.2.1 + Complex.I • (v.2.2 - S z.1 z.2 v.1))
     {AL : Lp (CircleSobolev 1 F →L[ℝ] CircleSobolev 0 F) ∞ μ₀}

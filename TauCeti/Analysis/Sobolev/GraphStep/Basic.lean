@@ -13,66 +13,71 @@ import TauCeti.Analysis.Normed.Lp.ProdLp
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed-graph step for weak Sobolev spaces
 
 This file packages the successor step shared by the iterated weak Sobolev spaces. Given a real
-module `X` with a topology and a continuous linear map from `X` to an `Lᵖ` space of `F`-valued
-fields, `TauCeti.WeakDerivStep` adjoins an `Lᵖ` weak Fréchet derivative of that field. The
-admissibility condition is a closed subspace. If `X` carries a complete uniform structure,
-the resulting graph space is complete. The construction works on any real normed domain with
-measurable opens and a measure finite on compact sets. Its intrinsic weak-derivative
-characterization additionally needs local finiteness of the measure restricted to the open set,
-while finite dimensionality is needed only for extensionality via uniqueness of weak
-derivatives. The constructor takes an existing weak derivative and needs no local-finiteness
-assumption.
+module $`X` with a topology and a continuous linear map from $`X` to an $`L^p` space of $`F`-valued
+fields, {forward}`TauCeti.WeakDerivStep` adjoins an $`L^p` weak Fréchet derivative of that field.
+The admissibility condition is a closed subspace. If $`X` carries a complete uniform structure, the
+resulting graph space is complete. The construction works on any real normed domain with measurable
+opens and a measure finite on compact sets. Its intrinsic weak-derivative characterization
+additionally needs local finiteness of the measure restricted to the open set, while finite
+dimensionality is needed only for extensionality via uniqueness of weak derivatives. The constructor
+takes an existing weak derivative and needs no local-finiteness assumption.
 
-The construction is independent of the order of differentiation. It is iterated by `Wkp`,
-which starts from the weak gradient and adjoins one weak derivative per order; the projections,
-constructors, norm bounds, and completeness there specialize the results proved here.
+The construction is independent of the order of differentiation. It is iterated by the $`W^{k,p}`
+construction, which starts from the weak gradient and adjoins one weak derivative per order; the
+projections, constructors, norm bounds, and completeness there specialize the results proved here.
 
-When `X` is seminormed, the graph carries the Euclidean (`WithLp 2`) product norm
+When $`X` is seminormed, the graph carries the Euclidean ({lean}`WithLp 2`) product norm
 
-`(∥x∥_X² + ∥Du∥_p²)¹⁄²`,
+$`(\|x\|_X^2 + \|Du\|_p^2)^{1/2}`,
 
-whose exponent is two whatever `p` is.  That is what makes the squared-norm identity
-`TauCeti.WeakDerivStep.norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq` available for every `p`.
+whose exponent is two whatever $`p` is. That is what makes the squared-norm identity
+{forward}`TauCeti.WeakDerivStep.norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq` available for every
+$`p`.
 
 ## Main declarations
 
-* `TauCeti.weakDerivStepSubmodule`: the closed graph of one weak-derivative step.
-* `TauCeti.mem_weakDerivStepSubmodule_iff_hasWeakFDerivOn`: its intrinsic characterization.
-* `TauCeti.WeakDerivStep`: the resulting graph space, with projections
-  `TauCeti.WeakDerivStep.prev` and `TauCeti.WeakDerivStep.weakFDeriv`, constructor
-  `TauCeti.WeakDerivStep.mk`, and extensionality `TauCeti.WeakDerivStep.ext`.
-* `TauCeti.WeakDerivStep.ofMemLp`: over the identity of `Lᵖ`, the element given by a field in `Lᵖ`
-  with a weak derivative in `Lᵖ`.
-* `TauCeti.WeakDerivStep.norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq`,
-  `TauCeti.WeakDerivStep.norm_prev_add_norm_weakFDeriv_le`: the graph norm in terms of its
-  components, and the bound `‖x‖ + ‖Du‖_p ≤ √2 ‖(x, Du)‖`.
-* `TauCeti.WeakDerivStep.exists_prev_ae_eq_and_weakFDeriv_ae_eq_of_differentiableOn`,
-  `TauCeti.WeakDerivStep.tendsto_of_tendsto_eLpNorm`: over the identity of `Lᵖ`, a field
-  differentiable on the open set, with value and derivative in `Lᵖ`, gives a graph element whose
+* {forward}`TauCeti.weakDerivStepSubmodule`: the closed graph of one weak-derivative step.
+* {forward}`TauCeti.mem_weakDerivStepSubmodule_iff_hasWeakFDerivOn`: its intrinsic characterization.
+* {forward}`TauCeti.WeakDerivStep`: the resulting graph space, with projections
+  {forward}`TauCeti.WeakDerivStep.prev` and {forward}`TauCeti.WeakDerivStep.weakFDeriv`, constructor
+  {forward}`TauCeti.WeakDerivStep.mk`, and extensionality {forward}`TauCeti.WeakDerivStep.ext`.
+* {forward}`TauCeti.WeakDerivStep.ofMemLp`: over the identity of $`L^p`, the element given by a
+  field in $`L^p` with a weak derivative in $`L^p`.
+* {forward}`TauCeti.WeakDerivStep.norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq`,
+  {forward}`TauCeti.WeakDerivStep.norm_prev_add_norm_weakFDeriv_le`: the graph norm in terms of its
+  components, and the bound $`\|x\| + \|Du\|_p \le \sqrt{2} \|(x, Du)\|`.
+* {forward}`TauCeti.WeakDerivStep.exists_prev_ae_eq_and_weakFDeriv_ae_eq_of_differentiableOn`,
+  {forward}`TauCeti.WeakDerivStep.tendsto_of_tendsto_eLpNorm`: over the identity of $`L^p`, a field
+  differentiable on the open set, with value and derivative in $`L^p`, gives a graph element whose
   weak derivative is its classical derivative, and graph elements converge when representatives
-  of their fields and weak derivatives converge in `Lᵖ`.
-* `TauCeti.WeakDerivStep.toLpOfInterpolationL`: over the identity of `Lᵖ(E, F)`, the embedding into
-  `L^q(E, F)` given by an interpolation inequality `‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖Du‖_p ^ θ`.
-* `TauCeti.WeakDerivStep.restrictBaseL`: restriction of the selected field to an open subdomain,
-  with its exact and almost-everywhere characteristic equations.
-* `TauCeti.WeakDerivStep.toIdL`: pushforward along `base` to the weak-derivative graph over the
-  identity on `Lp F p (mu.restrict Omega)`.
-* `TauCeti.WeakDerivStep.mkLine`: on the line, constructing an element of `WeakDerivStep` from a
-  weak line derivative in direction `1`.
-* `TauCeti.WeakDerivStep.norm_prev_sq_eq_integral`,
-  `TauCeti.WeakDerivStep.norm_weakFDeriv_sq_eq_integral`: on the line, the squared norms of a
-  `W^{1,2}` path and of its weak derivative are the integrals of `‖φ‖²` and `‖φ'‖²` for a `C¹`
-  representative `φ`.
+  of their fields and weak derivatives converge in $`L^p`.
+* {forward}`TauCeti.WeakDerivStep.toLpOfInterpolationL`: over the identity of $`L^p(E, F)`, the
+  embedding into $`L^q(E, F)` given by an interpolation inequality
+  $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|Du\|_p^{\theta}`.
+* {forward}`TauCeti.WeakDerivStep.restrictBaseL`: restriction of the selected field to an open
+  subdomain, with its exact and almost-everywhere characteristic equations.
+* {forward}`TauCeti.WeakDerivStep.toIdL`: pushforward along the base map to the weak-derivative
+  graph over the identity on $`L^p(F, \mu|_{\Omega})`.
+* {forward}`TauCeti.WeakDerivStep.mkLine`: on the line, constructing an element of
+  {forward (full := TauCeti.WeakDerivStep)}`WeakDerivStep` from a weak line derivative in direction
+  $`1`.
+* {forward}`TauCeti.WeakDerivStep.norm_prev_sq_eq_integral`,
+  {forward}`TauCeti.WeakDerivStep.norm_weakFDeriv_sq_eq_integral`: on the line, the squared norms of
+  a $`W^{1,2}` path and of its weak derivative are the integrals of $`\|\varphi\|^2` and
+  $`\|\varphi'\|^2` for a $`C^1` representative $`\varphi`.
 
 ## References
 
 The iterated weak-derivative definition and the closed-graph completeness argument follow
-L. C. Evans, *Partial Differential Equations*, Chapter 5, §5.2.
+L. C. Evans, _Partial Differential Equations_, Chapter 5, §5.2.
 -/
 
 public section
@@ -90,9 +95,9 @@ variable {E F X : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace
   {mu : Measure E} [IsFiniteMeasureOnCompacts mu] {Omega : Opens E} {p : ENNReal}
   [Fact (1 <= p)]
 
-/-- The ambient graph space obtained by adjoining an `Lᵖ` candidate weak derivative to `X`,
-with the product topology and, when `X` is seminormed, the Euclidean (`WithLp 2`) product norm.
-Its components are projected out by `WithLp.fst` and `WithLp.snd`. -/
+/-- The ambient graph space obtained by adjoining an $`L^p` candidate weak derivative to {lean}`X`,
+with the product topology and, when {lean}`X` is seminormed, the Euclidean ({lean}`WithLp 2`)
+product norm. Its components are projected out by {name}`WithLp.fst` and {name}`WithLp.snd`. -/
 abbrev WeakDerivStepJetLp (mu : Measure E) (Omega : Opens E) (p : ENNReal) (X F : Type*)
     [NormedAddCommGroup F] [NormedSpace ℝ F] :=
   WithLp 2 (X × Lp (E →L[ℝ] F) p (mu.restrict Omega))
@@ -134,7 +139,7 @@ private def weakDerivStepSmulPairing (p : ENNReal) [Fact (1 <= p)]
     (mu.restrict Omega) (ENNReal.conjExponent p) p
 
 /-- The continuous functional expressing that the adjoined field is the weak derivative of the
-field selected by `base`, tested against `phi` in the direction `v`. -/
+field selected by {lean}`base`, tested against {lean}`phi` in the direction {lean}`v`. -/
 private def weakDerivStepTestFunctional
     (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (phi : 𝓓(Omega, ℝ)) (v : E) : WeakDerivStepJetLp mu Omega p X F →L[ℝ] F := by
@@ -184,7 +189,8 @@ private theorem weakDerivStepTestFunctional_apply
   rw [hfirst, hsecond, setIntegral_lineDeriv_smul_eq_integral_lineDeriv_smul,
     setIntegral_smul_eq_integral_smul]
 
-/-- The closed subspace in which the adjoined field is the weak derivative of `base x`. -/
+/-- The closed subspace in which the adjoined field is the weak derivative of
+$`\operatorname{base}(x)`. -/
 def weakDerivStepSubmodule (mu : Measure E) [IsFiniteMeasureOnCompacts mu] (Omega : Opens E)
     (p : ENNReal) [Fact (1 <= p)] (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :
     ClosedSubmodule ℝ (WeakDerivStepJetLp mu Omega p X F) :=
@@ -203,7 +209,7 @@ theorem mem_weakDerivStepSubmodule_iff
     ClosedSubmodule.mem_bot, weakDerivStepTestFunctional_apply]
 
 /-- A jet is in the closed graph exactly when its last field is the weak derivative of the
-field selected by `base`. -/
+field selected by {lean}`base`. -/
 theorem mem_weakDerivStepSubmodule_iff_hasWeakFDerivOn
     [IsLocallyFiniteMeasure (mu.restrict Omega)]
     (base : X →L[ℝ] Lp F p (mu.restrict Omega))
@@ -227,8 +233,8 @@ theorem mem_weakDerivStepSubmodule_iff_hasWeakFDerivOn
     exact add_eq_zero_iff_eq_neg.mpr
       ((h v).integral_lineDeriv_smul_eq_neg_integral_smul phi)
 
-/-- One weak-derivative graph step over the field selected by `base`. For `X` with a complete
-uniform structure, this graph space is complete. -/
+/-- One weak-derivative graph step over the field selected by {lean}`base`. For {lean}`X` with a
+complete uniform structure, this graph space is complete. -/
 abbrev WeakDerivStep (mu : Measure E) [IsFiniteMeasureOnCompacts mu] (Omega : Opens E) (p : ENNReal)
     [Fact (1 <= p)] (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :=
   (weakDerivStepSubmodule mu Omega p base).toSubmodule
@@ -249,31 +255,31 @@ theorem prevL_apply (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) : prevL base u = prev base u := by
   rw [prev]
 
-/-- The projection `prev` is additive. -/
+/-- The projection {name}`prev` is additive. -/
 @[simp]
 theorem prev_add (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u w : WeakDerivStep mu Omega p base) : prev base (u + w) = prev base u + prev base w := by
   simp only [← prevL_apply, map_add]
 
-/-- The projection `prev` commutes with negation. -/
+/-- The projection {name}`prev` commutes with negation. -/
 @[simp]
 theorem prev_neg (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) : prev base (-u) = -prev base u := by
   simp only [← prevL_apply, map_neg]
 
-/-- The projection `prev` commutes with subtraction. -/
+/-- The projection {name}`prev` commutes with subtraction. -/
 @[simp]
 theorem prev_sub (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u w : WeakDerivStep mu Omega p base) : prev base (u - w) = prev base u - prev base w := by
   simp only [← prevL_apply, map_sub]
 
-/-- The projection `prev` commutes with scalar multiplication. -/
+/-- The projection {name}`prev` commutes with scalar multiplication. -/
 @[simp]
 theorem prev_smul (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (c : ℝ)
     (u : WeakDerivStep mu Omega p base) : prev base (c • u) = c • prev base u := by
   simp only [← prevL_apply, map_smul]
 
-/-- The projection `prev` vanishes at zero. -/
+/-- The projection {name}`prev` vanishes at zero. -/
 @[simp]
 theorem prev_zero (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :
     prev base (0 : WeakDerivStep mu Omega p base) = 0 := by
@@ -283,7 +289,7 @@ theorem prev_coe (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) : prev base u = WithLp.fst u.val := by
   simp [prev, prevL]
 
-/-- Restrict the field selected by `base` to an open subset of its domain. -/
+/-- Restrict the field selected by {lean}`base` to an open subset of its domain. -/
 def restrictBaseL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) {V : Opens E} (hV : V ≤ Omega) :
     WeakDerivStep mu Omega p base →L[ℝ] Lp F p (mu.restrict V) :=
   (Lp.LpToLpOfMeasureLeSMul (c := 1) (by simp)
@@ -291,7 +297,7 @@ def restrictBaseL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) {V : Opens E} 
       Measure.restrict_mono_set mu (SetLike.coe_subset_coe.mpr hV))).comp
         (base.comp (prevL base))
 
-/-- Restriction is the canonical map between the two restricted-measure `Lᵖ` spaces. -/
+/-- Restriction is the canonical map between the two restricted-measure $`L^p` spaces. -/
 @[simp]
 theorem restrictBaseL_apply (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     {V : Opens E} (hV : V ≤ Omega) (u : WeakDerivStep mu Omega p base) :
@@ -313,7 +319,7 @@ def weakFDerivL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :
     WeakDerivStep mu Omega p base →L[ℝ] Lp (E →L[ℝ] F) p (mu.restrict Omega) :=
   (WithLp.sndL 2 ℝ _ _).comp (weakDerivStepSubmodule mu Omega p base).toSubmodule.subtypeL
 
-/-- The adjoined `Lᵖ` weak Fréchet derivative. -/
+/-- The adjoined $`L^p` weak Fréchet derivative. -/
 def weakFDeriv (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) : Lp (E →L[ℝ] F) p (mu.restrict Omega) :=
   weakFDerivL base u
@@ -351,7 +357,7 @@ theorem weakFDeriv_mk
   rw [weakFDeriv_coe]
   simp [mk]
 
-/-- The adjoined field is the weak derivative of the field selected by `base`. -/
+/-- The adjoined field is the weak derivative of the field selected by {lean}`base`. -/
 theorem hasWeakFDerivOn_base_prev [IsLocallyFiniteMeasure (mu.restrict Omega)]
     (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) :
@@ -403,8 +409,8 @@ theorem tendsto_iff_prev_weakFDeriv {base : X →L[ℝ] Lp F p (mu.restrict Omeg
     WithLp.prodContinuousLinearEquiv_apply]
   exact Prod.tendsto_iff _ _
 
-/-- Push a weak-derivative graph element forward along its `base` map to the weak-derivative graph
-over the identity on `Lp F p (mu.restrict Omega)`. -/
+/-- Push a weak-derivative graph element forward along its {lean}`base` map to the weak-derivative
+graph over the identity on $`L^p(F, \mu|_{\Omega})`. -/
 def toIdL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :
     WeakDerivStep mu Omega p base →L[ℝ]
       WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))) :=
@@ -414,14 +420,14 @@ def toIdL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :
     _ fun u ↦ (mem_weakDerivStepSubmodule_iff _ _).mpr <| by
       simpa using (mem_weakDerivStepSubmodule_iff base u.val).mp u.property
 
-/-- Pushing forward to the identity-based graph sends `prev` to `base (prev base u)`. -/
+/-- Pushing forward to the identity-based graph sends {name}`prev` to {lean}`base (prev base u)`. -/
 @[simp]
 theorem prev_toIdL (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) :
     prev _ (toIdL base u) = base (prev base u) := by
   simp [prev_coe, toIdL]
 
-/-- Pushing forward to the identity-based graph preserves `weakFDeriv`. -/
+/-- Pushing forward to the identity-based graph preserves {name}`weakFDeriv`. -/
 @[simp]
 theorem weakFDeriv_toIdL (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p base) :
@@ -464,7 +470,7 @@ theorem norm_le_norm_prev_add_norm_weakFDeriv
   rw [← Submodule.norm_coe, prev_coe, weakFDeriv_coe]
   exact WithLp.prod_norm_le_norm_fst_add_norm_snd u.val
 
-/-- The sum of the component norms is at most `√2` times the graph norm. -/
+/-- The sum of the component norms is at most $`\sqrt{2}` times the graph norm. -/
 theorem norm_prev_add_norm_weakFDeriv_le
     (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (u : WeakDerivStep mu Omega p base) :
     ‖prev base u‖ + ‖weakFDeriv base u‖ ≤ √2 * ‖u‖ := by
@@ -486,7 +492,7 @@ instance [CompleteSpace X] (base : X →L[ℝ] Lp F p (mu.restrict Omega)) :
 
 end UniformModule
 
-/-! ### The graph over `Lᵖ` itself -/
+/-! ### The graph over $`L^p` itself -/
 
 section IdentityBase
 
@@ -494,8 +500,8 @@ section OfMemLp
 
 variable {g : E → F} {D : E → E →L[ℝ] F}
 
-/-- The element of the weak-derivative graph over `Lᵖ(Omega, F)` given by a field in `Lᵖ` with a
-weak derivative in `Lᵖ`. -/
+/-- The element of the weak-derivative graph over $`L^p(\Omega, F)` given by a field in $`L^p` with
+a weak derivative in $`L^p`. -/
 def ofMemLp (hg : MemLp g p (mu.restrict Omega)) (hD : MemLp D p (mu.restrict Omega))
     (h : HasWeakFDerivOn mu Omega g D) :
     WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))) :=
@@ -517,8 +523,8 @@ theorem weakFDeriv_ofMemLp (hg : MemLp g p (mu.restrict Omega))
 
 end OfMemLp
 
-/-- Elements of the weak-derivative graph over `Lᵖ(Omega, F)` converge when representatives of
-their fields and of their weak derivatives converge in `Lᵖ`. -/
+/-- Elements of the weak-derivative graph over $`L^p(\Omega, F)` converge when representatives of
+their fields and of their weak derivatives converge in $`L^p`. -/
 theorem tendsto_of_tendsto_eLpNorm {I : Type*} {l : Filter I}
     {w : I → WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega)))}
     {u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega)))}
@@ -541,8 +547,8 @@ variable {q : ℝ≥0∞} {θ : ℝ} {C : ℝ≥0} [Fact (1 ≤ q)]
     eLpNorm (⇑(prev _ u)) q mu ≤ C * ‖prev _ u‖ₑ ^ (1 - θ) * ‖weakFDeriv _ u‖ₑ ^ θ}
 
 include h in
-/-- An interpolation inequality `‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖Du‖_p ^ θ` with `0 ≤ θ ≤ 1` puts the
-fields of the graph over `Lᵖ(E, F)` in `L^q`. -/
+/-- An interpolation inequality $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|Du\|_p^{\theta}` with
+$`0 \le \theta \le 1` puts the fields of the graph over $`L^p(E, F)` in $`L^q`. -/
 private theorem memLp_prev_of_interpolation (hθ : θ ∈ Icc (0 : ℝ) 1)
     (u : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E))))) :
     MemLp (⇑(prev _ u)) q mu :=
@@ -552,8 +558,8 @@ private theorem memLp_prev_of_interpolation (hθ : θ ∈ Icc (0 : ℝ) 1)
     (ENNReal.rpow_lt_top_of_nonneg hθ.1 eNorm_ne_top)))
 
 include h in
-/-- The interpolation inequality `‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖Du‖_p ^ θ` for the class in `L^q` of
-a field of the graph over `Lᵖ(E, F)`. -/
+/-- The interpolation inequality $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|Du\|_p^{\theta}` for the
+class in $`L^q` of a field of the graph over $`L^p(E, F)`. -/
 private theorem norm_toLp_prev_le_of_interpolation (hθ : θ ∈ Icc (0 : ℝ) 1)
     (u : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E))))) :
     ‖(memLp_prev_of_interpolation (h := h) hθ u).toLp _‖ ≤
@@ -565,10 +571,10 @@ private theorem norm_toLp_prev_le_of_interpolation (hθ : θ ∈ Icc (0 : ℝ) 1
   simpa only [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ENNReal.coe_toReal,
     toReal_eNorm] using h'
 
-/-- **The embedding of the graph over `Lᵖ(E, F)` into `L^q(E, F)`** given by an interpolation
-inequality `‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖Du‖_p ^ θ` with `0 ≤ θ ≤ 1`. It does not change the field
-(`TauCeti.WeakDerivStep.coeFn_toLpOfInterpolationL`) and satisfies the inequality
-(`TauCeti.WeakDerivStep.norm_toLpOfInterpolationL_apply_le`). -/
+/-- *The embedding of the graph over $`L^p(E, F)` into $`L^q(E, F)`* given by an interpolation
+inequality $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|Du\|_p^{\theta}` with $`0 \le \theta \le 1`. It
+does not change the field ({forward}`TauCeti.WeakDerivStep.coeFn_toLpOfInterpolationL`) and
+satisfies the inequality ({forward}`TauCeti.WeakDerivStep.norm_toLpOfInterpolationL_apply_le`). -/
 def toLpOfInterpolationL (hθ : θ ∈ Icc (0 : ℝ) 1) (C : ℝ≥0)
     (h : ∀ u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E)))),
@@ -613,16 +619,16 @@ theorem coeFn_toLpOfInterpolationL (hθ : θ ∈ Icc (0 : ℝ) 1)
   rw [toLpOfInterpolationL_apply]
   exact MemLp.coeFn_toLp _
 
-/-- The interpolation inequality `‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖Du‖_p ^ θ` for the embedding it
-gives, in `ℝ≥0∞`. -/
+/-- The interpolation inequality $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|Du\|_p^{\theta}` for the
+embedding it gives, in $`\mathbb{R}\ge0\infty`. -/
 theorem eNorm_toLpOfInterpolationL_apply_le (hθ : θ ∈ Icc (0 : ℝ) 1)
     (u : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E))))) :
     ‖toLpOfInterpolationL hθ C h u‖ₑ ≤ C * ‖prev _ u‖ₑ ^ (1 - θ) * ‖weakFDeriv _ u‖ₑ ^ θ := by
   rw [toLpOfInterpolationL_apply, Lp.eNorm_toLp]
   exact h u
 
-/-- The interpolation inequality `‖u‖_q ≤ C ‖u‖_p ^ (1 - θ) ‖Du‖_p ^ θ` for the embedding it
-gives. -/
+/-- The interpolation inequality $`\|u\|_q \le C \|u\|_p^{1 - \theta} \|Du\|_p^{\theta}` for the
+embedding it gives. -/
 theorem norm_toLpOfInterpolationL_apply_le (hθ : θ ∈ Icc (0 : ℝ) 1)
     (u : WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict (⊤ : Opens E))))) :
     ‖toLpOfInterpolationL hθ C h u‖ ≤ C * ‖prev _ u‖ ^ (1 - θ) * ‖weakFDeriv _ u‖ ^ θ := by
@@ -637,9 +643,9 @@ section HaarIdentityBase
 
 variable [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
 
-/-- A field `g` differentiable on `Omega`, such that `g` and its derivative lie in `Lᵖ` on
-`Omega`, is the field of an element of the weak-derivative graph over `Lᵖ(Omega, F)` whose weak
-derivative is the classical derivative of `g`. -/
+/-- A field {lean}`g` differentiable on {lean}`Omega`, such that {lean}`g` and its derivative lie in
+$`L^p` on {lean}`Omega`, is the field of an element of the weak-derivative graph over
+$`L^p(\Omega, F)` whose weak derivative is the classical derivative of {lean}`g`. -/
 theorem exists_prev_ae_eq_and_weakFDeriv_ae_eq_of_differentiableOn {g : E → F}
     (hg : ∀ x ∈ (Omega : Set E), DifferentiableAt ℝ g x) (hgp : MemLp g p (mu.restrict Omega))
     (hdg : MemLp (fderiv ℝ g) p (mu.restrict Omega)) :
@@ -661,7 +667,7 @@ section Line
 variable {u : WeakDerivStep volume ⊤ 2
     (ContinuousLinearMap.id ℝ (Lp F 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))} {φ : ℝ → F}
 
-/-- The squared `L²` norm of a path is the integral of the squared norm of a representative. -/
+/-- The squared $`L^2` norm of a path is the integral of the squared norm of a representative. -/
 theorem norm_prev_sq_eq_integral
     (hu : ⇑(prev _ u) =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] φ) :
     ‖prev _ u‖ ^ 2 = ∫ s, ‖φ s‖ ^ 2 := by
@@ -669,7 +675,7 @@ theorem norm_prev_sq_eq_integral
     integral_congr_ae (g := fun s ↦ ‖φ s‖ ^ 2) (hu.mono fun s hs ↦ by rw [hs])]
   simp
 
-/-- The squared `L²` norm of the weak derivative is that of the classical derivative of a `C¹`
+/-- The squared $`L^2` norm of the weak derivative is that of the classical derivative of a $`C^1`
 representative. -/
 theorem norm_weakFDeriv_sq_eq_integral (hφ : ContDiff ℝ 1 φ)
     (hu : ⇑(prev _ u) =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] φ) :
@@ -694,22 +700,22 @@ variable {F X : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace
   {mu : Measure ℝ} [IsFiniteMeasureOnCompacts mu] {Omega : Opens ℝ}
   {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- Construct a 1D weak-derivative graph element from `x : X`, a scalar-parameter weak derivative
-`g : Lp F p (mu.restrict Omega)`, and `HasWeakLineDerivOn mu Omega (base x) g 1`. -/
+/-- Construct a 1D weak-derivative graph element from $`x : X`, a scalar-parameter weak derivative
+$`g \in L^p(F, \mu|_{\Omega})`, and {lean}`HasWeakLineDerivOn mu Omega (base x) g 1`. -/
 def mkLine (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (x : X) (g : Lp F p (mu.restrict Omega))
     (h : HasWeakLineDerivOn mu Omega (base x) g 1) :
     WeakDerivStep mu Omega p base :=
   mk base x _ h.hasWeakFDerivOn_toSpanSingletonLIE_compLp
 
-/-- The selected element of `mkLine base x g h` is `x`. -/
+/-- The selected element of {lean}`mkLine base x g h` is {lean}`x`. -/
 @[simp]
 theorem prev_mkLine (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (x : X)
     (g : Lp F p (mu.restrict Omega)) (h : HasWeakLineDerivOn mu Omega (base x) g 1) :
     prev base (mkLine base x g h) = x :=
   prev_mk _ _ _ _
 
-/-- The weak Fréchet derivative of `mkLine base x g h` pushes `g` forward along
-`ContinuousLinearMap.toSpanSingletonLIE ℝ F`. -/
+/-- The weak Fréchet derivative of {lean}`mkLine base x g h` pushes {lean}`g` forward along
+{lean}`ContinuousLinearMap.toSpanSingletonLIE ℝ F`. -/
 @[simp]
 theorem weakFDeriv_mkLine (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (x : X)
     (g : Lp F p (mu.restrict Omega)) (h : HasWeakLineDerivOn mu Omega (base x) g 1) :
@@ -718,7 +724,8 @@ theorem weakFDeriv_mkLine (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (x : X
         g :=
   weakFDeriv_mk _ _ _ _
 
-/-- Evaluating `weakFDeriv` of `mkLine base x g h` at `1` recovers `g` almost everywhere. -/
+/-- Evaluating {name}`weakFDeriv` of {lean}`mkLine base x g h` at $`1` recovers {lean}`g` almost
+everywhere. -/
 theorem weakFDeriv_mkLine_apply_one_ae (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (x : X)
     (g : Lp F p (mu.restrict Omega)) (h : HasWeakLineDerivOn mu Omega (base x) g 1) :
     (fun s ↦ weakFDeriv base (mkLine base x g h) s 1) =ᵐ[mu.restrict Omega] g := by

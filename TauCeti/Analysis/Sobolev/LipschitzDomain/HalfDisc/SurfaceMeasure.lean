@@ -8,27 +8,31 @@ module
 public import Mathlib.Geometry.Euclidean.Volume.Measure
 public import TauCeti.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surface measure on the flat segment of the half-disc
 
-The flat segment `TauCeti.halfDiscFlatSegment r = {x | ‖x‖ ≤ r ∧ x.fst = 0}` of the frontier of
-the half-disc is the image of the real interval `[-r, r]` under the isometry `t ↦ (0, t)`. This
-file identifies surface measure on it, normalized one-dimensional Euclidean Hausdorff measure,
-with the image of Lebesgue measure on `[-r, r]`, and draws the consequences used by the trace
-condition on the flat segment.
+The flat segment {forward_lean}`TauCeti.halfDiscFlatSegment r = {x | ‖x‖ ≤ r ∧ x.fst = 0}` of the
+frontier of the half-disc is the image of the real interval $`[-r, r]` under the isometry
+$`t \mapsto (0, t)`. This file identifies surface measure on it, normalized one-dimensional
+Euclidean Hausdorff measure, with the image of Lebesgue measure on $`[-r, r]`, and draws the
+consequences used by the trace condition on the flat segment.
 
 ## Main declarations
 
-* `TauCeti.euclideanHausdorffMeasure_restrict_halfDiscFlatSegment`: surface measure on the flat
-  segment is Lebesgue measure on `[-r, r]`.
-* `TauCeti.euclideanHausdorffMeasure_halfDiscFlatSegment`: the flat segment has length `2 r`.
-* `TauCeti.eqOn_halfDiscFlatSegment_of_ae_eq`: continuous functions that agree almost everywhere
-  on the flat segment agree on it.
-* `TauCeti.measurePreserving_toLp_zero_halfDiscFlatSegment`: the parametrization of the flat
-  segment preserves its measure from the Lebesgue diameter interval.
-* `TauCeti.restrict_frontier_restrict_halfDiscFlatSegment`: surface measure on the frontier of
-  the half-disc, restricted to the flat segment, is surface measure on the flat segment.
+* {forward}`TauCeti.euclideanHausdorffMeasure_restrict_halfDiscFlatSegment`: surface measure on the
+  flat segment is Lebesgue measure on $`[-r, r]`.
+* {forward}`TauCeti.euclideanHausdorffMeasure_halfDiscFlatSegment`: the flat segment has length
+  $`2 r`.
+* {forward}`TauCeti.eqOn_halfDiscFlatSegment_of_ae_eq`: continuous functions that agree almost
+  everywhere on the flat segment agree on it.
+* {forward}`TauCeti.measurePreserving_toLp_zero_halfDiscFlatSegment`: the parametrization of the
+  flat segment preserves its measure from the Lebesgue diameter interval.
+* {forward}`TauCeti.restrict_frontier_restrict_halfDiscFlatSegment`: surface measure on the frontier
+  of the half-disc, restricted to the flat segment, is surface measure on the flat segment.
 -/
 
 public section
@@ -39,9 +43,9 @@ open MeasureTheory Metric Module Set
 
 namespace TauCeti
 
-/-- **Surface measure on the flat segment.** Normalized one-dimensional Euclidean Hausdorff
-measure on the flat segment of the half-disc is the image of Lebesgue measure on `[-r, r]` under
-the isometry `t ↦ (0, t)`. -/
+/-- *Surface measure on the flat segment.* Normalized one-dimensional Euclidean Hausdorff
+measure on the flat segment of the half-disc is the image of Lebesgue measure on $`[-r, r]` under
+the isometry $`t \mapsto (0, t)`. -/
 theorem euclideanHausdorffMeasure_restrict_halfDiscFlatSegment (r : ℝ) :
     (μHE[1] : Measure (WithLp 2 (ℝ × ℝ))).restrict (halfDiscFlatSegment r) =
       (volume.restrict (Icc (-r) r)).map fun t : ℝ => WithLp.toLp 2 ((0 : ℝ), t) := by
@@ -65,7 +69,7 @@ theorem measurePreserving_toLp_zero_halfDiscFlatSegment (r : ℝ) :
   refine ⟨(WithLp.isometry_toLp_prodMk_left 2 (β := ℝ) (0 : ℝ)).continuous.measurable, ?_⟩
   rw [euclideanHausdorffMeasure_restrict_halfDiscFlatSegment]
 
-/-- The flat segment of the half-disc of radius `r` has length `2 r`. -/
+/-- The flat segment of the half-disc of radius {lean}`r` has length $`2 r`. -/
 theorem euclideanHausdorffMeasure_halfDiscFlatSegment (r : ℝ) :
     (μHE[1] : Measure (WithLp 2 (ℝ × ℝ))) (halfDiscFlatSegment r) = ENNReal.ofReal (2 * r) := by
   have hι := WithLp.isometry_toLp_prodMk_left 2 (β := ℝ) (0 : ℝ)
@@ -74,8 +78,8 @@ theorem euclideanHausdorffMeasure_halfDiscFlatSegment (r : ℝ) :
     preimage_univ, Measure.restrict_apply_univ, Real.volume_Icc]
   ring_nf
 
-/-- **Continuous functions are determined by their values almost everywhere on the flat
-segment.** For `0 < r`, two functions continuous on the flat segment that agree almost everywhere
+/-- *Continuous functions are determined by their values almost everywhere on the flat
+segment.* For $`0 < r`, two functions continuous on the flat segment that agree almost everywhere
 for surface measure on it agree at every point of it. -/
 theorem eqOn_halfDiscFlatSegment_of_ae_eq {Y : Type*} [TopologicalSpace Y] [T2Space Y] {r : ℝ}
     (hr : 0 < r) {f g : WithLp 2 (ℝ × ℝ) → Y}
@@ -97,7 +101,8 @@ theorem eqOn_halfDiscFlatSegment_of_ae_eq {Y : Type*} [TopologicalSpace Y] [T2Sp
 
 /-- Surface measure on the frontier of the half-disc, restricted to the flat segment, is surface
 measure on the flat segment. This identifies the measure of the codomain of
-`TauCeti.W1p.halfDiscFlatTrace`. -/
+{name (scope := "TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.FlatTrace")}`TauCeti.W1p.halfDiscFlatTrace`.
+-/
 theorem restrict_frontier_restrict_halfDiscFlatSegment (r : ℝ) :
     ((μHE[finrank ℝ ℝ] : Measure (WithLp 2 (ℝ × ℝ))).restrict
         (frontier (halfDisc r : Set (WithLp 2 (ℝ × ℝ))))).restrict (halfDiscFlatSegment r) =

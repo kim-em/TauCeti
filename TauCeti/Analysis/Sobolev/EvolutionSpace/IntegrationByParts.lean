@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Analysis.Sobolev.EvolutionSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Integration by parts for parabolic energy functions
 
-For two functions in `EvolutionSpace ι a b`, the pivot inner product has weak derivative
-`u'(v) + v'(u)`. Consequently, integration by parts moves a weak time derivative between
+For two functions in the energy space {name (full := TauCeti.EvolutionSpace)}`EvolutionSpace`
+of the pivot map $`\iota` over $`(a,b)`, the pivot inner product has weak derivative
+$`u'(v) + v'(u)`. Consequently, integration by parts moves a weak time derivative between
 the two functions, with boundary terms given by their canonical continuous time traces.
-The formula holds between any two times in `[a,b]`, in either order, including the endpoints.
+The formula holds between any two times in $`[a,b]`, in either order, including the endpoints.
 
 This allows time-dependent energy functions to be used as test functions in parabolic
-equations and their adjoints. Both time derivatives take values in `V*`, while the endpoint
-pairings take place in the pivot space `H`; no `H`-valued time derivative is assumed.
+equations and their adjoints. Both time derivatives take values in $`V^*`, while the endpoint
+pairings take place in the pivot space $`H`; no $`H`-valued time derivative is assumed.
 The pivot map need not be injective or have dense range.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, second edition, §5.9.2, Theorem 3.
-* E. Zeidler, *Nonlinear Functional Analysis and its Applications II/A*, Chapter 23.
+* L. C. Evans, _Partial Differential Equations_, second edition, §5.9.2, Theorem 3.
+* E. Zeidler, _Nonlinear Functional Analysis and its Applications II/A_, Chapter 23.
 -/
 
 public section
@@ -45,7 +48,7 @@ theorem integrableOn_timeDeriv_value (u v : EvolutionSpace ι a b) :
     IntegrableOn (fun r ↦ timeDeriv u r (value v r)) (Ioo a b) :=
   (Lp.memLp (timeDeriv u)).integrable_apply (Lp.memLp (value v))
 
-/-- The derivative-value pairing is interval integrable between any two times in `[a,b]`,
+/-- The derivative-value pairing is interval integrable between any two times in $`[a,b]`,
 including endpoints and either time order. -/
 theorem intervalIntegrable_timeDeriv_value (u v : EvolutionSpace ι a b) (s t : Icc a b) :
     IntervalIntegrable (fun r ↦ timeDeriv u r (value v r)) volume (s : ℝ) (t : ℝ) := by
@@ -57,7 +60,7 @@ theorem intervalIntegrable_timeDeriv_value (u v : EvolutionSpace ι a b) (s t : 
 
 variable [CompleteSpace V] [CompleteSpace H]
 
-/-- **Integration by parts in the parabolic energy space.** The weak time derivative may
+/-- *Integration by parts in the parabolic energy space.* The weak time derivative may
 be moved between two energy functions, with the endpoint terms evaluated on their canonical
 continuous pivot representatives. The times may coincide or occur in either order. -/
 theorem integral_timeDeriv_value_eq_sub (hab : a < b) (u v : EvolutionSpace ι a b)

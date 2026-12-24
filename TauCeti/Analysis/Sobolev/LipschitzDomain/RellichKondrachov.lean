@@ -18,63 +18,69 @@ import TauCeti.Analysis.Sobolev.W1p.LocalCompactness
 import TauCeti.Analysis.Sobolev.W1p.MeasurePreserving
 import TauCeti.Data.ENNReal.InterpolatedExponent
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich–Kondrachov on bounded Lipschitz domains
 
-For a bounded Lipschitz domain `Ω ⊆ ℝ × E` and `1 ≤ p ≤ ∞`, the value map
-`W^{1,p}(Ω) → Lᵖ(Ω)` is a compact operator. Unlike `TauCeti.W1p0.isCompactOperator_valueL`, this
-concerns the whole Sobolev space, with no vanishing boundary values. The boundary regularity enters
-only through the extension operator `TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`: the
-value map factors as extension to the whole space followed by restriction to `Ω`, and the latter is
-compact by local Rellich compactness (`TauCeti.W1p.isCompactOperator_value_restrictL`), since
-`closure Ω` is compact. At `p = ∞`, the local compactness theorem uses Arzelà–Ascoli for
-the uniformly bounded equi-Lipschitz whole-space representatives.
+For a bounded Lipschitz domain $`\Omega \subseteq \mathbb{R} \times E` and $`1 \le p \le \infty`,
+the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is a compact operator. Unlike
+{name}`TauCeti.W1p0.isCompactOperator_valueL`, this concerns the whole Sobolev space, with no
+vanishing boundary values. The boundary regularity enters only through the extension operator
+{name}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`: the value map factors as extension
+to the whole space followed by restriction to $`\Omega`, and the latter is compact by local Rellich
+compactness ({name}`TauCeti.W1p.isCompactOperator_value_restrictL`), since
+$`\operatorname{closure}(\Omega)` is compact. At $`p = \infty`, the local compactness theorem uses
+Arzelà–Ascoli for the uniformly bounded equi-Lipschitz whole-space representatives.
 
-Charts and a change of Haar measure carry this compactness to every bounded open subset `U` of a
-finite-dimensional real inner product space `F` satisfying the intrinsic Lipschitz-domain condition
-`(U : Set F).IsLipschitzDomain E'`, such as a bounded Lipschitz domain of `EuclideanSpace ℝ ι`, for
-every additive Haar measure `μ` on `F`. The remaining statements are made in this setting.
+Charts and a change of Haar measure carry this compactness to every bounded open subset $`U` of a
+finite-dimensional real inner product space $`F` satisfying the intrinsic Lipschitz-domain condition
+$`U \subseteq F` is a Lipschitz domain with model space $`E'`, such as a bounded Lipschitz domain of
+{forward_lean}`EuclideanSpace ℝ ι`, for every additive Haar measure $`\mu` on $`F`. The remaining
+statements are made in this setting.
 
 Compactness then gives the Poincaré–Wirtinger inequality on bounded connected Lipschitz domains,
 with a constant that is not explicit. On a finite disjoint union of bounded preconnected
 Lipschitz open sets, one instead subtracts the mean on each piece, with a constant uniform in
 the Sobolev function. Empty pieces are allowed, and no separation of the closures is required.
 
-Compactness passes to every subcritical target exponent: if `F` has dimension `n`, `1 ≤ p ≤ ∞`
-and `1 ≤ q < ∞` with `1/p - 1/q < 1/n`, then `W^{1,p}(U) → L^q(U)` is compact. For `p < n` this is
-the range `q < p⋆` below the Sobolev conjugate `1/p⋆ = 1/p - 1/n`, and for `p ≥ n` it is every
-finite `q`. For `q ≤ p` the inclusion factors through `Lᵖ(U)`, as `U` has finite measure. For
-`q > p` choose a finite `s > q` still in the subcritical range: the inclusion is bounded into
-`L^s(U)` (`TauCeti.W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomain`), and
-`1/q = (1 - θ)/p + θ/s` with `0 ≤ θ < 1`, so the interpolation inequality
-`‖u‖_{L^q} ≤ ‖u‖_{Lᵖ} ^ (1 - θ) ‖u‖_{L^s} ^ θ` transfers compactness from `Lᵖ(U)` to `L^q(U)`
-(`IsCompactOperator.of_forall_ae_eq_of_interpolation`). The inequality `1/p - 1/q < 1/n` is
-strict: at `q = p⋆` the inclusion is bounded but not compact
-(`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`).
+Compactness passes to every subcritical target exponent: if $`F` has dimension $`n`,
+$`1 \le p \le \infty` and $`1 \le q < \infty` with $`1/p - 1/q < 1/n`, then $`W^{1,p}(U) \to L^q(U)`
+is compact. For $`p < n` this is the range $`q < p^\star` below the Sobolev conjugate
+$`1/p^\star = 1/p - 1/n`, and for $`p \ge n` it is every finite $`q`. For $`q \le p` the inclusion
+factors through $`L^p(U)`, as $`U` has finite measure. For $`q > p` choose a finite $`s > q` still
+in the subcritical range: the inclusion is bounded into $`L^s(U)`
+({name}`TauCeti.W1p.exists_eLpNorm_value_le_of_subcritical_gain_of_isLipschitzDomain`), and
+$`1/q = (1 - \theta)/p + \theta/s` with $`0 \le \theta < 1`, so the interpolation inequality
+$`\|u\|_{L^q} \le \|u\|_{L^p}^{1 - \theta} \|u\|_{L^s}^{\theta}` transfers compactness from
+$`L^p(U)` to $`L^q(U)` ({name}`IsCompactOperator.of_forall_ae_eq_of_interpolation`). The inequality
+$`1/p - 1/q < 1/n` is strict: at $`q = p^\star` the inclusion is bounded but not compact
+({name (scope := "TauCeti.Analysis.Sobolev.Wkp.Concentration")}`TauCeti.W1p.not_isCompactOperator_of_apply_ofTestFunctionₗ_eq`).
 
 ## Main declarations
 
-* `TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith`: Rellich–Kondrachov
-  compactness of `W^{1,p}(Ω) → Lᵖ(Ω)`.
-* `TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEquiv`: the same
-  on an affine-isometric copy of `Ω`.
-* `TauCeti.W1p.isCompactOperator_value_ball`: the same on a Euclidean ball, in any nontrivial
-  finite-dimensional inner product space.
-* `TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomain`: the same on a bounded open set of
-  a finite-dimensional real inner product space satisfying the intrinsic Lipschitz-domain
+* {forward}`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith`: Rellich–Kondrachov
+  compactness of $`W^{1,p}(\Omega) \to L^p(\Omega)`.
+* {forward}`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEquiv`:
+  the same on an affine-isometric copy of $`\Omega`.
+* {forward}`TauCeti.W1p.isCompactOperator_value_ball`: the same on a Euclidean ball, in any
+  nontrivial finite-dimensional inner product space.
+* {forward}`TauCeti.W1p.isCompactOperator_value_of_isLipschitzDomain`: the same on a bounded open
+  set of a finite-dimensional real inner product space satisfying the intrinsic Lipschitz-domain
   condition, for every additive Haar measure.
-* `TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain`: the
+* {forward}`TauCeti.W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain`: the
   Poincaré–Wirtinger inequality on a bounded connected Lipschitz domain.
-* `TauCeti.W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_finite_isLipschitzDomain`:
+* {forward}`TauCeti.W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_finite_isLipschitzDomain`:
   Poincaré–Wirtinger after subtracting the mean on each piece of a finite disjoint cover.
-* `TauCeti.W1p.exists_isCompactOperator_of_isLipschitzDomain`: Rellich–Kondrachov
-  compactness of `W^{1,p}(U) → L^q(U)` for every subcritical `q`.
+* {forward}`TauCeti.W1p.exists_isCompactOperator_of_isLipschitzDomain`: Rellich–Kondrachov
+  compactness of $`W^{1,p}(U) \to L^q(U)` for every subcritical $`q`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.7, Theorem 1, and §5.8.1, Theorem 1.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorem 6.3.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.7, Theorem 1, and §5.8.1, Theorem 1.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorem 6.3.
 -/
 
 public section
@@ -90,8 +96,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Rellich–Kondrachov on bounded Lipschitz domains.** If `Ω` is a bounded Lipschitz domain and
-`1 ≤ p ≤ ∞`, the value map `W^{1,p}(Ω) → Lᵖ(Ω)` is a compact operator. -/
+/-- *Rellich–Kondrachov on bounded Lipschitz domains.* If {lean}`Ω` is a bounded Lipschitz domain
+and $`1 \le p \le \infty`, the value map $`W^{1,p}(\Omega) \to L^p(\Omega)` is a compact operator.
+-/
 theorem W1p.isCompactOperator_value_of_isLipschitzDomainWith
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -107,9 +114,10 @@ theorem W1p.isCompactOperator_value_of_isLipschitzDomainWith
   rw [heq]
   exact hK.comp_clm T
 
-/-- **Rellich–Kondrachov on rigid copies of bounded Lipschitz domains.** Let an affine isometry
-`e` carry `U` onto a bounded Lipschitz domain `Ω ⊆ ℝ × E`, in the sense that `Ω = e⁻¹⁻¹(U)`.
-Then for `1 ≤ p ≤ ∞` the value map `W^{1,p}(U) → Lᵖ(U)` is a compact operator. -/
+/-- *Rellich–Kondrachov on rigid copies of bounded Lipschitz domains.* Let an affine isometry
+{lean}`e` carry {lean}`U` onto a bounded Lipschitz domain $`\Omega \subseteq \mathbb{R} \times E`,
+in the sense that $`\Omega = e^{-1-1}(U)`. Then for $`1 \le p \le \infty` the value map
+$`W^{1,p}(U) \to L^p(U)` is a compact operator. -/
 theorem W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEquiv
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     [MeasurableSpace F] [BorelSpace F] {U : Opens F}
@@ -121,9 +129,9 @@ theorem W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEq
     (hΩU ▸ (e.toHomeomorph.toEquiv.preimage_symm_preimage U).symm)
     (W1p.isCompactOperator_value_of_isLipschitzDomainWith hΩ hb)
 
-/-- **Rellich–Kondrachov on a Euclidean ball.** On an open ball of a nontrivial finite-dimensional
-real inner product space `F`, the value map `W^{1,p}(B) → Lᵖ(B)` is a compact operator for
-`1 ≤ p ≤ ∞`. -/
+/-- *Rellich–Kondrachov on a Euclidean ball.* On an open ball of a nontrivial finite-dimensional
+real inner product space {lean}`F`, the value map $`W^{1,p}(B) \to L^p(B)` is a compact operator for
+$`1 \le p \le \infty`. -/
 theorem W1p.isCompactOperator_value_ball {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [Nontrivial F] [MeasurableSpace F]
     [BorelSpace F] (c : F) (r : ℝ) :
@@ -151,11 +159,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {mu : Measure F} [mu.IsAddHaarMeasure] {U : Opens F}
   {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- **Rellich–Kondrachov on intrinsic bounded Lipschitz domains.** Let `F` be a finite-dimensional
-real inner product space and `U ⊆ F` a bounded open set satisfying the intrinsic Lipschitz-domain
-condition `(U : Set F).IsLipschitzDomain E'` for some normed tangential model space `E'`. For every
-additive Haar measure `μ` on `F` and `1 ≤ p ≤ ∞`, the value map `W^{1,p}(U) → Lᵖ(U)` is a compact
-operator. -/
+/-- *Rellich–Kondrachov on intrinsic bounded Lipschitz domains.* Let {lean}`F` be a
+finite-dimensional real inner product space and $`U \subseteq F` a bounded open set satisfying the
+intrinsic Lipschitz-domain condition {lean}`(U : Set F).IsLipschitzDomain E'` for some normed
+tangential model space {lean}`E'`. For every additive Haar measure $`\mu` on {lean}`F` and
+$`1 \le p \le \infty`, the value map $`W^{1,p}(U) \to L^p(U)` is a compact operator. -/
 theorem W1p.isCompactOperator_value_of_isLipschitzDomain
     (hU : (U : Set F).IsLipschitzDomain E') (hb : IsBounded (U : Set F)) :
     IsCompactOperator (W1p.value (mu := mu) (Omega := U) (p := p)) := by
@@ -181,12 +189,12 @@ theorem W1p.isCompactOperator_value_of_isLipschitzDomain
     (W1p.isCompactOperator_value_of_isLipschitzDomainWith_of_affineIsometryEquiv (Ω := V) hL
       (g.lipschitzWith.isBounded_image hb) g (g.toHomeomorph.image_eq_preimage_symm U))
 
-/-- **The Poincaré–Wirtinger inequality on intrinsic bounded Lipschitz domains.** Let `U ⊆ F` be a
-bounded, preconnected open set satisfying the intrinsic Lipschitz-domain condition, let `μ` be an
-additive Haar measure on `F`, let `S ⊆ U` have positive measure, and let `1 ≤ p ≤ ∞`. There is a
-constant `C` such that every `u ∈ W^{1,p}(U)` deviates from its mean over `S` by at most `C` times
-the `Lᵖ` norm of its weak gradient. Taking `S = U` gives the inequality for the mean over the whole
-domain, for every nonempty `U`. -/
+/-- *The Poincaré–Wirtinger inequality on intrinsic bounded Lipschitz domains.* Let $`U \subseteq F`
+be a bounded, preconnected open set satisfying the intrinsic Lipschitz-domain condition, let $`\mu`
+be an additive Haar measure on {lean}`F`, let $`S \subseteq U` have positive measure, and let
+$`1 \le p \le \infty`. There is a constant $`C` such that every $`u \in W^{1,p}(U)` deviates from
+its mean over {lean}`S` by at most $`C` times the $`L^p` norm of its weak gradient. Taking $`S = U`
+gives the inequality for the mean over the whole domain, for every nonempty {lean}`U`. -/
 theorem W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain
     (hU : (U : Set F).IsLipschitzDomain E') (hb : IsBounded (U : Set F))
     (hconn : IsPreconnected (U : Set F)) {S : Set F} (hS : S ⊆ U) (hS0 : mu S ≠ 0) :
@@ -199,10 +207,10 @@ theorem W1p.exists_eLpNorm_value_sub_setAverage_le_of_isLipschitzDomain
   rw [ENNReal.ofReal_eq_coe_nnreal hC] at hP
   exact ⟨⟨C, hC⟩, hP⟩
 
-/-- **Poincaré–Wirtinger on finitely many components.** On a finite disjoint union of bounded
+/-- *Poincaré–Wirtinger on finitely many components.* On a finite disjoint union of bounded
 preconnected open sets satisfying the intrinsic Lipschitz-domain condition, the gradient controls
 the deviation from the mean on each piece, for every additive Haar measure and every
-`1 ≤ p ≤ ∞`. Empty pieces are allowed. The constant is uniform in the Sobolev function. -/
+$`1 \le p \le \infty`. Empty pieces are allowed. The constant is uniform in the Sobolev function. -/
 theorem W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_finite_isLipschitzDomain
     {ι : Type*} [Finite ι] {V : ι → Opens F}
     (hd : Pairwise (Disjoint on fun i ↦ (V i : Set F))) (hcover : ⋃ i, (V i : Set F) = U)
@@ -227,12 +235,13 @@ theorem W1p.exists_eqOn_setAverage_and_eLpNorm_value_sub_le_of_finite_isLipschit
   exact (hC i v).trans <| mul_le_mul_left (by
     exact_mod_cast (Finset.le_sup (f := C) (Finset.mem_univ i))) _
 
-/-- **Rellich–Kondrachov for subcritical target exponents on intrinsic Lipschitz domains.** Let
-`U` be a bounded open subset of a nontrivial finite-dimensional real inner product space `F` of
-dimension `n`, satisfying the intrinsic Lipschitz-domain condition, let `μ` be an additive Haar
-measure on `F`, let `1 ≤ p ≤ ∞`, and let `1 ≤ q < ∞` with `1/p - 1/q < 1/n`. Then the inclusion
-`W^{1,p}(U) → L^q(U)` is a compact operator. For `p < n` the condition says `q < p⋆`, where
-`1/p⋆ = 1/p - 1/n`; for `p ≥ n` every finite `q` is allowed. -/
+/-- *Rellich–Kondrachov for subcritical target exponents on intrinsic Lipschitz domains.* Let
+{lean}`U` be a bounded open subset of a nontrivial finite-dimensional real inner product space
+{lean}`F` of dimension $`n`, satisfying the intrinsic Lipschitz-domain condition, let $`\mu` be an
+additive Haar measure on {lean}`F`, let $`1 \le p \le \infty`, and let $`1 \le q < \infty` with
+$`1/p - 1/q < 1/n`. Then the inclusion $`W^{1,p}(U) \to L^q(U)` is a compact operator. For $`p < n`
+the condition says $`q < p^\star`, where $`1/p^\star = 1/p - 1/n`; for $`p \ge n` every finite
+{lean}`q` is allowed. -/
 theorem W1p.exists_isCompactOperator_of_isLipschitzDomain [Nontrivial F] {q : ℝ≥0∞}
     [Fact (1 ≤ q)] (hq : q ≠ ∞) (hpq : p⁻¹ < q⁻¹ + (finrank ℝ F : ℝ≥0∞)⁻¹)
     (hU : (U : Set F).IsLipschitzDomain E') (hb : IsBounded (U : Set F)) :

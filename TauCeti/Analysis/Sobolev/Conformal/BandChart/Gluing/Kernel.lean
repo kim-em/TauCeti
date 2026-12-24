@@ -10,82 +10,89 @@ import TauCeti.Analysis.Sobolev.Strip.Glued.Kernel
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.Lp.Operator.IndicatorTail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernels of a cylinder operator glued into the end of an operator on a domain with a band chart
 
 At the boundary of a one-parameter family of Floer solutions on a punctured Riemann surface, a
 solution breaks off a Floer cylinder at one of its ends, and gluing reverses the breaking. The glued
-solutions near a broken configuration are parametrized by the kernels of the linearized operators
-of the pieces: the linear part of gluing is a map from these kernels into the kernel of the
-linearized operator of the glued configuration. This file constructs that map for first-order
-operators on a domain `U` of the plane with a conformal band chart `φ`
-(`TauCeti.ConformalBandChart`), into whose end the operator of a cylinder is glued, and proves that
-it is injective for long necks. The end charts of the pair of pants and the end lift of the PSS
+solutions near a broken configuration are parametrized by the kernels of the linearized operators of
+the pieces: the linear part of gluing is a map from these kernels into the kernel of the linearized
+operator of the glued configuration. This file constructs that map for first-order operators on a
+domain $`U` of the plane with a conformal band chart $`\varphi`
+({name}`TauCeti.ConformalBandChart`), into whose end the operator of a cylinder is glued, and proves
+that it is injective for long necks. The end charts of the pair of pants and the end lift of the PSS
 planes are such charts.
 
-The setting is that of `TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing`. The operator `D` on
-`U` acts from `W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially bounded coefficient field `M`
-on the conformal jets of a weight `ρ`, the operator `D_N` of the cylinder through an essentially
-bounded coefficient field `N`, and their ends match along `φ`. Sections of the cylinder are moved
-to `U` by a far-end transfer `Tr`, which on `L²` jets is the transfer along `φ` with a cutoff `β`
-whose jet coefficient is bounded and, beyond some height `a`, is that of the cutoff `1`. The pieces
-are stabilized by bounded linear maps `ι₁ : S₁ → L²(U)` and `ι₂ : S₂ → L²`, the sections `ι₂ σ`
-vanishing for `s < -T`, with finite-dimensional kernels `E₁` and `E₂` of the stabilized operators
-`(ξ, σ) ↦ D ξ + ι₁ σ` and `(ξ, σ) ↦ D_N ξ + ι₂ σ`. A first-order operator `D'` on `U` whose
-coefficient field is close to `M` below the height `R` and to the translated cylinder field
-`N(s - 2R, t)` beyond it is stabilized by the glued stabilizer `j_R`
-(`TauCeti.ConformalBandChart.endGluedStabilizer`), with kernel `E'` of
-`A' (ξ, σ₁, σ₂) = D' ξ + j_R (σ₁, σ₂)`.
+The setting is that of {module}`TauCeti.Analysis.Sobolev.Conformal.BandChart.Gluing`. The operator
+$`D` on $`U` acts from $`W^{1,2}_0(U, V)` to $`L^2(U, W)` through an essentially bounded coefficient
+field $`M` on the conformal jets of a weight $`\rho`, the operator $`D_N` of the cylinder through an
+essentially bounded coefficient field $`N`, and their ends match along $`\varphi`. Sections of the
+cylinder are moved to $`U` by a far-end transfer $`\operatorname{Tr}`, which on $`L^2` jets is the
+transfer along $`\varphi` with a cutoff $`\beta` whose jet coefficient is bounded and, beyond some
+height $`a`, is that of the cutoff $`1`. The pieces are stabilized by bounded linear maps
+$`\iota_1 : S_1 \to L^2(U)` and $`\iota_2 : S_2 \to L^2`, the sections $`\iota_2 \sigma` vanishing
+for $`s < -T`, with finite-dimensional kernels $`E_1` and $`E_2` of the stabilized operators
+$`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma`. A first-order operator $`D'` on $`U` whose
+coefficient field is close to $`M` below the height $`R` and to the translated cylinder field
+$`N(s - 2R, t)` beyond it is stabilized by the glued stabilizer $`j_R`
+({name}`TauCeti.ConformalBandChart.endGluedStabilizer`), with kernel $`E'` of
+$`A' (\xi, \sigma_1, \sigma_2) = D' \xi + j_R (\sigma_1, \sigma_2)`.
 
-* **Pregluing.** Two elements `(ξ₁, σ₁) ∈ E₁` and `(ξ₂, σ₂) ∈ E₂` are preglued to
-  `(ξ₁ + Tr (β_R ξ₂(· - 2R, ·)), σ₁, σ₂)` (`TauCeti.ConformalBandChart.endPreglue`): the cylinder
-  section is translated along the neck, cut off by the slowly varying cutoff
-  `β_R(s) = ψ(2 s / R - 1)` and transferred to the end. This nearly lies in `E'`: its image under
-  `A'` is at most `δ ‖ξ₁‖` below `R`, a multiple of the part of `ξ₁` beyond `R`, and the error
-  `(ε + 2 L B / R) ‖ξ₂‖` of the cylinder piece, by
-  `TauCeti.StripSobolev.norm_jetOperator_cutoffL_translate_add_le`.
-* **The gluing map.** For a right inverse `Q` of `A'`, the gluing map `E₁ × E₂ → E'`
-  (`TauCeti.ConformalBandChart.endGluingKerMap`) corrects the pregluing `p` of `k` to
-  `p - Q (A' p)`.
-* **Injectivity.** Below the height `R / 2` the pregluing is `ξ₁`, and beyond `R + 1` its cylinder
-  piece is the transfer of the translated `ξ₂`, which loses at most a factor `2` where the
-  conformal scale `r` and the weight satisfy `r √ρ ≥ 1`
-  (`TauCeti.ConformalBandChart.norm_le_two_mul_norm_transferCoeff_one`). So the pregluing controls
-  both elements up to their tails beyond the neck, which are uniformly small on the
-  finite-dimensional kernels for long necks. Hence for every bound `C` and every long neck, the
-  gluing map along any right inverse of norm at most `C` is injective
-  (`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective`). Right inverses
-  bounded independently of `R` exist
-  (`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`),
-  so `dim E₁ + dim E₂ ≤ dim E'` for long necks
-  (`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`).
+* *Pregluing.* Two elements $`(\xi_1, \sigma_1) \in E_1` and $`(\xi_2, \sigma_2) \in E_2` are
+  preglued to $`(\xi_1 + \operatorname{Tr} (\beta_R \xi_2(\cdot - 2R, \cdot)), \sigma_1, \sigma_2)`
+  ({forward}`TauCeti.ConformalBandChart.endPreglue`): the cylinder section is translated along the
+  neck, cut off by the slowly varying cutoff $`\beta_R(s) = \psi(2 s / R - 1)` and transferred to
+  the end. This nearly lies in $`E'`: its image under $`A'` is at most $`\delta \|\xi_1\|` below
+  $`R`, a multiple of the part of $`\xi_1` beyond $`R`, and the error
+  $`(\varepsilon + 2 L B / R) \|\xi_2\|` of the cylinder piece, by
+  {name}`TauCeti.StripSobolev.norm_jetOperator_cutoffL_translate_add_le`.
+* *The gluing map.* For a right inverse $`Q` of $`A'`, the gluing map $`E_1 \times E_2 \to E'`
+  ({forward}`TauCeti.ConformalBandChart.endGluingKerMap`) corrects the pregluing $`p` of $`k` to
+  $`p - Q(A'(p))`.
+* *Injectivity.* Below the height $`R / 2` the pregluing is $`\xi_1`, and beyond $`R + 1` its
+  cylinder piece is the transfer of the translated $`\xi_2`, which loses at most a factor $`2` where
+  the conformal scale $`r` and the weight satisfy $`r \sqrt{\rho} \ge 1`
+  ({name}`TauCeti.ConformalBandChart.norm_le_two_mul_norm_transferCoeff_one`). So the pregluing
+  controls both elements up to their tails beyond the neck, which are uniformly small on the
+  finite-dimensional kernels for long necks. Hence for every bound $`C` and every long neck, the
+  gluing map along any right inverse of norm at most $`C` is injective
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective`). Right
+  inverses bounded independently of $`R` exist
+  ({name}`TauCeti.ConformalBandChart.exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`),
+  so $`\dim E_1 + \dim E_2 \le \dim E'` for long necks
+  ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`).
 
 This is the analogue, for a cylinder glued into the end of a domain of the plane, of the pregluing
 half of the kernel comparison for two cylinder operators glued along a long neck
-(`TauCeti.StripSobolev.gluingKerMap`).
+({name}`TauCeti.StripSobolev.gluingKerMap`).
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.endPreglue`: pregluing a cylinder section into the end.
-* `TauCeti.ConformalBandChart.endGluingKerMap`: the gluing map `E₁ × E₂ → E'` of the stabilized
-  kernels.
-* `TauCeti.ConformalBandChart.endPreglueKerEquiv`: for unstabilized kernels, the projection of
-  the pregluing to the kernel of the glued operator, when it is a bijection, as a linear
+* {forward}`TauCeti.ConformalBandChart.endPreglue`: pregluing a cylinder section into the end.
+* {forward}`TauCeti.ConformalBandChart.endGluingKerMap`: the gluing map $`E_1 \times E_2 \to E'` of
+  the stabilized kernels.
+* {forward}`TauCeti.ConformalBandChart.endPreglueKerEquiv`: for unstabilized kernels, the projection
+  of the pregluing to the kernel of the glued operator, when it is a bijection, as a linear
   isomorphism.
 
 ## Main results
 
-* `TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective`: the gluing map
-  is injective for long necks and uniformly bounded right inverses.
-* `TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`: for
-  long necks the kernel of the stabilized glued operator has dimension at least `dim E₁ + dim E₂`.
+* {forward}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective`: the
+  gluing map is injective for long necks and uniformly bounded right inverses.
+* {forward}`TauCeti.ConformalBandChart.exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing`:
+  for long necks the kernel of the stabilized glued operator has dimension at least
+  $`\dim E_1 + \dim E_2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Chapter 10,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Chapter 10,
   on linear gluing and the kernel of the glued operator through pregluing.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on gluing Floer cylinders to the ends of a pair of pants.
 -/
 
@@ -109,14 +116,17 @@ variable {V W S₁ S₂ : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup S₂] [NormedSpace ℝ S₂]
   {ρ : ℝ × ℝ → ℝ}
 
-/-- **Pregluing a cylinder into the end of a domain.** For a far-end transfer
-`Tr : W^{1,2}(ℝ × S¹, V) → W^{1,2}_0(U, V)`, the map sending `((ξ₁, σ₁), (ξ₂, σ₂))` to
-`(ξ₁ + Tr (β_R ξ₂(· - 2R, ·)), (σ₁, σ₂))`: the cylinder section is translated by `2R` along the
-neck, cut off by the slowly varying cutoff `β_R(s) = ψ(2 s / R - 1)` (`TauCeti.slowCutoff`), which
-is `0` below `R / 2` and `1` beyond `R`, and transferred to `U`; the stabilizer components are kept
-(`TauCeti.ConformalBandChart.endPreglue_apply`). The section on `U` is not cut off. These are the
-splicing conventions of the glued stabilizer `TauCeti.ConformalBandChart.endGluedStabilizer` and of
-the right inverses of `exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`. -/
+/-- *Pregluing a cylinder into the end of a domain.* For a far-end transfer
+$`\operatorname{Tr} : W^{1,2}(\mathbb{R} \times S^1, V) \to W^{1,2}_0(U, V)`, the map sending
+$`((\xi_1, \sigma_1), (\xi_2, \sigma_2))` to
+$`(\xi_1 + \operatorname{Tr} (\beta_R \xi_2(\cdot - 2R, \cdot)), (\sigma_1, \sigma_2))`: the
+cylinder section is translated by $`2R` along the neck, cut off by the slowly varying cutoff
+$`\beta_R(s) = \psi(2 s / R - 1)` ({name}`TauCeti.slowCutoff`), which is $`0` below $`R / 2` and
+$`1` beyond {lean}`R`, and transferred to {lean}`U`; the stabilizer components are kept
+({forward}`TauCeti.ConformalBandChart.endPreglue_apply`). The section on {lean}`U` is not cut off.
+These are the splicing conventions of the glued stabilizer
+{name}`TauCeti.ConformalBandChart.endGluedStabilizer` and of the right inverses of
+{name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`. -/
 def endPreglue (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ) (R : ℝ) :
     (ConformalSobolev.H1 V U ρ × S₁) × (CylinderSobolev.H1 V × S₂) →L[ℝ]
       ConformalSobolev.H1 V U ρ × (S₁ × S₂) :=
@@ -137,8 +147,9 @@ theorem endPreglue_apply_snd (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobol
     (endPreglue Tr R k).2 = (k.1.2, k.2.2) := by
   simp [endPreglue]
 
-/-- The pregluing at an end is `(ξ₁ + Tr (β_R ξ₂(· - 2R, ·)), (σ₁, σ₂))`, with the cutoff operator
-written for any bounds of the slow cutoff `β_R`. -/
+/-- The pregluing at an end is
+$`(\xi_1 + \operatorname{Tr} (\beta_R \xi_2(\cdot - 2R, \cdot)), (\sigma_1, \sigma_2))`, with the
+cutoff operator written for any bounds of the slow cutoff $`\beta_R`. -/
 theorem endPreglue_apply (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ) {R B : ℝ}
     (hβ : ContDiff ℝ 2 (slowCutoff R))
     (hβB : ∀ s, |slowCutoff R s| ≤ B)
@@ -148,17 +159,19 @@ theorem endPreglue_apply (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H
       (translate 2 (CylinderSobolev.testSection V) (-(2 * R)) k.2.1)), (k.1.2, k.2.2)) := by
   simp [endPreglue, cutoffL_congr (contDiff_slowCutoff R) hβ _ _ hβB hβ'B]
 
-/-- **The gluing map of the stabilized kernels at an end.** Let `A₁ (ξ, σ) = D ξ + ι₁ σ` and
-`A₂ (ξ, σ) = D_N ξ + ι₂ σ` be the stabilized operators on `U` and on the cylinder, with
-coefficient fields `M` and `N` and kernels `E₁` and `E₂`, and let
-`A' (ξ, σ₁, σ₂) = D' ξ + j_R (σ₁, σ₂)` be a stabilized operator on `U` with the glued stabilizer
-`j_R = Φ.endGluedStabilizer ι₁ ι₂ R`, with kernel `E'`. For a far-end transfer `Tr` and a right
-inverse `Q` of `A'`, the gluing map `E₁ × E₂ → E'` preglues
-(`TauCeti.ConformalBandChart.endPreglue`) and corrects the result into `E'` along the range of `Q`:
-it sends `k` to `p - Q (A' p)` for the pregluing `p` of `k`
-(`TauCeti.ConformalBandChart.coe_endGluingKerMap_apply`). For long necks, operators `D'` close to
-the glued operator and uniformly bounded right inverses it is injective
-(`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective`). -/
+/-- *The gluing map of the stabilized kernels at an end.* Let
+$`A_1 (\xi, \sigma) = D \xi + \iota_1 \sigma` and $`A_2 (\xi, \sigma) = D_N \xi + \iota_2 \sigma` be
+the stabilized operators on {lean}`U` and on the cylinder, with coefficient fields {lean}`M` and
+{lean}`N` and kernels $`E_1` and $`E_2`, and let
+$`A' (\xi, \sigma_1, \sigma_2) = D' \xi + j_R (\sigma_1, \sigma_2)` be a stabilized operator on
+{lean}`U` with the glued stabilizer $`j_R` given by {lean}`Φ.endGluedStabilizer ι₁ ι₂ R`, with
+kernel $`E'`. For a far-end transfer {lean}`Tr` and a right inverse {lean}`Q` of $`A'`, the gluing
+map $`E_1 \times E_2 \to E'` preglues ({name}`TauCeti.ConformalBandChart.endPreglue`) and corrects
+the result into $`E'` along the range of {lean}`Q`: it sends $`k` to $`p - Q(A'(p))` for the
+pregluing $`p` of $`k` ({forward}`TauCeti.ConformalBandChart.coe_endGluingKerMap_apply`). For long
+necks, operators $`D'` close to the glued operator and uniformly bounded right inverses it is
+injective ({forward}`TauCeti.ConformalBandChart.exists_forall_ge_forall_endGluingKerMap_injective`).
+-/
 def endGluingKerMap (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ) {R : ℝ}
     (M N : ℝ × ℝ → V × V × V →L[ℝ] W) {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
     {ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U)} {ι₂ : S₂ →L[ℝ] Lp W 2 stripMeasure}
@@ -173,7 +186,9 @@ def endGluingKerMap (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U
   (ContinuousLinearMap.projKerOfRightInverse _ Q hQ).comp
     ((endPreglue Tr R).comp ((Submodule.subtypeL _).prodMap (Submodule.subtypeL _)))
 
-/-- The gluing map at an end sends `k` to `p - Q (A' p)`, for the pregluing `p` of `k`. -/
+/-- The gluing map at an end sends {lean}`k` to $`p - Q(A'(p))`, for the pregluing $`p` of
+{lean}`k`.
+-/
 @[simp]
 theorem coe_endGluingKerMap_apply (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ)
     {R : ℝ} (M N : ℝ × ℝ → V × V × V →L[ℝ] W) {M' : ℝ × ℝ → V × V × V →L[ℝ] W}
@@ -191,13 +206,15 @@ theorem coe_endGluingKerMap_apply (Tr : CylinderSobolev.H1 V →L[ℝ] Conformal
             (endPreglue Tr R ((k.1 : _ × S₁), (k.2 : _ × S₂)))) :=
   (rfl)
 
-/-- **The gluing isomorphism of unstabilized kernels at an end.** Let `K₁` be a subspace of
-`W^{1,2}_0(U, V)` and `K₂` one of `W^{1,2}(ℝ × S¹, V)`, such as the kernels of surjective operators
-on `U` and on the cylinder, and let `Q` be a right inverse of an operator `D'` on `U`. If pregluing
-`(k₁, k₂)` (`TauCeti.ConformalBandChart.endPreglue`, with no stabilizers) and projecting the result
-`p` to the kernel of `D'` along `Q`, `p ↦ p - Q (D' p)`, is a bijection `K₁ × K₂ → ker D'`, as it
-is for long necks and right inverses of bounded norm, this is that bijection as a linear
-isomorphism (`TauCeti.ConformalBandChart.endPreglueKerEquiv_apply`). -/
+/-- *The gluing isomorphism of unstabilized kernels at an end.* Let {lean}`K₁` be a subspace of
+$`W^{1,2}_0(U, V)` and {lean}`K₂` one of $`W^{1,2}(\mathbb{R} \times S^1, V)`, such as the kernels
+of surjective operators on {lean}`U` and on the cylinder, and let {lean}`Q` be a right inverse of an
+operator {lean}`D'` on {lean}`U`. If pregluing $`(k_1, k_2)`
+({name}`TauCeti.ConformalBandChart.endPreglue`, with no stabilizers) and projecting the result $`p`
+to the kernel of {lean}`D'` along {lean}`Q`, $`p \mapsto p - Q (D' p)`, is a bijection
+$`K_1 \times K_2 \to \ker D'`, as it is for long necks and right inverses of bounded norm, this is
+that bijection as a linear isomorphism
+({forward}`TauCeti.ConformalBandChart.endPreglueKerEquiv_apply`). -/
 def endPreglueKerEquiv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ) (R : ℝ)
     {K₁ : Submodule ℝ (ConformalSobolev.H1 V U ρ)} {K₂ : Submodule ℝ (CylinderSobolev.H1 V)}
@@ -221,8 +238,8 @@ def endPreglueKerEquiv {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
         rfl } ?_
   exact h
 
-/-- `TauCeti.ConformalBandChart.endPreglueKerEquiv` sends `(k₁, k₂)` to the projection
-`p - Q (D' p)` to the kernel of `D'` of the pregluing `p` of `(k₁, k₂)`. -/
+/-- {name}`TauCeti.ConformalBandChart.endPreglueKerEquiv` sends $`(k_1, k_2)` to the projection
+$`p - Q(D'(p))` to the kernel of {lean}`D'` of the pregluing $`p` of $`(k_1, k_2)`. -/
 @[simp]
 theorem endPreglueKerEquiv_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ) (R : ℝ)
@@ -242,10 +259,11 @@ section Preglue
 
 variable {β : ℝ × ℝ → ℝ} {Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ}
 
-/-- The stabilized glued operator applied to the pregluing of `(ξ₁, σ₁)` in the kernel of the
-stabilized operator on `U` and `(ξ₂, σ₂)`: the difference of the operators of `M'` and `M` on `ξ₁`,
-split at the height `R`, plus, read along the chart, the operator of the coefficient field of `D'`
-on the cut-off translated `ξ₂` plus the translated stabilizer. -/
+/-- The stabilized glued operator applied to the pregluing of $`(\xi_1, \sigma_1)` in the kernel of
+the stabilized operator on {lean}`U` and $`(\xi_2, \sigma_2)`: the difference of the operators of
+{lean}`M'` and {lean}`M` on {lean}`ξ₁`, split at the height {lean}`R`, plus, read along the chart,
+the operator of the coefficient field of $`D'` on the cut-off translated {lean}`ξ₂` plus the
+translated stabilizer. -/
 private theorem coprod_endPreglue_eq
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -279,11 +297,13 @@ private theorem coprod_endPreglue_eq
   rw [Φ.jetOperator_transfer hβN hM', eq_neg_of_add_eq_zero_right hMξ]
   abel
 
-/-- **The error of the pregluing.** Let `(ξ₁, σ₁)` and `(ξ₂, σ₂)` lie in the kernels of the
-stabilized operators on `U` and on the cylinder. Then the stabilized glued operator applied to their
-pregluing is at most `δ ‖ξ₁‖`, from below `R`, where `M'` is within `δ` of `M`, plus `Bd` times the
-part of `ξ₁` beyond `R`, plus the error `(ε + 2 L B' τ / R) ‖ξ₂‖` of the cylinder piece, where the
-coefficient field of `D'` read along the chart is within `ε` of the translated cylinder field. -/
+/-- *The error of the pregluing.* Let $`(\xi_1, \sigma_1)` and $`(\xi_2, \sigma_2)` lie in the
+kernels of the stabilized operators on {lean}`U` and on the cylinder. Then the stabilized glued
+operator applied to their pregluing is at most $`\delta \|\xi_1\|`, from below {lean}`R`, where
+{lean}`M'` is within {lean}`δ` of {lean}`M`, plus {lean}`Bd` times the part of {lean}`ξ₁` beyond
+{lean}`R`, plus the error $`(\varepsilon + 2 L B' \tau / R) \|\xi_2\|` of the cylinder piece, where
+the coefficient field of $`D'` read along the chart is within {lean}`ε` of the translated cylinder
+field. -/
 private theorem norm_coprod_endPreglue_le
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -345,9 +365,10 @@ private theorem norm_coprod_endPreglue_le
   rw [LinearIsometryEquiv.norm_map]
   linarith
 
-/-- **The pregluing controls the piece on `U` up to its tail.** Below the height `R / 2`, where the
-slow cutoff vanishes, the pregluing `ξ₁ + Tr (β_R ξ₂(· - 2R, ·))` is `ξ₁`, so it bounds `ξ₁` up to
-the part of `ξ₁` beyond `R / 2`. -/
+/-- *The pregluing controls the piece on {lean}`U` up to its tail.* Below the height $`R / 2`, where
+the slow cutoff vanishes, the pregluing
+$`\xi_1 + \operatorname{Tr} (\beta_R \xi_2(\cdot - 2R, \cdot))` is {lean}`ξ₁`, so it bounds
+{lean}`ξ₁` up to the part of {lean}`ξ₁` beyond $`R / 2`. -/
 private theorem norm_le_norm_endPreglue_add_fst
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -394,10 +415,11 @@ private theorem norm_le_norm_endPreglue_add_fst
   rw [← hfg]
   linarith [Lp.norm_indicatorMultiplication_apply_le (𝕜 := ℝ) hb.compl (f + g)]
 
-/-- Beyond the height `R + 1 ≥ a`, where the slow cutoff is `1` and the cutoff `β` of the transfer
-is `1` to first order, the cut-off translated cylinder section `β_R ξ₂(· - 2R, ·)` is
-`ξ₂(· - 2R, ·)` itself, and the jet coefficient of the transfer loses at most a factor `2` on it
-where `r √ρ ≥ 1` (`TauCeti.ConformalBandChart.norm_le_two_mul_norm_transferCoeff_one`). -/
+/-- Beyond the height $`R + 1 \ge a`, where the slow cutoff is $`1` and the cutoff {lean}`β` of the
+transfer is $`1` to first order, the cut-off translated cylinder section
+$`\beta_R \xi_2(\cdot - 2R, \cdot)` is $`\xi_2(\cdot - 2R, \cdot)` itself, and the jet coefficient
+of the transfer loses at most a factor $`2` on it where $`r \sqrt{\rho} \ge 1`
+({name}`TauCeti.ConformalBandChart.norm_le_two_mul_norm_transferCoeff_one`). -/
 private theorem norm_indicatorMultiplication_translateLp_le_two_mul
     (hβN : MemLp (Φ.transferCoeff (V := V) ρ β) ∞ stripMeasure) {a : ℝ}
     (hβ1 : ∀ ζ : ℝ × ℝ, a ≤ ζ.1 →
@@ -440,10 +462,12 @@ private theorem norm_indicatorMultiplication_translateLp_le_two_mul
       ((translateLp (-(2 * R)) (ξ₂ : Lp (V × V × V) 2 stripMeasure)) ζ)
   · simp [indicator_of_notMem hζ]
 
-/-- **The pregluing controls the cylinder piece up to its tail.** Beyond the height `R + 1 ≥ a`,
-where the slow cutoff is `1`, the cylinder piece of the pregluing `ξ₁ + Tr (β_R ξ₂(· - 2R, ·))` is
-the transfer of `ξ₂(· - 2R, ·)` itself, which loses at most a factor `2` where `r √ρ ≥ 1`, so the
-pregluing bounds the part of `ξ₂` on `s ≥ 1 - R` up to the part of `ξ₁` beyond `R + 1`. -/
+/-- *The pregluing controls the cylinder piece up to its tail.* Beyond the height $`R + 1 \ge a`,
+where the slow cutoff is $`1`, the cylinder piece of the pregluing
+$`\xi_1 + \operatorname{Tr} (\beta_R \xi_2(\cdot - 2R, \cdot))` is the transfer of
+$`\xi_2(\cdot - 2R, \cdot)` itself, which loses at most a factor $`2` where $`r \sqrt{\rho} \ge 1`,
+so the pregluing bounds the part of {lean}`ξ₂` on $`s \ge 1 - R` up to the part of {lean}`ξ₁` beyond
+$`R + 1`. -/
 private theorem norm_le_norm_endPreglue_add_snd
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -496,10 +520,10 @@ private theorem norm_le_norm_endPreglue_add_snd
 
 end Preglue
 
-/-- **Uniformly small tails of the kernels.** For finite-dimensional kernels `E₁` and `E₂` of the
-stabilized operators on `U` and on the cylinder and `θ > 0`, there is `R₁` such that for every
-`a ≥ R₁` the elements of `E₁` have their parts beyond the height `a` of the chart, and the elements
-of `E₂` their parts on `s < 1 - a`, at most `θ` times their norms. -/
+/-- *Uniformly small tails of the kernels.* For finite-dimensional kernels $`E_1` and $`E_2` of the
+stabilized operators on {lean}`U` and on the cylinder and $`\theta > 0`, there is $`R_1` such that
+for every $`a \ge R_1` the elements of $`E_1` have their parts beyond the height $`a` of the chart,
+and the elements of $`E_2` their parts on $`s < 1 - a`, at most {lean}`θ` times their norms. -/
 private theorem exists_forall_ge_norm_indicatorMultiplication_ker_le
     {M N : ℝ × ℝ → V × V × V →L[ℝ] W}
     {ι₁ : S₁ →L[ℝ] Lp W 2 (volume.restrict U)} {ι₂ : S₂ →L[ℝ] Lp W 2 stripMeasure}
@@ -546,10 +570,10 @@ section Injective
 
 variable {β : ℝ × ℝ → ℝ} {Tr : CylinderSobolev.H1 V →L[ℝ] ConformalSobolev.H1 V U ρ} {τ a : ℝ}
 
-/-- **The pregluing bounds the pair of kernel elements.** If the pregluing of `(k₁, k₂)` has norm at
-most `X`, and the parts of the element `k₁` on `U` beyond the heights `R / 2` and `R + 1` and the
-part of the cylinder element `k₂` on `s < 1 - R` are at most `θ ‖(k₁, k₂)‖`, then
-`‖(k₁, k₂)‖ ≤ 2 X + 3 θ ‖(k₁, k₂)‖`. -/
+/-- *The pregluing bounds the pair of kernel elements.* If the pregluing of $`(k_1, k_2)` has norm
+at most {lean}`X`, and the parts of the element {lean}`k₁` on {lean}`U` beyond the heights $`R / 2`
+and $`R + 1` and the part of the cylinder element {lean}`k₂` on $`s < 1 - R` are at most
+$`\theta \|(k_1, k_2)\|`, then $`\|(k_1, k_2)\| \le 2 X + 3 \theta \|(k_1, k_2)\|`. -/
 private theorem norm_le_of_norm_endPreglue_le
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -597,10 +621,11 @@ private theorem norm_le_of_norm_endPreglue_le
   refine norm_prod_le_iff.2 ⟨norm_prod_le_iff.2 ⟨?_, ?_⟩, norm_prod_le_iff.2 ⟨?_, ?_⟩⟩ <;>
     linarith
 
-/-- Two elements of the kernels of the stabilized pieces whose pregluing `p` satisfies
-`p = Q (A' p)` vanish, once the pregluing error is small compared with `‖Q‖` and the tails of the
-elements on `U` beyond the neck and of the cylinder elements before it are small: the pregluing is
-then bounded by `‖Q‖` times its small error, and it controls both elements up to their tails. -/
+/-- Two elements of the kernels of the stabilized pieces whose pregluing $`p` satisfies
+$`p = Q(A'(p))` vanish, once the pregluing error is small compared with $`\|Q\|` and the tails of
+the elements on {lean}`U` beyond the neck and of the cylinder elements before it are small: the
+pregluing is then bounded by $`\|Q\|` times its small error, and it controls both elements up to
+their tails. -/
 private theorem eq_zero_of_endPreglue_eq
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -678,9 +703,10 @@ private theorem eq_zero_of_endPreglue_eq
   have hN0 : Nk ≤ 0 := by nlinarith [key, hsmall]
   exact ⟨norm_le_zero_iff.1 (hN₁.trans hN0), norm_le_zero_iff.1 (hN₂.trans hN0)⟩
 
-/-- The arithmetic of the injectivity of the gluing map: with `θ = 1 / (64 (C' + 1) (Bd + 1))`,
-`δ = 1 / (64 (C' + 1) (τ + 2))`, `ε₀ = 1 / (64 (C' + 1))` and `R ≥ 64 (C' + 1) L B' τ + 1`, the
-pregluing error times twice a right inverse of norm at most `C'`, plus three tails, is below `1`. -/
+/-- The arithmetic of the injectivity of the gluing map: with
+$`\theta = 1 / (64 (C' + 1) (Bd + 1))`, $`\delta = 1 / (64 (C' + 1) (\tau + 2))`,
+$`\varepsilon_0 = 1 / (64 (C' + 1))` and $`R \ge 64 (C' + 1) L B' \tau + 1`, the pregluing error
+times twice a right inverse of norm at most {lean}`C'`, plus three tails, is below $`1`. -/
 private theorem endGluingKer_arith {X C' Bd τ L B' R δ θ ε₀ : ℝ} (hX0 : 0 ≤ X) (hX : X ≤ C')
     (hBd : 0 ≤ Bd) (hτ : 0 ≤ τ) (hR : 0 < R) (hθ : θ = 1 / (64 * (C' + 1) * (Bd + 1)))
     (hδ : δ = 1 / (64 * (C' + 1) * (τ + 2)))
@@ -711,28 +737,33 @@ private theorem endGluingKer_arith {X C' Bd τ L B' R δ θ ε₀ : ℝ} (hX0 : 
   calc _ ≤ 2 * X * (6 * u) + 3 * θ := by gcongr
     _ < 1 := by nlinarith
 
-/-- **The gluing map at an end is injective for long necks.** Let `φ` be a conformal band chart of
-a domain `U` of the plane, and let `Tr : W^{1,2}(ℝ × S¹, V) → W^{1,2}_0(U, V)` be a far-end
-transfer: on `L²` jets it is the transfer along `φ` with a cutoff `β` whose jet coefficient is
-essentially bounded by `τ` and, beyond some height `a`, is that of the cutoff `1`. Suppose that the
-conformal scale `r` and the weight `ρ` satisfy `r √ρ ≥ 1` beyond the height `a`. Let `D` be a
-first-order operator on `U`, realized from `W^{1,2}_0(U, V)` to `L²(U, W)` through an essentially
-bounded coefficient field `M` on the conformal jets of `ρ`, and let `D_N` be a first-order operator
-on the cylinder `ℝ × S¹` with an essentially bounded coefficient field `N`, whose ends match: read
-along `φ`, the coefficient field of `D` converges to `G(t)` as `s → +∞`, and `N(s, t)` converges
-to `G(t)` as `s → -∞`, uniformly in `t`. Let `ι₁ : S₁ → L²(U)` and `ι₂ : S₂ → L²` be bounded
-linear maps, the sections `ι₂ σ₂` vanishing for `s < -T`, and suppose that the kernels `E₁` and
-`E₂` of the stabilized operators `(ξ, σ) ↦ D ξ + ι₁ σ` and `(ξ, σ) ↦ D_N ξ + ι₂ σ` are
-finite-dimensional.
+/-- *The gluing map at an end is injective for long necks.* Let $`\varphi` be a conformal band chart
+of a domain {lean}`U` of the plane, and let
+$`\operatorname{Tr} : W^{1,2}(\mathbb{R} \times S^1, V) \to W^{1,2}_0(U, V)` be a far-end transfer:
+on $`L^2` jets it is the transfer along $`\varphi` with a cutoff {lean}`β` whose jet coefficient is
+essentially bounded by {lean}`τ` and, beyond some height {lean}`a`, is that of the cutoff $`1`.
+Suppose that the conformal scale $`r` and the weight {lean}`ρ` satisfy $`r \sqrt{\rho} \ge 1` beyond
+the height {lean}`a`. Let $`D` be a first-order operator on {lean}`U`, realized from
+$`W^{1,2}_0(U, V)` to $`L^2(U, W)` through an essentially bounded coefficient field {lean}`M` on the
+conformal jets of {lean}`ρ`, and let $`D_N` be a first-order operator on the cylinder
+$`\mathbb{R} \times S^1` with an essentially bounded coefficient field {lean}`N`, whose ends match:
+read along $`\varphi`, the coefficient field of $`D` converges to $`G(t)` as $`s \to +\infty`, and
+$`N(s, t)` converges to $`G(t)` as $`s \to -\infty`, uniformly in $`t`. Let
+$`\iota_1 : S_1 \to L^2(U)` and $`\iota_2 : S_2 \to L^2` be bounded linear maps, the sections
+$`\iota_2 \sigma_2` vanishing for $`s < -T`, and suppose that the kernels $`E_1` and $`E_2` of the
+stabilized operators $`(\xi, \sigma) \mapsto D \xi + \iota_1 \sigma` and
+$`(\xi, \sigma) \mapsto D_N \xi + \iota_2 \sigma` are finite-dimensional.
 
-Then for every bound `B` and every bound `C` there are `δ > 0` and `R₀` such that for every
-`R ≥ R₀` and every first-order operator `D'` on `U` whose coefficient field `M'` is bounded by `B`,
-is within `δ` of `M` where the height `s` is below `R`, and, read along `φ`, is within `δ` of the
-translate `N(s - 2R, t)` where `s ≥ R`, almost everywhere, the gluing map `E₁ × E₂ → E'`
-(`TauCeti.ConformalBandChart.endGluingKerMap`) into the kernel `E'` of the stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)`, along any right inverse of norm at most `C`, is injective.
-Right inverses bounded independently of `R` exist when the stabilized pieces are onto
-(`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`). -/
+Then for every bound {lean}`B` and every bound {lean}`C` there are $`\delta > 0` and $`R_0` such
+that for every $`R \ge R_0` and every first-order operator $`D'` on {lean}`U` whose coefficient
+field $`M'` is bounded by {lean}`B`, is within $`\delta` of {lean}`M` where the height $`s` is below
+$`R`, and, read along $`\varphi`, is within $`\delta` of the translate $`N(s - 2R, t)` where
+$`s \ge R`, almost everywhere, the gluing map $`E_1 \times E_2 \to E'`
+({name}`TauCeti.ConformalBandChart.endGluingKerMap`) into the kernel $`E'` of the stabilized
+operator $`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)`, along any right
+inverse of norm at most {lean}`C`, is injective. Right inverses bounded independently of $`R` exist
+when the stabilized pieces are onto
+({name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`). -/
 theorem exists_forall_ge_forall_endGluingKerMap_injective
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))
@@ -809,14 +840,15 @@ theorem exists_forall_ge_forall_endGluingKerMap_injective
   rfl
 
 variable [CompleteSpace W] in
-/-- **The kernel of the glued operator contains a copy of the kernels of the pieces.** Under the
-hypotheses of `exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`, suppose that
-`r √ρ ≥ 1` beyond the height `a` and that the kernels `E₁` and `E₂` of the stabilized operators on
-`U` and on the cylinder are finite-dimensional. Then for every bound `B` there are `δ > 0` and `R₀`
-such that for every `R ≥ R₀` and every `D'` as there whose stabilized operator
-`(ξ, σ₁, σ₂) ↦ D' ξ + j_R (σ₁, σ₂)` has a finite-dimensional kernel `E'`,
-`dim E₁ + dim E₂ ≤ dim E'`: the gluing map along a right inverse bounded independently of `R` is
-injective (`exists_forall_ge_forall_endGluingKerMap_injective`). -/
+/-- *The kernel of the glued operator contains a copy of the kernels of the pieces.* Under the
+hypotheses of {name}`exists_forall_ge_exists_rightInverse_coprod_jetOperator_endGluing`, suppose
+that $`r \sqrt{\rho} \ge 1` beyond the height {lean}`a` and that the kernels $`E_1` and $`E_2` of
+the stabilized operators on {lean}`U` and on the cylinder are finite-dimensional. Then for every
+bound {lean}`B` there are $`\delta > 0` and $`R_0` such that for every $`R \ge R_0` and every $`D'`
+as there whose stabilized operator
+$`(\xi, \sigma_1, \sigma_2) \mapsto D' \xi + j_R (\sigma_1, \sigma_2)` has a finite-dimensional
+kernel $`E'`, $`\dim E_1 + \dim E_2 \le \dim E'`: the gluing map along a right inverse bounded
+independently of $`R` is injective ({name}`exists_forall_ge_forall_endGluingKerMap_injective`). -/
 theorem exists_forall_ge_finrank_add_finrank_le_finrank_ker_endGluing
     (hTr : ∀ x, (Tr x : Lp (V × V × V) 2 (volume.restrict U)) =
       Φ.transfer ρ β (x : Lp (V × V × V) 2 stripMeasure))

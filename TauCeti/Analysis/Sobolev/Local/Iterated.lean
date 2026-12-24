@@ -8,26 +8,28 @@ module
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 public import TauCeti.Topology.Sets.Opens
 
+set_option doc.verso true
+
 /-!
 # Local Sobolev classes of arbitrary order
 
-`TauCeti.MemWkpLoc p U k f μ` requires weak Fréchet derivatives through order `k` on
-`interior U`, each locally `Lᵖ` on `U`. On open sets this is the usual local Bochner Sobolev
-class. On sets with boundary, the local bounds include compact sets reaching the boundary,
-while the weak derivative identities use tests in the interior.
+{forward_lean}`TauCeti.MemWkpLoc p U k f μ` requires weak Fréchet derivatives through order
+$`k` on $`\operatorname{interior}(U)`, each locally $`L^p` on $`U`. On open sets this is the usual
+local Bochner Sobolev class. On sets with boundary, the local bounds include compact sets reaching
+the boundary, while the weak derivative identities use tests in the interior.
 
 The domain is any real normed space with a measure, and derivatives take values in iterated
-continuous linear maps. At order zero the condition is local `Lᵖ` membership. At positive
+continuous linear maps. At order zero the condition is local $`L^p` membership. At positive
 order it retains the completeness requirement of the weak derivative predicate. No global
 integrability or boundary trace is imposed. The first-order class on open sets agrees with
-`TauCeti.MemW1pLoc`.
+{name}`TauCeti.MemW1pLoc`.
 
 The characterization by global Sobolev membership on relatively compact subdomains is in
-`TauCeti.Analysis.Sobolev.Local.Wkp.Bochner`.
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Wkp.Bochner`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.5 (weak derivatives of Bochner functions).
 -/
 
@@ -44,10 +46,10 @@ variable {E : Type u} {F : Type (max u v)}
   [NormedAddCommGroup F] [NormedSpace ℝ F] {μ : Measure E}
   {p : ENNReal} {U : Set E} {f : E → F}
 
-/-- The iterated weak derivatives through order `k` exist on `interior U` and are `Lᵖ` on
-every compact subset of `U`, including compact sets reaching its boundary.
-The first derivative takes values in `E →L[ℝ] F`; higher derivatives iterate this construction.
-No integrability at infinity or boundary trace is required. -/
+/-- The iterated weak derivatives through order {lean}`k` exist on {lean}`interior U` and are $`L^p`
+on every compact subset of {lean}`U`, including compact sets reaching its boundary. The first
+derivative takes values in {lean}`E →L[ℝ] F`; higher derivatives iterate this construction. No
+integrability at infinity or boundary trace is required. -/
 def MemWkpLoc (p : ENNReal) (U : Set E) (k : ℕ) {F : Type (max u v)}
     [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F)
     (μ : Measure E := by volume_tac) : Prop :=
@@ -58,7 +60,7 @@ def MemWkpLoc (p : ENNReal) (U : Set E) (k : ℕ) {F : Type (max u v)}
 
 variable {Ω : Opens E} {k l : ℕ}
 
-/-- At order zero the local Sobolev class is exactly the local `Lᵖ` class. -/
+/-- At order zero the local Sobolev class is exactly the local $`L^p` class. -/
 @[simp]
 theorem memWkpLoc_zero_iff : MemWkpLoc p U 0 f μ ↔ MemLpLoc p U f μ := Iff.rfl
 
@@ -72,7 +74,7 @@ theorem memWkpLoc_succ_iff_of_isOpen : MemWkpLoc p Ω (k + 1) f μ ↔ MemLpLoc 
     ∃ D : E → E →L[ℝ] F, HasWeakFDerivOn μ Ω f D ∧ MemWkpLoc p Ω k D μ := by
   simp only [memWkpLoc_succ_iff, Opens.interior_coe]
 
-/-- Every local Sobolev function is locally `Lᵖ`. -/
+/-- Every local Sobolev function is locally $`L^p`. -/
 theorem MemWkpLoc.memLpLoc (hf : MemWkpLoc p U k f μ) : MemLpLoc p U f μ := by
   cases k with
   | zero => exact hf
@@ -99,7 +101,7 @@ theorem MemWkpLoc.completeSpace_of_ne_zero (hf : MemWkpLoc p U k f μ) (hk : k �
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
   exact hf.completeSpace
 
-/-- On an open domain, the order-one local Sobolev class is `MemW1pLoc`. -/
+/-- On an open domain, the order-one local Sobolev class is {name}`MemW1pLoc`. -/
 @[simp]
 theorem memWkpLoc_one_iff_memW1pLoc :
     MemWkpLoc p Ω 1 f μ ↔ MemW1pLoc p Ω f μ := by

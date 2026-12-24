@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.Sobolev.W1p.Zero
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.MeasureTheory.Function.Lp.IntermediateExponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From interpolation in space to parabolic interpolation
 
-Let `u(t)` be a family in `W^{1,2}_0(Ω)`, indexed by a measure space, with `u ∈ L^∞(L²)` and
-`∇u ∈ L²(L²)`. For the time interval `(0, T)` this is the energy class of a parabolic equation. An
-interpolation inequality in space bounds some quantity `g(t)`, such as `‖u(t)‖_q`, by
-`C ‖u(t)‖₂ ^ (1 - θ) ‖∇u(t)‖₂ ^ θ` at each time. By Hölder's inequality in time, `g` is then in
-`L^r` for `1 / r = θ / 2`, with
+Let $`u(t)` be a family in $`W^{1,2}_0(\Omega)`, indexed by a measure space, with
+$`u \in L^{\infty}(L^2)` and $`\nabla u \in L^2(L^2)`. For the time interval $`(0, T)` this is the
+energy class of a parabolic equation. An interpolation inequality in space bounds some quantity
+$`g(t)`, such as $`\|u(t)\|_q`, by $`C \|u(t)\|_2^{1 - \theta} \|\nabla u(t)\|_2^{\theta}` at each
+time. By Hölder's inequality in time, $`g` is then in $`L^r` for $`1 / r = \theta / 2`, with
 
-`‖g‖_{L^r} ≤ C ‖u‖_{L^∞(L²)} ^ (1 - θ) ‖∇u‖_{L²(L²)} ^ θ`.
+$`\|g\|_{L^r} \le C \|u\|_{L^{\infty}(L^2)}^{1 - \theta} \|\nabla u\|_{L^2(L^2)}^{\theta}`.
 
 The dimension of the space plays no role in this step. It enters through the inequality in space,
 which is the Gagliardo–Nirenberg inequality of
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/L2.lean` in dimension at least three, and of
-`TauCeti/Analysis/Sobolev/GagliardoNirenberg/Planar.lean` in dimension two.
+{module -checked}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.L2` in dimension at least three, and
+of {module -checked}`TauCeti.Analysis.Sobolev.GagliardoNirenberg.Planar` in dimension two.
 
 ## Main results
 
-* `TauCeti.W1p0.eLpNorm_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_ae_le`: the bound.
-* `TauCeti.W1p0.memLp_of_ae_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow`: `g ∈ L^r`.
+* {forward}`TauCeti.W1p0.eLpNorm_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_ae_le`: the
+  bound.
+* {forward}`TauCeti.W1p0.memLp_of_ae_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow`: $`g \in L^r`.
 -/
 
 public section
@@ -41,15 +45,16 @@ open scoped ENNReal NNReal
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Hölder's inequality in time for the energy class.** Let `0 ≤ θ ≤ 1` and `1 / r = θ / 2`. Let
-`u` be an almost everywhere strongly measurable family in `W^{1,2}_0(Ω)`, indexed by a measure
-space. If `‖g t‖ ≤ C ‖u t‖₂ ^ (1 - θ) ‖∇(u t)‖₂ ^ θ` for almost every `t`, then
+/-- *Hölder's inequality in time for the energy class.* Let $`0 \le \theta \le 1` and
+$`1 / r = \theta / 2`. Let {lean}`u` be an almost everywhere strongly measurable family in
+$`W^{1,2}_0(\Omega)`, indexed by a measure space. If
+$`\|g(t)\| \le C \|u(t)\|_2^{1 - \theta} \|\nabla(u(t))\|_2^{\theta}` for almost every $`t`, then
 
-`‖g‖_{L^r} ≤ C ‖u‖_{L^∞(L²)} ^ (1 - θ) ‖∇u‖_{L²(L²)} ^ θ`.
+$`\|g\|_{L^r} \le C \|u\|_{L^{\infty}(L^2)}^{1 - \theta} \|\nabla u\|_{L^2(L^2)}^{\theta}`.
 
 This turns an interpolation inequality in space into a parabolic interpolation inequality. It is
-the case `p₀ = ∞`, `p₁ = 2` of
-`MeasureTheory.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le`. -/
+the case $`p_0 = \infty`, $`p_1 = 2` of
+{name}`MeasureTheory.eLpNorm_le_mul_eLpNorm_rpow_mul_eLpNorm_rpow_of_ae_le`. -/
 theorem W1p0.eLpNorm_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_ae_le
     {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε] [ContinuousENorm ε] {ν : Measure α}
     {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {r : ℝ≥0∞} (hr : r⁻¹ = ENNReal.ofReal (θ / 2)) {C : ℝ≥0}
@@ -63,9 +68,10 @@ theorem W1p0.eLpNorm_le_mul_eLpNorm_value_rpow_mul_eLpNorm_gradient_rpow_of_ae_l
     (W1p0.aestronglyMeasurable_value hu) (W1p0.aestronglyMeasurable_gradient hu) h
   simpa [hr, div_eq_mul_inv] using ENNReal.ofReal_div_of_pos (x := θ) two_pos
 
-/-- A function `g` of time with `‖g t‖ ≤ C ‖u t‖₂ ^ (1 - θ) ‖∇(u t)‖₂ ^ θ`, where `u` is a family
-in `W^{1,2}_0(Ω)`, lies in `L^r`, `1 / r = θ / 2`, provided `u ∈ L^∞(L²)` when `θ < 1` and
-`∇u ∈ L²(L²)` when `0 < θ`. -/
+/-- A function {lean}`g` of time with
+$`\|g(t)\| \le C \|u(t)\|_2^{1 - \theta} \|\nabla(u(t))\|_2^{\theta}`, where {lean}`u` is a family
+in $`W^{1,2}_0(\Omega)`, lies in $`L^r`, $`1 / r = \theta / 2`, provided $`u \in L^{\infty}(L^2)`
+when $`\theta < 1` and $`\nabla u \in L^2(L^2)` when $`0 < \theta`. -/
 theorem W1p0.memLp_of_ae_le_mul_enorm_value_rpow_mul_enorm_gradient_rpow
     {α ε : Type*} [MeasurableSpace α] [TopologicalSpace ε] [ContinuousENorm ε] {ν : Measure α}
     {θ : ℝ} (hθ : θ ∈ Icc (0 : ℝ) 1) {r : ℝ≥0∞} (hr : r⁻¹ = ENNReal.ofReal (θ / 2)) {C : ℝ≥0}

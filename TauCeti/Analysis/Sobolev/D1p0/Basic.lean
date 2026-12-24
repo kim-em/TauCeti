@@ -8,69 +8,78 @@ module
 public import TauCeti.Analysis.Sobolev.Embedding
 public import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The homogeneous Sobolev space `D^{1,p}_0(Ω)`
+# The homogeneous Sobolev space $`D^{1,p}_0(\Omega)`
 
-This file constructs the homogeneous Sobolev space `D^{1,p}_0(Ω)`: the completion of the test
-functions `C_c^∞(Ω)` for the gradient norm `‖∇φ‖_p` alone, with no `Lᵖ` norm of `φ` itself. On
-the whole space `Ω = E`, with `p = 2` and `n = dim E ≥ 3`, this is the space `D^{1,2}(ℝⁿ)` on which
-the sharp Sobolev inequality `aₙ ∫ |∇u|² ≥ Y(Sⁿ) ‖u‖²_{2n/(n-2)}` of the Yamabe problem is stated,
-and on which its extremals, the bubbles, are classified. It is the natural domain of that
-inequality rather than `W^{1,2}(ℝⁿ)`: neither side involves `‖u‖₂`, both are invariant under the
-dilations `u ↦ λ^{(n-2)/2} u(λ ·)`, and the bubbles are not square integrable in dimensions `3`
-and `4`.
+This file constructs the homogeneous Sobolev space $`D^{1,p}_0(\Omega)`: the completion of the test
+functions $`C_c^{\infty}(\Omega)` for the gradient norm $`\|\nabla\varphi\|_p` alone, with no $`L^p`
+norm of $`\varphi` itself. On the whole space $`\Omega = E`, with $`p = 2` and $`n = \dim E \ge 3`,
+this is the space $`D^{1,2}(\mathbb{R}^n)` on which the sharp Sobolev inequality
+$`a_n \int |\nabla u|^2 \ge Y(S^n) \|u\|^2_{2n/(n-2)}` of the Yamabe problem is stated, and on which
+its extremals, the bubbles, are classified. It is the natural domain of that inequality rather than
+$`W^{1,2}(\mathbb{R}^n)`: neither side involves $`\|u\|_2`, both are invariant under the dilations
+$`u \mapsto \lambda^{(n-2)/2} u(\lambda \cdot)`, and the bubbles are not square integrable in
+dimensions $`3` and $`4`.
 
 ## The construction
 
-The space is realized concretely as the closure `TauCeti.d1p0Submodule` of the gradients `∇φ` of
-test functions in `Lᵖ(Ω, E)`. An element is therefore recorded by its gradient field, the norm of
-`TauCeti.D1p0` is exactly the `Lᵖ` norm of that gradient, the space is complete, and for `p = 2` it
-is a Hilbert space with inner product `⟪u, v⟫ = ∫_Ω ⟪∇u, ∇v⟫`, inherited from `L²(Ω, E)`. The
-construction only assumes the measure finite on compact sets, for which `‖∇φ‖_p` is merely a
-seminorm on `C_c^∞(Ω)`. When the measure has full support, for instance a Haar measure, and `E`
-has positive dimension, it is a norm, and the closure is the completion of `C_c^∞(Ω)` for it. In
-general the closure is the completion of the quotient of `C_c^∞(Ω)` by the kernel of the
-seminorm.
+The space is realized concretely as the closure {forward}`TauCeti.d1p0Submodule` of the gradients
+$`\nabla\varphi` of test functions in $`L^p(\Omega, E)`. An element is therefore recorded by its
+gradient field, the norm of {forward}`TauCeti.D1p0` is exactly the $`L^p` norm of that gradient, the
+space is complete, and for $`p = 2` it is a Hilbert space with inner product
+$`\langle u, v\rangle = \int_\Omega \langle \nabla u, \nabla v\rangle`, inherited from
+$`L^2(\Omega, E)`. The construction only assumes the measure finite on compact sets, for which
+$`\|\nabla\varphi\|_p` is merely a seminorm on $`C_c^{\infty}(\Omega)`. When the measure has full
+support, for instance a Haar measure, and $`E` has positive dimension, it is a norm, and the closure
+is the completion of $`C_c^{\infty}(\Omega)` for it. In general the closure is the completion of the
+quotient of $`C_c^{\infty}(\Omega)` by the kernel of the seminorm.
 
 ## The Sobolev embedding
 
 That an element of the completion is a function at all is the content of the
-Gagliardo--Nirenberg--Sobolev inequality `‖φ‖_{p⋆} ≤ C ‖∇φ‖_p`, for `1 ≤ p` and the Sobolev
-conjugate `1/p⋆ + 1/n = 1/p` with `p⋆ ≠ ∞`. It extends `φ ↦ φ` to a continuous linear map
-`TauCeti.D1p0.sobolevEmbeddingL : D^{1,p}_0(Ω) →L[ℝ] L^{p⋆}(Ω)`. The extension is not formal in
-one respect: injectivity. An `L^{p⋆}` limit of test functions whose gradients converge in `Lᵖ`
-has the limit of the gradients as its weak gradient
-(`TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL`), because the integration-by-parts identities
-against a fixed test function pass to the limit in both exponents at once. Since weak gradients
-are unique, a vanishing image forces a vanishing gradient, so the map is injective
-(`TauCeti.D1p0.sobolevEmbeddingL_injective`): `D^{1,p}_0(Ω)` is a space of `L^{p⋆}` functions with
-`Lᵖ` weak gradients, not merely an abstract completion.
+Gagliardo--Nirenberg--Sobolev inequality $`\|\varphi\|_{p^\star} \le C \|\nabla\varphi\|_p`, for
+$`1 \le p` and the Sobolev conjugate $`1/p^\star + 1/n = 1/p` with $`p^\star \ne \infty`. It extends
+$`\varphi \mapsto \varphi` to a continuous $`\mathbb{R}`-linear map
+{forward}`TauCeti.D1p0.sobolevEmbeddingL` from $`D^{1,p}_0(\Omega)` to $`L^{p^\star}(\Omega)`. The
+extension is not formal in one respect: injectivity. An $`L^{p^\star}` limit of test functions
+whose gradients converge in $`L^p` has the limit of the gradients as its weak gradient
+({forward}`TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL`), because the integration-by-parts
+identities against a fixed test function pass to the limit in both exponents at once. Since weak
+gradients are unique, a vanishing image forces a vanishing gradient, so the map is injective
+({forward}`TauCeti.D1p0.sobolevEmbeddingL_injective`): $`D^{1,p}_0(\Omega)` is a space of
+$`L^{p^\star}` functions with $`L^p` weak gradients, not merely an abstract completion.
 
 ## Main declarations
 
-* `TauCeti.d1p0Submodule` and `TauCeti.D1p0`: the space `D^{1,p}_0(Ω)`, complete for the
-  gradient norm, with the dense linear map `TauCeti.D1p0.ofTestFunctionₗ` from the test
-  functions (`TauCeti.D1p0.denseRange_ofTestFunctionₗ`, `TauCeti.D1p0.norm_ofTestFunctionₗ`).
-* `TauCeti.mapsTo_d1p0Submodule` and `TauCeti.D1p0.ofLpEquiv`: a linear isometric equivalence of
-  `Lᵖ(Ω, E)` that maps test-function gradients to test-function gradients, as does its inverse,
-  restricts to `D^{1,p}_0(Ω)`. Translations and dilations of the whole space act this way.
-* `TauCeti.D1p0.inner_def` and `TauCeti.D1p0.inner_ofTestFunctionₗ`: the Hilbert space structure
-  of `D^{1,2}_0(Ω)`.
-* `TauCeti.D1p0.sobolevEmbeddingL`: the Sobolev embedding `D^{1,p}_0(Ω) →L[ℝ] L^{p⋆}(Ω)`, with
-  `TauCeti.D1p0.sobolevEmbeddingL_ofTestFunctionₗ` (it is the identity on test functions),
-  `TauCeti.D1p0.norm_sobolevEmbeddingL_le` (the Gagliardo--Nirenberg--Sobolev bound),
-  `TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL` (the element is the weak gradient of its
-  image) and `TauCeti.D1p0.sobolevEmbeddingL_injective`.
+* {forward}`TauCeti.d1p0Submodule` and {forward}`TauCeti.D1p0`: the space $`D^{1,p}_0(\Omega)`,
+  complete for the gradient norm, with the dense linear map {forward}`TauCeti.D1p0.ofTestFunctionₗ`
+  from the test functions ({forward}`TauCeti.D1p0.denseRange_ofTestFunctionₗ`,
+  {forward}`TauCeti.D1p0.norm_ofTestFunctionₗ`).
+* {forward}`TauCeti.mapsTo_d1p0Submodule` and {forward}`TauCeti.D1p0.ofLpEquiv`: a linear isometric
+  equivalence of $`L^p(\Omega, E)` that maps test-function gradients to test-function gradients, as
+  does its inverse, restricts to $`D^{1,p}_0(\Omega)`. Translations and dilations of the whole space
+  act this way.
+* {forward}`TauCeti.D1p0.inner_def` and {forward}`TauCeti.D1p0.inner_ofTestFunctionₗ`: the Hilbert
+  space structure of $`D^{1,2}_0(\Omega)`.
+* {forward}`TauCeti.D1p0.sobolevEmbeddingL`: the Sobolev embedding
+  $`D^{1,p}_0(\Omega) \to L^{p^\star}(\Omega)`, continuous and $`\mathbb{R}`-linear, with
+  {forward}`TauCeti.D1p0.sobolevEmbeddingL_ofTestFunctionₗ` (it is the identity on test functions),
+  {forward}`TauCeti.D1p0.norm_sobolevEmbeddingL_le` (the Gagliardo--Nirenberg--Sobolev bound),
+  {forward}`TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL` (the element is the weak gradient of its
+  image) and {forward}`TauCeti.D1p0.sobolevEmbeddingL_injective`.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
-  Sections 8.2 and 8.3, for the homogeneous space `D¹(ℝⁿ)` of functions vanishing at infinity with
-  square-integrable gradient, and Sobolev's inequality on it.
-* M. Struwe, *Variational Methods*, 4th ed., Springer (2008), for `D^{1,2}_0(Ω)` as the completion
-  of `C_c^∞(Ω)` in the Dirichlet norm.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91, for
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
+  Sections 8.2 and 8.3, for the homogeneous space $`D^1(\mathbb{R}^n)` of functions vanishing at
+  infinity with square-integrable gradient, and Sobolev's inequality on it.
+* M. Struwe, _Variational Methods_, 4th ed., Springer (2008), for $`D^{1,2}_0(\Omega)` as the
+  completion of $`C_c^{\infty}(\Omega)` in the Dirichlet norm.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91, for
   the role of this space in the Yamabe problem.
 -/
 
@@ -87,21 +96,22 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} {Omega : Opens E} {p : ENNReal}
   [Fact (1 ≤ p)]
 
-/-! ### The space `D^{1,p}_0(Ω)` -/
+/-! ### The space $`D^{1,p}_0(\Omega)` -/
 
 section Space
 
 variable [IsFiniteMeasureOnCompacts mu]
 
-/-- **The homogeneous Sobolev space `D^{1,p}_0(Ω)`**, as a closed subspace of `Lᵖ(Ω, E)`: the
-closure of the gradients `∇φ` of the test functions `φ ∈ C_c^∞(Ω)`, each element being recorded
-by its gradient field. When `mu` has full support, for instance a Haar measure, and `E` has
-positive dimension, it is the completion of `C_c^∞(Ω)` for the gradient norm. -/
+/-- *The homogeneous Sobolev space $`D^{1,p}_0(\Omega)`*, as a closed subspace of $`L^p(\Omega, E)`:
+the closure of the gradients $`\nabla\varphi` of the test functions
+$`\varphi \in C_c^{\infty}(\Omega)`, each element being recorded by its gradient field. When
+{lean}`mu` has full support, for instance a Haar measure, and {lean}`E` has positive dimension, it
+is the completion of $`C_c^{\infty}(\Omega)` for the gradient norm. -/
 def d1p0Submodule (mu : Measure E) [IsFiniteMeasureOnCompacts mu] (Omega : Opens E) (p : ENNReal)
     [Fact (1 ≤ p)] : ClosedSubmodule ℝ (Lp E p (mu.restrict Omega)) :=
   (LinearMap.range (gradientTestFunctionLpₗ mu Omega p)).closure
 
-/-- `D^{1,p}_0(Ω)` is the closure of the set of gradients of test functions. -/
+/-- $`D^{1,p}_0(\Omega)` is the closure of the set of gradients of test functions. -/
 theorem coe_d1p0Submodule :
     (d1p0Submodule mu Omega p : Set (Lp E p (mu.restrict Omega))) =
       closure (Set.range (gradientTestFunctionLp (mu := mu) (Omega := Omega) p)) := by
@@ -109,28 +119,32 @@ theorem coe_d1p0Submodule :
   congr 2
   exact funext (gradientTestFunctionLpₗ_apply p)
 
-/-- **The homogeneous Sobolev space `D^{1,p}_0(Ω)`**, the closure in `Lᵖ(Ω, E)` of the gradients
-of the test functions `C_c^∞(Ω)`, which is their completion for the gradient norm `‖∇φ‖_p` when
-`mu` has full support and `E` has positive dimension. An element is its gradient field in
-`Lᵖ(Ω, E)`. For a Haar measure `mu` and a Sobolev conjugate `p⋆ ≠ ∞`, the function it represents
-is its image under `TauCeti.D1p0.sobolevEmbeddingL`. -/
+/-- *The homogeneous Sobolev space $`D^{1,p}_0(\Omega)`*, the closure in $`L^p(\Omega, E)` of the
+gradients of the test functions $`C_c^{\infty}(\Omega)`, which is their completion for the gradient
+norm $`\|\nabla\varphi\|_p` when {lean}`mu` has full support and {lean}`E` has positive dimension.
+An element is its gradient field in $`L^p(\Omega, E)`. For a Haar measure {lean}`mu` and a Sobolev
+conjugate $`p^\star \ne \infty`, the function it represents is its image under
+{forward}`TauCeti.D1p0.sobolevEmbeddingL`. -/
 abbrev D1p0 (mu : Measure E) [IsFiniteMeasureOnCompacts mu] (Omega : Opens E) (p : ENNReal)
     [Fact (1 ≤ p)] := (d1p0Submodule mu Omega p).toSubmodule
 
-/-- Shortcut instance for the norm of `D^{1,p}_0(Ω)`, inherited from `Lᵖ(Ω, E)`. Instance search
-can time out on it while the measure and the open set are still metavariables. -/
+/-- Shortcut instance for the norm of $`D^{1,p}_0(\Omega)`, inherited from $`L^p(\Omega, E)`.
+Instance search can time out on it while the measure and the open set are still metavariables. -/
 instance D1p0.instNormedAddCommGroup : NormedAddCommGroup (D1p0 mu Omega p) := inferInstance
 
-/-- Shortcut instance for the scalar action of `D^{1,p}_0(Ω)`, inherited from `Lᵖ(Ω, E)`. -/
+/-- Shortcut instance for the scalar action of $`D^{1,p}_0(\Omega)`, inherited from
+$`L^p(\Omega, E)`. -/
 instance D1p0.instNormedSpace : NormedSpace ℝ (D1p0 mu Omega p) := inferInstance
 
-/-- `D^{1,p}_0(Ω)` is complete: it is a closed subspace of the complete space `Lᵖ(Ω, E)`. -/
+/-- $`D^{1,p}_0(\Omega)` is complete: it is a closed subspace of the complete space
+$`L^p(\Omega, E)`. -/
 instance : CompleteSpace (D1p0 mu Omega p) :=
   (d1p0Submodule mu Omega p).isClosed.completeSpace_coe
 
-/-- **The test functions inside `D^{1,p}_0(Ω)`**: the dense linear map sending `φ ∈ C_c^∞(Ω)` to
-its gradient `∇φ`. It is injective when the gradient seminorm is a norm, for instance when `mu`
-has full support and `E` has positive dimension. -/
+/-- *The test functions inside $`D^{1,p}_0(\Omega)`*: the dense linear map sending
+$`\varphi \in C_c^{\infty}(\Omega)` to its gradient $`\nabla\varphi`. It is injective when the
+gradient seminorm is a norm, for instance when {lean}`mu` has full support and {lean}`E` has
+positive dimension. -/
 def D1p0.ofTestFunctionₗ (mu : Measure E) [IsFiniteMeasureOnCompacts mu] (Omega : Opens E)
     (p : ENNReal) [Fact (1 ≤ p)] : 𝓓(Omega, ℝ) →ₗ[ℝ] D1p0 mu Omega p where
   toFun phi := ⟨gradientTestFunctionLp p phi,
@@ -145,9 +159,9 @@ theorem D1p0.coe_ofTestFunctionₗ (phi : 𝓓(Omega, ℝ)) :
       gradientTestFunctionLp p phi := by
   simp [D1p0.ofTestFunctionₗ]
 
-/-- **Test gradients restrict into `D^{1,p}_0(Ω)`.** A class `f ∈ Lᵖ(mu; E)` equal on `Ω` to the
-gradient of a test function `φ ∈ C_c^∞(Ω)` lies in `D^{1,p}_0(Ω)` once moved to `Lᵖ(Ω, E)`, where
-that space lives. -/
+/-- *Test gradients restrict into $`D^{1,p}_0(\Omega)`.* A class $`f \in L^p(\mu; E)` equal on
+$`\Omega` to the gradient of a test function $`\varphi \in C_c^{\infty}(\Omega)` lies in
+$`D^{1,p}_0(\Omega)` once moved to $`L^p(\Omega, E)`, where that space lives. -/
 theorem LpToLpRestrictCLM_mem_d1p0Submodule_of_ae_eq_gradient {f : Lp E p mu}
     (phi : 𝓓(Omega, ℝ)) (hf : f =ᵐ[mu.restrict Omega] ∇ (phi : E → ℝ)) :
     LpToLpRestrictCLM E E ℝ mu p (Omega : Set E) f ∈ d1p0Submodule mu Omega p := by
@@ -161,13 +175,13 @@ theorem LpToLpRestrictCLM_mem_d1p0Submodule_of_ae_eq_gradient {f : Lp E p mu}
   rw [heq]
   exact (D1p0.ofTestFunctionₗ mu Omega p phi).property
 
-/-- The norm of a test function in `D^{1,p}_0(Ω)` is the `Lᵖ` norm of its derivative. -/
+/-- The norm of a test function in $`D^{1,p}_0(\Omega)` is the $`L^p` norm of its derivative. -/
 theorem D1p0.norm_ofTestFunctionₗ (phi : 𝓓(Omega, ℝ)) :
     ‖D1p0.ofTestFunctionₗ mu Omega p phi‖ = (eLpNorm (fderiv ℝ (phi : E → ℝ)) p mu).toReal := by
   rw [← Submodule.norm_coe, D1p0.coe_ofTestFunctionₗ, ← toReal_eNorm,
     enorm_gradientTestFunctionLp_eq_eLpNorm_fderiv]
 
-/-- The test functions are dense in `D^{1,p}_0(Ω)`. -/
+/-- The test functions are dense in $`D^{1,p}_0(\Omega)`. -/
 theorem D1p0.denseRange_ofTestFunctionₗ : DenseRange (D1p0.ofTestFunctionₗ mu Omega p) := by
   intro u
   have hu : (u : Lp E p (mu.restrict Omega)) ∈ (d1p0Submodule mu Omega p : Set _) := u.property
@@ -177,8 +191,8 @@ theorem D1p0.denseRange_ofTestFunctionₗ : DenseRange (D1p0.ofTestFunctionₗ m
   convert hu using 3
   exact funext D1p0.coe_ofTestFunctionₗ
 
-/-- A continuous map of `Lᵖ(Ω, E)` that sends the gradient of every test function to the gradient
-of a test function preserves `D^{1,p}_0(Ω)`. -/
+/-- A continuous map of $`L^p(\Omega, E)` that sends the gradient of every test function to the
+gradient of a test function preserves $`D^{1,p}_0(\Omega)`. -/
 theorem mapsTo_d1p0Submodule {T : Lp E p (mu.restrict Omega) → Lp E p (mu.restrict Omega)}
     (hT : Continuous T)
     (hgrad : ∀ phi : 𝓓(Omega, ℝ), ∃ psi : 𝓓(Omega, ℝ),
@@ -190,8 +204,8 @@ theorem mapsTo_d1p0Submodule {T : Lp E p (mu.restrict Omega) → Lp E p (mu.rest
   obtain ⟨psi, h⟩ := hgrad phi
   exact h ▸ mem_range_self psi
 
-/-- A linear isometric equivalence of `Lᵖ(Ω, E)` which, together with its inverse, preserves
-`D^{1,p}_0(Ω)` restricts to a linear isometric equivalence of `D^{1,p}_0(Ω)`. -/
+/-- A linear isometric equivalence of $`L^p(\Omega, E)` which, together with its inverse, preserves
+$`D^{1,p}_0(\Omega)` restricts to a linear isometric equivalence of $`D^{1,p}_0(\Omega)`. -/
 def D1p0.ofLpEquiv (T : Lp E p (mu.restrict Omega) ≃ₗᵢ[ℝ] Lp E p (mu.restrict Omega))
     (hT : MapsTo T (d1p0Submodule mu Omega p : Set _) (d1p0Submodule mu Omega p : Set _))
     (hT' : MapsTo T.symm (d1p0Submodule mu Omega p : Set _) (d1p0Submodule mu Omega p : Set _)) :
@@ -204,7 +218,7 @@ def D1p0.ofLpEquiv (T : Lp E p (mu.restrict Omega) ≃ₗᵢ[ℝ] Lp E p (mu.res
   map_smul' _ _ := Subtype.ext (map_smul T _ _)
   norm_map' u := T.norm_map (u : Lp E p (mu.restrict Omega))
 
-/-- The restriction `TauCeti.D1p0.ofLpEquiv` acts on the recorded gradient by the original
+/-- The restriction {name}`TauCeti.D1p0.ofLpEquiv` acts on the recorded gradient by the original
 equivalence. -/
 @[simp]
 theorem D1p0.coe_ofLpEquiv (T : Lp E p (mu.restrict Omega) ≃ₗᵢ[ℝ] Lp E p (mu.restrict Omega))
@@ -214,8 +228,8 @@ theorem D1p0.coe_ofLpEquiv (T : Lp E p (mu.restrict Omega) ≃ₗᵢ[ℝ] Lp E p
     (D1p0.ofLpEquiv T hT hT' u : Lp E p (mu.restrict Omega)) = T u :=
   (rfl)
 
-/-- The inverse of the restriction `TauCeti.D1p0.ofLpEquiv` acts on the recorded gradient by the
-inverse of the original equivalence. -/
+/-- The inverse of the restriction {name}`TauCeti.D1p0.ofLpEquiv` acts on the recorded gradient by
+the inverse of the original equivalence. -/
 @[simp]
 theorem D1p0.coe_ofLpEquiv_symm
     (T : Lp E p (mu.restrict Omega) ≃ₗᵢ[ℝ] Lp E p (mu.restrict Omega))
@@ -225,15 +239,17 @@ theorem D1p0.coe_ofLpEquiv_symm
     ((D1p0.ofLpEquiv T hT hT').symm u : Lp E p (mu.restrict Omega)) = T.symm u :=
   (rfl)
 
-/-! ### The Hilbert space `D^{1,2}_0(Ω)` -/
+/-! ### The Hilbert space $`D^{1,2}_0(\Omega)` -/
 
-/-- The inner product of `D^{1,2}_0(Ω)` is the Dirichlet inner product `∫_Ω ⟪∇u, ∇v⟫`. -/
+/-- The inner product of $`D^{1,2}_0(\Omega)` is the Dirichlet inner product
+$`\int_\Omega \langle \nabla u, \nabla v\rangle`. -/
 theorem D1p0.inner_def (u v : D1p0 mu Omega 2) :
     ⟪u, v⟫_ℝ = ∫ x in Omega, ⟪(u : Lp E 2 (mu.restrict Omega)) x,
       (v : Lp E 2 (mu.restrict Omega)) x⟫_ℝ ∂mu := by
   rw [Submodule.coe_inner, L2.inner_def]
 
-/-- On test functions, the inner product of `D^{1,2}_0(Ω)` is `∫ ⟪∇φ, ∇ψ⟫`. -/
+/-- On test functions, the inner product of $`D^{1,2}_0(\Omega)` is
+$`\int \langle \nabla\varphi, \nabla\psi\rangle`. -/
 theorem D1p0.inner_ofTestFunctionₗ (phi psi : 𝓓(Omega, ℝ)) :
     ⟪D1p0.ofTestFunctionₗ mu Omega 2 phi, D1p0.ofTestFunctionₗ mu Omega 2 psi⟫_ℝ =
       ∫ x, ⟪∇ (phi : E → ℝ) x, ∇ (psi : E → ℝ) x⟫_ℝ ∂mu := by
@@ -248,17 +264,19 @@ theorem D1p0.inner_ofTestFunctionₗ (phi psi : 𝓓(Omega, ℝ)) :
 
 end Space
 
-/-! ### The Sobolev embedding `D^{1,p}_0(Ω) ↪ L^{p⋆}(Ω)` -/
+/-! ### The Sobolev embedding $`D^{1,p}_0(\Omega) \hookrightarrow L^{p^\star}(\Omega)` -/
 
 variable [mu.IsAddHaarMeasure] {pstar : ENNReal}
 
-/-- **The Sobolev embedding `D^{1,p}_0(Ω) → L^{p⋆}(Ω)`**, for `1 ≤ p` and the Sobolev conjugate
-`1/p⋆ + 1/n = 1/p`: the extension by continuity of `φ ↦ φ` from the test functions, along the
-Gagliardo--Nirenberg--Sobolev inequality. It sends an element of `D^{1,p}_0(Ω)` to the function
-whose weak gradient it is (`TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL`), and it is injective
-(`TauCeti.D1p0.sobolevEmbeddingL_injective`). The results about it assume `p⋆ ≠ ∞`, the
-hypothesis of Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`; for `p⋆ = ∞` the
-definition takes an unspecified value. -/
+/-- *The Sobolev embedding $`D^{1,p}_0(\Omega) \to L^{p^\star}(\Omega)`*, for $`1 \le p` and the
+Sobolev conjugate $`1/p^\star + 1/n = 1/p`: the extension by continuity of
+$`\varphi \mapsto \varphi` from the test functions, along the Gagliardo--Nirenberg--Sobolev
+inequality. It sends an element of $`D^{1,p}_0(\Omega)` to the function whose weak gradient it is
+({forward}`TauCeti.D1p0.hasWeakFDerivOn_sobolevEmbeddingL`), and it is injective
+({forward}`TauCeti.D1p0.sobolevEmbeddingL_injective`). The results about it assume
+$`p^\star \ne \infty`, the hypothesis of Mathlib's
+{name}`MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq`; for $`p^\star = \infty` the definition takes
+an unspecified value. -/
 def D1p0.sobolevEmbeddingL (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
     D1p0 mu Omega p →L[ℝ] Lp ℝ pstar (mu.restrict Omega) :=
@@ -266,7 +284,7 @@ def D1p0.sobolevEmbeddingL (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻�
   (testFunctionLpₗ mu Omega pstar).extendOfNorm (D1p0.ofTestFunctionₗ mu Omega p)
 
 /-- The Gagliardo--Nirenberg--Sobolev bound in the form consumed by
-`LinearMap.extendOfNorm`. -/
+{name}`LinearMap.extendOfNorm`. -/
 private theorem D1p0.norm_testFunctionLp_le (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (phi : 𝓓(Omega, ℝ)) :
     ‖testFunctionLpₗ mu Omega pstar phi‖ ≤
@@ -274,8 +292,8 @@ private theorem D1p0.norm_testFunctionLp_le (hpstar : pstar ≠ ∞)
   rw [testFunctionLpₗ_apply, ← Submodule.norm_coe, D1p0.coe_ofTestFunctionₗ]
   exact norm_testFunctionLp_le_mul_norm_gradientTestFunctionLp hpstar hexp phi
 
-/-- The Sobolev embedding is the identity on test functions: it sends the gradient `∇φ` of a test
-function to the class of `φ` itself. -/
+/-- The Sobolev embedding is the identity on test functions: it sends the gradient $`\nabla\varphi`
+of a test function to the class of $`\varphi` itself. -/
 @[simp]
 theorem D1p0.sobolevEmbeddingL_ofTestFunctionₗ (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (phi : 𝓓(Omega, ℝ)) :
@@ -285,9 +303,9 @@ theorem D1p0.sobolevEmbeddingL_ofTestFunctionₗ (hpstar : pstar ≠ ∞)
   exact (LinearMap.extendOfNorm_eq (D1p0.denseRange_ofTestFunctionₗ (mu := mu) (Omega := Omega))
     ⟨_, D1p0.norm_testFunctionLp_le hpstar hexp⟩ phi).trans (testFunctionLpₗ_apply pstar phi)
 
-/-- Simultaneous `L^{p⋆}` convergence of test functions to `f` and `Lᵖ` convergence of their
-gradients to `g` represent `f` by an element of `D^{1,p}_0(Ω)` with recorded gradient `g`.
-No classical differentiability of `f` is required. -/
+/-- Simultaneous $`L^{p^\star}` convergence of test functions to {lean}`f` and $`L^p` convergence of
+their gradients to {lean}`g` represent {lean}`f` by an element of $`D^{1,p}_0(\Omega)` with recorded
+gradient {lean}`g`. No classical differentiability of {lean}`f` is required. -/
 theorem D1p0.exists_sobolevEmbeddingL_ae_eq_of_tendsto (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     {f : E → ℝ} {g : E → E} (hf : MemLp f pstar (mu.restrict Omega))
@@ -335,9 +353,10 @@ theorem D1p0.exists_sobolevEmbeddingL_ae_eq_of_tendsto (hpstar : pstar ≠ ∞)
   rw [tendsto_nhds_unique hemb hfseq]
   exact hf.coeFn_toLp
 
-/-- **The Gagliardo--Nirenberg--Sobolev inequality on `D^{1,p}_0(Ω)`**: `‖u‖_{p⋆} ≤ C ‖∇u‖_p`, with
-Mathlib's constant `MeasureTheory.SNormLESNormFDerivOfEqConst`, which depends only on `E`, `mu`
-and `p`. -/
+/-- *The Gagliardo--Nirenberg--Sobolev inequality on $`D^{1,p}_0(\Omega)`*:
+$`\|u\|_{p^\star} \le C \|\nabla u\|_p`, with Mathlib's constant
+{name}`MeasureTheory.SNormLESNormFDerivOfEqConst`, which depends only on {lean}`E`, {lean}`mu` and
+{lean}`p`. -/
 theorem D1p0.norm_sobolevEmbeddingL_le (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (u : D1p0 mu Omega p) :
     ‖D1p0.sobolevEmbeddingL hexp u‖ ≤ SNormLESNormFDerivOfEqConst ℝ mu p.toReal * ‖u‖ := by
@@ -346,9 +365,10 @@ theorem D1p0.norm_sobolevEmbeddingL_le (hpstar : pstar ≠ ∞)
     (D1p0.denseRange_ofTestFunctionₗ (mu := mu) (Omega := Omega)) _
     (D1p0.norm_testFunctionLp_le hpstar hexp) u
 
-/-- The pairing of `u ∈ D^{1,p}_0(Ω)` against a test function `φ` in a direction `w` that
-expresses the weak-derivative identity `∫ (∂_w φ) u = -∫ φ ⟪∇u, w⟫` is a continuous function
-of `u`, once `u` is read in `L^{p⋆}(Ω)` through the Sobolev embedding. -/
+/-- The pairing of $`u \in D^{1,p}_0(\Omega)` against a test function $`\varphi` in a direction
+{lean}`w` that expresses the weak-derivative identity
+$`\int (\partial_w \varphi) u = -\int \varphi \langle \nabla u, w\rangle` is a continuous function
+of $`u`, once $`u` is read in $`L^{p^\star}(\Omega)` through the Sobolev embedding. -/
 private theorem D1p0.continuous_weakDerivPairing (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹)
     (phi : 𝓓(Omega, ℝ)) (w : E) :
     Continuous fun u : D1p0 mu Omega p =>
@@ -381,9 +401,9 @@ private theorem D1p0.continuous_weakDerivPairing (hexp : pstar⁻¹ + (finrank �
     filter_upwards [testFunctionLp_apply_ae (mu := mu) q phi] with x hx
     simp [B, hx, real_inner_comm]
 
-/-- **An element of `D^{1,p}_0(Ω)` is the weak gradient of its image under the Sobolev
-embedding.** For `u ∈ D^{1,p}_0(Ω)`, the function `u` in `L^{p⋆}(Ω)` has the recorded gradient
-field `∇u ∈ Lᵖ(Ω, E)` as its weak gradient on `Ω`. -/
+/-- *An element of $`D^{1,p}_0(\Omega)` is the weak gradient of its image under the Sobolev
+embedding.* For $`u \in D^{1,p}_0(\Omega)`, the function {lean}`u` in $`L^{p^\star}(\Omega)` has the
+recorded gradient field $`\nabla u \in L^p(\Omega, E)` as its weak gradient on $`\Omega`. -/
 theorem D1p0.hasWeakFDerivOn_sobolevEmbeddingL (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) (u : D1p0 mu Omega p) :
     HasWeakFDerivOn mu Omega (D1p0.sobolevEmbeddingL hexp u)
@@ -422,9 +442,10 @@ theorem D1p0.hasWeakFDerivOn_sobolevEmbeddingL (hpstar : pstar ≠ ∞)
       ← setIntegral_smul_eq_integral_smul, eq_neg_iff_add_eq_zero]
     simpa only [smul_eq_mul, innerSL_apply_apply] using hibp phi w
 
-/-- **The Sobolev embedding of `D^{1,p}_0(Ω)` is injective**: an element of the completion is
-determined by the `L^{p⋆}` function it represents. So `D^{1,p}_0(Ω)` is a space of functions,
-those `u ∈ L^{p⋆}(Ω)` arising as limits of test functions whose gradients converge in `Lᵖ`. -/
+/-- *The Sobolev embedding of $`D^{1,p}_0(\Omega)` is injective*: an element of the completion is
+determined by the $`L^{p^\star}` function it represents. So $`D^{1,p}_0(\Omega)` is a space of
+functions, those $`u \in L^{p^\star}(\Omega)` arising as limits of test functions whose gradients
+converge in $`L^p`. -/
 theorem D1p0.sobolevEmbeddingL_injective (hpstar : pstar ≠ ∞)
     (hexp : pstar⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = p⁻¹) :
     Function.Injective (D1p0.sobolevEmbeddingL (mu := mu) (Omega := Omega) (p := p) hexp) := by

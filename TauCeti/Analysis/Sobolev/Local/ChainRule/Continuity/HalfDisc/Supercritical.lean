@@ -10,38 +10,43 @@ import TauCeti.Analysis.Calculus.Hadamard.Basic
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Bound.HalfDisc
 import TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Bound.Supercritical
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local Lipschitz bound for composition on half-discs for `kp > 2`
+# Local Lipschitz bound for composition on half-discs for $`kp > 2`
 
-Let `Ω ⊆ ℂ` be open and write `Ω⁺ = Ω ∩ {0 ≤ im}`. Let `1 < p` and `k p > 2`, and let `F` and `G`
-be finite-dimensional. This file proves a local Lipschitz bound on half-discs
-(`TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul_halfPlane`): for a globally `C^{k+1}` map
-`g`, a compact set `L` and a set `U` with compact closure in `Ω`, with `U⁺ = U ∩ {0 ≤ im}` and
-`‖·‖_k = ‖·‖_{W^{k,p}(Ω⁺)}`,
+Let $`\Omega \subseteq \mathbb{C}` be open and write
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`. Let $`1 < p` and $`k p > 2`, and let $`F` and
+$`G` be finite-dimensional. This file proves a local Lipschitz bound on half-discs
+({forward}`TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul_halfPlane`): for a globally
+$`C^{k+1}` map $`g`, a compact set $`L` and a set $`U` with compact closure in $`\Omega`, with
+$`U^+ = U \cap \{0 \le \operatorname{im}\}` and $`\|\cdot\|_k = \|\cdot\|_{W^{k,p}(\Omega^+)}`,
 
-`‖g ∘ v - g ∘ u‖_{W^{k,p}(U⁺)} ≤ C (1 + ‖u‖_k + ‖v‖_k)^k ‖v - u‖_k`
+$`\|g \circ v - g \circ u\|_{W^{k,p}(U^+)} \le C (1 + \|u\|_k + \|v\|_k)^k \|v - u\|_k`
 
-for all continuous `u` and `v` mapping `Ω⁺` into `L`. This includes `p ≤ 2` for `k ≥ 2`, and the
-set `U` may meet the real axis. By Hadamard's lemma (`ContDiff.sub_eq_hadamardFactor_apply`),
-`g (v z) - g (u z) = H(u z, v z) (v z - u z)` for the averaged derivative
-`H = TauCeti.hadamardFactor g`, which is `Cᵏ` jointly in both points. The half-disc composition
-bound `TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_halfPlane` for `H` on `L × L` and the
-half-disc product bound `TauCeti.exists_eLpNormWkp_clm_apply_le_of_two_lt_mul_halfPlane` for
+for all continuous $`u` and $`v` mapping $`\Omega^+` into $`L`. This includes $`p \le 2` for
+$`k \ge 2`, and the set $`U` may meet the real axis. By Hadamard's lemma
+({name}`ContDiff.sub_eq_hadamardFactor_apply`), $`g(v(z)) - g(u(z)) = H(u(z), v(z)) (v(z) - u(z))`
+for the averaged derivative $`H = \operatorname{hadamardFactor}(g)`, which is $`C^k` jointly in both
+points. The half-disc composition bound
+{name}`TauCeti.exists_eLpNormWkp_comp_le_of_two_lt_mul_halfPlane` for $`H` on $`L \times L` and the
+half-disc product bound {name}`TauCeti.exists_eLpNormWkp_clm_apply_le_of_two_lt_mul_halfPlane` for
 evaluation give the estimate.
 
-Continuity of composition in `W^{k,p}` on compact subsets of `Ω⁺` for `kp > 2` is
-`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul_inter_setOf_im_nonneg`, proved by
-higher-order reflection.
+Continuity of composition in $`W^{k,p}` on compact subsets of $`\Omega^+` for $`kp > 2` is
+{name (scope := "TauCeti.Analysis.Sobolev.Local.ChainRule.Continuity.HalfDisc")}`TauCeti.MemWkpLoc.tendsto_eLpNormWkp_comp_sub_of_two_lt_mul_inter_setOf_im_nonneg`,
+proved by higher-order reflection.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul_halfPlane`: the local Lipschitz bound for
-  composition with a `C^{k+1}` map in `W^{k,p}` on half-discs, for `kp > 2`.
+* {forward}`TauCeti.exists_eLpNormWkp_comp_sub_le_of_two_lt_mul_halfPlane`: the local Lipschitz
+  bound for composition with a $`C^{k+1}` map in $`W^{k,p}` on half-discs, for $`kp > 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1 (composition in local Sobolev spaces).
 -/
 
@@ -55,13 +60,15 @@ namespace TauCeti
 variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G] {Ω : Opens ℂ}
 
-/-- **Local Lipschitz bound for composition on half-discs for `kp > 2`.** Let `1 < p` and
-`k p > 2`, let `g : F → G` be `C^{k+1}`, let `L ⊆ F` be compact and let `U` have compact closure
-contained in `Ω`. There is a constant `C` such that, with `U⁺ = U ∩ {0 ≤ im}` and
-`Ω⁺ = Ω ∩ {0 ≤ im}` and `‖·‖_k = ‖·‖_{W^{k,p}(Ω⁺)}`,
-`‖g ∘ v - g ∘ u‖_{W^{k,p}(U⁺)} ≤ C (1 + ‖u‖_k + ‖v‖_k)^k ‖v - u‖_k`
-for all `u` and `v` continuous on `Ω⁺` with `u(Ω⁺), v(Ω⁺) ⊆ L`. This includes `p ≤ 2` for
-`k ≥ 2`; the set `U` may meet the real axis. -/
+/-- *Local Lipschitz bound for composition on half-discs for $`kp > 2`.* Let $`1 < p` and
+$`k p > 2`, let $`g : F \to G` be $`C^{k+1}`, let $`L \subseteq F` be compact and let {lean}`U` have
+compact closure contained in {lean}`Ω`. There is a constant $`C` such that, with
+$`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}` and
+$`\|\cdot\|_k = \|\cdot\|_{W^{k,p}(\Omega^+)}`,
+$`\|g \circ v - g \circ u\|_{W^{k,p}(U^+)} \le C (1 + \|u\|_k + \|v\|_k)^k \|v - u\|_k` for all $`u`
+and $`v` continuous on $`\Omega^+` with $`u(\Omega^+), v(\Omega^+) \subseteq L`. This includes
+$`p \le 2` for $`k \ge 2`; the set {lean}`U` may meet the real axis. -/
 theorem exists_eLpNormWkp_comp_sub_le_of_two_lt_mul_halfPlane {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {g : F → G} (hg : ContDiff ℝ (k + 1) g) {L : Set F}
     (hL : IsCompact L) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :

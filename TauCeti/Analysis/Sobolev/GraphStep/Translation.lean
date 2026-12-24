@@ -9,19 +9,24 @@ public import TauCeti.Analysis.Sobolev.GraphStep.WholeSpace
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Translation.DifferenceQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation of first-order Sobolev fields on the whole space
 
-For an additive Haar measure on a finite-dimensional real normed space `E`, translation by a
-vector `h` acts on the first-order weak-derivative graph
-`W^{1,p}(E, F) = TauCeti.WeakDerivStep mu ⊤ p (id)` over `Lᵖ(E, F)`: it sends `u` to
-`x ↦ u (x + h)` and its weak derivative `Du` to `x ↦ Du (x + h)`
-(`TauCeti.HasWeakFDerivOn.translateLp`). Since both components are translated by the same `Lᵖ`
-isometry, the result is a linear isometric equivalence of the graph space
-(`TauCeti.WeakDerivStep.translateLIE`), with inverse translation by `-h`. The field itself moves in
-`Lᵖ` by at most `‖h‖` times its Sobolev norm, `‖u(· + h) - u‖ₚ ≤ ‖h‖ ‖u‖_{W^{1,p}}`
-(`TauCeti.WeakDerivStep.norm_translateLp_topBaseL_sub_le`).
+For an additive Haar measure on a finite-dimensional real normed space $`E`, translation by a vector
+$`h` acts on the first-order weak-derivative graph $`W^{1,p}(E, F)`, that is
+{name}`TauCeti.WeakDerivStep` on the whole space $`\top` with the identity of $`L^p(E, F)` as base
+operator: it sends $`u` to
+$`x \mapsto u (x + h)` and its weak derivative $`Du` to $`x \mapsto Du (x + h)`
+({name}`TauCeti.HasWeakFDerivOn.translateLp`). Since both components are translated by the same
+$`L^p` isometry, the result is a linear isometric equivalence of the graph space
+({forward}`TauCeti.WeakDerivStep.translateLIE`), with inverse translation by $`-h`. The field itself
+moves in $`L^p` by at most $`\|h\|` times its Sobolev norm,
+$`\|u(\cdot + h) - u\|_p \le \|h\| \|u\|_{W^{1,p}}`
+({forward}`TauCeti.WeakDerivStep.norm_translateLp_topBaseL_sub_le`).
 
 On the line, translation moves the coefficient of a first-order operator along with the field, so
 it identifies operators that agree after a shift of the variable, as in the splicing of operators
@@ -29,19 +34,20 @@ along a long neck.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.translateLIE`: translation by `h` on `W^{1,p}(E, F)`.
-* `TauCeti.WeakDerivStep.prev_translateLIE`, `TauCeti.WeakDerivStep.weakFDeriv_translateLIE`:
-  it translates the field and its weak derivative in `Lᵖ`.
-* `TauCeti.WeakDerivStep.topBaseL_translateLIE`,
-  `TauCeti.WeakDerivStep.topWeakFDerivL_translateLIE`: the same for the field and its weak
-  derivative as classes in `Lᵖ(mu)`.
-* `TauCeti.WeakDerivStep.norm_translateLp_topBaseL_sub_le_norm_topWeakFDerivL`,
-  `TauCeti.WeakDerivStep.norm_translateLp_topBaseL_sub_le`: the translation estimate in `W^{1,p}`,
-  by the `Lᵖ` norm of the weak derivative and by the Sobolev norm.
+* {forward}`TauCeti.WeakDerivStep.translateLIE`: translation by $`h` on $`W^{1,p}(E, F)`.
+* {forward}`TauCeti.WeakDerivStep.prev_translateLIE`,
+  {forward}`TauCeti.WeakDerivStep.weakFDeriv_translateLIE`: it translates the field and its weak
+  derivative in $`L^p`.
+* {forward}`TauCeti.WeakDerivStep.topBaseL_translateLIE`,
+  {forward}`TauCeti.WeakDerivStep.topWeakFDerivL_translateLIE`: the same for the field and its weak
+  derivative as classes in $`L^p(mu)`.
+* {forward}`TauCeti.WeakDerivStep.norm_translateLp_topBaseL_sub_le_norm_topWeakFDerivL`,
+  {forward}`TauCeti.WeakDerivStep.norm_translateLp_topBaseL_sub_le`: the translation estimate in
+  $`W^{1,p}`, by the $`L^p` norm of the weak derivative and by the Sobolev norm.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.3.1 (translation of Sobolev functions).
+* L. C. Evans, _Partial Differential Equations_, §5.3.1 (translation of Sobolev functions).
 -/
 
 public section
@@ -62,8 +68,8 @@ local instance graphStepTranslation_isAddHaarMeasure :
   rw [Opens.coe_top, Measure.restrict_univ]
   infer_instance
 
-/-- Translation by `h` on `W^{1,p}(E, F)` as a bounded linear map; it is packaged as the linear
-isometric equivalence `TauCeti.WeakDerivStep.translateLIE`. -/
+/-- Translation by {lean}`h` on $`W^{1,p}(E, F)` as a bounded linear map; it is packaged as the
+linear isometric equivalence {forward}`TauCeti.WeakDerivStep.translateLIE`. -/
 private def translateL (h : E) :
     WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))
       →L[ℝ] WeakDerivStep mu ⊤ p
@@ -116,10 +122,10 @@ private theorem norm_translateL (h : E)
   rw [norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq,
     norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq, h₁, h₂]
 
-/-- **Translation on `W^{1,p}(E, F)`.** Translation by `h` sends a field `u` with weak derivative
-`Du` to `x ↦ u (x + h)`, with weak derivative `x ↦ Du (x + h)`. It is a linear isometric
-equivalence of the graph space, with inverse translation by `-h`
-(`TauCeti.WeakDerivStep.translateLIE_symm`). -/
+/-- *Translation on $`W^{1,p}(E, F)`.* Translation by {lean}`h` sends a field $`u` with weak
+derivative $`Du` to $`x \mapsto u (x + h)`, with weak derivative $`x \mapsto Du (x + h)`. It is a
+linear isometric equivalence of the graph space, with inverse translation by $`-h`
+({forward}`TauCeti.WeakDerivStep.translateLIE_symm`). -/
 def translateLIE (h : E) :
     WeakDerivStep mu ⊤ p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))
       ≃ₗᵢ[ℝ] WeakDerivStep mu ⊤ p
@@ -135,7 +141,7 @@ private theorem translateLIE_apply (h : E)
     translateLIE h u = translateL h u :=
   rfl
 
-/-- Translation translates the field in `Lᵖ`. -/
+/-- Translation translates the field in $`L^p`. -/
 theorem prev_translateLIE (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -143,7 +149,7 @@ theorem prev_translateLIE (h : E)
       (mu.restrict ((⊤ : Opens E) : Set E)).translateLp p h (prev _ u) :=
   prev_translateL h u
 
-/-- Translation translates the weak derivative in `Lᵖ`. -/
+/-- Translation translates the weak derivative in $`L^p`. -/
 theorem weakFDeriv_translateLIE (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -151,7 +157,7 @@ theorem weakFDeriv_translateLIE (h : E)
       (mu.restrict ((⊤ : Opens E) : Set E)).translateLp p h (weakFDeriv _ u) :=
   weakFDeriv_translateL h u
 
-/-- The translated field is represented almost everywhere by `x ↦ u (x + h)`. -/
+/-- The translated field is represented almost everywhere by $`x \mapsto u (x + h)`. -/
 theorem prev_translateLIE_ae (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -160,7 +166,7 @@ theorem prev_translateLIE_ae (h : E)
   rw [prev_translateLIE]
   exact Measure.coeFn_translateLp h _
 
-/-- The translated weak derivative is represented almost everywhere by `x ↦ Du (x + h)`. -/
+/-- The translated weak derivative is represented almost everywhere by $`x \mapsto Du (x + h)`. -/
 theorem weakFDeriv_translateLIE_ae (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -169,7 +175,7 @@ theorem weakFDeriv_translateLIE_ae (h : E)
   rw [weakFDeriv_translateLIE]
   exact Measure.coeFn_translateLp h _
 
-/-- Translation translates the field as a class in `Lᵖ(mu)`. -/
+/-- Translation translates the field as a class in $`L^p(mu)`. -/
 theorem topBaseL_translateLIE (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -183,7 +189,7 @@ theorem topBaseL_translateLIE (h : E)
   simp only [coeFn_topBaseL, ContinuousLinearMap.id_apply, Function.comp_apply]
   exact hx₁
 
-/-- Translation translates the weak derivative as a class in `Lᵖ(mu)`. -/
+/-- Translation translates the weak derivative as a class in $`L^p(mu)`. -/
 theorem topWeakFDerivL_translateLIE (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -197,7 +203,7 @@ theorem topWeakFDerivL_translateLIE (h : E)
   simp only [coeFn_topWeakFDerivL, Function.comp_apply]
   exact hx₁
 
-/-- The inverse of translation by `h` is translation by `-h`. -/
+/-- The inverse of translation by {lean}`h` is translation by $`-h`. -/
 @[simp]
 theorem translateLIE_symm (h : E) :
     (translateLIE (F := F) (mu := mu) (p := p) h).symm = translateLIE (-h) :=
@@ -206,10 +212,10 @@ theorem translateLIE_symm (h : E) :
     rw [LinearIsometryEquiv.apply_symm_apply, translateLIE_apply, translateLIE_apply]
     simpa using (translateL_neg_translateL (-h) u).symm
 
-/-- **The translation estimate in `W^{1,p}`, by the weak derivative.** On the whole space,
-translating a first-order Sobolev field by `h` moves it in `Lᵖ` by at most `‖h‖` times the `Lᵖ`
-norm of its weak derivative: `‖u(· + h) - u‖ₚ ≤ ‖h‖ ‖Du‖ₚ`, for every `1 ≤ p ≤ ∞` and every
-Banach space `F`. -/
+/-- *The translation estimate in $`W^{1,p}`, by the weak derivative.* On the whole space,
+translating a first-order Sobolev field by {lean}`h` moves it in $`L^p` by at most $`\|h\|` times
+the $`L^p` norm of its weak derivative: $`\|u(\cdot + h) - u\|_p \le \|h\| \|Du\|_p`, for every
+$`1 \le p \le \infty` and every Banach space {lean}`F`. -/
 theorem norm_translateLp_topBaseL_sub_le_norm_topWeakFDerivL (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :
@@ -228,9 +234,10 @@ theorem norm_translateLp_topBaseL_sub_le_norm_topWeakFDerivL (h : E)
   rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg h)] at key
   exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 key
 
-/-- **The translation estimate in `W^{1,p}`.** On the whole space, translating a first-order Sobolev
-field by `h` moves it in `Lᵖ` by at most `‖h‖` times its Sobolev norm:
-`‖u(· + h) - u‖ₚ ≤ ‖h‖ ‖u‖_{W^{1,p}}`, for every `1 ≤ p ≤ ∞` and every Banach space `F`. -/
+/-- *The translation estimate in $`W^{1,p}`.* On the whole space, translating a first-order Sobolev
+field by {lean}`h` moves it in $`L^p` by at most $`\|h\|` times its Sobolev norm:
+$`\|u(\cdot + h) - u\|_p \le \|h\| \|u\|_{W^{1,p}}`, for every $`1 \le p \le \infty` and every
+Banach space {lean}`F`. -/
 theorem norm_translateLp_topBaseL_sub_le (h : E)
     (u : WeakDerivStep mu ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict ((⊤ : Opens E) : Set E))))) :

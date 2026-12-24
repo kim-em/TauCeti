@@ -10,39 +10,43 @@ public import TauCeti.Analysis.Sobolev.GraphStep.ScalarProjection
 public import TauCeti.Analysis.Sobolev.W1p.LocalCompactness
 public import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-valued local Rellich compactness
 
-For a finite-dimensional target, restriction of a weakly differentiable `Lᵖ` field to an open
-set compactly contained in its domain is compact for every `1 ≤ p ≤ ∞`. No boundary condition or
-boundedness of the ambient domain is required. The graph-space version retains an arbitrary
+For a finite-dimensional target, restriction of a weakly differentiable $`L^p` field to an open set
+compactly contained in its domain is compact for every $`1 \le p \le \infty`. No boundary condition
+or boundedness of the ambient domain is required. The graph-space version retains an arbitrary
 preceding space and field-selection map, so it also applies to higher weak-derivative steps.
 
-`TauCeti.WeakDerivStep.restrictBaseL` restricts the selected field, and
-`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL` proves its compactness. The proof
-projects to scalar coordinates using `toW1pL`, applies
-`TauCeti.W1p.isCompactOperator_value_restrictL`, and reconstructs the field in a finite basis
-through `TauCeti.isCompactOperator_of_forall_isCompactOperator_compLpL_comp`.
+{name}`TauCeti.WeakDerivStep.restrictBaseL` restricts the selected field, and
+{forward}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL` proves its compactness. The proof
+projects to scalar coordinates using {name}`TauCeti.WeakDerivStep.toW1pL`, applies
+{name}`TauCeti.W1p.isCompactOperator_value_restrictL`, and reconstructs the field in a finite basis
+through {name}`TauCeti.isCompactOperator_of_forall_isCompactOperator_compLpL_comp`.
 Finite dimensionality of the target is essential: constant fields valued in an infinite
 orthonormal sequence already obstruct local norm compactness.
 
-Multiplying the selected field by an `L∞` function vanishing off a compact subset of the domain is
-compact as well (`TauCeti.WeakDerivStep.isCompactOperator_multiplicationOperator_comp_prevL`), for
-any base: the product only sees the field on a compactly contained open set, where it agrees with
-the extension by zero of a compact restriction. In particular multiplication by a smooth function
-with compact support in the domain, followed by the field, is compact
-(`TauCeti.WeakDerivStep.isCompactOperator_comp_prevL_comp_smulLeftCLM`), over any base commuting
-with multiplication by `L∞` functions. This localizes compactness on unbounded domains such as the
-whole space.
+Multiplying the selected field by an $`L^\infty` function vanishing off a compact subset of the
+domain is compact as well
+({forward}`TauCeti.WeakDerivStep.isCompactOperator_multiplicationOperator_comp_prevL`), for any
+base: the product only sees the field on a compactly contained open set, where it agrees with the
+extension by zero of a compact restriction. In particular multiplication by a smooth function with
+compact support in the domain, followed by the field, is compact
+({forward}`TauCeti.WeakDerivStep.isCompactOperator_comp_prevL_comp_smulLeftCLM`), over any base
+commuting with multiplication by $`L^\infty` functions. This localizes compactness on unbounded
+domains such as the whole space.
 
-In particular this supplies compact restriction of `W^{1,2}(ℝ,F)` paths to bounded intervals
-(`TauCeti.WeakDerivStep.isCompactOperator_smul_restrictBaseL`), the compact error term in the
-Fredholm estimates for first-order trajectory operators.
+In particular this supplies compact restriction of $`W^{1,2}(\mathbb{R},F)` paths to bounded
+intervals ({forward}`TauCeti.WeakDerivStep.isCompactOperator_smul_restrictBaseL`), the compact error
+term in the Fredholm estimates for first-order trajectory operators.
 
 ## Reference
 
-H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
 Theorem 9.16 (Rellich--Kondrachov); the vector-valued extension is coordinatewise.
 -/
 
@@ -63,7 +67,7 @@ variable {E F X : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
   {p : ENNReal} [Fact (1 ≤ p)]
 
 /-- Restriction to a compactly contained open subset is compact for a finite-dimensional target
-and `1 ≤ p ≤ ∞`. The preceding space need not be complete. -/
+and $`1 \le p \le \infty`. The preceding space need not be complete. -/
 theorem isCompactOperator_restrictBaseL [FiniteDimensional ℝ F]
     (base : X →L[ℝ] Lp F p (mu.restrict Omega))
     (hVc : IsCompact (closure (V : Set E))) (hVO : closure (V : Set E) ⊆ Omega) :
@@ -88,10 +92,12 @@ theorem isCompactOperator_restrictBaseL [FiniteDimensional ℝ F]
   rw [← ContinuousLinearMap.coe_comp, heq]
   exact (W1p.isCompactOperator_value_restrictL hVc hVO).comp_clm (toW1pL base ℓ)
 
-/-- **Compactness of localization by a multiplier.** For finite-dimensional `F` and `1 ≤ p ≤ ∞`,
-let `a ∈ L∞(Ω)` vanish almost everywhere off a compact subset `K` of `Ω`. For any base
-`base : X → Lᵖ(Ω, F)`, the map sending `u` in the graph space over `base` to the field
-`a · base u ∈ Lᵖ(Ω, F)` is compact. No boundedness of `Ω` is needed. -/
+/-- *Compactness of localization by a multiplier.* For finite-dimensional {lean}`F` and
+$`1 \le p \le \infty`, let $`a \in L^\infty(\Omega)` vanish almost everywhere off a compact subset
+{lean}`K` of $`\Omega`. For any base $`\operatorname{base} : X \to L^p(\Omega, F)`, the map sending
+$`u` in the graph space over {lean}`base` to the field
+$`a \cdot \operatorname{base}(u) \in L^p(\Omega, F)` is compact. No boundedness of $`\Omega` is
+needed. -/
 theorem isCompactOperator_multiplicationOperator_comp_prevL [FiniteDimensional ℝ F]
     (base : X →L[ℝ] Lp F p (mu.restrict Omega)) {a : Lp ℝ ∞ (mu.restrict Omega)} {K : Set E}
     (hK : IsCompact K) (hKΩ : K ⊆ Omega) (ha : ∀ᵐ x ∂mu.restrict Omega, x ∉ K → a x = 0) :
@@ -121,11 +127,12 @@ theorem isCompactOperator_multiplicationOperator_comp_prevL [FiniteDimensional �
   rw [heq, ContinuousLinearMap.coe_comp]
   exact (isCompactOperator_restrictBaseL base hVc hVΩ).clm_comp _
 
-/-- **Compactness of localization by a cutoff.** For finite-dimensional `F`, `1 ≤ p ≤ ∞`, a base
-`T : Lᵖ(Ω, D) → Lᵖ(Ω, F)` commuting with multiplication by `L∞` functions, and a smooth `ψ` with
-compact support inside `Ω`, the map sending `u` in the graph space over `T` to the field
-`T (ψ u) = ψ T u ∈ Lᵖ(Ω, F)` is compact. For the identity base this is the map
-`u ↦ ψ u` on `W^{1,p}(Ω, F)`. No boundedness of `Ω` is needed. -/
+/-- *Compactness of localization by a cutoff.* For finite-dimensional {lean}`F`,
+$`1 \le p \le \infty`, a base $`T : L^p(\Omega, D) \to L^p(\Omega, F)` commuting with multiplication
+by $`L^\infty` functions, and a smooth {lean}`ψ` with compact support inside $`\Omega`, the map
+sending $`u` in the graph space over {lean}`T` to the field
+$`T(\psi u) = \psi T u \in L^p(\Omega, F)` is compact. For the identity base this is the map
+$`u \mapsto \psi u` on $`W^{1,p}(\Omega, F)`. No boundedness of $`\Omega` is needed. -/
 theorem isCompactOperator_comp_prevL_comp_smulLeftCLM [FiniteDimensional ℝ F] {D : Type*}
     [NormedAddCommGroup D] [NormedSpace ℝ D]
     {T : Lp D p (mu.restrict Omega) →L[ℝ] Lp F p (mu.restrict Omega)}
@@ -145,7 +152,7 @@ theorem isCompactOperator_comp_prevL_comp_smulLeftCLM [FiniteDimensional ℝ F] 
   filter_upwards [coeFn_linftyOfContinuousOn (μ := mu) hψ.continuousOn hΩ h₀] with x hx hxK
   rw [hx, image_eq_zero_of_notMem_tsupport hxK]
 
-/-- Restriction of `W^{1,2}(ℝ, F)` paths to a bounded interval, scaled by a constant, is
+/-- Restriction of $`W^{1,2}(\mathbb{R}, F)` paths to a bounded interval, scaled by a constant, is
 compact. -/
 theorem isCompactOperator_smul_restrictBaseL [FiniteDimensional ℝ F] (K R : ℝ) :
     IsCompactOperator (K • restrictBaseL

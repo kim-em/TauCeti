@@ -10,35 +10,44 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 public import TauCeti.MeasureTheory.Function.Lp.ProdLp
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps and products of weak-derivative graph spaces
 
-A weak-derivative graph space `TauCeti.WeakDerivStep mu Omega p base` consists of the pairs
-`(x, Du)` of a point `x` of a space `X` and a weak derivative `Du` of the field
-`base x : Lᵖ(Ω, F)`. A
-continuous linear map `M : F →L[ℝ] F'` commutes with weak derivatives
-(`TauCeti.HasWeakFDerivOn.compLp`): if `Du` is a weak derivative of `u`, then `M ∘ Du` is one of
-`M ∘ u`. So a continuous linear map `L : X →L[ℝ] X'` that matches `M` on fields, in the sense that
-`base' ∘ L = M ∘ base`, induces the continuous linear map
+A weak-derivative graph space {name}`TauCeti.WeakDerivStep` for the measure $`\mu`, the domain
+$`\Omega`, the exponent $`p` and the field map $`\operatorname{base}` consists of the pairs
+$`(x, Du)` of a point $`x` of a space $`X` and a weak derivative $`Du` of the field
+$`\operatorname{base}(x) : L^p(\Omega, F)`. A continuous linear map $`M` from $`F` to $`F'` commutes
+with weak derivatives ({name}`TauCeti.HasWeakFDerivOn.compLp`): if $`Du` is a weak derivative of
+$`u`, then $`M \circ Du` is one of $`M \circ u`. So a continuous linear map $`L` from $`X` to $`X'`
+that matches $`M` on fields, in the sense that
+$`\operatorname{base}' \circ L = M \circ \operatorname{base}`, induces the continuous linear map
 
-`(x, Du) ↦ (L x, M ∘ Du)` (`TauCeti.WeakDerivStep.mapL`)
+$`(x, Du) \mapsto (L(x), M \circ Du)` ({forward}`TauCeti.WeakDerivStep.mapL`)
 
-between the graph spaces of `base` and `base'`.
+between the graph spaces of $`\operatorname{base}` and $`\operatorname{base}'`.
 
-The main application is to direct sums. For continuous linear maps `ι₁ : D₁ →L[ℝ] F₁` and
-`ι₂ : D₂ →L[ℝ] F₂`, the graph space over `ι₁ ⊕ ι₂ : WithLp q (D₁ × D₂) →L[ℝ] WithLp q (F₁ × F₂)`
-(`ContinuousLinearMap.withLpProdMap`) is the product of the graph spaces over `ι₁` and `ι₂`
-(`TauCeti.WeakDerivStep.withLpProdEquiv`): a path in `Lᵖ(Ω, D₁ ⊕ D₂)` whose image under `ι₁ ⊕ ι₂`
-is weakly differentiable is a pair of paths with the same property, componentwise. For a
-compactly embedded common domain `D` of Hilbert spaces `H`, the graph space over `ι.compLpL` is
-`Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)`, so this splits the domain of a trajectory operator `∂ₛ + A(s)` along a
-direct sum of the spaces.
+The main application is to direct sums. For continuous linear maps $`\iota_1` from $`D_1` to $`F_1`
+and $`\iota_2` from $`D_2` to $`F_2`, the graph space over $`\iota_1 \oplus \iota_2`, a continuous
+linear map from $`\operatorname{WithLp}(q, D_1 \times D_2)` to
+$`\operatorname{WithLp}(q, F_1 \times F_2)` ({name}`ContinuousLinearMap.withLpProdMap`) is the
+product of the graph spaces over $`\iota_1` and $`\iota_2`
+({forward}`TauCeti.WeakDerivStep.withLpProdEquiv`): a path in $`L^p(\Omega, D_1 \oplus D_2)` whose
+image under $`\iota_1 \oplus \iota_2` is weakly differentiable is a pair of paths with the same
+property, componentwise. For a compactly embedded common domain $`D` of Hilbert spaces $`H`, the
+graph space over the map $`L^p(\Omega, D) \to L^p(\Omega, H)` induced by the embedding $`\iota`
+({name}`ContinuousLinearMap.compLpL`) is $`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)`, so this splits
+the domain of a trajectory operator $`\partial_s + A(s)` along a direct sum of the spaces.
 
-Likewise, isomorphisms `V : D ≃L[ℝ] D'` and `U : F ≃L[ℝ] F'` intertwining two embeddings,
-`ι' ∘ V = U ∘ ι`, identify the graph spaces over `ι.compLpL` and `ι'.compLpL`
-(`TauCeti.WeakDerivStep.mapEquiv`), by `u ↦ V ∘ u`. This transports the domain of a trajectory
-operator along a change of trivialization of the spaces.
+Likewise, isomorphisms $`V` from $`D` to $`D'` and $`U` from $`F` to $`F'` (both continuous linear
+equivalences over $`\mathbb{R}`) intertwining two embeddings, $`\iota' \circ V = U \circ \iota`,
+identify the graph spaces over the maps induced on $`L^p` by $`\iota` and $`\iota'`
+({name}`ContinuousLinearMap.compLpL`) ({forward}`TauCeti.WeakDerivStep.mapEquiv`), by
+$`u \mapsto V \circ u`. This transports the domain of a trajectory operator
+along a change of trivialization of the spaces.
 -/
 
 public section
@@ -63,9 +72,11 @@ section Map
 variable [AddCommGroup X] [Module ℝ X] [TopologicalSpace X]
   [AddCommGroup X'] [Module ℝ X'] [TopologicalSpace X']
 
-/-- **The map of graph spaces induced by compatible maps.** If `L : X →L[ℝ] X'` and
-`M : F →L[ℝ] F'` satisfy `base' ∘ L = M ∘ base`, the map `(x, Du) ↦ (L x, M ∘ Du)` sends the graph
-space of `base` to that of `base'`: `M ∘ Du` is a weak derivative of `M ∘ base x = base' (L x)`. -/
+/-- *The map of graph spaces induced by compatible maps.* If {lean}`L : X →L[ℝ] X'` and
+{lean}`M : F →L[ℝ] F'` satisfy $`\operatorname{base}' \circ L = M \circ \operatorname{base}`, the
+map $`(x, Du) \mapsto (L(x), M \circ Du)` sends the graph space of {lean}`base` to that of
+{lean}`base'`: $`M \circ Du` is a weak derivative of
+$`M \circ \operatorname{base}(x) = \operatorname{base}'(L(x))`. -/
 def mapL (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (base' : X' →L[ℝ] Lp F' p (mu.restrict Omega))
     (L : X →L[ℝ] X') (M : F →L[ℝ] F')
     (h : base'.comp L = (M.compLpL p (mu.restrict Omega)).comp base) :
@@ -88,21 +99,23 @@ variable (base : X →L[ℝ] Lp F p (mu.restrict Omega)) (base' : X' →L[ℝ] L
   (L : X →L[ℝ] X') (M : F →L[ℝ] F')
   (h : base'.comp L = (M.compLpL p (mu.restrict Omega)).comp base)
 
-/-- The point of `mapL base base' L M h u` is the image under `L` of the point of `u`. -/
+/-- The point of {lean}`mapL base base' L M h u` is the image under {lean}`L` of the point of
+{lean}`u`. -/
 @[simp]
 theorem prev_mapL (u : WeakDerivStep mu Omega p base) :
     prev base' (mapL base base' L M h u) = L (prev base u) := by
   simp [prev_coe, mapL]
 
-/-- The weak derivative of `mapL base base' L M h u` is that of `u` followed by `M`. -/
+/-- The weak derivative of {lean}`mapL base base' L M h u` is that of {lean}`u` followed by
+{lean}`M`. -/
 @[simp]
 theorem weakFDeriv_mapL (u : WeakDerivStep mu Omega p base) :
     weakFDeriv base' (mapL base base' L M h u) =
       (ContinuousLinearMap.compL ℝ E F F' M).compLpL p (mu.restrict Omega) (weakFDeriv base u) := by
   simp [weakFDeriv_coe, mapL]
 
-/-- If `A' ∘ (M ∘ ·) = N ∘ A`, then reading the weak derivative through `A'` after `mapL` is
-reading it through `A` and then applying `N`. -/
+/-- If $`A' \circ (M \circ \cdot) = N \circ A`, then reading the weak derivative through {lean}`A'`
+after {name}`mapL` is reading it through {lean}`A` and then applying {lean}`N`. -/
 theorem compLpL_comp_weakFDerivL_comp_mapL {G G' : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [NormedAddCommGroup G'] [NormedSpace ℝ G'] (A : (E →L[ℝ] F) →L[ℝ] G)
     (A' : (E →L[ℝ] F') →L[ℝ] G') (N : G →L[ℝ] G')
@@ -123,8 +136,8 @@ variable {α D₁ D₂ F₁ F₂ : Type*} {m : MeasurableSpace α} {μ : Measure
   [NormedAddCommGroup D₂] [NormedSpace ℝ D₂] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] (ι₁ : D₁ →L[ℝ] F₁) (ι₂ : D₂ →L[ℝ] F₂)
 
-/-! The compatibilities of `ι₁ ⊕ ι₂` with the projections onto and inclusions of the factors, in
-the form required by `TauCeti.WeakDerivStep.mapL`. -/
+/-! The compatibilities of $`\iota_1 \oplus \iota_2` with the projections onto and inclusions of the
+factors, in the form required by {forward}`TauCeti.WeakDerivStep.mapL`. -/
 
 private theorem withLpProd_fst_compat :
     (ι₁.compLpL p μ).comp ((WithLp.fstL q ℝ D₁ D₂).compLpL p μ) =
@@ -168,14 +181,16 @@ variable {D₁ D₂ F₁ F₂ : Type*} [NormedAddCommGroup D₁] [NormedSpace �
 
 variable (ι₁ : D₁ →L[ℝ] F₁) (ι₂ : D₂ →L[ℝ] F₂)
 
-/-- The splitting `u ↦ (u₁, u₂)` underlying `TauCeti.WeakDerivStep.withLpProdEquiv`. -/
+/-- The splitting $`u \mapsto (u_1, u_2)` underlying
+{forward}`TauCeti.WeakDerivStep.withLpProdEquiv`. -/
 private def withLpProdSplit :
     WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega)) →L[ℝ]
       WeakDerivStep mu Omega p (ι₁.compLpL p (mu.restrict Omega)) ×
         WeakDerivStep mu Omega p (ι₂.compLpL p (mu.restrict Omega)) :=
   (mapL _ _ _ _ (withLpProd_fst_compat ι₁ ι₂)).prod (mapL _ _ _ _ (withLpProd_snd_compat ι₁ ι₂))
 
-/-- The pairing `(u₁, u₂) ↦ u` underlying the inverse of `TauCeti.WeakDerivStep.withLpProdEquiv`. -/
+/-- The pairing $`(u_1, u_2) \mapsto u` underlying the inverse of
+{forward}`TauCeti.WeakDerivStep.withLpProdEquiv`. -/
 private def withLpProdPair :
     WeakDerivStep mu Omega p (ι₁.compLpL p (mu.restrict Omega)) ×
         WeakDerivStep mu Omega p (ι₂.compLpL p (mu.restrict Omega)) →L[ℝ]
@@ -215,10 +230,12 @@ private theorem withLpProdPair_comp_withLpProdSplit :
   rw [ContinuousLinearMap.comp_apply, prev_withLpProdPair, prev_withLpProdSplit,
     ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearMap.id_apply]
 
-/-- **The graph space over a direct sum is the product of the graph spaces.** For continuous
-linear maps `ι₁ : D₁ →L[ℝ] F₁` and `ι₂ : D₂ →L[ℝ] F₂`, a path `u` in `Lᵖ(Ω, WithLp q (D₁ × D₂))`
-has `(ι₁ ⊕ ι₂) ∘ u` weakly differentiable exactly when its components `u₁` and `u₂` have `ι₁ ∘ u₁`
-and `ι₂ ∘ u₂` weakly differentiable. This continuous linear equivalence sends `u` to `(u₁, u₂)`. -/
+/-- *The graph space over a direct sum is the product of the graph spaces.* For continuous linear
+maps {lean}`ι₁ : D₁ →L[ℝ] F₁` and {lean}`ι₂ : D₂ →L[ℝ] F₂`, a path $`u` in
+$`L^p(\Omega, \operatorname{WithLp}(q, D_1 \times D_2))` has $`(\iota_1 \oplus \iota_2) \circ u`
+weakly differentiable exactly when its components $`u_1` and $`u_2` have $`\iota_1 \circ u_1` and
+$`\iota_2 \circ u_2` weakly differentiable. This continuous linear equivalence sends $`u` to
+$`(u_1, u_2)`. -/
 def withLpProdEquiv :
     WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega)) ≃L[ℝ]
       WeakDerivStep mu Omega p (ι₁.compLpL p (mu.restrict Omega)) ×
@@ -226,8 +243,8 @@ def withLpProdEquiv :
   .ofContinuousLinearMap (withLpProdSplit ι₁ ι₂) (withLpProdPair ι₁ ι₂)
     (withLpProdSplit_comp_withLpProdPair ι₁ ι₂) (withLpProdPair_comp_withLpProdSplit ι₁ ι₂)
 
-/-- The first component of `TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u` is the path of first
-components of `u`. -/
+/-- The first component of {lean}`TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u` is the path of
+first components of {lean}`u`. -/
 @[simp]
 theorem prev_withLpProdEquiv_fst
     (u : WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega))) :
@@ -235,8 +252,8 @@ theorem prev_withLpProdEquiv_fst
       (WithLp.fstL q ℝ D₁ D₂).compLpL p (mu.restrict Omega) (prev _ u) :=
   prev_mapL _ _ _ _ _ u
 
-/-- The second component of `TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u` is the path of second
-components of `u`. -/
+/-- The second component of {lean}`TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u` is the path of
+second components of {lean}`u`. -/
 @[simp]
 theorem prev_withLpProdEquiv_snd
     (u : WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega))) :
@@ -244,8 +261,8 @@ theorem prev_withLpProdEquiv_snd
       (WithLp.sndL q ℝ D₁ D₂).compLpL p (mu.restrict Omega) (prev _ u) :=
   prev_mapL _ _ _ _ _ u
 
-/-- The inverse of `TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂` pairs the paths of its two
-arguments. -/
+/-- The inverse of {name}`TauCeti.WeakDerivStep.withLpProdEquiv` applied to {lean}`ι₁` and
+{lean}`ι₂` pairs the paths of its two arguments. -/
 @[simp]
 theorem prev_withLpProdEquiv_symm
     (w : WeakDerivStep mu Omega p (ι₁.compLpL p (mu.restrict Omega)) ×
@@ -254,8 +271,9 @@ theorem prev_withLpProdEquiv_symm
       (Lp.withLpProdEquiv ℝ q (mu.restrict Omega)).symm (prev _ w.1, prev _ w.2) :=
   prev_withLpProdPair ι₁ ι₂ w
 
-/-- The weak derivative of the first component of `TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u`
-is the first component of the weak derivative of `u`. -/
+/-- The weak derivative of the first component of
+{lean}`TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u` is the first component of the weak derivative
+of {lean}`u`. -/
 @[simp]
 theorem weakFDeriv_withLpProdEquiv_fst
     (u : WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega))) :
@@ -264,8 +282,9 @@ theorem weakFDeriv_withLpProdEquiv_fst
         (weakFDeriv _ u) :=
   weakFDeriv_mapL _ _ _ _ _ u
 
-/-- The weak derivative of the second component of `TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u`
-is the second component of the weak derivative of `u`. -/
+/-- The weak derivative of the second component of
+{lean}`TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂ u` is the second component of the weak derivative
+of {lean}`u`. -/
 @[simp]
 theorem weakFDeriv_withLpProdEquiv_snd
     (u : WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega))) :
@@ -274,8 +293,9 @@ theorem weakFDeriv_withLpProdEquiv_snd
         (weakFDeriv _ u) :=
   weakFDeriv_mapL _ _ _ _ _ u
 
-/-- The weak derivative of the inverse of `TauCeti.WeakDerivStep.withLpProdEquiv ι₁ ι₂` pairs the
-weak derivatives of its two arguments: it is their sum after the inclusions of the factors. -/
+/-- The weak derivative of the inverse of {name}`TauCeti.WeakDerivStep.withLpProdEquiv` applied to
+{lean}`ι₁` and {lean}`ι₂` pairs the weak derivatives of its two arguments: it is their sum after the
+inclusions of the factors. -/
 @[simp]
 theorem weakFDeriv_withLpProdEquiv_symm
     (w : WeakDerivStep mu Omega p (ι₁.compLpL p (mu.restrict Omega)) ×
@@ -301,11 +321,12 @@ variable {D D' : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCom
 
 variable [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- **The graph spaces over intertwined embeddings are isomorphic.** If isomorphisms
-`V : D ≃L[ℝ] D'` and `U : F ≃L[ℝ] F'` intertwine the embeddings, `ι' ∘ V = U ∘ ι`, then a path
-`u` in `Lᵖ(Ω, D)` has `ι ∘ u` weakly differentiable exactly when `V ∘ u` has `ι' ∘ V ∘ u`
-weakly differentiable. This continuous linear equivalence sends `u` to `V ∘ u`, and the weak
-derivative of `ι ∘ u` to that of `U ∘ ι ∘ u`. -/
+/-- *The graph spaces over intertwined embeddings are isomorphic.* If isomorphisms
+{lean}`V : D ≃L[ℝ] D'` and {lean}`U : F ≃L[ℝ] F'` intertwine the embeddings,
+$`\iota' \circ V = U \circ \iota`, then a path $`u` in $`L^p(\Omega, D)` has $`\iota \circ u` weakly
+differentiable exactly when $`V \circ u` has $`\iota' \circ V \circ u` weakly differentiable. This
+continuous linear equivalence sends $`u` to $`V \circ u`, and the weak derivative of
+$`\iota \circ u` to that of $`U \circ \iota \circ u`. -/
 def mapEquiv (h : ι'.comp (V : D →L[ℝ] D') = (U : F →L[ℝ] F').comp ι) :
     WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega)) ≃L[ℝ]
       WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega)) :=
@@ -319,14 +340,15 @@ def mapEquiv (h : ι'.comp (V : D →L[ℝ] D') = (U : F →L[ℝ] F').comp ι) 
 
 variable (h : ι'.comp (V : D →L[ℝ] D') = (U : F →L[ℝ] F').comp ι)
 
-/-- The path of `TauCeti.WeakDerivStep.mapEquiv V U h u` is the path of `u` followed by `V`. -/
+/-- The path of {lean}`TauCeti.WeakDerivStep.mapEquiv V U h u` is the path of {lean}`u` followed by
+{lean}`V`. -/
 @[simp]
 theorem prev_mapEquiv (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
     prev _ (mapEquiv V U h u) = (V : D →L[ℝ] D').compLpL p (mu.restrict Omega) (prev _ u) :=
   prev_mapL _ _ _ _ (ContinuousLinearMap.compLpL_comp_compLpL_eq h) u
 
-/-- The weak derivative of `TauCeti.WeakDerivStep.mapEquiv V U h u` is that of `u` followed by
-`U`. -/
+/-- The weak derivative of {lean}`TauCeti.WeakDerivStep.mapEquiv V U h u` is that of {lean}`u`
+followed by {lean}`U`. -/
 @[simp]
 theorem weakFDeriv_mapEquiv (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
     weakFDeriv _ (mapEquiv V U h u) =
@@ -334,8 +356,8 @@ theorem weakFDeriv_mapEquiv (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.rest
         (weakFDeriv _ u) :=
   weakFDeriv_mapL _ _ _ _ (ContinuousLinearMap.compLpL_comp_compLpL_eq h) u
 
-/-- The path of `(TauCeti.WeakDerivStep.mapEquiv V U h).symm w` is the path of `w` followed by
-`V⁻¹`. -/
+/-- The path of {lean}`(TauCeti.WeakDerivStep.mapEquiv V U h).symm w` is the path of {lean}`w`
+followed by $`V^{-1}`. -/
 @[simp]
 theorem prev_mapEquiv_symm (w : WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega))) :
     prev _ ((mapEquiv V U h).symm w) =
@@ -343,8 +365,8 @@ theorem prev_mapEquiv_symm (w : WeakDerivStep mu Omega p (ι'.compLpL p (mu.rest
   prev_mapL _ _ _ _
     (ContinuousLinearMap.compLpL_comp_compLpL_eq ((V.comp_symm_eq_symm_comp_iff U).2 h)) w
 
-/-- The weak derivative of `(TauCeti.WeakDerivStep.mapEquiv V U h).symm w` is that of `w` followed
-by `U⁻¹`. -/
+/-- The weak derivative of {lean}`(TauCeti.WeakDerivStep.mapEquiv V U h).symm w` is that of
+{lean}`w` followed by $`U^{-1}`. -/
 @[simp]
 theorem weakFDeriv_mapEquiv_symm
     (w : WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega))) :

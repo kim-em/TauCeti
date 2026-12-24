@@ -13,21 +13,24 @@ import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Topology.EMetricSpace.Rpow
 
+set_option doc.verso true
+
 /-!
 # Bi-Lipschitz changes of variables in fractional Sobolev spaces
 
-For `0 < s < 1` and `1 ≤ p < ∞`, precomposition with a bi-Lipschitz bijection between open sets in
-Euclidean space gives a continuous linear equivalence between their `W^{s,p}` spaces. This allows
-one to flatten a Lipschitz graph before extending a function by reflection (compare Di Nezza,
-Palatucci and Valdinoci, *Hitchhiker's guide to the fractional Sobolev spaces*, Theorem 5.4).
+For $`0 < s < 1` and $`1 \le p < \infty`, precomposition with a bi-Lipschitz bijection between open
+sets in Euclidean space gives a continuous linear equivalence between their $`W^{s,p}` spaces. This
+allows one to flatten a Lipschitz graph before extending a function by reflection (compare Di Nezza,
+Palatucci and Valdinoci, _Hitchhiker's guide to the fractional Sobolev spaces_, Theorem 5.4).
 
-More generally, the equivalence holds for the first-difference graph `TauCeti.FractionalSobolev`
-for every real `s` and `1 ≤ p ≤ ∞`. We use the two coordinates of `TauCeti.slobodeckijGraph`.
-The volume distortion follows from
-`LipschitzOnWith.map_restrict_euclideanHausdorffMeasure_le_smul_of_leftInvOn`; on pairs there
-are two such factors and a distortion of the distance kernel. Thus `Lp.compOfMapLeSmul` applies
-to both the function and its difference field. This argument also works for vector-valued
-functions and does not require differentiability or a choice of pointwise representatives.
+More generally, the equivalence holds for the first-difference graph
+{name}`TauCeti.FractionalSobolev` for every real $`s` and $`1 \le p \le \infty`. We use the two
+coordinates of {name}`TauCeti.slobodeckijGraph`. The volume distortion follows from
+{name}`LipschitzOnWith.map_restrict_euclideanHausdorffMeasure_le_smul_of_leftInvOn`; on pairs there
+are two such factors and a distortion of the distance kernel. Thus
+{name (full := MeasureTheory.Lp.compOfMapLeSmul)}`Lp.compOfMapLeSmul` applies to both the function
+and its difference field. This argument also works for vector-valued functions and does not require
+differentiability or a choice of pointwise representatives.
 -/
 
 public section
@@ -44,8 +47,8 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (e : OpenPartialHomeomorph E E) {K : ℝ≥0}
 
-/-- The Gagliardo measure pushed forward by a bi-Lipschitz chart is dominated by a multiple
-of the target Gagliardo measure. For `K ≥ 1` and `q = d + sp ≥ 0`, the factor is `K^(q + 2d)`. -/
+/-- The Gagliardo measure pushed forward by a bi-Lipschitz chart is dominated by a multiple of the
+target Gagliardo measure. For $`K \ge 1` and $`q = d + sp \ge 0`, the factor is $`K^{q + 2d}`. -/
 theorem map_slobodeckijMeasure_le (he : LipschitzOnWith K e e.source)
     (hi : LipschitzOnWith K e.symm e.target) (s : ℝ) (p : ℝ≥0∞) :
     (slobodeckijMeasure (volume.restrict e.source) s p).map (Prod.map e e) ≤
@@ -125,7 +128,7 @@ def compOfMapLeSmul : FractionalSobolev 𝕜 X ν s p →L[𝕜] FractionalSobol
     (Lp.compOfMapLeSmul 𝕜 (prodMap_aemeasurable hm) hD hw)).restrict
       (comp_mem_graph hm hC hD hv hw)
 
-/-- The underlying `Lᵖ` class is the ordinary `Lᵖ` pullback. -/
+/-- The underlying $`L^p` class is the ordinary $`L^p` pullback. -/
 @[simp]
 theorem toLp_compOfMapLeSmul (u : FractionalSobolev 𝕜 X ν s p) :
     toLp 𝕜 X μ s p (compOfMapLeSmul 𝕜 X hm hC hD hv hw u) =
@@ -133,7 +136,7 @@ theorem toLp_compOfMapLeSmul (u : FractionalSobolev 𝕜 X ν s p) :
   rw [compOfMapLeSmul, toLp_apply, ContinuousLinearMap.coe_restrict_apply,
     ContinuousLinearMap.withLpProdMap_apply, WithLp.toLp_fst, toLp_apply]
 
-/-- The larger of the two `Lᵖ` distortion bounds controls the fractional Sobolev norm. -/
+/-- The larger of the two $`L^p` distortion bounds controls the fractional Sobolev norm. -/
 theorem norm_compOfMapLeSmul_le (u : FractionalSobolev 𝕜 X ν s p) :
     ‖compOfMapLeSmul 𝕜 X hm hC hD hv hw u‖ ≤
       max (C ^ (1 / p).toReal).toReal (D ^ (1 / p).toReal).toReal * ‖u‖ := by
@@ -185,10 +188,10 @@ private theorem pullback_symm_pullback (u : FractionalSobolev 𝕜 X (volume.res
   exact congrArg (toLp 𝕜 X _ s p u) (e.right_inv hx)
 
 variable (𝕜 X s p) in
-/-- **Bi-Lipschitz change of variables**. Precomposition with `e` is a continuous linear
-equivalence from the first-difference graph `TauCeti.FractionalSobolev` on its target to that on
-its source. For `0 < s < 1` and `1 ≤ p < ∞`, these graphs realize the classical fractional
-Sobolev spaces `W^{s,p}`. -/
+/-- *Bi-Lipschitz change of variables*. Precomposition with {lean}`e` is a continuous linear
+equivalence from the first-difference graph {name}`TauCeti.FractionalSobolev` on its target to that
+on its source. For $`0 < s < 1` and $`1 \le p < \infty`, these graphs realize the classical
+fractional Sobolev spaces $`W^{s,p}`. -/
 def fractionalSobolevEquiv : FractionalSobolev 𝕜 X (volume.restrict e.target) s p ≃L[𝕜]
     FractionalSobolev 𝕜 X (volume.restrict e.source) s p :=
   ContinuousLinearEquiv.ofContinuousLinearMap (e.pullback he hi 𝕜 X s p)
@@ -212,7 +215,7 @@ theorem fractionalSobolevEquiv_apply (u : FractionalSobolev 𝕜 X (volume.restr
         (e.map_slobodeckijMeasure_le he hi s p) u :=
   (rfl)
 
-/-- The value of the pullback is `u ∘ e` almost everywhere on the source. -/
+/-- The value of the pullback is $`u \circ e` almost everywhere on the source. -/
 theorem coeFn_toLp_fractionalSobolevEquiv
     (u : FractionalSobolev 𝕜 X (volume.restrict e.target) s p) :
     toLp 𝕜 X _ s p (e.fractionalSobolevEquiv he hi 𝕜 X s p u) =ᵐ[volume.restrict e.source]
@@ -220,9 +223,9 @@ theorem coeFn_toLp_fractionalSobolevEquiv
   -- The forward map of `fractionalSobolevEquiv` is definitionally `e.pullback`.
   e.coeFn_toLp_pullback he hi u
 
-/-- Precomposition with `e` is bounded in terms of the dimension, order, exponent and common
-Lipschitz constant alone. For the inverse, rewrite with `fractionalSobolevEquiv_symm` and apply
-this lemma to `e.symm` to obtain the same bound. -/
+/-- Precomposition with {lean}`e` is bounded in terms of the dimension, order, exponent and common
+Lipschitz constant alone. For the inverse, rewrite with {name}`fractionalSobolevEquiv_symm` and
+apply this lemma to {lean}`e.symm` to obtain the same bound. -/
 theorem norm_fractionalSobolevEquiv_le (u : FractionalSobolev 𝕜 X (volume.restrict e.target) s p) :
     ‖e.fractionalSobolevEquiv he hi 𝕜 X s p u‖ ≤
       max (((K : ℝ≥0∞) ^ finrank ℝ E) ^ (1 / p).toReal).toReal

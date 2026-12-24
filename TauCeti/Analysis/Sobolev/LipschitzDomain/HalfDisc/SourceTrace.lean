@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.FlatTrace
 public import TauCeti.Analysis.Sobolev.W1p.ChangeOfVariables
 import TauCeti.Analysis.Calculus.Deriv.InjOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of the flat trace under a change of source coordinates
@@ -17,15 +20,15 @@ with dominated pushforward of the flat-segment measure. A lower bound for the ab
 of the induced tangential map supplies that domination.
 
 For the trace identity, the pullback on the interior Sobolev space and the pullback on the
-boundary `Lᵖ` space are both bounded. On the restrictions of test functions the trace is the
+boundary $`L^p` space are both bounded. On the restrictions of test functions the trace is the
 pointwise boundary restriction, so the identity extends by density.
 
 ## Main declarations
 
-* `TauCeti.map_euclideanHausdorffMeasure_restrict_halfDiscFlatSegment_le_smul_of_le_abs_deriv`:
+* {forward}`TauCeti.map_euclideanHausdorffMeasure_restrict_halfDiscFlatSegment_le_smul_of_le_abs_deriv`:
   domination of the flat-segment pushforward by a lower bound on the tangential derivative.
-* `TauCeti.W1p.halfDiscFlatTrace_compL_ae`: the flat trace of a Sobolev pullback is the pullback of
-  the flat trace, for all finite `1 ≤ p < ∞`.
+* {forward}`TauCeti.W1p.halfDiscFlatTrace_compL_ae`: the flat trace of a Sobolev pullback is the
+  pullback of the flat trace, for all finite $`1 \le p < \infty`.
 -/
 
 public section
@@ -39,9 +42,10 @@ namespace TauCeti
 
 local notation "Plane" => WithLp 2 (ℝ × ℝ)
 
-/-- Suppose `Φ (0,t) = (0,g t)` and `g t ∈ [-r,r]` for `-ρ < t < ρ`. If the absolute derivative
-of `g` on this interval is bounded below by `c > 0`, the pushforward along `Φ` of the radius-`ρ`
-flat-segment measure is at most `c⁻¹` times the radius-`r` flat-segment measure. -/
+/-- Suppose $`\Phi (0,t) = (0,g t)` and $`g t \in [-r,r]` for $`-\rho < t < \rho`. If the absolute
+derivative of {lean}`g` on this interval is bounded below by $`c > 0`, the pushforward along
+{lean}`Φ` of the radius-{lean}`ρ` flat-segment measure is at most $`c^{-1}` times the
+radius-{lean}`r` flat-segment measure. -/
 theorem map_euclideanHausdorffMeasure_restrict_halfDiscFlatSegment_le_smul_of_le_abs_deriv
     {ρ r c : ℝ} {Φ : Plane → Plane} {g : ℝ → ℝ}
     (hmaps : MapsTo g (Ioo (-ρ) ρ) (Icc (-r) r)) (hc : 0 < c)
@@ -98,8 +102,8 @@ private theorem aemeasurable_restrict_halfDiscFlatSegment_of_continuousOn
     exact aemeasurable_zero_measure
 
 /-- A map continuous on the closure of the source half-disc and with bounded interior Sobolev
-pullback commutes with the flat trace for finite `1 ≤ p < ∞` if the pushforward of the source
-flat-segment measure is dominated by a finite multiple of the target flat-segment measure. -/
+pullback commutes with the flat trace for finite $`1 \le p < \infty` if the pushforward of the
+source flat-segment measure is dominated by a finite multiple of the target flat-segment measure. -/
 theorem W1p.halfDiscFlatTrace_compL_ae {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {ρ r c L : ℝ} (Φ : Plane → Plane) (hΦ : DifferentiableOn ℝ Φ (halfDisc ρ))
     (hinj : InjOn Φ (halfDisc ρ)) (hmaps : MapsTo Φ (halfDisc ρ) (halfDisc r))

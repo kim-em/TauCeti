@@ -8,23 +8,26 @@ module
 public import TauCeti.Analysis.Sobolev.D1p0.Basic
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.TangentSpace
 import TauCeti.Analysis.Sobolev.D1p0.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Limits of test gradients in `D^{1,2}_0(E)`
+# Limits of test gradients in $`D^{1,2}_0(E)`
 
-Let `μ` be an additive Haar measure on a finite-dimensional real inner product space `E`. The
-closure in `L²(μ; E)` of the gradients of test functions (`TauCeti.wassersteinTangentSpace`) and
-the homogeneous Sobolev space `D^{1,2}_0(E)` (`TauCeti.D1p0`) are both closures of the test
-gradients, the second inside `L²(μ.restrict ⊤; E)`. This file records the resulting inclusion and
-its consequence that every limit of test gradients is the weak gradient of a function on the
-whole space.
+Let $`\mu` be an additive Haar measure on a finite-dimensional real inner product space $`E`. The
+closure in $`L^2(\mu; E)` of the gradients of test functions
+({name}`TauCeti.wassersteinTangentSpace`) and the homogeneous Sobolev space $`D^{1,2}_0(E)`
+({name}`TauCeti.D1p0`) are both closures of the test gradients, the second inside
+$`L^2(\mu|_{\top}; E)`. This file records the resulting inclusion and its consequence that every
+limit of test gradients is the weak gradient of a function on the whole space.
 
 ## Main declarations
 
-* `TauCeti.wassersteinTangentSpace_le_comap_d1p0Submodule`: the limits of test gradients lie in
-  `D^{1,2}_0(E)`.
-* `TauCeti.exists_hasWeakFDerivOn_of_mem_wassersteinTangentSpace`: every limit of test gradients
-  is the weak gradient on the whole space of a function `q : E → ℝ`.
+* {forward}`TauCeti.wassersteinTangentSpace_le_comap_d1p0Submodule`: the limits of test gradients
+  lie in $`D^{1,2}_0(E)`.
+* {forward}`TauCeti.exists_hasWeakFDerivOn_of_mem_wassersteinTangentSpace`: every limit of test
+  gradients is the weak gradient on the whole space of a function $`q : E \to \mathbb{R}`.
 -/
 
 public section
@@ -40,9 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Measurabl
   [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
 variable (μ) in
-/-- **Limits of test gradients lie in `D^{1,2}_0(E)`.** Moved to `L²(μ.restrict ⊤; E)`, where the
-homogeneous Sobolev space `D^{1,2}_0(E)` lives, the closure in `L²(μ; E)` of the test gradients
-lands in `D^{1,2}_0(E)`. -/
+/-- *Limits of test gradients lie in $`D^{1,2}_0(E)`.* Moved to $`L^2(\mu|_{\top}; E)`, where the
+homogeneous Sobolev space $`D^{1,2}_0(E)` lives, the closure in $`L^2(\mu; E)` of the test gradients
+lands in $`D^{1,2}_0(E)`. -/
 theorem wassersteinTangentSpace_le_comap_d1p0Submodule :
     wassersteinTangentSpace μ ≤ (d1p0Submodule μ ⊤ 2).toSubmodule.comap
       (LpToLpRestrictCLM E E ℝ μ 2 ((⊤ : Opens E) : Set E)).toLinearMap := by
@@ -52,8 +55,8 @@ theorem wassersteinTangentSpace_le_comap_d1p0Submodule :
   exact LpToLpRestrictCLM_mem_d1p0Submodule_of_ae_eq_gradient (⟨φ, hφ, hφc, by simp⟩ : 𝓓(⊤, ℝ))
     (ae_restrict_of_ae hf)
 
-/-- **Limits of test gradients are weak gradients.** Every element of the closure in `L²(μ; E)`
-of the test gradients is the weak gradient on the whole space of a function `q : E → ℝ`. -/
+/-- *Limits of test gradients are weak gradients.* Every element of the closure in $`L^2(\mu; E)` of
+the test gradients is the weak gradient on the whole space of a function $`q : E \to \mathbb{R}`. -/
 theorem exists_hasWeakFDerivOn_of_mem_wassersteinTangentSpace {w : Lp E 2 μ}
     (hw : w ∈ wassersteinTangentSpace μ) :
     ∃ q : E → ℝ, HasWeakFDerivOn μ ⊤ q fun x ↦ innerSL ℝ (w x) := by

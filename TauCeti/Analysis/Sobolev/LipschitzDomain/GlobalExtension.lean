@@ -12,71 +12,76 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.W1p.AddHaar
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension from bounded Lipschitz domains
 
-Every bounded Lipschitz domain in `WithLp 2 (ℝ × E)` admits a bounded linear extension
-`W^{1,p}(Ω) → W^{1,p}(ℝ × E)` for every `1 ≤ p ≤ ∞`. Restriction is a left inverse of this
-operator. No differentiability of the boundary graphs is required.
+Every bounded Lipschitz domain in {forward_lean}`WithLp 2 (ℝ × E)` admits a bounded linear extension
+$`W^{1,p}(\Omega) \to W^{1,p}(\mathbb{R} \times E)` for every $`1 \le p \le \infty`. Restriction is
+a left inverse of this operator. No differentiability of the boundary graphs is required.
 
-The operator is assembled from a cover of `closure Ω` by finitely many Lipschitz boundary charts
-and `Ω` itself (`TauCeti.W1p.lipschitzChartCoverExtensionL`). Take smooth cutoffs `ψ i`, each
-supported in the shortened cylinder of the `i`-th chart, whose graph has Lipschitz constant `K i`,
-and an interior cutoff `ψ₀` supported in `Ω`, all bounded together with their gradients on `Ω` by
-`M i` and `M₀`. The operator sends `u` to the zero extension of `ψ₀ u` plus the sum of the
-graph-reflection extensions of the `ψ i u` through their charts
-(`TauCeti.W1p.lipschitzChartExtensionL`). When `ψ₀ + ∑ i, ψ i = 1` on `Ω` it is a right inverse
-of restriction, and its norm is at most
+The operator is assembled from a cover of $`\operatorname{closure}(\Omega)` by finitely many
+Lipschitz boundary charts and $`\Omega` itself
+({forward}`TauCeti.W1p.lipschitzChartCoverExtensionL`). Take smooth cutoffs $`\psi i`, each
+supported in the shortened cylinder of the $`i`-th chart, whose graph has Lipschitz constant
+$`K(i)`, and an interior cutoff $`\psi_0` supported in $`\Omega`, all bounded together with their
+gradients on $`\Omega` by $`M(i)` and $`M_0`. The operator sends $`u` to the zero extension of
+$`\psi_0 u` plus the sum of the graph-reflection extensions of the $`\psi i u` through their charts
+({name}`TauCeti.W1p.lipschitzChartExtensionL`). When $`\psi_0 + \sum_i \psi(i) = 1` on $`\Omega` it
+is a right inverse of restriction, and its norm is at most
 
-`2 M₀ + ∑ i, 4 M i (1 + K i)²`
+$`2 M_0 + \sum_i 4 M(i) (1 + K(i))^2`
 
-(`TauCeti.W1p.opNorm_lipschitzChartCoverExtensionL_le`), for every `1 ≤ p ≤ ∞`: the extension
-constant of a Lipschitz domain depends only on the Lipschitz constants of its charts and on the
-bounds of the cutoffs of a partition of unity subordinate to them. With nonnegative cutoffs the
-extension preserves almost-everywhere nonnegativity, since both reflection and zero extension
-preserve it. The partition of unity of
-`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity` provides such cutoffs on every
+({forward}`TauCeti.W1p.opNorm_lipschitzChartCoverExtensionL_le`), for every $`1 \le p \le \infty`:
+the extension constant of a Lipschitz domain depends only on the Lipschitz constants of its charts
+and on the bounds of the cutoffs of a partition of unity subordinate to them. With nonnegative
+cutoffs the extension preserves almost-everywhere nonnegativity, since both reflection and zero
+extension preserve it. The partition of unity of
+{name}`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity` provides such cutoffs on every
 bounded Lipschitz domain.
 
-As a consequence, restrictions to `Ω` of test functions on the whole space are dense in
-`W^{1,p}(Ω)` for `p < ∞` (`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top`). These
-restrictions are smooth up to the boundary, so a bounded operator on `W^{1,p}(Ω)` is determined
-by its values on functions continuous on `closure Ω`.
+As a consequence, restrictions to $`\Omega` of test functions on the whole space are dense in
+$`W^{1,p}(\Omega)` for $`p < \infty`
+({forward}`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top`). These restrictions are smooth up
+to the boundary, so a bounded operator on $`W^{1,p}(\Omega)` is determined by its values on
+functions continuous on $`\operatorname{closure}(\Omega)`.
 
-The extension operator also exists on a bounded Lipschitz domain `U` of any finite-dimensional
-real inner product space `F`, such as `EuclideanSpace ℝ (Fin (n + 1))`, for the intrinsic predicate
-`Set.IsLipschitzDomain` and every additive Haar measure on `F`
-(`TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`). The operator is transported from the
-model space: a boundary chart is an affine isometry `g : F ≃ᵃⁱ[ℝ] ℝ × E` carrying `U` onto a
-bounded Lipschitz domain of the model space
-(`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`), precomposition with `g` and with
-`g⁻¹` moves Sobolev functions between the two
-(`TauCeti.W1p.compAffineIsometryEquivL`, which commutes with restriction by
-`TauCeti.W1p.restrictL_compAffineIsometryEquivL`), and the change of Haar measure
-`TauCeti.W1p.addHaarEquivL` passes from Lebesgue measure to any other. When the frontier of `U`
-is empty, `U` is closed and open, hence empty or the whole space, and the extension is zero or the
-identity.
+The extension operator also exists on a bounded Lipschitz domain $`U` of any finite-dimensional real
+inner product space $`F`, such as {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`, for the intrinsic
+predicate {name}`Set.IsLipschitzDomain` and every additive Haar measure on $`F`
+({forward}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`). The operator is transported from
+the model space: a boundary chart is an affine isometry $`g` from $`F` onto $`\mathbb{R} \times E`
+carrying $`U` onto a bounded Lipschitz domain of the model space
+({name}`Set.IsLipschitzDomain.exists_isLipschitzDomainWith_image`), precomposition with $`g` and
+with $`g^{-1}` moves Sobolev functions between the two
+({name}`TauCeti.W1p.compAffineIsometryEquivL`, which commutes with restriction by
+{name}`TauCeti.W1p.restrictL_compAffineIsometryEquivL`), and the change of Haar measure
+{name}`TauCeti.W1p.addHaarEquivL` passes from Lebesgue measure to any other. When the frontier of
+$`U` is empty, $`U` is closed and open, hence empty or the whole space, and the extension is zero or
+the identity.
 
 ## Main declarations
 
-* `TauCeti.W1p.lipschitzChartCoverExtensionL`: the extension operator of a chart cover, with
-  `TauCeti.W1p.restrictL_lipschitzChartCoverExtensionL`,
-  `TauCeti.W1p.value_lipschitzChartCoverExtensionL_ae_nonneg` and the norm bounds
-  `TauCeti.W1p.norm_lipschitzChartCoverExtensionL_le` and
-  `TauCeti.W1p.opNorm_lipschitzChartCoverExtensionL_le`.
-* `TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`: the extension operator on a bounded
-  Lipschitz domain of the model space `ℝ × E`, for Lebesgue measure.
-* `TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`: the extension operator on a bounded
+* {forward}`TauCeti.W1p.lipschitzChartCoverExtensionL`: the extension operator of a chart cover,
+  with {forward}`TauCeti.W1p.restrictL_lipschitzChartCoverExtensionL`,
+  {forward}`TauCeti.W1p.value_lipschitzChartCoverExtensionL_ae_nonneg` and the norm bounds
+  {forward}`TauCeti.W1p.norm_lipschitzChartCoverExtensionL_le` and
+  {forward}`TauCeti.W1p.opNorm_lipschitzChartCoverExtensionL_le`.
+* {forward}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`: the extension operator on a
+  bounded Lipschitz domain of the model space $`\mathbb{R} \times E`, for Lebesgue measure.
+* {forward}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`: the extension operator on a bounded
   Lipschitz domain of a finite-dimensional inner product space, for every additive Haar measure.
-* `TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top`: density of the restrictions of test
-  functions in the model space.
+* {forward}`TauCeti.W1p.denseRange_restrictL_ofTestFunctionₗ_top`: density of the restrictions of
+  test functions in the model space.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.4, Theorem 1, for the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.4, Theorem 1, for the
   partition-of-unity construction for smooth boundaries.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   §4.4, for extension across Lipschitz graphs.
 -/
 
@@ -101,16 +106,17 @@ variable {ι : Type*} [Fintype ι] {K : ι → ℝ≥0}
   {e : ι → WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {φ : ι → E → ℝ} {a b : ι → ℝ}
   {ψ₀ : WithLp 2 (ℝ × E) → ℝ} {ψ : ι → WithLp 2 (ℝ × E) → ℝ} {M₀ : ℝ} {M : ι → ℝ}
 
-/-- **The extension operator of a chart cover.** Given finitely many Lipschitz boundary charts
-of `Ω`, the `i`-th with coordinates `e i`, graph `φ i` of Lipschitz constant `K i` and radii
-`a i`, `b i`, a smooth cutoff `ψ i` supported in its shortened cylinder
-`normalCylinder (a i - 2 * K i * b i) (b i)`, and a smooth interior cutoff `ψ₀` supported in
-`Ω`, all bounded together with their gradients on `Ω`, this is the operator
-`W^{1,p}(Ω) → W^{1,p}(ℝ × E)` sending `u` to the zero extension of `ψ₀ u` plus the sum of the
-reflection extensions of the `ψ i u` through their charts. When the cutoffs sum to one on `Ω` it
-is an extension operator (`TauCeti.W1p.restrictL_lipschitzChartCoverExtensionL`). Its norm is at
-most `2 M₀ + ∑ i, 4 M i (1 + K i)²`, in terms of the Lipschitz constants of the charts and the
-bounds of the cutoffs (`TauCeti.W1p.norm_lipschitzChartCoverExtensionL_le`). -/
+/-- *The extension operator of a chart cover.* Given finitely many Lipschitz boundary charts of
+{lean}`Ω`, the $`i`-th with coordinates $`e(i)`, graph $`\varphi i` of Lipschitz constant $`K(i)`
+and radii $`a(i)`, $`b(i)`, a smooth cutoff $`\psi i` supported in its shortened cylinder
+$`\operatorname{normalCylinder}(a(i) - 2 \cdot K(i) \cdot b(i), b(i))`, and a smooth interior cutoff
+{lean}`ψ₀` supported in {lean}`Ω`, all bounded together with their gradients on {lean}`Ω`, this is
+the operator $`W^{1,p}(\Omega) \to W^{1,p}(\mathbb{R} \times E)` sending $`u` to the zero extension
+of $`\psi_0 u` plus the sum of the reflection extensions of the $`\psi i u` through their charts.
+When the cutoffs sum to one on {lean}`Ω` it is an extension operator
+({forward}`TauCeti.W1p.restrictL_lipschitzChartCoverExtensionL`). Its norm is at most
+$`2 M_0 + \sum_i 4 M(i) (1 + K(i))^2`, in terms of the Lipschitz constants of the charts and the
+bounds of the cutoffs ({forward}`TauCeti.W1p.norm_lipschitzChartCoverExtensionL_le`). -/
 def W1p.lipschitzChartCoverExtensionL
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (K i) (e i) (φ i) (a i) (b i))
     (ψ₀ : WithLp 2 (ℝ × E) → ℝ) (hψ₀ : ContDiff ℝ ∞ ψ₀) (hM₀ : 0 ≤ M₀)
@@ -137,8 +143,8 @@ theorem W1p.lipschitzChartCoverExtensionL_apply
         ∑ i, W1p.lipschitzChartExtensionL (h i) (ψ i) (hψ i) (hM i) (hψM i) (hgM i) (hs i) u := by
   simp only [W1p.lipschitzChartCoverExtensionL, add_apply, sum_apply]
 
-/-- **The extension of a chart cover is a right inverse of restriction** when the interior and
-boundary cutoffs sum to one on `Ω`. -/
+/-- *The extension of a chart cover is a right inverse of restriction* when the interior and
+boundary cutoffs sum to one on {lean}`Ω`. -/
 theorem W1p.restrictL_lipschitzChartCoverExtensionL
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (K i) (e i) (φ i) (a i) (b i))
     (hψ₀ : ContDiff ℝ ∞ ψ₀) (hM₀ : 0 ≤ M₀)
@@ -165,8 +171,8 @@ theorem W1p.restrictL_lipschitzChartCoverExtensionL
   rw [hadd, Pi.add_apply, hsum', hx₀]
   simp only [hi, smul_eq_mul, ← Finset.sum_mul, ← add_mul, hsum x hx, one_mul]
 
-/-- **The extension of a chart cover preserves nonnegativity** when the cutoffs are
-nonnegative on `Ω`. -/
+/-- *The extension of a chart cover preserves nonnegativity* when the cutoffs are
+nonnegative on {lean}`Ω`. -/
 theorem W1p.value_lipschitzChartCoverExtensionL_ae_nonneg
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (K i) (e i) (φ i) (a i) (b i))
     (hψ₀ : ContDiff ℝ ∞ ψ₀) (hM₀ : 0 ≤ M₀)
@@ -196,10 +202,10 @@ theorem W1p.value_lipschitzChartCoverExtensionL_ae_nonneg
   · simpa only [indicator_of_mem hxΩ, smul_eq_mul] using mul_nonneg (hψ₀0 x hxΩ) (hux hxΩ)
   · simp only [indicator_of_notMem hxΩ, le_refl]
 
-/-- **The norm of the extension of a chart cover is bounded by the chart Lipschitz constants and
-the cutoff bounds:** it is at most `2 M₀ + ∑ i, 4 M i (1 + K i)²`, for every `1 ≤ p ≤ ∞`, where
-`M₀` and `M i` bound the cutoffs and their gradients on `Ω` and `K i` is the Lipschitz constant of
-the `i`-th chart. -/
+/-- *The norm of the extension of a chart cover is bounded by the chart Lipschitz constants and the
+cutoff bounds:* it is at most $`2 M_0 + \sum_i 4 M(i) (1 + K(i))^2`, for every
+$`1 \le p \le \infty`, where {lean}`M₀` and $`M(i)` bound the cutoffs and their gradients on
+{lean}`Ω` and $`K(i)` is the Lipschitz constant of the $`i`-th chart. -/
 theorem W1p.norm_lipschitzChartCoverExtensionL_le
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (K i) (e i) (φ i) (a i) (b i))
     (hψ₀ : ContDiff ℝ ∞ ψ₀) (hM₀ : 0 ≤ M₀)
@@ -215,7 +221,8 @@ theorem W1p.norm_lipschitzChartCoverExtensionL_le
     ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ =>
       W1p.norm_lipschitzChartExtensionL_le (h i) (hψ i) (hM i) (hψM i) (hgM i) (hs i) u)))
 
-/-- The extension of a chart cover has operator norm at most `2 M₀ + ∑ i, 4 M i (1 + K i)²`. -/
+/-- The extension of a chart cover has operator norm at most $`2 M_0 + \sum_i 4 M(i) (1 + K(i))^2`.
+-/
 theorem W1p.opNorm_lipschitzChartCoverExtensionL_le
     (h : ∀ i, (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzChartWith (K i) (e i) (φ i) (a i) (b i))
     (hψ₀ : ContDiff ℝ ∞ ψ₀) (hM₀ : 0 ≤ M₀)
@@ -233,10 +240,10 @@ end ChartCover
 
 /-! ### Bounded Lipschitz domains of the model space -/
 
-/-- **Extension theorem for bounded Lipschitz domains.** There is a bounded linear extension
-from `W^{1,p}(Ω)` to the whole space, and restriction to `Ω` recovers the original function.
-The extension preserves almost-everywhere nonnegativity. Both endpoint exponents `p = 1`
-and `p = ∞` are included. -/
+/-- *Extension theorem for bounded Lipschitz domains.* There is a bounded linear extension from
+$`W^{1,p}(\Omega)` to the whole space, and restriction to {lean}`Ω` recovers the original function.
+The extension preserves almost-everywhere nonnegativity. Both endpoint exponents $`p = 1` and
+$`p = \infty` are included. -/
 theorem W1p.exists_extensionL_of_isLipschitzDomainWith
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : Bornology.IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -263,9 +270,9 @@ theorem W1p.exists_extensionL_of_isLipschitzDomainWith
       (fun x _ => (hψ₀r (mem_range_self x)).1)
       (fun (i : t) x _ => ((hψ i i.property).2.1 (mem_range_self x)).1) hu
 
-/-- **Density of functions smooth up to the boundary.** On a bounded Lipschitz domain and for
-`p < ∞`, the restrictions to `Ω` of test functions on the whole space are dense in
-`W^{1,p}(Ω)`. -/
+/-- *Density of functions smooth up to the boundary.* On a bounded Lipschitz domain and for
+$`p < \infty`, the restrictions to {lean}`Ω` of test functions on the whole space are dense in
+$`W^{1,p}(\Omega)`. -/
 theorem W1p.denseRange_restrictL_ofTestFunctionₗ_top (hp : p ≠ (∞ : ℝ≥0∞))
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : Bornology.IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -284,9 +291,9 @@ section Intrinsic
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {U : Opens F}
 
-/-- The extension theorem, for Lebesgue measure, on an open set `U` that an affine isometry `g`
-carries onto a bounded Lipschitz domain `W` of the model space. The extension of `u` is the
-pullback by `g` of the extension of `u ∘ g⁻¹` from `W`. -/
+/-- The extension theorem, for Lebesgue measure, on an open set {lean}`U` that an affine isometry
+{lean}`g` carries onto a bounded Lipschitz domain {lean}`W` of the model space. The extension of
+$`u` is the pullback by {lean}`g` of the extension of $`u \circ g^{-1}` from {lean}`W`. -/
 private theorem exists_extensionL_of_image
     (g : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)) {W : Opens (WithLp 2 (ℝ × E))}
     (hUW : (U : Set F) = g ⁻¹' W) (hW : (W : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -315,7 +322,7 @@ private theorem exists_extensionL_of_image
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
 
-/-- The extension theorem on a bounded Lipschitz domain of `F`, for Lebesgue measure. -/
+/-- The extension theorem on a bounded Lipschitz domain of {lean}`F`, for Lebesgue measure. -/
 private theorem exists_extensionL_volume (hU : (U : Set F).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (U : Set F)) :
     ∃ T : W1p volume U p →L[ℝ] W1p volume (⊤ : Opens F) p,
@@ -352,11 +359,12 @@ private theorem exists_extensionL_volume (hU : (U : Set F).IsLipschitzDomain E')
 
 variable {mu : Measure F} [mu.IsAddHaarMeasure]
 
-/-- **Extension theorem for bounded Lipschitz domains of a Euclidean space.** Let `U` be a
-bounded open subset of a finite-dimensional real inner product space `F` satisfying the
-Lipschitz-domain condition, let `μ` be an additive Haar measure on `F` and let `1 ≤ p ≤ ∞`. There
-is a bounded linear extension from `W^{1,p}(U)` to `W^{1,p}(F)`, and restriction to `U` recovers
-the original function. The extension preserves almost-everywhere nonnegativity. -/
+/-- *Extension theorem for bounded Lipschitz domains of a Euclidean space.* Let {lean}`U` be a
+bounded open subset of a finite-dimensional real inner product space {lean}`F` satisfying the
+Lipschitz-domain condition, let $`\mu` be an additive Haar measure on {lean}`F` and let
+$`1 \le p \le \infty`. There is a bounded linear extension from $`W^{1,p}(U)` to $`W^{1,p}(F)`, and
+restriction to {lean}`U` recovers the original function. The extension preserves almost-everywhere
+nonnegativity. -/
 theorem W1p.exists_extensionL_of_isLipschitzDomain (hU : (U : Set F).IsLipschitzDomain E')
     (hb : Bornology.IsBounded (U : Set F)) :
     ∃ T : W1p mu U p →L[ℝ] W1p mu (⊤ : Opens F) p,

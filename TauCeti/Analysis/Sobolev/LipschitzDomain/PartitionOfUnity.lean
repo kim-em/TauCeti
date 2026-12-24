@@ -9,38 +9,43 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Geometry.Manifold.PartitionOfUnity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partitions of unity adapted to Lipschitz boundary charts
 
-Sobolev trace and extension operators on a bounded Lipschitz domain `Ω` are assembled from
-their flat models by a partition of unity: one smooth cutoff supported inside `Ω`, and one
+Sobolev trace and extension operators on a bounded Lipschitz domain $`\Omega` are assembled from
+their flat models by a partition of unity: one smooth cutoff supported inside $`\Omega`, and one
 cutoff for each boundary chart of a finite cover. This file constructs such a partition.
 
 Each boundary cutoff is supported, in the coordinates of its chart, in the shortened cylinder
-`normalCylinder (a - 2 * L * b) b`, where `a` and `b` are the normal and tangential radii of the
-chart and `L` is the Lipschitz constant of its graph. On this cylinder the reflection
-`t ↦ 2 * φ y - t` across the graph of `φ` stays inside the chart cylinder, so the reflected
-values of a cutoff product never reach parts of `Ω` outside the chart. This is the support
-hypothesis of the extension through one chart in Evans–Gariepy §4.4.
+$`\operatorname{normalCylinder}(a - 2 \cdot L \cdot b, b)`, where $`a` and $`b` are the normal and
+tangential radii of the chart and $`L` is the Lipschitz constant of its graph. On this cylinder the
+reflection $`t \mapsto 2 \cdot \varphi(y) - t` across the graph of $`\varphi` stays inside the chart
+cylinder, so the reflected values of a cutoff product never reach parts of $`\Omega` outside the
+chart. This is the support hypothesis of the extension through one chart in Evans–Gariepy §4.4.
 
 The charts come from
-`Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_two_mul_lt_cover`, and the cutoffs
-from Mathlib's `SmoothPartitionOfUnity.exists_isSubordinate`. Every cylinder is bounded, so each
-cutoff has compact support; its value and gradient are then bounded, as the localization
-operator `TauCeti.W1p.localizeL` requires, by `ContDiff.exists_abs_le_and_norm_gradient_le`.
+{name}`Set.IsLipschitzDomainWith.exists_finset_isLipschitzChartWith_two_mul_lt_cover`, and the
+cutoffs from Mathlib's {name}`SmoothPartitionOfUnity.exists_isSubordinate`. Every cylinder is
+bounded, so each cutoff has compact support; its value and gradient are then bounded, as the
+localization operator
+{name (scope := "TauCeti.Analysis.Sobolev.W1p.Localization")}`TauCeti.W1p.localizeL` requires, by
+{name (scope := "TauCeti.Analysis.Calculus.BumpFunction.Cutoff")}`ContDiff.exists_abs_le_and_norm_gradient_le`.
 
 ## Main declarations
 
-* `Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`: a smooth partition of unity on
-  the closure of a bounded Lipschitz domain, subordinate to the domain itself and to the
+* {forward}`Set.IsLipschitzDomainWith.exists_contDiff_partitionOfUnity`: a smooth partition of unity
+  on the closure of a bounded Lipschitz domain, subordinate to the domain itself and to the
   shortened cylinders of finitely many boundary charts.
 
 ## References
 
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised ed.,
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised ed.,
   §4.4.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.4.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.4.
 -/
 
 public section
@@ -55,13 +60,14 @@ open scoped NNReal ContDiff Manifold
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Omega : Set (WithLp 2 (ℝ × E))} {L : ℝ≥0}
 
-/-- **Partition of unity for a bounded Lipschitz domain.** For a bounded Lipschitz domain `Omega`
-with constant `L`, there are finitely many frontier points `x ∈ t` carrying Lipschitz boundary
-charts `e x`, `φ x` with radii `a x`, `b x` satisfying `2 * L * b x < a x`, together with
-smooth cutoffs `ψ₀` and `ψ x` with values in `[0, 1]` and compact support, such that `ψ₀` is
-supported in `Omega`, each `ψ x` is supported in the preimage of the shortened chart cylinder
-`normalCylinder (a x - 2 * L * b x) (b x)`, and `ψ₀ + ∑ x ∈ t, ψ x = 1` on the closure of
-`Omega`. -/
+/-- *Partition of unity for a bounded Lipschitz domain.* For a bounded Lipschitz domain
+{lean}`Omega` with constant {lean}`L`, there are finitely many frontier points $`x \in t` carrying
+Lipschitz boundary charts $`e(x)`, $`\varphi x` with radii $`a(x)`, $`b(x)` satisfying
+$`2 \cdot L \cdot b(x) < a(x)`, together with smooth cutoffs $`\psi_0` and $`\psi x` with values in
+$`[0, 1]` and compact support, such that $`\psi_0` is supported in {lean}`Omega`, each $`\psi x` is
+supported in the preimage of the shortened chart cylinder
+$`\operatorname{normalCylinder}(a(x) - 2 \cdot L \cdot b(x), b(x))`, and
+$`\psi_0 + \sum_{x \in t} \psi(x) = 1` on the closure of {lean}`Omega`. -/
 theorem IsLipschitzDomainWith.exists_contDiff_partitionOfUnity [FiniteDimensional ℝ E]
     (h : Omega.IsLipschitzDomainWith L) (hb : Bornology.IsBounded Omega) :
     ∃ (t : Finset (WithLp 2 (ℝ × E))) (e : WithLp 2 (ℝ × E) → WithLp 2 (ℝ × E) ≃ᵃⁱ[ℝ]

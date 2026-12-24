@@ -26,80 +26,94 @@ import TauCeti.Analysis.Normed.Operator.Compact.Interpolation
 import TauCeti.MeasureTheory.Function.Lp.FrechetKolmogorov
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Analysis.Normed.Operator.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Sobolev space `W^{1,2}_0` of a planar domain with a conformal metric
+# The Sobolev space $`W^{1,2}_0` of a planar domain with a conformal metric
 
-Let `U ⊆ ℝ × ℝ` be open and let `ρ` be continuous and positive on `U`
-(`TauCeti.ConformalSobolev.IsWeight`). The conformal metric `ρ (ds² + dt²)` on `U` has volume form
-`ρ ds dt`, and the density `|dξ|²` of the differential of a map `ξ : U → V` in this metric is
-`ρ⁻¹ (‖∂s ξ‖² + ‖∂t ξ‖²)`. In the `W^{1,2}` norm of this metric the two factors of `ρ` cancel in
-the derivative term, because the Dirichlet energy of a surface is conformally invariant, and only
-the zeroth-order term sees the metric:
+Let $`U \subseteq \mathbb{R} \times \mathbb{R}` be open and let $`\rho` be continuous and positive
+on $`U` ({forward}`TauCeti.ConformalSobolev.IsWeight`). The conformal metric $`\rho (ds^2 + dt^2)`
+on $`U` has volume form $`\rho ds dt`, and the density $`|d\xi|^2` of the differential of a map
+$`\xi : U \to V` in this metric is $`\rho^{-1} (\|\partial s \xi\|^2 + \|\partial t \xi\|^2)`. In
+the $`W^{1,2}` norm of this metric the two factors of $`\rho` cancel in the derivative term, because
+the Dirichlet energy of a surface is conformally invariant, and only the zeroth-order term sees the
+metric:
 
-`‖ξ‖²_{W^{1,2}} = ∫_U (‖∂s ξ‖² + ‖∂t ξ‖² + ρ ‖ξ‖²) ds dt`.
+$`\|\xi\|^2_{W^{1,2}} = \int_U (\|\partial s \xi\|^2 + \|\partial t \xi\|^2 + \rho \|\xi\|^2) \, ds \, dt`.
 
 A Riemann surface with cylindrical ends embedded in the plane, such as the pair of pants
-`ℂ ∖ {0, 1}` of Floer theory, is of this form: the cylindrical metric is `ρ |dw|²` for a weight `ρ`
-blowing up like `|w - c|⁻²` at the punctures `c` (see
-`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev`). This file sets up the Sobolev space in
-the plane coordinates, as the linearized Floer operator `ξ ↦ ∂s ξ + J ∂t ξ + A ξ` is written in
-`TauCeti.Geometry.Symplectic.Floer.Linearization`, and the functional analysis that turns an
-elliptic estimate on such a domain into finite-dimensional kernel and closed range.
+$`\mathbb{C} \setminus \{0, 1\}` of Floer theory, is of this form: the cylindrical metric is
+$`\rho |dw|^2` for a weight $`\rho` blowing up like $`|w - c|^{-2}` at the punctures $`c` (see
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.PairOfPants.Sobolev`). This file sets up the
+Sobolev space in the plane coordinates, as the linearized Floer operator
+$`\xi \mapsto \partial s \xi + J \partial t \xi + A \xi` is written in
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.Linearization`, and the functional analysis that
+turns an elliptic estimate on such a domain into finite-dimensional kernel and closed range.
 
-* **Test sections** (`TauCeti.ConformalSobolev.testSection`) are the `C²` maps `ξ : ℝ × ℝ → V`
-  with compact support inside `U`.
-* The **jet** of a section is `jet ρ ξ = (√ρ ξ, ∂s ξ, ∂t ξ)`, whose squared `L²` norm on `U` is at
-  most the squared `W^{1,2}` norm above (`TauCeti.ConformalSobolev.sq_norm_le_integral`). The jets
-  of test sections are square integrable (`TauCeti.ConformalSobolev.memLp_jet`), and their classes
-  form the subspace `TauCeti.ConformalSobolev.jetSubmodule` of `L²(U, V × V × V)`; the class of
+* *Test sections* ({forward}`TauCeti.ConformalSobolev.testSection`) are the $`C^2` maps
+  $`\xi : \mathbb{R} \times \mathbb{R} \to V` with compact support inside $`U`.
+* The *jet* of a section is
+  $`\operatorname{jet}(\rho, \xi) = (\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)`, whose
+  squared $`L^2` norm on $`U` is at most the squared $`W^{1,2}` norm above
+  ({forward}`TauCeti.ConformalSobolev.sq_norm_le_integral`). The jets of test sections are square
+  integrable ({forward}`TauCeti.ConformalSobolev.memLp_jet`), and their classes form the subspace
+  {forward}`TauCeti.ConformalSobolev.jetSubmodule` of $`L^2(U, V \times V \times V)`; the class of
   the jet of a difference is the difference of the classes
-  (`TauCeti.ConformalSobolev.toLp_jet_sub_ae_eq`).
-* `TauCeti.ConformalSobolev.H1` is its closure, the completion of the test sections in a norm
-  equivalent to the `W^{1,2}` norm, that is, the Sobolev space `W^{1,2}_0(U, V)`; it is a
-  closed subspace of `L²` and hence complete. An element is an `L²` jet `(η, ξ_s, ξ_t)` whose
-  **weighted value** `η = √ρ ξ` determines it
-  (`TauCeti.ConformalSobolev.weightedValueL_injective`): the derivative components are the weak
-  derivatives of `ξ = η / √ρ` on `U` in the sense of `TauCeti.HasWeakFDerivOn`
-  (`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_H1`), which vanish where `η` does. On the
-  whole plane, an element whose derivative components vanish is a constant: `η = √ρ c`
-  (`TauCeti.ConformalSobolev.exists_ae_fst_eq_sqrt_smul_of_mem_H1`). For an alternating bilinear
-  form `b` on `V`, the area `∫_U b(ξ_s, ξ_t)` of every element vanishes, as it does for the
-  pullback of a constant two-form along a compactly supported map
-  (`TauCeti.ConformalSobolev.integral_bilinForm_eq_zero_of_mem_H1`).
-* **Rellich's theorem.** On a compact set `K ⊆ U` the weighted value is a compact operator from
-  `H1` to `L²(K)`
-  (`TauCeti.ConformalSobolev.isCompactOperator_restrictWeightedValue_comp_subtypeL`). A smooth
-  cutoff equal to `1` on `K` and supported in `U` turns the test sections of bounded norm
-  into sections of the plane of bounded `W^{1,2}(ℝ²)` norm supported in a fixed compact set, to
-  which the Fréchet–Kolmogorov criterion `TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`
-  applies; on `K` the weight `√ρ` is a bounded multiplier.
-* **Weighted values on compact sets.** The restricted weighted value of the jet of `ξ` has squared
-  norm `∫_K ρ ‖ξ‖²` (`TauCeti.ConformalSobolev.norm_restrictWeightedValue_sq`); since `ρ` is bounded
-  below on a compact set `K ⊆ U`, it controls the `L²` norm of `ξ` over `K`
-  (`TauCeti.ConformalSobolev.exists_setIntegral_norm_sq_le_mul_norm_restrictWeightedValue_sq`).
-* **First-order operators.** A coefficient field `M : U → L(V × V × V, W)`, essentially bounded on
-  `U`, acts on `L²` jets by `f ↦ M f` (`TauCeti.jetOperator 2 (volume.restrict U) M`). On the jet
-  of a test section `ξ` this is the first-order operator `ξ ↦ M (√ρ ξ, ∂s ξ, ∂t ξ)`
-  (`TauCeti.ConformalSobolev.jetOperator_toLp_jet_ae_eq`), and its restriction to `H1` is the
-  realization of that operator from `W^{1,2}_0(U, V)` to `L²(U, W)`. When `M` acts on weighted
-  values only and vanishes off a compact set `K ⊆ U`, this realization is controlled by the
-  weighted value on `K`, so it is compact by Rellich's theorem
-  (`TauCeti.ConformalSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero`).
-* **Peetre's argument.** An operator `D` on `H1` satisfying an estimate
-  `‖x‖ ≤ C (‖D x‖ + ‖√ρ ξ‖_{L²(K)})` on the jets `x` of test sections `ξ` has finite-dimensional
-  kernel (`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`) and closed range
-  (`TauCeti.ConformalSobolev.isClosed_range_of_estimate`), by Rellich's theorem and
-  `ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`.
+  ({forward}`TauCeti.ConformalSobolev.toLp_jet_sub_ae_eq`).
+* {forward}`TauCeti.ConformalSobolev.H1` is its closure, the completion of the test sections in a
+  norm equivalent to the $`W^{1,2}` norm, that is, the Sobolev space $`W^{1,2}_0(U, V)`; it is a
+  closed subspace of $`L^2` and hence complete. An element is an $`L^2` jet $`(\eta, \xi_s, \xi_t)`
+  whose *weighted value* $`\eta = \sqrt{\rho} \xi` determines it
+  ({forward}`TauCeti.ConformalSobolev.weightedValueL_injective`): the derivative components are the
+  weak derivatives of $`\xi = \eta / \sqrt{\rho}` on $`U` in the sense of
+  {name}`TauCeti.HasWeakFDerivOn` ({forward}`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_H1`),
+  which vanish where $`\eta` does. On the whole plane, an element whose derivative components vanish
+  is a constant: $`\eta = \sqrt{\rho} c`
+  ({forward}`TauCeti.ConformalSobolev.exists_ae_fst_eq_sqrt_smul_of_mem_H1`). For an alternating
+  bilinear form $`b` on $`V`, the area $`\int_U b(\xi_s, \xi_t)` of every element vanishes, as it
+  does for the pullback of a constant two-form along a compactly supported map
+  ({forward}`TauCeti.ConformalSobolev.integral_bilinForm_eq_zero_of_mem_H1`).
+* *Rellich's theorem.* On a compact set $`K \subseteq U` the weighted value is a compact operator
+  from {forward (full := TauCeti.ConformalSobolev.H1)}`H1` to $`L^2(K)`
+  ({forward}`TauCeti.ConformalSobolev.isCompactOperator_restrictWeightedValue_comp_subtypeL`). A
+  smooth cutoff equal to $`1` on $`K` and supported in $`U` turns the test sections of bounded norm
+  into sections of the plane of bounded $`W^{1,2}(\mathbb{R}^2)` norm supported in a fixed compact
+  set, to which the Fréchet–Kolmogorov criterion
+  {name}`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le` applies; on $`K` the weight
+  $`\sqrt{\rho}` is a bounded multiplier.
+* *Weighted values on compact sets.* The restricted weighted value of the jet of $`\xi` has squared
+  norm $`\int_K \rho \|\xi\|^2` ({forward}`TauCeti.ConformalSobolev.norm_restrictWeightedValue_sq`);
+  since $`\rho` is bounded below on a compact set $`K \subseteq U`, it controls the $`L^2` norm of
+  $`\xi` over $`K`
+  ({forward}`TauCeti.ConformalSobolev.exists_setIntegral_norm_sq_le_mul_norm_restrictWeightedValue_sq`).
+* *First-order operators.* A coefficient field $`M : U \to L(V \times V \times V, W)`, essentially
+  bounded on $`U`, acts on $`L^2` jets by $`f \mapsto M f` ({name}`TauCeti.jetOperator` with
+  exponent $`2`, the measure {name}`MeasureTheory.volume` restricted to $`U` (volume.restrict U),
+  and the coefficient field $`M`). On the jet of a test section $`\xi` this is the first-order
+  operator $`\xi \mapsto M (\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)`
+  ({forward}`TauCeti.ConformalSobolev.jetOperator_toLp_jet_ae_eq`), and its restriction to
+  {forward (full := TauCeti.ConformalSobolev.H1)}`H1` is the realization of that operator from
+  $`W^{1,2}_0(U, V)` to $`L^2(U, W)`. When $`M` acts on weighted values only and vanishes off a
+  compact set $`K \subseteq U`, this realization is controlled by the weighted value on $`K`, so it
+  is compact by Rellich's theorem
+  ({forward}`TauCeti.ConformalSobolev.isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero`).
+* *Peetre's argument.* An operator $`D` on {forward (full := TauCeti.ConformalSobolev.H1)}`H1`
+  satisfying an estimate $`\|x\| \le C (\|D x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets $`x` of
+  test sections $`\xi` has finite-dimensional kernel
+  ({forward}`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`) and closed range
+  ({forward}`TauCeti.ConformalSobolev.isClosed_range_of_estimate`), by Rellich's theorem and
+  {name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on surfaces with cylindrical ends, Rellich's theorem and the
   semi-Fredholm estimate.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the Fredholm theory of the pair-of-pants operator.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Theorem 9.16 (Rellich–Kondrachov) and Theorem 4.26 (Fréchet–Kolmogorov).
 -/
 
@@ -112,8 +126,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.ConformalSobolev
 
-/-- A **conformal weight** on a set `U` of the plane: `U` is open, and `ρ` is continuous and
-positive on `U`. It is the conformal factor of the metric `ρ (ds² + dt²)` on `U`. -/
+/-- A *conformal weight* on a set {lean}`U` of the plane: {lean}`U` is open, and {lean}`ρ` is
+continuous and positive on {lean}`U`. It is the conformal factor of the metric $`\rho (ds^2 + dt^2)`
+on {lean}`U`. -/
 structure IsWeight (U : Set (ℝ × ℝ)) (ρ : ℝ × ℝ → ℝ) : Prop where
   isOpen : IsOpen U
   continuousOn : ContinuousOn ρ U
@@ -125,7 +140,8 @@ variable {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
 /-! ### Test sections and their jets -/
 
 variable (V) in
-/-- The test sections over `U`: `C²` maps `ξ : ℝ × ℝ → V` with compact support inside `U`. -/
+/-- The test sections over {lean}`U`: $`C^2` maps $`\xi : \mathbb{R} \times \mathbb{R} \to V` with
+compact support inside {lean}`U`. -/
 def testSection (U : Set (ℝ × ℝ)) : Submodule ℝ (ℝ × ℝ → V) where
   carrier := {ξ | ContDiff ℝ 2 ξ ∧ HasCompactSupport ξ ∧ tsupport ξ ⊆ U}
   zero_mem' := ⟨contDiff_const, HasCompactSupport.zero, by simp⟩
@@ -142,8 +158,8 @@ theorem mem_testSection_iff {ξ : ℝ × ℝ → V} :
     ξ ∈ testSection V U ↔ ContDiff ℝ 2 ξ ∧ HasCompactSupport ξ ∧ tsupport ξ ⊆ U :=
   Iff.rfl
 
-/-- **Cutting off a map.** A map that is `C²` on the open set `U`, multiplied by a `C²` function
-compactly supported in `U`, is a test section of `U`. -/
+/-- *Cutting off a map.* A map that is $`C^2` on the open set {lean}`U`, multiplied by a $`C^2`
+function compactly supported in {lean}`U`, is a test section of {lean}`U`. -/
 theorem smul_mem_testSection_of_contDiffOn (hU : IsOpen U) {χ : ℝ × ℝ → ℝ}
     (hχ : ContDiff ℝ 2 χ) (hχc : HasCompactSupport χ) (hχU : tsupport χ ⊆ U) {ξ : ℝ × ℝ → V}
     (hξ : ContDiffOn ℝ 2 ξ U) : (fun z ↦ χ z • ξ z) ∈ testSection V U := by
@@ -155,7 +171,8 @@ theorem smul_mem_testSection_of_contDiffOn (hU : IsOpen U) {χ : ℝ × ℝ → 
     filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hz] with y hy
     simp [hy]
 
-/-- The jet `(√ρ ξ, ∂s ξ, ∂t ξ)` of a map `ξ : ℝ × ℝ → V` for the weight `ρ`. -/
+/-- The jet $`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)` of a map
+$`\xi : \mathbb{R} \times \mathbb{R} \to V` for the weight {lean}`ρ`. -/
 def jet (ρ : ℝ × ℝ → ℝ) (ξ : ℝ × ℝ → V) (z : ℝ × ℝ) : V × V × V :=
   (√(ρ z) • ξ z, fderiv ℝ ξ z (1, 0), fderiv ℝ ξ z (0, 1))
 
@@ -177,7 +194,7 @@ theorem jet_smul (c : ℝ) (ξ : ℝ × ℝ → V) : jet ρ (c • ξ) = c • j
   funext z
   simp [jet, fderiv_const_smul_field, smul_comm c]
 
-/-- The jet of a constant section `v` is `(√ρ v, 0, 0)`. -/
+/-- The jet of a constant section {lean}`v` is $`(\sqrt{\rho} v, 0, 0)`. -/
 @[simp]
 theorem jet_const (v : V) : jet ρ (fun _ ↦ v) = fun z ↦ (√(ρ z) • v, 0, 0) := by
   funext z
@@ -208,13 +225,13 @@ theorem continuous_jet (hρ : IsWeight U ρ) (hξ : ξ ∈ testSection V U) :
 theorem hasCompactSupport_jet (hξ : ξ ∈ testSection V U) : HasCompactSupport (jet ρ ξ) :=
   (mem_testSection_iff.1 hξ).2.1.mono' (support_jet_subset ρ ξ)
 
-/-- The jet of a test section is square integrable on `U`. -/
+/-- The jet of a test section is square integrable on {lean}`U`. -/
 theorem memLp_jet (hρ : IsWeight U ρ) (hξ : ξ ∈ testSection V U) :
     MemLp (jet ρ ξ) 2 (volume.restrict U) :=
   (continuous_jet hρ hξ).memLp_of_hasCompactSupport (hasCompactSupport_jet hξ)
 
-/-- The squared norm of a jet is at most the `W^{1,2}` density
-`ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²`. -/
+/-- The squared norm of a jet is at most the $`W^{1,2}` density
+$`\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2`. -/
 theorem sq_norm_jet_le {z : ℝ × ℝ} (hz : 0 ≤ ρ z) (ξ : ℝ × ℝ → V) :
     ‖jet ρ ξ z‖ ^ 2 ≤ ρ z * ‖ξ z‖ ^ 2 + ‖fderiv ℝ ξ z (1, 0)‖ ^ 2 + ‖fderiv ℝ ξ z (0, 1)‖ ^ 2 := by
   have h₀ : ‖√(ρ z) • ξ z‖ ^ 2 = ρ z * ‖ξ z‖ ^ 2 := by
@@ -234,7 +251,8 @@ theorem sq_norm_jet_le {z : ℝ × ℝ} (hz : 0 ≤ ρ z) (ξ : ℝ × ℝ → V
 /-! ### The Sobolev space -/
 
 variable (V U ρ) in
-/-- The `L²` classes of the jets of test sections, a subspace of `L²(U, V × V × V)`. -/
+/-- The $`L^2` classes of the jets of test sections, a subspace of $`L^2(U, V \times V \times V)`.
+-/
 def jetSubmodule : Submodule ℝ (Lp (V × V × V) 2 (volume.restrict U)) where
   carrier := {f | ∃ ξ ∈ testSection V U, f =ᵐ[volume.restrict U] jet ρ ξ}
   zero_mem' := ⟨0, zero_mem _, (Lp.coeFn_zero _ _ _).trans (Eventually.of_forall fun z ↦ by
@@ -276,37 +294,39 @@ theorem toLp_jet_sub_ae_eq (hρ : IsWeight U ρ) (hξ : ξ ∈ testSection V U)
   simp [smul_sub]
 
 variable (V U ρ) in
-/-- The Sobolev space `W^{1,2}_0(U, V)` of the conformal metric `ρ (ds² + dt²)`: the closure in
-`L²(U, V × V × V)` of the jets `(√ρ ξ, ∂s ξ, ∂t ξ)` of test sections, that is, the completion of the
-test sections in a norm equivalent to `(∫_U (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²))^{1/2}`. An element is
-determined by its weighted value (`TauCeti.ConformalSobolev.weightedValueL_injective`). -/
+/-- The Sobolev space $`W^{1,2}_0(U, V)` of the conformal metric $`\rho (ds^2 + dt^2)`: the closure
+in $`L^2(U, V \times V \times V)` of the jets $`(\sqrt{\rho} \xi, \partial s \xi, \partial t \xi)`
+of test sections, that is, the completion of the test sections in a norm equivalent to
+$`\left(\int_U (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2)\right)^{1/2}`. An
+element is determined by its weighted value
+({forward}`TauCeti.ConformalSobolev.weightedValueL_injective`). -/
 def H1 : Submodule ℝ (Lp (V × V × V) 2 (volume.restrict U)) :=
   (jetSubmodule V U ρ).topologicalClosure
 
-/-- The definition of `H1`: the closure of the jets of test sections. -/
+/-- The definition of {name}`H1`: the closure of the jets of test sections. -/
 theorem H1_def : H1 V U ρ = (jetSubmodule V U ρ).topologicalClosure :=
   (rfl)
 
-/-- The jets of test sections lie in `H1`. -/
+/-- The jets of test sections lie in {name}`H1`. -/
 theorem jetSubmodule_le_H1 : jetSubmodule V U ρ ≤ H1 V U ρ :=
   Submodule.le_topologicalClosure _
 
-/-- `H1` is a closed subspace of `L²`. -/
+/-- {name}`H1` is a closed subspace of $`L^2`. -/
 theorem isClosed_H1 : IsClosed (H1 V U ρ : Set (Lp (V × V × V) 2 (volume.restrict U))) :=
   Submodule.isClosed_topologicalClosure _
 
-/-- `H1` is complete: it is a closed subspace of the complete space `L²`. -/
+/-- {name}`H1` is complete: it is a closed subspace of the complete space $`L^2`. -/
 instance [CompleteSpace V] : CompleteSpace (H1 V U ρ) :=
   Submodule.topologicalClosure.completeSpace _
 
-/-- A closed set containing the jets of all test sections contains `H1`. -/
+/-- A closed set containing the jets of all test sections contains {name}`H1`. -/
 theorem H1_subset_of_isClosed {S : Set (Lp (V × V × V) 2 (volume.restrict U))} (hS : IsClosed S)
     (h : (jetSubmodule V U ρ : Set (Lp (V × V × V) 2 (volume.restrict U))) ⊆ S) :
     (H1 V U ρ : Set (Lp (V × V × V) 2 (volume.restrict U))) ⊆ S := by
   rw [H1_def, Submodule.topologicalClosure_coe]
   exact closure_minimal h hS
 
-/-- The jets of test sections are dense in `H1`. -/
+/-- The jets of test sections are dense in {name}`H1`. -/
 theorem dense_setOf_mem_jetSubmodule :
     Dense {x : H1 V U ρ | (x : Lp (V × V × V) 2 (volume.restrict U)) ∈ jetSubmodule V U ρ} := by
   rw [Subtype.dense_iff]
@@ -315,8 +335,8 @@ theorem dense_setOf_mem_jetSubmodule :
   refine closure_mono (fun g hg ↦ ?_) hf
   exact ⟨⟨g, jetSubmodule_le_H1 hg⟩, hg, rfl⟩
 
-/-- The squared norm of the `L²` jet of a test section is at most its `W^{1,2}` energy
-`∫_U (ρ ‖ξ‖² + ‖∂s ξ‖² + ‖∂t ξ‖²)`. -/
+/-- The squared norm of the $`L^2` jet of a test section is at most its $`W^{1,2}` energy
+$`\int_U (\rho \|\xi\|^2 + \|\partial s \xi\|^2 + \|\partial t \xi\|^2)`. -/
 theorem sq_norm_le_integral (hρ : IsWeight U ρ) {f : Lp (V × V × V) 2 (volume.restrict U)}
     (hξ : ξ ∈ testSection V U) (hf : f =ᵐ[volume.restrict U] jet ρ ξ) :
     ‖f‖ ^ 2 ≤ ∫ z in U, (ρ z * ‖ξ z‖ ^ 2 + ‖fderiv ℝ ξ z (1, 0)‖ ^ 2 +
@@ -341,15 +361,17 @@ theorem sq_norm_le_integral (hρ : IsWeight U ρ) {f : Lp (V × V × V) 2 (volum
   filter_upwards [hU] with z hz
   exact sq_norm_jet_le (hρ.pos z hz).le ξ
 
-/-! ### The weighted value determines an element of `H1` -/
+/-! ### The weighted value determines an element of {forward}`H1` -/
 
 variable (V U ρ) in
-/-- The weighted value `(√ρ ξ, ξ_s, ξ_t) ↦ √ρ ξ` of an element of `H1`, in `L²(U, V)`. It is
-injective (`TauCeti.ConformalSobolev.weightedValueL_injective`). -/
+/-- The weighted value $`(\sqrt{\rho} \xi, \xi_s, \xi_t) \mapsto \sqrt{\rho} \xi` of an element of
+{name}`H1`, in $`L^2(U, V)`. It is injective
+({forward}`TauCeti.ConformalSobolev.weightedValueL_injective`). -/
 def weightedValueL : H1 V U ρ →L[ℝ] Lp V 2 (volume.restrict U) :=
   ((ContinuousLinearMap.fst ℝ V (V × V)).compLpL 2 (volume.restrict U)).comp (H1 V U ρ).subtypeL
 
-/-- The weighted value of an element of `H1` is represented by the first component of its jet. -/
+/-- The weighted value of an element of {name}`H1` is represented by the first component of its jet.
+-/
 theorem coeFn_weightedValueL (x : H1 V U ρ) :
     weightedValueL V U ρ x =ᵐ[volume.restrict U]
       fun z ↦ ((x : Lp (V × V × V) 2 (volume.restrict U)) z).1 :=
@@ -357,8 +379,9 @@ theorem coeFn_weightedValueL (x : H1 V U ρ) :
 
 section Value
 
-/-- Integration by parts over `U`: for a test function `φ` supported in `U` and a test section
-`ξ`, the integral over `U` of `φ ∂_e ξ + (∂_e φ) ξ` vanishes. -/
+/-- Integration by parts over {lean}`U`: for a test function {lean}`φ` supported in {lean}`U` and a
+test section {lean}`ξ`, the integral over {lean}`U` of
+$`\varphi \partial_e \xi + (\partial_e \varphi) \xi` vanishes. -/
 private theorem setIntegral_smul_fderiv_add_eq_zero {φ : ℝ × ℝ → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (hφU : tsupport φ ⊆ U)
     (hξ : ξ ∈ testSection V U) (e : ℝ × ℝ) :
@@ -384,8 +407,8 @@ private theorem setIntegral_smul_fderiv_add_eq_zero {φ : ℝ × ℝ → ℝ}
     (fun z _ ↦ hφ.differentiable one_ne_zero z) (fun z _ ↦ hξ1.differentiable one_ne_zero z),
     neg_add_cancel]
 
-/-- The quotient `g / √ρ` of a continuous function `g` with compact support inside `U` is
-continuous with compact support. -/
+/-- The quotient $`g / \sqrt{\rho}` of a continuous function {lean}`g` with compact support inside
+{lean}`U` is continuous with compact support. -/
 private theorem continuous_div_sqrt (hρ : IsWeight U ρ) {g : ℝ × ℝ → ℝ} (hg : Continuous g)
     (hgc : HasCompactSupport g) (hgU : tsupport g ⊆ U) :
     Continuous (fun z ↦ g z / √(ρ z)) ∧ HasCompactSupport (fun z ↦ g z / √(ρ z)) := by
@@ -395,9 +418,10 @@ private theorem continuous_div_sqrt (hρ : IsWeight U ρ) {g : ℝ × ℝ → �
     (Real.sqrt_pos.2 (hρ.pos z hz)).ne').continuous_of_tsupport_subset hρ.isOpen
       ((closure_minimal hsupp (isClosed_tsupport g)).trans hgU), hgc.mono' hsupp⟩
 
-/-- The weak derivative identity on `H1`: for an `L²` jet `x ∈ H1`, a test function `φ` supported
-in `U` and a direction `e`, with `P` the component of the jet recording the derivative in the
-direction `e`, `∫_U φ P(x) + ∫_U (∂_e φ / √ρ) x₁ = 0`. -/
+/-- The weak derivative identity on {name}`H1`: for an $`L^2` jet $`x \in H_1`, a test function
+{lean}`φ` supported in {lean}`U` and a direction {lean}`e`, with {lean}`P` the component of the jet
+recording the derivative in the direction {lean}`e`,
+$`\int_U \varphi P(x) + \int_U (\partial_e \varphi / \sqrt{\rho}) x_1 = 0`. -/
 private theorem integral_smul_add_eq_zero_of_mem_H1 [CompleteSpace V] (hρ : IsWeight U ρ)
     {x : Lp (V × V × V) 2 (volume.restrict U)} (hx : x ∈ H1 V U ρ) {φ : ℝ × ℝ → ℝ}
     (hφ : ContDiff ℝ 1 φ) (hφc : HasCompactSupport φ) (hφU : tsupport φ ⊆ U) {e : ℝ × ℝ}
@@ -439,11 +463,11 @@ private theorem integral_smul_add_eq_zero_of_mem_H1 [CompleteSpace V] (hρ : IsW
   rw [mem_ofPred_eq, hΛ] at hker
   exact hker
 
-/-- **An element of `H1` is determined by its weighted value.** The weighted value map
-`(√ρ ξ, ξ_s, ξ_t) ↦ √ρ ξ` is injective on `H1`: if the weighted value of an `L²` jet in `H1`
-vanishes, so do its derivative components, as they are the weak derivatives of `ξ` on `U`. Thus
-`H1` is a space of sections over `U`, the Sobolev space `W^{1,2}_0(U, V)` of the metric
-`ρ (ds² + dt²)`. -/
+/-- *An element of {name}`H1` is determined by its weighted value.* The weighted value map
+$`(\sqrt{\rho} \xi, \xi_s, \xi_t) \mapsto \sqrt{\rho} \xi` is injective on {name}`H1`: if the
+weighted value of an $`L^2` jet in {name}`H1` vanishes, so do its derivative components, as they are
+the weak derivatives of $`\xi` on {lean}`U`. Thus {name}`H1` is a space of sections over {lean}`U`,
+the Sobolev space $`W^{1,2}_0(U, V)` of the metric $`\rho (ds^2 + dt^2)`. -/
 theorem weightedValueL_injective [CompleteSpace V]
     (hρ : IsWeight U ρ) : Function.Injective (weightedValueL V U ρ) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -478,15 +502,17 @@ theorem weightedValueL_injective [CompleteSpace V]
   filter_upwards [hx₁, h₂, h₃] with z h₁ h₂ h₃
   exact Prod.ext h₁ (Prod.ext h₂ h₃)
 
-/-- The section `ξ = x₁ / √ρ` of an `L²` jet `x = (√ρ ξ, ξ_s, ξ_t)` over `U` is locally square
-integrable on `U`, since `x₁` is square integrable and `1 / √ρ` is continuous on `U`. -/
+/-- The section $`\xi = x_1 / \sqrt{\rho}` of an $`L^2` jet $`x = (\sqrt{\rho} \xi, \xi_s, \xi_t)`
+over {lean}`U` is locally square integrable on {lean}`U`, since $`x_1` is square integrable and
+$`1 / \sqrt{\rho}` is continuous on {lean}`U`. -/
 theorem memLpLoc_inv_sqrt_smul_fst (hρ : IsWeight U ρ) (x : Lp (V × V × V) 2 (volume.restrict U)) :
     MemLpLoc 2 U (fun z ↦ (√(ρ z))⁻¹ • (x z).1) :=
   ((ContinuousLinearMap.fst ℝ V (V × V)).comp_memLp' (Lp.memLp x)).memLpLoc.continuousOn_smul
     (hρ.continuousOn.sqrt.inv₀ fun z hz ↦ (Real.sqrt_pos.2 (hρ.pos z hz)).ne')
 
-/-- If `ξ` agrees almost everywhere on `U` with the section `x₁ / √ρ` of an `L²` jet `x`, then the
-weighted value of `x` is `x₁ = √ρ ξ` almost everywhere on `U`. -/
+/-- If {lean}`ξ` agrees almost everywhere on {lean}`U` with the section $`x_1 / \sqrt{\rho}` of an
+$`L^2` jet {lean}`x`, then the weighted value of {lean}`x` is $`x_1 = \sqrt{\rho} \xi` almost
+everywhere on {lean}`U`. -/
 theorem fst_ae_eq_sqrt_smul_of_ae_eq (hρ : IsWeight U ρ)
     {x : Lp (V × V × V) 2 (volume.restrict U)} {ξ : ℝ × ℝ → V}
     (h : (fun z ↦ (√(ρ z))⁻¹ • (x z).1) =ᵐ[volume.restrict U] ξ) :
@@ -494,9 +520,9 @@ theorem fst_ae_eq_sqrt_smul_of_ae_eq (hρ : IsWeight U ρ)
   filter_upwards [h, ae_restrict_mem hρ.isOpen.measurableSet] with z hz hzU
   rw [← hz, smul_smul, mul_inv_cancel₀ (Real.sqrt_pos.2 (hρ.pos z hzU)).ne', one_smul]
 
-/-- **Elements of `H1` have weak derivatives.** For an `L²` jet
-`x = (√ρ ξ, ξ_s, ξ_t) ∈ W^{1,2}_0(U, V)`, the section `ξ = x₁ / √ρ` has on `U` the weak
-derivative `v ↦ v.1 ξ_s + v.2 ξ_t`. -/
+/-- *Elements of {name}`H1` have weak derivatives.* For an $`L^2` jet
+$`x = (\sqrt{\rho} \xi, \xi_s, \xi_t) \in W^{1,2}_0(U, V)`, the section $`\xi = x_1 / \sqrt{\rho}`
+has on {lean}`U` the weak derivative $`v \mapsto v_1 \xi_s + v_2 \xi_t`. -/
 theorem hasWeakFDerivOn_of_mem_H1 [CompleteSpace V] (hρ : IsWeight U ρ)
     {x : Lp (V × V × V) 2 (volume.restrict U)} (hx : x ∈ H1 V U ρ) :
     HasWeakFDerivOn volume ⟨U, hρ.isOpen⟩ (fun z ↦ (√(ρ z))⁻¹ • (x z).1)
@@ -529,9 +555,10 @@ theorem hasWeakFDerivOn_of_mem_H1 [CompleteSpace V] (hρ : IsWeight U ρ)
   refine (integral_congr_ae (Eventually.of_forall fun z ↦ ?_)).trans hint
   rw [((hφ.differentiable (by simp)) z).lineDeriv_eq_fderiv, smul_smul, div_eq_mul_inv]
 
-/-- **An element of `H1` over the plane with vanishing derivatives is a constant.** If the
-derivative components of an `L²` jet `x = (√ρ ξ, ξ_s, ξ_t) ∈ W^{1,2}(ℝ², V)` vanish, then `ξ` is
-almost everywhere a constant `c`, so the weighted value of `x` is `√ρ c`. -/
+/-- *An element of {name}`H1` over the plane with vanishing derivatives is a constant.* If the
+derivative components of an $`L^2` jet
+$`x = (\sqrt{\rho} \xi, \xi_s, \xi_t) \in W^{1,2}(\mathbb{R}^2, V)` vanish, then $`\xi` is almost
+everywhere a constant $`c`, so the weighted value of {lean}`x` is $`\sqrt{\rho} c`. -/
 theorem exists_ae_fst_eq_sqrt_smul_of_mem_H1 [CompleteSpace V] (hρ : IsWeight univ ρ)
     {x : Lp (V × V × V) 2 (volume.restrict univ)} (hx : x ∈ H1 V univ ρ)
     (hd : ∀ᵐ z ∂(volume.restrict univ), (x z).2 = 0) :
@@ -546,10 +573,10 @@ theorem exists_ae_fst_eq_sqrt_smul_of_mem_H1 [CompleteSpace V] (hρ : IsWeight u
   obtain ⟨c, hc⟩ := hweak.exists_ae_eq_const (by simpa using isPreconnected_univ)
   exact ⟨c, fst_ae_eq_sqrt_smul_of_ae_eq hρ hc⟩
 
-/-- **The symplectic area of an element of `H1` vanishes.** For an alternating bilinear form `b`
-on `V`, the integral `∫_U b(ξ_s, ξ_t)` vanishes for every `L²` jet
-`(√ρ ξ, ξ_s, ξ_t) ∈ W^{1,2}_0(U, V)`, as it does for the jet of every test section
-(`TauCeti.integral_bilinForm_fderiv_apply_eq_zero_of_isAlt`). -/
+/-- *The symplectic area of an element of {name}`H1` vanishes.* For an alternating bilinear form
+{lean}`b` on {lean}`V`, the integral $`\int_U b(\xi_s, \xi_t)` vanishes for every $`L^2` jet
+$`(\sqrt{\rho} \xi, \xi_s, \xi_t) \in W^{1,2}_0(U, V)`, as it does for the jet of every test section
+({name}`TauCeti.integral_bilinForm_fderiv_apply_eq_zero_of_isAlt`). -/
 theorem integral_bilinForm_eq_zero_of_mem_H1 [FiniteDimensional ℝ V]
     {b : LinearMap.BilinForm ℝ V} (hb : b.IsAlt) {x : Lp (V × V × V) 2 (volume.restrict U)}
     (hx : x ∈ H1 V U ρ) : ∫ z in U, b (x z).2.1 (x z).2.2 = 0 := by
@@ -585,17 +612,17 @@ theorem integral_bilinForm_eq_zero_of_mem_H1 [FiniteDimensional ℝ V]
 
 end Value
 
-/-! ### Rellich's theorem on compact subsets of `U` -/
+/-! ### Rellich's theorem on compact subsets of $`U` -/
 
 variable (V U) in
-/-- The weighted value `(√ρ ξ, ξ_s, ξ_t) ↦ √ρ ξ` of an `L²` jet over `U`, restricted to a set
-`K`. -/
+/-- The weighted value $`(\sqrt{\rho} \xi, \xi_s, \xi_t) \mapsto \sqrt{\rho} \xi` of an $`L^2` jet
+over {lean}`U`, restricted to a set {lean}`K`. -/
 def restrictWeightedValue (K : Set (ℝ × ℝ)) :
     Lp (V × V × V) 2 (volume.restrict U) →L[ℝ] Lp V 2 ((volume.restrict U).restrict K) :=
   (LpToLpRestrictCLM (ℝ × ℝ) V ℝ (volume.restrict U) 2 K).comp
     ((ContinuousLinearMap.fst ℝ V (V × V)).compLpL 2 (volume.restrict U))
 
-/-- The restricted weighted value of an `L²` jet is represented by the first component of the
+/-- The restricted weighted value of an $`L^2` jet is represented by the first component of the
 jet. -/
 theorem coeFn_restrictWeightedValue (K : Set (ℝ × ℝ))
     (f : Lp (V × V × V) 2 (volume.restrict U)) :
@@ -603,8 +630,8 @@ theorem coeFn_restrictWeightedValue (K : Set (ℝ × ℝ))
   (LpToLpRestrictCLM_coeFn ℝ _ _).trans
     (ae_restrict_of_ae ((ContinuousLinearMap.fst ℝ V (V × V)).coeFn_compLpL f))
 
-/-- On a measurable set `K ⊆ U`, the squared norm of the restricted weighted value of the class of
-the jet of `ξ` is the weighted `L²` energy `∫_K ρ ‖ξ‖²`. -/
+/-- On a measurable set $`K \subseteq U`, the squared norm of the restricted weighted value of the
+class of the jet of {lean}`ξ` is the weighted $`L^2` energy $`\int_K \rho \|\xi\|^2`. -/
 theorem norm_restrictWeightedValue_sq (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)}
     (hK : MeasurableSet K) (hKU : K ⊆ U) {f : Lp (V × V × V) 2 (volume.restrict U)}
     (hf : f =ᵐ[volume.restrict U] jet ρ ξ) :
@@ -619,9 +646,9 @@ theorem norm_restrictWeightedValue_sq (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ
         simp [jet_apply, norm_smul, mul_pow, Real.sq_sqrt (hρ.pos z (hKU hz)).le]
     _ = ∫ z in K, ρ z * ‖ξ z‖ ^ 2 := by rw [Measure.restrict_restrict hK, inter_eq_left.2 hKU]
 
-/-- On a compact set `K ⊆ U`, where the weight is bounded below, the `L²` norm over `K` of a
-section `ξ` continuous on `K` is controlled by the restricted weighted value of the class of its
-jet. -/
+/-- On a compact set $`K \subseteq U`, where the weight is bounded below, the $`L^2` norm over
+{lean}`K` of a section $`\xi` continuous on {lean}`K` is controlled by the restricted weighted value
+of the class of its jet. -/
 theorem exists_setIntegral_norm_sq_le_mul_norm_restrictWeightedValue_sq (hρ : IsWeight U ρ)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ B, ∀ ⦃ξ : ℝ × ℝ → V⦄, ContinuousOn ξ K → ∀ ⦃f : Lp (V × V × V) 2 (volume.restrict U)⦄,
@@ -645,7 +672,8 @@ theorem exists_setIntegral_norm_sq_le_mul_norm_restrictWeightedValue_sq (hρ : I
         rw [← mul_assoc, inv_mul_cancel₀ hρz.ne', one_mul]
     _ ≤ |B| * (ρ z * ‖ξ z‖ ^ 2) := mul_le_mul_of_nonneg_right hBz (by positivity)
 
-/-- A continuous function with compact support inside `U` is bounded by a multiple of `√ρ`. -/
+/-- A continuous function with compact support inside {lean}`U` is bounded by a multiple of
+$`\sqrt{\rho}`. -/
 private theorem exists_abs_le_mul_sqrt (hρ : IsWeight U ρ) {g : ℝ × ℝ → ℝ} (hg : Continuous g)
     (hgc : HasCompactSupport g) (hgU : tsupport g ⊆ U) :
     ∃ A, 0 ≤ A ∧ ∀ z, |g z| ≤ A * √(ρ z) := by
@@ -659,8 +687,8 @@ private theorem exists_abs_le_mul_sqrt (hρ : IsWeight U ρ) {g : ℝ × ℝ →
   · rw [image_eq_zero_of_notMem_tsupport fun h ↦ hz (hgU h), abs_zero]
     exact mul_nonneg (le_max_right _ _) (Real.sqrt_nonneg _)
 
-/-- A smooth cutoff equal to `1` on a compact set `K ⊆ U`, with compact support inside `U`, whose
-value and derivative are bounded by a multiple of `√ρ`. -/
+/-- A smooth cutoff equal to $`1` on a compact set $`K \subseteq U`, with compact support inside
+{lean}`U`, whose value and derivative are bounded by a multiple of $`\sqrt{\rho}`. -/
 private theorem exists_cutoff (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)} (hK : IsCompact K)
     (hKU : K ⊆ U) :
     ∃ (χ : ℝ × ℝ → ℝ) (A : ℝ), ContDiff ℝ 2 χ ∧ HasCompactSupport χ ∧ tsupport χ ⊆ U ∧
@@ -684,8 +712,8 @@ private theorem exists_cutoff (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)} (hK :
     rw [abs_norm] at h
     exact h.trans (by gcongr; exact le_max_right _ _)
 
-/-- The cut-off test sections: the cut-off section and its derivative are bounded in `L²` of the
-plane by the `L²` norm of the jet over `U`. -/
+/-- The cut-off test sections: the cut-off section and its derivative are bounded in $`L^2` of the
+plane by the $`L^2` norm of the jet over {lean}`U`. -/
 private theorem cutoff_estimates {χ : ℝ × ℝ → ℝ} {A : ℝ} (hχ : ContDiff ℝ 2 χ)
     (hχU : tsupport χ ⊆ U) (hχ1 : ∀ z, |χ z| ≤ 1) (hA0 : 0 ≤ A) (hA : ∀ z, |χ z| ≤ A * √(ρ z))
     (hA' : ∀ z, ‖fderiv ℝ χ z‖ ≤ A * √(ρ z)) (hξ : ξ ∈ testSection V U) :
@@ -733,8 +761,9 @@ private theorem cutoff_estimates {χ : ℝ × ℝ → ℝ} {A : ℝ} (hχ : Cont
             zero_le_one) (hval (c := fun z ↦ ‖fderiv ℝ χ z‖) hA' z)
       _ = (A + 2) * ‖jet ρ ξ z‖ := by ring
 
-/-- An element of `H1` of norm less than `2` is a limit of jets of test sections of norm less
-than `2`, as `{f | ‖f‖ < 2}` is open (`IsOpen.inter_closure`). -/
+/-- An element of {name}`H1` of norm less than $`2` is a limit of jets of test sections of norm less
+than $`2`, as {lean}`{f : Lp (V × V × V) 2 (volume.restrict U) | ‖f‖ < 2}` is open
+({name}`IsOpen.inter_closure`). -/
 private theorem mem_closure_setOf_norm_lt (x : H1 V U ρ) (hx : ‖x‖ < 2) :
     (x : Lp (V × V × V) 2 (volume.restrict U)) ∈
       closure {f | f ∈ jetSubmodule V U ρ ∧ ‖f‖ < 2} := by
@@ -747,8 +776,9 @@ private theorem mem_closure_setOf_norm_lt (x : H1 V U ρ) (hx : ‖x‖ < 2) :
   rintro f ⟨hf2, hf⟩
   exact ⟨hf, hf2⟩
 
-/-- On a compact set `K ⊆ U` the weight `√ρ` is a bounded multiplier: restriction to `K` followed
-by multiplication by `√ρ` is a continuous linear map from `L²` of the plane to `L²(K)`. -/
+/-- On a compact set $`K \subseteq U` the weight $`\sqrt{\rho}` is a bounded multiplier: restriction
+to {lean}`K` followed by multiplication by $`\sqrt{\rho}` is a continuous linear map from $`L^2` of
+the plane to $`L^2(K)`. -/
 private theorem exists_restrict_sqrt_smul (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)}
     (hK : IsCompact K) (hKU : K ⊆ U) :
     ∃ Res : Lp V 2 (volume : Measure (ℝ × ℝ)) →L[ℝ] Lp V 2 ((volume.restrict U).restrict K),
@@ -770,8 +800,8 @@ private theorem exists_restrict_sqrt_smul (hρ : IsWeight U ρ) {K : Set (ℝ ×
       (ae_restrict_of_ae (LpToLpRestrictCLM_coeFn ℝ U g))] with z h₁ h₂ h₃
   rw [h₁, h₂, h₃, ContinuousLinearMap.lsmul_apply]
 
-/-- **Rellich's theorem on a domain with a conformal metric.** For a compact set `K ⊆ U`, the
-weighted value on `K` is a compact operator from `W^{1,2}_0(U, V)` to `L²(K, V)`. -/
+/-- *Rellich's theorem on a domain with a conformal metric.* For a compact set $`K \subseteq U`, the
+weighted value on {lean}`K` is a compact operator from $`W^{1,2}_0(U, V)` to $`L^2(K, V)`. -/
 theorem isCompactOperator_restrictWeightedValue_comp_subtypeL [FiniteDimensional ℝ V]
     (hρ : IsWeight U ρ) {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ U) :
     IsCompactOperator ((restrictWeightedValue V U K).comp (H1 V U ρ).subtypeL) := by
@@ -821,8 +851,9 @@ section Operator
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- On the `L²` class of the jet of a test section `ξ`, the first-order operator of a coefficient
-field `M` is `z ↦ M z (√ρ ξ z, ∂s ξ z, ∂t ξ z)`. -/
+/-- On the $`L^2` class of the jet of a test section {lean}`ξ`, the first-order operator of a
+coefficient field {lean}`M` is
+$`z \mapsto M(z)(\sqrt{\rho} \xi(z), \partial s \xi(z), \partial t \xi(z))`. -/
 theorem jetOperator_toLp_jet_ae_eq (hρ : IsWeight U ρ) {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (volume.restrict U)) (hξ : ξ ∈ testSection V U) :
     jetOperator 2 (volume.restrict U) M ((memLp_jet hρ hξ).toLp (jet ρ ξ)) =ᵐ[volume.restrict U]
@@ -831,12 +862,13 @@ theorem jetOperator_toLp_jet_ae_eq (hρ : IsWeight U ρ) {M : ℝ × ℝ → V �
     (memLp_jet hρ hξ).coeFn_toLp] with z h₁ h₂
   rw [h₁, h₂]
 
-/-- **Zeroth-order operators with compactly supported coefficients are compact on `W^{1,2}_0`.**
-If the coefficient field `G` is essentially bounded on `U`, acts on weighted values only,
-`G z (0, a, b) = 0`, and vanishes off a compact set `K ⊆ U`, then the operator
-`ξ ↦ (z ↦ G z (√ρ ξ z))`, that is `(jetOperator 2 (volume.restrict U) G).comp (H1 V U ρ).subtypeL`,
-is compact from `W^{1,2}_0(U, V)` to `L²(U, W)`. It is controlled by the weighted value on `K`,
-which is compact by Rellich's theorem. -/
+/-- *Zeroth-order operators with compactly supported coefficients are compact on $`W^{1,2}_0`.* If
+the coefficient field {lean}`G` is essentially bounded on {lean}`U`, acts on weighted values only,
+{lean}`∀ z, ∀ a b : V, G z (0, a, b) = 0`, and vanishes off a compact set $`K \subseteq U`, then the
+operator $`\xi \mapsto (z \mapsto G(z)(\sqrt{\rho} \xi(z)))`, that is
+{lean}`(jetOperator 2 (volume.restrict U) G).comp (H1 V U ρ).subtypeL`, is compact from
+$`W^{1,2}_0(U, V)` to $`L^2(U, W)`. It is controlled by the weighted value on {lean}`K`, which is
+compact by Rellich's theorem. -/
 theorem isCompactOperator_jetOperator_comp_subtypeL_of_eq_zero [FiniteDimensional ℝ V]
     [CompleteSpace W] (hρ : IsWeight U ρ) {G : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hG : MemLp G ∞ (volume.restrict U))
@@ -862,7 +894,7 @@ section Peetre
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- An estimate on the jets of test sections extends to `H1`, with a compact error term. -/
+/-- An estimate on the jets of test sections extends to {name}`H1`, with a compact error term. -/
 private theorem compact_estimate [FiniteDimensional ℝ V] (hρ : IsWeight U ρ)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ U) (D : H1 V U ρ →L[ℝ] F) {C : ℝ}
     (hest : ∀ x : H1 V U ρ, (x : Lp (V × V × V) 2 (volume.restrict U)) ∈ jetSubmodule V U ρ →
@@ -886,9 +918,10 @@ private theorem compact_estimate [FiniteDimensional ℝ V] (hρ : IsWeight U ρ)
   calc ‖x‖ ≤ C * ‖D x‖ + C * ‖R x‖ := by linarith
     _ ≤ C * ‖D x‖ + |C| * ‖R x‖ := by gcongr; exact le_abs_self C
 
-/-- **Peetre's argument: finite-dimensional kernel.** Let `K ⊆ U` be compact and let `D` be a
-continuous linear map on `W^{1,2}_0(U, V)` satisfying `‖x‖ ≤ C (‖D x‖ + ‖√ρ ξ‖_{L²(K)})` on the
-jets `x` of test sections `ξ`. Then `D` has finite-dimensional kernel. -/
+/-- *Peetre's argument: finite-dimensional kernel.* Let $`K \subseteq U` be compact and let
+{lean}`D` be a continuous linear map on $`W^{1,2}_0(U, V)` satisfying
+$`\|x\| \le C (\|D x\| + \|\sqrt{\rho} \xi\|_{L^2(K)})` on the jets $`x` of test sections $`\xi`.
+Then {lean}`D` has finite-dimensional kernel. -/
 theorem finiteDimensional_ker_of_estimate [FiniteDimensional ℝ V] (hρ : IsWeight U ρ)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ U) (D : H1 V U ρ →L[ℝ] F) {C : ℝ}
     (hest : ∀ x : H1 V U ρ, (x : Lp (V × V × V) 2 (volume.restrict U)) ∈ jetSubmodule V U ρ →
@@ -897,8 +930,8 @@ theorem finiteDimensional_ker_of_estimate [FiniteDimensional ℝ V] (hρ : IsWei
   obtain ⟨hc, hb⟩ := compact_estimate hρ hK hKU D hest
   exact ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate D hc hb
 
-/-- **Peetre's argument: closed range.** Under the estimate of
-`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`, `D` has closed range. -/
+/-- *Peetre's argument: closed range.* Under the estimate of
+{name}`TauCeti.ConformalSobolev.finiteDimensional_ker_of_estimate`, {lean}`D` has closed range. -/
 theorem isClosed_range_of_estimate [FiniteDimensional ℝ V] (hρ : IsWeight U ρ)
     {K : Set (ℝ × ℝ)} (hK : IsCompact K) (hKU : K ⊆ U) (D : H1 V U ρ →L[ℝ] F) {C : ℝ}
     (hest : ∀ x : H1 V U ρ, (x : Lp (V × V × V) 2 (volume.restrict U)) ∈ jetSubmodule V U ρ →

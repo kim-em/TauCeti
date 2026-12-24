@@ -13,36 +13,41 @@ import TauCeti.Analysis.Sobolev.GraphStep.WholeSpace
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Function.Lp.Young
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Convolution on vector-valued `W^{1,p}`
+# Convolution on vector-valued $`W^{1,p}`
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure, let `V` and `W` be
-Banach spaces, and let `L : K × V → W` be a continuous bilinear map. For `p < ∞` and
-`1/r + 1/p = 1 + 1/q`, Young's inequality bounds the convolution along `L` of `k ∈ Lʳ(E; K)` and
-`u ∈ Lᵖ(E; V)` in `L^q(E; W)`. If `u` has a weak derivative `Du ∈ Lᵖ`, then `k ⋆ u` has the weak
-derivative `k ⋆ Du ∈ L^q`. This file proves this, and bundles the convolution as a continuous
-bilinear map `Lʳ(E; K) × W^{1,p}(E; V) → W^{1,q}(E; W)`.
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure, let $`V` and $`W`
+be Banach spaces, and let $`L : K \times V \to W` be a continuous bilinear map. For $`p < \infty`
+and $`1/r + 1/p = 1 + 1/q`, Young's inequality bounds the convolution along $`L` of
+$`k \in L^r(E; K)` and $`u \in L^p(E; V)` in $`L^q(E; W)`. If $`u` has a weak derivative
+$`Du \in L^p`, then $`k \star u` has the weak derivative $`k \star Du \in L^q`. This file proves
+this, and bundles the convolution as a continuous bilinear map
+$`L^r(E; K) \times W^{1,p}(E; V) \to W^{1,q}(E; W)`.
 
-The kernel need not be smooth or compactly supported, and it may be operator-valued: for
-`K = V →L[ℝ] W` and the evaluation `L`, the convolution is `x ↦ ∫ k(y) (u(x - y)) dy`.
+The kernel need not be smooth or compactly supported, and it may be operator-valued: for $`K` the
+space of continuous $`\mathbb{R}`-linear maps from $`V` to $`W` and the evaluation $`L`, the
+convolution is $`x \mapsto \int k(y)(u(x - y)) \, dy`.
 
-The derivative is computed classically for smooth compactly supported `u`. Such fields are dense in
-`W^{1,p}`, and the graph of the weak derivative is closed.
+The derivative is computed classically for smooth compactly supported $`u`. Such fields are dense in
+$`W^{1,p}`, and the graph of the weak derivative is closed.
 
 ## Main declarations
 
-* `ContinuousLinearMap.convolutionW1pL`: convolution as a continuous bilinear map.
-* `ContinuousLinearMap.coeFn_prev_convolutionW1pL`,
-  `ContinuousLinearMap.coeFn_weakFDeriv_convolutionW1pL`: its field `k ⋆ u` and its weak derivative
-  `k ⋆ Du`.
-* `ContinuousLinearMap.norm_prev_convolutionW1pL_le`,
-  `ContinuousLinearMap.norm_weakFDeriv_convolutionW1pL_le`: Young's inequality for both.
-* `MeasureTheory.MemLp.convolutionW1pL`: the operator given by a fixed operator-valued kernel in
-  `Lʳ`, represented by the pointwise convolutions of the field and of its weak derivative
-  (`MeasureTheory.MemLp.coeFn_prev_convolutionW1pL`,
-  `MeasureTheory.MemLp.coeFn_weakFDeriv_convolutionW1pL`). It depends continuously on the kernel
-  (`MeasureTheory.MemLp.norm_convolutionW1pL_apply_sub_le`).
+* {forward}`ContinuousLinearMap.convolutionW1pL`: convolution as a continuous bilinear map.
+* {forward}`ContinuousLinearMap.coeFn_prev_convolutionW1pL`,
+  {forward}`ContinuousLinearMap.coeFn_weakFDeriv_convolutionW1pL`: its field $`k \star u` and its
+  weak derivative $`k \star Du`.
+* {forward}`ContinuousLinearMap.norm_prev_convolutionW1pL_le`,
+  {forward}`ContinuousLinearMap.norm_weakFDeriv_convolutionW1pL_le`: Young's inequality for both.
+* {forward}`MeasureTheory.MemLp.convolutionW1pL`: the operator given by a fixed operator-valued
+  kernel in $`L^r`, represented by the pointwise convolutions of the field and of its weak
+  derivative ({forward}`MeasureTheory.MemLp.coeFn_prev_convolutionW1pL`,
+  {forward}`MeasureTheory.MemLp.coeFn_weakFDeriv_convolutionW1pL`). It depends continuously on the
+  kernel ({forward}`MeasureTheory.MemLp.norm_convolutionW1pL_apply_sub_le`).
 -/
 
 public section
@@ -62,15 +67,15 @@ variable {E K V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   (L : K →L[ℝ] V →L[ℝ] W) (hp : p ≠ ∞) (h : r⁻¹ + p⁻¹ = 1 + q⁻¹) (k : Lp K r μ)
   (u : WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp V p (μ.restrict (⊤ : Opens E)))))
 
-/-- The class of `k ⋆ u` in `L^q(μ)`. -/
+/-- The class of $`k \star u` in $`L^q(\mu)`. -/
 private def convPrev : Lp W q μ := L.convolutionLpL μ h k (topBaseL _ u)
 
-/-- The class of `k ⋆ Du` in `L^q(μ)`. -/
+/-- The class of $`k \star Du` in $`L^q(\mu)`. -/
 private def convDeriv : Lp (E →L[ℝ] W) q μ :=
   (L.precompR E).convolutionLpL μ h k
     (castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top μ) (weakFDeriv _ u))
 
-/-- The classes of `k ⋆ u` and `k ⋆ Du` as a jet that depends continuously on `u`. -/
+/-- The classes of $`k \star u` and $`k \star Du` as a jet that depends continuously on $`u`. -/
 private def convJetL :
     WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp V p (μ.restrict (⊤ : Opens E)))) →L[ℝ]
       WeakDerivStepJetLp μ ⊤ q (Lp W q (μ.restrict (⊤ : Opens E))) W :=
@@ -82,8 +87,9 @@ private def convJetL :
           (castLpₗᵢ (𝕜 := ℝ) (Measure.restrict_coe_opens_top μ)).toContinuousLinearEquiv
             |>.toContinuousLinearMap.comp (weakFDerivL _)
 
-/-! The two components of `convJetL` are `convPrev` and `convDeriv` by definition: the
-projections of `WithLp.prodContinuousLinearEquiv` undo the pairing `ContinuousLinearMap.prod`. -/
+/-! The two components of {name}`convJetL` are {name}`convPrev` and {name}`convDeriv` by definition:
+the projections of {name}`WithLp.prodContinuousLinearEquiv` undo the pairing
+{name}`ContinuousLinearMap.prod`. -/
 
 omit [CompleteSpace W] in
 private theorem fst_convJetL : WithLp.fst (convJetL L h k u) =
@@ -108,8 +114,8 @@ private theorem coeFn_convDeriv :
   rw [funext (coeFn_castLpₗᵢ _ _)]
 
 include hp in
-/-- The jet of `k ⋆ u` and `k ⋆ Du` is in the graph. This holds for smooth compactly supported
-fields, which are dense, and the graph is closed. -/
+/-- The jet of $`k \star u` and $`k \star Du` is in the graph. This holds for smooth compactly
+supported fields, which are dense, and the graph is closed. -/
 private theorem convJetL_mem : convJetL L h k u ∈ weakDerivStepSubmodule μ ⊤ q
     (ContinuousLinearMap.id ℝ (Lp W q (μ.restrict (⊤ : Opens E)))) := by
   refine induction_on_contDiff_hasCompactSupport hp u
@@ -141,7 +147,7 @@ private theorem convJetL_mem : convJetL L h k u ∈ weakDerivStepSubmodule μ �
   · filter_upwards [ae_restrict_of_ae h₂] with x hx
     rw [castLpₗᵢ_symm, coeFn_castLpₗᵢ, hx]
 
-/-- The convolution `k ⋆ u` as an element of `W^{1,q}`. -/
+/-- The convolution $`k \star u` as an element of $`W^{1,q}`. -/
 private def conv :
     WeakDerivStep μ ⊤ q (ContinuousLinearMap.id ℝ (Lp W q (μ.restrict (⊤ : Opens E)))) :=
   ⟨convJetL L h k u, convJetL_mem L hp h k u⟩
@@ -176,10 +182,10 @@ private theorem norm_conv_le : ‖conv L hp h k u‖ ≤ ‖L‖ * ‖k‖ * ‖
   · exact norm_weakFDeriv_conv_le L hp h k u
 
 omit k u in
-/-- **Convolution from `W^{1,p}` to `W^{1,q}`** as a continuous bilinear map. Let
-`L : K × V → W` be a continuous bilinear map into a Banach space, let `p < ∞` and
-`1/r + 1/p = 1 + 1/q`. The convolution `k ⋆ u` along `L` of `k ∈ Lʳ(E; K)` and
-`u ∈ W^{1,p}(E; V)` is in `W^{1,q}(E; W)`, with weak derivative `k ⋆ Du`. -/
+/-- *Convolution from $`W^{1,p}` to $`W^{1,q}`* as a continuous bilinear map. Let
+$`L : K \times V \to W` be a continuous bilinear map into a Banach space, let $`p < \infty` and
+$`1/r + 1/p = 1 + 1/q`. The convolution $`k \star u` along {lean}`L` of $`k \in L^r(E; K)` and
+$`u \in W^{1,p}(E; V)` is in $`W^{1,q}(E; W)`, with weak derivative $`k \star Du`. -/
 def _root_.ContinuousLinearMap.convolutionW1pL : Lp K r μ →L[ℝ]
     WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp V p (μ.restrict (⊤ : Opens E)))) →L[ℝ]
       WeakDerivStep μ ⊤ q (ContinuousLinearMap.id ℝ (Lp W q (μ.restrict (⊤ : Opens E)))) :=
@@ -205,25 +211,26 @@ theorem _root_.ContinuousLinearMap.coeFn_prev_convolutionW1pL :
   filter_upwards [coeFn_convPrev L h k u] with x hx
   rw [← hx, convolutionW1pL_apply_apply, prev_conv, castLpₗᵢ_symm, coeFn_castLpₗᵢ]
 
-/-- **The weak derivative of a convolution** is the convolution with the weak derivative:
-`D(k ⋆ u) = k ⋆ Du`. -/
+/-- *The weak derivative of a convolution* is the convolution with the weak derivative:
+$`D(k \star u) = k \star Du`. -/
 theorem _root_.ContinuousLinearMap.coeFn_weakFDeriv_convolutionW1pL :
     ⇑(weakFDeriv _ (L.convolutionW1pL (μ := μ) hp h k u)) =ᵐ[μ]
       (k : E → K) ⋆[L.precompR E, μ] ⇑(weakFDeriv _ u) := by
   filter_upwards [coeFn_convDeriv L h k u] with x hx
   rw [← hx, convolutionW1pL_apply_apply, weakFDeriv_conv, castLpₗᵢ_symm, coeFn_castLpₗᵢ]
 
-/-- Young's inequality for the field: `‖k ⋆ u‖_q ≤ ‖L‖ ‖k‖_r ‖u‖_p`. -/
+/-- Young's inequality for the field: $`\|k \star u\|_q \le \|L\| \, \|k\|_r \, \|u\|_p`. -/
 theorem _root_.ContinuousLinearMap.norm_prev_convolutionW1pL_le :
     ‖prev _ (L.convolutionW1pL (μ := μ) hp h k u)‖ ≤ ‖L‖ * ‖k‖ * ‖prev _ u‖ :=
   norm_prev_conv_le L hp h k u
 
-/-- Young's inequality for the weak derivative: `‖D(k ⋆ u)‖_q ≤ ‖L‖ ‖k‖_r ‖Du‖_p`. -/
+/-- Young's inequality for the weak derivative:
+$`\|D(k \star u)\|_q \le \|L\| \, \|k\|_r \, \|Du\|_p`. -/
 theorem _root_.ContinuousLinearMap.norm_weakFDeriv_convolutionW1pL_le :
     ‖weakFDeriv _ (L.convolutionW1pL (μ := μ) hp h k u)‖ ≤ ‖L‖ * ‖k‖ * ‖weakFDeriv _ u‖ :=
   norm_weakFDeriv_conv_le L hp h k u
 
-/-- Young's inequality in the graph norm: `‖k ⋆ u‖ ≤ ‖L‖ ‖k‖_r ‖u‖`. -/
+/-- Young's inequality in the graph norm: $`\|k \star u\| \le \|L\| \, \|k\|_r \, \|u\|`. -/
 theorem _root_.ContinuousLinearMap.norm_convolutionW1pL_apply_apply_le :
     ‖L.convolutionW1pL (μ := μ) hp h k u‖ ≤ ‖L‖ * ‖k‖ * ‖u‖ :=
   norm_conv_le L hp h k u
@@ -252,9 +259,10 @@ variable {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hk : MemLp k r μ) (hk' : MemLp k' r μ) (hr : 1 ≤ r) (hp : p ≠ ∞) (h : r⁻¹ + p⁻¹ = 1 + q⁻¹)
   (u : WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp V p (μ.restrict (⊤ : Opens E)))))
 
-/-- **Convolution with an operator-valued kernel from `W^{1,p}` to `W^{1,q}`.** For `k ∈ Lʳ` with
-values in `V →L[ℝ] W`, `p < ∞` and `1/r + 1/p = 1 + 1/q`, this is the operator from `W^{1,p}(E; V)`
-to `W^{1,q}(E; W)` that sends `u` to `x ↦ ∫ t, k t (u (x - t)) ∂μ`. -/
+/-- *Convolution with an operator-valued kernel from $`W^{1,p}` to $`W^{1,q}`.* For $`k \in L^r`
+with values in {lean}`V →L[ℝ] W`, $`p < \infty` and $`1/r + 1/p = 1 + 1/q`, this is the operator
+from $`W^{1,p}(E; V)` to $`W^{1,q}(E; W)` that sends $`u` to
+$`x \mapsto \int k(t)(u(x - t)) \, d\mu(t)`. -/
 noncomputable def convolutionW1pL :
     WeakDerivStep μ ⊤ p (ContinuousLinearMap.id ℝ (Lp V p (μ.restrict (⊤ : Opens E)))) →L[ℝ]
       WeakDerivStep μ ⊤ q (ContinuousLinearMap.id ℝ (Lp W q (μ.restrict (⊤ : Opens E)))) :=
@@ -270,14 +278,14 @@ theorem coeFn_prev_convolutionW1pL : ⇑(prev _ (hk.convolutionW1pL hr hp h u)) 
   exact ContinuousLinearMap.coeFn_prev_convolutionW1pL (K := V →L[ℝ] W) _ hp h _ u
 
 /-- The weak derivative of a convolution with an operator-valued kernel is the convolution with the
-weak derivative, `x ↦ ∫ t, k t ∘L Du (x - t) ∂μ`. -/
+weak derivative, $`x \mapsto \int k(t) \circ Du(x - t) \, d\mu(t)`. -/
 theorem coeFn_weakFDeriv_convolutionW1pL : ⇑(weakFDeriv _ (hk.convolutionW1pL hr hp h u)) =ᵐ[μ]
     k ⋆[(ContinuousLinearMap.id ℝ (V →L[ℝ] W)).precompR E, μ] ⇑(weakFDeriv _ u) := by
   have : Fact (1 ≤ r) := ⟨hr⟩
   rw [← convolution_congr _ hk.coeFn_toLp .rfl]
   exact ContinuousLinearMap.coeFn_weakFDeriv_convolutionW1pL (K := V →L[ℝ] W) _ hp h _ u
 
-/-- Young's inequality for the field of a convolution: `‖k ⋆ u‖_q ≤ ‖k‖_r ‖u‖_p`. -/
+/-- Young's inequality for the field of a convolution: $`\|k \star u\|_q \le \|k\|_r \, \|u\|_p`. -/
 theorem norm_prev_convolutionW1pL_le :
     ‖prev _ (hk.convolutionW1pL hr hp h u)‖ ≤ (eLpNorm k r μ).toReal * ‖prev _ u‖ := by
   have : Fact (1 ≤ r) := ⟨hr⟩
@@ -287,7 +295,7 @@ theorem norm_prev_convolutionW1pL_le :
   exact mul_le_of_le_one_left ENNReal.toReal_nonneg ContinuousLinearMap.norm_id_le
 
 /-- Young's inequality for the weak derivative of a convolution:
-`‖D(k ⋆ u)‖_q ≤ ‖k‖_r ‖Du‖_p`. -/
+$`\|D(k \star u)\|_q \le \|k\|_r \, \|Du\|_p`. -/
 theorem norm_weakFDeriv_convolutionW1pL_le :
     ‖weakFDeriv _ (hk.convolutionW1pL hr hp h u)‖ ≤
       (eLpNorm k r μ).toReal * ‖weakFDeriv _ u‖ := by
@@ -298,8 +306,8 @@ theorem norm_weakFDeriv_convolutionW1pL_le :
   gcongr
   exact mul_le_of_le_one_left ENNReal.toReal_nonneg ContinuousLinearMap.norm_id_le
 
-/-- **Young's inequality for the difference of two kernels.** In `W^{1,q}`, the convolutions of
-`u ∈ W^{1,p}` with `k` and `k'` differ by at most `‖k - k'‖_r ‖u‖`. -/
+/-- *Young's inequality for the difference of two kernels.* In $`W^{1,q}`, the convolutions of
+$`u \in W^{1,p}` with {lean}`k` and {lean}`k'` differ by at most $`\|k - k'\|_r \|u\|`. -/
 theorem norm_convolutionW1pL_apply_sub_le :
     ‖hk.convolutionW1pL hr hp h u - hk'.convolutionW1pL hr hp h u‖ ≤
       (eLpNorm (k - k') r μ).toReal * ‖u‖ := by

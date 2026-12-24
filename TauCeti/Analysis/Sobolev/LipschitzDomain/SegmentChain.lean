@@ -8,29 +8,34 @@ module
 public import TauCeti.Analysis.Calculus.MeanValue
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Basic
 import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short polygonal paths in Lipschitz domains
 
-A bounded Lipschitz domain need not be convex, but nearby points of it can be joined inside it by
-a short path: there are constants `C` and `δ > 0` such that any two points `x, y ∈ Ω` with
-`‖x - y‖ < δ` are joined by three segments in `Ω` of total length at most `C ‖x - y‖`
-(`Set.IsLipschitzDomain.exists_segment_chain`). Inside a boundary chart, where `Ω` is the region
-above the graph of a `K`-Lipschitz function, the path goes up from `x` by `(K + 1) ‖x - y‖`
-in the normal direction, across parallel to the segment `[x, y]`, and down to `y`; it stays above
-the graph because the graph rises by at most `K ‖x - y‖` along the way, and its length is
-`(2 K + 3) ‖x - y‖` (`Set.IsLipschitzChart.exists_segment_chain`). Away from the boundary the
-segment `[x, y]` itself lies in `Ω`, and a Lebesgue number of a finite cover of the closure of
-`Ω` by shrunken chart cylinders and `Ω` itself gives `δ`.
+A bounded Lipschitz domain need not be convex, but nearby points of it can be joined inside it by a
+short path: there are constants $`C` and $`\delta > 0` such that any two points $`x, y \in \Omega`
+with $`\|x - y\| < \delta` are joined by three segments in $`\Omega` of total length at most
+$`C \|x - y\|` ({forward}`Set.IsLipschitzDomain.exists_segment_chain`). Inside a boundary chart,
+where $`\Omega` is the region above the graph of a $`K`-Lipschitz function, the path goes up from
+$`x` by $`(K + 1) \|x - y\|` in the normal direction, across parallel to the segment $`[x, y]`, and
+down to $`y`; it stays above the graph because the graph rises by at most $`K \|x - y\|` along the
+way, and its length is $`(2 K + 3) \|x - y\|`
+({forward}`Set.IsLipschitzChart.exists_segment_chain`). Away from the boundary the segment $`[x, y]`
+itself lies in $`\Omega`, and a Lebesgue number of a finite cover of the closure of $`\Omega` by
+shrunken chart cylinders and $`\Omega` itself gives $`\delta`.
 
 With the mean value inequality along the three segments
-(`TauCeti.norm_image_sub_le_of_norm_fderiv_le_of_segment_subset`), a map whose derivative is
-bounded by `L` on `Ω` is `C L`-Lipschitz between points of `Ω` at distance less than `δ`
-(`Set.IsLipschitzDomain.exists_dist_le_of_norm_fderiv_le`). This replaces convexity in the Hölder
-bounds for lower derivatives of `C^{k,α}` functions on a bounded Lipschitz domain
-(`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`).
-Some geometric condition is needed: on a slit disc the two sides of the slit are close in the
-plane but far apart within the domain.
+({name}`TauCeti.norm_image_sub_le_of_norm_fderiv_le_of_segment_subset`), a map whose derivative is
+bounded by $`L` on $`\Omega` is $`C L`-Lipschitz between points of $`\Omega` at distance less than
+$`\delta` ({forward}`Set.IsLipschitzDomain.exists_dist_le_of_norm_fderiv_le`). This replaces
+convexity in the Hölder bounds for lower derivatives of $`C^{k,\alpha}` functions on a bounded
+Lipschitz domain
+({name (scope := "TauCeti.Analysis.Holder.LipschitzDomain")}`TauCeti.CkHolderSpaceOn.exists_holderOnWith_iteratedFDeriv_of_isLipschitzDomain`).
+Some geometric condition is needed: on a slit disc the two sides of the slit are close in the plane
+but far apart within the domain.
 -/
 
 public section
@@ -48,7 +53,7 @@ namespace IsLipschitzChart
 variable {Ω : Set F} {e : F ≃ᵃⁱ[ℝ] WithLp 2 (ℝ × E)} {γ : E → ℝ} {K : ℝ≥0} {h r : ℝ}
 
 /-- A segment of chart coordinates that stays in the cylinder and strictly above the graph
-corresponds to a segment of `Ω`. -/
+corresponds to a segment of {lean}`Ω`. -/
 private theorem segment_symm_subset (hc : IsLipschitzChart Ω e γ K h r)
     {z w : WithLp 2 (ℝ × E)}
     (hzw : ∀ u ∈ segment ℝ z w, u ∈ normalCylinder h r ∧ γ u.snd < u.fst) :
@@ -62,7 +67,7 @@ private theorem segment_symm_subset (hc : IsLipschitzChart Ω e γ K h r)
   simpa using hug
 
 omit [NormedSpace ℝ E] in
-/-- Lifting a point of the half-height cylinder by `τ < h / 2` in the normal direction stays in
+/-- Lifting a point of the half-height cylinder by $`\tau < h / 2` in the normal direction stays in
 the full cylinder. -/
 private theorem add_toLp_mem_normalCylinder {z : WithLp 2 (ℝ × E)} {τ : ℝ}
     (hz : z ∈ normalCylinder (h / 2) r) (hτ0 : 0 ≤ τ) (hτh : τ < h / 2) :
@@ -74,7 +79,7 @@ private theorem add_toLp_mem_normalCylinder {z : WithLp 2 (ℝ × E)} {τ : ℝ}
     WithLp.toLp_snd, add_zero]
   exact ⟨by linarith, by linarith, hz.2.2⟩
 
-/-- The vertical segment from a point strictly above the graph to its lift by `τ ≥ 0` stays
+/-- The vertical segment from a point strictly above the graph to its lift by $`\tau \ge 0` stays
 strictly above the graph. -/
 private theorem lt_fst_of_mem_segment_add_toLp {z u : WithLp 2 (ℝ × E)} {τ : ℝ}
     (hz : γ z.snd < z.fst) (hτ0 : 0 ≤ τ) (hu : u ∈ segment ℝ z (z + WithLp.toLp 2 (τ, 0))) :
@@ -85,10 +90,10 @@ private theorem lt_fst_of_mem_segment_add_toLp {z u : WithLp 2 (ℝ × E)} {τ :
     WithLp.smul_snd, WithLp.toLp_fst, WithLp.toLp_snd, smul_eq_mul, smul_zero, add_zero]
   nlinarith
 
-/-- If `z` lies strictly above the graph of the `K`-Lipschitz function `γ` and
-`(K + 1) ‖w - z‖ ≤ τ`, then the segment between the lifts of `z` and `w` by `τ` in the normal
-direction lies strictly above the graph: along it the graph rises by at most `K ‖w - z‖` and the
-height drops by at most `‖w - z‖`. -/
+/-- If {lean}`z` lies strictly above the graph of the {lean}`K`-Lipschitz function {lean}`γ` and
+$`(K + 1) \|w - z\| \le \tau`, then the segment between the lifts of {lean}`z` and {lean}`w` by
+{lean}`τ` in the normal direction lies strictly above the graph: along it the graph rises by at most
+$`K \|w - z\|` and the height drops by at most $`\|w - z\|`. -/
 private theorem lt_fst_of_mem_segment_add_toLp_add_toLp (hγ : LipschitzWith K γ)
     {z w u : WithLp 2 (ℝ × E)} {τ : ℝ} (hz : γ z.snd < z.fst) (hτ : (K + 1) * ‖w - z‖ ≤ τ)
     (hu : u ∈ segment ℝ (z + WithLp.toLp 2 (τ, 0)) (w + WithLp.toLp 2 (τ, 0))) :
@@ -109,10 +114,11 @@ private theorem lt_fst_of_mem_segment_add_toLp_add_toLp (hγ : LipschitzWith K �
     nlinarith [mul_le_mul_of_nonneg_left (abs_le.1 hf).1 hθ0, norm_nonneg (w - z)]
   linarith [le_abs_self (γ (z.snd + θ • (w - z).snd) - γ z.snd)]
 
-/-- **Short paths in a chart.** Let `x, y ∈ Ω` have chart coordinates in the half-height cylinder
-`normalCylinder (h / 2) r`, with `(K + 1) ‖x - y‖ < h / 2`. Then `x` and `y` are joined in `Ω` by
-three segments `[x, p]`, `[p, q]`, `[q, y]` of total length at most `(2 K + 3) ‖x - y‖`: the
-points `p` and `q` lie above `x` and `y` at height `(K + 1) ‖x - y‖` in the normal direction. -/
+/-- *Short paths in a chart.* Let $`x, y \in \Omega` have chart coordinates in the half-height
+cylinder $`\operatorname{normalCylinder}(h / 2, r)`, with $`(K + 1) \|x - y\| < h / 2`. Then
+{lean}`x` and {lean}`y` are joined in {lean}`Ω` by three segments $`[x, p]`, $`[p, q]`, $`[q, y]` of
+total length at most $`(2 K + 3) \|x - y\|`: the points $`p` and $`q` lie above {lean}`x` and
+{lean}`y` at height $`(K + 1) \|x - y\|` in the normal direction. -/
 theorem exists_segment_chain (hc : IsLipschitzChart Ω e γ K h r) {x y : F} (hx : x ∈ Ω)
     (hy : y ∈ Ω) (hxC : e x ∈ normalCylinder (h / 2) r) (hyC : e y ∈ normalCylinder (h / 2) r)
     (hxy : (K + 1) * dist x y < h / 2) :
@@ -154,7 +160,8 @@ end IsLipschitzChart
 namespace IsLipschitzDomain
 
 omit [NormedSpace ℝ F] in
-/-- Two points of a ball of radius `h / (4 (K + 1))` satisfy `(K + 1) ‖x - y‖ < h / 2`. -/
+/-- Two points of a ball of radius {lean}`h / (4 * (K + 1))` satisfy $`(K + 1) \|x - y\| < h / 2`.
+-/
 private theorem mul_dist_lt_of_mem_ball {K : ℝ≥0} {h : ℝ} {c x y : F}
     (hx : x ∈ ball c (h / (4 * (K + 1)))) (hy : y ∈ ball c (h / (4 * (K + 1)))) :
     ((K : ℝ) + 1) * dist x y < h / 2 := by
@@ -165,9 +172,10 @@ private theorem mul_dist_lt_of_mem_ball {K : ℝ≥0} {h : ℝ} {c x y : F}
   rw [lt_div_iff₀ two_pos]
   linarith
 
-/-- The covering step behind `exists_segment_chain`: there are `K` and a scale `δ > 0` such that
-for every `x ∈ Ω` the ball `ball x δ` lies in `Ω`, or in the half-height cylinder of a chart with
-Lipschitz constant at most `K`, cut down to a ball of radius `h / (4 (K' + 1))`. -/
+/-- The covering step behind {forward}`exists_segment_chain`: there are $`K` and a scale
+$`\delta > 0` such that for every $`x \in \Omega` the ball $`\operatorname{ball}(x, \delta)` lies in
+{lean}`Ω`, or in the half-height cylinder of a chart with Lipschitz constant at most $`K`, cut down
+to a ball of radius $`h / (4 (K' + 1))`. -/
 private theorem exists_ball_subset [ProperSpace F] {Ω : Set F} (hΩ : Ω.IsLipschitzDomain E)
     (hb : Bornology.IsBounded Ω) :
     ∃ (K : ℝ≥0) (δ : ℝ), 0 < δ ∧ ∀ x ∈ Ω, ball x δ ⊆ Ω ∨
@@ -209,9 +217,9 @@ private theorem exists_ball_subset [ProperSpace F] {Ω : Set F} (hΩ : Ω.IsLips
   · exact Or.inl hi
   · exact Or.inr ⟨e j, γ j, K j, h j, r j, j, hc j, Finset.le_sup hj, hi⟩
 
-/-- **Short paths in a bounded Lipschitz domain.** There are constants `C` and `δ > 0` such that
-any two points `x, y ∈ Ω` with `‖x - y‖ < δ` are joined in `Ω` by three segments `[x, p]`,
-`[p, q]`, `[q, y]` of total length at most `C ‖x - y‖`. -/
+/-- *Short paths in a bounded Lipschitz domain.* There are constants $`C` and $`\delta > 0` such
+that any two points $`x, y \in \Omega` with $`\|x - y\| < \delta` are joined in {lean}`Ω` by three
+segments $`[x, p]`, $`[p, q]`, $`[q, y]` of total length at most $`C \|x - y\|`. -/
 theorem exists_segment_chain [ProperSpace F] {Ω : Set F} (hΩ : Ω.IsLipschitzDomain E)
     (hb : Bornology.IsBounded Ω) :
     ∃ C δ : ℝ≥0, 0 < δ ∧ ∀ x ∈ Ω, ∀ y ∈ Ω, dist x y < δ →
@@ -236,12 +244,13 @@ theorem exists_segment_chain [ProperSpace F] {Ω : Set F} (hΩ : Ω.IsLipschitzD
     push_cast
     gcongr
 
-/-- On a bounded Lipschitz domain there are constants `C` and `δ > 0`, depending only on `Ω`,
-such that every map `g` differentiable on `Ω` with `‖fderiv ℝ g‖ ≤ L` on `Ω` satisfies
-`dist (g x) (g y) ≤ C L dist x y` for `x, y ∈ Ω` with `dist x y < δ`: the mean value inequality
-along a chain of segments in `Ω` joining `x` to `y`
-(`Set.IsLipschitzDomain.exists_segment_chain`). On a convex set this holds for all `x, y` with
-`C = 1` (`Convex.lipschitzOnWith_of_nnNorm_fderiv_le`). -/
+/-- On a bounded Lipschitz domain there are constants $`C` and $`\delta > 0`, depending only on
+{lean}`Ω`, such that every map $`g` differentiable on {lean}`Ω` with
+$`\|\operatorname{fderiv}(\mathbb{R}, g)\| \le L` on {lean}`Ω` satisfies
+$`\operatorname{dist}(g(x), g(y)) \le C L \operatorname{dist}(x, y)` for $`x, y \in \Omega` with
+$`\operatorname{dist} x y < \delta`: the mean value inequality along a chain of segments in
+{lean}`Ω` joining $`x` to $`y` ({name}`Set.IsLipschitzDomain.exists_segment_chain`). On a convex set
+this holds for all $`x, y` with $`C = 1` ({name}`Convex.lipschitzOnWith_of_nnNorm_fderiv_le`). -/
 theorem exists_dist_le_of_norm_fderiv_le [ProperSpace F] {Ω : Set F}
     (hΩ : Ω.IsLipschitzDomain E) (hb : Bornology.IsBounded Ω) :
     ∃ C δ : ℝ≥0, 0 < δ ∧ ∀ {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {g : F → G}

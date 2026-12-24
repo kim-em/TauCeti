@@ -8,21 +8,25 @@ module
 public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import TauCeti.Analysis.Sobolev.Local.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz maps and maps with Lipschitz derivative in local Sobolev classes
 
-A map from the plane into a finite-dimensional space which is locally Lipschitz on an open set is
-in the local class `W^{1,p}` there, for every exponent (`LocallyLipschitzOn.memWkpLoc_one`). By
-Rademacher's theorem its Fréchet derivative is a weak derivative, and that derivative is bounded
-near each point by a local Lipschitz constant. A globally Lipschitz map is therefore in `W^{1,p}`
-on every set (`LipschitzWith.memWkpLoc_one`), and a differentiable map whose derivative is
-locally Lipschitz is in `W^{2,p}` (`DifferentiableOn.memWkpLoc_two_of_locallyLipschitzOn_fderiv`):
-it is `C^{1,1}`, hence `W^{2,∞}`.
+A map from the plane into a finite-dimensional space which is locally Lipschitz on an open set is in
+the local class $`W^{1,p}` there, for every exponent ({forward}`LocallyLipschitzOn.memWkpLoc_one`).
+By Rademacher's theorem its Fréchet derivative is a weak derivative, and that derivative is bounded
+near each point by a local Lipschitz constant. A globally Lipschitz map is therefore in $`W^{1,p}`
+on every set ({forward}`LipschitzWith.memWkpLoc_one`), and a differentiable map whose derivative is
+locally Lipschitz is in $`W^{2,p}`
+({forward}`DifferentiableOn.memWkpLoc_two_of_locallyLipschitzOn_fderiv`): it is $`C^{1,1}`, hence
+$`W^{2,\infty}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
 -/
 
@@ -34,9 +38,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ENNReal} {U : Set ℂ}
 
-/-- A map from the plane into a finite-dimensional space which is locally Lipschitz on an open
-set `Ω` is in the local class `W^{1,p}` on `Ω`, for every exponent: its Fréchet derivative is a
-weak derivative, bounded near each point of `Ω` by a local Lipschitz constant. -/
+/-- A map from the plane into a finite-dimensional space which is locally Lipschitz on an open set
+{lean}`Ω` is in the local class $`W^{1,p}` on {lean}`Ω`, for every exponent: its Fréchet derivative
+is a weak derivative, bounded near each point of {lean}`Ω` by a local Lipschitz constant. -/
 theorem _root_.LocallyLipschitzOn.memWkpLoc_one [FiniteDimensional ℝ F] {Ω : Opens ℂ}
     {u : ℂ → F} (hu : LocallyLipschitzOn Ω u) : MemWkpLoc p Ω 1 u := by
   refine memWkpLoc_succ_iff_of_isOpen.2 ⟨hu.continuousOn.memLpLoc, fderiv ℝ u,
@@ -48,7 +52,7 @@ theorem _root_.LocallyLipschitzOn.memWkpLoc_one [FiniteDimensional ℝ F] {Ω : 
   exact ⟨K, (eventually_mem_nhds_iff.2 ht).mono fun _ hw => norm_fderiv_le_of_lipschitzOn ℝ hw hK⟩
 
 /-- A globally Lipschitz map from the plane into a finite-dimensional space is in the local
-class `W^{1,p}` on every set, for every exponent: its Fréchet derivative is a weak derivative
+class $`W^{1,p}` on every set, for every exponent: its Fréchet derivative is a weak derivative
 bounded by the Lipschitz constant. -/
 theorem _root_.LipschitzWith.memWkpLoc_one [FiniteDimensional ℝ F] {K : NNReal} {u : ℂ → F}
     (hu : LipschitzWith K u) : MemWkpLoc p U 1 u :=
@@ -57,9 +61,9 @@ theorem _root_.LipschitzWith.memWkpLoc_one [FiniteDimensional ℝ F] {K : NNReal
     exact subset_univ U
 
 /-- A map from the plane into a finite-dimensional space which is differentiable on an open set
-`Ω`, with derivative locally Lipschitz on `Ω`, is in the local class `W^{2,p}` on `Ω`, for every
-exponent: its first weak derivative is its classical derivative, and its second weak derivative is
-the almost-everywhere derivative of that derivative. -/
+{lean}`Ω`, with derivative locally Lipschitz on {lean}`Ω`, is in the local class $`W^{2,p}` on
+{lean}`Ω`, for every exponent: its first weak derivative is its classical derivative, and its second
+weak derivative is the almost-everywhere derivative of that derivative. -/
 theorem _root_.DifferentiableOn.memWkpLoc_two_of_locallyLipschitzOn_fderiv [FiniteDimensional ℝ F]
     {Ω : Opens ℂ} {u : ℂ → F} (hu : DifferentiableOn ℝ u Ω)
     (hDu : LocallyLipschitzOn Ω (fderiv ℝ u)) : MemWkpLoc p Ω 2 u := by

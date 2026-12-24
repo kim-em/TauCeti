@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Analysis.Sobolev.GraphStep.Iterated
 import TauCeti.MeasureTheory.Function.Lp.CompLpSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar field of the Banach-valued Sobolev spaces
 
-Let `X` be a real Banach space that is also a normed space over a field `𝕜` containing `ℝ`,
-compatibly with its real structure (`IsScalarTower ℝ 𝕜 X`); typically `𝕜 = ℂ`. Weak
-differentiation in the iterated weak-derivative graph `TauCeti.sobolevGraph μ Ω p X k` uses real
-directions, but multiplying a function by `c : 𝕜` multiplies each of its weak derivatives by `c`.
-So the graph `W^{k,p}(Ω; X)` is a normed space over `𝕜`
-(`TauCeti.sobolevGraphNormedSpace`): `c • u` is the unique element of the graph whose value is
-`c` times the value of `u`. For this structure
+Let $`X` be a real Banach space that is also a normed space over a field $`\mathbb{k}` containing
+$`\mathbb{R}`, compatibly with its real structure ({name}`IsScalarTower` for ℝ, 𝕜 and X); typically
+$`\mathbb{k} = \mathbb{C}`. Weak differentiation in the iterated weak-derivative graph
+{forward}`TauCeti.sobolevGraph` applied to μ, Ω, p, X and k uses real directions, but multiplying a
+function by $`c : \mathbb{k}` multiplies each of its weak derivatives by $`c`. So the graph
+$`W^{k,p}(\Omega; X)` is a normed space over $`\mathbb{k}`
+({forward}`TauCeti.sobolevGraphNormedSpace`): $`c \cdot u` is the unique element of the graph whose
+value is $`c` times the value of $`u`. For this structure
 
-* the value map to `Lᵖ(Ω; X)` and the highest derivative map are `𝕜`-linear
-  (`TauCeti.sobolevGraph_value_smul`, `TauCeti.sobolevGraph_highest_smul`);
-* the real scalar multiplication of the graph is the restriction of the `𝕜`-scalar
-  multiplication (`TauCeti.sobolevGraph_isScalarTower`);
-* it is the only `𝕜`-module structure making the value map `𝕜`-linear
-  (`TauCeti.eq_sobolevGraphNormedSpace_toModule`); for `𝕜 = ℝ` it is the real structure of
-  the graph (`TauCeti.sobolevGraphNormedSpace_real_toModule`).
+* the value map to $`L^p(\Omega; X)` and the highest derivative map are $`\mathbb{k}`-linear
+  ({forward}`TauCeti.sobolevGraph_value_smul`, {forward}`TauCeti.sobolevGraph_highest_smul`);
+* the real scalar multiplication of the graph is the restriction of the $`\mathbb{k}`-scalar
+  multiplication ({forward}`TauCeti.sobolevGraph_isScalarTower`);
+* it is the only $`\mathbb{k}`-module structure making the value map $`\mathbb{k}`-linear
+  ({forward}`TauCeti.eq_sobolevGraphNormedSpace_toModule`); for $`\mathbb{k} = \mathbb{R}` it is the
+  real structure of the graph ({forward}`TauCeti.sobolevGraphNormedSpace_real_toModule`).
 
-The norm is the graph norm itself, which is `𝕜`-homogeneous: `‖c • u‖ = ‖c‖ ‖u‖`.
+The norm is the graph norm itself, which is $`\mathbb{k}`-homogeneous:
+$`\|c \cdot u\| = \|c\| \|u\|`.
 
 ## Implementation notes
 
-`TauCeti.sobolevGraphNormedSpace` is a definition, not an instance. For `𝕜 = ℝ` it would be a
-second real structure on the graph, equal to the one carried by `TauCeti.SobolevGraphStage` but
-not definitionally so, so instance search would meet a diamond. Use it with `letI`.
+{forward}`TauCeti.sobolevGraphNormedSpace` is a definition, not an instance. For
+$`\mathbb{k} = \mathbb{R}` it would be a second real structure on the graph, equal to the one
+carried by {name}`TauCeti.SobolevGraphStage` but not definitionally so, so instance search would
+meet a diamond. Use it with {tactic}`letI`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 2.5 (weak derivatives of Bochner functions).
 -/
 
@@ -62,8 +68,8 @@ variable {𝕜 : Type*} [NormedField 𝕜] [Algebra ℝ 𝕜]
 /-! ### Scalar multiplication on a single stage -/
 
 omit [FiniteDimensional ℝ E] [BorelSpace E] [IsFiniteMeasureOnCompacts μ] in
-/-- On the stage of order zero, multiplying the value by `c` multiplies the highest field and the
-norm. -/
+/-- On the stage of order zero, multiplying the value by {lean}`c` multiplies the highest field and
+the norm. -/
 private theorem base_smul_compat (c : 𝕜) (u w : Lp X p (μ.restrict Ω))
     (h : (SobolevGraphStage.base : SobolevGraphStage μ Ω p X 0).value w =
       c • (SobolevGraphStage.base : SobolevGraphStage μ Ω p X 0).value u) :
@@ -76,8 +82,9 @@ private theorem base_smul_compat (c : 𝕜) (u w : Lp X p (μ.restrict Ω))
   ext v
   simp
 
-/-- If `w₀` has `c` times the highest field of the preceding component of `u`, then `c` times the
-adjoined weak derivative of `u` is a weak derivative of the highest field of `w₀`. -/
+/-- If {lean}`w₀` has {lean}`c` times the highest field of the preceding component of {lean}`u`,
+then {lean}`c` times the adjoined weak derivative of {lean}`u` is a weak derivative of the highest
+field of {lean}`w₀`. -/
 private theorem next_hasWeakFDerivOn_smul (S : SobolevGraphStage μ Ω p X n) (c : 𝕜)
     (u : S.next.Carrier) {w₀ : S.Carrier}
     (h : S.highest w₀ = c • S.highest (WeakDerivStep.prev S.highest u)) :
@@ -88,8 +95,8 @@ private theorem next_hasWeakFDerivOn_smul (S : SobolevGraphStage μ Ω p X n) (c
   rw [h]
   exact (Lp.coeFn_smul c _).symm
 
-/-- Adjoining a weak derivative preserves the property that multiplying the value by `c`
-multiplies the highest field and the norm by `c`. -/
+/-- Adjoining a weak derivative preserves the property that multiplying the value by {lean}`c`
+multiplies the highest field and the norm by {lean}`c`. -/
 private theorem next_smul_compat (S : SobolevGraphStage μ Ω p X n)
     (hS : ∀ (c : 𝕜) (u w : S.Carrier), S.value w = c • S.value u →
       S.highest w = c • S.highest u ∧ ‖w‖ = ‖c‖ * ‖u‖)
@@ -114,7 +121,8 @@ private theorem next_smul_compat (S : SobolevGraphStage μ Ω p X n)
       norm_smul]
     ring
 
-/-- Adjoining a weak derivative preserves the property that `c` times a value is again a value. -/
+/-- Adjoining a weak derivative preserves the property that {lean}`c` times a value is again a
+value. -/
 private theorem next_exists_value_eq_smul (S : SobolevGraphStage μ Ω p X n)
     (hS : ∀ (c : 𝕜) (u w : S.Carrier), S.value w = c • S.value u →
       S.highest w = c • S.highest u ∧ ‖w‖ = ‖c‖ * ‖u‖)
@@ -146,9 +154,9 @@ private theorem sobolevGraph_exists_value_eq_smul (k : ℕ) :
 /-! ### The normed space structure over the scalar field -/
 
 variable (𝕜 μ Ω p X) in
-/-- The graph `W^{k,p}(Ω; X)` is a normed space over the scalar field `𝕜` of `X`: `c • u` is the
-unique element of the graph whose value is `c` times the value of `u`. This is a definition, not an
-instance; see the module docstring. -/
+/-- The graph $`W^{k,p}(\Omega; X)` is a normed space over the scalar field {lean}`𝕜` of {lean}`X`:
+$`c \cdot u` is the unique element of the graph whose value is $`c` times the value of $`u`. This is
+a definition, not an instance; see the module docstring. -/
 @[instance_reducible]
 def sobolevGraphNormedSpace (k : ℕ) : NormedSpace 𝕜 (sobolevGraph μ Ω p X k).Carrier :=
   letI : SMul 𝕜 (sobolevGraph μ Ω p X k).Carrier :=
@@ -162,22 +170,23 @@ def sobolevGraphNormedSpace (k : ℕ) : NormedSpace 𝕜 (sobolevGraph μ Ω p X
 
 variable {k : ℕ}
 
-/-- **The value map is `𝕜`-linear.** The value of `c • u` is `c` times the value of `u`. -/
+/-- *The value map is {lean}`𝕜`-linear.* The value of $`c \cdot u` is {lean}`c` times the value of
+{lean}`u`. -/
 @[simp]
 theorem sobolevGraph_value_smul (c : 𝕜) (u : (sobolevGraph μ Ω p X k).Carrier) :
     letI := sobolevGraphNormedSpace 𝕜 μ Ω p X k
     (sobolevGraph μ Ω p X k).value (c • u) = c • (sobolevGraph μ Ω p X k).value u :=
   Classical.choose_spec (sobolevGraph_exists_value_eq_smul k c u)
 
-/-- **The highest derivative map is `𝕜`-linear.** The highest field of `c • u` is `c` times the
-highest field of `u`. -/
+/-- *The highest derivative map is {lean}`𝕜`-linear.* The highest field of $`c \cdot u` is {lean}`c`
+times the highest field of {lean}`u`. -/
 @[simp]
 theorem sobolevGraph_highest_smul (c : 𝕜) (u : (sobolevGraph μ Ω p X k).Carrier) :
     letI := sobolevGraphNormedSpace 𝕜 μ Ω p X k
     (sobolevGraph μ Ω p X k).highest (c • u) = c • (sobolevGraph μ Ω p X k).highest u :=
   (sobolevGraph_smul_compat k c u _ (sobolevGraph_value_smul c u)).1
 
-/-- The real scalar multiplication of the graph is the restriction of its `𝕜`-scalar
+/-- The real scalar multiplication of the graph is the restriction of its {lean}`𝕜`-scalar
 multiplication. -/
 theorem sobolevGraph_isScalarTower :
     letI := sobolevGraphNormedSpace 𝕜 μ Ω p X k
@@ -186,8 +195,8 @@ theorem sobolevGraph_isScalarTower :
   ⟨fun r c u => sobolevGraph_value_injective k <| by
     simp only [sobolevGraph_value_smul, map_smul, smul_assoc]⟩
 
-/-- **Uniqueness of the scalar structure.** `TauCeti.sobolevGraphNormedSpace` is the only
-`𝕜`-module structure on the graph for which the value map is `𝕜`-linear. -/
+/-- *Uniqueness of the scalar structure.* {name}`TauCeti.sobolevGraphNormedSpace` is the only
+{lean}`𝕜`-module structure on the graph for which the value map is {lean}`𝕜`-linear. -/
 theorem eq_sobolevGraphNormedSpace_toModule (m : Module 𝕜 (sobolevGraph μ Ω p X k).Carrier)
     (h : ∀ (c : 𝕜) (u : (sobolevGraph μ Ω p X k).Carrier),
       (sobolevGraph μ Ω p X k).value (letI := m; c • u) = c • (sobolevGraph μ Ω p X k).value u) :
@@ -196,8 +205,8 @@ theorem eq_sobolevGraphNormedSpace_toModule (m : Module 𝕜 (sobolevGraph μ Ω
     (h c u).trans (sobolevGraph_value_smul c u).symm
 
 omit [Algebra ℝ 𝕜] [NormedSpace 𝕜 X] [IsScalarTower ℝ 𝕜 X] in
-/-- For `𝕜 = ℝ`, `TauCeti.sobolevGraphNormedSpace` gives back the real module structure of the
-graph. -/
+/-- For $`\mathbb{k} = \mathbb{R}`, {name}`TauCeti.sobolevGraphNormedSpace` gives back the real
+module structure of the graph. -/
 theorem sobolevGraphNormedSpace_real_toModule :
     (sobolevGraphNormedSpace ℝ μ Ω p X k).toModule =
       (inferInstance : Module ℝ (sobolevGraph μ Ω p X k).Carrier) :=

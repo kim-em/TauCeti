@@ -13,38 +13,47 @@ import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slice pairings of sections of the cylinder with loops
 
-Let `F` be a complex inner product space and `η : ℝ × ℝ → F` a section of the trivial bundle over
-the cylinder, locally integrable on the strip `ℝ × [0, 1]`
-(`TauCeti.CylinderSobolev.stripMeasure`), as every section in `Lᵠ`, `1 ≤ q ≤ ∞`, is. Its slice
-pairing with a loop `ψ` is the function `s ↦ ∫₀¹ Re ⟪ψ(t), η(s, t)⟫`. This file shows that the
-slice pairings with all continuous loops of period one determine `η`. The statements that do not
-involve loops, such as Fubini's theorem for product sections
-(`TauCeti.StripSobolev.integral_re_inner_smul_eq_integral_mul_slice`) and the local integrability
-and growth of slice pairings (`TauCeti.StripSobolev.locallyIntegrable_slice_re_inner`,
-`TauCeti.StripSobolev.integral_abs_slice_re_inner_le`), are stated over `ℝ` or `ℂ` in
-`TauCeti.Analysis.Sobolev.Strip.ProductSection`.
+Let $`F` be a complex inner product space and $`\eta : \mathbb{R} \times \mathbb{R} \to F` a section
+of the trivial bundle over the cylinder, locally integrable on the strip $`\mathbb{R} \times [0, 1]`
+({name (scope := "TauCeti.Analysis.Sobolev.Strip.Jet")}`TauCeti.CylinderSobolev.stripMeasure`), as
+every section in $`L^q`, $`1 \le q \le \infty`, is. Its slice pairing with a loop $`\psi` is the
+function $`s \mapsto \int_0^1 \operatorname{Re} \langle \psi(t), \eta(s, t) \rangle \, dt`. This
+file shows that the slice pairings with all continuous loops of period one determine $`\eta`. The
+statements that do not involve loops, such as Fubini's theorem for product sections
+({name}`TauCeti.StripSobolev.integral_re_inner_smul_eq_integral_mul_slice`) and the local
+integrability and growth of slice pairings
+({name}`TauCeti.StripSobolev.locallyIntegrable_slice_re_inner`,
+{name}`TauCeti.StripSobolev.integral_abs_slice_re_inner_le`), are stated over $`\mathbb{R}` or
+$`\mathbb{C}` in {module}`TauCeti.Analysis.Sobolev.Strip.ProductSection`.
 
-The slice pairings with all continuous loops vanish as soon as those with a family of loops of
-class `H¹` vanish whose span is dense in `H¹(S¹, F)`
-(`TauCeti.CylinderSobolev.slice_re_inner_ae_eq_zero_of_dense_span`). Indeed, for a test function
-`φ`, the pairing `χ ↦ ∫ Re ⟪φ ⊗ χ, η⟫` is continuous for the uniform norm of the loop `χ`, with
-bound `∫ |φ(s)| ‖η‖` (`TauCeti.StripSobolev.abs_integral_re_inner_smul_le`); it is therefore
-continuous on `H¹`, through the Sobolev embedding `H¹(S¹) ⊂ C⁰(S¹)`
-(`TauCeti.CircleSobolev.toContinuousMap`), and the continuous representatives of `H¹` are uniformly
-dense (`TauCeti.CircleSobolev.denseRange_toContinuousMap`). No square integrability of `η` is used,
-so the argument applies to sections in `Lᵠ`, the dual of `Lᵖ`, for every `1 < p < ∞`.
+The slice pairings with all continuous loops vanish as soon as those with a family of loops of class
+$`H^1` vanish whose span is dense in $`H^1(S^1, F)`
+({forward}`TauCeti.CylinderSobolev.slice_re_inner_ae_eq_zero_of_dense_span`). Indeed, for a test
+function $`\varphi`, the pairing
+$`\chi \mapsto \int \operatorname{Re} \langle \varphi \otimes \chi, \eta \rangle` is continuous for
+the uniform norm of the loop $`\chi`, with bound $`\int |\varphi(s)| \, \|\eta\|`
+({name}`TauCeti.StripSobolev.abs_integral_re_inner_smul_le`); it is therefore continuous on $`H^1`,
+through the Sobolev embedding $`H^1(S^1) \subset C^0(S^1)`
+({name}`TauCeti.CircleSobolev.toContinuousMap`), and the continuous representatives of $`H^1` are
+uniformly dense ({name}`TauCeti.CircleSobolev.denseRange_toContinuousMap`). No square integrability
+of $`\eta` is used, so the argument applies to sections in $`L^q`, the dual of $`L^p`, for every
+$`1 < p < \infty`.
 
 ## Main results
 
-* `TauCeti.CylinderSobolev.slice_re_inner_ae_eq_zero_of_dense_span`: if the slice pairings of `η`
-  with loops of class `H¹` spanning a dense subspace of `H¹` vanish almost everywhere, so do its
-  slice pairings with every continuous loop.
-* `TauCeti.CylinderSobolev.ae_eq_zero_of_forall_slice_re_inner_ae_eq_zero`: if the slice pairings
-  of `η` with every continuous loop vanish almost everywhere, then `η` vanishes almost everywhere.
+* {forward}`TauCeti.CylinderSobolev.slice_re_inner_ae_eq_zero_of_dense_span`: if the slice pairings
+  of $`\eta` with loops of class $`H^1` spanning a dense subspace of $`H^1` vanish almost
+  everywhere, so do its slice pairings with every continuous loop.
+* {forward}`TauCeti.CylinderSobolev.ae_eq_zero_of_forall_slice_re_inner_ae_eq_zero`: if the slice
+  pairings of $`\eta` with every continuous loop vanish almost everywhere, then $`\eta` vanishes
+  almost everywhere.
 -/
 
 public section
@@ -58,11 +67,12 @@ namespace TauCeti.CylinderSobolev
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
 
-/-- **From a dense family of `H¹` loops to all loops.** Let `a i` be elements of `H¹(S¹, F)`
-spanning a dense subspace, such as an eigenbasis of an invertible elliptic operator
-`H¹ → L²` mapped back from a Hilbert basis of `L²`. If the slice pairings
-`s ↦ ∫₀¹ Re ⟪a i (t), η(s, t)⟫` with their continuous representatives vanish almost everywhere,
-then the slice pairing of `η` with every continuous loop vanishes almost everywhere. -/
+/-- *From a dense family of $`H^1` loops to all loops.* Let $`a(i)` be elements of $`H^1(S^1, F)`
+spanning a dense subspace, such as an eigenbasis of an invertible elliptic operator $`H^1 \to L^2`
+mapped back from a Hilbert basis of $`L^2`. If the slice pairings
+$`s \mapsto \int_0^1 \operatorname{Re} \langle a(i)(t), \eta(s, t) \rangle \, dt` with their
+continuous representatives vanish almost everywhere, then the slice pairing of {lean}`η` with every
+continuous loop vanishes almost everywhere. -/
 theorem slice_re_inner_ae_eq_zero_of_dense_span [FiniteDimensional ℂ F] {η : ℝ × ℝ → F}
     (hη : LocallyIntegrable η stripMeasure) {ι : Type*} (a : ι → CircleSobolev 1 F)
     (ha : Dense (Submodule.span ℝ (Set.range a) : Set (CircleSobolev 1 F)))
@@ -111,11 +121,12 @@ theorem slice_re_inner_ae_eq_zero_of_dense_span [FiniteDimensional ℂ F] {η : 
   rw [Pi.zero_apply, hΛ] at h0
   simpa [smul_eq_mul] using h0
 
-/-- **Vanishing slice pairings force vanishing.** If the slice pairing
-`s ↦ ∫₀¹ Re ⟪ψ(t), η(s, t)⟫` of `η` with every continuous loop `ψ` of period one vanishes almost
-everywhere, then `η` vanishes almost everywhere on the strip: by separability of the space of
-loops, for almost every `s` the slice pairing vanishes for all loops at once, so the slice
-`η(s, ·)` vanishes, and Fubini's theorem applies. -/
+/-- *Vanishing slice pairings force vanishing.* If the slice pairing
+$`s \mapsto \int_0^1 \operatorname{Re} \langle \psi(t), \eta(s, t) \rangle \, dt` of {lean}`η` with
+every continuous loop $`\psi` of period one vanishes almost everywhere, then {lean}`η` vanishes
+almost everywhere on the strip: by separability of the space of loops, for almost every $`s` the
+slice pairing vanishes for all loops at once, so the slice $`\eta(s, \cdot)` vanishes, and Fubini's
+theorem applies. -/
 theorem ae_eq_zero_of_forall_slice_re_inner_ae_eq_zero [SecondCountableTopology F]
     {η : ℝ × ℝ → F} (hη : LocallyIntegrable η stripMeasure)
     (h : ∀ ψ : C(AddCircle (1 : ℝ), F),

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Analysis.Complex.RealChart
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A conformal band chart moved by a complex affine map
 
-A conformal band chart `Φ` of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`) followed by a
-complex affine map `A(w) = c + a w` of the plane, `a ≠ 0`, read in the real coordinates
-`ℝ × ℝ ≃ ℂ`, is again a conformal band chart of `U` (`TauCeti.ConformalBandChart.affine`): its
-chart is `A ∘ φ`, its conformal scale is `|a|` times that of `Φ`, its band coordinates are those of
-`Φ` read at `A⁻¹(w) = (w - c) / a`, and its center is moved by `A`. The derivative of `A` is
-multiplication by `a`, which commutes with the rotation by a right angle and multiplies lengths by
-`|a|`, so `A ∘ φ` is conformal with the scale `|a| r`
-(`TauCeti.ConformalBandChart.fderiv_affine_chart_apply`). As for translations
-(`TauCeti.ConformalBandChart.translate`), the domain `U` stays, since a band chart only asks it to
-have full measure.
+A conformal band chart $`\Phi` of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`) followed by a complex affine map $`A(w) = c + a w` of the
+plane, $`a \ne 0`, read in the real coordinates $`\mathbb{R} \times \mathbb{R} \simeq \mathbb{C}`,
+is again a conformal band chart of $`U` ({forward}`TauCeti.ConformalBandChart.affine`): its chart is
+$`A \circ \varphi`, its conformal scale is $`|a|` times that of $`\Phi`, its band coordinates are
+those of $`\Phi` read at $`A^{-1}(w) = (w - c) / a`, and its center is moved by $`A`. The derivative
+of $`A` is multiplication by $`a`, which commutes with the rotation by a right angle and multiplies
+lengths by $`|a|`, so $`A \circ \varphi` is conformal with the scale $`|a| r`
+({forward}`TauCeti.ConformalBandChart.fderiv_affine_chart_apply`). As for translations
+({name (scope := "TauCeti.Analysis.Sobolev.Conformal.BandChart.Translate")}`TauCeti.ConformalBandChart.translate`),
+the domain $`U` stays, since a band chart only asks it to have full measure.
 
-An input end of a sphere with moving input ends, of center `c` and scale `a`, is the input end of
-the pair of pants at `0` moved by `w ↦ c + a w`, and carries this band chart.
+An input end of a sphere with moving input ends, of center $`c` and scale $`a`, is the input end of
+the pair of pants at $`0` moved by $`w \mapsto c + a w`, and carries this band chart.
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.affine`: a conformal band chart moved by a complex affine map.
+* {forward}`TauCeti.ConformalBandChart.affine`: a conformal band chart moved by a complex affine
+  map.
 -/
 
 public section
@@ -44,10 +49,10 @@ namespace ConformalBandChart
 
 variable {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U)
 
-/-- **A conformal band chart moved by a complex affine map.** For `a ≠ 0`, the chart
-`ζ ↦ c + a φ(ζ)`, with the conformal scale `|a| r`, the band coordinates `w ↦ ψ((w - c) / a)` and
-the center moved by `w ↦ c + a w`, all read in real coordinates, is a conformal band chart of the
-same domain. -/
+/-- *A conformal band chart moved by a complex affine map.* For $`a \ne 0`, the chart
+$`\zeta \mapsto c + a \varphi(\zeta)`, with the conformal scale $`|a| r`, the band coordinates
+$`w \mapsto \psi((w - c) / a)` and the center moved by $`w \mapsto c + a w`, all read in real
+coordinates, is a conformal band chart of the same domain. -/
 def affine (c : ℂ) {a : ℂ} (ha : a ≠ 0) : ConformalBandChart U where
   chart ζ := realChart (fun w ↦ c + a * w) (Φ.chart ζ)
   scale ζ := ‖a‖ * Φ.scale ζ
@@ -107,8 +112,8 @@ theorem affine_bandCoord (z : ℝ × ℝ) :
 theorem affine_center : (Φ.affine c ha).center = realChart (fun w ↦ c + a * w) Φ.center :=
   (rfl)
 
-/-- The derivative of the chart moved by `w ↦ c + a w` is multiplication by `a` after the derivative
-of the chart. -/
+/-- The derivative of the chart moved by $`w \mapsto c + a w` is multiplication by {lean}`a` after
+the derivative of the chart. -/
 theorem fderiv_affine_chart_apply (ζ v : ℝ × ℝ) :
     fderiv ℝ (Φ.affine c ha).chart ζ v =
       Complex.equivRealProdCLM (a * Complex.equivRealProdCLM.symm (fderiv ℝ Φ.chart ζ v)) :=

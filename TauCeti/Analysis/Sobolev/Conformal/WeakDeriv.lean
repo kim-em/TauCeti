@@ -9,45 +9,53 @@ public import TauCeti.Analysis.Sobolev.Conformal.W1p
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives of the elements of `W^{1,p}` of a conformal metric
+# Weak derivatives of the elements of $`W^{1,p}` of a conformal metric
 
-Let `U ⊆ ℝ × ℝ` be open and `ρ` a conformal weight on `U`. The Sobolev space
-`W^{1,p}_0(U, V)` of the metric `ρ (ds² + dt²)` (`TauCeti.ConformalSobolev.W1p V U ρ p`) is the
-closure of the orthonormal jets `(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` of test sections in
-`Lᵖ(U, ρ ds dt; V × V × V)`, so its elements are `Lᵖ` jets `(ξ, ξ_s, ξ_t)`. This file shows that
-`√ρ ξ_s` and `√ρ ξ_t` are the weak partial derivatives of `ξ` on `U`, for Lebesgue measure, in the
-sense of `TauCeti.HasWeakFDerivOn` used by the local Sobolev classes and by interior elliptic
+Let $`U \subseteq \mathbb{R} \times \mathbb{R}` be open and $`\rho` a conformal weight on $`U`. The
+Sobolev space $`W^{1,p}_0(U, V)` of the metric $`\rho (ds^2 + dt^2)`
+({name}`TauCeti.ConformalSobolev.W1p`) is the closure of the orthonormal jets
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` of test sections in
+$`L^p(U, \rho \, ds \, dt; V \times V \times V)`, so its elements are $`L^p` jets
+$`(\xi, \xi_s, \xi_t)`. This file shows that $`\sqrt{\rho} \xi_s` and $`\sqrt{\rho} \xi_t` are the
+weak partial derivatives of $`\xi` on $`U`, for Lebesgue measure, in the sense of
+{name}`TauCeti.HasWeakFDerivOn` used by the local Sobolev classes and by interior elliptic
 regularity. This is the conformal counterpart of
-`TauCeti.Analysis.Sobolev.Strip.WeakDeriv`.
+{module -checked}`TauCeti.Analysis.Sobolev.Strip.WeakDeriv`.
 
-* **Weak derivatives of the value.** For every `1 ≤ p`,
-  `z ↦ ds ⊗ √(ρ z) ξ_s z + dt ⊗ √(ρ z) ξ_t z` is the weak derivative of `ξ` on `U`
-  (`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_W1p`). Against a test function `φ` supported in
-  `U`, the integration by parts identity `∫ (∂ₑφ) ξ = -∫ φ ∂ₑξ` of a test section `ξ` reads, in the
-  area measure, `∫ ρ⁻¹ (∂ₑφ) ξ + ∫ ρ^(-1/2) φ (ρ^(-1/2) ∂ₑξ) = 0`: a pairing of the orthonormal jet
-  with the functions `ρ⁻¹ ∂ₑφ` and `ρ^(-1/2) φ`, continuous with compact support in `U`. Such a
-  pairing is continuous on `Lᵖ(U, ρ ds dt)`, so an identity between pairings that holds on the
-  jets of test sections holds on all of `W^{1,p}_0(U, V)`
-  (`TauCeti.ConformalSobolev.integral_smul_add_integral_smul_eq_zero_of_mem_W1p`). Hence `ξ` lies
-  in the first-order local Sobolev class `W^{1,p}_loc` of `U`, with its weak derivative locally in
-  `Lᵖ` (`TauCeti.ConformalSobolev.memW1pLoc_of_mem_W1p`,
-  `TauCeti.ConformalSobolev.memLpLoc_fst_smulRight_add_snd_smulRight_of_mem_W1p`).
-* **The continuous representative.** For `2 < p < ∞` and a weight of bounded geometry the value
-  has the continuous representative `TauCeti.ConformalSobolev.continuousValue p hρ x`, with the
-  same weak derivative on `U`
-  (`TauCeti.ConformalSobolev.hasWeakFDerivOn_continuousValue`), and it lies in `W^{1,p}_loc` of `U`
-  (`TauCeti.ConformalSobolev.memW1pLoc_continuousValue`).
+* *Weak derivatives of the value.* For every $`1 \le p`,
+  $`z \mapsto ds \otimes \sqrt{\rho z} \xi_s z + dt \otimes \sqrt{\rho z} \xi_t z` is the weak
+  derivative of $`\xi` on $`U` ({forward}`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_W1p`).
+  Against a test function $`\varphi` supported in $`U`, the integration by parts identity
+  $`\int (\partial_e \varphi) \xi = -\int \varphi \, \partial_e \xi` of a test section $`\xi` reads,
+  in the area measure,
+  $`\int \rho^{-1} (\partial_e \varphi) \xi + \int \rho^{-1/2} \varphi (\rho^{-1/2} \partial_e \xi) = 0`:
+  a pairing of the orthonormal jet with the functions $`\rho^{-1} \partial_e \varphi` and
+  $`\rho^{-1/2} \varphi`, continuous with compact support in $`U`. Such a pairing is continuous on
+  $`L^p(U, \rho ds dt)`, so an identity between pairings that holds on the jets of test sections
+  holds on all of $`W^{1,p}_0(U, V)`
+  ({forward}`TauCeti.ConformalSobolev.integral_smul_add_integral_smul_eq_zero_of_mem_W1p`). Hence
+  $`\xi` lies in the first-order local Sobolev class $`W^{1,p}_{\mathrm{loc}}` of $`U`, with its
+  weak derivative locally in $`L^p` ({forward}`TauCeti.ConformalSobolev.memW1pLoc_of_mem_W1p`,
+  {forward}`TauCeti.ConformalSobolev.memLpLoc_fst_smulRight_add_snd_smulRight_of_mem_W1p`).
+* *The continuous representative.* For $`2 < p < \infty` and a weight of bounded geometry the value
+  has the continuous representative {forward}`TauCeti.ConformalSobolev.continuousValue` applied to
+  $`p`, hρ and $`x`, with the same weak derivative on $`U`
+  ({forward}`TauCeti.ConformalSobolev.hasWeakFDerivOn_continuousValue`), and it lies in
+  $`W^{1,p}_{\mathrm{loc}}` of $`U` ({forward}`TauCeti.ConformalSobolev.memW1pLoc_continuousValue`).
 
 The nonlinear Floer section of a pair of pants or of a PSS plane is formed on increments in
-`W^{1,p}_0(U, V)`, `p > 2`; these weak derivatives are the passage from such increments to weak
-solutions of Cauchy–Riemann equations on `U`, to which interior elliptic bootstrapping applies
-(`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`).
+$`W^{1,p}_0(U, V)`, $`p > 2`; these weak derivatives are the passage from such increments to weak
+solutions of Cauchy–Riemann equations on $`U`, to which interior elliptic bootstrapping applies
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap.RealCoordinates")}`TauCeti.contDiffOn_of_hasWeakFDerivOn_of_ae_add_eq_zero`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
   on weak derivatives and Sobolev spaces on surfaces.
 -/
 
@@ -65,10 +73,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {U : Set (ℝ ×
 
 variable [Fact (1 ≤ p)]
 
-/-- **Pairings with the jets pass to the closure.** Let `g₁` and `g₂` lie in `L^q` of the area
-measure for the Hölder conjugate exponent `q` of `p`, and let `P : V × V × V →L[ℝ] V`. If
-`∫ g₁ ξ + ∫ g₂ P(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ) = 0` for the area measure and every test section
-`ξ`, then `∫ g₁ x₁ + ∫ g₂ P(x) = 0` for every element `x` of `W^{1,p}_0(U, V)`. -/
+/-- *Pairings with the jets pass to the closure.* Let {lean}`g₁` and {lean}`g₂` lie in $`L^q` of the
+area measure for the Hölder conjugate exponent $`q` of {lean}`p`, and let
+{lean}`P : V × V × V →L[ℝ] V`. If
+$`\int g_1 \xi + \int g_2 P(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi) = 0` for
+the area measure and every test section $`\xi`, then $`\int g_1 x_1 + \int g_2 P(x) = 0` for every
+element {lean}`x` of $`W^{1,p}_0(U, V)`. -/
 theorem integral_smul_add_integral_smul_eq_zero_of_mem_W1p [CompleteSpace V]
     (hρ : IsWeight U ρ) {g₁ g₂ : ℝ × ℝ → ℝ} (hg₁ : MemLp g₁ p.conjExponent (areaMeasure U ρ))
     (hg₂ : MemLp g₂ p.conjExponent (areaMeasure U ρ)) {P : V × V × V →L[ℝ] V}
@@ -109,14 +119,17 @@ theorem integral_smul_add_integral_smul_eq_zero_of_mem_W1p [CompleteSpace V]
 
 variable [CompleteSpace V]
 
-/-- The open set `U` of a conformal weight, as an element of `TopologicalSpace.Opens`. -/
+/-- The open set {lean}`U` of a conformal weight, as an element of {name}`TopologicalSpace.Opens`.
+-/
 private abbrev opens (hρ : IsWeight U ρ) : TopologicalSpace.Opens (ℝ × ℝ) := ⟨U, hρ.isOpen⟩
 
 omit [Fact (1 ≤ p)] in
-/-- **Integration by parts against the area measure.** For a test section `ξ`, a test function
-`φ` supported in `U`, a coordinate direction `e` and the component `P` of the orthonormal jet
-recording the derivative in the direction `e`, the identity `∫ (∂ₑφ) ξ + ∫ φ ∂ₑξ = 0` reads
-`∫ (ρ⁻¹ ∂ₑφ) ξ + ∫ (ρ^(-1/2) φ) P(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ) = 0` for the area measure. -/
+/-- *Integration by parts against the area measure.* For a test section {lean}`ξ`, a test function
+{lean}`φ` supported in {lean}`U`, a coordinate direction {lean}`e` and the component {lean}`P` of
+the orthonormal jet recording the derivative in the direction {lean}`e`, the identity
+$`\int (\partial_e \varphi) \xi + \int \varphi \, \partial_e \xi = 0` reads
+$`\int (\rho^{-1} \partial_e \varphi) \xi + \int (\rho^{-1/2} \varphi) P(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi) = 0`
+for the area measure. -/
 private theorem integral_smul_add_integral_smul_orthonormalJet_eq_zero (hρ : IsWeight U ρ)
     (φ : 𝓓(opens hρ, ℝ)) (e : ℝ × ℝ) {P : V × V × V →L[ℝ] V}
     (hP : ∀ (ξ : ℝ × ℝ → V) z, P (orthonormalJet ρ ξ z) = (√(ρ z))⁻¹ • fderiv ℝ ξ z e)
@@ -144,10 +157,11 @@ private theorem integral_smul_add_integral_smul_orthonormalJet_eq_zero (hρ : Is
   rw [integral_inv_mul_smul_areaMeasure hρ (fun z hz ↦ by
     rw [fderiv_of_notMem_tsupport ℝ fun h ↦ hz (hKU h), zero_apply]), e₂, hibp, neg_add_cancel]
 
-/-- **Integration by parts passes to the closure of the jets.** For an element
-`x = (ξ, ξ_s, ξ_t)` of `W^{1,p}_0(U, V)`, a test function `φ` supported in `U`, a coordinate
-direction `e` and the component `P` of the orthonormal jet recording the derivative in the direction
-`e`, `∫ (∂ₑφ) ξ = -∫ φ √ρ P(x)` for Lebesgue measure. -/
+/-- *Integration by parts passes to the closure of the jets.* For an element
+$`x = (\xi, \xi_s, \xi_t)` of $`W^{1,p}_0(U, V)`, a test function {lean}`φ` supported in {lean}`U`,
+a coordinate direction {lean}`e` and the component {lean}`P` of the orthonormal jet recording the
+derivative in the direction {lean}`e`,
+$`\int (\partial_e \varphi) \xi = -\int \varphi \sqrt{\rho} \, P(x)` for Lebesgue measure. -/
 private theorem integral_fderiv_smul_eq_neg_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p)
     (φ : 𝓓(opens hρ, ℝ)) (e : ℝ × ℝ) {P : V × V × V →L[ℝ] V}
     (hP : ∀ (ξ : ℝ × ℝ → V) z, P (orthonormalJet ρ ξ z) = (√(ρ z))⁻¹ • fderiv ℝ ξ z e) :
@@ -178,10 +192,11 @@ private theorem integral_fderiv_smul_eq_neg_of_mem_W1p (hρ : IsWeight U ρ) (x 
     integral_inv_sqrt_mul_smul_areaMeasure hρ fun z hz ↦ hφ0 z fun h ↦ hz (hKU h)] at h
   exact eq_neg_of_add_eq_zero_left h
 
-/-- **Weak derivatives of an element of `W^{1,p}` of a conformal metric.** For `1 ≤ p`,
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_0(U, V)`, a coordinate direction `e` and the component `P` of the
-orthonormal jet recording the derivative in the direction `e`, the function `√ρ P(x)` is the weak
-derivative of `ξ` in the direction `e` on `U`, for Lebesgue measure. -/
+/-- *Weak derivatives of an element of $`W^{1,p}` of a conformal metric.* For $`1 \le p`,
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_0(U, V)`, a coordinate direction {lean}`e` and the component
+{lean}`P` of the orthonormal jet recording the derivative in the direction {lean}`e`, the function
+$`\sqrt{\rho} P(x)` is the weak derivative of $`\xi` in the direction {lean}`e` on {lean}`U`, for
+Lebesgue measure. -/
 theorem hasWeakLineDerivOn_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p) (e : ℝ × ℝ)
     {P : V × V × V →L[ℝ] V}
     (hP : ∀ (ξ : ℝ × ℝ → V) z, P (orthonormalJet ρ ξ z) = (√(ρ z))⁻¹ • fderiv ℝ ξ z e) :
@@ -204,9 +219,10 @@ theorem hasWeakLineDerivOn_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p) (
   simp_rw [hl]
   exact integral_fderiv_smul_eq_neg_of_mem_W1p hρ x φ e hP
 
-/-- **The weak derivative of an element of `W^{1,p}` of a conformal metric.** For `1 ≤ p` and
-`x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_0(U, V)`, the map `z ↦ ds ⊗ √(ρ z) ξ_s z + dt ⊗ √(ρ z) ξ_t z` is the
-weak derivative of `ξ` on `U`, for Lebesgue measure. -/
+/-- *The weak derivative of an element of $`W^{1,p}` of a conformal metric.* For $`1 \le p` and
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_0(U, V)`, the map
+$`z \mapsto ds \otimes \sqrt{\rho z} \xi_s z + dt \otimes \sqrt{\rho z} \xi_t z` is the weak
+derivative of $`\xi` on {lean}`U`, for Lebesgue measure. -/
 theorem hasWeakFDerivOn_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p) :
     HasWeakFDerivOn volume ⟨U, hρ.isOpen⟩
       (fun z ↦ ((x : Lp (V × V × V) p (areaMeasure U ρ)) z).1) (fun z ↦
@@ -226,8 +242,9 @@ theorem hasWeakFDerivOn_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p) :
   · simpa using ht
 
 omit [CompleteSpace V] in
-/-- The weak derivative `z ↦ ds ⊗ √(ρ z) ξ_s z + dt ⊗ √(ρ z) ξ_t z` of an element of `W^{1,p}` of
-a conformal metric is locally `Lᵖ` on `U` for Lebesgue measure. -/
+/-- The weak derivative
+$`z \mapsto ds \otimes \sqrt{\rho z} \xi_s z + dt \otimes \sqrt{\rho z} \xi_t z` of an element of
+$`W^{1,p}` of a conformal metric is locally $`L^p` on {lean}`U` for Lebesgue measure. -/
 theorem memLpLoc_fst_smulRight_add_snd_smulRight_of_mem_W1p (hρ : IsWeight U ρ)
     (x : W1p V U ρ p) :
     MemLpLoc p U (fun z ↦
@@ -247,10 +264,11 @@ theorem memLpLoc_fst_smulRight_add_snd_smulRight_of_mem_W1p (hρ : IsWeight U ρ
       (ℝ × ℝ) V (ContinuousLinearMap.snd ℝ ℝ ℝ)))).congr fun z _ ↦ ?_
   ext <;> simp
 
-/-- **`W^{1,p}` of a conformal metric lies in `W^{1,p}_loc` of `U`.** For `1 ≤ p`, the value `ξ`
-of an element `x = (ξ, ξ_s, ξ_t)` of `W^{1,p}_0(U, V)` belongs to the first-order local Sobolev
-class of `U`, with weak derivative `z ↦ ds ⊗ √(ρ z) ξ_s z + dt ⊗ √(ρ z) ξ_t z`
-(`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_W1p`). -/
+/-- *$`W^{1,p}` of a conformal metric lies in $`W^{1,p}_{\mathrm{loc}}` of {lean}`U`.* For
+$`1 \le p`, the value $`\xi` of an element $`x = (\xi, \xi_s, \xi_t)` of $`W^{1,p}_0(U, V)` belongs
+to the first-order local Sobolev class of {lean}`U`, with weak derivative
+$`z \mapsto ds \otimes \sqrt{\rho z} \xi_s z + dt \otimes \sqrt{\rho z} \xi_t z`
+({name}`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_W1p`). -/
 theorem memW1pLoc_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p) :
     MemW1pLoc p ⟨U, hρ.isOpen⟩ (fun z ↦ ((x : Lp (V × V × V) p (areaMeasure U ρ)) z).1) :=
   memW1pLoc_iff.2 ⟨memLpLoc_of_memLp_areaMeasure hρ
@@ -261,10 +279,11 @@ theorem memW1pLoc_of_mem_W1p (hρ : IsWeight U ρ) (x : W1p V U ρ p) :
 
 /-! ### The continuous representative -/
 
-/-- **The weak derivative of the continuous representative.** For `2 < p < ∞`, a weight of
-bounded geometry and `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}_0(U, V)`, the map
-`z ↦ ds ⊗ √(ρ z) ξ_s z + dt ⊗ √(ρ z) ξ_t z` is the weak derivative on `U` of the continuous
-representative `TauCeti.ConformalSobolev.continuousValue p hρ x` of `ξ`. -/
+/-- *The weak derivative of the continuous representative.* For $`2 < p < \infty`, a weight of
+bounded geometry and $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}_0(U, V)`, the map
+$`z \mapsto ds \otimes \sqrt{\rho z} \xi_s z + dt \otimes \sqrt{\rho z} \xi_t z` is the weak
+derivative on {lean}`U` of the continuous representative
+{lean}`TauCeti.ConformalSobolev.continuousValue p hρ x` of $`\xi`. -/
 theorem hasWeakFDerivOn_continuousValue (hρ : HasBoundedGeometry U ρ) (hp : 2 < p)
     (hpt : p ≠ ∞) (x : W1p V U ρ p) :
     HasWeakFDerivOn volume ⟨U, hρ.isWeight.isOpen⟩ (continuousValue p hρ x) (fun z ↦
@@ -276,10 +295,10 @@ theorem hasWeakFDerivOn_continuousValue (hρ : HasBoundedGeometry U ρ) (hp : 2 
     hρ.isWeight.volume_restrict_absolutelyContinuous.ae_le
       (fst_ae_eq_continuousValue hρ hp hpt x)
 
-/-- **The continuous representative lies in `W^{1,p}_loc` of `U`.** For `2 < p < ∞` and a weight
-of bounded geometry, the continuous representative
-`TauCeti.ConformalSobolev.continuousValue p hρ x` of the value of an element of `W^{1,p}_0(U, V)`
-belongs to the first-order local Sobolev class of `U`. -/
+/-- *The continuous representative lies in $`W^{1,p}_{\mathrm{loc}}` of {lean}`U`.* For
+$`2 < p < \infty` and a weight of bounded geometry, the continuous representative
+{lean}`TauCeti.ConformalSobolev.continuousValue p hρ x` of the value of an element of
+$`W^{1,p}_0(U, V)` belongs to the first-order local Sobolev class of {lean}`U`. -/
 theorem memW1pLoc_continuousValue (hρ : HasBoundedGeometry U ρ) (hp : 2 < p) (hpt : p ≠ ∞)
     (x : W1p V U ρ p) :
     MemW1pLoc p ⟨U, hρ.isWeight.isOpen⟩ (continuousValue p hρ x) :=

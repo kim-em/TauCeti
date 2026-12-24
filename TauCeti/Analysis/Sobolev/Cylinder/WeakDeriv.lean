@@ -10,50 +10,57 @@ public import TauCeti.Analysis.Sobolev.Cylinder.W1p
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
 import TauCeti.Analysis.Calculus.FDeriv.Periodization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak derivatives of the elements of `W^{1,p}` of the cylinder
+# Weak derivatives of the elements of $`W^{1,p}` of the cylinder
 
-The Sobolev space `W^{1,p}(ℝ × S¹, V)` of the cylinder (`TauCeti.CylinderSobolev.W1p`) is the
-closure of the jets `(ξ, ∂s ξ, ∂t ξ)` of test sections in `Lᵖ(ℝ × [0, 1], V × V × V)`. An element
-is therefore an `Lᵖ` jet `(ξ, ξ_s, ξ_t)` on the strip, and for `2 < p < ∞` its value has a
-continuous representative of period one in `t`, its image under the Sobolev embedding
-(`TauCeti.CylinderSobolev.continuousValue`). This file shows that the two other components of the
-jet are the weak derivatives of that representative on the whole plane, in the sense of
-`TauCeti.HasWeakFDerivOn`, the notion used by interior elliptic regularity.
+The Sobolev space $`W^{1,p}(\mathbb{R} \times S^1, V)` of the cylinder
+({name}`TauCeti.CylinderSobolev.W1p`) is the closure of the jets
+$`(\xi, \partial s \xi, \partial t \xi)` of test sections in
+$`L^p(\mathbb{R} \times [0, 1], V \times V \times V)`. An element is therefore an $`L^p` jet
+$`(\xi, \xi_s, \xi_t)` on the strip, and for $`2 < p < \infty` its value has a continuous
+representative of period one in $`t`, its image under the Sobolev embedding
+({name}`TauCeti.CylinderSobolev.continuousValue`). This file shows that the two other components of
+the jet are the weak derivatives of that representative on the whole plane, in the sense of
+{name}`TauCeti.HasWeakFDerivOn`, the notion used by interior elliptic regularity.
 
-* **The weak derivative identity on the strip.** For a scalar test section `ψ` and a test section
-  `ξ`, the integrals over the strip of `ψ ∂ₑξ + (∂ₑψ) ξ` in the two coordinate directions `e`
-  vanish (`TauCeti.StripSobolev.integral_smul_fderiv_add_fderiv_smul_eq_zero`): in the direction
-  `s` because `ξ` vanishes for `|s|` large, in the direction `t` by periodicity. Since `ψ` lies in
-  every `Lᵖ`, the identity `∫ ψ ξ_e + ∫ (∂ₑψ) ξ = 0` passes from the jets of test sections to
-  their closure `W^{1,p}` (`TauCeti.StripSobolev.integral_smul_add_eq_zero_of_mem_jetClosure`,
-  `TauCeti.CylinderSobolev.integral_smul_add_eq_zero_of_mem_W1p`). For a complex vector space
-  `V` it holds for complex test sections `ψ` as well, such as `φ(s) e^{-2πint}`, by splitting `ψ`
-  into its real and imaginary parts
-  (`TauCeti.CylinderSobolev.integral_complex_smul_add_eq_zero_of_mem_W1p`).
-* **Weak derivatives on the plane.** Let `2 < p < ∞`, let `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}`, and let
-  `g_s` and `g_t` be strongly measurable functions of period one in `t` agreeing with `ξ_s` and
-  `ξ_t` on the strip, as given by
-  `TauCeti.CylinderSobolev.exists_stronglyMeasurable_periodic_ae_eq`.
-  The integral over the plane of a compactly supported function times a function of period one in
-  `t` unfolds onto the strip, where it becomes an integral against the periodization of the
-  compactly supported function, a scalar test section. Hence `g_s` and `g_t` are the weak partial
-  derivatives of the continuous representative of `ξ` on `ℝ × ℝ`
-  (`TauCeti.CylinderSobolev.hasWeakLineDerivOn_continuousValue_fst`,
-  `TauCeti.CylinderSobolev.hasWeakLineDerivOn_continuousValue_snd`), and
-  `z ↦ ds ⊗ g_s z + dt ⊗ g_t z` is its weak derivative
-  (`TauCeti.CylinderSobolev.hasWeakFDerivOn_continuousValue`). In particular the continuous
-  representative has a weak derivative on the plane which is locally `Lᵖ` and of period one in `t`
-  (`TauCeti.CylinderSobolev.exists_hasWeakFDerivOn_continuousValue`).
+* *The weak derivative identity on the strip.* For a scalar test section $`\psi` and a test section
+  $`\xi`, the integrals over the strip of $`\psi \, \partial_e \xi + (\partial_e \psi) \, \xi` in
+  the two coordinate directions $`e` vanish
+  ({name}`TauCeti.StripSobolev.integral_smul_fderiv_add_fderiv_smul_eq_zero`): in the direction $`s`
+  because $`\xi` vanishes for $`|s|` large, in the direction $`t` by periodicity. Since $`\psi` lies
+  in every $`L^p`, the identity $`\int \psi \, \xi_e + \int (\partial_e \psi) \, \xi = 0` passes
+  from the jets of test sections to their closure $`W^{1,p}`
+  ({name}`TauCeti.StripSobolev.integral_smul_add_eq_zero_of_mem_jetClosure`,
+  {forward}`TauCeti.CylinderSobolev.integral_smul_add_eq_zero_of_mem_W1p`). For a complex vector
+  space $`V` it holds for complex test sections $`\psi` as well, such as
+  $`\varphi(s) e^{-2\pi i n t}`, by splitting $`\psi` into its real and imaginary parts
+  ({forward}`TauCeti.CylinderSobolev.integral_complex_smul_add_eq_zero_of_mem_W1p`).
+* *Weak derivatives on the plane.* Let $`2 < p < \infty`, let
+  $`x = (\xi, \xi_s, \xi_t) \in W^{1,p}`, and let $`g_s` and $`g_t` be strongly measurable functions
+  of period one in $`t` agreeing with $`\xi_s` and $`\xi_t` on the strip, as given by
+  {name}`TauCeti.CylinderSobolev.exists_stronglyMeasurable_periodic_ae_eq`. The integral over the
+  plane of a compactly supported function times a function of period one in $`t` unfolds onto the
+  strip, where it becomes an integral against the periodization of the compactly supported function,
+  a scalar test section. Hence $`g_s` and $`g_t` are the weak partial derivatives of the continuous
+  representative of $`\xi` on $`\mathbb{R} \times \mathbb{R}`
+  ({forward}`TauCeti.CylinderSobolev.hasWeakLineDerivOn_continuousValue_fst`,
+  {forward}`TauCeti.CylinderSobolev.hasWeakLineDerivOn_continuousValue_snd`), and
+  $`z \mapsto ds \otimes g_s z + dt \otimes g_t z` is its weak derivative
+  ({forward}`TauCeti.CylinderSobolev.hasWeakFDerivOn_continuousValue`). In particular the continuous
+  representative has a weak derivative on the plane which is locally $`L^p` and of period one in
+  $`t` ({forward}`TauCeti.CylinderSobolev.exists_hasWeakFDerivOn_continuousValue`).
 
-The nonlinear Floer section of a map of the cylinder is formed on increments in `W^{1,p}`, `p > 2`;
-this file is the passage from such increments to the weak solutions of Cauchy–Riemann equations on
-open subsets of the plane, to which interior elliptic bootstrapping applies.
+The nonlinear Floer section of a map of the cylinder is formed on increments in $`W^{1,p}`,
+$`p > 2`; this file is the passage from such increments to the weak solutions of Cauchy–Riemann
+equations on open subsets of the plane, to which interior elliptic bootstrapping applies.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.1,
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.1,
   on weak derivatives and Sobolev spaces on surfaces.
 -/
 
@@ -69,10 +76,11 @@ open StripSobolev (jet jet_apply stripMeasure integral_smul_fderiv_add_fderiv_sm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The weak derivative identity on the strip.** For `x = (ξ, ξ_s, ξ_t)` in `W1p V p`, a scalar
-test section `ψ` and a coordinate direction `e`, with `P` the component of the jet recording the
-derivative in the direction `e`, `∫ ψ P(x) + ∫ (∂ₑψ) ξ = 0` over the strip: on test sections this
-is integration by parts, the boundary terms in `t` cancelling by periodicity. -/
+/-- *The weak derivative identity on the strip.* For $`x = (\xi, \xi_s, \xi_t)` in {lean}`W1p V p`,
+a scalar test section {lean}`ψ` and a coordinate direction {lean}`e`, with {lean}`P` the component
+of the jet recording the derivative in the direction {lean}`e`,
+$`\int \psi \, P(x) + \int (\partial_e \psi) \, \xi = 0` over the strip: on test sections this is
+integration by parts, the boundary terms in $`t` cancelling by periodicity. -/
 theorem integral_smul_add_eq_zero_of_mem_W1p [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ W1p V p) {ψ : ℝ × ℝ → ℝ}
     (hψ : ψ ∈ testSection ℝ) {e : ℝ × ℝ} (he : e = (1, 0) ∨ e = (0, 1))
@@ -86,12 +94,13 @@ theorem integral_smul_add_eq_zero_of_mem_W1p [CompleteSpace V] {p : ℝ≥0∞} 
   exact integral_smul_fderiv_add_fderiv_smul_eq_zero (hψ2.of_le one_le_two) (hξ2.of_le one_le_two)
     hR (fun s ↦ by simpa using congrArg₂ (· • ·) (hψper s 0) (hξper s 0)) he
 
-/-- **The weak derivative identity on the strip, for complex test sections.** For a complex normed
-space `V`, `x = (ξ, ξ_s, ξ_t)` in `W1p V p`, a test section `ψ` with values in `ℂ` and a coordinate
-direction `e`, with `P` the component of the jet recording the derivative in the direction `e`,
-`∫ ψ P(x) + ∫ (∂ₑψ) ξ = 0` over the strip. It is the identity
-`TauCeti.CylinderSobolev.integral_smul_add_eq_zero_of_mem_W1p` for the real and imaginary parts
-of `ψ`. -/
+/-- *The weak derivative identity on the strip, for complex test sections.* For a complex normed
+space {lean}`V`, $`x = (\xi, \xi_s, \xi_t)` in {lean}`W1p V p`, a test section {lean}`ψ` with values
+in $`\mathbb{C}` and a coordinate direction {lean}`e`, with {lean}`P` the component of the jet
+recording the derivative in the direction {lean}`e`,
+$`\int \psi \, P(x) + \int (\partial_e \psi) \, \xi = 0` over the strip. It is the identity
+{name}`TauCeti.CylinderSobolev.integral_smul_add_eq_zero_of_mem_W1p` for the real and imaginary
+parts of {lean}`ψ`. -/
 theorem integral_complex_smul_add_eq_zero_of_mem_W1p {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [CompleteSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {x : Lp (V × V × V) p stripMeasure} (hx : x ∈ W1p V p) {ψ : ℝ × ℝ → ℂ}
@@ -146,8 +155,9 @@ section Plane
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- On the plane, the derivative component `P x` of `x ∈ W^{1,p}`, extended with period one in
-`t`, is the weak derivative in the coordinate direction `e` of the continuous representative. -/
+/-- On the plane, the derivative component $`P(x)` of $`x \in W^{1,p}`, extended with period one in
+$`t`, is the weak derivative in the coordinate direction {lean}`e` of the continuous representative.
+-/
 private lemma hasWeakLineDerivOn_continuousValue [CompleteSpace V] (hp : 2 < p) (hpt : p ≠ ∞)
     (x : W1p V p) {e : ℝ × ℝ} (he : e = (1, 0) ∨ e = (0, 1)) {P : V × V × V →L[ℝ] V}
     (hP : ∀ (ξ : ℝ × ℝ → V) z, P (jet ξ z) = fderiv ℝ ξ z e) {g : ℝ × ℝ → V}
@@ -197,9 +207,10 @@ private lemma hasWeakLineDerivOn_continuousValue [CompleteSpace V] (hp : 2 < p) 
 
 variable [CompleteSpace V]
 
-/-- **The weak `s`-derivative on the plane.** For `2 < p < ∞` and `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}`, a
-strongly measurable function `g` of period one in `t` agreeing with `ξ_s` on the strip is the weak
-derivative in the direction `s` of the continuous representative of `ξ`, on the whole plane. -/
+/-- *The weak $`s`-derivative on the plane.* For $`2 < p < \infty` and
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}`, a strongly measurable function {lean}`g` of period one in
+$`t` agreeing with $`\xi_s` on the strip is the weak derivative in the direction $`s` of the
+continuous representative of $`\xi`, on the whole plane. -/
 theorem hasWeakLineDerivOn_continuousValue_fst (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p V p)
     {g : ℝ × ℝ → V} (hg : StronglyMeasurable g) (hgper : ∀ s t, g (s, t + 1) = g (s, t))
     (hgx : g =ᵐ[stripMeasure] fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).2.1) :
@@ -208,9 +219,10 @@ theorem hasWeakLineDerivOn_continuousValue_fst (hp : 2 < p) (hpt : p ≠ ∞) (x
     (P := (ContinuousLinearMap.fst ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V)))
     (fun _ _ ↦ by simp [jet_apply]) hg hgper hgx
 
-/-- **The weak `t`-derivative on the plane.** For `2 < p < ∞` and `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}`, a
-strongly measurable function `g` of period one in `t` agreeing with `ξ_t` on the strip is the weak
-derivative in the direction `t` of the continuous representative of `ξ`, on the whole plane. -/
+/-- *The weak $`t`-derivative on the plane.* For $`2 < p < \infty` and
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}`, a strongly measurable function {lean}`g` of period one in
+$`t` agreeing with $`\xi_t` on the strip is the weak derivative in the direction $`t` of the
+continuous representative of $`\xi`, on the whole plane. -/
 theorem hasWeakLineDerivOn_continuousValue_snd (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p V p)
     {g : ℝ × ℝ → V} (hg : StronglyMeasurable g) (hgper : ∀ s t, g (s, t + 1) = g (s, t))
     (hgx : g =ᵐ[stripMeasure] fun z ↦ ((x : Lp (V × V × V) p stripMeasure) z).2.2) :
@@ -219,12 +231,13 @@ theorem hasWeakLineDerivOn_continuousValue_snd (hp : 2 < p) (hpt : p ≠ ∞) (x
     (P := (ContinuousLinearMap.snd ℝ V V).comp (ContinuousLinearMap.snd ℝ V (V × V)))
     (fun _ _ ↦ by simp [jet_apply]) hg hgper hgx
 
-/-- **The weak derivative on the plane.** For `2 < p < ∞` and `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}`, let
-`g_s` and `g_t` be strongly measurable functions of period one in `t` agreeing with `ξ_s` and
-`ξ_t` on the strip. Then `z ↦ ds ⊗ g_s z + dt ⊗ g_t z` is the weak derivative of the continuous
-representative of `ξ` on the whole plane. For a choice of `g_s` and `g_t` for which this weak
-derivative is also locally `Lᵖ`, see
-`TauCeti.CylinderSobolev.exists_hasWeakFDerivOn_continuousValue`. -/
+/-- *The weak derivative on the plane.* For $`2 < p < \infty` and
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}`, let $`g_s` and $`g_t` be strongly measurable functions of
+period one in $`t` agreeing with $`\xi_s` and $`\xi_t` on the strip. Then
+$`z \mapsto ds \otimes g_s z + dt \otimes g_t z` is the weak derivative of the continuous
+representative of $`\xi` on the whole plane. For a choice of $`g_s` and $`g_t` for which this weak
+derivative is also locally $`L^p`, see
+{forward}`TauCeti.CylinderSobolev.exists_hasWeakFDerivOn_continuousValue`. -/
 theorem hasWeakFDerivOn_continuousValue (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p V p)
     {gs gt : ℝ × ℝ → V} (hgs : StronglyMeasurable gs) (hgt : StronglyMeasurable gt)
     (hgsper : ∀ s t, gs (s, t + 1) = gs (s, t)) (hgtper : ∀ s t, gt (s, t + 1) = gt (s, t))
@@ -239,11 +252,11 @@ theorem hasWeakFDerivOn_continuousValue (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p 
   · simpa using hasWeakLineDerivOn_continuousValue_fst hp hpt x hgs hgsper hgsx
   · simpa using hasWeakLineDerivOn_continuousValue_snd hp hpt x hgt hgtper hgtx
 
-/-- **`W^{1,p}` of the cylinder is weakly differentiable on the plane.** For `2 < p < ∞`, the
-continuous representative of the value of `x = (ξ, ξ_s, ξ_t) ∈ W^{1,p}(ℝ × S¹, V)` has a weak
-derivative `D` on the whole plane which is locally `Lᵖ`, of period one in `t`, and whose partial
-derivatives `D z (1, 0)` and `D z (0, 1)` agree with `ξ_s` and `ξ_t` almost everywhere on the
-strip. -/
+/-- *$`W^{1,p}` of the cylinder is weakly differentiable on the plane.* For $`2 < p < \infty`, the
+continuous representative of the value of
+$`x = (\xi, \xi_s, \xi_t) \in W^{1,p}(\mathbb{R} \times S^1, V)` has a weak derivative $`D` on the
+whole plane which is locally $`L^p`, of period one in $`t`, and whose partial derivatives
+$`D(z)(1, 0)` and $`D(z)(0, 1)` agree with $`\xi_s` and $`\xi_t` almost everywhere on the strip. -/
 theorem exists_hasWeakFDerivOn_continuousValue (hp : 2 < p) (hpt : p ≠ ∞) (x : W1p V p) :
     ∃ D : ℝ × ℝ → ℝ × ℝ →L[ℝ] V, HasWeakFDerivOn volume ⊤ (continuousValue p x) D ∧
       MemLpLoc p univ D ∧ (∀ s t, D (s, t + 1) = D (s, t)) ∧

@@ -13,100 +13,108 @@ public import TauCeti.Analysis.Sobolev.W1p.Zero
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Locality
 import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import TauCeti.Geometry.Euclidean.Volume.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat traces on half-discs
 
-The frontier of the half-disc `TauCeti.halfDisc r` contains the flat segment
-`TauCeti.halfDiscFlatSegment r = {x | ‖x‖ ≤ r ∧ x.fst = 0}`. In the complex coordinate
-`z = s + it` of the module docstring of `TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.Basic`,
-the first coordinate is `t = Im z`, so the flat segment is the real interval `[-r, r]`.
+The frontier of the half-disc {forward_lean}`TauCeti.halfDisc r` contains the flat segment
+{forward_lean}`TauCeti.halfDiscFlatSegment r = {x | ‖x‖ ≤ r ∧ x.fst = 0}`. In the complex coordinate
+$`z = s + it` of the module docstring of
+{module}`TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.Basic`, the first coordinate is
+$`t = \operatorname{Im} z`, so the flat segment is the real interval $`[-r, r]`.
 
-The totally real boundary condition `ξ(s) ∈ ℝⁿ` of a `ℂⁿ`-valued map on the half-disc says that
-the imaginary part of each component vanishes on the flat segment. This file studies that
-condition for one real-valued function `u ∈ W^{1,p}(halfDisc r)`, `1 ≤ p < ∞`:
+The totally real boundary condition $`\xi(s) \in \mathbb{R}^n` of a $`\mathbb{C}^n`-valued map on
+the half-disc says that the imaginary part of each component vanishes on the flat segment. This file
+studies that condition for one real-valued function $`u \in W^{1,p}(\operatorname{halfDisc}(r))`,
+$`1 \le p < \infty`:
 
-* `TauCeti.W1p.halfDiscFlatTraceZeroSubmodule` is the subspace of `u` whose boundary trace
-  `TauCeti.W1p.frontierTrace u` vanishes almost everywhere on the flat segment, for normalized
-  one-dimensional Euclidean Hausdorff measure. It is the kernel of a bounded linear map, hence a
-  closed subspace (`TauCeti.W1p.isClosed_halfDiscFlatTraceZeroSubmodule`), closed under
-  `W^{1,p}` limits and weakly closed.
-* Every function of `W^{1,p}_0(halfDisc r)` has zero flat trace
-  (`TauCeti.W1p.w1p0Submodule_le_halfDiscFlatTraceZeroSubmodule`). Conversely, a function with
-  zero flat trace that vanishes outside a smaller closed disc `closedBall 0 ρ`, `ρ < r`, lies in
-  `W^{1,p}_0(halfDisc r)` (`TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule`):
-  by locality its trace also vanishes on the arc, and zero trace on the whole frontier
-  characterizes `W^{1,p}_0`.
-* If `u` has a representative continuous up to the boundary, the condition says exactly that this
+* {forward}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule` is the subspace of $`u` whose boundary trace
+  {name}`TauCeti.W1p.frontierTrace` of $`u` vanishes almost everywhere on the flat segment, for
+  normalized one-dimensional Euclidean Hausdorff measure. It is the kernel of a bounded linear map,
+  hence a closed subspace ({forward}`TauCeti.W1p.isClosed_halfDiscFlatTraceZeroSubmodule`), closed
+  under $`W^{1,p}` limits and weakly closed.
+* Every function of $`W^{1,p}_0(\operatorname{halfDisc}(r))` has zero flat trace
+  ({forward}`TauCeti.W1p.w1p0Submodule_le_halfDiscFlatTraceZeroSubmodule`). Conversely, a function
+  with zero flat trace that vanishes outside a smaller closed disc
+  $`\operatorname{closedBall}(0, \rho)`, $`\rho < r`, lies in
+  $`W^{1,p}_0(\operatorname{halfDisc}(r))`
+  ({forward}`TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule`): by locality its
+  trace also vanishes on the arc, and zero trace on the whole frontier characterizes $`W^{1,p}_0`.
+* If $`u` has a representative continuous up to the boundary, the condition says exactly that this
   representative vanishes at every point of the flat segment
-  (`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_of_continuousOn`). For `p > 2` every `u`
-  has such a representative by Morrey's embedding
-  (`TauCeti.W1p.exists_continuousOn_mem_halfDiscFlatTraceZeroSubmodule_iff`), so the trace
+  ({forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_of_continuousOn`). For $`p > 2`
+  every $`u` has such a representative by Morrey's embedding
+  ({forward}`TauCeti.W1p.exists_continuousOn_mem_halfDiscFlatTraceZeroSubmodule_iff`), so the trace
   condition is the pointwise condition.
 
-The pointwise reading needs one measure-theoretic input: surface measure on the flat segment is
-the image of Lebesgue measure on `[-r, r]` under the isometry `t ↦ (0, t)`
-(`TauCeti.euclideanHausdorffMeasure_restrict_halfDiscFlatSegment` in
-`TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.SurfaceMeasure`), so a continuous function that
-vanishes almost everywhere on the segment vanishes everywhere on it.
+The pointwise reading needs one measure-theoretic input: surface measure on the flat segment is the
+image of Lebesgue measure on $`[-r, r]` under the isometry $`t \mapsto (0, t)`
+({name}`TauCeti.euclideanHausdorffMeasure_restrict_halfDiscFlatSegment` in
+{module}`TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.SurfaceMeasure`), so a continuous
+function that vanishes almost everywhere on the segment vanishes everywhere on it.
 
-For `p = 2` the trace is genuinely needed: the function `log log (4 / |1 - z|)` of
-`TauCeti.Analysis.Sobolev.W1p.LogLogTraceExample` lies in `W^{1,2}` of the disc but has no
-continuous boundary value at `1`.
+For $`p = 2` the trace is genuinely needed: the function $`\log \log (4 / |1 - z|)` of
+{module -checked}`TauCeti.Analysis.Sobolev.W1p.LogLogTraceExample` lies in $`W^{1,2}` of the disc
+but has no continuous boundary value at $`1`.
 
 ## Locality
 
-If `|c| + ρ ≤ r`, translation by `(0, c)` maps the half-disc of radius `ρ` into the half-disc of
-radius `r`, and its flat segment `[-ρ, ρ]` onto the subsegment `[c - ρ, c + ρ]` of `[-r, r]`.
-The flat trace of the translated function `x ↦ u (x + (0, c))` is then the translate of the
-flat trace of `u` (`TauCeti.W1p.halfDiscFlatTrace_translate_ae`). In particular the zero-trace
-condition passes to every smaller and shifted half-disc, and it is local: a function has zero
-trace on the flat segment as soon as every point of the open segment `(-r, r)` is the centre of
-such a sub-half-disc on which the translated function has zero trace
-(`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_forall_translate`). Totally real boundary
-conditions on a relatively open subset of the closed upper half-plane can therefore be read off
-on small half-discs around each real point.
+If $`|c| + \rho \le r`, translation by $`(0, c)` maps the half-disc of radius $`\rho` into the
+half-disc of radius $`r`, and its flat segment $`[-\rho, \rho]` onto the subsegment
+$`[c - \rho, c + \rho]` of $`[-r, r]`. The flat trace of the translated function
+$`x \mapsto u (x + (0, c))` is then the translate of the flat trace of $`u`
+({forward}`TauCeti.W1p.halfDiscFlatTrace_translate_ae`). In particular the zero-trace condition
+passes to every smaller and shifted half-disc, and it is local: a function has zero trace on the
+flat segment as soon as every point of the open segment $`(-r, r)` is the centre of such a
+sub-half-disc on which the translated function has zero trace
+({forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_forall_translate`). Totally real
+boundary conditions on a relatively open subset of the closed upper half-plane can therefore be read
+off on small half-discs around each real point.
 
 ## Main declarations
 
-* `TauCeti.W1p.halfDiscFlatTrace`: the trace on the flat segment, a bounded linear map.
-* `TauCeti.W1p.halfDiscFlatTrace_ae_eq`, `TauCeti.W1p.halfDiscFlatTrace_ae_eq_of_continuousOn`:
-  it is the restriction of the frontier trace, and of a representative continuous up to the
-  boundary.
-* `TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`: its kernel, the functions of zero trace on the
-  flat segment (`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_halfDiscFlatTrace_ae_eq_zero`).
-* `TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff`: membership in terms of the trace operator
-  of any Lipschitz constant of the half-disc.
-* `TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule`: zero flat trace and
-  vanishing near the arc give zero boundary values.
-* `TauCeti.W1p.restrictL_mem_halfDiscFlatTraceZeroSubmodule_of_mem_w1p0Submodule`:
+* {forward}`TauCeti.W1p.halfDiscFlatTrace`: the trace on the flat segment, a bounded linear map.
+* {forward}`TauCeti.W1p.halfDiscFlatTrace_ae_eq`,
+  {forward}`TauCeti.W1p.halfDiscFlatTrace_ae_eq_of_continuousOn`: it is the restriction of the
+  frontier trace, and of a representative continuous up to the boundary.
+* {forward}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`: its kernel, the functions of zero trace on
+  the flat segment
+  ({forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_halfDiscFlatTrace_ae_eq_zero`).
+* {forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff`: membership in terms of the trace
+  operator of any Lipschitz constant of the half-disc.
+* {forward}`TauCeti.W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule`: zero flat trace
+  and vanishing near the arc give zero boundary values.
+* {forward}`TauCeti.W1p.restrictL_mem_halfDiscFlatTraceZeroSubmodule_of_mem_w1p0Submodule`:
   half-space Dirichlet Sobolev functions restrict to functions with zero flat trace.
-* `TauCeti.W1p.isClosed_halfDiscFlatTraceZeroSubmodule`,
-  `TauCeti.W1p.isClosed_toWeakSpace_halfDiscFlatTraceZeroSubmodule`: the subspace is closed and
-  weakly closed.
-* `TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_of_continuousOn`,
-  `TauCeti.W1p.exists_continuousOn_mem_halfDiscFlatTraceZeroSubmodule_iff`: the pointwise reading,
-  and for `p > 2` the existence of the continuous representative.
-* `TauCeti.W1p.exists_value_ae_eq_fst_mem_halfDiscFlatTraceZeroSubmodule` and
-  `TauCeti.W1p.const_notMem_halfDiscFlatTraceZeroSubmodule`: the normal coordinate satisfies the
-  condition, a nonzero constant does not.
+* {forward}`TauCeti.W1p.isClosed_halfDiscFlatTraceZeroSubmodule`,
+  {forward}`TauCeti.W1p.isClosed_toWeakSpace_halfDiscFlatTraceZeroSubmodule`: the subspace is closed
+  and weakly closed.
+* {forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_of_continuousOn`,
+  {forward}`TauCeti.W1p.exists_continuousOn_mem_halfDiscFlatTraceZeroSubmodule_iff`: the pointwise
+  reading, and for $`p > 2` the existence of the continuous representative.
+* {forward}`TauCeti.W1p.exists_value_ae_eq_fst_mem_halfDiscFlatTraceZeroSubmodule` and
+  {forward}`TauCeti.W1p.const_notMem_halfDiscFlatTraceZeroSubmodule`: the normal coordinate
+  satisfies the condition, a nonzero constant does not.
 
-* `TauCeti.W1p.halfDiscFlatTrace_translate_ae`: the flat trace commutes with these translations;
-  `TauCeti.W1p.halfDiscFlatTrace_restrictL_ae` is the centred case `c = 0`.
-* `TauCeti.W1p.translate_mem_halfDiscFlatTraceZeroSubmodule_iff`: the translated function has
-  zero trace exactly when the trace of `u` vanishes on the shifted subsegment.
-* `TauCeti.W1p.translate_mem_halfDiscFlatTraceZeroSubmodule`,
-  `TauCeti.W1p.restrictL_mem_halfDiscFlatTraceZeroSubmodule`: zero trace passes to smaller and
-  shifted half-discs.
-* `TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_of_forall_translate`,
-  `TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_forall_translate`: the local-to-global
-  converse.
+* {forward}`TauCeti.W1p.halfDiscFlatTrace_translate_ae`: the flat trace commutes with these
+  translations; {forward}`TauCeti.W1p.halfDiscFlatTrace_restrictL_ae` is the centred case $`c = 0`.
+* {forward}`TauCeti.W1p.translate_mem_halfDiscFlatTraceZeroSubmodule_iff`: the translated function
+  has zero trace exactly when the trace of $`u` vanishes on the shifted subsegment.
+* {forward}`TauCeti.W1p.translate_mem_halfDiscFlatTraceZeroSubmodule`,
+  {forward}`TauCeti.W1p.restrictL_mem_halfDiscFlatTraceZeroSubmodule`: zero trace passes to smaller
+  and shifted half-discs.
+* {forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_of_forall_translate`,
+  {forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_forall_translate`: the
+  local-to-global converse.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix B.4
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix B.4
   (boundary conditions on the half-disc).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5.
 -/
 
 public section
@@ -124,10 +132,11 @@ section Trace
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {r : ℝ}
 
-/-- **The trace on the flat segment** of the half-disc, `W^{1,p}(halfDisc r) → Lᵖ(flat segment)`
-for `p < ∞`: the boundary trace `TauCeti.W1p.frontierTrace`, for one choice of Lipschitz
-constant, restricted to the flat segment. By `TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff`
-its kernel does not depend on that choice. -/
+/-- *The trace on the flat segment* of the half-disc,
+$`W^{1,p}(\operatorname{halfDisc}(r)) \to L^p(\text{flat segment})` for $`p < \infty`: the boundary
+trace {name}`TauCeti.W1p.frontierTrace`, for one choice of Lipschitz constant, restricted to the
+flat segment. By {forward}`TauCeti.W1p.mem_halfDiscFlatTraceZeroSubmodule_iff` its kernel does not
+depend on that choice. -/
 def W1p.halfDiscFlatTrace (hp : p ≠ (∞ : ℝ≥0∞)) (r : ℝ) :
     W1p volume (halfDisc r) p →L[ℝ] Lp ℝ p
       (((μHE[finrank ℝ ℝ] : Measure (WithLp 2 (ℝ × ℝ))).restrict
@@ -136,17 +145,18 @@ def W1p.halfDiscFlatTrace (hp : p ≠ (∞ : ℝ≥0∞)) (r : ℝ) :
     (W1p.frontierTrace hp (exists_isLipschitzDomainWith_halfDisc r).choose_spec
       (isBounded_halfDisc r))
 
-/-- **Functions of zero trace on the flat segment.** The subspace of `W^{1,p}(halfDisc r)`,
-`p < ∞`, of functions whose boundary trace vanishes almost everywhere on the flat segment: the
-kernel of `TauCeti.W1p.halfDiscFlatTrace`. Imposed on the imaginary part of each component of a
-`ℂⁿ`-valued map, it is the totally real boundary condition `ξ ∈ ℝⁿ` on the flat segment. -/
+/-- *Functions of zero trace on the flat segment.* The subspace of
+$`W^{1,p}(\operatorname{halfDisc}(r))`, $`p < \infty`, of functions whose boundary trace vanishes
+almost everywhere on the flat segment: the kernel of {name}`TauCeti.W1p.halfDiscFlatTrace`. Imposed
+on the imaginary part of each component of a $`\mathbb{C}^n`-valued map, it is the totally real
+boundary condition $`\xi \in \mathbb{R}^n` on the flat segment. -/
 def W1p.halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) (r : ℝ) :
     Submodule ℝ (W1p volume (halfDisc r) p) :=
   LinearMap.ker (W1p.halfDiscFlatTrace hp r).toLinearMap
 
-/-- **The flat trace is the restricted frontier trace.** For any Lipschitz constant of the
-half-disc, `TauCeti.W1p.halfDiscFlatTrace` agrees almost everywhere on the flat segment, for
-surface measure, with the boundary trace `TauCeti.W1p.frontierTrace`. -/
+/-- *The flat trace is the restricted frontier trace.* For any Lipschitz constant of the
+half-disc, {name}`TauCeti.W1p.halfDiscFlatTrace` agrees almost everywhere on the flat segment, for
+surface measure, with the boundary trace {name}`TauCeti.W1p.frontierTrace`. -/
 theorem W1p.halfDiscFlatTrace_ae_eq (hp : p ≠ (∞ : ℝ≥0∞)) {L : ℝ≥0}
     (hΩ : (halfDisc r : Set (WithLp 2 (ℝ × ℝ))).IsLipschitzDomainWith L)
     (u : W1p volume (halfDisc r) p) :
@@ -157,10 +167,10 @@ theorem W1p.halfDiscFlatTrace_ae_eq (hp : p ≠ (∞ : ℝ≥0∞)) {L : ℝ≥0
     W1p.frontierTrace_eq_of_isLipschitzDomainWith hp _ hΩ (isBounded_halfDisc r)]
   exact LpToLpRestrictCLM_coeFn ℝ (halfDiscFlatSegment r) _
 
-/-- **The flat trace of a function continuous up to the boundary is its restriction.** If
-`u ∈ W^{1,p}(halfDisc r)` agrees almost everywhere with a function `f` continuous on the closed
-half-disc, then `TauCeti.W1p.halfDiscFlatTrace` sends `u` to `f` almost everywhere on the flat
-segment for surface measure. -/
+/-- *The flat trace of a function continuous up to the boundary is its restriction.* If
+$`u \in W^{1,p}(\operatorname{halfDisc}(r))` agrees almost everywhere with a function {lean}`f`
+continuous on the closed half-disc, then {name}`TauCeti.W1p.halfDiscFlatTrace` sends {lean}`u` to
+{lean}`f` almost everywhere on the flat segment for surface measure. -/
 theorem W1p.halfDiscFlatTrace_ae_eq_of_continuousOn (hp : p ≠ (∞ : ℝ≥0∞))
     {u : W1p volume (halfDisc r) p} {f : WithLp 2 (ℝ × ℝ) → ℝ}
     (hf : ContinuousOn f (closure (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))))
@@ -173,8 +183,8 @@ theorem W1p.halfDiscFlatTrace_ae_eq_of_continuousOn (hp : p ≠ (∞ : ℝ≥0�
   exact ae_restrict_of_ae
     (W1p.frontierTrace_ae_eq_of_continuousOn hp hΩ (isBounded_halfDisc r) hf hu)
 
-/-- A function lies in `TauCeti.W1p.halfDiscFlatTraceZeroSubmodule` exactly when its flat trace
-`TauCeti.W1p.halfDiscFlatTrace` is zero. -/
+/-- A function lies in {name}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule` exactly when its flat
+trace {name}`TauCeti.W1p.halfDiscFlatTrace` is zero. -/
 @[simp]
 theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_halfDiscFlatTrace_eq_zero
     (hp : p ≠ (∞ : ℝ≥0∞)) {u : W1p volume (halfDisc r) p} :
@@ -194,8 +204,8 @@ theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_halfDiscFlatTrace_ae_eq_zero
     congrArg ae (restrict_frontier_restrict_halfDiscFlatSegment r)]
   simp only [Pi.zero_apply]
 
-/-- A function lies in `TauCeti.W1p.halfDiscFlatTraceZeroSubmodule` exactly when its trace, for
-any Lipschitz constant of the half-disc, vanishes almost everywhere on the flat segment for
+/-- A function lies in {name}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule` exactly when its trace,
+for any Lipschitz constant of the half-disc, vanishes almost everywhere on the flat segment for
 surface measure. -/
 theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff (hp : p ≠ (∞ : ℝ≥0∞))
     {L : ℝ≥0} (hΩ : (halfDisc r : Set (WithLp 2 (ℝ × ℝ))).IsLipschitzDomainWith L)
@@ -213,7 +223,7 @@ theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff (hp : p ≠ (∞ : ℝ≥0∞
     filter_upwards [htr, h] with x hx hx'
     rw [hx, hx']
 
-/-- **Functions of `W^{1,p}_0` have zero flat trace.** Their trace vanishes on the whole frontier
+/-- *Functions of $`W^{1,p}_0` have zero flat trace.* Their trace vanishes on the whole frontier
 of the half-disc, in particular on the flat segment. -/
 theorem W1p.w1p0Submodule_le_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) (r : ℝ) :
     (w1p0Submodule volume (halfDisc r) p).toSubmodule ≤
@@ -226,7 +236,7 @@ theorem W1p.w1p0Submodule_le_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : �
   exact ae_restrict_of_ae (Lp.coeFn_zero ℝ p _)
 
 /-- The frontier of the half-disc lies in its flat segment together with the complement of any
-closed disc `closedBall 0 ρ` of smaller radius. -/
+closed disc {lean}`closedBall 0 ρ` of smaller radius. -/
 private theorem frontier_halfDisc_subset {ρ : ℝ} (hρr : ρ < r) :
     frontier (halfDisc r : Set (WithLp 2 (ℝ × ℝ))) ⊆ halfDiscFlatSegment r ∪ (closedBall 0 ρ)ᶜ := by
   by_cases hr : 0 < r
@@ -240,12 +250,13 @@ private theorem frontier_halfDisc_subset {ρ : ℝ} (hρr : ρ < r) :
   · rw [coe_halfDisc, ball_eq_empty.2 (not_lt.1 hr), empty_inter, frontier_empty]
     exact empty_subset _
 
-/-- **Zero flat trace and vanishing near the arc give zero boundary values.** For `1 ≤ p < ∞`, a
-function `u ∈ W^{1,p}(halfDisc r)` with zero trace on the flat segment which vanishes almost
-everywhere outside a smaller closed disc `closedBall 0 ρ`, `ρ < r`, lies in
-`W^{1,p}_0(halfDisc r)`. The vanishing near the arc cannot be dropped: the normal coordinate has
-zero flat trace (`TauCeti.W1p.exists_value_ae_eq_fst_mem_halfDiscFlatTraceZeroSubmodule`) but is
-the restriction of a function continuous up to the boundary that is positive on the open arc. -/
+/-- *Zero flat trace and vanishing near the arc give zero boundary values.* For $`1 \le p < \infty`,
+a function $`u \in W^{1,p}(\operatorname{halfDisc}(r))` with zero trace on the flat segment which
+vanishes almost everywhere outside a smaller closed disc {lean}`closedBall 0 ρ`, $`\rho < r`, lies
+in $`W^{1,p}_0(\operatorname{halfDisc}(r))`. The vanishing near the arc cannot be dropped: the
+normal coordinate has zero flat trace
+({forward}`TauCeti.W1p.exists_value_ae_eq_fst_mem_halfDiscFlatTraceZeroSubmodule`) but is the
+restriction of a function continuous up to the boundary that is positive on the open arc. -/
 theorem W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞))
     {ρ : ℝ} (hρr : ρ < r) {u : W1p volume (halfDisc r) p}
     (hu : u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp r)
@@ -280,13 +291,13 @@ theorem W1p.mem_w1p0Submodule_of_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ 
   filter_upwards [h] with x hx
   rw [hx, Pi.zero_apply]
 
-/-- **The zero-trace condition is closed** in `W^{1,p}(halfDisc r)`. -/
+/-- *The zero-trace condition is closed* in $`W^{1,p}(\operatorname{halfDisc}(r))`. -/
 theorem W1p.isClosed_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) (r : ℝ) :
     IsClosed (W1p.halfDiscFlatTraceZeroSubmodule hp r : Set (W1p volume (halfDisc r) p)) :=
   (W1p.halfDiscFlatTrace hp r).isClosed_ker
 
-/-- **The zero-trace condition is weakly closed**: its image in the weak topology of
-`W^{1,p}(halfDisc r)` is closed, since it is a closed convex set. -/
+/-- *The zero-trace condition is weakly closed*: its image in the weak topology of
+$`W^{1,p}(\operatorname{halfDisc}(r))` is closed, since it is a closed convex set. -/
 theorem W1p.isClosed_toWeakSpace_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) (r : ℝ) :
     IsClosed (toWeakSpace ℝ (W1p volume (halfDisc r) p) ''
       (W1p.halfDiscFlatTraceZeroSubmodule hp r : Set (W1p volume (halfDisc r) p))) := by
@@ -294,10 +305,10 @@ theorem W1p.isClosed_toWeakSpace_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞
     (W1p.halfDiscFlatTraceZeroSubmodule hp r).convex.toWeakSpace_closure ℝ]
   exact isClosed_closure
 
-/-- **The pointwise reading of the zero-trace condition.** If `u ∈ W^{1,p}(halfDisc r)` agrees
-almost everywhere with a function `f` continuous on the closed half-disc, then the trace of `u`
-vanishes almost everywhere on the flat segment exactly when `f` vanishes at every point of the
-flat segment. -/
+/-- *The pointwise reading of the zero-trace condition.* If
+$`u \in W^{1,p}(\operatorname{halfDisc}(r))` agrees almost everywhere with a function {lean}`f`
+continuous on the closed half-disc, then the trace of {lean}`u` vanishes almost everywhere on the
+flat segment exactly when {lean}`f` vanishes at every point of the flat segment. -/
 theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_of_continuousOn (hp : p ≠ (∞ : ℝ≥0∞))
     (hr : 0 < r) {u : W1p volume (halfDisc r) p} {f : WithLp 2 (ℝ × ℝ) → ℝ}
     (hf : ContinuousOn f (closure (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))))
@@ -315,9 +326,10 @@ theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_of_continuousOn (hp : p ≠ (
     filter_upwards [htr, ae_restrict_mem (measurableSet_halfDiscFlatSegment r)] with x hx hxS
     rw [hx, h x hxS]
 
-/-- **The normal coordinate satisfies the boundary condition.** Every `u ∈ W^{1,p}(halfDisc r)`
-represented by the normal coordinate `x ↦ x.fst` (the function `t = Im z`) lies in
-`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`. -/
+/-- *The normal coordinate satisfies the boundary condition.* Every
+$`u \in W^{1,p}(\operatorname{halfDisc}(r))` represented by the normal coordinate
+{lean}`fun x : WithLp 2 (ℝ × ℝ) => x.fst` (the function $`t = \operatorname{Im} z`) lies in
+{name}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`. -/
 theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_of_value_ae_eq_fst (hp : p ≠ (∞ : ℝ≥0∞))
     (hr : 0 < r) {u : W1p volume (halfDisc r) p}
     (hu : W1p.value u =ᵐ[volume.restrict (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))]
@@ -327,8 +339,9 @@ theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_of_value_ae_eq_fst (hp : p ≠ (�
     (WithLp.prod_continuous_ofLp 2 ℝ ℝ).fst.continuousOn hu).2 fun _ hx =>
       (mem_halfDiscFlatSegment.1 hx).2
 
-/-- **Check: the normal coordinate.** The normal coordinate `x ↦ x.fst` (the function `t = Im z`)
-defines an element of `W^{1,p}(halfDisc r)` satisfying the boundary condition. -/
+/-- *Check: the normal coordinate.* The normal coordinate {lean}`fun x : WithLp 2 (ℝ × ℝ) => x.fst`
+(the function $`t = \operatorname{Im} z`) defines an element of
+$`W^{1,p}(\operatorname{halfDisc}(r))` satisfying the boundary condition. -/
 theorem W1p.exists_value_ae_eq_fst_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞))
     (hr : 0 < r) :
     ∃ u : W1p volume (halfDisc r) p,
@@ -338,8 +351,9 @@ theorem W1p.exists_value_ae_eq_fst_mem_halfDiscFlatTraceZeroSubmodule (hp : p �
     (p := p) (isBounded_halfDisc r) (WithLp.fstL 2 ℝ ℝ ℝ)
   exact ⟨u, hu, W1p.mem_halfDiscFlatTraceZeroSubmodule_of_value_ae_eq_fst hp hr hu⟩
 
-/-- **Check: a nonzero constant violates the boundary condition.** For `c ≠ 0` the constant
-function `c` on the half-disc does not lie in `TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`. -/
+/-- *Check: a nonzero constant violates the boundary condition.* For $`c \ne 0` the constant
+function {lean}`c` on the half-disc does not lie in
+{name}`TauCeti.W1p.halfDiscFlatTraceZeroSubmodule`. -/
 theorem W1p.const_notMem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) (hr : 0 < r)
     {c : ℝ} (hc : c ≠ 0) :
     (W1p.const c : W1p volume (halfDisc r) p) ∉ W1p.halfDiscFlatTraceZeroSubmodule hp r := by
@@ -351,16 +365,16 @@ theorem W1p.const_notMem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ�
 
 end Trace
 
-/-! ### The pointwise condition for `p > 2` -/
+/-! ### The pointwise condition for $`p > 2` -/
 
 section Morrey
 
 variable {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] {r : ℝ}
 
-/-- **For `p > 2` the trace condition is the pointwise condition.** Every
-`u ∈ W^{1,p}(halfDisc r)` with `2 < p < ∞` agrees almost everywhere with a function `f` continuous
-on the closed half-disc, and `u` has zero trace on the flat segment exactly when `f` vanishes at
-every point of it. -/
+/-- *For $`p > 2` the trace condition is the pointwise condition.* Every
+$`u \in W^{1,p}(\operatorname{halfDisc}(r))` with $`2 < p < \infty` agrees almost everywhere with a
+function $`f` continuous on the closed half-disc, and {lean}`u` has zero trace on the flat segment
+exactly when $`f` vanishes at every point of it. -/
 theorem W1p.exists_continuousOn_mem_halfDiscFlatTraceZeroSubmodule_iff (hp : 2 < p)
     (hr : 0 < r) (u : W1p volume (halfDisc r) p) :
     ∃ f : WithLp 2 (ℝ × ℝ) → ℝ, ContinuousOn f (closure (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))) ∧
@@ -387,9 +401,9 @@ variable {r ρ c : ℝ}
 
 /-! ### Translating half-discs along the flat segment -/
 
-/-- Under `|c| + ρ ≤ r`, translation by `(0, c)` carries surface measure on the flat segment of
-radius `ρ` to surface measure on its image in the flat segment of radius `r`, for the measures of
-the codomains of `TauCeti.W1p.halfDiscFlatTrace`. -/
+/-- Under $`|c| + \rho \le r`, translation by $`(0, c)` carries surface measure on the flat segment
+of radius {lean}`ρ` to surface measure on its image in the flat segment of radius {lean}`r`, for the
+measures of the codomains of {name}`TauCeti.W1p.halfDiscFlatTrace`. -/
 private theorem measurePreserving_add_halfDiscFlatSegment (hc : |c| + ρ ≤ r) :
     MeasurePreserving (· + WithLp.toLp 2 ((0 : ℝ), c))
       (((μHE[finrank ℝ ℝ] : Measure (WithLp 2 (ℝ × ℝ))).restrict
@@ -405,9 +419,9 @@ private theorem measurePreserving_add_halfDiscFlatSegment (hc : |c| + ρ ≤ r) 
     inter_eq_left.2 (image_subset_iff.2 (mapsTo_add_halfDiscFlatSegment hc)),
     (isometry_add_right (WithLp.toLp 2 ((0 : ℝ), c))).map_euclideanHausdorffMeasure_restrict]
 
-/-- Under `|c| + ρ ≤ r`, sets of zero surface measure on the flat segment of radius `r` pull back
-to sets of zero surface measure on the flat segment of radius `ρ` under translation by
-`(0, c)`. -/
+/-- Under $`|c| + \rho \le r`, sets of zero surface measure on the flat segment of radius {lean}`r`
+pull back to sets of zero surface measure on the flat segment of radius {lean}`ρ` under translation
+by $`(0, c)`. -/
 private theorem quasiMeasurePreserving_add_halfDiscFlatSegment (hc : |c| + ρ ≤ r) :
     QuasiMeasurePreserving (· + WithLp.toLp 2 ((0 : ℝ), c))
       ((μHE[1] : Measure (WithLp 2 (ℝ × ℝ))).restrict (halfDiscFlatSegment ρ))
@@ -423,9 +437,10 @@ section Trace
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The flat trace commutes with translation along the flat segment.** If `|c| + ρ ≤ r`, the
-flat trace of the translate `x ↦ u (x + (0, c))` on `halfDisc ρ` is, almost everywhere on the flat
-segment of radius `ρ`, the translate of the flat trace of `u` on `halfDisc r`. -/
+/-- *The flat trace commutes with translation along the flat segment.* If $`|c| + \rho \le r`, the
+flat trace of the translate $`x \mapsto u (x + (0, c))` on {lean}`halfDisc ρ` is, almost everywhere
+on the flat segment of radius {lean}`ρ`, the translate of the flat trace of {lean}`u` on
+{lean}`halfDisc r`. -/
 theorem W1p.halfDiscFlatTrace_translate_ae (hp : p ≠ (∞ : ℝ≥0∞)) (hc : |c| + ρ ≤ r)
     (u : W1p volume (halfDisc r) p) :
     W1p.halfDiscFlatTrace hp ρ (W1p.translate (mapsTo_add_halfDisc hc) u) =ᵐ[
@@ -478,8 +493,9 @@ theorem W1p.halfDiscFlatTrace_translate_ae (hp : p ≠ (∞ : ℝ≥0∞)) (hc :
   rw [hu]
   exact hB u
 
-/-- **The flat trace of a restriction.** For `ρ ≤ r`, the flat trace of the restriction of `u` to
-`halfDisc ρ` is the flat trace of `u`, almost everywhere on the flat segment of radius `ρ`. -/
+/-- *The flat trace of a restriction.* For $`\rho \le r`, the flat trace of the restriction of
+{lean}`u` to {lean}`halfDisc ρ` is the flat trace of {lean}`u`, almost everywhere on the flat
+segment of radius {lean}`ρ`. -/
 theorem W1p.halfDiscFlatTrace_restrictL_ae (hp : p ≠ (∞ : ℝ≥0∞)) (hρr : ρ ≤ r)
     (u : W1p volume (halfDisc r) p) :
     W1p.halfDiscFlatTrace hp ρ (W1p.restrictL (halfDisc_mono hρr) u) =ᵐ[
@@ -497,7 +513,7 @@ theorem W1p.halfDiscFlatTrace_restrictL_ae (hp : p ≠ (∞ : ℝ≥0∞)) (hρr
   simpa only [h0, add_zero] using W1p.halfDiscFlatTrace_translate_ae hp hc u
 
 /-- Almost everywhere on the flat segment, for surface measure, is almost everywhere on
-`[-r, r]` along `t ↦ (0, t)`. -/
+$`[-r, r]` along $`t \mapsto (0, t)`. -/
 private theorem ae_restrict_halfDiscFlatSegment_iff {P : WithLp 2 (ℝ × ℝ) → Prop} :
     (∀ᵐ x ∂(μHE[1] : Measure (WithLp 2 (ℝ × ℝ))).restrict (halfDiscFlatSegment r), P x) ↔
       ∀ᵐ t ∂volume.restrict (Icc (-r) r), P (WithLp.toLp 2 ((0 : ℝ), t)) := by
@@ -505,9 +521,10 @@ private theorem ae_restrict_halfDiscFlatSegment_iff {P : WithLp 2 (ℝ × ℝ) �
     (WithLp.isometry_toLp_prodMk_left 2 (β := ℝ) (0 : ℝ)).isClosedEmbedding.measurableEmbedding
       |>.ae_map_iff]
 
-/-- **Zero trace on a shifted half-disc.** If `|c| + ρ ≤ r`, the translate `x ↦ u (x + (0, c))`
-has zero trace on the flat segment of radius `ρ` exactly when `t ↦ trace(u) (0, t)` vanishes
-almost everywhere for Lebesgue measure on the interval `[c - ρ, c + ρ]`. -/
+/-- *Zero trace on a shifted half-disc.* If $`|c| + \rho \le r`, the translate
+$`x \mapsto u (x + (0, c))` has zero trace on the flat segment of radius {lean}`ρ` exactly when
+$`t \mapsto \operatorname{trace}(u)(0, t)` vanishes almost everywhere for Lebesgue measure on the
+interval $`[c - \rho, c + \rho]`. -/
 theorem W1p.translate_mem_halfDiscFlatTraceZeroSubmodule_iff (hp : p ≠ (∞ : ℝ≥0∞))
     (hc : |c| + ρ ≤ r) {u : W1p volume (halfDisc r) p} :
     W1p.translate (mapsTo_add_halfDisc hc) u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp ρ ↔
@@ -528,9 +545,9 @@ theorem W1p.translate_mem_halfDiscFlatTraceZeroSubmodule_iff (hp : p ≠ (∞ : 
   rw [ht]
   simp [← WithLp.toLp_add]
 
-/-- **Zero trace passes to shifted half-discs.** If `u` has zero trace on the flat segment of
-`halfDisc r` and `|c| + ρ ≤ r`, its translate `x ↦ u (x + (0, c))` has zero trace on the flat
-segment of `halfDisc ρ`. -/
+/-- *Zero trace passes to shifted half-discs.* If {lean}`u` has zero trace on the flat segment of
+{lean}`halfDisc r` and $`|c| + \rho \le r`, its translate $`x \mapsto u (x + (0, c))` has zero trace
+on the flat segment of {lean}`halfDisc ρ`. -/
 theorem W1p.translate_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞))
     (hc : |c| + ρ ≤ r) {u : W1p volume (halfDisc r) p}
     (hu : u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp r) :
@@ -541,9 +558,9 @@ theorem W1p.translate_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ�
     (quasiMeasurePreserving_add_halfDiscFlatSegment hc).ae hu] with x hx hx'
   rw [hx, hx']
 
-/-- **Zero trace passes to smaller half-discs.** If `u` has zero trace on the flat segment of
-`halfDisc r` and `ρ ≤ r`, its restriction to `halfDisc ρ` has zero trace on the flat segment of
-`halfDisc ρ`. -/
+/-- *Zero trace passes to smaller half-discs.* If {lean}`u` has zero trace on the flat segment of
+{lean}`halfDisc r` and $`\rho \le r`, its restriction to {lean}`halfDisc ρ` has zero trace on the
+flat segment of {lean}`halfDisc ρ`. -/
 theorem W1p.restrictL_mem_halfDiscFlatTraceZeroSubmodule (hp : p ≠ (∞ : ℝ≥0∞)) (hρr : ρ ≤ r)
     {u : W1p volume (halfDisc r) p} (hu : u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp r) :
     W1p.restrictL (halfDisc_mono hρr) u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp ρ := by
@@ -573,10 +590,10 @@ theorem W1p.restrictL_mem_halfDiscFlatTraceZeroSubmodule_of_mem_w1p0Submodule
 
 /-! ### From small half-discs to the whole flat segment -/
 
-/-- **The zero-trace condition is local.** If every point of the open flat segment `(-r, r)`
-lies in a shifted subsegment `(c - ρ, c + ρ)`, with `|c| + ρ ≤ r`, on whose half-disc the
-translate `x ↦ u (x + (0, c))` has zero trace, then `u` has zero trace on the flat segment of
-`halfDisc r`. -/
+/-- *The zero-trace condition is local.* If every point of the open flat segment $`(-r, r)` lies in
+a shifted subsegment $`(c - \rho, c + \rho)`, with $`|c| + \rho \le r`, on whose half-disc the
+translate $`x \mapsto u (x + (0, c))` has zero trace, then {lean}`u` has zero trace on the flat
+segment of {lean}`halfDisc r`. -/
 theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_of_forall_translate (hp : p ≠ (∞ : ℝ≥0∞))
     {u : W1p volume (halfDisc r) p}
     (H : ∀ t ∈ Ioo (-r) r, ∃ c ρ : ℝ, ∃ hc : |c| + ρ ≤ r, |t - c| < ρ ∧
@@ -600,10 +617,10 @@ theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_of_forall_translate (hp : p ≠ (
   have := abs_sub_lt_iff.1 (hct t ht)
   exact ⟨⟨t, ht⟩, by constructor <;> linarith⟩
 
-/-- **Zero trace on the flat segment is a local condition.** A function on `halfDisc r` has zero
-trace on its flat segment exactly when every point of the open flat segment `(-r, r)` lies in a
-shifted subsegment `(c - ρ, c + ρ)`, with `|c| + ρ ≤ r`, on whose half-disc the translate
-`x ↦ u (x + (0, c))` has zero trace. -/
+/-- *Zero trace on the flat segment is a local condition.* A function on {lean}`halfDisc r` has zero
+trace on its flat segment exactly when every point of the open flat segment $`(-r, r)` lies in a
+shifted subsegment $`(c - \rho, c + \rho)`, with $`|c| + \rho \le r`, on whose half-disc the
+translate $`x \mapsto u (x + (0, c))` has zero trace. -/
 theorem W1p.mem_halfDiscFlatTraceZeroSubmodule_iff_forall_translate (hp : p ≠ (∞ : ℝ≥0∞))
     {u : W1p volume (halfDisc r) p} :
     u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp r ↔

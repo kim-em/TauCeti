@@ -13,73 +13,83 @@ import TauCeti.Analysis.Sobolev.W1p.Infinity
 import TauCeti.MeasureTheory.Function.Lp.BoundedContinuous
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The trace of `W^{1,∞}` on a bounded Lipschitz domain
+# The trace of $`W^{1,\infty}` on a bounded Lipschitz domain
 
-Let `Ω` be a bounded Lipschitz domain and let `σ` be normalized Euclidean Hausdorff measure of the
-boundary dimension, restricted to `frontier Ω`. For `1 ≤ p < ∞` the trace operator
-`W^{1,p}(Ω) → Lᵖ(frontier Ω, σ)` is determined by its values on functions smooth up to the
-boundary, which are dense in `W^{1,p}(Ω)`. At `p = ∞` they are not dense, and this file
-constructs the trace from the Lipschitz representative instead.
+Let $`\Omega` be a bounded Lipschitz domain and let $`\sigma` be normalized Euclidean Hausdorff
+measure of the boundary dimension, restricted to $`\operatorname{frontier}(\Omega)`. For
+$`1 \le p < \infty` the trace operator
+$`W^{1,p}(\Omega) \to L^p(\operatorname{frontier}(\Omega), \sigma)` is determined by its values on
+functions smooth up to the boundary, which are dense in $`W^{1,p}(\Omega)`. At $`p = \infty` they
+are not dense, and this file constructs the trace from the Lipschitz representative instead.
 
 ## Open sets with an extension operator
 
 The construction only needs a bounded linear extension operator
-`X : W^{1,∞}(Ω) → W^{1,∞}(F)`, a right inverse of restriction, on an open subset `Ω` of a
-finite-dimensional real inner product space `F` with an additive Haar measure. On the whole space
-the bounded continuous representative of a `W^{1,∞}` function has Lipschitz constant at most the
-essential supremum of its gradient (`TauCeti.W1p.lipschitzWith_boundedContinuousRepresentativeL`),
-so every `u ∈ W^{1,∞}(Ω)` agrees almost everywhere on `Ω` with a function on `F` which is
-Lipschitz with constant `‖X‖ ‖u‖` and bounded by `‖X‖ ‖u‖`
-(`TauCeti.W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id`). For every measure `σ` carried
-by `closure Ω`, taking the class of this representative gives a bounded linear operator
-`W^{1,∞}(Ω) → L^∞(σ)` sending each `u` with a representative `f` continuous on `closure Ω` to `f`
-(`TauCeti.W1p.exists_traceTop_of_restrictL_comp_eq_id`). Any operator with this property
+$`X : W^{1,\infty}(\Omega) \to W^{1,\infty}(F)`, a right inverse of restriction, on an open subset
+$`\Omega` of a finite-dimensional real inner product space $`F` with an additive Haar measure. On
+the whole space the bounded continuous representative of a $`W^{1,\infty}` function has Lipschitz
+constant at most the essential supremum of its gradient
+({name}`TauCeti.W1p.lipschitzWith_boundedContinuousRepresentativeL`), so every
+$`u \in W^{1,\infty}(\Omega)` agrees almost everywhere on $`\Omega` with a function on $`F` which is
+Lipschitz with constant $`\|X\| \|u\|` and bounded by $`\|X\| \|u\|`
+({name}`TauCeti.W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id`). For every measure
+$`\sigma` carried by $`\operatorname{closure}(\Omega)`, taking the class of this representative
+gives a bounded linear operator $`W^{1,\infty}(\Omega) \to L^{\infty}(\sigma)` sending each $`u`
+with a representative $`f` continuous on $`\operatorname{closure}(\Omega)` to $`f`
+({forward}`TauCeti.W1p.exists_traceTop_of_restrictL_comp_eq_id`). Any operator with this property
 
-* is the only one (`TauCeti.W1p.eq_of_restrictL_comp_eq_id`);
+* is the only one ({forward}`TauCeti.W1p.eq_of_restrictL_comp_eq_id`);
 * does not increase the essential supremum of the value
-  (`TauCeti.W1p.norm_apply_le_of_restrictL_comp_eq_id`);
+  ({forward}`TauCeti.W1p.norm_apply_le_of_restrictL_comp_eq_id`);
 * commutes with multiplication by a smooth function bounded together with its gradient
-  (`TauCeti.W1p.apply_contDiffSMul_ae_of_restrictL_comp_eq_id`);
-* when `σ` is carried by `frontier Ω`, vanishes on the closure `W^{1,p}_0(Ω)` of the test functions
-  (`TauCeti.W1p.w1p0Submodule_le_ker_of_ae_mem_frontier`, in `W1p/Zero.lean`, at every exponent
-  `p`), and at `p = ∞` on a strictly larger subspace when `Ω` is bounded and nonempty
-  (`TauCeti.W1p.w1p0Submodule_lt_ker_of_ae_mem_frontier`): the distance to the complement of `Ω`
-  has zero trace but stays at distance at least `1` from `W^{1,∞}_0(Ω)`
-  (`TauCeti.W1p.one_le_dist_of_value_ae_eq_infDist_compl`).
+  ({forward}`TauCeti.W1p.apply_contDiffSMul_ae_of_restrictL_comp_eq_id`);
+* when $`\sigma` is carried by $`\operatorname{frontier}(\Omega)`, vanishes on the closure
+  $`W^{1,p}_0(\Omega)` of the test functions
+  ({name}`TauCeti.W1p.w1p0Submodule_le_ker_of_ae_mem_frontier`, in
+  {module}`TauCeti.Analysis.Sobolev.W1p.Zero`, at every exponent $`p`), and at $`p = \infty` on a
+  strictly larger subspace when $`\Omega` is bounded and nonempty
+  ({forward}`TauCeti.W1p.w1p0Submodule_lt_ker_of_ae_mem_frontier`): the distance to the complement
+  of $`\Omega` has zero trace but stays at distance at least $`1` from $`W^{1,\infty}_0(\Omega)`
+  ({name}`TauCeti.W1p.one_le_dist_of_value_ae_eq_infDist_compl`).
 
 ## Bounded Lipschitz domains
 
-Bounded Lipschitz domains carry extension operators at every exponent, so they have a **trace
-operator at the infinite exponent** with all of the above properties, in two settings.
+Bounded Lipschitz domains carry extension operators at every exponent, so they have a *trace
+operator at the infinite exponent* with all of the above properties, in two settings.
 
-* In the model space `ℝ × E`, for the global predicate `Set.IsLipschitzDomainWith`, Lebesgue
-  measure and normalized `dim E`-dimensional Hausdorff measure on the frontier,
-  `TauCeti.W1p.frontierTraceTop : W^{1,∞}(Ω) →L[ℝ] L^∞(frontier Ω)`, from the extension operator
-  `TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`. It agrees with the traces
-  `TauCeti.W1p.frontierTrace` at the finite exponents: on the bounded set `Ω`,
-  `W^{1,∞}(Ω) ⊆ W^{1,p}(Ω)`, and the `W^{1,p}` trace of `u` is its `W^{1,∞}` trace
-  (`TauCeti.W1p.frontierTrace_ae_eq_frontierTraceTop`).
-* In a finite-dimensional real inner product space `F`, for the intrinsic predicate
-  `Set.IsLipschitzDomain`, an arbitrary additive Haar measure and normalized
-  `(dim F - 1)`-dimensional Hausdorff measure on the frontier,
-  `TauCeti.W1p.frontierTraceTopOfIsLipschitzDomain : W^{1,∞}(Ω) →L[ℝ] L^∞(frontier Ω)`, from the
-  extension operator `TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`. It agrees with the
-  traces `TauCeti.W1p.frontierTraceOfIsLipschitzDomain` at the finite exponents
-  (`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTraceTopOfIsLipschitzDomain`).
+* In the model space $`\mathbb{R} \times E`, for the global predicate
+  {name}`Set.IsLipschitzDomainWith`, Lebesgue measure and normalized $`\dim E`-dimensional Hausdorff
+  measure on the frontier, {forward}`TauCeti.W1p.frontierTraceTop`, a continuous
+  $`\mathbb{R}`-linear map $`W^{1,\infty}(\Omega) \to L^\infty(\operatorname{frontier} \Omega)`,
+  from the extension operator {name}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomainWith`. It
+  agrees with the traces {name}`TauCeti.W1p.frontierTrace` at the finite exponents: on the bounded
+  set $`\Omega`, $`W^{1,\infty}(\Omega) \subseteq W^{1,p}(\Omega)`, and the $`W^{1,p}` trace of
+  $`u` is its $`W^{1,\infty}` trace ({forward}`TauCeti.W1p.frontierTrace_ae_eq_frontierTraceTop`).
+* In a finite-dimensional real inner product space $`F`, for the intrinsic predicate
+  {name}`Set.IsLipschitzDomain`, an arbitrary additive Haar measure and normalized
+  $`(\dim F - 1)`-dimensional Hausdorff measure on the frontier,
+  {forward}`TauCeti.W1p.frontierTraceTopOfIsLipschitzDomain`, a continuous $`\mathbb{R}`-linear map
+  $`W^{1,\infty}(\Omega) \to L^\infty(\operatorname{frontier} \Omega)`, from the extension operator
+  {name}`TauCeti.W1p.exists_extensionL_of_isLipschitzDomain`. It agrees with the traces
+  {name}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain` at the finite exponents
+  ({forward}`TauCeti.W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTraceTopOfIsLipschitzDomain`).
   This is the setting of boundary-value problems on Euclidean domains such as
-  `EuclideanSpace ℝ (Fin (n + 1))`.
+  {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`.
 
-Unlike for `p < ∞`, where the kernel of the trace is exactly `W^{1,p}_0(Ω)`
-(`TauCeti.W1p.ker_frontierTrace`, `TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`), at `p = ∞`
-it is strictly larger than `W^{1,∞}_0(Ω)` for every nonempty `Ω`.
+Unlike for $`p < \infty`, where the kernel of the trace is exactly $`W^{1,p}_0(\Omega)`
+({name}`TauCeti.W1p.ker_frontierTrace`, {name}`TauCeti.W1p.ker_frontierTraceOfIsLipschitzDomain`),
+at $`p = \infty` it is strictly larger than $`W^{1,\infty}_0(\Omega)` for every nonempty $`\Omega`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §5.5 (traces) and §5.8.2, Theorems 4
-  and 5 (`W^{1,∞}` functions are Lipschitz).
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., §3, for the distinction between
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §5.5 (traces) and §5.8.2, Theorems 4
+  and 5 ($`W^{1,\infty}` functions are Lipschitz).
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., §3, for the distinction between
   zero trace and approximation by test functions at the infinite exponent.
 -/
 
@@ -100,8 +110,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {mu : Measure F} [mu.IsAddHaarMeasure] {Ω : Opens F}
   {σ : Measure F} {X : W1p mu Ω ∞ →L[ℝ] W1p mu (⊤ : Opens F) ∞}
 
-/-- Every `u ∈ W^{1,∞}(Ω)` has a representative continuous on `closure Ω`, when `Ω` carries an
-extension operator. -/
+/-- Every $`u \in W^{1,\infty}(\Omega)` has a representative continuous on
+$`\operatorname{closure}(\Omega)`, when {lean}`Ω` carries an extension operator. -/
 private theorem exists_continuousOn_ae_eq_of_restrictL_comp_eq_id
     (hX : (W1p.restrictL le_top).comp X = ContinuousLinearMap.id ℝ (W1p mu Ω ∞))
     (u : W1p mu Ω ∞) :
@@ -110,10 +120,11 @@ private theorem exists_continuousOn_ae_eq_of_restrictL_comp_eq_id
   obtain ⟨f, hf, -, hu⟩ := W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id hX u
   exact ⟨f, hf.continuous.continuousOn, hu⟩
 
-/-- **Existence of the trace at the infinite exponent.** On an open set `Ω` with a bounded linear
-extension operator from `W^{1,∞}(Ω)` to `W^{1,∞}` of the whole space, and for every measure `σ`
-carried by `closure Ω`, there is a bounded linear operator `W^{1,∞}(Ω) → L^∞(σ)` sending every
-function continuous up to the boundary to its restriction. -/
+/-- *Existence of the trace at the infinite exponent.* On an open set {lean}`Ω` with a bounded
+linear extension operator from $`W^{1,\infty}(\Omega)` to $`W^{1,\infty}` of the whole space, and
+for every measure {lean}`σ` carried by $`\operatorname{closure}(\Omega)`, there is a bounded linear
+operator $`W^{1,\infty}(\Omega) \to L^{\infty}(\sigma)` sending every function continuous up to the
+boundary to its restriction. -/
 theorem W1p.exists_traceTop_of_restrictL_comp_eq_id
     (hX : (W1p.restrictL le_top).comp X = ContinuousLinearMap.id ℝ (W1p mu Ω ∞))
     (hσ : ∀ᵐ x ∂σ, x ∈ closure (Ω : Set F)) :
@@ -137,10 +148,10 @@ theorem W1p.exists_traceTop_of_restrictL_comp_eq_id
 
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
 
-/-- **Uniqueness of the trace at the infinite exponent.** On an open set `Ω` with a bounded linear
-extension operator from `W^{1,∞}(Ω)` to `W^{1,∞}` of the whole space, two bounded linear operators
-`W^{1,∞}(Ω) → L^q(σ)` that send every function continuous up to the boundary to its restriction
-are equal. -/
+/-- *Uniqueness of the trace at the infinite exponent.* On an open set {lean}`Ω` with a bounded
+linear extension operator from $`W^{1,\infty}(\Omega)` to $`W^{1,\infty}` of the whole space, two
+bounded linear operators $`W^{1,\infty}(\Omega) \to L^q(\sigma)` that send every function continuous
+up to the boundary to its restriction are equal. -/
 theorem W1p.eq_of_restrictL_comp_eq_id
     (hX : (W1p.restrictL le_top).comp X = ContinuousLinearMap.id ℝ (W1p mu Ω ∞))
     {T T' : W1p mu Ω ∞ →L[ℝ] Lp ℝ q σ}
@@ -154,11 +165,11 @@ theorem W1p.eq_of_restrictL_comp_eq_id
   exact Lp.ext ((hT u f hf hu).trans (hT' u f hf hu).symm)
 
 open scoped ContDiff Gradient in
-/-- **The trace at the infinite exponent commutes with smooth bounded multiplication.** On an open
-set `Ω` with a bounded linear extension operator from `W^{1,∞}(Ω)` to `W^{1,∞}` of the whole
-space, let `T : W^{1,∞}(Ω) → L^q(σ)` send every function continuous up to the boundary to its
-restriction. Then `T (ψ u) = ψ T u` almost everywhere for `σ`, for every smooth `ψ` bounded
-together with its gradient on `Ω`. -/
+/-- *The trace at the infinite exponent commutes with smooth bounded multiplication.* On an open set
+{lean}`Ω` with a bounded linear extension operator from $`W^{1,\infty}(\Omega)` to $`W^{1,\infty}`
+of the whole space, let $`T : W^{1,\infty}(\Omega) \to L^q(\sigma)` send every function continuous
+up to the boundary to its restriction. Then $`T(\psi u) = \psi \, T(u)` almost everywhere for
+{lean}`σ`, for every smooth {lean}`ψ` bounded together with its gradient on {lean}`Ω`. -/
 theorem W1p.apply_contDiffSMul_ae_of_restrictL_comp_eq_id
     (hX : (W1p.restrictL le_top).comp X = ContinuousLinearMap.id ℝ (W1p mu Ω ∞))
     {T : W1p mu Ω ∞ →L[ℝ] Lp ℝ q σ}
@@ -173,10 +184,11 @@ theorem W1p.apply_contDiffSMul_ae_of_restrictL_comp_eq_id
   exact (hT _ _ (hψ.continuous.continuousOn.mul hf) hprod).trans
     (Filter.EventuallyEq.rfl.mul (hT u f hf hu).symm)
 
-/-- **The trace at the infinite exponent does not increase the essential supremum.** On an open
-set `Ω` with a bounded linear extension operator from `W^{1,∞}(Ω)` to `W^{1,∞}` of the whole
-space, let `T : W^{1,∞}(Ω) → L^∞(σ)`, for a measure `σ` carried by `closure Ω`, send every
-function continuous up to the boundary to its restriction. Then `‖T u‖ ≤ ‖u‖_{L^∞(Ω)}`. -/
+/-- *The trace at the infinite exponent does not increase the essential supremum.* On an open set
+{lean}`Ω` with a bounded linear extension operator from $`W^{1,\infty}(\Omega)` to $`W^{1,\infty}`
+of the whole space, let $`T : W^{1,\infty}(\Omega) \to L^{\infty}(\sigma)`, for a measure {lean}`σ`
+carried by $`\operatorname{closure}(\Omega)`, send every function continuous up to the boundary to
+its restriction. Then $`\|T u\| \le \|u\|_{L^{\infty}(\Omega)}`. -/
 theorem W1p.norm_apply_le_of_restrictL_comp_eq_id
     (hX : (W1p.restrictL le_top).comp X = ContinuousLinearMap.id ℝ (W1p mu Ω ∞))
     (hσ : ∀ᵐ x ∂σ, x ∈ closure (Ω : Set F)) {T : W1p mu Ω ∞ →L[ℝ] Lp ℝ ∞ σ}
@@ -200,12 +212,13 @@ theorem W1p.norm_apply_le_of_restrictL_comp_eq_id
   rw [hx]
   exact hclosure hxc
 
-/-- **The kernel of the trace at the infinite exponent is larger than `W^{1,∞}_0(Ω)`.** Let `Ω` be
-a nonempty bounded open subset of a nontrivial space, and let `T : W^{1,∞}(Ω) → L^q(σ)`, for a
-measure `σ` carried by `frontier Ω`, send every function continuous up to the boundary to its
-restriction. Then the closure `W^{1,∞}_0(Ω)` of the test functions is a proper subspace of the
-kernel of `T`: the distance to the complement of `Ω` has zero trace but does not lie in
-`W^{1,∞}_0(Ω)`. -/
+/-- *The kernel of the trace at the infinite exponent is larger than $`W^{1,\infty}_0(\Omega)`.* Let
+{lean}`Ω` be a nonempty bounded open subset of a nontrivial space, and let
+$`T : W^{1,\infty}(\Omega) \to L^q(\sigma)`, for a measure {lean}`σ` carried by
+$`\operatorname{frontier}(\Omega)`, send every function continuous up to the boundary to its
+restriction. Then the closure $`W^{1,\infty}_0(\Omega)` of the test functions is a proper subspace
+of the kernel of {lean}`T`: the distance to the complement of {lean}`Ω` has zero trace but does not
+lie in $`W^{1,\infty}_0(\Omega)`. -/
 theorem W1p.w1p0Submodule_lt_ker_of_ae_mem_frontier [Nontrivial F]
     (hσ : ∀ᵐ x ∂σ, x ∈ frontier (Ω : Set F)) {T : W1p mu Ω ∞ →L[ℝ] Lp ℝ q σ}
     (hT : ∀ (u : W1p mu Ω ∞) (f : F → ℝ), ContinuousOn f (closure (Ω : Set F)) →
@@ -235,7 +248,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   {Ω : Opens (WithLp 2 (ℝ × E))} {L : ℝ≥0}
 
-/-- A bounded Lipschitz domain of the model space carries an extension operator on `W^{1,∞}`. -/
+/-- A bounded Lipschitz domain of the model space carries an extension operator on $`W^{1,\infty}`.
+-/
 private theorem exists_restrictL_comp_eq_id_of_isLipschitzDomainWith
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -244,9 +258,9 @@ private theorem exists_restrictL_comp_eq_id_of_isLipschitzDomainWith
   obtain ⟨X, hX, _⟩ := W1p.exists_extensionL_of_isLipschitzDomainWith (p := ∞) hΩ hb
   exact ⟨X, hX⟩
 
-/-- **Lipschitz representatives on a bounded Lipschitz domain.** There is a constant `C` such that
-every `u ∈ W^{1,∞}(Ω)` agrees almost everywhere on `Ω` with a function on `ℝ × E` which is
-Lipschitz with constant `C ‖u‖` and bounded by `C ‖u‖`. -/
+/-- *Lipschitz representatives on a bounded Lipschitz domain.* There is a constant $`C` such that
+every $`u \in W^{1,\infty}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function on
+$`\mathbb{R} \times E` which is Lipschitz with constant $`C \|u\|` and bounded by $`C \|u\|`. -/
 theorem W1p.exists_lipschitzWith_ae_eq_of_isLipschitzDomainWith
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -256,10 +270,10 @@ theorem W1p.exists_lipschitzWith_ae_eq_of_isLipschitzDomainWith
   obtain ⟨X, hX⟩ := exists_restrictL_comp_eq_id_of_isLipschitzDomainWith hΩ hb
   exact ⟨‖X‖₊, W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id hX⟩
 
-/-- **Existence of the trace at the infinite exponent.** On a bounded Lipschitz domain there is a
-bounded linear operator `W^{1,∞}(Ω) → L^∞(frontier Ω)`, for normalized Euclidean Hausdorff measure
-on the frontier, sending every function continuous up to the boundary to its restriction to the
-frontier. -/
+/-- *Existence of the trace at the infinite exponent.* On a bounded Lipschitz domain there is a
+bounded linear operator $`W^{1,\infty}(\Omega) \to L^{\infty}(\operatorname{frontier}(\Omega))`, for
+normalized Euclidean Hausdorff measure on the frontier, sending every function continuous up to the
+boundary to its restriction to the frontier. -/
 theorem W1p.exists_frontierTraceTop
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -274,20 +288,22 @@ theorem W1p.exists_frontierTraceTop
   exact W1p.exists_traceTop_of_restrictL_comp_eq_id hX
     ((ae_restrict_mem isClosed_frontier.measurableSet).mono fun _ hx ↦ frontier_subset_closure hx)
 
-/-- **The trace operator at the infinite exponent** of a bounded Lipschitz domain,
-`W^{1,∞}(Ω) → L^∞(frontier Ω)` for normalized `dim E`-dimensional Euclidean Hausdorff measure on
-the frontier. It is characterized by `TauCeti.W1p.frontierTraceTop_ae_eq_of_continuousOn` and
-`TauCeti.W1p.eq_frontierTraceTop`: it sends every `u` with a representative continuous on
-`closure Ω` to the restriction of that representative to the frontier. -/
+/-- *The trace operator at the infinite exponent* of a bounded Lipschitz domain,
+$`W^{1,\infty}(\Omega) \to L^{\infty}(\operatorname{frontier}(\Omega))` for normalized
+$`\dim E`-dimensional Euclidean Hausdorff measure on the frontier. It is characterized by
+{forward}`TauCeti.W1p.frontierTraceTop_ae_eq_of_continuousOn` and
+{forward}`TauCeti.W1p.eq_frontierTraceTop`: it sends every $`u` with a representative continuous on
+$`\operatorname{closure}(\Omega)` to the restriction of that representative to the frontier. -/
 def W1p.frontierTraceTop (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
     W1p volume Ω ∞ →L[ℝ] Lp ℝ ∞ ((μHE[finrank ℝ E] : Measure (WithLp 2 (ℝ × E))).restrict
       (frontier (Ω : Set (WithLp 2 (ℝ × E))))) :=
   (W1p.exists_frontierTraceTop hΩ hb).choose
 
-/-- **The trace of a function continuous up to the boundary is its boundary restriction.** If
-`u ∈ W^{1,∞}(Ω)` agrees almost everywhere on `Ω` with a function `f` continuous on `closure Ω`,
-then the trace of `u` is `f` almost everywhere on the frontier for surface measure. -/
+/-- *The trace of a function continuous up to the boundary is its boundary restriction.* If
+$`u \in W^{1,\infty}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function {lean}`f`
+continuous on $`\operatorname{closure}(\Omega)`, then the trace of {lean}`u` is {lean}`f` almost
+everywhere on the frontier for surface measure. -/
 theorem W1p.frontierTraceTop_ae_eq_of_continuousOn
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) {u : W1p volume Ω ∞}
@@ -297,8 +313,8 @@ theorem W1p.frontierTraceTop_ae_eq_of_continuousOn
       (frontier (Ω : Set (WithLp 2 (ℝ × E))))] f :=
   (W1p.exists_frontierTraceTop hΩ hb).choose_spec u f hf hu
 
-/-- Every `W^{1,∞}` class has a globally Lipschitz, bounded continuous representative whose
-boundary values give its `L∞` trace. -/
+/-- Every $`W^{1,\infty}` class has a globally Lipschitz, bounded continuous representative whose
+boundary values give its $`L^\infty` trace. -/
 theorem W1p.exists_lipschitzWith_ae_eq_frontierTraceTop
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) (u : W1p volume Ω ∞) :
@@ -315,7 +331,7 @@ theorem W1p.exists_lipschitzWith_ae_eq_frontierTraceTop
   exact ⟨hf, hu, W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf.continuous.continuousOn hu⟩
 
 open scoped ContDiff Gradient in
-/-- The `L∞` trace commutes with multiplication by a smooth function bounded together
+/-- The $`L^\infty` trace commutes with multiplication by a smooth function bounded together
 with its gradient on the domain. -/
 theorem W1p.frontierTraceTop_contDiffSMul_ae
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -341,7 +357,7 @@ theorem W1p.norm_frontierTraceTop_le
     ((ae_restrict_mem isClosed_frontier.measurableSet).mono fun _ hx ↦ frontier_subset_closure hx)
     (fun _ _ hf hu ↦ W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf hu) u
 
-/-- The `L∞` trace has operator norm at most one in the Sobolev norm. -/
+/-- The $`L^\infty` trace has operator norm at most one in the Sobolev norm. -/
 theorem W1p.opNorm_frontierTraceTop_le
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -349,9 +365,9 @@ theorem W1p.opNorm_frontierTraceTop_le
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun u ↦ by
     simpa only [one_mul] using (W1p.norm_frontierTraceTop_le hΩ hb u).trans (W1p.norm_value_le u)
 
-/-- **Uniqueness of the trace at the infinite exponent.** A bounded linear operator
-`W^{1,∞}(Ω) → L^∞(frontier Ω)` sending every function continuous up to the boundary to its
-restriction to the frontier is the trace operator. -/
+/-- *Uniqueness of the trace at the infinite exponent.* A bounded linear operator
+$`W^{1,\infty}(\Omega) \to L^{\infty}(\operatorname{frontier}(\Omega))` sending every function
+continuous up to the boundary to its restriction to the frontier is the trace operator. -/
 theorem W1p.eq_frontierTraceTop (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E))))
     (T : W1p volume Ω ∞ →L[ℝ] Lp ℝ ∞ ((μHE[finrank ℝ E] : Measure (WithLp 2 (ℝ × E))).restrict
@@ -366,7 +382,7 @@ theorem W1p.eq_frontierTraceTop (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipsch
   exact W1p.eq_of_restrictL_comp_eq_id hX hT
     fun _ _ hf hu ↦ W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf hu
 
-/-- **The trace does not depend on the Lipschitz constant** used to construct it: the trace
+/-- *The trace does not depend on the Lipschitz constant* used to construct it: the trace
 operators at the infinite exponent built from two Lipschitz bounds of the same bounded domain
 agree. -/
 theorem W1p.frontierTraceTop_eq_of_isLipschitzDomainWith {L' : ℝ≥0}
@@ -377,9 +393,9 @@ theorem W1p.frontierTraceTop_eq_of_isLipschitzDomainWith {L' : ℝ≥0}
   W1p.eq_frontierTraceTop hΩ' hb _ fun _ _ hf hu ↦
     W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf hu
 
-/-- **Agreement with the traces at finite exponents.** If `v ∈ W^{1,p}(Ω)`, `p < ∞`, and
-`u ∈ W^{1,∞}(Ω)` have the same value almost everywhere on `Ω`, then the `W^{1,p}` trace of `v` is
-the `W^{1,∞}` trace of `u`. -/
+/-- *Agreement with the traces at finite exponents.* If $`v \in W^{1,p}(\Omega)`, $`p < \infty`, and
+$`u \in W^{1,\infty}(\Omega)` have the same value almost everywhere on {lean}`Ω`, then the
+$`W^{1,p}` trace of {lean}`v` is the $`W^{1,\infty}` trace of {lean}`u`. -/
 theorem W1p.frontierTrace_ae_eq_frontierTraceTop {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) {u : W1p volume Ω ∞} {v : W1p volume Ω p}
@@ -392,8 +408,9 @@ theorem W1p.frontierTrace_ae_eq_frontierTraceTop {p : ℝ≥0∞} [Fact (1 ≤ p
     (huv.trans hu)).trans
       (W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf.continuous.continuousOn hu).symm
 
-/-- The `W^{1,p}` trace of `u ∈ W^{1,∞}(Ω)`, viewed in `W^{1,p}(Ω)` for `p < ∞` through the
-inclusion `TauCeti.W1p.ofExponentLE`, is its `W^{1,∞}` trace. -/
+/-- The $`W^{1,p}` trace of $`u \in W^{1,\infty}(\Omega)`, viewed in $`W^{1,p}(\Omega)` for
+$`p < \infty` through the inclusion {name}`TauCeti.W1p.ofExponentLE`, is its $`W^{1,\infty}` trace.
+-/
 theorem W1p.frontierTrace_ofExponentLE_ae_eq_frontierTraceTop {p : ℝ≥0∞} [Fact (1 ≤ p)]
     [IsFiniteMeasure (volume.restrict (Ω : Set (WithLp 2 (ℝ × E))))] (hp : p ≠ ∞)
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
@@ -404,9 +421,10 @@ theorem W1p.frontierTrace_ofExponentLE_ae_eq_frontierTraceTop {p : ℝ≥0∞} [
   W1p.frontierTrace_ae_eq_frontierTraceTop hp hΩ hb
     (W1p.coeFn_value_ofExponentLE le_top u).eventuallyEq
 
-/-- **A function continuous up to the boundary and vanishing on it has zero trace.** If
-`u ∈ W^{1,∞}(Ω)` agrees almost everywhere on `Ω` with a function `f` continuous on `closure Ω`
-that vanishes on `frontier Ω`, then the trace of `u` is zero. -/
+/-- *A function continuous up to the boundary and vanishing on it has zero trace.* If
+$`u \in W^{1,\infty}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function {lean}`f`
+continuous on $`\operatorname{closure}(\Omega)` that vanishes on $`\operatorname{frontier}(\Omega)`,
+then the trace of {lean}`u` is zero. -/
 theorem W1p.frontierTraceTop_eq_zero_of_continuousOn
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) {u : W1p volume Ω ∞}
@@ -417,7 +435,7 @@ theorem W1p.frontierTraceTop_eq_zero_of_continuousOn
   W1p.apply_eq_zero_of_ae_mem_frontier (ae_restrict_mem isClosed_frontier.measurableSet)
     (fun _ _ hf hu ↦ W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf hu) hf hu hf0
 
-/-- **Functions in `W^{1,∞}_0(Ω)` have zero trace.** -/
+/-- *Functions in $`W^{1,\infty}_0(\Omega)` have zero trace.* -/
 theorem W1p.w1p0Submodule_le_ker_frontierTraceTop
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E)))) :
@@ -426,10 +444,10 @@ theorem W1p.w1p0Submodule_le_ker_frontierTraceTop
   W1p.w1p0Submodule_le_ker_of_ae_mem_frontier (ae_restrict_mem isClosed_frontier.measurableSet)
     fun _ _ hf hu ↦ W1p.frontierTraceTop_ae_eq_of_continuousOn hΩ hb hf hu
 
-/-- **The kernel of the trace is larger than `W^{1,∞}_0(Ω)`.** On a nonempty bounded Lipschitz
-domain, the closure `W^{1,∞}_0(Ω)` of the test functions is a proper subspace of the kernel of the
-trace at the infinite exponent: the distance to the complement of `Ω` has zero trace but does not
-lie in `W^{1,∞}_0(Ω)`. -/
+/-- *The kernel of the trace is larger than $`W^{1,\infty}_0(\Omega)`.* On a nonempty bounded
+Lipschitz domain, the closure $`W^{1,\infty}_0(\Omega)` of the test functions is a proper subspace
+of the kernel of the trace at the infinite exponent: the distance to the complement of {lean}`Ω` has
+zero trace but does not lie in $`W^{1,\infty}_0(\Omega)`. -/
 theorem W1p.w1p0Submodule_lt_ker_frontierTraceTop
     (hΩ : (Ω : Set (WithLp 2 (ℝ × E))).IsLipschitzDomainWith L)
     (hb : IsBounded (Ω : Set (WithLp 2 (ℝ × E))))
@@ -449,8 +467,8 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDim
   [MeasurableSpace F] [BorelSpace F] {mu : Measure F} [mu.IsAddHaarMeasure] {Ω : Opens F}
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A bounded Lipschitz domain of a Euclidean space carries an extension operator on `W^{1,∞}`,
-for every additive Haar measure. -/
+/-- A bounded Lipschitz domain of a Euclidean space carries an extension operator on
+$`W^{1,\infty}`, for every additive Haar measure. -/
 private theorem exists_restrictL_comp_eq_id_of_isLipschitzDomain
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     ∃ X : W1p mu Ω ∞ →L[ℝ] W1p mu (⊤ : Opens F) ∞,
@@ -458,10 +476,10 @@ private theorem exists_restrictL_comp_eq_id_of_isLipschitzDomain
   obtain ⟨X, hX, _⟩ := W1p.exists_extensionL_of_isLipschitzDomain (mu := mu) (p := ∞) hΩ hb
   exact ⟨X, hX⟩
 
-/-- **Lipschitz representatives on a bounded Lipschitz domain of a Euclidean space.** For every
-additive Haar measure `μ` there is a constant `C` such that every `u ∈ W^{1,∞}_μ(Ω)` agrees almost
-everywhere on `Ω` with a function on `F` which is Lipschitz with constant `C ‖u‖` and bounded by
-`C ‖u‖`. -/
+/-- *Lipschitz representatives on a bounded Lipschitz domain of a Euclidean space.* For every
+additive Haar measure $`\mu` there is a constant $`C` such that every
+$`u \in W^{1,\infty}_{\mu}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function on
+{lean}`F` which is Lipschitz with constant $`C \|u\|` and bounded by $`C \|u\|`. -/
 theorem W1p.exists_lipschitzWith_ae_eq_of_isLipschitzDomain
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     ∃ C : ℝ≥0, ∀ u : W1p mu Ω ∞, ∃ f : F → ℝ,
@@ -470,11 +488,12 @@ theorem W1p.exists_lipschitzWith_ae_eq_of_isLipschitzDomain
   obtain ⟨X, hX⟩ := exists_restrictL_comp_eq_id_of_isLipschitzDomain (mu := mu) hΩ hb
   exact ⟨‖X‖₊, W1p.exists_lipschitzWith_ae_eq_of_restrictL_comp_eq_id hX⟩
 
-/-- **Existence of the trace at the infinite exponent on a Euclidean domain.** Let `Ω` be a
-bounded Lipschitz domain of a finite-dimensional real inner product space `F` and `μ` an additive
-Haar measure on `F`. There is a bounded linear operator from `W^{1,∞}_μ(Ω)` to `L^∞` of the
-frontier, for normalized `(dim F - 1)`-dimensional Euclidean Hausdorff measure, sending every
-function continuous up to the boundary to its restriction to the frontier. -/
+/-- *Existence of the trace at the infinite exponent on a Euclidean domain.* Let {lean}`Ω` be a
+bounded Lipschitz domain of a finite-dimensional real inner product space {lean}`F` and $`\mu` an
+additive Haar measure on {lean}`F`. There is a bounded linear operator from
+$`W^{1,\infty}_{\mu}(\Omega)` to $`L^{\infty}` of the frontier, for normalized
+$`(\dim F - 1)`-dimensional Euclidean Hausdorff measure, sending every function continuous up to the
+boundary to its restriction to the frontier. -/
 theorem W1p.exists_frontierTraceTop_of_isLipschitzDomain
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     ∃ T : W1p mu Ω ∞ →L[ℝ]
@@ -486,21 +505,23 @@ theorem W1p.exists_frontierTraceTop_of_isLipschitzDomain
   exact W1p.exists_traceTop_of_restrictL_comp_eq_id hX
     ((ae_restrict_mem isClosed_frontier.measurableSet).mono fun _ hx ↦ frontier_subset_closure hx)
 
-/-- **The trace operator at the infinite exponent of a bounded Lipschitz domain** `Ω` of a
-finite-dimensional real inner product space `F`, from `W^{1,∞}_μ(Ω)` for an additive Haar measure
-`μ` to `L^∞` of the frontier for normalized `(dim F - 1)`-dimensional Euclidean Hausdorff measure.
-It is the unique bounded operator sending every `u` with a representative continuous on
-`closure Ω` to the restriction of that representative to the frontier
-(`TauCeti.W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn`,
-`TauCeti.W1p.eq_frontierTraceTopOfIsLipschitzDomain`). -/
+/-- *The trace operator at the infinite exponent of a bounded Lipschitz domain* {lean}`Ω` of a
+finite-dimensional real inner product space {lean}`F`, from $`W^{1,\infty}_{\mu}(\Omega)` for an
+additive Haar measure $`\mu` to $`L^{\infty}` of the frontier for normalized
+$`(\dim F - 1)`-dimensional Euclidean Hausdorff measure. It is the unique bounded operator sending
+every $`u` with a representative continuous on $`\operatorname{closure}(\Omega)` to the restriction
+of that representative to the frontier
+({forward}`TauCeti.W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn`,
+{forward}`TauCeti.W1p.eq_frontierTraceTopOfIsLipschitzDomain`). -/
 def W1p.frontierTraceTopOfIsLipschitzDomain (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) :
     W1p mu Ω ∞ →L[ℝ] Lp ℝ ∞ ((μHE[finrank ℝ F - 1] : Measure F).restrict (frontier (Ω : Set F))) :=
   (W1p.exists_frontierTraceTop_of_isLipschitzDomain hΩ hb).choose
 
-/-- **The trace of a function continuous up to the boundary is its boundary restriction.** If
-`u ∈ W^{1,∞}_μ(Ω)` agrees almost everywhere on `Ω` with a function `f` continuous on `closure Ω`,
-then the trace of `u` is `f` almost everywhere on the frontier for surface measure. -/
+/-- *The trace of a function continuous up to the boundary is its boundary restriction.* If
+$`u \in W^{1,\infty}_{\mu}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function {lean}`f`
+continuous on $`\operatorname{closure}(\Omega)`, then the trace of {lean}`u` is {lean}`f` almost
+everywhere on the frontier for surface measure. -/
 theorem W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {u : W1p mu Ω ∞}
     {f : F → ℝ} (hf : ContinuousOn f (closure (Ω : Set F)))
@@ -509,8 +530,8 @@ theorem W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn
       (frontier (Ω : Set F))] f :=
   (W1p.exists_frontierTraceTop_of_isLipschitzDomain hΩ hb).choose_spec u f hf hu
 
-/-- Every `W^{1,∞}_μ` class has a globally Lipschitz, bounded continuous representative whose
-boundary values give its `L∞` trace. -/
+/-- Every $`W^{1,\infty}_{\mu}` class has a globally Lipschitz, bounded continuous representative
+whose boundary values give its $`L^\infty` trace. -/
 theorem W1p.exists_lipschitzWith_ae_eq_frontierTraceTopOfIsLipschitzDomain
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) (u : W1p mu Ω ∞) :
     ∃ (f : F →ᵇ ℝ) (K : ℝ≥0), LipschitzWith K f ∧ (W1p.value u =ᵐ[mu.restrict (Ω : Set F)] f) ∧
@@ -524,9 +545,9 @@ theorem W1p.exists_lipschitzWith_ae_eq_frontierTraceTopOfIsLipschitzDomain
   exact ⟨hf, hu, W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn hΩ hb
     hf.continuous.continuousOn hu⟩
 
-/-- **Uniqueness of the trace at the infinite exponent.** A bounded linear operator from
-`W^{1,∞}_μ(Ω)` to `L^∞` of the frontier sending every function continuous up to the boundary to
-its restriction to the frontier is the trace operator. -/
+/-- *Uniqueness of the trace at the infinite exponent.* A bounded linear operator from
+$`W^{1,\infty}_{\mu}(\Omega)` to $`L^{\infty}` of the frontier sending every function continuous up
+to the boundary to its restriction to the frontier is the trace operator. -/
 theorem W1p.eq_frontierTraceTopOfIsLipschitzDomain (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F))
     (T : W1p mu Ω ∞ →L[ℝ]
@@ -540,8 +561,9 @@ theorem W1p.eq_frontierTraceTopOfIsLipschitzDomain (hΩ : (Ω : Set F).IsLipschi
     fun _ _ hf hu ↦ W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn hΩ hb hf hu
 
 open scoped ContDiff Gradient in
-/-- **The trace commutes with smooth bounded multiplication.** The trace of `ψ u` is `ψ` times the
-trace of `u`, for every smooth `ψ` bounded together with its gradient on `Ω`. -/
+/-- *The trace commutes with smooth bounded multiplication.* The trace of $`\psi u` is {lean}`ψ`
+times the trace of {lean}`u`, for every smooth {lean}`ψ` bounded together with its gradient on
+{lean}`Ω`. -/
 theorem W1p.frontierTraceTopOfIsLipschitzDomain_contDiffSMul_ae
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {ψ : F → ℝ} {M : ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hM : 0 ≤ M) (hψM : ∀ x ∈ Ω, |ψ x| ≤ M)
@@ -563,7 +585,7 @@ theorem W1p.norm_frontierTraceTopOfIsLipschitzDomain_le (hΩ : (Ω : Set F).IsLi
     ((ae_restrict_mem isClosed_frontier.measurableSet).mono fun _ hx ↦ frontier_subset_closure hx)
     (fun _ _ hf hu ↦ W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn hΩ hb hf hu) u
 
-/-- The `L∞` trace has operator norm at most one in the Sobolev norm. -/
+/-- The $`L^\infty` trace has operator norm at most one in the Sobolev norm. -/
 theorem W1p.opNorm_frontierTraceTopOfIsLipschitzDomain_le (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) :
     ‖(W1p.frontierTraceTopOfIsLipschitzDomain hΩ hb : W1p mu Ω ∞ →L[ℝ] _)‖ ≤ 1 :=
@@ -571,10 +593,10 @@ theorem W1p.opNorm_frontierTraceTopOfIsLipschitzDomain_le (hΩ : (Ω : Set F).Is
     simpa only [one_mul] using
       (W1p.norm_frontierTraceTopOfIsLipschitzDomain_le hΩ hb u).trans (W1p.norm_value_le u)
 
-/-- **Agreement with the traces at finite exponents.** On a bounded Lipschitz domain of a
-nontrivial finite-dimensional real inner product space, if `v ∈ W^{1,p}_μ(Ω)`, `p < ∞`, and
-`u ∈ W^{1,∞}_μ(Ω)` have the same value almost everywhere on `Ω`, then the `W^{1,p}` trace of `v`
-is the `W^{1,∞}` trace of `u`. -/
+/-- *Agreement with the traces at finite exponents.* On a bounded Lipschitz domain of a nontrivial
+finite-dimensional real inner product space, if $`v \in W^{1,p}_{\mu}(\Omega)`, $`p < \infty`, and
+$`u \in W^{1,\infty}_{\mu}(\Omega)` have the same value almost everywhere on {lean}`Ω`, then the
+$`W^{1,p}` trace of {lean}`v` is the $`W^{1,\infty}` trace of {lean}`u`. -/
 theorem W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTraceTopOfIsLipschitzDomain
     [Nontrivial F] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (hΩ : (Ω : Set F).IsLipschitzDomain E)
     (hb : IsBounded (Ω : Set F)) {u : W1p mu Ω ∞} {v : W1p mu Ω p}
@@ -588,8 +610,9 @@ theorem W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTraceTopOfIsLipschitz
       (W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn hΩ hb
         hf.continuous.continuousOn hu).symm
 
-/-- The `W^{1,p}` trace of `u ∈ W^{1,∞}_μ(Ω)`, viewed in `W^{1,p}_μ(Ω)` for `p < ∞` through the
-inclusion `TauCeti.W1p.ofExponentLE`, is its `W^{1,∞}` trace. -/
+/-- The $`W^{1,p}` trace of $`u \in W^{1,\infty}_{\mu}(\Omega)`, viewed in $`W^{1,p}_{\mu}(\Omega)`
+for $`p < \infty` through the inclusion {name}`TauCeti.W1p.ofExponentLE`, is its $`W^{1,\infty}`
+trace. -/
 theorem W1p.frontierTraceOfIsLipschitzDomain_ofExponentLE_ae_eq_frontierTraceTopOfIsLipschitzDomain
     [Nontrivial F] {p : ℝ≥0∞} [Fact (1 ≤ p)] [IsFiniteMeasure (mu.restrict (Ω : Set F))]
     (hp : p ≠ ∞) (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
@@ -600,9 +623,10 @@ theorem W1p.frontierTraceOfIsLipschitzDomain_ofExponentLE_ae_eq_frontierTraceTop
   W1p.frontierTraceOfIsLipschitzDomain_ae_eq_frontierTraceTopOfIsLipschitzDomain hp hΩ hb
     (W1p.coeFn_value_ofExponentLE le_top u).eventuallyEq
 
-/-- **A function continuous up to the boundary and vanishing on it has zero trace.** If
-`u ∈ W^{1,∞}_μ(Ω)` agrees almost everywhere on `Ω` with a function `f` continuous on `closure Ω`
-that vanishes on `frontier Ω`, then the trace of `u` is zero. -/
+/-- *A function continuous up to the boundary and vanishing on it has zero trace.* If
+$`u \in W^{1,\infty}_{\mu}(\Omega)` agrees almost everywhere on {lean}`Ω` with a function {lean}`f`
+continuous on $`\operatorname{closure}(\Omega)` that vanishes on $`\operatorname{frontier}(\Omega)`,
+then the trace of {lean}`u` is zero. -/
 theorem W1p.frontierTraceTopOfIsLipschitzDomain_eq_zero_of_continuousOn
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) {u : W1p mu Ω ∞}
     {f : F → ℝ} (hf : ContinuousOn f (closure (Ω : Set F)))
@@ -613,7 +637,7 @@ theorem W1p.frontierTraceTopOfIsLipschitzDomain_eq_zero_of_continuousOn
     (fun _ _ hf hu ↦ W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn hΩ hb hf hu)
     hf hu hf0
 
-/-- **Functions in `W^{1,∞}_0(Ω)` have zero trace.** -/
+/-- *Functions in $`W^{1,\infty}_0(\Omega)` have zero trace.* -/
 theorem W1p.w1p0Submodule_le_ker_frontierTraceTopOfIsLipschitzDomain
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F)) :
     (w1p0Submodule mu Ω ∞ : Submodule ℝ (W1p mu Ω ∞)) ≤
@@ -621,10 +645,11 @@ theorem W1p.w1p0Submodule_le_ker_frontierTraceTopOfIsLipschitzDomain
   W1p.w1p0Submodule_le_ker_of_ae_mem_frontier (ae_restrict_mem isClosed_frontier.measurableSet)
     fun _ _ hf hu ↦ W1p.frontierTraceTopOfIsLipschitzDomain_ae_eq_of_continuousOn hΩ hb hf hu
 
-/-- **The kernel of the trace is larger than `W^{1,∞}_0(Ω)`.** On a nonempty bounded Lipschitz
-domain of a nontrivial finite-dimensional real inner product space, the closure `W^{1,∞}_0(Ω)` of
-the test functions is a proper subspace of the kernel of the trace at the infinite exponent: the
-distance to the complement of `Ω` has zero trace but does not lie in `W^{1,∞}_0(Ω)`. -/
+/-- *The kernel of the trace is larger than $`W^{1,\infty}_0(\Omega)`.* On a nonempty bounded
+Lipschitz domain of a nontrivial finite-dimensional real inner product space, the closure
+$`W^{1,\infty}_0(\Omega)` of the test functions is a proper subspace of the kernel of the trace at
+the infinite exponent: the distance to the complement of {lean}`Ω` has zero trace but does not lie
+in $`W^{1,\infty}_0(\Omega)`. -/
 theorem W1p.w1p0Submodule_lt_ker_frontierTraceTopOfIsLipschitzDomain [Nontrivial F]
     (hΩ : (Ω : Set F).IsLipschitzDomain E) (hb : IsBounded (Ω : Set F))
     (hne : (Ω : Set F).Nonempty) :

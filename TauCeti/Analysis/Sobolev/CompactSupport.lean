@@ -8,38 +8,47 @@ module
 public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 public import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension by zero of weak derivatives
 
-Extending a weakly differentiable function by zero across `∂Ω` destroys weak differentiability in
-general: the jump along the boundary contributes a singular term that no locally integrable
-function represents. If the value and derivative vanish almost everywhere off a closed set `K`
-with `V ∩ K ⊆ Ω`, they extend by zero from `Ω` to `V`. This permits the support to meet the
-boundary of `V`, avoiding only the artificial boundary introduced by localization.
+Extending a weakly differentiable function by zero across $`\partial\Omega` destroys weak
+differentiability in general: the jump along the boundary contributes a singular term that no
+locally integrable function represents. If the value and derivative vanish almost everywhere off a
+closed set $`K` with $`V \cap K \subseteq \Omega`, they extend by zero from $`\Omega` to $`V`. This
+permits the support to meet the boundary of $`V`, avoiding only the artificial boundary introduced
+by localization.
 
-The compact-support case follows by taking `V = ⊤`: when `K` is compact and contained in `Ω`,
-the extension is weakly differentiable on the whole space. No regularity of `∂Ω` is assumed.
+The compact-support case follows by taking $`V = \top`: when $`K` is compact and contained in
+$`\Omega`, the extension is weakly differentiable on the whole space. No regularity of
+$`\partial\Omega` is assumed.
 
 ## The argument
 
-Each test function `φ` on `V` is localized near its compact support intersected with `K`.
-A smooth cutoff `χ` equal to `1` on a neighbourhood of this intersection and compactly supported
-inside `Ω` (`IsCompact.exists_contDiff_cutoff`) turns `χ φ` into a test function on `Ω`.
-The cutoff leaves both test pairings unchanged where the value and derivative can be nonzero.
-The compact-support statements `indicator_of_isCompact` are corollaries of
-`indicator_of_isClosed`.
+Each test function $`\varphi` on $`V` is localized near its compact support intersected with $`K`. A
+smooth cutoff $`\chi` equal to $`1` on a neighbourhood of this intersection and compactly supported
+inside $`\Omega` ({name}`IsCompact.exists_contDiff_cutoff`) turns $`\chi \varphi` into a test
+function on $`\Omega`. The cutoff leaves both test pairings unchanged where the value and derivative
+can be nonzero. The compact-support statements
+{forward}`TauCeti.HasWeakLineDerivOn.indicator_of_isCompact` and
+{forward}`TauCeti.HasWeakFDerivOn.indicator_of_isCompact` are corollaries of
+{forward}`TauCeti.HasWeakLineDerivOn.indicator_of_isClosed` and
+{forward}`TauCeti.HasWeakFDerivOn.indicator_of_isClosed`.
 
 ## Main declarations
 
-* `TauCeti.HasWeakLineDerivOn.indicator_of_isClosed`: relative directional zero extension.
-* `TauCeti.HasWeakFDerivOn.indicator_of_isClosed`: its Fréchet form.
-* `TauCeti.HasWeakLineDerivOn.indicator_of_isCompact`: whole-space compact-support extension.
-* `TauCeti.HasWeakFDerivOn.indicator_of_isCompact`: its Fréchet form.
+* {forward}`TauCeti.HasWeakLineDerivOn.indicator_of_isClosed`: relative directional zero extension.
+* {forward}`TauCeti.HasWeakFDerivOn.indicator_of_isClosed`: its Fréchet form.
+* {forward}`TauCeti.HasWeakLineDerivOn.indicator_of_isCompact`: whole-space compact-support
+  extension.
+* {forward}`TauCeti.HasWeakFDerivOn.indicator_of_isCompact`: its Fréchet form.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, §5.3.3, and H. Brezis, *Functional Analysis,
+L. C. Evans, _Partial Differential Equations_, §5.3.3, and H. Brezis, *Functional Analysis,
 Sobolev Spaces and Partial Differential Equations*, Lemma 9.5. The relative argument imposes
 the support condition only inside the target domain.
 -/
@@ -57,9 +66,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {μ : Measure E} {Ω V : Opens E} {u u' : E → F} {v : E} {K : Set E}
 
 omit [FiniteDimensional ℝ E] in
-/-- Replacing a test function `φ` on `V` by its localization `ψ = χ φ` leaves the pairing of
-`φ`'s directional derivative with the extension by zero unchanged, where `χ` is `1` near
-`tsupport φ ∩ K` and `ψ` is a test function on `Ω`. -/
+/-- Replacing a test function {lean}`φ` on {lean}`V` by its localization $`\psi = \chi \varphi`
+leaves the pairing of {lean}`φ`'s directional derivative with the extension by zero unchanged, where
+{lean}`χ` is $`1` near {lean}`tsupport φ ∩ K` and {lean}`ψ` is a test function on {lean}`Ω`. -/
 private theorem indicator_lineDeriv_smul_ae_eq (hKV : (V : Set E) ∩ K ⊆ Ω)
     (hu : ∀ᵐ x ∂μ.restrict Ω, x ∉ K → u x = 0) {φ : 𝓓(V, ℝ)} {ψ : 𝓓(Ω, ℝ)} {χ : E → ℝ}
     (hψ : (ψ : E → ℝ) = χ * (φ : E → ℝ))
@@ -86,9 +95,9 @@ private theorem indicator_lineDeriv_smul_ae_eq (hKV : (V : Set E) ∩ K ⊆ Ω)
       lineDeriv_of_notMem_tsupport hxψ v]
 
 omit [FiniteDimensional ℝ E] in
-/-- Replacing a test function `φ` on `V` by its localization `ψ = χ φ` leaves the pairing of
-`φ` with the extension by zero unchanged, where `χ` is `1` near `tsupport φ ∩ K` and supported
-in `Ω`, and `ψ` is a test function on `Ω`. -/
+/-- Replacing a test function {lean}`φ` on {lean}`V` by its localization $`\psi = \chi \varphi`
+leaves the pairing of {lean}`φ` with the extension by zero unchanged, where {lean}`χ` is $`1` near
+{lean}`tsupport φ ∩ K` and supported in {lean}`Ω`, and {lean}`ψ` is a test function on {lean}`Ω`. -/
 private theorem indicator_smul_ae_eq (hKV : (V : Set E) ∩ K ⊆ Ω)
     (hu' : ∀ᵐ x ∂μ.restrict Ω, x ∉ K → u' x = 0) {φ : 𝓓(V, ℝ)} {ψ : 𝓓(Ω, ℝ)} {χ : E → ℝ}
     (hψ : (ψ : E → ℝ) = χ * (φ : E → ℝ))
@@ -108,9 +117,9 @@ private theorem indicator_smul_ae_eq (hKV : (V : Set E) ∩ K ⊆ Ω)
         simp [hψ, indicator_of_notMem hxΩ, hχzero]
   · simp [hψ, image_eq_zero_of_notMem_tsupport hxφ]
 
-/-- Weak directional derivatives extend by zero to `V` if the value and derivative vanish
-almost everywhere off a closed `K` whose intersection with `V` lies in `Ω`. No boundary
-condition on the part of `∂Ω` outside `V` is required. -/
+/-- Weak directional derivatives extend by zero to {lean}`V` if the value and derivative vanish
+almost everywhere off a closed {lean}`K` whose intersection with {lean}`V` lies in {lean}`Ω`. No
+boundary condition on the part of $`\partial\Omega` outside {lean}`V` is required. -/
 theorem HasWeakLineDerivOn.indicator_of_isClosed (h : HasWeakLineDerivOn μ Ω u u' v)
     (hK : IsClosed K) (hKV : (V : Set E) ∩ K ⊆ Ω)
     (hu : ∀ᵐ x ∂μ.restrict Ω, x ∉ K → u x = 0)
@@ -138,8 +147,8 @@ theorem HasWeakLineDerivOn.indicator_of_isClosed (h : HasWeakLineDerivOn μ Ω u
   rw [integral_congr_ae hleft, integral_congr_ae hright]
   exact h.integral_lineDeriv_smul_eq_neg_integral_smul ψ
 
-/-- Weak Fréchet derivatives extend by zero from `Ω` to `V` when the value and derivative
-vanish almost everywhere off a closed `K` with `V ∩ K ⊆ Ω`. -/
+/-- Weak Fréchet derivatives extend by zero from {lean}`Ω` to {lean}`V` when the value and
+derivative vanish almost everywhere off a closed {lean}`K` with $`V \cap K \subseteq \Omega`. -/
 theorem HasWeakFDerivOn.indicator_of_isClosed {U : E → E →L[ℝ] F}
     (h : HasWeakFDerivOn μ Ω u U) (hK : IsClosed K) (hKV : (V : Set E) ∩ K ⊆ Ω)
     (hu : ∀ᵐ x ∂μ.restrict Ω, x ∉ K → u x = 0)
@@ -155,13 +164,13 @@ theorem HasWeakFDerivOn.indicator_of_isClosed {U : E → E →L[ℝ] F}
 
 variable {mu : Measure E} {Omega : Opens E}
 
-/-- **Extension by zero of a compactly supported weak directional derivative.**  If `u'` is a
-weak derivative of `u` in the direction `v` on `Ω`, and both vanish almost everywhere on `Ω`
-outside a compact `K ⊆ Ω`, then the zero-extension of `u'` is a weak derivative of the
-zero-extension of `u` on the whole space.
+/-- *Extension by zero of a compactly supported weak directional derivative.* If {lean}`u'` is a
+weak derivative of {lean}`u` in the direction {lean}`v` on $`\Omega`, and both vanish almost
+everywhere on $`\Omega` outside a compact $`K \subseteq \Omega`, then the zero-extension of
+{lean}`u'` is a weak derivative of the zero-extension of {lean}`u` on the whole space.
 
-No regularity of `∂Ω` is used: the cutoff isolating `K` from `∂Ω` is what makes the extension
-weakly differentiable, and it exists for every open `Ω`. -/
+No regularity of $`\partial\Omega` is used: the cutoff isolating {lean}`K` from $`\partial\Omega` is
+what makes the extension weakly differentiable, and it exists for every open $`\Omega`. -/
 theorem HasWeakLineDerivOn.indicator_of_isCompact (h : HasWeakLineDerivOn mu Omega u u' v)
     (hK : IsCompact K) (hKO : K ⊆ Omega)
     (hu : ∀ᵐ x ∂mu.restrict Omega, x ∉ K → u x = 0)
@@ -169,9 +178,9 @@ theorem HasWeakLineDerivOn.indicator_of_isCompact (h : HasWeakLineDerivOn mu Ome
     HasWeakLineDerivOn mu ⊤ ((Omega : Set E).indicator u) ((Omega : Set E).indicator u') v := by
   exact h.indicator_of_isClosed hK.isClosed (fun _ hx => hKO hx.2) hu hu'
 
-/-- **Extension by zero of a compactly supported weak Fréchet derivative.**  The Fréchet form of
-`TauCeti.HasWeakLineDerivOn.indicator_of_isCompact`: a weakly differentiable function whose jet
-vanishes almost everywhere outside a compact subset of `Ω` extends by zero to a weakly
+/-- *Extension by zero of a compactly supported weak Fréchet derivative.* The Fréchet form of
+{name}`TauCeti.HasWeakLineDerivOn.indicator_of_isCompact`: a weakly differentiable function whose
+jet vanishes almost everywhere outside a compact subset of $`\Omega` extends by zero to a weakly
 differentiable function on the whole space. -/
 theorem HasWeakFDerivOn.indicator_of_isCompact {U : E → E →L[ℝ] F}
     (h : HasWeakFDerivOn mu Omega u U) (hK : IsCompact K) (hKO : K ⊆ Omega)

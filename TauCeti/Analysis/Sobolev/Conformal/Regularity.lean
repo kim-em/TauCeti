@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Analysis.Sobolev.Conformal
 import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Annihilator.RealCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regularity of weak solutions of Cauchy–Riemann equations in `W^{1,2}`
+# Regularity of weak solutions of Cauchy–Riemann equations in $`W^{1,2}`
 
-Let `ρ` be a conformal weight on an open set `U ⊆ ℝ²` and `x = (√ρ ξ, ξ_s, ξ_t)` an element of the
-Sobolev space `W^{1,2}_0(U, V)` of `TauCeti.ConformalSobolev.H1`. Its derivative components are the
-weak derivatives of `ξ` on `U` (`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_H1`). This file
-shows that if `x` solves a real Cauchy–Riemann equation `ξ_s + J ξ_t + S ξ = 0` almost everywhere
-on `U`, for a `C^(ℓ+1)` field of complex structures `J` and a `C^ℓ` field of endomorphisms `S` on
-`U` with `ℓ ≥ 1`, then `ξ` has a representative that is `C^ℓ` on `U` and solves the equation
-classically at every point of `U`
-(`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`). This is the regularity
-of the elements of the kernel of the realization on `W^{1,2}` of a linearized Floer operator, which
-lets the kernel be computed from classical solutions.
+Let $`\rho` be a conformal weight on an open set $`U \subseteq \mathbb{R}^2` and
+$`x = (\sqrt{\rho} \xi, \xi_s, \xi_t)` an element of the Sobolev space $`W^{1,2}_0(U, V)` of
+{name}`TauCeti.ConformalSobolev.H1`. Its derivative components are the weak derivatives of $`\xi` on
+$`U` ({name}`TauCeti.ConformalSobolev.hasWeakFDerivOn_of_mem_H1`). This file shows that if $`x`
+solves a real Cauchy–Riemann equation $`\xi_s + J \xi_t + S \xi = 0` almost everywhere on $`U`, for
+a $`C^{\mathcal{l}+1}` field of complex structures $`J` and a $`C^{\mathcal{l}}` field of
+endomorphisms $`S` on $`U` with $`\mathcal{l} \ge 1`, then $`\xi` has a representative that is
+$`C^{\mathcal{l}}` on $`U` and solves the equation classically at every point of $`U`
+({forward}`TauCeti.ConformalSobolev.exists_contDiffOn_ae_eq_of_ae_cauchyRiemann`). This is the
+regularity of the elements of the kernel of the realization on $`W^{1,2}` of a linearized Floer
+operator, which lets the kernel be computed from classical solutions.
 
-The proof applies the regularity theorem for weak solutions of real Cauchy–Riemann equations in
-the real coordinates of the plane,
-`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_of_ae_add_eq_zero`. The classical derivative
-of the regular representative is then its weak derivative, which is unique almost everywhere
-(`TauCeti.HasWeakFDerivOn.ae_eq`), so the equation holds almost everywhere on `U`, hence
-everywhere on `U` by continuity.
+The proof applies the regularity theorem for weak solutions of real Cauchy–Riemann equations in the
+real coordinates of the plane,
+{name}`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_of_ae_add_eq_zero`. The classical
+derivative of the regular representative is then its weak derivative, which is unique almost
+everywhere ({name}`TauCeti.HasWeakFDerivOn.ae_eq`), so the equation holds almost everywhere on $`U`,
+hence everywhere on $`U` by continuity.
 -/
 
 public section
@@ -39,11 +43,13 @@ namespace TauCeti.ConformalSobolev
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {U : Set (ℝ × ℝ)} {ρ : ℝ × ℝ → ℝ}
 
-/-- **Weak solutions in `W^{1,2}` of a Cauchy–Riemann equation are classical.** Let
-`x = (√ρ ξ, ξ_s, ξ_t) ∈ W^{1,2}_0(U, V)` solve `ξ_s + J ξ_t + S ξ = 0` almost everywhere on `U`,
-for a field `J` of complex structures that is `C^(ℓ+1)` on `U` and a field `S` of endomorphisms
-that is `C^ℓ` on `U`, `ℓ ≥ 1`. Then `ξ = x₁ / √ρ` agrees almost everywhere on `U` with a map that
-is `C^ℓ` on `U` and solves the equation at every point of `U`. -/
+/-- *Weak solutions in $`W^{1,2}` of a Cauchy–Riemann equation are classical.* Let
+$`x = (\sqrt{\rho} \xi, \xi_s, \xi_t) \in W^{1,2}_0(U, V)` solve $`\xi_s + J \xi_t + S \xi = 0`
+almost everywhere on {lean}`U`, for a field {lean}`J` of complex structures that is
+$`C^{\mathcal{l}+1}` on {lean}`U` and a field {lean}`S` of endomorphisms that is $`C^{\mathcal{l}}`
+on {lean}`U`, $`\mathcal{l} \ge 1`. Then $`\xi = x_1 / \sqrt{\rho}` agrees almost everywhere on
+{lean}`U` with a map that is $`C^{\mathcal{l}}` on {lean}`U` and solves the equation at every point
+of {lean}`U`. -/
 theorem exists_contDiffOn_ae_eq_of_ae_cauchyRiemann (hρ : IsWeight U ρ)
     {x : Lp (V × V × V) 2 (volume.restrict U)} (hx : x ∈ H1 V U ρ) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ)
     {J S : ℝ × ℝ → V →L[ℝ] V} (hJ : ContDiffOn ℝ ((ℓ + 1 : ℕ∞) : WithTop ℕ∞) J U)

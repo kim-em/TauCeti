@@ -10,64 +10,77 @@ public import TauCeti.Analysis.Sobolev.D1p0.Range
 public import TauCeti.MeasureTheory.Function.Lp.Complexification
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complex homogeneous Sobolev space `\dot H^1(E)`
+# The complex homogeneous Sobolev space $`\dot H^1(E)`
 
-For a Euclidean space `E` of dimension `d ≥ 3` with Lebesgue measure, the homogeneous space
-`\dot H^1(E)` consists of the complex functions `f = u + i v` in `L^{2*}(E; ℂ)`, `2* = 2d/(d - 2)`,
-whose real and imaginary parts `u` and `v` lie in the real space `D^{1,2}_0(E)` of
-`TauCeti.Analysis.Sobolev.D1p0.Basic`, normed by `‖∇f‖₂ = (‖∇u‖₂² + ‖∇v‖₂²)^{1/2}`. It is the
-natural space of finite kinetic energy for complex waves on `E`: the energy-critical Schrödinger
-and wave equations are invariant under its symmetries, and in dimensions `3` and `4` their ground
-state `W(x) = (1 + |x|²/(d(d - 2)))^{-(d - 2)/2}` lies in `\dot H^1(E)` but not in `L²(E)`.
+For a Euclidean space $`E` of dimension $`d \ge 3` with Lebesgue measure, the homogeneous space
+$`\dot H^1(E)` consists of the complex functions $`f = u + i v` in $`L^{2^*}(E; \mathbb{C})`,
+$`2^* = 2d/(d - 2)`, whose real and imaginary parts $`u` and $`v` lie in the real space
+$`D^{1,2}_0(E)` of {module}`TauCeti.Analysis.Sobolev.D1p0.Basic`, normed by
+$`\|\nabla f\|_2 = (\|\nabla u\|_2^2 + \|\nabla v\|_2^2)^{1/2}`. It is the natural space of finite
+kinetic energy for complex waves on $`E`: the energy-critical Schrödinger and wave equations are
+invariant under its symmetries, and in dimensions $`3` and $`4` their ground state
+$`W(x) = (1 + |x|^2/(d(d - 2)))^{-(d - 2)/2}` lies in $`\dot H^1(E)` but not in $`L^2(E)`.
 
-The space is built as the `L²` complexification of the real Hilbert space `D^{1,2}_0(E)`,
-`TauCeti.HomogeneousH1 E = WithLp 2 (Complexification (D1p0 volume ⊤ 2))`: an element is a pair
-of real elements, its real and imaginary parts. This makes `\dot H^1(E)` a complex Hilbert space
-outright, with the complex inner product `⟪f, g⟫ = ∫ ⟪∇f, ∇g⟫` of the complex gradients
-(`TauCeti.HomogeneousH1.inner_eq_integral`). The real Sobolev embedding
-`TauCeti.D1p0.sobolevEmbeddingTopL` of each part, read through
-`L^{2*}(E; ℂ) ≅ L^{2*}(E; ℝ) ⊕ i L^{2*}(E; ℝ)` (`MeasureTheory.Lp.complexificationEquiv`), gives
-the complex Sobolev embedding
-`TauCeti.HomogeneousH1.sobolevEmbeddingL : \dot H^1(E) →L[ℂ] L^{2*}(E; ℂ)`, `u + i v ↦ u + i v`.
-It is injective, so `\dot H^1(E)` is a space of functions, and its range is the set of
-`f ∈ L^{2*}(E; ℂ)` whose real and imaginary parts lie in the range of the real embedding, that
-is, have weak gradients in `L²` (`TauCeti.HomogeneousH1.mem_range_sobolevEmbeddingL_iff` and
-`TauCeti.HomogeneousH1.mem_range_sobolevEmbeddingL_iff_hasWeakFDerivOn`).
+The space is built as the $`L^2` complexification of the real Hilbert space $`D^{1,2}_0(E)`:
+{forward}`TauCeti.HomogeneousH1` $`E` is {name}`WithLp` $`2` of the
+{name}`TauCeti.Complexification` of {name}`TauCeti.D1p0` $`(\mathrm{volume}, \top, 2)`. An element
+is a pair of real elements, its real and imaginary parts. This makes $`\dot H^1(E)` a complex
+Hilbert space outright, with the complex inner product
+$`\langle f, g \rangle = \int \langle \nabla f, \nabla g \rangle` of the complex gradients
+({forward}`TauCeti.HomogeneousH1.inner_eq_integral`). The real Sobolev embedding
+{name}`TauCeti.D1p0.sobolevEmbeddingTopL` of each part, read through
+$`L^{2^*}(E; \mathbb{C}) \cong L^{2^*}(E; \mathbb{R}) \oplus i L^{2^*}(E; \mathbb{R})`
+({name}`MeasureTheory.Lp.complexificationEquiv`), gives the complex Sobolev embedding
+{forward}`TauCeti.HomogeneousH1.sobolevEmbeddingL`, a continuous complex-linear map
+$`\dot H^1(E) \to L^{2^*}(E; \mathbb{C})`,
+$`u + i v \mapsto u + i v`. It is injective, so $`\dot H^1(E)` is a space of functions, and its
+range is the set of $`f \in L^{2^*}(E; \mathbb{C})` whose real and imaginary parts lie in the range
+of the real embedding, that is, have weak gradients in $`L^2`
+({forward}`TauCeti.HomogeneousH1.mem_range_sobolevEmbeddingL_iff` and
+{forward}`TauCeti.HomogeneousH1.mem_range_sobolevEmbeddingL_iff_hasWeakFDerivOn`).
 
-The statements are for any Sobolev exponent pair `1/q + 1/d = 1/2` with `q ≠ ∞`, the hypotheses of
-the real embedding; on a Euclidean space they force `d ≥ 3` and `q = 2*`.
+The statements are for any Sobolev exponent pair $`1/q + 1/d = 1/2` with $`q \ne \infty`, the
+hypotheses of the real embedding; on a Euclidean space they force $`d \ge 3` and $`q = 2^*`.
 
 ## Main declarations
 
-* `TauCeti.HomogeneousH1`: the complex Hilbert space `\dot H^1(E)`.
-* `TauCeti.HomogeneousH1.gradient`: the complex gradient `∇f = ∇u + i ∇v` of `f = u + i v`, with
-  `TauCeti.HomogeneousH1.inner_eq_integral` and `TauCeti.HomogeneousH1.norm_sq_eq_integral`. Its
-  real and imaginary parts are the weak gradients of the real and imaginary parts of the function
-  `f` represents (`TauCeti.HomogeneousH1.hasWeakFDerivOn_reCLM_compLp_sobolevEmbeddingL`,
-  `TauCeti.HomogeneousH1.hasWeakFDerivOn_imCLM_compLp_sobolevEmbeddingL`), and on test functions it
-  is the pointwise gradient (`TauCeti.HomogeneousH1.gradient_ofTestFunctionₗ_ae`).
-* `TauCeti.HomogeneousH1.ofTestFunctionₗ`: the complex test functions inside `\dot H^1(E)`, a dense
-  subspace (`TauCeti.HomogeneousH1.denseRange_ofTestFunctionₗ`).
-* `TauCeti.HomogeneousH1.sobolevEmbeddingL`: the Sobolev embedding `\dot H^1(E) → L^{2*}(E; ℂ)`,
-  with
-  `TauCeti.HomogeneousH1.norm_sobolevEmbeddingL_le` (`‖f‖_{2*} ≤ √2 C ‖∇f‖₂` with the constant `C`
-  of the real embedding), `TauCeti.HomogeneousH1.sobolevEmbeddingL_injective` and
-  `TauCeti.HomogeneousH1.sobolevEmbeddingL_ofTestFunctionₗ` (it is the identity on test
+* {forward}`TauCeti.HomogeneousH1`: the complex Hilbert space $`\dot H^1(E)`.
+* {forward}`TauCeti.HomogeneousH1.gradient`: the complex gradient
+  $`\nabla f = \nabla u + i \nabla v` of $`f = u + i v`, with
+  {forward}`TauCeti.HomogeneousH1.inner_eq_integral` and
+  {forward}`TauCeti.HomogeneousH1.norm_sq_eq_integral`. Its real and imaginary parts are the weak
+  gradients of the real and imaginary parts of the function $`f` represents
+  ({forward}`TauCeti.HomogeneousH1.hasWeakFDerivOn_reCLM_compLp_sobolevEmbeddingL`,
+  {forward}`TauCeti.HomogeneousH1.hasWeakFDerivOn_imCLM_compLp_sobolevEmbeddingL`), and on test
+  functions it is the pointwise gradient
+  ({forward}`TauCeti.HomogeneousH1.gradient_ofTestFunctionₗ_ae`).
+* {forward}`TauCeti.HomogeneousH1.ofTestFunctionₗ`: the complex test functions inside
+  $`\dot H^1(E)`, a dense subspace ({forward}`TauCeti.HomogeneousH1.denseRange_ofTestFunctionₗ`).
+* {forward}`TauCeti.HomogeneousH1.sobolevEmbeddingL`: the Sobolev embedding
+  $`\dot H^1(E) \to L^{2^*}(E; \mathbb{C})`, with
+  {forward}`TauCeti.HomogeneousH1.norm_sobolevEmbeddingL_le`
+  ($`\|f\|_{2^*} \le \sqrt{2} C \|\nabla f\|_2` with the constant $`C` of the real embedding),
+  {forward}`TauCeti.HomogeneousH1.sobolevEmbeddingL_injective` and
+  {forward}`TauCeti.HomogeneousH1.sobolevEmbeddingL_ofTestFunctionₗ` (it is the identity on test
   functions). Its real and imaginary parts are the real embedding
-  `TauCeti.D1p0.sobolevEmbeddingTopL` of the two parts
-  (`TauCeti.HomogeneousH1.reCLM_compLp_sobolevEmbeddingL`,
-  `TauCeti.HomogeneousH1.imCLM_compLp_sobolevEmbeddingL`).
+  {name}`TauCeti.D1p0.sobolevEmbeddingTopL` of the two parts
+  ({forward}`TauCeti.HomogeneousH1.reCLM_compLp_sobolevEmbeddingL`,
+  {forward}`TauCeti.HomogeneousH1.imCLM_compLp_sobolevEmbeddingL`).
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
-  Sections 7.1, 8.2 and 8.3, for the space `D¹(ℝⁿ)` of complex functions vanishing at infinity with
-  square-integrable gradient, its Hilbert space structure, and Sobolev's inequality on it.
-* C. E. Kenig and F. Merle, *Global well-posedness, scattering and blow-up for the
-  energy-critical, focusing, non-linear Schrödinger equation in the radial case*, Invent. Math.
-  166 (2006), 645–675, for `\dot H^1(ℝ^d)` as the energy space of the energy-critical equation.
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., Graduate Studies in Mathematics 14, AMS (2001),
+  Sections 7.1, 8.2 and 8.3, for the space $`D^1(\mathbb{R}^n)` of complex functions vanishing at
+  infinity with square-integrable gradient, its Hilbert space structure, and Sobolev's inequality on
+  it.
+* C. E. Kenig and F. Merle, *Global well-posedness, scattering and blow-up for the energy-critical,
+  focusing, non-linear Schrödinger equation in the radial case*, Invent. Math. 166 (2006), 645–675,
+  for $`\dot H^1(\mathbb{R}^d)` as the energy space of the energy-critical equation.
 -/
 
 public section
@@ -83,11 +96,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 variable (E) in
-/-- **The complex homogeneous Sobolev space `\dot H^1(E)`**: the complex functions `u + i v` whose
-real and imaginary parts `u` and `v` lie in the real homogeneous space `D^{1,2}_0(E)`, normed by
-`‖∇f‖₂ = (‖∇u‖₂² + ‖∇v‖₂²)^{1/2}`. It is the `L²` complexification of `D^{1,2}_0(E)`, a complex
-Hilbert space for `⟪f, g⟫ = ∫ ⟪∇f, ∇g⟫`; for `dim E ≥ 3` the function an element represents is its
-image under `TauCeti.HomogeneousH1.sobolevEmbeddingL`. -/
+/-- *The complex homogeneous Sobolev space $`\dot H^1(E)`*: the complex functions $`u + i v` whose
+real and imaginary parts $`u` and $`v` lie in the real homogeneous space $`D^{1,2}_0(E)`, normed by
+$`\|\nabla f\|_2 = (\|\nabla u\|_2^2 + \|\nabla v\|_2^2)^{1/2}`. It is the $`L^2` complexification
+of $`D^{1,2}_0(E)`, a complex Hilbert space for
+$`\langle f, g \rangle = \int \langle \nabla f, \nabla g \rangle`; for $`\dim E \ge 3` the function
+an element represents is its image under {forward}`TauCeti.HomogeneousH1.sobolevEmbeddingL`. -/
 abbrev HomogeneousH1 : Type _ :=
   WithLp 2 (Complexification (D1p0 (volume : Measure E) (⊤ : Opens E) 2))
 
@@ -95,10 +109,10 @@ namespace HomogeneousH1
 
 /-! ### The gradient and the inner product -/
 
-/-- The **complex gradient** `∇f = ∇u + i ∇v` of `f = u + i v ∈ \dot H^1(E)`, with values in the
-complexification of `E`; it is defined almost everywhere. Its real and imaginary parts are the
-weak gradients of the real and imaginary parts of the function `f` represents
-(`TauCeti.HomogeneousH1.hasWeakFDerivOn_reCLM_compLp_sobolevEmbeddingL`). -/
+/-- The *complex gradient* $`\nabla f = \nabla u + i \nabla v` of $`f = u + i v \in \dot H^1(E)`,
+with values in the complexification of {lean}`E`; it is defined almost everywhere. Its real and
+imaginary parts are the weak gradients of the real and imaginary parts of the function {lean}`f`
+represents ({forward}`TauCeti.HomogeneousH1.hasWeakFDerivOn_reCLM_compLp_sobolevEmbeddingL`). -/
 def gradient (f : HomogeneousH1 E) (x : E) : WithLp 2 (Complexification E) :=
   toLp 2 ⟨(f.ofLp.re : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x,
     (f.ofLp.im : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x⟩
@@ -115,20 +129,21 @@ theorem ofLp_gradient_im (f : HomogeneousH1 E) (x : E) :
     (gradient f x).ofLp.im = (f.ofLp.im : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x :=
   (rfl)
 
-/-- The pointwise inner product of two `L²` gradient fields is integrable. -/
+/-- The pointwise inner product of two $`L^2` gradient fields is integrable. -/
 private theorem integrable_inner_coe (u v : D1p0 (volume : Measure E) (⊤ : Opens E) 2) :
     Integrable (fun x ↦ ⟪(u : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x,
       (v : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x⟫_ℝ) volume :=
   (L2.integrable_inner (𝕜 := ℝ) _ _).mono_measure (Measure.restrict_coe_opens_top _).ge
 
-/-- The inner product of `D^{1,2}_0(E)` as an integral for Lebesgue measure. -/
+/-- The inner product of $`D^{1,2}_0(E)` as an integral for Lebesgue measure. -/
 private theorem inner_coe_eq_integral (u v : D1p0 (volume : Measure E) (⊤ : Opens E) 2) :
     ⟪u, v⟫_ℝ = ∫ x, ⟪(u : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x,
       (v : Lp E 2 (volume.restrict ((⊤ : Opens E) : Set E))) x⟫_ℝ := by
   rw [D1p0.inner_def]
   simp only [Opens.coe_top, Measure.restrict_univ]
 
-/-- The pointwise complex inner product `⟪∇f, ∇g⟫` of two complex gradients is integrable. -/
+/-- The pointwise complex inner product $`\langle \nabla f, \nabla g \rangle` of two complex
+gradients is integrable. -/
 theorem integrable_inner_gradient (f g : HomogeneousH1 E) :
     Integrable (fun x ↦ ⟪gradient f x, gradient g x⟫_ℂ) volume := by
   refine Integrable.re_im_iff.1 ⟨?_, ?_⟩
@@ -139,8 +154,9 @@ theorem integrable_inner_gradient (f g : HomogeneousH1 E) :
       (integrable_inner_coe f.ofLp.im g.ofLp.re)).congr (.of_forall fun x ↦ ?_)
     simp [gradient]
 
-/-- **The inner product of `\dot H^1(E)`** is `⟪f, g⟫ = ∫ ⟪∇f, ∇g⟫`, the integral of the complex
-inner product of the complex gradients. -/
+/-- *The inner product of $`\dot H^1(E)`* is
+$`\langle f, g \rangle = \int \langle \nabla f, \nabla g \rangle`, the integral of the complex inner
+product of the complex gradients. -/
 theorem inner_eq_integral (f g : HomogeneousH1 E) :
     ⟪f, g⟫_ℂ = ∫ x, ⟪gradient f x, gradient g x⟫_ℂ := by
   have hre := integral_re (integrable_inner_gradient f g)
@@ -154,7 +170,7 @@ theorem inner_eq_integral (f g : HomogeneousH1 E) :
       ← integral_sub (integrable_inner_coe _ _) (integrable_inner_coe _ _)]
     simp
 
-/-- **The norm of `\dot H^1(E)`** is `‖∇f‖₂`: `‖f‖² = ∫ ‖∇f‖²`. -/
+/-- *The norm of $`\dot H^1(E)`* is $`\|\nabla f\|_2`: $`\|f\|^2 = \int \|\nabla f\|^2`. -/
 theorem norm_sq_eq_integral (f : HomogeneousH1 E) :
     ‖f‖ ^ 2 = ∫ x, ‖gradient f x‖ ^ 2 := by
   simp_rw [@norm_sq_eq_re_inner ℂ, inner_eq_integral]
@@ -163,10 +179,11 @@ theorem norm_sq_eq_integral (f : HomogeneousH1 E) :
 /-! ### Test functions -/
 
 variable (E) in
-/-- **The complex test functions inside `\dot H^1(E)`**: the complex-linear map sending
-`φ ∈ C_c^∞(E; ℂ)` to the element with real part `Re φ` and imaginary part `Im φ`. Its range is dense
-(`TauCeti.HomogeneousH1.denseRange_ofTestFunctionₗ`), and the Sobolev embedding sends it back to
-`φ` (`TauCeti.HomogeneousH1.sobolevEmbeddingL_ofTestFunctionₗ`). -/
+/-- *The complex test functions inside $`\dot H^1(E)`*: the complex-linear map sending
+$`\varphi \in C_c^\infty(E; \mathbb{C})` to the element with real part $`\operatorname{Re} \varphi`
+and imaginary part $`\operatorname{Im} \varphi`. Its range is dense
+({forward}`TauCeti.HomogeneousH1.denseRange_ofTestFunctionₗ`), and the Sobolev embedding sends it
+back to $`\varphi` ({forward}`TauCeti.HomogeneousH1.sobolevEmbeddingL_ofTestFunctionₗ`). -/
 def ofTestFunctionₗ : 𝓓((⊤ : Opens E), ℂ) →ₗ[ℂ] HomogeneousH1 E where
   toFun φ := toLp 2 ⟨D1p0.ofTestFunctionₗ volume ⊤ 2 (TestFunction.postcompCLM Complex.reCLM φ),
     D1p0.ofTestFunctionₗ volume ⊤ 2 (TestFunction.postcompCLM Complex.imCLM φ)⟩
@@ -180,22 +197,24 @@ def ofTestFunctionₗ : 𝓓((⊤ : Opens E), ℂ) →ₗ[ℂ] HomogeneousH1 E w
     · rw [TestFunction.postcompCLM_imCLM_smul, add_comm]
       simp
 
-/-- The real part of the image of a test function `φ` records the gradient of `Re φ`. -/
+/-- The real part of the image of a test function {lean}`φ` records the gradient of
+$`\operatorname{Re} \varphi`. -/
 @[simp]
 theorem ofLp_ofTestFunctionₗ_re (φ : 𝓓((⊤ : Opens E), ℂ)) :
     (ofTestFunctionₗ E φ).ofLp.re =
       D1p0.ofTestFunctionₗ volume ⊤ 2 (TestFunction.postcompCLM Complex.reCLM φ) :=
   (rfl)
 
-/-- The imaginary part of the image of a test function `φ` records the gradient of `Im φ`. -/
+/-- The imaginary part of the image of a test function {lean}`φ` records the gradient of
+$`\operatorname{Im} \varphi`. -/
 @[simp]
 theorem ofLp_ofTestFunctionₗ_im (φ : 𝓓((⊤ : Opens E), ℂ)) :
     (ofTestFunctionₗ E φ).ofLp.im =
       D1p0.ofTestFunctionₗ volume ⊤ 2 (TestFunction.postcompCLM Complex.imCLM φ) :=
   (rfl)
 
-/-- **The complex gradient of a test function**: the gradient of the image of `φ = u + i v` is
-`∇u + i ∇v` almost everywhere. -/
+/-- *The complex gradient of a test function*: the gradient of the image of $`\varphi = u + i v` is
+$`\nabla u + i \nabla v` almost everywhere. -/
 theorem gradient_ofTestFunctionₗ_ae (φ : 𝓓((⊤ : Opens E), ℂ)) :
     gradient (ofTestFunctionₗ E φ) =ᵐ[volume] fun x ↦
       toLp 2 ⟨∇ (fun y ↦ (φ y).re) x, ∇ (fun y ↦ (φ y).im) x⟩ := by
@@ -210,7 +229,7 @@ theorem gradient_ofTestFunctionₗ_ae (φ : 𝓓((⊤ : Opens E), ℂ)) :
   · rw [ofLp_gradient_im, ofLp_ofTestFunctionₗ_im, D1p0.coe_ofTestFunctionₗ, him]
     simp only [TestFunction.postcompCLM_apply, Function.comp_def, Complex.imCLM_apply]
 
-/-- **The complex test functions are dense in `\dot H^1(E)`.** -/
+/-- *The complex test functions are dense in $`\dot H^1(E)`.* -/
 theorem denseRange_ofTestFunctionₗ : DenseRange (ofTestFunctionₗ E) := by
   have hdense := (Submodule.dense_complexifyL2_iff
     (LinearMap.range (D1p0.ofTestFunctionₗ (volume : Measure E) ⊤ 2))).2
@@ -229,10 +248,10 @@ theorem denseRange_ofTestFunctionₗ : DenseRange (ofTestFunctionₗ E) := by
 
 variable {q : ℝ≥0∞}
 
-/-- **The Sobolev embedding `\dot H^1(E) → L^q(E; ℂ)`**, for `1/q + 1/d = 1/2`: it sends `u + i v`
-to the complex function `u + i v`, where `u` and `v` are read in `L^q` through the real Sobolev
-embedding `TauCeti.D1p0.sobolevEmbeddingTopL`. The results about it assume `q ≠ ∞`, which with the
-exponent relation means `d ≥ 3` and `q = 2d/(d - 2)`. -/
+/-- *The Sobolev embedding $`\dot H^1(E) \to L^q(E; \mathbb{C})`*, for $`1/q + 1/d = 1/2`: it sends
+$`u + i v` to the complex function $`u + i v`, where $`u` and $`v` are read in $`L^q` through the
+real Sobolev embedding {name}`TauCeti.D1p0.sobolevEmbeddingTopL`. The results about it assume
+$`q \ne \infty`, which with the exponent relation means $`d \ge 3` and $`q = 2d/(d - 2)`. -/
 def sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
     HomogeneousH1 E →L[ℂ] Lp ℂ q (volume : Measure E) :=
@@ -241,7 +260,7 @@ def sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻�
     (D1p0.sobolevEmbeddingTopL hexp).complexifyL2
 
 /-- The Sobolev embedding applies the real one to both parts and reads the result through
-`MeasureTheory.Lp.complexificationEquiv`. -/
+{name}`MeasureTheory.Lp.complexificationEquiv`. -/
 private theorem sobolevEmbeddingL_eq (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
     (f : HomogeneousH1 E) :
     letI := Fact.mk (one_le_of_inv_add_eq_inv hexp)
@@ -250,7 +269,7 @@ private theorem sobolevEmbeddingL_eq (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0�
         ((D1p0.sobolevEmbeddingTopL hexp).complexifyL2 f) :=
   (rfl)
 
-/-- The real part of the image of `f = u + i v` under the Sobolev embedding is the image of `u`
+/-- The real part of the image of $`f = u + i v` under the Sobolev embedding is the image of $`u`
 under the real Sobolev embedding. -/
 @[simp]
 theorem reCLM_compLp_sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
@@ -261,8 +280,8 @@ theorem reCLM_compLp_sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0
   rw [sobolevEmbeddingL_eq, Lp.reCLM_compLp_complexificationEquiv,
     ContinuousLinearMap.ofLp_complexifyL2_apply, ContinuousLinearMap.complexify_apply_re]
 
-/-- The imaginary part of the image of `f = u + i v` under the Sobolev embedding is the image of
-`v` under the real Sobolev embedding. -/
+/-- The imaginary part of the image of $`f = u + i v` under the Sobolev embedding is the image of
+$`v` under the real Sobolev embedding. -/
 @[simp]
 theorem imCLM_compLp_sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
     (f : HomogeneousH1 E) :
@@ -272,7 +291,9 @@ theorem imCLM_compLp_sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0
   rw [sobolevEmbeddingL_eq, Lp.imCLM_compLp_complexificationEquiv,
     ContinuousLinearMap.ofLp_complexifyL2_apply, ContinuousLinearMap.complexify_apply_im]
 
-/-- The image of `f = u + i v` under the Sobolev embedding is the function `x ↦ u x + i v x`. -/
+/-- The image of $`f = u + i v` under the Sobolev embedding is the function
+$`x \mapsto u x + i v x`.
+-/
 theorem coeFn_sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
     (f : HomogeneousH1 E) :
     sobolevEmbeddingL hexp f =ᵐ[volume] fun x ↦
@@ -285,8 +306,8 @@ theorem coeFn_sobolevEmbeddingL (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻
   simp only [ContinuousLinearMap.complexify_apply_re, ContinuousLinearMap.complexify_apply_im,
     D1p0.coeFn_sobolevEmbeddingTopL]
 
-/-- **The complex gradient is the weak gradient, real part**: the real part of the image of `f`
-under the Sobolev embedding has weak gradient the real part of `∇f`. -/
+/-- *The complex gradient is the weak gradient, real part*: the real part of the image of {lean}`f`
+under the Sobolev embedding has weak gradient the real part of $`\nabla f`. -/
 theorem hasWeakFDerivOn_reCLM_compLp_sobolevEmbeddingL (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (f : HomogeneousH1 E) :
     HasWeakFDerivOn volume ⊤ ((RCLike.reCLM (K := ℂ)).compLp (sobolevEmbeddingL hexp f))
@@ -294,8 +315,8 @@ theorem hasWeakFDerivOn_reCLM_compLp_sobolevEmbeddingL (hq : q ≠ ∞)
   rw [reCLM_compLp_sobolevEmbeddingL]
   exact D1p0.hasWeakFDerivOn_sobolevEmbeddingTopL hq hexp f.ofLp.re
 
-/-- **The complex gradient is the weak gradient, imaginary part**: the imaginary part of the image
-of `f` under the Sobolev embedding has weak gradient the imaginary part of `∇f`. -/
+/-- *The complex gradient is the weak gradient, imaginary part*: the imaginary part of the image
+of {lean}`f` under the Sobolev embedding has weak gradient the imaginary part of $`\nabla f`. -/
 theorem hasWeakFDerivOn_imCLM_compLp_sobolevEmbeddingL (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (f : HomogeneousH1 E) :
     HasWeakFDerivOn volume ⊤ ((RCLike.imCLM (K := ℂ)).compLp (sobolevEmbeddingL hexp f))
@@ -303,9 +324,10 @@ theorem hasWeakFDerivOn_imCLM_compLp_sobolevEmbeddingL (hq : q ≠ ∞)
   rw [imCLM_compLp_sobolevEmbeddingL]
   exact D1p0.hasWeakFDerivOn_sobolevEmbeddingTopL hq hexp f.ofLp.im
 
-/-- **The Sobolev inequality on `\dot H^1(E)`**: `‖f‖_q ≤ √2 C ‖∇f‖₂`, with the constant
-`C = MeasureTheory.SNormLESNormFDerivOfEqConst ℝ volume 2` of the real Sobolev embedding, which
-depends only on `E`. -/
+/-- *The Sobolev inequality on $`\dot H^1(E)`*: $`\|f\|_q \le \sqrt{2} C \|\nabla f\|_2`, with the
+constant $`C =` {name}`MeasureTheory.SNormLESNormFDerivOfEqConst` applied to $`\mathbb{R}`, the
+measure {name}`MeasureTheory.volume` and $`2` of the real Sobolev embedding, which depends only on
+{lean}`E`. -/
 theorem norm_sobolevEmbeddingL_le (hq : q ≠ ∞) (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
     (f : HomogeneousH1 E) :
     ‖sobolevEmbeddingL hexp f‖ ≤
@@ -324,8 +346,8 @@ theorem norm_sobolevEmbeddingL_le (hq : q ≠ ∞) (hexp : q⁻¹ + (finrank ℝ
     _ ≤ √2 * (SNormLESNormFDerivOfEqConst ℝ (volume : Measure E) 2 * ‖f‖) := by gcongr
     _ = _ := by ring
 
-/-- **The Sobolev embedding of `\dot H^1(E)` is injective**: an element of `\dot H^1(E)` is
-determined by the `L^q` function it represents. -/
+/-- *The Sobolev embedding of $`\dot H^1(E)` is injective*: an element of $`\dot H^1(E)` is
+determined by the $`L^q` function it represents. -/
 theorem sobolevEmbeddingL_injective (hq : q ≠ ∞) (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) :
     Function.Injective (sobolevEmbeddingL (E := E) hexp) := by
   intro f g h
@@ -336,8 +358,8 @@ theorem sobolevEmbeddingL_injective (hq : q ≠ ∞) (hexp : q⁻¹ + (finrank �
   · apply D1p0.sobolevEmbeddingTopL_injective hq hexp
     simpa using congrArg (RCLike.imCLM (K := ℂ)).compLp h
 
-/-- **The Sobolev embedding is the identity on test functions**: it sends the image of a complex
-test function `φ` back to the class of `φ` in `L^q(E; ℂ)`. -/
+/-- *The Sobolev embedding is the identity on test functions*: it sends the image of a complex
+test function {lean}`φ` back to the class of {lean}`φ` in $`L^q(E; \mathbb{C})`. -/
 @[simp]
 theorem sobolevEmbeddingL_ofTestFunctionₗ (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (φ : 𝓓((⊤ : Opens E), ℂ)) :
@@ -354,9 +376,9 @@ theorem sobolevEmbeddingL_ofTestFunctionₗ (hq : q ≠ ∞)
     D1p0.sobolevEmbeddingL_ofTestFunctionₗ hq, D1p0.sobolevEmbeddingL_ofTestFunctionₗ hq, hre, him]
   simp [mul_comm Complex.I]
 
-/-- **`\dot H^1(E)` inside `L^q(E; ℂ)`**: a function `F ∈ L^q(E; ℂ)` lies in the range of the
-Sobolev embedding exactly when its real and imaginary parts lie in the range of the real Sobolev
-embedding `TauCeti.D1p0.sobolevEmbeddingTopL` of `D^{1,2}_0(E)`. -/
+/-- *$`\dot H^1(E)` inside $`L^q(E; \mathbb{C})`*: a function $`F \in L^q(E; \mathbb{C})` lies in
+the range of the Sobolev embedding exactly when its real and imaginary parts lie in the range of the
+real Sobolev embedding {name}`TauCeti.D1p0.sobolevEmbeddingTopL` of $`D^{1,2}_0(E)`. -/
 theorem mem_range_sobolevEmbeddingL_iff (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹)
     (F : Lp ℂ q (volume : Measure E)) :
     F ∈ Set.range (sobolevEmbeddingL hexp) ↔
@@ -375,9 +397,9 @@ theorem mem_range_sobolevEmbeddingL_iff (hexp : q⁻¹ + (finrank ℝ E : ℝ≥
     apply ofLp_injective 2
     ext <;> simp
 
-/-- **`\dot H^1(E)` is the space of `L^q` functions with `L²` weak gradients**: for `q ≠ ∞`, a
-function `F ∈ L^q(E; ℂ)` lies in the range of the Sobolev embedding exactly when its real and
-imaginary parts have weak gradients in `L²(E; E)`. -/
+/-- *$`\dot H^1(E)` is the space of $`L^q` functions with $`L^2` weak gradients*: for
+$`q \ne \infty`, a function $`F \in L^q(E; \mathbb{C})` lies in the range of the Sobolev embedding
+exactly when its real and imaginary parts have weak gradients in $`L^2(E; E)`. -/
 theorem mem_range_sobolevEmbeddingL_iff_hasWeakFDerivOn (hq : q ≠ ∞)
     (hexp : q⁻¹ + (finrank ℝ E : ℝ≥0∞)⁻¹ = 2⁻¹) (F : Lp ℂ q (volume : Measure E)) :
     F ∈ Set.range (sobolevEmbeddingL hexp) ↔

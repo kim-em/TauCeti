@@ -11,6 +11,9 @@ import Mathlib.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Trace.Intrinsic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat-segment Gauss–Green formula on the half-disc
@@ -22,19 +25,19 @@ functions at every finite exponent, including one.
 
 ## Main declarations
 
-* `TauCeti.W1p.setIntegral_halfDisc_fderiv_mul_value_add_mul_inner_gradient`: integration
+* {forward}`TauCeti.W1p.setIntegral_halfDisc_fderiv_mul_value_add_mul_inner_gradient`: integration
   by parts with a boundary term on the flat segment.
-* `W1p.setIntegral_halfDisc_fderiv_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule`:
+* {forward (full := TauCeti.W1p.setIntegral_halfDisc_fderiv_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule)}`W1p.setIntegral_halfDisc_fderiv_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule`:
   integration by parts for functions with zero flat trace.
-* `W1p.setIntegral_halfDisc_inner_gradient_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule`:
+* {forward (full := TauCeti.W1p.setIntegral_halfDisc_inner_gradient_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule)}`W1p.setIntegral_halfDisc_inner_gradient_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule`:
   the same identity with a Sobolev test of the conjugate exponent on the full disc.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.5 and Appendix C.2.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, _Partial Differential Equations_, §5.5 and Appendix C.2.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Proposition 9.18.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Appendix B.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Appendix B.4.
 -/
 
 public noncomputable section
@@ -84,7 +87,7 @@ private theorem setIntegral_halfDisc_fderiv_apply {g : Plane → ℝ} (hg : Cont
 
 /-- The half-space Gauss–Green formula on a half-disc with a test supported inside the full
 disc. The boundary term is the native trace on the flat segment. This formula applies to all
-finite `1 ≤ p < ∞`. -/
+finite $`1 \le p < \infty`. -/
 theorem W1p.setIntegral_halfDisc_fderiv_mul_value_add_mul_inner_gradient (hp : p ≠ ∞) {r : ℝ}
     (u : W1p volume (halfDisc r) p) {χ : Plane → ℝ} (hχ : ContDiff ℝ 1 χ)
     (hs : tsupport χ ⊆ ball 0 r) (v : Plane) :
@@ -141,7 +144,7 @@ theorem W1p.setIntegral_halfDisc_fderiv_mul_value_add_mul_inner_gradient (hp : p
 namespace W1p
 
 /-- A vanishing flat trace removes the boundary term from integration by parts against a test
-supported inside the full disc, including when `p = 1`. -/
+supported inside the full disc, including when $`p = 1`. -/
 theorem setIntegral_halfDisc_fderiv_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule
     (hp : p ≠ ∞) {r : ℝ}
     {u : W1p volume (halfDisc r) p} (hu : u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp r)
@@ -166,7 +169,7 @@ theorem setIntegral_halfDisc_fderiv_mul_value_eq_neg_of_mem_halfDiscFlatTraceZer
 
 /-- Integration by parts with a zero flat trace also holds for a full-disc Sobolev test of the
 conjugate exponent in the closure of compactly supported tests. No smoothness of the
-Sobolev test is needed, and the conjugate-pairing formulation includes the endpoint `p = 1`. -/
+Sobolev test is needed, and the conjugate-pairing formulation includes the endpoint $`p = 1`. -/
 theorem setIntegral_halfDisc_inner_gradient_mul_value_eq_neg_of_mem_halfDiscFlatTraceZeroSubmodule
     {q : ℝ≥0∞} [Fact (1 ≤ q)] [ENNReal.HolderConjugate q p] (hp : p ≠ ∞) {r : ℝ}
     {u : W1p volume (halfDisc r) p} (hu : u ∈ W1p.halfDiscFlatTraceZeroSubmodule hp r)

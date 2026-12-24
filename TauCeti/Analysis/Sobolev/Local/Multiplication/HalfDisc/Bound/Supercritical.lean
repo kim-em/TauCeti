@@ -9,48 +9,54 @@ public import TauCeti.Analysis.Sobolev.Local.Norm
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound
 import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Supercritical
 import TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Bound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Local bounds for products on half-discs for `kp > 2`, including `p ≤ 2`
+# Local bounds for products on half-discs for $`kp > 2`, including $`p \le 2`
 
-Let `Ω ⊆ ℂ` be open, let `1 < p` and let `B : F × G → H` be continuous bilinear with `F` and `G`
-finite-dimensional. This file proves the local bounds that accompany the half-disc membership
-theorems of `TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical`, with norms on
-the relatively open set `Ω⁺ = Ω ∩ {0 ≤ im}` of the closed upper half-plane. For a set `U` whose
-closure is compact and contained in `Ω`, write `U⁺ = U ∩ {0 ≤ im}`. There is a constant `C`,
-uniform in `B`, `f` and `g`, such that
+Let $`\Omega \subseteq \mathbb{C}` be open, let $`1 < p` and let $`B : F \times G \to H` be
+continuous bilinear with $`F` and $`G` finite-dimensional. This file proves the local bounds that
+accompany the half-disc membership theorems of
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical`, with norms
+on the relatively open set $`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}` of the closed upper
+half-plane. For a set $`U` whose closure is compact and contained in $`\Omega`, write
+$`U^+ = U \cap \{0 \le \operatorname{im}\}`. There is a constant $`C`, uniform in $`B`, $`f` and
+$`g`, such that
 
-`‖B(f, g)‖_{W^{c,p}(U⁺)} ≤ C ‖B‖ ‖f‖_{W^{a,p}(Ω⁺)} ‖g‖_{W^{b,p}(Ω⁺)}`
+$`\|B(f, g)\|_{W^{c,p}(U^+)} \le C \|B\| \|f\|_{W^{a,p}(\Omega^+)} \|g\|_{W^{b,p}(\Omega^+)}`
 
-for `c ≤ a`, `c ≤ b` and `(a + b - c) p > 2`. The bounds reach the real axis: `U` may meet it.
-For `p > 2` the equal-order case is also covered by
-`TauCeti.exists_eLpNormWkp_succ_bilin_le_halfPlane`; the point here is the range `p ≤ 2`.
+for $`c \le a`, $`c \le b` and $`(a + b - c) p > 2`. The bounds reach the real axis: $`U` may meet
+it. For $`p > 2` the equal-order case is also covered by
+{name}`TauCeti.exists_eLpNormWkp_succ_bilin_le_halfPlane`; the point here is the range $`p \le 2`.
 
 ## Proof
 
-The closure of `U⁺` is a compact subset of the reflection core `Ω.reflectionCore`, an open set
-containing `Ω⁺` (`TopologicalSpace.Opens.closure_inter_setOf_im_nonneg_subset_reflectionCore`), so
-the interior bounds `TauCeti.exists_eLpNorm_bilin_le_of_two_lt_add_mul` and
-`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul` apply on the reflection core.
-`TauCeti.exists_bilin_le_halfPlane_of_reflectionCore` turns them into bounds on half-discs, by
-extending each factor with the higher reflection of its own order: `f` with order `a` and `g` with
-order `b`.
+The closure of $`U^+` is a compact subset of the reflection core of $`\Omega`, an open set
+containing $`\Omega^+`
+({name}`TopologicalSpace.Opens.closure_inter_setOf_im_nonneg_subset_reflectionCore`), so the
+interior bounds {name}`TauCeti.exists_eLpNorm_bilin_le_of_two_lt_add_mul` and
+{name}`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul` apply on the reflection core.
+{name}`TauCeti.exists_bilin_le_halfPlane_of_reflectionCore` turns them into bounds on half-discs, by
+extending each factor with the higher reflection of its own order: $`f` with order $`a` and $`g`
+with order $`b`.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNorm_bilin_le_of_two_lt_add_mul_halfPlane` and
-  `TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul_halfPlane`: the local bounds on
-  half-discs for products with `(a + b) p > 2` and `(a + b - c) p > 2`.
-* `TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_mul_halfPlane`,
-  `TauCeti.exists_eLpNormWkp_clm_apply_le_of_two_lt_mul_halfPlane` and
-  `TauCeti.exists_eLpNormWkp_compL_le_of_two_lt_mul_halfPlane`: the local bounds for the algebra
-  property of `W^{k,p}_loc(Ω⁺)` for `kp > 2`.
+* {forward}`TauCeti.exists_eLpNorm_bilin_le_of_two_lt_add_mul_halfPlane` and
+  {forward}`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul_halfPlane`: the local bounds on
+  half-discs for products with $`(a + b) p > 2` and $`(a + b - c) p > 2`.
+* {forward}`TauCeti.exists_eLpNormWkp_bilin_le_of_two_lt_mul_halfPlane`,
+  {forward}`TauCeti.exists_eLpNormWkp_clm_apply_le_of_two_lt_mul_halfPlane` and
+  {forward}`TauCeti.exists_eLpNormWkp_compL_le_of_two_lt_mul_halfPlane`: the local bounds for the
+  algebra property of $`W^{k,p}_{\mathrm{loc}}(\Omega^+)` for $`kp > 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.1.
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, second edition, Theorem 4.39.
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, second edition, Theorem 4.39.
 -/
 
 public noncomputable section
@@ -65,11 +71,13 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   {Ω : Opens ℂ}
 
-/-- **Local bound for products in `Lᵖ` on half-discs.** Let `1 ≤ p` and `(a + b) p > 2`, and let
-`U` have compact closure contained in `Ω`. There is a constant `C` such that, with
-`U⁺ = U ∩ {0 ≤ im}` and `Ω⁺ = Ω ∩ {0 ≤ im}`,
-`‖B(f, g)‖_{Lᵖ(U⁺)} ≤ C ‖B‖ ‖f‖_{W^{a,p}(Ω⁺)} ‖g‖_{W^{b,p}(Ω⁺)}` for every continuous bilinear
-map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. -/
+/-- *Local bound for products in $`L^p` on half-discs.* Let $`1 \le p` and $`(a + b) p > 2`, and let
+{lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C` such that, with
+$`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`,
+$`\|B(f, g)\|_{L^p(U^+)} \le C \|B\| \|f\|_{W^{a,p}(\Omega^+)} \|g\|_{W^{b,p}(\Omega^+)}` for every
+continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F` and
+$`g : \mathbb{C} \to G`. -/
 theorem exists_eLpNorm_bilin_le_of_two_lt_add_mul_halfPlane {p : ℝ≥0} (hp : 1 ≤ p) {a b : ℕ}
     (hab : 2 < ((a + b : ℕ) : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
     (hUΩ : closure U ⊆ Ω) :
@@ -86,12 +94,15 @@ theorem exists_eLpNorm_bilin_le_of_two_lt_add_mul_halfPlane {p : ℝ≥0} (hp : 
     fun B f g => by simpa only [eLpNormWkp_zero] using hC B f g
   exact ⟨C', fun B f g => by simpa only [eLpNormWkp_zero] using hC' B f g⟩
 
-/-- **Local bound for products on half-discs with three orders.** Let `1 < p`, let `c ≤ a`,
-`c ≤ b` with `(a + b - c) p > 2`, and let `U` have compact closure contained in `Ω`. There is a
-constant `C` such that, with `U⁺ = U ∩ {0 ≤ im}` and `Ω⁺ = Ω ∩ {0 ≤ im}`,
-`‖B(f, g)‖_{W^{c,p}(U⁺)} ≤ C ‖B‖ ‖f‖_{W^{a,p}(Ω⁺)} ‖g‖_{W^{b,p}(Ω⁺)}` for every continuous
-bilinear map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. This is the bound that
-accompanies `TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul_halfPlane`. -/
+/-- *Local bound for products on half-discs with three orders.* Let $`1 < p`, let $`c \le a`,
+$`c \le b` with $`(a + b - c) p > 2`, and let {lean}`U` have compact closure contained in {lean}`Ω`.
+There is a constant $`C` such that, with $`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`,
+$`\|B(f, g)\|_{W^{c,p}(U^+)} \le C \|B\| \|f\|_{W^{a,p}(\Omega^+)} \|g\|_{W^{b,p}(\Omega^+)}` for
+every continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F`
+and $`g : \mathbb{C} \to G`. This is the bound that accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical")}`TauCeti.MemWkpLoc.bilin_of_two_lt_add_sub_mul_halfPlane`.
+-/
 theorem exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul_halfPlane [CompleteSpace H] {p : ℝ≥0}
     (hp : 1 < p) {a b c : ℕ} (hca : c ≤ a) (hcb : c ≤ b)
     (habc : 2 < ((a + b - c : ℕ) : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
@@ -107,12 +118,15 @@ theorem exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul_halfPlane [CompleteSpac
   have hp1 : (1 : ℝ≥0∞) ≤ p := by exact_mod_cast hp.le
   exact exists_bilin_le_halfPlane_of_reflectionCore hp1 hp1 hC
 
-/-- **Local bound for the algebra property on half-discs for `kp > 2`.** Let `1 < p` and
-`k p > 2`, and let `U` have compact closure contained in `Ω`. There is a constant `C` such that,
-with `U⁺ = U ∩ {0 ≤ im}` and `Ω⁺ = Ω ∩ {0 ≤ im}`,
-`‖B(f, g)‖_{W^{k,p}(U⁺)} ≤ C ‖B‖ ‖f‖_{W^{k,p}(Ω⁺)} ‖g‖_{W^{k,p}(Ω⁺)}` for every continuous
-bilinear map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. This includes `p ≤ 2`
-for `k ≥ 2`, and is the bound that accompanies `TauCeti.MemWkpLoc.bilin_of_two_lt_mul_halfPlane`.
+/-- *Local bound for the algebra property on half-discs for $`kp > 2`.* Let $`1 < p` and $`k p > 2`,
+and let {lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C` such that,
+with $`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`,
+$`\|B(f, g)\|_{W^{k,p}(U^+)} \le C \|B\| \|f\|_{W^{k,p}(\Omega^+)} \|g\|_{W^{k,p}(\Omega^+)}` for
+every continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F`
+and $`g : \mathbb{C} \to G`. This includes $`p \le 2` for $`k \ge 2`, and is the bound that
+accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical")}`TauCeti.MemWkpLoc.bilin_of_two_lt_mul_halfPlane`.
 -/
 theorem exists_eLpNormWkp_bilin_le_of_two_lt_mul_halfPlane [CompleteSpace H] {p : ℝ≥0}
     (hp : 1 < p) {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
@@ -124,12 +138,15 @@ theorem exists_eLpNormWkp_bilin_le_of_two_lt_mul_halfPlane [CompleteSpace H] {p 
   exists_eLpNormWkp_bilin_le_of_two_lt_add_sub_mul_halfPlane hp le_rfl le_rfl
     (by rwa [Nat.add_sub_cancel]) hU hUΩ
 
-/-- **Local bound for coefficient fields on half-discs for `kp > 2`.** Let `1 < p` and `k p > 2`,
-and let `U` have compact closure contained in `Ω`. There is a constant `C` such that, with
-`U⁺ = U ∩ {0 ≤ im}` and `Ω⁺ = Ω ∩ {0 ≤ im}`,
-`‖z ↦ A z (u z)‖_{W^{k,p}(U⁺)} ≤ C ‖A‖_{W^{k,p}(Ω⁺)} ‖u‖_{W^{k,p}(Ω⁺)}` for every coefficient
-field `A : ℂ → F →L[ℝ] G` and every `u : ℂ → F`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane`. -/
+/-- *Local bound for coefficient fields on half-discs for $`kp > 2`.* Let $`1 < p` and $`k p > 2`,
+and let {lean}`U` have compact closure contained in {lean}`Ω`. There is a constant $`C` such that,
+with $`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`,
+$`\|z \mapsto A(z)(u(z))\|_{W^{k,p}(U^+)} \le C \|A\|_{W^{k,p}(\Omega^+)} \|u\|_{W^{k,p}(\Omega^+)}`
+for every coefficient field $`A` of type {lean}`ℂ → F →L[ℝ] G` and every $`u : \mathbb{C} \to F`.
+This is the bound that accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical")}`TauCeti.MemWkpLoc.clm_apply_of_two_lt_mul_halfPlane`.
+-/
 theorem exists_eLpNormWkp_clm_apply_le_of_two_lt_mul_halfPlane {p : ℝ≥0} (hp : 1 < p) {k : ℕ}
     (hkp : 2 < (k : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (A : ℂ → F →L[ℝ] G) (u : ℂ → F),
@@ -141,12 +158,15 @@ theorem exists_eLpNormWkp_clm_apply_le_of_two_lt_mul_halfPlane {p : ℝ≥0} (hp
   exact ⟨C, fun A u => le_mul_mul_of_le_mul_eNorm_mul_mul ContinuousLinearMap.norm_id_le
     (hC (ContinuousLinearMap.id ℝ (F →L[ℝ] G)) A u)⟩
 
-/-- **Local bound for compositions of fields of linear maps on half-discs for `kp > 2`.** Let
-`1 < p` and `k p > 2`, and let `U` have compact closure contained in `Ω`. There is a constant `C`
-such that, with `U⁺ = U ∩ {0 ≤ im}` and `Ω⁺ = Ω ∩ {0 ≤ im}`,
-`‖z ↦ A z ∘L T z‖_{W^{k,p}(U⁺)} ≤ C ‖A‖_{W^{k,p}(Ω⁺)} ‖T‖_{W^{k,p}(Ω⁺)}` for all fields
-`A : ℂ → G →L[ℝ] H` and `T : ℂ → F →L[ℝ] G`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.compL_of_two_lt_mul_halfPlane`. -/
+/-- *Local bound for compositions of fields of linear maps on half-discs for $`kp > 2`.* Let
+$`1 < p` and $`k p > 2`, and let {lean}`U` have compact closure contained in {lean}`Ω`. There is a
+constant $`C` such that, with $`U^+ = U \cap \{0 \le \operatorname{im}\}` and
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}`,
+$`\|z \mapsto A(z) \circ T(z)\|_{W^{k,p}(U^+)} \le C \|A\|_{W^{k,p}(\Omega^+)} \|T\|_{W^{k,p}(\Omega^+)}`
+for all fields $`A` of type {lean}`ℂ → G →L[ℝ] H` and $`T` of type {lean}`ℂ → F →L[ℝ] G`. This is
+the bound that accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.HalfDisc.Supercritical")}`TauCeti.MemWkpLoc.compL_of_two_lt_mul_halfPlane`.
+-/
 theorem exists_eLpNormWkp_compL_le_of_two_lt_mul_halfPlane [FiniteDimensional ℝ H] {p : ℝ≥0}
     (hp : 1 < p) {k : ℕ} (hkp : 2 < (k : ℝ≥0) * p) {U : Set ℂ} (hU : IsCompact (closure U))
     (hUΩ : closure U ⊆ Ω) :

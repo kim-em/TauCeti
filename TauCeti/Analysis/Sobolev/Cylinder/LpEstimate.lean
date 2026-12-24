@@ -18,70 +18,78 @@ import TauCeti.MeasureTheory.Integral.Lebesgue.ReProdIm
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.MeasureTheory.Measure.Haar.Prod.Basic
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `W^{1,p}` estimates on the cylinder from `W^{1,2}` estimates
+# $`W^{1,p}` estimates on the cylinder from $`W^{1,2}` estimates
 
-Let `F` be a finite-dimensional complex inner product space and let
-`D ξ = M (ξ, ∂s ξ, ∂t ξ) = ∂s ξ + i ∂t ξ + B ξ` be a first-order operator on sections of the trivial
-bundle with fibre `F` over the cylinder `ℝ × S¹`, with continuous coefficient field `M` and
-zeroth-order term bounded on the strip, `‖B‖ ≤ K`. This is the form of the stationary
-linearized Floer operator `∂s + i (∂t - S_t)` in a unitary frame, the model of every Floer operator
-on a cylindrical end. This file proves that if `D` bounds the `W^{1,2}` norm of every test section,
+Let $`F` be a finite-dimensional complex inner product space and let
+$`D(\xi) = M(\xi, \partial s(\xi), \partial t(\xi)) = \partial s(\xi) + i \partial t(\xi) + B(\xi)`
+be a first-order operator on sections of the trivial bundle with fibre $`F` over the cylinder
+$`\mathbb{R} \times S^1`, with continuous coefficient field $`M` and zeroth-order term bounded on
+the strip, $`\|B\| \le K`. This is the form of the stationary linearized Floer operator
+$`\partial s + i (\partial t - S_t)` in a unitary frame, the model of every Floer operator on a
+cylindrical end. This file proves that if $`D` bounds the $`W^{1,2}` norm of every test section,
 
-`‖jet ξ‖_{L²} ≤ C₀ ‖D ξ‖_{L²}`,
+$`\|\operatorname{jet}(\xi)\|_{L^2} \le C_0 \|D(\xi)\|_{L^2}`,
 
-then for every `2 < p < ∞` it bounds the `W^{1,p}` norm, `‖jet ξ‖_{Lᵖ} ≤ C ‖D ξ‖_{Lᵖ}`
-(`TauCeti.CylinderSobolev.exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt`). Hence the realization of
-`D` on `W^{1,p}(ℝ × S¹, F)` is bounded below
-(`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`),
+then for every $`2 < p < \infty` it bounds the $`W^{1,p}` norm,
+$`\|\operatorname{jet}(\xi)\|_{L^p} \le C \|D(\xi)\|_{L^p}`
+({forward}`TauCeti.CylinderSobolev.exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt`). Hence the
+realization of $`D` on $`W^{1,p}(\mathbb{R} \times S^1, F)` is bounded below
+({forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`),
 injective and with closed range
-(`TauCeti.CylinderSobolev.injective_jetOperator_comp_subtypeL_of_two_lt`,
-`TauCeti.CylinderSobolev.isClosed_range_jetOperator_comp_subtypeL_of_two_lt`). The nonlinear Floer
-section and the gluing of Floer solutions are formed on `W^{1,p}` with `p > 2`, where elements are
-continuous sections, whereas invertibility of the stationary operators at nondegenerate orbits is
-proved on `W^{1,2}` by Hilbert space methods.
+({forward}`TauCeti.CylinderSobolev.injective_jetOperator_comp_subtypeL_of_two_lt`,
+{forward}`TauCeti.CylinderSobolev.isClosed_range_jetOperator_comp_subtypeL_of_two_lt`). The
+nonlinear Floer section and the gluing of Floer solutions are formed on $`W^{1,p}` with $`p > 2`,
+where elements are continuous sections, whereas invertibility of the stationary operators at
+nondegenerate orbits is proved on $`W^{1,2}` by Hilbert space methods.
 
 ## The argument
 
-The domain is cut into the windows `(c - r, c + r) × [0, 1]` of the strip, for all centres
-`c ∈ ℝ`; integrating over `c` turns an integral over the windows of radius `r` into `2 r` times the
-integral over the strip (Tonelli), so it suffices to prove the estimate window by window with
-constants independent of `c`.
+The domain is cut into the windows $`(c - r, c + r) \times [0, 1]` of the strip, for all centres
+$`c \in \mathbb{R}`; integrating over $`c` turns an integral over the windows of radius $`r` into
+$`2 r` times the integral over the strip (Tonelli), so it suffices to prove the estimate window by
+window with constants independent of $`c`.
 
-* **Local estimate.** The interior Calderón–Zygmund estimate for `\bar∂`
-  (`TauCeti.exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn`), on a fixed rectangle of `ℂ` and
-  applied to the translates of `ξ`, bounds the `Lᵖ` norm of the jet on the window of radius `1` by
-  the `Lᵖ` norms of `D ξ` and of `ξ` on the window of radius `2`.
-* **Interpolation.** Morrey's estimate bounds `sup ‖ξ‖` on the window of radius `2` by the `Lᵖ`
-  norm of the jet on the window of radius `3`, so `∫ ‖ξ‖ᵖ ≤ (sup ‖ξ‖)^(p - 2) ∫ ‖ξ‖²` is at most
-  `ε` times that norm plus a power of the `L²` norm of `ξ` on the window, for every `ε > 0`.
-* **Weighted `L²` estimate.** Multiplying `ξ` by the weight `w(s - c) = (1 + (δ (s - c))²)⁻¹`,
-  whose derivative is at most `δ w`, changes `D ξ` by a term that is absorbed when
-  `δ C₀ ≤ 1 / 2`; so the `L²` norm of `ξ` on the window about `c` is controlled by the `L²` norm of
-  `w(s - c) D ξ` on the whole strip. Hölder's inequality for the finite measure `w² ds dt` turns
-  its power `p / 2` into `∫ w(s - c)² ‖D ξ‖ᵖ`, and `∫ w(s - c)² dc = ∫ w²` is finite.
+* *Local estimate.* The interior Calderón–Zygmund estimate for $`\bar\partial`
+  ({name}`TauCeti.exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn`), on a fixed rectangle of
+  $`\mathbb{C}` and applied to the translates of $`\xi`, bounds the $`L^p` norm of the jet on the
+  window of radius $`1` by the $`L^p` norms of $`D \xi` and of $`\xi` on the window of radius $`2`.
+* *Interpolation.* Morrey's estimate bounds $`\sup \|\xi\|` on the window of radius $`2` by the
+  $`L^p` norm of the jet on the window of radius $`3`, so
+  $`\int \|\xi\|^p \le (\sup \|\xi\|)^{p - 2} \int \|\xi\|^2` is at most $`\varepsilon` times that
+  norm plus a power of the $`L^2` norm of $`\xi` on the window, for every $`\varepsilon > 0`.
+* *Weighted $`L^2` estimate.* Multiplying $`\xi` by the weight
+  $`w(s - c) = (1 + (\delta (s - c))^2)^{-1}`, whose derivative is at most $`\delta w`, changes
+  $`D \xi` by a term that is absorbed when $`\delta C_0 \le 1 / 2`; so the $`L^2` norm of $`\xi` on
+  the window about $`c` is controlled by the $`L^2` norm of $`w(s - c) D \xi` on the whole strip.
+  Hölder's inequality for the finite measure $`w^2 ds dt` turns its power $`p / 2` into
+  $`\int w(s - c)^2 \|D(\xi)\|^p`, and $`\int w(s - c)^2 \, dc = \int w^2` is finite.
 
-Integrating the three window estimates over `c` and choosing `ε` small absorbs the jet term on the
-right into the left, which is finite for a test section.
+Integrating the three window estimates over $`c` and choosing $`\varepsilon` small absorbs the jet
+term on the right into the left, which is finite for a test section.
 
 ## Main results
 
-* `TauCeti.CylinderSobolev.exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt`: the `W^{1,p}` estimate
-  for test sections.
-* `TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`,
-  `TauCeti.CylinderSobolev.injective_jetOperator_comp_subtypeL_of_two_lt`,
-  `TauCeti.CylinderSobolev.isClosed_range_jetOperator_comp_subtypeL_of_two_lt`: the realization on
-  `W^{1,p}(ℝ × S¹, F)` is bounded below, injective and has closed range.
+* {forward}`TauCeti.CylinderSobolev.exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt`: the $`W^{1,p}`
+  estimate for test sections.
+* {forward}`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`,
+  {forward}`TauCeti.CylinderSobolev.injective_jetOperator_comp_subtypeL_of_two_lt`,
+  {forward}`TauCeti.CylinderSobolev.isClosed_range_jetOperator_comp_subtypeL_of_two_lt`: the
+  realization on $`W^{1,p}(\mathbb{R} \times S^1, F)` is bounded below, injective and has closed
+  range.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Appendix B (the Calderón–Zygmund inequality, interior
   elliptic estimates and the Sobolev embedding).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators `∂s + J ∂t + S` on the
-  cylinder in `W^{1,p}`.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the Fredholm theory of operators
+  $`\partial s + J \partial t + S` on the cylinder in $`W^{1,p}`.
 -/
 
 public section
@@ -97,10 +105,12 @@ open StripSobolev (jet stripMeasure jet_apply jet_smul_fst jetLp coeFn_jetLp nor
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [FiniteDimensional ℂ F]
 
-/-- **The interior estimate on a rectangle of `ℂ`.** For `1 < p < ∞` there is a constant `A` such
-that every `C¹` map `u : ℂ → F` satisfies `∫_K ‖u‖ᵖ + ∫_K ‖Du‖ᵖ ≤ A (∫_Ω ‖\bar∂u‖ᵖ + ∫_Ω ‖u‖ᵖ)` for
-the rectangles `K = [-1, 1] × [0, 1]` and `Ω = (-2, 2) × (-1, 2)`: the interior Calderón–Zygmund
-estimate `TauCeti.exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn` in integral form. -/
+/-- *The interior estimate on a rectangle of $`\mathbb{C}`.* For $`1 < p < \infty` there is a
+constant $`A` such that every $`C^1` map $`u : \mathbb{C} \to F` satisfies
+$`\int_K \|u\|^p + \int_K \|Du\|^p \le A \left(\int_\Omega \|\bar\partial u\|^p + \int_\Omega \|u\|^p\right)`
+for the rectangles $`K = [-1, 1] \times [0, 1]` and $`\Omega = (-2, 2) \times (-1, 2)`: the interior
+Calderón–Zygmund estimate {name}`TauCeti.exists_eLpNorm_le_of_hasWeakConjWirtingerDerivOn` in
+integral form. -/
 private theorem exists_setLIntegral_rpow_le_conjWirtingerDeriv {p : ℝ≥0} (hp : 1 < p) :
     ∃ A : ℝ≥0∞, A ≠ ∞ ∧ ∀ u : ℂ → F, ContDiff ℝ 1 u →
       (∫⁻ w in Icc (-1) 1 ×ℂ Icc 0 1, ‖u w‖ₑ ^ (p : ℝ)) +
@@ -158,23 +168,22 @@ private theorem exists_setLIntegral_rpow_le_conjWirtingerDeriv {p : ℝ≥0} (hp
     _ = _ := by ring
 
 omit [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] in
-/-- If a real-linear map `D : ℂ → F` reads the partial derivatives of `ξ` at `z` along `1` and
-`I`, then `‖jet ξ z‖ ≤ ‖ξ z‖ + ‖D‖`. -/
+/-- If a real-linear map $`D : \mathbb{C} \to F` reads the partial derivatives of {lean}`ξ` at
+{lean}`z` along $`1` and {name}`I`, then {lean}`‖jet ξ z‖ ≤ ‖ξ z‖ + ‖D‖`. -/
 private theorem norm_jet_le_of_fderiv_apply [NormedSpace ℝ F] {ξ : ℝ × ℝ → F} {z : ℝ × ℝ}
     {D : ℂ →L[ℝ] F} (h₁ : D 1 = fderiv ℝ ξ z (1, 0)) (h₂ : D I = fderiv ℝ ξ z (0, 1)) :
     ‖jet ξ z‖ ≤ ‖ξ z‖ + ‖D‖ :=
   StripSobolev.norm_jet_le_norm_add_of_le (by simpa [h₁] using D.le_opNorm 1)
     (by simpa [h₂] using D.le_opNorm I)
 
-/-- **The local `Lᵖ` estimate on the cylinder.** For `1 < p < ∞` there is a constant `A` such
-that every `C¹` section `ξ` of period one in `t` satisfies, on every window `[c - 1, c + 1]` of the
-strip,
+/-- *The local $`L^p` estimate on the cylinder.* For $`1 < p < \infty` there is a constant $`A` such
+that every $`C^1` section $`\xi` of period one in $`t` satisfies, on every window $`[c - 1, c + 1]`
+of the strip,
 
-`∫_{[c - 1, c + 1] × [0, 1]} ‖jet ξ‖ᵖ ≤ A (∫_{(c - 2, c + 2) × [0, 1]} ‖∂s ξ + i ∂t ξ‖ᵖ +
-  ∫_{(c - 2, c + 2) × [0, 1]} ‖ξ‖ᵖ)`.
+$`\int_{[c - 1, c + 1] \times [0, 1]} \|\operatorname{jet}(\xi)\|^p \le A \left(\int_{(c - 2, c + 2) \times [0, 1]} \|\partial s(\xi) + i \partial t(\xi)\|^p + \int_{(c - 2, c + 2) \times [0, 1]} \|\xi\|^p\right)`.
 
-This is the interior Calderón–Zygmund estimate for `\bar∂` on a fixed rectangle of `ℂ`, applied to
-the translates of `ξ` and read on the strip through periodicity. -/
+This is the interior Calderón–Zygmund estimate for $`\bar\partial` on a fixed rectangle of
+$`\mathbb{C}`, applied to the translates of $`\xi` and read on the strip through periodicity. -/
 private theorem exists_setLIntegral_jet_le {p : ℝ≥0} (hp : 1 < p) :
     ∃ A : ℝ≥0∞, A ≠ ∞ ∧ ∀ ξ : ℝ × ℝ → F, ContDiff ℝ 1 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ c : ℝ, ∫⁻ z in Icc (c - 1) (c + 1) ×ˢ Icc 0 1, ‖jet ξ z‖ₑ ^ (p : ℝ) ≤
@@ -226,9 +235,10 @@ private theorem exists_setLIntegral_jet_le {p : ℝ≥0} (hp : 1 < p) :
             (fun s t ↦ by rw [hper]) c
     _ = _ := by ring
 
-/-- **Morrey's estimate on windows of the cylinder.** For `p > 2` there is a constant `A` such that
-every `C¹` section `ξ` of period one in `t` satisfies
-`‖ξ z‖ᵖ ≤ A ∫_{(s - 1, s + 1) × [0, 1]} ‖jet ξ‖ᵖ` at every point `z = (s, t)`. -/
+/-- *Morrey's estimate on windows of the cylinder.* For $`p > 2` there is a constant $`A` such that
+every $`C^1` section $`\xi` of period one in $`t` satisfies
+$`\|\xi(z)\|^p \le A \int_{(s - 1, s + 1) \times [0, 1]} \|\operatorname{jet}(\xi)\|^p` at every
+point $`z = (s, t)`. -/
 private theorem exists_enorm_rpow_le_setLIntegral_jet {p : ℝ≥0} (hp : 2 < p) :
     ∃ A : ℝ≥0∞, A ≠ ∞ ∧ ∀ ξ : ℝ × ℝ → F, ContDiff ℝ 1 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ z : ℝ × ℝ, ‖ξ z‖ₑ ^ (p : ℝ) ≤
@@ -251,10 +261,10 @@ private theorem exists_enorm_rpow_le_setLIntegral_jet {p : ℝ≥0} (hp : 2 < p)
     _ = (C : ℝ≥0∞) ^ q * 3 * ∫⁻ y in Ioo (z.1 - 1) (z.1 + 1) ×ˢ Icc 0 1,
           ‖jet ξ y‖ₑ ^ q := by ring
 
-/-! ### A weighted `W^{1,2}` estimate -/
+/-! ### A weighted $`W^{1,2}` estimate -/
 
-/-- The weight `(1 + (δ u)²)⁻¹`, whose logarithmic derivative is at most `δ` and whose square is
-integrable. -/
+/-- The weight $`(1 + (\delta u)^2)^{-1}`, whose logarithmic derivative is at most {lean}`δ` and
+whose square is integrable. -/
 private noncomputable def weight (δ u : ℝ) : ℝ := (1 + (δ * u) ^ 2)⁻¹
 
 private theorem weight_pos (δ u : ℝ) : 0 < weight δ u := by
@@ -270,7 +280,7 @@ private theorem contDiff_weight (δ : ℝ) : ContDiff ℝ ⊤ (weight δ) := by
 private theorem continuous_weight (δ : ℝ) : Continuous (weight δ) :=
   (contDiff_weight δ).continuous
 
-/-- The weight about the centre `c`, `z ↦ w(z.1 - c)`, is continuous. -/
+/-- The weight about the centre {lean}`c`, $`z \mapsto w(z_1 - c)`, is continuous. -/
 private theorem continuous_weight_fst_sub (δ c : ℝ) :
     Continuous fun z : ℝ × ℝ ↦ weight δ (z.1 - c) :=
   (continuous_weight δ).comp (continuous_fst.sub continuous_const)
@@ -283,7 +293,7 @@ private theorem hasDerivAt_weight (δ u : ℝ) :
     ring
   exact (h.inv (by positivity)).congr_deriv (by simp [weight, div_eq_mul_inv, inv_pow])
 
-/-- The derivative of the weight is at most `|δ|` times the weight. -/
+/-- The derivative of the weight is at most $`|\delta|` times the weight. -/
 private theorem abs_deriv_weight_le (δ u : ℝ) :
     |-(2 * δ * (δ * u)) * weight δ u ^ 2| ≤ |δ| * weight δ u := by
   have hw := weight_pos δ u
@@ -305,7 +315,8 @@ private theorem integrable_weight_sq {δ : ℝ} (hδ : δ ≠ 0) :
   rw [Real.norm_of_nonneg (sq_nonneg _), sq]
   exact mul_le_of_le_one_left (weight_pos δ u).le (weight_le_one δ u)
 
-/-- The slope `δ = (2 C₀ + 1)⁻¹` of the weight satisfies `δ ≤ 1` and `C₀ δ ≤ 1 / 2`. -/
+/-- The slope $`\delta = (2 C_0 + 1)^{-1}` of the weight satisfies $`\delta \le 1` and
+$`C_0 \delta \le 1 / 2`. -/
 private theorem coe_inv_two_mul_add_one_le (C₀ : ℝ≥0) :
     (((2 * C₀ + 1)⁻¹ : ℝ≥0) : ℝ) ≤ 1 ∧ (C₀ : ℝ≥0∞) * ((2 * C₀ + 1)⁻¹ : ℝ≥0) ≤ 2⁻¹ := by
   have h : (C₀ : ℝ) * (2 * (C₀ : ℝ) + 1)⁻¹ ≤ 2⁻¹ := by
@@ -317,8 +328,9 @@ private theorem coe_inv_two_mul_add_one_le (C₀ : ℝ≥0) :
   exact_mod_cast h'
 
 omit [FiniteDimensional ℂ F] in
-/-- The jet of the weighted section `η = w(s - c) ξ` is `w(s - c) jet ξ` plus the commutator term
-`(0, w'(s - c) ξ, 0)`, whose norm is at most `δ ‖jet η‖`. -/
+/-- The jet of the weighted section $`\eta = w(s - c) \xi` is $`w(s - c) \operatorname{jet}(\xi)`
+plus the commutator term $`(0, w'(s - c) \xi, 0)`, whose norm is at most
+$`\delta \|\operatorname{jet}(\eta)\|`. -/
 private theorem jet_weight_smul {δ : ℝ≥0} (c : ℝ) {ξ : ℝ × ℝ → F} (hξ : ContDiff ℝ 1 ξ)
     (z : ℝ × ℝ) :
     jet (fun z ↦ weight δ (z.1 - c) • ξ z) z = weight δ (z.1 - c) • jet ξ z +
@@ -336,8 +348,10 @@ private theorem jet_weight_smul {δ : ℝ≥0} (c : ℝ) {ξ : ℝ × ℝ → F}
     _ ≤ δ * ‖jet (fun z ↦ weight δ (z.1 - c) • ξ z) z‖ := by
         gcongr; exact StripSobolev.norm_le_norm_jet (fun z ↦ weight δ (z.1 - c) • ξ z) z
 
-/-- The `W^{1,2}` estimate applied to the weighted section `η = w(s - c) ξ`, with the commutator
-of `D` and the weight absorbed: `‖jet η‖₂ ≤ 2 C₀ ‖w(s - c) D ξ‖₂` for `δ = (2 C₀ + 1)⁻¹`. -/
+/-- The $`W^{1,2}` estimate applied to the weighted section $`\eta = w(s - c) \xi`, with the
+commutator of $`D` and the weight absorbed:
+$`\|\operatorname{jet}(\eta)\|_2 \le 2 C_0 \|w(s - c) D(\xi)\|_2` for $`\delta = (2 C_0 + 1)^{-1}`.
+-/
 private theorem eLpNorm_jet_weight_smul_le {M : ℝ × ℝ → F × F × F →L[ℝ] F}
     (hM0 : ∀ z v, M z (0, v, 0) = v) {C₀ : ℝ≥0}
     (h2 : ∀ ξ ∈ testSection F, eLpNorm (jet ξ) 2 stripMeasure ≤
@@ -380,12 +394,13 @@ private theorem eLpNorm_jet_weight_smul_le {M : ℝ × ℝ → F × F × F →L[
           2⁻¹ * eLpNorm (jet η) 2 stripMeasure := by
         gcongr; exact (coe_inv_two_mul_add_one_le C₀).2
 
-/-- **The weighted `W^{1,2}` estimate.** Let `D ξ = M (jet ξ)` be a first-order operator whose
-coefficient field acts on the `∂s` slot of a jet by the identity, and suppose that `D` bounds the
-`W^{1,2}` norm of every test section: `‖jet ξ‖₂ ≤ C₀ ‖D ξ‖₂`. Then the same bound holds, with the
-constant `4 C₀`, after multiplying both sides by the weight `w(s - c) = (1 + (δ (s - c))²)⁻¹`,
-`δ = (2 C₀ + 1)⁻¹`, for every centre `c`: the commutator of `D` with the weight is the
-multiplication by `w'`, which is at most `δ w` and is absorbed. -/
+/-- *The weighted $`W^{1,2}` estimate.* Let $`D(\xi) = M(\operatorname{jet}(\xi))` be a first-order
+operator whose coefficient field acts on the $`\partial s` slot of a jet by the identity, and
+suppose that $`D` bounds the $`W^{1,2}` norm of every test section:
+$`\|\operatorname{jet}(\xi)\|_2 \le C_0 \|D(\xi)\|_2`. Then the same bound holds, with the constant
+$`4 C_0`, after multiplying both sides by the weight $`w(s - c) = (1 + (\delta (s - c))^2)^{-1}`,
+$`\delta = (2 C_0 + 1)^{-1}`, for every centre {lean}`c`: the commutator of $`D` with the weight is
+the multiplication by $`w'`, which is at most $`\delta w` and is absorbed. -/
 private theorem eLpNorm_weight_smul_jet_le {M : ℝ × ℝ → F × F × F →L[ℝ] F}
     (hM0 : ∀ z v, M z (0, v, 0) = v) {C₀ : ℝ≥0}
     (h2 : ∀ ξ ∈ testSection F, eLpNorm (jet ξ) 2 stripMeasure ≤
@@ -420,10 +435,10 @@ private theorem eLpNorm_weight_smul_jet_le {M : ℝ × ℝ → F × F × F →L[
 /-! ### The estimate on a window -/
 
 omit [FiniteDimensional ℂ F] in
-/-- **Interpolation on a window.** By Morrey's estimate the supremum of `‖ξ‖` on the window of
-radius `2` is controlled by the `Lᵖ` norm of the jet on the window of radius `3`, so the `Lᵖ`
-norm of `ξ` on the smaller window is at most `ε` times that `Lᵖ` norm of the jet plus a power of
-the `L²` norm of `ξ`, for every `ε > 0`. -/
+/-- *Interpolation on a window.* By Morrey's estimate the supremum of $`\|\xi\|` on the window of
+radius $`2` is controlled by the $`L^p` norm of the jet on the window of radius $`3`, so the $`L^p`
+norm of {lean}`ξ` on the smaller window is at most {lean}`ε` times that $`L^p` norm of the jet plus
+a power of the $`L^2` norm of {lean}`ξ`, for every $`\varepsilon > 0`. -/
 private theorem setLIntegral_window_rpow_le {p : ℝ≥0} (hp : 2 < p) {ξ : ℝ × ℝ → F}
     (hξ : Continuous ξ) {A : ℝ≥0∞}
     (hA : ∀ z : ℝ × ℝ, ‖ξ z‖ₑ ^ (p : ℝ) ≤
@@ -466,7 +481,8 @@ private theorem setLIntegral_window_rpow_le {p : ℝ≥0} (hp : 2 < p) {ξ : ℝ
   rw [hθdef] at hyoung
   exact hint.trans (heq.symm.trans_le hyoung)
 
-/-- On the window `(c - 2, c + 2)`, the weight `w(s - c)` is at least `(1 + (2 δ)²)⁻¹`. -/
+/-- On the window $`(c - 2, c + 2)`, the weight $`w(s - c)` is at least $`(1 + (2 \delta)^2)^{-1}`.
+-/
 private theorem one_le_mul_weight {δ s c : ℝ} (hs : s ∈ Ioo (c - 2) (c + 2)) :
     1 ≤ (1 + (2 * δ) ^ 2) * weight δ (s - c) := by
   have h : (δ * (s - c)) ^ 2 ≤ (2 * δ) ^ 2 := by
@@ -475,8 +491,9 @@ private theorem one_le_mul_weight {δ s c : ℝ} (hs : s ∈ Ioo (c - 2) (c + 2)
   rw [weight, ← div_eq_mul_inv, one_le_div (by positivity)]
   linarith
 
-/-- The `L²` norm of `ξ` on the window of radius `2` about `c` is controlled by the weighted
-`L²` norm of `jet ξ`, since the weight `w(s - c)` is at least `(1 + (2 δ)²)⁻¹` there. -/
+/-- The $`L^2` norm of {lean}`ξ` on the window of radius $`2` about {lean}`c` is controlled by the
+weighted $`L^2` norm of {lean}`jet ξ`, since the weight $`w(s - c)` is at least
+$`(1 + (2 \delta)^2)^{-1}` there. -/
 private theorem setLIntegral_window_sq_le {ξ f : ℝ × ℝ → F} (hξ : ContDiff ℝ 1 ξ) {δ : ℝ}
     {C : ℝ≥0∞} (c : ℝ)
     (hw : eLpNorm (fun z ↦ weight δ (z.1 - c) • jet ξ z) 2 stripMeasure ≤
@@ -518,9 +535,9 @@ private theorem setLIntegral_window_sq_le {ξ f : ℝ × ℝ → F} (hξ : ContD
         rw [ENNReal.mul_rpow_of_nonneg _ _ zero_le_two, ENNReal.mul_rpow_of_nonneg _ _
           zero_le_two, mul_assoc]
 
-/-- **Hölder's inequality for the weight.** For the finite measure `ν = w(s - c)² ds dt`, of
-total mass `∫ w²`, the `L²` norm of `f` is at most `(∫ w²)^(1/2 - 1/p)` times its `Lᵖ` norm, so
-`‖w(s - c) f‖₂ᵖ ≤ (∫ w²)^(p/2 - 1) ∫ w(s - c)² ‖f‖ᵖ`. -/
+/-- *Hölder's inequality for the weight.* For the finite measure $`\nu = w(s - c)^2 ds dt`, of total
+mass $`\int w^2`, the $`L^2` norm of {lean}`f` is at most $`(\int w^2)^{1/2 - 1/p}` times its $`L^p`
+norm, so $`\|w(s - c) f\|_2^p \le (\int w^2)^{p/2 - 1} \int w(s - c)^2 \|f\|^p`. -/
 private theorem eLpNorm_weight_smul_rpow_le {p : ℝ≥0} (hp : 2 < p) {f : ℝ × ℝ → F}
     (hf : Continuous f) (δ c : ℝ) :
     eLpNorm (fun z ↦ weight δ (z.1 - c) • f z) 2 stripMeasure ^ (p : ℝ) ≤
@@ -565,11 +582,11 @@ private theorem eLpNorm_weight_smul_rpow_le {p : ℝ≥0} (hp : 2 < p) {f : ℝ 
     _ = _ := by rw [ENNReal.mul_rpow_of_nonneg _ _ p.coe_nonneg, ← ENNReal.rpow_mul, hexp,
           mul_comm]
 
-/-- **The `L²` norm on a window by Hölder's inequality.** If the weighted estimate
-`‖w_c jet ξ‖₂ ≤ C ‖w_c f‖₂` holds for the weight `w_c(s) = w(s - c)`, then the `L²` norm of `ξ` on
-the window of radius `2` about `c`, raised to the power `p / 2`, is at most a constant times
-`∫ w_c² ‖f‖ᵖ`: Hölder's inequality for the finite measure `w_c² ds dt`, whose total mass is
-`∫ w²`. -/
+/-- *The $`L^2` norm on a window by Hölder's inequality.* If the weighted estimate
+$`\|w_c \operatorname{jet}(\xi)\|_2 \le C \|w_c f\|_2` holds for the weight $`w_c(s) = w(s - c)`,
+then the $`L^2` norm of {lean}`ξ` on the window of radius $`2` about {lean}`c`, raised to the power
+$`p / 2`, is at most a constant times $`\int w_c^2 \|f\|^p`: Hölder's inequality for the finite
+measure $`w_c^2 ds dt`, whose total mass is $`\int w^2`. -/
 private theorem rpow_setLIntegral_window_sq_le {p : ℝ≥0} (hp : 2 < p) {ξ f : ℝ × ℝ → F}
     (hξ : ContDiff ℝ 1 ξ) (hf : Continuous f) {δ : ℝ} {C : ℝ≥0∞} (c : ℝ)
     (hw : eLpNorm (fun z ↦ weight δ (z.1 - c) • jet ξ z) 2 stripMeasure ≤
@@ -595,10 +612,11 @@ private theorem rpow_setLIntegral_window_sq_le {p : ℝ≥0} (hp : 2 < p) {ξ f 
         exact eLpNorm_weight_smul_rpow_le hp hf δ c
 
 omit [FiniteDimensional ℂ F] in
-/-- **The local estimate with a zeroth-order term.** For `D ξ = ∂s ξ + i ∂t ξ + B ξ` with
-`‖B‖ ≤ K`, the local estimate `TauCeti.CylinderSobolev.exists_setLIntegral_jet_le` bounds the
-`Lᵖ` norm of the jet on the window of radius `1` by the `Lᵖ` norms of `D ξ` and of `ξ` on the window
-of radius `2`. -/
+/-- *The local estimate with a zeroth-order term.* For
+$`D \xi = \partial s \xi + i \partial t \xi + B \xi` with $`\|B\| \le K`, the local estimate
+{name}`TauCeti.CylinderSobolev.exists_setLIntegral_jet_le` bounds the $`L^p` norm of the jet on the
+window of radius $`1` by the $`L^p` norms of $`D \xi` and of {lean}`ξ` on the window of radius $`2`.
+-/
 private theorem setLIntegral_window_jet_le {p : ℝ≥0} (hp : 1 < p)
     {M : ℝ × ℝ → F × F × F →L[ℝ] F} (hMc : Continuous M) {B : ℝ × ℝ → F →L[ℝ] F}
     (hM : ∀ z v, M z v = v.2.1 + I • v.2.2 + B z v.1) {K : ℝ≥0}
@@ -654,8 +672,8 @@ private theorem setLIntegral_window_jet_le {p : ℝ≥0} (hp : 1 < p)
           _ ≤ (a + b) * Dw + (a + b) * U := by gcongr <;> simp
     _ = A * (a + b) * (Dw + U) := by ring
 
-/-- **Averaging the weight over the centre.** For a measurable `g`, integrating
-`∫ w(s - c)² g` over the centre `c` gives `(∫ w²) ∫ g`. -/
+/-- *Averaging the weight over the centre.* For a measurable {lean}`g`, integrating
+$`\int w(s - c)^2 g` over the centre $`c` gives $`(\int w^2) \int g`. -/
 private theorem lintegral_lintegral_weight_mul {δ : ℝ} {g : ℝ × ℝ → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ c, ∫⁻ z, ENNReal.ofReal (weight δ (z.1 - c) ^ 2) * g z ∂stripMeasure =
       (∫⁻ u, ENNReal.ofReal (weight δ u ^ 2)) * ∫⁻ z, g z ∂stripMeasure := by
@@ -675,13 +693,14 @@ private theorem lintegral_lintegral_weight_mul {δ : ℝ} {g : ℝ × ℝ → �
 /-! ### The estimate on the cylinder -/
 
 omit [FiniteDimensional ℂ F] in
-/-- **Integrating the window estimates over the centre.** Let `J = ∫ ‖jet ξ‖ᵖ` be finite and
-`N = ∫ ‖f‖ᵖ`, and suppose that for every centre `c` the window estimates hold: `jet ξ` on the window
-of radius `1` is controlled by `f` and `ξ` on the window of radius `2`, the `Lᵖ` norm of `ξ` there
-by `ε` times that of the jet on the window of radius `3` plus a power of the `L²` norm of `ξ`, and
-that power by `∫ w_c² ‖f‖ᵖ`. Integrating over `c` turns windows of radius `r` into `2 r` times the
-whole strip and `∫ w_c²` into `∫ w²`, and if `6 A ε A' ≤ 1` the jet term on the right is absorbed:
-`J ≤ (4 A + A E K I) N`. -/
+/-- *Integrating the window estimates over the centre.* Let
+$`J = \int \|\operatorname{jet}(\xi)\|^p` be finite and $`N = \int \|f\|^p`, and suppose that for
+every centre $`c` the window estimates hold: {lean}`jet ξ` on the window of radius $`1` is
+controlled by {lean}`f` and {lean}`ξ` on the window of radius $`2`, the $`L^p` norm of {lean}`ξ`
+there by {lean}`ε` times that of the jet on the window of radius $`3` plus a power of the $`L^2`
+norm of {lean}`ξ`, and that power by $`\int w_c^2 \|f\|^p`. Integrating over $`c` turns windows of
+radius $`r` into $`2 r` times the whole strip and $`\int w_c^2` into $`\int w^2`, and if
+$`6 A \varepsilon A' \le 1` the jet term on the right is absorbed: $`J \le (4 A + A E K I) N`. -/
 private theorem lintegral_jet_rpow_le_of_window {p : ℝ≥0} {ξ f : ℝ × ℝ → F}
     (hξ : ContDiff ℝ 1 ξ) (hf : Continuous f) {δ : ℝ} {A A' ε E K I : ℝ≥0∞}
     (hA : A ≠ ∞) (hE : E ≠ ∞) (hK : K ≠ ∞) (hεA : A * (ε * A') * 6 ≤ 1)
@@ -733,11 +752,13 @@ private theorem lintegral_jet_rpow_le_of_window {p : ℝ≥0} {ξ f : ℝ × ℝ
       _ = J + (A * 4 + A * E * K * I) * N := by rw [one_mul]
   exact (ENNReal.add_le_add_iff_left hJ).1 habs
 
-/-- **The `W^{1,p}` estimate from the `W^{1,2}` estimate.** Let `F` be a finite-dimensional complex
-inner product space and `D ξ = M (jet ξ) = ∂s ξ + i ∂t ξ + B ξ` a first-order operator on the
-cylinder with continuous coefficient field and bounded zeroth-order term `‖B‖ ≤ K`. If `D` bounds
-the `W^{1,2}` norm of every test section, `‖jet ξ‖₂ ≤ C₀ ‖D ξ‖₂`, then for every `2 < p < ∞` it
-bounds the `W^{1,p}` norm: `‖jet ξ‖_p ≤ C ‖D ξ‖_p`. -/
+/-- *The $`W^{1,p}` estimate from the $`W^{1,2}` estimate.* Let {lean}`F` be a finite-dimensional
+complex inner product space and
+$`D(\xi) = M(\operatorname{jet}(\xi)) = \partial s(\xi) + i \partial t(\xi) + B(\xi)` a first-order
+operator on the cylinder with continuous coefficient field and bounded zeroth-order term
+$`\|B\| \le K`. If $`D` bounds the $`W^{1,2}` norm of every test section,
+$`\|\operatorname{jet}(\xi)\|_2 \le C_0 \|D(\xi)\|_2`, then for every $`2 < p < \infty` it bounds
+the $`W^{1,p}` norm: $`\|\operatorname{jet}(\xi)\|_p \le C \|D(\xi)\|_p`. -/
 theorem exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt {M : ℝ × ℝ → F × F × F →L[ℝ] F}
     (hMc : Continuous M) {B : ℝ × ℝ → F →L[ℝ] F}
     (hM : ∀ z v, M z v = v.2.1 + I • v.2.2 + B z v.1) {K : ℝ≥0}
@@ -801,8 +822,8 @@ section W1p
 
 variable {M : ℝ × ℝ → F × F × F →L[ℝ] F} {B : ℝ × ℝ → F →L[ℝ] F} {K C₀ : ℝ≥0}
 
-/-- The coefficient field `(a, b, c) ↦ b + i c + B a` with `‖B‖ ≤ K` on the strip is essentially
-bounded on the strip. -/
+/-- The coefficient field $`(a, b, c) \mapsto b + i c + B a` with $`\|B\| \le K` on the strip is
+essentially bounded on the strip. -/
 private theorem memLp_top_of_forall_eq_add (hMc : Continuous M)
     (hM : ∀ z v, M z v = v.2.1 + I • v.2.2 + B z v.1)
     (hBK : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ‖B z‖ ≤ K) : MemLp M ∞ stripMeasure := by
@@ -816,10 +837,10 @@ private theorem memLp_top_of_forall_eq_add (hMc : Continuous M)
 
 variable [Fact (1 ≤ (p : ℝ≥0∞))]
 
-/-- **The `W^{1,p}` estimate on `W^{1,p}(ℝ × S¹, F)`.** Under the hypotheses of
-`TauCeti.CylinderSobolev.exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt`, the realization of
-`D ξ = ∂s ξ + i ∂t ξ + B ξ` on `W^{1,p}(ℝ × S¹, F)`, `2 < p < ∞`, is bounded below:
-`‖x‖ ≤ C ‖D x‖`. -/
+/-- *The $`W^{1,p}` estimate on $`W^{1,p}(\mathbb{R} \times S^1, F)`.* Under the hypotheses of
+{name}`TauCeti.CylinderSobolev.exists_eLpNorm_jet_le_mul_eLpNorm_of_two_lt`, the realization of
+$`D \xi = \partial s \xi + i \partial t \xi + B \xi` on $`W^{1,p}(\mathbb{R} \times S^1, F)`,
+$`2 < p < \infty`, is bounded below: $`\|x\| \le C \|D x\|`. -/
 theorem exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] (hMc : Continuous M)
     (hM : ∀ z v, M z v = v.2.1 + I • v.2.2 + B z v.1)
@@ -846,8 +867,9 @@ theorem exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt {p : 
     (hC ξ ξ.property)
 
 /-- Under the hypotheses of
-`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`, the
-realization on `W^{1,p}(ℝ × S¹, F)` of `D ξ = ∂s ξ + i ∂t ξ + B ξ` is injective. -/
+{name}`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`,
+the realization on $`W^{1,p}(\mathbb{R} \times S^1, F)` of
+$`D \xi = \partial s \xi + i \partial t \xi + B \xi` is injective. -/
 theorem injective_jetOperator_comp_subtypeL_of_two_lt {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     (hMc : Continuous M) (hM : ∀ z v, M z v = v.2.1 + I • v.2.2 + B z v.1)
     (hBK : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ‖B z‖ ≤ K)
@@ -859,8 +881,9 @@ theorem injective_jetOperator_comp_subtypeL_of_two_lt {p : ℝ≥0} [Fact (1 ≤
   (ContinuousLinearMap.antilipschitz_of_bound _ hC).injective
 
 /-- Under the hypotheses of
-`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`, the
-realization on `W^{1,p}(ℝ × S¹, F)` of `D ξ = ∂s ξ + i ∂t ξ + B ξ` has closed range. -/
+{name}`TauCeti.CylinderSobolev.exists_forall_norm_le_mul_norm_jetOperator_comp_subtypeL_of_two_lt`,
+the realization on $`W^{1,p}(\mathbb{R} \times S^1, F)` of
+$`D \xi = \partial s \xi + i \partial t \xi + B \xi` has closed range. -/
 theorem isClosed_range_jetOperator_comp_subtypeL_of_two_lt {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))]
     (hMc : Continuous M) (hM : ∀ z v, M z v = v.2.1 + I • v.2.2 + B z v.1)
     (hBK : ∀ z ∈ (univ : Set ℝ) ×ˢ Icc 0 1, ‖B z‖ ≤ K)

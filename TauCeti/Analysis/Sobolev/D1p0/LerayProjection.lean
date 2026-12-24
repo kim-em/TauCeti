@@ -8,21 +8,26 @@ module
 public import TauCeti.Analysis.PDE.Incompressible.LerayProjection.Lp
 public import TauCeti.Analysis.Sobolev.D1p0.Basic
 import TauCeti.Analysis.Sobolev.D1p0.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `D^{1,p}_0(E)` and the kernel of the Leray projection
+# $`D^{1,p}_0(E)` and the kernel of the Leray projection
 
-Let `E` be a finite-dimensional real inner product space and let `1 < p < ∞`. The kernel of the
-Leray projection `ℙ` on `Lᵖ(E; E)` (`TauCeti.lerayProjectionLp`) is the closure of the gradients of
-test functions (`TauCeti.ker_lerayProjectionLp`), and the homogeneous Sobolev space
-`D^{1,p}_0(E)` (`TauCeti.D1p0`) is the same closure, taken inside `Lᵖ(volume.restrict ⊤; E)`. This
-file records the two resulting inclusions.
+Let $`E` be a finite-dimensional real inner product space and let $`1 < p < \infty`. The kernel of
+the Leray projection $`\mathbb{P}` on $`L^p(E; E)` ({name}`TauCeti.lerayProjectionLp`) is the
+closure of the gradients of test functions ({name}`TauCeti.ker_lerayProjectionLp`), and the
+homogeneous Sobolev space $`D^{1,p}_0(E)` ({name}`TauCeti.D1p0`) is the same closure, taken inside
+$`L^p(\operatorname{volume}|_{\top}; E)`. This file records the two resulting inclusions.
 
 ## Main declarations
 
-* `TauCeti.lerayProjectionLp_eq_zero_of_ae_eq_d1p0`: `ℙ` annihilates `D^{1,p}_0(E)`.
-* `TauCeti.ker_lerayProjectionLp_le_comap_d1p0Submodule`: the kernel of `ℙ` lies in
-  `D^{1,p}_0(E)`. For `p = 2` this is `TauCeti.wassersteinTangentSpace_le_comap_d1p0Submodule`.
+* {forward}`TauCeti.lerayProjectionLp_eq_zero_of_ae_eq_d1p0`: $`\mathbb{P}` annihilates
+  $`D^{1,p}_0(E)`.
+* {forward}`TauCeti.ker_lerayProjectionLp_le_comap_d1p0Submodule`: the kernel of $`\mathbb{P}` lies
+  in $`D^{1,p}_0(E)`. For $`p = 2` this is
+  {name (scope := "TauCeti.Analysis.Sobolev.D1p0.Wasserstein")}`TauCeti.wassersteinTangentSpace_le_comap_d1p0Submodule`.
 -/
 
 public section
@@ -37,9 +42,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The Leray projection annihilates `D^{1,p}_0(E)`.** Every element of the homogeneous Sobolev
-space `D^{1,p}_0(E)` is a weak gradient on the whole space, so for `1 < p < ∞` the Leray projection
-on `Lᵖ(E; E)` sends its gradient field to `0`. -/
+/-- *The Leray projection annihilates $`D^{1,p}_0(E)`.* Every element of the homogeneous Sobolev
+space $`D^{1,p}_0(E)` is a weak gradient on the whole space, so for $`1 < p < \infty` the Leray
+projection on $`L^p(E; E)` sends its gradient field to $`0`. -/
 theorem lerayProjectionLp_eq_zero_of_ae_eq_d1p0 (hp₁ : 1 < p) (hp : p ≠ ∞)
     (u : D1p0 (volume : Measure E) ⊤ p) {w : Lp E p (volume : Measure E)}
     (hw : w =ᵐ[volume] (u : Lp E p (volume.restrict ((⊤ : Opens E) : Set E)))) :
@@ -49,12 +54,13 @@ theorem lerayProjectionLp_eq_zero_of_ae_eq_d1p0 (hp₁ : 1 < p) (hp : p ≠ ∞)
   filter_upwards [ae_restrict_of_ae hw] with x hx
   rw [hx]
 
-/-- **The closure of the test gradients in `Lᵖ` lies in `D^{1,p}_0(E)`.** For `1 < p < ∞`, the
-kernel of the Leray projection on `Lᵖ(E; E)`, which is the closure of the test gradients
-(`TauCeti.ker_lerayProjectionLp`), lands in `D^{1,p}_0(E)` once moved to
-`Lᵖ(volume.restrict ⊤; E)`, where that space lives. For `p = 2` the kernel is
-`TauCeti.wassersteinTangentSpace` and this is
-`TauCeti.wassersteinTangentSpace_le_comap_d1p0Submodule`. -/
+/-- *The closure of the test gradients in $`L^p` lies in $`D^{1,p}_0(E)`.* For $`1 < p < \infty`,
+the kernel of the Leray projection on $`L^p(E; E)`, which is the closure of the test gradients
+({name}`TauCeti.ker_lerayProjectionLp`), lands in $`D^{1,p}_0(E)` once moved to
+$`L^p(\operatorname{volume}|_{\top}; E)`, where that space lives. For $`p = 2` the kernel is
+{name}`TauCeti.wassersteinTangentSpace` and this is
+{name (scope := "TauCeti.Analysis.Sobolev.D1p0.Wasserstein")}`TauCeti.wassersteinTangentSpace_le_comap_d1p0Submodule`.
+-/
 theorem ker_lerayProjectionLp_le_comap_d1p0Submodule (hp₁ : 1 < p) (hp : p ≠ ∞) :
     (lerayProjectionLp (E := E) hp₁ hp).ker ≤
       (d1p0Submodule (volume : Measure E) ⊤ p).toSubmodule.comap

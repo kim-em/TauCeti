@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local bounds for mixed-exponent products at every order
 
-Let `p > 2`, `1 < q ≤ p` and let `Ω` be an open planar domain. Fix real normed spaces `F`, `G`
-and `H` with `F` and `G` finite-dimensional and `H` complete. For every `k`, on a set `U` whose
-closure is compact and contained in `Ω`, there is a constant `C` such that for every continuous
-bilinear map `B : F × G → H`
-`‖B(f, g)‖_{W^{k+1,q}(U)} ≤ C ‖B‖ ‖f‖_{W^{k+1,p}(Ω)} ‖g‖_{W^{k+1,q}(Ω)}`.
-This is the local bound that accompanies the membership statement
-`TauCeti.MemWkpLoc.bilin_succ`; at `q = p` it is the local bound for the algebra property of
-`W^{k+1,p}_loc`. The constant depends on the spaces, the exponents, the order and the sets, and is
-uniform in `B`, `f` and `g`. No membership hypothesis is needed: the bound holds trivially when a
-norm on the right is infinite.
+Let $`p > 2`, $`1 < q \le p` and let $`\Omega` be an open planar domain. Fix real normed spaces
+$`F`, $`G` and $`H` with $`F` and $`G` finite-dimensional and $`H` complete. For every $`k`, on a
+set $`U` whose closure is compact and contained in $`\Omega`, there is a constant $`C` such that for
+every continuous bilinear map $`B : F \times G \to H`
+$`\|B(f, g)\|_{W^{k+1,q}(U)} \le C \|B\| \|f\|_{W^{k+1,p}(\Omega)} \|g\|_{W^{k+1,q}(\Omega)}`. This
+is the local bound that accompanies the membership statement
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.Higher")}`TauCeti.MemWkpLoc.bilin_succ`;
+at $`q = p` it is the local bound for the algebra property of $`W^{k+1,p}_{\mathrm{loc}}`. The
+constant depends on the spaces, the exponents, the order and the sets, and is uniform in $`B`, $`f`
+and $`g`. No membership hypothesis is needed: the bound holds trivially when a norm on the right is
+infinite.
 
-The proof is by induction on `k`, starting from the order-one bound
-`TauCeti.exists_eLpNormWkp_one_bilin_le`. By the weak Leibniz rule the weak derivative of
-`B(f, g)` is `B(Df, g) + B(f, Dg)`, a sum of two products of the same kind for the bilinear maps
-`B.precompL ℂ` and `B.precompR ℂ`, whose operator norms are at most `‖B‖`.
+The proof is by induction on $`k`, starting from the order-one bound
+{name}`TauCeti.exists_eLpNormWkp_one_bilin_le`. By the weak Leibniz rule the weak derivative of
+$`B(f, g)` is $`B(Df, g) + B(f, Dg)`, a sum of two products of the same kind for the bilinear maps
+{name}`ContinuousLinearMap.precompL` of $`B` over {lean}`ℂ` and {name}`ContinuousLinearMap.precompR`
+of $`B` over {lean}`ℂ`, whose operator norms are at most $`\|B\|`.
 
 ## Main declarations
 
-* `TauCeti.exists_eLpNormWkp_succ_bilin_le`: the bound at every positive order.
-* `TauCeti.eLpNormWkp_succ_bilin_le_of_hasWeakFDerivOn`: its Leibniz step, which takes the bounds
-  for `B(f, g)` in `L^q` and for the two terms of its weak derivative as hypotheses.
-* `TauCeti.exists_eLpNormWkp_succ_clm_apply_le`: the field form `z ↦ A z (u z)` for a coefficient
-  field `A` of linear maps.
-* `TauCeti.exists_eLpNormWkp_clm_apply_le_mul_eLpNormWkp_succ`: the field form at every order `k`
-  with one more derivative on `u`, including `k = 0`.
-* `TauCeti.exists_eLpNormWkp_succ_compL_le`: the composition form `z ↦ A z ∘L T z`, for
-  finite-dimensional `H`.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_bilin_le`: the bound at every positive order.
+* {forward}`TauCeti.eLpNormWkp_succ_bilin_le_of_hasWeakFDerivOn`: its Leibniz step, which takes the
+  bounds for $`B(f, g)` in $`L^q` and for the two terms of its weak derivative as hypotheses.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_clm_apply_le`: the field form $`z \mapsto A(z)(u(z))` for
+  a coefficient field $`A` of linear maps.
+* {forward}`TauCeti.exists_eLpNormWkp_clm_apply_le_mul_eLpNormWkp_succ`: the field form at every
+  order $`k` with one more derivative on $`u`, including $`k = 0`.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_compL_le`: the composition form
+  $`z \mapsto A(z) \circ T(z)`, for finite-dimensional $`H`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.1.19.
 -/
 
@@ -57,12 +62,13 @@ variable {F G H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   {Ω : Opens ℂ} {p q : ℝ≥0}
 
-/-- **The Leibniz step of the local product bounds.** Let `1 ≤ q` and let
-`B(Df, g) + B(f, Dg)` be a weak derivative of `B(f, g)` on `interior U`. If
-`‖B(f, g)‖_{L^q(U)} ≤ C₀ ‖B‖ X Y` and the two terms are bounded in `W^{k,q}(U)` by
-`Cl ‖B‖ X Y` and `Cr ‖B‖ X Y`, then
-`‖B(f, g)‖_{W^{k+1,q}(U)} ≤ (C₀ + Cl + Cr + 1) ‖B‖ X Y`. This is the inductive step of
-`TauCeti.exists_eLpNormWkp_succ_bilin_le` and of the bounds for `kp > 2`. -/
+/-- *The Leibniz step of the local product bounds.* Let $`1 \le q` and let $`B(Df, g) + B(f, Dg)` be
+a weak derivative of $`B(f, g)` on {lean}`interior U`. If $`\|B(f, g)\|_{L^q(U)} \le C_0 \|B\| X Y`
+and the two terms are bounded in $`W^{k,q}(U)` by $`\operatorname{Cl} \|B\| X Y` and
+$`\operatorname{Cr} \|B\| X Y`, then
+$`\|B(f, g)\|_{W^{k+1,q}(U)} \le (C_0 + \operatorname{Cl} + \operatorname{Cr} + 1) \|B\| X Y`. This
+is the inductive step of {forward}`TauCeti.exists_eLpNormWkp_succ_bilin_le` and of the bounds for
+$`kp > 2`. -/
 theorem eLpNormWkp_succ_bilin_le_of_hasWeakFDerivOn {F G H : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup H]
     [NormedSpace ℝ H] (B : F →L[ℝ] G →L[ℝ] H) {q : ℝ≥0∞} (hq : 1 ≤ q) {U : Set ℂ} {k : ℕ}
@@ -86,13 +92,14 @@ theorem eLpNormWkp_succ_bilin_le_of_hasWeakFDerivOn {F G H : Type*} [NormedAddCo
     _ = ↑(C₀ + Cl + Cr) * ‖B‖ₑ * X * Y := by push_cast; ring
     _ ≤ _ := by gcongr ?_ * _ * _ * _; exact_mod_cast le_self_add
 
-/-- **Local bound for mixed-exponent products at every positive order.** Fix real normed spaces
-`F`, `G` and `H` with `F` and `G` finite-dimensional and `H` complete. For `p > 2`, `1 < q ≤ p`,
-every `k` and a set `U` whose closure is compact and contained in `Ω`, there is a constant `C`
-such that `‖B(f, g)‖_{W^{k+1,q}(U)} ≤ C ‖B‖ ‖f‖_{W^{k+1,p}(Ω)} ‖g‖_{W^{k+1,q}(Ω)}` for every
-continuous bilinear map `B : F →L[ℝ] G →L[ℝ] H` and all `f : ℂ → F` and `g : ℂ → G`. At `k = 0`
-this is `TauCeti.exists_eLpNormWkp_one_bilin_le`; at `q = p` it is the local bound for the algebra
-property of `W^{k+1,p}_loc`. -/
+/-- *Local bound for mixed-exponent products at every positive order.* Fix real normed spaces
+{lean}`F`, {lean}`G` and {lean}`H` with {lean}`F` and {lean}`G` finite-dimensional and {lean}`H`
+complete. For $`p > 2`, $`1 < q \le p`, every {lean}`k` and a set {lean}`U` whose closure is compact
+and contained in {lean}`Ω`, there is a constant $`C` such that
+$`\|B(f, g)\|_{W^{k+1,q}(U)} \le C \|B\| \|f\|_{W^{k+1,p}(\Omega)} \|g\|_{W^{k+1,q}(\Omega)}` for
+every continuous bilinear map $`B` of type {lean}`F →L[ℝ] G →L[ℝ] H` and all $`f : \mathbb{C} \to F`
+and $`g : \mathbb{C} \to G`. At $`k = 0` this is {name}`TauCeti.exists_eLpNormWkp_one_bilin_le`; at
+$`q = p` it is the local bound for the algebra property of $`W^{k+1,p}_{\mathrm{loc}}`. -/
 theorem exists_eLpNormWkp_succ_bilin_le [CompleteSpace H] (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p)
     (k : ℕ) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (B : F →L[ℝ] G →L[ℝ] H) (f : ℂ → F) (g : ℂ → G),
@@ -137,12 +144,14 @@ theorem exists_eLpNormWkp_succ_bilin_le [CompleteSpace H] (hp : 2 < p) (hq : 1 <
       ((hCr (B.precompR ℂ) f Dg).trans
         (by gcongr; exact eNorm_le_iff_norm_le.2 (B.norm_precompR_le ℂ)))
 
-/-- **Local bound for coefficient fields acting on local Sobolev maps.** Fix finite-dimensional
-real normed spaces `F` and `G`. For `p > 2`, `1 < q ≤ p`, every `k` and a set `U` whose closure
-is compact and contained in `Ω`, there is a constant `C` such that
-`‖z ↦ A z (u z)‖_{W^{k+1,q}(U)} ≤ C ‖A‖_{W^{k+1,p}(Ω)} ‖u‖_{W^{k+1,q}(Ω)}` for every
-coefficient field `A : ℂ → F →L[ℝ] G` and every `u : ℂ → F`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.clm_apply_succ`. -/
+/-- *Local bound for coefficient fields acting on local Sobolev maps.* Fix finite-dimensional real
+normed spaces {lean}`F` and {lean}`G`. For $`p > 2`, $`1 < q \le p`, every {lean}`k` and a set
+{lean}`U` whose closure is compact and contained in {lean}`Ω`, there is a constant $`C` such that
+$`\|z \mapsto A(z)(u(z))\|_{W^{k+1,q}(U)} \le C \|A\|_{W^{k+1,p}(\Omega)} \|u\|_{W^{k+1,q}(\Omega)}`
+for every coefficient field $`A` of type {lean}`ℂ → F →L[ℝ] G` and every $`u : \mathbb{C} \to F`.
+This is the bound that accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.Higher")}`TauCeti.MemWkpLoc.clm_apply_succ`.
+-/
 theorem exists_eLpNormWkp_succ_clm_apply_le (hp : 2 < p) (hq : 1 < q) (hqp : q ≤ p) (k : ℕ)
     {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (A : ℂ → F →L[ℝ] G) (u : ℂ → F),
@@ -153,12 +162,13 @@ theorem exists_eLpNormWkp_succ_clm_apply_le (hp : 2 < p) (hq : 1 < q) (hqp : q �
   exact ⟨C, fun A u => le_mul_mul_of_le_mul_eNorm_mul_mul ContinuousLinearMap.norm_id_le
     (hC (ContinuousLinearMap.id ℝ (F →L[ℝ] G)) A u)⟩
 
-/-- **Local bound for coefficient fields with one derivative to spare.** Fix finite-dimensional
-real normed spaces `F` and `G`. For `p > 2`, `1 < q ≤ p`, every `k` and a set `U` whose closure is
-compact and contained in `Ω`, there is a constant `C` such that
-`‖z ↦ A z (u z)‖_{W^{k,q}(U)} ≤ C ‖A‖_{W^{k,p}(Ω)} ‖u‖_{W^{k+1,q}(Ω)}` for every coefficient field
-`A : ℂ → F →L[ℝ] G` and every `u : ℂ → F`. At `k = 0` the extra derivative of `u` makes `u`
-integrable to the exponent conjugate to `p` relative to `q`. -/
+/-- *Local bound for coefficient fields with one derivative to spare.* Fix finite-dimensional real
+normed spaces {lean}`F` and {lean}`G`. For $`p > 2`, $`1 < q \le p`, every {lean}`k` and a set
+{lean}`U` whose closure is compact and contained in {lean}`Ω`, there is a constant $`C` such that
+$`\|z \mapsto A(z)(u(z))\|_{W^{k,q}(U)} \le C \|A\|_{W^{k,p}(\Omega)} \|u\|_{W^{k+1,q}(\Omega)}` for
+every coefficient field $`A` of type {lean}`ℂ → F →L[ℝ] G` and every $`u : \mathbb{C} \to F`. At
+$`k = 0` the extra derivative of $`u` makes $`u` integrable to the exponent conjugate to {lean}`p`
+relative to {lean}`q`. -/
 theorem exists_eLpNormWkp_clm_apply_le_mul_eLpNormWkp_succ (hp : 2 < p) (hq : 1 < q)
     (hqp : q ≤ p) (k : ℕ) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (A : ℂ → F →L[ℝ] G) (u : ℂ → F),
@@ -178,12 +188,15 @@ theorem exists_eLpNormWkp_clm_apply_le_mul_eLpNormWkp_succ (hp : 2 < p) (hq : 1 
     obtain ⟨C, hC⟩ := exists_eLpNormWkp_succ_clm_apply_le (F := F) (G := G) hp hq hqp k hU hUΩ
     exact ⟨C, fun A u => (hC A u).trans (by gcongr; exact eLpNormWkp_mono_order k.succ.le_succ)⟩
 
-/-- **Local bound for compositions of local Sobolev fields of linear maps.** Fix
-finite-dimensional real normed spaces `F`, `G` and `H`. For `p > 2`, `1 < q ≤ p`, every `k` and a
-set `U` whose closure is compact and contained in `Ω`, there is a constant `C` such that
-`‖z ↦ A z ∘L T z‖_{W^{k+1,q}(U)} ≤ C ‖A‖_{W^{k+1,p}(Ω)} ‖T‖_{W^{k+1,q}(Ω)}` for all fields
-`A : ℂ → G →L[ℝ] H` and `T : ℂ → F →L[ℝ] G`. This is the bound that accompanies
-`TauCeti.MemWkpLoc.compL_succ`. -/
+/-- *Local bound for compositions of local Sobolev fields of linear maps.* Fix finite-dimensional
+real normed spaces {lean}`F`, {lean}`G` and {lean}`H`. For $`p > 2`, $`1 < q \le p`, every {lean}`k`
+and a set {lean}`U` whose closure is compact and contained in {lean}`Ω`, there is a constant $`C`
+such that
+$`\|z \mapsto A(z) \circ T(z)\|_{W^{k+1,q}(U)} \le C \|A\|_{W^{k+1,p}(\Omega)} \|T\|_{W^{k+1,q}(\Omega)}`
+for all fields $`A` of type {lean}`ℂ → G →L[ℝ] H` and $`T` of type {lean}`ℂ → F →L[ℝ] G`. This is
+the bound that accompanies
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Multiplication.Higher")}`TauCeti.MemWkpLoc.compL_succ`.
+-/
 theorem exists_eLpNormWkp_succ_compL_le [FiniteDimensional ℝ H] (hp : 2 < p) (hq : 1 < q)
     (hqp : q ≤ p) (k : ℕ) {U : Set ℂ} (hU : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) :
     ∃ C : ℝ≥0, ∀ (A : ℂ → G →L[ℝ] H) (T : ℂ → F →L[ℝ] G),

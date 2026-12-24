@@ -10,34 +10,39 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Sobolev.Mollification.GraphNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Restrict
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smooth compactly supported functions are dense in `W^{k,p}(E; X)`
+# Smooth compactly supported functions are dense in $`W^{k,p}(E; X)`
 
-Let `E` be a finite-dimensional real normed space with an additive Haar measure `μ`, `X` a real
-Banach space and `1 ≤ p < ∞`. This file shows that the elements of the Banach-valued Sobolev space
-`W^{k,p}(E; X)` of every order `k`, realized as the iterated weak-derivative graph
-`TauCeti.sobolevGraph μ ⊤ p X k`, with a smooth compactly supported representative are dense
-(`TauCeti.dense_setOf_exists_contDiff_hasCompactSupport_sobolevGraph`). A closed property of the
-graph that holds for those elements therefore holds for all of them
-(`TauCeti.sobolevGraph_induction_on_contDiff_hasCompactSupport`). This generalizes the first-order
-statement `TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport` to every order.
-No finite dimensionality of `X` is assumed.
+Let $`E` be a finite-dimensional real normed space with an additive Haar measure $`\mu`, $`X` a real
+Banach space and $`1 \le p < \infty`. This file shows that the elements of the Banach-valued Sobolev
+space $`W^{k,p}(E; X)` of every order $`k`, realized as the iterated weak-derivative graph
+{name}`TauCeti.sobolevGraph` over the whole space ($`\Omega = E`) at order $`k`, with a smooth
+compactly supported representative are dense
+({forward}`TauCeti.dense_setOf_exists_contDiff_hasCompactSupport_sobolevGraph`). A closed property
+of the graph that holds for those elements therefore holds for all of them
+({forward}`TauCeti.sobolevGraph_induction_on_contDiff_hasCompactSupport`). This generalizes the
+first-order statement
+{name (scope := "TauCeti.Analysis.Sobolev.GraphStep.Density")}`TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`
+to every order. No finite dimensionality of $`X` is assumed.
 
 For the density, the smooth compactly supported functions given by mollification and cutoff
-(`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph`) approximate a function
-in the graph norm of every constant-coefficient operator whose distributional image of the function
-lies in `Lᵖ`. This includes each iterated directional derivative of order at most `k`, and
-convergence of all of those is convergence in the graph
-(`TauCeti.tendsto_sobolevGraph_iff_sobolevGraphIteratedLineDerivL`). Each approximant is placed in
-the graph through its classical derivatives
-(`TauCeti.exists_sobolevGraph_value_ae_eq_of_contDiffOn`).
+({name}`MeasureTheory.MemLp.exists_seq_contDiff_hasCompactSupport_tendsto_graph`) approximate a
+function in the graph norm of every constant-coefficient operator whose distributional image of the
+function lies in $`L^p`. This includes each iterated directional derivative of order at most $`k`,
+and convergence of all of those is convergence in the graph
+({name}`TauCeti.tendsto_sobolevGraph_iff_sobolevGraphIteratedLineDerivL`). Each approximant is
+placed in the graph through its classical derivatives
+({name}`TauCeti.exists_sobolevGraph_value_ae_eq_of_contDiffOn`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.3 (approximation by mollification and cutoff,
+* L. C. Evans, _Partial Differential Equations_, §5.3 (approximation by mollification and cutoff,
   for scalar Sobolev functions).
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces, Volume I_,
   Section 2.5 (weak derivatives of Bochner functions).
 -/
 
@@ -57,9 +62,10 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {X : Type v} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Density of smooth compactly supported functions in `W^{k,p}(E; X)`.** For a real Banach space
-`X`, `1 ≤ p < ∞` and every order `k`, the elements of the graph of order `k` on the whole space
-that are represented by a smooth compactly supported function are dense. -/
+/-- *Density of smooth compactly supported functions in $`W^{k,p}(E; X)`.* For a real Banach space
+{lean}`X`, $`1 \le p < \infty` and every order {lean}`k`, the elements of the graph of order
+{lean}`k` on the whole space that are represented by a smooth compactly supported function are
+dense. -/
 theorem dense_setOf_exists_contDiff_hasCompactSupport_sobolevGraph (hp : p ≠ ∞) (k : ℕ) :
     Dense {w : (sobolevGraph μ ⊤ p X k).Carrier | ∃ φ : E → X, ContDiff ℝ (⊤ : ℕ∞) φ ∧
       HasCompactSupport φ ∧ (sobolevGraph μ ⊤ p X k).value w =ᵐ[μ] φ} := fun u => by
@@ -96,10 +102,10 @@ theorem dense_setOf_exists_contDiff_hasCompactSupport_sobolevGraph (hp : p ≠ �
   rw [eLpNorm_congr_ae ((hwD j n h v).sub (ae_eq_refl _)), eLpNorm_restrict_coe_opens_top]
   simp only [Finset.univ_unique, Finset.sum_singleton, ContinuousLinearMap.id_apply]
 
-/-- **Induction on smooth compactly supported functions in `W^{k,p}(E; X)`.** For a real Banach
-space `X`, `1 ≤ p < ∞` and every order `k`, a closed property of the graph of order `k` on the
-whole space that holds for every element represented by a smooth compactly supported function
-holds for every element. -/
+/-- *Induction on smooth compactly supported functions in $`W^{k,p}(E; X)`.* For a real Banach space
+{lean}`X`, $`1 \le p < \infty` and every order {lean}`k`, a closed property of the graph of order
+{lean}`k` on the whole space that holds for every element represented by a smooth compactly
+supported function holds for every element. -/
 theorem sobolevGraph_induction_on_contDiff_hasCompactSupport (hp : p ≠ ∞) {k : ℕ}
     {P : (sobolevGraph μ ⊤ p X k).Carrier → Prop} (u : (sobolevGraph μ ⊤ p X k).Carrier)
     (hP : IsClosed {u | P u})

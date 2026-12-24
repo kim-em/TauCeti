@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.FlatTrace
 public import TauCeti.Analysis.Sobolev.Trace.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a half-space trace to the diameter of a half-disc
@@ -18,9 +21,9 @@ restrictions of ambient test functions and using their density in half-space Sob
 
 ## Main declaration
 
-* `TauCeti.W1p.halfDiscFlatTrace_restrictL_ae_eq_halfSpaceTrace`: the flat trace of a restricted
-  half-space function agrees almost everywhere on the diameter with its half-space trace in
-  tangential coordinates.
+* {forward}`TauCeti.W1p.halfDiscFlatTrace_restrictL_ae_eq_halfSpaceTrace`: the flat trace of a
+  restricted half-space function agrees almost everywhere on the diameter with its half-space trace
+  in tangential coordinates.
 -/
 
 public section

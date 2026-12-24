@@ -8,51 +8,63 @@ module
 public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic
 import TauCeti.Analysis.Sobolev.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication of first-order Sobolev fields by smooth functions
 
-Let `ψ` be a real function, smooth on an open set `Ω` of a finite-dimensional real normed space,
-with `ψ` and its derivative bounded on `Ω`. Multiplication by `ψ` acts on the first-order
-weak-derivative graph `W^{1,p}(Ω, F) = TauCeti.WeakDerivStep mu Ω p (id)` over `Lᵖ(Ω, F)`: by the
-Leibniz rule for weak derivatives (`TauCeti.HasWeakFDerivOn.contDiffOn_smul`), the field `ψ u` has
-weak derivative
+Let $`\psi` be a real function, smooth on an open set $`\Omega` of a finite-dimensional real normed
+space, with $`\psi` and its derivative bounded on $`\Omega`. Multiplication by $`\psi` acts on the
+first-order weak-derivative graph
+$`W^{1,p}(\Omega, F) = \operatorname{WeakDerivStep}(\mu, \Omega, p, \operatorname{id})`
+({name}`TauCeti.WeakDerivStep`) over $`L^p(\Omega, F)`: by the Leibniz rule for weak derivatives
+({name}`TauCeti.HasWeakFDerivOn.contDiffOn_smul`), the field $`\psi u` has weak derivative
 
-`D(ψ u) = ψ Du + Dψ ⊗ u`, that is, `v ↦ ψ Du v + (Dψ v) u`.
+$`D(\psi u) = \psi Du + D\psi \otimes u`, that is, $`v \mapsto \psi Du(v) + (D\psi(v)) u`.
 
-This file packages it as a bounded linear map (`TauCeti.WeakDerivStep.smulLeftCLM`) and bounds
-its norm by `√2 C₀ + C₁`, for bounds `C₀` on `|ψ|` and `C₁` on `‖Dψ‖`
-(`TauCeti.WeakDerivStep.norm_smulLeftCLM_apply_le`). Multiplication by cutoff functions is how
-operators are localized and spliced together, with the derivative of the cutoff measuring the
+This file packages it as a bounded linear map ({forward}`TauCeti.WeakDerivStep.smulLeftCLM`) and
+bounds its norm by $`\sqrt{2} C_0 + C_1`, for bounds $`C_0` on $`|\psi|` and $`C_1` on $`\|D\psi\|`
+({forward}`TauCeti.WeakDerivStep.norm_smulLeftCLM_apply_le`). Multiplication by cutoff functions is
+how operators are localized and spliced together, with the derivative of the cutoff measuring the
 error.
 
-The multiplication is defined more generally on the graph `TauCeti.WeakDerivStep mu Ω p T` of any
-base `T : Lᵖ(Ω, D) →L Lᵖ(Ω, F)` commuting with multiplication by `L∞` functions, such as the
-composition `ι.compLpL p (mu.restrict Ω)` with a continuous linear map `ι : D →L F`
-(`ContinuousLinearMap.compLpL_multiplicationOperator`). There the weak derivative of `T (ψ u)` is
-`ψ Du + Dψ ⊗ T u`.
+The multiplication is defined more generally on the graph
+$`\operatorname{WeakDerivStep}(\mu, \Omega, p, T)` ({name}`TauCeti.WeakDerivStep`) of any base
+$`T : L^p(\Omega, D) \to L L^p(\Omega, F)` commuting with multiplication by $`L^\infty` functions,
+such as the composition $`\operatorname{compLpL}(\iota, p, \mu|_\Omega)`
+({name}`ContinuousLinearMap.compLpL`) with a continuous linear map $`\iota : D \to L F`
+({name}`ContinuousLinearMap.compLpL_multiplicationOperator`). There the weak derivative of
+$`T(\psi u)` is $`\psi Du + D\psi \otimes T u`.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.smulLeftCLM`: multiplication by `ψ` on the graph of a base `T`, in
-  particular on `W^{1,p}(Ω, F)`.
-* `TauCeti.WeakDerivStep.prev_smulLeftCLM`, `TauCeti.WeakDerivStep.weakFDeriv_smulLeftCLM`: the
-  underlying `D`-valued field of `ψ u` is the `L∞` multiplication operator of `ψ` applied to the
-  underlying field of `u`, and its weak derivative is `ψ Du + Dψ ⊗ T u` as an `Lᵖ` class.
-* `TauCeti.WeakDerivStep.prev_smulLeftCLM_ae`, `TauCeti.WeakDerivStep.weakFDeriv_smulLeftCLM_ae`:
-  its field is `ψ u` and its weak derivative is `ψ Du + Dψ ⊗ T u`.
-* `TauCeti.WeakDerivStep.norm_smulLeftCLM_apply_le`: the bound `‖ψ u‖ ≤ (√2 C₀ + C₁) ‖u‖`, and
-  `TauCeti.WeakDerivStep.norm_smulLeftCLM_apply_le_mul_opNorm`, `‖ψ u‖ ≤ (√2 C₀ + C₁ ‖T‖) ‖u‖`
-  over a base `T`.
-* `TauCeti.WeakDerivStep.inner_prev_smulLeftCLM`: multiplication by `ψ` is symmetric for the
-  inner product of `L²(Ω, D)` on the underlying `D`-valued fields, `⟪ψ u, v⟫ = ⟪u, ψ v⟫`.
-* `TauCeti.WeakDerivStep.sum_smulLeftCLM`: if `∑ᵢ ψᵢ = 1` on `Ω`, then `∑ᵢ ψᵢ u = u`.
-* `TauCeti.WeakDerivStep.exists_forall_norm_fderiv_le_of_abs_deriv_le`: a bound on `|ψ'|` over an
-  open `U ⊆ ℝ` in the form of the derivative hypothesis of `smulLeftCLM`.
+* {forward}`TauCeti.WeakDerivStep.smulLeftCLM`: multiplication by $`\psi` on the graph of a base
+  $`T`, in particular on $`W^{1,p}(\Omega, F)`.
+* {forward}`TauCeti.WeakDerivStep.prev_smulLeftCLM`,
+  {forward}`TauCeti.WeakDerivStep.weakFDeriv_smulLeftCLM`: the underlying $`D`-valued field of
+  $`\psi u` is the $`L^\infty` multiplication operator of $`\psi` applied to the underlying field of
+  $`u`, and its weak derivative is $`\psi Du + D\psi \otimes T u` as an $`L^p` class.
+* {forward}`TauCeti.WeakDerivStep.prev_smulLeftCLM_ae`,
+  {forward}`TauCeti.WeakDerivStep.weakFDeriv_smulLeftCLM_ae`: its field is $`\psi u` and its weak
+  derivative is $`\psi Du + D\psi \otimes T u`.
+* {forward}`TauCeti.WeakDerivStep.norm_smulLeftCLM_apply_le`: the bound
+  $`\|\psi u\| \le (\sqrt{2} C_0 + C_1) \|u\|`, and
+  {forward}`TauCeti.WeakDerivStep.norm_smulLeftCLM_apply_le_mul_opNorm`,
+  $`\|\psi u\| \le (\sqrt{2} C_0 + C_1 \|T\|) \|u\|` over a base $`T`.
+* {forward}`TauCeti.WeakDerivStep.inner_prev_smulLeftCLM`: multiplication by $`\psi` is symmetric
+  for the inner product of $`L^2(\Omega, D)` on the underlying $`D`-valued fields,
+  $`\langle \psi u, v \rangle = \langle u, \psi v \rangle`.
+* {forward}`TauCeti.WeakDerivStep.sum_smulLeftCLM`: if $`\sum_i \psi_i = 1` on $`\Omega`, then
+  $`\sum_i \psi_i u = u`.
+* {forward}`TauCeti.WeakDerivStep.exists_forall_norm_fderiv_le_of_abs_deriv_le`: a bound on
+  $`|\psi'|` over an open $`U \subseteq \mathbb{R}` in the form of the derivative hypothesis of
+  {forward (full := TauCeti.WeakDerivStep.smulLeftCLM)}`smulLeftCLM`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §5.2.3, Theorem 1 (iv) (the product rule for
+* L. C. Evans, _Partial Differential Equations_, §5.2.3, Theorem 1 (iv) (the product rule for
   weak derivatives).
 -/
 
@@ -71,8 +83,8 @@ variable {E F : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace �
 
 variable [FiniteDimensional ℝ E]
 
-/-- The rank-one correction `x ↦ Dψ x ⊗ u x` in `Lᵖ(Ω, E →L F)`, through the `L∞` class of
-`Dψ`. -/
+/-- The rank-one correction $`x \mapsto D\psi(x) \otimes u(x)` in $`L^p(\Omega, E \to L F)`, through
+the $`L^\infty` class of $`D\psi`. -/
 private def smulRightLp (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C) :
     Lp F p (mu.restrict Omega) →L[ℝ] Lp (E →L[ℝ] F) p (mu.restrict Omega) :=
@@ -91,8 +103,8 @@ private theorem smulRightLp_ae (hψ : ContDiffOn ℝ ∞ ψ Omega)
   rw [smulRightLp, ContinuousLinearMap.holderL_apply_apply, hx, hψx,
     ContinuousLinearMap.smulRightL_apply_apply]
 
-/-- The Leibniz combination `ψ W + Dψ ⊗ g` is represented almost everywhere by
-`x ↦ ψ x • W x + Dψ x ⊗ g x`. -/
+/-- The Leibniz combination $`\psi W + D\psi \otimes g` is represented almost everywhere by
+$`x \mapsto \psi(x) \bullet W(x) + D\psi(x) \otimes g(x)`. -/
 private theorem multiplicationOperator_add_smulRightLp_ae (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
     (W : Lp (E →L[ℝ] F) p (mu.restrict Omega)) (g : Lp F p (mu.restrict Omega)) :
@@ -111,12 +123,15 @@ private theorem multiplicationOperator_add_smulRightLp_ae (hψ : ContDiffOn ℝ 
 variable [CompleteSpace F] [IsFiniteMeasureOnCompacts mu] {D : Type*} [NormedAddCommGroup D]
   [NormedSpace ℝ D] {T : Lp D p (mu.restrict Omega) →L[ℝ] Lp F p (mu.restrict Omega)}
 
-/-- **Multiplication by a smooth function on a first-order graph space.** For `ψ` smooth on `Ω` with
-`ψ` and `Dψ` bounded on `Ω`, and a base `T` commuting with multiplication by `L∞` functions, the
-map `u ↦ ψ u`; the weak derivative of `T (ψ u)` is `ψ Du + Dψ ⊗ T u`
-(`TauCeti.WeakDerivStep.weakFDeriv_smulLeftCLM_ae`). The commutation hypothesis `hT` holds by
-`rfl` for the identity base of `W^{1,p}(Ω, F)`, and by
-`ContinuousLinearMap.compLpL_multiplicationOperator` for a base `ι.compLpL p (mu.restrict Ω)`. -/
+/-- *Multiplication by a smooth function on a first-order graph space.* For {lean}`ψ` smooth on
+$`\Omega` with {lean}`ψ` and $`D\psi` bounded on $`\Omega`, and a base {lean}`T` commuting with
+multiplication by $`L^\infty` functions, the map $`u \mapsto \psi u`; the weak derivative of
+$`T(\psi u)` is $`\psi Du + D\psi \otimes T u`
+({forward}`TauCeti.WeakDerivStep.weakFDeriv_smulLeftCLM_ae`). The commutation hypothesis {lean}`hT`
+holds by {name}`rfl` for the identity base of $`W^{1,p}(\Omega, F)`, and by
+{name}`ContinuousLinearMap.compLpL_multiplicationOperator` for a base
+$`\operatorname{compLpL}(\iota, p, \mu|_\Omega)` ({name}`ContinuousLinearMap.compLpL`).
+-/
 def smulLeftCLM (ψ : E → ℝ) (hψ : ContDiffOn ℝ ∞ ψ Omega) (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C)
     (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
     (hT : ∀ (a : Lp ℝ ∞ (mu.restrict Omega)) g,
@@ -139,8 +154,9 @@ def smulLeftCLM (ψ : E → ℝ) (hψ : ContDiffOn ℝ ∞ ψ Omega) (h₀ : ∃
       · simpa using
           (multiplicationOperator_add_smulRightLp_ae hψ h₀ h₁ (weakFDeriv _ u) (T (prev _ u))).symm
 
-/-- The underlying `D`-valued field `prev (ψ u)` of `ψ u` is the multiplication of the underlying
-field `prev u` of `u` by the `L∞` class of `ψ`. -/
+/-- The underlying {lean}`D`-valued field $`\operatorname{prev}(\psi(u))` of $`\psi u` is the
+multiplication of the underlying field $`\operatorname{prev}(u)` of {lean}`u` by the $`L^\infty`
+class of {lean}`ψ`. -/
 @[simp]
 theorem prev_smulLeftCLM (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
@@ -161,10 +177,11 @@ private theorem weakFDeriv_smulLeftCLM_eq_add_smulRightLp (hψ : ContDiffOn ℝ 
       smulRightLp hψ h₁ (T (prev _ u)) := by
   simp [weakFDeriv_coe, smulLeftCLM]
 
-/-- **The Leibniz rule as an identity of `Lᵖ` classes.** The weak derivative of `T (ψ u)` is
-`ψ Du + Dψ ⊗ T u`: the multiplication of `Du` by the `L∞` class of `ψ`, plus the rank-one
-correction obtained by applying `(ℓ, w) ↦ ℓ.smulRight w` to the `L∞` class of `Dψ` and to
-`T u`. -/
+/-- *The Leibniz rule as an identity of $`L^p` classes.* The weak derivative of $`T(\psi u)` is
+$`\psi Du + D\psi \otimes T u`: the multiplication of $`Du` by the $`L^\infty` class of {lean}`ψ`,
+plus the rank-one correction obtained by applying
+$`(\ell, w) \mapsto \operatorname{smulRight}(\ell, w)` ({name}`ContinuousLinearMap.smulRight`) to
+the $`L^\infty` class of $`D\psi` and to $`T u`. -/
 @[simp]
 theorem weakFDeriv_smulLeftCLM (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
@@ -178,7 +195,7 @@ theorem weakFDeriv_smulLeftCLM (hψ : ContDiffOn ℝ ∞ ψ Omega)
           Omega.isOpen.measurableSet h₁) (T (prev _ u)) :=
   weakFDeriv_smulLeftCLM_eq_add_smulRightLp hψ h₀ h₁ hT u
 
-/-- The field of `ψ u` is represented almost everywhere by `x ↦ ψ x • u x`. -/
+/-- The field of $`\psi u` is represented almost everywhere by $`x \mapsto \psi x \cdot u x`. -/
 theorem prev_smulLeftCLM_ae (hψ : ContDiffOn ℝ ∞ ψ Omega) (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C)
     (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C) (hT : ∀ (a : Lp ℝ ∞ (mu.restrict Omega)) g,
       T (Lp.multiplicationOperator a g) = Lp.multiplicationOperator a (T g))
@@ -188,7 +205,8 @@ theorem prev_smulLeftCLM_ae (hψ : ContDiffOn ℝ ∞ ψ Omega) (h₀ : ∃ C, �
   exact Lp.multiplicationOperator_linftyOfContinuousOn_ae hψ.continuousOn
     Omega.isOpen.measurableSet h₀ (prev _ u)
 
-/-- If `ψ` vanishes on a set `Z`, then so does the field of `ψ u`, almost everywhere. -/
+/-- If {lean}`ψ` vanishes on a set {lean}`Z`, then so does the field of $`\psi u`, almost
+everywhere. -/
 theorem ae_prev_smulLeftCLM_eq_zero (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
     (hT : ∀ (a : Lp ℝ ∞ (mu.restrict Omega)) g,
@@ -198,8 +216,8 @@ theorem ae_prev_smulLeftCLM_eq_zero (hψ : ContDiffOn ℝ ∞ ψ Omega)
   filter_upwards [prev_smulLeftCLM_ae hψ h₀ h₁ hT u] with x hx hxZ
   rw [hx, hZ x hxZ, zero_smul]
 
-/-- **The Leibniz rule.** The weak derivative of `T (ψ u)` is represented almost everywhere by
-`x ↦ ψ x • Du x + Dψ x ⊗ T u x`. -/
+/-- *The Leibniz rule.* The weak derivative of $`T(\psi u)` is represented almost everywhere by
+$`x \mapsto \psi(x) \bullet Du(x) + D\psi(x) \otimes T u(x)`. -/
 theorem weakFDeriv_smulLeftCLM_ae (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
     (hT : ∀ (a : Lp ℝ ∞ (mu.restrict Omega)) g,
@@ -253,8 +271,9 @@ private theorem norm_weakDerivStep_eq_zero_of_coe_eq_empty (hΩ : (Omega : Set E
   simp only [Lp.norm_def, h0, eLpNorm_measure_zero, ENNReal.toReal_zero, add_zero] at h
   exact le_antisymm h (norm_nonneg u)
 
-/-- **The norm of multiplication by a smooth function over a base `T`.** If `|ψ| ≤ C₀` and
-`‖Dψ‖ ≤ C₁` on `Ω`, then `‖ψ u‖ ≤ (√2 C₀ + C₁ ‖T‖) ‖u‖` in the graph norm. -/
+/-- *The norm of multiplication by a smooth function over a base {lean}`T`.* If $`|\psi| \le C_0`
+and $`\|D\psi\| \le C_1` on $`\Omega`, then $`\|\psi u\| \le (\sqrt{2} C_0 + C_1 \|T\|) \|u\|` in
+the graph norm. -/
 theorem norm_smulLeftCLM_apply_le_mul_opNorm (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
     (hT : ∀ (a : Lp ℝ ∞ (mu.restrict Omega)) g,
@@ -280,8 +299,8 @@ theorem norm_smulLeftCLM_apply_le_mul_opNorm (hψ : ContDiffOn ℝ ∞ ψ Omega)
         · exact norm_prev_le _ u
     _ = (√2 * C₀ + C₁ * ‖T‖) * ‖u‖ := by ring
 
-/-- **The norm of multiplication by a smooth function.** If `|ψ| ≤ C₀` and `‖Dψ‖ ≤ C₁` on `Ω`,
-then `‖ψ u‖ ≤ (√2 C₀ + C₁) ‖u‖` in the graph norm. -/
+/-- *The norm of multiplication by a smooth function.* If $`|\psi| \le C_0` and $`\|D\psi\| \le C_1`
+on $`\Omega`, then $`\|\psi u\| \le (\sqrt{2} C_0 + C_1) \|u\|` in the graph norm. -/
 theorem norm_smulLeftCLM_apply_le (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C) {C₀ C₁ : ℝ}
     (hC₀ : ∀ x ∈ Omega, ‖ψ x‖ ≤ C₀) (hC₁ : ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C₁)
@@ -294,8 +313,8 @@ theorem norm_smulLeftCLM_apply_le (hψ : ContDiffOn ℝ ∞ ψ Omega)
   gcongr
   exact mul_le_of_le_one_right hC₁' (ContinuousLinearMap.norm_id_le)
 
-/-- **Multiplication by a partition of unity.** If the smooth functions `ψᵢ` add up to one on `Ω`,
-then the fields `ψᵢ u` add up to `u`. -/
+/-- *Multiplication by a partition of unity.* If the smooth functions $`\psi_i` add up to one on
+$`\Omega`, then the fields $`\psi_i u` add up to {lean}`u`. -/
 theorem sum_smulLeftCLM {κ : Type*} (t : Finset κ) (ψ : κ → E → ℝ)
     (hψ : ∀ i, ContDiffOn ℝ ∞ (ψ i) Omega) (h₀ : ∀ i, ∃ C, ∀ x ∈ Omega, ‖ψ i x‖ ≤ C)
     (h₁ : ∀ i, ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ (ψ i) x‖ ≤ C)
@@ -322,8 +341,8 @@ theorem sum_smulLeftCLM {κ : Type*} (t : Finset κ) (ψ : κ → E → ℝ)
   filter_upwards [key t, ae_restrict_mem Omega.isOpen.measurableSet] with x hx hxΩ
   rw [hx, hsum x hxΩ, one_smul]
 
-/-- A bound `|ψ'| ≤ C` on an open set `U ⊆ ℝ`, for a function of one real variable, in the form
-of the derivative hypothesis of `TauCeti.WeakDerivStep.smulLeftCLM`. -/
+/-- A bound $`|\psi'| \le C` on an open set $`U \subseteq \mathbb{R}`, for a function of one real
+variable, in the form of the derivative hypothesis of {name}`TauCeti.WeakDerivStep.smulLeftCLM`. -/
 theorem exists_forall_norm_fderiv_le_of_abs_deriv_le {U : Opens ℝ} {χ : ℝ → ℝ} {C : ℝ}
     (h : ∀ s ∈ U, |deriv χ s| ≤ C) : ∃ C, ∀ s ∈ U, ‖fderiv ℝ χ s‖ ≤ C :=
   ⟨C, fun s hs ↦ by rw [← norm_deriv_eq_norm_fderiv, Real.norm_eq_abs]; exact h s hs⟩
@@ -339,9 +358,10 @@ variable {E F D : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [NormedSpace
 
 open scoped InnerProductSpace
 
-/-- **Multiplication by a real function is symmetric for the `L²` pairing of fields**:
-`⟪ψ u, v⟫ = ⟪u, ψ v⟫`, for the inner product of `L²(Ω, D)` on the underlying `D`-valued fields
-`prev (ψ u)`, `prev v`, `prev u` and `prev (ψ v)`. -/
+/-- *Multiplication by a real function is symmetric for the $`L^2` pairing of fields*:
+$`\langle \psi u, v \rangle = \langle u, \psi v \rangle`, for the inner product of $`L^2(\Omega, D)`
+on the underlying {lean}`D`-valued fields $`\operatorname{prev}(\psi(u))`,
+$`\operatorname{prev}(v)`, $`\operatorname{prev}(u)` and $`\operatorname{prev}(\psi(v))`. -/
 theorem inner_prev_smulLeftCLM (hψ : ContDiffOn ℝ ∞ ψ Omega)
     (h₀ : ∃ C, ∀ x ∈ Omega, ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ Omega, ‖fderiv ℝ ψ x‖ ≤ C)
     (hT : ∀ (a : Lp ℝ ∞ (mu.restrict Omega)) g,

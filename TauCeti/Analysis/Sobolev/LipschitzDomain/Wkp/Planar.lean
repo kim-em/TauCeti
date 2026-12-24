@@ -12,60 +12,69 @@ public import TauCeti.Analysis.Sobolev.LipschitzDomain.HalfDisc.Complex
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.ContDiff
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.RellichKondrachov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich–Kondrachov and Morrey on planar discs and half-discs
 
-The Lipschitz-domain theorems for `W^{k,p}`, on Lipschitz domains of a Euclidean space
-(`TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.RellichKondrachov` and
-`TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Morrey`), specialise to the two planar domains of the
-analysis of pseudoholomorphic curves:
+The Lipschitz-domain theorems for $`W^{k,p}`, on Lipschitz domains of a Euclidean space
+({module}`TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.RellichKondrachov` and
+{module}`TauCeti.Analysis.Sobolev.LipschitzDomain.Wkp.Morrey`), specialise to the two planar domains
+of the analysis of pseudoholomorphic curves:
 
-* a disc `Metric.ball c r ⊆ ℂ`, whose image under `Complex.equivRealProdL2` is the ball
-  `ball (equivRealProdL2 c) r` of the model space `WithLp 2 (ℝ × ℝ)`
-  (`TauCeti.isLipschitzDomainWith_ball`, and `TauCeti.isLipschitzDomain_complexBall` for the disc
-  itself);
-* the half-disc `{z | |z| < r, 0 < Im z}`, the preimage of the model half-disc
-  `TauCeti.halfDisc r` under `Complex.equivRealProdL2Swap`, which puts the normal coordinate
-  `Im z` first (`TauCeti.exists_isLipschitzDomainWith_halfDisc`, and
-  `TauCeti.isLipschitzDomain_complexHalfDisc` for the half-disc itself).
+* a disc $`\operatorname{ball}(c, r) \subseteq \mathbb{C}`, whose image under
+  {name}`Complex.equivRealProdL2` is the ball
+  $`\operatorname{ball}(\operatorname{equivRealProdL2}(c), r)` of the model space
+  {lean}`WithLp 2 (ℝ × ℝ)` ({name}`TauCeti.isLipschitzDomainWith_ball`, and
+  {name}`TauCeti.isLipschitzDomain_complexBall` for the disc itself);
+* the half-disc $`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\}`, the preimage of the model half-disc
+  {forward_lean}`TauCeti.halfDisc r` under {name}`Complex.equivRealProdL2Swap`, which puts the
+  normal coordinate $`\operatorname{Im} z` first
+  ({name}`TauCeti.exists_isLipschitzDomainWith_halfDisc`, and
+  {name}`TauCeti.isLipschitzDomain_complexHalfDisc` for the half-disc itself).
 
-On both, forgetting the highest weak derivative is a compact operator `W^{k+1,p} → W^{k,p}` for
-every `k` and every `1 ≤ p ≤ ∞`, and for `2 < k p` every member of `W^{k,p}` has a representative
-which is Hölder of exponent `1 - 2/(k p)` up to the boundary, depending linearly and boundedly on
-it. These are global statements on the closed disc and the closed half-disc; local forms of the
-compactness and Morrey statements on open subsets of `ℂ` and of the closed upper half-plane are
-stated for `TauCeti.MemWkpLoc` in `TauCeti.Analysis.Sobolev.Local.Compactness`,
-`TauCeti.Analysis.Sobolev.Local.Morrey` and `TauCeti.Analysis.Sobolev.Local.Morrey.HalfDisc`.
-Finally, for `p > 2`, members of `W^{j+1,p}` have `Cʲ` representatives whose derivatives of order
-at most `j` are Hölder of exponent `1 - 2/p` up to the boundary.
+On both, forgetting the highest weak derivative is a compact operator $`W^{k+1,p} \to W^{k,p}` for
+every $`k` and every $`1 \le p \le \infty`, and for $`2 < k p` every member of $`W^{k,p}` has a
+representative which is Hölder of exponent $`1 - 2/(k p)` up to the boundary, depending linearly and
+boundedly on it. These are global statements on the closed disc and the closed half-disc; local
+forms of the compactness and Morrey statements on open subsets of $`\mathbb{C}` and of the closed
+upper half-plane are stated for
+{name (scope := "TauCeti.Analysis.Sobolev.Local.Iterated")}`TauCeti.MemWkpLoc` in
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Compactness`,
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Morrey` and
+{module -checked}`TauCeti.Analysis.Sobolev.Local.Morrey.HalfDisc`. Finally, for $`p > 2`, members of
+$`W^{j+1,p}` have $`C^j` representatives whose derivatives of order at most $`j` are Hölder of
+exponent $`1 - 2/p` up to the boundary.
 
-The compactness statement also holds on the translates `{z | |z - x| < r, 0 < Im z}` of the
-half-disc by real points `x`, the upper halves of the discs centred on the real axis, since a
-translation is an affine isometry. These cover the closed upper half-plane near the axis, which is
-how they enter the local compactness statement up to the axis.
+The compactness statement also holds on the translates
+$`\{z \mid |z - x| < r,\ 0 < \operatorname{Im} z\}` of the half-disc by real points $`x`, the upper
+halves of the discs centred on the real axis, since a translation is an affine isometry. These cover
+the closed upper half-plane near the axis, which is how they enter the local compactness statement
+up to the axis.
 
 ## Main declarations
 
-* `TauCeti.Wkp.isCompactOperator_lowerOrderL_complexBall`,
-  `TauCeti.Wkp.isCompactOperator_lowerOrderL_complexHalfDisc`,
-  `TauCeti.Wkp.isCompactOperator_lowerOrderL_upperHalf_complexBall`: Rellich–Kondrachov.
-* `TauCeti.Wkp.exists_morreyEmbeddingL_complexBall`,
-  `TauCeti.Wkp.exists_morreyEmbeddingL_complexHalfDisc`: the Morrey embedding
-  `W^{k+1,p} → C^{0,1-2/q}` for `1/p - k/2 ≤ 1/q ≤ 1/p` and `2 < q < ∞`.
-* `TauCeti.Wkp.exists_holderEmbeddingL_complexBall`,
-  `TauCeti.Wkp.exists_holderEmbeddingL_complexHalfDisc`: the Hölder embedding
-  `W^{k,p} → C^{0,1-2/(k p)}` for `2 < k p`.
-* `TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall` and, for a half-disc
-  with arbitrary real centre,
-  `TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall_upperHalf`:
-  `C^{j,1-2/p}` representatives of members of `W^{j+1,p}` for `p > 2`.
+* {forward}`TauCeti.Wkp.isCompactOperator_lowerOrderL_complexBall`,
+  {forward}`TauCeti.Wkp.isCompactOperator_lowerOrderL_complexHalfDisc`,
+  {forward}`TauCeti.Wkp.isCompactOperator_lowerOrderL_upperHalf_complexBall`: Rellich–Kondrachov.
+* {forward}`TauCeti.Wkp.exists_morreyEmbeddingL_complexBall`,
+  {forward}`TauCeti.Wkp.exists_morreyEmbeddingL_complexHalfDisc`: the Morrey embedding
+  $`W^{k+1,p} \to C^{0,1-2/q}` for $`1/p - k/2 \le 1/q \le 1/p` and $`2 < q < \infty`.
+* {forward}`TauCeti.Wkp.exists_holderEmbeddingL_complexBall`,
+  {forward}`TauCeti.Wkp.exists_holderEmbeddingL_complexHalfDisc`: the Hölder embedding
+  $`W^{k,p} \to C^{0,1-2/(k p)}` for $`2 < k p`.
+* {forward}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall` and, for a
+  half-disc with arbitrary real centre,
+  {forward}`TauCeti.Wkp.exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall_upperHalf`:
+  $`C^{j,1-2/p}` representatives of members of $`W^{j+1,p}` for $`p > 2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix B.1.
-* R. A. Adams, J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Theorems 4.12 and 6.3.
+* R. A. Adams, J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Theorems 4.12 and 6.3.
 -/
 
 public section
@@ -79,15 +88,16 @@ open scoped ENNReal NNReal
 
 namespace Wkp
 
-/-- The half-disc `{z | |z| < r, 0 < Im z}` is bounded. -/
+/-- The half-disc $`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\}` is bounded. -/
 private theorem isBounded_complexHalfDisc (r : ℝ) :
     IsBounded (Complex.equivRealProdL2Swap ⁻¹' (halfDisc r : Set (WithLp 2 (ℝ × ℝ)))) := by
   refine (isBounded_ball (x := (0 : ℂ)) (r := r)).subset fun z hz => ?_
   rw [mem_ball, dist_zero_right, ← Complex.equivRealProdL2Swap.norm_map]
   exact (mem_halfDisc.1 hz).1
 
-/-- In the coordinates `(im z, re z)`, the upper half of the disc `ball x r` centred at a real
-point `x` is the model half-disc translated by `(0, x)`. -/
+/-- In the coordinates $`(\operatorname{Im} z, \operatorname{Re} z)`, the upper half of the disc
+{lean}`ball x r` centred at a real point {lean}`x` is the model half-disc translated by $`(0, x)`.
+-/
 private theorem image_upperHalf_complexBall (x r : ℝ) :
     Complex.equivRealProdL2Swap '' ((⟨ball (x : ℂ) r, isOpen_ball⟩ : Opens ℂ).upperHalf : Set ℂ) =
       AffineIsometryEquiv.constVAdd ℝ (WithLp 2 (ℝ × ℝ)) (Complex.equivRealProdL2Swap x) ''
@@ -98,9 +108,9 @@ private theorem image_upperHalf_complexBall (x r : ℝ) :
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Rellich–Kondrachov on a disc.** On a disc `Metric.ball c r` of `ℂ`, forgetting the highest
-weak derivative is a compact operator `W^{k+1,p} → W^{k,p}` for every `k` and every
-`1 ≤ p ≤ ∞`. -/
+/-- *Rellich–Kondrachov on a disc.* On a disc {lean}`Metric.ball c r` of $`\mathbb{C}`, forgetting
+the highest weak derivative is a compact operator $`W^{k+1,p} \to W^{k,p}` for every {lean}`k` and
+every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_lowerOrderL_complexBall (c : ℂ) (r : ℝ) (k : ℕ) :
     IsCompactOperator (lowerOrderL (mu := volume) (p := p)
       (Omega := ⟨ball c r, isOpen_ball⟩) k) := by
@@ -108,10 +118,10 @@ theorem isCompactOperator_lowerOrderL_complexBall (c : ℂ) (r : ℝ) (k : ℕ) 
     ((isLipschitzDomain_image_linearIsometryEquiv_iff _).1
       (isLipschitzDomainWith_image_complexBall c r).isLipschitzDomain) isBounded_ball k
 
-/-- **Rellich–Kondrachov on the planar half-disc.** On the half-disc
-`{z | |z| < r, 0 < Im z} = Complex.equivRealProdL2Swap ⁻¹' halfDisc r` in `ℂ`, forgetting the
-highest weak derivative is a compact operator `W^{k+1,p} → W^{k,p}` for every `k` and every
-`1 ≤ p ≤ ∞`. -/
+/-- *Rellich–Kondrachov on the planar half-disc.* On the half-disc
+$`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\} =` {lean}`Complex.equivRealProdL2Swap ⁻¹' halfDisc r`
+in $`\mathbb{C}`, forgetting the highest weak derivative is a compact operator
+$`W^{k+1,p} \to W^{k,p}` for every {lean}`k` and every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_lowerOrderL_complexHalfDisc (r : ℝ) (k : ℕ) :
     IsCompactOperator (lowerOrderL (mu := volume) (p := p)
       (Omega := ⟨Complex.equivRealProdL2Swap ⁻¹' halfDisc r,
@@ -123,9 +133,10 @@ theorem isCompactOperator_lowerOrderL_complexHalfDisc (r : ℝ) (k : ℕ) :
   rw [Opens.coe_mk, image_preimage_eq _ Complex.equivRealProdL2Swap.surjective]
   exact isLipschitzDomain_halfDisc r
 
-/-- **Rellich–Kondrachov on a half-disc centred on the real axis.** On the upper half
-`ball x r ∩ {0 < im}` of a disc of `ℂ` centred at a real point `x`, forgetting the highest weak
-derivative is a compact operator `W^{k+1,p} → W^{k,p}` for every `k` and every `1 ≤ p ≤ ∞`. -/
+/-- *Rellich–Kondrachov on a half-disc centred on the real axis.* On the upper half
+{lean}`ball (x : ℂ) r ∩ {z : ℂ | 0 < z.im}` of a disc of $`\mathbb{C}` centred at a real point
+{lean}`x`, forgetting the highest weak derivative is a compact operator $`W^{k+1,p} \to W^{k,p}` for
+every {lean}`k` and every $`1 \le p \le \infty`. -/
 theorem isCompactOperator_lowerOrderL_upperHalf_complexBall (x r : ℝ) (k : ℕ) :
     IsCompactOperator (lowerOrderL (mu := volume) (p := p)
       (Omega := (⟨ball (x : ℂ) r, isOpen_ball⟩ : Opens ℂ).upperHalf) k) := by
@@ -135,10 +146,10 @@ theorem isCompactOperator_lowerOrderL_upperHalf_complexBall (x r : ℝ) (k : ℕ
   exact isCompactOperator_lowerOrderL_of_isLipschitzDomain h
     (isBounded_ball.subset fun _ hz => (Opens.mem_upperHalf.1 hz).1) k
 
-/-- **Morrey's embedding on a disc.** On a disc `Metric.ball c r` of `ℂ`, if
-`1/p - k/2 ≤ 1/q ≤ 1/p` with `2 < q < ∞`, every `u ∈ W^{k+1,p}` agrees almost everywhere with a
-function on the closed disc which is Hölder of exponent `1 - 2/q`, depending linearly and
-boundedly on `u`. -/
+/-- *Morrey's embedding on a disc.* On a disc {lean}`Metric.ball c r` of $`\mathbb{C}`, if
+$`1/p - k/2 \le 1/q \le 1/p` with $`2 < q < \infty`, every $`u \in W^{k+1,p}` agrees almost
+everywhere with a function on the closed disc which is Hölder of exponent $`1 - 2/q`, depending
+linearly and boundedly on $`u`. -/
 theorem exists_morreyEmbeddingL_complexBall (c : ℂ) (r : ℝ) (k : ℕ) {q : ℝ≥0} (hq : 2 < q)
     (hq₁ : p⁻¹ ≤ (q : ℝ≥0∞)⁻¹ + k * 2⁻¹) (hq₂ : (q : ℝ≥0∞)⁻¹ ≤ p⁻¹) :
     ∃ T : Wkp volume (⟨ball c r, isOpen_ball⟩ : Opens ℂ) p (k + 1) →L[ℝ]
@@ -152,10 +163,10 @@ theorem exists_morreyEmbeddingL_complexBall (c : ℂ) (r : ℝ) (k : ℕ) {q : �
   rw [Complex.finrank_real_complex, Nat.cast_ofNat] at h
   exact h
 
-/-- **Morrey's embedding on the planar half-disc.** On the half-disc
-`{z | |z| < r, 0 < Im z}`, if `1/p - k/2 ≤ 1/q ≤ 1/p` with `2 < q < ∞`, every `u ∈ W^{k+1,p}`
-agrees almost everywhere with a function on the closed half-disc which is Hölder of exponent
-`1 - 2/q`, depending linearly and boundedly on `u`. -/
+/-- *Morrey's embedding on the planar half-disc.* On the half-disc
+$`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\}`, if $`1/p - k/2 \le 1/q \le 1/p` with
+$`2 < q < \infty`, every $`u \in W^{k+1,p}` agrees almost everywhere with a function on the closed
+half-disc which is Hölder of exponent $`1 - 2/q`, depending linearly and boundedly on $`u`. -/
 theorem exists_morreyEmbeddingL_complexHalfDisc (r : ℝ) (k : ℕ) {q : ℝ≥0} (hq : 2 < q)
     (hq₁ : p⁻¹ ≤ (q : ℝ≥0∞)⁻¹ + k * 2⁻¹) (hq₂ : (q : ℝ≥0∞)⁻¹ ≤ p⁻¹) :
     ∃ T : Wkp volume (⟨Complex.equivRealProdL2Swap ⁻¹' halfDisc r,
@@ -172,10 +183,10 @@ theorem exists_morreyEmbeddingL_complexHalfDisc (r : ℝ) (k : ℕ) {q : ℝ≥0
   rw [Complex.finrank_real_complex, Nat.cast_ofNat] at h
   exact h
 
-/-- **Hölder embedding on a disc.** On a disc `Metric.ball c r` of `ℂ`, if `1 ≤ p < ∞` and
-`2 < k p`, every `u ∈ W^{k,p}` agrees almost everywhere with a function on the closed disc which
-is Hölder of exponent `1 - 2/(k p)`, depending linearly and boundedly on `u`. In particular
-members of `W^{k,p}` with `2 < k p` are continuous up to the boundary. -/
+/-- *Hölder embedding on a disc.* On a disc {lean}`Metric.ball c r` of $`\mathbb{C}`, if
+$`1 \le p < \infty` and $`2 < k p`, every $`u \in W^{k,p}` agrees almost everywhere with a function
+on the closed disc which is Hölder of exponent $`1 - 2/(k p)`, depending linearly and boundedly on
+$`u`. In particular members of $`W^{k,p}` with $`2 < k p` are continuous up to the boundary. -/
 theorem exists_holderEmbeddingL_complexBall {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] (c : ℂ) (r : ℝ)
     {k : ℕ} (hkp : 2 < k * p) :
     ∃ T : Wkp volume (⟨ball c r, isOpen_ball⟩ : Opens ℂ) p k →L[ℝ]
@@ -187,10 +198,11 @@ theorem exists_holderEmbeddingL_complexBall {p : ℝ≥0} [Fact (1 ≤ (p : ℝ�
   rw [Complex.finrank_real_complex, Nat.cast_ofNat] at h
   exact h
 
-/-- **Hölder embedding on the planar half-disc.** On the half-disc `{z | |z| < r, 0 < Im z}`, if
-`1 ≤ p < ∞` and `2 < k p`, every `u ∈ W^{k,p}` agrees almost everywhere with a function on the
-closed half-disc which is Hölder of exponent `1 - 2/(k p)`, depending linearly and boundedly on
-`u`. In particular members of `W^{k,p}` with `2 < k p` are continuous up to the real axis. -/
+/-- *Hölder embedding on the planar half-disc.* On the half-disc
+$`\{z \mid |z| < r,\ 0 < \operatorname{Im} z\}`, if $`1 \le p < \infty` and $`2 < k p`, every
+$`u \in W^{k,p}` agrees almost everywhere with a function on the closed half-disc which is Hölder of
+exponent $`1 - 2/(k p)`, depending linearly and boundedly on $`u`. In particular members of
+$`W^{k,p}` with $`2 < k p` are continuous up to the real axis. -/
 theorem exists_holderEmbeddingL_complexHalfDisc {p : ℝ≥0} [Fact (1 ≤ (p : ℝ≥0∞))] (r : ℝ)
     {k : ℕ} (hkp : 2 < k * p) :
     ∃ T : Wkp volume (⟨Complex.equivRealProdL2Swap ⁻¹' halfDisc r,
@@ -206,11 +218,11 @@ theorem exists_holderEmbeddingL_complexHalfDisc {p : ℝ≥0} [Fact (1 ≤ (p : 
   rw [Complex.finrank_real_complex, Nat.cast_ofNat] at h
   exact h
 
-/-- **`C^{j,1-2/p}` up to the boundary of a disc.** On a disc `Metric.ball c r` of `ℂ`, for
-`2 < p < ∞` there is a constant `K` such that every `u ∈ W^{j+1,p}` agrees almost everywhere with a
-function `g` that is `Cʲ` on the disc, and whose derivatives of order `i ≤ j` are bounded by
-`K ‖u‖` and Hölder of exponent `1 - 2/p` with constant `K ‖u‖` on the disc. In particular they
-extend continuously to the closed disc. -/
+/-- *$`C^{j,1-2/p}` up to the boundary of a disc.* On a disc {lean}`Metric.ball c r` of
+$`\mathbb{C}`, for $`2 < p < \infty` there is a constant $`K` such that every $`u \in W^{j+1,p}`
+agrees almost everywhere with a function $`g` that is $`C^j` on the disc, and whose derivatives of
+order $`i \le j` are bounded by $`K \|u\|` and Hölder of exponent $`1 - 2/p` with constant
+$`K \|u\|` on the disc. In particular they extend continuously to the closed disc. -/
 theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] (c : ℂ) (r : ℝ) (hp : 2 < p) (j : ℕ) :
     ∃ K : ℝ≥0, ∀ u : Wkp volume (⟨ball c r, isOpen_ball⟩ : Opens ℂ) p (j + 1), ∃ g : ℂ → ℝ,
@@ -224,11 +236,12 @@ theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall {p : ℝ≥0}
   rw [Complex.finrank_real_complex, Nat.cast_ofNat] at h
   exact h
 
-/-- **`C^{j,1-2/p}` up to the boundary of a planar half-disc with real centre.** On the half-disc
-`{z | |z - x| < r, 0 < Im z}` centred at a real point `x`, for `2 < p < ∞` there is a constant
-`K` such that every `u ∈ W^{j+1,p}` agrees almost everywhere with a function `g` that is `Cʲ` on the
-half-disc, and whose derivatives of order `i ≤ j` are bounded by `K ‖u‖` and Hölder of exponent
-`1 - 2/p` with constant `K ‖u‖` on the half-disc. -/
+/-- *$`C^{j,1-2/p}` up to the boundary of a planar half-disc with real centre.* On the half-disc
+$`\{z \mid |z - x| < r,\ 0 < \operatorname{Im} z\}` centred at a real point {lean}`x`, for
+$`2 < p < \infty` there is a constant $`K` such that every $`u \in W^{j+1,p}` agrees almost
+everywhere with a function $`g` that is $`C^j` on the half-disc, and whose derivatives of order
+$`i \le j` are bounded by $`K \|u\|` and Hölder of exponent $`1 - 2/p` with constant $`K \|u\|` on
+the half-disc. -/
 theorem exists_contDiffOn_holderOnWith_iteratedFDeriv_complexBall_upperHalf {p : ℝ≥0}
     [Fact (1 ≤ (p : ℝ≥0∞))] (x r : ℝ) (hp : 2 < p) (j : ℕ) :
     ∃ K : ℝ≥0, ∀ u : Wkp volume (Opens.upperHalf ⟨ball (x : ℂ) r, isOpen_ball⟩) p (j + 1),

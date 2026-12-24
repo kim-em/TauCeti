@@ -9,22 +9,25 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Iterated
 public import TauCeti.Analysis.Sobolev.Local.FirstOrder
 import TauCeti.Topology.Sets.Opens
 
+set_option doc.verso true
+
 /-!
 # Global and local first-order Bochner Sobolev classes
 
 For Banach-valued functions on a finite-dimensional real domain, the order-one condition
-`TauCeti.MemWkp 1 p Ω u μ` is equivalent to having a weak Fréchet derivative in `Lᵖ(Ω)`.
-The directional derivatives are assembled using a finite basis of the domain; no finite
-dimension assumption is made on the fibre.
+$`\operatorname{MemWkp}(1, p, \Omega, u, \mu)` is equivalent to having a weak Fréchet derivative in
+$`L^p(\Omega)`. The directional derivatives are assembled using a finite basis of the domain; no
+finite dimension assumption is made on the fibre.
 
-Consequently, a function belongs to `TauCeti.MemW1pLoc p Ω` exactly when it belongs to
-`TauCeti.MemWkp 1 p W` on every open subdomain `W` whose closure is compact and contained in
-`Ω`. This compares the global iterated weak-derivative description with the local first-order
-class, including the exponent infinity and arbitrary Borel measures.
+Consequently, a function belongs to $`\operatorname{MemW1pLoc}(p, \Omega)` exactly when it belongs
+to {name}`TauCeti.MemWkp` with order $`1`, exponent $`p` and domain $`W` on every open subdomain
+$`W` whose closure is compact and contained in $`\Omega`. This compares the global iterated
+weak-derivative description with the local first-order class, including the exponent infinity and
+arbitrary Borel measures.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.5 (weak derivatives of Bochner functions).
 -/
 
@@ -60,7 +63,7 @@ theorem MemW1pLoc.memWkp_one (hu : MemW1pLoc p Ω u μ) {W : Opens E}
 
 /-- Local first-order Sobolev membership is equivalent to global first-order membership on
 every relatively compact open subdomain. This holds for arbitrary Banach fibres and includes
-`p = ∞`. -/
+$`p = \infty`. -/
 theorem memW1pLoc_iff_forall_memWkp_one [FiniteDimensional ℝ E] [BorelSpace E] :
     MemW1pLoc p Ω u μ ↔ ∀ W : Opens E, IsCompact (closure (W : Set E)) →
       closure (W : Set E) ⊆ Ω → MemWkp 1 p W u μ := by

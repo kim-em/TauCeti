@@ -7,93 +7,107 @@ module
 
 public import TauCeti.Analysis.Sobolev.Conformal.BandChart.AreaMeasure
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transfer of `W^{1,p}` between the cylinder and a planar domain along a conformal band chart
+# Transfer of $`W^{1,p}` between the cylinder and a planar domain along a conformal band chart
 
-Let `Φ` be a conformal band chart of a domain `U ⊆ ℝ × ℝ` (`TauCeti.ConformalBandChart`), with
-chart `φ`, band coordinates `ψ` and conformal scale `r`, and let `ρ` be a conformal weight on `U`
-(`TauCeti.ConformalSobolev.IsWeight`). The nonlinear Floer operator on a surface with cylindrical
-ends lives on `W^{1,p}`, `p > 2`, of the metric `ρ (ds² + dt²)`
-(`TauCeti.ConformalSobolev.W1p`), normed by the `Lᵖ` norm of the orthonormal jet
-`(ξ, ρ^(-1/2) ∂s ξ, ρ^(-1/2) ∂t ξ)` for the area measure `ρ ds dt`. This file is the `W^{1,p}`
-counterpart of the `W^{1,2}` transfer of `TauCeti.Analysis.Sobolev.Conformal.BandChart`, which uses
-Lebesgue measure on `U` and the conformal invariance of the `L²` norm of a one-form; for `p ≠ 2`
-that invariance fails and the conformal factor `c = r √ρ` of the metric read in the chart enters
-with the power `2 / p`.
+Let $`\Phi` be a conformal band chart of a domain $`U \subseteq \mathbb{R} \times \mathbb{R}`
+({name}`TauCeti.ConformalBandChart`), with chart $`\varphi`, band coordinates $`\psi` and conformal
+scale $`r`, and let $`\rho` be a conformal weight on $`U`
+({name}`TauCeti.ConformalSobolev.IsWeight`). The nonlinear Floer operator on a surface with
+cylindrical ends lives on $`W^{1,p}`, $`p > 2`, of the metric $`\rho (ds^2 + dt^2)`
+({name}`TauCeti.ConformalSobolev.W1p`), normed by the $`L^p` norm of the orthonormal jet
+$`(\xi, \rho^{-1/2} \partial s \xi, \rho^{-1/2} \partial t \xi)` for the area measure $`\rho ds dt`.
+This file is the $`W^{1,p}` counterpart of the $`W^{1,2}` transfer of
+{module}`TauCeti.Analysis.Sobolev.Conformal.BandChart`, which uses Lebesgue measure on $`U` and the
+conformal invariance of the $`L^2` norm of a one-form; for $`p \ne 2` that invariance fails and the
+conformal factor $`c = r \sqrt{\rho}` of the metric read in the chart enters with the power
+$`2 / p`.
 
-* **The `Lᵖ` isometry.** Along the chart, the area measure `ρ ds dt` is `c² ds dt`, for
-  `c² = ρ(φ) r²` (`TauCeti.ConformalBandChart.lintegral_areaMeasure_eq`). So with the **area scale**
-  `a = c ^ (2 / p)` (`TauCeti.ConformalBandChart.areaScale`), whose `p`-th power is `c²`
-  (`TauCeti.ConformalBandChart.areaScale_rpow`), is an `Lᵖ` scale for the area measure
-  (`TauCeti.ConformalBandChart.isLpScale_areaScale`), and `h ↦ (h / a) ∘ ψ` is a linear isometric
-  equivalence `TauCeti.ConformalBandChart.areaLpEquiv` from `Lᵖ` of the strip `ℝ × [0, 1]` onto
-  `Lᵖ(U, ρ ds dt)` for `1 ≤ p < ∞`, with inverse `g ↦ a · (g ∘ φ)`: the `Lᵖ` isometry
-  `TauCeti.ConformalBandChart.IsLpScale.lpEquiv` of the area scale.
-* **The jet coefficient.** The orthonormal jet of the transferred section `β · (ξ ∘ ψ)`
-  (`TauCeti.ConformalBandChart.transferSection`) at `φ(ζ)` is `1 / c` times the image of the jet
-  `(ξ, ∂s ξ, ∂t ξ)` of `ξ` at `ζ` under the jet coefficient of the transfer
-  `TauCeti.ConformalBandChart.transferCoeff`. Splitting `1 / c = c ^ (2 / p - 1) / a`, the factor
-  `1 / a` is absorbed by the isometry, and the **`W^{1,p}` jet coefficient**
-  `c ^ (2 / p - 1) · transferCoeff` (`TauCeti.ConformalBandChart.areaTransferCoeff`) is what the
-  transfer applies on the strip
-  (`TauCeti.ConformalBandChart.orthonormalJet_transferSection_chart`). For `p = 2` it is the jet
-  coefficient of the `W^{1,2}` transfer (`TauCeti.ConformalBandChart.areaTransferCoeff_two`), and
-  it is bounded in terms of `c`, `β` and `r dβ`
-  (`TauCeti.ConformalBandChart.norm_areaTransferCoeff_le`), and measurable when the jet coefficient
-  of the `W^{1,2}` transfer is
-  (`TauCeti.ConformalBandChart.aestronglyMeasurable_areaTransferCoeff`).
-  For `p ≥ 2` the power of `c` is
-  nonpositive, so where `c ≥ m > 0` the `W^{1,p}` jet coefficient is at most `m ^ (2 / p - 1)`
-  times the jet coefficient of the `W^{1,2}` transfer
-  (`TauCeti.ConformalBandChart.norm_areaTransferCoeff_le_mul_norm_transferCoeff`), and it is
-  essentially bounded when that one is
-  (`TauCeti.ConformalBandChart.memLp_areaTransferCoeff_of_le`). On the end charts of the pair of
-  pants `c ≥ 2π`.
-* **Orthonormal jets read in the chart.** Conversely, the orthonormal jet of a map `f` at `φ(ζ)`
-  is the image of the jet of `f ∘ φ` at `ζ` under the `W^{1,p}` jet coefficient with the cutoff
-  `1`, divided by the area scale (`TauCeti.ConformalBandChart.orthonormalJet_chart`). Where
-  `1 ≤ c ≤ M` that coefficient is at most `M (M + 2)`
-  (`TauCeti.ConformalBandChart.norm_areaTransferCoeff_one_le`). So on a part of `U` which the
-  chart reads as the part `s > T` of the strip, where `1 ≤ c ≤ M`, the `Lᵖ(U, ρ ds dt)` norm of an
-  orthonormal jet is at most `M (M + 2)` times the `Lᵖ` norm on the strip of the jet read in the
-  chart (`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le`), a case of the bound
+* *The $`L^p` isometry.* Along the chart, the area measure $`\rho ds dt` is $`c^2 ds dt`, for
+  $`c^2 = \rho(\varphi) r^2` ({name}`TauCeti.ConformalBandChart.lintegral_areaMeasure_eq`). So with
+  the *area scale* $`a = c^{2 / p}` ({forward}`TauCeti.ConformalBandChart.areaScale`), whose $`p`-th
+  power is $`c^2` ({forward}`TauCeti.ConformalBandChart.areaScale_rpow`), is an $`L^p` scale for the
+  area measure ({forward}`TauCeti.ConformalBandChart.isLpScale_areaScale`), and
+  $`h \mapsto (h / a) \circ \psi` is a linear isometric equivalence
+  {forward}`TauCeti.ConformalBandChart.areaLpEquiv` from $`L^p` of the strip
+  $`\mathbb{R} \times [0, 1]` onto $`L^p(U, \rho ds dt)` for $`1 \le p < \infty`, with inverse
+  $`g \mapsto a \cdot (g \circ \varphi)`: the $`L^p` isometry
+  {name}`TauCeti.ConformalBandChart.IsLpScale.lpEquiv` of the area scale.
+* *The jet coefficient.* The orthonormal jet of the transferred section
+  $`\beta \cdot (\xi \circ \psi)` ({name}`TauCeti.ConformalBandChart.transferSection`) at
+  $`\varphi(\zeta)` is $`1 / c` times the image of the jet $`(\xi, \partial s \xi, \partial t \xi)`
+  of $`\xi` at $`\zeta` under the jet coefficient of the transfer
+  {name}`TauCeti.ConformalBandChart.transferCoeff`. Splitting $`1 / c = c^{2 / p - 1} / a`, the
+  factor $`1 / a` is absorbed by the isometry, and the *$`W^{1,p}` jet coefficient*
+  $`c^{2 / p - 1} \cdot \operatorname{transferCoeff}`
+  ({forward}`TauCeti.ConformalBandChart.areaTransferCoeff`) is what the transfer applies on the
+  strip ({forward}`TauCeti.ConformalBandChart.orthonormalJet_transferSection_chart`). For $`p = 2`
+  it is the jet coefficient of the $`W^{1,2}` transfer
+  ({forward}`TauCeti.ConformalBandChart.areaTransferCoeff_two`), and it is bounded in terms of $`c`,
+  $`\beta` and $`r \, d\beta` ({forward}`TauCeti.ConformalBandChart.norm_areaTransferCoeff_le`), and
+  measurable when the jet coefficient of the $`W^{1,2}` transfer is
+  ({forward}`TauCeti.ConformalBandChart.aestronglyMeasurable_areaTransferCoeff`). For $`p \ge 2` the
+  power of $`c` is nonpositive, so where $`c \ge m > 0` the $`W^{1,p}` jet coefficient is at most
+  $`m^{2 / p - 1}` times the jet coefficient of the $`W^{1,2}` transfer
+  ({forward}`TauCeti.ConformalBandChart.norm_areaTransferCoeff_le_mul_norm_transferCoeff`), and it
+  is essentially bounded when that one is
+  ({forward}`TauCeti.ConformalBandChart.memLp_areaTransferCoeff_of_le`). On the end charts of the
+  pair of pants $`c \ge 2\pi`.
+* *Orthonormal jets read in the chart.* Conversely, the orthonormal jet of a map $`f` at
+  $`\varphi(\zeta)` is the image of the jet of $`f \circ \varphi` at $`\zeta` under the $`W^{1,p}`
+  jet coefficient with the cutoff $`1`, divided by the area scale
+  ({forward}`TauCeti.ConformalBandChart.orthonormalJet_chart`). Where $`1 \le c \le M` that
+  coefficient is at most $`M(M + 2)`
+  ({forward}`TauCeti.ConformalBandChart.norm_areaTransferCoeff_one_le`). So on a part of $`U` which
+  the chart reads as the part $`s > T` of the strip, where $`1 \le c \le M`, the
+  $`L^p(U, \rho ds dt)` norm of an orthonormal jet is at most $`M(M + 2)` times the $`L^p` norm on
+  the strip of the jet read in the chart
+  ({forward}`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le`), a case of the bound
   from any bound of that coefficient on any part of the strip
-  (`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le_of_norm_areaTransferCoeff_le`).
-  This is how `Lᵖ` norms on the ends of a surface are estimated from the strip.
-* **Transfer of `W^{1,p}`.** For an essentially bounded `W^{1,p}` jet coefficient, the first-order
+  ({forward}`TauCeti.ConformalBandChart.eLpNorm_indicator_orthonormalJet_le_of_norm_areaTransferCoeff_le`).
+  This is how $`L^p` norms on the ends of a surface are estimated from the strip.
+* *Transfer of $`W^{1,p}`.* For an essentially bounded $`W^{1,p}` jet coefficient, the first-order
   operator of that coefficient followed by the isometry,
-  `TauCeti.ConformalBandChart.areaTransfer`, sends the jet of every test section of the cylinder to
-  the orthonormal jet of its transfer (`TauCeti.ConformalBandChart.areaTransfer_jetLp_ae_eq`), so it
-  maps `W^{1,p}(ℝ × S¹, V)` (`TauCeti.CylinderSobolev.W1p`) into `W^{1,p}_0(U, V)`
-  (`TauCeti.ConformalBandChart.areaTransfer_mem_W1p`), as the bounded operator
-  `TauCeti.ConformalBandChart.transferW1p`.
-* **Operators along the transfer.** A first-order operator on `U` with an essentially bounded
-  coefficient field `M` on orthonormal jets, such as the `W^{1,p}` realization
-  `TauCeti.SymplecticForm.floerConformalW1pOperator` of the linearized Floer operator, applied
-  after the transfer, is the isometry applied after the first-order operator on the strip with
-  coefficient field `ζ ↦ M(φ(ζ)) ∘ areaTransferCoeff ζ`
-  (`TauCeti.ConformalBandChart.jetOperator_areaTransfer`); conversely, read back along the chart it
-  is the operator of `M ∘ φ` (`TauCeti.ConformalBandChart.areaLpEquiv_symm_jetOperator`).
+  {forward}`TauCeti.ConformalBandChart.areaTransfer`, sends the jet of every test section of the
+  cylinder to the orthonormal jet of its transfer
+  ({forward}`TauCeti.ConformalBandChart.areaTransfer_jetLp_ae_eq`), so it maps
+  $`W^{1,p}(\mathbb{R} \times S^1, V)` ({name}`TauCeti.CylinderSobolev.W1p`) into $`W^{1,p}_0(U, V)`
+  ({forward}`TauCeti.ConformalBandChart.areaTransfer_mem_W1p`), as the bounded operator
+  {forward}`TauCeti.ConformalBandChart.transferW1p`.
+* *Operators along the transfer.* A first-order operator on $`U` with an essentially bounded
+  coefficient field $`M` on orthonormal jets, such as the $`W^{1,p}` realization
+  {name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Section")}`TauCeti.SymplecticForm.floerConformalW1pOperator`
+  of the linearized Floer operator, applied after the transfer, is the isometry applied after the
+  first-order operator on the strip with coefficient field
+  $`\zeta \mapsto M(\varphi(\zeta)) \circ \operatorname{areaTransferCoeff}(\zeta)`
+  ({forward}`TauCeti.ConformalBandChart.jetOperator_areaTransfer`); conversely, read back along the
+  chart it is the operator of $`M \circ \varphi`
+  ({forward}`TauCeti.ConformalBandChart.areaLpEquiv_symm_jetOperator`).
 
 These are the changes of variables that splice inverses of cylinder operators into operators on
-`W^{1,p}_0` of a surface with cylindrical ends, as for the parametrices and the uniformly bounded
+$`W^{1,p}_0` of a surface with cylindrical ends, as for the parametrices and the uniformly bounded
 right inverses of linear gluing, in the Sobolev setting of the Newton iteration
-(`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`).
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Sobolev.Conformal.Newton")}`TauCeti.SymplecticForm.exists_mem_range_norm_le_ae_floerConformal_add`).
 
 ## Main definitions
 
-* `TauCeti.ConformalBandChart.areaScale`: the area scale `(r √ρ) ^ (2 / p)` of the chart.
-* `TauCeti.ConformalBandChart.areaLpEquiv`: the `Lᵖ` isometry between the strip and `U` with its
-  area measure.
-* `TauCeti.ConformalBandChart.areaTransferCoeff`: the `W^{1,p}` jet coefficient of the transfer.
-* `TauCeti.ConformalBandChart.areaTransfer`: the transfer of `Lᵖ` jets along the chart.
-* `TauCeti.ConformalBandChart.transferW1p`: the transfer as an operator from `W^{1,p}` of the
-  cylinder to `W^{1,p}_0(U)`.
+* {forward}`TauCeti.ConformalBandChart.areaScale`: the area scale $`(r \sqrt{\rho})^{2 / p}` of the
+  chart.
+* {forward}`TauCeti.ConformalBandChart.areaLpEquiv`: the $`L^p` isometry between the strip and $`U`
+  with its area measure.
+* {forward}`TauCeti.ConformalBandChart.areaTransferCoeff`: the $`W^{1,p}` jet coefficient of the
+  transfer.
+* {forward}`TauCeti.ConformalBandChart.areaTransfer`: the transfer of $`L^p` jets along the chart.
+* {forward}`TauCeti.ConformalBandChart.transferW1p`: the transfer as an operator from $`W^{1,p}` of
+  the cylinder to $`W^{1,p}_0(U)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Section 3.1
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Section 3.1
   and Appendix B, on Sobolev spaces on punctured Riemann surfaces with cylindrical ends.
 -/
 
@@ -110,18 +124,19 @@ namespace ConformalBandChart
 
 variable {U : Set (ℝ × ℝ)} (Φ : ConformalBandChart U) {ρ : ℝ × ℝ → ℝ}
 
-/-! ### The `Lᵖ` isometry between the strip and the domain with its area measure -/
+/-! ### The $`L^p` isometry between the strip and the domain with its area measure -/
 
 section Lp
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {p : ℝ≥0∞}
 
-/-- The **area scale** of a conformal band chart for the exponent `p`: at a point `ζ` of the
-cylinder, the conformal factor `r √ρ` of the metric `ρ (ds² + dt²)` read in the chart, raised to
-the power `2 / p`. Its `p`-th power `ρ(φ(ζ)) r²` is the density of the area measure `ρ ds dt` read
-in the chart (`ConformalBandChart.areaScale_rpow`), so it is an `Lᵖ` scale for the area measure
-(`ConformalBandChart.isLpScale_areaScale`), and dividing by it carries `Lᵖ` of the strip
-isometrically to `Lᵖ(U, ρ ds dt)` (`ConformalBandChart.areaLpEquiv`). -/
+/-- The *area scale* of a conformal band chart for the exponent {lean}`p`: at a point {lean}`ζ` of
+the cylinder, the conformal factor $`r \sqrt{\rho}` of the metric $`\rho (ds^2 + dt^2)` read in the
+chart, raised to the power $`2 / p`. Its {lean}`p`-th power $`\rho(\varphi(\zeta)) r^2` is the
+density of the area measure $`\rho ds dt` read in the chart
+({forward}`ConformalBandChart.areaScale_rpow`), so it is an $`L^p` scale for the area measure
+({forward}`ConformalBandChart.isLpScale_areaScale`), and dividing by it carries $`L^p` of the strip
+isometrically to $`L^p(U, \rho ds dt)` ({forward}`ConformalBandChart.areaLpEquiv`). -/
 def areaScale (p : ℝ≥0∞) (ρ : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) : ℝ :=
   (Φ.scale ζ * √(ρ (Φ.chart ζ))) ^ (2 / p.toReal)
 
@@ -137,8 +152,8 @@ theorem areaScale_nonneg (ζ : ℝ × ℝ) : 0 ≤ Φ.areaScale p ρ ζ :=
 theorem areaScale_pos {ζ : ℝ × ℝ} (hζ : 0 < ρ (Φ.chart ζ)) : 0 < Φ.areaScale p ρ ζ :=
   Real.rpow_pos_of_pos (mul_pos (Φ.scale_pos ζ) (Real.sqrt_pos.2 hζ)) _
 
-/-- The `p`-th power of the area scale is the density `ρ(φ(ζ)) r²` of the area measure read in the
-chart. -/
+/-- The {lean}`p`-th power of the area scale is the density $`\rho(\varphi(\zeta)) r^2` of the area
+measure read in the chart. -/
 theorem areaScale_rpow (hp₀ : p ≠ 0) (hp : p ≠ ∞) {ζ : ℝ × ℝ} (hζ : 0 ≤ ρ (Φ.chart ζ)) :
     Φ.areaScale p ρ ζ ^ p.toReal = ρ (Φ.chart ζ) * Φ.scale ζ ^ 2 := by
   rw [areaScale_def, ← Real.rpow_mul (mul_nonneg (Φ.scale_pos ζ).le (Real.sqrt_nonneg _)),
@@ -150,10 +165,11 @@ theorem aemeasurable_areaScale (hρ : IsWeight U ρ) :
     AEMeasurable (Φ.areaScale p ρ) StripSobolev.stripMeasure :=
   (Φ.aemeasurable_scale_mul_sqrt_comp_chart hρ).pow_const _
 
-/-- For `0 < p < ∞` and a weight `ρ` on `U`, the area scale is an `Lᵖ` scale for the area measure
-`ρ ds dt`: by the change of variables `ConformalBandChart.lintegral_areaMeasure_eq`, the integral
-for the area measure is the integral on the strip, with the density `ρ(φ(ζ)) r²`, the `p`-th power
-of the area scale, of the integrand read in the chart. -/
+/-- For $`0 < p < \infty` and a weight {lean}`ρ` on {lean}`U`, the area scale is an $`L^p` scale for
+the area measure $`\rho ds dt`: by the change of variables
+{name}`ConformalBandChart.lintegral_areaMeasure_eq`, the integral for the area measure is the
+integral on the strip, with the density $`\rho(\varphi(\zeta)) r^2`, the {lean}`p`-th power of the
+area scale, of the integrand read in the chart. -/
 theorem isLpScale_areaScale (hρ : IsWeight U ρ) (hp₀ : p ≠ 0) (hp : p ≠ ∞) :
     Φ.IsLpScale (areaMeasure U ρ) p (Φ.areaScale p ρ) where
   ne_zero := hp₀
@@ -172,31 +188,32 @@ theorem isLpScale_areaScale (hρ : IsWeight U ρ) (hp₀ : p ≠ 0) (hp : p ≠ 
 
 variable [Fact (1 ≤ p)]
 
-/-- **The `Lᵖ` isometry along a conformal band chart for the area measure.** For `1 ≤ p < ∞` and
-a weight `ρ` on `U`, the chart `φ` identifies `Lᵖ` of the strip `ℝ × [0, 1]` isometrically with
-`Lᵖ(U, ρ ds dt)`: a function `h` on the strip goes to `z ↦ h(ζ) / a(ζ)` for the band coordinates
-`ζ` of `z` and the area scale `a = (r √ρ) ^ (2 / p)` (`coeFn_areaLpEquiv`), and the inverse
-multiplies a function on `U` read in the chart by the area scale (`coeFn_areaLpEquiv_symm`). It is
-the `Lᵖ` isometry of the area scale (`ConformalBandChart.isLpScale_areaScale`). -/
+/-- *The $`L^p` isometry along a conformal band chart for the area measure.* For $`1 \le p < \infty`
+and a weight {lean}`ρ` on {lean}`U`, the chart $`\varphi` identifies $`L^p` of the strip
+$`\mathbb{R} \times [0, 1]` isometrically with $`L^p(U, \rho ds dt)`: a function $`h` on the strip
+goes to $`z \mapsto h(\zeta) / a(\zeta)` for the band coordinates $`\zeta` of $`z` and the area
+scale $`a = (r \sqrt{\rho})^{2 / p}` ({forward}`coeFn_areaLpEquiv`), and the inverse multiplies a
+function on {lean}`U` read in the chart by the area scale ({forward}`coeFn_areaLpEquiv_symm`). It is
+the $`L^p` isometry of the area scale ({name}`ConformalBandChart.isLpScale_areaScale`). -/
 def areaLpEquiv (hρ : IsWeight U ρ) (hp : p ≠ ∞) :
     Lp W p StripSobolev.stripMeasure ≃ₗᵢ[ℝ] Lp W p (areaMeasure U ρ) :=
   (Φ.isLpScale_areaScale hρ (zero_lt_one.trans_le Fact.out).ne' hp).lpEquiv
 
-/-- The `Lᵖ` isometry along the chart for the area measure is the `Lᵖ` isometry of the area
+/-- The $`L^p` isometry along the chart for the area measure is the $`L^p` isometry of the area
 scale. -/
 theorem areaLpEquiv_def (hρ : IsWeight U ρ) (hp : p ≠ ∞) :
     Φ.areaLpEquiv (W := W) hρ hp =
       (Φ.isLpScale_areaScale hρ (zero_lt_one.trans_le Fact.out).ne' hp).lpEquiv :=
   (rfl)
 
-/-- The inverse of the `Lᵖ` isometry along the chart reads a function on `U` in the chart and
-multiplies it by the area scale. -/
+/-- The inverse of the $`L^p` isometry along the chart reads a function on {lean}`U` in the chart
+and multiplies it by the area scale. -/
 theorem coeFn_areaLpEquiv_symm (hρ : IsWeight U ρ) (hp : p ≠ ∞) (g : Lp W p (areaMeasure U ρ)) :
     (Φ.areaLpEquiv hρ hp).symm g =ᵐ[StripSobolev.stripMeasure]
       fun ζ ↦ Φ.areaScale p ρ ζ • g (Φ.chart ζ) :=
   IsLpScale.coeFn_lpEquiv_symm _ g
 
-/-- The `Lᵖ` isometry along the chart reads a function on the strip in the band coordinates and
+/-- The $`L^p` isometry along the chart reads a function on the strip in the band coordinates and
 divides it by the area scale. -/
 theorem coeFn_areaLpEquiv (hρ : IsWeight U ρ) (hp : p ≠ ∞)
     (h : Lp W p StripSobolev.stripMeasure) :
@@ -206,18 +223,19 @@ theorem coeFn_areaLpEquiv (hρ : IsWeight U ρ) (hp : p ≠ ∞)
 
 end Lp
 
-/-! ### The jet coefficient of the transfer on `W^{1,p}` -/
+/-! ### The jet coefficient of the transfer on $`W^{1,p}` -/
 
 section Jet
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞}
 
-/-- The **`W^{1,p}` jet coefficient of the transfer along a conformal band chart**: the jet
-coefficient of the transfer (`ConformalBandChart.transferCoeff`) times `c ^ (2 / p - 1)`, for the
-conformal factor `c = r √ρ` read in the chart. Together with the `Lᵖ` isometry
-`ConformalBandChart.areaLpEquiv` it sends the jet of a section of the cylinder to the orthonormal
-jet of its transfer (`ConformalBandChart.orthonormalJet_transferSection_chart`). For `p = 2` it is
-the jet coefficient of the transfer. -/
+/-- The *$`W^{1,p}` jet coefficient of the transfer along a conformal band chart*: the jet
+coefficient of the transfer ({name}`ConformalBandChart.transferCoeff`) times $`c^{2 / p - 1}`, for
+the conformal factor $`c = r \sqrt{\rho}` read in the chart. Together with the $`L^p` isometry
+{name}`ConformalBandChart.areaLpEquiv` it sends the jet of a section of the cylinder to the
+orthonormal jet of its transfer
+({forward}`ConformalBandChart.orthonormalJet_transferSection_chart`). For $`p = 2` it is the jet
+coefficient of the transfer. -/
 def areaTransferCoeff (p : ℝ≥0∞) (ρ β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) : V × V × V →L[ℝ] V × V × V :=
   (Φ.scale ζ * √(ρ (Φ.chart ζ))) ^ (2 / p.toReal - 1) • Φ.transferCoeff ρ β ζ
 
@@ -226,7 +244,7 @@ theorem areaTransferCoeff_def (β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) :
       (Φ.scale ζ * √(ρ (Φ.chart ζ))) ^ (2 / p.toReal - 1) • Φ.transferCoeff ρ β ζ :=
   (rfl)
 
-/-- For `p = 2` the `W^{1,p}` jet coefficient of the transfer is the jet coefficient of the
+/-- For $`p = 2` the $`W^{1,p}` jet coefficient of the transfer is the jet coefficient of the
 transfer. -/
 @[simp]
 theorem areaTransferCoeff_two (β : ℝ × ℝ → ℝ) :
@@ -235,9 +253,9 @@ theorem areaTransferCoeff_two (β : ℝ × ℝ → ℝ) :
   rw [areaTransferCoeff_def]
   norm_num
 
-/-- A bound on the `W^{1,p}` jet coefficient of the transfer along a conformal band chart, at
-`w = φ(ζ)` with conformal scale `r` and conformal factor `c = r √ρ(w)`:
-`c ^ (2 / p - 1) (c |β(w)| + r ‖dβ(w)‖ + 2 |β(w)|)`. -/
+/-- A bound on the $`W^{1,p}` jet coefficient of the transfer along a conformal band chart, at
+$`w = \varphi(\zeta)` with conformal scale $`r` and conformal factor $`c = r \sqrt{\rho}(w)`:
+$`c^{2 / p - 1} (c |\beta(w)| + r \|d\beta(w)\| + 2 |\beta(w)|)`. -/
 theorem norm_areaTransferCoeff_le (β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) :
     ‖Φ.areaTransferCoeff (V := V) p ρ β ζ‖ ≤
       (Φ.scale ζ * √(ρ (Φ.chart ζ))) ^ (2 / p.toReal - 1) *
@@ -248,9 +266,9 @@ theorem norm_areaTransferCoeff_le (β : ℝ × ℝ → ℝ) (ζ : ℝ × ℝ) :
   rw [areaTransferCoeff_def, norm_smul, Real.norm_of_nonneg hc]
   exact mul_le_mul_of_nonneg_left (Φ.norm_transferCoeff_le ρ β ζ) hc
 
-/-- For `p ≥ 2`, where the conformal factor `r √ρ` read in the chart is at least `m > 0`, the
-`W^{1,p}` jet coefficient of the transfer is at most `m ^ (2 / p - 1)` times the jet coefficient of
-the transfer. -/
+/-- For $`p \ge 2`, where the conformal factor $`r \sqrt{\rho}` read in the chart is at least
+$`m > 0`, the $`W^{1,p}` jet coefficient of the transfer is at most $`m^{2 / p - 1}` times the jet
+coefficient of the transfer. -/
 theorem norm_areaTransferCoeff_le_mul_norm_transferCoeff (hp : 2 ≤ p) (β : ℝ × ℝ → ℝ) {m : ℝ}
     (hm : 0 < m) {ζ : ℝ × ℝ} (hc : m ≤ Φ.scale ζ * √(ρ (Φ.chart ζ))) :
     ‖Φ.areaTransferCoeff (V := V) p ρ β ζ‖ ≤
@@ -261,16 +279,16 @@ theorem norm_areaTransferCoeff_le_mul_norm_transferCoeff (hp : 2 ≤ p) (β : �
   rw [areaTransferCoeff_def, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg (by linarith) _)]
   exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_nonpos hm hc hexp) (norm_nonneg _)
 
-/-- The `W^{1,p}` jet coefficient of the transfer is almost everywhere strongly measurable on the
+/-- The $`W^{1,p}` jet coefficient of the transfer is almost everywhere strongly measurable on the
 strip if the jet coefficient of the transfer is. -/
 theorem aestronglyMeasurable_areaTransferCoeff (hρ : IsWeight U ρ) {β : ℝ × ℝ → ℝ}
     (hN : AEStronglyMeasurable (Φ.transferCoeff (V := V) ρ β) StripSobolev.stripMeasure) :
     AEStronglyMeasurable (Φ.areaTransferCoeff (V := V) p ρ β) StripSobolev.stripMeasure :=
   ((Φ.aemeasurable_scale_mul_sqrt_comp_chart hρ).pow_const _).aestronglyMeasurable.smul hN
 
-/-- For `p ≥ 2`, the `W^{1,p}` jet coefficient of the transfer is essentially bounded if the jet
-coefficient of the transfer is and the conformal factor `r √ρ` read in the chart is almost
-everywhere bounded below by some `m > 0`. -/
+/-- For $`p \ge 2`, the $`W^{1,p}` jet coefficient of the transfer is essentially bounded if the jet
+coefficient of the transfer is and the conformal factor $`r \sqrt{\rho}` read in the chart is almost
+everywhere bounded below by some $`m > 0`. -/
 theorem memLp_areaTransferCoeff_of_le (hρ : IsWeight U ρ) (hp : 2 ≤ p) {β : ℝ × ℝ → ℝ}
     (hN : MemLp (Φ.transferCoeff (V := V) ρ β) ∞ StripSobolev.stripMeasure) {m : ℝ} (hm : 0 < m)
     (hc : ∀ᵐ ζ ∂StripSobolev.stripMeasure, m ≤ Φ.scale ζ * √(ρ (Φ.chart ζ))) :
@@ -281,11 +299,12 @@ theorem memLp_areaTransferCoeff_of_le (hρ : IsWeight U ρ) (hp : 2 ≤ p) {β :
       rw [Pi.smul_apply, norm_smul, Real.norm_of_nonneg (Real.rpow_nonneg hm.le _)]
       exact Φ.norm_areaTransferCoeff_le_mul_norm_transferCoeff hp β hm hζ)
 
-/-- **Orthonormal jets along a conformal band chart.** Let `ξ` be a section of the cylinder of
-period one in the angular coordinate whose reading `ξ ∘ ψ` in the band coordinates is
-differentiable at `w = φ(ζ)`, let `β` be differentiable at `w`, and let `ρ(w) > 0`.
-Then the orthonormal jet of `β · (ξ ∘ ψ)` at `w` is the image of the jet of `ξ` at `ζ` under the
-`W^{1,p}` jet coefficient of the transfer, divided by the area scale. -/
+/-- *Orthonormal jets along a conformal band chart.* Let {lean}`ξ` be a section of the cylinder of
+period one in the angular coordinate whose reading $`\xi \circ \psi` in the band coordinates is
+differentiable at $`w = \varphi(\zeta)`, let {lean}`β` be differentiable at $`w`, and let
+$`\rho(w) > 0`. Then the orthonormal jet of $`\beta \cdot (\xi \circ \psi)` at $`w` is the image of
+the jet of {lean}`ξ` at {lean}`ζ` under the $`W^{1,p}` jet coefficient of the transfer, divided by
+the area scale. -/
 theorem orthonormalJet_transferSection_chart {β : ℝ × ℝ → ℝ} {ξ : ℝ × ℝ → V}
     (hξp : ∀ s t, ξ (s, t + 1) = ξ (s, t)) {ζ : ℝ × ℝ}
     (hξd : DifferentiableAt ℝ (ξ ∘ Φ.bandCoord) (Φ.chart ζ))
@@ -306,10 +325,11 @@ theorem orthonormalJet_transferSection_chart {β : ℝ × ℝ → ℝ} {ξ : ℝ
   congr 1
   field_simp
 
-/-- **Orthonormal jets read in a conformal band chart.** At a point `φ(ζ)` where `f` is
-differentiable and the weight is positive, the orthonormal jet `(f, ρ^(-1/2) ∂s f, ρ^(-1/2) ∂t f)`
-of `f` is the image of the jet of `f ∘ φ` at `ζ` under the `W^{1,p}` jet coefficient of the
-transfer with the cutoff `1`, divided by the area scale. -/
+/-- *Orthonormal jets read in a conformal band chart.* At a point $`\varphi(\zeta)` where {lean}`f`
+is differentiable and the weight is positive, the orthonormal jet
+$`(f, \rho^{-1/2} \partial s f, \rho^{-1/2} \partial t f)` of {lean}`f` is the image of the jet of
+$`f \circ \varphi` at {lean}`ζ` under the $`W^{1,p}` jet coefficient of the transfer with the cutoff
+$`1`, divided by the area scale. -/
 theorem orthonormalJet_chart (p : ℝ≥0∞) {f : ℝ × ℝ → V} {ζ : ℝ × ℝ}
     (hf : DifferentiableAt ℝ f (Φ.chart ζ)) (hζ : 0 < ρ (Φ.chart ζ)) :
     orthonormalJet ρ f (Φ.chart ζ) =
@@ -330,9 +350,9 @@ theorem orthonormalJet_chart (p : ℝ≥0∞) {f : ℝ × ℝ → V} {ζ : ℝ �
     (he.differentiableAt_iff.2 hf) (differentiableAt_const (1 : ℝ)) hζ
   rwa [orthonormalJet_apply, hT.eq_of_nhds, hT.fderiv_eq, ← orthonormalJet_apply] at h
 
-/-- Where the conformal factor `c = r √ρ` read in the chart lies between `1` and `M`, the
-`W^{1,p}` jet coefficient of the transfer with the cutoff `1` is at most `M (M + 2)`, for
-`p ≥ 1`. -/
+/-- Where the conformal factor $`c = r \sqrt{\rho}` read in the chart lies between $`1` and
+{lean}`M`, the $`W^{1,p}` jet coefficient of the transfer with the cutoff $`1` is at most
+$`M(M + 2)`, for $`p \ge 1`. -/
 theorem norm_areaTransferCoeff_one_le [Fact (1 ≤ p)] {M : ℝ} {ζ : ℝ × ℝ}
     (h₁ : 1 ≤ Φ.scale ζ * √(ρ (Φ.chart ζ))) (hM : Φ.scale ζ * √(ρ (Φ.chart ζ)) ≤ M) :
     ‖Φ.areaTransferCoeff (V := V) p ρ (fun _ ↦ 1) ζ‖ ≤ M * (M + 2) := by
@@ -355,18 +375,19 @@ theorem norm_areaTransferCoeff_one_le [Fact (1 ≤ p)] {M : ℝ} {ζ : ℝ × �
 
 end Jet
 
-/-! ### `Lᵖ` norms read in the chart -/
+/-! ### $`L^p` norms read in the chart -/
 
 section ChartNorm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **`Lᵖ` norms of orthonormal jets from the strip.** Let `1 ≤ p < ∞` and `ρ` a weight on `U`. Let
-`E` be a measurable subset of the plane whose points in the image of the chart are the images of a
-set `A` of the cylinder. If on `A` the weight read in the chart is positive, `f` is differentiable
-in the chart and the `W^{1,p}` jet coefficient of the transfer with the cutoff `1` is at most `M`,
-then the `Lᵖ(U, ρ ds dt)` norm of the orthonormal jet of `f` on `E` is at most `M` times the `Lᵖ`
-norm on the strip of the jet of `f ∘ φ` on `A`. -/
+/-- *$`L^p` norms of orthonormal jets from the strip.* Let $`1 \le p < \infty` and {lean}`ρ` a
+weight on {lean}`U`. Let {lean}`E` be a measurable subset of the plane whose points in the image of
+the chart are the images of a set {lean}`A` of the cylinder. If on {lean}`A` the weight read in the
+chart is positive, {lean}`f` is differentiable in the chart and the $`W^{1,p}` jet coefficient of
+the transfer with the cutoff $`1` is at most {lean}`M`, then the $`L^p(U, \rho ds dt)` norm of the
+orthonormal jet of {lean}`f` on {lean}`E` is at most {lean}`M` times the $`L^p` norm on the strip of
+the jet of $`f \circ \varphi` on {lean}`A`. -/
 theorem eLpNorm_indicator_orthonormalJet_le_of_norm_areaTransferCoeff_le (hρ : IsWeight U ρ)
     (hp : p ≠ ∞) {E A : Set (ℝ × ℝ)} (hE : MeasurableSet E) (hEA : ∀ ζ, Φ.chart ζ ∈ E ↔ ζ ∈ A)
     {M : ℝ} (hM : ∀ ζ ∈ A, ‖Φ.areaTransferCoeff (V := V) p ρ (fun _ ↦ 1) ζ‖ ≤ M)
@@ -390,12 +411,12 @@ theorem eLpNorm_indicator_orthonormalJet_le_of_norm_areaTransferCoeff_le (hρ : 
       (mul_le_mul_of_nonneg_right (hM ζ hζ) (norm_nonneg _))
   · simp [indicator_of_notMem (mt (hEA ζ).1 hζ), indicator_of_notMem hζ]
 
-/-- **`Lᵖ` norms of orthonormal jets beyond a height, from the strip.** Let `E` be a measurable
-set whose points read in the chart are those beyond the height `T`, and suppose that beyond `T`
-the conformal factor `r √ρ` read in the chart lies between `1` and `M`. Then for `1 ≤ p < ∞` the
-`Lᵖ(U, ρ ds dt)` norm on `E` of the orthonormal jet of a map `f`, differentiable along the chart
-beyond `T`, is at most `M (M + 2)` times the `Lᵖ` norm on the strip of the jet of `f ∘ φ` beyond
-`T`. -/
+/-- *$`L^p` norms of orthonormal jets beyond a height, from the strip.* Let {lean}`E` be a
+measurable set whose points read in the chart are those beyond the height {lean}`T`, and suppose
+that beyond {lean}`T` the conformal factor $`r \sqrt{\rho}` read in the chart lies between $`1` and
+{lean}`M`. Then for $`1 \le p < \infty` the $`L^p(U, \rho ds dt)` norm on {lean}`E` of the
+orthonormal jet of a map {lean}`f`, differentiable along the chart beyond {lean}`T`, is at most
+$`M(M + 2)` times the $`L^p` norm on the strip of the jet of $`f \circ \varphi` beyond {lean}`T`. -/
 theorem eLpNorm_indicator_orthonormalJet_le (hρ : IsWeight U ρ) (hp : p ≠ ∞)
     {E : Set (ℝ × ℝ)} (hEm : MeasurableSet E) {T M : ℝ} (hE : ∀ ζ, Φ.chart ζ ∈ E ↔ T < ζ.1)
     (hc : ∀ ζ : ℝ × ℝ, T < ζ.1 →
@@ -414,20 +435,21 @@ theorem eLpNorm_indicator_orthonormalJet_le (hρ : IsWeight U ρ) (hp : p ≠ �
 
 end ChartNorm
 
-/-! ### The transfer of `W^{1,p}` -/
+/-! ### The transfer of $`W^{1,p}` -/
 
 section Transfer
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The **transfer of `Lᵖ` jets along a conformal band chart**, for `1 ≤ p < ∞`, the weight `ρ`
-and the cutoff `β`: a jet `(ξ, ∂s ξ, ∂t ξ)` on the strip is sent by the `W^{1,p}` jet coefficient
-of the transfer (`ConformalBandChart.areaTransferCoeff`) and then by the `Lᵖ` isometry
-(`ConformalBandChart.areaLpEquiv`) to `U` with its area measure. Under the hypotheses of
-`ConformalBandChart.areaTransfer_mem_W1p`, it sends the jet of a test section `ξ` of the cylinder to
-the orthonormal jet of the transferred section
-(`ConformalBandChart.areaTransfer_jetLp_ae_eq`), so it maps `W^{1,p}` of the cylinder into
-`W^{1,p}_0(U)`. -/
+/-- The *transfer of $`L^p` jets along a conformal band chart*, for $`1 \le p < \infty`, the weight
+{lean}`ρ` and the cutoff {lean}`β`: a jet $`(\xi, \partial s \xi, \partial t \xi)` on the strip is
+sent by the $`W^{1,p}` jet coefficient of the transfer
+({name}`ConformalBandChart.areaTransferCoeff`) and then by the $`L^p` isometry
+({name}`ConformalBandChart.areaLpEquiv`) to {lean}`U` with its area measure. Under the hypotheses of
+{forward}`ConformalBandChart.areaTransfer_mem_W1p`, it sends the jet of a test section $`\xi` of the
+cylinder to the orthonormal jet of the transferred section
+({forward}`ConformalBandChart.areaTransfer_jetLp_ae_eq`), so it maps $`W^{1,p}` of the cylinder into
+$`W^{1,p}_0(U)`. -/
 def areaTransfer (hρ : IsWeight U ρ) (hp : p ≠ ∞) (β : ℝ × ℝ → ℝ) :
     Lp (V × V × V) p StripSobolev.stripMeasure →L[ℝ] Lp (V × V × V) p (areaMeasure U ρ) :=
   (Φ.areaLpEquiv hρ hp).toContinuousLinearEquiv.toContinuousLinearMap.comp
@@ -439,7 +461,7 @@ theorem areaTransfer_apply (hρ : IsWeight U ρ) (hp : p ≠ ∞) (β : ℝ × �
       Φ.areaLpEquiv hρ hp (jetOperator p StripSobolev.stripMeasure (Φ.areaTransferCoeff p ρ β) f) :=
   (rfl)
 
-/-- The transfer of an `Lᵖ` jet along the chart reads it in the band coordinates. -/
+/-- The transfer of an $`L^p` jet along the chart reads it in the band coordinates. -/
 theorem coeFn_areaTransfer (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : ℝ × ℝ → ℝ}
     (hN : MemLp (Φ.areaTransferCoeff (V := V) p ρ β) ∞ StripSobolev.stripMeasure)
     (f : Lp (V × V × V) p StripSobolev.stripMeasure) :
@@ -447,7 +469,7 @@ theorem coeFn_areaTransfer (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : ℝ × �
       Φ.areaTransferCoeff p ρ β (Φ.bandCoord z) (f (Φ.bandCoord z)) :=
   IsLpScale.coeFn_lpEquiv_jetOperator _ hN f
 
-/-- The transfer along the chart is bounded by any bound of its `W^{1,p}` jet coefficient. -/
+/-- The transfer along the chart is bounded by any bound of its $`W^{1,p}` jet coefficient. -/
 theorem norm_areaTransfer_apply_le (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : ℝ × ℝ → ℝ}
     (hN : MemLp (Φ.areaTransferCoeff (V := V) p ρ β) ∞ StripSobolev.stripMeasure) {τ : ℝ}
     (hτ : ∀ᵐ ζ ∂StripSobolev.stripMeasure, ‖Φ.areaTransferCoeff (V := V) p ρ β ζ‖ ≤ τ)
@@ -456,7 +478,7 @@ theorem norm_areaTransfer_apply_le (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : 
   rw [areaTransfer_apply, LinearIsometryEquiv.norm_map]
   exact norm_jetOperator_apply_le hN hτ f
 
-/-- **The transfer of the jet of a test section** is the orthonormal jet of the transferred
+/-- *The transfer of the jet of a test section* is the orthonormal jet of the transferred
 section, if the test section read in the band coordinates is differentiable away from the
 center. -/
 theorem areaTransfer_jetLp_ae_eq (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : ℝ × ℝ → ℝ}
@@ -481,12 +503,13 @@ theorem areaTransfer_jetLp_ae_eq (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : �
   rw [h₁, h₂, ← Φ.orthonormalJet_transferSection_chart hξp hd (hβ.differentiable one_ne_zero _)
     hpos, hφ]
 
-/-- **The transfer along a conformal band chart maps `W^{1,p}` of the cylinder into
-`W^{1,p}_0(U)`.** Let `1 ≤ p < ∞`, let `ρ` be a weight on `U`, and let the band coordinates read
-`C²` sections of the cylinder of period one in the angular coordinate as `C²` maps away from the
-center. For a `C²` cutoff `β` vanishing near every point outside `U` other than the center, with an
-essentially bounded `W^{1,p}` jet coefficient, the transfer of an element of `W^{1,p}(ℝ × S¹, V)`
-lies in `W^{1,p}_0(U, V)` for the metric `ρ (ds² + dt²)`. -/
+/-- *The transfer along a conformal band chart maps $`W^{1,p}` of the cylinder into
+$`W^{1,p}_0(U)`.* Let $`1 \le p < \infty`, let {lean}`ρ` be a weight on {lean}`U`, and let the band
+coordinates read $`C^2` sections of the cylinder of period one in the angular coordinate as $`C^2`
+maps away from the center. For a $`C^2` cutoff {lean}`β` vanishing near every point outside
+{lean}`U` other than the center, with an essentially bounded $`W^{1,p}` jet coefficient, the
+transfer of an element of $`W^{1,p}(\mathbb{R} \times S^1, V)` lies in $`W^{1,p}_0(U, V)` for the
+metric $`\rho (ds^2 + dt^2)`. -/
 theorem areaTransfer_mem_W1p (hρ : IsWeight U ρ) (hp : p ≠ ∞)
     (hψ : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ z, z ≠ Φ.center → ContDiffAt ℝ 2 (ξ ∘ Φ.bandCoord) z)
@@ -512,9 +535,10 @@ theorem areaTransfer_mem_W1p (hρ : IsWeight U ρ) (hp : p ≠ ∞)
   rw [mem_preimage, heq]
   exact jetLp_mem_W1p p hρ _
 
-/-- **The transfer along a conformal band chart on `W^{1,p}`.** Under the hypotheses of
-`ConformalBandChart.areaTransfer_mem_W1p`, the transfer along the chart, as a bounded operator from
-`W^{1,p}(ℝ × S¹, V)` to `W^{1,p}_0(U, V)` for the metric `ρ (ds² + dt²)`. -/
+/-- *The transfer along a conformal band chart on $`W^{1,p}`.* Under the hypotheses of
+{name}`ConformalBandChart.areaTransfer_mem_W1p`, the transfer along the chart, as a bounded operator
+from $`W^{1,p}(\mathbb{R} \times S^1, V)` to $`W^{1,p}_0(U, V)` for the metric
+$`\rho (ds^2 + dt^2)`. -/
 def transferW1p (hρ : IsWeight U ρ) (hp : p ≠ ∞)
     (hψ : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
       ∀ z, z ≠ Φ.center → ContDiffAt ℝ 2 (ξ ∘ Φ.bandCoord) z)
@@ -524,7 +548,7 @@ def transferW1p (hρ : IsWeight U ρ) (hp : p ≠ ∞)
   ((Φ.areaTransfer hρ hp β).comp (CylinderSobolev.W1p V p).subtypeL).codRestrict _ fun x ↦
     Φ.areaTransfer_mem_W1p hρ hp hψ hβ hβU hN x.property
 
-/-- As an `Lᵖ` jet, the transfer on `W^{1,p}` is the transfer along the chart. -/
+/-- As an $`L^p` jet, the transfer on $`W^{1,p}` is the transfer along the chart. -/
 @[simp]
 theorem coe_transferW1p (hρ : IsWeight U ρ) (hp : p ≠ ∞)
     (hψ : ∀ ξ : ℝ × ℝ → V, ContDiff ℝ 2 ξ → (∀ s t, ξ (s, t + 1) = ξ (s, t)) →
@@ -536,11 +560,11 @@ theorem coe_transferW1p (hρ : IsWeight U ρ) (hp : p ≠ ∞)
       Φ.areaTransfer hρ hp β (x : Lp (V × V × V) p StripSobolev.stripMeasure) :=
   (rfl)
 
-/-- **First-order operators read along a conformal band chart, on `W^{1,p}`.** A first-order
-operator on `U` with an essentially bounded coefficient field `M` on orthonormal jets, for the area
-measure, applied to the transfer of an `Lᵖ` jet `f` along the chart, is the `Lᵖ` isometry applied
-to the first-order operator on the strip whose coefficient field at `ζ` is `M(φ(ζ))` composed with
-the `W^{1,p}` jet coefficient of the transfer. -/
+/-- *First-order operators read along a conformal band chart, on $`W^{1,p}`.* A first-order operator
+on {lean}`U` with an essentially bounded coefficient field {lean}`M` on orthonormal jets, for the
+area measure, applied to the transfer of an $`L^p` jet {lean}`f` along the chart, is the $`L^p`
+isometry applied to the first-order operator on the strip whose coefficient field at $`\zeta` is
+$`M(\varphi(\zeta))` composed with the $`W^{1,p}` jet coefficient of the transfer. -/
 theorem jetOperator_areaTransfer {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (hρ : IsWeight U ρ) (hp : p ≠ ∞) {β : ℝ × ℝ → ℝ}
     (hN : MemLp (Φ.areaTransferCoeff (V := V) p ρ β) ∞ StripSobolev.stripMeasure)
@@ -551,10 +575,11 @@ theorem jetOperator_areaTransfer {W : Type*} [NormedAddCommGroup W] [NormedSpace
         (fun ζ ↦ (M (Φ.chart ζ)).comp (Φ.areaTransferCoeff p ρ β ζ)) f) :=
   IsLpScale.jetOperator_lpEquiv_jetOperator _ hN hM f
 
-/-- **First-order operators read back along a conformal band chart, on `W^{1,p}`.** The value of a
-first-order operator on `U` with an essentially bounded coefficient field `M` on orthonormal jets,
-read back along the chart by the inverse `Lᵖ` isometry, is the first-order operator on the strip
-with the coefficient field `M ∘ φ` applied to the jet read back along the chart. -/
+/-- *First-order operators read back along a conformal band chart, on $`W^{1,p}`.* The value of a
+first-order operator on {lean}`U` with an essentially bounded coefficient field {lean}`M` on
+orthonormal jets, read back along the chart by the inverse $`L^p` isometry, is the first-order
+operator on the strip with the coefficient field $`M \circ \varphi` applied to the jet read back
+along the chart. -/
 theorem areaLpEquiv_symm_jetOperator {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     (hρ : IsWeight U ρ) (hp : p ≠ ∞) {M : ℝ × ℝ → V × V × V →L[ℝ] W}
     (hM : MemLp M ∞ (areaMeasure U ρ)) (f : Lp (V × V × V) p (areaMeasure U ρ)) :
